@@ -17,6 +17,8 @@ uint8_t ext_trig_mfp
 #define FLASH_ADDR	2   // 0x00000
 #define FLASH_ADDR1 1   // 0xC0000
 #define FLASH_ADDR3 3   // 0xC8000
+#define FLASH_READ	0
+
 
 enum MODE_TYPE {
 	HIKVISION_M24F217D4P0A2_S2R0T8E5,
@@ -29,7 +31,8 @@ enum MODE_TYPE {
 	STARFISH_M24F196D4P0A3_S2R0T8E5,
 	LONGHORN_M24F200D4P0A1_S2R0T8E6,
 	BRANDY_M24F210D4P1A1_S2T8E5,
-    MODE_TYPE_MAX,
+	LONGHORN_M24F201D4P2A2_S2R0T8E6,
+    	MODE_TYPE_MAX,
 	MODE_TYPE_NUM,
 };
 
@@ -117,6 +120,27 @@ uint32_t fault_notification_mode_setting[] = {
 };
 // Sensor Diag Param end
 
+// fault notification mode select
+uint32_t fault_notification_mode_setting_LONGHORN[] = {
+    0xBF34, 0x01,
+    0xBF35, 0x40,
+    0xBF36, 0x05,
+    0xBF37, 0x00,
+    0xBF38, 0x54,
+    0xBF39, 0x00,
+    0xBF3A, 0x10,  // avdd, row column, internal bus, register monitor set Mode 1
+    0xBF3B, 0x00,  // Communication CRC, dovdd monitor set Mode 1
+    0xBF3C, 0x00,
+    0xBF3D, 0x00,
+    0xBF3E, 0x00,
+    0xBFC8, 0x00,
+    0xBFC9, 0x00,
+    0xBFCA, 0x00,
+    0x8a11, 0x01,
+};
+// Sensor Diag Param end
+
+
 uint32_t isx031_trigger_shutter_mode_setting[] = {
 	0x8AF0, 0x02,  // shutter trigger-based
 	0xBF14, 0x02,  // SG_MODE_APL
@@ -157,6 +181,10 @@ static uint32_t isx031_vmax_setting[] = {
 static uint32_t isx031_pattern_mode_setting[] = {
 	0xBE14, 0x01,  // DIF_PG_EN_
 	0xBF60, 0x01,  // DIF_PG_EN_APL
+};
+
+uint32_t isx031_mode_sel_setting[] = {
+	0x8A00, 0x17,  // MODE_SEL: ISX031
 };
 
 #endif  // UTILITY_SENSOR_INC_ISX031STD_SETTING_H_

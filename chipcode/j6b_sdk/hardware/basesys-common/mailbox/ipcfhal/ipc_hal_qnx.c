@@ -1,3 +1,4 @@
+#ifdef __QNX__
 #include <stdio.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -44,3 +45,28 @@ int32_t main(int32_t argc, char *argv[])
 
 	return 0;
 }
+
+int32_t kstrtoint_from_user(const char __user *s, size_t count, unsigned int base, int32_t *res)
+{
+	/* sign, base 2 representation, newline, terminator */
+	char buf[1 + sizeof(int32_t) * 8 + 1 + 1];
+
+	count = min(count, sizeof(buf) - 1U);
+	if (copy_from_user(buf, s, count))
+		return -EFAULT;
+	buf[count] = '\0';
+
+	errno = 0;
+	*res = (int32_t)strtoul(buf, NULL, (int)base);
+	if (*res == (int32_t)ULONG_MAX) {
+		return -EFAULT;
+	}
+
+	if (errno != 0) {
+		osal_pr_err("%s: strtoul error!\n", __func__);
+		return -EFAULT;
+	}
+
+	return 0;
+}
+#endif

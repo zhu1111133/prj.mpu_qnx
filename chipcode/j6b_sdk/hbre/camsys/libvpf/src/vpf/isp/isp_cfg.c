@@ -347,6 +347,9 @@ osal_static isp_axi_output_mode_e convert_isp_axi_output(int32_t value)
 	case COVERT_AXI_OUTPUT_MODE_RAW16:
 		mode_value = AXI_OUTPUT_MODE_RAW16;
 		break;
+	case COVERT_AXI_OUTPUT_MODE_RAW16_LSB:
+		mode_value = AXI_OUTPUT_MODE_RAW16_LSB;
+		break;
 	case COVERT_AXI_OUTPUT_MODE_RAW24:
 		mode_value = AXI_OUTPUT_MODE_RAW24;
 		break;
@@ -371,9 +374,29 @@ osal_static isp_axi_output_mode_e convert_isp_axi_output(int32_t value)
 	case COVERT_AXI_OUTPUT_MODE_YUV420_RAW16:
 		mode_value = AXI_OUTPUT_MODE_YUV420_RAW16;
 		break;
+	case COVERT_AXI_OUTPUT_MODE_YUV420_RAW16_LSB:
+		mode_value = AXI_OUTPUT_MODE_YUV420_RAW16_LSB;
+		break;
 	case COVERT_AXI_OUTPUT_MODE_YUV422_RAW16:
 		mode_value = AXI_OUTPUT_MODE_YUV422_RAW16;
 		break;
+	case COVERT_AXI_OUTPUT_MODE_YUV422_RAW16_LSB:
+		mode_value = AXI_OUTPUT_MODE_YUV422_RAW16_LSB;
+		break;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	case COVERT_AXI_OUTPUT_MODE_YUV420_10_8_8:
+		mode_value = AXI_OUTPUT_MODE_YUV420_10_8_8;
+		break;
+	case COVERT_AXI_OUTPUT_MODE_YUV420_12_8_8:
+		mode_value = AXI_OUTPUT_MODE_YUV420_12_8_8;
+		break;
+	case COVERT_AXI_OUTPUT_MODE_YUV422_10_8_8:
+		mode_value = AXI_OUTPUT_MODE_YUV422_10_8_8;
+		break;
+	case COVERT_AXI_OUTPUT_MODE_YUV422_12_8_8:
+		mode_value = AXI_OUTPUT_MODE_YUV422_12_8_8;
+		break;
+#endif
 	default:
 		mode_value = AXI_OUTPUT_MODE_BUTT;
 		vpf_err("invaild cfg set in isp axi mode %d.\n", value);
@@ -552,15 +575,22 @@ osal_static int32_t isp_info_check(const isp_cfg_t *cfg)
 		    (cfg->ochn_attr.axi_output_mode == AXI_OUTPUT_MODE_RAW10) ||
 		    (cfg->ochn_attr.axi_output_mode == AXI_OUTPUT_MODE_RAW12) ||
 		    (cfg->ochn_attr.axi_output_mode == AXI_OUTPUT_MODE_RAW16) ||
+		    (cfg->ochn_attr.axi_output_mode == AXI_OUTPUT_MODE_RAW16_LSB) ||
 		    (cfg->ochn_attr.axi_output_mode == AXI_OUTPUT_MODE_RAW24) ||
 		    (cfg->ochn_attr.axi_output_mode == AXI_OUTPUT_MODE_YUV420_RAW12) ||
 		    (cfg->ochn_attr.axi_output_mode == AXI_OUTPUT_MODE_YUV422_RAW12) ||
 		    (cfg->ochn_attr.axi_output_mode == AXI_OUTPUT_MODE_YUV420_RAW16) ||
+		    (cfg->ochn_attr.axi_output_mode == AXI_OUTPUT_MODE_YUV420_RAW16_LSB) ||
+		    (cfg->ochn_attr.axi_output_mode == AXI_OUTPUT_MODE_YUV422_RAW16_LSB) ||
 		    (cfg->ochn_attr.axi_output_mode == AXI_OUTPUT_MODE_YUV422_RAW16)) {
 			ret = -1;
 			vpf_err("isp not support both raw output and out crop,axi_mode = %d\n",
 				cfg->ochn_attr.axi_output_mode);
 		}
+	}
+	if (cfg->fb_buf_num > 6u) {
+		ret = -1;
+		vpf_err("isp fb buf = %d, max than 6\n", cfg->fb_buf_num);
 	}
 	return ret;
 }
@@ -762,7 +792,7 @@ int32_t isp_node_parser_config(const cJSON *root, isp_cfg_t *cfg)
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_04
 		cfg->ochn_attr.output_raw_level = (uint32_t)node->valueint;
 	} else {
-		vpf_dbg("[hw%d][slot%d]isp out_buf_noinvalid null.set default 0\n", cfg->isp_attr.channel.hw_id,
+		vpf_dbg("[hw%d][slot%d]isp output_raw_level null.set default 0\n", cfg->isp_attr.channel.hw_id,
 			cfg->isp_attr.channel.slot_id);
 		cfg->ochn_attr.output_raw_level = ISP_OUTPUT_RAW_LEVEL_SENSOR_DATA;
 	}
@@ -777,7 +807,7 @@ int32_t isp_node_parser_config(const cJSON *root, isp_cfg_t *cfg)
 	if (NULL != node) {
 		cfg->ochn_attr.stream_output_mode = convert_isp_stream_output(node->valueint);
 	} else {
-		vpf_warn("[hw%d][slot%d]isp_stream_output_format null.\n", cfg->isp_attr.channel.hw_id,
+		vpf_warn("[hw%d][slot%d]isp_stream_output null.\n", cfg->isp_attr.channel.hw_id,
 			 cfg->isp_attr.channel.slot_id);
 	}
 	node = cJSON_GetObjectItem(root, "isp_dma_output_format");
@@ -793,7 +823,7 @@ int32_t isp_node_parser_config(const cJSON *root, isp_cfg_t *cfg)
 	if (NULL != node) {
 		cfg->isp_attr.algo_state = (uint32_t)node->valueint;
 	} else {
-		vpf_warn("[hw%d][slot%d]algo_state is NULL error\n", cfg->isp_attr.channel.hw_id,
+		vpf_warn("[hw%d][slot%d]algo_state is NULL\n", cfg->isp_attr.channel.hw_id,
 			cfg->isp_attr.channel.slot_id);
 	}
 	node = cJSON_GetObjectItem(root, "isp_combine_mode");
@@ -846,6 +876,14 @@ int32_t isp_node_parser_config(const cJSON *root, isp_cfg_t *cfg)
 	} else {
 		vpf_dbg("[hw%d][slot%d]clear_record is NULL\n", cfg->isp_attr.channel.hw_id,
 			cfg->isp_attr.channel.slot_id);
+	}
+	node = cJSON_GetObjectItem(root, "fb_buf_num");
+	if (NULL != node) {
+		cfg->fb_buf_num = (uint32_t)node->valueint;
+		vpf_dbg("[hw%d][slot%d]fb_buf_num=%d.\n", cfg->isp_attr.channel.hw_id,
+			cfg->isp_attr.channel.slot_id, cfg->fb_buf_num);
+	} else {
+		cfg->fb_buf_num = 3u;
 	}
 	node = cJSON_GetObjectItem(root, "isp_sw_ctrl");
 	if (NULL != node) {

@@ -125,6 +125,22 @@ static int hb_set_chip_id(int offset)
 
 static int hb_set_adc_code(int offset)
 {
+#ifdef CONFIG_HOBOT_J6P
+	int ret;
+	uint32_t boardid_ch0 = 0;
+	char buf[32] = {0};
+	char *prop0 = "adc_boardid";
+#ifdef RELEASE_CODE_AFTER_BL31_REGMAP
+	regmap_read(hobot_sci_regmap(SCI_BOOT_FLAGS), HOBOT_SCI_BOARDID_CH0, &boardid_ch0);
+#endif
+	snprintf(buf, sizeof(buf), "0x%X", boardid_ch0);
+	ret = hb_dtb_property_string_config(offset, prop0, buf);
+	if (ret < 0) {
+		printf("libfdt fdt_setprop(): %s\n", fdt_strerror(ret));
+		return ret;
+	}
+	return ret;
+#else
 	int ret;
 	uint32_t boardid_ch0 = 0;
 	uint32_t boardid_ch1 = 0;
@@ -141,6 +157,7 @@ static int hb_set_adc_code(int offset)
 		return ret;
 	}
 	return ret;
+#endif
 }
 
 static int hb_set_boot_mode(int offset)
@@ -292,6 +309,85 @@ static int hb_set_ddr_property(int offset)
 // 	return ret;
 // }
 
+#ifdef CONFIG_HOBOT_J6P
+static int hb_set_soc_name(int offset)
+{
+	int  ret;		/* return value */
+	char *prop   = "soc_name";
+	const char *soc_name = hb_get_soc_name();
+
+	ret = hb_dtb_property_string_config(offset, prop, soc_name);
+	if (ret < 0) {
+		printf("libfdt fdt_setprop(): %s\n", fdt_strerror(ret));
+		return 1;
+	}
+
+	return ret;
+}
+
+static int hb_set_hw_name(int offset)
+{
+	int  ret;		/* return value */
+	char *prop   = "hw_name";
+	const char *hw_name = hb_get_hw_name();
+
+	ret = hb_dtb_property_string_config(offset, prop, hw_name);
+	if (ret < 0) {
+		printf("libfdt fdt_setprop(): %s\n", fdt_strerror(ret));
+		return 1;
+	}
+
+	return ret;
+}
+
+static int hb_set_board_version(int offset)
+{
+	int  ret;		/* return value */
+	char *prop   = "version";
+	const char *version = hb_get_version();
+
+	ret = hb_dtb_property_string_config(offset, prop, version);
+	if (ret < 0) {
+		printf("libfdt fdt_setprop(): %s\n", fdt_strerror(ret));
+		return 1;
+	}
+
+	return ret;
+}
+
+static int hb_set_pcie_mode(int offset)
+{
+	int  ret;		/* return value */
+	char *prop   = "pcie_mode";
+	const char *pcie_mode = hb_get_pcie_mode();
+
+	ret = hb_dtb_property_string_config(offset, prop, pcie_mode);
+	if (ret < 0) {
+		printf("libfdt fdt_setprop(): %s\n", fdt_strerror(ret));
+		return 1;
+	}
+
+	return ret;
+}
+
+static int hb_set_pg_map(void *fdt_blob, int offset)
+{
+	int  ret;		/* return value */
+	char *prop   = "pg_map";
+	u32 pg_map = 0;
+
+	pg_map = hb_get_pg_map();
+
+	ret = fdt_setprop_u32(fdt_blob, offset, prop, pg_map);
+	if (ret < 0) {
+		printf("libfdt fdt_setprop(): %s\n", fdt_strerror(ret));
+		return 1;
+	}
+
+	return ret;
+}
+#endif
+
 int hb_fdt_set_board_info(void *fdt_blob)
 {
 	char *pathp  = "/soc/boardinfo";
@@ -355,6 +451,38 @@ int hb_fdt_set_board_info(void *fdt_blob)
 		printf("libfdt fdt_setprop(): %s\n", fdt_strerror(ret));
 		return 1;
 	}
+
+#ifdef CONFIG_HOBOT_J6P
+	ret = hb_set_soc_name(nodeoffset);
+	if (ret < 0) {
+		printf("libfdt fdt_setprop(): %s\n", fdt_strerror(ret));
+		return 1;
+	}
+
+	ret = hb_set_hw_name(nodeoffset);
+	if (ret < 0) {
+		printf("libfdt fdt_setprop(): %s\n", fdt_strerror(ret));
+		return 1;
+	}
+
+	ret = hb_set_board_version(nodeoffset);
+	if (ret < 0) {
+		printf("libfdt fdt_setprop(): %s\n", fdt_strerror(ret));
+		return 1;
+	}
+
+	ret = hb_set_pcie_mode(nodeoffset);
+	if (ret < 0) {
+		printf("libfdt fdt_setprop(): %s\n", fdt_strerror(ret));
+		return 1;
+	}
+
+	ret = hb_set_pg_map(fdt_blob, nodeoffset);
+	if (ret < 0) {
+		printf("libfdt fdt_setprop(): %s\n", fdt_strerror(ret));
+		return 1;
+	}
+#endif
 
 	return 0;
 }

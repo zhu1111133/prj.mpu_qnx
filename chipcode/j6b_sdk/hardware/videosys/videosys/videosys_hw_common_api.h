@@ -6,13 +6,15 @@
 
 #ifndef VIDEOSYS_HW_COMMON_API_H
 #define VIDEOSYS_HW_COMMON_API_H
+
 #ifdef __linux__
 #include <linux/types.h>
 #include <linux/kernel.h>
-#endif
-
 #if defined(CONFIG_HOBOT_FUSA_DIAG)
-#include <hobot_diag.h>
+#include <linux/hobot_diag.h>
+#endif
+#else
+#include "linux_compat/types.h"
 #endif
 
 #define BIT_WIDTH_32 (32U)

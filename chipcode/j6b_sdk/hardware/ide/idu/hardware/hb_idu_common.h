@@ -44,7 +44,12 @@
 
 #define MAX_FRAME_BUF_WIDTH	(3840U)
 #define MAX_FRAME_BUF_HIGHT	(2160U)
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#define MAX_FRAME_IN_WIDTH	(3840U) /**< MAX frame width per layer */
+#else
 #define MAX_FRAME_IN_WIDTH	(2880U) /**< MAX frame width per layer */
+#endif
+
 #define MAX_FRAME_IN_HIGHT	(2160U) /**< MAX frame hight per layer */
 #define MAX_FRAME_OUTPUT_WIDTH	(3840U) /**< MAX frame width per layer */
 #define MAX_FRAME_OUTPUT_HIGHT	(2160U) /**< MAX frame hight per layer */
@@ -134,16 +139,16 @@ enum idu_capture_source_e {
  */
 enum idu_input_channel {
 	IDU_CHANNEL1 = 0U,
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	IDU_CHANNEL2 = 1U,
 	IDU_CHANNEL3 = 2U,
 	IDU_CHANNEL4 = 3U,
 #ifdef CONFIG_HOBOT_CHIP_J6X
 	IDU_CHANNEL5 = 4U,
 	IDU_CHANNEL6 = 5U,
-	IDU_CHANNEL_NUM = 6U,
-#elif CONFIG_HOBOT_CHIP_J5
-	IDU_CHANNEL_NUM = 4U,
 #endif
+#endif
+	IDU_CHANNEL_NUM,
 };
 
 enum idu_event_type_e {
@@ -173,6 +178,16 @@ enum idu_format_yuv_e {
 	FORMAT_YUV422P_VU  = 9,
 	FORMAT_YUV420P_UV  = 10,
 	FORMAT_YUV420P_VU  = 11,
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	FORMAT_YUV422SP_UV_10_8_8 = 20,
+	FORMAT_YUV422SP_VU_10_8_8 = 21,
+	FORMAT_YUV420SP_UV_10_8_8 = 22,
+	FORMAT_YUV420SP_VU_10_8_8 = 23,
+	FORMAT_YUV422SP_UV_12_8_8 = 36,
+	FORMAT_YUV422SP_VU_12_8_8 = 37,
+	FORMAT_YUV420SP_UV_12_8_8 = 38,
+	FORMAT_YUV420SP_VU_12_8_8 = 39,
+#endif
 	FORMAT_MAX_NUM,
 };
 
@@ -200,6 +215,7 @@ enum idu_format_dpi_e {
 	DPI_RGB565CFG1 = 3,
 	DPI_RGB565_CFG2 = 4,
 	DPI_RGB565_CFG3 = 5,
+	DPI_YUV = 6,
 };
 
 #ifdef  CONFIG_HOBOT_CHIP_J5

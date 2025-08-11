@@ -60,34 +60,6 @@
 #define BUF_ALLOC_AND_MAP 1u
 #define BUF_ONLY_ALLOC 2u
 
-#ifdef ENABLE_QNX_SMMU
-#define J6E_CIM0_BASE            0x37430000
-#define J6E_CIM1_BASE            0x37630000
-#define J6E_CIM4_BASE            0x37C30000
-#define J6E_CIM_SIZE			 0x10000
-
-#define J6E_ISP0_BASE			0x37440000
-#define J6E_ISP1_BASE			0x37640000
-#define J6E_ISP_SIZE			0x20000
-
-#define J6E_PYM0_BASE			0x37470000
-#define J6E_PYM1_BASE			0x37670000
-#define J6E_PYM2_BASE			0x37C90000
-#define J6E_PYM_SIZE			0x10000
-
-#define J6E_YNR_BASE			0x37660000
-#define J6E_YNR_SIZE			0x10000
-
-#define J6E_STITCH_BASE			0x37c50000
-#define J6E_STITCH_SIZE			0x10000
-
-#define J6E_GDC_BASE			0x37C80000
-#define J6E_GDC_SIZE			0x10000
-
-#define J6E_IDU0_BASE			0X37e70000
-#define J6E_IDU1_BASE			0X37e80000
-#define J6E_IDU_BASE			0x10000
-#endif
 /**
  * @struct vbuf_attr
  * @brief Define the descriptor of buffer attribute for user setting.

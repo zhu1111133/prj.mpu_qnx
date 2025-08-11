@@ -20,7 +20,9 @@
 #ifndef __HOBOT_MIPI_CSI_H__
 #define __HOBOT_MIPI_CSI_H__ /* PRQA S 0603 */ /* header file macro */
 
-
+#ifdef __linux__
+#include <linux/types.h>
+#endif
 #include "hobot_mipi_host_ops.h"
 #include "hobot_mipi_host_regs.h"
 #include "hobot_mipi_phy.h"
@@ -28,6 +30,7 @@
 #include "hobot_mipi_dev.h"
 
 #include "vio_cops_api.h"
+
 /**
  * @def MIPI_CSI_RXNUM
  * max number of rx csi device

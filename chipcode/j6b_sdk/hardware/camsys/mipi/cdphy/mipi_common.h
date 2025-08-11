@@ -10,13 +10,14 @@
 #if defined __linux__
 #include <linux/types.h>
 #include <linux/io.h>
-#endif
+#elif defined __QNX__
 #include "osal.h"
+#endif
 
 #define MAX_MIPI_RX						(6)	/*define max num of MIPI RX supported */
 #define MAX_MIPI_TX						(2)	/*define max num of MIPI TX supported */
-#define PARTIAL_GOOD_MIN_MIPI_RX		(1) /*minimum MIPI RX id supported partial good*/
-#define PARTIAL_GOOD_MAX_MIPI_RX		(3) /*maximum MIPI RX id supported partial good*/
+#define PARTIAL_GOOD_MIN_MIPI_RX		(1u) /*minimum MIPI RX id supported partial good*/
+#define PARTIAL_GOOD_MAX_MIPI_RX		(2u) /*maximum MIPI RX id supported partial good*/
 #define MAX_MIPI_DPHY_LANE_BITRATE		(4500)	/*max mipi bitrate of one lane */
 #define MIN_MIPI_DPHY_LANE_BITRATE		(80)	/*min mipi bitrate of one lane */
 #define MAX_MIPI_CPHY_LANE_BITRATE		(3500)	/*max mipi bitrate of one lane (3500Msps) */
@@ -60,6 +61,7 @@ enum mipi_rx_phy_e {
 	MAX_MIPI_RX_PHY,
 };
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS] ## violation reason SYSSW_V_5.7_01
 struct reg_def_s {
 	uint32_t	offset;
 	char		*name;
@@ -94,6 +96,7 @@ struct reg_field_def_s {
 #define CHECK_STEP_MS					(1)
 #endif
 
+#if !defined __HOBOT_MIPI_UTILS_H__
 #define MIPI_CSI2_DT_EMB_8         (0x12)
 #define MIPI_CSI2_DT_YUV420_8      (0x18)
 #define MIPI_CSI2_DT_YUV420_10     (0x19)
@@ -111,7 +114,7 @@ struct reg_field_def_s {
 #define MIPI_CSI2_DT_RAW_14        (0x2D)
 #define MIPI_CSI2_DT_RAW_16        (0x2E)
 #define MIPI_CSI2_DT_RAW_20        (0x2F)
-
+#endif
 enum mipi_phy_mode_e {
 	MIPI_PHY_MODE_DPHY,	/*phy mode: dphy */
 	MIPI_PHY_MODE_CDPHY_DPHY,	/*phy mode: dphy of cdphy */

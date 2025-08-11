@@ -8,7 +8,8 @@
 #include "hbn_vin_cfg.h"
 #include "hobot_vin_node_ops.h"
 #include "hobot_dev_vin_node.h"
-#include "hobot_dev_vin_node_os.h"
+
+
 
 /**
  * @NO{S10E01C01}
@@ -127,6 +128,16 @@ static s32 vin_node_attr_check(struct vio_video_ctx *vctx, vin_node_attr_t *vin_
 		}
 	}
 
+	if (func->skip_frame == (u32)CIM_SOFT_TIME_SKIP || func->skip_frame == (u32)CIM_SOFT_TIME_GET) {
+		if (func->frame_duration_us == 0u ||
+			func->skip_period_us == 0u ||
+			func->skip_period_us < func->frame_duration_us) {
+			vio_err("[S%d] time skip frame unsupport frame_duration_us %d skip_period_us %d\n",
+				vctx->ctx_id, func->frame_duration_us, func->skip_period_us);
+			return -EINVAL;
+		}
+	}
+
 	if (func->skip_frame >= (u32)CIM_INVALID_SKIP) {
 		vio_err("[S%d] unsupport skip_frame mode %d\n", vctx->ctx_id,
 				func->skip_frame);
@@ -177,7 +188,7 @@ static s32 vin_node_ichn_attr_check(struct vio_video_ctx *vctx, vin_ichn_attr_t 
 	cim_attr = &subdev->vin_attr.vin_node_attr.cim_attr;
 	rdma_input = &cim_attr->rdma_input;
 
-	if (ichn_attr->format < HW_FORMAT_RAW8 && ichn_attr->format > HW_FORMAT_RAW20 &&
+	if ((ichn_attr->format < HW_FORMAT_RAW8 || ichn_attr->format > HW_FORMAT_RAW20) &&
 			ichn_attr->format != HW_FORMAT_RAW24 &&
 			ichn_attr->format != HW_FORMAT_YUV422_8BIT) {
 		vio_err("[S%d] unsupport format(0x%x)\n", vctx->ctx_id, ichn_attr->format);
@@ -1204,6 +1215,7 @@ s32 vin_node_reqbufs(struct vio_video_ctx *vctx,
 		vio_info("VIN_ROI wstride %d\n", vin_attr->vin_ochn_attr[VIN_ROI].vin_basic_attr.wstride);
 		vio_info("VIN_ROI vstride %d\n", vin_attr->vin_ochn_attr[VIN_ROI].vin_basic_attr.vstride);
 	}
+	group_attr->vbuf_type_mask = CIM_DMA_BUFFER_MASK;
 	vio_info("[S%d] %s done bit_map 0x%x planecount %d \n",
 			vin_node_dev->flow_id, __func__, group_attr->bit_map,
 			group_attr->info[0].buf_attr.planecount);
@@ -1564,6 +1576,45 @@ s32 vin_node_set_ctrl(struct vio_video_ctx *vctx, u32 cmd, unsigned long arg)
 
 	if (vin_ops != NULL && vin_ops->video_s_ctrl != NULL) {
 		ret = vin_ops->video_s_ctrl(vctx, cmd, arg);
+		if (ret < 0) {
+			vio_err("[S%d]%s cim set ctrl fail\n", vctx->ctx_id, __func__);
+			return ret;
+		}
+	}
+
+	vio_info("[S%d][V%d] %s done\n", vctx->ctx_id, vctx->id, __func__);
+	return ret;
+}
+
+/**
+ * @NO{S10E01C01U}
+ * @ASIL{B}
+ * @brief: Set ctrl function
+ * @retval 0: success
+ * @retval <0: fail
+ * @param[in] *vctx: vio_video_ctx
+ * @param[in] cmd: ctrl commod
+ * @param[in] arg: arg
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+s32 vin_node_get_ctrl(struct vio_video_ctx *vctx, u32 cmd, unsigned long arg)
+{
+	s32 ret = -1;
+	struct vin_common_ops *vin_ops;
+	struct j6_vin_node_dev *vin_node_dev;
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	vin_node_dev = (struct j6_vin_node_dev *)vctx->device;
+	vin_ops = vin_node_dev->vin_ops[VIN_CIM];
+
+	if (vin_ops != NULL && vin_ops->video_g_ctrl != NULL) {
+		ret = vin_ops->video_g_ctrl(vctx, cmd, arg);
 		if (ret < 0) {
 			vio_err("[S%d]%s cim set ctrl fail\n", vctx->ctx_id, __func__);
 			return ret;

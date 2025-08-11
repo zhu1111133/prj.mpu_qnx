@@ -24,6 +24,13 @@
 #ifdef CONFIG_DISP_SPARKLER_DEBUG
 #define  SPARKLER_CLK	6250000
 #endif
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+#define  MAX_DPI_CLK	625000
+#elif  defined (CONFIG_ARCH_HOBOT_SOC_SIGIE)
+#define  MAX_DPI_CLK	600000
+#else
+#define  MAX_DPI_CLK	400000
+#endif
 // #define GAMMA_SIZE              256
 // #define GAMMA_EX_SIZE 300
 #define DEGAMMA_SIZE 260

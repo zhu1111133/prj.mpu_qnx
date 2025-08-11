@@ -8,5 +8,6 @@
 
 int j6_setup_scmi_info(void *blob);
 int j6_early_setup_scmi_info(void *blob);
+int board_domu_fdt_setup(int domuid);
 
 #endif

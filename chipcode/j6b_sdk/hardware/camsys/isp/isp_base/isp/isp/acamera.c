@@ -129,7 +129,6 @@ int32_t acamera_init(uint32_t hw_id, acamera_settings *settings, uint8_t num_of_
 {
 	int32_t result = 0;
 	isp_hw_ctx_t *p_hw_ctx = HB_NULL;
-	isp_ctx_t *p_isp_ctx = (isp_ctx_t *)HB_NULL;
 	acamera_isp_ctx_ptr_t acamera_isp_ctx_ptr;
 
 	assert(settings != NULL);
@@ -191,15 +190,6 @@ int32_t acamera_init(uint32_t hw_id, acamera_settings *settings, uint8_t num_of_
 		system_memset((void *)acamera_isp_ctx_ptr, 0, sizeof(struct _acamera_isp_ctx_t));
 		acamera_isp_ctx_ptr->slot_id = idx;
 		acamera_isp_ctx_ptr->hw_id = hw_id;
-
-		p_isp_ctx = isp_drv_get_ctx(hw_id, idx);
-		if (p_isp_ctx == (isp_ctx_t *)HB_NULL) {
-			LOG(LOG_ERR, "[hw%d][slot%d], p_isp_ctx is null", hw_id, idx);
-			return HB_FAILURE;
-		}
-
-		osal_mutex_init(&p_isp_ctx->interrupt_ctx_mutex); /* [12, 15] */
-		osal_sema_init(&p_isp_ctx->close_sem, 1); /*[12, 15] */
 	}
 
 	/*sema init*/
@@ -379,7 +369,11 @@ void acamera_process_interrupt(uint32_t hw_id, uint32_t slot_id, const irq_masks
 								}
 								uint32_t is_fw_freeze= get_context_param(acamera_isp_ctx_ptr, SYSTEM_FREEZE_FIRMWARE_PARAM);
 								if (is_fw_freeze == 0u) {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+									// acamera_isp_ctx_fsm_update_hw(acamera_isp_ctx_ptr);
+#else
 									acamera_isp_ctx_fsm_update_hw(acamera_isp_ctx_ptr);
+#endif
 								}
 							} else {
 								//tdmf

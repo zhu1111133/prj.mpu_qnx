@@ -309,7 +309,7 @@ int main(int argc, char *argv[])
 				errno = 0;
 				//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 				//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
-				g_hsm_log.log_rotated_size = (int)strtol(optarg, NULL, 16);
+				g_hsm_log.log_rotated_size = (int)strtol(optarg, NULL, 10);
 				if (errno != 0) {
 					pr_err("get rotated size failed .\n");
 					return -1;
@@ -319,7 +319,7 @@ int main(int argc, char *argv[])
 				errno = 0;
 				//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 				//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
-				g_hsm_log.max_rotated_logs = (int)strtol(optarg, NULL, 16);
+				g_hsm_log.max_rotated_logs = (int)strtol(optarg, NULL, 10);
 				if (errno != 0) {
 					pr_err("getmax rotated logs failed .\n");
 					return -1;
@@ -337,6 +337,17 @@ int main(int argc, char *argv[])
 		pr_err("hsm log dev init failed \n");
 		return ret;
 	}
+
+#ifdef __linux__
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	if (signal(SIGTERM, signal_handler) == NULL) {
+		printf("install SIGTERM failed .\n");
+	}
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	if (signal(SIGINT, signal_handler) == NULL) {
+		printf("install SIGINT failed .\n");
+	}
+#elif __QNX__
 	errno = 0;
 	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
 	signal(SIGTERM, signal_handler);
@@ -348,6 +359,7 @@ int main(int argc, char *argv[])
 	signal(SIGINT, signal_handler);
 	if (errno != 0)
 		printf("install SIGINT failed.%d\n", errno);
+#endif
 
 	ret = hsm_log_restore(&g_hsm_log);
 

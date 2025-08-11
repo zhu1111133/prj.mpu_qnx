@@ -28,6 +28,7 @@
 #if defined(ISP_HAS_USER2KERNEL_FSM)
 #include "sbuf.h"
 #endif
+#include "module_ctrl.h"
 
 static acamera_cmd_result general_raw_scaler_ratio(acamera_isp_ctx_ptr_t acamera_isp_ctx_ptr, acamera_cmd_direction dir, const uint32_t *value, uint32_t *ret_value)
 {
@@ -635,6 +636,9 @@ static acamera_cmd_result general_sensor_update(acamera_isp_ctx_ptr_t acamera_is
 	acamera_fsmgr_t *p_fsmgr = &acamera_isp_ctx_ptr->fsmgr;
 
 	p_fsmgr->sensor_fsm.ctrl.sensor_update(p_fsmgr->sensor_fsm.drv_priv);
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+	isp_calib_reload_all(acamera_isp_ctx_ptr);
+#endif
 
 #elif defined(ISP_HAS_USER2KERNEL_FSM)
 // No-operation in linux-user driver

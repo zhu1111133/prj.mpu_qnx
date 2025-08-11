@@ -600,7 +600,7 @@ void isp_dump_context(uint32_t hw_id, uint32_t slot_id, acamera_irq_t event)
 		if (ret != HB_SUCCESS) {
 			LOG(LOG_ERR, "[hw%d][slot%d]isp put busy node failed", hw_id, slot_id);
 		} else {
-			osal_wake_up(&p_isp_ctx->isp_context_buf.context_wait);
+			osal_wake_up_interruptible(&p_isp_ctx->isp_context_buf.context_wait);
 		}
 	} else if (event == ACAMERA_IRQ_BE_FRAME_END) {
 		osal_spin_lock(&p_isp_ctx->isp_context_buf.isp_context_spinlock);

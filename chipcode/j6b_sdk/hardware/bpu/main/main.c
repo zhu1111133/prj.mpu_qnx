@@ -10,8 +10,7 @@
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 int main(int argc, char *argv[])
 {
-
-    pthread_t pth_bpu_core, pth_bpu;
+	pthread_t pth_bpu_core, pth_bpu;
 	sem_t sem;
 	sem_init(&sem, 0, 0);
 

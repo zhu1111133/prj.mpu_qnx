@@ -21,7 +21,7 @@
 #include "proto.h"
 #include <sys/mman.h>
 #include "8250_stl.h"
-
+#include "pinctrl-client.h"
 
 void
 set_port(const uintptr_t port, const unsigned mask, const unsigned data)
@@ -195,25 +195,50 @@ ser_detach_intr(DEV_8250 *dev)
 	dev->intr = _NTO_INTR_SPARE;
 }
 
+int
+hobot_8250_parse_devicetree(DEV_8250 *dev)
+{
+    int ret = 0;
+    struct device_node *dev_node = NULL;
+    struct resource res;
+    ret = libfdt_init_once();
+    if (ret) {
+        slogf(_SLOG_SETCODE(_SLOGC_CHAR, 0), _SLOG_ERROR, "libfdt_init_once error: %d", ret);
+        return -1;
+    }
+
+    while ((dev_node = of_find_compatible_node(dev_node, NULL, "snps,dw-apb-uart")) != NULL) {
+        ret = of_address_to_resource(dev_node, 0, &res);
+        if (ret) {
+            slogf(_SLOG_SETCODE(_SLOGC_CHAR, 0), _SLOG_ERROR, "of_address_to_resource error: %d", ret);
+            return -1;
+        }
+        if (res.start == dev->phy_port) {
+            slogf(_SLOG_SETCODE(_SLOGC_CHAR, 0), _SLOG_DEBUG1, "find uart-0x%x dts node", res.start);
+            ret = of_property_read_u32(dev_node, "module-id", &dev->module_id);
+            if (ret) {
+                slogf(_SLOG_SETCODE(_SLOGC_CHAR, 0), _SLOG_ERROR, "of_property_read_u32 error: %d", ret);
+                return -1;
+            }
+            ret = devm_pinctrl_set(dev_node->index, "default");
+            if (ret < 0) {
+                slogf(_SLOG_SETCODE(_SLOGC_CHAR, 0), _SLOG_ERROR, "devm_pinctrl_set error: %d", ret);
+                return -1;
+            }
+            slogf(_SLOG_SETCODE(_SLOGC_CHAR, 0), _SLOG_DEBUG1, "set uart-0x%x pinctrl successed", res.start);
+            return 0;
+        }
+    }
+
+    return -1;
+}
+
 void *
 stl_init_func(void *arg)
 {
 	DEV_8250 *dev = (DEV_8250 *)arg;
 
 	sleep(1);
-
-	/* Setting 8250 serial device stl module id */
-	if (dev->phy_port == 0x394B0000) {
-	    dev->module_id = ModuleId_Uart0;
-	} else if (dev->phy_port == 0x394A0000) {
-	    dev->module_id = ModuleId_Uart1;
-	} else if (dev->phy_port == 0x394C0000) {
-	    dev->module_id = ModuleId_Uart2;
-	} else if (dev->phy_port == 0x394D0000) {
-        dev->module_id = ModuleId_Uart3;
-	} else {
-		slogf(_SLOG_SETCODE(_SLOGC_CHAR, 0), _SLOG_ERROR, "Unknown 8250 serial device");
-	}
 
 	hobot_8250_stl_init(dev);
 }
@@ -321,6 +346,8 @@ create_device(const TTYINIT* const dip)
 	 * from options() to complete port initialization
 	 */
 	clear_device(dev->port);
+
+	(void)hobot_8250_parse_devicetree(dev);
 
 	pthread_create(NULL, NULL, stl_init_func, (void *)dev);
 

@@ -72,6 +72,7 @@
 /**
  * Timeout count
  */
+#define YNR_MAX_HW_ID 4u
 #define TIMEOUT_CNT 10
 /**
  * Msleep time
@@ -384,7 +385,6 @@ struct hobot_ynr_subdev {
 	 * range:N/A; default: N/A
 	 */
 	osal_spinlock_t slock;
-	
 };
 
 /**
@@ -393,6 +393,7 @@ struct hobot_ynr_subdev {
  * @NO{S09E01C01}
  */
 struct hobot_ynr_stl {
+	u32 hw_id;
 	/**< ynr device.
 	 * range:N/A; default: N/A
 	 */
@@ -426,6 +427,7 @@ struct hobot_ynr_stl {
 	 */
 	void (*hobot_ynr_framecrc_enable)(struct hobot_ynr_stl *stl, uint32_t enable);
 	void (*hobot_ynr_clk_enable)(struct hobot_ynr_stl *stl, uint32_t enable);
+	struct vio_stl vstl;
 };
 
 /**

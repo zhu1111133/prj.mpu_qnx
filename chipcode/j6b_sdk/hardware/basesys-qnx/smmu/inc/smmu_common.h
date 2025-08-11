@@ -9,9 +9,6 @@
 #include "sizes.h"
 #include "osal.h"
 
-unsigned long __ffs(unsigned long word);
-unsigned long __fls(unsigned long word);
-
 static inline bool of_property_read_bool(const struct device_node *np,
 					 const char *propname)
 {

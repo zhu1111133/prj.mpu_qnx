@@ -44,8 +44,10 @@ typedef struct ota_status_s {
 	ota_update_owner_e owner;
 	uint32_t	   next_slot; /**< expect slot for next boot */
 	update_part_t	   update_part;
+	#ifdef __QNX__
 	uint32_t	   current_slot;
 	char		   current_sys_ver[ARRAY_128];
+	#endif
 	uint8_t		   reserved[ARRAY_32];
 	uint32_t	   crc32_le; /**< crc verify value */
 } ota_status_t;
@@ -65,9 +67,10 @@ typedef enum ota_veeprom_type {
 	OTA_VEEPROM_OWNER, /**< OTA update owner flag*/
 	OTA_VEEPROM_EXPE_SLOT, /**< Expect slot in veeprom */
 	OTA_VEEPROM_PART_ARRAY, /**< OTA upgtade status */
+	#ifdef __QNX__
 	OTA_VEEPROM_CURRENT_SLOT, /**< Current slot in veeprom */
 	OTA_VEEPROM_SYS_VER, /**< OTA system version */
-
+	#endif
 	OTA_VEEPROM_SPLIT, /**< Veeprom flag separator */
 	OTA_VEEPROM_RECOVERY_STATUS, /**< Recovery information in veeprom */
 	OTA_VEEPROM_ANTI_VER, /**< OTA antirollback information*/
@@ -184,6 +187,7 @@ int32_t ota_set_part_array(update_part_t *update_part);
 
 int32_t ota_get_part_array(update_part_t *update_part);
 
+#ifdef __QNX__
 int32_t ota_set_current_slot(uint32_t slot);
 
 int32_t ota_get_current_slot(uint32_t *slot);
@@ -191,6 +195,7 @@ int32_t ota_get_current_slot(uint32_t *slot);
 int32_t ota_set_current_sys_version(char *sys_ver);
 
 int32_t ota_get_current_sys_version(char *sys_ver);
+#endif
 
 /**
  * @NO{S21E03C04U}

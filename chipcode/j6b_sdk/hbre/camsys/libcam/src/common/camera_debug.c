@@ -17,6 +17,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <fcntl.h>
+#include <errno.h>
 
 #include "camera_env.h"
 #include "camera_log.h"
@@ -270,7 +271,7 @@ static int32_t camera_debug_info_get_as_des(camera_handle_head_t *handle_head,
  * @design
  */
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
-//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t camera_debug_info_get_as_txs(camera_handle_head_t *handle_head,
 		int32_t *l_index, camera_debug_i2c_info_t *i2c_info)
 {
@@ -289,6 +290,7 @@ static int32_t camera_debug_info_get_as_txs(camera_handle_head_t *handle_head,
 	vin = &htxs->vin_attr;
 	vcon = &vin->vcon_attr;
 
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
@@ -682,6 +684,46 @@ void camera_debug_handle_detach(camera_handle_head_t *handle_head)
 				(g_cam_dbg.i2c_dbg[i2c_info->bus][addr] == &node->record.i2c))
 				g_cam_dbg.i2c_dbg[i2c_info->bus][addr] = NULL;
 		}
+	}
+
+	return;
+}
+
+/**
+ * @NO{S10E02C07}
+ * @ASIL{B}
+ * @brief camera debug add dev to global with hw info
+ *
+ * @param[in] handle_head: the handle head struct
+ * @param[in] addr: the dev addr to add to handle
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+void camera_debug_handle_devadd(camera_handle_head_t *handle_head, uint8_t bus, uint8_t addr)
+{
+	camera_debug_node_t **pnode = camera_debug_pnode_get(handle_head);
+	camera_debug_node_t *node;
+
+	if ((pnode == NULL) || (*pnode == NULL))
+		return;
+	node = *pnode;
+	if (node->record.i2c.info.base_us == 0UL)
+		return;
+
+	/* i2c map add */
+	if ((bus < CAM_CONFIG_I2C_BUS_MAX) && (addr < CAMERA_DEBUG_I2C_ADDR_MAX)) {
+		if (g_cam_dbg.i2c_dbg[bus][addr] != NULL)
+			cam_warn("camera debug %d@0x%02x duplication\n", bus, addr);
+		else
+			cam_dbg("camera debug %d@0x%02x add\n", bus, addr);
+		g_cam_dbg.i2c_dbg[bus][addr] = &node->record.i2c;
 	}
 
 	return;
@@ -1234,6 +1276,7 @@ static void camera_debug_loop(camera_debug_node_t *node, const char *func_name,
  * @design
  */
  //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8.01
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 void camera_debug_loop_record(camera_handle_type_t type, uint32_t l_index,
 	const char *func_name, uint32_t line, uint32_t loop, const char *alias_name, uint32_t step)
 {

@@ -1,0 +1,7 @@
+menu "Compile"
+
+if SIGI
+source "build/sigi/Kconfig"
+endif
+
+endmenu	# Compile Info

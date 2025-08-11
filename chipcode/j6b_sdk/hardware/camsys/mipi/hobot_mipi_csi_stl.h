@@ -8,8 +8,36 @@
 
 #ifndef __HOBOT_MIPI_CSI_STL_H__
 #define __HOBOT_MIPI_CSI_STL_H__ /* PRQA S 0603 */ /* header file macro */
-#include "hobot_mipi_csi_stl_os.h"
+
+#if defined (__linux__)
+#include <linux/bitmap.h>
+#include <linux/types.h>
+#include <linux/device.h>
+#include <linux/hobot_diag.h>
+#elif defined (__QNX__)
+#include "hobot_diag.h"
+#endif
+
 #include "hobot_mipi_osal.h"
+
+/* events table index, see mipi_host_stl_events[] */
+enum {
+	ESTL_MipiHostAccessErr = 0,
+	ESTL_MipiHostRBackErr,
+	ESTL_MipiHostIRBackErr,
+	ESTL_MipiHostIntStimulateErr,
+	ESTL_MipiHostCaliCheckErr,
+	ESTL_MipiHostDphyCheckErr,
+	ESTL_MipiHostIntInvalidErr,
+	ESTL_MipiHostIntFailedErr,
+	ESTL_MipiHostIntFatalErr,
+	ESTL_MipiHostFaultInjectErr,
+	ESTL_MipiHostSanityCheckErr,
+#ifdef __QNX__
+	ESTL_MipiHostMaskCheckErr,
+#endif
+	ESTL_MipiHostEventCnt,
+};
 
 #define CONFIG_MIPI_CSI_STL_DEBUG
 // #define CONFIG_MIPI_CSI_STL_PILE_ENABLE
@@ -203,8 +231,10 @@
 #define MIPI_HOST_OPS_IPIMIS_MASK	(1U)
 #define MIPI_HOST_OPS_IPIMIS_SET	(2U)
 #define MIPI_HOST_OPS_IPIMIS_STATUS	(3U)
+#ifdef __QNX__
 #define MIPI_HOST_OPS_DISABLE_MASK_GET	(4U)
 #define MIPI_HOST_OPS_IPIMIS_MASK_GET	(5U)
+#endif
 
 #define MIPI_HOST_FUSA_DISABLE_ALL	(0x3FFFFU)
 #define MIPI_HOST_FUSA_ENABLE_ALL	(0x0U)

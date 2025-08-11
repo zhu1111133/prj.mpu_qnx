@@ -21,6 +21,7 @@
 #include "sanitize_object.h"
 #include "serializer.h"
 #include "token_capabilities.h"
+#include "processing.h"
 
 static uint32_t pkcs11_func2ckfm(enum processing_func function)
 {
@@ -856,6 +857,139 @@ static enum pkcs11_rc create_priv_key_attributes(struct obj_attrs **out,
 	return set_attributes_opt_or_null(out, temp, oon, oon_count);
 }
 
+#ifdef CFG_PKCS11_TA_EC_POINT_DUMMY_ATTRIBUTE
+static enum pkcs11_rc create_ec_priv_key_dummy_attributes(struct obj_attrs **out,
+				  struct obj_attrs *temp,
+				  enum processing_func function)
+{
+	void *a_ptr = NULL;
+	uint32_t a_size = 0;
+	uint32_t tee_size = 0;
+	uint32_t tee_curve = 0;
+
+	uint8_t x_ptr[66] = {0};
+	uint8_t y_ptr[66] = {0};
+	uint8_t *ecpoint = NULL;
+	size_t x_size = 66;
+	size_t y_size = 66;
+	size_t psize = 66;
+	size_t qsize = 0;
+	size_t dersize = 0;
+	size_t poffset = 0;
+	size_t hsize = 0;
+	enum pkcs11_rc rc = PKCS11_CKR_GENERAL_ERROR;
+
+	(void)function;
+	if (get_attribute_ptr(temp, PKCS11_CKA_EC_PARAMS,
+			      &a_ptr, &a_size) || !a_ptr) {
+		EMSG("No EC_PARAMS attribute found in public key");
+		return PKCS11_CKR_ATTRIBUTE_TYPE_INVALID;
+	}
+	tee_size = ec_params2tee_keysize(a_ptr, a_size);
+	if (!tee_size)
+		return PKCS11_CKR_ATTRIBUTE_TYPE_INVALID;
+	tee_curve = ec_params2tee_curve(a_ptr, a_size);
+	EMSG("tee_curve:0x%x;tee_size=0x%x\n",tee_curve,tee_size);
+	//TEE_ECC_CURVE_NIST_P256=3 ,tee_size=256
+	if(tee_curve==TEE_ECC_CURVE_NIST_P256 && tee_size==0x100)
+	{
+		x_size = 32UL;
+		y_size = 32UL;
+		psize = 32UL;
+	}
+	else if(tee_curve==TEE_ECC_CURVE_NIST_P384&&tee_size==0x180)
+	{
+		x_size = 48UL;
+		y_size = 48UL;
+		psize = 48UL;
+	}
+	else if(tee_curve==TEE_ECC_CURVE_NIST_P521&&tee_size==0x209)
+	{
+		x_size = 66UL;
+		y_size = 66UL;
+		psize = 66UL;
+	}
+	else
+	{
+		return PKCS11_CKR_OK;
+	}
+	qsize = 1 + 2 * psize;
+	if (qsize < 0x80) {
+		/* DER short definitive form up to 127 bytes */
+		dersize = qsize + 2;
+		hsize = 2 /* der */ + 1 /* point compression */;
+	} else if (qsize < 0x100) {
+		/* DER long definitive form up to 255 bytes */
+		dersize = qsize + 3;
+		hsize = 3 /* der */ + 1 /* point compression */;
+	} else {
+		EMSG("Too long DER value");
+		rc = PKCS11_CKR_MECHANISM_PARAM_INVALID;
+		return rc;
+	}
+
+	ecpoint = TEE_Malloc(dersize, TEE_MALLOC_FILL_ZERO);
+	if (!ecpoint) {
+		return PKCS11_CKR_DEVICE_MEMORY;
+	}
+
+	if (qsize < 0x80) {
+		/* DER encoding */
+		ecpoint[0] = 0x04;
+		ecpoint[1] = qsize & 0x7f;
+
+		/* Only UNCOMPRESSED ECPOINT is currently supported */
+		ecpoint[2] = 0x04;
+	} else if (qsize < 0x100) {
+		/* DER encoding */
+		ecpoint[0] = 0x04;
+		ecpoint[1] = 0x80 | 0x01; /* long form, one size octet */
+		ecpoint[2] = qsize & 0xFF;
+
+		/* Only UNCOMPRESSED ECPOINT is currently supported */
+		ecpoint[3] = 0x04;
+	}
+
+	poffset = 0;
+	TEE_MemMove(ecpoint + hsize + poffset, x_ptr, x_size);
+
+	poffset = 0;
+	TEE_MemMove(ecpoint + hsize + psize + poffset, y_ptr, y_size);
+
+	rc = add_attribute(out, PKCS11_CKA_EC_POINT, ecpoint, dersize);
+
+	TEE_Free(ecpoint);
+
+	return rc;
+}
+
+enum pkcs11_rc
+create_priv_key_dummy_attributes(struct obj_attrs **out,
+				  struct obj_attrs *temp,
+				  enum processing_func function)
+{
+	enum pkcs11_rc rc = PKCS11_CKR_OK;
+
+	switch (get_key_type(*out)) {
+	case PKCS11_CKK_EC:
+		rc = create_ec_priv_key_dummy_attributes(out, temp, function);
+		break;
+	default:
+		/* no-op */
+		break;
+	}
+
+	return rc;
+}
+#else
+enum pkcs11_rc
+create_priv_key_dummy_attributes(struct obj_attrs **out,
+				  struct obj_attrs *temp,
+				  enum processing_func function)
+{
+	return PKCS11_CKR_OK;
+}
+#endif
 static enum pkcs11_rc
 sanitize_symm_key_attributes(struct obj_attrs **temp,
 			     enum processing_func function)

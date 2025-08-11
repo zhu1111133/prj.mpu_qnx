@@ -38,7 +38,7 @@ int32_t devm_pinctrl_set(int32_t index, const char *state)
 
 	fd = open(PINCTL_NAME, O_RDWR);
 	if (fd == -1) {
-		osal_pr_err("open %s\n", PINCTL_NAME);
+		osal_pr_err("%s open /dev/pinctrl failed, %s\n", __func__, strerror(errno));
 		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 		free(pinctrl_packet);
 		return -EINVAL;
@@ -69,7 +69,43 @@ int32_t devm_pinctrl_set(int32_t index, const char *state)
 	free(pinctrl_packet);
 	return ret;
 }
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+int32_t gpio_pinctrl_request(uint32_t gpio)
+{
+	int32_t fd = -1;
+	int32_t ret;
+	fd = open(PINCTL_NAME, O_RDWR);
+	if (fd == -1) {
+		osal_pr_err("%s open /dev/pinctrl failed, %s\n", __func__, strerror(errno));
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+		return -EINVAL;
+	}
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	ret = ioctl(fd, DCMD_GPIO_PINCTRL_REQ, &gpio);
+	close(fd);
+	return ret;
+}
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+void gpio_pinctrl_free(uint32_t gpio)
+{
+	int32_t fd = -1;
+	fd = open(PINCTL_NAME, O_RDWR);
+	if (fd == -1) {
+		osal_pr_err("%s open /dev/pinctrl failed, %s\n", __func__, strerror(errno));
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+		return;
+	}
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	ioctl(fd, DCMD_GPIO_PINCTRL_FREE, &gpio);
+	close(fd);
+}
 // int32_t pinctrl_select_state(const char *state)
 // {
 // 	int32_t ret = 0;

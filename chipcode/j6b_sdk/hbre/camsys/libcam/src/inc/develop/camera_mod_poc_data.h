@@ -41,6 +41,7 @@ typedef struct poc_info_s {
 	uint32_t bus_num;
 	uint32_t poc_addr;
 #ifdef CAM_CONFIG_INFO_LEGACY_COMPATIBLE
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 	uint32_t gpio_num;
 	int32_t gpio_pin[GPIO_NUMBER];
 	int32_t gpio_level[GPIO_NUMBER];

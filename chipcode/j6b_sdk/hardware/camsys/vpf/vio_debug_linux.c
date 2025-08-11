@@ -108,7 +108,7 @@ static ssize_t vpf_fps_store(struct device *dev,
 	vpf_dev = (struct hobot_vpf_dev *)vdevice->ip_dev;
 	vpf_dev->flowid_mask = (u32)simple_strtoul(buf, NULL, 0);
 	if (vpf_dev->flowid_mask == 0u)
-		vpf_dev->flowid_mask = ((u32)1u << VIO_MAX_STREAM) - 1u;
+		vpf_dev->flowid_mask = VIO_STREAM_MASK;
 
 	return (ssize_t)len;
 }
@@ -875,7 +875,7 @@ static s32 vpf_fmgr_stats_show(struct seq_file *s, void *unused)
 	u32 i;
 
 	for (i = 0; i < VIO_MAX_STREAM; i++) {
-		len = vio_fmgr_stats(buf, TMP_BUF, i, (u32)1u << i);
+		len = vio_fmgr_stats(buf, TMP_BUF, i, (u64)1u << i);
 		if (len != 0) {
 			seq_printf(s, "%s", buf);
 			(void)memset(buf, 0, TMP_BUF);
@@ -990,6 +990,73 @@ static const struct file_operations vio_stats_fops = {
 /**
  * @NO{S09E05C03}
  * @ASIL{B}
+ * @brief The function show vio chain path information;
+ * @param[in] *s: point to struct seq_file instance;
+ * @param[in] *unused: unused pointer;
+ * @retval "= 0": success
+ * @retval "< 0": failure
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static s32 vpf_fps_snapshot_show(struct seq_file *s, void *unused)
+{
+	char buf[TMP_BUF];
+	s32 len = 0;
+	u32 i;
+
+	for (i = 0; i < VIO_MAX_STREAM; i++) {
+		len = vio_fps_snapshot(buf, TMP_BUF, (u64)1u << i);
+		if (len != 0) {
+			seq_printf(s, "%s", buf);
+			(void)memset(buf, 0, TMP_BUF);
+		}
+	}
+	return 0;
+}
+
+/**
+ * @NO{S09E05C03}
+ * @ASIL{B}
+ * @brief Open function of sys node;
+ * @param[in] *devinode: point to struct inode instance;
+ * @param[in] *file: point to struct file instance;
+ * @retval "= 0": success
+ * @retval "< 0": failure
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static s32 vpf_fps_snapshot_open(struct inode *devinode, struct file *devfile)
+{
+	return single_open(devfile, vpf_fps_snapshot_show, devinode->i_private);
+}
+
+/**
+ * Purpose: vio_stats node file operations
+ * Value: NA
+ * Range: vio_debug_linux.c
+ * Attention: NA
+ */
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
+static const struct file_operations fps_snapshot_fops = {
+	.open = vpf_fps_snapshot_open,
+	.read = seq_read,
+	.llseek = seq_lseek,
+	.release = single_release,
+};
+
+/**
+ * @NO{S09E05C03}
+ * @ASIL{B}
  * @brief Create sys node;
  * @param[in] *vpf_dev: point to struct hobot_vpf_dev instance;
  * @retval "= 0": success
@@ -1024,6 +1091,16 @@ s32 vpf_create_debug_file(struct hobot_vpf_dev *vpf_dev)
 						vpf_dev->osdev.debug_root,
 						(void *)vpf_dev, &vio_stats_fops);
 	if (IS_ERR(vpf_dev->osdev.debug_file_vio_stats)) {
+		debugfs_remove_recursive(vpf_dev->osdev.debug_file_fmgr_stats);
+		debugfs_remove_recursive(vpf_dev->osdev.debug_root);
+		return (s32)PTR_ERR(vpf_dev->osdev.debug_file_vio_stats);
+	}
+
+	vpf_dev->osdev.debug_file_fps = debugfs_create_file("fps", 0664,
+						vpf_dev->osdev.debug_root,
+						(void *)vpf_dev, &fps_snapshot_fops);
+	if (IS_ERR(vpf_dev->osdev.debug_file_fps)) {
+		debugfs_remove_recursive(vpf_dev->osdev.debug_file_vio_stats);
 		debugfs_remove_recursive(vpf_dev->osdev.debug_file_fmgr_stats);
 		debugfs_remove_recursive(vpf_dev->osdev.debug_root);
 		return (s32)PTR_ERR(vpf_dev->osdev.debug_file_vio_stats);

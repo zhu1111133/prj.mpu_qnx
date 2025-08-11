@@ -19,6 +19,7 @@
 
 
 #define MAX_STH_OUTPUT_BUF 32u
+#define VIO_PIPE_LINE_ID_RESERVED 0x5a5a00
 struct sth_contex {
 	uint32_t status;
 	uint32_t pid;
@@ -330,7 +331,6 @@ int32_t hb_videostitch_init(void)
 {
 	int32_t ret;
 	vflow_entity_t *vflow = NULL;
-
 	if (g_sth_ctx.status != (uint32_t)STH_FREE && g_sth_ctx.status != (uint32_t)STH_DEINITED) {
 		if (g_sth_ctx.pid == (uint32_t)getpid()) {
 			vio_dbg("already init, status = %d\n", g_sth_ctx.status);
@@ -339,7 +339,8 @@ int32_t hb_videostitch_init(void)
 	}
 	memset(&g_sth_ctx, 0x0, sizeof(struct sth_contex));
 	/*@beginnote init stitch device node*/
-	ret = hbn_vflow_create(&g_sth_ctx.vflow_fd);
+	g_sth_ctx.vflow_fd = VIO_PIPE_LINE_ID_RESERVED;
+	ret = hbn_vflow_create(&g_sth_ctx.vflow_fd); //Allocate from the reserved flow id
 	vflow = magic_fd_trans_vflow((uint32_t)g_sth_ctx.vflow_fd);
 	if (ret != 0 || vflow == NULL) {
 		vio_err("create vflow faild, ret = %d", ret);
@@ -348,6 +349,7 @@ int32_t hb_videostitch_init(void)
 
 	ret = hbn_vnode_open(HB_STITCH, 0, -1, &g_sth_ctx.vnode_fd);
 	if (ret != 0) {
+		hbn_vflow_destroy(g_sth_ctx.vflow_fd);
 		vio_err("open stitch vnode faild, ret = %d", ret);
 		if (ret == -HBN_STATUS_STH_INVALID_VERSION)
 			return -HB_VPS_VIDEOSTITCH_VERSION_MISMATCH;
@@ -355,6 +357,8 @@ int32_t hb_videostitch_init(void)
 	}
 	ret = hbn_vflow_add_vnode(vflow->magic_id, g_sth_ctx.vnode_fd);
 	if (ret != 0) {
+		hbn_vnode_close(g_sth_ctx.vnode_fd);
+		hbn_vflow_destroy(g_sth_ctx.vflow_fd);
 		vio_err("vflow add stitch vnode faild, ret = %d", ret);
 		return -HB_VPS_VIDEOSTITCH_NODE_OPEN_FAILD;
 	}
@@ -650,7 +654,7 @@ static int32_t hb_sth_update_cfg(uint32_t roi_num, const roi_cfg_t *roi_cfg)
  * @ASIL{B}
  * @brief using external buf to trigger stitch processing
  * @param[in] *src_img: point to input frameinfo_t instance
- * @param[in] *out_img: point to out frameinfo_t instance
+ * @param[out] *out_img: point to out frameinfo_t instance
  * @retval "= 0": success
  * @retval "< 0": failure
  * @param[out] None

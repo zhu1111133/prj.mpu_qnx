@@ -77,6 +77,48 @@ static int env_scsi_save(void)
 }
 #endif /* CONFIG_CMD_SAVEENV */
 
+#ifdef CONFIG_CMD_ERASEENV
+static inline int erase_env(struct blk_desc *scsi, unsigned long size,
+			    unsigned long offset)
+{
+	uint blk_start, blk_cnt, n;
+
+	blk_start = ALIGN(offset, scsi->blksz) / scsi->blksz;
+	blk_cnt   = ALIGN(size, scsi->blksz) / scsi->blksz;
+
+	n = blk_derase(scsi, blk_start, blk_cnt);
+	printf("%d blocks erased: %s\n", n, (n == blk_cnt) ? "OK" : "ERROR");
+
+	return (n == blk_cnt) ? 0 : -1;
+}
+
+static int env_scsi_erase(void)
+{
+	struct blk_desc *scsi = NULL;
+	int env_scsi;
+
+	if (scsi_scan(false))
+		return 1;
+
+	env_scsi = scsi_get_env_dev();
+
+	scsi = blk_get_devnum_by_type(IF_TYPE_SCSI, env_scsi);
+	if (scsi == NULL) {
+		printf("Unknown SCSI(%d) device for environment!\n",
+		       env_scsi);
+		return 1;
+	}
+
+	if (erase_env(scsi, CONFIG_ENV_SIZE, CONFIG_ENV_OFFSET)) {
+		puts("failed\n");
+		return 1;
+	}
+
+	puts("done\n");
+	return 0;
+}
+#endif /* CONFIG_CMD_ERASEENV */
+
 static inline int read_env(struct blk_desc *scsi, unsigned long size,
 			   unsigned long offset, void *buffer)
 {
@@ -96,14 +138,17 @@ static int env_scsi_load(void)
 	struct blk_desc *scsi = NULL;
 	int env_scsi;
 
-	if (scsi_scan(false))
+	if (scsi_scan(false)) {
+		env_set_default(NULL, 0);
 		return -EIO;
+	}
 
 	env_scsi = scsi_get_env_dev();
 
 	scsi = blk_get_devnum_by_type(IF_TYPE_SCSI, env_scsi);
 	if (scsi == NULL) {
 		printf("Unknown SCSI(%d) device for environment!\n", env_scsi);
+		env_set_default(NULL, 0);
 		return -EIO;
 	}
 
@@ -121,5 +166,6 @@ U_BOOT_ENV_LOCATION(scsi) = {
 	.load		= env_scsi_load,
 #ifndef CONFIG_SPL_BUILD
 	.save		= env_save_ptr(env_scsi_save),
+	.erase		= ENV_ERASE_PTR(env_scsi_erase),
 #endif
 };

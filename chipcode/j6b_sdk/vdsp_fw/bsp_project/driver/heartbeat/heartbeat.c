@@ -71,7 +71,7 @@ static int32_t hb_heartbeat_func(void *arg, int32_t unused)
 	int32_t ret = 0;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	struct heartbeat_cxt_t *cxt = (struct heartbeat_cxt_t*)arg;
-	const char *rpmsg_server_name = "dcore0_acore_heart";
+	const char *rpmsg_server_name = "dcore%d_acore_heart";
 
 	ret = hb_rpmsg_start_server(rpmsg_server_name, RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0,
 		&cxt->rpmsg_hndl);

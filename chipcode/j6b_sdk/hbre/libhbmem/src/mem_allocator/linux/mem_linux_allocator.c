@@ -159,6 +159,7 @@ static int32_t ion_share_and_phys(int32_t fd, ion_user_handle_t handle,
 
 static int32_t ion_cache_invalid(int32_t fd, ion_user_handle_t handle, void *paddr, void *vaddr, size_t len)
 {
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	struct ion_custom_data custom_data = {0};
 	struct ion_phy_data phy_data = {0};
 	int32_t ret;
@@ -189,12 +190,14 @@ static int32_t ion_cache_invalid(int32_t fd, ion_user_handle_t handle, void *pad
 			MEM_TAG, __FUNCTION__, __LINE__, ret);
 		return ret;
 	}
+#endif
 
 	return 0;
 }
 
 static int32_t ion_cache_flush(int32_t fd, ion_user_handle_t handle, void *paddr, void *vaddr, size_t len)
 {
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	struct ion_custom_data custom_data = {0};
 	struct ion_phy_data phy_data = {0};
 	int32_t ret;
@@ -225,6 +228,7 @@ static int32_t ion_cache_flush(int32_t fd, ion_user_handle_t handle, void *paddr
 			MEM_TAG, __FUNCTION__, __LINE__, ret);
 		return ret;
 	}
+#endif
 
 	return 0;
 }
@@ -374,6 +378,47 @@ static uint32_t mem_get_ion_heap_mask(int64_t flags)
 	return heap_mask;
 }
 
+/**
+ * @NO{S21E04C02U}
+ * @ASIL{B}
+ * @brief get the heap type mask id
+ *
+ * @param[in] flags: the heap flag
+ *
+ * @retval ">=0": succeed
+ * @retval "<0": failed
+ *
+ * @data_read None
+ * @data_updated None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+int32_t mem_get_ion_heap_mask_id(uint64_t flags)
+{
+	int32_t heap_mask_id;
+
+	if ((uint64_t)flags == (uint64_t)HB_MEM_USAGE_PRIV_HEAP_DMA) {/* PRQA S 2995,2991 */
+		heap_mask_id = (int32_t)ION_HEAP_TYPE_DMA;
+	} else if (((uint64_t)flags & (uint64_t)HB_MEM_USAGE_PRIV_HEAP_RESERVED) != 0ULL) {
+		heap_mask_id = (int32_t)ION_HEAP_TYPE_CARVEOUT;
+	} else if (((uint64_t)flags & (uint64_t)HB_MEM_USAGE_PRIV_HEAP_SRAM) != 0ULL) {
+		heap_mask_id = (int32_t)ION_HEAP_TYPE_CUSTOM;
+	} else if (((uint64_t)flags & (uint64_t)HB_MEM_USAGE_PRIV_HEAP_2_RESERVED) != 0ULL) {
+		heap_mask_id = (int32_t)ION_HEAP_TYPE_CMA_RESERVED;
+	} else if (((uint64_t)flags & (uint64_t)HB_MEM_USAGE_PRIV_HEAP_SRAM_LIMIT) != 0ULL) {
+		heap_mask_id = (int32_t)ION_HEAP_TYPE_SRAM_LIMIT;
+	} else if (((uint64_t)flags & (uint64_t)HB_MEM_USAGE_PRIV_HEAP_INLINE_ECC) != 0ULL) {
+		heap_mask_id = (int32_t)ION_HEAP_TYPE_INLINE_ECC;
+	} else {
+		heap_mask_id = -1;
+	}
+
+	return heap_mask_id;
+}
+
 // TODO realize the ion flag to flags
 /**
  * @NO{S21E04C02U}
@@ -436,6 +481,10 @@ static uint32_t mem_get_ion_flag(int64_t flags)
 
 	if ((user_flags & (uint64_t)HB_MEM_USAGE_MEM_POOL) != 0ULL) {
 		alloc_flags |= (uint32_t)ION_FLAG_USE_POOL;
+	}
+
+	if ((user_flags & (uint64_t)HB_MEM_USAGE_SG) != 0ULL) {
+		alloc_flags |= (uint32_t)ION_FLAG_USE_SG;
 	}
 
 	// alloc flag's high 16 bit meaning:
@@ -1249,6 +1298,27 @@ int32_t mem_osal_get_ycbcr_info(hb_mem_graphic_buf_t *in_buf,
 			*luma_size = (size_t)width * (size_t)height;
 			*planes = 1;
 			break;
+		case (int32_t)MEM_PIX_FMT_YUV420P_10_8_8:
+		case (int32_t)MEM_PIX_FMT_YUV420P_12_8_8:
+			width = (0 != stride) ? stride : (w * 2);
+			*luma_size = (size_t)width * (size_t)height;
+			*chroma_size = *luma_size / 8ULL;
+			*planes = 3;
+			break;
+		case (int32_t)MEM_PIX_FMT_NV12_10_8_8:
+		case (int32_t)MEM_PIX_FMT_NV12_12_8_8:
+			width = (0 != stride) ? stride : (w * 2);
+			*luma_size = (size_t)width * (size_t)height;
+			*chroma_size = *luma_size / 4ULL;
+			*planes = 2;
+			break;
+		case (int32_t)MEM_PIX_FMT_NV16_10_8_8:
+		case (int32_t)MEM_PIX_FMT_NV16_12_8_8:
+			width = (0 != stride) ? stride : (w * 2);
+			*luma_size = (size_t)width * (size_t)height;
+			*chroma_size = *luma_size / 2ULL;
+			*planes = 2;
+			break;
 		default:
 			*luma_size = 0;
 			*planes = 0;
@@ -1632,8 +1702,11 @@ int32_t mem_osal_alloc_graph_buf(int32_t fd, hb_mem_graphic_buf_t *in_buf,
 	} else if (format <= (int32_t)MEM_PIX_FMT_YUV400) {
 		ret = mem_alloc_yuv_buf(fd, in_buf, buf,
 				handle0, handle1, handle2);
-	} else {
+	} else if (format <= (int32_t)MEM_PIX_FMT_RAW24) {
 		ret = mem_alloc_raw_buf(fd, in_buf, buf,
+				handle0, handle1, handle2);
+	} else {
+		ret = mem_alloc_yuv_buf(fd, in_buf, buf,
 				handle0, handle1, handle2);
 	}
 
@@ -1841,7 +1914,7 @@ int32_t mem_osal_invalidate_buf(int32_t fd, mem_osal_alloc_handle_t *handle,
 
 	ret = ion_cache_invalid(fd, new_handle->hb_ion_handle,
 			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
-			(void *)phys_addr, (void *)virt_addr, len);
+			(void *)phys_addr, (void *)new_handle->flag, len);
 	if (ret != 0) {
 		ret = errno;
 		MEMLOG(ERR, "%s <%s:%d> Fail to invalidate memory(%s).\n",
@@ -1896,7 +1969,7 @@ int32_t mem_osal_flush_buf(int32_t fd, mem_osal_alloc_handle_t *handle,
 
 	ret = ion_cache_flush(fd, new_handle->hb_ion_handle,
 			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
-			(void *)phys_addr, (void *)virt_addr, len);
+			(void *)phys_addr, (void *)new_handle->flag, len);
 	if (ret != 0) {
 		ret = errno;
 		MEMLOG(ERR, "%s <%s:%d> Fail to flush memory(%s).\n",
@@ -2300,9 +2373,11 @@ int32_t mem_osal_inc_graph_buf_consume_cnt(int32_t fd, hb_mem_graphic_buf_t * bu
 			&planes, &luma_size, &total_size);
 	} else if ((buf_format >= (int32_t)MEM_PIX_FMT_YUV420P) && (buf_format <= (int32_t)MEM_PIX_FMT_YUV400)){
 		(void)mem_osal_get_ycbcr_info(buf, &planes, &luma_size, &chroma_size, &total_size);
-	} else {
+	} else if ((buf_format >= (int32_t)MEM_PIX_FMT_RAW8) && (buf_format <= (int32_t)MEM_PIX_FMT_RAW24)) {
 		(void)mem_osal_get_raw_info(buf->width, buf->height, buf_format, buf->stride, buf->vstride,
 			&planes, &luma_size, &total_size);
+	} else {
+		(void)mem_osal_get_ycbcr_info(buf, &planes, &luma_size, &chroma_size, &total_size);
 	}
 	if ((planes == 0) || (luma_size == 0ULL)) {
 		MEMLOG(ERR, "%s <%s:%d> Invalid format %d(planes=%d or luma_size=%llu).\n",
@@ -2362,9 +2437,11 @@ static int32_t mem_get_graph_buf_image_info(hb_mem_graphic_buf_t * buf, int32_t 
 			planes, luma_size, total_size);
 	} else if ((buf->format >= (int32_t)MEM_PIX_FMT_YUV420P) && (buf->format <= (int32_t)MEM_PIX_FMT_YUV400)){
 		(void)mem_osal_get_ycbcr_info(buf, planes, luma_size, chroma_size, total_size);
-	} else {
+	} else if ((buf->format >= (int32_t)MEM_PIX_FMT_RAW8) && (buf->format <= (int32_t)MEM_PIX_FMT_RAW24)) {
 		(void)mem_osal_get_raw_info(buf->width, buf->height, buf->format, buf->stride, buf->vstride,
 			planes, luma_size, total_size);
+	} else {
+		(void)mem_osal_get_ycbcr_info(buf, planes, luma_size, chroma_size, total_size);
 	}
 	if ((*planes == 0) || (*luma_size == 0ULL)) {
 		MEMLOG(ERR, "%s <%s:%d> Invalid format %d(planes=%d or luma_size=%llu).\n",
@@ -4251,63 +4328,140 @@ int32_t mem_osal_free_graph_buf_group(int32_t fd, hb_mem_graphic_buf_group_t *bu
 	return ret;
 }
 
-int32_t mem_osal_set_permission(int32_t fd, int32_t share_id,
-		int64_t owner_flags, int64_t group_flags, int64_t other_flags)
+static int32_t mem_ion_set_buf_label(int32_t fd, ion_user_handle_t handle, const char *lable)
 {
-	int32_t ret = 0;
-	uint32_t ion_owner_flags = 0, ion_group_flags = 0, ion_other_flags = 0;
+	int32_t ret;
 
-	ion_owner_flags = mem_get_ion_flag(owner_flags);
-	ion_group_flags = mem_get_ion_flag(group_flags);
-	ion_other_flags = mem_get_ion_flag(other_flags);
-
-	struct ion_permission_data data = {
-		.share_id = share_id,
-		.owner_flags = ion_owner_flags,
-		.group_flags = ion_group_flags,
-		.other_flags = ion_other_flags,
+	struct ion_buffer_label_data data = {
+		.handle = handle,
 	};
 
-	ret = ioctl(fd, ION_IOC_PERMISSION_SET, (void *)&data);/* PRQA S 4513 */
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	(void)strncpy(data.label, lable, ION_LABEL_LEN - 1);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	data.label[ION_LABEL_LEN - 1] = '\0';
+
+	ret = ioctl(fd, ION_IOC_BUF_LABEL_SET, (void *)&data);/* PRQA S 4513 */
 	if (ret < 0) {
-		MEMLOG(ERR, "%s <%s:%d> Fail to do ION_IOC_PERMISSION_SET(ret=%s)!\n",
-			MEM_TAG, __FUNCTION__, __LINE__, strerror(-ret));
-		return ret;
+		ret = -errno;
+		MEMLOG(ERR, "%s <%s:%d> Fail to do ION_IOC_BUF_LABEL_SET(ret=%s)!\n",
+			MEM_TAG, __FUNCTION__, __LINE__, strerror(errno));
 	}
 
 	return ret;
 }
 
-int32_t mem_osal_get_permission(int32_t fd, int32_t share_id, int64_t *permission_flags)
+int32_t mem_osal_set_buf_label(int32_t fd, mem_osal_alloc_handle_t *handle, const char *label)
 {
 	int32_t ret = 0;
-	uint32_t ion_owner_flags = 0, ion_group_flags = 0, ion_other_flags = 0;
+	mem_ion_handle_t *new_handle;
 
-	struct ion_permission_data data = {
-		.share_id = share_id,
+	if ((handle == NULL) || (*handle == 0ULL)) {
+		MEMLOG(ERR, "%s <%s:%d> Invalid NULL ion handle(%p or 0x%llx).\n",
+			MEM_TAG, __FUNCTION__, __LINE__, handle, (handle != NULL) ? *handle : 0ULL);
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+	if (label == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> Invalid NULL label.\n",
+			MEM_TAG, __FUNCTION__, __LINE__);
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	new_handle = (mem_ion_handle_t *) *handle;
+	ret = mem_ion_set_buf_label(fd, new_handle->hb_ion_handle, label);
+	if (ret != 0) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to wait share information(ret=%d).\n",
+			MEM_TAG, __FUNCTION__, __LINE__, ret);
+		ret = HB_MEM_ERR_INVALID_PARAMS;
+	}
+
+	return ret;
+}
+
+static int32_t mem_get_sg_info(int32_t fd, ion_user_handle_t handle, uint64_t *sg_phys_addr,
+			uint64_t *sg_size)
+{
+	int32_t ret;
+
+	struct ion_sg_info_data data = {
+		.handle = handle,
 	};
 
-	ret = ioctl(fd, ION_IOC_PERMISSION_SET, (void *)&data);/* PRQA S 4513 */
+	ret = ioctl(fd, ION_IOC_BUF_SG_INFO_GET, (void *)&data);/* PRQA S 4513 */
 	if (ret < 0) {
-		MEMLOG(ERR, "%s <%s:%d> Fail to do ION_IOC_PERMISSION_SET(ret=%s)!\n",
-			MEM_TAG, __FUNCTION__, __LINE__, strerror(-ret));
+		ret = -errno;
+		MEMLOG(ERR, "%s <%s:%d> Fail to do ION_IOC_BUF_SG_INFO_GET(ret=%s)!\n",
+			MEM_TAG, __FUNCTION__, __LINE__, strerror(errno));
+		return ret;
+	}
+	*sg_phys_addr = data.sec_paddr;
+	*sg_size = data.sec_len;
+
+	return ret;
+}
+
+int32_t osal_mem_get_sg_info(int32_t fd, mem_osal_alloc_handle_t *handle,
+			uint64_t *sg_phys_addr, uint64_t *sg_size)
+{
+	int32_t ret = 0;
+	mem_ion_handle_t *new_handle;
+
+	if ((handle == NULL) || (*handle == 0ULL)) {
+		MEMLOG(ERR, "%s <%s:%d> Invalid NULL ion handle(%p or 0x%llx).\n",
+			MEM_TAG, __FUNCTION__, __LINE__, handle, (handle != NULL) ? *handle : 0ULL);
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+
+	if (sg_phys_addr == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> Invalid sg_phys_addr (%p).\n",
+			MEM_TAG, __FUNCTION__, __LINE__, sg_phys_addr);
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+
+	if (sg_size == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> Invalid sg_size (%p).\n",
+			MEM_TAG, __FUNCTION__, __LINE__, sg_size);
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	new_handle = (mem_ion_handle_t *) *handle;
+	ret = mem_get_sg_info(fd, new_handle->hb_ion_handle, sg_phys_addr, sg_size);
+	if (ret != 0) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to wait share information(ret=%d).\n",
+			MEM_TAG, __FUNCTION__, __LINE__, ret);
+		ret = HB_MEM_ERR_INVALID_PARAMS;
+	}
+
+	return ret;
+}
+
+int32_t osal_mem_get_heap_size(int32_t fd, uint64_t *heap_size, int32_t num)
+{
+	int32_t ret = 0, i = 0;
+
+	if (heap_size == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> invalid heap size ptr!\n",
+			MEM_TAG, __FUNCTION__, __LINE__);
+
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+
+	struct ion_heap_info_data data = {
+		.num = num,
+	};
+
+	ret = ioctl(fd, ION_IOC_HEAP_INFO_GET, (void *)&data);/* PRQA S 4513 */
+	if (ret < 0) {
+		ret = -errno;
+		MEMLOG(ERR, "%s <%s:%d> Fail to do ION_IOC_HEAP_INFO_GET(ret=%s)!\n",
+			MEM_TAG, __FUNCTION__, __LINE__, strerror(errno));
 		return ret;
 	}
 
-	ion_owner_flags = data.owner_flags;
-	ion_group_flags = data.group_flags;
-	ion_other_flags = data.other_flags;
-
-	if (ion_owner_flags != 0U) {
-		mem_get_permission_flags(ion_owner_flags, permission_flags);
-	} else if (ion_group_flags != 0U) {
-		mem_get_permission_flags(ion_group_flags, permission_flags);
-	} else if (ion_other_flags != 0U) {
-		mem_get_permission_flags(ion_other_flags, permission_flags);
-	} else {
-		MEMLOG(ERR, "%s <%s:%d> invalid permission_flags, owner_flags:0x%x, group_flags:0x%x, other_flags:0x%x!\n",
-			MEM_TAG, __FUNCTION__, __LINE__, ion_owner_flags, ion_group_flags, ion_other_flags);
-		return ret;
+	for (i = 0; i < num; i++) {
+		heap_size[i] = data.heap_size[i];
 	}
 
 	return ret;

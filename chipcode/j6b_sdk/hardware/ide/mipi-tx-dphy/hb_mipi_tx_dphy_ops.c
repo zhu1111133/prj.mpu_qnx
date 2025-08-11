@@ -13,8 +13,12 @@
 
 #include "osal.h"
 #include "hb_mipi_tx_dphy_debug.h"
-#include "hb_mipi_tx_dphy_reg.h"
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 #include "hb_mipi_csi_device_reg.h"
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#include "hb_mipi_csi_device_reg_v4_j6b.h"
+#endif
+#include "hb_mipi_tx_dphy_reg.h"
 #include "hb_mipi_tx_dphy_ops.h"
 #include "hb_mipi_common.h"
 
@@ -872,11 +876,9 @@ static int32_t mipi_csi_tx_dphy_initialize(struct hobot_mipi_tx_dphy_state *ctrl
 	return 0;
 }
 #else
-static void mipi_phy_wrap_write_field(void *reg_base, enum mipi_phy_wrap_field_name field, uint32_t field_value)
+static void mipi_tx_phy_wrap_write_field(void *reg_base, enum mipi_phy_wrap_field_name field, uint32_t field_value)
 {
-#ifndef DEBUG_ONLY
-	uint32_t						val = 0;
-#endif
+	uint32_t val = 0;
 	const struct mipi_reg_field_info_t	*info = NULL;
 
 	if (reg_base == NULL) {
@@ -888,7 +890,7 @@ static void mipi_phy_wrap_write_field(void *reg_base, enum mipi_phy_wrap_field_n
 		return;
 	}
 
-	info = &mipi_phy_wrap_fields[field];
+	info = &mipi_tx_phy_wrap_fields[field];
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
@@ -898,6 +900,156 @@ static void mipi_phy_wrap_write_field(void *reg_base, enum mipi_phy_wrap_field_n
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18_4_02
 	mipi_write_field(reg_base, info->reg_offset, info->field_offset, info->field_length, field_value);
 }
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_02
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS],  ## violation reason SYSSW_V_8.4_01
+uint32_t mipi_tx_phy_wrap_read_field(void *reg_base, enum mipi_phy_wrap_field_name field)
+{
+	uint32_t	val = 0;
+	const struct mipi_reg_field_info_t *info = NULL;
+
+	if (reg_base == NULL) {
+		MIPI_ERR("reg_base is NULL!!");
+		return 0;
+	}
+	if (field >= MIPI_PHY_WRAP_REG_FIELD_CNT) {
+		MIPI_ERR("Unsupported field enum: %d", field);
+		return 0;
+	}
+
+	info = &mipi_tx_phy_wrap_fields[field];
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18_4_02
+	mipi_read_field(reg_base, info->reg_offset, info->field_offset, info->field_length);
+
+	return val;
+}
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_02
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS],  ## violation reason SYSSW_V_8.4_01
+void mipi_tx_phy_wrap_write_reg(void *reg_base, enum mipi_phy_wrap_reg_name reg, uint32_t value)
+{
+	if (reg_base == NULL) {
+		MIPI_ERR("reg_base is NULL!!");
+		return;
+	}
+	if (reg >= MIPI_PHY_WRAP_REG_CNT) {
+		MIPI_ERR("Unsupported reg enum: %d", reg);
+		return;
+	}
+
+	MIPI_DBG("Set register base[0x%p] offset[0x%x] val[0x%x]", reg_base,
+		mipi_tx_phy_wrap_regs[reg].offset, value);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18_4_02
+	mipi_write_reg(reg_base, mipi_tx_phy_wrap_regs[reg].offset, value);
+}
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_02
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS],  ## violation reason SYSSW_V_8.4_01
+uint32_t mipi_tx_phy_wrap_read_reg(void *reg_base, enum mipi_phy_wrap_reg_name reg)
+{
+	uint32_t val = 0;
+
+	if (reg_base == NULL) {
+		MIPI_ERR("reg_base is NULL!!");
+		return 0;
+	}
+	if (reg >= MIPI_PHY_WRAP_REG_CNT) {
+		MIPI_ERR("Unsupported reg enum: %d", reg);
+		return 0;
+	}
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18_4_02
+	val = mipi_read_reg(reg_base, mipi_tx_phy_wrap_regs[reg].offset);
+
+	return val;
+}
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+uint8_t mipi_tx_dphy_testdata_read(void *regbase, uint16_t testcode)
+{
+	uint32_t      regv = 0;
+
+	mipi_tx_phy_wrap_write_reg(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0,
+				DPHY_TEST_CLK_RESETN); /*set testclk to low*/
+	mipi_tx_phy_wrap_write_reg(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL1,
+				DPHY_TEST_EN_RESETN); /*set testen to low*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL1_F_REG_MIPI_TX0_TESTEN,
+				  EN_WRITEADDR); /*set testen to high*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0_F_REG_MIPI_TX0_TESTCLK,
+				  TEST_CLK_HIGH); /*set testclk to high*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL1_F_REG_MIPI_TX0_TESTIN,
+				  0x00); /*place 0x00 in testdin*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0_F_REG_MIPI_TX0_TESTCLK,
+				  TEST_CLK_LOW); /*set testclk to low*/
+	mipi_tx_phy_wrap_write_reg(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL1,
+				DPHY_TEST_EN_RESETN); /*set testen to low*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL1_F_REG_MIPI_TX0_TESTIN,
+				  BIT_15_8(testcode)); /*place testcode 4-bit MSBs in testdin*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0_F_REG_MIPI_TX0_TESTCLK,
+				  TEST_CLK_HIGH); /*set testclk to high*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0_F_REG_MIPI_TX0_TESTCLK,
+				  TEST_CLK_LOW); /*set testclk to low*/
+
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL1_F_REG_MIPI_TX0_TESTEN,
+				  EN_WRITEADDR); /*set testen to high*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0_F_REG_MIPI_TX0_TESTCLK,
+				  TEST_CLK_HIGH); /*set testclk to high*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL1_F_REG_MIPI_TX0_TESTIN,
+				  BIT_7_0(testcode)); /*place testcode 8-bit LSBs in testdin*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0_F_REG_MIPI_TX0_TESTCLK,
+				  TEST_CLK_LOW); /*set testclk to low*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL1_F_REG_MIPI_TX0_TESTEN,
+				  EN_WRITEDATA); /*set testen to low*/
+
+	regv = mipi_tx_phy_wrap_read_field(regbase,
+					MIPI_PHY_WRAP_R_TX0_TEST_CTRL1_F_REG_MIPI_TX0_TESTOUT); /*read testout*/
+	return regv;
+}
+
+void mipi_tx_dphy_testdata(void *regbase, uint16_t testcode, uint8_t testdata)
+{
+
+	mipi_tx_phy_wrap_write_reg(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0,
+				DPHY_TEST_CLK_RESETN); /*set testclk to low*/
+	mipi_tx_phy_wrap_write_reg(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL1,
+				DPHY_TEST_EN_RESETN); /*set testen to low*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL1_F_REG_MIPI_TX0_TESTEN,
+				  EN_WRITEADDR); /*set testen to high*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0_F_REG_MIPI_TX0_TESTCLK,
+				  TEST_CLK_HIGH); /*set testclk to high*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL1_F_REG_MIPI_TX0_TESTIN,
+				  0x00); /*place 0x00 in testdin*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0_F_REG_MIPI_TX0_TESTCLK,
+				  TEST_CLK_LOW); /*set testclk to low*/
+	mipi_tx_phy_wrap_write_reg(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL1,
+				DPHY_TEST_EN_RESETN); /*set testen to low*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL1_F_REG_MIPI_TX0_TESTIN,
+				  BIT_15_8(testcode)); /*place testcode 4-bit MSBs in testdin*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0_F_REG_MIPI_TX0_TESTCLK,
+				  TEST_CLK_HIGH); /*set testclk to high*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0_F_REG_MIPI_TX0_TESTCLK,
+				  TEST_CLK_LOW); /*set testclk to low*/
+
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL1_F_REG_MIPI_TX0_TESTEN,
+				  EN_WRITEADDR); /*set testen to high*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0_F_REG_MIPI_TX0_TESTCLK,
+				  TEST_CLK_HIGH); /*set testclk to high*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL1_F_REG_MIPI_TX0_TESTIN,
+				  BIT_7_0(testcode)); /*place testcode 8-bit LSBs in testdin*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0_F_REG_MIPI_TX0_TESTCLK,
+				  TEST_CLK_LOW); /*set testclk to low*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL1_F_REG_MIPI_TX0_TESTEN,
+				  EN_WRITEDATA); /*set testen to low*/
+
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL1_F_REG_MIPI_TX0_TESTIN,
+				  BIT_7_0(testdata)); /*place testdata in testdin*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0_F_REG_MIPI_TX0_TESTCLK,
+				  TEST_CLK_HIGH); /*set testclk to high*/
+	mipi_tx_phy_wrap_write_field(regbase, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0_F_REG_MIPI_TX0_TESTCLK,
+				  TEST_CLK_LOW); /*set testclk to low*/
+	MIPI_DBG("dphy write 0x%04x 0x%02x", testcode, testdata);
+}
+#endif
+
 //#define MIPI_PHY_WRAP_R_TX0_FREQRANGE 0x110
 //#define MIPI_PHY_WRAP_R_TX1_FREQRANGE 0x114
 static void mipi_tx_dphy_set_freqrange_ops(uint8_t id, void *phy_wrap_virt_base, uint8_t mod, uint16_t rng)
@@ -905,15 +1057,19 @@ static void mipi_tx_dphy_set_freqrange_ops(uint8_t id, void *phy_wrap_virt_base,
 	const uint32_t cfgclk_fields[] = {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		MIPI_PHY_WRAP_R_TX0_FREQRANGE_F_REG_MIPI_TX0_CFGCLKFREQRANGE,
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		MIPI_PHY_WRAP_R_TX1_FREQRANGE_F_REG_MIPI_TX1_CFGCLKFREQRANGE
+#endif
 	};
 
 	const uint32_t hsfreq_fields[] = {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		MIPI_PHY_WRAP_R_TX0_FREQRANGE_F_REG_MIPI_TX0_HSFREQRANGE,
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		MIPI_PHY_WRAP_R_TX1_FREQRANGE_F_REG_MIPI_TX1_HSFREQRANGE
+#endif
 	};
 
 #ifdef DEBUG_ONLY
@@ -924,14 +1080,14 @@ static void mipi_tx_dphy_set_freqrange_ops(uint8_t id, void *phy_wrap_virt_base,
 	switch (mod) {
 	case MIPI_TX_CFGCLKFREQRANGE:
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, cfgclk_fields[id], rng);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, cfgclk_fields[id], rng);
 		break;
 	case MIPI_TX_HSFREQRANGE:
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, hsfreq_fields[id], rng);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, hsfreq_fields[id], rng);
 		break;
 	default:
-		mipi_tx_wrn(id, "dphy mipi module %d not supported", mod);
+		MIPI_WARN("dphy mipi module %d not supported", mod);
 		break;
 	}
 }
@@ -1074,7 +1230,7 @@ static uint32_t mipi_tx_dphy_clk_range(uint8_t id, uint32_t mipiclk)
 			break;
 	}
 	if ((delta == (int32_t)DELTA_MAX) || ((int32_t)index == PLL_SEL_TABLE_SIZE)) {
-		mipi_tx_wrn(id, "txdphy mipi clock %d not supported", mipiclk);
+		MIPI_WARN("txdphy mipi clock %d not supported", mipiclk);
 	} else {
 		MIPI_INFO("txdphy finally pll div mipiclk: %d, selected clk: %d - %d, range value: %d, default: %d",
 					mipiclk, g_pll_sel_table[index].low, g_pll_sel_table[index].high,
@@ -1106,6 +1262,8 @@ static int32_t mipi_tx_dphy_wait_srcal_done(void *ctrl_data)
 			MIPI_INFO("[P%d]slewrate calibration done", ctrl->ctrl_port);
 			set_cb(ctrl->ctrl_port, ctrl->ctrl_base, REGS_TX_PLL_17, TX_PLL_PROP_CNTRL);
 			return 0;
+		} else {
+			MIPI_WARN("[P%d]slewrate calibration failed val=%x, retry %d", ctrl->ctrl_port, val, ncount);
 		}
 		ncount++;
 		osal_msleep(MIPI_DPHY_SLEWRATE_CAL_TIMEOUT);
@@ -1159,47 +1317,69 @@ static int32_t mipi_tx_dphy_initialize_ops(struct hobot_mipi_tx_dphy_state *ctrl
 
 	const uint32_t vco_cntrl_fields[] = {
 		(uint32_t)MIPI_PHY_WRAP_R_TX0_SECOND_CNTRL_F_REG_MIPI_TX0_VCO_CNTRL,
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		(uint32_t)MIPI_PHY_WRAP_R_TX1_SECOND_CNTRL_F_REG_MIPI_TX1_VCO_CNTRL
+#endif
 	};
 	const uint32_t cpbias_cntrl_fields[] = {
 		(uint32_t)MIPI_PHY_WRAP_R_TX0_FIRST_CNTRL_OBS_F_REG_MIPI_TX0_CPBIAS_CNTRL_OBS,
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		(uint32_t)MIPI_PHY_WRAP_R_TX1_FIRST_CNTRL_OBS_F_REG_MIPI_TX1_CPBIAS_CNTRL_OBS
+#endif
 	};
 	const uint32_t gmp_cntrl_fields[] = {
 		(uint32_t)MIPI_PHY_WRAP_R_TX0_FIRST_CNTRL_OBS_F_REG_MIPI_TX0_GMP_CNTRL_OBS,
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		(uint32_t)MIPI_PHY_WRAP_R_TX1_FIRST_CNTRL_OBS_F_REG_MIPI_TX1_GMP_CNTRL_OBS
+#endif
 	};
 	const uint32_t int_cntrl_fields[] = {
 		(uint32_t)MIPI_PHY_WRAP_R_TX0_FIRST_CNTRL_OBS_F_REG_MIPI_TX0_INT_CNTRL_OBS,
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		(uint32_t)MIPI_PHY_WRAP_R_TX1_FIRST_CNTRL_OBS_F_REG_MIPI_TX1_INT_CNTRL_OBS
+#endif
 	};
 	const uint32_t prop_cntrl_fields[] = {
 		(uint32_t)MIPI_PHY_WRAP_R_TX0_SECOND_CNTRL_F_REG_MIPI_TX0_PROP_CNTRL,
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		(uint32_t)MIPI_PHY_WRAP_R_TX1_SECOND_CNTRL_F_REG_MIPI_TX1_PROP_CNTRL
+#endif
 	};
 	const uint32_t pll_m_fields[] = {
 		(uint32_t)MIPI_PHY_WRAP_R_TX0_PARAM_F_REG_MIPI_TX0_M,
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		(uint32_t)MIPI_PHY_WRAP_R_TX1_PARAM_F_REG_MIPI_TX1_M
+#endif
 	};
 	const uint32_t pll_n_fields[] = {
 		(uint32_t)MIPI_PHY_WRAP_R_TX0_PARAM_F_REG_MIPI_TX0_N,
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		(uint32_t)MIPI_PHY_WRAP_R_TX1_PARAM_F_REG_MIPI_TX1_N
+#endif
 	};
 	const uint32_t shadow_contrl_fields[] = {
 		(uint32_t)MIPI_PHY_WRAP_R_TX0_INPUT_MISC_F_REG_MIPI_TX0_PLL_SHADOW_CONTROL,
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		(uint32_t)MIPI_PHY_WRAP_R_TX1_INPUT_MISC_F_REG_MIPI_TX1_PLL_SHADOW_CONTROL
+#endif
 	};
 	const uint32_t shadow_clear_fields[] = {
 		(uint32_t)MIPI_PHY_WRAP_R_TX0_INPUT_MISC_F_REG_MIPI_TX0_SHADOW_CLEAR,
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		(uint32_t)MIPI_PHY_WRAP_R_TX1_INPUT_MISC_F_REG_MIPI_TX1_SHADOW_CLEAR
+#endif
 	};
 	const uint32_t updatepll_fields[] = {
 		(uint32_t)MIPI_PHY_WRAP_R_TX0_INPUT_MISC_F_REG_MIPI_TX0_UPDATE_PLL,
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		(uint32_t)MIPI_PHY_WRAP_R_TX1_INPUT_MISC_F_REG_MIPI_TX1_UPDATE_PLL
+#endif
 	};
 	const uint32_t clksel_fields[] = {
 		(uint32_t)MIPI_PHY_WRAP_R_TX0_INPUT_MISC_F_REG_MIPI_TX0_CLKSEL,
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		(uint32_t)MIPI_PHY_WRAP_R_TX1_INPUT_MISC_F_REG_MIPI_TX1_CLKSEL
+#endif
 	};
 	if (NULL == ctrl->set_cb || NULL == ctrl->get_cb) {
 		osal_pr_err("cb is NULL!");
@@ -1217,11 +1397,11 @@ static int32_t mipi_tx_dphy_initialize_ops(struct hobot_mipi_tx_dphy_state *ctrl
 
 	if (tx_fixed_lane_rate) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, shadow_contrl_fields[id], 1);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, shadow_contrl_fields[id], 1);
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, clksel_fields[id], 1);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, clksel_fields[id], 1);
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, shadow_clear_fields[id], 0);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, shadow_clear_fields[id], 0);
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		for (i = 0; i < ARRAY_SIZE(tx_dphy_fixed_param); i++) {
 			if (tx_dphy_fixed_param[i].bitrate == tx_fixed_lane_rate) {
@@ -1239,9 +1419,11 @@ static int32_t mipi_tx_dphy_initialize_ops(struct hobot_mipi_tx_dphy_state *ctrl
 
 		mipi_tx_dphy_set_freqrange(ctrl, phy_wrap_virt_base, MIPI_TX_CFGCLKFREQRANGE, CFGCLK_DEFAULT);
 		if (id == 0u) {
-			mipi_phy_wrap_write_field(phy_wrap_virt_base, MIPI_PHY_WRAP_R_TX0_INPUT_MISC_F_REG_MIPI_TX0_WAKEUPPLL, 1);
+			mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, MIPI_PHY_WRAP_R_TX0_INPUT_MISC_F_REG_MIPI_TX0_WAKEUPPLL, 1);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		} else {
-			mipi_phy_wrap_write_field(phy_wrap_virt_base, MIPI_PHY_WRAP_R_TX1_INPUT_MISC_F_REG_MIPI_TX1_WAKEUPPLL, 1);
+			mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, MIPI_PHY_WRAP_R_TX1_INPUT_MISC_F_REG_MIPI_TX1_WAKEUPPLL, 1);
+#endif
 		}
 		for (i = 0; i < tbl_num; i++) {
 			set_cb(id, regbase, tbl[i].reg, tbl[i].val);
@@ -1253,20 +1435,22 @@ static int32_t mipi_tx_dphy_initialize_ops(struct hobot_mipi_tx_dphy_state *ctrl
 	if (outclk <= SRCAL_LANE_RATE_THR) {
 		set_cb(id, regbase, REGS_TX_PLL_17, TX_PLL_PWON_CNTRL);
 	}
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	 else {
+		set_cb(id, regbase, REGS_TX_PLL_17, 0);
+	}
+#endif
 	mipi_tx_dphy_set_freqrange(ctrl, phy_wrap_virt_base, MIPI_TX_CFGCLKFREQRANGE, CFGCLK_DEFAULT);
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10_3_03
 	mipi_tx_dphy_set_freqrange(ctrl, phy_wrap_virt_base, MIPI_TX_HSFREQRANGE, mipi_tx_dphy_clk_range(id, outclk));
-	// if (tx_shadow_control || dsi_tx_shadow_control) {
-	// 	/*Configure the D-PHY frequency range*/
-	// 	mipi_tx_dphy_set_freqrange(id, phy_wrap_virt_base, MIPI_TX_HSFREQRANGE, mipi_tx_dphy_clk_range(id, outclk));
-	// } else {
-	// 	set_cb(id, regbase, REGS_TX_SYS_1, mipi_tx_dphy_clk_range(id, outclk));
-	// 	set_cb(id, regbase, REGS_TX_SYS_0, TX_HS_FREQUENCY_OVR_EN);
-	// }
+
 	if (id == 0u) {
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, MIPI_PHY_WRAP_R_TX0_INPUT_MISC_F_REG_MIPI_TX0_WAKEUPPLL, 1);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, MIPI_PHY_WRAP_R_TX0_INPUT_MISC_F_REG_MIPI_TX0_WAKEUPPLL, 1);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	} else {
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, MIPI_PHY_WRAP_R_TX1_INPUT_MISC_F_REG_MIPI_TX1_WAKEUPPLL, 1);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, MIPI_PHY_WRAP_R_TX1_INPUT_MISC_F_REG_MIPI_TX1_WAKEUPPLL, 1);
+#endif
 	}
 	/* Slew Rate*/
 	if (outclk <= SRCAL_LANE_RATE_THR) {
@@ -1277,6 +1461,9 @@ static int32_t mipi_tx_dphy_initialize_ops(struct hobot_mipi_tx_dphy_state *ctrl
 			sr_range = 1;
 			sr_osc_freq_target = 657;
 		}
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		set_cb(id, regbase, REGS_TX_SLEW_0, 0);
+#endif
 		set_cb(id, regbase, REGS_TX_SLEW_5, OSC_FREQ_TARGET_7_0(sr_osc_freq_target));
 		set_cb(id, regbase, REGS_TX_SLEW_6, OSC_FREQ_TARGET_11_8(sr_osc_freq_target));
 		set_cb(id, regbase, REGS_TX_SLEW_7, TX_SR_SEL_ON(1u) | sr_range);
@@ -1284,58 +1471,67 @@ static int32_t mipi_tx_dphy_initialize_ops(struct hobot_mipi_tx_dphy_state *ctrl
 		for (i = 0; i < MAX_OF_PHY_LANES - cfg->lanemode; i++) {
 			set_cb(id, regbase, REGS_TX_LANEX_SLEWRATE_0((int16_t)i), TX_LANE_SR_BYPASS);
 		}
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+		for (; i < MAX_OF_PHY_LANES; i++) {
+			set_cb(id, regbase, REGS_TX_LANEX_SLEWRATE_0((int16_t)i), 0);
+		}
+#endif
 	} else {
-		set_cb(id, regbase, REGS_TX_SLEW_0, TX_SRCAL_BYPASS);
-		set_cb(id, regbase, REGS_TX_SLEW_7, TX_SR_SEL_ON(0u));
-		for (i = 0; i < 4u; i++) {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		set_cb(id, regbase, REGS_TX_SLEW_5, OSC_FREQ_TARGET_7_0(SR_FREQ_DEFAULT));
+		set_cb(id, regbase, REGS_TX_SLEW_6, OSC_FREQ_TARGET_11_8(SR_FREQ_DEFAULT));
+#endif
+		for (i = 0; i < MAX_OF_PHY_LANES; i++) {
 			set_cb(id, regbase, REGS_TX_LANEX_SLEWRATE_0((int16_t)i), TX_LANE_SR_BYPASS);
 		}
+		set_cb(id, regbase, REGS_TX_SLEW_0, TX_SRCAL_BYPASS);
+		set_cb(id, regbase, REGS_TX_SLEW_7, TX_SR_SEL_ON(0u));
 	}
 	set_cb(id, regbase, REGS_TX_CB_3, TX_PLL_CB_VREF_MPLL_REG_SEL);
 
 	/* PLL operation*/
 	if ((0u != tx_shadow_control) || (0u != dsi_tx_shadow_control)) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, shadow_contrl_fields[id], 0);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, shadow_contrl_fields[id], 0);
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, clksel_fields[id], 1);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, clksel_fields[id], 1);
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, shadow_clear_fields[id], 1);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, shadow_clear_fields[id], 1);
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		osal_udelay(5u);
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, shadow_clear_fields[id], 0);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, shadow_clear_fields[id], 0);
 	} else {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, shadow_contrl_fields[id], 1);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, shadow_contrl_fields[id], 1);
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, clksel_fields[id], 1);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, clksel_fields[id], 1);
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, shadow_clear_fields[id], 0);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, shadow_clear_fields[id], 0);
 	}
 
 	/* PLL Divider & Charge-pump Programmability*/
 	if ((0u != tx_shadow_control) || (0u != dsi_tx_shadow_control)) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, pll_m_fields[id], m);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, pll_m_fields[id], m);
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, pll_n_fields[id], n);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, pll_n_fields[id], n);
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, vco_cntrl_fields[id], vco);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, vco_cntrl_fields[id], vco);
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, cpbias_cntrl_fields[id], TX_PLL_CPBIAS_CNTRL);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, cpbias_cntrl_fields[id], TX_PLL_CPBIAS_CNTRL);
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, gmp_cntrl_fields[id], TX_PLL_GMP_CNTRL);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, gmp_cntrl_fields[id], TX_PLL_GMP_CNTRL);
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, int_cntrl_fields[id], TX_PLL_INT_CNTRL);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, int_cntrl_fields[id], TX_PLL_INT_CNTRL);
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, prop_cntrl_fields[id], TX_PLL_PROP_CNTRL);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, prop_cntrl_fields[id], TX_PLL_PROP_CNTRL);
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, updatepll_fields[id], 1);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, updatepll_fields[id], 1);
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		osal_udelay(5u);
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		mipi_phy_wrap_write_field(phy_wrap_virt_base, updatepll_fields[id], 0);
+		mipi_tx_phy_wrap_write_field(phy_wrap_virt_base, updatepll_fields[id], 0);
 	} else {
 		set_cb(id, regbase, REGS_TX_PLL_27, TX_PLL_N((uint64_t)n));
 		set_cb(id, regbase, REGS_TX_PLL_28, TX_PLL_M_7_0(m));
@@ -1416,6 +1612,9 @@ static int32_t mipi_dsi_dphy_reset(struct hobot_mipi_tx_dphy_state *ctrl)
 static int32_t mipi_tx_dphy_initialize(void *ctrl_data, struct hobot_mipi_tx_dphy_cfg *cfg, void __iomem *phy_base)
 {
 	int32_t ret = 0;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	int32_t i;
+#endif
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	struct hobot_mipi_tx_dphy_state *ctrl = (struct hobot_mipi_tx_dphy_state *)ctrl_data;
 
@@ -1424,6 +1623,15 @@ static int32_t mipi_tx_dphy_initialize(void *ctrl_data, struct hobot_mipi_tx_dph
 		return ret;
 	}
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	for (i= 0; i < 10; i++) {
+		mipi_tx_phy_wrap_write_reg(phy_base, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0, DPHY_TEST_RESETN);
+		mipi_tx_phy_wrap_write_reg(phy_base, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0, 0x2);
+	}
+	mipi_tx_phy_wrap_write_reg(phy_base, MIPI_PHY_WRAP_R_TX0_TEST_CTRL1, DPHY_TEST_RESETN);
+	mipi_tx_phy_wrap_write_reg(phy_base, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0, DPHY_TEST_CLEAR);
+	mipi_tx_phy_wrap_write_reg(phy_base, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0, DPHY_TEST_RESETN);
+#endif
 	ret = mipi_tx_dphy_initialize_ops(ctrl, cfg, phy_base);
 	if (ret != 0) {
 		return ret;

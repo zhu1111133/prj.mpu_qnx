@@ -34,8 +34,11 @@ static isp_frameid_node_t *isp_frameid_get_free_node(isp_ctx_t *p_isp_ctx)
 	isp_frameid_node_t *isp_frameid_node;
 	uint64_t flags;
 
+#ifdef __QNX__
+	//delete after verified
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
 	ThreadCtl( _NTO_TCTL_IO_LEVEL, (void*)_NTO_IO_LEVEL_1 );
+#endif
 	osal_raw_spin_lock_irqsave(&p_isp_ctx->isp_frameid_spinlock, &flags); /*PRQA S 2996*/
 	if (LIST_EMPTY_TURE == osal_list_empty(&p_isp_ctx->frameid_sets.isp_input_frameid.stFreeList)) {
 		osal_raw_spin_unlock_irqrestore(&p_isp_ctx->isp_frameid_spinlock, &flags); /*PRQA S 2996*/
@@ -885,6 +888,11 @@ int32_t isp_update_frameid_via_frame_start(uint32_t hw_id, isp_ctx_t *p_isp_ctx,
 
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
 	frameid_vnode.flow_id = p_isp_ctx->flow_id;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if (p_hw_ctx->sched_mode == SCHED_MODE_PASS_THRU  && acamera_isp_ctx_ptr->slot_id != 0) {
+		frameid_vnode.flow_id = p_hw_ctx->passthru_main_flow;
+	}
+#endif
 	vio_get_frame_id(&frameid_vnode);
 	(HB_VOID) system_memcpy((HB_VOID *)&p_isp_ctx->frameid_sets.fs_start_frameid,
 				(HB_VOID *)&frameid_vnode.frameid, (uint32_t)sizeof(struct frame_id_desc));

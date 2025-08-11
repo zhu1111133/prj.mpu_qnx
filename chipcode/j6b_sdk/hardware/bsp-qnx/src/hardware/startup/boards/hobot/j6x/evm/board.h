@@ -34,9 +34,6 @@
 #define HOBOT_DEBUG_PORT               (HOBOT_J6X_DEBUG_PORT)
 #define HOBOT_BOARD_NAME               (HOBOT_J6X_BOARD_NAME)
 
-#define HOBOT_SDRAM_BASE               (HOBOT_J6X_SDRAM_ADDR_0)
-#define HOBOT_STARTUP_SDRAM_SIZE       (HOBOT_J6X_SDRAM_SIZE_0)
-
 #define HOBOT_GICD_ADDR                (HOBOT_J6X_GICD_ADDR)
 #define HOBOT_GICR_ADDR                (HOBOT_J6X_GICR_ADDR)
 
@@ -96,7 +93,6 @@ struct sci_boot_flags {
 		uint32_t reserved1[0x200 / 4];
 	};
 } __attribute__((__aligned__(8)));
-
 //extern struct mem_region mem_rsvd[HOBOT_RESERVE_RAM_SIZE];
 extern struct mem_region ram_rgns[MAX_RAM_REGIONS];
 #endif
@@ -105,9 +101,5 @@ extern struct callout_rtn reboot_psci_smc;
 
 extern uint32_t aarch64_midr(void);
 extern uint32_t aarch64_mpidr(void);
-
-//extern char *hobot_machine_string;
-//extern unsigned long cpu_freq;
-//extern void init_board_early(void);
 
 #endif /* __BOARD_H_INCLUDED */

@@ -9,6 +9,7 @@ CURRENT_PATH = ${srctree}/../hobot-drivers/mailbox/ipcfhal/
 
 ccflags-y += -I${srctree}/include/
 ccflags-y += -I${CURRENT_PATH}/../ipc/common/
+ccflags-y += -I${srctree}/../hobot-drivers/osal/linux/inc/
 
 $(HAL_MODULE_NAME)-y := ipc_hal.o
 

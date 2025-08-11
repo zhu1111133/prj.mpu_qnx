@@ -68,11 +68,7 @@ static const plane_hw_cfg_t axi_mode_data[OUT_FORMAT_AXI_FORMAT_MAX] = {
 	[OUT_FORMAT_AXI_FORMAT_YUV_V14_MSB] = { MODE_SEL_YUV_V_X, MODE_ALIGN_MSB, OUT_FORMAT_MODE_WIDTH_14, OUT_FORMAT_BUFFER_DATA_WIDTH_16, 1, 1 },
 	[OUT_FORMAT_AXI_FORMAT_YUV_UV88] = { MODE_SEL_YUV_UV88, MODE_ALIGN_MSB, OUT_FORMAT_MODE_WIDTH_NA, OUT_FORMAT_BUFFER_DATA_WIDTH_16, 1, 1 },
 	[OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED] = { MODE_SEL_YUV_UV88, MODE_ALIGN_MSB, OUT_FORMAT_MODE_WIDTH_NA, OUT_FORMAT_BUFFER_DATA_WIDTH_16, 2, 2 },
-#ifdef ISP_J6
 	[OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED_H] = { MODE_SEL_YUV_YUYV_X, MODE_ALIGN_MSB, OUT_FORMAT_MODE_WIDTH_8, OUT_FORMAT_BUFFER_DATA_WIDTH_16, 2, 1 },
-#else
-	[OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED_H] = { MODE_SEL_YUV_UV88, MODE_ALIGN_MSB, OUT_FORMAT_MODE_WIDTH_NA, OUT_FORMAT_BUFFER_DATA_WIDTH_16, 2, 1 },
-#endif
 	[OUT_FORMAT_AXI_FORMAT_YUV_VU88] = { MODE_SEL_YUV_VU88, MODE_ALIGN_MSB, OUT_FORMAT_MODE_WIDTH_NA, OUT_FORMAT_BUFFER_DATA_WIDTH_16, 1, 1 },
 	[OUT_FORMAT_AXI_FORMAT_YUV_VU88_DOWNSAMPLED] = { MODE_SEL_YUV_VU88, MODE_ALIGN_MSB, OUT_FORMAT_MODE_WIDTH_NA, OUT_FORMAT_BUFFER_DATA_WIDTH_16, 2, 2 },
 	[OUT_FORMAT_AXI_FORMAT_YUV_VU88_DOWNSAMPLED_H] = { MODE_SEL_YUV_VU88, MODE_ALIGN_MSB, OUT_FORMAT_MODE_WIDTH_NA, OUT_FORMAT_BUFFER_DATA_WIDTH_16, 2, 1 },
@@ -156,11 +152,7 @@ static const plane_hw_cfg_t streaming_mode_data[OUT_FORMAT_STREAMING_FORMAT_MAX]
 	[OUT_FORMAT_STREAMING_FORMAT_YUV_V14_MSB] = { MODE_SEL_YUV_V_X, MODE_ALIGN_MSB, OUT_FORMAT_MODE_WIDTH_14, OUT_FORMAT_BUFFER_DATA_WIDTH_NA, 1, 1 },
 	[OUT_FORMAT_STREAMING_FORMAT_YUV_UV88] = { MODE_SEL_YUV_UV88, MODE_ALIGN_MSB, OUT_FORMAT_MODE_WIDTH_NA, OUT_FORMAT_BUFFER_DATA_WIDTH_NA, 1, 1 },
 	[OUT_FORMAT_STREAMING_FORMAT_YUV_UV88_DOWNSAMPLED] = { MODE_SEL_YUV_UV88, MODE_ALIGN_MSB, OUT_FORMAT_MODE_WIDTH_NA, OUT_FORMAT_BUFFER_DATA_WIDTH_NA, 2, 2 },
-#ifdef ISP_J6
 	[OUT_FORMAT_STREAMING_FORMAT_YUV_UV88_DOWNSAMPLED_H] = { MODE_SEL_YUV_YUYV_X, MODE_ALIGN_MSB, OUT_FORMAT_MODE_WIDTH_8, OUT_FORMAT_BUFFER_DATA_WIDTH_NA, 2, 1 },
-#else
-	[OUT_FORMAT_STREAMING_FORMAT_YUV_UV88_DOWNSAMPLED_H] = { MODE_SEL_YUV_VU88, MODE_ALIGN_MSB, OUT_FORMAT_MODE_WIDTH_NA, OUT_FORMAT_BUFFER_DATA_WIDTH_NA, 2, 1 },
-#endif
 	[OUT_FORMAT_STREAMING_FORMAT_YUV_VU88] = { MODE_SEL_YUV_VU88, MODE_ALIGN_MSB, OUT_FORMAT_MODE_WIDTH_NA, OUT_FORMAT_BUFFER_DATA_WIDTH_NA, 1, 1 },
 	[OUT_FORMAT_STREAMING_FORMAT_YUV_VU88_DOWNSAMPLED] = { MODE_SEL_YUV_VU88, MODE_ALIGN_MSB, OUT_FORMAT_MODE_WIDTH_NA, OUT_FORMAT_BUFFER_DATA_WIDTH_NA, 2, 2 },
 	[OUT_FORMAT_STREAMING_FORMAT_YUV_VU88_DOWNSAMPLED_H] = { MODE_SEL_YUV_VU88, MODE_ALIGN_MSB, OUT_FORMAT_MODE_WIDTH_NA, OUT_FORMAT_BUFFER_DATA_WIDTH_NA, 2, 1 },
@@ -749,9 +741,16 @@ static void output_formatter_configure_output_muxes( output_formatter_fsm_ptr_t 
 		acamera_isp_out_format_mux_a1_mode_select_write(isp_base, ACAMERA_ISP_OUT_FORMAT_MUX_A1_MODE_SELECT_RAW16);
 		acamera_isp_out_format_mux_a1_mode_width_write( isp_base, OUT_FORMAT_MODE_WIDTH_NA );
 		acamera_isp_out_format_mux_a1_msb_align_write(isp_base, MODE_ALIGN_MSB);
+	} else if (AXI_OUTPUT_MODE_RAW16_LSB == p_isp_ctx->ochn_attr.axi_output_mode) {
+		acamera_isp_out_format_mux_a1_mode_select_write(isp_base, ACAMERA_ISP_OUT_FORMAT_MUX_A1_MODE_SELECT_RAW12);
+		acamera_isp_out_format_mux_a1_mode_width_write( isp_base, OUT_FORMAT_MODE_WIDTH_NA );
+		acamera_isp_out_format_mux_a1_msb_align_write(isp_base, MODE_ALIGN_LSB);
 	} else if (AXI_OUTPUT_MODE_YUV420_RAW16 == p_isp_ctx->ochn_attr.axi_output_mode || AXI_OUTPUT_MODE_YUV422_RAW16 == p_isp_ctx->ochn_attr.axi_output_mode) {
 		acamera_isp_out_format_mux_a3_mode_select_write(isp_base, ACAMERA_ISP_OUT_FORMAT_MUX_A1_MODE_SELECT_RAW16);
 		acamera_isp_out_format_mux_a3_msb_align_write(isp_base, MODE_ALIGN_MSB);
+	} else if (AXI_OUTPUT_MODE_YUV420_RAW16_LSB == p_isp_ctx->ochn_attr.axi_output_mode || AXI_OUTPUT_MODE_YUV422_RAW16_LSB == p_isp_ctx->ochn_attr.axi_output_mode) {
+		acamera_isp_out_format_mux_a3_mode_select_write(isp_base, ACAMERA_ISP_OUT_FORMAT_MUX_A1_MODE_SELECT_RAW12);
+		acamera_isp_out_format_mux_a3_msb_align_write(isp_base, MODE_ALIGN_LSB);
 	} else {
 		//nothing to do
 	}
@@ -810,13 +809,15 @@ static int32_t output_formatter_config_axi_format(output_formatter_fsm_ptr_t p_f
 				cfg->plane[0].output_id = 1;
 				cfg->plane[0].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_Y8;
 				cfg->plane[1].output_id = 2;
-			#ifdef ISP_J6
-				if (hw_id != ISP1_HW_ID)
+			#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+				cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED;
+			#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+				cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED_H;
+			#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
+				if (hw_id != ISP_HW1)
 					cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED_H;
 				else
 					cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED;
-			#else
-				cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED_H;
 			#endif
 				cfg->plane[2].output_id = 3;
 				cfg->plane[2].plane_format = OUT_FORMAT_AXI_FORMAT_RAW_RAW8;
@@ -833,13 +834,15 @@ static int32_t output_formatter_config_axi_format(output_formatter_fsm_ptr_t p_f
 				cfg->plane[0].output_id = 1;
 				cfg->plane[0].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_Y8;
 				cfg->plane[1].output_id = 2;
-			#ifdef ISP_J6
-				if (hw_id != ISP1_HW_ID)
+			#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+				cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED;
+			#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+				cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED_H;
+			#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
+				if (hw_id != ISP_HW1)
 					cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED_H;
 				else
 					cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED;
-			#else
-				cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED_H;
 			#endif
 				cfg->plane[2].output_id = 3;
 				cfg->plane[2].plane_format = OUT_FORMAT_AXI_FORMAT_RAW_RAW10_DENSE;
@@ -856,13 +859,15 @@ static int32_t output_formatter_config_axi_format(output_formatter_fsm_ptr_t p_f
 				cfg->plane[0].output_id = 1;
 				cfg->plane[0].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_Y8;
 				cfg->plane[1].output_id = 2;
-			#ifdef ISP_J6
-				if (hw_id != ISP1_HW_ID)
+			#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+				cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED;
+			#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+				cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED_H;
+			#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
+				if (hw_id != ISP_HW1)
 					cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED_H;
 				else
 					cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED;
-			#else
-				cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED_H;
 			#endif
 				cfg->plane[2].output_id = 3;
 				cfg->plane[2].plane_format = OUT_FORMAT_AXI_FORMAT_RAW_RAW12_DENSE;
@@ -879,13 +884,15 @@ static int32_t output_formatter_config_axi_format(output_formatter_fsm_ptr_t p_f
 				cfg->plane[0].output_id = 1;
 				cfg->plane[0].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_Y8;
 				cfg->plane[1].output_id = 2;
-			#ifdef ISP_J6
-				if (hw_id != ISP1_HW_ID)
+			#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+				cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED;
+			#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+				cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED_H;
+			#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
+				if (hw_id != ISP_HW1)
 					cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED_H;
 				else
 					cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED;
-			#else
-				cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED_H;
 			#endif
 				cfg->plane[2].output_id = 3;
 				cfg->plane[2].plane_format = OUT_FORMAT_AXI_FORMAT_RAW_RAW12_MSB;
@@ -902,13 +909,15 @@ static int32_t output_formatter_config_axi_format(output_formatter_fsm_ptr_t p_f
 				cfg->plane[0].output_id = 1;
 				cfg->plane[0].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_Y8;
 				cfg->plane[1].output_id = 2;
-			#ifdef ISP_J6
-				if (hw_id != ISP1_HW_ID)
+			#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+				cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED;
+			#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+				cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED_H;
+			#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
+				if (hw_id != ISP_HW1)
 					cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED_H;
 				else
 					cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED;
-			#else
-				cfg->plane[1].plane_format = OUT_FORMAT_AXI_FORMAT_YUV_UV88_DOWNSAMPLED_H;
 			#endif
 				cfg->plane[2].output_id = 3;
 				cfg->plane[2].plane_format = OUT_FORMAT_AXI_FORMAT_RAW_RAW24;
@@ -1327,7 +1336,32 @@ static int32_t output_formatter_config_axi_format(output_formatter_fsm_ptr_t p_f
 		cfg->plane[i].hw_cfg.mode_select = plane_hw_cfg->mode_select;
 		cfg->plane[i].hw_cfg.mode_width = plane_hw_cfg->mode_width;
 		cfg->plane[i].hw_cfg.data_width = plane_hw_cfg->data_width;
-		cfg->plane[i].hw_cfg.msb_align = plane_hw_cfg->msb_align;
+
+		if ((AXI_OUTPUT_MODE_RAW16_LSB == p_isp_ctx->ochn_attr.axi_output_mode && 0u == i)
+		    || (AXI_OUTPUT_MODE_YUV420_RAW16_LSB == p_isp_ctx->ochn_attr.axi_output_mode && 2u == i)
+		    || (AXI_OUTPUT_MODE_YUV422_RAW16_LSB == p_isp_ctx->ochn_attr.axi_output_mode && 2u == i)) {
+			cfg->plane[i].hw_cfg.msb_align = MODE_ALIGN_LSB;
+		} else {
+			cfg->plane[i].hw_cfg.msb_align = plane_hw_cfg->msb_align;
+		}
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+		if (AXI_OUTPUT_MODE_YUV420_10_8_8 == p_isp_ctx->ochn_attr.axi_output_mode && 0u == i) {
+			cfg->plane[i].hw_cfg.data_width = OUT_FORMAT_BUFFER_DATA_WIDTH_16;
+			cfg->plane[i].hw_cfg.mode_width = OUT_FORMAT_MODE_WIDTH_10;
+		} else if (AXI_OUTPUT_MODE_YUV420_12_8_8 == p_isp_ctx->ochn_attr.axi_output_mode && 0u ==i) {
+			cfg->plane[i].hw_cfg.data_width = OUT_FORMAT_BUFFER_DATA_WIDTH_16;
+			cfg->plane[i].hw_cfg.mode_width = OUT_FORMAT_MODE_WIDTH_12;
+		}
+
+		if (AXI_OUTPUT_MODE_YUV422_10_8_8 == p_isp_ctx->ochn_attr.axi_output_mode && 0u == i) {
+			cfg->plane[i].hw_cfg.data_width = OUT_FORMAT_BUFFER_DATA_WIDTH_16;
+			cfg->plane[i].hw_cfg.mode_width = OUT_FORMAT_MODE_WIDTH_10;
+		} else if (AXI_OUTPUT_MODE_YUV422_12_8_8 == p_isp_ctx->ochn_attr.axi_output_mode && 0u ==i) {
+			cfg->plane[i].hw_cfg.data_width = OUT_FORMAT_BUFFER_DATA_WIDTH_16;
+			cfg->plane[i].hw_cfg.mode_width = OUT_FORMAT_MODE_WIDTH_12;
+		}
+#endif
 		cfg->plane[i].hw_cfg.h_subsampling = plane_hw_cfg->h_subsampling;
 		cfg->plane[i].hw_cfg.v_subsampling = plane_hw_cfg->v_subsampling;
 	}
@@ -1505,7 +1539,9 @@ static int32_t output_formatter_config_streaming_format(output_formatter_fsm_ptr
 					cfg->plane[2].plane_format = OUT_FORMAT_STREAMING_FORMAT_RAW_RAW12_MSB;
 					break;
 				case AXI_OUTPUT_MODE_RAW16:
+				case AXI_OUTPUT_MODE_RAW16_LSB:
 				case AXI_OUTPUT_MODE_YUV422_RAW16:
+				case AXI_OUTPUT_MODE_YUV422_RAW16_LSB:
 					cfg->num_planes = 3;
 					cfg->plane[2].output_id = 3;
 					cfg->plane[2].plane_format = OUT_FORMAT_STREAMING_FORMAT_RAW_RAW16;
@@ -1553,7 +1589,9 @@ static int32_t output_formatter_config_streaming_format(output_formatter_fsm_ptr
 					cfg->plane[2].plane_format = OUT_FORMAT_STREAMING_FORMAT_RAW_RAW12_MSB;
 					break;
 				case AXI_OUTPUT_MODE_RAW16:
+				case AXI_OUTPUT_MODE_RAW16_LSB:
 				case AXI_OUTPUT_MODE_YUV420_RAW16:
+				case AXI_OUTPUT_MODE_YUV420_RAW16_LSB:
 					cfg->num_planes = 3;
 					cfg->plane[2].output_id = 3;
 					cfg->plane[2].plane_format = OUT_FORMAT_STREAMING_FORMAT_RAW_RAW16;
@@ -1805,6 +1843,11 @@ static int32_t output_formatter_config_streaming_format(output_formatter_fsm_ptr
 		cfg->plane[i].hw_cfg.msb_align = plane_hw_cfg->msb_align;
 		cfg->plane[i].hw_cfg.h_subsampling = plane_hw_cfg->h_subsampling;
 		cfg->plane[i].hw_cfg.v_subsampling = plane_hw_cfg->v_subsampling;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+		if (0u == i) {
+			cfg->plane[i].hw_cfg.mode_width = OUT_FORMAT_MODE_WIDTH_12;
+		}
+#endif
 	}
 
 	return result;

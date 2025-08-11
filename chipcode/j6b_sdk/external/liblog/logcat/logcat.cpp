@@ -33,11 +33,6 @@
 #include <arpa/inet.h>
 #include <sys/ioctl.h>
 
-#ifdef __QNX__
-#include <sys/select.h>
-#include <sys/time.h>
-#endif
-
 #include "include/logger.h"
 #include "include/logd.h"
 #include "include/logprint.h"

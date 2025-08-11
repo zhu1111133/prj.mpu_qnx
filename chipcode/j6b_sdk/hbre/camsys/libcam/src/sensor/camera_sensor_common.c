@@ -419,3 +419,45 @@ void camera_sensor_lut_byte_swap(uint32_t *x, uint32_t n)
 	}
 }
 
+/**
+ * @NO{S10E02C04}
+ * @ASIL{B}
+ * @brief sensor tuning common data fill by sensor_info_t struct
+ *
+ * @param[in] sen_if: the sensor info struct to used
+ * @param[out] tuning_data: the tuning data to fill store
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_0
+void camera_sensor_tuning_common_data_fill(sensor_info_t *sen_if, sensor_tuning_data_t *tuning_data)
+{
+	if ((sen_if == NULL) || (tuning_data == NULL))
+		return;
+
+	tuning_data->bus_num = sen_if->bus_num;
+	tuning_data->bus_type = sen_if->bus_type;
+	tuning_data->port = sen_if->port;
+	tuning_data->reg_width = sen_if->reg_width;
+	tuning_data->mode = sen_if->sensor_mode;
+	tuning_data->sensor_addr = sen_if->sensor_addr;
+	if (tuning_data->sensor_data.fps == 0u)
+		tuning_data->sensor_data.fps = sen_if->fps;
+	if (tuning_data->sensor_data.active_width == 0u)
+		tuning_data->sensor_data.active_width = sen_if->width;
+	if (tuning_data->sensor_data.active_height == 0u)
+		tuning_data->sensor_data.active_height = sen_if->height;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_0
+	strncpy(tuning_data->sensor_name, sen_if->sensor_name,
+		sizeof(tuning_data->sensor_name) - 1);
+	return;
+}
+

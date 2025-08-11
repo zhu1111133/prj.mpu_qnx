@@ -9,8 +9,10 @@
 
 #define REG_CFG_SIZE        0xCu
 
-#include "hbn_vin_cfg.h"
 #include "hobot_dev_cim.h"
+#include "hbn_vin_cfg.h"
+
+#define COV_RCH(a) ((a) - 2u)
 
 struct ipi_intr_s {
 	u32 cim_ipi_fs;

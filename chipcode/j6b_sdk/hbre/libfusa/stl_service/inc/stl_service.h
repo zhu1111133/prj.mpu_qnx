@@ -13,7 +13,7 @@
 #ifndef __STL_SERVICE_H_
 #define __STL_SERVICE_H_
 #include <mqueue.h>
-// #include "logging.h"
+#include "logging.h"
 
 /* ============== structure definition ============= */
 #define LIBFUSA_VERSION  "V1.0.4"
@@ -28,9 +28,10 @@
 #define DIAGDRIVER_STARTWORK                    0x01
 #define DIAGDRIVER_STOPWORK                     0x02
 #define IOCS_GET_FCHM_INFO                      _IOWR(FUSA_STL_MAGIC, 0x21, int)
+#ifdef __QNX__
 #define IOCS_SET_PERIODIC_INFO                  _IOWR(FUSA_STL_MAGIC, 0x22, int)
-
 #define IOCS_GET_STL_RESTRAT_STATUS             _IOWR(FUSA_STL_MAGIC, 0x23, int)
+#endif
 
 /* ============== interfaces definition ============= */
 
@@ -97,5 +98,9 @@ struct stl_service_info {
     int32_t pidd;
     uint32_t event_fd;
 };
-
+#ifdef __QNX__
+int32_t diag_inform_check_stl_result(void);
+int32_t stl_service_sta_set(uint8_t ioctrlsta);
+void handle_fchm_err(struct user_stl_func* stl_info);
+#endif
 #endif

@@ -23,9 +23,6 @@
 #include "regmap-ipc_qnx.h"
 #include "regmap-tee.h"
 
-#define SHARE_MEM_MCU_MAGIC 0xdeadbeef
-#define SHARE_MEM_ACORE_MAGIC 0xbeefdead
-
 #define SZ_4G	(0x100000000UL)
 
 typedef struct os_dev_st {
@@ -103,91 +100,6 @@ static const struct regmap_config syscon_ipc_regmap_config = {
 	/**< Do not sleep */
 };
 
-#if 0
-static const struct regmap_config syscon_regmap_config = {
-	.reg_bits = 32,
-	.val_bits = 32,
-	.reg_stride = 4,
-};
-
-static int regmap_addr_get(char *node_name, uint64_t *addr, uint64_t *size)
-{
-	int i = 0;
-	struct regmap_node_st *regmap_node = NULL;
-
-	if (!node_name) {
-		regmap_err("Can not find regmap node by name:%s\n", node_name);
-		return -EINVAL;
-	}
-
-	for (i = 0; i < ARRAY_SIZE(regmap_node_array); i++) {
-		regmap_node = &regmap_node_array[i];
-		if (strcmp(regmap_node->node_name, node_name) == 0) {
-			*addr = regmap_node->reg_addr;
-			*size = regmap_node->reg_size;
-			return 0;
-		}
-	}
-
-	return -EINVAL;
-}
-
-static int regmap_addr_get_by_parent(char *node_name, int idx, uint64_t *addr, uint64_t *size)
-{
-	int i = 0;
-	int ret = 0;
-	struct regmap_user_st *user_node = NULL;
-	char *regmap_node_name = NULL;
-
-	if (idx >= REGMAP_MAX_PER_DEV) {
-		regmap_err("idx %d is too big\n", idx);
-		return -EINVAL;
-	}
-
-	for (i = 0; i < ARRAY_SIZE(regregmap_user_array); i++) {
-		user_node = &regregmap_user_array[i];
-		if (strcmp(user_node->node_name, node_name) == 0) {
-			regmap_node_name = user_node->regmap_node_name[idx];
-			break;
-		}
-	}
-
-	if (!regmap_node_name) {
-		regmap_err("Can not find regmap node by name:%s\n", node_name);
-		return -EINVAL;
-	}
-
-	ret = regmap_addr_get(regmap_node_name, addr, size);
-	if (ret) {
-		regmap_err("Can not find regmap node by name:%s\n", node_name);
-	}
-
-	return ret;
-}
-
-static int regmap_tee_addr_get(char *node_name, uint64_t *addr, uint64_t *size)
-{
-	int i = 0;
-	struct regmap_node_st *regmap_node = NULL;
-
-	if (!node_name) {
-		regmap_err("Can not find regmap node by name:%s\n", node_name);
-		return -EINVAL;
-	}
-
-	for (i = 0; i < ARRAY_SIZE(regmap_node_tee_array); i++) {
-		regmap_node = &regmap_node_tee_array[i];
-		if (strcmp(regmap_node->node_name, node_name) == 0) {
-			*addr = regmap_node->reg_addr;
-			*size = regmap_node->reg_size;
-			return 0;
-		}
-	}
-
-	return -EINVAL;
-}
-#endif
-
 struct regmap_ginfo {
 	struct platform_device *regmap_ipc_pdev;
 	struct platform_device *regmap_tee_pdev;
@@ -208,19 +120,6 @@ static struct device *regmap_ipc_dev(void)
 	dev = &g_regmap_info.regmap_ipc_pdev->dev;
 	if (dev == NULL) {
 		regmap_err("regmap ipc dev is null!\n");
-		return NULL;
-	}
-
-	return dev;
-}
-
-static struct device *regmap_tee_dev(void)
-{
-	struct device *dev = NULL;
-
-	dev = &g_regmap_info.regmap_tee_pdev->dev;
-	if (dev == NULL) {
-		regmap_err("regmap tee dev is null!\n");
 		return NULL;
 	}
 
@@ -257,115 +156,6 @@ static int QNX_priv_enable(void)
 	}
 	return ret;
 }
-
-#if 0
-/**
- * @NO{S18E15C01I}
- * @ASIL{B}
- * @brief Get info from device tree
- *
- * @param[in] dev: the pointer of device
- * @param[in] core_data: Core data of regmap
- *
- * @retval None
- *
- * @data_read g_remote_ok: wheather remote is ok
- * @data_updated None
- * @compatibility HW: J6
- *
- * @callgraph
- * @callergraph
- * @design
- */
-int32_t
-regmap_ipc_get_info_from_node(struct device *dev,
-			     struct regmap_ipc_core_data *core_data)
-{
-	int32_t ret;
-	void __iomem *ipc_base;
-	struct regmap_share_mem	*share_mem;
-
-	core_data->tx_chn_idx = regmap_ipc_dts.chan_local;
-	core_data->rx_chn_idx = regmap_ipc_dts.chan_remote;
-
-	ipc_base = osal_iomap(regmap_ipc_dts.reg_addr, regmap_ipc_dts.reg_size);
-	if (ipc_base == NULL) {
-		dev_err(dev, "unable map register\n");
-		return -EINVAL;
-	}
-	core_data->ipc_base = ipc_base;
-
-	dev_dbg(dev, "reg_addr:0x%x, size:0x%x, base:0x%x\n", 
-			regmap_ipc_dts.reg_addr, regmap_ipc_dts.reg_size, ipc_base);
-
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
-	share_mem = (struct regmap_share_mem *)osal_iomap(regmap_ipc_dts.shm_addr, regmap_ipc_dts.shm_size);
-	if (share_mem == NULL) {
-		dev_err(dev, "unable get share mem\n");
-		return -EINVAL;
-	}
-	core_data->share_mem = share_mem;
-
-	dev_dbg(dev, "shm_addr:0x%x, size:0x%x, base:0x%x\n", 
-			regmap_ipc_dts.shm_addr, regmap_ipc_dts.shm_size, share_mem);
-
-	return 0;
-}
-
-#if 0
-/**
- * @NO{S18E15C01I}
- * @ASIL{B}
- * @brief Init regmap share mem for specific syscon
- *
- * @param[in] pdev: the pointer of struct platform_device
- * @param[in] core_data: Core data of regmap
- *
- * @retval "= 0": success
- * @retval "< 0": failure
- *
- * @data_read g_remote_ok: wheather remote is ok
- * @data_updated None
- * @compatibility HW: J6
- *
- * @callgraph
- * @callergraph
- * @design
- */
-int32_t
-regmap_ipc_init_share_mem(struct platform_device *pdev,
-			     struct regmap_ipc_core_data *core_data)
-{
-	uint32_t possible_cpu_num;
-	uint32_t need_share_mem;
-	uint32_t share_mem_len;
-	int32_t ret = 0;
-	struct device *dev = &pdev->dev;
-
-	possible_cpu_num = 6; //num_possible_cpus();
-	need_share_mem = (uint32_t)(sizeof(struct regmap_ipc_config) +
-		possible_cpu_num * sizeof(struct regmap_ipc_entry));
-
-	share_mem_len = (uint32_t)(regmap_ipc_dts.shm_size + 1U);
-	if (need_share_mem > share_mem_len) {
-		dev_warn(&pdev->dev,
-				"share mem need 0x%x, but onlyhave 0x%x\n",
-				need_share_mem, share_mem_len);
-		ret = -EINVAL;
-		// coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],	## violation reason SYSSW_V_15.1_01
-		goto err;
-	} else {
-		core_data->share_mem->config.entry_num =
-						possible_cpu_num;
-		core_data->share_mem->config.magic =
-						SHARE_MEM_ACORE_MAGIC;
-	}
-
-err:
-	return ret;
-}
-#endif
-#endif
 
 /**
  * @NO{S18E15C02U}
@@ -564,6 +354,7 @@ static int32_t regmap_ioctl_init(struct regmap_ioc_init *init_info)
 		}
 
 		/* Get addr from device tree */
+		//coverity[incompatible_cast:SUPPRESS]
 		ret = syscon_ipc_device_tree_get_addr(regmap_node, addr_cell, (uint32_t*)&reg_addr);
 		if (ret < 0) {
 			regmap_err("%pOF get addr failed, ret is %d\n", regmap_node, ret);
@@ -815,7 +606,7 @@ static int32_t regmap_cdev_read(resmgr_context_t *ctp, io_read_t *msg, RESMGR_OC
  * @param[in] ctp: the device context
  * @param[in] msg: ioctl message
  * @param[in] ocb: message control block
- * 
+ *
  * @retval =0: success
  * @retval <=0: failure
  *
@@ -874,7 +665,7 @@ static int32_t regmap_cdev_ioctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR
  * @param[in] msg: ioctl message
  * @param[in] handle: message handle information
  * @param[in] extra: extra information
- * 
+ *
  * @retval =0: success
  * @retval <=0: failure
  *
@@ -953,7 +744,7 @@ static int32_t regmap_cdev_open(resmgr_context_t *ctp, io_open_t *msg,
  * @param[in] ctp: the device context
  * @param[in] reserved: reserved information
  * @param[in] ocb: message control block
- * 
+ *
  * @retval =0: success
  * @retval <=0: failure
  *

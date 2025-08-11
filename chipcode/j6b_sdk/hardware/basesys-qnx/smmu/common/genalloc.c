@@ -108,6 +108,7 @@ unsigned long gen_pool_first_fit(unsigned long *map, unsigned long size,
  * @pool: pool to get order from
  * @start_addr: start addr of alloction chunk
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 unsigned long gen_pool_first_fit_align(unsigned long *map, unsigned long size,
 		unsigned long start, unsigned int nr, void *data,
 		struct gen_pool *pool, unsigned long start_addr)
@@ -192,6 +193,7 @@ bitmap_set_ll(unsigned long *map, unsigned long start, unsigned long nr)
 			return nr;
         //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		nr -= bits_to_set;
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		bits_to_set = BITS_PER_LONG;
 		mask_to_set = ~0UL;
 		p++;
@@ -239,6 +241,7 @@ bitmap_clear_ll(unsigned long *map, unsigned long start, unsigned long nr)
 			return nr;
         //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		nr -= bits_to_clear;
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		bits_to_clear = BITS_PER_LONG;
 		mask_to_clear = ~0UL;
 		p++;

@@ -22,6 +22,7 @@ static void getvar_version_baseband(char *var_parameter, char *response);
 static void getvar_product(char *var_parameter, char *response);
 static void getvar_platform(char *var_parameter, char *response);
 static void getvar_current_slot(char *var_parameter, char *response);
+static void getvar_keymgt_version(char *var_parameter, char *response);
 #if CONFIG_IS_ENABLED(FASTBOOT_FLASH)
 static void getvar_has_slot(char *var_parameter, char *response);
 #endif
@@ -82,6 +83,9 @@ static const struct {
 	}, {
 		.variable = "is-userspace",
 		.dispatch = getvar_is_userspace
+	}, {
+		.variable = "keymgt_version",
+		.dispatch = getvar_keymgt_version
 	}
 };
 
@@ -171,6 +175,16 @@ static void getvar_product(char *var_parameter, char *response)
 static void getvar_platform(char *var_parameter, char *response)
 {
 	const char *p = env_get("platform");
+
+	if (p)
+		fastboot_okay(p, response);
+	else
+		fastboot_fail("platform not set", response);
+}
+
+static void getvar_keymgt_version(char *var_parameter, char *response)
+{
+	const char *p = env_get("keymgt_version");
 
 	if (p)
 		fastboot_okay(p, response);

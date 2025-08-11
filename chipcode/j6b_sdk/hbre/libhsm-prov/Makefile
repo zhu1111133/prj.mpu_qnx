@@ -1,8 +1,5 @@
-LIST=CPU
-ifndef QRECURSE
-QRECURSE=recurse.mk
-ifdef QCONFIG
-QaRDIR=$(dir $(QCONFIG))
+ifneq ($(KERNEL_VER),)
+include Makefile.lnx
+else
+include Makefile.qnx
 endif
-endif
-include $(QRDIR)$(QRECURSE)

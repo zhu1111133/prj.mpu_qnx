@@ -365,9 +365,9 @@ static void hobot_mipi_dsi_encoder_enable(struct drm_encoder *encoder)
 
 	camsys_set_tx_fun((uint32_t)dsi->port, 0x2U);
 	ide_format = (uint32_t)dsi_color_coding_to_ide_format(dsi->dsi_priv->cfg.color_coding);
-
-	hb_ide_wrapper_path_cfg((uint32_t)dsi->port, TX_IPI, (int8_t)RGB2YUV_OUT_DT_YUV422_8BIT); //close ide dpi output
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+	hb_ide_wrapper_path_cfg((uint32_t)dsi->port, TX_IPI, (int8_t)RGB2YUV_OUT_DT_YUV422_8BIT, 0); //close ide dpi output
+#endif
 	ret = dsi->dsi_priv->ops.init(dsi->port, dsi->dsi_priv->regs, &dsi->dsi_priv->cfg);
 	if (0 != ret) {
 		DRM_DEV_ERROR(dsi->dev, "Encoder %s init failed[%d].\n", encoder->name, ret);
@@ -382,13 +382,13 @@ static void hobot_mipi_dsi_encoder_enable(struct drm_encoder *encoder)
 		DRM_DEV_ERROR(dsi->dev, "Encoder %s start failed[%d].\n", encoder->name, ret);
 		return;
 	}
-
-	ret = hb_ide_wrapper_path_cfg((uint32_t)dsi->port, TX_DPI, (int8_t)ide_format);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+	ret = hb_ide_wrapper_path_cfg((uint32_t)dsi->port, TX_DPI, (int8_t)ide_format, 0);
 	if (0 != ret) {
 		DRM_DEV_ERROR(dsi->dev, "ide data path cfg failed.[%d]\n", ret);
 		return;
 	}
-
+#endif
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	dsi->dsi_priv->cfg.enable = 1;
 

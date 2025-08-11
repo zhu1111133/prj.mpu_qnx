@@ -6,7 +6,9 @@
  * @Copyright (c) 2023 by horizon, All Rights Reserved.
  */
 #include <stdio.h>
+#include <string.h>
 #include "vpf_log.h"
+#include "vpf_ioctl.h"
 #include "interface/chip_module_interface.h"
 #include "pym/pym_vnode.h"
 #include "gdc/gdc_vnode.h"
@@ -25,7 +27,22 @@
 #define STH_MODULE 5u
 #define CODEC_MODULE 6u
 #define IDU_MODULE 7u
+#define MODULE_NUM 8u
 
+
+#define MAX_HW_ID 8u
+struct camsys_ip_info {
+	char chip_name[8];
+	uint8_t ip_version[MAX_HW_ID][MODULE_NUM]; //0 means no this ip, vin, isp, ynr, pym, gdc, sth, codec, idu;
+};
+//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS], ## violation reason SYSSW_V_9.3_01
+static struct camsys_ip_info g_cam_ip_info = {
+	{ 0 },
+	{
+		{1, 1, 0, 1, 1, 1, 0, 0},
+		{1, 1, 1, 1, 0, 0, 0, 0},
+	}
+};
 #ifdef HOBOT_MCU_CAMSYS
 osal_static vnode_module_t g_vnode_mod[] = {
 	{
@@ -174,7 +191,7 @@ uint32_t vpf_get_support_list(hb_vnode_type **type_list)
 
 	return size;
 }
-
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 uint32_t vpf_get_module_list(vnode_module_t **module_list)
 {
 	uint32_t size = 0;
@@ -241,4 +258,32 @@ int32_t vnode_type_cov_module_id(hb_vnode_type vnode_type)
 	}
 
 	return module_id;
+}
+
+int32_t vpf_init_ip_version(int32_t flow_fd)
+{
+	int32_t ret = 0;
+	uint32_t len;
+	len = (uint32_t)strlen(g_cam_ip_info.chip_name);
+	if (len == 0u) {
+		ret = vpf_ioc_get_sys_info(flow_fd, &g_cam_ip_info, sizeof(g_cam_ip_info));
+		if (ret < 0 ) {
+			vpf_err("get sys info failed");
+		} else if (ret == 1) {
+			vpf_warn("no sys info: use J6E as default");
+			snprintf(g_cam_ip_info.chip_name, 8, "J6E");
+		} else {
+			vpf_log("get sys info success");
+		}
+	}
+	vpf_log("SOC chip name: %s", g_cam_ip_info.chip_name);
+	return ret;
+}
+
+uint32_t vpf_get_ip_version(hb_vnode_type vnode_type, uint32_t hw_id)
+{
+	if (hw_id >= MAX_HW_ID)
+		return 0;
+
+	return g_cam_ip_info.ip_version[hw_id][vnode_type_cov_module_id(vnode_type)];
 }

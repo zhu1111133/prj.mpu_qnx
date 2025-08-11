@@ -869,6 +869,12 @@ void fastboot_blk_flash_write(const char *cmd, void *download_buffer,
 			return;
 		}
 
+		if (write_primary_gpt(dev_desc, download_buffer)) {
+			printf("%s: writing GPT partitions failed\n", __func__);
+			fastboot_fail("writing GPT partitions failed", response);
+			return;
+		}
+
 		hb_gpt_extend();
 
 		part_init(dev_desc);

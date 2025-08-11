@@ -46,10 +46,13 @@ static int32_t isp_drv_check_crop_axi_output(isp_attr_t *isp_attr, isp_ochn_attr
 	    (ochn_attr->axi_output_mode == AXI_OUTPUT_MODE_RAW10) ||
 	    (ochn_attr->axi_output_mode == AXI_OUTPUT_MODE_RAW12) ||
 	    (ochn_attr->axi_output_mode == AXI_OUTPUT_MODE_RAW16) ||
+	    (ochn_attr->axi_output_mode == AXI_OUTPUT_MODE_RAW16_LSB) ||
 	    (ochn_attr->axi_output_mode == AXI_OUTPUT_MODE_RAW24) ||
 	    (ochn_attr->axi_output_mode == AXI_OUTPUT_MODE_YUV420_RAW12) ||
 	    (ochn_attr->axi_output_mode == AXI_OUTPUT_MODE_YUV422_RAW12) ||
 	    (ochn_attr->axi_output_mode == AXI_OUTPUT_MODE_YUV420_RAW16) ||
+	    (ochn_attr->axi_output_mode == AXI_OUTPUT_MODE_YUV420_RAW16_LSB) ||
+	    (ochn_attr->axi_output_mode == AXI_OUTPUT_MODE_YUV422_RAW16_LSB) ||
 	    (ochn_attr->axi_output_mode == AXI_OUTPUT_MODE_YUV422_RAW16)) {
 		LOG(LOG_ERR, "[hw%d][slot%d]isp not support both raw output and out crop,axi_mode = %d",
 					isp_attr->channel.hw_id, isp_attr->channel.slot_id, ochn_attr->axi_output_mode);
@@ -369,16 +372,47 @@ int32_t isp_drv_check_set_attr(const isp_attr_t *isp_attr)
 * @callergraph
 * @design
 */
-#ifdef ISP_J6
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 static int32_t isp_drv_check_streaming_and_axi_output_mode(uint32_t hw_id, uint32_t slot_id, const isp_ochn_attr_t *ochn_attr)
 {
-	if (hw_id == ISP0_HW_ID) {
-		if(ochn_attr->stream_output_mode == STREAM_OUTPUT_MODE_ENABLE)
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	if(ochn_attr->stream_output_mode == STREAM_OUTPUT_MODE_ENABLE) {
+		if((AXI_OUTPUT_MODE_RGB888 == ochn_attr->axi_output_mode)\
+			|| (AXI_OUTPUT_MODE_YUV444 == ochn_attr->axi_output_mode)\
+			|| (AXI_OUTPUT_MODE_YUV422 == ochn_attr->axi_output_mode)\
+			|| (AXI_OUTPUT_MODE_YUV422_RAW12 == ochn_attr->axi_output_mode)\
+			|| (AXI_OUTPUT_MODE_YUV422_RAW16_LSB == ochn_attr->axi_output_mode)\
+			|| (AXI_OUTPUT_MODE_YUV422_RAW16 == ochn_attr->axi_output_mode))
 		{
+			LOG(LOG_ERR, "[hw%d][slot%d]if stream_output_mode = %d, so axi_output_mode = %d,is illegal",\
+				hw_id, slot_id, ochn_attr->stream_output_mode, ochn_attr->axi_output_mode);
+			return -HB_VIO_ISP_ILLEGAL_PARAM;
+		}
+	}
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	if(ochn_attr->stream_output_mode == STREAM_OUTPUT_MODE_ENABLE) {
+		if((AXI_OUTPUT_MODE_RGB888 == ochn_attr->axi_output_mode)\
+			|| (AXI_OUTPUT_MODE_YUV444 == ochn_attr->axi_output_mode)\
+			|| (AXI_OUTPUT_MODE_YUV420 == ochn_attr->axi_output_mode)\
+			|| (AXI_OUTPUT_MODE_YUV420_RAW12 == ochn_attr->axi_output_mode)\
+			|| (AXI_OUTPUT_MODE_YUV420_RAW16_LSB == ochn_attr->axi_output_mode)\
+			|| (AXI_OUTPUT_MODE_YUV420_10_8_8 == ochn_attr->axi_output_mode)\
+			|| (AXI_OUTPUT_MODE_YUV420_12_8_8 == ochn_attr->axi_output_mode)\
+			|| (AXI_OUTPUT_MODE_YUV420_RAW16 == ochn_attr->axi_output_mode))
+		{
+			LOG(LOG_ERR, "[hw%d][slot%d]if stream_output_mode = %d, so axi_output_mode = %d,is illegal",\
+				hw_id, slot_id, ochn_attr->stream_output_mode, ochn_attr->axi_output_mode);
+			return -HB_VIO_ISP_ILLEGAL_PARAM;
+		}
+	}
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
+	if (hw_id == ISP_HW0) {
+		if(ochn_attr->stream_output_mode == STREAM_OUTPUT_MODE_ENABLE) {
 			if((AXI_OUTPUT_MODE_RGB888 == ochn_attr->axi_output_mode)\
 				|| (AXI_OUTPUT_MODE_YUV444 == ochn_attr->axi_output_mode)\
 				|| (AXI_OUTPUT_MODE_YUV420 == ochn_attr->axi_output_mode)\
 				|| (AXI_OUTPUT_MODE_YUV420_RAW12 == ochn_attr->axi_output_mode)\
+				|| (AXI_OUTPUT_MODE_YUV420_RAW16_LSB == ochn_attr->axi_output_mode)\
 				|| (AXI_OUTPUT_MODE_YUV420_RAW16 == ochn_attr->axi_output_mode))
 			{
 				LOG(LOG_ERR, "[hw%d][slot%d]for hw0 if stream_output_mode = %d, so axi_output_mode = %d,is illegal",\
@@ -386,13 +420,13 @@ static int32_t isp_drv_check_streaming_and_axi_output_mode(uint32_t hw_id, uint3
 				return -HB_VIO_ISP_ILLEGAL_PARAM;
 			}
 		}
-	} else if (hw_id == ISP1_HW_ID) {
-		if(ochn_attr->stream_output_mode == STREAM_OUTPUT_MODE_ENABLE)
-		{
+	} else if (hw_id == ISP_HW1) {
+		if(ochn_attr->stream_output_mode == STREAM_OUTPUT_MODE_ENABLE) {
 			if((AXI_OUTPUT_MODE_RGB888 == ochn_attr->axi_output_mode)\
 				|| (AXI_OUTPUT_MODE_YUV444 == ochn_attr->axi_output_mode)\
 				|| (AXI_OUTPUT_MODE_YUV422 == ochn_attr->axi_output_mode)\
 				|| (AXI_OUTPUT_MODE_YUV422_RAW12 == ochn_attr->axi_output_mode)\
+				|| (AXI_OUTPUT_MODE_YUV422_RAW16_LSB == ochn_attr->axi_output_mode)\
 				|| (AXI_OUTPUT_MODE_YUV422_RAW16 == ochn_attr->axi_output_mode))
 			{
 				LOG(LOG_ERR, "[hw%d][slot%d]for hw1 if stream_output_mode = %d, so axi_output_mode = %d,is illegal",\
@@ -404,10 +438,10 @@ static int32_t isp_drv_check_streaming_and_axi_output_mode(uint32_t hw_id, uint3
 		LOG(LOG_ERR, "wrong hw id = %d", hw_id);
 		return HB_FAILURE;
 	}
+#endif
 
 	return HB_SUCCESS;
 }
-#endif
 
 
 /**
@@ -432,6 +466,8 @@ static int32_t isp_drv_check_streaming_and_axi_output_mode(uint32_t hw_id, uint3
 */
 int32_t isp_drv_check_output_attr(uint32_t hw_id, uint32_t slot_id, const isp_ochn_attr_t *ochn_attr)
 {
+	int32_t ret;
+
 	if (ochn_attr->stream_output_mode >= STREAM_OUTPUT_MODE_BUTT) {
 		LOG(LOG_ERR, "[hw%d][slot%d] ochn_attr->stream_output_mode = %d, is err", hw_id, slot_id,
 		    ochn_attr->stream_output_mode);
@@ -446,28 +482,10 @@ int32_t isp_drv_check_output_attr(uint32_t hw_id, uint32_t slot_id, const isp_oc
 		return -HB_VIO_ISP_ILLEGAL_PARAM;
 	}
 
-#ifdef ISP_J6
-	int32_t ret;
-
 	ret = isp_drv_check_streaming_and_axi_output_mode(hw_id, slot_id, ochn_attr);
 	if (HB_SUCCESS !=ret) {
 		return ret;
 	}
-#else
-	if(ochn_attr->stream_output_mode == STREAM_OUTPUT_MODE_ENABLE)
-	{
-		if((AXI_OUTPUT_MODE_RGB888 == ochn_attr->axi_output_mode)\
-			|| (AXI_OUTPUT_MODE_YUV444 == ochn_attr->axi_output_mode)\
-			|| (AXI_OUTPUT_MODE_YUV420 == ochn_attr->axi_output_mode)\
-			|| (AXI_OUTPUT_MODE_YUV420_RAW12 == ochn_attr->axi_output_mode)\
-			|| (AXI_OUTPUT_MODE_YUV420_RAW16 == ochn_attr->axi_output_mode))
-		{
-			LOG(LOG_ERR, "[hw%d][slot%d]for hw1 if stream_output_mode = %d, so axi_output_mode = %d,is illegal",\
-				hw_id, slot_id, ochn_attr->stream_output_mode, ochn_attr->axi_output_mode);
-			return -HB_VIO_ISP_ILLEGAL_PARAM;
-		}
-	}
-#endif
 
 	if(ochn_attr->buf_num > FRAME_STREAM_OUT_FRAME_COUNT) {
 		LOG(LOG_ERR, "[hw%d][slot%d]buf_num %u more than %u is illegal",
@@ -531,10 +549,8 @@ int32_t isp_drv_set_raw_pos(uint32_t hw_id, uint32_t slot_id, isp_ctx_t *p_isp_c
 		return HB_FAILURE;
 	}
 
-#ifdef ISP_J6
 	acamera_isp_pipeline_isp_raw_output_data_select_write(acamera_isp_ctx_ptr->settings.isp_base,
 							      (uint8_t)ochn_attr->output_raw_level);
-#endif
 
 	return ret;
 }
@@ -810,9 +826,10 @@ int32_t isp_drv_set_stream_output_mode(uint32_t hw_id, uint32_t slot_id,
 		break;
 
 	case STREAM_OUTPUT_MODE_ENABLE:
-		//system_isp_write_32(acamera_isp_ctx_ptr->settings.isp_base + ISP_REG_OUT_FORMAT_OUTPUT1, 0x884);
-		//system_isp_write_32(acamera_isp_ctx_ptr->settings.isp_base + ISP_REG_OUT_FORMAT_OUTPUT2,
-		//		    8); //pym input use YVU422
+		#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+			system_isp_write_32(acamera_isp_ctx_ptr->settings.isp_base + ISP_REG_OUT_FORMAT_OUTPUT1, 0x884);
+			system_isp_write_32(acamera_isp_ctx_ptr->settings.isp_base + ISP_REG_OUT_FORMAT_OUTPUT2, 0x87);
+		#endif
 		system_isp_write_32(acamera_isp_ctx_ptr->settings.isp_base + ISP_REG_OUT_FORMAT_OUTPUT3, 0);
 		break;
 
@@ -960,8 +977,8 @@ uint8_t isp_drv_get_axi_frame_drop_status(uint32_t hw_id, uint32_t slot_id)
 
 	#ifdef ISP_STL
 	if (value == 1u && (p_isp_ctx->isp_cim_stop_state == HB_FALSE)) {
-		if (HB_SUCCESS != isp_stl_diag_repot_fault(hw_id, slot_id, isp_fault, AID_MOD_INVALID)) {
-			LOG(LOG_ERR, "[hw%d][slot%d]isp_stl_diag_repot_fault fail ret = %d, isp_fault = %d", hw_id,
+		if (HB_SUCCESS != isp_stl_diag_report_fault(hw_id, slot_id, isp_fault, AID_MOD_INVALID)) {
+			LOG(LOG_ERR, "[hw%d][slot%d]isp_stl_diag_report_fault fail ret = %d, isp_fault = %d", hw_id,
 			    slot_id, value, isp_fault);
 		}
 	}
@@ -970,6 +987,7 @@ uint8_t isp_drv_get_axi_frame_drop_status(uint32_t hw_id, uint32_t slot_id)
 	return value;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],	## violation reason SYSSW_V_8.7_02
 uint8_t isp_drv_check_rsf_error_status(uint32_t hw_id, uint32_t slot_id)
 {
 	uint8_t value = 0u;
@@ -1041,8 +1059,8 @@ uint8_t isp_drv_check_rsf_error_status(uint32_t hw_id, uint32_t slot_id)
 
 	#ifdef ISP_STL
 	if (value == 1u && (p_isp_ctx->isp_cim_stop_state == HB_FALSE)) {
-		if (HB_SUCCESS != isp_stl_diag_repot_fault(hw_id, slot_id, isp_fault, AID_MOD_INVALID)) {
-			LOG(LOG_ERR, "[hw%d][slot%d]isp_stl_diag_repot_fault fail ret = %d, isp_fault = %d", hw_id,
+		if (HB_SUCCESS != isp_stl_diag_report_fault(hw_id, slot_id, isp_fault, AID_MOD_INVALID)) {
+			LOG(LOG_ERR, "[hw%d][slot%d]isp_stl_diag_report_fault fail ret = %d, isp_fault = %d", hw_id,
 			    slot_id, value, isp_fault);
 		}
 	}
@@ -1051,6 +1069,7 @@ uint8_t isp_drv_check_rsf_error_status(uint32_t hw_id, uint32_t slot_id)
 	return value;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],	## violation reason SYSSW_V_8.7_02
 uint8_t isp_drv_check_rsf_warning_status(uint32_t hw_id, uint32_t slot_id)
 {
 	uint8_t value = 0u;
@@ -1122,8 +1141,8 @@ uint8_t isp_drv_check_rsf_warning_status(uint32_t hw_id, uint32_t slot_id)
 
 	#ifdef ISP_STL
 	if (value == 1u && (p_isp_ctx->isp_cim_stop_state == HB_FALSE)) {
-		if (HB_SUCCESS != isp_stl_diag_repot_fault(hw_id, slot_id, isp_fault, AID_MOD_INVALID)) {
-			LOG(LOG_ERR, "[hw%d][slot%d]isp_stl_diag_repot_fault fail ret = %d, isp_fault = %d", hw_id,
+		if (HB_SUCCESS != isp_stl_diag_report_fault(hw_id, slot_id, isp_fault, AID_MOD_INVALID)) {
+			LOG(LOG_ERR, "[hw%d][slot%d]isp_stl_diag_report_fault fail ret = %d, isp_fault = %d", hw_id,
 			    slot_id, value, isp_fault);
 		}
 	}
@@ -1159,8 +1178,8 @@ static uint8_t isp_drv_check_repeat_isp_frame_warning_status(uint32_t hw_id, uin
 
 	#ifdef ISP_STL
 	if (value == 1u && (p_isp_ctx->isp_cim_stop_state == HB_FALSE)) {
-		if (HB_SUCCESS != isp_stl_diag_repot_fault(hw_id, slot_id, isp_fault, AID_MOD_INVALID)) {
-			LOG(LOG_ERR, "[hw%d][slot%d]isp_stl_diag_repot_fault fail ret = %d, isp_fault = %d", hw_id,
+		if (HB_SUCCESS != isp_stl_diag_report_fault(hw_id, slot_id, isp_fault, AID_MOD_INVALID)) {
+			LOG(LOG_ERR, "[hw%d][slot%d]isp_stl_diag_report_fault fail ret = %d, isp_fault = %d", hw_id,
 			    slot_id, value, isp_fault);
 		}
 	}
@@ -1196,8 +1215,8 @@ static uint8_t isp_drv_check_repeat_isp_frame_error_status(uint32_t hw_id, uint3
 
 	#ifdef ISP_STL
 	if (value == 1u && (p_isp_ctx->isp_cim_stop_state == HB_FALSE)) {
-		if (HB_SUCCESS != isp_stl_diag_repot_fault(hw_id, slot_id, isp_fault, AID_MOD_INVALID)) {
-			LOG(LOG_ERR, "[hw%d][slot%d]isp_stl_diag_repot_fault fail ret = %d, isp_fault = %d", hw_id,
+		if (HB_SUCCESS != isp_stl_diag_report_fault(hw_id, slot_id, isp_fault, AID_MOD_INVALID)) {
+			LOG(LOG_ERR, "[hw%d][slot%d]isp_stl_diag_report_fault fail ret = %d, isp_fault = %d", hw_id,
 			    slot_id, value, isp_fault);
 		}
 	}
@@ -1277,8 +1296,8 @@ uint8_t isp_drv_get_sensor_error_extra_field_status(uint32_t hw_id, uint8_t slot
 
 	#ifdef ISP_STL
 	if (value == 1u && (p_isp_ctx->isp_cim_stop_state == HB_FALSE)) {
-		if (HB_SUCCESS != isp_stl_diag_repot_fault(hw_id, slot_id, isp_fault, AID_MOD_INVALID)) {
-			LOG(LOG_ERR, "[hw%d][slot%d]isp_stl_diag_repot_fault fail ret = %d, isp_fault = %d", hw_id,
+		if (HB_SUCCESS != isp_stl_diag_report_fault(hw_id, slot_id, isp_fault, AID_MOD_INVALID)) {
+			LOG(LOG_ERR, "[hw%d][slot%d]isp_stl_diag_report_fault fail ret = %d, isp_fault = %d", hw_id,
 			    slot_id, value, isp_fault);
 		}
 	}
@@ -1287,6 +1306,7 @@ uint8_t isp_drv_get_sensor_error_extra_field_status(uint32_t hw_id, uint8_t slot
 	return value;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_02
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t isp_drv_get_scoreboard_crc_mismatch_status(uint32_t hw_id, uint32_t slot_id)
 {
@@ -1324,8 +1344,8 @@ int32_t isp_drv_get_scoreboard_crc_mismatch_status(uint32_t hw_id, uint32_t slot
 
 		#ifdef ISP_STL
 		if (value == 1u && (p_isp_ctx->isp_cim_stop_state == HB_FALSE)) {
-			if (HB_SUCCESS != isp_stl_diag_repot_fault(hw_id, slot_id, isp_fault, AID_MOD_INVALID)) {
-				LOG(LOG_ERR, "[hw%d][slot%d]isp_stl_diag_repot_fault fail ret = %d, isp_fault = %d", hw_id,
+			if (HB_SUCCESS != isp_stl_diag_report_fault(hw_id, slot_id, isp_fault, AID_MOD_INVALID)) {
+				LOG(LOG_ERR, "[hw%d][slot%d]isp_stl_diag_report_fault fail ret = %d, isp_fault = %d", hw_id,
 				    slot_id, value, isp_fault);
 			}
 		}
@@ -1463,8 +1483,18 @@ int32_t isp_drv_set_isp_output_check(uint32_t hw_id, uint32_t slot_id, isp_ichn_
 								     ochn_attr->output_crop_cfg.rect.width);
 		acamera_isp_frame_check_isp_out_1_active_height_write(acamera_isp_ctx_ptr->settings.isp_base,
 								      ochn_attr->output_crop_cfg.rect.height);
-
-		if (acamera_isp_ctx_ptr->hw_id == ISP0_HW_ID) {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		acamera_isp_frame_check_isp_out_2_active_width_write(acamera_isp_ctx_ptr->settings.isp_base,
+									 ochn_attr->output_crop_cfg.rect.width/2u);
+		acamera_isp_frame_check_isp_out_2_active_height_write(acamera_isp_ctx_ptr->settings.isp_base,
+								      ochn_attr->output_crop_cfg.rect.height/2u);
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+		acamera_isp_frame_check_isp_out_2_active_width_write(acamera_isp_ctx_ptr->settings.isp_base,
+								ochn_attr->output_crop_cfg.rect.width);
+		acamera_isp_frame_check_isp_out_2_active_height_write(acamera_isp_ctx_ptr->settings.isp_base,
+								ochn_attr->output_crop_cfg.rect.height);
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
+		if (acamera_isp_ctx_ptr->hw_id == ISP_HW0) {
 			acamera_isp_frame_check_isp_out_2_active_width_write(acamera_isp_ctx_ptr->settings.isp_base,
 										 ochn_attr->output_crop_cfg.rect.width);
 			acamera_isp_frame_check_isp_out_2_active_height_write(acamera_isp_ctx_ptr->settings.isp_base,
@@ -1475,6 +1505,7 @@ int32_t isp_drv_set_isp_output_check(uint32_t hw_id, uint32_t slot_id, isp_ichn_
 			acamera_isp_frame_check_isp_out_2_active_height_write(acamera_isp_ctx_ptr->settings.isp_base,
 									      ochn_attr->output_crop_cfg.rect.height/2u);
 		}
+#endif
 
 		acamera_isp_frame_check_isp_crop_active_width_write(acamera_isp_ctx_ptr->settings.isp_base,
 								    ochn_attr->output_crop_cfg.rect.width);
@@ -1485,8 +1516,18 @@ int32_t isp_drv_set_isp_output_check(uint32_t hw_id, uint32_t slot_id, isp_ichn_
 								     ichn_attr->input_crop_cfg.rect.width);
 		acamera_isp_frame_check_isp_out_1_active_height_write(acamera_isp_ctx_ptr->settings.isp_base,
 								      ichn_attr->input_crop_cfg.rect.height);
-
-		if (acamera_isp_ctx_ptr->hw_id == ISP0_HW_ID) {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		acamera_isp_frame_check_isp_out_2_active_width_write(acamera_isp_ctx_ptr->settings.isp_base,
+								 ichn_attr->input_crop_cfg.rect.width/2u);
+		acamera_isp_frame_check_isp_out_2_active_height_write(acamera_isp_ctx_ptr->settings.isp_base,
+									  ichn_attr->input_crop_cfg.rect.height/2u);
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+		acamera_isp_frame_check_isp_out_2_active_width_write(acamera_isp_ctx_ptr->settings.isp_base,
+								     ichn_attr->input_crop_cfg.rect.width);
+		acamera_isp_frame_check_isp_out_2_active_height_write(acamera_isp_ctx_ptr->settings.isp_base,
+									      ichn_attr->input_crop_cfg.rect.height);
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
+		if (acamera_isp_ctx_ptr->hw_id == ISP_HW0) {
 			acamera_isp_frame_check_isp_out_2_active_width_write(acamera_isp_ctx_ptr->settings.isp_base,
 								     ichn_attr->input_crop_cfg.rect.width);
 			acamera_isp_frame_check_isp_out_2_active_height_write(acamera_isp_ctx_ptr->settings.isp_base,
@@ -1497,6 +1538,7 @@ int32_t isp_drv_set_isp_output_check(uint32_t hw_id, uint32_t slot_id, isp_ichn_
 			acamera_isp_frame_check_isp_out_2_active_height_write(acamera_isp_ctx_ptr->settings.isp_base,
 										  ichn_attr->input_crop_cfg.rect.height/2u);
 		}
+#endif
 
 		acamera_isp_frame_check_isp_crop_active_width_write(acamera_isp_ctx_ptr->settings.isp_base,
 								    ichn_attr->input_crop_cfg.rect.width);
@@ -1507,19 +1549,30 @@ int32_t isp_drv_set_isp_output_check(uint32_t hw_id, uint32_t slot_id, isp_ichn_
 								     p_isp_ctx->isp_attr.size.width);
 		acamera_isp_frame_check_isp_out_1_active_height_write(acamera_isp_ctx_ptr->settings.isp_base,
 								      p_isp_ctx->isp_attr.size.height);
-
-		if (acamera_isp_ctx_ptr->hw_id == ISP0_HW_ID) {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		acamera_isp_frame_check_isp_out_2_active_width_write(acamera_isp_ctx_ptr->settings.isp_base,
+								 p_isp_ctx->isp_attr.size.width/2u);
+		acamera_isp_frame_check_isp_out_2_active_height_write(acamera_isp_ctx_ptr->settings.isp_base,
+							      p_isp_ctx->isp_attr.size.height/2u);
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+		acamera_isp_frame_check_isp_out_2_active_width_write(acamera_isp_ctx_ptr->settings.isp_base,
+								 p_isp_ctx->isp_attr.size.width);
+		acamera_isp_frame_check_isp_out_2_active_height_write(acamera_isp_ctx_ptr->settings.isp_base,
+							      p_isp_ctx->isp_attr.size.height);
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
+		if (acamera_isp_ctx_ptr->hw_id == ISP_HW0) {
 			acamera_isp_frame_check_isp_out_2_active_width_write(acamera_isp_ctx_ptr->settings.isp_base,
 								     p_isp_ctx->isp_attr.size.width);
 			acamera_isp_frame_check_isp_out_2_active_height_write(acamera_isp_ctx_ptr->settings.isp_base,
 									  p_isp_ctx->isp_attr.size.height);
-		}
-		else {
+		} else {
 			acamera_isp_frame_check_isp_out_2_active_width_write(acamera_isp_ctx_ptr->settings.isp_base,
 									 p_isp_ctx->isp_attr.size.width/2u);
 			acamera_isp_frame_check_isp_out_2_active_height_write(acamera_isp_ctx_ptr->settings.isp_base,
 								      p_isp_ctx->isp_attr.size.height/2u);
 		}
+#endif
+
 		acamera_isp_frame_check_isp_crop_active_width_write(acamera_isp_ctx_ptr->settings.isp_base,
 								    p_isp_ctx->isp_attr.size.width);
 		acamera_isp_frame_check_isp_crop_active_height_write(acamera_isp_ctx_ptr->settings.isp_base,

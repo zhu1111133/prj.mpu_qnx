@@ -35,22 +35,21 @@
 #include <if_dwceqosvar.h>
 #include <dev/mii/mii.h>
 #include <dev/mii/miivar.h>
+
 #include <qnx/qnx_modload.h>
-#ifndef DWCEQOS_PCI_SUPPORT
-#include <qnx/qnx_smmu.h>
-#endif /* !DWCEQOS_PCI_SUPPORT */
 
 #include "dwceqos.h"
+#include "dwceqos_if.h"
 #include "dwceqos_ptp.h"
-#ifdef FDT
-#include "imx_ccm.h"
-#endif /* FDT */
+#include "dwceqos_pinctrl.h"
 
 #include "miibus_if.h"
 
 #include <netinet/udp.h>
 #include <netinet/in.h>
 #include <netinet/ip.h>
+#include <netinet/ip6.h>
+#include <netinet/tcp.h>
 
 #include <assert.h>
 #define static_assert _Static_assert
@@ -60,6 +59,7 @@
 #define	MAC_RESET_TIMEOUT			100
 #define	WATCHDOG_TIMEOUT_SECS			15
 #define DWCEQOS_DEFAULT_TX_REAP_INTERVAL	8
+#define DWCEQOS_RX_BATCH			250
 
 int drvr_ver = IOSOCK_VERSION_CUR;
 SYSCTL_INT(_qnx_driver, OID_AUTO, dwceqos, CTLFLAG_RD, &drvr_ver, 0, "Version");
@@ -72,70 +72,65 @@ struct dwceqos_mmc_counters mmc_counters;
 int g_disable_iolevel_check;
 
 #ifdef INVARIANTS
-int32_t debug = DBG_INIT;
+int32_t debug = DBG_LVL1;
 #else
 int32_t debug = DBG_OFF;
 #endif
-static SYSCTL_NODE(_hw, OID_AUTO, dwceqos, CTLFLAG_RD | CTLFLAG_MPSAFE, 0, "dwceqos driver parameters");
-SYSCTL_INT(_hw_dwceqos, OID_AUTO, debug, CTLFLAG_RWTUN, &debug, 0, "Driver debug verbosity");
-SYSCTL_INT(_hw_dwceqos, OID_AUTO, debug_ptp, CTLFLAG_RWTUN, &debug_ptp, 0, "Enable PTP debug");
-SYSCTL_INT(_hw_dwceqos, OID_AUTO, debug_reg_dump, CTLFLAG_RWTUN, &debug_reg_dump, 0, "Enable PHY/MAC register dumps");
-SYSCTL_INT(_hw_dwceqos, OID_AUTO, tx_reap_interval, CTLFLAG_RWTUN, &g_tx_reap_interval, 0, "Tx packet reap interval");
-SYSCTL_INT(_hw_dwceqos, OID_AUTO, disable_iolevel_check, CTLFLAG_RDTUN, &g_disable_iolevel_check, 0, "Applies to S32G3");
+static SYSCTL_NODE(_hw, OID_AUTO, dwceqos, CTLFLAG_RD | CTLFLAG_MPSAFE, 0,
+    "dwceqos driver parameters");
+SYSCTL_INT(_hw_dwceqos, OID_AUTO, debug, CTLFLAG_RWTUN, &debug, 0,
+    "Driver debug verbosity");
+SYSCTL_INT(_hw_dwceqos, OID_AUTO, debug_ptp, CTLFLAG_RWTUN, &debug_ptp, 0,
+    "Enable PTP debug");
+SYSCTL_INT(_hw_dwceqos, OID_AUTO, debug_reg_dump, CTLFLAG_RWTUN,
+    &debug_reg_dump, 0, "Enable PHY/MAC register dumps");
+SYSCTL_INT(_hw_dwceqos, OID_AUTO, tx_reap_interval, CTLFLAG_RWTUN,
+    &g_tx_reap_interval, 0, "Tx packet reap interval");
+SYSCTL_INT(_hw_dwceqos, OID_AUTO, disable_iolevel_check, CTLFLAG_RDTUN,
+    &g_disable_iolevel_check, 0, "Disable iolevel check when setting clock mux on S32G3");
+
+static void
+dump_mac_reg(struct dwceqos_softc *sc, char *name, uint32_t offset)
+{
+	uint32_t reg;
+
+	reg = READ4(sc, offset);
+	device_printf(sc->dev, "%18s: 0x%04x read: 0x%08x\n",
+	    name, offset, reg);
+}
 
 static void dump_mac_regs(device_t dev)
 {
 	struct dwceqos_softc *sc;
-	uint32_t               reg;
 
 	sc = device_get_softc(dev);
 
 	device_printf(sc->dev, "   - MAC  Registers -\n");
 
-	reg = READ4(sc, MAC_CFG);
-	device_printf(sc->dev, "          cfg: 0x%4x read: 0x%8x\n", MAC_CFG, reg);
-	reg = READ4(sc, MAC_PACKET_FILTER);
-	device_printf(sc->dev, "packet_filter: 0x%4x read: 0x%8x\n", MAC_PACKET_FILTER, reg);
-	reg = READ4(sc, MAC_RXQ_CTRL0);
-	device_printf(sc->dev, "    rxq_ctrl0: 0x%4x read: 0x%8x\n", MAC_RXQ_CTRL0, reg);
-	reg = READ4(sc, MAC_INTR_ENABLE);
-	device_printf(sc->dev, "  intr_enable: 0x%4x read: 0x%8x\n", MAC_INTR_ENABLE, reg);
-	reg = READ4(sc, MAC_INTR_STATUS);
-	device_printf(sc->dev, "  intr_status: 0x%4x read: 0x%8x\n", MAC_INTR_STATUS, reg);
-	reg = READ4(sc, DMA_CHi_INTR_EN(0));
-	device_printf(sc->dev, " --->  offset: 0x%4x read: 0x%8x\n", DMA_CHi_INTR_EN(0), reg);
-	reg = READ4(sc, DMA_CHi_STATUS(0));
-	device_printf(sc->dev, " --->  offset: 0x%4x read: 0x%8x\n", DMA_CHi_STATUS(0), reg);
-	reg = READ4(sc, MAC_RX_TX_STATUS);
-	device_printf(sc->dev, " --->  offset: 0x%4x read: 0x%8x\n", MAC_RX_TX_STATUS, reg);
-	reg = READ4(sc,  MAC_PMT_CTRL_STATUS);
-	device_printf(sc->dev, " --->  offset: 0x%4x read: 0x%8x\n", MAC_PMT_CTRL_STATUS, reg);
-	reg = READ4(sc, MAC_LPI_CTRL_STATUS);
-	device_printf(sc->dev, " --->  offset: 0x%4x read: 0x%8x\n", MAC_LPI_CTRL_STATUS, reg);
-	reg = READ4(sc, MAC_PHYIF_CTRL_STATUS);
-	device_printf(sc->dev, " --->  offset: 0x%4x read: 0x%8x\n", MAC_PHYIF_CTRL_STATUS, reg);
-	reg = READ4(sc, MAC_VERSION);
-	device_printf(sc->dev, " --->  offset: 0x%4x read: 0x%8x\n", MAC_VERSION, reg);
-	reg = READ4(sc, MAC_HW_FEATURE0);
-	device_printf(sc->dev, " --->  offset: 0x%4x read: 0x%8x\n", MAC_HW_FEATURE0, reg);
-	reg = READ4(sc, MAC_HW_FEATURE1);
-	device_printf(sc->dev, " --->  offset: 0x%4x read: 0x%8x\n", MAC_HW_FEATURE1, reg);
-	reg = READ4(sc, MAC_HW_FEATURE2);
-	device_printf(sc->dev, " --->  offset: 0x%4x read: 0x%8x\n", MAC_HW_FEATURE2, reg);
-	reg = READ4(sc, MAC_HW_FEATURE3);
-	device_printf(sc->dev, " --->  offset: 0x%4x read: 0x%8x\n", MAC_HW_FEATURE3, reg);
-	reg = READ4(sc, MAC_ADDR0_LOW);
-	device_printf(sc->dev, " --->  offset: 0x%4x read: 0x%8x\n", MAC_ADDR0_LOW, reg);
-	reg = READ4(sc, MAC_ADDR0_HIGH);
-	device_printf(sc->dev, " --->  offset: 0x%4x read: 0x%8x\n", MAC_ADDR0_HIGH, reg);
-	reg = READ4(sc, MMC_CONTROL);
-	device_printf(sc->dev, "  mmc_control: 0x%4x read: 0x%8x\n", MMC_CONTROL, reg);
-	reg = READ4(sc, MMC_RX_INTR_MASK);
-	device_printf(sc->dev, " rx_intr_mask: 0x%4x read: 0x%8x\n", MMC_RX_INTR_MASK, reg);
-	reg = READ4(sc, MAC_PPS_CONTROL);
-	device_printf(sc->dev, " --->  offset: 0x%4x read: 0x%8x\n", MAC_PPS_CONTROL, reg);
-	reg = READ4(sc, MAC_TIMESTAMP_CTRL);
-	device_printf(sc->dev, " --->  offset: 0x%4x read: 0x%8x\n", MAC_TIMESTAMP_CTRL, reg);
+	dump_mac_reg(sc, "mac_cfg", MAC_CFG);
+	dump_mac_reg(sc, "mac_packet_filter", MAC_PACKET_FILTER);
+	dump_mac_reg(sc, "mac_rxq_ctl0", MAC_RXQ_CTRL0);
+	dump_mac_reg(sc, "mac_intr_sts", MAC_INTR_STATUS);
+	dump_mac_reg(sc, "mac_intr_en", MAC_INTR_ENABLE);
+	dump_mac_reg(sc, "mac_rx_tx_sts", MAC_RX_TX_STATUS);
+	dump_mac_reg(sc, "mac_pmt_ctrl_sts", MAC_PMT_CTRL_STATUS);
+	dump_mac_reg(sc, "mac_lpi_ctrl_sts", MAC_LPI_CTRL_STATUS);
+	dump_mac_reg(sc, "mac_phyif_ctrl_sts", MAC_PHYIF_CTRL_STATUS);
+	dump_mac_reg(sc, "mac_version", MAC_VERSION);
+	dump_mac_reg(sc, "mac_hw_features0", MAC_HW_FEATURE0);
+	dump_mac_reg(sc, "mac_hw_features1", MAC_HW_FEATURE1);
+	dump_mac_reg(sc, "mac_hw_features2", MAC_HW_FEATURE2);
+	dump_mac_reg(sc, "mac_hw_features3", MAC_HW_FEATURE3);
+	dump_mac_reg(sc, "mac_addr0_high", MAC_ADDR0_HIGH);
+	dump_mac_reg(sc, "mac_addr0_low", MAC_ADDR0_LOW);
+	dump_mac_reg(sc, "mmc_ctrl", MMC_CONTROL);
+	dump_mac_reg(sc, "mmc_rx_intr_mask", MMC_RX_INTR_MASK);
+	dump_mac_reg(sc, "mac_timestamp_ctrl", MAC_TIMESTAMP_CTRL);
+	dump_mac_reg(sc, "mac_pps_ctrl", MAC_PPS_CONTROL);
+	dump_mac_reg(sc, "dma_mode", DMA_MODE);
+	dump_mac_reg(sc, "dma_ch0_intr_en", DMA_CHi_INTR_EN(0));
+	dump_mac_reg(sc, "dma_ch0_sts", DMA_CHi_STATUS(0));
+
 }
 
 /*
@@ -174,14 +169,13 @@ dwceqos_get1paddr(void *arg, bus_dma_segment_t *segs, int nsegs, int error)
 }
 
 inline static void
-dwceqos_setup_txdesc(struct dwceqos_softc *sc, int idx, bus_addr_t paddr,
-	uint32_t len, uint32_t flags)
+dwceqos_setup_txdesc(struct dwceqos_softc *sc, int idx, struct dwceqos_hwdesc* hwdesc)
 {
-	sc->txdesc_ring[idx].des0 = (uint32_t)(paddr);
-	sc->txdesc_ring[idx].des1 = (uint32_t)(paddr >> 32);
-	sc->txdesc_ring[idx].des2 = len;
+	sc->txdesc_ring[idx].des0 = hwdesc->des0;
+	sc->txdesc_ring[idx].des1 = hwdesc->des1;
+	sc->txdesc_ring[idx].des2 = hwdesc->des2;
 	wmb();
-	sc->txdesc_ring[idx].des3 = flags | TDES3_OWN;
+	sc->txdesc_ring[idx].des3 = hwdesc->des3 | TDES3_OWN;
 	bus_dmamap_sync(sc->txdesc_tag, sc->txdesc_map, BUS_DMASYNC_PREWRITE);
 }
 
@@ -213,7 +207,8 @@ dwceqos_txfinish_locked(struct dwceqos_softc *sc)
 		if (bmap->last_desc == sc->tx_idx_tail) {
 			bmap->last_desc = -1;
 			if (bmap->mbuf) {
-				bus_dmamap_sync(sc->txbuf_tag, bmap->map, BUS_DMASYNC_POSTWRITE);
+				bus_dmamap_sync(sc->txbuf_tag, bmap->map,
+				    BUS_DMASYNC_POSTWRITE);
 				bus_dmamap_unload(sc->txbuf_tag, bmap->map);
 				m_freem(bmap->mbuf);
 				bmap->mbuf = NULL;
@@ -233,8 +228,65 @@ dwceqos_txfinish_locked(struct dwceqos_softc *sc)
 
 static struct bus_dma_segment seg[TX_DMA_MFUF_CHUNK];
 
+static int dwceqos_tso_setup(struct dwceqos_softc *sc, struct mbuf *m0,
+    struct dwceqos_hwdesc *hwdesc)
+{
+	struct ether_header* eth_h;
+	struct ip* ip_h;
+	struct ip6_hdr* ip6_h;
+	struct tcphdr* tcphdr_h;
+	struct ifnet* ifp;
+	int ip_hlen, tcp_hlen, tcp_plen, tx_network_header_len;
+	uint16_t eth_type;
+
+	ifp = sc->ifp;
+
+	/* Ethernet header will always be in first frag */
+	eth_h = mtod(m0, struct ether_header *);
+
+	/* Get in host order */
+	eth_type = ENDIAN_BE16(eth_h->ether_type);
+
+	// how long is the ethernet mac headers?
+	switch(eth_type) {
+		case ETHERTYPE_IP:
+			ip_h = (void *)(mtod(m0, caddr_t) + ETHER_HDR_LEN);
+			ip_hlen = ip_h->ip_hl << 2;
+			tcphdr_h = (void *)((char *)ip_h + ip_hlen);
+			break;
+		case ETHERTYPE_IPV6:
+			ip6_h = (void *)(mtod(m0, caddr_t) + ETHER_HDR_LEN);
+			ip_hlen = sizeof(struct ip6_hdr);
+			tcphdr_h = (void *)((char *)ip6_h + ip_hlen);
+			break;
+		default:
+			device_printf(sc->dev, "%s(): hw csum unsupported etype 0x%X\n", __func__, eth_type);
+			return -1;
+	}
+
+	tcp_hlen = tcphdr_h->th_off << 2;
+	tx_network_header_len = ETHER_HDR_LEN + ip_hlen + tcp_hlen;
+	tcp_plen = m0->m_pkthdr.len - tx_network_header_len;
+
+	/* Transmit Segmentation Offload setup, both IPv4 and IPv6 */
+	hwdesc->des2 = tx_network_header_len & TDES2_HL_B1L_MASK;
+	/*
+	 * Enable TSE in Bit 18 of TDES3
+	 * the TCP payload length in bits [17:0] of TDES3
+	 * the TCP header length in bits [22:19] of TDES3
+	 */
+	hwdesc->des3 |= (TDES3_TSE |
+	    tcphdr_h->th_off << TDES3_THL_SHIFT |
+	    (tcp_plen & TDES3_TCP_PKT_PAYLOAD_MASK));
+
+
+	return 0;
+}
+
+
+
 static void
-dwceqos_txstart_locked(struct dwceqos_softc *sc)
+dwceqos_transmit_locked(struct dwceqos_softc *sc)
 {
 	struct ifnet	*ifp;
 	struct mbuf	*m0;
@@ -245,10 +297,12 @@ dwceqos_txstart_locked(struct dwceqos_softc *sc)
 	int		nsegs;
 	int		last_desc_idx = 0;
 	uint32_t	flags_des2;
-	uint32_t	flags;
 	int		error;
 	int		remap;
 	int		is_ptp_packet = 0;
+	int		offload_flags;
+	uint32_t	mss;
+	struct dwceqos_hwdesc	hwdesc;
 
 	mtx_assert(&(sc)->tx_mtx, MA_OWNED);
 	if (((if_getdrvflags(sc->ifp) & IFF_DRV_RUNNING) == 0) ||
@@ -260,7 +314,8 @@ dwceqos_txstart_locked(struct dwceqos_softc *sc)
 	enqueued = 0;
 
 	for (;;) {
-		if ((sc->txcount == (TX_DESC_COUNT - 1)) || (sc->txbuf_map[sc->txbuf_idx_head].last_desc != -1)) {
+		if ((sc->txcount == (TX_DESC_COUNT - 1)) ||
+		    (sc->txbuf_map[sc->txbuf_idx_head].last_desc != -1)) {
 			break;
 		}
 		m0 = drbr_peek(sc->ifp, sc->br);
@@ -270,8 +325,8 @@ dwceqos_txstart_locked(struct dwceqos_softc *sc)
 			break;
 		}
 retry:
-		error = bus_dmamap_load_mbuf_sg(sc->txbuf_tag, sc->txbuf_map[sc->txbuf_idx_head].map,
-			m0, seg, &nsegs, 0);
+		error = bus_dmamap_load_mbuf_sg(sc->txbuf_tag,
+		    sc->txbuf_map[sc->txbuf_idx_head].map, m0, seg, &nsegs, 0);
 		if (error == EFBIG) {
 			KASSERT((remap < 2), ("%s: what are we doing here", __func__));
 			if (remap == 0) {
@@ -297,32 +352,73 @@ retry:
 			goto retry;
 		}
 		if (error != 0) {
-			device_printf(sc->dev, "%s Second attempt loading mbuf failed\n",
-			    __func__);
+			device_printf(sc->dev,
+			    "Second attempt loading mbuf failed\n");
 			drbr_putback(sc->ifp, sc->br, m0);
 			break;
 		}
 		if ((sc->txcount + nsegs) > (TX_DESC_COUNT - 1)) {
-			bus_dmamap_unload(sc->txbuf_tag, sc->txbuf_map[sc->txbuf_idx_head].map);
+			bus_dmamap_unload(sc->txbuf_tag,
+			    sc->txbuf_map[sc->txbuf_idx_head].map);
 			drbr_putback(sc->ifp, sc->br, m0);
 			break;
 		}
-		bus_dmamap_sync(sc->txbuf_tag, sc->txbuf_map[sc->txbuf_idx_head].map, BUS_DMASYNC_PREWRITE);
+		bus_dmamap_sync(sc->txbuf_tag,
+		    sc->txbuf_map[sc->txbuf_idx_head].map, BUS_DMASYNC_PREWRITE);
 		sc->txbuf_map[sc->txbuf_idx_head].mbuf = m0;
 		BPF_MTAP(ifp, m0);
 		++enqueued;
 		drbr_advance(sc->ifp, sc->br);
 		m_temp = m0;
+
+		offload_flags = m0->m_pkthdr.csum_flags &
+		    (CSUM_IP | CSUM_IP_TCP | CSUM_IP_UDP | CSUM_TSO |
+		    CSUM_IP6_TCP | CSUM_IP6_UDP);
+		if (offload_flags & CSUM_TSO) {
+			/* program the mss */
+			mss = m0->m_pkthdr.tso_segsz;
+			uint32_t reg = READ4(sc, DMA_CHi_CTRL(0));
+			WRITE4(sc, DMA_CHi_CTRL(0), reg | (mss & MSS_MASK));
+		}
+
 		for (i=0; i < nsegs; i++) {
+			memset((void*)&hwdesc, 0, sizeof(hwdesc));
 			flags_des2 = 0;
-			flags = 0;
+
+			/*
+			 * Refer to
+			 * "[doc19531-Version1]DWC_ether_qos_databook.pdf"
+			 * "19.5.1 Transmit Normal Descriptor (Read Format)"
+			 * for more details
+			 *          31                                                0
+			 * TDES0    Header or Buffer 1 Address[31:0]
+			 * TDES1    Buffer 2 Address[31:0] or Buffer 1 Address [63:32]
+			 * TDES2    IOC|TTSE|Buffer 2 Length[29:16]|VTIR|Header or Buffer 1 Length[13:0]
+			 * TDES3    OWN|Control[30:16]|Frame Length[14:0]
+			 *          OR
+			 *          OWN|Control[30:18]|Payload Length[17:0]
+			 *
+			 */
+			hwdesc.des0 = seg[i].ds_addr;
+			hwdesc.des1 = seg[i].ds_addr >> 32;
+
 			/* First Descriptor of the packet */
 			if (tq_pkt_xbytes == 0) {
-				flags |= TDES3_FD;
-				/* M_CSUM_IPv4 */
-				if (m_temp->m_pkthdr.csum_flags != 0) {
-					flags |= DES_IPPPCSUM;
+				if (offload_flags & CSUM_TSO) {
+					if (dwceqos_tso_setup(sc, m0, &hwdesc) == -1) {
+						m_freem(m0);
+						break;
+					}
+				} else {
+					hwdesc.des2 = seg[i].ds_len & TDES2_HL_B1L_MASK;
+					hwdesc.des3 = m0->m_pkthdr.len & TDES3_FL_TPL_MASK;
+					/* M_CSUM_IP */
+					if ((offload_flags & (CSUM_IP | CSUM_IP_TCP | CSUM_IP_UDP |
+					    CSUM_IP6_TCP | CSUM_IP6_UDP)) != 0) {
+						hwdesc.des3 |= DES_IPPPCSUM;
+					}
 				}
+				hwdesc.des3 |= TDES3_FD;
 
 				/* check if this packet needs PTP processing */
 				if (PTP_TX_TIMESTAMP(m_temp)) {
@@ -331,31 +427,37 @@ retry:
 				} else {
 					is_ptp_packet = 0;
 				}
+			} else {
+				hwdesc.des2 = seg[i].ds_len & TDES2_HL_B1L_MASK;
+				hwdesc.des3 = m0->m_pkthdr.len & TDES3_FL_TPL_MASK;
 			}
 			tq_pkt_xbytes += m_temp->m_len;
 
 			/* Last Descriptor of the packet */
 			if (m_temp->m_next == NULL || tq_pkt_xbytes >= m0->m_pkthdr.len) {
-				flags |= TDES3_LD;
+				hwdesc.des3 |= TDES3_LD;
 				if (is_ptp_packet) {
 					flags_des2 |= TDES2_IOC;
 				}
 			}
-			flags |= (m0->m_pkthdr.len & TDES3_FL_TPL_MASK);
 
 			/* put the PTP flags into DES_2 - which is set for Length */
-			seg[i].ds_len |= (uint64_t) flags_des2;
+			hwdesc.des2 |= flags_des2;
 
 			/* configure the 4 Tx Descriptor fields */
-			dwceqos_setup_txdesc(sc, sc->tx_idx_head, seg[i].ds_addr, seg[i].ds_len, flags);
+			dwceqos_setup_txdesc(sc, sc->tx_idx_head, &hwdesc);
 			++sc->txcount;
 			last_desc_idx = sc->tx_idx_head;
 			sc->tx_idx_head = next_txidx(sc->tx_idx_head);
 			m_temp = m_temp->m_next;
 		}
 
-		/* take the DMA out of SUSPEND mode: see "GMAC Subsystem RM" Rev.2, 03/2021 */
-		WRITE4(sc, DMA_CHi_TXDESC_TAIL_PTR(0), (uint32_t)(sc->txdesc_ring_paddr + (TX_DESC_SIZE)));
+		/*
+		 * Take the DMA out of SUSPEND mode:
+		 * see "GMAC Subsystem RM" Rev.2, 03/2021
+		 */
+		WRITE4(sc, DMA_CHi_TXDESC_TAIL_PTR(0),
+		    (uint32_t)(sc->txdesc_ring_paddr + (TX_DESC_SIZE)));
 		sc->txbuf_map[sc->txbuf_idx_head].last_desc = last_desc_idx;
 		sc->txbuf_idx_head = next_txbufidx(sc->txbuf_idx_head);
 	}
@@ -370,7 +472,7 @@ retry:
 	}
 }
 
-int
+static int
 dwceqos_transmit(struct ifnet *ifp, struct mbuf *m)
 {
 	struct dwceqos_softc *sc;
@@ -382,7 +484,7 @@ dwceqos_transmit(struct ifnet *ifp, struct mbuf *m)
 		goto done;
 	}
 	if (mtx_trylock(&sc->tx_mtx)) {
-		dwceqos_txstart_locked(sc);
+		dwceqos_transmit_locked(sc);
 		mtx_unlock(&sc->tx_mtx);
 	} else {
 		/* Wake up the task queue... */
@@ -392,7 +494,7 @@ done:
 	return error;
 }
 
-void
+static void
 dwceqos_tq_tx(void *arg, int pending)
 {
 	struct dwceqos_softc *sc;
@@ -401,12 +503,12 @@ dwceqos_tq_tx(void *arg, int pending)
 
 	mtx_lock(&sc->tx_mtx);
 	if (!drbr_empty(sc->ifp, sc->br)) {
-		dwceqos_txstart_locked(sc);
+		dwceqos_transmit_locked(sc);
 	}
 	mtx_unlock(&sc->tx_mtx);
 }
 
-void
+static void
 dwceqos_qflush(struct ifnet *ifp)
 {
 	struct dwceqos_softc *sc;
@@ -422,7 +524,7 @@ dwceqos_qflush(struct ifnet *ifp)
 	if_qflush(ifp);
 }
 
-void
+static void
 dwceqos_stop_locked(struct dwceqos_softc *sc)
 {
 	struct ifnet *ifp;
@@ -448,8 +550,10 @@ dwceqos_harvest_stats(struct dwceqos_softc *sc)
 	struct ifnet *ifp;
 
 	/* compile time assumptions check */
-	static_assert(sizeof(struct dwceqos_mmc_counters) == (MMC_NUM_COUNTERS * sizeof(uint32_t)),
-	    "Size of struct dwceqos_mmc_counters is not equal to the size of memory for the MMC counters");
+	static_assert(sizeof(struct dwceqos_mmc_counters) ==
+	    (MMC_NUM_COUNTERS * sizeof(uint32_t)),
+	    "Size of struct dwceqos_mmc_counters is not equal "
+	    "to the size of memory for the MMC counters");
 
 	ifp = sc->ifp;
 
@@ -512,7 +616,7 @@ dwceqos_tick(void *arg)
 	 */
 	if (sc->tx_watchdog_count > 0) {
 		if (--sc->tx_watchdog_count == 0) {
-			/* DeQueue any Tx packets that have been successfully transmitted */
+			/* dequeue successfully transmitted packets */
 			mtx_lock(&sc->tx_mtx);
 			dwceqos_txfinish_locked(sc);
 			mtx_unlock(&sc->tx_mtx);
@@ -537,24 +641,10 @@ dwceqos_tick(void *arg)
 	if (sc->link_is_up && !link_was_up)
 		taskqueue_enqueue(sc->tq, &sc->tx);
 
-#ifdef DWCEQOS_PCI_SUPPORT
-	/* DeQueue any Tx packets that have been successfully transmitted */
-
-	mtx_lock(&sc->tx_mtx);
-	dwceqos_txfinish_locked(sc);
-	mtx_unlock(&sc->tx_mtx);
-
-	/* TO FIX:  HACK no interrupt - locked before ENTRY */
-	dwceqos_rxfinish_locked(sc);
-
-	callout_reset(&sc->dwceqos_callout, 400, dwceqos_tick, sc);
-#else /* DWCEQOS_PCI_SUPPORT */
-	/* Schedule another check one second from now. */
 	callout_reset(&sc->dwceqos_callout, hz, dwceqos_tick, sc);
-#endif /* ! DWCEQOS_PCI_SUPPORT */
 }
 
-static void dwceqos_set_rx_control (struct dwceqos_softc *sc, int enable)
+static void dwceqos_set_rx_control(struct dwceqos_softc *sc, int enable)
 {
 	unsigned int reg;
 
@@ -568,7 +658,7 @@ static void dwceqos_set_rx_control (struct dwceqos_softc *sc, int enable)
 	WRITE4(sc, MAC_RX_FLOW_CTRL, reg);
 }
 
-static void dwceqos_set_tx_control (struct dwceqos_softc *sc, int enable)
+static void dwceqos_set_tx_control(struct dwceqos_softc *sc, int enable)
 {
 	uint32_t reg;
 
@@ -592,6 +682,46 @@ static void dwceqos_set_tx_control (struct dwceqos_softc *sc, int enable)
 
 	WRITE4(sc, MAC_Qi_TX_FLOW_CTRL(0), reg);
 }
+
+static void dwceqos_hw_offload(struct dwceqos_softc* sc)
+{
+	struct ifnet *ifp = sc->ifp;
+	uint32_t reg;
+
+	/* hardware offload */
+	ifp->if_hwassist = 0;
+	if (ifp->if_capenable & IFCAP_TXCSUM) {
+		ifp->if_hwassist |= (CSUM_IP | CSUM_IP_TCP | CSUM_IP_UDP);
+	}
+	if (ifp->if_capenable & IFCAP_TXCSUM_IPV6) {
+		ifp->if_hwassist |= (CSUM_IP6_TCP | CSUM_IP6_UDP);
+	}
+	if (ifp->if_capenable & IFCAP_TSO4) {
+		ifp->if_hwassist |= CSUM_IP_TSO;
+	}
+	if (ifp->if_capenable & IFCAP_TSO6) {
+		ifp->if_hwassist |= CSUM_IP6_TSO;
+	}
+
+	if (ifp->if_capenable & (IFCAP_TSO | IFCAP_TSO6)) {
+		reg = READ4(sc, DMA_CHi_TX_CTRL(0));
+		WRITE4(sc, DMA_CHi_TX_CTRL(0), reg | TSE);
+	} else {
+		reg = READ4(sc, DMA_CHi_TX_CTRL(0));
+		WRITE4(sc, DMA_CHi_TX_CTRL(0), reg & ~TSE);
+	}
+
+	if (ifp->if_capenable & (IFCAP_RXCSUM | IFCAP_RXCSUM_IPV6)) {
+		reg = READ4(sc, MAC_CFG);
+		WRITE4(sc, MAC_CFG, reg | IPC);
+	} else {
+		reg = READ4(sc, MAC_CFG);
+		WRITE4(sc, MAC_CFG, reg & ~IPC);
+	}
+
+	return;
+}
+
 static void
 dwceqos_init_locked(struct dwceqos_softc *sc)
 {
@@ -637,14 +767,16 @@ dwceqos_init_locked(struct dwceqos_softc *sc)
 	}
 
 	if (debug_reg_dump != 0) {
-		dump_phy_regs(sc->dev);
+		if (debug_reg_dump >= DBG_LVL5) {
+			DWCEQOS_DUMP_PHY_REGS(sc->dev);
+		}
 		dump_mac_regs(sc->dev);
 	}
 
 	callout_reset(&sc->dwceqos_callout, hz, dwceqos_tick, sc);
 }
 
-void
+static void
 dwceqos_init(void *if_softc)
 {
 	struct dwceqos_softc *sc = if_softc;
@@ -667,13 +799,13 @@ dwceqos_alloc_mbufcl(struct dwceqos_softc *sc)
 }
 
 static struct mbuf *
-dwceqos_rxfinish_one(struct dwceqos_softc *sc, struct dwceqos_hwdesc *desc,
-	struct dwceqos_bufmap *map)
+dwceqos_rxprocess_one(struct dwceqos_softc *sc, struct dwceqos_hwdesc *desc,
+	struct dwceqos_bufmap *map, struct mbuf **mh, struct mbuf **mt)
 {
 	struct ifnet *ifp;
 	struct mbuf *m, *m0;
 	int len;
-	uint32_t rdesc3;
+	uint32_t rdesc1, rdesc3;
 
 	struct dwceqos_hwdesc *rdesc_next;
 	int context_idx;
@@ -681,6 +813,7 @@ dwceqos_rxfinish_one(struct dwceqos_softc *sc, struct dwceqos_hwdesc *desc,
 	m = map->mbuf;
 
 	ifp = sc->ifp;
+	rdesc1 = desc->des1;
 	rdesc3 = desc->des3;
 	/* Validate descriptor. RDES3_OWN is checked prior to entry */
 	if (rdesc3 & RDES3_ES) {
@@ -698,9 +831,9 @@ dwceqos_rxfinish_one(struct dwceqos_softc *sc, struct dwceqos_hwdesc *desc,
 		 * Length is invalid, recycle old mbuf
 		 * Probably impossible case
 		 */
-		device_printf(sc->dev, "%s Length is invalid, recycle old mbuf  len = %d\n",
-		    __func__,
-		    len);
+		device_printf(sc->dev,
+		    "%s Length is invalid, recycle old mbuf len = %d\n",
+		    __func__, len);
 		return (NULL);
 	}
 
@@ -730,14 +863,34 @@ dwceqos_rxfinish_one(struct dwceqos_softc *sc, struct dwceqos_hwdesc *desc,
 		dwceqos_ptp_rx(sc, rdesc_next, m);
 	}
 
-	DWCEQOS_UNLOCK(sc);
-	(*ifp->if_input)(ifp, m);
-	DWCEQOS_LOCK(sc);
+	m->m_nextpkt = NULL;
+	if (*mh == NULL)
+		*mh = m;
+	else
+		(*mt)->m_nextpkt = m;
+	*mt = m;
+
+	/* Get the check sum error */
+	if (ifp->if_capenable & (IFCAP_RXCSUM | IFCAP_RXCSUM_IPV6)) {
+		if ((rdesc1 & RDES1_IPCB) == 0) {
+			m->m_pkthdr.csum_flags = CSUM_IP_CHECKED;
+			if ((rdesc1 & RDES1_IPHE) == 0) {
+				m->m_pkthdr.csum_flags |=  CSUM_IP_VALID;
+			}
+			if ((rdesc1 & RDES1_IPCE) == 0) {
+				if (((rdesc1 & DES_PT_MASK) == DES_PT_UDP) ||
+				    ((rdesc1 & DES_PT_MASK) == DES_PT_TCP)) {
+					m->m_pkthdr.csum_flags |= (CSUM_DATA_VALID | CSUM_PSEUDO_HDR);
+					m->m_pkthdr.csum_data = htons(0xffff);
+				}
+			}
+		}
+	}
 
 	return (m0);
 }
 
-void
+static void
 dwceqos_media_status(struct ifnet * ifp, struct ifmediareq *ifmr)
 {
 	struct dwceqos_softc *sc;
@@ -757,7 +910,7 @@ dwceqos_media_change_locked(struct dwceqos_softc *sc)
 	return (mii_mediachg(sc->mii_softc));
 }
 
-int
+static int
 dwceqos_media_change(struct ifnet * ifp)
 {
 	struct dwceqos_softc *sc;
@@ -808,7 +961,7 @@ dwceqos_hash_maddr(void *arg, struct sockaddr_dl *sdl, u_int cnt)
 
 	mac = LLADDR(sdl);
 	crc = ether_crc32_le(mac, ETHER_ADDR_LEN);
-	/* 
+	/*
 	 * We want to reverse the crc and take the upper 8 bits.
 	 * We will take the lower 8 bits and then reverse it.
 	 */
@@ -819,7 +972,7 @@ dwceqos_hash_maddr(void *arg, struct sockaddr_dl *sdl, u_int cnt)
 	hashbit = (val & 31);
 	ctx->hash[hashreg] |= (1 << hashbit);
 
-	DEVPRINTF(ctx->sc->dev, 
+	DEVPRINTF(ctx->sc->dev,
 	    "%s - [%d] %02x:%02x:%02x:%02x:%02x:%02x "
 	    "hash_regs:%d reg:%d bit:%d\n", __func__,
 	    cnt, mac[0], mac[1], mac[2], mac[3], mac[4], mac[5],
@@ -831,9 +984,9 @@ dwceqos_hash_maddr(void *arg, struct sockaddr_dl *sdl, u_int cnt)
 typedef u_int iflladdr_cb_t(void *, struct sockaddr_dl *, u_int);
 
 static void
-dwceqos_set_mac_addr (struct dwceqos_softc *sc, unsigned char *addr, unsigned int i)
+dwceqos_set_mac_addr(struct dwceqos_softc *sc, unsigned char *addr, unsigned int i)
 {
-	unsigned long data;
+	uint32_t data;
 
 	data = (addr[5] << 8) | addr[4];
 	WRITE4(sc, MAC_ADDRi_HIGH(i), data | ADDRi_HIGH_AE);
@@ -892,13 +1045,54 @@ dwceqos_setup_rxfilter(struct dwceqos_softc *sc)
 	WRITE4(sc, MAC_PACKET_FILTER, cfg);
 }
 
-int
+static int
+dwceqos_ioctl_ifcap(struct ifnet *ifp, struct ifreq *ifr)
+{
+	int mask, reinit;
+
+	struct dwceqos_softc *sc = if_getsoftc(ifp);
+	mask = (ifr->ifr_reqcap & ifp->if_capabilities) ^ ifp->if_capenable;
+	reinit = 0;
+
+	DWCEQOS_LOCK(sc);
+
+	if (mask & IFCAP_VLAN_MTU) {
+		ifp->if_capenable ^= IFCAP_VLAN_MTU;
+	}
+	if (mask & IFCAP_TXCSUM) {
+		ifp->if_capenable ^= IFCAP_TXCSUM;
+	}
+	if (mask & IFCAP_TXCSUM_IPV6) {
+		ifp->if_capenable ^= IFCAP_TXCSUM_IPV6;
+	}
+	if (mask & IFCAP_TSO4) {
+		ifp->if_capenable ^= IFCAP_TSO4;
+		reinit = 1;
+	}
+	if (mask & IFCAP_TSO6) {
+		ifp->if_capenable ^= IFCAP_TSO6;
+		reinit = 1;
+	}
+	if (mask & IFCAP_RXCSUM) {
+		ifp->if_capenable ^= IFCAP_RXCSUM;
+	}
+	if (mask & IFCAP_RXCSUM_IPV6) {
+		ifp->if_capenable ^= IFCAP_RXCSUM_IPV6;
+	}
+
+	dwceqos_hw_offload(sc);
+
+	DWCEQOS_UNLOCK(sc);
+	return (0);
+}
+
+static int
 dwceqos_ioctl(struct ifnet *ifp, u_long cmd, caddr_t data)
 {
 	struct dwceqos_softc *sc;
 	struct ifreq *ifr;
 	struct ifdrv *ifd;
-	int mask, error;
+	int error;
 
 	sc = if_getsoftc(ifp);
 	ifr = (struct ifreq *)data;
@@ -941,11 +1135,7 @@ dwceqos_ioctl(struct ifnet *ifp, u_long cmd, caddr_t data)
 		}
 		break;
 	case SIOCSIFCAP:
-		mask = ifp->if_capenable ^ ifr->ifr_reqcap;
-		if (mask & IFCAP_VLAN_MTU) {
-			/* No work to do except acknowledge the change took */
-			ifp->if_capenable ^= IFCAP_VLAN_MTU;
-		}
+		error = dwceqos_ioctl_ifcap(ifp, ifr);
 		break;
 	case SIOCSDRVSPEC:
 	case SIOCGDRVSPEC:
@@ -1002,8 +1192,10 @@ static void
 dwceqos_rxfinish_locked(struct dwceqos_softc *sc)
 {
 	struct mbuf *m;
-	int error, idx;
+	int error, idx, cnt = 0;
 	struct dwceqos_hwdesc *desc;
+	struct mbuf *mh = NULL;
+	struct mbuf *mt = NULL;
 
 	DWCEQOS_ASSERT_LOCKED(sc);
 	for (;;) {
@@ -1025,23 +1217,37 @@ dwceqos_rxfinish_locked(struct dwceqos_softc *sc)
 			wmb();
 			desc->des3 = (RDES3_OWN | RDES3_BUF1V | RDES3_IOC);
 		} else {
-			m = dwceqos_rxfinish_one(sc, desc, &(sc->rxbuf_map[idx]));
+			m = dwceqos_rxprocess_one(sc, desc, &(sc->rxbuf_map[idx]), &mh, &mt);
+			cnt++;
 			if (m == NULL) {
 				desc->des3 = (RDES3_OWN | RDES3_BUF1V | RDES3_IOC);
 			} else {
 				/* We cannot create hole in RX ring */
 				error = dwceqos_setup_rxbuf(sc, idx, m);
 				if (error != 0) {
-					panic("dwceqos_setup_rxbuf failed:  error %d\n",
+					panic("dwceqos_setup_rxbuf error: %d\n",
 					    error);
 				}
+			}
+			if (cnt == DWCEQOS_RX_BATCH) {
+				DWCEQOS_UNLOCK(sc);
+				sc->ifp->if_input(sc->ifp, mh);
+				DWCEQOS_LOCK(sc);
+				mh = mt = NULL;
+				cnt = 0;
 			}
 		}
 
 		sc->rx_idx = next_rxidx(sc->rx_idx);
 	}
+	if (mh != NULL) {
+		DWCEQOS_UNLOCK(sc);
+		sc->ifp->if_input(sc->ifp, mh);
+		DWCEQOS_LOCK(sc);
+	}
 	/* take the DMA out of SUSPEND mode: see "GMAC Subsystem RM" Rev.2, 03/2021 */
-	WRITE4(sc, DMA_CHi_RXDESC_TAIL_PTR(0), (uint32_t)(sc->rxdesc_ring_paddr + RX_DESC_SIZE));
+	WRITE4(sc, DMA_CHi_RXDESC_TAIL_PTR(0),
+	    (uint32_t)(sc->rxdesc_ring_paddr + RX_DESC_SIZE));
 }
 
 static void
@@ -1072,7 +1278,7 @@ dwceqos_intr(void *arg)
 	status = READ4(sc, DMA_CHi_STATUS(0));
 	mac_status = READ4(sc, MAC_INTR_STATUS);
 
-	DEVPRINTFN(DBG_TRAFFIC, sc->dev,
+	DEVPRINTFN(DBG_LVL9, sc->dev,
 	    "%s DMA_CH0_STS:0x%x MAC_STS:0x%x\n", __func__, status, mac_status);
 
 	do {
@@ -1085,10 +1291,15 @@ dwceqos_intr(void *arg)
 		}
 
 		if (status & TI) {
-			/* DeQueue any Tx packets that have been successfully transmitted */
+			/* dequeue sucessfully transmitted packets */
 			WRITE4(sc, DMA_CHi_STATUS(0), TI);
 			mtx_lock(&sc->tx_mtx);
 			dwceqos_txfinish_locked(sc);
+			mtx_unlock(&sc->tx_mtx);
+		}
+
+		if (mtx_trylock(&sc->tx_mtx)) {
+			dwceqos_transmit_locked(sc);
 			mtx_unlock(&sc->tx_mtx);
 		}
 
@@ -1105,7 +1316,7 @@ dwceqos_intr(void *arg)
 			/* Fatal bus error */
 				WRITE4(sc, DMA_CHi_STATUS(0), (REB | TEB));
 				device_printf(sc->dev,
-					"Ethernet DMA error, restarting controller.\n");
+					"DMA error, restarting controller.\n");
 				DWCEQOS_LOCK(sc);
 				dwceqos_stop_locked(sc);
 				dwceqos_init_locked(sc);
@@ -1134,12 +1345,14 @@ desc_paddr_is_valid(bool dma_32bit_mode, bus_addr_t desc_ring_paddr, uint64_t si
 	bool paddr_valid, paddr_range_valid;
 
 	/*
-	 * The descriptor address from the start to the end of the ring must not cross the 4GB boundary.
+	 * The descriptor address from the start to the end of the ring must
+	 * not cross the 4GB boundary.
 	 * See i.MX 8M Plus Applications Processor Reference Manual, Rev. 1, 06/2021
 	 */
 	paddr_valid = (!dma_32bit_mode) || (((uint32_t)(desc_ring_paddr >> 32)) == 0);
 	paddr_range_valid =
-	    ((((uint32_t)(desc_ring_paddr >> 32)) ^ ((uint32_t)((desc_ring_paddr + size) >> 32))) == 0);
+	    ((((uint32_t)(desc_ring_paddr >> 32)) ^
+	        ((uint32_t)((desc_ring_paddr + size) >> 32))) == 0);
 
 	return (paddr_valid && paddr_range_valid);
 }
@@ -1149,16 +1362,17 @@ desc_paddr_is_valid(bool dma_32bit_mode, bus_addr_t desc_ring_paddr, uint64_t si
  * 1.4.312 MTL_TxQ0_Operation_Mode and 1.4.318 MTL_RxQ0_Operation_Mode
  * Queue = (TQS+1)*256 bytes.
  * Queue = (RQS+1)*256 bytes.
- * 
+ *
  * Read value from the FDT and then fallback to 1.4.89 MAC_HW_Feature1
  * The S32G does not correctly program the HW Feature register for the
  * rx and tx fifo sizes. It has the correct value specified in the dtb.
- * 
+ *
  */
 static void
 get_hw_features(struct dwceqos_softc *sc)
 {
 	int tx_fifo_sz, rx_fifo_sz;
+	uint32_t hw_feature0;
 	uint32_t hw_feature1;
 	uint32_t hashtablesz;
 #ifdef FDT
@@ -1182,6 +1396,9 @@ get_hw_features(struct dwceqos_softc *sc)
 		    rx_fifo_sz, sc->rqs);
 	}
 #endif /* FDT */
+
+	/* Get HW_FEATURE0 value for TX&RX CSUM */
+	hw_feature0 = READ4(sc, MAC_HW_FEATURE0);
 
 	 /* Get HW_FEATURE1 value for MTL TX/RX FIFO sizes */
 	hw_feature1 = READ4(sc, MAC_HW_FEATURE1);
@@ -1218,11 +1435,23 @@ get_hw_features(struct dwceqos_softc *sc)
 		KASSERT(0 , ("invalid hash table size:%d\n", hashtablesz));
 		break;
 	}
+
+	/* TSO, csum features are supoorted or not */
+	if (hw_feature1 & TSOEN) {
+		sc->tso_supported = 1;
+	}
+	if (hw_feature0 & TXCOESEL) {
+		sc->tx_csum_supported = 1;
+	}
+	if (hw_feature0 & RXCOESEL) {
+		sc->rx_csum_supported = 1;
+	}
+
 	DEVPRINTF(sc->dev,"Hash Table Width: "
 	    "%d registers [0x%x]\n", sc->hash_regs, hashtablesz);
 }
 
-int
+static int
 setup_dma(struct dwceqos_softc *sc)
 {
 	struct mbuf *m;
@@ -1314,8 +1543,8 @@ tx_desc_alloc:
 	    lowaddr,                     /* lowaddr */
 	    BUS_SPACE_MAXADDR,           /* highaddr */
 	    NULL, NULL,                  /* filter, filterarg */
-	    MCLBYTES, TX_DMA_MFUF_CHUNK, /* maxsize, nsegments */
-	    MCLBYTES,                    /* maxsegsize */
+	    TX_DWC_MAX_SIZE, TX_DMA_MFUF_CHUNK, /* maxsize, nsegments */
+	    TX_DWC_SEG_SIZE,                    /* maxsegsize */
 	    0,                           /* flags */
 	    NULL, NULL,                  /* lockfunc, lockarg */
 	    &sc->txbuf_tag);
@@ -1398,8 +1627,8 @@ rx_desc_alloc:
 	    lowaddr,                     /* lowaddr */
 	    BUS_SPACE_MAXADDR,           /* highaddr */
 	    NULL, NULL,                  /* filter, filterarg */
-	    MCLBYTES, 1,                 /* maxsize, nsegments */
-	    MCLBYTES,                    /* maxsegsize */
+	    PAGE_SIZE, 1,                 /* maxsize, nsegments */
+	    PAGE_SIZE,                    /* maxsegsize */
 	    0,                           /* flags */
 	    NULL, NULL,                  /* lockfunc, lockarg */
 	    &sc->rxbuf_tag);
@@ -1447,8 +1676,11 @@ rx_desc_alloc:
 	WRITE4(sc, MTL_RXQi_OPERATION_MODE(0),
 	    (RQS(sc->rqs) & RQS_MASK) | RSF | FEP | EHFC);
 
-	/* Cache-align dma descriptors */
-	/* set Descriptor Skip Length to 0 since mbufs is in different container and memory is contiguous */
+	/*
+	 * Cache-align dma descriptors.
+	 * Set Descriptor Skip Length to 0 since mbufs is in different
+	 * container and memory is contiguous
+	 */
 	dma_skip = 0;
 	WRITE4(sc, DMA_CHi_CTRL(0), (DSL_SHIFT(dma_skip) & DSL_MASK) | PBLX8);
 	/* Setup DMA descriptor ring */
@@ -1461,7 +1693,8 @@ rx_desc_alloc:
 
 	/* take the DMA out of SUSPEND mode: see "GMAC Subsystem RM" Rev.2, 03/2021 */
 	wmb();
-	WRITE4(sc, DMA_CHi_RXDESC_TAIL_PTR(0), (uint32_t)(sc->rxdesc_ring_paddr + RX_DESC_SIZE));
+	WRITE4(sc, DMA_CHi_RXDESC_TAIL_PTR(0),
+	    (uint32_t)(sc->rxdesc_ring_paddr + RX_DESC_SIZE));
 
 	pbl = sc->tqs + 1;
 	if (pbl > 32) {
@@ -1471,7 +1704,8 @@ rx_desc_alloc:
 	WRITE4(sc, DMA_CHi_TX_CTRL(0), (TXPBL_MASK & TXPBL(pbl)));
 
 	/* Set receive programmable burst length */
-	WRITE4(sc, DMA_CHi_RX_CTRL(0), (RXPBL_MASK & RXPBL(8)) | (RBSZ_MASK & RBSZ(RX_BUF_SIZE)));
+	WRITE4(sc, DMA_CHi_RX_CTRL(0),
+	    (RXPBL_MASK & RXPBL(8)) | (RBSZ_MASK & RBSZ(RX_BUF_SIZE)));
 
 	/* Enable Enhanced Address Mode and set AXI Burst Length */
 	reg = EAME | BLEN16 | BLEN8 | BLEN4;
@@ -1508,7 +1742,7 @@ out:
 	return (0);
 }
 
-int
+static int
 dwceqos_get_hwaddr(struct dwceqos_softc *sc, uint8_t *hwaddr)
 {
 	uint32_t hi, lo, rnd;
@@ -1554,24 +1788,27 @@ dwceqos_get_hwaddr(struct dwceqos_softc *sc, uint8_t *hwaddr)
 		hwaddr[4] = rnd >>  8;
 		hwaddr[5] = rnd >>  0;
 
-		device_printf(sc->dev, "MAC Addr forced: HW has: hi:0x%04x lo:0x%08x\n",
+		device_printf(sc->dev,
+		    "MAC Addr forced: HW has: hi:0x%04x lo:0x%08x\n",
 		    hi, lo);
 	}
 	return (0);
 }
 
-int
+static int
 dwceqos_reset(device_t dev)
 {
 	int  cnt;
 	struct dwceqos_softc *sc;
+	uint32_t val;
 
 	sc = device_get_softc(dev);
 	/* Reset the chip */
-	WRITE4(sc, DMA_MODE, SWR);
+	val = READ4(sc, DMA_MODE);
+	WRITE4(sc, DMA_MODE, val | SWR);
 
 	/* include RMII reset patch, HW-26684 */
-	if ((sc->device_type == DEVICE_TYPE_IMX) && 
+	if ((sc->device_type == DEVICE_TYPE_IMX) &&
 	    (sc->phy_mode == MII_CONTYPE_RMII)) {
 		DEVPRINTF(dev, "Reset for RMII\n");
 		DELAY(200);
@@ -1588,58 +1825,82 @@ dwceqos_reset(device_t dev)
 	}
 
 	if (cnt <= 0) {
-		 device_printf(sc->dev, "%s: Chip will not come out of reset\n", __func__);
+		 device_printf(sc->dev, "Chip will not come out of reset\n");
 		 return ETIMEDOUT;
 	}
 
 	return (0);
 }
 
-void
-dwceqos_read_clock_from_pll(device_t dev)
+static int
+dwceqos_fixed_media_change(struct ifnet * ifp)
 {
-	struct dwceqos_softc *sc;
-
-	sc = device_get_softc(dev);
-
-	switch (sc->device_type) {
-#ifndef DWCEQOS_PCI_SUPPORT
-	case DEVICE_TYPE_S32G2:
-	case DEVICE_TYPE_S32G3:
-		dwceqos_read_s32g_clock_from_pll(dev);
-		break;
-	case DEVICE_TYPE_IMX:
-		sc->vco = imx_ccm_read_clock_from_pll(IMX_ENET_QOS);
-		break;
-#endif
-	default:
-		break;
-	}
+	/* Can't change media in fixed-link mode. */
+	return 0;
 }
 
 static void
-dwceqos_set_clk_div(device_t dev, unsigned long dclk)
+dwceqos_fixed_media_status(struct ifnet * ifp, struct ifmediareq *ifmr)
 {
 	struct dwceqos_softc *sc;
 
-	sc = device_get_softc(dev);
+	sc = if_getsoftc(ifp);
 
-	switch (sc->device_type) {
-#ifndef DWCEQOS_PCI_SUPPORT
-	case DEVICE_TYPE_S32G2:
-	case DEVICE_TYPE_S32G3:
-		dwceqos_set_s32g_clk_div(dev, dclk);
-		break;
-	case DEVICE_TYPE_IMX:
-		imx_ccm_set_clk_div(sc->vco, dclk, 0);
-		break;
-#endif
-	default:
-		break;
-	}
+	ifmr->ifm_status = IFM_AVALID | IFM_ACTIVE;
+	ifmr->ifm_active = sc->fixed_ifmedia.ifm_cur->ifm_media;
 }
 
-int
+/* init media info for fixed link type phy. */
+static int
+dwceqos_init_media_fixed_link(struct dwceqos_softc *sc)
+{
+	struct ifmedia  *ifm = NULL;
+	int              media;
+
+	if (sc->fixed_link == 0) {
+		return 0;
+	}
+
+	ifm = &sc->fixed_ifmedia;
+
+	ifmedia_init(ifm, IFM_IMASK, dwceqos_fixed_media_change,
+	    dwceqos_fixed_media_status);
+
+	media = IFM_ETHER;
+
+	if (sc->media_rate == 0) {
+		/* 1000baseT as default. */
+		sc->media_rate = 1000;
+	}
+
+	if (sc->duplex == 1) {
+		media |= IFM_FDX;
+	}
+
+	switch (sc->media_rate) {
+	case 10:
+		media |= IFM_10_T;
+		break;
+	case 100:
+		media |= IFM_100_TX;
+		break;
+	case 1000:
+		media |= IFM_1000_T;
+		break;
+	default:
+		/* should never happen */
+		device_printf(sc->dev, "unknown media rate: 0x%X, duplex = %d.\n",
+		    sc->media_rate, sc->duplex);
+		return (ENXIO);
+	}
+
+	ifmedia_add(ifm, media, 0, NULL);
+	ifmedia_set(ifm, media);
+
+	return 0;
+}
+
+static int
 dwceqos_detach(device_t dev)
 {
 	struct dwceqos_softc *sc;
@@ -1676,6 +1937,10 @@ dwceqos_detach(device_t dev)
 	/* Detach the miibus */
 	if (sc->miibus) {
 		device_delete_child(dev, sc->miibus);
+	}
+	/* Detach MDIO child driver if it is the parent */
+	if ((sc->mdio_dev) && (sc->is_mii_bus_server)) {
+		device_delete_child(dev, sc->mdio_dev);
 	}
 
 	if (sc->fixed_link != 0) {
@@ -1726,18 +1991,33 @@ dwceqos_detach(device_t dev)
 	if (sc->txdesc_tag != NULL)
 		bus_dma_tag_destroy(sc->txdesc_tag);
 
-#ifndef DWCEQOS_PCI_SUPPORT
-	del_mmio_smmu(rman_get_start(sc->res), rman_get_size(sc->res));
-#endif /* !DWCEQOS_PCI_SUPPORT */
-
-	dwceqos_bus_release_resources(dev);
+	DWCEQOS_BUS_RELEASE_RESOURCES(dev);
 
 	mtx_destroy(&sc->tx_mtx);
 	mtx_destroy(&sc->mtx);
 	return (0);
 }
 
-int
+static void
+dwceqos_set_pinctrl(device_t dev)
+{
+	phandle_t node;
+
+	int index = -1;
+
+	node = ofw_bus_get_node(dev);
+	if (node == -1) {
+		device_printf(dev, "Can't find ofw bus node\n");
+		return;
+	}
+	OF_getencprop(node, "index", &index, sizeof(int));
+	device_printf(dev, "Eth index %d\n", index);
+	dwceqos_gpio_rest_by_index(index);
+	dwceqos_set_pinctrl_by_index(index);
+}
+
+
+static int
 dwceqos_attach(device_t dev)
 {
 	uint8_t macaddr[ETHER_ADDR_LEN];
@@ -1749,7 +2029,8 @@ dwceqos_attach(device_t dev)
 	char td_name[32];
 	char mtx_name[32];
 
-	KASSERT((TX_MAP_BUFFER_LEN <= TX_DESC_COUNT), ("%s: TX_MAP_BUFFER_LEN > TX_DESC_COUNT!", __func__));
+	KASSERT((TX_MAP_BUFFER_LEN <= TX_DESC_COUNT),
+	    ("%s: TX_MAP_BUFFER_LEN > TX_DESC_COUNT!", __func__));
 	sc = device_get_softc(dev);
 	sc->dev = dev;
 	sc->rx_idx = 0;
@@ -1759,25 +2040,26 @@ dwceqos_attach(device_t dev)
 	mtx_init(&sc->tx_mtx, td_name, NULL, MTX_DEF);
 	mtx_init(&sc->mtx, device_get_nameunit(dev), MTX_NETWORK_LOCK, MTX_DEF);
 
-	dwceqos_set_device_type(dev);
+	DWCEQOS_SET_DEVICE_TYPE(dev);
 
 	sc->mii_clk = GMAC_MII_CLK_250_300M_DIV124;
 
 	sc->is_attached = false;
 
-	error = dwceqos_bus_alloc_resources(dev);
+	if (DWCEQOS_GET_PHYINFO(dev) != 0) {
+		error = ENXIO;
+		goto fail;
+	}
+
+	error = DWCEQOS_BUS_ALLOC_RESOURCES(dev);
 	if (error != 0) {
 		device_printf(dev, "Bus allocation Failed\n");
 		error = ENXIO;
 		goto fail;
 	}
 
-#ifndef DWCEQOS_PCI_SUPPORT
-	add_mmio_smmu(rman_get_start(sc->res), rman_get_size(sc->res));
-#endif /* !DWCEQOS_PCI_SUPPORT */
-
 	snprintf(mtx_name, sizeof(mtx_name), "%s HW R/W", device_get_nameunit(dev));
-
+	dwceqos_set_pinctrl(dev);
 	reg = READ4(sc, 0);
 
 	/* Read MAC before reset */
@@ -1786,14 +2068,11 @@ dwceqos_attach(device_t dev)
 		error = ENXIO;
 		goto fail;
 	}
-	dwceqos_read_clock_from_pll(dev);
-
-	if (dwceqos_get_phyinfo(sc) != 0) {
-		goto fail;
-	}
+	sc->vco = DWCEQOS_GET_CLK_FREQ(dev, DWCEQOS_MAC_CLK);
 
 	if (dwceqos_reset(dev) != 0) {
 		device_printf(dev, "Can't reset the dwceqos MAC\n");
+		dump_mac_regs(dev);
 		error = ENXIO;
 		goto fail;
 	}
@@ -1834,7 +2113,7 @@ dwceqos_attach(device_t dev)
 	callout_init_mtx(&sc->dwceqos_callout, &sc->mtx, 0);
 
 	/* Setup interrupt handler. */
-	error = dwceqos_setup_intr(sc);
+	error = DWCEQOS_SETUP_INTR(sc->dev);
 	if (error != 0) {
 		device_printf(dev, "could not setup interrupt handler.\n");
 		goto fail;
@@ -1846,8 +2125,17 @@ dwceqos_attach(device_t dev)
 	if_setsoftc(ifp,sc);
 	if_initname(ifp, device_get_name(dev), device_get_unit(dev));
 	if_setflags(ifp, IFF_BROADCAST | IFF_SIMPLEX | IFF_MULTICAST);
-	if_setcapabilities(ifp, IFCAP_VLAN_MTU);
-	if_setcapenable(ifp, if_getcapabilities(ifp));
+	if_setcapabilitiesbit(ifp, IFCAP_VLAN_MTU, 0);
+	if (sc->tso_supported == 1) {
+		if_setcapabilitiesbit(ifp, IFCAP_TSO, 0);
+	}
+	if (sc->tx_csum_supported == 1) {
+		if_setcapabilitiesbit(ifp, IFCAP_TXCSUM | IFCAP_TXCSUM_IPV6, 0);
+	}
+	if (sc->rx_csum_supported == 1) {
+		if_setcapabilitiesbit(ifp, IFCAP_RXCSUM | IFCAP_RXCSUM_IPV6, 0);
+	}
+	if_setcapenable(ifp, IFCAP_VLAN_MTU);
 	if_settransmitfn(ifp, dwceqos_transmit);
 	if_setqflushfn(ifp, dwceqos_qflush);
 	if_setioctlfn(ifp, dwceqos_ioctl);
@@ -1856,13 +2144,9 @@ dwceqos_attach(device_t dev)
 	if_setsendqready(ifp);
 	if_setifheaderlen (ifp, sizeof(struct ether_vlan_header));
 
-#ifdef FDT
-	if (ofw_bus_is_compatible(dev, "nxp,imx93-dwmac-eqos")) {
-		sc->mac_rgmii_txclk_supports_auto_adj = TRUE;
-	} else {
-		sc->mac_rgmii_txclk_supports_auto_adj = FALSE;
-	}
-#endif /* FDT */
+	if_sethwtsomax(ifp, TX_DWC_SEG_SIZE - (ETHER_HDR_LEN + ETHER_VLAN_ENCAP_LEN));
+	if_sethwtsomaxsegsize(ifp, PAGE_SIZE);
+	if_sethwtsomaxsegcount(ifp, TX_DMA_MFUF_CHUNK);
 
 	if (sc->fixed_link == 0) {
 		mii_flags = MIIF_NOISOLATE | MIIF_FORCEANEG;
@@ -1900,31 +2184,18 @@ dwceqos_attach(device_t dev)
 		sc->mii_softc = NULL;
 	}
 
-#ifdef DWCEQOS_PCI_SUPPORT
-	/* get the PHY number detected in the MII_attach */
-	struct mii_data *mii;
-	struct mii_softc *miisc;
-	int phyno;
-
-	mii = sc->mii_softc;
-	miisc = LIST_FIRST(&mii->mii_phys);
-	phyno = miisc->mii_phy;
-	sc->phynum = phyno;
-
-	DEVPRINTF(dev, "first detected phynum: %d \n", phyno);
-#endif /* DWCEQOS_PCI_SUPPORT */
-
 	/* All ready to run, attach the ethernet interface. */
 	ether_ifattach(ifp, macaddr);
 
-	/*iMX8M_Plus requires PTP clocking functions */
 	error = dwceqos_ptp_start(sc);
 	if (error != EOK) {
 		device_printf(dev, "%s: PTP initialization failed\n", __func__);
 	}
 
 	if (debug_reg_dump != 0) {
-		dump_phy_regs(dev);
+		if (debug_reg_dump >= DBG_LVL5) {
+			DWCEQOS_DUMP_PHY_REGS(dev);
+		}
 		dump_mac_regs(dev);
 	}
 
@@ -1932,7 +2203,7 @@ dwceqos_attach(device_t dev)
 
 fail:
 	if (error != 0) {
-		device_printf(dev, "%s failed with error: detaching %d\n", __func__, error);
+		device_printf(dev, "failed to attach, error:%d\n",error);
 		dwceqos_detach(dev);
 	}
 	return error;
@@ -1948,74 +2219,6 @@ dwceqos_shutdown(device_t dev)
 	/* Reset the chip */
 	WRITE4(sc, DMA_MODE, SWR);
 	return 0;
-}
-
-/*
- * MII bus access (read / write / status_change)
- */
-int
-dwceqos_miibus_read_reg(device_t dev, int phy, int reg)
-{
-	struct dwceqos_softc *sc;
-	uint32_t mii;
-	int cnt;
-	int rv = 0;
-
-	sc = device_get_softc(dev);
-	mii = (PA(phy) & PA_MASK) |
-	   (RDA(reg) & RDA_MASK) |
-	   ((sc->mii_clk << GMII_ADDRESS_CR_SHIFT) & CR_MASK) |
-	   GB |
-	   GOC_READ;
-
-	WRITE4(sc, MAC_MDIO_ADDR, mii);
-	for (cnt = 0; cnt < 1000; cnt++) {
-		if (!(READ4(sc, MAC_MDIO_ADDR) & GB)) {
-			rv = READ4(sc, MAC_MDIO_DATA);
-			break;
-		}
-		DELAY_USEC(10);
-	}
-
-	DEVPRINTFN(DBG_PHY, sc->dev,
-	    " phy: %d reg: %2d  data: 0x%4x\n",
-	    phy, reg, rv);
-
-	return rv;
-}
-
-int
-dwceqos_miibus_write_reg(device_t dev, int phy, int reg, int val)
-{
-	struct dwceqos_softc *sc;
-	uint32_t mii;
-	size_t cnt;
-
-	sc = device_get_softc(dev);
-	mii = (PA(phy) & PA_MASK) |
-	   (RDA(reg) & RDA_MASK) |
-	   ((sc->mii_clk << GMII_ADDRESS_CR_SHIFT) & CR_MASK) |
-	   GB |
-	   GOC_WRITE;
-
-	WRITE4(sc, MAC_MDIO_DATA, val);
-	WRITE4(sc, MAC_MDIO_ADDR, mii);
-
-	for (cnt = 0; cnt < 1000; cnt++) {
-		if (!(READ4(sc, MAC_MDIO_ADDR) & GB)) {
-			break;
-		}
-		DELAY_USEC(10);
-	}
-	if ((reg == MII_BMCR) && (val & BMCR_RESET)) {
-		DELAY_USEC(5);
-	}
-
-	DEVPRINTFN(DBG_PHY, sc->dev,
-	    "phy: %d reg: %2d wrote: 0x%4x\n",
-	    phy, reg, val);
-
-	return (0);
 }
 
 static void
@@ -2094,13 +2297,16 @@ dwceqos_miibus_statchg(device_t dev)
 	if (!sc->mac_rgmii_txclk_supports_auto_adj) {
 		switch (IFM_SUBTYPE(mii->mii_media_active)) {
 			case IFM_100_TX:
-				dwceqos_set_clk_div(dev, TX_SPEED100_CLK);
+				DWCEQOS_SET_CLK_FREQ(dev, DWCEQOS_MAC_CLK,
+				    TX_SPEED100_CLK);
 				break;
 			case IFM_10_T:
-				dwceqos_set_clk_div(dev, TX_SPEED10_CLK);
+				DWCEQOS_SET_CLK_FREQ(dev, DWCEQOS_MAC_CLK,
+				    TX_SPEED10_CLK);
 				break;
 			default:
-				dwceqos_set_clk_div(dev, TX_SPEED1000_CLK);
+				DWCEQOS_SET_CLK_FREQ(dev, DWCEQOS_MAC_CLK,
+				    TX_SPEED1000_CLK);
 		}
 	}
 
@@ -2109,20 +2315,17 @@ dwceqos_miibus_statchg(device_t dev)
 }
 
 static device_method_t dwceqos_methods[] = {
-	DEVMETHOD(device_probe,		dwceqos_probe),
 	DEVMETHOD(device_attach,	dwceqos_attach),
 	DEVMETHOD(device_detach,	dwceqos_detach),
 	DEVMETHOD(device_shutdown,	dwceqos_shutdown),
 
 	/* MII Interface */
-	DEVMETHOD(miibus_readreg,	dwceqos_miibus_read_reg),
-	DEVMETHOD(miibus_writereg,	dwceqos_miibus_write_reg),
 	DEVMETHOD(miibus_statchg,	dwceqos_miibus_statchg),
 
 #ifdef DWCEQOS_PTP_SUPPORT
-	DEVMETHOD(ptp_read_time, dwceqos_ptp_get_time),
-	DEVMETHOD(ptp_write_time, dwceqos_ptp_set_time),
-	DEVMETHOD(ptp_write_comp, dwceqos_ptp_set_comp),
+	DEVMETHOD(ptp_read_time,	dwceqos_ptp_get_time),
+	DEVMETHOD(ptp_write_time,	dwceqos_ptp_set_time),
+	DEVMETHOD(ptp_write_comp,	dwceqos_ptp_set_comp),
 #endif /* DWCEQOS_PTP_SUPPORT */
 
 	DEVMETHOD_END
@@ -2134,26 +2337,11 @@ driver_t dwceqos_driver = {
 	sizeof(struct dwceqos_softc),
 };
 
-static devclass_t dwceqos_devclass;
-
 MODULE_VERSION(dwceqos, 1);
 DRIVER_MODULE(miibus, dwceqos, miibus_driver, miibus_devclass, NULL, NULL);
 
-#ifdef DWCEQOS_PCI_SUPPORT
-DRIVER_MODULE(dwceqos, pci, dwceqos_driver, dwceqos_devclass, NULL, NULL);
-
-MODULE_DEPEND(dwceqos, firmware, 1, 1, 1);
-MODULE_DEPEND(dwceqos, pci, 1, 1, 1);
-#else
-DRIVER_MODULE_ORDERED(dwceqos, simplebus, dwceqos_driver, dwceqos_devclass, 0, 0, SI_ORDER_ANY);
-
 MODULE_DEPEND(dwceqos, ether, 1, 1, 1);
 MODULE_DEPEND(dwceqos, miibus, 1, 1, 1);
-#endif
-
-#ifdef DWCEQOS_PTP_SUPPORT
-MODULE_DEPEND(dwceqos, ptp, 1, 1, 1);
-#endif /* DWCEQOS_PTP_SUPPORT */
 
 struct _iosock_module_version iosock_module_version = IOSOCK_MODULE_VER_SYM_INIT;
 

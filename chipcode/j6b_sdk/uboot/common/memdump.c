@@ -242,30 +242,29 @@ bool ramdump_path_exist(void)
 	return true;
 }
 
+static unsigned long g_cpu_context_buf[HB_IPI_MAX_REGS * HB_IPI_MAX_CORES];
 
-
-static int memdump_dump_cpu_context(char *directory)
+int get_cpu_context(unsigned long **buf_addr, int *len)
 {
-	ulong *cpu_context_buf;
+	static int act_size = 0;
+	static int done = 0;
 	int cpu_context_buf_idx = 0;
-	char filename[100] = {0};
 	struct arm_smccc_res res;
 	unsigned long sip_version;
-	int cpu, reg, ret;
-	loff_t len = 0;
-	ulong time;
+	int cpu, reg;
 
-	cpu_context_buf = malloc(HB_IPI_MAX_CORES * HB_IPI_MAX_REGS *sizeof(cpu_context_buf[0]));
-	if (!cpu_context_buf)
-		return -ENOMEM;
+	if (done == 1) {
+		*len = act_size;
+		*buf_addr = g_cpu_context_buf;
+		return 0;
+	}
 
-	memset(cpu_context_buf, 0x0, HB_IPI_MAX_CORES * HB_IPI_MAX_REGS *sizeof(cpu_context_buf[0]));
+	memset(g_cpu_context_buf, 0x0, sizeof(g_cpu_context_buf));
 
 	arm_smccc_smc(HB_SIP_IPI, HB_SIP_IPI_VERSION, 0x0, 0, 0, 0, 0, 0, &res);
 	if (res.a0 != 0) {
 		printf("Don't support cpu context dump, skip it %lu\n", res.a0);
-		ret = -ENOSYS;
-		goto free_buf;
+		return -ENOSYS;
 	}
 	sip_version = res.a1;
 
@@ -275,9 +274,9 @@ static int memdump_dump_cpu_context(char *directory)
 			if (res.a0 != 0) {
 				break;
 			}
-			cpu_context_buf[cpu_context_buf_idx] = res.a2 & 0xffffffff;
-			cpu_context_buf[cpu_context_buf_idx] <<= 32;
-			cpu_context_buf[cpu_context_buf_idx] += res.a1 & 0xffffffff;
+			g_cpu_context_buf[cpu_context_buf_idx] = res.a2 & 0xffffffff;
+			g_cpu_context_buf[cpu_context_buf_idx] <<= 32;
+			g_cpu_context_buf[cpu_context_buf_idx] += res.a1 & 0xffffffff;
 			cpu_context_buf_idx++;
 		}
 	}
@@ -285,10 +284,28 @@ static int memdump_dump_cpu_context(char *directory)
 	if (res.a0 != 0) {
 		printf("Failed to clear core contexts withs tatus %lu\n", res.a0);
 	}
+	*len = act_size = cpu_context_buf_idx * sizeof(g_cpu_context_buf[0]);
+	*buf_addr = g_cpu_context_buf;
+	done = 1;
+
+	return 0;
+}
+
+static int memdump_dump_cpu_context(char *directory)
+{
+	ulong *buf_addr;
+	char filename[100] = {0};
+	int ret, buf_len;
+	loff_t len = 0;
+	ulong time;
+
+	ret = get_cpu_context(&buf_addr, &buf_len);
+	if (ret < 0)
+		return ret;
 
 	snprintf(filename, sizeof(filename), "%s/cpu-contexts.bin", directory);
 	time = get_timer(0);
-	ret = fs_write(filename, (ulong)cpu_context_buf, 0, cpu_context_buf_idx * sizeof(cpu_context_buf[0]), &len);
+	ret = fs_write(filename, (ulong)buf_addr, 0, buf_len, &len);
 	time = get_timer(time);
 	if (ret < 0) {
 		printf("Fail to write cpu contexts to userdata:%s,ret=%d,len=%lld\n", filename, ret, len);
@@ -297,9 +314,6 @@ static int memdump_dump_cpu_context(char *directory)
 		printf("cpu core context dumped to %s\n", filename);
 		ret = 0;
 	}
-
-free_buf:
-	free(cpu_context_buf);
 
 	return ret;
 }
@@ -333,27 +347,17 @@ int memdump_dump_ext4(char *intf, int dev, int part, char *directory)
 			char *buf = (char *)(gd->bd->bi_dram[i].start + j);
 
 			snprintf(filename, sizeof(filename), "%s/DDRCS%d-%d.bin", directory, i, count++);
-			if ((ulong)buf >= MMC_SDMA_HIGEST_ADDR) {
-				if ((gd->bd->bi_dram[i].size - j) > TEMP_TRANSFER_MEMORY_SIZE) {
-					length = TEMP_TRANSFER_MEMORY_SIZE;
-				} else {
-					length = gd->bd->bi_dram[i].size - j;
-				}
-				memcpy((void *)UNRESERVED_MEMORY_START, buf, length);
-				buf = (char *)UNRESERVED_MEMORY_START;
+			if((ulong)buf < SCI_BOOT_FLAGS_BASE && ((ulong)buf + EXT4_MAX_FILE_LENGTH) > (SCI_BOOT_FLAGS_BASE + SECURE_RESERVED_REGION))
+				length = SCI_BOOT_FLAGS_BASE - (ulong)buf;
+			else if (((ulong)buf == SCI_BOOT_FLAGS_BASE)) {
+				/*skip secure wolrd memory region*/
+				printf("skip secure wolrd memory region\n");
+				len = SECURE_RESERVED_REGION;
+				continue;
+			} else if ((gd->bd->bi_dram[i].size - j) > EXT4_MAX_FILE_LENGTH) {
+				length = EXT4_MAX_FILE_LENGTH;
 			} else {
-				if((ulong)buf < SCI_BOOT_FLAGS_BASE && ((ulong)buf + EXT4_MAX_FILE_LENGTH) > (SCI_BOOT_FLAGS_BASE + SECURE_RESERVED_REGION))
-					length = SCI_BOOT_FLAGS_BASE - (ulong)buf;
-				else if (((ulong)buf == SCI_BOOT_FLAGS_BASE)) {
-					/*skip secure wolrd memory region*/
-					printf("skip secure wolrd memory region\n");
-					len = SECURE_RESERVED_REGION;
-					continue;
-				} else if ((gd->bd->bi_dram[i].size - j) > EXT4_MAX_FILE_LENGTH) {
-					length = EXT4_MAX_FILE_LENGTH;
-				} else {
-					length = gd->bd->bi_dram[i].size - j;
-				}
+				length = gd->bd->bi_dram[i].size - j;
 			}
 			if (env_get_yesno("memdump_test") == 1) {
 				snprintf(filename, sizeof(filename), "memdump_test.bin");

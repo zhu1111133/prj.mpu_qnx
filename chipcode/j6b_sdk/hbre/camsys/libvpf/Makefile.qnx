@@ -1,4 +1,5 @@
 LIST=cpu src
+EXCLUDE_OBJS := hbn_vpf_interface_legacy.o
 ifndef QRECURSE
 QRECURSE=recurse.mk
 ifdef QCONFIG
@@ -7,3 +8,4 @@ endif
 endif
 $(info $(QCONFIG))
 include $(QRDIR)$(QRECURSE)
+include ../../../.config

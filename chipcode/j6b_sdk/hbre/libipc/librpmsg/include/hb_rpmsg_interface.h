@@ -117,7 +117,7 @@ int32_t hb_rpmsg_send(const struct rpmsg_handle *handle, const char *buf, int32_
  * @brief receive frame on specific communication service
  *
  * @param[in] handle: communication handle want to recv
- * @param[out] buf: contain received data
+ * @param[in] buf: contain received data
  * @param[in] len: received data length
  *
  * @retval ">0": the number of bytes received
@@ -162,7 +162,7 @@ int32_t hb_rpmsg_send_timeout(const struct rpmsg_handle *handle, const char *buf
  * @brief receive frame on specific communication service with timeout mechanism
  *
  * @param[in] handle: communication handle want to recv
- * @param[out] buf: contain received data
+ * @param[in] buf: contain received data
  * @param[in] len: received data length
  * @param[in] timeout: timeout in block transfer mode in milliseconds
  *
@@ -185,6 +185,7 @@ int32_t hb_rpmsg_recv_timeout(const struct rpmsg_handle *handle, char *buf, int3
  * @brief return string type error message according to error_code
  *
  * @param[in] error_code: communication handle want to recv
+ * @param[in] buf: error code return from rpmsg lib API
  *
  * @return string type error message
  *
@@ -203,9 +204,9 @@ const char *hb_rpmsg_error_message(int32_t error_code);
  * @NO{S17E09C01I}
  * @brief get the version of rpmsg library
  *
- * @param[out] major: major version number
- * @param[out] minor: minor version number
- * @param[out] patch: patch version number
+ * @param[in] major: major version number
+ * @param[in] minor: minor version number
+ * @param[in] patch: patch version number
  *
  * @retval "0": success
  * @retval "!0": error code

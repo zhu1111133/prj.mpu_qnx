@@ -1704,12 +1704,6 @@ static const struct mipi_reg_field_info_t mipi_dsi_host_fields[MIPI_DSI_HOST_REG
 	{0x38c, MIPI_REG_NAME(MIPI_DSI_HOST_R_ERR_INJ_ST_AP_F_ERR_INJ_END), 0, 1, ACC_RO, 0x0},
 };
 
-#define BIT_15_8(n)			(((n) >> 8U) & 0xffU)
-#define BIT_7_0(n)			((n) & 0xffU)
-
-#define DPHY_TEST_CLK_RESETN		(0x00000000)
-#define DPHY_TEST_EN_RESETN		(0x00000000)
-
 /* lane configuration*/
 #define STOP_WAIT_TIME			(0x1CU)
 

@@ -67,6 +67,7 @@ static int internal_create_group(struct sysfs *sfs,
 	sfs->isparam = 0;
 	sfs->exit = 0;
 	sfs->root = _sysfs_node;
+	sfs->self = NULL;
 	sfs->priv = kobj;
 	ret = os_sysfs_init(sfs);
 	if (ret < 0) {
@@ -185,6 +186,8 @@ int sysfs_create_groups(struct kobject *kobj,
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_02
 			(root_node + i)->isdir = 1;
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_02
+			osal_list_head_init(&(root_node + i)->child_head);
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_02
 			(root_node + i)->child = sysfs_create_node((*group));
 		}
 	}
@@ -239,6 +242,7 @@ int sysfs_create_group(struct kobject *kobj,
 		}
 		root_node->name = (*group)->name;
 		root_node->isdir = 1;
+		osal_list_head_init(&root_node->child_head);
 		root_node->child = sysfs_create_node((*group));
 		if (root_node->child == NULL) {
 			osal_free(root_node);

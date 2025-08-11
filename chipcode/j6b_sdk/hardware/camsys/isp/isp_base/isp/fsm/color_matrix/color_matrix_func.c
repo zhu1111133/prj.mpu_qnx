@@ -355,7 +355,6 @@ void color_matrix_setup(int16_t *p_matrix, const uint16_t *source_matrix, int16_
 static void rgb2rgb_matrix_update(uint32_t isp_base, int16_t *CCM_A, int16_t *CCM_B)
 {
 #if (ISP_RTL_VERSION_R == 2)
-#ifdef ISP_J6
 	acamera_isp_pf_correction_ccm_coeff_rr_write(isp_base, CCM_A[0]);
 	acamera_isp_color_matrix_rgb_coefft_r_r_write(isp_base, CCM_A[0]);
 	acamera_isp_pf_correction_ccm_coeff_rg_write(isp_base, CCM_A[1]);
@@ -374,7 +373,6 @@ static void rgb2rgb_matrix_update(uint32_t isp_base, int16_t *CCM_A, int16_t *CC
 	acamera_isp_color_matrix_rgb_coefft_b_g_write(isp_base, CCM_A[7]);
 	acamera_isp_pf_correction_ccm_coeff_bb_write(isp_base, CCM_A[8]);
 	acamera_isp_color_matrix_rgb_coefft_b_b_write(isp_base, CCM_A[8]);
-#endif
 #else
 	acamera_isp_out_format_rgb2rgb_coef_a_11_write(isp_base, twos_complement_to_a_reg(CCM_A[0]));
 	acamera_isp_out_format_rgb2rgb_coef_a_12_write(isp_base, twos_complement_to_a_reg(CCM_A[1]));

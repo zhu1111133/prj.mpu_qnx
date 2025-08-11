@@ -21,6 +21,8 @@
 #define LINK_ALL		0xF
 #define LINK_MAP_REG1      0xF0
 #define LINK_MAP_REG2      0xF1
+#define LINK_MAP_REG3      0xF2
+#define LINK_MAP_REG4      0xF3
 #define LINK_NUM       4
 
 #define LINKA_LOCK_REG		0x1a
@@ -133,6 +135,9 @@
 
 #define MEM_ECC_FAULT_INJECT_96722REG	0x1253
 
+#define PIPE_SETTING_SIZE	20
+#define PIPE_VC1_SETTING_SIZE	22
+
 /* Max96722 reset*/
 uint8_t max96722_reset_seting[]={
 	0x04, 0x90, 0x00, 0x13, 0x40, 	// reset all
@@ -158,6 +163,16 @@ uint8_t max96722_pipe_map[16][4] = {
 	{0, 2, 3, 1},       // 1101 Link-A+C+D
 	{1, 2, 3, 0},       // 1110 Link-B+C+D
 	{0, 1, 2, 3},       // 1111 Link-A+B+C+D
+};
+
+uint32_t max96722_bpp10dbl_setting[] = {
+	0x973u, 0x04u,
+	0x9b3u, 0x04u,
+};
+
+uint32_t max96722_bpp12dbl_setting[] = {
+	0x973u, 0x01u,
+	0x9b3u, 0x01u,
 };
 
 uint32_t max96722_base_setting[] = {
@@ -228,7 +243,7 @@ uint32_t max96722_phy_deskew_config[2][8] = {
 	}
 };
 
-uint32_t max96722_phy_mode_config[2][6] = {
+uint32_t max96722_phy_mode_config[4][6] = {
 	{
 		0x08A0, 0x04,    // 2x4 mode
 		0x08A3, 0xE4,    // Map data lanes for PHY 1
@@ -238,6 +253,16 @@ uint32_t max96722_phy_mode_config[2][6] = {
 		0x08A0, 0x01,    // 4x2 mode
 		0x08A3, 0x44,    // Map data lanes for PHY 1
 		0x08A4, 0x44,    // Map data lanes for PHY 0
+	},
+	{
+		0x08A0, 0x08,    // 4a_2x2 mode
+		0x08A3, 0xE4,    // Map data lanes for PHY 1
+		0x08A4, 0x44,    // Map data lanes for PHY 0
+	},
+	{
+		0x08A0, 0x10,    // 4b_2x2 mode
+		0x08A3, 0x44,    // Map data lanes for PHY 1
+		0x08A4, 0xE4,    // Map data lanes for PHY 0
 	}
 };
 
@@ -246,6 +271,13 @@ uint16_t max96722_phy_lane_reg[] = {
 	0x094A,
 	0x098A,
 	0x09CA,
+};
+
+uint16_t max96722_csi_con_reg[] = {
+	0x0931,
+	0x0971,
+	0x09B1,
+	0x09F1,
 };
 
 uint32_t max96722_cphy_timing_config[] = {
@@ -275,7 +307,7 @@ uint16_t max96722_phy_speed_reg[] = {
 	0x041E,
 };
 
-uint32_t max96722_raw10_pipe_to_mipi_config[4][20] = {
+const uint32_t max96722_raw10_pipe_to_mipi_config[4][PIPE_SETTING_SIZE] = {
 	{
 		0x090B, 0x0F,    // Map source 0~2 for Link A
 		0x092D, 0x55,    // Map source to controller 1
@@ -326,7 +358,7 @@ uint32_t max96722_raw10_pipe_to_mipi_config[4][20] = {
 	},
 };
 
-uint32_t max96722_raw_pipe_to_mipi_config[4][20] = {
+const uint32_t max96722_raw_pipe_to_mipi_config[4][PIPE_SETTING_SIZE] = {
 	{
 		0x090B, 0x0F,    // Map source 0~2 for Link A
 		0x092D, 0x55,    // Map source to controller 1
@@ -377,7 +409,7 @@ uint32_t max96722_raw_pipe_to_mipi_config[4][20] = {
 	},
 };
 
-uint32_t max96722_raw_pipe_vc1_to_mipi_config[4][22] = {
+const uint32_t max96722_raw_pipe_vc1_to_mipi_config[4][PIPE_VC1_SETTING_SIZE] = {
 	{
 		0x090B, 0xFF,    // Map source 0~2 for Link A
 		0x092E, 0x55,    // Map source to controller 1
@@ -432,7 +464,7 @@ uint32_t max96722_raw_pipe_vc1_to_mipi_config[4][22] = {
 	},
 };
 
-uint32_t max96722_yuv_pipe_to_mipi_config[4][20] = {
+const uint32_t max96722_yuv_pipe_to_mipi_config[4][PIPE_SETTING_SIZE] = {
 	{
 		0x090B, 0x0F,    // Map source 0~2 for Link A
 		0x092D, 0x55,    // Map source to controller 1
@@ -658,7 +690,7 @@ static uint32_t max96722_datatype_bpp_mux_init_setting[4][18] = {
 
 static uint32_t max96722_diag_cfg[] = {
 	0x0005, 0xc0,  // ERRB_EN(bit6, default 1)
-	0x0029, 0x08,  // INTR6 LCRC_ERR_OEN(bit3), FSYNC_ERR_OEN bit(0)
+	0x0029, 0x0a,  // INTR6 LCRC_ERR_OEN(bit3), FSYNC_ERR_OEN bit(0), REMZ_ERR bit(1)
 	0x0025, 0x0f,  // INTR2 DEC_ERR_FLAG_A,B,C,D
 	0x002b, 0x0f,  // INTR8 IDLE_ERR_FLAG_A,B,C,D
 	0x002d, 0xff,  // INTR10 RT_CNT_FLAG_A,B,C,D  MAX_RT_FLAG_A,B,C,D

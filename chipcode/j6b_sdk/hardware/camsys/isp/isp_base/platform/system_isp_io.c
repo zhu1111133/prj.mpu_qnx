@@ -28,26 +28,8 @@
  */
 int32_t system_isp_init(uint32_t hw_id)
 {
-#ifdef ISP_J6
 	vio_reset_control(ISP_MODULE, hw_id, "isp_rst");
-#else
-	isp_hw_ctx_t *p_hw_ctx = HB_NULL;
 
-	p_hw_ctx = isp_drv_get_hw_ctx(hw_id);
-	if (p_hw_ctx == (isp_hw_ctx_t *)HB_NULL) {
-		LOG(LOG_ERR, "p_hw_ctx = %pK, is null!\n", p_hw_ctx);
-		return HB_FAILURE;
-	}
-
-	if (p_hw_ctx->hw_id == ISP0_HW_ID) {
-		vio_reset_module((uint32_t)ISP0_RST, SOFT_RST_ALL);
-	} else if (p_hw_ctx->hw_id == ISP1_HW_ID) {
-		vio_reset_module((uint32_t)ISP1_RST, SOFT_RST_ALL);
-	} else {
-		LOG(LOG_ERR, "wrong hw id = %d\n", p_hw_ctx->hw_id);
-	}
-
-#endif
 	return HB_SUCCESS;
 }
 
@@ -59,9 +41,7 @@ int32_t system_isp_init(uint32_t hw_id)
  */
 void system_isp_deinit(uint32_t hw_id)
 {
-#ifdef ISP_J6
 	vio_reset_control(ISP_MODULE, hw_id, "isp_rst");
-#endif
 	LOG(LOG_DEBUG, "IO functionality has been closed");
 }
 
@@ -90,8 +70,7 @@ void *phy_addr_to_ker_virt_addr(uint32_t addr, HB_BOOL *pbIsiomem)
 		if ((p_hw_ctx->isp_addr.reg_base_vir == NULL)
 			|| (p_hw_ctx->isp_addr.cdma_base_vir == NULL)
 			|| (p_hw_ctx->isp_addr.cdma_slot_start_vir == NULL)) {
-			LOG(LOG_ERR, "Failed to read memory from address %#x. Base pointer is null ", addr);
-			return NULL;
+			continue;
 		}
 
 		*pbIsiomem = HB_FALSE;

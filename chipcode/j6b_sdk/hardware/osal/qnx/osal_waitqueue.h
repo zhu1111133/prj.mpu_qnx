@@ -37,12 +37,13 @@ static inline void osal_waitqueue_init(osal_waitqueue_t *wq)
  */
 #define osal_wait_event(wq, condition) 	\
 do {                                    \
-	int _tmp_owe_ret;							\
+	int32_t _tmp_owe_ret = 0;							\
 	if (condition)                      \
 		break;                          \
 										\
 	(void)pthread_mutex_lock(&wq.lock);			\
-	_tmp_owe_ret = pthread_cond_wait(&wq.cond, &wq.lock);	\
+	if (!(condition))							\
+		_tmp_owe_ret = pthread_cond_wait(&wq.cond, &wq.lock);	\
 	(void)pthread_mutex_unlock(&wq.lock);			\
 	if (_tmp_owe_ret != 0) {											\
 		osal_pr_debug("%s: pthread_cond_wait return %d\n", __func__, _tmp_owe_ret);	\
@@ -69,7 +70,8 @@ do {                                    \
 			break;										\
 														\
 		(void)pthread_mutex_lock(&wq.lock); 			\
-		_tmp_owei_ret = pthread_cond_wait(&wq.cond, &wq.lock);	\
+		if (!(condition))									\
+			_tmp_owei_ret = pthread_cond_wait(&wq.cond, &wq.lock);	\
 		(void)pthread_mutex_unlock(&wq.lock);			\
 	} while (0);										\
 						\
@@ -123,6 +125,11 @@ do {                                    \
 			break;											\
 															\
 		(void)pthread_mutex_lock(&wq.lock);				\
+														\
+		if (condition) {								\
+			(void)pthread_mutex_unlock(&wq.lock);		\
+			break;										\
+		}												\
 															\
 		struct timespec tm_abs, tm_abs2, tm_diff;			\
 		clock_gettime(CLOCK_MONOTONIC, &(tm_abs));			\
@@ -166,12 +173,17 @@ do {                                    \
  */
 #define osal_wait_event_interruptible_timeout(wq, condition, timeout_ms)	\
 ({															\
-	int64_t _tmp_oweit_ret = (int64_t)timeout_ms;											\
+	int64_t _tmp_oweit_ret = (int64_t)timeout_ms;			\
 	do {													\
 		if (condition)										\
 			break;											\
 															\
 		(void)pthread_mutex_lock(&wq.lock);				\
+														\
+		if (condition) {								\
+			(void)pthread_mutex_unlock(&wq.lock);		\
+			break;										\
+		}												\
 															\
 		struct timespec tm_abs;			\
 		OSAL_CAL_TIMEOUT(tm_abs, timeout_ms);				\
@@ -189,7 +201,7 @@ do {                                    \
 				_tmp_oweit_ret = -OSAL_ERESTARTSYS; /* Align to linux ERESTARTSYS */		\
 		} else {																\
 			osal_pr_debug("%s: pthread_cond_timedwait return %ld\n", __func__, _tmp_oweit_ret);	\
-			_tmp_oweit_ret = -1;							\
+			_tmp_oweit_ret = -_tmp_oweit_ret;							\
 		}										\
 		(void)pthread_mutex_unlock(&wq.lock);	\
 												\

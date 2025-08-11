@@ -20,6 +20,20 @@
 #include <linux/linkage.h>
 #endif
 
+#ifdef CONFIG_ARCH_HOBOT
+#include <bootstage.h>
+static void announce_and_cleanup(void)
+{
+	bootstage_mark_name(BOOTSTAGE_ID_BOOTM_HANDOFF, "start_kernel");
+#ifdef CONFIG_BOOTSTAGE_FDT
+	bootstage_fdt_add_report();
+#endif
+#ifdef CONFIG_BOOTSTAGE_REPORT
+	bootstage_report();
+#endif
+}
+#endif
+
 /* Allow ports to override the default behavior */
 static unsigned long do_bootelf_exec(ulong (*entry)(int, char * const[]),
 				     int argc, char *const argv[])
@@ -71,6 +85,9 @@ int do_bootelf(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
 	if (!env_get_autostart())
 		return rcode;
 
+#ifdef CONFIG_ARCH_HOBOT
+	announce_and_cleanup();
+#endif
 	printf("## Starting application at 0x%08lx ...\n", addr);
 
 	/*

@@ -60,7 +60,7 @@ struct hobot_vpf_dev {
 	osal_atomic_t open_cnt;
 	osal_mutex_t mlock;
 	u32 stat_flow_id;
-	u32 flowid_mask;
+	u64 flowid_mask;
 	struct vio_callback_ops vio_cops[MODULE_NUM][VPF_COPS_NUM];
 	struct vio_callback_ops sys_cops[VPF_COPS_NUM];
 };

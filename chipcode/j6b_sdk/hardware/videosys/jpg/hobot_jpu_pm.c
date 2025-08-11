@@ -3,7 +3,7 @@
  *             Copyright (c) 2019 - 2023 Horizon Robotics, Inc.
  *                     All rights reserved.
  ***************************************************************************/
-#ifndef __QNX__
+#ifdef __linux__
 #include <linux/clk.h>
 #endif
 #include "hobot_jpu_pm.h"

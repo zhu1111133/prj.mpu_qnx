@@ -101,6 +101,16 @@ static inline int32_t osal_thread_init(osal_thread_t *thread,
 	thread->data = data;
 
 	if (attr != NULL) {
+		if (attr->sched_policy > (uint8_t)SCHED_RR) {
+			osal_pr_err("%s: sched policy invalid, only support NORMAL,FIFO,RR\n", __func__);
+			return -EINVAL;
+		}
+
+		if (attr->priority > ((uint8_t)OSAL_THREAD_PRI_HIGHEST)) {
+			osal_pr_err("%s: sched priority out of range, max:%d\n", __func__, (uint8_t)OSAL_THREAD_PRI_HIGHEST);
+			return -EINVAL;
+		}
+
 		if ((ret = pthread_attr_setinheritsched(
 			&pattr, PTHREAD_EXPLICIT_SCHED)) != 0) {
 			osal_pr_err("failed to pthread_attr_setinheritsched ret %d\n", ret);

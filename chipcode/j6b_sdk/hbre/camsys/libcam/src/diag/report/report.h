@@ -24,6 +24,7 @@ extern "C" {
 #define CAM_DIAG_SERDES_BASE		0xC010u
 #define CAM_DIAG_SENSOR_BASE		0xC000u
 #define CAM_DIAG_POC_BASE		0xC020u
+#define CAM_DIAG_SER_BASE		0xC030u
 #define CAM_DIAG_TXS_BASE		0xC040u
 
 #define CAM_DIAG_REPORT_TH	"cam_report"

@@ -9,6 +9,8 @@
 #include "log.h"
 #include "logging.h"
 #include "vpfhl_log.h"
+#include "hb_camsys_osal.h"
+
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS]
 #define android_printLog_dbg(fmt, ...) android_printLog(3, NULL, fmt, ##__VA_ARGS__)
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS]
@@ -49,7 +51,7 @@ static uint64_t vpfhl_gettime_us(void)
 	struct timespec tp;
 	uint64_t timeTmp;
 
-	(void)clock_gettime(CLOCK_MONOTONIC, &tp);
+	(void)clock_gettime(CLOCK_MONOTONIC_RAW, &tp);
 	timeTmp = (((uint64_t)tp.tv_sec * (uint64_t)HB_TIME_CALCULATE_UNIT_1000000) +
 		   ((uint64_t)tp.tv_nsec / (uint64_t)HB_TIME_CALCULATE_UNIT_1000));
 

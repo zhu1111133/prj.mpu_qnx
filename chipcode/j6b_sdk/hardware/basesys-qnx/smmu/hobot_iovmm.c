@@ -70,7 +70,6 @@ dma_addr_t add_iovm_region(struct hobot_iovmm *vmm,
 {
 	struct hobot_vm_region *region;
 	phys_addr_t offset, start_phys;
-	struct iommu_domain *domain;
 
 	if ((vmm == NULL) || (vmm->domain == NULL)) {
 		osal_pr_err("%s: IOVMM/IOVMM domain not found or invalid sg.\n", __func__);
@@ -1133,6 +1132,8 @@ static const struct file_operations hobot_iovmm_debug_fops = {
  * @design
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 struct hobot_iovmm *hobot_iovmm_create_single_iovmm(const char *name, struct iommu_domain *domain)
 {
 	struct hobot_iovmm *vmm;
@@ -1141,11 +1142,13 @@ struct hobot_iovmm *hobot_iovmm_create_single_iovmm(const char *name, struct iom
 	if (name == NULL) {
 		osal_pr_err("%s: Name is NULL.\n", __func__);
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
 		return (struct hobot_iovmm *)ERR_PTR(-EINVAL);
 	}
 	if (domain == NULL) {
 		osal_pr_err("%s: Domian is NULL.", __func__);
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
 		return (struct hobot_iovmm *)ERR_PTR(-EINVAL);
 	}
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -1155,6 +1158,7 @@ struct hobot_iovmm *hobot_iovmm_create_single_iovmm(const char *name, struct iom
 		osal_pr_err("%s: IOVMM(%s): Failed to create IOVMM (%d)\n",
 			__func__, name, ret);
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
 		return (struct hobot_iovmm *)ERR_PTR(ret);
 	}
 
@@ -1172,6 +1176,7 @@ struct hobot_iovmm *hobot_iovmm_create_single_iovmm(const char *name, struct iom
 			osal_pr_err("%s: Failed to create vmm debug fs.\n", __func__);
 			ret = -EFAULT;
 			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+			//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
 			return (struct hobot_iovmm *)ERR_PTR(ret);
 		}
 	}
@@ -1213,6 +1218,7 @@ static int32_t hobot_iovmm_destroy_single_iovmm(struct hobot_iovmm *vmm)
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t hobot_iommu_create_vmm(struct arm_smmu_master *master, struct iommu_domain *domain)
 {
 	struct hobot_iovmm *vmm;
@@ -1239,6 +1245,7 @@ int32_t hobot_iommu_create_vmm(struct arm_smmu_master *master, struct iommu_doma
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t hobot_iommu_destroy_vmm(struct arm_smmu_master *master)
 {
 	int32_t ret;

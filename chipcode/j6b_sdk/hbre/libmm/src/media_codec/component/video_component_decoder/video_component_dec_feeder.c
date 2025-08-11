@@ -25,6 +25,7 @@
 
 typedef struct {
 	Int32 instIdx;
+	ComponentImpl *component;
 	VideoDecConfig decConfig;
 	vpu_buffer_t *bsBuffer;
 	vpu_buffer_t intBsBuffer;
@@ -51,14 +52,14 @@ static CNMComponentParamRet VideoDecGetParamFeeder(ComponentImpl * from,
 	PortContainer *container;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
 	if (data == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
@@ -107,16 +108,16 @@ static CNMComponentParamRet VideoDecSetParamFeeder(ComponentImpl * from,
 	VideoDecFeederCtx *ctx = (VideoDecFeederCtx *) com->context;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return CNM_COMPONENT_PARAM_NOT_READY;
 	}
 
 	switch (commandType) {
 	case SET_PARAM_COM_PAUSE:
 		if (data == NULL) {
-			VLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+			VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 			ret = CNM_COMPONENT_PARAM_FAILURE;
 		} else {
 			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -152,20 +153,20 @@ static BOOL VideoDecPrepareFeeder(ComponentImpl * com, BOOL * done)
 	PortContainerES *out;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (done == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL done.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL done.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
 	if (taskCtx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL taskCtx.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL taskCtx.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -174,14 +175,14 @@ static BOOL VideoDecPrepareFeeder(ComponentImpl * com, BOOL * done)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	bsBuffer = (vpu_buffer_t *) osal_malloc(ctx->numBuffers * sizeof(vpu_buffer_t));
 	if (bsBuffer == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Fail to allocate bs buffer room.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to allocate bs buffer room.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
 	if (decConfig->externalBitstreamBuffer) {
-		VLOG(INFO, "%s%02d Component %s use external input streambuffer.\n",
-			FILE_TAG, ctx->instIdx, com->name);
+		VLOG(INFO, "%s[core%02d]%02d Component %s use external input streambuffer.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		for (i = 0; i < ctx->numBuffers; i++) {
 			osal_memset(&bsBuffer[i], 0x00, sizeof(vpu_buffer_t));
 			bsBuffer[i].size = (Uint32)decConfig->bsSize;
@@ -191,8 +192,8 @@ static BOOL VideoDecPrepareFeeder(ComponentImpl * com, BOOL * done)
 			bsBuffer[i].size = (Uint32)decConfig->bsSize;
 			if (vdi_allocate_dma_memory(decConfig->coreIdx, &bsBuffer[i],
 				DEC_BS, taskCtx->instIdx) < 0) {
-				VLOG(ERR, "%s%02d <%s:%d> Fail to allocate bitstream buffer.\n",
-					FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+				VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to allocate bitstream buffer.\n",
+					FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 				for (j = 0; j < i; j++) {
 					vdi_free_dma_memory(decConfig->coreIdx, &bsBuffer[j], DEC_BS, taskCtx->instIdx);
 					osal_memset(&bsBuffer[j], 0x00, sizeof(vpu_buffer_t));
@@ -206,8 +207,8 @@ static BOOL VideoDecPrepareFeeder(ComponentImpl * com, BOOL * done)
 		ctx->intBsBuffer.size = (Uint32)decConfig->bsSize;
 		if (vdi_allocate_dma_memory(decConfig->coreIdx, &ctx->intBsBuffer,
 			DEC_TASK, taskCtx->instIdx) < 0) {
-			VLOG(ERR, "%s%02d <%s:%d> Fail to allocate bitstream buffer.\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+			VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to allocate bitstream buffer.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 			if (decConfig->externalBitstreamBuffer == FALSE) {
 				for (j = 0; j < ctx->numBuffers; j++) {
 					vdi_free_dma_memory(decConfig->coreIdx, &bsBuffer[j], DEC_TASK, taskCtx->instIdx);
@@ -240,17 +241,17 @@ static BOOL VideoDecPrepareFeeder(ComponentImpl * com, BOOL * done)
 			ctx->bitstreamFilePath, ctx->instIdx);
 		ctx->fp = osal_fopen(ctx->bitstreamFileName, "wb");
 		if (ctx->fp == NULL) {
-			VLOG(INFO, "%s%02d Fail to open bitstream file \"%s\"\n",
-				FILE_TAG, ctx->instIdx, ctx->bitstreamFileName);
+			VLOG(INFO, "%s[core%02d]%02d Fail to open bitstream file \"%s\"\n",
+				FILE_TAG, com->coreIdx, com->instIdx, ctx->bitstreamFileName);
 		} else {
-			VLOG(INFO, "%s%02d Success to open bitstream file \"%s\"\n",
-				FILE_TAG, ctx->instIdx, ctx->bitstreamFileName);
+			VLOG(INFO, "%s[core%02d]%02d Success to open bitstream file \"%s\"\n",
+				FILE_TAG, com->coreIdx, com->instIdx, ctx->bitstreamFileName);
 		}
 	}
 
 	*done = TRUE;
 
-	VLOG(TRACE, "%s%02d Success to prepare %s.\n", FILE_TAG, ctx->instIdx, com->name);
+	VLOG(TRACE, "%s[core%02d]%02d Success to prepare %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 
 	return TRUE;
 }
@@ -264,19 +265,19 @@ static BOOL VideoDecExecuteFeeder(ComponentImpl * com, PortContainer * in,
 	PortContainerES *container = (PortContainerES *) out;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (container == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL out data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL out data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
 	if (ctx->last) {
-		VLOG(INFO, "%s%02d Component %s gets last input data!\n", FILE_TAG, ctx->instIdx, com->name);
+		VLOG(INFO, "%s[core%02d]%02d Component %s gets last input data!\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		container->reuse = FALSE;
 		container->size = 0;
 		container->last = TRUE;
@@ -339,7 +340,7 @@ static BOOL VideoDecDestroyFeeder(ComponentImpl * com)
 			osal_fclose(ctx->fp);
 		}
 
-		VLOG(TRACE, "%s%02d Success to destroy %s.\n", FILE_TAG, ctx->instIdx, com->name);
+		VLOG(TRACE, "%s[core%02d]%02d Success to destroy %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		osal_free(ctx);
 		com->context = NULL;
 	}
@@ -355,15 +356,15 @@ static Component VideoDecCreateFeeder(ComponentImpl * com,
 	int32_t tmp = 0;
 
 	if (componentParam == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL componentParam.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL componentParam.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return NULL;
 	}
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	ctx = osal_malloc(sizeof(VideoDecFeederCtx));
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d Fail to allocate VideoDecFeederCtx.\n", FILE_TAG, com->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Fail to allocate VideoDecFeederCtx.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return NULL;
 	}
 
@@ -391,6 +392,7 @@ static Component VideoDecCreateFeeder(ComponentImpl * com,
 	ctx->bsMargin = (uint32_t)tmp;
 	ctx->debugLevel = componentParam->decOpenParam.debug;
 	ctx->instIdx = com->instIdx;
+	ctx->component = com;
 	ctx->bitstreamFilePath = osal_getenv(ENV_VPU_DEC_INPUT_FILE_PATH);
 
 	com->context = ctx;
@@ -398,7 +400,7 @@ static Component VideoDecCreateFeeder(ComponentImpl * com,
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	com->debugLevel = componentParam->decOpenParam.debug;
 
-	VLOG(TRACE, "%s%02d Success to create %s.\n", FILE_TAG, ctx->instIdx, com->name);
+	VLOG(TRACE, "%s[core%02d]%02d Success to create %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 
 	return (Component) com;
 }
@@ -412,20 +414,20 @@ static BOOL VideoDecGetBufInfoFeeder(ComponentImpl * com, PortContainer * data,
 	PortContainerES *sinkData = (PortContainerES *) data;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (buffer == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL buffer.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL buffer.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
 	if (sinkData == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -468,20 +470,20 @@ static BOOL VideoDecCheckBufValidFeeder(ComponentImpl * com, PortContainer * dat
 	PortContainerES *sinkData = (PortContainerES *) data;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (buffer == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL buffer.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL buffer.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
 	if (sinkData == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -498,9 +500,9 @@ static BOOL VideoDecCheckBufValidFeeder(ComponentImpl * com, PortContainer * dat
 					((hb_u8 *)sinkData->buf.virt_addr != buffer->vstream_buf.vir_ptr)) ||
 					(((sinkData->buf.phys_addr != 0U) && (sinkData->buf.phys_addr != (~0U))) &&
 					(sinkData->buf.phys_addr != buffer->vstream_buf.phy_ptr))) {
-					VLOG(INFO, "%s%02d Invalid external input buffer information: "
+					VLOG(INFO, "%s[core%02d]%02d Invalid external input buffer information: "
 						"Buffer type=%d, Virtual addr=%p, Physical addr"
-						"=0x%llx Size =%d. It's in using!\n", FILE_TAG, ctx->instIdx,
+						"=0x%llx Size =%d. It's in using!\n", FILE_TAG, com->coreIdx, com->instIdx,
 						buffer->type, buffer->vstream_buf.vir_ptr,
 						buffer->vstream_buf.phy_ptr,
 						buffer->vstream_buf.size);
@@ -521,8 +523,8 @@ static BOOL VideoDecCheckBufValidFeeder(ComponentImpl * com, PortContainer * dat
 			if (buffer->vstream_buf.stream_end) {
 				sinkData->last = TRUE;
 				ctx->last = TRUE;
-				VLOG(INFO, "%s%02d Component %s reaches the last external buffer.\n",
-					FILE_TAG, ctx->instIdx, com->name);
+				VLOG(INFO, "%s[core%02d]%02d Component %s reaches the last external buffer.\n",
+					FILE_TAG, com->coreIdx, com->instIdx, com->name);
 			}
 			sinkData->wrPtr = sinkData->buf.phys_addr + sinkData->size;
 			sinkData->rdPtr = sinkData->buf.phys_addr;
@@ -534,8 +536,8 @@ static BOOL VideoDecCheckBufValidFeeder(ComponentImpl * com, PortContainer * dat
 			if (sinkData->size > 0) {
 				if (vdi_flush_dma_memory(ctx->decConfig.coreIdx, &sinkData->buf,
 					0, sinkData->size, DEC_BS, 0) < 0) {
-					VLOG(ERR, "%s%02d Component %s fails to flush buffer(phy=0x%llx, size=%d).\n",
-						FILE_TAG, ctx->instIdx, com->name,
+					VLOG(ERR, "%s[core%02d]%02d Component %s fails to flush buffer(phy=0x%llx, size=%d).\n",
+						FILE_TAG, com->coreIdx, com->instIdx, com->name,
 						sinkData->buf.phys_addr, sinkData->size);
 				}
 			}
@@ -544,11 +546,11 @@ static BOOL VideoDecCheckBufValidFeeder(ComponentImpl * com, PortContainer * dat
 			return TRUE;
 		}
 
-		VLOG(WARN, "%s%02d Invalid external input buffer information: "
+		VLOG(WARN, "%s[core%02d]%02d Invalid external input buffer information: "
 			"Buffer type=%d, Virtual addr=%p, Physical addr=0x%llx "
 			"Size = %d.\n"
 			"The right buffer information should be Buffer type=%d, "
-			"Virtual addr=%p, Physical addr=0x%llx, Size=%lu.\n", FILE_TAG, ctx->instIdx,
+			"Virtual addr=%p, Physical addr=0x%llx, Size=%lu.\n", FILE_TAG, com->coreIdx, com->instIdx,
 			buffer->type,
 			buffer->vstream_buf.vir_ptr, buffer->vstream_buf.phy_ptr,
 			buffer->vstream_buf.size, MC_VIDEO_STREAM_BUFFER,
@@ -567,7 +569,7 @@ static BOOL VideoDecCheckBufValidFeeder(ComponentImpl * com, PortContainer * dat
 		if (buffer->vstream_buf.stream_end) {
 			sinkData->last = TRUE;
 			ctx->last = TRUE;
-			VLOG(INFO, "%s%02d Component %s reaches the last.\n", FILE_TAG, ctx->instIdx,
+			VLOG(INFO, "%s[core%02d]%02d Component %s reaches the last.\n", FILE_TAG, com->coreIdx, com->instIdx,
 				com->name);
 		}
 		// update the container size
@@ -579,8 +581,8 @@ static BOOL VideoDecCheckBufValidFeeder(ComponentImpl * com, PortContainer * dat
 		if (sinkData->size > 0U) {
 			if (vdi_flush_dma_memory(ctx->decConfig.coreIdx, &sinkData->buf,
 				0, sinkData->size, DEC_BS, 0) < 0) {
-				VLOG(ERR, "%s%02d Component %s fails to flush buffer(phy=0x%llx, size=%d).\n",
-					FILE_TAG, ctx->instIdx, com->name,
+				VLOG(ERR, "%s[core%02d]%02d Component %s fails to flush buffer(phy=0x%llx, size=%d).\n",
+					FILE_TAG, com->coreIdx, com->instIdx, com->name,
 					sinkData->buf.phys_addr, sinkData->size);
 			}
 		}
@@ -588,10 +590,10 @@ static BOOL VideoDecCheckBufValidFeeder(ComponentImpl * com, PortContainer * dat
 		return TRUE;
 	}
 
-	VLOG(INFO, "%s%02d Invalid input buffer information: Buffer type=%d, "
+	VLOG(INFO, "%s[core%02d]%02d Invalid input buffer information: Buffer type=%d, "
 		"Virtual addr=%p, Physical addr=0x%llx, Size=%u.\n The right buffer information "
 		"should be Buffer type=%d, Virtual addr=%p, Physical addr=0x%llx, Size=%u.\n",
-		FILE_TAG, ctx->instIdx, buffer->type, buffer->vstream_buf.vir_ptr,
+		FILE_TAG, com->coreIdx, com->instIdx, buffer->type, buffer->vstream_buf.vir_ptr,
 		buffer->vstream_buf.phy_ptr, buffer->vstream_buf.size, MC_VIDEO_STREAM_BUFFER,
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 		(uint8_t *)sinkData->buf.virt_addr, sinkData->buf.phys_addr,
@@ -608,14 +610,14 @@ static Uint32 VideoDecGetPortContainerSizeFeeder(struct ComponentImpl *com,
 	PortContainerES *inPort = (PortContainerES *) data;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return 0;
 	}
 
 	if (inPort == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL inPort.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL inPort.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return 0;
 	}
 

@@ -159,8 +159,6 @@ static inline int bootm_maybe_autostart(struct cmd_tbl *cmdtp, const char *cmd)
 }
 #endif
 
-int do_go_hbqnx(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[]);
-
 int do_bootz(struct cmd_tbl *cmdtp, int flag, int argc,
 	     char *const argv[]);
 

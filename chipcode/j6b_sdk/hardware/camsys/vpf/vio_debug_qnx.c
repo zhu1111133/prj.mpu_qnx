@@ -106,8 +106,7 @@ static ssize_t vpf_fps_store(struct device *dev,
 	vpf_dev = (struct hobot_vpf_dev *)vdevice->ip_dev;
 	vpf_dev->flowid_mask = (u32)simple_strtoul(buf, NULL, 0);
 	if (vpf_dev->flowid_mask == 0u)
-		vpf_dev->flowid_mask = ((u32)1u << VIO_MAX_STREAM) - 1u;
-
+		vpf_dev->flowid_mask = VIO_STREAM_MASK;
 	return (ssize_t)len;
 }
 
@@ -886,7 +885,7 @@ static s32 vpf_fmgr_stats_show(struct seq_file *s, void *unused)
 	u32 i;
 
 	for (i = 0; i < VIO_MAX_STREAM; i++) {
-		len = vio_fmgr_stats(buf, TMP_BUF, i, (u32)1u << i);
+		len = vio_fmgr_stats(buf, TMP_BUF, i, (u64)1u << i);
 		if (len != 0) {
 			seq_printf(s, "%s", buf);
 			(void)memset(buf, 0, TMP_BUF);

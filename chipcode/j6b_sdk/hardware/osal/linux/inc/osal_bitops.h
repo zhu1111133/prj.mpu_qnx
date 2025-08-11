@@ -135,4 +135,36 @@ static inline size_t osal_find_first_zero_bit(const uint64_t *addr, size_t size)
 	return find_first_zero_bit((const unsigned long *)addr, size);
 }
 
+/**
+ * @brief find the next set bit 1 in a memory region
+ *
+ * @param[in] addr: The address to base the search on
+ * @param[in] offset: The bitnumber to start searching at
+ * @param[in] size: The maximum size to search
+ *
+ * @return  Returns the bit number for the next set bit
+ *          If no bits are set, returns @size
+ */
+static inline uint64_t osal_find_next_bit(const uint64_t *addr, uint64_t size,
+		uint64_t offset)
+{
+	return (uint64_t)find_next_bit((const unsigned long *)addr, size, offset);
+}
+
+/**
+ * @brief find the next zero set 0 in a memory region
+ *
+ * @param[in] addr: The address to base the search on
+ * @param[in] offset: The bitnumber to start searching at
+ * @param[in] size: The maximum size to search
+ *
+ * @return  Returns the bit number of the next zero bit
+ *          If no bits are zero, returns @size
+ */
+static inline uint64_t osal_find_next_zero_bit(const uint64_t *addr, uint64_t size,
+		uint64_t offset)
+{
+	return (uint64_t)find_next_zero_bit((const unsigned long *)addr, size, offset);
+}
+
 #endif

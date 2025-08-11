@@ -8,6 +8,7 @@
 
 #include <asm/cache.h>
 #include <linux/dma-direction.h>
+#include <part.h>
 
 /* Fix this to the maximum */
 #define SCSI_MAX_DEVICE \
@@ -166,6 +167,7 @@ struct scsi_cmd {
 #define SCSI_WRT_VERIFY	0x2E		/* Write and Verify (O) */
 #define SCSI_WRITE_LONG	0x3F		/* Write Long (O) */
 #define SCSI_WRITE_SAME	0x41		/* Write Same (O) */
+#define SCSI_UNMAP      0x42        /* Write 10-Byte (MANDATORY) */
 
 /**
  * struct scsi_plat - stores information about SCSI controller

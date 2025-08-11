@@ -2148,7 +2148,11 @@ static int32_t camera_json_file_parse_deserial(camera_json_file_t *jfile, camera
 		if (jdes->root == NULL) {
 			cam_err("%s: no %s for " CAMERA_JSON_NAMEF_SENSOR " error\n",
 				jfile->root.name, jdes->name, des_attach_port[i] - (uint32_t)1);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+			ret = RET_OK;
+#else
 			ret = -HBN_STATUS_CAM_NOT_CONFIG;
+#endif
 	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err_parse_deserial;
 		}
@@ -2256,7 +2260,7 @@ static int32_t camera_json_file_parse_txser_cfg(camera_json_t *jtxs, camera_json
 	camera_json_txser_parse(gpio_level, 0, 0xFF);
 	parray = cJSON_GetObjectItem(jtxs->root, "txser_gpio");
 	for (i = 0; i < (int32_t)CAMERA_DES_GPIO_MAX; i++)
-		txs_cfg->gpio_mfp[i] = (int8_t)CAMERA_DES_MFPMAX;
+		txs_cfg->gpio_mfp[i] = (int8_t)CAMERA_TXS_MFPMAX;
 	if (parray != NULL) {
 		array_size = cJSON_GetArraySize(parray);
 		array_size = (array_size < (int32_t)CAMERA_DES_MFPMAX) ? array_size : (int32_t)CAMERA_DES_MFPMAX;
@@ -2628,6 +2632,7 @@ void camera_json_file_pfree(camera_json_cfg_t *jcfg)
  * @callergraph
  * @design
  */
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t camera_json_string_parse(const char *string,
 		char *field_name, int32_t datatype, void *data)
 {

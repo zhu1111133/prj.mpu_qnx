@@ -101,6 +101,14 @@ struct sci_boot_flags {
 			// uint8_t  mac_hex[6];
 			uint32_t bootcount;
 			uint32_t secure_lifecycle;
+			char soc_name[8];
+			char pcie_mode[8];
+			char hw_name[16];
+			char version[16];
+			char bootsrc[16];
+			char fdt_feat[32];
+			char pxe_label[32];
+			uint32_t pg_map;
 		};
 		uint32_t reserved2[0x100 / 4];
 	};
@@ -139,6 +147,14 @@ struct sci_boot_flags {
 // #define HOBOT_SCI_MAC_HEX              HB_SCI_BOOTFLAG_MEM(mac_hex)
 #define HOBOT_SCI_BOOTCOUNT            HB_SCI_BOOTFLAG_MEM(bootcount)
 #define HOBOT_SCI_LIFECYCLE            HB_SCI_BOOTFLAG_MEM(secure_lifecycle)
+#define HOBOT_SCI_SOC_NAME             HB_SCI_BOOTFLAG_MEM(soc_name)
+#define HOBOT_SCI_HW_NAME              HB_SCI_BOOTFLAG_MEM(hw_name)
+#define HOBOT_SCI_VERSION              HB_SCI_BOOTFLAG_MEM(version)
+#define HOBOT_SCI_PCIEMODE             HB_SCI_BOOTFLAG_MEM(pcie_mode)
+#define HOBOT_SCI_BOOTSRC              HB_SCI_BOOTFLAG_MEM(bootsrc)
+#define HOBOT_SCI_FDT_FEAT             HB_SCI_BOOTFLAG_MEM(fdt_feat)
+#define HOBOT_SCI_PXE_LABEL            HB_SCI_BOOTFLAG_MEM(pxe_label)
+#define HOBOT_SCI_CHIP_PGMAP           HB_SCI_BOOTFLAG_MEM(pg_map)
 
 /**
  * these flags will be set on fpga platform, so must be at fixed position
@@ -171,9 +187,17 @@ check_member(sci_boot_flags, bootinfo, 0x250);
 // check_member(sci_boot_flags, mac_hex, 0x264);
 check_member(sci_boot_flags, bootcount, 0x254);
 check_member(sci_boot_flags, secure_lifecycle, 0x258);
+check_member(sci_boot_flags, soc_name, 0x25c);
+check_member(sci_boot_flags, pcie_mode, 0x264);
+check_member(sci_boot_flags, hw_name, 0x26c);
+check_member(sci_boot_flags, version, 0x27c);
+check_member(sci_boot_flags, bootsrc, 0x28c);
+check_member(sci_boot_flags, fdt_feat, 0x29c);
+check_member(sci_boot_flags, pxe_label, 0x2bc);
+check_member(sci_boot_flags, pg_map, 0x2dc);
 
 #define SCI_BOOT_FLAGS_BASE 0xa0000000
-#define SCI_BOOT_FLAGS_SIZE 0x400
+#define SCI_BOOT_FLAGS_SIZE 0x300
 /* 0x500-0x700 is ddr DDRC_VERSION_INFO */
 
 _Static_assert(sizeof(struct sci_boot_flags) <= SCI_BOOT_FLAGS_SIZE,

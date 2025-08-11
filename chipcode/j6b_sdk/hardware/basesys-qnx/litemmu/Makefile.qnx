@@ -1,0 +1,9 @@
+LIST=CPU
+EXCLUDE_OBJS=hobot_ion_iommu.o dma-iommu.o hobot_iovmm.o
+ifndef QRECURSE
+QRECURSE=recurse.mk
+ifdef QCONFIG
+QRDIR=$(dir $(QCONFIG))
+endif
+endif
+include $(QRDIR)$(QRECURSE)

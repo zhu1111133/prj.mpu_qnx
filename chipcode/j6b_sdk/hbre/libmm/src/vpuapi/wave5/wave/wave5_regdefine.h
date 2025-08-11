@@ -620,8 +620,14 @@ enum {
 #define W5_RET_ENC_PIC_NUM                      (W5_REG_BASE + 0x158)
 #define W5_RET_ENC_VCL_NUT                      (W5_REG_BASE + 0x15C)
 
-#define W5_RET_ENC_PIC_DIST_LOW                 (W5_REG_BASE + 0x164)
-#define W5_RET_ENC_PIC_DIST_HIGH                (W5_REG_BASE + 0x168)
+#define W5_RET_ENC_PIC_DIST_LOW                 (W5_REG_BASE + 0x164)  //[SSD report] Y_LOW
+#define W5_RET_ENC_PIC_DIST_HIGH                (W5_REG_BASE + 0x168)  //[SSD report] Y_HIGH
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define W5_RET_ENC_PIC_DIST_U_LOW               (W5_REG_BASE + 0x140)  //[SSD report] U_LOW
+#define W5_RET_ENC_PIC_DIST_U_HIGH              (W5_REG_BASE + 0x160)  //[SSD report] U_HIGH
+#define W5_RET_ENC_PIC_DIST_V_LOW               (W5_REG_BASE + 0x170)  //[SSD report] V_LOW
+#define W5_RET_ENC_PIC_DIST_V_HIGH              (W5_REG_BASE + 0x188)  //[SSD report] V_HIGH
+#endif
 
 #define W5_RET_ENC_PIC_MAX_LATENCY_PICTURES     (W5_REG_BASE + 0x16C)
 #define W5_RET_ENC_SVC_LAYER                    (W5_REG_BASE + 0x170)

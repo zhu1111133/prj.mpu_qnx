@@ -32,14 +32,6 @@ CONFIG_MK = ./.autoconfig.mk
 
 # source files
 HBPLAYER_IF_SRCS += $(wildcard ./server/src/socket/*.c) $(wildcard ./server/src/manager/*.c) $(wildcard ./server/src/*.c) $(wildcard ./server/sys/*.c)
-HBPLAYER_EVENT_SRCS += ./libevent/buffer.c ./libevent/bufferevent.c \
-					./libevent/bufferevent_filter.c ./libevent/bufferevent_pair.c \
-					./libevent/bufferevent_ratelim.c ./libevent/bufferevent_sock.c \
-					./libevent/event.c ./libevent/evmap.c ./libevent/evthread.c \
-					./libevent/evutil.c ./libevent/evutil_rand.c ./libevent/http.c \
-					./libevent/listener.c ./libevent/log.c ./libevent/signal.c \
-					./libevent/strlcpy.c ./libevent/epoll.c ./libevent/epoll_sub.c \
-					./libevent/evthread_pthread.c ./libevent/poll.c ./libevent/select.c
 
 # sources to build
 SRCS = $(HBPLAYER_IF_SRCS) $(HBPLAYER_EVENT_SRCS)
@@ -50,16 +42,13 @@ CXXFLAGS += -Wall -fPIC -levent_pthreads
 CFLAGS_DYNAMIC += -fPIC -shared
 # CFLAGS_STATIC += -rcs
 LIBS += -lpthread -ldl
-LIBS += -lcjson
+LIBS += -levent -levent_pthreads
 ifneq ($(DEPLOY_ROOTFS_DEV_DIR),)
 INCS += -I$(DEPLOY_ROOTFS_DEV_DIR)/usr/include/cjson
 endif
 INCS := -I. -I$(SRC_PATH)/include \
 		-I$(SRC_PATH)/src/server/inc \
-		-I$(SRC_PATH)/src/libevent \
-		-I$(SRC_PATH)/src/libevent/include \
-		-I$(SRC_PATH)/src/libevent/target/build/include \
-		-I$(SRC_PATH)/src/libevent/compat \
+		-I${DEPLOY_ROOTFS_DEV_DIR}/usr/include/ \
 		-I$(INCS)
 
 # use libalog?

@@ -24,6 +24,14 @@ using namespace cv;
 
 hbDNNPackedHandle_t g_packed_dnn_handle;
 hbDNNHandle_t g_dnn_handle;
+#define MAX_PIPE_ID_USE (24)
+#define MAX_TENSOR_INPUT_COUNT (3)
+#define MAX_TENSOR_OUTPUT_COUNT (32)
+int32_t  ucp_input_buffer_alloced[MAX_PIPE_ID_USE][MAX_TENSOR_INPUT_COUNT] = {0};
+int32_t  ucp_output_buffer_alloced[MAX_PIPE_ID_USE][MAX_TENSOR_OUTPUT_COUNT] = {0};
+hbUCPSysMem ucp_input_buffer_group[MAX_PIPE_ID_USE][MAX_TENSOR_INPUT_COUNT] = {0};
+hbUCPSysMem ucp_output_buffer_group[MAX_PIPE_ID_USE][MAX_TENSOR_OUTPUT_COUNT] = {0};
+
 
 #define HB_CHECK_SUCCESS(value, errmsg)             \
   do {                                              \
@@ -256,7 +264,7 @@ int32_t bpu_dnn_init(const char *bpu_hbm_file) {
   // 第三步获取dnn_handle
   hbDNNGetModelHandle(&g_dnn_handle, g_packed_dnn_handle, model_name_list[0]);
 
-  std::cout << "[INFO] Load model successfully!" << std::endl;
+  std::cout << "[INFO] Load model succedded!" << std::endl;
 
   return 0;
 }
@@ -420,7 +428,7 @@ int Fcos_PostProcess(hbDNNTensor *tensors,
 
 
 int prepare_tensor(hbDNNTensor *input_tensor, hbDNNTensor *output_tensor,
-                   hbDNNHandle_t dnn_handle) {
+                   hbDNNHandle_t dnn_handle,uint32_t pipe_id) {
   int input_count = 0;
   int output_count = 0;
   hbDNNGetInputCount(&input_count, dnn_handle);
@@ -451,18 +459,32 @@ int prepare_tensor(hbDNNTensor *input_tensor, hbDNNTensor *output_tensor,
       }
     }
 
-    int input_memSize = input[i].properties.stride[0] *
+	int input_memSize = input[i].properties.stride[0] *
                         input[i].properties.validShape.dimensionSize[0];
-    hbUCPMallocCached(&input[i].sysMem, input_memSize, 0);
 
-
+		vio_print_dbg("input_memSize[%d]= %d, properties.stride=%ld,dimemsionSize =%d",
+			i, input_memSize, input[i].properties.stride[0], input[i].properties.validShape.dimensionSize[0]);
+		if (ucp_input_buffer_alloced[pipe_id][i] == 0)  {
+			hbUCPMallocCached(&ucp_input_buffer_group[pipe_id][i], input_memSize, 0);
+			input[i].sysMem = ucp_input_buffer_group[pipe_id][i];
+			ucp_input_buffer_alloced[pipe_id][i] = 1;
+		} else {
+			input[i].sysMem = ucp_input_buffer_group[pipe_id][i];
+		}
   }
 
   hbDNNTensor *output = output_tensor;
   for (int i = 0; i < output_count; i++) {
-        hbDNNGetOutputTensorProperties(&output[i].properties, dnn_handle, i);
-    int output_memSize = output[i].properties.alignedByteSize;
-    hbUCPMallocCached(&output[i].sysMem, output_memSize, 0);
+	hbDNNGetOutputTensorProperties(&output[i].properties, dnn_handle, i);
+	int output_memSize = output[i].properties.alignedByteSize;
+
+	if(ucp_output_buffer_alloced[pipe_id][i] == 0) {
+	    hbUCPMallocCached(&ucp_output_buffer_group[pipe_id][i], output_memSize, 0);
+	    output[i].sysMem = ucp_output_buffer_group[pipe_id][i];
+	    ucp_output_buffer_alloced[pipe_id][i] = 1;
+	}else {
+	    output[i].sysMem = ucp_output_buffer_group[pipe_id][i];
+	}
 
   }
   return 0;
@@ -470,7 +492,7 @@ int prepare_tensor(hbDNNTensor *input_tensor, hbDNNTensor *output_tensor,
 
 
 int32_t bpu_dnn_process(uint32_t pipe_id, char *address, uint16_t width,
-                        uint16_t height) {
+                        uint16_t height, int32_t bpu_run_multicore) {
 	int32_t ret = 0;
 	vio_print_dbg("start pipe_id=%d\n", pipe_id);
     int32_t copy_from_pym = 0;
@@ -497,9 +519,9 @@ int32_t bpu_dnn_process(uint32_t pipe_id, char *address, uint16_t width,
 		vio_print_err("invalid output_count=%d\n", output_count);
 		return -1;
 	}
-    input_tensors.resize(input_count);
-    output_tensors.resize(output_count);
-    prepare_tensor(input_tensors.data(), output_tensors.data(), g_dnn_handle);
+	input_tensors.resize(input_count);
+	output_tensors.resize(output_count);
+	prepare_tensor(input_tensors.data(), output_tensors.data(), g_dnn_handle, pipe_id);
 
 	tmp_input_y_address = input_tensors[0].sysMem.virAddr;
 	tmp_input_uv_address = input_tensors[1].sysMem.virAddr;
@@ -527,7 +549,23 @@ int32_t bpu_dnn_process(uint32_t pipe_id, char *address, uint16_t width,
 
 	// 第七步提交任务
 	hbUCPSchedParam infer_sched_param;
-	HB_UCP_INITIALIZE_SCHED_PARAM(&infer_sched_param);
+
+	if (bpu_run_multicore != 1) {
+		HB_UCP_INITIALIZE_SCHED_PARAM(&infer_sched_param);
+	} else {
+	    infer_sched_param.priority = HB_UCP_PRIORITY_LOWEST;
+	    infer_sched_param.deviceId = 0U;
+	    infer_sched_param.customId = 0;
+		if (pipe_id < 4) {
+			infer_sched_param.backend = HB_UCP_BPU_CORE_0;
+		}
+		else if (pipe_id >=4 && pipe_id < 8) {
+			infer_sched_param.backend = HB_UCP_BPU_CORE_1;
+		} else{
+			infer_sched_param.backend = HB_UCP_BPU_CORE_2;
+		}
+	}
+
 	hbUCPSubmitTask(task_handle, &infer_sched_param);
 
 	// 第八步等待任务结束
@@ -609,24 +647,38 @@ int32_t bpu_dnn_process(uint32_t pipe_id, char *address, uint16_t width,
 		}
 	}
 
+	hb_mem_flush_buf_with_vaddr((uint64_t)y_addr, 512*512);
+	hb_mem_flush_buf_with_vaddr((uint64_t)uv_addr, 512*512/2);
+
 	delete p_perception;
 
 	// 释放任务
 	hbUCPReleaseTask(task_handle);
 
-	// 释放内存
-	input_tensors[0].sysMem.virAddr = tmp_input_y_address;
-	hbUCPFree(&(input_tensors[0].sysMem));
-	input_tensors[1].sysMem.virAddr = tmp_input_uv_address;
-	hbUCPFree(&(input_tensors[1].sysMem));
-	for (int i = 0; i < output_count; i++) {
-		hbUCPFree(&(output_tensors[i].sysMem));
-	}	
-
 	return 0;
 }
 
+void bpu_dnn_mem_release(void) {
+	for (int pipe_id = 0; pipe_id < MAX_PIPE_ID_USE; pipe_id++) {
+		for (int i = 0; i < MAX_TENSOR_INPUT_COUNT; i++) {
+			if(ucp_input_buffer_alloced[pipe_id][i] == 1) {
+				hbUCPFree(&ucp_input_buffer_group[pipe_id][i]);
+				ucp_input_buffer_alloced[pipe_id][i] = 0;
+			}
+		}
+
+		for (int j = 0; j < MAX_TENSOR_OUTPUT_COUNT; j++) {
+			if(ucp_output_buffer_alloced[pipe_id][j] == 1) {
+				hbUCPFree(&ucp_output_buffer_group[pipe_id][j]);
+				ucp_output_buffer_alloced[pipe_id][j] = 0;
+			}
+		}
+	}
+}
+
 void bpu_dnn_deinit(void) {
+	// 释放内存
+	bpu_dnn_mem_release();
 	// 释放模型
 	hbDNNRelease(g_packed_dnn_handle);
 	std::cout << "[INFO] Offload model successfully!" << std::endl;

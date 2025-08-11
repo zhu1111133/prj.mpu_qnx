@@ -75,7 +75,7 @@ function handle_local_rootfs()
 	local local_pkg_dir="$4"
 	local deb_dl_dir="$5"
 	local full_path="${deploy_dir}/${rootfs_dir_name}"
-	local all_suffix=".deb .tar.gz .tar.xz .tar"
+	local all_suffix=".deb"
 
 	flag=0
 	if [ ! -d "${full_path}" ];then
@@ -89,7 +89,8 @@ function handle_local_rootfs()
 		for suffix in ${all_suffix}; do
 			dl_pkg_name=$(find "${deb_dl_dir}" -name "${pkg}_${pkg_ver}*${suffix}" 2>/dev/zero | tail -n 1)
 			if [ ! -f "${dl_pkg_name}" ]; then
-				continue
+				eval echo "No rootfs $(basename "${dl_pkg_name}"), please download it!"
+				exit 1
 			fi
 			eval echo "Extracting $(basename "${dl_pkg_name}")"
 			mkdir -p "${deploy_dir}/${rootfs_dir_name}"

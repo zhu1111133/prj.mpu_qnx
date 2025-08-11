@@ -26,29 +26,6 @@
 					],
 					"post_cmd": []
 				}
-			},
-			"ufs": {
-				"type": "part",
-				"normal": {
-					"type": "image",
-					"status": "y",
-					"boot": "${PRODUCT_IMAGE_DIR}/gpt_main_ufs.img",
-					"out": [
-						"${PRODUCT_IMAGE_DIR}/gpt_main_ufs.img",
-						"${PRODUCT_IMAGE_DIR}/gpt_backup_ufs.img"
-					],
-					"post_cmd": []
-				},
-				"recovery": {
-					"type": "image",
-					"status": "${PART_RECOVERY_ENABLE}",
-					"boot": "${PRODUCT_IMAGE_DIR}/recovery_img/gpt_recovery_ufs.img",
-					"out": [
-						"${PRODUCT_IMAGE_DIR}/recovery_img/gpt_recovery_ufs.img",
-						"${PRODUCT_IMAGE_DIR}/recovery_img/gpt_recovery_ufs_backup.img"
-					],
-					"post_cmd": []
-				}
 			}
 		},
 		"img": {
@@ -111,29 +88,12 @@
 					"boot": "gpt",
 					"out": "${PRODUCT_IMAGE_DIR}/disk/emmc_disk.img",
 					"post_cmd": []
-				}, 
-				"recovery": {
-					"type": "image",
-					"status": "${PART_RECOVERY_ENABLE}",
-					"boot": "gpt",
-					"out": "${PRODUCT_IMAGE_DIR}/recovery_img/emmc_recovery.img",
-					"post_cmd": []
-				}
-			},
-			"ufs": {
-				"type": "part",
-				"normal": {
-					"type": "image",
-					"status": "y",
-					"boot": "gpt",
-					"out": "${PRODUCT_IMAGE_DIR}/disk/ufs_disk.img",
-					"post_cmd": []
 				},
 				"recovery": {
 					"type": "image",
 					"status": "${PART_RECOVERY_ENABLE}",
 					"boot": "gpt",
-					"out": "${PRODUCT_IMAGE_DIR}/recovery_img/ufs_recovery.img",
+					"out": "${PRODUCT_IMAGE_DIR}/recovery_img/emmc_recovery.img",
 					"post_cmd": []
 				}
 			}
@@ -202,8 +162,7 @@
 			"link": ".disk.disk",
 			"link_diff": {
 				"disk.nor.normal.status": "n",
-				"disk.emmc.normal.status": "n",
-				"disk.ufs.normal.status": "n"
+				"disk.emmc.normal.status": "n"
 			}
 		}
 	},
@@ -226,7 +185,7 @@
 				"img.emmc.recovery.status": "n"
 			}
 		}
-		
+
 	},
 	"post": {
 		"type": "cmd",
@@ -240,6 +199,7 @@
 			"${SRC_CORE_SCRIPTS_DIR}/parse_env.py",
 			"${SRC_OTA_TOOLS_DIR}/mk_otapackage.py",
 			"${SRC_OTA_TOOLS_DIR}/ota_pack_tool.sh",
+			"${SRC_OTA_TOOLS_DIR}/zstd.py",
 			"${PART_CRYPT_KEY_PATH}/ota/private_key.pem",
 			"${SRC_OTA_TOOLS_DIR}/ota_diff_tool/hdiffz",
 			"${SRC_OTA_TOOLS_DIR}/ota_diff_tool/hpatchz",
@@ -248,6 +208,7 @@
 			"${SRC_KBUILD_TOOLS_DIR}/kconfiglib.py",
 			"${SRC_HOBOT_TOOLS_DIR}/core/core_utils.py",
 			"${SRC_SECURE_TOOLS_DIR}/ota_sign.py",
+			"${SRC_SECURE_TOOLS_DIR}/hb_sec",
 			"${DEPLOY_OTAPACK_DIR}/tools/ota_process"
 		]
 	}

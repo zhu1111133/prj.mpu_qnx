@@ -35,7 +35,8 @@
 
 #include <sdhci.h>
 
-#ifdef SDHCI_DEBUG
+//#ifdef SDHCI_DEBUG
+#if 1
 static int sdhci_reg_dump( sdio_hc_t *hc, const char *func, int line )
 {
 	sdhci_hc_t		*sdhc;
@@ -236,6 +237,16 @@ static int sdhci_intr_event( sdio_hc_t * const hc )
 #endif
 
 	sts = sdhci_in32( base + SDHCI_IS );
+#if 1
+	if( ( sts & SDHCI_INTR_ERRI ) ) {			// Check of errors
+		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: SDMMC_INT_ERR : is 0x%x, ie 0x%x", __FUNCTION__, sdhci_in32( base + SDHCI_IS ), sdhci_in32( base + SDHCI_IE ) );
+		sdhci_reg_dump( hc, __FUNCTION__, __LINE__ );
+	}
+	if( ( sts & SDHCI_INTR_ADMAE ) ) {
+		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s:  ADMA ERROR 0x%x :%x :%x", __FUNCTION__,
+						sdhci_in32( base + SDHCI_ADMA_ES ), sdhci_in32( base + SDHCI_ADMA_ADDRL ), sdhci_in32(base + SDHCI_ADMA_ADDRH ) );
+	}
+#endif
 
 	if( !sts ) {					// shared interrupt
 		return( EOK );
@@ -1441,7 +1452,7 @@ int sdhci_init( sdio_hc_t *hc )
 					hc->caps	|= HC_CAP_DMA64;
 					desc_sz		= SDHCI_ADMA2_64_DESC_SZ( sdhc );
 				}
-				hc->caps	|= HC_CAP_ACMD23;
+//				hc->caps	|= HC_CAP_ACMD23;
 			}
 			hc->cfg.sg_max	= ADMA_DESC_MAX;
 
@@ -1454,7 +1465,7 @@ int sdhci_init( sdio_hc_t *hc )
 			sdhc->flags		|= SF_USE_ADMA;
 			sdhc->admap		= sdio_vtop( sdhc->adma );
 			if( hc->version >= SDHCI_SPEC_VER_3 ) {
-				hc->caps	|= HC_CAP_ACMD23;
+//				hc->caps	|= HC_CAP_ACMD23;
 			}
 		}
 		else {

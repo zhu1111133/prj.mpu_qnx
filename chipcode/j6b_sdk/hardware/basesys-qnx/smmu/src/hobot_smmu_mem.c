@@ -34,7 +34,8 @@ struct smmu_mgr {
 
 static struct smmu_mgr *g_smmu_mem_mgr = NULL;
 static struct smmu_mgr *g_smmu_mem_mgr_queue = NULL;
-
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t hobot_smmu_mem_mgr_init(int32_t flags)
 {
 	int32_t ret = 0;
@@ -48,6 +49,7 @@ int32_t hobot_smmu_mem_mgr_init(int32_t flags)
 	} else {
 		size = HOBOT_SMMU_MEMORY_TOTAL_SIZE;
 	}
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	smmu_mem_mgr = osal_kzalloc(sizeof(struct smmu_mgr), OSAL_KMALLOC_KERNEL);
 	if (smmu_mem_mgr == NULL) {
 		osal_pr_err("%s(%d): alloc smmu memory manager memory failed\n", __func__, __LINE__);
@@ -55,7 +57,10 @@ int32_t hobot_smmu_mem_mgr_init(int32_t flags)
 	}
 
 #if 1
-	ptr = mmap(0, size, PROT_READ | PROT_WRITE | PROT_NOCACHE, MAP_ANON | MAP_PHYS | MAP_SHARED, NOFD, 0);
+	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	ptr = mmap(NULL, size, PROT_READ | PROT_WRITE | PROT_NOCACHE, MAP_ANON | MAP_PHYS | MAP_SHARED, NOFD, 0);
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
 	if (ptr == MAP_FAILED) {
 		osal_pr_err("mmap failed, %s\n", strerror(errno));
 		osal_kfree(smmu_mem_mgr);
@@ -115,6 +120,7 @@ int32_t hobot_smmu_mem_mgr_init(int32_t flags)
     return ret;
 }
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 void hobot_smmu_mem_mgr_deinit(int32_t flags)
 {
 	static struct smmu_mgr *smmu_mem_mgr = NULL;
@@ -130,6 +136,7 @@ void hobot_smmu_mem_mgr_deinit(int32_t flags)
 	smmu_mem_mgr = NULL;
 }
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 void* hobot_smmu_mem_alloc(size_t size, dma_addr_t *phys_addr, int32_t flags)
 {
     unsigned long offset = 0UL;
@@ -153,6 +160,7 @@ void* hobot_smmu_mem_alloc(size_t size, dma_addr_t *phys_addr, int32_t flags)
 		return NULL;
 	}
 	osal_spin_unlock(&smmu_mem_mgr->mem_lock);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
     vaddr = offset - smmu_mem_mgr->phys_base + smmu_mem_mgr->vaddr_base;
 	memset(vaddr, 0, size);
 	*phys_addr = offset;
@@ -161,6 +169,7 @@ void* hobot_smmu_mem_alloc(size_t size, dma_addr_t *phys_addr, int32_t flags)
     return vaddr;
 }
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 void hobot_smmu_mem_free(void *vaddr, size_t size, int32_t flags)
 {
     dma_addr_t addr = 0UL;
@@ -175,7 +184,8 @@ void hobot_smmu_mem_free(void *vaddr, size_t size, int32_t flags)
 
 	align_size = ALIGN(size, SZ_4K);
 
-    addr = vaddr - smmu_mem_mgr->vaddr_base + smmu_mem_mgr->phys_base;
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
+	addr = (dma_addr_t)vaddr - (dma_addr_t)smmu_mem_mgr->vaddr_base + smmu_mem_mgr->phys_base;
 	/* osal_pr_info("%s(%d) ready to free size:0x%lx, align size:0x%lx, addr:0x%lx\n",
 			__func__, __LINE__, size, align_size, addr); */
 	osal_spin_lock(&smmu_mem_mgr->mem_lock);
@@ -183,6 +193,7 @@ void hobot_smmu_mem_free(void *vaddr, size_t size, int32_t flags)
 	osal_spin_unlock(&smmu_mem_mgr->mem_lock);
 }
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 dma_addr_t hobot_smmu_va_to_pa(void *va, int32_t flags)
 {
     dma_addr_t addr = 0UL;
@@ -194,11 +205,13 @@ dma_addr_t hobot_smmu_va_to_pa(void *va, int32_t flags)
 		smmu_mem_mgr = g_smmu_mem_mgr;
 	}
 
-    addr = (dma_addr_t)va - (dma_addr_t)smmu_mem_mgr->vaddr_base + smmu_mem_mgr->phys_base;
+    //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
+	addr = (dma_addr_t)va - (dma_addr_t)smmu_mem_mgr->vaddr_base + smmu_mem_mgr->phys_base;
 
     return addr;
 }
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 void* hobot_smmu_pa_to_va(dma_addr_t pa, int32_t flags)
 {
     void *va = NULL;
@@ -210,7 +223,8 @@ void* hobot_smmu_pa_to_va(dma_addr_t pa, int32_t flags)
 		smmu_mem_mgr = g_smmu_mem_mgr;
 	}
 
-    va = (void *)(pa - smmu_mem_mgr->phys_base + (dma_addr_t)smmu_mem_mgr->vaddr_base);
+    //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
+	va = (void *)(pa - smmu_mem_mgr->phys_base + (dma_addr_t)smmu_mem_mgr->vaddr_base);
 
     return va;
 }

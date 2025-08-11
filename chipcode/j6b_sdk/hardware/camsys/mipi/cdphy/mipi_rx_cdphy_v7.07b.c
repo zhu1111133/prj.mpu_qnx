@@ -11,20 +11,18 @@
  */
 #if defined __linux__
 #include <linux/delay.h>
+#elif defined __QNX__
+#include "mipi_rx_dphy.h"
+#include "osal.h"
 #endif
 #include "mipi_rx_cdphy.h"
 #include "mipi_phy_wrap.h"
 #include "../hobot_mipi_phy_ops.h"
-#include "osal.h"
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8_7_02
 const struct reg_field_def_s mipi_rx_cdphy_fields[MIPI_RX_REG_FIELD_CNT] = MIPI_RX_CDPHY_FIELD_ARREYS;
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8_7_02
 const struct reg_def_s mipi_rx_cdphy_regs[MIPI_RX_REG_CNT] = MIPI_RX_CDPHY_REGS_ARRAYS;
-
-#define mipi_rx_cdphy_get_field_val(v, f) \
-	mipi_get_field_val((v), (mipi_rx_cdphy_fields[(f)].offset), (mipi_rx_cdphy_fields[(f)].length))
-
 static osal_mutex_t mipi_rx_cdphy_lock; /*mutex for update phy parameter*/
 
 static struct cdphy_param_t __maybe_unused rx_cdphy_dphy_500mbps_param_de[] = {
@@ -1514,22 +1512,64 @@ static struct fixed_param_t fixed_param_cphy[] = {/*fixed cphy parameter table*/
 
 /* Refer to Table 11-1 Static Register Access (common registers)*/
 static struct cdphy_param_t common_static_registers[] = {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{(uint32_t)MIPI_RX_R_PPI_STARTUP_RW_COMMON_DPHY_10_F_PHY_READY_ADDR, 47},
+#else
 	{(uint32_t)MIPI_RX_R_PPI_STARTUP_RW_COMMON_DPHY_10_F_PHY_READY_ADDR, 48},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_ANACTRL_RW_COMMON_ANACTRL_2_F_GLOBAL_ULPS_OVR_VAL, 0},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_ANACTRL_RW_COMMON_ANACTRL_2_F_GLOBAL_ULPS_OVR_EN, 1},
+#endif
 	{(uint32_t)MIPI_RX_R_CORE_DIG_ANACTRL_RW_COMMON_ANACTRL_0_F_CB_LP_DCO_EN_DLY, 63},
 	{(uint32_t)MIPI_RX_R_PPI_STARTUP_RW_COMMON_STARTUP_1_1_F_PHY_READY_DLY, 563},
 	{(uint32_t)MIPI_RX_R_PPI_STARTUP_RW_COMMON_DPHY_2_F_RCAL_ADDR, 5},
 	{(uint32_t)MIPI_RX_R_PPI_STARTUP_RW_COMMON_DPHY_6_F_LP_DCO_CAL_ADDR, 39},
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{(uint32_t)MIPI_RX_R_PPI_STARTUP_RW_COMMON_DPHY_A_F_HIBERNATE_ADDR, 48},
+#endif
 	{(uint32_t)MIPI_RX_R_PPI_CALIBCTRL_RW_COMMON_BG_0_F_BG_MAX_COUNTER, 500},
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	{(uint32_t)MIPI_RX_R_PPI_RW_TERMCAL_CFG_0_F_TERMCAL_TIMER, 23},
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{(uint32_t)MIPI_RX_R_PPI_RW_TERMCAL_CFG_0_F_TERMCAL_TIMER, 25},
+#else
+	{(uint32_t)MIPI_RX_R_PPI_RW_TERMCAL_CFG_0_F_TERMCAL_TIMER, 23},
+#endif
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	{(uint32_t)MIPI_RX_R_PPI_RW_OFFSETCAL_CFG_0_F_OFFSETCAL_WAIT_THRESH, 4},
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{(uint32_t)MIPI_RX_R_PPI_RW_OFFSETCAL_CFG_0_F_OFFSETCAL_WAIT_THRESH, 5},
+#else
+	{(uint32_t)MIPI_RX_R_PPI_RW_OFFSETCAL_CFG_0_F_OFFSETCAL_WAIT_THRESH, 4},
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	{(uint32_t)MIPI_RX_R_PPI_RW_LPDCOCAL_TIMEBASE_F_LPCDCOCAL_TIMEBASE, 95},
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{(uint32_t)MIPI_RX_R_PPI_RW_LPDCOCAL_TIMEBASE_F_LPCDCOCAL_TIMEBASE, 103},
+#else
+	{(uint32_t)MIPI_RX_R_PPI_RW_LPDCOCAL_TIMEBASE_F_LPCDCOCAL_TIMEBASE, 95},
+#endif
+
 	{(uint32_t)MIPI_RX_R_PPI_RW_LPDCOCAL_NREF_F_LPCDCOCAL_NREF, 800},
 	{(uint32_t)MIPI_RX_R_PPI_RW_LPDCOCAL_NREF_RANGE_F_LPCDCOCAL_NREF_RANGE, 27},
 	{(uint32_t)MIPI_RX_R_PPI_RW_LPDCOCAL_TWAIT_CONFIG_F_LPCDCOCAL_TWAIT_PON, 127},
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	{(uint32_t)MIPI_RX_R_PPI_RW_LPDCOCAL_TWAIT_CONFIG_F_LPCDCOCAL_TWAIT_COARSE, 29},
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{(uint32_t)MIPI_RX_R_PPI_RW_LPDCOCAL_TWAIT_CONFIG_F_LPCDCOCAL_TWAIT_COARSE, 32},
+#else
+	{(uint32_t)MIPI_RX_R_PPI_RW_LPDCOCAL_TWAIT_CONFIG_F_LPCDCOCAL_TWAIT_COARSE, 29},
+#endif
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	{(uint32_t)MIPI_RX_R_PPI_RW_LPDCOCAL_VT_CONFIG_F_LPCDCOCAL_TWAIT_FINE, 29},
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{(uint32_t)MIPI_RX_R_PPI_RW_LPDCOCAL_VT_CONFIG_F_LPCDCOCAL_TWAIT_FINE, 32},
+#else
+	{(uint32_t)MIPI_RX_R_PPI_RW_LPDCOCAL_VT_CONFIG_F_LPCDCOCAL_TWAIT_FINE, 29},
+#endif
+
 	{(uint32_t)MIPI_RX_R_PPI_RW_LPDCOCAL_VT_CONFIG_F_LPCDCOCAL_VT_NREF_RANGE, 27},
 	{(uint32_t)MIPI_RX_R_PPI_RW_LPDCOCAL_VT_CONFIG_F_LPCDCOCAL_USE_IDEAL_NREF, 1},
 	{(uint32_t)MIPI_RX_R_PPI_RW_LPDCOCAL_VT_CONFIG_F_LPCDCOCAL_VT_TRACKING_EN, 0},
@@ -1553,6 +1593,10 @@ static struct cdphy_param_t common_static_registers[] = {
 /* Refer to Table 11-1 Static Register Access (DPHY specific registers)*/
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct cdphy_param_t dphy_specific_static_registers[] = {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{(uint32_t)MIPI_RX_R_CORE_DIG_RW_COMMON_0_F_HSRX_DPHY_DLL_EN_DLY, 61},
+	{(uint32_t)MIPI_RX_R_CORE_DIG_RW_COMMON_0_F_DPHY_RX_CLK_AG_EN, 0},
+#endif
 	{(uint32_t)MIPI_RX_R_CORE_DIG_RW_COMMON_7_F_LANE0_HSRX_WORD_CLK_SEL_GATING_REG, 0},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_RW_COMMON_7_F_LANE1_HSRX_WORD_CLK_SEL_GATING_REG, 0},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_RW_COMMON_7_F_LANE2_HSRX_WORD_CLK_SEL_GATING_REG, 0},
@@ -1560,17 +1604,49 @@ static struct cdphy_param_t dphy_specific_static_registers[] = {
 	{(uint32_t)MIPI_RX_R_CORE_DIG_RW_COMMON_7_F_LANE4_HSRX_WORD_CLK_SEL_GATING_REG, 0},
 	{(uint32_t)MIPI_RX_R_PPI_STARTUP_RW_COMMON_DPHY_7_F_DPHY_DDL_CAL_ADDR, 104},
 	{(uint32_t)MIPI_RX_R_PPI_STARTUP_RW_COMMON_DPHY_8_F_CPHY_DDL_CAL_ADDR, 80},
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	{(uint32_t)MIPI_RX_R_PPI_RW_DDLCAL_CFG_0_F_DDLCAL_TIMEBASE_TARGET, 119},
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{(uint32_t)MIPI_RX_R_PPI_RW_DDLCAL_CFG_0_F_DDLCAL_TIMEBASE_TARGET, 129},
+#else
+	{(uint32_t)MIPI_RX_R_PPI_RW_DDLCAL_CFG_0_F_DDLCAL_TIMEBASE_TARGET, 119},
+#endif
+
 	{(uint32_t)MIPI_RX_R_PPI_RW_DDLCAL_CFG_7_F_DDLCAL_DECR_WAIT, 34},
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	{(uint32_t)MIPI_RX_R_PPI_RW_DDLCAL_CFG_1_F_DDLCAL_DISABLE_TIME, 23},
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{(uint32_t)MIPI_RX_R_PPI_RW_DDLCAL_CFG_1_F_DDLCAL_DISABLE_TIME, 25},
+#else
+	{(uint32_t)MIPI_RX_R_PPI_RW_DDLCAL_CFG_1_F_DDLCAL_DISABLE_TIME, 23},
+#endif
+
 	{(uint32_t)MIPI_RX_R_PPI_RW_DDLCAL_CFG_2_F_DDLCAL_WAIT, 4},
 	{(uint32_t)MIPI_RX_R_PPI_RW_DDLCAL_CFG_2_F_DDLCAL_TUNE_MODE, 2},
 	{(uint32_t)MIPI_RX_R_PPI_RW_DDLCAL_CFG_2_F_DDLCAL_DDL_DLL, 1},
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	{(uint32_t)MIPI_RX_R_PPI_RW_DDLCAL_CFG_2_F_DDLCAL_ENABLE_WAIT, 23},
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{(uint32_t)MIPI_RX_R_PPI_RW_DDLCAL_CFG_2_F_DDLCAL_ENABLE_WAIT, 25},
+#else
+	{(uint32_t)MIPI_RX_R_PPI_RW_DDLCAL_CFG_2_F_DDLCAL_ENABLE_WAIT, 23},
+#endif
+
 	{(uint32_t)MIPI_RX_R_PPI_RW_DDLCAL_CFG_2_F_DDLCAL_UPDATE_SETTINGS, 1},
 	{(uint32_t)MIPI_RX_R_PPI_RW_DDLCAL_CFG_4_F_DDLCAL_STUCK_THRESH, 10},
 	{(uint32_t)MIPI_RX_R_PPI_RW_DDLCAL_CFG_6_F_DDLCAL_MAX_DIFF, 10},
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	{(uint32_t)MIPI_RX_R_PPI_RW_DDLCAL_CFG_7_F_DDLCAL_START_DELAY, 11},
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{(uint32_t)MIPI_RX_R_PPI_RW_DDLCAL_CFG_7_F_DDLCAL_START_DELAY, 12},
+#else
+	{(uint32_t)MIPI_RX_R_PPI_RW_DDLCAL_CFG_7_F_DDLCAL_START_DELAY, 11},
+#endif
+
 	{(uint32_t)MIPI_RX_R_PPI_RW_DDLCAL_CFG_3_F_DDLCAL_COUNTER_REF, 71},
 	{(uint32_t)MIPI_RX_R_PPI_RW_DDLCAL_CFG_1_F_DDLCAL_MAX_PHASE, 64},
 	{(uint32_t)MIPI_RX_R_PPI_RW_DDLCAL_CFG_5_F_DDLCAL_DLL_FBK, 7},
@@ -1612,6 +1688,18 @@ static struct cdphy_param_t dphy_specific_static_registers[] = {
 	{(uint32_t)MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE3_CTRL_2_13_F_OA_LANE3_HSRX_DPHY_DLL_EN_OVR_EN, 0},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE4_CTRL_2_13_F_OA_LANE4_HSRX_DPHY_DLL_EN_OVR_EN, 0},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE2_CTRL_2_9_F_OA_LANE2_HSRX_HS_CLK_DIV, 7},
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{(uint32_t)MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE0_CTRL_2_10_F_OA_LANE0_HSRX_DPHY_CLK_CHANNEL_PULL_EN, 0},
+	{(uint32_t)MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE1_CTRL_2_10_F_OA_LANE1_HSRX_DPHY_CLK_CHANNEL_PULL_EN, 0},
+	{(uint32_t)MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE2_CTRL_2_10_F_OA_LANE2_HSRX_DPHY_CLK_CHANNEL_PULL_EN, 0},
+	{(uint32_t)MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE3_CTRL_2_10_F_OA_LANE3_HSRX_DPHY_CLK_CHANNEL_PULL_EN, 0},
+	{(uint32_t)MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE4_CTRL_2_10_F_OA_LANE4_HSRX_DPHY_CLK_CHANNEL_PULL_EN, 0},
+	{(uint32_t)MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE0_CTRL_2_15_F_OA_LANE0_HSRX_DPHY_CLK_CHANNEL, 0},
+	{(uint32_t)MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE1_CTRL_2_15_F_OA_LANE1_HSRX_DPHY_CLK_CHANNEL, 0},
+	{(uint32_t)MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE2_CTRL_2_15_F_OA_LANE2_HSRX_DPHY_CLK_CHANNEL, 0},
+	{(uint32_t)MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE3_CTRL_2_15_F_OA_LANE3_HSRX_DPHY_CLK_CHANNEL, 0},
+	{(uint32_t)MIPI_RX_R_CORE_DIG_IOCTRL_RW_AFE_LANE4_CTRL_2_15_F_OA_LANE4_HSRX_DPHY_CLK_CHANNEL, 0},
+#endif
 	{(uint32_t)MIPI_RX_R_CORE_DIG_DLANE_CLK_RW_HS_RX_0_F_HS_RX_0_TCLKSETTLE_REG, 28},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_DLANE_CLK_RW_HS_RX_7_F_HS_RX_7_TCLKMISS_REG, 6},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_DLANE_0_RW_HS_RX_0_F_HS_RX_0_THSSETTLE_REG, 9},
@@ -1638,8 +1726,17 @@ static struct cdphy_param_t dphy_specific_static_registers[] = {
 	{(uint32_t)MIPI_RX_R_CORE_DIG_DLANE_1_RW_LP_2_F_LP_2_FILTER_INPUT_SAMPLING_REG, 0},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_DLANE_2_RW_LP_2_F_LP_2_FILTER_INPUT_SAMPLING_REG, 0},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_DLANE_3_RW_LP_2_F_LP_2_FILTER_INPUT_SAMPLING_REG, 0},
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{(uint32_t)MIPI_RX_R_CORE_DIG_DLANE_0_RW_LP_2_F_LP_2_OPTIMIZE_TLPX_BTA_REG, 1},
+	{(uint32_t)MIPI_RX_R_CORE_DIG_DLANE_1_RW_LP_2_F_LP_2_OPTIMIZE_TLPX_BTA_REG, 1},
+	{(uint32_t)MIPI_RX_R_CORE_DIG_DLANE_2_RW_LP_2_F_LP_2_OPTIMIZE_TLPX_BTA_REG, 1},
+	{(uint32_t)MIPI_RX_R_CORE_DIG_DLANE_3_RW_LP_2_F_LP_2_OPTIMIZE_TLPX_BTA_REG, 1},
+#endif
 	{(uint32_t)MIPI_RX_R_CORE_DIG_DLANE_CLK_RW_LP_0_F_LP_0_ITMINRX_REG, 1},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_DLANE_CLK_RW_LP_2_F_LP_2_FILTER_INPUT_SAMPLING_REG, 0},
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{(uint32_t)MIPI_RX_R_CORE_DIG_DLANE_CLK_RW_LP_2_F_LP_2_OPTIMIZE_TLPX_BTA_REG, 1},
+#endif
 	{(uint32_t)MIPI_RX_R_CORE_DIG_DLANE_0_RW_HS_RX_2_F_HS_RX_2_UPDATE_SETTINGS_DESKEW_REG, 1},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_DLANE_1_RW_HS_RX_2_F_HS_RX_2_UPDATE_SETTINGS_DESKEW_REG, 1},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_DLANE_2_RW_HS_RX_2_F_HS_RX_2_UPDATE_SETTINGS_DESKEW_REG, 1},
@@ -1846,12 +1943,55 @@ static struct cdphy_param_t cphy_specific_static_registers[] = {
 	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_0_RW_HS_RX_0_F_HS_RX_0_HS_CDR_FEEDBACK_ENABLED_REG, 0},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_1_RW_HS_RX_0_F_HS_RX_0_HS_CDR_FEEDBACK_ENABLED_REG, 0},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_2_RW_HS_RX_0_F_HS_RX_0_HS_CDR_FEEDBACK_ENABLED_REG, 0},
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_0_RW_HS_RX_1_F_HS_RX_1_HS_CDR_TIMEBASE_TARGET_REG, 23},
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_0_RW_HS_RX_1_F_HS_RX_1_HS_CDR_TIMEBASE_TARGET_REG, 25},
+#else
+	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_0_RW_HS_RX_1_F_HS_RX_1_HS_CDR_TIMEBASE_TARGET_REG, 23},
+#endif
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_1_RW_HS_RX_1_F_HS_RX_1_HS_CDR_TIMEBASE_TARGET_REG, 23},
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_1_RW_HS_RX_1_F_HS_RX_1_HS_CDR_TIMEBASE_TARGET_REG, 25},
+#else
+	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_1_RW_HS_RX_1_F_HS_RX_1_HS_CDR_TIMEBASE_TARGET_REG, 23},
+#endif
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_2_RW_HS_RX_1_F_HS_RX_1_HS_CDR_TIMEBASE_TARGET_REG, 23},
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_2_RW_HS_RX_1_F_HS_RX_1_HS_CDR_TIMEBASE_TARGET_REG, 25},
+#else
+	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_2_RW_HS_RX_1_F_HS_RX_1_HS_CDR_TIMEBASE_TARGET_REG, 23},
+#endif
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_0_RW_HS_RX_5_F_HS_RX_5_HS_CDR_INIT_WAIT_TARGET_REG, 23},
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_0_RW_HS_RX_5_F_HS_RX_5_HS_CDR_INIT_WAIT_TARGET_REG, 25},
+#else
+	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_0_RW_HS_RX_5_F_HS_RX_5_HS_CDR_INIT_WAIT_TARGET_REG, 23},
+#endif
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_1_RW_HS_RX_5_F_HS_RX_5_HS_CDR_INIT_WAIT_TARGET_REG, 23},
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_1_RW_HS_RX_5_F_HS_RX_5_HS_CDR_INIT_WAIT_TARGET_REG, 25},
+#else
+	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_1_RW_HS_RX_5_F_HS_RX_5_HS_CDR_INIT_WAIT_TARGET_REG, 23},
+#endif
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_2_RW_HS_RX_5_F_HS_RX_5_HS_CDR_INIT_WAIT_TARGET_REG, 23},
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_2_RW_HS_RX_5_F_HS_RX_5_HS_CDR_INIT_WAIT_TARGET_REG, 25},
+#else
+	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_2_RW_HS_RX_5_F_HS_RX_5_HS_CDR_INIT_WAIT_TARGET_REG, 23},
+#endif
+
 	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_0_RW_HS_RX_6_F_HS_RX_6_HS_CDR_STUCK_THRESH_REG, 10},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_1_RW_HS_RX_6_F_HS_RX_6_HS_CDR_STUCK_THRESH_REG, 10},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_2_RW_HS_RX_6_F_HS_RX_6_HS_CDR_STUCK_THRESH_REG, 10},
@@ -1881,12 +2021,17 @@ static struct cdphy_param_t cphy_specific_static_registers[] = {
 	{(uint32_t)MIPI_RX_R_CORE_DIG_RW_TRIO0_0_F_POST_RECEIVED_RESET_THRESH, 2},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_RW_TRIO1_0_F_POST_RECEIVED_RESET_THRESH, 2},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_RW_TRIO2_0_F_POST_RECEIVED_RESET_THRESH, 2},
-	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_0_RW_LP_0_F_LP_0_ITMINRX_REG, 1},
-	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_1_RW_LP_0_F_LP_0_ITMINRX_REG, 1},
-	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_2_RW_LP_0_F_LP_0_ITMINRX_REG, 1},
+	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_0_RW_LP_0_F_LP_0_ITMINRX_REG, CPHY_LP0_ITIMINRX_FILTER_WIDTH_DEFAULT},
+	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_1_RW_LP_0_F_LP_0_ITMINRX_REG, CPHY_LP0_ITIMINRX_FILTER_WIDTH_DEFAULT},
+	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_2_RW_LP_0_F_LP_0_ITMINRX_REG, CPHY_LP0_ITIMINRX_FILTER_WIDTH_DEFAULT},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_0_RW_LP_2_F_LP_2_FILTER_INPUT_SAMPLING_REG, 0},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_1_RW_LP_2_F_LP_2_FILTER_INPUT_SAMPLING_REG, 0},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_2_RW_LP_2_F_LP_2_FILTER_INPUT_SAMPLING_REG, 0},
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_0_RW_LP_2_F_LP_2_OPTIMIZE_TLPX_BTA_REG, 1},
+	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_1_RW_LP_2_F_LP_2_OPTIMIZE_TLPX_BTA_REG, 1},
+	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_2_RW_LP_2_F_LP_2_OPTIMIZE_TLPX_BTA_REG, 1},
+#endif
 	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_0_RW_HS_RX_0_F_HSACTIVERX_DLY_REG, 12},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_1_RW_HS_RX_0_F_HSACTIVERX_DLY_REG, 12},
 	{(uint32_t)MIPI_RX_R_CORE_DIG_CLANE_2_RW_HS_RX_0_F_HSACTIVERX_DLY_REG, 12},
@@ -2045,16 +2190,23 @@ void mipi_rx_cdphy_write_field(uint8_t id, void *regbase,
 
 static void mipi_rx_cdphy_force_rx_mode(uint8_t rx_id, void *regbase, bool enable)
 {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	static uint32_t forcerxmode[] = {
+		(uint32_t)MIPI_PHY_WRAP_R_RX0_FORCERXMODE,
+		(uint32_t)MIPI_PHY_WRAP_R_RX1_FORCERXMODE
+};
+#else
+static uint32_t forcerxmode[] = {
 		(uint32_t)MIPI_PHY_WRAP_R_RX0_FORCERXMODE,
 		(uint32_t)MIPI_PHY_WRAP_R_RX1_FORCERXMODE,
 		(uint32_t)MIPI_PHY_WRAP_R_RX2_FORCERXMODE,
-#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIE
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 		(uint32_t)MIPI_PHY_WRAP_R_RX3_FORCERXMODE,
 		(uint32_t)MIPI_PHY_WRAP_R_RX4_FORCERXMODE,
 		(uint32_t)MIPI_PHY_WRAP_R_RX5_FORCERXMODE
 #endif
 	};
+#endif
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if ((uint32_t)rx_id >= ARRAY_SIZE(forcerxmode))
 		return;
@@ -2075,17 +2227,55 @@ static void mipi_rx_cdphy_force_rx_mode(uint8_t rx_id, void *regbase, bool enabl
  */
 static void mipi_rx_cdphy_wrapper_config_rx(uint8_t id, uint8_t rx_id, void *regbase)
 {
-#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIE
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	static uint32_t phy_sel[] = {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		MIPI_PHY_WRAP_R_PARTIAL_GOOD_F_REG_MIPI_CONTROL1_SEL,
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		MIPI_PHY_WRAP_R_PARTIAL_GOOD_F_REG_MIPI_CONTROL2_SEL,
 	};
-	if (id >= PARTIAL_GOOD_MIN_MIPI_RX && id <= PARTIAL_GOOD_MAX_MIPI_RX)
-		mipi_phy_wrap_write_field(regbase, phy_sel[id - 1], !mipi_csi_host_partial_good);
+
+	if (id < PARTIAL_GOOD_MAX_MIPI_RX) {
+		if (((id == PARTIAL_GOOD_MIN_MIPI_RX) && (mipi_partial_good_rx1 == 1u)) || (mipi_partial_good_rx0 == 1u)) {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_03
+			mipi_phy_wrap_write_field(regbase, phy_sel[id], 0);
+		} else {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_03
+			mipi_phy_wrap_write_field(regbase, phy_sel[id], 1);
+		}
+	}
 #endif
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	mipi_rx_cdphy_force_rx_mode(rx_id, regbase, true);
 }
+
+
+/*config mipi rx partial good*/
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static uint8_t mipi_rx_cdphy_get_rx_id(uint8_t id)
+{
+	uint8_t rx_id = 0;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	if (id < PARTIAL_GOOD_MAX_MIPI_RX) {
+		if (((id == PARTIAL_GOOD_MIN_MIPI_RX) && (mipi_partial_good_rx1 == 1u)) || (mipi_partial_good_rx0 == 1u) ) {
+			rx_id = id + 1u;
+		} else {
+			rx_id = id;
+		}
+	} else {
+		rx_id = id;
+	}
+#else
+	rx_id = id;
+#endif
+
+	return rx_id;
+}
+
 
 /*config mipi rx partial good*/
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
@@ -2096,17 +2286,7 @@ int8_t mipi_rx_cdphy_partial_good_config(uint8_t id)
 	uint8_t rx_id = 0;
 	void __iomem *phy_wrap_virt_base = NULL;
 
-	if (mipi_csi_host_partial_good) {
-		if (id < (uint8_t)PARTIAL_GOOD_MIN_MIPI_RX || id > (uint8_t)PARTIAL_GOOD_MAX_MIPI_RX) {
-			rx_id = id;
-			mipi_rx_cdphy_err(rx_id, "partial good is unsupported for mipi csi host%d!", id);
-		} else {
-			rx_id = id - 1U;
-			mipi_rx_cdphy_inf(rx_id, "Note: enable partial good! csi host%d uses rx cdphy%d", id, rx_id);
-		}
-	} else {
-		rx_id = id;
-	}
+	rx_id = mipi_rx_cdphy_get_rx_id(id);
 
 	phy_wrap_virt_base = mipi_phy_wrap_get_phy_base();
 	if (phy_wrap_virt_base == NULL) {
@@ -2119,7 +2299,7 @@ int8_t mipi_rx_cdphy_partial_good_config(uint8_t id)
 	return rx_id;
 }
 
-void mipi_rx_cdphy_lock_init()
+void mipi_rx_cdphy_lock_init(void)
 {
 	osal_mutex_init(&mipi_rx_cdphy_lock);
 }
@@ -2140,8 +2320,11 @@ int32_t mipi_rx_cdphy_cphy_initialize(uint8_t id, uint8_t rx_id, void *regbase, 
 	uint32_t tbl_size = (uint32_t)sizeof(cphy_specific_static_registers);
 	uint32_t i = 0;
 	uint32_t bitrate = (uint32_t)mipiclk / lane;
-
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	mipi_rx_cdphy_inf(rx_id, "%s v7.08a, lanerate:%d", __func__, bitrate);
+#else
 	mipi_rx_cdphy_inf(rx_id, "%s v7.07b, lanerate:%d", __func__, bitrate);
+#endif
 	if (id >= (uint8_t)MAX_MIPI_RX)
 		return -EINVAL;
 
@@ -2227,7 +2410,12 @@ int32_t mipi_rx_cdphy_dphy_initialize(uint8_t id, uint8_t rx_id, void *regbase, 
 	uint32_t bitrate = (uint32_t)mipiclk / lane;
 	uint32_t i = 0;
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	mipi_rx_cdphy_inf(rx_id, "%s v7.08a, lanerate:%d", __func__, bitrate);
+#else
 	mipi_rx_cdphy_inf(rx_id, "%s v7.07b, lanerate:%d", __func__, bitrate);
+#endif
+
 	if (id >= (uint8_t)MAX_MIPI_RX)
 		return -EINVAL;
 
@@ -2349,7 +2537,7 @@ static int32_t mipi_rx_cdphy_check_caldone(uint8_t id, void *regbase, void *phy_
 
 	if ((lane == (uint16_t)LANES0) || (lane > (uint16_t)LANES4))
 		return -EINVAL;
-
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIP
 	if (mipi_csi_host_partial_good) {
 		if (id < (uint8_t)PARTIAL_GOOD_MIN_MIPI_RX || id > (uint8_t)PARTIAL_GOOD_MAX_MIPI_RX) {
 			rx_id = id;
@@ -2361,7 +2549,9 @@ static int32_t mipi_rx_cdphy_check_caldone(uint8_t id, void *regbase, void *phy_
 	} else {
 		rx_id = id;
 	}
-
+#else
+	rx_id = id;
+#endif
 	for (i = 0; i < lane; i++) {
 		field = MIPI_RX_R_PPI_CALIBCTRL_R_COMMON_CALIBCTRL_2_5_F_DDL_CAL_STATUS0 - i;
 		val = mipi_rx_cdphy_read_field(rx_id, phy_regbase, field);
@@ -2398,19 +2588,8 @@ void mipi_rx_cdphy_getstatus(uint8_t id, void *regbase, void *phy_regbase)
 	if (regbase == NULL || phy_regbase == NULL)
 		return;
 
-	if (mipi_csi_host_partial_good) {
-		if (id < (uint8_t)PARTIAL_GOOD_MIN_MIPI_RX || id > (uint8_t)PARTIAL_GOOD_MAX_MIPI_RX) {
-			rx_id = id;
-			mipi_rx_cdphy_err(rx_id, "partial good is unsupported for mipi csi host%d!", id);
-		} else {
-			rx_id = id - 1U;
-			mipi_rx_cdphy_inf(rx_id, "Note: enable partial good! csi host%d uses rx cdphy%d", id, rx_id);
-		}
-	} else {
-		rx_id = id;
-	}
+	rx_id = mipi_rx_cdphy_get_rx_id(id);
 
-	mipi_rx_cdphy_dbg(rx_id, "==== termination calibration status ====");
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	val = mipi_rx_cdphy_read_reg(rx_id, phy_regbase, (uint32_t)MIPI_RX_R_PPI_R_TERMCAL_DEBUG_0);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
@@ -2457,15 +2636,7 @@ int32_t mipi_rx_cdphy_wait_phy_ready(uint8_t id, void *regbase, void *phy_regbas
 		mipi_rx_cdphy_err(rx_id, "%s phy_wrap_virt_base is NULL\n", __func__);
 		return -EINVAL;
 	}
-#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIE
-	if (mipi_csi_host_partial_good) {
-		if (id < (uint8_t)PARTIAL_GOOD_MIN_MIPI_RX || id > (uint8_t)PARTIAL_GOOD_MAX_MIPI_RX) {
-			rx_id = id;
-		} else {
-			rx_id = id - 1U;
-		}
-	}
-#endif
+	rx_id = mipi_rx_cdphy_get_rx_id(id);
 
 	do {
 		val = mipi_rx_cdphy_read_reg(rx_id, phy_regbase, (uint32_t)MIPI_RX_R_CORE_DIG_IOCTRL_R_COMMON_PPI_OVR_0_12);

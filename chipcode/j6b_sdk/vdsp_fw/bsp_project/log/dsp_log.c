@@ -17,12 +17,9 @@
 #include "hb_hwspinlock.h"
 #include "dsp_log.h"
 
-#define HOBOT_LOG_BUFFER (256U)
-#define DSP_FORMAT       "[DSP%d-%c]["
-#define ROUNDUP_VAL      (32)
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define HB_SECTION_T(S)  __attribute__((__section__(#S)))
-#define HB_LOGMEM        HB_SECTION_T(.logbuffer)
+#define HB_LOG_LEVEL_DEFAULT INFO_TYPE_LEVEL
+#define HB_LOG_BUFFER (256U)
+#define ROUNDUP_VAL (32)
 
 /**
  * Purpose: Key word for different log level
@@ -34,13 +31,49 @@
 //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 static uint8_t type_tab[] = {UINT8_C('E'), UINT8_C('W'), UINT8_C('I'), UINT8_C('D')};
 
+static struct hb_vdsp_log_attr log_attr = {
+	.level = HB_LOG_LEVEL_DEFAULT,
+	.uart = { 1, -1, },
+	.shm = { 1, -1, },
+};
+
+struct hb_vdsp_log_attr* hb_vdsp_get_log_attr()
+{
+	return &log_attr;
+}
+
+static inline bool log_level_policy(uint8_t l, uint8_t r)
+{
+	return l >= r;
+}
+
 /**
- * Purpose: Default console log level
- * Value: NA
- * Range: NA
- * Attention: NA
+ * @NO{S05E03C01U}
+ * @ASIL{B}
+ * @brief check log whether need output with this level
+ *
+ * @param[in] level: level of the log want to output
+ *
+ * @retval true: need output
+ * @retval false: don't output
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ * @compatibility SW: 1.0.0
  */
-static int32_t current_console_level = INFO_TYPE_LEVEL;
+static inline bool hb_vdsp_log_need_output(uint8_t level)
+{
+	if (log_attr.uart.state == 0 && log_attr.shm.state == 0) {
+		return false;
+	}
+	if ((log_attr.uart.level == -1 && log_attr.shm.level == -1)
+	    && !log_level_policy((uint8_t)log_attr.level, level)) {
+		return false;
+	}
+
+	return true;
+}
 
 static inline uint32_t vdsp_log_round_up(uint32_t n_div_round_up, uint32_t dcount)
 {
@@ -114,58 +147,58 @@ static inline void vdsp_log_send_to_acore(const uint8_t *data, uint32_t num)
 
 void log_change_console_level(int32_t type)
 {
-	if ((type >= ERR_TYPE_LEVEL) && (type <= DBG_TYPE_LEVEL)) {
-		current_console_level = type;
+	if ((ERR_TYPE_LEVEL <= type) && (type <= DBG_TYPE_LEVEL)) {
+		log_attr.level = type;
 	}
 }
 
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 int32_t hb_log_get_console_level(void)
 {
-	return current_console_level;
+	return log_attr.level;
 }
 
 void vdsp_log_print(uint8_t type, const char *format, ...)
 {
 	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_list args;
-	uint32_t size, count, time_s = 0, time_us = 0;
-	int32_t p = 0;
-
-	uint32_t *p_s = &time_s, *p_us = &time_us;
-	char hobot_log_buf[HOBOT_LOG_BUFFER] = {0};
+	uint32_t size = 0, time_s = 0, time_us = 0;
+	char hobot_log_buf[HB_LOG_BUFFER] = {0};
 
 	if (format == NULL) {
-		printf("[DSP%d-E]HOBOT_LOG IS NULL !!!\n", xthal_get_prid());
+		printf("[DSP%d-E][%5u.%06u] HOBOT_LOG IS NULL !!!\n", xthal_get_prid(), time_s, time_us);
 		return;
 	}
 
-	if (current_console_level < (int32_t)type) {
+	if (!hb_vdsp_log_need_output(type)) {
 		return;
 	}
 
-	hb_get_timestamp_us(p_s, p_us, (uint32_t)TIMESTAMP_REMOTE_BOOTTIME);
+	hb_get_timestamp_us(&time_s, &time_us, (uint32_t)TIMESTAMP_REMOTE_BOOTTIME);
 
-	p += snprintf(&hobot_log_buf[p], sizeof(hobot_log_buf), DSP_FORMAT,
-		xthal_get_prid(), type_tab[type]);
-
-	p += snprintf(&hobot_log_buf[p], HOBOT_LOG_BUFFER - (uint32_t)p, "%5u.%06u] ", time_s, time_us);
-
-	count = HOBOT_LOG_BUFFER - (uint32_t)p;
+	size += (uint32_t)snprintf(&hobot_log_buf[size], sizeof(hobot_log_buf), "[DSP%d-%c][%5u.%06u] ",
+		      xthal_get_prid(), type_tab[type], time_s, time_us);
 
 	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_start(args, format);/*PRQA S 5140*/
-	size = (uint32_t)vsnprintf(&hobot_log_buf[p], count, format, args);
+	size += (uint32_t)vsnprintf(&hobot_log_buf[size], sizeof(hobot_log_buf) - size, format, args);
 	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_end(args);
-	if (size >= count) {
-		printf("[DSP%d-W]HOBOT_LOG HAS BEEN TRUNCATED !!!\n", xthal_get_prid());
-		size = count;
+	if (size >= sizeof(hobot_log_buf)) {
+		printf("[DSP%d-E][%5u.%06u] HOBOT_LOG HAS BEEN TRUNCATED !!! size(%d)>=count(%d) \"%s\"\n",
+		       xthal_get_prid(), time_s, time_us, size, sizeof(hobot_log_buf), hobot_log_buf);
+		size = sizeof(hobot_log_buf);
 	}
 
 	// output to acore log buffer
-	vdsp_log_send_to_acore((const uint8_t *)hobot_log_buf, ((uint32_t)p + size));
+	if ((0 != log_attr.shm.state)
+        && log_level_policy((uint8_t)(log_attr.shm.level != -1 ? log_attr.shm.level : log_attr.level), type)) {
+		vdsp_log_send_to_acore((uint8_t*)hobot_log_buf, size);
+	}
 
 	// output to uart
-	printf("%s", hobot_log_buf);
+	if ((0 != log_attr.uart.state)
+        && log_level_policy((uint8_t)(log_attr.uart.level != -1 ? log_attr.uart.level : log_attr.level), type)) {
+		printf("%s", hobot_log_buf);
+	}
 }

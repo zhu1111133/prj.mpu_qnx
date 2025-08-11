@@ -85,9 +85,6 @@ struct value_string {
  */
 #define ISP_FUSA_ARRAY_NUM (18)
 
-//fusa error mask for all error
-extern const uint32_t fault_interrupt_mask[ISP_FUSA_ARRAY_NUM];
-
 //fusa error mask for mcfe error
 extern const uint32_t fault_interrupt_input_0_mcfe_mask[ISP_FUSA_ARRAY_NUM];
 

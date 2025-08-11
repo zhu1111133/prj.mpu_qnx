@@ -6,9 +6,11 @@
 #ifndef HB_MEM_LOG_H
 #define HB_MEM_LOG_H
 
+#ifdef __QNX__
 #include <stdint.h>
 #include <stddef.h>
 #include <stdio.h>
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -18,7 +20,6 @@ extern "C" {
 	#define MEMLOG mem_osal_log
 	enum {NONE = 0, INFO, WARN, ERR, TRACE, MAX_LOG_LEVEL};
 
-#define ydb(fmt, ...) printf("[green] %s:%d: " fmt "\n", __func__, __LINE__, ##__VA_ARGS__)
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */

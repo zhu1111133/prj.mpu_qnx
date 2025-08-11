@@ -291,3 +291,16 @@ uint32_t calib_mgr_lut_write(acamera_calib_mgr_entry_t *entry, const void *data,
 
 	return lut_size;
 }
+
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+void acamera_calib_mgr_clear_flag(uint32_t hw_id, uint32_t slot_id)
+{
+	if ((hw_id >= ISP_IP_MAX) || (slot_id >= FIRMWARE_SENSOR_NUMBER)) {
+		LOG(LOG_ERR, "hw %d slot %d is err.", hw_id, slot_id);
+		return;
+	}
+	system_memset((void *)calib_mgr_data[hw_id][slot_id].iq_calib_flag, 0,
+			sizeof(calib_mgr_data[hw_id][slot_id].iq_calib_flag));
+}
+#endif
+

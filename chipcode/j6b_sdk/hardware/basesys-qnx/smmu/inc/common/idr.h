@@ -82,6 +82,7 @@ struct ida_bitmap {
 	unsigned long		bitmap[IDA_BITMAP_LONGS];
 };
 struct ida {
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct idr		idr;
 	struct ida_bitmap	*free_bitmap;
 };

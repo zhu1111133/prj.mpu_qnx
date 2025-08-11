@@ -30,6 +30,7 @@ static struct hobot_smmu_ctx *g_smmu_ctx = NULL;
 static pthread_mutex_t g_mem_mgr_mutex = PTHREAD_MUTEX_INITIALIZER;
 
 //todo read from config file
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 static struct hobot_smmu_data g_smmu_data[] = {
 	/*camsys*/
@@ -56,6 +57,30 @@ static struct hobot_smmu_data g_smmu_data[] = {
 	{.reg_base = 0x2A2E1000, .sid = -1, .smmu_name = "/dev/media_bottom_smmu", .dev_name = "dmac0"},
 	{.reg_base = 0x2A2F1000, .sid = -1, .smmu_name = "/dev/media_bottom_smmu", .dev_name = "dmac1"},
 };
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+static struct hobot_smmu_data g_smmu_data[] = {
+	/*camsys*/
+	{.reg_base = 0x37430000, .sid = -1, .smmu_name = "/dev/cam_smmu", .dev_name = "cim0"},
+	{.reg_base = 0x37440000, .sid = -1, .smmu_name = "/dev/cam_smmu", .dev_name = "isp"},
+	{.reg_base = 0x37470000, .sid = -1, .smmu_name = "/dev/cam_smmu", .dev_name = "pym0"},
+	{.reg_base = 0x37660000, .sid = -1, .smmu_name = "/dev/cam_smmu", .dev_name = "ynr1"},
+	{.reg_base = 0x37630000, .sid = -1, .smmu_name = "/dev/cam_smmu", .dev_name = "cim1"},
+	{.reg_base = 0x37640000, .sid = -1, .smmu_name = "/dev/cam_smmu", .dev_name = "isp_hw1"},
+	{.reg_base = 0x37670000, .sid = -1, .smmu_name = "/dev/cam_smmu", .dev_name = "pym1"},
+	{.reg_base = 0x37C30000, .sid = -1, .smmu_name = "/dev/cam_smmu", .dev_name = "cim4"},
+	{.reg_base = 0x37C90000, .sid = -1, .smmu_name = "/dev/cam_smmu", .dev_name = "pym4"},
+	{.reg_base = 0x37C50000, .sid = -1, .smmu_name = "/dev/cam_smmu", .dev_name = "videostitch"},
+	{.reg_base = 0x37C80000, .sid = -1, .smmu_name = "/dev/cam_smmu", .dev_name = "gdc0"},
+	{.reg_base = 0X37E70000, .sid = -1, .smmu_name = "/dev/cam_smmu", .dev_name = "display_subsystem"},
+	{.reg_base = 0X37E80000, .sid = -1, .smmu_name = "/dev/cam_smmu", .dev_name = "display_subsystem"},
+	/*media bottom*/
+	{.reg_base = 0x36020000, .sid = -1, .smmu_name = "/dev/media_bottom_smmu", .dev_name = "vpu"},
+	{.reg_base = 0x36030000, .sid = -1, .smmu_name = "/dev/media_bottom_smmu", .dev_name = "jpu"},
+	{.reg_base = 0x22230000, .sid = -1, .smmu_name = "/dev/litemmu_vdsp_core", .dev_name = "vdsp0"},
+	{.reg_base = 0x2A2E1000, .sid = -1, .smmu_name = "/dev/media_bottom_smmu", .dev_name = "dmac0"},
+	{.reg_base = 0x2A2F1000, .sid = -1, .smmu_name = "/dev/media_bottom_smmu", .dev_name = "dmac1"},
+};
+#endif
 
 static int32_t smmu_attach_dev(int32_t fd, uint32_t reg_base, int32_t *sid)
 {
@@ -350,6 +375,50 @@ int32_t hobot_smmu_vaddr_to_pa(int32_t sid, uint64_t vaddr, size_t size,
 	(void)pthread_mutex_unlock(&g_mem_mgr_mutex);
 
 	return ret;
+}
+
+struct device_node* hobot_smmu_get_device_by_base(uint32_t reg_base)
+{
+	int32_t i = 0;
+	const char *device_name = NULL;
+	size_t array_size = 0;
+	struct device_node *dev_node, *rnode;
+
+	array_size = sizeof(g_smmu_data) / sizeof(g_smmu_data[0]);
+	for (i = 0; (size_t)i < array_size; i++) {
+		if (reg_base == g_smmu_data[i].reg_base) {
+			device_name = g_smmu_data[i].dev_name;
+			break;
+		}
+	}
+
+	if (device_name == NULL) {
+		MEMLOG(ERR, "<%s:%d> Fail to find smmu device by reg base:0x%x!\n",
+			__FUNCTION__, __LINE__, reg_base);
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		return ERR_PTR(-EINVAL);
+	}
+
+	rnode = of_find_node_by_path("/");
+	if (rnode == NULL) {
+		MEMLOG(ERR, "<%s:%d> Fail to find root node!\n",
+			__FUNCTION__, __LINE__);
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		return ERR_PTR(-EINVAL);
+	}
+
+	dev_node = of_find_node_by_name(rnode, device_name);
+	if (dev_node == NULL) {
+		MEMLOG(ERR, "<%s:%d> Fail to find node:%s!\n",
+			__FUNCTION__, __LINE__, device_name);
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		return ERR_PTR(-EINVAL);
+	}
+
+	return dev_node;
 }
 
 int32_t hobot_smmu_init(void)

@@ -63,13 +63,17 @@ function bdsdk() {
 }
 
 echo "Shortcut commands: "
-echo -e "\tbuild.sh docker: bd, bdall, bdm, bdkmhb, bdkmk"
-echo -e "\tkernel menuconfig: bkmc"
-echo -e "\tkernel targets: build.sh k_modules bkt <kernel-target>"
-echo -e "\t       kernel-target:"
-echo -e '\t             all		  - Build all targets marked with [*]'
-echo -e '\t             vmlinux	  - Build the bare kernel'
-echo -e '\t             modules	  - Build all modules'
-echo -e '\t             modules_install - Install all modules to INSTALL_MOD_PATH (default: /)'
-echo -e '\t             dir/            - Build all files in dir and below'
-echo -e '\t             dir/file.[ois]  - Build specified target only'
+if [ ! "$qnx" = "y" ]; then
+    echo -e "\tbuild.sh docker: bd, bdall, bdm, bdkmhb, bdkmk"
+    echo -e "\tkernel menuconfig: bkmc"
+    echo -e "\tkernel targets: build.sh k_modules bkt <kernel-target>"
+    echo -e "\t       kernel-target:"
+    echo -e '\t             all		  - Build all targets marked with [*]'
+    echo -e '\t             vmlinux	  - Build the bare kernel'
+    echo -e '\t             modules	  - Build all modules'
+    echo -e '\t             modules_install - Install all modules to INSTALL_MOD_PATH (default: /)'
+    echo -e '\t             dir/            - Build all files in dir and below'
+    echo -e '\t             dir/file.[ois]  - Build specified target only'
+else
+    echo -e "\tbuild.sh docker: bd, bdall, bdm"
+fi

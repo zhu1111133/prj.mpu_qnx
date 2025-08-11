@@ -118,7 +118,7 @@ static void camera_dev_param_reset(struct sensor_device_s *sen, uint32_t mask)
  * @callergraph
  * @design
  */
-// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t camera_dev_open(struct sensor_device_s *sen)
 {
 	struct sensor_user_s *p_user;
@@ -175,7 +175,7 @@ int32_t camera_dev_open(struct sensor_device_s *sen)
  * @callergraph
  * @design
  */
-// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t camera_dev_release(struct sensor_device_s *sen)
 {
 
@@ -268,8 +268,9 @@ int32_t sensor_stream_reg_do(struct sensor_device_s *sen, int32_t on)
  * @callergraph
  * @design
  */
-// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 void sensor_ctrl_done_wait(struct sensor_device_s *sen, uint32_t wait_done_ms)
 {
 	struct sensor_user_s *p_user;
@@ -353,7 +354,7 @@ static void sensor_ctrl_done_wake_up(struct sensor_device_s *sen)
  * @callergraph
  * @design
  */
-// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void sensor_frame_end_stop_wait_delay(struct sensor_device_s *sen)
 {
 	struct sensor_user_s *p_user;
@@ -398,7 +399,7 @@ static void sensor_frame_end_stop_wait_delay(struct sensor_device_s *sen)
  * @callergraph
  * @design
  */
-// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 void sensor_frame_end_stop_wait(struct sensor_device_s *sen)
@@ -549,7 +550,7 @@ uint32_t sensor_frame_count_get(struct sensor_device_s *sen, sensor_frame_type_t
  * @callergraph
  * @design
  */
-// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void sensor_fps_record(struct sensor_device_s *sen, uint32_t count, uint64_t ts_ns)
 {
 	struct os_dev *dev = &sen->osdev;
@@ -613,7 +614,7 @@ static void sensor_fps_record(struct sensor_device_s *sen, uint32_t count, uint6
  * @callergraph
  * @design
  */
-// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
@@ -793,9 +794,9 @@ void sensor_frame_event_record(struct sensor_device_s *sen, enum _sensor_frame_e
  * @callergraph
  * @design
  */
-// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
-// coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 void sensor_frame_2a_record(struct sensor_device_s *sen, uint32_t step)
 {
 	struct sensor_frame_s *frame;
@@ -1061,9 +1062,9 @@ uint32_t sensor_ctrl_mode_get(struct sensor_device_s *sen)
  * @callergraph
  * @design
  */
-// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
-// coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 int32_t camera_tuning_update_param(struct sensor_device_s *sen, unsigned long arg)
 {
 	int32_t  ret = 0;
@@ -1279,6 +1280,8 @@ static void sensor_deinit_done(struct sensor_device_s *des)
  * @design
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_05
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 void sensor_ev_cancel(struct sensor_device_s *sen)
 {
 	struct sensor_user_s *p_user = &sen->muser;
@@ -1316,11 +1319,12 @@ static void sensor_ev_nop_wake(struct sensor_device_s *sen)
 {
 	struct sensor_user_s *p_user = &sen->muser;
 	struct os_dev * dev = &sen->osdev;
+	uint32_t i;
 
 	if (p_user->ev_state != (uint32_t)SEN_EV_STATE_DEFAULT) {
 		sen_info(dev, "nop wake %s evu %d\n", g_sen_ev_state_names[p_user->ev_state], p_user->evu_wait);
 		p_user->ev_state = (uint32_t)SEN_EV_STATE_NOP_WAKE;
-		for (uint32_t i = 0U; i < p_user->evu_wait; i++)
+		for (i = 0U; i < p_user->evu_wait; i++)
 			osal_wake_up(&p_user->evu_wq);
 	}
 
@@ -1343,7 +1347,7 @@ static void sensor_ev_nop_wake(struct sensor_device_s *sen)
  * @callergraph
  * @design
  */
-// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 static int32_t sensor_evu_do(struct sensor_device_s *sen, sensor_event_info_t *ev_info)
 {
@@ -1380,6 +1384,7 @@ static int32_t sensor_evu_do(struct sensor_device_s *sen, sensor_event_info_t *e
 	p_user->evu_wait--;
 	if (ret < 0) {
 		/* as cancel break by signal if last */
+		//coverity[DEADCODE:SUPPRESS], ## violation reason
 		if (p_user->evu_wait == 0U)
 			p_user->ev_state = (uint32_t)SEN_EV_STATE_CANCEL;
 		return ret;
@@ -1455,7 +1460,7 @@ static int32_t sensor_evu_done(struct sensor_device_s *sen, int32_t result)
  * @callergraph
  * @design
  */
-// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
@@ -1560,7 +1565,7 @@ int32_t camera_init_req(struct sensor_device_s *sen, unsigned long arg)
  * @callergraph
  * @design
  */
-// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 int32_t camera_init_result(struct sensor_device_s *sen, unsigned long arg)
 {
@@ -2015,8 +2020,9 @@ int32_t camera_set_intrinsic_param(struct sensor_device_s *sen,
  * @callergraph
  * @design
  */
-// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 int32_t camera_get_intrinsic_param(struct sensor_device_s *sen,
 		unsigned long arg)
 {

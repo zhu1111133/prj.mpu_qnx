@@ -19,7 +19,7 @@
 #include <stdint.h>
 #include <fcntl.h>
 #include <getopt.h>
-#ifdef IPC_QNX
+#ifdef __QNX__
 #include <devctl.h>
 #else
 #include <linux/types.h>
@@ -327,7 +327,7 @@ int32_t hb_ipcfhal_config(ipcfhal_chan_t *channel)
 	/* channel config */
 	ret = ipcf_channel_config(channel);
 	if (ret) {
-		IPCF_HAL_LOGERR("[channel] %s [ins] %d [id] %d config failed, ret %d\n",
+		IPCF_HAL_LOGWARN("[channel] %s [ins] %d [id] %d can't config, ret %d\n",
 				channel->name, channel->instance, channel->id, ret);
 
 		return ret;
@@ -350,22 +350,24 @@ int32_t hb_ipcfhal_send(const uint8_t *data, uint32_t length,
 			ipcfhal_chan_t *channel)
 {
 	int32_t ret = IPCF_HAL_E_OK, err = 0;
-#ifdef IPC_QNX
+#ifdef __QNX__
 	int32_t __ret_value = 0;
 	size_t total_len = sizeof(struct ipcf_txinfo_t) + length;
 	struct ipcf_txinfo_t *tx_info = (struct ipcf_txinfo_t *)malloc(total_len);
-
-	memset(tx_info, 0, total_len);
 #else
-	struct ipcf_txinfo_t tx_info_data;
-	struct ipcf_txinfo_t *tx_info = &tx_info_data;
-
-	memset(tx_info, 0, sizeof(*tx_info));
+	struct ipcf_txinfo_t tx_info;
 #endif
 
+#ifdef __QNX__
+	memset(tx_info, 0, total_len);
+#else
+	memset(&tx_info, 0, sizeof(tx_info));
+#endif
 	if (channel == NULL || data == NULL) {
 		IPCF_HAL_LOGERR("send fail, invalid param.\n");
-
+#ifdef __QNX__
+		free(tx_info);
+#endif
 		return -IPCF_HAL_E_NOK;
 	}
 
@@ -374,7 +376,9 @@ int32_t hb_ipcfhal_send(const uint8_t *data, uint32_t length,
 	    (strlen(channel->name) == 0U)) {
 		IPCF_HAL_LOGERR("[channel] %s [ins] %d [id] %d info error, send failed.\n",
 				channel->name, channel->instance, channel->id);
-
+#ifdef __QNX__
+		free(tx_info);
+#endif
 		return -IPCF_HAL_E_NOK;
 	}
 
@@ -382,7 +386,9 @@ int32_t hb_ipcfhal_send(const uint8_t *data, uint32_t length,
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 		IPCF_HAL_LOGRatelimited(LOG_ERROR, "[channel] %s [ins] %d [id] %d not init but send.\n",
 				channel->name, channel->instance, channel->id);
-
+#ifdef __QNX__
+		free(tx_info);
+#endif
 		return -IPCF_HAL_E_UNINIT;
 	}
 
@@ -390,7 +396,9 @@ int32_t hb_ipcfhal_send(const uint8_t *data, uint32_t length,
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 		IPCF_HAL_LOGRatelimited(LOG_ERROR, "[channel] %s [ins] %d [id] %d not config but send.\n",
 				channel->name, channel->instance, channel->id);
-
+#ifdef __QNX__
+		free(tx_info);
+#endif
 		return -IPCF_HAL_E_UNINIT;
 	}
 
@@ -399,18 +407,18 @@ int32_t hb_ipcfhal_send(const uint8_t *data, uint32_t length,
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 		IPCF_HAL_LOGRatelimited(LOG_ERROR, "[channel] %s [ins] %d [id] %d input param err, len %u\n",
 					channel->name, channel->instance, channel->id, length);
-
+#ifdef __QNX__
+		free(tx_info);
+#endif
 		return -IPCF_HAL_E_PARAM_INVALID;
 	}
 
+#ifdef __QNX__
 	tx_info->instance = channel->instance;
 	tx_info->channel_id = (uint32_t)channel->id;
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	tx_info->buffer = (uint64_t)data;
 	tx_info->len = (uint32_t)length;
-
-#ifdef IPC_QNX
-	// printf("%s:len:%d, date:0x%lx, 0x%lx\n", __func__, length, *(uint64_t *)&data[0], *(uint64_t *)&data[8]);
 	memcpy(tx_info->data, data, length);
 
 	ret = devctl(channel->ipcf_dev.fd, IPCF_IO_DATA_WRITE, tx_info, total_len, &__ret_value);
@@ -418,9 +426,14 @@ int32_t hb_ipcfhal_send(const uint8_t *data, uint32_t length,
 	errno = -ret;
 	free(tx_info);
 #else
+	tx_info.instance = channel->instance;
+	tx_info.channel_id = (uint32_t)channel->id;
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	tx_info.buffer = (uint64_t)data;
+	tx_info.len = (uint32_t)length;
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	ret = write(channel->ipcf_dev.fd, reinterpret_cast<char *>(tx_info),
-			sizeof(*tx_info));
+	ret = write(channel->ipcf_dev.fd, reinterpret_cast<char *>(&tx_info),
+			sizeof(tx_info));
 #endif
 	if (ret < 0) {
 		err = errno;
@@ -459,20 +472,24 @@ int32_t hb_ipcfhal_recv(uint8_t *data, uint32_t length, int32_t timeout,
 			ipcfhal_chan_t *channel)
 {
 	int32_t ret = IPCF_HAL_E_OK, err = 0;
-#ifdef IPC_QNX
+#ifdef __QNX__
 	int32_t __ret_value = 0;
 	size_t total_len = sizeof(struct ipcf_rxinfo_t) + length;
 	struct ipcf_rxinfo_t *rx_info = (struct ipcf_rxinfo_t *)malloc(total_len);
-	memset(rx_info, 0, total_len);
 #else
-	struct ipcf_rxinfo_t rx_info_data;
-	struct ipcf_rxinfo_t *rx_info = &rx_info_data;
-	memset(rx_info, 0, sizeof(*rx_info));
+	struct ipcf_rxinfo_t rx_info;
 #endif
 
+#ifdef __QNX__
+	memset(rx_info, 0, total_len);
+#else
+	memset(&rx_info, 0, sizeof(rx_info));
+#endif
 	if (channel == NULL || data == NULL) {
 		IPCF_HAL_LOGERR("recv fail, invalid param.\n");
-
+#ifdef __QNX__
+		free(rx_info);
+#endif
 		return -IPCF_HAL_E_NOK;
 	}
 
@@ -481,7 +498,9 @@ int32_t hb_ipcfhal_recv(uint8_t *data, uint32_t length, int32_t timeout,
 	    (strlen(channel->name) == 0U)) {
 		IPCF_HAL_LOGERR("[channel] %s [ins] %d [id] %d info error, recv failed.\n",
 				channel->name, channel->instance, channel->id);
-
+#ifdef __QNX__
+		free(rx_info);
+#endif
 		return -IPCF_HAL_E_NOK;
 	}
 
@@ -489,7 +508,9 @@ int32_t hb_ipcfhal_recv(uint8_t *data, uint32_t length, int32_t timeout,
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 		IPCF_HAL_LOGRatelimited(LOG_ERROR, "[channel] %s [ins] %d [id] %d not config but recv.\n",
 				channel->name, channel->instance, channel->id);
-
+#ifdef __QNX__
+		free(rx_info);
+#endif
 		return -IPCF_HAL_E_UNINIT;
 	}
 
@@ -497,27 +518,37 @@ int32_t hb_ipcfhal_recv(uint8_t *data, uint32_t length, int32_t timeout,
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 		IPCF_HAL_LOGRatelimited(LOG_ERROR, "[channel] %s [ins] %d [id] %d input param err, len %u\n",
 					channel->name, channel->instance, channel->id, length);
-
+#ifdef __QNX__
+		free(rx_info);
+#endif
 		return -IPCF_HAL_E_PARAM_INVALID;
 	}
 
+#ifdef __QNX__
 	rx_info->instance = channel->instance;
 	rx_info->channel_id = (uint32_t)channel->id;
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	rx_info->buffer = (uint64_t)data;
 	rx_info->len = (uint32_t)length;
 	rx_info->timeout = timeout;
-
-#ifdef IPC_QNX
 	ret = devctl(channel->ipcf_dev.fd, IPCF_IO_DATA_READ, rx_info, total_len, &__ret_value);
 	ret = (ret == EOK) ? __ret_value : ret;
 	errno = -ret;
 #else
+	rx_info.instance = channel->instance;
+	rx_info.channel_id = (uint32_t)channel->id;
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	rx_info.buffer = (uint64_t)data;
+	rx_info.len = (uint32_t)length;
+	rx_info.timeout = timeout;
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	ret = read(channel->ipcf_dev.fd, reinterpret_cast<char *>(rx_info),
-		   sizeof(*rx_info));
+	ret = read(channel->ipcf_dev.fd, reinterpret_cast<char *>(&rx_info),
+		   sizeof(rx_info));
 #endif
 	if (ret < 0) {
+#ifdef __QNX__
+		free(rx_info);
+#endif
 		err = errno;
 		if (err == EINVAL)
 			return -IPCF_HAL_E_PARAM_INVALID;
@@ -536,12 +567,10 @@ int32_t hb_ipcfhal_recv(uint8_t *data, uint32_t length, int32_t timeout,
 		IPCF_HAL_LOGDEBUG("Recv data length[%d]\n", ret);
 	}
 
-#ifdef IPC_QNX
+#ifdef __QNX__
 	memcpy(data, rx_info->data, length);
 	free(rx_info);
-	// printf("%s:len:%d, date:0x%lx, 0x%lx\n", __func__, length, *(uint64_t *)&data[0], *(uint64_t *)&data[8]);
 #endif
-
 	/* for debug */
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	IPCF_HAL_print_timestamp("[channel] %s [ins] %d [id] %d recv [len] %u ",
@@ -740,6 +769,88 @@ int32_t HorizonHal_IPCF_Deinit(IPCFHAL_Channel *channel)
 	return hb_ipcfhal_deinit(channel);
 }
 
+__attribute__((visibility("default")))
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+int32_t hb_ipcfhal_request_channel_tovdsp(int32_t dsp_id, ipcfhal_chan_t *channel)
+{
+	int32_t ret = IPCF_HAL_E_OK, err = 0;
+	struct request_chan_info_t info = {0,};
+	ipcfhal_chan_t local_channel;
+	int32_t fd = 0;
+
+	if ((dsp_id < 0) || (dsp_id >= VDSP_NUM) || (channel == NULL)) {
+		IPCF_HAL_LOGERR("invalid param: dsp_id[%d] out of range[0, 1] or channel is NULL\n", dsp_id);
+		return -IPCF_HAL_E_PARAM_INVALID;
+	}
+
+	/*init local channel info*/
+	local_channel.fifo_size = IPCF_TOVDSP_DEF_FIFO_SIZE;
+	local_channel.fifo_type = IPCF_TOVDSP_DEF_FIFO_TYPE;
+	local_channel.ipcf_hal.pkg_size_max = IPCF_TOVDSP_DEF_PKG_SIZE_MAX;
+	memcpy(local_channel.name, IPCF_TOVDSP_DEF_NAME, sizeof(IPCF_TOVDSP_DEF_NAME));
+	memcpy(local_channel.ipcf_dev.dev_path, IPCF_TOVDSP_DEF_DEV_PATH, sizeof(IPCF_TOVDSP_DEF_DEV_PATH));
+	memcpy(local_channel.ipcf_dev.dev_name, IPCF_TOVDSP_DEF_DEV_NAME, sizeof(IPCF_TOVDSP_DEF_DEV_NAME));
+	info.dsp_id = dsp_id;
+
+	while (true) {
+		// reset state
+		local_channel.ipcf_dev.fd = -1;
+		local_channel.ipcf_dev.users = 0;
+		local_channel.ipcf_dev.vaild_state = false;
+		local_channel.ipcf_hal.init_state = false;
+		local_channel.ipcf_hal.vaild_state = false;
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		fd = open(IPCF_TOVDSP_DEF_DEV_PATH, O_RDWR | O_NONBLOCK);
+		if (fd < 0) {
+			err = errno;
+			IPCF_HAL_LOGERR("Open device failed, errno = %d\n", err);
+			return -IPCF_HAL_E_NOK;
+		}
+
+		/*query unused channel*/
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		ret = ioctl(fd, IPCF_IO_MASK_CHANNEL_REQUEST, &info);
+#ifdef __QNX__
+		errno = -ret;
+#endif
+		if (ret < 0) {
+			err = errno;
+			if (err == EBUSY)
+				ret = -IPCF_HAL_E_BUSY;
+			else
+				ret = -IPCF_HAL_E_NOK;
+			IPCF_HAL_LOGWARN("dsp_id[%d] no unused channels were found, errno = %d\n", dsp_id, err);
+			close(fd);
+			return ret;
+		}
+		close(fd);
+		local_channel.instance = info.instance;
+		local_channel.id = info.channel_id;
+
+		/*take up channel*/
+		ret = hb_ipcfhal_init(&local_channel);
+		if (ret < 0) {
+			IPCF_HAL_LOGERR("hb_ipcfhal_init(ins %d ch %d) failed, ret = %d\n",
+				local_channel.instance, local_channel.id, ret);
+			return ret;
+		}
+		ret = hb_ipcfhal_config(&local_channel);
+		if (ret < 0) {
+			(void)device_deinit(&local_channel.ipcf_dev);
+			continue;
+		}
+		snprintf(local_channel.name, sizeof(local_channel.name), IPCF_TOVDSP_DEF_NAME"_ins%dch%d",
+			local_channel.instance, local_channel.id);
+		memcpy(channel, &local_channel, sizeof(local_channel));
+		IPCF_HAL_LOGINFO("[DSP] %d [channel] %s [ins] %d [id] %d request success.\n",
+			dsp_id, channel->name, channel->instance, channel->id);
+
+		return IPCF_HAL_E_OK;
+	}
+}
+
 /******************************************************************************/
 /*---------------------------- Local Function --------------------------------*/
 /******************************************************************************/
@@ -885,7 +996,9 @@ static int32_t ipcf_channel_config(struct IPCFHAL_Channel *channel)
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	ret = ioctl(channel->ipcf_dev.fd, IPCF_IO_MASK_CHANNEL_CONFIG, &info);
+#ifdef __QNX__
 	errno = -ret;
+#endif
 	if (ret < 0) {
 		err = errno;
 		if (err == EINVAL)
@@ -894,7 +1007,7 @@ static int32_t ipcf_channel_config(struct IPCFHAL_Channel *channel)
 			ret = -IPCF_HAL_E_ALLOC_FAIL;
 		else
 			ret = -IPCF_HAL_E_NOK;
-		IPCF_HAL_LOGERR("channel config fd %d failed, %s\n", channel->ipcf_dev.fd, strerror(err));
+		IPCF_HAL_LOGWARN("channel can't config fd %d, errno = %d\n", channel->ipcf_dev.fd, err);
 	}
 
 	return ret;
@@ -924,7 +1037,9 @@ static int32_t ipcf_channel_deconfig(struct IPCFHAL_Channel *channel)
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	ret = ioctl(channel->ipcf_dev.fd, IPCF_IO_MASK_CHANNEL_DISABLE, &config);
+#ifdef __QNX__
 	errno = -ret;
+#endif
 	if (ret < 0) {
 		err = errno;
 		IPCF_HAL_LOGERR("channel deconfig failed, %s\n", strerror(err));

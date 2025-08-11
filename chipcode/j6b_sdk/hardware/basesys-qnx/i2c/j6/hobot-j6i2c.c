@@ -16,6 +16,7 @@
 #include "hobot-j6i2c.h"
 #include "hobot-j6i2c-debug.h"
 #include "hobot-j6i2c-stl.h"
+#include "hobot-j6i2c-buslock.h"
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define _i2c_slogf(dev, level, fmt, ...) \
 	(i2c_slogf((dev)->verbosity, (level), (fmt), ##__VA_ARGS__))
@@ -337,7 +338,7 @@ end:
 	return (i2c_status_t)dev->status;
 }
 
-static void _i2c_master_sendrecv_mstatus_print(i2c_status_t mstatus, i2c_dev_t *dev, i2c_sendrecv_t *hdr)
+static void _i2c_master_mstatus_print(i2c_status_t mstatus, i2c_dev_t *dev, i2c_sendrecv_t *hdr)
 {
 	if (!(((uint32_t)mstatus & (uint32_t)I2C_STATUS_DONE) != 0u)) {
 		_i2c_slogf(dev, _SLOG_ERROR, "Master sendrecv did not terminate for slave 0x%x", hdr->slave.addr);
@@ -452,9 +453,141 @@ static int i2c_master_sendrecv_checksize(i2c_dev_t *dev,io_devctl_t *msg,i2c_sen
 	return 0;
 }
 
+/*
+	BEWARE: This function overrides _i2c_master_send in lib/i2c/master/send.c
+			and is called from _i2c_devctl in lib/i2c/master/devctl.c
+*/
+int _i2c_master_send(resmgr_context_t *ctp, io_devctl_t *msg, i2c_ocb_t *ocb);
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+int _i2c_master_send(resmgr_context_t *ctp, io_devctl_t *msg, i2c_ocb_t *ocb)
+{
+	i2c_dev_t		   *dev = (i2c_dev_t *)ocb->hdr.attr;
+	i2c_send_t	  *hdr;
+	void	*txbuf  = NULL;
+	i2c_status_t		mstatus;
+#ifdef CONFIG_I2C_BUSLOCK
+	struct i2c_client_info client_info;
+	int ret;
+	client_info.pid = ctp->info.pid;
+	client_info.tid = ctp->info.tid;
+	//_i2c_slogf(dev, _SLOG_ERROR, "client pid %d tid %d", ctp->info.pid, ctp->info.tid);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	ret = hobot_j6i2c_check_buslock((hobot_j6i2c_t *)dev->hdl, &client_info);
+	if(ret < 0) {
+		return -ret;
+	}
+#endif
+
+	if (msg->i.nbytes < sizeof(*hdr)) {
+		_i2c_slogf(dev, _SLOG_ERROR, "Incomplete sendrecv hdr");
+        return EINVAL;
+	}
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	hdr = _DEVCTL_DATA(msg->i);
+
+    if (hdr->len == (uint32_t)0) {
+        memset(&msg->o, 0, sizeof(msg->o));
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+        return _RESMGR_PTR(ctp, msg, sizeof(*msg) + sizeof(*hdr));
+    }
+
+    if ((sizeof(*hdr) + hdr->len) > msg->i.nbytes) {
+        _i2c_slogf(dev, _SLOG_ERROR, "Incomplete send data");
+        return EINVAL;
+    }
+
+    if ((sizeof(*msg) + sizeof(*hdr) + hdr->len) > ctp->msg_max_size) {
+        int status;
+        if (hdr->len > dev->buflen) {
+			//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+            free(dev->buf);
+			//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01
+			//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+            dev->buf = malloc(hdr->len);
+            if (dev->buf == NULL) {
+                dev->buflen = 0;
+                return ENOMEM;
+            }
+            dev->buflen = hdr->len;
+        }
+        status = (int)resmgr_msgread(ctp, dev->buf, (size_t)hdr->len, sizeof(*msg) + sizeof(*hdr));
+        if (status < 0) {
+            return errno;
+        }
+        if ((unsigned)status < hdr->len) {
+            return EFAULT;
+        }
+        txbuf = dev->buf;
+    } else {
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+        txbuf = (void *)(hdr + 1);
+    }
+
+    SETIOV(&ctp->iov[0], msg, sizeof(*msg) + sizeof(*hdr));
+    //SETIOV(&ctp->iov[1], rxbuf, hdr->recv_len);
+
+    if (dev->bus_speed != ocb->bus_speed) {
+        if (-1 == dev->mfuncs.set_bus_speed(dev->hdl, ocb->bus_speed, NULL)) {
+            _i2c_slogf(dev, _SLOG_ERROR, "Bad bus speed: %d: %s", ocb->bus_speed, strerror(errno));
+            return EIO;
+        }
+        dev->bus_speed = ocb->bus_speed;
+    }
+
+    if (-1 == dev->mfuncs.set_slave_addr(dev->hdl, hdr->slave.addr, hdr->slave.fmt)) {
+        _i2c_slogf(dev, _SLOG_ERROR, "Bad slave address: %x (%s): %s", hdr->slave.addr,
+                   (hdr->slave.fmt == (unsigned int)I2C_ADDRFMT_7BIT)? "7-bit": "10-bit", strerror(errno));
+        return EIO;
+    }
+
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
+    ocb->status = (i2c_status_t)0;
+	 if (hdr->len > (uint32_t)0) {
+        mstatus = hobot_j6i2c_send(dev->hdl, txbuf, hdr->len, hdr->stop);
+        ocb->status = mstatus;
+        if (mstatus != I2C_STATUS_DONE) {
+			if (!(((uint32_t)mstatus & (uint32_t)I2C_STATUS_DONE) != 0u)) {
+				_i2c_slogf(dev, _SLOG_ERROR, "Master send did not terminate for slave 0x%x", hdr->slave.addr);
+			}
+			if (((uint32_t)mstatus & (uint32_t)I2C_STATUS_ERROR) != 0u) {
+				_i2c_slogf(dev, _SLOG_ERROR, "Master send unknown error for slave 0x%x", hdr->slave.addr);
+			}
+			if (((uint32_t)mstatus & (uint32_t)I2C_STATUS_ADDR_NACK) != 0u) {
+				//_i2c_slogf(dev, _SLOG_WARNING, "Master sendrecv address NACK for slave 0x%x", hdr->slave.addr);
+				_i2c_slogf(dev, _SLOG_DEBUG1, "Master send address NACK for slave 0x%x", hdr->slave.addr);
+			}
+			if (((uint32_t)mstatus & (uint32_t)I2C_STATUS_DATA_NACK) != 0u) {
+				//_i2c_slogf(dev, _SLOG_WARNING, "Master sendrecv data NACK for slave 0x%x", hdr->slave.addr);
+				_i2c_slogf(dev, _SLOG_DEBUG1, "Master send data NACK for slave 0x%x", hdr->slave.addr);
+			}
+			if (((uint32_t)mstatus & (uint32_t)I2C_STATUS_ARBL) != 0u) {
+				_i2c_slogf(dev, _SLOG_WARNING, "Master send ARBL for slave 0x%x", hdr->slave.addr);
+			}
+			if (((uint32_t)mstatus & (uint32_t)I2C_STATUS_BUSY) != 0u) {
+				_i2c_slogf(dev, _SLOG_ERROR, "Master send BUSY for slave 0x%x", hdr->slave.addr);
+			}
+			if (((uint32_t)mstatus & (uint32_t)I2C_STATUS_ABORT) != 0u) {
+				_i2c_slogf(dev, _SLOG_ERROR, "Master send ABORT for slave 0x%x", hdr->slave.addr);
+			}
+            /* General error code - more info is available through a devctl */
+            return EIO;
+        }
+        dev->hdr.flags |= (uint32_t)IOFUNC_ATTR_MTIME | (uint32_t)IOFUNC_ATTR_CTIME;
+    }
+
+	memset(&msg->o, 0, sizeof(msg->o));
+    msg->o.ret_val = (int)0;
+    msg->o.nbytes = (unsigned)sizeof(*hdr) + (unsigned)1;
+    return _RESMGR_NPARTS(1);
+}
 
 /*
-	BEWARE: This function overrides _i2c_master_sendrecv in lib/i2c/master/sendrecv.c
+	BEWARE: This function overrides _i2c_master_sendrecv in lib/i2c/master/send.c
 			and is called from _i2c_devctl in lib/i2c/master/devctl.c
 */
 int _i2c_master_sendrecv(resmgr_context_t *ctp, io_devctl_t *msg, i2c_ocb_t *ocb);
@@ -467,8 +600,19 @@ int _i2c_master_sendrecv(resmgr_context_t *ctp, io_devctl_t *msg, i2c_ocb_t *ocb
 	i2c_sendrecv_t	  *hdr;
 	void				*txbuf  = NULL, *rxbuf = NULL;
 	i2c_status_t		mstatus;
-
-	int ret = _i2c_master_sendrecv_check(ctp, dev, &hdr, msg);
+#ifdef CONFIG_I2C_BUSLOCK
+	int ret;
+	struct i2c_client_info client_info;
+	client_info.pid = ctp->info.pid;
+	client_info.tid = ctp->info.tid;
+	//_i2c_slogf(dev, _SLOG_ERROR, "client pid %d tid %d", ctp->info.pid, ctp->info.tid);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	ret = hobot_j6i2c_check_buslock((hobot_j6i2c_t *)dev->hdl, &client_info);
+	if( ret < 0 ) {
+		return -ret;
+	}
+#endif
+	ret = _i2c_master_sendrecv_check(ctp, dev, &hdr, msg);
 	if( ret == EINVAL || ret == ENOMEM) {
 		return ret;
 	}
@@ -500,7 +644,7 @@ int _i2c_master_sendrecv(resmgr_context_t *ctp, io_devctl_t *msg, i2c_ocb_t *ocb
 		mstatus = hobot_j6i2c_sendrecv(dev->hdl, txbuf, hdr->send_len, rxbuf, hdr->recv_len, hdr->stop);
 		ocb->status = mstatus;
 		if (mstatus != I2C_STATUS_DONE) {
-			_i2c_master_sendrecv_mstatus_print(mstatus , dev, hdr);
+			_i2c_master_mstatus_print(mstatus, dev, hdr);
 			/* General error code - more info is available through a devctl */
 			return EIO;
 		}
@@ -534,9 +678,9 @@ static bool hobot_j6i2c_init_check(hobot_j6i2c_t  *dev){
 	dev->i2c_pclk = devm_clk_get(&dev->dev, "apb_pclk");
 	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_01
 	if (IS_ERR(dev->i2c_pclk)) {
-		dev_err(dev, "%s: can't find i2c pclk", __func__);
+		dev_warn(dev, "%s: can't find i2c pclk", __func__);
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-		return true;
+		dev->i2c_pclk = NULL;
 	}
 
 	dev->regsize = I2C_OFFSET_SIZE;
@@ -618,8 +762,6 @@ void * hobot_j6i2c_init(int argc, char *argv[])
 	if (ret < 0)
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto fail;
-	else
-		dev_info(dev,"%s done\n", __func__);
 #ifdef CONFIG_I2C_DEBUG
 	ret = hobot_j6i2c_debugfs_init(dev);
 	if (ret != 0) {
@@ -638,8 +780,16 @@ void * hobot_j6i2c_init(int argc, char *argv[])
 			hobot_j6i2c_stl_init(dev);
     }
 #endif
+#ifdef CONFIG_I2C_BUSLOCK
+	ret = hobot_j6i2c_create_buslock(dev);
+	if (ret != 0) {
+		dev_err(dev, "%s: create buslock failed", __func__);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto fail;
+	}
+#endif
+	dev_info(dev,"%s done\n", __func__);
 	return dev;
-
 	fail:
 		dev_err(dev,"%s faild\n", __func__);
 		hobot_j6i2c_init_dev_free(dev);

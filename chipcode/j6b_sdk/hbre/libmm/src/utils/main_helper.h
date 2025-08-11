@@ -88,7 +88,11 @@ struct OptionExt
 
 #define EXTRA_SRC_BUFFER_NUM            0U
 #define VPU_WAIT_TIME_OUT               10U  //should be less than normal decoding time to give a chance to fill stream. if this value happens some problem. we should fix VPU_WaitInterrupt function
+#ifdef __linux__
 #define VPU_WAIT_TIME_OUT_CQ            1U
+#else   /* qnx */
+#define VPU_WAIT_TIME_OUT_CQ            10U
+#endif
 #define VPU_WAIT_TIME_OUT_LONG          500U
 #define MAX_NOT_DEC_COUNT               2000
 #define COMPARE_RESOLUTION(_src, _dst)  (_src->width == _dst->width && _src->height == _dst->height)
@@ -1409,6 +1413,9 @@ typedef struct VideoDecConfig_struct {
 	mc_pixel_format_t pix_fmt;
     BOOL                ignoreHangup;
 	BOOL externalBitstreamBuffer;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+    BOOL low_light_enhance;
+#endif
 } VideoDecConfig;
 
 typedef struct {
@@ -1818,6 +1825,9 @@ typedef struct VideoEncConfig_struct {
 	char ref_mv_report_path[MAX_FILE_PATH];
 #endif
 	Int32 debugLevel;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+    BOOL low_light_enhance;
+#endif
 } VideoEncConfig;
 
 
@@ -2115,9 +2125,10 @@ int ParseCustomLambda(Uint32 buf[NUM_CUSTOM_LAMBDA], FILE* fp);
 			Uint32 width, Uint32 height, Uint32 bytePerPixel,
 			Uint32* oLumaStride, Uint32* oLumaHeight, Uint32* oChromaStride,
 			Uint32* oChromaHeight, Uint32* oPreLumaStride, Uint32* oPreChromaStride);
-	int StoreYuvImageBurstFormat_V20(int chromaStride, Uint8 * dst, int picWidth, int picHeight, Uint32 bitDepth, int addrY, int addrCb, int addrCr, int stride,
+	int StoreYuvImageBurstFormat_V20(Uint32 coreIdx, int chromaStride, Uint8 * dst, int picWidth, int picHeight, Uint32 bitDepth, int addrY, int addrCb, int addrCr, int stride,
 		JpgFrameFormat format, int endian, JpgCbCrInterLeave intlv, PackedFormat packed);
 	void DisplayJpgEncodedInformation(
+		Uint32 coreIdx,
 		JpgEncHandle	   handle,
 		Uint32			frameNo,
 		JpgEncOutputInfo*  encodedInfo,
@@ -2125,6 +2136,7 @@ int ParseCustomLambda(Uint32 buf[NUM_CUSTOM_LAMBDA], FILE* fp);
 		Int32			srcEndFlag,
 		Int32			releaseSrcIdx);
 	void DisplayJpgDecodedInformation(
+		Uint32 coreIdx,
 		JpgDecHandle	handle,
 		Uint32			frameNo,
 		JpgDecOutputInfo * decodedInfo,

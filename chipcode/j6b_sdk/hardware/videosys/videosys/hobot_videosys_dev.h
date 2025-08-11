@@ -7,27 +7,31 @@
 #ifndef HOBOT_VIDEOSYS_DEV_H
 #define HOBOT_VIDEOSYS_DEV_H
 
+#include "osal.h"
+
 #ifdef __linux__
 #include <linux/cdev.h>
 #include <linux/wait.h>
-#include <linux/regmap.h>
-#include <linux/mfd/syscon-ipc.h>
-#endif
-
 #if defined(CONFIG_HOBOT_VIDEOSYS_STL) || defined(CONFIG_HOBOT_VIDEOSYS_STL_MODULE)
 #include <linux/hobot_diag.h>
 #include <linux/semaphore.h>
 #endif
-
-#include "osal.h"
-
-#ifndef __QNX__
-#define VIDEOSYS_SUPPORT_PM
 #endif
 
 #define VIDEOSYS_MODULE_VPU 0U
 #define VIDEOSYS_MODULE_JPU 1U
 #define VIDEOSYS_MODULE_MAX 2U
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#define MAX_NUM_JPU_RST 3
+#define MAX_NUM_VPU_RST 3
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#define MAX_NUM_JPU_RST 0
+#define MAX_NUM_VPU_RST 1
+#else
+#define MAX_NUM_JPU_RST 1
+#define MAX_NUM_VPU_RST 1
+#endif
 
 #ifdef __QNX__
 enum VIDEOSYS_STATE {
@@ -59,10 +63,9 @@ struct videosys_dev {
 	resource_size_t regs_start;
 	resource_size_t regs_end;
 	// struct regmap *regmaps;
-	struct reset_control *vpu_rst;
-	struct reset_control *jpu_rst;
 	osal_sem_t rst_sem;
-
+	struct reset_control *vpu_rst[MAX_NUM_VPU_RST];
+	struct reset_control *jpu_rst[MAX_NUM_JPU_RST];
 #ifdef __QNX__
 	volatile uint32_t state;
 	osal_list_head_t client_list;
@@ -71,7 +74,6 @@ struct videosys_dev {
 	uint32_t total_client_count;
 	osal_waitqueue_t client_exit_wait_q[VIDEOSYS_MODULE_MAX];
 #endif
-
 	/* fusa features */
 #if defined(CONFIG_HOBOT_VIDEOSYS_STL) || defined(CONFIG_HOBOT_VIDEOSYS_STL_MODULE)
 	uint32_t set_err_testing;
@@ -95,10 +97,11 @@ struct videosys_stl_ops {
 };
 #endif
 
-int32_t videosys_set_module_reset(uint32_t module);
+s32 videosys_set_module_reset(u32 hw_idx, u32 module);
+#ifdef __QNX__
 int32_t hobot_videosys_module_init(void);
 int32_t hobot_videosys_register_submodule(void);
-#ifdef __QNX__
+void videosys_prepare_for_clients(struct videosys_dev *videosys);
 int32_t videosys_register_client(uint32_t modules, int32_t tgid);
 int32_t videosys_unregister_client(uint32_t modules, int32_t tgid);
 int32_t videosys_complete_module_exit(uint32_t modules);

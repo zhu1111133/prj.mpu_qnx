@@ -127,16 +127,13 @@ function mount_all
 	mount_part log
 	record_timestamp mount
 	mount_part app"$slot_suffix"
-	mount_part middleware"$slot_suffix"
 	mount_part basesystem"$slot_suffix"
-	mount_part app_param
-	mount_part map
 	mount_part ota
 	mount_part userdata
-	mount_part backhaul
 	mount -ur /app
-	rm -rf /userdata/tmp
 	mkdir -p /userdata/tmp
+	mkqnx6fs -q /dev/ram0
+	mount -t qnx6 /dev/ram0 /userdata/tmp
 	mkdir -p /log/coredump/
 	rm -rf /tmp/initrc.pid
 	touch /tmp/initrc.pid
@@ -158,6 +155,10 @@ function make_byname_links
 
 function get_slot_suffix
 {
+	if [ ! -f "$cmdline" ]; then
+		slot_suffix="_a"
+		return 0
+	fi
 	slot_suffix_info=$(sed 's/ /\n/g' $cmdline | grep -i hobotboot.slot_suffix | head -n 1)
 	slot_suffix=${slot_suffix_info#*=}
 }

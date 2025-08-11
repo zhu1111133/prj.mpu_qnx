@@ -6,6 +6,9 @@
 #ifndef HOBOT_JPU_DEBUG_H
 #define HOBOT_JPU_DEBUG_H
 
+#ifdef __linux__
+#include <linux/kernel.h>
+#endif
 #include "osal.h"
 
 // PRQA S 1034,0342 ++
@@ -26,7 +29,7 @@
 
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 #define JPU_DBG_DEV(dev, fmt, args...)		\
-		osal_pr_debug("[JPUDRV]%s:%d: " fmt,	\
+		osal_pr_debug("[JPUDRV] %s:%d: " fmt,	\
 			__func__, __LINE__, ##args);
 
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03

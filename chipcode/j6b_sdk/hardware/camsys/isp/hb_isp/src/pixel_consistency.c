@@ -287,7 +287,7 @@ int32_t pixel_consistency_put(uint32_t hw_id, uint32_t slot_id, void const *pixe
 	(HB_VOID) system_memcpy((HB_VOID *)isp_stat_node->stStatInfo.virt_addr, pixel_consistency_buffer, CONSISTENCY_SIZE_BYTES);
 	(HB_VOID) pixel_consistency_put_busy_node(p_isp_ctx, isp_stat_node);
 	osal_spin_unlock(&p_isp_ctx->pixel_consistency.stat_list_spinlock);
-	osal_wake_up(&p_isp_ctx->pixel_consistency.stat_wait);
+	osal_wake_up_interruptible(&p_isp_ctx->pixel_consistency.stat_wait);
 
 	return HB_SUCCESS;
 }

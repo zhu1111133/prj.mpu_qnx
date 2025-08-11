@@ -4,7 +4,7 @@
 
 obj-$(CONFIG_HOBOT_DESERIAL) += hobot_deserial.o
 
-hobot_deserial-objs += hobot_deserial_dev.o hobot_deserial_dev_linux.o
+hobot_deserial-objs += hobot_deserial_dev.o
 hobot_deserial-objs += hobot_deserial_ops.o
 
 ifeq ($(OUTPUT_BUILD_DIR),)
@@ -16,9 +16,9 @@ else
 #j6
 INC_DIR := $(srctree)/../hobot-drivers/camsys
 OUT_DIR := ${OUTPUT_BUILD_DIR}/kernel
-ccflags-y +=  -I$(srctree)/../hobot-drivers/osal/linux/inc/
-ccflags-y +=  -I$(srctree)/../hobot-drivers/ion/
-ccflags-y +=  -I$(srctree)/../hobot-drivers/smmu/
+ccflags-y += -I$(INC_DIR)/../osal/linux/inc
+ccflags-y += -I$(INC_DIR)/../ion
+ccflags-y += -I$(INC_DIR)/../smmu
 endif
 
 ccflags-y += -I$(INC_DIR)/vpf

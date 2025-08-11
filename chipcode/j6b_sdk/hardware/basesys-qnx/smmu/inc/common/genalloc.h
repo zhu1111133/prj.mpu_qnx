@@ -122,7 +122,7 @@ static inline int gen_pool_add_virt(struct gen_pool *pool, unsigned long addr,
 static inline int gen_pool_add(struct gen_pool *pool, unsigned long addr,
 			       size_t size, int nid)
 {
-	return gen_pool_add_virt(pool, addr, -1, size, nid);
+	return gen_pool_add_virt(pool, addr, (phys_addr_t)(-1), size, nid);
 }
 
 extern int qnx_gen_pool_add_owner(int fd, struct gen_pool *, unsigned long,
@@ -172,7 +172,9 @@ static inline void gen_pool_free(struct gen_pool *pool, unsigned long addr,
  *
  * Returns the physical address on success, or -1 on error.
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 phys_addr_t gen_pool_virt_to_phys(struct gen_pool *pool, unsigned long addr);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 void *qnx_gen_pool_phys_to_virt(int fd, size_t size, phys_addr_t pa);
 
 extern unsigned long gen_pool_first_fit_align(unsigned long *map,

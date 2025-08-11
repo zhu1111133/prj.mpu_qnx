@@ -4465,6 +4465,12 @@ Int32 CalcChromaSize(
             // 1p2b stride = align32(W)*2;
             unit_size_hor_chr = stride/2;
             unit_size_ver_chr = height/2;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+            if ((inst->isDecoder != TRUE && inst->CodecInfo->encInfo.openParam.lowLightEnhance == TRUE) ||
+                (inst->isDecoder == TRUE && inst->CodecInfo->decInfo.openParam.lowLightEnhance == TRUE)) {
+                unit_size_hor_chr = unit_size_hor_chr/2;
+            }
+#endif
             break;
         case FORMAT_420_P10_32BIT_LSB:
         case FORMAT_420_P10_32BIT_MSB:

@@ -54,13 +54,19 @@ ErrorCode Protocol::GetCanFrames(CanFramePack &frames) {
   auto recv_ret = input_channel_->GetMsgData(raw_data_);
   if (ErrorCode::ERROR_CODE_SUCCESS == recv_ret) {
     auto ret = UnpackRawData(raw_data_, frames);
+    CAN_LOG_D("UnpackRawData ret:%d", (int)ret);
+
+    if(ret != ErrorCode::ERROR_CODE_SUCCESS) {
+      return ret;
+    }
+
     if (ret != ErrorCode::ERROR_CODE_PROTO_INVALID && !frames.GetDataLen()) {
       CAN_LOG_D("not completed pack");
       int32_t protocol_frame_count = 0;
       while (true) {
         if (protocol_frame_count++ > CAN_FRAME_SUB_PAKE_MAX_COUNT) {
           raw_data_.CleanAll();
-          CAN_LOG_T("protocol_frame_count > CAN_FRAME_SUB_PAKE_MAX_COUNT");
+          CAN_LOG_E("protocol_frame_count > CAN_FRAME_SUB_PAKE_MAX_COUNT");
           return ErrorCode::ERROR_CODE_PROTO_INVALID;
         }
         // recv remain data
@@ -71,6 +77,11 @@ ErrorCode Protocol::GetCanFrames(CanFramePack &frames) {
         }
         // try extract frames
         auto merge_ret = UnpackRawData(raw_data_, frames);
+
+        if(merge_ret != ErrorCode::ERROR_CODE_SUCCESS) {
+          return merge_ret;
+        }
+
         if (merge_ret != ErrorCode::ERROR_CODE_PROTO_INVALID &&
             !frames.GetDataLen()) {
           continue;

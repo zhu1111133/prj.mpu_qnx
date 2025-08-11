@@ -15,6 +15,7 @@
 
 typedef struct {
 	Int32 instIdx;
+	ComponentImpl *component;
 	JpgDecHandle handle;
 	JpgDecConfig decConfig;
 	JpgDecInitialInfo *initialInfo;
@@ -56,30 +57,31 @@ static Component JpgDecCreateRenderer(ComponentImpl *com,
 	JpgDecRendererCtx *ctx;
 
 	if (componentParam == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL componentParam.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL componentParam.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return NULL;
 	}
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	ctx = (JpgDecRendererCtx *)osal_malloc(sizeof(JpgDecRendererCtx));
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d Fail to allocate JpgDecRendererCtx.\n", FILE_TAG, com->instIdx);
+		JLOG(ERR, "%s[core%02d]%02d Fail to allocate JpgDecRendererCtx.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return NULL;
 	}
 	osal_memset(ctx, 0x00, sizeof(JpgDecRendererCtx));
 	ctx->instIdx = com->instIdx;
+	ctx->component = com;
 	ctx->decConfig = componentParam->jpgDecConfig;
 	ctx->decOpenParam = componentParam->jpgDecOpenParam;
 	ctx->fbAllocated = FALSE;
 	ctx->seqMemQ = Queue_Create(MAX_JPG_SEQ_NUM, (uint32_t)sizeof(JpgDecSeqMemInfo));
 	if (ctx->seqMemQ == NULL){
-		JLOG(ERR, "%s%02d Fail to create seq queue.\n", FILE_TAG, ctx->instIdx);
+		JLOG(ERR, "%s[core%02d]%02d Fail to create seq queue.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		osal_free(ctx);
 		return NULL;
 	}
 	ctx->lockAttr = osal_mutex_attr_create();
 	if (ctx->lockAttr == NULL) {
-		JLOG(ERR, "%s%02d Fail to create lock attr.\n", FILE_TAG, ctx->instIdx);
+		JLOG(ERR, "%s[core%02d]%02d Fail to create lock attr.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		Queue_Destroy(ctx->seqMemQ);
 		osal_free(ctx);
 		return NULL;
@@ -87,7 +89,7 @@ static Component JpgDecCreateRenderer(ComponentImpl *com,
 
 	ctx->lock = osal_mutex_create_with_attr(ctx->lockAttr);
 	if (ctx->lock == NULL){
-		JLOG(ERR, "%s%02d Fail to create lock.\n", FILE_TAG, com->instIdx);
+		JLOG(ERR, "%s[core%02d]%02d Fail to create lock.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		osal_mutex_attr_destroy(ctx->lockAttr);
 		Queue_Destroy(ctx->seqMemQ);
 		osal_free(ctx);
@@ -100,7 +102,7 @@ static Component JpgDecCreateRenderer(ComponentImpl *com,
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	com->debugLevel = componentParam->jpgDecOpenParam.debug;
 
-	JLOG(TRACE, "%s%02d Success to prepare %s.\n", FILE_TAG, ctx->instIdx, com->name);
+	JLOG(TRACE, "%s[core%02d]%02d Success to prepare %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 
 	return (Component)com;
 }
@@ -115,14 +117,14 @@ static CNMComponentParamRet JpgDecGetParamRenderer(ComponentImpl *from,
 	PortContainer *container;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
 	if (data == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
@@ -146,7 +148,7 @@ static CNMComponentParamRet JpgDecGetParamRenderer(ComponentImpl *from,
 		allocFb->backFb = &ctx->backFbSrcMem;
 		break;
 	default:
-		JLOG(INFO, "%s%02d CommandType not support:%d\n", FILE_TAG, ctx->instIdx, commandType);
+		JLOG(INFO, "%s[core%02d]%02d CommandType not support:%d\n", FILE_TAG, com->coreIdx, com->instIdx, commandType);
 		ret = CNM_COMPONENT_PARAM_NOT_FOUND;
 		break;
 	}
@@ -155,17 +157,19 @@ static CNMComponentParamRet JpgDecGetParamRenderer(ComponentImpl *from,
 }
 
 /* code review E1: No need to return value */
-static void freeFrameBuffer(JpgDecRendererCtx* ctx,Int32 idx, JpgDecSeqMemInfo * info)
+static void freeFrameBuffer(Int32 coreIdx, Int32 idx, JpgDecSeqMemInfo * info)
 {
 	if ((info->pVbBase[idx].phys_addr != 0U) && (info->pVbBase[idx].size > 0U)) {
-		jdi_free_dma_memory(&info->pVbBase[idx], ctx->instIdx);
+		jdi_free_dma_memory(coreIdx, &info->pVbBase[idx]);
 		osal_memset((void *)&info->pVbBase[idx], 0x00, sizeof(jpu_buffer_t));
 	}
 }
 
 /* code review E1: No need to return value */
-static void releaseFrame(JpgDecRendererCtx* ctx, JpgDecOutputInfo* result)
+static void releaseFrame(ComponentImpl *com, JpgDecOutputInfo* result)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	JpgDecRendererCtx *ctx = (JpgDecRendererCtx *) com->context;
 	osal_mutex_lock(ctx->lock);
 	if (result->indexFrameDisplay >= 0) {
 		if (ctx->initialInfo->sequenceNo != result->sequenceNo) {
@@ -175,10 +179,10 @@ static void releaseFrame(JpgDecRendererCtx* ctx, JpgDecOutputInfo* result)
 			JpgDecSeqMemInfo* memInfo = Queue_Peek(ctx->seqMemQ);
 			if (memInfo != NULL) {
 				// release linear fb
-				freeFrameBuffer(ctx, result->indexFrameDisplay, memInfo);
+				freeFrameBuffer(com->coreIdx, result->indexFrameDisplay, memInfo);
 				if (memInfo->remainingCount == 0U) {
-					JLOG(WARN, "%s%02d <%s:%d> RemainingCout must be greater than zero\n",
-						FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+					JLOG(WARN, "%s[core%02d]%02d <%s:%d> RemainingCout must be greater than zero\n",
+						FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 				} else {
 					memInfo->remainingCount--;
 				}
@@ -214,7 +218,7 @@ static JpgRet setParamfreeFrameBuffers(ComponentImpl * com)
 
 	for (idx = 0; idx < MAX_REG_FRAME; idx++) {
 		if (remainingFbs[idx] == FALSE) {
-			freeFrameBuffer(ctx, (int32_t)idx, &seqMem);
+			freeFrameBuffer(com->coreIdx, (int32_t)idx, &seqMem);
 		}
 	}
 
@@ -224,8 +228,8 @@ static JpgRet setParamfreeFrameBuffers(ComponentImpl * com)
 
 	ctx->fbAllocated = FALSE;
 	osal_mutex_unlock(ctx->lock);
-	JLOG(INFO, "%s%02d Sequence changed and remain buffer count %d(total=%d).\n",
-		FILE_TAG, ctx->instIdx, seqMem.remainingCount, seqMem.linearNum);
+	JLOG(INFO, "%s[core%02d]%02d Sequence changed and remain buffer count %d(total=%d).\n",
+		FILE_TAG, com->coreIdx, com->instIdx, seqMem.remainingCount, seqMem.linearNum);
 
 	return JPG_RET_SUCCESS;
 }
@@ -295,8 +299,8 @@ static JpgRet allocateFrameBuffer(ComponentImpl * com)
 	Uint32 fbPreLumaStride, fbPreChromaStride;
 
 	if (taskCtx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL taskCtx.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL taskCtx.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return JPG_RET_FAILURE;
 	}
 
@@ -346,9 +350,9 @@ static JpgRet allocateFrameBuffer(ComponentImpl * com)
 				(decOpenParam->outputFormat == JPG_FORMAT_440)) {
 				// Do nothing
 			} else {
-				JLOG(ERR, "%s%02d The rotator cannot work with the format converter "
+				JLOG(ERR, "%s[core%02d]%02d The rotator cannot work with the format converter "
 					"together. Source format = %d, Dst format = %d.\n",
-					FILE_TAG, ctx->instIdx,
+					FILE_TAG, com->coreIdx, com->instIdx,
 					initialInfo->sourceFormat, decOpenParam->outputFormat);
 				ctx->errCode = JPG_RET_INVALID_PARAM;
 				return JPG_RET_FAILURE;
@@ -362,9 +366,9 @@ static JpgRet allocateFrameBuffer(ComponentImpl * com)
 		(decOpenParam->packedFormat == PACKED_JPG_FORMAT_NONE) &&
 		(decOpenParam->outputFormat != JPG_FORMAT_440) &&
 		(decOpenParam->outputFormat != JPG_FORMAT_MAX)) {
-		JLOG(ERR, "%s%02d The output format must be 440p or yuyv/yvyu/uyvy/vyuy "
+		JLOG(ERR, "%s[core%02d]%02d The output format must be 440p or yuyv/yvyu/uyvy/vyuy "
 			"for 422 rotation 90/270.(output format %d)\n",
-			FILE_TAG, ctx->instIdx, decOpenParam->outputFormat);
+			FILE_TAG, com->coreIdx, com->instIdx, decOpenParam->outputFormat);
 		ctx->errCode = JPG_RET_INVALID_PARAM;
 		return JPG_RET_FAILURE;
 	}
@@ -376,21 +380,21 @@ static JpgRet allocateFrameBuffer(ComponentImpl * com)
 			} else if (subsample == JPG_FORMAT_440) {
 				subsample = JPG_FORMAT_422;
 			} else {
-				JLOG(TRACE, "%s%02d Subsample is %d.\n", FILE_TAG,
-					ctx->instIdx, subsample);
+				JLOG(TRACE, "%s[core%02d]%02d Subsample is %d.\n",
+					FILE_TAG, com->coreIdx, com->instIdx, subsample);
 			}
 		}
 	}
-	JLOG(INFO, "%s%02d AllocateFrameBuffer subsample %d cbcrIntlv %d packed %d.\n",
-		FILE_TAG, ctx->instIdx, subsample, cbcrIntlv, packed);
+	JLOG(INFO, "%s[core%02d]%02d AllocateFrameBuffer subsample %d cbcrIntlv %d packed %d.\n",
+		FILE_TAG, com->coreIdx, com->instIdx, subsample, cbcrIntlv, packed);
 
 	GetJpgFrameBufStride(subsample, cbcrIntlv, packed, scalerOn, decodingWidth,
 		decodingHeight, bytePerPixel, &fbLumaStride, &fbLumaHeight,
 		&fbChromaStride, &fbChromaHeight, &fbPreLumaStride, &fbPreChromaStride);
 
-	JLOG(INFO, "%s%02d FbLumaStride %d fbLumaHeight %d fbChromaStride %d "
+	JLOG(INFO, "%s[core%02d]%02d FbLumaStride %d fbLumaHeight %d fbChromaStride %d "
 		"fbChromaHeight %d fbPreLumaStride %d fbPreChromaStride %d\n",
-		FILE_TAG, ctx->instIdx,
+		FILE_TAG, com->coreIdx, com->instIdx,
 		fbLumaStride, fbLumaHeight, fbChromaStride, fbChromaHeight,
 		fbPreLumaStride, fbPreChromaStride);
 	if (fbPreLumaStride != fbLumaStride || fbPreChromaStride != fbChromaStride) {
@@ -411,11 +415,11 @@ static JpgRet allocateFrameBuffer(ComponentImpl * com)
 
 	for (i = 0; i < ctx->fbCount; i++) {
 		ctx->pVbBase[i].size = fbSize;
-		if (jdi_allocate_dma_memory(&ctx->pVbBase[i], DEC_FB_LINEAR, taskCtx->instIdx) < 0) {
-			JLOG(ERR, "%s%02d Fail to allocate frame buffer size=%d\n",
-				FILE_TAG, ctx->instIdx, ctx->pVbBase[i].size);
+		if (jdi_allocate_dma_memory(com->coreIdx, &ctx->pVbBase[i], DEC_FB_LINEAR, taskCtx->instIdx) < 0) {
+			JLOG(ERR, "%s[core%02d]%02d Fail to allocate frame buffer size=%d\n",
+				FILE_TAG, com->coreIdx, com->instIdx, ctx->pVbBase[i].size);
 			for (j = 0; j < i; j++) {
-				jdi_free_dma_memory(&ctx->pVbBase[j], ctx->instIdx);
+				jdi_free_dma_memory(com->coreIdx, &ctx->pVbBase[j]);
 				osal_memset(&ctx->pVbBase[j], 0x00, sizeof(jpu_buffer_t));
 			}
 			ctx->pVbBase[i].size = 0;
@@ -443,13 +447,13 @@ static JpgRet allocateFrameBuffer(ComponentImpl * com)
 			fbSize = fbLumaSize + fbChromaSize;
 		}
 		ctx->backVbBase.size = fbSize;
-		if (jdi_allocate_dma_memory(&(ctx->backVbBase), DEC_TASK,
+		if (jdi_allocate_dma_memory(com->coreIdx, &(ctx->backVbBase), DEC_TASK,
 			taskCtx->instIdx) < 0) {
-			JLOG(ERR, "%s%02d Fail to allocate frame buffer size=%d\n",
-				FILE_TAG, ctx->instIdx, ctx->backVbBase.size);
+			JLOG(ERR, "%s[core%02d]%02d Fail to allocate frame buffer size=%d\n",
+				FILE_TAG, com->coreIdx, com->instIdx, ctx->backVbBase.size);
 			ctx->backVbBase.size = 0;
 			for (i = 0; i < ctx->fbCount; i++) {
-				jdi_free_dma_memory(&(ctx->pVbBase[i]), ctx->instIdx);
+				jdi_free_dma_memory(com->coreIdx, &(ctx->pVbBase[i]));
 				osal_memset(&(ctx->pVbBase[i]), 0x00, sizeof(jpu_buffer_t));
 			}
 			ctx->errCode = JPG_RET_INSUFFICIENT_RESOURCE;
@@ -477,14 +481,14 @@ static JpgRet reallocateFrameBuffers(ComponentImpl * com,
 
 	// here we won't change the fb count
 	if ((ctx->backVbBase.size > 0U) && (ctx->backVbBase.phys_addr != 0U)) {
-		jdi_free_dma_memory(&ctx->backVbBase, ctx->instIdx);
+		jdi_free_dma_memory(com->coreIdx, &ctx->backVbBase);
 		osal_memset(&ctx->backVbBase, 0x00, sizeof(ctx->backVbBase));
 	}
 
 	/* request frame buffer from jpeg decoder */
 	ret = allocateFrameBuffer(com);
 	if (ret != JPG_RET_SUCCESS) {
-		JLOG(ERR, "%s%02d Fail to reallocate frame buffer.\n", FILE_TAG, ctx->instIdx);
+		JLOG(ERR, "%s[core%02d]%02d Fail to reallocate frame buffer.\n", FILE_TAG, com->coreIdx, com->instIdx);
 	}
 
 	return ret;
@@ -499,8 +503,8 @@ static CNMComponentParamRet JpgDecSetParamRenderer(ComponentImpl * from,
 	Int32 idx;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return CNM_COMPONENT_PARAM_NOT_READY;
 	}
 
@@ -516,8 +520,8 @@ static CNMComponentParamRet JpgDecSetParamRenderer(ComponentImpl * from,
 	case SET_PARAM_JPEG_DISP_FLAG:
 		osal_mutex_lock(ctx->lock);
 		if (data == NULL) {
-			JLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+			JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 			ret = FALSE;
 		} else {
 			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -531,7 +535,7 @@ static CNMComponentParamRet JpgDecSetParamRenderer(ComponentImpl * from,
 		osal_mutex_unlock(ctx->lock);
 		break;
 	default:
-		JLOG(INFO, "%s%02d CommandType not support:%d\n", FILE_TAG, ctx->instIdx, commandType);
+		JLOG(INFO, "%s[core%02d]%02d CommandType not support:%d\n", FILE_TAG, com->coreIdx, com->instIdx, commandType);
 		ret = FALSE;
 		break;
 	}
@@ -557,14 +561,14 @@ static BOOL JpgDecPrepareRenderer(ComponentImpl *com, BOOL *done) {
 	JpgRet jpg_ret;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (done == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL done.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL done.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -596,7 +600,7 @@ static BOOL JpgDecPrepareRenderer(ComponentImpl *com, BOOL *done) {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	ctx->pFbSrcMem = (JPG_FRAME_BUF *) osal_malloc(ctx->fbCount * sizeof(JPG_FRAME_BUF));
 	if (ctx->pFbSrcMem == NULL) {
-		JLOG(ERR, "%s%02d Fail to allocate Fb buffer room.\n", FILE_TAG, ctx->instIdx);
+		JLOG(ERR, "%s[core%02d]%02d Fail to allocate Fb buffer room.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return FALSE;
 	}
 	osal_memset((void *)ctx->pFbSrcMem, 0x00, ctx->fbCount * sizeof(JPG_FRAME_BUF));
@@ -604,7 +608,7 @@ static BOOL JpgDecPrepareRenderer(ComponentImpl *com, BOOL *done) {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	ctx->pVbBase = (jpu_buffer_t *) osal_malloc(ctx->fbCount * sizeof(jpu_buffer_t));
 	if (ctx->pVbBase == NULL) {
-		JLOG(ERR, "%s%02d Fail to allocate VB buffer room.\n", FILE_TAG, ctx->instIdx);
+		JLOG(ERR, "%s[core%02d]%02d Fail to allocate VB buffer room.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		osal_free(ctx->pFbSrcMem);
 		ctx->pFbSrcMem = NULL;
 		return FALSE;
@@ -614,12 +618,12 @@ static BOOL JpgDecPrepareRenderer(ComponentImpl *com, BOOL *done) {
 	/* request frame buffer from jpeg decoder */
 	jpg_ret = allocateFrameBuffer(com);
 	if (jpg_ret != JPG_RET_SUCCESS) {
-		JLOG(ERR, "%s%02d Fail to allocate frame buffer.\n", FILE_TAG, ctx->instIdx);
+		JLOG(ERR, "%s[core%02d]%02d Fail to allocate frame buffer.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return FALSE;
 	}
 
 	*done = TRUE;
-	JLOG(TRACE, "%s%02d Success to prepare %s.\n", FILE_TAG, ctx->instIdx, com->name);
+	JLOG(TRACE, "%s[core%02d]%02d Success to prepare %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 
 	return TRUE;
 }
@@ -645,14 +649,14 @@ static BOOL JpgDecExecuteRenderer(ComponentImpl *com, PortContainer *in,
 	PortContainerFB *srcData = (PortContainerFB *) in;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (srcData == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL in data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL in data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -660,15 +664,15 @@ static BOOL JpgDecExecuteRenderer(ComponentImpl *com, PortContainer *in,
 	srcData->ownedByClient = TRUE;
 	srcData->reuse = FALSE;
 #if 0
-	jpg_ret = JPU_DecUpdateBitstreamBuffer(ctx->handle, 0);
+	jpg_ret = JPU_DecUpdateBitstreamBuffer(com->coreIdx, ctx->handle, 0);
 	if (jpg_ret != JPG_RET_SUCCESS) {
-		JLOG(ERR, "%s%02d JPU dec update bitstream buffer error.\n", FILE_TAG, ctx->instIdx);
+		JLOG(ERR, "%s[core%02d]%02d JPU dec update bitstream buffer error.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return FALSE;
 	}
 #endif
 	if (srcData->last == TRUE) {
-		JLOG(INFO, "%s%02d Component %s gets the last frame.\n", FILE_TAG,
-			ctx->instIdx, com->name);
+		JLOG(INFO, "%s[core%02d]%02d Component %s gets the last frame.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, com->name);
 	}
 
 	return TRUE;
@@ -693,13 +697,13 @@ static void JpgDecReleaseRenderer(ComponentImpl *com)
 		if (ctx->pVbBase != NULL) {
 			for (i = 0; i < ctx->fbCount; i++) {
 				if ((ctx->pVbBase[i].phys_addr != 0U) && (ctx->pVbBase[i].size != 0U)) {
-					jdi_free_dma_memory(&ctx->pVbBase[i], ctx->instIdx);
+					jdi_free_dma_memory(com->coreIdx, &ctx->pVbBase[i]);
 					osal_memset(&ctx->pVbBase[i], 0x00, sizeof(jpu_buffer_t));
 				}
 			}
 		}
 		if ((ctx->backVbBase.size != 0U) && (ctx->backVbBase.phys_addr != 0U)) {
-			jdi_free_dma_memory(&ctx->backVbBase, ctx->instIdx);
+			jdi_free_dma_memory(com->coreIdx, &ctx->backVbBase);
 			osal_memset(&ctx->backVbBase, 0x00, sizeof(jpu_buffer_t));
 		}
 	}
@@ -730,7 +734,7 @@ static BOOL JpgDecDestroyRenderer(ComponentImpl *com)
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 		while ((memInfo = Queue_Peek(ctx->seqMemQ)) != NULL) {
 			for (idx = 0; idx < MAX_REG_FRAME; idx++) {
-				freeFrameBuffer(ctx, (int32_t)idx, memInfo);
+				freeFrameBuffer(com->coreIdx, (int32_t)idx, memInfo);
 			}
 			Queue_Dequeue(ctx->seqMemQ);
 		}
@@ -744,7 +748,7 @@ static BOOL JpgDecDestroyRenderer(ComponentImpl *com)
 		if (ctx->lockAttr != NULL) {
 			osal_mutex_attr_destroy(ctx->lockAttr);
 		}
-		JLOG(TRACE, "%s%02d Success to destroy %s.\n", FILE_TAG, ctx->instIdx, com->name);
+		JLOG(TRACE, "%s[core%02d]%02d Success to destroy %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		osal_free(ctx);
 		com->context = NULL;
 	}
@@ -835,26 +839,26 @@ static BOOL JpgDecGetBufInfoRenderer(ComponentImpl *com, PortContainer *data,
 	uint32_t tmp = 0U;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (buffer == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL buffer.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL buffer.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
 	if (sinkData == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
 	if (ctx->initialInfo == NULL) {
-		JLOG(ERR, "%s%02d Component %s initial information is NULL.\n",
-			FILE_TAG, ctx->instIdx, com->name);
+		JLOG(ERR, "%s[core%02d]%02d Component %s initial information is NULL.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		return FALSE;
 	}
 
@@ -910,15 +914,15 @@ static BOOL JpgDecGetBufInfoRenderer(ComponentImpl *com, PortContainer *data,
 		info->sequence_no = sinkData->decInfo.sequenceNo;
 	}
 #ifdef USE_ION
-	if ((com->cache_invalid_en == NULL) && (buffer->vframe_buf.size > 0U)) {
+	if ((osal_env_is_empty(com->cache_invalid_en)) && (buffer->vframe_buf.size > 0U)) {
 		Uint32 inv_size = buffer->vframe_buf.size;
 		if (inv_size > ctx->pVbBase[frameIndex].size) {
 			inv_size = ctx->pVbBase[frameIndex].size;
 		}
 		// Invalide the cache buffer
-		if (jdi_invalidate_dma_memory(&ctx->pVbBase[frameIndex], 0, inv_size) < 0) {
-			JLOG(ERR, "%s%02d Component %s fails to invalidate buffer(phy=0x%llx, size=%d).\n",
-				FILE_TAG, ctx->instIdx, com->name, ctx->pVbBase[frameIndex].phys_addr,
+		if (jdi_invalidate_dma_memory(com->coreIdx, &ctx->pVbBase[frameIndex], 0, inv_size) < 0) {
+			JLOG(ERR, "%s[core%02d]%02d Component %s fails to invalidate buffer(phy=0x%llx, size=%d).\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name, ctx->pVbBase[frameIndex].phys_addr,
 				ctx->pVbBase[frameIndex].size);
 		}
 	}
@@ -938,20 +942,20 @@ static BOOL JpgDecCheckBufValidRenderer(ComponentImpl * com, PortContainer * dat
 	Uint32 bufSize;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (buffer == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL buffer.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL buffer.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
 	if (sinkData == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -969,16 +973,16 @@ static BOOL JpgDecCheckBufValidRenderer(ComponentImpl * com, PortContainer * dat
 		}
 		osal_mutex_unlock(ctx->lock);
 		if (frameIndex >= 0 && (uint32_t)frameIndex < MAX_REG_FRAME) {
-			releaseFrame(ctx, &sinkData->decInfo);
+			releaseFrame(com, &sinkData->decInfo);
 		}
 
 		return TRUE;
 	}
 
-	JLOG(INFO, "%s%02d Invalid output buffer information: Buffer type=%d, "
+	JLOG(INFO, "%s[core%02d]%02d Invalid output buffer information: Buffer type=%d, "
 		"Virtual addr=%p, Physical addr=0x%llx, Size=%u.\nThe right buffer information "
 		"should be Buffer type=%d, Virtual addr=0x%llx, Physical addr=0x%llx, Size=%u.\n",
-		FILE_TAG, ctx->instIdx, buffer->type, buffer->vframe_buf.vir_ptr[0],
+		FILE_TAG, com->coreIdx, com->instIdx, buffer->type, buffer->vframe_buf.vir_ptr[0],
 		buffer->vframe_buf.phy_ptr[0], buffer->vframe_buf.size, MC_VIDEO_FRAME_BUFFER,
 		sinkData->buf.vbY.virt_addr, sinkData->buf.vbY.phys_addr,
 		bufSize);
@@ -993,14 +997,14 @@ static Uint32 JpgDecGetPortContainerSizeRenderer(struct ComponentImpl *com,
 	JpgDecRendererCtx *ctx = (JpgDecRendererCtx *) com->context;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return 0;
 	}
 
 	if (data == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL inPort.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL inPort.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return 0;
 	}
 

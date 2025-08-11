@@ -33,11 +33,15 @@ extern "C" {
 #include "hb_tool_server.h"
 #endif
 
-#define MAX_FILES (1024u)
+#define MAX_FILES (65535u)
 #define MAX_PATH (512u)
 #define MAX_DUMP_CNT (5u)
 #define tuning_pr_fmt(fmt) "[Tuning]:[%s][%d]" fmt "\n", __func__, __LINE__
 #define tuning_log(fmt, ...) tuning_utils_log_warpper(tuning_pr_fmt(fmt), ##__VA_ARGS__)
+#define RAW (0u)
+#define YUV (1u)
+#define RGB (2u)
+#define YUV_RAW (3u)
 
 typedef struct vpm_param_s {
 	char *vpm_file; // for vpm cfg file
@@ -61,7 +65,8 @@ typedef struct tuning_data_s {
 
 typedef struct isp_param_s {
 	char *hp_file; // for hobot_player cfg file
-	char *dirpath;
+	char *input_dirpath;
+	char *output_dirpath;
 	uint32_t fb_loop_cnt;
 	uint32_t dump_cnt;
 	uint32_t dump_index;
@@ -76,6 +81,9 @@ typedef struct isp_param_s {
 	uint32_t raw_num;
 	uint32_t ctx_num;
 	uint32_t raw_format;
+	uint32_t width;
+	uint32_t height;
+	uint32_t type; // raw/rgb/yuv/yuv_raw
 	VIO_DATA_TYPE_E data_type;
 	isp_context_t isp_ctx[MAX_DUMP_CNT];
 	hb_vio_buffer_t isp_buf[MAX_DUMP_CNT];
@@ -89,6 +97,11 @@ typedef struct pym_param_s {
 	pym_buffer_v3_t pym_buf[MAX_DUMP_CNT];
 } pym_param_t;
 
+typedef struct codec_param_s {
+	uint32_t quality_factor;
+	uint32_t enable;
+} codec_param_t;
+
 typedef struct tool_param_s {
 	uint32_t work_mode;
 	uint32_t dual_sensor;
@@ -96,6 +109,7 @@ typedef struct tool_param_s {
 	vin_param_t vin_param;
 	isp_param_t isp_param;
 	pym_param_t pym_param;
+	codec_param_t codec_param;
 } tool_param_t;
 
 typedef enum ENUM_PYM_LAYER_TYPE {

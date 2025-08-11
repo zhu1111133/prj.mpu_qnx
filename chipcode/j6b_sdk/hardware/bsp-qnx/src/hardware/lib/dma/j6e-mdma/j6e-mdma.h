@@ -18,7 +18,12 @@
 #include <stdint.h>
 
 #define DWC_DMA1_BASE                   (0x35500000ul)
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define DWC_DMA2_BASE                   (0x25840000ul)
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 #define DWC_DMA2_BASE                   (0x2a2e1000ul)
+#endif
 #define DWC_DMA3_BASE                   (0x35520000ul)
 #define DWC_DMA4_BASE                   (0x35530000ul)
 #define DWC_DMA5_BASE                   (0x35540000ul)
@@ -63,8 +68,14 @@
 #define XDMA_UPPER_LIMIT                (0xFFFFFFFFFFFFFFFFul)
 #define XDMA_LOWER_LIMIT                (0)
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define XDMA_FIRST_INTERRUPT            (16+32)
+#define XDMA_DMAC_AP_NUM                (1)
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 #define XDMA_FIRST_INTERRUPT            (330+32)
 #define XDMA_DMAC_AP_NUM                (2)
+#endif
 #define DW_DMAC_CHANNEL_NUMB            (2)
 #define IST_THREAD_PRIORITY             (50)
 #define DATA_WIDTH_BITS                 (128u)

@@ -12,10 +12,12 @@
 #ifndef __MIPI_PHY_WRAP_H__
 #define __MIPI_PHY_WRAP_H__
 
-#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIE
-#include "mipi_phy_wrap_reg.h"
-#else
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 #include "mipi_phy_wrap_reg_j6e.h"
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+#include "mipi_phy_wrap_reg_j6p.h"
+#else
+#include "mipi_phy_wrap_reg_j6b.h"
 #endif
 
 #ifndef osdev_pre
@@ -36,8 +38,8 @@
 		mipi_err(NULL, format "\n", ##__VA_ARGS__)
 
 /* phy wrap apis */
-void mipi_phy_wrap_write_field(void *reg_base, enum mipi_phy_wrap_field_names field, uint32_t field_value);
-void mipi_phy_wrap_write_reg(void *reg_base, enum mipi_phy_wrap_reg_names reg, uint32_t value);
+void mipi_phy_wrap_write_field(void *reg_base, enum mipi_phy_wrap_field_name field, uint32_t field_value);
+void mipi_phy_wrap_write_reg(void *reg_base, enum mipi_phy_wrap_reg_name reg, uint32_t value);
 void __iomem * mipi_phy_wrap_get_phy_base(void);
 int32_t mipi_phy_wrap_idi_enable(int32_t rx_id, int32_t enable);
 int8_t mipi_phy_wrap_id_get(uint32_t rx_id);

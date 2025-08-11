@@ -17,6 +17,8 @@ obj-$(CONFIG_CMD_BOOTI) += bootm.o bootm_os.o
 obj-$(CONFIG_CMD_PXE) += pxe_utils.o
 obj-$(CONFIG_CMD_SYSBOOT) += pxe_utils.o
 
+obj-$(CONFIG_HOBOT_J6) += hb_qnx_boot.o
+
 endif
 
 obj-y += image.o image-board.o

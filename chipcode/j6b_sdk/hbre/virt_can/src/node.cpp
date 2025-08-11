@@ -124,6 +124,7 @@ ErrorCode Node::RecvMsg(CanFramePack& data) {
     if (llabs(static_cast<std::int64_t>(phc_time) - static_cast<std::int64_t>(data.GetMcuTimestamp())) > static_cast<std::int64_t>(max_delay_ms))
     {
       err_cnt++;
+      ret = ErrorCode::ERROR_CODE_LATENCY_TOO_LARGE;
       //exceed 1s,units is ms
       if (llabs(static_cast<std::int64_t>(phc_time) - timeline) > 1000)
       {

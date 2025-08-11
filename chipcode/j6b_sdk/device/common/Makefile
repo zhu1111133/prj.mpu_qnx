@@ -12,17 +12,22 @@ OBJDUMP = ${CROSS_COMPILE}objdump
 READELF = ${CROSS_COMPILE}readelf
 NM = ${CROSS_COMPILE}nm
 
-CFLAGS = -Wall -Werror 
+CFLAGS = -Wall -Werror
 CFLAGS += -Wno-stringop-overflow -Wno-unused-result -Wno-stringop-truncation -Wno-array-bounds
 CFLAGS += -Wno-format-truncation -Wno-maybe-uninitialized -Wno-format-overflow -Wno-stringop-overread
 
-CXXFLAGS = -Wall -Werror 
+CXXFLAGS = -Wall -Werror
 CXXFLAGS += -Wno-stringop-overflow -Wno-stringop-truncation -Wno-array-bounds -Wno-stringop-overread
 CXXFLAGS += -Wno-maybe-uninitialized -Wno-unused-result -Wno-format-truncation
 
 CFLAGS_DYNAMIC = -fPIC -shared
 CFLAGS_STATIC = -rcs
 CFLAGS_EXEC =
+
+ifeq (${HR_STRICT_CHECK_ENABLE},true)
+	CFLAGS += -Wimplicit-fallthrough
+	CXXFLAGS += -Wimplicit-fallthrough
+endif
 
 ifeq (${HR_TARGET_MODE},debug)
 	CFLAGS += -g -O0
@@ -36,6 +41,18 @@ else ifeq (${HR_TARGET_MODE},release)
 else
 	CFLAGS += -g -O0
 	CXXFLAGS += -g -O0
+endif
+
+ifeq (${J6P},y)
+	CFLAGS += -DCONFIG_ARCH_HOBOT_SOC_SIGIP=y
+	CXXFLAGS += -DCONFIG_ARCH_HOBOT_SOC_SIGIP=y
+else ifeq (${J6E},y)
+	CFLAGS += -DCONFIG_ARCH_HOBOT_SOC_SIGIE=y
+	CXXFLAGS += -DCONFIG_ARCH_HOBOT_SOC_SIGIE=y
+else ifeq (${J6B},y)
+	CFLAGS += -DCONFIG_ARCH_HOBOT_SOC_SIGIB=y
+	CXXFLAGS += -DCONFIG_ARCH_HOBOT_SOC_SIGIB=y
+else
 endif
 
 LDFLAGS = -L${OUTPUT_HBROOTFS_DIR}/lib

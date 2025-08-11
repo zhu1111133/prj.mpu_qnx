@@ -168,5 +168,8 @@ uint32_t calib_mgr_write_hal_lut(acamera_calib_mgr_entry_t *entry, void *data, u
  */
 uint32_t calib_mgr_lut_write(acamera_calib_mgr_entry_t *entry, const void *data, uint32_t data_size, uint32_t idx);
 uint32_t calib_mgr_lut_read(acamera_calib_mgr_entry_t *entry, void *data, uint32_t data_size, uint32_t idx);
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+void acamera_calib_mgr_clear_flag(uint32_t hw_id, uint32_t slot_id);
+#endif
 
 #endif // __ACAMERA_CALIB_MGR_H__

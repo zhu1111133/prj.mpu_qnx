@@ -4,7 +4,6 @@
 #include "genalloc.h"
 #include "osal.h"
 #include "util.h"
-#include "bug.h"
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
@@ -93,6 +92,7 @@ bitmap_find_next_zero_area(unsigned long *map,
  * @pool: pool to find the fit region memory from
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 unsigned long gen_pool_first_fit(unsigned long *map, unsigned long size,
 		unsigned long start, unsigned int nr, void *data,
 		struct gen_pool *pool, unsigned long start_addr)
@@ -112,6 +112,7 @@ unsigned long gen_pool_first_fit(unsigned long *map, unsigned long size,
  * @start_addr: start addr of alloction chunk
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 unsigned long gen_pool_first_fit_align(unsigned long *map, unsigned long size,
 		unsigned long start, unsigned int nr, void *data,
 		struct gen_pool *pool, unsigned long start_addr)
@@ -270,6 +271,7 @@ bitmap_clear_ll(unsigned long *map, unsigned long start, unsigned long nr)
  * Create a new special memory pool that can be used to manage special purpose
  * memory not managed by the regular kmalloc/kfree interface.
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 struct gen_pool *gen_pool_create(int min_alloc_order, int nid)
 {
 	struct gen_pool *pool;
@@ -306,6 +308,7 @@ struct gen_pool *gen_pool_create(int min_alloc_order, int nid)
  *
  * Returns 0 on success or a -ve errno on failure.
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int gen_pool_add_owner(struct gen_pool *pool, unsigned long virt, phys_addr_t phys,
 		 size_t size, int nid, void *owner)
 {
@@ -336,6 +339,7 @@ int gen_pool_add_owner(struct gen_pool *pool, unsigned long virt, phys_addr_t ph
 	return 0;
 }
 
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int qnx_gen_pool_add_owner(int fd, struct gen_pool *pool, unsigned long virt,
          phys_addr_t phys, size_t size, int nid, void *owner)
 {
@@ -375,6 +379,7 @@ int qnx_gen_pool_add_owner(int fd, struct gen_pool *pool, unsigned long virt,
  * Destroy the specified special memory pool. Verifies that there are no
  * outstanding allocations.
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 void gen_pool_destroy(struct gen_pool *pool)
 {
 	struct list_head *_chunk, *_next_chunk;
@@ -418,6 +423,7 @@ void gen_pool_destroy(struct gen_pool *pool)
  * Can not be used in NMI handler on architectures without
  * NMI-safe cmpxchg implementation.
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 unsigned long gen_pool_alloc_algo_owner(struct gen_pool *pool, size_t size,
 		genpool_algo_t algo, void *data, void **owner)
 {
@@ -496,6 +502,7 @@ retry:
  * pool.  Can not be used in NMI handler on architectures without
  * NMI-safe cmpxchg implementation.
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 void gen_pool_free_owner(struct gen_pool *pool, unsigned long addr, size_t size,
 		void **owner)
 {

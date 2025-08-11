@@ -1,7 +1,7 @@
 menu "libefuse"
 
 config HB_PKG_LIBEFUSE
-    depends on HB_COMP_HBRE
+    select HB_PKG_OPTEE_CLIENT_DEV
     bool "Build package libefuse"
     default y
 

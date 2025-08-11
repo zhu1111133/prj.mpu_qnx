@@ -1973,8 +1973,12 @@ void cmos_update_hw(cmos_fsm_ptr_t p_fsm)
 	isp_general_dynamic_gamma_update(p_fsm);
 	/* update iridix lut */
 	isp_general_dynamic_iridix_lut_update(p_fsm);
+	/* update iridix gtm lut */
+	isp_general_dynamic_gtm_lut_update(p_fsm);
 	/* update tuning param*/
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	isp_tuning_param_change(p_fsm);
+#endif
 }
 
 void cmos_deinit(cmos_fsm_ptr_t p_fsm)

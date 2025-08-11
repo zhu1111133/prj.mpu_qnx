@@ -24,16 +24,6 @@ struct work_struct {
 	 bool in_list;
 };
 
-
-static inline bool freezing(struct task_struct *p)
-{
-	return false;
-}
-
-static inline bool set_freezable(void) {
-	return false;
-}
-
 #define INIT_WORK(work, fn)			\
 	do {								\
 		(work)->func = (fn);				\

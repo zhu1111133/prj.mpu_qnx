@@ -32,6 +32,11 @@
  * @design
  */
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+extern int32_t hobot_mipi_csi_module_init(void);
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+extern void hobot_mipi_csi_module_exit(void);
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 void mipi_csi_init(void)
 {
 	int ret;

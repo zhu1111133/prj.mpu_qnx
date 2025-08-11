@@ -82,34 +82,30 @@ fastboot_flash_mtd() {
 		fastboot flash fpt "${img_dir}/fpt_nose.img"
 	fi
 
-	fastboot flash HSM_FW "${img_dir}/HSM_FW.img"
-	fastboot flash HSM_FW_bak "${img_dir}/HSM_FW.img"
-
-	fastboot flash HSM_RCA "${img_dir}/HSM_RCA.img"
-	fastboot flash HSM_RCA_bak "${img_dir}/HSM_RCA.img"
-
-
-	if [ $lifecycle -ge 4 ]; then
-		fastboot flash keyimage "${img_dir}/keyimage_ohp.img"
-		fastboot flash keyimage_bak "${img_dir}/keyimage_ohp.img"
-	else
-		fastboot flash keyimage "${img_dir}/keyimage.img"
-		fastboot flash keyimage_bak "${img_dir}/keyimage.img"
+	if [ x"${security_mode}" == x"true" ];then
+		if [ x"${slot_a}" == x"true" ];then
+			fastboot flash HSM_FW_a "${img_dir}/HSM_FW.img"
+		fi
+		if [ x"${slot_b}" == x"true" ];then
+			fastboot flash HSM_FW_b "${img_dir}/HSM_FW.img"
+		fi
 	fi
+
 
 	if [ x"${security_mode}" == x"true" ];then
-		fastboot flash SBL "${img_dir}/SBL.img"
-		fastboot flash SBL_bak "${img_dir}/SBL.img"
+		if [ x"${slot_a}" == x"true" ];then
+			fastboot flash SBL_a "${img_dir}/SBL.img"
+		fi
+		if [ x"${slot_b}" == x"true" ];then
+			fastboot flash SBL_b "${img_dir}/SBL.img"
+		fi
 	else
-		fastboot flash SBL "${img_dir}/SBL_nose.img"
-		fastboot flash SBL_bak "${img_dir}/SBL_nose.img"
-	fi
-
-	if [ x"${slot_a}" == x"true" ];then
-		fastboot flash scp_a "${img_dir}/scp.img"
-	fi
-	if [ x"${slot_b}" == x"true" ];then
-		fastboot flash scp_b "${img_dir}/scp.img"
+		if [ x"${slot_a}" == x"true" ];then
+			fastboot flash SBL_a "${img_dir}/SBL_nose.img"
+		fi
+		if [ x"${slot_b}" == x"true" ];then
+			fastboot flash SBL_b "${img_dir}/SBL_nose.img"
+		fi
 	fi
 
 	if [ x"${slot_a}" == x"true" ];then
@@ -125,8 +121,6 @@ fastboot_flash_mtd() {
 	if [ x"${slot_b}" == x"true" ];then
 		fastboot flash MCU_b "${img_dir}/${mcu_img}"
 	fi
-
-	fastboot flash misc "${img_dir}/misc.img"
 }
 
 fastboot_flash_blk() {

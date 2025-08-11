@@ -185,9 +185,9 @@ static int dw_process_interrupts(dw_spi_t *spi) {
 
     /* Get interrupt status */
     const uint32_t value = dw_read32(spi, DW_SPI_SR);
+#ifdef IRQMISMATCH_CHECK
     const uint32_t status = dw_read32(spi, DW_SPI_ISR);
 
-#ifdef IRQMISMATCH_CHECK
     if (status == 0) {
         diag_send_event_software(spi->module_id, EventId_IrqMismatch, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail);
     }

@@ -64,7 +64,11 @@
 
 // Refer this from kernel header file
 #define MAX_NUM_AUDIO_INSTANCE               32	// 4 -> 32
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIP
 #define MAX_NUM_VPU_CORE                1
+#else
+#define MAX_NUM_VPU_CORE                3
+#endif
 #define MAX_NUM_VCORE                   1
 
 #define MAX_ENC_AVC_PIC_WIDTH           4096

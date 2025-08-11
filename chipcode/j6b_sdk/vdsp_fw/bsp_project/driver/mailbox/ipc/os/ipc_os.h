@@ -41,14 +41,22 @@
 #include <stdbool.h>
 #include "osal_cache.h"
 #endif
+#if defined(IPC_XOS)
+#include "hb_vdsp_log.h"
+#endif
 
 #include "hb_ipc_interface.h"
 #include "ipc_shm.h"
 #include "ipc_queue.h"
 
 #if defined(IPC_XOS)
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIP || defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 #define INS_ENABLE_NUM			(7)/**< enable ipc instance number*/
 #define IPCFHAL_INS_NUM			(7U)/**< ipcfhal instance num*/
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define INS_ENABLE_NUM			(3)/**< enable ipc instance number*/
+#define IPCFHAL_INS_NUM			(3U)/**< ipcfhal instance num*/
+#endif
 #elif defined(IPC_FREERTOS)
 #define INS_ENABLE_NUM			(3)/**< enable ipc instance number*/
 #define EXT_CPU_INS			(1)/**< cpu&bpu ipc instance*/
@@ -121,7 +129,7 @@ extern struct ipc_instance_cfg g_custom_cfg_instances[INS_ENABLE_NUM];
 #define ipc_info(fmt, ...)		pr_info(ipc_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define ipc_dbg(fmt, ...)		pr_debug(ipc_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
-#elif defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(IPC_UBOOT)
+#elif defined(IPC_FREERTOS) || defined(IPC_UBOOT)
 /* convenience wrappers for printing errors and debug messages */
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define ipc_err(fmt, ...)		printf("ipc: %s()[%d] error: "fmt, __func__, __LINE__, ##__VA_ARGS__)
@@ -135,6 +143,16 @@ extern struct ipc_instance_cfg g_custom_cfg_instances[INS_ENABLE_NUM];
 #else
 #define ipc_dbg(fmt, ...)
 #endif
+#elif defined(IPC_XOS)
+/* convenience wrappers for printing errors and debug messages */
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define ipc_err(fmt, ...)		vdsp_log_print(ERR_TYPE_LEVEL, "ipc-drv: %s()[%d] error: "fmt, __func__, __LINE__, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define ipc_warn(fmt, ...)		vdsp_log_print(WARN_TYPE_LEVEL, "ipc-drv: %s()[%d] warn: "fmt, __func__, __LINE__, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define ipc_info(fmt, ...)		vdsp_log_print(INFO_TYPE_LEVEL, "ipc-drv: %s()[%d] info: "fmt, __func__, __LINE__, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define ipc_dbg(fmt, ...)		vdsp_log_print(DBG_TYPE_LEVEL, "ipc-drv: %s()[%d] debug: "fmt, __func__, __LINE__, ##__VA_ARGS__)
 #endif
 
 /* function declarations */

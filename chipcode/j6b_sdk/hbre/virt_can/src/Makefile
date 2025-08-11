@@ -69,8 +69,10 @@ endif
 ifeq ($(HB_PKG_LIBHBCANHAL_DEV_DEB), y)
 	$(Q)install -d ${MODULE_DEV_DIR}/usr/hobot/lib/
 	$(Q)install -d ${MODULE_DEV_DIR}/usr/hobot/etc/
+	$(Q)install -d ${MODULE_DEV_DIR}/usr/hobot/include/canhal/
 	install $(OBJECT) -m 0755 ${MODULE_DEV_DIR}/usr/hobot/lib/
 	install $(JSON) -m 0755 ${MODULE_DEV_DIR}/usr/hobot/etc/
+	install $(H_FILE) -m 0755 ${MODULE_DEV_DIR}/usr/hobot/include/canhal/
 	ln -srf ${MODULE_DEV_DIR}/usr/hobot/lib/$(RELNAME) \
 		${MODULE_DEV_DIR}/usr/hobot/lib/$(SONAME)
 	ln -srf ${MODULE_DEV_DIR}/usr/hobot/lib/$(RELNAME) \
@@ -85,5 +87,5 @@ endif
 		mkdir -p ${OUTPUT_HBROOTFS_DIR}/usr/lib/; \
 		mkdir -p ${OUTPUT_HBROOTFS_DIR}/include/; \
 		ln -srf $(OBJECT) ${OUTPUT_HBROOTFS_DIR}/usr/lib/${LINKNAME}; \
-		ln -srf ../include/canhal  ${OUTPUT_HBROOTFS_DIR}/include/canhal; \
+		ln -srf ../include/canhal  ${OUTPUT_HBROOTFS_DIR}/include/; \
 	fi

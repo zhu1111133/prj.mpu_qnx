@@ -40,9 +40,9 @@
 #define K5_ADDR_031        (0xF0)
 #define K6_ADDR_031        (0xF8)
 
-#define INTRIN_DATA_SIZE    8*sizeof(double)
+#define INTRIN_DATA_SIZE    58
+#define INTRIN_DATA_SIZE_LONGHORN    256
 #define STR_LEN		128
-#define FLASH_READ	0
 #define E2PROM_READ 1
 
 #define CONFIG_INDEX_ALL ( \
@@ -138,6 +138,13 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
 	},
+	[LONGHORN_M24F201D4P2A2_S2R0T8E6] = {
+		.serial_addr = 0x40,		// serial i2c addr
+		.sensor_addr = 0x1a,		// sensor i2c addr
+		.eeprom_addr = 0x50,		// eeprom i2c addr
+		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
+		.rclk_mfp = 0,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
+	},
 };
 
 static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
@@ -151,6 +158,7 @@ static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
 	SENSOR_EMADD(STARFISH_M24F196D4P0A3_S2R0T8E5, "0.0.1", "NULL", "NULL", &emode_data[STARFISH_M24F196D4P0A3_S2R0T8E5]),
 	SENSOR_EMADD(LONGHORN_M24F200D4P0A1_S2R0T8E6, "0.0.1", "NULL", "NULL", &emode_data[LONGHORN_M24F200D4P0A1_S2R0T8E6]),
 	SENSOR_EMADD(BRANDY_M24F210D4P1A1_S2T8E5, "0.0.1", "NULL", "NULL", &emode_data[BRANDY_M24F210D4P1A1_S2T8E5]),
+	SENSOR_EMADD(LONGHORN_M24F201D4P2A2_S2R0T8E6, "0.0.1", "NULL", "NULL", &emode_data[LONGHORN_M24F201D4P2A2_S2R0T8E6]),
 	SENSOR_EMEND(),
 };
 
@@ -621,11 +629,41 @@ static int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 {
 	int32_t ret = RET_OK, i;
 	int32_t setting_size = 0;
+	uint32_t val = 0;
 	deserial_info_t *deserial_if = sensor_info->deserial_info;
 
 	if (deserial_if == NULL) {
 		vin_err("deserial info is null!\n");
 		return -1;
+	}
+	if (sensor_info->extra_mode == LONGHORN_M24F201D4P2A2_S2R0T8E6) {
+		val = hb_vin_i2c_read_reg16_data8(sensor_info->bus_num, sensor_info->sensor_addr, isx031_mode_sel_setting[0]);
+		if (val != isx031_mode_sel_setting[1]) {
+			setting_size = sizeof(isx031_stream_off_setting) / sizeof(uint32_t) / 2;
+			ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+				SERDES_REG_WIDTH, setting_size, isx031_stream_off_setting);
+			if (ret < 0) {
+				vin_err("%s set stream off failed\n", sensor_info->sensor_name);
+				return ret;
+			}
+			usleep(40 * 1000);
+			setting_size = sizeof(isx031_mode_sel_setting) / sizeof(uint32_t) / 2;
+			ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+					SERDES_REG_WIDTH, setting_size, isx031_mode_sel_setting);
+			if (ret < 0) {
+				vin_err("sensor %s write isx031_mode_sel_setting\n",
+						sensor_info->sensor_name);
+				return ret;
+			}
+			setting_size = sizeof(isx031_stream_on_setting) / sizeof(uint32_t) / 2;
+			ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+				SERDES_REG_WIDTH, setting_size, isx031_stream_on_setting);
+			if (ret < 0) {
+				vin_err("%s set stream on failed\n", sensor_info->sensor_name);
+				return ret;
+			}
+			usleep(100 * 1000);
+		}
 	}
 
 	// sensor fps set
@@ -734,13 +772,25 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 			return ret;
 		}
 	}
-	int32_t setting_size = sizeof(fault_notification_mode_setting) / sizeof(uint32_t) / 2;
-	ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
-			REG16_VAL8, setting_size, fault_notification_mode_setting);
-	if (ret < 0) {
-		vin_err("sen_errb %d %s fault_notification_mode_setting write error\n",
-			sensor_info->port, sensor_info->sensor_name);
-		return ret;
+
+	if (sensor_info->extra_mode == LONGHORN_M24F201D4P2A2_S2R0T8E6) {
+		int32_t setting_size = sizeof(fault_notification_mode_setting_LONGHORN) / sizeof(uint32_t) / 2;
+		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+				REG16_VAL8, setting_size, fault_notification_mode_setting_LONGHORN);
+		if (ret < 0) {
+			vin_err("sen_errb %d %s fault_notification_mode_setting write error\n",
+				sensor_info->port, sensor_info->sensor_name);
+			return ret;
+		}
+	} else {
+		int32_t setting_size = sizeof(fault_notification_mode_setting) / sizeof(uint32_t) / 2;
+		ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+				REG16_VAL8, setting_size, fault_notification_mode_setting);
+		if (ret < 0) {
+			vin_err("sen_errb %d %s fault_notification_mode_setting write error\n",
+				sensor_info->port, sensor_info->sensor_name);
+			return ret;
+		}
 	}
 #endif
 	return ret;
@@ -893,7 +943,7 @@ static int32_t flash_i2c_write_retry(int32_t bus, uint8_t i2c_addr, const uint8_
 		}
 		if (k > 0)
 			usleep(5 * 1000);
-	} while (k--); /* bad case: write 10 time in case of fail */
+	} while (k--); /* bad case: write 20 time in case of fail */
 
 	if (ret < 0) {
 		vin_err("flash W %d@0x%02x: 0x%02x[%d] 0x%02x[%d] failed\n",
@@ -921,7 +971,7 @@ static int32_t flash_i2c_read_retry(int32_t bus, uint8_t i2c_addr, const uint8_t
 		}
 		if (k > 0)
 			usleep(5 * 1000);
-	} while (k--); /* bad case: write 10 time in case of fail */
+	} while (k--); /* bad case: write 20 time in case of fail */
 
 	return ret;
 }
@@ -1414,6 +1464,48 @@ int32_t sensor_intrinsic_params_from_flash_addr0(sensor_info_t *si,
 	return RET_OK;
 }
 
+int32_t sensor_intrinsic_params_from_flash_addr0_longhorn(sensor_info_t *si,
+			sensor_intrinsic_parameter_t *sip )
+{
+	int ret = RET_OK;
+	uint8_t intrin_raw_data[INTRIN_DATA_SIZE_LONGHORN] = {0};
+
+	ret = flash_read_offset_len(si, 0x0C0000, 0, intrin_raw_data, sizeof(intrin_raw_data));
+	if (ret < 0) {
+		vin_err("%s : flash_read failed\n", si->sensor_name);
+	}
+
+	sip->major_version = intrin_raw_data[MAJOR_VERSION_ADDR];
+	sip->minor_version = intrin_raw_data[MINOR_VERSION_ADDR];
+	sip->vendor_id = (intrin_raw_data[VENDOR_ID_ADDR] << 8) | (intrin_raw_data[VENDOR_ID_ADDR + 1]);
+	sip->cam_type = intrin_raw_data[CAM_TYPE_ADDR];
+	sip->hfov = double_trans_from_char(intrin_raw_data, FOV_ADDR);
+	sip->image_width = intrin_raw_data[IMG_WIDTH_ADDR] * 100
+		+ intrin_raw_data[IMG_WIDTH_ADDR + 1];
+	sip->image_height = intrin_raw_data[IMG_HEIGHT_ADDR] * 100
+		+ intrin_raw_data[IMG_HEIGHT_ADDR + 1];
+	sip->focal_u = double_trans_from_char(intrin_raw_data, EFL_X_ADDR);
+	sip->focal_v = double_trans_from_char(intrin_raw_data, EFL_Y_ADDR);
+	sip->center_u = double_trans_from_char(intrin_raw_data, COD_X_ADDR);
+	sip->center_v = double_trans_from_char(intrin_raw_data, COD_Y_ADDR);
+	sip->k1 = double_trans_from_char(intrin_raw_data, K1_ADDR);
+	sip->k2 = double_trans_from_char(intrin_raw_data, K2_ADDR);
+	sip->k3 = double_trans_from_char(intrin_raw_data, K3_ADDR);
+	sip->k4 = double_trans_from_char(intrin_raw_data, K4_ADDR);
+	sip->k5 = double_trans_from_char(intrin_raw_data, K5_ADDR);
+	sip->k6 = double_trans_from_char(intrin_raw_data, K6_ADDR);
+
+	// Register Access request (Host -> Sensor)
+	ret = hb_vin_i2c_write_reg16_data8(si->bus_num,
+		si->sensor_addr, 0xFFFF, 0x00);
+	if (ret < 0) {
+		vin_err("%s : Register Access request failed\n",
+			si->sensor_name);
+	}
+
+	return RET_OK;
+}
+
 
 int32_t sensor_intrinsic_params_from_flash_addr1(sensor_info_t *si,
 			sensor_intrinsic_parameter_t *sip)
@@ -1591,7 +1683,11 @@ static int get_intrinsic_params_from_flash(sensor_info_t *si,
 	memset(sip, 0, sizeof(sensor_intrinsic_parameter_t));
 	switch(address_width) {
 		case FLASH_ADDR:
-			ret = sensor_intrinsic_params_from_flash_addr0(si, sip);
+			if (si->extra_mode == LONGHORN_M24F201D4P2A2_S2R0T8E6) {
+				ret = sensor_intrinsic_params_from_flash_addr0_longhorn(si, sip);
+			} else {
+				ret = sensor_intrinsic_params_from_flash_addr0(si, sip);
+			}
 		break;
 		case FLASH_ADDR1:
 			ret = sensor_intrinsic_params_from_flash_addr1(si, sip);
@@ -1806,6 +1902,7 @@ static int32_t get_intrinsic_params(sensor_info_t *si,
 
 	switch(params_use) {
 		case FLASH_READ:
+		case FLASH_ADDR:
 			ret = get_intrinsic_params_from_flash(si, sip);
 		break;
 		case E2PROM_READ:
@@ -2220,6 +2317,9 @@ static int32_t sensor_diag_nodes_init(sensor_info_t *sensor_info)
 	diag_node->fault_judging = camera_sony_diag_temperature;
 	diag_node->test_fault_inject = sony_sensor_diag_fault_inject;
 	cam_diag_node_register(diag_node);
+
+	//add camera serial diag
+	max_serial_diag_nodes_init(sensor_info);
 
 	return 0;
 }

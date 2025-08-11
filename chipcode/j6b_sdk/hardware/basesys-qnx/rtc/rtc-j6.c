@@ -5,8 +5,10 @@
  ***************************************************************************/
 #include "rtc-j6.h"
 #ifdef __QNX__
+#if 0
 #include <regmap.h>
 #include "irq_router.h"
+#endif
 #include "hobot_diag.h"
 #endif
 
@@ -49,8 +51,12 @@ int32_t j6_rtc_snapshot_time_read(struct j6_rtc_dev *dev, struct rtc_binary_time
 
     bin_tm->gesecond_value = j6_rtc_reg_read(rtc_dev, J6_RTC_BIN_TIME_SNAP_GESECOND);
     bin_tm->ltsecond_value = j6_rtc_reg_read(rtc_dev, J6_RTC_BIN_TIME_SNAP_LTSECOND);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
     bin_tm->gesecond_value = (bin_tm->gesecond_value << 16u) | (bin_tm->ltsecond_value >> 16u);
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
     bin_tm->ltsecond_value = bin_tm->ltsecond_value & 0xffffu;
+#endif
 
     return 0;
 }
@@ -119,10 +125,19 @@ uint32_t j6_rtc_binary_time_read(struct j6_rtc_dev *dev, struct rtc_binary_time 
         bin_tm->gesecond_value = j6_rtc_reg_read(rtc_dev, J6_RTC_BIN_CUR_TIME_GESECOND);
         bin_tm->ltsecond_value = j6_rtc_reg_read(rtc_dev, J6_RTC_BIN_CUR_TIME_LTSECOND);
         gesecond_tmp = j6_rtc_reg_read(rtc_dev, J6_RTC_BIN_CUR_TIME_GESECOND);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
         if((gesecond_tmp & 0xffffu) == (bin_tm->gesecond_value & 0xffffu))
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+        if(gesecond_tmp == bin_tm->gesecond_value)
+#endif
         {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
             bin_tm->gesecond_value = (bin_tm->gesecond_value << 16u) | (bin_tm->ltsecond_value >> 16u);
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
             bin_tm->ltsecond_value = bin_tm->ltsecond_value & 0xffffu;
+#endif
             break;
         }
         retry_count--;
@@ -158,7 +173,9 @@ uint32_t j6_rtc_binary_time_read(struct j6_rtc_dev *dev, struct rtc_binary_time 
  */
 static int32_t j6_rtc_set_time(struct j6_rtc_dev *dev, struct rtc_time *rtc_tm)
 {
+#if 0
     pr_info("Warning : Disable Acore from setting RTC time!!!\n");
+#endif
     return 0;
 }
 
@@ -185,6 +202,7 @@ static int32_t j6_rtc_set_time(struct j6_rtc_dev *dev, struct rtc_time *rtc_tm)
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_05
 static int32_t j6_rtc_read_alarm(struct j6_rtc_dev *dev, struct rtc_wkalrm *alrm)
 {
+#if 0
     struct rtc_time *alarm_tm = &alrm->time;
     time64_t rtc_alarm_time;
     int32_t ret;
@@ -218,6 +236,8 @@ static int32_t j6_rtc_read_alarm(struct j6_rtc_dev *dev, struct rtc_wkalrm *alrm
     rtc_time64_to_tm(rtc_alarm_time, alarm_tm);
 
     return rtc_valid_tm(alarm_tm);
+#endif
+    return 0;
 }
 
 /**
@@ -242,6 +262,7 @@ static int32_t j6_rtc_read_alarm(struct j6_rtc_dev *dev, struct rtc_wkalrm *alrm
  */
 static int32_t j6_rtc_set_alarm(struct j6_rtc_dev *dev, struct rtc_wkalrm *alrm)
 {
+#if 0
     time64_t tm_64;
     int32_t ret = 0;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
@@ -258,6 +279,7 @@ static int32_t j6_rtc_set_alarm(struct j6_rtc_dev *dev, struct rtc_wkalrm *alrm)
     if (ret) {
         return ret;
     }
+#endif
 
     return 0;
 }
@@ -284,6 +306,7 @@ static int32_t j6_rtc_set_alarm(struct j6_rtc_dev *dev, struct rtc_wkalrm *alrm)
  */
 static int32_t j6_rtc_alarm_irq_enable(struct j6_rtc_dev *dev, uint enabled)
 {
+#if 0
     static _Bool IsRtcIrqEnable = true;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
     struct j6_rtc_dev *rtc_dev = dev;
@@ -299,6 +322,7 @@ static int32_t j6_rtc_alarm_irq_enable(struct j6_rtc_dev *dev, uint enabled)
             IsRtcIrqEnable = false;
         }
     }
+#endif
 
     return 0;
 }
@@ -643,6 +667,7 @@ static const struct file_operations fops = {
  * @callergraph
  * @design
  */
+#if 0
 static irqreturn_t j6_rtc_irq_handle(int32_t irq, void *data)
 {
     int32_t ret;
@@ -662,6 +687,7 @@ static irqreturn_t j6_rtc_irq_handle(int32_t irq, void *data)
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
     return IRQ_HANDLED;
 }
+#endif
 
 /**
  * @NO{S17E07C01U}
@@ -686,8 +712,10 @@ static irqreturn_t j6_rtc_irq_handle(int32_t irq, void *data)
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_05
 static int32_t j6_rtc_get_platform_resource(struct platform_device *pdev, struct j6_rtc_dev *rtc_dev)
 {
+#if 0
     int32_t ret;
     int32_t irqnum;
+#endif
     struct resource *res;
 
     res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
@@ -711,6 +739,7 @@ static int32_t j6_rtc_get_platform_resource(struct platform_device *pdev, struct
 
     platform_set_drvdata(pdev, (void*)rtc_dev);
 
+#if 0
     irqnum = platform_get_irq(pdev, 0);
     if(irqnum < 0)
     {
@@ -727,6 +756,7 @@ static int32_t j6_rtc_get_platform_resource(struct platform_device *pdev, struct
     if (ret) {
         dev_err(&pdev->dev, "Request irq failed\n");
     }
+#endif
 
     return 0;
 }
@@ -799,6 +829,7 @@ int32_t j6_rtc_probe(struct platform_device *pdev)
     rtc_dev->period = DIV_ROUND_CLOSEST(NS_PER_SEC, (uint32_t)freq);
     pr_info("Rtc period = %d\r\n", rtc_dev->period);
 
+#if 0
     rtc_dev->map = syscon_ipc_node_to_regmap(pdev->dev.of_node, 0u);
     //coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_01
     if (IS_ERR_OR_NULL(rtc_dev->map)) {
@@ -809,6 +840,7 @@ int32_t j6_rtc_probe(struct platform_device *pdev)
         //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
         goto free_rtc;
     }
+#endif
 
 #ifdef __linux__
     /*Posix RTC creat start.*/

@@ -5,6 +5,7 @@
 ***************************************************************************/
 #include "hb_utils.h"
 #include "hb_vpm_buffer_mgr.h"
+#include "hb_camsys_osal.h"
 
 /**
  * @file hb_utils.c 
@@ -68,6 +69,12 @@ int32_t hb_utils_format_convert_to_vps(int32_t *img_format)
 	case (int32_t)MEM_PIX_FMT_RAW24:
 		*img_format = (int32_t)HB_RAW24;
 		break;
+	case (int32_t)MEM_PIX_FMT_NV12_10_8_8:
+		*img_format = (int32_t)HB_YUV420SP_10_8_8;
+		break;
+	case (int32_t)MEM_PIX_FMT_NV12_12_8_8:
+		*img_format = (int32_t)HB_YUV420SP_12_8_8;
+		break;
 	default:
 		vio_dbg("no need convert image format %d.\n", *img_format);
 		break;
@@ -123,13 +130,17 @@ int32_t hb_utils_vio_buffer_to_vnode_image(hbn_vnode_image_t *dst_img, const hb_
 			vio_err("covert frame to com buf faild, virt_u_add = %p", src_buf->img_addr.addr[1]);
 			return -1;
 		}
+
 		if (buffer.share_id[0] != com_buf.share_id) {
 			buffer.share_id[1] = com_buf.share_id;
 			buffer.size[1] = com_buf.size;
 			buffer.fd[1] = com_buf.fd;
 			buffer.virt_addr[1] = com_buf.virt_addr;
+			buffer.offset[1] = com_buf.offset;
 			buffer.is_contig = 0;
 			vio_dbg("using combuf, but is not contig\n");
+		} else {
+			buffer.offset[1] = buffer.offset[0];
 		}
 	}
 
@@ -144,6 +155,8 @@ int32_t hb_utils_vio_buffer_to_vnode_image(hbn_vnode_image_t *dst_img, const hb_
 	dst_img->buffer.is_contig = buffer.is_contig;
 	dst_img->buffer.size[0] = buffer.size[0];
 	dst_img->buffer.size[1] = buffer.size[1];
+	dst_img->buffer.offset[0] = buffer.offset[0];
+	dst_img->buffer.offset[1] = buffer.offset[1];
 	dst_img->buffer.phys_addr[0] = src_buf->img_addr.paddr[0];
 	dst_img->buffer.phys_addr[1] = src_buf->img_addr.paddr[1];
 	dst_img->buffer.virt_addr[0] = (uint8_t *)src_buf->img_addr.addr[0];
@@ -154,9 +167,10 @@ int32_t hb_utils_vio_buffer_to_vnode_image(hbn_vnode_image_t *dst_img, const hb_
 	dst_img->info.timestamps = src_buf->img_info.time_stamp;
 	dst_img->info.tv = src_buf->img_info.tv;
 	dst_img->info.trig_tv = src_buf->img_info.trig_tv;
-	vio_dbg("dst share id0=%d,share id1=%d,vaddr0=%p,vaddr1=%p, size0=%lld,size1=%lld\n", dst_img->buffer.share_id[0],
-		dst_img->buffer.share_id[1], dst_img->buffer.virt_addr[0], dst_img->buffer.virt_addr[1], buffer.size[0],
-		buffer.size[1]);
+	vio_dbg("dst share id0=%d,share id1=%d,vaddr0=%p,vaddr1=%p, size0=%lld,size1=%lld, offset0=0x%llx, offset1=0x%llx\n",
+		dst_img->buffer.share_id[0], dst_img->buffer.share_id[1],
+		dst_img->buffer.virt_addr[0], dst_img->buffer.virt_addr[1],
+		buffer.size[0], buffer.size[1], buffer.offset[0], buffer.offset[1]);
 
 	return 0;
 }
@@ -367,7 +381,7 @@ osal_static uint64_t vpm_gettime_us(void)
 	struct timespec tp;
 	uint64_t timeTmp;
 
-	(void)clock_gettime(CLOCK_MONOTONIC, &tp);
+	(void)clock_gettime(CLOCK_MONOTONIC_RAW, &tp);
 	timeTmp = (((uint64_t)tp.tv_sec * (uint64_t)HB_TIME_CALCULATE_UNIT_1000000) +
 		   ((uint64_t)tp.tv_nsec / (uint64_t)HB_TIME_CALCULATE_UNIT_1000));
 

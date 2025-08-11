@@ -1,8 +1,13 @@
+#include <dirent.h>
+
 #include "sysfs_api.h"
 #include "osal.h"
 
+#define ROUNDUP(s,n) (((n) & ((s)-1U)) ? ((n) | ((s)-1U)) + 1U : (n))
+
 //coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_HIS_CYCLE_01
 //coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
+//coverity[HIS_VOCF:SUPPRESS],  ## violation reason SYSSW_V_HIS_VOCFY_06
 static const struct sysfs_node* os_sysfs_match(const struct sysfs_node *node, char *path)
 {
 	const struct sysfs_node *child, *match = NULL;
@@ -26,8 +31,23 @@ static const struct sysfs_node* os_sysfs_match(const struct sysfs_node *node, ch
 	while (child != NULL && child->name != NULL && match == NULL) {
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		match = os_sysfs_match(child, sep + 1);
+		if (match != NULL) {
+			return match;
+		}
+
 		child++;
 	};
+
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],  ## violation reason SYSSW_V_20.7_01
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	osal_list_for_each_entry(child, &node->child_head, list) {
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		match = os_sysfs_match(child, sep + 1);
+		if (match != NULL) {
+			break;
+		}
+	}
 
 	return match;
 }
@@ -89,10 +109,85 @@ static const void* os_sysfs_find(struct sysfs *sys, char *path)
 }
 
 //coverity[HIS_VOCF:SUPPRESS],  ## violation reason SYSSW_V_HIS_VOCFY_06
-static int32_t os_sysfs_listdir(struct sysfs *sys, const struct sysfs_node *node, const char *name, char *buf)
+static const struct sysfs_node* os_sysfs_node_get(struct sysfs *sys, struct sysfs_node *root, int node_idx)
+{
+	int32_t tmp_idx = 0;
+	struct sysfs_node *node = NULL;
+	struct sysfs_node *node_array = NULL;
+	osal_list_head_t *node_list_head = NULL;
+
+	if (root == NULL) {
+		// printf("sys->root, son->readdir_idx:%d\n", son->readdir_idx);
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS],  ## violation reason SYSSW_V_11.8_01
+		node_array = (struct sysfs_node *)sys->root;
+		node_list_head = &sys->head;
+	} else {
+		if (root->isdir == 0) {
+			// printf("return, son->readdir_idx:%d\n", son->readdir_idx);
+			return NULL;
+		}
+
+		// printf("node->child, son->readdir_idx:%d\n", son->readdir_idx);
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS],  ## violation reason SYSSW_V_11.8_01
+		node_array = (struct sysfs_node *)root->child;
+		node_list_head = &root->child_head;
+	}
+
+	node = node_array;
+	if (node != NULL) {
+		while (node->name != NULL) {
+			if (node_idx == tmp_idx) {
+				return node;
+			}
+			tmp_idx++;
+			node++;
+		};
+	}
+
+	if (node_list_head->next == NULL) {
+		printf("### %s: node_list_head is not init\n", __func__);
+		return NULL;
+	}
+
+	osal_mutex_lock(&sys->lock);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],  ## violation reason SYSSW_V_20.7_01
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	osal_list_for_each_entry(node, node_list_head, list) {
+		if (node->name == NULL)
+			continue;
+
+		if (node_idx == tmp_idx) {
+			osal_mutex_unlock(&sys->lock);
+			return node;
+		}
+		tmp_idx++;
+	}
+	osal_mutex_unlock(&sys->lock);
+
+	return NULL;
+}
+
+//coverity[HIS_VOCF:SUPPRESS],  ## violation reason SYSSW_V_HIS_VOCFY_06
+//coverity[HIS_CCM:SUPPRESS],  ## violation reason SYSSW_V_HIS_LEVEL_01
+static int32_t os_sysfs_listdir(struct sysfs *sys, struct sysfs_node *root, const char *name, char *buf)
 {
 	int32_t l = 0;
+	struct sysfs_node *node = NULL;
+	struct sysfs_node *node_array = NULL;
+	osal_list_head_t *node_list_head = NULL;
 
+	if (root == NULL) {
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS],  ## violation reason SYSSW_V_11.8_01
+		node_array = (struct sysfs_node *)sys->root;
+		node_list_head = &sys->head;
+	} else {
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS],  ## violation reason SYSSW_V_11.8_01
+		node_array = (struct sysfs_node *)root->child;
+		node_list_head = &root->child_head;
+	}
+
+	node = node_array;
 	if (node != NULL) {
 		l += sprintf(&buf[l], "%s/\n", name);
 		while (node->name != NULL) {
@@ -104,11 +199,16 @@ static int32_t os_sysfs_listdir(struct sysfs *sys, const struct sysfs_node *node
 		};
 	}
 
+	if (node_list_head->next == NULL) {
+		printf("### %s: node_list_head is not init\n", __func__);
+		return l;
+	}
+
 	osal_mutex_lock(&sys->lock);
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],  ## violation reason SYSSW_V_20.7_01
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
-	osal_list_for_each_entry(node, &sys->head, list)	{
+	osal_list_for_each_entry(node, node_list_head, list)	{
 		l += sprintf(&buf[l], "  %c%c%c\t%s\n", (node->isdir) != 0 ? 'd' : 'f',
 				(node->isdir) != 0 ? '-' : ((node->func.show) != NULL ? 'r' : '-'),
 				(node->isdir) != 0 ? '-' : ((node->func.store) != NULL ? 'w' : '-'),
@@ -186,11 +286,14 @@ static int32_t os_sysfs_open(resmgr_context_t *ctp, io_open_t *msg,
 	int32_t ret;
 	char *buf = NULL;
 
+	// printf("%s: path:%s:%s\n", __func__, sys->path, ctp->msg->connect.path);
+
 	node = os_sysfs_find(sys, ctp->msg->connect.path);
 	if ((ctp->msg->connect.path[0] != '\0') && (node == NULL)) {
 		return EINVAL;
 	}
-    //coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	son = (struct sysfs_open_node *)calloc (1, sizeof(struct sysfs_open_node));
 	if (son == NULL) {
@@ -198,7 +301,7 @@ static int32_t os_sysfs_open(resmgr_context_t *ctp, io_open_t *msg,
 	}
 
 	memset(son, 0, sizeof(*son));
-    //coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	ocb = (iofunc_ocb_t *)calloc (1, sizeof(iofunc_ocb_t));
 	if (ocb == NULL) {
@@ -217,7 +320,8 @@ static int32_t os_sysfs_open(resmgr_context_t *ctp, io_open_t *msg,
 		free(ocb);
 		return ret;
 	}
-    //coverity[misra_c_2012_directive_4_12_violation:SUPPRESS],  ## violation reason SYSSW_V_4.12_01
+
+	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS],  ## violation reason SYSSW_V_4.12_01
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	buf = malloc((size_t)ocb->attr->nbytes);
@@ -229,6 +333,7 @@ static int32_t os_sysfs_open(resmgr_context_t *ctp, io_open_t *msg,
 		return ENOMEM;
 	}
 
+	// printf("%s: path:%s:%s, node:0x%p\n", __func__, sys->path, ctp->msg->connect.path, node);
 	son->sys = sys;
 	son->node = node;
 	son->buf = buf;
@@ -241,6 +346,8 @@ static int os_sysfs_close(resmgr_context_t *ctp, void *reserved, RESMGR_OCB_T *o
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	struct sysfs_open_node *son = (struct sysfs_open_node *)ocb->reserved;
+
+	// printf("%s: path:%s:%s\n", __func__, son->sys->path, ctp->msg->connect.path);
 
 	iofunc_ocb_detach(ctp, ocb);
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
@@ -268,7 +375,7 @@ static int32_t os_sysfs_read_info( RESMGR_OCB_T *ocb, char *buf)
 			if (sys->self->func.show != NULL)
 				ret = (int32_t)sys->self->func.show(sys, sys->path, buf, ocb->attr->nbytes);
 		} else {
-			ret = os_sysfs_listdir(sys, sys->root, sys->path, buf);
+			ret = os_sysfs_listdir(sys, NULL, sys->path, buf);
 		}
 	} else if (sys->isparam) {
 		/* param node */
@@ -278,12 +385,13 @@ static int32_t os_sysfs_read_info( RESMGR_OCB_T *ocb, char *buf)
 		ret = os_param_show(param, buf, (size_t)ocb->attr->nbytes);
 	} else {
 		/* sysfs node */
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS],  ## violation reason SYSSW_V_11.8_01
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
-		const struct sysfs_node *node = (const struct sysfs_node *)son->node;
+		struct sysfs_node *node = (struct sysfs_node *)son->node;
 
 		if (node->isdir != 0) {
 			/* dir node: list dir sub */
-			ret = os_sysfs_listdir(sys, node->child, node->name, buf);
+			ret = os_sysfs_listdir(sys, node, node->name, buf);
 		} else if (node->func.show != NULL) {
 			/* file node: show func */
 			ret = node->func.show(sys, node->name, buf, ocb->attr->nbytes);
@@ -292,6 +400,81 @@ static int32_t os_sysfs_read_info( RESMGR_OCB_T *ocb, char *buf)
 		}
 	}
 	return ret;
+}
+
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static uint32_t os_sysfs_readdir(resmgr_context_t *ctp, io_read_t *msg,
+					RESMGR_OCB_T *ocb, char *buf)
+{
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	struct sysfs_open_node *son = (struct sysfs_open_node *)ocb->reserved;
+	struct dirent *dir_p = (struct dirent *)buf;
+	uint32_t file_len = 0;
+	uint32_t dirent_len = 0;
+	struct sysfs *sys = NULL;
+	struct sysfs_node *node = NULL;
+	ino_t inode_base = 0UL;
+
+	// printf("%s: path:%s:%s\n", __func__, son->sys->path, ctp->msg->connect.path);
+
+	if (son == NULL || dir_p == NULL) {
+		osal_pr_err("%s: son is null\n", __func__);
+		return 0;
+	}
+
+	sys = son->sys;
+	if (sys == NULL) {
+		osal_pr_err("%s: sys is null\n", __func__);
+		return 0;
+	}
+
+	if (sys->isparam != 0) {
+		return 0;
+	}
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS],  ## violation reason SYSSW_V_11.8_01
+	node = (struct sysfs_node *)son->node;
+	if (node == NULL) {
+		// printf("sys->root, son->readdir_idx:%d\n", son->readdir_idx);
+		inode_base = sys->iofunc_attr.inode;
+	} else {
+		inode_base = node->i_node;
+	}
+
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS],  ## violation reason SYSSW_V_11.8_01
+	node = (struct sysfs_node *)os_sysfs_node_get(sys, node, son->readdir_idx);
+	if (node == NULL) {
+		return 0;
+	}
+
+	osal_mutex_lock(&sys->lock);
+
+	// printf("node:0x%p, dir_p:0x%p, %s,%s\n", node, dir_p, sys->path, node->name);
+
+	file_len = (uint32_t)strlen(node->name);
+	dirent_len = (uint32_t)(offsetof(struct dirent, d_name) + file_len + 1UL);
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1.01
+	dirent_len = ROUNDUP(8U, dirent_len); // must pad to 8-byte alignment
+
+	memset(dir_p, 0, dirent_len);
+	dir_p->d_ino = inode_base + (uint64_t)son->readdir_idx + 1UL;
+	dir_p->d_offset = ocb->offset + (off_t)dirent_len;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_04
+	dir_p->d_reclen = (uint16_t)dirent_len;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_04
+	dir_p->d_namelen = (uint16_t)file_len;
+	strcpy(dir_p->d_name, node->name);
+
+	// printf("node:0x%p, dir_p:0x%p, file_len:%u, inode:%lu\n", node, dir_p, file_len, dir_p->d_ino);
+
+	node->i_node = dir_p->d_ino;
+
+	osal_mutex_unlock(&sys->lock);
+
+	son->readdir_idx++;
+
+	return dirent_len;
 }
 
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
@@ -308,10 +491,26 @@ static int32_t os_sysfs_read(resmgr_context_t *ctp, io_read_t *msg,
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	size_t read_buf_size = _IO_READ_GET_NBYTES(msg);
 
+	// printf("%s: path:%s:%s\n", __func__, son->sys->path, ctp->msg->connect.path);
+
+	/* readdir */
+	if ((msg->i.xtype & (uint32_t)_IO_XTYPE_MASK) == (uint32_t)_IO_XTYPE_READDIR) {
+		buf = son->buf;
+		nbytes = (size_t)os_sysfs_readdir(ctp, msg, ocb, buf);
+		if (nbytes != 0UL) {
+			nparts = 1;
+		} else {
+			nparts = 0;
+		}
+
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto exit;
+	}
+
 	if ((ret = iofunc_read_verify (ctp, msg, ocb, NULL)) != EOK) {
 		return ret;
 	}
-    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if ((msg->i.xtype & (uint32_t)_IO_XTYPE_MASK) != (uint32_t)_IO_XTYPE_NONE) {
 		return -ENOSYS;
 	}
@@ -342,7 +541,7 @@ static int32_t os_sysfs_read(resmgr_context_t *ctp, io_read_t *msg,
 	} else {
 		buf = son->buf;
 
-       ret =  os_sysfs_read_info(ocb, buf);
+		ret =  os_sysfs_read_info(ocb, buf);
 
 		if (ret < 0) {
 			nbytes = 0;
@@ -377,16 +576,18 @@ static int32_t os_sysfs_write(resmgr_context_t *ctp, io_write_t *msg,
 	size_t nbytes;
 	int32_t ret;
 
+	// printf("%s: path:%s:%s\n", __func__, son->sys->path, ctp->msg->connect.path);
+
 	if ((ret = iofunc_write_verify (ctp, msg, ocb, NULL)) != EOK) {
 		return ret;
 	}
 
-//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4.01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4.01
 	if ((msg->i.xtype & (unsigned int)_IO_XTYPE_MASK) != _IO_XTYPE_NONE) {
 		return -ENOSYS;
 	}
 
-    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	nbytes = _IO_WRITE_GET_NBYTES(msg);
 
 	if(nbytes > (size_t)ctp->info.srcmsglen - (size_t)ctp->offset - sizeof(io_write_t)) {
@@ -431,7 +632,7 @@ static int32_t os_sysfs_write(resmgr_context_t *ctp, io_write_t *msg,
 		ret = -EINVAL;
 	}
 
-    //coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free(buf);
 	if (ret < 0)
 		return ret;
@@ -442,18 +643,99 @@ static int32_t os_sysfs_write(resmgr_context_t *ctp, io_write_t *msg,
 	return (_RESMGR_NPARTS (0));
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
+static int os_sysfs_stat(resmgr_context_t *ctp, io_stat_t *msg, iofunc_ocb_t *ocb)
+{
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	struct sysfs_open_node *son = (struct sysfs_open_node *)ocb->reserved;
+	struct sysfs *sys = NULL;
+	const struct sysfs_node *node = NULL;
+	size_t size = 0;
+	bool is_root = false;
+
+	if (son == NULL) {
+		osal_pr_err("%s: son is null\n", __func__);
+		return 0;
+	}
+
+	sys = son->sys;
+	if (sys == NULL) {
+		osal_pr_err("%s: sys is null\n", __func__);
+		return 0;
+	}
+
+	if (sys->isparam != 0) {
+		return 0;
+	}
+
+	size = (size_t)sys->nbytes;
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	node = (const struct sysfs_node *)son->node;
+
+	memset(&msg->o, 0x00, sizeof msg->o);
+	msg->o.st_size = (int32_t)size;
+	msg->o.st_nblocks = (int32_t)(uint64_t)((size + (__PAGESIZE - 1UL)) / __PAGESIZE);
+	msg->o.st_blocksize = msg->o.st_blksize = (uint32_t)__PAGESIZE;
+	// msg->o.st_ctime =
+	// msg->o.st_mtime =
+	// msg->o.st_atime =(obp ? obp->mem.pm.mtime : time(0));
+	// msg->o.st_ino = obp ? (uintptr_t)INODE_XOR(obp) : 1;
+	// msg->o.st_uid = obp->mem.pm.uid;
+	// msg->o.st_gid = obp->mem.pm.gid;
+	// msg->o.st_nlink = obp->hdr.refs;
+	// msg->o.st_dev = path_devno;
+	// msg->o.st_rdev = S_ISNAM(msg->o.st_mode) ? S_INSHD : 0;
+
+	is_root = (ctp->msg->connect.path[0] == '\0') && (node == NULL);
+
+	if (is_root) { // is root
+		// printf("%s: dir path:%s:%s\n", __func__, son->sys->path, ctp->msg->connect.path);
+		if (sys->self != NULL) {
+			msg->o.st_mode = ((uint32_t)S_IFREG) | 0666U;
+		} else {
+			msg->o.st_mode = ((uint32_t)S_IFDIR) | 0666U;
+		}
+		msg->o.st_ino = sys->iofunc_attr.inode;
+	} else if (node != NULL && node->isdir != 0) { // is dir
+		// printf("%s: dir path:%s:%s\n", __func__, son->sys->path, ctp->msg->connect.path);
+		msg->o.st_mode = ((uint32_t)S_IFDIR) | 0666U;
+		msg->o.st_ino = node->i_node;
+	} else { // is file
+		// printf("%s: file path:%s:%s\n", __func__, son->sys->path, ctp->msg->connect.path);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+		if (node == NULL) {
+			osal_pr_err("%s: node is null\n", __func__);
+			msg->o.st_ino = 1024;
+		} else {
+			msg->o.st_ino = node->i_node;
+		}
+
+		msg->o.st_mode = ((uint32_t)S_IFREG) | 0666U;
+	}
+
+	// printf("msg->o.st_ino:%lu\n", msg->o.st_ino);
+
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	return _RESMGR_PTR(ctp, &msg->o, sizeof msg->o);
+}
+
 int32_t os_sysfs_create_file(struct sysfs *sys, struct sysfs_node *node)
 {
-	osal_list_head_t *list_head_flag = NULL;
+	osal_list_head_t *list_head_parent = NULL;
 
 	if ((sys == NULL) || (node == NULL)) {
 		return -EINVAL;
 	}
 
-	list_head_flag = &sys->head;
+	if (node->parent == NULL) {
+		list_head_parent = &sys->head;
+	} else {
+		list_head_parent = &node->parent->child_head;
+	}
 
 	osal_mutex_lock(&sys->lock);
-	osal_list_add_tail(&node->list, list_head_flag);
+	osal_list_add_tail(&node->list, list_head_parent);
 	osal_mutex_unlock(&sys->lock);
 
 	return 0;
@@ -477,6 +759,19 @@ int32_t os_sysfs_delete_file(struct sysfs *sys, struct sysfs_node *node)
 	osal_mutex_unlock(&sys->lock);
 
 	return 0;
+}
+
+static ino_t os_sysfs_inode_create(const char *path)
+{
+	ino_t i_node = 0;
+	int32_t i = 0;
+	int32_t len = (int32_t)strlen(path);
+
+	for (i = 0; i < len; i++) {
+		i_node += (uint64_t)path[i];
+	}
+
+	return i_node;
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_04
@@ -513,6 +808,7 @@ void* os_sysfs_handle(void* arg)
 	sys->io_funcs.read = os_sysfs_read;
 	sys->io_funcs.write = os_sysfs_write;
 	sys->io_funcs.close_ocb = os_sysfs_close;
+	sys->io_funcs.stat = os_sysfs_stat;
 
 	memset(&sys->resmgr_attr, 0, sizeof(sys->resmgr_attr));
 	sys->resmgr_attr.nparts_max = 1;
@@ -521,6 +817,8 @@ void* os_sysfs_handle(void* arg)
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1.01
 	iofunc_attr_init(&sys->iofunc_attr, S_IFNAM | 0666, NULL, 0);
 	sys->iofunc_attr.nbytes = sys->nbytes;
+	sys->iofunc_attr.inode = os_sysfs_inode_create(sys->path);
+	sys->iofunc_attr.inode = sys->iofunc_attr.inode << 8;
 
 	sys->dpp = dispatch_create();
 	if (sys->dpp == NULL) {

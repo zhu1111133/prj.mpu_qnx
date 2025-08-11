@@ -58,7 +58,7 @@ static inline int32_t osal_sema_down_interruptible(osal_sem_t *sema)
 	ret = sem_wait((sem_t *)sema);
 	if (ret == -1) {
 		osal_pr_err("sem_wait  error, %s\n", strerror(errno));
-		ret = ret;
+		ret = -errno;
 	}
 
 	return ret;
@@ -89,7 +89,9 @@ static inline int32_t osal_sema_down_timeout(osal_sem_t *sema, uint32_t time_ms)
 
 	ret = sem_timedwait_monotonic((sem_t *)sema, &tmp_timespec);
 	if (ret == -1) {
-		ret = -1;
+		if (errno != ETIMEDOUT)
+			osal_pr_err("sem_timedwait_monotonic error: %s\n", strerror(errno));
+		ret = -errno;
 	}
 
 	return ret;

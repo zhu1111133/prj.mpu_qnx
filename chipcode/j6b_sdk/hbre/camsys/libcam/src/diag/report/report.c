@@ -73,7 +73,7 @@ static diag_node_info_t *report_dequeue(struct cam_report *report)
 	pthread_mutex_unlock(&report->dlist_nodes.lock);
 	return ret;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t cam_diag_mapping(uint32_t diag_id, cam_diag_map_s *map_info, void *spec_mapping)
 {
 	uint16_t base_id = 0;
@@ -92,6 +92,8 @@ int32_t cam_diag_mapping(uint32_t diag_id, cam_diag_map_s *map_info, void *spec_
 		base_id = CAM_DIAG_SENSOR_BASE;
 	} else if (DIAG_DEVTYPE(diag_id) == (uint32_t)CAM_POC) {
 		base_id = CAM_DIAG_POC_BASE;
+	} else if (DIAG_DEVTYPE(diag_id) == (uint32_t)CAM_SER) {
+		base_id = CAM_DIAG_SER_BASE;
 	} else if (DIAG_DEVTYPE(diag_id) == (uint32_t)CAM_TXS) {
 		base_id = CAM_DIAG_TXS_BASE;
 	} else {
@@ -149,6 +151,7 @@ static void diag_event_cb(diag_node_info_t *dnode, uint16_t module_id, uint16_t 
 }
 
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 static void *report_thread(void *cam_report)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5.01
@@ -165,7 +168,7 @@ static void *report_thread(void *cam_report)
 	diag_send = ((diag_report & BIT(0)) != 0U) ? 1 : 0;
 	diag_call = ((diag_report & BIT(1)) == 0U) ? 1 : 0;
 	report->thread_running = 1;
-	pthread_setname_np(0, CAM_DIAG_REPORT_TH);
+	camera_prctl_setname(CAM_DIAG_REPORT_TH);
 	while (report->mgr->diag_run) {
 		sem_wait(&report->report_sem);
 		dnode = report_dequeue(report);
@@ -175,7 +178,7 @@ static void *report_thread(void *cam_report)
 		}
 		diag_id = dnode->diag_id;
 		status = dnode->stype_head->diag_status;
-		if ((dnode->diag_flag & DIAG_LINK_LOCK) != 0U) {
+		if (((dnode->diag_flag & DIAG_LINK_LOCK) != 0U) && (DIAG_DEVTYPE(dnode->diag_id) != (uint32_t)CAM_TXS)) {
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1.01
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3.01
 			cam_diag_set_port_mask(dnode->port_mask, !status);
@@ -200,7 +203,7 @@ static void *report_thread(void *cam_report)
 			}
 		}
 #ifdef CAM_RECOV
-		if ((dnode->diag_flag & DIAG_LINK_LOCK) != 0U) {
+		if (((dnode->diag_flag & DIAG_LINK_LOCK) != 0U) && (DIAG_DEVTYPE(diag_id) != (uint32_t)CAM_TXS)) {
 			cam_recov_link_notify(dnode->port_mask & DIAG_SNR_PORT_MASK, (int32_t)status);
 		}
 #endif

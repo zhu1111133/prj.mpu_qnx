@@ -74,6 +74,8 @@ static struct auto_test_st auto_test_items[] = {
 	{"idma_fixbuf_add_then_sched", .fptr.test_cb = hb_idma_fixbuffer_add_then_sched_test},
 	{"idma_perf", .fptr.test_cb = hb_idma_test_performance},
 	{"mem_perf", .fptr.test_cb_wp = hb_mem_test_performance},
+	{"l2sram_idma_perf", .fptr.test_cb = hb_idma_test_performance},  // only for j6p
+	{"l2sram_memcpy_perf", .fptr.test_cb_wp = hb_mem_test_performance},  // only for j6p
 
 	{"timer_sleep", .fptr.test_cb = thread_sleep_tc},
 	{"timer_timestamp", .fptr.test_cb = timestamp_tc},
@@ -119,6 +121,8 @@ static struct auto_test_st auto_test_items[] = {
 	{"VdspIpcfHalapitest", .fptr.test_cb_wp = hb_libipcfhal_vdsp_api_test_func},
 	{"IpcfhalMultiThreadtest", .fptr.test_cb_wp = hb_libipcfhal_multi_thread_test_func},
 	{"VdspHwlocktest", .fptr.test_cb_wp = hb_hwlock_test_func},
+
+	{"fpMatrixMultiply128x128_F32_Q8_test", .fptr.test_cb_wp = fpMatrixMultiply128x128_F32_Q8_test},
 };
 
 int32_t exec_auto_test(rpmsg_handle *handle_test, int8_t *buffer, int32_t *param)
@@ -211,18 +215,10 @@ void hb_auto_test_service()
 
 	DSP_INFO("hb_auto_test_service!!\n");
 	wait_link_up();
-#ifdef CONFIG_VDSP0
-	ret = hb_rpmsg_start_server("dcore0_rpmsg_op", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_gtest);
+	ret = hb_rpmsg_start_server("dcore%d_rpmsg_op", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_gtest);
 	if (ret != 0) {
 		DSP_ERR("hb_rpmsg_start_server fail!!!!!!!!!!!!!!!!!\n");
 	}
-#elif CONFIG_VDSP1
-	ret = hb_rpmsg_start_server("dcore1_rpmsg_op", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_gtest);
-	if (ret != 0) {
-		DSP_ERR("hb_rpmsg_start_server fail!!!!!!!!!!!!!!!!!\n");
-	}
-#else
-#endif
 	/* Receive test commands from ARM in a loop,
 	 * and the internal rpmsg receiving API is a blocking function
 	 */
@@ -282,7 +278,7 @@ void hb_auto_test_service_bpu(void)
 	DSP_INFO("hb_auto_test_service_bpu!!\n");
 	wait_link_up();
 
-	ret = hb_rpmsg_start_server("dcore0_rpmsg_bpu", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_gtest_bpu);
+	ret = hb_rpmsg_start_server("dcore%d_rpmsg_bpu", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_gtest_bpu);
 	if (ret != 0) {
 		DSP_ERR("hb_rpmsg_bpu_start_server fail!!!!!!!!!!!!!!!!!\n");
 	}
@@ -302,9 +298,9 @@ void hb_auto_test_service_bpu(void)
 
 	while (hb_is_thread_stop() != 1) {
 		ret = hb_rpmsg_recv(handle_gtest_bpu, (char *)buffer_rev, MAX_RPMASG_SIZE);
-		DSP_INFO("%s: dcore0_rpmsg_bpu hb_rpmsg_recv,cmd is %s\n", __func__, buffer_rev);
+		DSP_INFO("%s: dcore*_rpmsg_bpu hb_rpmsg_recv,cmd is %s\n", __func__, buffer_rev);
 		if (ret < 0) {
-			DSP_ERR("%s: dcore0_rpmsg_bpu hb_rpmsg_recv,cmd is NULL\n", __func__);
+			DSP_ERR("%s: dcore*_rpmsg_bpu hb_rpmsg_recv,cmd is NULL\n", __func__);
 			break;
 		}
 
@@ -319,7 +315,7 @@ Parameter meaning of the test case:
 (2)...
 */
 		result = exec_auto_test(handle_gtest_bpu, buffer_rev, param);
-		DSP_INFO("dcore0_rpmsg_bpu %s test result is %d\n", buffer_rev, result);
+		DSP_INFO("dcore*_rpmsg_bpu %s test result is %d\n", buffer_rev, result);
 
 		if (0 == result) {
 			strncpy((void *)buffer_rev, (void *)rb_success_buf, RPMASG_SIZE);
@@ -328,7 +324,7 @@ Parameter meaning of the test case:
 		}
 		ret = hb_rpmsg_send(handle_gtest_bpu, (char *)buffer_rev, RPMASG_SIZE);
 		if (ret < 0) {
-			DSP_ERR("dcore0_rpmsg_bpu rpmsg_send error !!!!!!!!!!!!!!!!!!!!!!!!!!![[[%d]]]\n", ret);
+			DSP_ERR("dcore*_rpmsg_bpu rpmsg_send error !!!!!!!!!!!!!!!!!!!!!!!!!!![[[%d]]]\n", ret);
 		}
 
 		DSP_INFO("\n");

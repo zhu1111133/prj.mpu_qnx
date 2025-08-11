@@ -20,19 +20,23 @@ cur_board_config = ${HR_TOP_DIR}/.config
 BoardConfig =
 save_target = ${chip_defconfig}/$(NAME)
 
-lunch:$(conf)
+lunch_menu:
 	@echo "You're in configuration"
 	@echo "Lunch menu...pick a combo:"
-	@source $(lunch_script); \
-	echo ; \
+	@source $(lunch_script)
+
+lunch:lunch_menu $(conf)
+	@source  ${HR_TOP_DIR}/out/.env; \
 	echo "You select CHIP=$$(echo $$REL_CHIP | tr '[a-z]' '[A-Z]') Config=$${BoardConfig}"; \
-	$< --defconfig=${vendor_dir}/$${CHIP_DIR}/defconfig/$${BoardConfig} $(kconfig) && \
+	$(conf) --defconfig=${vendor_dir}/$${CHIP_DIR}/defconfig/$${BoardConfig} $(kconfig) && \
 	echo "export BOARD_CONFIG=\"$${BoardConfig}\"" >> ${cur_board_config}
 
 gen_kconfigs:
 	@${KBUILD_SRC_DIR}/gen_kconfigs.sh
 
 check_defconfig_path:
+	@mkdir -p ${HR_TOP_DIR}/out
+	@echo "export CHIP_DIR=$(CHIP_DIR)" > ${HR_TOP_DIR}/out/.env
 ifeq ($(wildcard ${chip_defconfig}),)
 	$(info Usage: make CHIP_DIR=<chip dir name> <defconfig name>)
 	$(info Path: ${chip_defconfig} Not found!)

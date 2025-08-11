@@ -16,6 +16,8 @@
 #include "vio_trace.h"
 #endif
 
+#include "osal.h"
+
 /**
  * @NO{S09E05C01}
  * @ASIL{B}
@@ -30,6 +32,7 @@
  * @callergraph
  * @design
  */
+//coverity[HIS_metric_violation:SUPPRESS]
 void vio_vnode_init(struct vio_node *vnode)
 {
 	if (strlen(vnode->name) == 0u) {
@@ -47,9 +50,13 @@ void vio_vnode_init(struct vio_node *vnode)
 		vnode->prev = vnode;
 		vnode->head = vnode;
 		vnode->last_frame_id = 0u;
+		vnode->frame_done_flag = 0u;
 		osal_atomic_set(&vnode->rcount, 0);
 		osal_atomic_set(&vnode->start_cnt, 0);
 		(void)memset(&vnode->frameid, 0, sizeof(struct frame_id_desc));
+		memset(&vnode->vevent_mgr, 0, sizeof(struct vio_event_mgr));
+		osal_waitqueue_init(&vnode->vevent_mgr.event_queue);
+		vnode->vevent_mgr.cb_ctx_id = INVALID_CTX_ID;
 		osal_spin_init(&vnode->slock);/*PRQA S 3334*/
 	}
 	vio_dbg("[%s] %s: done\n", vnode->name, __func__);
@@ -587,3 +594,36 @@ void vio_get_head_frame_id(struct vio_node *vnode)
 	}
 }
 EXPORT_SYMBOL(vio_get_head_frame_id);/*PRQA S 0605,0307*/
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+void vio_selfcheck_init(struct vio_stl *vstl, u16 error_code)
+{
+	if (vstl->self_err_code == 0u)
+		osal_complete_init(&vstl->self_comp);
+
+	vstl->self_err_code = error_code;
+	osal_complete_reinit(&vstl->self_comp);
+}
+EXPORT_SYMBOL(vio_selfcheck_init);
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+s32 vio_selfcheck_wait(struct vio_stl *vstl, u16 error_code)
+{
+	s32 ret = 0;
+
+	if (osal_complete_wait_interruptible_timeout(&vstl->self_comp, SELF_CHECK_TIMEOUT) == 0) {
+		vio_warn("%s wait ecode %d timeout\n", __func__, error_code);
+		ret = -EFAULT;
+	}
+
+	return ret;
+}
+EXPORT_SYMBOL(vio_selfcheck_wait);
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+void vio_selfcheck_complete(struct vio_stl *vstl, u16 error_code)
+{
+	if (vstl->self_err_code == error_code)
+		osal_complete(&vstl->self_comp);
+}
+EXPORT_SYMBOL(vio_selfcheck_complete);

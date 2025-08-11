@@ -11,7 +11,9 @@
  */
 #include <stdlib.h>
 #include <string.h>
+#ifdef __QNX__
 #include <sys/resource.h>
+#endif
 #include "hb_mem_err.h"
 #include "hb_mem_manager.h"
 #include "utils/mem_log.h"
@@ -92,6 +94,7 @@ static int32_t mem_manager_release_ctx(mem_manager_ctx_t * ctx)
 		return HB_MEM_ERR_MODULE_NOT_FOUND;
 	}
 
+	(void)pthread_mutex_destroy(&ctx->mem_group_mutex);
 	(void)pthread_mutex_destroy(&ctx->mem_share_pool_mutex);
 	(void)pthread_mutex_destroy(&ctx->mem_pool_mutex);
 	(void)pthread_mutex_destroy(&ctx->mem_alloc_mutex);
@@ -199,12 +202,7 @@ mem_manager_ctx_t * mem_manager_get_ctx(void)
 	return ctx;
 }
 
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
-int hb_mem_get_ion_fd(void)
-{
-	return mem_manager_get_ctx()->mem_alloc_fd;
-}
-
+#ifdef __linux__
 /**
  * @NO{S21E04C02I}
  * @ASIL{B}
@@ -212,7 +210,7 @@ int hb_mem_get_ion_fd(void)
  *
  * @param[out] major: major version number
  * @param[out] minor: minor version number
- * @param[out] patch_version: patch version number
+ * @param[out] patch: patch version number
  *
  * @retval "0": succeed
  * @retval "HB_MEM_ERR_INVALID_PARAMS": invalid parameter
@@ -226,34 +224,20 @@ int hb_mem_get_ion_fd(void)
  * @callergraph
  * @design
  */
-int32_t hb_mem_get_version(uint32_t *major, uint32_t *minor, uint32_t *patch_version)
+int32_t hb_mem_get_version(uint32_t *major, uint32_t *minor, uint32_t *patch)
 {
 	int32_t ret = 0;
 
-	if ((major == NULL) || (minor == NULL) || (patch_version == NULL)) {
+	if ((major == NULL) || (minor == NULL) || (patch == NULL)) {
 		MEMLOG(ERR, "%s <%s:%d> Invalid NULL ptr.\n", TAG, __FUNCTION__, __LINE__);
 		return HB_MEM_ERR_INVALID_PARAMS;
 	}
 
 	*major = USER_API_VERSION_MAJOR;
 	*minor = USER_API_VERSION_MINOR;
-	*patch_version = USER_API_VERSION_PATCH;
+	*patch = USER_API_VERSION_PATCH;
 
 	return ret;
-}
-
-#if 0
-static void hb_mem_setlimit(void)
-{
-	struct rlimit64 rlp64;
-
-	rlp64.rlim_cur = 20000;
-	rlp64.rlim_max = 20000;
-	setrlimit64(RLIMIT_NOFILE, &rlp64);
-	memset(&rlp64, 0, sizeof(struct rlimit64));
-	getrlimit64(RLIMIT_NOFILE, &rlp64);
-	MEMLOG(TRACE, "%s <%s:%d> rlimit64: set number of files that can be open at once to %ld:%ld.\n",
-			TAG, __FUNCTION__, __LINE__, rlp64.rlim_cur, rlp64.rlim_max);
 }
 #endif
 
@@ -322,9 +306,11 @@ int32_t hb_mem_module_open(void)
 	(void)pthread_mutex_init(&ctx->mem_share_mutex, &ctx->lock_attr);
 	(void)pthread_mutex_init(&ctx->mem_pool_mutex, &ctx->lock_attr);
 	(void)pthread_mutex_init(&ctx->mem_share_pool_mutex, &ctx->lock_attr);
+	(void)pthread_mutex_init(&ctx->mem_group_mutex, &ctx->lock_attr);
 
 	ctx->open_cnt = 1;
 	ctx->debug = 0;
+	ctx->heap_update_flag = 0;
 	mem_manager_inc_ref(ctx);
 	g_mem_mgr_ctx = ctx;
 	(void)pthread_mutex_unlock(&g_mem_mgr_mutex);
@@ -338,6 +324,7 @@ int32_t hb_mem_module_open(void)
 		mem_manager_dec_ref(ctx);
 		return ret;
 	}
+
 	return 0;
 }
 
@@ -413,8 +400,6 @@ int32_t hb_mem_module_close(void)
 		(void)hb_mem_free_mem_pool_tree(ctx);
 
 		mem_manager_dec_ref(ctx);
-
-		g_mem_mgr_ctx = NULL;
 	}
 	(void)pthread_mutex_unlock(&g_mem_mgr_mutex);
 

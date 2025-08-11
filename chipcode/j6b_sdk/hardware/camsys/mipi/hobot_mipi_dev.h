@@ -20,8 +20,9 @@
 #ifndef __HOBOT_MIPI_DEV_H__
 #define __HOBOT_MIPI_DEV_H__
 
-//#include <linux/types.h>
-#include "hobot_mipi_dev_os.h"
+#ifdef __linux__
+#include <linux/types.h>
+#endif
 
 #if 1
 /* config defined in vin nod */

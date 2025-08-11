@@ -649,6 +649,7 @@ static void sensor_common_data_init(sensor_info_t *sensor_info,
 	turning_data->reg_width = sensor_info->reg_width;
 	turning_data->mode = sensor_info->sensor_mode;
 	turning_data->sensor_addr = sensor_info->sensor_addr;
+	turning_data->sensor_data.fps = sensor_info->fps;
 	// turning_data->tuning_type = TYPE_USER;
 	strncpy(turning_data->sensor_name, sensor_info->sensor_name,
 		sizeof(turning_data->sensor_name) - 1);
@@ -1182,12 +1183,13 @@ static int32_t sensor_x3c_pwl_init(sensor_info_t *sensor_info)
 			vin_err("port:%02d serial local control disable fail\n", sensor_info->port);
 			return ret;
 		}
-		usleep(10*1000);
+		usleep(100*1000);
 		ret = max_serial_local_control_config(sensor_info, 1);
 		if (ret < 0) {
 			vin_err("port:%02d serial local control enable fail\n", sensor_info->port);
 			return ret;
 		}
+		usleep(5*1000);
 	}
 	if (sensor_info->sensor_clk <= 0) {
 		ret = vin_sensor_emode_parse(sensor_info, 'M');
@@ -1329,6 +1331,10 @@ static int32_t sensor_x3c_pwl_init(sensor_info_t *sensor_info)
 		vin_err("sensor_pwl_data_init %s fail\n", sensor_info->sensor_name);
 		return ret;
 	}
+
+	vin_info("[port%d] sensor_x3c_pwl_init SCCR_CRC VALUE = %#x\n",sensor_info->port,
+		camera_read_retry(sensor_info->bus_num, sensor_info->sensor_addr,
+			REG16_VAL16, OV_SCCB_CRC));
 	return ret;
 }
 
@@ -2186,7 +2192,7 @@ static int32_t sensor_aexp_line_gain_control(hal_control_info_t *info, uint32_t 
 	uint32_t line_tmp = 0;
 	if (name_2a_thread_once[port]) {
 		snprintf(tname, sizeof(tname), "ovx3c_ae_%d", port);
-		pthread_setname_np(0, tname);
+		camera_prctl_setname(tname);
 		name_2a_thread_once[port] = 0;
 	}
 
@@ -3117,13 +3123,27 @@ static int32_t ov_sensor_diag_fault_inject(diag_node_info_t *node, int32_t injec
 	return 0;
 }
 
+static int32_t sensor_bist_check(diag_node_info_t *node)
+{
+	int32_t fault = RET_OK ,ret = 0;
+
+	ret = hb_vin_i2c_read_reg16_data8(node->diag_info.t.reg.reg_bus,
+		node->diag_info.t.reg.reg_dev, node->diag_info.t.reg.reg_addr);
+
+	if (ret & node->diag_info.t.reg.reg_active) {
+		fault = 1;
+	}
+
+	return fault;
+}
+
 static int32_t sensor_diag_nodes_init(sensor_info_t *sensor_info)
 {
 	int32_t ret = 0;
 	uint32_t port_id = 0;
 	diag_node_info_t *diag_node = NULL;
 	diag_node_info_t *sub_node = NULL;
-	diag_node = cam_diag_get_nodes(6);
+	diag_node = cam_diag_get_nodes(7);
 	sub_node = cam_diag_get_nodes(6);
 
 	if(diag_node == NULL || sub_node == NULL) {
@@ -3319,6 +3339,25 @@ static int32_t sensor_diag_nodes_init(sensor_info_t *sensor_info)
 	diag_node->fault_judging = camera_ov_diag_temperature;
 	diag_node->test_fault_inject = ov_sensor_diag_fault_inject;
 	cam_diag_node_register(diag_node);
+
+	diag_node = diag_node + 1;
+	diag_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_ERRB_CHECK, CAMERA_OV_MBIST_ERROR);
+	diag_node->diag_type = CAM_DIAG_REG;
+	diag_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
+	diag_node->diag_status = 0;
+	diag_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	diag_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
+	diag_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	diag_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	diag_node->diag_info.t.reg.reg_addr = OV_FAULT_0_REG;
+	diag_node->diag_info.t.reg.reg_mask = 0x19;
+	diag_node->diag_info.t.reg.reg_active = 0x19;
+	diag_node->fault_judging = sensor_bist_check;
+	diag_node->test_fault_inject  = NULL;
+	cam_diag_node_register(diag_node);
+
+	//add camera serial diag
+	max_serial_diag_nodes_init(sensor_info);
 
 	return 0;
 }

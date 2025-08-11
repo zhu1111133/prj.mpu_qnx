@@ -153,6 +153,7 @@ static acamera_frame_streamer_config_t frame_streamer_config[ISP_IP_MAX] = {
 	        }
 #endif
 	    }
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIE)
 	},
 	{
 		// Multiple braces to suppress false warning caused by gcc bug https://gcc.gnu.org/bugzilla/show_bug.cgi?id=80454
@@ -192,6 +193,87 @@ static acamera_frame_streamer_config_t frame_streamer_config[ISP_IP_MAX] = {
 			}
 #endif
 		}
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	},
+	{
+		// Multiple braces to suppress false warning caused by gcc bug https://gcc.gnu.org/bugzilla/show_bug.cgi?id=80454
+		.contexts = {{{{{0}}}}},
+		.callback_config = { 0 },
+		.api_config = {
+#if V4L2_INTERFACE_BUILD
+			.primary_streamer_index = 0,
+			.secondary_streamer_index = 1,
+			.records = {
+				{
+					.create = v4l2_streamer_create_stream,
+					.destroy = v4l2_streamer_destroy_stream,
+					.put_frame = v4l2_streamer_put_frame,
+					.get_frame = v4l2_streamer_get_frame,
+					.frame_source_id = AFRAME_SOURCE_V4L2_STREAMER
+				},
+				{
+					.create = sfs_streamer_create_stream,
+					.destroy = sfs_streamer_destroy_stream,
+					.put_frame = sfs_streamer_put_frame,
+					.get_frame = sfs_streamer_get_frame,
+					.frame_source_id = AFRAME_SOURCE_SIMPLE_FRAME_STORAGE
+				},
+			}
+#else
+			.primary_streamer_index = 0,
+			.secondary_streamer_index = 0,
+			.records = {
+				{
+					.create = default_streamer_create_stream,
+					.destroy = default_streamer_destroy_stream,
+					.put_frame = default_streamer_put_frame,
+					.get_frame = default_streamer_get_frame,
+					.frame_source_id = AFRAME_SOURCE_DEFAULT_STREAMER
+				},
+			}
+#endif
+		}
+	},
+	{
+		// Multiple braces to suppress false warning caused by gcc bug https://gcc.gnu.org/bugzilla/show_bug.cgi?id=80454
+		.contexts = {{{{{0}}}}},
+		.callback_config = { 0 },
+		.api_config = {
+#if V4L2_INTERFACE_BUILD
+			.primary_streamer_index = 0,
+			.secondary_streamer_index = 1,
+			.records = {
+				{
+					.create = v4l2_streamer_create_stream,
+					.destroy = v4l2_streamer_destroy_stream,
+					.put_frame = v4l2_streamer_put_frame,
+					.get_frame = v4l2_streamer_get_frame,
+					.frame_source_id = AFRAME_SOURCE_V4L2_STREAMER
+				},
+				{
+					.create = sfs_streamer_create_stream,
+					.destroy = sfs_streamer_destroy_stream,
+					.put_frame = sfs_streamer_put_frame,
+					.get_frame = sfs_streamer_get_frame,
+					.frame_source_id = AFRAME_SOURCE_SIMPLE_FRAME_STORAGE
+				},
+			}
+#else
+			.primary_streamer_index = 0,
+			.secondary_streamer_index = 0,
+			.records = {
+				{
+					.create = default_streamer_create_stream,
+					.destroy = default_streamer_destroy_stream,
+					.put_frame = default_streamer_put_frame,
+					.get_frame = default_streamer_get_frame,
+					.frame_source_id = AFRAME_SOURCE_DEFAULT_STREAMER
+				},
+			}
+#endif
+		}
+#endif
 	}
 };
 

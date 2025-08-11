@@ -155,6 +155,7 @@ int gpio_test_func(char *name)
 
 		return ret;
 	}
+	gpio = dev_get_priv(dev);
 	ret = gpio_test_get_dt_data(dev);
 	if (ret) {
 		printf("get device tree data %d\n", ret);

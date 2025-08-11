@@ -1,4 +1,4 @@
-ifeq (${J6E},y)
+ifeq ($(filter y,$(J6E) $(J6P)),y)
 # build for j6
 include Makefile.in
 

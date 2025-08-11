@@ -22,11 +22,11 @@ enum {
 	MIPI_HOST_PORT5,
 };
 #define MIPI_HOST_STL_DBG_LEVEL_DEFAULT		(0)
-#define MIPI_HOST_STL_FUN_MASK_DEFAULT		(0x1020U)
+#define MIPI_HOST_STL_FUN_MASK_DEFAULT		(0x820U)
 #if 0 /* disable setup test */
-#define MIPI_HOST_STL_SETUP_DO_DEFAULT		(0x1026U)
+#define MIPI_HOST_STL_SETUP_DO_DEFAULT		(0x826U)
 #endif
-#define MIPI_HOST_STL_INJ_AUTO_DEFAULT		(0x1026U)
+#define MIPI_HOST_STL_INJ_AUTO_DEFAULT		(0x826U)
 
 #define HOST_DPHY_LANE_MAX          (4U)
 #define HOST_DPHY_CHECK_MAX			(1000U)
@@ -41,7 +41,7 @@ static inline uint32_t HOST_DPHY_LANE_STOP(uint32_t l) {
 #define MIPI_HOST_PHYCHK_HS			(1U)
 #define MIPI_HOST_PHYCHK_CALI		(2U)
 #define MIPI_HOST_FIFO_NEMPTY_FS	(0x1U << 3)
-#define MIPI_HOST_INT_WAIT_MS		(1000)
+#define MIPI_HOST_INT_WAIT_MS		(100)
 #define MIPI_HOST_RCMP_RETRY_MAX	(3)
 #define MIPI_HOST_RCMP_RETRY_ERR	(2)
 #define MIPI_HOST_APIPI_ICNT_NUM	(22U)
@@ -54,12 +54,25 @@ static inline uint32_t HOST_DPHY_LANE_STOP(uint32_t l) {
 #define MIPI_HOST_VMASK_ALL		(0xffffffffU)
 
 /* auto ignore error of masked port followed ipi */
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 #define MIPI_HOST_IGN_IPI_PORT_EN	(0xcU)
+#else
+#define MIPI_HOST_IGN_IPI_PORT_EN	(0xc0U)
+#endif
 #define MIPI_HOST_IGN_IPI_US		(33333U)
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 #define MIPI_PHY_RX0_PARITY_ERR			(129u)
 #define MIPI_PHY_RX1_PARITY_ERR			(130u)
 #define MIPI_PHY_RX2_PARITY_ERR			(131u)
+#else
+#define MIPI_PHY_RX0_PARITY_ERR			(179u)
+#define MIPI_PHY_RX1_PARITY_ERR			(180u)
+#define MIPI_PHY_RX2_PARITY_ERR			(181u)
+#define MIPI_PHY_RX3_PARITY_ERR			(182u)
+#define MIPI_PHY_RX4_PARITY_ERR			(183u)
+#define MIPI_PHY_RX5_PARITY_ERR			(184u)
+#endif
 #define MIPI_PHY_PPI_RW_PARITY_TEST		(0xe30u << 2u)
 
 /* use timer for poll callback teest */
@@ -219,6 +232,7 @@ static const uint32_t mipi_host_fusa_vmask_bit12[MIPI_CSI_ICNT_MAX] = {
 	[3 ... (MIPI_CSI_ICNT_MAX - 1)] = 0x0U,
 };
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 /* errors table */
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static const struct mipi_csi_stl_error_desp mipi_host_cpe_stl_errors[] = {
@@ -269,6 +283,88 @@ static const struct mipi_csi_stl_error_desp mipi_host_cpel_stl_errors[] = {
 	MIPI_CSI_STL_ERNCE_D(18U, "mipi_phy_rx_parity_ERR",      131U, NCF_LEVEL, 0x0, NULL, (uint32_t)EventId_ParityErr),
 	MIPI_CSI_STL_ERR_END(),
 };
+
+#else //for j6p
+/* errors table */
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
+static const struct mipi_csi_stl_error_desp mipi_host_cpe_stl_errors[] = {
+	MIPI_CSI_STL_ERNCE_D( 0U, "mipi_host_diag_int",          3U,  NCF_LEVEL, 0x3ffffffU, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCL_D( 1U, "mipi_host_ipi0_crc_line_err", 4U,  NCF_LEVEL, 0x000001U, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCL_D( 2U, "mipi_host_ipi1_crc_line_err", 5U,  NCF_LEVEL, 0x000002U, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCL_D( 3U, "mipi_host_ipi2_crc_line_err", 6U,  NCF_LEVEL, 0x000004U, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCL_D( 4U, "mipi_host_ipi3_crc_line_err", 7U,  NCF_LEVEL, 0x000008U, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 5U, "mipi_host_diag_faults[0]",    8U,  NCF_LEVEL, 0x3e00000U, mipi_host_fusa_vmask_bit0, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 6U, "mipi_host_diag_faults[1]",    9U,  NCF_LEVEL, 0x3c00000U, mipi_host_fusa_vmask_bit1, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 7U, "mipi_host_diag_faults[2]",    10U, NCF_LEVEL, 0x3c00000U, mipi_host_fusa_vmask_bit2, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 8U, "mipi_host_diag_faults[3]",    11U, NCF_LEVEL, 0x3c00000U, mipi_host_fusa_vmask_bit3, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 9U, "mipi_host_diag_faults[4]",    12U, NCF_LEVEL, 0x000084U, mipi_host_fusa_vmask_bit4, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERRCE_D(10U, "mipi_host_diag_faults[5]",    13U, CF_LEVEL,  0x0200000U, mipi_host_fusa_vmask_bit5, (uint32_t)EventId_ParityErr),
+	MIPI_CSI_STL_ERNCE_D(11U, "mipi_host_diag_faults[6]",    14U, NCF_LEVEL, 0x0200000U, mipi_host_fusa_vmask_bit6, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D(12U, "mipi_host_diag_faults[7]",    15U, NCF_LEVEL, 0x000402U, mipi_host_fusa_vmask_bit7, (uint32_t)EventId_CheckErr),
+	MIPI_CSI_STL_ERNCE_D(13U, "mipi_host_diag_faults[8]",    16U, NCF_LEVEL, 0x000070U, mipi_host_fusa_vmask_bit8, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D(14U, "mipi_host_diag_faults[9]",    17U, NCF_LEVEL, 0x001300U, mipi_host_fusa_vmask_bit9, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D(15U, "mipi_host_diag_faults[10]",   18U, NCF_LEVEL, 0x0200000U, mipi_host_fusa_vmask_bit10, (uint32_t)EventId_RegAcessErr),
+	MIPI_CSI_STL_ERNCE_D(16U, "mipi_host_diag_faults[11]",   19U, NCF_LEVEL, 0x01e000U, mipi_host_fusa_vmask_bit11, (uint32_t)EventId_ProtocolErr),
+	MIPI_CSI_STL_ERNCE_D(17U, "mipi_host_diag_faults[12]",   20U, NCF_LEVEL, 0x000004U, mipi_host_fusa_vmask_bit12, (uint32_t)EventId_HardwareStatusErr),
+	// mipi phy fusa,179 phy0, 180 phy1, 181 phy2,182 phy3
+	MIPI_CSI_STL_ERNCE_D(18U, "mipi_phy_rx_parity_ERR",      179U, NCF_LEVEL, 0x0, NULL, (uint32_t)EventId_ParityErr),
+	MIPI_CSI_STL_ERNCE_D(19U, "mipi_phy_rx_parity_ERR",      180U, NCF_LEVEL, 0x0, NULL, (uint32_t)EventId_ParityErr),
+	MIPI_CSI_STL_ERNCE_D(18U, "mipi_phy_rx_parity_ERR",      181U, NCF_LEVEL, 0x0, NULL, (uint32_t)EventId_ParityErr),
+	MIPI_CSI_STL_ERNCE_D(19U, "mipi_phy_rx_parity_ERR",      182U, NCF_LEVEL, 0x0, NULL, (uint32_t)EventId_ParityErr),
+	MIPI_CSI_STL_ERR_END(),
+};
+
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
+static const struct mipi_csi_stl_error_desp mipi_host_cpel_stl_errors[] = {
+	MIPI_CSI_STL_ERNCE_D( 0U, "mipi_host_diag_int",          86U, NCF_LEVEL, 0x3ffffffU, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCL_D( 1U, "mipi_host_ipi0_crc_line_err", 87U, NCF_LEVEL, 0x000001U, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCL_D( 2U, "mipi_host_ipi1_crc_line_err", 88U, NCF_LEVEL, 0x000002U, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCL_D( 3U, "mipi_host_ipi2_crc_line_err", 89U, NCF_LEVEL, 0x000004U, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCL_D( 4U, "mipi_host_ipi3_crc_line_err", 90U, NCF_LEVEL, 0x000008U, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 5U, "mipi_host_diag_faults[0]",    91U, NCF_LEVEL, 0x3e00000U, mipi_host_fusa_vmask_bit0, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 6U, "mipi_host_diag_faults[1]",    92U, NCF_LEVEL, 0x3c00000U, mipi_host_fusa_vmask_bit1, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 7U, "mipi_host_diag_faults[2]",    93U, NCF_LEVEL, 0x3c00000U, mipi_host_fusa_vmask_bit2, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 8U, "mipi_host_diag_faults[3]",    94U, NCF_LEVEL, 0x3c00000U, mipi_host_fusa_vmask_bit3, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 9U, "mipi_host_diag_faults[4]",    95U, NCF_LEVEL, 0x000084U, mipi_host_fusa_vmask_bit4, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERRCE_D(10U, "mipi_host_diag_faults[5]",    96U, CF_LEVEL,  0x0200000U, mipi_host_fusa_vmask_bit5, (uint32_t)EventId_ParityErr),
+	MIPI_CSI_STL_ERNCE_D(11U, "mipi_host_diag_faults[6]",    97U, NCF_LEVEL, 0x0200000U, mipi_host_fusa_vmask_bit6, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D(12U, "mipi_host_diag_faults[7]",    98U, NCF_LEVEL, 0x000402U, mipi_host_fusa_vmask_bit7, (uint32_t)EventId_CheckErr),
+	MIPI_CSI_STL_ERNCE_D(13U, "mipi_host_diag_faults[8]",    99U, NCF_LEVEL, 0x000070U, mipi_host_fusa_vmask_bit8, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D(14U, "mipi_host_diag_faults[9]",    100U, NCF_LEVEL, 0x001300U, mipi_host_fusa_vmask_bit9, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D(15U, "mipi_host_diag_faults[10]",   101U, NCF_LEVEL, 0x0200000U, mipi_host_fusa_vmask_bit10, (uint32_t)EventId_RegAcessErr),
+	MIPI_CSI_STL_ERNCE_D(16U, "mipi_host_diag_faults[11]",   102U, NCF_LEVEL, 0x01e000U, mipi_host_fusa_vmask_bit11, (uint32_t)EventId_ProtocolErr),
+	MIPI_CSI_STL_ERNCE_D(17U, "mipi_host_diag_faults[12]",   103U, NCF_LEVEL, 0x000004U, mipi_host_fusa_vmask_bit12, (uint32_t)EventId_HardwareStatusErr),
+// mipi phy fusa,183 phy4
+	MIPI_CSI_STL_ERNCE_D(18U, "mipi_phy_rx_parity_ERR",      183U, NCF_LEVEL, 0x0, NULL, (uint32_t)EventId_ParityErr),
+	MIPI_CSI_STL_ERR_END(),
+};
+
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
+static const struct mipi_csi_stl_error_desp mipi_host_cpel_1_stl_errors[] = {
+	MIPI_CSI_STL_ERNCE_D( 0U, "mipi_host_diag_int",          104U, NCF_LEVEL, 0x3ffffffU, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCL_D( 1U, "mipi_host_ipi0_crc_line_err", 105U, NCF_LEVEL, 0x000001U, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCL_D( 2U, "mipi_host_ipi1_crc_line_err", 106U, NCF_LEVEL, 0x000002U, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCL_D( 3U, "mipi_host_ipi2_crc_line_err", 107U, NCF_LEVEL, 0x000004U, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCL_D( 4U, "mipi_host_ipi3_crc_line_err", 108U, NCF_LEVEL, 0x000008U, mipi_host_fusa_vmask_bits, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 5U, "mipi_host_diag_faults[0]",    109U, NCF_LEVEL, 0x3e00000U, mipi_host_fusa_vmask_bit0, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 6U, "mipi_host_diag_faults[1]",    110U, NCF_LEVEL, 0x3c00000U, mipi_host_fusa_vmask_bit1, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 7U, "mipi_host_diag_faults[2]",    111U, NCF_LEVEL, 0x3c00000U, mipi_host_fusa_vmask_bit2, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 8U, "mipi_host_diag_faults[3]",    112U, NCF_LEVEL, 0x3c00000U, mipi_host_fusa_vmask_bit3, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D( 9U, "mipi_host_diag_faults[4]",    113U, NCF_LEVEL, 0x000084U, mipi_host_fusa_vmask_bit4, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERRCE_D(10U, "mipi_host_diag_faults[5]",    114U, CF_LEVEL,  0x0200000U, mipi_host_fusa_vmask_bit5, (uint32_t)EventId_ParityErr),
+	MIPI_CSI_STL_ERNCE_D(11U, "mipi_host_diag_faults[6]",    115U, NCF_LEVEL, 0x0200000U, mipi_host_fusa_vmask_bit6, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D(12U, "mipi_host_diag_faults[7]",    116U, NCF_LEVEL, 0x000402U, mipi_host_fusa_vmask_bit7, (uint32_t)EventId_CheckErr),
+	MIPI_CSI_STL_ERNCE_D(13U, "mipi_host_diag_faults[8]",    117U, NCF_LEVEL, 0x000070U, mipi_host_fusa_vmask_bit8, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D(14U, "mipi_host_diag_faults[9]",    118U, NCF_LEVEL, 0x001300U, mipi_host_fusa_vmask_bit9, (uint32_t)EventId_HardwareStatusErr),
+	MIPI_CSI_STL_ERNCE_D(15U, "mipi_host_diag_faults[10]",   119U, NCF_LEVEL, 0x0200000U, mipi_host_fusa_vmask_bit10, (uint32_t)EventId_RegAcessErr),
+	MIPI_CSI_STL_ERNCE_D(16U, "mipi_host_diag_faults[11]",   120U, NCF_LEVEL, 0x01e000U, mipi_host_fusa_vmask_bit11, (uint32_t)EventId_ProtocolErr),
+	MIPI_CSI_STL_ERNCE_D(17U, "mipi_host_diag_faults[12]",   121U, NCF_LEVEL, 0x000004U, mipi_host_fusa_vmask_bit12, (uint32_t)EventId_HardwareStatusErr),
+// mipi phy fusa,131 phy2
+	MIPI_CSI_STL_ERNCE_D(18U, "mipi_phy_rx_parity_ERR",      184U, NCF_LEVEL, 0x0, NULL, (uint32_t)EventId_ParityErr),
+	MIPI_CSI_STL_ERR_END(),
+};
+#endif
+
 #define MIPI_HOST_ERRORBIT_CNT		(sizeof(mipi_host_cpe_stl_errors)/sizeof(mipi_host_cpe_stl_errors[0]))
 
 /* events table */
@@ -285,23 +381,9 @@ static const struct mipi_csi_stl_event_desp mipi_host_stl_events[] = {
 	MIPI_CSI_STL_EVENT_D("EventIdStlMipiHostIntFatalErr",     EventId_HardwareStatusErr, CF_LEVEL),
 	MIPI_CSI_STL_EVENT_D("EventIdStlMipiHostFaultInjectErr",  EventId_InjectErr,         CF_LEVEL),
 	MIPI_CSI_STL_EVENT_D("EventIdStlMipiHostSanityCheckErr",  EventId_ProtocolErr,       CF_LEVEL),
+#ifdef __QNX__
 	MIPI_CSI_STL_EVENT_D("EventIdStlMipiHostMaskregCheckErr",  EventId_MaskRegErr,       NCF_LEVEL),
-};
-/* events table index, see mipi_host_stl_events[] */
-enum {
-	ESTL_MipiHostAccessErr = 0,
-	ESTL_MipiHostRBackErr,
-	ESTL_MipiHostIRBackErr,
-	ESTL_MipiHostIntStimulateErr,
-	ESTL_MipiHostCaliCheckErr,
-	ESTL_MipiHostDphyCheckErr,
-	ESTL_MipiHostIntInvalidErr,
-	ESTL_MipiHostIntFailedErr,
-	ESTL_MipiHostIntFatalErr,
-	ESTL_MipiHostFaultInjectErr,
-	ESTL_MipiHostSanityCheckErr,
-	ESTL_MipiHostMaskCheckErr,
-	ESTL_MipiHostEventCnt,
+#endif
 };
 
 #define MIPI_HOST_ERRCNT_NUM	((uint32_t)ESTL_MipiHostEventCnt + MIPI_HOST_ERRORBIT_CNT) /* qacfix: conversion */
@@ -452,42 +534,6 @@ static int32_t mipi_host_fusa_regs_check(struct mipi_csi_stl_priv *stl)
 	}
 
 	return ret;
-}
-
-/* check fusa mask regs */
-/** @Requirement ID {SYSSW-S61E04C01-0061} */
-//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
-//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
-static void mipi_host_fusa_mask_check(struct mipi_csi_stl_priv *stl)
-{
-	uint32_t mask = 1U;
-	uint8_t payload[MIPI_CSI_DIAG_PAYLOAD_NUM];
-
-	if (mstl_isen(stl, ESTL_MipiHostMaskCheckErr) == 0) {
-		return;
-	}
-
-	if (stl->ops_cb != NULL) {
-		mask = (uint32_t)stl->ops_cb(stl, MIPI_HOST_OPS_DISABLE_MASK_GET, 0);
-		if (mask != MIPI_HOST_FUSA_ENABLE_ALL) {
-			mstl_err(stl, "rx fusa mask reg check fail, mask 0x%08x\n", mask);
-			MIPI_TOBYTES(mask, payload, MIPI_CSI_DIAG_PAYLOAD_NUM);
-			mipi_csi_stli_failsend(stl, ESTL_MipiHostMaskCheckErr, 0U,
-					payload, (uint32_t)sizeof(payload));
-			return;
-		}
-
-		mask = (uint32_t)stl->ops_cb(stl, MIPI_HOST_OPS_IPIMIS_MASK_GET, 0);
-		if (mask != 0U) {
-			mstl_err(stl, "ipimis fusa mask reg check fail, mask 0x%08x\n", mask);
-			MIPI_TOBYTES(mask, payload, MIPI_CSI_DIAG_PAYLOAD_NUM);
-			mipi_csi_stli_failsend(stl, ESTL_MipiHostMaskCheckErr, 0U,
-					payload, (uint32_t)sizeof(payload));
-			return;
-		}
-	} else {
-		return;
-	}
 }
 
 /* fusa clear by icnt mask */
@@ -907,7 +953,9 @@ static int32_t mipi_host_fusa_sanity_idle_check(struct mipi_csi_stl_priv *stl, u
 	}
 	return 0;
 }
-
+#ifdef __QNX__
+extern void mipi_host_fusa_mask_check(struct mipi_csi_stl_priv *stl);
+#endif
 /**
  * @NO{S10E03C03}
  * @ASIL{B}
@@ -937,7 +985,6 @@ static int32_t mipi_host_fusa_periodic_check_cb(void *stl_p, struct diag_cb_info
 
 	if ((stl_p == NULL) || (cb_info == NULL))
 		return -EINVAL;
-
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	env = (struct mipi_host_fusa_env *)stl->priv;
 	if (env == NULL)
@@ -952,7 +999,9 @@ static int32_t mipi_host_fusa_periodic_check_cb(void *stl_p, struct diag_cb_info
 	if (osal_test_bit((uint32_t)CSI_STL_FLAGS_START, &stl->flags) != false) {
 		(void)mipi_host_fusa_regs_check(stl);
 		(void)mipi_host_fusa_int_failed_check(stl);
+#ifdef __QNX__
 		(void)mipi_host_fusa_mask_check(stl);
+#endif
 	}
 
 	if (cb_info->fchm_err.fchm_err_code != 0U) {
@@ -1191,7 +1240,11 @@ static int32_t mipi_host_fusa_check_cb(void *stl_p, struct diag_cb_info *cb_info
 				break;
 		}
 	}else {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 			if (cb_info->fchm_err.fchm_err_code >= MIPI_PHY_RX0_PARITY_ERR || cb_info->fchm_err.fchm_err_code <= MIPI_PHY_RX2_PARITY_ERR) {
+#else
+			if (cb_info->fchm_err.fchm_err_code >= MIPI_PHY_RX0_PARITY_ERR || cb_info->fchm_err.fchm_err_code <= MIPI_PHY_RX5_PARITY_ERR) {
+#endif
 			desp = mipi_csi_stli_error_desp(stl, errcode);
 			if (desp != NULL)
 				stl->event_id = desp->event_id;
@@ -1239,6 +1292,53 @@ static void mipi_host_fusa_poll_timer_func(osal_tiemr_t *t)
 }
 #endif
 
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static int32_t mipi_host_fusa_disable(struct mipi_csi_stl_priv *stl, uint32_t mask)
+{
+	int32_t ret = 0;
+
+	if (stl->disable_mask == mask) {
+		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+		//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+		mstl_debug(stl, "fusa has 0x%x %s\n", mask, (mask == 0U) ? "enable" : "disable");
+		return 0;
+	}
+
+	if (mask == 0U) {
+		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+		//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+		mstl_debug(stl, "clear before enable\n");
+		mipi_host_fusa_int_clear_imask(stl, 0xFFFFFFFFU);
+		mipi_host_fusa_int_clear_lmask(stl, 0xFFFFFFFFU);
+	}
+
+	if (stl->ops_cb != NULL) {
+		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+		//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+		mstl_debug(stl, "set mask 0x%x %s\n", mask, (mask == 0U) ? "enable" : "disable");
+		ret = stl->ops_cb(stl, MIPI_HOST_OPS_DISABLE_MASK, mask);
+		if (ret == 0)
+			stl->disable_mask = mask;
+		if (mask == 0U)
+			stl->ops_cb(stl, MIPI_HOST_OPS_IPIMIS_MASK, 0x0U);
+		else
+			stl->ops_cb(stl, MIPI_HOST_OPS_IPIMIS_MASK, 0xFU);
+	}
+
+	if ((ret == 0) && (mask != 0U)) {
+		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+		//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+		mstl_debug(stl, "clear after disable 0x%x\n", mask);
+		mipi_host_fusa_int_clear_imask(stl, 0xFFFFFFFFU);
+		mipi_host_fusa_int_clear_lmask(stl, 0xFFFFFFFFU);
+	}
+
+	return 0;
+}
+
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t mipi_host_fusa_init(struct mipi_csi_stl_priv *stl)
@@ -1268,10 +1368,15 @@ static int32_t mipi_host_fusa_init(struct mipi_csi_stl_priv *stl)
 
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static int32_t mipi_host_fusa_start(struct mipi_csi_stl_priv *stl)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	struct mipi_host_fusa_env *env = (struct mipi_host_fusa_env *)stl->priv;
+	struct mipi_csi_stl_ierr *ieap;
+	uint32_t status, fatal, i;
+	const struct mipi_csi_stl_ireg *ireg;
 
 	(void)mipi_host_fusa_access_check(stl);
 
@@ -1279,7 +1384,26 @@ static int32_t mipi_host_fusa_start(struct mipi_csi_stl_priv *stl)
 
 	(void)mipi_host_fusa_regs_snapshot(stl);
 
-	mipi_host_fusa_int_enable(stl);
+	ieap = stl->ieap;
+	if (ieap != NULL) {
+		status = mstl_getreg(stl, ieap->st_main);
+		if (status != 0u) {
+			mstl_info(stl, "ST_AP_MAIN(0x%03X) = 0x%x\n",
+				ieap->st_main, status);
+			for (i = 0; i < ieap->num; i++) { /* qacfix: conversion */
+				ireg = &ieap->iregs[i];
+				if ((status & ireg->st_mask) == 0U) {
+					continue;
+				}
+				fatal = mstl_getreg(stl, ireg->reg_st);
+				mstl_dbg(stl, "mipi fusa occur before stop %s(0x%03X): 0x%x\n",
+					stl->iname[ireg->icnt_n], ireg->reg_st, fatal);
+			}
+		}
+	}
+
+	//mipi_host_fusa_int_enable(stl);
+	mipi_host_fusa_disable(stl, MIPI_HOST_FUSA_ENABLE_ALL);
 
 	env->start_invalid = 0U;
 	mstl_info(stl, "start done\n");
@@ -1296,8 +1420,8 @@ static int32_t mipi_host_fusa_stop(struct mipi_csi_stl_priv *stl)
 
 	(void)mipi_host_fusa_regs_reset(stl);
 
-	mipi_host_fusa_int_disable(stl);
-
+	//mipi_host_fusa_int_disable(stl);
+	mipi_host_fusa_disable(stl, MIPI_HOST_FUSA_DISABLE_ALL);
 	if (env->start_invalid != 0U)
 		mstl_info(stl, "stop done inv %u\n", env->start_invalid);
 	else
@@ -1309,15 +1433,38 @@ static int32_t mipi_host_fusa_stop(struct mipi_csi_stl_priv *stl)
 
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static int32_t mipi_host_fusa_deinit(struct mipi_csi_stl_priv *stl)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	struct mipi_host_fusa_env *env = (struct mipi_host_fusa_env *)stl->priv;
+	struct mipi_csi_stl_ierr *ieap;
+	uint32_t status, fatal, i;
+	const struct mipi_csi_stl_ireg *ireg;
 
 #ifdef MIPI_HOST_STL_POLL_TIMER
 	mstl_dbg(stl, "del poll timer\n");
 	osal_timer_stop(&env->poll_timer);
 #endif
+
+	ieap = stl->ieap;
+	if (ieap != NULL) {
+		status = mstl_getreg(stl, ieap->st_main);
+		if (status != 0u) {
+			mstl_info(stl, "ST_AP_MAIN(0x%03X) = 0x%x\n",
+				ieap->st_main, status);
+			for (i = 0; i < ieap->num; i++) { /* qacfix: conversion */
+				ireg = &ieap->iregs[i];
+				if ((status & ireg->st_mask) == 0U) {
+					continue;
+				}
+				fatal = mstl_getreg(stl, ireg->reg_st);
+				mstl_dbg(stl, "mipi fusa occur after stop %s(0x%03X): 0x%x\n",
+					stl->iname[ireg->icnt_n], ireg->reg_st, fatal);
+			}
+		}
+	}
 
 	if (env->count_invalid != 0U)
 		mstl_info(stl, "deinit done inv %u\n", env->count_invalid);
@@ -1442,7 +1589,6 @@ static int32_t mipi_host_fusa_interrupt(struct mipi_csi_stl_priv *stl, uint32_t 
 	uint8_t payload[MIPI_CSI_DIAG_PAYLOAD_NUM];
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	struct mipi_host_fusa_env *env = (struct mipi_host_fusa_env *)stl->priv;
-
 	mstl_dbg(stl, "int icnt=%d(%s) fatal=0x%x\n", icnt, stl->iname[icnt], fatal);
 
 	env->int_status |= ((uint32_t)0x1 << icnt);
@@ -1486,7 +1632,7 @@ static int32_t mipi_host_fusa_interrupt(struct mipi_csi_stl_priv *stl, uint32_t 
 				MIPI_TOBYTES(fatal, &payload[MIPI_CSI_DIAG_PAYLOAD_1], MIPI_CSI_DIAG_PAYLOAD_3);
 
 				if (icnt == 1u && (((fatal & MIPI_HOST_FUSA_PHY_FATAL_MASK) != 0u) && ((fatal & MIPI_HOST_FUSA_PHY_MASK) == 0u))) {
-					fchm_code_detect_switch(stl->fchm_id, env->cb_errcode, 1);
+					//fchm_code_detect_switch(stl->fchm_id, env->cb_errcode, 1);
 					if (osal_test_bit((uint32_t)HOST_STL_FLAGS_INTFAULT, &stl->flags) != false)
 						osal_sema_up(&env->int_sem);
 					return ret;
@@ -1797,53 +1943,6 @@ static int32_t mipi_host_fusa_inject(struct mipi_csi_stl_priv *stl, int32_t inap
 	return ret;
 }
 
-//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
-//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
-//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
-//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
-static int32_t mipi_host_fusa_disable(struct mipi_csi_stl_priv *stl, uint32_t mask)
-{
-	int32_t ret = 0;
-
-	if (stl->disable_mask == mask) {
-		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
-		//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
-		mstl_debug(stl, "fusa has 0x%x %s\n", mask, (mask == 0U) ? "enable" : "disable");
-		return 0;
-	}
-
-	if (mask == 0U) {
-		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
-		//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
-		mstl_debug(stl, "clear before enable\n");
-		mipi_host_fusa_int_clear_imask(stl, 0xFFFFFFFFU);
-		mipi_host_fusa_int_clear_lmask(stl, 0xFFFFFFFFU);
-	}
-
-	if (stl->ops_cb != NULL) {
-		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
-		//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
-		mstl_debug(stl, "set mask 0x%x %s\n", mask, (mask == 0U) ? "enable" : "disable");
-		ret = stl->ops_cb(stl, MIPI_HOST_OPS_DISABLE_MASK, mask);
-		if (ret == 0)
-			stl->disable_mask = mask;
-		if (mask == 0U)
-			stl->ops_cb(stl, MIPI_HOST_OPS_IPIMIS_MASK, 0x0U);
-		else
-			stl->ops_cb(stl, MIPI_HOST_OPS_IPIMIS_MASK, 0xFU);
-	}
-
-	if ((ret == 0) && (mask != 0U)) {
-		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
-		//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
-		mstl_debug(stl, "clear after disable 0x%x\n", mask);
-		mipi_host_fusa_int_clear_imask(stl, 0xFFFFFFFFU);
-		mipi_host_fusa_int_clear_lmask(stl, 0xFFFFFFFFU);
-	}
-
-	return 0;
-}
-
 /**
  * @NO{S10E03C03}
  * @ASIL{B}
@@ -1907,9 +2006,18 @@ static int32_t mipi_host_fusa_inject_cb(void *stl_p, struct diag_cb_info *cb_inf
 			// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 			ret = mipi_host_fusa_inject(stl, MIPI_CSI_INJECT_NOMATCH, desp->lmask, "inject", desp->prio);
 		} else {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 			if ((desp->code == MIPI_PHY_RX0_PARITY_ERR && stl->module_id == (uint16_t)ModuleId_Mipirx0) ||
 				(desp->code == MIPI_PHY_RX1_PARITY_ERR && stl->module_id == (uint16_t)ModuleId_Mipirx1) ||
 				(desp->code == MIPI_PHY_RX2_PARITY_ERR && stl->module_id == (uint16_t)ModuleId_Mipirx4) ) {
+#else
+				if ((desp->code == MIPI_PHY_RX0_PARITY_ERR && stl->module_id == (uint16_t)ModuleId_Mipirx0) ||
+					(desp->code == MIPI_PHY_RX1_PARITY_ERR && stl->module_id == (uint16_t)ModuleId_Mipirx1) ||
+					(desp->code == MIPI_PHY_RX2_PARITY_ERR && stl->module_id == (uint16_t)ModuleId_Mipirx2) ||
+					(desp->code == MIPI_PHY_RX3_PARITY_ERR && stl->module_id == (uint16_t)ModuleId_Mipirx3) ||
+					(desp->code == MIPI_PHY_RX4_PARITY_ERR && stl->module_id == (uint16_t)ModuleId_Mipirx4) ||
+					(desp->code == MIPI_PHY_RX5_PARITY_ERR && stl->module_id == (uint16_t)ModuleId_Mipirx5)) {
+#endif
 				mphystl_putreg(stl, MIPI_PHY_PPI_RW_PARITY_TEST, 0x2);
 				ret = 0;
 				if (0 != osal_sema_down_timeout(&env->int_sem, MIPI_HOST_INT_WAIT_MS)) {
@@ -1926,6 +2034,9 @@ static int32_t mipi_host_fusa_inject_cb(void *stl_p, struct diag_cb_info *cb_inf
 
 	/* wait for interrupt */
 	osal_clear_bit(HOST_STL_FLAGS_INTFAULT, &stl->flags);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	mipi_host_fusa_disable(stl, MIPI_HOST_FUSA_DISABLE_ALL);
+#endif
 
 	return ret;
 }
@@ -2008,6 +2119,10 @@ static int32_t mipi_host_fusa_selfcheck_cb(void *stl_p, struct diag_cb_info *cb_
 
 	/* wait all effect */
 	osal_clear_bit((uint32_t)HOST_STL_FLAGS_SELFCHECK, &stl->flags);
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	mipi_host_fusa_disable(stl, MIPI_HOST_FUSA_DISABLE_ALL);
+#endif
 
 	return 0;
 }
@@ -2141,7 +2256,11 @@ static int32_t mipi_host_stl_port_init(struct mipi_csi_stl_priv *stl, int32_t po
 			break;
 		case MIPI_HOST_PORT5:
 			stl->module_id = (uint16_t)ModuleId_Mipirx5;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 			stl->error_desp = mipi_host_cpel_stl_errors;
+#else
+			stl->error_desp = mipi_host_cpel_1_stl_errors;
+#endif
 			break;
 		default:
 			/*do nothing*/

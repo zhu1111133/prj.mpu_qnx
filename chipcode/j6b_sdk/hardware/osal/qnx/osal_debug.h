@@ -74,8 +74,12 @@
   * @param[in] fmt log format
   */
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02
+#ifndef OSAL_DISABLE_DEBUG_LOG
 #define osal_pr_debug(fmt, ...)    \
 	qh_log_noloc_debug1(pr_fmt(fmt), ##__VA_ARGS__)
+#else
+#define osal_pr_debug(fmt, ...) 	((void)0)
+#endif
 
  /**
   * @brief print debug log with default loglevel

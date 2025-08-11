@@ -28,6 +28,9 @@ typedef unsigned long	size_t;
 #define REG_16_LSB(x)		(((uint32_t)x) & 0xffU)
 #define REG_16_MSB(x)		((((uint32_t)x) >> 8) & 0x00ffU)
 
+/* host caps type */
+#define UFS_HOBOT_CAPS_RATEB		(uint32_t)(0x1)
+
 /* M-TX Configuration Attributes */
 #define MPHY_TX_FSM_STATE		0x41
 #define MPHY_RX_FSM_STATE		0xC1
@@ -131,6 +134,7 @@ typedef unsigned long	size_t;
 
 /* HSI_REG_HCLK_DIVIDER definition */
 #define HSI_UFS_HCLKDIV_VALUE 	(400)
+#define HSI_SIGIP_UFS_HCLKDIV_VALUE 	(250)
 
 /**
  * @struct ufshcd_dme_attr
@@ -157,6 +161,7 @@ struct ufs_mphy_calibration {
 struct ufs_hobot_hsi {
 	void *host;					/**< ufs hobot host */
 	void *host_base;			/**< host reg base */
+	uint32_t caps;				/**< host capacity */
 	struct hostos_ops *osops;	/**< host driver static assignment */
 	struct hsi_ops *hsiops;		/**< hsi driver static assignment */
 	struct ufs_mphy_calibration mphy_calibration; /**< ufs mphy calibration */

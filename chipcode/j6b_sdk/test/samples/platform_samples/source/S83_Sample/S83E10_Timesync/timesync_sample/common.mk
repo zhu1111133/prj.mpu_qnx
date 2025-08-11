@@ -4,12 +4,10 @@ QCONFIG=qconfig.mk
 endif
 include $(QCONFIG)
 
-include $(MKFILES_ROOT)/qtargets.mk
-
 LIBS+=jsoncpp hbipcfhal hbtimesynchal alog m socket
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sample/S83_Sample/S83E10_Timesync/timesync_sample/bin
-CCFLAGS = -g -lang-c++
+CCFLAGS += -g -lang-c++
 
 #include $(PROJECT_ROOT)/pinfo.mk
 

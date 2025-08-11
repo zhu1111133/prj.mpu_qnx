@@ -16,10 +16,7 @@ typedef raw_spinlock_t osal_raw_spinlock_t;
  *
  * @param[in] lock: the spinlock instance to be initialized
  */
-static inline void osal_spin_init(osal_spinlock_t *lock)
-{
-	spin_lock_init((spinlock_t *)lock);
-}
+#define osal_spin_init(lock) spin_lock_init((spinlock_t *)(lock))
 
 /**
  * @NO{S21E13C06U}
@@ -112,10 +109,7 @@ static inline void osal_spin_unlock_irqrestore(osal_spinlock_t *lock,
  *
  * @param[in] lock: the raw spinlock instance to be initialized
  */
-static inline void osal_raw_spin_init(osal_raw_spinlock_t *lock)
-{
-	raw_spin_lock_init((raw_spinlock_t *)lock);
-}
+#define osal_raw_spin_init(lock) raw_spin_lock_init((raw_spinlock_t *)(lock))
 
 /**
  * @NO{S21E13C06U}

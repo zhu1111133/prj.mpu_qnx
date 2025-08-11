@@ -27,6 +27,9 @@
 #define DEFAULT_SERIAL_ADDR		(0x40)
 #define DEFAULT_DESERIAL_ADDR	(0x29)
 
+#define MODULE_SERIAL_ADDR_728      (0x13)
+#define INTRIN_DATA_SIZE    256
+
 #define EN_DRIVER_CONTROL 0U
 
 #define CAM_I2C_RETRY_MAX 10
@@ -39,11 +42,18 @@ typedef int32_t (*SENSOR_CONFIG_FUNC)(sensor_info_t *sensor_info);
 	AE_DISABLE | \
 	AWB_DISABLE | \
 	TEST_PATTERN | \
+	DUAL_ROI | \
 	FLIP | \
 	MIRROR | \
 	TRIG_SHUTTER_SYNC | \
 	TRIG_EXTERNAL \
 )
+
+typedef union _flashtrans
+{
+	double dEeepromDouble;
+	unsigned char lEeepromLong[8];
+} flashtrans_u;
 
 static emode_data_t emode_data[MODE_TYPE_MAX] = {
 	[LCE_M24B0F120D12_S1R0T4E5] = {
@@ -52,6 +62,7 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.eeprom_addr = 0x50,		// eeprom i2c addr
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 0,          // if serial_rclk_out = 1, the rclk output on rclk_mfp
+		.hw_fps = 30,           // hw fps
 	},
 	[LCE_M24B0F30D12_S1R0T4E5] = {
 		.serial_addr = 0x40,		// serial i2c addr
@@ -59,6 +70,7 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.eeprom_addr = 0x50,		// eeprom i2c addr
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 0,          // if serial_rclk_out = 1, the rclk output on rclk_mfp
+		.hw_fps = 30,           // hw fps
 	},
 	[SENSING_M24B3F120D12_S0R0T4E5] = {  // RCCG
 		.serial_addr = 0x40,		// serial i2c addr
@@ -66,6 +78,7 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.eeprom_addr = 0x50,		// eeprom i2c addr
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 0,          // if serial_rclk_out = 1, the rclk output on rclk_mfp
+		.hw_fps = 30,           // hw fps
 	},
 	[LCE_M24B3F120D12_S1R0T4E5] = {  // RCCG
 		.serial_addr = 0x40,		// serial i2c addr
@@ -73,6 +86,7 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.eeprom_addr = 0x50,		// eeprom i2c addr
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 0,          // if serial_rclk_out = 1, the rclk output on rclk_mfp
+		.hw_fps = 30,           // hw fps
 	},
 	[STARFISH_M24B0F121D12_S1R0T2E3] = {
 		.serial_addr = 0x40,		// serial i2c addr
@@ -80,6 +94,7 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.eeprom_addr = 0,//0x50,		// eeprom i2c addr
 		.serial_rclk_out = 1,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 4,          // if serial_rclk_out = 1, the rclk output on rclk_mfp
+		.hw_fps = 30,           // hw fps
 	},
 	[STARFISH_M24B0F100D12_S1R0T2E3] = {
 		.serial_addr = 0x40,		// serial i2c addr
@@ -87,6 +102,7 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.eeprom_addr = 0,//0x50,		// eeprom i2c addr
 		.serial_rclk_out = 1,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 4,          // if serial_rclk_out = 1, the rclk output on rclk_mfp
+		.hw_fps = 30,           // hw fps
 	},
 	[LCE_M24B0F121D12_S1R0T8E6] = {
 		.serial_addr = 0x40,		// serial i2c addr
@@ -94,7 +110,38 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.eeprom_addr = 0,//0x50,		// eeprom i2c addr
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 4,          // if serial_rclk_out = 1, the rclk output on rclk_mfp
-	}
+		.hw_fps = 30,           // hw fps
+	},
+	[LCE_M24B0F120D12_S1R0T8E6O1] = {
+		.serial_addr = 0x40,            // serial i2c addr
+		.sensor_addr = 0x1b,            // sensor i2c addr
+		.eeprom_addr = 0,                  // eeprom i2c addr
+		.serial_rclk_out = 0,           // 0: serial rclk disabl, 1: serial_rclk enable
+		.rclk_mfp = 0,          // if serial_rclk_out = 1, the rclk output on rclk_mfp
+		.hw_fps = 40,           // hw fps
+	},
+	[LCE_M24B0F30D12_S1R0T8E6O1] = {
+		.serial_addr = 0x40,            // serial i2c addr
+		.sensor_addr = 0x1b,            // sensor i2c addr
+		.eeprom_addr = 0,                  // eeprom i2c addr
+		.serial_rclk_out = 0,           // 0: serial rclk disabl, 1: serial_rclk enable
+		.rclk_mfp = 0,          // if serial_rclk_out = 1, the rclk output on rclk_mfp
+		.hw_fps = 40,           // hw fps
+	},
+    	[LCE_GM24B3F120D12_S1R0T8E6X23O1] = {
+		.serial_addr = 0x40,		// serial i2c addr
+		.sensor_addr = 0x1a,		// sensor i2c addr
+		.eeprom_addr = 0x50,		// eeprom i2c addr
+		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
+		.rclk_mfp = 0,          // if serial_rclk_out = 1, the rclk output on rclk_mfp
+	},
+	[LCE_GM24B3F30D12_S1R0T8E6X23O1] = {
+		.serial_addr = 0x40,		// serial i2c addr
+		.sensor_addr = 0x1a,		// sensor i2c addr
+		.eeprom_addr = 0x50,		// eeprom i2c addr
+		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
+		.rclk_mfp = 0,          // if serial_rclk_out = 1, the rclk output on rclk_mfp
+	},
 };
 
 static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
@@ -102,13 +149,18 @@ static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
 	SENSOR_EMADD(LCE_M24B0F30D12_S1R0T4E5, "0.0.1", "lib_CL-S28GB-L030+017-L.so", "0.23.07.19", &emode_data[LCE_M24B0F30D12_S1R0T4E5]),
 	SENSOR_EMADD(SENSING_M24B3F120D12_S0R0T4E5, "0.0.1", "lib_CL_S28CG_L121_067_L.so", "0.24.7.18", &emode_data[SENSING_M24B3F120D12_S0R0T4E5]),
 	SENSOR_EMADD(LCE_M24B3F120D12_S1R0T4E5, "0.0.1", "lib_CL_S72CG_L121_055_L.so", "0.24.7.18", &emode_data[LCE_M24B3F120D12_S1R0T4E5]),
-	SENSOR_EMADD(STARFISH_M24B0F121D12_S1R0T2E3, "0.0.1", "lib_CL_S28GB_L121_067_L.so", "0.23.07.19", &emode_data[STARFISH_M24B0F121D12_S1R0T2E3]),
-	SENSOR_EMADD(STARFISH_M24B0F100D12_S1R0T2E3, "0.0.1", "lib_CL_S28GB_L121_067_L.so", "0.23.07.19", &emode_data[STARFISH_M24B0F100D12_S1R0T2E3]),
+	SENSOR_EMADD(STARFISH_M24B0F121D12_S1R0T2E3, "0.0.1", "lib_CL_S72GB_L121_067_L_S.so", "0.23.07.19", &emode_data[STARFISH_M24B0F121D12_S1R0T2E3]),
+	SENSOR_EMADD(STARFISH_M24B0F100D12_S1R0T2E3, "0.0.1", "lib_CL_S72GB_L121_067_L_S.so", "0.23.07.19", &emode_data[STARFISH_M24B0F100D12_S1R0T2E3]),
 	SENSOR_EMADD(LCE_M24B0F121D12_S1R0T8E6, "0.0.1", "lib_CL_S72GB_L121_055_L_01.so", "0.24.10.11", &emode_data[LCE_M24B0F121D12_S1R0T8E6]),
+	SENSOR_EMADD(LCE_M24B0F120D12_S1R0T8E6O1, "0.0.1", "lib_CL_S72GB_L121_055_L_01.so", "0.24.10.11", &emode_data[LCE_M24B0F120D12_S1R0T8E6O1]),
+	SENSOR_EMADD(LCE_M24B0F30D12_S1R0T8E6O1, "0.0.1", "lib_CL_S72GB_L030_017_L_S.so", "0.23.07.19", &emode_data[LCE_M24B0F30D12_S1R0T8E6O1]),
+	SENSOR_EMADD(LCE_GM24B3F120D12_S1R0T8E6X23O1, "0.0.1", "lib_CL_S72GB_L121_067_L_S.so", "0.23.07.19", &emode_data[LCE_GM24B3F120D12_S1R0T8E6X23O1]),
+	SENSOR_EMADD(LCE_GM24B3F30D12_S1R0T8E6X23O1, "0.0.1", "lib_CL_S72GB_L030_017_L_S.so", "0.23.07.19", &emode_data[LCE_GM24B3F30D12_S1R0T8E6X23O1]),
 	SENSOR_EMEND()
 };
 
 static uint32_t awb_scene_flag[CAM_MAX_NUM] = {0};
+sensor_turning_data_t tuning_data[CAM_MAX_NUM];
 
 static int32_t sensor_config_index_ae_disable(sensor_info_t *sensor_info);
 static int32_t sensor_config_index_awb_disable(sensor_info_t *sensor_info);
@@ -118,10 +170,12 @@ static int32_t sensor_config_index_mirror_setting(sensor_info_t *sensor_info);
 static int32_t sensor_config_index_trig_shutter_mode(sensor_info_t *sensor_info);
 static int32_t sensor_config_index_trig_external_mode(sensor_info_t *sensor_info);
 static int32_t sensor_config_index_bit_valid(sensor_info_t *sensor_info);
+static int32_t sensor_config_index_dual_odd_even_frame(sensor_info_t *sensor_info);
 
 static SENSOR_CONFIG_FUNC sensor_config_index_funcs[B_CONFIG_INDEX_MAX] = {
 	[B_AE_DISABLE] = sensor_config_index_ae_disable,
 	[B_AWB_DISABLE] = sensor_config_index_awb_disable,
+	[B_DUAL_ROI] = sensor_config_index_dual_odd_even_frame,
 	// [B_TEST_PATTERN] = sensor_config_index_test_pattern,
 	// [B_FLIP] = sensor_config_index_filp_setting,
 	// [B_MIRROR] = sensor_config_index_mirror_setting,
@@ -289,6 +343,24 @@ static int32_t sensor_config_index_bit_valid(sensor_info_t *sensor_info)
 	return 0;
 }
 
+static int32_t sensor_config_index_dual_odd_even_frame(sensor_info_t *sensor_info)
+{
+	int32_t ret = RET_OK;
+	int32_t setting_size = 0;
+	uint32_t sensor_addr = sensor_info->sensor_addr;
+	uint32_t bus;
+
+	vin_info("port:%02d nframe init\n", sensor_info->port);
+	setting_size = sizeof(imx728_hdr_4exp_nframe_init_setting)/sizeof(uint32_t)/2;
+	ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+				SERDES_REG_WIDTH, setting_size, imx728_hdr_4exp_nframe_init_setting);
+	if (ret < 0) {
+		vin_err("sensor %s write nframe setting error\n", sensor_info->sensor_name);
+		return ret;
+	}
+	return 1;        // Return 1 is nframe config done, to differentiate from dual_roi not set
+}
+
 static int32_t sensor_config_index_trig_external_mode(sensor_info_t *sensor_info)
 {
 	int32_t i, ret = RET_OK;
@@ -382,6 +454,7 @@ static void sensor_common_data_init(sensor_info_t *sensor_info,
 	turning_data->reg_width = sensor_info->reg_width;
 	turning_data->mode = sensor_info->sensor_mode;
 	turning_data->sensor_addr = sensor_info->sensor_addr;
+	turning_data->sensor_data.fps = sensor_info->fps;
 	strncpy(turning_data->sensor_name, sensor_info->sensor_name,
 		sizeof(turning_data->sensor_name) - 1);
 	return;
@@ -400,6 +473,7 @@ static int32_t sensor_param_init(sensor_info_t *sensor_info,
 {
     int ret = RET_OK;
 	int32_t bayer_pattern = 0;
+	uint8_t hw_fps = 0;
 
 	turning_data->sensor_data.VMAX = IMX728_30FPS_VMAX;
 	turning_data->sensor_data.HMAX = IMX728_30FPS_HTS;
@@ -413,7 +487,8 @@ static int32_t sensor_param_init(sensor_info_t *sensor_info,
         turning_data->sensor_data.exposure_time_min = 1;
         turning_data->sensor_data.exposure_time_max = turning_data->sensor_data.VMAX - 8U;
         turning_data->sensor_data.exposure_time_long_max = turning_data->sensor_data.VMAX - 8U;
-        turning_data->sensor_data.lines_per_second = 30 * IMX728_30FPS_VMAX;
+        hw_fps = SENSOR_EMODE_DATA_PARAM(sensor_info, hw_fps) ? SENSOR_EMODE_DATA_PARAM(sensor_info, hw_fps) : 30;
+        turning_data->sensor_data.lines_per_second = hw_fps * IMX728_30FPS_VMAX;
     } else {
         vin_err("Invalid sensor mode: %d\n", sensor_info->sensor_mode);
         return -RET_ERROR;
@@ -561,10 +636,12 @@ static int32_t sensor_pwl_data_init(sensor_info_t *sensor_info)
     /* isp gain result directly write to 16 bit sensor. */
     turning_data.sensor_awb.rb_prec = 8;
 
+	memcpy(&tuning_data[sensor_info->dev_port], &turning_data,
+		sizeof(sensor_turning_data_t));
 	ret = vin_sensor_tuning_init(sensor_info, &turning_data); /* PRQA S 4513 */
-    if (ret < 0) {
-        vin_err("sensor_%d ioctl turning param fail %d\n",
-				sensor_info->port, ret);
+	if (ret < 0) {
+		vin_err("sensor_%d ioctl turning param fail %d\n",
+					sensor_info->port, ret);
 #if EN_DRIVER_CONTROL
         goto err_exit;
 #else
@@ -600,6 +677,7 @@ static int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 	int32_t fov = 0;
 	int32_t bayer_pattern = 0;
 	int8_t snr_mode_en = 0;
+	uint8_t hw_fps = 0;
 
 	bayer_pattern = vin_sensor_emode_parse(sensor_info, 'B');
 	if (bayer_pattern < 0) {
@@ -649,7 +727,9 @@ static int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 				vin_err("write iimx728_div6_init_Add_Parameter error\n");
 				return ret;
 			}
-		} else if(sensor_info->extra_mode == LCE_M24B0F121D12_S1R0T8E6) {
+		} else if(sensor_info->extra_mode == LCE_M24B0F121D12_S1R0T8E6 ||
+					sensor_info->extra_mode == LCE_M24B0F120D12_S1R0T8E6O1 ||
+					sensor_info->extra_mode == LCE_M24B0F30D12_S1R0T8E6O1) {
 			if (!SENSOR_CONFIG_ISEN(sensor_info, (TRIG_SHUTTER_SYNC | TRIG_EXTERNAL))) {
 				setting_size = sizeof(imx728_trigger_internal_mode_setting) / sizeof(uint32_t)/2;
 				vin_info("port:%d imx728_trigger_internal_mode_setting = %d\n",
@@ -751,13 +831,14 @@ static int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 	}
 
 	// sensor fps set
-	if (sensor_info->fps != 30 && sensor_info->fps > 1) {
+	hw_fps = SENSOR_EMODE_DATA_PARAM(sensor_info, hw_fps) ? SENSOR_EMODE_DATA_PARAM(sensor_info, hw_fps) : 30;
+	if (sensor_info->fps != hw_fps && sensor_info->fps > 1) {
 		usleep(10 * 1000);
 		uint16_t vmax_offset = 0;
 		if (sensor_info->fps == 12) {
-			vmax_offset = (IMX728_30FPS_VMAX * 30 / 12.5) - IMX728_30FPS_VMAX;  // 12.5fps
+			vmax_offset = (IMX728_30FPS_VMAX * hw_fps / 12.5) - IMX728_30FPS_VMAX;  // 12.5fps
 		} else {
-			vmax_offset = (IMX728_30FPS_VMAX * 30 / sensor_info->fps) - IMX728_30FPS_VMAX;
+			vmax_offset = (IMX728_30FPS_VMAX * hw_fps / sensor_info->fps) - IMX728_30FPS_VMAX;
 		}
 		vmax_offset = ((vmax_offset >> 8) & 0xff) | ((vmax_offset << 8) & 0xff00);  // LSB
 		vin_info("port:%d set vamx_offset:0x%x fps:%d\n", sensor_info->port,
@@ -805,10 +886,270 @@ static int32_t sensor_emb_disable(sensor_info_t *sensor_info)
 	return ret;
 }
 
+/**
+ * @brief sensor_config_from_flash : use pwl mode by default
+ *
+ * @param [in] sensor_info : sensor_info parsed from cam json
+ *
+ * @return ret
+ */
+static int32_t sensor_config_from_flash(sensor_info_t *sensor_info)
+{
+	int32_t ret = RET_OK;
+	int32_t setting_size = 0;
+	uint16_t fps = 0;
+
+	setting_size = sizeof(imx728_2a_setting) / sizeof(uint32_t) / 2;
+	ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, 2,
+			setting_size, imx728_2a_setting);
+	if (ret < 0) {
+		vin_err("write imx728_2a_setting error!\n");
+		return ret;
+	}
+
+	fps = hb_vin_i2c_read_reg16_data8(sensor_info->bus_num, sensor_info->sensor_addr, IMX728_CUSTOM_FPS_REG);
+	vin_info("fw_fps = %d, json_fps = %d!\n", fps, sensor_info->fps);
+
+	// sensor fps set
+	if (sensor_info->fps < fps && sensor_info->fps > 1) {
+		usleep(10 * 1000);
+		uint16_t vmax_offset = 0;
+		if (sensor_info->fps == 12) {
+			vmax_offset = (IMX728_30FPS_VMAX * fps / 12.5) - IMX728_30FPS_VMAX;  // 12.5fps
+		} else {
+			vmax_offset = (IMX728_30FPS_VMAX * fps / sensor_info->fps) - IMX728_30FPS_VMAX;
+		}
+		sensor_info->reserved[0] = vmax_offset;
+		vmax_offset = ((vmax_offset >> 8) & 0xff) | ((vmax_offset << 8) & 0xff00);  // LSB
+		vin_info("port:%d set vamx_offset:0x%x fps:%d\n", sensor_info->port,
+				vmax_offset, sensor_info->fps);
+		ret = hb_vin_i2c_write_reg16_data16(sensor_info->bus_num, \
+					sensor_info->sensor_addr, IMX728_VMAX_OFFSET, vmax_offset);
+		if (ret < 0) {
+			vin_err("sensor set imx728_vmax_offset err!\n");
+			return ret;
+		}
+	}
+
+	vin_info("port:%d config sensor_mode: %d\n", sensor_info->port, sensor_info->sensor_mode);
+	switch(sensor_info->sensor_mode) {
+		case NORMAL_M:  //  normal
+			/* ret = sensor_linear_data_init(sensor_info);
+			if(ret < 0) {
+				vin_err("sensor_linear_data_init %s fail\n", sensor_info->sensor_name);
+				return ret;
+			} */
+			break;
+		case PWL_M:
+			ret = sensor_pwl_data_init(sensor_info);
+			if (ret < 0) {
+				vin_err("sensor_pwl_data_init %s fail\n", sensor_info->sensor_name);
+				return ret;
+			}
+			break;
+		default:
+		    vin_err("not support mode %d\n", sensor_info->sensor_mode);
+			ret = -RET_ERROR;
+			break;
+	}
+
+	return ret;
+}
+
+static int32_t flash_i2c_write_retry(int32_t bus, uint8_t i2c_addr, const uint8_t *reg_addr,
+		int32_t reg_addr_len, const uint8_t *buf, uint8_t buf_len)
+{
+	int32_t ret, k;
+
+	k = 20;
+	do {
+		ret = hb_i2c_write(bus, i2c_addr, reg_addr, reg_addr_len, buf, buf_len);
+		if (ret < 0) {
+			vin_warn("flash W %d@0x%02x: 0x%02x[%d] 0x%02x[%d] %d retry %d\n",
+				bus, i2c_addr, *reg_addr, reg_addr_len, *buf, buf_len, ret, 20 + 1 - k);
+		} else {
+			vin_dbg("flash W %d@0x%02x: 0x%02x[%d] 0x%02x[%d]\n",
+				bus, i2c_addr, *reg_addr, reg_addr_len, *buf, buf_len);
+			break;
+		}
+		if (k > 0)
+			usleep(5 * 1000);
+	} while (k--); /* bad case: write 20 time in case of fail */
+
+	if (ret < 0) {
+		vin_err("flash W %d@0x%02x: 0x%02x[%d] 0x%02x[%d] failed\n",
+			bus, i2c_addr, *reg_addr, reg_addr_len, *buf, buf_len);
+	}
+
+	return ret;
+}
+
+static int32_t flash_i2c_read_retry(int32_t bus, uint8_t i2c_addr, const uint8_t *reg_addr,
+		int32_t reg_addr_len, uint8_t *buf, uint8_t buf_len)
+{
+	int32_t ret, k;
+
+	k = 20;
+	do {
+		ret = hb_i2c_read(bus, i2c_addr, reg_addr, reg_addr_len, buf, buf_len);
+		if (ret < 0) {
+			vin_warn("flash R %d@0x%02x: 0x%02x[%d] 0x%02x[%d] %d retry %d\n",
+				bus, i2c_addr, *reg_addr, reg_addr_len, *buf, buf_len, ret, 20 + 1 - k);
+		} else {
+			vin_dbg("flash R %d@0x%02x: 0x%02x[%d] 0x%02x[%d]\n",
+				bus, i2c_addr, *reg_addr, reg_addr_len, *buf, buf_len);
+			break;
+		}
+		if (k > 0)
+			usleep(5 * 1000);
+	} while (k--); /* bad case: write 20 time in case of fail */
+
+	return ret;
+}
+
+static int32_t rom_set_fw_version(sensor_info_t *si)
+{
+	int ret = RET_OK;
+	int32_t setting_size = 0;
+	uint8_t reg_addr[2] = {};
+	uint8_t reg_size = 0;
+	uint8_t buf[I2C_SMBUS_BLOCK_MAX] = {0};
+	uint8_t buf_size = 0;
+	uint8_t val[8];
+
+	if (!si) {
+		vin_err("input si is null!\n");
+		return -RET_ERROR;
+	}
+
+	memset(buf, 0, I2C_SMBUS_BLOCK_MAX);
+
+	// Serial NOR Flash access command (Host -> Sensor)
+	ret = hb_vin_i2c_write_reg16_data8(si->bus_num,
+			si->sensor_addr, 0xFFFF, 0xF7);
+	if (ret < 0) {
+		vin_err("%s : Serial NOR FLash Access unlock request failed!\n",
+				si->sensor_name);
+		return ret;
+	}
+	usleep(1000);
+
+	// flash unlock
+	reg_addr[0] = 0x80;
+	reg_addr[1] = 0x00;
+	reg_size = 2;
+
+	buf[0] = 0x05;
+	buf[1] = 0x01;
+	buf[2] = 0x00;
+	buf[3] = 0x00;
+	buf[4] = 0x00;
+	buf[5] = 0x5a;
+	buf[6] = 0x01;
+	buf_size = 7;
+
+	ret = flash_i2c_write_retry(si->bus_num, si->sensor_addr,
+			reg_addr, reg_size, buf, buf_size);
+	if (ret < 0) {
+		vin_err("%s : Flash unlock command set failed!\n",
+				si->sensor_name);
+		return ret;
+	}
+	usleep(1000);
+
+	reg_addr[0] = 0x80;
+	reg_addr[1] = 0x00;
+	reg_size = 2;
+
+	buf[0] = 0x01;
+	buf[1] = 0x00;
+	buf[2] = (IMX728_FIRMWARE_VERSION_ADDR >> 16) & 0xFF;
+	buf[3] = (IMX728_FIRMWARE_VERSION_ADDR >> 8) & 0xFF;
+	buf[4] = IMX728_FIRMWARE_VERSION_ADDR & 0xFF;
+	buf[5] = 0x5a;
+	buf[6] = 0x01;
+	buf_size = 7;
+
+	ret = flash_i2c_write_retry(si->bus_num, si->sensor_addr,
+			reg_addr, reg_size, buf, buf_size);
+	if (ret < 0) {
+		vin_err("%s : Flash read command set failed!\n",
+				si->sensor_name);
+		return ret;
+	}
+	usleep(1000);
+
+	reg_size = 2;
+	reg_addr[0] = 0x00;
+	reg_addr[1] = 0x00;
+
+	ret = flash_i2c_read_retry(si->bus_num, si->sensor_addr,
+			reg_addr, reg_size, val, 8);
+	if (ret < 0) {
+		vin_err("%s : read reg_addr 0x%x for %d bytes failed!\n",
+				si->sensor_name, reg_addr[1], buf_size);
+		return ret;
+	}
+
+	// flash access lock
+	reg_addr[0] = 0x80;
+	reg_addr[1] = 0x00;
+	reg_size = 2;
+
+	buf[0] = 0x05;
+	buf[1] = 0x00;
+	buf[2] = 0x00;
+	buf[3] = 0x00;
+	buf[4] = 0x00;
+	buf[5] = 0x5a;
+	buf[6] = 0x01;
+	buf_size = 7;
+
+	ret = flash_i2c_write_retry(si->bus_num, si->sensor_addr,
+			reg_addr, reg_size, buf, buf_size);
+	if (ret < 0) {
+		vin_err("%s : Flash lock command set failed!\n",
+				si->sensor_name);
+		return ret;
+	}
+	usleep(1000);
+	vin_info("%s%d: sensor_read_flash 0x%x 0x%x 0x%x 0x%x 0x%x 0x%x 0x%x 0x%x",
+			si->sensor_name, si->port,
+			val[0], val[1], val[2], val[3], val[4], val[5], val[6], val[7]);
+
+	ret = hb_vin_i2c_write_reg16_data8(si->bus_num,
+			si->sensor_addr, 0xFFFF, 0x00);
+	if (ret < 0) {
+		vin_err("%s : remap_id set failed!\n",
+				si->sensor_name);
+		return ret;
+	}
+
+	reg_addr[0] = IMX728_FIRMWARE_CUSTOM_VERSION >> 8;
+	reg_addr[1] = IMX728_FIRMWARE_CUSTOM_VERSION & 0xFF;
+	reg_size = 2;
+	ret = flash_i2c_write_retry(si->bus_num, si->sensor_addr,
+			reg_addr, reg_size, val, 8);
+	if (ret < 0) {
+		vin_err("%s : set sensor flash custom version failed!\n",
+				si->sensor_name);
+		return ret;
+	}
+	return ret;
+
+}
+
 static int32_t sensor_init(sensor_info_t *sensor_info)
 {
 	int32_t req, ret = RET_OK;
 	int32_t setting_size = 0;
+	int32_t flash_use = 0;
+	int32_t ser_trig_mfp = 0;
+	int32_t ser_xwrn_mfp = 0;
+	int32_t ser_rst_mfp = 0;
+	int32_t xwrn_poll = 0;
+	uint8_t serial_addr = sensor_info->serial_addr & SHIFT_8BIT;
+
 
 	ae_enable[sensor_info->dev_port] = HAL_AE_LINE_GAIN_CONTROL;
 	awb_enable[sensor_info->dev_port] = HAL_AWB_CCT_CONTROL;
@@ -825,11 +1166,97 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 		return ret;
 	}
 	/* 3. sensor mode config */
-	ret = sensor_mode_config_init(sensor_info);
-	if (ret < 0) {
-		vin_err("%d : init %s fail\n", __LINE__, sensor_info->sensor_name);
-		return ret;
+	flash_use = vin_sensor_emode_parse(sensor_info, 'X');
+	if (flash_use < 0) {
+		vin_err("sensor_mode_parse xwrn pin fail!\n");
+		/* 3. sensor mode config */
+		ret = sensor_mode_config_init(sensor_info);
+		if (ret < 0) {
+			vin_err("%d : init %s fail\n", __LINE__, sensor_info->sensor_name);
+			return ret;
+		}
+	} else {
+		ser_xwrn_mfp = flash_use & 0x0F;
+		xwrn_poll = (flash_use >> 4) & 0x01;
+
+		ser_trig_mfp = vin_sensor_emode_parse(sensor_info, 'T');
+		if (ser_trig_mfp < 0) {
+			vin_err("sensor_mode_parse trig pin fail\n");
+			return ser_trig_mfp;
+		}
+
+		ser_rst_mfp = vin_sensor_emode_parse(sensor_info, 'R');
+		if (ser_rst_mfp < 0) {
+			vin_err("sensor_mode_parse rst pin fail\n");
+			return ser_rst_mfp;
+		}
+
+		ret = max_serial_mfp_config(sensor_info->bus_num, serial_addr,
+				ser_rst_mfp, 0, 0);
+		if (ret < 0) {
+			vin_err("serial mfp config fail\n");
+			return ret;
+		}
+
+		vin_info("%s%d load %s.\n", sensor_info->sensor_name, sensor_info->port,  xwrn_poll ? "flash" : "rom");
+		ret = max_serial_mfp_config(sensor_info->bus_num, serial_addr,
+				ser_xwrn_mfp, xwrn_poll << 4, 0);
+		if (ret < 0) {
+			vin_err("serial mfp config fail\n");
+			return ret;
+		}
+
+		ret = max_serial_mfp_config(sensor_info->bus_num, serial_addr,
+				ser_trig_mfp, 0, 0);
+		if (ret < 0) {
+			vin_err("serial mfp config fail\n");
+			return ret;
+		}
+		usleep(1000);
+
+		ret = max_serial_mfp_config(sensor_info->bus_num, serial_addr,
+				ser_rst_mfp, GPIO_OUT_HIGH, 0);
+		if (ret < 0) {
+			vin_err("serial mfp config fail\n");
+			return ret;
+		}
+		usleep(100000);
+
+		if(xwrn_poll == 1){
+			ret = sensor_config_from_flash(sensor_info);
+			if (ret < 0) {
+				vin_err("%d : init %s fail\n", __LINE__, sensor_info->sensor_name);
+				return ret;
+			}
+		} else {
+			setting_size = sizeof(imx728_inck_setting) / sizeof(uint32_t) / 2;
+			ret = imx728_vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+					SERDES_REG_WIDTH, setting_size, imx728_inck_setting);
+			if (ret < 0) {
+				vin_err("%s set imx728_inck_setting failed\n", sensor_info->sensor_name);
+			}
+
+			ret = rom_set_fw_version(sensor_info);
+
+			return ret;
+		}
+
+		if (sensor_info->extra_mode == LCE_GM24B3F120D12_S1R0T8E6X23O1 ||
+			sensor_info->extra_mode == LCE_GM24B3F30D12_S1R0T8E6X23O1) {
+			if (!SENSOR_CONFIG_ISEN(sensor_info, (TRIG_SHUTTER_SYNC | TRIG_EXTERNAL))) {
+				setting_size = sizeof(imx728_trigger_internal_mode_setting) / sizeof(uint32_t)/2;
+				vin_info("port:%d imx728_trigger_internal_mode_setting = %d\n",
+						sensor_info->port, setting_size);
+				ret = imx728_vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, 2,
+						setting_size, imx728_trigger_internal_mode_setting);
+				if (ret < 0) {
+					vin_err("write imx728_trigger_internal_mode_setting error\n");
+					return ret;
+				}
+			}
+		}
 	}
+
 	/* 4. sensor emb disable */
 	ret = sensor_emb_disable(sensor_info);
 	if (ret < 0) {
@@ -837,7 +1264,11 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 	}
 	/* 5. config_index_init */
 	ret = sensor_config_do(sensor_info, CONFIG_INDEX_ALL, sensor_config_index_funcs);
- #if 0//def CAM_DIAG
+	if (ret < 0) {
+		vin_err("sensor config_index do init fail!!!\n");
+		return ret;
+	}
+ #ifdef CAM_DIAG
 	/* sensor errb serial -> desrial mfp map */
 	ret = max_serial_errb_mfp_map(sensor_info);
 	if (ret < 0) {
@@ -846,7 +1277,15 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 			ret = 0;
 		} else {
 			vin_err("port:%d sensor errb map fail\n", sensor_info->port);
+			return ret;
 		}
+	}
+	setting_size = sizeof(fault_notification_mode_setting) / sizeof(uint32_t) / 2;
+	ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+			REG16_VAL8, setting_size, fault_notification_mode_setting);
+	if (ret < 0) {
+		vin_err("sen_errb %d %s fault_notification_mode_setting write error\n",
+			sensor_info->port, sensor_info->sensor_name);
 	}
 #endif
 
@@ -1062,12 +1501,12 @@ static int32_t sensor_aexp_line_gain_control(hal_control_info_t *info, uint32_t 
 		line_v[0] = (line_val >> 16) & 0xffff;
 		line_v[1] = line_val & 0xffff;
 		for(int i = 0; i < 2; i++) {
-			ret = hb_vin_i2c_write_reg16_data16(bus, sensor_addr, IMX728_SP1 + 2*i, line_v[i]);
+			ret = hb_vin_i2c_write_reg16_data16(bus, sensor_addr, IMX728_SP1 + 2 * i, line_v[i]);
 			if (ret < 0) {
 				vin_err("port:%d write SP1 value: 0x%x fail !!!\n", info->port, line_v[i]);
 				return -RET_ERROR;
 			}
-			ret = hb_vin_i2c_write_reg16_data16(bus, sensor_addr, IMX728_SP2 + 2*i, line_v[i]);
+			ret = hb_vin_i2c_write_reg16_data16(bus, sensor_addr, IMX728_SP2 + 2 * i, line_v[i]);
 			if (ret < 0) {
 				vin_err("port:%d write SP2 value: 0x%x fail !!!\n", info->port, line_v[i]);
 				return -RET_ERROR;
@@ -1261,405 +1700,6 @@ static int32_t sensor_awb_cct_control(hal_control_info_t *info, uint32_t mode, u
 	return 0;
 }
 
-#if 0 //def CAM_DIAG
-#if 0
-static int32_t camera_ov_diag_temperature(diag_node_info_t *node)
-{
-	int32_t ret = 0;
-	int32_t fault = 0;
-	uint32_t bus = node->diag_info.t.reg.reg_bus;
-	uint8_t dev_addr = node->diag_info.t.reg.reg_dev;
-	uint16_t reg_addr = node->diag_info.t.reg.reg_addr;
-	uint32_t port = DIAG_SNR_PORT(node->diag_id);
-	int32_t value = 0;
-	float temp = 0.0;
-
-	ret = hb_vin_i2c_read_reg16_data16(bus, dev_addr, reg_addr);
-	if (ret < 0) {
-		vin_err("ov senor read temperature reg error\n");
-		return ret;
-	}
-	value = (ret <= 0xC000) ? ret : (-1) * (ret - 0xC000);
-	value = (value * OV_TEMP_RATIO) >> 8;
-	temp = value / 1000.0;
-	vin_dbg("Temp monitor port:%d temp = %f \n", port, temp);
-	if (temp > node->diag_info.t.reg.reg_max ||
-		temp < node->diag_info.t.reg.reg_min) {
-		fault = 1;
-		vin_warn("ov sensor port: %d temp: %f out of range(%d,%d)\n",
-			port, temp, node->diag_info.t.reg.reg_min, node->diag_info.t.reg.reg_max);
-	} else {
-		fault = 0;
-	}
-
-	return fault;
-}
-#endif
-static int32_t sony_sensor_diag_fault_inject(diag_node_info_t *node, int32_t inject)
-{
-	int32_t ret = 0;
-	uint8_t val = 0;
-	uint16_t reg_addr = 0;
-	uint32_t bus = node->diag_info.t.reg.reg_bus;
-	uint8_t dev_addr = node->diag_info.t.reg.reg_dev;
-	uint32_t port = DIAG_SNR_PORT(node->diag_id);
-	uint16_t diag_type = DIAG_SUB_ID(node->diag_id);
-
-	vin_info("bus:%d dev_addr:0x%02x port:%d diag_type:0x%02x fault inject:%d\n",
-			bus, dev_addr, port, diag_type, inject);
-
-	switch (diag_type) {
-	case CAMERA_IMX728_ERRB_ERROR:
-	case CAMERA_IMX728_ROW_COLUMN_ID_ERROR:
-		reg_addr = inject ? IMX728_FAULT_INJECT_REG1 : IMX728_FAULT_CLEAR_REG1;
-		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, reg_addr);
-		val = val | BIT(4);
-		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, reg_addr, val);
-		vin_info("row column id fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
-				inject, reg_addr, val);
-		break;
-	case CAMERA_IMX728_PLL_CLOCK_ERROR:
-		reg_addr = inject ? IMX728_FAULT_INJECT_REG2 : IMX728_FAULT_CLEAR_REG2;
-		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, reg_addr);
-		val = val | BIT(0);
-		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, reg_addr, val);
-		vin_info("pll clock fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
-				inject, reg_addr, val);
-		break;
-	case CAMERA_IMX728_RAM_CRC_1BIT_DATA_ERROR:
-		reg_addr = inject ? IMX728_FAULT_INJECT_RAM_CRC_REG : IMX728_FAULT_CLEAR_RAM_CRC_REG;
-		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, reg_addr);
-		val = val | BIT(1);
-		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, reg_addr, val);
-		vin_info("ram crc fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
-				inject, reg_addr, val);
-		break;
-	case CAMERA_IMX728_RAM_CRC_2BIT_DATA_ERROR:
-		reg_addr = inject ? IMX728_FAULT_INJECT_RAM_CRC_REG : IMX728_FAULT_CLEAR_RAM_CRC_REG;
-		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, reg_addr);
-		val = val | BIT(2);
-		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, reg_addr, val);
-		vin_info("ram crc fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
-				inject, reg_addr, val);
-		break;
-	case CAMERA_IMX728_RAM_CRC_1BIT_ADDRE_ERROR:
-		reg_addr = inject ? IMX728_FAULT_INJECT_RAM_CRC_REG : IMX728_FAULT_CLEAR_RAM_CRC_REG;
-		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, reg_addr);
-		val = val | BIT(3);
-		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, reg_addr, val);
-		vin_info("ram crc fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
-				inject, reg_addr, val);
-		break;
-	case CAMERA_IMX728_ROM_CRC_1BIT_DATA_ERROR:
-		reg_addr = inject ? IMX728_FAULT_INJECT_ROM_CRC_REG : IMX728_FAULT_CLEAR_ROM_CRC_REG;
-		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, reg_addr);
-		val = val | BIT(3);
-		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, reg_addr, val);
-		vin_info("rom crc fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
-				inject, reg_addr, val);
-		break;
-	case CAMERA_IMX728_ROM_CRC_2BIT_DATA_ERROR:
-		reg_addr = inject ? IMX728_FAULT_INJECT_ROM_CRC_REG : IMX728_FAULT_CLEAR_ROM_CRC_REG;
-		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, reg_addr);
-		val = val | BIT(4);
-		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, reg_addr, val);
-		vin_info("rom crc fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
-				inject, reg_addr, val);
-		break;
-	case CAMERA_IMX728_ROM_CRC_1BIT_ADDRE_ERROR:
-		reg_addr = inject ? IMX728_FAULT_INJECT_ROM_CRC_REG : IMX728_FAULT_CLEAR_ROM_CRC_REG;
-		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, reg_addr);
-		val = val | BIT(5);
-		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, reg_addr, val);
-		vin_info("rom crc fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
-				inject, reg_addr, val);
-		break;
-	case CAMERA_IMX728_AVDD_ERROR:
-		reg_addr = inject ? IMX728_FAULT_INJECT_REG1 : IMX728_FAULT_CLEAR_REG1;
-		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, reg_addr);
-		val = val | BIT(5);
-		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, reg_addr, val);
-		vin_info("AVDD fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
-				inject, reg_addr, val);
-	case CAMERA_IMX728_DOVDD_ERROR:
-		reg_addr = inject ? IMX728_FAULT_INJECT_REG1 : IMX728_FAULT_CLEAR_REG1;
-		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, reg_addr);
-		val = val | BIT(6);
-		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, reg_addr, val);
-		vin_info("DOVDD fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
-				inject, reg_addr, val);
-	case CAMERA_IMX728_DVDD_ERROR:
-		reg_addr = inject ? IMX728_FAULT_INJECT_REG1 : IMX728_FAULT_CLEAR_REG1;
-		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, reg_addr);
-		val = val | BIT(7);
-		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, reg_addr, val);
-		vin_info("DVDD fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
-				inject, reg_addr, val);
-	case CAMERA_IMX728_TEMP1_ERROR:
-		reg_addr = inject ? IMX728_FAULT_INJECT_REG2 : IMX728_FAULT_CLEAR_REG2;
-		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, reg_addr);
-		val = val | BIT(4);
-		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, reg_addr, val);
-		vin_info("temp1 fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
-				inject, reg_addr, val);
-	break;
-	case CAMERA_IMX728_TEMP2_ERROR:
-		reg_addr = inject ? IMX728_FAULT_INJECT_REG2 : IMX728_FAULT_CLEAR_REG2;
-		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, reg_addr);
-		val = val | BIT(5);
-		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, reg_addr, val);
-		vin_info("temp2 fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
-				inject, reg_addr, val);
-		break;
-		break;
-	default:
-		vin_err("fault inject diag type is not mismatch\n");
-		return -1;
-	}
-	ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, IMX728_FAULT_INJECT_CLERA, 0x01);
-	if (ret < 0) {
-		vin_err("bus:%d dev_addr:0x%02x fault inject: %d fail\n",
-				bus, dev_addr, inject);
-		return ret;
-	}
-
-	return 0;
-}
-
-int32_t sensor_diag_nodes_init(sensor_info_t *sensor_info)
-{
-	int32_t ret = 0;
-	uint32_t port_id = 0;
-	diag_node_info_t *diag_node = NULL;
-	diag_node_info_t *sub_node = NULL;
-	diag_node = cam_diag_get_nodes(6);
-	sub_node = cam_diag_get_nodes(8);
-
-	if (diag_node == NULL || sub_node == NULL) {
-		vin_err("cam_diag_get_nodes failed\n");
-		return -RET_ERROR;
-	}
-	vin_info("diag_nodes info port: %d, name: %s, bus: %d, addr: 0x%x, errb: %d, gpio_type: %d\n",
-			 sensor_info->dev_port, sensor_info->sensor_name, sensor_info->bus_num,
-			 sensor_info->sensor_addr, sensor_info->sensor_errb, CAM_GPIO_TYPE(sensor_info->sensor_errb));
-
-	port_id = sensor_info->dev_port + 1;
-	diag_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_ERRB_CHECK, CAMERA_IMX728_ERRB_ERROR);
-	diag_node->diag_type = CAM_GPIO_TYPE(sensor_info->sensor_errb);
-	diag_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
-	diag_node->diag_status = 0;
-	diag_node->port_mask = vin_port_mask_of_snr(sensor_info);
-	diag_node->diag_info.t.gpio.gpio_type = CAM_GPIO_TYPE(sensor_info->sensor_errb);
-	diag_node->diag_info.t.gpio.gpio_index = sensor_info->sensor_errb;
-	diag_node->diag_info.t.gpio.gpio_active = CAM_DIAG_GPIO_LOW;
-	diag_node->diag_info.t.gpio.gpio_count = 2;
-	diag_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
-	diag_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
-	diag_node->test_fault_inject = sony_sensor_diag_fault_inject;
-	cam_diag_node_register(diag_node);
-
-	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_ROW_COLUMN_ID, CAMERA_IMX728_ROW_COLUMN_ID_ERROR);
-	sub_node->diag_type = CAM_DIAG_REG;
-	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
-	sub_node->diag_status = 0;
-	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
-	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
-	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
-	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
-	sub_node->diag_info.t.reg.reg_addr = IMX728_FAULT_REG1;
-	sub_node->diag_info.t.reg.reg_mask = 0x10;
-	sub_node->diag_info.t.reg.reg_active = 0x10;
-	sub_node->test_fault_inject = sony_sensor_diag_fault_inject;
-	cam_diag_add_subnode(diag_node, sub_node);
-
-	sub_node = sub_node + 1;
-	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_PLL_CLOCK, CAMERA_IMX728_PLL_CLOCK_ERROR);
-	sub_node->diag_type = CAM_DIAG_REG;
-	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
-	sub_node->diag_status = 0;
-	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
-	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
-	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
-	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
-	sub_node->diag_info.t.reg.reg_addr = IMX728_FAULT_REG2;
-	sub_node->diag_info.t.reg.reg_mask = 0x01;
-	sub_node->diag_info.t.reg.reg_active = 0x01;
-	sub_node->test_fault_inject = sony_sensor_diag_fault_inject;
-	cam_diag_add_subnode(diag_node, sub_node);
-
-	sub_node = sub_node + 1;
-	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_RAM_CRC, CAMERA_IMX728_RAM_CRC_1BIT_DATA_ERROR);
-	sub_node->diag_type = CAM_DIAG_REG;
-	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
-	sub_node->diag_status = 0;
-	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
-	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
-	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
-	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
-	sub_node->diag_info.t.reg.reg_addr = IMX728_FAULT_RAM_CRC_REG;
-	sub_node->diag_info.t.reg.reg_mask = 0x02;
-	sub_node->diag_info.t.reg.reg_active = 0x02;
-	sub_node->test_fault_inject = sony_sensor_diag_fault_inject;
-	cam_diag_add_subnode(diag_node, sub_node);
-
-	sub_node = sub_node + 1;
-	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_RAM_CRC, CAMERA_IMX728_RAM_CRC_2BIT_DATA_ERROR);
-	sub_node->diag_type = CAM_DIAG_REG;
-	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
-	sub_node->diag_status = 0;
-	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
-	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
-	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
-	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
-	sub_node->diag_info.t.reg.reg_addr = IMX728_FAULT_RAM_CRC_REG;
-	sub_node->diag_info.t.reg.reg_mask = 0x04;
-	sub_node->diag_info.t.reg.reg_active = 0x04;
-	sub_node->test_fault_inject = sony_sensor_diag_fault_inject;
-	cam_diag_add_subnode(diag_node, sub_node);
-
-	sub_node = sub_node + 1;
-	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_RAM_CRC, CAMERA_IMX728_RAM_CRC_1BIT_ADDRE_ERROR);
-	sub_node->diag_type = CAM_DIAG_REG;
-	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
-	sub_node->diag_status = 0;
-	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
-	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
-	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
-	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
-	sub_node->diag_info.t.reg.reg_addr = IMX728_FAULT_RAM_CRC_REG;
-	sub_node->diag_info.t.reg.reg_mask = 0x08;
-	sub_node->diag_info.t.reg.reg_active = 0x08;
-	sub_node->test_fault_inject = sony_sensor_diag_fault_inject;
-	cam_diag_add_subnode(diag_node, sub_node);
-
-	sub_node = sub_node + 1;
-	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_ROM_CRC, CAMERA_IMX728_ROM_CRC_1BIT_DATA_ERROR);
-	sub_node->diag_type = CAM_DIAG_REG;
-	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
-	sub_node->diag_status = 0;
-	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
-	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
-	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
-	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
-	sub_node->diag_info.t.reg.reg_addr = IMX728_FAULT_ROM_CRC_REG;
-	sub_node->diag_info.t.reg.reg_mask = 0x08;
-	sub_node->diag_info.t.reg.reg_active = 0x08;
-	sub_node->test_fault_inject = sony_sensor_diag_fault_inject;
-	cam_diag_add_subnode(diag_node, sub_node);
-
-	sub_node = sub_node + 1;
-	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_ROM_CRC, CAMERA_IMX728_ROM_CRC_2BIT_DATA_ERROR);
-	sub_node->diag_type = CAM_DIAG_REG;
-	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
-	sub_node->diag_status = 0;
-	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
-	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
-	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
-	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
-	sub_node->diag_info.t.reg.reg_addr = IMX728_FAULT_ROM_CRC_REG;
-	sub_node->diag_info.t.reg.reg_mask = 0x10;
-	sub_node->diag_info.t.reg.reg_active = 0x10;
-	sub_node->test_fault_inject = sony_sensor_diag_fault_inject;
-	cam_diag_add_subnode(diag_node, sub_node);
-
-	sub_node = sub_node + 1;
-	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_ROM_CRC, CAMERA_IMX728_ROM_CRC_1BIT_ADDRE_ERROR);
-	sub_node->diag_type = CAM_DIAG_REG;
-	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
-	sub_node->diag_status = 0;
-	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
-	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
-	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
-	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
-	sub_node->diag_info.t.reg.reg_addr = IMX728_FAULT_ROM_CRC_REG;
-	sub_node->diag_info.t.reg.reg_mask = 0x20;
-	sub_node->diag_info.t.reg.reg_active = 0x20;
-	sub_node->test_fault_inject = sony_sensor_diag_fault_inject;
-	cam_diag_add_subnode(diag_node, sub_node);
-
-	sub_node = sub_node + 1;
-	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_VOLTAGE, CAMERA_IMX728_AVDD_ERROR);
-	sub_node->diag_type = CAM_DIAG_REG;
-	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
-	sub_node->diag_status = 0;
-	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
-	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE_LITTLE_ENDIAN(VALUE_TYPE, REG16_VAL16);
-	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
-	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
-	sub_node->diag_info.t.reg.reg_addr = IMX728_FAULT_REG1;
-	sub_node->diag_info.t.reg.reg_mask = 0x20;
-	sub_node->diag_info.t.reg.reg_active = 0x20;
-	sub_node->test_fault_inject = sony_sensor_diag_fault_inject;
-	cam_diag_add_subnode(diag_node, sub_node);
-
-	sub_node = sub_node + 1;
-	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_VOLTAGE, CAMERA_IMX728_DOVDD_ERROR);
-	sub_node->diag_type = CAM_DIAG_REG;
-	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
-	sub_node->diag_status = 0;
-	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
-	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE_LITTLE_ENDIAN(VALUE_TYPE, REG16_VAL16);
-	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
-	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
-	sub_node->diag_info.t.reg.reg_addr = IMX728_FAULT_REG1;
-	sub_node->diag_info.t.reg.reg_mask = 0x40;
-	sub_node->diag_info.t.reg.reg_active = 0x40;
-
-	sub_node->test_fault_inject = sony_sensor_diag_fault_inject;
-	cam_diag_add_subnode(diag_node, sub_node);
-
-	sub_node = sub_node + 1;
-	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_VOLTAGE, CAMERA_IMX728_DVDD_ERROR);
-	sub_node->diag_type = CAM_DIAG_REG;
-	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
-	sub_node->diag_status = 0;
-	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
-	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE_LITTLE_ENDIAN(VALUE_TYPE, REG16_VAL16);
-	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
-	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
-	sub_node->diag_info.t.reg.reg_addr = IMX728_FAULT_REG1;
-	sub_node->diag_info.t.reg.reg_mask = 0x80;
-	sub_node->diag_info.t.reg.reg_active = 0x80;
-
-	sub_node->test_fault_inject = sony_sensor_diag_fault_inject;
-	cam_diag_add_subnode(diag_node, sub_node);
-
-	sub_node = sub_node + 1;
-	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_TEMP, CAMERA_IMX728_TEMP1_ERROR);
-	sub_node->diag_type = CAM_DIAG_REG;
-	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
-	sub_node->diag_status = 0;
-	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
-	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(VALUE_TYPE, REG16_VAL16);
-	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
-	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
-	sub_node->diag_info.t.reg.reg_addr = IMX728_FAULT_REG2;
-	sub_node->diag_info.t.reg.reg_mask = 0x10;
-	sub_node->diag_info.t.reg.reg_active = 0x10;;
-	//diag_node->fault_judging = camera_sony_diag_temperature;
-	sub_node->test_fault_inject = sony_sensor_diag_fault_inject;
-	cam_diag_add_subnode(diag_node, sub_node);
-
-	sub_node = sub_node + 1;
-	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_TEMP, CAMERA_IMX728_TEMP2_ERROR);
-	sub_node->diag_type = CAM_DIAG_REG;
-	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
-	sub_node->diag_status = 0;
-	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
-	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(VALUE_TYPE, REG16_VAL16);
-	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
-	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
-	sub_node->diag_info.t.reg.reg_addr = IMX728_FAULT_REG2;
-	sub_node->diag_info.t.reg.reg_mask = 0x20;
-	sub_node->diag_info.t.reg.reg_active = 0x20;
-	//diag_node->fault_judging = camera_sony_diag_temperature;
-	sub_node->test_fault_inject = sony_sensor_diag_fault_inject;
-	cam_diag_add_subnode(diag_node, sub_node);
-
-	return 0;
-}
-#endif  // #ifdef CAM_DIAG
-
 /**
  * @brief sensor_userspace_control : ae, awb enable or disable
  *
@@ -1679,6 +1719,683 @@ static int32_t sensor_userspace_control(uint32_t port, uint32_t *enable)
 	return 0;
 }
 
+int get_sensor_info(sensor_info_t *si, sensor_parameter_t *sp)
+{
+	int32_t ret = RET_OK;
+	int32_t i2c_num;
+	int32_t i2c_addr;
+
+	if (!sp || !si) {
+		vin_err("input sp|si is null!\n");
+		return -RET_ERROR;
+	}
+	i2c_num = si->bus_num;
+	i2c_addr = si->sensor_addr;
+
+	sp->frame_length = tuning_data[si->dev_port].sensor_data.VMAX;
+	sp->line_length = tuning_data[si->dev_port].sensor_data.HMAX;
+
+	sp->width = tuning_data[si->dev_port].sensor_data.active_width;
+	sp->height = tuning_data[si->dev_port].sensor_data.active_height;
+
+	// TODO: sensor pll、fps、exp_num init
+	// sp->pclk = sensor_pll_data.sclk;
+	// sp->fps = sensor_pll_data.fps;
+	// sp->exp_num = HDR4;
+
+	sp->lines_per_second = tuning_data[si->dev_port].sensor_data.lines_per_second;
+
+	return ret;
+}
+
+static float double_trans_from_char(uint8_t *raw_data, uint8_t base)
+{
+	flashtrans_u temp;
+
+	memset(temp.lEeepromLong, 0, sizeof(double));
+	memcpy(temp.lEeepromLong, raw_data + base, sizeof(double));
+
+	return temp.dEeepromDouble;
+}
+
+static int flash_size_set(sensor_info_t *sensor_info)
+{
+	int ret = 0;
+	uint8_t reg_addr[4] = {};
+	uint8_t reg_size = 0;
+	uint8_t buf[I2C_SMBUS_BLOCK_MAX] = {0,};
+	uint8_t buf_size = 0;
+
+	// FLASH_SIZE
+	reg_addr[0] = 0x96;
+	reg_addr[1] = 0x18;
+	reg_size = 2;
+
+	/*
+	   4 Mbits: 0x080000
+	   8 Mbits: 0x100000
+	   16 Mbits: 0x200000
+	   32 Mbits: 0x400000
+	   */
+	// Address settings of the Serial NOR Flash Device
+	buf[0] = 0x00;
+	buf[1] = 0x00;
+	buf[2] = 0x10;
+	buf_size = 3;
+
+	// Serial NOR Flash size set (Host -> Sensor)
+	ret = flash_i2c_write_retry(sensor_info->bus_num, sensor_info->sensor_addr,
+			reg_addr, reg_size, buf, buf_size);
+	if (ret < 0) {
+		vin_err("%s : Serial NOR FLash size set to 0x%x failed\n",
+				sensor_info->sensor_name, buf[2] << 16 | buf[1] << 8 | buf[0]);
+	}
+	return ret;
+}
+
+static int flash_read(sensor_info_t *sensor_info, uint8_t addr,
+		uint8_t* data, uint32_t bytes)
+{
+	int ret = 0;
+	uint8_t reg_addr[4] = {0,};
+	uint8_t reg_size = 0;
+	uint8_t buf[I2C_SMBUS_BLOCK_MAX] = {0,};
+	uint8_t buf_size = 0;
+	uint8_t offset = 0;
+
+	ret = flash_size_set(sensor_info);
+	if (ret < 0) {
+		vin_err("%s : Serial NOR FLash size set failed\n",
+				sensor_info->sensor_name);
+	}
+
+	// Serial NOR Flash access command (Host -> Sensor)
+	ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num,
+			sensor_info->sensor_addr, 0xFFFF, 0xF7);
+	if (ret < 0) {
+		vin_err("%s : Serial NOR FLash Access unlock request failed\n",
+				sensor_info->sensor_name);
+	}
+	(void)usleep(1 * 1000);
+
+	// Serial NOR Flash access unlock subcommand (Host -> Sensor)
+	reg_addr[0] = 0x80;
+	reg_addr[1] = 0x00;
+	reg_addr[2] = 0x05;
+	reg_size = 3;
+
+	// Address settings of the Serial NOR Flash Device
+	buf[0] = 0x01;
+	buf[1] = 0x00;
+	buf[2] = 0x00;
+	buf[3] = 0x00;
+	// Execution of a subcommand
+	buf[4] = 0x5a;
+	buf[5] = 0x01;
+	buf_size = 6;
+
+	// Serial NOR Flash read request (Host -> Sensor)
+	ret = flash_i2c_write_retry(sensor_info->bus_num, sensor_info->sensor_addr,
+			reg_addr, reg_size, buf, buf_size);
+	if (ret < 0) {
+		vin_err("%s : Serial NOR FLash Access request failed\n",
+				sensor_info->sensor_name);
+	}
+	(void)usleep(1 * 1000);
+
+	// Serial NOR Flash Read Subcommand
+	reg_addr[0] = 0x80;
+	reg_addr[1] = 0x00;
+	reg_addr[2] = 0x01;
+	reg_size = 3;
+
+	// Address settings of the Serial NOR Flash Device
+	buf[0] = 0x00;
+	buf[1] = 0x0C;
+	buf[2] = 0x00;
+	buf[3] = 0x00;
+	// Execution of a subcommand
+	buf[4] = 0x5a;
+	buf[5] = 0x01;
+	buf_size = 6;
+
+	// Serial NOR Flash read request (Host -> Sensor)
+	ret = flash_i2c_write_retry(sensor_info->bus_num, sensor_info->sensor_addr,
+			reg_addr, reg_size, buf, buf_size);
+	if (ret < 0) {
+		vin_err("%s : Serial NOR FLash Read request failed\n",
+				sensor_info->sensor_name);
+	}
+	(void)usleep(1 * 1000);
+
+	// Buffer read request (Host -> Sensor)
+	while (bytes > 0) {
+		memset(buf, 0, I2C_SMBUS_BLOCK_MAX);
+		reg_size = 2;
+		memset(reg_addr, 0, reg_size);
+		reg_addr[0] = 0x00;
+		reg_addr[1] = addr + offset;
+
+		if (bytes > I2C_SMBUS_BLOCK_MAX - reg_size) {
+			buf_size = I2C_SMBUS_BLOCK_MAX - reg_size;
+			ret = flash_i2c_read_retry(sensor_info->bus_num, sensor_info->sensor_addr,
+					reg_addr, reg_size, buf, buf_size);
+			if (ret < 0) {
+				vin_err("%s : read reg_addr 0x%x for %d bytes failed\n",
+						sensor_info->sensor_name, reg_addr[1], buf_size);
+			}
+		} else {
+			buf_size = bytes;
+			ret = flash_i2c_read_retry(sensor_info->bus_num, sensor_info->sensor_addr,
+					reg_addr, reg_size, buf, buf_size);
+			if (ret < 0) {
+				vin_err("%s : read reg_addr 0x%x for %d bytes failed\n",
+						sensor_info->sensor_name, reg_addr[1], buf_size);
+			}
+		}
+		memcpy(data + offset, buf, buf_size);
+		bytes -= buf_size;
+		offset += buf_size;
+	}
+	(void)usleep(1 * 1000);
+
+	// Serial NOR Flash access lock request (Host -> Sensor)
+	reg_addr[0] = 0x80;
+	reg_addr[1] = 0x00;
+	reg_addr[2] = 0x05;
+	reg_size = 3;
+
+	// Address settings of the Serial NOR Flash Device
+	buf[0] = 0x00;
+	buf[1] = 0x00;
+	buf[2] = 0x00;
+	buf[3] = 0x00;
+	// Execution of a subcommand
+	buf[4] = 0x5a;
+	buf[5] = 0x01;
+	buf_size = 6;
+
+	// Serial NOR Flash read request (Host -> Sensor)
+	ret = flash_i2c_write_retry(sensor_info->bus_num, sensor_info->sensor_addr,
+			reg_addr, reg_size, buf, buf_size);
+	if (ret < 0) {
+		vin_err("%s : Serial NOR FLash Access lock request failed\n",
+				sensor_info->sensor_name);
+	}
+	(void)usleep(1 * 1000);
+	return ret;
+}
+
+int get_intrinsic_params(sensor_info_t *si, sensor_intrinsic_parameter_t *sip)
+{
+	uint64_t data;
+	int ret = RET_OK;
+	uint8_t intrin_raw_data[INTRIN_DATA_SIZE] = {0};
+
+	if (!sip || !si) {
+		vin_err("input sip|si is null!\n");
+		return -RET_ERROR;
+	}
+
+	memset(sip, 0, sizeof(sensor_intrinsic_parameter_t));
+
+	memset(intrin_raw_data, 0, sizeof(intrin_raw_data));
+
+	ret = flash_read(si, 0x00, intrin_raw_data,
+			sizeof(intrin_raw_data));
+	if (ret < 0) {
+		vin_err("%s : flash_read failed\n", si->sensor_name);
+	}
+
+	sip->major_version = intrin_raw_data[MAJOR_VERSION_ADDR];
+	sip->minor_version = intrin_raw_data[MINOR_VERSION_ADDR];
+	sip->vendor_id = (intrin_raw_data[VENDOR_ID_ADDR] << 8) | (intrin_raw_data[VENDOR_ID_ADDR + 1]);
+	sip->cam_type = intrin_raw_data[CAM_TYPE_ADDR];
+	sip->module_serial = intrin_raw_data[MODULE_SERIAL_ADDR_728];
+	sip->hfov = double_trans_from_char(intrin_raw_data, FOV_ADDR);
+	sip->image_width = intrin_raw_data[IMG_WIDTH_ADDR] * 100
+		+ intrin_raw_data[IMG_WIDTH_ADDR + 1];
+	sip->image_height = intrin_raw_data[IMG_HEIGHT_ADDR] * 100
+		+ intrin_raw_data[IMG_HEIGHT_ADDR + 1];
+	sip->focal_u = double_trans_from_char(intrin_raw_data, EFL_X_ADDR);
+	sip->focal_v = double_trans_from_char(intrin_raw_data, EFL_Y_ADDR);
+	sip->center_u = double_trans_from_char(intrin_raw_data, COD_X_ADDR);
+	sip->center_v = double_trans_from_char(intrin_raw_data, COD_Y_ADDR);
+	sip->k1 = double_trans_from_char(intrin_raw_data, K1_ADDR);
+	sip->k2 = double_trans_from_char(intrin_raw_data, K2_ADDR);
+	sip->k3 = double_trans_from_char(intrin_raw_data, K3_ADDR);
+	sip->k4 = double_trans_from_char(intrin_raw_data, K4_ADDR);
+	sip->k5 = double_trans_from_char(intrin_raw_data, K5_ADDR);
+	sip->k6 = double_trans_from_char(intrin_raw_data, K6_ADDR);
+
+	vin_info("img_h:%d img_w:%d type:0x%x vendor:0x%x module_serial:0x%x\n",
+			sip->image_height, sip->image_width, sip->cam_type, sip->vendor_id, sip->module_serial);
+	vin_info("focal_u:%0.12lf focal_v:%0.12lf center_u:%0.12lf center_v:%0.12lf\n",
+			sip->focal_u, sip->focal_v, sip->center_u, sip->center_v);
+	vin_info("fov:%0.12lf k1:%0.12lf k2:%0.12lf p1:%0.12lf p2:%0.12lf\n",
+			sip->hfov, sip->k1, sip->k2, sip->p1, sip->p2);
+	vin_info("k3:%0.12lf k4:%0.12lf k5:%0.12lf k6:%0.12lf, crc_group1:%d\n",
+			sip->k3, sip->k4, sip->k5, sip->k6, sip->crc_group1);
+
+	// Register Access request (Host -> Sensor)
+	ret = hb_vin_i2c_write_reg16_data8(si->bus_num,
+			si->sensor_addr, 0xFFFF, 0x00);
+	if (ret < 0) {
+		vin_err("%s : Register Access request failed\n",
+				si->sensor_name);
+	}
+
+	return RET_OK;
+}
+
+int get_sns_info(sensor_info_t *si, cam_parameter_t *csp, uint8_t type)
+{
+	int ret = RET_OK;
+
+	switch (type) {
+		case 0:
+			ret = get_sensor_info(si, &csp->sns_param);
+			break;
+		case 1:
+			ret = get_intrinsic_params(si, &csp->sns_intrinsic_param);
+			break;
+		case 3:
+			ret = get_sensor_info(si, &csp->sns_param);
+			if (ret == RET_OK)
+				ret = get_intrinsic_params(si, &csp->sns_intrinsic_param);
+			break;
+		default:
+			vin_err("%s: get_sns_info param error: type %d !!\n",
+					si->sensor_name, type);
+			ret = -RET_ERROR;
+	}
+
+	return ret;
+}
+
+#ifdef CAM_DIAG
+static int32_t camera_sony_diag_temperature(diag_node_info_t *node)
+{
+	int32_t ret = 0;
+	int32_t fault = 0;
+	uint32_t bus = node->diag_info.t.reg.reg_bus;
+	uint8_t dev_addr = node->diag_info.t.reg.reg_dev;
+	uint16_t reg_addr = node->diag_info.t.reg.reg_addr;
+	uint32_t port = DIAG_SNR_PORT(node->diag_id);
+	unsigned char value[2] = {0};
+	float avg_temp, sensor_temp0, sensor_temp1;
+
+	ret = vin_i2c_read_block_retry(bus, dev_addr, REG16_VAL16, reg_addr, value, 2);
+	if (ret < 0) {
+		vin_err("sony sensor port:%d read temperature0 reg error\n", port);
+		return ret;
+	}
+	sensor_temp0 = *(uint16_t *)value / 16.0 - 50;
+	ret = vin_i2c_read_block_retry(bus, dev_addr, REG16_VAL16, SONY_TEMP_SEN1_REG, value, 2);
+	if (ret < 0) {
+		vin_err("sony sensor port:%d read temperature1 reg error\n", port);
+		return ret;
+	}
+	sensor_temp1 =  *(uint16_t *)value / 16.0 - 50;
+	avg_temp = (sensor_temp0 + sensor_temp1) / 2.0;
+	vin_dbg("Temp monitor port[%d] temp = %f \n", port, avg_temp);
+	if (avg_temp > node->diag_info.t.reg.reg_max ||
+		avg_temp < node->diag_info.t.reg.reg_min) {
+		fault = 1;
+		vin_warn("sony sensor port: 0x%x temp: %f out of range(%d,%d)\n",
+			port, avg_temp, node->diag_info.t.reg.reg_min, node->diag_info.t.reg.reg_max);
+	} else {
+		fault = 0;
+	}
+
+	return fault;
+}
+
+static int32_t sony_sensor_diag_fault_inject(diag_node_info_t *node, int32_t inject)
+{
+	int32_t ret = 0;
+	uint8_t val = 0;
+	uint16_t reg_addr = 0;
+	uint32_t bus = node->diag_info.t.reg.reg_bus;
+	uint8_t dev_addr = node->diag_info.t.reg.reg_dev;
+	uint32_t port = DIAG_SNR_PORT(node->diag_id);
+	uint16_t diag_type = DIAG_SUB_ID(node->diag_id);
+
+	vin_info("bus:%d dev_addr:0x%02x port:%d diag_type:0x%02x fault inject:%d\n",
+			bus, dev_addr, port, diag_type, inject);
+
+	switch (diag_type) {
+	case CAMERA_SONY_ERRB_ERROR:
+	case CAMERA_SONY_ROW_COLUMN_ID_ERROR:
+		reg_addr = inject ? SONY_FAULT_INJECT_REG3 : SONY_FAULT_CLEAR_REG3;
+		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, reg_addr);
+		val = val | BIT(4);
+		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, reg_addr, val);
+		vin_info("row column id fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
+				inject, reg_addr, val);
+		break;
+	case CAMERA_SONY_PLL_CLOCK_ERROR:
+		reg_addr = inject ? SONY_FAULT_INJECT_REG0 : SONY_FAULT_CLEAR_REG0;
+		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, reg_addr);
+		val = val | BIT(0);
+		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, reg_addr, val);
+		vin_info("pll clock fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
+				inject, reg_addr, val);
+		break;
+	case CAMERA_SONY_RAM_CRC_1BIT_DATA_ERROR:
+		reg_addr = inject ? SONY_FAULT_INJECT_REG1 : SONY_FAULT_CLEAR_REG1;
+		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, reg_addr);
+		val = val | BIT(1);
+		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, reg_addr, val);
+		vin_info("ram crc fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
+				inject, reg_addr, val);
+		break;
+	case CAMERA_SONY_RAM_CRC_2BIT_DATA_ERROR:
+		reg_addr = inject ? SONY_FAULT_INJECT_REG1 : SONY_FAULT_CLEAR_REG1;
+		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, reg_addr);
+		val = val | BIT(2);
+		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, reg_addr, val);
+		vin_info("ram crc fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
+				inject, reg_addr, val);
+		break;
+	case CAMERA_SONY_RAM_CRC_1BIT_ADDRE_ERROR:
+		reg_addr = inject ? SONY_FAULT_INJECT_REG1 : SONY_FAULT_CLEAR_REG1;
+		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, reg_addr);
+		val = val | BIT(3);
+		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, reg_addr, val);
+		vin_info("ram crc fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
+				inject, reg_addr, val);
+		break;
+	case CAMERA_SONY_ROM_CRC_1BIT_DATA_ERROR:
+		reg_addr = inject ? SONY_FAULT_INJECT_REG2 : SONY_FAULT_CLEAR_REG2;
+		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, reg_addr);
+		val = val | BIT(3);
+		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, reg_addr, val);
+		vin_info("rom crc fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
+				inject, reg_addr, val);
+		break;
+	case CAMERA_SONY_ROM_CRC_2BIT_DATA_ERROR:
+		reg_addr = inject ? SONY_FAULT_INJECT_REG2 : SONY_FAULT_CLEAR_REG2;
+		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, reg_addr);
+		val = val | BIT(4);
+		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, reg_addr, val);
+		vin_info("rom crc fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
+				inject, reg_addr, val);
+		break;
+	case CAMERA_SONY_ROM_CRC_1BIT_ADDRE_ERROR:
+		reg_addr = inject ? SONY_FAULT_INJECT_REG2 : SONY_FAULT_CLEAR_REG2;
+		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, reg_addr);
+		val = val | BIT(5);
+		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, reg_addr, val);
+		vin_info("rom crc fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
+				inject, reg_addr, val);
+		break;
+	case CAMERA_SONY_FCNT_ERROR:
+		val = inject ? SONY_SHT_UNIT_FRAME : SONY_SHT_UNIT_USEC;
+		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, SONY_FCNT_FAULT_REG, val);
+		vin_info("fcnt fault inject:%d, reg_addr:0xAC4C, val:0x%02x\n",
+				inject, val);
+		break;
+	case CAMERA_SONY_AVDD_ERROR:
+	case CAMERA_SONY_DOVDD_ERROR:
+	case CAMERA_SONY_DVDD_ERROR:
+	case CAMERA_SONY_TEMP_ERROR:
+		node->diag_info.t.reg.reg_max = inject ? 0 : node->diag_info.t.reg.reg_test;
+		vin_info("i2c polling fault inject:%d, reg_max:0x%04x\n",
+				inject, node->diag_info.t.reg.reg_max);
+		break;
+	default:
+		vin_err("fault inject diag type is not mismatch\n");
+		return -1;
+	}
+	ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, SONY_ECM_UPDATE_REG, 0x01);
+	if (ret < 0) {
+		vin_err("bus:%d dev_addr:0x%02x fault inject: %d fail\n",
+				bus, dev_addr, inject);
+		return ret;
+	}
+
+	return 0;
+}
+
+static int32_t sensor_diag_nodes_init(sensor_info_t *sensor_info)
+{
+	int32_t ret = 0;
+	uint32_t port_id = 0;
+	diag_node_info_t *diag_node = NULL;
+	diag_node_info_t *sub_node = NULL;
+	diag_node = cam_diag_get_nodes(6);
+	sub_node = cam_diag_get_nodes(8);
+
+	if (diag_node == NULL || sub_node == NULL) {
+		vin_err("cam_diag_get_nodes failed\n");
+		return -RET_ERROR;
+	}
+	vin_info("diag_nodes info port: %d, name: %s, bus: %d, addr: 0x%x, errb: %d, gpio_type: %d\n",
+			 sensor_info->dev_port, sensor_info->sensor_name, sensor_info->bus_num,
+			 sensor_info->sensor_addr, sensor_info->sensor_errb, CAM_GPIO_TYPE(sensor_info->sensor_errb));
+
+	port_id = sensor_info->dev_port + 1;
+	diag_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_ERRB_CHECK, CAMERA_SONY_ERRB_ERROR);
+	diag_node->diag_type = CAM_GPIO_TYPE(sensor_info->sensor_errb);
+	diag_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
+	diag_node->diag_status = 0;
+	diag_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	diag_node->diag_info.t.gpio.gpio_type = CAM_GPIO_TYPE(sensor_info->sensor_errb);
+	diag_node->diag_info.t.gpio.gpio_index = sensor_info->sensor_errb;
+	diag_node->diag_info.t.gpio.gpio_active = CAM_DIAG_GPIO_LOW;
+	diag_node->diag_info.t.gpio.gpio_count = 2;
+	diag_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	diag_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	diag_node->test_fault_inject = sony_sensor_diag_fault_inject;
+	cam_diag_node_register(diag_node);
+
+	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_ROW_COLUMN_ID, CAMERA_SONY_ROW_COLUMN_ID_ERROR);
+	sub_node->diag_type = CAM_DIAG_REG;
+	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
+	sub_node->diag_status = 0;
+	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
+	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	sub_node->diag_info.t.reg.reg_addr = SONY_FAULT_3_REG;
+	sub_node->diag_info.t.reg.reg_mask = 0x10;
+	sub_node->diag_info.t.reg.reg_active = 0x10;
+	sub_node->test_fault_inject = sony_sensor_diag_fault_inject;
+	cam_diag_add_subnode(diag_node, sub_node);
+
+	sub_node = sub_node + 1;
+	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_PLL_CLOCK, CAMERA_SONY_PLL_CLOCK_ERROR);
+	sub_node->diag_type = CAM_DIAG_REG;
+	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
+	sub_node->diag_status = 0;
+	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
+	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	sub_node->diag_info.t.reg.reg_addr = SONY_FAULT_0_REG;
+	sub_node->diag_info.t.reg.reg_mask = 0x01;
+	sub_node->diag_info.t.reg.reg_active = 0x01;
+	sub_node->test_fault_inject = sony_sensor_diag_fault_inject;
+	cam_diag_add_subnode(diag_node, sub_node);
+
+	sub_node = sub_node + 1;
+	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_RAM_CRC, CAMERA_SONY_RAM_CRC_1BIT_DATA_ERROR);
+	sub_node->diag_type = CAM_DIAG_REG;
+	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
+	sub_node->diag_status = 0;
+	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
+	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	sub_node->diag_info.t.reg.reg_addr = SONY_FAULT_1_REG;
+	sub_node->diag_info.t.reg.reg_mask = 0x02;
+	sub_node->diag_info.t.reg.reg_active = 0x02;
+	sub_node->test_fault_inject = sony_sensor_diag_fault_inject;
+	cam_diag_add_subnode(diag_node, sub_node);
+
+	sub_node = sub_node + 1;
+	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_RAM_CRC, CAMERA_SONY_RAM_CRC_2BIT_DATA_ERROR);
+	sub_node->diag_type = CAM_DIAG_REG;
+	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
+	sub_node->diag_status = 0;
+	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
+	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	sub_node->diag_info.t.reg.reg_addr = SONY_FAULT_1_REG;
+	sub_node->diag_info.t.reg.reg_mask = 0x04;
+	sub_node->diag_info.t.reg.reg_active = 0x04;
+	sub_node->test_fault_inject = sony_sensor_diag_fault_inject;
+	cam_diag_add_subnode(diag_node, sub_node);
+
+	sub_node = sub_node + 1;
+	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_RAM_CRC, CAMERA_SONY_RAM_CRC_1BIT_ADDRE_ERROR);
+	sub_node->diag_type = CAM_DIAG_REG;
+	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
+	sub_node->diag_status = 0;
+	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
+	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	sub_node->diag_info.t.reg.reg_addr = SONY_FAULT_1_REG;
+	sub_node->diag_info.t.reg.reg_mask = 0x08;
+	sub_node->diag_info.t.reg.reg_active = 0x08;
+	sub_node->test_fault_inject = sony_sensor_diag_fault_inject;
+	cam_diag_add_subnode(diag_node, sub_node);
+
+	sub_node = sub_node + 1;
+	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_ROM_CRC, CAMERA_SONY_ROM_CRC_1BIT_DATA_ERROR);
+	sub_node->diag_type = CAM_DIAG_REG;
+	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
+	sub_node->diag_status = 0;
+	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
+	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	sub_node->diag_info.t.reg.reg_addr = SONY_FAULT_2_REG;
+	sub_node->diag_info.t.reg.reg_mask = 0x08;
+	sub_node->diag_info.t.reg.reg_active = 0x08;
+	sub_node->test_fault_inject = sony_sensor_diag_fault_inject;
+	cam_diag_add_subnode(diag_node, sub_node);
+
+	sub_node = sub_node + 1;
+	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_ROM_CRC, CAMERA_SONY_ROM_CRC_2BIT_DATA_ERROR);
+	sub_node->diag_type = CAM_DIAG_REG;
+	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
+	sub_node->diag_status = 0;
+	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
+	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	sub_node->diag_info.t.reg.reg_addr = SONY_FAULT_2_REG;
+	sub_node->diag_info.t.reg.reg_mask = 0x10;
+	sub_node->diag_info.t.reg.reg_active = 0x10;
+	sub_node->test_fault_inject = sony_sensor_diag_fault_inject;
+	cam_diag_add_subnode(diag_node, sub_node);
+
+	sub_node = sub_node + 1;
+	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_ROM_CRC, CAMERA_SONY_ROM_CRC_1BIT_ADDRE_ERROR);
+	sub_node->diag_type = CAM_DIAG_REG;
+	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
+	sub_node->diag_status = 0;
+	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
+	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	sub_node->diag_info.t.reg.reg_addr = SONY_FAULT_2_REG;
+	sub_node->diag_info.t.reg.reg_mask = 0x20;
+	sub_node->diag_info.t.reg.reg_active = 0x20;
+	sub_node->test_fault_inject = sony_sensor_diag_fault_inject;
+	cam_diag_add_subnode(diag_node, sub_node);
+
+	diag_node = diag_node + 1;
+	diag_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_VOLTAGE, CAMERA_SONY_AVDD_ERROR);
+	diag_node->diag_type = CAM_DIAG_REG;
+	diag_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
+	diag_node->diag_status = 0;
+	diag_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	diag_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE_LITTLE_ENDIAN(VALUE_TYPE, REG16_VAL16);
+	diag_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	diag_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	diag_node->diag_info.t.reg.reg_addr = SONY_AVDD_VOLTAGE_REG;
+	diag_node->diag_info.t.reg.reg_test = SONY_AVDD_MAX_VOL;
+	diag_node->diag_info.t.reg.reg_max = SONY_AVDD_MAX_VOL;
+	diag_node->diag_info.t.reg.reg_min = SONY_AVDD_MIN_VOL;
+	diag_node->test_fault_inject = sony_sensor_diag_fault_inject;
+	cam_diag_node_register(diag_node);
+
+	diag_node = diag_node + 1;
+	diag_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_VOLTAGE, CAMERA_SONY_DOVDD_ERROR);
+	diag_node->diag_type = CAM_DIAG_REG;
+	diag_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
+	diag_node->diag_status = 0;
+	diag_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	diag_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE_LITTLE_ENDIAN(VALUE_TYPE, REG16_VAL16);
+	diag_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	diag_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	diag_node->diag_info.t.reg.reg_addr = SONY_DOVDD_VOLTAGE_REG;
+	diag_node->diag_info.t.reg.reg_test = SONY_DOVDD_MAX_VOL;
+	diag_node->diag_info.t.reg.reg_max = SONY_DOVDD_MAX_VOL;
+	diag_node->diag_info.t.reg.reg_min = SONY_DOVDD_MIN_VOL;
+	diag_node->test_fault_inject = sony_sensor_diag_fault_inject;
+	cam_diag_node_register(diag_node);
+
+	diag_node = diag_node + 1;
+	diag_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_VOLTAGE, CAMERA_SONY_DVDD_ERROR);
+	diag_node->diag_type = CAM_DIAG_REG;
+	diag_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
+	diag_node->diag_status = 0;
+	diag_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	diag_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE_LITTLE_ENDIAN(VALUE_TYPE, REG16_VAL16);
+	diag_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	diag_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	diag_node->diag_info.t.reg.reg_addr = SONY_DVDD_VOLTAGE_REG;
+	diag_node->diag_info.t.reg.reg_test = SONY_DVDD_MAX_VOL;
+	diag_node->diag_info.t.reg.reg_max = SONY_DVDD_MAX_VOL;
+	diag_node->diag_info.t.reg.reg_min = SONY_DVDD_MIN_VOL;
+	diag_node->test_fault_inject = sony_sensor_diag_fault_inject;
+	cam_diag_node_register(diag_node);
+
+	diag_node = diag_node + 1;
+	diag_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_FCNT_TEST, CAMERA_SONY_FCNT_ERROR);
+	diag_node->diag_type = CAM_DIAG_REG;
+	diag_node->diag_flag = DIAG_MON_START;
+	diag_node->diag_status = 0;
+	diag_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	diag_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE_LITTLE_ENDIAN(VALUE_TYPE, REG16_VAL16);
+	diag_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	diag_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	diag_node->diag_info.t.reg.reg_addr = SONY_FCNT_REG_ADDR;
+	diag_node->diag_info.t.reg.reg_test = sensor_info->fps;
+	diag_node->fault_judging = cam_fps_check;
+	diag_node->test_fault_inject = sony_sensor_diag_fault_inject;
+	cam_diag_node_register(diag_node);
+
+	diag_node = diag_node + 1;
+	diag_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_TEMP, CAMERA_SONY_TEMP_ERROR);
+	diag_node->diag_type = CAM_DIAG_REG;
+	diag_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
+	diag_node->diag_status = 0;
+	diag_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	diag_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(VALUE_TYPE, REG16_VAL16);
+	diag_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	diag_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	diag_node->diag_info.t.reg.reg_addr = SONY_TEMP_SEN0_REG;
+	diag_node->diag_info.t.reg.reg_test = SONY_MAX_TEMP_VALUE;
+	diag_node->diag_info.t.reg.reg_max = SONY_MAX_TEMP_VALUE;
+	diag_node->diag_info.t.reg.reg_min = SONY_MIN_TEMP_VALUE;
+	diag_node->fault_judging = camera_sony_diag_temperature;
+	diag_node->test_fault_inject = sony_sensor_diag_fault_inject;
+	cam_diag_node_register(diag_node);
+
+	//add camera serial diag
+	max_serial_diag_nodes_init(sensor_info);
+
+	return 0;
+}
+#endif  // #ifdef CAM_DIAG
+
 SENSOR_MODULE_ECF(imx728std, sensor_emode, sensor_config_index_funcs, CAM_MODULE_FLAG_A16D8);
 sensor_module_t imx728std = {
 	.module = SENSOR_MNAME(imx728std),
@@ -1689,11 +2406,12 @@ sensor_module_t imx728std = {
 	.aexp_line_gain_control = sensor_aexp_line_gain_control,
 	.awb_cct_control = sensor_awb_cct_control,
 	.userspace_control = sensor_userspace_control,
+	.get_sns_params = get_sns_info,
 	.stream_off = sensor_stream_off,
 	.stream_on = sensor_stream_on,
 	.power_on = sensor_poweron,
 	.power_off = sensor_poweroff,
 #ifdef CAM_DIAG
-	//.diag_nodes_init = sensor_diag_nodes_init,
+	.diag_nodes_init = sensor_diag_nodes_init,
 #endif
 };

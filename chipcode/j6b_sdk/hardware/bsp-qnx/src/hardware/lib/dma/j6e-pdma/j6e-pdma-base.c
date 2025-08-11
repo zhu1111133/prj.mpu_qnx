@@ -72,6 +72,7 @@ uint16_t hb_pdma_chan_crc_axi(uint64_t addr, uint32_t burst_length, uint32_t blo
 		return 0;
 	}
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS] ## violation reason SYSSW_V_10.6_01
 	burst_bit_val = BIT(burst_length);
 	data_item = block_ts + 1u;
 
@@ -165,6 +166,7 @@ void j6e_pdma_chan_irq_enable_mask(struct j6e_pdmac_chan * const j6e_chan, uint3
 void j6e_pdma_chan_irq_clear(struct j6e_pdmac_chan *const j6e_chan, uint32_t irq_mask)
 {
 	uint32_t val = 0;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if ((irq_mask & PDMA_INT_ALL_ERR) != 0) {
 		val = PDMA_CLR_ALL_ERR;
 	}
@@ -191,6 +193,7 @@ int32_t j6e_pdma_chan_abort(struct j6e_pdmac_chan * const j6e_chan)
 	j6e_dmac_chan_iowrite32(j6e_chan, PDMA_CHX_CTRL, ctrl);
 	/**< disable chan */
 	cfg0 = j6e_dmac_chan_ioread32(j6e_chan, PDMA_CHX_CFG0);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if ((cfg0 & CFG0_CH_EN) != 0) {
 		cfg0 |= CFG0_CH_DISABLE;
 		cfg0 &= ~(CFG0_CH_EN);
@@ -198,6 +201,7 @@ int32_t j6e_pdma_chan_abort(struct j6e_pdmac_chan * const j6e_chan)
 		do {
 			cfg0 = j6e_dmac_chan_ioread32(j6e_chan, PDMA_CHX_CFG0);
 			ex_status = j6e_dmac_chan_ioread32(j6e_chan, PDMA_INTERRUPT_STATUS);
+			//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 			ex_status = ex_status & (uint32_t)PDMA_INT_SEC_ERR;
 			if (((cfg0 & CFG0_CH_EN ) == 0u) && (ex_status == 0u)) break;
 			delay((uint32_t)PDMA_DISABLE_TIMEOUT_UNIT);
@@ -231,6 +235,7 @@ int32_t j6e_pdma_chan_disable(struct j6e_pdmac_chan * const j6e_chan)
 	cfg0 &= ~(CFG0_CH_EN);
 	j6e_dmac_chan_iowrite32(j6e_chan, PDMA_CHX_CFG0, cfg0);
 	cfg0 = j6e_dmac_chan_ioread32(j6e_chan, PDMA_CHX_CFG0);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if ((cfg0 & CFG0_CH_EN) != 0) {
 		cfg0 |= CFG0_CH_DISABLE;
 		cfg0 &= ~(CFG0_CH_EN);
@@ -266,6 +271,8 @@ void j6e_pdma_chan_enable(struct j6e_pdmac_chan *const j6e_chan)
 void j6e_pdma_chan_set_fifo_timeout(struct j6e_pdmac_chan *const j6e_chan,int32_t timeout)
 {
 	uint32_t val = 0;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	val = (timeout / PDMA_TIME_BASE & 0x3FF) | RX_FLOWCTRL_EN;
 	j6e_dmac_chan_iowrite32(j6e_chan,PDMA_CHX_FLOWCTRL_CNT,val);
 }
@@ -280,6 +287,7 @@ bool j6e_pdma_chan_is_hw_enable(const struct j6e_pdmac_chan *const j6e_chan)
 {
 	uint32_t cfg0 = 0;
 	cfg0 = j6e_dmac_chan_ioread32(j6e_chan, PDMA_CHX_CFG0);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if ((cfg0 & CFG0_CH_EN) != 0) {
 		return true;
 	}
@@ -294,6 +302,7 @@ bool j6e_pdma_chan_is_hw_enable(const struct j6e_pdmac_chan *const j6e_chan)
  * @param[out] ch_ctrl ch_ctrl vallue
  * @return 0
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t j6e_pdma_chan_set_ctrl(const struct hobot_xfer_params * const params, uint32_t * const ch_ctrl)
 {
 	uint32_t maxburst = 0;
@@ -304,12 +313,14 @@ int32_t j6e_pdma_chan_set_ctrl(const struct hobot_xfer_params * const params, ui
 	}
 	*ch_ctrl &= ~(CTL_BLOCK_TS_MASK << CTL_BLOCK_TS_SHIFT);
 	*ch_ctrl |= (((uint32_t)(params->block_ts - 1UL)) & CTL_BLOCK_TS_MASK) << CTL_BLOCK_TS_SHIFT;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if ((params->status & HOBOT_DMAC_LLI_LAST) != 0) {
 		*ch_ctrl |= CTL_SH_OR_LLI_LAST;
 	}
 	else {
 		*ch_ctrl &= ~(CTL_SH_OR_LLI_LAST);
 	}
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if ((params->status & HOBOT_DMAC_LLI_BLKTFR) != 0) {
 		*ch_ctrl |= CTL_INT_COMPLETE_BLOCK;
 	}
@@ -321,6 +332,7 @@ int32_t j6e_pdma_chan_set_ctrl(const struct hobot_xfer_params * const params, ui
 	*ch_ctrl |= (maxburst - 1U) & CTL_AXI_BURST_LEN_MASK;
 	return 0;
 }
+#if 0
 
 static void dump_j6e_pdmac_chan(struct j6e_pdmac_chan *j6e_chan)
 {
@@ -357,6 +369,7 @@ static void dump_hobot_xfer_params(struct hobot_xfer_params *params)
 	dwc_dma_slogf(SLOG2_INFO, "lli_paddr = %lx\n",params->lli_paddr);
 	dwc_dma_slogf(SLOG2_INFO, "llp = %lx\n",params->llp);
 }
+#endif
 
 /**
  * Hobot Peripheral dma driver start one transmission
@@ -365,6 +378,7 @@ static void dump_hobot_xfer_params(struct hobot_xfer_params *params)
  * @param[in] params hobot dma channel transfer parameters
  * @return 0 for success, < 0 for failure
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t j6e_pdma_chan_block_xfer_prepare(struct j6e_pdmac_chan *const j6e_chan, const uint32_t handshake, const struct hobot_xfer_params * const params)
 {
 	uint64_t addr = 0;
@@ -407,7 +421,6 @@ int32_t j6e_pdma_chan_block_xfer_prepare(struct j6e_pdmac_chan *const j6e_chan, 
 	ch_cfg1 |= (((width - 1u) & 0x3u) << CFG1_APB_VALID_BYTE_SHIFT);
 	ch_cfg1 |= PDMA_TYPE_LLI;
 	if (ack_cnt > 1u) {
-		ch_cfg1 = (((ack_cnt - 1u) & 0x3U) << CFG1_ACK_CNT_SHIFT);
 		ch_cfg1 = (1u << CFG1_ACK_EN_SHIFT);
 	}
 	j6e_dmac_chan_iowrite32(j6e_chan, PDMA_CHX_CFG2, handshake * 2048U); // will be setted by mcu
@@ -438,8 +451,11 @@ int32_t j6e_pdma_chan_block_xfer_prepare(struct j6e_pdmac_chan *const j6e_chan, 
  * @param[out] lli lli virtual address
  * @return
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 void j6e_pdma_dump_lli(struct j6e_pdmac_chan *j6e_chan, void * lli_addr)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct hobot_pdma_lli *lli = (struct hobot_pdma_lli *)lli_addr;
 	dwc_dma_slogf(SLOG2_INFO,"MEM: 0x%x:%08x LLP: 0x%x:%08x CTL: 0x%x RX: 0x%x", lli->mem_adr_hi,
 		lli->mem_adr_lo, lli->llp_hi, lli->llp_lo, lli->ch_ctrl, lli->rx_bytes);
@@ -452,8 +468,10 @@ void j6e_pdma_dump_lli(struct j6e_pdmac_chan *j6e_chan, void * lli_addr)
  * @param[out] lli lli virtual address
  * @return
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
  void j6e_pdma_set_lli(const struct j6e_pdmac_chan *const j6e_chan,const  struct hobot_xfer_params * const params, void * const lli_addr)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct hobot_pdma_lli *lli = lli_addr;
 	uint32_t ch_ctrl = 0;
 	j6e_pdma_chan_set_ctrl(params, &ch_ctrl);
@@ -467,6 +485,7 @@ void j6e_pdma_dump_lli(struct j6e_pdmac_chan *j6e_chan, void * lli_addr)
 		lli->mem_adr_lo = (uint32_t)(params->dar & 0xffffffffULL);
 		lli->mem_adr_hi = (uint32_t)(((uint64_t)(params->dar >> 16ULL) >> 16ULL) & 0xffULL);
 		lli->crc |= (uint32_t)j6e_pdma_chan_crc_apb(params->sar, true, params->src_width - 1u, (ch_ctrl >> CTL_BLOCK_TS_SHIFT) & CTL_BLOCK_TS_MASK);
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		lli->crc |= (uint32_t)(j6e_pdma_chan_crc_axi(params->dar, ch_ctrl & CTL_AXI_BURST_LEN_MASK, (ch_ctrl >> CTL_BLOCK_TS_SHIFT) & CTL_BLOCK_TS_MASK)<<16);
 	}
 	lli->ch_ctrl = ch_ctrl;

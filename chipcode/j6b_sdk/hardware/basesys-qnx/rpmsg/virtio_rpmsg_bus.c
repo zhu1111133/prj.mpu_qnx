@@ -46,22 +46,6 @@ extern int idr_alloc(struct idr *idr, void *ptr, int start, int end, uint32_t gf
 extern void device_unregister(struct device *dev);
 extern int device_for_each_child(struct device *parent, void *data, int (*fn)(struct device *dev, void *data));
 
-static inline void kref_init(struct kref *kref)
-{
-	// refcount_set(&kref->refcount, 1);
-}
-static inline void kref_get(struct kref *kref)
-{
-	// refcount_inc(&kref->refcount);
-}
-static inline int kref_put(struct kref *kref, void (*release)(struct kref *kref))
-{
-	// if (refcount_dec_and_test(&kref->refcount)) {
-	// 	release(kref);
-	// 	return 1;
-	// }
-	return 0;
-}
 #endif
 
 /**

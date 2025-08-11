@@ -348,6 +348,7 @@ struct regmap *syscon_ipc_node_to_regmap(struct device_node *np, uint32_t idx)
 	regmap = _regmap_init(&init_info);
 	if (regmap == NULL) {
 		regmap_err("regmap init error!\n");
+		return NULL;
 	}
 
 	regmap->ops_type = (int)REGMAP_OPS_TYPE_IOCTL;
@@ -375,6 +376,7 @@ struct regmap *syscon_tee_node_to_regmap(struct device_node *np)
 	regmap = _regmap_init(&init_info);
 	if (regmap == NULL) {
 		regmap_err("regmap init error!\n");
+		return NULL;
 	}
 
 	regmap->ops_type = (int)REGMAP_OPS_TYPE_IOCTL;

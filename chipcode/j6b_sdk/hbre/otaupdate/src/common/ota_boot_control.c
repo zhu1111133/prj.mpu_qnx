@@ -1,3 +1,4 @@
+#ifndef OTA_USE_IVF
 /**
  * @file ota_boot_control.c
  *
@@ -26,6 +27,7 @@
 #ifndef htole32
 #define htole32(x) (x)
 #endif
+
 /**
  * @NO{S21E03C04U}
  * @ASIL{B}
@@ -593,6 +595,7 @@ static int32_t bootctrl_get_info(struct bootloader_control *boot_ctrl)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 int32_t ota_get_next_expected_slot()
 {
 	int32_t			  slot = 0;
@@ -630,6 +633,7 @@ int32_t ota_get_next_expected_slot()
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 int32_t ota_set_next_expected_slot(int32_t slot)
 {
 	int32_t			  ret;
@@ -860,4 +864,6 @@ int32_t ota_get_slot_num()
 	OTA_LOGINFO("get slot num is:%d\n", num);
 	return num;
 }
+#endif /* ! OTA_USE_IVF */
+
 

@@ -8,13 +8,10 @@ OBJECT = $(addprefix ${MODULE_OUT_DIR_HRUT_DDR}/, $(patsubst %.c, %, ${SRCS_C}))
 INCS := -I./
 LIBS += -lpthread -march=armv8-a+crc
 
-STRESS_SRC = stressapptest
-STRESS_DEST = ${MODULE_OUT_DIR_HRUT_DDR}/stressapptest
-
 CFLAGS += ${CFLAGS_EXEC}
 
 .PHONY: all clean install
-all: $(OBJECT) $(STRESS_DEST) install
+all: $(OBJECT) install
 
 ${MODULE_OUT_DIR_HRUT_DDR}/%:${MODULE_OUT_DIR_HRUT_DDR}/%.o
 	@echo CC $@
@@ -23,14 +20,11 @@ ${MODULE_OUT_DIR_HRUT_DDR}/%:${MODULE_OUT_DIR_HRUT_DDR}/%.o
 ${MODULE_OUT_DIR_HRUT_DDR}/%.o: %.c
 	$(Q)$(CC) $(CFLAGS) -c $< $(INCS) $(LDFLAGS) $(LIBS) -o $@
 
-$(STRESS_DEST): $(STRESS_SRC)
-	@echo "Copying stressapptest to $(STRESS_DEST)"
-	$(Q)cp $(STRESS_SRC) $(STRESS_DEST)
 
-install: $(OBJECT) $(STRESS_DEST)
+install: $(OBJECT) 
 ifeq ($(HB_PKG_HBUTILS_RUNTIME_DEB), y)
 	$(Q)install -d ${MODULE_RUNTIME_DIR}/usr/hobot/bin/
-	install $(OBJECT) $(STRESS_DEST) ${MODULE_RUNTIME_DIR}/usr/hobot/bin/
+	install $(OBJECT)  ${MODULE_RUNTIME_DIR}/usr/hobot/bin/
 endif
 
 clean:

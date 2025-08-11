@@ -14,6 +14,8 @@
 #include <osal.h>
 #include "byteorder.h"
 #include "virtio.h"
+#include "linux/kref.h"
+#include "linux/refcount.h"
 
 #define RPMSG_NAME_SIZE			32
 #define RPMSG_DEVICE_MODALIAS_FMT	"rpmsg:%s"
@@ -21,14 +23,6 @@
 struct rpmsg_device_id {
 	char name[RPMSG_NAME_SIZE];
 	uint64_t driver_data;
-};
-
-typedef struct refcount_struct {
-	osal_atomic_t refs;
-} refcount_t;
-
-struct kref {
-	refcount_t refcount;
 };
 
 #define RPMSG_ADDR_ANY		0xFFFFFFFF

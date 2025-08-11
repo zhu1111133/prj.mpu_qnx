@@ -190,7 +190,8 @@ typedef struct sbuf_awb {
 	uint32_t awb_ctrl_flag; /**< Awb ctrl flag. */
 	uint32_t ir_ratio_out_id;
 	uint32_t ir_ratio_sw_flag;
-	uint32_t awb_reserved[8]; /**< Reserved. */
+	uint32_t ir_ratio_ctrl;
+	uint32_t awb_reserved[7]; /**< Reserved. */
 } sbuf_awb_t;
 #endif
 

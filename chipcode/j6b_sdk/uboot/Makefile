@@ -434,6 +434,14 @@ KBUILD_CFLAGS	+= -fshort-wchar -fno-strict-aliasing
 KBUILD_AFLAGS   := -D__ASSEMBLY__
 KBUILD_LDFLAGS  :=
 
+ifeq ($(qnx),y)
+KBUILD_CFLAGS += -D__QNX__
+
+ifeq ($(QTD_ENABLE),yes)
+KBUILD_CFLAGS += -DQTD_ENABLE
+endif
+endif
+
 ifeq ($(cc-name),clang)
 ifneq ($(CROSS_COMPILE),)
 CLANG_TARGET	:= --target=$(notdir $(CROSS_COMPILE:%-=%))

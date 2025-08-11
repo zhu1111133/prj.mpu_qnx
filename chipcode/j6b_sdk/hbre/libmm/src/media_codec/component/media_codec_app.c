@@ -71,10 +71,11 @@ Int32 MCAppInitLocked(media_codec_id_t codecId)
 	type = MCTaskGetAppType(codecId);
 	char *fmName = NULL;
 	const char *fmPath = NULL;
+	int32_t fd = -1;
+	hb_s32 size = 0;
 	void *tmp_enc_handle = NULL;
 	void *tmp_dec_handle = NULL;
-
-	VLOG(TRACE, "%s %s start\n", FILE_TAG, __func__);
+	int32_t core_idx;
 
 /**
  * Purpose: Default firmware path
@@ -82,15 +83,16 @@ Int32 MCAppInitLocked(media_codec_id_t codecId)
  * Range: media_codec_app.c
  * Attention: NA
  */
-#ifndef __QNX__
+#ifdef __linux__
 #ifdef J5
 	char *s_fmPath = "/system/lib/firmware/libmm/";
 #else
 	char *s_fmPath = "/usr/hobot/lib/firmware/libmm/";
 #endif
-#else
+#elif defined(__QNX__)
 	char *s_fmPath = "/system/lib/";
-#endif
+#else
+#endif	/* end of __linux__ */
 /**
  * Purpose: Default system env for firmware path
  * Value:
@@ -104,12 +106,13 @@ Int32 MCAppInitLocked(media_codec_id_t codecId)
 			FILE_TAG, __FUNCTION__, __LINE__, type);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
+	core_idx = MCTaskGetCoreIdxFromCodecId(codecId);
 
 	pthread_mutex_lock(&s_mutex);
 	if (!s_appCtx[type].inited) {
-		if (type == MC_APP_VIDEO) {
+		if (MCTaskGetAppTypeBase(codecId) == MC_APP_VIDEO) {
 			taskSize = MAX_NUM_VPU_INSTANCE;
-		} else if (type == MC_APP_JPEG) {
+		} else if (MCTaskGetAppTypeBase(codecId) == MC_APP_JPEG) {
 			taskSize = MAX_NUM_JPU_INSTANCE;
 		} else {
 			taskSize = MAX_NUM_AUDIO_INSTANCE;
@@ -130,11 +133,10 @@ Int32 MCAppInitLocked(media_codec_id_t codecId)
 			s_appCtx[type].ff_audio_dec_handle = tmp_dec_handle;
 		}
 
-		if (type == MC_APP_VIDEO) {
+		if (MCTaskGetAppTypeBase(codecId) == MC_APP_VIDEO) {
 			/* Load firmware */
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-			s_appCtx[type].productId =
-				VPU_GetProductId(DEFAULT_CORE_IDX);
+			s_appCtx[type].productId = VPU_GetProductId(core_idx);
 
 			switch (s_appCtx[type].productId) {
 			case PRODUCT_ID_420:
@@ -144,8 +146,8 @@ Int32 MCAppInitLocked(media_codec_id_t codecId)
 				fmName = CORE_6_BIT_CODE_FILE_PATH;
 				break;
 			default:
-				VLOG(ERR, "%s <%s:%d> Unknown product id: %d\n", FILE_TAG, __FUNCTION__, __LINE__,
-					s_appCtx[type].productId);
+				VLOG(ERR, "%s <%s:%d> [core%02d] Unknown product id: %d\n", FILE_TAG, __FUNCTION__, __LINE__,
+					core_idx, s_appCtx[type].productId);
 				pthread_mutex_unlock(&s_mutex);
 				return HB_MEDIA_ERR_UNKNOWN;
 			}
@@ -159,16 +161,14 @@ Int32 MCAppInitLocked(media_codec_id_t codecId)
 				snprintf(s_appCtx[type].fwPath, MAX_FILE_PATH, "%s%s%s",
 					fmPath, "/", fmName);
 				if (access(s_appCtx[type].fwPath, R_OK) != 0) {
-					VLOG(ERR, "%s <%s:%d> No fimware %s in %s or env %s(%s)\n", FILE_TAG, __FUNCTION__, __LINE__,
-						fmName, s_fmPath, s_systemEnv, osal_getenv(s_systemEnv));
+					VLOG(ERR, "%s <%s:%d> [HW%02d] No fimware %s in %s or env %s(%s)\n", FILE_TAG, __FUNCTION__, __LINE__,
+						core_idx, fmName, s_fmPath, s_systemEnv, osal_getenv(s_systemEnv));
 					pthread_mutex_unlock(&s_mutex);
 					return HB_MEDIA_ERR_INVALID_PARAMS;
 				}
 			}
 		}
-#ifndef __QNX__
-		int32_t fd = -1;
-		hb_s32 size = 0;
+
 		osal_memset(s_appCtx[type].chip_id_str, 0x00,
 			sizeof(s_appCtx[type].chip_id_str));
 		fd = open(CHIP_ID_PATH, (int32_t)((uint32_t)O_RDONLY | (uint32_t)O_CLOEXEC));
@@ -184,17 +184,15 @@ Int32 MCAppInitLocked(media_codec_id_t codecId)
 			}
 			close(fd);
 		}
-#endif
 		s_appCtx[type].inited = TRUE;
-		VLOG(INFO, "%s Success to initialize codec application(task size = %d).\n",
-			FILE_TAG, s_appCtx[type].taskSize);
+		VLOG(INFO, "%s Success to initialize codec application(core=%d, task size = %d).\n",
+			FILE_TAG, core_idx, s_appCtx[type].taskSize);
 	} else {
-		VLOG(INFO, "%s Codec application has been initialized(task size = %d).\n",
-			FILE_TAG, s_appCtx[type].taskSize);
+		VLOG(INFO, "%s Codec application has been initialized(core=%d, task size = %d).\n",
+			FILE_TAG, core_idx, s_appCtx[type].taskSize);
 	}
 	pthread_mutex_unlock(&s_mutex);
 
-	VLOG(TRACE, "%s %s done\n", FILE_TAG, __func__);
 	return 0;
 }
 
@@ -210,7 +208,7 @@ Int32 MCAppAddTaskLocked(MCTaskContext * taskCtx)
 		VLOG(ERR, "%s <%s:%d> Invalid codec task.\n", FILE_TAG, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
-	type = taskCtx->type;
+	type = MCTaskGetAppType(taskCtx->id);
 	id = taskCtx->instIdx;
 	key = taskCtx->key;
 
@@ -271,8 +269,8 @@ Int32 MCAppAddTaskLocked(MCTaskContext * taskCtx)
 	s_appCtx[type].taskList[id] = taskCtx;
 	s_appCtx[type].taskListKey[id] = key;
 	s_appCtx[type].numTasks++;
-	VLOG(INFO, "%s Success to add codec task(task=%p, id=%d) to app(total task=%d).\n",
-		FILE_TAG, taskCtx, id, s_appCtx[type].numTasks);
+	VLOG(INFO, "%s Success to add codec task(task=%p, core=%d, inst=%d) to app(total task=%d).\n",
+		FILE_TAG, taskCtx, taskCtx->coreIdx, id, s_appCtx[type].numTasks);
 	pthread_mutex_unlock(&s_mutex);
 
 	MCTaskIncRef(taskCtx);
@@ -290,7 +288,7 @@ Int32 MCAppDeleteTaskLocked(MCTaskContext * taskCtx)
 		VLOG(ERR, "%s <%s:%d> Invalid codec task.\n", FILE_TAG, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
-	type = taskCtx->type;
+	type = MCTaskGetAppType(taskCtx->id);
 	id = taskCtx->instIdx;
 	key = taskCtx->key;
 
@@ -317,8 +315,8 @@ Int32 MCAppDeleteTaskLocked(MCTaskContext * taskCtx)
 	s_appCtx[type].taskList[id] = NULL;
 	s_appCtx[type].taskListKey[id] = NULL;
 	s_appCtx[type].numTasks--;
-	VLOG(INFO, "%s Success to delete codec task(task=%p, id=%d) from app(total task=%d).\n",
-		FILE_TAG, taskCtx, id, s_appCtx[type].numTasks);
+	VLOG(INFO, "%s Success to delete codec task(task=%p, core=%d, inst=%d) from app(total task=%d).\n",
+		FILE_TAG, taskCtx, taskCtx->coreIdx, id, s_appCtx[type].numTasks);
 	pthread_mutex_unlock(&s_mutex);
 
 	MCTaskDecRef(taskCtx);
@@ -427,6 +425,9 @@ void *MCAPPLoadSymbol(void *handle, const char *symbol_name)
 			FILE_TAG, __FUNCTION__, __LINE__, handle, symbol_name);
 		return NULL;
 	}
+#ifdef __QNX__
+	dlerror();	/* clear old error for safe. */
+#endif
 	symbol_ptr = dlsym(handle, symbol_name);
 	media_codec_error = dlerror();
 	if (media_codec_error != NULL) {

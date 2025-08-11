@@ -102,9 +102,9 @@ int32_t camera_global_config_init(camera_global_config_t *gconfig)
 
 	if (gconfig == NULL)
 		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
-
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_03
 	if (camera_run_txs_get_good_mask() != 0U &&
-		(camera_run_cam_get_good_mask() | camera_run_des_get_good_mask()) == 0U) {
+		(camera_run_cam_get_good_mask() | camera_run_des_get_good_mask()) == 0) {
 		cam_info("camera txser already init global config\n");
 		return RET_OK;
 	}
@@ -352,6 +352,7 @@ static void camera_addition_deinit(void)
  * @callergraph
  * @design
  */
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t camera_addition_start(int32_t camera_index)
 {
 	int32_t ret = RET_OK;
@@ -379,6 +380,7 @@ int32_t camera_addition_start(int32_t camera_index)
  * @callergraph
  * @design
  */
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t camera_addition_stop(int32_t camera_index)
 {
 	int32_t ret = RET_OK;
@@ -719,9 +721,9 @@ static int32_t camera_run_cam_partial_out(int32_t camera_index)
 	cam->partial_mask &= ~BIT(camera_index);
 	cam->partial_cnt--;
 	par = &cam->partial[camera_index];
-	memset(par, 0, sizeof(camera_partial_t));
 	cam_info("camera%d %s out partial %u\n", camera_index, (par->cam_handle != NULL) ?
 		par->cam_handle->cam_config.name : "unknown", cam->partial_cnt);
+	memset(par, 0, sizeof(camera_partial_t));
 	camera_mutex_unlock(&cam->handle_mutex);
 
 	camera_debug_call_camo((uint32_t)camera_index);
@@ -1135,7 +1137,7 @@ int32_t camera_run_cam_port_bind(int32_t camera_port, camera_handle_st *hcam)
 
 	camera_mutex_lock(&cam->handle_mutex);
 	camera_index = hcam->camera_index;
-	if ((camera_port < 0) || (camera_port >= CAM_CONFIG_CAMERA_MAX)) {
+	if ((camera_index < 0) || (camera_index >= CAM_CONFIG_CAMERA_MAX)) {
 		cam_err("camera port%d not inited\n", camera_port);
 		camera_mutex_unlock(&cam->handle_mutex);
 		return -HBN_STATUS_CAM_NOT_INITIALIZED;
@@ -1353,6 +1355,7 @@ int32_t camera_run_cam_get_all(int32_t camera_index, int32_t *p_in, int32_t *p_g
  * @callergraph
  * @design
  */
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t camera_run_cam_get_pre(int32_t camera_index, camera_handle_st *hcam,
 			sensor_info_t **p_sen_if, calib_info_t **p_cal_if)
 {
@@ -1392,6 +1395,7 @@ int32_t camera_run_cam_get_pre(int32_t camera_index, camera_handle_st *hcam,
  * @callergraph
  * @design
  */
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 uint32_t camera_run_cam_get_good_mask(void)
 {
 	uint32_t ret;
@@ -1727,6 +1731,7 @@ int32_t camera_run_des_get_all(int32_t deserial_index, int32_t *p_in, int32_t *p
  * @callergraph
  * @design
  */
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 uint32_t camera_run_des_get_good_mask(void)
 {
 	uint32_t ret;
@@ -2008,6 +2013,7 @@ int32_t camera_run_txs_get(int32_t txser_index, int32_t *p_good,
  * @callergraph
  * @design
  */
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 uint32_t camera_run_txs_get_good_mask(void)
 {
 	uint32_t ret;
@@ -2152,6 +2158,7 @@ int32_t camera_run_set_event_callback(camera_handle_st *hcam, void (*event_callb
  * @callergraph
  * @design
  */
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t camera_run_send_event(int32_t camera_index, uint32_t event_type, uint32_t module_id,
 			uint32_t event_id, uint32_t status)
 {
@@ -2357,6 +2364,7 @@ int32_t camera_run_reset(camera_handle_st *hcam)
  * @callergraph
  * @design
  */
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t camera_run_reset_by_index(int32_t camera_index)
 {
 	int32_t ret = RET_OK;
@@ -2451,6 +2459,7 @@ static int32_t camera_run_reset_ipi(camera_handle_st *hcam, uint32_t ipi_enable)
  * @callergraph
  * @design
  */
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t camera_run_reset_ipi_by_index(int32_t camera_index, uint32_t ipi_enable)
 {
 	int32_t ret = RET_OK;
@@ -3442,6 +3451,7 @@ int32_t camera_detach_from_deserial(camera_handle_st *hcam)
 int32_t camera_attach_txser_to_vin(txser_handle_st *htxs, camera_txs_csi_t csi, vpf_handle_t vin_fd)
 {
 	int32_t ret = RET_OK;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	uint32_t link_map;
 	uint32_t i, csi_only = 1, txs_first = 0;
 	txser_info_t *txs_if = NULL;
@@ -3496,7 +3506,7 @@ int32_t camera_attach_txser_to_vin(txser_handle_st *htxs, camera_txs_csi_t csi, 
 		if ((htxs->txs_config.mipi_cfg != NULL) && (htxs->txs_config.mipi_cfg->bypass != NULL))
 			tx_index = htxs->txs_config.mipi_cfg->bypass->tx_index;
 		/* bus_select: 0-main bus should tx bypass, !0-second bus maybe des bypass:1-first,2-second */
-		if ((tx_index >= 0) || ((int32_t)htxs->txs_config.bus_select == 0)) {
+		if ((tx_index >= 0) || (htxs->txs_config.bus_select == 0U)) {
 			/* get vin attr for flow/rx/bus info */
 			ret = camera_vpf_get_vin_attr_tx(vin_fd, tx_index, &htxs->vin_attr);
 			if (ret < 0) {
@@ -3513,10 +3523,9 @@ int32_t camera_attach_txser_to_vin(txser_handle_st *htxs, camera_txs_csi_t csi, 
 				goto err_attach_txs_vin_unlock;
 			}
 		}
-
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_03
+		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7.01
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
 		txser_index = (int32_t)VIN_ATTR_TO_TXSER_INDEX(&htxs->vin_attr, htxs->txs_config.bus_select);
 		/* prepare plug in runtime get sensor_info to run */
 		ret = camera_run_txs_in(txser_index, htxs, &txs_if);
@@ -3528,6 +3537,8 @@ int32_t camera_attach_txser_to_vin(txser_handle_st *htxs, camera_txs_csi_t csi, 
 		}
 
 		/* bind ops for txser lib call */
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		ret = camera_txser_ops_bind(htxs, txs_if);
 		if (ret < 0) {
 			cam_err("txser%d %s bind ops error %d\n",
@@ -3599,8 +3610,13 @@ int32_t camera_attach_txser_to_vin(txser_handle_st *htxs, camera_txs_csi_t csi, 
 err_attach_txs_vin_detach:
 	camera_vpf_vin_detach_txser(vin_fd, txser_index, &htxs->mipi_to);
 err_attach_txs_vin_cdeinit:
-	if (txs_first != (uint32_t)0)
+	if (txs_first != (uint32_t)0) {
+#ifdef CAM_DIAG
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		cam_diag_txsnode_unregister_with_busnum(txs_if->index, txs_if->bus_num);
+#endif
 		camera_txser_deinit(txs_if);
+	}
 err_attach_txs_vin_out:
 	if ((csi_only != (uint32_t)0) || (txs_first != (uint32_t)0))
 		camera_run_txs_out(txser_index);
@@ -3633,6 +3649,7 @@ err_attach_txs_vin_unlock:
 int32_t camera_detach_txser_from_vin(txser_handle_st *htxs, camera_txs_csi_t csi)
 {
 	int32_t ret = RET_OK;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	uint32_t link_map;
 	uint32_t i, csi_only = 1;
 	char *tname;
@@ -3679,6 +3696,10 @@ int32_t camera_detach_txser_from_vin(txser_handle_st *htxs, camera_txs_csi_t csi
 			cam_err("txser%d %s get txser_info error %d\n",
 				txser_index, tname, ret);
 		} else {
+#ifdef CAM_DIAG
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			cam_diag_txsnode_unregister_with_busnum(txs_if->index, txs_if->bus_num);
+#endif
 			ret = camera_txser_deinit(txs_if);
 			if (ret < 0)
 				cam_err("txser%d %s deinit error %d\n",

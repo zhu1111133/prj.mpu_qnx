@@ -28,7 +28,7 @@ char g_vpm_config[PATH_MAX] = "no input vpm json";
 char g_bpu_hbm[PATH_MAX] = "no input bpu hbm file";
 int g_pym_save = 0;
 int g_codec_save = 0;
-int g_port_mask = 0;
+uint64_t g_port_mask = 0;
 int g_bpu_enable_mask = 0;
 int g_codec_enable_mask = 0;
 int g_loop_count = INT_MAX;
@@ -364,7 +364,7 @@ int vio_worker_func(uint32_t pipe_id, int loop_count)
 			goto err;
 		}
 		pthread_mutex_lock(&g_pym_lock);
-		bpu_dnn_process(pipe_id, img_info_bpu.addr[0], img_info_bpu.width, img_info_bpu.height);
+		bpu_dnn_process(pipe_id, img_info_bpu.addr[0], img_info_bpu.width, img_info_bpu.height, 0);
 		pthread_mutex_unlock(&g_pym_lock);
 		//vio_print_info("pipe(%u) bpu process done\n", pipe_id);
 	}

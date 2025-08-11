@@ -14,7 +14,12 @@
 #include "hb_vio_interface.h"
 #define LIB_VIO_PATH "libvio.so.1"
 
-#ifndef TEST_RECORDER_AUDIO
+
+#ifdef __QNX__
+/* Notes: use pcm file to test audio encoding. */
+#define TEST_RECORDER_AUDIO
+#else
+/* Notes: capture pcm data by tinyalsa to encoding. */
 #include <tinyalsa/pcm.h>
 #define LIB_TINYALSA_PATH "libtinyalsa.so"
 #endif

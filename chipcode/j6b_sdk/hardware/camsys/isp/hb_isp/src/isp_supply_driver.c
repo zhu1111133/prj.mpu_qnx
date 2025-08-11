@@ -21,6 +21,8 @@
 #include "module_ctrl.h"
 #include "hobot_sensor_iq_api.h"
 #include "pixel_consistency.h"
+#include "acamera_frontend_config.h"
+#include "system_chardev.h"
 
 isp_fw_ctx_t g_isp_fw_ctx = { 0 };
 
@@ -774,6 +776,7 @@ static int32_t isp_get_module_control(uint32_t hw_id, uint32_t slot_id, isp_modu
  */
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_02
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_03
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t isp_get_ae_statistics(uint32_t hw_id, uint32_t slot_id, isp_ae_time_statistics_t *ae_time_statistics)
 {
 	isp_ctx_t *p_isp_ctx = (isp_ctx_t *)HB_NULL;
@@ -891,6 +894,7 @@ static int32_t isp_release_ae_statistics(uint32_t hw_id, uint32_t slot_id, isp_s
  */
 //coverity[HIS_LEVEL:SUPPRESS]
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_04
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t isp_get_awb_statistics(uint32_t hw_id, uint32_t slot_id, isp_awb_time_statistics_t *awb_time_statistics)
 {
 	isp_ctx_t *p_isp_ctx = (isp_ctx_t *)HB_NULL;
@@ -3607,3 +3611,94 @@ void isp_cim_trans_raw_frameid(struct vio_node *vnode)
 	}
 }
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+void switch_crossbar(uint32_t hw_id, uint32_t switch_slot)
+{
+	isp_hw_ctx_t * p_hw_ctx = HB_NULL;
+	p_hw_ctx = isp_drv_get_hw_ctx(hw_id);
+	switch (switch_slot) {
+		case 0:
+			acamera_frontend_stream_crossbar_stream1_select_write(phy_addr_isp(hw_id), 1u);
+			acamera_frontend_stream_crossbar_stream1_source_write(phy_addr_isp(hw_id), 0u);
+			acamera_frontend_stream_crossbar_stream2_select_write(phy_addr_isp(hw_id), 0u);
+			acamera_frontend_stream_crossbar_stream2_source_write(phy_addr_isp(hw_id), 1u);
+			p_hw_ctx->passthru_checked_slot = 1u;
+			LOG(LOG_NOTICE, "[hw%d]Switch to slot0", hw_id);
+			break;
+		case 1:
+			acamera_frontend_stream_crossbar_stream1_select_write(phy_addr_isp(hw_id), 0u);
+			acamera_frontend_stream_crossbar_stream1_source_write(phy_addr_isp(hw_id), 1u);
+			acamera_frontend_stream_crossbar_stream2_select_write(phy_addr_isp(hw_id), 1u);
+			acamera_frontend_stream_crossbar_stream2_source_write(phy_addr_isp(hw_id), 0u);
+			p_hw_ctx->passthru_checked_slot = 0u;
+			LOG(LOG_NOTICE, "[hw%d]Switch to slot1", hw_id);
+			break;
+		default:
+			LOG(LOG_WARNING, "[hw%d]Invalid switch_slot, only suport 0,1", hw_id);
+			break;
+	}
+}
+
+int32_t isp_switch_crossbar(struct vio_node *vnode, uint32_t switch_slot)
+{
+	int32_t ret = 0;
+	uint32_t hw_id;
+	uint32_t slot_id;
+	uint32_t sched_slot;
+	uint32_t slot0_status, slot1_status;
+	uint32_t status;
+	int32_t iterations = 1* 100; //1ms
+	isp_hw_ctx_t * p_hw_ctx = HB_NULL;
+
+	ret = isp_get_hw_id_slot_id(vnode->flow_id, &hw_id, &slot_id);
+	if (HB_SUCCESS != ret) {
+		LOG(LOG_WARNING, "[S%d]isp_get_hw_id_slot_id failed", vnode->flow_id);
+		return ret;
+	}
+
+	p_hw_ctx = isp_drv_get_hw_ctx(hw_id);
+	if(p_hw_ctx == (isp_hw_ctx_t *)HB_NULL) {
+		LOG(LOG_WARNING, "[hw%d]p_hw_ctx is null", hw_id);
+		return HB_FAILURE;
+	}
+
+	if (p_hw_ctx->dual_passthru_flag == 0) {
+		LOG(LOG_WARNING, "[hw%d]Only dual passthru support switch crossbar", hw_id);
+		return HB_FAILURE;
+	}
+
+	if (passthru_delay != 0) {
+		LOG_PR_INFO("switch_slot delay %dms+++", passthru_delay);
+		while (passthru_delay) {
+			osal_mdelay(1);
+			passthru_delay--;
+		}
+		LOG_PR_INFO("switch_slot delay %dms---", passthru_delay);
+	}
+
+	while (iterations) {
+		status = acamera_frontend_mcfe_slot_status_read(phy_addr_isp(hw_id), p_hw_ctx->passthru_checked_slot);
+		if(status == 4u) {
+			break;
+		}
+		osal_udelay(10);
+		iterations--;
+	}
+
+	if (iterations == 0) {
+		sched_slot = acamera_frontend_mcfe_current_slot_read(phy_addr_isp(hw_id));
+		slot0_status = acamera_frontend_mcfe_slot_status_read(phy_addr_isp(hw_id), 0);
+		slot1_status = acamera_frontend_mcfe_slot_status_read(phy_addr_isp(hw_id), 1);
+		LOG(LOG_WARNING, "check status failed slot0_status=%d, slot1_status=%d, sched_slot=%d, switch_slot=%d",
+		    slot0_status, slot1_status, sched_slot, switch_slot);
+	}
+
+	sched_slot = acamera_frontend_mcfe_current_slot_read(phy_addr_isp(hw_id));
+	switch_crossbar(hw_id, sched_slot);
+	if (sched_slot != switch_slot) {
+		LOG(LOG_WARNING, "cim switch_slot%d mismatch isp sched_slot%d", switch_slot, sched_slot);
+		return HB_FAILURE;
+	}
+	return HB_SUCCESS;
+}
+#endif

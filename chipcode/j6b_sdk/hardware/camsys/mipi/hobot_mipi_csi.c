@@ -17,8 +17,10 @@
  * @ASIL{B}
  */
 
-
-
+#ifdef __linux__
+#include <linux/init.h>
+#include <linux/module.h>
+#endif
 #include "hobot_mipi_csi.h"
 #include "hobot_mipi_host_ops.h"
 #include "hobot_mipi_host_regs.h"
@@ -1116,7 +1118,6 @@ static void mipi_csi_rx_frame_drop(int32_t index, uint32_t ipi_mask)
 
 static void mipi_csi_rx_ipi_reset(int32_t index, uint32_t ipi_index)
 {
-
 	if ((g_csi.cim_cops != NULL) && (g_csi.cim_cops->cops != NULL) &&
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 		(((struct cim_interface_ops *)(g_csi.cim_cops->cops))->cim_mipi_reset_notify != NULL))
@@ -1268,6 +1269,7 @@ EXPORT_SYMBOL(hobot_mipi_csi_debug_setup); /* PRQA S 0307 */ /* EXPORT_SYMBOL ma
  */
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hobot_mipi_csi_module_init(void)
 {
 	int32_t ret;
@@ -1389,3 +1391,15 @@ void hobot_mipi_csi_module_exit(void)
 
 	mipi_info(NULL, "exit %d rx %d tx done\n", rx_num, tx_num);
 }
+#ifdef __linux__
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+late_initcall_sync(hobot_mipi_csi_module_init); /* PRQA S 0605 */ /* late_initcall_sync macro */
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+module_exit(hobot_mipi_csi_module_exit); /* PRQA S 0605 */ /* module_exit macro */
+MODULE_LICENSE("GPL"); /* PRQA S ALL */ /* linux macro */
+MODULE_AUTHOR("Lan Mingang <mingang.lan@horizon.ai>"); /* PRQA S ALL */ /* linux macro */
+MODULE_DESCRIPTION("HOBOT MIPI CSI Driver"); /* PRQA S ALL */ /* linux macro */
+#endif

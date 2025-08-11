@@ -76,6 +76,9 @@ osal_static void vin_cfg_info_print(vin_attr_t *vin_attr)
 		vpf_dbg("func.skip_nums (%u) \n", cim_attr->func.skip_nums);
 		vpf_dbg("func.hw_extract_m (%u) \n", cim_attr->func.hw_extract_m);
 		vpf_dbg("func.hw_extract_n (%u) \n", cim_attr->func.hw_extract_n);
+		vpf_dbg("func.skip_period_us (%u) \n", cim_attr->func.skip_period_us);
+		vpf_dbg("func.frame_duration_us (%u) \n", cim_attr->func.frame_duration_us);
+		vpf_dbg("func.time_phase_us (%u) \n", cim_attr->func.time_phase_us);
 	}
 
 	vpf_dbg("===cim_isp output info====\n");
@@ -220,6 +223,10 @@ osal_static void vin_json_parse_input_cfg(const cJSON *json, vin_attr_t *vin_att
 	p_func->skip_nums = (uint32_t)vpf_get_json_value(p_node_func, "skip_nums");
 	p_func->hw_extract_m = (uint32_t)vpf_get_json_value(p_node_func, "hw_extract_m");
 	p_func->hw_extract_n = (uint32_t)vpf_get_json_value(p_node_func, "hw_extract_n");
+	p_func->skip_period_us = (uint32_t)vpf_get_json_value(p_node_func, "skip_period_us");
+	p_func->frame_duration_us = (uint32_t)vpf_get_json_value(p_node_func, "frame_duration_us");
+	p_func->time_phase_us = (uint32_t)vpf_get_json_value(p_node_func, "time_phase_us");
+	p_func->sparate_frames_mode = (uint32_t)vpf_get_json_value_default(p_node_func, "sparate_frames_mode", 0);
 	p_func->lpwm_trig_sel = (uint32_t)vpf_get_json_value_default(p_node_func, "lpwm_trig_sel", (int32_t)LPWM_CHN_INVALID);
 
 	p_node_ddrin = cJSON_GetObjectItem(json, "ddr_in");
@@ -515,6 +522,7 @@ osal_static int32_t vin_lpwm_json_parse_cfg(const char *cfg_file, vin_attr_t *vi
 			lpwm_attr->lpwm_chn_attr[lpwm_chn].adjust_step);
 	}
 
+	cJSON_Delete(lpwm_node);
 	(void)fclose(vio_fp);
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free((void *)filebuf); /*PRQA S 5118*/
@@ -672,6 +680,7 @@ osal_static int32_t vin_vcon_json_parse_cfg(const char *cfg_file, vin_attr_t *vi
  * @design
  */
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t vin_node_parser_config(const void *root, void *vin_attr)
 {
 	int32_t ret = 0;

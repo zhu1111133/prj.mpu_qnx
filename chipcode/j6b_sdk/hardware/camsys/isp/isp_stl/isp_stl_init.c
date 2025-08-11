@@ -50,9 +50,9 @@ static void aid_fault_callback(uint32_t hw_id, uint8_t slot_id, aid_fault_t faul
 	LOG(LOG_NOTICE, "[hw%d]isp_fault = %d, name:%-64s", hw_id, fault, fault_status_to_str(fault));
 	#else
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
-	ret = isp_stl_diag_repot_fault(hw_id, (uint32_t)slot_id, fault, AID_MOD_INVALID);
+	ret = isp_stl_diag_report_fault(hw_id, (uint32_t)slot_id, fault, AID_MOD_INVALID);
 	if (ret != 0) {
-		LOG(LOG_ERR, "[hw%d]isp_stl_diag_repot_fault fail ret = %d, fault = %d\n", hw_id, ret,
+		LOG(LOG_ERR, "[hw%d]isp_stl_diag_report_fault fail ret = %d, fault = %d\n", hw_id, ret,
 		    fault); /*PRQA S 3335*/
 	}
 	#endif
@@ -91,9 +91,9 @@ static void aid_status_callback(uint32_t hw_id, aid_module_t module_id, aid_faul
 	}
 
 	if ((AID_MODSTATUS_TEST_DONE != status) && (AID_MODSTATUS_STARTED != status)) {
-		ret = isp_stl_diag_repot_fault(hw_id, ISP_INVAILD_VALUE, (uint32_t)status, module_id);
+		ret = isp_stl_diag_report_fault(hw_id, ISP_INVAILD_VALUE, (uint32_t)status, module_id);
 		if (ret != 0) {
-			LOG(LOG_ERR, "[hw%d]isp_stl_diag_repot_fault fail ret = %d, status = %d", hw_id, ret,
+			LOG(LOG_ERR, "[hw%d]isp_stl_diag_report_fault fail ret = %d, status = %d", hw_id, ret,
 			    status);
 		}
 	}

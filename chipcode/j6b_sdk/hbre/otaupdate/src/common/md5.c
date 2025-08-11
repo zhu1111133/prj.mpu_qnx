@@ -8,6 +8,7 @@
 #include <stdint.h>
 
 #include "md5.h"
+#include "ota_log.h"
 
 /*BUF used to calculate md5 of file or devices*/
 #define MD5_BUF_LEN (1048576U)
@@ -20,18 +21,28 @@ int MD5Dev(const char *filename, unsigned char hash[16], int32_t garbage)
 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	int	    file = 0;
 	ssize_t	    len;
-	struct stat file_stat;
 	off_t	    size_unread;
 	MD5_CTX mdContext;
+	int32_t		ret = 0;
 
 	if ((file = open(filename, O_RDONLY)) == -1)
 		return -1;
-	if (fstat(file, &file_stat) == -1) {
-		close(file);
-		return -1;
+	off_t size = lseek(file, 0, SEEK_END);
+	OTA_LOGINFO("%s size %ld, garbage %d\n", filename, size, garbage);
+	if (size < 0) {
+		ret = -1;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto  err_close;
 	}
-	size_unread = file_stat.st_size;
+
+	size_unread = size;
 	size_unread -= garbage;
+	if (lseek(file, 0, SEEK_SET)){
+		OTA_LOGERR("lseek error\n");
+		ret = -2;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_close;
+	}
 	MD5Init(&mdContext);
 	while (size_unread > 0 &&
 	       (len = read(file, buffer_md5dev,
@@ -44,8 +55,9 @@ int MD5Dev(const char *filename, unsigned char hash[16], int32_t garbage)
 	}
 	MD5Final(hash, &mdContext);
 
+err_close:
 	close(file);
-	return 0;
+	return ret;
 }
 
 /* get part of dev's md5 hash */

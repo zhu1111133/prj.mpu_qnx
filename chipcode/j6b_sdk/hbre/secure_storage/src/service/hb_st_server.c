@@ -26,12 +26,21 @@
 #include "hb_st_persistency.h"
 #include "hb_persist_list.h"
 #include "hb_key_manager.h"
-#include "ham_restart.h"
 
 #include <log.h>
 
-#define STORAGE_SOCKET_PATH	"/userdata/optee/storage_socket"	/**< socket used file path */
-#define USERINFO_FILE_PATH 	"/system/bin/userlist.txt"	/**< accecpt user list */
+#ifdef __QNX__
+#define STORAGE_SOCKET_PATH	"/userdata/optee/storage_socket"	        /**< socket used file path */
+#define USERINFO_FILE_PATH 	"/system/bin/userlist.txt"	                /**< accecpt user list */
+#define USERKEYLIST_FILE_PATH "/userdata/optee/userkeylist"             /**< userkey list */
+#define USERKEYLIST_TMP_FILE_PATH "/userdata/optee/userkeylist_tmp"     /**< userkey list */
+#endif
+#ifdef __linux__
+#define STORAGE_SOCKET_PATH	"/opt/storage_socket" 	            /**< socket used file path */
+#define USERINFO_FILE_PATH 	"/usr/bin/userlist.txt"	            /**< accecpt user list */
+#define USERKEYLIST_FILE_PATH "/run/userkeylist"                /**< userkey list */
+#define USERKEYLIST_TMP_FILE_PATH "/run/userkeylist_tmp"        /**< userkey list */
+#endif
 #define MAX_CONNECT 		36u		/**< max connect number */
 #define HB_ST_INVALID_DATA 	0xffffffff
 #define PAY_LOAD 		4096	/**< default key max length */
@@ -694,12 +703,12 @@ static int64_t hb_remove_userkeyid(pid_t pid)
 			if ((--userkeyinfo->counter) == 0) {
 				list_del(pos);
 				if (userkeyinfo->keyid_inited != 0) {
-					fpin = fopen("/userdata/optee/userkeylist", "r");
+					fpin = fopen(USERKEYLIST_FILE_PATH, "r");
 					if (fpin == NULL) {
 						pthread_mutex_unlock(&s_stUserPersitstListMutex);
 						return HB_PERSIST_ERROR_DELETE;
 					}
-					fpout = fopen("/userdata/optee/userkeylist_tmp", "w");
+					fpout = fopen(USERKEYLIST_TMP_FILE_PATH, "w");
 					if (fpout == NULL) {
 						fclose(fpin);
 						pthread_mutex_unlock(&s_stUserPersitstListMutex);
@@ -712,7 +721,7 @@ static int64_t hb_remove_userkeyid(pid_t pid)
 					}
 					fclose(fpin);
 					fclose(fpout);
-					if(rename("/userdata/optee/userkeylist_tmp", "/userdata/optee/userkeylist") != 0) {
+					if(rename(USERKEYLIST_TMP_FILE_PATH, USERKEYLIST_FILE_PATH) != 0) {
 						ALOGE("rename failed\n");
 						pthread_mutex_unlock(&s_stUserPersitstListMutex);
 						return HB_PERSIST_ERROR_DELETE;
@@ -752,7 +761,7 @@ static bool hb_st_connect_import_key(st_msg_t *msg, st_msg_t *st_sendmsg, user_p
 	int64_t ret;
 	FILE *fp;
 
-	fp = fopen("/userdata/optee/userkeylist", "a");
+	fp = fopen(USERKEYLIST_FILE_PATH, "a");
 	if (fp == NULL) {
 		ALOGE("%s:%d open file failed\n", __func__, __LINE__);
 		st_sendmsg->ret = HB_PERSIST_ERROR_IMPORTKEY;
@@ -1432,7 +1441,7 @@ inline static int64_t hb_st_free_userkey()
 	int32_t ret;
 
 	pthread_mutex_lock(&s_stUserPersitstListMutex);
-	fp = fopen("/userdata/optee/userkeylist", "r");
+	fp = fopen(USERKEYLIST_FILE_PATH, "r");
 	if (fp == NULL) {
 		pthread_mutex_unlock(&s_stUserPersitstListMutex);
 		return HB_PERSIST_OK;
@@ -1441,7 +1450,7 @@ inline static int64_t hb_st_free_userkey()
 		hb_st_key_invalidate(keyid);
 	}
 	fclose(fp);
-	ret = remove("/userdata/optee/userkeylist");
+	ret = remove(USERKEYLIST_FILE_PATH);
 	pthread_mutex_unlock(&s_stUserPersitstListMutex);
 	if (ret != 0) {
 		return -1;
@@ -1548,13 +1557,6 @@ int main(int argc, char *argv[])
 	int64_t ret;
 	uint32_t i = 0;
 	static int32_t s_Clientfd[MAX_CONNECT] = {0};
-
-    /* ret = ham_server_restart("hb_st_server", "hb_st_server");
-     * if (ret < 0) {
-     *     ALOGE("%s:%d inited fail\n", __func__, __LINE__);
-     *     //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-     *     goto err_exit;
-	 * } */
 
 	ret = hb_st_server_init(&server_fd);
 	if (ret < 0) {

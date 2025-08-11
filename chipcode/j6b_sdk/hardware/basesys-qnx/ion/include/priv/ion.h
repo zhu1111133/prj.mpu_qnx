@@ -38,7 +38,6 @@
 #include "kref.h"
 #include "sizes.h"
 #include "bitops.h"
-#include "bug.h"
 #include "scatterlist.h"
 #include "util.h"
 #include "mm_types.h"
@@ -743,6 +742,7 @@ void ion_device_destroy(struct ion_device *dev);
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
 struct ion_client *ion_client_create(struct ion_device *dev,
 				     const char *name);
 
@@ -762,6 +762,7 @@ struct ion_client *ion_client_create(struct ion_device *dev,
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
 void ion_client_destroy(struct ion_client *client);
 
 /**
@@ -787,6 +788,7 @@ void ion_client_destroy(struct ion_client *client);
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
 struct ion_handle *ion_alloc(struct ion_client *client, size_t len,
 			     size_t align, unsigned int heap_id_mask,
 			     unsigned int flags);
@@ -808,6 +810,7 @@ struct ion_handle *ion_alloc(struct ion_client *client, size_t len,
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
 void ion_free(struct ion_client *client, struct ion_handle *handle);
 
 /**
@@ -832,6 +835,7 @@ void ion_free(struct ion_client *client, struct ion_handle *handle);
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
 int ion_phys(struct ion_client *client, int handle_id, phys_addr_t *addr, size_t *len);
 
 /**
@@ -854,6 +858,7 @@ int ion_phys(struct ion_client *client, int handle_id, phys_addr_t *addr, size_t
  * @design
  */
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
 void *ion_map_kernel(struct ion_client *client, struct ion_handle *handle);
 
 /**
@@ -874,6 +879,7 @@ void *ion_map_kernel(struct ion_client *client, struct ion_handle *handle);
  * @design
  */
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
 void ion_unmap_kernel(struct ion_client *client, struct ion_handle *handle);
 
 /**
@@ -894,6 +900,7 @@ void ion_unmap_kernel(struct ion_client *client, struct ion_handle *handle);
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
 int ion_check_in_heap_carveout(phys_addr_t start, size_t size);
 
 /**
@@ -908,6 +915,7 @@ size_t hobot_get_heap_size(uint32_t heap_id);
  * @handle:    the handle
  */
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
 int ion_share_dma_buf_fd(struct ion_client *client, struct ion_handle *handle);
 
 /**
@@ -915,6 +923,7 @@ int ion_share_dma_buf_fd(struct ion_client *client, struct ion_handle *handle);
  * @client:    the client
  * @fd:        the fd
  */
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
 struct ion_handle *ion_import_dma_buf(struct ion_client *client, int fd);
 
 /**
@@ -936,8 +945,10 @@ struct ion_handle *ion_import_dma_buf(struct ion_client *client, int fd);
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
 int64_t ion_flag_to_hbmem_flag(uint32_t ion_flag, uint32_t heap_id_mask, int64_t pool_flag, int64_t prot);
 
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
 struct ion_handle *ion_handle_get_by_id_nolock(struct ion_client *client, int id);
 
 int ion_handle_put(struct ion_handle *handle);
@@ -961,6 +972,7 @@ int ion_handle_put(struct ion_handle *handle);
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
 struct ion_handle *ion_import_dma_buf_with_shareid(struct ion_client *client, int32_t share_id);
 
 /**
@@ -978,6 +990,7 @@ struct ion_handle *ion_import_dma_buf_with_shareid(struct ion_client *client, in
  * @design
  */
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
 struct ion_device *hobot_ion_get_ion_device(void);
 
 #ifdef CONFIG_HOBOT_IOMMU
@@ -1022,6 +1035,7 @@ struct hb_mem_ctx {
 	ion_user_handle_t share_handle;
 	struct ion_buffer *share_buffer;
 };
+int32_t ion_get_all_heap_size(uint64_t *heap_size, int32_t num);
 
 struct hb_mem_attr{
 	struct _iofunc_attr attr_base;

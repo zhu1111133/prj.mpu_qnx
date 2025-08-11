@@ -1,0 +1,47 @@
+Introduction
+=====================================================================
+This user manual aims to provide relevant information about the Crypto driver, including features, configuration parameters, APIs, and integration guidance.
+
+The Crypto driver is implemented based on AUTOSAR standards and is tailored for the Horizon J6X chip.
+
+Scope
+---------------------------------------------------------------------
+This document primarily addresses the following Crypto-related topics:
+
+- Crypto CAN driver file structure.
+- Configuration of Crypto driver parameters.
+- Description of Crypto driver APIs.
+- Integration guidance.
+
+Abbreviations
+---------------------------------------------------------------------
++--------------+-----------------------------------+
+| Term/Acronym |  Definition & Abbreviated Terms   |
++==============+===================================+
+| Crypto       | Crypto Driver                     |
++--------------+-----------------------------------+
+| ECU          | Electric Control Unit             |
++--------------+-----------------------------------+
+| MCU          | Microcontroller Unit              |
++--------------+-----------------------------------+
+| API          | Application Programming Interface |
++--------------+-----------------------------------+
+| MCAL         | Microcontroller Abstraction Layer |
++--------------+-----------------------------------+
+
+References
+---------------------------------------------------------------------
++-----+----------------------------------+--------+---------+
+| No. |              Title               | Author | Version |
++=====+==================================+========+=========+
+| 1   | List of Basic Software Modules   |        | R4.4.0  |
+|     | AUTOSAR_TR_BSWModuleList.pdf     |        |         |
++-----+----------------------------------+--------+---------+
+| 2   | Specification of Standard Types, |        | R4.4.0  |
+|     |                                  |        |         |
+|     | AUTOSAR_SWS_StandardTypes.pdf    |        |         |
++-----+----------------------------------+--------+---------+
+| 3   | Specification of Crypto Driver,  |        | R4.4.0  |
+|     |                                  |        |         |
+|     | AUTOSAR_SWS_CryptoDriver.pdf     |        |         |
++-----+----------------------------------+--------+---------+

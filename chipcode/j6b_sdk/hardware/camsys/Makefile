@@ -32,7 +32,11 @@ obj-$(CONFIG_HOBOT_MIPI_CSI) += mipi/
 obj-$(CONFIG_HOBOT_VIO_JPLUS) += idu/
 
 ifneq ($(CONFIG_HOBOT_VIO_STL),)
+ifeq ($(CONFIG_ARCH_HOBOT_SOC_SIGIE), y)
 obj-y += stl/cim_stl/
+else
+obj-y += stl/cim_stl_v2/
+endif
 obj-y += stl/gdc_stl/
 obj-y += stl/pym_stl/
 obj-y += stl/stitch_stl/

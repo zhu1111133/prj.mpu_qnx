@@ -17,6 +17,7 @@ extern int32_t gpio_show_list(char *name);
         exit(EXIT_FAILURE); \
     }
 
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 static int configure_gpio(uint32_t gpio_num, int direction, int value) {
     int ret;
 
@@ -52,6 +53,7 @@ static int configure_gpio(uint32_t gpio_num, int direction, int value) {
     return 0;
 }
 
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 static int query_gpio(uint32_t gpio_num) {
     int ret, value;
 
@@ -80,12 +82,14 @@ static int query_gpio(uint32_t gpio_num) {
 
 static void gpio_irq_callback(void *arg)
 {
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
     int32_t gpio_num = *(int32_t *)arg;
     printf("%d gpio_irq callback\n", gpio_num);
 }
 
 
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 static int interrupt_gpio_unregister(uint32_t gpio_num, int index)
 {
     printf("unregsiter irq gpio%d_%d_irq\n", gpio_num, index);
@@ -93,6 +97,7 @@ static int interrupt_gpio_unregister(uint32_t gpio_num, int index)
     return 0;
 }
 
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 static int interrupt_gpio(uint32_t gpio_num, int mode)
 {
     int ret;
@@ -174,6 +179,7 @@ int main(int argc, char *argv[]) {
         }
     }
 
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 //coverity[misra_c_2012_rule_21_7_violation:SUPPRESS], ## violation reason SYSSW_V_21.7_01
         uint32_t gpio_num = (uint32_t)atoi(argv[2]);
 

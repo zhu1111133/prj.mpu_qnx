@@ -19,6 +19,9 @@
 #include <sdhci.h>
 #include <reset.h>
 #include "hobot_mmc_pinmux.h"
+#ifdef CONFIG_MMC_SDHCI_HOBOT_PHY_SUPPORTS
+#include "hobot-sdhci-phy.h"
+#endif
 
 /* HRS - Host Register Set (specific to Cadence) */
 #define SDHCI_HOBOT_HRS04                       0x10        /* PHY access port */
@@ -39,6 +42,7 @@
 #define   SDHCI_HOBOT_HRS06_MODE_MMC_HS200      0x4
 #define   SDHCI_HOBOT_HRS06_MODE_MMC_HS400      0x5
 #define   SDHCI_HOBOT_HRS06_MODE_MMC_HS400ES    0x6
+#define   SDHCI_HOBOT_HRS06_MODE_MMC_LEGACY     0x7
 
 /* PHY */
 #define SDHCI_HOBOT_PHY_DLY_SD_HS               0x00
@@ -73,7 +77,7 @@ struct sdhci_hobot_phy_cfg {
 
 static struct sdhci_hobot_phy_cfg sdhci_hobot_phy_cfgs[] = {
 	{ "cdns,phy-input-delay-sd-highspeed", SDHCI_HOBOT_PHY_DLY_SD_HS, },
-	{ "cdns,phy-input-delay-legacy", SDHCI_HOBOT_PHY_DLY_SD_DEFAULT, },
+	{ "cdns,phy-input-delay-legacy", SDHCI_HOBOT_PHY_DLY_EMMC_LEGACY, },
 	{ "cdns,phy-input-delay-sd-uhs-sdr12", SDHCI_HOBOT_PHY_DLY_UHS_SDR12, },
 	{ "cdns,phy-input-delay-sd-uhs-sdr25", SDHCI_HOBOT_PHY_DLY_UHS_SDR25, },
 	{ "cdns,phy-input-delay-sd-uhs-sdr50", SDHCI_HOBOT_PHY_DLY_UHS_SDR50, },
@@ -209,38 +213,10 @@ static void sdhci_hobot_writeb(struct sdhci_host *host, u8 val, int reg)
 }
 #endif
 
-#define MMC_RESET_REG 0x39010014
-#define MMC_RESET_BIT 19
-#define MMC_PERI_RST_O 0x36010040
-#define MMC_PERI_RST_O_BIT 2
 #if CONFIG_IS_ENABLED(TARGET_EVM)
 static int sdhci_hobot_peripheral_reset(struct udevice *dev)
 {
-//	u32 val;
-
-	/* reset sd main */
-//	val = readl(MMC_RESET_REG);
-	/* set reset assert */
-//	val |= (1 << MMC_RESET_BIT);
-//	writel(val, MMC_RESET_REG);
-
-//	udelay(2000);
-
-	/* set reset deassert */
-//	val &= ~(1 << MMC_RESET_BIT);
-//	writel(val, MMC_RESET_REG);
-
-	/* reset peri_rst_o */
-//	val = readl(MMC_PERI_RST_O);
-	/* set reset assert */
-//	val |= (1 << MMC_PERI_RST_O_BIT);
-//	writel(val, MMC_PERI_RST_O);
-
-//	udelay(5000);
-
-	/* set reset deassert */
-//	val &= ~(1 << MMC_PERI_RST_O_BIT);
-//	writel(val, MMC_PERI_RST_O);
+#ifndef CONFIG_MMC_SDHCI_HOBOT_DISABLE_PERI_RST
 	int ret;
 	struct sdhci_hobot_plat *plat = dev_get_plat(dev);
 
@@ -258,7 +234,7 @@ static int sdhci_hobot_peripheral_reset(struct udevice *dev)
 	if (ret) {
 		return -ret;
 	}
-
+#endif
 
 	return 0;
 }
@@ -357,7 +333,7 @@ static void sdhci_hobot_set_control_reg(struct sdhci_host *host)
 	 * U-Boot does not support timing.  Use the clock frequency instead.
 	 */
 	if (clock <= 26000000) {
-		mode = SDHCI_HOBOT_HRS06_MODE_SD; /* use this for Legacy */
+		mode = SDHCI_HOBOT_HRS06_MODE_MMC_LEGACY; /* use this for Legacy */
 	} else if (clock <= 52000000) {
 		if (mmc->ddr_mode)
 			mode = SDHCI_HOBOT_HRS06_MODE_MMC_DDR;
@@ -454,6 +430,24 @@ static int sdhci_hobot_execute_tuning(struct mmc *mmc, u8 opcode)
 }
 #endif
 
+static int sdhci_hobot_execute_training(struct mmc *mmc)
+{
+#ifdef CONFIG_MMC_SDHCI_HOBOT_PHY_SUPPORTS
+	int ret = 0;
+	struct sdhci_hobot_phy this_phy;
+	struct udevice *dev = mmc->dev;
+	struct sdhci_hobot_plat *plat = dev_get_plat(dev);
+
+	this_phy.hrs_addr = plat->hrs_addr;
+	this_phy.mmc = mmc;
+	ret = sdhci_hobot_phy_execute_training(&this_phy);
+
+	return ret;
+#else
+	return 0;
+#endif
+}
+
 static const struct sdhci_ops sdhci_hobot_ops = {
 #ifndef CONFIG_TARGET_VIRT
 	.read_l = sdhci_hobot_readl,
@@ -467,6 +461,7 @@ static const struct sdhci_ops sdhci_hobot_ops = {
 #ifdef MMC_SUPPORTS_TUNING
 	.platform_execute_tuning = sdhci_hobot_execute_tuning,
 #endif
+	.platform_execute_training = sdhci_hobot_execute_training,
 };
 
 
@@ -490,7 +485,13 @@ static void sdhci_hobot_pinmux_init(struct udevice *dev, const struct pinreg *pi
 {
     // Function and control
 	// just feat for emmc
+#ifndef CONFIG_MMC_SDHCI_HOBOT_DISABLE_POWERMODE_SET
+#if defined(CONFIG_HOBOT_J6B)
+	set_pinctrl_powermode_reg(POWER_MODE_MMC_1_V_8);
+#else
 	set_pinctrl_powermode_reg(POWER_MODE_1_V_8);
+#endif
+#endif
     for (int i = 0; i < npins; i++) {
         if (is_mux)
             set_pinctrl_func_reg(pins[i].func, pins[i].pmux_addr);
@@ -503,26 +504,6 @@ static void sdhci_hobot_pinmux_init(struct udevice *dev, const struct pinreg *pi
 #endif
 }
 
-#if CONFIG_IS_ENABLED(TARGET_FPGA)
-#define SYSINFO_ADDR 0x23200060
-static s32 hb_get_subsys_state(void)
-{
-	s32 ret = 0;
-	u32 sysinfo;
-
-	sysinfo = readl(SYSINFO_ADDR);
-	printf("get sysinfo: %#08x \n", sysinfo);
-	if ((sysinfo & BIT(4)) == 0) {
-		printf("peri-sys ON\n");
-		ret = 0;        //peri-sys ON
-	} else {
-		printf("peri-sys OFF\n");
-		ret = -1;       //peri_sys OFF
-	}
-	return ret;
-}
-#endif
-
 static int sdhci_hobot_probe(struct udevice *dev)
 {
 	DECLARE_GLOBAL_DATA_PTR;
@@ -531,11 +512,6 @@ static int sdhci_hobot_probe(struct udevice *dev)
 	struct sdhci_host *host = dev_get_priv(dev);
 	fdt_addr_t base;
 	int ret;
-
-#if CONFIG_IS_ENABLED(TARGET_FPGA)
-	if (hb_get_subsys_state() != 0)
-		return -ENODEV;
-#endif
 
 	base = dev_read_addr(dev);
 	if (base == FDT_ADDR_T_NONE)

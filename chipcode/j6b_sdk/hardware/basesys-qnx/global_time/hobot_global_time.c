@@ -35,6 +35,47 @@ struct hb_systime {
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 long simple_strtol(const char *cp, char **endp, unsigned int base);
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+static void __iomem *hw_ts_sel_reg = NULL;
+static void __iomem *gmac_index_sel_reg = NULL;
+
+/*set CIM hw ts type to be rtc or gmac*/
+static void hb_set_hwts_src(int32_t index){
+    uint32_t val;
+    if((int32_t)GLOBAL_TIME_RTC == index)
+    {
+        /*select RTC to be hw timestamp src of CIM*/
+        val = readl(hw_ts_sel_reg);
+        val &= ~0x1U;
+        writel(val, hw_ts_sel_reg);
+    }
+    else if ((int32_t)GLOBAL_TIME_PHC == index)
+    {
+        /*select gmac phc to be hw timestamp src of CIM*/
+        val = readl(hw_ts_sel_reg);
+        val |= 0x1U;
+        writel(val, hw_ts_sel_reg);
+    }
+    else
+    {
+        ; /*do nothing*/
+    }
+}
+
+/*set gmac index. range:0~1*/
+static void hb_set_gmac_index(int32_t index){
+    uint32_t val;
+    if(index > 1)/*gmac:0~1*/
+    {
+        return;
+    }
+    val = readl(gmac_index_sel_reg);
+    val &= ~0x1U;
+    val |= ((uint32_t)index & 0x1U);
+    writel(val, gmac_index_sel_reg);
+}
+#endif
+
 static int32_t hobot_get_global_time_type(uint32_t *global_time_type)
 {
 	if (g_systime == NULL)
@@ -71,6 +112,11 @@ static ssize_t hb_globaltime_store(struct device *dev,
 		int32_t val = (int32_t)simple_strtol(buf, NULL, 10);
 		if (val >= (int32_t)0 && val < (int32_t)GLOBAL_TIME_NUM) {
 			systime->globaltime = (uint32_t)val;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+			if ((int32_t)GLOBAL_TIME_PHC == val || (int32_t)GLOBAL_TIME_RTC == val){
+			    hb_set_hwts_src((uint32_t)val);
+			}
+#endif
 			osal_pr_info("set globaltime:%d\n", val);
 		} else {
 			osal_pr_err("globaltime value invalid\n");
@@ -100,6 +146,9 @@ static ssize_t hb_phcindex_store(struct device *dev,
 		int32_t val = (int32_t)simple_strtol(buf, NULL, 10);
 		if (val >= (int32_t)0) {
 			systime->phc_index = (uint32_t)val;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+			hb_set_gmac_index((uint32_t)val);
+#endif
 			osal_pr_info("set phc index:%d\n", val);
 		} else {
 			osal_pr_err("phc index value invalid\n");
@@ -194,6 +243,9 @@ static int32_t hb_globaltime_probe(struct platform_device *pdev)
 	uint32_t phc_index;
 	int32_t ret;
 	struct device_node *np = pdev->dev.of_node;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	struct resource *res;
+#endif
 
 	osal_pr_info("Probe globaltime\n");
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
@@ -214,6 +266,24 @@ static int32_t hb_globaltime_probe(struct platform_device *pdev)
 	}
 	dev_set_drvdata(&pdev->dev, systime);
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	hw_ts_sel_reg = (void *)mmap_device_io(res->end - res->start, (uint64_t)res->start);
+	if (IS_ERR(hw_ts_sel_reg)) {
+		ret = (int32_t)PTR_ERR(hw_ts_sel_reg);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto fail;
+	}
+
+	res = platform_get_resource(pdev, IORESOURCE_MEM, 1);
+	gmac_index_sel_reg = (void *)mmap_device_io(res->end - res->start, (uint64_t)res->start);
+	if (IS_ERR(gmac_index_sel_reg)) {
+		ret = (int32_t)PTR_ERR(gmac_index_sel_reg);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto fail;
+	}
+#endif
+
 	ret = of_property_read_u32(np, "globaltime", &globaltime);
 	if (ret != 0) {
 		osal_pr_err("Failed to parse globaltime\n");
@@ -227,6 +297,9 @@ static int32_t hb_globaltime_probe(struct platform_device *pdev)
 		goto fail;
 	}
 	systime->globaltime = globaltime;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	hb_set_hwts_src((int32_t)globaltime);
+#endif
 	ret = of_property_read_u32(np, "phc-index", &phc_index);
 	if (ret != 0) {
 		osal_pr_err("Failed to parse phc index\n");
@@ -234,6 +307,9 @@ static int32_t hb_globaltime_probe(struct platform_device *pdev)
 		goto fail;
 	}
 	systime->phc_index = phc_index;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	hb_set_gmac_index((int32_t)phc_index);
+#endif
 
 	ret = sysfs_create_group(&pdev->dev.kobj, &hb_globaltime_dev_attgrp);
 	if (ret != 0) {

@@ -52,7 +52,6 @@ static int32_t camera_txser_extra_mode_max(const camera_module_t *module)
 {
 	int32_t i = 0;
 	txser_emode_type_t *emode;
-
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 	if (!CAMERA_MODULE_CHECK_VALID(module))
 		return -HBN_STATUS_CAM_NOT_PERM;
@@ -258,6 +257,7 @@ int32_t camera_txser_ops_bind(txser_handle_st *htxs, txser_info_t *txs_if)
 
 	if ((htxs == NULL) || (txs_if == NULL))
 		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	camera_debug_hcall_ri(htxs);
 	cam_dbg("txser %s ops bind\n", htxs->txs_config.name);
 
@@ -304,9 +304,8 @@ int32_t camera_txser_config_parse(txser_handle_st *htxs, txser_info_t *txs_if)
 	vin = &htxs->vin_attr;
 	vcon = &vin->vcon_attr;
 	cam_dbg("txser %s 0x%02x config parse\n", cfg->name, cfg->addr);
-
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7.01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	txs_if->index = (uint32_t)VIN_ATTR_TO_TXSER_INDEX(vin, cfg->bus_select);
 	txs_if->bus_type = I2C_BUS;
 	if ((cfg->bus_select == 0U) && (((uint32_t)vcon->attr_valid & VCON_ATTR_V_BUS_MAIN) != 0U)) {
@@ -397,9 +396,16 @@ int32_t camera_txser_config_parse(txser_handle_st *htxs, txser_info_t *txs_if)
 	txs_if->txser_attr = cfg->flags;
 	/* default disable diag gpio: ser? */
 	diag_gpio_disable = camera_env_get_ulong(CAMENV_DIAG_GPIO_DISABLE, 0U);
-
-	vg_errb = (uint32_t)((cfg->bus_select > 1U) ? VGPIO_OTH_3 : VGPIO_SER_ERRB);
-	vg_lock = (uint32_t)((cfg->bus_select > 1U) ? VGPIO_OTH_2 : VGPIO_SER_LOCK);
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	vg_errb = (cfg->bus_select > 1U) ? VGPIO_OTH_3 : VGPIO_SER_ERRB;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	vg_lock = (cfg->bus_select > 1U) ? VGPIO_OTH_2 : VGPIO_SER_LOCK;
+	for (i = 0; i < (int32_t)TXS_GPIO_MAX; i++) {
+		if (cfg->gpio_mfp[i] < (uint8_t)CAMERA_TXS_MFPMAX)
+			txs_if->txser_gpio[i] = (int32_t)cfg->gpio_mfp[i];
+		else
+			txs_if->txser_gpio[i] = -1;
+	}
 	/*parse errb/lock gpio*/
 	if (txs_if->txser_gpio[TXS_ERRB_GPIOARR_INDEX] == 0)
 		txs_if->txser_gpio[TXS_ERRB_GPIOARR_INDEX] = -1;
@@ -462,9 +468,9 @@ int32_t camera_txser_csi_attr_parse(txser_handle_st *htxs, txser_info_t *txs_if,
 	if ((htxs == NULL) || (txs_if == NULL) || (mipi_to == NULL))
 		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
 	cfg = &htxs->txs_config;
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7.01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
 	tindex = (int32_t)VIN_ATTR_TO_TXSER_INDEX(&htxs->vin_attr, cfg->bus_select);
 	tname = cfg->name;
 
@@ -569,9 +575,10 @@ static int32_t camera_txser_power(txser_info_t *txs_if, int32_t on)
 	ret = camera_run_txs_get((int32_t)txs_if->index, NULL, &htxs, NULL);
 	if ((ret < 0) || (htxs == NULL))
 		return ret;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	camera_debug_call_txsi(txs_if->index);
 
-	is_sec = ((int32_t)htxs->txs_config.bus_select > 1) ? 1 : 0;
+	is_sec = (htxs->txs_config.bus_select > 1U) ? 1 : 0;
 	ret = camera_vpf_vin_get_gpio(&htxs->vin_attr, txs_if->gpio_enable, txs_if->gpio_levels,
 			((is_sec != 0) ? VGPIO_OTH_0: VGPIO_SER_PWREN), &pwren, &pwren_level);
 	if (ret < 0) {
@@ -647,6 +654,7 @@ static int32_t camera_txser_reset(txser_info_t *txs_if)
 	ret = camera_run_txs_get((int32_t)txs_if->index, NULL, &htxs, NULL);
 	if ((ret < 0) || (htxs == NULL))
 		return ret;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	camera_debug_call_txsi(txs_if->index);
 
 	is_sec = ((int32_t)htxs->txs_config.bus_select > 1) ? 1 : 0;
@@ -673,6 +681,7 @@ static int32_t camera_txser_reset(txser_info_t *txs_if)
 			txs_if->index, txs_if->txser_name, pwdn, 1 - level, ret);
 		return ret;
 	}
+	camera_sys_msleep(txs_if->reset_delay);
 
 	camera_debug_call_txso(txs_if->index);
 	return ret;

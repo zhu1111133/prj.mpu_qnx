@@ -81,6 +81,7 @@ void gdc_set_drvdata(struct hobot_gdc_dev *gdc)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 void gdc_set_clk_enable(struct hobot_gdc_dev *gdc, u32 enable)
 {
 	if (enable == 1u)
@@ -170,7 +171,6 @@ static s32 gdc_video_get_attr(struct vio_video_ctx *vctx, unsigned long arg)
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],  ## violation reason SYSSW_V_11.6_02
 	copy_ret = osal_copy_to_app((void __user *) arg,
 		(void *)&subdev->gdc_setting, sizeof(gdc_settings_t));
-
 	if (copy_ret != 0u) {
 		vio_err("%s: failed to copy from user, ret = %lld\n", __func__, copy_ret);
 		return -EFAULT;
@@ -204,6 +204,7 @@ static s32 gdc_video_set_attr_ex(struct vio_video_ctx *vctx, unsigned long arg)
 	struct gdc_subdev *subdev;
 	struct vio_subdev *vdev;
 	gdc_settings_t gdc_setting;
+	uint32_t uv_size_divisor = 2u;
 
 	vdev = vctx->vdev;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
@@ -219,13 +220,13 @@ static s32 gdc_video_set_attr_ex(struct vio_video_ctx *vctx, unsigned long arg)
 	}
 	vio_dbg("vdev->id :%d", vdev->id);
 
-	if (vdev->id == VNODE_ID_SRC) {
-		if (subdev->dynamic_update == 1u) {
-			vio_err("[%s][C%d] %s: last config not update, can't set again, please check",
-				vctx->name, vctx->ctx_id, __func__);
-			return -EFAULT;
-		}
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if (gdc_setting.gdc_config.sequential_mode == 1u || gdc_setting.gdc_config.sequential_mode == 2u) {
+		uv_size_divisor = 4u;
+	}
+#endif
 
+	if (vdev->id == VNODE_ID_SRC) {
 		memcpy(&subdev->gdc_setting, &gdc_setting, sizeof(gdc_settings_t));
 		ret = gdc_iommu_map(subdev);
 		if (ret < 0)
@@ -233,12 +234,11 @@ static s32 gdc_video_set_attr_ex(struct vio_video_ctx *vctx, unsigned long arg)
 
 		vdev->dynamic_plane_size[0][0] = (u64)gdc_setting.gdc_config.input_stride *
 			(u64)gdc_setting.gdc_config.input_height;
-		vdev->dynamic_plane_size[0][1] = vdev->dynamic_plane_size[0][0] / 2u;
-		subdev->dynamic_update = 1u;
+		vdev->dynamic_plane_size[0][1] = vdev->dynamic_plane_size[0][0] / uv_size_divisor;
 	} else {
 		vdev->dynamic_plane_size[0][0] = (u64)gdc_setting.gdc_config.output_stride *
 			(u64)gdc_setting.gdc_config.output_height;
-		vdev->dynamic_plane_size[0][1] = vdev->dynamic_plane_size[0][0] / 2u;
+		vdev->dynamic_plane_size[0][1] = vdev->dynamic_plane_size[0][0] / uv_size_divisor;
 	}
 	vio_dbg("[%s][C%d] %s: done\n", vctx->name, vctx->ctx_id, __func__);
 
@@ -267,6 +267,7 @@ static s32 gdc_video_reqbufs(struct vio_video_ctx *vctx, struct vbuf_group_info 
 	struct gdc_subdev *subdev;
 	struct vio_subdev *vdev;
 	gdc_settings_t *gdc_cfg;
+	enum mem_pixel_format_t format = MEM_PIX_FMT_NV12;
 
 	vdev = vctx->vdev;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
@@ -275,9 +276,19 @@ static s32 gdc_video_reqbufs(struct vio_video_ctx *vctx, struct vbuf_group_info 
 	subdev = container_of(vdev, struct gdc_subdev, vdev);
 	gdc_cfg = &subdev->gdc_setting;
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if (gdc_cfg->gdc_config.sequential_mode == 1u) {
+		format = MEM_PIX_FMT_NV12_10_8_8;
+	} else if (gdc_cfg->gdc_config.sequential_mode == 2u) {
+		format = MEM_PIX_FMT_NV12_12_8_8;
+	} else {
+		format = MEM_PIX_FMT_NV12;
+	}
+#endif
+
 	if (vctx->id == VNODE_ID_SRC) {
 		group_attr->bit_map = 1;
-		group_attr->info[0].buf_attr.format = (s32)MEM_PIX_FMT_NV12;
+		group_attr->info[0].buf_attr.format = (s32)format;
 		group_attr->info[0].buf_attr.planecount = 2u;
 		group_attr->info[0].buf_attr.width = gdc_cfg->gdc_config.input_width;
 		group_attr->info[0].buf_attr.height = gdc_cfg->gdc_config.input_height;
@@ -286,7 +297,7 @@ static s32 gdc_video_reqbufs(struct vio_video_ctx *vctx, struct vbuf_group_info 
 		group_attr->vbuf_type_mask = GDC_FB_BUFFER_MASK;
 	} else {
 		group_attr->bit_map = 1;
-		group_attr->info[0].buf_attr.format = (s32)MEM_PIX_FMT_NV12;
+		group_attr->info[0].buf_attr.format = (s32)format;
 		group_attr->info[0].buf_attr.planecount = 2;
 		group_attr->info[0].buf_attr.width = gdc_cfg->gdc_config.output_width;
 		group_attr->info[0].buf_attr.height = gdc_cfg->gdc_config.output_height;
@@ -419,7 +430,7 @@ static s32 gdc_video_check_hw_status(struct vio_video_ctx *vctx)
 	s32 ret;
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],  ## violation reason SYSSW_V_11.5_01
-	ret = gdc_check_hw_status(vctx->device);
+	ret = gdc_check_hw_status(vctx);
 
 	return ret;
 }
@@ -469,7 +480,7 @@ s32 hobot_gdc_device_node_init(struct hobot_gdc_dev *gdc)
 
 	vnode = gdc->vnode;
 	gdc->gtask.no_worker = 1;
-	for (i = 0; i < VIO_MAX_STREAM; i++) {
+	for (i = 0; i < GDC_CTX_MAXIMUM; i++) {
 		vnode[i].id = GDC_MODULE;
 		vnode[i].hw_id = gdc->hw_id;
 		vnode[i].flow_id = INVALID_FLOW_ID;
@@ -491,7 +502,7 @@ s32 hobot_gdc_device_node_init(struct hobot_gdc_dev *gdc)
 	gdc->vps_device[0].ip_dev = gdc;
 	gdc->vps_device[0].vid = VNODE_ID_SRC;
 	gdc->vps_device[0].vnode = vnode;
-	gdc->vps_device[0].max_ctx = VIO_MAX_STREAM;
+	gdc->vps_device[0].max_ctx = GDC_CTX_MAXIMUM;
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],  ## violation reason SYSSW_V_11.6_02
 	gdc->vps_device[0].base_reg = (u64)gdc->base_reg;
 	gdc_init_vps_osdev(&gdc->vps_device[0], gdc);
@@ -508,7 +519,7 @@ s32 hobot_gdc_device_node_init(struct hobot_gdc_dev *gdc)
 	gdc->vps_device[1].ip_dev = gdc;
 	gdc->vps_device[1].vid = VNODE_ID_CAP;
 	gdc->vps_device[1].vnode = vnode;
-	gdc->vps_device[1].max_ctx = VIO_MAX_STREAM;
+	gdc->vps_device[1].max_ctx = GDC_CTX_MAXIMUM;
 	gdc_init_vps_osdev(&gdc->vps_device[1], gdc);
 #ifdef __QNX__
 	gdc->vps_device[1].osdev.cdev.pool_attr.hi_water = 1U;

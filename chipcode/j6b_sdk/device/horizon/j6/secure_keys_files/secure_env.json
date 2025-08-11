@@ -33,6 +33,22 @@
 			"sm4-gcm": "${PART_CRYPT_KEY_PATH}/sbl/header_sbl_sm4.key"
 		}
 	},
+	"soc": "${HR_TARGET_PROJECT}",
+	"format": {
+		"j6e": {
+			"reserved": 52,
+			"header": "<BBHIIIII32s16s16s52s4sIII"
+		},
+		"j6p": {
+			"reserved": 20,
+			"header": "<BBHIIIII32s16s16sIIIIIIII20s4sIII"
+		},
+		"j6b": {
+			"reserved": 20,
+			"header": "<BBHIIIII32s16s16sIIIIIIII20s4sIII"
+		}
+	},
 	"type": {"aes128": "aes128", "aes128-ohp": "aes128", "aes256": "aes256", "sm4-gcm": "SM4-GCM"},
+	"norimg_IA_white_list": ["MCU", "spl"],
 	"tag": {"ivt": 208, "XSPICP": 209, "HSM_FW": 210, "HSM_RCA": 211, "keyimage": 212, "SBL": 213}
 }

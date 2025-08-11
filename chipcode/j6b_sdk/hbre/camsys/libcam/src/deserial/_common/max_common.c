@@ -7,7 +7,6 @@
 
 #include "./max_common.h"
 
-
 #define LINK_MAX	4
 
 struct serial_link_info {

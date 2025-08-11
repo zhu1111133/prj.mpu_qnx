@@ -207,10 +207,8 @@ static int32_t isp_frame_done_output_sync_vframe(uint32_t hw_id, uint32_t slot_i
 
 	vio_e_barrier_irqs(framemgr, flags);
 	vframe = peek_frame(framemgr, FS_REQUEST);
-	vio_x_barrier_irqr(framemgr, flags);
 
 	if (vframe == NULL) {
-		vio_e_barrier_irqs(framemgr, flags);
 		framemgr_print_queues(framemgr);
 		vframe = peek_frame(framemgr, FS_COMPLETE);
 		if (vframe == NULL) {
@@ -228,7 +226,6 @@ static int32_t isp_frame_done_output_sync_vframe(uint32_t hw_id, uint32_t slot_i
 			    p_isp_ctx->flow_id);
 		}
 	} else {
-		vio_e_barrier_irqs(framemgr, flags);
 		trans_frame(framemgr, vframe, FS_PROCESS);
 		vio_x_barrier_irqr(framemgr, flags);
 		LOG(LOG_NOTICE, "[hw%d][slot%d][out][S%d]Addr = %#x, attch vframe with aframe", hw_id, slot_id,
@@ -372,7 +369,6 @@ static void isp_frame_done_output(uint32_t hw_id, uint32_t slot_id, uint32_t blo
 		trans_frame(framemgr, vframe, FS_COMPLETE);
 		vctx->event = VIO_FRAME_DONE;
 		vio_x_barrier_irqr(framemgr, flags);
-
 		osal_wake_up_poll(&vctx->done_wq);
 
 		if (vdev->next != NULL) {
@@ -526,6 +522,7 @@ void isp_frame_done(uint32_t hw_id, uint32_t slot_id, uint32_t block)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],	## violation reason SYSSW_V_8.7_02
 void isp_set_hw_free(uint32_t hw_id, uint32_t slot_id)
 {
 	uint32_t ctx_id;
@@ -543,7 +540,7 @@ void isp_set_hw_free(uint32_t hw_id, uint32_t slot_id)
 	isp_pipe = hw_id * ISP_IP_SLOTS + slot_id;
 	ret = isp_get_ctx_id(isp_pipe, &ctx_id);
 	if (ret != HB_SUCCESS) {
-		LOG(LOG_ERR, "[hw%d][slot%d]get ctx failed", hw_id, slot_id);
+		LOG(LOG_WARNING, "[hw%d][slot%d]get ctx after slot close", hw_id, slot_id);
 		return;
 	}
 	vnode = &p_hw_ctx->vnode[ctx_id];
@@ -790,7 +787,8 @@ void isp_local_sensor_qbuf(uint32_t hw_id, uint32_t slot_id)
 
 	if (vframe == HB_NULL) {
 		framemgr_print_queues(framemgr);
-		LOG(LOG_ERR, "[hw%d][slot%d][S%d]local sensor no used frame to peek", hw_id, slot_id, p_isp_ctx->flow_id);
+		LOG(LOG_WARNING, "[hw%d][slot%d][S%d]local sensor no used frame to peek, receive fe_end after streamoff",
+				hw_id, slot_id, p_isp_ctx->flow_id);
 		return;
 	}
 

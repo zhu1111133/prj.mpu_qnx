@@ -6,7 +6,10 @@
  */
 
 #define osdev_pre	"[IQ]"
-
+#ifdef __linux__
+#include <asm/io.h>
+#include "linux/string.h"
+#endif
 #include "iq_ctrl.h"
 #include "sensor_iq_math.h"
 #include "iq_ctrl_ops.h"
@@ -235,11 +238,12 @@ static inline void *sensor_iq_get_calib_data(sensor_iq_ctx_ptr_t p_ictx, uint32_
 	dev = sensor_osdev_get(p_ictx->flow_id);
 
 	if (p_ictx->calib.initialized == (uint32_t)0) {
-	//	sen_debug(dev, "[S%d] calibration is not init.\n", p_ictx->flow_id);
+		sen_debug(dev, "[S%d] calibration is not init.\n", p_ictx->flow_id);
 		return NULL;
 	}
 
 	use_id = p_ictx->calib.used_id;
+	sen_debug(dev, "[S%d] calib use_id is %d.\n", p_ictx->flow_id, use_id);
 	if ((use_id >= (uint32_t)IQ_CALIBRATION_MAX_ID) || (use_id >= p_ictx->calib.total_calib)) {
 		sen_err(dev, "[S%d] use_id[%d] is error.\n", p_ictx->flow_id, use_id);
 		return NULL;
@@ -1197,23 +1201,28 @@ static int32_t sensor_iq_calc_cim_rgbir_param(sensor_iq_ctx_ptr_t p_ictx, cim_is
 	uint32_t cols = 0u;
 	uint32_t width = 0u;
 	uint32_t size = 0u;
-	uint64_t temp_data = 0u;
 	iq_cim_rgbir_blending_config_t *blend_cfg = NULL;
 	iq_cim_rgbir_irremove_config_t *remove_cfg = NULL;
 	iq_cim_rgbir_config_t *cfg = NULL;
+	iq_cim_rgbir_shift_config_t *shift_cfg = NULL;
+
 	struct os_dev *dev = sensor_osdev_get(p_ictx->flow_id);
 	uint32_t rgbir_blend_lut_id = CALIBRATION_CIM_RGBIR_BLENDING_LUT;
 	uint32_t rgbir_remove_lut_id = CALIBRATION_CIM_RGBIR_IRREMOVE_LUT;
+	uint64_t numerator = 0u;
+	uint64_t denominator = 0u;
+	uint32_t negative = 0u;
+	uint32_t bit_width = 38u;
 
 	if (p_ictx->calib_ir_remove_ratio == 0u) {
-		rgbir_blend_lut_id = CALIBRATION_CIM_RGBIR_BLENDING_LUT_L_TEMPER;
-		rgbir_remove_lut_id = CALIBRATION_CIM_RGBIR_IRREMOVE_LUT_L_TEMPER;
+		rgbir_blend_lut_id = CALIBRATION_CIM_RGBIR_BLENDING_LUT_A;
+		rgbir_remove_lut_id = CALIBRATION_CIM_RGBIR_IRREMOVE_LUT_A;
 	} else if (p_ictx->calib_ir_remove_ratio == 1u) {
-		rgbir_blend_lut_id = CALIBRATION_CIM_RGBIR_BLENDING_LUT_M_TEMPER;
-		rgbir_remove_lut_id = CALIBRATION_CIM_RGBIR_IRREMOVE_LUT_M_TEMPER;;
+		rgbir_blend_lut_id = CALIBRATION_CIM_RGBIR_BLENDING_LUT_TL84;
+		rgbir_remove_lut_id = CALIBRATION_CIM_RGBIR_IRREMOVE_LUT_TL84;;
 	} else if (p_ictx->calib_ir_remove_ratio == 2u) {
-		rgbir_blend_lut_id = CALIBRATION_CIM_RGBIR_BLENDING_LUT_H_TEMPER;
-		rgbir_remove_lut_id = CALIBRATION_CIM_RGBIR_IRREMOVE_LUT_H_TEMPER;
+		rgbir_blend_lut_id = CALIBRATION_CIM_RGBIR_BLENDING_LUT_D50;
+		rgbir_remove_lut_id = CALIBRATION_CIM_RGBIR_IRREMOVE_LUT_D50;
 	} else {
 		rgbir_blend_lut_id = CALIBRATION_CIM_RGBIR_BLENDING_LUT;
 		rgbir_remove_lut_id = CALIBRATION_CIM_RGBIR_IRREMOVE_LUT;
@@ -1228,13 +1237,7 @@ static int32_t sensor_iq_calc_cim_rgbir_param(sensor_iq_ctx_ptr_t p_ictx, cim_is
 	size = rows * cols * width;
 	if ((cfg != NULL) && (size >= sizeof(iq_cim_rgbir_config_t))) {
 		rgbir_ptr->rgbir_remosaic_on = cfg->rgbir_remosaic_on;
-		if (p_ictx->calib_sw_mode == (uint32_t)RGB_Mode) {
-			rgbir_ptr->switch_mode = 0u;
-		} else if (p_ictx->calib_sw_mode == (uint32_t)GREY_Mode) {
-			rgbir_ptr->switch_mode = (cfg->switch_mode > 3u) ? 3u : cfg->switch_mode;
-		} else {
-			sen_err(dev, "[S%d] CIM_RGBIR_CONFIG_LUT calib_sw_mode param is not right.\n", p_ictx->flow_id);
-		}
+		rgbir_ptr->switch_mode = (cfg->switch_mode > 3u) ? 3u : cfg->switch_mode;
 		rgbir_ptr->rgb_mode_irremove_on = cfg->rgb_mode_irremove_on;
 		rgbir_ptr->green_grad_thre = cfg->green_grad_thre;
 	} else {
@@ -1267,7 +1270,8 @@ static int32_t sensor_iq_calc_cim_rgbir_param(sensor_iq_ctx_ptr_t p_ictx, cim_is
 		rgbir_ptr->blending_rgb_cal_mode = remove_cfg->blending_rgb_cal_mode;
 		rgbir_ptr->blending_rgb_rate = remove_cfg->blending_rgb_rate;
 	} else {
-		sen_debug(dev, "[S%d] CIM_RGBIR_IRREMOVE_LUT param is not right.\n", p_ictx->flow_id);
+		sen_err(dev, "[S%d] CIM_RGBIR_IRREMOVE_LUT param is not right, irremove_ratio=%d, size=%d.\n", p_ictx->flow_id,
+				p_ictx->calib_ir_remove_ratio, size);
 		rgbir_ptr->rgbir_remosaic_on = 0u;
 		return -HB_IQ_NOT_INIT;
 	}
@@ -1283,7 +1287,7 @@ static int32_t sensor_iq_calc_cim_rgbir_param(sensor_iq_ctx_ptr_t p_ictx, cim_is
 		rgbir_ptr->scale_rate_min = blend_cfg->scale_rate_min;
 		rgbir_ptr->scale_rate_max = blend_cfg->scale_rate_max;
 	} else {
-		sen_debug(dev, "[S%d] CIM_RGBIR_BLENDING_LUT param is not right.\n", p_ictx->flow_id);
+		sen_err(dev, "[S%d] CIM_RGBIR_BLENDING_LUT param is not right.\n", p_ictx->flow_id);
 		rgbir_ptr->rgbir_remosaic_on = 0;
 		return -HB_IQ_NOT_INIT;
 	}
@@ -1294,6 +1298,13 @@ static int32_t sensor_iq_calc_cim_rgbir_param(sensor_iq_ctx_ptr_t p_ictx, cim_is
 		return -HB_IQ_FAILURE;
 	}
 
+	if (blend_cfg->scale_rate_max < blend_cfg->scale_rate_min) {
+		sen_err(dev, "[S%d] scale_rate_max %d is small than scale_rate_min %d.\n",
+				p_ictx->flow_id, blend_cfg->scale_rate_max, blend_cfg->scale_rate_min);
+		return -HB_IQ_FAILURE;
+
+	}
+
 	rgbir_ptr->thres_gap_reciprocal =
 		((uint64_t)1 << 36u) / ((uint64_t)blend_cfg->blending_thres_h - (uint64_t)blend_cfg->blending_thres_l);
 
@@ -1301,62 +1312,72 @@ static int32_t sensor_iq_calc_cim_rgbir_param(sensor_iq_ctx_ptr_t p_ictx, cim_is
 			p_ictx->flow_id, blend_cfg->blending_thres_h, blend_cfg->blending_thres_l,
 			rgbir_ptr->thres_gap_reciprocal);
 
-	if ((remove_cfg->irremove_r_rate_h < remove_cfg->irremove_r_rate_l) ||
-	    (p_ictx->clip_val_diff_blc <= remove_cfg->irremove_highlight_r_max)) {
-		sen_err(dev, "[S%d] r_rate_h %d, r_rate_l %d, diff_blc %d, highligit_r_max %d.\n",
-				p_ictx->flow_id, remove_cfg->irremove_r_rate_h, remove_cfg->irremove_r_rate_l,
-				p_ictx->clip_val_diff_blc, remove_cfg->irremove_highlight_r_max);
+	if (p_ictx->clip_val_diff_blc < remove_cfg->irremove_highlight_r_max ||
+			p_ictx->clip_val_diff_blc < remove_cfg->irremove_highlight_g_max ||
+			p_ictx->clip_val_diff_blc < remove_cfg->irremove_highlight_b_max) {
+		sen_err(dev, "[S%d] diff_blc %d is less than highligit r_max %d or g_max %d or b_max %d.\n",
+				p_ictx->flow_id, p_ictx->clip_val_diff_blc, remove_cfg->irremove_highlight_r_max,
+				remove_cfg->irremove_highlight_g_max, remove_cfg->irremove_highlight_b_max);
 		return -HB_IQ_FAILURE;
 	}
 
-	rgbir_ptr->coef_r = (((uint64_t)remove_cfg->irremove_r_rate_h - (uint64_t)remove_cfg->irremove_r_rate_l) *
-				     (uint64_t)remove_cfg->irremove_global_rate << 20u);
-	temp_data = ((uint64_t)p_ictx->clip_val_diff_blc - (uint64_t)remove_cfg->irremove_highlight_r_max);
-	//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason
-	rgbir_ptr->coef_r = rgbir_ptr->coef_r / temp_data;
+	denominator = (uint64_t)p_ictx->clip_val_diff_blc - (uint32_t)remove_cfg->irremove_highlight_r_max;
+	if (remove_cfg->irremove_r_rate_h >= remove_cfg->irremove_r_rate_l) {
+		numerator = (uint64_t)remove_cfg->irremove_r_rate_h - (uint64_t)remove_cfg->irremove_r_rate_l;
+		negative = 0;
+	} else {
+		numerator = (uint64_t)remove_cfg->irremove_r_rate_l - (uint64_t)remove_cfg->irremove_r_rate_h;
+		negative = 1;
+	}
+	numerator = numerator * (uint64_t)remove_cfg->irremove_global_rate << 20u;
+	rgbir_ptr->coef_r = calc_saturated_division(numerator, denominator, bit_width, negative);
 
 	sen_debug(dev, "[S%d] irremove_r_rate_h %d, irremove_r_rate_l %d, irremove_global_rate %d, clip_val_diff_blc %d, irremove_highlight_r_max %d, coef_r %lld.\n",
 			p_ictx->flow_id, remove_cfg->irremove_r_rate_h, remove_cfg->irremove_r_rate_l, remove_cfg->irremove_global_rate,
 			p_ictx->clip_val_diff_blc, remove_cfg->irremove_highlight_r_max, rgbir_ptr->coef_r);
 
-	if ((remove_cfg->irremove_g_rate_h < remove_cfg->irremove_g_rate_l) ||
-	    (p_ictx->clip_val_diff_blc <= remove_cfg->irremove_highlight_g_max)) {
-		// log
-		sen_err(dev, "[S%d] g_rate_h %d, g_rate_l %d, diff_blc %d, highligit_g_max %d.\n",
-				p_ictx->flow_id, remove_cfg->irremove_g_rate_h, remove_cfg->irremove_g_rate_l,
-				p_ictx->clip_val_diff_blc, remove_cfg->irremove_highlight_g_max);
-		return -HB_IQ_FAILURE;
+	denominator = (uint64_t)p_ictx->clip_val_diff_blc - (uint32_t)remove_cfg->irremove_highlight_g_max;
+	if (remove_cfg->irremove_g_rate_h >= remove_cfg->irremove_g_rate_l) {
+		numerator = (uint64_t)remove_cfg->irremove_g_rate_h - (uint64_t)remove_cfg->irremove_g_rate_l;
+		negative = 0;
+	} else {
+		numerator = (uint64_t)remove_cfg->irremove_g_rate_l - (uint64_t)remove_cfg->irremove_g_rate_h;
+		negative = 1;
 	}
-
-	rgbir_ptr->coef_g = (((uint64_t)remove_cfg->irremove_g_rate_h - (uint64_t)remove_cfg->irremove_g_rate_l) *
-				     (uint64_t)remove_cfg->irremove_global_rate << 20u);
-	temp_data = ((uint64_t)p_ictx->clip_val_diff_blc - (uint64_t)remove_cfg->irremove_highlight_g_max);
-	//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason
-	rgbir_ptr->coef_g = rgbir_ptr->coef_g / temp_data;
+	numerator = numerator * (uint64_t)remove_cfg->irremove_global_rate << 20u;
+	rgbir_ptr->coef_g = calc_saturated_division(numerator, denominator, bit_width, negative);
 
 	sen_debug(dev, "[S%d] irremove_g_rate_h %d, irremove_g_rate_l %d, irremove_global_rate %d, clip_val_diff_blc %d, irremove_highlight_g_max %d, coef_g %lld.\n",
 			p_ictx->flow_id, remove_cfg->irremove_g_rate_h, remove_cfg->irremove_g_rate_l, remove_cfg->irremove_global_rate,
 			p_ictx->clip_val_diff_blc, remove_cfg->irremove_highlight_g_max, rgbir_ptr->coef_g);
 
-	if ((remove_cfg->irremove_b_rate_h < remove_cfg->irremove_b_rate_l) ||
-	    (p_ictx->clip_val_diff_blc <= remove_cfg->irremove_highlight_b_max)) {
-		// log
-		sen_err(dev, "[S%d] b_rate_h %d, b_rate_l %d, diff_blc %d, highligit_b_max %d.\n",
-				p_ictx->flow_id, remove_cfg->irremove_b_rate_h, remove_cfg->irremove_b_rate_l,
-				p_ictx->clip_val_diff_blc, remove_cfg->irremove_highlight_b_max);
-		return -HB_IQ_FAILURE;
+	denominator = (uint64_t)p_ictx->clip_val_diff_blc - (uint32_t)remove_cfg->irremove_highlight_b_max;
+	if (remove_cfg->irremove_b_rate_h >= remove_cfg->irremove_b_rate_l) {
+		numerator = (uint64_t)remove_cfg->irremove_b_rate_h - (uint64_t)remove_cfg->irremove_b_rate_l;
+		negative = 0;
+	} else {
+		numerator = (uint64_t)remove_cfg->irremove_b_rate_l - (uint64_t)remove_cfg->irremove_b_rate_h;
+		negative = 1;
 	}
-
-	rgbir_ptr->coef_b = (((uint64_t)remove_cfg->irremove_b_rate_h - (uint64_t)remove_cfg->irremove_b_rate_l) *
-				     (uint64_t)remove_cfg->irremove_global_rate << 20u);
-	temp_data = ((uint64_t)p_ictx->clip_val_diff_blc - (uint64_t)remove_cfg->irremove_highlight_b_max);
-	//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason
-	rgbir_ptr->coef_b = rgbir_ptr->coef_b / temp_data;
+	numerator = numerator * (uint64_t)remove_cfg->irremove_global_rate << 20u;
+	rgbir_ptr->coef_b = calc_saturated_division(numerator, denominator, bit_width, negative);
 
 	sen_debug(dev, "[S%d] irremove_b_rate_h %d, irremove_b_rate_l %d, irremove_global_rate %d, clip_val_diff_blc %d, irremove_highlight_b_max %d, coef_b %lld.\n",
 			p_ictx->flow_id, remove_cfg->irremove_b_rate_h, remove_cfg->irremove_b_rate_l, remove_cfg->irremove_global_rate,
 			p_ictx->clip_val_diff_blc, remove_cfg->irremove_highlight_b_max, rgbir_ptr->coef_b);
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason 11_5_violation
+	shift_cfg = (iq_cim_rgbir_shift_config_t *)sensor_iq_get_calib_data(p_ictx, CALIBRATION_CIM_RGBIR_SHIFT, &rows, &cols, &width);
+	size = rows * cols * width;
+	if ((shift_cfg != NULL) && (size >= sizeof(iq_cim_rgbir_shift_config_t))) {
+		// update shift_cfg
+		rgbir_ptr->dec_shift_bit = shift_cfg->dec_shift_bit;
+		rgbir_ptr->cpd_shift_bit = shift_cfg->cpd_shift_bit;
+	} else {
+		sen_debug(dev, "[S%d] CALIBRATION_CIM_RGBIR_SHIFT param is not right.\n", p_ictx->flow_id);
+		rgbir_ptr->dec_shift_bit = 0;
+		rgbir_ptr->cpd_shift_bit = 0;
+	}
 
 	return HB_IQ_SUCCESS;
 }
@@ -1675,7 +1696,7 @@ err_exit_flag:
 	return ret;
 }
 
-static int32_t sensor_iq_update_dynamic_iamge_param(sensor_iq_ctx_ptr_t p_ictx)
+static int32_t sensor_iq_update_dynamic_image_param(sensor_iq_ctx_ptr_t p_ictx)
 {
 	int32_t ret = HB_IQ_SUCCESS;
 	struct os_dev *dev = sensor_osdev_get(p_ictx->flow_id);
@@ -1876,6 +1897,7 @@ void sensor_iq_init_image_param(uint32_t flow_id)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t sensor_iq_get_calibration_data(uint32_t flow_id, uint32_t index, calib_table *lut)
 {
 	int32_t result = HB_IQ_SUCCESS;
@@ -1900,7 +1922,8 @@ int32_t sensor_iq_get_calibration_data(uint32_t flow_id, uint32_t index, calib_t
 	lut->rows = (uint16_t)rows;
 	lut->cols = (uint16_t)cols;
 	lut->width = (uint16_t)width;
-	//sen_debug(dev, "[S%d] lut ptr %pK, rows %d, cols %d, width %d\n", flow_id, lut->ptr, lut->rows, lut->cols,lut->width);
+	sen_debug(dev, "[S%d] lut ptr %pK, rows %d, cols %d, width %d\n", flow_id, lut->ptr, lut->rows, lut->cols,
+		 lut->width);
 
 	if (lut->ptr == NULL) {
 		result = -HB_IQ_FAILURE;
@@ -1953,7 +1976,7 @@ int32_t sensor_iq_set_exposure_param(uint32_t flow_id, uint32_t line, uint32_t a
 	// calic cim-isp/ynr data
 	ret = sensor_iq_update_all_image_param(p_ictx);
 
-	ret1 = sensor_iq_update_dynamic_iamge_param(p_ictx);
+	ret1 = sensor_iq_update_dynamic_image_param(p_ictx);
 
 	return (ret == 0) ? ret1 : ret;
 }

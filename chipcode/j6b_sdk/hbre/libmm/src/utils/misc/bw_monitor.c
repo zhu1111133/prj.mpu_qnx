@@ -28,8 +28,10 @@
 #include "main_helper.h"
 #include "bw_monitor.h"
 #include "debug.h"
-
-#define gettid() pthread_self()
+#ifdef __linux__
+#include <sys/syscall.h>
+#define gettid() syscall(SYS_gettid)
+#endif
 
 #define MBYTE                               (1024*1024)
 

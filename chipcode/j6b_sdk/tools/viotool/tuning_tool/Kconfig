@@ -1,6 +1,7 @@
 menu "tuning_tool"
 
 config HB_PKG_TUNING_TOOL
+    select HB_PKG_LIBMM
     select HB_PKG_LIBVPF
     select HB_PKG_LIBVIO
     select HB_PKG_LIBHBPLAYER

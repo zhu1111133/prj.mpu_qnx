@@ -3,16 +3,14 @@
  * Copyright 2023 Horizon Robotics, Inc.
  * All rights reserved.
  ***************************************************************************/
-
 #ifndef __HBN_VIN_CFG_H__
 #define __HBN_VIN_CFG_H__
+#include "osal.h"
 
 #define LPWM_CHN_NUM 4u
 #define SENSOR_ERR_PIN_NUM 4u
 
 #define LPWM_CHN_INVALID 0xffffu
-
-#include "osal.h"
 
 enum vcon_gpio_e {
 	/* poc gpios */
@@ -106,6 +104,10 @@ typedef struct cim_func_desc {
 	uint32_t hw_extract_m;
 	uint32_t hw_extract_n;
 	uint32_t lpwm_trig_sel;
+	uint32_t skip_period_us;
+	uint32_t frame_duration_us;
+	uint32_t time_phase_us;
+	uint32_t sparate_frames_mode;
 } cim_func_desc_t;
 
 typedef struct cim_input_rdma {
@@ -426,6 +428,8 @@ typedef enum cim_skip_type_s {
 	CIM_FIRST_FRAMES_SKIP,
 	CIM_HW_SKIP,
 	CIM_SOFT_SYNC_SKIP,
+	CIM_SOFT_TIME_SKIP,
+	CIM_SOFT_TIME_GET,
 	CIM_INVALID_SKIP,
 } cim_skip_type_e;
 
@@ -438,6 +442,9 @@ typedef struct dynamic_fps_s {
 	uint32_t skip_nums;
 	uint32_t hw_extract_m;
 	uint32_t hw_extract_n;
+	uint32_t skip_period_us;
+	uint32_t frame_duration_us;
+	uint32_t time_phase_us;
 } dynamic_fps_t;
 
 typedef struct lpwm_dynamic_fps_s {

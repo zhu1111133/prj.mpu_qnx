@@ -28,8 +28,6 @@ extern "C" {
 #define ISP_INVAILD_VALUE (0xFF)
 #define HB_VOID void
 
-#define MAX_WIDTH (4096u)
-#define MAX_HEIGHT (2160u) /* define new TRM r1p0 */
 #define MAX_FRAME_RATE (120u)
 
 /* j6E support 2 isp hw:isp0 and isp1 */
@@ -37,9 +35,28 @@ extern "C" {
 #define FIRMWARE_SENSOR_NUMBER (12u)
 #define FIRMWARE_CONTEXT_NUMBER (FIRMWARE_SENSOR_NUMBER + ISP_SAFETY_SLOT_NUMS)
 
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#define MAX_WIDTH (5696u)
+#define MAX_HEIGHT (3328u)
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIE)
+#define MAX_WIDTH (4096u)
+#define MAX_HEIGHT (2160u)
+#endif
+
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP) 
+#define ISP_HW0 (0u)
+#define ISP_HW1 (1u)
+#define ISP_HW2 (2u)
+#define ISP_HW3 (3u)
+#define ISP_IP_MAX (4u)
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIE)
 #define ISP_HW0 (0u)
 #define ISP_HW1 (1u)
 #define ISP_IP_MAX (2u)
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#define ISP_HW0 (0u)
+#define ISP_IP_MAX (1u)
+#endif
 
 #define ISP_IP_SENSOR_SLOTS (FIRMWARE_SENSOR_NUMBER)  /* value 12: slots of per isp hw, include sensor slots */
 #define ISP_IP_SLOTS (FIRMWARE_CONTEXT_NUMBER)        /* value 16: slots of per isp hw, include safety slots and
@@ -61,6 +78,7 @@ extern "C" {
 #define RAW_WIDTH_10 (10u)
 #define RAW_WIDTH_12 (12u)
 #define RAW_WIDTH_16 (16u)
+#define RAW_WIDTH_20 (20u)
 #define RAW_WIDTH_24 (24u)
 
 #define ISP_MAX_IMAGE_OUTPUT_PLANE (3u)
@@ -552,6 +570,13 @@ typedef enum tag_isp_axi_output_mode_e {
 	AXI_OUTPUT_MODE_YUV422_RAW12 = 12, /* yuv422 & raw12 */
 	AXI_OUTPUT_MODE_YUV420_RAW16 = 13, /* yuv420 & raw16 */
 	AXI_OUTPUT_MODE_YUV422_RAW16 = 14, /* yuv422 & raw16 */
+	AXI_OUTPUT_MODE_RAW16_LSB = 15, /* raw16 lsb */
+	AXI_OUTPUT_MODE_YUV420_RAW16_LSB = 16, /* yuv420 & raw16 lsb */
+	AXI_OUTPUT_MODE_YUV422_RAW16_LSB = 17, /* yuv422 & raw16 lsb */
+	AXI_OUTPUT_MODE_YUV420_10_8_8 = 18, /* yuv420,y10bit,uv8bit */
+	AXI_OUTPUT_MODE_YUV420_12_8_8 = 19, /* yuv420,y12bit,uv8bit */
+	AXI_OUTPUT_MODE_YUV422_10_8_8 = 20, /* yuv420,y10bit,uv8bit */
+	AXI_OUTPUT_MODE_YUV422_12_8_8 = 21, /* yuv420,y12bit,uv8bit */
 
 	AXI_OUTPUT_MODE_BUTT
 } isp_axi_output_mode_e;

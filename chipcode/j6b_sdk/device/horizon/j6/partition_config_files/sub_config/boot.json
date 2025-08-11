@@ -4,10 +4,9 @@
 			"${TARGET_DEPLOY_DIR}/boot/:60m"
 		],
 		"pre_cmd": [
-			"make -C ${HR_TOP_DIR} links",
-			"make -C ${HR_TOP_DIR} images",
+			"make -Chardware/minsys-qnx/images",
 			"[ -d ${TARGET_DEPLOY_DIR}/boot ] || mkdir -p ${TARGET_DEPLOY_DIR}/boot",
-			"cp ${SRC_HARDWARE_DIR}/minsys-qnx/images/ifs-hobot-j6e.bin ${TARGET_DEPLOY_DIR}/boot/",
+			"cp ${SRC_HARDWARE_DIR}/minsys-qnx/images/ifs-hobot-j6b.bin ${TARGET_DEPLOY_DIR}/boot/",
 			"[ -d ${TARGET_DEPLOY_DIR}/boot/hobot ] || mkdir -p ${TARGET_DEPLOY_DIR}/boot/hobot",
 			"cp ${OUTPUT_BUILD_DIR}/hbbin/qnxdts/* ${TARGET_DEPLOY_DIR}/boot/hobot",
 			"cp -r ${HR_TOP_DIR}/device/horizon/j6/extlinux/ ${TARGET_DEPLOY_DIR}/boot/"

@@ -534,14 +534,13 @@ class paral_bd(paral):
     def action(self, mod, operate) -> int:
         build_dir = "{}/{}/".format(g_env.src_topdir, mod.path)
         cmd = "exec "  # Use current process
-        module = ["hardware", "external", "viotool", "hbre", "qualitytest", "samples", "provision_tool"]
         if mod.path.startswith("remote_pkg"):
             build_dir = g_env.src_topdir
             cmd += f"install_deb_pkg.sh {mod.name}"
         elif os.path.exists("{}/build.sh".format(build_dir)):
             cmd += "./build.sh {}".format(operate)
         elif os.path.exists("{}/Makefile".format(build_dir)):
-            if any(sub in format(build_dir) for sub in module):
+            if operate == 'all' and os.environ.get('qnx', '').lower() == 'y':
                 cmd += "make install {}".format(operate)
             else:
                 cmd += "make {}".format(operate)

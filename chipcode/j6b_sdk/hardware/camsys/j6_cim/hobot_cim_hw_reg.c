@@ -1,3 +1,10 @@
+/**
+ * @file: hobot_cim_hw_reg.c
+ * @
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @Copyright (c) 2023 by horizon, All Rights Reserved.
+ */
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2019 Horizon Robotics, Inc.
@@ -6,9 +13,8 @@
 #include "hobot_cim_hw_reg.h"
 #include "hobot_dev_cim.h"
 #include "cim_hw_api.h"
-#include "hobot_dev_cim_os.h"
 
-//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS],	## violation reason 8_5_01
 extern uint32_t g_cim_tp_blank;
 
 /**
@@ -248,149 +254,7 @@ static struct vio_reg_def dec_regs[NUM_OF_DEC_REG]={
 	{"DEC_LUT_SLOPE_31",                       0x067C, RW, 0x0},
 	{"DEC_LUT_SLOPE_32",                       0x0680, RW, 0x0},
 };
-#if 0
-static struct vio_field_def dec_fields[NUM_OF_DEC_FIELD] = {
-	{(u32)DEC_ON, (u32)DEC_F_ON,                  0,  1 ,   0x0},
-	{(u32)DEC_VALID_IDX, (u32)DEC_F_VALID_IDX,        0,  7 ,   0x0},
-	{(u32)DEC_SHIFT_BIT, (u32)DEC_F_SHIFT_BIT,         0,  5 ,  0x0},
-	{(u32)DEC_CLIP_L, (u32)DEC_F_CLIP_L,            0,  20 ,  0x0},
-	{(u32)DEC_CLIP_H, (u32)DEC_F_CLIP_H,            0,  24 ,  0x0},
-	{(u32)DEC_LUT_IN_0, (u32)DEC_F_LUT_IN_0,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_1, (u32)DEC_F_LUT_IN_1,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_2, (u32)DEC_F_LUT_IN_2,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_3, (u32)DEC_F_LUT_IN_3,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_4, (u32)DEC_F_LUT_IN_4,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_5, (u32)DEC_F_LUT_IN_5,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_6, (u32)DEC_F_LUT_IN_6,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_7, (u32)DEC_F_LUT_IN_7,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_8, (u32)DEC_F_LUT_IN_8,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_9, (u32)DEC_F_LUT_IN_9,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_10, (u32)DEC_F_LUT_IN_10,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_11, (u32)DEC_F_LUT_IN_11,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_12, (u32)DEC_F_LUT_IN_12,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_13, (u32)DEC_F_LUT_IN_13,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_14, (u32)DEC_F_LUT_IN_14,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_15, (u32)DEC_F_LUT_IN_15,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_16, (u32)DEC_F_LUT_IN_16,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_17, (u32)DEC_F_LUT_IN_17,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_18, (u32)DEC_F_LUT_IN_18,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_19, (u32)DEC_F_LUT_IN_19,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_20, (u32)DEC_F_LUT_IN_20,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_21, (u32)DEC_F_LUT_IN_21,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_22, (u32)DEC_F_LUT_IN_22,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_23, (u32)DEC_F_LUT_IN_23,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_24, (u32)DEC_F_LUT_IN_24,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_25, (u32)DEC_F_LUT_IN_25,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_26, (u32)DEC_F_LUT_IN_26,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_27, (u32)DEC_F_LUT_IN_27,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_28, (u32)DEC_F_LUT_IN_28,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_29, (u32)DEC_F_LUT_IN_29,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_30, (u32)DEC_F_LUT_IN_30,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_31, (u32)DEC_F_LUT_IN_31,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_32, (u32)DEC_F_LUT_IN_32,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_IN_33, (u32)DEC_F_LUT_IN_33,         0,  20 ,  0x0},
-	{(u32)DEC_LUT_OUT_0, (u32)DEC_F_LUT_OUT_0,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_1, (u32)DEC_F_LUT_OUT_1,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_2, (u32)DEC_F_LUT_OUT_2,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_3, (u32)DEC_F_LUT_OUT_3,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_4, (u32)DEC_F_LUT_OUT_4,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_5, (u32)DEC_F_LUT_OUT_5,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_6, (u32)DEC_F_LUT_OUT_6,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_7, (u32)DEC_F_LUT_OUT_7,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_8, (u32)DEC_F_LUT_OUT_8,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_9, (u32)DEC_F_LUT_OUT_9,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_10, (u32)DEC_F_LUT_OUT_10,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_11, (u32)DEC_F_LUT_OUT_11,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_12, (u32)DEC_F_LUT_OUT_12,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_13, (u32)DEC_F_LUT_OUT_13,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_14, (u32)DEC_F_LUT_OUT_14,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_15, (u32)DEC_F_LUT_OUT_15,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_16, (u32)DEC_F_LUT_OUT_16,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_17, (u32)DEC_F_LUT_OUT_17,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_18, (u32)DEC_F_LUT_OUT_18,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_19, (u32)DEC_F_LUT_OUT_19,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_20, (u32)DEC_F_LUT_OUT_20,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_21, (u32)DEC_F_LUT_OUT_21,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_22, (u32)DEC_F_LUT_OUT_22,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_23, (u32)DEC_F_LUT_OUT_23,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_24, (u32)DEC_F_LUT_OUT_24,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_25, (u32)DEC_F_LUT_OUT_25,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_26, (u32)DEC_F_LUT_OUT_26,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_27, (u32)DEC_F_LUT_OUT_27,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_28, (u32)DEC_F_LUT_OUT_28,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_29, (u32)DEC_F_LUT_OUT_29,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_30, (u32)DEC_F_LUT_OUT_30,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_31, (u32)DEC_F_LUT_OUT_31,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_32, (u32)DEC_F_LUT_OUT_32,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_OUT_33, (u32)DEC_F_LUT_OUT_33,         0,  24 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_0, (u32)DEC_F_SLOPE_SHIFT_0,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_0, (u32)DEC_F_LUT_SLOPE_0,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_1, (u32)DEC_F_SLOPE_SHIFT_1,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_1, (u32)DEC_F_LUT_SLOPE_1,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_2, (u32)DEC_F_SLOPE_SHIFT_2,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_2, (u32)DEC_F_LUT_SLOPE_2,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_3, (u32)DEC_F_SLOPE_SHIFT_3,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_3, (u32)DEC_F_LUT_SLOPE_3,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_4, (u32)DEC_F_SLOPE_SHIFT_4,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_4, (u32)DEC_F_LUT_SLOPE_4,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_5, (u32)DEC_F_SLOPE_SHIFT_5,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_5, (u32)DEC_F_LUT_SLOPE_5,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_6, (u32)DEC_F_SLOPE_SHIFT_6,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_6, (u32)DEC_F_LUT_SLOPE_6,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_7, (u32)DEC_F_SLOPE_SHIFT_7,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_7, (u32)DEC_F_LUT_SLOPE_7,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_8, (u32)DEC_F_SLOPE_SHIFT_8,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_8, (u32)DEC_F_LUT_SLOPE_8,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_9, (u32)DEC_F_SLOPE_SHIFT_9,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_9, (u32)DEC_F_LUT_SLOPE_9,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_10, (u32)DEC_F_SLOPE_SHIFT_10,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_10, (u32)DEC_F_LUT_SLOPE_10,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_11, (u32)DEC_F_SLOPE_SHIFT_11,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_11, (u32)DEC_F_LUT_SLOPE_11,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_12, (u32)DEC_F_SLOPE_SHIFT_12,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_12, (u32)DEC_F_LUT_SLOPE_12,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_13, (u32)DEC_F_SLOPE_SHIFT_13,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_13, (u32)DEC_F_LUT_SLOPE_13,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_14, (u32)DEC_F_SLOPE_SHIFT_14,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_14, (u32)DEC_F_LUT_SLOPE_14,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_15, (u32)DEC_F_SLOPE_SHIFT_15,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_15, (u32)DEC_F_LUT_SLOPE_15,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_16, (u32)DEC_F_SLOPE_SHIFT_16,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_16, (u32)DEC_F_LUT_SLOPE_16,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_17, (u32)DEC_F_SLOPE_SHIFT_17,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_17, (u32)DEC_F_LUT_SLOPE_17,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_18, (u32)DEC_F_SLOPE_SHIFT_18,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_18, (u32)DEC_F_LUT_SLOPE_18,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_19, (u32)DEC_F_SLOPE_SHIFT_19,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_19, (u32)DEC_F_LUT_SLOPE_19,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_20, (u32)DEC_F_SLOPE_SHIFT_20,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_20, (u32)DEC_F_LUT_SLOPE_20,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_21, (u32)DEC_F_SLOPE_SHIFT_21,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_21, (u32)DEC_F_LUT_SLOPE_21,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_22, (u32)DEC_F_SLOPE_SHIFT_22,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_22, (u32)DEC_F_LUT_SLOPE_22,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_23, (u32)DEC_F_SLOPE_SHIFT_23,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_23, (u32)DEC_F_LUT_SLOPE_23,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_24, (u32)DEC_F_SLOPE_SHIFT_24,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_24, (u32)DEC_F_LUT_SLOPE_24,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_24, (u32)DEC_F_SLOPE_SHIFT_24,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_25, (u32)DEC_F_LUT_SLOPE_25,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_24, (u32)DEC_F_SLOPE_SHIFT_24,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_26, (u32)DEC_F_LUT_SLOPE_26,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_27, (u32)DEC_F_SLOPE_SHIFT_27,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_27, (u32)DEC_F_LUT_SLOPE_27,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_28, (u32)DEC_F_SLOPE_SHIFT_28,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_28, (u32)DEC_F_LUT_SLOPE_28,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_29, (u32)DEC_F_SLOPE_SHIFT_29,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_29, (u32)DEC_F_LUT_SLOPE_29,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_30, (u32)DEC_F_SLOPE_SHIFT_30,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_30, (u32)DEC_F_LUT_SLOPE_30,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_31, (u32)DEC_F_SLOPE_SHIFT_31,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_31, (u32)DEC_F_LUT_SLOPE_31,         0,  26 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_32, (u32)DEC_F_SLOPE_SHIFT_32,       26,  5 ,  0x0},
-	{(u32)DEC_LUT_SLOPE_32, (u32)DEC_F_LUT_SLOPE_32,         0,  26 ,  0x0},
-};
-#endif
+
 //coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason 9_3_01
 static struct vio_reg_def cpd_regs[NUM_OF_CPD_REG]={
 	{"CPD_ON",                              0x0000, RW, 0x0},
@@ -500,118 +364,7 @@ static struct vio_reg_def cpd_regs[NUM_OF_CPD_REG]={
 	{"CPD_LUT_SLOPE_31",                       0x067C, RW, 0x0},
 	{"CPD_LUT_SLOPE_32",                       0x0680, RW, 0x0},
 };
-#if 0
-static struct vio_field_def cpd_fields[NUM_OF_CPD_FIELD] = {
-	{(u32)CPD_ON, (u32)CPD_ON,                  0,  1 ,   0x0},
-	{(u32)CPD_VALID_IDX, (u32)CPD_VALID_IDX,        0,  7 ,   0x0},
-	{(u32)CPD_SHIFT_BIT, (u32)CPD_SHIFT_BIT,         0,  5 ,  0x0},
-	{(u32)CPD_CLIP_L, (u32)CPD_CLIP_L,            0,  20 ,  0x0},
-	{(u32)CPD_CLIP_H, (u32)CPD_CLIP_H,            0,  20 ,  0x0},
-	{(u32)CPD_LUT_IN_0, (u32)CPD_F_LUT_IN_0,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_1, (u32)CPD_F_LUT_IN_1,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_2, (u32)CPD_F_LUT_IN_2,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_3, (u32)CPD_F_LUT_IN_3,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_4, (u32)CPD_F_LUT_IN_4,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_5, (u32)CPD_F_LUT_IN_5,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_6, (u32)CPD_F_LUT_IN_6,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_7, (u32)CPD_F_LUT_IN_7,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_8, (u32)CPD_F_LUT_IN_8,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_9, (u32)CPD_F_LUT_IN_9,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_10, (u32)CPD_F_LUT_IN_10,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_11, (u32)CPD_F_LUT_IN_11,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_12, (u32)CPD_F_LUT_IN_12,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_13, (u32)CPD_F_LUT_IN_13,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_14, (u32)CPD_F_LUT_IN_14,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_15, (u32)CPD_F_LUT_IN_15,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_16, (u32)CPD_F_LUT_IN_16,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_17, (u32)CPD_F_LUT_IN_17,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_18, (u32)CPD_F_LUT_IN_18,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_19, (u32)CPD_F_LUT_IN_19,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_20, (u32)CPD_F_LUT_IN_20,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_21, (u32)CPD_F_LUT_IN_21,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_22, (u32)CPD_F_LUT_IN_22,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_23, (u32)CPD_F_LUT_IN_23,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_24, (u32)CPD_F_LUT_IN_24,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_25, (u32)CPD_F_LUT_IN_25,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_26, (u32)CPD_F_LUT_IN_26,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_27, (u32)CPD_F_LUT_IN_27,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_28, (u32)CPD_F_LUT_IN_28,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_29, (u32)CPD_F_LUT_IN_29,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_30, (u32)CPD_F_LUT_IN_30,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_31, (u32)CPD_F_LUT_IN_31,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_32, (u32)CPD_F_LUT_IN_32,         0,  24 ,  0x0},
-	{(u32)CPD_LUT_IN_33, (u32)CPD_F_LUT_IN_33,         0,  24 ,  0x0},
 
-	{(u32)CPD_LUT_OUT_0, (u32)CPD_F_LUT_OUT_0,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_1, (u32)CPD_F_LUT_OUT_1,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_2, (u32)CPD_F_LUT_OUT_2,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_3, (u32)CPD_F_LUT_OUT_3,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_4, (u32)CPD_F_LUT_OUT_4,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_5, (u32)CPD_F_LUT_OUT_5,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_6, (u32)CPD_F_LUT_OUT_6,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_7, (u32)CPD_F_LUT_OUT_7,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_8, (u32)CPD_F_LUT_OUT_8,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_9, (u32)CPD_F_LUT_OUT_9,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_10, (u32)CPD_F_LUT_OUT_10,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_11, (u32)CPD_F_LUT_OUT_11,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_12, (u32)CPD_F_LUT_OUT_12,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_13, (u32)CPD_F_LUT_OUT_13,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_14, (u32)CPD_F_LUT_OUT_14,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_15, (u32)CPD_F_LUT_OUT_15,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_16, (u32)CPD_F_LUT_OUT_16,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_17, (u32)CPD_F_LUT_OUT_17,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_18, (u32)CPD_F_LUT_OUT_18,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_19, (u32)CPD_F_LUT_OUT_19,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_20, (u32)CPD_F_LUT_OUT_20,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_21, (u32)CPD_F_LUT_OUT_21,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_22, (u32)CPD_F_LUT_OUT_22,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_23, (u32)CPD_F_LUT_OUT_23,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_24, (u32)CPD_F_LUT_OUT_24,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_25, (u32)CPD_F_LUT_OUT_25,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_26, (u32)CPD_F_LUT_OUT_26,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_27, (u32)CPD_F_LUT_OUT_27,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_28, (u32)CPD_F_LUT_OUT_28,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_29, (u32)CPD_F_LUT_OUT_29,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_30, (u32)CPD_F_LUT_OUT_30,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_31, (u32)CPD_F_LUT_OUT_31,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_32, (u32)CPD_F_LUT_OUT_32,         0,  20 ,  0x0},
-	{(u32)CPD_LUT_OUT_33, (u32)CPD_F_LUT_OUT_33,         0,  20 ,  0x0},
-
-	{(u32)CPD_LUT_SLOPE_0, (u32)CPD_F_LUT_SLOPE_0,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_1, (u32)CPD_F_LUT_SLOPE_1,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_2, (u32)CPD_F_LUT_SLOPE_2,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_3, (u32)CPD_F_LUT_SLOPE_3,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_4, (u32)CPD_F_LUT_SLOPE_4,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_5, (u32)CPD_F_LUT_SLOPE_5,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_6, (u32)CPD_F_LUT_SLOPE_6,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_7, (u32)CPD_F_LUT_SLOPE_7,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_8, (u32)CPD_F_LUT_SLOPE_8,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_9, (u32)CPD_F_LUT_SLOPE_9,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_10, (u32)CPD_F_LUT_SLOPE_10,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_11, (u32)CPD_F_LUT_SLOPE_11,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_12, (u32)CPD_F_LUT_SLOPE_12,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_13, (u32)CPD_F_LUT_SLOPE_13,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_14, (u32)CPD_F_LUT_SLOPE_14,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_15, (u32)CPD_F_LUT_SLOPE_15,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_16, (u32)CPD_F_LUT_SLOPE_16,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_17, (u32)CPD_F_LUT_SLOPE_17,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_18, (u32)CPD_F_LUT_SLOPE_18,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_19, (u32)CPD_F_LUT_SLOPE_19,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_20, (u32)CPD_F_LUT_SLOPE_20,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_21, (u32)CPD_F_LUT_SLOPE_21,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_22, (u32)CPD_F_LUT_SLOPE_22,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_23, (u32)CPD_F_LUT_SLOPE_23,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_24, (u32)CPD_F_LUT_SLOPE_24,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_25, (u32)CPD_F_LUT_SLOPE_25,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_26, (u32)CPD_F_LUT_SLOPE_26,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_27, (u32)CPD_F_LUT_SLOPE_27,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_28, (u32)CPD_F_LUT_SLOPE_28,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_29, (u32)CPD_F_LUT_SLOPE_29,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_30, (u32)CPD_F_LUT_SLOPE_30,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_31, (u32)CPD_F_LUT_SLOPE_31,         0,  25 ,  0x0},
-	{(u32)CPD_LUT_SLOPE_32, (u32)CPD_F_LUT_SLOPE_32,         0,  25 ,  0x0},
-};
-#endif
 //coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason 9_3_01
 static struct vio_reg_def dpc_regs[NUM_OF_DPC_REG]={
 	{"DPC_ON",                                       0x0000, RW, 0x0},
@@ -643,38 +396,7 @@ static struct vio_reg_def dpc_regs[NUM_OF_DPC_REG]={
 	{"DPC_ALPHA_BLENDING_MANUAL_VALUE",              0x0068, RW, 0x0},
 	{"DPC_SHOW_DP_ENABLE",                           0x006C, RW, 0x0},
 };
-#if 0
-static struct vio_field_def dpc_fields[NUM_OF_DPC_FIELD] = {  // FIXME  default value
-	{(u32)DPC_ON, (u32)DPC_F_ON,       0,  1 ,   0x0},
-	{(u32)DPC_SETTING, (u32)MAX_NUM,        0,  1 ,   0x1},
-	{(u32)DPC_PRED_HOT_PIXEL_THR, (u32)PRED_HOT_PIXEL_THR,         0,  13 ,  0x330},
-	{(u32)DPC_PRED_COLD_PIXEL_THR, (u32)PRED_CODE_PIXEL_THR,           0,  13 ,  0x400},
-	{(u32)DPC_PRED_RANGE_G_FOR_G_L, (u32)PRED_RANGE_G_FOR_G_L,          0,  20 ,  0x23500},
-	{(u32)DPC_PRED_RANGE_G_FOR_G_H, (u32)PRED_RANGE_G_FOR_G_H,          0,  20 ,  0x94000},
-	{(u32)DPC_PRED_RANGE_G_FOR_IR_L, (u32)PRED_RANGE_G_FOR_IR_L,         0,  20 ,  0x2000},
-	{(u32)DPC_PRED_RANGE_G_FOR_IR_H, (u32)PRED_RANGE_G_FOR_IR_H,         0,  20 ,  0x5000},
-	{(u32)DPC_PRED_RANGE_G_FOR_RB_L, (u32)PRED_RANGE_G_FOR_RB_L,         0,  20 ,  0x15000},
-	{(u32)DPC_PRED_RANGE_G_FOR_RB_H, (u32)PRED_RANGE_G_FOR_RB_H,         0,  20 ,  0x258080},
-	{(u32)DPC_PRED_DIFF_RB_HIGH_THR, (u32)PRED_DIFF_RB_HIGH_THR,         0,  20 ,  0x21000},
-	{(u32)DPC_PRED_DIFF_RB_LOW_THR, (u32)PRED_DIFF_RB_LOW_THR,          0,  20 ,  0x2200},
-	{(u32)DPC_PRED_DIFF_COEF_RB, (u32)PRED_DIFF_COEF_RB,         0,  28 ,   0x19},
-	{(u32)DPC_PRED_DIFF_G_HIGH_THR, (u32)PRED_DIFF_G_HIGH_THR,     0,  20 ,  0x18000},
-	{(u32)DPC_PRED_DIFF_G_LOW_THR, (u32)PRED_DIFF_G_LOW_THR,       0,  20 ,  0x2100},
-	{(u32)DPC_PRED_DIFF_COEF_G, (u32)PRED_DIFF_COEF_G,              0,  20 ,  0x57},
-	{(u32)DPC_PRED_DIFF_IR_HIGH_THR, (u32)PRED_DIFF_IR_HIGH_THR,          0,  20 ,  0x2600},
-	{(u32)DPC_PRED_DIFF_IR_LOW_THR, (u32)PRED_DIFF_IR_LOW_THR,          0, 20 ,  0x700},
-	{(u32)DPC_PRED_DIFF_COEF_IR, (u32)PRED_DIFF_COEF_IR,            0,  28 ,  0x16},
-	{(u32)DPC_PRED_G_RANGE_LEN, (u32)PRED_G_RANGE_LEN,             0,  2 ,  0x2},
-	{(u32)DPC_PRED_G_AVG_MAX, (u32)PRED_G_AVG_MAX,          0,  20 ,  0x1048575},
-	{(u32)DPC_PRED_INTERP_DIFF_THRES_G, (u32)PRED_INTERP_DIFF_THRES_G,     0, 20 ,  0x12799},
-	{(u32)DPC_PRED_INTERP_DIFF_THRES_RB, (u32)PRED_INTERP_DIFF_THRES_RB,   0, 22 ,  0x12799},
-	{(u32)DPC_PRED_DIFF_RB_THRES, (u32)PRED_DIFF_RB_THRES,                 0,  20 ,  0x10000},
-	{(u32)DPC_PRED_DIFF_SIDE_THRES, (u32)PRED_DIFF_SIDE_THRES,             0,  20 ,  0x25600},
-	{(u32)DPC_DIRECTION_DIFF_THR, (u32)DIRECTION_DIFF_THR,                 0,  20 ,  0x204800},
-	{(u32)DPC_ALPHA_BLENDING_MANUAL_VALUE, (u32)ALPHA_BLENDING_MANUAL_VALUE,    0,  17 ,  0x65536},
-	{(u32)DPC_SHOW_DP_ENABLE, (u32)DPC_F_SHOW_DP_ENABLE,                    0,  1 ,  0x0},
-};
-#endif
+
 //coverity[misra_c_2012_rule_9_3_violation:SUPPRESS],	## violation reason 9_3_01
 static struct vio_reg_def rgbir_regs[NUM_OF_RGBIR_REG]={
 	{"RGBIR_CTRL",                            0x0000, RW, 0x0},
@@ -814,53 +536,6 @@ static struct vio_field_def fifo_dma_ch_fields[NUM_OF_FIFO_DMA_CH_FIELD] = {
 	{(u32)GEN_INT_LINE_NUM67, (u32)GEN_INT_LINE_NUM6,   0, 13 , 0x0},
 };
 
-#if 0
-static struct vio_field_def fifo_dma_cmn_fields[NUM_OF_FIFO_DMA_CMN_FIELD] = {
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS15,  31, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS14,  30, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS13,  29, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS12,  28, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS11,  27, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS10,  26, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS9,   25, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS8,   24, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS7,   23, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS6,   22, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS5,   21, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS4,   20, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS3,   19, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS2,   18, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS1,   17, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS0,   16, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_RCH_STATUS15,  15, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS14,  14, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS13,  13, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS12,  12, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS11,  11, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_RCH_STATUS10,  10, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS9,   9, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS8,   8, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS7,   7, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS6,   6, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS5,   5, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS4,   4, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS3,   3, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS2,   2, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS1,   1, 1 , 0x0},
-	{(u32)DMA_CMN_STATUS, (u32)INT_WCH_STATUS0,   0, 1 , 0x0},
-	{(u32)SIZE_ERR, (u32)WQ_SIZE_ERR,     31, 1 , 0x0},
-	{(u32)SIZE_ERR, (u32)RQ_SIZE_ERR,     15, 1 , 0x0},
-	{(u32)DATA_MNR0, (u32)FIFO_MNR_EN,    0, 1 , 0x0},
-	{(u32)DATA_MNR1, (u32)FIFO_MNR_THR,   0, 32 , 0x0},
-};
-static struct vio_field_def cim_isp_roi_fields[NUM_OF_CIM_ISP_ROI_FIELD] = {
-	{(u32)CIM_ISP_ROI_ON, (u32)CIM_F_ISP_ROI_ON,  0, 1 , 0x0},
-	{(u32)CIM_ISP_ROI_START,  (u32)CIM_ISP_ROI_START_Y, 16, 16 , 0x0},
-	{(u32)CIM_ISP_ROI_START,  (u32)CIM_ISP_ROI_START_X, 0, 16 , 0x0},
-	{(u32)CIM_ISP_ROI_OUTPUT_SIZE, (u32)CIM_ISP_ROI_OUTPUT_HEIGHT, 16, 16 , 0x0},
-	{(u32)CIM_ISP_ROI_OUTPUT_SIZE, (u32)CIM_ISP_ROI_OUTPUT_WIDTH,  0, 16 , 0x0},
-};
-#endif
 static struct vio_field_def cim_roi_fields[NUM_OF_CIM_ROI_FIELD] = {
 	{(u32)CIM_ROI_ON, (u32)CIM_F_ROI_ON,  0, 1 , 0x0},
 	{(u32)CIM_ROI_START,  (u32)CIM_ROI_START_Y, 16, 16 , 0x0},
@@ -1073,8 +748,57 @@ static struct vio_field_def cim_ipi_fields[NUM_OF_CIM_IPI_FIELD] = {
 	{(u32)IPI_FUSA_CTRL, (u32)IPI_OVERFLOW_INJECT_EN,     17, 1 , 0x0},
 };
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+static void __iomem* chn_to_dma_ch_base_for_sigib(void __iomem *base_addr, u8 ipi_chn, u8 wr_chn)
+{
+	if (wr_chn == MAIN_WR_CH) {
+			vio_warn("sigib not support main write channel\n");
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
+			return (base_addr + FIFO_DMA0_REG_OFFSET + FIFO_DMA_WCHN0_OFFSET +
+					ipi_chn * FIFO_DMA_CHN_REG_SIZE);
+	}
+	if (wr_chn == ROI_WR_CH) {
+		if (ipi_chn < 2u)
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
+			return (base_addr + FIFO_DMA0_REG_OFFSET + FIFO_DMA_WCHN0_OFFSET +
+					(ipi_chn + 2u) * FIFO_DMA_CHN_REG_SIZE);
+	}
+
+	if (wr_chn == EMB_WR_CH)
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
+		return (base_addr + FIFO_DMA0_REG_OFFSET + FIFO_DMA_WCHN0_OFFSET +
+				(ipi_chn + 4u) * FIFO_DMA_CHN_REG_SIZE);
+	return NULL;
+}
+#endif
+
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Calculate DMA channel base address
+ * @retval Mapped DMA channel register base address
+ * @param[in] base_addr: CIM base register address
+ * @param[in] channel: ipi channel
+ * @param[in] wr_chn: Write channel type (MAIN/ROI/EMB/DDRIN)
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static void __iomem* chn_to_dma_ch_base(void __iomem *base_addr, u8 ipi_chn, u8 wr_chn)
 {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	struct j6_cim_dev *cim;
+
+	cim = cim_get_dev(0);
+	if (cim->base_reg == base_addr) {
+		vio_dbg("for sigib cim0\n");
+		return chn_to_dma_ch_base_for_sigib(base_addr, ipi_chn, wr_chn);
+	}
+#endif
 	if (wr_chn == MAIN_WR_CH)
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
 		return (base_addr + FIFO_DMA0_REG_OFFSET + FIFO_DMA_WCHN0_OFFSET +
@@ -1097,9 +821,13 @@ static void __iomem* chn_to_dma_ch_base(void __iomem *base_addr, u8 ipi_chn, u8 
 				(ipi_chn + 2u) * FIFO_DMA_CHN_REG_SIZE);
 
 	if (wr_chn == DDRIN_WR_CH)
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
 		return (base_addr + FIFO_DMA0_REG_OFFSET + FIFO_DMA_RCHN0_OFFSET);
-
+#else
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
+		return (base_addr + FIFO_DMA0_REG_OFFSET + FIFO_DMA_RCHN0_OFFSET + COV_RCH(ipi_chn) * FIFO_DMA_CHN_REG_SIZE);
+#endif
 	return NULL;
 }
 
@@ -1130,6 +858,21 @@ void cim_set_ipi_enable(void __iomem *base_addr, u8 ipi_chn, u32 enable)
 			&cim_ipi_fields[field_offset], enable);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Enable/disable IPI channel processing
+ * @retval enable Control flag (1-enable, 0-disable)
+ * @param[in] base_addr: Cim base address
+ * @param[in] ipi_chn: IPI channel index
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 u32 cim_get_ipi_enable(void __iomem *base_addr, u8 ipi_chn)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -1138,6 +881,21 @@ u32 cim_get_ipi_enable(void __iomem *base_addr, u8 ipi_chn)
 			&cim_ipi_fields[CIM_RX_EN]);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Get motion noise reduction shadow configuration
+ * @retval Current MNR configuration bits
+ * @param[in] base_addr: Cim base address
+ * @param[in] ipi_chn: IPI channel index
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 u32 cim_get_ipi_data_mnr_shd(void __iomem *base_reg, u8 ipi_chn)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -1145,6 +903,22 @@ u32 cim_get_ipi_data_mnr_shd(void __iomem *base_reg, u8 ipi_chn)
 			&cim_ipi_regs[SHD_MNR_EN_CFG]);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Control hardware-assisted frame dropping
+ * @retval None
+ * @param[in] base_addr: Cim base address
+ * @param[in] ipi_chn: IPI channel index
+ * @param[in] enable: Enable hardware drop mechanism
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_ipi_hw_drop(void __iomem *base_reg, u8 ipi_chn, u8 enable)
 {
 	u32 field_offset;
@@ -1166,6 +940,22 @@ void cim_set_ipi_hw_drop(void __iomem *base_reg, u8 ipi_chn, u8 enable)
 			&cim_fields[field_offset], reg_value);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Enable/disable ipi frame dropping
+ * @retval None
+ * @param[in] base_addr: Cim base address
+ * @param[in] ipi_chn: IPI channel index
+ * @param[in] enable: Enable flag (1 = enable drop, 0 = disable drop)
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_ipi_drop(void __iomem *base_reg, u8 ipi_chn, u8 enable)
 {
 	u32 field_offset;
@@ -1187,6 +977,22 @@ void cim_set_ipi_drop(void __iomem *base_reg, u8 ipi_chn, u8 enable)
 			&cim_fields[field_offset], reg_value);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Enable/disable drop completion status for an IPI channel
+ * @retval None
+ * @param[in] base_addr: Cim base address
+ * @param[in] ipi_chn: IPI channel index
+ * @param[in] enable: Enable flag (1 = enable, 0 = disable)
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_ipi_drop_done(void __iomem *base_reg, u8 ipi_chn, u8 enable)
 {
 	u32 field_offset;
@@ -1208,6 +1014,21 @@ void cim_set_ipi_drop_done(void __iomem *base_reg, u8 ipi_chn, u8 enable)
 			&cim_fields[field_offset], reg_value);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Perform a software reset on an IPI channel
+ * @retval None
+ * @param[in] base_addr: Cim base address
+ * @param[in] ipi_chn: IPI channel index (0-based)
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_ipi_soft_reset(void __iomem *base_reg, u8 ipi_chn)
 {
 	osal_udelay(25);
@@ -1219,6 +1040,22 @@ void cim_set_ipi_soft_reset(void __iomem *base_reg, u8 ipi_chn)
 	vio_info("%s ipi%d reset done\n", __func__, ipi_chn);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Configure Motion Noise Reduction (MNR) for IPI channel
+ * @retval None
+ * @param[in] base_addr: Cim base address
+ * @param[in] ipi_chn: IPI channel index (0-based)
+ * @param[in] enable: Enable flag (1 = enable, 0 = disable)
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_ipi_data_mnr(void __iomem *base_reg, u8 ipi_chn, u8 enable)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -1227,6 +1064,22 @@ void cim_set_ipi_data_mnr(void __iomem *base_reg, u8 ipi_chn, u8 enable)
 			&cim_ipi_fields[IPI_DATA_MNR_EN], enable);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Set MNR threshold for noise detection
+ * @retval None
+ * @param[in] base_addr: Cim base address
+ * @param[in] ipi_chn: IPI channel index (0-based)
+ * @param[in] threshold: MNR threshold value
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_ipi_mnr_threshold(void __iomem *base_reg, u8 ipi_chn, u32 threshold)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -1234,6 +1087,23 @@ void cim_set_ipi_mnr_threshold(void __iomem *base_reg, u8 ipi_chn, u32 threshold
 			&cim_ipi_regs[IPI0_DATA_MNR_THR], threshold);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Configure frame extraction parameters
+ * @retval None
+ * @param[in] base_addr: Cim base address
+ * @param[in] ipi_chn: IPI channel index (0-based)
+ * @param[in] m: Numerator for frame extraction ratio
+ * @param[in] n: Denominator for frame extraction ratio
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_ipi_frame_ctrl(void __iomem *base_reg, u8 ipi_chn, u32 m, u32 n)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -1254,6 +1124,21 @@ void cim_set_ipi_frame_ctrl(void __iomem *base_reg, u8 ipi_chn, u32 m, u32 n)
 			&cim_ipi_fields[FRAME_EXTRACT_RELOAD], 0u);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Get image dimension error status
+ * @retval Error status register value
+ * @param[in] base_addr: Cim base address
+ * @param[in] ipi_chn: IPI channel index (0-based)
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 u32 cim_get_ipi_size_err(void __iomem *base_reg, u8 ipi_chn)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -1261,26 +1146,27 @@ u32 cim_get_ipi_size_err(void __iomem *base_reg, u8 ipi_chn)
 			&cim_ipi_regs[IPI_SIZE_ERR]);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Control frame extraction enable state
+ * @retval Error status register value
+ * @param[in] base_addr: Cim base address
+ * @param[in] ipi_chn: IPI channel index (0-based)
+ * @param[in] enable Enable flag (1 = enable extraction, 0 = disable)
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_frame_extract_en(void __iomem *base_reg, u8 ipi_chn, u8 enable)
 {
 	vio_hw_set_field(base_reg, &cim_regs[FRAME_EXTRACT_EN],
 			&cim_fields[(u8)IPI0_FRAME_EXTRACT_EN - ipi_chn], enable);
 }
-
-#if 0
-void cim_set_fifo_dma_data_mnr(void __iomem *base_reg, u8 ipi_chn, u8 enable)
-{
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
-	vio_hw_set_field(base_reg + FIFO_DMA0_REG_OFFSET,
-			&fifo_dma_cmn_regs[DATA_MNR0],
-			&fifo_dma_cmn_fields[FIFO_MNR_EN], 1u);  // TODO
-
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
-	vio_hw_set_field(base_reg + FIFO_DMA1_REG_OFFSET,
-			&fifo_dma_cmn_regs[DATA_MNR0],
-			&fifo_dma_cmn_fields[FIFO_MNR_EN], 1u);  // TODO
-}
-#endif
 
 /**
  * @NO{S10E04C01}
@@ -1346,34 +1232,6 @@ void cim_get_image_size(void __iomem *base_addr, u8 channel, u32 *width, u32 *he
 			&cim_ipi_regs[IPI_IMG_SIZE],
 			&cim_ipi_fields[IPI_IMG_HEIGHT]);
 }
-
-#if 0
-/**
- * @NO{S10E04C01}
- * @ASIL{B}
- * @brief Config ipi size register interface
- * @retval None
- * @param[in] base_addr: cim base address
- * @param[in] channel: ipi channel
- * @param[in] width: width
- * @param[in] height: height
- * @param[out] None
- * @data_read None
- * @data_updated None
- * @compatibility None
- * @callgraph
- * @callergraph
- * @design
- */
-void cim_set_halt_disable(void __iomem *base_addr, u8 channel, u8 enable)
-{
-	u32 offset;
-
-	offset = (u32)CIM_IPI0_DATA_CTRL + ((u32)channel * REG_STEP);
-	vio_hw_set_field(base_addr, &cim_regs[offset],
-			&cim_fields[CIM_F_IPI_HALT_DISABLE], enable);
-}
-#endif
 
 /**
  * @NO{S10E04C01}
@@ -1455,35 +1313,6 @@ void cim_set_yuv_swap(void __iomem *base_addr, u8 channel, u32 enable)
 			&cim_ipi_regs[offset],
 			&cim_ipi_fields[IPI_Y_UV_SWAP], enable);
 }
-
-/**
- * @NO{S10E04C01}
- * @ASIL{B}
- * @brief Config ipi debug clear register interface
- * @retval None
- * @param[in] base_addr: cim base address
- * @param[in] channel: ipi channel
- * @param[in] enable: Enable or disable
- * @param[out] None
- * @data_read None
- * @data_updated None
- * @compatibility None
- * @callgraph
- * @callergraph
- * @design
- */
-#if 0
-void cim_set_debug_clear(void __iomem *base_addr, u8 channel, u32 enable)
-{
-	u32 offset;
-
-	offset = (u32)IPI_DATA_CTRL;
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
-	vio_hw_set_field(base_addr + IPI0_REG_OFFSET + channel * IPI_REG_SIZE,
-			&cim_ipi_regs[offset],
-			&cim_ipi_fields[IPI_DBG_CLEAR], enable);
-}
-#endif
 
 /**
  * @NO{S10E04C01}
@@ -1717,6 +1546,21 @@ void cim_set_timestamp_en(void __iomem *base_addr, u8 channel,
 			enable);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Get LPWM timestamp enable status for an ipi channel
+ * @retval Enable status (1-enabled, 0-disabled)
+ * @param[in] base_addr: cim base address
+ * @param[in] channel: ipi channel
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 u32 cim_get_lpwm_timestamp_en(void __iomem *base_addr, u8 channel)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -1725,6 +1569,21 @@ u32 cim_get_lpwm_timestamp_en(void __iomem *base_addr, u8 channel)
 			&cim_ipi_fields[LPWM_TIMESTAMP_EN]);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Get current LPWM trigger source selection
+ * @retval Currently configured trigger source selection
+ * @param[in] base_addr: cim base address
+ * @param[in] channel: ipi channel
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 u32 cim_get_lpwm_timestamp_sel(void __iomem *base_addr, u8 channel)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -1733,6 +1592,23 @@ u32 cim_get_lpwm_timestamp_sel(void __iomem *base_addr, u8 channel)
 			&cim_ipi_fields[LPWM_TRIG_SEL]);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Configure LPWM timestamp capture parameters
+ * @retval None
+ * @param[in] base_addr: cim base address
+ * @param[in] channel: ipi channel
+ * @param[in] sel: Trigger source selection
+ * @param[in] enable: Timestamp capture enable
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_lpwm_timestamp_en(void __iomem *base_addr, u8 channel,
 		u8 sel, u8 enable)
 {
@@ -1780,6 +1656,21 @@ u64 cim_get_timestamp(void __iomem *base_addr, u8 channel)
 	return timestamp & CIM_RTC_TIMESTAMP_MASK;
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Get combined 64-bit LPWM timestamp value
+ * @retval 48-bit timestamp value
+ * @param[in] base_addr: cim base address
+ * @param[in] channel: ipi channel
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 u64 cim_get_lpwm_timestamp(void __iomem *base_addr, u8 channel)
 {
 	u64 timestamp_l, timestamp_m;
@@ -1796,6 +1687,25 @@ u64 cim_get_lpwm_timestamp(void __iomem *base_addr, u8 channel)
 	return timestamp & CIM_RTC_TIMESTAMP_MASK;
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Get YUV CRC validation result for different write channels
+ * @retval 32-bit CRC checksum value
+ * @param[in] base_addr: cim base address
+ * @param[in] channel: ipi channel
+ * @param[in] wr_chn: Write channel type:
+ *              - MAIN_WR_CH: Main image channel
+ *              - ROI_WR_CH: ROI data channel
+ *              - EMB_WR_CH: Embedded data channel
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 u32 cim_get_crc_result(void __iomem *base_addr, u8 channel, u8 wr_chn)
 {
 	u32 crc_value = 0;
@@ -1818,6 +1728,25 @@ u32 cim_get_crc_result(void __iomem *base_addr, u8 channel, u8 wr_chn)
 	return crc_value;
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Get RAW CRC validation result for different write channels
+ * @retval 32-bit CRC checksum value
+ * @param[in] base_addr: cim base address
+ * @param[in] channel: ipi channel
+ * @param[in] wr_chn: Write channel type:
+ *              - MAIN_WR_CH: Main image channel
+ *              - ROI_WR_CH: ROI data channel
+ *              - EMB_WR_CH: Embedded data channel
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 u32 cim_get_isp_crc_result(void __iomem *base_addr, u8 channel, u8 wr_chn)
 {
 	u32 crc_value = 0;
@@ -1835,6 +1764,22 @@ u32 cim_get_isp_crc_result(void __iomem *base_addr, u8 channel, u8 wr_chn)
 	return crc_value;
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Configure RAW CRC result selection
+ * @retval None
+ * @param[in] base_addr: cim base address
+ * @param[in] channel: ipi channel
+ * @param[in] result_sel Result selection(0: disable, 1: enable)
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_isp_crc_ctrl(void __iomem *base_addr, u8 channel, u8 result_sel)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -1893,13 +1838,7 @@ void cim_set_test_pattern(void __iomem *base_reg, u8 ipi_chn,
 	u32 y, cb, cr;
 	void __iomem *base_addr;
 
-	if (cim_clk_freq() == 0)
-		/* clock TODO */
-		/* clk_hz = (u32)vio_get_clk_rate("cam_dma"); */
-		clk_hz = (u32)(12000000u);  /* FPGA 12M */
-	else
-		clk_hz = (u32)cim_clk_freq();
-
+	clk_hz = cim_get_clk_freq();
 	v_line = p_data->height * 3u / 2u;
 	if (fps != 0u && v_line != 0u)
 		h_time = clk_hz / fps / v_line;
@@ -1982,17 +1921,30 @@ void cim_get_irq_src(void __iomem *base_reg, struct cim_irq_src_s *src)
 	u8 ipi_chn;
 	void __iomem *base_addr;
 	struct ipi_intr_s *ipi_int = NULL;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	struct j6_cim_dev *cim0;
+
+	cim0 = cim_get_dev(0);
+#endif
+
+	src->ipi_drop_status = vio_hw_get_reg(base_reg, &cim_regs[CIM_IPI_STATUS1]);
+	vio_hw_set_reg(base_reg, &cim_regs[CIM_IPI_STATUS1], src->ipi_drop_status);
+
+	src->ipi_drop_done_status = vio_hw_get_reg(base_reg, &cim_regs[CIM_IPI_STATUS2]);
+	vio_hw_set_reg(base_reg, &cim_regs[CIM_IPI_STATUS2], src->ipi_drop_done_status);
+
+	src->dma_status = vio_hw_get_reg(base_reg, &cim_regs[FIFO_DMA_STATUS2]);
+	vio_hw_set_reg(base_reg, &cim_regs[FIFO_DMA_STATUS2], src->dma_status);
 
 	for (ipi_chn = 0; ipi_chn < CIM_IPI_MAX_NUM; ipi_chn++) {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+		if (cim0->base_reg == base_reg && ipi_chn >= SIGIB_CIM0_IPI_MAX_NUM)
+			continue;
+#endif
 		ipi_int = &src->ipi_intr[ipi_chn];
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
 		base_addr = base_reg + IPI0_REG_OFFSET + ipi_chn * IPI_REG_SIZE;
-		ipi_int->cim_ipi_fs = vio_hw_get_reg(base_addr,
-					&cim_ipi_regs[IPI_FS_INT_ST]);
-		vio_hw_set_reg(base_addr, &cim_ipi_regs[IPI_FS_INT_ST],
-				ipi_int->cim_ipi_fs);
-		ipi_int->cim_ipi_fe = vio_hw_get_reg(base_addr,
-					&cim_ipi_regs[IPI_FE_INT_ST]);
+		ipi_int->cim_ipi_fe = vio_hw_get_reg(base_addr, &cim_ipi_regs[IPI_FE_INT_ST]);
 		vio_hw_set_reg(base_addr, &cim_ipi_regs[IPI_FE_INT_ST],
 				ipi_int->cim_ipi_fe);
 
@@ -2017,52 +1969,13 @@ void cim_get_irq_src(void __iomem *base_reg, struct cim_irq_src_s *src)
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
 		vio_hw_set_reg(base_addr + EMB_OFFSET, &cim_emb_regs[EMB_HERR_INT],
 				ipi_int->cim_emb_herr);
+
+		ipi_int->cim_ipi_fs = vio_hw_get_reg(base_addr, &cim_ipi_regs[IPI_FS_INT_ST]);
+		vio_hw_set_reg(base_addr, &cim_ipi_regs[IPI_FS_INT_ST],
+				ipi_int->cim_ipi_fs);
 	}
-
-	src->ipi_drop_status = vio_hw_get_reg(base_reg, &cim_regs[CIM_IPI_STATUS1]);
-	vio_hw_set_reg(base_reg, &cim_regs[CIM_IPI_STATUS1], src->ipi_drop_status);
-
-	src->ipi_drop_done_status = vio_hw_get_reg(base_reg, &cim_regs[CIM_IPI_STATUS2]);
-	vio_hw_set_reg(base_reg, &cim_regs[CIM_IPI_STATUS2], src->ipi_drop_done_status);
-
-	src->dma_status = vio_hw_get_reg(base_reg, &cim_regs[FIFO_DMA_STATUS2]);
-	vio_hw_set_reg(base_reg, &cim_regs[FIFO_DMA_STATUS2], src->dma_status);
 }
 
-#if 0
-/**
- * @NO{S10E04C01}
- * @ASIL{B}
- * @brief Config ipi herr_int_en register interface
- * @retval None
- * @param[in] base_addr: cim base address
- * @param[in] channel: ipi channel
- * @param[in] enable: Enable or disable
- * @param[out] None
- * @data_read None
- * @data_updated None
- * @compatibility None
- * @callgraph
- * @callergraph
- * @design
- */
-u32 cim_dma_get_ch_lines(void __iomem *base_reg, u8 channel)
-{
-	u32 lines;
-	u32 offset;
-
-	offset = (u32)CIM_FIFO_DMA_STATUS2 + ((u32)channel / REG_STEP);
-	if ((channel % REG_STEP) == 0u)
-		lines = vio_hw_get_field(base_reg,
-				&cim_regs[offset],
-				&cim_fields[DMA_CH_EVEN_SEND_LINE_NUM]);
-	else
-		lines = vio_hw_get_field(base_reg,
-				&cim_regs[offset],
-				&cim_fields[DMA_CH_ODD_SEND_LINE_NUM]);
-	return lines;
-}
-#endif
 
 /**
  * @NO{S10E04C01}
@@ -2116,6 +2029,22 @@ void cim_set_wr_en(void __iomem *base_reg, u8 ipi_chn, u8 wr_chn, u8 enable)
 			&cim_ipi_regs[offset], &cim_ipi_fields[DMA_WR0_EN], enable);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Config rd_en register interface
+ * @retval None
+ * @param[in] base_addr: cim base address
+ * @param[in] channel: ipi channel
+ * @param[in] enable: Enable or disable
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_rd_en(void __iomem *base_reg, u8 ipi_chn, u32 enable)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -2175,6 +2104,21 @@ void cim_set_wr_data_type(void __iomem *base_reg, u8 ipi_chn, u8 wr_chn, u32 cfg
 			&cim_ipi_regs[offset], &cim_ipi_fields[DMA_WR0_DATA_TYPE], cfg);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Get wr_data_type register value
+ * @retval wr_data_type value
+ * @param[in] base_addr: cim base address
+ * @param[in] channel: ipi channel
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 u32 cim_get_wr0_data_type(void __iomem *base_reg, u8 ipi_chn)
 {
 	u32 offset;
@@ -2184,6 +2128,7 @@ u32 cim_get_wr0_data_type(void __iomem *base_reg, u8 ipi_chn)
 	return vio_hw_get_field(base_reg + IPI0_REG_OFFSET + ipi_chn * IPI_REG_SIZE,
 			&cim_ipi_regs[offset], &cim_ipi_fields[DMA_WR0_DATA_TYPE]);
 }
+
 /**
  * @NO{S10E04C01}
  * @ASIL{B}
@@ -2262,6 +2207,22 @@ void cim_set_emb_size(void __iomem *base_reg, u8 channel, u32 width, u32 height)
 			&cim_emb_regs[EMB_IMG_SIZE], &cim_emb_fields[EMB_IMG_HEIGHT], height);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Configure embedded data source for an ipi channel
+ * @retval None
+ * @param[in] base_addr: cim base address
+ * @param[in] channel: ipi channel
+ * @param[in] src: Data source selection
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_emb_src(void __iomem *base_reg, u8 channel, u8 src)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -2270,6 +2231,24 @@ void cim_set_emb_src(void __iomem *base_reg, u8 channel, u8 src)
 			&cim_ipi_fields[CIM_EMB_SRC], src);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Enable/disable embedded ROI extraction
+ * @retval None
+ * @param[in] base_addr: cim base address
+ * @param[in] channel: ipi channel
+ * @param[in] enable: Control flag:
+ *             - 1: Enable ROI extraction
+ *             - 0: Disable ROI extraction
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_emb_roi_en(void __iomem *base_reg, u8 channel, u32 enable)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -2277,6 +2256,23 @@ void cim_set_emb_roi_en(void __iomem *base_reg, u8 channel, u32 enable)
 			&cim_emb_regs[CIM_EMB_EN], enable);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Set starting coordinates for embedded ROI
+ * @retval None
+ * @param[in] base_addr: cim base address
+ * @param[in] channel: ipi channel
+ * @param[in] start_x: Horizontal start position (0-8191)
+ * @param[in] start_y: Vertical start position (0-8191)
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_emb_roi_start(void __iomem *base_reg, u8 channel, u32 start_x, u32 start_y)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -2287,6 +2283,24 @@ void cim_set_emb_roi_start(void __iomem *base_reg, u8 channel, u32 start_x, u32 
 			&cim_emb_regs[EMB_ROI_START], &cim_emb_fields[EMB_START_Y], start_y);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Control width error interrupt generation
+ * @retval None
+ * @param[in] base_addr: cim base address
+ * @param[in] channel: ipi channel
+ * @param[in] enable: Interrupt enable:
+ *             - 1: Enable width mismatch interrupts
+ *             - 0: Disable interrupts
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_emb_werr_intr(void __iomem *base_reg, u8 channel, u32 enable)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -2294,6 +2308,24 @@ void cim_set_emb_werr_intr(void __iomem *base_reg, u8 channel, u32 enable)
 			&cim_emb_regs[EMB_WERR_INT_EN], enable & 1u);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Control height error interrupt generation
+ * @retval None
+ * @param[in] base_addr: cim base address
+ * @param[in] channel: ipi channel
+ * @param[in] enable: Interrupt enable:
+ *             - 1: Enable width mismatch interrupts
+ *             - 0: Disable interrupts
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_emb_herr_intr(void __iomem *base_reg, u8 channel, u32 enable)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -2301,6 +2333,21 @@ void cim_set_emb_herr_intr(void __iomem *base_reg, u8 channel, u32 enable)
 			&cim_emb_regs[EMB_HERR_INT_EN], enable & 1u);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Get embedded data dimension error status
+ * @retval Error status bitmap
+ * @param[in] base_addr: cim base address
+ * @param[in] channel: ipi channel
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 u32 cim_get_emb_size_err(void __iomem *base_reg, u8 channel)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -2308,6 +2355,21 @@ u32 cim_get_emb_size_err(void __iomem *base_reg, u8 channel)
 			&cim_emb_regs[EMB_SIZE_ERR]);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Get embedded data dimension error status
+ * @retval debug status
+ * @param[in] base_addr: cim base address
+ * @param[in] channel: ipi channel
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 u32 cim_get_emb_debug(void __iomem *base_reg, u8 channel)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -2315,6 +2377,24 @@ u32 cim_get_emb_debug(void __iomem *base_reg, u8 channel)
 			&cim_emb_regs[EMB_DBG]);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Clear embedded data debug registers
+ * @retval None
+ * @param[in] base_addr: cim base address
+ * @param[in] channel: ipi channel
+ * @param[in] clear: Clear control:
+ *            - 1: Reset debug counters
+ *            - 0: No action
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_emb_debug_clear(void __iomem *base_reg, u8 channel, u8 clear)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -2322,10 +2402,34 @@ void cim_emb_debug_clear(void __iomem *base_reg, u8 channel, u8 clear)
 			&cim_emb_regs[EMB_DATA_CTRL], &cim_emb_fields[EMB_DBG_CLEAR], clear);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Enable RDMA frame completion interrupts
+ * @retval None
+ * @param[in] base_addr: cim base address
+ * @param[in] channel: ipi channel
+ * @param[in] enable Interrupt enable:
+ *             - 1: Enable interrupts
+ *             - 0: Disable interrupts
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void rdma_frame_done_en(void __iomem *base_reg, u8 ipi_chn, u8 enable)
 {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	vio_hw_set_field(base_reg, &cim_regs[FIFO_DMA_WCH_DONE_EN0],
 			&cim_fields[RCH_FRAME_DONE_EN], enable);
+#else
+	//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6.01
+	vio_hw_set_field(base_reg, &cim_regs[FIFO_DMA_WCH_DONE_EN0],
+		&cim_fields[RCH_FRAME_DONE_EN], enable << COV_RCH(ipi_chn));
+#endif
 	/* TODO use ipi_chn */
 }
 
@@ -2399,6 +2503,24 @@ void dma_frame_drop_done_en(void __iomem *base_reg, u8 ipi_chn, u8 wr_ch, u8 ena
 	vio_hw_set_field(base_reg, &cim_regs[FIFO_DMA_WCH_DONE_EN0],
 			&cim_fields[field_offset], reg_value);
 }
+
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Enable/Disable frame drop functionality for DMA write channels
+ * @retval None
+ * @param[in] base_addr: cim base address
+ * @param[in] ipi_chn: IPI channel number
+ * @param[in] wr_ch: DMA write channel index
+ * @param[in] enable Control flag (1: enable frame drop, 0: disable frame drop)
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
 void dma_frame_drop_en(void __iomem *base_reg, u8 ipi_chn, u8 wr_ch, u8 enable)
 {
@@ -2509,38 +2631,6 @@ void dma_set_base_addr(void __iomem *base_reg, u8 ipi_chn, u8 wr_chn, u32 addr)
 	vio_hw_set_field(base_addr, &fifo_dma_ch_regs[offset],
 			&fifo_dma_ch_fields[field_offset], addr >> 2);
 }
-
-/**
- * @NO{S10E04C01}
- * @ASIL{B}
- * @brief Config dma burst length register interface
- * @retval None
- * @param[in] base_addr: cim base address
- * @param[in] channel: ipi channel
- * @param[in] cfg: burst length value
- * @param[out] None
- * @data_read None
- * @data_updated None
- * @compatibility None
- * @callgraph
- * @callergraph
- * @design
- */
-#if 0
-void dma_set_max_blen(void __iomem *base_reg, u8 ipi_chn, u8 wr_chn, u8 cfg)
-{
-	void __iomem* base_addr;
-	u32 offset;
-	u32 field_offset;
-
-	base_addr = chn_to_dma_ch_base(base_reg, ipi_chn, wr_chn);
-
-	offset = (u32)BASE_ADDR;
-	field_offset = (u32)SW_MAX_BLEN;
-	vio_hw_set_field(base_addr, &fifo_dma_ch_regs[offset],
-			&fifo_dma_ch_fields[field_offset], cfg);
-}
-#endif
 
 /**
  * @NO{S10E04C01}
@@ -2670,6 +2760,22 @@ void cim_hw_dump(void __iomem *base_reg)
 	}
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Set the shift bit value for CPD module
+ * @retval None
+ * @param[in] base_addr: cim base address
+ * @param[in] ipi_chn: IPI channel number
+ * @param[in] shift_bit: Bit shift value
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_isp_set_cpd_shift_bit(void __iomem *base_reg, u8 ipi_chn, u8 shift_bit)
 {
 	void __iomem *base_addr;
@@ -2718,6 +2824,22 @@ void cim_isp_set_cpd_param(void __iomem *base_reg, u8 ipi_chn, cim_isp_cpd_param
 	}
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Set the shift bit value for DEC module
+ * @retval None
+ * @param[in] base_addr: cim base address
+ * @param[in] ipi_chn: IPI channel number
+ * @param[in] shift_bit: Bit shift value
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_isp_set_dec_shift_bit(void __iomem *base_reg, u8 ipi_chn, u8 shift_bit)
 {
 	void __iomem *base_addr;
@@ -2980,6 +3102,21 @@ void cim_isp_set_rgbir_param(void __iomem *base_reg, u8 ipi_chn, cim_isp_rgbir_p
 			rgbir_param->blending_rgb_cal_mode);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: Sets the RGB-IR sensor pattern mode for an IPI channel.
+ * @retval None
+ * @param[in] base_reg: cim base addres
+ * @param[in] ipi_chn: IPI channel number
+ * @param[out] pattern: Pattern mode value
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_rgbir_pattern(void __iomem *base_reg, u8 ipi_chn, u8 pattern)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -2988,6 +3125,20 @@ void cim_set_rgbir_pattern(void __iomem *base_reg, u8 ipi_chn, u8 pattern)
 			&cim_ipi_fields[IPI_RGBIR_PAT_MODE], pattern);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: Disables all NISP processing modules for an IPI channel
+ * @retval None
+ * @param[in] base_reg: cim base addres
+ * @param[in] ipi_chn: IPI channel number
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_disable_all_isp_param(void __iomem *base_reg, u8 ipi_chn)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -3006,6 +3157,21 @@ void cim_disable_all_isp_param(void __iomem *base_reg, u8 ipi_chn)
 			&cpd_regs[0], 0u);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: Enables or disables the RAW downscale module.
+ * @retval None
+ * @param[in] base_reg: cim base addres
+ * @param[in] ipi_chn: IPI channel number
+ * @param[in] enable: Control flag (1 = enable, 0 = disable)
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_raws_en(void __iomem *base_reg, u8 ipi_chn, u8 enable)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -3013,6 +3179,22 @@ void cim_set_raws_en(void __iomem *base_reg, u8 ipi_chn, u8 enable)
 			&raws_regs[RAWS_CTRL], enable);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: Configures the image dimensions for the RAWS module.
+ * @retval None
+ * @param[in] base_reg: cim base addres
+ * @param[in] ipi_chn: IPI channel number
+ * @param[in] width: Source image width in pixels
+ * @param[in] height Source image height in pixels
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_raws_size(void __iomem *base_reg, u8 ipi_chn, u32 width, u32 height)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -3023,6 +3205,24 @@ void cim_set_raws_size(void __iomem *base_reg, u8 ipi_chn, u32 width, u32 height
 			&raws_regs[RAWS_SIZE], &raws_fields[SRC_IMG_HEIGHT], height);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: Sets demosaic weight coefficients for the RAWS module.
+ * @retval None
+ * @param[in] base_reg: cim base addres
+ * @param[in] ipi_chn: IPI channel number
+ * @param[in] g0: Weight coefficient for green channel 0
+ * @param[in] g1: Weight coefficient for green channel 1
+ * @param[in] g2: Weight coefficient for green channel 2
+ * @param[in] g3: Weight coefficient for green channel 3
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_raws_weight(void __iomem *base_reg, u8 ipi_chn, u32 g0, u32 g1, u32 g2, u32 g3)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -3041,7 +3241,7 @@ void cim_set_raws_weight(void __iomem *base_reg, u8 ipi_chn, u32 g0, u32 g1, u32
  * @retval None
  * @param[in] base_reg: cim base addres
  * @param[in] roi_en: enbale roi or disable
- * @param[out] bytesPerLine
+ * @param[out] None
  * @data_read None
  * @data_updated None
  * @compatibility None
@@ -3062,12 +3262,10 @@ void cim_set_roi_en(void __iomem *base_addr, u8 ipi_chn, u8 enable)
  * @brief: set roi param
  * @retval None
  * @param[in] base_reg: cim base address
- * @param[in] channel: Indicate which ipi_rx
- * @param[in] start_x: Starting point X coordinate
- * @param[in] start_y: Starting point Y coordinate
+ * @param[in] channel: IIPI channel
  * @param[in] width: Width of output
- * @param[in] height: High output
- * @param[out] bytesPerLine
+ * @param[in] height: High of output
+ * @param[out] None
  * @data_read None
  * @data_updated None
  * @compatibility None
@@ -3085,6 +3283,23 @@ void cim_set_roi_size(void __iomem *base_reg, u8 channel, u32 width, u32 height)
 			&cim_roi_regs[CIM_ROI_OUTPUT_SIZE], &cim_roi_fields[CIM_ROI_OUTPUT_HEIGHT], height);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: Set the starting coordinates of the Region of Interest (ROI)
+ * @retval None
+ * @param[in] base_reg: cim base address
+ * @param[in] channel: IPI channel
+ * @param[in] start_x: Horizontal starting coordinate of ROI
+ * @param[in] start_y Vertical starting coordinate of ROI
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_roi_start(void __iomem *base_reg, u8 channel, u32 start_x, u32 start_y)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -3095,6 +3310,22 @@ void cim_set_roi_start(void __iomem *base_reg, u8 channel, u32 start_x, u32 star
 			&cim_roi_regs[CIM_ROI_START], &cim_roi_fields[CIM_ROI_START_Y], start_y);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: Enable/Disable the ISP ROI processing module
+ * @retval None
+ * @param[in] base_reg: cim base address
+ * @param[in] channel: IPI channel
+ * @param[in] enable: Enable control (1: enable, 0: disable)
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_isp_roi_en(void __iomem *base_addr, u8 ipi_chn, u8 enable)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -3102,6 +3333,23 @@ void cim_set_isp_roi_en(void __iomem *base_addr, u8 ipi_chn, u8 enable)
 			&cim_roi_regs[CIM_ISP_ROI_ON], enable);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: Enable/Disable the ISP ROI processing module
+ * @retval None
+ * @param[in] base_reg: cim base address
+ * @param[in] channel: IPI channel
+ * @param[in] width: Output image width in pixel
+ * @param[in] height: Output image height in pixels
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_isp_roi_size(void __iomem *base_reg, u8 channel, u32 width, u32 height)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -3114,6 +3362,23 @@ void cim_set_isp_roi_size(void __iomem *base_reg, u8 channel, u32 width, u32 hei
 			&cim_roi_fields[CIM_ISP_ROI_OUTPUT_HEIGHT], height);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: Enable/Disable the ISP ROI processing module
+ * @retval None
+ * @param[in] base_reg: cim base address
+ * @param[in] channel: IPI channel
+ * @param[in] width: Output image width in pixel
+ * @param[in] height: Output image height in pixels
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_isp_roi_start(void __iomem *base_reg, u8 channel, u32 start_x, u32 start_y)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -3126,13 +3391,44 @@ void cim_set_isp_roi_start(void __iomem *base_reg, u8 channel, u32 start_x, u32 
 			&cim_roi_fields[CIM_ISP_ROI_START_Y], start_y);
 }
 
-
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: Configure online ISP channel enable status
+ * @retval None
+ * @param[in] base_reg: cim base address
+ * @param[in] channel: IPI channel
+ * @param[in] enable: Enable control (1: enable, 0: disable)
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_online_isp(void __iomem *base_addr, u8 ipi_chn, u8 enable)
 {
 	vio_hw_set_field(base_addr, &cim_regs[CIM_ISP_OUT_CH_EN],
 			&cim_fields[(u8)ISP_CH0_EN - ipi_chn], enable);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: Enable/Disable the online ISP processing module
+ * @retval None
+ * @param[in] base_reg: cim base address
+ * @param[in] channel: IPI channel
+ * @param[in] enable: Enable control (1: enable, 0: disable)
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_enable_online_isp(void __iomem *base_addr, u8 ipi_chn, u8 enable)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -3141,6 +3437,22 @@ void cim_enable_online_isp(void __iomem *base_addr, u8 ipi_chn, u8 enable)
 			&cim_ipi_fields[CIM_ISP_EN], enable);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: Configure online Pyramid (PYM) processing parameters
+ * @retval None
+ * @param[in] base_reg: cim base address
+ * @param[in] channel: IPI channel
+ * @param[in] enable: Enable control (1: enable, 0: disable)
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_online_pym(void __iomem *base_addr, u8 ipi_chn, u8 enable)
 {
 	vio_hw_set_field(base_addr, &cim_regs[CIM_ISP_OUT_CH_EN],
@@ -3150,6 +3462,22 @@ void cim_set_online_pym(void __iomem *base_addr, u8 ipi_chn, u8 enable)
 			&cim_fields[PYM_SEL], ipi_chn);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: Enable/Disable the online Pyramid (PYM) processing module
+ * @retval None
+ * @param[in] base_reg: cim base address
+ * @param[in] channel: IPI channel
+ * @param[in] enable: Enable control (1: enable, 0: disable)
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_enable_online_pym(void __iomem *base_addr, u8 ipi_chn, u8 enable)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -3158,6 +3486,22 @@ void cim_enable_online_pym(void __iomem *base_addr, u8 ipi_chn, u8 enable)
 			&cim_ipi_fields[CIM_PYM_EN], enable);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: Configure the data source for the IPI channel
+ * @retval None
+ * @param[in] base_reg: cim base address
+ * @param[in] channel: IPI channel
+ * @param[in] src: Data source selection (see related enumeration)
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_data_src(void __iomem *base_addr, u8 ipi_chn, u8 src)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -3166,6 +3510,23 @@ void cim_set_data_src(void __iomem *base_addr, u8 ipi_chn, u8 src)
 			&cim_ipi_fields[CIM_SRC], src);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: Enable/Disable DMA channel for ISP data transfer
+ * @retval None
+ * @param[in] base_reg: cim base address
+ * @param[in] channel: IPI channel
+ * @param[in] wr_chn: DMA write channel index
+ * @param[in] enable: Enable control (1: enable, 0: disable)
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_set_dma_en(void __iomem *base_addr, u8 ipi_chn, u8 wr_chn, u8 enable)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01
@@ -3174,6 +3535,20 @@ void cim_set_dma_en(void __iomem *base_addr, u8 ipi_chn, u8 wr_chn, u8 enable)
 		&cim_ipi_fields[(u8)CIM_ISP_DMA_EN - wr_chn], enable);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: Clear interrupt block status flags
+ * @retval None
+ * @param[in] base_reg: cim base address
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_clear_int_block(void __iomem *base_addr)
 {
 	vio_hw_set_field(base_addr, &cim_regs[CIM_CTRL],
@@ -3184,6 +3559,21 @@ void cim_clear_int_block(void __iomem *base_addr)
 			&cim_fields[CIM_MSG_INT_BLK_IPI_DROP], 0);
 }
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: Perform overflow injection test for IPI channel
+ * @retval None
+ * @param[in] base_reg: cim base address
+ * @param[in] ipi_chn: IPI channel
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 void cim_overflow_inject(void __iomem *base_addr, u8 ipi_chn)
 {
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_01

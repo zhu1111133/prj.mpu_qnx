@@ -45,12 +45,15 @@ int32_t vpf_ioc_bind_flow(int32_t fd, uint32_t *flow_id);
 int32_t vpf_ioc_add_node(int32_t fd, uint32_t flow_id);
 int32_t vpf_ioc_del_node(int32_t fd, uint32_t flow_id);
 int32_t vpf_ioc_bind_node(int32_t fd, uint32_t bind_flag);
+int32_t vpf_ioc_unbind_node(int32_t fd, uint32_t bind_flag);
 int32_t vpf_ioc_event_callback(int32_t fd, void *data, size_t size);
+int32_t vpf_ioc_set_event_filter(int32_t fd, uint32_t event_filter);
 
 int32_t vio_dev_node_dqbuf_poll(int32_t fd, frame_desc_t *frame_desc, int32_t time_out);
 int32_t vpf_ioc_check_hw_status(int32_t fd);
-int32_t vpf_ioc_unbind_node(int32_t fd, uint32_t bind_flag);
+int32_t vpf_ioc_get_sys_info(int32_t fd, void *param, size_t size);
+#ifdef __QNX__
 int32_t vpf_node_get_shm_buffer(int32_t dev_fd, vpf_shm_buf_t *share_buf, uint32_t size);
 int32_t vpf_node_put_shm_buffer(vpf_shm_buf_t *share_buf);
-
+#endif
 #endif

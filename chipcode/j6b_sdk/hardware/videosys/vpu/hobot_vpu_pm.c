@@ -3,7 +3,7 @@
  *             Copyright (c) 2019 - 2023 Horizon Robotics, Inc.
  *                     All rights reserved.
  ***************************************************************************/
-#if defined(__linux__)
+#ifdef __linux__
 #include <linux/clk.h>
 #endif
 #include "hobot_vpu_pm.h"
@@ -14,7 +14,6 @@ static int32_t hb_vpu_clk_enable_clk(
 {
 	// uint64_t rate, round_rate, final_freq;
 	int32_t ret;
-
 	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	if (IS_ERR_OR_NULL((const void *)vpu_clk)) {
 		VPU_ERR_DEV(dev->device, "Invlid NULL clock.\n");

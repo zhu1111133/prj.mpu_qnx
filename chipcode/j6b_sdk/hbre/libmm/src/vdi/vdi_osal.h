@@ -21,7 +21,7 @@
 #define DEBUG_LEVEL5 (5)
 #define DEBUG_LEVEL6 (6)
 
-enum {NONE = 0, ERR, WARN, INFO, TRACE, MAX_LOG_LEVEL};
+enum {NONE=0, ERR, WARN, INFO, TRACE, VERBOSE, MAX_LOG_LEVEL};
 enum
 {
 	LOG_HAS_DAY_NAME   =    1UL << 0U, /**< Include day name [default: no] 	      */
@@ -101,17 +101,18 @@ typedef void*   osal_mutex_attr_t;
 	(__ret == EOK) ? __ret_value : __ret;							\
 })
 
+/* Notes: qnx can't use the null env for printf. */
 #define osal_getenv(env_path)								\
 ({															\
 	const char *__def_ret = "";								\
 	(getenv(env_path) == NULL)? __def_ret:getenv(env_path);	\
 })
-
+#define osal_env_is_empty(env_ptr) (((env_ptr) == NULL) || (strcmp((env_ptr), "") == 0))
 #else
 
 #define osal_ioctl(handle, cmd, data, size) ioctl((handle), (cmd), (data))
 #define osal_getenv(env_path)	getenv((env_path))
-
+#define osal_env_is_empty(env_ptr) ((env_ptr) == NULL)
 #endif
 
 
@@ -124,6 +125,7 @@ void DeInitLog(void);
 
 void SetMaxLogLevel(Int32 level);
 Int32 GetMaxLogLevel(void);
+void SettingLogLevel(void);
 
 //log print
 void LogMsg(Int32 level, const char *format, ...);

@@ -9,8 +9,9 @@ define PINFO
 PINFO DESCRIPTION=bpu driver
 endef
 
+NAME = bpu
 LIBS+= alog ion-client qh slog2 bpu_drv fusa-driver
-USEFILE=$(PROJECT_ROOT)/$(NAME).use
+USEFILE=$(PROJECT_ROOT)/main/bpu.use
 INSTALLDIR=sbin
 CCFLAGS = -g -DIPC_QNX
 CCFLAGS+= -DENABLE_OSAL_PR_SLOG2

@@ -15,6 +15,8 @@
     "nose_support": null,
     "part_type": null,
     "is_rootfs": false,
+    "is_hashtree_verity": false,
+    "hashtree_data_size": null,
     "part_type_guid": null,
     "pre_cmd": null,
     "post_cmd": null,
@@ -24,5 +26,8 @@
     "have_anti_ver": null,
     "load_addr": null,
     "entry_addr": null,
-	"bak_diff": false
+    "life_img": false,
+    "multi_img": false,
+    "no_img": false,
+    "bak_diff": false
 }

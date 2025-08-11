@@ -59,6 +59,7 @@ typedef struct _gpio_ops {
 typedef struct _child_irq {
 	int32_t	(*handle)(void *data);
 	void *data;
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 	int32_t gpio_num;
 } child_irq_t;
 
@@ -90,20 +91,23 @@ typedef struct _gpio_irq {
 	struct list_head list;
 	gpio_res_t *res;
 	uint32_t index;
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 	uint32_t gpio_num;
 } gpio_irq_t;
 
 typedef struct _gpio_cdev {
-	gpio_qnx_t       qnx_dev;
-	gpio_res_t       *gpio_res;
-	gpio_head_t      *gpio_head;
+	gpio_qnx_t			qnx_dev;
+	gpio_res_t          *gpio_res;
+	gpio_head_t         *gpio_head;
+	struct list_head    request_list_h;
+	osal_mutex_t        request_list_lock;
+	struct list_head    irq_list_h;
+	osal_mutex_t        irq_list_lock;
+	osal_atomic_t       usr_cnt;
 	uint32_t            exit_flag;
 } gpio_cdev_t;
 
 typedef struct _gpio_file {
-	struct list_head list_h;
-	struct list_head irq_list_h;
-	osal_mutex_t irq_list_lock;
 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	gpio_cdev_t *cdev;
 } gpio_file_t;

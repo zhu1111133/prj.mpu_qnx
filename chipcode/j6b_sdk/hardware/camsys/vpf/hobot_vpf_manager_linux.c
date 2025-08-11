@@ -818,6 +818,8 @@ static struct camsys_interface_ops g_camsys_cops = {
 	.cam_clk_disable = empty_camsys_clk_disable,
 	.cam_clk_get_rate = empty_camsys_clk_get_rate,
 	.cam_clk_set_rate = empty_camsys_clk_set_rate,
+	.cam_get_hw_id = NULL,
+	.cam_get_alias_id = NULL,
 };
 
 /**
@@ -958,7 +960,7 @@ s32 hobot_vpf_manager_probe(void)
 	vpf_set_drvdata(vpf_dev);
 	vio_get_callback_ops(&g_cim_cops, VIN_MODULE, COPS_0);
 	vio_get_callback_ops(&g_camsys_cops, CAMSYS_MODULE, COPS_1);
-	vpf_dev->flowid_mask = ((u32)1u << VIO_MAX_STREAM) - 1u;
+	vpf_dev->flowid_mask = VIO_STREAM_MASK;
 
 	return ret;
 }

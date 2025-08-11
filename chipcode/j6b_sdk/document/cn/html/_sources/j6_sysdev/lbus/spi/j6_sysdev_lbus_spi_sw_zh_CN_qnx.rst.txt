@@ -1,0 +1,110 @@
+SPI 软件说明
+===============
+
+软件构架图
+-------------
+
+.. image:: ./media/image03_01_zh_CN_qnx.png
+   :align: center
+
+.. raw:: html
+
+   <html xmlns="http://www.w3.org/1999/xhtml"><head></head><body><center>
+       <p>图3-1 SPI软件架构图</p>
+   </center></body></html>
+
+如上图3-1为SPI软件架构图，从下到上依次可以分为硬件IP层，驱动层和用户空间层，下面依次对各层进行介绍。
+
+-  硬件IP层：该层为SPI硬件层。
+
+-  驱动层：又可以细分为2层。
+
+   -  spi driver层：主要实现对SPI硬件IP的操作，另外还实现了spi
+      framework定义的接口。
+
+   -  spi framework层：可以理解为spi
+      driver的适配层，对下层定义了一组driver层需要实现的接口，对上提供了通用接口屏蔽了硬件细节。
+
+
+-  app层：为各种应用程序，这些应用程序通过调用字符设备驱动达到与内核空间数据交换的目的。
+
+SPI 相关代码位置
+-------------------
+
+spi驱动相关代码放在\ **$project/hardware/bsp-qnx/src/hardware/spi/dwc**\ 目录下
+
+.. code:: text
+
+   hardware/bsp-qnx/src/hardware/spi/dwc/
+   ├── aarch64
+   │   ├── le.hobotj6x
+   │   │   ├── dwc_variant.h
+   │   │   └── Makefile
+   │   └── Makefile
+   ├── config.c
+   ├── debugfs.c
+   ├── devinfo.c
+   ├── drvinfo.c
+   ├── dwc-spi.c
+   ├── dwc-spi.h
+   ├── dwc.use
+   ├── fini.c
+   ├── init.c
+   ├── intr.c
+   ├── Makefile
+   ├── pinfo.mk
+   └── xfer.c
+
+SPI 设备配置说明
+---------------------
+
+.. code:: text
+
+    /etc/system/config/spi/spi.conf = {
+    # See spi-template.conf or SDP docs for a full description of the configuration fields.
+
+    [globals]
+    verbose=7
+
+    [bus]
+    busno=0
+    name=spi0
+    base=0x2500c000
+    irq=130
+    input_clock=133300000
+    bs=cs_max=2,loopback,dma_rx_chan=2,dma_tx_chan=3
+    dma_attach_opts=typed_mem=sysram
+    dma_thld=8
+
+    [dev]
+    parent_busno=0
+    devno=0
+    name=dev0
+    clock_rate=5000000
+    cpha=1
+    cpol=1
+    bit_order=msb
+    word_width=8
+
+    [bus]
+    busno=1
+    name=spi1
+    base=0x2500d000
+    irq=131
+    input_clock=133300000
+    bs=cs_max=2,loopback,dma_rx_chan=4,dma_tx_chan=5
+    dma_attach_opts=typed_mem=sysram
+    dma_thld=8
+
+    [dev]
+    parent_busno=1
+    devno=0
+    name=dev0
+    clock_rate=5000000
+    cpha=1
+    cpol=1
+    bit_order=msb
+    word_width=8
+
+    }
+

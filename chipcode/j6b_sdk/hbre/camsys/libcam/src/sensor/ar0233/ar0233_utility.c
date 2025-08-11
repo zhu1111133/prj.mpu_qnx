@@ -714,19 +714,19 @@ static int32_t sensor_ar0233_des_init(sensor_info_t *sensor_info)	 /*PRQA S 2775
 			case (uint32_t)GA0233:
 				ret = (int32_t)((uint32_t)ret | (uint32_t)hb_vin_i2c_write_reg16_data8(deserial_if->bus_num,
 						(uint8_t)deserial_if->deserial_addr, 0x096D, 0x00));
-				/* no break */
+				do {} while (0);  /* fallthrough */
 			case (uint32_t)WISSEN_25M_DUAL:
 			case (uint32_t)SENSING_27M_DUAL:
 			case (uint32_t)GA0233_DUAL:
 				ret = (int32_t)((uint32_t)ret | (uint32_t)hb_vin_i2c_write_reg16_data8(deserial_if->bus_num,
 						(uint8_t)deserial_if->deserial_addr, 0x09AD, 0x00));
-				/* no break */
+				do {} while (0);  /* fallthrough */
 			case (uint32_t)WISSEN_25M_TRIP:
 			case (uint32_t)SENSING_27M_TRIP:
 			case (uint32_t)GA0233_TRIP:
 				ret = (int32_t)((uint32_t)ret | (uint32_t)hb_vin_i2c_write_reg16_data8(deserial_if->bus_num,
 						(uint8_t)deserial_if->deserial_addr, 0x09ED, 0x00));
-				/* no break */
+				do {} while (0);  /* fallthrough */
 				break;
 			default:
 				break;
@@ -1094,6 +1094,7 @@ static void sensor_common_data_init(sensor_info_t *sensor_info,
 	turning_data->reg_width = sensor_info->reg_width;
 	turning_data->mode = sensor_info->sensor_mode;
 	turning_data->sensor_addr = sensor_info->sensor_addr;
+	turning_data->sensor_data.fps = sensor_info->fps;
 	strncpy(turning_data->sensor_name, sensor_info->sensor_name,
 		sizeof(turning_data->sensor_name)-1);
 	return;

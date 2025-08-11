@@ -16,6 +16,14 @@ extern "C" {
 #endif /* __cplusplus */
 
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#define ISP_ECC_MASK_OFFSET (4)
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIE)
+#define ISP_ECC_MASK_OFFSET (0)
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#define ISP_ECC_MASK_OFFSET (0)
+#endif
+
 /**
  * @NO{S08E05C01}
  * @def ISP_ECC_CPE_TOP_OFFSET
@@ -45,7 +53,7 @@ extern "C" {
 #define ISP_ECC_CPE_TOP_ERR_TYPE_NUM (7u)
 
 /* the offset from password*/
-#define ISP_ECC_MISSION_INT_MASK0_OFFSET (0x3cu)
+#define ISP_ECC_MISSION_INT_MASK0_OFFSET (0x3cu + ISP_ECC_MASK_OFFSET)
 #define ISP_ECC_MISSION_INT_MASK0 (0xfffffffeu)
 
 #define ISP_FCHM_ERR_CODE_ANTIFOG_LATENT      (51u) /*51*/
@@ -266,6 +274,9 @@ typedef struct tag_isp_stl_ecc_s { /*PRQA S ALL*/
 	uint32_t isp_fusa_ctrl_11; /*0x130*/
 	uint32_t isp_fusa_ctrl_12; /*0x134*/
 	uint32_t isp_fusa_ctrl_13; /*0x138*/
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	uint32_t isp_fusa_ctrl_14; /*0x13c, below will be add offset 4 byte*/
+#endif
 	isp_mission_int_mask0_u isp_mission_int_mask0; /*0x13c*/
 	isp_mission_int_status_set0_u isp_mission_int_status_set0; /*0x140*/
 	isp_mission_int_status0_u isp_mission_int_status0; /*0x144*/
@@ -293,6 +304,11 @@ typedef struct tag_isp_stl_ecc_s { /*PRQA S ALL*/
 	uint32_t isp_mission_int_mask8; /*0x19c*/
 	uint32_t isp_mission_int_status_set8; /*0x1a0*/
 	uint32_t isp_mission_int_status8; /*0x1a4*/
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	uint32_t isp_mission_int_mask9; /*0x1ac*/
+	uint32_t isp_mission_int_status_set9; /*0x1b0*/
+	uint32_t isp_mission_int_status9; /*0x1b4*/
+#endif
 } isp_stl_ecc;
 
 extern int32_t isp_stl_ecc_selftest(uint32_t hw_id);

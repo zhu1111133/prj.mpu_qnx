@@ -20,6 +20,7 @@
 #define osdev_pre	"[PHY]"
 
 #include "cdphy/mipi_rx_cdphy.h"
+#include "cdphy/mipi_rx_dphy.h"
 
 #include "hobot_mipi_phy_ops.h"
 #include "hobot_mipi_host_regs.h"
@@ -42,22 +43,26 @@ uint32_t rxdphy_v400_prog = RXPHY_V400_PROG_DEFFAULT;
 uint32_t rxdphy_deskew_cfg = RXPHY_DESKEW_DEFFAULT;
 
 /* TODO: cdphy adapt to fix */
-uint32_t mipi_csi_host_partial_good = 0U;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+uint32_t mipi_partial_good_rx0 = 0; /*0: normal, 1: rx0 to cpe1, rx1 to cpe2*/
+uint32_t mipi_partial_good_rx1 = 0; /*0: normal, 1: rx1 to cpe2*/
+#endif
+
 uint32_t rx_debug = 1U;
 uint32_t rx_fixed_lane_rate = 0U;
-#ifdef CONFIG_ARCH_HOBOT_PLAT_FPGA
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
-uint32_t rx_cfg_clk_enum = (uint32_t)CFG_CLK_20_0_MHZ;
-#else
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 uint32_t rx_cfg_clk_enum = (uint32_t)CFG_CLK_24_0_MHZ;
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+uint32_t rx_cfg_clk_enum = (uint32_t)CFG_CLK_25_0_MHZ;
+#else
+uint32_t rx_cfg_clk_enum = (uint32_t)CFG_CLK_26_0_MHZ; //j6p
 #endif
 
 /* global var */
 /* the main struct pointer of mipi dphy
  * see: hobot_mipi_dphy_probe
  */
-static struct mipi_pdev_s *g_pdevs;
+static struct mipi_pdev_s *g_pdev;
 
 /* debug loglevel by param->dbg_value */
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
@@ -98,13 +103,16 @@ int32_t mipi_phy_register(int32_t type, int32_t port, const struct mipi_phy_sub_
 	int32_t phy_max;
 	uint32_t *num;
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	uint32_t pg_map = 0;
+#endif
 	if (sub == NULL) {
 		return -EINVAL;
 	}
 	dev = (struct os_dev*)sub->osdev;
 
 	if (type == MIPI_DPHY_TYPE_HOST) {
-		phy = g_pdevs->phy_host;
+		phy = g_pdev->phy_host;
 		phy_max = MIPI_HOST_MAX_NUM;
 		num = &host_num;
 	} else {
@@ -115,9 +123,21 @@ int32_t mipi_phy_register(int32_t type, int32_t port, const struct mipi_phy_sub_
 		mipi_err(dev, "dphy register error\n");
 		return -EFAULT;
 	}
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	if (sub->param != NULL) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+		pg_map = *((volatile uint32_t *)sub->param);
+		if ((pg_map & MIPI_HOST_CPE1_PG) != 0u)
+			mipi_partial_good_rx1 = 1;
+		if ((pg_map & MIPI_HOST_CPE0_PG) != 0u)
+			mipi_partial_good_rx0 = 1;
+	}
+#endif
 	(void)memset((void *)(&phy[port]), 0, sizeof(struct mipi_phy_s));
 	(void)memcpy(&phy[port].sub, sub, sizeof(struct mipi_phy_sub_s));
 	(void)mipi_phy_wrap_idi_enable(port, 1);
+
 	phy[port].reged = 1U;
 	*num = *num + 1U;
 
@@ -149,7 +169,7 @@ int32_t mipi_phy_unregister(int32_t type, int32_t port)
 	uint32_t *num;
 
 	if (type == MIPI_DPHY_TYPE_HOST) {
-		phy = g_pdevs->phy_host;
+		phy = g_pdev->phy_host;
 		phy_max = MIPI_HOST_MAX_NUM;
 		num = &host_num;
 	} else {
@@ -168,7 +188,7 @@ int32_t mipi_phy_unregister(int32_t type, int32_t port)
 /* get osdev */
 static inline struct os_dev *mipi_dphy_osdev(const struct mipi_phy_s *phy)
 {
-	return (struct os_dev *)((phy != NULL) ? phy->sub.osdev : &g_pdevs->osdev);
+	return (struct os_dev *)((phy != NULL) ? phy->sub.osdev : &g_pdev->osdev);
 }
 
 /* mipi phy struct get by iomem */
@@ -179,7 +199,7 @@ static struct mipi_phy_s *mipi_dphy_get_phy(int32_t type, const void __iomem  *i
 	int32_t i;
 
 	if (type == MIPI_DPHY_TYPE_HOST) {
-		phy = g_pdevs->phy_host;
+		phy = g_pdev->phy_host;
 		phy_max = MIPI_HOST_MAX_NUM;
 	} else {
 		return NULL;
@@ -201,7 +221,7 @@ static struct mipi_phy_s *mipi_dphy_get_phy_byport(int32_t type, int32_t port)
 	int32_t phy_max;
 
 	if (type == MIPI_DPHY_TYPE_HOST) {
-		phy = g_pdevs->phy_host;
+		phy = g_pdev->phy_host;
 		phy_max = MIPI_HOST_MAX_NUM;
 	} else {
 		return NULL;
@@ -326,7 +346,7 @@ static const struct pll_sel_table_s g_pll_sel_table[] = {
 static int32_t mipi_dphy_clk_range(struct mipi_phy_s *phy, uint16_t mipiclk, uint16_t *osc_freq)
 {
 	struct os_dev *dev = mipi_dphy_osdev(phy);
-	struct mipi_phy_param_s *param = &g_pdevs->dphy.param;
+	struct mipi_phy_param_s *param = &g_pdev->dphy.param;
 	int32_t  index;
 	uint16_t osc_freq_v;
 	int32_t is_1p4 = 0;
@@ -365,6 +385,83 @@ static int32_t mipi_dphy_clk_range(struct mipi_phy_s *phy, uint16_t mipiclk, uin
 	return 0;
 }
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS] ## violation reason SYSSW_V_8.7_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS] ## violation reason SYSSW_V_8.4_01
+uint32_t mipi_host_read_field(uint8_t id, const void *regbase, enum mipi_csi_host_field_name field)
+{
+#ifndef DEBUG_ONLY
+		uint32_t val = 0;
+#endif
+	const struct reg_field_def_s *info = NULL;
+	if (NULL == regbase) {
+		mipi_err(NULL, "dphy mem NULL not support\n");
+		return 0;
+	}
+	if (field >= MIPI_CSI_HOST_REG_FIELD_CNT) {
+		mipi_err(NULL, "dphy mem field not support\n");
+		return 0;
+	}
+
+	info = &mipi_csi_host_fields[field];
+	switch (info->access) {
+	case ACC_WO:
+	case ACC_WC:
+	case ACC_NONE:
+	case ACC_MAX:
+		break;
+	default:
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason 18_4_violation
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		mipi_read_field(regbase, info->reg, info->offset, info->length);
+		break;
+	}
+	return val;
+}
+
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS] ## violation reason SYSSW_V_8.7_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS] ## violation reason SYSSW_V_8.4_01
+void mipi_host_write_field(const void *regbase, enum mipi_csi_host_field_name field, uint32_t field_value)
+{
+#ifndef DEBUG_ONLY
+	uint32_t val = 0;
+#endif
+	if (NULL == regbase) {
+		mipi_err(NULL, "dphy mem NULL not support\n");
+		return;
+	}
+	if (field >= MIPI_CSI_HOST_REG_FIELD_CNT) {
+		mipi_err(NULL, "dphy mem field not support\n");
+		return;
+	}
+
+	struct mipi_phy_s *phy = mipi_dphy_get_phy(MIPI_DPHY_TYPE_HOST, regbase);
+	struct os_dev *dev = mipi_dphy_osdev(phy);
+	struct mipi_phy_param_s *param = &g_pdev->dphy.param;
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+	volatile void __iomem *iomem = (volatile void __iomem *)regbase;
+
+	const struct reg_field_def_s *info = NULL;
+
+	info = &mipi_csi_host_fields[field];
+	switch (info->access) {
+	case ACC_RO:
+	case ACC_RC:
+	case ACC_NONE:
+	case ACC_MAX:
+		break;
+	default:
+		mipi_dbg(param, dev, "Set register base[0x%p] offset[0x%x] bit[%d:%d] val[0x%x]", iomem,
+			   info->reg, info->offset, info->offset + info->length - 1u, field_value);
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason 18_4_violation
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		mipi_write_field(iomem, info->reg, info->offset, info->length, field_value);
+		break;
+	}
+}
+#endif
 /**
  * brief mipi_host_dphy_testdata : write test data
  *
@@ -379,13 +476,40 @@ static void mipi_host_dphy_testdata(const struct mipi_phy_s *phy, const void __i
 				uint16_t testcode, uint8_t testdata)
 {
 	struct os_dev *dev = mipi_dphy_osdev(phy);
-	struct mipi_phy_param_s *param = &g_pdevs->dphy.param;
+	struct mipi_phy_param_s *param = &g_pdev->dphy.param;
+	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 	uint32_t regv;
 
 	if (iomem == NULL) {
 		return;
 	}
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	/*1. write 4-bit testcode MSBs*/
+	mipi_putreg(iomem, REG_MIPI_HOST_PHY_TEST_CTRL0, DPHY_TEST_CLK_RESETN); /*set testclk to low*/
+	mipi_putreg(iomem, REG_MIPI_HOST_PHY_TEST_CTRL1, DPHY_TEST_EN_RESETN); /*set testen to low*/
+	mipi_host_write_field(iomem, REG_MIPI_HOST_PHY_TEST_CTRL1_F_PHY_TESTEN, EN_WRITEADDR); /*set testen to high*/
+	mipi_host_write_field(iomem, REG_MIPI_HOST_PHY_TEST_CTRL0_F_PHY_TESTCLK, 0x1); /*set testclk to high*/
+	mipi_host_write_field(iomem, REG_MIPI_HOST_PHY_TEST_CTRL1_F_PHY_TESTDIN, 0x00); /*place 0x00 in testdin*/
+	mipi_host_write_field(iomem, REG_MIPI_HOST_PHY_TEST_CTRL0_F_PHY_TESTCLK, 0x0); /*set testclk to low*/
+	mipi_putreg(iomem, REG_MIPI_HOST_PHY_TEST_CTRL1, DPHY_TEST_EN_RESETN); /*set testen to low*/
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	mipi_host_write_field(iomem, REG_MIPI_HOST_PHY_TEST_CTRL1_F_PHY_TESTDIN, (uint32_t)BIT_15_8(testcode)); /*place testcode 4-bit MSBs in testdin*/
+	mipi_host_write_field(iomem, REG_MIPI_HOST_PHY_TEST_CTRL0_F_PHY_TESTCLK, 0x1); /*set testclk to high*/
+	/*2. write the 8-bit testcode LSBs*/
+	mipi_host_write_field(iomem, REG_MIPI_HOST_PHY_TEST_CTRL0_F_PHY_TESTCLK, 0x0); /*set testclk to low*/
+	mipi_host_write_field(iomem, REG_MIPI_HOST_PHY_TEST_CTRL1_F_PHY_TESTEN, EN_WRITEADDR); /*set testen to high*/
+	mipi_host_write_field(iomem, REG_MIPI_HOST_PHY_TEST_CTRL0_F_PHY_TESTCLK, 0x1); /*set testclk to high*/
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	mipi_host_write_field(iomem, REG_MIPI_HOST_PHY_TEST_CTRL1_F_PHY_TESTDIN, (uint32_t)BIT_7_0(testcode)); /*place testcode 8-bit LSBs in testdin*/
+	mipi_host_write_field(iomem, REG_MIPI_HOST_PHY_TEST_CTRL0_F_PHY_TESTCLK, 0x0); /*set testclk to low*/
+	mipi_host_write_field(iomem, REG_MIPI_HOST_PHY_TEST_CTRL1_F_PHY_TESTEN, EN_WRITEDATA); /*set testen to low*/
+	/*3. write the data*/
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	mipi_host_write_field(iomem, REG_MIPI_HOST_PHY_TEST_CTRL1_F_PHY_TESTDIN, (uint32_t)BIT_7_0(testdata)); /*place testdata in testdin*/
+	mipi_host_write_field(iomem, REG_MIPI_HOST_PHY_TEST_CTRL0_F_PHY_TESTCLK, 0x1); /*set testclk to high*/
+	mipi_host_write_field(iomem, REG_MIPI_HOST_PHY_TEST_CTRL0_F_PHY_TESTCLK, 0x0); /*set testclk to low*/
+#else
 	/*write test code*/
 	mipi_putreg(iomem, REG_MIPI_HOST_PHY_TEST_CTRL1, DPHY_TEST_ENABLE); /*set testen to high*/
 	mipi_putreg(iomem, REG_MIPI_HOST_PHY_TEST_CTRL0, DPHY_TEST_CLK);    /*set testclk to high*/
@@ -403,10 +527,26 @@ static void mipi_host_dphy_testdata(const struct mipi_phy_s *phy, const void __i
 	mipi_putreg(iomem, REG_MIPI_HOST_PHY_TEST_CTRL1, testdata);         /*set test data*/
 	mipi_putreg(iomem, REG_MIPI_HOST_PHY_TEST_CTRL0, DPHY_TEST_CLK);    /*set testclk to high*/
 	mipi_putreg(iomem, REG_MIPI_HOST_PHY_TEST_CTRL0, DPHY_TEST_RESETN); /*set testclk to low*/
-
+#endif
 	mipi_dbg(param, dev, "host dphy test code:0x%x, data: 0x%x\n", testcode, testdata);
 }
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+static void mipi_host_dphy_setdata(uint8_t phy_id, void *iomem,
+				uint16_t testcode, uint8_t testdata)
+{
+	struct mipi_phy_s *phy;
+	int8_t port;
+	port = mipi_phy_wrap_rxid_get(phy_id);
+	if ((port < 0) || (port >= MIPI_HOST_MAX_NUM)) {
+		mipi_err(NULL, "combo phy %d for rx %d invalid\n", phy_id, port);
+		return;
+	}
+	phy = mipi_dphy_get_phy_byport(MIPI_DPHY_TYPE_HOST, port);
+	if (phy != NULL)
+		mipi_host_dphy_testdata(phy, iomem, testcode, testdata);
+}
+#endif
 /**
  * @brief mipi_host_dphy_testdata_read: read test data
  *
@@ -420,7 +560,7 @@ static void mipi_host_dphy_testdata(const struct mipi_phy_s *phy, const void __i
 static uint16_t mipi_host_dphy_testdata_read(const struct mipi_phy_s *phy, const void __iomem *iomem, uint16_t testcode)
 {
 	struct os_dev *dev = mipi_dphy_osdev(phy);
-	struct mipi_phy_param_s *param = &g_pdevs->dphy.param;
+	struct mipi_phy_param_s *param = &g_pdev->dphy.param;
     uint32_t regv;
 	uint16_t testdata;
 
@@ -491,6 +631,40 @@ static void mipi_host_dphy_initialize_1p3(const struct mipi_phy_s *phy, const vo
 		mipi_host_dphy_testdata(phy, iomem, REGS_RX_LANE3_DDL_6, RX_OSCFREQ_EN);
 }
 
+
+/**
+ * @NO{S10E03C02I}
+ * @ASIL{B}
+ * @brief mipi dphy initialize for host controller
+ *
+ * @param[in] mipiclk: mipi clock frequency as Mbps
+ * @param[in] lane: mipi lane num of dphy
+ * @param[in] settle: mipi hs settle config for dphy
+ * @param[in] iomem: iomem reg base address
+ *
+ * @return 0:Success, <0:Failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+static void mipi_csi_host_dphy_dummy_testclk(const void __iomem *iomem)
+{
+	int i;
+	for (i= 0; i < 10; i++) {
+		mipi_putreg(iomem, REG_MIPI_HOST_PHY_TEST_CTRL0, DPHY_TEST_RESETN);
+		mipi_putreg(iomem, REG_MIPI_HOST_PHY_TEST_CTRL0, 0x2);
+	}
+
+	return;
+}
+#endif
+
 /**
  * @NO{S10E03C02I}
  * @ASIL{B}
@@ -518,9 +692,11 @@ static int32_t mipi_host_dphy_initialize(uint16_t mipiclk, uint16_t lane, uint16
 {
 	struct mipi_phy_s *phy = mipi_dphy_get_phy(MIPI_DPHY_TYPE_HOST, iomem);
 	struct os_dev *dev = mipi_dphy_osdev(phy);
-	struct mipi_phy_param_s *param = &g_pdevs->dphy.param;
+	struct mipi_phy_param_s *param = &g_pdev->dphy.param;
 	int32_t is_1p4 = (phy != NULL) ? MIPI_VERSION_GE(phy->sub.iomem, MIPI_IP_VERSION_1P4) : 1;
+	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 	uint16_t osc_freq = (is_1p4 != 0) ? OSC_FREQ_DEFAULT_1P4: OSC_FREQ_DEFAULT_1P3;
+	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 	uint8_t osc_freq_low, osc_freq_high;
 
 	mipi_dbg(param, dev, "host dphy initialize begin\n");
@@ -530,6 +706,20 @@ static int32_t mipi_host_dphy_initialize(uint16_t mipiclk, uint16_t lane, uint16
 	mipi_putreg(iomem, REG_MIPI_HOST_PHY_TEST_CTRL0, DPHY_TEST_RESETN);
 	/*Ensure that testclk and testen is set to low*/
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if (phy == NULL) {
+		mipi_err(dev, "dphy mem NULL not support\n");
+		return -ENODEV;
+	}
+
+	/* dummy testcode clk*/
+	mipi_csi_host_dphy_dummy_testclk(iomem);
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	mipi_dphy_force_rx_mode(phy->sub.port, true);
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	mipi_rx_dphy_initialize(phy->sub.port, (void *)iomem, mipiclk, lane, settle, mipi_host_dphy_setdata);
+#else
 	if (settle == 0U) {
 		settle = mipi_host_dphy_testdata_read(phy, iomem, REGS_RX_SYSTIMERS_0);
 		mipi_info(dev, "host dphy settle as default %d\n", settle);
@@ -556,6 +746,7 @@ static int32_t mipi_host_dphy_initialize(uint16_t mipiclk, uint16_t lane, uint16
 	} else {
 		mipi_host_dphy_initialize_1p3(phy, iomem, osc_freq_low, osc_freq_high);
 	}
+#endif
 
 	/* record host */
 	if (phy != NULL) {
@@ -597,7 +788,7 @@ static int32_t mipi_host_cdphy_dphy_initialize(uint16_t mipiclk, uint16_t lane, 
 {
 	struct mipi_phy_s *phy = mipi_dphy_get_phy(MIPI_DPHY_TYPE_HOST, iomem);
 	struct os_dev *dev = mipi_dphy_osdev(phy);
-	struct mipi_phy_param_s *param = &g_pdevs->dphy.param;
+	struct mipi_phy_param_s *param = &g_pdev->dphy.param;
 	int8_t port, real_port;
 	int32_t ret;
 
@@ -637,7 +828,11 @@ static int32_t mipi_host_cdphy_dphy_initialize(uint16_t mipiclk, uint16_t lane, 
 	}
 
 	/* record host */
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	phy->real_port = (uint8_t)port;
+#else
 	phy->real_port = (uint8_t)real_port;
+#endif
 	phy->phy_mode = 0U;
 	phy->mipiclk = mipiclk;
 	phy->lane= lane;
@@ -677,7 +872,7 @@ static int32_t mipi_host_cdphy_cphy_initialize(uint16_t mipiclk, uint16_t lane, 
 
 	struct mipi_phy_s *phy = mipi_dphy_get_phy(MIPI_DPHY_TYPE_HOST, iomem);
 	struct os_dev *dev = mipi_dphy_osdev(phy);
-	struct mipi_phy_param_s *param = &g_pdevs->dphy.param;
+	struct mipi_phy_param_s *param = &g_pdev->dphy.param;
 	int8_t port, real_port;
 	int32_t ret;
 
@@ -717,7 +912,11 @@ static int32_t mipi_host_cdphy_cphy_initialize(uint16_t mipiclk, uint16_t lane, 
 	}
 
 	/* record host */
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	phy->real_port = (uint8_t)port;
+#else
 	phy->real_port = (uint8_t)real_port;
+#endif
 	phy->phy_mode = 1U;
 	phy->mipiclk = mipiclk;
 	phy->lane= lane;
@@ -727,6 +926,42 @@ static int32_t mipi_host_cdphy_cphy_initialize(uint16_t mipiclk, uint16_t lane, 
 	return ret;
 
 }
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+/**
+ * @NO{S10E03C02I}
+ * @ASIL{B}
+ * @brief mipi dphy initialize for host controller
+ *
+ * @param[in] mipiclk: mipi clock frequency as Mbps
+ * @param[in] lane: mipi lane num of dphy
+ * @param[in] settle: mipi hs settle config for dphy
+ * @param[in] iomem: iomem reg base address
+ * @param[in] phy_mode: phy mode select: 0-dphy, 1-cphy
+ *
+ * @return 0:Success, <0:Failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+void mipi_dphy_force_rx_mode(int8_t port, bool enable){
+
+	int phy_id;
+	phy_id = mipi_phy_wrap_id_get((uint32_t)port);
+	if (phy_id < 0) {
+		mipi_err(NULL, "dphy for rx%d not support\n", port);
+		return;
+	}
+	mipi_rx_dphy_force_rx_mode((uint8_t)phy_id, enable);
+}
+#endif
 
 /**
  * @NO{S10E03C02I}
@@ -757,22 +992,10 @@ int32_t mipi_host_phy_initialize(uint16_t mipiclk, uint16_t lane, uint16_t settl
 	struct os_dev *dev = mipi_dphy_osdev(phy);
 	int32_t is_1p5 = (phy != NULL) ? MIPI_VERSION_GE(phy->sub.iomem, MIPI_IP_VERSION_1P5) : 0;
 	const void __iomem *phy_iomem = NULL;
-	uint8_t real_port;
 	int32_t ret;
 
 	if ((is_1p5 != 0) && (phy != NULL) && (phy->sub.phy_iomem != NULL)) {
-		/* combo cdphy */
-		if (mipi_csi_host_partial_good == 0U) {
-			phy_iomem = phy->sub.phy_iomem;
-			// real_port = phy->sub.port;
-		} else if ((phy->sub.port >= (uint32_t)PARTIAL_GOOD_MIN_MIPI_RX) && (phy->sub.port <= (uint32_t)PARTIAL_GOOD_MAX_MIPI_RX)) {
-			phy--;
-			phy_iomem = phy->sub.phy_iomem;
-			real_port = (uint8_t)phy->sub.port;
-			mipi_info(dev, "init with partion good use phy%u\n", real_port);
-		} else {
-			/*do nothing*/
-		}
+		phy_iomem = phy->sub.phy_iomem;
 		if (phy_iomem == NULL) {
 			mipi_err(dev, "init phy%u mem invalid\n", phy->sub.port);
 			return -ENODEV;
@@ -815,6 +1038,7 @@ int32_t mipi_host_phy_initialize(uint16_t mipiclk, uint16_t lane, uint16_t settl
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS] ## violation reason SYSSW_V_8.7_01
 int32_t mipi_host_phy_wait_ready(const void __iomem *iomem)
 {
 	struct mipi_phy_s *phy = mipi_dphy_get_phy(MIPI_DPHY_TYPE_HOST, iomem);
@@ -827,16 +1051,8 @@ int32_t mipi_host_phy_wait_ready(const void __iomem *iomem)
 
 	if ((is_1p5 != 0) && (phy != NULL) && (phy->sub.phy_iomem != NULL)) {
 		/* combo cdphy */
-		if (mipi_csi_host_partial_good == 0U) {
-			phy_iomem = phy->sub.phy_iomem;
-			// real_port = phy->sub.port;
-		} else if ((phy->sub.port >= (uint32_t)PARTIAL_GOOD_MIN_MIPI_RX) && (phy->sub.port <= (uint32_t)PARTIAL_GOOD_MAX_MIPI_RX)) {
-			phy--;
-			phy_iomem = phy->sub.phy_iomem;
-			// real_port = phy->sub.port;
-		} else {
-			/*do nothing*/
-		}
+		phy_iomem = phy->sub.phy_iomem;
+
 		if (phy_iomem == NULL) {
 			mipi_err(dev, "wait ready phy%u mem invalid\n", phy->sub.port);
 			return -ENODEV;
@@ -854,18 +1070,29 @@ int32_t mipi_host_phy_wait_ready(const void __iomem *iomem)
 		if (port != real_port) {
 			phy_rx = mipi_phy_wrap_rxid_get((uint8_t)real_port);
 			if ((phy_rx < 0) || (phy_rx >= MIPI_HOST_MAX_NUM)) {
-				mipi_err(dev, "combo phy %d for rx %d invalid\n", real_port, phy->sub.port);
+				mipi_err(dev, "combo phy %d for rx %d invalid\n",  phy->sub.port, real_port);
 				return -EINVAL;
 			}
-			phy_iomem = g_pdevs->phy_host[phy_rx].sub.phy_iomem;
+			phy_iomem = g_pdev->phy_host[phy_rx].sub.phy_iomem;
 		} else {
 			phy_iomem = phy->sub.phy_iomem;
 		}
+
+		#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS] ## violation reason SYSSW_V_11.8_01
+		ret = mipi_rx_cdphy_wait_phy_ready((uint8_t)phy->sub.port, (void*)iomem, (void*)phy_iomem);
+		#else
 		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS] ## violation reason SYSSW_V_11.8_01
 		ret = mipi_rx_cdphy_wait_phy_ready((uint8_t)real_port, (void*)iomem, (void*)phy_iomem);
+		#endif
 		if (ret == 0)
+			#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+			//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS] ## violation reason SYSSW_V_11.8_01
+			mipi_rx_cdphy_getstatus((uint8_t)phy->sub.port, (void*)iomem, (void*)phy_iomem);
+			#else
 			//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS] ## violation reason SYSSW_V_11.8_01
 			mipi_rx_cdphy_getstatus((uint8_t)real_port, (void*)iomem, (void*)phy_iomem);
+			#endif
 #if defined CONFIG_HOBOT_J5 && defined DEBUG_ONLY
 	} else {
 		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS] ## violation reason SYSSW_V_11.8_01
@@ -913,7 +1140,7 @@ void mipi_host_phy_reset(const void __iomem *iomem)
 #define MIPI_DEV_HW_PORT_NUM	(1)
 static int32_t x3vio_mipi_get_ctl(int32_t type, int32_t port, int32_t region)
 {
-	struct mipi_dphy_s *dphy = &g_pdevs->dphy;
+	struct mipi_dphy_s *dphy = &g_pdev->dphy;
 	void __iomem *iomem = dphy->iomem;
 	mipi_flags_t flags;
 	uint32_t val;
@@ -946,10 +1173,10 @@ static int32_t x3vio_mipi_get_ctl(int32_t type, int32_t port, int32_t region)
 
 static int32_t x3vio_mipi_set_ctl(int32_t type, int32_t port, int32_t region, int32_t value)
 {
-	struct mipi_dphy_s *dphy = &g_pdevs->dphy;
+	struct mipi_dphy_s *dphy = &g_pdev->dphy;
 	void __iomem *iomem = dphy->iomem;
-	struct os_dev *dev = &g_pdevs->osdev;
-	struct mipi_phy_param_s *param = &g_pdevs->dphy.param;
+	struct os_dev *dev = &g_pdev->osdev;
+	struct mipi_phy_param_s *param = &g_pdev->dphy.param;
 	mipi_flags_t flags;
 	uint32_t val;
 	int32_t ret = 0;
@@ -987,7 +1214,7 @@ static int32_t x3vio_mipi_set_ctl(int32_t type, int32_t port, int32_t region, in
 
 static int32_t x3vio_mipi_get_freqrange(int32_t type, int32_t port, int32_t region)
 {
-	struct mipi_dphy_s *dphy = &g_pdevs->dphy;
+	struct mipi_dphy_s *dphy = &g_pdev->dphy;
 	void __iomem *iomem = dphy->iomem;
 	mipi_flags_t flags;
 	uint32_t reg, val;
@@ -1052,10 +1279,10 @@ static int32_t x3vio_mipi_get_freqrange(int32_t type, int32_t port, int32_t regi
 
 static int32_t x3vio_mipi_set_freqrange(int32_t type, int32_t port, int32_t region, int32_t value)
 {
-	struct mipi_dphy_s *dphy = &g_pdevs->dphy;
+	struct mipi_dphy_s *dphy = &g_pdev->dphy;
 	void __iomem *iomem = dphy->iomem;
-	struct os_dev *dev = &g_pdevs->osdev;
-	struct mipi_phy_param_s *param = &g_pdevs->dphy.param;
+	struct os_dev *dev = &g_pdev->osdev;
+	struct mipi_phy_param_s *param = &g_pdev->dphy.param;
 	mipi_flags_t flags;
 	int32_t ret = 0;
 	uint32_t reg, val = 0U;
@@ -1132,7 +1359,7 @@ static int32_t x3vio_mipi_set_freqrange(int32_t type, int32_t port, int32_t regi
 
 static int32_t x3vio_mipi_get_lanemode(int32_t type, int32_t port)
 {
-	struct mipi_dphy_s *dphy = &g_pdevs->dphy;
+	struct mipi_dphy_s *dphy = &g_pdev->dphy;
 	void __iomem *iomem = dphy->iomem;
 	mipi_flags_t flags;
 	uint32_t val;
@@ -1166,10 +1393,10 @@ static int32_t x3vio_mipi_get_lanemode(int32_t type, int32_t port)
 
 static int32_t x3vio_mipi_set_lanemode(int32_t type, int32_t port, int32_t lanemode)
 {
-	struct mipi_dphy_s *dphy = &g_pdevs->dphy;
+	struct mipi_dphy_s *dphy = &g_pdev->dphy;
 	void __iomem *iomem = dphy->iomem;
-	struct os_dev *dev = &g_pdevs->osdev;
-	struct mipi_phy_param_s *param = &g_pdevs->dphy.param;
+	struct os_dev *dev = &g_pdev->osdev;
+	struct mipi_phy_param_s *param = &g_pdev->dphy.param;
 	mipi_flags_t flags;
 	int32_t ret = 0;
 	uint32_t val = 0U;
@@ -1257,7 +1484,7 @@ static int32_t j5sys_mipi_set_ctl(int32_t type, int32_t port, int32_t region, in
 
 static int32_t j5sys_mipi_get_freqrange_host(int32_t port, int32_t region)
 {
-	struct mipi_dphy_s *dphy = &g_pdevs->dphy;
+	struct mipi_dphy_s *dphy = &g_pdev->dphy;
 	void __iomem *iomem = dphy->iomem;
 	mipi_flags_t flags;
 	uint32_t reg, val;
@@ -1311,10 +1538,10 @@ static int32_t j5sys_mipi_get_freqrange(int32_t type, int32_t port, int32_t regi
 
 static int32_t j5sys_mipi_set_freqrange_host(int32_t port, int32_t region, int32_t value)
 {
-	struct mipi_dphy_s *dphy = &g_pdevs->dphy;
+	struct mipi_dphy_s *dphy = &g_pdev->dphy;
 	void __iomem *iomem = dphy->iomem;
-	struct os_dev *dev = &g_pdevs->osdev;
-	struct mipi_phy_param_s *param = &g_pdevs->dphy.param;
+	struct os_dev *dev = &g_pdev->osdev;
+	struct mipi_phy_param_s *param = &g_pdev->dphy.param;
 	mipi_flags_t flags;
 	int32_t ret = 0;
 	uint32_t reg, val = 0U;
@@ -1425,8 +1652,8 @@ static struct dummy_region_s region_host_dummy[MIPI_HOST_MAX_NUM][DUMMY_TYPE_MAX
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t dummy_mipi_get_ctl(int32_t type, int32_t port, int32_t region)
 {
-	struct os_dev *dev = &g_pdevs->osdev;
-	struct mipi_phy_param_s *param = &g_pdevs->dphy.param;
+	struct os_dev *dev = &g_pdev->osdev;
+	struct mipi_phy_param_s *param = &g_pdev->dphy.param;
 	int32_t val;
 
 	if ((type == MIPI_DPHY_TYPE_HOST) && (port < MIPI_HOST_MAX_NUM) &&
@@ -1446,8 +1673,8 @@ static int32_t dummy_mipi_get_ctl(int32_t type, int32_t port, int32_t region)
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t dummy_mipi_set_ctl(int32_t type, int32_t port, int32_t region, int32_t value)
 {
-	struct os_dev *dev = &g_pdevs->osdev;
-	struct mipi_phy_param_s *param = &g_pdevs->dphy.param;
+	struct os_dev *dev = &g_pdev->osdev;
+	struct mipi_phy_param_s *param = &g_pdev->dphy.param;
 	int32_t ret = 0;
 
 	if ((type == MIPI_DPHY_TYPE_HOST) && (port < MIPI_HOST_MAX_NUM) &&
@@ -1468,8 +1695,8 @@ static int32_t dummy_mipi_set_ctl(int32_t type, int32_t port, int32_t region, in
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t dummy_mipi_get_freqrange(int32_t type, int32_t port, int32_t region)
 {
-	struct os_dev *dev = &g_pdevs->osdev;
-	struct mipi_phy_param_s *param = &g_pdevs->dphy.param;
+	struct os_dev *dev = &g_pdev->osdev;
+	struct mipi_phy_param_s *param = &g_pdev->dphy.param;
 	int32_t val;
 
 	if ((type == MIPI_DPHY_TYPE_HOST) && (port < MIPI_HOST_MAX_NUM) &&
@@ -1491,8 +1718,8 @@ static int32_t dummy_mipi_get_freqrange(int32_t type, int32_t port, int32_t regi
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t dummy_mipi_set_freqrange(int32_t type, int32_t port, int32_t region, int32_t value)
 {
-	struct os_dev *dev = &g_pdevs->osdev;
-	struct mipi_phy_param_s *param = &g_pdevs->dphy.param;
+	struct os_dev *dev = &g_pdev->osdev;
+	struct mipi_phy_param_s *param = &g_pdev->dphy.param;
 	int32_t ret = 0;
 
 
@@ -1515,8 +1742,8 @@ static int32_t dummy_mipi_set_freqrange(int32_t type, int32_t port, int32_t regi
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t dummy_mipi_get_lanemode(int32_t type, int32_t port)
 {
-	struct os_dev *dev = &g_pdevs->osdev;
-	struct mipi_phy_param_s *param = &g_pdevs->dphy.param;
+	struct os_dev *dev = &g_pdev->osdev;
+	struct mipi_phy_param_s *param = &g_pdev->dphy.param;
 	int32_t val;
 
 	if ((type == MIPI_DPHY_TYPE_HOST) && (port < MIPI_HOST_MAX_NUM)) {
@@ -1537,8 +1764,8 @@ static int32_t dummy_mipi_get_lanemode(int32_t type, int32_t port)
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t dummy_mipi_set_lanemode(int32_t type, int32_t port, int32_t lanemode)
 {
-	struct os_dev *dev = &g_pdevs->osdev;
-	struct mipi_phy_param_s *param = &g_pdevs->dphy.param;
+	struct os_dev *dev = &g_pdev->osdev;
+	struct mipi_phy_param_s *param = &g_pdev->dphy.param;
 	int32_t ret = 0;
 
 	if ((type == MIPI_DPHY_TYPE_HOST) && (port < MIPI_HOST_MAX_NUM)) {
@@ -1586,9 +1813,9 @@ static void mipi_dphy_ops_init(struct mipi_pdev_s *pdev)
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 int32_t mipi_dphy_get_ctl(int32_t type, int32_t port, int32_t region)
 {
-	struct mipi_dphy_s *dphy = &g_pdevs->dphy;
+	struct mipi_dphy_s *dphy = &g_pdev->dphy;
 	void __iomem *iomem = dphy->iomem;
-	struct mipi_dphy_ops_s *ops = g_pdevs->ops;
+	struct mipi_dphy_ops_s *ops = g_pdev->ops;
 
 	if ((iomem == NULL) || (ops == NULL) || (ops->get_ctl == NULL)) {
 		return dummy_mipi_get_ctl(type, port, region);
@@ -1620,9 +1847,9 @@ int32_t mipi_dphy_get_ctl(int32_t type, int32_t port, int32_t region)
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 int32_t mipi_dphy_set_ctl(int32_t type, int32_t port, int32_t region, int32_t value)
 {
-	struct mipi_dphy_s *dphy = &g_pdevs->dphy;
+	struct mipi_dphy_s *dphy = &g_pdev->dphy;
 	void __iomem *iomem = dphy->iomem;
-	struct mipi_dphy_ops_s *ops = g_pdevs->ops;
+	struct mipi_dphy_ops_s *ops = g_pdev->ops;
 
 	if ((iomem == NULL) || (ops == NULL) || (ops->set_ctl == NULL)) {
 		return dummy_mipi_set_ctl(type, port, region, value);
@@ -1653,9 +1880,9 @@ int32_t mipi_dphy_set_ctl(int32_t type, int32_t port, int32_t region, int32_t va
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 int32_t mipi_dphy_get_freqrange(int32_t type, int32_t port, int32_t region)
 {
-	struct mipi_dphy_s *dphy = &g_pdevs->dphy;
+	struct mipi_dphy_s *dphy = &g_pdev->dphy;
 	void __iomem *iomem = dphy->iomem;
-	struct mipi_dphy_ops_s *ops = g_pdevs->ops;
+	struct mipi_dphy_ops_s *ops = g_pdev->ops;
 
 	if ((iomem == NULL) || (ops == NULL) || (ops->get_freqrange == NULL)) {
 		return dummy_mipi_get_freqrange(type, port, region);
@@ -1686,9 +1913,9 @@ int32_t mipi_dphy_get_freqrange(int32_t type, int32_t port, int32_t region)
  */
 int32_t mipi_dphy_set_freqrange(int32_t type, int32_t port, int32_t region, int32_t value)
 {
-	struct mipi_dphy_s *dphy = &g_pdevs->dphy;
+	struct mipi_dphy_s *dphy = &g_pdev->dphy;
 	void __iomem *iomem = dphy->iomem;
-	struct mipi_dphy_ops_s *ops = g_pdevs->ops;
+	struct mipi_dphy_ops_s *ops = g_pdev->ops;
 
 	if ((iomem == NULL) || (ops == NULL) || (ops->set_freqrange == NULL)) {
 		return dummy_mipi_set_freqrange(type, port, region, value);
@@ -1717,9 +1944,9 @@ int32_t mipi_dphy_set_freqrange(int32_t type, int32_t port, int32_t region, int3
  */
 int32_t mipi_dphy_get_lanemode(int32_t type, int32_t port)
 {
-	struct mipi_dphy_s *dphy = &g_pdevs->dphy;
+	struct mipi_dphy_s *dphy = &g_pdev->dphy;
 	void __iomem *iomem = dphy->iomem;
-	struct mipi_dphy_ops_s *ops = g_pdevs->ops;
+	struct mipi_dphy_ops_s *ops = g_pdev->ops;
 
 	if ((iomem == NULL) || (ops == NULL) || (ops->get_lanemode == NULL)) {
 		return dummy_mipi_get_lanemode(type, port);
@@ -1749,9 +1976,9 @@ int32_t mipi_dphy_get_lanemode(int32_t type, int32_t port)
  */
 int32_t mipi_dphy_set_lanemode(int32_t type, int32_t port, int32_t lanemode)
 {
-	struct mipi_dphy_s *dphy = &g_pdevs->dphy;
+	struct mipi_dphy_s *dphy = &g_pdev->dphy;
 	void __iomem *iomem = dphy->iomem;
-	struct mipi_dphy_ops_s *ops = g_pdevs->ops;
+	struct mipi_dphy_ops_s *ops = g_pdev->ops;
 
 	if ((iomem == NULL) || (ops == NULL) || (ops->set_lanemode == NULL)) {
 		return dummy_mipi_set_lanemode(type, port, lanemode);
@@ -1790,10 +2017,10 @@ int32_t mipi_dphy_outclk_config(const char *name, uint64_t freq_set, uint64_t *f
 	}
 
 #if MIPI_DPHY_CLK_24M_OUT_J5
-	if (g_pdevs->dphy.outclk.iomem != NULL) {
-		struct mipi_dphy_outclk_s *outclk = &g_pdevs->dphy.outclk;
-		struct os_dev *dev = &g_pdevs->osdev;
-		struct mipi_phy_param_s *param = &g_pdevs->dphy.param;
+	if (g_pdev->dphy.outclk.iomem != NULL) {
+		struct mipi_dphy_outclk_s *outclk = &g_pdev->dphy.outclk;
+		struct os_dev *dev = &g_pdev->osdev;
+		struct mipi_phy_param_s *param = &g_pdev->dphy.param;
 		uint32_t ctrl0, ctrl1;
 
 		if (freq_set != 0UL) {
@@ -1883,7 +2110,7 @@ int32_t hobot_mipi_phy_ioctl_do(struct mipi_pdev_s *pdev, uint32_t cmd, mipi_ioc
 {
 	int32_t ret = 0;
 #ifdef CONFIG_HOBOT_MIPI_REG_OPERATE
-	struct os_dev *osdev = &g_pdevs->osdev;
+	struct os_dev *osdev = &g_pdev->osdev;
 	struct mipi_phy_s *phy;
 	void __iomem  *iomem;
 	reg_t reg;
@@ -2015,7 +2242,8 @@ static int32_t mipi_phy_param_store_do(struct mipi_pdev_s *pdev,
 		const char *name, char *buf, int32_t count)
 {
 	uint32_t *param;
-	int32_t ret, errorid = -EINVAL;
+	//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
+	int32_t ret, error = -EINVAL;
 	int32_t idx;
 	uint32_t val;
 
@@ -2030,11 +2258,11 @@ static int32_t mipi_phy_param_store_do(struct mipi_pdev_s *pdev,
 		ret = kstrtouint(buf, 0, &val);
 		if (ret == 0) {
 			param[idx] = val;
-			errorid = 0;
+			error = 0;
 		}
 	}
 
-	return ((errorid != 0) ? errorid : count);
+	return ((error != 0) ? error : count);
 }
 
 /* sprintf show for mipi phy devices' status/info */
@@ -2212,12 +2440,12 @@ void hobot_mipi_phy_remove_do(struct mipi_pdev_s *pdev)
 {
 	struct mipi_dphy_s *dphy;
 
-	if ((pdev == NULL) || (g_pdevs != pdev)) {
+	if ((pdev == NULL) || (g_pdev != pdev)) {
 		return;
 	}
 	dphy = &pdev->dphy;
 
-	g_pdevs = NULL;
+	g_pdev = NULL;
 	return;
 }
 
@@ -2246,7 +2474,7 @@ int32_t hobot_mipi_phy_probe_do(struct mipi_pdev_s *pdev)
 	if (pdev == NULL) {
 		return -EINVAL;
 	}
-	if (g_pdevs != NULL) {
+	if (g_pdev != NULL) {
 		return -EBUSY;
 	}
 	dphy = &pdev->dphy;
@@ -2263,7 +2491,7 @@ int32_t hobot_mipi_phy_probe_do(struct mipi_pdev_s *pdev)
 		mipi_info(&pdev->osdev, "probe with %s done\n", pdev->ops->name);
 	}
 
-	g_pdevs = pdev;
+	g_pdev = pdev;
 	return 0;
 }
 
@@ -2284,7 +2512,7 @@ int32_t hobot_mipi_phy_probe_do(struct mipi_pdev_s *pdev)
  */
 struct mipi_pdev_s *hobot_mipi_phy_pdev(void)
 {
-	return g_pdevs;
+	return g_pdev;
 }
 
 #ifdef CONFIG_HOBOT_DIAG_FUSA

@@ -19,6 +19,8 @@
 #include <linux/ctype.h>
 #include <errno.h>
 #include <linux/list.h>
+#include <asm/arch/hb_fdt_setup.h>
+#include <hobot/hb_boot.h>
 
 #ifdef CONFIG_DM_RNG
 #include <dm.h>
@@ -469,6 +471,11 @@ skip_overlay:
 }
 #endif
 
+__weak int board_domu_fdt_setup(int domuid)
+{
+	return 0;
+}
+
 /**
  * label_boot() - Boot according to the contents of a pxe_label
  *
@@ -493,7 +500,6 @@ static int label_boot(struct pxe_context *ctx, struct pxe_label *label)
 {
 	char *bootm_argv[] = { "bootm", NULL, NULL, NULL, NULL };
 	char *zboot_argv[] = { "zboot", NULL, "0", NULL, NULL };
-	char *go_hbqnx_argv[] = { "go", NULL, NULL, NULL, NULL};
 	char *kernel_addr = NULL;
 	char *initrd_addr_str = NULL;
 	char initrd_filesize[10];
@@ -504,7 +510,6 @@ static int label_boot(struct pxe_context *ctx, struct pxe_label *label)
 	char *xen_addr = NULL;
 	char *lantin_addr = NULL;
 	int bootm_argc = 2;
-	int go_hbqnx_argc = 3;
 	int zboot_argc = 3;
 	int len = 0;
 	int i;
@@ -545,6 +550,16 @@ static int label_boot(struct pxe_context *ctx, struct pxe_label *label)
 		strncat(initrd_str, initrd_filesize, 9);
 	}
 
+#ifdef __QNX__
+	if (label->kernel) {
+		if (get_relfile_envaddr(ctx, label->kernel, "qnx_addr_r",
+					NULL) < 0) {
+			printf("Skipping %s for failure retrieving kernel\n",
+				label->name);
+			return 1;
+		}
+	}
+#else
 	if (label->kernel) {
 		if (get_relfile_envaddr(ctx, label->kernel, "kernel_addr_r",
 					NULL) < 0) {
@@ -553,6 +568,7 @@ static int label_boot(struct pxe_context *ctx, struct pxe_label *label)
 			return 1;
 		}
 	}
+#endif
 
 	if (label->ipappend & 0x1) {
 		sprintf(ip_str, " ip=%s:%s:%s:%s",
@@ -640,6 +656,44 @@ static int label_boot(struct pxe_context *ctx, struct pxe_label *label)
 		if (get_relfile_envaddr(ctx, label->domu[i], varname, NULL) < 0) {
 			printf("Skipping %s for failure retrieving domU%d\n", label->name, i+1);
 			goto cleanup;
+		} else {
+			int ret = 0;
+			ulong ld;
+			uint8_t *temp;
+			int ctype;
+			ulong dest;
+			ulong dest_end;
+			unsigned long comp_len;
+			unsigned long decomp_len;
+
+			ld = env_get_ulong(varname, 16, 0);
+			if (!ld) {
+				puts("domu addr is not provided!\n");
+				goto cleanup;
+			}
+
+			temp = map_sysmem(ld, 0);
+			ctype = image_decomp_type(temp, 2);
+			if (ctype > 0) {
+				dest = env_get_ulong("kernel_comp_addr_r", 16, 0);
+				comp_len = env_get_ulong("kernel_comp_size", 16, 0);
+				if (!dest || !comp_len) {
+					puts("kernel_comp_addr_r or kernel_comp_size is not provided!\n");
+					unmap_sysmem((void *)ld);
+					goto cleanup;
+				}
+
+				debug("kernel image compression type %d size = 0x%08lx address = 0x%08lx\n", ctype, comp_len, (ulong)dest);
+				decomp_len = comp_len * 10;
+				ret = image_decomp(ctype, 0, ld, IH_TYPE_KERNEL, (void *)dest, (void *)ld, comp_len, decomp_len, &dest_end);
+				if (ret) {
+					unmap_sysmem((void *)ld);
+					goto cleanup;
+				}
+				/* dest_end contains the uncompressed Image size */
+				memmove((void *) ld, (void *)dest, dest_end);
+			}
+			unmap_sysmem((void *)ld);
 		}
 	}
 
@@ -648,6 +702,18 @@ static int label_boot(struct pxe_context *ctx, struct pxe_label *label)
 		snprintf(varname, sizeof(varname) - 1, "domu%d_ramdisk_addr_r", i+1);
 		if (get_relfile_envaddr(ctx, label->domu_initrd[i], varname, NULL) < 0) {
 			printf("Skipping %s for failure retrieving domU%d initrd\n", label->name, i+1);
+			goto cleanup;
+		}
+	}
+	for (i = 0; i < label->domu_fdt_num; i++) {
+		char varname[32];
+		snprintf(varname, sizeof(varname) - 1, "domu%d_fdt_addr_r", i+1);
+		if (get_relfile_envaddr(ctx, label->domu_fdt[i], varname, NULL) < 0) {
+			printf("Skipping %s for failure retrieving domU%d initrd\n", label->name, i+1);
+			goto cleanup;
+		}
+		if (board_domu_fdt_setup(i+1) < 0) {
+			printf("setup domu%d fdt failed\n", i+1);
 			goto cleanup;
 		}
 	}
@@ -732,9 +798,15 @@ static int label_boot(struct pxe_context *ctx, struct pxe_label *label)
 			fdtfile = fdtfilefree;
 		}
 
+#ifdef __QNX__
+		if (fdtfile) {
+			int err = get_relfile_envaddr(ctx, fdtfile,
+						      "qnx_fdt_addr_r", NULL);
+#else
 		if (fdtfile) {
 			int err = get_relfile_envaddr(ctx, fdtfile,
 						      "fdt_addr_r", NULL);
+#endif
 
 			free(fdtfilefree);
 			if (err < 0) {
@@ -788,9 +860,6 @@ static int label_boot(struct pxe_context *ctx, struct pxe_label *label)
 		bootm_argc = 4;
 	}
 
-	go_hbqnx_argv[1] = env_get("kernel_addr_r");
-	go_hbqnx_argv[2] = env_get("fdt_addr_r");
-
 	kernel_addr_r = genimg_get_kernel_addr(kernel_addr);
 	if (xen_addr)
 		buf = map_sysmem(hextoul(xen_addr, NULL), 0);
@@ -799,8 +868,9 @@ static int label_boot(struct pxe_context *ctx, struct pxe_label *label)
 	else
 		buf = map_sysmem(kernel_addr_r, 0);
 
-	if (genimg_get_format(buf) == IMAGE_FORMAT_INVALID)
-		do_go_hbqnx(ctx->cmdtp, 0, go_hbqnx_argc, go_hbqnx_argv);
+#ifdef __QNX__
+	(void)hb_do_bootqnx();
+#endif
 
 	/* Try bootm for legacy and FIT format image */
 	if (genimg_get_format(buf) != IMAGE_FORMAT_INVALID)
@@ -838,6 +908,7 @@ enum token_type {
 	T_XEN,
 	T_DOMU,
 	T_DOMU_INITRD,
+	T_DOMU_FDT,
 	T_LANTIN,
 	T_KERNEL,
 	T_LINUX,
@@ -874,6 +945,7 @@ static const struct token keywords[] = {
 	{"xen", T_XEN},
 	{"domu", T_DOMU},
 	{"domuinitrd", T_DOMU_INITRD},
+	{"domufdt", T_DOMU_FDT},
 	{"lantin", T_LANTIN},
 	{"kernel", T_KERNEL},
 	{"linux", T_LINUX},
@@ -1310,6 +1382,10 @@ static int parse_label(char **c, struct pxe_menu *cfg)
 
 		case T_DOMU_INITRD:
 			err = parse_sliteral(c, &label->domu_initrd[label->domu_initrd_num++]);
+			break;
+
+		case T_DOMU_FDT:
+			err = parse_sliteral(c, &label->domu_fdt[label->domu_fdt_num++]);
 			break;
 
 		case T_LANTIN:

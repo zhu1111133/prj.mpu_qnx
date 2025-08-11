@@ -2,30 +2,23 @@
 echo "System resumed at $(date)" >> /var/log/system-resume.log
 
 ### clear the boot count ###
-systemctl restart hobot-otatool.service
+dd if=/usr/hobot/share/ota/aonreg_write_cmd of=/dev/block/platform/by-name/flashcmd bs=256k &
 
-echo "start eMMC training..."
-### trigger a read action for emmc resume ###
-blkid /dev/mmcblk0 > /dev/null
-echo 999 > /sys/kernel/debug/mmc0/phy/training
+/usr/hobot/bin/hobot_security_tool --optee_enable_ipc
+systemctl start hobot-hbst.service
+systemctl start hobot-log-hsm.service
 
 ### record reset reason ###
-hobot-log record_reset_reason
+hobot-log record_reset_reason &
+
+cat /sys/class/boardinfo/bootdevice_name | grep -q scsi || {
+        echo "start eMMC training..."
+        ### trigger a read action for emmc resume ###
+        blkid /dev/mmcblk0 > /dev/null
+        echo 999 > /sys/kernel/debug/mmc0/phy/training
+}
+### resume userspace stl ###
+/usr/hobot/bin/stl_service_tool -F 200
 
 ### GPU resume workaround ###
-reload_gpu_modules()
-{
-        modprobe mali_gpu_power
-        modprobe mali_gpu_system
-        modprobe mali_gpu_assign ptm_config='A:S0:P0:W0'
-        modprobe mali_gpu_partition_config
-        modprobe mali_gpu_partition_control
-        modprobe mali_arbiter
-        modprobe mali_gpu_resource_group
-        echo "0x1" > /sys/bus/platform/devices/260a0000.gpu_resource_group/arbiter/partitions/partition0/active_slices
-        echo "0x1" > /sys/bus/platform/devices/260a0000.gpu_resource_group/arbiter/partitions/partition0/assigned_access_windows
-        modprobe mali_gpu_aw
-        modprobe mali_kbase
-}
-
-reload_gpu_modules
+/usr/bin/hobot-gpu-module-ctl.sh -c 1

@@ -28,8 +28,9 @@ function create_config_file()
     echo "partition_name=${part_name}" >> "${file}"
     echo "uuid=${uuid}" >> "${file}"
     echo "ext_mkuserimg=${build_image_tools}/mkuserimg_mke2fs" >> "${file}"
-    # echo "selinux_fc=${DEPLOY_ROOTFS_DIR}/etc/selinux/targeted/contexts/files/file_contexts" >> "${file}"
-
+    if [ "$qnx" != "y" ]; then
+        echo "selinux_fc=${DEPLOY_ROOTFS_DIR}/etc/selinux/targeted/contexts/files/file_contexts" >> "${file}"
+    fi
     echo "verity_block_device=/dev/mmcblk0p${part_id}" >> "${file}"
     echo "skip_fsck=true" >> "${file}"
 }

@@ -178,8 +178,6 @@ static inline void mem_pool_inc_ref(mem_pool_mgr_t * manager)
 		MEMLOG(ERR, "%s <%s:%d> Invalid NULL pool manager.\n", TAG, __FUNCTION__, __LINE__);
 	} else {
 		__sync_fetch_and_add(&manager->ref_cnt, 1);/* PRQA S 3335 */
-		MEMLOG(TRACE, "%s <%s:%d> manager->ref_cnt(0x%lx) : %d\n", TAG, __FUNCTION__, __LINE__, &manager->ref_cnt, 
-		                manager->ref_cnt);
 	}
 }
 
@@ -208,8 +206,6 @@ static inline void mem_pool_dec_ref(mem_manager_ctx_t * ctx, mem_pool_mgr_t * ma
 	} else {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		int32_t ref_cnt = __sync_sub_and_fetch(&manager->ref_cnt, 1);/* PRQA S 3335 */
-		MEMLOG(TRACE, "%s <%s:%d> manager->ref_cnt(0x%lx) : %d\n", TAG, __FUNCTION__, __LINE__, &manager->ref_cnt, 
-		                manager->ref_cnt);
 		if (ref_cnt == 0) {
 			MEMLOG(TRACE, "%s <%s:%d> Pool reference count is 0. Releasing pool!\n",
 				TAG, __FUNCTION__, __LINE__);

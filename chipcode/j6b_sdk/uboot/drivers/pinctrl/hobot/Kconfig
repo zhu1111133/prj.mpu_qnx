@@ -24,3 +24,11 @@ config PINCTRL_HOBOT_J6E
         Say Y here to enable the hobot j6E pinctrl driver
         This option provides a pinctrl driver for J6E
         This feature depends on device tree configuration.
+
+config PINCTRL_HOBOT_J6B
+	bool "HOBOT J6B pinctrl driver"
+	depends on PINCTRL_HOBOT
+	help
+        Say Y here to enable the hobot j6E pinctrl driver
+        This option provides a pinctrl driver for J6B
+        This feature depends on device tree configuration.

@@ -200,7 +200,7 @@ uint32_t hb_lifecycle_write(const uint32_t state)
 	TEEC_Result	 res;
 	struct optee_ctx ctx;
 
-	if (state >= (uint32_t)LIFECYCLE_IFD) {
+	if (state > (uint32_t)LIFECYCLE_IFD) {
 		pr_err("please use auth write api to write\n");
 		return TEEC_ERROR_ACCESS_DENIED;
 	}

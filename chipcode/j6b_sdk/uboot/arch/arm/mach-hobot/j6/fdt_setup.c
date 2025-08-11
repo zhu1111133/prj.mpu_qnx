@@ -46,6 +46,10 @@
 #define ION_CMA_COMP "ion-cma"
 #define ION_RESERVED_COMP "ion-pool"
 #define ION_CARVEOUT_COMP "ion-carveout"
+#ifdef CONFIG_HOBOT_J6P
+#define ION_UNCACHE_RESERVED_NAME "ion_uncache"
+#define ION_UNCACHE_RESERVED_COMP "ion-uncache"
+#endif
 
 #define DEFAULT_CARVEOUT_1_SIZE_FOR_4G_NON_INTERLEAVE 0x80000000 // 2G
 #define DEFAULT_CARVEOUT_2_SIZE_FOR_4G_NON_INTERLEAVE 0x20000000 // 2G
@@ -165,7 +169,6 @@ static void fdt_set_status_by_env(void *fdt_blob)
 	}
 }
 
-#if 0
 static int hb_set_reserved_size(void *blob, u64 size, const char *name, const char *comp_name,
 				u64 start)
 {
@@ -262,13 +265,24 @@ static int j6_setup_cma_size(void *blob)
 	/* TODO after memory map is fixed */
 	u64 ion_pool_start = 0, ion_carveout_start = 0, ion_cma_start = 0;
 	u64 ion_pool_size = 0, ion_carveout_size = 0, ion_cam_size = 0;
+#ifdef CONFIG_HOBOT_J6P
+	u64 ion_uncache_start = 0, ion_uncache_size = 0;
+#endif
+
+#ifdef __QNX__
+	return 0; //just return if qnx boot
+#endif
 
 #ifdef CONFIG_NR_DRAM_BANKS
 	int i;
 	int alloc_ion_pool_flag = 0, alloc_ion_carveout_flag = 0, alloc_ion_cma_flag = 0;
 	u64 reserved_size = 0;
 	u64 restrict_addr = DEFAULT_BELOW_4G_MEM_BASE, restrict_size = DEFAULT_BELOW_4G_MEM_SIZE;
+#ifdef CONFIG_HOBOT_J6P
+	int alloc_ion_uncache_flag = 0;
 
+	(void)hb_get_reserved_size(blob, ION_UNCACHE_RESERVED_NAME, &ion_uncache_size);
+#endif
 	(void)hb_get_reserved_size(blob, ION_RESERVED_NAME, &ion_pool_size);
 	(void)hb_get_reserved_size(blob, ION_CARVEOUT_NAME, &ion_carveout_size);
 	(void)hb_get_reserved_size(blob, ION_CMA_NAME, &ion_cam_size);
@@ -309,7 +323,20 @@ static int j6_setup_cma_size(void *blob)
 			}
 		}
 
+#ifdef CONFIG_HOBOT_J6P
+		if (alloc_ion_uncache_flag == 0) {
+			if (gd->bd->bi_dram[i].size >= ion_uncache_size + reserved_size) {
+				ion_uncache_start = gd->bd->bi_dram[i].start + reserved_size;
+				reserved_size += ion_uncache_size;
+				alloc_ion_uncache_flag = 1;
+				printf("alloc_ion_uncache 0x%016llx @0x%llx\n", ion_uncache_size, ion_uncache_start);
+			}
+		}
+
+		if ((alloc_ion_pool_flag != 0) && (alloc_ion_carveout_flag !=0) && (alloc_ion_cma_flag != 0) && (alloc_ion_uncache_flag != 0))
+#else
 		if ((alloc_ion_pool_flag != 0) && (alloc_ion_carveout_flag !=0) && (alloc_ion_cma_flag != 0))
+#endif
 			break;
 	}
 #else
@@ -330,9 +357,13 @@ static int j6_setup_cma_size(void *blob)
 	(void) hb_set_reserved_size(blob, ion_cam_size, ION_CMA_NAME, ION_CMA_COMP,
 				ion_cma_start);
 
+#ifdef CONFIG_HOBOT_J6P
+	(void) hb_set_reserved_size(blob, ion_uncache_size, ION_UNCACHE_RESERVED_NAME, ION_UNCACHE_RESERVED_COMP,
+				ion_uncache_start);
+#endif
+
 	return 0;
 }
-#endif
 
 static int j6_fdt_get_sram_base(void *blob, int32_t *sram_node, uintptr_t *sram_base)
 {
@@ -533,6 +564,64 @@ static int j6_setup_hsis_info(void *blob)
 	return 0;
 }
 
+static int pcie_set_rule(void *blob, char *pcienode, int status)
+{
+	int ret;
+	int nodeoff;
+	char *status_str[2] = {"disabled", "okay"};
+
+	nodeoff = fdt_path_offset(blob, pcienode);
+
+	ret = fdt_setprop_string(blob, nodeoff, "status", status_str[status]);
+	if (ret) {
+		pr_err("Failed to set pcie rule :%d\n", ret);
+		return ret;
+	}
+	return 0;
+}
+
+static int j6_setup_pcie_rule(void *blob)
+{
+	char *pcienode[4] = {"/soc/pcie@0x330a0000",
+	                     "/soc/pcie@0x330b0000",
+	                     "/soc/ep@0x330a0000",
+	                     "/soc/ep@0x330b0000"};
+	int pcie_sts[4] = {0,0,0,0};
+	char *rule_str;
+	uint32_t rule = 0;
+	int ret, i;
+
+	rule_str = env_get("pcie_rule");
+	if (NULL == rule_str) {
+		return 0;
+	}
+	rule = dectoul(rule_str, NULL);
+	pcie_sts[0] = (rule % 10);
+	pcie_sts[1] = (rule / 10);
+	if (pcie_sts[0]) {
+		pcie_sts[0] = 1;
+		pcie_sts[2] = 0;
+	} else {
+		pcie_sts[0] = 0;
+		pcie_sts[2] = 1;
+	}
+	if (pcie_sts[1]) {
+		pcie_sts[1] = 1;
+		pcie_sts[3] = 0;
+	} else {
+		pcie_sts[1] = 0;
+		pcie_sts[3] = 1;
+	}
+	for (i = 0; i < 4; i++) {
+		ret = pcie_set_rule(blob, pcienode[i], pcie_sts[i]);
+		if (ret) {
+			pr_err("set pcie rule failed .\n");
+			return ret;
+		}
+	}
+	return 0;
+}
+
 int j6_early_setup_scmi_info(void *blob)
 {
 	int ret;
@@ -583,33 +672,6 @@ static void reserved_uboot_memory(void *blob)
 	fdt_add_mem_rsv(blob, stack_limit, SZ_8M);
 }
 
-static int j6_setup_qnxbootargs_info(void *blob)
-{
-	char *cmdline;
-	int ret;
-	int nodeoff;
-
-	cmdline = env_get("bootargs");
-	nodeoff = fdt_path_offset(blob, "/soc");
-	if (nodeoff < 0) {
-		pr_err("cannot find /soc\n");
-		return -1;
-	}
-	nodeoff = fdt_add_subnode(blob, nodeoff, "bootargs");
-	if (nodeoff < 0) {
-		pr_err("cannot create subnode\n");
-		return -1;
-	}
-
-	ret = fdt_setprop_string(blob, nodeoff, "cmdline", cmdline);
-	if (nodeoff < 0) {
-		pr_err("cannot setprop qnx cmdline\n");
-		return -1;
-	}
-
-	return ret;
-
-}
 
 int ft_board_setup(void *blob, struct bd_info *bd)
 {
@@ -637,7 +699,7 @@ int ft_board_setup(void *blob, struct bd_info *bd)
 #endif
 	fdt_set_status_by_env(blob);
 	reserved_uboot_memory(blob);
-	//j6_setup_cma_size(blob);
+	j6_setup_cma_size(blob);
 #if CONFIG_IS_ENABLED(TARGET_FPGA)
 	fdt_set_status_by_sysinfo(blob);
 #endif
@@ -651,9 +713,9 @@ int ft_board_setup(void *blob, struct bd_info *bd)
 		pr_err("Failed to set hsis info:%d\n", ret);
 	}
 
-	ret = j6_setup_qnxbootargs_info(blob);
+	ret = j6_setup_pcie_rule(blob);
 	if (ret) {
-		pr_err("Failed to set qnxbootargs info:%d\n", ret);
+		pr_err("Failed to set pcie rule:%d\n", ret);
 	}
 
 	return 0;

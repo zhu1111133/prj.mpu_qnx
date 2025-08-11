@@ -305,7 +305,7 @@ static int32_t do_extract_currentfile(unzFile	     uf,
 		if (((*popt_overwrite) == 0) && (err == UNZ_OK)) {
 			char  rep = '\0';
 			FILE *ftestexist;
-			ftestexist = fopen(write_filename, "rb");
+			ftestexist = fopen64(write_filename, "rb");
 			if (ftestexist != NULL) {
 				fclose(ftestexist);
 				do {
@@ -348,7 +348,7 @@ static int32_t do_extract_currentfile(unzFile	     uf,
 
 		if ((skip == 0) && (err == UNZ_OK)) {
 			//coverity[misra_c_2012_rule_22_3_violation:SUPPRESS], ## violation reason SYSSW_V_22.3_01
-			fout = fopen(write_filename, "wb"); // TODO file more than 4G
+			fout = fopen64(write_filename, "wb");
 
 			/* some zipfile don't contain directory alone before file */
 			if ((fout == NULL) &&
@@ -362,7 +362,7 @@ static int32_t do_extract_currentfile(unzFile	     uf,
 				//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 				*(filename_withoutpath - 1) = c;
 				//coverity[misra_c_2012_rule_22_3_violation:SUPPRESS], ## violation reason SYSSW_V_22.3_01
-				fout = fopen(write_filename, "wb");
+				fout = fopen64(write_filename, "wb");
 			}
 
 			if (fout == NULL) {
@@ -489,7 +489,6 @@ void change_data_of_file(const char *filename, uLong dosdate, tm_unz tmu_date) {
 	utime(filename, &ut);
 }
 
-
 /**
  * @NO{S21E03C04U}
  * @ASIL{B}
@@ -510,9 +509,18 @@ void change_data_of_file(const char *filename, uLong dosdate, tm_unz tmu_date) {
  * @callergraph
  * @design
  */
+ #ifdef OTA_ZST_TAR
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+int32_t hb_unzip_one(const char *src, const char *dest,
+			  const char *file_name)
+#else
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 int32_t hb_uncompress_one(const char *src, const char *dest,
 			  const char *file_name)
+#endif
 {
 	int32_t	    ret = 0;
 	unzFile	    uf = NULL;
@@ -572,6 +580,7 @@ int32_t hb_uncompress_one(const char *src, const char *dest,
  * @design
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 int32_t hb_uncompress(const char *src, const char *dest)
 {
 	int32_t	    ret_value = 0;
@@ -715,7 +724,8 @@ int32_t hb_zip_has_file(const char *zipfile, const char *file_name)
  * @callergraph
  * @design
  */
-//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_03
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int64_t hb_get_zip_size(const char *zipfile, uint64_t *img_size)
 {
 	unzFile		  uf = NULL;
@@ -812,12 +822,17 @@ int64_t hb_all_image_size(const char *path)
 	}
 	while ((ptr = readdir(dir)) != NULL) {
 		tmp_size = 0;
+		//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		if (strcmp(ptr->d_name, ".") == 0 ||
 		    strcmp(ptr->d_name, "..") ==
 			    0) ///current dir OR parent dir
 			continue;
 		else {
+			#ifdef __QNX__
 			if (8U == (unsigned char)8) {
+			#else
+			if (ptr->d_type == (unsigned char)8) {
+			#endif
 				//OTA_LOGINFO("file name:%s\n", ptr->d_name);
 				if (0 == is_xxx_file(ptr->d_name, "zip"))
 					continue;
@@ -888,7 +903,11 @@ int64_t hb_get_max_zip_size(const char *path)
 			    0) ///current dir OR parent dir
 			continue;
 		else {
+			#ifdef __QNX__
 			if (8U == (unsigned char)8) {
+			#else
+			if (ptr->d_type == (unsigned char)8) {
+			#endif
 				//OTA_LOGINFO("file name:%s\n", ptr->d_name);
 				if (0 == is_xxx_file(ptr->d_name, "zip"))
 					continue;
@@ -913,3 +932,62 @@ int64_t hb_get_max_zip_size(const char *path)
 	}
 	return max_size;
 }
+
+#ifdef OTA_ZST_TAR
+/**
+ * @NO{S21E03C04U}
+ * @ASIL{B}
+ * @brief Extract a file from a package
+ *
+ * @param[in] src: pkg file path
+ * @param[in] dest: decompression directory
+ * @param[in] file_name: file name
+ *
+ * @retval =0: success
+ * @retval <0: failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+int32_t hb_uncompress_one(const char *src, const char *dest,
+			  const char *file_name)
+{
+	int ret = 0;
+
+	char output_img_path[ARRAY_256];
+
+	snprintf(output_img_path, ARRAY_256, "%s/%s", dest, file_name);
+	size_t len = strlen(output_img_path);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	if (len >= 4U && strcmp(output_img_path + len - 4U, ".zst") == 0) {
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		output_img_path[len - 4U] = '\0';
+	}
+
+	if (NULL != strstr(src, "zip")) {
+		ret = hb_unzip_one(src, dest, file_name);
+	} else if (NULL != strstr(src, "tar")) {
+		if (NULL == strstr(file_name, IMG_COMPRESS_METHOD))
+			ret = untar(src, file_name, dest);
+		else {
+			ret = ota_untar_unzst_to_file(src, file_name, output_img_path, NULL);
+		}
+	} else {
+		OTA_LOGERR("unknown file formate %s\n", src);
+		ret = -1;
+	}
+
+	if (ret < 0)
+		OTA_LOGERR("hb_uncompress_one %s from %s failed\n", file_name, src);
+
+	return ret;
+}
+#endif
+

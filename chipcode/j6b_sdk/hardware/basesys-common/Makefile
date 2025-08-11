@@ -1,1 +1,1 @@
-include recurse.mk
+../minsys-qnx/Makefile.common

@@ -134,6 +134,7 @@ srcs-$(_CFG_CORE_LTC_AES_ACCEL) += aes_accel.c
 srcs-$(_CFG_CORE_LTC_SHA1_ACCEL) += sha1_accel.c
 ifeq ($(_CFG_CORE_LTC_SHA256_DESC),y)
 srcs-$(_CFG_CORE_LTC_SHA256_ACCEL) += sha256_accel.c
+srcs-$(_CFG_CORE_LTC_SHA256_ACCEL) += sha256_nolock.c
 endif
 srcs-$(_CFG_CORE_LTC_SM2_DSA) += sm2-dsa.c
 srcs-$(_CFG_CORE_LTC_SM2_PKE) += sm2-pke.c

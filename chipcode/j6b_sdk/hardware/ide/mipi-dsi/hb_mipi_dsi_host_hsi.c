@@ -51,9 +51,6 @@
 
 #define MAX_TX_ESC_CLOCK				(20U) // TX_ESC_CLOCK must be less than 20MHz
 
-#define EN_WRITEDATA					(0x0U)
-#define EN_WRITEADDR					(0x1U)
-
 #define SET_COLUMN_ADDRESS				(0x2AU)
 #define SET_PAGE_ADDRESS				(0x2BU)
 #define SET_TEAR_ON					(0x35U)
@@ -788,6 +785,7 @@ static int32_t mipi_dsi_host_write_gen_header(uint32_t id, void *regbase,
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+	//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 	ret = mipi_read_poll_timeout(id, regbase, MIPI_DSI_HOST_R_CMD_PKT_STATUS,
 			val, 0U != (mipi_dsi_get_field_val(val, MIPI_DSI_HOST_R_CMD_PKT_STATUS_F_GEN_CMD_EMPTY)
 				& mipi_dsi_get_field_val(val, MIPI_DSI_HOST_R_CMD_PKT_STATUS_F_GEN_PLD_W_EMPTY)),

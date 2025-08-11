@@ -20,7 +20,9 @@
 #ifndef __HOBOT_MIPI_DEV_OPS_H__
 #define __HOBOT_MIPI_DEV_OPS_H__/* PRQA S 0603 */ /* header file macro */
 
+#ifdef __linux__
 #include <linux/types.h>
+#endif
 
 #include "hobot_mipi_osal.h"
 #include "vio_node_api.h"

@@ -135,10 +135,32 @@ static inline void osal_wake_up(osal_waitqueue_t *wq)
 	wake_up((struct wait_queue_head *)wq);
 }
 
+/**
+ * @NO{S21E13C10U}
+ * @ASIL{B}
+ *
+ * @brief wake up a process in poll waitqueue
+ *
+ * @param[in] wq: waitqueue instance
+ */
 static inline void osal_wake_up_poll(osal_waitqueue_t *wq)
 {
 	wake_up((struct wait_queue_head *)wq);
 }
+
+/**
+ * @NO{S21E13C10U}
+ * @ASIL{B}
+ *
+ * @brief wake up all processes in poll waitqueue
+ *
+ * @param[in] wq: waitqueue instance
+ */
+static inline void osal_wake_up_all_poll(osal_waitqueue_t *wq)
+{
+	wake_up_all((struct wait_queue_head *)wq);
+}
+
 /**
  * @NO{S21E13C10U}
  * @ASIL{B}

@@ -11,6 +11,5 @@ EXTRA_SRCVPATH += $(PROJECT_ROOT)/ffmpeg_audio/include
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/ffmpeg_audio/dec
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/ffmpeg_media_muxer
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/common
-EXTRA_SRCVPATH += $(PROJECT_ROOT)/common/inc
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/yuv2yuv
 

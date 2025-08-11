@@ -47,7 +47,7 @@ ifneq ($(GCOV_CFLAGS),)
 	CFLAGS += -DENABLE_GCOV
 endif
 
-ifeq (${J6E}, y)
+ifeq ($(filter y,$(J6E) $(J6P)),y)
 	CFLAGS += -DCONFIG_HOBOT_CHIP_J6X
 else
 	CFLAGS += -DCONFIG_HOBOT_CHIP_J5

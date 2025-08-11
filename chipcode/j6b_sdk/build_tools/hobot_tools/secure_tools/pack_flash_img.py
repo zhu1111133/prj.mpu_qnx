@@ -9,12 +9,6 @@ import struct
 import hashlib
 import random
 import subprocess
-from cryptography.hazmat.primitives import hashes
-from fastecdsa import curve, ecdsa, keys
-from cryptography.hazmat.backends import default_backend
-from cryptography.hazmat.primitives.serialization import load_pem_private_key
-from cryptography.hazmat.primitives.asymmetric import ec, utils
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 from fastecdsa.encoding.util import int_to_bytes
 
@@ -24,6 +18,7 @@ import argparse
 import logging
 
 from parse_env import env_setup
+from hb_sec import nor_img_sec
 
 g_env = env_setup()
 g_sec_env = env_setup("ENV_SECURE_CONFIG_FILE")
@@ -83,11 +78,12 @@ class IMAGE_IA(object):
     IA_FORMAT = ('<512s'       # header signature
                  '512s')       # code signature
 
+    def __init__(self):
+        self.imgsec = nor_img_sec()
+
     def to_img(self, header, code, key_file):
         if key_file:
-            self.private_key, _ = keys.import_key(key_file)
-
-            r, s = ecdsa.sign(header, self.private_key, curve=curve.P256)
+            r, s = self.imgsec.sign(header, key_file)
             r_byte = int_to_bytes(r)
             s_byte = int_to_bytes(s)
             if len(r_byte) < 32:
@@ -96,7 +92,7 @@ class IMAGE_IA(object):
                 s_byte = b'\x00' * (32 - len(s_byte)) + s_byte
             header_s = r_byte + s_byte
 
-            r, s = ecdsa.sign(code, self.private_key, curve=curve.P256)
+            r, s = self.imgsec.sign(code, key_file)
             r_byte = int_to_bytes(r)
             s_byte = int_to_bytes(s)
             if len(r_byte) < 32:
@@ -117,39 +113,34 @@ class IMAGE_IA(object):
 
 class IMAGE_HEADER(object):
     SIZE = 192
-    RESERVED = 51
-    HEADER_FOTMAT = ('<B'    # tag, 1 bytes
-                     'B'    # reserved, 1 bytes
-                     'H'    # antirollback version 2 bytes
-                     'I'    # code offset 4 bytes
-                     'I'    # code length 4 bytes
-                     'I'    # Image exec addr 4 bytes
-                     'I'    # code entry addr 4 bytes
-                     'I'    # code CRC32
-                     '32s'  # aes/sm4 key of code
-                     '16s'  # aes/sm4 iv of code
-                     '16s'  # gmac of code
-                     '51s'  # reserved 51 bytes
-                     'B'    # code_crc_check
-                     "4s"   # image magic
-                     'I'    # IA offset 4 bytes
-                     'I'    # IA length 4 bytes
-                     'I')   # configuration word 4 bytes
 
-    def __init__(self, tag, magic_num, antirollback_ver=0,
+    def __init__(self, conf, antirollback_ver=0,
                  load_address=0, entry_address=0, crypt_mode=0,
                  header_key_file=None, key_type="SM4-GCM") -> None:
-        self.tag = tag
+        self.soc = g_sec_env["soc"]
+        self.reserved = g_sec_env["format"][self.soc]["reserved"]
+        self.header_format = g_sec_env["format"][self.soc]["header"]
+        if conf["base_name"] in g_sec_env["tag"].keys():
+            self.tag = g_sec_env["tag"][conf["base_name"]]
+        else:
+            self.tag = 0x0
+
         self.secret = secrets.token_bytes(16)    # 需要替换秘钥
         self.antirollback_ver = antirollback_ver
-        self.code_offset = IMAGE_HEADER.SIZE + IMAGE_IA.SIZE
+        self.code_offset = IMAGE_HEADER.SIZE
+        if conf["base_name"] in g_sec_env["norimg_IA_white_list"]:
+            self.code_offset += IMAGE_IA.SIZE
+
         self.ia_offset = IMAGE_HEADER.SIZE
         self.ia_size = IMAGE_IA.SIZE
         self.img_exec_addr = load_address
         self.code_entry_addr = entry_address
         self.crypt_mode = crypt_mode
         self.key_type = key_type
+        magic_num = conf["magic"]
         self.magic = magic_num.encode('utf-8') if magic_num else b'\0'
+
+        self.imgsec = nor_img_sec()
 
         if header_key_file is not None:
             with open(header_key_file, "r") as f:
@@ -162,56 +153,16 @@ class IMAGE_HEADER(object):
     def encrypt_img(self, input_file,
                     file_len, algorithm,
                     key, iv=None, cmac_file=None) -> bytes:
-        if str.lower(algorithm) == "sm4-gcm":
-            try:
-                enc_file = input_file + "_enc"
-                cmd = [
-                    f"hbcrypto {algorithm} enc {input_file} {file_len} \
-                    {enc_file} {key} {iv} {cmac_file}"]
-                run_shell(cmd)
-                with open(enc_file, "rb") as f:
-                    enc_date = f.read()
-            finally:
-                logging.info("encrypt img exit")
-                if os.path.exists(enc_file):
-                    os.remove(enc_file)
-        elif str.lower(algorithm) == "aes256" or \
-                str.lower(algorithm) == "aes128":
-            try:
-                with open(input_file, "rb") as f:
-                    data = f.read()
-                aesgcm = AESGCM(bytes.fromhex(key))
-                enc_date_and_tag = aesgcm.encrypt(bytes.fromhex(iv),
-                                                  data, None)
-                with open(cmac_file, "wb") as f:
-                    f.write(enc_date_and_tag[-16:])
-                enc_date = enc_date_and_tag[:-16]
-            finally:
-                logging.info("encrypt img exit")
-        else:
-            logging.error("Unsupported algorithm:{}".format(algorithm))
-            sys.exit(-1)
-        return enc_date
+        enc_data = self.imgsec.encrypt(input_file, file_len, algorithm,
+                                       key, iv, cmac_file)
+        return enc_data
 
     def decrypt_img(self, input_file,
                     file_len, algorithm,
                     key, iv=None, cmac_file=None) -> bytes:
-        if str.lower(algorithm) == "sm4-gcm":
-            try:
-                dec_file = input_file + "_dec"
-                cmd = [
-                    f"hbcrypto {algorithm} dec {input_file} {file_len} \
-                    {dec_file} {key} {iv} {cmac_file}"]
-                run_shell(cmd)
-                with open(dec_file, "rb") as f:
-                    dec_date = f.read()
-            finally:
-                if os.path.exists(dec_file):
-                    os.remove(dec_file)
-        else:
-            logging.error("Unsupported algorithm:{}".format(algorithm))
-            sys.exit(-1)
-        return dec_date
+        dec_data = self.imgsec.decrypt(input_file, file_len, algorithm,
+                                       key, iv, cmac_file)
+        return dec_data
 
     def to_img(self, img_name):
         with open(img_name, 'rb') as f:
@@ -248,10 +199,10 @@ class IMAGE_HEADER(object):
             with open(img_name, 'wb') as f:
                 f.write(self.e_code)
 
-            # code_dec = self.decrypt_img(code_file, 
-            #                            len(code), 
+            # code_dec = self.decrypt_img(code_file,
+            #                            len(code),
             #                            "SM4-GCM",
-            #                            code_key, 
+            #                            code_key,
             #                            code_iv,
             #                            code_cmac_file)
 
@@ -262,28 +213,37 @@ class IMAGE_HEADER(object):
             code_iv = b'\0' * 16
             code_gmac = b'\0' * 16
 
-        header_to_mode = struct.pack(self.HEADER_FOTMAT,
-                                     self.tag,
-                                     0,
-                                     self.antirollback_ver,
-                                     self.code_offset,
-                                     img_size,
-                                     self.img_exec_addr,
-                                     self.code_entry_addr,
-                                     img_crc32,
-                                     code_key,
-                                     code_iv,
-                                     code_gmac,
-                                     b'\0' * self.RESERVED,
-                                     1,
-                                     self.magic,
-                                     self.ia_offset,
-                                     self.ia_size,
-                                     self.crypt_mode)
+        format_array = [self.tag,
+                        0,
+                        self.antirollback_ver,
+                        self.code_offset,
+                        img_size,
+                        self.img_exec_addr,
+                        self.code_entry_addr,
+                        img_crc32,
+                        code_key,
+                        code_iv,
+                        code_gmac]
+
+        if self.soc in ["j6p", "j6b"]:
+            format_array += [self.code_offset + img_size,
+                             0,
+                             self.code_offset + img_size,
+                             0,
+                             self.code_offset + img_size,
+                             0,
+                             self.code_offset + img_size,
+                             0]
+        format_array += [b'\0' * self.reserved,
+                         self.magic,
+                         self.ia_offset,
+                         self.ia_size,
+                         self.crypt_mode]
+        header_to_mode = struct.pack(self.header_format, *format_array)
 
         header_crc32 = binascii.crc32(header_to_mode) & 0xFFFFFFFF
 
-        _header = struct.pack(f'<{struct.calcsize(self.HEADER_FOTMAT)}sI',
+        _header = struct.pack(f'<{struct.calcsize(self.header_format)}sI',
                               header_to_mode,
                               header_crc32)
 
@@ -310,8 +270,8 @@ class IMAGE_HEADER(object):
                     os.remove(header_file)
                 if os.path.exists(header_cmac_file):
                     os.remove(header_cmac_file)
-            # _header_dec = self.decrypt_img(header_file + "_enc", 
-            #                            len(_header), 
+            # _header_dec = self.decrypt_img(header_file + "_enc",
+            #                            len(_header),
             #                            "SM4-GCM",
             #                            header_key,
             #                            header_iv,
@@ -322,7 +282,7 @@ class IMAGE_HEADER(object):
             header_cmac = b'\0' * 16
 
         header = \
-            struct.pack(f'<{struct.calcsize(self.HEADER_FOTMAT) + 4}s16s16s',
+            struct.pack(f'<{struct.calcsize(self.header_format) + 4}s16s16s',
                         _header,
                         header_iv,
                         header_cmac)
@@ -330,13 +290,10 @@ class IMAGE_HEADER(object):
 
 
 class IMAGE_SIGN(object):
-
     # Split img and add signatures at the end of each split img.
-    def sign_to_img(self, img_name, key, img_split_size, sign_size):
-        with open(key, "rb") as key_file:
-            self.private_key = load_pem_private_key(key_file.read(), 
-                                                    password=None,
-                                                    backend=default_backend())
+    def sign_to_img(self, key, img_name, img_split_size, sign_size):
+        self.imgsg = nor_img_sec()
+
         with open(img_name, 'rb+') as f:
             data = b''
 
@@ -347,11 +304,7 @@ class IMAGE_SIGN(object):
 
                 hashed_data = hashlib.sha256(block_data).digest()
 
-                sign = self.private_key.sign(
-                    hashed_data,
-                    ec.ECDSA(utils.Prehashed(hashes.SHA256()))
-                )
-                r, s = utils.decode_dss_signature(sign)
+                r, s = self.imgsg.sign_ota(hashed_data, key)
                 r_byte = int_to_bytes(r)
                 s_byte = int_to_bytes(s)
                 if len(r_byte) < 32:
@@ -399,10 +352,6 @@ class HBImg(object):
                              'Needs to be at least {}'.format(
                                  self.conf["size"], max_part_size))
 
-        tag = 0x0
-        if self.conf["base_name"] in g_sec_env["tag"].keys():
-            tag = g_sec_env["tag"][self.conf["base_name"]]
-
         if g_sec_env.get(self.conf["base_name"], None) and self.conf["secure"]:
             part_sec = g_sec_env[self.conf["base_name"]]
             key_type = part_sec[self.conf["keys"][0]]
@@ -416,7 +365,7 @@ class HBImg(object):
             else 0
         entry_addr = int(self.conf["entry_addr"], 16) \
             if self.conf["entry_addr"] else 0
-        header_obj = IMAGE_HEADER(tag, self.conf["magic"],
+        header_obj = IMAGE_HEADER(self.conf,
                                   g_env["antirollback_ver"],
                                   load_addr, entry_addr,
                                   int(g_env["crypt_ia_mode"]),
@@ -426,16 +375,20 @@ class HBImg(object):
         with open(img_name, 'rb') as f:
             image = f.read()
 
-        ia_obj = IMAGE_IA()
-        ia = ia_obj.to_img(header, image, g_sec_env["ia"]["sign"])
+        img_data = header
+        if self.conf["base_name"] in g_sec_env["norimg_IA_white_list"]:
+            ia_obj = IMAGE_IA()
+            ia = ia_obj.to_img(header, image, g_sec_env["ia"]["sign"])
+            img_data += ia
+        img_data += image
 
         with open(img_name, 'wb') as f:
-            f.write(header + ia + image)
+            f.write(img_data)
 
     def add_sign(self, img_name):
-        img_sign = IMAGE_SIGN()
         key = g_sec_env["ota"]["sign-img"]
-        img_sign.sign_to_img(img_name, key,
+        img_sign = IMAGE_SIGN()
+        img_sign.sign_to_img(key, img_name,
                              g_env["nor_img_split_size"],
                              g_env["nor_sign_size"])
 

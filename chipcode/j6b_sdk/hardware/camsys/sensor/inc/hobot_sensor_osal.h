@@ -32,12 +32,12 @@
 
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 typedef struct os_dev {
-	struct i2c_client *client;
-	struct i2c_board_info board_info;
 	dev_t              devno;
 	int32_t            minor_id;
 	struct miscdevice  miscdev;
-//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
+	struct i2c_client *client;
+	struct i2c_board_info board_info;
+	//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 } os_dev_t;
 
 /**
@@ -92,8 +92,9 @@ typedef struct os_dev {
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define sen_err(dev, fmt, ...)		sen_pr(osal_pr_err, "E|", dev, fmt, ##__VA_ARGS__)
 
-
+#ifdef __QNX__
 int32_t hobot_sensor_module_init(void);
 void hobot_sensor_module_exit(void);
+#endif
 
 #endif // __HOBOT_SENSOR_OSAL_H__

@@ -14,6 +14,24 @@
 #include <string.h>
 #include <utee_defines.h>
 
+#ifdef CFG_TEE_CRYPTO_ENABLE
+/* 0:old solution hsm crypto;1:new solution optee crypto */
+static uint32_t crypto_solution_ver = 1;
+#else
+static uint32_t crypto_solution_ver = 0;
+#endif
+
+void crypto_set_solution_ver(uint32_t version)
+{
+	crypto_solution_ver = version;
+	IMSG("setver:%d",crypto_solution_ver);
+	return;
+}
+uint32_t crypto_get_solution_ver(void)
+{
+	return crypto_solution_ver;
+}
+
 TEE_Result crypto_hash_alloc_ctx(void **ctx, uint32_t algo, uint32_t inter_lib)
 {
 	TEE_Result res = TEE_ERROR_NOT_IMPLEMENTED;
@@ -722,6 +740,49 @@ crypto_acipher_dh_shared_secret(struct dh_keypair *private_key __unused,
 	return TEE_ERROR_NOT_IMPLEMENTED;
 }
 #endif /*!CFG_CRYPTO_DH*/
+
+TEE_Result crypto_acipher_alloc_ecc_public_key_lib(struct ecc_public_key *key,
+					       uint32_t key_type,
+					       size_t key_size_bits)
+{
+	TEE_Result res = TEE_ERROR_NOT_IMPLEMENTED;
+
+	res = crypto_asym_alloc_ecc_public_key(key, key_type, key_size_bits);
+
+	return res;
+}
+
+TEE_Result crypto_acipher_alloc_ecc_keypair_lib(struct ecc_keypair *key,
+					    uint32_t key_type,
+					    size_t key_size_bits)
+{
+	TEE_Result res = TEE_ERROR_NOT_IMPLEMENTED;
+
+	res = crypto_asym_alloc_ecc_keypair(key, key_type, key_size_bits);
+
+	return res;
+}
+
+TEE_Result crypto_acipher_alloc_ecc_public_key_hsm(struct ecc_public_key *key,
+					       uint32_t key_type,
+					       size_t key_size_bits)
+{
+	TEE_Result res = TEE_ERROR_NOT_IMPLEMENTED;
+
+	res = drvcrypt_asym_alloc_ecc_public_key(key, key_type, key_size_bits);
+
+	return res;
+}
+
+TEE_Result crypto_acipher_alloc_ecc_keypair_hsm(struct ecc_keypair *key,
+					    uint32_t key_type,
+					    size_t key_size_bits)
+{
+	TEE_Result res = TEE_ERROR_NOT_IMPLEMENTED;
+
+	res = drvcrypt_asym_alloc_ecc_keypair(key, key_type, key_size_bits);
+	return res;
+}
 
 TEE_Result crypto_acipher_alloc_ecc_public_key(struct ecc_public_key *key,
 					       uint32_t key_type,

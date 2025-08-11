@@ -19,6 +19,5 @@
 #include "stl_service.h"
 
 void stl_service_set_period_permit(struct diaglib_period_permit *set_period_permit);
-void *testlib_exe_thread(void *args);
 
 #endif

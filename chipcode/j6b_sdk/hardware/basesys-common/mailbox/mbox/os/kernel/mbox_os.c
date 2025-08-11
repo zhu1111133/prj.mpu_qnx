@@ -1,6 +1,6 @@
 /*************************************************************************
  *                     COPYRIGHT NOTICE
- *            Copyright 2022-2024, Horizon Robotics Co., Ltd.
+ *            Copyright 2022-2025, Horizon Robotics Co., Ltd.
  *                   All rights reserved.
  *************************************************************************/
 
@@ -48,28 +48,22 @@
 /*delay parameter*/
 #define MBOX_TOOL_LEN (128)/**< mbox tool row length*/
 #define MBOX_TOOL_OFFSET (2)/**< mbox tool offset row*/
-#define IPCM1_CHAN_OFFSET (3)/**< mbox channel offset row*/
 #define MAX_FLUSH_TIMEOUT (50lu)/**< mbox flush ack timeout max value, ms*/
-// #define MBOX_FUSA_STL/**< FUSA STL*///FPGA no supoort fusa
+#define MBOX_FUSA_STL/**< FUSA STL*///FPGA no supoort fusa
 #define WAIT_SUSPEND_TIME (50u)/**< mbox wait suspend time*/
 #define DUMP_OFFSET(x,y) (((x) * 0x80u) + ((y) * 4u))/**< mbox send channel dump offset*/
 #define SRCREG_IDX (0u)/**< mbox dump src register index*/
 #define MASKREG_IDX (1u)/**< mbox dump mask register index*/
 #define SENDREG_IDX (2u)/**< mbox dump send register index*/
 #define DATAREG_IDX (3u)/**< mbox dump data register index*/
-
-/**
- * @enum mbox_ipcm_id_e
- * Define the descriptor of mbox ipcm id information.
- * @NO{S17E09C06}
- */
-enum mbox_ipcm_id_e {
-	MBOX_IPCM0 = 0,/**< mbox ipcm0 index*/
-	MBOX_IPCM1,/**< mbox ipcm1 index*/
-	MBOX_IPCM2,/**< mbox ipcm2 index*/
-	MBOX_IPCM3,/**< mbox ipcm3 index*/
-	MBOX_IPCM4,/**< mbox ipcm4 index*/
-};
+#define CPU_IPCM1 (1)/**< cpu mbox ipcm1 index*/
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+#define IPCM1_CHAN_OFFSET (3)/**< mbox channel offset row*/
+#define BPU_IPCM0 (2)/**< bpu mbox ipcm0 index*/
+#else
+#define IPCM1_CHAN_OFFSET (0)/**< mbox channel offset row*/
+#define BPU_IPCM0 (9)/**< bpu mbox ipcm0 index*/
+#endif
 
 /**
  * @enum mbox_dts_info_e
@@ -406,6 +400,10 @@ static int pl320_startup(struct mbox_chan *chan)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	mbox_pm = (struct hb_pl320_dev * )dev_get_drvdata(chan->mbox->dev);
 	mchan->state = true;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	com_clear_sendreg(ipcmbase, mchan->recv_mbox_id);
+	enable_irq(mchan->irq);
+#endif
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	mbox_dbg("txmbox %d, txsrc %d, txdst %d, txmod %d, ipcmbase %pK, mchan %pK, true %d, chan %pK\n",
@@ -430,7 +428,9 @@ static void pl320_shutdown(struct mbox_chan *chan)
 
 		return;
 	}
-
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	disable_irq(mchan->irq);
+#endif
 	if ((com_get_src(ipcmbase, mchan->send_mbox_id) & BIT(mchan->local_id)) != 0U) {
 		err = com_clear_src(ipcmbase, mchan->send_mbox_id, mchan->local_id);
 		if (err < 0){
@@ -565,7 +565,7 @@ static ssize_t hb_pl320_tool_show(struct device *dev, struct device_attribute *a
 	}
 
 	ipcmbase = mbox->base;
-	if (mbox->ipcm_id >= (uint8_t)MBOX_IPCM2) {
+	if (mbox->ipcm_id >= (uint8_t)BPU_IPCM0) {
 		mbox_err("%s: BPU mailbox does not support viewing register status!!!\n", dev_name(dev));
 		return 0;
 	}
@@ -644,7 +644,7 @@ static struct mbox_chan *pl320_chan_xlate(struct mbox_controller *controller,
 	struct mbox_chan *chan;
 	uint32_t offset = 0;
 
-	if (mbox->ipcm_id == (uint8_t)MBOX_IPCM1)
+	if (mbox->ipcm_id == (uint8_t)CPU_IPCM1)
 		offset = IPCM1_CHAN_OFFSET;
 	if ((spec->args[MBOX_CHAN_ID] >= (uint32_t)MAX_CHAN_PER_IPCM) ||
 	    (spec->args[MBOX_CHAN_ID] < offset) ||
@@ -703,7 +703,12 @@ static int32_t get_mbox_irq_resource(struct platform_device *pdev, struct pl320_
 		err = devm_request_threaded_irq(dev, mchan->irq,
 						hb_mbox_handler,
 						hb_mbox_softirq,
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+						//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+						IRQF_NO_AUTOEN | IRQF_ONESHOT,
+#else
 						IRQF_ONESHOT,
+#endif
 						dev_name(dev),
 						(void *)&mbox->chan[i + offset]);
 		if (err) {
@@ -721,6 +726,7 @@ static int32_t get_mbox_irq_resource(struct platform_device *pdev, struct pl320_
 	return 0;
 }
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 static int32_t get_mbox_dev_resource(struct platform_device *pdev, struct pl320_mbox *mbox)
 {
 	int32_t err;
@@ -730,6 +736,8 @@ static int32_t get_mbox_dev_resource(struct platform_device *pdev, struct pl320_
 	struct hb_pl320_dev *mbox_pm = NULL;
 	struct resource *res = NULL;
 	uint32_t offset = 0;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	uint16_t module_index = (uint16_t)ModuleId_Mailbox0;
 
 	mailbox_node = dev->of_node;
 	if (mailbox_node == NULL){
@@ -751,24 +759,24 @@ static int32_t get_mbox_dev_resource(struct platform_device *pdev, struct pl320_
 	if ((err != 0) || (mbox->ipcm_id >= (uint8_t)NUM_IPCM)) {
 		dev_err(dev, "ipcm_id read failed %d\n", err);
 
-		return err;
+		return -EINVAL;
 	}
 
-	if (mbox->ipcm_id == (uint32_t)MBOX_IPCM1) {
+	if (mbox->ipcm_id == (uint32_t)CPU_IPCM1) {
 		offset = IPCM1_CHAN_OFFSET;
 	}
 	err = of_property_read_u8(mailbox_node, "num_mbox_chan", &mbox->num_mbox_chan);
 	if ((err != 0) || (mbox->num_mbox_chan > (uint8_t)MAX_CHAN_PER_IPCM - offset)) {
 		dev_err(dev, "num_mbox_chan read failed %d\n", err);
 
-		return err;
+		return -EINVAL;
 	}
 
 	err = of_property_read_u8(mailbox_node, "num_local_irq", &mbox->num_local_irq);
 	if ((err != 0) || (mbox->num_local_irq > (uint8_t)MAX_LOCAL_IRQ)) {
 		dev_err(dev, "num_local_irq read failed %d\n", err);
 
-		return err;
+		return -EINVAL;
 	}
 
 	err = of_property_read_variable_u8_array(mailbox_node, "int_id", int_arry, 1, MAX_LOCAL_IRQ);
@@ -778,7 +786,13 @@ static int32_t get_mbox_dev_resource(struct platform_device *pdev, struct pl320_
 		return err;
 	}
 
-	mbox_pm->fusa_module_id = (uint16_t)ModuleId_Mailbox3 + (uint16_t)mbox->ipcm_id;
+	err = of_property_read_u16(mailbox_node, "fusa-module-index", &module_index);
+	if (err != 0) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		module_index = (uint16_t)ModuleId_Mailbox0;
+	}
+
+	mbox_pm->fusa_module_id = module_index;
 	atomic_set(&mbox_pm->refcnt, 0);
 	mbox->num_data = NUM_DATA;
 	mbox->num_int = NUM_INT;
@@ -963,6 +977,7 @@ static void suspend_dump_register(struct hb_pl320_dev *mbox_pm, uint32_t offset)
 				memcpy(&mbox_pm->reg_dump[DUMP_OFFSET(i, DATAREG_IDX + j)],
 					(uint8_t *)&tmp_val, sizeof(uint32_t));
 			}
+			(void)com_clear_src(ipcmbase, send_mbox_id, mchan->local_id);
 		}
 	}
 }
@@ -1001,7 +1016,7 @@ static int32_t hb_pl320_suspend(struct device *dev)
 		mbox_err("hb_pl320 diag_report_resume_sta failed: %d\n", err);
 	}
 #endif
-	if (mbox_pm->mbox->ipcm_id == (uint32_t)MBOX_IPCM1) {
+	if (mbox_pm->mbox->ipcm_id == (uint32_t)CPU_IPCM1) {
 		offset = IPCM1_CHAN_OFFSET;
 	}
 
@@ -1026,7 +1041,7 @@ static int32_t hb_pl320_suspend(struct device *dev)
 		return -EBUSY;
 	}
 
-	if (mbox_pm->mbox->ipcm_id < (uint32_t)MBOX_IPCM2) {
+	if (mbox_pm->mbox->ipcm_id < (uint32_t)BPU_IPCM0) {
 		suspend_dump_register(mbox_pm, offset);
 	}
 #ifdef MBOX_FUSA_STL
@@ -1123,11 +1138,11 @@ static int32_t hb_pl320_resume(struct device *dev)
 	}
 #endif
 
-	if (mbox_pm->mbox->ipcm_id == (uint32_t)MBOX_IPCM1) {
+	if (mbox_pm->mbox->ipcm_id == (uint32_t)CPU_IPCM1) {
 		offset = IPCM1_CHAN_OFFSET;
 	}
 
-	if (mbox_pm->mbox->ipcm_id < (uint32_t)MBOX_IPCM2) {
+	if (mbox_pm->mbox->ipcm_id < (uint32_t)BPU_IPCM0) {
 		resume_fill_register(mbox_pm, offset);
 	}
 

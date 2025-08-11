@@ -46,7 +46,7 @@ struct core_fchm_info {
 struct set_vm_fchm_info {
     uint16_t fchm_id;
     uint16_t fchm_err_code;
-	int8_t vm_id;
+	uint32_t vm_id;
 };
 
 

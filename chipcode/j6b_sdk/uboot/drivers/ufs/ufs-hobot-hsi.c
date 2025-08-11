@@ -228,7 +228,10 @@ static int32_t ufs_hobot_hsi_link_startup_pre(struct ufs_hobot_hsi *hsi)
 	ufs_hobot_disable_bushrtl_lp(hsi);
 
 	hsi->osops->dme_set(hsi, HSI_UIC_ARG_MIB(RMMI_CBREFCLKCTRL2), 0x80);
-	hsi->osops->dme_set(hsi, HSI_UIC_ARG_MIB(RMMI_CBRATSEL), RATE_A);
+	if (hsi->caps & UFS_HOBOT_CAPS_RATEB)
+		hsi->osops->dme_set(hsi, HSI_UIC_ARG_MIB(RMMI_CBRATSEL), RATE_B);
+	else
+		hsi->osops->dme_set(hsi, HSI_UIC_ARG_MIB(RMMI_CBRATSEL), RATE_A);
 	hsi->osops->dme_set(hsi, HSI_UIC_ARG_MIB_SEL(RMMI_RXSQCONTROL, SELIND_LN0_RX), 0x1);
 	hsi->osops->dme_set(hsi, HSI_UIC_ARG_MIB_SEL(RMMI_RXSQCONTROL, SELIND_LN1_RX), 0x1);
 	hsi->osops->dme_set(hsi, HSI_UIC_ARG_MIB_SEL(RMMI_RXRHOLDCTRLOPT, SELIND_LN0_RX), 0x2);

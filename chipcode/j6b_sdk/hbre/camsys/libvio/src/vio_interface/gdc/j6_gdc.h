@@ -24,11 +24,8 @@
 #define MAX_GDC_OUTPUT_WIDTH 3840 /**< gdc max output width @NO{S09E06C01U}*/
 #define MAX_GDC_OUTPUT_HEIGHT 2160 /**< gdc max output height @NO{S09E06C01U}*/
 #define BINARY_ALLOC_SIZE ((uint64_t)64 * (uint64_t)1024 * (uint64_t)(sizeof(uint32_t))) /**< gdc binary alloc max size  @NO{S09E06C01U} */
-#ifdef J6E_PROJECT
-#define GDC_MAX_HW_ID (0u)
-#else
-#define GDC_MAX_HW_ID (1u)
-#endif
+
+
 
 /**
  * @enum GDC_ROTATE_E
@@ -74,6 +71,7 @@ typedef struct gdc_entity_s {
 	hbn_vnode_handle_t gdc_vnode_fd; /**< gdc file description. */
 	gdc_binary_t gdc_bin; /**< gdc binary control struct. */
 	gdc_cfg_t cfg; /**< gdc config struct. */
+	gdc_settings_t gdc_set;
 	buffer_mgr_t *fb_buffer_mgr; /**< gdc input buffer manager. */
 	pthread_mutex_t mutex; /**< gdc mutex control. */
 } gdc_entity_t;

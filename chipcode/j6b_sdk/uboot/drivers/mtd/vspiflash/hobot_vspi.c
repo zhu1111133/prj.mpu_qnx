@@ -206,7 +206,6 @@ static void hb_vspi_ipc_header_init(struct hb_vspi_header *header, uint32_t head
 
 static int32_t hb_vspi_ipc_send_and_recv(struct mtd_info *mtd, uint8_t *ipc_buf, uint64_t ipc_buf_len)
 {
-	static int32_t call_nums = 0;
 	int32_t ret = 0;
 	struct hb_vspi *vspi = hb_vspiflash;
 	struct hb_vspi_header *header = &vspi->header;
@@ -219,9 +218,6 @@ static int32_t hb_vspi_ipc_send_and_recv(struct mtd_info *mtd, uint8_t *ipc_buf,
 
 	flush_dcache_range((uint64_t)ipc_buf, (uint64_t)ipc_buf + ipc_buf_len);
 	vspi->recv_done = &recv_done;
-	pr_err("hb_vspi_ipc_send_and_recv calls hb_ipc_send ins %d: %d\n",
-			 instance, call_nums);
-	call_nums++;
 	ret = hb_ipc_send(instance, 0, ipc_buf, ipc_buf_len);
 	if (unlikely(ret < 0)) {
 		dev_err(MTD_DEV_PTR, "hb_ipc_send failed, len: %llu, ret: %d\n", ipc_buf_len, ret);

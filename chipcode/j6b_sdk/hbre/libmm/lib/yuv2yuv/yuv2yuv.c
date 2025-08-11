@@ -27,7 +27,7 @@ typedef struct {
 	int32_t height;
 } tran_frame_info_t;
 
-#if 0
+#ifdef __linux__
 #ifndef CONFIG_HOBOT_CODEC_PAC
 static void *tranfer_fun(void *usr_data) {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -85,8 +85,8 @@ static void *tranfer_fun(void *usr_data) {
 static void *tranfer_fun(void *usr_data) {
     return;
 }
-#endif
-#endif
+#endif /* end of CONFIG_HOBOT_CODEC_PAC */
+#endif /* end of !__QNX__ */
 
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 void hb_yuv2yuv_nv12toyuy2_c(const uint8_t *ySrc,
@@ -620,7 +620,7 @@ void hb_yuv2yuv_nv61toyuyv_c(const uint8_t *ySrc,
     }
 }
 
-#ifndef __QNX__
+#ifdef __linux__
 
 // Need to modify the cbcr address
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
@@ -766,4 +766,4 @@ int32_t hb_yuv2yuv_nv12toyuy2_multithread_neon(const uint8_t *ySrc,
     return 0;
 }
 
-#endif
+#endif /* end of !__QNX__ */

@@ -6,7 +6,7 @@
 
 #include <unistd.h>
 #include <stdlib.h>
-#ifdef __linux
+#ifdef __linux__
 #include <linux/reboot.h>
 #include <syscall.h>
 #endif

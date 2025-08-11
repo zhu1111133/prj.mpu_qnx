@@ -11,6 +11,9 @@ export OTA_CONFIG_FILE=${SCRIPT_DIR}/part_ota_cmd.json
 export OUTPUT_LOG_DIR=${SCRIPT_DIR}/out/log
 export ENV_CONFIG_FILE=${SCRIPT_DIR}/part_env.json
 export PRODUCT_IMAGE_DIR=
+if [ x"$OTA_COMPRESS_TYPE" == x"" ];then
+    export OTA_COMPRESS_TYPE="tar"
+fi
 
 mkdir -p ${OUTPUT_LOG_DIR}
 
@@ -25,6 +28,7 @@ function print_help() {
     echo "       <source_dir>: app and middleware require the fs dir or xxx.img, sys and full require img dir."
     echo "       (e.g.)run \"$0 -c app -d /root/app/\"."
     echo "       (e.g.)run \"$0 -c sys -d /root/img_packages/\""
+    echo "       (e.g.)run \"$0 -c non_pcv -d /root/img_packages/ (only_qnx)\""
     echo "  -i, -inc <pack_type> -old <old_pkg> -new <new_pkg>"
     echo "       Create an incremental OTA package."
     echo "       <pack_type>: sys, full, middleware, app ... etc."
@@ -43,7 +47,8 @@ function unpack()
     fi
     echo "unpack \"$ota_file\" to \"${SCRIPT_DIR}/out/ota_unpack\""
     ${SCRIPT_DIR}/mk_otapackage.py unpack \
-        --ota_pkg $ota_file
+        --ota_pkg $ota_file \
+        --out "${SCRIPT_DIR}/out/ota_unpack"
 }
 
 function repack()
@@ -58,14 +63,24 @@ function mk_ota_pack()
     local pack_type="$1"
     local source_dir="$2"
 
+    if [ x"$OTA_COMPRESS_TYPE" == x"tar" ];then
+        if [ -f ${source_dir} ];then
+            img_dir=`dirname ${source_dir}`
+        else
+            img_dir=${source_dir}
+        fi
+        zstd.py ${img_dir} ${SCRIPT_DIR}/out/imgs_compressed
+        export IMG_COMPRESS_DIR=${SCRIPT_DIR}/out/imgs_compressed
+    fi
+
     case "$pack_type" in
         "sys")
-            echo "create all_in_one.zip"
+            echo "create all_in_one"
             ${SCRIPT_DIR}/mk_otapackage.py sys_pkg \
                 --image_dir ${source_dir}
             ;;
         "full")
-            echo "create all_in_one_full.zip and all_in_one_full_signed.zip"
+            echo "create all_in_one_full and all_in_one_full_signed"
             ${SCRIPT_DIR}/mk_otapackage.py full_pkg \
                 --image_dir ${source_dir}
 
@@ -73,27 +88,27 @@ function mk_ota_pack()
                 --image_dir ${source_dir}
             ;;
         "app")
-            echo "create app.zip "
+            echo "create app "
             ${SCRIPT_DIR}/mk_otapackage.py app_pkg \
                 --image_dir ${source_dir}
             ;;
         "middleware")
-            echo "create middleware.zip "
+            echo "create middleware "
             ${SCRIPT_DIR}/mk_otapackage.py middleware_pkg \
                 --image_dir ${source_dir}
             ;;
         "clone")
-			echo "create clone.zip "
-			mk_otapackage.py clone_pkg_signed \
-				--image_dir "${PRODUCT_IMAGE_DIR}/"
-			;;
+            echo "create clone.zip "
+            mk_otapackage.py clone_pkg_signed \
+                --image_dir "${PRODUCT_IMAGE_DIR}/"
+            ;;
         "mcu")
-            echo "create mcu_all_in_one.zip"
+            echo "create mcu_all_in_one"
             ${SCRIPT_DIR}/mk_otapackage.py mcu_pkg \
                 --image_dir ${source_dir}
             ;;
         "mcu_signed")
-            echo "create mcu_all_in_one.zip"
+            echo "create mcu_all_in_one"
             ${SCRIPT_DIR}/mk_otapackage.py mcu_pkg_signed \
                 --image_dir ${source_dir}
             ;;
@@ -108,7 +123,6 @@ function mk_ota_pack()
             ${SCRIPT_DIR}/mk_otapackage.py non_pcv_signed \
                 --image_dir ${source_dir}
             ;;
-
 
         *)
             echo "Error: Invalid package type specified: $pack_type"
@@ -125,15 +139,21 @@ function mk_inc_pack()
     local new_pkg="$3"
     local old_pkg_name=$(basename $old_pkg)
     local new_pkg_name=$(basename $new_pkg)
+    local suffix="${old_pkg_name#*.}"
 
-    if [ $pack_type = "sys" ]; then
-        local tgt_pkg_name="all_in_one_signed.zip"
-    elif [ $pack_type = "full" ]; then
-        local tgt_pkg_name="all_in_one_full_signed.zip"
-    elif [ $pack_type = "non_pcv" ]; then
-        local tgt_pkg_name="all_in_one_full_signed_non_pcv.zip"
+    if [ x"$suffix" == x"zst.tar" ];then
+        export OTA_COMPRESS_TYPE="tar"
     else
-        local tgt_pkg_name="${pack_type}.zip"
+        export OTA_COMPRESS_TYPE="zip"
+    fi
+    if [ $pack_type = "sys" ]; then
+        local tgt_pkg_name="all_in_one_signed.${suffix}"
+    elif [ $pack_type = "full" ]; then
+        local tgt_pkg_name="all_in_one_full_signed.${suffix}"
+    elif [ $pack_type = "non_pcv" ]; then
+        local tgt_pkg_name="all_in_one_full_signed_non_pcv.${suffix}"
+    else
+        local tgt_pkg_name="${pack_type}.${suffix}"
     fi
 
     # echo "$old_pkg_name $new_pkg_name $tgt_pkg_name"
@@ -149,25 +169,25 @@ function mk_inc_pack()
 
     case "$pack_type" in
         "sys")
-            echo "create all_in_one_signed_inc.zip"
+            echo "create all_in_one_signed_inc"
             ${SCRIPT_DIR}/mk_otapackage.py sys_pkg_signed_inc \
                 --old_pkg "$old_pkg" \
                 --ota_pkg "$new_pkg"
             ;;
         "full")
-            echo "create all_in_one_full_signed_inc.zip"
+            echo "create all_in_one_full_signed_inc"
             ${SCRIPT_DIR}/mk_otapackage.py full_pkg_signed_inc \
                 --old_pkg "$old_pkg" \
                 --ota_pkg "$new_pkg"
             ;;
         "app")
-            echo "create app_inc.zip"
+            echo "create app_inc"
             ${SCRIPT_DIR}/mk_otapackage.py app_pkg_inc \
                 --old_pkg "$old_pkg" \
                 --ota_pkg "$new_pkg"
             ;;
         "middleware")
-            echo "create middleware_inc.zip"
+            echo "create middleware_inc"
             ${SCRIPT_DIR}/mk_otapackage.py middleware_pkg_inc \
                 --old_pkg "$old_pkg" \
                 --ota_pkg "$new_pkg"

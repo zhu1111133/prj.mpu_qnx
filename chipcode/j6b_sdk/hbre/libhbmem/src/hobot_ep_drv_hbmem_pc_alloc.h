@@ -10,9 +10,7 @@
 #include <linux/ioctl.h>
 #include <linux/types.h>
 #include <ion.h>
-#endif
-
-#ifdef __QNX__
+#else
 #include <sys/ioctl.h>
 #include <sys/types.h>
 #endif

@@ -13,7 +13,10 @@
 #include <errno.h>
 #include <logging.h>
 #include <log.h>
+#ifdef __QNX__
 #include <devctl.h>
+#endif
+
 
 #ifdef __cplusplus
 #if __cplusplus

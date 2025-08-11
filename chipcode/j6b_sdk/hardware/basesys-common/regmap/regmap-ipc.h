@@ -13,22 +13,10 @@
 #ifndef _REGMAP_IPC_H
 #define _REGMAP_IPC_H
 
-#if defined(REGMAP_QNX)
-#else
-#include <linux/device.h>
-#include <linux/regmap.h>
-#include <linux/fs.h>
-#include <linux/list.h>
-#include <linux/wait.h>
-#include <linux/interval_tree.h>
-#include <linux/kfifo.h>
-#include <hb_ipc_interface.h>
-#endif
-
 #include <osal.h>
 
 /**
- * @struct regmap_ipc_config
+ * @enum regmap_ipc_config
  * Describe config head of regmap ipc share memory
  * @NO{S18E15C01}
  */

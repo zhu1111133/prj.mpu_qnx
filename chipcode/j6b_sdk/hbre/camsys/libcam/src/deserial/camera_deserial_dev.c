@@ -30,6 +30,7 @@
 #include "cam_vpf.h"
 
 #include "camera_i2c.h"
+#include "hb_camsys_osal.h"
 
 #define DERERIAL_STREAM_FLAG_ADDR   (0x108)
 #define DERERIAL_STREAM_ON_FLAG     (BIT(5) | BIT(6))
@@ -231,8 +232,11 @@ static int32_t camera_deserial_dev_ioctl(deserial_info_t *des_if, int32_t cmd, v
 			des_if->index, des_if->deserial_name, camera_deserial_dev_ioc_name(cmd));
 		return -HBN_STATUS_CAM_NOT_PERM;
 	}
-
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+	//coverity[misra_c_2012_rule_22_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 	ret = osal_ioctl(des_if->des_devfd, cmd, arg, size);
 	if (ret < 0) {
 #if defined(__linux__)
@@ -281,6 +285,7 @@ int32_t camera_deserial_dev_info_init(deserial_info_t *des_if, DESERIAL_INFO_DAT
 	deserial_handle_st *hdes = NULL;
 	sensor_info_t *sen_if;
 	poc_info_t *poc_if;
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 	int32_t i, gpio_num, gpio;
 	int32_t dindex;
 	char *dname;
@@ -669,6 +674,7 @@ int32_t camera_deserial_dev_pre_result(int32_t deserial_index, int32_t type, int
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t camera_deserial_dev_stream_get(deserial_info_t *des_if, deserial_op_info_t *op_info)
 {
 	int32_t ret;
@@ -676,7 +682,7 @@ int32_t camera_deserial_dev_stream_get(deserial_info_t *des_if, deserial_op_info
 	if ((des_if == NULL) || (op_info == NULL))
 		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	ret = camera_deserial_dev_ioctl(des_if, DESERIAL_STREAM_GET, op_info ,sizeof(*op_info));
+	ret = camera_deserial_dev_ioctl(des_if, DESERIAL_STREAM_GET, op_info, sizeof(*op_info));
 	if (ret < 0) {
 		if (ret == (-ESRCH))
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03

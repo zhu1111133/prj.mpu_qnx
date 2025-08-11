@@ -45,7 +45,7 @@
 #include <dm/uclass-internal.h>
 #include <asm/global_data.h>
 #include <fdt_support.h>
-#elif defined(IPC_QNX)
+#elif defined(__QNX__)
 #include <osal.h>
 #include <of_fdt.h>
 #include <mbox_os.h>
@@ -55,10 +55,12 @@
 #include "ipc_os.h"
 
 #define NODE_NAME_MAX_LEN	(32)
-#define BPU_INSTANCE		(32)
 #define DEFAULT_TIMEOUT		(1)
 #define NUM_DATA		(7)/**< data number*/
 #define DEFAULT_POOL_NUM	(1)/**< pool number*/
+#if defined(__QNX__)
+#define ioremap_wc		osal_iomap
+#endif
 
 /**
  * @struct ipc_priv_dev_data
@@ -70,12 +72,12 @@ struct ipc_priv_dev_data {
 	struct ipc_instance_cfg ipc_shm_info;/**< ipc instance information*/
 	struct ipc_instance_info def_shm_info;/**< ipc dts information*/
 	int32_t state;/**< state to indicate whether instance is initialized*/
-#if defined(IPC_LINUX_KERNEL)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	struct device *dev;/**< deivce pointer*/
 	struct mbox_client mclient;/**< mailbox client data*/
 	struct mbox_chan *mchan;/**< mailbox channel pointer*/
 	osal_spinlock_t notify_spin_lock;/**< notify spin lock*/
-	uint8_t *ctrldump;/**< ctrl shara memory dump*/
+	uint8_t *ctrldump;/**< ctrl share memory dump*/
 #elif defined(IPC_XOS) || defined(IPC_FREERTOS)
 	struct ipc_platform_device *pdev;/**<ipc device*/
 	uint8_t ipcm_id;/**<ipcm id*/
@@ -83,14 +85,8 @@ struct ipc_priv_dev_data {
 #elif defined(IPC_UBOOT)
 	struct mbox_chan mchan;/**< mailbox channel pointer*/
 	struct udevice *pdev;/**<uboot ipc device*/
-#elif defined(IPC_QNX)
-	struct device *dev;
-	struct mbox_client mclient;/**< mailbox client data*/
-	struct mbox_chan *mchan;/**< mailbox channel pointer*/
-	osal_spinlock_t notify_spin_lock;/**< notify spin lock*/
-	uint8_t *ctrldump;/**< ctrl shara memory dump*/
 #endif
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(__QNX__)
 	uint32_t sync_flag;/**< sync flag*/
 	uint32_t spin_flag;/**< spin wait flag*/
 	osal_mutex_t notify_mutex_lock;/**< notify mutex lock*/
@@ -99,12 +95,14 @@ struct ipc_priv_dev_data {
 };
 
 /**
- * @global_var Define the global instance pointer of private data
+ * @struct ipc_priv_dev_data
+ * Define the global instance pointer of private data
  * @NO{S17E09C06}
  */
 static struct ipc_priv_dev_data* g_ipc_local_inst[INS_ENABLE_NUM];/**< private data pointer of per instance*/
 
-#if defined(IPC_QNX)
+
+#if defined(__QNX__)
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 bool is_instance_enabled(int32_t instance)
 {
@@ -120,7 +118,7 @@ bool is_instance_enabled(int32_t instance)
 }
 #endif
 
-#if defined(IPC_LINUX_KERNEL) ||defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) ||defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(__QNX__)
 /* sotfirq routine for deferred interrupt handling */
 static void ipc_shm_softirq(int32_t arg)
 {
@@ -137,7 +135,7 @@ static void ipc_shm_softirq(int32_t arg)
 	(void)priv_ipc_data->rx_cb(instance, budget);
 }
 
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 static void ipc_os_handler(struct mbox_client *cl, void *mssg)
 #elif defined(IPC_XOS) || defined(IPC_FREERTOS)
 static void ipc_os_handler(void *cb_arg, uint8_t ipcm_id,
@@ -145,7 +143,7 @@ static void ipc_os_handler(void *cb_arg, uint8_t ipcm_id,
 #endif
 {
 	int32_t *inst_ptr;
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	struct ipc_priv_dev_data *ipc_dev = dev_get_drvdata(cl->dev);
 
@@ -183,7 +181,7 @@ static void ipc_os_handler(void *cb_arg, uint8_t ipcm_id,
 static int32_t ipc_os_mbox_open(struct ipc_priv_dev_data *data)
 {
 	int32_t ret;
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	struct mbox_client *pmclient = &data->mclient;
 	struct mbox_chan *mchan;
 	uint32_t sync_flag = (uint32_t)data->ipc_shm_info.trans_flags & (uint32_t)SYNC_TRANS;
@@ -194,7 +192,7 @@ static int32_t ipc_os_mbox_open(struct ipc_priv_dev_data *data)
 	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 	ipc_dbg("instance %d mbox open start\n", data->instance);
 
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	if (sync_flag > 0U && spin_flag == 0U) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		pmclient->tx_block = true;
@@ -273,7 +271,7 @@ static int32_t ipc_os_mbox_close(struct ipc_priv_dev_data *data)
 {
 	int32_t ret = 0;
 
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	struct mbox_chan *mchan = data->mchan;
 	struct mbox_chan_cfg *chancfg;
 
@@ -387,17 +385,17 @@ int32_t ipc_os_init(int32_t instance, const struct ipc_instance_cfg *cfg,
 		return ret;
 	}
 
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	/* request and map local physical shared memory */
-	if (instance < BPU_INSTANCE) {
+	if (!ipc_os_check_bpuins(instance)) {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-		virt_addr = (uint64_t)osal_iomap(cfg->custom_cfg.data_local_addr,
+		virt_addr = (uint64_t)ioremap_wc(cfg->custom_cfg.data_local_addr,
 									cfg->custom_cfg.data_size);
 		if (virt_addr == 0UL) {
-			ipc_err("instance %d data local share memory osal_iomap failed\n", instance);
+			ipc_err("instance %d data local share memory ioremap failed\n", instance);
 			ret = -ENOMEM;
 			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err_data_local;
@@ -407,11 +405,11 @@ int32_t ipc_os_init(int32_t instance, const struct ipc_instance_cfg *cfg,
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-		virt_addr = (uint64_t)osal_iomap(cfg->custom_cfg.data_remote_addr,
+		virt_addr = (uint64_t)ioremap_wc(cfg->custom_cfg.data_remote_addr,
 										cfg->custom_cfg.data_size);
 		if (virt_addr == 0UL)
 		{
-			ipc_err("instance %d data remote share memory osal_iomap failed\n", instance);
+			ipc_err("instance %d data remote share memory ioremap failed\n", instance);
 			ret = -ENOMEM;
 			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err_data_remote;
@@ -423,7 +421,7 @@ int32_t ipc_os_init(int32_t instance, const struct ipc_instance_cfg *cfg,
 		virt_addr = (uint64_t)osal_iomap(cfg->custom_cfg.ctrl_local_addr,
 									cfg->custom_cfg.ctrl_size);
 		if (virt_addr == 0UL) {
-			ipc_err("instance %d ctrl local share memory osal_iomap failed\n", instance);
+			ipc_err("instance %d ctrl local share memory ioremap failed\n", instance);
 			ret = -ENOMEM;
 			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err_ctrl_local;
@@ -435,7 +433,7 @@ int32_t ipc_os_init(int32_t instance, const struct ipc_instance_cfg *cfg,
 									cfg->custom_cfg.ctrl_size);
 		if (virt_addr == 0UL)
 		{
-			ipc_err("instance %d ctrl remote share memory osal_iomap failed\n", instance);
+			ipc_err("instance %d ctrl remote share memory ioremap failed\n", instance);
 			ret = -ENOMEM;
 			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto err_ctrl_remote;
@@ -451,12 +449,12 @@ int32_t ipc_os_init(int32_t instance, const struct ipc_instance_cfg *cfg,
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		memset_io((void *)(virt_addr + i), 0, sizeof(uint8_t));
 	}
-#elif defined(IPC_QNX)
+#elif defined(__QNX__)
 	for (uint32_t i = 0; i < sizeof(uint64_t); i++) {
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		iowrite8(0u, (void *)(virt_addr + i));
 	}
-#elif defined(IPC_XOS) || defined(IPC_FREERTOS) 
+#elif defined(IPC_XOS) || defined(IPC_FREERTOS)
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	memset((void *)virt_addr, 0, sizeof(uint64_t));
 #elif defined(IPC_UBOOT)
@@ -469,7 +467,7 @@ int32_t ipc_os_init(int32_t instance, const struct ipc_instance_cfg *cfg,
 	osal_dma_cache_clean((const void *)virt_addr, sizeof(uint64_t));
 #endif
 #endif
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(__QNX__)
 	priv_ipc_data->sync_flag = (uint32_t)priv_ipc_data->ipc_shm_info.trans_flags & (uint32_t)SYNC_TRANS;
 	priv_ipc_data->spin_flag = (uint32_t)priv_ipc_data->ipc_shm_info.trans_flags & (uint32_t)SPIN_WAIT;
 #endif
@@ -479,7 +477,7 @@ int32_t ipc_os_init(int32_t instance, const struct ipc_instance_cfg *cfg,
 
 	return 0;
 
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 err_ctrl_remote:
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 	osal_iounmap((void *)cfg->custom_cfg.ctrl_local_addr);
@@ -530,7 +528,7 @@ int32_t ipc_os_free(int32_t instance)
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		memset_io((void *)(virt_addr + i), 0, sizeof(uint8_t));
 	}
-#elif defined(IPC_QNX)
+#elif defined(__QNX__)
 	for (uint32_t i = 0; i < sizeof(uint64_t); i++) {
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		iowrite8(0u, (void *)(virt_addr + i));
@@ -554,8 +552,8 @@ int32_t ipc_os_free(int32_t instance)
 		return ret;
 	}
 
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
-	if (instance < BPU_INSTANCE) {
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
+	if (!ipc_os_check_bpuins(instance)) {
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 		osal_iounmap((void *)priv_ipc_data->ipc_shm_info.custom_cfg.ctrl_local_addr);
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
@@ -567,7 +565,7 @@ int32_t ipc_os_free(int32_t instance)
 	}
 #endif
 	memset(&priv_ipc_data->ipc_shm_info, 0x00, sizeof(priv_ipc_data->ipc_shm_info));
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(__QNX__)
 	priv_ipc_data->sync_flag = 0;
 	priv_ipc_data->spin_flag = 0;
 #endif
@@ -663,10 +661,10 @@ uint64_t ipc_os_get_ctrl_remote_shm(int32_t instance)
 int32_t ipc_os_mbox_notify(int32_t instance)
 {
 	int32_t ret = 0;
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_UBOOT) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(IPC_UBOOT) || defined(__QNX__)
 	uint32_t tmp_data[NUM_DATA] = {0, 0, 0, 0, 0, 0, NUM_DATA};
 #endif
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(__QNX__)
 	uint32_t sync_flag, spin_flag;
 #endif
 	struct ipc_priv_dev_data *priv_ipc_data;
@@ -676,11 +674,11 @@ int32_t ipc_os_mbox_notify(int32_t instance)
 		ipc_warn("instance %d is offline.\n", instance);
 		return -EINVAL;
 	}
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(__QNX__)
 	sync_flag = priv_ipc_data->sync_flag;
 	spin_flag = priv_ipc_data->spin_flag;
 #endif
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	/*sync and sleep wait mode*/
 	if (sync_flag > 0U && spin_flag == 0U) {
 		osal_mutex_lock(&priv_ipc_data->notify_mutex_lock);
@@ -823,19 +821,24 @@ int32_t ipc_os_poll_channels(int32_t instance)
 }
 #endif
 
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 static int32_t check_ipc_shm_addr(struct ipc_priv_dev_data *ipc_dev)
 {
 	struct device_node *res_root_node;
+	struct device_node *res_soc_node;
 	struct device_node *ipc_mcu_ddr_node;
 	struct device_node *ipc_oth_ddr_node;
+	struct device_node *ipc_sram_node;
 	const char* status;
-	struct resource ipc_mcu_res, ipc_oth_res;
+	struct resource ipc_mcu_res = {.start = 0llu, .end = 0llu};
+	struct resource ipc_oth_res = {.start = 0llu, .end = 0llu};
+	struct resource ipc_sram_res = {.start = 0llu, .end = 0llu};
 	struct ipc_instance_info *def_shm_info = &ipc_dev->def_shm_info;
 
-	if (ipc_dev->instance < BPU_INSTANCE) {
+	if (!ipc_os_check_bpuins(ipc_dev->instance)) {
 		res_root_node = of_find_node_by_path("/reserved-memory");
 		if (res_root_node == NULL) {
 			ipc_err("ipc can't find reserved mem for heaps\n");
@@ -857,13 +860,13 @@ static int32_t check_ipc_shm_addr(struct ipc_priv_dev_data *ipc_dev)
 							resource_size(&ipc_mcu_res));
 				}
 			} else {
-				ipc_err("Reserverd ipc_mcu_ddr node is disabled, please enable it\n");
+				ipc_dbg("Reserverd ipc_mcu_ddr node is disabled, please enable it\n");
 				ipc_mcu_res.start = 0llu;
 				ipc_mcu_res.end = 0llu;
 			}
 			of_node_put(ipc_mcu_ddr_node);
 		} else {
-			ipc_err("Reserverd ipc_mcu_ddr node not found, please add it\n");
+			ipc_dbg("Reserverd ipc_mcu_ddr node not found, please add it\n");
 			ipc_mcu_res.start = 0llu;
 			ipc_mcu_res.end = 0llu;
 		}
@@ -883,25 +886,62 @@ static int32_t check_ipc_shm_addr(struct ipc_priv_dev_data *ipc_dev)
 						resource_size(&ipc_oth_res));
 				}
 			} else {
-				ipc_err("Reserverd ipc_oth_ddr node is disabled, please enable it\n");
+				ipc_dbg("Reserverd ipc_oth_ddr node is disabled, please enable it\n");
 				ipc_oth_res.start = 0llu;
 				ipc_oth_res.end = 0llu;
 			}
 			of_node_put(ipc_oth_ddr_node);
 		} else {
-			ipc_err("Reserverd ipc_oth_ddr node not found, please add it\n");
+			ipc_dbg("Reserverd ipc_oth_ddr node not found, please add it\n");
 			ipc_oth_res.start = 0llu;
 			ipc_oth_res.end = 0llu;
 		}
+		of_node_put(res_root_node);
+		res_soc_node = of_find_node_by_path("/soc");
+		if (res_soc_node == NULL) {
+			ipc_err("ipc can't find soc node\n");
+			of_node_put(ipc_sram_node);
+			return -ENODEV;
+		}
+		ipc_sram_node = of_find_compatible_node(res_soc_node, NULL, "ipc_sram");
+		if (ipc_sram_node != NULL) {
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+			status = of_get_property(ipc_sram_node, "status", NULL);
+			if ((status == NULL) || (strcmp(status, "okay") == 0)
+				|| (strcmp(status, "ok") == 0)) {
+				if (of_address_to_resource(ipc_sram_node, 0, &ipc_sram_res) == 0) {
+					//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+					//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+					//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+					ipc_dbg("reserved ipc_sram start 0x%llx, size 0x%llx\n",
+						ipc_sram_res.start,
+						resource_size(&ipc_sram_res));
+				}
+			} else {
+				ipc_dbg("reserved ipc_sram node is disabled\n");
+				ipc_sram_res.start = 0llu;
+				ipc_sram_res.end = 0llu;
+			}
+			of_node_put(ipc_sram_node);
+		} else {
+			ipc_dbg("reserved ipc_sram node not found\n");
+			ipc_sram_res.start = 0llu;
+			ipc_sram_res.end = 0llu;
+		}
+		of_node_put(res_soc_node);
 
 		if ((((def_shm_info->data_local_addr >= ipc_mcu_res.start) &&
 		(def_shm_info->data_local_addr + def_shm_info->data_size <= ipc_mcu_res.end + 1ull)) ||
 		((def_shm_info->data_local_addr >= ipc_oth_res.start) &&
-		(def_shm_info->data_local_addr + def_shm_info->data_size <= ipc_oth_res.end + 1ull))) &&
+		(def_shm_info->data_local_addr + def_shm_info->data_size <= ipc_oth_res.end + 1ull)) ||
+		((def_shm_info->data_local_addr >= ipc_sram_res.start) &&
+		(def_shm_info->data_local_addr + def_shm_info->data_size <= ipc_sram_res.end + 1ull))) &&
 		(((def_shm_info->data_remote_addr >= ipc_mcu_res.start) &&
 		(def_shm_info->data_remote_addr + def_shm_info->data_size <= ipc_mcu_res.end + 1ull)) ||
 		((def_shm_info->data_remote_addr >= ipc_oth_res.start) &&
-		(def_shm_info->data_remote_addr + def_shm_info->data_size <= ipc_oth_res.end + 1ull)))) {
+		(def_shm_info->data_remote_addr + def_shm_info->data_size <= ipc_oth_res.end + 1ull)) ||
+		((def_shm_info->data_remote_addr >= ipc_sram_res.start) &&
+		(def_shm_info->data_remote_addr + def_shm_info->data_size <= ipc_sram_res.end + 1ull)))) {
 			//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 			ipc_dbg("ipc instance[%d] ddr check ok\n", ipc_dev->instance);
 		} else {
@@ -916,6 +956,8 @@ static int32_t check_ipc_shm_addr(struct ipc_priv_dev_data *ipc_dev)
 				ipc_mcu_res.start[0x%llx]\n\
 				ipc_mcu_res.end[0x%llx]\n\
 				ipc_oth_res.start[0x%llx]\n\
+				ipc_oth_res.end[0x%llx]\n\
+				ipc_oth_res.start[0x%llx]\n\
 				ipc_oth_res.end[0x%llx]\n",
 				(long long unsigned int)def_shm_info->data_local_addr,
 				(long long unsigned int)def_shm_info->data_remote_addr,
@@ -926,21 +968,30 @@ static int32_t check_ipc_shm_addr(struct ipc_priv_dev_data *ipc_dev)
 				(long long unsigned int)ipc_mcu_res.start,
 				(long long unsigned int)ipc_mcu_res.end,
 				(long long unsigned int)ipc_oth_res.start,
-				(long long unsigned int)ipc_oth_res.end
+				(long long unsigned int)ipc_oth_res.end,
+				(long long unsigned int)ipc_sram_res.start,
+				(long long unsigned int)ipc_sram_res.end
 			);
 			return -EFAULT;
 		}
-		of_node_put(res_root_node);
 	}
 
 	return 0;
+}
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+uint32_t ipc_os_get_ins_irq(int32_t instance)
+{
+	struct mbox_chan_cfg *chancfg;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	chancfg = (struct mbox_chan_cfg *)g_ipc_local_inst[instance]->mchan->con_priv;
+	return chancfg->irq;
 }
 #endif
 
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 static int32_t get_ipc_def_shm_resource(struct platform_device *pdev,
 				struct ipc_priv_dev_data *ipc_dev)
 #elif defined(IPC_XOS) || defined(IPC_FREERTOS)
@@ -951,11 +1002,11 @@ static int32_t get_ipc_def_shm_resource(struct udevice *pdev,
 				struct ipc_priv_dev_data *ipc_dev)
 #endif
 {
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	int32_t ret = 0;
 #endif
 	struct ipc_instance_info *def_shm_info;
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	struct device_node *ipc_node;
 #elif defined(IPC_UBOOT)
 	uint64_t ipc_ddr_start, ipc_ddr_end;
@@ -965,7 +1016,7 @@ static int32_t get_ipc_def_shm_resource(struct udevice *pdev,
 		ipc_err("ipc dev invalid parameter\n");
 		return -EINVAL;
 	}
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	if ((pdev->dev.of_node) == NULL) {
 		ipc_err("ipc of_node invalid parameter\n");
 		return -EINVAL;
@@ -975,7 +1026,7 @@ static int32_t get_ipc_def_shm_resource(struct udevice *pdev,
 
 	/*instance info*/
 	def_shm_info = &ipc_dev->def_shm_info;
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	ret = of_property_read_u64(ipc_node, "data_local_addr", &def_shm_info->data_local_addr);
 	if (ret != 0) {
 		ipc_err("ipc data_local_addr read failed %d\n", ret);
@@ -1181,7 +1232,9 @@ static int32_t get_ipc_def_shm_resource(struct udevice *pdev,
 	return 0;
 }
 
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL)
+static int32_t hb_ipc_probe(struct platform_device *pdev)
+#elif defined(__QNX__)
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int32_t hb_ipc_probe(struct platform_device *pdev)
@@ -1193,7 +1246,7 @@ static int32_t hb_ipc_probe(struct udevice *pdev)
 {
 	int32_t ret;
 	struct ipc_priv_dev_data *ipc_dev;
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	struct device *dev = &pdev->dev;
 	struct device_node *ipc_node;// mailbox node
 #endif
@@ -1204,9 +1257,9 @@ static int32_t hb_ipc_probe(struct udevice *pdev)
 	ipc_shm_clear_global_variables();
 #endif
 
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
-	ipc_dev = osal_kzalloc(sizeof(*ipc_dev), GFP_KERNEL);
+	ipc_dev = osal_kzalloc(sizeof(*ipc_dev), OSAL_KMALLOC_KERNEL);
 #elif defined(IPC_XOS) || defined(IPC_FREERTOS)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	ipc_dev = osal_malloc(sizeof(*ipc_dev));
@@ -1218,7 +1271,7 @@ static int32_t hb_ipc_probe(struct udevice *pdev)
 		return -ENOMEM;
 	}
 
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	ipc_node = dev->of_node;
 	ipc_dev->dev = dev;
 	ret = of_property_read_s32(ipc_node, "instance", &ipc_dev->instance);
@@ -1240,17 +1293,17 @@ static int32_t hb_ipc_probe(struct udevice *pdev)
 	}
 #endif
 
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	osal_spin_init(&ipc_dev->notify_spin_lock);
 #endif
 
-#if defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	osal_mutex_init(&ipc_dev->notify_mutex_lock);
 #endif
 	if ((ipc_dev->instance < 0) || (ipc_dev->instance >= INS_ENABLE_NUM)) {
 		ipc_err("instance %d is invalid, out of [%d, %d]\n",
 			ipc_dev->instance, 0, INS_ENABLE_NUM);
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 		osal_kfree(ipc_dev);
 #elif defined(IPC_XOS) || defined(IPC_FREERTOS)
 		osal_free(ipc_dev);
@@ -1261,7 +1314,7 @@ static int32_t hb_ipc_probe(struct udevice *pdev)
 	ret = get_ipc_def_shm_resource(pdev, ipc_dev);
 	if (ret != 0) {
 		ipc_err("ipc get_ipc_def_shm_resource failed %d\n", ret);
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 		osal_kfree(ipc_dev);
 #elif defined(IPC_XOS) || defined(IPC_FREERTOS)
 		osal_free(ipc_dev);
@@ -1269,9 +1322,9 @@ static int32_t hb_ipc_probe(struct udevice *pdev)
 		return ret;
 	}
 
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
-	ipc_dev->ctrldump = (uint8_t *)osal_kzalloc(sizeof(uint64_t), GFP_KERNEL);
+	ipc_dev->ctrldump = (uint8_t *)osal_kzalloc(sizeof(uint64_t), OSAL_KMALLOC_KERNEL);
 	if (ipc_dev->ctrldump == NULL) {
 		ipc_err("ipc ctrldump alloc failed\n");
 		osal_kfree(ipc_dev);
@@ -1279,22 +1332,23 @@ static int32_t hb_ipc_probe(struct udevice *pdev)
 	}
 #endif
 
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	ipc_dev->mclient.dev = dev;
 	dev_set_drvdata(dev, ipc_dev);
 #endif
-#if defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	ipc_shm_mutex_init();
 #endif
 	g_ipc_local_inst[ipc_dev->instance] = ipc_dev;
-
 	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 	ipc_dbg("ipc dev ins[%d] probe end\n", ipc_dev->instance);
 
 	return 0;
 }
 
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL)
+static int32_t hb_ipc_remove(struct platform_device *pdev)
+#elif defined(__QNX__)
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_ipc_remove(struct platform_device *pdev)
 #elif defined(IPC_XOS) || defined(IPC_FREERTOS)
@@ -1306,7 +1360,7 @@ static int32_t hb_ipc_remove(struct udevice *pdev)
 	struct ipc_priv_dev_data *ipc_dev;
 	int32_t ret = 0;
 
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	ipc_dev = (struct ipc_priv_dev_data *)dev_get_drvdata(&pdev->dev);
 #elif defined(IPC_XOS) || defined(IPC_FREERTOS)
@@ -1321,11 +1375,12 @@ static int32_t hb_ipc_remove(struct udevice *pdev)
 		return -ENODEV;
 	}
 
-	memset(ipc_dev, 0x00, sizeof(struct ipc_priv_dev_data));
-	g_ipc_local_inst[ipc_dev->instance] = NULL;
-
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	osal_kfree(ipc_dev->ctrldump);
+#endif
+	g_ipc_local_inst[ipc_dev->instance] = NULL;
+	memset(ipc_dev, 0x00, sizeof(struct ipc_priv_dev_data));
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 	osal_kfree(ipc_dev);
 #elif defined(IPC_XOS) || defined(IPC_FREERTOS)
 	osal_free(ipc_dev);
@@ -1351,13 +1406,13 @@ static int32_t hb_ipc_suspend(struct device *dev)
 		return -EINVAL;
 	}
 
-	if (ipc_dev->instance <= MCU_INS_MAX) {
+	if (ipc_os_check_mcuins(ipc_dev->instance)) {
 		if (ipc_dev->state != IPC_SHM_INSTANCE_ENABLED) {
 			return 0;
 		}
 		virt_addr = osal_iomap(ipc_dev->def_shm_info.ctrl_local_addr, sizeof(uint64_t));
 		if (virt_addr == NULL) {
-			ipc_err("instance %d ctrl local osal_iomap failed\n", ipc_dev->instance);
+			ipc_err("instance %d ctrl local ioremap failed\n", ipc_dev->instance);
 			return -ENOMEM;
 		}
 		ipc_os_memcpy_fromio((void *)ipc_dev->ctrldump, virt_addr, sizeof(uint64_t));
@@ -1384,7 +1439,7 @@ static int32_t hb_ipc_resume(struct device *dev)
 		return -EINVAL;
 	}
 
-	if (ipc_dev->instance <= MCU_INS_MAX) {
+	if (ipc_os_check_mcuins(ipc_dev->instance)) {
 		if (ipc_dev->state != IPC_SHM_INSTANCE_ENABLED) {
 			return 0;
 		}
@@ -1394,7 +1449,7 @@ static int32_t hb_ipc_resume(struct device *dev)
 		}
 		virt_addr = osal_iomap(ipc_dev->def_shm_info.ctrl_local_addr, sizeof(uint64_t));
 		if (virt_addr == NULL) {
-			ipc_err("instance %d ctrl local osal_iomap failed\n", ipc_dev->instance);
+			ipc_err("instance %d ctrl local ioremap failed\n", ipc_dev->instance);
 			return -ENOMEM;
 		}
 		ipc_os_memcpy_toio(virt_addr, (void *)ipc_dev->ctrldump, sizeof(uint64_t));

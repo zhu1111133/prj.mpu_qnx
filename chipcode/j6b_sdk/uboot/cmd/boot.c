@@ -13,19 +13,8 @@
 #ifdef CONFIG_HOBOT_J6
 #include <linux/arm-smccc.h>
 #endif
-#ifdef CONFIG_HB_SEC_ENHANCE
-#include <hb_sec_boot.h>
-#endif
-
-#ifdef CONFIG_BOOTSTAGE_REPORT
-#include <bootstage.h>
-#endif
 
 #ifdef CONFIG_CMD_GO
-
-#ifdef CONFIG_HOBOT_J6
-extern void board_bootargs_setup(void);
-#endif
 
 /* Allow ports to override the default behavior */
 __attribute__((weak))
@@ -51,59 +40,6 @@ static int do_go(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
 	 * pass address parameter as argv[0] (aka command name),
 	 * and all remaining args
 	 */
-	rc = do_go_exec ((void *)addr, argc - 1, argv + 1);
-	if (rc != 0) rcode = 1;
-
-	printf ("## Application terminated, rc = 0x%lX\n", rc);
-	return rcode;
-}
-
-int do_go_hbqnx(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
-{
-	ulong	addr, rc;
-	int     rcode = 0;
-	char *fdt_addr = NULL;
-	char buffer[128];
-	int ret;
-
-	if (argc < 2)
-		return CMD_RET_USAGE;
-
-	board_bootargs_setup();
-
-	addr = hextoul(argv[1], NULL);
-
-	fdt_addr = env_get("fdt_addr_r");
-	snprintf(buffer, sizeof(buffer), "fdt addr %s", fdt_addr);
-	ret = run_command(buffer, 0);
-	if (ret) {
-		printf("execute %s failed\n", buffer);
-		return -1;
-	}
-	snprintf(buffer, sizeof(buffer), "fdt resize 0x10000");
-	ret = run_command(buffer, 0);
-	if (ret) {
-		printf("execute %s failed\n", buffer);
-		return -1;
-	}
-	snprintf(buffer, sizeof(buffer), "fdt boardsetup");
-	ret = run_command(buffer, 0);
-	if (ret) {
-		printf("execute %s failed\n", buffer);
-		return -1;
-	}
-	/*
-	 * pass address parameter as argv[0] (aka command name),
-	 * and all remaining args
-	 */
-	bootstage_mark_name(BOOTSTAGE_ID_BOOTM_HANDOFF, "start_qnx");
-#ifdef CONFIG_BOOTSTAGE_REPORT
-	bootstage_report();
-#endif
-#ifdef CONFIG_HB_SEC_ENHANCE
-	hb_board_prep_os();
-#endif
-	printf ("\n## Starting QNX at 0x%08lX ...\n", addr);
 	rc = do_go_exec ((void *)addr, argc - 1, argv + 1);
 	if (rc != 0) rcode = 1;
 

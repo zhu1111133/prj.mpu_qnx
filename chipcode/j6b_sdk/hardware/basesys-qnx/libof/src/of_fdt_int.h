@@ -22,8 +22,6 @@ extern "C" {
 //coverity[misra_c_2012_rule_20_1_violation:SUPPRESS], ## violation reason SYSSW_V_20.1_01
 #include <stdint.h>
 
-#include "little_endian.h"
-
 /******************************************************************************/
 /*-----------------------------------Macros-----------------------------------*/
 /******************************************************************************/
@@ -36,35 +34,6 @@ extern "C" {
 #define fdt_dbg(fmt, ...) do {} while (0)
 #define fdt_info(fmt, ...) do {} while (0)
 #endif
-
-#define WARN_ON(condition) ({					\
-	bool __ret_warn_on = !!(condition);			\
-	if (__ret_warn_on)				\
-		osal_pr_warn("assertion failed at %s:%d\n",	\
-				__FILE__, __LINE__);		\
-	__ret_warn_on; \
-})
-
-#define WARN(condition, format...) ({					\
-	bool __ret_warn_on = !!(condition);				\
-	if (__ret_warn_on)					\
-		osal_pr_warn(format);			\
-	__ret_warn_on;					\
-})
-
-#define WARN_ON_ONCE(condition) ({				\
-	bool __ret_warn_on = !!(condition);			\
-	if (__ret_warn_on)				\
-		osal_pr_err("WARN_ON_ONCE\n");	\
-	__ret_warn_on;				\
-})
-
-#define BUG_ON(condition)					\
-	do {								\
-		if (condition) {					\
-			osal_pr_err("[FAIL]\t%s:%d\n", __func__, __LINE__); \
-		}							\
-	} while (0)
 
 #define of_compat_cmp(s1, s2, l)	strcmp((s1), (s2))
 #define of_prop_cmp(s1, s2)		strcmp((s1), (s2))
@@ -82,6 +51,13 @@ extern "C" {
 #define for_each_property_of_node(dn, pp) \
 	for (pp = dn->properties; pp != NULL; pp = pp->next)
 
+#define OF_PHANDLE_CACHE_BITS	7
+#define OF_PHANDLE_CACHE_SZ	BIT(OF_PHANDLE_CACHE_BITS)
+
+#define OF_SHMEM_FILE "of_fdt"
+
+#define OF_DESC_MAGIC_START  (0xAAAAAAAA)
+#define OF_DESC_MAGIC_FINISH (0x55555555)
 
 /******************************************************************************/
 /*--------------------------------Enumerations--------------------------------*/
@@ -116,10 +92,33 @@ struct alias_prop {
 	char stem[];
 };
 
+struct of_description {
+	volatile osal_atomic_t magic_begin;
+	volatile osal_atomic_t magic_finish;
+
+	void  *dtb_addr;
+	size_t mem_size;
+	size_t dtb_size;
+	osal_list_head_t aliases_lookup;
+
+	// osal_spinlock_t dts_spinlock;
+	// osal_mutex_t fdt_mutex;
+	// pthread_mutexattr_t attr;
+
+	struct device_node *of_root;
+	struct device_node *of_chosen;
+	struct device_node *of_aliases;
+	char pp_def_name[16];
+	char np_def_name[16];
+
+	struct device_node *phandle_cache[OF_PHANDLE_CACHE_SZ];
+};
 
 /******************************************************************************/
 /*------------------------------Global variables------------------------------*/
 /******************************************************************************/
+
+extern struct of_description *g_of_desc;
 
 /******************************************************************************/
 /*-------------------------Function Prototypes--------------------------------*/
@@ -139,6 +138,12 @@ char *strchrnul(const char *s, int c);
 void unflatten_device_tree(void);
 unsigned long resource_type(const struct resource *res);
 int of_irq_parse_one(struct device_node *device, int index, struct of_phandle_args *out_irq);
+void *__unflatten_device_tree(const void *blob,
+			      struct device_node *dad,
+			      struct device_node **mynodes,
+			      void *(*dt_alloc)(u64 size, u64 align),
+			      bool detached);
+void of_alias_scan(void * (*dt_alloc)(u64 size, u64 align));
 
 static inline const char *kbasename(const char *path)
 {

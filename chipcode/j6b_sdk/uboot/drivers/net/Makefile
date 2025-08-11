@@ -101,6 +101,7 @@ obj-$(CONFIG_XILINX_AXIMRMAC) += xilinx_axi_mrmac.o
 obj-$(CONFIG_XILINX_EMACLITE) += xilinx_emaclite.o
 obj-$(CONFIG_ZYNQ_GEM) += zynq_gem.o
 obj-$(CONFIG_HOBOT_J6_XPCS) += hobot_j6_xpcs.o
+obj-$(CONFIG_HOBOT_J6P_XPCS) += hobot_j6p_xpcs.o
 obj-$(CONFIG_HOBOT_J6_GMAC) += hobot_j6_gmac.o
 obj-$(CONFIG_HOBOT_J6_XGMAC) += hobot_j6_xgmac.o
 obj-y += mscc_eswitch/

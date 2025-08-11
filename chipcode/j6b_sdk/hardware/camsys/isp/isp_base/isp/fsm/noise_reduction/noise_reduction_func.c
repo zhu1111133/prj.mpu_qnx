@@ -322,9 +322,13 @@ void noise_reduction_update_hw(noise_reduction_fsm_t *p_fsm)
      *  is not straightforward. So, for simplicity we re-read the actual gain registers.
      */
 
-	uint16_t gain_00 = acamera_isp_white_balance_gain_00_read(acamera_isp_ctx_ptr->settings.isp_base);
-	uint16_t gain_01 = acamera_isp_white_balance_gain_01_read(acamera_isp_ctx_ptr->settings.isp_base);
-	uint16_t gain_11 = acamera_isp_white_balance_gain_11_read(acamera_isp_ctx_ptr->settings.isp_base);
+	// uint16_t gain_00 = acamera_isp_white_balance_gain_00_read(acamera_isp_ctx_ptr->settings.isp_base);
+	// uint16_t gain_01 = acamera_isp_white_balance_gain_01_read(acamera_isp_ctx_ptr->settings.isp_base);
+	// uint16_t gain_11 = acamera_isp_white_balance_gain_11_read(acamera_isp_ctx_ptr->settings.isp_base);
+	cmos_fsm_ptr_t cmos_fsm = (cmos_fsm_ptr_t)&acamera_isp_ctx_ptr->fsmgr.cmos_fsm;
+	uint16_t gain_00 = cmos_fsm->wb[0];
+	uint16_t gain_01 = cmos_fsm->wb[1];
+	uint16_t gain_11 = cmos_fsm->wb[3];
 	/* during bootup the gains might be read as zero, which leads to a division by zero below) */
 	if ((gain_01 != 0u) && (calib_mgr_lut_exists(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_NOISE_LEVEL_R_LUT) == 1)) {
 		// gain_01 will not always be = 256, so this division is needed

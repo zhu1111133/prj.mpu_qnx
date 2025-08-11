@@ -386,7 +386,7 @@ static __always_inline void __rcu **radix_tree_next_slot(void __rcu **slot,
 			goto found;
 		}
 		if (0U == (flags & (unsigned)RADIX_TREE_ITER_CONTIG)) {
-			unsigned offset = (unsigned)__ffs((unsigned)iter->tags);
+			unsigned offset = (unsigned)__ffs(iter->tags);
 
 			iter->tags >>= offset++;
 			iter->index = __radix_tree_iter_add(iter, offset);
@@ -920,11 +920,11 @@ static inline int radix_tree_insert(struct radix_tree_root *root, unsigned long 
 
 	if (NULL != node) {
 		int offset = (int)get_slot_offset(node, slot);
-		BUG_ON(tag_get(node, 0, offset));
-		BUG_ON(tag_get(node, 1, offset));
-		BUG_ON(tag_get(node, 2, offset));
+		BUG_ON(0 != tag_get(node, 0, offset));
+		BUG_ON(0 != tag_get(node, 1, offset));
+		BUG_ON(0 != tag_get(node, 2, offset));
 	} else {
-		BUG_ON(root_tags_get(root));
+		BUG_ON(0U != root_tags_get(root));
 	}
 
 	return 0;
@@ -1078,6 +1078,7 @@ static inline bool radix_tree_shrink(struct radix_tree_root *root)
 			node->slots[0] = (void __rcu *)RADIX_TREE_RETRY;
 		}
 
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
 		WARN_ON(0 == osal_list_empty(&node->private_list));
 		radix_tree_node_free(node);
 		shrunk = true;
@@ -1117,6 +1118,7 @@ static inline  bool delete_node(struct radix_tree_root *root,
 			root->xa_head = NULL;
 		}
 
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
 		WARN_ON(0 == osal_list_empty(&node->private_list));
 		radix_tree_node_free(node);
 		deleted = true;

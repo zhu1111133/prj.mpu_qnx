@@ -49,7 +49,6 @@ static struct {
 	{.bootinf_name = "scsi", .root_name= "/dev/sda"},
 };
 
-#if FOR_QNX
 static int is_part_exists(struct AvbOps *avb_ops, const char *partition)
 {
 	uint64_t part_size;
@@ -62,10 +61,16 @@ static int is_part_exists(struct AvbOps *avb_ops, const char *partition)
 
 	return 1;
 }
+
+static int32_t hb_check_secure(void)
+{
+#ifdef __QNX__
+	if (env_get_yesno("qtd_enable") != 1) {
+		printf("QTD Disable\n");
+		return 0;
+	}
 #endif
 
-int32_t hb_check_secure(void)
-{
 #ifdef RELEASE_CODE_AFTER_BL31_REGMAP
 	// uint32_t secboot_label, strap_pin;
 #endif
@@ -86,7 +91,6 @@ int32_t hb_check_secure(void)
 #endif
 }
 
-#ifdef QTD_ENABLED_AVB_CMD
 #ifdef CONFIG_HOBOT_INVALID_RUNTIME_SLOT_ON
 static int32_t hb_ano_cnt_add(void)
 {
@@ -138,7 +142,7 @@ static int32_t hb_ano_cnt_add(void)
 		return -1;
 	}
 
-
+	
 
 	ret = regmap_read(hobot_sci_regmap(SCI_ANO_BOOTCNT), 0, &aon_cnt);
 	if (ret) {
@@ -150,7 +154,6 @@ static int32_t hb_ano_cnt_add(void)
 #endif
 	return 0;
 }
-#endif
 #endif
 
 static int get_virtio_part(char *bootintf, uint8_t bootintf_len ,char *slot, char *part_num_env)
@@ -251,7 +254,6 @@ static int32_t hb_non_secure_boot(char *bootintf, char *bootdev, char *slot_suff
 	return 0;
 }
 
-#ifdef QTD_ENABLED_AVB_CMD
 static int32_t hb_avb_verify_boot(char *bootintf, char *bootdev, char *slot_suffix)
 {
 	char buffer[128] = {0};
@@ -262,9 +264,7 @@ static int32_t hb_avb_verify_boot(char *bootintf, char *bootdev, char *slot_suff
 	bool out_is_unlocked = 0;
 	char *cmdline = NULL;
 	char *cmdline_raw = NULL;
-#if FOR_QNX
 	char system_part[64] = {0};
-#endif
 	bool recovery_mode=false;
 
 	if (slot_suffix[0] == '_' && slot_suffix[1] == 'c')
@@ -340,7 +340,14 @@ static int32_t hb_avb_verify_boot(char *bootintf, char *bootdev, char *slot_suff
 
 			goto error;
 		}
-#if FOR_QNX
+
+#ifdef __QNX__
+		if (env_get_yesno("qtd_enable") == 1) {
+			printf("QTD Enable\n");
+			return 0;
+		}
+#endif
+
 		cmdline = env_get("bootargs");
 		/* Verify pass, verify the specified kernel_cmdlines from boot & system */
 		if (!ret) {
@@ -365,6 +372,7 @@ static int32_t hb_avb_verify_boot(char *bootintf, char *bootdev, char *slot_suff
 			printf("replace syetem failed\n");
 			goto error;
 		}
+#if CONFIG_IS_ENABLED(HOBOT_J6E)
 		get_system_part(bootintf, bootdev, slot_suffix, "system_verity", system_part, sizeof(system_part), 1);
 		cmdline = avb_replace(new_ret, "$(SYSTEM_VERITY_PART)", system_part);
 		if (cmdline == NULL) {
@@ -372,6 +380,8 @@ static int32_t hb_avb_verify_boot(char *bootintf, char *bootdev, char *slot_suff
 			goto error;
 		}
 		env_set("bootargs", cmdline);
+#else
+		env_set("bootargs", new_ret);
 #endif
 	}
 	goto exit;
@@ -390,11 +400,13 @@ error:
 exit:
 	if (new_ret != NULL)
 		avb_free(new_ret);
+#if CONFIG_IS_ENABLED(HOBOT_J6E)
 	if (cmdline != NULL)
 		avb_free(cmdline);
+#endif
 	return 0;
 }
-#endif
+
 
 
 static int do_hb_avb_verify_boot(struct cmd_tbl *cmdtp, int flag,
@@ -412,10 +424,6 @@ static int do_hb_avb_verify_boot(struct cmd_tbl *cmdtp, int flag,
 	slot_suffix = argv[3];
 	debug("bootinterface: %s, bootdev:%s, slot_suffix = %s\n", bootintf, bootdev, slot_suffix);
 
-#ifndef QTD_ENABLED_AVB_CMD
-	debug("skip verify boot partition\n");
-	hb_non_secure_boot(bootintf, bootdev, slot_suffix);
-#else
 	if (hb_check_secure()) {
 		debug("start to verify boot\n");
 		hb_avb_verify_boot(bootintf, bootdev, slot_suffix);
@@ -424,7 +432,6 @@ static int do_hb_avb_verify_boot(struct cmd_tbl *cmdtp, int flag,
 		debug("skip verify boot partition\n");
 		hb_non_secure_boot(bootintf, bootdev, slot_suffix);
 	}
-#endif
     return 0;
 }
 

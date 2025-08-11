@@ -3,47 +3,188 @@
 #include <stdio.h>
 #include <stdbool.h>
 #define PORTS_PER_SYS 1
+
 typedef struct ddr_monitor_sample {
 	unsigned int period;
 	unsigned int num;
 } ddr_monitor_sample_t;
 
-typedef enum ddr_monitor {
-	DDRSYS0_MONITOR0,
-	DDRSYS0_MONITOR1,
-	DDRSYS1_MONITOR0,
-	DDRSYS1_MONITOR1,
-	DDRSYS2_MONITOR0,
-	DDRSYS2_MONITOR1,
-	DDR_MONITOR_CNT,
-} ddr_monitor_t;
+#define TYPE_NAME 8
+#define PG_MAP_PATH "/sys/class/boardinfo/pg_map"
+#define BIT_26_MASK (1U << 26)
 
-typedef enum port {
-	TYPE_ALL,
-	TYPE_VDO,
-	TYPE_CAM,
-	TYPE_CPE0,
-	TYPE_CPE1,
-	TYPE_CPELITE,
-	TYPE_GPU,
-	TYPE_VDSP,
-	TYPE_PERI,
-	TYPE_HIS,
-	TYPE_SRAM,
-	TYPE_BPU,
-	TYPE_MCU,
-	TYPE_TOP,
-	TYPE_CPU,
-	TYPE_SECLAND,
-	TYPE_CNT,
-	TYPE_NONE,
-	TYPE_NOT_SINGLE
-} port_t;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	#define DDR_MONITOR_CNT (16)
+	#define J6P_RW_DATA_BL (1U)
+	typedef enum port {
+		TYPE_SLC,
+		TYPE_VDO,
+		TYPE_CAM,
+		TYPE_CPE0,
+		TYPE_CPE1,
+		TYPE_CPE2,
+		TYPE_CPE3,
+		TYPE_CPELITE,
+		TYPE_IDU,
+		TYPE_GPU,
+		TYPE_VDSP,
+		TYPE_PERI,
+		TYPE_HIS,
+		TYPE_SRAM,
+		TYPE_BPU_PART0,
+		TYPE_BPU_PART1,
+		TYPE_BPU_PART2,
+		TYPE_MCU,
+		TYPE_CPU,
+		TYPE_SECLAND,
+		TYPE_CNT,
+		TYPE_NONE,
+		TYPE_NOT_SINGLE
+	} port_t;
+	const unsigned int g_port_id_range[] = {
+	0x0000, 0x1510, 0x5B20, 0x2620, 0x2E28, 0x3630, 0x3E38, 0x4840, 0x5B5A,0x6160, 0x6F68,
+	0x7C71, 0x9F90, 0xABA0, 0xCDB0,  0x7574, 0x8F78, 0xDFD0,  0xFFEA, 0x0401,
+	};
 
-const unsigned int g_port_id_range[] = {
-	0xFF00, 0x1100, 0x4820, 0x2620, 0x2E28, 0x4640, 0x6060, 0x6D68,
-	0x7C70, 0x9C90, 0xA1A0, 0xC9C0, 0xDFD0, 0xE2E0, 0xF7EB, 0x0300,
-};
+	const char g_ports_name[TYPE_CNT + 1][TYPE_NAME] = {
+		"slc", "vdo",  "cam",  "cpe0",	  "cpe1",
+		"cpe2", "cpe3", "cpelite", "idu", "gpu", "vdsp",
+		"peri", "his", "sram", "bpu_p0", "bpu_p1", "bpu_p2",  "mcu",
+		"cpu",  "secland", "rr_all"
+	};
+	// read and write
+	const float g_bl[TYPE_CNT][2] = {
+		{2,2},
+		{2,2},
+		{6.28, 3.19},
+		{6.28, 3.19},
+		{6.28, 3.19},
+		{6.28, 3.19},
+		{6.28, 3.19},
+		{6.28, 3.19},
+		{6.28, 3.19},
+		{2, 2},
+		{4,4},
+		{2,2},
+		{2,2},
+		{8,8},
+		{8,8},
+		{8,8},
+		{8,8},
+		{2,2},
+		{2,2},
+		{2,2},
+	};
+	typedef enum bl_type{
+		BL_READ,
+		BL_WRITE,
+	} bl_type_t;
+#endif
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	#define DDR_MONITOR_CNT (16)
+	#define J6P_RW_DATA_BL (1U)
+	typedef enum port {
+		TYPE_SLC,
+		TYPE_VDO,
+		TYPE_CAM,
+		TYPE_CPE0,
+		TYPE_CPE1,
+		TYPE_CPE2,
+		TYPE_CPE3,
+		TYPE_CPELITE,
+		TYPE_IDU,
+		TYPE_GPU,
+		TYPE_VDSP,
+		TYPE_PERI,
+		TYPE_HIS,
+		TYPE_SRAM,
+		TYPE_BPU_PART0,
+		TYPE_BPU_PART1,
+		TYPE_BPU_PART2,
+		TYPE_MCU,
+		TYPE_CPU,
+		TYPE_SECLAND,
+		TYPE_CNT,
+		TYPE_NONE,
+		TYPE_NOT_SINGLE
+	} port_t;
+	const unsigned int g_port_id_range[] = {
+	0x0000, 0x1510, 0x5B20, 0x2620, 0x2E28, 0x3630, 0x3E38, 0x4840, 0x5B5A,0x6160, 0x6F68,
+	0x7C71, 0x9F90, 0xABA0, 0xCDB0,  0x7574, 0x8F78, 0xDFD0,  0xFFEA, 0x0401,
+	};
+
+	const char g_ports_name[TYPE_CNT + 1][TYPE_NAME] = {
+		"slc", "vdo",  "cam",  "cpe0",	  "cpe1",
+		"cpe2", "cpe3", "cpelite", "idu", "gpu", "vdsp",
+		"peri", "his", "sram", "bpu_p0", "bpu_p1", "bpu_p2",  "mcu",
+		"cpu",  "secland", "rr_all"
+	};
+	// read and write
+	const float g_bl[TYPE_CNT][2] = {
+		{2,2},
+		{2,2},
+		{6.28, 3.19},
+		{6.28, 3.19},
+		{6.28, 3.19},
+		{6.28, 3.19},
+		{6.28, 3.19},
+		{6.28, 3.19},
+		{6.28, 3.19},
+		{2, 2},
+		{4,4},
+		{2,2},
+		{2,2},
+		{8,8},
+		{8,8},
+		{8,8},
+		{8,8},
+		{2,2},
+		{2,2},
+		{2,2},
+	};
+	typedef enum bl_type{
+		BL_READ,
+		BL_WRITE,
+	} bl_type_t;
+#endif
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+	#define DDR_MONITOR_CNT (6)
+	typedef enum port {
+		TYPE_ALL,
+		TYPE_VDO,
+		TYPE_CAM,
+		TYPE_CPE0,
+		TYPE_CPE1,
+		TYPE_CPELITE,
+		TYPE_GPU,
+		TYPE_VDSP,
+		TYPE_PERI,
+		TYPE_HIS,
+		TYPE_SRAM,
+		TYPE_BPU,
+		TYPE_MCU,
+		TYPE_TOP,
+		TYPE_CPU,
+		TYPE_SECLAND,
+		TYPE_CNT,
+		TYPE_NONE,
+		TYPE_NOT_SINGLE
+	} port_t;
+
+	const unsigned int g_port_id_range[] = {
+		0xFF00, 0x1100, 0x4820, 0x2620, 0x2E28, 0x4640, 0x6060, 0x6D68,
+		0x7C70, 0x9C90, 0xA1A0, 0xC9C0, 0xDFD0, 0xE2E0, 0xF7EB, 0x0300,
+	};
+
+	const char g_ports_name[TYPE_CNT + 1][TYPE_NAME] = {
+		"all", "vdo",  "cam",  "cpe0",	  "cpe1", "cpelite",
+		"gpu", "vdsp", "peri", "his",	  "sram", "bpu",
+		"mcu", "top",  "cpu",  "secland", "rr_all"
+	};
+#endif
+
 
 typedef struct ddr_port_data {
 	uint32_t master_rid_cfg; /**< master read cfg */
@@ -244,7 +385,6 @@ struct ddr_perf_mon_global_info {
 	_IOR('m', 8, struct ddr_perf_mon_global_info)
 
 #define MAX_RECORD_CNT 400
-#define TYPE_NAME 8
 #define DEV_NAME 50
 #define SHOW_CNT (TYPE_CNT + 3)
 #define SHOW_NAME 20
@@ -255,8 +395,10 @@ struct ddr_perf_mon_global_info {
 #define MEM_WIDTH (30)
 #define MS_TO_US (1000.0)
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 #define DDR_PERF_INTRODUCTION \
 	"\nJ6E SOC, of 3 DDR systems, 2 monitors each SYS, 1 port each monitor\n"
+#endif
 
 static char monitor_mem_name[][MEM_WIDTH] = {
 	"elapsed_time",
@@ -298,11 +440,6 @@ static char port_mem_name[][MEM_WIDTH] = {
 };
 static int port_mem_cnt = sizeof(port_mem_name) / MEM_WIDTH;
 
-const char g_ports_name[TYPE_CNT + 1][TYPE_NAME] = {
-	"all", "vdo",  "cam",  "cpe0",	  "cpe1", "cpelite",
-	"gpu", "vdsp", "peri", "his",	  "sram", "bpu",
-	"mcu", "top",  "cpu",  "secland", "rr_all"
-};
 typedef struct input_config {
 	int		device_index; /* -1: multiple but not all , DDR_MONITOR_CNT: all, others: only one*/
 	port_t 	port_type;

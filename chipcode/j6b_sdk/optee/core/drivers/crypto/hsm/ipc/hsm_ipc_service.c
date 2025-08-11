@@ -300,17 +300,9 @@ uint32_t hsm_ipc_get_part(uint16_t *part_type , uint16_t *part_id)
 	if (6 == CFG_TEE_CORE_NB_CORE) {
 		*part_type = HSM_CORE_TYPE_MAIN_A78;
 		*part_id = HSM_CORE_ID_MAIN_A78;
-	} else if ((14 == CFG_TEE_CORE_NB_CORE)) {
-		if(pos < 4) {
-			*part_type = HSM_CORE_TYPE_MAIN_PART0;
-			*part_id = HSM_CORE_ID_MAIN_PART0;
-		} else if (pos < 8) {
-			*part_type = HSM_CORE_TYPE_MAIN_PART1;
-			*part_id = HSM_CORE_ID_MAIN_PART1;
-		} else {
-			EMSG("Invalid core no %d\n", pos);
-			res = TEE_ERROR_NOT_SUPPORTED;
-		}
+	} else if ((18 == CFG_TEE_CORE_NB_CORE)) {
+		*part_type = HSM_CORE_TYPE_MAIN_A78;
+		*part_id = HSM_CORE_ID_MAIN_A78;
 	} else {
 		EMSG("Invalid core num %d\n", CFG_TEE_CORE_NB_CORE);
 		res = TEE_ERROR_NOT_SUPPORTED;

@@ -116,7 +116,7 @@ int32_t ep_msi_config(struct hobot_pcie *hdev, u8 func_no, uint interrupts)
 static int ep_set_msi(struct udevice *dev, uint fn, uint interrupts)
 {
 	struct hobot_pcie *hdev = dev_get_priv(dev);
-	
+
 	return ep_msi_config(hdev, fn, interrupts);
 }
 
@@ -124,7 +124,7 @@ static int ep_map_addr(struct udevice *dev, uint func_num,
             phys_addr_t addr, u64 pci_addr, size_t size)
 {
 	struct hobot_pcie *hdev = dev_get_priv(dev);
-	
+
 	return hobot_pci_map(hdev, func_num, &addr, pci_addr, size);
 }
 
@@ -173,7 +173,7 @@ int32_t ep_raise_msi(struct hobot_pcie *hdev, u8 func_no, u8 id)
 		dev_err(hdev->udev, "map msg_addr failed .\n");
 		return ret;
 	}
-	
+
 	msi_addr = ioremap(msi_phys, 0x1000);
 	if (NULL == msi_addr) {
 		dev_err(hdev->udev, "map msi phy failed .\n");
@@ -420,7 +420,7 @@ static int pcieboot(struct hobot_pcie *hdev)
 
 	dcache_disable();
 	hdev->rbar->download_mode = READY;
-    while(1) {
+    while (1) {
         if (ctrlc()) {
             printf("Abort .\n");
             return 0;
@@ -498,6 +498,7 @@ static int hobot_ep_probe(struct udevice *dev)
 		hobot_fdt_deinit(hdev);
 		return ret;
 	}
+	hobot_pcie_unblock_cfg_request(hdev);
 
 	hobot_fdt_deinit(hdev);
 	dev_info(dev, "hobot ep probe success .\n");
@@ -541,7 +542,7 @@ int pcieload(int idx)
 int pci_ep_write_cfg(struct udevice *dev, uint32_t off, uint32_t val, int size)
 {
 	struct hobot_pcie *hdev = dev_get_priv(dev);
-	
+
 	switch (size) {
 	case 1:
 		dbi_writeb(hdev, off, val & 0xff);
@@ -570,8 +571,8 @@ int pci_ep_write_cfg(struct udevice *dev, uint32_t off, uint32_t val, int size)
 int pci_ep_read_cfg(struct udevice *dev, uint32_t off, int size)
 {
 	struct hobot_pcie *hdev = dev_get_priv(dev);
-	u32 val = 0; 
-	
+	u32 val = 0;
+
 	switch (size) {
 	case 1:
 		val = dbi_readb(hdev, off);

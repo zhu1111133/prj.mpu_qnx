@@ -139,12 +139,11 @@ TAILQ_HEAD(hsm_ipc_ctx_head, hsm_ipc_priv_t);
  * @NO{S06E08C10}
  */
 typedef struct {
-	//休眠、重启时会锁住某个vm
 	uint32_t          locked[HSM_CORE_TYPE_COUNT];  /**< lock state of vm reset or Hibernation */
 	//hsm_queue_t       *queue;  /**< ipc entry queue of ipc service */
 	struct mutex      taiq_mutex; /**< mutex lock of ipc entry list */
-	struct mutex      g_mutex; /**< mutex lock of ipc channel */	
-	hsm_ipc_channel_t ipc_channel[IPC_MAX_INSTANCE_NUM][IPC_MAX_CHANNEL_NUM]; /**< ipc channel of ipc service */	
+	struct mutex      g_mutex; /**< mutex lock of ipc channel */
+	hsm_ipc_channel_t ipc_channel[IPC_MAX_INSTANCE_NUM][IPC_MAX_CHANNEL_NUM]; /**< ipc channel of ipc service */
 } hsm_ipc_ctx_t;
 
 /*********************************************************************

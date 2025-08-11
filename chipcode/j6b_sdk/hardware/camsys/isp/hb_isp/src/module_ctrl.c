@@ -18,6 +18,10 @@
 #include "isp_supply_driver.h"
 #include "hobot_sensor_iq_api.h"
 #include "system_chardev.h"
+#if FW_HAS_CONTROL_CHANNEL
+#include "acamera_ctrl_channel.h"
+#endif
+#include "acamera_command_api.h"
 
 #define OPS_CIM_GET_FRAME_ID         (31u)
 #define OPS_CIM_READ_REG             (30u)
@@ -118,6 +122,7 @@ int32_t isp_algo_param_record_clear(uint32_t hw_id, uint32_t slot_id)
  * @callergraph
  * @design
  */
+//coverity[HIS_metric_violation:SUPPRESS]
 int32_t isp_algo_sensor_sensor_param_init(uint32_t hw_id, uint32_t slot_id, struct sensor_priv_old *new_data)
 {
 	int32_t ret = 0;
@@ -436,6 +441,7 @@ int32_t isp_algo_param_acquire(uint32_t hw_id, uint32_t slot_id, algo_register_p
  * @design
  */
  //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+ //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 int32_t isp_general_dynamic_gamma_update(cmos_fsm_ptr_t p_fsm)
 {
 	uint32_t dynamic_enable = 0;
@@ -474,6 +480,8 @@ int32_t isp_general_dynamic_gamma_update(cmos_fsm_ptr_t p_fsm)
 	LOG(LOG_DEBUG, "dynamic gamma enable = %d, exp is %d, exp_th is %d", dynamic_enable, (int)exposure_log2, (int)gamma_change_threshold_exp);
 
 	// update gamma here
+	const uint32_t ev1_thresh = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_GAMMA_THRESHOLD)[0];
+	const uint32_t ev2_thresh = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_GAMMA_THRESHOLD)[1];
 	const uint32_t *gamma_ev1 = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_GAMMA_EV1);
 	const uint32_t *gamma_ev2 = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_GAMMA_EV2);
 	const uint32_t gamma_len_ev1 = calib_mgr_lut_len(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_GAMMA_EV1);
@@ -481,39 +489,63 @@ int32_t isp_general_dynamic_gamma_update(cmos_fsm_ptr_t p_fsm)
 
 	uint32_t expected_gamma_size = ((ACAMERA_OUT_FORMAT_LUT_RGB_SIZE >> 2) + 1u);
 
-	if ((gamma_len_ev1 == expected_gamma_size) && (gamma_len_ev2 == expected_gamma_size)) {
-		uint32_t i = 0;
-		uint32_t ev1_thresh = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_GAMMA_THRESHOLD)[0];
-		uint32_t ev2_thresh = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_GAMMA_THRESHOLD)[1];
+	if ((gamma_len_ev1 != expected_gamma_size) || (gamma_len_ev2 != expected_gamma_size)) {
+		// wrong gamma lut size
+		LOG(LOG_INFO, "wrong elements number in gamma_rgb_ev1 or ev2 -> ev1 size %d, ev2 size %d, expected %d",
+				(int)gamma_len_ev1, (int)gamma_len_ev2, (int)expected_gamma_size);
+		return 0;
+	}
 
-		modulation_entry_32_t p_table[2];
-		if (ev1_thresh > ev2_thresh) {
-			LOG(LOG_ERR, "ev1_thresh %d should small than ev2_thresh %d", ev1_thresh, ev2_thresh);
+	if (ev1_thresh > ev2_thresh) {
+		LOG(LOG_ERR, "ev1_thresh %d should small than ev2_thresh %d", ev1_thresh, ev2_thresh);
+		return -1;
+	}
+
+	modulation_entry_32_t p_table[2];
+	// gamma_y0/1 used to blending
+	const uint32_t *gamma_y0 = gamma_ev1;
+	const uint32_t *gamma_y1 = gamma_ev2;
+	p_table[0].x = ev1_thresh;
+	p_table[1].x = ev2_thresh;
+
+	if (gamma_threshold_num >= 5u) {
+		const uint32_t ev3_thresh = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_GAMMA_THRESHOLD)[4];
+		const uint32_t *gamma_ev3 = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_GAMMA_EV3);
+		const uint32_t gamma_len_ev3 = calib_mgr_lut_len(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_GAMMA_EV3);
+		if(gamma_len_ev3 != expected_gamma_size) {
+			LOG(LOG_WARNING, "wrong elements number in gamma_rbg_ev3, size %d, expected %d", gamma_len_ev3, expected_gamma_size);
+			return 0;
+		}
+		if (ev2_thresh > ev3_thresh) {
+			LOG(LOG_ERR, "ev2_thresh %d should small than ev3_thresh %d", ev2_thresh, ev3_thresh);
 			return -1;
 		}
-		p_table[0].x = ev1_thresh;
-		p_table[1].x = ev2_thresh;
-		// Use EV1 gamma curve if EV < EV1_THRESHOLD
-		// Use EV2 gamma curve if EV > EV2_THRESHOLD
-		// Do alpha blending between EV1 and EV2 when EV1_THRESHOLD < EV < EV2_THRESHOLD
-		for (i = 0; i < expected_gamma_size; i++) {
-			p_table[0].y = gamma_ev1[i];
-			p_table[1].y = gamma_ev2[i];
-			// do alpha blending between two gammas for bin [i]
-			uint32_t gamma_bin = calc_modulation_u32(exposure_log2, p_table, 2);
-			// LOG(LOG_DEBUG, "Gamma update: ev %d, ev1 %d, ev2 %d, ref_gamma_ev1 %d, ref_gamma_ev2 %d, result %d", exposure_log2, ev1_thresh, ev2_thresh, gamma_ev1[i], gamma_ev2[i], gamma_bin);
-			// update the hardware gamma curve for fr and ds
-			p_fsm->gamma_lut[i] = gamma_bin;
+		if (exposure_log2 > ev2_thresh) {
+			p_table[0].x = ev2_thresh;
+			p_table[1].x = ev3_thresh;
+			gamma_y0 = gamma_ev2;
+			gamma_y1 = gamma_ev3;
 		}
+	}
+	// Use EV1 gamma curve if EV < EV1_THRESHOLD
+	// Use EV2 gamma curve if EV > EV2_THRESHOLD
+	// Do alpha blending between EV1 and EV2 when EV1_THRESHOLD < EV < EV2_THRESHOLD
+	uint32_t i;
+	for (i = 0u; i < expected_gamma_size; i++) {
+		p_table[0].y = gamma_y0[i];
+		p_table[1].y = gamma_y1[i];
+		// do alpha blending between two gammas for bin [i]
+		uint32_t gamma_bin = calc_modulation_u32(exposure_log2, p_table, 2);
+		// LOG(LOG_DEBUG, "Gamma update: ev %d, ev1 %d, ev2 %d, ref_gamma_ev1 %d, ref_gamma_ev2 %d,
+		//	result %d", exposure_log2, ev1_thresh, ev2_thresh, gamma_ev1[i], gamma_ev2[i], gamma_bin);
+		// update the hardware gamma curve for fr and ds
+		p_fsm->gamma_lut[i] = gamma_bin;
+	}
 		// write reg
 		// update the hardware gamma curve for fr and ds
-		acamera_isp_out_format_lut_rgb_mem_data_r_last_write(isp_base, p_fsm->gamma_lut[i - 1u]);
-		acamera_out_format_lut_rgb_array_lut_write(isp_base, p_fsm->gamma_lut,
+	acamera_isp_out_format_lut_rgb_mem_data_r_last_write(isp_base, p_fsm->gamma_lut[i - 1u]);
+	acamera_out_format_lut_rgb_array_lut_write(isp_base, p_fsm->gamma_lut,
 			(expected_gamma_size - 1u) * (uint32_t)sizeof(uint32_t));
-	} else {
-		// wrong gamma lut size
-		LOG(LOG_INFO, "wrong elements number in gamma_rgb_ev1 or ev2 -> ev1 size %d, ev2 size %d, expected %d", (int)gamma_len_ev1, (int)gamma_len_ev2, (int)expected_gamma_size);
-	}
 
 	return 0;
 }
@@ -552,6 +584,9 @@ int32_t isp_general_dynamic_iridix_lut_update(cmos_fsm_ptr_t p_fsm)
 	uint32_t isp_base = ACAMERA_FSM2ICTX_PTR(p_fsm)->settings.isp_base;
 
 	uint32_t dynamic_enable = 0;
+	static uint32_t ev1_thresh[ISP_IP_SLOTS] = {0};
+	static uint32_t ev2_thresh[ISP_IP_SLOTS] = {0};
+
 	if (iridix_threshold_num >= 3u) {
 		dynamic_enable = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_THRESHOLD)[2];
 	} else {
@@ -559,18 +594,28 @@ int32_t isp_general_dynamic_iridix_lut_update(cmos_fsm_ptr_t p_fsm)
 	}
 
 	if (iridix_threshold_num >= 4u) {
-		iridix_change_threshold_exp = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_THRESHOLD)[3] > iridix_change_threshold_exp ? calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_THRESHOLD)[3] : iridix_change_threshold_exp;
+		iridix_change_threshold_exp = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_THRESHOLD)[3];
 	}
 
 	// get current exposure value
 	acamera_isp_ctx_ptr_t acamera_isp_ctx_ptr = ACAMERA_FSM2ICTX_PTR(p_fsm);
-	uint32_t exposure_log2 = log2_fixed_to_fixed(get_context_param(acamera_isp_ctx_ptr, SYSTEM_EXPOSURE_PARAM), 6, LOG2_GAIN_SHIFT);
+	uint32_t exposure_log2 = get_context_param(acamera_isp_ctx_ptr, STATUS_INFO_EXPOSURE_LOG2_ID_PARAM);
 
-	// check exp_log2 is changed
-	if ((exposure_log2 > p_fsm->last_iridix_lut_update_exp) && (exposure_log2 - p_fsm->last_iridix_lut_update_exp < iridix_change_threshold_exp)) {
-		return 0;
-	}
-	if ((exposure_log2 < p_fsm->last_iridix_lut_update_exp) && (p_fsm->last_iridix_lut_update_exp - exposure_log2 < iridix_change_threshold_exp)) {
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
+	LOG(LOG_DEBUG, "exposure_log2: %d, last_iridix_lut_update_exp: %d, ev_diff: %d, iridix_change_threshold_exp: %d",
+	    exposure_log2,
+	    p_fsm->last_iridix_lut_update_exp,
+	    ACAMERA_ABSDIFF(exposure_log2, p_fsm->last_iridix_lut_update_exp),
+	    iridix_change_threshold_exp);
+
+	// check exp_log2 or ev1_thresh or ev2_thresh is changed
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
+	if (ACAMERA_ABSDIFF(exposure_log2, p_fsm->last_iridix_lut_update_exp) < iridix_change_threshold_exp
+	    && ev1_thresh[p_fsm->p_fsmgr->acamera_isp_ctx_ptr->slot_id] == calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_THRESHOLD)[0]
+	    && ev2_thresh[p_fsm->p_fsmgr->acamera_isp_ctx_ptr->slot_id] == calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_THRESHOLD)[1]) {
+
+		p_fsm->last_iridix_lut_update_exp = exposure_log2;
+
 		return 0;
 	}
 
@@ -581,12 +626,12 @@ int32_t isp_general_dynamic_iridix_lut_update(cmos_fsm_ptr_t p_fsm)
 
 	if ((iridix_len_ev1 == expected_iridix_size) && (iridix_len_ev2 == expected_iridix_size)) {
 		uint32_t i = 0;
-		uint32_t ev1_thresh = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_THRESHOLD)[0];
-		uint32_t ev2_thresh = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_THRESHOLD)[1];
+		ev1_thresh[p_fsm->p_fsmgr->acamera_isp_ctx_ptr->slot_id] = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_THRESHOLD)[0];
+		ev2_thresh[p_fsm->p_fsmgr->acamera_isp_ctx_ptr->slot_id] = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_THRESHOLD)[1];
 
 		modulation_entry_32_t p_table[2];
-		p_table[0].x = ev1_thresh;
-		p_table[1].x = ev2_thresh;
+		p_table[0].x = ev1_thresh[p_fsm->p_fsmgr->acamera_isp_ctx_ptr->slot_id];
+		p_table[1].x = ev2_thresh[p_fsm->p_fsmgr->acamera_isp_ctx_ptr->slot_id];
 		// Use EV1 iridix curve if EV < EV1_THRESHOLD
 		// Use EV2 iridix curve if EV > EV2_THRESHOLD
 		// Do alpha blending between EV1 and EV2 when EV1_THRESHOLD < EV < EV2_THRESHOLD
@@ -595,13 +640,71 @@ int32_t isp_general_dynamic_iridix_lut_update(cmos_fsm_ptr_t p_fsm)
 			p_table[1].y = iridix_ev2[i];
 			// do alpha blending between two gammas for bin [i]
 			uint32_t iridix_bin = calc_modulation_u32(exposure_log2, p_table, 2);
-			LOG(LOG_DEBUG, "IRIDIX update: ev %d, ev1 %d, ev2 %d, ref_gamma_ev1 %d, ref_gamma_ev2 %d, result %d", exposure_log2, ev1_thresh, ev2_thresh, iridix_ev1[i], iridix_ev2[i], iridix_bin);
+			LOG(LOG_DEBUG, "IRIDIX update: ev %d, ev1 %d, ev2 %d, ref_gamma_ev1 %d, ref_gamma_ev2 %d, result %d",
+			    exposure_log2, ev1_thresh[p_fsm->p_fsmgr->acamera_isp_ctx_ptr->slot_id],
+			    ev2_thresh[p_fsm->p_fsmgr->acamera_isp_ctx_ptr->slot_id], iridix_ev1[i], iridix_ev2[i], iridix_bin);
 			p_fsm->iridix_lut[i] = iridix_bin;
 		}
 		// update the hardware iridix curve for fr and ds
 		acamera_isp_iridix_lut_asymmetry_lut_write(isp_base, p_fsm->iridix_lut, expected_iridix_size * (uint32_t)sizeof(uint32_t));
 	} else {
 		LOG(LOG_INFO, "wrong elements number in iridix_ev1 or ev2 -> ev1 size %d, ev2 size %d, expected %d", (int)iridix_len_ev1, (int)iridix_len_ev2, (int)expected_iridix_size);
+	}
+
+	return ret;
+}
+
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+int32_t isp_general_dynamic_gtm_lut_update(cmos_fsm_ptr_t p_fsm)
+{
+	int32_t ret = 0;
+	// update iridix gtm here
+	const uint32_t *gtm_y_lut_ev1 = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_GTM_LUT_Y_EV1);
+	const uint32_t *gtm_y_lut_ev2 = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_GTM_LUT_Y_EV2);
+	const uint32_t gtm_y_len_ev1 = calib_mgr_lut_len(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_GTM_LUT_Y_EV1);
+	const uint32_t gtm_y_len_ev2 = calib_mgr_lut_len(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_GTM_LUT_Y_EV2);
+
+	uint32_t expected_iridix_gtm_size = ACAMERA_ISP_IRIDIX_LUT_GLOBALTM_Y_LUT_NODES;
+	// ev1_th, ev2_th, status, exp_th
+	const uint32_t gtm_threshold_num = calib_mgr_lut_len(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_GTM_THRESHOLD);
+	uint32_t isp_base = ACAMERA_FSM2ICTX_PTR(p_fsm)->settings.isp_base;
+
+	uint32_t dynamic_enable = 0;
+	if (gtm_threshold_num == 3u) {
+		dynamic_enable = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_GTM_THRESHOLD)[2];
+	} else {
+		return -1;
+	}
+
+	// get current exposure value
+	acamera_isp_ctx_ptr_t acamera_isp_ctx_ptr = ACAMERA_FSM2ICTX_PTR(p_fsm);
+	uint32_t exposure_log2 = get_context_param(acamera_isp_ctx_ptr, STATUS_INFO_EXPOSURE_LOG2_ID_PARAM);
+	if (0u == dynamic_enable) {
+		return 0;
+	}
+
+	if ((gtm_y_len_ev1 == expected_iridix_gtm_size) && (gtm_y_len_ev2 == expected_iridix_gtm_size)) {
+		uint32_t i = 0;
+		uint32_t ev1_thresh = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_GTM_THRESHOLD)[0];
+		uint32_t ev2_thresh = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_GTM_THRESHOLD)[1];
+
+		modulation_entry_32_t p_table[2];
+		p_table[0].x = ev1_thresh;
+		p_table[1].x = ev2_thresh;
+		// Use EV1 iridix curve if EV < EV1_THRESHOLD
+		// Use EV2 iridix curve if EV > EV2_THRESHOLD
+		// Do alpha blending between EV1 and EV2 when EV1_THRESHOLD < EV < EV2_THRESHOLD
+		for (i = 0; i < expected_iridix_gtm_size; i++) {
+			p_table[0].y = gtm_y_lut_ev1[i];
+			p_table[1].y = gtm_y_lut_ev2[i];
+			// do alpha blending between two gammas for bin [i]
+			uint32_t iridix_gtm_bin = calc_modulation_u32(exposure_log2, p_table, 2);
+			LOG(LOG_INFO, "IRIDIX GTM update: ev %d, ev1 %d, ev2 %d, ref_gamma_ev1 %d, ref_gamma_ev2 %d, result %d", exposure_log2, ev1_thresh, ev2_thresh, gtm_y_lut_ev1[i], gtm_y_lut_ev2[i], iridix_gtm_bin);
+			p_fsm->iridix_gtm_lut[i] = iridix_gtm_bin;
+			acamera_isp_iridix_lut_globaltm_y_lut_write(isp_base, (uint8_t)i, iridix_gtm_bin);
+		}
+	} else {
+		LOG(LOG_INFO, "wrong elements number in iridix_ev1 or ev2 -> ev1 size %d, ev2 size %d, expected %d", (int)gtm_y_len_ev1, (int)gtm_y_len_ev2, (int)expected_iridix_gtm_size);
 	}
 
 	return ret;
@@ -750,6 +853,8 @@ int32_t isp_ccm_light_source_update(AWB_fsm_t *p_fsm, uint32_t dark_flag)
  * @design
  */
  //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+ //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
 int32_t isp_tuning_param_change(cmos_fsm_ptr_t p_fsm)
 {
 	int32_t ret = 0;
@@ -763,8 +868,13 @@ int32_t isp_tuning_param_change(cmos_fsm_ptr_t p_fsm)
 	tuning_param_change_t *p_param = (tuning_param_change_t *)calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_TUNING_CHANGE_PARAM);
 
 	uint32_t len = calib_mgr_lut_len(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_TUNING_CHANGE_PARAM);
+	uint32_t brightness;
 
 	if (len * (uint32_t)sizeof(uint32_t) < (uint32_t)sizeof(tuning_param_change_t)) {
+		return ret;
+	}
+	AWB_fsm_t *p_awb_fsm = &acamera_isp_ctx_ptr->fsmgr.AWB_fsm;
+	if (p_awb_fsm->ir_ratio_sw_flag == 0u) {
 		return ret;
 	}
 
@@ -787,23 +897,33 @@ int32_t isp_tuning_param_change(cmos_fsm_ptr_t p_fsm)
 	if ((p_fsm->tuning_status == 0u) && (p_fsm->frame_count > p_param->frame_count)) {
 		p_fsm->tuning_status = 1;
 		p_fsm->frame_count = 0;
+		brightness = 100;
 		flag = 1;
 	} else if ((p_fsm->tuning_status == 1u) && (p_fsm->frame_count > p_param->frame_count)) {
 		p_fsm->tuning_status = 0;
 		p_fsm->frame_count = 0;
+		brightness = 0;
 		flag = 1;
 	} else {
 		flag = 0;
 	}
 
-	LOG(LOG_DEBUG, "%s exposre_log2 %d, status %d, frame_count %d", __func__,
-	    exposure_log2, p_fsm->tuning_status, p_fsm->frame_count);
+	LOG(LOG_NOTICE, "%s exposre_log2 %d, status %d, frame_count %d, ev1 %d, h_hold %d, l_hold %d", __func__,
+	    exposure_log2, p_fsm->tuning_status, p_fsm->frame_count, p_param->ev1, p_param->ev_h_hold, p_param->ev_l_hold);
 
 	// change tuning param
+	sensor_fsm_t* p_sensor_fsm = &acamera_isp_ctx_ptr->fsmgr.sensor_fsm;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	sensor_private_t *priv = (sensor_private_t *)(p_sensor_fsm->drv_priv);
+	sensor_param_t *param = &priv->param;
 	ret = isp_get_isp_flow_id(hw_id, slot_id, &flow_id);
-	if ((ret == 0) && (0u != flag) && (HB_NULL != p_fsm->isp_iq_ops)) {
+	if ((ret == 0) && (0u != flag) && (HB_NULL != p_fsm->isp_iq_ops) && (HB_NULL != param->isp_sensor_ops)) {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
 		((struct sensor_iq_ops_s *)p_fsm->isp_iq_ops->cops)->p_sensor_iq_change_rgbir_mode(flow_id, p_fsm->tuning_status);
+		// change led brightness
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+		((struct sensor_isp_ops_s *)param->isp_sensor_ops->cops)->sensor_set_led(flow_id, brightness);
+		p_sensor_fsm->reload_calib = 1u;
 	}
 
 	return ret;
@@ -818,14 +938,15 @@ int32_t isp_ir_remove_ratio_ctrl(AWB_fsm_t *p_fsm)
 
 	// change tuning param
 	ret = isp_get_isp_flow_id(hw_id, slot_id, &flow_id);
-	if ((ret == 0) && (0u != p_fsm->ir_ratio_sw_flag) && (HB_NULL != p_fsm->isp_iq_ops)) {
+	if ((ret == 0) && (HB_NULL != p_fsm->isp_iq_ops)) {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
 		((struct sensor_iq_ops_s *)p_fsm->isp_iq_ops->cops)->p_sensor_iq_set_ir_remove_ratio(flow_id,
-			p_fsm->ir_ratio_sw_flag, p_fsm->ir_ratio_out_id);
+			p_fsm->ir_ratio_ctrl, p_fsm->ir_ratio_out_id);
 	}
 
 	return ret;
 }
+#endif
 
 /**
  * @NO{S08E01C03I}
@@ -1268,6 +1389,27 @@ int32_t isp_calib_flag_init(uint32_t hw_id, uint32_t slot_id)
 	}
 	return ret;
 }
+
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+void isp_calib_reload_all(acamera_isp_ctx_ptr_t acamera_isp_ctx_ptr)
+{
+	acamera_fsmgr_t *p_fsmgr = &acamera_isp_ctx_ptr->fsmgr;
+	if (p_fsmgr->sensor_fsm.reload_calib == 1u) {
+		// reload calib from iq to isp
+		acamera_calib_mgr_clear_flag(acamera_isp_ctx_ptr->hw_id, acamera_isp_ctx_ptr->slot_id);
+		// reload calib from isp to cdma
+		(void)isp_calib_flag_init(acamera_isp_ctx_ptr->hw_id, acamera_isp_ctx_ptr->slot_id);
+		acamera_fsmgr_raise_event(&acamera_isp_ctx_ptr->fsmgr, event_id_fsm_reload_calibration);
+		// update sbuf
+		sbuf_reload(&p_fsmgr->sbuf_fsm);
+		// notify 2a updata calib
+		ctrl_channel_handle_api_event(acamera_isp_ctx_ptr->hw_id, acamera_isp_ctx_ptr->slot_id,
+				CMD_IF_MODE_PASSIVE, API_EVENT_ID_CONFIG);
+		p_fsmgr->sensor_fsm.reload_calib = 0u;
+	}
+	return;
+}
+#endif
 
 /**
  * @NO{S08E01C03U}

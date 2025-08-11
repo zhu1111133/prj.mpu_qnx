@@ -11,200 +11,48 @@
  */
 
 #include "hobot_vdsp.h"
-#include "sysfs.h"
 
-#ifdef ENABLE_QNX_SMMU
-static struct smmu_client *g_vdsp_smmu = NULL;
-static int32_t vdsp_smmu_client_create()
+#define VDSP_RPMSG_RECV_TIMEOUT_DEFAULT (500)  // unit:ms
+#define VDSP_UNMAP_DELAY_DEFAULT (1000)  // unit:ms
+#define VDSP_WITH_UNMAP_DELAY (0)
+#define VDSP_NO_UNMAP_DELAY (1)
+
+struct vdsp_file_open_pdata {
+	struct file *filp;
+	struct miscdevice *miscdev;
+	struct list_head reader_list;
+	wait_queue_head_t poll_wq;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+	DECLARE_KFIFO(notification_fifo, hb_vdsp_notification_t, roundup_pow_of_two(5));
+};
+
+struct vdsp_delay_work_item {
+	struct list_head item_list_head;
+	struct vdsp_filp_info *filp_info;
+	ktime_t expire_time;
+};
+
+static struct hobot_vdsp_dev_data *g_vdsp_dev_data[VDSPMAX_IDX];
+
+static struct hobot_vdsp_dev_data* get_vdsp_dev_data(int32_t dsp_id)
 {
-	#define J6E_VDSP_BASE	0x35010000
-	#define J6E_VDSP_SIZE	0x10000
-	#define J6E_VDSP_RSV_ADDR_REG1	0x23400000
-	#define J6E_VDSP_RSV_ADDR_REG2	0x23410000
-	#define J6E_VDSP_RSV_ADDR_REG3	0x394A0000
-	#define J6E_VDSP_RSV_ADDR_REG4	0x394B0000
-	#define J6E_VDSP_RSV_ADDR_REG5	0x29f00000
-	#define J6E_VDSP_RSV_ADDR_REG6	0x290c0000
-	#define J6E_VDSP_RSV_ADDR_REG7	0x290d0000
-	#define J6E_VDSP_RSV_ADDR_REG8	0x290F0000
-	#define J6E_VDSP_RSV_ADDR_REG9	0x2a830000
-	#define J6E_VDSP_RSV_REG_LEN	0x10000
-
-	#define J6E_VDSP_RSV_PADDR_MEM1	0x08000000
-	#define J6E_VDSP_RSV_VADDR_MEM1	0x08000000
-	#define J6E_VDSP_RSV_LEN_MEM1	0x90000
-	#define J6E_VDSP_RSV_PADDR_MEM2	0xB0000000
-	#define J6E_VDSP_RSV_VADDR_MEM2	0xF0000000
-	#define J6E_VDSP_RSV_LEN_MEM2	0x04000000
-	#define J6E_VDSP_RSV_PADDR_MEM3	0xB5600000
-	#define J6E_VDSP_RSV_VADDR_MEM3	0xB5600000
-	#define J6E_VDSP_RSV_LEN_MEM3	0x00A00000
-	int ret = 0;
-	uint64_t vdsp_smmu_client_dev_info[][2] = {
-		{J6E_VDSP_BASE, J6E_VDSP_SIZE},
-	};
-	struct smmu_fixed_map_entry vdsp_fixed_entry[] = {
-		{
-			.fixed_vaddr = J6E_VDSP_RSV_ADDR_REG3,
-			.fixed_paddr = J6E_VDSP_RSV_ADDR_REG3,
-			.mapping_len = J6E_VDSP_RSV_REG_LEN,
-			.iommu_port = IOMMU_READ | IOMMU_WRITE | IOMMU_MMIO,
-		},
-		{
-			.fixed_vaddr = J6E_VDSP_RSV_ADDR_REG4,
-			.fixed_paddr = J6E_VDSP_RSV_ADDR_REG4,
-			.mapping_len = J6E_VDSP_RSV_REG_LEN,
-			.iommu_port = IOMMU_READ | IOMMU_WRITE | IOMMU_MMIO,
-		},
-		{
-			.fixed_vaddr = J6E_VDSP_RSV_ADDR_REG5,
-			.fixed_paddr = J6E_VDSP_RSV_ADDR_REG5,
-			.mapping_len = J6E_VDSP_RSV_REG_LEN,
-			.iommu_port = IOMMU_READ | IOMMU_WRITE | IOMMU_MMIO,
-		},
-		{
-			.fixed_vaddr = J6E_VDSP_RSV_ADDR_REG6,
-			.fixed_paddr = J6E_VDSP_RSV_ADDR_REG6,
-			.mapping_len = J6E_VDSP_RSV_REG_LEN,
-			.iommu_port = IOMMU_READ | IOMMU_WRITE | IOMMU_MMIO,
-		},
-		{
-			.fixed_vaddr = J6E_VDSP_RSV_ADDR_REG7,
-			.fixed_paddr = J6E_VDSP_RSV_ADDR_REG7,
-			.mapping_len = J6E_VDSP_RSV_REG_LEN,
-			.iommu_port = IOMMU_READ | IOMMU_WRITE | IOMMU_MMIO,
-		},
-		{
-			.fixed_vaddr = J6E_VDSP_RSV_ADDR_REG8,
-			.fixed_paddr = J6E_VDSP_RSV_ADDR_REG8,
-			.mapping_len = J6E_VDSP_RSV_REG_LEN,
-			.iommu_port = IOMMU_READ | IOMMU_WRITE | IOMMU_MMIO,
-		},
-		{
-			.fixed_vaddr = J6E_VDSP_RSV_ADDR_REG9,
-			.fixed_paddr = J6E_VDSP_RSV_ADDR_REG9,
-			.mapping_len = J6E_VDSP_RSV_REG_LEN,
-			.iommu_port = IOMMU_READ | IOMMU_WRITE | IOMMU_MMIO,
-		},
-		{
-			.fixed_vaddr = J6E_VDSP_RSV_VADDR_MEM1,
-			.fixed_paddr = J6E_VDSP_RSV_PADDR_MEM1,
-			.mapping_len = J6E_VDSP_RSV_LEN_MEM1,
-			.iommu_port = IOMMU_READ | IOMMU_WRITE,
-		},
-		{
-			.fixed_vaddr = J6E_VDSP_RSV_VADDR_MEM2,
-			.fixed_paddr = J6E_VDSP_RSV_PADDR_MEM2,
-			.mapping_len = J6E_VDSP_RSV_LEN_MEM2,
-			.iommu_port = IOMMU_READ | IOMMU_WRITE,
-		},
-		{
-			.fixed_vaddr = J6E_VDSP_RSV_VADDR_MEM3,
-			.fixed_paddr = J6E_VDSP_RSV_PADDR_MEM3,
-			.mapping_len = J6E_VDSP_RSV_LEN_MEM3,
-			.iommu_port = IOMMU_READ | IOMMU_WRITE,
-		},
-	};
-
-	g_vdsp_smmu = smmu_client_create(vdsp_smmu_client_dev_info, \
-			sizeof(vdsp_smmu_client_dev_info) / sizeof(vdsp_smmu_client_dev_info[0]),
-			HOBOT_SMMU_DYNAMIC_MAPPING);
-	if (IS_ERR((void *)g_vdsp_smmu)) {
-		osal_pr_info("%s: vdsp smmu client create failed.\n", __func__);
-		return -EFAULT;
-	}
-
-	ret = g_vdsp_smmu->smmu_fixed_map(g_vdsp_smmu, vdsp_fixed_entry,
-		sizeof(vdsp_fixed_entry) / sizeof(vdsp_fixed_entry[0]));
-	if (ret < 0) {
-		osal_pr_err("%s: vdsp smmu fixed map failed, %d.\n", __func__, ret);
-		smmu_client_destroy(g_vdsp_smmu);
-		return -EFAULT;
-	}
-	return ret;
+	return g_vdsp_dev_data[dsp_id];
 }
 
-static int32_t vdsp_reserve_iova_as(int fd, uint64_t va, uint32_t len)
+static struct hobot_vdsp_dev_data* filp_2_dev_data(struct file *filp)
 {
-	uint64_t mapped_va;
-	mapped_va = (uint64_t)mmap((void *)va, len, PROT_READ, MAP_SHARED | MAP_FIXED, fd, 0);
-	if (mapped_va != va) {
-		osal_pr_err("%s:%d fail to reserve va:0x%lx, mapped_va:0x%lx\n", __func__, __LINE__, va, mapped_va);
-		return -1;
-	}
-	osal_pr_info("%s:%d fixed mapping va:0x%lx len:0x%x\n", __func__, __LINE__, va, len);
-	return 0;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	struct vdsp_file_open_pdata *pdata = (struct vdsp_file_open_pdata *)filp->private_data;
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	struct hobot_vdsp_dev_data *vdev =
+		(struct hobot_vdsp_dev_data *)container_of(pdata->miscdev, struct hobot_vdsp_dev_data, miscdev);
+
+	return vdev;
 }
 
-static int32_t vdsp_reserve_iova_all()
-{
-	int ret;
-	int fd;
-
-	ret = procmgr_ability(0, PROCMGR_AID_MAP_FIXED | PROCMGR_AOP_ALLOW | PROCMGR_ADN_ROOT | PROCMGR_AID_EOL);
-	if (ret != 0) {
-		osal_pr_err("%s:%d set PROCMGR_AID_MAP_FIXED failed, ret %d\n", __func__, __LINE__, ret);
-		return ret;
-	}
-
-	fd = open("/dev/zero", O_RDONLY);
-	if (fd < 0) {
-		osal_pr_err("fail to openn /dev/zero\n");
-		return -1;
-	}
-
-	(void)vdsp_reserve_iova_as(fd, J6E_VDSP_RSV_ADDR_REG1, J6E_VDSP_RSV_REG_LEN);
-	(void)vdsp_reserve_iova_as(fd, J6E_VDSP_RSV_ADDR_REG2, J6E_VDSP_RSV_REG_LEN);
-
-	(void)close(fd);
-
-	return 0;
-}
-
-static struct smmu_client * vdsp_get_smmu_handle(void)
-{
-	if (g_vdsp_smmu == NULL) {
-		if (vdsp_smmu_client_create()) {
-			return NULL;
-		}
-	}
-	return g_vdsp_smmu;
-}
-
-static int32_t vdsp_smmu_client_register(struct device *dev)
-{
-	if(dev->iommu == NULL) {
-		dev->iommu = osal_kzalloc(sizeof(struct dev_iommu), 0);
-		if (dev->iommu == NULL) {
-			osal_pr_err(" %s no memory left\n", __func__);
-			return -1;
-		}
-	}
-
-	dev->iommu->priv = vdsp_get_smmu_handle();
-	if (dev->iommu->priv == NULL) {
-		osal_pr_err(" %s no smmu handle found\n", __func__);
-		return -1;
-	}
-
-	return 0;
-}
-
-static int32_t vdsp_smmu_client_unregister(struct device *dev)
-{
-	struct smmu_client *p_vdsp_smmu_client;
-
-	if(dev->iommu != NULL) {
-		if (dev->iommu->priv != NULL) {
-			p_vdsp_smmu_client = (struct smmu_client *)dev->iommu->priv;
-			smmu_client_destroy(p_vdsp_smmu_client);
-		}
-		osal_kfree(dev->iommu);
-	}
-
-	return 0;
-}
-#endif
 /**
  * @NO{S05E05C01U}
  * @ASIL{B}
@@ -247,7 +95,22 @@ static struct vdsp_filp_info *vdsp_filp_info_create(struct hobot_vdsp_dev_data *
 	return vdsp_filp_data;
 }
 
-static void vdsp_ion_iommu_unmap(struct device *dev, struct ion_dma_buf_data *buf_data)
+static inline int32_t vdsp_ion_iommu_map(struct hobot_vdsp_dev_data *vdev,
+	struct device *dev, struct ion_dma_buf_data *dma,
+	struct ion_client *client, int32_t hb_fd, int32_t iommu_prot)
+{
+#if defined __QNX__
+	struct ion_handle *ion_hndl = ion_import_dma_buf_with_shareid(vdev->vdsp_ion_client, hb_fd);
+	if (IS_ERR(ion_hndl)) {
+		return -EFAULT;
+	}
+	return ion_iommu_map_ion_handle(dev, dma, client, ion_hndl, iommu_prot);
+#else
+	return ion_iommu_map_ion_fd(dev, dma, client, hb_fd, iommu_prot);
+#endif
+}
+
+static inline void vdsp_ion_iommu_unmap(struct device *dev, struct ion_dma_buf_data *buf_data)
 {
 #if defined __QNX__
 	struct ion_client *ion_client = buf_data->client;
@@ -279,13 +142,8 @@ static void vdsp_ion_iommu_unmap(struct device *dev, struct ion_dma_buf_data *bu
  * @design
  */
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
-static void vdsp_filp_info_destroy(struct kref *vdsp_kref)
+static void vdsp_filp_info_destroy(struct vdsp_filp_info *vdsp_filp_data)
 {
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-	struct vdsp_filp_info *vdsp_filp_data =
-			container_of(vdsp_kref, struct vdsp_filp_info, ref);
 	struct hobot_vdsp_dev_data *vdev = vdsp_filp_data->vdev;
 	struct vdsp_smmu_info *smmu_entry;
 	struct rb_node *nsmmu;
@@ -304,17 +162,88 @@ static void vdsp_filp_info_destroy(struct kref *vdsp_kref)
 				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
 				//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS] ## violation reason SYSSW_V_8.5_01
 				//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
-				dev_dbg(vdev->dev, "%s-%d vdsp%d fd-%d, va=0x%llx, size=0x%llx.\n", __func__, __LINE__,
-					vdev->dsp_id, smmu_entry->mem_fd, smmu_entry->mem_va, smmu_entry->mem_size);
+				dev_dbg(vdev->dev, "%s-%d vdsp%d fd-%d, va=0x%llx, size=0x%llx iova:%llx\n", __func__, __LINE__,
+					vdev->dsp_id, smmu_entry->mem_fd, smmu_entry->mem_va, smmu_entry->mem_size, smmu_entry->dmabuf.dma_addr);
 				vdsp_ion_iommu_unmap(vdev->dev, &smmu_entry->dmabuf);
 				rb_erase(&smmu_entry->smmunode, &vdsp_filp_data->vdsp_smmu_root);
 				kfree(smmu_entry);
 			}
 		}
-		rb_erase(&vdsp_filp_data->filpnode, &vdev->vdsp_filp_root);
 	}
 
 	kfree(vdsp_filp_data);
+}
+
+static size_t vdsp_list_size(const struct list_head *head)
+{
+	size_t count = 0;
+	const struct list_head *pos;
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	list_for_each(pos, head)
+		count++;
+
+	return count;
+}
+
+static struct vdsp_filp_info* vdsp_ref_to_filp_info(struct kref *vdsp_kref)
+{
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	struct vdsp_filp_info *vdsp_filp_data = container_of(vdsp_kref, struct vdsp_filp_info, ref);
+	return vdsp_filp_data;
+}
+
+static void vdsp_filp_info_cleanup(struct kref *vdsp_kref)
+{
+	struct vdsp_filp_info *vdsp_filp_data = vdsp_ref_to_filp_info(vdsp_kref);
+	vdsp_filp_info_destroy(vdsp_filp_data);
+}
+
+static void vdsp_delay_work(struct work_struct *work)
+{
+	struct delayed_work *dwork = to_delayed_work(work);
+	struct hobot_vdsp_dev_data *vdev = container_of(dwork, struct hobot_vdsp_dev_data, dwork);
+	struct vdsp_delay_work_item *work_item, *tmp_item;
+	ktime_t cur_ktime = ktime_get_boottime();
+
+	mutex_lock(&vdev->vdsp_smmu_lock);
+
+	list_for_each_entry_safe(work_item, tmp_item, &vdev->unmap_delay_list, item_list_head) {
+		if (!ktime_after(cur_ktime, work_item->expire_time)) {
+			continue;
+		}
+		list_del(&work_item->item_list_head);
+		dev_info(vdev->dev, "destroy delay(%dms) filp_info:%pK done, list_size:%ld\n",
+			vdev->unmap_delay, work_item->filp_info, vdsp_list_size(&vdev->unmap_delay_list));
+		vdsp_filp_info_destroy(work_item->filp_info);
+		kfree(work_item);
+	}
+
+	if (vdsp_list_size(&vdev->unmap_delay_list) > 0u) {
+		tmp_item = list_first_entry(&vdev->unmap_delay_list, struct vdsp_delay_work_item, item_list_head);
+		queue_delayed_work(vdev->wq, &vdev->dwork,
+			msecs_to_jiffies((unsigned int)ktime_ms_delta(tmp_item->expire_time, cur_ktime)));
+	}
+
+	mutex_unlock(&vdev->vdsp_smmu_lock);
+}
+
+static void vdsp_queue_delayed_work(
+	struct hobot_vdsp_dev_data *vdev, struct vdsp_filp_info *vdsp_filp_data)
+{
+	bool rc = false;
+	struct vdsp_delay_work_item *item = kzalloc(sizeof(*item), GFP_KERNEL);
+
+	INIT_LIST_HEAD(&item->item_list_head);
+	item->filp_info = vdsp_filp_data;
+	item->expire_time = ktime_add_ms(ktime_get_boottime(), vdev->unmap_delay);
+	list_add_tail(&item->item_list_head, &vdev->unmap_delay_list);
+
+	rc = queue_delayed_work(vdev->wq, &vdev->dwork, msecs_to_jiffies(vdev->unmap_delay));
+	dev_info(vdev->dev, "destroy delay(%dms) filp_info:%pK start, list_size:%ld, qrc:%d\n",
+		vdev->unmap_delay, item->filp_info, vdsp_list_size(&vdev->unmap_delay_list), rc);
 }
 
 /**
@@ -336,14 +265,19 @@ static void vdsp_filp_info_destroy(struct kref *vdsp_kref)
  * @callergraph
  * @design
  */
-static int32_t vdsp_filp_info_put(struct vdsp_filp_info *vdsp_filp_data)
+static int32_t vdsp_filp_info_put(struct vdsp_filp_info *vdsp_filp_data, int32_t delay_flag)
 {
 	int32_t ret = 0;
 	struct hobot_vdsp_dev_data *vdev = vdsp_filp_data->vdev;
 
-	mutex_lock(&vdev->vdsp_smmu_lock);
-	ret = kref_put(&vdsp_filp_data->ref, vdsp_filp_info_destroy);
-	mutex_unlock(&vdev->vdsp_smmu_lock);
+	// remove filpnode from vdsp_filp_root first
+	rb_erase(&vdsp_filp_data->filpnode, &vdev->vdsp_filp_root);
+
+	if ((VDSP_WITH_UNMAP_DELAY == delay_flag) && (0u != vdev->unmap_delay)) {
+		vdsp_queue_delayed_work(vdev, vdsp_filp_data);
+	} else {
+		ret = kref_put(&vdsp_filp_data->ref, vdsp_filp_info_cleanup);
+	}
 
 	return ret;
 }
@@ -691,9 +625,7 @@ static int32_t vdsp_smmu_info_put(struct vdsp_smmu_info *vdsp_smmu_data)
 static void vdsp_smmu_info_destroy_all(struct hobot_vdsp_dev_data *vdev)
 {
 	struct vdsp_filp_info *filp_entry;
-	struct vdsp_smmu_info *smmu_entry;
 	struct rb_node *nfilp;
-	struct rb_node *nsmmu;
 
 	mutex_lock(&vdev->vdsp_smmu_lock);
 
@@ -703,30 +635,7 @@ static void vdsp_smmu_info_destroy_all(struct hobot_vdsp_dev_data *vdev)
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 		filp_entry = rb_entry(nfilp, struct vdsp_filp_info, filpnode);
 		nfilp = rb_next(nfilp);
-		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
-		if (!RB_EMPTY_NODE(&filp_entry->filpnode)) {
-			for (nsmmu = rb_first(&filp_entry->vdsp_smmu_root); nsmmu != NULL; ) {
-				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-				//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-				//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-				smmu_entry = rb_entry(nsmmu, struct vdsp_smmu_info, smmunode);
-				nsmmu = rb_next(nsmmu);
-				//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
-				if (!RB_EMPTY_NODE(&smmu_entry->smmunode)) {
-					//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-					//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-					dev_dbg(vdev->dev, "%s-%d vdsp%d fd-%d, va=0x%llx, size=0x%llx.\n", __func__, __LINE__,
-						vdev->dsp_id, smmu_entry->mem_fd, smmu_entry->mem_va, smmu_entry->mem_size);
-					vdsp_ion_iommu_unmap(vdev->dev, &smmu_entry->dmabuf);
-					rb_erase(&smmu_entry->smmunode, &filp_entry->vdsp_smmu_root);
-					kfree(smmu_entry);
-				}
-			}
-			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-			dev_dbg(vdev->dev, "%s-%d vdsp%d rb_erase & kfree.\n", __func__, __LINE__, vdev->dsp_id);
-			rb_erase(&filp_entry->filpnode, &vdev->vdsp_filp_root);
-			kfree(filp_entry);
-		}
+		vdsp_filp_info_put(filp_entry, VDSP_NO_UNMAP_DELAY);
 	}
 
 	mutex_unlock(&vdev->vdsp_smmu_lock);
@@ -759,12 +668,7 @@ static int32_t vdsp_smmu_map_ionfd(struct file *filp,
 	int32_t fdmem, uint64_t va, uint64_t size, uint64_t *smmuiova)
 {
 	int32_t ret = 0;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-	struct hobot_vdsp_dev_data *vdev =
-		(struct hobot_vdsp_dev_data *)container_of(filp->private_data,
-		struct hobot_vdsp_dev_data, miscdev);
+	struct hobot_vdsp_dev_data *vdev = filp_2_dev_data(filp);
 	struct vdsp_filp_info *vdsp_filp_data;
 	struct vdsp_smmu_info *vdsp_smmu_data;
 	int32_t vdsp_id = vdev->dsp_id;
@@ -790,18 +694,8 @@ static int32_t vdsp_smmu_map_ionfd(struct file *filp,
 	}
 	pdmabuf = &vdsp_smmu_data->dmabuf;
 
-#if defined __QNX__
-	struct ion_handle *ion_hndl = ion_import_dma_buf_with_shareid(vdev->vdsp_ion_client, fdmem);
-	if (IS_ERR(ion_hndl)) {
-		return -EFAULT;
-	}
-	ret = ion_iommu_map_ion_handle(
-		pdev, pdmabuf, vdev->vdsp_ion_client, ion_hndl, IOMMU_WRITE | IOMMU_READ);
-#else
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-	ret = ion_iommu_map_ion_fd(pdev,
-		pdmabuf, vdev->vdsp_ion_client, fdmem, IOMMU_WRITE | IOMMU_READ);
-#endif
+	ret = vdsp_ion_iommu_map(
+		vdev, pdev, pdmabuf, vdev->vdsp_ion_client, fdmem, IOMMU_WRITE | IOMMU_READ);
 	if (ret < 0) {
 		kfree((void *)vdsp_smmu_data);
 		mutex_unlock(plock);
@@ -821,9 +715,8 @@ static int32_t vdsp_smmu_map_ionfd(struct file *filp,
 	*smmuiova = pdmabuf->dma_addr;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	dev_dbg(pdev, "%s-%d vdsp%d fdmem-%d, va=0x%llx, size=0x%llx smmuiova=0x%llx dma_addr=0x%llx.\n",
-		__func__, __LINE__, vdsp_id, fdmem, (uint64_t)va, size, *smmuiova,
-		pdmabuf->dma_addr);
+	dev_dbg(pdev, "%s-%d vdsp%d fdmem-%d, va=0x%llx, size=0x%llx iova=0x%llx.\n",
+		__func__, __LINE__, vdsp_id, fdmem, (uint64_t)va, size, *smmuiova);
 
 	mutex_unlock(plock);
 
@@ -856,12 +749,7 @@ static int32_t vdsp_smmu_unmap_ionfd(struct file *filp,
     int32_t fdmem, uint64_t va, uint64_t size)
 {
 	int32_t ret = 0;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-	struct hobot_vdsp_dev_data *vdev =
-		(struct hobot_vdsp_dev_data *)container_of(filp->private_data,
-		struct hobot_vdsp_dev_data, miscdev);
+	struct hobot_vdsp_dev_data *vdev = filp_2_dev_data(filp);
 	struct vdsp_filp_info *vdsp_filp_data;
 	struct vdsp_smmu_info *vdsp_smmu_data;
 	int32_t vdsp_id = vdev->dsp_id;
@@ -888,11 +776,16 @@ static int32_t vdsp_smmu_unmap_ionfd(struct file *filp,
 		|| (va != vdsp_smmu_data->mem_va)
 		|| (size != vdsp_smmu_data->mem_size)) {
 		mutex_unlock(plock);
-		dev_err(pdev, "vdsp%d Failed to match input(%d, 0x%lx, 0x%lx) <-> expect(%d, 0x%lx, 0x%lx)\n",
+		dev_err(pdev, "vdsp%d Failed to match input(%d, 0x%llx, 0x%llx) <-> expect(%d, 0x%llx, 0x%llx)\n",
 			vdsp_id, fdmem, va, size, vdsp_smmu_data->mem_fd,
 			vdsp_smmu_data->mem_va, vdsp_smmu_data->mem_size);
 		return -EINVAL;
 	}
+
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+	dev_dbg(pdev, "%s-%d vdsp%d fdmem-%d, va=0x%llx, size=0x%llx iova=0x%llx\n",
+		__func__, __LINE__, vdsp_id, fdmem, (uint64_t)va, size, vdsp_smmu_data->dmabuf.dma_addr);
 
 	vdsp_ion_iommu_unmap(pdev, &vdsp_smmu_data->dmabuf);
 
@@ -930,21 +823,7 @@ static int32_t vdsp_smmu_init(struct hobot_vdsp_dev_data *vdev)
 {
 	char str_ionc[VDSP_PATH_BUF_SIZE] = {0};
 	struct ion_device *local_hb_ion_dev;
-#ifdef ENABLE_QNX_SMMU
-	int32_t ret = 0;
 
-	ret = vdsp_reserve_iova_all();
-	if (ret != 0) {
-		dev_err(vdev->dev, "%s: vdsp reserve iova failed ret:%d\n", __func__, ret);
-		return -EFAULT;
-	}
-
-	ret = vdsp_smmu_client_register(vdev->dev);
-	if (ret != 0) {
-		dev_err(vdev->dev, "%s: vdsp register smmu client failed\n", __func__);
-		return -EFAULT;
-	}
-#endif
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (dma_set_coherent_mask(vdev->dev, DMA_BIT_MASK(32))) {
 		dev_err(vdev->dev, "%s: vdsp%d DMA mask 32bit fail.\n", __func__, vdev->dsp_id);
@@ -960,13 +839,7 @@ static int32_t vdsp_smmu_init(struct hobot_vdsp_dev_data *vdev)
 		dev_err(vdev->dev, "%s: vdsp%d create ion client failed!!\n", __func__, vdev->dsp_id);
 		return -ENOMEM;
 	}
-#ifdef ENABLE_QNX_SMMU
-	vdev->vdsp_ion_client->smmu = vdsp_get_smmu_handle();
-	if (vdev->vdsp_ion_client->smmu == NULL) {
-		dev_err(vdev->dev, "%s: No vdsp ion smmu handle found\n", __func__);
-		return -EFAULT;
-	}
-#endif
+
 	vdev->vdsp_filp_root = RB_ROOT;
 	mutex_init(&vdev->vdsp_smmu_lock);
 
@@ -996,7 +869,37 @@ static void vdsp_smmu_deinit(struct hobot_vdsp_dev_data *vdev)
 	vdsp_smmu_info_destroy_all(vdev);
 	ion_client_destroy(vdev->vdsp_ion_client);
 	mutex_destroy(&vdev->vdsp_smmu_lock);
-	vdsp_smmu_client_unregister(vdev->dev);
+}
+
+static int32_t vdsp_poll_notifier(int32_t dsp_id, struct hb_vdsp_notification *notification)
+{
+	struct hobot_vdsp_dev_data* vdev = get_vdsp_dev_data(dsp_id);
+	struct vdsp_file_open_pdata *pdata;
+
+	dev_info(vdev->dev, "vdsp%d notification type %s(%d)\n",
+		 dsp_id, hobot_remoteproc_vdsp_notification_str(notification), notification->type);
+
+	mutex_lock(&vdev->vdsp_smmu_lock);
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	list_for_each_entry(pdata, &vdev->readers, reader_list) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+		//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+		//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
+		kfifo_in(&pdata->notification_fifo, notification, 1);
+#if defined __QNX__
+		vdsp_dev_notify_trigger(pdata->filp);
+#else
+		wake_up_interruptible(&pdata->poll_wq);
+#endif
+	}
+
+	mutex_unlock(&vdev->vdsp_smmu_lock);
+
+	return 0;
 }
 
 /**
@@ -1019,6 +922,7 @@ static void vdsp_smmu_deinit(struct hobot_vdsp_dev_data *vdev)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int vdsp_char_open(struct inode *filinode, struct file *filp)
 {
 	int32_t ret = 0;
@@ -1058,23 +962,47 @@ static int vdsp_char_open(struct inode *filinode, struct file *filp)
 		return -EFAULT;
 	}
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS] ## violation reason SYSSW_V_10.8_01
+	struct vdsp_file_open_pdata *dev_data = kzalloc(sizeof(*dev_data), GFP_KERNEL);
+	if (NULL != dev_data) {
+		dev_data->filp = filp;
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		dev_data->miscdev = (struct miscdevice *)filp->private_data;
+		filp->private_data = dev_data;
+		//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+		INIT_KFIFO(dev_data->notification_fifo);
+		init_waitqueue_head(&dev_data->poll_wq);
+		INIT_LIST_HEAD(&dev_data->reader_list);
+		list_add_tail(&dev_data->reader_list, &vdev->readers);
+	} else {
+		(void)vdsp_filp_info_put(vdsp_filp_data, VDSP_NO_UNMAP_DELAY);
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		kfree((void *)vdsp_filp_data);
+		ret = -ENOMEM;
+	}
+
 	mutex_unlock(&vdev->vdsp_smmu_lock);
 
-	return 0;
+	return ret;
 }
 
 static int vdsp_char_release(struct inode *filinode, struct file *filp)
 {
 	int32_t ret = 0;
+
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-	struct hobot_vdsp_dev_data *vdev =
-		(struct hobot_vdsp_dev_data *)container_of(filp->private_data,
-		struct hobot_vdsp_dev_data, miscdev);
+	struct vdsp_file_open_pdata *pdata = (struct vdsp_file_open_pdata *)filp->private_data;
+	struct hobot_vdsp_dev_data *vdev = filp_2_dev_data(filp);
 	struct vdsp_filp_info *vdsp_filp_data;
 
 	mutex_lock(&vdev->vdsp_smmu_lock);
+
+	list_del(&pdata->reader_list);
+	kfree(filp->private_data);
 
 	vdsp_filp_data = vdsp_filp_info_lookup(vdev, filp);
 	if (IS_ERR_OR_NULL(vdsp_filp_data)) {
@@ -1082,15 +1010,16 @@ static int vdsp_char_release(struct inode *filinode, struct file *filp)
 		dev_err(vdev->dev, "vdsp%d Failed to lookup filp rbtree.\n", vdev->dsp_id);
 		return -EINVAL;
 	}
-	mutex_unlock(&vdev->vdsp_smmu_lock);
 
-	ret = vdsp_filp_info_put(vdsp_filp_data);
+	ret = vdsp_filp_info_put(vdsp_filp_data, VDSP_WITH_UNMAP_DELAY);
 	if (ret < 0) {
 		dev_err(vdev->dev, "vdsp%d Failed to destroy filp info\n", vdev->dsp_id);
-		return -EFAULT;
+		ret = -EFAULT;
 	}
 
-	return 0;
+	mutex_unlock(&vdev->vdsp_smmu_lock);
+
+	return ret;
 }
 
 /**
@@ -1103,7 +1032,7 @@ static int vdsp_char_release(struct inode *filinode, struct file *filp)
  * @param[in] length: length of buffer
  * @param[in] offset: read offset
  *
- * @retval "0": succeed
+ * @retval ">=0": succeed
  * @retval <0: failed
  *
  * @data_read None
@@ -1118,7 +1047,21 @@ static int vdsp_char_release(struct inode *filinode, struct file *filp)
 static ssize_t vdsp_char_read(struct file *filp,
 	char __user *buffer, size_t length, loff_t *offset)
 {
-	return 0;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
+	struct vdsp_file_open_pdata *pdata = (struct vdsp_file_open_pdata *)filp->private_data;
+	uint32_t copied = 0;
+	uint32_t copy_size = (uint32_t)sizeof(hb_vdsp_notification_t);
+
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	int err = kfifo_to_user(&pdata->notification_fifo, buffer, copy_size, &copied);
+	if (err < 0 || copied != copy_size) {
+		return err;
+	}
+	return (ssize_t)copied;
 }
 
 /**
@@ -1171,28 +1114,16 @@ static ssize_t vdsp_char_write(struct file *filp,
  */
 static unsigned int vdsp_char_poll(struct file *filp, poll_table *wait)
 {
-	int32_t ret = 0;
-	uint32_t mask = 0;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-	struct hobot_vdsp_dev_data *vdev =
-		(struct hobot_vdsp_dev_data *)container_of(filp->private_data,
-		struct hobot_vdsp_dev_data, miscdev);
+	struct vdsp_file_open_pdata *pdata = (struct vdsp_file_open_pdata *)filp->private_data;
+	uint32_t mask = 0;
 
-	poll_wait(filp, &vdev->poll_wait, wait);
+	poll_wait(filp, &pdata->poll_wq, wait);
 
-	ret = hobot_vdsp_char_async_boot_work_done(vdev->dsp_id);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-	dev_dbg(vdev->dev, "vdsp%d get async boot work done=%d\n", vdev->dsp_id, ret);
-	if (1 == ret) {
+	if (!kfifo_is_empty(&pdata->notification_fifo)) {
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-		mask |= POLLIN | POLLRDNORM;
-	} else if (POLLERR == ret) {
-		mask = POLLERR;
-	} else {
-		mask = 0;
+		mask = (POLLIN | POLLRDNORM);
 	}
 
 	return mask;
@@ -1219,26 +1150,7 @@ static unsigned int vdsp_char_poll(struct file *filp, poll_table *wait)
  */
 static void vdsp_char_wake_up_poll(struct work_struct *work)
 {
-	int32_t ret = 0;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-	struct hobot_vdsp_dev_data *vdev =
-		container_of(work, struct hobot_vdsp_dev_data, work_poll);
-
-	if (IS_ERR_OR_NULL(vdev)) {
-		pr_err("%s, hobot_vdsp_dev_data is NULL\n", __func__);
-		return ;
-	}
-
-	//wait vdsp boot async work here
-	(void)hobot_vdsp_char_wait_async_boot_work(vdev->dsp_id);
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-	dev_dbg(vdev->dev, "vdsp%d wait async boot work return = %d\n", vdev->dsp_id, ret);
-
-	wake_up_interruptible(&vdev->poll_wait);
-
-	return ;
+	return;
 }
 
 /**
@@ -1267,12 +1179,7 @@ static long vdsp_char_ioctl(struct file *filp, unsigned int cmd,
 	long unsigned int arg)
 {
 	int32_t ret = 0;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-	struct hobot_vdsp_dev_data *vdev =
-		(struct hobot_vdsp_dev_data *)container_of(filp->private_data,
-		struct hobot_vdsp_dev_data, miscdev);
+	struct hobot_vdsp_dev_data *vdev = filp_2_dev_data(filp);
 
 	union {
 		struct vdsp_info_version_data version_info;
@@ -1311,12 +1218,16 @@ static long vdsp_char_ioctl(struct file *filp, unsigned int cmd,
 	{
 		(void)memset(vdev->vpathname, 0x00, VDSP_PATHNAME_BUF_SIZE);
 		if (data.ctl_info.pathnamelen > 0) {
+#if defined __QNX__
+			(void)strncpy(vdev->vpathname, data.ctl_info.pathname, data.ctl_info.pathnamelen);
+#else
 			if (copy_from_user(vdev->vpathname, (void __user *)data.ctl_info.pathname,
 				(uint32_t)data.ctl_info.pathnamelen)) {
 				//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 				dev_err(vdev->dev, "%s: vdsp%d copy_from_user failed", __func__, vdev->dsp_id);
 				return -EFAULT;
 			}
+#endif
 		}
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
@@ -1324,7 +1235,7 @@ static long vdsp_char_ioctl(struct file *filp, unsigned int cmd,
 			__func__, __LINE__, vdev->dsp_id, data.ctl_info.timeout,
 			vdev->vpathname, data.ctl_info.pathnamelen);
 		if (VDSP_BOOT_MODE_ASYNC == data.ctl_info.timeout) {
-			queue_work(vdev->wq_poll, &(vdev->work_poll));
+			queue_work(vdev->wq, &(vdev->work_poll));
 		}
 
 		ret = hobot_remoteproc_boot_vdsp(data.ctl_info.dsp_id,
@@ -1337,10 +1248,14 @@ static long vdsp_char_ioctl(struct file *filp, unsigned int cmd,
 	case VDSP_IOCTL_SET_FIRMWARE_PATH:
 	{
 		(void)memset(vdev->vpathname, 0x00, VDSP_PATHNAME_BUF_SIZE);
+#if defined __QNX__
+		(void)strncpy(vdev->vpathname, data.ctl_info.pathname, data.ctl_info.pathnamelen);
+#else
 		if (copy_from_user(vdev->vpathname, (void __user *)data.ctl_info.pathname, (uint32_t)data.ctl_info.pathnamelen)) {
 			dev_err(vdev->dev, "%s: vdsp%d copy_from_user failed", __func__, vdev->dsp_id);
 			return -EFAULT;
 		}
+#endif
 		ret = hb_rproc_set_vdsp_fwpath(data.ctl_info.dsp_id, vdev->vpathname);
 		break;
 	}
@@ -1350,10 +1265,14 @@ static long vdsp_char_ioctl(struct file *filp, unsigned int cmd,
 	case VDSP_IOCTL_SET_FIRMWARE_NAME:
 	{
 		(void)memset(vdev->vpathname, 0x00, VDSP_PATHNAME_BUF_SIZE);
+#if defined __QNX__
+		(void)strncpy(vdev->vpathname, data.ctl_info.pathname, data.ctl_info.pathnamelen);
+#else
 		if (copy_from_user(vdev->vpathname, (void __user *)data.ctl_info.pathname, (uint32_t)data.ctl_info.pathnamelen)) {
 			dev_err(vdev->dev, "%s: vdsp%d copy_from_user failed", __func__, vdev->dsp_id);
 			return -EFAULT;
 		}
+#endif
 		ret = hb_rproc_set_vdsp_fwname(data.ctl_info.dsp_id, vdev->vpathname);
 		break;
 	}
@@ -1362,8 +1281,7 @@ static long vdsp_char_ioctl(struct file *filp, unsigned int cmd,
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	case VDSP_IOCTL_GET_VDSP_STATUS:
 	{
-		ret = hobot_remoteproc_get_vdsp_status(data.ctl_info.dsp_id,
-			&data.ctl_info.status);
+		ret = vdsp_get_status_from_core(vdev, &data.ctl_info.status);
 		if (0 == ret) {
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
@@ -1487,13 +1405,13 @@ static long vdsp_char_ioctl(struct file *filp, unsigned int cmd,
 		break;
 	}
 	default:
-		dev_err(vdev->dev, "%s: vdsp%d invalid ioctl cmd %d\n", __func__, vdev->dsp_id, cmd);
+		dev_err(vdev->dev, "%s: vdsp%d invalid ioctl cmd:0x%x\n", __func__, vdev->dsp_id, cmd);
 		ret = -EINVAL;
 		break;
 	}
 
 	if (ret < 0) {
-		dev_err(vdev->dev, "%s: vdsp%d cmd %d execute error, ret =%d\n",
+		dev_err(vdev->dev, "%s: vdsp%d cmd:0x%x execute error, ret=%d\n",
 			__func__, vdev->dsp_id, cmd, ret);
 		return -EFAULT;
 	}
@@ -1546,9 +1464,24 @@ static int32_t vdsp_state_init(struct hobot_vdsp_dev_data *vdev)
 	vdev->vdsp_state.loglevel = INFO_TYPE_LEVEL;
 	vdev->vdsp_state.is_trace_on = 0;
 	vdev->vdsp_state.uart_switch = 1;
+	vdev->rpmsg_recv_timeout = VDSP_RPMSG_RECV_TIMEOUT_DEFAULT;
+
+	vdev->unmap_delay = VDSP_UNMAP_DELAY_DEFAULT;
+	INIT_LIST_HEAD(&vdev->unmap_delay_list);
 
 	return 0;
 }
+
+#ifdef CONFIG_HOBOT_VDSP_STL
+static uint16_t vdsp_get_stl_module_id(struct hobot_vdsp_dev_data *pdata)
+{
+	if (NULL == pdata) {
+		pr_err("vdsp cannot get stl module id with null pdata\n");
+		return (uint16_t)ModuleId_Invalid;
+	}
+	return (0 == pdata->dsp_id) ? (uint16_t)ModuleId_Vdsp0 : (uint16_t)ModuleId_Vdsp1;
+}
+#endif
 
 static const struct of_device_id hobot_vdsp_dt_ids[] = {
 	{ .compatible = "hobot,vdsp0", },
@@ -1575,19 +1508,16 @@ static const struct of_device_id hobot_vdsp_dt_ids[] = {
  * @callergraph
  * @design
  */
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_05
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t hobot_vdsp_probe(struct platform_device *pdev)
 {
 	int32_t ret = 0;
-	char str_poll_wq[VDSP_PATH_BUF_SIZE] = {0};
+	char wq_name[VDSP_PATH_BUF_SIZE] = {0};
 	const struct of_device_id *device_id = NULL;
 	struct hobot_vdsp_dev_data *pdata = NULL;
 
 	dev_info(&pdev->dev, "%s start\n", __func__);
-
-#ifdef CONFIG_HOBOT_VDSP_STL
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	(void)diag_report_probe_sta(ModuleId_Vdsp0, MODULE_STATE_BEGIN);
-#endif
 
 	device_id = of_match_device(hobot_vdsp_dt_ids, &pdev->dev);
 	if (NULL == device_id) {
@@ -1621,6 +1551,11 @@ static int32_t hobot_vdsp_probe(struct platform_device *pdev)
 	}
 	platform_set_drvdata(pdev, pdata);
 	pdata->dev = &pdev->dev;
+
+#ifdef CONFIG_HOBOT_VDSP_STL
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+	(void)diag_report_probe_sta(vdsp_get_stl_module_id(pdata), MODULE_STATE_BEGIN);
+#endif
 
 	ret = vdsp_smmu_init(pdata);
 	if (ret < 0) {
@@ -1656,12 +1591,15 @@ static int32_t hobot_vdsp_probe(struct platform_device *pdev)
 	init_waitqueue_head(&pdata->poll_wait);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	INIT_WORK(&(pdata->work_poll), vdsp_char_wake_up_poll);
-
-	snprintf(str_poll_wq, sizeof(str_poll_wq), "vdsp%d_wq_poll", pdata->dsp_id);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-	pdata->wq_poll = create_singlethread_workqueue(str_poll_wq);
-	if (NULL == pdata->wq_poll) {
-		dev_err(&pdev->dev, "vdsp%d create_singlethread_workqueue %s error\n", pdata->dsp_id, str_poll_wq);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	INIT_DELAYED_WORK(&(pdata->dwork), vdsp_delay_work);
+
+	snprintf(wq_name, sizeof(wq_name), "vdsp%d_wq", pdata->dsp_id);
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	pdata->wq = create_singlethread_workqueue(wq_name);
+	if (NULL == pdata->wq) {
+		dev_err(&pdev->dev, "vdsp%d create_singlethread_workqueue %s error\n", pdata->dsp_id, wq_name);
 		vdsp_smmu_deinit(pdata);
 		misc_deregister(&pdata->miscdev);
 		kfree(pdata->vpathname);
@@ -1671,9 +1609,13 @@ static int32_t hobot_vdsp_probe(struct platform_device *pdev)
 
 	vdsp_state_init(pdata);
 
+	g_vdsp_dev_data[pdata->dsp_id] = pdata;
+	INIT_LIST_HEAD(&pdata->readers);
+	(void)hobot_remoteproc_set_notifier(pdata->dsp_id, vdsp_poll_notifier);
+
 #ifdef CONFIG_HOBOT_VDSP_STL
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	(void)diag_report_probe_sta(ModuleId_Vdsp0, MODULE_STATE_END);
+	(void)diag_report_probe_sta(vdsp_get_stl_module_id(pdata), MODULE_STATE_END);
 #endif
 
 	dev_info(&pdev->dev, "%s vdsp%d Registered successfully\n", __func__, pdata->dsp_id);
@@ -1710,14 +1652,14 @@ static int32_t hobot_vdsp_suspend(struct device *dev)
 
 #ifdef CONFIG_HOBOT_VDSP_STL
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	(void)diag_report_suspend_sta(ModuleId_Vdsp0, MODULE_STATE_BEGIN);
+	(void)diag_report_suspend_sta(vdsp_get_stl_module_id(pdata), MODULE_STATE_BEGIN);
 #endif
 
 	dev_info(dev, "%s vdsp%d\n", __func__, pdata->dsp_id);
 
 #ifdef CONFIG_HOBOT_VDSP_STL
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	(void)diag_report_suspend_sta(ModuleId_Vdsp0, MODULE_STATE_END);
+	(void)diag_report_suspend_sta(vdsp_get_stl_module_id(pdata), MODULE_STATE_END);
 #endif
 
 	return ret;
@@ -1751,14 +1693,14 @@ static int32_t hobot_vdsp_resume(struct device *dev)
 
 #ifdef CONFIG_HOBOT_VDSP_STL
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	(void)diag_report_resume_sta(ModuleId_Vdsp0, MODULE_STATE_BEGIN);
+	(void)diag_report_resume_sta(vdsp_get_stl_module_id(pdata), MODULE_STATE_BEGIN);
 #endif
 
 	dev_info(dev, "%s vdsp%d\n", __func__, pdata->dsp_id);
 
 #ifdef CONFIG_HOBOT_VDSP_STL
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	(void)diag_report_resume_sta(ModuleId_Vdsp0, MODULE_STATE_END);
+	(void)diag_report_resume_sta(vdsp_get_stl_module_id(pdata), MODULE_STATE_END);
 #endif
 
 	return ret;
@@ -1794,39 +1736,46 @@ static int32_t hobot_vdsp_remove(struct platform_device *pdev)
 	struct hobot_vdsp_dev_data *pdata =
 		(struct hobot_vdsp_dev_data *)dev_get_drvdata(&pdev->dev);
 
+	(void)hobot_remoteproc_set_notifier(pdata->dsp_id, NULL);
+
 #ifdef CONFIG_HOBOT_VDSP_STL
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	(void)diag_report_remove_sta(ModuleId_Vdsp0, MODULE_STATE_BEGIN);
+	(void)diag_report_remove_sta(vdsp_get_stl_module_id(pdata), MODULE_STATE_BEGIN);
 #endif
 
 	dev_info(pdata->dev, "%s vdsp%d\n", __func__, pdata->dsp_id);
 
-	destroy_workqueue(pdata->wq_poll);
+	destroy_workqueue(pdata->wq);
 	misc_deregister(&pdata->miscdev);
 	vdsp_smmu_deinit(pdata);
+
+	#ifdef CONFIG_HOBOT_VDSP_STL
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+		(void)diag_report_remove_sta(vdsp_get_stl_module_id(pdata), MODULE_STATE_END);
+	#endif
+
 	kfree(pdata->vpathname);
 	kfree(pdata);
-
-#ifdef CONFIG_HOBOT_VDSP_STL
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	(void)diag_report_remove_sta(ModuleId_Vdsp0, MODULE_STATE_END);
-#endif
 
 	return 0;
 }
 
-#if defined __linux__
-static struct platform_driver hobot_vdsp_driver = {
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+struct platform_driver hobot_vdsp_driver = {
 	.driver = {
 		.owner = THIS_MODULE,
 		.name = "hobot-vdsp",
 		.of_match_table = hobot_vdsp_dt_ids,
+#if defined __linux__
 		.pm	= &hobot_vdsp_pm_ops,
+#endif
 	},
 	.probe = hobot_vdsp_probe,
 	.remove = hobot_vdsp_remove,
 };
 
+#if defined __linux__
 /**
  * @NO{S05E05C01U}
  * @ASIL{B}
@@ -1893,37 +1842,4 @@ module_exit(hobot_vdsp_exit);
 MODULE_VERSION(HB_VDSP_DRIVER_VERSION_STR);
 MODULE_DESCRIPTION("Hobot VDSP Acore Drivers");
 MODULE_LICENSE("GPL");
-#else
-
-int32_t vdsp_char_open_warpper(struct file *filp)
-{
-	return vdsp_char_open(NULL, filp);
-}
-
-int vdsp_char_release_warpper(struct inode *filinode, struct file *filp)
-{
-	return vdsp_char_release(NULL, filp);
-}
-
-long vdsp_char_ioctl_warpper(
-	struct file *filp, unsigned int cmd, long unsigned int arg)
-{
-	return vdsp_char_ioctl(filp, cmd, arg);
-}
-
-int32_t hobot_vdsp_probe_warpper(struct platform_device *pdev)
-{
-	return hobot_vdsp_probe(pdev);
-}
-
-int32_t hobot_vdsp_remove_warpper(struct platform_device *pdev)
-{
-	return hobot_vdsp_remove(pdev);
-}
-
-unsigned int vdsp_char_poll_warpper(struct file *filp, poll_table *wait)
-{
-	return vdsp_char_poll(filp, wait);
-}
-
 #endif

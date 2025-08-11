@@ -19,11 +19,12 @@
 
 #include "mipi_comm_cdphy.h"
 #include "mipi_common.h"
-#ifdef CONFIG_ARCH_HOBOT_PLAT_FPGA
-#include "mipi_rx_cdphy_reg_v7.04a_pre1.h"
-#else
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 #include "mipi_rx_cdphy_reg_v7.07b.h"
+#else
+#include "mipi_rx_cdphy_reg_v7.08a.h"  //j6p
 #endif
+
 #include "../hobot_mipi_phy_ops.h"
 
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
@@ -103,7 +104,7 @@ int32_t mipi_rx_cdphy_dphy_initialize(uint8_t id, uint8_t rx_id, void *regbase, 
 /**
  * @brief  Initialize the rx  cdphy updata param mutex lock.
  */
-void mipi_rx_cdphy_lock_init();
+void mipi_rx_cdphy_lock_init(void);
 
 /**
  * @brief mipi_rx_cdphy_cphy_initialize, phy init function pointer, support DPHY, CDPHY-DPHY, CDPHY-CPHY

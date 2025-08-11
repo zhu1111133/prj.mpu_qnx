@@ -52,6 +52,7 @@
 #ifndef VERSION
 #define VERSION		"0.0.1"
 #endif
+#define HB_CAM_PIPELINE_MAX 24u
 
 /**
  * global variables
@@ -65,7 +66,7 @@ int32_t vflow_pipe = 0;
 int32_t vflow_mask = 0;
 int32_t vflow_tbit = 0;
 int32_t vflow_type = (0x1 << HB_VIO_CIM_RAW_DATA);
-int32_t vflow_type_pipe[HB_VIO_PIPELINE_MAX] = { 0 };
+int32_t vflow_type_pipe[HB_CAM_PIPELINE_MAX] = { 0 };
 int32_t vflow_timeout = 0;
 int32_t vflow_dump = 0;
 int32_t vflow_dmax = 0;
@@ -165,7 +166,7 @@ const char *vio_filetypes[HB_VIO_DATA_TYPE_MAX] = {
 	"emb",
 	"einfo",
 };
-vflow_work_t vflow_works[HB_VIO_PIPELINE_MAX][HB_VIO_DATA_TYPE_MAX] = { 0 };
+vflow_work_t vflow_works[HB_CAM_PIPELINE_MAX][HB_VIO_DATA_TYPE_MAX] = { 0 };
 typedef union vflow_data_s {
 	hb_vio_buffer_t vio_buf;
 	pym_buffer_v3_t pym_v3_buf;
@@ -291,8 +292,8 @@ static void parse_opts(int32_t argc, char *argv[])
 				s_pipe = strtol(&p_pipe[1], &p_next, 0);
 				if ((p_next != NULL) && (*p_next == '-')) {
 					e_pipe = strtol(&p_next[1], NULL, 0);
-					if ((e_pipe == 0) || (e_pipe >= (int32_t)HB_VIO_PIPELINE_MAX))
-						e_pipe = HB_VIO_PIPELINE_MAX - 1;
+					if ((e_pipe == 0) || (e_pipe >= (int32_t)HB_CAM_PIPELINE_MAX))
+						e_pipe = HB_CAM_PIPELINE_MAX - 1;
 				} else {
 					e_pipe = s_pipe;
 				}
@@ -430,14 +431,14 @@ static int32_t vflow_pipe_type_isenable(int32_t pipe, int32_t type)
 	if (pipe < 0) {
 		if (vflow_type != 0)
 			return 1;
-		for (i = 0; i < (int32_t)HB_VIO_PIPELINE_MAX; i++) {
+		for (i = 0; i < (int32_t)HB_CAM_PIPELINE_MAX; i++) {
 			if (vflow_type_pipe[i] != 0)
 				return 1;
 		}
 		return 0;
 	}
 
-	if (pipe < (int32_t)HB_VIO_PIPELINE_MAX) {
+	if (pipe < (int32_t)HB_CAM_PIPELINE_MAX) {
 		if (vflow_type_pipe[pipe] != 0)
 			return  ((vflow_type_pipe[pipe] & (0x1 << type)) != 0) ? 1 : 0;
 		else
@@ -621,8 +622,8 @@ static void vflow_mask_autoget(void)
 	 * Note: prohibition of use in app.
 	 *       only for convenient use of sample test use.
 	 **/
-	extern void* g_pipeline[HB_VIO_PIPELINE_MAX];
-	for (i = 0u; i < HB_VIO_PIPELINE_MAX; i++) {
+	extern void* g_pipeline[HB_CAM_PIPELINE_MAX];
+	for (i = 0u; i < HB_CAM_PIPELINE_MAX; i++) {
 		if (g_pipeline[i] != NULL) {
 			vflow_pipe++;
 			vflow_mask |= (0x1 << i);
@@ -663,7 +664,7 @@ static int32_t vflow_start_all(void)
 	if (vio_cfg_file == NULL)
 		return ret;
 
-	for (i = 0; i < HB_VIO_PIPELINE_MAX; i++) {
+	for (i = 0; i < HB_CAM_PIPELINE_MAX; i++) {
 		if (vflow_pipe_isvalid(i)) {
 			pr_info("hb_vio_start_pipeline(%d) ...\n", i);
 			ret = hb_vio_start_pipeline(i);
@@ -693,7 +694,7 @@ static void vflow_stop_all(void)
 	if (vio_cfg_file == NULL)
 		return;
 
-	for (i = 0; i < HB_VIO_PIPELINE_MAX; i++) {
+	for (i = 0; i < HB_CAM_PIPELINE_MAX; i++) {
 		if (vflow_pipe_isvalid(i)) {
 			pr_info("hb_vio_stop_pipeline(%d) ...\n", i);
 			(void)hb_vio_stop_pipeline(i);
@@ -1105,7 +1106,7 @@ static void *vflow_frame_thread(void *arg)
 	vflow_work_t *vfw = (vflow_work_t *)arg;
 	char tname[32];
 
-	if ((vfw == NULL) || ((uint32_t)vfw->flow_id >= HB_VIO_PIPELINE_MAX)) {
+	if ((vfw == NULL) || ((uint32_t)vfw->flow_id >= HB_CAM_PIPELINE_MAX)) {
 		return NULL;
 	}
 
@@ -1161,7 +1162,7 @@ static void vflow_run_exit(void)
 	if ((vio_cfg_file == NULL) || (!vflow_pipe_type_isenable(-1, 0)))
 		return;
 
-	for (i = 0u; i < HB_VIO_PIPELINE_MAX; i++) {
+	for (i = 0u; i < HB_CAM_PIPELINE_MAX; i++) {
 		if (!vflow_pipe_isvalid(i))
 			continue;
 		for (j = 0; j < HB_VIO_DATA_TYPE_MAX; j++) {
@@ -1193,7 +1194,7 @@ static int32_t vflow_run_init(void)
 	if ((vio_cfg_file == NULL) || (!vflow_pipe_type_isenable(-1, 0)))
 		return ret;
 
-	for (i = 0u; i < HB_VIO_PIPELINE_MAX; i++) {
+	for (i = 0u; i < HB_CAM_PIPELINE_MAX; i++) {
 		if (!vflow_pipe_isvalid(i))
 			continue;
 		for (j = 0; j < HB_VIO_DATA_TYPE_MAX; j++) {
@@ -1237,7 +1238,7 @@ static int32_t vflow_run_result(void)
 	if ((vio_cfg_file == NULL) || (!vflow_pipe_type_isenable(-1, 0)))
 		return ret;
 
-	for (i = 0u; i < HB_VIO_PIPELINE_MAX; i++) {
+	for (i = 0u; i < HB_CAM_PIPELINE_MAX; i++) {
 		if (!vflow_pipe_isvalid(i))
 			continue;
 		for (j = 0; j < HB_VIO_DATA_TYPE_MAX; j++) {

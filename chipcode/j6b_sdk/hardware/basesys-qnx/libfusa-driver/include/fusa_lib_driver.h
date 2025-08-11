@@ -36,6 +36,8 @@
 #define LIBFUSA_DRIVER_PRIORITY     60
 #define PERIODIC_FAULT_MAXINUM      5
 
+#define MAX_PAYLOAD_SIZE 16
+
 enum stl_register_status {
     STL_REGISTER_OK = 1,
     STL_REGISTER_NOT_OK
@@ -83,6 +85,22 @@ struct fusa_lib_driver_thread {
 struct func_register_qnx {
     uint16_t module_id;
     uint32_t func_null_sign;
+};
+
+
+/*
+ * diagnose event struct defintion
+ */
+struct diag_event_info {
+    uint16_t module_id;
+    uint16_t event_id;
+    struct fchm_info fchm_err;
+    uint8_t event_level;        //event priority
+    uint8_t event_status;        //event status
+    uint32_t sec;                // record occurrence_time of the event
+    uint16_t msec;
+    uint32_t event_num;
+    uint8_t payload[MAX_PAYLOAD_SIZE];
 };
 
 int32_t l2_fchm_cf_debug_port(uint16_t fchm_id);

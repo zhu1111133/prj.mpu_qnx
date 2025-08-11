@@ -130,13 +130,12 @@ static void hb_gem_free_buf(struct hb_gem_object *hb_obj)
 		return;
 	}
 
-	if (hb_obj->get_pages)
+	if (false == hb_obj->get_pages)
 		dma_free_attrs(to_dma_dev(dev), hb_obj->size, hb_obj->cookie,
 			       (dma_addr_t)hb_obj->dma_addr, hb_obj->dma_attrs);
 	else
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		put_pages(hb_obj->size >> PAGE_SHIFT, hb_obj);
-
 	kvfree(hb_obj->pages);
 }
 
@@ -144,10 +143,12 @@ static void hb_gem_free_object(struct drm_gem_object *obj)
 {
 	struct hb_gem_object *hb_obj = to_hb_gem_object(obj);
 
-	if (NULL != obj->import_attach)
+	if (NULL != obj->import_attach) {
 		drm_prime_gem_destroy(obj, hb_obj->sgt);
-	else
+		kvfree(hb_obj->pages);
+	} else {
 		hb_gem_free_buf(hb_obj);
+	}
 
 	drm_gem_object_release(obj);
 

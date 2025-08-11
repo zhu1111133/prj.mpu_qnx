@@ -1435,20 +1435,20 @@ static int32_t sensor_ovx3c_des_init(sensor_info_t *sensor_info)
 			case GAX3C:
 				ret |= hb_vin_i2c_write_reg16_data8(deserial_if->bus_num,
 						deserial_if->deserial_addr, 0x096D, 0x00);
-				/* no break */
+				do {} while (0);  /* fallthrough */
 			case PHENIX_24M_DUAL:
 			case SENSING_27M_DUAL:
 			case GAX3C_DUAL:
 				ret |= hb_vin_i2c_write_reg16_data8(deserial_if->bus_num,
 						deserial_if->deserial_addr, 0x09AD, 0x00);
-				/* no break */
+				do {} while (0);  /* fallthrough */
 			case PHENIX_24M_TRIP:
 			case SENSING_27M_TRIP:
 			case GAX3C_TRIP:
 			case SUNNY_X3C_TRIP:
 				ret |= hb_vin_i2c_write_reg16_data8(deserial_if->bus_num,
 						deserial_if->deserial_addr, 0x09ED, 0x00);
-				/* no break */
+				do {} while (0);  /* fallthrough */
 				break;
 			default:
 				break;
@@ -1960,6 +1960,7 @@ static void sensor_common_data_init(sensor_info_t *sensor_info,
 	turning_data->reg_width = sensor_info->reg_width;
 	turning_data->mode = sensor_info->sensor_mode;
 	turning_data->sensor_addr = sensor_info->sensor_addr;
+	turning_data->sensor_data.fps = sensor_info->fps;
 	// turning_data->tuning_type = TYPE_USER;
 	strncpy(turning_data->sensor_name, sensor_info->sensor_name,
 		sizeof(turning_data->sensor_name)-1);
@@ -4207,7 +4208,7 @@ static int32_t sensor_aexp_line_gain_control(hal_control_info_t *info, uint32_t 
 	uint32_t line_tmp = 0;
 	if (name_2a_thread_once[port]) {
 		snprintf(tname, sizeof(tname), "ovx3c_ae_%d", port);
-		pthread_setname_np(0, tname);
+		camera_prctl_setname(tname);
 		name_2a_thread_once[port] = 0;
 	}
 

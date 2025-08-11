@@ -223,6 +223,10 @@ _CFG_CORE_LTC_HMAC := $(call cfg-one-enabled, _CFG_CORE_LTC_SHA3_224 \
 						_CFG_CORE_LTC_SHA3_512)
 endif
 
+ifeq ($(CFG_CRYPTOLIB_NAME),tomcrypt)
+_CFG_CORE_LTC_X25519 := $(CFG_CRYPTO_X25519)
+_CFG_CORE_LTC_ED25519 := $(CFG_CRYPTO_ED25519)
+endif
 ###############################################################
 # libtomcrypt (LTC) specifics, phase #2
 ###############################################################

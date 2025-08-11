@@ -5,29 +5,6 @@
 ***************************************************************************/
 #include "isp_stl_fault.h"
 
-//fusa error mask for all error
-const uint32_t fault_interrupt_mask[ISP_FUSA_ARRAY_NUM] = {
-	0x5FF57FDEu, /* 0x1c48 :bit 15/29 for axi1/2 frame drop, bit17/31: manager1/2 pool overflow, bit 5/19 serializer1/2 output overflow */
-	0xF5FF57FDu, /* 0x1c4c :bit 11/25 for axi3/4 frame drop, bit13/27: manager3/4 pool overflow, bit 1/15 serializer3/4 output overflow */
-	0xffffffffu, /* 0x1c50 */
-	0xffffffffu, /* 0x1c54 */
-	0xbfffffffu, /* 0x1c58 */
-	0xFAFFEBFFu, /* 0x1c5c */
-	0xFFEFFEBFu, /* 0x1c60 */
-	0x67CFFFFFu, /* 0x1c64 : bit21/22 scaler raw line repeat warning/error， bit27/28 scaler rgb line repeat warning/error,
-							 bit31: frame repeat sensor 1 warning*/
-	0x249FE666u, /* 0x1c68 : bit0/3/4/7/8/11/12/21/22/24/25/27/28/30/31 all mode check repeat frame warning/error*/
-	0xffffffffu, /* 0x1c6c */
-	0xFFFFFE7Fu, /* 0x1c70 disable: demosaic line repeat bit7/8 */
-	0xffffffffu, /* 0x1c74 */
-	0xFFFFFEFCu, /* 0x1c78 disable: bit 0/1 raw front line repeat warning/error, bit 8 error double interrupt*/
-	0xffffffffu,
-	0xFFFFFFFFu, /* 0x1c80 disable: Status ic sconfig pclk/pclk2 top cdma faults addressrange bit 28/bit30*/
-	0xFFFFFFFFu,  /* 0x1c84 disable: Status ic sconfig vclk top faults address range bit0*/
-	0xffffffffu, /* 0x1c88 */
-	0x0000000fu, /* 0x1c8c */
-};
-
 //fusa error mask for mcfe error
 const uint32_t fault_interrupt_input_0_mcfe_mask[ISP_FUSA_ARRAY_NUM] = {
 	0x00017FDEu, /* 0x1c48 :bit 15/29 for axi1/2 frame drop, bit17/31: manager1/2 pool overflow bit 5/19 serializer1/2 output overflow*/

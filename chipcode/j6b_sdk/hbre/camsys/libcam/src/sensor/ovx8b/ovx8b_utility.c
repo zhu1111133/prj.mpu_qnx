@@ -12,8 +12,10 @@
 #include <sys/mman.h>
 #include <string.h>
 #include <math.h>
-#ifdef __linux__
+#if defined __linux__
 #include <byteswap.h>
+#elif defined __QNX__
+#include "hb_camsys_osal.h"
 #endif
 
 #include "hb_vin.h"
@@ -160,17 +162,6 @@ static uint32_t grgain_tmp_buf[CAM_MAX_NUM];
 static uint32_t gbgain_tmp_buf[CAM_MAX_NUM];
 
 static int32_t special_serial_setting(sensor_info_t *sensor_info);
-
-#ifdef __QNX__
-uint16_t bswap_16(uint16_t data)
-{
-    uint16_t i, tmp;
-	tmp = 0;
-    for(i = 0; i < 4; i++)
-        tmp |= (((data & (0xf << 4*i)) >> 4*i) << ((3-i)*4));
-    return tmp;
-}
-#endif
 
 static int32_t cam_setting_to_crc(int32_t reg_width, int32_t setting_size, uint32_t *cam_setting, uint8_t *crc_array)
 {
@@ -1893,6 +1884,7 @@ static void sensor_common_data_init(sensor_info_t *sensor_info,
 	turning_data->reg_width = sensor_info->reg_width;
 	turning_data->mode = sensor_info->sensor_mode;
 	turning_data->sensor_addr = sensor_info->sensor_addr;
+	turning_data->sensor_data.fps = sensor_info->fps;
 	strncpy(turning_data->sensor_name, sensor_info->sensor_name,
 		sizeof(turning_data->sensor_name)-1);
 	return;

@@ -209,6 +209,8 @@ ErrorCode StdProtocol::UnpackRawData(RawPack &raw_msg, CanFramePack &frames) {
   uint16_t recv_len = static_cast<uint16_t>(raw_msg.GetDataLen());
   //coverity[autosar_cpp14_a5_2_4_violation:SUPPRESS]
   uint8_t *data = reinterpret_cast<uint8_t *>(raw_msg.GetUserBufPtr());
+  //The following commented code is used for CRC error-checking self-testing.
+  //data[7]= data[7]+1;
   //coverity[autosar_cpp14_a4_7_1_violation:SUPPRESS]
   for (uint16_t i = 0U; i < recv_len; i++) {
     switch (pkg_state_) {
@@ -362,6 +364,7 @@ ErrorCode StdProtocol::UnpackRawData(RawPack &raw_msg, CanFramePack &frames) {
           pkg_state_ = HB_CAN2ETH_MSG_CRC1;
         } else {
           pkg_state_ = HB_CAN2ETH_MSG_STARTFLG_0;
+          return_value = ErrorCode::ERROR_CODE_CRC_ERROR;
           //coverity[autosar_cpp14_m5_0_15_violation:SUPPRESS]
           CAN_LOG_D("Crc0 = %x not match %x,%x,%x,%x", data[i], msg_data_crc_,
                     data[i - 1U], data[i + 1U], data[i + 2U]);
@@ -375,6 +378,7 @@ ErrorCode StdProtocol::UnpackRawData(RawPack &raw_msg, CanFramePack &frames) {
           pkg_state_ = HB_CAN2ETH_MSG_ENDFLAG0;
         } else {
           pkg_state_ = HB_CAN2ETH_MSG_STARTFLG_0;
+          return_value = ErrorCode::ERROR_CODE_CRC_ERROR;
           //coverity[autosar_cpp14_m5_0_15_violation:SUPPRESS]
           CAN_LOG_D("Crc1 =%x not match %x", data[i], msg_data_crc_);
         }
@@ -464,12 +468,11 @@ ErrorCode StdProtocol::PackRawData(CanFramePack &frames, RawPack &raw_msg) {
     }
     //coverity[autosar_cpp14_m5_0_15_violation:SUPPRESS]
     memcpy(data_ptr + offset, single_frame, sizeof(CanFrameHeader));
-    offset += sizeof(CanFrameHeader);
     //coverity[ autosar_cpp14_a5_2_2_violation:SUPPRESS]
     //coverity[autosar_cpp14_m5_0_15_violation:SUPPRESS]
     frame_header = (CanFrameHeader*)(data_ptr + offset);
     // time_stamp and can id use big endian
-    frame_header->time_stamp = EndianSwap64Bit(static_cast<std::uint64_t>(frame_header->time_stamp));  
+    frame_header->time_stamp = EndianSwap64Bit(static_cast<std::uint64_t>(frame_header->time_stamp));
     //coverity[autosar_cpp14_a4_7_1_violation:SUPPRESS]
     frame_header->canid = EndianSwap32Bit(frame_header->canid);
 
@@ -479,6 +482,7 @@ ErrorCode StdProtocol::PackRawData(CanFramePack &frames, RawPack &raw_msg) {
       CAN_LOG_E("send len %d over max value %d", offset, CAN_HAL_RAW_MAX_COUNT);
       return ErrorCode::ERROR_CODE_SEND_BUFFER_OVERFLOW;
     }
+    offset += sizeof(CanFrameHeader);
     //coverity[autosar_cpp14_m5_0_15_violation:SUPPRESS]
     memcpy(data_ptr + offset, single_frame->data, static_cast<std::uint64_t>(single_frame->len));
     offset += single_frame->len;

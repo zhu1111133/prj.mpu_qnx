@@ -1,0 +1,14 @@
+menu "pdma"
+
+config HB_PKG_PDMA
+    select HB_PKG_LIBFUSA
+    select HB_PKG_SMMU
+    bool "PDMA"
+    default y
+
+config HB_PKG_PDMA_PATH
+    depends on HB_PKG_PDMA
+    string "Path to pdma driver"
+    default "hardware/bsp-qnx/src/hardware/lib/dma/j6e-pdma"
+
+endmenu

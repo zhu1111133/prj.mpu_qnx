@@ -27,8 +27,10 @@
 #define DIAGLIB_IOCTL_FAIL          -4 /* osal_ioctl failed */
 #define DIAGLIB_PAYLOAD_NULL        -9 /* payload is null */
 
+#ifdef __QNX__
 #define FUSA_IOC_MAGIC	'r'
 #define IOCS_INJECT_CB              _IOWR(FUSA_IOC_MAGIC, 0x22, struct user_stl_func)
+#endif
 /*
  * stl run permit.
  */
@@ -107,8 +109,10 @@ struct user_stl_func {
         uint16_t source_id;
         uint16_t err_bit;
         void *private_data;
+#ifdef __QNX__
         void *access_addr;
         int32_t access_size;
+#endif
 };
 
 /*

@@ -22,6 +22,11 @@
 #define YUV_PLANE_0 0u
 #define YUV_PLANE_1 1u
 #define YUV_PLANE_2 2u
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define Y_BIT_DEPTH_8_VAL  0x00000u
+#define Y_BIT_DEPTH_10_VAL 0x10000u
+#define Y_BIT_DEPTH_12_VAL 0x20000u
+#endif
 #define WAIT_TIMEOUT 5u
 
 #define GDC_MIN_WIDTH  96u
@@ -34,7 +39,7 @@
 s32 gdc_get_version(struct vio_version_info *version);
 s32 gdc_subdev_open(struct vio_video_ctx *vctx);
 s32 gdc_subdev_close(struct vio_video_ctx *vctx, s32 rst_en);
-s32 gdc_check_hw_status(struct hobot_gdc_dev *gdc);
+s32 gdc_check_hw_status(struct vio_video_ctx *vctx);
 void gdc_handle_interrupt(struct hobot_gdc_dev *gdc, u32 gdc_status);
 void gdc_frame_work(struct vio_node *vnode);
 s32 gdc_allow_bind(struct vio_subdev *vdev, struct vio_subdev *remote_vdev, enum vio_bind_type bind_type);

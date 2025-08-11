@@ -78,7 +78,10 @@ void pym_set_crc_uv_value(void __iomem *base_reg, u32 value);
 void pym_set_shd_mode(void __iomem *base_reg, u8 cfg);
 u32 pym_get_shd_tag(void __iomem *base_reg);
 void pym_shd_set_bl_max_en(void __iomem *base_reg, u8 shadow_index, u8 en);
-
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+void pym_shd_set_indata_type(void __iomem *base_reg, u8 shadow_index, u32 type);
+void pym_shd_set_outdata_type(void __iomem *base_reg, u8 shadow_index, u32 type);
+#endif
 #ifdef CONFIG_HOBOT_PYM_QEMU
 u32 pym_get_qemu_frame_id(void __iomem *base_reg);
 u32 pym_get_qemu_timestamp_h(void __iomem *base_reg);

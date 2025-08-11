@@ -77,8 +77,8 @@ int32_t vdsp_rbtree_create_graph_node(vdsp_tree_node_t ** rbnode,
 	}
 	(void)memset(new_node, 0x00, sizeof(*new_node));
 
-	new_node->buf_fd = buf->fd[idx];
-	new_node->buf_share_id = buf->share_id[idx];
+	new_node->buf_fd = buf->fd[(0 == buf->is_contig) ? idx : 0];
+	new_node->buf_share_id = buf->share_id[(0 == buf->is_contig) ? idx : 0];
 	new_node->virt_addr = va;
 	new_node->iova_base = iova_base;
 	new_node->size = size;

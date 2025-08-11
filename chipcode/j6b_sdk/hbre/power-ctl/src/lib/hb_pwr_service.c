@@ -15,6 +15,10 @@
 #include "message.h"
 #include "list.h"
 
+#ifdef __QNX__
+#define EPOLLRDHUP EPOLLHUP
+#endif
+
 #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof(arr[0]))
 
 #define MAX_CLIENT_RESPONSE_TIME (2 * 1000 * 1000)
@@ -103,11 +107,7 @@ int client_connect_handle(struct epoll_event *event)
     c_ctx = client_create(client_socket, s_ctx);
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-#ifdef __linux__
     c_ctx->fd_event.event.events = EPOLLIN | EPOLLHUP | EPOLLERR | EPOLLRDHUP;
-#else
-    c_ctx->fd_event.event.events = EPOLLIN | EPOLLHUP | EPOLLERR | EPOLLHUP;
-#endif
     c_ctx->fd_event.event.data.ptr = &c_ctx->fd_event;
     c_ctx->fd_event.fcb = client_state_handle;
     c_ctx->fd_event.priv = c_ctx;
@@ -151,11 +151,7 @@ int client_state_handle(struct epoll_event *event)
     pwr_log(LOG_INFO, "client %p events: 0x%x\n", c_ctx, event->events);
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-#ifdef __linux__
     if (event->events & (EPOLLHUP | EPOLLERR | EPOLLRDHUP)) {
-#else
-    if (event->events & (EPOLLHUP | EPOLLERR | EPOLLHUP)) {
-#endif
         //coverity[misra_c_2012_rule_22_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
         //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
         pwr_log(LOG_ERR, "Remove client %p error, events: 0x%x, destroy it\n", c_ctx, event->events);
@@ -286,11 +282,7 @@ static void *client_state_thread(void *arg)
     s_ctx->epoll_fd = epoll_fd;
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-#ifdef __linux__
     s_ctx->fd_event.event.events = EPOLLIN | EPOLLHUP | EPOLLERR | EPOLLRDHUP;
-#else
-    s_ctx->fd_event.event.events = EPOLLIN | EPOLLHUP | EPOLLERR | EPOLLHUP;
-#endif
     s_ctx->fd_event.event.data.ptr = &s_ctx->fd_event;
     s_ctx->fd_event.fcb = client_connect_handle;
     s_ctx->fd_event.priv = s_ctx;

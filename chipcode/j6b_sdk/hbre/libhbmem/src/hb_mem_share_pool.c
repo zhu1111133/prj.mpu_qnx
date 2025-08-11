@@ -51,8 +51,6 @@ static inline void mem_share_pool_inc_ref(mem_pool_mgr_t * manager)
 		MEMLOG(ERR, "%s <%s:%d> Invalid NULL pool manager.\n", TAG, __FUNCTION__, __LINE__);
 	} else {
 		__sync_fetch_and_add(&manager->ref_cnt, 1);/* PRQA S 3335 */
-		MEMLOG(TRACE, "%s <%s:%d> manager->ref_cnt(0x%lx) : %d\n", TAG, __FUNCTION__, __LINE__, &manager->ref_cnt, 
-		                manager->ref_cnt);
 	}
 }
 
@@ -416,9 +414,6 @@ static int32_t create_monitor_thread(void)
 				TAG, __FUNCTION__, __LINE__);
 			ret = -1;
 		}
-	} else {
-        MEMLOG(TRACE, "%s <%s:%d> >>>>>>monitor_thread_ref_cnt is %d, no need to create monitor_thread.\n",
-				TAG, __FUNCTION__, __LINE__, monitor_thread_ref_cnt);
 	}
 	(void)pthread_mutex_unlock(&mem_share_pool_thread_mutex);
 
@@ -764,9 +759,11 @@ static inline void mem_share_pool_dec_ref(mem_manager_ctx_t * ctx, mem_pool_mgr_
 	} else {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		int32_t ref_cnt = __sync_sub_and_fetch(&pool_mgr->ref_cnt, 1);/* PRQA S 3335 */
-		MEMLOG(TRACE, "%s <%s:%d> pool_mgr->ref_cnt(0x%lx) : %d\n", TAG, __FUNCTION__, __LINE__, &pool_mgr->ref_cnt, 
-		                pool_mgr->ref_cnt);
+#ifdef __QNX__
 		if (ref_cnt == 0 && pthread_self() != monitor_thread) {
+#else
+		if (ref_cnt == 0) {
+#endif
 			MEMLOG(TRACE, "%s <%s:%d> Pool reference count is 0. Releasing pool!\n",
 				TAG, __FUNCTION__, __LINE__);
 			(void)destroy_monitor_thread(ctx);
@@ -1246,9 +1243,6 @@ static int32_t mem_try_free_share_pool_buf_locked(mem_manager_ctx_t * ctx,
 					MEMLOG(ERR, "%s <%s:%d> Fail to free pool memory(ret:%d).\n",
 						TAG, __FUNCTION__, __LINE__, ret);
 				}
-			} else {
-                MEMLOG(TRACE, "%s <%s:%d> ret:%d, ref_cnt:%d. Can't free share pool buf.\n",
-						TAG, __FUNCTION__, __LINE__, ret, ref_cnt);
 			}
 		}
 		(void)pthread_mutex_unlock(&pool_mgr->lock);
@@ -1478,23 +1472,6 @@ static int32_t mem_osal_update_ref_cnt(mem_manager_ctx_t * ctx, mem_pool_mgr_t *
  * @callergraph
  * @design
  */
-/*
-对share_pool_monitor_thread的理解：
-初始及正常工作阶段流程：
-> 如果没有其它进程执行import share id动作，则monitor阻塞在mem_osal_monitor_ref_cnt_internal这句话
-> 如果有其它进程打算使用这个share pool并执行了import share id，则mem_osal_monitor_ref_cnt_internal立刻被唤醒，并返回server侧kfifo存储的import cnt及idx值
-   注意，此时那个‘其它进程’会阻塞
-   monitor将import cnt与sw_ref_cnt相加，做为当前引用share pool buf的所有进程个数和，存储至priv_handle中
-   monitor调用mem_osal_monitor_internal，传递idx参数，唤醒那个之前阻塞的进程
-> 一次循环结束后，如果没有更多进程使用share pool，则monitor进入阻塞状态；否则继续循环。也就说，每新增一个使用share pool的进程，monitor循环一次。
-> 注意，monitor阻塞阶段，server侧的KFIFO为空
-
-结束阶段流程：
->进程释放share pool后，会导致server触发kfifo入队操作，server会将-1写入import cnt，将0写入idx，monitor被唤醒
-   monitor将-1与sw_ref_cnt相加，相当于每次将sw_ref_cnt减去1
-   mem_share_pool_dec_ref会调用destroy_monitor_thread-->mem_osal_monitor_internal(ctx->mem_alloc_fd, -1, -1)，会导致server侧继续唤醒monitor
-
- */
 static void *share_pool_monitor_thread(void *arg)
 {
 	int32_t ret = 0;
@@ -1520,9 +1497,6 @@ static void *share_pool_monitor_thread(void *arg)
 
 			import_cnt = ptr[0];
 			sync_idx = ptr[1];
-			//ref_cnt表示除本进程外的其它进程import share id的情况，其实每次只读取kfifo中的一个元素，ref_cnt此时只能是1
-			//ref_cnt返回-1，表示server侧的client销毁share buf
-			//综上，ref_cnt只能是1或-1，不可能是其它值
 			ref_cnt = import_cnt;
 			MEMLOG(INFO, "%s <%s:%d> rcv share_id: %d, share_fd: %d, ref_cnt: %d\n",
 				TAG, __FUNCTION__, __LINE__, share_id, share_fd, ref_cnt);
@@ -1542,7 +1516,6 @@ static void *share_pool_monitor_thread(void *arg)
 			} else {
 				MEMLOG(ERR, "%s <%s:%d> get mgr failed share_id: %d\n", TAG, __FUNCTION__, __LINE__, share_id);
 			}
-			//用前面mem_osal_monitor_ref_cnt_internal拿到的sync_idx，让server去唤醒某个idx下的share_pool_condvar
 			(void)mem_osal_monitor_internal(ctx->mem_alloc_fd, share_id, sync_idx);
 		}
 	}

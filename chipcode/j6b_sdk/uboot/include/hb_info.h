@@ -170,8 +170,13 @@ typedef enum {
 
 #define SLOT_MAX 3
 
+#ifdef CONFIG_HOBOT_J6P
+#define BOOTROM_BOOTCOUNT_FAILCOUNT_UART   (13u)
+#define BOOTROM_BOOTCOUNT_FAILCOUNT_SERIAL (12u)
+#else
 #define BOOTROM_BOOTCOUNT_FAILCOUNT_UART   (9u)
 #define BOOTROM_BOOTCOUNT_FAILCOUNT_SERIAL (8u)
+#endif
 
 #define ROMBOOTCOUNT(x) ((x) & 0xff)
 
@@ -227,8 +232,6 @@ struct hb_ddrinfo_t {
 };
 
 
-int hb_check_secure(void);     // This can be forced by CONFIG_$(SPL_)SECBOOT
-
 int hb_hardware_name_set(const char *name);
 char *hb_ethact_name_get(void);
 int hb_ethact_name_set(const char *name);
@@ -264,12 +267,15 @@ uint32_t hb_get_chipid(void);
 uint32_t hb_get_adc_code(void);
 uint32_t hb_get_secure_lifecycle(void);
 
+uint32_t hb_get_pg_map(void);
 int hb_get_boot_mode(void);
 
 char *hb_get_soc_name(void);
 char *hb_get_hw_name(void);
 char *hb_get_version(void);
 char *hb_get_pcie_mode(void);
+char *hb_get_pxe_lable(void);
+char *hb_get_fdt_feat(void);
 
 int hb_get_bootmode(void);
 int hb_check_secure_flags(void);
@@ -278,6 +284,7 @@ int hb_get_bootcount(void);
 int hb_get_slot(void);
 int hb_get_boot_device(void);
 int hb_get_aon_blk_type(void);
+int hb_fdt_set_board_info(void *fdt_blob);
 
 int hb_boot_dev_get(void);
 

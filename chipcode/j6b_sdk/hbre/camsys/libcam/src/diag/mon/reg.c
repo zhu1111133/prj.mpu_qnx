@@ -71,7 +71,7 @@ static int32_t reg_node_block_read(cam_diag_mon_s *mon_reg, diag_node_info_t *dn
 	int32_t offset;
 	int32_t j, ret;
 	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8.01
-	uint32_t index = 0;
+	uint32_t reg_index = 0;
 	uint8_t reg_data_buf[PRELOAD_NODE_MAX] = {0};
 	uint8_t reg_addr_offset[PRELOAD_NODE_MAX] = {0};
 	uint8_t reg_data_size[PRELOAD_NODE_MAX] = {0};
@@ -135,30 +135,31 @@ static int32_t reg_node_block_read(cam_diag_mon_s *mon_reg, diag_node_info_t *dn
 	}
 
 	cur = dnode;
-	index += reg_addr_offset[0];
+	reg_index += reg_addr_offset[0];
 	reg_value = reorder_data(cur->diag_info.t.reg.reg_type,
-				&reg_data_buf[index], reg_data_size[0]);
+				&reg_data_buf[reg_index], reg_data_size[0]);
 	cur->diag_info.t.reg.reg_value = reg_value;
 
 	for (j = 1; j < continue_count; j++) {
 		cur = (diag_node_info_t *)cur->dlist_node.next;
-		index += reg_addr_offset[j];
+		reg_index += reg_addr_offset[j];
 		if (reg_addr_offset[j] != 0u) {
 			reg_value = reorder_data(cur->diag_info.t.reg.reg_type,
-					&reg_data_buf[index], reg_data_size[j]);
+					&reg_data_buf[reg_index], reg_data_size[j]);
 		}
 		cur->diag_info.t.reg.reg_pvalue = reg_value;
 	}
 
 	return ret;
 }
-
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t reg_fault_judging_ad(cam_diag_mon_s *mon_reg, diag_node_info_t *node)
 {
 	int32_t active, min, max, mask;
 	int32_t fault = 0;
 	int32_t reg_type, bus, addr, ret, dev, reg_pvalue, reg_val;
+	uint32_t init, start;
 
 	if (node->inject_sfault != 0) {
 		ret = node->inject_sfault;
@@ -208,6 +209,16 @@ static int32_t reg_fault_judging_ad(cam_diag_mon_s *mon_reg, diag_node_info_t *n
 		fault = ((reg_val < min || reg_val > max) ? 1 : 0);
 	} else {
 		fault = (((uint32_t)reg_val & (uint32_t)mask) == (uint32_t)active ? 1 : 0);
+	}
+
+	if ((DIAG_DEVTYPE(node->diag_id) == (uint32_t)CAM_DES) &&
+		(DIAG_SUBTYPE(node->diag_id) == (uint32_t)DES_VID_LOCK) &&
+		(fault == 1)) {
+
+			cam_diag_get_snr_status(&init, &start);
+			if (mon_node_is_invalid(node, init, start)) {
+				fault = 0;
+			}
 	}
 
 	vin_dbg("diag_id 0x%x, bus 0x%x, dev 0x%x, reg 0x%x, val 0x%x\n",
@@ -281,9 +292,9 @@ static void *reg_polling_thread(void *reg_head)
 		goto reg_exit;
 
 	snprintf(tname, sizeof(tname), "%s_bus%d", MON_I2C_TH, mon_reg->index);
-	pthread_setname_np(0, tname);
+	camera_prctl_setname(tname);
 	clock_gettime(CLOCK_MONOTONIC_RAW, &enter);
-	hb_vin_i2c_init((uint32_t)mon_reg->index);
+	(void)hb_vin_i2c_init((uint32_t)mon_reg->index);
 	// prev read clean status
 	prev_read_reg(mon_reg);
 	while (mon_reg->mgr->diag_run) {
@@ -308,11 +319,20 @@ static void *reg_polling_thread(void *reg_head)
 						dnode->diag_id);
 				continue;
 			}
+
+			if ((((dnode->diag_flag & DIAG_MON_INIT) != 0u) || ((dnode->diag_flag & DIAG_MON_START) != 0u))
+				 && ((dnode->diag_flag & DIAG_PREREAD_DONE) == 0u)) {
+				reg_fault_judging_ad(mon_reg, dnode);
+				dnode->diag_flag |= DIAG_PREREAD_DONE;
+				continue;
+			}
+
 			if (((dnode->diag_flag & DIAG_MON_DELAY) != 0u) &&
 				(uint32_t)time_cost_us(&enter, &begin) > MON_WAIT_TIME_US) {
 				reg_fault_judging_ad(mon_reg, dnode);
 				dnode->diag_flag &= (~DIAG_MON_DELAY);
 				vin_dbg("diag_id 0x%x mon_delay_ready\n", dnode->diag_id);
+				continue;
 			}
 
 			if ((dnode->diag_flag & DIAG_MON_DELAY) == 0u) {

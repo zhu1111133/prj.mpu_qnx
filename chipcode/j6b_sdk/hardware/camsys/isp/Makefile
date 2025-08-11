@@ -5,6 +5,7 @@
 # Modify: 2023.07.20.
 #
 	CONFIG_HOBOT_ISP_STL_J6=y
+
 	INC_DIR := $(srctree)/../hobot-drivers/camsys
 	OUT_DIR := ${OUTPUT_BUILD_DIR}/kernel
 	ccflags-y +=  -I$(srctree)/../hobot-drivers/osal/linux/inc/
@@ -41,7 +42,7 @@
 	INC_FOLDERS := $(shell find "$(ISP_DIR)/" -type d)
 
 	# Compiler flags
-	ccflags-y += -Wno-declaration-after-statement -std=gnu11 -D _LINUX_KERNEL_MODE -D ISP_DEBUG -D ISP_J6
+	ccflags-y += -Wno-declaration-after-statement -std=gnu11 -D _LINUX_KERNEL_MODE -D ISP_DEBUG
 	ccflags-y += $(addprefix -I,$(INC_FOLDERS))
 	ccflags-y += -I$(INC_DIR)/sensor/inc/
 	ccflags-y += -I$(INC_DIR)/ynr/

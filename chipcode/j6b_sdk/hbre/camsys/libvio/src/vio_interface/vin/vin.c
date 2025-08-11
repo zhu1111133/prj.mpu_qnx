@@ -114,7 +114,7 @@ osal_static buffer_mgr_t *vin_buf_mgr_init(const vin_entity_t *handle, VIO_DATA_
 		if (ret == 0) {
 			buf_mgr->buffer_no_cached = (BOOL)1;
 
-			ret = buffer_mgr_ion_alloc(buf_mgr, (void *)&buf_offset);
+			ret = buffer_mgr_ion_alloc(buf_mgr, (void *)&buf_offset, (int32_t)MEM_PIX_FMT_RAW8);
 			if (ret < 0) {
 				/*! <explain> vin feedback src buffer_mgr_alloc failed*/
 				vio_err("vin feedback src buffer_mgr_alloc failed . Do deinit\n");

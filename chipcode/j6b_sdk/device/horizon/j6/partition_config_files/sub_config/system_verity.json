@@ -7,6 +7,7 @@
 		"part_type": "AB",
 		"ota_is_update": false,
 		"ota_update_mode": "image",
+		"make_by_other": "yes",
 		"medium": "emmc",
 		"size": "128m"
 	}

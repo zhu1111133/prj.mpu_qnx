@@ -227,12 +227,24 @@ hb_s32 ff_media_muxer_add_stream(ff_media_muxer_ctx_t * muxerCtx,
 		codec.id = codec_id;
 		codec.type = AVMEDIA_TYPE_AUDIO;
 		avBSF = av_bsf_get_by_name("null");
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	} else if (params->codec_id == MEDIA_CODEC_ID_H264) {
+#else
+	} else if (params->codec_id == MEDIA_CODEC_ID_H264 ||
+		params->codec_id == MEDIA_CODEC_ID_H264_HW1  ||
+		params->codec_id == MEDIA_CODEC_ID_H264_HW2) {
+#endif
 		codec_id = AV_CODEC_ID_H264;
 		codec.id = codec_id;
 		codec.type = AVMEDIA_TYPE_VIDEO;
 		avBSF = av_bsf_get_by_name("extract_extradata");
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	} else if (params->codec_id == MEDIA_CODEC_ID_H265) {
+#else
+	} else if (params->codec_id == MEDIA_CODEC_ID_H265 ||
+		params->codec_id == MEDIA_CODEC_ID_H265_HW1  ||
+		params->codec_id == MEDIA_CODEC_ID_H265_HW2) {
+#endif
 		codec_id = AV_CODEC_ID_HEVC;
 		codec.id = codec_id;
 		codec.type = AVMEDIA_TYPE_VIDEO;
@@ -597,7 +609,7 @@ hb_s32 ff_media_muxer_write_frame(ff_media_muxer_ctx_t * muxerCtx,
 					(uint64_t)side_size);
 				stream->codecpar->extradata_size = (int)side_size;
 				*extradataUpdated = 1;
-				MMLOG(INFO, "%s Uptate extradata (size = %d)\n", FILE_TAG,
+				MMLOG(INFO, "%s Uptate extradata (size = %lu)\n", FILE_TAG,
 					side_size);
 			}
 		}

@@ -14,6 +14,7 @@
 #define __DIAG_LIB_ID_H_
 
 /** @brief Autogen:typedef_FchmId */
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
 typedef enum {
     FchmId_Invalid          =    0, /*Don't change this enum!!!*/
     FchmId_Cmn              =    1, /*Don't change this enum!!!*/
@@ -41,7 +42,86 @@ typedef enum {
     FchmId_Mcu              =   23, /*Don't change this enum!!!*/
     FchmId_Mcu_Peri         =   24, /*Don't change this enum!!!*/
     FchmId_Hsm              =   25, /*Don't change this enum!!!*/
-}Hobot_FchmId;
+}Hobot_FchmId_J6E;
+#else
+typedef enum {
+    FchmId_Gicd             =    1, /*Don't change this enum!!!*/
+    FchmId_L2sram3          =    2, /*Don't change this enum!!!*/
+    FchmId_L2sram3_Pwr      =    3, /*Don't change this enum!!!*/
+    FchmId_L2sram2          =    4, /*Don't change this enum!!!*/
+    FchmId_L2sram2_Pwr      =    5, /*Don't change this enum!!!*/
+    FchmId_L2sram1          =    6, /*Don't change this enum!!!*/
+    FchmId_L2sram1_Pwr      =    7, /*Don't change this enum!!!*/
+    FchmId_L2sram0          =    8, /*Don't change this enum!!!*/
+    FchmId_L2sram0_Pwr      =    9, /*Don't change this enum!!!*/
+    FchmId_Cmn              =   10, /*Don't change this enum!!!*/
+    FchmId_Video            =   11, /*Don't change this enum!!!*/
+    FchmId_Vdsp1            =   12, /*Don't change this enum!!!*/
+    FchmId_Vdsp1_Pwr        =   13, /*Don't change this enum!!!*/
+    FchmId_Vdsp0            =   14, /*Don't change this enum!!!*/
+    FchmId_Vdsp0_Pwr        =   15, /*Don't change this enum!!!*/
+    FchmId_Media_Bot        =   16, /*Don't change this enum!!!*/
+    FchmId_Media_Top        =   17, /*Don't change this enum!!!*/
+    FchmId_Peri             =   18, /*Don't change this enum!!!*/
+    FchmId_Hsi              =   19, /*Don't change this enum!!!*/
+    FchmId_Gpu              =   20, /*Don't change this enum!!!*/
+    FchmId_Ddr3_Pwr         =   21, /*Don't change this enum!!!*/
+    FchmId_Ddr3_Main        =   22, /*Don't change this enum!!!*/
+    FchmId_Ddr3_Top0        =   23, /*Don't change this enum!!!*/
+    FchmId_Ddr3_Top1        =   24, /*Don't change this enum!!!*/
+    FchmId_Ddr2_Pwr         =   25, /*Don't change this enum!!!*/
+    FchmId_Ddr2_Main        =   26, /*Don't change this enum!!!*/
+    FchmId_Ddr2_Top0        =   27, /*Don't change this enum!!!*/
+    FchmId_Ddr2_Top1        =   28, /*Don't change this enum!!!*/
+    FchmId_Ddr1_Pwr         =   29, /*Don't change this enum!!!*/
+    FchmId_Ddr1_Main        =   30, /*Don't change this enum!!!*/
+    FchmId_Ddr1_Top0        =   31, /*Don't change this enum!!!*/
+    FchmId_Ddr1_Top1        =   32, /*Don't change this enum!!!*/
+    FchmId_Ddr0_Pwr         =   33, /*Don't change this enum!!!*/
+    FchmId_Ddr0_Main        =   34, /*Don't change this enum!!!*/
+    FchmId_Ddr0_Top0        =   35, /*Don't change this enum!!!*/
+    FchmId_Ddr0_Top1        =   36, /*Don't change this enum!!!*/
+    FchmId_Cpe0             =   37, /*Don't change this enum!!!*/
+    FchmId_Cpe1             =   38, /*Don't change this enum!!!*/
+    FchmId_Cpe2             =   39, /*Don't change this enum!!!*/
+    FchmId_Cpe3             =   40, /*Don't change this enum!!!*/
+    FchmId_Cpe_Lite         =   41, /*Don't change this enum!!!*/
+    FchmId_Cam              =   42, /*Don't change this enum!!!*/
+    FchmId_Bpu3             =   43, /*Don't change this enum!!!*/
+    FchmId_Bpu3_Hpy         =   44, /*Don't change this enum!!!*/
+    FchmId_Bpu3_Vm1         =   45, /*Don't change this enum!!!*/
+    FchmId_Bpu3_Vm0         =   46, /*Don't change this enum!!!*/
+    FchmId_Bpu3_Pwr         =   47, /*Don't change this enum!!!*/
+    FchmId_Bpu2             =   48, /*Don't change this enum!!!*/
+    FchmId_Bpu2_Hpy         =   49, /*Don't change this enum!!!*/
+    FchmId_Bpu2_Vm1         =   50, /*Don't change this enum!!!*/
+    FchmId_Bpu2_Vm0         =   51, /*Don't change this enum!!!*/
+    FchmId_Bpu2_Pwr         =   52, /*Don't change this enum!!!*/
+    FchmId_Bpu1             =   53, /*Don't change this enum!!!*/
+    FchmId_Bpu1_Hpy         =   54, /*Don't change this enum!!!*/
+    FchmId_Bpu1_Vm1         =   55, /*Don't change this enum!!!*/
+    FchmId_Bpu1_Vm0         =   56, /*Don't change this enum!!!*/
+    FchmId_Bpu1_Pwr         =   57, /*Don't change this enum!!!*/
+    FchmId_Bpu0             =   58, /*Don't change this enum!!!*/
+    FchmId_Bpu0_Hpy         =   59, /*Don't change this enum!!!*/
+    FchmId_Bpu0_Vm1         =   60, /*Don't change this enum!!!*/
+    FchmId_Bpu0_Vm0         =   61, /*Don't change this enum!!!*/
+    FchmId_Bpu0_Pwr         =   62, /*Don't change this enum!!!*/
+    FchmId_Mp4_Sys3         =   63, /*Don't change this enum!!!*/
+    FchmId_Mp4_Sys3_Pwr     =   64, /*Don't change this enum!!!*/
+    FchmId_Mp4_Sys2         =   65, /*Don't change this enum!!!*/
+    FchmId_Mp4_Sys2_Pwr     =   66, /*Don't change this enum!!!*/
+    FchmId_Mp4_Sys1         =   67, /*Don't change this enum!!!*/
+    FchmId_Mp4_Sys1_Pwr     =   68, /*Don't change this enum!!!*/
+    FchmId_Mp4_Sys0         =   69, /*Don't change this enum!!!*/
+    FchmId_Mp4_Sys0_Pwr     =   70, /*Don't change this enum!!!*/
+    FchmId_Mp2_Sys          =   71, /*Don't change this enum!!!*/
+    FchmId_Mp2_Sys_Pwr      =   72, /*Don't change this enum!!!*/
+    FchmId_Mcu              =   73, /*Don't change this enum!!!*/
+    FchmId_Mcu_Peri         =   74, /*Don't change this enum!!!*/
+    FchmId_Hsm              =   75, /*Don't change this enum!!!*/
+}Hobot_FchmId_J6P;
+#endif
 
 /** @brief Autogen:typedef_ModuleId */
 typedef enum {
@@ -781,7 +861,189 @@ typedef enum {
     ModuleId_Uart9,             /*732 Don't change this enum!!!*/
     ModuleId_Display0,          /*733 Don't change this enum!!!*/
     ModuleId_Display1,          /*734 Don't change this enum!!!*/
-    ModuleId_Max      = 735,    /*735 Don't change this enum!!!*/
+    ModuleId_Ynr1,              /*735 Don't change this enum!!!*/
+    ModuleId_Ynr2,              /*736 Don't change this enum!!!*/
+    ModuleId_Ynr3,              /*737 Don't change this enum!!!*/
+    ModuleId_L2dma0,            /*738 Don't change this enum!!!*/
+    ModuleId_Pvt4,              /*739 Don't change this enum!!!*/
+    ModuleId_Pvt5,              /*740 Don't change this enum!!!*/
+    ModuleId_Pvt6,              /*741 Don't change this enum!!!*/
+    ModuleId_Pvt7,              /*742 Don't change this enum!!!*/
+    ModuleId_Pvt8,              /*743 Don't change this enum!!!*/
+    ModuleId_Pvt9,              /*744 Don't change this enum!!!*/
+    ModuleId_Pvt10,             /*745 Don't change this enum!!!*/
+    ModuleId_Pvt11,             /*746 Don't change this enum!!!*/
+    ModuleId_Pvt12,             /*747 Don't change this enum!!!*/
+    ModuleId_Pvt13,             /*748 Don't change this enum!!!*/
+    ModuleId_Pvt14,             /*749 Don't change this enum!!!*/
+    ModuleId_Pvt15,             /*750 Don't change this enum!!!*/
+    ModuleId_Pvt16,             /*751 Don't change this enum!!!*/
+    ModuleId_Pvt17,             /*752 Don't change this enum!!!*/
+    ModuleId_Pvt18,             /*753 Don't change this enum!!!*/
+    ModuleId_Pvt19,             /*754 Don't change this enum!!!*/
+    ModuleId_A78ae14,           /*755 Don't change this enum!!!*/
+    ModuleId_A78ae15,           /*756 Don't change this enum!!!*/
+    ModuleId_A78ae16,           /*757 Don't change this enum!!!*/
+    ModuleId_A78ae17,           /*758 Don't change this enum!!!*/
+    ModuleId_A78ae18,           /*759 Don't change this enum!!!*/
+    ModuleId_A78ae19,           /*760 Don't change this enum!!!*/
+    ModuleId_Dsuae4,            /*761 Don't change this enum!!!*/
+    ModuleId_Dsuae5,            /*762 Don't change this enum!!!*/
+    ModuleId_Bpu3,              /*763 Don't change this enum!!!*/
+    ModuleId_Smmu8,             /*764 Don't change this enum!!!*/
+    ModuleId_Smmu9,             /*765 Don't change this enum!!!*/
+    ModuleId_Smmu10,            /*766 Don't change this enum!!!*/
+    ModuleId_Smmu11,            /*767 Don't change this enum!!!*/
+    ModuleId_Smmu12,            /*768 Don't change this enum!!!*/
+    ModuleId_Smmu13,            /*769 Don't change this enum!!!*/
+    ModuleId_Smmu14,            /*770 Don't change this enum!!!*/
+    ModuleId_Smmu15,            /*771 Don't change this enum!!!*/
+    ModuleId_Mailbox10,         /*772 Don't change this enum!!!*/
+    ModuleId_Mailbox11,         /*773 Don't change this enum!!!*/
+    ModuleId_Mailbox12,         /*774 Don't change this enum!!!*/
+    ModuleId_Mailbox13,         /*775 Don't change this enum!!!*/
+    ModuleId_Mailbox14,         /*776 Don't change this enum!!!*/
+    ModuleId_Mailbox15,         /*777 Don't change this enum!!!*/
+    ModuleId_Mailbox16,         /*778 Don't change this enum!!!*/
+    ModuleId_Mailbox17,         /*779 Don't change this enum!!!*/
+    ModuleId_Mailbox18,         /*780 Don't change this enum!!!*/
+    ModuleId_Mailbox19,         /*781 Don't change this enum!!!*/
+    ModuleId_Crc0,              /*782 Don't change this enum!!!*/
+    ModuleId_Crc1,              /*783 Don't change this enum!!!*/
+    ModuleId_Crc2,              /*784 Don't change this enum!!!*/
+    ModuleId_Ddr6,              /*785 Don't change this enum!!!*/
+    ModuleId_Ddr7,              /*786 Don't change this enum!!!*/
+    ModuleId_Ddr8,              /*787 Don't change this enum!!!*/
+    ModuleId_Ddr9,              /*788 Don't change this enum!!!*/
+    ModuleId_Ddr10,             /*789 Don't change this enum!!!*/
+    ModuleId_Ddr11,             /*790 Don't change this enum!!!*/
+    ModuleId_Ddr12,             /*791 Don't change this enum!!!*/
+    ModuleId_Ddr13,             /*792 Don't change this enum!!!*/
+    ModuleId_Ddr14,             /*793 Don't change this enum!!!*/
+    ModuleId_Ddr15,             /*794 Don't change this enum!!!*/
+    ModuleId_Clock36,           /*795 Don't change this enum!!!*/
+    ModuleId_Clock37,           /*796 Don't change this enum!!!*/
+    ModuleId_Clock38,           /*797 Don't change this enum!!!*/
+    ModuleId_Clock39,           /*798 Don't change this enum!!!*/
+    ModuleId_Clock40,           /*799 Don't change this enum!!!*/
+    ModuleId_Clock41,           /*800 Don't change this enum!!!*/
+    ModuleId_Clock42,           /*801 Don't change this enum!!!*/
+    ModuleId_Clock43,           /*802 Don't change this enum!!!*/
+    ModuleId_Clock44,           /*803 Don't change this enum!!!*/
+    ModuleId_Clock45,           /*804 Don't change this enum!!!*/
+    ModuleId_Clock46,           /*805 Don't change this enum!!!*/
+    ModuleId_Clock47,           /*806 Don't change this enum!!!*/
+    ModuleId_Clock48,           /*807 Don't change this enum!!!*/
+    ModuleId_Clock49,           /*808 Don't change this enum!!!*/
+    ModuleId_Clock50,           /*809 Don't change this enum!!!*/
+    ModuleId_Clock51,           /*810 Don't change this enum!!!*/
+    ModuleId_Clock52,           /*811 Don't change this enum!!!*/
+    ModuleId_Clock53,           /*812 Don't change this enum!!!*/
+    ModuleId_Clock54,           /*813 Don't change this enum!!!*/
+    ModuleId_Clock55,           /*814 Don't change this enum!!!*/
+    ModuleId_Clock56,           /*815 Don't change this enum!!!*/
+    ModuleId_Clock57,           /*816 Don't change this enum!!!*/
+    ModuleId_Clock58,           /*817 Don't change this enum!!!*/
+    ModuleId_Clock59,           /*818 Don't change this enum!!!*/
+    ModuleId_Clock60,           /*819 Don't change this enum!!!*/
+    ModuleId_Clock61,           /*820 Don't change this enum!!!*/
+    ModuleId_Clock62,           /*821 Don't change this enum!!!*/
+    ModuleId_Clock63,           /*822 Don't change this enum!!!*/
+    ModuleId_Clock64,           /*823 Don't change this enum!!!*/
+    ModuleId_Clock65,           /*824 Don't change this enum!!!*/
+    ModuleId_Clock66,           /*825 Don't change this enum!!!*/
+    ModuleId_Clock67,           /*826 Don't change this enum!!!*/
+    ModuleId_Clock68,           /*827 Don't change this enum!!!*/
+    ModuleId_Clock69,           /*828 Don't change this enum!!!*/
+    ModuleId_Clock70,           /*829 Don't change this enum!!!*/
+    ModuleId_Clock71,           /*830 Don't change this enum!!!*/
+    ModuleId_Subsysreg36,       /*831 Don't change this enum!!!*/
+    ModuleId_Subsysreg37,       /*832 Don't change this enum!!!*/
+    ModuleId_Subsysreg38,       /*833 Don't change this enum!!!*/
+    ModuleId_Subsysreg39,       /*834 Don't change this enum!!!*/
+    ModuleId_Subsysreg40,       /*835 Don't change this enum!!!*/
+    ModuleId_Subsysreg41,       /*836 Don't change this enum!!!*/
+    ModuleId_Subsysreg42,       /*837 Don't change this enum!!!*/
+    ModuleId_Subsysreg43,       /*838 Don't change this enum!!!*/
+    ModuleId_Subsysreg44,       /*839 Don't change this enum!!!*/
+    ModuleId_Subsysreg45,       /*840 Don't change this enum!!!*/
+    ModuleId_Subsysreg46,       /*841 Don't change this enum!!!*/
+    ModuleId_Subsysreg47,       /*842 Don't change this enum!!!*/
+    ModuleId_Subsysreg48,       /*843 Don't change this enum!!!*/
+    ModuleId_Subsysreg49,       /*844 Don't change this enum!!!*/
+    ModuleId_Subsysreg50,       /*845 Don't change this enum!!!*/
+    ModuleId_Subsysreg51,       /*846 Don't change this enum!!!*/
+    ModuleId_Subsysreg52,       /*847 Don't change this enum!!!*/
+    ModuleId_Subsysreg53,       /*848 Don't change this enum!!!*/
+    ModuleId_Subsysreg54,       /*849 Don't change this enum!!!*/
+    ModuleId_Subsysreg55,       /*850 Don't change this enum!!!*/
+    ModuleId_Subsysreg56,       /*851 Don't change this enum!!!*/
+    ModuleId_Subsysreg57,       /*852 Don't change this enum!!!*/
+    ModuleId_Subsysreg58,       /*853 Don't change this enum!!!*/
+    ModuleId_Subsysreg59,       /*854 Don't change this enum!!!*/
+    ModuleId_Subsysreg60,       /*855 Don't change this enum!!!*/
+    ModuleId_Subsysreg61,       /*856 Don't change this enum!!!*/
+    ModuleId_Subsysreg62,       /*857 Don't change this enum!!!*/
+    ModuleId_Subsysreg63,       /*858 Don't change this enum!!!*/
+    ModuleId_Subsysreg64,       /*859 Don't change this enum!!!*/
+    ModuleId_Subsysreg65,       /*860 Don't change this enum!!!*/
+    ModuleId_Subsysreg66,       /*861 Don't change this enum!!!*/
+    ModuleId_Subsysreg67,       /*862 Don't change this enum!!!*/
+    ModuleId_Subsysreg68,       /*863 Don't change this enum!!!*/
+    ModuleId_Subsysreg69,       /*864 Don't change this enum!!!*/
+    ModuleId_Subsysreg70,       /*865 Don't change this enum!!!*/
+    ModuleId_Subsysreg71,       /*866 Don't change this enum!!!*/
+    ModuleId_Cmm36,             /*867 Don't change this enum!!!*/
+    ModuleId_Cmm37,             /*868 Don't change this enum!!!*/
+    ModuleId_Cmm38,             /*869 Don't change this enum!!!*/
+    ModuleId_Cmm39,             /*870 Don't change this enum!!!*/
+    ModuleId_Cmm40,             /*871 Don't change this enum!!!*/
+    ModuleId_Cmm41,             /*872 Don't change this enum!!!*/
+    ModuleId_Cmm42,             /*873 Don't change this enum!!!*/
+    ModuleId_Cmm43,             /*874 Don't change this enum!!!*/
+    ModuleId_Cmm44,             /*875 Don't change this enum!!!*/
+    ModuleId_Cmm45,             /*876 Don't change this enum!!!*/
+    ModuleId_Cmm46,             /*877 Don't change this enum!!!*/
+    ModuleId_Cmm47,             /*878 Don't change this enum!!!*/
+    ModuleId_Cmm48,             /*879 Don't change this enum!!!*/
+    ModuleId_Cmm49,             /*880 Don't change this enum!!!*/
+    ModuleId_Cmm50,             /*881 Don't change this enum!!!*/
+    ModuleId_Cmm51,             /*882 Don't change this enum!!!*/
+    ModuleId_Cmm52,             /*883 Don't change this enum!!!*/
+    ModuleId_Cmm53,             /*884 Don't change this enum!!!*/
+    ModuleId_Cmm54,             /*885 Don't change this enum!!!*/
+    ModuleId_Cmm55,             /*886 Don't change this enum!!!*/
+    ModuleId_Cmm56,             /*887 Don't change this enum!!!*/
+    ModuleId_Cmm57,             /*888 Don't change this enum!!!*/
+    ModuleId_Cmm58,             /*889 Don't change this enum!!!*/
+    ModuleId_Cmm59,             /*890 Don't change this enum!!!*/
+    ModuleId_Cmm60,             /*891 Don't change this enum!!!*/
+    ModuleId_Cmm61,             /*892 Don't change this enum!!!*/
+    ModuleId_Cmm62,             /*893 Don't change this enum!!!*/
+    ModuleId_Cmm63,             /*894 Don't change this enum!!!*/
+    ModuleId_Cmm64,             /*895 Don't change this enum!!!*/
+    ModuleId_Cmm65,             /*896 Don't change this enum!!!*/
+    ModuleId_Cmm66,             /*897 Don't change this enum!!!*/
+    ModuleId_Cmm67,             /*898 Don't change this enum!!!*/
+    ModuleId_Cmm68,             /*899 Don't change this enum!!!*/
+    ModuleId_Cmm69,             /*900 Don't change this enum!!!*/
+    ModuleId_Cmm70,             /*901 Don't change this enum!!!*/
+    ModuleId_Cmm71,             /*902 Don't change this enum!!!*/
+    ModuleId_Uart10,            /*903 Don't change this enum!!!*/
+    ModuleId_Uart11,            /*904 Don't change this enum!!!*/
+    ModuleId_Uart12,            /*905 Don't change this enum!!!*/
+    ModuleId_Uart13,            /*906 Don't change this enum!!!*/
+    ModuleId_Uart14,            /*907 Don't change this enum!!!*/
+    ModuleId_Uart15,            /*908 Don't change this enum!!!*/
+    ModuleId_Pmic8,             /*909 Don't change this enum!!!*/
+    ModuleId_Pmic9,             /*910 Don't change this enum!!!*/
+    ModuleId_Pmic10,            /*911 Don't change this enum!!!*/
+    ModuleId_Pmic11,            /*912 Don't change this enum!!!*/
+    ModuleId_Pmic12,            /*913 Don't change this enum!!!*/
+    ModuleId_Pmic13,            /*914 Don't change this enum!!!*/
+    ModuleId_Pmic14,            /*915 Don't change this enum!!!*/
+    ModuleId_Pmic15,            /*916 Don't change this enum!!!*/
+    ModuleId_Max      = 917,    /*917 Don't change this enum!!!*/
     ModuleDiag_KernelMax = 0x0FFF,
     ALL_ModuleIdMax = 0xFFFF,
 }Hobot_ModuleId;
@@ -846,10 +1108,14 @@ typedef enum {
     EventId_ClearErr,           /*54 Don't change this enum!!!*/
     EventId_BpuErr,             /*55 Don't change this enum!!!*/
     EventId_PeriodCheckFail,    /*56 Don't change this enum!!!*/
+#ifdef __linux__
+    EventId_Max       =  57,    /*57 Don't change this enum!!!*/
+#else
     EventId_IrqMismatch,        /*57 Don't change this enum!!!*/
     EventId_IrqLantency,        /*58 Don't change this enum!!!*/
     EventId_IrqHighFrequency,   /*59 Don't change this enum!!!*/
     EventId_MaskRegErr,	        /*60 Don't change this enum!!!*/
     EventId_Max       =  61,    /*61 Don't change this enum!!!*/
+#endif
 }Hobot_EventId;
 #endif /*ifndef DIAG_ID_H_*/

@@ -437,8 +437,7 @@ int32_t dc_hw_init(uint32_t id)
 	}
 
 	hw->pix_clk_rate = clk_get_rate(hw->pix_clk);
-#else
-#ifndef CONFIG_DISP_SPARKLER_DEBUG
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	ret = clk_prepare_enable(hw->dpi_clk);
 	if (ret < 0) {
 		IDU_ERR("[P%d]Failed to prepare/enable dpi_clk [%d].\n", id, ret);
@@ -462,8 +461,7 @@ int32_t dc_hw_init(uint32_t id)
 
 	hw->pix_clk_rate = clk_get_rate(hw->dpi_clk);
 #else
-	hw->pix_clk_rate = SPARKLER_CLK;
-#endif
+	hw->pix_clk_rate = MAX_DPI_CLK;
 #endif
 
 	// step1: disable output
@@ -650,9 +648,7 @@ int32_t dc_hw_deinit(uint32_t id)
 	clk_disable_unprepare(hw->axi_clk);
 #endif
 #endif
-#ifdef __linux__
 	debugfs_remove(hw->debugfs);
-#endif
 
 	return 0;
 }
@@ -683,7 +679,7 @@ int32_t dc_hw_update_plane(struct dc_hw *hw, uint32_t plane_index, struct idu_ch
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			plane->chan_base.dirty = true;
 		}
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		if (NULL != scale) {
 			if (plane_index != (uint32_t)IDU_CHANNEL3 && plane_index != (uint32_t)IDU_CHANNEL4) {
 				memcpy(&plane->scale, scale, sizeof(*scale) - sizeof(scale->dirty));
@@ -691,7 +687,7 @@ int32_t dc_hw_update_plane(struct dc_hw *hw, uint32_t plane_index, struct idu_ch
 				plane->scale.dirty = true;
 			}
 		}
-
+#endif
 		if (NULL != pos) {
 			memcpy(&plane->pos, pos,
 			       sizeof(*pos) - sizeof(pos->dirty));
@@ -1315,11 +1311,13 @@ static int32_t plane_roi_commit(struct dc_hw *hw, uint32_t layer)
 		if (ret < 0) {
 			return ret;
 		}
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		plane->scale.src_width = plane->roi.width;
 		plane->scale.src_height = plane->roi.height;
 		if (layer != (uint32_t)IDU_CHANNEL3 && layer != (uint32_t)IDU_CHANNEL4)
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			plane->scale.dirty = true;
+#endif
 	}
 
 	return 0;
@@ -1328,6 +1326,7 @@ static int32_t plane_roi_commit(struct dc_hw *hw, uint32_t layer)
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
 static int32_t plane_scale_commit(struct dc_hw *hw, uint32_t layer)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	struct dc_hw_plane *plane = NULL;
 	uint32_t port = hw->port;
 	int32_t ret = 0;
@@ -1350,7 +1349,7 @@ static int32_t plane_scale_commit(struct dc_hw *hw, uint32_t layer)
 		}
 
 	}
-
+#endif
 	return 0;
 }
 #endif
@@ -1540,7 +1539,7 @@ int32_t hb_dc_hw_setup_display(struct dc_hw *hw)
 {
 	uint32_t id = hw->port;
 	enum idu_format_dpi_e dpi_cfg;
-#ifndef CONFIG_DISP_SPARKLER_DEBUG
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	uint64_t clk_rate;
 	uint64_t get_clk = 0;
 #endif
@@ -1560,7 +1559,7 @@ int32_t hb_dc_hw_setup_display(struct dc_hw *hw)
 		IDU_DBG("[P%d]Enable actual ipi_clk = %lld\n", id, hw->ipi_clk_rate);
 	}
 #else
-#ifndef CONFIG_DISP_SPARKLER_DEBUG
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	get_clk = clk_get_rate(hw->dpi_clk);
 	if (hw->pix_clk_rate != ((uint64_t)hw->display.mode_clock * 1000U)
 		 || get_clk != hw->pix_clk_rate) {

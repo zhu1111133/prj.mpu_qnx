@@ -20,6 +20,7 @@ struct gen_pool;
  * @data: optional additional data used by the callback
  * @pool: the pool being allocated from
  */
+//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 typedef unsigned long (*genpool_algo_t)(unsigned long *map,
 			unsigned long size,
 			unsigned long start,
@@ -31,6 +32,7 @@ typedef unsigned long (*genpool_algo_t)(unsigned long *map,
 /*
  *  General purpose special memory pool descriptor.
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct gen_pool {
 	spinlock_t lock;
 	struct list_head chunks;	/* list of chunks in this pool */
@@ -47,6 +49,7 @@ struct gen_pool {
 /*
  *  General purpose special memory pool chunk descriptor.
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct gen_pool_chunk {
     int fd;
 	struct list_head next_chunk;	/* next chunk in pool */
@@ -61,6 +64,7 @@ struct gen_pool_chunk {
 /*
  *  gen_pool data descriptor for gen_pool_first_fit_align.
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct genpool_data_align {
 	int align;		/* alignment by bytes for starting address */
 };

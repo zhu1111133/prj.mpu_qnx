@@ -17,9 +17,6 @@
 #include <stdint.h>
 #ifndef HOBOT_MCU_CAMSYS
 #include <sys/ioctl.h>
-#ifndef _IOC_NR
-#define _IOC_NR(nr)		(((nr) >> 0) & ((1 << 8) - 1))
-#endif
 #endif
 
 #include "hb_camera_data_info.h"
@@ -64,6 +61,11 @@ extern "C" {
 #else
 #define SENSOR_IDEV_PATH	"/dev/sensor_iq_calib"
 #endif
+
+#define CAM_SENSOR_CPHY_LANE_DEFAULT		(3u)
+#define CAM_SENSOR_DPHY_LANE_DEFAULT		(4u)
+#define CAM_SENSOR_CSI_SPEED_1V_DEFAULT	(1200u)
+#define CAM_SENSOR_CSI_DATATYPE_DEFAULT	(0x2C)
 
 /**
  * @def SENSOR_DEV_NAME_LEN
@@ -131,8 +133,10 @@ extern int32_t camera_sensor_idev_totalsize(calib_info_t *cal_if);
 extern int32_t camera_sensor_idev_init(calib_info_t *cal_if, camera_calib_t *pcalib);
 extern int32_t camera_sensor_idev_deinit(calib_info_t *cal_if, camera_calib_t *pcalib);
 extern int32_t camera_sensor_idev_get_version(calib_info_t *cal_if, sensor_version_info_t *ver);
+#ifdef __QNX__
 extern int32_t camera_sensor_idev_get_share_handle(calib_info_t *cal_if, calib_buf_t *arg);
 extern int32_t camera_sensor_idev_put_share_handle(calib_info_t *cal_if, calib_buf_t *arg);
+#endif
 
 /*get mcu init flag*/
 extern int32_t camera_sensor_dev_get_mcu_init_flag(sensor_info_t *sen_if);

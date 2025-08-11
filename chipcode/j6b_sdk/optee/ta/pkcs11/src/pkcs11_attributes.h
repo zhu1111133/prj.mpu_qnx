@@ -117,6 +117,8 @@ enum processing_step {
 	PKCS11_FUNC_STEP_FINAL,
 };
 
+#define CFG_PKCS11_TA_EC_POINT_DUMMY_ATTRIBUTE
+
 /* Create an attribute list for a new object */
 enum pkcs11_rc
 create_attributes_from_template(struct obj_attrs **out, void *template,
@@ -124,7 +126,10 @@ create_attributes_from_template(struct obj_attrs **out, void *template,
 				enum processing_func func,
 				enum pkcs11_mechanism_id proc_mecha,
 				enum pkcs11_class_id template_class);
-
+enum pkcs11_rc
+create_priv_key_dummy_attributes(struct obj_attrs **out,
+				  struct obj_attrs *temp,
+				  enum processing_func function);
 /*
  * The various checks to be performed before a processing:
  * - create a new object in the current token state

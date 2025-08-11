@@ -293,7 +293,7 @@ typedef struct isp_context_work_item_s {
 #define ISP_INTER_SCHED_PRIORITY (OSAL_THREAD_PRI_IRQ + 1)
 #define ISP_INTER_BOTTON_HALF_SCHED_PRIORITY (OSAL_THREAD_PRI_IRQ)
 #define ISP_PROCESS_SCHED_PRIORITY (OSAL_THREAD_PRI_IRQ - 1)
-#else
+#elif defined(__linux__)
 #define ISP_INTER_BOTTON_HALF_SCHED_PRIORITY (50u)
 #define ISP_PROCESS_SCHED_PRIORITY (49u)
 #endif
@@ -335,9 +335,6 @@ typedef struct isp_context_work_item_s {
  * two frame timestamps
  */
 #define ISP_2FRAME_TIMESTAMPS (2132u)
-
-#define ISP0_HW_ID 0u
-#define ISP1_HW_ID 1u
 
 #define ISP_NAME_FORMAT "hb_isp%u"
 #define ISP_NAME_LEN 16
@@ -582,10 +579,10 @@ typedef struct isp_hw_ctx_s {
 	isp_irq_t isp_irq;
 	dev_t devno;
 
-	struct isp_subdev src_subdev[VIO_MAX_STREAM];
-	struct isp_subdev cap_subdev[VIO_MAX_STREAM];
+	struct isp_subdev src_subdev[ISP_IP_SENSOR_SLOTS];
+	struct isp_subdev cap_subdev[ISP_IP_SENSOR_SLOTS];
 	struct vio_group_task gtask;
-	struct vio_node vnode[VIO_MAX_STREAM];
+	struct vio_node vnode[ISP_IP_SENSOR_SLOTS];
 	struct vpf_device vps_device[2];
 
 	osal_atomic_t isp_open_cnt;
@@ -636,6 +633,10 @@ typedef struct isp_hw_ctx_s {
 
 	osal_sem_t hw_sem;
 	osal_sem_t hw_recovery;
+	// 2 passthru
+	uint32_t dual_passthru_flag;
+	uint32_t passthru_main_flow;
+	uint32_t passthru_checked_slot;
 } isp_hw_ctx_t;
 
 /**

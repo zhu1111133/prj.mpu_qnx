@@ -22,9 +22,11 @@
 #define DRIVERS_MEDIA_PLATFORM_HOBOT_ISP_SUBDEV_COMMON_INC_CAMERA_CTRL_H_
 
 #ifdef __linux__
+#include <linux/i2c-dev.h>
+#include <linux/i2c.h>
 #include <linux/miscdevice.h>
+#include <linux/spi/spi.h>
 #endif
-
 
 #include "inc/camera_subdev.h"
 

@@ -40,7 +40,7 @@
 
 static int32_t check_isp_status(uint32_t hw_id)
 {
-#if 0 //#ifdef ISP_J6
+#if 0
 	isp_hw_ctx_t *p_hw_ctx = HB_NULL;
 	uint32_t i;
 
@@ -379,6 +379,7 @@ static int32_t convert_axi_output_mode(isp_ctx_t *p_isp_ctx, const isp_axi_outpu
 		p_isp_ctx->output_raw_width = RAW_WIDTH_12;
 		break;
 	case AXI_OUTPUT_MODE_RAW16:
+	case AXI_OUTPUT_MODE_RAW16_LSB:
 		ret = (int32_t)OUT_FORMAT_AXI_OUTPUT_MODE_RAW16;
 		p_isp_ctx->output_raw_width = RAW_WIDTH_16;
 		break;
@@ -390,9 +391,18 @@ static int32_t convert_axi_output_mode(isp_ctx_t *p_isp_ctx, const isp_axi_outpu
 		ret = (int32_t)OUT_FORMAT_AXI_OUTPUT_MODE_Y8UV88;
 		break;
 	case AXI_OUTPUT_MODE_YUV422:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	case AXI_OUTPUT_MODE_YUV422_10_8_8:
+	case AXI_OUTPUT_MODE_YUV422_12_8_8:
+#endif
+		// modify 10/12bit in arm fw
 		ret = (int32_t)OUT_FORMAT_AXI_OUTPUT_MODE_Y8UV88_2X1;
 		break;
 	case AXI_OUTPUT_MODE_YUV420:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	case AXI_OUTPUT_MODE_YUV420_10_8_8:
+	case AXI_OUTPUT_MODE_YUV420_12_8_8:
+#endif
 		ret = (int32_t)OUT_FORMAT_AXI_OUTPUT_MODE_Y8UV88_2X2;
 		break;
 	case AXI_OUTPUT_MODE_IR8:
@@ -407,10 +417,12 @@ static int32_t convert_axi_output_mode(isp_ctx_t *p_isp_ctx, const isp_axi_outpu
 		p_isp_ctx->output_raw_width = RAW_WIDTH_12;
 		break;
 	case AXI_OUTPUT_MODE_YUV420_RAW16:
+	case AXI_OUTPUT_MODE_YUV420_RAW16_LSB:
 		ret = (int32_t)OUT_FORMAT_AXI_OUTPUT_MODE_Y8UV88_2X2_RAW16;
 		p_isp_ctx->output_raw_width = RAW_WIDTH_16;
 		break;
 	case AXI_OUTPUT_MODE_YUV422_RAW16:
+	case AXI_OUTPUT_MODE_YUV422_RAW16_LSB:
 		ret = (int32_t)OUT_FORMAT_AXI_OUTPUT_MODE_Y8UV88_2X1_RAW16;
 		p_isp_ctx->output_raw_width = RAW_WIDTH_16;
 		break;
@@ -544,45 +556,33 @@ static int32_t isp_set_output_attr(struct vio_video_ctx *vctx, isp_ochn_attr_t *
 		return ret;
 	}
 
-	if (STREAM_OUTPUT_MODE_ENABLE == ochn_attr->stream_output_mode) {
-#ifdef ISP_J6
-		if (p_hw_ctx->hw_id == ISP0_HW_ID) {
+	if (STREAM_OUTPUT_MODE_DISABLE != ochn_attr->stream_output_mode) {
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+		u8ret = application_command_impl_with_id(p_hw_ctx->hw_id, ctx_attach->slot_id, TGENERAL,
+						 OUTPUT_STREAMING_MODE_ID,
+						 (uint32_t)OUT_FORMAT_STREAMING_OUTPUT_MODE_Y8UV88_2X2,
+						 COMMAND_SET, &ret_value);
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+		u8ret = application_command_impl_with_id(p_hw_ctx->hw_id, ctx_attach->slot_id, TGENERAL,
+						 OUTPUT_STREAMING_MODE_ID,
+						 (uint32_t)OUT_FORMAT_STREAMING_OUTPUT_MODE_Y8UV88_2X1,
+						 COMMAND_SET, &ret_value);
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
+		if (p_hw_ctx->hw_id == ISP_HW0) {
 			u8ret = application_command_impl_with_id(p_hw_ctx->hw_id, ctx_attach->slot_id, TGENERAL,
 								 OUTPUT_STREAMING_MODE_ID,
 								 (uint32_t)OUT_FORMAT_STREAMING_OUTPUT_MODE_Y8UV88_2X1,
 								 COMMAND_SET, &ret_value);
-			if (u8ret != (uint8_t)HB_SUCCESS) {
-				LOG(LOG_ERR, "[hw%d][slot%d]application_command_impl error :TGENERAL ACTIVE_CONTEXT",
-					ctx_attach->hw_id, ctx_attach->slot_id);
-				return HB_FAILURE;
-			}
-
-		} else if (p_hw_ctx->hw_id == ISP1_HW_ID) {
+		} else if (p_hw_ctx->hw_id == ISP_HW1) {
 			u8ret = application_command_impl_with_id(p_hw_ctx->hw_id, ctx_attach->slot_id, TGENERAL,
 								 OUTPUT_STREAMING_MODE_ID,
 								 (uint32_t)OUT_FORMAT_STREAMING_OUTPUT_MODE_Y8UV88_2X2,
 								 COMMAND_SET, &ret_value);
-			if (u8ret != (uint8_t)HB_SUCCESS) {
-				LOG(LOG_ERR, "[hw%d][slot%d]application_command_impl error :TGENERAL ACTIVE_CONTEXT",
-					ctx_attach->hw_id, ctx_attach->slot_id);
-				return HB_FAILURE;
-			}
-
 		} else {
 			LOG(LOG_ERR, "wrong hw id = %d", p_hw_ctx->hw_id);
 		}
-#else
-		u8ret = application_command_impl_with_id(p_hw_ctx->hw_id, ctx_attach->slot_id, TGENERAL,
-							 OUTPUT_STREAMING_MODE_ID,
-							 (uint32_t)OUT_FORMAT_STREAMING_OUTPUT_MODE_Y8UV88_2X1,
-							 COMMAND_SET, &ret_value);
-		if (u8ret != (uint8_t)HB_SUCCESS) {
-			LOG(LOG_ERR, "[hw%d][slot%d]application_command_impl error :TGENERAL ACTIVE_CONTEXT",
-				ctx_attach->hw_id, ctx_attach->slot_id);
-			return HB_FAILURE;
-		}
-
 #endif
+
 	} else {
 		LOG(LOG_NOTICE, "[hw%d][slot%d]ochn_attr->stream_output_mode = %d", ctx_attach->hw_id,
 		    ctx_attach->slot_id, ochn_attr->axi_output_mode);
@@ -590,11 +590,12 @@ static int32_t isp_set_output_attr(struct vio_video_ctx *vctx, isp_ochn_attr_t *
 							 OUTPUT_STREAMING_MODE_ID,
 							 (uint32_t)OUT_FORMAT_STREAMING_OUTPUT_MODE_DISABLE,
 							 COMMAND_SET, &ret_value);
-		if (u8ret != (uint8_t)HB_SUCCESS) {
-			LOG(LOG_ERR, "[hw%d][slot%d]application_command_impl error :TGENERAL ACTIVE_CONTEXT",
-			    ctx_attach->hw_id, ctx_attach->slot_id);
-			return HB_FAILURE;
-		}
+	}
+
+	if (u8ret != (uint8_t)HB_SUCCESS) {
+		LOG(LOG_ERR, "[hw%d][slot%d]application_command_impl error :TGENERAL ACTIVE_CONTEXT",
+				ctx_attach->hw_id, ctx_attach->slot_id);
+		return HB_FAILURE;
 	}
 
 	if (0 != osal_sema_down_interruptible(&p_isp_ctx->slot_sem)) {
@@ -1116,7 +1117,7 @@ static int32_t isp_pipe_stop(struct vio_video_ctx *vctx)
 		}
 
 		if (iterations >= 100u) {
-			LOG_PR_INFO("[hw%d][slot%d]Failed to wait idle after %d ms, counter_sensor=%d, counter_demosaic=%d",
+			LOG_PR_INFO("[hw%d][slot%d]Wait idle timeout after %d ms, counter_sensor=%d, counter_demosaic=%d",
 				    hw_id, slot_id, iterations, counter_sensor, counter_demosaic);
 		}
 	} else {
@@ -1132,7 +1133,7 @@ static int32_t isp_pipe_stop(struct vio_video_ctx *vctx)
 		}
 
 		if (iterations >= 100u) {
-			LOG_PR_INFO("[hw%d][slot%d]Failed to wait idle after %d ms, status=%d.", hw_id, slot_id, iterations,
+			LOG_PR_INFO("[hw%d][slot%d]Wait idle timeout after %d ms, status=%d.", hw_id, slot_id, iterations,
 				acamera_frontend_mcfe_slot_status_read(phy_addr_isp(hw_id), slot_id));
 		}
 	}
@@ -1256,6 +1257,7 @@ static int32_t isp_slot_start(struct vio_video_ctx *vctx)
 */
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_09
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 static void isp_set_output_buf_attr(struct vbuf_group_info *group_attr, isp_axi_output_mode_e axi_output_mode,
 					      uint32_t *ochn_data_width)
 {
@@ -1281,6 +1283,7 @@ static void isp_set_output_buf_attr(struct vbuf_group_info *group_attr, isp_axi_
 		*ochn_data_width = 12;
 		break;
 	case AXI_OUTPUT_MODE_RAW16:
+	case AXI_OUTPUT_MODE_RAW16_LSB:
 		group_attr->info[0].buf_attr.format = (int32_t)MEM_PIX_FMT_RAW16;
 		group_attr->info[0].buf_attr.planecount = 1;
 		*ochn_data_width = 16;
@@ -1305,6 +1308,28 @@ static void isp_set_output_buf_attr(struct vbuf_group_info *group_attr, isp_axi_
 		group_attr->info[0].buf_attr.planecount = 2;
 		*ochn_data_width = 8;
 		break;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	case AXI_OUTPUT_MODE_YUV420_10_8_8:
+		group_attr->info[0].buf_attr.format = (int32_t)MEM_PIX_FMT_NV12_10_8_8;
+		group_attr->info[0].buf_attr.planecount = 2;
+		*ochn_data_width = 16;
+		break;
+	case AXI_OUTPUT_MODE_YUV420_12_8_8:
+		group_attr->info[0].buf_attr.format = (int32_t)MEM_PIX_FMT_NV12_12_8_8;
+		group_attr->info[0].buf_attr.planecount = 2;
+		*ochn_data_width = 16;
+		break;
+	case AXI_OUTPUT_MODE_YUV422_10_8_8:
+		group_attr->info[0].buf_attr.format = (int32_t)MEM_PIX_FMT_NV16_10_8_8;
+		group_attr->info[0].buf_attr.planecount = 2;
+		*ochn_data_width = 16;
+		break;
+	case AXI_OUTPUT_MODE_YUV422_12_8_8:
+		group_attr->info[0].buf_attr.format = (int32_t)MEM_PIX_FMT_NV16_12_8_8;
+		group_attr->info[0].buf_attr.planecount = 2;
+		*ochn_data_width = 16;
+		break;
+#endif
 	case AXI_OUTPUT_MODE_YUV420_RAW12:
 		group_attr->info[0].buf_attr.format = (int32_t)MEM_PIX_FMT_NV12;
 		group_attr->info[0].buf_attr.planecount = 2;
@@ -1332,6 +1357,7 @@ static void isp_set_output_buf_attr(struct vbuf_group_info *group_attr, isp_axi_
 		*ochn_data_width = 8;
 		break;
 	case AXI_OUTPUT_MODE_YUV420_RAW16:
+	case AXI_OUTPUT_MODE_YUV420_RAW16_LSB:
 		group_attr->info[0].buf_attr.format = (int32_t)MEM_PIX_FMT_NV12;
 		group_attr->info[0].buf_attr.planecount = 2;
 		group_attr->info[1].buf_attr.format = (int32_t)MEM_PIX_FMT_RAW16;
@@ -1345,6 +1371,7 @@ static void isp_set_output_buf_attr(struct vbuf_group_info *group_attr, isp_axi_
 		*ochn_data_width = 8;
 		break;
 	case AXI_OUTPUT_MODE_YUV422_RAW16:
+	case AXI_OUTPUT_MODE_YUV422_RAW16_LSB:
 		group_attr->info[0].buf_attr.format = (int32_t)MEM_PIX_FMT_NV16;
 		group_attr->info[0].buf_attr.planecount = 2;
 		group_attr->info[1].buf_attr.format = (int32_t)MEM_PIX_FMT_RAW16;
@@ -1451,6 +1478,9 @@ static int32_t isp_video_reqbufs_src(struct vio_video_ctx *vctx, uint32_t slot_i
 		break;
 	case 16:
 		group_attr->info[0].buf_attr.format = (int32_t)MEM_PIX_FMT_RAW16;
+		break;
+	case 20:
+		group_attr->info[0].buf_attr.format = (int32_t)MEM_PIX_FMT_RAW20;
 		break;
 	case 24:
 		group_attr->info[0].buf_attr.format = (int32_t)MEM_PIX_FMT_RAW24;
@@ -2443,16 +2473,46 @@ static int32_t isp_video_streamon(struct vio_video_ctx *vctx)
 
 		if (SCHED_MODE_PASS_THRU == p_hw_ctx->sched_mode) {
 			if (p_isp_ctx->isp_attr.channel.slot_id != p_isp_ctx->cim_channel) {
-				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
 				//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason 10_4_violation
 				//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS],	## violation reason 10_7_violation
 				//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason 20_7_violation
 				camsys_set_wt_ctrl(p_hw_ctx->hw_id, WT_CFG(slot_id, p_isp_ctx->cim_channel));
+
+				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
 				acamera_frontend_stream_crossbar_stream1_source_write(phy_addr_isp(p_hw_ctx->hw_id), p_isp_ctx->cim_channel);
 			} else {
 				acamera_frontend_stream_crossbar_stream1_source_write(phy_addr_isp(p_hw_ctx->hw_id), 0u);
 			}
 			acamera_frontend_stream_crossbar_stream1_select_write(phy_addr_isp(p_hw_ctx->hw_id), 1u);
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+			//slot input
+			if (0 != osal_sema_down_timeout(&p_hw_ctx->hw_sem, SOFT_OPEN_SEM_TIMER_OUT_MS)) {
+				LOG(LOG_ERR, "[hw%d][slot%d]get hw_sem is timeout", p_hw_ctx->hw_id, slot_id);
+				return HB_FAILURE;
+			}
+
+			if (p_isp_ctx->isp_attr.channel.slot_id == 0u) {
+				p_hw_ctx->passthru_main_flow = vctx->flow_id;
+				LOG_PR_INFO("[hw%d][slot%d]passthru_main_flow=%d", p_hw_ctx->hw_id, slot_id, vctx->flow_id);
+			}
+			//channel switch
+			acamera_isp_ctx_ptr_t acamera_ctx;
+			acamera_ctx = (acamera_isp_ctx_ptr_t)get_ctx_ptr(p_hw_ctx->hw_id, 1);
+			acamera_isp_pipeline_channel1_select_write((uint64_t)acamera_ctx->settings.isp_base, slot_id);
+			acamera_isp_pipeline_bypass_channel_switch_write((uint64_t)acamera_ctx->settings.isp_base, 0);
+			if (osal_atomic_read(&p_hw_ctx->isp_open_cnt) == 2) {
+				//slot input0 0xffffff00
+				//slot input1 0xffff01ff
+				acamera_frontend_mcfe_slot_inputs_write((uint64_t)phy_addr_isp(p_hw_ctx->hw_id), 0, 0, 0);
+				acamera_frontend_mcfe_slot_inputs_write((uint64_t)phy_addr_isp(p_hw_ctx->hw_id), 1, 0, 0xff);
+				acamera_frontend_mcfe_slot_inputs_write((uint64_t)phy_addr_isp(p_hw_ctx->hw_id), 1, 1, 1);
+				//cross bar to 0 as dfefult
+				switch_crossbar(p_hw_ctx->hw_id, 0);
+				p_hw_ctx->dual_passthru_flag = 1;
+			}
+			osal_sema_up(&p_hw_ctx->hw_sem);
+#endif
 		}
 
 		LOG_PR_INFO("[hw%d][slot%d][S%d]isp_video_streamon", p_hw_ctx->hw_id, slot_id, vnode->flow_id);
@@ -3505,7 +3565,9 @@ static int32_t isp_vpf_close(struct vio_video_ctx *vctx)
 		// system_isp_write_32(phy_addr_isp(hw_id) + 0xe160, 0); //skip tpg
 
 		check_isp_status(p_hw_ctx->hw_id);
-		//camsys_set_wt_ctrl(p_hw_ctx->hw_id, DEFAULT_WT_CTRL);  	/* note wait reset ok */
+
+		camsys_set_wt_ctrl(p_hw_ctx->hw_id, DEFAULT_WT_CTRL);
+
 		LOG_PR_INFO("[hw%d][slot%d]isp release end", hw_id, slot_id);
 	}
 
@@ -3549,7 +3611,7 @@ int32_t hobot_isp_device_node_init(uint32_t hw_id)
 	}
 
 	vnode = p_hw_ctx->vnode;
-	for (i = 0; i < VIO_MAX_STREAM; i++) {
+	for (i = 0; i < ISP_IP_SENSOR_SLOTS; i++) {
 		vnode[i].id = ISP_MODULE;
 		vnode[i].hw_id = p_hw_ctx->hw_id;
 		vnode[i].flow_id = INVALID_FLOW_ID;
@@ -3595,7 +3657,9 @@ int32_t hobot_isp_device_node_init(uint32_t hw_id)
 	p_hw_ctx->vps_device[0].vnode = vnode;
 	p_hw_ctx->vps_device[0].max_ctx = (int32_t)ISP_IP_SENSOR_SLOTS;
 	p_hw_ctx->vps_device[0].iommu_dev = &p_hw_ctx->pdev->dev;
-	//p_hw_ctx->vps_device[0].osdev.owner = THIS_MODULE;
+#ifdef __linux__
+	p_hw_ctx->vps_device[0].osdev.owner = THIS_MODULE;
+#endif
 #ifdef __QNX__
 	p_hw_ctx->vps_device[0].osdev.cdev.pool_attr.hi_water = 1U;
 #endif
@@ -3608,7 +3672,9 @@ int32_t hobot_isp_device_node_init(uint32_t hw_id)
 	p_hw_ctx->vps_device[1].vnode = vnode;
 	p_hw_ctx->vps_device[1].max_ctx = (int32_t)ISP_IP_SENSOR_SLOTS;
 	p_hw_ctx->vps_device[1].iommu_dev = &p_hw_ctx->pdev->dev;
-	//p_hw_ctx->vps_device[1].osdev.owner = THIS_MODULE;
+#ifdef __linux__
+	p_hw_ctx->vps_device[1].osdev.owner = THIS_MODULE;
+#endif
 #ifdef __QNX__
 	p_hw_ctx->vps_device[1].osdev.cdev.pool_attr.hi_water = 1U;
 #endif
@@ -3778,6 +3844,18 @@ int32_t isp_all_ctx_init(uint32_t hw_id)
 		else
 			p_isp_ctx->is_remote = HB_FALSE;
 	}
+
+	for (i = FIRMWARE_SENSOR_NUMBER; i < FIRMWARE_CONTEXT_NUMBER; i++) {
+		p_isp_ctx = isp_drv_get_ctx(hw_id, i);
+		if (p_isp_ctx == (isp_ctx_t *)HB_NULL) {
+			LOG(LOG_ERR, "[hw%d][slot%d], p_isp_ctx is null", hw_id, i);
+			return HB_FAILURE;
+		}
+
+		osal_mutex_init(&p_isp_ctx->interrupt_ctx_mutex); /* [12, 15] */
+		osal_sema_init(&p_isp_ctx->close_sem, 1); /*[12, 15] */
+	}
+
 	return HB_SUCCESS;
 }
 
@@ -3815,29 +3893,49 @@ int32_t isp_all_ctx_deinit(uint32_t hw_id)
 	return HB_SUCCESS;
 }
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+static void isp_recover_cfg(uint32_t regs_base_phy, uint32_t cnt, isp_hw_ctx_t *p_hw_ctx)
+#else
 static void isp_recover_cfg(uint32_t regs_base_phy, uint32_t cnt)
+#endif
 {
 	uint32_t slot_id = 0;
 
 	acamera_frontend_mcfe_slot_mode_write(regs_base_phy, slot_id, 1);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if(p_hw_ctx->dual_passthru_flag != 0)
+		acamera_frontend_mcfe_slot_mode_write(regs_base_phy, 1, 1);
+#endif
+#ifdef ISP_STL
 	if (0u == cnt) {
 		for (uint32_t i = AID_SAFETY_SLOT_START_ID; i < (AID_SAFETY_SLOT_START_ID + AID_SAFETY_SLOT_MAX_NUM); i++) {
 			acamera_frontend_mcfe_slot_mode_write(regs_base_phy, i, 3);
 		}
 	}
+#endif
 	wmb();
 }
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+static void isp_cancel_and_clear(uint32_t regs_base_phy, uint32_t cnt, isp_hw_ctx_t *p_hw_ctx)
+#else
 static void isp_cancel_and_clear(uint32_t regs_base_phy, uint32_t cnt)
+#endif
 {
 	uint32_t slot_id = 0;
 
 	acamera_frontend_mcfe_slot_mode_write(regs_base_phy, slot_id, 6);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if(p_hw_ctx->dual_passthru_flag != 0)
+		acamera_frontend_mcfe_slot_mode_write(regs_base_phy, 1, 6);
+#endif
+#ifdef ISP_STL
 	if (0u == cnt) {
 		for (uint32_t i = AID_SAFETY_SLOT_START_ID; i < (AID_SAFETY_SLOT_START_ID + AID_SAFETY_SLOT_MAX_NUM); i++) {
 			acamera_frontend_mcfe_slot_mode_write(regs_base_phy, i, 6);
 		}
 	}
+#endif
 	wmb();
 }
 
@@ -3848,27 +3946,47 @@ static void isp_global_reset(uint32_t regs_base_phy)
 	acamera_frontend_pipeline_frontend_global_fsm_reset_write(regs_base_phy, 0);
 }
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+static void isp_disable_slots(uint32_t regs_base_phy, uint32_t cnt, isp_hw_ctx_t *p_hw_ctx)
+#else
 static void isp_disable_slots(uint32_t regs_base_phy, uint32_t cnt)
+#endif
 {
-	uint32_t i;
 	uint32_t slot_id = 0;
 
+#ifdef ISP_STL
 	if (0u == cnt) {
-		for (i = AID_SAFETY_SLOT_START_ID; i < (AID_SAFETY_SLOT_START_ID + AID_SAFETY_SLOT_MAX_NUM); i++) {
+		for (uint32_t i = AID_SAFETY_SLOT_START_ID; i < (AID_SAFETY_SLOT_START_ID + AID_SAFETY_SLOT_MAX_NUM); i++) {
 			acamera_frontend_mcfe_slot_mode_write(regs_base_phy, i, 0);
 		}
 	}
+#endif
 	acamera_frontend_mcfe_slot_mode_write(regs_base_phy, slot_id, 0);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if(p_hw_ctx->dual_passthru_flag != 0)
+		acamera_frontend_mcfe_slot_mode_write(regs_base_phy, 1, 0);
+#endif
 }
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+static void isp_reset(uint32_t hw_id, uint32_t cnt, isp_hw_ctx_t *p_hw_ctx)
+#else
 static void isp_reset(uint32_t hw_id, uint32_t cnt)
+#endif
 {
 	uint32_t regs_base_phy = phy_addr_isp(hw_id);
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	isp_disable_slots(regs_base_phy, cnt, p_hw_ctx);
+	isp_global_reset(regs_base_phy);
+	isp_cancel_and_clear(regs_base_phy, cnt, p_hw_ctx);
+	isp_recover_cfg(regs_base_phy, cnt, p_hw_ctx);
+#else
 	isp_disable_slots(regs_base_phy, cnt);
 	isp_global_reset(regs_base_phy);
 	isp_cancel_and_clear(regs_base_phy, cnt);
 	isp_recover_cfg(regs_base_phy, cnt);
+#endif
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
@@ -3914,9 +4032,22 @@ void isp_passthru_recovery(struct vio_node *vnode)
 		cnt--;
 	}
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	isp_reset(hw_id, cnt, p_hw_ctx);
+#else
 	isp_reset(hw_id, cnt);
+#endif
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if (p_hw_ctx->dual_passthru_flag != 0u) {
+		camsys_set_wt_reset(hw_id, 0x3u);
+		switch_crossbar(hw_id, acamera_frontend_mcfe_current_slot_read(phy_addr_isp(hw_id)));
+	} else {
+		camsys_set_wt_reset(hw_id, 0x1u);
+	}
+#else
 	camsys_set_wt_reset(hw_id, 0x1u);
+#endif
 	vio_recovery_done(vnode);
 	osal_sema_up(&p_hw_ctx->hw_recovery);
 

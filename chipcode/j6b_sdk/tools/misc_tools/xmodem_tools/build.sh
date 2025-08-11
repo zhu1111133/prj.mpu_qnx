@@ -15,19 +15,15 @@ function gen_xmodem_tools
     cp -af ${HR_TOP_DIR}/tools/misc_tools/xmodem_tools/*        ${xmodem_dir}/
     rm ${xmodem_dir}/build.sh
 
-    evm_xmodem_dir=${xmodem_dir}/out/j6e/evm/
+    evm_xmodem_dir=${xmodem_dir}/out/j6b/mpc4/
     rm -rf ${evm_xmodem_dir}/*
     mkdir -p ${evm_xmodem_dir}
     cp ${TARGET_DEPLOY_DIR}/uboot/u-boot.bin                  ${evm_xmodem_dir}
     cp ${TARGET_DEPLOY_DIR}/bl31/bl31.bin                     ${evm_xmodem_dir}
     cp ${TARGET_DEPLOY_DIR}/optee/${HR_TARGET_MODE}/tee-pager_v2.bin    ${evm_xmodem_dir}
-    cp ${TARGET_DEPLOY_DIR}/spl/u-boot-spl_ddr.bin            ${evm_xmodem_dir}
-    cp ${TARGET_DEPLOY_DIR}/acore_cfg/hobot-j6e-bl31.dtb      ${evm_xmodem_dir}
+    cp ${TARGET_DEPLOY_DIR}/spl/u-boot-spl.bin                ${evm_xmodem_dir}
+    cp ${TARGET_DEPLOY_DIR}/acore_cfg/hobot-j6x-bl31.dtb      ${evm_xmodem_dir}
     cp ${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/*.bin              ${evm_xmodem_dir}
-    cp ${TARGET_DEPLOY_DIR}/mcu/J6_MCU_Galaxy/J6_MCU_DEBUG.bin              ${evm_xmodem_dir}/J6E_MCU_Galaxy_V1.0.bin
-    cp ${TARGET_DEPLOY_DIR}/mcu/J6_MCU_Brandy/J6M_Brandy_V2.0.bin           ${evm_xmodem_dir}/J6M_MCU_Brandy_V2.0.bin
-    cp ${TARGET_DEPLOY_DIR}/mcu/J6_MCU_Starfish/J6E_SIP_Starfish_V2.0.bin   ${evm_xmodem_dir}/J6E_MCU_SIP_Starfish_V2.0.bin
-    cp ${TARGET_DEPLOY_DIR}/mcu/J6_MCU_Starfish/J6M_SIP_Starfish_V2.0.bin   ${evm_xmodem_dir}/J6M_MCU_SIP_Starfish_V2.0.bin
     cp ${TARGET_DEPLOY_DIR}/sbl/cmd_load_sbl                  ${evm_xmodem_dir}
     cp ${TARGET_DEPLOY_DIR}/sbl/sbl.pkg                       ${evm_xmodem_dir}
     cp ${TARGET_DEPLOY_DIR}/sbl/cmd_exit                      ${evm_xmodem_dir}

@@ -21,7 +21,12 @@
 
 #include "hb_st_persistency.h"
 
+#ifdef __QNX__
 #define STORAGE_SOCKET_PATH "/userdata/optee/storage_socket"	/**< socket used file path */
+#endif
+#ifdef __linux__
+#define STORAGE_SOCKET_PATH "/opt/storage_socket"	            /**< socket used file path */
+#endif
 #define MAX_DATA_LENGTH		(0xffffffffLL)
 
 /**

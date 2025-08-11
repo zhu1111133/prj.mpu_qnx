@@ -15,6 +15,13 @@
 
 #define HOBOT_J6I2C_TIMEOUT		10000000*100 /* wait interrupt timeout 10ms*100 */
 
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
+#define HOBOT_J6I2C_DEFAULT_APBCLK 240000000
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define HOBOT_J6I2C_DEFAULT_APBCLK 200000000
+#endif
+
+
 #ifndef BIT
 #define BIT(x)              (1 << x)
 #endif
@@ -396,7 +403,9 @@ struct _hobot_j6i2c_t {
     osal_spinlock_t i2c_stl_spinlock;
     bool is_assert;
 #endif
-
+#ifdef CONFIG_I2C_BUSLOCK
+	struct i2clock_cdev  *lock_cdev;
+#endif
 };
 
 /**

@@ -83,7 +83,8 @@ static void pym_set_src_buffer_addr(struct pym_subdev *subdev,
 	shadow_index = subdev->shadow_index;
 	chn_ctrl = &subdev->pym_cfg.chn_ctrl;
 	invalid_y_offset = chn_ctrl->invalid_head_lines * chn_ctrl->src_in_stride_y;
-	invalid_uv_offset = chn_ctrl->invalid_head_lines * chn_ctrl->src_in_stride_uv;
+	invalid_uv_offset = (chn_ctrl->invalid_head_lines / 2u + chn_ctrl->invalid_head_lines % 2u) *
+							chn_ctrl->src_in_stride_uv;
 	y_addr = frame->vbuf.iommu_paddr[0][0] + frame->frameinfo.addr_offset[0][0] + invalid_y_offset;
 	uv_addr = frame->vbuf.iommu_paddr[0][1] + frame->frameinfo.addr_offset[0][1] + invalid_uv_offset;
 	pym_shd_set_rdma_addr(pym->base_reg, shadow_index, y_addr, uv_addr);
@@ -154,6 +155,36 @@ static void pym_shd_enable_output(const struct pym_subdev *subdev, u32 enable)
 	vio_dbg("%s shadow%d enable %d\n", __func__, shadow_index, enable);/*PRQA S 0685,1294*/
 }
 
+static s32 pym_get_src_format(u8 data_type)
+{
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if (data_type == 0x1u)
+		return (s32)MEM_PIX_FMT_NV12_10_8_8;
+	else if(data_type == 0x2u)
+		return (s32)MEM_PIX_FMT_NV12_12_8_8;
+	else
+		return (s32)MEM_PIX_FMT_NV12;
+#else
+	return (s32)MEM_PIX_FMT_NV12;
+#endif
+}
+
+
+static s32 pym_get_ds_format(u8 data_type, u32 ds_num, s32 src_format)
+{
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	u32 force_8bit = 0;
+	force_8bit = (u32)data_type & (u32)(1ul << ds_num);
+	if (force_8bit != 0u)
+		return (s32)MEM_PIX_FMT_NV12;
+	else
+		return src_format;
+#else
+	return (s32)MEM_PIX_FMT_NV12;
+#endif
+}
+
+
 /**
  * @NO{S09E02C01}
  * @ASIL{B}
@@ -189,7 +220,9 @@ static void pym_set_ochn_bind_param(struct pym_subdev *subdev)
 			frame->frameinfo.ion_id[0][0] = frame->vbuf.vgroup_info.info[layer_index].share_id[0];
 			frame->frameinfo.ion_id[0][1] = frame->vbuf.vgroup_info.info[layer_index].share_id[1];
 		}
-		vdev->chn_attr.format = (s32)MEM_PIX_FMT_NV12;
+		vdev->chn_attr.format = pym_get_ds_format(
+									subdev->pym_cfg.outdata_type, layer_index,
+									pym_get_src_format(subdev->pym_cfg.indata_type));
 		vdev->chn_attr.width = pym_cfg->chn_ctrl.ds_roi_info[layer_index].out_width;
 		vdev->chn_attr.height = pym_cfg->chn_ctrl.ds_roi_info[layer_index].out_height;
 		vdev->chn_attr.wstride = pym_cfg->chn_ctrl.ds_roi_info[layer_index].wstride_y;
@@ -275,6 +308,19 @@ static s32 pym_bind_online_isp(struct vio_subdev *vdev, struct vio_subdev *remot
 	subdev = container_of(vdev, struct pym_subdev, vdev);
 	pym = subdev->pym;
 	remote_attr = &remote_vdev->chn_attr;
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if (pym->work_mode == PYM_AUTO_MODE && remote_attr->work_mode == PYM_OTF_MODE &&
+		(!osal_test_bit((u32)PYM_ONLINE_CIM, &pym->state))) {
+		osal_set_bit((u32)PYM_ONLINE_ISP, &pym->state);
+		if (subdev->pym_cfg.slot_id != remote_attr->slot_id) {
+			return -EFAULT;
+		}
+
+		return 0;
+	}
+#endif
+
 	if ((pym->work_mode == remote_attr->work_mode) &&
 		(!osal_test_bit((u32)PYM_ONLINE_CIM, &pym->state))) {
 		osal_set_bit((u32)PYM_ONLINE_ISP, &pym->state);
@@ -381,12 +427,15 @@ static s32 pym_bind_online_src(struct vio_subdev *vdev, struct vio_subdev *remot
  * @callergraph
  * @design
  */
-static s32 pym_check_ichn_bind_resol(struct vio_subdev *vdev, struct vio_chn_attr *chn_attr)
+static s32 pym_check_ichn_bind_resol(struct vio_subdev *vdev, struct vio_chn_attr *chn_attr, enum vio_bind_type bind_type)
 {
 	s32 ret = 0;
 	struct pym_subdev *subdev;
 	chn_ctrl_t *chn_ctrl;
-
+	//J6B ISP-otf-PYM format YUV422_y12bit
+	//J6E ISP-otf-YNR-otf-PYM format YUV420 or ISP-otf-PYM YUV422
+	//J6P ISP-otf-YNR-otf-PYM format YUV420
+	s32 format = (s32)MEM_PIX_FMT_NV12;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
@@ -399,10 +448,12 @@ static s32 pym_check_ichn_bind_resol(struct vio_subdev *vdev, struct vio_chn_att
 			chn_attr->width, chn_attr->height);
 		return -EFAULT;
 	}
-
-	if (chn_attr->format != (s32)MEM_PIX_FMT_NV12) {
+	if (bind_type != CHN_BIND_OTF) {
+		format = pym_get_src_format(subdev->pym_cfg.indata_type);
+	}
+	if (chn_attr->format != format) {
 		vio_err("%s: wrong format(%d), expect(%d)\n", __func__,
-			chn_attr->format, MEM_PIX_FMT_NV12);
+			chn_attr->format, format);
 		return -EFAULT;
 	}
 
@@ -439,7 +490,7 @@ s32 pym_allow_bind(struct vio_subdev *vdev, struct vio_subdev *remote_vdev, enum
 	subdev = container_of(vdev, struct pym_subdev, vdev);
 	pym = subdev->pym;
 	if (vdev->id == VNODE_ID_SRC) {
-		ret = pym_check_ichn_bind_resol(vdev, &remote_vdev->chn_attr);
+		ret = pym_check_ichn_bind_resol(vdev, &remote_vdev->chn_attr, bind_type);
 		if (ret < 0)
 			return ret;
 
@@ -578,7 +629,6 @@ static u8 pym_set_cap_subdev_config(struct vio_subdev *vdev)
 			vio_warn("[S%d][C%d] %s process queue count beyond %d, please check it\n",
 				vnode->flow_id, vnode->ctx_id, __func__, PROCESS_LIMIT_COUNT);
 		vio_x_barrier_irqr(framemgr, flags);
-
 		pym_set_ds_buffer_addr(pym, shadow_index, frame);
 		if (!osal_test_bit(vnode->ctx_id, &pym->ctx_en_state)) {
 			pym_shd_enable_output(subdev, 1);
@@ -781,6 +831,12 @@ static void pym_set_shadow_cfg(struct pym_subdev *subdev) /* config by src node*
 			subdev->preint_mask &= ~((u32)1u << i);
 		}
 	}
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if (pym->hw_id == 0u) {
+		pym_shd_set_indata_type(pym->base_reg, shadow_index, (u32)pym_cfg->indata_type);
+		pym_shd_set_outdata_type(pym->base_reg, shadow_index, ((u32)pym_cfg->outdata_type << PYM_SIGIB_OUT_TYPE_SHIFT));
+	}
+#endif
 	pym_set_shd_rdy(pym->base_reg, shadow_index, 1);
 	vio_dbg("[%s] %s: preint_mask 0x%x\n", subdev->vdev.name, __func__, subdev->preint_mask);/*PRQA S 0685,1294*/
 	vio_dbg("[%s] %s: src_in_width = %d, src_in_height = %d\n",/*PRQA S 0685,1294*/
@@ -817,10 +873,16 @@ static void pym_set_common_cfg(struct pym_subdev *subdev)
 
 		if (osal_test_bit((u32)PYM_ONLINE_CIM, &pym->state)) {
 			pym_set_online_src(pym->base_reg, ONLINE_FROM_CIM);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+			pym_set_online_en(pym->base_reg, ONLINE_MODE);
+#endif
 		} else {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 			if (pym->hw_id == PYM1_HW_ID)
 				pym_set_data_fmt(pym->base_reg, YUV420_MODE);
-
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+			pym_set_data_fmt(pym->base_reg, YUV420_MODE);
+#endif
 			pym_set_online_en(pym->base_reg, ONLINE_MODE);
 			pym_set_online_src(pym->base_reg, ONLINE_FROM_ISP);
 		}
@@ -1029,6 +1091,43 @@ static void pym_subdev_share_param(struct vio_node *vnode)
  * @NO{S09E02C01}
  * @ASIL{B}
  * @brief Initialize pym hardware;
+ * @param[in] *pym: point to struct j6_pym_dev instance;
+ * @param[in] *pym_cfg: point to pym_cfg_t instance;
+ * @retval "= 0": success
+ * @retval "< 0": failure
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static s32 pym_check_params(struct j6_pym_dev *pym, chn_ctrl_t *chn_ctrl)
+{
+	s32 ret = 0;
+	u32 err_count = 0;
+
+	if (chn_ctrl->src_in_width > pym->max_witdh) {
+		err_count++;
+		vio_err("%s: src width %d > %d", __func__,  chn_ctrl->src_in_width, pym->max_witdh);
+	}
+
+	if (chn_ctrl->src_in_height > pym->max_height) {
+		err_count++;
+		vio_err("%s: src width %d > %d", __func__,  chn_ctrl->src_in_height, pym->max_height);
+	}
+
+	if (err_count > 0u)
+		ret = -EINVAL;
+
+	return ret;
+}
+
+/**
+ * @NO{S09E02C01}
+ * @ASIL{B}
+ * @brief Initialize pym hardware;
  * @param[in] *vctx: point to struct vio_video_ctx instance;
  * @param[in] *pym_cfg: point to pym_cfg_t instance;
  * @retval "= 0": success
@@ -1067,6 +1166,10 @@ s32 pym_subdev_init(struct vio_video_ctx *vctx, pym_cfg_t *pym_cfg)
 
 	(void)memcpy(&subdev->pym_cfg, pym_cfg, sizeof(pym_cfg_t));
 	if (vdev->id == VNODE_ID_SRC) {
+		ret = pym_check_params(pym, &pym_cfg->chn_ctrl);
+		if (ret < 0)
+			return ret;
+
 		ret = pym_set_work_mode(subdev, pym_cfg->pym_mode);
 		if (ret < 0)
 			return ret;
@@ -1133,6 +1236,8 @@ static void pym_check_exit_state(const struct j6_pym_dev *pym)
 		__func__, cnt, pym->irq_status);
 }
 
+
+
 /**
  * @NO{S09E02C01}
  * @ASIL{B}
@@ -1168,7 +1273,7 @@ s32 pym_subdev_reqbufs(struct vio_video_ctx *vctx, struct vbuf_group_info *group
 
 	if (vctx->id == VNODE_ID_SRC) {
 		group_attr->bit_map = 1;
-		group_attr->info[0].buf_attr.format = (s32)MEM_PIX_FMT_NV12;
+		group_attr->info[0].buf_attr.format = pym_get_src_format(subdev->pym_cfg.indata_type);
 		group_attr->info[0].buf_attr.width = chn_ctrl->src_in_width;
 		group_attr->info[0].buf_attr.height = chn_ctrl->src_in_height
 			+ chn_ctrl->invalid_head_lines;
@@ -1177,6 +1282,7 @@ s32 pym_subdev_reqbufs(struct vio_video_ctx *vctx, struct vbuf_group_info *group
 			+ chn_ctrl->invalid_head_lines;
 		group_attr->info[0].buf_attr.planecount = NV12_PLANE_CNT;
 		group_attr->vbuf_type_mask = PYM_FB_BUFFER_MASK;
+		vio_dbg("[S%d] src_format = %d \n", vctx->flow_id, group_attr->info[0].buf_attr.format);
 	} else {
 		for (i = 0; i < MAX_DS_NUM; i++) {
 			if ((chn_ctrl->ds_roi_en & (u32)1u << i) != 0u) {
@@ -1186,8 +1292,11 @@ s32 pym_subdev_reqbufs(struct vio_video_ctx *vctx, struct vbuf_group_info *group
 				group_attr->info[i].buf_attr.wstride = chn_ctrl->ds_roi_info[i].wstride_y;
 				group_attr->info[i].buf_attr.vstride = chn_ctrl->ds_roi_info[i].vstride;
 			}
-			group_attr->info[i].buf_attr.format = (s32)MEM_PIX_FMT_NV12;
+			group_attr->info[i].buf_attr.format = pym_get_ds_format(
+															subdev->pym_cfg.outdata_type, i,
+															pym_get_src_format(subdev->pym_cfg.indata_type));
 			group_attr->info[i].buf_attr.planecount = NV12_PLANE_CNT;
+			vio_dbg("[S%d] ds[%d]_format = %d \n", vctx->flow_id, i, group_attr->info[i].buf_attr.format);
 		}
 		group_attr->vbuf_type_mask = PYM_DATA_BUFFER_MASK;
 	}
@@ -1253,6 +1362,10 @@ s32 pym_subdev_start(struct vio_subdev *vdev)
 		vio_info("[%s][S%d][C%d] %s hw enable\n", vdev->name,
 			vnode->flow_id, vnode->ctx_id, __func__);
 	}
+
+	if (vdev->id == VNODE_ID_SRC && !osal_test_bit((u32)VIO_SUBDEV_BIND_DONE, &vdev->state))
+		osal_set_bit((u32)PYM_NO_CRC_CHECK, &pym->state);
+
 	if (osal_test_bit((u32)PYM_NO_CRC_CHECK, &pym->state)) {
 		if (pym->vstl != NULL && pym->vstl->stl_ops.stl_disable_with_index != NULL)
 			pym->vstl->stl_ops.stl_disable_with_index(pym, 0);
@@ -1337,7 +1450,8 @@ void pym_force_drop(u32 hw_id)
 	pym = pym_get_drvdata(hw_id);
 	if (pym != NULL) {
 		vio_e_barrier_irqs(pym, flags);
-		if (pym->work_mode == PYM_OTF_MODE && osal_test_bit((u32)PYM_HW_RUN, &pym->state)) {
+		if ((pym->work_mode == PYM_OTF_MODE || pym->work_mode == PYM_AUTO_MODE)	//Add PYM_AUTO_MODE for sigib isp double passthru
+			&& osal_test_bit((u32)PYM_HW_RUN, &pym->state)) {
 			pym_set_force_drop(pym->base_reg);
 			vio_warn("[P%d] %s: done", hw_id, __func__);
 		} else {
@@ -1494,11 +1608,12 @@ static u32 pym_fault_status_check(struct j6_pym_dev *pym, u32 status)
 		vio_err("[P%d] %s: dma reset done, status 0x%x\n", pym->hw_id, __func__, status);
 	}
 
-	if ((status & INTR_PYM_TIMEOUT) != 0u) {
+	if ((status & INTR_PYM_TIMEOUT) != 0u && pym->work_mode != PYM_OTF_MODE) {
 		if (pym->cur_output_flag == 1u) {
 			vio_err("[P%d] %s: hw frame timeout, status 0x%x\n",
 				pym->hw_id, __func__, status);
 			pym_set_force_drop(pym->base_reg);
+			pym_hw_dump(pym->base_reg);
 		} else {
 			vio_warn("[P%d] %s: sw frame timeout, status 0x%x\n",
 				pym->hw_id, __func__, status);
@@ -1608,7 +1723,7 @@ static void pym_fe_status_check(struct j6_pym_dev *pym, u32 frame_drop)
 	vnode = &pym->vnode[ctx_id];
 
 	if (pym->work_mode == PYM_AUTO_MODE) {
-		vio_get_head_frame_id(vnode);
+//		vio_get_head_frame_id(vnode);
 #ifdef CONFIG_HOBOT_PYM_QEMU
 		vnode->frameid.frame_id = pym_get_qemu_frame_id(pym->base_reg);
 		vnode->frameid.tv_sec = pym_get_qemu_timestamp_h(pym->base_reg);
@@ -1671,7 +1786,7 @@ static void pym_fs_status_check(struct j6_pym_dev *pym)
 			&& (vnode->leader == 1u))
 		vnode->frame_work(vnode);
 
-	if (pym->work_mode == PYM_OTF_MODE)
+	if (pym->work_mode == PYM_OTF_MODE || pym->work_mode == PYM_AUTO_MODE)
 		vio_get_frame_id(vnode);
 
 	vio_set_stat_info(vnode->flow_id, PYM_MODULE, STAT_FS, vnode->frameid.frame_id);

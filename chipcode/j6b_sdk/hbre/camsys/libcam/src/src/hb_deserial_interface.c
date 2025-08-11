@@ -421,7 +421,7 @@ int32_t hbn_deserial_detach_from_vin(deserial_handle_t des_fd, camera_des_link_t
 		ret = camera_detach_deserial_from_vin_partial(hdes, link);
 		if (ret == 0)
 			ignore_err = 1;
-		/* no break */
+		do {} while (0);  /* fallthrough */
 	case CAM_ATTACH_DES_VIN:
 	case CAM_ATTACH_INVALID:
 	default:

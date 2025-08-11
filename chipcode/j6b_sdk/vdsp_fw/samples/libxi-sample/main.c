@@ -16,6 +16,7 @@
 #include <xi_tile_manager.h>
 #include <xtensa/xos.h>
 #include <xvf_api_ref.h>
+#include "vdsp_sample.h"
 
 /**
  * Image format
@@ -97,18 +98,9 @@ typedef struct {
 	(param)->tileHeight = 64;                                 \
 }
 
-struct vdsp_call_params_s {
-	char cmd[40];
-	uint32_t type;
-	uint32_t buf_width;
-	uint32_t buf_height;
-	uint64_t vdsp_buf0;
-	uint64_t vdsp_buf1;
-};
-
-static void dump_vdsp_call_params_s(struct vdsp_call_params_s *params)
+static void dump_vdsp_call_params(struct vdsp_call_params *params)
 {
-	DSP_INFO("vdsp_call_params_s:\n");
+	DSP_INFO("vdsp_call_params:\n");
 	DSP_INFO("\tcmd:%s\n", params->cmd);
 	DSP_INFO("\ttype:%d\n", params->type);
 	DSP_INFO("\tbuf_width:%d\n", params->buf_width);
@@ -167,7 +159,7 @@ static int32_t sample_lib_flip(uint8_t *buf_src, uint8_t *buf_dst, int32_t w, in
 	return 0;
 }
 
-static int32_t sample_lib_flip_type0(struct vdsp_call_params_s *params)
+static int32_t sample_lib_flip_type0(struct vdsp_call_params *params)
 {
 	int32_t ret = 0;
 	int32_t w = 128;
@@ -194,7 +186,7 @@ static int32_t sample_lib_flip_type0(struct vdsp_call_params_s *params)
 	return ret;
 }
 
-static int32_t sample_lib_flip_type1(struct vdsp_call_params_s *params)
+static int32_t sample_lib_flip_type1(struct vdsp_call_params *params)
 {
 	int32_t ret = 0;
 	int32_t w = params->buf_width;
@@ -209,11 +201,11 @@ static int32_t sample_lib_flip_type1(struct vdsp_call_params_s *params)
 	return ret;
 }
 
-static int32_t handle_vdsp_call(struct vdsp_call_params_s *params)
+static int32_t vdsp_handle_call_xi_sample_flip(struct vdsp_call_params *params)
 {
 	int32_t ret = -1;
 
-	dump_vdsp_call_params_s(params);
+	dump_vdsp_call_params(params);
 
 	if (0 == params->type) {
 		ret = sample_lib_flip_type0(params);
@@ -226,12 +218,35 @@ static int32_t handle_vdsp_call(struct vdsp_call_params_s *params)
 	return ret;
 }
 
+static struct {
+	const char *cmd;
+	int32_t (*handler)(struct vdsp_call_params *params);
+} handler_tbl[] = {
+	{"xi-sample-flip", vdsp_handle_call_xi_sample_flip},
+	{"flip_stress", vdsp_handle_call_flip_stress},
+	{"flops_stress", vdsp_handle_call_flops_stress},
+};
+
+static int32_t handle_vdsp_call(struct vdsp_call_params *params)
+{
+	int32_t ret = -1;
+
+	for (uint32_t i = 0; i < sizeof(handler_tbl)/sizeof(handler_tbl[0]); ++i) {
+		if (0 == strcmp(params->cmd, handler_tbl[i].cmd)) {
+			ret = handler_tbl[i].handler(params);
+			break;
+		}
+	}
+
+	return ret;
+}
+
 static int32_t sample_thread_func(void *arg, int32_t unused)
 {
 	int32_t ret;
 	rpmsg_handle *rpmsg_hndl;
 
-	ret = hb_rpmsg_start_server("dcore0_rpmsg_op", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &rpmsg_hndl);
+	ret = hb_rpmsg_start_server("dcore%d_rpmsg_op", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &rpmsg_hndl);
 	if (ret != 0) {
 		DSP_ERR("rpmsg start server fail: %d\n", ret);
 	}
@@ -239,14 +254,14 @@ static int32_t sample_thread_func(void *arg, int32_t unused)
 	ret = vdsp_server_ready(BOOT_COMPLETE_EVENT_MASK_BIT1 | BOOT_COMPLETE_EVENT_MASK_BIT2);
 
 	while (hb_is_thread_stop() != 1) {
-		char recv_buf[128] = {0};
+		struct vdsp_call_params call_params;
 
-		ret = hb_rpmsg_recv(rpmsg_hndl, recv_buf, sizeof(recv_buf));
+		ret = hb_rpmsg_recv(rpmsg_hndl, (char *)&call_params, sizeof(call_params));
 
-		ret = handle_vdsp_call((struct vdsp_call_params_s *)recv_buf);
+		ret = handle_vdsp_call(&call_params);
 
 		char send_buf[128] = {};
-		(void)snprintf(send_buf, sizeof(send_buf), "%d\n", ret);
+		(void)snprintf(send_buf, sizeof(send_buf), "%d", ret);
 		ret = hb_rpmsg_send(rpmsg_hndl, send_buf, sizeof(send_buf));
 	}
 

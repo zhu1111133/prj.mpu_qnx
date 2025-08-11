@@ -14,11 +14,11 @@
 #include <string.h>
 #include <mqueue.h>
 #include <stdio.h>
-#include "diag_lib_osal.h"
 #include "diag_lib.h"
-
-
 //#include "diag_lib_internal.h"
+#include "logging.h"
+#include "diag_lib_osal.h"
+
 static mqd_t inject_mq;
 #define  INJECT_MQ_NAME "/inject_mq"
 

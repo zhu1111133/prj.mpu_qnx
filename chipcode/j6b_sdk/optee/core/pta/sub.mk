@@ -1,5 +1,6 @@
 subdirs-$(CFG_TEE_CORE_EMBED_INTERNAL_TESTS) += tests
 subdirs-$(CFG_HOBOT) += hobot
+subdirs-$(CFG_HB_MINILIFECYCLE) += hobot/minilifecycle
 subdirs-y += sdei_backtrace
 
 srcs-$(CFG_ATTESTATION_PTA) += attestation.c

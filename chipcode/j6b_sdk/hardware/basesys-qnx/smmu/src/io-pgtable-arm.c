@@ -17,54 +17,54 @@
 #include "hobot_smmu_mem.h"
 #include "smmu_common.h"
 
-#define ARM_LPAE_MAX_ADDR_BITS		52
-#define ARM_LPAE_S2_MAX_CONCAT_PAGES	16
-#define ARM_LPAE_MAX_LEVELS		4
+#define ARM_LPAE_MAX_ADDR_BITS		52U
+#define ARM_LPAE_S2_MAX_CONCAT_PAGES	16U
+#define ARM_LPAE_MAX_LEVELS		4UL
 
 /* Struct accessors */
 #define io_pgtable_to_data(x)						\
 	container_of((x), struct arm_lpae_io_pgtable, iop)
 
-#define io_pgtable_ops_to_data(x)					\
-	io_pgtable_to_data(io_pgtable_ops_to_pgtable(x))
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+#define io_pgtable_ops_to_data(x)	io_pgtable_to_data(io_pgtable_ops_to_pgtable(x))
 
 /*
  * Calculate the right shift amount to get to the portion describing level l
  * in a virtual address mapped by the pagetable in d.
  */
 #define ARM_LPAE_LVL_SHIFT(l,d)						\
-	(((ARM_LPAE_MAX_LEVELS - (l)) * (d)->bits_per_level) +		\
-	ilog2(sizeof(arm_lpae_iopte)))
+	(((ARM_LPAE_MAX_LEVELS - (u64)(l)) *  (u64)(d)->bits_per_level) +		\
+	 (u64)ilog2((u32)sizeof(arm_lpae_iopte)))
 
 #define ARM_LPAE_GRANULE(d)						\
-	(sizeof(arm_lpae_iopte) << (d)->bits_per_level)
+	(sizeof(arm_lpae_iopte) << (u64)(d)->bits_per_level)
 #define ARM_LPAE_PGD_SIZE(d)						\
-	(sizeof(arm_lpae_iopte) << (d)->pgd_bits)
+	(sizeof(arm_lpae_iopte) <<  (u64)(d)->pgd_bits)
 
 #define ARM_LPAE_PTES_PER_TABLE(d)					\
-	(ARM_LPAE_GRANULE(d) >> ilog2(sizeof(arm_lpae_iopte)))
+	(ARM_LPAE_GRANULE(d) >> (u64)ilog2((u32)sizeof(arm_lpae_iopte)))
 
 /*
  * Calculate the index at level l used to map virtual address a using the
  * pagetable in d.
  */
 #define ARM_LPAE_PGD_IDX(l,d)						\
-	((l) == (d)->start_level ? (d)->pgd_bits - (d)->bits_per_level : 0)
+	((l) == (d)->start_level ? (u64)(d)->pgd_bits - (u64)(d)->bits_per_level : 0U)
 
 #define ARM_LPAE_LVL_IDX(a,l,d)						\
 	(((u64)(a) >> ARM_LPAE_LVL_SHIFT(l,d)) &			\
-	 ((1 << ((d)->bits_per_level + ARM_LPAE_PGD_IDX(l,d))) - 1))
+	 ((1U << ((u64)(d)->bits_per_level + ARM_LPAE_PGD_IDX(l,d))) - 1U))
 
 /* Calculate the block/page mapping size at level l for pagetable in d. */
 #define ARM_LPAE_BLOCK_SIZE(l,d)	(1ULL << ARM_LPAE_LVL_SHIFT(l,d))
 
 /* Page table bits */
 #define ARM_LPAE_PTE_TYPE_SHIFT		0
-#define ARM_LPAE_PTE_TYPE_MASK		0x3
+#define ARM_LPAE_PTE_TYPE_MASK		0x3U
 
-#define ARM_LPAE_PTE_TYPE_BLOCK		1
-#define ARM_LPAE_PTE_TYPE_TABLE		3
-#define ARM_LPAE_PTE_TYPE_PAGE		3
+#define ARM_LPAE_PTE_TYPE_BLOCK		1U
+#define ARM_LPAE_PTE_TYPE_TABLE		3U
+#define ARM_LPAE_PTE_TYPE_PAGE		3U
 
 #define ARM_LPAE_PTE_ADDR_MASK		GENMASK_ULL(47,12)
 
@@ -88,37 +88,37 @@
 #define ARM_LPAE_PTE_SW_SYNC		(((arm_lpae_iopte)1) << 55)
 
 /* Stage-1 PTE */
-#define ARM_LPAE_PTE_AP_UNPRIV		(((arm_lpae_iopte)1) << 6)
-#define ARM_LPAE_PTE_AP_RDONLY		(((arm_lpae_iopte)2) << 6)
-#define ARM_LPAE_PTE_ATTRINDX_SHIFT	2
-#define ARM_LPAE_PTE_nG			(((arm_lpae_iopte)1) << 11)
+#define ARM_LPAE_PTE_AP_UNPRIV		(((arm_lpae_iopte)1) << 6U)
+#define ARM_LPAE_PTE_AP_RDONLY		(((arm_lpae_iopte)2) << 6U)
+#define ARM_LPAE_PTE_ATTRINDX_SHIFT	2U
+#define ARM_LPAE_PTE_nG			(((arm_lpae_iopte)1) << 11U)
 
 /* Stage-2 PTE */
-#define ARM_LPAE_PTE_HAP_FAULT		(((arm_lpae_iopte)0) << 6)
-#define ARM_LPAE_PTE_HAP_READ		(((arm_lpae_iopte)1) << 6)
-#define ARM_LPAE_PTE_HAP_WRITE		(((arm_lpae_iopte)2) << 6)
-#define ARM_LPAE_PTE_MEMATTR_OIWB	(((arm_lpae_iopte)0xf) << 2)
-#define ARM_LPAE_PTE_MEMATTR_NC		(((arm_lpae_iopte)0x5) << 2)
-#define ARM_LPAE_PTE_MEMATTR_DEV	(((arm_lpae_iopte)0x1) << 2)
+#define ARM_LPAE_PTE_HAP_FAULT		(((arm_lpae_iopte)0) << 6U)
+#define ARM_LPAE_PTE_HAP_READ		(((arm_lpae_iopte)1) << 6U)
+#define ARM_LPAE_PTE_HAP_WRITE		(((arm_lpae_iopte)2) << 6U)
+#define ARM_LPAE_PTE_MEMATTR_OIWB	(((arm_lpae_iopte)0xf) << 2U)
+#define ARM_LPAE_PTE_MEMATTR_NC		(((arm_lpae_iopte)0x5) << 2U)
+#define ARM_LPAE_PTE_MEMATTR_DEV	(((arm_lpae_iopte)0x1) << 2U)
 
 /* Register bits */
-#define ARM_LPAE_VTCR_SL0_MASK		0x3
+#define ARM_LPAE_VTCR_SL0_MASK		0x3U
 
 #define ARM_LPAE_TCR_T0SZ_SHIFT		0
 
 #define ARM_LPAE_VTCR_PS_SHIFT		16
 #define ARM_LPAE_VTCR_PS_MASK		0x7
 
-#define ARM_LPAE_MAIR_ATTR_SHIFT(n)	((n) << 3)
+#define ARM_LPAE_MAIR_ATTR_SHIFT(n)	((n) << 3U)
 #define ARM_LPAE_MAIR_ATTR_MASK		0xff
-#define ARM_LPAE_MAIR_ATTR_DEVICE	0x04
-#define ARM_LPAE_MAIR_ATTR_NC		0x44
-#define ARM_LPAE_MAIR_ATTR_INC_OWBRWA	0xf4
-#define ARM_LPAE_MAIR_ATTR_WBRWA	0xff
-#define ARM_LPAE_MAIR_ATTR_IDX_NC	0
-#define ARM_LPAE_MAIR_ATTR_IDX_CACHE	1
-#define ARM_LPAE_MAIR_ATTR_IDX_DEV	2
-#define ARM_LPAE_MAIR_ATTR_IDX_INC_OCACHE	3
+#define ARM_LPAE_MAIR_ATTR_DEVICE	0x04U
+#define ARM_LPAE_MAIR_ATTR_NC		0x44U
+#define ARM_LPAE_MAIR_ATTR_INC_OWBRWA	0xf4U
+#define ARM_LPAE_MAIR_ATTR_WBRWA	0xffU
+#define ARM_LPAE_MAIR_ATTR_IDX_NC	0U
+#define ARM_LPAE_MAIR_ATTR_IDX_CACHE	1U
+#define ARM_LPAE_MAIR_ATTR_IDX_DEV	2U
+#define ARM_LPAE_MAIR_ATTR_IDX_INC_OCACHE	3U
 
 /* IOPTE accessors */
 #ifndef __QNX__
@@ -149,7 +149,7 @@ typedef u64 arm_lpae_iopte;
 static inline bool iopte_leaf(arm_lpae_iopte pte, int lvl,
 			      enum io_pgtable_fmt fmt)
 {
-	if (lvl == (ARM_LPAE_MAX_LEVELS - 1) && fmt != ARM_MALI_LPAE)
+	if (lvl == ((int)ARM_LPAE_MAX_LEVELS - 1) && fmt != ARM_MALI_LPAE)
 		return iopte_type(pte) == ARM_LPAE_PTE_TYPE_PAGE;
 
 	return iopte_type(pte) == ARM_LPAE_PTE_TYPE_BLOCK;
@@ -161,18 +161,21 @@ static arm_lpae_iopte paddr_to_iopte(phys_addr_t paddr,
 	arm_lpae_iopte pte = paddr;
 
 	/* Of the bits which overlap, either 51:48 or 15:12 are always RES0 */
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	return (pte | (pte >> (48 - 12))) & ARM_LPAE_PTE_ADDR_MASK;
 }
 
 static phys_addr_t iopte_to_paddr(arm_lpae_iopte pte,
 				  struct arm_lpae_io_pgtable *data)
 {
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	u64 paddr = pte & ARM_LPAE_PTE_ADDR_MASK;
 
 	if (ARM_LPAE_GRANULE(data) < SZ_64K)
 		return paddr;
 
 	/* Rotate the packed high-order bits back to the top */
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	return (paddr | (paddr << (48 - 12))) & (ARM_LPAE_PTE_ADDR_MASK << 4);
 }
 
@@ -183,9 +186,13 @@ static phys_addr_t iopte_to_paddr(arm_lpae_iopte pte,
  */
 static inline int arm_lpae_max_entries(int i, struct arm_lpae_io_pgtable *data)
 {
-	int ptes_per_table = ARM_LPAE_PTES_PER_TABLE(data);
+	uint32_t tmp;
+	u64 flag_tmp;
+	flag_tmp = ARM_LPAE_PTES_PER_TABLE(data);
+	int ptes_per_table = (int)flag_tmp;
+    tmp =  (uint32_t)i & ((uint32_t)ptes_per_table - 1U);
 
-	return ptes_per_table - (i & (ptes_per_table - 1));
+	return ptes_per_table - (int)tmp;
 }
 
 static bool selftest_running = false;
@@ -312,18 +319,19 @@ static void __arm_lpae_init_pte(struct arm_lpae_io_pgtable *data,
 	size_t sz = ARM_LPAE_BLOCK_SIZE(lvl, data);
 	int i;
 
-	if (data->iop.fmt != ARM_MALI_LPAE && lvl == ARM_LPAE_MAX_LEVELS - 1)
+	if (data->iop.fmt != ARM_MALI_LPAE && (uint32_t)lvl == ARM_LPAE_MAX_LEVELS - 1U)
 		pte |= ARM_LPAE_PTE_TYPE_PAGE;
 	else
 		pte |= ARM_LPAE_PTE_TYPE_BLOCK;
 
 	for (i = 0; i < num_entries; i++)
-		ptep[i] = pte | paddr_to_iopte(paddr + i * sz, data);
+		ptep[i] = pte | paddr_to_iopte(paddr + (size_t)i * sz, data);
 
 	if (!cfg->coherent_walk)
 		__arm_lpae_sync_pte(ptep, num_entries, cfg);
 }
 
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_LEVEL_01
 static int arm_lpae_init_pte(struct arm_lpae_io_pgtable *data,
 			     unsigned long iova, phys_addr_t paddr,
 			     arm_lpae_iopte prot, int lvl, int num_entries,
@@ -334,24 +342,26 @@ static int arm_lpae_init_pte(struct arm_lpae_io_pgtable *data,
 	for (i = 0; i < num_entries; i++)
 		if (iopte_leaf(ptep[i], lvl, data->iop.fmt)) {
 			/* We require an unmap first */
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 			WARN_ON(!selftest_running);
 			return -EEXIST;
-		} else if (iopte_type(ptep[i]) == ARM_LPAE_PTE_TYPE_TABLE) {
-			/*
-			 * We need to unmap and free the old table before
-			 * overwriting it with a block entry.
-			 */
-			arm_lpae_iopte *tblp;
-			size_t sz = ARM_LPAE_BLOCK_SIZE(lvl, data);
-
-			tblp = ptep - ARM_LPAE_LVL_IDX(iova, lvl, data);
-			if (__arm_lpae_unmap(data, NULL, iova + i * sz, sz, 1,
-					     lvl, tblp) != sz) {
-				WARN_ON(1);
-				return -EINVAL;
+		} else {
+			if (iopte_type(ptep[i]) == ARM_LPAE_PTE_TYPE_TABLE) {
+				/*
+				* We need to unmap and free the old table before
+				* overwriting it with a block entry.
+				*/
+				arm_lpae_iopte *tblp;
+				size_t sz = ARM_LPAE_BLOCK_SIZE(lvl, data);
+				//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+				tblp = ptep - ARM_LPAE_LVL_IDX(iova, lvl, data);
+				if (__arm_lpae_unmap(data, NULL, iova + (size_t)i * sz, sz, 1,
+							lvl, tblp) != sz) {		
+					WARN_ON(true);
+					return -EINVAL;
+				}
 			}
 		}
-
 	__arm_lpae_init_pte(data, paddr, prot, lvl, num_entries, ptep);
 	return 0;
 }
@@ -385,7 +395,7 @@ static arm_lpae_iopte arm_lpae_install_table(arm_lpae_iopte *table,
 
 	old = cmpxchg64_relaxed(ptep, curr, new);
 
-	if (cfg->coherent_walk || (old & ARM_LPAE_PTE_SW_SYNC))
+	if (cfg->coherent_walk || (old & ARM_LPAE_PTE_SW_SYNC) != 0U)
 		return old;
 
 	/* Even if it's not ours, there's no point waiting; just kick it */
@@ -396,6 +406,9 @@ static arm_lpae_iopte arm_lpae_install_table(arm_lpae_iopte *table,
 	return old;
 }
 
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_CYCLE_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static int __arm_lpae_map(struct arm_lpae_io_pgtable *data, unsigned long iova,
 			  phys_addr_t paddr, size_t size, size_t pgcount,
 			  arm_lpae_iopte prot, int lvl, arm_lpae_iopte *ptep,
@@ -406,9 +419,11 @@ static int __arm_lpae_map(struct arm_lpae_io_pgtable *data, unsigned long iova,
 	size_t tblsz = ARM_LPAE_GRANULE(data);
 	struct io_pgtable_cfg *cfg = &data->iop.cfg;
 	int ret = 0, num_entries, max_entries, map_idx_start;
-
+	u64 flag_tmp;
 	/* Find our entry at the current level */
-	map_idx_start = ARM_LPAE_LVL_IDX(iova, lvl, data);
+	flag_tmp = ARM_LPAE_LVL_IDX(iova, lvl, data);
+	map_idx_start = (int)flag_tmp;
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	ptep += map_idx_start;
 
 	/* If we can install a leaf entry at this level, then do so */
@@ -416,64 +431,84 @@ static int __arm_lpae_map(struct arm_lpae_io_pgtable *data, unsigned long iova,
 		max_entries = arm_lpae_max_entries(map_idx_start, data);
 		num_entries = min((int)pgcount, (int)max_entries);
 		ret = arm_lpae_init_pte(data, iova, paddr, prot, lvl, num_entries, ptep);
-		if ((prot & ARM_LPAE_PTE_CONTIG) && (num_entries < pgcount))
+		if ((prot & ARM_LPAE_PTE_CONTIG) != 0U && ((size_t)num_entries < pgcount))
 			return -EINVAL;
-		if (!ret && mapped)
-			*mapped += num_entries * size;
+		if ((ret == 0) && (mapped != NULL))
+			*mapped += (size_t)num_entries * size;
 
 		return ret;
 	}
 
 	/* We can't allocate tables at the final level */
-	if (WARN_ON(lvl >= ARM_LPAE_MAX_LEVELS - 1))
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	if (WARN_ON(lvl >= (int)ARM_LPAE_MAX_LEVELS - 1))
 		return -EINVAL;
 
 	/* Grab a pointer to the next level */
 	pte = READ_ONCE(*ptep);
-	if (!pte) {
+	if (pte == 0U) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		cptep = __arm_lpae_alloc_pages(tblsz, gfp, cfg);
-		if (!cptep)
+		if (cptep == NULL)
 			return -ENOMEM;
 
 		pte = arm_lpae_install_table(cptep, ptep, 0, data);
 		if (pte)
 			__arm_lpae_free_pages(cptep, tblsz, cfg);
-	} else if (!cfg->coherent_walk && !(pte & ARM_LPAE_PTE_SW_SYNC)) {
-		__arm_lpae_sync_pte(ptep, 1, cfg);
+	} else {
+		if(!cfg->coherent_walk && (pte & ARM_LPAE_PTE_SW_SYNC) == 0U) {
+			__arm_lpae_sync_pte(ptep, 1, cfg);
+		}
 	}
-
-	if (pte && !iopte_leaf(pte, lvl, data->iop.fmt)) {
+	if ((pte != 0U) && !iopte_leaf(pte, lvl, data->iop.fmt)) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		cptep = iopte_deref(pte, data);
-	} else if (pte) {
-		/* We require an unmap first */
-		WARN_ON(!selftest_running);
-		return -EEXIST;
+	} else {
+		if (pte) {
+			/* We require an unmap first */
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+			WARN_ON(!selftest_running);
+			return -EEXIST;
+		}
 	}
-
 	/* Rinse, repeat */
 	return __arm_lpae_map(data, iova, paddr, size, pgcount, prot, lvl + 1,
 			      cptep, gfp, mapped);
 }
 
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static arm_lpae_iopte arm_lpae_prot_to_pte(struct arm_lpae_io_pgtable *data,
 					   int prot)
 {
 	arm_lpae_iopte pte;
+	uint32_t port_pte;
+	port_pte = (uint32_t)prot;
 
 	if (data->iop.fmt == ARM_64_LPAE_S1 ||
 	    data->iop.fmt == ARM_32_LPAE_S1) {
 		pte = ARM_LPAE_PTE_nG;
-		if (!(prot & IOMMU_WRITE) && (prot & IOMMU_READ))
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+		if ((port_pte & (uint64_t)IOMMU_WRITE) == 0UL && (port_pte & (uint64_t)IOMMU_READ) != 0UL)
 			pte |= ARM_LPAE_PTE_AP_RDONLY;
-		if (!(prot & IOMMU_PRIV))
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+		if ((port_pte & (uint64_t)IOMMU_PRIV) == 0UL)
 			pte |= ARM_LPAE_PTE_AP_UNPRIV;
-		if (prot & IOMMU_CONTIG)
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+		if (port_pte & (uint64_t)IOMMU_CONTIG)
 			pte |= ARM_LPAE_PTE_CONTIG;
 	} else {
 		pte = ARM_LPAE_PTE_HAP_FAULT;
-		if (prot & IOMMU_READ)
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+		if (port_pte & (uint64_t)IOMMU_READ)
 			pte |= ARM_LPAE_PTE_HAP_READ;
-		if (prot & IOMMU_WRITE)
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+		if (port_pte & (uint64_t)IOMMU_WRITE)
 			pte |= ARM_LPAE_PTE_HAP_WRITE;
 	}
 
@@ -483,19 +518,30 @@ static arm_lpae_iopte arm_lpae_prot_to_pte(struct arm_lpae_io_pgtable *data,
 	 */
 	if (data->iop.fmt == ARM_64_LPAE_S2 ||
 	    data->iop.fmt == ARM_32_LPAE_S2) {
-		if (prot & IOMMU_MMIO)
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+		if (port_pte & (uint64_t)IOMMU_MMIO)
 			pte |= ARM_LPAE_PTE_MEMATTR_DEV;
-		else if (prot & IOMMU_CACHE)
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+		else if (port_pte & (uint64_t)IOMMU_CACHE)
 			pte |= ARM_LPAE_PTE_MEMATTR_OIWB;
 		else
 			pte |= ARM_LPAE_PTE_MEMATTR_NC;
 	} else {
-		if (prot & IOMMU_MMIO)
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+		if (port_pte & (uint64_t)IOMMU_MMIO)
 			pte |= (ARM_LPAE_MAIR_ATTR_IDX_DEV
 				<< ARM_LPAE_PTE_ATTRINDX_SHIFT);
-		else if (prot & IOMMU_CACHE)
+		else {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+		if (port_pte & (uint64_t)IOMMU_CACHE){
 			pte |= (ARM_LPAE_MAIR_ATTR_IDX_CACHE
 				<< ARM_LPAE_PTE_ATTRINDX_SHIFT);
+			}
+		}
 	}
 
 	/*
@@ -504,12 +550,16 @@ static arm_lpae_iopte arm_lpae_prot_to_pte(struct arm_lpae_io_pgtable *data,
 	 * "outside the GPU" (i.e. either the Inner or System domain in CPU
 	 * terms, depending on coherency).
 	 */
-	if (prot & IOMMU_CACHE && data->iop.fmt != ARM_MALI_LPAE)
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+	if ((port_pte & (uint64_t)IOMMU_CACHE) != 0UL && data->iop.fmt != ARM_MALI_LPAE)
 		pte |= ARM_LPAE_PTE_SH_IS;
 	else
 		pte |= ARM_LPAE_PTE_SH_OS;
 
-	if (prot & IOMMU_NOEXEC)
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+	if (port_pte & (uint64_t)IOMMU_NOEXEC)
 		pte |= ARM_LPAE_PTE_XN;
 
 	if (data->iop.cfg.quirks & IO_PGTABLE_QUIRK_ARM_NS)
@@ -525,22 +575,29 @@ static int arm_lpae_map_pages(struct io_pgtable_ops *ops, unsigned long iova,
 			      phys_addr_t paddr, size_t pgsize, size_t pgcount,
 			      int iommu_prot, gfp_t gfp, size_t *mapped)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	struct arm_lpae_io_pgtable *data = io_pgtable_ops_to_data(ops);
 	struct io_pgtable_cfg *cfg = &data->iop.cfg;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	arm_lpae_iopte *ptep = data->pgd;
 	int ret, lvl = data->start_level;
 	arm_lpae_iopte prot;
-	long iaext = (s64)iova >> cfg->ias;
-
-	if (WARN_ON(!pgsize || (pgsize & cfg->pgsize_bitmap) != pgsize))
+	unsigned long iaext = iova >> cfg->ias;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	if (WARN_ON((pgsize ==0U) || (pgsize & cfg->pgsize_bitmap) != pgsize))
 		return -EINVAL;
 
 	if (cfg->quirks & IO_PGTABLE_QUIRK_ARM_TTBR1)
-		iaext = ~iaext;
-	if (WARN_ON(iaext || paddr >> cfg->oas))
+
+		iaext = ~(u64)iaext;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	if (WARN_ON((iaext != 0UL) || (paddr >> cfg->oas !=0U)))
 		return -ERANGE;
 
-	if (!(iommu_prot & (IOMMU_READ | IOMMU_WRITE)))
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	if (((uint32_t)iommu_prot & ((uint32_t)IOMMU_READ | (uint32_t)IOMMU_WRITE)) == 0U)
 		return -EINVAL;
 
 	prot = arm_lpae_prot_to_pte(data, iommu_prot);
@@ -562,6 +619,8 @@ static int arm_lpae_map(struct io_pgtable_ops *ops, unsigned long iova,
 				  NULL);
 }
 
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static void __arm_lpae_free_pgtable(struct arm_lpae_io_pgtable *data, int lvl,
 				    arm_lpae_iopte *ptep)
 {
@@ -576,17 +635,20 @@ static void __arm_lpae_free_pgtable(struct arm_lpae_io_pgtable *data, int lvl,
 	start = ptep;
 
 	/* Only leaf entries at the last level */
-	if (lvl == ARM_LPAE_MAX_LEVELS - 1)
+	if ((uint32_t)lvl == ARM_LPAE_MAX_LEVELS - 1U)
 		end = ptep;
 	else
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		end = (void *)ptep + table_size;
 
 	while (ptep != end) {
 		arm_lpae_iopte pte = *ptep++;
 
-		if (!pte || iopte_leaf(pte, lvl, data->iop.fmt))
+		if ((pte == 0U) || iopte_leaf(pte, lvl, data->iop.fmt))
 			continue;
 
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		__arm_lpae_free_pgtable(data, lvl + 1, iopte_deref(pte, data));
 	}
 
@@ -595,12 +657,17 @@ static void __arm_lpae_free_pgtable(struct arm_lpae_io_pgtable *data, int lvl,
 
 static void arm_lpae_free_pgtable(struct io_pgtable *iop)
 {
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	struct arm_lpae_io_pgtable *data = io_pgtable_to_data(iop);
 
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	__arm_lpae_free_pgtable(data, data->start_level, data->pgd);
 	osal_kfree(data);
 }
-
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static size_t arm_lpae_split_blk_unmap(struct arm_lpae_io_pgtable *data,
 				       struct iommu_iotlb_gather *gather,
 				       unsigned long iova, size_t size,
@@ -612,18 +679,21 @@ static size_t arm_lpae_split_blk_unmap(struct arm_lpae_io_pgtable *data,
 	phys_addr_t blk_paddr;
 	size_t tablesz = ARM_LPAE_GRANULE(data);
 	size_t split_sz = ARM_LPAE_BLOCK_SIZE(lvl, data);
-	int ptes_per_table = ARM_LPAE_PTES_PER_TABLE(data);
+	u64 flag_tmp = ARM_LPAE_PTES_PER_TABLE(data);
+	int ptes_per_table = (int)flag_tmp;
 	int i, unmap_idx_start = -1, num_entries = 0, max_entries;
 
-	if (WARN_ON(lvl == ARM_LPAE_MAX_LEVELS))
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	if (WARN_ON((unsigned long)lvl == ARM_LPAE_MAX_LEVELS))
 		return 0;
-
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	tablep = __arm_lpae_alloc_pages(tablesz, GFP_ATOMIC, cfg);
-	if (!tablep)
+	if (tablep == NULL)
 		return 0; /* Bytes unmapped */
 
 	if (size == split_sz) {
-		unmap_idx_start = ARM_LPAE_LVL_IDX(iova, lvl, data);
+		flag_tmp = ARM_LPAE_LVL_IDX(iova, lvl, data);
+		unmap_idx_start = (int)flag_tmp;
 		max_entries = arm_lpae_max_entries(unmap_idx_start, data);
 		num_entries = min((int)pgcount, (int)max_entries);
 	}
@@ -649,18 +719,21 @@ static size_t arm_lpae_split_blk_unmap(struct arm_lpae_io_pgtable *data,
 		 */
 		if (iopte_type(pte) != ARM_LPAE_PTE_TYPE_TABLE)
 			return 0;
-
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		tablep = iopte_deref(pte, data);
-	} else if (unmap_idx_start >= 0) {
-		for (i = 0; i < num_entries; i++)
-			io_pgtable_tlb_add_page(&data->iop, gather, iova + i * size, size);
+	} else {
+		if (unmap_idx_start >= 0) {
+			for (i = 0; i < num_entries; i++)
+				io_pgtable_tlb_add_page(&data->iop, gather, iova + (size_t)i * size, size);
 
-		return num_entries * size;
+			return (size_t)num_entries * size;
+		}
 	}
-
 	return __arm_lpae_unmap(data, gather, iova, size, pgcount, lvl, tablep);
 }
 
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
 static size_t __arm_lpae_unmap(struct arm_lpae_io_pgtable *data,
 			       struct iommu_iotlb_gather *gather,
 			       unsigned long iova, size_t size, size_t pgcount,
@@ -669,15 +742,18 @@ static size_t __arm_lpae_unmap(struct arm_lpae_io_pgtable *data,
 	arm_lpae_iopte pte;
 	struct io_pgtable *iop = &data->iop;
 	int i = 0, num_entries, max_entries, unmap_idx_start;
-
+	u64 flag_tmp;
 	/* Something went horribly wrong and we ran out of page table */
-	if (WARN_ON(lvl == ARM_LPAE_MAX_LEVELS))
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	if (WARN_ON((unsigned long)lvl == ARM_LPAE_MAX_LEVELS))
 		return 0;
-
-	unmap_idx_start = ARM_LPAE_LVL_IDX(iova, lvl, data);
+	flag_tmp = ARM_LPAE_LVL_IDX(iova, lvl, data);
+	unmap_idx_start = (int)flag_tmp;
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	ptep += unmap_idx_start;
 	pte = READ_ONCE(*ptep);
-	if (WARN_ON(!pte))
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	if (WARN_ON(pte == 0U))
 		return 0;
 
 	/* If the size matches this level, we're in the right place */
@@ -687,35 +763,40 @@ static size_t __arm_lpae_unmap(struct arm_lpae_io_pgtable *data,
 
 		while (i < num_entries) {
 			pte = READ_ONCE(*ptep);
-			if (WARN_ON(!pte))
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+			if (WARN_ON(pte == 0U))
 				break;
 
 			__arm_lpae_clear_pte(ptep, &iop->cfg);
 
 			if (!iopte_leaf(pte, lvl, iop->fmt)) {
 				/* Also flush any partial walks */
-				io_pgtable_tlb_flush_walk(iop, iova + i * size, size,
+				io_pgtable_tlb_flush_walk(iop, iova + (size_t)i * size, size,
 							  ARM_LPAE_GRANULE(data));
+			 //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 				__arm_lpae_free_pgtable(data, lvl + 1, iopte_deref(pte, data));
-			} else if (!iommu_iotlb_gather_queued(gather)) {
-				io_pgtable_tlb_add_page(iop, gather, iova + i * size, size);
+			} else {
+				if (!iommu_iotlb_gather_queued(gather)) {
+					io_pgtable_tlb_add_page(iop, gather, iova + (size_t)i * size, size);
+				}
 			}
-
 			ptep++;
 			i++;
 		}
 
-		return i * size;
-	} else if (iopte_leaf(pte, lvl, iop->fmt)) {
-		/*
-		 * Insert a table at the next level to map the old region,
-		 * minus the part we want to unmap
-		 */
-		return arm_lpae_split_blk_unmap(data, gather, iova, size, pte,
-						lvl + 1, ptep, pgcount);
+		return (size_t)i * size;
+	} else {
+		if (iopte_leaf(pte, lvl, iop->fmt)) {
+			/*
+			* Insert a table at the next level to map the old region,
+			* minus the part we want to unmap
+			*/
+			return arm_lpae_split_blk_unmap(data, gather, iova, size, pte,
+							lvl + 1, ptep, pgcount);
+		}
 	}
-
 	/* Keep on walkin' */
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	ptep = iopte_deref(pte, data);
 	return __arm_lpae_unmap(data, gather, iova, size, pgcount, lvl + 1, ptep);
 }
@@ -724,17 +805,22 @@ static size_t arm_lpae_unmap_pages(struct io_pgtable_ops *ops, unsigned long iov
 				   size_t pgsize, size_t pgcount,
 				   struct iommu_iotlb_gather *gather)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	struct arm_lpae_io_pgtable *data = io_pgtable_ops_to_data(ops);
 	struct io_pgtable_cfg *cfg = &data->iop.cfg;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	arm_lpae_iopte *ptep = data->pgd;
-	long iaext = (s64)iova >> cfg->ias;
+	unsigned long iaext = iova >> cfg->ias;
 
-	if (WARN_ON(!pgsize || (pgsize & cfg->pgsize_bitmap) != pgsize || !pgcount))
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	if (WARN_ON(pgsize ==0U || (pgsize & cfg->pgsize_bitmap) != pgsize || (pgcount ==0U)))
 		return 0;
 
 	if (cfg->quirks & IO_PGTABLE_QUIRK_ARM_TTBR1)
-		iaext = ~iaext;
-	if (WARN_ON(iaext))
+		iaext = ~(u64)iaext;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	if (WARN_ON(iaext != 0UL))
 		return 0;
 
 	return __arm_lpae_unmap(data, gather, iova, pgsize, pgcount,
@@ -750,36 +836,42 @@ static size_t arm_lpae_unmap(struct io_pgtable_ops *ops, unsigned long iova,
 static phys_addr_t arm_lpae_iova_to_phys(struct io_pgtable_ops *ops,
 					 unsigned long iova)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	struct arm_lpae_io_pgtable *data = io_pgtable_ops_to_data(ops);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	arm_lpae_iopte pte, *ptep = data->pgd;
 	int lvl = data->start_level;
 
 	do {
 		/* Valid IOPTE pointer? */
-		if (!ptep)
+		if (ptep == NULL)
 			return 0;
 
 		/* Grab the IOPTE we're interested in */
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		ptep += ARM_LPAE_LVL_IDX(iova, lvl, data);
 		pte = READ_ONCE(*ptep);
 
 		/* Valid entry? */
-		if (!pte)
+		if (pte == 0U)
 			return 0;
 
 		/* Leaf entry? */
 		if (iopte_leaf(pte, lvl, data->iop.fmt))
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto found_translation;
 
 		/* Take it to the next level */
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		ptep = iopte_deref(pte, data);
-	} while (++lvl < ARM_LPAE_MAX_LEVELS);
+	} while ((unsigned long)(++lvl) < ARM_LPAE_MAX_LEVELS);
 
 	/* Ran out of page tables to walk */
 	return 0;
 
 found_translation:
-	iova &= (ARM_LPAE_BLOCK_SIZE(lvl, data) - 1);
+	iova &= (ARM_LPAE_BLOCK_SIZE(lvl, data) - 1U);
 	return iopte_to_paddr(pte, data) | iova;
 }
 
@@ -795,12 +887,16 @@ static void arm_lpae_restrict_pgsizes(struct io_pgtable_cfg *cfg)
 	 * While we're at it, restrict the block sizes to match the
 	 * chosen granule.
 	 */
-	if (cfg->pgsize_bitmap & PAGE_SIZE)
+	if (cfg->pgsize_bitmap & (unsigned long)PAGE_SIZE)
 		granule = PAGE_SIZE;
-	else if (cfg->pgsize_bitmap & ~PAGE_MASK)
-		granule = 1UL << __fls(cfg->pgsize_bitmap & ~PAGE_MASK);
-	else if (cfg->pgsize_bitmap & PAGE_MASK)
-		granule = 1UL << __ffs(cfg->pgsize_bitmap & PAGE_MASK);
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	else if (cfg->pgsize_bitmap & ~(unsigned long)PAGE_MASK)
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		granule = 1UL << __fls(cfg->pgsize_bitmap & ~(unsigned long)PAGE_MASK);
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	else if (cfg->pgsize_bitmap & (unsigned long)PAGE_MASK)
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		granule = 1UL << __ffs(cfg->pgsize_bitmap & (unsigned long)PAGE_MASK);
 	else
 		granule = 0;
 
@@ -814,7 +910,7 @@ static void arm_lpae_restrict_pgsizes(struct io_pgtable_cfg *cfg)
 	case SZ_64K:
 		max_addr_bits = 52;
 		page_sizes = (SZ_64K | SZ_512M);
-		if (cfg->oas > 48)
+		if (cfg->oas > 48U)
 			page_sizes |= 1ULL << 42; /* 4TB */
 		break;
 	default:
@@ -831,10 +927,11 @@ arm_lpae_alloc_pgtable(struct io_pgtable_cfg *cfg)
 {
 	struct arm_lpae_io_pgtable *data;
 	int levels, va_bits, pg_shift;
+	uint32_t tmp;
 
 	arm_lpae_restrict_pgsizes(cfg);
 
-	if (!(cfg->pgsize_bitmap & (SZ_4K | SZ_16K | SZ_64K)))
+	if ((cfg->pgsize_bitmap & (SZ_4K | SZ_16K | SZ_64K)) == 0U)
 		return NULL;
 
 	if (cfg->ias > ARM_LPAE_MAX_ADDR_BITS)
@@ -842,17 +939,18 @@ arm_lpae_alloc_pgtable(struct io_pgtable_cfg *cfg)
 
 	if (cfg->oas > ARM_LPAE_MAX_ADDR_BITS)
 		return NULL;
-
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	data = osal_kmalloc(sizeof(*data), OSAL_KMALLOC_KERNEL);
-	if (!data)
+	if (data == NULL)
 		return NULL;
 
-	pg_shift = __ffs(cfg->pgsize_bitmap);
-	data->bits_per_level = pg_shift - ilog2(sizeof(arm_lpae_iopte));
+	pg_shift = (int)__ffs(cfg->pgsize_bitmap);
+	data->bits_per_level = pg_shift - ilog2((uint32_t)sizeof(arm_lpae_iopte));
 
-	va_bits = cfg->ias - pg_shift;
-	levels = DIV_ROUND_UP(va_bits, data->bits_per_level);
-	data->start_level = ARM_LPAE_MAX_LEVELS - levels;
+	va_bits = (int)cfg->ias - pg_shift;
+    tmp = DIV_ROUND_UP((uint32_t)va_bits, (uint32_t)data->bits_per_level);
+	levels = (int)tmp;
+	data->start_level = (int)ARM_LPAE_MAX_LEVELS - levels;
 
 	/* Calculate the actual size of our pgd (without concatenation) */
 	data->pgd_bits = va_bits - (data->bits_per_level * (levels - 1));
@@ -868,6 +966,8 @@ arm_lpae_alloc_pgtable(struct io_pgtable_cfg *cfg)
 	return data;
 }
 
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static struct io_pgtable *
 arm_64_lpae_alloc_pgtable_s1(struct io_pgtable_cfg *cfg, void *cookie)
 {
@@ -882,7 +982,7 @@ arm_64_lpae_alloc_pgtable_s1(struct io_pgtable_cfg *cfg, void *cookie)
 		return NULL;
 
 	data = arm_lpae_alloc_pgtable(cfg);
-	if (!data)
+	if (data == NULL)
 		return NULL;
 
 	/* TCR */
@@ -891,17 +991,19 @@ arm_64_lpae_alloc_pgtable_s1(struct io_pgtable_cfg *cfg, void *cookie)
 		tcr->irgn = ARM_LPAE_TCR_RGN_WBWA;
 		tcr->orgn = ARM_LPAE_TCR_RGN_WBWA;
 		if (cfg->quirks & IO_PGTABLE_QUIRK_ARM_OUTER_WBWA)
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto out_free_data;
 	} else {
 		tcr->sh = ARM_LPAE_TCR_SH_OS;
 		tcr->irgn = ARM_LPAE_TCR_RGN_NC;
-		if (!(cfg->quirks & IO_PGTABLE_QUIRK_ARM_OUTER_WBWA))
+		if ((cfg->quirks & IO_PGTABLE_QUIRK_ARM_OUTER_WBWA) == 0U)
 			tcr->orgn = ARM_LPAE_TCR_RGN_NC;
 		else
 			tcr->orgn = ARM_LPAE_TCR_RGN_WBWA;
 	}
 
-	tg1 = cfg->quirks & IO_PGTABLE_QUIRK_ARM_TTBR1;
+	tg1 = ((cfg->quirks & IO_PGTABLE_QUIRK_ARM_TTBR1) != 0UL);
+	//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
 	switch (ARM_LPAE_GRANULE(data)) {
 	case SZ_4K:
 		tcr->tg = tg1 ? ARM_LPAE_TCR_TG1_4K : ARM_LPAE_TCR_TG0_4K;
@@ -916,31 +1018,33 @@ arm_64_lpae_alloc_pgtable_s1(struct io_pgtable_cfg *cfg, void *cookie)
 
 	switch (cfg->oas) {
 	case 32:
-		tcr->ips = ARM_LPAE_TCR_PS_32_BIT;
+		tcr->ips = (int)ARM_LPAE_TCR_PS_32_BIT;
 		break;
 	case 36:
-		tcr->ips = ARM_LPAE_TCR_PS_36_BIT;
+		tcr->ips = (int)ARM_LPAE_TCR_PS_36_BIT;
 		break;
 	case 40:
-		tcr->ips = ARM_LPAE_TCR_PS_40_BIT;
+		tcr->ips = (int)ARM_LPAE_TCR_PS_40_BIT;
 		break;
 	case 42:
-		tcr->ips = ARM_LPAE_TCR_PS_42_BIT;
+		tcr->ips = (int)ARM_LPAE_TCR_PS_42_BIT;
 		break;
 	case 44:
-		tcr->ips = ARM_LPAE_TCR_PS_44_BIT;
+		tcr->ips = (int)ARM_LPAE_TCR_PS_44_BIT;
 		break;
 	case 48:
-		tcr->ips = ARM_LPAE_TCR_PS_48_BIT;
+		tcr->ips = (int)ARM_LPAE_TCR_PS_48_BIT;
 		break;
 	case 52:
-		tcr->ips = ARM_LPAE_TCR_PS_52_BIT;
+		tcr->ips = (int)ARM_LPAE_TCR_PS_52_BIT;
 		break;
 	default:
+	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out_free_data;
 	}
 
-	tcr->tsz = 64ULL - cfg->ias;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	tcr->tsz = 64U - cfg->ias;
 
 	/* MAIRs */
 	reg = (ARM_LPAE_MAIR_ATTR_NC
@@ -957,7 +1061,8 @@ arm_64_lpae_alloc_pgtable_s1(struct io_pgtable_cfg *cfg, void *cookie)
 	/* Looking good; allocate a pgd */
 	data->pgd = __arm_lpae_alloc_pages(ARM_LPAE_PGD_SIZE(data),
 					   GFP_KERNEL, cfg);
-	if (!data->pgd)
+	if (data->pgd ==NULL)
+	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out_free_data;
 
 	/* Ensure the empty pgd is visible before any actual TTBR write */
@@ -976,6 +1081,8 @@ out_free_data:
 	return NULL;
 }
 
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static struct io_pgtable *
 arm_64_lpae_alloc_pgtable_s2(struct io_pgtable_cfg *cfg, void *cookie)
 {
@@ -988,7 +1095,7 @@ arm_64_lpae_alloc_pgtable_s2(struct io_pgtable_cfg *cfg, void *cookie)
 		return NULL;
 
 	data = arm_lpae_alloc_pgtable(cfg);
-	if (!data)
+	if (data == NULL)
 		return NULL;
 
 	/*
@@ -1016,8 +1123,9 @@ arm_64_lpae_alloc_pgtable_s2(struct io_pgtable_cfg *cfg, void *cookie)
 		vtcr->orgn = ARM_LPAE_TCR_RGN_NC;
 	}
 
-	sl = data->start_level;
+	sl = (u64)data->start_level;
 
+	//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
 	switch (ARM_LPAE_GRANULE(data)) {
 	case SZ_4K:
 		vtcr->tg = ARM_LPAE_TCR_TG0_4K;
@@ -1033,37 +1141,41 @@ arm_64_lpae_alloc_pgtable_s2(struct io_pgtable_cfg *cfg, void *cookie)
 
 	switch (cfg->oas) {
 	case 32:
-		vtcr->ps = ARM_LPAE_TCR_PS_32_BIT;
+		vtcr->ps = (int)ARM_LPAE_TCR_PS_32_BIT;
 		break;
 	case 36:
-		vtcr->ps = ARM_LPAE_TCR_PS_36_BIT;
+		vtcr->ps = (int)ARM_LPAE_TCR_PS_36_BIT;
 		break;
 	case 40:
-		vtcr->ps = ARM_LPAE_TCR_PS_40_BIT;
+		vtcr->ps = (int)ARM_LPAE_TCR_PS_40_BIT;
 		break;
 	case 42:
-		vtcr->ps = ARM_LPAE_TCR_PS_42_BIT;
+		vtcr->ps = (int)ARM_LPAE_TCR_PS_42_BIT;
 		break;
 	case 44:
-		vtcr->ps = ARM_LPAE_TCR_PS_44_BIT;
+		vtcr->ps = (int)ARM_LPAE_TCR_PS_44_BIT;
 		break;
 	case 48:
-		vtcr->ps = ARM_LPAE_TCR_PS_48_BIT;
+		vtcr->ps = (int)ARM_LPAE_TCR_PS_48_BIT;
 		break;
 	case 52:
-		vtcr->ps = ARM_LPAE_TCR_PS_52_BIT;
+		vtcr->ps = (int)ARM_LPAE_TCR_PS_52_BIT;
 		break;
 	default:
+	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out_free_data;
 	}
 
-	vtcr->tsz = 64ULL - cfg->ias;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	vtcr->tsz = 64U - cfg->ias;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	vtcr->sl = ~sl & ARM_LPAE_VTCR_SL0_MASK;
 
 	/* Allocate pgd pages */
 	data->pgd = __arm_lpae_alloc_pages(ARM_LPAE_PGD_SIZE(data),
 					   GFP_KERNEL, cfg);
-	if (!data->pgd)
+	if (data->pgd == NULL)
+	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out_free_data;
 
 	/* Ensure the empty pgd is visible before any actual TTBR write */
@@ -1085,7 +1197,7 @@ out_free_data:
 static struct io_pgtable *
 arm_32_lpae_alloc_pgtable_s1(struct io_pgtable_cfg *cfg, void *cookie)
 {
-	if (cfg->ias > 32 || cfg->oas > 40)
+	if (cfg->ias > 32U || cfg->oas > 40U)
 		return NULL;
 
 	cfg->pgsize_bitmap &= (SZ_4K | SZ_2M | SZ_1G);
@@ -1095,28 +1207,36 @@ arm_32_lpae_alloc_pgtable_s1(struct io_pgtable_cfg *cfg, void *cookie)
 static struct io_pgtable *
 arm_32_lpae_alloc_pgtable_s2(struct io_pgtable_cfg *cfg, void *cookie)
 {
-	if (cfg->ias > 40 || cfg->oas > 40)
+	if (cfg->ias > 40U || cfg->oas > 40U)
 		return NULL;
 
 	cfg->pgsize_bitmap &= (SZ_4K | SZ_2M | SZ_1G);
 	return arm_64_lpae_alloc_pgtable_s2(cfg, cookie);
 }
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 struct io_pgtable_init_fns io_pgtable_arm_64_lpae_s1_init_fns = {
 	.alloc	= arm_64_lpae_alloc_pgtable_s1,
 	.free	= arm_lpae_free_pgtable,
 };
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 struct io_pgtable_init_fns io_pgtable_arm_64_lpae_s2_init_fns = {
 	.alloc	= arm_64_lpae_alloc_pgtable_s2,
 	.free	= arm_lpae_free_pgtable,
 };
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 struct io_pgtable_init_fns io_pgtable_arm_32_lpae_s1_init_fns = {
 	.alloc	= arm_32_lpae_alloc_pgtable_s1,
 	.free	= arm_lpae_free_pgtable,
 };
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 struct io_pgtable_init_fns io_pgtable_arm_32_lpae_s2_init_fns = {
 	.alloc	= arm_32_lpae_alloc_pgtable_s2,
 	.free	= arm_lpae_free_pgtable,
@@ -1141,11 +1261,11 @@ struct io_pgtable_ops *alloc_io_pgtable_ops(enum io_pgtable_fmt fmt,
 		return NULL;
 
 	fns = io_pgtable_init_table[fmt];
-	if (!fns)
+	if (fns == NULL)
 		return NULL;
 
 	iop = fns->alloc(cfg, cookie);
-	if (!iop)
+	if (iop == NULL)
 		return NULL;
 
 	iop->fmt	= fmt;
@@ -1163,9 +1283,11 @@ void free_io_pgtable_ops(struct io_pgtable_ops *ops)
 {
 	struct io_pgtable *iop;
 
-	if (!ops)
+	if (ops ==NULL)
 		return;
-
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	iop = io_pgtable_ops_to_pgtable(ops);
 	io_pgtable_tlb_flush_all(iop);
 	io_pgtable_init_table[iop->fmt]->free(iop);

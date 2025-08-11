@@ -697,6 +697,7 @@ extern "C" {
 		BOOL pause;
 		BOOL portFlush;
 		void *taskCtx;
+		Int32 coreIdx;
 		Int32 instIdx;
 #if defined(__linux__)
 		Int32 eventFd;

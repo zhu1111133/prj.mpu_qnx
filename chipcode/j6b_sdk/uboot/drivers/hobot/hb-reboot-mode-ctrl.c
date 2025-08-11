@@ -65,6 +65,11 @@ int32_t hb_reboot_mode_get(char *mode_name)
 	int32_t ret;
 	uint32_t mode_id;
 
+	if (hb_rm_data == NULL) {
+		pr_err("please init reboot mode drv\n");
+		return -1;
+	}
+
 	arm_smccc_smc(hb_rm_data->fid, hb_rm_data->g_cmd,
 			0, 0, 0, 0, 0, 0, &res);
 
@@ -89,6 +94,11 @@ int32_t hb_reboot_mode_set(char *mode_name)
 	struct arm_smccc_res res;
 	int32_t ret;
 	uint32_t mode_id;
+
+	if (hb_rm_data == NULL) {
+		pr_err("please init reboot mode drv\n");
+		return -1;
+	}
 
 	if (mode_name) {
 		ret = hb_reboot_mode_name2id(mode_name, &mode_id);

@@ -9,8 +9,9 @@
  * the Free Software Foundation; either version 2 of the License, or
  * (at your option) any later version.
  */
-
+#ifdef __QNX__
 #include "osal.h"
+#endif
 #include "hobot_camsys_hw_reg.h"
 #include "camsys_hw_api.h"
 
@@ -34,13 +35,26 @@ static struct vio_reg_def cam_subsys_regs[NUM_OF_CAM_REG] = {
  */
 static struct vio_reg_def cpe_top_regs[NUM_OF_CPE_TOP_REG] = {
 	{"NOC_CTRL",         0x0040, RW, 0x0},
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	{"MNR_ISP_WT_CTRL",  0x0070, RW, 0xE400},
 	{"MNR_ISP_WT_THRES", 0x0074, RW, 0x0},
+#else
+	{"MNR_ISP_WT_CTRL",  0x004C, RW, 0xE400},
+	{"MNR_ISP_WT_THRES", 0x0050, RW, 0x0},
+#endif
 	{"PASSWD",  		 0x0100, RW, 0xBADBEEF},
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	{"RX_DIAG_MASK",     0x0108, RW, 0x3FFFF},
 	{"MISSION_9_MASK",   0x01A8, RW, 0xF},
 	{"MISSION_9_SET",    0x01AC, RW, 0x0},
 	{"MISSION_9_ST",     0x01B0, RW, 0x0},
+#else
+	{"RX_DIAG_MASK",     0x013c, RW, 0x3FFFF},
+	{"MISSION_9_MASK",   0x01F4, RW, 0xF},
+	{"MISSION_9_SET",    0x01F8, RW, 0x0},
+	{"MISSION_9_ST",     0x01FC, RW, 0x0},
+#endif
 };
 
 /**
@@ -76,9 +90,20 @@ static struct vio_reg_def cpe_lite_regs[NUM_OF_CPEL_REG] = {
 	{"CPEL_NOC_CTRL",         0x0100, RW, 0x0},
 	{"CPEL_PASSWD",  		  0x0300, RW, 0xBADBEEF},
 	{"CPEL_RX_DIAG_MASK",     0x0308, RW, 0x3FFFF},
+	{"CPEL_RX1_DIAG_MASK",     0x030C, RW, 0x3FFFF},
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	{"CPEL_MISSION_1_MASK",   0x0334, RW, 0xF},
 	{"CPEL_MISSION_1_SET",    0x0338, RW, 0x0},
 	{"CPEL_MISSION_1_ST",     0x033C, RW, 0x0},
+#else
+	{"CPEL_MISSION_1_MASK",   0x03EC, RW, 0xF},
+	{"CPEL_MISSION_1_SET",    0x03F0, RW, 0x0},
+	{"CPEL_MISSION_1_ST",     0x03F4, RW, 0x0},
+#endif
+	{"CPEL_MISSION_2_MASK",   0x03F8, RW, 0xF},
+	{"CPEL_MISSION_2_SET",    0x03FC, RW, 0x0},
+	{"CPEL_MISSION_2_ST",     0x0400, RW, 0x0},
+
 };
 
 static u32 vio_hw_set_field_value(u32 reg_value, const struct vio_field_def *field,
@@ -150,20 +175,6 @@ static void vio_regmap_set_field(struct regmap *map,
 		vio_err("%s: regmap_read failed(%d)\n", __func__, ret);
 }
 
-static void vio_remap_dump_regs(struct regmap *map,
-		const struct vio_reg_def *regs, u32 total_cnt)
-{
-	u32 i;
-	u32 reg_value;
-
-	for(i = 0; i < total_cnt; i++) {
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_01
-		reg_value = vio_regmap_read(map, &regs[i]);
-		vio_info("[DUMP] reg:[%s][0x%04X], value:[0x%08X]\n",
-			regs[i].reg_name, regs[i].sfr_offset, reg_value);
-	}
-}
-
 void tx0_set_fun_sel(struct regmap *map, u32 cfg)
 {
 	vio_regmap_write(map, &cam_subsys_regs[TX0_FUN_SEL], cfg);
@@ -177,13 +188,6 @@ void tx1_set_fun_sel(struct regmap *map, u32 cfg)
 void cpe_set_mission_mask(struct regmap *map, u32 cfg)
 {
 	vio_regmap_write(map, &cpe_top_regs[MISSION_9_MASK], cfg);
-}
-
-u32 cpe_get_mission_mask(struct regmap *map)
-{
-	u32 mask;
-	mask = vio_regmap_read(map, &cpe_top_regs[MISSION_9_MASK]);
-	return mask;
 }
 
 void cpe_set_mission_set(struct regmap *map, u32 cfg)
@@ -207,36 +211,52 @@ void cpe_set_rx_diag_mask(struct regmap *map, u32 mask)
 	vio_regmap_write(map, &cpe_top_regs[RX_DIAG_MASK], mask);
 }
 
+#if defined __QNX__
+u32 cpe_get_mission_mask(struct regmap *map)
+{
+	u32 mask = 0;
+	mask = vio_regmap_read(map, &cpe_top_regs[MISSION_9_MASK]);
+	return mask;
+}
+
+u32 cpel_get_mission1_mask(struct regmap *map)
+{
+    u32 mask = 0;
+    mask = vio_regmap_read(map, &cpe_lite_regs[CPEL_MISSION_1_MASK]);
+    return mask;
+}
+
 u32 cpe_get_rx_diag_mask(struct regmap *map)
 {
-	u32 mask;
+	u32 mask = 0;
 	mask = vio_regmap_read(map, &cpe_top_regs[RX_DIAG_MASK]);
 	return mask;
 }
+
+u32 cpel_get_rx0_diag_mask(struct regmap *map)
+{
+    u32 mask = 0;
+    mask = vio_regmap_read(map, &cpe_lite_regs[CPEL_RX_DIAG_MASK]);
+    return mask;
+}
+#endif
 
 void cpe_set_passwd(struct regmap *map, u32 cfg)
 {
 	vio_regmap_write(map, &cpe_top_regs[PASSWD], cfg);
 }
 
-void cpel_set_mission_mask(struct regmap *map, u32 cfg)
+void cpel_set_mission1_mask(struct regmap *map, u32 cfg)
 {
 	vio_regmap_write(map, &cpe_lite_regs[CPEL_MISSION_1_MASK], cfg);
 }
 
-u32 cpel_get_mission_mask(struct regmap *map)
-{
-	u32 mask;
-	mask = vio_regmap_read(map, &cpe_lite_regs[CPEL_MISSION_1_MASK]);
-	return mask;
-}
-
-void cpel_set_mission_set(struct regmap *map, u32 cfg)
+void cpel_set_mission1_set(struct regmap *map, u32 cfg)
 {
 	vio_regmap_write(map, &cpe_lite_regs[CPEL_MISSION_1_SET], cfg);
 }
 
-u32 cpel_get_mission_status(struct regmap *map, u8 clear)
+u32 cpel_get_mission1_status(struct regmap *map, u8 clear)
 {
 	u32 status = 0;
 
@@ -247,16 +267,35 @@ u32 cpel_get_mission_status(struct regmap *map, u8 clear)
 	return status;
 }
 
-void cpel_set_rx_diag_mask(struct regmap *map, u32 mask)
+void cpel_set_rx0_diag_mask(struct regmap *map, u32 mask)
 {
 	vio_regmap_write(map, &cpe_lite_regs[CPEL_RX_DIAG_MASK], mask);
 }
 
-u32 cpel_get_rx_diag_mask(struct regmap *map)
+void cpel_set_mission2_mask(struct regmap *map, u32 cfg)
 {
-	u32 mask;
-	mask = vio_regmap_read(map, &cpe_lite_regs[CPEL_RX_DIAG_MASK]);
-	return mask;
+	vio_regmap_write(map, &cpe_lite_regs[CPEL_MISSION_2_MASK], cfg);
+}
+
+void cpel_set_mission2_set(struct regmap *map, u32 cfg)
+{
+	vio_regmap_write(map, &cpe_lite_regs[CPEL_MISSION_2_SET], cfg);
+}
+
+u32 cpel_get_mission2_status(struct regmap *map, u8 clear)
+{
+	u32 status = 0;
+
+	status = vio_regmap_read(map, &cpe_lite_regs[CPEL_MISSION_2_ST]);
+	if (clear == 1u)
+		vio_regmap_write(map, &cpe_lite_regs[CPEL_MISSION_2_ST], status);
+
+	return status;
+}
+
+void cpel_set_rx1_diag_mask(struct regmap *map, u32 mask)
+{
+	vio_regmap_write(map, &cpe_lite_regs[CPEL_RX1_DIAG_MASK], mask);
 }
 
 void cpel_set_passwd(struct regmap *map, u32 cfg)
@@ -278,19 +317,4 @@ void cpe_set_wt_rst(struct regmap *map, u32 cfg)
 {
 	vio_regmap_set_field(map, &cpe_top_regs[MNR_ISP_WT_CTRL],
 		&cpe_top_reg_fields[MNR_ISP_SW_RST], cfg);
-}
-
-void cam_subsys_hw_dump(struct regmap *map)
-{
-	vio_remap_dump_regs(map, cam_subsys_regs, (u32)NUM_OF_CAM_REG);
-}
-
-void cpe_top_hw_dump(struct regmap *map)
-{
-	vio_remap_dump_regs(map, cpe_top_regs, (u32)NUM_OF_CPE_TOP_REG);
-}
-
-void cpe_lite_hw_dump(struct regmap *map)
-{
-	vio_remap_dump_regs(map, cpe_lite_regs, (u32)NUM_OF_CPEL_REG);
 }

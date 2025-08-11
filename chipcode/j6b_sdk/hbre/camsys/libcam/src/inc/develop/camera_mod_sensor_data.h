@@ -208,6 +208,11 @@ typedef enum inf_type {
  */
 #define EMODE_F_SER_LANE_NUM	'N'
 /**
+ * @def EMODE_F_SER_OPT_MODE
+ * the flag char of emode name string: serial optional mode
+ */
+#define EMODE_F_SER_OPT_MODE	'O'
+/**
  * @def PDESP_F_SEN_EXTRA_MODE
  * the flag char of port_desp string: extra_mode.name@config_index
  */
@@ -217,6 +222,18 @@ typedef enum inf_type {
  * the flag char of port_desp string: extra_mode.name@config_index
  */
 #define PDESP_F_SEN_CONFIG_INDEX '@'
+
+/**
+ * @def EMODE_OPT_DBL_MODE
+ * bit(0): 0--default mode 1--dbl mode
+ */
+#define EMODE_OPT_DBL_MODE	BIT(0)
+
+/**
+ * @def EMODE_TUNNEL_DBL_MODE
+ * bit(1): 0--pixel mode 1--tunnel mode
+ */
+#define EMODE_OPT_TUNNEL_MODE	BIT(1)
 
 /**
  * @struct sensor_emode_type_s
@@ -365,6 +382,7 @@ typedef struct sensor_info_s {
 	uint32_t entry_num;
 	uint32_t reg_width;
 #ifdef CAM_CONFIG_INFO_LEGACY_COMPATIBLE
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 	uint32_t gpio_num;
 	int32_t gpio_pin[GPIO_NUMBER];
 	int32_t gpio_level[GPIO_NUMBER];
@@ -404,7 +422,9 @@ typedef struct sensor_info_s {
 	int32_t start_cnt;
 #endif
 	uint32_t bus_timeout;
-	uint32_t reserved[16];
+	uint8_t tuning_inited;
+	uint8_t reserved8[3];
+	uint32_t reserved[15];
 	void *sensor_param_root;
 	uint32_t sensor_errb;
 	uint32_t diag_mask_disabled;

@@ -303,6 +303,7 @@ int __android_log_vprint(int prio, const char *tag, const char *fmt, va_list ap)
 	return __android_log_write(prio, tag, buf);
 }
 
+extern _log_print log_print;
 int __android_log_print(int prio, const char *tag, const char *fmt, ...)
 {
 	va_list ap;
@@ -312,7 +313,7 @@ int __android_log_print(int prio, const char *tag, const char *fmt, ...)
 	vsnprintf(buf, LOG_BUF_SIZE, fmt, ap);
 	va_end(ap);
 
-	return __android_log_write(prio, tag, buf);
+	return log_print(prio, tag, buf);
 }
 
 int __android_log_buf_print(int bufID, int prio, const char *tag, const char *fmt, ...)

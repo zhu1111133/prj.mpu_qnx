@@ -60,6 +60,10 @@ enum J5_RST_ID {
 #define DPU_MODULE 7u
 #define MODULE_NUM 8u
 
+struct camsys_ip_info {
+	s8 chip_name[8];
+	u8 ip_version[8][MODULE_NUM]; //0 means no this ip;
+};
 /**
  * @enum vio_err_type
  * @brief vio error type for recovery.
@@ -72,11 +76,14 @@ enum vio_err_type {
 };
 
 char *vio_get_ip_name(u32 module_id);
+struct camsys_ip_info *vio_get_camsys_info(void);
 s32 vio_clk_enable(const char *name);
 s32 vio_clk_disable(const char *name);
 s32 vio_set_clk_rate(const char *name, u64 frequency);
 u64 vio_get_clk_rate(const char *name);
 void vio_reset_module(u32 module_id, u32 cfg);
+u32 vio_get_hw_id(u32 alias_id);
+u32 vio_get_alias_id(u32 hw_id);
 
 s32 vio_hw_resource_get(struct vio_hw_resource *vresource);
 s32 vio_hw_resource_put(struct vio_hw_resource *vresource);

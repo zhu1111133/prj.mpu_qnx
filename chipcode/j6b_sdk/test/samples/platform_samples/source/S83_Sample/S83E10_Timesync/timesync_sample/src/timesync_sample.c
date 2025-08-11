@@ -7,9 +7,13 @@
 #define APSYNC_SLAVE_IP "192.168.6.10"
 
 #ifdef __QNX__
+#undef  pr_err
 #define pr_err printf
+#undef  pr_info
 #define pr_info printf
+#undef  pr_warn
 #define pr_warn printf
+#undef  pr_debug
 #define pr_debug printf
 #endif
 
@@ -19,7 +23,11 @@ uint8_t phc_lock = 1, sys_lock = 1;
                          /*  pps0         pps1        pps2          pps3            pps4    */
 const char *pps_name[] = {"rtc_sync", "pps_sync0", "pps_sync1",  "pps_sync2", "mcu_eth_sync"};
 double servo_max_frequency = 100000000;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+int pps_source = 3;
+#else
 int pps_source = 4;
+#endif
 
 uint32_t CalculateChecksum(const uint8_t *data, uint32_t len) {
     uint32_t checksum = 0;
@@ -452,6 +460,7 @@ int main(int argc, char *argv[]) {
     }
     pr_info("Find pps path:%s succeed\n", pps_path);
 
+    memset(&gps_info, 0, sizeof(gps_info));
     if(GPSTimeSource) {
         gps_info = create_gps_monitor();
         if (!gps_info) {
@@ -574,6 +583,7 @@ int main(int argc, char *argv[]) {
             }
         }
 
+        memset(&stbm_ts, 0, sizeof(stbm_ts));
         if(StbmTimeSource) {/*sync mcu stbm time to sys clock*/
             ret = HorizonHal_IPCF_Recv((uint8_t*)&ipc_timesync_pack,\
                                       sizeof(ipc_timesync_pack), -1, &Chanel);

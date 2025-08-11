@@ -23,6 +23,9 @@
 #include <linux/types.h>
 #endif
 
+#ifdef __QNX__
+#include "osal.h"
+#endif
 #include "hbn_pym_cfg.h"
 #include "vio_config.h"
 #include "vio_node_api.h"
@@ -32,6 +35,7 @@
 #define IP_NAME "PYM"
 #endif
 
+#define PYM_CTX_MAXIMUM 24u
 #define PYM_MAX_DEVICE  2u
 #define PYM_SRC_DEV 0u
 #define PYM_CAP_DEV 1u
@@ -43,7 +47,7 @@
 #define PYM4_HW_ID  4u
 #define PYM5_HW_ID  5u
 #define PYM_MAX_HW_ID  6u
-
+#define PYM_SIGIB_OUT_TYPE_SHIFT 6u
 struct hobot_pym_dev_os {
 	/**
 	  * @var hobot_pym_dev_os::*pdev
@@ -194,7 +198,7 @@ struct j6_pym_dev {
 	 * pym context id and flow id map.
 	 * range:N/A; default: N/A
 	 */
-	u32 ctx_id_map[VIO_MAX_STREAM];
+	u32 ctx_id_map[PYM_CTX_MAXIMUM];
 
 	/**
 	 * @var j6_pym_dev::cur_output_flag
@@ -271,7 +275,7 @@ struct j6_pym_dev {
 	 * pym sub-device.
 	 * range:N/A; default: N/A
 	 */
-	struct pym_subdev subdev[VIO_MAX_STREAM][PYM_MAX_DEVICE];
+	struct pym_subdev subdev[PYM_CTX_MAXIMUM][PYM_MAX_DEVICE];
 
 	/**
 	 * @var j6_pym_dev::gtask
@@ -285,7 +289,7 @@ struct j6_pym_dev {
 	 * pym abstract virtual node.
 	 * range:N/A; default: N/A
 	 */
-	struct vio_node vnode[VIO_MAX_STREAM];
+	struct vio_node vnode[PYM_CTX_MAXIMUM];
 
 	/**
 	 * @var j6_pym_dev::*priv_data
@@ -302,11 +306,32 @@ struct j6_pym_dev {
 	u32 dev_num;
 
 	/**
-	 * @var hobot_gdc_dev::vnode
-	 * gdc hardware loading description.
+	 * @var j6_pym_dev::loading
+	 * pym hardware loading description.
 	 * range:N/A; default: N/A
 	 */
 	struct vio_hw_loading loading;
+
+	/**
+	 * @var j6_pym_dev::max_witdh
+	 * pym hardware max width.
+	 * range:N/A; default: N/A
+	 */
+	u32 max_witdh;
+
+	/**
+	 * @var j6_pym_dev::max_height
+	 * pym hardware max height.
+	 * range:N/A; default: N/A
+	 */
+	u32 max_height;
+
+	/**
+	 * @var j6_pym_dev::max_frequence
+	 * pym hardware max frequence.
+	 * range:N/A; default: N/A
+	 */
+	u32 max_frequency;
 };
 
 struct j6_pym_dev *pym_get_drvdata(u32 hw_id);

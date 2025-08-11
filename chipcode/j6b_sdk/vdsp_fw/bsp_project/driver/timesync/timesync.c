@@ -133,7 +133,11 @@ static int32_t get_timestamp_from_rtc(uint32_t *sec, uint32_t *usec)
 		reg_time_val1 = __raw_readl(CPU_RTC_REG_BASE + CPU_RTC_REG_TIME_VAL1);
 		reg_time_val0 = __raw_readl(CPU_RTC_REG_BASE + CPU_RTC_REG_TIME_VAL0);
 		tmp_val1 = __raw_readl(CPU_RTC_REG_BASE + CPU_RTC_REG_TIME_VAL1);
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+		if (tmp_val1 == reg_time_val1) {
+#else
 		if ((reg_time_val1 & 0xffffu) == (tmp_val1 & 0xffffu)) {
+#endif
 			break;
 		}
 		retry_count--;
@@ -150,8 +154,13 @@ static int32_t get_timestamp_from_rtc(uint32_t *sec, uint32_t *usec)
 			__func__, reg_time_val0, reg_time_val1);
 #endif
 
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+	*sec = reg_time_val1;
+	tmp_tick = reg_time_val0 & 0xffffu;
+#else
 	*sec = ((reg_time_val1 & 0xFFFFU) << 16) | ((reg_time_val0 & 0xFFFF0000U) >> 16);
 	tmp_tick = (reg_time_val0 & 0xFFFFU);
+#endif
 	tmp_nsec = tmp_tick * (CONST_1000000000 / CONST_32K);
 #ifdef DBG_TIMESYNC
 	printf("%s: rtc sec=0x%x, tick=0x%x nsec=0x%x.\n", __func__, *sec, tmp_tick, tmp_nsec);

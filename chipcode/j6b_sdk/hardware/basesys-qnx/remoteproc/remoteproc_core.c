@@ -29,14 +29,6 @@
 #define PLATFORM_DEVID_NONE	(-1)
 #define PLATFORM_DEVID_AUTO	(-2)
 
-#define WARN_ON(condition) ({					\
-	int __ret_warn_on = !!(condition);			\
-	if (__ret_warn_on)				\
-		printf("assertion failed at %s:%d\n",	\
-				__FILE__, __LINE__);		\
-	__ret_warn_on; \
-})
-
 #else
 #include <linux/delay.h>
 #include <linux/kernel.h>

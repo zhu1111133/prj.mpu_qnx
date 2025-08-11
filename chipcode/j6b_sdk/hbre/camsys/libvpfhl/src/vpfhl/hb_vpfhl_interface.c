@@ -272,8 +272,10 @@ int32_t gdcProcessImage(hbn_vnode_handle_t handle, void *inputBufferY, void *inp
 	gdc_setting.gdc_config.output_width = user_gdc_cfg->output_width;
 	gdc_setting.gdc_config.output_height = user_gdc_cfg->output_height;
 	gdc_setting.gdc_config.output_stride = user_gdc_cfg->output_stride;
-	gdc_setting.gdc_config.total_planes = 2;
-	gdc_setting.gdc_config.sequential_mode = 0;
+	gdc_setting.gdc_config.div_width = user_gdc_cfg->div_width;
+	gdc_setting.gdc_config.div_height = user_gdc_cfg->div_height;
+	gdc_setting.gdc_config.total_planes = user_gdc_cfg->total_planes;
+	gdc_setting.gdc_config.sequential_mode = user_gdc_cfg->sequential_mode;
 
 	pthread_mutex_lock(&vnode->lock);
 	if (vnode->ichn_init_state == 0u) {

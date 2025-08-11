@@ -218,7 +218,7 @@ Uint32 GetEnc12bitBusReqNum(PackedFormat iPackMode, JpgFrameFormat oFormat)
 * Failure results in 0(null pointer) in *ppInst and JPG_RET_FAILURE.
 */
 
-JpgRet GetJpgInstance(JpgInst ** ppInst, Int32 instIdx)
+JpgRet GetJpgInstance(Uint32 coreIdx, JpgInst ** ppInst, Int32 instIdx)
 {
     Uint32                  handleSize;
     JpgInst*                pJpgInst = 0;
@@ -227,7 +227,7 @@ JpgRet GetJpgInstance(JpgInst ** ppInst, Int32 instIdx)
     if (instIdx < 0 || instIdx >= (int32_t)MAX_NUM_JPU_INSTANCE) {
         return JPG_RET_INVALID_PARAM;
     }
-    jip = (hb_jpu_drv_instance_pool_t *)jdi_get_instance_pool();
+    jip = (hb_jpu_drv_instance_pool_t *)jdi_get_instance_pool(coreIdx);
     if (!jip) {
         return JPG_RET_INVALID_HANDLE;
     }
@@ -253,36 +253,36 @@ JpgRet GetJpgInstance(JpgInst ** ppInst, Int32 instIdx)
     *ppInst = pJpgInst;
     jip->jpu_instance_num++;
 
-    if (jdi_open_instance(pJpgInst->instIndex) < 0) {
+    if (jdi_open_instance(coreIdx, pJpgInst->instIndex) < 0) {
         return JPG_RET_FAILURE;
     }
 
     return JPG_RET_SUCCESS;
 }
 
-void FreeJpgInstance(JpgInst * pJpgInst)
+void FreeJpgInstance(Uint32 coreIdx, JpgInst * pJpgInst)
 {
     hb_jpu_drv_instance_pool_t *jip;
 
-    jip = (hb_jpu_drv_instance_pool_t *)jdi_get_instance_pool();
+    jip = (hb_jpu_drv_instance_pool_t *)jdi_get_instance_pool(coreIdx);
     if (!jip)
         return;
 
     pJpgInst->inUse = 0;
     jip->jpu_instance_num--;
 
-    jdi_close_instance(pJpgInst->instIndex);
+    jdi_close_instance(coreIdx, pJpgInst->instIndex);
 
     osal_free(pJpgInst->JpgInfo);
     pJpgInst->JpgInfo = NULL;
 }
 
-JpgRet CheckJpgInstValidity(JpgInst * pci)
+JpgRet CheckJpgInstValidity(Uint32 coreIdx, JpgInst * pci)
 {
     int i;
     hb_jpu_drv_instance_pool_t *jip;
 
-    jip = (hb_jpu_drv_instance_pool_t *)jdi_get_instance_pool();
+    jip = (hb_jpu_drv_instance_pool_t *)jdi_get_instance_pool(coreIdx);
     if (!jip) {
         return JPG_RET_FAILURE;
     }
@@ -361,7 +361,7 @@ JpgRet CheckJpgDecOpenParam(JpgDecOpenParam * pop)
 }
 
 
-int JpgDecHuffTabSetUp(JpgDecInfo *jpg, int instRegIndex)
+int JpgDecHuffTabSetUp(Uint32 coreIdx, JpgDecInfo *jpg, int instRegIndex)
 {
     int i, j;
     int HuffData;	// 16BITS
@@ -369,7 +369,7 @@ int JpgDecHuffTabSetUp(JpgDecInfo *jpg, int instRegIndex)
     int temp;
 
     // MIN Tables
-    JpuWriteInstReg(instRegIndex, MJPEG_HUFF_CTRL_REG, 0x003);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_CTRL_REG, 0x003);
 
     //DC Luma
     for(j=0; j<16; j++)
@@ -377,7 +377,7 @@ int JpgDecHuffTabSetUp(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffMin[0][j];
         temp = (HuffData & 0x8000) >> 15;
         temp = (temp << 15) | (temp << 14) | (temp << 13) | (temp << 12) | (temp << 11) | (temp << 10) | (temp << 9) | (temp << 8) | (temp << 7 ) | (temp << 6) | (temp <<5) | (temp<<4) | (temp<<3) | (temp<<2) | (temp<<1)| (temp) ;
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));	// 32-bit
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));	// 32-bit
     }
 
     //DC Chroma
@@ -386,7 +386,7 @@ int JpgDecHuffTabSetUp(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffMin[2][j];
         temp = (HuffData & 0x8000) >> 15;
         temp = (temp << 15) | (temp << 14) | (temp << 13) | (temp << 12) | (temp << 11) | (temp << 10) | (temp << 9) | (temp << 8) | (temp << 7 ) | (temp << 6) | (temp <<5) | (temp<<4) | (temp<<3) | (temp<<2) | (temp<<1)| (temp) ;
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));	// 32-bit
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));	// 32-bit
     }
 
     //AC Luma
@@ -395,7 +395,7 @@ int JpgDecHuffTabSetUp(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffMin[1][j];
         temp = (HuffData & 0x8000) >> 15;
         temp = (temp << 15) | (temp << 14) | (temp << 13) | (temp << 12) | (temp << 11) | (temp << 10) | (temp << 9) | (temp << 8) | (temp << 7 ) | (temp << 6) | (temp <<5) | (temp<<4) | (temp<<3) | (temp<<2) | (temp<<1)| (temp) ;
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));	// 32-bit
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));	// 32-bit
     }
 
     //AC Chroma
@@ -404,11 +404,11 @@ int JpgDecHuffTabSetUp(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffMin[3][j];
         temp = (HuffData & 0x8000) >> 15;
         temp = (temp << 15) | (temp << 14) | (temp << 13) | (temp << 12) | (temp << 11) | (temp << 10) | (temp << 9) | (temp << 8) | (temp << 7 ) | (temp << 6) | (temp <<5) | (temp<<4) | (temp<<3) | (temp<<2) | (temp<<1)| (temp) ;
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));	// 32-bit
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));	// 32-bit
     }
     // MAX Tables
-    JpuWriteInstReg(instRegIndex, MJPEG_HUFF_CTRL_REG, 0x403);
-    JpuWriteInstReg(instRegIndex, MJPEG_HUFF_ADDR_REG, 0x440);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_CTRL_REG, 0x403);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_ADDR_REG, 0x440);
 
     //DC Luma
     for(j=0; j<16; j++)
@@ -416,7 +416,7 @@ int JpgDecHuffTabSetUp(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffMax[0][j];
         temp = (HuffData & 0x8000) >> 15;
         temp = (temp << 15) | (temp << 14) | (temp << 13) | (temp << 12) | (temp << 11) | (temp << 10) | (temp << 9) | (temp << 8) | (temp << 7 ) | (temp << 6) | (temp <<5) | (temp<<4) | (temp<<3) | (temp<<2) | (temp<<1)| (temp) ;
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));
     }
     //DC Chroma
     for(j=0; j<16; j++)
@@ -424,7 +424,7 @@ int JpgDecHuffTabSetUp(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffMax[2][j];
         temp = (HuffData & 0x8000) >> 15;
         temp = (temp << 15) | (temp << 14) | (temp << 13) | (temp << 12) | (temp << 11) | (temp << 10) | (temp << 9) | (temp << 8) | (temp << 7 ) | (temp << 6) | (temp <<5) | (temp<<4) | (temp<<3) | (temp<<2) | (temp<<1)| (temp) ;
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));
     }
     //AC Luma
     for(j=0; j<16; j++)
@@ -432,7 +432,7 @@ int JpgDecHuffTabSetUp(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffMax[1][j];
         temp = (HuffData & 0x8000) >> 15;
         temp = (temp << 15) | (temp << 14) | (temp << 13) | (temp << 12) | (temp << 11) | (temp << 10) | (temp << 9) | (temp << 8) | (temp << 7 ) | (temp << 6) | (temp <<5) | (temp<<4) | (temp<<3) | (temp<<2) | (temp<<1)| (temp) ;
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));
     }
     //AC Chroma
     for(j=0; j<16; j++)
@@ -440,12 +440,12 @@ int JpgDecHuffTabSetUp(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffMax[3][j];
         temp = (HuffData & 0x8000) >> 15;
         temp = (temp << 15) | (temp << 14) | (temp << 13) | (temp << 12) | (temp << 11) | (temp << 10) | (temp << 9) | (temp << 8) | (temp << 7 ) | (temp << 6) | (temp <<5) | (temp<<4) | (temp<<3) | (temp<<2) | (temp<<1)| (temp) ;
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));
     }
 
     // PTR Tables
-    JpuWriteInstReg (instRegIndex, MJPEG_HUFF_CTRL_REG, 0x803);
-    JpuWriteInstReg (instRegIndex, MJPEG_HUFF_ADDR_REG, 0x880);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_CTRL_REG, 0x803);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_ADDR_REG, 0x880);
 
 
     //DC Luma
@@ -454,7 +454,7 @@ int JpgDecHuffTabSetUp(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffPtr[0][j];
         temp = (HuffData & 0x80) >> 7;
         temp = (temp<<23)|(temp<<22)|(temp<<21)|(temp<<20)|(temp<<19)|(temp<<18)|(temp<<17)|(temp<<16)|(temp<<15)|(temp<<14)|(temp<<13)|(temp<<12)|(temp<<11)|(temp<<10)|(temp<<9)|(temp<<8)|(temp<<7)|(temp<<6)|(temp<<5)|(temp<<4)|(temp<<3)|(temp<<2)|(temp<<1)|(temp);
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
     }
     //DC Chroma
     for(j=0; j<16; j++)
@@ -462,7 +462,7 @@ int JpgDecHuffTabSetUp(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffPtr[2][j];
         temp = (HuffData & 0x80) >> 7;
         temp = (temp<<23)|(temp<<22)|(temp<<21)|(temp<<20)|(temp<<19)|(temp<<18)|(temp<<17)|(temp<<16)|(temp<<15)|(temp<<14)|(temp<<13)|(temp<<12)|(temp<<11)|(temp<<10)|(temp<<9)|(temp<<8)|(temp<<7)|(temp<<6)|(temp<<5)|(temp<<4)|(temp<<3)|(temp<<2)|(temp<<1)|(temp);
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
     }
     //AC Luma
     for(j=0; j<16; j++)
@@ -470,7 +470,7 @@ int JpgDecHuffTabSetUp(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffPtr[1][j];
         temp = (HuffData & 0x80) >> 7;
         temp = (temp<<23)|(temp<<22)|(temp<<21)|(temp<<20)|(temp<<19)|(temp<<18)|(temp<<17)|(temp<<16)|(temp<<15)|(temp<<14)|(temp<<13)|(temp<<12)|(temp<<11)|(temp<<10)|(temp<<9)|(temp<<8)|(temp<<7)|(temp<<6)|(temp<<5)|(temp<<4)|(temp<<3)|(temp<<2)|(temp<<1)|(temp);
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
     }
     //AC Chroma
     for(j=0; j<16; j++)
@@ -478,11 +478,11 @@ int JpgDecHuffTabSetUp(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffPtr[3][j];
         temp = (HuffData & 0x80) >> 7;
         temp = (temp<<23)|(temp<<22)|(temp<<21)|(temp<<20)|(temp<<19)|(temp<<18)|(temp<<17)|(temp<<16)|(temp<<15)|(temp<<14)|(temp<<13)|(temp<<12)|(temp<<11)|(temp<<10)|(temp<<9)|(temp<<8)|(temp<<7)|(temp<<6)|(temp<<5)|(temp<<4)|(temp<<3)|(temp<<2)|(temp<<1)|(temp);
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
     }
 
     // VAL Tables
-    JpuWriteInstReg(instRegIndex, MJPEG_HUFF_CTRL_REG, 0xC03);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_CTRL_REG, 0xC03);
 
     // VAL DC Luma
     HuffLength = 0;
@@ -496,11 +496,11 @@ int JpgDecHuffTabSetUp(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffVal[0][i];
         temp = (HuffData & 0x80) >> 7;
         temp = (temp<<23)|(temp<<22)|(temp<<21)|(temp<<20)|(temp<<19)|(temp<<18)|(temp<<17)|(temp<<16)|(temp<<15)|(temp<<14)|(temp<<13)|(temp<<12)|(temp<<11)|(temp<<10)|(temp<<9)|(temp<<8)|(temp<<7)|(temp<<6)|(temp<<5)|(temp<<4)|(temp<<3)|(temp<<2)|(temp<<1)|(temp);
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
     }
 
     for (i=0; i<12-HuffLength; i++) {
-        JpuWriteInstReg(instRegIndex, MJPEG_HUFF_DATA_REG, 0xFFFFFFFF);
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, 0xFFFFFFFF);
     }
 
     // VAL DC Chroma
@@ -514,10 +514,10 @@ int JpgDecHuffTabSetUp(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffVal[2][i];
         temp = (HuffData & 0x80) >> 7;
         temp = (temp<<23)|(temp<<22)|(temp<<21)|(temp<<20)|(temp<<19)|(temp<<18)|(temp<<17)|(temp<<16)|(temp<<15)|(temp<<14)|(temp<<13)|(temp<<12)|(temp<<11)|(temp<<10)|(temp<<9)|(temp<<8)|(temp<<7)|(temp<<6)|(temp<<5)|(temp<<4)|(temp<<3)|(temp<<2)|(temp<<1)|(temp);
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
     }
     for (i=0; i<12-HuffLength; i++) {
-        JpuWriteInstReg(instRegIndex, MJPEG_HUFF_DATA_REG, 0xFFFFFFFF);
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, 0xFFFFFFFF);
     }
 
     // VAL AC Luma
@@ -532,10 +532,10 @@ int JpgDecHuffTabSetUp(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffVal[1][i];
         temp = (HuffData & 0x80) >> 7;
         temp = (temp<<23)|(temp<<22)|(temp<<21)|(temp<<20)|(temp<<19)|(temp<<18)|(temp<<17)|(temp<<16)|(temp<<15)|(temp<<14)|(temp<<13)|(temp<<12)|(temp<<11)|(temp<<10)|(temp<<9)|(temp<<8)|(temp<<7)|(temp<<6)|(temp<<5)|(temp<<4)|(temp<<3)|(temp<<2)|(temp<<1)|(temp);
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
     }
     for (i=0; i<162-HuffLength; i++) {
-        JpuWriteInstReg(instRegIndex, MJPEG_HUFF_DATA_REG, 0xFFFFFFFF);
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, 0xFFFFFFFF);
     }
 
     // VAL AC Chroma
@@ -550,20 +550,20 @@ int JpgDecHuffTabSetUp(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffVal[3][i];
         temp = (HuffData & 0x80) >> 7;
         temp = (temp<<23)|(temp<<22)|(temp<<21)|(temp<<20)|(temp<<19)|(temp<<18)|(temp<<17)|(temp<<16)|(temp<<15)|(temp<<14)|(temp<<13)|(temp<<12)|(temp<<11)|(temp<<10)|(temp<<9)|(temp<<8)|(temp<<7)|(temp<<6)|(temp<<5)|(temp<<4)|(temp<<3)|(temp<<2)|(temp<<1)|(temp);
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
     }
 
     for (i=0; i<162-HuffLength; i++) {
-        JpuWriteInstReg(instRegIndex, MJPEG_HUFF_DATA_REG, 0xFFFFFFFF);
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, 0xFFFFFFFF);
     }
 
     // end SerPeriHuffTab
-    JpuWriteInstReg(instRegIndex, MJPEG_HUFF_CTRL_REG, 0x000);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_CTRL_REG, 0x000);
 
     return 1;
 }
 
-int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
+int JpgDecHuffTabSetUp_12b(Uint32 coreIdx, JpgDecInfo *jpg, int instRegIndex)
 {
     int i, j;
     int HuffData;	// 16BITS
@@ -571,7 +571,7 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
     int temp;
 
     // MIN Tables
-    JpuWriteInstReg(instRegIndex, MJPEG_HUFF_CTRL_REG, 0x003);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_CTRL_REG, 0x003);
 
     //DC Luma
     for(j=0; j<16; j++)
@@ -579,7 +579,7 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffMin[0][j];
         temp = (HuffData & 0x8000) >> 15;
         temp = (temp << 15) | (temp << 14) | (temp << 13) | (temp << 12) | (temp << 11) | (temp << 10) | (temp << 9) | (temp << 8) | (temp << 7 ) | (temp << 6) | (temp <<5) | (temp<<4) | (temp<<3) | (temp<<2) | (temp<<1)| (temp) ;
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));	// 32-bit
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));	// 32-bit
     }
     //DC Chroma
     for(j=0; j<16; j++)
@@ -587,7 +587,7 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffMin[2][j];
         temp = (HuffData & 0x8000) >> 15;
         temp = (temp << 15) | (temp << 14) | (temp << 13) | (temp << 12) | (temp << 11) | (temp << 10) | (temp << 9) | (temp << 8) | (temp << 7 ) | (temp << 6) | (temp <<5) | (temp<<4) | (temp<<3) | (temp<<2) | (temp<<1)| (temp) ;
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));	// 32-bit
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));	// 32-bit
     }
     //AC Luma
     for(j=0; j<16; j++)
@@ -595,7 +595,7 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffMin[1][j];
         temp = (HuffData & 0x8000) >> 15;
         temp = (temp << 15) | (temp << 14) | (temp << 13) | (temp << 12) | (temp << 11) | (temp << 10) | (temp << 9) | (temp << 8) | (temp << 7 ) | (temp << 6) | (temp <<5) | (temp<<4) | (temp<<3) | (temp<<2) | (temp<<1)| (temp) ;
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));	// 32-bit
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));	// 32-bit
     }
     //AC Chroma
     for(j=0; j<16; j++)
@@ -603,7 +603,7 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffMin[3][j];
         temp = (HuffData & 0x8000) >> 15;
         temp = (temp << 15) | (temp << 14) | (temp << 13) | (temp << 12) | (temp << 11) | (temp << 10) | (temp << 9) | (temp << 8) | (temp << 7 ) | (temp << 6) | (temp <<5) | (temp<<4) | (temp<<3) | (temp<<2) | (temp<<1)| (temp) ;
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));	// 32-bit
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));	// 32-bit
     }
     //DC EX1
     for(j=0; j<16; j++)
@@ -611,7 +611,7 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffMin[4][j];
         temp = (HuffData & 0x8000) >> 15;
         temp = (temp << 15) | (temp << 14) | (temp << 13) | (temp << 12) | (temp << 11) | (temp << 10) | (temp << 9) | (temp << 8) | (temp << 7 ) | (temp << 6) | (temp <<5) | (temp<<4) | (temp<<3) | (temp<<2) | (temp<<1)| (temp) ;
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));	// 32-bit
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));	// 32-bit
     }
 
     //AC EX1
@@ -620,12 +620,12 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffMin[5][j];
         temp = (HuffData & 0x8000) >> 15;
         temp = (temp << 15) | (temp << 14) | (temp << 13) | (temp << 12) | (temp << 11) | (temp << 10) | (temp << 9) | (temp << 8) | (temp << 7 ) | (temp << 6) | (temp <<5) | (temp<<4) | (temp<<3) | (temp<<2) | (temp<<1)| (temp) ;
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));	// 32-bit
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));	// 32-bit
     }
 
     // MAX Tables
-    JpuWriteInstReg(instRegIndex, MJPEG_HUFF_CTRL_REG, 0x403);
-    JpuWriteInstReg(instRegIndex, MJPEG_HUFF_ADDR_REG, 0x480);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_CTRL_REG, 0x403);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_ADDR_REG, 0x480);
 
     //DC Luma
     for(j=0; j<16; j++)
@@ -633,7 +633,7 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffMax[0][j];
         temp = (HuffData & 0x8000) >> 15;
         temp = (temp << 15) | (temp << 14) | (temp << 13) | (temp << 12) | (temp << 11) | (temp << 10) | (temp << 9) | (temp << 8) | (temp << 7 ) | (temp << 6) | (temp <<5) | (temp<<4) | (temp<<3) | (temp<<2) | (temp<<1)| (temp) ;
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));
     }
     //DC Chroma
     for(j=0; j<16; j++)
@@ -641,7 +641,7 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffMax[2][j];
         temp = (HuffData & 0x8000) >> 15;
         temp = (temp << 15) | (temp << 14) | (temp << 13) | (temp << 12) | (temp << 11) | (temp << 10) | (temp << 9) | (temp << 8) | (temp << 7 ) | (temp << 6) | (temp <<5) | (temp<<4) | (temp<<3) | (temp<<2) | (temp<<1)| (temp) ;
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));
     }
     //AC Luma
     for(j=0; j<16; j++)
@@ -649,7 +649,7 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffMax[1][j];
         temp = (HuffData & 0x8000) >> 15;
         temp = (temp << 15) | (temp << 14) | (temp << 13) | (temp << 12) | (temp << 11) | (temp << 10) | (temp << 9) | (temp << 8) | (temp << 7 ) | (temp << 6) | (temp <<5) | (temp<<4) | (temp<<3) | (temp<<2) | (temp<<1)| (temp) ;
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));
     }
     //AC Chroma
     for(j=0; j<16; j++)
@@ -657,7 +657,7 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffMax[3][j];
         temp = (HuffData & 0x8000) >> 15;
         temp = (temp << 15) | (temp << 14) | (temp << 13) | (temp << 12) | (temp << 11) | (temp << 10) | (temp << 9) | (temp << 8) | (temp << 7 ) | (temp << 6) | (temp <<5) | (temp<<4) | (temp<<3) | (temp<<2) | (temp<<1)| (temp) ;
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));
     }
     //DC EX1
     for(j=0; j<16; j++)
@@ -665,7 +665,7 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffMax[4][j];
         temp = (HuffData & 0x8000) >> 15;
         temp = (temp << 15) | (temp << 14) | (temp << 13) | (temp << 12) | (temp << 11) | (temp << 10) | (temp << 9) | (temp << 8) | (temp << 7 ) | (temp << 6) | (temp <<5) | (temp<<4) | (temp<<3) | (temp<<2) | (temp<<1)| (temp) ;
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));
     }
 
     //AC EX1
@@ -674,12 +674,12 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffMax[5][j];
         temp = (HuffData & 0x8000) >> 15;
         temp = (temp << 15) | (temp << 14) | (temp << 13) | (temp << 12) | (temp << 11) | (temp << 10) | (temp << 9) | (temp << 8) | (temp << 7 ) | (temp << 6) | (temp <<5) | (temp<<4) | (temp<<3) | (temp<<2) | (temp<<1)| (temp) ;
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFF) << 16) | HuffData));
     }
 
     // PTR Tables
-    JpuWriteInstReg (instRegIndex, MJPEG_HUFF_CTRL_REG, 0x803);
-    JpuWriteInstReg (instRegIndex, MJPEG_HUFF_ADDR_REG, 0x900);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_CTRL_REG, 0x803);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_ADDR_REG, 0x900);
 
     //DC Luma
     for(j=0; j<16; j++)
@@ -687,7 +687,7 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffPtr[0][j];
         temp = (HuffData & 0x80) >> 7;
         temp = (temp<<23)|(temp<<22)|(temp<<21)|(temp<<20)|(temp<<19)|(temp<<18)|(temp<<17)|(temp<<16)|(temp<<15)|(temp<<14)|(temp<<13)|(temp<<12)|(temp<<11)|(temp<<10)|(temp<<9)|(temp<<8)|(temp<<7)|(temp<<6)|(temp<<5)|(temp<<4)|(temp<<3)|(temp<<2)|(temp<<1)|(temp);
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
     }
     //DC Chroma
     for(j=0; j<16; j++)
@@ -695,7 +695,7 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffPtr[2][j];
         temp = (HuffData & 0x80) >> 7;
         temp = (temp<<23)|(temp<<22)|(temp<<21)|(temp<<20)|(temp<<19)|(temp<<18)|(temp<<17)|(temp<<16)|(temp<<15)|(temp<<14)|(temp<<13)|(temp<<12)|(temp<<11)|(temp<<10)|(temp<<9)|(temp<<8)|(temp<<7)|(temp<<6)|(temp<<5)|(temp<<4)|(temp<<3)|(temp<<2)|(temp<<1)|(temp);
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
     }
     //AC Luma
     for(j=0; j<16; j++)
@@ -703,7 +703,7 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffPtr[1][j];
         temp = (HuffData & 0x80) >> 7;
         temp = (temp<<23)|(temp<<22)|(temp<<21)|(temp<<20)|(temp<<19)|(temp<<18)|(temp<<17)|(temp<<16)|(temp<<15)|(temp<<14)|(temp<<13)|(temp<<12)|(temp<<11)|(temp<<10)|(temp<<9)|(temp<<8)|(temp<<7)|(temp<<6)|(temp<<5)|(temp<<4)|(temp<<3)|(temp<<2)|(temp<<1)|(temp);
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
     }
     //AC Chroma
     for(j=0; j<16; j++)
@@ -711,7 +711,7 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffPtr[3][j];
         temp = (HuffData & 0x80) >> 7;
         temp = (temp<<23)|(temp<<22)|(temp<<21)|(temp<<20)|(temp<<19)|(temp<<18)|(temp<<17)|(temp<<16)|(temp<<15)|(temp<<14)|(temp<<13)|(temp<<12)|(temp<<11)|(temp<<10)|(temp<<9)|(temp<<8)|(temp<<7)|(temp<<6)|(temp<<5)|(temp<<4)|(temp<<3)|(temp<<2)|(temp<<1)|(temp);
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
     }
     //DC EX1
     for(j=0; j<16; j++)
@@ -719,7 +719,7 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffPtr[4][j];
         temp = (HuffData & 0x80) >> 7;
         temp = (temp<<23)|(temp<<22)|(temp<<21)|(temp<<20)|(temp<<19)|(temp<<18)|(temp<<17)|(temp<<16)|(temp<<15)|(temp<<14)|(temp<<13)|(temp<<12)|(temp<<11)|(temp<<10)|(temp<<9)|(temp<<8)|(temp<<7)|(temp<<6)|(temp<<5)|(temp<<4)|(temp<<3)|(temp<<2)|(temp<<1)|(temp);
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
     }
 
     //AC EX1
@@ -728,11 +728,11 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffPtr[5][j];
         temp = (HuffData & 0x80) >> 7;
         temp = (temp<<23)|(temp<<22)|(temp<<21)|(temp<<20)|(temp<<19)|(temp<<18)|(temp<<17)|(temp<<16)|(temp<<15)|(temp<<14)|(temp<<13)|(temp<<12)|(temp<<11)|(temp<<10)|(temp<<9)|(temp<<8)|(temp<<7)|(temp<<6)|(temp<<5)|(temp<<4)|(temp<<3)|(temp<<2)|(temp<<1)|(temp);
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
     }
 
     // VAL Tables
-    JpuWriteInstReg(instRegIndex, MJPEG_HUFF_CTRL_REG, 0xC03);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_CTRL_REG, 0xC03);
 
     // VAL DC Luma
     HuffLength = 0;
@@ -748,10 +748,10 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffVal[0][i];
         temp = (HuffData & 0x80) >> 7;
         temp = (temp<<23)|(temp<<22)|(temp<<21)|(temp<<20)|(temp<<19)|(temp<<18)|(temp<<17)|(temp<<16)|(temp<<15)|(temp<<14)|(temp<<13)|(temp<<12)|(temp<<11)|(temp<<10)|(temp<<9)|(temp<<8)|(temp<<7)|(temp<<6)|(temp<<5)|(temp<<4)|(temp<<3)|(temp<<2)|(temp<<1)|(temp);
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
     }
     for (i=0; i<16-HuffLength; i++) {
-        JpuWriteInstReg(instRegIndex, MJPEG_HUFF_DATA_REG, 0xFFFFFFFF);
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, 0xFFFFFFFF);
     }
 
     // VAL DC Chroma
@@ -768,10 +768,10 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffVal[2][i];
         temp = (HuffData & 0x80) >> 7;
         temp = (temp<<23)|(temp<<22)|(temp<<21)|(temp<<20)|(temp<<19)|(temp<<18)|(temp<<17)|(temp<<16)|(temp<<15)|(temp<<14)|(temp<<13)|(temp<<12)|(temp<<11)|(temp<<10)|(temp<<9)|(temp<<8)|(temp<<7)|(temp<<6)|(temp<<5)|(temp<<4)|(temp<<3)|(temp<<2)|(temp<<1)|(temp);
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
     }
     for (i=0; i<16-HuffLength; i++) {
-        JpuWriteInstReg(instRegIndex, MJPEG_HUFF_DATA_REG, 0xFFFFFFFF);
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, 0xFFFFFFFF);
     }
 
     // VAL AC Luma
@@ -788,10 +788,10 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffVal[1][i];
         temp = (HuffData & 0x80) >> 7;
         temp = (temp<<23)|(temp<<22)|(temp<<21)|(temp<<20)|(temp<<19)|(temp<<18)|(temp<<17)|(temp<<16)|(temp<<15)|(temp<<14)|(temp<<13)|(temp<<12)|(temp<<11)|(temp<<10)|(temp<<9)|(temp<<8)|(temp<<7)|(temp<<6)|(temp<<5)|(temp<<4)|(temp<<3)|(temp<<2)|(temp<<1)|(temp);
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
     }
     for (i=0; i<256-HuffLength; i++) {
-        JpuWriteInstReg(instRegIndex, MJPEG_HUFF_DATA_REG, 0xFFFFFFFF);
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, 0xFFFFFFFF);
     }
 
     // VAL AC Chroma
@@ -808,10 +808,10 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffVal[3][i];
         temp = (HuffData & 0x80) >> 7;
         temp = (temp<<23)|(temp<<22)|(temp<<21)|(temp<<20)|(temp<<19)|(temp<<18)|(temp<<17)|(temp<<16)|(temp<<15)|(temp<<14)|(temp<<13)|(temp<<12)|(temp<<11)|(temp<<10)|(temp<<9)|(temp<<8)|(temp<<7)|(temp<<6)|(temp<<5)|(temp<<4)|(temp<<3)|(temp<<2)|(temp<<1)|(temp);
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
     }
     for (i=0; i<256-HuffLength; i++) {
-        JpuWriteInstReg(instRegIndex, MJPEG_HUFF_DATA_REG, 0xFFFFFFFF);
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, 0xFFFFFFFF);
     }
 
     // VAL DC EX1
@@ -828,10 +828,10 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffVal[4][i];
         temp = (HuffData & 0x80) >> 7;
         temp = (temp<<23)|(temp<<22)|(temp<<21)|(temp<<20)|(temp<<19)|(temp<<18)|(temp<<17)|(temp<<16)|(temp<<15)|(temp<<14)|(temp<<13)|(temp<<12)|(temp<<11)|(temp<<10)|(temp<<9)|(temp<<8)|(temp<<7)|(temp<<6)|(temp<<5)|(temp<<4)|(temp<<3)|(temp<<2)|(temp<<1)|(temp);
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
     }
     for (i=0; i<16-HuffLength; i++) {
-        JpuWriteInstReg(instRegIndex, MJPEG_HUFF_DATA_REG, 0xFFFFFFFF);
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, 0xFFFFFFFF);
     }
 
     // VAL AC EX1
@@ -848,19 +848,19 @@ int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex)
         HuffData = jpg->huffVal[5][i];
         temp = (HuffData & 0x80) >> 7;
         temp = (temp<<23)|(temp<<22)|(temp<<21)|(temp<<20)|(temp<<19)|(temp<<18)|(temp<<17)|(temp<<16)|(temp<<15)|(temp<<14)|(temp<<13)|(temp<<12)|(temp<<11)|(temp<<10)|(temp<<9)|(temp<<8)|(temp<<7)|(temp<<6)|(temp<<5)|(temp<<4)|(temp<<3)|(temp<<2)|(temp<<1)|(temp);
-        JpuWriteInstReg (instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, (((temp & 0xFFFFFF) << 8) | HuffData));
     }
     for (i=0; i<256-HuffLength; i++) {
-        JpuWriteInstReg(instRegIndex, MJPEG_HUFF_DATA_REG, 0xFFFFFFFF);
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, 0xFFFFFFFF);
     }
 
     // end SerPeriHuffTab
-    JpuWriteInstReg(instRegIndex, MJPEG_HUFF_CTRL_REG, 0x000);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_CTRL_REG, 0x000);
 
     return 1;
 }
 
-int JpgDecQMatTabSetUp(JpgDecInfo *jpg, int instRegIndex)
+int JpgDecQMatTabSetUp(Uint32 coreIdx, JpgDecInfo *jpg, int instRegIndex)
 {
     int i;
     int table;
@@ -868,7 +868,7 @@ int JpgDecQMatTabSetUp(JpgDecInfo *jpg, int instRegIndex)
 
     // SetPeriQMatTab
     // Comp 0
-    JpuWriteInstReg(instRegIndex, MJPEG_QMAT_CTRL_REG, 0x03);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_QMAT_CTRL_REG, 0x03);
     table = jpg->cInfoTab[0][3];
 
 	if (table >= 4)
@@ -876,38 +876,38 @@ int JpgDecQMatTabSetUp(JpgDecInfo *jpg, int instRegIndex)
 
     for (i=0; i<64; i++) {
         val = jpg->qMatTab[table][i];
-        JpuWriteInstReg(instRegIndex, MJPEG_QMAT_DATA_REG, val);
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_QMAT_DATA_REG, val);
     }
-    JpuWriteInstReg(instRegIndex, MJPEG_QMAT_CTRL_REG, 0x00);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_QMAT_CTRL_REG, 0x00);
 
     // Comp 1
-    JpuWriteInstReg(instRegIndex, MJPEG_QMAT_CTRL_REG, 0x43);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_QMAT_CTRL_REG, 0x43);
     table = jpg->cInfoTab[1][3];
 	if (table >= 4)
         return 0;
 
     for (i=0; i<64; i++) {
         val = jpg->qMatTab[table][i];
-        JpuWriteInstReg(instRegIndex, MJPEG_QMAT_DATA_REG, val);
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_QMAT_DATA_REG, val);
     }
-    JpuWriteInstReg(instRegIndex, MJPEG_QMAT_CTRL_REG, 0x00);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_QMAT_CTRL_REG, 0x00);
 
     // Comp 2
-    JpuWriteInstReg(instRegIndex, MJPEG_QMAT_CTRL_REG, 0x83);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_QMAT_CTRL_REG, 0x83);
     table = jpg->cInfoTab[2][3];
 	if (table >= 4)
         return 0;
 
     for (i=0; i<64; i++) {
         val = jpg->qMatTab[table][i];
-        JpuWriteInstReg(instRegIndex, MJPEG_QMAT_DATA_REG, val);
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_QMAT_DATA_REG, val);
     }
-    JpuWriteInstReg(instRegIndex, MJPEG_QMAT_CTRL_REG, 0x00);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_QMAT_CTRL_REG, 0x00);
 
     return 1;
 }
 
-void JpgDecGramSetup(JpgDecInfo * jpg, int instRegIndex)
+void JpgDecGramSetup(Uint32 coreIdx, JpgDecInfo * jpg, int instRegIndex)
 {
     int dExtBitBufCurPos;
     int dExtBitBufBaseAddr;
@@ -917,50 +917,50 @@ void JpgDecGramSetup(JpgDecInfo * jpg, int instRegIndex)
     dExtBitBufCurPos	= jpg->pagePtr;
     dExtBitBufBaseAddr	= jpg->streamBufStartAddr;
 
-    JpuWriteInstReg(instRegIndex, MJPEG_BBC_CUR_POS_REG, dExtBitBufCurPos);
-    JpuWriteInstReg(instRegIndex, MJPEG_BBC_EXT_ADDR_REG, dExtBitBufBaseAddr + (dExtBitBufCurPos << 8));
-    JpuWriteInstReg(instRegIndex, MJPEG_BBC_INT_ADDR_REG, (dExtBitBufCurPos & 1) << 6);
-    JpuWriteInstReg(instRegIndex, MJPEG_BBC_DATA_CNT_REG, JPU_GBU_SIZE / 4);	// 64 * 4 byte == 32 * 8 byte
-    JpuWriteInstReg(instRegIndex, MJPEG_BBC_COMMAND_REG, (jpg->streamEndian << 1) | 0);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_BBC_CUR_POS_REG, dExtBitBufCurPos);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_BBC_EXT_ADDR_REG, dExtBitBufBaseAddr + (dExtBitBufCurPos << 8));
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_BBC_INT_ADDR_REG, (dExtBitBufCurPos & 1) << 6);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_BBC_DATA_CNT_REG, JPU_GBU_SIZE / 4);	// 64 * 4 byte == 32 * 8 byte
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_BBC_COMMAND_REG, (jpg->streamEndian << 1) | 0);
 
     while (dMibStatus == 1) {
-        dMibStatus = JpuReadInstReg(instRegIndex, MJPEG_BBC_BUSY_REG);
+        dMibStatus = JpuReadInstReg(coreIdx, instRegIndex, MJPEG_BBC_BUSY_REG);
     }
 
     dMibStatus			= 1;
     dExtBitBufCurPos	= dExtBitBufCurPos + 1;
 
-    JpuWriteInstReg(instRegIndex, MJPEG_BBC_CUR_POS_REG, dExtBitBufCurPos);
-    JpuWriteInstReg(instRegIndex, MJPEG_BBC_EXT_ADDR_REG, dExtBitBufBaseAddr + (dExtBitBufCurPos << 8));
-    JpuWriteInstReg(instRegIndex, MJPEG_BBC_INT_ADDR_REG, (dExtBitBufCurPos & 1) << 6);
-    JpuWriteInstReg(instRegIndex, MJPEG_BBC_DATA_CNT_REG, JPU_GBU_SIZE / 4);	// 64 * 4 byte == 32 * 8 byte
-    JpuWriteInstReg(instRegIndex, MJPEG_BBC_COMMAND_REG, (jpg->streamEndian << 1) | 0);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_BBC_CUR_POS_REG, dExtBitBufCurPos);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_BBC_EXT_ADDR_REG, dExtBitBufBaseAddr + (dExtBitBufCurPos << 8));
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_BBC_INT_ADDR_REG, (dExtBitBufCurPos & 1) << 6);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_BBC_DATA_CNT_REG, JPU_GBU_SIZE / 4);	// 64 * 4 byte == 32 * 8 byte
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_BBC_COMMAND_REG, (jpg->streamEndian << 1) | 0);
 
     while (dMibStatus == 1) {
-        dMibStatus = JpuReadInstReg(instRegIndex, MJPEG_BBC_BUSY_REG);
+        dMibStatus = JpuReadInstReg(coreIdx, instRegIndex, MJPEG_BBC_BUSY_REG);
     }
 
     dExtBitBufCurPos	= dExtBitBufCurPos + 1;
 
-    JpuWriteInstReg(instRegIndex, MJPEG_BBC_CUR_POS_REG, dExtBitBufCurPos);	// next unit page pointer
-    JpuWriteInstReg(instRegIndex, MJPEG_BBC_CTRL_REG, (jpg->streamEndian<< 1) | 1);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_BBC_CUR_POS_REG, dExtBitBufCurPos);	// next unit page pointer
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_BBC_CTRL_REG, (jpg->streamEndian<< 1) | 1);
 
 
-    JpuWriteInstReg(instRegIndex, MJPEG_GBU_WPTR_REG, jpg->wordPtr);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_GBU_WPTR_REG, jpg->wordPtr);
 
-    JpuWriteInstReg(instRegIndex, MJPEG_GBU_BBSR_REG, 0);
-    JpuWriteInstReg(instRegIndex, MJPEG_GBU_BBER_REG, ((JPU_GBU_SIZE / 4) * 2) - 1);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_GBU_BBSR_REG, 0);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_GBU_BBER_REG, ((JPU_GBU_SIZE / 4) * 2) - 1);
 
     if (jpg->pagePtr & 1) {
-        JpuWriteInstReg(instRegIndex, MJPEG_GBU_BBIR_REG, 0);
-        JpuWriteInstReg(instRegIndex, MJPEG_GBU_BBHR_REG, 0);
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_GBU_BBIR_REG, 0);
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_GBU_BBHR_REG, 0);
     }
     else {
-        JpuWriteInstReg(instRegIndex, MJPEG_GBU_BBIR_REG, JPU_GBU_SIZE / 4);	// 64 * 4 byte == 32 * 8 byte
-        JpuWriteInstReg(instRegIndex, MJPEG_GBU_BBHR_REG, JPU_GBU_SIZE / 4);	// 64 * 4 byte == 32 * 8 byte
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_GBU_BBIR_REG, JPU_GBU_SIZE / 4);	// 64 * 4 byte == 32 * 8 byte
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_GBU_BBHR_REG, JPU_GBU_SIZE / 4);	// 64 * 4 byte == 32 * 8 byte
     }
-    JpuWriteInstReg(instRegIndex, MJPEG_GBU_CTRL_REG, 4);
-    JpuWriteInstReg(instRegIndex, MJPEG_GBU_FF_RPTR_REG, jpg->bitPtr);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_GBU_CTRL_REG, 4);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_GBU_FF_RPTR_REG, jpg->bitPtr);
 }
 
 enum {
@@ -1728,7 +1728,7 @@ unsigned int JpuGguShowBit(vpu_getbit_context_t *ctx, int bit_num)
 
 
 
-static int wraparound_bistream_data(JpgDecInfo *jpg, int return_type)
+static int wraparound_bistream_data(Uint32 coreIdx, JpgDecInfo *jpg, int return_type)
 {
     BYTE *dst;
     BYTE *src;
@@ -1749,7 +1749,7 @@ static int wraparound_bistream_data(JpgDecInfo *jpg, int return_type)
 
     data = (BYTE *)osal_malloc(data_size);
     if (data) {
-        JpuReadMem(jpg->streamBufStartAddr, data, data_size, jpg->streamEndian);
+        JpuReadMem(coreIdx, jpg->streamBufStartAddr, data, data_size, jpg->streamEndian);
     } else {
         JLOG(ERR, "data_size=%d, malloc failed\n", data_size);
         ret = -3;
@@ -1773,11 +1773,11 @@ static int wraparound_bistream_data(JpgDecInfo *jpg, int return_type)
     if (dst && src)
     {
         memset(dst, 0x00, dst_size);
-        JpuReadMem(jpg->streamBufStartAddr+jpg->frameOffset, src, src_size, jpg->streamEndian);
+        JpuReadMem(coreIdx, jpg->streamBufStartAddr+jpg->frameOffset, src, src_size, jpg->streamEndian);
         memcpy(dst+(dst_size-src_size), src, src_size);
-        JpuWriteMem(jpg->streamBufStartAddr, dst, dst_size, jpg->streamEndian);
+        JpuWriteMem(coreIdx, jpg->streamBufStartAddr, dst, dst_size, jpg->streamEndian);
         if (data)
-            JpuWriteMem(jpg->streamBufStartAddr+dst_size, data, data_size, jpg->streamEndian);
+            JpuWriteMem(coreIdx, jpg->streamBufStartAddr+dst_size, data, data_size, jpg->streamEndian);
     }
 
     if(src)
@@ -1842,7 +1842,7 @@ static void CheckUserHuffmanTable(JpgDecInfo* jpg)
     }
 }
 
-int JpegDecodeHeader(JpgDecInfo *jpg)
+int JpegDecodeHeader(Uint32 coreIdx, JpgDecInfo *jpg)
 {
     unsigned int code;
     int ret;
@@ -1853,7 +1853,7 @@ int JpegDecodeHeader(JpgDecInfo *jpg)
     int size;
     BOOL yuv400_4Blocks = TRUE;   /* process 4block at a time for improving performance */
 
-    JpuWriteReg(MJPEG_INST_CTRL_START_REG, (1<<0));
+    JpuWriteReg(coreIdx, MJPEG_INST_CTRL_START_REG, (1<<0));
     for (i=0; i<THTC_LIST_CNT; i++) {
         jpg->thtc[i] = -1;
     }
@@ -1932,7 +1932,7 @@ int JpegDecodeHeader(JpgDecInfo *jpg)
     }
 
     if (jpg->headerSize > 0 && (jpg->headerSize > (jpg->streamBufSize - jpg->frameOffset - JPU_GBU_SIZE))) { // if header size is smaller than room of stream end. copy the buffer to bistream start.
-        return wraparound_bistream_data(jpg, -2);
+        return wraparound_bistream_data(coreIdx, jpg, -2);
     }
 
 
@@ -2062,7 +2062,7 @@ DONE_DEC_HEADER:
 
     // this bellow is workaround to avoid the case that JPU is run over without interrupt.
     if (jpg->streamBufSize - (jpg->frameOffset+jpg->ecsPtr) < JPU_GBU_SIZE) {
-        return wraparound_bistream_data(jpg, -1);
+        return wraparound_bistream_data(coreIdx, jpg, -1);
     }
 
     // the bellow should be after checking wraparound
@@ -2347,7 +2347,7 @@ int JpgEncGenHuffTab(JpgEncInfo * pEncInfo, int tabNum)
     return 1;
 }
 
-int JpgEncLoadHuffTab(JpgInst *pJpgInst, int instRegIndex)
+int JpgEncLoadHuffTab(Uint32 coreIdx, JpgInst *pJpgInst, int instRegIndex)
 {
     int i, j, t;
     int huffData;
@@ -2359,7 +2359,7 @@ int JpgEncLoadHuffTab(JpgInst *pJpgInst, int instRegIndex)
     for (i=0; i<4; i++)
         JpgEncGenHuffTab(pEncInfo, i);
 
-    JpuWriteInstReg(instRegIndex, MJPEG_HUFF_CTRL_REG, 0x3);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_CTRL_REG, 0x3);
 
     for (j=0; j<4; j++)
     {
@@ -2378,14 +2378,14 @@ int JpgEncLoadHuffTab(JpgInst *pJpgInst, int instRegIndex)
                 huffData =                    (pEncInfo->huffSize[t][i] - 1);	// Code length (1 ~ 16), 4-bit
                 huffData = (huffData << 16) | (pEncInfo->huffCode[t][i]    );	// Code word, 16-bit
             }
-            JpuWriteInstReg(instRegIndex, MJPEG_HUFF_DATA_REG, huffData);
+            JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, huffData);
         }
     }
-    JpuWriteInstReg(instRegIndex, MJPEG_HUFF_CTRL_REG, 0x0);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_CTRL_REG, 0x0);
     return 1;
 }
 
-int JpgEncLoadHuffTab_12b(JpgInst *pJpgInst, int instRegIndex)
+int JpgEncLoadHuffTab_12b(Uint32 coreIdx, JpgInst *pJpgInst, int instRegIndex)
 {
     int i, j, t;
     int huffData;
@@ -2396,7 +2396,7 @@ int JpgEncLoadHuffTab_12b(JpgInst *pJpgInst, int instRegIndex)
     for (i=0; i<8; i++)
         JpgEncGenHuffTab(pEncInfo, i);
 
-    JpuWriteInstReg(instRegIndex, MJPEG_HUFF_CTRL_REG, 0x3);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_CTRL_REG, 0x3);
 
     for (j=0; j<8; j++)
     {
@@ -2419,14 +2419,14 @@ int JpgEncLoadHuffTab_12b(JpgInst *pJpgInst, int instRegIndex)
                 huffData =                    (pEncInfo->huffSize[t][i] - 1);	// Code length (1 ~ 16), 4-bit
                 huffData = (huffData << 16) | (pEncInfo->huffCode[t][i]    );	// Code word, 16-bit
             }
-            JpuWriteInstReg(instRegIndex, MJPEG_HUFF_DATA_REG, huffData);
+            JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_DATA_REG, huffData);
         }
     }
-    JpuWriteInstReg(instRegIndex, MJPEG_HUFF_CTRL_REG, 0x0);
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_HUFF_CTRL_REG, 0x0);
     return 1;
 }
 
-int JpgEncLoadQMatTab(JpgInst *pJpgInst, int instRegIndex)
+int JpgEncLoadQMatTab(Uint32 coreIdx, JpgInst *pJpgInst, int instRegIndex)
 {
 
 #ifdef WIN32
@@ -2453,7 +2453,7 @@ int JpgEncLoadQMatTab(JpgInst *pJpgInst, int instRegIndex)
             return 0;
         t = (comp==0)? Q_COMPONENT0 :
             (comp==1)? Q_COMPONENT1 : Q_COMPONENT2;
-        JpuWriteInstReg(instRegIndex, MJPEG_QMAT_CTRL_REG, 0x3 + t);
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_QMAT_CTRL_REG, 0x3 + t);
 
         if (pEncInfo->jpg12bit != 0){
             if (comp == 0)
@@ -2470,13 +2470,13 @@ int JpgEncLoadQMatTab(JpgInst *pJpgInst, int instRegIndex)
                 quotient= dividend / divisor;
             // enhace bit precision & rounding Q
             if (qprec){
-                JpuWriteInstReg(instRegIndex, MJPEG_QMAT_DATA_REG, (int)(divisor & 0xFFFF));
-                JpuWriteInstReg(instRegIndex, MJPEG_QMAT_DATA_REG, (int)(quotient & 0xFFFFFFFF));
+                JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_QMAT_DATA_REG, (int)(divisor & 0xFFFF));
+                JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_QMAT_DATA_REG, (int)(quotient & 0xFFFFFFFF));
             }else
-                JpuWriteInstReg(instRegIndex, MJPEG_QMAT_DATA_REG, (int)(divisor<<20)|(int)(quotient & 0xFFFFF));
+                JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_QMAT_DATA_REG, (int)(divisor<<20)|(int)(quotient & 0xFFFFF));
 
         }
-        JpuWriteInstReg(instRegIndex, MJPEG_QMAT_CTRL_REG, t);
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_QMAT_CTRL_REG, t);
     }
 
 
@@ -3102,27 +3102,27 @@ int GetJpgEncQualityFactor(JpgEncOpenParam * params, Uint32 quality)
     return 1;
 }
 
-JpgRet JpgEnterLock()
+JpgRet JpgEnterLock(Uint32 coreIdx)
 {
-    jdi_lock();
+    jdi_lock(coreIdx);
 
     return JPG_RET_SUCCESS;
 
 }
 
-JpgRet JpgLeaveLock()
+JpgRet JpgLeaveLock(Uint32 coreIdx)
 {
 
-    jdi_unlock();
+    jdi_unlock(coreIdx);
     return JPG_RET_SUCCESS;
 }
 
-JpgRet JpgSetClockGateEx(Uint32 on, Uint32 instIdx)
+JpgRet JpgSetClockGateEx(Uint32 coreIdx, Uint32 on, Uint32 instIdx)
 {
     JpgInst *inst;
     hb_jpu_drv_instance_pool_t *jip;
 
-    jip = (hb_jpu_drv_instance_pool_t *)jdi_get_instance_pool();
+    jip = (hb_jpu_drv_instance_pool_t *)jdi_get_instance_pool(coreIdx);
     if (!jip)
         return JPG_RET_FAILURE;
 
@@ -3130,17 +3130,17 @@ JpgRet JpgSetClockGateEx(Uint32 on, Uint32 instIdx)
     if(inst && !on)
         return JPG_RET_SUCCESS;
 
-    jdi_set_clock_gate(on);
+    jdi_set_clock_gate(coreIdx, on);
 
     return JPG_RET_SUCCESS;
 }
 
 
-JpgInst *GetJpgPendingInstEx(Uint32 instIdx)
+JpgInst *GetJpgPendingInstEx(Uint32 coreIdx, Uint32 instIdx)
 {
     hb_jpu_drv_instance_pool_t *jip;
 
-    jip = (hb_jpu_drv_instance_pool_t *)jdi_get_instance_pool();
+    jip = (hb_jpu_drv_instance_pool_t *)jdi_get_instance_pool(coreIdx);
     if (!jip) {
         return NULL;
     }
@@ -3153,11 +3153,11 @@ JpgInst *GetJpgPendingInstEx(Uint32 instIdx)
 
 
 
-void SetJpgPendingInstEx(JpgInst *inst, Uint32 instIdx)
+void SetJpgPendingInstEx(Uint32 coreIdx, Uint32 instIdx, JpgInst *inst)
 {
     hb_jpu_drv_instance_pool_t *jip;
 
-    jip = (hb_jpu_drv_instance_pool_t *)jdi_get_instance_pool();
+    jip = (hb_jpu_drv_instance_pool_t *)jdi_get_instance_pool(coreIdx);
     if (!jip) {
         return;
     }
@@ -3167,11 +3167,11 @@ void SetJpgPendingInstEx(JpgInst *inst, Uint32 instIdx)
     jip->instPendingInst[instIdx] = inst;
 }
 
-void ClearJpgPendingInstEx(Uint32 instIdx)
+void ClearJpgPendingInstEx(Uint32 coreIdx, Uint32 instIdx)
 {
     hb_jpu_drv_instance_pool_t *jip;
 
-    jip = (hb_jpu_drv_instance_pool_t *)jdi_get_instance_pool();
+    jip = (hb_jpu_drv_instance_pool_t *)jdi_get_instance_pool(coreIdx);
     if (!jip) {
         return;
     }

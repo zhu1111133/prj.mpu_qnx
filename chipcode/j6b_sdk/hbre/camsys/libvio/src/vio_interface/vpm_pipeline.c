@@ -168,6 +168,7 @@ osal_static int32_t vio_ynr_entity_create(hb_vio_pipeline_t *pipeline, const vfl
 	cJSON *module_root;
 	ynr_info_t *ynr_cfg;
 	pym_cfg_t *pym_cfg;
+	uint32_t has_ynr_ip = 0u;
 
 	module_id = vnode_type_cov_module_id(HB_YNR);
 	module_root = vflow_pipeline_json->vflow_json[pipe_id].vnode_json[module_id].vnode_root[0];
@@ -187,8 +188,10 @@ osal_static int32_t vio_ynr_entity_create(hb_vio_pipeline_t *pipeline, const vfl
 			ret = -HB_VIO_NO_MEMORY_FAIL;
 		}
 	} else if (pipeline->isp_entity != NULL && pipeline->pym_entity != NULL) {	//bypass
+		vio_log("pipe:%u j6x ynr bypass\n", pipe_id);
 		pym_cfg = &pipeline->pym_entity->pym_cfg;
-		if(pym_cfg->hw_id == 1u && pym_cfg->pym_mode != PYM_M2M_MODE) {
+		has_ynr_ip = hbn_get_ip_version(HB_YNR, pym_cfg->hw_id);
+		if (has_ynr_ip != 0u && pym_cfg->pym_mode != PYM_M2M_MODE) {
 			pipeline->ynr_entity = ynr_entity_create(pipe_id);
 			if (pipeline->ynr_entity != NULL) {
 				ynr_cfg = &pipeline->ynr_entity->ynr_cfg;
@@ -203,6 +206,8 @@ osal_static int32_t vio_ynr_entity_create(hb_vio_pipeline_t *pipeline, const vfl
 				vio_err("pipe:%u ynr bypass entity create failed.\n", pipe_id);
 				ret = -HB_VIO_NO_MEMORY_FAIL;
 			}
+		} else {
+			vio_log("ynr_entity_create none");
 		}
 
 	} else {
@@ -340,6 +345,8 @@ osal_static int32_t vio_pipeline_entity_create(hb_vio_pipeline_t *pipeline, cons
 {
 	int32_t ret;
 	uint32_t pipe_id;
+	hbn_vflow_handle_t vflow_handle_fd;
+	hbn_version_t version;
 	if (NULL == pipeline) {
 		/*! <explain> pipeline null pointer*/
 		vio_err("pipeline null pointer");
@@ -349,6 +356,22 @@ osal_static int32_t vio_pipeline_entity_create(hb_vio_pipeline_t *pipeline, cons
 
 	pipe_id = pipeline->pipeline_id;
 	vio_log("pipe:%u  vio_pipeline_entity_create in\n", pipe_id);
+
+	ret = hbn_vflow_create_pipeline(&vflow_handle_fd, pipe_id);
+	if (ret < 0) {
+		/*! <explain> create vflow pipeline failed*/
+		vio_err(" create vflow pipeline failed");
+		return -HB_VIO_PIPELINE_NULL_POINTER;
+	}
+
+	ret = hbn_vflow_get_version(&version);
+	if (ret < 0) {
+		/*! <explain> hbn_vflow_get_versionfailed*/
+		vio_err(" hbn vflow get version failed");
+		return -HB_VIO_INIT_FAIL;
+	}
+	vio_log("version V%d.%d.\n", version.major, version.minor);
+	pipeline->vflow_fd = vflow_handle_fd;
 
 	ret = vio_vin_entity_create(pipeline, vflow_pipeline_json, pipe_id);
 	if (ret != 0) {
@@ -732,7 +755,6 @@ osal_static int32_t vio_pipeline_entity_init(hb_vio_pipeline_t *pipeline, const 
 	int32_t module_id;
 	hbn_vflow_handle_t vflow_handle_fd;
 	vflow_entity_t *vflow = NULL;
-	hbn_version_t version;
 	hbn_vnode_handle_t gdc_vnode_magic_id = 0;
 	hbn_vnode_handle_t pym_vnode_magic_id = 0;
 	hbn_vnode_handle_t isp_vnode_magic_id = 0;
@@ -753,13 +775,7 @@ osal_static int32_t vio_pipeline_entity_init(hb_vio_pipeline_t *pipeline, const 
 	pipe_id = pipeline->pipeline_id;
 	vio_dbg("vio_pipeline_entity_init Pipeline %d config found.\n", pipe_id);
 
-	ret = hbn_vflow_create_pipeline(&vflow_handle_fd, pipe_id);
-	if (ret < 0) {
-		/*! <explain> create vflow pipeline failed*/
-		vio_err(" create vflow pipeline failed");
-		return -HB_VIO_PIPELINE_NULL_POINTER;
-	}
-	pipeline->vflow_fd = vflow_handle_fd;
+	vflow_handle_fd = pipeline->vflow_fd;
 	vflow = magic_fd_trans_vflow((uint32_t)vflow_handle_fd);
 	if (vflow == NULL) {
 		/*! <explain> create vflow pipeline failed*/
@@ -911,13 +927,6 @@ osal_static int32_t vio_pipeline_entity_init(hb_vio_pipeline_t *pipeline, const 
 			vio_err("pipe:%u vio bind init failed.\n", pipe_id);
 			return ret;
 		}
-	}
-
-	ret = hbn_vflow_get_version(&version);
-	if (ret < 0) {
-		/*! <explain> hbn_vflow_get_versionfailed*/
-		vio_err(" hbn vflow get versionfailed");
-		return ret;
 	}
 
 	vio_log("Pipe:%u vio_pipeline_entity_init done.\n", pipe_id);
@@ -1321,6 +1330,53 @@ int32_t vio_pipeline_stop(const hb_vio_pipeline_t *pipeline)
 	return ret;
 }
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+/**
+ * @NO{S09E06C01}
+ * @ASIL{B}
+ * @brief Get vio src buffer info from src buffer_mgr
+ *
+ * @param[in] buffer_mgr_t fb_src_mgr pointer
+ * @param[in] buffer_mgr_t buf_info pointer
+ * @param[out] None
+ *
+ * @retval zero: Success
+ * @retval less than zero: Fail，return error code
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static int32_t vio_src_buf_info_get(buffer_mgr_t * fb_src_mgr, hbn_buf_info_t* buf_info)
+{
+	int32_t ret = 0;
+	int32_t i;
+	buf_node_t *fb_buf_node;
+
+	if (fb_src_mgr != NULL) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS]
+		fb_buf_node = (buf_node_t *)fb_src_mgr->buf_nodes;
+		buf_info->buf_num = (int32_t)fb_src_mgr->num_buffers;
+		buf_info->buf_type = (uint32_t)HB_MEM_BUFFER_TYPE_GRAPHIC;
+		for (i = 0; i < buf_info->buf_num; i++) {
+			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4.01
+			ret = hb_mem_get_graph_buf_with_vaddr((uint64_t)fb_buf_node[i].vio_buf.img_addr.addr[0],
+									&buf_info->buf[i]);
+			if (ret < 0) {
+				/*! <explain> get graph buffer fail*/
+				//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4.01
+				vio_err("get graph buf[%d] fail, addr = 0x%llx\n", i, (uint64_t)fb_buf_node[i].vio_buf.img_addr.addr[0]);
+			}
+		}
+	}
+	return ret;
+}
+#endif
+
 /**
  * @NO{S09E06C01}
  * @ASIL{B}
@@ -1341,11 +1397,18 @@ int32_t vio_pipeline_stop(const hb_vio_pipeline_t *pipeline)
  * @callergraph
  * @design
  */
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 int32_t vio_pipeline_get_info(VIO_INFO_TYPE_E type, hb_vio_pipeline_t *pipe_handle, void *info)
 {
 	uint32_t pipe_id;
 	int32_t ret = 0;
 	chn_img_info_t *pym_img_info;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	buffer_mgr_t * fb_src_mgr;
+	vnode_entity_t *vnode;
+	vnode_buffer_mgr_t *obuf_mgr;
+#endif
+
 	if (NULL == pipe_handle) {
 		/*! <explain> pipeline null pointer*/
 		vio_err("pipeline null pointer");
@@ -1378,6 +1441,68 @@ int32_t vio_pipeline_get_info(VIO_INFO_TYPE_E type, hb_vio_pipeline_t *pipe_hand
 		pym_img_info = (chn_img_info_t *)info;
 		ret = pym_get_img_size(pipe_handle->pym_entity, pym_img_info);
 		break;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	case HB_VIO_GDC_BUF_INFO:
+		if (pipe_handle->gdc_entity != NULL) {
+			fb_src_mgr = pipe_handle->gdc_entity->fb_buffer_mgr;
+			if (fb_src_mgr != NULL) {
+				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+				ret = vio_src_buf_info_get(fb_src_mgr, &((vio_buf_info_t*)info)->ibuf);
+			}
+			vnode = magic_fd_trans_vnode(pipe_handle->gdc_entity->gdc_vnode_fd);
+			if (vnode != NULL) {
+				obuf_mgr = vnode->out_buf_mgr[0];
+				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+				hbn_get_buf_info(obuf_mgr, &((vio_buf_info_t*)info)->obuf);
+			}
+		}
+		break;
+	case HB_VIO_PYM_BUF_INFO:
+		if (pipe_handle->pym_entity != NULL) {
+			fb_src_mgr = pipe_handle->pym_entity->fb_src_mgr;
+			if (fb_src_mgr != NULL) {
+				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+				ret = vio_src_buf_info_get(fb_src_mgr, &((vio_buf_info_t*)info)->ibuf);
+			}
+			vnode = magic_fd_trans_vnode(pipe_handle->pym_entity->pym_vnode_fd);
+			if (vnode != NULL) {
+				obuf_mgr = vnode->out_buf_mgr[0];
+				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+				hbn_get_buf_info(obuf_mgr, &((vio_buf_info_t*)info)->obuf);
+			}
+		}
+		break;
+	case HB_VIO_ISP_BUF_INFO:
+		if (pipe_handle->isp_entity != NULL) {
+			fb_src_mgr = pipe_handle->isp_entity->fb_src_mgr;
+			if (fb_src_mgr != NULL) {
+				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+				ret = vio_src_buf_info_get(fb_src_mgr, &((vio_buf_info_t*)info)->ibuf);
+			}
+			vnode = magic_fd_trans_vnode(pipe_handle->isp_entity->isp_vnode_fd);
+			if (vnode != NULL) {
+				obuf_mgr = vnode->out_buf_mgr[0];
+				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+				hbn_get_buf_info(obuf_mgr, &((vio_buf_info_t*)info)->obuf);
+			}
+		}
+		break;
+	case HB_VIO_CIM_BUF_INFO:
+		if (pipe_handle->vin_entity != NULL) {
+			fb_src_mgr = pipe_handle->vin_entity->fb_src_mgr;
+			if (fb_src_mgr != NULL) {
+				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+				ret = vio_src_buf_info_get(fb_src_mgr, &((vio_buf_info_t*)info)->ibuf);
+			}
+			vnode = magic_fd_trans_vnode(pipe_handle->vin_entity->vin_vnode_fd);
+			if (vnode != NULL) {
+				obuf_mgr = vnode->out_buf_mgr[0];
+				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+				hbn_get_buf_info(obuf_mgr, &((vio_buf_info_t*)info)->obuf);
+			}
+		}
+		break;
+#endif
 	default:
 		/*! <explain> invaild data type*/
 		vio_err("pipe:%u  invaild type:%d .not support.\n", pipe_id, (int32_t)type);

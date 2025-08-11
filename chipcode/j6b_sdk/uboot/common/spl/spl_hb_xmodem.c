@@ -8,7 +8,6 @@
 #include <common.h>
 #include <spl.h>
 #include <image.h>
-#include <configs/hobot-j6e.h>
 #include <asm/io.h>
 #include <cpu_func.h>
 #include <stdio.h>
@@ -16,6 +15,7 @@
 #include <spl_hb.h>
 #include <hb_image_parser.h>
 #include <hb_sec_boot.h>
+#include <asm/cache.h>
 
 static int getcxmodem(void) {
 	if (tstc())
@@ -32,6 +32,9 @@ static int spl_xmodem_load_image_one(const char *image_name, ulong addr)
     int ret;
     connection_info_t info;
     char buf[BUF_SIZE];
+#ifdef CONFIG_HOBOT_J6B
+    ulong raw_addr = addr;
+#endif
 
     printf("loading %s images to 0x%08lx\n", image_name, addr);
 
@@ -56,7 +59,10 @@ static int spl_xmodem_load_image_one(const char *image_name, ulong addr)
     if (size <= 0)
 		return -1;
 
-//	flush_cache(offset, ALIGN(size, ARCH_DMA_MINALIGN));
+#ifdef CONFIG_HOBOT_J6B
+	if (dcache_status())
+		flush_cache(raw_addr, ALIGN(size, ARCH_DMA_MINALIGN));
+#endif
 
     return 0;
 }

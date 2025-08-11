@@ -163,17 +163,9 @@ void mcfe_hwif_slot_cfg_CDMA_config(uint32_t hw_id, uint8_t slot_id, uint32_t cd
 	}
 
 	acamera_frontend_mcfe_slot_cfg_valid_write(phy_addr_isp(hw_id), slot_id, 0);
-#ifdef ISP_J6
 	acamera_frontend_mcfe_slot_cfg_read_units_write(phy_addr_isp(hw_id), slot_id, 0x00000bf1); // slot_reads Stats read from isp before slot_stop.
-#else
-	acamera_frontend_mcfe_slot_cfg_read_units_write(phy_addr_isp(hw_id), slot_id, 0x0000161f); // slot_reads Stats read from isp before slot_stop.
-#endif
-
-#ifdef ISP_J6
 	acamera_frontend_mcfe_slot_cfg_write_units_write(phy_addr_isp(hw_id), slot_id, 0x3ffe7f71); // slot_writes Cfg written to isp after slot_start.
-#else 
-	acamera_frontend_mcfe_slot_cfg_write_units_write(phy_addr_isp(hw_id), slot_id, 0x3ff7500f); // slot_writes Cfg written to isp after slot_start.
-#endif
+
 	acamera_frontend_mcfe_slot_cfg_valid_write(phy_addr_isp(hw_id), slot_id, 1);
 }
 

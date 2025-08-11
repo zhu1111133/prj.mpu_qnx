@@ -2,7 +2,12 @@
 #include "hobot_ptp.h"
 
 #define MAX_INDEX 2
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 #define ACCURACY_CONFIG	8ULL
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define ACCURACY_CONFIG	5ULL
+#endif
 #define ADDEND_MAX_VAL	0x100000000ULL
 
 static struct hobot_priv *g_priv[MAX_INDEX];
@@ -10,7 +15,12 @@ static struct hobot_priv *g_priv[MAX_INDEX];
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 void ptp_clock_event(struct ptp_clock *ptp, struct ptp_clock_event *event);
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 static struct hsis_xpcs_resource g_hsis_res;
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+static struct emac_resource g_emac_res[MAX_INDEX];
+#endif
 
 /**
  * @NO{S13E02C01U}
@@ -612,12 +622,19 @@ static s32 ptp_fix_pps_config(const struct hobot_priv *priv, u32 index, struct p
 static s32 ptp_aux_ts_trig_config(struct hobot_priv *priv,
 				  struct ptp_clock_request *rq, s32 on)
 {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	u32 val = 0, bit, mask;
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	u32 val = 0, bit;
+#endif
 	u32 index = rq->extts.index;
 	s32 ret = 0;
 	void __iomem *ptp_ioaddr = priv->ptp_ioaddr;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct regmap *regmap = priv->hsis_res->sys_reg_regmap;
+#endif
 
 	if(index >= ETH_PPS_SRC_SEL_MAX) {
 		osal_pr_err("ptp_extts_request index is out of range, only support 0~15.\n");
@@ -634,6 +651,7 @@ static s32 ptp_aux_ts_trig_config(struct hobot_priv *priv,
 		val |= bit;
 	}
 	iowritel(val, ptp_ioaddr, MAC_AUX_CONTROL);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	/* config source sel at hsi sys reg */
 	if(0 == priv->plat->module_index) {
 		mask = ETH0_PPS_SRC_SEL_MASK;
@@ -662,6 +680,11 @@ static s32 ptp_aux_ts_trig_config(struct hobot_priv *priv,
 		goto err_return;
 	}
 	osal_pr_debug("after regmap_write_bits, regmap_read value is 0x%x.\n", val);
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	val = index;
+	iowritel(val, g_emac_res[priv->plat->module_index].emac_ioaddr, PTP_TRIG_SRC_SEL);
+#endif
 	val = ioreadl(priv->ioaddr, GMAC_INT_EN);
 	if (0 == on) {
 		val &= (u32)~GMAC_INT_TS_EN;
@@ -988,7 +1011,9 @@ static int32_t hobot_ptp_probe(struct platform_device *pdev)
     }
 	memset((void *)priv, 0, sizeof(struct hobot_priv));
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
     priv->hsis_res = &g_hsis_res;
+#endif
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	plat = (struct plat_config_data *)osal_malloc(sizeof(struct plat_config_data));
@@ -1000,7 +1025,7 @@ static int32_t hobot_ptp_probe(struct platform_device *pdev)
 	memset((void *)plat, 0, sizeof(struct plat_config_data));
 	priv->plat = plat;
 	plat->module_index = of_alias_get_id(np, "ethernet");
-	if (plat->module_index < MAX_INDEX) {
+	if (plat->module_index < MAX_INDEX && plat->module_index >= 0) {
 		//coverity[misra_c_2012_rule_18_1_violation:SUPPRESS],  ## violation reason SYSSW_V_18.1_01
 		g_priv[plat->module_index] = priv;
 	}
@@ -1009,7 +1034,12 @@ static int32_t hobot_ptp_probe(struct platform_device *pdev)
 	plat->clk_ptp_ref = devm_clk_get(&pdev->dev, "eth_ptp_clk");
 	plat->clk_ptp_rate = (u32)clk_get_rate(plat->clk_ptp_ref);
 #endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	plat->clk_ptp_rate = 400000000; /* 400M */
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	plat->clk_ptp_rate = 250000000; /* 250M */
+#endif
 
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
@@ -1045,6 +1075,7 @@ static int32_t hobot_ptp_probe(struct platform_device *pdev)
 	return ret;
 }
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 static struct regmap *syscon_node_to_regmap_byidx(struct device_node *np, uint32_t idx)
 {
 	struct device_node *regmap_node;
@@ -1090,6 +1121,46 @@ static s32 hobot_xpcs_probe(struct platform_device *pdev)
 
     return 0;
 }
+#endif
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static s32 hobot_emac_probe(struct platform_device *pdev)
+{
+	int32_t ret = 0;
+	uint32_t index = 0;
+	struct resource *res = NULL;
+	struct device_node *np = pdev->dev.of_node;
+
+	ret = of_property_read_u32(np, "index", &index);
+	if (ret) {
+		osal_pr_err("Can't get emac index.\n");
+		return ret;
+	}
+
+	if (index > (uint32_t)MAX_INDEX) {
+		osal_pr_err("Index too large.\n");
+		return -1;
+	}
+
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	if (NULL == res) {
+		osal_pr_err("Can't get io mem resource.\n");
+		return ret;
+	}
+
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
+	g_emac_res[index].emac_ioaddr = (void *)mmap_device_io(res->end - res->start, (uint64_t)res->start);
+	if (IS_ERR(g_emac_res[index].emac_ioaddr)) {
+		ret = (int32_t)PTR_ERR(g_emac_res[index].emac_ioaddr);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		return ret;
+	}
+
+    return 0;
+}
+#endif
 
 static void hobot_ptp_remove(int signum)
 {
@@ -1113,12 +1184,24 @@ int main(int argc, char **argv)
     struct sigaction sa;
     struct platform_device *pdev = NULL;
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
     pdev = qnx_drv_register_device(NULL, "hobot,j6-hsis", hobot_xpcs_probe);
     if (pdev != NULL) {
         osal_pr_info("pdev->name:%s, node_name:%s\n", pdev->name, pdev->dev.of_node->name);
     } else {
         osal_pr_err("Can not find hsis device\n");
+        return -1;
     }
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+    pdev = qnx_drv_register_device(NULL, "hobot,hobot_emac", hobot_emac_probe);
+    if (pdev != NULL) {
+        osal_pr_info("pdev->name:%s, node_name:%s\n", pdev->name, pdev->dev.of_node->name);
+    } else {
+        osal_pr_err("Can not find emac device\n");
+        return -1;
+    }
+#endif
 
     pdev = qnx_drv_register_device(NULL, "hobot,hobot_gmac", hobot_ptp_probe);
     if (pdev != NULL) {

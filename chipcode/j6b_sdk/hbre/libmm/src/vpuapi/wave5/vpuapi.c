@@ -161,7 +161,6 @@ int VPU_GetProductId(int coreIdx)
     else
         productId = ProductVpuGetId(coreIdx);
     LeaveLock((coreIdx));
-    VLOG(TRACE, "%s productid = 0x%lx\n", FILE_TAG, productId);
 
     vdi_release(coreIdx);
 
@@ -205,7 +204,6 @@ static RetCode InitializeVPU(Uint32 coreIdx, const Uint16* code,
 {
     RetCode     ret;
 
-    VLOG(TRACE, "%s %s start.\n", FILE_TAG, __func__);
     if (vdi_init(coreIdx) < 0)
         return RETCODE_FAILURE;
 
@@ -230,7 +228,8 @@ static RetCode InitializeVPU(Uint32 coreIdx, const Uint16* code,
             VLOG(INFO, "%s Try to reset vpu(ret=%d).\n", FILE_TAG, ret);
         }
     }
-    osal_memset(g_VpuCoreAttributes, 0x00, sizeof(g_VpuCoreAttributes));
+    //coverity[OVERRUN_violation:SUPPRESS], ## violation reason
+    osal_memset(&g_VpuCoreAttributes[coreIdx], 0x00, sizeof(g_VpuCoreAttributes[coreIdx]));
     ret = VPU_LoadFirmware(coreIdx, code, size, fwPath);
     if (ret != RETCODE_SUCCESS) {
         LeaveLock(coreIdx);
@@ -257,8 +256,6 @@ static RetCode InitializeVPU(Uint32 coreIdx, const Uint16* code,
     }
 
     LeaveLock(coreIdx);
-
-    VLOG(TRACE, "%s %s done.\n", FILE_TAG, __func__);
     return RETCODE_SUCCESS;
 }
 
@@ -1289,6 +1286,12 @@ RetCode VPU_DecStartOneFrame(DecHandle handle, DecParam *param)
 
     pAttr = &g_VpuCoreAttributes[pCodecInst->coreIdx];
 
+#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
+	ret = vdi_set_enc_dec_pic_fifo(pCodecInst->coreIdx, pCodecInst);
+	if (ret != RETCODE_SUCCESS) {
+		return ret;
+	}
+#endif
     if (EnterLock(pCodecInst->coreIdx) != RETCODE_SUCCESS) {
         return RETCODE_FAILURE;
     }
@@ -3171,9 +3174,8 @@ RetCode VPU_EncStartOneFrame(
 
     pAttr = &g_VpuCoreAttributes[pCodecInst->coreIdx];
 #ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
-    ret = vdi_set_enc_dec_pic_fifo(pCodecInst->coreIdx, pCodecInst);
-	if (ret != 0) {
-		VLOG(ERR, "vdi_set_encode_fifo failed\n");
+	ret = vdi_set_enc_dec_pic_fifo(pCodecInst->coreIdx, pCodecInst);
+	if (ret != RETCODE_SUCCESS) {
 		return ret;
 	}
 #endif
@@ -3376,6 +3378,9 @@ RetCode VPU_EncGiveCommand(
                 }
             }
             if (pCodecInst->codecMode == W_HEVC_ENC || pCodecInst->codecMode == W_SVAC_ENC || pCodecInst->codecMode == W_AVC_ENC) {
+#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
+                (void)vdi_set_enc_dec_pic_fifo(pCodecInst->coreIdx, pCodecInst);
+#endif
                 if (handle->productId == PRODUCT_ID_521)
                     return Wave5VpuEncGetHeader(handle, encHeaderParam);
                 else
@@ -3814,7 +3819,6 @@ RetCode VPU_AllocateInstId(Uint32 coreIdx, Int32 * instIdx)
 {
 	RetCode ret;
 	INVALID_CORE_INDEX_RETURN_ERROR(coreIdx);
-    VLOG(TRACE, "%s %s start.\n", FILE_TAG, __func__);
 
 	if (!instIdx)
 		return RETCODE_INVALID_PARAM;
@@ -3825,7 +3829,6 @@ RetCode VPU_AllocateInstId(Uint32 coreIdx, Int32 * instIdx)
 	ret = ProductVpuAllocateInstId(coreIdx, instIdx);
 	//LeaveLock((coreIdx));
 
-    VLOG(TRACE, "%s %s done.\n", FILE_TAG, __func__);
 	return ret;
 }
 

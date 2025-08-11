@@ -983,12 +983,12 @@ uint32_t rpmb_process_request(void *req, size_t req_size, void *rsp,
 
 #ifndef RPMB_EMU
 #ifdef RPMB_UFS_SUPPORT
-	static bool is_ufs = false;
 #ifdef __linux__
 	/* Usage: tee-supplicant -r *.ufs, *.ufs is in /sys/devices/platform/soc dir */
+	static uint32_t is_ufs = 0;
 	if (!is_ufs && supplicant_params.rpmb_cid && strstr(supplicant_params.rpmb_cid, "ufs")) {
-		is_ufs = true;
-    }
+		is_ufs = 1;
+	}
 
 	if (is_ufs) {
 		tee_supp_mutex_lock(&rpmb_mutex);
@@ -999,25 +999,16 @@ uint32_t rpmb_process_request(void *req, size_t req_size, void *rsp,
 #endif /* __linux__ */
 
 #ifdef __QNX__
-	/* Usage: tee-supplicant -r *.ufs, *.ufs is in /sys/devices/platform/soc dir */
-	/* if (!is_ufs && supplicant_params.rpmb_cid && strstr(supplicant_params.rpmb_cid, "ufs")) {
-	 *     is_ufs = 1;
-     * } */
-
-    is_ufs = true;
-	if (is_ufs) {
-		tee_supp_mutex_lock(&rpmb_mutex);
-		res = qnx_ufs_rpmb_process_request_unlocked(req, req_size, rsp, rsp_size);
-		tee_supp_mutex_unlock(&rpmb_mutex);
-		return res;
-	}
+	tee_supp_mutex_lock(&rpmb_mutex);
+	res = qnx_ufs_rpmb_process_request_unlocked(req, req_size, rsp, rsp_size);
+	tee_supp_mutex_unlock(&rpmb_mutex);
+	return res;
 #endif /* __QNX__ */
 #endif /*RPMB_UFS_SUPPORT*/
-#else
+#endif /* RPMB_EMU */
 	tee_supp_mutex_lock(&rpmb_mutex);
 	res = rpmb_process_request_unlocked(req, req_size, rsp, rsp_size);
 	tee_supp_mutex_unlock(&rpmb_mutex);
 
 	return res;
-#endif /* RPMB_EMU */
 }

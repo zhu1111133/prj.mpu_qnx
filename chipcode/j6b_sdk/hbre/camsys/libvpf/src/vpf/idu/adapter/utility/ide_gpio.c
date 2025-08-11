@@ -95,7 +95,7 @@ int32_t ide_gpio_get_value(uint32_t gpio, uint32_t *value)
 
 	ret = gpio_get_value(gpio);
 	if (ret < 0) {
-		vpf_err("gpio %d get output %d failed\n", gpio);
+		vpf_err("gpio %d get output failed\n", gpio);
 		return -HB_DISP_FAILED;
 	}
 

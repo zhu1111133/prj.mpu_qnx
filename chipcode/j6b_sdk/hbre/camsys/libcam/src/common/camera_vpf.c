@@ -599,6 +599,7 @@ static void camera_vpf_mipi_config_show(mipi_config_t *mipi_config)
  * @callergraph
  * @design
  */
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t camera_vpf_mipi_config_parse(mipi_config_t *mipi_to, mipi_bypass_t *bypass_to,
 				mipi_config_t *mipi_from, csi_attr_t *csi_from, uint32_t ipi_vc)
 {

@@ -25,7 +25,6 @@
 
 #include <hb_idu_hw.h>
 #include "hobot_idu_vnode_ops.h"
-#include "hobot_idu_vnode_dev_os.h"
 
 #define IDU_VNODE_WAIT_FE_TIME 500
 #define IDU_VNODE_ONESHOT_WAIT_FE_TIME 100
@@ -39,8 +38,11 @@
 /**
  * The number of output channels registered by idu
  */
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define IDU_OCH_NUM 1U
+#else
 #define IDU_OCH_NUM 3U
-
+#endif
 /**
  * The maximum number of device nodes that idu can register
  */
@@ -82,19 +84,23 @@ enum idu_ext_set_command {
 
 typedef enum _idu_ochn_type_e {
 	IDU_OCH_MIPI_CSI_DEV = 0,
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	IDU_OCH_MIPI_DSI,
 	IDU_OCH_WRITEBACK,
+#endif
 	IDU_OCH_MAX,
 } idu_ochn_type_e;
 
 typedef enum _idu_ichn_type_e {
 	IDU_ICH_YUV_LAYER0 = 0,
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	IDU_ICH_YUV_LAYER1,
 	IDU_ICH_RGB_LAYER0,
 	IDU_ICH_RGB_LAYER1,
 #ifdef CONFIG_HOBOT_CHIP_J6X
 	IDU_ICH_YUV_LAYER2,
 	IDU_ICH_YUV_LAYER3,
+#endif
 #endif
 	IDU_ICH_MAX,
 } idu_ichn_type_e;
@@ -212,7 +218,10 @@ struct hobot_idu_debug_priv {
  * @NO{S09E04C01}
  */
 struct hobot_idu_dev {
-	struct hobot_idu_dev_os osdev;
+	struct platform_device *pdev;
+	/**< Linux platform device data structure pointer
+	 * range:[0, ); default: 0
+	*/
 
 	uint32_t port;
 
@@ -260,6 +269,8 @@ struct hobot_idu_dev {
 
 	osal_sem_t done_resource;
 
+	struct dentry	*debugfs;
+
 	struct hobot_idu_debug_priv debug;
 
 	struct dc_hw	*hw;
@@ -277,6 +288,9 @@ struct hobot_idu_dev {
 	uint64_t layer_state;
 };
 
-void idu_vnode_isr_inter(int this_irq, void *data);
-int32_t hobot_idu_probe_inter(void *pdev);
+#ifdef __QNX__
+int32_t hobot_idu_probe(struct platform_device *pdev);
+int32_t hobot_idu_remove(struct platform_device *pdev);
+#endif
+
 #endif //HOBOT_IDU_VNODE_DEV_H

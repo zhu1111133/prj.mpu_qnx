@@ -30,7 +30,6 @@
 #ifdef __QNX__
 #include <stdint.h>
 #include <stdbool.h>
-
 #include <sys/procmgr.h>
 #include <sys/iofunc.h>
 #include <sys/resmgr.h>
@@ -39,7 +38,6 @@
 #include <hw/inout.h>
 #include "qnx_cdev.h"
 #endif
-
 
 #define MAX_RESET_NUM 8
 
@@ -60,7 +58,7 @@ struct vio_hw_resource {
 
 struct vpf_device_os {
 	struct device dev;
-#ifdef __linux__
+#if defined(__linux__)
 	struct cdev *vpf_cdev;
 	struct module *owner;
 #elif defined(__QNX__)
@@ -83,6 +81,7 @@ struct hobot_vpf_dev_os {
 	struct dentry *debug_root;
 	struct dentry *debug_file_fmgr_stats;
 	struct dentry *debug_file_vio_stats;
+	struct dentry *debug_file_fps;
 };
 
 s32 vio_hw_resource_get_os(struct vio_hw_resource *vresource);

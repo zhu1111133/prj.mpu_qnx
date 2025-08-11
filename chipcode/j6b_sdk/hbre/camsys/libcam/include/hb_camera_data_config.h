@@ -237,6 +237,7 @@ typedef struct deserial_config_s {
 	uint32_t bus_timeout;	// I2C的timeout时间配置
 	uint32_t lane_mode;	// PHY配置: lane模式选择
 	uint32_t lane_speed;	// PHY配置: lane速率配置
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	uint32_t link_map;	// Link与CSI/VC的map关系配置
 	char link_desp[CAMERA_DES_LINKMAX][CAMERA_DES_PORTDESP_LEN]; // 各Link连接模组的配置描述(多进程使用)
 	uint32_t reset_delay;	// reset操作的delay时间
@@ -261,8 +262,9 @@ typedef struct txser_config_s {
 	uint32_t bus_select;	// I2C的选择(0-tx,1-bypass0,2-bypass1)，索引自VCON
 	uint32_t bus_timeout;	// I2C的timeout时间配置
 	uint32_t lane_mode;	// PHY配置: lane模式选择
-	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 	uint32_t extra_mode;	// 运行索引配置
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	uint32_t link_map;	// Link与CSI/VC的map关系配置
 	uint32_t reset_delay;	// reset操作的delay时间
 	uint32_t flags;		// 可选功能:诊断,debug等

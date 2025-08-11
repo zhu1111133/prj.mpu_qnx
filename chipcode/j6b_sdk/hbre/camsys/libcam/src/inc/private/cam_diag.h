@@ -38,9 +38,9 @@ extern "C" {
 #include "camera_env.h"
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define vin_dbg(fmt, ...) do { \
-		if ((camera_env_get_ulong(CAMENV_DIAG_DEBUG, 0U) & CAM_DIAG_DBG) != 0U) \
-			cam_dbg(fmt, ##__VA_ARGS__); \
-	} while (0)
+if ((camera_env_get_ulong(CAMENV_DIAG_DEBUG, 0U) & CAM_DIAG_DBG) != 0U) \
+	cam_dbg(fmt, ##__VA_ARGS__); \
+} while (0)
 #endif
 
 #define DIAG_BIT(i)	(1U << (i))
@@ -127,9 +127,18 @@ enum cam_diag_poc_subtype {
 	POC_INT_ERR,
 	POC_SUBTYPE_MAX
 };
+enum cam_diag_ser_subtype {
+	SER_MIPI_ERR_FLAG = 1,
+	SER_POST_ERR_FLAG,
+	SER_ERRB = 14,
+	SER_SUBTYPE_MAX
+};
 enum cam_diag_txs_subtype {
 	TXS_UNLOCK = 0,
-	TXS_ERRB,
+	TXS_MIPI_ERR_FLAG,
+	TXS_POST_ERR_FLAG,
+	TXS_VID_LOCK = 7,
+	TXS_ERRB = 14,
 	TXS_SUBTYPE_MAX
 };
 
@@ -212,6 +221,13 @@ enum cam_diag_txs_subtype {
 	((subid)   << _DIAG_SUB_ID_SHIFT))
 
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_0
+#define CAM_SER_DIAG_ID(port, subtype, subid) \
+	(((CAM_SER)  << _DIAG_DEVTYPE_SHIFT) | \
+	((port) << _DIAG_DEVINDEX_SHIFT) | \
+	((subtype)  << _DIAG_SUB_TYPE_SHIFT) | \
+	((subid)   << _DIAG_SUB_ID_SHIFT))
+
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_0
 #define CAM_TXS_DIAG_ID(tx, link, subtype, subid) \
 	(((CAM_TXS)  << _DIAG_DEVTYPE_SHIFT) | \
 	(CAM_DIAG_DEVINDEX(tx, link) << _DIAG_DEVINDEX_SHIFT) | \
@@ -225,7 +241,8 @@ enum cam_diag_flag {
 	REPORT_ONCE,
 	RECOVERY_EN,
 	MON_DELAY,
-	LINK_LOCK
+	LINK_LOCK,
+	PRE_READ
 };
 
 #define DIAG_MON_INIT		DIAG_BIT((uint32_t)MON_INIT)
@@ -235,6 +252,7 @@ enum cam_diag_flag {
 #define DIAG_RECOVERY_EN	DIAG_BIT((uint32_t)RECOVERY_EN)
 #define DIAG_MON_DELAY		DIAG_BIT((uint32_t)MON_DELAY)
 #define DIAG_LINK_LOCK		DIAG_BIT((uint32_t)LINK_LOCK)
+#define DIAG_PREREAD_DONE	DIAG_BIT((uint32_t)PRE_READ)
 
 #define DIAG_FLAG_ISEN(flag, c) ((((flag)->diag_flag) & (c)) != 0u)
 
@@ -260,7 +278,11 @@ enum cam_diag_status {
 #define REG_IIC_TYPE(reg_type) ((reg_type)&(0xFFu))
 #define REG_JUDGE_TYPE(reg_type) ((reg_type)&0xFF>>8u)
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#define CAM_GPIO_TYPE(gpio_index) (((gpio_index) >= 402 && (gpio_index) <= 511)) ? CAM_DIAG_EGPIO : CAM_DIAG_GPIO
+#else
 #define CAM_GPIO_TYPE(gpio_index) (((gpio_index) >= 439 && (gpio_index) <= 511)) ? CAM_DIAG_EGPIO : CAM_DIAG_GPIO
+#endif
 
 enum _reg_value_type {
 	VALUE_TYPE,
@@ -302,6 +324,7 @@ enum _reg_value_type {
 	 ((reg_byte_order) << _REG_BYTE_ORDER_SHIFT)) | \
 	(((reg_value_type)  << _REG_VALUE_TYPE_SHIFT) | \
 	 ((reg_len) << _REG_LEN_SHIFT))
+
 
 /**
  * @struct gpio_diag_info
@@ -391,6 +414,19 @@ typedef struct diag_node_info_s {
 	diag_fcnt_tv_t fcnt_tv;
 	struct diag_node_info_s *diag_sub_list;
 } diag_node_info_t;
+
+typedef struct node_info_s {
+	uint8_t subid;
+	uint8_t subevent_id;
+	uint8_t subtype;
+	uint16_t mask;
+	int32_t reg_addr;
+	int32_t (*fault_judging)(struct diag_node_info_s *node);
+	int32_t (*fault_clear)(struct diag_node_info_s * node);
+	int32_t (*cb_inject)(struct diag_node_info_s * node);
+	int32_t (*test_fault_inject)(struct diag_node_info_s *node, int32_t inject);
+	void *cb_data;
+} node_info_t;
 
 /**
  * @struct diag_report_list

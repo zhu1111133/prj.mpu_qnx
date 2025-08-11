@@ -7,32 +7,45 @@
 #define HOBOT_VPU_UTILS_H
 
 #include "osal.h"
+
+#ifdef __linux__
+#include <linux/cdev.h>
+#include <ion.h>
+#include <linux/idr.h>
+#include <linux/kfifo.h>
+#include <hobot_ion_iommu.h>
+#else /* __QNX__ */
+#include "rbtree.h"
+#include "mem_rb_tree.h"
+#include "ion_client.h"
+#endif	/* end of __linux__ */
+
 #include "hobot_vpu_user.h"
 #include "hobot_vpu_config.h"
-#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
-#include "hobot_vpu_prio.h"
-#endif
 // TODO remove this
 /* if this driver knows the dedicated video memory address */
 /* VPU_SUPPORT_RESERVED_VIDEO_MEMORY should be disabled */
-#include "rbtree.h"
-#include "mem_rb_tree.h"
-#ifdef __QNX__
-#include "ion_client.h"
-#endif
 
+#define MAX_DEV_NAME 16
 #define VPU_PLATFORM_DEVICE_NAME "hb_vpu"
 #define VPU_ACLK_NAME "vpu_aclk"
 #define VPU_VCPU_BPU_CLK_NAME "vpu_bclk"
 #define VPU_VCE_CLK_NAME "vpu_cclk"
 
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIP
 #define VPU_MAX_VENC_CAPACITY (3840UL*2160UL*100UL)	// Fix me, max venc fps test on j6x
 #define VPU_MAX_VDEC_CAPACITY (3840UL*2160UL*120UL)	// Fix me, max vdec fps test on j6x
+#else
+#define VPU_MAX_VENC_CAPACITY (3840UL*2160UL*80UL)	// Fix me, max venc fps test on j6x
+#define VPU_MAX_VDEC_CAPACITY (3840UL*2160UL*100UL)	// Fix me, max vdec fps test on j6x
+#endif
 #define VPU_MAX_RADIO (1000UL)
 
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 extern struct ion_device *hb_ion_dev;
-
+#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
+struct hb_vpu_prio_queue;
+#endif
 typedef struct hb_vpu_driver_data {
 	const char *fw_name;
 } hb_vpu_driver_data_t;
@@ -104,6 +117,7 @@ typedef struct hb_vpu_user_handle {
 } hb_user_handle_t;
 
 typedef struct hb_vpu_dev {
+	int32_t hw_idx;
 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	struct device *device;
 	hb_vpu_platform_data_t *plat_data;
@@ -114,11 +128,12 @@ typedef struct hb_vpu_dev {
 	uint32_t vpu_dev_num;
 	int32_t major;
 	int32_t minor;
+	char dev_name[MAX_DEV_NAME];
 	struct class *vpu_class;
 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-#if defined(__linux__)
+#ifdef __linux__
 	struct cdev cdev;
-#elif defined(__QNX__)
+#else
 	struct qnx_cdev vpu_cdev;
 #endif
 	uint32_t cdev_allocted;
@@ -134,17 +149,15 @@ typedef struct hb_vpu_dev {
 	osal_sem_t vpu_free_inst_sem;
 	uint64_t vpu_inst_bitmap;
 	uint64_t vpu_crash_inst_bitmap;
-	// DECLARE_BITMAP(vpu_inst_bitmap, MAX_NUM_VPU_INSTANCE); /* PRQA S 1840,3408 */
-	// DECLARE_BITMAP(vpu_crash_inst_bitmap, MAX_NUM_VPU_INSTANCE); /* PRQA S 1840,3408 */
-#ifndef __QNX__
+#ifdef __linux__
 	struct idr user_handle_idr;	/**< an idr space for allocating handle ids*/
 #endif
 	struct rb_root user_handles;	/**< an rb tree of all the handles in this client */
 	osal_mutex_t user_handle_lock;	/**< lock protecting the tree of handles */
 
 	osal_waitqueue_t poll_int_wait_q[MAX_NUM_VPU_INSTANCE];
-	osal_waitqueue_t poll_wait_q[MAX_NUM_VPU_INSTANCE];
 	int64_t poll_int_event[MAX_NUM_VPU_INSTANCE];
+	osal_waitqueue_t poll_wait_q[MAX_NUM_VPU_INSTANCE];
 	int64_t poll_event[MAX_NUM_VPU_INSTANCE];
 	int64_t total_poll[MAX_NUM_VPU_INSTANCE];
 	int64_t total_release[MAX_NUM_VPU_INSTANCE];
@@ -183,7 +196,7 @@ typedef struct hb_vpu_dev {
 	hb_vpu_drv_buffer_t instance_pool;
 	hb_vpu_drv_buffer_t common_memory;
 #ifdef RESERVED_WORK_MEMORY
-#ifndef __QNX__
+#ifdef __linux__
 #if defined(CONFIG_HOBOT_FPGA_J5) || defined(CONFIG_HOBOT_J5) || defined(CONFIG_HOBOT_FPGA_HAPS_J5)
 	struct resource codec_mem_reserved;
 #else
@@ -191,10 +204,10 @@ typedef struct hb_vpu_dev {
 #endif
 #else
 	hb_vpu_drv_buffer_t codec_mem_reserved3;
-#endif	/* endof __QNX__ */
+#endif	/* end of __linux__ */
 	hb_vpu_drv_buffer_t dec_work_memory[MAX_NUM_VPU_INSTANCE];
 	hb_vpu_drv_buffer_t enc_work_memory[MAX_NUM_VPU_INSTANCE];
-#endif	/* endof RESERVED_WORK_MEMORY */
+#endif	/* end of RESERVED_WORK_MEMORY */
 	uint32_t common_memory_mapped;
 	hb_vpu_ctx_info_t vpu_ctx[MAX_NUM_VPU_INSTANCE];
 	hb_vpu_status_info_t vpu_status[MAX_NUM_VPU_INSTANCE];
@@ -203,6 +216,10 @@ typedef struct hb_vpu_dev {
 	struct dentry *debug_file_venc;
 	struct dentry *debug_file_vdec;
 	struct dentry *debug_file_loading;
+#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
+	struct dentry *debug_file_cmdsched;
+	struct dentry *debug_file_expect_latency;
+#endif
 #ifdef USE_MUTEX_IN_KERNEL_SPACE
 	/* PID aquiring the vdi lock */
 	int64_t current_vdi_lock_pid[VPUDRV_MUTEX_MAX];
@@ -222,14 +239,7 @@ typedef struct hb_vpu_dev {
 	hb_vpu_drv_resmem_t resmem;
 #endif
 #ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
-	hb_vpu_prio_queue_t *prio_queue;
-	hb_vpu_instance_pool_data_t pool_data;
-	int32_t cmd_type;
-	u32 cmd_type_inited;
-	// osal_mutex_t vpu_prio_mutex;
-	int32_t inst_prio[MAX_NUM_VPU_INSTANCE];
-	int32_t prio_flag;
-	int32_t first_flag;
+	struct hb_vpu_prio_queue *prio_queue;
 #endif
 	uint64_t vpu_loading;
 	uint64_t venc_loading;

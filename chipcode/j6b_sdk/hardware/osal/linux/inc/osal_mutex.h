@@ -15,10 +15,7 @@ typedef struct mutex osal_mutex_t;
  *
  * @param[in] lock: the mutex instance to be initialized
  */
-static inline void osal_mutex_init(osal_mutex_t *lock)
-{
-	mutex_init((struct mutex *)lock);
-}
+#define osal_mutex_init(lock) mutex_init((struct mutex *)(lock))
 
 /**
  * @NO{S21E13C07U}
@@ -55,6 +52,20 @@ static inline int32_t osal_mutex_trylock(osal_mutex_t *lock)
 static inline void osal_mutex_unlock(osal_mutex_t *lock)
 {
 	mutex_unlock((struct mutex *)lock);
+}
+
+/**
+ * @NO{S21E13C07U}
+ * @ASIL{B}
+ * @brief destroy a mutex lock
+ *
+ * @param[in] lock: the mutex instance to operate
+ * @return 0 if success, negative if other errors
+ */
+static inline int32_t osal_mutex_destroy(osal_mutex_t *lock)
+{
+	mutex_destroy((struct mutex *)lock);
+	return 0;
 }
 
 #endif

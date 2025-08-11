@@ -157,6 +157,10 @@ static struct vio_reg_def pym_shd_regs[NUM_OF_PYM_SHD_REG] = {
 	{"PYM_S_IN_UV_WATERMARK_1",    0x01A4, RW, 0x0},
 	{"PYM_S_IN_UV_WATERMARK_2",    0x01A8, RW, 0x0},
 	{"PYM_S_IN_UV_WATERMARK_3",    0x01AC, RW, 0x0},
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	{"PYM_S_ORIGIN_DATA_TYPE",     0x01B0, RW, 0x0},
+	{"PYM_S_ROI_WRITE_8BIT_EN",    0x01B4, RW, 0xFFF},
+#endif
 };
 
 /**
@@ -1149,6 +1153,26 @@ void pym_shd_set_ds_wdma_addr(void __iomem *base_reg, u8 shadow_index,
 	vio_hw_set_reg(base_reg + SHD_OFFSET(shadow_index),
 			&pym_shd_regs[uv_offset], uv_addr);
 }
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+//0x0 or 0x3 8bit
+//0x1 10bit
+//0x2 12bit
+void pym_shd_set_indata_type(void __iomem *base_reg, u8 shadow_index, u32 type)
+{
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	vio_hw_set_reg(base_reg + SHD_OFFSET(shadow_index),
+			&pym_shd_regs[PYM_S_ORIGIN_DATA_TYPE], type);
+}
+
+
+void pym_shd_set_outdata_type(void __iomem *base_reg, u8 shadow_index, u32 type)
+{
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	vio_hw_set_reg(base_reg + SHD_OFFSET(shadow_index),
+			&pym_shd_regs[PYM_S_ROI_WRITE_8BIT_EN], type);
+}
+#endif
 
 #ifdef CONFIG_HOBOT_PYM_QEMU
 /**

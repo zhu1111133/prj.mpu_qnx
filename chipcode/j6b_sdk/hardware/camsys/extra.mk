@@ -3,7 +3,7 @@ EXTRA_SRCVPATH += $(PROJECT_ROOT)/main/
 
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-qnx/sysfs/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-common/include
-EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-common/libof/include
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-qnx/libof/include
 
 EXTRA_INCVPATH += $(PROJECT_ROOT)/vpf/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/sensor/inc

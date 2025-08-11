@@ -4,53 +4,15 @@ dec2hex(){
 	printf "0x%x" $1
 }
 
-
-set_eth0_default_ip(){
-	IP_default=$(cat /tmp/ip_ip_eth0)
-	if [ x"$IP_default" == x"default" ]; then
-		IP_default=
-	fi
-	netmask_default=255.255.255.0
-	echo "set eth0 default ipaddr"
-
-	ifconfig eth0 $IP_default netmask $netmask_default
-}
-
-
-
-set_eth1_default_ip(){
-	IP_default=$(cat /tmp/ip_ip_eth1)
-	if [ x"$IP_default" == x"default" ]; then
-		IP_default=
-	fi
-	netmask_default=255.255.255.0
-
-	echo "set eth1 default ipaddr"
-	ifconfig eth1 $IP_default netmask $netmask_default
-}
-
-
-set_default_ip(){
-	echo $1
-	if [ "eth0" = "$1" ];then
-		set_eth0_default_ip
-	else
-		set_eth1_default_ip
-	fi
-}
-
-
-netlist="eth0 eth1"
+netlist="eth0 eth1 eth2 eth3 eth4 eth5"
 for net in $netlist; do
 	if [ -e /sys/class/net/$net ]; then
 		echo 1 > /sys/class/net/$net/threaded
 		macaddr=`hrut_mac g $net`
 		if [ "$macaddr" == "ff:ff:ff:ff:ff:ff" ];then
 			hrut_mac c $net
+			macaddr=`hrut_mac g $net`
 		fi
-
-		macaddr=`hrut_mac g $net`
-		tddr=$(hrut_mac g eth0 | awk 'NR==3 {print $0}')
 		if [ "$macaddr" == "00:00:00:00:00:00" ];then
 			addr=$(dd if=/dev/urandom bs=1024 count=1 2>/dev/null|md5sum|sed 's/^\(..\)\(..\)\(..\)\(..\)\(..\).*$/\1:\2:\3:\4:\5/')
 			addr_0=$(dd if=/dev/urandom bs=1024 count=1 2>/dev/null|md5sum|sed 's/^\(..\).*$/\1/')
@@ -64,6 +26,7 @@ for net in $netlist; do
 		echo $macaddr
 		ifconfig $net down
 		ifconfig $net hw ether $macaddr
+		ifconfig $net up
 		hrut_ipfull g $net
 		if [ -f /tmp/ip_mask_$net ];then
 			MASK=`cat /tmp/ip_mask_$net`
@@ -74,9 +37,6 @@ for net in $netlist; do
 		if [ -f /tmp/ip_ip_$net ];then
 			IP=`cat /tmp/ip_ip_$net`
 			ifconfig $net $IP netmask $MASK
-		else
-			#if there is no default ip, setup it
-			set_default_ip $net
 		fi
 		if [ -f /tmp/ip_gw_$net ];then
 			GATEWAY=`cat /tmp/ip_gw_$net`
@@ -84,5 +44,24 @@ for net in $netlist; do
 		fi
 	fi
 done
-exit 0
 
+# 检查是否为J6P
+if [ "$(cat /sys/class/boardinfo/soc_name 2>/dev/null)" = "J6P" ]; then
+	# 检查globaltime是否为phc
+	if [ "$(cat /sys/devices/platform/soc/3b02002c.globaltime/globaltime 2>/dev/null)" -eq 1 ]; then
+		# 获取phcindex对应的eth
+		index=$(cat /sys/devices/platform/soc/3b02002c.globaltime/phcindex 2>/dev/null)
+		interface="eth${index}"
+		ethtool hobot_gmac --set-flex-pps $interface index 0 fpps on interval 1000000000
+		echo "J6P config $interface pps source"
+	fi
+
+	# close hdc366a0,hdc366b0 xgmac1 fusa
+	if [ "$(cat /sys/class/boardinfo/board_name 2>/dev/null)" = "J6P_HDC366_A_V0.00" ]; then
+		stl_service_tool -F 7 -f 19 -c 132 -o 2
+	fi
+	if [ "$(cat /sys/class/boardinfo/board_name 2>/dev/null)" = "J6P_HDC366_B_V0.00" ]; then
+		stl_service_tool -F 7 -f 19 -c 132 -o 2
+	fi
+fi
+exit 0

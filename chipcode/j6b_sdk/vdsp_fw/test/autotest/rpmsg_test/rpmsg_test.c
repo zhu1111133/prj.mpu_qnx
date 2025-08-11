@@ -20,8 +20,8 @@
 
 #define CORE_COM_TX_RX_PAYLOAD_SIZE     (240)
 #define MAX_PAYLOAD (CORE_COM_TX_RX_PAYLOAD_SIZE)
-#define VALID_SERVER_NAME	"dcore0_rpmsg_op"
-#define MUL_SERVER_NAME		"dcore0_rpmsg_bpu"
+#define VALID_SERVER_NAME	"dcore%d_rpmsg_op"
+#define MUL_SERVER_NAME		"dcore%d_rpmsg_bpu"
 #define RECV_NOBLOCK_FLAGS	'r'
 #define RECV_BLOCK_FLAGS	'b'
 #define RECV_240BYTES_FLAGS	'l'

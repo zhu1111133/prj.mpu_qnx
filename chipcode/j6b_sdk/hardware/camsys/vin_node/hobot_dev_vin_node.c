@@ -4,29 +4,37 @@
  *                     All rights reserved.
  ***************************************************************************/
 
+
+#ifdef HOBOT_MCU_CAMSYS
+
+#else
+#ifdef __linux__
+#include <linux/module.h>
+#include <linux/slab.h>
+#include <linux/io.h>
+#include <linux/poll.h>
+#include <linux/platform_device.h>
+#endif
+#endif
+
 #include "hobot_dev_vin_node.h"
 #include "hobot_vin_node_ops.h"
 #include "hobot_vpf_manager.h"
 #include "vio_node_api.h"
 #include "osal.h"
 
+#define MODULE_NAME "VIN_NODE"
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
 struct vin_common_ops g_vin_ops[MAX_VIN_HW_ID][VIN_MAX_DEVICES];
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
 struct j6_vin_node_dev *g_vin_node_dev[VIN_NODE_MAX_DEVICE];
 /* EXPORT_SYMBOL(vin_node_dev); */
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
-static struct vio_version_info g_vin_node_version = { .major = 1, .minor = 4 };
-
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
-struct class* vin_node_get_class(void)
-{
-	if (g_vin_node_dev[0] != NULL)
-		return vin_device_node_get_class(&g_vin_node_dev[0]->vps_device[SRC_INDEX]);
-
-	return NULL;
-}
-EXPORT_SYMBOL(vin_node_get_class);
+static struct vio_version_info g_vin_node_version = { .major = 1, .minor = 5 };
 
 /**
  * @NO{S10E01C01I}
@@ -168,8 +176,8 @@ static s32 vin_node_video_set_attr(struct vio_video_ctx *vctx, unsigned long arg
 		return -EFAULT;
 	}
 	if (vin_node_attr.magicNumber != MAGIC_NUMBER) {
-		vio_err("%s: vin_node_attr_t magic num(%d) error\n",
-				__func__, vin_node_attr.magicNumber);
+		vio_err("%s: vin_node_attr_t magic num(%d) error, size 0x%lx\n",
+				__func__, vin_node_attr.magicNumber, sizeof(vin_node_attr_t));
 		return -1;
 	}
 	ret = vin_node_set_attr(vctx, &vin_node_attr);
@@ -772,8 +780,22 @@ static s32 vin_node_video_error_callback(struct vio_video_ctx *vctx,
 		void *error_info)
 {
 	s32 ret = 0;
+	struct j6_vin_node_dev *vin_node_dev;
+	struct vin_common_ops *vin_ops;
+	struct vio_subdev *vdev;
 
-	vio_info("[C%d]%s done\n", vctx->ctx_id, __func__);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	vin_node_dev = (struct j6_vin_node_dev *)vctx->device;
+	vdev = vctx->vdev;
+
+	vin_ops = vin_node_dev->vin_ops[VIN_CIM];
+	if (vin_ops != NULL && vin_ops->video_error_callback != NULL) {
+		ret = vin_ops->video_error_callback(vctx, error_info);
+		if (ret < 0)
+			vio_err("%s cim start fail\n", __func__);
+	}
+	vio_dbg("[C%d]%s done\n", vctx->ctx_id, __func__);
+
 	return ret;
 }
 
@@ -799,6 +821,27 @@ static s32 vin_node_video_set_ctrl(struct vio_video_ctx *vctx, u32 cmd, unsigned
 	return vin_node_set_ctrl(vctx, cmd, arg);
 }
 
+/**
+ * @NO{S10E01C01I}
+ * @ASIL{B}
+ * @brief: Set ctrl function
+ * @retval 0: success
+ * @retval <0: fail
+ * @param[in] *vctx: vio_video_ctx
+ * @param[in] cmd: ctrl commod
+ * @param[in] arg: arg
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static s32 vin_node_video_get_ctrl(struct vio_video_ctx *vctx, u32 cmd, unsigned long arg)
+{
+	return vin_node_get_ctrl(vctx, cmd, arg);
+}
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct vio_common_ops vin_node_vops = {
 	.open = vin_node_video_open,
@@ -818,6 +861,7 @@ static struct vio_common_ops vin_node_vops = {
 	.video_error_callback = vin_node_video_error_callback,
 	.video_get_version = vin_node_get_version,
 	.video_s_ctrl = vin_node_video_set_ctrl,
+	.video_g_ctrl = vin_node_video_get_ctrl,
 };
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
@@ -861,6 +905,20 @@ static s32 vin_allow_bind(struct vio_subdev *vdev, struct vio_subdev *remote_vde
 	return ret;
 }
 
+#ifdef HOBOT_MCU_CAMSYS
+#else
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+struct class* vin_node_get_class(void)
+{
+#ifdef __linux__
+	if (g_vin_node_dev[0] != NULL)
+		return g_vin_node_dev[0]->vps_device[SRC_INDEX].osdev.dev.class;
+#endif
+	return NULL;
+}
+EXPORT_SYMBOL(vin_node_get_class);
+#endif
+
 /**
  * @NO{S10E01C01}
  * @ASIL{B}
@@ -893,7 +951,7 @@ s32 vin_node_device_node_init(u8 hw_id)
 
 	// 一路一个vnode,和ctx对应
 	vnode = vin_node_dev->vnode;
-	for (i = 0; i < VIO_MAX_STREAM; i++) {
+	for (i = 0; i < VIN_CTX_MAXIMUM; i++) {
 		vnode[i].id = VIN_MODULE;
 		vnode[i].hw_id = vin_node_dev->hw_id;
 		vnode[i].ctx_id = i;
@@ -910,12 +968,16 @@ s32 vin_node_device_node_init(u8 hw_id)
 		vnode[i].active_och |= 1u << (u8)VIN_ROI;
 		vin_node_dev->src_subdev[i].vdev.vnode = &vnode[i];
 		vin_node_dev->src_subdev[i].vin_node_dev = vin_node_dev;
+		vin_node_dev->src_subdev[i].ctx_id = MAX_VIN_CTX_ID;
 		vin_node_dev->cap_subdev[i].vdev.vnode = &vnode[i];
 		vin_node_dev->cap_subdev[i].vin_node_dev = vin_node_dev;
+		vin_node_dev->cap_subdev[i].ctx_id = MAX_VIN_CTX_ID;
 		vin_node_dev->emb_subdev[i].vdev.vnode = &vnode[i];
 		vin_node_dev->emb_subdev[i].vin_node_dev = vin_node_dev;
+		vin_node_dev->emb_subdev[i].ctx_id = MAX_VIN_CTX_ID;
 		vin_node_dev->roi_subdev[i].vdev.vnode = &vnode[i];
 		vin_node_dev->roi_subdev[i].vin_node_dev = vin_node_dev;
+		vin_node_dev->roi_subdev[i].ctx_id = MAX_VIN_CTX_ID;
 		vnode[i].gtask = &vin_node_dev->gtask;
 		vnode[i].allow_bind = vin_allow_bind;
 	}
@@ -924,14 +986,17 @@ s32 vin_node_device_node_init(u8 hw_id)
 	vin_node_dev->vps_device[SRC_INDEX].ip_dev = vin_node_dev;
 	vin_node_dev->vps_device[SRC_INDEX].vid = VNODE_ID_SRC;    //vctx->id
 	vin_node_dev->vps_device[SRC_INDEX].vnode = vnode;
-	vin_node_dev->vps_device[SRC_INDEX].max_ctx = VIO_MAX_STREAM;
+	vin_node_dev->vps_device[SRC_INDEX].max_ctx = VIN_CTX_MAXIMUM;
+	#ifndef HOBOT_MCU_CAMSYS
 	//vin_node_dev->vps_device[SRC_INDEX].iommu_dev = &vin_node_dev->pdev->dev;
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
 	vin_node_dev->vps_device[SRC_INDEX].base_reg = (u64)vin_node_dev->cim_dev->base_reg;
-	vin_device_node_init_iommu_osdev(&vin_node_dev->vps_device[SRC_INDEX], vin_node_dev);
-#ifdef __QNX__
+	vin_node_dev->vps_device[SRC_INDEX].iommu_dev = &vin_node_dev->cim_dev->pdev->dev;
+	#endif
+	#ifdef __QNX__
 	vin_node_dev->vps_device[0].osdev.cdev.pool_attr.hi_water = 1U;
-#endif
+	#endif
+
 	snprintf(name, sizeof(name), "vin%d_src", vin_node_dev->hw_id);
 	vio_register_device_node(name, &vin_node_dev->vps_device[0]);
 
@@ -939,12 +1004,15 @@ s32 vin_node_device_node_init(u8 hw_id)
 	vin_node_dev->vps_device[CAP_INDEX].ip_dev = vin_node_dev;
 	vin_node_dev->vps_device[CAP_INDEX].vid = VNODE_ID_CAP;
 	vin_node_dev->vps_device[CAP_INDEX].vnode = vnode;
-	vin_node_dev->vps_device[CAP_INDEX].max_ctx = VIO_MAX_STREAM;
+	vin_node_dev->vps_device[CAP_INDEX].max_ctx = VIN_CTX_MAXIMUM;
+	#ifndef HOBOT_MCU_CAMSYS
 	//vin_node_dev->vps_device[CAP_INDEX].iommu_dev = &vin_node_dev->pdev->dev;
-	vin_device_node_init_iommu_osdev(&vin_node_dev->vps_device[CAP_INDEX], vin_node_dev);
-#ifdef __QNX__
+	vin_node_dev->vps_device[CAP_INDEX].iommu_dev = &vin_node_dev->cim_dev->pdev->dev;
+	#endif
+	#ifdef __QNX__
 	vin_node_dev->vps_device[1].osdev.cdev.pool_attr.hi_water = 1U;
-#endif
+	#endif
+
 	snprintf(name, sizeof(name), "vin%d_cap", vin_node_dev->hw_id);
 	vio_register_device_node(name, &vin_node_dev->vps_device[1]);
 
@@ -952,12 +1020,14 @@ s32 vin_node_device_node_init(u8 hw_id)
 	vin_node_dev->vps_device[EMB_INDEX].ip_dev = vin_node_dev;
 	vin_node_dev->vps_device[EMB_INDEX].vid = VNODE_ID_CAP + (u8)VIN_EMB;      //公共定义  CIM 4个节点
 	vin_node_dev->vps_device[EMB_INDEX].vnode = vnode;
-	vin_node_dev->vps_device[EMB_INDEX].max_ctx = VIO_MAX_STREAM;
+	vin_node_dev->vps_device[EMB_INDEX].max_ctx = VIN_CTX_MAXIMUM;
+	#ifndef HOBOT_MCU_CAMSYS
 	//vin_node_dev->vps_device[EMB_INDEX].iommu_dev = &vin_node_dev->pdev->dev;
-	vin_device_node_init_iommu_osdev(&vin_node_dev->vps_device[EMB_INDEX], vin_node_dev);
-#ifdef __QNX__
+	vin_node_dev->vps_device[EMB_INDEX].iommu_dev = &vin_node_dev->cim_dev->pdev->dev;
+	#endif
+	#ifdef __QNX__
 	vin_node_dev->vps_device[3].osdev.cdev.pool_attr.hi_water = 1U;
-#endif
+	#endif
 	snprintf(name, sizeof(name), "vin%d_emb", vin_node_dev->hw_id);
 	vio_register_device_node(name, &vin_node_dev->vps_device[3]);
 
@@ -965,12 +1035,14 @@ s32 vin_node_device_node_init(u8 hw_id)
 	vin_node_dev->vps_device[ROI_INDEX].ip_dev = vin_node_dev;
 	vin_node_dev->vps_device[ROI_INDEX].vid = VNODE_ID_CAP + (u8)VIN_ROI;
 	vin_node_dev->vps_device[ROI_INDEX].vnode = vnode;
-	vin_node_dev->vps_device[ROI_INDEX].max_ctx = VIO_MAX_STREAM;
+	vin_node_dev->vps_device[ROI_INDEX].max_ctx = VIN_CTX_MAXIMUM;
+	#ifndef HOBOT_MCU_CAMSYS
 	//vin_node_dev->vps_device[ROI_INDEX].iommu_dev = &vin_node_dev->pdev->dev;
-	vin_device_node_init_iommu_osdev(&vin_node_dev->vps_device[ROI_INDEX], vin_node_dev);
-#ifdef __QNX__
+	vin_node_dev->vps_device[ROI_INDEX].iommu_dev = &vin_node_dev->cim_dev->pdev->dev;
+	#endif
+	#ifdef __QNX__
 	vin_node_dev->vps_device[4].osdev.cdev.pool_attr.hi_water = 1U;
-#endif
+	#endif
 	snprintf(name, sizeof(name), "vin%d_roi", vin_node_dev->hw_id);
 	vio_register_device_node(name, &vin_node_dev->vps_device[4]);
 
@@ -1001,4 +1073,259 @@ void vin_node_device_node_deinit(u8 hw_id)
 	vio_info("hw_id %d %s done\n", hw_id, __func__);
 }
 EXPORT_SYMBOL(vin_node_device_node_deinit);
+/**
+ * @NO{S10E01C01}
+ * @ASIL{B}
+ * @brief: Vin_node driver detection registration function
+ * @retval 0: success
+ * @retval <0: fail
+ * @param[in] *pdev: platform_device
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+#ifdef HOBOT_MCU_CAMSYS
 
+#else
+#ifdef __linux__
+static s32 hobot_vin_node_probe(struct platform_device *pdev)
+{
+	s32 ret;
+	u32 i;
+	struct j6_vin_node_dev *vin_node;
+	struct device *dev;
+#ifdef CONFIG_OF
+	struct device_node *dnode;
+#endif
+
+	dev = &pdev->dev;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	vin_node = (struct j6_vin_node_dev *)devm_kzalloc(dev, sizeof(struct j6_vin_node_dev), GFP_KERNEL);
+	if (vin_node == NULL) {
+		dev_err(dev, "vin_node is NULL");
+		return -ENOMEM;
+	}
+
+#ifdef CONFIG_OF
+	dnode = dev->of_node;
+	ret = of_property_read_u32(dnode, "id", &vin_node->hw_id);
+	if (ret < 0) {
+		vio_err("id read is fail(%d)\n", ret);
+		devm_kfree(dev, (void *)vin_node);
+		return ret;
+	}
+#endif
+	vin_node->hw_id = vio_get_alias_id(vin_node->hw_id);
+
+	platform_set_drvdata(pdev, (void *)vin_node);
+	osal_mutex_init(&vin_node->mlock);  /*PRQA S 3334*/
+	osal_atomic_set(&vin_node->open_cnt, 0);
+
+	for (i = 0; i < (u32)VIN_MAX_DEVICES; i++) {
+		vin_node->vin_ops[i] = &g_vin_ops[vin_node->hw_id][i];
+	}
+	g_vin_node_dev[vin_node->hw_id] = vin_node;
+	vio_info("%s hw_id %d done\n", __func__, vin_node->hw_id);
+	dev_info(dev, "[FRT:D] %s(%d)\n", __func__, ret);
+	return 0;
+}
+
+/**
+ * @NO{S10E01C01}
+ * @ASIL{B}
+ * @brief: Vin_node driver removal function
+ * @retval 0: success
+ * @retval <0: fail
+ * @param[in] *pdev: platform_device
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static s32 hobot_vin_node_remove(struct platform_device *pdev)
+{
+	s32 ret = 0;
+	struct j6_vin_node_dev *vin_node;
+	struct device *dev;
+
+	if (pdev == NULL) {
+		vio_err("%s: pdev = NULL\n", __func__);
+		return -EFAULT;
+	}
+
+	dev = &pdev->dev;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	vin_node = (struct j6_vin_node_dev *)platform_get_drvdata(pdev);
+
+	devm_kfree(dev, (void *)vin_node);
+	dev_info(dev, "%s\n", __func__);
+	return ret;
+}
+
+
+/**
+ * @NO{S10E01C01}
+ * @ASIL{B}
+ * @brief vin_node sleep processing function
+ * @retval 0: success
+ * @param[in] *dev: device abstraction
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static int32_t hobot_vin_node_suspend(struct device *dev)
+{
+	vio_dbg("%s %d\n", __func__, __LINE__);
+	return 0;
+}
+
+/**
+ * @NO{S10E01C01}
+ * @ASIL{B}
+ * @brief Wake-up function of VIN_NODE
+ * @retval 0: success
+ * @param[in] *dev: device abstraction
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static int32_t hobot_vin_node_resume(struct device *dev)
+{
+	vio_dbg("%s %d\n", __func__, __LINE__);
+	return 0;
+}
+
+/**
+ * @NO{S10E01C01}
+ * @ASIL{B}
+ * @brief vin_node's runtime sleep processing function
+ * @retval 0: success
+ * @param[in] *dev: device abstraction
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static int32_t hobot_vin_node_runtime_suspend(struct device *dev)
+{
+	vio_dbg("%s %d\n", __func__, __LINE__);
+	return 0;
+}
+
+/**
+ * @NO{S10E01C01}
+ * @ASIL{B}
+ * @brief Wake-up runtime function of VIN_NODE
+ * @retval 0: success
+ * @param[in] *dev: device abstraction
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static int32_t hobot_vin_node_runtime_resume(struct device *dev)
+{
+	vio_dbg("%s %d\n", __func__, __LINE__);
+	return 0;
+}
+
+
+static const struct of_device_id hobot_vin_node_match[] = {
+	{
+		.compatible = "hobot,j6-vin_node",
+	},
+	{},
+};
+
+static const struct dev_pm_ops hobot_vin_node_pm_ops = {
+	.suspend = hobot_vin_node_suspend,
+	.resume = hobot_vin_node_resume,
+	.runtime_suspend = hobot_vin_node_runtime_suspend,
+	.runtime_resume = hobot_vin_node_runtime_resume,
+};
+
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+MODULE_DEVICE_TABLE(of, hobot_vin_node_match);
+
+static struct platform_driver hobot_vin_node_driver = {
+	.probe = hobot_vin_node_probe,
+	.remove = hobot_vin_node_remove,
+	.driver = {
+		.name = MODULE_NAME,
+		.owner = THIS_MODULE,
+		.pm = &hobot_vin_node_pm_ops,
+		.of_match_table = hobot_vin_node_match,
+	}
+};
+
+
+/**
+ * @NO{S10E01C01}
+ * @ASIL{B}
+ * @brief VIN_NODE driver initialization function
+ * @retval 0: success
+ * @retval <0: fail
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static int32_t __init hobot_vin_node_init(void)
+{
+	int32_t ret = platform_driver_register(&hobot_vin_node_driver);
+	if (ret != 0)
+		vio_err("J6 vin_node register failed: %d\n", ret);
+
+	return ret;
+}
+
+late_initcall(hobot_vin_node_init);  /*PRQA S 0605*/
+
+/**
+ * @NO{S10E01C01}
+ * @ASIL{B}
+ * @brief VIN_NODE driver exit function
+ * @retval None
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static void __exit hobot_vin_node_exit(void)
+{
+	platform_driver_unregister(&hobot_vin_node_driver);
+}
+
+module_exit(hobot_vin_node_exit); /*PRQA S 0605*/
+MODULE_AUTHOR("Wang Fenfen<fenfen.wang@horizon.com>");
+MODULE_DESCRIPTION("J6 VIN_NODE driver");
+MODULE_LICENSE("GPL");
+#endif /* __linux__ */
+#endif

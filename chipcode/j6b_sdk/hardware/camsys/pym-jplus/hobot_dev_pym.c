@@ -310,8 +310,8 @@ static s32 pym_video_streamoff(struct vio_video_ctx *vctx)
 		return ret;
 
 	vctx->event = VIO_FRAME_HUP;
-
 	osal_wake_up_poll(&vctx->done_wq);
+
 	return ret;
 }
 
@@ -431,14 +431,11 @@ static void pym_init_vdevice(struct j6_pym_dev *pym)
 		vdevice->vps_ops = &pym_vops;
 		vdevice->ip_dev = pym;
 		vdevice->vnode = pym->vnode;
-		vdevice->max_ctx = VIO_MAX_STREAM;
+		vdevice->max_ctx = PYM_CTX_MAXIMUM;
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason  SYSSW_V_11.6_02
 		vdevice->base_reg = (u64)pym->base_reg;
 		vdevice->iommu_dev = &pym->osdev.pdev->dev;
-#ifdef __linux__
-		vdevice->osdev.owner = THIS_MODULE; //FIXME, should'nt access osdev here
-#else
-#endif
+
 		if (i == PYM_SRC_DEV)
 			vdevice->vid = VNODE_ID_SRC;
 		else
@@ -473,7 +470,7 @@ s32 j6_pym_device_node_init(struct j6_pym_dev *pym)
 	vnode = pym->vnode;
 	pym->gtask.no_worker = 1;
 	osal_atomic_set(&pym->gtask.refcount, 0);
-	for (i = 0; i < VIO_MAX_STREAM; i++) {
+	for (i = 0; i < PYM_CTX_MAXIMUM; i++) {
 		src_subdev = &pym->subdev[i][PYM_SRC_DEV];
 		dst_subdev = &pym->subdev[i][PYM_CAP_DEV];
 		vnode[i].id = PYM_MODULE;
@@ -499,7 +496,9 @@ s32 j6_pym_device_node_init(struct j6_pym_dev *pym)
 	}
 
 	pym_init_vdevice(pym);
-#ifdef __QNX__
+#ifdef __linux__
+	pym->vps_device[0].osdev.owner = THIS_MODULE;
+#elif defined(__QNX__)
 	pym->vps_device[0].osdev.cdev.pool_attr.hi_water = 1U;
 #endif
 	snprintf(name, sizeof(name), "pym%d_src", pym->hw_id);
@@ -507,7 +506,9 @@ s32 j6_pym_device_node_init(struct j6_pym_dev *pym)
 	if (ret < 0)
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto err;
-#ifdef __QNX__
+#ifdef __linux__
+	pym->vps_device[1].osdev.owner = THIS_MODULE;
+#elif defined(__QNX__)
 	pym->vps_device[1].osdev.cdev.pool_attr.hi_water = 1U;
 #endif
 	snprintf(name, sizeof(name), "pym%d_cap", pym->hw_id);

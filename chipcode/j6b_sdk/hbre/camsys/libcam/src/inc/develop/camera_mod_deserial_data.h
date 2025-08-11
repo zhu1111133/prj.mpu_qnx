@@ -38,12 +38,35 @@ extern "C" {
 
 #define DES_LINK_MAP_CSI(v, l)	(((uint32_t)(v) >> (uint32_t)(((l) * (uint32_t)4) + (uint32_t)2)) & (uint32_t)0x3)
 #define DES_LINK_MAP_VC(v, l)	(((uint32_t)(v) >> ((uint32_t)(l) * (uint32_t)4)) & (uint32_t)0x3)
+/*
+ *	lane_mode layout
+ *	lane num BIT(0-1): 4lane -> 0, 1/2/3lane -> 1/2/3, default set 4lane
+ *	dphy sel BIT(2): dphy -> 1, default set from vcon attr
+ *	cphy sel BIT(4): cphy -> 1, default set from vcon attr
+ *	phy mode BIT(5-6): 2x4 -> 0, 4x2 -> 1, 1x4a_2x2 -> 2, 1x4b_2x2 -> 3
+ *	phy sel2 BIT(7): 0 -> dphy, 1 -> cphy
+ *	//phy_type2 != phy_type, phy_copy use pipeline copy
+ *	phy copy0 src BIT(8-9):   0-3 -> PHY0-3
+ *	phy copy0 dst BIT(10-11): 0-3 -> PHY0-3
+ *	phy copy1 src BIT(12-13): 0-3 -> PHY0-3
+ *	phy copy1 dst BIT(14-15): 0-3 -> PHY0-3
+ *	phy_con BIT(16): 1 superframe, 2x2 mode: pipi0(M)+1\pipi2(M)+3; 1x4 mode: pipi0(M)+1+2+3
+ *
+ */
+#define DES_LANE_MODE_CPHY_SET		(0x1U << 4U)
+#define DES_LANE_MODE_CP1_DST(v)	(((v) >> 14U) & 0x3U)
+#define DES_LANE_MODE_CP1_SRC(v)	(((v) >> 12U) & 0x3U)
+#define DES_LANE_MODE_CP0_DST(v)	(((v) >> 10U) & 0x3U)
+#define DES_LANE_MODE_CP0_SRC(v)	(((v) >> 8U) & 0x3U)
+#define DES_LANE_MODE_COPY(v)		(((((v) >> 8U) & 0xFFU) != 0) ? 1 : 0)
+#define DES_LANE_MODE_CPHY2(v)		(((v) >> 7U) & 0x1U)
+#define DES_LANE_MODE_MODE(v)		(((v) >> 5U) & 0x3U)
+#define DES_LANE_MODE_CPHY(v)		(((v) >> 4U) & 0x1U)
+#define DES_LANE_MODE_LANE(v)		(((v) >> 0U) & 0x3U)
 
-#define DES_LANE_MODE_CPHY_SET	(0x1U << 4U)
-#define DES_LANE_MODE_COPY(v)	(((v) >> 6U) & 0x1U)
-#define DES_LANE_MODE_MODE(v)	(((v) >> 5U) & 0x1U)
-#define DES_LANE_MODE_CPHY(v)	(((v) >> 4U) & 0x1U)
-#define DES_LANE_MODE_LANE(v)	(((v) >> 0U) & 0x3U)
+#define DES_LANE_MODE_PIPE_COPY(v)	((((((v) >> 8U) & 0xFFU) != 0)) && \
+						DES_LANE_MODE_CPHY2(v) != DES_LANE_MODE_CPHY(v) \
+						 ? 1 : 0)
 /* get phy lane num to use by lane_mode:
  * cphy lane: 0->default:DES_CPHY_LANE_MAX, 1/2/3
  * dphy lane: 0->default:2x4mode=4,4x2mode=2, 1/2/3
@@ -52,7 +75,7 @@ extern "C" {
 		((DES_LANE_MODE_CPHY(v) != 0U) ? \
 			((DES_LANE_MODE_LANE(v) != 0U) ? DES_LANE_MODE_LANE(v) : (uint32_t)DES_CPHY_LANE_MAX) : \
 			((DES_LANE_MODE_LANE(v) != 0U) ? DES_LANE_MODE_LANE(v) : \
-			 (DES_LANE_MODE_MODE(v) != 0U) ? 2U : 4U))
+			 (DES_LANE_MODE_MODE(v) == 1U) ? 2U : 4U))
 
 #ifdef CAM_CONFIG_INFO_LEGACY_COMPATIBLE
 #define GPIO_NUMBER 6
@@ -81,6 +104,7 @@ typedef struct deserial_info_s {
 	uint32_t lane_speed; /* 0:default,n:n*100Mbps */
 	uint32_t deserial_csi[DES_CSI_NUM_MAX];
 #ifdef CAM_CONFIG_INFO_LEGACY_COMPATIBLE
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 	uint32_t gpio_num;
 	int32_t gpio_pin[GPIO_NUMBER];
 	int32_t gpio_level[GPIO_NUMBER];
@@ -107,12 +131,14 @@ typedef struct deserial_info_s {
 	int32_t des_devfd;
 	int8_t data_info_inited;
 	int8_t user_streaming;
-	int8_t reserved8[2];
+	uint8_t opt_mode;
+	int8_t reserved8[1];
 	int32_t gpio_enable;
 	int32_t gpio_levels;
 	int32_t reset_delay;
 	void *poc_info;
-	uint32_t reserved[10];
+	uint32_t reserved[8];
+	void *deserial_param_root;
 } deserial_info_t;
 
 #define TRIG_PIN(d, i)		(d->deserial_gpio[TRIG_GPIOARR_INDEX+(i)])

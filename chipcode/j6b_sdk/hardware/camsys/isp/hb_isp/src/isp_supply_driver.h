@@ -63,5 +63,9 @@ extern int32_t isp_proc_deinit(uint32_t hw_id);
 extern void isp_ipi_lost_fe_state(struct vio_node *vnode);
 extern HB_BOOL isp_get_start_status(uint32_t flow_id);
 extern void isp_cim_trans_raw_frameid(struct vio_node *vnode);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+extern int32_t isp_switch_crossbar(struct vio_node *vnode, uint32_t switch_slot);
+extern void switch_crossbar(uint32_t hw_id, uint32_t switch_slot);
+#endif
 
 #endif

@@ -122,12 +122,15 @@ int32_t isp_algo_gamma_param_record_update(uint32_t hw_id, uint32_t slot_id, alg
 int32_t isp_algo_param_acquire(uint32_t hw_id, uint32_t slot_id, algo_register_param_t *ptr);
 
 int32_t isp_general_dynamic_gamma_update(cmos_fsm_ptr_t p_fsm);
+int32_t isp_general_dynamic_gtm_lut_update(cmos_fsm_ptr_t p_fsm);
 int32_t isp_general_dynamic_iridix_lut_update(cmos_fsm_ptr_t p_fsm);
-int32_t isp_tuning_param_change(cmos_fsm_ptr_t p_fsm);
 int32_t isp_lsc_temper_threshold_update(mesh_shading_fsm_ptr_t p_fsm);
 int32_t isp_ccm_temper_threshold_update(AWB_fsm_t *p_fsm);
 int32_t isp_ccm_light_source_update(AWB_fsm_t *p_fsm, uint32_t dark_flag);
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+int32_t isp_tuning_param_change(cmos_fsm_ptr_t p_fsm);
 int32_t isp_ir_remove_ratio_ctrl(AWB_fsm_t *p_fsm);
+#endif
 
 typedef struct isp_bypass_param_s {
 	uint32_t bypass_ge;
@@ -165,5 +168,8 @@ extern void isp_reg_show(uint32_t hw_id, uint32_t slot_id, uint32_t reg_addr);
 extern int32_t isp_calib_flag_init(uint32_t hw_id, uint32_t slot_id);
 extern void isp_calib_flag_set(uint32_t hw_id, uint32_t slot_id, uint32_t id);
 extern int32_t isp_calib_flag_check_clear(uint32_t hw_id, uint32_t slot_id, uint32_t id);
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+void isp_calib_reload_all(acamera_isp_ctx_ptr_t acamera_isp_ctx_ptr);
+#endif
 
 #endif /* __CALIB_CHARDEV_H__ */

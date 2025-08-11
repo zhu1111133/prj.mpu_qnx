@@ -1,3 +1,0 @@
-# extra.mk
-EXTRA_SRCVPATH += $(PROJECT_ROOT)/src
-EXTRA_INCVPATH += $(PROJECT_ROOT)/include

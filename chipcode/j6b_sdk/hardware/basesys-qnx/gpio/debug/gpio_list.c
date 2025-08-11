@@ -39,6 +39,7 @@ struct gpio_group {
     uint32_t max_num;      // GPIO 最大编号
 };
 
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 static struct gpio_group g_gpio_group[] = {
     {
@@ -79,6 +80,38 @@ static struct gpio_group g_gpio_group[] = {
     },
 
 };
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+static struct gpio_group g_gpio_group[] = {
+    {
+        .name = "peri0",
+        .base = 0x2500a000,
+        .mux_base = 0x25009060,
+        .cfg_base = 0x25008010,
+        .pwr_base = 0x25009040,
+        .base_num = 480,
+        .max_num = 511,
+    },
+        {
+        .name = "peri1",
+        .base = 0x2500b000,
+        .mux_base = 0x250090e0,
+        .cfg_base = 0x25008090,
+        .pwr_base = 0x25009040,
+        .base_num = 457,
+        .max_num = 479,
+    },
+        {
+        .name = "camsys",
+        .base = 0x24063000,
+        .mux_base = 0x24060060,
+        .cfg_base = 0x24061010,
+        .pwr_base = 0x24061040,
+        .base_num = 449,
+        .max_num = 456,
+    },
+};
+#endif
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 static uint32_t read_one_bit(uintptr_t addr, uint32_t bit_index)
@@ -194,6 +227,7 @@ iounmap:
     osal_iounmap((void *)pwr_map);
 }
 
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 static int32_t gpio_get_irq_value(uint gpio_num) {
     uint32_t offset;
 

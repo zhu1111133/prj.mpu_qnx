@@ -8,7 +8,6 @@
 #include <stdint.h>
 #include "osal.h"
 #include "util.h"
-#include "bug.h"
 #include "mm_types.h"
 
 

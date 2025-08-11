@@ -57,8 +57,8 @@ static int32_t check_shm_cfg(const struct ipc_instance_info *cfg, int32_t instan
 		pr_shminfo_err_log(cfg, instance);
 		return -EINVAL;
 	}
-#elif defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
-	if (instance >= BPU_INSTANCE) {
+#elif defined(IPC_LINUX_KERNEL) || defined(__QNX__)
+	if (ipc_os_check_bpuins(instance)) {
 		if (or_shm_cfg(cfg) && (!and_shm_cfg(cfg))) {
 			pr_shminfo_err_log(cfg, instance);
 			return -EINVAL;
@@ -207,6 +207,7 @@ static int32_t open_check_param(int32_t instance, const struct ipc_instance_cfg 
 
 	return 0;
 }
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_ipc_open_instance(int32_t instance, const struct ipc_instance_cfg *cfg)
 {
@@ -287,6 +288,7 @@ int32_t  hb_ipc_acquire_buf(int32_t instance, int32_t chan_id, uint64_t size, ui
 
 	return 0;
 }
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_ipc_release_buf(int32_t instance, int32_t chan_id, const uint8_t *buf)
 {
@@ -318,6 +320,7 @@ int32_t hb_ipc_release_buf(int32_t instance, int32_t chan_id, const uint8_t *buf
 
 	return 0;
 }
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_ipc_send(int32_t instance, int32_t chan_id, uint8_t *buf, uint64_t size)
 {
@@ -348,6 +351,7 @@ int32_t hb_ipc_send(int32_t instance, int32_t chan_id, uint8_t *buf, uint64_t si
 
 	return 0;
 }
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_ipc_is_remote_ready(int32_t instance)
 {
@@ -364,17 +368,16 @@ int32_t hb_ipc_is_remote_ready(int32_t instance)
 	if (err == -EAGAIN) {
 		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 		ipc_dbg("instance %d no ready\n", instance);
+	} else if (err != 0) {
+		ipc_err("instance %d is invalid\n", instance);
 	} else {
-		if (err != 0) {
-			ipc_err("instance %d is invalid\n", instance);
-		} else {
-			//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
-			ipc_dbg("instance %d is ready\n", instance);
-		}
+		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+		ipc_dbg("instance %d is ready\n", instance);
 	}
 
 	return err;
 }
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_ipc_poll_instance(int32_t instance)
 {

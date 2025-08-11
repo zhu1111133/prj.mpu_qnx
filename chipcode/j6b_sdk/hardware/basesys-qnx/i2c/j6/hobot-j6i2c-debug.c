@@ -20,6 +20,7 @@
 
 
 #include <hobot-j6i2c-debug.h>
+#include <hobot-j6i2c-buslock.h>
 
 #define I2C_REGS_BUFSIZE	       (1024UL)
 #define I2C_DUMP_BUFSIZE	       (256UL)
@@ -750,6 +751,105 @@ static const struct file_operations hobot_j6i2c_whitelist_ops = {
     //.llseek     = default_llseek,
 };
 
+#ifdef CONFIG_I2C_BUSLOCK
+
+/**
+ * hobot_j6i2c_get_buslock
+ */
+static ssize_t hobot_j6i2c_get_buslock(struct file *file_,
+		char __user *user_buf, size_t count, loff_t *ppos)
+{
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	hobot_j6i2c_t *dev = (hobot_j6i2c_t *)file_->private_data;
+	struct i2clock_cdev * lock_cdev = dev->lock_cdev;
+	FILE* fp;
+	char *buf;
+	char *pname = NULL;
+	char proc_file_path[50];
+	char line[50];
+	size_t len = 0;
+	ssize_t ret;
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	buf = (char *)osal_calloc(I2C_TMPBUF_SIZE, 1);
+	if (buf == NULL) {
+		dev_err(dev, "failed to allocate memory\n");
+		return 0;
+	}
+	memset(buf, 0, I2C_TMPBUF_SIZE);
+
+	if(lock_cdev->client_pid == 0 && lock_cdev->client_tid == 0) {
+		len = (size_t)snprintf(&buf[len], I2C_TMPBUF_SIZE, "NO thread lock i2c bus%d\n",
+				dev->bus_num);
+	} else {
+		sprintf(proc_file_path, "/proc/%d/exefile", lock_cdev->client_pid);
+		fp = fopen(proc_file_path, "r");
+		if (fp == NULL) {
+			len = (size_t)snprintf(&buf[len], I2C_TMPBUF_SIZE, "i2cbuslock by process pid %d tid %d\n",
+					lock_cdev->client_pid, lock_cdev->client_tid);
+		} else {
+			if (fgets(line, (int32_t)sizeof(line), fp) != NULL) {
+				//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+				pname = strrchr(line, (int32_t)'/') + 1;
+				len = (size_t)snprintf(&buf[len], I2C_TMPBUF_SIZE, "i2cbuslock by %s, pid %d tid %d\n",
+						pname, lock_cdev->client_pid, lock_cdev->client_tid);
+			} else {
+				len = (size_t)snprintf(&buf[len], I2C_TMPBUF_SIZE, "i2cbuslock by process pid %d tid %d\n",
+						lock_cdev->client_pid, lock_cdev->client_tid);
+			}
+			fclose(fp);
+		}
+	}
+	ret = simple_read_from_buffer((void *)user_buf, count, ppos, (const void *)buf, len);
+	osal_free((void *)buf);
+	return ret;
+}
+/**
+ * hobot_j6i2c_set_buslock
+ */
+static ssize_t hobot_j6i2c_set_buslock(struct file *file_,
+		const char __user *user_buf, size_t len, loff_t *ppos)
+{
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	hobot_j6i2c_t *dev = (hobot_j6i2c_t *)file_->private_data;
+	struct i2clock_cdev * lock_cdev = dev->lock_cdev;
+	int32_t ret = (int32_t)len;
+	char *lock_opt;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	lock_opt = osal_calloc(len, 1);
+	if (lock_opt == NULL) {
+		dev_err(dev, "failed to allocate memory!\n");
+		ret = -ENOMEM;
+		return ret;
+	}
+	if (osal_copy_to_app(lock_opt, user_buf, len)) {
+		ret = -EFAULT;
+		osal_free(lock_opt);
+		return ret;
+	}
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	*(lock_opt + len-(size_t)1) = '\0';
+	if ((strncmp(lock_opt, "unlock", len-(size_t)1) == 0) && (*lock_opt != '\0')) {
+		lock_cdev->client_pid = 0;
+		lock_cdev->client_tid = 0;
+		pr_info("unlock i2c bus%d\n",dev->bus_num);
+	} else {
+		pr_info("not support option :%s\n", lock_opt);
+	}
+	osal_free(lock_opt);
+	return ret;
+}
+
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+static const struct file_operations hobot_j6i2c_buslock_ops = {
+	.owner      = THIS_MODULE,
+	.open       = simple_open,
+	.read       = hobot_j6i2c_get_buslock,
+	.write      = hobot_j6i2c_set_buslock,
+	//.llseek     = default_llseek,
+};
+#endif
+
 static bool hobot_j6i2c_debugfs_init_check(struct dentry  **file_,hobot_j6i2c_t *dev,const char * format,
 		const struct file_operations *fops,int32_t *ret){
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_1
@@ -820,7 +920,12 @@ int32_t hobot_j6i2c_debugfs_init(hobot_j6i2c_t *dev)
 		goto err;
 	}
 
-
+#ifdef CONFIG_I2C_BUSLOCK
+	if(hobot_j6i2c_debugfs_init_check(&file_,dev,"buslock",&hobot_j6i2c_buslock_ops,&ret)){
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err;
+	}
+#endif
 
 	return 0;
 

@@ -31,6 +31,7 @@ typedef struct {
 
 typedef struct {
 	Int32 instIdx;
+	ComponentImpl *component;
 	JpgDecHandle handle;
 	JpgDecConfig decConfig;
 	JpgDecOpenParam decOpenParam;
@@ -67,40 +68,42 @@ static Component JpgDecCreateDecoder(ComponentImpl *com,
 {
 	JpgDecDecoderCtx *ctx;
 	JpgRet ret;
+	Uint32 coreIdx = (Uint32)com->coreIdx;
 
 	if (componentParam == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL componentParam.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL componentParam.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return NULL;
 	}
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	ctx = (JpgDecDecoderCtx *)osal_malloc(sizeof(JpgDecDecoderCtx));
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d Fail to allocate JpgDecDecoderCtx.\n", FILE_TAG, com->instIdx);
+		JLOG(ERR, "%s[core%02d]%02d Fail to allocate JpgDecDecoderCtx.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return NULL;
 	}
 
-	ret = JPU_Init();
+	ret = JPU_Init(coreIdx);
 	if ((ret != JPG_RET_SUCCESS) && (ret != JPG_RET_CALLED_BEFORE)) {
-		JLOG(ERR, "%s%02d JPU_Init failed(ret=0x%x)!\n", FILE_TAG, com->instIdx, ret);
+		JLOG(ERR, "%s[core%02d]%02d JPU_Init failed(ret=0x%x)!\n", FILE_TAG, com->coreIdx, com->instIdx, ret);
 		osal_free(ctx);
 		return NULL;
 	}
 
-	JPU_GetVersionInfo(&ctx->productInfo.apiVersion,
+	JPU_GetVersionInfo(coreIdx,
+				&ctx->productInfo.apiVersion,
 				&ctx->productInfo.hwRevision,
 				&ctx->productInfo.hwProductId);
 
-	JLOG(INFO, "%s%02d JPU Version api_version(0x%x), "
-			"hw_revision(0x%x), hw_product_id(0x%x)\n", FILE_TAG, ctx->instIdx,
+	JLOG(INFO, "%s[core%02d]%02d JPU Version api_version(0x%x), "
+			"hw_revision(0x%x), hw_product_id(0x%x)\n", FILE_TAG, com->coreIdx, com->instIdx,
 			ctx->productInfo.apiVersion, ctx->productInfo.hwRevision,
 			ctx->productInfo.hwProductId);
 
 	if (ctx->productInfo.hwProductId != (uint32_t)PRODUCT_ID_CODAJ12) {
-		JLOG(ERR, "%s%02d Error JPU hw_product_id(0x%x), expect(0x%x).\n",
-			FILE_TAG, ctx->instIdx, ctx->productInfo.hwProductId, PRODUCT_ID_CODAJ12);
-		JPU_DeInit();
+		JLOG(ERR, "%s[core%02d]%02d Error JPU hw_product_id(0x%x), expect(0x%x).\n",
+			FILE_TAG, com->coreIdx, com->instIdx, ctx->productInfo.hwProductId, PRODUCT_ID_CODAJ12);
+		JPU_DeInit(coreIdx);
 		osal_free(ctx);
 		return NULL;
 	}
@@ -111,13 +114,14 @@ static Component JpgDecCreateDecoder(ComponentImpl *com,
 	ctx->decOpenParam = componentParam->jpgDecOpenParam;
 	ctx->state = JPG_DEC_STATE_NONE;
 	ctx->instIdx = com->instIdx;
+	ctx->component = com;
 
 	com->context = ctx;
 	com->numSinkPortQueue = ctx->decConfig.frameBufCount;
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	com->debugLevel = componentParam->jpgDecOpenParam.debug;
 
-	JLOG(TRACE, "%s%02d Success to create %s.\n", FILE_TAG, ctx->instIdx, com->name);
+	JLOG(TRACE, "%s[core%02d]%02d Success to create %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 
 	return (Component)com;
 }
@@ -133,14 +137,14 @@ static CNMComponentParamRet JpgDecGetParamDecoder(ComponentImpl * from,
 	JpgDecInitialInfo ** initial;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
 	if (data == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
@@ -167,7 +171,7 @@ static CNMComponentParamRet JpgDecGetParamDecoder(ComponentImpl * from,
 		*initial = &ctx->initialInfo;
 		break;
 	default:
-		JLOG(INFO, "%s%02d CommandType not support:%d\n", FILE_TAG, ctx->instIdx, commandType);
+		JLOG(INFO, "%s[core%02d]%02d CommandType not support:%d\n", FILE_TAG, com->coreIdx, com->instIdx, commandType);
 		ret = CNM_COMPONENT_PARAM_NOT_FOUND;
 		break;
 	}
@@ -196,21 +200,21 @@ static BOOL JpgDecPrepareDecoder(ComponentImpl *com, BOOL *done)
 	JpgDecDecoderCtx *ctx = (JpgDecDecoderCtx *)com->context;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (done == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL done.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL done.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
 	*done = TRUE;
 	ctx->state = JPG_DEC_STATE_OPEN_DECODER;
 
-	JLOG(TRACE, "%s%02d Success to prepare %s.\n", FILE_TAG, ctx->instIdx, com->name);
+	JLOG(TRACE, "%s[core%02d]%02d Success to prepare %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 
 	return TRUE;
 }
@@ -242,16 +246,16 @@ static BOOL registerFrameBuffers(ComponentImpl * com)
 
 	ctx->decOutQ = Queue_Create(ctx->paramFb.num, (uint32_t)sizeof(JPG_FRAME_BUF));
 	if (ctx->decOutQ == NULL) {
-		JLOG(ERR, "%s%02d Fail to create decoder output queue.\n", FILE_TAG, com->instIdx);
+		JLOG(ERR, "%s[core%02d]%02d Fail to create decoder output queue.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		ctx->errCode = JPG_RET_INSUFFICIENT_RESOURCE;
 		return FALSE;
 	}
 
-	ret = JPU_DecRegisterFrameBuffer(ctx->handle, ctx->paramFb.fb,
+	ret = JPU_DecRegisterFrameBuffer((Uint32)com->coreIdx, ctx->handle, ctx->paramFb.fb,
 			(Int32)ctx->paramFb.num, (Int32)ctx->paramFb.stride);
 	if (ret != JPG_RET_SUCCESS) {
-		JLOG(ERR, "%s%02d Fail to register decoder frame buffer(ret=%d).\n",
-			FILE_TAG, ctx->instIdx, ret);
+		JLOG(ERR, "%s[core%02d]%02d Fail to register decoder frame buffer(ret=%d).\n",
+			FILE_TAG, com->coreIdx, com->instIdx, ret);
 		Queue_Destroy(ctx->decOutQ);
 		ctx->errCode = ret;
 		return FALSE;
@@ -273,7 +277,7 @@ static BOOL registerFrameBuffers(ComponentImpl * com)
 static Int32 getMapDecIdx(JpgDecDecoderCtx *ctx, PortContainerES *in, Uint32 *idx)
 {
 	Int32 i = 0;
-
+	ComponentImpl *com = (ComponentImpl *)ctx->component;
 	/* check buffer in map array */
 	for (i = 0; i < MAXMAPENCNUM; i++) {
 		if (ctx->mapDec[i].addr.phys_addr == in->buf.phys_addr) {
@@ -288,8 +292,8 @@ static Int32 getMapDecIdx(JpgDecDecoderCtx *ctx, PortContainerES *in, Uint32 *id
 			return 0;
 		}
 	}
-	VLOG(ERR, "%s%02d <%s:%d> Fail to get map idx!\n",
-		FILE_TAG, ctx->handle->instIndex, __FUNCTION__, __LINE__);
+	VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to get map idx!\n",
+		FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 	return -1;
 }
 
@@ -298,7 +302,8 @@ static JpgRet mapInPhysAddr(JpgDecDecoderCtx *ctx, PortContainerES *in)
 {
 	JpgRet ret;
 	hb_jpu_ion_phys_map_t map = {0, };
-	Int32 instIdx = ctx->handle->instIndex;
+	Int32 instIdx = ctx->component->instIdx;
+	Int32 coreIdx = ctx->component->coreIdx;
 	Uint32 idx = 0U;
 	Int32 rets = getMapDecIdx(ctx, in, &idx);
 	if (rets != 0) {
@@ -311,10 +316,10 @@ static JpgRet mapInPhysAddr(JpgDecDecoderCtx *ctx, PortContainerES *in)
 		} else {
 			map.phys_addr = in->buf.phys_addr;
 			map.size = in->buf.size;
-			ret = JPU_MapIONPhys(instIdx, &map);
+			ret = JPU_MapIONPhys((Uint32)coreIdx, instIdx, &map);
 			if (ret != JPG_RET_SUCCESS) {
-				JLOG(ERR, "%s%02d Fail to map phys=0x%llx, size=%d.\n",
-					FILE_TAG, instIdx, map.phys_addr, map.size);
+				JLOG(ERR, "%s[core%02d]%02d Fail to map phys=0x%llx, size=%d.\n",
+					FILE_TAG, coreIdx, instIdx, map.phys_addr, map.size);
 				return ret;
 			}
 			in->buf.iova = map.iova;
@@ -335,8 +340,8 @@ static JpgRet mapInPhysAddr(JpgDecDecoderCtx *ctx, PortContainerES *in)
 		map.iova = in->buf.iova;
 		map.size = in->buf.size;
 		if (JPU_UnmapIONPhys(instIdx, &map) != JPG_RET_SUCCESS) {
-			JLOG(ERR, "%s%02d Fail to unmap phys=0x%llx, iova=0x%llx, size=%d.\n",
-				FILE_TAG, instIdx, map.phys_addr, map.iova, map.size);
+			JLOG(ERR, "%s[core%02d]%02d Fail to unmap phys=0x%llx, iova=0x%llx, size=%d.\n",
+				FILE_TAG, coreIdx, instIdx, map.phys_addr, map.iova, map.size);
 		}
 		in->buf.iova = 0;
 	}
@@ -346,7 +351,8 @@ static void unmapInAllPhysAddr(JpgDecDecoderCtx *ctx)
 {
 	Int32 idx;
 	hb_jpu_ion_phys_map_t *map = NULL;
-	Int32 instIdx = ctx->instIdx;
+	Int32 instIdx = ctx->component->instIdx;
+	Int32 coreIdx = ctx->component->coreIdx;
 	if (!ctx->decConfig.externalBitstreamBuffer) {
 		return ;
 	}
@@ -355,9 +361,9 @@ static void unmapInAllPhysAddr(JpgDecDecoderCtx *ctx)
 			continue;
 		}
 		map = &ctx->mapDec[idx].addr;
-		if ((int32_t)JPU_UnmapIONPhys(instIdx, map) < 0) {
-			VLOG(ERR, "%s%02d Fail to unmap phys=0x%llx, iova=0x%llx, size=%d.\n",
-				FILE_TAG, instIdx, map->phys_addr, map->iova, map->size);
+		if ((int32_t)JPU_UnmapIONPhys((Uint32)coreIdx, instIdx, map) < 0) {
+			VLOG(ERR, "%s[core%02d]%02d Fail to unmap phys=0x%llx, iova=0x%llx, size=%d.\n",
+				FILE_TAG, coreIdx, instIdx, map->phys_addr, map->iova, map->size);
 		}
 		ctx->mapDec[idx].hasMap = FALSE;
 		osal_memset(map, 0, sizeof(*map));
@@ -447,7 +453,7 @@ static JpgRet processLastInputStream(ComponentImpl *com, PortContainerES *in,
 	out->buf = *outBuf;
 	ctx->numDecoded++;
 	com->terminate = TRUE;
-	DisplayJpgDecodedInformation(ctx->handle, ctx->numDecoded,
+	DisplayJpgDecodedInformation((Uint32)com->coreIdx, ctx->handle, ctx->numDecoded,
 		&out->decInfo, in->srcBsIndex);
 	ComponentSetParameter(com, com->sinkPort.connectedComponent,
 		SET_PARAM_JPEG_DISP_FLAG, &out->buf.Index);
@@ -455,8 +461,8 @@ static JpgRet processLastInputStream(ComponentImpl *com, PortContainerES *in,
 	lsnpPicDone.jpgOutput = &out->decInfo;
 	ComponentNotifyListeners(com, COMPONENT_EVENT_DEC_GET_OUTPUT_INFO, (void *)&lsnpPicDone);
 
-	JLOG(INFO, "%s%02d Component %s gets the last stream(in size = 0).\n",
-		FILE_TAG, ctx->instIdx, com->name);
+	JLOG(INFO, "%s[core%02d]%02d Component %s gets the last stream(in size = 0).\n",
+		FILE_TAG, com->coreIdx, com->instIdx, com->name);
 
 	return JPG_RET_SUCCESS;
 }
@@ -482,7 +488,7 @@ static JpgRet processDecodedStream(ComponentImpl *com, PortContainerES *in,
 		if ((ctx->paramFb.backFb != NULL) &&
 			(ctx->paramFb.backFb->vbY.phys_addr != 0U) &&
 			(outBuf->vbY.virt_addr != 0U)) {
-			StoreYuvImageBurstFormat_V20(
+			StoreYuvImageBurstFormat_V20((Uint32)com->coreIdx,
 				(int32_t)ctx->paramFb.backFb->strideC,
 				//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 				(Uint8 *)outBuf->vbY.virt_addr,
@@ -510,7 +516,7 @@ static JpgRet processDecodedStream(ComponentImpl *com, PortContainerES *in,
 	out->last = ctx->last;
 	out->pts = in->pts;
 	ctx->numDecoded++;
-	DisplayJpgDecodedInformation(ctx->handle, ctx->numDecoded,
+	DisplayJpgDecodedInformation((Uint32)com->coreIdx, ctx->handle, ctx->numDecoded,
 		&out->decInfo, in->srcBsIndex);
 	ComponentSetParameter(com, com->sinkPort.connectedComponent,
 			SET_PARAM_JPEG_DISP_FLAG, &out->buf.Index);
@@ -519,8 +525,8 @@ static JpgRet processDecodedStream(ComponentImpl *com, PortContainerES *in,
 	ComponentNotifyListeners(com, COMPONENT_EVENT_DEC_GET_OUTPUT_INFO, (void *)&lsnpPicDone);
 
 	if (out->last) {
-		JLOG(INFO, "%s%02d Component %s gets the last stream(EOS).\n",
-			 FILE_TAG, ctx->instIdx, com->name);
+		JLOG(INFO, "%s[core%02d]%02d Component %s gets the last stream(EOS).\n",
+			 FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		com->terminate = TRUE;
 	}
 
@@ -544,6 +550,7 @@ static JpgRet decodeJpg(ComponentImpl *com, PortContainerES *in,
 	JpgDecDecoderCtx *ctx = (JpgDecDecoderCtx *)com->context;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	MCTaskContext *taskCtx = (MCTaskContext *) com->taskCtx;
+	Uint32 coreIdx = (Uint32)com->coreIdx;
 	JpgDecParam decParam = {0, };
 	JpgDecOutputInfo decOutputInfo;
 	CNMComListenerStartDecOneFrame lsnpPicStart = {0, };
@@ -554,8 +561,8 @@ static JpgRet decodeJpg(ComponentImpl *com, PortContainerES *in,
 	JPG_FRAME_BUF *outBuf = NULL;
 
 	if (taskCtx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL taskCtx.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL taskCtx.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		com->terminate = TRUE;
 		return JPG_RET_FAILURE;
 	}
@@ -580,7 +587,7 @@ static JpgRet decodeJpg(ComponentImpl *com, PortContainerES *in,
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 		outBuf = (JPG_FRAME_BUF *) Queue_Peek(ctx->decOutQ);
 	} else {
-		JLOG(ERR, "%s%02d No available output buffer.\n", FILE_TAG, ctx->instIdx);
+		JLOG(ERR, "%s[core%02d]%02d No available output buffer.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return JPG_RET_SUCCESS;
 	}
 
@@ -599,7 +606,7 @@ static JpgRet decodeJpg(ComponentImpl *com, PortContainerES *in,
 	// do decoding
 	if (doDecode) {
 		ctx->stateDoing = TRUE;
-		JPU_DecUpdateBitstreamBuffer(ctx->handle, (int32_t)in->size);
+		JPU_DecUpdateBitstreamBuffer(coreIdx, ctx->handle, (int32_t)in->size);
 		if ((ctx->paramFb.backFb != NULL) && (ctx->paramFb.backFb->vbY.phys_addr != 0U)) {
 			decParam.fbBuf = ctx->paramFb.backFb;
 		} else {
@@ -620,15 +627,15 @@ static JpgRet decodeJpg(ComponentImpl *com, PortContainerES *in,
 			decParam.tc_co_val  =  20000000;
 			// dma can not over this value in normal case.
 			decParam.dma_co_val =  1000000;
-			JLOG(INFO, "Target Cycle Cnt !!! \n");
-			JLOG(INFO, "Picture : %lu, TC : %lu, DMA : %lu \n", decParam.pic_co_val, decParam.tc_co_val, decParam.dma_co_val);
+			JLOG(VERBOSE, "Target Cycle Cnt !!! \n");
+			JLOG(VERBOSE, "Picture : %lu, TC : %lu, DMA : %lu \n", decParam.pic_co_val, decParam.tc_co_val, decParam.dma_co_val);
 		}
-		ret = JPU_DecStartOneFrame(ctx->handle, &decParam);
+		ret = JPU_DecStartOneFrame(coreIdx, ctx->handle, &decParam);
 		if ((ret != JPG_RET_SUCCESS) && (ret != JPG_RET_EOS)) {
 			ctx->stateDoing = FALSE;
 			if (ret != JPG_RET_SEQ_CHANGE) {
-				JLOG(INFO, "%s%02d JPU_DecStartOneFrame failed(ret=%d)!\n",
-					FILE_TAG, ctx->instIdx, ret);
+				JLOG(INFO, "%s[core%02d]%02d JPU_DecStartOneFrame failed(ret=%d)!\n",
+					FILE_TAG, com->coreIdx, com->instIdx, ret);
 				ctx->errCode = ret;
 			} else {
 				in->reuse = TRUE;
@@ -639,7 +646,7 @@ static JpgRet decodeJpg(ComponentImpl *com, PortContainerES *in,
 		lsnpPicStart.jpgHandle = ctx->handle;
 		ComponentNotifyListeners(com, COMPONENT_EVENT_DEC_START_ONE_FRAME, (void *)&lsnpPicStart);
 		if (ret == JPG_RET_EOS) {
-			JPU_DecGetOutputInfo(ctx->handle, &decOutputInfo);
+			JPU_DecGetOutputInfo(coreIdx, ctx->handle, &decOutputInfo);
 			ctx->stateDoing = FALSE;
 			//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
 			return processDecodedStream(com, in, out, outBuf, &decOutputInfo);
@@ -650,12 +657,12 @@ static JpgRet decodeJpg(ComponentImpl *com, PortContainerES *in,
 		ctx->startTimeout = osal_gettime();
 	}
 	/* wait for interrupt */
-	int_reason = JPU_WaitInterrupt(ctx->handle, JPU_INTERRUPT_TIMEOUT_MS);
+	int_reason = JPU_WaitInterrupt(coreIdx, ctx->handle, JPU_INTERRUPT_TIMEOUT_MS);
 	if (int_reason == -1) {
 		Uint64 currentTimeout = osal_gettime();
 		if ((currentTimeout - ctx->startTimeout) > JPU_DEC_TIMEOUT) {
-			JLOG(ERR, "%s%02d <<%s:%d>> StartTimeout(%lld) currentTime(%lld) diff(%lld)\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, ctx->startTimeout,
+			JLOG(ERR, "%s[core%02d]%02d <<%s:%d>> StartTimeout(%lld) currentTime(%lld) diff(%lld)\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, ctx->startTimeout,
 				currentTimeout, (currentTimeout - ctx->startTimeout));
 			ret = JPG_RET_FAILURE;
 		}
@@ -665,7 +672,7 @@ static JpgRet decodeJpg(ComponentImpl *com, PortContainerES *in,
 			ctx->startTimeout = 0ULL;
 		}
 		if (ret != JPG_RET_SUCCESS) {
-			JPU_DecGetOutputInfo(ctx->handle, &decOutputInfo);
+			JPU_DecGetOutputInfo(coreIdx, ctx->handle, &decOutputInfo);
 			ctx->stateDoing = FALSE;
 		}
 		return ret;
@@ -674,20 +681,20 @@ static JpgRet decodeJpg(ComponentImpl *com, PortContainerES *in,
 	ctx->startTimeout = 0ULL;
 
 	if (int_reason == -2) {
-		JLOG(WARN, "%s%02d Interrupt occured. but this interrupt is not for my instance.\n",
-			FILE_TAG, ctx->instIdx);
+		JLOG(ERR, "%s[core%02d]%02d Interrupt occured. but this interrupt is not for my instance.\n",
+			FILE_TAG, com->coreIdx, com->instIdx);
 		in->reuse = TRUE;
 		out->reuse = TRUE;
 		// just wait next interrupt
 		return JPG_RET_SUCCESS;
 	}
 	if ((uint32_t)int_reason & (1U << INT_JPU_BIT_BUF_EMPTY)) {
-		JLOG(INFO, "%s%02d INT_JPU_BIT_BUF_EMPTY interrupt issued INSTANCE %d.\n",
-			FILE_TAG, ctx->instIdx, ctx->handle->instIndex);
+		JLOG(INFO, "%s[core%02d]%02d INT_JPU_BIT_BUF_EMPTY interrupt issued INSTANCE %d.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, ctx->handle->instIndex);
 		if (ctx->decConfig.feedingMode == FEEDING_METHOD_FRAME_SIZE) {
-			JPU_DecUpdateBitstreamBuffer(ctx->handle, 1);
+			JPU_DecUpdateBitstreamBuffer(coreIdx, ctx->handle, 1);
 		}
-		JPU_ClrStatus(ctx->handle, (1U << INT_JPU_BIT_BUF_EMPTY));
+		JPU_ClrStatus(coreIdx, ctx->handle, (1U << INT_JPU_BIT_BUF_EMPTY));
 		in->reuse = TRUE;
 		out->reuse = TRUE;
 		return JPG_RET_SUCCESS;
@@ -697,11 +704,11 @@ static JpgRet decodeJpg(ComponentImpl *com, PortContainerES *in,
 		(((uint32_t)int_reason & (1U << INT_JPU_SLICE_DONE)) != 0U ? TRUE : FALSE) ||
 		(((uint32_t)int_reason & (1U << INT_JPU_ERROR)) != 0U ? TRUE : FALSE)) {
 		/* so decode done, let's get decode info */
-		ret = JPU_DecGetOutputInfo(ctx->handle, &decOutputInfo);
+		ret = JPU_DecGetOutputInfo(coreIdx, ctx->handle, &decOutputInfo);
 		if (ret != JPG_RET_SUCCESS) {
 			ctx->errCode = ret;
-			JLOG(ERR, "%s%02d JPU_DecGetOutputInfo failed(ret=%d).\n",
-				FILE_TAG, ctx->instIdx, ret);
+			JLOG(ERR, "%s[core%02d]%02d JPU_DecGetOutputInfo failed(ret=%d).\n",
+				FILE_TAG, com->coreIdx, com->instIdx, ret);
 			return ret;
 		}
 // #if defined(J5) || defined(J6)
@@ -713,23 +720,23 @@ static JpgRet decodeJpg(ComponentImpl *com, PortContainerES *in,
 		processDecodedStream(com, in, out, outBuf, &decOutputInfo);
 
 		if ((uint32_t)int_reason & (1U << INT_JPU_ERROR)) {
-			JLOG(ERR, "%s%02d JPU decoded error = %d and Dump Register.\n", FILE_TAG,
-				ctx->instIdx, int_reason);
+			JLOG(ERR, "%s[core%02d]%02d JPU decoded error = %d and Dump Register.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, int_reason);
 			ctx->stateDoing = FALSE;
 			return JPG_RET_FAILURE;
 		}
 		ctx->stateDoing = FALSE;
 	} else {
-		JLOG(ERR, "%s%02d Unknown interrupt = %d.\n", FILE_TAG, ctx->instIdx, int_reason);
+		JLOG(ERR, "%s[core%02d]%02d Unknown interrupt = %d.\n", FILE_TAG, com->coreIdx, com->instIdx, int_reason);
 		in->reuse = TRUE;
 		out->reuse = TRUE;
 		ctx->stateDoing = FALSE;
 		// reset stateDoing and leave the lock to decode again
-		ret = JPU_DecGetOutputInfo(ctx->handle, &decOutputInfo);
+		ret = JPU_DecGetOutputInfo(coreIdx, ctx->handle, &decOutputInfo);
 		if (ret != JPG_RET_SUCCESS) {
 			ctx->errCode = ret;
-			JLOG(ERR, "%s%02d JPU_DecGetOutputInfo failed for unknow interrupt(ret=%d).\n",
-				FILE_TAG, ctx->instIdx, ret);
+			JLOG(ERR, "%s[core%02d]%02d JPU_DecGetOutputInfo failed for unknow interrupt(ret=%d).\n",
+				FILE_TAG, com->coreIdx, com->instIdx, ret);
 			return ret;
 		}
 		return ret;
@@ -751,6 +758,7 @@ static BOOL openDecoder(ComponentImpl *com)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	JpgDecDecoderCtx *ctx = (JpgDecDecoderCtx *)com->context;
+	Uint32 coreIdx = (Uint32)com->coreIdx;
 	ParamDecBitstreamBuffer bsBuf;
 	CNMComponentParamRet param_ret;
 	BOOL success;
@@ -771,17 +779,17 @@ static BOOL openDecoder(ComponentImpl *com)
 	ctx->decOpenParam.pBitStream = (BYTE *)bsBuf.jpu_bs->virt_addr;
 
 	/* open jpeg decoder */
-	jpg_ret = JPU_DecOpen(&ctx->handle, &ctx->decOpenParam, com->instIdx);
+	jpg_ret = JPU_DecOpen(coreIdx, &ctx->handle, &ctx->decOpenParam, com->instIdx);
 	if (jpg_ret != JPG_RET_SUCCESS) {
 		ctx->errCode = jpg_ret;
-		JLOG(ERR, "%s%02d JPU_DecOpen failed(ret=%d).\n",
-			FILE_TAG, ctx->instIdx, jpg_ret);
+		JLOG(ERR, "%s[core%02d]%02d JPU_DecOpen failed(ret=%d).\n",
+			FILE_TAG, com->coreIdx, com->instIdx, jpg_ret);
 		return FALSE;
 	}
 
-	JPU_DecGiveCommand(ctx->handle, SET_JPG_DEBUG_LOG, &ctx->decOpenParam.debug);
+	JPU_DecGiveCommand(coreIdx, ctx->handle, SET_JPG_DEBUG_LOG, &ctx->decOpenParam.debug);
 	if (com->debugLevel >= DEBUG_LEVEL5) {
-		JPU_DecGiveCommand(ctx->handle, ENABLE_JPG_LOGGING, NULL);
+		JPU_DecGiveCommand(coreIdx, ctx->handle, ENABLE_JPG_LOGGING, NULL);
 	}
 
 	ctx->stateDoing = FALSE;
@@ -807,15 +815,15 @@ static BOOL decodeJpgHeader(ComponentImpl * com, PortContainerES * in,
 	ctx->stateDoing = TRUE;
 	pDecInfo->streamWrPtr = ctx->decOpenParam.bitstreamBuffer + in->size;
 	/* get jpu decoder initial info */
-	jpg_ret = JPU_DecGetInitialInfo(ctx->handle, &ctx->initialInfo);
+	jpg_ret = JPU_DecGetInitialInfo((Uint32)com->coreIdx, ctx->handle, &ctx->initialInfo);
 	if (jpg_ret != JPG_RET_SUCCESS) {
 		ctx->errCode = jpg_ret;
-		JLOG(ERR, "%s%02d JPU_DecGetInitialInfo failed(ret=%d).\n",
-			FILE_TAG, ctx->instIdx, jpg_ret);
+		JLOG(ERR, "%s[core%02d]%02d JPU_DecGetInitialInfo failed(ret=%d).\n",
+			FILE_TAG, com->coreIdx, com->instIdx, jpg_ret);
 		return FALSE;
 	}
 
-	JLOG(INFO, "%s%02d Component %s decoder initial info %dx%d\n", FILE_TAG, ctx->instIdx,
+	JLOG(INFO, "%s[core%02d]%02d Component %s decoder initial info %dx%d\n", FILE_TAG, com->coreIdx, com->instIdx,
 		com->name, ctx->initialInfo.picWidth, ctx->initialInfo.picHeight);
 
 	ctx->stateDoing = FALSE;
@@ -844,8 +852,8 @@ static BOOL updateJpgBitstream(ComponentImpl* com,
 		if ((ctx->state == JPG_DEC_STATE_DECODING) &&
 			(ctx->decConfig.externalBitstreamBuffer != FALSE)) {
 			if (mapInPhysAddr(ctx, in) != JPG_RET_SUCCESS) {
-				JLOG(WARN, "%s%02d <%s:%d> Fail to map phsical address 0x%llx.\n",
-					FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, in->buf.phys_addr);
+				JLOG(WARN, "%s[core%02d]%02d <%s:%d> Fail to map phsical address 0x%llx.\n",
+					FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, in->buf.phys_addr);
 				ctx->errCode = JPG_RET_INVALID_PARAM;
 				return FALSE;
 			}
@@ -882,44 +890,44 @@ static BOOL doSequenceChange(ComponentImpl * com, JpgDecDecoderCtx * ctx)
 	pDecInfo = &pJpgInst->JpgInfo->decInfo;
 
 	if (pDecInfo->sequence_change == (uint32_t)JPG_SEQ_CHG_NONE) {
-		JLOG(ERR, "%s%02d <%s:%d> No sequence change flag.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> No sequence change flag.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
-	JLOG(INFO, "%s%02d SequenceChanged : %x\n", FILE_TAG, ctx->instIdx,
+	JLOG(INFO, "%s[core%02d]%02d SequenceChanged : %x\n", FILE_TAG, com->coreIdx, com->instIdx,
 		pDecInfo->sequence_change);
-	JLOG(INFO, "%s%02d SEQUENCE NUM    : %d\n", FILE_TAG, ctx->instIdx,
+	JLOG(INFO, "%s[core%02d]%02d SEQUENCE NUM    : %d\n", FILE_TAG, com->coreIdx, com->instIdx,
 		pDecInfo->sequence_num);
-	JLOG(INFO, "%s%02d WIDTH           : %d\n", FILE_TAG, ctx->instIdx,
+	JLOG(INFO, "%s[core%02d]%02d WIDTH           : %d\n", FILE_TAG, com->coreIdx, com->instIdx,
 		pDecInfo->picWidth);
-	JLOG(INFO, "%s%02d HEIGHT          : %d\n", FILE_TAG, ctx->instIdx,
+	JLOG(INFO, "%s[core%02d]%02d HEIGHT          : %d\n", FILE_TAG, com->coreIdx, com->instIdx,
 		pDecInfo->picHeight);
-	JLOG(INFO, "%s%02d BITDEPTH        : %d\n", FILE_TAG, ctx->instIdx,
+	JLOG(INFO, "%s[core%02d]%02d BITDEPTH        : %d\n", FILE_TAG, com->coreIdx, com->instIdx,
 		pDecInfo->bitDepth);
-	JLOG(INFO, "%s%02d FORMAT          : %d\n", FILE_TAG, ctx->instIdx,
+	JLOG(INFO, "%s[core%02d]%02d FORMAT          : %d\n", FILE_TAG, com->coreIdx, com->instIdx,
 		pDecInfo->format);
 
-	jpgRet = JPU_DecGetInitialInfo(ctx->handle, &ctx->initialInfo);
+	jpgRet = JPU_DecGetInitialInfo((Uint32)com->coreIdx, ctx->handle, &ctx->initialInfo);
 	if (jpgRet != JPG_RET_SUCCESS) {
 		ctx->errCode = jpgRet;
-		JLOG(ERR, "%s%02d JPU_DecGetInitialInfo(Seq) failed(ret=%d).\n",
-			FILE_TAG, ctx->instIdx, jpgRet);
+		JLOG(ERR, "%s[core%02d]%02d JPU_DecGetInitialInfo(Seq) failed(ret=%d).\n",
+			FILE_TAG, com->coreIdx, com->instIdx, jpgRet);
 		return FALSE;
 	}
 	ctx->initialInfo.sequenceNo = pDecInfo->sequence_num;
 	ret = ComponentSetParameter(com, com->sinkPort.connectedComponent,
 		SET_PARAM_RENDERER_FREE_FRAMEBUFFERS, NULL);
 	if (ret != CNM_COMPONENT_PARAM_SUCCESS) {
-		JLOG(ERR, "%s%02d Fail to free frame buffer(ret=%d).\n",
-			FILE_TAG, ctx->instIdx, ret);
+		JLOG(ERR, "%s[core%02d]%02d Fail to free frame buffer(ret=%d).\n",
+			FILE_TAG, com->coreIdx, com->instIdx, ret);
 		return FALSE;
 	}
 	ret = ComponentSetParameter(com, com->sinkPort.connectedComponent,
 		SET_PARAM_RENDERER_REALLOC_FRAMEBUFFER, NULL);
 	if (ret != CNM_COMPONENT_PARAM_SUCCESS) {
-		JLOG(ERR, "%s%02d Fail to realloc frame buffer(ret=%d).\n",
-			FILE_TAG, ctx->instIdx, ret);
+		JLOG(ERR, "%s[core%02d]%02d Fail to realloc frame buffer(ret=%d).\n",
+			FILE_TAG, com->coreIdx, com->instIdx, ret);
 		return FALSE;
 	}
 
@@ -951,8 +959,8 @@ static BOOL JpgDecExecuteDecoder(ComponentImpl *com, PortContainer *in,
 	BOOL done = FALSE;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
@@ -979,16 +987,16 @@ static BOOL JpgDecExecuteDecoder(ComponentImpl *com, PortContainer *in,
 		ret = openDecoder(com);
 		if (ctx->stateDoing == FALSE) {
 			ctx->state = JPG_DEC_STATE_INIT_SEQ;
-			JLOG(INFO, "%s%02d Component %s enters into JPG_DEC_STATE_INIT_SEQ.\n",
-				FILE_TAG, ctx->instIdx, com->name);
+			JLOG(INFO, "%s[core%02d]%02d Component %s enters into JPG_DEC_STATE_INIT_SEQ.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		}
 		break;
 	case JPG_DEC_STATE_INIT_SEQ:
 		ret = decodeJpgHeader(com, (PortContainerES *) in, &done);
 		if (TRUE == done) {
 			ctx->state = JPG_DEC_STATE_REGISTER_FB;
-			JLOG(INFO, "%s%02d Component %s enters into JPG_DEC_STATE_REGISTER_FB.\n",
-				FILE_TAG, ctx->instIdx, com->name);
+			JLOG(INFO, "%s[core%02d]%02d Component %s enters into JPG_DEC_STATE_REGISTER_FB.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		}
 		break;
 	case JPG_DEC_STATE_REGISTER_FB:
@@ -996,9 +1004,9 @@ static BOOL JpgDecExecuteDecoder(ComponentImpl *com, PortContainer *in,
 		ret = registerFrameBuffers(com);
 		if (ctx->stateDoing == FALSE) {
 			ctx->state = JPG_DEC_STATE_DECODING;
-			JLOG(INFO, "%s%02d Component %s enters into JPG_DEC_STATE_DECODING.\n",
-				FILE_TAG, ctx->instIdx, com->name);
-			DisplayJpgDecodedInformation(ctx->handle, 0, NULL, 0);
+			JLOG(INFO, "%s[core%02d]%02d Component %s enters into JPG_DEC_STATE_DECODING.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name);
+			DisplayJpgDecodedInformation((Uint32)com->coreIdx, ctx->handle, 0, NULL, 0);
 			lsnpRegisterFb.jpgHandle = ctx->handle;
 			ComponentNotifyListeners(com, COMPONENT_EVENT_DEC_REGISTER_FB,
 				(void *)&lsnpRegisterFb);
@@ -1057,28 +1065,29 @@ static BOOL JpgDecDestroyDecoder(ComponentImpl *com)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	JpgDecDecoderCtx *ctx = (JpgDecDecoderCtx *)com->context;
+	Uint32 coreIdx = (Uint32)com->coreIdx;
 	JpgRet ret = TRUE;
 
 	if (ctx != NULL) {
 		if (ctx->handle != NULL) {
 			if ((ctx->stateDoing == TRUE) && (ctx->state == JPG_DEC_STATE_DECODING)) {
 				JpgDecOutputInfo decOutputInfo = {0};
-				JPU_DecGetOutputInfo(ctx->handle, &decOutputInfo);
+				JPU_DecGetOutputInfo(coreIdx, ctx->handle, &decOutputInfo);
 			}
-			ret = JPU_DecClose(ctx->handle);
+			ret = JPU_DecClose(coreIdx, ctx->handle);
 			if (ret) {
-				JLOG(ERR, "%s%02d JPG_DecClose failed(ret=%d).\n",
-					FILE_TAG, ctx->instIdx, ret);
+				JLOG(ERR, "%s[core%02d]%02d JPG_DecClose failed(ret=%d).\n",
+					FILE_TAG, com->coreIdx, com->instIdx, ret);
 			}
 		}
 		ComponentNotifyListeners(com, COMPONENT_EVENT_DEC_CLOSE, NULL);
-		JPU_DeInit();
+		JPU_DeInit(coreIdx);
 
 		if (ctx->decOutQ != NULL) {
 			Queue_Destroy(ctx->decOutQ);
 		}
 
-		JLOG(TRACE, "%s%02d Success to destroy %s.\n", FILE_TAG, ctx->instIdx, com->name);
+		JLOG(TRACE, "%s[core%02d]%02d Success to destroy %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 #if defined(J5) || defined(J6)
 		unmapInAllPhysAddr(ctx);
 #endif
@@ -1098,14 +1107,14 @@ static Uint32 JpgDecGetPortContainerSizeDecoder(struct ComponentImpl *com,
 	PortContainerFB *outPort = (PortContainerFB *) data;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return 0;
 	}
 
 	if (data == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL inPort.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL inPort.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return 0;
 	}
 
@@ -1128,14 +1137,14 @@ static BOOL JpgDecSignalWaitQueueDecoder(ComponentImpl *com,
 	JpgRet ret;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
-	ret = JPU_SignalPollFd(instIdx, reason);
+	ret = JPU_SignalPollFd((Uint32)com->coreIdx, instIdx, reason);
 	if (ret != JPG_RET_SUCCESS) {
-		JLOG(ERR, "%s%02d %s failed(ret=%d).\n", FILE_TAG, ctx->instIdx, __FUNCTION__, ret);
+		JLOG(ERR, "%s[core%02d]%02d %s failed(ret=%d).\n", FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, ret);
 		return FALSE;
 	}
 
@@ -1156,14 +1165,14 @@ static BOOL JpgDecSetComStatusDecoder(ComponentImpl *com, PortContainer *data,
 	uint32_t tmp = 0;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (status == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL status.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL status.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -1194,9 +1203,9 @@ static BOOL JpgDecSetComStatusDecoder(ComponentImpl *com, PortContainer *data,
 		info->extended_sequential = ctx->initialInfo.bitDepth > 8U ? TRUE : FALSE;
 		info->sequence_no = sinkData->decInfo.sequenceNo;
 	}
-	ret = JPU_SetMCStatus(instIdx, &mc_status);
+	ret = JPU_SetMCStatus((Uint32)com->coreIdx, instIdx, &mc_status);
 	if (ret != JPG_RET_SUCCESS) {
-		JLOG(ERR, "%s%02d %s failed(ret=%d).\n", FILE_TAG, ctx->instIdx, __FUNCTION__, ret);
+		JLOG(ERR, "%s[core%02d]%02d %s failed(ret=%d).\n", FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, ret);
 		return FALSE;
 	}
 
@@ -1228,20 +1237,20 @@ static BOOL JpgDecGetPollIntFdDecoder(ComponentImpl *com, Int32 *fd) {
 	JpgRet ret;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (fd == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL fd ptr.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL fd ptr.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
-	ret = JPU_OpenPollFd(com->instIdx, (int32_t)JPU_INST_INTERRUPT, fd);
+	ret = JPU_OpenPollFd((Uint32)com->coreIdx, com->instIdx, (int32_t)JPU_INST_INTERRUPT, fd);
 	if (ret != JPG_RET_SUCCESS) {
-		JLOG(ERR, "%s%02d %s failed(ret=%d).\n", FILE_TAG, ctx->instIdx, __FUNCTION__, ret);
+		JLOG(ERR, "%s[core%02d]%02d %s failed(ret=%d).\n", FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, ret);
 		return FALSE;
 	}
 
@@ -1255,8 +1264,8 @@ static BOOL JpgDecIsExecutableDecoder(struct ComponentImpl *com, PortContainer *
 	JpgDecDecoderCtx *ctx = (JpgDecDecoderCtx *)com->context;
 
 	if ((ctx == NULL) || (stateDoing == NULL)) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 

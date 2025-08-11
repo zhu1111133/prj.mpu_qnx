@@ -13,7 +13,7 @@
 #include "vio_node_api.h"
 #include "hobot_vpf_manager.h"
 
-static void update_frame(struct vio_subdev *vdev, struct vio_frame *frame, u32 pingpong);
+static void update_frame(struct vio_subdev *vdev, struct vio_frame *frame);
 /**
  * @NO{S09E05C01}
  * @ASIL{B}
@@ -419,7 +419,7 @@ static u32 vio_check_pingpong_ring(struct vio_subdev *vdev)
 	u32 pingpong_ring = 0;
 	u64 flags = 0;
 	struct vio_framemgr *framemgr;
-	struct vio_frame *frame, *done_frame = NULL;
+	struct vio_frame *frame, *done_frame;
 	struct vio_node *vnode;
 
 	if (vdev->pingpong_ring == 1u) {
@@ -434,9 +434,9 @@ static u32 vio_check_pingpong_ring(struct vio_subdev *vdev)
 			pingpong_ring = 1u;
 		}
 		vio_x_barrier_irqr(framemgr, flags);
-		if (done_frame != NULL)
-			update_frame(vdev, done_frame, 1u);
+
 		if (pingpong_ring == 1u) {
+			update_frame(vdev, done_frame);
 			vio_drop_calculate(&vdev->fdebug, SW_DROP, &vnode->frameid);
 			osal_clear_bit((u32)VIO_NODE_SHOT, &vnode->state);
 			if ((vnode->leader == 1u) && (vdev->leader == 1u))
@@ -528,7 +528,7 @@ static void update_all_event(struct vio_subdev *vdev, enum FrameEventType event)
  * @callergraph
  * @design
  */
-static void update_frame(struct vio_subdev *vdev, struct vio_frame *frame, u32 pingpong)
+static void update_frame(struct vio_subdev *vdev, struct vio_frame *frame)
 {
 	u32 frame_id;
 	void *metadata;
@@ -549,8 +549,6 @@ static void update_frame(struct vio_subdev *vdev, struct vio_frame *frame, u32 p
 			sizeof(u32) * VIO_BUFFER_MAX_PLANES);
 
 	vio_set_stat_info(vnode->flow_id, vnode->id, STAT_FE, frame_id);
-	if (pingpong == 0u)
-		vio_fps_calculate(&vdev->fdebug, &vnode->frameid);
 	vio_check_delay_time(vdev, &vnode->frameid);
 
 	metadata = vio_get_metadata(vnode->flow_id, frame_id);
@@ -630,7 +628,8 @@ void vio_frame_done(struct vio_subdev *vdev)
 			pingpong_ring = vio_check_pingpong_ring(vdev);
 			if (pingpong_ring == 1u)
 				return;
-			update_frame(vdev, frame, 0u);
+			update_frame(vdev, frame);
+			vio_fps_calculate(&vdev->fdebug, &vnode->frameid);
 		}
 
 		vio_e_barrier_irqs(framemgr, flags);
@@ -703,7 +702,7 @@ void vio_frame_ndone(struct vio_subdev *vdev)
 		osal_clear_bit((u32)VIO_NODE_SHOT, &vnode->state);
 		vio_drop_calculate(&vdev->fdebug, HW_DROP, &vnode->frameid);
 
-		if ((vnode->leader == 1u) && (vdev->leader == 1u))
+		if ((vnode->leader == 1u) && (vdev->leader == 1u) && (frame->internal_buf == 1u))
 			vio_group_start_trigger(vnode, frame);
 	} else {
 		vio_x_barrier_irqr(framemgr, flags);

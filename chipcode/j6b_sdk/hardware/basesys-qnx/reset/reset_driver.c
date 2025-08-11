@@ -9,12 +9,19 @@
 #include "reset_driver.h"
 #include "hb_reset.h"
 
-#include "reset-j6x-bpusys-region.h"
-#include "reset-j6x-camsys-region.h"
-#include "reset-j6x-cpusys-region.h"
-#include "reset-j6x-hsisys-region.h"
-#include "reset-j6x-perisys-region.h"
-#include "reset-j6x-vdspsys-region.h"
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#include <reset-j6b-camsys-region.h>
+#include <reset-j6b-videosys-region.h>
+#include <reset-j6b-vdspsys-region.h>
+#include <reset-j6b-cpusys-region.h>
+#else
+#include <reset-j6x-bpusys-region.h>
+#include <reset-j6x-camsys-region.h>
+#include <reset-j6x-cpusys-region.h>
+#include <reset-j6x-hsisys-region.h>
+#include <reset-j6x-perisys-region.h>
+#include <reset-j6x-vdspsys-region.h>
+#endif
 
 #define HB_MAX_NR_RESETS (256u)
 #define RESET_N_CELLS (1)
@@ -22,6 +29,35 @@ struct rb_root rs_tree = RB_ROOT;
 struct rb_root rs_reg_tree = RB_ROOT;
 
 #define to_j6x_reset_data(p) container_of((p), struct j6x_reset_data, rcdev)
+
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+static struct j6x_reset_init_desc init_desc[] = {
+	/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
+	DECLARE_J6X_INIT_DESC(camsys_region_devs)
+	/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
+	DECLARE_J6X_INIT_DESC(videosys_region_devs)
+	/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
+	DECLARE_J6X_INIT_DESC(vdspsys_region_devs)
+	/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
+	DECLARE_J6X_INIT_DESC(cpusys_region_devs)
+};
+#else
+static struct j6x_reset_init_desc init_desc[] = {
+	/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
+	DECLARE_J6X_INIT_DESC(bpusys_region_devs)
+	/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
+	DECLARE_J6X_INIT_DESC(camsys_region_devs)
+	/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
+	DECLARE_J6X_INIT_DESC(cpusys_region_devs)
+	/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
+	DECLARE_J6X_INIT_DESC(hsisys_region_devs)
+	/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
+	DECLARE_J6X_INIT_DESC(perisys_region_devs)
+	/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
+	DECLARE_J6X_INIT_DESC(vdspsys_region_devs)
+};
+#endif
 
 /**
  * j6x_reset_assert() - assert device reset
@@ -98,21 +134,6 @@ int32_t j6x_reset_reset(struct j6x_reset_data *data,
 
 	return ret;
 }
-
-static struct j6x_reset_init_desc init_desc[] = {
-	/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
-	DECLARE_J6X_INIT_DESC(bpusys_region_devs)
-	/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
-	DECLARE_J6X_INIT_DESC(camsys_region_devs)
-	/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
-	DECLARE_J6X_INIT_DESC(cpusys_region_devs)
-	/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
-	DECLARE_J6X_INIT_DESC(hsisys_region_devs)
-	/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
-	DECLARE_J6X_INIT_DESC(perisys_region_devs)
-	/*coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]##violation reason SYSSW_V_20.7_01 */
-	DECLARE_J6X_INIT_DESC(vdspsys_region_devs)
-};
 
 static int32_t j6x_reset_remove(struct j6x_reset_data *data)
 {

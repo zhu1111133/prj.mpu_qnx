@@ -6,16 +6,30 @@
 #ifndef HOBOT_VPU_REG_H
 #define HOBOT_VPU_REG_H
 
+#ifdef __linux__
+#include <linux/io.h>
+#else
+#include "linux_compat/io.h"
+#endif
 #include "hobot_vpu_utils.h"
 #include "hobot_vpu_reg_wave5.h"
 #include "hobot_vpu_reg_wave4.h"
 
+#ifdef SUPPORT_MULTI_CORE_IN_ONE_DRIVER
 #define VPU_READL(addr)			(readl(dev->regs_base	\
 								+ dev->bit_fm_info[core].reg_base_offset	\
 								+ (addr)))
 #define VPU_WRITEL(addr, val)	(writel((val), dev->regs_base	\
 								+ dev->bit_fm_info[core].reg_base_offset	\
 								+ (addr)))
+#else
+#define VPU_READL(addr)			(readl(dev->regs_base	\
+								+ dev->bit_fm_info[0].reg_base_offset	\
+								+ (addr)))
+#define VPU_WRITEL(addr, val)	(writel((val), dev->regs_base	\
+								+ dev->bit_fm_info[0].reg_base_offset	\
+								+ (addr)))
+#endif
 
 /* if the platform driver knows this driver */
 /* the definition of VPU_REG_BASE_ADDR and VPU_REG_SIZE are not meaningful */
@@ -25,15 +39,9 @@
 
 #ifdef USE_VPU_CLOSE_INSTANCE_ONCE_ABNORMAL_RELEASE
 
-#ifndef __QNX__
-#define VPU_CREAT_INST_CHECK_TIMEOUT    (10UL*(unsigned long)HZ)
-#define VPU_BUSY_CHECK_TIMEOUT          (5UL*(unsigned long)HZ)
-#define VPU_DEC_TIMEOUT                 (10UL*(unsigned long)HZ)
-#else
 #define VPU_CREAT_INST_CHECK_TIMEOUT    (10000U)   // ms
 #define VPU_BUSY_CHECK_TIMEOUT          (5000U)
 #define VPU_DEC_TIMEOUT                 (10000U)
-#endif
 
 // BIT_RUN command
 enum {
@@ -90,9 +98,11 @@ typedef enum {
     RETCODE_VPU_STILL_RUNNING,          /**< This means that VPU cannot be flushed or closed now, because VPU is running. (WAVE5 only) */
     RETCODE_REPORT_NOT_READY,           /**< This means that report is not ready for Query(GET_RESULT) command. (WAVE5 only) */
     RETCODE_VLC_BUF_FULL,               /**< This means that VLC buffer is full in encoder. (WAVE5 only) */
+    RETCODE_VPU_BUS_ERROR,              /**< This means that unrecoverable failure is occurred like as VPU bus error. In this case, host should call VPU_SwReset with SW_RESET_FORCE mode. (WAVE5 only) */
     RETCODE_INVALID_SFS_INSTANCE,       /**< This means that current instance can't run sub-framesync. (already an instance was running with sub-frame sync (WAVE5 only) */
-#ifdef AUTO_FRM_SKIP_DROP
-    RETCODE_FRAME_DROP,                 /**< This means that frame is dropped. HOST application don't have to wait INT_BIT_PIC_RUN.  (CODA9 only) */
+#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
+    RETCODE_CMD_IN_PROCESS,
+    RETCODE_CMD_QUEUE_NOT_READY,
 #endif
 } RetCode;
 

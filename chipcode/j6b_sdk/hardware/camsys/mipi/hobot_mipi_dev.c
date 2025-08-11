@@ -27,7 +27,7 @@
  * dummy is ok if no mipidev insmod
  */
 static uint32_t dummy_ok = 0;
-module_param(dummy_ok, uint, 0644);
+osal_module_param(dummy_ok, uint, 0644);
 
 /**
  * @var g_mdev_dummy

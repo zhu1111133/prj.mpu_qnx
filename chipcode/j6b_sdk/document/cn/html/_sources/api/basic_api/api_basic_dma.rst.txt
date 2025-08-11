@@ -1,0 +1,26 @@
+DMA模块说明（MDMA & PDMA）
+============================
+
+概述
+----
+MDMA（Memory DMA）和PDMA（Peripheral DMA）以动态库形式提供，相关接口定义在头文件 ``hw/dma.h`` 中。
+
+接口特性
+--------
+
+初始化函数
+~~~~~~~~~~
+.. c:function:: int      init(const char *options)
+
+- ​注意事项：初始化函数均不支持 ``options`` 参数
+
+通道挂接函数
+~~~~~~~~~~~~
+.. c:function:: void* channel_attach(const char *options, const struct sigevent *event, \
+                                   unsigned *channel, int priority, dma_attach_flags flags)
+
+.. c:function:: void* channel_attach_smmu(const char *options, const struct sigevent *event, \
+                                        unsigned *channel, int priority, dma_attach_flags flags, \
+                                        struct smmu_object *sop)
+
+- 注意事项：以上函数均不支持 ``prio`` （优先级）参数

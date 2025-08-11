@@ -218,10 +218,10 @@ void vio_fps_calculate(struct frame_debug *fdebug, struct frame_id_desc *frameid
 void vio_set_stat_info(u32 flow_id, u32 module_id, enum vio_stat_type stype, u32 frameid);
 void vio_drop_calculate(struct frame_debug *fdebug, enum vio_drop_type drop_type,
     struct frame_id_desc *frameid);
-s32 vio_fps_snapshot(char* buf, size_t size, u32 flowid_mask);
-s32 vio_fmgr_stats(char* buf, size_t size, u32 head_index, u32 flowid_mask);
-s32 vio_fps_stats(char* buf, size_t size, u32 flowid_mask);
-s32 vio_drop_stats(char* buf, size_t size, u32 flowid_mask);
-s32 vio_delay_stats(char* buf, size_t size, u32 flowid_mask);
+s32 vio_fps_snapshot(char* buf, size_t size, u64 flowid_mask);
+s32 vio_fmgr_stats(char* buf, size_t size, u32 head_index, u64 flowid_mask);
+s32 vio_fps_stats(char* buf, size_t size, u64 flowid_mask);
+s32 vio_drop_stats(char* buf, size_t size, u64 flowid_mask);
+s32 vio_delay_stats(char* buf, size_t size, u64 flowid_mask);
 void vio_loading_calculate(struct vio_hw_loading* loading, enum vio_stat_type stype);
 #endif//VIO_DEBUG_API_H

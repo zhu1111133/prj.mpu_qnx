@@ -1,0 +1,12 @@
+.. generated toc file
+
+System Boot Check
+==================
+
+.. toctree::
+   :caption: Contents:
+
+   ./system_version_check_en.rst
+   ./bpu_working_status_check_en.rst
+   ./mcu_working_status_check_en.rst
+   ./vdsp_working_status_check_en.rst

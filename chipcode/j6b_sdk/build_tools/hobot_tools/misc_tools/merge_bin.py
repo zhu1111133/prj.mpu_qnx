@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import argparse
+import os
 
 
 def merge_bins(file1, file2, output_file):
@@ -11,7 +12,14 @@ def merge_bins(file1, file2, output_file):
     with open(file2, 'rb') as f2:
         data2 = f2.read()
 
-    pad = bytes(256 * 1024 - len(data1))
+    hr_target_project = os.getenv('HR_TARGET_PROJECT')
+    print("HR_TARGET_PROJECT is {}".format(hr_target_project))
+
+    if hr_target_project == "j6p":
+        pad = bytes(320 * 1024 - len(data1))
+    else:
+        pad = bytes(256 * 1024 - len(data1))
+
     merged_data = data1 + pad + data2
 
     with open(output_file, 'wb') as f3:

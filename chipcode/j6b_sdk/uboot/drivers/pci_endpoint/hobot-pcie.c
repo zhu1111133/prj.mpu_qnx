@@ -164,109 +164,37 @@ static void resource_release(struct hobot_pcie *hdev)
 	unmap_physmem(hdev->dbi_base, MAP_NOCACHE);
 }
 
-#if defined(CONFIG_HOBOT_J6E)
-#elif defined(CONFIG_HOBOT_J6P)
-static int32_t preinit_on_haps(struct hobot_pcie *hdev)
-{
-	u32 val;
-	void __iomem *base;
-	struct udevice *dev = hdev->udev;
-
-	dev_dbg(dev, "preinit_on_haps start\n");
-
-	dev_dbg(dev, "hsperipll clock enable\n");
-	base = ioremap(0x59010000, 0x1000);
-	if (base == NULL) {
-		dev_err(dev, "ioremap 0x59010000 failed\n");
-		return -1;
-	}
-	val = readl(base + 0x8);
-	val |= 0x1 << 3;
-	dev_dbg(dev, "write %08x=%08x\n", 0x59010000 + 0x8, val);
-	writel(val, base + 0x8);
-	iounmap(base);
-
-	dev_dbg(dev, "set pcie0/1 phy/aux/noc clk\n");
-	base = ioremap(0x33010000, 0x1000);
-	if (base == NULL) {
-		dev_err(dev, "ioremap 0x33010000 failed\n");
-		return -1;
-	}
-	val = 0x1 << 15;
-	val |= 0x7 << 4;
-	val |= 0x1;
-	dev_dbg(dev, "write %08x=%08x\n", 0x33010000 + 0x20, val);
-	writel(val, base + 0x20); //pcie0/1 phy
-	val = 0x1 << 15;
-	val |= 0x9 << 4;
-	val |= 0x1;
-	writel(val, base + 0x24); //pcie0 aux
-	writel(val, base + 0x28); //pcie0 noc
-	writel(val, base + 0x2c); //pcie1 aux
-	writel(val, base + 0x30); //pcie1 noc
-	iounmap(base);
-	dev_dbg(dev, "enable pcie0 clk gate\n");
-	val = hsi_readl(hdev, 0x110);
-	val |= 0x1;
-	val |= 0x1 << 1;
-	hsi_writel(hdev, 0x110, val);
-	dev_dbg(dev, "enable pcie1 clk gate\n");
-	base = ioremap(0x334c0000, 0x1000);
-	if (base == NULL) {
-		dev_err(dev, "ioremap 0x334c0000 failed\n");
-		return -1;
-	}
-	val = readl(base + 0x40);
-	val |= 0x1;
-	val |= 0x1 << 1;
-	writel(val, base + 0x40);
-	hsi_writel(hdev, 0x0, 0x1);
-	//need release all fields of reset in u-boot or DS-5 Script becasue of the RTL0.5 bug:
-	// memory set <verify=0>:0x33000008 32 0x0
-	// memory set <verify=0>:0x33000010 32 0x0
-	hsi_writel(hdev, 0x8, 0x0);
-	hsi_writel(hdev, 0x10, 0x0);
-	dev_dbg(dev, "preinit_on_haps end\n");
-
-	return 0;
-}
-#else
-static int32_t preinit_on_haps(struct hobot_pcie *hdev)
-{
-	return 0;
-}
-#endif
-
 static int32_t pcie_reset_all(struct hobot_pcie *hdev)
 {
 	uint32_t val = 0;
 
-	val = hsi_readl(hdev, 0x0u);
-	if ((0x8u == val) && (0u == hdev->ctl_index)) {
-		apb_phy_writel(hdev, 0x20u, 0x50000u);  ///< for pcie1 set 4 links, 2 pcie and 2 eth
-		val = hsi_readl(hdev, 0x28u);
-		val |= 0x1u;
-		hsi_writel(hdev, 0x28u, val);
+	val = hsi_readl(hdev, HSI_CFG);
+	val &= HSI_PCIE_MASK;
+	if ((HSI_PCIE_2X1 == val || HSI_PCIE_2X2 == val) && (0u == hdev->ctl_index)) {
+		apb_phy_writel(hdev, PHY_SRC_SEL_REG, 0x50000u);  ///< for pcie1 set 4 links, 2 pcie and 2 eth
+		val = hsi_readl(hdev, PCIE_PHY_SOFT_RESET_REG);
+		val |= PCIE_PHY_SOFT_POWER_UP_RST;
+		hsi_writel(hdev, PCIE_PHY_SOFT_RESET_REG, val);
 		udelay(1000);
-		val = hsi_readl(hdev, 0x28u);
-		val &= ~0x1u;
-		hsi_writel(hdev, 0x28u, val);
+		val = hsi_readl(hdev, PCIE_PHY_SOFT_RESET_REG);
+		val &= ~PCIE_PHY_SOFT_POWER_UP_RST;
+		hsi_writel(hdev, PCIE_PHY_SOFT_RESET_REG, val);
 	}
 
 	///< for ep mode
 	if ((0u == hdev->is_rc) && (0 == hdev->ctl_index)) {
-		val = apb_phy_readl(hdev, 0x0u);
-		val &= ~(0x1u << 16); ///< refclk from pad
-		apb_phy_writel(hdev, 0x0u, val);
+		val = apb_phy_readl(hdev, PHY0_REG_CTRL_REG);
+		val &= ~(PHY0_REF_USE_PAD); ///< refclk from pad
+		apb_phy_writel(hdev, PHY0_REG_CTRL_REG, val);
 	}
 
-	val = hsi_readl(hdev, 0x20u);
-	val |= (0x1f << hdev->ctl_index * 8u);
-	hsi_writel(hdev, 0x20u, val);
+	val = hsi_readl(hdev, PCIE_NOC_TBU_RESET_REG);
+	val |= (0xf << hdev->ctl_index * 8u);
+	hsi_writel(hdev, PCIE_NOC_TBU_RESET_REG, val);
 	udelay(1000);
-	val = hsi_readl(hdev, 0x20u);
-	val &= ~(0x1f << (8 * hdev->ctl_index));
-	hsi_writel(hdev, 0x20u, val);
+	val = hsi_readl(hdev, PCIE_NOC_TBU_RESET_REG);
+	val &= ~(0xf << (8 * hdev->ctl_index));
+	hsi_writel(hdev, PCIE_NOC_TBU_RESET_REG, val);
 
 	return 0;
 }
@@ -399,6 +327,24 @@ void ltssm_disable(struct hobot_pcie *hdev)
 	apb_writel(hdev, APB_CTL0, val);
 }
 
+void hobot_pcie_block_cfg_request(struct hobot_pcie *hdev)
+{
+    u32 val;
+
+    val = apb_readl(hdev, APB_READINESS_CFG);
+    val |= APB_APP_REQ_RETRY_EN;
+    apb_writel(hdev, APB_READINESS_CFG, val);
+}
+
+void hobot_pcie_unblock_cfg_request(struct hobot_pcie *hdev)
+{
+    u32 val;
+
+    val = apb_readl(hdev, APB_READINESS_CFG);
+    val &= ~APB_APP_REQ_RETRY_EN;
+    apb_writel(hdev, APB_READINESS_CFG, val);
+}
+
 int32_t hobot_pcie_is_link_up(struct hobot_pcie *hdev)
 {
 	u32 val;
@@ -429,6 +375,7 @@ static int pcie_refclk_internal_mode_set(void *phy_base, bool use_internal)
 
 static int pcie_refclk_cc_mode_set(void *phy_base)
 {
+#ifdef CONFIG_HOBOT_J6E
 	u32 val = 0;
 
 	pcie_refclk_internal_mode_set(phy_base, false);
@@ -443,6 +390,7 @@ static int pcie_refclk_cc_mode_set(void *phy_base)
 	val |= (0x1 << 4);
 	writel(val, phy_base + 0x0);
 
+#endif
 	return 0;
 }
 
@@ -457,7 +405,14 @@ static int pcie_refclk_sris_mode_set(void *phy_base, u32 apb_addr)
 		return -ENOMEM;
 	}
 
+#ifdef CONFIG_HOBOT_J6E
 	pcie_refclk_internal_mode_set(phy_base, false);
+#elif defined(CONFIG_HOBOT_J6P)
+	val = readl(phy_base + 0x0);
+	val &= ~(0x1u << 29);
+	val |= (0x1u << 28);
+	writel(val, phy_base + 0x0);
+#endif
 
 	writel(0x1, apb_base + 0xe4);
 	val = readl(phy_base + 0x10);
@@ -465,6 +420,19 @@ static int pcie_refclk_sris_mode_set(void *phy_base, u32 apb_addr)
 	writel(val, phy_base + 0x10);
 
 	unmap_physmem(apb_base, MAP_NOCACHE);
+	return 0;
+}
+
+static int pcie_refclk_srns_mode_set(void *phy_base)
+{
+#ifdef CONFIG_HOBOT_J6P
+	u32 val = 0;
+
+	val = readl(phy_base + 0x0);
+	val &= ~(0x1u << 29);
+	val &= ~(0x1u << 28);
+	writel(val, phy_base + 0x0);
+#endif
 	return 0;
 }
 
@@ -487,6 +455,9 @@ int pcie_refclk_mode_set(int refclk_mode, int hsi_mode)
 		break;
 	case 1:
 		ret = pcie_refclk_cc_mode_set(phy_base);
+		break;
+	case 2:
+		ret = pcie_refclk_srns_mode_set(phy_base);
 		break;
 	case 3:
 		ret = pcie_refclk_sris_mode_set(phy_base, PCIE0_APB_BASE);
@@ -827,23 +798,6 @@ int32_t hobot_pcie_outbound_setup(struct hobot_pcie *hdev, int32_t index, u8 fun
 	u32 retries, val;
 	u64 limit_addr;
 
-	//TODO(yuqiang): remove the local phys fix after RTL change
-#if defined(CONFIG_HOBOT_J6P)
-	if (hdev->ctrl_idx == 0) {
-		if (local_phys >= 0x8000000000) {
-			local_phys -= 0x8000000000;
-		} else {
-			local_phys -= 0x80000000;
-		}
-	} else {
-		if (local_phys >= 0xc000000000) {
-			local_phys -= 0xc000000000;
-		} else {
-			local_phys -= 0xa0000000;
-		}
-	}
-#endif
-
 	limit_addr = local_phys + size - 1;
 
 	writel_ob_unroll(hdev, index, PCIE_ATU_UNR_LOWER_BASE,
@@ -1128,6 +1082,7 @@ int32_t hobot_ctrl_init(struct hobot_pcie *hdev)
 	pcie_mode_setup(hdev);
 	capability_offset_init(hdev);
 
+	hobot_pcie_block_cfg_request(hdev);
 	if (establish_link(hdev)) {
 //		return -1;
 //		goto reinit;

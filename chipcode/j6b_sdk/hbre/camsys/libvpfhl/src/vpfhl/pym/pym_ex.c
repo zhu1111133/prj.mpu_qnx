@@ -11,6 +11,10 @@
 #include "vpf_inter_interface.h"
 #include "hb_vpfhl_common.h"
 
+#define PYM_INDATA_TYPE_MASK 0xFu
+#define PYM_INDATA_TYPE_SHIFT 4u
+
+
 /**
  * @NO{S09E06C01}
  * @ASIL{B}
@@ -368,12 +372,46 @@ int32_t pym_init_attr(pym_cfg_t *pym_cfg, pymAttr *pym_Attr)
 	pym_cfg->chn_ctrl.bl_max_layer_en = pym_Attr->chnCtrl.blMaxLayerEn;
 	pym_cfg->chn_ctrl.ds_roi_en = pym_Attr->chnCtrl.dsRoiEn;
 	pym_cfg->chn_ctrl.ds_roi_uv_bypass = pym_Attr->chnCtrl.dsRoiUvBypass;
+
 	memcpy(pym_cfg->chn_ctrl.ds_roi_sel, pym_Attr->chnCtrl.dsRoiSel,
 		sizeof(uint8_t) * (uint32_t)HB_PYM_MAX_DS_NUM);
 	memcpy(pym_cfg->chn_ctrl.ds_roi_layer, pym_Attr->chnCtrl.dsRoiLayer,
 		sizeof(uint8_t)* (uint32_t)HB_PYM_MAX_DS_NUM);
 	memcpy(pym_cfg->chn_ctrl.ds_roi_info, pym_Attr->chnCtrl.dsRoiInfo,
 		sizeof(PymRoiBox) * (uint32_t)HB_PYM_MAX_DS_NUM);
+	//Since adding variables is not allowed, the high bit of blMaxLayerEn is reused to represent the input format(indata_type)
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	pym_cfg->chn_ctrl.bl_max_layer_en = pym_Attr->chnCtrl.blMaxLayerEn & PYM_INDATA_TYPE_MASK;
+	pym_cfg->outdata_type = 0;
+	pym_cfg->indata_type = (pym_Attr->chnCtrl.blMaxLayerEn & (uint8_t)(~PYM_INDATA_TYPE_MASK)) >> PYM_INDATA_TYPE_SHIFT;
+
+	if (pym_cfg->hw_id == 0u) {
+		if (pym_cfg->chn_ctrl.bl_max_layer_en > SIGIB_PYM0_BL_MAX_LAYER){
+			pym_cfg->chn_ctrl.bl_max_layer_en = SIGIB_PYM0_BL_MAX_LAYER;
+			vpfhl_warn("sigib: bl_max_layer_en should not exceed (0, %d] , change to %d\n",
+					SIGIB_PYM0_BL_MAX_LAYER, pym_cfg->chn_ctrl.bl_max_layer_en);
+		}
+		if (pym_cfg->chn_ctrl.ds_roi_en > SIGIB_PYM0_DS_MAX_LAYER_MASK) {
+			pym_cfg->chn_ctrl.ds_roi_en = pym_cfg->chn_ctrl.ds_roi_en & SIGIB_PYM0_DS_MAX_LAYER_MASK;
+			vpfhl_warn("sigib: ds_roi_en should not exceed (0, %d], change to %d\n",
+					SIGIB_PYM0_DS_MAX_LAYER_MASK, pym_cfg->chn_ctrl.ds_roi_en);
+		}
+	} else if(pym_cfg->hw_id == 4u) {
+		if (pym_cfg->chn_ctrl.bl_max_layer_en > SIGIB_PYM4_BL_MAX_LAYER) {
+			pym_cfg->chn_ctrl.bl_max_layer_en = SIGIB_PYM4_BL_MAX_LAYER;
+			vpfhl_warn("sigib: bl_max_layer_en should not exceed (0, %d], change to %d\n",
+					SIGIB_PYM4_BL_MAX_LAYER, pym_cfg->chn_ctrl.bl_max_layer_en);
+		}
+		if (pym_cfg->chn_ctrl.ds_roi_en > SIGIB_PYM4_DS_MAX_LAYER_MASK) {
+			pym_cfg->chn_ctrl.ds_roi_en = pym_cfg->chn_ctrl.ds_roi_en & SIGIB_PYM4_DS_MAX_LAYER_MASK;
+			vpfhl_warn("sigib: ds_roi_en should not exceed (0, %d], change to %d\n",
+					SIGIB_PYM4_DS_MAX_LAYER_MASK, pym_cfg->chn_ctrl.ds_roi_en);
+		}
+	} else {
+		vpfhl_err("sigib: hw_id %d wrong\n", pym_cfg->hw_id);
+		return -HB_VPFHL_PYM_INVALID_PARAMETER;
+	}
+#endif
 
 	return 0;
 }

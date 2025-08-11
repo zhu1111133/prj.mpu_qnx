@@ -7,7 +7,9 @@
 #ifndef HB_MIPI_TX_DPHY_DRV_H
 #define HB_MIPI_TX_DPHY_DRV_H
 
-
+#ifdef __linux__
+#include <linux/platform_device.h>
+#endif
 
 #include <osal.h>
 #include "hb_mipi_tx_dphy_ops.h"
@@ -35,7 +37,12 @@ extern int32_t hobot_mipi_tx_dphy_get_freqrange(int32_t type, int32_t port, int3
 extern int32_t hobot_mipi_tx_dphy_set_lanemode(int32_t type, int32_t port, int32_t value);
 extern int32_t hobot_mipi_tx_dphy_get_lanemode(int32_t type, int32_t port);
 extern int32_t hobot_mipi_tx_dphy_wait_srcal(int32_t type, int32_t port);
-extern int32_t hobot_mipi_tx_dphy_probe_os(struct platform_device *pdev);
-extern int32_t hobot_mipi_tx_dphy_remove(struct platform_device *pdev);
-
+extern void hobot_mipi_tx_dphy_reg_init(struct platform_device *pdev, struct hobot_mipi_tx_wrap_phy_s *dphy);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+extern uint8_t hobot_mipi_tx_dphy_testdata_read(int32_t type, int32_t port, uint16_t testcode);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+extern void hobot_mipi_tx_dphy_testdata(int32_t type, int32_t port, uint16_t testcode, uint8_t testdata);
+#endif
+extern struct hobot_mipi_tx_wrap_phy_s g_dphy;
 #endif //HB_MIPI_TX_DPHY_DRV_H

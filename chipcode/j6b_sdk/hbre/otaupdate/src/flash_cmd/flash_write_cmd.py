@@ -92,8 +92,12 @@ class flash_cmd(object):
 
     def get_misc_info(self):
         conf_d = part_file_parse(self.partition_file)
-        self.misc_offset = conf_d['nor']['misc']['start']
-        self.misc_size = conf_d['nor']['misc']['size']
+        if OTA_USE_IVF:
+            self.misc_offset = conf_d['nor']['IVF']['start']
+            self.misc_size = conf_d['nor']['IVF']['size']
+        else:
+            self.misc_offset = conf_d['nor']['misc']['start']
+            self.misc_size = conf_d['nor']['misc']['size']
 
     def mk_cmd(self, cmd_type, out_file):
         self.ab_part_num = 0
@@ -170,15 +174,19 @@ if __name__ == '__main__':
         print(f"path {out_path} is not exists")
         sys.exit(-1)
 
+    OTA_SKIP_MAIN_BACK = os.getenv("J6B") is not None
+    OTA_USE_IVF = os.getenv("J6B") is not None
+
     partition_file = os.path.join(image_path, os.path.basename(gpt_config))
 
     f_cmd = flash_cmd(key_file, partition_file)
 
-    out_file = out_path + "/hsm_m2b_cmd"
-    f_cmd.mk_cmd(CMD_TYPE.HSM_M2B_CMD.value, out_file)
+    if not OTA_SKIP_MAIN_BACK:
+        out_file = out_path + "/hsm_m2b_cmd"
+        f_cmd.mk_cmd(CMD_TYPE.HSM_M2B_CMD.value, out_file)
 
-    out_file = out_path + "/hsm_b2m_cmd"
-    f_cmd.mk_cmd(CMD_TYPE.HSM_B2M_CMD.value, out_file)
+        out_file = out_path + "/hsm_b2m_cmd"
+        f_cmd.mk_cmd(CMD_TYPE.HSM_B2M_CMD.value, out_file)
 
     out_file = out_path + "/other_a2b_cmd"
     f_cmd.mk_cmd(CMD_TYPE.OTHER_A2B_CMD.value, out_file)

@@ -39,9 +39,9 @@ int64_t hb_get_zip_size(const char *zipfile, uint64_t *size);
 /**
  * @NO{S21E03C04U}
  * @ASIL{B}
- * @brief Extract a file from a zip package
+ * @brief Extract a file from a package
  *
- * @param[in] src: zip file path
+ * @param[in] src: pkg file path
  * @param[in] dest: decompression directory
  * @param[in] file_name: file name
  *

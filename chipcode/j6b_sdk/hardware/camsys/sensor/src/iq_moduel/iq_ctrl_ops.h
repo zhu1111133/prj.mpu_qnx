@@ -7,8 +7,9 @@
 
 #ifndef __CALIB_IQ_CTRL_OPS_H__
 #define __CALIB_IQ_CTRL_OPS_H__ /* PRQA S 0603*/ /*macro*/
-
-
+#ifdef __linux__
+#include <linux/types.h>
+#endif
 #include "vio_node_api.h"
 
 struct vio_callback_ops *sensor_iq_get_ynr_func_ops(void);

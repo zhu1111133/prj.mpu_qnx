@@ -51,6 +51,7 @@ enum hbmem_backends {
 
 #define MEM_CACHEABLE ((uint64_t)0x1U << 0)	/**< memory cacheable flag*/
 
+#ifdef __QNX__
 /**
  * @NO{S21E04C02I}
  * @ASIL{B}
@@ -73,6 +74,30 @@ enum hbmem_backends {
  * @design
  */
 int32_t hbmem_version(uint32_t *major, uint32_t *minor, uint32_t *patch_version);
+#else
+/**
+ * @NO{S21E04C02I}
+ * @ASIL{B}
+ * @brief get the hbmem version
+ *
+ * @param[out] major: Major version number
+ * @param[out] minor: Minor version number
+ * @param[out] patch: Patch version number
+ *
+ * @retval "0": succeed
+ * @retval "-1": failed
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: XJ3/J5/J6
+ * @compatibility SW: 0.1.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hbmem_version(uint32_t *major, uint32_t *minor, uint32_t *patch);
+#endif
 
 /**
  * @NO{S21E04C02I}

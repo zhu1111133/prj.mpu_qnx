@@ -26,6 +26,8 @@
 #ifndef MEMDUMP_H
 #define MEMDUMP_H
 
+#include <linux/sizes.h>
+
 #define ENABLE_USERDATA_MEMDUMP 1
 #define	RAMDUMP_USERDATA_STORAGE "mmc"
 #define	RAMDUMP_MMC_DEVICE_NUM	"0"
@@ -38,10 +40,9 @@
 #define SECURE_RESERVED_REGION	(0xA000000)
 
 #define	UNRESERVED_MEMORY_START	 (0xC0000000UL)
-#define	UNRESERVED_MEMORY_END    (0xFFFFFFFFUL)
+#define	UNRESERVED_MEMORY_END    (0xCFFFFFFFUL)
 #define	TEMP_TRANSFER_MEMORY_SIZE \
 		(UNRESERVED_MEMORY_END - UNRESERVED_MEMORY_START)
-#define MMC_SDMA_HIGEST_ADDR     (0x1000000000UL)
 
 int memdump_dump_blk_offset(char *intf, int dev, unsigned long dump_start);
 int memdump_dump_blk(char *intf, int dev, char *partition);
@@ -49,5 +50,8 @@ int memdump_dump_ext4(char *intf, int dev, int part, char *directory);
 int search_userdata_part(char *part_str, int str_len);
 bool ramdump_path_exist(void);
 void set_memdump_test_true(void);
+int memdump_mini(void);
+int get_cpu_context(unsigned long **buf_addr, int *len);
+void clear_minidump_meta(void);
 
 #endif

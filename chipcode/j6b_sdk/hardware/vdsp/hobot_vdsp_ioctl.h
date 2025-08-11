@@ -53,7 +53,11 @@ struct vdsp_info_ctl {
 	int32_t dsp_id;			/* dsp id */
 	int32_t timeout;		/* boot timeout */
 	uint32_t status;		/* vdsp run status */
-	char pathname[VDSP_PATHNAME_BUF_SIZE];  /* vdsp firmware path & name */
+#if defined __QNX__
+	char pathname[VDSP_PATHNAME_BUF_SIZE];
+#else
+	char *pathname;			/* vdsp firmware path & name */
+#endif
 	int32_t pathnamelen;		/* vdsp firmware path & name length */
 };
 

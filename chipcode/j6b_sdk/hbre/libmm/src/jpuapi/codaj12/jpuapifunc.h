@@ -294,9 +294,9 @@ extern Uint8 sJpuCompInfoTable_EX[5][24];
 #ifdef __cplusplus
 extern "C" {
 #endif
-    JpgRet GetJpgInstance(JpgInst ** ppInst, Int32 instIdx);
-    void	FreeJpgInstance(JpgInst * pJpgInst);
-    JpgRet CheckJpgInstValidity(JpgInst * pci);
+    JpgRet GetJpgInstance(Uint32 coreIdx, JpgInst ** ppInst, Int32 instIdx);
+    void FreeJpgInstance(Uint32 coreIdx, JpgInst * pJpgInst);
+    JpgRet CheckJpgInstValidity(Uint32 coreIdx, JpgInst * pci);
     JpgRet CheckJpgDecOpenParam(JpgDecOpenParam * pop);
 
     int JpuGbuInit(vpu_getbit_context_t *ctx, BYTE *buffer, int size);
@@ -305,28 +305,27 @@ extern "C" {
     unsigned int JpuGbuGetBit(vpu_getbit_context_t *ctx, int bit_num);
     unsigned int JpuGguShowBit(vpu_getbit_context_t *ctx, int bit_num);
 
-    int JpegDecodeHeader(JpgDecInfo * jpg);
-    int JpgDecQMatTabSetUp(JpgDecInfo *jpg, int instRegIndex);
-    int JpgDecHuffTabSetUp(JpgDecInfo *jpg, int instRegIndex);
-    int JpgDecHuffTabSetUp_12b(JpgDecInfo *jpg, int instRegIndex);
-    void JpgDecGramSetup(JpgDecInfo * jpg, int instRegIndex);
+    int JpegDecodeHeader(Uint32 coreIdx, JpgDecInfo * jpg);
+    int JpgDecQMatTabSetUp(Uint32 coreIdx, JpgDecInfo *jpg, int instRegIndex);
+    int JpgDecHuffTabSetUp(Uint32 coreIdx, JpgDecInfo *jpg, int instRegIndex);
+    int JpgDecHuffTabSetUp_12b(Uint32 coreIdx, JpgDecInfo *jpg, int instRegIndex);
+    void JpgDecGramSetup(Uint32 coreIdx, JpgDecInfo * jpg, int instRegIndex);
+    int JpgEncLoadHuffTab(Uint32 coreIdx, JpgInst *pJpgInst, int instRegIndex);
+    int JpgEncLoadHuffTab_12b(Uint32 coreIdx, JpgInst *pJpgInst, int instRegIndex);
+    int JpgEncLoadQMatTab(Uint32 coreIdx, JpgInst *pJpgInst, int instRegIndex);
 
+    JpgRet JpgEnterLock(Uint32 coreIdx);
+    JpgRet JpgLeaveLock(Uint32 coreIdx);
+    JpgRet JpgSetClockGate(Uint32 coreIdx, Uint32 on);
+
+    JpgInst *GetJpgPendingInstEx(Uint32 coreIdx, Uint32 instIdx);
+    void SetJpgPendingInstEx(Uint32 coreIdx, Uint32 instIdx, JpgInst *inst);
+    void ClearJpgPendingInstEx(Uint32 coreIdx, Uint32 instIdx);
 
     JpgRet CheckJpgEncOpenParam(JpgEncOpenParam * pop, JPUCap* cap);
     JpgRet CheckJpgEncParam(JpgEncHandle handle, JpgEncParam * param);
-    int JpgEncLoadHuffTab(JpgInst *pJpgInst, int instRegIndex);
-    int JpgEncLoadHuffTab_12b(JpgInst *pJpgInst, int instRegIndex);
-    int JpgEncLoadQMatTab(JpgInst *pJpgInst, int instRegIndex);
     int JpgEncEncodeHeader(JpgEncHandle handle, JpgEncParamSet * para);
     void JpgEncSetQualityFactor(JpgEncHandle handle, Uint32 quality, BOOL useStdTable);
-
-    JpgRet JpgEnterLock();
-    JpgRet JpgLeaveLock();
-    JpgRet JpgSetClockGate(Uint32 on);
-
-    JpgInst *GetJpgPendingInstEx(Uint32 instIdx);
-    void SetJpgPendingInstEx(JpgInst *inst, Uint32 instIdx);
-    void ClearJpgPendingInstEx(Uint32 instIdx);
 
     Uint32 GetDec8bitBusReqNum(JpgFrameFormat iFormat, PackedFormat oPackMode);
     Uint32 GetDec12bitBusReqNum(JpgFrameFormat iFormat, PackedFormat oPackMode);

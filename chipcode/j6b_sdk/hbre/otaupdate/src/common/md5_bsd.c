@@ -34,12 +34,7 @@
  ***********************************************************************
  */
 
-# if defined(_KERNEL)
-#  include <sys/systm.h>
-# else
-#  include <string.h>
-# endif
-
+#include <string.h>
 #include "md5_bsd.h"
 
 /*
@@ -203,7 +198,11 @@ void MD5Final (unsigned char hash[], MD5_CTX *mdContext)
       //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
       (unsigned char)((mdContext->buf[i] >> 24) & 0xFFU);
   }
+  #ifdef __linux__
+  bcopy((char *)mdContext->digest, (char *)hash, 16);
+  #else
   memcpy(hash, mdContext->digest, 16);
+  #endif
 }
 
 /* Basic MD5 step. Transforms buf based on in.

@@ -1,4 +1,5 @@
 #include <unistd.h>
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -14,7 +15,35 @@
 #include "socket/socket_manager.h"
 #include "socket/socket.h"
 
+#define HB_VIO_PIPELINE_MAX 64u
+
+struct pipeline_y8bit_mem {
+    uint8_t *mem_ptr;
+    size_t mem_size;
+};
+
 static uint32_t default_ip_port = DEFAULT_PORT;
+static struct pipeline_y8bit_mem g_pipeline_y8bit_mem[HB_VIO_PIPELINE_MAX];
+
+static __attribute__((constructor)) void init(void)
+{
+    for (uint32_t pipeline_index = 0u; pipeline_index < HB_VIO_PIPELINE_MAX; ++pipeline_index) {
+        g_pipeline_y8bit_mem[pipeline_index].mem_ptr = NULL;
+        g_pipeline_y8bit_mem[pipeline_index].mem_size = 0;
+    }
+}
+
+static __attribute__((destructor)) void term(void)
+{
+    for (uint32_t pipeline_index = 0u; pipeline_index < HB_VIO_PIPELINE_MAX; ++pipeline_index) {
+        if (g_pipeline_y8bit_mem[pipeline_index].mem_ptr) {
+            free(g_pipeline_y8bit_mem[pipeline_index].mem_ptr);
+            g_pipeline_y8bit_mem[pipeline_index].mem_ptr = NULL;
+            g_pipeline_y8bit_mem[pipeline_index].mem_size = 0;
+        }
+    }
+}
+
 tool_event_t *hb_tool_start_transfer(uint32_t port)
 {
     int32_t ret = 0;
@@ -87,11 +116,45 @@ int32_t hb_tool_send_yuv_pic(tool_event_t * ev, pic_info_t *info, void *y, uint3
     int32_t ret = 0;
     cmd_header_new_t header = {0};
     tool_base_t *t_base = NULL;
+    bool y_10_12bit_send = false;
 
     if ((ev) && (ev->ev_base)) {
         t_base = ev->ev_base;
     } else {
         return -1;
+    }
+
+    if (info->pipe_id >= HB_VIO_PIPELINE_MAX) {
+        fprintf(stderr, "Invalide pipeline id %d, should be less than %d",
+                info->pipe_id, HB_VIO_PIPELINE_MAX);
+        return -1;
+    }
+
+    if (info->format == YUV_NV12_Y_10BIT || info->format == YUV_NV12_Y_12BIT) {
+        y_10_12bit_send = true;
+        if (g_pipeline_y8bit_mem[info->pipe_id].mem_ptr && g_pipeline_y8bit_mem[info->pipe_id].mem_size < y_size / 2) {
+            free(g_pipeline_y8bit_mem[info->pipe_id].mem_ptr);
+            g_pipeline_y8bit_mem[info->pipe_id].mem_ptr = (uint8_t *)malloc(y_size / 2);
+            if (g_pipeline_y8bit_mem[info->pipe_id].mem_ptr == NULL) {
+                fprintf(stderr, "%s,%d: Host no enough memory", __func__, __LINE__);
+                return -1;
+            }
+            g_pipeline_y8bit_mem[info->pipe_id].mem_size = y_size / 2;
+        } else if (!g_pipeline_y8bit_mem[info->pipe_id].mem_ptr) {
+            g_pipeline_y8bit_mem[info->pipe_id].mem_ptr = (uint8_t *)malloc(y_size / 2);
+            if (g_pipeline_y8bit_mem[info->pipe_id].mem_ptr == NULL) {
+                fprintf(stderr, "%s,%d: Host no enough memory", __func__, __LINE__);
+                return -1;
+            }
+            g_pipeline_y8bit_mem[info->pipe_id].mem_size = y_size / 2;
+        }
+        // convert nv12_y8_10bit to nv12_y8bit
+        for (size_t y_mem_index = 1; y_mem_index < y_size; y_mem_index += 2) {
+            g_pipeline_y8bit_mem[info->pipe_id].mem_ptr[y_mem_index / 2] = ((uint8_t *)y)[y_mem_index];
+        }
+        info->format = YUVNV12;
+        info->stride = info->stride / 2u;
+        y_size /= 2;
     }
 
     // create head
@@ -115,7 +178,15 @@ int32_t hb_tool_send_yuv_pic(tool_event_t * ev, pic_info_t *info, void *y, uint3
     header.header_crc = 0;
     header.chip_version = TOOL_VERSION;
 
-    ret = send_data_to_pc_limit_bd(t_base, &header, y, y_size, uv, uv_size, ext, ext_size, NULL, 0);
+    ret = send_data_to_pc_limit_bd(t_base, &header,
+                                   y_10_12bit_send ? g_pipeline_y8bit_mem[info->pipe_id].mem_ptr : y,
+                                   y_size,
+                                   uv,
+                                   uv_size,
+                                   ext,
+                                   ext_size,
+                                   NULL,
+                                   0);
 
     return ret;
 }

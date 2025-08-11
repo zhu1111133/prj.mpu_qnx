@@ -199,38 +199,21 @@ int32_t get_isp_pipe(uint32_t pipeline_id, hbn_vnode_handle_t *p_isp_fd)
 		attach_pipe.pipeline_id = pipeline_id;
 		attach_pipe.hw_id = 0;
 
-		vio_log("[hw%d][flow%d]ctx id set to -1\n", attach_pipe.hw_id, pipeline_id);
 		ret = hbn_vnode_open(HB_ISP, attach_pipe.hw_id, -1, &vnode_magic_id);
 		if (ret < 0)
 			return -HB_VIO_ISP_NOT_INIT;
-		vio_log("[hw%d][flow%d]get ctxid= %d, ret = %d!\n", attach_pipe.hw_id, pipeline_id, attach_pipe.ctx_id, ret);
 
 		ext_data.id = (uint32_t)supply_id_get_ctx_id;
 		ext_data.arg = &attach_pipe;
+#ifdef __QNX__
 		ext_data.data_size = (int32_t)sizeof(isp_attach_pipe_t);
+#endif
 
 		ret = hbn_vnode_get_ctrl(vnode_magic_id, &ext_data);
 		vio_log("[hw%d][flow%d]get ctxid= %d, ret = %d!\n", attach_pipe.hw_id, pipeline_id, attach_pipe.ctx_id, ret);
 		if (ret != HB_SUCCESS) {
 			hbn_vnode_close(vnode_magic_id);
-			attach_pipe.pipeline_id = pipeline_id;
-			attach_pipe.hw_id = 1;
-
-			ret = hbn_vnode_open(HB_ISP, attach_pipe.hw_id, -1, &vnode_magic_id);
-			if (HB_SUCCESS != ret) {
-				return -HB_VIO_ISP_NOT_INIT;
-			}
-			vio_log("[hw%d][flow%d]get ctxid= %d, ret = %d!\n", attach_pipe.hw_id, pipeline_id, attach_pipe.ctx_id, ret);
-
-			ext_data.id = (uint32_t)supply_id_get_ctx_id;
-			ext_data.arg = &attach_pipe;
-			ext_data.data_size = (int32_t)sizeof(isp_attach_pipe_t);
-
-			ret = hbn_vnode_get_ctrl(vnode_magic_id, &ext_data);
-			if (ret != HB_SUCCESS) {
-				vio_err("[hw%d][flow%d]get ctxid  fail!\n", attach_pipe.hw_id, pipeline_id);
-				return -HB_VIO_ISP_NOT_INIT;
-			}
+			return -HB_VIO_ISP_NOT_INIT;
 		}
 
 		if (((uint32_t)ISP_INVAILD_VALUE == attach_pipe.ctx_id) || (pipeline_id != attach_pipe.pipeline_id)) {

@@ -17,7 +17,7 @@ ccflags-y +=  -I${srctree}/../hobot-drivers/syscon/
 endif
 
 obj-$(CONFIG_HOBOT_CAMSYS) += hobot_camsys.o
-hobot_camsys-objs := hobot_camsys_ops.o hobot_camsys_dev_linux.o hobot_camsys_hw_reg.o
+hobot_camsys-objs := hobot_camsys_ops.o hobot_dev_camsys.o hobot_camsys_hw_reg.o
 ccflags-y += -I$(INC_DIR)/vpf/
 
 ifneq ($(CONFIG_HOBOT_CAMSYS_STL),)

@@ -65,6 +65,9 @@ struct _sensor_fsm_t {
 	uint32_t black_level;
 	uint8_t is_remote_stream_created;
 	void *p_remote_sensor_frame;
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+	uint32_t reload_calib; // reload calib from iq
+#endif
 };
 
 void sensor_fsm_clear(sensor_fsm_ptr_t p_fsm);

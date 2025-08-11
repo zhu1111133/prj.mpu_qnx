@@ -190,7 +190,11 @@ osal_static void pym_check_roi_box_info(const roi_box_t *roi_box, uint32_t chn, 
 	}
 
 	if ((roi_box->wstride_y < roi_box->out_width) || (roi_box->wstride_uv < roi_box->out_width) ||
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	    (roi_box->wstride_y > 2u * PYM_MAX_WIDTH) || (roi_box->wstride_uv > 2u * PYM_MAX_WIDTH)) {
+#else
 	    (roi_box->wstride_y > PYM_MAX_WIDTH) || (roi_box->wstride_uv > PYM_MAX_WIDTH)) {
+#endif
 		vpf_err("Wrong ds stride, y = %d, uv = %d, should >= width %d, and < MAX_WIDTH %d\n",
 			roi_box->wstride_y, roi_box->wstride_uv, roi_box->out_width, PYM_MAX_WIDTH);
 		(*err_count)++;
@@ -401,7 +405,11 @@ osal_static uint32_t pym_src_info_check(const chn_ctrl_t *chn_ctrl)
 	}
 
 	if ((src_in_stride_y < src_in_width) || (src_in_stride_uv < src_in_width) ||
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	    (src_in_stride_y > 2u * PYM_MAX_WIDTH) || (src_in_stride_uv > 2u *PYM_MAX_WIDTH)) {
+#else
 	    (src_in_stride_y > PYM_MAX_WIDTH) || (src_in_stride_uv > PYM_MAX_WIDTH)) {
+#endif
 		vpf_err("Wrong src input stride, y = %d, uv = %d, should >= width(%d), and < MAX_WIDTH(%d)\n",
 			src_in_stride_y, src_in_stride_uv, src_in_width, PYM_MAX_WIDTH);
 		err_count++;
@@ -677,12 +685,14 @@ osal_static int32_t pym_common_config_check(pym_cfg_t *pym_cfg)
 		err_count++;
 	}
 
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	if (pym_cfg->hw_id >= PYM4_HW_ID) {
 		if (pym_cfg->pym_mode != (uint8_t)PYM_M2M_MODE) {
 			vpf_err("Pym cfg wrong, pym%d could not set online check pls.\n", pym_cfg->hw_id);
 			err_count++;
 		}
 	}
+#endif
 	if (pym_cfg->output_buf_num > PYM_MAX_BUF_NUM) {
 		vpf_err("Pym cfg wrong, pym out put number config err = %d, check pls.", pym_cfg->output_buf_num);
 		err_count++;
@@ -799,7 +809,7 @@ int32_t pym_attr_check(void *attr, vpf_attr_type attr_type)
 			break;
 	}
 
-	vpf_log("attr type %d check done", attr_type);
+	vpf_dbg("attr type %d check done", attr_type);
 	return ret;
 }
 
@@ -824,6 +834,7 @@ int32_t pym_attr_check(void *attr, vpf_attr_type attr_type)
  * @design
  */
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t pym_node_parser_config(const void *root, pym_cfg_t *pym_cfg)
 {
 	int32_t ret;
@@ -850,6 +861,39 @@ int32_t pym_node_parser_config(const void *root, pym_cfg_t *pym_cfg)
 		vpf_err("chn_ctrl no json node.\n");
 		return -HBN_STATUS_PYM_INVALID_PARAMETER;
 	}
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if (pym_cfg->hw_id == 0u) {
+		if (pym_cfg->chn_ctrl.bl_max_layer_en > SIGIB_PYM0_BL_MAX_LAYER){
+			pym_cfg->chn_ctrl.bl_max_layer_en = SIGIB_PYM0_BL_MAX_LAYER;
+			vpf_warn("sigib: bl_max_layer_en should not exceed (0, %d] , change to %d\n",
+					SIGIB_PYM0_BL_MAX_LAYER, pym_cfg->chn_ctrl.bl_max_layer_en);
+		}
+		if (pym_cfg->chn_ctrl.ds_roi_en > SIGIB_PYM0_DS_MAX_LAYER_MASK) {
+			pym_cfg->chn_ctrl.ds_roi_en = pym_cfg->chn_ctrl.ds_roi_en & SIGIB_PYM0_DS_MAX_LAYER_MASK;
+			vpf_warn("sigib: ds_roi_en should not exceed (0, %d], change to %d\n",
+					SIGIB_PYM0_DS_MAX_LAYER_MASK, pym_cfg->chn_ctrl.ds_roi_en);
+		}
+	} else if(pym_cfg->hw_id == 4u) {
+		if (pym_cfg->chn_ctrl.bl_max_layer_en > SIGIB_PYM4_BL_MAX_LAYER) {
+			pym_cfg->chn_ctrl.bl_max_layer_en = SIGIB_PYM4_BL_MAX_LAYER;
+			vpf_warn("sigib: bl_max_layer_en should not exceed (0, %d], change to %d\n",
+					SIGIB_PYM4_BL_MAX_LAYER, pym_cfg->chn_ctrl.bl_max_layer_en);
+		}
+		if (pym_cfg->chn_ctrl.ds_roi_en > SIGIB_PYM4_DS_MAX_LAYER_MASK) {
+			pym_cfg->chn_ctrl.ds_roi_en = pym_cfg->chn_ctrl.ds_roi_en & SIGIB_PYM4_DS_MAX_LAYER_MASK;
+			vpf_warn("sigib: ds_roi_en should not exceed (0, %d], change to %d\n",
+					SIGIB_PYM4_DS_MAX_LAYER_MASK, pym_cfg->chn_ctrl.ds_roi_en);
+		}
+	} else {
+		vpf_err("sigib: hw_id %d wrong\n", pym_cfg->hw_id);
+		return -HBN_STATUS_PYM_INVALID_PARAMETER;
+	}
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	pym_cfg->indata_type = (uint8_t)vpf_get_json_value_default(json, "format", PYM_SIGIB_IN_TYPE_DEFAULT_VAL);
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	pym_cfg->outdata_type = (uint8_t)vpf_get_json_value_default(json, 
+														"output_force_8bit", PYM_SIGIB_OUT_TYPE_DEFAULT_VAL);
+#endif
 	pym_cfg->magicNumber = MAGIC_NUMBER;
 	pym_cfg_info_print(pym_cfg);
 

@@ -300,6 +300,10 @@ typedef enum {
     RETCODE_VLC_BUF_FULL,               /**< This means that VLC buffer is full in encoder. (WAVE5 only) */
     RETCODE_VPU_BUS_ERROR,              /**< This means that unrecoverable failure is occurred like as VPU bus error. In this case, host should call VPU_SwReset with SW_RESET_FORCE mode. (WAVE5 only) */
     RETCODE_INVALID_SFS_INSTANCE,       /**< This means that current instance can't run sub-framesync. (already an instance was running with sub-frame sync (WAVE5 only) */
+#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
+    RETCODE_CMD_IN_PROCESS,
+    RETCODE_CMD_QUEUE_NOT_READY,
+#endif
 } RetCode;
 
 /************************************************************************/
@@ -2262,6 +2266,9 @@ It sets the mode of error conceal.
     BOOL debug;
 #ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
     mc_video_cmd_prio_t cmd_prio;
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+    BOOL lowLightEnhance; /**< It processes luma in 10 bits and chroma in 8 bits. */
 #endif
 } DecOpenParam;
 
@@ -4886,6 +4893,9 @@ When cu16_pred_flag_l0 and cu16_pred_flag_l1 are all 0, the CU16 is encoded with
 #ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
     mc_video_cmd_prio_t cmd_prio;
 #endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+    BOOL lowLightEnhance; /**< It processes luma in 10 bits and chroma in 8 bits. */
+#endif
 } EncOpenParam;
 
 /**
@@ -5118,6 +5128,12 @@ identical with the specified picture stream buffer address by HOST.
 
     Uint32  picDistortionLow;  /**< The 32bit lowest difference value(SSD) between an original block and a reconstructed block in the encoded picture. It can be an indicator for image quality. Host cannot tune quality by using this value, because this value is not an input parameter, but a reporting value. */
     Uint32  picDistortionHigh; /**< The 32bit highest difference value(SSD) between an original block and a reconstructed block in the encoded picture. It can be an indicator for image quality. Host cannot tune quality by using this value, because this value is not an input parameter, but a reporting value. */
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+    Uint32 picDistortionULow;  /**< The 32bit lowest difference value(SSD) between an original block and a reconstructed block in the encoded picture. It can be an indicator for image quality. Host cannot tune quality by using this value, because this value is not an input parameter, but a reporting value. */
+    Uint32 picDistortionUHigh; /**< The 32bit highest difference value(SSD) between an original block and a reconstructed block in the encoded picture. It can be an indicator for image quality. Host cannot tune quality by using this value, because this value is not an input parameter, but a reporting value. */
+    Uint32 picDistortionVLow;  /**< The 32bit lowest difference value(SSD) between an original block and a reconstructed block in the encoded picture. It can be an indicator for image quality. Host cannot tune quality by using this value, because this value is not an input parameter, but a reporting value. */
+    Uint32 picDistortionVHigh; /**< The 32bit highest difference value(SSD) between an original block and a reconstructed block in the encoded picture. It can be an indicator for image quality. Host cannot tune quality by using this value, because this value is not an input parameter, but a reporting value. */
+#endif
 /**
 @verbatim
 SVC layer type of the encoded picture

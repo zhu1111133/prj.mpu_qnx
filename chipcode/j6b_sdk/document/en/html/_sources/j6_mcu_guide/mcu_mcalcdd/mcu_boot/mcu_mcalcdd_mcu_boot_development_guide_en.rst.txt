@@ -1,0 +1,193 @@
+MCU Boot Solution Design
+============================================================
+
+.. _MCU Boot Solution Design:
+
+Overall Boot Process
+-------------------------------------------------------------------------------------
+
+For a detailed introduction to the Boot module, refer to :doc:`J6X Boot Mode <../../../j6_sysdev/boot/j6_sysdev_boot_bootmode_en>`.
+
+The overall Boot process is shown in the figure below:
+
+
+Using Flash to Store Board ID
+-------------------------------------------------------------------------------------
+
+The process to store the Board ID in Flash is shown below:
+
+.. image:: media_en/sbl_flash_boardid_en.png
+    :align: center
+
+The exact address of the Board ID in Flash is defined in :ref:`Flash Partition Table <section-fpt>`.
+
+
+MCU Boot Overview
+-------------------------------------------------------------------------------------
+
+The MCU Boot process consists of:
+
+1. Initialize the required modules.
+
+2. Parse the boot method based on BootInfo.
+
+3. Select the image loading method according to the boot mode.
+
+4. Verify the loaded image and execute it if verification passes, otherwise enter error handling.
+
+Module Initialization
+-------------------------------------------------------------------------------------
+
+Related modules and initialization functions:
+
+- Syscnt: Enable the system clock source.
+- Uart: Initialize the Uart module.
+- MCUsysClk: MCU peripheral clock configuration.
+- ADC: Obtain Board ID via the ADC interface.
+- PmicGpio: Identify board type via Board ID and configure related PmicGpio.
+- CrcHw: Initialize hardware CRC.
+- Fls: Initialize the Flash module.
+- Gic: Initialize the GIC (only in Secure mode).
+- Ipc_Irq: Register IPC interrupt handlers used in Secure mode (only in Secure mode).
+- Ipc: Initialize the IPC module (only in Secure mode).
+- Crypto: Initialize Crypto module (only in Secure mode).
+- Usb: Initialize the USB module (only in USB download mode).
+
+Obtaining BootInfo
+-------------------------------------------------------------------------------------
+
+The process to obtain BootInfo in MCU Boot is shown below:
+
+.. image:: media_en/BootInfo.png
+    :align: center
+
+BootStrap is configured based on the hardware DIP settings.
+The value of AonBootInfo is stored in the AON register and is invalid by default.
+The value of BootCount is also stored in the AON register and is incremented by BootRom.
+
+In BootMode3, the boot mode is set to NonSecure.
+In BootMode1, it is set to Secure.
+
+
+PmicGpio Configuration
+-------------------------------------------------------------------------------------
+
+In serial download mode, the SPL image must be downloaded to the Main domain, which requires powering up the Main domain in advance by enabling the Main domain PMIC and calling the power-up function.
+
+Loading Images
+-------------------------------------------------------------------------------------
+
+The method to load images is determined by BootInfo:
+
+- The `BootDownloadSrc` can be Flash or Serial.
+
+- Based on `BootSrc`, the Serial mode can be Uart or USB.
+
+Image Verification and Execution
+-------------------------------------------------------------------------------------
+
+In NonSecure (Flash) and Secure modes, image verification is required.
+
+In NonSecure (Flash) mode, both the image Header and Code must pass CRC checks.
+
+In Secure mode:
+
+- First, calculate the Hash of the image Header, and then verify the signature of the Hash.
+
+- After the Header passes verification, repeat the same process for the image Code.
+
+- If both Header and Code pass, jump to the image execution address.
+
+
+MCU Boot
+-------------------------------------------------------------------------------------
+
+MCU Boot consists of two stages: SBL Boot and MCU Boot.
+
+In Flash download mode, during the SBL stage, the system downloads, verifies, and runs the MCU image . In the MCU Boot stage, it downloads, verifies, and runs the SPL image.
+
+In Serial download mode, during the SBL stage, the system downloads and verifies both the SPL and MCU images, and then runs the MCU image. Since the SPL image also requires the USB driver after it starts, to avoid having two USB drivers active at the same time, the system does not immediately execute the SPL image after it's loaded. Instead, the SPL image is executed during the MCU Boot stage.
+
+.. attention::
+
+	In Secure mode, if booting from Flash, make sure that the Crypto module, along with its dependent IPC and interrupts, are functional. Otherwise, the MCU image will fail to verify the signature when verifying the SPL image.
+
+Main Boot
+-------------------------------------------------------------------------------------
+
+After DDR initialization is completed by the SPL image, a flag is written in AON SRAM.
+A task in the MCU image loops to monitor this flag. Once it is set, modules requiring DDR will initialize (e.g., PwrIf, Scmi).
+When the SPL image finishes and Main Boot enters the bl31 phase, it checks whether the `ScmiProcess` in the MCU image is running, and waits up to 10 seconds.
+Once `Scmi` initialization is complete and `ScmiProcess` is running, `bl31` continues execution.
+
+Abnormal Reboot Description
+-------------------------------------------------------------------------------------
+
+The reboot reasons recorded during the MCU Boot stage are uniformly logged as `SBL Panic`.
+When image download or verification fails, the boot log will display the SBL version, and the system will execute a reboot process.
+
+Image Download Failure:
+1. Parsed image address is invalid, e.g., using a 32M flash but the address lies between 32M~64M.
+2. Image length is abnormal and exceeds the flash address range.
+
+Image Verification Failure:
+1. Corrupted image causes verification failure.
+2. Abnormalities in the SRAM used to store the image cause verification failure. For example, if the VDSP SRAM that stores the SPL image is faulty or not properly initialized, it may lead to SPL image verification failure.
+3. Key mismatch causes image signature verification failure.
+4. If the interrupt used by the Crypto module is disabled, calls to Crypto interfaces for Hash calculation or signature verification may fail.
+
+MCU Boot Recovery Partition Entry Mechanism
+-------------------------------------------------------------------------------------
+
+.. _MCU Boot Recovery Partition Entry Mechanism:
+
+MCU Boot enters the Recovery partition under the following conditions:
+
+
+2. The `recovery_cmd` flag in the AON register is set to 0x5.
+3. In the parsed Slot data from the Misc partition, both A and B partitions are marked as corrupted.
+
+ROM BootCount Description
+-------------------------------------------------------------------------------------
+
+.. _ROM BootCount Description:
+
+1. The selection between main and backup partitions is determined based on the ROM boot count. This count register is incremented automatically during ROM boot.
+2. In MCU Only mode, during the Autosar phase when determining the boot mode (normal or MCU Only), if it's MCU Only, the MCU will clear the ROM bootcount to 0.
+3. Before U-Boot executes a reset command to reboot, it will clear the ROM bootcount to 0.
+4. The ROM bootcount is only cleared to 0 when the system successfully enters the kernel. If a test case fails to enter the kernel normally, the MCU side must proactively call the `Bl_ClearBootCount` interface to clear the ROM bootcount to 0.
+
+
+SBL Board-Level Customization Architecture
+-------------------------------------------------------------------------------------
+
+.. _SBL Board-Level Customization Architecture:
+
+To meet functional configuration needs of specific IO and other board-level customization, SBL includes a board customization framework for customer use.
+
+1. Framework Overview
+
+Board customization structure diagram:
+
+.. image:: media_en/Boot.png
+    :align: center
+
+2. Handler Function Interfaces
+
+- Handler_General_Init: Initialize customized peripherals used by SBL (e.g., I2C, PORT).
+- If PMIC initialization is required, it should be implemented within this callback. Note that in a software reset scenario, the PMIC watchdog (WDG) is still running, so if you intend to feed the watchdog, PMIC initialization is not necessary.
+- Handler_p_Feed: Implement the logic for feeding the watchdog.
+- Handler_p_CloseDog: Implement the logic for disabling the watchdog.
+- Handler_p_PmicGpio: Encode PMIC GPIO configuration.
+- Handler_Pmic_Deinit: Encode PMIC DeInit logic.
+- Handler_General_Deinit: Deinitialize special peripheral features used by SBL and release related resources to prevent interference with Autosar functionality.
+
+3. How to Use This Framework
+
+- This section uses the PORT module as an example to demonstrate how to apply the framework. Unless otherwise specified, all referenced code paths are under `BootLoader/BoardId/`.
+- Prepare the configuration file `Port_PBcfg.c`. A template is available at `Config/Customer/Port`.
+- Modify the `Port_PBcfg.c` file: only include the required IO configurations in `Port_McuPinConfigs_Customer`.
+- Under the `sys/` directory, define `Board_Customer.c`, and implement it following the structure of other board-level source files.
+- In `Board_main.c`, implement the `Board_GetType` interface. Based on board ID, obtain the address of the global variable of type `BoardData_Type`. Here assume the global variable is named `Customer_Data`.
+- Handler_General_Init Initialization: Make sure this is called after SBL reads the Board ID. An example call can be found in `main.c` under the `SBL` path.
+- After completing related functions, make sure to call `Handler_General_Deinit` to release the corresponding peripheral resources, or it may affect the operation of Autosar.

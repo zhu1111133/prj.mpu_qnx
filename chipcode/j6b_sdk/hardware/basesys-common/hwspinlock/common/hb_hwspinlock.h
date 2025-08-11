@@ -14,10 +14,6 @@
 #ifndef HB_HWSPINLOCK_H
 #define HB_HWSPINLOCK_H
 
-#if defined __cplusplus
-extern "C" {
-#endif
-
 /**
  * Caution: In raw mode, User must protect the routine of getting hardware lock with mutex
  * or spinlock to avoid dead-lock, that will let user can do some time-consuming
@@ -265,9 +261,5 @@ int32_t hb_hwspinlock_deinit();
  * @design
  */
 int32_t hb_hwspinlock_reset(uint32_t lock_id);
-
-#if defined __cplusplus
-}
-#endif
 
 #endif /* HB_HWSPINLOCK_H */

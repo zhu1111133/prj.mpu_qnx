@@ -16,7 +16,7 @@
 #endif
 #include <drm/drm_plane.h>
 #include <drm/drm_plane_helper.h>
-#elif defined(__FREERTOS__)
+#elif defined(HOBOT_MCU_CAMSYS)
 #include <camsys_common.h>
 #else
 #include <osal.h>

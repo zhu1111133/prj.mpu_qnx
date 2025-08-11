@@ -537,6 +537,8 @@ void vnode_buf_mgr_destroy(vnode_buffer_mgr_t *this)
 			free(this->image);
 		}
 		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+		free(this->frame_desc);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 		free(this);
 		this = NULL;
 		vpm_hb_mem_deinit();

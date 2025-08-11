@@ -1,12 +1,19 @@
 /*************************************************************************
  *                     COPYRIGHT NOTICE
- *            Copyright 2021 Horizon Robotics, Inc.
+ *            Copyright 2021-2025 Horizon Robotics, Inc.
  *                   All rights reserved.
  *************************************************************************/
 
-#if defined(RPROC_QNX)
-#include <osal.h>
+/**
+ * @file hobot_rpmsg_char.c
+ *
+ * @NO{S17E09C02U}
+ * @ASIL{B}
+ */
+
+#if defined(__QNX__)
 #include <rpmsg/virtio.h>
+#include <linux_compat.h>
 #include "qnx_cdev.h"
 #else
 #include <linux/delay.h>
@@ -34,11 +41,22 @@
 #include <linux/kfifo.h>
 #endif
 
+#include <osal.h>
 #include "hobot_rpmsg.h"
 
-#if defined(RPROC_QNX)
+#if defined(__QNX__)
 #ifndef KERN_NOTICE
 #define KERN_NOTICE ""
+#endif
+#define KBUILD_MODNAME "rpmsg_char"
+#define printk_ratelimited printf
+#define fl_owner_t int32_t
+#define down_write osal_sema_down_interruptible
+#define up_write osal_sema_up
+#define down_read osal_sema_down_interruptible
+#define up_read osal_sema_up
+#define init_rwsem(x) osal_sema_init(x, 1)
+#define wake_up_interruptible osal_wake_up
 
 // ref: hardware/basesys-qnx/helper/qnx_cdev.c:4
 struct driver_context {
@@ -47,14 +65,7 @@ struct driver_context {
 	struct file cfile;
 	int32_t open_ret;
 };
-
 #endif
-#define printk_ratelimited printf
-#define ktime_get_real_ts64 osal_time_get_real
-#define fl_owner_t int32_t
-extern void atomic_set(volatile unsigned *__loc, unsigned __bits);
-#endif
-
 
 /* convenience wrappers for printing errors and debug messages */
 #define rpmsg_fmt(fmt) "hb_rpmsg: %s() [%d]: "fmt
@@ -65,7 +76,7 @@ extern void atomic_set(volatile unsigned *__loc, unsigned __bits);
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define rpmsg_warn(fmt, ...) osal_pr_warn(rpmsg_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define rpmsg_dbg(fmt, ...) rproc_dbg(rpmsg_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
+#define rpmsg_dbg(fmt, ...) osal_pr_debug(rpmsg_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 #define rpmsg_log_ratelimited(level, fmt, ...) \
@@ -75,11 +86,15 @@ extern void atomic_set(volatile unsigned *__loc, unsigned __bits);
 
 /* ioctl*/
 #define RPMSG_CHRDEV_IOC_MAGIC		'h'
+#if defined(__QNX__)
 #define RPMSG_IO_SET_TIMEOUT		_IOWR(RPMSG_CHRDEV_IOC_MAGIC, 0, int32_t)
+#else
+#define RPMSG_IO_SET_TIMEOUT		_IO(RPMSG_CHRDEV_IOC_MAGIC, 0)
+#endif
 #define RPMSG_IO_SET_CRC_CHECK		_IO(RPMSG_CHRDEV_IOC_MAGIC, 1)
 #define RPMSG_IO_NR_VER_CHECK		_IOWR(RPMSG_CHRDEV_IOC_MAGIC, 2, struct rpmsg_ver_check_info)
 #define RPMSG_VER_MAJOR			(1)
-#define RPMSG_VER_MINOR			(0)
+#define RPMSG_VER_MINOR			(1)
 
 #define INVALID_ARG			(1)
 #define INVALID_SERVER			(2)
@@ -118,6 +133,21 @@ struct error_message {
 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	const char *error_message;
 };
+
+#if defined(__linux__)
+/**
+ * @struct rpmsg_info_s
+ * Define the descriptor of rpmsg send and recv info.
+ * @NO{S17E09C02}
+ */
+struct rpmsg_info_s {
+	uint64_t buf;/** data buffer*/
+	int32_t len;/** data length*/
+	int32_t timeout;/** timeout in block transfer mode in milliseconds*/
+	uint32_t use_def_timeout;/** !0: use default timeout, 0: use new timeout*/
+};
+#endif
+
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static struct error_message message[RPMSG_ERR_NR] = {
 	{0, NULL},
@@ -158,15 +188,20 @@ struct rpmsg_char_port {
 	struct debug_statistics statistics;
 	struct proc_dir_entry *statistics_entry;
 	dev_t devno;
+#if defined(__QNX__)
 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
-#if defined(RPROC_QNX)
 	struct qnx_cdev cdev;
 #else
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct cdev cdev;
 #endif
 	int32_t sleep_ms;
 	osal_list_head_t list;
+#if defined(__QNX__)
 	osal_sem_t valid_rwsem;
+#else
+	struct rw_semaphore valid_rwsem;
+#endif
 	int32_t valid;
 	osal_mutex_t write_mutex;
 	char *write_buffer;
@@ -191,12 +226,12 @@ struct global_data {
 	osal_mutex_t chrdev_list_mutex;
 };
 
-#if defined(RPROC_QNX)
+#if defined(__QNX__)
 #define RPMSG_PORT_MAX 8
-int rpmsg_port_id = 0;
-struct rpmsg_char_port *g_port[RPMSG_PORT_MAX] = {0};
+static int rpmsg_port_id = 0;
+static struct rpmsg_char_port *g_port[RPMSG_PORT_MAX] = {0};
 
-struct rpmsg_char_port *rpmsg_port_by_name(char *name)
+static struct rpmsg_char_port *rpmsg_port_by_name(char *name)
 {
 	int i = 0;
 
@@ -217,7 +252,7 @@ static struct global_data gd;
 
 /*rpmsg debug parameter*/
 static int g_enable_timestamp = -1;
-#if !defined(RPROC_QNX)
+#if defined(__linux__)
 module_param(g_enable_timestamp, int, 0644);
 MODULE_PARM_DESC(g_enable_timestamp, "enable timestamp log for rpmsg server");
 #endif
@@ -300,7 +335,7 @@ static ssize_t proc_fifo_size_write(struct file *file, /* PRQA S 3673 */
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 		(((struct seq_file *)file->private_data)->private);
 
-#if defined __QNX__
+#if defined(__QNX__)
 	port->fifo_size.user_cfg_size = atoi(buffer);
 #else
 	if (kstrtouint_from_user(buffer, count, 10, &port->fifo_size.user_cfg_size) != 0) {
@@ -344,18 +379,15 @@ static int32_t proc_top_dir_init(const struct platform_device *pdev, struct glob
 	return 0;
 }
 
-extern void remove_proc_entry(const char *name, struct proc_dir_entry *parent);
 static void proc_top_dir_deinit(void)
 {
 	remove_proc_entry("rpmsg_server", NULL);
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_0
 static int32_t rpmsg_char_probe(struct rpmsg_device *rpdev)
 {
 	struct rpmsg_char_port *port = NULL;
 	int32_t ret = 0;
-
-rproc_dbg("%s(%d)\n", __func__, __LINE__);
 
 	// only registered server can trigger rpmsg_char_probe
 	// so we can find corresponding server certainly
@@ -370,11 +402,11 @@ rproc_dbg("%s(%d)\n", __func__, __LINE__);
 	osal_mutex_unlock(&gd.chrdev_list_mutex);
 	dev_info(&rpdev->dev, "%s server probe\n", port->server_name);
 
-	osal_sema_down_interruptible(&port->valid_rwsem);
+	down_write(&port->valid_rwsem);
 
 	if (port->valid != 0) {
 		dev_info(&rpdev->dev, "%s server already valid\n", port->server_name);
-		osal_sema_up(&port->valid_rwsem);
+		up_write(&port->valid_rwsem);
 
 		return 0;
 	}
@@ -385,7 +417,7 @@ rproc_dbg("%s(%d)\n", __func__, __LINE__);
 	if (port->write_buffer == NULL) {
 		dev_err(&rpdev->dev, "allocate write_buffer error\n");
 		ret = -1;
-		osal_sema_up(&port->valid_rwsem);
+		up_write(&port->valid_rwsem);
 
 		return ret;
 	}
@@ -396,7 +428,7 @@ rproc_dbg("%s(%d)\n", __func__, __LINE__);
 	rpdev->announce = true;
 	dev_set_drvdata(&rpdev->dev, (void *)port);
 
-	osal_sema_up(&port->valid_rwsem);
+	up_write(&port->valid_rwsem);
 
 	return 0;
 }
@@ -406,7 +438,7 @@ static void rpmsg_char_remove(struct rpmsg_device *rpdev)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	struct rpmsg_char_port *port = (struct rpmsg_char_port *)dev_get_drvdata(&rpdev->dev);
 
-	osal_sema_down_interruptible(&port->valid_rwsem);
+	down_write(&port->valid_rwsem);
 	// invalidate endpoint / rpmsg_device
 	port->valid = 0;
 	port->rpdev = NULL;
@@ -414,10 +446,10 @@ static void rpmsg_char_remove(struct rpmsg_device *rpdev)
 	rpdev->announce = false;
 	osal_kfree((void *)port->write_buffer);
 	port->write_buffer = NULL;
-	osal_sema_up(&port->valid_rwsem);
+	up_write(&port->valid_rwsem);
 
 	// wakeup any blocked readers
-	osal_wake_up(&port->readqueue); /* PRQA S 3469 */
+	wake_up_interruptible(&port->readqueue); /* PRQA S 3469 */
 }
 
 static int32_t rpmsg_char_cb(struct rpmsg_device *rpdev, void *data, /* PRQA S 3673 */
@@ -430,10 +462,15 @@ int32_t len, void *priv, uint32_t src) /* PRQA S 3206 */
 	bool save_sta = false;
 
 	if (0 <= g_enable_timestamp) {
-		ktime_get_real_ts64(&callback_start_time);
+		osal_time_get_real(&callback_start_time);
 	}
 	osal_mutex_lock(&port->fifo_mutex);
 	rpmsg_dbg("[%s] current users is %d\n", port->server_name, osal_atomic_read(&port->users));
+	if (osal_atomic_read(&port->users) <= 0) {
+		rpmsg_info("[%s] current users is %d\n", port->server_name, osal_atomic_read(&port->users));
+		osal_mutex_unlock(&port->fifo_mutex);
+		return 0;
+	}
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -460,7 +497,7 @@ int32_t len, void *priv, uint32_t src) /* PRQA S 3206 */
 	osal_mutex_unlock(&port->fifo_mutex);
 	if (save_sta) {
 		// wake up any blocked readers
-		osal_wake_up(&port->readqueue); /* PRQA S 3469 */
+		wake_up_interruptible(&port->readqueue); /* PRQA S 3469 */
 		rpmsg_dbg("success fifo in len %d\n", len);
 	} else {
 		rpmsg_log_ratelimited(KERN_NOTICE, "[%s] users[%d] failed fifo in len %d avail %u cnt %d.\n",
@@ -470,8 +507,8 @@ int32_t len, void *priv, uint32_t src) /* PRQA S 3206 */
 	}
 
 	if (0 <= g_enable_timestamp) {
-		ktime_get_real_ts64(&callback_end_time);
-		rpmsg_info("[%s][rpmsg callback] [sta][%09lld.%09ld] [end][%09lld.%09ld]\n",
+		osal_time_get_real(&callback_end_time);
+		rpmsg_info("[%s][rpmsg callback] [sta][%09lld.%09lld] [end][%09lld.%09lld]\n",
 			port->server_name,
 			callback_start_time.tv_sec, callback_start_time.tv_nsec,
 			callback_end_time.tv_sec, callback_end_time.tv_nsec);
@@ -480,13 +517,11 @@ int32_t len, void *priv, uint32_t src) /* PRQA S 3206 */
 	return 0;
 }
 
-#if defined(RPROC_QNX)
-#define KBUILD_MODNAME "rpmsg_char"
-#endif
-
 static struct rpmsg_driver rpmsg_char_driver = {
 	.drv.name = KBUILD_MODNAME,
-	// .drv.owner = THIS_MODULE,
+#if defined(__linux__)
+	.drv.owner = THIS_MODULE,
+#endif
 	.probe = rpmsg_char_probe,
 	.callback = rpmsg_char_cb,
 	.remove = rpmsg_char_remove,
@@ -572,11 +607,11 @@ static int32_t rpmsg_chrdev_open(struct inode *inode, struct file *file) /* PRQA
 	uint32_t size = 0u;
 
 	file->private_data = (void *)port;
-	osal_sema_down_interruptible(&port->valid_rwsem);
+	down_read(&port->valid_rwsem);
 	if (port->valid == 0) {
-		rpmsg_warn("no ready device:%s\n", port->server_name);
-		osal_sema_up(&port->valid_rwsem);
-#if defined __QNX__
+		rpmsg_err("[%s] no ready device\n", port->server_name);
+		up_read(&port->valid_rwsem);
+#ifdef __QNX__
 		return ENODEV;
 #else
 		return -ENODEV;
@@ -598,19 +633,22 @@ static int32_t rpmsg_chrdev_open(struct inode *inode, struct file *file) /* PRQA
 			rpmsg_err("rx_fifo alloc failed, ret = %d\n", ret);
 			osal_atomic_dec(&port->users);
 			osal_mutex_unlock(&port->fifo_mutex);
-			osal_sema_up(&port->valid_rwsem);
+			up_read(&port->valid_rwsem);
 			return -ENOMEM;
 		};
 		port->fifo_size.cur_cfg_size = size;
 		port->crc_check = 0;
 	}
 	osal_mutex_unlock(&port->fifo_mutex);
-	osal_sema_up(&port->valid_rwsem);
+	up_read(&port->valid_rwsem);
 
 	return 0;
 }
-
+#if defined __QNX__
 int32_t rpmsg_chrdev_flush(struct file *file, fl_owner_t id);
+#endif
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int32_t rpmsg_chrdev_release(struct inode *inode, struct file *file) /* PRQA S 3206, 3673 */
 {
@@ -620,7 +658,8 @@ int32_t rpmsg_chrdev_release(struct inode *inode, struct file *file) /* PRQA S 3
 #endif
 	return 0;
 }
-
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 int32_t rpmsg_chrdev_flush(struct file *file, fl_owner_t id)
 {
@@ -640,22 +679,23 @@ int32_t rpmsg_chrdev_flush(struct file *file, fl_owner_t id)
 		rpmsg_warn("rpmsg user count [%d] is unexpected\n", osal_atomic_read(&port->users));
 	}
 	osal_mutex_unlock(&port->fifo_mutex);
-	osal_sema_down_interruptible(&port->valid_rwsem);
+	down_read(&port->valid_rwsem);
 
 	if (port->valid == 0) {
 		rpmsg_dbg("no ready device\n");
-		osal_sema_up(&port->valid_rwsem);
+		up_read(&port->valid_rwsem);
 
 		return -ENODEV;
 	}
 
-	osal_sema_up(&port->valid_rwsem);
+	up_read(&port->valid_rwsem);
+#if defined __QNX__
 	// wake up to push reader return
 	osal_wake_up(&port->readqueue);
+#endif
 
 	return 0;
 }
-
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static uint16_t const crc16_table[256] = {
 	0x0000, 0xC0C1, 0xC181, 0x0140, 0xC301, 0x03C0, 0x0280, 0xC241, /* PRQA S 2850 */
@@ -724,7 +764,7 @@ static int32_t read_fifo_crc(struct rpmsg_char_port *port, int32_t actual_len,
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	ret = osal_fifo_out(rxfifo, (uint8_t *)&crc_val_expect, CRC_VAL_SIZE);
 	if (ret != CRC_VAL_SIZE) {
-		rpmsg_err("[%s]crc_val_expect osal_fifo_out failed, ret = %d\n", port_name, ret);
+		rpmsg_err("[%s]crc_val_expect kfifo_out failed, ret = %d\n", port_name, ret);
 		return -EFAULT;
 	}
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
@@ -734,7 +774,7 @@ static int32_t read_fifo_crc(struct rpmsg_char_port *port, int32_t actual_len,
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	ret = osal_fifo_out(rxfifo, data_buf, actual_len);
 	if (ret != actual_len) {
-		rpmsg_err("[%s]data_buf osal_fifo_out failed, ret = %d\n", port_name, ret);
+		rpmsg_err("[%s]data_buf kfifo_out failed, ret = %d\n", port_name, ret);
 		return -EFAULT;
 	}
 	crc_val_cal = crc16(data_buf, actual_len);
@@ -773,7 +813,7 @@ static int32_t read_fifo_nocrc(struct rpmsg_char_port *port, int32_t actual_len,
 		//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 		ret = osal_fifo_copy_to_user(rxfifo, us_buf, actual_len, &copied);
 		if (ret < 0 || copied != actual_len) {
-			rpmsg_err("[%s]osal_fifo_copy_to_user error, ret = %d, copied[%d] vs actual_len[%d]\n",
+			rpmsg_err("[%s]kfifo_to_user error, ret = %d, copied[%d] vs actual_len[%d]\n",
 				port_name, ret, copied, actual_len);
 			return -EFAULT;
 		}
@@ -785,7 +825,7 @@ static int32_t read_fifo_nocrc(struct rpmsg_char_port *port, int32_t actual_len,
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 		ret = osal_fifo_out(rxfifo, knl_buf, actual_len);
 		if (ret != actual_len) {
-			rpmsg_err("[%s]knl buf osal_fifo_out failed, ret[%d] != actual_len[%d]\n",
+			rpmsg_err("[%s]knl buf kfifo_out failed, ret[%d] != actual_len[%d]\n",
 				port_name, ret, actual_len);
 			return -EFAULT;
 		}
@@ -820,11 +860,8 @@ static int32_t read_recv_buffer(struct rpmsg_char_port *port, size_t size, char 
 		rpmsg_err("[%s]message is too big[%d > %ld]\n", port_name, actual_len, size);
 		return -EMSGSIZE;
 	}
-
-	for (uint32_t i = 0; i < sizeof(actual_len); i++) {
-		//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
-		osal_fifo_skip_n(rxfifo, 1);
-	}
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	osal_fifo_skip_n(rxfifo, sizeof(actual_len));
 
 	if (port->crc_check != 0) {
 		return read_fifo_crc(port, actual_len, us_buf, knl_buf, us_flag);
@@ -833,6 +870,7 @@ static int32_t read_recv_buffer(struct rpmsg_char_port *port, size_t size, char 
 	}
 }
 
+#if defined(__QNX__)
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
@@ -840,25 +878,38 @@ static int32_t read_recv_buffer(struct rpmsg_char_port *port, size_t size, char 
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static ssize_t rpmsg_read_buffer(struct file *file, size_t size,
 				char __user *us_buf, char *knl_buf, bool us_flag)
+#else
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+static ssize_t rpmsg_read_buffer(struct file *file, size_t size,
+				char __user *us_buf, char *knl_buf, bool us_flag, int32_t timeout)
+#endif
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	struct rpmsg_char_port *port = (struct rpmsg_char_port *)(file->private_data);
 	int32_t ret = 0;
 	osal_time_t read_start_time, read_mid_time, read_end_time;
 	char *port_name = port->server_name;
+#if defined(__QNX__)
 	osal_sem_t *valid_rwsem = &port->valid_rwsem;
+#else
+	struct rw_semaphore *valid_rwsem = &port->valid_rwsem;
+#endif
 	osal_mutex_t *fifo_mutex = &port->fifo_mutex;
 	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 	osal_fifo_t *rxfifo = &port->rxfifo;
 
 	if (0 <= g_enable_timestamp) {
-		ktime_get_real_ts64(&read_start_time);
+		osal_time_get_real(&read_start_time);
 	}
 
-	osal_sema_down_interruptible(valid_rwsem);
+	down_read(valid_rwsem);
 	if (port->valid == 0) {
 		rpmsg_err("no ready device\n");
-		osal_sema_up(valid_rwsem);
+		up_read(valid_rwsem);
 		return -ENODEV;
 	}
 
@@ -869,28 +920,36 @@ static ssize_t rpmsg_read_buffer(struct file *file, size_t size,
 			++port->statistics.recv_nonblock_fail_count;
 			rpmsg_dbg("[%s]recv queue no mem\n", port_name);
 			osal_mutex_unlock(fifo_mutex);
-			osal_sema_up(valid_rwsem);
+			up_read(valid_rwsem);
 			return -ENOMEM;
 		}
 		osal_mutex_unlock(fifo_mutex);
-		osal_sema_up(valid_rwsem);
+		up_read(valid_rwsem);
+#if defined(__QNX__)
 		if (port->sleep_ms != 0) {
+#else
+		if (timeout != 0) {
+#endif
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-			ret = osal_wait_event_timeout(port->readqueue, /* PRQA S ALL */
+			ret = osal_wait_event_interruptible_timeout(port->readqueue, /* PRQA S ALL */
 				((!osal_fifo_is_empty(rxfifo)) || (port->valid == 0)),
+#if defined(__QNX__)
 				port->sleep_ms); /* PRQA S 3432 */
+#else
+				timeout); /* PRQA S 3432 */
+#endif
 			if (ret == -ERESTARTSYS && port->valid == 0) {
 				ret = 0;
 			}
-			osal_sema_down_interruptible(valid_rwsem);
+			down_read(valid_rwsem);
 			osal_mutex_lock(fifo_mutex);
 			if (ret == 0) {
 				++port->statistics.recv_block_timeout_count;
 				rpmsg_dbg("[%s]recv timeout valid:%d\n", port_name, port->valid);
 				osal_mutex_unlock(fifo_mutex);
-				osal_sema_up(valid_rwsem);
+				up_read(valid_rwsem);
 				return -ETIMEDOUT;
 			}
 		} else {
@@ -902,7 +961,7 @@ static ssize_t rpmsg_read_buffer(struct file *file, size_t size,
 			if (ret == -ERESTARTSYS && port->valid == 0) {
 				ret = 0;
 			}
-			osal_sema_down_interruptible(valid_rwsem);
+			down_read(valid_rwsem);
 			osal_mutex_lock(fifo_mutex);
 		}
 
@@ -910,7 +969,7 @@ static ssize_t rpmsg_read_buffer(struct file *file, size_t size,
 			// interrupted by signal
 			rpmsg_warn("[%s]read interrupted by signal valid:%d\n", port_name, port->valid);
 			osal_mutex_unlock(fifo_mutex);
-			osal_sema_up(valid_rwsem);
+			up_read(valid_rwsem);
 			return -ERESTART;
 		}
 	}
@@ -918,28 +977,28 @@ static ssize_t rpmsg_read_buffer(struct file *file, size_t size,
 	if (port->valid == 0) {
 		rpmsg_warn("[%s]recv no ready device\n", port_name);
 		osal_mutex_unlock(fifo_mutex);
-		osal_sema_up(valid_rwsem);
+		up_read(valid_rwsem);
 		return -ENODEV;
 	}
 
 	if (0 <= g_enable_timestamp) {
-		ktime_get_real_ts64(&read_mid_time);
+		osal_time_get_real(&read_mid_time);
 	}
 
 	ret = read_recv_buffer(port, size, us_buf, knl_buf, us_flag);
 	if (ret < 0) {
 		rpmsg_err("[%s]read_recv_buffer failed, ret = %d\n", port_name, ret);
 		osal_mutex_unlock(fifo_mutex);
-		osal_sema_up(valid_rwsem);
+		up_read(valid_rwsem);
 		return ret;
 	}
 
 	osal_mutex_unlock(fifo_mutex);
-	osal_sema_up(valid_rwsem);
+	up_read(valid_rwsem);
 	++port->statistics.recv_frame_count;
 	if (0 <= g_enable_timestamp) {
-		ktime_get_real_ts64(&read_end_time);
-		rpmsg_info("[%s][rpmsg read] [sta][%09lld.%09ld] [mid][%09lld.%09ld] [end][%09lld.%09ld]\n",
+		osal_time_get_real(&read_end_time);
+		rpmsg_info("[%s][rpmsg read] [sta][%09lld.%09lld] [mid][%09lld.%09lld] [end][%09lld.%09lld]\n",
 			port_name,
 			read_start_time.tv_sec, read_start_time.tv_nsec,
 			read_mid_time.tv_sec, read_mid_time.tv_nsec,
@@ -953,23 +1012,67 @@ static ssize_t rpmsg_read_buffer(struct file *file, size_t size,
 static ssize_t rpmsg_chrdev_read(struct file *file, char __user *buf, /* PRQA S 3673 */
 				 size_t size, loff_t *ppos) /* PRQA S 3206 */
 {
-#if defined __QNX__
+#if defined(__QNX__)
 	ssize_t ret = 0;
 	struct driver_context *drv_ctx = container_of(file, struct driver_context, cfile);
 	struct qnx_cdev *cdev = drv_ctx->cdev;
+
 	iofunc_attr_unlock(&cdev->iofunc_attr);
 	ret = rpmsg_read_buffer(file, size, buf, NULL, true);
 	iofunc_attr_lock(&cdev->iofunc_attr);
+
 	return ret;
 #else
-	return rpmsg_read_buffer(file, size, buf, NULL, true);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	struct rpmsg_char_port *port = (struct rpmsg_char_port *)(file->private_data);
+	char *port_name = port->server_name;
+	struct rpmsg_info_s param_info;
+	int32_t to;
+
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	if (copy_from_user(&param_info, (const uint8_t __user *)buf, size)) {
+		rpmsg_err("[%s]copy_from_user failed\n", port_name);
+		return -EFAULT;
+	}
+	//coverity[misra_c_2012_rule_9_1_violation:SUPPRESS], ## violation reason SYSSW_V_9.1_01
+	if (param_info.use_def_timeout == 0u) {
+		//coverity[misra_c_2012_rule_9_1_violation:SUPPRESS], ## violation reason SYSSW_V_9.1_01
+		to = param_info.timeout;
+	} else {
+		to = port->sleep_ms;
+	}
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_9_1_violation:SUPPRESS], ## violation reason SYSSW_V_9.1_01
+	return rpmsg_read_buffer(file, param_info.len, (char __user *)param_info.buf, NULL, true, to);
 #endif
 }
+#if defined(__QNX__)
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static ssize_t rpmsg_chrdev_read_from_kernel(struct file *file, /* PRQA S 3673 */
 					     char *buf, size_t size, loff_t *ppos) /* PRQA S 3206 */
+#else
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+static ssize_t rpmsg_chrdev_read_from_kernel(struct file *file, /* PRQA S 3673 */
+					     char *buf, size_t size,
+					     int32_t timeout, uint32_t use_def_timeout) /* PRQA S 3206 */
+#endif
 {
+#if defined(__QNX__)
 	return rpmsg_read_buffer(file, size, NULL, buf, false);
+#else
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	struct rpmsg_char_port *port = (struct rpmsg_char_port *)(file->private_data);
+	int32_t to;
+
+	if (use_def_timeout == 0u) {
+		to = timeout;
+	} else {
+		to = port->sleep_ms;
+	}
+
+	return rpmsg_read_buffer(file, size, NULL, buf, false, to);
+#endif
 }
 
 static int32_t check_param_for_write(struct rpmsg_char_port *port, size_t count)
@@ -1050,7 +1153,11 @@ static inline int32_t trysend_noblock(struct rpmsg_char_port *port, size_t count
 	return ret;
 }
 
+#if defined(__QNX__)
 static int32_t trysend_block(struct rpmsg_char_port *port, size_t count)
+#else
+static int32_t trysend_block(struct rpmsg_char_port *port, size_t count, int32_t timeout)
+#endif
 {
 	char *port_name = port->server_name;
 	int32_t sleep_count = 0;
@@ -1067,14 +1174,14 @@ static int32_t trysend_block(struct rpmsg_char_port *port, size_t count)
 			rpmsg_err("[%s]send size too length, ret = %d\n", port_name, ret);
 			return -EMSGSIZE;
 		}
-		osal_sema_up(&port->valid_rwsem);
-#if defined(RPROC_QNX)
+		up_read(&port->valid_rwsem);
+#if defined(__QNX__)
 		remaining_time = 0;
 		osal_msleep(MS_PER_INTERVAL);
 #else
 		remaining_time = (int32_t)msleep_interruptible(MS_PER_INTERVAL);
 #endif
-		osal_sema_down_interruptible(&port->valid_rwsem);
+		down_read(&port->valid_rwsem);
 		if (port->valid == 0) {
 			rpmsg_err("[%s]send no ready device\n", port_name);
 			return -ENODEV;
@@ -1087,7 +1194,11 @@ static int32_t trysend_block(struct rpmsg_char_port *port, size_t count)
 		}
 
 		sleep_count += MS_PER_INTERVAL;
+#if defined(__QNX__)
 		if ((port->sleep_ms != 0) && (sleep_count >= port->sleep_ms)) {
+#else
+		if ((timeout != 0) && (sleep_count >= timeout)) {
+#endif
 			++port->statistics.send_block_timeout_count;
 			rpmsg_err("[%s]send timeout\n", port_name);
 			return -ETIMEDOUT;
@@ -1095,33 +1206,47 @@ static int32_t trysend_block(struct rpmsg_char_port *port, size_t count)
 	}
 }
 
+#if defined(__QNX__)
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static ssize_t rpmsg_write_buffer(struct file *file, size_t count,
 				const char __user *us_buf, const char *knl_buf, bool us_flag)
+#else
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+static ssize_t rpmsg_write_buffer(struct file *file, size_t count,
+				const char __user *us_buf, const char *knl_buf, bool us_flag, int32_t timeout)
+#endif
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	struct rpmsg_char_port *port = (struct rpmsg_char_port *)(file->private_data);
 	int32_t ret = 0;
 	char *port_name = port->server_name;
 	osal_mutex_t *write_mutex = &port->write_mutex;
+#if defined(__QNX__)
 	osal_sem_t *valid_rwsem = &port->valid_rwsem;
+#else
+	struct rw_semaphore *valid_rwsem = &port->valid_rwsem;
+#endif
 	osal_time_t write_start_time, write_end_time;
 
 	if (0 <= g_enable_timestamp) {
-		ktime_get_real_ts64(&write_start_time);
+		osal_time_get_real(&write_start_time);
 	}
-	osal_sema_down_interruptible(valid_rwsem);
+	down_read(valid_rwsem);
 	ret = check_param_for_write(port, count);
 	if (ret < 0) {
 		rpmsg_err("[%s]check_param_for_write failed, ret = %d\n", port_name, ret);
-		osal_sema_up(valid_rwsem);
+		up_read(valid_rwsem);
 		return ret;
 	}
 
+#if defined(__QNX__)
 	if (pthread_mutex_lock(&port->write_mutex) != 0) {
+#else
+	if (mutex_lock_interruptible(&port->write_mutex) != 0) {
+#endif
 		// interrupted by signal
-		rpmsg_err("[%s]osal_mutex_lock interrupted by signal\n", port_name);
-		osal_sema_up(valid_rwsem);
+		rpmsg_err("[%s]mutex_lock_interruptible interrupted by signal\n", port_name);
+		up_read(valid_rwsem);
 		return -ERESTART;
 	}
 
@@ -1129,29 +1254,33 @@ static ssize_t rpmsg_write_buffer(struct file *file, size_t count,
 	if (ret < 0) {
 		rpmsg_err("[%s]get_crc_and_write_buf failed, ret = %d\n", port_name, ret);
 		osal_mutex_unlock(write_mutex);
-		osal_sema_up(valid_rwsem);
+		up_read(valid_rwsem);
 		return ret;
 	}
 
 	if (file->f_flags & (uint32_t)O_NONBLOCK) {
 		ret = trysend_noblock(port, count);
 	} else {
+#if defined(__QNX__)
 		ret = trysend_block(port, count);
+#else
+		ret = trysend_block(port, count, timeout);
+#endif
 	}
 	if (ret < 0) {
 		rpmsg_err("[%s]trysend_noblock/block failed, ret = %d\n", port_name, ret);
 		osal_mutex_unlock(write_mutex);
-		osal_sema_up(valid_rwsem);
+		up_read(valid_rwsem);
 		return ret;
 	}
 
 	++port->statistics.send_frame_count;
 	ret = (int32_t)count;
 	osal_mutex_unlock(write_mutex);
-	osal_sema_up(valid_rwsem);
+	up_read(valid_rwsem);
 	if (0 <= g_enable_timestamp) {
-		ktime_get_real_ts64(&write_end_time);
-		rpmsg_info("[%s][rpmsg write] [sta][%09lld.%09ld] [end][%09lld.%09ld]\n",
+		osal_time_get_real(&write_end_time);
+		rpmsg_info("[%s][rpmsg write] [sta][%09lld.%09lld] [end][%09lld.%09lld]\n",
 			port_name,
 			write_start_time.tv_sec, write_start_time.tv_nsec,
 			write_end_time.tv_sec, write_end_time.tv_nsec);
@@ -1164,13 +1293,60 @@ static ssize_t rpmsg_write_buffer(struct file *file, size_t count,
 static ssize_t rpmsg_chrdev_write(struct file *file, const char __user *buf, /* PRQA S 3673 */
 size_t count, loff_t *ppos) /* PRQA S 3206 */
 {
+#if defined(__QNX__)
 	return rpmsg_write_buffer(file, count, buf, NULL, true);
+#else
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	struct rpmsg_char_port *port = (struct rpmsg_char_port *)(file->private_data);
+	char *port_name = port->server_name;
+	struct rpmsg_info_s param_info;
+	int32_t to;
+
+	//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
+	if (copy_from_user(&param_info, (const uint8_t __user *)buf, count)) {
+		rpmsg_err("[%s]copy_from_user failed\n", port_name);
+		return -EFAULT;
+	}
+	//coverity[misra_c_2012_rule_9_1_violation:SUPPRESS], ## violation reason SYSSW_V_9.1_01
+	if (param_info.use_def_timeout == 0u) {
+		//coverity[misra_c_2012_rule_9_1_violation:SUPPRESS], ## violation reason SYSSW_V_9.1_01
+		to = param_info.timeout;
+	} else {
+		to = port->sleep_ms;
+	}
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_9_1_violation:SUPPRESS], ## violation reason SYSSW_V_9.1_01
+	return rpmsg_write_buffer(file, param_info.len, (const char __user *)param_info.buf, NULL, true, to);
+#endif
 }
+#if defined(__QNX__)
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static ssize_t rpmsg_chrdev_write_from_kernel(struct file *file, /* PRQA S 3673 */
 const char *buf, size_t count, loff_t *ppos) /* PRQA S 3206 */
+#else
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+static ssize_t rpmsg_chrdev_write_from_kernel(struct file *file, /* PRQA S 3673 */
+					      const char *buf, size_t count,
+					      int32_t timeout, uint32_t use_def_timeout) /* PRQA S 3206 */
+#endif
 {
+#if defined(__QNX__)
 	return rpmsg_write_buffer(file, count, NULL, buf, false);
+#else
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	struct rpmsg_char_port *port = (struct rpmsg_char_port *)(file->private_data);
+	int32_t to;
+
+	if (use_def_timeout == 0u) {
+		to = timeout;
+	} else {
+		to = port->sleep_ms;
+	}
+
+	return rpmsg_write_buffer(file, count, NULL, buf, false, to);
+#endif
 }
 
 static int32_t ioctl_check_version(struct rpmsg_ver_check_info __user* pver)
@@ -1181,7 +1357,7 @@ static int32_t ioctl_check_version(struct rpmsg_ver_check_info __user* pver)
 		.minor = RPMSG_VER_MINOR,
 	};
 
-#if !defined(RPROC_QNX)
+#if defined(__linux__)
 	if (0 == access_ok(pver, sizeof(struct rpmsg_ver_check_info))) {
 		rpmsg_err("pver is invalid\n");
 
@@ -1206,11 +1382,11 @@ static long rpmsg_chrdev_ioctl(struct file *file, unsigned int cmd, /* PRQA S 36
 	struct rpmsg_char_port *port = (struct rpmsg_char_port *)(file->private_data);
 	int32_t ret = 0;
 
-	osal_sema_down_interruptible(&port->valid_rwsem);
+	down_read(&port->valid_rwsem);
 
 	if (port->valid == 0) {
 		rpmsg_err("ioctl no ready device\n");
-		osal_sema_up(&port->valid_rwsem);
+		up_read(&port->valid_rwsem);
 
 		return -ENODEV;
 	}
@@ -1219,7 +1395,11 @@ static long rpmsg_chrdev_ioctl(struct file *file, unsigned int cmd, /* PRQA S 36
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	case RPMSG_IO_SET_TIMEOUT: /* PRQA S 0499, 1841, 4542, 4513, 4543 */
+#if defined(__QNX__)
 		port->sleep_ms = *((int32_t*)arg);
+#else
+		port->sleep_ms = (int32_t)arg;
+#endif
 		break;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
@@ -1239,10 +1419,11 @@ static long rpmsg_chrdev_ioctl(struct file *file, unsigned int cmd, /* PRQA S 36
 		break;
 	}
 
-	osal_sema_up(&port->valid_rwsem);
+	up_read(&port->valid_rwsem);
 
 	return ret;
 }
+#if defined(__QNX__)
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static int32_t rpmsg_chrdev_unblock(struct inode *inode, struct file *file)
 {
@@ -1254,20 +1435,23 @@ static int32_t rpmsg_chrdev_unblock(struct inode *inode, struct file *file)
 
 	return 0;
 }
+#endif
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static const struct file_operations rpmsg_chrdev_fops = {
 	.owner = THIS_MODULE,
 	.open = rpmsg_chrdev_open,
-	// .flush = rpmsg_chrdev_flush,
+#if defined(__linux__)
+	.flush = rpmsg_chrdev_flush,
+#endif
 	.release = rpmsg_chrdev_release,
 	.read = rpmsg_chrdev_read,
 	.write = rpmsg_chrdev_write,
 	.unlocked_ioctl = rpmsg_chrdev_ioctl,
 	.compat_ioctl = rpmsg_chrdev_ioctl,
+#if defined(__QNX__)
 	.unblock = rpmsg_chrdev_unblock,
+#endif
 };
-
-#if defined(RPROC_QNX)
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t create_chrport(struct global_data *pgd, int32_t index)
 {
@@ -1283,38 +1467,43 @@ static int32_t create_chrport(struct global_data *pgd, int32_t index)
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 	port = (struct rpmsg_char_port *)osal_kzalloc(sizeof(*port), OSAL_KMALLOC_KERNEL);
 	if (port == NULL) {
-		osal_pr_err("malloc %d rpmsg_char_port error\n", index);
+		dev_err(dev, "malloc %d rpmsg_char_port error\n", index);
 
 		return -EINVAL;
 	}
 	server_name = port->server_name;
+#if defined(__QNX__)
 	(void)strncpy(server_name, pgd->id_table[index].name, RPMSG_NAME_SIZE);
+#else
+	(void)strncpy(server_name, pgd->id_table[index].name, RPMSG_NAME_SIZE - 1);
+#endif
 	server_name[RPMSG_NAME_SIZE - 1] = '\0';
 
 	// create character device
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	devno = MKDEV((uint32_t)pgd->rpmsg_chrdev_major, (uint32_t)index); /* PRQA S 4543, 4533, 3469, 4434, 4532 */
-#if defined(RPROC_QNX)
+#if defined(__QNX__)
 	ret = qnx_drv_register_ops(&port->cdev, server_name, devno, &rpmsg_chrdev_fops);
 #else
 	cdev_init(&port->cdev, &rpmsg_chrdev_fops);
-
 	port->cdev.owner = THIS_MODULE;
 	ret = cdev_add(&port->cdev, devno, 1);
 #endif
 	if (ret < 0) {
-		osal_pr_err("cdev_add[%d] error\n", index);
+		dev_err(dev, "cdev_add[%d] error\n", index);
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_cdev;
 	}
 	port->devno = devno;
 
-#if !defined(RPROC_QNX)
+#if defined(__QNX__)
+	port->server_entry = proc_mkdir(server_name, NULL);
+#else
 	// create device node
 	cdevice = device_create(pgd->rpmsg_chrdev_class, NULL, devno,
 	NULL, server_name);
 	if (IS_ERR((void *)cdevice)) {
-		osal_pr_err("device_create[/dev/%s] error\n", server_name);
+		dev_err(dev, "device_create[/dev/%s] error\n", server_name);
 		ret = -EINVAL;
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_cdevice;
@@ -1322,11 +1511,9 @@ static int32_t create_chrport(struct global_data *pgd, int32_t index)
 
 	// create /proc node
 	port->server_entry = proc_mkdir(server_name, pgd->top_entry);
-#else
-	port->server_entry = proc_mkdir(server_name, NULL);
 #endif
 	if (port->server_entry == NULL) {
-		osal_pr_err("create server_entry error\n");
+		dev_err(dev, "create server_entry error\n");
 		ret = -EINVAL;
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_server_entry;
@@ -1335,7 +1522,7 @@ static int32_t create_chrport(struct global_data *pgd, int32_t index)
 	port->statistics_entry = proc_create_data("statistics", PROC_NODE_PERM,
 		port->server_entry, &statistics_ops, (void *)port);
 	if (port->statistics_entry == NULL) {
-		osal_pr_err("create statistics_entry error\n");
+		dev_err(dev, "create statistics_entry error\n");
 		ret = -EINVAL;
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_statistics;
@@ -1345,7 +1532,7 @@ static int32_t create_chrport(struct global_data *pgd, int32_t index)
 	port->fifo_size_entry = proc_create_data("fifo_size", PROC_NODE_PERM,
 		port->server_entry, &fifo_size_ops, (void *)port);
 	if (port->fifo_size_entry == NULL) {
-		osal_pr_err("create fifo_size_entry error\n");
+		dev_err(dev, "create fifo_size_entry error\n");
 		ret = -EINVAL;
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_fifo_size;
@@ -1353,10 +1540,10 @@ static int32_t create_chrport(struct global_data *pgd, int32_t index)
 
 	port->fifo_size.user_cfg_size = 0u;
 	port->fifo_size.cur_cfg_size = DEFAULT_FIFO_SIZE;
-	osal_sema_init(&port->valid_rwsem, 1);
+	init_rwsem(&port->valid_rwsem);
 	osal_mutex_init(&port->write_mutex);
 	port->valid = 0;
-	atomic_set(&port->users, 0);
+	osal_atomic_set(&port->users, 0);
 	port->sleep_ms = 0;
 	osal_mutex_init(&port->fifo_mutex);
 	osal_waitqueue_init(&port->readqueue);
@@ -1366,14 +1553,12 @@ static int32_t create_chrport(struct global_data *pgd, int32_t index)
 	osal_mutex_lock(&pgd->chrdev_list_mutex);
 	osal_list_add_tail(&port->list, &pgd->chrdev_list);
 	osal_mutex_unlock(&pgd->chrdev_list_mutex);
-
-#if defined(RPROC_QNX)
+#if defined(__QNX__)
 	g_port[rpmsg_port_id++] = port;
 #endif
 
 	return 0;
-
-#if defined(RPROC_QNX)
+#if defined(__QNX__)
 err_fifo_size:
 err_statistics:
 err_server_entry:
@@ -1388,7 +1573,6 @@ err_server_entry:
 err_cdevice:
 	cdev_del(&port->cdev);
 #endif
-
 err_cdev:
 	osal_kfree((void *)port);
 	return ret;
@@ -1397,7 +1581,7 @@ err_cdev:
 static void destroy_chrport(struct rpmsg_char_port *port,
 const struct global_data *pgd)
 {
-#if defined(RPROC_QNX)
+#if defined(__QNX__)
 	int i = 0;
 
 	for (i = 0; i < RPMSG_PORT_MAX; i++) {
@@ -1413,10 +1597,8 @@ const struct global_data *pgd)
 	device_destroy(pgd->rpmsg_chrdev_class, port->devno);
 	cdev_del(&port->cdev);
 #endif
-
 	osal_kfree((void *)port);
 }
-#endif
 
 static int32_t rpmsg_char_init(struct global_data *pgd)
 {
@@ -1428,10 +1610,10 @@ static int32_t rpmsg_char_init(struct global_data *pgd)
 	struct device *dev = &(pgd->pdev->dev);
 	osal_mutex_t *chrdev_list_mutex = &pgd->chrdev_list_mutex;
 
-#ifdef __KERNEL__
+#if defined(__linux__)
 	ret = alloc_chrdev_region(&devno, 0, pgd->nr_server, "rpmsg_chrdev");
 	if (ret < 0) {
-		osal_pr_err("alloc_chrdev_region error\n");
+		dev_err(dev, "alloc_chrdev_region error\n");
 
 		return ret;
 	}
@@ -1441,7 +1623,7 @@ static int32_t rpmsg_char_init(struct global_data *pgd)
 
 	pgd->rpmsg_chrdev_class = class_create(THIS_MODULE, "rpmsg_chrdev"); /* PRQA S 3469, 1021 */
 	if (IS_ERR((void *)pgd->rpmsg_chrdev_class)) {
-		osal_pr_err("class_create error\n");
+		dev_err(dev, "class_create error\n");
 		unregister_chrdev_region(devno, pgd->nr_server);
 
 		return -EINVAL;
@@ -1454,7 +1636,7 @@ static int32_t rpmsg_char_init(struct global_data *pgd)
 	for (i = 0; i < pgd->nr_server; ++i) {
 		ret = create_chrport(pgd, (int32_t)i);
 		if (ret < 0) {
-			osal_pr_err("create_chrport[%d] error\n", i);
+			dev_err(dev, "create_chrport[%d] error\n", i);
 			break;
 		}
 	}
@@ -1470,10 +1652,10 @@ static int32_t rpmsg_char_init(struct global_data *pgd)
 		}
 		osal_mutex_unlock(chrdev_list_mutex);
 		osal_mutex_destroy(chrdev_list_mutex);
-#ifdef __KERNEL__
+#if defined(__linux__)
 		unregister_chrdev_region(devno, pgd->nr_server);
 #endif
-		osal_pr_err("server[%d] error\n", i);
+		dev_err(dev, "server[%d] error\n", i);
 
 		return -EINVAL;
 	}
@@ -1496,17 +1678,15 @@ static void rpmsg_char_deinit(struct global_data *pgd)
 	}
 	osal_mutex_unlock(&pgd->chrdev_list_mutex);
 	osal_mutex_destroy(&pgd->chrdev_list_mutex);
-#if !defined(RPROC_QNX)
+#if defined(__linux__)
 	class_destroy(pgd->rpmsg_chrdev_class);
 	unregister_chrdev_region(pgd->devno_from, pgd->nr_server);
 #endif
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t hobot_rpmsg_char_probe(struct platform_device *pdev)
 {
 	int32_t ret = 0;
-
-	rproc_dbg("%s(%d)\n", __func__, __LINE__);
 
 	ret = dts_init(pdev, &gd);
 	if (ret < 0) {
@@ -1514,8 +1694,6 @@ static int32_t hobot_rpmsg_char_probe(struct platform_device *pdev)
 
 		return ret;
 	}
-
-	rproc_dbg("%s(%d)\n", __func__, __LINE__);
 
 	ret = proc_top_dir_init(pdev, &gd);
 	if (ret < 0) {
@@ -1525,8 +1703,6 @@ static int32_t hobot_rpmsg_char_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	rproc_dbg("%s(%d)\n", __func__, __LINE__);
-
 	ret = rpmsg_char_init(&gd);
 	if (ret < 0) {
 		dev_err(&pdev->dev, "rpmsg_char_init error\n");
@@ -1535,8 +1711,6 @@ static int32_t hobot_rpmsg_char_probe(struct platform_device *pdev)
 
 		return ret;
 	}
-
-	rproc_dbg("%s(%d)\n", __func__, __LINE__);
 
 	ret = register_rpmsg_driver(&rpmsg_char_driver); /* PRQA S 3469 */
 	if (ret < 0) {
@@ -1548,13 +1722,10 @@ static int32_t hobot_rpmsg_char_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	rproc_dbg("%s(%d)\n", __func__, __LINE__);
-
 	gd.pdev = pdev;
 
 	return 0;
 }
-
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static struct platform_driver hobot_rpmsg_char_driver = {
 	.driver = {
@@ -1565,14 +1736,13 @@ static struct platform_driver hobot_rpmsg_char_driver = {
 	.probe = hobot_rpmsg_char_probe,
 };
 
-#if defined(RPROC_QNX)
+#if defined(__QNX__)
 int32_t hobot_rpmsg_char_probe_wrap(struct platform_device *pdev)
 {
 	pdev->dev.driver = &hobot_rpmsg_char_driver.driver;
 	return hobot_rpmsg_char_probe(pdev);
 }
 #else
-
 static int32_t __init hobot_rpmsg_char_init(void)
 {
 	int32_t ret = 0;
@@ -1600,7 +1770,6 @@ int32_t hb_rpmsg_connect_server(const char *server_name, int32_t flags, int32_t 
 	struct file *fp = NULL;
 	int32_t errnum = 0;
 	struct rpmsg_char_port *port = NULL;
-	int fd = 0;
 
 	// parameter check
 	if ((server_name == NULL) || (handle == NULL)) {
@@ -1650,15 +1819,8 @@ int32_t hb_rpmsg_connect_server(const char *server_name, int32_t flags, int32_t 
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		open_flags |= (uint32_t)O_NONBLOCK; /* PRQA S 4532, 4542 */
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-
-#if defined(RPROC_QNX)
-{
-	struct file *file;
-
-	rproc_dbg("filp_open:%s\n", device_name);
-
-	fp = osal_malloc(sizeof(*fp));
+#if defined(__QNX__)
+	fp = osal_kmalloc(sizeof(*fp), OSAL_KMALLOC_KERNEL);
 	if (!fp) {
 		osal_pr_err("malloc file error!\n");
 		return -ENOMEM;
@@ -1671,11 +1833,10 @@ int32_t hb_rpmsg_connect_server(const char *server_name, int32_t flags, int32_t 
 		return -EINVAL;
 	}
 
-	rproc_dbg("port->name:%s\n", port->cdev.name);
 	rpmsg_chrdev_open(&port->cdev.inode, fp);
 	fp->private_data = port;
-}
 #else
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	fp = filp_open(device_name, open_flags, OPEN_FILE_PERM);
 	if (IS_ERR((void *)fp)) {
 		errnum = (int32_t)PTR_ERR((void *)fp);
@@ -1684,7 +1845,7 @@ int32_t hb_rpmsg_connect_server(const char *server_name, int32_t flags, int32_t 
 			ret = RPMSG_ERR_NOT_START_SERVER;
 			break;
 		case -ENOENT:
-			ret = RPMSG_ERR_INVALID_SERVER;
+		ret = RPMSG_ERR_INVALID_SERVER;
 			break;
 		default:
 			ret = -RPMSG_ERR_NR;
@@ -1750,15 +1911,12 @@ int32_t hb_rpmsg_disconnect_server(struct rpmsg_handle *handle)
 		return ret;
 	}
 
-#if defined(RPROC_QNX)
-	rproc_dbg("filp_close:%s\n", port->server_name);
-
+#if defined(__QNX__)
 	if (handle->fp) {
 		// need flush callback for QNX
 		rpmsg_chrdev_flush(handle->fp, 0);
-		osal_free(handle->fp);
+		osal_kfree(handle->fp);
 	}
-
 #else
 	// close device
 	ret = filp_close(handle->fp, NULL);
@@ -1779,7 +1937,6 @@ int32_t hb_rpmsg_disconnect_server(struct rpmsg_handle *handle)
 		}
 	}
 #endif
-
 	handle->fp = NULL;
 	handle->magic = 0u;
 	osal_kfree((void *)handle);
@@ -1794,7 +1951,9 @@ EXPORT_SYMBOL(hb_rpmsg_disconnect_server); /* PRQA S 3449, 0305, 3451, 1020 */
 int32_t hb_rpmsg_send(const struct rpmsg_handle *handle, const char *buf, int32_t len)
 {
 	int32_t ret = 0;
+#if defined(__QNX__)
 	loff_t offset = 0;
+#endif
 
 	// parameter check
 	if ((handle == NULL) || (handle->fp == NULL) || (handle->magic != SERVER_MASK) ||
@@ -1811,7 +1970,11 @@ int32_t hb_rpmsg_send(const struct rpmsg_handle *handle, const char *buf, int32_
 	}
 
 	// send frame
+#if defined(__QNX__)
 	ret = (int32_t)rpmsg_chrdev_write_from_kernel(handle->fp, buf, (size_t)len, &offset);
+#else
+	ret = (int32_t)rpmsg_chrdev_write_from_kernel(handle->fp, buf, (size_t)len, 0, 1u);
+#endif
 	if (ret < 0) {
 		switch (ret) {
 		case -EMSGSIZE:
@@ -1858,8 +2021,10 @@ EXPORT_SYMBOL(hb_rpmsg_send); /* PRQA S 3449, 0305, 3451, 1020 */
 int32_t hb_rpmsg_send_timeout(const struct rpmsg_handle *handle, const char *buf, int32_t len, int32_t timeout)
 {
 	int32_t ret = 0;
+#if defined(__QNX__)
 	loff_t offset = 0;
 	struct rpmsg_char_port *port;
+#endif
 
 	// parameter check
 	if ((handle == NULL) || (handle->fp == NULL) || (handle->magic != SERVER_MASK) ||
@@ -1876,6 +2041,7 @@ int32_t hb_rpmsg_send_timeout(const struct rpmsg_handle *handle, const char *buf
 		return RPMSG_ERR_INVALID_ARG;
 	}
 
+#if defined(__QNX__)
 	//set timeout
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	port = (struct rpmsg_char_port *)(handle->fp->private_data);
@@ -1883,6 +2049,10 @@ int32_t hb_rpmsg_send_timeout(const struct rpmsg_handle *handle, const char *buf
 
 	// send frame
 	ret = (int32_t)rpmsg_chrdev_write_from_kernel(handle->fp, buf, (size_t)len, &offset);
+#else
+	// send frame
+	ret = (int32_t)rpmsg_chrdev_write_from_kernel(handle->fp, buf, (size_t)len, timeout, 0u);
+#endif
 	if (ret < 0) {
 		switch (ret) {
 		case -EMSGSIZE:
@@ -1926,11 +2096,14 @@ int32_t hb_rpmsg_send_timeout(const struct rpmsg_handle *handle, const char *buf
 EXPORT_SYMBOL(hb_rpmsg_send_timeout); /* PRQA S 3449, 0305, 3451, 1020 */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
 int32_t hb_rpmsg_recv_timeout(const struct rpmsg_handle *handle, char *buf, int32_t len, int32_t timeout)
 {
 	int32_t ret = 0;
+#if defined(__QNX__)
 	loff_t offset = 0;
 	struct rpmsg_char_port *port;
+#endif
 
 	// parameter check
 	if ((handle == NULL) || (handle->fp == NULL) || (handle->magic != SERVER_MASK) ||
@@ -1947,6 +2120,7 @@ int32_t hb_rpmsg_recv_timeout(const struct rpmsg_handle *handle, char *buf, int3
 		return RPMSG_ERR_INVALID_ARG;
 	}
 
+#if defined(__QNX__)
 	//set timeout
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	port = (struct rpmsg_char_port *)(handle->fp->private_data);
@@ -1954,6 +2128,10 @@ int32_t hb_rpmsg_recv_timeout(const struct rpmsg_handle *handle, char *buf, int3
 
 	// receive frame
 	ret = (int32_t)rpmsg_chrdev_read_from_kernel(handle->fp, buf, (size_t)len, &offset);
+#else
+	// receive frame
+	ret = (int32_t)rpmsg_chrdev_read_from_kernel(handle->fp, buf, (size_t)len, timeout, 0u);
+#endif
 	if (ret < 0) {
 		switch (ret) {
 		case -ENOMEM:
@@ -2004,7 +2182,9 @@ EXPORT_SYMBOL(hb_rpmsg_recv_timeout); /* PRQA S 3449, 0305, 3451, 1020 */
 int32_t hb_rpmsg_recv(const struct rpmsg_handle *handle, char *buf, int32_t len)
 {
 	int32_t ret = 0;
+#if defined(__QNX__)
 	loff_t offset = 0;
+#endif
 
 	// parameter check
 	if ((handle == NULL) || (handle->fp == NULL) || (handle->magic != SERVER_MASK) ||
@@ -2021,7 +2201,11 @@ int32_t hb_rpmsg_recv(const struct rpmsg_handle *handle, char *buf, int32_t len)
 	}
 
 	// receive frame
+#if defined(__QNX__)
 	ret = (int32_t)rpmsg_chrdev_read_from_kernel(handle->fp, buf, (size_t)len, &offset);
+#else
+	ret = (int32_t)rpmsg_chrdev_read_from_kernel(handle->fp, buf, (size_t)len, 0, 1u);
+#endif
 	if (ret < 0) {
 		switch (ret) {
 		case -ENOMEM:
@@ -2088,14 +2272,13 @@ const char *hb_rpmsg_error_message(int32_t error_code)
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 EXPORT_SYMBOL(hb_rpmsg_error_message); /* PRQA S 3449, 0305, 3451, 1020 */
-
-#if !defined(RPROC_QNX)
+#if defined(__linux__)
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 subsys_initcall(hobot_rpmsg_char_init); /* PRQA S 0605 */
 
 MODULE_DESCRIPTION("Hobot virtio remote processor messaging character device driver"); /* PRQA S 0633, 3213 */
 MODULE_LICENSE("GPL v2"); /* PRQA S 0633, 3213 */
-MODULE_VERSION("1.0.0");
+MODULE_VERSION("1.1.0");
 MODULE_AUTHOR("Horizon Robotics, Inc"); /* PRQA S 0633, 3213 */
 #endif

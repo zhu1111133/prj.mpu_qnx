@@ -38,6 +38,8 @@
 
 #define TIMEOUT_STOP_WAIT 200u
 
+#define CAL_DIV(a, b) ((a + b / 2u) / b)
+
 enum cim_err_interrupt_map {
 	INTR_CIM_IPI0_ERR,
 	INTR_CIM_IPI1_ERR,
@@ -155,11 +157,14 @@ s32 cim_close(struct vio_video_ctx *vctx, u32 rst_en);
 s32 cim_isp_read_reg(uint32_t flow_id, uint32_t offset, uint32_t *value);
 void cim_isp_write_reg(uint32_t flow_id, uint32_t offset, uint32_t *value);
 s32 cim_check_module_support(uint32_t flow_id, uint32_t module_type);
-s32 cim_isp_update_calib_param(uint32_t flow_id,
-		uint32_t module_type, void *param);
+s32 cim_nisp_update_calib_param(uint32_t flow_id,
+               uint32_t module_type, void *param);
+
 s32 cim_mipi_drop_notify(uint32_t rx_index, uint32_t vc_mask);
 s32 cim_mipi_reset_notify(uint32_t rx_index, uint32_t ipi_index);
 s32 cim_pause_ctrl(struct vio_video_ctx *vctx, u8 pause_enable);
 u64 cim_get_lpwm_timestamps(uint32_t lpwm_chn);
+s32 cim_wait_event(struct vio_video_ctx *vctx, struct vio_event *vevent);
+u32 cim_subdev_get_active_fps(struct vio_subdev *vdev);
 
 #endif /*HOBOT_CIM_OPS_H*/

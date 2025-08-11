@@ -19,9 +19,19 @@
 #define HWSPINLOCK_HARDWARE_H
 
 /*spinlock instance base*/
-#define CPU_INS0_BASE			(0x290C0000U)/**< hwspinlock instance0 base address*/
-#define CPU_INS1_BASE			(0x290D0000U)/**< hwspinlock instance1 base address*/
-#define BPU_INS0_BASE			(0x43980000U)/**< hwspinlock instance1 base address*/
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+#define CPU_INS0_BASE			(0x32830000U)/**< hwspinlock cpu instance0 base address*/
+#define CPU_INS1_BASE			(0x32840000U)/**< hwspinlock cpu instance1 base address*/
+#define BPU_INS0_BASE			(0x43980000U)/**< hwspinlock bpu instance0 base address*/
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define CPU_INS0_BASE			(0x25860000U)/**< hwspinlock cpu instance0 base address*/
+#define CPU_INS1_BASE			(0x32840000U)/**< hwspinlock cpu instance1 base address*/
+#define BPU_INS0_BASE			(0x43980000U)/**< hwspinlock bpu instance0 base address*/
+#else
+#define CPU_INS0_BASE			(0x290C0000U)/**< hwspinlock cpu instance0 base address*/
+#define CPU_INS1_BASE			(0x290D0000U)/**< hwspinlock cpu instance1 base address*/
+#define BPU_INS0_BASE			(0x43980000U)/**< hwspinlock bpu instance0 base address*/
+#endif
 #define CPU_INS0_BASE_ID		(128U)/**< hwspinlock instance0 base id*/
 #define CPU_INS1_BASE_ID		(160U)/**< hwspinlock instance1 base id*/
 #define BPU_INS0_BASE_ID		(0U)/**< hwspinlock instance1 base id*/

@@ -1,5 +1,5 @@
 obj-$(CONFIG_HOBOT_LPWM) += hobot_lpwm.o
-hobot_lpwm-objs := hobot_lpwm_dev_linux.o hobot_lpwm_hw_reg.o hobot_lpwm_ops.o hobot_lpwm_ops_linux.o
+hobot_lpwm-objs := hobot_lpwm_dev.o hobot_lpwm_hw_reg.o hobot_lpwm_ops.o
 
 obj-$(CONFIG_HOBOT_LPWM_STL) += hobot_lpwm_stl.o
 

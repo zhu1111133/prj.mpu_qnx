@@ -27,8 +27,10 @@ DECLARE_GLOBAL_DATA_PTR;
 
 #define RESET_REASON_ADDR               (0x232175a4U) //suspend
 #define RESET_REASON_DEEPSLEEP          (0xdead0006U) //suspend
+#define RESET_REASON_LIGHTSLEEP         (0xdead0011U) //light suspend
 
 #ifdef CONFIG_HB_SEC_ENHANCE
+#ifdef __QNX__
 static uint32_t spl_code_fw_region_idx = HB_FIREWALL_REGION_COUNT;
 
 int hb_spl_early_prepare_boot(void)
@@ -42,6 +44,7 @@ int hb_spl_board_prep_uboot(void)
 	hb_protect_code_region_by_fw(VDSP0_TCM_FW, SPL_CODE_BASE, SPL_CODE_SIZE, &spl_code_fw_region_idx, 0);
 	return 0;
 }
+#endif
 #endif
 
 static void spl_jump_rvbar(void (*rvbaraddr)(void))
@@ -59,7 +62,8 @@ void spl_dram_init(void)
 	uintptr_t rvbar_entry;
 
 	printf("%s\n", __func__);
-	if (U32_VAL(RESET_REASON_ADDR) == RESET_REASON_DEEPSLEEP) {
+	if (U32_VAL(RESET_REASON_ADDR) == RESET_REASON_DEEPSLEEP
+		|| U32_VAL(RESET_REASON_ADDR) == RESET_REASON_LIGHTSLEEP) {
 		ret = RunImage_Lld_RunResumeDDR(DDR_BINARY_SRAM_ADDR);
 		if (ret == 0) {
 			rvbar_entry =  U32_VAL(RVBAR_ADDR);

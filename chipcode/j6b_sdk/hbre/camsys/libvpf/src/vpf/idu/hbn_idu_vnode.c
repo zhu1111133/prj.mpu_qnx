@@ -8,10 +8,12 @@
 
 #include <stdio.h>
 #include <string.h>
+#ifndef HOBOT_MCU_CAMSYS
 #ifdef __linux__
 #include <bits/stdint-intn.h>
 #endif
 #include <sys/ioctl.h>
+#endif
 #include <sys/stat.h>
 #include <unistd.h>
 #include <hbn_vpf_interface.h>
@@ -20,6 +22,7 @@
 #include "hbn_idu_cfg.h"
 #include "hbn_idu_vnode.h"
 #include "vpf_inter_data_info.h"
+
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static hbn_version_t g_idu_vnode_version = { 1, 0 };
 static hbn_vnode_handle_t g_idu_vnode_handle[MAX_DISP_NUM] = {0};
@@ -152,7 +155,7 @@ int32_t idu_vnode_close(vnode_entity_t *vnode)
 		}
 		g_hbmem_status = -1;
 	}
-
+	//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
 	if (disp_cfg->board_info.type == SERDES) {
 		ret = hbn_disp_board_deinit(&disp_cfg->board_info);
 		if (ret) {
@@ -187,7 +190,9 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 	disp_cfg_t *disp_cfg;
 	uint32_t disp_node_id;
 	hbn_vnode_handle_t vnode_magic_id;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	hbn_buf_alloc_attr_t alloc_attr;
+#endif
 	vnode_entity_t *vnode = NULL;
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5.04
@@ -195,6 +200,11 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 	disp_node_id = disp_cfg->ctx_id;
 	if (disp_node_id != 0U) {
 		vpf_err("Invalid idu vnode id[%d]\n", disp_node_id);
+		return -HB_DISP_INVALID_DISP_ID;
+	}
+
+	if (disp_cfg->disp_id >= MAX_DISP_NUM) {
+		vpf_err("Invalid display id\n");
 		return -HB_DISP_INVALID_DISP_ID;
 	}
 
@@ -246,8 +256,8 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 		hbn_vnode_close(vnode_magic_id);
 		return -HB_DISP_SET_OUT_CFG_FAIL;
 	}
-
-	if (disp_cfg->board_info.type == SERDES || disp_cfg->board_info.type == DSI2HDMI) {
+	//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
+	if (disp_cfg->board_info.type == SERDES) {
 		ret = hbn_disp_board_init(&g_disp_cfg[disp_cfg->disp_id].board_info);
 		if (ret) {
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -268,6 +278,7 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 	} else {
 		/* Nothing need to do */
 	}
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 
 	ret = hbn_vnode_set_ochn_attr( vnode_magic_id, (uint32_t)OCHN_WRITEBACK, &disp_cfg->output_cfg);
 	if (HBN_STATUS_SUCESS != ret) {
@@ -275,6 +286,7 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 			disp_cfg->disp_id,
 			OCHN_WRITEBACK,
 			ret);
+		//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
 		if (disp_cfg->board_info.type == SERDES) {
 			hbn_disp_board_deinit(&g_disp_cfg[disp_cfg->disp_id].board_info);
 		} else if (disp_cfg->board_info.type == TXSER) {
@@ -297,6 +309,7 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 			disp_cfg->disp_id,
 			OCHN_WRITEBACK,
 			ret);
+		//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
 		if (disp_cfg->board_info.type == SERDES) {
 			hbn_disp_board_deinit(&g_disp_cfg[disp_cfg->disp_id].board_info);
 		} else if (disp_cfg->board_info.type == TXSER) {
@@ -307,7 +320,7 @@ hbn_vnode_handle_t idu_vnode_init(void *idu)
 		hbn_vnode_close(vnode_magic_id);
 		return -HB_DISP_SET_OUT_CFG_FAIL;
 	}
-
+#endif
 	g_idu_vnode_handle[disp_cfg->disp_id] = vnode_magic_id;
 
 	return vnode_magic_id;
@@ -359,7 +372,7 @@ hobot_status idu_vnode_start(vnode_entity_t *vnode)
 				goto err;
 			}
 		}
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		if ((vnode->ichn_active & 1U << (uint8_t)OCHN_WRITEBACK) != 0U && (vnode->ochn_init_state & 1U << (uint8_t)OCHN_WRITEBACK) != 0U) {
 			ret = vpf_ioc_start(vnode->ochn_fd[OCHN_WRITEBACK]);
 			if (ret < 0) {
@@ -381,6 +394,17 @@ hobot_status idu_vnode_start(vnode_entity_t *vnode)
 				}
 			}
 		}
+#else
+		if ((vnode->ochn_active & 1U << (uint8_t)OCHN_MIPI_CSI_DEV) != 0U && (vnode->ochn_init_state & 1U << (uint8_t)OCHN_MIPI_CSI_DEV) != 0U) {
+				ret = vpf_ioc_start(vnode->ochn_fd[OCHN_MIPI_CSI_DEV]);
+				if (ret < 0) {
+					vpf_err("%s: vpf_ioc_start failed\n", vnode->name);
+					ret = -HBN_STATUS_ERR_UNKNOW;
+					//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
+					goto err;
+				}
+			}
+#endif
 
 		for (i = 0; i < (int32_t)IDU_ICHN_NUM; i++) {
 			if ((vnode->ichn_active & 1U << (uint8_t)i) != 0U && (vnode->ichn_init_state & 1U << (uint8_t)i) != 0U) {

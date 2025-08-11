@@ -5,8 +5,11 @@
  ***************************************************************************/
 #ifndef HOBOT_VPU_USER_H
 #define HOBOT_VPU_USER_H
-
+#ifdef __linux__
 #include <linux/types.h>
+#else	/* qnx */
+#include <sys/types.h>
+#endif
 #include "inc/hb_media_codec.h"
 #ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
 #include "wave5/wave/wave5_regdefine.h"
@@ -145,33 +148,15 @@ typedef struct hb_vpu_version_info_data {
 } hb_vpu_version_info_data_t;
 
 #ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
-typedef struct hb_vpu_prio_cmd_data {
-	W5_VPU_COMMAND cmd;
-	uint32_t priority;
-	uint32_t process_time;
-	int32_t status;
-	uint32_t inst_idx;
-	uint32_t core_idx;
-	int32_t codecMode;
-	struct file *filp;
-	uint32_t num;
-} hb_vpu_prio_cmd_data_t;
-
-typedef struct hb_vpu_instance_pool_data {
-	hb_vpu_drv_buffer_t vdb;
-	uint32_t cmd_type;
-} hb_vpu_instance_pool_data_t;
-
 typedef struct hb_vpu_prio_enc_data {
-	uint32_t priority;
 	uint32_t inst_idx;
-	struct file *filp;
-	uint32_t core_idx;
-	int32_t codecMode;
+	uint32_t priority;
 } hb_vpu_prio_enc_data_t;
 #endif
 
 #define VDI_IOCTL_MAGIC						'V'
+
+#ifdef __linux__
 #define VDI_IOCTL_ALLOCATE_PHYSICAL_MEMORY			\
 	_IO(VDI_IOCTL_MAGIC, 0)
 #define VDI_IOCTL_FREE_PHYSICALMEMORY				\
@@ -226,6 +211,40 @@ typedef struct hb_vpu_prio_enc_data {
 #define VDI_IOCTL_SET_ENC_DEC_PIC      \
 	_IO(VDI_IOCTL_MAGIC, 26)
 #endif
+
+#else	/* qnx */
+#define VDI_IOCTL_ALLOCATE_PHYSICAL_MEMORY		_IOWR(VDI_IOCTL_MAGIC, 0U, hb_vpu_drv_buffer_t)
+#define VDI_IOCTL_FREE_PHYSICALMEMORY			_IOW(VDI_IOCTL_MAGIC, 1U, hb_vpu_drv_buffer_t)
+#define VDI_IOCTL_WAIT_INTERRUPT				_IOWR(VDI_IOCTL_MAGIC, 2U, hb_vpu_drv_intr_t)
+#define VDI_IOCTL_SET_CLOCK_GATE				_IOW(VDI_IOCTL_MAGIC, 3U, uint32_t)
+#define VDI_IOCTL_RESET							_IO(VDI_IOCTL_MAGIC, 4U)
+#define VDI_IOCTL_GET_INSTANCE_POOL				_IOWR(VDI_IOCTL_MAGIC, 5U, hb_vpu_drv_buffer_t)
+#define VDI_IOCTL_GET_COMMON_MEMORY				_IOR(VDI_IOCTL_MAGIC, 6U, hb_vpu_drv_buffer_t)
+#ifdef VPU_SUPPORT_RESERVED_VIDEO_MEMORY
+#define VDI_IOCTL_GET_RESERVED_VIDEO_MEMORY_INFO	_IO(VDI_IOCTL_MAGIC, 8U)
+#endif
+#define VDI_IOCTL_OPEN_INSTANCE					_IOWR(VDI_IOCTL_MAGIC, 9U, hb_vpu_drv_inst_t)
+#define VDI_IOCTL_CLOSE_INSTANCE				_IOWR(VDI_IOCTL_MAGIC, 10U, hb_vpu_drv_inst_t)
+#define VDI_IOCTL_GET_INSTANCE_NUM				_IOWR(VDI_IOCTL_MAGIC, 11U, hb_vpu_drv_inst_t)
+#define VDI_IOCTL_GET_REGISTER_INFO				_IOR(VDI_IOCTL_MAGIC, 12U, hb_vpu_drv_buffer_t)
+#define VDI_IOCTL_GET_FREE_MEM_SIZE				_IO(VDI_IOCTL_MAGIC, 13U)
+#define VDI_IOCTL_ALLOCATE_INSTANCE_ID			_IOWR(VDI_IOCTL_MAGIC, 14U, hb_vpu_drv_inst_t)
+#define VDI_IOCTL_FREE_INSTANCE_ID				_IOW(VDI_IOCTL_MAGIC, 15U, hb_vpu_drv_inst_t)
+#define VDI_IOCTL_POLL_WAIT_INSTANCE			_IOW(VDI_IOCTL_MAGIC, 16U, hb_vpu_drv_intr_t)
+#define VDI_IOCTL_SET_CTX_INFO					_IOW(VDI_IOCTL_MAGIC, 17U, hb_vpu_ctx_info_t)
+#define VDI_IOCTL_SET_STATUS_INFO				_IOW(VDI_IOCTL_MAGIC, 18U, hb_vpu_status_info_t)
+#define VDI_IOCTL_MAP_ION_FD					_IOWR(VDI_IOCTL_MAGIC, 19U, hb_vpu_ion_fd_map_t)
+#define VDI_IOCTL_UNMAP_ION_FD					_IOWR(VDI_IOCTL_MAGIC, 20U, hb_vpu_ion_fd_map_t)
+#define VDI_IOCTL_MAP_ION_PHYS					_IOWR(VDI_IOCTL_MAGIC, 21U, hb_vpu_ion_phys_map_t)
+#define VDI_IOCTL_UNMAP_ION_PHYS				_IOWR(VDI_IOCTL_MAGIC, 22U, hb_vpu_ion_phys_map_t)
+#define VDI_IOCTL_VDI_LOCK						_IOW(VDI_IOCTL_MAGIC, 23U, uint32_t)
+#define VDI_IOCTL_VDI_UNLOCK					_IOW(VDI_IOCTL_MAGIC, 24U, uint32_t)
+#define VDI_IOCTL_GET_VERSION_INFO    			_IOR(VDI_IOCTL_MAGIC, 25U, hb_vpu_version_info_data_t)
+#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
+#define VDI_IOCTL_SET_ENC_DEC_PIC				_IOW(VDI_IOCTL_MAGIC, 26U, hb_vpu_prio_enc_data_t)
+#endif
+
+#endif	/* end of __linux__ */
 
 // for codec node
 #define VPF_CODEC_SRC "/dev/codec0_src"

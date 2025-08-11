@@ -8,7 +8,7 @@
 
 // #define DEBUG_ONLY 0
 
-#define DPI2IPI_DEFAULT_VAL 0x10U
+#define DPI2IPI_DEFAULT_VAL 0x18U
 #define IDE_MIPI_TX0_DPI_GATED 0xEFFF
 #define IDE_MIPI_TX1_DPI_GATED 0xFBFF
 #define IDE_CLK_BYPASS_ALL 0xFFFF
@@ -46,10 +46,12 @@ static const struct ide_mipi_tx_idi_fields_t frame_id_set_fields[] = {
 	IDE_MIPI_TX_FRM_ID_SET_FIELD(0, 1),
 	IDE_MIPI_TX_FRM_ID_SET_FIELD(0, 2),
 	IDE_MIPI_TX_FRM_ID_SET_FIELD(0, 3),
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	IDE_MIPI_TX_FRM_ID_SET_FIELD(1, 0),
 	IDE_MIPI_TX_FRM_ID_SET_FIELD(1, 1),
 	IDE_MIPI_TX_FRM_ID_SET_FIELD(1, 2),
 	IDE_MIPI_TX_FRM_ID_SET_FIELD(1, 3),
+#endif
 };
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define IDE_MIPI_TX_FRM_ID_EN_FIELD(id, vc) {\
@@ -61,10 +63,12 @@ static const struct ide_mipi_tx_idi_fields_t frame_id_en_fields[] = {
 	IDE_MIPI_TX_FRM_ID_EN_FIELD(0, 1),
 	IDE_MIPI_TX_FRM_ID_EN_FIELD(0, 2),
 	IDE_MIPI_TX_FRM_ID_EN_FIELD(0, 3),
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	IDE_MIPI_TX_FRM_ID_EN_FIELD(1, 0),
 	IDE_MIPI_TX_FRM_ID_EN_FIELD(1, 1),
 	IDE_MIPI_TX_FRM_ID_EN_FIELD(1, 2),
 	IDE_MIPI_TX_FRM_ID_EN_FIELD(1, 3),
+#endif
 };
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define IDE_MIPI_TX_FRM_ID_INIT_FIELD(id, vc) {\
@@ -76,10 +80,12 @@ static const struct ide_mipi_tx_idi_fields_t frame_id_init_fields[] = {
 	IDE_MIPI_TX_FRM_ID_INIT_FIELD(0, 1),
 	IDE_MIPI_TX_FRM_ID_INIT_FIELD(0, 2),
 	IDE_MIPI_TX_FRM_ID_INIT_FIELD(0, 3),
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	IDE_MIPI_TX_FRM_ID_INIT_FIELD(1, 0),
 	IDE_MIPI_TX_FRM_ID_INIT_FIELD(1, 1),
 	IDE_MIPI_TX_FRM_ID_INIT_FIELD(1, 2),
 	IDE_MIPI_TX_FRM_ID_INIT_FIELD(1, 3),
+#endif
 };
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define IDE_MIPI_TX_VC_MASK_FIELD(id, vc) {\
@@ -91,10 +97,12 @@ static const struct ide_mipi_tx_idi_fields_t vc_mask_fields[] = {
 	IDE_MIPI_TX_VC_MASK_FIELD(0, 1),
 	IDE_MIPI_TX_VC_MASK_FIELD(0, 2),
 	IDE_MIPI_TX_VC_MASK_FIELD(0, 3),
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	IDE_MIPI_TX_VC_MASK_FIELD(1, 0),
 	IDE_MIPI_TX_VC_MASK_FIELD(1, 1),
 	IDE_MIPI_TX_VC_MASK_FIELD(1, 2),
 	IDE_MIPI_TX_VC_MASK_FIELD(1, 3),
+#endif
 };
 
 void ide_set_ioreg_addr(void *p_base)
@@ -289,7 +297,7 @@ int32_t ide_mipi_tx_idi_vc_mask(uint32_t id, uint32_t vc, bool mask)
 
 	return 0;
 }
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 int32_t ide_mipi_tx_dsi_dpicolorm(uint32_t id, bool reduced_colorm)
 {
 	enum ide_field_name reduced_colorm_field = (uint32_t)IDE_R_MIPI_TX0_DSI_F_REG_MIPI_TX0_DSI_DPICOLORM + id *
@@ -383,27 +391,62 @@ __attribute__((unused)) static int32_t ide_reset(void)
 	return ret;
 }
 
-static int32_t ide_rgb2yuv_cfg(uint32_t id, enum rgb2yuv_output_dt_e rgb2yuv_dt, uint32_t *rgb2yuv_val)
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_03
+static int32_t ide_rgb2yuv_cfg(uint32_t id, enum rgb2yuv_output_dt_e rgb2yuv_dt, bool rgb2yuv_input_is_yuv, uint32_t *rgb2yuv_val)
 {
 	uint32_t val = 0;
-
 	enum ide_field_name rgb2yuv_en_field = (uint32_t)IDE_R_MIPI_TX0_DPI2IPI_F_REG_MIPI_TX0_RGB2YUV_EN + id *
 		((uint32_t)IDE_R_MIPI_TX1_DPI2IPI_F_REG_MIPI_TX1_RGB2YUV_EN - (uint32_t)IDE_R_MIPI_TX0_DPI2IPI_F_REG_MIPI_TX0_RGB2YUV_EN);
 	enum ide_field_name yuv2ycbcr_en_field = (uint32_t)IDE_R_MIPI_TX0_DPI2IPI_F_REG_MIPI_TX0_YUV2YCBCR_EN + id *
 		((uint32_t)IDE_R_MIPI_TX1_DPI2IPI_F_REG_MIPI_TX1_YUV2YCBCR_EN - (uint32_t)IDE_R_MIPI_TX0_DPI2IPI_F_REG_MIPI_TX0_YUV2YCBCR_EN);
 	enum ide_field_name bypass_field = (uint32_t)IDE_R_MIPI_TX0_DPI2IPI_F_REG_MIPI_TX0_RGB_BYPASS + id *
 		((uint32_t)IDE_R_MIPI_TX1_DPI2IPI_F_REG_MIPI_TX1_RGB_BYPASS - (uint32_t)IDE_R_MIPI_TX0_DPI2IPI_F_REG_MIPI_TX0_RGB_BYPASS);
-
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	uint32_t yuv422_en_field = id ? IDE_R_MIPI_TX_REG_YUV422_EN_F_MIPI_TX1_YUV422_EN :
+					IDE_R_MIPI_TX_REG_YUV422_EN_F_MIPI_TX0_YUV422_EN;
+#endif
 	if ((int32_t)rgb2yuv_dt == -1)
 		return 0;
-
 	switch (rgb2yuv_dt) {
 	case RGB2YUV_OUT_DT_YUV422_8BIT:
-		ide_set_field_val(val, (uint32_t)rgb2yuv_en_field, (uint32_t)IDE_ENABLE);
+		ide_set_field_val(val, (uint32_t)bypass_field, (uint32_t)IDE_DISABLE);
+		if (rgb2yuv_input_is_yuv) {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+			ide_err("yuv is not allowed for rgb2yuv");
+			return -1;
+#else
+			//coverity[misra_c_2012_rule_2_1_violation:SUPPRESS], ## violation reason SYSSW_V_2.1_01
+			ide_set_field_val(val, (uint32_t)rgb2yuv_en_field, (uint32_t)IDE_DISABLE);
+#endif
+		} else {
+			ide_set_field_val(val, (uint32_t)rgb2yuv_en_field, (uint32_t)IDE_ENABLE);
+		}
+		ide_set_field_val(val, (uint32_t)yuv2ycbcr_en_field, (uint32_t)IDE_DISABLE);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+		ide_write_field(yuv422_en_field, (uint32_t)IDE_ENABLE);
+#endif
 		break;
 	case RGB2YUV_OUT_DT_YCC422_16BIT:
-		ide_set_field_val(val, (uint32_t)rgb2yuv_en_field, (uint32_t)IDE_ENABLE);
+		ide_set_field_val(val, (uint32_t)bypass_field, (uint32_t)IDE_DISABLE);
+		if (rgb2yuv_input_is_yuv) {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+			ide_err("yuv is not allowed for rgb2yuv");
+			return -1;
+#else
+			//coverity[misra_c_2012_rule_2_1_violation:SUPPRESS], ## violation reason SYSSW_V_2.1_01
+			ide_set_field_val(val, (uint32_t)rgb2yuv_en_field, (uint32_t)IDE_DISABLE);
+#endif
+		} else {
+			ide_set_field_val(val, (uint32_t)rgb2yuv_en_field, (uint32_t)IDE_ENABLE);
+		}
 		ide_set_field_val(val, (uint32_t)yuv2ycbcr_en_field, (uint32_t)IDE_ENABLE);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+		ide_write_field(yuv422_en_field, (uint32_t)IDE_ENABLE);
+#endif
 		break;
 	case RGB2YUV_OUT_DT_RGB101010:
 	case RGB2YUV_OUT_DT_RGB888:
@@ -412,15 +455,23 @@ static int32_t ide_rgb2yuv_cfg(uint32_t id, enum rgb2yuv_output_dt_e rgb2yuv_dt,
 	case RGB2YUV_OUT_DT_RGB565_CONFIG1:
 	case RGB2YUV_OUT_DT_RGB565_CONFIG2:
 	case RGB2YUV_OUT_DT_RGB565_CONFIG3:
-		ide_set_field_val(val, (uint32_t)bypass_field, (uint32_t)IDE_ENABLE);
+		if (rgb2yuv_input_is_yuv) {
+			ide_err("yuv is not allowed for rgb2yuv bypass!!");
+		} else {
+			ide_set_field_val(val, (uint32_t)bypass_field, (uint32_t)IDE_ENABLE);
+		}
+		ide_set_field_val(val, (uint32_t)rgb2yuv_en_field, (uint32_t)IDE_DISABLE);
+		ide_set_field_val(val, (uint32_t)yuv2ycbcr_en_field, (uint32_t)IDE_DISABLE);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+		ide_write_field(yuv422_en_field, (uint32_t)IDE_DISABLE);
+#endif
 		break;
 	default:
 		ide_err("rgb2yuv cannot output datatype: %d!", rgb2yuv_dt);
 		return -EINVAL;
 	}
-
 	*rgb2yuv_val = val;
-
 	return 0;
 }
 
@@ -452,7 +503,7 @@ static int32_t ide_dpi2ipi_cfg(uint32_t id, int8_t rgb2yuv_dt, uint32_t *dpi2ipi
 	return 0;
 }
 
-int32_t ide_dpi2ipi_wrapper_cfg(uint32_t id, enum ide_tx_intf_e intf, int8_t rgb2yuv_dt)
+int32_t ide_dpi2ipi_wrapper_cfg(uint32_t id, enum ide_tx_intf_e intf, int8_t rgb2yuv_dt, uint32_t src_yuv)
 {
 	int32_t ret = 0;
 	uint32_t dpi2ipi_val = 0;
@@ -466,7 +517,7 @@ int32_t ide_dpi2ipi_wrapper_cfg(uint32_t id, enum ide_tx_intf_e intf, int8_t rgb
 	/* Get RGB2YUV configuration value*/
 	if (rgb2yuv_dt != -1) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		ret = ide_rgb2yuv_cfg(id, rgb2yuv_dt, &rgb2yuv_val);
+		ret = ide_rgb2yuv_cfg(id, rgb2yuv_dt, src_yuv, &rgb2yuv_val);
 		if (ret < 0) {
 			ide_err("set rgb2yuv output to %d failed!", rgb2yuv_dt);
 			return ret;
@@ -501,6 +552,21 @@ int32_t ide_dpi2ipi_wrapper_cfg(uint32_t id, enum ide_tx_intf_e intf, int8_t rgb
 
 	return ret;
 }
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+int ide_dpi2idi_cfg(uint8_t id, uint32_t width, uint32_t height, uint8_t vc_idx)
+{
+	uint32_t dpi2idi_size = 0;
+	ide_write_field(IDE_R_CLOCK_GATED_EN_F_CGM_CLK_IDI0_EN, 1);
+	ide_set_field_val(dpi2idi_size, IDE_R_MIPI_TX_DPI2IDI_SIZE_F_REG_DPI2IDI_IMAGE_WIDTH, width);
+	ide_set_field_val(dpi2idi_size, IDE_R_MIPI_TX_DPI2IDI_SIZE_F_REG_DPI2IDI_IMAGE_HEIGHT, height);
+	ide_write_reg(IDE_R_MIPI_TX_DPI2IDI_SIZE, dpi2idi_size);
+
+	ide_write_reg(IDE_R_MIPI_TX_DPI2IDI_VC, vc_idx);
+
+	return 0;
+}
+#endif
+
 #if IS_ENABLED(CONFIG_HOBOT_IDE_STL)
 void ide_fusa_enable(void)
 {

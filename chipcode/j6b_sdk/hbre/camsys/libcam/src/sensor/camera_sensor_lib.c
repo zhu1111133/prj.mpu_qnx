@@ -23,6 +23,7 @@
 #include "camera_log.h"
 #include "camera_env.h"
 #include "camera_i2c.h"
+#include "camera_reg.h"
 #include "camera_gpio.h"
 #include "camera_sys.h"
 #include "camera_sensor_dev.h"
@@ -823,6 +824,83 @@ int32_t camera_sensor_ops_bind(camera_handle_st *hcam, sensor_info_t *sen_if, ca
 	return ret;
 }
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+/**
+ * @NO{S10E02C05}
+ * @ASIL{B}
+ * @brief deserial module reset operation
+ *
+ * @param[in] des_if: deserial info struct
+ *
+ * @return 0:Success, <0:Failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static int32_t camera_sensor_direct_reset(sensor_info_t *sen_if)
+{
+	camera_handle_st *hcam = NULL;
+	int32_t ret, pwdn = 0, level = 0;
+	camera_config_t *cfg;
+	deserial_info_t *des_if;
+
+	if ((sen_if == NULL) || (sen_if->sensor_ops == NULL))
+		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	ret = camera_run_cam_get(sen_if->port, NULL, &hcam, NULL, NULL);
+	if ((ret < 0) || (hcam == NULL)) {
+		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+	}
+	cfg = &hcam->cam_config;
+	if (cfg == NULL)
+		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	des_if = (deserial_info_t *)sen_if->deserial_info;
+	if (des_if != NULL) {
+		cam_info("port[%d] sensor have deserial%d\n", sen_if->port, ret);
+		return ret;
+	}
+
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	ret = camera_vpf_vin_get_gpio(&hcam->vin_attr, cfg->gpio_enable, cfg->gpio_level, VGPIO_DES_PWDN, &pwdn, &level);
+	if (ret < 0) {
+		cam_err("reset get PWDN gpio error %d\n", ret);
+		return ret;
+	}
+	if (pwdn == 0)
+		return RET_OK;
+	camera_debug_call_desi(sen_if->port);
+
+	cam_info("sensor%d %s reset PWDN gpio%d=%d-%dms-%d\n",
+		sen_if->port, sen_if->sensor_name,
+		pwdn, level, 20, 1 - level);
+	ret = camera_gpio_power_ctrl_r((uint32_t)pwdn, level, (uint8_t)sen_if->bus_num, (uint8_t)sen_if->sensor_addr);
+	if (ret < 0) {
+		cam_err("sensor%d %s reset_ PWDN gpio%d=%d error %d\n",
+			sen_if->port, sen_if->sensor_name, pwdn, level, ret);
+		return ret;
+	}
+	camera_sys_msleep(20);
+	ret = camera_gpio_power_ctrl_r((uint32_t)pwdn, 1 - level, (uint8_t)sen_if->bus_num, (uint8_t)sen_if->sensor_addr);
+	if (ret < 0) {
+		cam_err("sensor%d %s reset- PWDN gpio%d=%d error %d\n",
+			sen_if->port, sen_if->sensor_name, pwdn, 1 - level, ret);
+		return ret;
+	}
+	camera_sys_usleep(500);
+
+	camera_debug_call_deso(sen_if->port);
+	return ret;
+}
+#endif
+
 /**
  * @NO{S10E02C04}
  * @ASIL{B}
@@ -886,6 +964,32 @@ int32_t camera_sensor_config_parse(camera_handle_st *hcam, sensor_info_t *sen_if
 	sen_if->power_mode = 0;
 	sen_if->sensor_mode = cfg->sensor_mode;
 	sen_if->sensor_errb = (uint32_t)vcon->gpios[serr_index];
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	des_if = (deserial_info_t *)sen_if->deserial_info;
+	if (des_if != NULL) {
+		/* parse des_info poc_addr for compatibility */
+		sen_if->serial_addr1 = des_if->poc_addr;
+	}
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if ((des_if == NULL) && (cfg->gpio_enable == 0)) {
+		if ((camera_gpio_power_auto_check(1) != 0) &&
+			(((uint32_t)vcon->attr_valid & VCON_ATTR_V_GPIO_DES) != 0U)) {
+			if (vcon->gpios[VGPIO_DES_PWREN] > 0)
+				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+				cfg->gpio_enable = ((uint32_t)cfg->gpio_enable | (0x1U << ((uint32_t)VGPIO_DES_PWREN - (uint32_t)VGPIO_DES_BASE)));
+			if (vcon->gpios[VGPIO_DES_PWDN] > 0)
+				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+				cfg->gpio_enable = ((uint32_t)cfg->gpio_enable | (0x1U << ((uint32_t)VGPIO_DES_PWDN - (uint32_t)VGPIO_DES_BASE)));
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			if (cfg->gpio_enable != 0)
+				cam_info("sensor%d %s auto power set gpio_enable = %u\n",
+					sen_if->port, cfg->name, cfg->gpio_enable);
+		}
+	}
+#endif
+
 #ifdef CAM_CONFIG_INFO_LEGACY_COMPATIBLE
 	sen_if->gpio_num = 0;
 	if ((cfg->gpio_enable != 0U) && ((cfg->gpio_enable & BIT(31)) != 0U)) {
@@ -936,12 +1040,6 @@ int32_t camera_sensor_config_parse(camera_handle_st *hcam, sensor_info_t *sen_if
 	}
 	/* param as json string */
 	sen_if->sensor_param_root = (void *)cfg->sensor_param;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
-	des_if = (deserial_info_t *)sen_if->deserial_info;
-	if (des_if != NULL) {
-		/* parse des_info poc_addr for compatibility */
-		sen_if->serial_addr1 = des_if->poc_addr;
-	}
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	cal_if = (calib_info_t *)sen_if->calib_info;
 	if (cal_if != NULL) {
@@ -1267,6 +1365,9 @@ static void *camera_sensor_ctrl_func(void *arg)
 	if (arg == NULL) {
 		return NULL;
 	}
+#ifdef __QNX__
+	readjust_thread_priority(SCHED_RR, 50);
+#endif
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	sen_if = (sensor_info_t *)(arg);
 	sindex = (int32_t)sen_if->port;
@@ -1284,7 +1385,7 @@ static void *camera_sensor_ctrl_func(void *arg)
 	}
 
 	snprintf(tname, sizeof(tname), "sen%d_ctrl:%s", sindex, sname);
-	camera_prctl(PR_SET_NAME, tname);
+	camera_prctl_setname(tname);
 
 	/* fill ctrl info */
 	ctrl.port = sen_if->port;
@@ -1422,6 +1523,55 @@ static int32_t camera_sensor_ctrl_deinit(sensor_info_t *sen_if)
 /**
  * @NO{S10E02C04}
  * @ASIL{B}
+ * @brief sensor tuning param init: create thread if need
+ *
+ * @param[in] sen_if: sensor info struct
+ *
+ * @return 0:Success, <0:Failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+static int32_t camera_sensor_tuning_init_auto(sensor_info_t *sen_if)
+{
+	int32_t ret;
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_0
+	sensor_tuning_data_t tuning_data = { 0 };
+
+	if (sen_if == NULL)
+		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
+	if ((int32_t)camera_env_get_bool(CAMENV_TUNING_NOAUTO, (int32_t)FALSE) == (int32_t)TRUE)
+		return RET_OK;
+
+	if (sen_if->tuning_inited != 0u)
+		return RET_OK;
+
+	camera_debug_call_cami(sen_if->port);
+
+	camera_sensor_tuning_common_data_fill(sen_if, &tuning_data);
+
+	ret = camera_sensor_dev_tuning_init(sen_if, &tuning_data);
+	if (ret < 0) {
+		cam_err("sensor%d %s tuning init common error %d\n",
+			sen_if->port, sen_if->sensor_name, ret);
+		return ret;
+	}
+
+	camera_debug_call_camo(sen_if->port);
+	return ret;
+}
+
+/**
+ * @NO{S10E02C04}
+ * @ASIL{B}
  * @brief the device event do something
  *
  * @param[in] sen_if: the sensor info struct
@@ -1494,6 +1644,9 @@ static void *camera_sensor_devop_func(void *arg)
 	if (arg == NULL) {
 		return NULL;
 	}
+#ifdef __QNX__
+	readjust_thread_priority(SCHED_FIFO, 30);
+#endif
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	sen_if = (sensor_info_t *)(arg);
 	sindex = (int32_t)sen_if->port;
@@ -1504,7 +1657,7 @@ static void *camera_sensor_devop_func(void *arg)
 		return NULL;
 
 	snprintf(tname, sizeof(tname), "sen%d:%s", sindex, sname);
-	camera_prctl(PR_SET_NAME, tname);
+	camera_prctl_setname(tname);
 
 	sen_if->op_thread_created = 1;
 	cam_info("thread %s work\n", tname);
@@ -1561,6 +1714,7 @@ static int32_t camera_sensor_devop_thread(sensor_info_t *sen_if, int32_t work)
 	if (camera_sensor_dev_nodrv(sen_if))
 		return RET_OK;
 	camera_debug_call_cami(sen_if->port);
+
 	if (work == 1) {
 		ret = camera_pthread_create(&sen_if->op_thread_id, NULL,
 				camera_sensor_devop_func, sen_if);
@@ -1707,6 +1861,15 @@ int32_t camera_sensor_init(sensor_info_t *sen_if)
 		goto err_init_i2cdeinit;
 	}
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	ret = camera_sensor_direct_reset(sen_if);
+	if (ret < 0) {
+		cam_err("sensor%d %s direct reset error %d\n", sindex, sname, ret);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_init_i2cdeinit;
+	}
+#endif
+
 	/* request init ? */
 	ret = camera_sensor_dev_init_req(sen_if);
 	if (ret == 0) {
@@ -1789,6 +1952,15 @@ int32_t camera_sensor_init(sensor_info_t *sen_if)
 				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 				goto err_init_calibdeinit;
 			}
+		}
+
+		/* tuning init auto: set common if sensor not init */
+		ret = camera_sensor_tuning_init_auto(sen_if);
+		if (ret < 0) {
+			cam_err("sensor%d %s tuning init auto error %d\n",
+				sindex, sname, ret);
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+			goto err_init_deinit;
 		}
 
 		/* ctrl init */
@@ -2260,11 +2432,13 @@ int32_t camera_sensor_dynamic_switch_fps(sensor_info_t *sen_if, int32_t fps)
  //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int32_t camera_sensor_read_register(sensor_info_t *sen_if, camera_reg_type_t type, uint32_t reg_addr)
 {
-	int32_t ret, good = 0, err = 0;
+
+	//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
+	int32_t ret, good = 0;
 	int32_t sindex;
 	char *sname;
 	int32_t dlen, alen;
-	uint32_t bus;
+	int32_t bus;
 	uint8_t addr;
 
 	if (sen_if == NULL)
@@ -2272,7 +2446,7 @@ int32_t camera_sensor_read_register(sensor_info_t *sen_if, camera_reg_type_t typ
 	camera_debug_call_cami(sen_if->port);
 	sindex = (int32_t)sen_if->port;
 	sname = sen_if->sensor_name;
-	bus = (uint32_t)sen_if->bus_num;
+	bus = (int32_t)sen_if->bus_num;
 
 	ret = camera_run_cam_get(sindex, &good, NULL, NULL, NULL);
 	if ((ret < 0) || (good == 0)) {
@@ -2310,32 +2484,511 @@ int32_t camera_sensor_read_register(sensor_info_t *sen_if, camera_reg_type_t typ
 		return -HBN_STATUS_CAM_INVALID_PARAMETER;
 	}
 
-	if (alen == 8) {
-		if (dlen == 8)
-			ret = camera_i2c_read_reg8_data8(bus, addr, (uint16_t)reg_addr);
-		else if (dlen == 16)
-			ret = camera_i2c_read_reg8_data16(bus, addr, (uint16_t)reg_addr);
-		else
-			err = 1;
-	} else if (alen == 16) {
-		if (dlen == 8)
-			ret = camera_i2c_read_reg16_data8(bus, addr, (uint16_t)reg_addr);
-		else if (dlen == 16)
-			ret = camera_i2c_read_reg16_data16(bus, addr, (uint16_t)reg_addr);
-		else
-			err = 1;
+	if (dlen == 8) {
+		ret = camera_reg_i2c_read8(bus, alen, (int32_t)addr, (uint16_t)reg_addr);
+	} else if (dlen == 16) {
+		ret = camera_reg_i2c_read16(bus, alen, (int32_t)addr, (uint16_t)reg_addr);
 	} else {
-		err = 1;
-	}
-
-	if (err != 0) {
 		cam_err("sensor%d %s read_register type %d alen %d dlen %d error\n",
 			sindex, sname, type, alen, dlen);
 		return -HBN_STATUS_CAM_NOT_SUPPORT;
 	}
+
 	if (ret < 0)
 		cam_err("sensor%d %s read_register type %d reg_addr 0x%x error %d\n",
 			sindex, sname, type, reg_addr, ret);
+
+	camera_debug_call_camo(sen_if->port);
+	return ret;
+}
+
+/**
+ * @NO{S10E02C04I}
+ * @ASIL{B}
+ * @brief sensor write register to hw
+ *
+ * @param[in] sen_if: sensor moudle struct
+ * @param[in] type: the reg type to read
+ * @param[in] reg_addr: the reg addr to write
+ * @param[in] reg_value: the reg addr to write
+ *
+ * @return 0:Success, <0:Failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+ //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+int32_t camera_sensor_write_register(sensor_info_t *sen_if, camera_reg_type_t type, uint32_t reg_addr, uint32_t reg_value)
+{
+	int32_t ret, good = 0;
+	int32_t sindex;
+	char *sname;
+	int32_t dlen, alen;
+	int32_t bus;
+	uint8_t addr;
+
+	if (sen_if == NULL)
+		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+	camera_debug_call_cami(sen_if->port);
+	sindex = (int32_t)sen_if->port;
+	sname = sen_if->sensor_name;
+	bus = (int32_t)sen_if->bus_num;
+
+	ret = camera_run_cam_get(sindex, &good, NULL, NULL, NULL);
+	if ((ret < 0) || (good == 0)) {
+		cam_err("sensor%d %s not good for write_register %d 0x%x error %d\n",
+			sindex, sname, type, reg_addr, ret);
+		return -HBN_STATUS_CAM_NOT_INITIALIZED;
+	}
+
+	switch (type) {
+		case CAMERA_SENSOR_REG:
+			addr = (uint8_t)sen_if->sensor_addr;
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+			//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			alen = SENSOR_FV_ALEN(sen_if);
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+			//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			dlen = SENSOR_FV_DLEN(sen_if);
+			break;
+		case CAMERA_EEPROM_REG:
+			addr = (uint8_t)sen_if->eeprom_addr;
+			alen = 16;
+			dlen = 8;
+			break;
+		default:
+			cam_err("sensor%d %s write_register type %d error\n",
+				sindex, sname, type);
+			return -HBN_STATUS_CAM_NOT_SUPPORT;
+	}
+
+	if (reg_addr >= (0x1UL << (uint32_t)alen)) {
+		cam_err("sensor%d %s write_register reg_addr 0x%x error\n",
+			sindex, sname, reg_addr);
+		return -HBN_STATUS_CAM_INVALID_PARAMETER;
+	}
+
+	if (dlen == 8) {
+		ret = camera_reg_i2c_write8(bus, alen, (int32_t)addr, (uint16_t)reg_addr, (uint8_t)reg_value);
+	} else if (alen == 16) {
+		ret = camera_reg_i2c_write16(bus, alen, (int32_t)addr, (uint16_t)reg_addr, (uint8_t)reg_value);
+	} else {
+		cam_err("sensor%d %s write_register type %d alen %d dlen %d error\n",
+			sindex, sname, type, alen, dlen);
+		return -HBN_STATUS_CAM_NOT_SUPPORT;
+	}
+
+	if (ret < 0)
+		cam_err("sensor%d %s write_register type %d reg_addr 0x%x error %d\n",
+			sindex, sname, type, reg_addr, ret);
+
+	camera_debug_call_camo(sen_if->port);
+	return ret;
+}
+
+/**
+ * @NO{S10E02C04I}
+ * @ASIL{B}
+ * @brief sensor module read registers from hw
+ *
+ * @param[in] sen_if: sensor moudle struct
+ * @param[in] type: the reg type to read
+ * @param[in] reg_addr: the reg addr array to read
+ * @param[out] reg_value: the reg addr array to read
+ * @param[in] size_addr: the size of reg addr array: 0 as block, >0 as array
+ * @param[in] size_value: the size of reg value array: 0 not read, >0 to read count
+ *
+ * @return 0:Success, <0:Failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+ //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+ //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+int32_t camera_sensor_read_registers(sensor_info_t *sen_if, camera_reg_type_t type, uint32_t *reg_addr,
+		uint32_t *reg_value, uint32_t size_addr, uint32_t size_value)
+{
+	int32_t ret, good = 0;
+	int32_t sindex;
+	char *sname;
+	int32_t dlen, alen;
+	int32_t bus, i, j;
+	uint32_t count = 0u;
+	uint8_t addr;
+	uint16_t raddr, raddr_this, raddr_last;
+	uint16_t raddr_add = 0u, rcount = 0u;
+	char rbuf[512];
+
+	if ((sen_if == NULL) || (reg_addr == NULL) || (reg_value == NULL))
+		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+	camera_debug_call_cami(sen_if->port);
+	sindex = (int32_t)sen_if->port;
+	sname = sen_if->sensor_name;
+	bus = (int32_t)sen_if->bus_num;
+
+	ret = camera_run_cam_get(sindex, &good, NULL, NULL, NULL);
+	if ((ret < 0) || (good == 0)) {
+		cam_err("sensor%d %s not good for read_registers %d 0x%x error %d\n",
+			sindex, sname, type, *reg_addr, ret);
+		return -HBN_STATUS_CAM_NOT_INITIALIZED;
+	}
+
+	switch (type) {
+		case CAMERA_SENSOR_REG:
+			addr = (uint8_t)sen_if->sensor_addr;
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+			//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			alen = SENSOR_FV_ALEN(sen_if);
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+			//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			dlen = SENSOR_FV_DLEN(sen_if);
+			break;
+		case CAMERA_EEPROM_REG:
+			addr = (uint8_t)sen_if->eeprom_addr;
+			alen = 16;
+			dlen = 8;
+			break;
+		default:
+			cam_err("sensor%d %s read_registers type %d error\n",
+				sindex, sname, type);
+			return -HBN_STATUS_CAM_NOT_SUPPORT;
+	}
+
+	/* if do nothing? */
+	if (size_value == 0U) {
+		cam_dbg("sensor%d %s read_registers reg_addr 0x%x do nothing\n",
+			sindex, sname, *reg_addr);
+		return RET_OK;
+	}
+
+	/* if read as block? */
+	if (size_addr == 0U) {
+		/* read as block */
+		if (*reg_addr >= (0x1UL << (uint32_t)alen)) {
+			cam_err("sensor%d %s read_registers block reg_addr 0x%x error\n",
+				sindex, sname, *reg_addr);
+			return -HBN_STATUS_CAM_INVALID_PARAMETER;
+		}
+		ret = camera_reg_i2c_read_block(bus, alen, (int32_t)addr,  (uint16_t)(*reg_addr),
+				(char *)reg_value, size_value);
+	} else {
+		if ((dlen != 8) && (dlen != 16)) {
+			cam_err("sensor%d %s read_register type %d alen %d dlen %d error\n",
+				sindex, sname, type, alen, dlen);
+			return -HBN_STATUS_CAM_NOT_SUPPORT;
+		}
+		/* read as array */
+		for (i = 0; i < (int32_t)size_value; i++) {
+			if (i < (int32_t)size_addr) {
+				raddr_this = (uint16_t)reg_addr[i];
+			} else {
+				raddr_add++;
+				raddr_this = (uint16_t)reg_addr[size_addr - 1u] + raddr_add;
+			}
+			if (raddr_this >= (0x1UL << (uint32_t)alen)) {
+				cam_err("sensor%d %s read_registers reg_addr 0x%x error\n",
+					sindex, sname, raddr_this);
+				return -HBN_STATUS_CAM_INVALID_PARAMETER;
+			}
+
+			/* optimize as block */
+			if (i == 0) {
+				raddr = (uint16_t)reg_addr[0];
+				raddr_last = raddr;
+				count = 1u;
+			} else if (raddr_this == (raddr_last + 1u)) {
+				raddr_last = raddr_this;
+				count++;
+			} else {
+				if (count == 1u) {
+					if (dlen == 8)
+						ret = camera_reg_i2c_read8(bus, alen, (int32_t)addr, raddr);
+					else
+						ret = camera_reg_i2c_read16(bus, alen, (int32_t)addr, raddr);
+					if (ret >= 0) {
+						reg_value[rcount] = (uint32_t)ret;
+						rcount++;
+					}
+				} else {
+					//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+					ret = camera_reg_i2c_read_block(bus, alen, (int32_t)addr, raddr,
+						rbuf, count * (uint32_t)(dlen / 8));
+					if (ret >= 0) {
+						for (j = 0; j < (int32_t)count; j++) {
+							if (dlen == 8)
+								reg_value[rcount] = (uint32_t)rbuf[j];
+							else
+								//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+								//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+								reg_value[rcount] = (uint32_t)((rbuf[2*j] << 8u) + rbuf[2*j+1]);
+							rcount++;
+						}
+					}
+				}
+				if (ret < 0) {
+					cam_err("sensor%d %s read_registers type %d reg_addr 0x%x +%d error %d\n",
+						sindex, sname, type, raddr, count, ret);
+					return ret;
+				}
+				raddr = raddr_this;
+				raddr_last = raddr;
+				count = 1u;
+			}
+		}
+		if (count > 0u) {
+			if (count == 1u) {
+				if (dlen == 8)
+					ret = camera_reg_i2c_read8(bus, alen, (int32_t)addr, raddr);
+				else
+					ret = camera_reg_i2c_read16(bus, alen, (int32_t)addr, raddr);
+				if (ret >= 0) {
+					reg_value[rcount] = (uint32_t)ret;
+					//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
+					rcount++;
+				}
+			} else {
+				//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+				ret = camera_reg_i2c_read_block(bus, alen, (int32_t)addr, raddr,
+								rbuf, count * (uint32_t)(dlen / 8));
+				if (ret >= 0) {
+					for (j = 0; j < (int32_t)count; j++) {
+						if (dlen == 8)
+							reg_value[rcount] = (uint32_t)rbuf[j];
+						else
+							//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+							//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+							reg_value[rcount] = (uint32_t)((rbuf[2*j] << 8u) + rbuf[2*j+1]);
+						rcount++;
+					}
+				}
+			}
+			if (ret < 0) {
+				cam_err("sensor%d %s read_registers type %d reg_addr 0x%x +%d error %d\n",
+					sindex, sname, type, raddr, count, ret);
+				return ret;
+			}
+		}
+	}
+
+	camera_debug_call_camo(sen_if->port);
+	return ret;
+}
+
+/**
+ * @NO{S10E02C04I}
+ * @ASIL{B}
+ * @brief sensor module write registers to hw
+ *
+ * @param[in] sen_if: sensor moudle struct
+ * @param[in] type: the reg type to write
+ * @param[in] reg_addr: the reg addr array to write
+ * @param[in] reg_value: the reg addr array to write
+ * @param[in/out] reg_hist: the reg value histroy array to compare and store
+ * @param[in] size_addr: the size of reg addr array: 0 as block, >0 as array
+ * @param[in] size_value: the size of reg value array: 0 not read, >0 to read count
+ *
+ * @return 0:Success, <0:Failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+int32_t camera_sensor_write_registers(sensor_info_t *sen_if, camera_reg_type_t type, uint32_t *reg_addr,
+		uint32_t *reg_value, uint32_t *reg_hist, uint32_t size_addr, uint32_t size_value)
+{
+	int32_t ret, good = 0;
+	int32_t sindex;
+	char *sname;
+	int32_t dlen, alen;
+	int32_t bus, i, j;
+	uint32_t count = 0u;
+	uint8_t addr;
+	uint16_t raddr, raddr_this, raddr_last;
+	uint16_t raddr_add = 0u, wcount = 0u;
+	char wbuf[512];
+
+	if ((sen_if == NULL) || (reg_addr == NULL) || (reg_value == NULL))
+		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+	camera_debug_call_cami(sen_if->port);
+	sindex = (int32_t)sen_if->port;
+	sname = sen_if->sensor_name;
+	bus = (int32_t)sen_if->bus_num;
+
+	ret = camera_run_cam_get(sindex, &good, NULL, NULL, NULL);
+	if ((ret < 0) || (good == 0)) {
+		cam_err("sensor%d %s not good for write_registers %d 0x%x error %d\n",
+			sindex, sname, type, *reg_addr, ret);
+		return -HBN_STATUS_CAM_NOT_INITIALIZED;
+	}
+
+	switch (type) {
+		case CAMERA_SENSOR_REG:
+			addr = (uint8_t)sen_if->sensor_addr;
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+			//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			alen = SENSOR_FV_ALEN(sen_if);
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+			//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			dlen = SENSOR_FV_DLEN(sen_if);
+			break;
+		case CAMERA_EEPROM_REG:
+			addr = (uint8_t)sen_if->eeprom_addr;
+			alen = 16;
+			dlen = 8;
+			break;
+		default:
+			cam_err("sensor%d %s write_registers type %d error\n",
+				sindex, sname, type);
+			return -HBN_STATUS_CAM_NOT_SUPPORT;
+	}
+
+	/* if do nothing? */
+	if (size_value == 0U) {
+		cam_dbg("sensor%d %s write_registers reg_addr 0x%x do nothing\n",
+			sindex, sname, *reg_addr);
+		return RET_OK;
+	}
+
+	/* if write as block? */
+	if (size_addr == 0U) {
+		/* write as block */
+		if (*reg_addr >= (0x1UL << (uint32_t)alen)) {
+			cam_err("sensor%d %s write_registers block reg_addr 0x%x error\n",
+				sindex, sname, *reg_addr);
+			return -HBN_STATUS_CAM_INVALID_PARAMETER;
+		}
+		ret = camera_reg_i2c_write_block(bus, alen, (int32_t)addr,  (uint16_t)(*reg_addr),
+				(char *)reg_value, size_value);
+	} else {
+		if ((dlen != 8) && (dlen != 16)) {
+			cam_err("sensor%d %s write_register type %d alen %d dlen %d error\n",
+				sindex, sname, type, alen, dlen);
+			return -HBN_STATUS_CAM_NOT_SUPPORT;
+		}
+		/* write as array */
+		for (i = 0; i < (int32_t)size_value; i++) {
+			if (i < (int32_t)size_addr) {
+				raddr_this = (uint16_t)reg_addr[i];
+			} else {
+				raddr_add++;
+				raddr_this = (uint16_t)reg_addr[size_addr - 1u] + raddr_add;
+			}
+			if (raddr_this >= (0x1UL << (uint32_t)alen)) {
+				cam_err("sensor%d %s write_registers reg_addr 0x%x error\n",
+					sindex, sname, raddr_this);
+				return -HBN_STATUS_CAM_INVALID_PARAMETER;
+			}
+
+			/* optimize as block */
+			if (i == 0) {
+				raddr = (uint16_t)reg_addr[0];
+				raddr_last = raddr;
+				count = 1u;
+			} else if ((reg_hist != NULL) && (reg_hist[i] == reg_value[i])) {
+				continue;
+			} else if (raddr_this == (raddr_last + 1u)) {
+				raddr_last = raddr_this;
+				count++;
+			} else {
+				if (count == 1u) {
+					if (dlen == 8)
+						ret = camera_reg_i2c_write8(bus, alen, (int32_t)addr, raddr, (uint8_t)reg_value[wcount]);
+					else
+						ret = camera_reg_i2c_write16(bus, alen, (int32_t)addr, raddr, (uint8_t)reg_value[wcount]);
+					if (ret >= 0)
+						wcount++;
+				} else {
+					for (j = 0; j < (int32_t)count; j++) {
+						if (dlen == 8) {
+							wbuf[j] = (char)reg_value[wcount];
+						} else {
+							//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+							wbuf[2*j] = (char)((reg_value[wcount] >> 8u) & 0xffu);
+							//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+							wbuf[2*j+1] = (char)(reg_value[wcount] & 0xffu);
+						}
+						wcount++;
+					}
+					//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+					ret = camera_reg_i2c_write_block(bus, alen, (int32_t)addr, raddr,
+						wbuf, count * (uint32_t)(dlen / 8));
+				}
+				if (ret < 0) {
+					cam_err("sensor%d %s write_registers type %d reg_addr 0x%x +%d error %d\n",
+						sindex, sname, type, raddr, count, ret);
+					return ret;
+				}
+				raddr = raddr_this;
+				raddr_last = raddr;
+				count = 1u;
+			}
+		}
+		if (count > 0u) {
+			if (count == 1u) {
+				if (dlen == 8)
+					ret = camera_reg_i2c_write8(bus, alen, (int32_t)addr, raddr, (uint8_t)reg_value[wcount]);
+				else
+					ret = camera_reg_i2c_write16(bus, alen, (int32_t)addr, raddr, (uint8_t)reg_value[wcount]);
+				if (ret >= 0)
+					//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
+					wcount++;
+			} else {
+				for (j = 0; j < (int32_t)count; j++) {
+					if (dlen == 8) {
+						//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+						wbuf[j] = (char)reg_value[wcount];
+					} else {
+						//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+						//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+						//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+						//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+						wbuf[2*j] = (char)(reg_value[wcount] >> 8u) & 0xffu;
+						//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+						//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+						//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+						wbuf[2*j+1] = (char)reg_value[wcount] & 0xffu;
+					}
+					wcount++;
+				}
+				//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+				ret = camera_reg_i2c_write_block(bus, alen, (int32_t)addr, raddr,
+						wbuf, count * (uint32_t)(dlen / 8));
+			}
+			if (ret < 0) {
+				cam_err("sensor%d %s write_registers type %d reg_addr 0x%x +%d error %d\n",
+					sindex, sname, type, raddr, count, ret);
+				return ret;
+			}
+		}
+	}
 
 	camera_debug_call_camo(sen_if->port);
 	return ret;
@@ -2713,6 +3366,54 @@ int32_t camera_sensor_get_sensor_info(sensor_info_t *sen_if, camera_param_type_t
 /**
  * @NO{S10E02C04I}
  * @ASIL{B}
+ * @brief sensor module get csi attr info
+ *
+ * @param[in] sen_if: sensor info struct
+ * @param[out] csi_attr: csi attr info struct to store
+ *
+ * @return 0:Success, <0:Failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+static int32_t camera_sensor_get_csi_attr_default(sensor_info_t *sen_if, csi_attr_t *csi_attr)
+{
+	uint32_t i;
+	int32_t ret = RET_OK;
+
+	for (i = 0u; i < (uint32_t)CSI_ATTR_VC_MAX; i++) {
+		if (csi_attr->datatype[i] == 0U) {
+			csi_attr->datatype[i] = CAM_SENSOR_CSI_DATATYPE_DEFAULT;
+		}
+	}
+
+	if (csi_attr->phy == 0U)
+		csi_attr->phy = CSI_ATTR_PHY_DPHY;
+
+	if (csi_attr->lane == 0U) {
+		ret = camera_sensor_emode_parse(sen_if, 'N');
+		if (ret <= 0)
+			csi_attr->lane = (csi_attr->phy > 0u) ?  CAM_SENSOR_CPHY_LANE_DEFAULT: CAM_SENSOR_DPHY_LANE_DEFAULT;
+		else
+			csi_attr->lane = (uint16_t)ret;
+	}
+	if (csi_attr->mipiclk == 0U)
+		csi_attr->mipiclk = (uint16_t)(csi_attr->lane * CAM_SENSOR_CSI_SPEED_1V_DEFAULT);
+
+	return RET_OK;
+}
+
+/**
+ * @NO{S10E02C04I}
+ * @ASIL{B}
  * @brief sensor module get attr info of csi
  *
  * @param[in] sen_if: sensor_info struct
@@ -2763,6 +3464,9 @@ int32_t camera_sensor_get_csi_attr(sensor_info_t *sen_if, csi_attr_t *csi_attr)
 			ret = -HBN_STATUS_CAM_CSI_ATTR_ERROR;
 			return ret;
 		}
+	} else {
+		if (sen_if->deserial_info == NULL)
+			ret = camera_sensor_get_csi_attr_default(sen_if, csi_attr);
 	}
 
 	camera_debug_call_camo(sen_if->port);

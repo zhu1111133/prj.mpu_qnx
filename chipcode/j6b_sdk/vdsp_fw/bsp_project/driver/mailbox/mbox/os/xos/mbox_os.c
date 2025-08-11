@@ -96,7 +96,11 @@ static struct mbox_os_ipcm g_priv[NUM_IPCM] = {
 /*ipcm base address arry*/
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static const uint32_t IPCM_BASE_ARRY[NUM_IPCM] = {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	CPU_IPCM0_BASE
+#else
 	CPU_IPCM1_BASE
+#endif
 };
 
 static inline uint8_t *os_get_ipcmbase(uint8_t ipcm_id)
@@ -659,7 +663,7 @@ int32_t os_mbox_init(void)
 		/*ipcm base address remap to virt*/
 		if (g_priv[i].state == (uint32_t)MBOX_FREE) {
 			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
-			g_priv[i].base = (uint8_t *)IPCM_BASE_ARRY[i];
+			g_priv[i].base = (uint8_t *)(IPCM_BASE_ARRY[i] + xthal_get_prid() * IPCM_SIZE);
 			g_priv[i].state = (uint32_t)MBOX_USED;
 			for (j = 0; j < NUM_CHAN_PER_IPCM; j++) {
 				g_priv[i].ch[j].state = (uint32_t)MBOX_FREE;

@@ -17,7 +17,7 @@ ccflags-y +=  -I$(srctree)/../hobot-drivers/smmu/
 endif
 
 obj-$(CONFIG_HOBOT_VIN_NODE) += hobot_vin_vnode.o
-hobot_vin_vnode-objs := hobot_vin_node_ops.o hobot_dev_vin_node.o hobot_dev_vin_node_linux.o hobot_dev_vin_node_os.o
+hobot_vin_vnode-objs := hobot_vin_node_ops.o hobot_dev_vin_node.o
 
 ccflags-y += -I$(srctree)/../hobot-drivers/camsys/vpf/
 ccflags-y += -I$(srctree)/../hobot-drivers/camsys/vin_node/

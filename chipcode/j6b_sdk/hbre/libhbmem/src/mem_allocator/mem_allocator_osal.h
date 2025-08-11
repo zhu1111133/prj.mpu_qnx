@@ -119,12 +119,21 @@ extern "C" {
 	int32_t mem_osal_unregister_graph_buf(int32_t fd, int32_t group_id);
 	int32_t mem_osal_import_graph_buf_group(int32_t fd, hb_mem_graphic_buf_group_t *buf_group);
 	int32_t mem_osal_free_graph_buf_group(int32_t fd, hb_mem_graphic_buf_group_t *buf_group);
-    int32_t mem_osal_check_in_heap_carveout(int32_t fd, uint64_t phy_addr, uint64_t len, int32_t *p_ret);
+#ifdef __linux__
+	int32_t mem_osal_set_buf_label(int32_t fd, mem_osal_alloc_handle_t *handle, const char *label);
+	int32_t osal_mem_get_sg_info(int32_t fd, mem_osal_alloc_handle_t *handle,
+			uint64_t *sg_phys_addr, uint64_t *sg_size);
+#else
+	int32_t mem_osal_check_in_heap_carveout(int32_t fd, uint64_t phy_addr, uint64_t len, int32_t *p_ret);
 	int32_t mem_osal_import_dma_buf_with_share_id(int32_t fd, int32_t share_id, 
             hb_mem_common_buf_t * buf, mem_osal_alloc_handle_t *handle);
 	int32_t mem_osal_set_permission(int32_t fd, int32_t share_id,
 		int64_t owner_flags, int64_t group_flags, int64_t other_flags);
 	int32_t mem_osal_set_gid(int32_t fd, int32_t share_id, gid_t hb_gid);
+#endif
+	int32_t mem_get_ion_heap_mask_id(uint64_t flags);
+	int32_t osal_mem_get_heap_size(int32_t fd, uint64_t *heap_size, int32_t num);
+
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */

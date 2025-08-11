@@ -17,7 +17,7 @@ function check_hashbin()
 			flag=1
 		fi
 	else
-		#echo "${local_toolchain} hashfile.bin not found!"
+		echo "${local_toolchain} hashfile.bin not found!"
 		flag=1
 	fi
 }

@@ -12,7 +12,9 @@
 #include "hbn_vpf_interface.h"
 #include "ynr_cfg.h"
 
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int32_t ynr_vnode_open(vnode_entity_t *vnode);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int32_t ynr_vnode_close(vnode_entity_t *vnode);
 hbn_vnode_handle_t ynr_vnode_init(void *ynr);
 hbn_vnode_handle_t ynr_vnode_cfg_init(void *root);

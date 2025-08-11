@@ -1,8 +1,10 @@
-menu "libhb-crypto"
+menu "libhb-crypto" 
 
 config HB_PKG_LIBHB_CRYPTO
     depends on HB_COMP_HBRE
-    select HB_PKG_EXTERNAL
+    select HB_PKG_OPTEE_CLIENT_DEV
+    select HB_PKG_LIBLOG
+    select HB_PKG_SECURE_STORAGE
     bool "Build hobot crypto library"
     default y
 
@@ -11,7 +13,7 @@ config HB_PKG_LIBHB_CRYPTO_USE_REMOTE
     bool "Using remote packages"
     default n  # 默认编译
 
-config HB_PKG_LIBHB_CRYPTO_VERSION
+config HB_PKG_LIBHB_CRYPTO_VERSION 
     depends on HB_PKG_LIBHB_CRYPTO
     string "deb version"
     default "1.0.0"
@@ -31,9 +33,10 @@ config HB_PKG_LIBHB_CRYPTO_SRC_TAR
     bool "src-tar"
 	default y
 
-config HB_PKG_LIBHB_CRYPTO_PATH
+config HB_PKG_LIBHB_CRYPTO_PATH 
     depends on HB_PKG_LIBHB_CRYPTO && !HB_PKG_LIBHB_CRYPTO_USE_REMOTE
     string "Path to package libhb_crypto"
     default "hbre/libhb_crypto"
 
 endmenu
+

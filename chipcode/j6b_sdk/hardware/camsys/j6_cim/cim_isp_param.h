@@ -110,6 +110,8 @@ typedef struct cim_isp_rgbir_param_s {
 	uint32_t irremove_highlight_g_max;
 	uint32_t irremove_highlight_b_max;
 	uint32_t cfg_index;
+	uint32_t dec_shift_bit;
+	uint32_t cpd_shift_bit;
 } cim_isp_rgbir_param_t; // RGBIR参数抽象
 
 

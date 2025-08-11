@@ -32,8 +32,8 @@ extern "C" {
 #define MON_EGPIO_TH		"cam_egpio"
 #define MON_I2C_TH		"cam_i2c"
 
-#define MON_GPIO_MAX		64U
-#define MON_WAIT_TIME_US	900U*1000U
+#define MON_GPIO_MAX		128U
+#define MON_WAIT_TIME_US	1500U*1000U
 #define REG_ADDR_LEN(type) ((type) == REG8_VAL8 ? 8 : 16)
 #define REG_DATA_LEN(type) ((type) == REG16_VAL16 ? 2 : 1)
 #define DIAG_REG_ADDR_LEN(type) ((DIAG_REGLEN(type)) == REG8_VAL8 ? 8 : 16)

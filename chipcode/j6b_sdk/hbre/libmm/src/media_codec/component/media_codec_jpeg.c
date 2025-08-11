@@ -26,6 +26,22 @@ static const char g_jpu_debug_path[MAX_FILE_PATH] =
 	"/sys/module/hobot_jpu/parameters/jpu_debug_info";
 #endif
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+media_codec_id_t mc_video_get_jpeg_base_type(media_codec_id_t codec_id)
+{
+	media_codec_id_t ret = codec_id;
+	//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
+	if ((codec_id == MEDIA_CODEC_ID_JPEG_HW1) ||
+			(codec_id == MEDIA_CODEC_ID_JPEG_HW2)) {
+		ret = MEDIA_CODEC_ID_JPEG;
+	} else if ((codec_id == MEDIA_CODEC_ID_MJPEG_HW1) ||
+			(codec_id == MEDIA_CODEC_ID_MJPEG_HW2)) {
+		ret = MEDIA_CODEC_ID_MJPEG;
+	}
+	return ret;
+}
+#endif
+
 /* code review E1: No need to return value */
 void mc_video_get_default_mjpeg_fixqp_params(mc_mjpeg_fix_qp_params_t * params)
 {
@@ -786,7 +802,7 @@ static Int32 mc_video_setup_jpgenc_openParams(media_codec_context_t * ctx,
 	params->sourceBufCount = ctx->video_enc_params.frame_buf_count;
 	params->streamBufCount = ctx->video_enc_params.bitstream_buf_count;
 	params->streamBufSize = config->bsSize;
-	if (ctx->codec_id == MEDIA_CODEC_ID_JPEG) {
+	if (mc_video_get_jpeg_base_type(ctx->codec_id) == MEDIA_CODEC_ID_JPEG) {
 		params->restartInterval =
 			ctx->video_enc_params.jpeg_enc_config.restart_interval;
 	} else {
@@ -816,7 +832,7 @@ static Int32 mc_video_setup_jpgenc_openParams(media_codec_context_t * ctx,
 	}
 
 	//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
-	if ((ctx->codec_id == MEDIA_CODEC_ID_JPEG) &&
+	if ((mc_video_get_jpeg_base_type(ctx->codec_id) == MEDIA_CODEC_ID_JPEG) &&
 		(ctx->video_enc_params.jpeg_enc_config.huff_table_valid)) {
 		memcpy(params->huffBits[DC_TABLE_INDEX0],
 			ctx->video_enc_params.jpeg_enc_config.huff_luma_dc_bits, 16);
@@ -834,8 +850,8 @@ static Int32 mc_video_setup_jpgenc_openParams(media_codec_context_t * ctx,
 			ctx->video_enc_params.jpeg_enc_config.huff_chroma_ac_bits, 16);
 		memcpy(params->huffVal[AC_TABLE_INDEX1],
 			ctx->video_enc_params.jpeg_enc_config.huff_chroma_ac_val, 256);
-	} else if (ctx->codec_id == MEDIA_CODEC_ID_MJPEG &&
-		ctx->video_enc_params.mjpeg_enc_config.huff_table_valid) {
+	} else if ((mc_video_get_jpeg_base_type(ctx->codec_id) == MEDIA_CODEC_ID_MJPEG) &&
+		(ctx->video_enc_params.mjpeg_enc_config.huff_table_valid)) {
 		memcpy(params->huffBits[DC_TABLE_INDEX0],
 			ctx->video_enc_params.mjpeg_enc_config.huff_luma_dc_bits, 16);
 		memcpy(params->huffVal[DC_TABLE_INDEX0],
@@ -854,7 +870,7 @@ static Int32 mc_video_setup_jpgenc_openParams(media_codec_context_t * ctx,
 			ctx->video_enc_params.mjpeg_enc_config.huff_chroma_ac_val, 256);
 	}
 
-	if (ctx->codec_id == MEDIA_CODEC_ID_JPEG) {
+	if (mc_video_get_jpeg_base_type(ctx->codec_id) == MEDIA_CODEC_ID_JPEG) {
 		if ((uint32_t)config->configure_params_flag & (uint32_t)ENC_CONFIG_JPEG) {
 			config->paramChanged = TRUE;
 		} else {
@@ -958,7 +974,8 @@ Int32 mc_video_setup_jpgenc_params(media_codec_context_t * ctx,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
-	if((ctx->codec_id != MEDIA_CODEC_ID_MJPEG) && (ctx->codec_id != MEDIA_CODEC_ID_JPEG)) {
+	if((mc_video_get_jpeg_base_type(ctx->codec_id) != MEDIA_CODEC_ID_MJPEG) &&
+		(mc_video_get_jpeg_base_type(ctx->codec_id) != MEDIA_CODEC_ID_JPEG)) {
 		JLOG(ERR, "%s <%s:%d> Invalid codec id %d.\n", FILE_TAG, __FUNCTION__, __LINE__, ctx->codec_id);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
@@ -983,7 +1000,7 @@ Int32 mc_video_setup_jpgenc_params(media_codec_context_t * ctx,
 	inputEncConfig->mirror = enc_params->mir_direction;
 	inputEncConfig->FrameEndian = (uint32_t)JDI_LITTLE_ENDIAN;
 	inputEncConfig->StreamEndian = (uint32_t)JDI_LITTLE_ENDIAN;
-	if (ctx->codec_id == MEDIA_CODEC_ID_JPEG) {
+	if (mc_video_get_jpeg_base_type(ctx->codec_id) == MEDIA_CODEC_ID_JPEG) {
 		inputEncConfig->encQualityPercentage =
 			enc_params->jpeg_enc_config.quality_factor;
 		inputEncConfig->extendedSequential =
@@ -1105,7 +1122,8 @@ Int32 mc_video_setup_jpgdec_params(media_codec_context_t * ctx,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
-	if((ctx->codec_id != MEDIA_CODEC_ID_MJPEG) && (ctx->codec_id != MEDIA_CODEC_ID_JPEG)) {
+	if((mc_video_get_jpeg_base_type(ctx->codec_id) != MEDIA_CODEC_ID_MJPEG) &&
+		(mc_video_get_jpeg_base_type(ctx->codec_id) != MEDIA_CODEC_ID_JPEG)) {
 		JLOG(ERR, "%s <%s:%d> Invalid codec id %d.\n", FILE_TAG, __FUNCTION__, __LINE__, ctx->codec_id);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
@@ -1126,7 +1144,7 @@ Int32 mc_video_setup_jpgdec_params(media_codec_context_t * ctx,
 		&inputDecConfig->subsample,
 		&inputDecConfig->packedFormat);
 
-	if (ctx->codec_id == MEDIA_CODEC_ID_MJPEG) {
+	if (mc_video_get_jpeg_base_type(ctx->codec_id) == MEDIA_CODEC_ID_JPEG) {
 		inputDecConfig->rotation =
 			(uint32_t)dec_params->mjpeg_dec_config.rot_degree * 90U;
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03

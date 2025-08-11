@@ -320,10 +320,13 @@ hb_s32 hb_mm_mr_set_mr_video_source_ex(media_recorder_context_t
 hb_s32 hb_mm_mr_get_mr_audio_source(media_recorder_context_t
 		*context, mr_audio_encoder_params_t *params)
 {
+#ifdef __QNX__
+	VLOG(ERR, "%s <%s:%d> Not support alsa in QNX.\n", FILE_TAG, __FUNCTION__, __LINE__);
+	return HB_MEDIA_ERR_UNSUPPORTED_FEATURE;
+#else
 	hb_s32 ret = 0;
 	MRTaskContext *task = NULL;
 	MRTaskQueryError queryErr;
-
 	if (context == NULL) {
 		VLOG(ERR, "%s <%s:%d> Invalid NULL context.\n", FILE_TAG, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
@@ -352,18 +355,21 @@ hb_s32 hb_mm_mr_get_mr_audio_source(media_recorder_context_t
 	if (task != NULL) {
 		MRTaskDecRef(task);
 	}
-
 	return ret;
+#endif
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 hb_s32 hb_mm_mr_set_mr_audio_source(media_recorder_context_t
 		*context, const mr_audio_encoder_params_t *params)
 {
+#ifdef __QNX__
+	VLOG(ERR, "%s <%s:%d> Not support alsa in QNX.\n", FILE_TAG, __FUNCTION__, __LINE__);
+	return HB_MEDIA_ERR_UNSUPPORTED_FEATURE;
+#else
 	hb_s32 ret = 0;
 	MRTaskContext *task = NULL;
 	MRTaskQueryError queryErr;
-
 	if (context == NULL) {
 		VLOG(ERR, "%s <%s:%d> Invalid NULL context.\n", FILE_TAG, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
@@ -389,8 +395,8 @@ hb_s32 hb_mm_mr_set_mr_audio_source(media_recorder_context_t
 	if (task != NULL) {
 		MRTaskDecRef(task);
 	}
-
 	return ret;
+#endif
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02

@@ -1,9 +1,9 @@
 /*
  * Horizon Robotics
  *
- *  Copyright (C) 2020 Horizon Robotics Inc.
+ *  Copyright (C) 2022-2024 Horizon Robotics Inc.
  *  All rights reserved.
- *  Author: zhe01.zhang<zhe01.zhang@horizon.cc>
+ *  Author: zhe01.zhang<zhe01.zhang@horizon.auto>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -31,8 +31,6 @@ struct hobot_stl_service_os {
 };
 static struct hobot_stl_service_os os_stl_service;
 
-//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
-extern void handle_fchm_err(struct user_stl_func* stl_info);
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 extern int32_t user_stl_inject(struct user_stl_func *stl_info);
@@ -134,6 +132,7 @@ static void stop_stl_service(int signum)
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int main(void)
 {
     int32_t ret;

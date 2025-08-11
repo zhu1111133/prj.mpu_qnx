@@ -78,7 +78,6 @@
 /*
  * Ddr param macros.
  */
-#define DDRSYS_SYS_EN                 (0x7U) /**<  ddr sys enable, J6E:bit(0)|bit(1)|bit(2)*/
 
 #ifdef CONFIG_DDR_PLL_FREQ
 #define DDRSYS_FREQUENCY_MHZ          (CONFIG_DDR_PLL_FREQ)
@@ -120,7 +119,7 @@
 #define HB_MODULE_ERROR_FAULT -2
 
 #define DDR_MAINTAIN_PSTORE_BIT (0)
-#define DDR_MARCH_TEST_BIT (1)
+#define DDR_MAINTAIN_RAMDUMP_BIT (2)
 
 /*======================================================================================================================
  *                                        DDR VERSION INFO

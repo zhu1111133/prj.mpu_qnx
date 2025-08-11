@@ -28,25 +28,12 @@
 #define HORIZON_WDT_ENABLE               (1U << 0)
 #define HORIZON_WDT_USE_DEFAULT          (0xFFFFFFFFU)
 
-#define CLUSTERS_NUM_MAX    8
-#define MPIDR_CLUSTER_ID(x) (((x) >> 8) & 0xFF)
-#define MIDR_CPU_ID(x)      (((x) >> 4) & 0xFFF)
-#define MIDR_CPU_A53_ID     0xD03
-#define MIDR_CPU_A57_ID     0xD07
-
 void horizon_wdt_enable(const uint32_t timeout_value);
 void init_board(void);
-//void init_raminfo(void);
-//void init_intrinfo(void);
-//void init_hwinfo(void);
+void init_raminfo(void);
+void init_intrinfo(void);
+void init_hwinfo(void);
 
-//uint32_t cpu_freq_get(uint32_t midr_cpu_id);
-//void power_domain_on(uint8_t domain, uint8_t irq_bit, uint8_t pwroncr_bit);
-
-//void init_pcie(void);
-
-extern char *hobot_machine_string;
-//extern unsigned long cpu_freq;
 extern void init_board_early(void);
 
 #endif //__HOBOT_STARTUP_H_INCLUDED

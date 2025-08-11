@@ -7,8 +7,11 @@
 
 #ifndef __CALIB_CHARDEV_H__
 #define __CALIB_CHARDEV_H__ /* PRQA S 0603*/ /*macro*/
-
-
+#ifdef __linux__
+#include <linux/slab.h>
+#include <linux/uaccess.h>
+#include <linux/miscdevice.h>
+#endif
 #include "iq_ctrl.h"
 #include "iq_ctrl_ops.h"
 
@@ -23,12 +26,14 @@
 #define CALIB_EXIST_ERR (5208) /**< calibration data is exist */
 #define CALIB_CMD_ERR (5209) /**< ioctl cmd is exist */
 
+#ifdef __QNX__
 struct calib_share_buf {
 	int shm_fd;
 	int32_t mem_size;
 	uint8_t* buffer;
 	shm_handle_t handle;
 };
+#endif
 
 struct calib_dev_s {
 	struct sensor_version_info_s ver;
@@ -39,10 +44,17 @@ struct calib_dev_s {
 	struct miscdevice calib_dev;
 	osal_mutex_t fops_lock;
 	int64_t port_file[SENSOR_IQ_MAX_CTX_NUM];
+#ifdef __QNX__
 	struct calib_share_buf share_buf[SENSOR_IQ_MAX_CTX_NUM];
+#endif
 };
 
 int32_t sensor_iq_calib_dev_init(void);
 void sensor_iq_calib_dev_destroy(void);
+#ifdef __QNX__
+int sen_get_buffer_handle(calib_buf_t *share_info, int32_t pid);
+int sen_put_buffer_handle(calib_buf_t *share_info);
+#endif
+
 
 #endif /* __CALIB_CHARDEV_H__ */

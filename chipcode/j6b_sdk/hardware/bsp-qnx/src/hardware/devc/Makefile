@@ -1,3 +1,3 @@
-LIST=DEVC
-DEVCLIST=aarch64 ser8250 stl
+LIST=devc
+EARLY_DIRS=stl
 include recurse.mk

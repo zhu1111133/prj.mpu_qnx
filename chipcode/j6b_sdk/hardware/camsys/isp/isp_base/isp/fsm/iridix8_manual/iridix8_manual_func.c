@@ -39,6 +39,8 @@ void iridix_config(iridix_fsm_t *p_fsm)
 	//get record param
 	int32_t ret = 0;
 	algo_register_param_t ptr;
+	uint16_t i;
+
 	ret = isp_algo_param_acquire(p_fsm->p_fsmgr->acamera_isp_ctx_ptr->hw_id,
 			p_fsm->p_fsmgr->acamera_isp_ctx_ptr->slot_id, &ptr);
 	if ((!ret) && (ptr.iridix_p.dark_enh) &&
@@ -70,6 +72,24 @@ void iridix_config(iridix_fsm_t *p_fsm)
 	acamera_isp_digital_gain_iridix_gain_write(acamera_isp_ctx_ptr->settings.isp_base, 256);
 	acamera_isp_iridix_dark_enh_write(acamera_isp_ctx_ptr->settings.isp_base, p_fsm->dark_enh);
 	acamera_isp_iridix_collection_correction_write(acamera_isp_ctx_ptr->settings.isp_base, 256);
+
+	const uint32_t lut_element_size = calib_mgr_lut_width(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_ASYMMETRY);
+
+	// 32 bit tables
+	if (lut_element_size == 4) {
+		const uint32_t *lut_data = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_ASYMMETRY);
+		for (i = 0; i < calib_mgr_lut_len(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_ASYMMETRY); i++) {
+			acamera_isp_iridix_lut_asymmetry_data_write(ACAMERA_FSM2ICTX_PTR(p_fsm)->settings.isp_base, i, lut_data[i]);
+		}
+		// 16 bit tables
+	} else if (lut_element_size == 2) {
+		const uint16_t *lut_data = calib_mgr_u16_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_ASYMMETRY);
+		for (i = 0; i < calib_mgr_lut_len(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_ASYMMETRY); i++) {
+			acamera_isp_iridix_lut_asymmetry_data_write(ACAMERA_FSM2ICTX_PTR(p_fsm)->settings.isp_base, i, lut_data[i]);
+		}
+	} else {
+		LOG(LOG_ERR, "[hw%d][slot%d]Unsupported CALIBRATION_IRIDIX_ASYMMETRY LUT element size: expected 4 or 2 bytes, got %d bytes", p_fsm->p_fsmgr->acamera_isp_ctx_ptr->hw_id, p_fsm->p_fsmgr->acamera_isp_ctx_ptr->slot_id, lut_element_size);
+	}
 }
 
 void iridix_reload_calibration(iridix_fsm_t *p_fsm)
@@ -140,37 +160,64 @@ void iridix_reload_calibration(iridix_fsm_t *p_fsm)
 		}
 	}
 
-	const uint32_t lut_element_size = calib_mgr_lut_width(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_ASYMMETRY);
+	uint32_t dynamic_enable = 0;
+	const uint32_t iridix_threshold_num = calib_mgr_lut_len(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_THRESHOLD);
 
-	// 32 bit tables
-	if (lut_element_size == 4) {
-		const uint32_t *lut_data = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_ASYMMETRY);
-		for (i = 0; i < calib_mgr_lut_len(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_ASYMMETRY); i++) {
-			acamera_isp_iridix_lut_asymmetry_data_write(ACAMERA_FSM2ICTX_PTR(p_fsm)->settings.isp_base, i, lut_data[i]);
-		}
+	if (iridix_threshold_num >= 3u) {
+		dynamic_enable = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_THRESHOLD)[2];
+	}
+
+	if (0 == calib_mgr_lut_exists(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_ASYMMETRY_EV1)
+	    || 0 == calib_mgr_lut_exists(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_ASYMMETRY_EV2)
+	    || 0 == dynamic_enable) {
+		const uint32_t lut_element_size = calib_mgr_lut_width(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_ASYMMETRY);
+
+		// 32 bit tables
+		if (lut_element_size == 4) {
+			const uint32_t *lut_data = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_ASYMMETRY);
+			for (i = 0; i < calib_mgr_lut_len(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_ASYMMETRY); i++) {
+				acamera_isp_iridix_lut_asymmetry_data_write(ACAMERA_FSM2ICTX_PTR(p_fsm)->settings.isp_base, i, lut_data[i]);
+			}
 		// 16 bit tables
-	} else if (lut_element_size == 2) {
-		const uint16_t *lut_data = calib_mgr_u16_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_ASYMMETRY);
-		for (i = 0; i < calib_mgr_lut_len(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_ASYMMETRY); i++) {
-			acamera_isp_iridix_lut_asymmetry_data_write(ACAMERA_FSM2ICTX_PTR(p_fsm)->settings.isp_base, i, lut_data[i]);
+		} else if (lut_element_size == 2) {
+			const uint16_t *lut_data = calib_mgr_u16_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_ASYMMETRY);
+			for (i = 0; i < calib_mgr_lut_len(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_ASYMMETRY); i++) {
+				acamera_isp_iridix_lut_asymmetry_data_write(ACAMERA_FSM2ICTX_PTR(p_fsm)->settings.isp_base, i, lut_data[i]);
+			}
+		} else {
+			LOG(LOG_ERR, "[hw%d][slot%d]Unsupported CALIBRATION_IRIDIX_ASYMMETRY LUT element size: expected 4 or 2 bytes, got %d bytes", hw_id, slot_id, lut_element_size);
 		}
-	} else {
-		LOG(LOG_ERR, "[hw%d][slot%d]Unsupported CALIBRATION_IRIDIX_ASYMMETRY LUT element size: expected 4 or 2 bytes, got %d bytes", hw_id, slot_id, lut_element_size);
 	}
 
 	// Update gtm tables
-	const uint32_t *lut_gtm_x = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_GTM_LUT_X);
-	const uint32_t *lut_gtm_y = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_GTM_LUT_Y);
-
-	if (!isp_calib_flag_check_clear(hw_id, slot_id, CALIBRATION_IRIDIX_GTM_LUT_X)) {
-		for (i = 0; i < calib_mgr_lut_len(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_GTM_LUT_X); i++) {
-			acamera_isp_iridix_lut_globaltm_x_lut_write(ACAMERA_FSM2ICTX_PTR(p_fsm)->settings.isp_base, i, lut_gtm_x[i]);
+	const uint32_t *gtm_enable = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_GTM_ENABLE);
+	if (!isp_calib_flag_check_clear(hw_id, slot_id, CALIBRATION_IRIDIX_GTM_ENABLE)) {
+		if (calib_mgr_lut_len(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_GTM_ENABLE) != 0u) {
+			acamera_isp_iridix_gtm_enable_write(ACAMERA_FSM2ICTX_PTR(p_fsm)->settings.isp_base, *gtm_enable);
 		}
 	}
 
-	if (!isp_calib_flag_check_clear(hw_id, slot_id, CALIBRATION_IRIDIX_GTM_LUT_Y)) {
-		for (i = 0; i < calib_mgr_lut_len(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_GTM_LUT_Y); i++) {
-			acamera_isp_iridix_lut_globaltm_y_lut_write(ACAMERA_FSM2ICTX_PTR(p_fsm)->settings.isp_base, i, lut_gtm_y[i]);
+	uint32_t gtm_dynamic_sw = 0;
+	const uint32_t gtm_threshold_num  = calib_mgr_lut_len(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_GTM_THRESHOLD);
+	if (gtm_threshold_num >= 3u) {
+		gtm_dynamic_sw = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_GTM_THRESHOLD)[2];
+	}
+
+	if (0 == calib_mgr_lut_exists(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_GTM_LUT_Y_EV1)
+	    || 0 == calib_mgr_lut_exists(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_GTM_LUT_Y_EV2)
+	    || 0 == gtm_dynamic_sw) {
+		const uint32_t *lut_gtm_x = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_GTM_LUT_X);
+		const uint32_t *lut_gtm_y = calib_mgr_u32_lut_get(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_GTM_LUT_Y);
+		if (!isp_calib_flag_check_clear(hw_id, slot_id, CALIBRATION_IRIDIX_GTM_LUT_X)) {
+			for (i = 0; i < calib_mgr_lut_len(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_GTM_LUT_X); i++) {
+				acamera_isp_iridix_lut_globaltm_x_lut_write(ACAMERA_FSM2ICTX_PTR(p_fsm)->settings.isp_base, i, lut_gtm_x[i]);
+			}
+		}
+
+		if (!isp_calib_flag_check_clear(hw_id, slot_id, CALIBRATION_IRIDIX_GTM_LUT_Y)) {
+			for (i = 0; i < calib_mgr_lut_len(ACAMERA_FSM2CM_PTR(p_fsm), CALIBRATION_IRIDIX_GTM_LUT_Y); i++) {
+				acamera_isp_iridix_lut_globaltm_y_lut_write(ACAMERA_FSM2ICTX_PTR(p_fsm)->settings.isp_base, i, lut_gtm_y[i]);
+			}
 		}
 	}
 

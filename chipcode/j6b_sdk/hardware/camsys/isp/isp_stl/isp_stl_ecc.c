@@ -15,36 +15,36 @@
 
 //offset value
 static uint32_t selfcheck_array[ISP_SELFCHECK_NUM][ISP_SELFCHECK_ELELEMT] = {
-	{0x6c, 0xfffffffe}, /*51*/
-	{0x6c, 0xfffffffb}, /*52*/
-	{0x6c, 0xfffffff7}, /*53*/
-	{0x6c, 0xffffffef}, /*54*/
-	{0x60, 0xfffffffe}, /*55*/
-	{0x60, 0xffffffef}, /*56*/
-	{0x60, 0xffffefff}, /*57*/
-	{0x60, 0xffefffff}, /*58*/
-	{0x54, 0xfffffffe}, /*59*/
-	{0x54, 0xfffffffb}, /*60*/
-	{0x54, 0xffffffef}, /*61*/
-	{0x48, 0xfffffffe}, /*62*/
-	{0x48, 0xfffffeff}, /*63*/
-	{0x48, 0xfffffbff}, /*64*/
-	{0x9c, 0xfffffffe}, /*65*/
-	{0x9c, 0xfffffffb}, /*66*/
-	{0x9c, 0xfffffff7}, /*67*/
-	{0x9c, 0xffffffef}, /*68*/
-	{0x90, 0xfffffffe}, /*69*/
-	{0x90, 0xffffffef}, /*70*/
-	{0x90, 0xffffefff}, /*71*/
-	{0x90, 0xffefffff}, /*72*/
-	{0x84, 0xfffffffe}, /*73*/
-	{0x84, 0xfffffffb}, /*74*/
-	{0x84, 0xfffffff7}, /*75*/
-	{0x78, 0xfffffffe}, /*76*/
-	{0x78, 0xfffffeff}, /*77*/
-	{0x78, 0xfffffbff}, /*78*/
-	{0x3c, 0xfffffffd}, /*79 revered, excluse injection and selftest, isp hardware ip*/
-	{0x3c, 0xfffffffd}, /*80*/
+	{0x6c + ISP_ECC_MASK_OFFSET, 0xfffffffe}, /*51*/
+	{0x6c + ISP_ECC_MASK_OFFSET, 0xfffffffb}, /*52*/
+	{0x6c + ISP_ECC_MASK_OFFSET, 0xfffffff7}, /*53*/
+	{0x6c + ISP_ECC_MASK_OFFSET, 0xffffffef}, /*54*/
+	{0x60 + ISP_ECC_MASK_OFFSET, 0xfffffffe}, /*55*/
+	{0x60 + ISP_ECC_MASK_OFFSET, 0xffffffef}, /*56*/
+	{0x60 + ISP_ECC_MASK_OFFSET, 0xffffefff}, /*57*/
+	{0x60 + ISP_ECC_MASK_OFFSET, 0xffefffff}, /*58*/
+	{0x54 + ISP_ECC_MASK_OFFSET, 0xfffffffe}, /*59*/
+	{0x54 + ISP_ECC_MASK_OFFSET, 0xfffffffb}, /*60*/
+	{0x54 + ISP_ECC_MASK_OFFSET, 0xffffffef}, /*61*/
+	{0x48 + ISP_ECC_MASK_OFFSET, 0xfffffffe}, /*62*/
+	{0x48 + ISP_ECC_MASK_OFFSET, 0xfffffeff}, /*63*/
+	{0x48 + ISP_ECC_MASK_OFFSET, 0xfffffbff}, /*64*/
+	{0x9c + ISP_ECC_MASK_OFFSET, 0xfffffffe}, /*65*/
+	{0x9c + ISP_ECC_MASK_OFFSET, 0xfffffffb}, /*66*/
+	{0x9c + ISP_ECC_MASK_OFFSET, 0xfffffff7}, /*67*/
+	{0x9c + ISP_ECC_MASK_OFFSET, 0xffffffef}, /*68*/
+	{0x90 + ISP_ECC_MASK_OFFSET, 0xfffffffe}, /*69*/
+	{0x90 + ISP_ECC_MASK_OFFSET, 0xffffffef}, /*70*/
+	{0x90 + ISP_ECC_MASK_OFFSET, 0xffffefff}, /*71*/
+	{0x90 + ISP_ECC_MASK_OFFSET, 0xffefffff}, /*72*/
+	{0x84 + ISP_ECC_MASK_OFFSET, 0xfffffffe}, /*73*/
+	{0x84 + ISP_ECC_MASK_OFFSET, 0xfffffffb}, /*74*/
+	{0x84 + ISP_ECC_MASK_OFFSET, 0xfffffff7}, /*75*/
+	{0x78 + ISP_ECC_MASK_OFFSET, 0xfffffffe}, /*76*/
+	{0x78 + ISP_ECC_MASK_OFFSET, 0xfffffeff}, /*77*/
+	{0x78 + ISP_ECC_MASK_OFFSET, 0xfffffbff}, /*78*/
+	{0x3c + ISP_ECC_MASK_OFFSET, 0xfffffffd}, /*79 revered, excluse injection and selftest, isp hardware ip*/
+	{0x3c + ISP_ECC_MASK_OFFSET, 0xfffffffd}, /*80*/
 };
 
 /**
@@ -78,29 +78,6 @@ int32_t isp_stl_ecc_selftest(uint32_t hw_id)
 
 	iowrite32(ISP_ECC_CPE_TOP_PWD, &p_hw_ctx->isp_addr.isp_ipe_vir->password);
 
-	#if 0
-	uint32_t j, u32Value;
-	for (i = 0; i < ISP_ECC_CPE_TOP_STATUS_NUM; i++) {
-		for (j = 0; j < 32; j++) {
-			u32Value = (ISP_WORD_MASK & (~(1 << j)));
-
-			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS],	## violation reason 11_4_violation
-			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason 11_6_violation
-			iowrite32(u32Value, ((HB_VOID *)((uint64_t)(&p_hw_ctx->isp_addr.isp_ipe_vir->isp_mission_int_mask0)
-				             + (uint64_t)REG_OFFSET * i * sizeof(uint32_t))));
-
-			iowrite32(~u32Value, ((HB_VOID *)((uint64_t)(&p_hw_ctx->isp_addr.isp_ipe_vir->isp_mission_int_status_set0)
-				             + (uint64_t)REG_OFFSET * i * sizeof(uint32_t))));
-
-			LOG(LOG_NOTICE, "[hw%d]selftest[%#x]u32Value = %#x, ~u32Value = %#x, j = %d", hw_id, (((uint64_t)(&p_hw_ctx->isp_addr.isp_ipe_vir->isp_mission_int_mask0)
-				             + (uint64_t)REG_OFFSET * i * sizeof(uint32_t))) & ISP_HALF_WORD_MASK, u32Value, ~u32Value, j);
-
-			osal_usleep(300);
-			iowrite32(ISP_WORD_MASK, ((HB_VOID *)((uint64_t)(&p_hw_ctx->isp_addr.isp_ipe_vir->isp_mission_int_mask0)
-				             + (uint64_t)REG_OFFSET * i * sizeof(uint32_t))));
-		}
-	}
-	#else
 	for (i = 0; i < (ISP_SELFCHECK_NUM - 1u) ; i++) {
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS],	## violation reason 11_4_violation
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason 11_6_violation
@@ -124,6 +101,7 @@ int32_t isp_stl_ecc_selftest(uint32_t hw_id)
 		}
 
 		/*mask int*/
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason 10_4_violation
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS],	## violation reason 11_4_violation
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason 11_6_violation
 		if (ISP_ECC_MISSION_INT_MASK0_OFFSET != selfcheck_array[i][0]) {
@@ -136,7 +114,6 @@ int32_t isp_stl_ecc_selftest(uint32_t hw_id)
 						+ (uint64_t)selfcheck_array[i][0]));
 		}
 	}
-	#endif
 
 	return HB_SUCCESS;
 }
@@ -267,6 +244,7 @@ int32_t isp_stl_ecc_injection(uint32_t hw_id, uint16_t fchm_err_code)
 	osal_udelay(500);
 
 	/*mask int*/
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason 10_4_violation
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS],	## violation reason 11_4_violation
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason 11_6_violation
 	if (ISP_ECC_MISSION_INT_MASK0_OFFSET != selfcheck_array[index][0]) {

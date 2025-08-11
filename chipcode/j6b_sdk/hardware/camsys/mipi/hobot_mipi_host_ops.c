@@ -1830,6 +1830,7 @@ static int32_t mipi_host_port_ipi(const struct mipi_hdev_s *hdev)
 	int32_t idx;
 
 	if (hdev->hw_mode == NULL) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		return MIPI_HOST_HW_IPI_MAX;
 	}
 
@@ -1863,6 +1864,24 @@ static uint32_t mipi_host_drop_mvc2ipi(mipi_host_t *host, uint32_t vc_mask)
 	return mipi_host_drop_vc2ipi(host, vch_mask | vcl_mask);
 }
 
+static void mipi_host_reset_cb_notify(mipi_host_t *host, uint32_t ipi_mask)
+{
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	struct mipi_hdev_s *hdev = (struct mipi_hdev_s *)container_of(host, struct mipi_hdev_s, host); /* PRQA S 2810,0497 */ /* container_of macro */
+	uint32_t i;
+
+	if (hdev->cb.reset_cb != NULL) {
+		/* reset notify callback with ipi index */
+		for (i = 0u; i < MIPI_HOST_HW_IPI_MAX; i++) {
+			//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_03
+			if ((ipi_mask & (0x1u << i)) != 0u)
+				hdev->cb.reset_cb(hdev->port, i);
+		}
+	}
+}
+
 static void mipi_host_ipi_overflow_handle(struct mipi_host_s *host, uint32_t ipi);
 /**
  * brief mipi_host_drop_func: drop frame by irq status
@@ -1890,6 +1909,8 @@ static void mipi_host_drop_func(struct mipi_host_s *host, uint32_t icnt, uint32_
 	uint32_t ipi_mask;
 	const char *err_op = "";
 	int32_t need_ipireset = 0;
+	int32_t need_reset_cb = 0;
+	uint32_t reset_cb_ipi_mask = 0u;
 
 	if ((drops == NULL) || (icnt >= MIPI_HOST_ICNT_NUM)) {
 		return;
@@ -1920,10 +1941,18 @@ static void mipi_host_drop_func(struct mipi_host_s *host, uint32_t icnt, uint32_
 		return;
 	}
 
+	//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_03
 	if ((icnt >= MIPI_HOST_ICNT_APIPI) && (icnt <= MIPI_HOST_ICNT_APIPIE) &&
 		((subirq & MIPI_HOST_IREG_ERR_REDUNDANCY) != 0U)) {
 		err_op = " --> reset";
 		need_ipireset = 1;
+		need_reset_cb = 1;
+		//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6_03
+		reset_cb_ipi_mask = (0x1u << (icnt - MIPI_HOST_ICNT_APIPI));
+	} else if (icnt == MIPI_HOST_ICNT_BNDRY_FRM_FATAL) {
+		err_op = " --> resetcb";
+		need_reset_cb = 1;
+		reset_cb_ipi_mask = subirq;
 	}
 
 #ifdef MIPI_HOST_J5_DROP
@@ -1954,6 +1983,9 @@ static void mipi_host_drop_func(struct mipi_host_s *host, uint32_t icnt, uint32_
 	if (need_ipireset != 0) {
 		mipi_host_ipi_overflow_handle(&hdev->host, icnt - MIPI_HOST_ICNT_APIPI);
 	}
+	if (need_reset_cb != 0) {
+		mipi_host_reset_cb_notify(&hdev->host, reset_cb_ipi_mask);
+	}
 }
 
 /**
@@ -1977,9 +2009,7 @@ static void mipi_host_fusa_disable_mask(struct mipi_hdev_s *hdev, uint32_t disab
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	mipi_dbg(param, dev, "fusa mask 0x%x: %s\n",
 		disable_mask, (disable_mask == 0U) ? "enable" : "disable");
-#ifdef CONFIG_HOBOT_DIAG_FUSA
 	camsys_set_fusa_passwd((uint32_t)hdev->port, CPE_TOP_PASSWD_KEY);
-#endif
 	camsys_set_rx_diag_mask((uint32_t)hdev->port, disable_mask);
 #else
 	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
@@ -2076,6 +2106,7 @@ static int32_t mipi_host_stl_ops_func(struct mipi_csi_stl_priv *stl, uint32_t op
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		ret = camsys_get_ipi_mission_status((uint32_t)hdev->port, (uint8_t)arg);
 		break;
+#ifdef __QNX__
 	case MIPI_HOST_OPS_DISABLE_MASK_GET:
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		ret = camsys_get_rx_diag_mask((uint32_t)hdev->port);
@@ -2084,6 +2115,7 @@ static int32_t mipi_host_stl_ops_func(struct mipi_csi_stl_priv *stl, uint32_t op
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		ret = camsys_get_ipi_mission_mask((uint32_t)hdev->port);
 		break;
+#endif
 	default:
 		/*do nothing*/
 		break;
@@ -2195,13 +2227,14 @@ static int32_t mipi_host_configure_ipi(struct mipi_hdev_s *hdev, const mipi_host
 	int32_t vcid_dft[] = {MIPI_VC0, MIPI_VC1, MIPI_VC2, MIPI_VC3};
 	uint32_t *dt_sys = &param->ipi1_dt;
 	uint32_t ipi_16bit = 0U, ipi_infshow = 0U;
+	int32_t is_1p5 = MIPI_VERSION_GE(iomem, MIPI_IP_VERSION_1P5);
 #if defined CONFIG_HOBOT_J5 || defined CONFIG_HOBOT_FPGA_J5
 	uint32_t datatype_ipi;
 #endif
+
 	if (iomem == NULL) {
 		return -1;
 	}
-	int32_t is_1p5 = MIPI_VERSION_GE(iomem, MIPI_IP_VERSION_1P5);
 
 	ipi_max = mipi_host_port_ipi(hdev);
 	if (cfg->channel_num > (uint16_t)ipi_max) {
@@ -2667,6 +2700,10 @@ static void mipi_host_ipi_reset_do(struct mipi_hdev_s *hdev, int32_t ipi, uint32
 		ipi_mode |= MIPI_HOST_IPI_ENABLE;
 		mhost_putreg(host, REG_MIPI_HOST_IPI_SOFTRSTN, softrstn);
 		mhost_putreg(host, reg_mode, ipi_mode);
+
+		/* notify cim after reset done */
+		//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6_03
+		mipi_host_reset_cb_notify(host, (0x1u << (uint32_t)ipi));
 	} else {
 		mipi_info(dev, "%d:ipi%d reset: disable\n", ipi, ipi + 1);
 		softrstn &= ~rstn_bit;
@@ -3684,10 +3721,6 @@ static void mipi_host_subirq_parse_errstr(uint32_t irq_debug, uint32_t subirq,
 
 static void mipi_host_ipi_overflow_handle(struct mipi_host_s *host, uint32_t ipi)
 {
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-	struct mipi_hdev_s *hdev = (struct mipi_hdev_s *)container_of(host, struct mipi_hdev_s, host); /* PRQA S 2810,0497 */ /* container_of macro */
 	struct mipi_host_param_s *param = &host->param;
 	uint32_t mem_flush = MIPI_HOST_MEMFLUSN_MANUAL;
 
@@ -3719,10 +3752,6 @@ static void mipi_host_ipi_overflow_handle(struct mipi_host_s *host, uint32_t ipi
 		break;
 	}
 	mhost_putreg(host, REG_MIPI_HOST_IPI_SOFTRSTN, MIPI_HOST_ALLE_SOFTRSTN);
-	if (hdev->cb.reset_cb != NULL) {
-		/* reset callback */
-		hdev->cb.reset_cb(hdev->port, ipi);
-	}
 }
 
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
@@ -3743,6 +3772,8 @@ static uint32_t mipi_host_subirq_func(struct mipi_hdev_s *hdev, const struct mip
 #endif
 	const char *err_op = "";
 	int32_t need_ipireset = 0;
+	int32_t need_reset_cb = 0;
+	uint32_t reset_cb_ipi_mask = 0u;
 
 #if defined MIPI_HOST_INT_USE_TIMER && defined CONFIG_ARCH_ZYNQMP
 	if ((host->ap != 0) && (reg == REG_MIPI_HOST_INT_ST_AP_GENERIC)) {
@@ -3769,10 +3800,18 @@ static uint32_t mipi_host_subirq_func(struct mipi_hdev_s *hdev, const struct mip
 #if MIPI_HOST_INT_DBG_ERRSTR
 		mipi_host_subirq_parse_errstr(param->irq_debug, subirq, ireg, err_str, sizeof(err_str));
 #endif
+		//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_03
 		if ((icnt_n >= MIPI_HOST_ICNT_IPI) && (icnt_n <= MIPI_HOST_ICNT_IPIE) &&
 			((subirq & MIPI_HOST_IREG_ERR_OVERFLOW) != 0U) && (param->ipi_overst != 0U)) {
 			err_op = " --> reset";
 			need_ipireset = 1;
+			need_reset_cb = 1;
+			//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6_03
+			reset_cb_ipi_mask = (0x1u << (icnt_n - MIPI_HOST_ICNT_IPI));
+		} else if (icnt_n == MIPI_HOST_ICNT_BNDRY_FRM_FATAL) {
+			err_op = " --> resetcb";
+			need_reset_cb = 1;
+			reset_cb_ipi_mask = subirq;
 		}
 		if ((param->irq_debug & MIPI_HOST_IRQ_DEBUG_PRERR) != 0U) {
 			mipi_err(dev, "  %s: 0x%x%s%s\n",
@@ -3788,7 +3827,9 @@ static uint32_t mipi_host_subirq_func(struct mipi_hdev_s *hdev, const struct mip
 		if (need_ipireset != 0) {
 			mipi_host_ipi_overflow_handle(&hdev->host, icnt_n - MIPI_HOST_ICNT_IPI);
 		}
-
+		if (need_reset_cb != 0) {
+			mipi_host_reset_cb_notify(&hdev->host, reset_cb_ipi_mask);
+		}
 		/* interrupt callbcak */
 		if (hdev->cb.int_cb != NULL) {
 			hdev->cb.int_cb(hdev->port, icnt_n, subirq);
@@ -4327,7 +4368,7 @@ static int32_t mipi_host_init_common(struct mipi_hdev_s *hdev, mipi_host_cfg_t *
 	mhost_putreg(host, REG_MIPI_HOST_N_LANES, (uint32_t)(cfg->lane) - 1U);
 	osal_udelay(1000); /* PRQA S 2880 */ /* osal_udelay macro */
 
-#ifdef CONFIG_HOBOT_MIPI_PHY
+#if defined CONFIG_HOBOT_MIPI_PHY && !defined CONFIG_ARCH_HOBOT_SOC_SIGIB
 	/*Wait mipi phy ready*/
 	if (0 != mipi_host_phy_wait_ready(iomem)) {
 		mipi_err(dev, "%s wait ready failed\n", phy_mode);
@@ -4383,6 +4424,12 @@ static int32_t mipi_host_init_common(struct mipi_hdev_s *hdev, mipi_host_cfg_t *
 
 	/*Release DWC_mipi_csi2_host from reset*/
 	mhost_putreg(host, REG_MIPI_HOST_CSI2_RESETN, MIPI_HOST_CSI2_RAISE);
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	/*For SIGIB, set forcerxmode=0 until csi host stopstate=1 */
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	mipi_dphy_force_rx_mode(hdev->port, false);
+#endif
 
 	return 0;
 }
@@ -5532,7 +5579,8 @@ static int32_t mipi_host_param_store_do(struct mipi_hdev_s *hdev,
 		const char *name, char *buf, int32_t count)
 {
 	uint32_t *param;
-	int32_t ret, errorid = -EINVAL;
+	//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
+	int32_t ret, error = -EINVAL;
 	int32_t idx;
 	uint32_t val, pbak;
 
@@ -5549,24 +5597,24 @@ static int32_t mipi_host_param_store_do(struct mipi_hdev_s *hdev,
 		if (ret == 0) {
 			pbak = param[idx];
 			param[idx] = val;
-			errorid = 0;
+			error = 0;
 		}
 	}
 
-	if (errorid == 0) {
+	if (error == 0) {
 		/* update the snrclk_freq to hw */
 		if(strcmp(name, "snrclk_en") == 0) {
 			/* snrclk_en keep here, will be changed in mipi_host_snrclk_set_en() */
 			param[idx] = pbak;
-			errorid = mipi_host_snrclk_set_en(hdev, (int32_t)val);
+			error = mipi_host_snrclk_set_en(hdev, (int32_t)val);
 		} else if (strcmp(name, "snrclk_freq") == 0) {
-			errorid = mipi_host_snrclk_set_freq(hdev, val);
+			error = mipi_host_snrclk_set_freq(hdev, val);
 		} else {
 			/* other params */
 		}
 	}
 
-	return ((errorid != 0) ? errorid : count);
+	return ((error != 0) ? error : count);
 }
 
 /* sprintf show for mipi dev devices' status/clock */
@@ -5593,6 +5641,7 @@ static int32_t mipi_host_status_clock_show_do(struct mipi_hdev_s *hdev,
 	l += snprintf(&s[l], (size_t)count - (size_t)l, "%-15s: %s(%llu)\n", "snr_clock",
 		(socclk->snrclk != NULL) ? (socclk->snrclk) : "null",
 		mipi_host_get_clk(hdev, socclk->snrclk));
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_03
 	for (i = 0; i < MIPI_HOST_HW_IPI_MAX; i++) {
 		l += snprintf(&s[l], (size_t)count - (size_t)l, "%-15s: %s(%llu)\n", "ipi_clock",
 			(socclk->ipiclk[i] != NULL) ? (socclk->ipiclk[i]) : "null",
@@ -6119,7 +6168,8 @@ static int32_t mipi_host_fatal_store_do(struct mipi_hdev_s *hdev,
 	struct mipi_host_ierr_s *ierr;
 	const struct mipi_host_ireg_s *ireg;
 	void __iomem *iomem;
-	int32_t ret, errorid = -EINVAL;
+	//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
+	int32_t ret, error = -EINVAL;
 	uint32_t val;
 	uint32_t i;
 
@@ -6142,7 +6192,7 @@ static int32_t mipi_host_fatal_store_do(struct mipi_hdev_s *hdev,
 	ret = kstrtouint(buf, 0, &val);
 	if (ret != 0) {
 		/* do not need report */
-		return errorid;
+		return error;
 	}
 
 	if (strcmp(g_mh_icnt_names[0], name) == 0) {
@@ -6156,16 +6206,16 @@ static int32_t mipi_host_fatal_store_do(struct mipi_hdev_s *hdev,
 				}
 			}
 		}
-		errorid = 0;
+		error = 0;
 	} else {
 		ireg = mipi_host_get_ireg(ierr, name);
 		if (ireg != NULL) {
 			mhost_putreg(host, ireg->reg_force, val);
-			errorid = 0;
+			error = 0;
 		}
 	}
 
-	return ((errorid != 0) ? errorid : count);
+	return ((error != 0) ? error : count);
 }
 #endif
 
@@ -6196,7 +6246,8 @@ static int32_t mipi_host_fault_injection_store_do(struct mipi_hdev_s *hdev,
 		const char *name, char *buf, int32_t count)
 {
 	const char *s = buf;
-	int32_t errorid;
+	//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
+	int32_t error;
 
 	if ((hdev == NULL) || (s == NULL)) {
 		/* do not need report */
@@ -6204,12 +6255,12 @@ static int32_t mipi_host_fault_injection_store_do(struct mipi_hdev_s *hdev,
 	}
 
 #ifdef CONFIG_HOBOT_DIAG_FUSA
-	errorid = mipi_csi_stl_inject(&hdev->host.stl, s, (int32_t)count); /* qacfix: conversion */
+	error = mipi_csi_stl_inject(&hdev->host.stl, s, (int32_t)count); /* qacfix: conversion */
 #else
-	errorid = -EINVAL;
+	error = -EINVAL;
 #endif
 
-	return ((errorid != 0) ? errorid : count);
+	return ((error != 0) ? error : count);
 }
 #endif
 
@@ -6278,7 +6329,12 @@ static int32_t hobot_mipi_host_phy_register(const struct mipi_hdev_s *hdev)
 	sub.phy_iomem = hdev->host.phy_iomem;
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS] ## violation reason SYSSW_V_11.8_01
 	sub.osdev = (struct os_dev *)&hdev->osdev;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS],	## violation reason 11_8_violation
+	sub.param = (void *)&hdev->pg_map;
+#else
 	sub.param = NULL;
+#endif
 	sub.port =(uint32_t) hdev->port;
 	ret = mipi_phy_register(MIPI_DPHY_TYPE_HOST, hdev->port, &sub);
 #else
@@ -6494,9 +6550,7 @@ int32_t hobot_mipi_host_resume_do(struct mipi_hdev_s *hdev)
 
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS] ## violation reason SYSSW_V_11.8_01
 	mipi_info(dev, "%s:%s enter resume...\n", __FILE__, __func__);
-#ifdef CONFIG_HOBOT_DIAG_FUSA
 	hobot_mipi_host_diag_report_status(hdev, 1, 0);
-#endif
 
 	ret = mipi_phy_resume(MIPI_DPHY_TYPE_HOST, hdev->port);
 	if (ret != 0) {
@@ -6541,12 +6595,12 @@ int32_t hobot_mipi_host_resume_do(struct mipi_hdev_s *hdev)
 		/* state others */
 	}
 
-#ifdef CONFIG_HOBOT_DIAG_FUSA
+#ifdef MIPI_VIO_OPS_ENABLE
 	camsys_set_fusa_passwd((uint32_t)hdev->port, CPE_TOP_PASSWD_KEY);
+#endif
 	host->stl.disable_mask = MIPI_HOST_FUSA_DISABLE_ALL;
 
 	hobot_mipi_host_diag_report_status(hdev, 1, 1);
-#endif
 	return ret;
 }
 
@@ -6633,7 +6687,6 @@ int32_t hobot_mipi_host_probe_do(struct mipi_hdev_s *hdev)
 	/* done & hw init */
 	(void)mipi_host_configure_clk(hdev, hdev->host.socclk.cfgclk, MIPI_HOST_CFGCLK_MHZ, 1);
 	mipi_host_fusa_disable_mask(hdev, MIPI_HOST_FUSA_DISABLE_MASK);
-
 	mipi_host_apb_enable(hdev, 1);
 #if MIPI_HOST_INT_DBG
 	hobot_mipi_host_ierrs_init(host);
@@ -6794,7 +6847,20 @@ int32_t hobot_mipi_host_stl_setup_do(uint32_t port,
 	if (hdev->host.stl.call != NULL)  {
 		return -EBUSY;
 	}
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	if (hdev->port < PG_MAX_MIPI_RX) {
+		if (((hdev->port == PG_MIN_MIPI_RX) && ((hdev->pg_map & MIPI_CPE1_PG) != 0u)) || ((hdev->pg_map & MIPI_CPE0_PG) != 0u)) {
+			s.port = hdev->port + 1;
+		} else {
+			s.port = hdev->port;
+		}
+	} else {
+		s.port = hdev->port;
+	}
+#else
 	s.port = hdev->port;
+#endif
 	s.iomem = hdev->host.iomem;
 	s.phy_iomem = hdev->host.phy_iomem;
 	s.osdev = &hdev->osdev;
@@ -6812,8 +6878,10 @@ int32_t hobot_mipi_host_stl_setup_do(uint32_t port,
 	}
 	hdev->host.stl.call = call;
 	hdev->host.param.drop_func = MIPI_HOST_PARAM_DROP_IN_STL;
-	camsys_set_fusa_passwd((uint32_t)hdev->port, CPE_TOP_PASSWD_KEY);
 
+#ifdef MIPI_VIO_OPS_ENABLE
+	camsys_set_fusa_passwd((uint32_t)hdev->port, CPE_TOP_PASSWD_KEY);
+#endif
 	return 0;
 }
 #endif

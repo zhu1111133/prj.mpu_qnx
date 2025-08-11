@@ -14,6 +14,7 @@
 extern "C" {
 #endif /* __cplusplus */
 
+#define MEM_MAX_HEAP_NUM	16
 /**
  * @struct mem_manager_ctx_t
  * Define the descriptor of memory management ctx.
@@ -36,8 +37,11 @@ extern "C" {
 		pthread_mutex_t mem_pool_mutex;		/**< memory pool mutex lock.*/
 		hbmem_tree_root_t share_pool_node_tree;	/**< memory share pool rbtree root.*/
 		pthread_mutex_t mem_share_pool_mutex;	/**< memory share pool mutex lock.*/
+		pthread_mutex_t mem_group_mutex;	/**< memory share pool mutex lock.*/
 		int32_t ref_cnt;	/**< the manager ctx reference count.*/
 		int32_t open_cnt;	/**< the manager ctx open count.*/
+		uint64_t heap_size[MEM_MAX_HEAP_NUM];
+		int32_t heap_update_flag;
 	} mem_manager_ctx_t;
 	mem_manager_ctx_t * mem_manager_get_ctx(void);
 	void mem_manager_dec_ref(mem_manager_ctx_t * ctx);

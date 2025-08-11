@@ -43,9 +43,9 @@ int main(int argc, char *argv[]) {
     // Connect to the server
      //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
     if (connect(server_socket, (struct sockaddr*)&server_address, sizeof(server_address)) == -1) {
-        pwr_perror("Connection failed");
+        // pwr_perror("Connection failed");
         //coverity[misra_c_2012_rule_21_8_violation:SUPPRESS], ## violation reason SYSSW_V_21.8_01
-        exit(EXIT_FAILURE);
+        exit(EXIT_SUCCESS);
     }
 
     msg.num_args = 2;

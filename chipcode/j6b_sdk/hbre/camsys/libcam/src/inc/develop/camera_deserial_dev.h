@@ -17,9 +17,6 @@
 #include <stdint.h>
 #ifndef HOBOT_MCU_CAMSYS
 #include <sys/ioctl.h>
-#ifndef _IOC_NR
-#define _IOC_NR(nr)		(((nr) >> 0) & ((1 << 8) - 1))
-#endif
 #endif
 
 #include "camera_mod_deserial_data.h"

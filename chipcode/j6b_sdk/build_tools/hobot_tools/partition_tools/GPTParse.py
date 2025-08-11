@@ -26,7 +26,11 @@ class Partition():
             self.conf = json.load(f)
         self.conf['part_num'] = part_num
         self.conf['start'] = cur_start
-        self._parse(part_conf)
+        try:
+            self._parse(part_conf)
+        except BaseException as e:
+            raise BaseException("{} -> parse part {} failed"
+                                .format(e, part_name))
 
     def __getitem__(self, key):
         return self.conf[key]
@@ -48,6 +52,10 @@ class Partition():
         return image_sum
 
     def _parse_raw_img_list(self, raw_img_list_name, raw_img_list):
+        if isinstance(raw_img_list, str):
+            with open(os.path.expandvars(raw_img_list), "r") as f:
+                raw_img_list = json.load(f)
+
         for raw_img in raw_img_list:
             parts = raw_img.split(':')
             raw_img_suffix = parts[2] if len(parts) > 2 else ""
@@ -79,8 +87,9 @@ class Partition():
 
             image_sum = 0
 
-            if isinstance(part_attr, str):
+            if isinstance(part_attr, str) and key not in ['raw_img_list']:
                 self.conf[key] = re.sub(env_prog, env_fun, part_attr)
+                continue
             if key in ['components', 'components_nose',
                        'components_bak', 'components_bak_nose']:
                 image_sum = self._parse_components(key, part_attr)
@@ -113,7 +122,7 @@ def convertJSON(partition_list) -> list:
 
 
 def get_sys_ver() -> str:
-    ver_file = g_env["hr_top_dir"] + "/prebuilt/etc/version"
+    ver_file = g_env["deploy_rootfs_dir"] + "/etc/version"
     if not os.path.isfile(ver_file):
         return ""
     ver = None

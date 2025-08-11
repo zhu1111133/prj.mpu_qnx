@@ -100,6 +100,12 @@ typedef struct ClockData {
 	Uint64 lastClock;	/* in millisecond */
 } ClockData;
 
+#if defined(__linux__)
+#define COMP_EVENT_FD(comp) ((comp)->eventFd)
+#else
+#define COMP_EVENT_FD(comp) ((comp)->eventFd[0])
+#endif
+
 static Int32 CreateEventFd(ComponentImpl * com)
 {
 #if defined(__linux__)
@@ -110,7 +116,7 @@ static Int32 CreateEventFd(ComponentImpl * com)
 	Int32 i, fd, flags;
 	ret = pipe(com->eventFd);
 	if (ret < 0) {
-		VLOG(ERR, "%s%02d %s create pipe fail\n", FILE_TAG, com->instIdx);
+		VLOG(ERR, "%s%02d create pipe fail\n", FILE_TAG, com->instIdx);
 		return ret;
 	}
 
@@ -144,26 +150,27 @@ static BOOL TestEventFdValid(ComponentImpl * com)
 /* code review E1: No need to return value */
 static void WriteEventFd(ComponentImpl * com)
 {
-	int32_t pollfd = 0;
+	int32_t comp_pollfd = 0;
 	uint64_t count = 1;
 
 #if defined(__linux__)
-	pollfd = com->eventFd;
-	if (pollfd > 0) {
-		if (write(pollfd, &count, sizeof(count)) < 0) {
+	comp_pollfd = com->eventFd;
+	if (comp_pollfd > 0) {
+		if (write(comp_pollfd, &count, sizeof(count)) < 0) {
 			VLOG(WARN, "%s%02d Failed to set eventFd, com:%s.\n", FILE_TAG, com->instIdx, com->name);
 		}
 	}
 #else
-	pollfd = com->eventFd[1];	// write fd.
-	if (pollfd > 0) {
+	comp_pollfd = com->eventFd[1];	// write fd.
+	if (comp_pollfd > 0) {
 		// VLOG(WARN, "%s%02d com:%s write +++++++++.\n", FILE_TAG, com->instIdx, com->name);
-		if (write(pollfd, &count, sizeof(count)) == -1) {
+		if (write(comp_pollfd, &count, sizeof(count)) == -1) {
 			if (errno == EAGAIN || errno == EWOULDBLOCK) {
 				char buffer[1024];
 				//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+				//coverity[CHECKED_RETURN:SUPPRESS]
 				(void)read(com->eventFd[0], buffer, sizeof(buffer));
-				if (write(pollfd, &count, sizeof(count)) == -1) {	// write again after clear fifo.
+				if (write(comp_pollfd, &count, sizeof(count)) == -1) {	// write again after clear fifo.
 					VLOG(ERR, "%s%02d Failed to set eventFd, com:%s.\n", FILE_TAG, com->instIdx, com->name);
 					return ;
 				}
@@ -283,8 +290,8 @@ ComponentImpl *ComponentCreate(const char *componentName,
 		}
 	}
 	if (com == NULL) {
-		VLOG(ERR, "%s%02d %s:%d Can't find %s component.\n",
-			FILE_TAG, taskCtx->instIdx, __FUNCTION__, __LINE__, componentName);
+		VLOG(ERR, "%s[core%02d]%02d %s:%d Can't find %s component.\n",
+			FILE_TAG, taskCtx->coreIdx, taskCtx->instIdx, __FUNCTION__, __LINE__, componentName);
 		return instance;
 	}
 
@@ -292,13 +299,14 @@ ComponentImpl *ComponentCreate(const char *componentName,
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	instance = (ComponentImpl *) osal_malloc(sizeof(ComponentImpl));
 	if (instance == NULL) {
-		VLOG(ERR, "%s%02d Fail to allocate %s component\n",
-			FILE_TAG, taskCtx->instIdx, componentName);
+		VLOG(ERR, "%s[core%02d]%02d Fail to allocate %s component\n",
+			FILE_TAG, taskCtx->coreIdx, taskCtx->instIdx, componentName);
 		return instance;
 	}
 	osal_memset(instance, 0x00, sizeof(*instance));
 	osal_memcpy(instance, com, sizeof(ComponentImpl));
 	instance->taskCtx = taskCtx;
+	instance->coreIdx = taskCtx->coreIdx;
 	instance->instIdx = taskCtx->instIdx;
 	if (instance->Create(instance, componentParam) == NULL) {
 		osal_free(instance);
@@ -342,7 +350,7 @@ ComponentImpl *ComponentCreate(const char *componentName,
 		instance->internalData = (void *)component_clk;
 	}
 	env = osal_getenv(ENV_HB_MM_COM_WORK_MODE);
-	if (strlen(env) != 0U) {
+	if (env != NULL && strlen(env) != 0U) {
 		errno = 0;
 		//coverity[misra_c_2012_rule_21_19_violation:SUPPRESS], ## violation reason SYSSW_V_21.19_01
 		tmp = (int32_t)strtol(env, &endptr, 10);
@@ -370,8 +378,8 @@ ComponentImpl *ComponentCreate(const char *componentName,
 		}
 	}
 
-	VLOG(INFO, "%s%02d Component %s has %d ports, context=%p.\n",
-		FILE_TAG, taskCtx->instIdx, com->name,
+	VLOG(INFO, "%s[core%02d]%02d Component %s has %d ports, context=%p.\n",
+		FILE_TAG, taskCtx->coreIdx, taskCtx->instIdx, com->name,
 		instance->numSinkPortQueue, instance->taskCtx);
 
 	return instance;
@@ -612,16 +620,16 @@ static BOOL HasPortData(ComponentImpl * com, PortContainer ** in,
 			success = TRUE;
 		}
 		if (com->debugLevel >= DEBUG_LEVEL3) {
-			VLOG(INFO, "%s%02d Component %s out %p, sink port input queue count %d\n",
-				FILE_TAG, com->instIdx, com->name, *out, com->sinkPort.inputQ->count);
+			VLOG(INFO, "%s[core%02d]%02d Component %s out %p, sink port input queue count %d\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name, *out, com->sinkPort.inputQ->count);
 		}
 		break;
 	case CNM_COMPONENT_TYPE_FILTER:
 		*in = ComponentPortPeekData(&com->srcPort);
 		*out = ComponentPortPeekData(&com->sinkPort);
 		if (com->debugLevel >= DEBUG_LEVEL3) {
-			VLOG(INFO, "%s%02d Component %s in %p out %p, source port input queue count %d, sink port input queue count %d\n",
-				FILE_TAG, com->instIdx, com->name, *in, *out,
+			VLOG(INFO, "%s[core%02d]%02d Component %s in %p out %p, source port input queue count %d, sink port input queue count %d\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name, *in, *out,
 				com->srcPort.inputQ->count, com->sinkPort.inputQ->count);
 		}
 		/* A filter component needs an container for output */
@@ -645,8 +653,8 @@ static BOOL HasPortData(ComponentImpl * com, PortContainer ** in,
 			success = TRUE;
 		}
 		if (com->debugLevel >= DEBUG_LEVEL3) {
-			VLOG(INFO, "%s%02d Component %s in %p, source port input queue count %d\n",
-				FILE_TAG, com->instIdx, com->name, *in, com->srcPort.inputQ->count);
+			VLOG(INFO, "%s[core%02d]%02d Component %s in %p, source port input queue count %d\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name, *in, com->srcPort.inputQ->count);
 		}
 		break;
 	default:
@@ -703,8 +711,8 @@ static BOOL ReturnPortContainer(ComponentImpl * com, BOOL inputConsumed,
 				pthread_cond_signal(&taskCtx->inputQueueCond);
 				osal_mutex_unlock(taskCtx->inputMutexLock);
 				if (com->debugLevel >= DEBUG_LEVEL3) {
-					VLOG(INFO, "%s%02d Component %s return buffer.\n",
-						FILE_TAG, com->instIdx, com->name);
+					VLOG(INFO, "%s[core%02d]%02d Component %s return buffer.\n",
+						FILE_TAG, com->coreIdx, com->instIdx, com->name);
 				}
 				// Return the used source data
 				returned = TRUE;
@@ -769,8 +777,8 @@ static inline void DoSourceExecute(ComponentImpl * com, PortContainer * in,
 			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 			func(taskCtx->userdata, (void *)&buf);
 			if (com->CheckBufferValid(com, out, &buf) == FALSE) {
-				VLOG(ERR, "%s%02d Component %s invalid input buffer!\n",
-					FILE_TAG, com->instIdx, com->name);
+				VLOG(ERR, "%s[core%02d]%02d Component %s invalid input buffer!\n",
+					FILE_TAG, com->coreIdx, com->instIdx, com->name);
 				out->reuse = TRUE;
 			} else {
 				osal_mutex_lock(taskCtx->statusLock);
@@ -805,8 +813,8 @@ static inline void DoSourceExecute(ComponentImpl * com, PortContainer * in,
 				}
 			} while (ret != 0);
 			if (com->debugLevel >= DEBUG_LEVEL4) {
-				VLOG(INFO, "%s%02d Component %s source port set %d %d %d\n",
-					FILE_TAG, com->instIdx, com->name,
+				VLOG(INFO, "%s[core%02d]%02d Component %s source port set %d %d %d\n",
+					FILE_TAG, com->coreIdx, com->instIdx, com->name,
 					com->srcPort.outputQ->count,
 					com->srcPort.inputQ->count,
 					com->usingQ->count);
@@ -846,8 +854,8 @@ static inline void DoFilterExecute(ComponentImpl * com, PortContainer * in,
 		// It removes the container from the source port.
 		ComponentPortGetData(&com->srcPort);
 		if (com->debugLevel >= DEBUG_LEVEL4) {
-			VLOG(INFO, "%s%02d Component %s set enqueue using queue size %d.\n",
-				FILE_TAG, com->instIdx, com->name, com->usingQ->count);
+			VLOG(INFO, "%s[core%02d]%02d Component %s set enqueue using queue size %d.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name, com->usingQ->count);
 		}
 	}
 	osal_mutex_lock(taskCtx->statusLock);
@@ -860,8 +868,8 @@ static inline void DoFilterExecute(ComponentImpl * com, PortContainer * in,
 		ComponentPortGetData(&com->sinkPort);
 		// Send data to the sink component
 		if (com->debugLevel >= DEBUG_LEVEL4) {
-			VLOG(INFO, "%s%02d Component %s set data into sink port.\n",
-				FILE_TAG, com->instIdx, com->name);
+			VLOG(INFO, "%s[core%02d]%02d Component %s set data into sink port.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		}
 		ComponentPortSetData(&com->sinkPort, out);
 		pthread_cond_signal(&taskCtx->outputQueueCond);
@@ -939,8 +947,8 @@ static inline void DoSinkExecute(ComponentImpl * com, PortContainer * in,
 			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 			func(taskCtx->userdata, (void *)&buf, &bufInfo);
 			if (com->CheckBufferValid(com, in, &buf) == FALSE) {
-				VLOG(ERR, "%s%02d Component %s invalid output buffer!\n",
-					FILE_TAG, com->instIdx, com->name);
+				VLOG(ERR, "%s[core%02d]%02d Component %s invalid output buffer!\n",
+					FILE_TAG, com->coreIdx, com->instIdx, com->name);
 				in->reuse = TRUE;
 			} else {
 				osal_mutex_lock(taskCtx->statusLock);
@@ -975,8 +983,8 @@ static inline void DoSinkExecute(ComponentImpl * com, PortContainer * in,
 				}
 			} while (ret != 0);
 			if (com->debugLevel >= DEBUG_LEVEL4) {
-				VLOG(INFO, "%s%02d Component %s sink port set %d %d %d\n",
-					FILE_TAG, com->instIdx, com->name,
+				VLOG(INFO, "%s[core%02d]%02d Component %s sink port set %d %d %d\n",
+					FILE_TAG, com->coreIdx, com->instIdx, com->name,
 					com->sinkPort.outputQ->count,
 					com->sinkPort.inputQ->count,
 					com->usingQ->count);
@@ -1010,7 +1018,7 @@ static BOOL Execute(ComponentImpl * com)
 	if ((com->pause == FALSE) && (HasPortData(com, &in, &out) == TRUE)) {
 		success = com->Execute(com, in, out);
 		if (success == FALSE) {
-			VLOG(ERR, "%s%02d Component %s will be terminated.\n", FILE_TAG, com->instIdx, com->name);
+			VLOG(ERR, "%s[core%02d]%02d Component %s will be terminated.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 			com->terminate = TRUE;
 		}
 
@@ -1043,7 +1051,7 @@ static void DoYourJob(ComponentImpl * com)
 	ComponentImpl *sinkComponent;
 
 	if (MCErrorGet() == MC_ERROR_HANGUP) {
-		VLOG(ERR, "%s%02d The task(%s) hangs up!", FILE_TAG, com->instIdx, com->name);
+		VLOG(ERR, "%s[core%02d]%02d The task(%s) hangs up!", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		com->terminate = TRUE;
 	} else {
 		switch (com->state) {
@@ -1115,13 +1123,13 @@ static Int32 SetupFilterFd(ComponentImpl * component) {
 	if (component->GetPollIntFd != NULL) {
 		ret = component->GetPollIntFd(component, &component->pollIntFd);
 		if ((ret != TRUE) || (component->pollIntFd <= 0)) {
-			VLOG(ERR, "%s%02d Component %s fails to get poll intFd(%d).\n",
-				FILE_TAG, component->instIdx, component->name, component->pollIntFd);
+			VLOG(ERR, "%s[core%02d]%02d Component %s fails to get poll intFd(%d).\n",
+				FILE_TAG, component->coreIdx, component->instIdx, component->name, component->pollIntFd);
 			return -1;
 		}
 	} else {
-		VLOG(ERR, "%s%02d Component %s has no GetPollIntFd.\n",
-			FILE_TAG, taskCtx->instIdx, component->name);
+		VLOG(ERR, "%s[core%02d]%02d Component %s has no GetPollIntFd.\n",
+			FILE_TAG, taskCtx->coreIdx, taskCtx->instIdx, component->name);
 		return -1;
 	}
 
@@ -1159,8 +1167,8 @@ static int SelectFd(ComponentImpl * component) {
 	uint16_t tmp = 0;
 
 	if (filterCom->type != CNM_COMPONENT_TYPE_FILTER) {
-		VLOG(ERR, "%s%02d Invalid com(%s) type %d.\n", FILE_TAG, filterCom->instIdx, filterCom->name,
-			filterCom->type);
+		VLOG(ERR, "%s[core%02d]%02d Invalid com(%s) type %d.\n",
+			FILE_TAG, filterCom->coreIdx, filterCom->instIdx, filterCom->name, filterCom->type);
 		return -1;
 	}
 	HasPortData(filterCom, &in, &out);
@@ -1175,19 +1183,15 @@ static int SelectFd(ComponentImpl * component) {
 	if ((srcCom == NULL) || !TestEventFdValid(srcCom) ||
 		(sinkCom == NULL) || !TestEventFdValid(sinkCom) ||
 		(filterCom->pollIntFd <= 0)) {
-		VLOG(ERR, "%s%02d Invalid connected com(%p or %p).\n", FILE_TAG,
-			filterCom->instIdx, srcCom, sinkCom);
+		VLOG(ERR, "%s[core%02d]%02d Invalid connected com(%p or %p) or evenfd(%d or %d).\n",
+			FILE_TAG, filterCom->coreIdx, filterCom->instIdx, srcCom, sinkCom,
+			srcCom != NULL ? COMP_EVENT_FD(srcCom) : 0, sinkCom != NULL ? COMP_EVENT_FD(sinkCom) : 0);
 		return -1;
 	}
 #ifdef COMP_USE_POLL_FUNC
 	osal_memset(fds, 0x00, sizeof(fds));
-#if defined(__linux__)
-	tmp_in_eventfd = srcCom->eventFd;
-	tmp_out_eventfd = sinkCom->eventFd;
-#else
-	tmp_in_eventfd = srcCom->eventFd[0];
-	tmp_out_eventfd = sinkCom->eventFd[0];
-#endif
+	tmp_in_eventfd = COMP_EVENT_FD(srcCom);
+	tmp_out_eventfd = COMP_EVENT_FD(sinkCom);
 
 	if (in == NULL) {
 		fds[idx].fd = tmp_in_eventfd;
@@ -1219,21 +1223,21 @@ static int SelectFd(ComponentImpl * component) {
 
 	if (component->debugLevel >= DEBUG_LEVEL3) {
 		lastTime = osal_gettime_us();
-		VLOG(INFO, "%s%02d Start select in=%p, out=%p, fd0=%d, fd1=%d, fd2=%d.\n",
-			FILE_TAG, filterCom->instIdx, in, out, fds[0].fd, fds[1].fd, fds[2].fd);
+		VLOG(INFO, "%s[core%02d]%02d Start select in=%p, out=%p, fd0=%d, fd1=%d, fd2=%d.\n",
+			FILE_TAG, filterCom->coreIdx, filterCom->instIdx, in, out, fds[0].fd, fds[1].fd, fds[2].fd);
 	}
 
 	ret = poll(fds, (nfds_t)idx, SELECT_TIMEOUT * ONE_SEC_TO_MS);
 
 	if (component->debugLevel >= DEBUG_LEVEL3) {
-		VLOG(INFO, "%s%02d Select cost: %lld\n", FILE_TAG, filterCom->instIdx, osal_gettime_us()- lastTime);
+		VLOG(INFO, "%s[core%02d]%02d Select cost: %lld\n", FILE_TAG, filterCom->coreIdx, filterCom->instIdx, osal_gettime_us()- lastTime);
 	}
 	if (ret < 0) {
-		VLOG(ERR, "%s%02d Fail to poll fd = %d.(err %s)\n", FILE_TAG, filterCom->instIdx,
+		VLOG(ERR, "%s[core%02d]%02d Fail to poll fd = %d.(err %s)\n", FILE_TAG, filterCom->coreIdx, filterCom->instIdx,
 			idx, strerror(errno));
 	} else if (ret == 0) {
 		HasPortData(filterCom, &in, &out);
-		VLOG(INFO, "%s%02d Time out to select fd = %d in = %p out = %p.\n", FILE_TAG, filterCom->instIdx,
+		VLOG(INFO, "%s[core%02d]%02d Time out to select fd = %d in = %p out = %p.\n", FILE_TAG, filterCom->coreIdx, filterCom->instIdx,
 			idx, in, out);
 	} else {
 		uint64_t val = 0;
@@ -1250,24 +1254,24 @@ static int SelectFd(ComponentImpl * component) {
 						VLOG(WARN, "%s%02d Failed to get eventFd.\n", FILE_TAG, filterCom->instIdx);
 					}
 					if (component->debugLevel >= DEBUG_LEVEL3) {
-						VLOG(INFO, "%s%02d Get Info from source comp %llu event %d.\n",
-							FILE_TAG, filterCom->instIdx, val, fds[i].revents);
+						VLOG(INFO, "%s[core%02d]%02d Get Info from source comp %llu event %d.\n",
+							FILE_TAG, filterCom->coreIdx, filterCom->instIdx, val, fds[i].revents);
 					}
 				} else if (fds[i].fd == tmp_out_eventfd) {
 					if ((uint64_t)read(tmp_out_eventfd, &val, sizeof(val)) < sizeof(val)) {
 						VLOG(WARN, "%s%02d Failed to get eventFd.\n", FILE_TAG, filterCom->instIdx);
 					}
 					if (component->debugLevel >= DEBUG_LEVEL3) {
-						VLOG(INFO, "%s%02d Get Info from sink comp %llu event %d.\n",
-							FILE_TAG, filterCom->instIdx, val, fds[i].revents);
+						VLOG(INFO, "%s[core%02d]%02d Get Info from sink comp %llu event %d.\n",
+							FILE_TAG, filterCom->coreIdx, filterCom->instIdx, val, fds[i].revents);
 					}
 				} else if (fds[i].fd == filterCom->pollIntFd) {
 					if (component->debugLevel >= DEBUG_LEVEL3) {
-						VLOG(INFO, "%s%02d Get Info from filter comp %llu event %d.\n",
-							FILE_TAG, filterCom->instIdx, val, fds[i].revents);
+						VLOG(INFO, "%s[core%02d]%02d Get Info from filter comp %llu event %d.\n",
+							FILE_TAG, filterCom->coreIdx, filterCom->instIdx, val, fds[i].revents);
 					}
 				} else {
-					VLOG(INFO, "%s%02d NO FD????.\n", FILE_TAG, filterCom->instIdx);
+					VLOG(INFO, "%s[core%02d]%02d NO FD????.\n", FILE_TAG, filterCom->coreIdx, filterCom->instIdx);
 				}
 			}
 		}
@@ -1284,19 +1288,19 @@ static int SelectFd(ComponentImpl * component) {
 
 	if (component->debugLevel >= DEBUG_LEVEL3) {
 		lastTime = osal_gettime_us();
-		VLOG(INFO, "%s%02d Start select in = %p out = %p.\n", FILE_TAG, filterCom->instIdx, in, out);
+		VLOG(INFO, "%s[core%02d]%02d Start select in = %p out = %p.\n", FILE_TAG, filterCom->coreIdx, filterCom->instIdx, in, out);
 	}
 	ret = select(FD_SETSIZE, &readFds, NULL, NULL, &tv);
 	if (component->debugLevel >= DEBUG_LEVEL3) {
-		VLOG(INFO, "%s%02d Select cost: %lld\n", FILE_TAG, filterCom->instIdx, osal_gettime_us()- lastTime);
+		VLOG(INFO, "%s[core%02d]%02d Select cost: %lld\n", FILE_TAG, filterCom->coreIdx, filterCom->instIdx, osal_gettime_us()- lastTime);
 	}
 
 	if (ret < 0) {
-		VLOG(ERR, "%s%02d Fail to select fd = %d.(err %s)\n", FILE_TAG, filterCom->instIdx,
+		VLOG(ERR, "%s[core%02d]%02d Fail to select fd = %d.(err %s)\n", FILE_TAG, filterCom->coreIdx, filterCom->instIdx,
 			FD_SETSIZE, strerror(errno));
 	} else if (ret == 0) {
 		HasPortData(filterCom, &in, &out);
-		VLOG(INFO, "%s%02d Time out to select fd = %d in = %p out = %p.\n", FILE_TAG, filterCom->instIdx,
+		VLOG(INFO, "%s[core%02d]%02d Time out to select fd = %d in = %p out = %p.\n", FILE_TAG, filterCom->coreIdx, filterCom->instIdx,
 			FD_SETSIZE, in, out);
 	} else {
 		uint64_t val = 0;
@@ -1305,21 +1309,21 @@ static int SelectFd(ComponentImpl * component) {
 				VLOG(WARN, "%s%02d Failed to get eventFd.\n", FILE_TAG, filterCom->instIdx);
 			}
 			if (component->debugLevel >= DEBUG_LEVEL3) {
-				VLOG(INFO, "%s%02d Get Info from source comp %d.\n", FILE_TAG, filterCom->instIdx, val);
+				VLOG(INFO, "%s[core%02d]%02d Get Info from source comp %d.\n", FILE_TAG, filterCom->coreIdx, filterCom->instIdx, val);
 			}
 		} else if (FD_ISSET(tmp_out_eventfd, &readFds)) {
 			if (read(tmp_out_eventfd, &val, sizeof(val)) < sizeof(val)) {
 				VLOG(WARN, "%s%02d Failed to get eventFd.\n", FILE_TAG, filterCom->instIdx);
 			}
 			if (component->debugLevel >= DEBUG_LEVEL3) {
-				VLOG(INFO, "%s%02d Get Info from sink comp %d.\n", FILE_TAG, filterCom->instIdx, val);
+				VLOG(INFO, "%s[core%02d]%02d Get Info from sink comp %d.\n", FILE_TAG, filterCom->coreIdx, filterCom->instIdx, val);
 			}
 		} else if (FD_ISSET(filterCom->pollIntFd, &readFds)) {
 			if (component->debugLevel >= DEBUG_LEVEL3) {
-				VLOG(INFO, "%s%02d Get Info from filter comp %d.\n", FILE_TAG, filterCom->instIdx, val);
+				VLOG(INFO, "%s[core%02d]%02d Get Info from filter comp %d.\n", FILE_TAG, filterCom->coreIdx, filterCom->instIdx, val);
 			}
 		} else {
-			VLOG(INFO, "%s%02d NO FD????.\n", FILE_TAG, filterCom->instIdx);
+			VLOG(INFO, "%s[core%02d]%02d NO FD????.\n", FILE_TAG, filterCom->coreIdx, filterCom->instIdx);
 		}
 	}
 #endif
@@ -1382,7 +1386,7 @@ static void DoThreadWork(void *arg)
 		if (TestEventFdValid(com) || (com->pollIntFd > 0)) {
 			VLOG(INFO, "%s%02d Thread(%s) works in select Mode!\n", FILE_TAG, com->instIdx, com->name);
 		} else {
-			VLOG(INFO, "%s%02d Thread(%s) works in polling Mode!\n", FILE_TAG, com->instIdx, com->name);
+			VLOG(INFO, "%s[core%02d]%02d Thread(%s) works in polling Mode!\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		}
 	}
 
@@ -1412,15 +1416,15 @@ static void DoThreadWork(void *arg)
 
 	// signal all waiting queue
 	if (com->type == CNM_COMPONENT_TYPE_SOURCE) {
-		VLOG(INFO, "%s%02d Signal input dequeue.\n", FILE_TAG, taskCtx->instIdx);
+		VLOG(INFO, "%s[core%02d]%02d Signal input dequeue.\n", FILE_TAG, taskCtx->coreIdx, taskCtx->instIdx);
 		pthread_cond_signal(&taskCtx->inputDequeueCond);
 	}
 	// TODO(lei.zhu) Try to do this only in video decoder
 	if (com->type == CNM_COMPONENT_TYPE_FILTER) {
-		VLOG(INFO, "%s%02d Signal userdata dequeue.\n", FILE_TAG, taskCtx->instIdx);
+		VLOG(INFO, "%s[core%02d]%02d Signal userdata dequeue.\n", FILE_TAG, taskCtx->coreIdx, taskCtx->instIdx);
 		pthread_cond_signal(&taskCtx->userDataCond);
 		if ((taskCtx->pollFd > 0) && (com->SignalWaitQueue != NULL)) {
-			VLOG(INFO, "%s%02d Signal Wait queue.\n", FILE_TAG, taskCtx->instIdx);
+			VLOG(INFO, "%s[core%02d]%02d Signal Wait queue.\n", FILE_TAG, taskCtx->coreIdx, taskCtx->instIdx);
 			com->SignalWaitQueue(com, taskCtx->instIdx,
 				COMPONENT_PROCESS_STATE_TEMINATE);
 		}
@@ -1433,12 +1437,12 @@ static void DoThreadWork(void *arg)
 		osal_mutex_unlock(taskCtx->outputMutexLock);
 	}
 	if (com->type == CNM_COMPONENT_TYPE_SINK) {
-		VLOG(INFO, "%s%02d Signal output dequeue.\n", FILE_TAG, taskCtx->instIdx);
+		VLOG(INFO, "%s[core%02d]%02d Signal output dequeue.\n", FILE_TAG, taskCtx->coreIdx, taskCtx->instIdx);
 		pthread_cond_signal(&taskCtx->outputDequeueCond);
 	}
 
 	ReleaseFilterFd(com);
-	VLOG(INFO, "%s%02d Component %s has been terminated.\n", FILE_TAG, com->instIdx, com->name);
+	VLOG(INFO, "%s[core%02d]%02d Component %s has been terminated.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 	com->state = COMPONENT_STATE_TERMINATED;
 }
 
@@ -1656,8 +1660,8 @@ BOOL ComponentRegisterListener(Component component, Uint64 events,
 	num = com->numListeners;
 
 	if (num == (uint32_t)MAX_NUM_LISTENERS) {
-		VLOG(ERR, "%s%02d %s:%d Fail to ComponentRegisterListener\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d %s:%d Fail to ComponentRegisterListener\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -1685,8 +1689,8 @@ BOOL ComponentUnregisterListener(Component component,
 	num = com->numListeners;
 
 	if ((num == 0U) || (num >= (uint32_t)MAX_NUM_LISTENERS)) {
-		VLOG(ERR, "%s%02d <%s:%d> Fail to ComponentUnregisterListener\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to ComponentUnregisterListener\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -1727,8 +1731,8 @@ CNMComponentParamRet ComponentSetParameter(Component from, Component to,
 		ret = com->SetParameter((ComponentImpl *) from, com, commandType, data);
 		if (ret == CNM_COMPONENT_PARAM_NOT_FOUND) {
 			if (from == NULL) {
-				VLOG(ERR, "%s%02d <%s:%d> NULL from component(%d).\n",
-					FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, commandType);
+				VLOG(ERR, "%s[core%02d]%02d <%s:%d> NULL from component(%d).\n",
+					FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, commandType);
 				return CNM_COMPONENT_PARAM_FAILURE;
 			}
 			// Redirect a command.
@@ -1742,8 +1746,8 @@ CNMComponentParamRet ComponentSetParameter(Component from, Component to,
 			}
 
 			if (to == NULL) {
-				VLOG(ERR, "%s%02d <%s:%d> Fail to set the command(%d).\n",
-					FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, commandType);
+				VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to set the command(%d).\n",
+					FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, commandType);
 				return CNM_COMPONENT_PARAM_FAILURE;
 			}
 			from = com;
@@ -1778,8 +1782,9 @@ BOOL ComponentPortSetData(Port * port, PortContainer * data)
 	owner = (ComponentImpl *) &port->owner;
 	data->consumed = FALSE;
 	if (Queue_Enqueue(port->outputQ, (void *)data) == FALSE) {
-		VLOG(INFO, "%s%02d %s %s FAILURE %d\n",
-			FILE_TAG, owner->instIdx, owner->name, __FUNCTION__, data->ownedByClient);
+		VLOG(INFO, "%s[core%02d]%02d %s %s FAILURE %d\n",
+			FILE_TAG, owner->coreIdx, owner->instIdx,
+			owner->name, __FUNCTION__, data->ownedByClient);
 		return FALSE;
 	}
 
@@ -1966,8 +1971,8 @@ PortContainer *ComponentSourcePortGetData(Component component,
 
 	srcPort = &com->srcPort;
 	if (com->debugLevel >= DEBUG_LEVEL4) {
-		VLOG(INFO, "%s%02d %s %s Dequeue source port(output queue size %d).\n",
-			FILE_TAG, com->instIdx, com->name, __FUNCTION__, srcPort->outputQ->count);
+		VLOG(INFO, "%s[core%02d]%02d %s %s Dequeue source port(output queue size %d).\n",
+			FILE_TAG, com->coreIdx, com->instIdx, com->name, __FUNCTION__, srcPort->outputQ->count);
 	}
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -1978,8 +1983,8 @@ PortContainer *ComponentSourcePortGetData(Component component,
 		Queue_Enqueue(com->usingQ, (void *)c);
 		com->GetBufferInfo(com, c, buffer, NULL);
 		if (com->debugLevel >= DEBUG_LEVEL4) {
-			VLOG(INFO, "%s%02d %s %s buffer addr 0x%llx\n",
-				FILE_TAG, com->instIdx, com->name, __FUNCTION__,
+			VLOG(INFO, "%s[core%02d]%02d %s %s buffer addr 0x%llx\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name, __FUNCTION__,
 				((buffer->type == MC_VIDEO_FRAME_BUFFER) ?
 				buffer->vframe_buf.phy_ptr[0] : buffer->vstream_buf.phy_ptr));
 		}
@@ -2021,8 +2026,8 @@ Int32 ComponentSourcePortSetData(Component component,
 			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 			container = (PortContainer *) Queue_Dequeue(com->usingQ);
 			if (container == NULL) {
-				VLOG(ERR, "%s%02d %s %s There is NULL container.\n",
-					FILE_TAG, com->instIdx, com->name, __FUNCTION__);
+				VLOG(ERR, "%s[core%02d]%02d %s %s There is NULL container.\n",
+					FILE_TAG, com->coreIdx, com->instIdx, com->name, __FUNCTION__);
 				ret = -1;
 				break;
 			}
@@ -2034,8 +2039,8 @@ Int32 ComponentSourcePortSetData(Component component,
 				taskCtx->status.total_input_buf_cnt++;
 				WriteEventFd(com);
 				if (com->debugLevel >= DEBUG_LEVEL4) {
-					VLOG(INFO, "%s%02d %s %s Queue source port (input queue size %d.)\n",
-						FILE_TAG, com->instIdx, com->name, __FUNCTION__,
+					VLOG(INFO, "%s[core%02d]%02d %s %s Queue source port (input queue size %d.)\n",
+						FILE_TAG, com->coreIdx, com->instIdx, com->name, __FUNCTION__,
 						com->sinkPort.outputQ->count);
 				}
 				break;
@@ -2045,8 +2050,8 @@ Int32 ComponentSourcePortSetData(Component component,
 		}
 		osal_mutex_unlock(taskCtx->statusLock);
 		if (i == numItems) {
-			VLOG(ERR, "%s%02d %s %s Invalid input buffer(phyaddr=0x%llx, size=%d).\n",
-				FILE_TAG, com->instIdx, com->name, __FUNCTION__,
+			VLOG(ERR, "%s[core%02d]%02d %s %s Invalid input buffer(phyaddr=0x%llx, size=%d).\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name, __FUNCTION__,
 				((buffer->type == MC_VIDEO_FRAME_BUFFER) ? buffer->vframe_buf.phy_ptr[0] :
 				buffer->vstream_buf.phy_ptr),
 				((buffer->type == MC_VIDEO_FRAME_BUFFER) ? buffer->vframe_buf.size :
@@ -2055,8 +2060,8 @@ Int32 ComponentSourcePortSetData(Component component,
 			ret = -1;
 		}
 	} else {
-		VLOG(ERR, "%s%02d %s %s There is no container.\n",
-			FILE_TAG, com->instIdx, com->name, __FUNCTION__);
+		VLOG(ERR, "%s[core%02d]%02d %s %s There is no container.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, com->name, __FUNCTION__);
 		ret = -1;
 	}
 
@@ -2087,8 +2092,8 @@ PortContainer *ComponentSinkPortGetData(Component component,
 	taskCtx = com->taskCtx;
 	sinkPort = &com->sinkPort;
 	if (com->debugLevel >= DEBUG_LEVEL4) {
-		VLOG(INFO, "%s%02d %s %s Dequeue sink port (output queue size %d.)\n",
-			FILE_TAG, com->instIdx, com->name, __FUNCTION__, sinkPort->outputQ->count);
+		VLOG(INFO, "%s[core%02d]%02d %s %s Dequeue sink port (output queue size %d.)\n",
+			FILE_TAG, com->coreIdx, com->instIdx, com->name, __FUNCTION__, sinkPort->outputQ->count);
 	}
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -2103,8 +2108,8 @@ PortContainer *ComponentSinkPortGetData(Component component,
 		taskCtx->status.cur_output_buf_size -= GetCodecBufferSize(buffer);
 		osal_mutex_unlock(taskCtx->statusLock);
 		if (com->debugLevel >= DEBUG_LEVEL4) {
-			VLOG(INFO, "%s%02d %s %s buffer addr 0x%llx\n",
-				FILE_TAG, com->instIdx, com->name, __FUNCTION__,
+			VLOG(INFO, "%s[core%02d]%02d %s %s buffer addr 0x%llx\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name, __FUNCTION__,
 				((buffer->type == MC_VIDEO_FRAME_BUFFER) ?
 				buffer->vframe_buf.phy_ptr[0] : buffer->vstream_buf.phy_ptr));
 		}
@@ -2148,8 +2153,8 @@ Int32 ComponentSinkPortSetData(Component component,
 				Queue_Enqueue(com->srcPort.outputQ, (void *)container);
 				WriteEventFd(com);
 				if (com->debugLevel >= DEBUG_LEVEL4) {
-					VLOG(INFO, "%s%02d %s %s Queue sink port (input queue size %d(total %d)).\n",
-						FILE_TAG, com->instIdx, com->name, __FUNCTION__,
+					VLOG(INFO, "%s[core%02d]%02d %s %s Queue sink port (input queue size %d(total %d)).\n",
+						FILE_TAG, com->coreIdx, com->instIdx, com->name, __FUNCTION__,
 						com->srcPort.outputQ->count,
 						com->srcPort.outputQ->size);
 				}
@@ -2159,8 +2164,8 @@ Int32 ComponentSinkPortSetData(Component component,
 			}
 		}
 		if (i == numItems) {
-			VLOG(ERR, "%s%02d %s %s Invalid output buffer(phyaddr=0x%llx, size=%d).\n",
-				FILE_TAG, com->instIdx, com->name, __FUNCTION__,
+			VLOG(ERR, "%s[core%02d]%02d %s %s Invalid output buffer(phyaddr=0x%llx, size=%d).\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name, __FUNCTION__,
 				((buffer->type == MC_VIDEO_FRAME_BUFFER) ? buffer->vframe_buf.phy_ptr[0] :
 				buffer->vstream_buf.phy_ptr),
 				((buffer->type == MC_VIDEO_FRAME_BUFFER) ? buffer->vframe_buf.size :
@@ -2169,8 +2174,8 @@ Int32 ComponentSinkPortSetData(Component component,
 			ret = -1;
 		}
 	} else {
-		VLOG(ERR, "%s%02d %s There is no space in the queue.\n",
-			FILE_TAG, com->instIdx, com->name);
+		VLOG(ERR, "%s[core%02d]%02d %s There is no space in the queue.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		ret = -1;
 	}
 

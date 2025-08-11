@@ -3,7 +3,6 @@
  *            Copyright 2019 Horizon Robotics, Inc.
  *                   All rights reserved.
  *************************************************************************/
-#if defined(linux) || defined(__linux) || defined(ANDROID)
 #include <ctype.h>
 #include <stdlib.h>
 #include <string.h>
@@ -16,8 +15,12 @@
 #include <pthread.h>
 #include <sys/mman.h>        /* mmap */
 #include <sys/ioctl.h>        /* fopen/fread */
-#include <sys/errno.h>        /* fopen/fread */
 #include <sys/types.h>
+#ifdef __linux__
+#include <sys/errno.h>        /* fopen/fread */
+#else
+#include <errno.h>
+#endif
 #include "../jdi.h"
 #include "vdi_osal.h"
 #include "vputypes.h"
@@ -57,6 +60,9 @@ typedef struct {
 #ifdef JDI_USE_ION
 	Int32 ion_fd;
 #endif
+#ifdef __QNX__
+	Int32                   shm_fd_instance_pool;
+#endif
 	hb_jpu_drv_instance_pool_t* pjip;
 	Int32                   task_num;
 	Int32                   clock_state;
@@ -77,33 +83,64 @@ typedef struct {
  * Range: jdi.c
  * Attention: NA
  */
-static jdi_info_t s_jdi_info;
+static jdi_info_t s_jdi_info[MAX_NUM_JPU_CORE] = {
+		{.jpu_fd = -1, .ion_fd = -1},
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		{.jpu_fd = -1, .ion_fd = -1},
+		{.jpu_fd = -1, .ion_fd = -1},
+#endif
+};
 /**
  * Purpose: lock for jdi information
  * Value: NA
  * Range: jdi.c
  * Attention: NA
  */
-static pthread_mutex_t s_jdi_mutex = PTHREAD_MUTEX_INITIALIZER;
+static pthread_mutex_t s_jdi_mutex[MAX_NUM_JPU_CORE] = {
+	PTHREAD_MUTEX_INITIALIZER,
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	PTHREAD_MUTEX_INITIALIZER,
+	PTHREAD_MUTEX_INITIALIZER
+#endif
+};
 
 static Int32 swap_endian(BYTE* data, Uint32 len, Uint32 endian);
 
+static inline jdi_info_t *jdi_get_jdi(Int32 core_idx)
+{
+	jdi_info_t * jdi;
+
+	if (core_idx >= MAX_NUM_JPU_CORE) {
+		VLOG(ERR, "%s <%s:%d> Invalid core index(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, core_idx);
+		return NULL;
+	}
+
+	jdi = &s_jdi_info[core_idx];
+
+	if (jdi->jpu_fd < 0 ) {
+		VLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+		return NULL;
+	}
+
+	return jdi;
+}
+
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
-Int32 jdi_version_check(Uint32 major, Uint32 minor)
+Int32 jdi_version_check(Int32 core_idx, Uint32 major, Uint32 minor)
 {
 	jdi_info_t *jdi;
 	Int32 ret = 0;
 	hb_jpu_version_info_data_t verion_data = {0 ,};
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(jdi->jpu_fd, JDI_IOCTL_GET_VERSION_INFO, (void *)&verion_data);
+	ret = osal_ioctl(jdi->jpu_fd, JDI_IOCTL_GET_VERSION_INFO, &verion_data, sizeof(hb_jpu_version_info_data_t));
 	if (ret != 0) {
 		JLOG(ERR, "%s Fail to get jpu version info([error=%s]).\n", FILE_TAG, strerror(errno));
 		return -1;
@@ -119,14 +156,14 @@ Int32 jdi_version_check(Uint32 major, Uint32 minor)
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
-Int32 jdi_probe()
+Int32 jdi_probe(Int32 core_idx)
 {
 	Int32 ret;
 
-	ret = jdi_init();
+	ret = jdi_init(core_idx);
 
 	if (ret == 0) {
-		ret = jdi_release();
+		ret = jdi_release(core_idx);
 	}
 
 	return ret;
@@ -134,13 +171,13 @@ Int32 jdi_probe()
 
 /* @return number of tasks.
  */
-Int32 jdi_get_task_num()
+Int32 jdi_get_task_num(Int32 core_idx)
 {
 	jdi_info_t *jdi;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
@@ -148,7 +185,7 @@ Int32 jdi_get_task_num()
 }
 
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-Int32 jdi_init()
+Int32 jdi_init(Int32 core_idx)
 {
 	jdi_info_t *jdi;
 	Uint32 i;
@@ -158,37 +195,44 @@ Int32 jdi_init()
 	char *pac_bus_id;
 #endif
 
-	pthread_mutex_lock(&s_jdi_mutex);
-	jdi = &s_jdi_info;
+	pthread_mutex_lock(&s_jdi_mutex[core_idx]);
+	jdi = &s_jdi_info[core_idx];
 
-	if (jdi->jpu_fd > 0) {
+	if (jdi->jpu_fd >= 0) {
 		jdi->task_num++;
 		JLOG(INFO, "%s Jdi has been initialized (task number = %d).\n",
 			FILE_TAG, jdi->task_num);
-		pthread_mutex_unlock(&s_jdi_mutex);
+		pthread_mutex_unlock(&s_jdi_mutex[core_idx]);
 		return 0;
 	}
+	/* setting loglevel for this progress. */
+	SettingLogLevel();
 
 #ifdef CONFIG_HOBOT_CODEC_PAC
-	pac_bus_id = getenv(ENV_CODEC_PAC_BUS_ID);
+	pac_bus_id = osal_getenv(ENV_CODEC_PAC_BUS_ID);
 	snprintf(dev_name, MAX_FILE_PATH, "/dev/%s%s", JPU_DEV_NAME, pac_bus_id);
 #else
 	snprintf(dev_name, MAX_FILE_PATH, "/dev/%s", JPU_DEV_NAME);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	if (core_idx > 0) {
+		snprintf(dev_name, MAX_FILE_PATH, "/dev/%s%d", JPU_DEV_NAME, core_idx);
+	}
+#endif
 #endif
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	jdi->jpu_fd = open(dev_name, O_RDWR|O_CLOEXEC);
-	if (jdi->jpu_fd <= 0) {
+	if (jdi->jpu_fd < 0 ) {
 		JLOG(ERR, "%s Fail to open jpu driver([error=%s]).\n",
 			FILE_TAG, strerror(errno));
-		pthread_mutex_unlock(&s_jdi_mutex);
+		pthread_mutex_unlock(&s_jdi_mutex[core_idx]);
 		return -1;
 	}
 
 	major = USER_API_VERSION_MAJOR;
 	minor = USER_API_VERSION_MINOR;
 	if (jdi->version_flag == FALSE) {
-		if (jdi_version_check(major, minor) < 0) {
+		if (jdi_version_check(core_idx, major, minor) < 0) {
 			JLOG(ERR, " %s JPU check version failed\n", FILE_TAG);
 			return -1;
 		}
@@ -197,10 +241,10 @@ Int32 jdi_init()
 
 	osal_memset(jdi->jpu_buffer_pool, 0x00, sizeof(jpudrv_buffer_pool_t) * (uint32_t)MAX_JPU_BUFFER_POOL);
 
-	if (jdi_get_instance_pool() == NULL) {
+	if (jdi_get_instance_pool(core_idx) == NULL) {
 		JLOG(ERR, "%s Fail to create instance pool for saving context.\n", FILE_TAG);
-		pthread_mutex_unlock(&s_jdi_mutex);
-		(void)jdi_release();
+		pthread_mutex_unlock(&s_jdi_mutex[core_idx]);
+		(void)jdi_release(core_idx);
 		return -1;
 	}
 
@@ -208,7 +252,9 @@ Int32 jdi_init()
 		Uint32* pCodecInst;
 #ifdef JPU_USE_MUTEX_IN_KERNEL_SPACE
 #elif defined(JPU_USE_SHARE_SEM_BT_KERNEL_AND_USER)
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 		*(long *)jdi->jmem_mutex = 0;
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 		*(long *)jdi->jpu_mutex = 0;
 #else
 		pthread_mutexattr_t mutexattr;
@@ -235,71 +281,72 @@ Int32 jdi_init()
 	}
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(jdi->jpu_fd, JDI_IOCTL_GET_REGISTER_INFO, &jdi->jdb_register) < 0) { /*PRQA S ALL*/
+	if (osal_ioctl(jdi->jpu_fd, JDI_IOCTL_GET_REGISTER_INFO, &jdi->jdb_register, sizeof(jdi->jdb_register)) < 0) { /*PRQA S ALL*/
 		JLOG(ERR, "%s Fail to get host interface register([error=%s]).\n", FILE_TAG, strerror(errno));
-		pthread_mutex_unlock(&s_jdi_mutex);
-		(void)jdi_release();
+		pthread_mutex_unlock(&s_jdi_mutex[core_idx]);
+		(void)jdi_release(core_idx);
 		return -1;
 	}
-	
+#ifdef __linux__
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01
 	jdi->jdb_register.virt_addr = (Uint64)mmap(NULL, jdi->jdb_register.size, PROT_READ | PROT_WRITE, MAP_SHARED, jdi->jpu_fd, (int32_t)jdi->jdb_register.phys_addr);
+#else
+	jdi->jdb_register.virt_addr = jdi_mmap_register_addr(jdi->jdb_register.phys_addr, jdi->jdb_register.size);
+#endif
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	if (jdi->jdb_register.virt_addr == (Uint64)MAP_FAILED) {
 		JLOG(ERR, "%s Fail to map jpu registers([error=%s]).\n", FILE_TAG, strerror(errno));
-		pthread_mutex_unlock(&s_jdi_mutex);
-		(void)jdi_release();
+		pthread_mutex_unlock(&s_jdi_mutex[core_idx]);
+		(void)jdi_release(core_idx);
 		return -1;
 	}
 	JLOG(INFO, "%s Map jdb_register virtaddr=0x%llx, size=%d.\n", FILE_TAG,
 		jdi->jdb_register.virt_addr, jdi->jdb_register.size);
-#endif
 
-	if (jdi_lock() < 0) {
+	if (jdi_lock(core_idx) < 0) {
 		JLOG(ERR, "%s <%s:%d> Fail to handle lock function.\n", FILE_TAG, __FUNCTION__, __LINE__);
-		pthread_mutex_unlock(&s_jdi_mutex);
-		(void)jdi_release();
+		pthread_mutex_unlock(&s_jdi_mutex[core_idx]);
+		(void)jdi_release(core_idx);
 		return -1;
 	}
 #ifdef JDI_USE_ION
 	if (hb_mem_module_open() != 0) {
 		JLOG(ERR, "%s Fail to open ion device.\n", FILE_TAG);
-		pthread_mutex_unlock(&s_jdi_mutex);
-		jdi_unlock();
-		(void)jdi_release();
+		pthread_mutex_unlock(&s_jdi_mutex[core_idx]);
+		jdi_unlock(core_idx);
+		(void)jdi_release(core_idx);
 		return -1;
 	}
 	jdi->ion_fd = 1;
 #endif
-	(void)jdi_set_clock_gate(1);
+	(void)jdi_set_clock_gate(core_idx, 1);
 
 	jdi->task_num++;
-	(void)jdi_set_clock_gate(0);
-	jdi_unlock();
+	(void)jdi_set_clock_gate(core_idx, 0);
+	jdi_unlock(core_idx);
 
 	JLOG(INFO, "%s Success to init driver.\n", FILE_TAG);
-	pthread_mutex_unlock(&s_jdi_mutex);
+	pthread_mutex_unlock(&s_jdi_mutex[core_idx]);
 	return 0;
 }
 
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-Int32 jdi_release()
+Int32 jdi_release(Int32 core_idx)
 {
 	jdi_info_t *jdi;
 
-	pthread_mutex_lock(&s_jdi_mutex);
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
-		pthread_mutex_unlock(&s_jdi_mutex);
+	pthread_mutex_lock(&s_jdi_mutex[core_idx]);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
-	if (jdi_lock() < 0) {
+	if (jdi_lock(core_idx) < 0) {
 		JLOG(ERR, "%s <%s:%d> Fail to handle lock function.\n", FILE_TAG, __FUNCTION__, __LINE__);
-		pthread_mutex_unlock(&s_jdi_mutex);
+		pthread_mutex_unlock(&s_jdi_mutex[core_idx]);
 		return -1;
 	}
 
@@ -307,56 +354,68 @@ Int32 jdi_release()
 		jdi->task_num--;
 		JLOG(INFO, "%s Jdi is still working (task number = %d).\n", FILE_TAG,
 			jdi->task_num);
-		jdi_unlock();
-		pthread_mutex_unlock(&s_jdi_mutex);
+		jdi_unlock(core_idx);
+		pthread_mutex_unlock(&s_jdi_mutex[core_idx]);
 		return 0;
 	}
 
 #ifdef JDI_USE_ION
-	if (jdi->ion_fd > 0) {
-		hb_mem_module_close();
+	if (jdi->ion_fd >= 0) {
+		(void)hb_mem_module_close();
 	}
 #endif
 
 	if (jdi->jdb_register.virt_addr) {
+#ifdef __linux__
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		if (munmap((void *)jdi->jdb_register.virt_addr, jdi->jdb_register.size) < 0) { //lint !e511
 			JLOG(ERR, "%s <%s:%d> Fail to munmap([error=%s]).\n", FILE_TAG,
 				__FUNCTION__, __LINE__, strerror(errno));
 		}
+#else	/* qnx */
+		jdi_munmap_register_addr(jdi->jdb_register.virt_addr, jdi->jdb_register.size);
+#endif	/* end of __linux__ */
 	}
 	memset(&jdi->jdb_register, 0x00, sizeof(hb_jpu_drv_buffer_t));
-	jdi_unlock();
+	jdi_unlock(core_idx);
 
 	if (jdi->pjip != NULL) {
 #ifdef JPU_USE_MUTEX_IN_KERNEL_SPACE
 		uint32_t size = (uint32_t)JDI_INSTANCE_POOL_SIZE;
 #else
-		uint32_t size = JDI_INSTANCE_POOL_TOTAL_SIZE;
+		uint32_t size = (uint32_t)JDI_INSTANCE_POOL_TOTAL_SIZE;
 #endif
+#ifdef __linux__
 		if (munmap((void *)jdi->pjip, size) < 0) {
 			JLOG(ERR, "%s <%s:%d> Fail to munmap([error=%s]).\n", FILE_TAG,
 				__FUNCTION__, __LINE__, strerror(errno));
 		}
+#else	/* qnx */
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+		jdi_munmap_instance_pool((uint64_t)jdi->pjip, size, jdi->shm_fd_instance_pool);
+#endif	/* end of __linux__ */
 	}
 
 	jdi->task_num--;
 	(void)close(jdi->jpu_fd);
 	memset(jdi, 0x00, sizeof(jdi_info_t));
+	jdi->jpu_fd = -1;
+	jdi->ion_fd = -1;
 	JLOG(INFO, "%s Success to release driver.\n", FILE_TAG);
-	pthread_mutex_unlock(&s_jdi_mutex);
+	pthread_mutex_unlock(&s_jdi_mutex[core_idx]);
 
 	return 0;
 }
 
-hb_jpu_drv_instance_pool_t *jdi_get_instance_pool()
+hb_jpu_drv_instance_pool_t *jdi_get_instance_pool(Int32 core_idx)
 {
 	jdi_info_t *jdi;
 	hb_jpu_drv_buffer_t jdb;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return NULL;
 	}
 
@@ -365,33 +424,42 @@ hb_jpu_drv_instance_pool_t *jdi_get_instance_pool()
 #ifdef JPU_USE_MUTEX_IN_KERNEL_SPACE
 		jdb.size = (uint32_t)JDI_INSTANCE_POOL_SIZE;
 #else
-		jdb.size = JDI_INSTANCE_POOL_TOTAL_SIZE;
+		jdb.size = (uint32_t)JDI_INSTANCE_POOL_TOTAL_SIZE;
 #endif
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-		if (ioctl(jdi->jpu_fd, JDI_IOCTL_GET_INSTANCE_POOL, &jdb) < 0) {
+		if (osal_ioctl(jdi->jpu_fd, JDI_IOCTL_GET_INSTANCE_POOL, &jdb, sizeof(jdb)) < 0) {
 			JLOG(ERR, "%s Fail to get instance pool physical space=%d([error=%s]).\n",
 				FILE_TAG, jdb.size, strerror(errno));
 			return NULL;
 		}
 
+#ifdef __linux__
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01
 		jdb.virt_addr = (uint64_t)mmap(NULL, jdb.size, PROT_READ | PROT_WRITE, MAP_SHARED, jdi->jpu_fd, 0);
+#else	/* qnx */
+		jdb.virt_addr = jdi_mmap_instance_pool(JPU_INSTANCE_POOL_PATH, jdb.size, &jdi->shm_fd_instance_pool);
+#endif	/* end of __linux__ */
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		if (jdb.virt_addr == (uint64_t)MAP_FAILED) {
 			JLOG(ERR, "%s Fail to map instance pool phyaddr=0x%llx, size=%d([error=%s]).\n",
 				FILE_TAG, jdb.phys_addr, jdb.size, strerror(errno));
 			return NULL;
 		}
+
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 		jdi->pjip = (hb_jpu_drv_instance_pool_t *)jdb.virt_addr;//lint !e511
 #ifdef JPU_USE_MUTEX_IN_KERNEL_SPACE
 #else
 		//change the pointer of jpu_mutex to at end pointer of hb_jpu_drv_instance_pool_t to assign at allocated position.
-		jdi->jpu_mutex = (void *)((uint64_t)jdi->pjip + (uint64_t)jdb.size - 2UL*sizeof(MUTEX_HANDLE));
-		jdi->jmem_mutex = (void *)((uint64_t)jdi->pjip + (uint64_t)jdb.size - sizeof(MUTEX_HANDLE));
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+		jdi->jpu_mutex = (void *)((uint64_t)jdi->pjip + sizeof(hb_jpu_drv_instance_pool_t));
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+		jdi->jmem_mutex = (void *)((uint64_t)jdi->pjip + sizeof(hb_jpu_drv_instance_pool_t) + sizeof(MUTEX_HANDLE));
 #endif
 		JLOG(INFO, "%s Instance pool physaddr=0x%llx, virtaddr=0x%llx, base=0x%llx, size=%d.\n",
 			FILE_TAG, jdb.phys_addr, jdb.virt_addr, jdb.base, jdb.size);
@@ -400,21 +468,21 @@ hb_jpu_drv_instance_pool_t *jdi_get_instance_pool()
 	return (hb_jpu_drv_instance_pool_t *)jdi->pjip;
 }
 
-Int32 jdi_open_instance(Int32 inst_idx)
+Int32 jdi_open_instance(Int32 core_idx, Int32 inst_idx)
 {
 	jdi_info_t *jdi;
 	hb_jpu_drv_inst_t inst_info;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
 	inst_info.inst_idx = (uint32_t)inst_idx;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(jdi->jpu_fd, JDI_IOCTL_OPEN_INSTANCE, &inst_info) < 0) {
+	if (osal_ioctl(jdi->jpu_fd, JDI_IOCTL_OPEN_INSTANCE, &inst_info, sizeof(inst_info)) < 0) {
 		JLOG(ERR, "%s Fail to deliver open instance num inst_idx=%d([error=%s]).\n",
 			FILE_TAG, inst_idx, strerror(errno));
 		return -1;
@@ -424,21 +492,21 @@ Int32 jdi_open_instance(Int32 inst_idx)
 	return 0;
 }
 
-Int32 jdi_close_instance(Int32 inst_idx)
+Int32 jdi_close_instance(Int32 core_idx, Int32 inst_idx)
 {
 	jdi_info_t *jdi;
 	hb_jpu_drv_inst_t inst_info;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
 	inst_info.inst_idx = (uint32_t)inst_idx;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(jdi->jpu_fd, JDI_IOCTL_CLOSE_INSTANCE, &inst_info) < 0) {
+	if (osal_ioctl(jdi->jpu_fd, JDI_IOCTL_CLOSE_INSTANCE, &inst_info, sizeof(inst_info)) < 0) {
 		JLOG(ERR, "%s Fail to deliver close instance num inst_idx=%d([error=%s]).\n",
 			FILE_TAG, inst_idx, strerror(errno));
 		return -1;
@@ -449,32 +517,32 @@ Int32 jdi_close_instance(Int32 inst_idx)
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
-Int32 jdi_get_instance_num()
+Int32 jdi_get_instance_num(Int32 core_idx)
 {
 	jdi_info_t *jdi;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
 	return jdi->pjip->jpu_instance_num;
 }
 
-Int32 jdi_hw_reset()
+Int32 jdi_hw_reset(Int32 core_idx)
 {
 	jdi_info_t *jdi;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(jdi->jpu_fd, JDI_IOCTL_RESET, 0) < 0) {
+	if (osal_ioctl(jdi->jpu_fd, JDI_IOCTL_RESET, NULL, 0) < 0) {
 		JLOG(ERR, "%s Fail to reset hw([error=%s]).\n", FILE_TAG, strerror(errno));
 		return -1;
 	}
@@ -488,14 +556,14 @@ static Int32 jmem_lock(jdi_info_t* jdi)
 	hb_jpu_mutex_t mutex_type = JPUDRV_MUTEX_JMEM;
 	Int32 count = 0;
 
-	if((jdi == NULL) || (jdi->jpu_fd <= 0)) {
+	if((jdi == NULL) || (jdi->jpu_fd < 0 )) {
 		JLOG(ERR, "%s <%s:%d> JDI handle isn't initialized.\n", FILE_TAG, __FUNCTION__, __LINE__);
 		return -1;
 	}
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	while (ioctl(jdi->jpu_fd, JDI_IOCTL_JDI_LOCK, &mutex_type) < 0) {
+	while (osal_ioctl(jdi->jpu_fd, JDI_IOCTL_JDI_LOCK, &mutex_type, sizeof(mutex_type)) < 0) {
 		count++;
 		if (count > (JPU_LOCK_BUSY_CHECK_CNT)) {
 			JLOG(ERR, "%s Fail to do jmem lock([error=%s]).\n", FILE_TAG, strerror(errno));
@@ -510,33 +578,33 @@ static void jmem_unlock(jdi_info_t* jdi)
 {
 	hb_jpu_mutex_t mutex_type = JPUDRV_MUTEX_JMEM;
 
-	if((jdi == NULL) || (jdi->jpu_fd <= 0)) {
+	if((jdi == NULL) || (jdi->jpu_fd < 0 )) {
 		JLOG(ERR, "%s <%s:%d> JDI handle isn't initialized.\n", FILE_TAG, __FUNCTION__, __LINE__);
 		return;
 	}
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(jdi->jpu_fd, JDI_IOCTL_JDI_UNLOCK, &mutex_type) != 0) {
+	if (osal_ioctl(jdi->jpu_fd, JDI_IOCTL_JDI_UNLOCK, &mutex_type, sizeof(mutex_type)) != 0) {
 		JLOG(ERR, "%s Fail to do jmem unlock([error=%s]).\n", FILE_TAG, strerror(errno));
 	}
 }
 
-Int32 jdi_lock()
+Int32 jdi_lock(Int32 core_idx)
 {
 	jdi_info_t *jdi;
 	hb_jpu_mutex_t mutex_type = JPUDRV_MUTEX_JPU;
 	Int32 count = 0;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	while (ioctl(jdi->jpu_fd, JDI_IOCTL_JDI_LOCK, &mutex_type) < 0) {
+	while (osal_ioctl(jdi->jpu_fd, JDI_IOCTL_JDI_LOCK, &mutex_type, sizeof(mutex_type)) < 0) {
 		count++;
 		if (count > (JPU_LOCK_BUSY_CHECK_CNT)) {
 			JLOG(ERR, "%s Fail to do jdi lock([error=%s]).\n", FILE_TAG, strerror(errno));
@@ -548,20 +616,20 @@ Int32 jdi_lock()
 }
 
 /* code review E1: No need to return value */
-void jdi_unlock()
+void jdi_unlock(Int32 core_idx)
 {
 	jdi_info_t *jdi;
 	hb_jpu_mutex_t mutex_type = JPUDRV_MUTEX_JPU;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
-		return;
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
+		return ;
 	}
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(jdi->jpu_fd, JDI_IOCTL_JDI_UNLOCK, &mutex_type) != 0) {
+	if (osal_ioctl(jdi->jpu_fd, JDI_IOCTL_JDI_UNLOCK, &mutex_type, sizeof(mutex_type)) != 0) {
 		VLOG(ERR, "%s Fail to do jdi unlock([error=%s]).\n", FILE_TAG, strerror(errno));
 	}
 }
@@ -574,13 +642,15 @@ static Int32 jmem_lock(jdi_info_t* jdi)
 	Int32 sync_val = getpid(); //inst_idx + 1; // 0 is used as free index
 	volatile Int32 *sync_lock_ptr = NULL;
 
-	if((jdi == NULL) || (jdi->jpu_fd <= 0)) {
+	if((jdi == NULL) || (jdi->jpu_fd < 0 )) {
 		JLOG(ERR, "%s <%s:%d> JDI handle isn't initialized.\n", FILE_TAG, __FUNCTION__, __LINE__);
 		return -1;
 	}
 
 	count = 0;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	sync_lock_ptr = (volatile Int32 *)jdi->jmem_mutex;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	while((sync_ret = __sync_val_compare_and_swap(sync_lock_ptr, 0, sync_val)) != 0) {
 		count++;
 		if (count > (JPU_BUSY_CHECK_TIMEOUT)) {
@@ -598,16 +668,17 @@ static void jmem_unlock(jdi_info_t* jdi)
 {
 	volatile Int32 *sync_lock_ptr = NULL;
 
-	if((jdi == NULL) || (jdi->jpu_fd <= 0)) {
+	if((jdi == NULL) || (jdi->jpu_fd < 0 )) {
 		JLOG(ERR, "%s <%s:%d> JDI handle isn't initialized.\n", FILE_TAG, __FUNCTION__, __LINE__);
 		return;
 	}
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	sync_lock_ptr = (volatile Int32 *)jdi->jmem_mutex;
 	__sync_lock_release(sync_lock_ptr);
 }
 
-Int32 jdi_lock()
+Int32 jdi_lock(Int32 core_idx)
 {
 	jdi_info_t *jdi;
 	Int32 count;
@@ -615,15 +686,16 @@ Int32 jdi_lock()
 	Int32 sync_val = getpid(); //inst_idx + 1; // 0 is used as free index
 	volatile Int32 *sync_lock_ptr = NULL;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
 	count = 0;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	sync_lock_ptr = (volatile Int32 *)jdi->jpu_mutex;
-
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	while((sync_ret = __sync_val_compare_and_swap(sync_lock_ptr, 0, sync_val)) != 0) {
 		count++;
 		if (count > (JPU_BUSY_CHECK_TIMEOUT)) {
@@ -638,17 +710,18 @@ Int32 jdi_lock()
 }
 
 /* code review E1: No need to return value */
-void jdi_unlock()
+void jdi_unlock(Int32 core_idx)
 {
 	jdi_info_t *jdi;
 	volatile Int32 *sync_lock_ptr = NULL;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
-		return;
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
+		return ;
 	}
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	sync_lock_ptr = (volatile Int32 *)jdi->jpu_mutex;
 	__sync_lock_release(sync_lock_ptr);
 }
@@ -698,12 +771,13 @@ static void jmem_unlock(jdi_info_t* jdi)
 	pthread_mutex_unlock((MUTEX_HANDLE *)jdi->jmem_mutex);//lint !e455
 }
 
-Int32 jdi_lock()
+Int32 jdi_lock(Int32 core_idx)
 {
-	jdi_info_t *jdi = &s_jdi_info;
+	jdi_info_t *jdi;
 
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
@@ -721,29 +795,29 @@ Int32 jdi_lock()
 }
 
 /* code review E1: No need to return value */
-void jdi_unlock()
+void jdi_unlock(Int32 core_idx)
 {
 	jdi_info_t *jdi;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
-		return -1;
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
+		return ;
 	}
 
 	pthread_mutex_unlock((MUTEX_HANDLE *)jdi->jpu_mutex);//lint !e455
 }
-#endif
+#endif	/* end of JPU_USE_MUTEX_IN_KERNEL_SPACE */
 /* code review E1: No need to return value */
-void jdi_write_register(Uint64 addr, Uint32 data)
+void jdi_write_register(Int32 core_idx, Uint64 addr, Uint32 data)
 {
 	jdi_info_t *jdi;
 	Uint64 *reg_addr;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
-		return;
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
+		return ;
 	}
 
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
@@ -751,14 +825,14 @@ void jdi_write_register(Uint64 addr, Uint32 data)
 	*(volatile Uint32 *)reg_addr = data;
 }
 
-Uint64 jdi_read_register(Uint64 addr)
+Uint64 jdi_read_register(Int32 core_idx, Uint64 addr)
 {
 	jdi_info_t *jdi;
 	Uint64 *reg_addr;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return (Uint64)-1;
 	}
 
@@ -767,7 +841,7 @@ Uint64 jdi_read_register(Uint64 addr)
 	return *(volatile Uint32 *)reg_addr;
 }
 
-Int32 jdi_write_memory(Uint64 addr, unsigned char *data, Int32 len, Int32 endian)
+Int32 jdi_write_memory(Int32 core_idx, Uint64 addr, unsigned char *data, Int32 len, Int32 endian)
 {
 	jdi_info_t *jdi;
 	hb_jpu_drv_buffer_t jdb;
@@ -780,9 +854,9 @@ Int32 jdi_write_memory(Uint64 addr, unsigned char *data, Int32 len, Int32 endian
 			FILE_TAG, __FUNCTION__, __LINE__, len);
 		return -1;
 	}
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
@@ -815,7 +889,7 @@ Int32 jdi_write_memory(Uint64 addr, unsigned char *data, Int32 len, Int32 endian
 	return len;
 }
 
-Int32 jdi_read_memory(Uint64 addr, unsigned char *data, Int32 len, Int32 endian)
+Int32 jdi_read_memory(Int32 core_idx, Uint64 addr, unsigned char *data, Int32 len, Int32 endian)
 {
 	jdi_info_t *jdi;
 	hb_jpu_drv_buffer_t jdb;
@@ -827,9 +901,9 @@ Int32 jdi_read_memory(Uint64 addr, unsigned char *data, Int32 len, Int32 endian)
 			FILE_TAG, __FUNCTION__, __LINE__, len);
 		return -1;
 	}
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
@@ -858,7 +932,7 @@ Int32 jdi_read_memory(Uint64 addr, unsigned char *data, Int32 len, Int32 endian)
 }
 
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-Int32 jdi_allocate_dma_memory(jpu_buffer_t *vb, MemTypes memTypes, Int32 inst_idx)
+Int32 jdi_allocate_dma_memory(Int32 core_idx, jpu_buffer_t *vb, MemTypes memTypes, Int32 inst_idx)
 {
 	jdi_info_t *jdi;
 	Int32 ret, i;
@@ -880,9 +954,9 @@ Int32 jdi_allocate_dma_memory(jpu_buffer_t *vb, MemTypes memTypes, Int32 inst_id
 		return -1;
 	}
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
@@ -903,7 +977,7 @@ Int32 jdi_allocate_dma_memory(jpu_buffer_t *vb, MemTypes memTypes, Int32 inst_id
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(jdi->jpu_fd, JDI_IOCTL_ALLOCATE_PHYSICAL_MEMORY, &jdb) < 0) {
+	if (osal_ioctl(jdi->jpu_fd, JDI_IOCTL_ALLOCATE_PHYSICAL_MEMORY, &jdb, sizeof(jdb)) < 0) {
 		JLOG(ERR, "%s%02d Fail to allocate memory size=%d([error=%s]).\n",
 			FILE_TAG, inst_idx, vb->size, strerror(errno));
 		return -1;
@@ -921,7 +995,7 @@ Int32 jdi_allocate_dma_memory(jpu_buffer_t *vb, MemTypes memTypes, Int32 inst_id
 		(void)close(jdb.fd);
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-		(void)ioctl(jdi->jpu_fd, JDI_IOCTL_FREE_PHYSICAL_MEMORY, &jdb);
+		(void)osal_ioctl(jdi->jpu_fd, JDI_IOCTL_FREE_PHYSICAL_MEMORY, &jdb, sizeof(jdb));
 		return -1;
 	}
 	jdb.fd = out_buf.fd;
@@ -945,10 +1019,15 @@ Int32 jdi_allocate_dma_memory(jpu_buffer_t *vb, MemTypes memTypes, Int32 inst_id
 #ifdef CONFIG_HOBOT_CODEC_PAC
 	map.phys_addr = vb->phys_addr;
 	map.size = vb->size;
-	if (jdi_map_ion_phys(inst_idx, &map) == 0) {
-#else
+	if (jdi_map_ion_phys(core_idx, inst_idx, &map) == 0) {
+#else	/* !CONFIG_HOBOT_CODEC_PAC */
+#ifdef __linux__
 	map.fd = vb->fd;
-	if (jdi_map_ion_fd(inst_idx, &map) == 0) {
+#else
+	/* Notes: using shareid to support API in QNX */
+	map.fd = vb->share_id;
+#endif	/* end of __linux__ */
+	if (jdi_map_ion_fd(core_idx, inst_idx, &map) == 0) {
 #endif
 		vb->iova = map.iova;
 	} else {
@@ -958,7 +1037,7 @@ Int32 jdi_allocate_dma_memory(jpu_buffer_t *vb, MemTypes memTypes, Int32 inst_id
 		(void)hb_mem_free_buf(vb->fd);
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-		(void)ioctl(jdi->jpu_fd, JDI_IOCTL_FREE_PHYSICAL_MEMORY, &jdb);
+		(void)osal_ioctl(jdi->jpu_fd, JDI_IOCTL_FREE_PHYSICAL_MEMORY, &jdb, sizeof(jdb));
 		return -1;
 	}
 #else
@@ -982,15 +1061,15 @@ Int32 jdi_allocate_dma_memory(jpu_buffer_t *vb, MemTypes memTypes, Int32 inst_id
 			FILE_TAG, inst_idx, jdi->jpu_buffer_pool_count, MAX_JPU_BUFFER_POOL);
 #if defined(J5) || defined(J6)
 #ifdef CONFIG_HOBOT_CODEC_PAC
-		(void)jdi_unmap_ion_phys(&map);
+		(void)jdi_unmap_ion_phys(core_idx, &map);
 #else
-		(void)jdi_unmap_ion_fd(&map);
+		(void)jdi_unmap_ion_fd(core_idx, &map);
 #endif
 #endif
 		(void)hb_mem_free_buf(vb->fd);
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-		(void)ioctl(jdi->jpu_fd, JDI_IOCTL_FREE_PHYSICAL_MEMORY, &jdb);
+		(void)osal_ioctl(jdi->jpu_fd, JDI_IOCTL_FREE_PHYSICAL_MEMORY, &jdb, sizeof(jdb));
 		return -1;
 	}
 
@@ -1004,7 +1083,7 @@ Int32 jdi_allocate_dma_memory(jpu_buffer_t *vb, MemTypes memTypes, Int32 inst_id
 
 /* code review E1: No need to return value */
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-void jdi_free_dma_memory(jpu_buffer_t *vb, Int32 inst_idx)
+void jdi_free_dma_memory(Int32 core_idx, jpu_buffer_t *vb)
 {
 	jdi_info_t *jdi;
 	Uint32 i;
@@ -1022,10 +1101,10 @@ void jdi_free_dma_memory(jpu_buffer_t *vb, Int32 inst_idx)
 		return;
 	}
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
-		return;
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
+		return ;
 	}
 
 	JLOG(INFO,
@@ -1055,11 +1134,16 @@ void jdi_free_dma_memory(jpu_buffer_t *vb, Int32 inst_idx)
 	map.phys_addr = vb->phys_addr;
 	map.size = vb->size;
 	map.iova = vb->iova;
-	if (jdi_unmap_ion_phys(&map) == 0) {
+	if (jdi_unmap_ion_phys(core_idx, &map) == 0) {
 #else
+#ifdef __linux__
 	map.fd = vb->fd;
+#else
+	/* Notes: using shareid to support API in QNX */
+	map.fd = vb->share_id;
+#endif
 	map.iova = vb->iova;
-	if (jdi_unmap_ion_fd(&map) == 0) {
+	if (jdi_unmap_ion_fd(core_idx, &map) == 0) {
 #endif
 		vb->iova = 0;
 	} else {
@@ -1076,7 +1160,7 @@ void jdi_free_dma_memory(jpu_buffer_t *vb, Int32 inst_idx)
 	}
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(jdi->jpu_fd, JDI_IOCTL_FREE_PHYSICAL_MEMORY, &jdb) < 0) {
+	if (osal_ioctl(jdi->jpu_fd, JDI_IOCTL_FREE_PHYSICAL_MEMORY, &jdb, sizeof(jdb)) < 0) {
 		JLOG(ERR, "%s Fail to free physical memory([error=%s]).\n",
 			FILE_TAG, strerror(errno));
 	}
@@ -1086,7 +1170,7 @@ void jdi_free_dma_memory(jpu_buffer_t *vb, Int32 inst_idx)
 }
 
 #ifdef USE_ION
-Int32 jdi_invalidate_dma_memory(jpu_buffer_t *vb, Uint32 offset, Uint32 size)
+Int32 jdi_invalidate_dma_memory(Int32 core_idx, jpu_buffer_t *vb, Uint32 offset, Uint32 size)
 {
 	jdi_info_t *jdi;
 	Int32 ret;
@@ -1096,13 +1180,13 @@ Int32 jdi_invalidate_dma_memory(jpu_buffer_t *vb, Uint32 offset, Uint32 size)
 		return -1;
 	}
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
-	if (jdi->ion_fd <= 0) {
+	if (jdi->ion_fd < 0) {
 		JLOG(ERR, "%s Invalid ion fd %d.\n", FILE_TAG, jdi->ion_fd);
 		return -1;
 	}
@@ -1115,7 +1199,7 @@ Int32 jdi_invalidate_dma_memory(jpu_buffer_t *vb, Uint32 offset, Uint32 size)
 	return ret;
 }
 
-Int32 jdi_flush_dma_memory(jpu_buffer_t * vb, Uint32 offset, Uint32 size)
+Int32 jdi_flush_dma_memory(Int32 core_idx, jpu_buffer_t * vb, Uint32 offset, Uint32 size)
 {
 	jdi_info_t *jdi;
 	Int32 ret;
@@ -1125,13 +1209,13 @@ Int32 jdi_flush_dma_memory(jpu_buffer_t * vb, Uint32 offset, Uint32 size)
 		return -1;
 	}
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
-	if (jdi->ion_fd <= 0) {
+	if (jdi->ion_fd < 0) {
 		JLOG(ERR, "%s Invalid ion fd %d.\n", FILE_TAG, jdi->ion_fd);
 		return -1;
 	}
@@ -1145,19 +1229,19 @@ Int32 jdi_flush_dma_memory(jpu_buffer_t * vb, Uint32 offset, Uint32 size)
 }
 #endif
 
-Int32 jdi_set_clock_gate(Int32 enable)
+Int32 jdi_set_clock_gate(Int32 core_idx, Int32 enable)
 {
 	jdi_info_t *jdi;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(jdi->jpu_fd, JDI_IOCTL_SET_CLOCK_GATE, &enable) < 0) { /*PRQA S ALL*/
+	if (osal_ioctl(jdi->jpu_fd, JDI_IOCTL_SET_CLOCK_GATE, &enable, sizeof(enable)) < 0) { /*PRQA S ALL*/
 		JLOG(ERR, "%s Fail to set clock %d[error=%s]).\n", FILE_TAG, enable, strerror(errno));
 		return -1;
 	}
@@ -1166,14 +1250,14 @@ Int32 jdi_set_clock_gate(Int32 enable)
 	return 0;
 }
 
-Int32 jdi_get_clock_gate()
+Int32 jdi_get_clock_gate(Int32 core_idx)
 {
 	jdi_info_t *jdi;
 	Int32 ret;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
@@ -1182,7 +1266,7 @@ Int32 jdi_get_clock_gate()
 	return ret;
 }
 
-Int32 jdi_wait_inst_ctrl_busy(Int32 timeout, Uint32 addr_flag_reg, Uint32 flag)
+Int32 jdi_wait_inst_ctrl_busy(Int32 core_idx, Int32 timeout, Uint32 addr_flag_reg, Uint32 flag)
 {
 	Int64 elapse, cur;
 	Uint32 data_flag_reg;
@@ -1195,7 +1279,7 @@ Int32 jdi_wait_inst_ctrl_busy(Int32 timeout, Uint32 addr_flag_reg, Uint32 flag)
 
 	while(1)
 	{
-		data_flag_reg = (uint32_t)jdi_read_register(addr_flag_reg);
+		data_flag_reg = (uint32_t)jdi_read_register(core_idx, addr_flag_reg);
 
 		if (((data_flag_reg >> 4U)&0xfU) == flag)
 			break;
@@ -1209,7 +1293,7 @@ Int32 jdi_wait_inst_ctrl_busy(Int32 timeout, Uint32 addr_flag_reg, Uint32 flag)
 			for (retry_count=0; retry_count<10; retry_count++) {
 				JLOG(ERR, "%s jdi_wait_inst_ctrl_busy timeout, 0x%x=0x%llx.\n",
 					FILE_TAG, addr_flag_reg,
-					jdi_read_register(addr_flag_reg));
+					jdi_read_register(core_idx, addr_flag_reg));
 			}
 			return -1;
 		}
@@ -1218,17 +1302,16 @@ Int32 jdi_wait_inst_ctrl_busy(Int32 timeout, Uint32 addr_flag_reg, Uint32 flag)
 
 }
 
-Int32 jdi_wait_interrupt(Int32 timeout, Uint32 addr_int_reason, Int32 inst_idx)
+Int32 jdi_wait_interrupt(Int32 core_idx, Int32 timeout, Uint32 addr_int_reason, Int32 inst_idx)
 {
 	Int32 intr_reason = 0;
 	jdi_info_t *jdi;
 	Int32 ret;
 	hb_jpu_drv_intr_t intr_info;
 
-
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
@@ -1237,7 +1320,7 @@ Int32 jdi_wait_interrupt(Int32 timeout, Uint32 addr_int_reason, Int32 inst_idx)
 	intr_info.inst_idx    = (Uint32)inst_idx;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(jdi->jpu_fd, JDI_IOCTL_WAIT_INTERRUPT, (void*)&intr_info); /*PRQA S ALL*/
+	ret = osal_ioctl(jdi->jpu_fd, JDI_IOCTL_WAIT_INTERRUPT, &intr_info, sizeof(intr_info)); /*PRQA S ALL*/
 	if (ret != 0) {
 		return -1;
 	}
@@ -1246,20 +1329,20 @@ Int32 jdi_wait_interrupt(Int32 timeout, Uint32 addr_int_reason, Int32 inst_idx)
 	return intr_reason;
 }
 
-Int32 jdi_allocate_instance_id()
+Int32 jdi_allocate_instance_id(Int32 core_idx)
 {
 	jdi_info_t *jdi;
 	hb_jpu_drv_inst_t inst_info = {0, };
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(jdi->jpu_fd, JDI_IOCTL_ALLOCATE_INSTANCE_ID, &inst_info) < 0) { /*PRQA S ALL*/
+	if (osal_ioctl(jdi->jpu_fd, JDI_IOCTL_ALLOCATE_INSTANCE_ID, &inst_info, sizeof(inst_info)) < 0) { /*PRQA S ALL*/
 		JLOG(ERR, "%s Fail to allocate instance id([error=%s]).\n", FILE_TAG, strerror(errno));
 		return -1;
 	}
@@ -1272,14 +1355,14 @@ Int32 jdi_allocate_instance_id()
 	return (int32_t)inst_info.inst_idx;
 }
 
-Int32 jdi_release_instance_id(Int32 inst_idx)
+Int32 jdi_release_instance_id(Int32 core_idx, Int32 inst_idx)
 {
 	hb_jpu_drv_inst_t inst_info = {0, };
 	jdi_info_t *jdi;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
@@ -1291,7 +1374,7 @@ Int32 jdi_release_instance_id(Int32 inst_idx)
 	inst_info.inst_idx = (uint32_t)inst_idx;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(jdi->jpu_fd, JDI_IOCTL_FREE_INSTANCE_ID, &inst_info.inst_idx) < 0) { /*PRQA S ALL*/
+	if (osal_ioctl(jdi->jpu_fd, JDI_IOCTL_FREE_INSTANCE_ID, &inst_info.inst_idx, sizeof(inst_info.inst_idx)) < 0) { /*PRQA S ALL*/
 		JLOG(ERR, "%s Fail to free instance id([error=%s]).\n", FILE_TAG, strerror(errno));
 		return -1;
 	}
@@ -1299,7 +1382,7 @@ Int32 jdi_release_instance_id(Int32 inst_idx)
 	return 0;
 }
 
-Int32 jdi_openPollFd(Int32 inst_idx, Int32 reason, Int32 *pollFd)
+Int32 jdi_openPollFd(Int32 core_idx, Int32 inst_idx, Int32 reason, Int32 *pollFd)
 {
 	Int32 ret = 0;
 	char dev_name[MAX_FILE_PATH];
@@ -1319,10 +1402,15 @@ Int32 jdi_openPollFd(Int32 inst_idx, Int32 reason, Int32 *pollFd)
 		return -1;
 	}
 #ifdef CONFIG_HOBOT_CODEC_PAC
-	pac_bus_id = getenv(ENV_CODEC_PAC_BUS_ID);
+	pac_bus_id = osal_getenv(ENV_CODEC_PAC_BUS_ID);
 	snprintf(dev_name, MAX_FILE_PATH, "/dev/%s%s", JPU_DEV_NAME, pac_bus_id);
 #else
 	snprintf(dev_name, MAX_FILE_PATH, "/dev/%s", JPU_DEV_NAME);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	if (core_idx > 0) {
+		snprintf(dev_name, MAX_FILE_PATH, "/dev/%s%d", JPU_DEV_NAME, core_idx);
+	}
+#endif
 #endif
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	fd = open(dev_name, O_RDWR|O_CLOEXEC);
@@ -1337,7 +1425,7 @@ Int32 jdi_openPollFd(Int32 inst_idx, Int32 reason, Int32 *pollFd)
 	intr_info.inst_idx = (uint32_t)inst_idx;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(fd, JDI_IOCTL_POLL_WAIT_INSTANCE, (void*)&intr_info);
+	ret = osal_ioctl(fd, JDI_IOCTL_POLL_WAIT_INSTANCE, &intr_info, sizeof(intr_info));
 	if (ret != 0) {
 		JLOG(ERR, "%s Fail to set poll instance([error=%s]).\n", FILE_TAG, strerror(errno));
 		close(fd);
@@ -1348,7 +1436,7 @@ Int32 jdi_openPollFd(Int32 inst_idx, Int32 reason, Int32 *pollFd)
 	return 0;
 }
 
-Int32 jdi_closePollFd(Int32 pollFd)
+Int32 jdi_closePollFd(Int32 coreIdx, Int32 pollFd)
 {
 	Int32 ret;
 
@@ -1366,15 +1454,15 @@ Int32 jdi_closePollFd(Int32 pollFd)
 	return ret;
 }
 
-Int32 jdi_signalPollFd(Int32 inst_idx, Int32 reason)
+Int32 jdi_signalPollFd(Int32 core_idx, Int32 inst_idx, Int32 reason)
 {
 	Int32 ret = -1;
 	hb_jpu_drv_intr_t intr_info;
 	jdi_info_t *jdi;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
@@ -1388,7 +1476,7 @@ Int32 jdi_signalPollFd(Int32 inst_idx, Int32 reason)
 	intr_info.inst_idx = (Uint32)inst_idx;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(jdi->jpu_fd, JDI_IOCTL_POLL_WAIT_INSTANCE, (void*)&intr_info); /*PRQA S ALL*/
+	ret = osal_ioctl(jdi->jpu_fd, JDI_IOCTL_POLL_WAIT_INSTANCE, &intr_info, sizeof(intr_info)); /*PRQA S ALL*/
 	if (ret != 0) {
 		JLOG(ERR, "%s Fail to signal poll instance([error=%s]).\n", FILE_TAG, strerror(errno));
 		return -1;
@@ -1397,14 +1485,14 @@ Int32 jdi_signalPollFd(Int32 inst_idx, Int32 reason)
 	return ret;
 }
 
-Int32 jdi_set_mc_ctx_info(Int32 inst_idx, hb_jpu_ctx_info_t * config)
+Int32 jdi_set_mc_ctx_info(Int32 core_idx, Int32 inst_idx, hb_jpu_ctx_info_t * config)
 {
 	jdi_info_t *jdi;
 	Int32 ret = 0;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
@@ -1420,7 +1508,7 @@ Int32 jdi_set_mc_ctx_info(Int32 inst_idx, hb_jpu_ctx_info_t * config)
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(jdi->jpu_fd, JDI_IOCTL_SET_CTX_INFO, (void *)config); /*PRQA S ALL*/
+	ret = osal_ioctl(jdi->jpu_fd, JDI_IOCTL_SET_CTX_INFO, config, sizeof(*config)); /*PRQA S ALL*/
 	if (ret != 0) {
 		JLOG(ERR, "%s Fail to set ctx information([error=%s]).\n", FILE_TAG, strerror(errno));
 		return -1;
@@ -1429,14 +1517,14 @@ Int32 jdi_set_mc_ctx_info(Int32 inst_idx, hb_jpu_ctx_info_t * config)
 	return ret;
 }
 
-Int32 jdi_set_mc_status(Int32 inst_idx, hb_jpu_status_info_t * status)
+Int32 jdi_set_mc_status(Int32 core_idx, Int32 inst_idx, hb_jpu_status_info_t * status)
 {
 	jdi_info_t *jdi;
 	Int32 ret = 0;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
@@ -1452,7 +1540,7 @@ Int32 jdi_set_mc_status(Int32 inst_idx, hb_jpu_status_info_t * status)
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(jdi->jpu_fd, JDI_IOCTL_SET_STATUS_INFO, (void *)status); /*PRQA S ALL*/
+	ret = osal_ioctl(jdi->jpu_fd, JDI_IOCTL_SET_STATUS_INFO, status, sizeof(*status)); /*PRQA S ALL*/
 	if (ret != 0) {
 		JLOG(ERR, "%s Fail to set status information([error=%s]).\n", FILE_TAG, strerror(errno));
 		return -1;
@@ -1461,14 +1549,14 @@ Int32 jdi_set_mc_status(Int32 inst_idx, hb_jpu_status_info_t * status)
 	return ret;
 }
 
-Int32 jdi_map_ion_fd(Int32 inst_idx, hb_jpu_ion_fd_map_t * map)
+Int32 jdi_map_ion_fd(Int32 core_idx, Int32 inst_idx, hb_jpu_ion_fd_map_t * map)
 {
 	jdi_info_t *jdi;
 	Int32 ret = 0;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
@@ -1484,7 +1572,7 @@ Int32 jdi_map_ion_fd(Int32 inst_idx, hb_jpu_ion_fd_map_t * map)
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(jdi->jpu_fd, JDI_IOCTL_MAP_ION_FD, (void *)map); /*PRQA S ALL*/
+	ret = osal_ioctl(jdi->jpu_fd, JDI_IOCTL_MAP_ION_FD, map, sizeof(*map)); /*PRQA S ALL*/
 	if (ret != 0) {
 		JLOG(ERR, "%s Fail to map ion fd %d([error=%s]).\n", FILE_TAG, map->fd, strerror(errno));
 		return -1;
@@ -1493,14 +1581,14 @@ Int32 jdi_map_ion_fd(Int32 inst_idx, hb_jpu_ion_fd_map_t * map)
 	return ret;
 }
 
-Int32 jdi_unmap_ion_fd(hb_jpu_ion_fd_map_t * unmap)
+Int32 jdi_unmap_ion_fd(Int32 core_idx, hb_jpu_ion_fd_map_t * unmap)
 {
 	jdi_info_t *jdi;
 	Int32 ret = 0;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
@@ -1511,7 +1599,7 @@ Int32 jdi_unmap_ion_fd(hb_jpu_ion_fd_map_t * unmap)
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(jdi->jpu_fd, JDI_IOCTL_UNMAP_ION_FD, (void *)unmap); /*PRQA S ALL*/
+	ret = osal_ioctl(jdi->jpu_fd, JDI_IOCTL_UNMAP_ION_FD, unmap, sizeof(*unmap)); /*PRQA S ALL*/
 	if (ret != 0) {
 		JLOG(ERR, "%s Fail to unmap ion phys([error=%s]).\n", FILE_TAG, strerror(errno));
 		return -1;
@@ -1520,14 +1608,14 @@ Int32 jdi_unmap_ion_fd(hb_jpu_ion_fd_map_t * unmap)
 	return ret;
 }
 
-Int32 jdi_map_ion_phys(Int32 inst_idx, hb_jpu_ion_phys_map_t * map)
+Int32 jdi_map_ion_phys(Int32 core_idx, Int32 inst_idx, hb_jpu_ion_phys_map_t * map)
 {
 	jdi_info_t *jdi;
 	Int32 ret = 0;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
@@ -1543,7 +1631,7 @@ Int32 jdi_map_ion_phys(Int32 inst_idx, hb_jpu_ion_phys_map_t * map)
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(jdi->jpu_fd, JDI_IOCTL_MAP_ION_PHYS, (void *)map); /*PRQA S ALL*/
+	ret = osal_ioctl(jdi->jpu_fd, JDI_IOCTL_MAP_ION_PHYS, map, sizeof(*map)); /*PRQA S ALL*/
 	if (ret != 0) {
 		JLOG(ERR, "%s Fail to map ion phys([error=%s]).\n", FILE_TAG, strerror(errno));
 		return -1;
@@ -1552,14 +1640,14 @@ Int32 jdi_map_ion_phys(Int32 inst_idx, hb_jpu_ion_phys_map_t * map)
 	return ret;
 }
 
-Int32 jdi_unmap_ion_phys(hb_jpu_ion_phys_map_t * unmap)
+Int32 jdi_unmap_ion_phys(Int32 core_idx, hb_jpu_ion_phys_map_t * unmap)
 {
 	jdi_info_t *jdi;
 	Int32 ret = 0;
 
-	jdi = &s_jdi_info;
-	if (jdi->jpu_fd <= 0) {
-		JLOG(ERR, "%s <%s:%d> Invalid jpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi->jpu_fd);
+	jdi = jdi_get_jdi(core_idx);
+	if (jdi == NULL) {
+		JLOG(ERR, "%s <%s:%d> Invalid jdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, jdi);
 		return -1;
 	}
 
@@ -1570,7 +1658,7 @@ Int32 jdi_unmap_ion_phys(hb_jpu_ion_phys_map_t * unmap)
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(jdi->jpu_fd, JDI_IOCTL_UNMAP_ION_PHYS, (void *)unmap); /*PRQA S ALL*/
+	ret = osal_ioctl(jdi->jpu_fd, JDI_IOCTL_UNMAP_ION_PHYS, unmap, sizeof(*unmap)); /*PRQA S ALL*/
 	if (ret != 0) {
 		JLOG(ERR, "%s Fail to unmap ion phys([error=%s]).\n", FILE_TAG, strerror(errno));
 		return -1;
@@ -1581,7 +1669,7 @@ Int32 jdi_unmap_ion_phys(hb_jpu_ion_phys_map_t * unmap)
 
 /* code review E1: No need to return value */
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-void jdi_log(Int32 cmd, Int32 step, Int32 inst)
+void jdi_log(Int32 core_idx, Int32 cmd, Int32 step, Int32 inst)
 {
 	Uint32   i;
 	Uint32 idx = (Uint32)inst;
@@ -1622,16 +1710,16 @@ void jdi_log(Int32 cmd, Int32 step, Int32 inst)
 	{
 		//coverity[misra_c_2012_rule_13_2_violation:SUPPRESS], ## violation reason SYSSW_V_13.2_01
 		JLOG(INFO, "%s 0x%04xh: 0x%08lx 0x%08lx 0x%08lx 0x%08lx\n", FILE_TAG, i,
-			jdi_read_register(i), jdi_read_register((Uint64)i+4U),
-			jdi_read_register((Uint64)i+8U), jdi_read_register((Uint64)i+0xcU));
+			jdi_read_register(core_idx, i), jdi_read_register(core_idx, (Uint64)i+4U),
+			jdi_read_register(core_idx, (Uint64)i+8U), jdi_read_register(core_idx, (Uint64)i+0xcU));
 	}
 
 	//coverity[misra_c_2012_rule_13_2_violation:SUPPRESS], ## violation reason SYSSW_V_13.2_01
 	JLOG(INFO, "%s 0x%04xh: 0x%16llx 0x%16llx 0x%16llx 0x%16llx\n", FILE_TAG, NPT_PROC_BASE,
-		jdi_read_register(NPT_PROC_BASE + 0x00U),
-		jdi_read_register(NPT_PROC_BASE + 4U),
-		jdi_read_register(NPT_PROC_BASE + 8U),
-		jdi_read_register(NPT_PROC_BASE + 0xcU));
+		jdi_read_register(core_idx, NPT_PROC_BASE + 0x00U),
+		jdi_read_register(core_idx, NPT_PROC_BASE + 4U),
+		jdi_read_register(core_idx, NPT_PROC_BASE + 8U),
+		jdi_read_register(core_idx, NPT_PROC_BASE + 0xcU));
 }
 
 static void SwapByte(Uint8* data, Uint32 len)

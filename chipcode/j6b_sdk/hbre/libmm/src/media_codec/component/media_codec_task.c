@@ -20,10 +20,30 @@ MCAppType MCTaskGetAppType(media_codec_id_t codec_id)
 	case MEDIA_CODEC_ID_H265:
 		type = MC_APP_VIDEO;
 		break;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H264_HW1:
+	case MEDIA_CODEC_ID_H265_HW1:
+		type = MC_APP_VIDEO_HW1;
+		break;
+	case MEDIA_CODEC_ID_H264_HW2:
+	case MEDIA_CODEC_ID_H265_HW2:
+		type = MC_APP_VIDEO_HW2;
+		break;
+#endif
 	case MEDIA_CODEC_ID_MJPEG:
 	case MEDIA_CODEC_ID_JPEG:
 		type = MC_APP_JPEG;
 		break;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_MJPEG_HW1:
+	case MEDIA_CODEC_ID_JPEG_HW1:
+		type = MC_APP_JPEG_HW1;
+		break;
+	case MEDIA_CODEC_ID_MJPEG_HW2:
+	case MEDIA_CODEC_ID_JPEG_HW2:
+		type = MC_APP_JPEG_HW2;
+		break;
+#endif
 	case MEDIA_CODEC_ID_AAC:
 	case MEDIA_CODEC_ID_FLAC:
 	case MEDIA_CODEC_ID_PCM_MULAW:
@@ -65,7 +85,56 @@ MCAppType MCTaskGetAppType(media_codec_id_t codec_id)
 	return type;
 }
 
-static Int32 init_task_internal(MCTaskContext * task, MCAppType type, int32_t *id)
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+MCAppType MCTaskGetAppTypeBase(media_codec_id_t codec_id)
+{
+	MCAppType type;
+	type = MCTaskGetAppType(codec_id);
+	//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
+	if ((type == MC_APP_VIDEO_HW1) || (type == MC_APP_VIDEO_HW2)) {
+		type = MC_APP_VIDEO;
+	} else if ((type == MC_APP_JPEG_HW1) || (type == MC_APP_JPEG_HW2)) {
+		type = MC_APP_JPEG;
+	}
+	return type;
+}
+
+media_codec_id_t MCTaskGetCodecTypeBase(media_codec_id_t codec_id)
+{
+	media_codec_id_t ret = codec_id;
+	//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
+	if (mc_video_get_h26x_base_type(codec_id) == MEDIA_CODEC_ID_H264) {
+		ret = MEDIA_CODEC_ID_H264;
+	} else if (mc_video_get_h26x_base_type(codec_id) == MEDIA_CODEC_ID_H265) {
+		ret = MEDIA_CODEC_ID_H265;
+	} else if (mc_video_get_jpeg_base_type(codec_id) == MEDIA_CODEC_ID_MJPEG) {
+		ret = MEDIA_CODEC_ID_MJPEG;
+	} else if (mc_video_get_jpeg_base_type(codec_id) == MEDIA_CODEC_ID_JPEG) {
+		ret = MEDIA_CODEC_ID_JPEG;
+	}
+	return ret;
+}
+
+int32_t MCTaskGetCoreIdxFromCodecId(media_codec_id_t codec_id)
+{
+	int32_t coreIdx = DEFAULT_CORE_IDX;
+	//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
+	if ((codec_id == MEDIA_CODEC_ID_H264_HW1) ||
+		(codec_id == MEDIA_CODEC_ID_H265_HW1) ||
+		(codec_id == MEDIA_CODEC_ID_MJPEG_HW1) ||
+		(codec_id == MEDIA_CODEC_ID_JPEG_HW1)) {
+		coreIdx = 1;
+	} else if ((codec_id == MEDIA_CODEC_ID_H264_HW2) ||
+		(codec_id == MEDIA_CODEC_ID_H265_HW2) ||
+		(codec_id == MEDIA_CODEC_ID_MJPEG_HW2) ||
+		(codec_id == MEDIA_CODEC_ID_JPEG_HW2)) {
+		coreIdx = 2;
+	}
+	return coreIdx;
+}
+#endif
+
+static Int32 init_task_internal(MCTaskContext * task, int32_t *id)
 {
 	RetCode ret = RETCODE_SUCCESS;
 	JpgRet jpgRet = JPG_RET_SUCCESS;
@@ -75,12 +144,12 @@ static Int32 init_task_internal(MCTaskContext * task, MCAppType type, int32_t *i
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	*id = -1;
-	switch (type) {
+	switch (task->type) {
 	case MC_APP_VIDEO:
 		ret = VPU_AllocateInstId((uint32_t)task->coreIdx, id);
 		break;
 	case MC_APP_JPEG:
-		jpgRet = JPU_AllocateInstId(id);
+		jpgRet = JPU_AllocateInstId((uint32_t)task->coreIdx, id);
 		break;
 	case MC_APP_AUDIO:
 		// here just set the id to 0, codec app will alocate the id again.
@@ -99,7 +168,7 @@ static Int32 init_task_internal(MCTaskContext * task, MCAppType type, int32_t *i
 	return 0;
 }
 
-static Int32 deinit_task_internal(MCTaskContext * task, MCAppType type, int32_t id)
+static Int32 deinit_task_internal(MCTaskContext * task, int32_t id)
 {
 	RetCode ret = RETCODE_SUCCESS;
 	JpgRet jpgRet = JPG_RET_SUCCESS;
@@ -109,12 +178,12 @@ static Int32 deinit_task_internal(MCTaskContext * task, MCAppType type, int32_t 
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
-	switch (type) {
+	switch (task->type) {
 	case MC_APP_VIDEO:
 		ret = VPU_FreeInstId((uint32_t)task->coreIdx, id);
 		break;
 	case MC_APP_JPEG:
-		jpgRet = JPU_FreeInstId(id);
+		jpgRet = JPU_FreeInstId((uint32_t)task->coreIdx, id);
 		break;
 	case MC_APP_AUDIO:
 		ret = RETCODE_SUCCESS;
@@ -142,7 +211,7 @@ static Int32 stop_task_component(MCTaskContext * task)
 		VLOG(ERR, "%s <%s:%d> Invalid NULL task.\n", FILE_TAG, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
-	VLOG(INFO, "%s%02d Stop task components.\n", FILE_TAG, task->instIdx);
+	VLOG(INFO, "%s[core%02d]%02d Stop task components.\n", FILE_TAG, task->coreIdx, task->instIdx);
 
 	for (i = 0; i < task->numComponents; i++) {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -166,15 +235,15 @@ static Int32 wait_task_component_quit(MCTaskContext * task)
 		VLOG(ERR, "%s <%s:%d> Invalid NULL task.\n", FILE_TAG, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
-	VLOG(INFO, "%s%02d Wait task components quitting.\n", FILE_TAG, task->instIdx);
+	VLOG(INFO, "%s[core%02d]%02d Wait task components quitting.\n", FILE_TAG, task->coreIdx, task->instIdx);
 
 	for (i = 0; i < task->numComponents; i++) {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 		com = (ComponentImpl *) task->componentList[i];
 		if ((com != NULL) && (com->thread != NULL)) {
 			while (ComponentWait(com) != 0) {
-				VLOG(INFO, "%s%02d Waiting for component(%s)stopping.\n",
-					FILE_TAG, task->instIdx, com->name);
+				VLOG(INFO, "%s[core%02d]%02d Waiting for component(%s)stopping.\n",
+					FILE_TAG, task->coreIdx, task->instIdx, com->name);
 				ComponentStop(com);	// stop again
 			};
 		}
@@ -198,14 +267,14 @@ static Int32 wait_task_component_quit(MCTaskContext * task)
 	for (i = 0; i < task->numComponents; i++) {
 		ComponentRelease(QuitComList[i]);
 		ComponentDestroy(QuitComList[i], NULL);
-		VLOG(INFO, "%s%02d Destroy task component(component number = %d).\n",
-			FILE_TAG, task->instIdx, i);
+		VLOG(INFO, "%s[core%02d]%02d Destroy task component(component number = %d).\n",
+			FILE_TAG, task->coreIdx, task->instIdx, i);
 	}
 	for (i = 0; i < task->numComponents; i++) {
 		task->componentList[i] = NULL;
 	}
-	VLOG(INFO, "%s%02d Quit task components(total component count = %d).\n",
-		FILE_TAG, task->instIdx, task->numComponents);
+	VLOG(INFO, "%s[core%02d]%02d Quit task components(total component count = %d).\n",
+		FILE_TAG, task->coreIdx, task->instIdx, task->numComponents);
 	task->numComponents = 0;
 
 	return ret;
@@ -356,7 +425,7 @@ inline static void MCTaskDestroy(MCTaskContext * task)
 	pthread_cond_destroy(&ctx->dynamicParamsConfiguredCond);
 	pthread_condattr_destroy(&ctx->cond_attr);
 
-	deinit_task_internal(task, ctx->type, ctx->instIdx);
+	deinit_task_internal(task, ctx->instIdx);
 
 	osal_memset(ctx, 0x00, (Int32)sizeof(MCTaskContext));
 	osal_free(ctx);
@@ -372,8 +441,8 @@ void MCTaskDecRef(MCTaskContext * task)
 	} else {
 		int32_t ref_count = (int32_t)__sync_sub_and_fetch(&task->refCount, 1);
 		if (ref_count == 0) {
-			VLOG(INFO, "%s%02d Task reference count is 0. Releasing task!\n",
-				FILE_TAG, task->instIdx);
+			VLOG(INFO, "%s[core%02d]%02d Task reference count is 0. Releasing task!\n",
+				FILE_TAG, task->coreIdx, task->instIdx);
 			MCTaskRelease(task);
 			MCTaskDestroy(task);
 		}
@@ -394,23 +463,24 @@ Int32 MCTaskInitLocked(MCTaskContext * task, media_codec_id_t id, BOOL encoder,
 
 	ret = mc_video_check_mc_context_init_validity((int32_t)task->product_id, id, encoder);
 	if (ret != 0) {
-		VLOG(ERR, "%s%02d Invalid context parameters to init task.\n", FILE_TAG, task->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Invalid context parameters to init task.\n", FILE_TAG, task->coreIdx, task->instIdx);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	type = MCTaskGetAppType(id);
 	if ((type <= MC_APP_NONE) || (type >= MC_APP_TYPE_TOTAL)) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid app type %d.\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__, type);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid app type %d.\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__, type);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	osal_mutex_lock(task->mutexLock);
 	if ((task->releasing == FALSE) &&
 		(task->taskState == MEDIA_CODEC_STATE_UNINITIALIZED)) {
-		ret = init_task_internal(task, type, &task->instIdx);
+		task->type = MCTaskGetAppTypeBase(id);
+		task->coreIdx = MCTaskGetCoreIdxFromCodecId(id);
+		ret = init_task_internal(task, &task->instIdx);
 		if (ret == 0) {
-			task->type = type;
 			task->id = id;
 			task->key = key;
 			task->isEncoder = encoder;
@@ -423,8 +493,8 @@ Int32 MCTaskInitLocked(MCTaskContext * task, media_codec_id_t id, BOOL encoder,
 			osal_mutex_unlock(task->stateLock);
 		}
 	} else {
-		VLOG(ERR, "%s%02d Unable to initialize task for task state"
-			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->instIdx,
+		VLOG(ERR, "%s[core%02d]%02d Unable to initialize task for task state"
+			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->coreIdx, task->instIdx,
 			task->releasing, task->taskState);
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 	}
@@ -466,12 +536,12 @@ static Int32 MCTaskAddComp(MCTaskContext * task, Component component)
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (component == NULL) {
-		VLOG(ERR, "%s%02d NULL component isn't allowed!\n", FILE_TAG, task->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d NULL component isn't allowed!\n", FILE_TAG, task->coreIdx, task->instIdx);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	if (ctx->numComponents == MAX_COMPONENTS_IN_TASK) {
-		VLOG(ERR, "%s%02d Task has full components!\n", FILE_TAG, task->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Task has full components!\n", FILE_TAG, task->coreIdx, task->instIdx);
 		return HB_MEDIA_ERR_UNKNOWN;
 	}
 
@@ -479,8 +549,8 @@ static Int32 MCTaskAddComp(MCTaskContext * task, Component component)
 	ctx->componentList[num] = (void *)component;
 	num++;
 	ctx->numComponents = num;
-	VLOG(INFO, "%s%02d Add task component(component number = %d)\n",
-		FILE_TAG, task->instIdx, ctx->numComponents);
+	VLOG(INFO, "%s[core%02d]%02d Add task component(component number = %d)\n",
+		FILE_TAG, task->coreIdx, task->instIdx, ctx->numComponents);
 
 	return 0;
 }
@@ -497,6 +567,9 @@ static void set_internal_video_ctx(MCTaskContext * task,
 	if (task->isEncoder == TRUE) {
 		VideoEncConfig *config = &task->config.videoEncConfig;
 		vpu_ctx->context = config->codec_ctx;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		vpu_ctx->context.codec_id = MCTaskGetCodecTypeBase(task->id);
+#endif
 		vpu_ctx->ref_mode = config->ref_mode;
 		vpu_ctx->intra_refr = config->intra_refr;
 		vpu_ctx->rc_params = config->rc_params;
@@ -534,6 +607,9 @@ static void set_internal_jpeg_ctx(MCTaskContext * task,
 	if (task->isEncoder == TRUE) {
 		JpgEncConfig *config = &task->config.jpgEncConfig;
 		jpu_ctx->context = config->codec_ctx;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		jpu_ctx->context.codec_id = MCTaskGetCodecTypeBase(task->id);
+#endif
 		jpu_ctx->jpeg_params = config->jpeg_params;
 		jpu_ctx->mjpeg_params = config->mjpeg_params;
 		jpu_ctx->rc_params = config->rc_params;
@@ -620,7 +696,7 @@ static Int32 setup_task_component(MCTaskContext * task,
 		}
 		if (ret == 0) {
 			set_internal_jpeg_ctx(task, &jpu_ctx);
-			JPU_SetMCCtxInfo(task->instIdx, &jpu_ctx);
+			JPU_SetMCCtxInfo((Uint32)task->coreIdx, task->instIdx, &jpu_ctx);
 		}
 		break;
 	}
@@ -661,7 +737,7 @@ static Int32 setup_task_component(MCTaskContext * task,
 		(MCTaskAddComp(task, process_comp) != 0) ||
 		(MCTaskAddComp(task, output_comp) != 0)) {
 		ret = ret != 0 ? ret : HB_MEDIA_ERR_CODEC_NOT_FOUND;
-		VLOG(ERR, "%s%02d Fail to create task component.\n", FILE_TAG, task->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Fail to create task component.\n", FILE_TAG, task->coreIdx, task->instIdx);
 		if (input_comp != NULL) {
 			ComponentRelease(input_comp);
 		}
@@ -689,7 +765,7 @@ static Int32 setup_task_component(MCTaskContext * task,
 				ComponentSetupInternalTunnel(task->componentList[i], task->instIdx);
 			}
 			task->componentsConnected = TRUE;
-			VLOG(INFO, "%s%02d Setup component tunnel.\n", FILE_TAG, task->instIdx);
+			VLOG(INFO, "%s[core%02d]%02d Setup component tunnel.\n", FILE_TAG, task->coreIdx, task->instIdx);
 			// TODO fix this
 			// set the audio frame size
 			if (context->codec_id <= MEDIA_CODEC_ID_CELT &&
@@ -723,9 +799,19 @@ static Int32 setup_task_component_listener(MCTaskContext * task,
 	case MEDIA_CODEC_ID_H265:
 	case MEDIA_CODEC_ID_MJPEG:
 	case MEDIA_CODEC_ID_JPEG:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H264_HW1:
+	case MEDIA_CODEC_ID_H264_HW2:
+	case MEDIA_CODEC_ID_H265_HW1:
+	case MEDIA_CODEC_ID_H265_HW2:
+	case MEDIA_CODEC_ID_MJPEG_HW1:
+	case MEDIA_CODEC_ID_MJPEG_HW2:
+	case MEDIA_CODEC_ID_JPEG_HW1:
+	case MEDIA_CODEC_ID_JPEG_HW2:
+#endif
 		if (task->isEncoder) {
-			if ((context->codec_id == MEDIA_CODEC_ID_H264) ||
-				(context->codec_id == MEDIA_CODEC_ID_H265)) {
+			if ((MCTaskGetCodecTypeBase(context->codec_id) == MEDIA_CODEC_ID_H264) ||
+				(MCTaskGetCodecTypeBase(context->codec_id) == MEDIA_CODEC_ID_H265)) {
 				task->config.videoEncConfig.performance = FALSE;
 				task->config.videoEncConfig.bandwidth = 0U;
 				task->config.videoEncConfig.pfClock = VPU_HARDWARE_FREQUENCY;
@@ -739,8 +825,8 @@ static Int32 setup_task_component_listener(MCTaskContext * task,
 				listenContext = &task->jpgEncLsnCtx;
 			}
 		} else {
-			if ((context->codec_id == MEDIA_CODEC_ID_H264) ||
-				(context->codec_id == MEDIA_CODEC_ID_H265)) {
+			if ((MCTaskGetCodecTypeBase(context->codec_id) == MEDIA_CODEC_ID_H264) ||
+				(MCTaskGetCodecTypeBase(context->codec_id) == MEDIA_CODEC_ID_H265)) {
 				task->config.videoDecConfig.performance = FALSE;
 				task->config.videoDecConfig.bandwidth = 0U;
 				task->config.videoDecConfig.pfClock = VPU_HARDWARE_FREQUENCY;
@@ -805,7 +891,7 @@ Int32 MCTaskConfigureLocked(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (context == NULL) {
-		VLOG(ERR, "%s%02d Invalid NULL context!\n", FILE_TAG, task->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Invalid NULL context!\n", FILE_TAG, task->coreIdx, task->instIdx);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -822,15 +908,15 @@ Int32 MCTaskConfigureLocked(MCTaskContext * task,
 				if (task->taskState != MEDIA_CODEC_STATE_ERROR) {
 					task->taskState = MEDIA_CODEC_STATE_CONFIGURED;
 				} else {
-					VLOG(ERR, "%s%02d Unable to configure task for task state"
-						"(taskState=%d).\n", FILE_TAG, task->instIdx, task->taskState);
+					VLOG(ERR, "%s[core%02d]%02d Unable to configure task for task state"
+						"(taskState=%d).\n", FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 					ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 				}
 				osal_mutex_unlock(task->stateLock);
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to configure task for task state"
-				"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->instIdx,
+			VLOG(ERR, "%s[core%02d]%02d Unable to configure task for task state"
+				"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->coreIdx, task->instIdx,
 				task->releasing, task->taskState);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
@@ -852,22 +938,22 @@ Int32 MCTaskRegisterListernerLocked(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (context == NULL) {
-		VLOG(ERR, "%s%02d Invalid NULL context!\n", FILE_TAG, task->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Invalid NULL context!\n", FILE_TAG, task->coreIdx, task->instIdx);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	if ((userCallback == NULL) || (userdata == NULL)) {
-		VLOG(ERR, "%s%02d Invalid user callback data(userCallback=%p, userdata=%p).\n",
-			FILE_TAG, task->instIdx, userCallback, userdata);
+		VLOG(ERR, "%s[core%02d]%02d Invalid user callback data(userCallback=%p, userdata=%p).\n",
+			FILE_TAG, task->coreIdx, task->instIdx, userCallback, userdata);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	if ((userCallback->on_input_buffer_available == NULL) ||
 		(userCallback->on_output_buffer_available == NULL) ||
 		(userCallback->on_media_codec_message == NULL)) {
-		VLOG(ERR, "%s%02d Invalid user callback function(on_input_buffer_available=%p, "
+		VLOG(ERR, "%s[core%02d]%02d Invalid user callback function(on_input_buffer_available=%p, "
 			"on_output_buffer_available=%p, on_media_codec_message=%p).\n",
-			FILE_TAG, task->instIdx, userCallback->on_input_buffer_available,
+			FILE_TAG, task->coreIdx, task->instIdx, userCallback->on_input_buffer_available,
 			userCallback->on_output_buffer_available,
 			userCallback->on_media_codec_message);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
@@ -879,8 +965,8 @@ Int32 MCTaskRegisterListernerLocked(MCTaskContext * task,
 		task->userCallback = *userCallback;
 		task->userdata = userdata;
 	} else {
-		VLOG(ERR, "%s%02d Unable to register listener for task state"
-			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->instIdx,
+		VLOG(ERR, "%s[core%02d]%02d Unable to register listener for task state"
+			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->coreIdx, task->instIdx,
 			task->releasing, task->taskState);
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 	}
@@ -901,19 +987,19 @@ Int32 MCTaskRegisterVLCBufListernerLocked(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (context == NULL) {
-		VLOG(ERR, "%s%02d Invalid NULL context!\n", FILE_TAG, task->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Invalid NULL context!\n", FILE_TAG, task->coreIdx, task->instIdx);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	if ((userCallback == NULL) || (userdata == NULL)) {
-		VLOG(ERR, "%s%02d Invalid user callback data(userCallback=%p, userdata=%p).\n",
-			FILE_TAG, task->instIdx, userCallback, userdata);
+		VLOG(ERR, "%s[core%02d]%02d Invalid user callback data(userCallback=%p, userdata=%p).\n",
+			FILE_TAG, task->coreIdx, task->instIdx, userCallback, userdata);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	if (userCallback->on_vlc_buffer_message == NULL) {
-		VLOG(ERR, "%s%02d Invalid user callback function(on_vlc_buffer_message=%p).\n",
-			FILE_TAG, task->instIdx, userCallback->on_vlc_buffer_message);
+		VLOG(ERR, "%s[core%02d]%02d Invalid user callback function(on_vlc_buffer_message=%p).\n",
+			FILE_TAG, task->coreIdx, task->instIdx, userCallback->on_vlc_buffer_message);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -923,8 +1009,8 @@ Int32 MCTaskRegisterVLCBufListernerLocked(MCTaskContext * task,
 		task->vlcBufCallback = *userCallback;
 		task->vlcUserdata = userdata;
 	} else {
-		VLOG(ERR, "%s%02d Unable to register VLCBuf listener for task state"
-			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->instIdx,
+		VLOG(ERR, "%s[core%02d]%02d Unable to register VLCBuf listener for task state"
+			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->coreIdx, task->instIdx,
 			task->releasing, task->taskState);
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 	}
@@ -949,21 +1035,21 @@ static Int32 set_thread_priority(MCTaskContext * task, ComponentImpl *com)
 	}
 	ret = pthread_setschedparam(*(pthread_t *)com->thread, policy, &param);
 	if(ret == 0) {
-		VLOG(INFO, "%s%02d Thread(%lu)dynamic set policy=%d prio = %d. \n",
-			FILE_TAG, task->instIdx,
+		VLOG(INFO, "%s[core%02d]%02d Thread(%lu)dynamic set policy=%d prio = %d. \n",
+			FILE_TAG, task->coreIdx, task->instIdx,
 			*(pthread_t *)com->thread, policy, param.sched_priority);
 	} else {
-		VLOG(INFO, "%s%02d Thread(%lu)pthread_setschedparam failed.\n",
-			FILE_TAG, task->instIdx, *(pthread_t *)com->thread);
+		VLOG(INFO, "%s[core%02d]%02d Thread(%lu)pthread_setschedparam failed.\n",
+			FILE_TAG, task->coreIdx, task->instIdx, *(pthread_t *)com->thread);
 	}
 	ret = pthread_getschedparam(*(pthread_t*)com->thread, &policy, &param);
 	if(ret == 0) {
-		VLOG(INFO, "%s%02d Thread(%lu) policy=%d prio=%d. \n",
-			FILE_TAG, task->instIdx,
+		VLOG(INFO, "%s[core%02d]%02d Thread(%lu) policy=%d prio=%d. \n",
+			FILE_TAG, task->coreIdx, task->instIdx,
 			*(pthread_t *)com->thread, policy, param.sched_priority);
 	} else {
-		VLOG(INFO, "%s%02d Thread(%lu)pthread_getschedparam failed.\n",
-		FILE_TAG, task->instIdx,
+		VLOG(INFO, "%s[core%02d]%02d Thread(%lu)pthread_getschedparam failed.\n",
+		FILE_TAG, task->coreIdx, task->instIdx,
 		*(pthread_t *)com->thread);
 	}
 
@@ -1004,7 +1090,7 @@ Int32 MCTaskStartLocked(MCTaskContext * task,
 					ComponentSetupInternalTunnel(task->componentList[i], task->instIdx);
 				}
 				task->componentsConnected = TRUE;
-				VLOG(INFO, "%s%02d Setup component tunnel again.\n", FILE_TAG, task->instIdx);
+				VLOG(INFO, "%s[core%02d]%02d Setup component tunnel again.\n", FILE_TAG, task->coreIdx, task->instIdx);
 			}
 		}
 
@@ -1036,8 +1122,8 @@ Int32 MCTaskStartLocked(MCTaskContext * task,
 						(com->type == CNM_COMPONENT_TYPE_FILTER))) {
 						if (ComponentSetParameter(NULL, com, SET_PARAM_RECEIVE_NUMBER_PARAMS,
 							(void *)&receiveNum) != CNM_COMPONENT_PARAM_SUCCESS) {
-							VLOG(INFO, "%s%02d Fail to set receive number!\n",
-								FILE_TAG, task->instIdx);
+							VLOG(INFO, "%s[core%02d]%02d Fail to set receive number!\n",
+								FILE_TAG, task->coreIdx, task->instIdx);
 						}
 					}
 					if (ComponentExecute(com) == COMPONENT_STATE_TERMINATED) {
@@ -1088,15 +1174,15 @@ Int32 MCTaskStartLocked(MCTaskContext * task,
 			if (task->taskState != MEDIA_CODEC_STATE_ERROR) {
 				task->taskState = MEDIA_CODEC_STATE_STARTED;
 			} else {
-				VLOG(ERR, "%s%02d Unable to start task for task state"
-					"(taskState=%d).\n", FILE_TAG, task->instIdx, task->taskState);
+				VLOG(ERR, "%s[core%02d]%02d Unable to start task for task state"
+					"(taskState=%d).\n", FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 				ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 			}
 			osal_mutex_unlock(task->stateLock);
 		}
 	} else {
-		VLOG(ERR, "%s%02d Unable to start task for task state"
-			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->instIdx,
+		VLOG(ERR, "%s[core%02d]%02d Unable to start task for task state"
+			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->coreIdx, task->instIdx,
 			task->releasing, task->taskState);
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 	}
@@ -1137,8 +1223,8 @@ Int32 MCTaskStopLocked(MCTaskContext * task)
 			osal_mutex_unlock(task->stateLock);
 		}
 	} else {
-		VLOG(ERR, "%s%02d Unable to stop task for task state"
-			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->instIdx,
+		VLOG(ERR, "%s[core%02d]%02d Unable to stop task for task state"
+			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->coreIdx, task->instIdx,
 			task->releasing, task->taskState);
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 	}
@@ -1176,15 +1262,15 @@ Int32 MCTaskPauseLocked(MCTaskContext * task)
 			if (task->taskState != MEDIA_CODEC_STATE_ERROR) {
 				task->taskState = MEDIA_CODEC_STATE_PAUSED;
 			} else {
-				VLOG(ERR, "%s%02d Unable to pause task for task state"
-					"(taskState=%d).\n", FILE_TAG, task->instIdx, task->taskState);
+				VLOG(ERR, "%s[core%02d]%02d Unable to pause task for task state"
+					"(taskState=%d).\n", FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 				ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 			}
 			osal_mutex_unlock(task->stateLock);
 		}
 	} else {
-		VLOG(ERR, "%s%02d Unable to pause task for task state"
-			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->instIdx,
+		VLOG(ERR, "%s[core%02d]%02d Unable to pause task for task state"
+			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->coreIdx, task->instIdx,
 			task->releasing, task->taskState);
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 	}
@@ -1203,7 +1289,7 @@ static Int32 flush_task_component(MCTaskContext * task)
 		VLOG(ERR, "%s <%s:%d> Invalid NULL task.\n", FILE_TAG, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
-	VLOG(INFO, "%s%02d Flush task components.\n", FILE_TAG, task->instIdx);
+	VLOG(INFO, "%s[core%02d]%02d Flush task components.\n", FILE_TAG, task->coreIdx, task->instIdx);
 	for (i = 0; i < task->numComponents; i++) {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 		com = (ComponentImpl *) task->componentList[i];
@@ -1252,15 +1338,15 @@ Int32 MCTaskFlushLocked(MCTaskContext * task)
 			if (task->taskState != MEDIA_CODEC_STATE_ERROR) {
 				task->taskState = MEDIA_CODEC_STATE_STARTED;
 			} else {
-				VLOG(ERR, "%s%02d Unable to flush task for task state"
-					"(taskState=%d).\n", FILE_TAG, task->instIdx, task->taskState);
+				VLOG(ERR, "%s[core%02d]%02d Unable to flush task for task state"
+					"(taskState=%d).\n", FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 				ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 			}
 			osal_mutex_unlock(task->stateLock);
 		}
 	} else {
-		VLOG(ERR, "%s%02d Unable to flush task for task state"
-			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->instIdx,
+		VLOG(ERR, "%s[core%02d]%02d Unable to flush task for task state"
+			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->coreIdx, task->instIdx,
 			task->releasing, task->taskState);
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 	}
@@ -1302,7 +1388,7 @@ Int32 MCTaskGetStateLocked(MCTaskContext * task,
 	}
 
 	if (state == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL state.\n", FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL state.\n", FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -1335,17 +1421,17 @@ static Int32 get_internal_status(MCTaskContext * task,
 		} else if (comp->type == CNM_COMPONENT_TYPE_SINK) {
 			output_comp = comp;
 		} else {
-			VLOG(INFO, "%s%02d Invalid component type %d.\n", FILE_TAG, task->instIdx, comp->type);
+			VLOG(INFO, "%s[core%02d]%02d Invalid component type %d.\n", FILE_TAG, task->coreIdx, task->instIdx, comp->type);
 			return HB_MEDIA_ERR_UNKNOWN;
 		}
 	}
 	if ((input_comp == NULL) || (process_comp == NULL) || (output_comp == NULL)) {
-		VLOG(INFO, "%s%02d Can't find enough components.\n", FILE_TAG, task->instIdx);
+		VLOG(INFO, "%s[core%02d]%02d Can't find enough components.\n", FILE_TAG, task->coreIdx, task->instIdx);
 		return ret;
 	}
 	ComponentGetStatus(input_comp, process_comp, output_comp, status);
-	if ((context->codec_id == MEDIA_CODEC_ID_H264) ||
-		(context->codec_id == MEDIA_CODEC_ID_H265)) {
+	if ((MCTaskGetCodecTypeBase(context->codec_id) == MEDIA_CODEC_ID_H264) ||
+		(MCTaskGetCodecTypeBase(context->codec_id) == MEDIA_CODEC_ID_H265)) {
 		if (context->encoder) {
 			VideoEncConfig *config = &(task->config.videoEncConfig);
 			Int32 expect_recv_num, left_recv_num, left_enc_num;
@@ -1380,7 +1466,7 @@ Int32 MCTaskGetStatusLocked(MCTaskContext * task,
 	}
 
 	if (status == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL status.\n", FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL status.\n", FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -1395,8 +1481,8 @@ Int32 MCTaskGetStatusLocked(MCTaskContext * task,
 			ret = HB_MEDIA_ERR_UNKNOWN;
 		}
 	} else {
-		VLOG(ERR, "%s%02d Unable to get state for task state"
-			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->instIdx,
+		VLOG(ERR, "%s[core%02d]%02d Unable to get state for task state"
+			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->coreIdx, task->instIdx,
 			task->releasing, task->taskState);
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 	}
@@ -1422,7 +1508,7 @@ Int32 MCTaskDequeueInputBufferLocked(MCTaskContext * task,
 	}
 
 	if (buffer == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL buffer.\n", FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL buffer.\n", FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -1438,7 +1524,7 @@ Int32 MCTaskDequeueInputBufferLocked(MCTaskContext * task,
 				break;
 		}
 		if (filterCompIndex == task->numComponents) {
-			VLOG(ERR, "%s%02d Fail to find input component.\n", FILE_TAG, task->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d Fail to find input component.\n", FILE_TAG, task->coreIdx, task->instIdx);
 			osal_mutex_unlock(task->mutexLock);
 			return HB_MEDIA_ERR_INVALID_INSTANCE;
 		}
@@ -1479,17 +1565,17 @@ Int32 MCTaskDequeueInputBufferLocked(MCTaskContext * task,
 			if (task->taskState == MEDIA_CODEC_STATE_ERROR) {
 				ret = task->error;
 			} else if ((comp == NULL) || (comp->terminate != FALSE)) {
-				VLOG(ERR, "%s%02d %s The component(%s) has been terminated!\n",
-					FILE_TAG, task->instIdx, __FUNCTION__, comp != NULL ? comp->name : NULL);
+				VLOG(ERR, "%s[core%02d]%02d %s The component(%s) has been terminated!\n",
+					FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, comp != NULL ? comp->name : NULL);
 				ret = HB_MEDIA_ERR_UNKNOWN;
 			} else if (timeout != 0) {
-				VLOG(TRACE, "%s%02d <%s:%d> timeout, buffer status: curIn=%d, curOut=%d\n",
-						FILE_TAG, task->instIdx, __FUNCTION__, __LINE__,
+				VLOG(TRACE, "%s[core%02d]%02d <%s:%d> timeout, buffer status: curIn=%d, curOut=%d\n",
+						FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__,
 						task->status.cur_input_buf_cnt, task->status.cur_output_buf_cnt);
 				ret = HB_MEDIA_ERR_WAIT_TIMEOUT;
 			} else {
-				VLOG(ERR, "%s%02d Component %s isn't ready! Please wait for a moment.\n",
-					FILE_TAG, task->instIdx, comp->name);
+				VLOG(ERR, "%s[core%02d]%02d Component %s isn't ready! Please wait for a moment.\n",
+					FILE_TAG, task->coreIdx, task->instIdx, comp->name);
 				ret = HB_MEDIA_ERR_UNKNOWN;
 			}
 		} else {
@@ -1497,10 +1583,10 @@ Int32 MCTaskDequeueInputBufferLocked(MCTaskContext * task,
 		}
 	} else {
 		if (task->userCallback.on_input_buffer_available != NULL) {
-			VLOG(ERR, "%s%02d It's permitted in async mode.\n", FILE_TAG, task->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d It's permitted in async mode.\n", FILE_TAG, task->coreIdx, task->instIdx);
 		} else {
-			VLOG(ERR, "%s%02d It's not allowd to do this operation. "
-				"Please check the task state %d.\n", FILE_TAG, task->instIdx, task->taskState);
+			VLOG(ERR, "%s[core%02d]%02d It's not allowd to do this operation. "
+				"Please check the task state %d.\n", FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 		}
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		if (task->taskState == MEDIA_CODEC_STATE_ERROR) {
@@ -1528,7 +1614,7 @@ Int32 MCTaskQueueInputBufferLocked(MCTaskContext * task,
 	}
 
 	if (buffer == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL buffer.\n", FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL buffer.\n", FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -1543,7 +1629,7 @@ Int32 MCTaskQueueInputBufferLocked(MCTaskContext * task,
 				break;
 		}
 		if (i == task->numComponents) {
-			VLOG(ERR, "%s%02d Fail to find input component.\n", FILE_TAG, task->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d Fail to find input component.\n", FILE_TAG, task->coreIdx, task->instIdx);
 			osal_mutex_unlock(task->mutexLock);
 			return HB_MEDIA_ERR_INVALID_INSTANCE;
 		}
@@ -1563,15 +1649,15 @@ Int32 MCTaskQueueInputBufferLocked(MCTaskContext * task,
 		if (result == 0) {
 			ret = 0;
 		} else {
-			VLOG(ERR, "%s%02d Fail to queue input buffer!\n", FILE_TAG, task->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d Fail to queue input buffer!\n", FILE_TAG, task->coreIdx, task->instIdx);
 			ret = HB_MEDIA_ERR_UNKNOWN;
 		}
 	} else {
 		if (task->userCallback.on_input_buffer_available != NULL) {
-			VLOG(ERR, "%s%02d It's permitted in async mode.\n", FILE_TAG, task->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d It's permitted in async mode.\n", FILE_TAG, task->coreIdx, task->instIdx);
 		} else {
-			VLOG(ERR, "%s%02d It's not allowd to do this operation. "
-				"Please check the task state %d.\n", FILE_TAG, task->instIdx, task->taskState);
+			VLOG(ERR, "%s[core%02d]%02d It's not allowd to do this operation. "
+				"Please check the task state %d.\n", FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 		}
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		if (task->taskState == MEDIA_CODEC_STATE_ERROR) {
@@ -1602,7 +1688,7 @@ Int32 MCTaskDequeueOutputBufferLocked(MCTaskContext * task,
 	}
 
 	if (buffer == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL buffer.\n", FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL buffer.\n", FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -1618,7 +1704,7 @@ Int32 MCTaskDequeueOutputBufferLocked(MCTaskContext * task,
 				break;
 		}
 		if (filterCompIndex == task->numComponents) {
-			VLOG(ERR, "%s%02d Fail to find output component.\n", FILE_TAG, task->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d Fail to find output component.\n", FILE_TAG, task->coreIdx, task->instIdx);
 			osal_mutex_unlock(task->mutexLock);
 			return HB_MEDIA_ERR_INVALID_INSTANCE;
 		}
@@ -1659,17 +1745,17 @@ Int32 MCTaskDequeueOutputBufferLocked(MCTaskContext * task,
 			if (task->taskState == MEDIA_CODEC_STATE_ERROR) {
 				ret = task->error;
 			} else if ((comp == NULL) || (comp->terminate != FALSE)) {
-				VLOG(ERR, "%s%02d %s The component(%s) has been terminated!\n",
-					FILE_TAG, task->instIdx, __FUNCTION__, comp != NULL ? comp->name : NULL);
+				VLOG(ERR, "%s[core%02d]%02d %s The component(%s) has been terminated!\n",
+					FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, comp != NULL ? comp->name : NULL);
 				ret = HB_MEDIA_ERR_UNKNOWN;
 			} else if (timeout != 0) {
-				VLOG(TRACE, "%s%02d <%s:%d> timeout, buffer status: curIn=%d, curOut=%d\n",
-						FILE_TAG, task->instIdx, __FUNCTION__, __LINE__,
+				VLOG(TRACE, "%s[core%02d]%02d <%s:%d> timeout, buffer status: curIn=%d, curOut=%d\n",
+						FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__,
 						task->status.cur_input_buf_cnt, task->status.cur_output_buf_cnt);
 				ret = HB_MEDIA_ERR_WAIT_TIMEOUT;
 			} else {
-				VLOG(ERR, "%s%02d Component %s isn't ready! Please wait for a moment.\n",
-					FILE_TAG, task->instIdx, comp->name);
+				VLOG(ERR, "%s[core%02d]%02d Component %s isn't ready! Please wait for a moment.\n",
+					FILE_TAG, task->coreIdx, task->instIdx, comp->name);
 				ret = HB_MEDIA_ERR_UNKNOWN;
 			}
 		} else {
@@ -1677,10 +1763,10 @@ Int32 MCTaskDequeueOutputBufferLocked(MCTaskContext * task,
 		}
 	} else {
 		if (task->userCallback.on_output_buffer_available != NULL) {
-			VLOG(ERR, "%s%02d It's permitted in async mode.\n", FILE_TAG, task->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d It's permitted in async mode.\n", FILE_TAG, task->coreIdx, task->instIdx);
 		} else {
-			VLOG(ERR, "%s%02d It's not allowd to do this operation. "
-				"Please check the task state %d.\n", FILE_TAG, task->instIdx, task->taskState);
+			VLOG(ERR, "%s[core%02d]%02d It's not allowd to do this operation. "
+				"Please check the task state %d.\n", FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 		}
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		if (task->taskState == MEDIA_CODEC_STATE_ERROR) {
@@ -1707,7 +1793,7 @@ Int32 MCTaskQueueOutputBufferLocked(MCTaskContext * task,
 	}
 
 	if (buffer == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL buffer.\n", FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL buffer.\n", FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -1722,7 +1808,7 @@ Int32 MCTaskQueueOutputBufferLocked(MCTaskContext * task,
 				break;
 		}
 		if (i == task->numComponents) {
-			VLOG(ERR, "%s%02d Fail to find output component.\n", FILE_TAG, task->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d Fail to find output component.\n", FILE_TAG, task->coreIdx, task->instIdx);
 			osal_mutex_unlock(task->mutexLock);
 			return HB_MEDIA_ERR_INVALID_INSTANCE;
 		}
@@ -1745,10 +1831,10 @@ Int32 MCTaskQueueOutputBufferLocked(MCTaskContext * task,
 		}
 	} else {
 		if (task->userCallback.on_output_buffer_available != NULL) {
-			VLOG(ERR, "%s%02d It's permitted in async mode.\n", FILE_TAG, task->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d It's permitted in async mode.\n", FILE_TAG, task->coreIdx, task->instIdx);
 		} else {
-			VLOG(ERR, "%s%02d It's not allowd to do this operation. "
-				"Please check the task state %d.\n", FILE_TAG, task->instIdx, task->taskState);
+			VLOG(ERR, "%s[core%02d]%02d It's not allowd to do this operation. "
+				"Please check the task state %d.\n", FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 		}
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		if (task->taskState == MEDIA_CODEC_STATE_ERROR) {
@@ -1772,24 +1858,24 @@ Int32 MCTaskGetConfig(MCTaskContext * task, media_codec_context_t * context,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (context == NULL) {
-		VLOG(ERR, "%s%02d Invalid NULL context!\n", FILE_TAG, task->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Invalid NULL context!\n", FILE_TAG, task->coreIdx, task->instIdx);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	if ((params == NULL) || (message <= ENC_CONFIG_NONE) ||
 		(message >= ENC_CONFIG_TOTAL)) {
-		VLOG(ERR, "%s%02d Invalid params(%p) or message(%d).\n", FILE_TAG, task->instIdx, params, message);
+		VLOG(ERR, "%s[core%02d]%02d Invalid params(%p) or message(%d).\n", FILE_TAG, task->coreIdx, task->instIdx, params, message);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	if (task->isEncoder != context->encoder) {
-		VLOG(ERR, "%s%02d Context %s is changed to %s.\n", FILE_TAG, task->instIdx,
+		VLOG(ERR, "%s[core%02d]%02d Context %s is changed to %s.\n", FILE_TAG, task->coreIdx, task->instIdx,
 			task->isEncoder ? "encoder" : "decoder",
 			context->encoder ? "encoder" : "decoder");
 		return HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 	}
 	if (task->id != context->codec_id) {
-		VLOG(ERR, "%s%02d Codec id %d is changed to %d.\n", FILE_TAG, task->instIdx,
+		VLOG(ERR, "%s[core%02d]%02d Codec id %d is changed to %d.\n", FILE_TAG, task->coreIdx, task->instIdx,
 			task->id, context->codec_id);
 		return HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 	}
@@ -1858,7 +1944,7 @@ Int32 MCTaskGetConfig(MCTaskContext * task, media_codec_context_t * context,
 			}
 			break;
 		case ENC_CONFIG_SAO:
-			if (context->codec_id == MEDIA_CODEC_ID_H265) {
+			if (MCTaskGetCodecTypeBase(context->codec_id) == MEDIA_CODEC_ID_H265) {
 				if ((task->taskState == MEDIA_CODEC_STATE_INITIALIZED) &&
 					((uint32_t)task->config.videoEncConfig.configure_params_flag & (uint32_t)message) == 0U) {
 					//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -1873,7 +1959,7 @@ Int32 MCTaskGetConfig(MCTaskContext * task, media_codec_context_t * context,
 			}
 			break;
 		case ENC_CONFIG_ENTROPY:
-			if (context->codec_id == MEDIA_CODEC_ID_H264) {
+			if (MCTaskGetCodecTypeBase(context->codec_id) == MEDIA_CODEC_ID_H264) {
 				if ((task->taskState == MEDIA_CODEC_STATE_INITIALIZED) &&
 					((uint32_t)task->config.videoEncConfig.configure_params_flag & (uint32_t)message) == 0U) {
 					//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -1936,7 +2022,7 @@ Int32 MCTaskGetConfig(MCTaskContext * task, media_codec_context_t * context,
 			}
 			break;
 		case ENC_CONFIG_3DNR:
-			if (context->codec_id == MEDIA_CODEC_ID_H265) {
+			if (MCTaskGetCodecTypeBase(context->codec_id) == MEDIA_CODEC_ID_H265) {
 				if ((task->taskState == MEDIA_CODEC_STATE_INITIALIZED) &&
 					((uint32_t)task->config.videoEncConfig.configure_params_flag & (uint32_t)message) == 0U) {
 					//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -2022,8 +2108,8 @@ Int32 MCTaskGetConfig(MCTaskContext * task, media_codec_context_t * context,
 				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 				mc_video_roi_params_ex_t *roi_params_ex = params;
 				if (roi_params_ex->roi_idx >= MAX_ROI_NUMBER) {
-					VLOG(ERR, "%s%02d Invalid roi index(%d). Should be [0, %d).\n",
-						FILE_TAG, task->instIdx, roi_params_ex->roi_idx, MAX_ROI_NUMBER);
+					VLOG(ERR, "%s[core%02d]%02d Invalid roi index(%d). Should be [0, %d).\n",
+						FILE_TAG, task->coreIdx, task->instIdx, roi_params_ex->roi_idx, MAX_ROI_NUMBER);
 					ret = HB_MEDIA_ERR_INVALID_PARAMS;
 					break;
 				}
@@ -2127,8 +2213,8 @@ Int32 MCTaskGetConfig(MCTaskContext * task, media_codec_context_t * context,
 			break;
 		}
 	} else {
-		VLOG(ERR, "%s%02d Unable to get config for task state"
-			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->instIdx,
+		VLOG(ERR, "%s[core%02d]%02d Unable to get config for task state"
+			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->coreIdx, task->instIdx,
 			task->releasing, task->taskState);
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 	}
@@ -2151,23 +2237,23 @@ Int32 MCTaskSetConfig(MCTaskContext * task, media_codec_context_t * context,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (context == NULL) {
-		VLOG(ERR, "%s%02d Invalid NULL context!\n", FILE_TAG, task->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Invalid NULL context!\n", FILE_TAG, task->coreIdx, task->instIdx);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	if ((message <= ENC_CONFIG_NONE) || message >= (ENC_CONFIG_TOTAL)) {
-		VLOG(ERR, "%s%02d Invalid message(%d).\n", FILE_TAG, task->instIdx, message);
+		VLOG(ERR, "%s[core%02d]%02d Invalid message(%d).\n", FILE_TAG, task->coreIdx, task->instIdx, message);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	if (task->isEncoder != context->encoder) {
-		VLOG(ERR, "%s%02d Context %s is changed to %s.\n", FILE_TAG, task->instIdx,
+		VLOG(ERR, "%s[core%02d]%02d Context %s is changed to %s.\n", FILE_TAG, task->coreIdx, task->instIdx,
 			task->isEncoder ? "encoder" : "decoder",
 			context->encoder ? "encoder" : "decoder");
 		return HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 	}
 	if (task->id != context->codec_id) {
-		VLOG(ERR, "%s%02d Codec id %d is changed to %d.\n", FILE_TAG, task->instIdx,
+		VLOG(ERR, "%s[core%02d]%02d Codec id %d is changed to %d.\n", FILE_TAG, task->coreIdx, task->instIdx,
 			task->id, context->codec_id);
 		return HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 	}
@@ -2186,14 +2272,14 @@ Int32 MCTaskSetConfig(MCTaskContext * task, media_codec_context_t * context,
 			}
 		}
 		if (i == task->numComponents) {
-			VLOG(INFO, "%s%02d <%s:%d> Fail to find filter component.\n",
-				FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+			VLOG(INFO, "%s[core%02d]%02d <%s:%d> Fail to find filter component.\n",
+				FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 			comp = NULL;
 		}
 
 		if ((comp != NULL) && (comp->terminate == TRUE)) {
-			VLOG(ERR, "%s%02d The component %s has been teminated.\n",
-				FILE_TAG, task->instIdx, comp->name);
+			VLOG(ERR, "%s[core%02d]%02d The component %s has been teminated.\n",
+				FILE_TAG, task->coreIdx, task->instIdx, comp->name);
 			osal_mutex_unlock(task->mutexLock);
 			return HB_MEDIA_ERR_PARAMS_SET_FAILURE;
 		}
@@ -2233,7 +2319,7 @@ Int32 MCTaskSetConfig(MCTaskContext * task, media_codec_context_t * context,
 					context->codec_id);
 			break;
 		case ENC_CONFIG_SAO:
-			if (context->codec_id == MEDIA_CODEC_ID_H265) {
+			if (MCTaskGetCodecTypeBase(context->codec_id) == MEDIA_CODEC_ID_H265) {
 				ret = MCTaskSetSAOConfig(task,
 				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 						(const mc_h265_sao_params_t *)params, comp);
@@ -2242,7 +2328,7 @@ Int32 MCTaskSetConfig(MCTaskContext * task, media_codec_context_t * context,
 			}
 			break;
 		case ENC_CONFIG_ENTROPY:
-			if (context->codec_id == MEDIA_CODEC_ID_H264) {
+			if (MCTaskGetCodecTypeBase(context->codec_id) == MEDIA_CODEC_ID_H264) {
 				ret = MCTaskSetEntropyConfig(task,
 				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 						(const mc_h264_entropy_params_t *)params, comp);
@@ -2288,7 +2374,7 @@ Int32 MCTaskSetConfig(MCTaskContext * task, media_codec_context_t * context,
 					context->video_enc_params.frame_buf_count);
 			break;
 		case ENC_CONFIG_3DNR:
-			if (context->codec_id == MEDIA_CODEC_ID_H265) {
+			if (MCTaskGetCodecTypeBase(context->codec_id) == MEDIA_CODEC_ID_H265) {
 				ret = MCTaskSet3DNRConfig(task,
 				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 						(const mc_video_3dnr_enc_params_t *)params, comp);
@@ -2338,7 +2424,7 @@ Int32 MCTaskSetConfig(MCTaskContext * task, media_codec_context_t * context,
 					context->video_enc_params.height);
 			break;
 		case ENC_CONFIG_MODE_DECISION:
-			if (context->codec_id == MEDIA_CODEC_ID_H265) {
+			if (MCTaskGetCodecTypeBase(context->codec_id) == MEDIA_CODEC_ID_H265) {
 				ret = MCTaskSetModeDecisionConfig(task,
 				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 						(const mc_video_mode_decision_params_t *)params, comp);
@@ -2394,13 +2480,13 @@ Int32 MCTaskSetConfig(MCTaskContext * task, media_codec_context_t * context,
 			}
 		}
 		if (i == task->numComponents) {
-			VLOG(INFO, "%s%02d <%s:%d> Fail to find filter component.\n",
-				FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+			VLOG(INFO, "%s[core%02d]%02d <%s:%d> Fail to find filter component.\n",
+				FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 			comp = NULL;
 		}
 		if ((comp != NULL) && (comp->terminate == TRUE)) {
-			VLOG(ERR, "%s%02d The component %s has been teminated.\n",
-				FILE_TAG, task->instIdx, comp->name);
+			VLOG(ERR, "%s[core%02d]%02d The component %s has been teminated.\n",
+				FILE_TAG, task->coreIdx, task->instIdx, comp->name);
 			osal_mutex_unlock(task->mutexLock);
 			return HB_MEDIA_ERR_PARAMS_SET_FAILURE;
 		}
@@ -2459,12 +2545,12 @@ Int32 MCTaskSetConfig(MCTaskContext * task, media_codec_context_t * context,
 			task->config.jpgEncConfig.configure_params_flag = (int32_t)tmp;
 			if ((int32_t)task->taskState >= (int32_t)MEDIA_CODEC_STATE_CONFIGURED) {
 				set_internal_jpeg_ctx(task, &jpu_ctx);
-				JPU_SetMCCtxInfo(task->instIdx, &jpu_ctx);
+				JPU_SetMCCtxInfo((Uint32)task->coreIdx, task->instIdx, &jpu_ctx);
 			}
 		}
 	} else {
-		VLOG(ERR, "%s%02d Unable to set config for task state"
-			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->instIdx,
+		VLOG(ERR, "%s[core%02d]%02d Unable to set config for task state"
+			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->coreIdx, task->instIdx,
 			task->releasing, task->taskState);
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 	}
@@ -2486,8 +2572,8 @@ hb_s32 MCTaskSetLongtermRefConfig(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -2506,9 +2592,9 @@ hb_s32 MCTaskSetLongtermRefConfig(MCTaskContext * task,
 					&(task->config.videoEncConfig.ref_mode));
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to set longtermRef for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set longtermRef for task state"
 				"(taskState=%d, unchangable use_longterm=(%d->%d)).\n",
-				FILE_TAG, task->instIdx, task->taskState,
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState,
 				task->config.videoEncConfig.ref_mode.use_longterm,
 				params->use_longterm);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
@@ -2532,8 +2618,8 @@ hb_s32 MCTaskSetIntraRefreshConfig(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -2543,9 +2629,9 @@ hb_s32 MCTaskSetIntraRefreshConfig(MCTaskContext * task,
 		if ((task->taskState == MEDIA_CODEC_STATE_INITIALIZED) && (comp == NULL)) {
 			task->config.videoEncConfig.intra_refr = *params;
 		} else {
-			VLOG(ERR, "%s%02d Unable to set intraRefresh for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set intraRefresh for task state"
 				"(taskState=%d).\n",
-				FILE_TAG, task->instIdx, task->taskState);
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
 	}
@@ -2568,8 +2654,8 @@ hb_s32 MCTaskSetRateControlConfig(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -2600,9 +2686,9 @@ hb_s32 MCTaskSetRateControlConfig(MCTaskContext * task,
 					task->config.videoEncConfig.rc_params;
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to set rateControl for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set rateControl for task state"
 				"(taskState=%d, unchangable mode=(%d->%d)).\n",
-				FILE_TAG, task->instIdx, task->taskState,
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState,
 				task->config.videoEncConfig.rc_params.mode, params->mode);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
@@ -2622,13 +2708,13 @@ hb_s32 MCTaskSetTransRateConfig(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	if (task->product_id != PRODUCT_ID_420) {
-		VLOG(INFO, "%s%02d Unsupported transrate for current product.\n", FILE_TAG, task->instIdx);
+		VLOG(INFO, "%s[core%02d]%02d Unsupported transrate for current product.\n", FILE_TAG, task->coreIdx, task->instIdx);
 		return 0;
 	}
 
@@ -2649,9 +2735,9 @@ hb_s32 MCTaskSetTransRateConfig(MCTaskContext * task,
 					&(task->config.videoEncConfig.trans_rate));
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to set transrate for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set transrate for task state"
 				"(Releasing=%d, taskState=%d) and it's only for AVBR, CBR.\n",
-				FILE_TAG, task->instIdx,
+				FILE_TAG, task->coreIdx, task->instIdx,
 				task->releasing, task->taskState);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
@@ -2674,14 +2760,14 @@ hb_s32 MCTaskSetMjpegRateControlConfig(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	if (params->mode != MC_AV_RC_MODE_MJPEGFIXQP) {
-		VLOG(ERR, "%s%02d Mjpeg only support rc mode %d.\n", FILE_TAG, task->instIdx,
-			MC_AV_RC_MODE_MJPEGFIXQP);
+		VLOG(ERR, "%s[core%02d]%02d Mjpeg only support rc mode %d.\n",
+			FILE_TAG, task->coreIdx, task->instIdx, MC_AV_RC_MODE_MJPEGFIXQP);
 		ret = HB_MEDIA_ERR_INVALID_PARAMS;
 		return ret;
 	}
@@ -2710,9 +2796,9 @@ hb_s32 MCTaskSetMjpegRateControlConfig(MCTaskContext * task,
 					task->config.jpgEncConfig.rc_params;
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to set mjpeg rateControl for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set mjpeg rateControl for task state"
 				"(taskState=%d, unchangable mode=(%d->%d)).\n",
-				FILE_TAG, task->instIdx, task->taskState,
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState,
 				task->config.jpgEncConfig.rc_params.mode, params->mode);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
@@ -2733,8 +2819,8 @@ hb_s32 MCTaskSetDeblkFilterConfig(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -2753,9 +2839,9 @@ hb_s32 MCTaskSetDeblkFilterConfig(MCTaskContext * task,
 					&(task->config.videoEncConfig.deblk_filter));
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to set deblkFilter for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set deblkFilter for task state"
 				"(taskState=%d).\n",
-				FILE_TAG, task->instIdx, task->taskState);
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
 	}
@@ -2777,8 +2863,8 @@ hb_s32 MCTaskSetSAOConfig(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -2787,9 +2873,9 @@ hb_s32 MCTaskSetSAOConfig(MCTaskContext * task,
 		if ((task->taskState == MEDIA_CODEC_STATE_INITIALIZED) && (comp == NULL)) {
 			task->config.videoEncConfig.sao_params = *params;
 		} else {
-			VLOG(ERR, "%s%02d Unable to set sao for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set sao for task state"
 				"(taskState=%d).\n",
-				FILE_TAG, task->instIdx, task->taskState);
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
 	}
@@ -2810,13 +2896,13 @@ hb_s32 MCTaskSetEntropyConfig(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	if (task->product_id == PRODUCT_ID_420) {
-		VLOG(ERR, "%s%02d Unsupported entropy for current product.\n", FILE_TAG, task->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Unsupported entropy for current product.\n", FILE_TAG, task->coreIdx, task->instIdx);
 		return HB_MEDIA_ERR_UNSUPPORTED_FEATURE;
 	}
 	ret = mc_video_check_entropy_params(params);
@@ -2834,9 +2920,9 @@ hb_s32 MCTaskSetEntropyConfig(MCTaskContext * task,
 					&(task->config.videoEncConfig.entropy_params));
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to set entropy for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set entropy for task state"
 				"(taskState=%d).\n",
-				FILE_TAG, task->instIdx, task->taskState);
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
 	}
@@ -2856,8 +2942,8 @@ hb_s32 MCTaskSetVUIConfig(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -2866,8 +2952,8 @@ hb_s32 MCTaskSetVUIConfig(MCTaskContext * task,
 		if ((task->taskState == MEDIA_CODEC_STATE_INITIALIZED) && (comp == NULL)) {
 			task->config.videoEncConfig.vui_params = *params;
 		} else if (task->product_id == PRODUCT_ID_420) {
-			VLOG(ERR, "%s%02d Unsupported dynamic vui for current product.\n",
-				FILE_TAG, task->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d Unsupported dynamic vui for current product.\n",
+				FILE_TAG, task->coreIdx, task->instIdx);
 			ret = HB_MEDIA_ERR_UNSUPPORTED_FEATURE;
 		} else if (comp != NULL) {
 			if (ComponentSetParameter(NULL, comp, SET_PARAM_VUI_PARAMS,
@@ -2880,9 +2966,9 @@ hb_s32 MCTaskSetVUIConfig(MCTaskContext * task,
 					&(task->config.videoEncConfig.vui_params));
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to set vui for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set vui for task state"
 				"(taskState=%d).\n",
-				FILE_TAG, task->instIdx, task->taskState);
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
 	}
@@ -2904,15 +2990,15 @@ hb_s32 MCTaskSetVUITimingConfig(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	ret = mc_video_check_VUITiming_params(params, id);
 	if (ret == 0) {
 		if ((task->taskState == MEDIA_CODEC_STATE_INITIALIZED) && (comp == NULL)) {
-			if (id == MEDIA_CODEC_ID_H264) {
+			if (MCTaskGetCodecTypeBase(id) == MEDIA_CODEC_ID_H264) {
 				mc_video_vui_params_t *vui =
 					&task->config.videoEncConfig.vui_params;
 				mc_video_vui_timing_params_t *vuiTiming =
@@ -2937,9 +3023,9 @@ hb_s32 MCTaskSetVUITimingConfig(MCTaskContext * task,
 				(uint32_t)ENC_CONFIG_VUI_TIMING;
 			task->config.videoEncConfig.configure_params_flag = (int32_t)tmp;
 		} else {
-			VLOG(ERR, "%s%02d Unable to set vuiTiming for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set vuiTiming for task state"
 				"(taskState=%d).\n",
-				FILE_TAG, task->instIdx, task->taskState);
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
 	}
@@ -2960,8 +3046,8 @@ hb_s32 MCTaskSetSliceConfig(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -2980,9 +3066,9 @@ hb_s32 MCTaskSetSliceConfig(MCTaskContext * task,
 					&(task->config.videoEncConfig.slice_params));
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to set slice for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set slice for task state"
 				"(taskState=%d).\n",
-				FILE_TAG, task->instIdx, task->taskState);
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
 	}
@@ -3002,8 +3088,8 @@ hb_s32 MCTaskInsertUserData(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -3024,7 +3110,7 @@ hb_s32 MCTaskInsertUserData(MCTaskContext * task,
 				}
 			}
 			if (i == num) {
-				VLOG(ERR, "%s%02d User data cache(%d) is full!\n", FILE_TAG, task->instIdx, num);
+				VLOG(ERR, "%s[core%02d]%02d User data cache(%d) is full!\n", FILE_TAG, task->coreIdx, task->instIdx, num);
 				ret = HB_MEDIA_ERR_PARAMS_SET_FAILURE;
 			}
 		} else if (comp != NULL) {
@@ -3038,9 +3124,9 @@ hb_s32 MCTaskInsertUserData(MCTaskContext * task,
 					task->config.videoEncConfig.external_user_data);
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to insert userdata for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to insert userdata for task state"
 				"(taskState=%d).\n",
-				FILE_TAG, task->instIdx, task->taskState);
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
 	}
@@ -3060,8 +3146,8 @@ hb_s32 MCTaskInsertJpegUserData(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -3082,7 +3168,7 @@ hb_s32 MCTaskInsertJpegUserData(MCTaskContext * task,
 				}
 			}
 			if (i == num) {
-				VLOG(ERR, "%s%02d User data cache(%d) is full!\n", FILE_TAG, task->instIdx, num);
+				VLOG(ERR, "%s[core%02d]%02d User data cache(%d) is full!\n", FILE_TAG, task->coreIdx, task->instIdx, num);
 				ret = HB_MEDIA_ERR_PARAMS_SET_FAILURE;
 			}
 		} else if (comp != NULL) {
@@ -3096,9 +3182,9 @@ hb_s32 MCTaskInsertJpegUserData(MCTaskContext * task,
 					task->config.jpgEncConfig.external_user_data);
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to insert jpeg userdata for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to insert jpeg userdata for task state"
 				"(taskState=%d).\n",
-				FILE_TAG, task->instIdx, task->taskState);
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
 	}
@@ -3131,9 +3217,9 @@ hb_s32 MCTaskRequestIdr(MCTaskContext * task, ComponentImpl * comp,
 					&(task->config.videoEncConfig.force_pic_type));
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to request idr for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to request idr for task state"
 				"(taskState=%d).\n",
-				FILE_TAG, task->instIdx, task->taskState);
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
 	}
@@ -3152,14 +3238,14 @@ hb_s32 MCTaskEnableIdr(MCTaskContext * task, const hb_s32 *params,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	if ((*params != 0) && (*params != 1)) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid params %d! Should be [%d, %d].\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__, *params, FALSE, TRUE);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid params %d! Should be [%d, %d].\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__, *params, FALSE, TRUE);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -3176,9 +3262,9 @@ hb_s32 MCTaskEnableIdr(MCTaskContext * task, const hb_s32 *params,
 				&(task->config.videoEncConfig.enable_idr));
 		}
 	} else {
-		VLOG(ERR, "%s%02d Unable to enable idr for task state"
+		VLOG(ERR, "%s[core%02d]%02d Unable to enable idr for task state"
 			"(taskState=%d).\n",
-			FILE_TAG, task->instIdx, task->taskState);
+			FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 	}
 
@@ -3196,8 +3282,8 @@ hb_s32 MCTaskRequestIdrHeader(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (force_header == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL force_header ptr!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL force_header ptr!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -3220,9 +3306,9 @@ hb_s32 MCTaskRequestIdrHeader(MCTaskContext * task,
 					&(task->config.videoEncConfig.force_idr_header));
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to request idr header for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to request idr header for task state"
 				"(taskState=%d).\n",
-				FILE_TAG, task->instIdx, task->taskState);
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
 	}
@@ -3241,13 +3327,13 @@ hb_s32 MCTaskSkipPic(MCTaskContext * task, ComponentImpl * comp,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (pic_index == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL pic_index ptr!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL pic_index ptr!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if ((*pic_index < 0) || (*pic_index >= (int32_t)fbcount)) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid params %d! Should be (%d, %d).\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__, *pic_index, 0, fbcount);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid params %d! Should be (%d, %d).\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__, *pic_index, 0, fbcount);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -3266,9 +3352,9 @@ hb_s32 MCTaskSkipPic(MCTaskContext * task, ComponentImpl * comp,
 					&(task->config.videoEncConfig.skip_pic));
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to skip pic for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to skip pic for task state"
 				"(taskState=%d).\n",
-				FILE_TAG, task->instIdx, task->taskState);
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
 	}
@@ -3288,14 +3374,14 @@ hb_s32 MCTaskSet3DNRConfig(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	if (task->product_id == PRODUCT_ID_420) {
-		VLOG(ERR, "%s%02d Unsupported noise reduction for current product.\n", FILE_TAG,
-			task->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Unsupported noise reduction for current product.\n",
+			FILE_TAG, task->coreIdx, task->instIdx);
 		return HB_MEDIA_ERR_UNSUPPORTED_FEATURE;
 	}
 
@@ -3314,9 +3400,9 @@ hb_s32 MCTaskSet3DNRConfig(MCTaskContext * task,
 					&(task->config.videoEncConfig.noise_rd));
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to set 3dnr for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set 3dnr for task state"
 				"(taskState=%d).\n",
-				FILE_TAG, task->instIdx, task->taskState);
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
 	}
@@ -3336,14 +3422,14 @@ hb_s32 MCTaskSetSmartBgConfig(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	if (task->product_id == PRODUCT_ID_420) {
-		VLOG(ERR, "%s%02d Unsupported smart bg for current product.\n", FILE_TAG,
-			task->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Unsupported smart bg for current product.\n",
+			FILE_TAG, task->coreIdx, task->instIdx);
 		return HB_MEDIA_ERR_UNSUPPORTED_FEATURE;
 	}
 
@@ -3363,9 +3449,9 @@ hb_s32 MCTaskSetSmartBgConfig(MCTaskContext * task,
 					&(task->config.videoEncConfig.smart_bg));
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to set smart bg for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set smart bg for task state"
 				"(taskState=%d, unchangable bg_detect_enable=(%d->%d)).\n",
-				FILE_TAG, task->instIdx, task->taskState,
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState,
 				task->config.videoEncConfig.smart_bg.bg_detect_enable,
 				params->bg_detect_enable);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
@@ -3387,8 +3473,8 @@ hb_s32 MCTaskSetMonochromaConfig(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -3397,9 +3483,9 @@ hb_s32 MCTaskSetMonochromaConfig(MCTaskContext * task,
 		if ((task->taskState == MEDIA_CODEC_STATE_INITIALIZED) && (comp == NULL)) {
 			task->config.videoEncConfig.monochroma = *params;
 		} else {
-			VLOG(ERR, "%s%02d Unable to set monochroma for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set monochroma for task state"
 				"(taskState=%d).\n",
-				FILE_TAG, task->instIdx, task->taskState);
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
 	}
@@ -3421,8 +3507,8 @@ hb_s32 MCTaskSetPredUnitConfig(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -3431,13 +3517,13 @@ hb_s32 MCTaskSetPredUnitConfig(MCTaskContext * task,
 		predUnit = &task->config.videoEncConfig.pred_unit;
 		if ((task->taskState == MEDIA_CODEC_STATE_INITIALIZED) && (comp == NULL)) {
 			*predUnit = *params;
-			if ((task->product_id == PRODUCT_ID_420) && (id == MEDIA_CODEC_ID_H265) &&
+			if ((task->product_id == PRODUCT_ID_420) && (MCTaskGetCodecTypeBase(id) == MEDIA_CODEC_ID_H265) &&
 				(predUnit->h265_pred_unit.strong_intra_smoothing_enabled_flag == 1U)) {
-				VLOG(ERR, "%s%02d Invalid strong_intra_smoothing_enabled_flag(%d). Should be %d.\n",
-					FILE_TAG, task->instIdx, predUnit->h265_pred_unit.strong_intra_smoothing_enabled_flag, 0);
+				VLOG(ERR, "%s[core%02d]%02d Invalid strong_intra_smoothing_enabled_flag(%d). Should be %d.\n",
+					FILE_TAG, task->coreIdx, task->instIdx, predUnit->h265_pred_unit.strong_intra_smoothing_enabled_flag, 0);
 				ret = HB_MEDIA_ERR_INVALID_PARAMS;
 			}
-		} else if ((comp != NULL) && ((id == MEDIA_CODEC_ID_H264) ||
+		} else if ((comp != NULL) && ((MCTaskGetCodecTypeBase(id) == MEDIA_CODEC_ID_H264) ||
 			(predUnit->h265_pred_unit.strong_intra_smoothing_enabled_flag ==
 			params->h265_pred_unit.strong_intra_smoothing_enabled_flag))) {
 			if (ComponentSetParameter(NULL, comp, SET_PARAM_PRED_UNIT_PARAMS,
@@ -3449,9 +3535,9 @@ hb_s32 MCTaskSetPredUnitConfig(MCTaskContext * task,
 				ComponentGetParameter(NULL, comp, GET_PARAM_PRED_UNIT_PARAMS, predUnit);
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to set predunit for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set predunit for task state"
 				"(taskState=%d, unchangable strong_intra_smoothing_enabled_flag=(%d->%d)).\n",
-				FILE_TAG, task->instIdx, task->taskState,
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState,
 				predUnit->h265_pred_unit.strong_intra_smoothing_enabled_flag,
 				params->h265_pred_unit.strong_intra_smoothing_enabled_flag);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
@@ -3475,8 +3561,8 @@ hb_s32 MCTaskSetTransformConfig(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -3485,10 +3571,10 @@ hb_s32 MCTaskSetTransformConfig(MCTaskContext * task,
 		transform_params = &task->config.videoEncConfig.transform_params;
 		if ((task->taskState == MEDIA_CODEC_STATE_INITIALIZED) && (comp == NULL)) {
 			*transform_params = *params;
-		} else if ((comp != NULL) && (((id == MEDIA_CODEC_ID_H264) &&
+		} else if ((comp != NULL) && (((MCTaskGetCodecTypeBase(id) == MEDIA_CODEC_ID_H264) &&
 			(transform_params->h264_transform.user_scaling_list_enable ==
 			params->h264_transform.user_scaling_list_enable)) ||
-			((id == MEDIA_CODEC_ID_H265) &&
+			((MCTaskGetCodecTypeBase(id) == MEDIA_CODEC_ID_H265) &&
 			(transform_params->h265_transform.user_scaling_list_enable ==
 			params->h265_transform.user_scaling_list_enable)))) {
 			if (ComponentSetParameter(NULL, comp, SET_PARAM_TRANSFORM_PARAMS,
@@ -3500,13 +3586,13 @@ hb_s32 MCTaskSetTransformConfig(MCTaskContext * task,
 				ComponentGetParameter(NULL, comp, GET_PARAM_TRANSFORM_PARAMS, transform_params);
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to set transform for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set transform for task state"
 				"(taskState=%d, unchangable user_scaling_list_enable=(%d->%d)).\n",
-				FILE_TAG, task->instIdx, task->taskState,
-				(id == MEDIA_CODEC_ID_H265 ?
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState,
+				(MCTaskGetCodecTypeBase(id) == MEDIA_CODEC_ID_H265 ?
 				transform_params->h265_transform.user_scaling_list_enable :
 				transform_params->h264_transform.user_scaling_list_enable),
-				(id == MEDIA_CODEC_ID_H265 ?
+				(MCTaskGetCodecTypeBase(id) == MEDIA_CODEC_ID_H265 ?
 				params->h265_transform.user_scaling_list_enable :
 				params->h264_transform.user_scaling_list_enable));
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
@@ -3529,8 +3615,8 @@ hb_s32 MCTaskSetROIConfig(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -3552,9 +3638,9 @@ hb_s32 MCTaskSetROIConfig(MCTaskContext * task,
 					&(task->config.videoEncConfig.roi_params));
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to set roi for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set roi for task state"
 				"(taskState=%d, unchangable roi_enable=(%d->%d), roi_mode=%d).\n",
-				FILE_TAG, task->instIdx, task->taskState,
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState,
 				task->config.videoEncConfig.roi_params.roi_enable,
 				params->roi_enable, task->config.videoEncConfig.roi_mode);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
@@ -3575,8 +3661,8 @@ hb_s32 MCTaskSetROIAvgQPConfig(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -3595,9 +3681,9 @@ hb_s32 MCTaskSetROIAvgQPConfig(MCTaskContext * task,
 					&(task->config.videoEncConfig.roi_avg_qp));
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to set roi avg qp for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set roi avg qp for task state"
 				"(taskState=%d).\n",
-				FILE_TAG, task->instIdx, task->taskState);
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
 	}
@@ -3619,14 +3705,14 @@ hb_s32 MCTaskSetROIConfigEx(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	if (task->product_id != PRODUCT_ID_420) {
-		VLOG(ERR, "%s%02d Unsupported roi ex for current product.\n", FILE_TAG,
-			task->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Unsupported roi ex for current product.\n",
+			FILE_TAG, task->coreIdx, task->instIdx);
 		return HB_MEDIA_ERR_UNSUPPORTED_FEATURE;
 	}
 
@@ -3649,9 +3735,9 @@ hb_s32 MCTaskSetROIConfigEx(MCTaskContext * task,
 					&(task->config.videoEncConfig.roi_params_ex[params->roi_idx]));
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to set roi config ex for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set roi config ex for task state"
 				"(taskState=%d, unchangable roi_mode=(%d->%d)).\n",
-				FILE_TAG, task->instIdx, task->taskState,
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState,
 				task->config.videoEncConfig.roi_mode,
 				params->roi_mode);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
@@ -3672,14 +3758,14 @@ hb_s32 MCTaskSetModeDecisionConfig(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	if (task->product_id == PRODUCT_ID_420) {
-		VLOG(ERR, "%s%02d Unsupported mode decision for current product.\n", FILE_TAG,
-			task->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Unsupported mode decision for current product.\n",
+			FILE_TAG, task->coreIdx, task->instIdx);
 		return HB_MEDIA_ERR_UNSUPPORTED_FEATURE;
 	}
 
@@ -3698,9 +3784,9 @@ hb_s32 MCTaskSetModeDecisionConfig(MCTaskContext * task,
 					&(task->config.videoEncConfig.mode_decision));
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to set mode decision for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set mode decision for task state"
 				"(taskState=%d).\n",
-				FILE_TAG, task->instIdx, task->taskState);
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
 	}
@@ -3724,9 +3810,9 @@ hb_s32 MCTaskSetEncodeModeConfig(MCTaskContext * task,
 		if ((task->taskState == MEDIA_CODEC_STATE_INITIALIZED) && (comp == NULL)) {
 			task->config.videoEncConfig.encode_mode = params;
 		} else {
-			VLOG(ERR, "%s%02d Unable to set encode mode for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set encode mode for task state"
 				"(taskState=%d).\n",
-				FILE_TAG, task->instIdx, task->taskState);
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
 	}
@@ -3745,14 +3831,14 @@ hb_s32 MCTaskSetMJPEGSliceConfig(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 #ifdef J6
-	VLOG(ERR, "%s%02d Unsupported Slice for current product.\n", FILE_TAG,
-		task->instIdx);
+	VLOG(ERR, "%s[core%02d]%02d Unsupported Slice for current product.\n",
+		FILE_TAG, task->coreIdx, task->instIdx);
 	return HB_MEDIA_ERR_UNSUPPORTED_FEATURE;
 #else
 
@@ -3770,9 +3856,9 @@ hb_s32 MCTaskSetMJPEGSliceConfig(MCTaskContext * task,
 					&(task->config.jpgEncConfig.slice_params));
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to set mjpeg slice for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set mjpeg slice for task state"
 				"(taskState=%d).\n",
-				FILE_TAG, task->instIdx, task->taskState);
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
 	}
@@ -3793,8 +3879,8 @@ hb_s32 MCTaskSetMJPEGConfig(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -3813,9 +3899,9 @@ hb_s32 MCTaskSetMJPEGConfig(MCTaskContext * task,
 					&(task->config.jpgEncConfig.mjpeg_params));
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to set mjpeg for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set mjpeg for task state"
 				"(taskState=%d).\n",
-				FILE_TAG, task->instIdx, task->taskState);
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
 	}
@@ -3836,15 +3922,15 @@ hb_s32 MCTaskSetJPEGConfig(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if ((params == NULL) || (encParam == NULL)) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid params %p or encParam %p!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__, params, encParam);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid params %p or encParam %p!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__, params, encParam);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	osal_memset(&config, 0x00, sizeof(config));
 	ret = mc_video_get_internal_format(&config, encParam);
 	if (ret != 0) {
-		VLOG(ERR, "%s%02d Fail to get interal format(ret=%d).", FILE_TAG, task->instIdx, ret);
+		VLOG(ERR, "%s[core%02d]%02d Fail to get interal format(ret=%d).", FILE_TAG, task->coreIdx, task->instIdx, ret);
 		return ret;
 	}
 	ret = mc_video_check_jpeg_params(params, encParam->width,
@@ -3864,9 +3950,9 @@ hb_s32 MCTaskSetJPEGConfig(MCTaskContext * task,
 					&(task->config.jpgEncConfig.jpeg_params));
 			}
 		} else {
-			VLOG(ERR, "%s%02d Unable to set jpeg for task state"
+			VLOG(ERR, "%s[core%02d]%02d Unable to set jpeg for task state"
 				"(taskState=%d).\n",
-				FILE_TAG, task->instIdx, task->taskState);
+				FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
 	}
@@ -3884,17 +3970,17 @@ hb_s32 MCTaskSetCameraInfo(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	if ((task->taskState == MEDIA_CODEC_STATE_INITIALIZED) && (comp == NULL)) {
 		task->config.videoEncConfig.cam_info = *params;
 	} else {
-		VLOG(ERR, "%s%02d Unable to set camera info for task state"
+		VLOG(ERR, "%s[core%02d]%02d Unable to set camera info for task state"
 			"(taskState=%d).\n",
-			FILE_TAG, task->instIdx, task->taskState);
+			FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 	}
 
@@ -3917,14 +4003,14 @@ hb_s32 MCTaskOpenFdLocked(MCTaskContext * task, media_codec_id_t id,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (fd == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL fd ptr!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL fd ptr!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	type = MCTaskGetAppType(id);
 	if (type <= MC_APP_NONE || type >= MC_APP_TYPE_TOTAL) {
-		VLOG(ERR, "%s%02d Invalid app type %d.\n", FILE_TAG, task->instIdx, type);
+		VLOG(ERR, "%s[core%02d]%02d Invalid app type %d.\n", FILE_TAG, task->coreIdx, task->instIdx, type);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -3958,7 +4044,7 @@ hb_s32 MCTaskOpenFdLocked(MCTaskContext * task, media_codec_id_t id,
 			break;
 		case MC_APP_JPEG:
 			if (task->pollFd == -1) {
-				jpuRet = JPU_OpenPollFd(task->instIdx, (int32_t)JPU_EVENT_NONE, fd);
+				jpuRet = JPU_OpenPollFd((Uint32)task->coreIdx, task->instIdx, (int32_t)JPU_EVENT_NONE, fd);
 				if (jpuRet != JPG_RET_SUCCESS) {
 					ret = HB_MEDIA_ERR_CODEC_OPEN_FAIL;
 				} else {
@@ -3984,8 +4070,8 @@ hb_s32 MCTaskOpenFdLocked(MCTaskContext * task, media_codec_id_t id,
 			break;
 		}
 	} else {
-		VLOG(ERR, "%s%02d Unable to open fd for task state"
-			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->instIdx,
+		VLOG(ERR, "%s[core%02d]%02d Unable to open fd for task state"
+			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->coreIdx, task->instIdx,
 			task->releasing, task->taskState);
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 	}
@@ -4008,13 +4094,13 @@ hb_s32 MCTaskCloseFdLocked(MCTaskContext * task, media_codec_id_t id,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (fd <= 0) {
-		VLOG(ERR, "%s%02d Invalid fd %d.\n", FILE_TAG, task->instIdx, fd);
+		VLOG(ERR, "%s[core%02d]%02d Invalid fd %d.\n", FILE_TAG, task->coreIdx, task->instIdx, fd);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	type = MCTaskGetAppType(id);
 	if (type <= MC_APP_NONE || type >= MC_APP_TYPE_TOTAL) {
-		VLOG(ERR, "%s%02d Invalid app type %d.\n", FILE_TAG, task->instIdx, type);
+		VLOG(ERR, "%s[core%02d]%02d Invalid app type %d.\n", FILE_TAG, task->coreIdx, task->instIdx, type);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -4036,7 +4122,7 @@ hb_s32 MCTaskCloseFdLocked(MCTaskContext * task, media_codec_id_t id,
 			break;
 		case MC_APP_JPEG:
 			if (task->pollFd == fd) {
-				jpgRet = JPU_ClosePollFd(fd);
+				jpgRet = JPU_ClosePollFd((Uint32)task->coreIdx, fd);
 				if (jpgRet != JPG_RET_SUCCESS) {
 					ret = HB_MEDIA_ERR_INVALID_PARAMS;
 				} else {
@@ -4052,8 +4138,8 @@ hb_s32 MCTaskCloseFdLocked(MCTaskContext * task, media_codec_id_t id,
 			break;
 		}
 	} else {
-		VLOG(ERR, "%s%02d Unable to close fd for task state"
-			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->instIdx,
+		VLOG(ERR, "%s[core%02d]%02d Unable to close fd for task state"
+			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->coreIdx, task->instIdx,
 			task->releasing, task->taskState);
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 	}
@@ -4095,8 +4181,8 @@ hb_s32 MCTaskGetUserData(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -4114,16 +4200,16 @@ hb_s32 MCTaskGetUserData(MCTaskContext * task,
 			}
 		}
 		if (filterCompIndex == task->numComponents) {
-			VLOG(INFO, "%s%02d <%s:%d> Fail to find filter component.\n",
-				FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+			VLOG(INFO, "%s[core%02d]%02d <%s:%d> Fail to find filter component.\n",
+				FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 			comp = NULL;
 			osal_mutex_unlock(task->mutexLock);
 			return HB_MEDIA_ERR_PARAMS_GET_FAILURE;
 		}
 
 		if ((comp != NULL) && (comp->terminate == TRUE)) {
-			VLOG(ERR, "%s%02d The component %s has been teminated.\n",
-				FILE_TAG, task->instIdx, comp->name);
+			VLOG(ERR, "%s[core%02d]%02d The component %s has been teminated.\n",
+				FILE_TAG, task->coreIdx, task->instIdx, comp->name);
 			osal_mutex_unlock(task->mutexLock);
 			return HB_MEDIA_ERR_PARAMS_GET_FAILURE;
 		}
@@ -4161,8 +4247,8 @@ hb_s32 MCTaskGetUserData(MCTaskContext * task,
 		}
 		if (params->user_data_valid == FALSE) {
 			if (comp == NULL || comp->terminate != FALSE) {
-				VLOG(ERR, "%s%02d %s The component has been terminated!\n",
-					FILE_TAG, task->instIdx, __FUNCTION__);
+				VLOG(ERR, "%s[core%02d]%02d %s The component has been terminated!\n",
+					FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__);
 				ret = HB_MEDIA_ERR_UNKNOWN;
 			} else if (timeout != 0) {
 				//VLOG(ERR,
@@ -4170,17 +4256,17 @@ hb_s32 MCTaskGetUserData(MCTaskContext * task,
 				//     FILE_TAG);
 				ret = HB_MEDIA_ERR_WAIT_TIMEOUT;
 			} else {
-				VLOG(ERR, "%s%02d Component %s isn't ready! Please wait for a moment.\n",
-					FILE_TAG, task->instIdx, comp->name);
+				VLOG(ERR, "%s[core%02d]%02d Component %s isn't ready! Please wait for a moment.\n",
+					FILE_TAG, task->coreIdx, task->instIdx, comp->name);
 				ret = HB_MEDIA_ERR_UNKNOWN;
 			}
 		} else {
 			ret = 0;
 		}
 	} else {
-		VLOG(ERR, "%s%02d Unable to get userdata for task state"
+		VLOG(ERR, "%s[core%02d]%02d Unable to get userdata for task state"
 			"(Releasing=%d, taskState=%d, type=%d, isEncoder=%d).\n",
-			FILE_TAG, task->instIdx,
+			FILE_TAG, task->coreIdx, task->instIdx,
 			task->releasing, task->taskState,
 			task->type, task->isEncoder);
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
@@ -4203,8 +4289,8 @@ hb_s32 MCTaskReleaseUserData(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -4221,8 +4307,8 @@ hb_s32 MCTaskReleaseUserData(MCTaskContext * task,
 			}
 		}
 		if (i == task->numComponents) {
-			VLOG(INFO, "%s%02d <%s:%d> Fail to find filter component.\n",
-				FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+			VLOG(INFO, "%s[core%02d]%02d <%s:%d> Fail to find filter component.\n",
+				FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 			comp = NULL;
 		}
 
@@ -4237,9 +4323,9 @@ hb_s32 MCTaskReleaseUserData(MCTaskContext * task,
 			ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 		}
 	} else {
-		VLOG(ERR, "%s%02d Unable to release userdata for task state"
+		VLOG(ERR, "%s[core%02d]%02d Unable to release userdata for task state"
 			"(Releasing=%d, taskState=%d, type=%d, isEncoder=%d).\n",
-			FILE_TAG, task->instIdx,
+			FILE_TAG, task->coreIdx, task->instIdx,
 			task->releasing, task->taskState,
 			task->type, task->isEncoder);
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
@@ -4260,23 +4346,23 @@ hb_s32 MCTaskEnableExpHeader(MCTaskContext * task, const hb_s32 *params,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (params == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL params!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL params!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	if ((*params != 0) && (*params != 1)) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid params %d! Should be [%d, %d].\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__, *params, FALSE, TRUE);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid params %d! Should be [%d, %d].\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__, *params, FALSE, TRUE);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
 	if ((task->taskState == MEDIA_CODEC_STATE_INITIALIZED) && (comp == NULL)) {
 		task->config.videoEncConfig.explicit_header = *params;
 	} else {
-		VLOG(ERR, "%s%02d Unable to enable expheader for task state"
+		VLOG(ERR, "%s[core%02d]%02d Unable to enable expheader for task state"
 			"(taskState=%d).\n",
-			FILE_TAG, task->instIdx, task->taskState);
+			FILE_TAG, task->coreIdx, task->instIdx, task->taskState);
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 	}
 
@@ -4294,13 +4380,13 @@ hb_s32 MCTaskSetStatusLocked(MCTaskContext * task,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (status == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL status!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL status!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 	if (context == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL context!\n",
-			FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL context!\n",
+			FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
@@ -4311,8 +4397,8 @@ hb_s32 MCTaskSetStatusLocked(MCTaskContext * task,
 		task->userStatusEnable = TRUE;
 		osal_mutex_unlock(task->statusLock);
 	} else {
-		VLOG(ERR, "%s%02d Unable to set status for task state"
-			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->instIdx,
+		VLOG(ERR, "%s[core%02d]%02d Unable to set status for task state"
+			"(Releasing=%d, taskState=%d).\n", FILE_TAG, task->coreIdx, task->instIdx,
 			task->releasing, task->taskState);
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
 	}

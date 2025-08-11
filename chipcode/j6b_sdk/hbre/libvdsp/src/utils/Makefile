@@ -17,7 +17,7 @@ build: $(OBJS)
 ${OUT_DIR}/%.o: %.c
 	$(Q)mkdir -p $(abspath $(dir $@))
 	$(Q)echo CC $@
-	$(Q)${CC} $(INCS) $(CFLAGS) -c $< -o $@
+	$(Q)${CC} $(INCS) $(CFLAGS) -fPIC -c $< -o $@
 
 clean:
 	rm -rf ${OUT_DIR}/*.o $(OBJ_OUT)

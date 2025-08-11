@@ -423,6 +423,10 @@ int is_valid_gpt_buf(struct blk_desc *dev_desc, void *buf);
  */
 int write_mbr_and_gpt_partitions(struct blk_desc *dev_desc, void *buf);
 
+#ifdef CONFIG_ARCH_HOBOT
+int write_primary_gpt(struct blk_desc *dev_desc, void *buf);
+#endif
+
 /**
  * gpt_verify_headers() - Function to read and CRC32 check of the GPT's header
  *                        and partition table entries (PTE)

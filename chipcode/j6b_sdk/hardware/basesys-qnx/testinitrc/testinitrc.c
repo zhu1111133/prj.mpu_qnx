@@ -2,13 +2,13 @@
 #include <stdlib.h>
 #include <stdarg.h>
 #include <string.h>
+#include <inttypes.h>
 #include <sys/iofunc.h>
 #include <sys/procfs.h>
 #include <sys/resource.h>
 #include <secpol/secpol.h>
 #include "osal.h"
 #include "osal_log_ctx.h"
-#include <qnx_diag_id.h>
 #include <hobot_diag.h>
 #include "initrc.h"
 #include "osal_thread.h"
@@ -22,7 +22,14 @@
 #define LOW_SYSMEM_HANDLE_PATH "/system/bin/low_memory_handle.sh"
 #define WAITFOR_TIMEOUT 2500 // waitfor timeout 2500ms
 #define VALUE_CHANGED_CODE   (_PULSE_CODE_MINAVAIL + 2)
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 #define SYSTEM_MEMORY_LIMIT (500UL * 1024 * 1024)
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define SYSTEM_MEMORY_LIMIT (100UL * 1024 * 1024)
+#endif
+#ifndef SCNu64
+#define SCNu64 "llu"
+#endif
 
 #ifndef BIT
 #define BIT(n) (1UL << (n))
@@ -56,6 +63,7 @@ typedef struct Service {
     int dependents[MAX_SERVICES];
     int dep_count_reverse;
     char waitfor[MAX_NAME_LEN];
+    uint64_t waitfor_time;
     char recover_command[MAX_NAME_LEN];
     int recover_arg_count;
     char recover_args[10][50];
@@ -594,6 +602,8 @@ void start_service(Service *local_services) {
 
     if((local_services->type_name[0] != '\0') && (is_secure == 1U)) {
     	type_id = secpol_get_type_id(NULL, local_services->type_name);
+        if (type_id == SECPOL_INVALID_TYPE)
+            return;
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         flags |= POSIX_SPAWN_SETTYPEID;
@@ -627,9 +637,9 @@ void start_service(Service *local_services) {
             clock_gettime(CLOCK_MONOTONIC, &now);
             long elapsed_ms = (now.tv_sec - start.tv_sec) * 1000 +
                             (now.tv_nsec - start.tv_nsec) / 1000000;
-
-            if (elapsed_ms >= WAITFOR_TIMEOUT) {
-                osal_pr_info("Timeout: File %s not created within %dms\n", local_services->waitfor, WAITFOR_TIMEOUT);
+            //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+            if (elapsed_ms >= local_services->waitfor_time) {
+                osal_pr_info("Timeout: File %s not created within %ldms\n", local_services->waitfor, local_services->waitfor_time);
                 local_services->is_running = false;
                 break;
             }
@@ -701,7 +711,7 @@ void stop_service(Service *local_services) {
 	kill(local_services->pid, SIGTERM);
 	osal_pr_info("Send SIGTERM to Service %s.\n", local_services->name);
 
-	while (pid == 0) {
+	while (pid <= 0) {
 		pid = waitpid(local_services->pid, NULL, WNOHANG);
 		count++;
 		osal_mdelay(1);
@@ -873,6 +883,7 @@ void print_dependencies() {
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_03
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 void parse_init_rc(const char *filename) {
+    uint32_t ret_val;
     //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
     FILE *file = fopen(filename, "r");
     if (file == NULL) {
@@ -952,8 +963,13 @@ void parse_init_rc(const char *filename) {
             sscanf(line_trimmed, "id %d %d", &current_service->uid, &current_service->gid);
         } else if ((strncmp(line_trimmed, "waitfor", 7) == 0) && (current_service != NULL)) {
             char waitfor[MAX_NAME_LEN];
-            sscanf(line_trimmed, "waitfor %s", waitfor);
+            //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+            ret_val = sscanf(line_trimmed, "waitfor %255s %" SCNu64, waitfor, &current_service->waitfor_time);
             strcpy(current_service->waitfor, waitfor);
+            //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+            if (ret_val == 1) {
+                current_service->waitfor_time = WAITFOR_TIMEOUT;
+            }
         } else if ((strncmp(line_trimmed, "recover", 7) == 0) && (current_service != NULL)) {
             char recover[MAX_NAME_LEN];
             sscanf(line_trimmed, "recover %[^\n]", recover);

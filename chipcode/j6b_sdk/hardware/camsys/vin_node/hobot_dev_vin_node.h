@@ -7,13 +7,24 @@
 #ifndef HOBOT_DEV_VIN_NODE_H
 #define HOBOT_DEV_VIN_NODE_H
 
+#ifdef HOBOT_MCU_CAMSYS
+
+#else
+#ifdef __linux__
+#include <linux/cdev.h>
+// #include <linux/hobot_diag.h>
+#include <linux/interrupt.h>
+#endif
+#endif
+
+#define VIN_CTX_MAXIMUM 24u
+
 #include "vio_config.h"
 #include "vio_framemgr.h"
 #include "vio_node_api.h"
 #include "hobot_vin_common.h"
 #include "hbn_vin_cfg.h"
 #include "hobot_dev_cim.h"
-#include "hobot_dev_vin_node_os.h"
 
 #ifdef IP_NAME
 #undef IP_NAME
@@ -68,7 +79,7 @@
 #define MAX_VCON_TYPE		2
 #define MIN_VCON_LINK		0
 #define MAX_VCON_LINK		10
-#define MAX_MIPI_RX_NUM		4u
+#define MAX_MIPI_RX_NUM		5u
 
 #ifdef CONFIG_HOBOT_J5
 #define MAX_VC_INDEX		7u
@@ -89,6 +100,8 @@
 #define CIM_HEIGHT_ALIGN	1u
 
 #define CIM_PATTERN_WORK_MODE	4u
+
+#define MAX_VIN_CTX_ID 0xffu
 
 typedef struct fps_ctrl_s {
 	dynamic_fps_t dynamic_fps;
@@ -152,8 +165,11 @@ typedef struct vin_cim_private_s{
 	u64 fs_interval;
 	fps_ctrl_t fps_ctrl;
 	osal_waitqueue_t cim_done_wq;
-	osal_spinlock_t ipi_slock;
+	cim_spinlock_t ipi_slock;
 	struct cim_updates_s cim_updates;
+	u32 sparate_frames_en;
+	u32 sensor_frame_count;
+	u32 is_odd_frame;
 } vin_cim_private_t;
 
 /**
@@ -230,7 +246,7 @@ struct j6_vin_node_dev {
 	 * range:N/A; default: N/A
 	 */
 	unsigned long state;
-	struct hobot_vin_dev_os osdev;
+	struct platform_device *pdev;
 	/**
 	 * @var j6_vin_node_dev::hw_id
 	 * vin_node's hardware id, not used.
@@ -267,31 +283,31 @@ struct j6_vin_node_dev {
 	 * Abstraction of src nodes
 	 * range:N/A; default: N/A
 	 */
-	struct vin_node_subdev src_subdev[VIO_MAX_STREAM];
+	struct vin_node_subdev src_subdev[VIN_CTX_MAXIMUM];
 	/**
 	 * @var j6_vin_node_dev::cap_subdev
 	 * Abstraction of cap nodes
 	 * range:N/A; default: N/A
 	 */
-	struct vin_node_subdev cap_subdev[VIO_MAX_STREAM];
+	struct vin_node_subdev cap_subdev[VIN_CTX_MAXIMUM];
 	/**
 	 * @var j6_vin_node_dev::otf_subdev
 	 * Abstraction of online nodes
 	 * range:N/A; default: N/A
 	 */
-	struct vin_node_subdev otf_subdev[VIO_MAX_STREAM];
+	struct vin_node_subdev otf_subdev[VIN_CTX_MAXIMUM];
 	/**
 	 * @var j6_vin_node_dev::emb_subdev
 	 * Abstraction of emb nodes
 	 * range:N/A; default: N/A
 	 */
-	struct vin_node_subdev emb_subdev[VIO_MAX_STREAM];
+	struct vin_node_subdev emb_subdev[VIN_CTX_MAXIMUM];
 	/**
 	 * @var j6_vin_node_dev::roi_subdev
 	 * Abstraction of roi nodes
 	 * range:N/A; default: N/A
 	 */
-	struct vin_node_subdev roi_subdev[VIO_MAX_STREAM];
+	struct vin_node_subdev roi_subdev[VIN_CTX_MAXIMUM];
 	/**
 	 * @var j6_vin_node_dev::ich_vdev
 	 * Abstraction of input channels
@@ -309,7 +325,7 @@ struct j6_vin_node_dev {
 	 * One vnode along the way
 	 * range:N/A; default: N/A
 	 */
-	struct vio_node  vnode[VIO_MAX_STREAM];   // 一路对应一个vnode
+	struct vio_node  vnode[VIN_CTX_MAXIMUM];   // 一路对应一个vnode
 	/**
 	 * @var j6_vin_node_dev::gtask
 	 * vin_node worker thread.
@@ -321,7 +337,7 @@ struct j6_vin_node_dev {
 	 * Save some global variables
 	 * range:N/A; default: N/A
 	 */
-	u32 flag[VIO_MAX_STREAM];  //ctx_id 全局变量，输入和输出chn都需要的一些配置
+	u32 flag[VIN_CTX_MAXIMUM];  //ctx_id 全局变量，输入和输出chn都需要的一些配置
 	struct j6_cim_dev *cim_dev;
 
 };
@@ -338,7 +354,8 @@ s32 vin_device_node_deinit(u32 hw_id);
 void vin_unregister_device_node(vin_type_e type);
 struct class* vin_node_get_class(void);
 u32 vin_get_perline_size(u32 width, u32 pack_mode, u32 format);
+#ifdef __QNX__
 extern struct vin_common_ops g_vin_ops[MAX_VIN_HW_ID][VIN_MAX_DEVICES];
 extern struct j6_vin_node_dev *g_vin_node_dev[VIN_NODE_MAX_DEVICE];
-
+#endif
 #endif /*HOBOT_DEV_VIN_NODE_H*/

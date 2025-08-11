@@ -52,7 +52,7 @@ struct dentry {
 	osal_list_head_t list;
 	osal_spinlock_t d_lock;
 	uint32_t child_cnt;
-	struct sysfs sys_fs;
+	struct sysfs *sys_fs;
 	struct inode inode_info;
 	struct file file_info;
 	void *priv_data;
@@ -60,6 +60,7 @@ struct dentry {
 	// struct sysfs_node node[MAX_DEBUGFS_CHILED_NODE];
 	struct sysfs_node node;
 	bool is_dir;
+	bool is_root;
 };
 
 #define DEFINE_SIMPLE_ATTRIBUTE(__fops, __get, __set, __fmt)		\

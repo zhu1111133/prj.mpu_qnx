@@ -2,6 +2,7 @@ menu "ion_client"
 
 config HB_PKG_ION_CLIENT
     depends on  HB_COMP_HARDWARE
+    select HB_PKG_LIBMISCFS
     select HB_PKG_LIBHBMEM
     bool "Build ion_client driver"
     default y

@@ -12,3 +12,8 @@ EXTRA_INCVPATH += $(BSP_ROOT)/hardware/osal/linux_compat
 EXTRA_INCVPATH += $(BSP_ROOT)/hardware/basesys-qnx/sysfs
 
 EXTRA_LIBVPATH += $(BSP_ROOT)/hardware/bsp-qnx/qnx-desktop
+
+#EXTRA_SRCVPATH += $(BSP_ROOT)/hardware/basesys-common/libof/libfdt
+#EXTRA_SRCVPATH += $(BSP_ROOT)/hardware/basesys-common/libof/src
+EXTRA_INCVPATH += $(BSP_ROOT)/hardware/basesys-common/include
+EXTRA_INCVPATH += $(BSP_ROOT)/hardware/basesys-qnx/libof/include

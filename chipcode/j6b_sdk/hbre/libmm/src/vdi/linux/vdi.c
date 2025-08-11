@@ -3,7 +3,6 @@
  *            Copyright 2019 Horizon Robotics, Inc.
  *                   All rights reserved.
  *************************************************************************/
-#if defined(linux) || defined(__linux) || defined(ANDROID)
 #include <ctype.h>
 #include <stdlib.h>
 #include <string.h>
@@ -15,8 +14,12 @@
 #include <pthread.h>
 #include <sys/mman.h>		/* mmap */
 #include <sys/ioctl.h>		/* fopen/fread */
-#include <sys/errno.h>		/* fopen/fread */
 #include <sys/types.h>
+#ifdef __linux__
+#include <sys/errno.h>        /* fopen/fread */
+#else
+#include <errno.h>
+#endif
 #include "../vdi.h"
 #include "../vdi_osal.h"
 #include "common/common_regdefine.h"
@@ -32,6 +35,7 @@
 
 #ifdef USE_MUTEX_IN_KERNEL_SPACE
 #elif defined(USE_SHARE_SEM_BT_KERNEL_AND_USER)
+//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 typedef void * MUTEX_HANDLE;
 #else
 typedef pthread_mutex_t MUTEX_HANDLE;
@@ -66,6 +70,10 @@ typedef struct {
 	Int32 core_idx;
 	Uint32 product_code;
 	Int32 vpu_fd;
+#ifdef __QNX__
+	Int32 shm_fd_instance_pool;
+	Int32 shm_fd_firmware_code;
+#endif
 	hb_vpu_instance_pool_t *pvip;
 	Int32 task_num;
 	Int32 clock_state;
@@ -94,14 +102,26 @@ typedef struct {
  * Range: vdi.c
  * Attention: NA
  */
-static vdi_info_t s_vdi_info[MAX_NUM_VPU_CORE];
+static vdi_info_t s_vdi_info[MAX_NUM_VPU_CORE] = {
+	{.vpu_fd = -1, .ion_fd = -1},
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{.vpu_fd = -1, .ion_fd = -1},
+	{.vpu_fd = -1, .ion_fd = -1},
+#endif
+};
 /**
  * Purpose: lock for vdi information
  * Value: NA
  * Range: vdi.c
  * Attention: NA
  */
-static pthread_mutex_t s_vdi_mutex = PTHREAD_MUTEX_INITIALIZER;
+static pthread_mutex_t s_vdi_mutex[MAX_NUM_VPU_CORE] = {
+	PTHREAD_MUTEX_INITIALIZER,
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	PTHREAD_MUTEX_INITIALIZER,
+	PTHREAD_MUTEX_INITIALIZER,
+#endif
+};
 
 static Int32 swap_endian(Int32 core_idx, unsigned char *data, Int32 len, Int32 endian);
 
@@ -116,7 +136,7 @@ static inline vdi_info_t *vdi_get_vdi(Int32 core_idx)
 
 	vdi = &s_vdi_info[core_idx];
 
-	if (vdi->vpu_fd <= 0) {
+	if (vdi->vpu_fd < 0) {
 		VLOG(ERR, "%s <%s:%d> Invalid vpu fd(%d).\n", FILE_TAG, __FUNCTION__, __LINE__, vdi->vpu_fd);
 		return NULL;
 	}
@@ -139,7 +159,7 @@ Int32 vdi_version_check(Int32 core_idx, Uint32 major, Uint32 minor)
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(vdi->vpu_fd, VDI_IOCTL_GET_VERSION_INFO, (void *)&verion_data);
+	ret = osal_ioctl(vdi->vpu_fd, VDI_IOCTL_GET_VERSION_INFO, &verion_data, sizeof(verion_data));
 	if (ret != 0) {
 		VLOG(ERR, "%s Fail to get vpu version info([error=%s]).\n", FILE_TAG, strerror(errno));
 		return -1;
@@ -184,31 +204,38 @@ Int32 vdi_init(Int32 core_idx)
 		return -1;
 	}
 
-	pthread_mutex_lock(&s_vdi_mutex);
+	pthread_mutex_lock(&s_vdi_mutex[core_idx]);
 	vdi = &s_vdi_info[core_idx];
 
-	if (vdi->vpu_fd > 0) {
+	if (vdi->vpu_fd >= 0) {
 		vdi->task_num++;
-		VLOG(INFO, "%s <%s:%d> Vdi has been initialized (task number = %d).\n",
-			FILE_TAG, __FUNCTION__, __LINE__, vdi->task_num);
-		pthread_mutex_unlock(&s_vdi_mutex);
+		VLOG(INFO, "%s[core%02d] <%s:%d> Vdi has been initialized (task number = %d).vdi->vpu_fd=%d\n",
+			FILE_TAG, core_idx, __FUNCTION__, __LINE__, vdi->task_num, vdi->vpu_fd);	
+		pthread_mutex_unlock(&s_vdi_mutex[core_idx]);
 		return 0;
 	}
+	/* setting loglevel for this progress. */
+	SettingLogLevel();
 
 #ifdef CONFIG_HOBOT_CODEC_PAC
-	pac_bus_id = getenv(ENV_CODEC_PAC_BUS_ID);
+	pac_bus_id = osal_getenv(ENV_CODEC_PAC_BUS_ID);
 	snprintf(dev_name, MAX_FILE_PATH, "/dev/%s%s", VPU_DEV_NAME, pac_bus_id);
 #else
 	snprintf(dev_name, MAX_FILE_PATH, "/dev/%s", VPU_DEV_NAME);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	if (core_idx > 0) {
+		snprintf(dev_name, MAX_FILE_PATH, "/dev/%s%d", VPU_DEV_NAME, core_idx);
+	}
+#endif
 #endif
 	// if this API supports VPU parallel processing using multi VPU.
 	// the driver should be made to open multiple times.
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	vdi->vpu_fd = open(dev_name, O_RDWR|O_CLOEXEC);
-	if (vdi->vpu_fd <= 0) {
-		VLOG(ERR, "%s Fail to open vpu driver([error=%s]).\n",
-			FILE_TAG, strerror(errno));
-		pthread_mutex_unlock(&s_vdi_mutex);
+	if (vdi->vpu_fd < 0 ) {
+		VLOG(ERR, "%s Fail to open vpu driver([error=%s]).vdi->vpu_fd=%d\n",
+			FILE_TAG, strerror(errno),vdi->vpu_fd);
+		pthread_mutex_unlock(&s_vdi_mutex[core_idx]);
 		return -1;
 	}
 
@@ -225,8 +252,8 @@ Int32 vdi_init(Int32 core_idx)
 	osal_memset(vdi->vpu_buffer_pool, 0x00, sizeof(vpudrv_buffer_pool_t) * (uint32_t)MAX_VPU_BUFFER_POOL);
 
 	if (vdi_get_instance_pool(core_idx) == NULL) {
-		VLOG(INFO, "%s Fail to create shared info for saving context.\n", FILE_TAG);
-		pthread_mutex_unlock(&s_vdi_mutex);
+		VLOG(INFO, "%s[core%02d] Fail to create shared info for saving context.\n", FILE_TAG, core_idx);
+		pthread_mutex_unlock(&s_vdi_mutex[core_idx]);
 		(void)vdi_release(core_idx);
 		return -1;
 	}
@@ -269,14 +296,16 @@ Int32 vdi_init(Int32 core_idx)
 #ifdef USE_VMALLOC_FOR_INSTANCE_POOL_MEMORY
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(vdi->vpu_fd, VDI_IOCTL_GET_REGISTER_INFO, &vdi->vdb_register) < 0) {
+	if (osal_ioctl(vdi->vpu_fd, VDI_IOCTL_GET_REGISTER_INFO, &vdi->vdb_register, sizeof(vdi->vdb_register)) < 0) {
 		VLOG(ERR, "%s Fail to get host interface register([error=%s]).\n",
 			FILE_TAG, strerror(errno));
-		pthread_mutex_unlock(&s_vdi_mutex);
+		pthread_mutex_unlock(&s_vdi_mutex[core_idx]);
 		(void)vdi_release(core_idx);
 		return -1;
 	}
 #endif
+
+#ifdef __linux__
 #ifdef USE_VMALLOC_FOR_INSTANCE_POOL_MEMORY
 	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
@@ -289,20 +318,23 @@ Int32 vdi_init(Int32 core_idx)
 	vdi->vdb_register.virt_addr = (uint64_t)mmap(NULL, vdi->vdb_register.size,
 		PROT_READ | PROT_WRITE, MAP_SHARED, vdi->vpu_fd, 0);
 #endif
+#else	/* qnx */
+	vdi->vdb_register.virt_addr = vdi_mmap_register_addr(vdi->vdb_register.phys_addr, vdi->vdb_register.size);
+#endif	/* end of __linux__ */
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	if ((void *)vdi->vdb_register.virt_addr == MAP_FAILED) {
 		VLOG(ERR, "%s Fail to map vpu registers([error=%s]).\n", FILE_TAG, strerror(errno));
-		pthread_mutex_unlock(&s_vdi_mutex);
+		pthread_mutex_unlock(&s_vdi_mutex[core_idx]);
 		(void)vdi_release(core_idx);
 		return -1;
 	}
-	VLOG(INFO, "%s Map vdb_register core_idx=%d, virtaddr=0x%llx, size=%u.\n",
+	VLOG(INFO, "%s[core%02d] Map vdb_register virtaddr=0x%llx, size=%u.\n",
 		FILE_TAG, core_idx, vdi->vdb_register.virt_addr,
 		vdi->vdb_register.size);
 
 	if (vdi_lock(core_idx) < 0) {
 		VLOG(ERR, "%s <%s:%d> Fail to handle lock function.\n", FILE_TAG, __FUNCTION__, __LINE__);
-		pthread_mutex_unlock(&s_vdi_mutex);
+		pthread_mutex_unlock(&s_vdi_mutex[core_idx]);
 		(void)vdi_release(core_idx);
 		return -1;
 	}
@@ -310,7 +342,7 @@ Int32 vdi_init(Int32 core_idx)
 #ifdef USE_ION
 	if (hb_mem_module_open() != 0) {
 		VLOG(ERR, "%s Fail to open ion device.\n", FILE_TAG);
-		pthread_mutex_unlock(&s_vdi_mutex);
+		pthread_mutex_unlock(&s_vdi_mutex[core_idx]);
 		vdi_unlock(core_idx);
 		(void)vdi_release(core_idx);
 		return -1;
@@ -332,7 +364,7 @@ Int32 vdi_init(Int32 core_idx)
 
 	if (vdi_allocate_common_memory(core_idx) < 0) {
 		VLOG(ERR, "%s Fail to get vpu common buffer from driver.\n", FILE_TAG);
-		pthread_mutex_unlock(&s_vdi_mutex);
+		pthread_mutex_unlock(&s_vdi_mutex[core_idx]);
 		vdi_unlock(core_idx);
 		(void)vdi_release(core_idx);
 		return -1;
@@ -343,8 +375,8 @@ Int32 vdi_init(Int32 core_idx)
 	(void)vdi_set_clock_gate(core_idx, 0);
 	vdi_unlock(core_idx);
 
-	VLOG(INFO, "%s Success to init driver.\n", FILE_TAG);
-	pthread_mutex_unlock(&s_vdi_mutex);
+	VLOG(INFO, "%s[core%02d] Success to init driver.\n", FILE_TAG, core_idx);
+	pthread_mutex_unlock(&s_vdi_mutex[core_idx]);
 
 	return 0;
 }
@@ -363,10 +395,11 @@ Int32 vdi_set_bit_firmware_to_pm(Int32 core_idx, const unsigned short *code)
 	}
 	memset(&bit_firmware_info, 0x00, sizeof(bit_firmware_info));
 	bit_firmware_info.size = (uint32_t)sizeof(hb_vpu_drv_firmware_t);
-	bit_firmware_info.core_idx = (uint32_t)core_idx;
 #ifdef SUPPORT_MULTI_CORE_IN_ONE_DRIVER
+	bit_firmware_info.core_idx = (uint32_t)core_idx;
 	bit_firmware_info.reg_base_offset = ((uint64_t)core_idx * VPU_CORE_BASE_OFFSET);
 #else
+	bit_firmware_info.core_idx = 0;
 	bit_firmware_info.reg_base_offset = 0;
 #endif
 	for (i = 0; i < 512; i++) {
@@ -405,41 +438,46 @@ Int32 vdi_release(Int32 core_idx)
 	hb_vpu_drv_buffer_t vdb;
 	vdi_info_t *vdi;
 
-	pthread_mutex_lock(&s_vdi_mutex);
+	pthread_mutex_lock(&s_vdi_mutex[core_idx]);
 	vdi = vdi_get_vdi(core_idx);
 	if (vdi == NULL) {
 		VLOG(ERR, "%s <%s:%d> Invalid vdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, vdi);
-		pthread_mutex_unlock(&s_vdi_mutex);
+		pthread_mutex_unlock(&s_vdi_mutex[core_idx]);
 		return -1;
 	}
 
 	if (vdi_lock(core_idx) < 0) {
 		VLOG(ERR, "%s <%s:%d> Fail to handle lock function.\n", FILE_TAG, __FUNCTION__, __LINE__);
-		pthread_mutex_unlock(&s_vdi_mutex);
+		pthread_mutex_unlock(&s_vdi_mutex[core_idx]);
 		return -1;
 	}
 
 	// means that the opened instance remains
 	if (vdi->task_num > 1) {
 		vdi->task_num--;
-		VLOG(INFO, "%s Vdi is still working (task number = %d).\n", FILE_TAG, vdi->task_num);
+		VLOG(INFO, "%s[core%02d] Vdi is still working (task number = %d).\n", FILE_TAG, core_idx, vdi->task_num);
 		vdi_unlock(core_idx);
-		pthread_mutex_unlock(&s_vdi_mutex);
+		pthread_mutex_unlock(&s_vdi_mutex[core_idx]);
 		return 0;
 	}
 
 #ifdef USE_ION
-	if (vdi->ion_fd > 0) {
-		hb_mem_module_close();
+	if (vdi->ion_fd >= 0) {
+		(void)hb_mem_module_close();
 	}
 #endif
 
 	if (vdi->vdb_register.virt_addr) {
+#ifdef __linux__
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		(void)munmap((void *)vdi->vdb_register.virt_addr, vdi->vdb_register.size);
+#else	/* qnx */
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+		(void)vdi_munmap_register_addr(vdi->vdb_register.virt_addr, vdi->vdb_register.size);
+#endif	/* end of __linux__ */
 	}
-
 	osal_memset(&vdi->vdb_register, 0x00, sizeof(hb_vpu_drv_buffer_t));
+	
 	vdb.size = 0;
 	// get common memory information to free virtual address
 	for (i = 0; i < MAX_VPU_BUFFER_POOL; i++) {
@@ -452,37 +490,49 @@ Int32 vdi_release(Int32 core_idx)
 			break;
 		}
 	}
-
 	if (vdb.size > 0U) {
+#ifdef __linux__
 #ifdef CONFIG_HOBOT_CODEC_PAC
 		(void)hb_mem_free_buf_with_vaddr(vdb.virt_addr);
 #else
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		(void)munmap((void *)vdb.virt_addr, vdb.size);
 #endif
+#else	/* qnx */
+		vdi_munmap_combuf_vaddr(&vdb);
+#endif	/* end of __linux__ */
 		osal_memset(&vdi->vpu_common_memory, 0x00, sizeof(vpu_buffer_t));
 	}
 
 	vdi->task_num--;
 	vdi_unlock(core_idx);
 	if (vdi->pvip != NULL) {
-		uint64_t tmp_size = 0;
+		uint32_t tmp_size = 0;
 #ifdef USE_MUTEX_IN_KERNEL_SPACE
 		tmp_size = (uint32_t)sizeof(hb_vpu_instance_pool_t);
 #else
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		tmp_size = sizeof(hb_vpu_instance_pool_t) + sizeof(MUTEX_HANDLE)*
 		  VDI_NUM_LOCK_HANDLES;
 #endif // USE_MUTEX_IN_KERNEL_SPACE
 #ifdef SUPPORT_MULTI_CORE_IN_ONE_DRIVER
 		tmp_size *= (uint32_t)MAX_NUM_VPU_CORE;
 #endif
+
+#ifdef __linux__
 		(void)munmap((void *)vdi->pvip, tmp_size);
+#else
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+		vdi_munmap_instance_pool((uint64_t)vdi->pvip, tmp_size, vdi->shm_fd_instance_pool);
+#endif	/* end of __linux__ */
 	}
 	(void)close(vdi->vpu_fd);
 	osal_memset(vdi, 0x00, sizeof(vdi_info_t));
-
-	VLOG(INFO, "%s Success to release driver.\n", FILE_TAG);
-	pthread_mutex_unlock(&s_vdi_mutex);
+	vdi->vpu_fd = -1;
+	vdi->ion_fd = -1;
+	VLOG(INFO, "%s[core%02d] Success to release driver.\n", FILE_TAG, core_idx);
+	pthread_mutex_unlock(&s_vdi_mutex[core_idx]);
 	return 0;
 }
 
@@ -525,10 +575,9 @@ Int32 vdi_allocate_common_memory(Int32 core_idx)
 	osal_memset(&vdb, 0x00, sizeof(hb_vpu_drv_buffer_t));
 
 	vdb.size = SIZE_COMMON*MAX_NUM_VPU_CORE;
-#if 1
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(vdi->vpu_fd, VDI_IOCTL_GET_COMMON_MEMORY, &vdb) < 0) {
+	if (osal_ioctl(vdi->vpu_fd, VDI_IOCTL_GET_COMMON_MEMORY, &vdb, sizeof(vdb)) < 0) {
 		VLOG(ERR, "%s Fail to get common memory size=%d([error=%s]).\n",
 			FILE_TAG, vdb.size, strerror(errno));
 		return -1;
@@ -548,29 +597,22 @@ Int32 vdi_allocate_common_memory(Int32 core_idx)
 	vdb.fd = out_buf.fd;
 	vdb.virt_addr = (uint64_t)out_buf.virt_addr;
 #else
+#ifdef __linux__
 	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	vdb.virt_addr = (uint64_t)mmap(NULL, vdb.size, PROT_READ | PROT_WRITE,
 				MAP_SHARED, vdi->vpu_fd, (__off_t)vdb.phys_addr);
+#else	/* qnx */
+	vdb.virt_addr = vdi_mmap_combuf_vaddr(&vdb);
+#endif	/* end of __linux__ */
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	if ((void *)vdb.virt_addr == MAP_FAILED) {
 		VLOG(ERR, "%s Fail to map common memory phyaddr=0x%llx, size = %d([error=%s]).\n",
 			FILE_TAG, vdb.phys_addr, vdb.size, strerror(errno));
 		return -1;
 	}
-#endif
-#else
-	vpu_buffer_t vb = {0, };
-	vb.size = vdb.size;
-	if (AllocateIonMemory(&vb,
-		(VPU_ION_FLAG << 16) | ENC_WORK, 0)) {
-		return -1;
-	}
-	vdb.phys_addr = vb.phys_addr;
-	vdb.size = vb.size;
-	vdb.virt_addr = vb.virt_addr;
-#endif
+#endif	/* end of CONFIG_HOBOT_CODEC_PAC */
 
 	// convert os driver buffer type to vpu buffer type
 #ifdef SUPPORT_MULTI_CORE_IN_ONE_DRIVER
@@ -613,8 +655,8 @@ Int32 vdi_allocate_common_memory(Int32 core_idx)
 			FILE_TAG, __FUNCTION__, __LINE__);
 		return -1;
 	}
-	VLOG(INFO, "%s Common memory physaddr=0x%llx, iova=0x%llx, size=%u, virtaddr=0x%llx.\n",
-		FILE_TAG, vdi->vpu_common_memory.phys_addr,
+	VLOG(INFO, "%s[core%02d] Common memory physaddr=0x%llx, iova=0x%llx, size=%u, virtaddr=0x%llx.\n",
+		FILE_TAG, core_idx, vdi->vpu_common_memory.phys_addr,
 		vdi->vpu_common_memory.iova,
 		vdi->vpu_common_memory.size,
 		vdi->vpu_common_memory.virt_addr);
@@ -648,12 +690,13 @@ hb_vpu_instance_pool_t *vdi_get_instance_pool(Int32 core_idx)
 
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-		if (ioctl(vdi->vpu_fd, VDI_IOCTL_GET_INSTANCE_POOL, &vdb) < 0) {
+		if (osal_ioctl(vdi->vpu_fd, VDI_IOCTL_GET_INSTANCE_POOL, &vdb, sizeof(vdb)) < 0) {
 			VLOG(ERR, "%s Fail to allocate get instance pool physical space=%d([error=%s]).\n",
 				FILE_TAG, vdb.size, strerror(errno));
 			return NULL;
 		}
 
+#ifdef __linux__
 #ifdef USE_VMALLOC_FOR_INSTANCE_POOL_MEMORY
 		//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
@@ -666,6 +709,9 @@ hb_vpu_instance_pool_t *vdi_get_instance_pool(Int32 core_idx)
 		vdb.virt_addr = (uint64_t)mmap(NULL, vdb.size,
 			PROT_READ | PROT_WRITE, MAP_SHARED, vdi->vpu_fd, (__off_t)vdb.phys_addr);
 #endif
+#else	/* qnx */
+		vdb.virt_addr = vdi_mmap_instance_pool(VPU_INSTANCE_POOL_PATH, vdb.size, &vdi->shm_fd_instance_pool);
+#endif	/* end of __linux__ */
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		if ((void *)vdb.virt_addr == MAP_FAILED) {
 			VLOG(ERR, "%s Fail to map instance pool phyaddr=0x%llx, size = %d([error=%s]).\n",
@@ -687,6 +733,7 @@ hb_vpu_instance_pool_t *vdi_get_instance_pool(Int32 core_idx)
 		vdi->pvip = (hb_vpu_instance_pool_t *)(vdb.virt_addr + ((uint64_t)core_idx*
 			(sizeof(hb_vpu_instance_pool_t) + sizeof(MUTEX_HANDLE)*VDI_NUM_LOCK_HANDLES)));
 #else
+		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 		vdi->pvip = (hb_vpu_instance_pool_t *)(vdb.virt_addr);
 #endif
 		//change the pointer of vpu_mutex to at end pointer of hb_vpu_instance_pool_t to assign at allocated position.
@@ -704,8 +751,8 @@ hb_vpu_instance_pool_t *vdi_get_instance_pool(Int32 core_idx)
 		vdi->rev1_mutex     = (void *)((uint64_t)vdi->pvip + sizeof(hb_vpu_instance_pool_t) + 4UL * sizeof(MUTEX_HANDLE));
 #endif // USE_MUTEX_IN_KERNEL_SPACE
 
-		VLOG(INFO, "%s Instance pool physaddr=0x%llx, virtaddr=0x%llx, "
-			"base=0x%llx, size=%d.\n", FILE_TAG, vdb.phys_addr,
+		VLOG(INFO, "%s[core%02d] Instance pool physaddr=0x%llx, virtaddr=0x%llx, "
+			"base=0x%llx, size=%d.\n", FILE_TAG, core_idx, vdb.phys_addr,
 			vdb.virt_addr, vdb.base, vdb.size);
 	}
 
@@ -729,7 +776,7 @@ Int32 vdi_open_instance(Int32 core_idx, Int32 inst_idx, Int32 inst_prio)
 	inst_info.inst_open_count = inst_prio;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(vdi->vpu_fd, VDI_IOCTL_OPEN_INSTANCE, &inst_info);
+	ret = osal_ioctl(vdi->vpu_fd, VDI_IOCTL_OPEN_INSTANCE, &inst_info, sizeof(inst_info));
 	if (ret < 0) {
 		VLOG(ERR, "%s Fail to deliver open instance num inst_idx=%d([error=%s]).\n",
 			FILE_TAG, inst_idx, strerror(errno));
@@ -756,7 +803,7 @@ Int32 vdi_close_instance(Int32 core_idx, Int32 inst_idx)
 	inst_info.inst_idx = (uint32_t)inst_idx;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(vdi->vpu_fd, VDI_IOCTL_CLOSE_INSTANCE, &inst_info);
+	ret = osal_ioctl(vdi->vpu_fd, VDI_IOCTL_CLOSE_INSTANCE, &inst_info, sizeof(inst_info));
 	if (ret < 0) {
 		VLOG(ERR, "%s Fail to deliver close instance num inst_idx=%d([error=%s]).\n",
 			FILE_TAG, inst_idx, strerror(errno));
@@ -792,7 +839,7 @@ Int32 vdi_hw_reset(Int32 core_idx) // DEVICE_ADDR_SW_RESET
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(vdi->vpu_fd, VDI_IOCTL_RESET, 0) < 0) {
+	if (osal_ioctl(vdi->vpu_fd, VDI_IOCTL_RESET, NULL, 0) < 0) {
 		VLOG(ERR, "%s Fail to reset hw([error=%s]).\n", FILE_TAG, strerror(errno));
 		return -1;
 	}
@@ -815,7 +862,7 @@ Int32 vdi_lock(Int32 core_idx)
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	while (ioctl(vdi->vpu_fd, VDI_IOCTL_VDI_LOCK, (void *)&mutex_type) < 0) {
+	while (osal_ioctl(vdi->vpu_fd, VDI_IOCTL_VDI_LOCK, (void *)&mutex_type, sizeof(mutex_type)) < 0) {
 		count++;
 		if (count > (VPU_LOCK_BUSY_CHECK_CNT)) {
 			VLOG(ERR, "%s Fail to do vdi lock([error=%s]).\n", FILE_TAG, strerror(errno));
@@ -840,7 +887,7 @@ void vdi_unlock(Int32 core_idx)
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(vdi->vpu_fd, VDI_IOCTL_VDI_UNLOCK, (void *)&mutex_type) != 0) {
+	if (osal_ioctl(vdi->vpu_fd, VDI_IOCTL_VDI_UNLOCK, (void *)&mutex_type, sizeof(mutex_type)) != 0) {
 		VLOG(ERR, "%s Fail to do vdi unlock([error=%s]).\n", FILE_TAG, strerror(errno));
 	}
 }
@@ -859,7 +906,7 @@ Int32 vdi_disp_lock(Int32 core_idx)
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	while (ioctl(vdi->vpu_fd, VDI_IOCTL_VDI_LOCK, (void *)&mutex_type) < 0) {
+	while (osal_ioctl(vdi->vpu_fd, VDI_IOCTL_VDI_LOCK, (void *)&mutex_type, sizeof(mutex_type)) < 0) {
 		count++;
 		if (count > (VPU_LOCK_BUSY_CHECK_CNT)) {
 			VLOG(ERR, "%s Fail to do disp lock([error=%s]).\n", FILE_TAG, strerror(errno));
@@ -884,7 +931,7 @@ void vdi_disp_unlock(Int32 core_idx)
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(vdi->vpu_fd, VDI_IOCTL_VDI_UNLOCK, &mutex_type) !=0) {
+	if (osal_ioctl(vdi->vpu_fd, VDI_IOCTL_VDI_UNLOCK, &mutex_type, sizeof(mutex_type)) != 0) {
 		VLOG(ERR, "%s Fail to do disp unlock([error=%s]).\n", FILE_TAG, strerror(errno));
 	}
 }
@@ -902,7 +949,7 @@ static Int32 vmem_lock(Int32 core_idx)
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	while (ioctl(vdi->vpu_fd, VDI_IOCTL_VDI_LOCK, (void *)&mutex_type) < 0) {
+	while (osal_ioctl(vdi->vpu_fd, VDI_IOCTL_VDI_LOCK, (void *)&mutex_type, sizeof(mutex_type)) < 0) {
 		count++;
 		if (count > (VPU_LOCK_BUSY_CHECK_CNT)) {
 			VLOG(ERR, "%s Fail to do disp lock([error=%s]).\n", FILE_TAG, strerror(errno));
@@ -926,7 +973,7 @@ static void vmem_unlock(Int32 core_idx)
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(vdi->vpu_fd, VDI_IOCTL_VDI_UNLOCK, &mutex_type)) {
+	if (osal_ioctl(vdi->vpu_fd, VDI_IOCTL_VDI_UNLOCK, &mutex_type, sizeof(mutex_type))) {
 		VLOG(ERR, "%s Fail to do vmem unlock([error=%s]).\n", FILE_TAG, strerror(errno));
 	}
 }
@@ -1259,6 +1306,7 @@ void vdi_write_register(Int32 core_idx, Uint32 addr, Uint32 data)
 	reg_addr = (uint64_t *)(addr + (uint64_t)vdi->vdb_register.virt_addr + ((uint64_t)core_idx * VPU_CORE_BASE_OFFSET));
 #else
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	reg_addr = (uint64_t *)(addr + (uint64_t)vdi->vdb_register.virt_addr);
 #endif
 	*(volatile Uint32 *)reg_addr = data;
@@ -1282,7 +1330,10 @@ Uint32 vdi_read_register(Int32 core_idx, Uint32 addr)
 	reg_addr = (uint64_t *)(addr + (uint64_t)vdi->vdb_register.virt_addr + ((uint64_t)core_idx*VPU_CORE_BASE_OFFSET));
 #else
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	reg_addr = (uint64_t *)(addr + (uint64_t)vdi->vdb_register.virt_addr);
+	// VLOG(INFO, "%s <%s:%d> vpu%d read 0x%x data = 0x%x.\n",
+	// 	FILE_TAG, __FUNCTION__, __LINE__, core_idx, addr, *(volatile Uint32 *)reg_addr);
 #endif
 	return *(volatile Uint32 *)reg_addr;
 }
@@ -1597,6 +1648,8 @@ Int32 vdi_read_memory(Int32 core_idx, PhysicalAddress addr,
 	return len;
 }
 
+// #define RESERVED_WORK_MEMORY
+
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 Int32 vdi_allocate_dma_memory(Int32 core_idx, vpu_buffer_t * vb,
 		MemTypes memTypes, Int32 inst_idx)
@@ -1652,9 +1705,9 @@ Int32 vdi_allocate_dma_memory(Int32 core_idx, vpu_buffer_t * vb,
 	vdb.flags = (VPU_ION_FLAG << 12 | (uint32_t)inst_idx << 6 | (uint32_t)memTypes) << 16;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(vdi->vpu_fd, VDI_IOCTL_ALLOCATE_PHYSICAL_MEMORY, &vdb) < 0) {
-		VLOG(ERR, "%s%02d Fail to allocate memory size=%d([error=%s]).\n",
-			FILE_TAG, inst_idx, vb->size, strerror(errno));
+	if (osal_ioctl(vdi->vpu_fd, VDI_IOCTL_ALLOCATE_PHYSICAL_MEMORY, &vdb, sizeof(vdb)) < 0) {
+		VLOG(ERR, "%s[core%02d]%02d Fail to allocate memory size=%d([error=%s]).\n",
+			FILE_TAG, core_idx, inst_idx, vb->size, strerror(errno));
 		return -1;
 	}
 	com_buf.flags = hbmem_flags;
@@ -1664,6 +1717,7 @@ Int32 vdi_allocate_dma_memory(Int32 core_idx, vpu_buffer_t * vb,
 
 #if defined(J5) || defined(J6)
 	if ((memTypes == DEC_WORK) || (memTypes == ENC_WORK)) {
+#ifdef __linux__
 		//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
@@ -1671,24 +1725,27 @@ Int32 vdi_allocate_dma_memory(Int32 core_idx, vpu_buffer_t * vb,
 				MAP_SHARED, vdi->vpu_fd, (__off_t)vdb.phys_addr);
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		if ((void *)vdb.virt_addr == MAP_FAILED) {
-			VLOG(ERR, "%s%02d Fail to import memory with paddr, size=%d.\n.",
-				FILE_TAG, inst_idx, vb->size);
+			VLOG(ERR, "%s[core%02d]%02d Fail to import memory with paddr, size=%d.\n.",
+				FILE_TAG, core_idx, inst_idx, vb->size);
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-			(void)ioctl(vdi->vpu_fd, VDI_IOCTL_FREE_PHYSICALMEMORY, &vdb);
+			(void)osal_ioctl(vdi->vpu_fd, VDI_IOCTL_FREE_PHYSICALMEMORY, &vdb, sizeof(vdb));
 			return -1;
 		}
+#else	/* qnx */
+		vdb.virt_addr = 0U;	// Not need access work buffer.
+#endif	/* end of __linux__ */
 		vdb.fd = 0;
 		*vb = vdb;
 	} else {
 #endif
 		ret = hb_mem_import_com_buf(&com_buf, &out_buf);
 		if (ret != 0) {
-			VLOG(ERR, "%s%02d Fail to import memory size=%d([error=%d]).\n.",
-				FILE_TAG, inst_idx, vb->size, ret);
+			VLOG(ERR, "%s[core%02d]%02d Fail to import memory size=%d([error=%d]).\n.",
+				FILE_TAG, core_idx, inst_idx, vb->size, ret);
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-			(void)ioctl(vdi->vpu_fd, VDI_IOCTL_FREE_PHYSICALMEMORY, &vdb);
+			(void)osal_ioctl(vdi->vpu_fd, VDI_IOCTL_FREE_PHYSICALMEMORY, &vdb, sizeof(vdb));
 			return -1;
 		}
 		vdb.fd = out_buf.fd;
@@ -1713,14 +1770,14 @@ Int32 vdi_allocate_dma_memory(Int32 core_idx, vpu_buffer_t * vb,
 		if (vdi_map_ion_phys(core_idx, inst_idx, &phys_map) == 0) {
 			vb->iova = phys_map.iova;
 		} else {
-			VLOG(ERR, "%s%02d %s:Fail to do map ion phys, fd=%d, physaddr=0x%llx, iova=0x%llx, virtaddr=0x%llx~0x%llx, "
-				"size=%d\n", FILE_TAG, inst_idx, __FUNCTION__,
+			VLOG(ERR, "%s[core%02d]%02d %s:Fail to do map ion phys, fd=%d, physaddr=0x%llx, iova=0x%llx, virtaddr=0x%llx~0x%llx, "
+				"size=%d\n", FILE_TAG, core_idx, inst_idx, __FUNCTION__,
 				vb->fd, vb->phys_addr, vb->iova, vb->virt_addr,
 				vb->virt_addr + vb->size, vb->size);
 			(void)munmap((void *)vb->virt_addr, vb->size);
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-			(void)ioctl(vdi->vpu_fd, VDI_IOCTL_FREE_PHYSICALMEMORY, &vdb);
+			(void)osal_ioctl(vdi->vpu_fd, VDI_IOCTL_FREE_PHYSICALMEMORY, &vdb, sizeof(vdb));
 			return -1;
 		}
 #endif
@@ -1732,20 +1789,25 @@ Int32 vdi_allocate_dma_memory(Int32 core_idx, vpu_buffer_t * vb,
 		map.size = vb->size;
 		if (vdi_map_ion_phys(core_idx, inst_idx, &map) == 0) {
 #else
+#ifdef __linux__
 		map.fd = vb->fd;
+#else
+		/* Notes: using shareid to support API in QNX */
+		map.fd = vb->share_id;
+#endif	/* end of __linux__ */
 		if (vdi_map_ion_fd(core_idx, inst_idx, &map) == 0) {
 #endif
 
 			vb->iova = map.iova;
 		} else {
-			VLOG(ERR, "%s%02d %s:Fail to do map ion fd=%d, physaddr=0x%llx, iova=0x%llx, virtaddr=0x%llx~0x%llx, "
-				"size=%d\n", FILE_TAG, inst_idx, __FUNCTION__,
+			VLOG(ERR, "%s[core%02d]%02d %s:Fail to do map ion fd=%d, physaddr=0x%llx, iova=0x%llx, virtaddr=0x%llx~0x%llx, "
+				"size=%d\n", FILE_TAG, core_idx, inst_idx, __FUNCTION__,
 				vb->fd, vb->phys_addr, vb->iova, vb->virt_addr,
 				vb->virt_addr + vb->size, vb->size);
 			(void)hb_mem_free_buf(vb->fd);
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-			(void)ioctl(vdi->vpu_fd, VDI_IOCTL_FREE_PHYSICALMEMORY, &vdb);
+			(void)osal_ioctl(vdi->vpu_fd, VDI_IOCTL_FREE_PHYSICALMEMORY, &vdb, sizeof(vdb));
 			return -1;
 		}
 #if defined(J5) || defined(J6)
@@ -1767,18 +1829,19 @@ Int32 vdi_allocate_dma_memory(Int32 core_idx, vpu_buffer_t * vb,
 	}
 	vmem_unlock(core_idx);
 	if (MAX_VPU_BUFFER_POOL == i) {
-		VLOG(ERR, "%s%02d Fail to find free poll "
+		VLOG(ERR, "%s[core%02d]%02d Fail to find free poll "
 			"vpu_buffer_pool_count=%d MAX_VPU_BUFFER_POOL=%d.\n",
-			FILE_TAG, inst_idx, vdi->vpu_buffer_pool_count, MAX_VPU_BUFFER_POOL);
+			FILE_TAG, core_idx, inst_idx, vdi->vpu_buffer_pool_count, MAX_VPU_BUFFER_POOL);
 
 #if defined(J5) || defined(J6)
 		if ((memTypes == DEC_WORK) || (memTypes == ENC_WORK)) {
 #ifdef J5
-
 			(void)vdi_unmap_ion_phys(core_idx, &phys_map);
 #endif
+#ifdef __linux__
 			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 			(void)munmap((void *)vb->virt_addr, vb->size);
+#endif
 		} else {
 #endif
 #if defined(J5) || defined(J6)
@@ -1794,13 +1857,13 @@ Int32 vdi_allocate_dma_memory(Int32 core_idx, vpu_buffer_t * vb,
 #endif
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-		(void)ioctl(vdi->vpu_fd, VDI_IOCTL_FREE_PHYSICALMEMORY, &vdb);
+		(void)osal_ioctl(vdi->vpu_fd, VDI_IOCTL_FREE_PHYSICALMEMORY, &vdb, sizeof(vdb));
 		return -1;
 	}
 
 	VLOG(INFO,
-		"%s%02d %s:fd=%d, physaddr=0x%llx, iova=0x%llx, virtaddr=0x%llx~0x%llx, size=0x%x, memtype=%d, handle=0x%llx.\n",
-		FILE_TAG, inst_idx, __FUNCTION__, vb->fd, vb->phys_addr, vb->iova, vb->virt_addr,
+		"%s[core%02d]%02d %s:fd=%d, physaddr=0x%llx, iova=0x%llx, virtaddr=0x%llx~0x%llx, size=0x%x, memtype=%d, handle=0x%llx.\n",
+		FILE_TAG, core_idx, inst_idx, __FUNCTION__, vb->fd, vb->phys_addr, vb->iova, vb->virt_addr,
 		vb->virt_addr + vb->size, vb->size, memTypes, vb->handle);
 
 	return 0;
@@ -1820,7 +1883,7 @@ uint64_t vdi_get_dma_memory_free_size(Int32 core_idx)
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(vdi->vpu_fd, VDI_IOCTL_GET_FREE_MEM_SIZE, &size) < 0) {
+	if (osal_ioctl(vdi->vpu_fd, VDI_IOCTL_GET_FREE_MEM_SIZE, &size, sizeof(size)) < 0) {
 		VLOG(ERR, "%s Fail to get free memory size=%d([error=%s]).\n", FILE_TAG, size, strerror(errno));
 		return 0U;
 	}
@@ -1962,16 +2025,16 @@ void vdi_free_dma_memory(Int32 core_idx, vpu_buffer_t * vb,
 	}
 
 #ifdef USE_ION
-	if (vdi->ion_fd <= 0) {
-		VLOG(ERR, "%s%02d Fail to free dma memory.\n", FILE_TAG, inst_idx);
+	if (vdi->ion_fd < 0) {
+		VLOG(ERR, "%s[core%02d]%02d Fail to free dma memory.\n", FILE_TAG, core_idx, inst_idx);
 		return;
 	}
 #endif
 	osal_memset(&vdb, 0x00, sizeof(hb_vpu_drv_buffer_t));
 
 	VLOG(INFO,
-		"%s%02d %s:fd=%d, physaddr=0x%llx, iova=0x%llx, virtaddr=0x%llx~0x%llx, size=0x%x,  memtype=%d, handle=0x%llx\n",
-		FILE_TAG, inst_idx, __FUNCTION__, vb->fd, vb->phys_addr, vb->iova, vb->virt_addr,
+		"%s[core%02d]%02d %s:fd=%d, physaddr=0x%llx, iova=0x%llx, virtaddr=0x%llx~0x%llx, size=0x%x,  memtype=%d, handle=0x%llx\n",
+		FILE_TAG, core_idx, inst_idx, __FUNCTION__, vb->fd, vb->phys_addr, vb->iova, vb->virt_addr,
 		vb->virt_addr + vb->size, vb->size, memTypes, vb->handle);
 
 	vmem_lock(core_idx);
@@ -1986,8 +2049,8 @@ void vdi_free_dma_memory(Int32 core_idx, vpu_buffer_t * vb,
 	vmem_unlock(core_idx);
 
 	if (vdb.size == 0U) {
-		VLOG(ERR, "%s%02d invalid buffer to free address = 0x%llx\n", FILE_TAG, inst_idx,
-			vdb.virt_addr);
+		VLOG(ERR, "%s[core%02d]%02d invalid buffer to free address = 0x%llx\n",
+			FILE_TAG, core_idx, inst_idx, vdb.virt_addr);
 		return;
 	}
 
@@ -2000,14 +2063,16 @@ void vdi_free_dma_memory(Int32 core_idx, vpu_buffer_t * vb,
 		if (vdi_unmap_ion_phys(core_idx, &phys_map) == 0) {
 			vb->iova = 0;
 		} else {
-			VLOG(ERR, "%s%02d %s:Fail to vdi_unmap_ion_phys fd=%d, physaddr=0x%llx, iova=0x%llx"
-				"virtaddr=0x%llx~0x%llx, size=%d\n", FILE_TAG, inst_idx, __FUNCTION__,
+			VLOG(ERR, "%s[core%02d]%02d %s:Fail to vdi_unmap_ion_phys fd=%d, physaddr=0x%llx, iova=0x%llx"
+				"virtaddr=0x%llx~0x%llx, size=%d\n", FILE_TAG, core_idx, inst_idx, __FUNCTION__,
 				vb->fd, vb->phys_addr, vb->iova, vb->virt_addr,
 				vb->virt_addr + vb->size, vb->size);
 		}
 #endif
+#ifdef __linux__
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		(void)munmap((void *)vb->virt_addr, vb->size);
+#endif
 	} else {
 #endif
 #if defined(J5) || defined(J6)
@@ -2017,21 +2082,26 @@ void vdi_free_dma_memory(Int32 core_idx, vpu_buffer_t * vb,
 		map.size = vb->size;
 		if (vdi_unmap_ion_phys(core_idx, &map) == 0) {
 #else
+#ifdef __linux__
 		map.fd = vb->fd;
+#else
+		/* Notes: using shareid to support API in QNX */
+		map.fd = vb->share_id;
+#endif
 		map.iova = vb->iova;
 		if (vdi_unmap_ion_fd(core_idx, &map) == 0) {
 #endif
 			vb->iova = 0;
 		} else {
-			VLOG(ERR, "%s%02d %s:Fail to vdi_unmap_ion_fd=%d, physaddr=0x%llx, iova=0x%llx"
-				"virtaddr=0x%llx~0x%llx, size=%d\n", FILE_TAG, inst_idx, __FUNCTION__,
+			VLOG(ERR, "%s[core%02d]%02d %s:Fail to vdi_unmap_ion_fd=%d, physaddr=0x%llx, iova=0x%llx"
+				"virtaddr=0x%llx~0x%llx, size=%d\n", FILE_TAG, core_idx, inst_idx, __FUNCTION__,
 				vb->fd, vb->phys_addr, vb->iova, vb->virt_addr,
 				vb->virt_addr + vb->size, vb->size);
 		}
 #endif
 		if (hb_mem_free_buf(vb->fd) != 0) {
-			VLOG(ERR, "%s%02d Fail to free fd=%d\n",
-				FILE_TAG, inst_idx, vb->fd);
+			VLOG(ERR, "%s[core%02d]%02d Fail to free fd=%d\n",
+				FILE_TAG, core_idx, inst_idx, vb->fd);
 		}
 #if defined(J5) || defined(J6)
 	}
@@ -2039,9 +2109,9 @@ void vdi_free_dma_memory(Int32 core_idx, vpu_buffer_t * vb,
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(vdi->vpu_fd, VDI_IOCTL_FREE_PHYSICALMEMORY, &vdb) < 0) {
-		VLOG(ERR, "%s%02d Fail to free physical memory([error=%s]).\n",
-			FILE_TAG, inst_idx, strerror(errno));
+	if (osal_ioctl(vdi->vpu_fd, VDI_IOCTL_FREE_PHYSICALMEMORY, &vdb, sizeof(vdb)) < 0) {
+		VLOG(ERR, "%s[core%02d]%02d Fail to free physical memory([error=%s]).\n",
+			FILE_TAG, core_idx, inst_idx, strerror(errno));
 	}
 	//ReleaseIonMemory(vb);
 
@@ -2070,14 +2140,14 @@ Int32 vdi_invalidate_dma_memory(Int32 core_idx, vpu_buffer_t * vb,
 		return -1;
 	}
 
-	if (vdi->ion_fd <= 0) {
-		VLOG(ERR, "%s%02d Invalid ion fd %d.\n", FILE_TAG, inst_idx, vdi->ion_fd);
+	if (vdi->ion_fd < 0) {
+		VLOG(ERR, "%s[core%02d]%02d Invalid ion fd %d.\n", FILE_TAG, core_idx, inst_idx, vdi->ion_fd);
 		return -1;
 	}
 
 	ret = InvalidateIonMemory(vb, offset, size);
 	if (ret < 0) {
-		VLOG(ERR, "%s%02d Fail to invalidate ion memory.\n", FILE_TAG, inst_idx);
+		VLOG(ERR, "%s[core%02d]%02d Fail to invalidate ion memory.\n", FILE_TAG, core_idx, inst_idx);
 	}
 
 	return ret;
@@ -2104,14 +2174,14 @@ Int32 vdi_flush_dma_memory(Int32 core_idx, vpu_buffer_t * vb,
 		return -1;
 	}
 
-	if (vdi->ion_fd <= 0) {
-		VLOG(ERR, "%s%02d Invalid ion fd %d.\n", FILE_TAG, inst_idx, vdi->ion_fd);
+	if (vdi->ion_fd < 0) {
+		VLOG(ERR, "%s[core%02d]%02d Invalid ion fd %d.\n", FILE_TAG, core_idx, inst_idx, vdi->ion_fd);
 		return -1;
 	}
 
 	ret = FlushIonMemory(vb, offset, size);
 	if (ret < 0) {
-		VLOG(ERR, "%s%02d Fail to flush ion memory.\n", FILE_TAG, inst_idx);
+		VLOG(ERR, "%s[core%02d]%02d Fail to flush ion memory.\n", FILE_TAG, core_idx, inst_idx);
 	}
 
 	return ret;
@@ -2206,7 +2276,7 @@ Int32 vdi_set_clock_gate(Int32 core_idx, Int32 enable)
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(vdi->vpu_fd, VDI_IOCTL_SET_CLOCK_GATE, &enable) < 0) {
+	if (osal_ioctl(vdi->vpu_fd, VDI_IOCTL_SET_CLOCK_GATE, &enable, sizeof(enable)) < 0) {
 		VLOG(ERR, "%s Fail to set clock %d[error=%s]).\n", FILE_TAG, enable, strerror(errno));
 		return -1;
 	}
@@ -2381,7 +2451,7 @@ Int32 vdi_wait_interrupt(Int32 core_idx, Int32 timeout)
 #endif
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(vdi->vpu_fd, VDI_IOCTL_WAIT_INTERRUPT, (void*)&intr_info);
+	ret = osal_ioctl(vdi->vpu_fd, VDI_IOCTL_WAIT_INTERRUPT, (void*)&intr_info, sizeof(intr_info));
 	if (ret != 0) {
 		return -1;
 	}
@@ -2605,7 +2675,7 @@ Int32 vdi_allocate_instance_id(Int32 core_idx)
 	inst_info.core_idx = (uint32_t)core_idx;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(vdi->vpu_fd, VDI_IOCTL_ALLOCATE_INSTANCE_ID, &inst_info) < 0) {
+	if (osal_ioctl(vdi->vpu_fd, VDI_IOCTL_ALLOCATE_INSTANCE_ID, &inst_info, sizeof(inst_info)) < 0) {
 		VLOG(ERR, "%s Fail to allocate instance id([error=%s]).\n", FILE_TAG, strerror(errno));
 		return -1;
 	}
@@ -2638,15 +2708,13 @@ Int32 vdi_free_instance_id(Int32 core_idx, Int32 inst_idx)
 	inst_info.core_idx = (uint32_t)core_idx;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (ioctl(vdi->vpu_fd, VDI_IOCTL_FREE_INSTANCE_ID, &inst_info) < 0) {
+	if (osal_ioctl(vdi->vpu_fd, VDI_IOCTL_FREE_INSTANCE_ID, &inst_info, sizeof(inst_info)) < 0) {
 		VLOG(ERR, "%s Fail to free instance id([error=%s]).\n", FILE_TAG, strerror(errno));
 		return -1;
 	}
 
 	return 0;
 }
-
-#endif	//#if defined(linux) || defined(__linux) || defined(ANDROID)
 
 Int32 vdi_open_poll_fd(Int32 core_idx, Int32 inst_idx, Int32 reason, Int32 *pollFd)
 {
@@ -2667,6 +2735,11 @@ Int32 vdi_open_poll_fd(Int32 core_idx, Int32 inst_idx, Int32 reason, Int32 *poll
 	snprintf(dev_name, MAX_FILE_PATH, "/dev/%s%s", VPU_DEV_NAME, pac_bus_id);
 #else
 	snprintf(dev_name, MAX_FILE_PATH, "/dev/%s", VPU_DEV_NAME);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	if (core_idx > 0) {
+		snprintf(dev_name, MAX_FILE_PATH, "/dev/%s%d", VPU_DEV_NAME, core_idx);
+	}
+#endif
 #endif
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	fd = open(dev_name, O_RDWR|O_CLOEXEC);
@@ -2680,7 +2753,7 @@ Int32 vdi_open_poll_fd(Int32 core_idx, Int32 inst_idx, Int32 reason, Int32 *poll
 	intr_info.intr_inst_index = inst_idx;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(fd, VDI_IOCTL_POLL_WAIT_INSTANCE, (void *)&intr_info);
+	ret = osal_ioctl(fd, VDI_IOCTL_POLL_WAIT_INSTANCE, (void *)&intr_info, sizeof(intr_info));
 	if (ret != 0) {
 		VLOG(ERR, "%s Fail to set poll instance([error=%s]).\n", FILE_TAG, strerror(errno));
 		close(fd);
@@ -2731,7 +2804,7 @@ Int32 vdi_signal_poll_fd(Int32 core_idx, Int32 inst_idx, Int32 reason)
 	intr_info.intr_inst_index = inst_idx;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(vdi->vpu_fd, VDI_IOCTL_POLL_WAIT_INSTANCE, (void *)&intr_info);
+	ret = osal_ioctl(vdi->vpu_fd, VDI_IOCTL_POLL_WAIT_INSTANCE, (void *)&intr_info, sizeof(intr_info));
 	if (ret != 0) {
 		VLOG(ERR, "%s Fail to signal poll instance([error=%s]).\n", FILE_TAG, strerror(errno));
 		return -1;
@@ -2763,7 +2836,7 @@ Int32 vdi_set_mc_ctx_info(Int32 core_idx, Int32 inst_idx, hb_vpu_ctx_info_t * co
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(vdi->vpu_fd, VDI_IOCTL_SET_CTX_INFO, (void *)config);
+	ret = osal_ioctl(vdi->vpu_fd, VDI_IOCTL_SET_CTX_INFO, (void *)config, sizeof(*config));
 	if (ret != 0) {
 		VLOG(ERR, "%s Fail to set ctx information([error=%s]).\n", FILE_TAG, strerror(errno));
 		return -1;
@@ -2795,7 +2868,7 @@ Int32 vdi_set_mc_status(Int32 core_idx, Int32 inst_idx, hb_vpu_status_info_t * s
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(vdi->vpu_fd, VDI_IOCTL_SET_STATUS_INFO, (void *)status);
+	ret = osal_ioctl(vdi->vpu_fd, VDI_IOCTL_SET_STATUS_INFO, (void *)status, sizeof(*status));
 	if (ret != 0) {
 		VLOG(ERR, "%s Fail to set status information([error=%s]).\n", FILE_TAG, strerror(errno));
 		return -1;
@@ -2827,7 +2900,7 @@ Int32 vdi_map_ion_fd(Int32 core_idx, Int32 inst_idx, hb_vpu_ion_fd_map_t * map)
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(vdi->vpu_fd, VDI_IOCTL_MAP_ION_FD, (void *)map);
+	ret = osal_ioctl(vdi->vpu_fd, VDI_IOCTL_MAP_ION_FD, (void *)map, sizeof(*map));
 	if (ret != 0) {
 		VLOG(ERR, "%s Fail to map ion fd %d([error=%s]).\n", FILE_TAG, map->fd, strerror(errno));
 		return -1;
@@ -2854,7 +2927,7 @@ Int32 vdi_unmap_ion_fd(Int32 core_idx, hb_vpu_ion_fd_map_t * unmap)
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(vdi->vpu_fd, VDI_IOCTL_UNMAP_ION_FD, (void *)unmap);
+	ret = osal_ioctl(vdi->vpu_fd, VDI_IOCTL_UNMAP_ION_FD, (void *)unmap, sizeof(*unmap));
 	if (ret != 0) {
 		VLOG(ERR, "%s Fail to unmap ion phys([error=%s]).\n", FILE_TAG, strerror(errno));
 		return -1;
@@ -2886,7 +2959,7 @@ Int32 vdi_map_ion_phys(Int32 core_idx, Int32 inst_idx, hb_vpu_ion_phys_map_t * m
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(vdi->vpu_fd, VDI_IOCTL_MAP_ION_PHYS, (void *)map);
+	ret = osal_ioctl(vdi->vpu_fd, VDI_IOCTL_MAP_ION_PHYS, (void *)map, sizeof(*map));
 	if (ret != 0) {
 		VLOG(ERR, "%s Fail to map ion phys([error=%s]).\n", FILE_TAG, strerror(errno));
 		return -1;
@@ -2913,7 +2986,7 @@ Int32 vdi_unmap_ion_phys(Int32 core_idx, hb_vpu_ion_phys_map_t * unmap)
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(vdi->vpu_fd, VDI_IOCTL_UNMAP_ION_PHYS, (void *)unmap);
+	ret = osal_ioctl(vdi->vpu_fd, VDI_IOCTL_UNMAP_ION_PHYS, (void *)unmap, sizeof(*unmap));
 	if (ret != 0) {
 		VLOG(ERR, "%s Fail to unmap ion phys([error=%s]).\n", FILE_TAG, strerror(errno));
 		return -1;
@@ -2926,28 +2999,33 @@ Int32 vdi_unmap_ion_phys(Int32 core_idx, hb_vpu_ion_phys_map_t * unmap)
 Int32 vdi_set_enc_dec_pic_fifo(Int32 core_idx, CodecInst* instance)
 {
 	vdi_info_t *vdi;
-	Int32 ret = 0;
+	Int32 ret = (Int32)RETCODE_SUCCESS;
 	hb_vpu_prio_enc_data_t enc_data = {0, };
 
 	vdi = vdi_get_vdi(core_idx);
 	if (vdi == NULL) {
 		VLOG(ERR, "%s <%s:%d> Invalid vdi(%p).\n", FILE_TAG, __FUNCTION__, __LINE__, vdi);
-		return -1;
+		return (Int32)RETCODE_FAILURE;
 	}
 
 	enc_data.inst_idx = (uint32_t)instance->instIndex;
 	enc_data.priority = (uint32_t)instance->cmd_prio;
-	enc_data.codecMode = instance->codecMode;
-	enc_data.core_idx = (uint32_t)instance->coreIdx;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(vdi->vpu_fd, VDI_IOCTL_SET_ENC_DEC_PIC, (void *)&enc_data);
-	if (ret != 0) {
-		VLOG(ERR, "%s Fail to set enc prio([error=%s]).\n", FILE_TAG, strerror(errno));
-		return -1;
+	ret = osal_ioctl(vdi->vpu_fd, VDI_IOCTL_SET_ENC_DEC_PIC, (void *)&enc_data, sizeof(enc_data));
+	if (ret != RETCODE_SUCCESS) {
+		if (ret == (Int32)RETCODE_CMD_IN_PROCESS) {
+			VLOG(WARN, "%s%02d <%s:%d> Command in process now.\n", FILE_TAG, enc_data.inst_idx, __FUNCTION__, __LINE__);
+		} else if (ret == (Int32)RETCODE_CMD_QUEUE_NOT_READY) {
+			VLOG(TRACE, "%s%02d <%s:%d> Command queue is not ready now.\n", FILE_TAG, enc_data.inst_idx, __FUNCTION__, __LINE__);
+		} else if (ret == (Int32)RETCODE_FAILURE) {
+			VLOG(ERR, "%s%02d <%s:%d> Timeout to queue this command.\n", FILE_TAG, enc_data.inst_idx, __FUNCTION__, __LINE__);
+		} else {
+			ret = (Int32)RETCODE_FAILURE;
+			VLOG(ERR, "%s%02d <%s:%d> Failed to queue this command.\n", FILE_TAG, enc_data.inst_idx, __FUNCTION__, __LINE__);
+		}
 	}
-
-	return 0;
+	return ret;
 }
 #endif
 
@@ -2971,7 +3049,7 @@ Int32 vdi_codec_vpf_bind(Int32 fd, Int32 *channel_idx)
 	ext_ctrl.arg = channel_idx;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(fd, VIO_IOC_SET_CTRL, &ext_ctrl);
+	ret = osal_ioctl(fd, VIO_IOC_SET_CTRL, &ext_ctrl, sizeof(ext_ctrl));
 	if (ret < 0) {
 		VLOG(ERR, "failed to ioctl: VIO_IOC_SET_CTRL (%d - %s)\n",
 				errno, strerror(errno));
@@ -2995,7 +3073,7 @@ Int32 vdi_codec_vpf_get_cfg(Int32 fd, Int32 *num_frames)
 	ext_ctrl.arg = num_frames;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(fd, VIO_IOC_SET_CTRL, &ext_ctrl);
+	ret = osal_ioctl(fd, VIO_IOC_SET_CTRL, &ext_ctrl, sizeof(ext_ctrl));
 	if (ret < 0) {
 		VLOG(ERR, "failed to ioctl: VIO_IOC_SET_CTRL (%d - %s)\n",
 				errno, strerror(errno));
@@ -3019,7 +3097,7 @@ Int32 vdi_codec_vpf_dqbuf(Int32 fd, frame_desc_t *frameinfo)
 	ext_ctrl.arg = frameinfo;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(fd, VIO_IOC_SET_CTRL, &ext_ctrl);
+	ret = osal_ioctl(fd, VIO_IOC_SET_CTRL, &ext_ctrl, sizeof(ext_ctrl));
 	if (ret < 0) {
 		if (errno != ETIMEDOUT) {
 			VLOG(ERR, "failed to codec_vpf_dqbuf (%d - %s)\n",
@@ -3046,7 +3124,7 @@ Int32 vdi_codec_vpf_qbuf(Int32 fd, frame_desc_t *frameinfo)
 	ext_ctrl.arg = frameinfo;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(fd, VIO_IOC_SET_CTRL, &ext_ctrl);
+	ret = osal_ioctl(fd, VIO_IOC_SET_CTRL, &ext_ctrl, sizeof(ext_ctrl));
 	if (ret < 0) {
 		if (errno != ETIMEDOUT) {
 			VLOG(ERR, "failed to codec_vpf_qbuf (%d - %s)\n",
@@ -3076,7 +3154,7 @@ Int32 vdi_codec_vpf_querybuf(Int32 fd, struct vbuf_group_info *buffer)
 	ext_ctrl.arg = buffer;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(fd, VIO_IOC_SET_CTRL, &ext_ctrl);
+	ret = osal_ioctl(fd, VIO_IOC_SET_CTRL, &ext_ctrl, sizeof(ext_ctrl));
 	if (ret < 0) {
 		VLOG(ERR, "failed to ioctl: VIO_IOC_SET_CTRL (%d - %s)\n",
 				errno, strerror(errno));

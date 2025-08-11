@@ -1,3 +1,3 @@
-LIST=SPI
-SPILIST=aarch64 dwc stl
+LIST=spi
+EARLY_DIRS=stl
 include recurse.mk

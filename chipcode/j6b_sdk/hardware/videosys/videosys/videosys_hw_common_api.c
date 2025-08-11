@@ -7,8 +7,10 @@
 
 #include "osal.h"
 #include "videosys_hw_common_api.h"
-#if defined(CONFIG_HOBOT_FUSA_DIAG)
-#include <linux/hobot_diag.h>
+#ifdef __linux__
+#include <linux/io.h>
+#else
+#include "linux_compat/io.h"
 #endif
 #if defined(CONFIG_HOBOT_VIDEOSYS_STL) || defined(CONFIG_HOBOT_VIDEOSYS_STL_MODULE)
 #include "hobot_videosys_stl.h"

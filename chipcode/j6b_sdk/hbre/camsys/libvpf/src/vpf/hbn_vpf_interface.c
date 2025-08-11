@@ -18,7 +18,7 @@
 #include "vpf_buf_mgr.h"
 #include "vpf_cfg_parse.h"
 #include "vpf_error.h"
-
+#include "hb_camsys_osal.h"
 
 osal_static hbn_version_t g_vpf_version = { 1, 2 };
 
@@ -376,7 +376,7 @@ hobot_status hbn_vnode_open(hb_vnode_type vnode_type, uint32_t hw_id, int32_t ct
 	vnode->hw_id = hw_id;
 	vnode->ctx_id = ctx_id;
 	vnode->vnode_type = vnode_type;
-	clock_gettime(CLOCK_MONOTONIC, &vnode->init_timestamps);
+	clock_gettime(CLOCK_MONOTONIC_RAW, &vnode->init_timestamps);
 	pthread_mutex_init(&vnode->lock, NULL);
 	vnode->ref_cnt = 0;
 	magic_fd = vnode_alloc_magic_fd(vnode);
@@ -464,6 +464,10 @@ hobot_status hbn_vnode_close(hbn_vnode_handle_t vnode_fd)
 			vnode_buf_mgr_destroy(vnode->out_buf_mgr[i]);
 	}
 
+	if (vnode->cb_run == 1u) {
+		vnode->cb_run = 0;
+		pthread_join(vnode->cb_thread, NULL);
+	}
 	vnode_free_magic_fd(vnode);
 	pthread_mutex_destroy(&vnode->lock);
 
@@ -494,7 +498,7 @@ hobot_status hbn_vnode_close(hbn_vnode_handle_t vnode_fd)
  * @design
  */
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-hobot_status hbn_vnode_set_attr_i(hbn_vnode_handle_t vnode_fd, void *attr, size_t size)
+hobot_status hbn_vnode_set_attr_s(hbn_vnode_handle_t vnode_fd, void *attr, size_t size)
 {
 	int32_t ret = 0;
 	uint32_t i;
@@ -571,9 +575,8 @@ err:
  * @callergraph
  * @design
  */
-
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-hobot_status hbn_vnode_get_attr_i(hbn_vnode_handle_t vnode_fd, void *attr, size_t size)
+hobot_status hbn_vnode_get_attr_s(hbn_vnode_handle_t vnode_fd, void *attr, size_t size)
 {
 	int32_t ret;
 	vnode_entity_t *vnode;
@@ -636,7 +639,7 @@ err:
  */
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
-hobot_status hbn_vnode_set_attr_ex_i(hbn_vnode_handle_t vnode_fd, void *attr, size_t size)
+hobot_status hbn_vnode_set_attr_ex_s(hbn_vnode_handle_t vnode_fd, void *attr, size_t size)
 {
 	int32_t ret;
 	vnode_entity_t *vnode;
@@ -717,7 +720,7 @@ err:
  */
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
-hobot_status hbn_vnode_get_attr_ex_i(hbn_vnode_handle_t vnode_fd, void *attr, size_t size)
+hobot_status hbn_vnode_get_attr_ex_s(hbn_vnode_handle_t vnode_fd, void *attr, size_t size)
 {
 	int32_t ret;
 	vnode_entity_t *vnode;
@@ -876,7 +879,7 @@ err:
  * @design
  */
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-hobot_status hbn_vnode_set_ochn_attr_i(hbn_vnode_handle_t vnode_fd, uint32_t ochn_id, void *attr, size_t size)
+hobot_status hbn_vnode_set_ochn_attr_s(hbn_vnode_handle_t vnode_fd, uint32_t ochn_id, void *attr, size_t size)
 {
 	int32_t ret = 0;
 	vnode_entity_t *vnode;
@@ -951,7 +954,7 @@ err:
  */
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
-hobot_status hbn_vnode_set_ochn_attr_ex_i(hbn_vnode_handle_t vnode_fd, uint32_t ochn_id, void *attr, size_t size)
+hobot_status hbn_vnode_set_ochn_attr_ex_s(hbn_vnode_handle_t vnode_fd, uint32_t ochn_id, void *attr, size_t size)
 {
 	int32_t ret = 0;
 	vnode_entity_t *vnode;
@@ -1024,7 +1027,7 @@ err:
  */
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
-hobot_status hbn_vnode_get_ochn_attr_i(hbn_vnode_handle_t vnode_fd, uint32_t ochn_id, void *attr, size_t size)
+hobot_status hbn_vnode_get_ochn_attr_s(hbn_vnode_handle_t vnode_fd, uint32_t ochn_id, void *attr, size_t size)
 {
 	int32_t ret = 0;
 	vnode_entity_t *vnode;
@@ -1249,7 +1252,7 @@ err:
  * @design
  */
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-hobot_status hbn_vnode_set_ichn_attr_i(hbn_vnode_handle_t vnode_fd, uint32_t ichn_id, void *attr, size_t size)
+hobot_status hbn_vnode_set_ichn_attr_s(hbn_vnode_handle_t vnode_fd, uint32_t ichn_id, void *attr, size_t size)
 {
 	int32_t ret = 0;
 	vnode_entity_t *vnode;
@@ -1324,7 +1327,7 @@ err:
  */
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
-hobot_status hbn_vnode_set_ichn_attr_ex_i(hbn_vnode_handle_t vnode_fd, uint32_t ichn_id, void *attr, size_t size)
+hobot_status hbn_vnode_set_ichn_attr_ex_s(hbn_vnode_handle_t vnode_fd, uint32_t ichn_id, void *attr, size_t size)
 {
 	int32_t ret = 0;
 	vnode_entity_t *vnode;
@@ -1396,7 +1399,7 @@ err:
  */
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
-hobot_status hbn_vnode_get_ichn_attr_i(hbn_vnode_handle_t vnode_fd, uint32_t ichn_id, void *attr, size_t size)
+hobot_status hbn_vnode_get_ichn_attr_s(hbn_vnode_handle_t vnode_fd, uint32_t ichn_id, void *attr, size_t size)
 {
 	int32_t ret = 0;
 	vnode_entity_t *vnode;
@@ -1501,7 +1504,7 @@ err:
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
-hobot_status hbn_vnode_set_inter_attr_i(hbn_vnode_handle_t vnode_fd, void *attr, size_t size)
+hobot_status hbn_vnode_set_inter_attr_s(hbn_vnode_handle_t vnode_fd, void *attr, size_t size)
 {
 	int32_t ret = 0;
 	uint32_t i;
@@ -1697,14 +1700,14 @@ hobot_status hbn_vnode_set_ctrl(hbn_vnode_handle_t vnode_fd, vpf_ext_ctrl_t *ext
 	}
 
 #if defined __linux__
-	ret = vpf_ioc_set_ctrl(vnode->ichn_fd[0], ext_ctrl, sizeof(ext_ctrl));
+	ret = vpf_ioc_set_ctrl(vnode->ichn_fd[0], ext_ctrl, sizeof(vpf_ext_ctrl_t));
 #elif defined __QNX__
 	ret = vnode_set_ctrl(vnode, ext_ctrl);
 #endif
 	if (ret < 0) {
 		ret = -HBN_STATUS_ILLEGAL_ATTR;
 		vpf_err("%s ctx %d vpf_ioc_set_ctrl failed %s %s\n", vnode->name, vnode->ctx_id,
-				vpf_err_type(ret), vpf_err_info(ret));
+			vpf_err_type(ret), vpf_err_info(ret));
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
 		goto err;
 	}
@@ -1762,7 +1765,7 @@ hobot_status hbn_vnode_get_ctrl(hbn_vnode_handle_t vnode_fd, vpf_ext_ctrl_t *ext
 		goto err;
 	}
 #if defined __linux__
-	ret = vpf_ioc_get_ctrl(vnode->ichn_fd[0], ext_ctrl, sizeof(ext_ctrl));
+	ret = vpf_ioc_get_ctrl(vnode->ichn_fd[0], ext_ctrl, sizeof(vpf_ext_ctrl_t));
 #elif defined __QNX__
 	ret = vnode_get_ctrl(vnode, ext_ctrl);
 #endif
@@ -1861,9 +1864,19 @@ hobot_status hbn_vnode_start(hbn_vnode_handle_t vnode_fd)
 		}
 	}
 
-	if (vnode->vnode_ex_start != NULL)
-		vnode->vnode_ex_start(vnode_fd);
-	clock_gettime(CLOCK_MONOTONIC, &time_now);
+	if (vnode->vnode_ex_start != NULL) {
+		ret = vnode->vnode_ex_start(vnode_fd);
+		if (ret < 0) {
+			ret = -HBN_STATUS_NODE_START_FAIL;
+			vpf_err("%s ctx %d vnode_ex_start failed %s %s\n",
+				vnode->name, vnode->ctx_id,
+				vpf_err_type(ret), vpf_err_info(ret));
+		}
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
+		goto err;
+	}
+
+	clock_gettime(CLOCK_MONOTONIC_RAW, &time_now);
 	vpf_log("%s ctx%d vnode done. cost_time = %lld ms\n", vnode->name, vnode->ctx_id,
 			timespec_diff_in_ms(&vnode->init_timestamps, &time_now));
 err:
@@ -2074,7 +2087,6 @@ hobot_status hbn_vnode_getframe(hbn_vnode_handle_t vnode_fd, uint32_t ochn_id, u
 
 	vnode_image = &buf_mgr->image[frame_desc.bufferindex];
 	memcpy(&buf_mgr->frame_desc[frame_desc.bufferindex], &frame_desc, sizeof(frame_desc_t));
-	//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS]
 	frame_desc_cov_info(&vnode_image->info, &frame_desc);
 	memcpy(out_img, vnode_image, sizeof(hbn_vnode_image_t));
 
@@ -2141,7 +2153,7 @@ hobot_status hbn_vnode_getframe_cond(hbn_vnode_handle_t vnode_fd, uint32_t ochn_
 			goto err;
 		}
 	} else {
-		clock_gettime(CLOCK_MONOTONIC, &time_now);
+		clock_gettime(CLOCK_MONOTONIC_RAW, &time_now);
 		time_start_ms = (time_now.tv_sec * (int64_t)TIME_UNIT_1000) + (time_now.tv_nsec / (int64_t)TIME_UNIT_1000000);
 		time_comp_ms = time_start_ms - cond_time;
 		if (cond_time < 0) {
@@ -2152,7 +2164,7 @@ hobot_status hbn_vnode_getframe_cond(hbn_vnode_handle_t vnode_fd, uint32_t ochn_
 			}
 		}
 		while (1) {
-			clock_gettime(CLOCK_MONOTONIC, &time_update);
+			clock_gettime(CLOCK_MONOTONIC_RAW, &time_update);
 			time_update_ms =
 				(time_update.tv_sec * (int64_t)TIME_UNIT_1000) + (time_update.tv_nsec / (int64_t)TIME_UNIT_1000000);
 			if ((time_update_ms - time_start_ms) >= (int64_t)millisecondTimeout) {
@@ -2265,7 +2277,6 @@ hobot_status hbn_vnode_getframe_group(hbn_vnode_handle_t vnode_fd, uint32_t ochn
 	}
 
 	image_group = &buf_mgr->image_group[frame_desc.bufferindex];
-	//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS]
 	frame_desc_cov_info(&image_group->info, &frame_desc);
 	memcpy(out_img, image_group, sizeof(hbn_vnode_image_group_t));
 	memcpy(&buf_mgr->frame_desc[frame_desc.bufferindex], &frame_desc, sizeof(frame_desc_t));
@@ -2339,7 +2350,7 @@ hobot_status hbn_vnode_getframe_group_cond(hbn_vnode_handle_t vnode_fd, uint32_t
 			goto err;
 		}
 	} else {
-		clock_gettime(CLOCK_MONOTONIC, &time_now);
+		clock_gettime(CLOCK_MONOTONIC_RAW, &time_now);
 		time_start_ms = (time_now.tv_sec * (int64_t)TIME_UNIT_1000) + (time_now.tv_nsec / (int64_t)TIME_UNIT_1000000);
 		time_comp_ms = time_start_ms - cond_time;
 		vpf_dbg("time_comp_ms=%lld,time_start_ms=%lld, cond_time=%d\n", time_comp_ms, time_start_ms, cond_time);
@@ -2351,7 +2362,7 @@ hobot_status hbn_vnode_getframe_group_cond(hbn_vnode_handle_t vnode_fd, uint32_t
 			}
 		}
 		while (1) {
-			clock_gettime(CLOCK_MONOTONIC, &time_update);
+			clock_gettime(CLOCK_MONOTONIC_RAW, &time_update);
 			time_update_ms =
 				(time_update.tv_sec * (int64_t)TIME_UNIT_1000) + (time_update.tv_nsec / (int64_t)TIME_UNIT_1000000);
 			if ((time_update_ms - time_start_ms) >= (int64_t)millisecondTimeout) {
@@ -2413,6 +2424,8 @@ err:
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 osal_static void vnode_image_cov_desc(hbn_vnode_image_t *img, frame_desc_t *frame_desc)
 {
+	int32_t i;
+
 	(void)memset(frame_desc, 0, sizeof(*frame_desc));
 
 	//copy frame info
@@ -2427,8 +2440,9 @@ osal_static void vnode_image_cov_desc(hbn_vnode_image_t *img, frame_desc_t *fram
 	frame_desc->num_planes = (uint32_t)img->buffer.plane_cnt;
 	frame_desc->bit_map = 0x1;
 	memcpy(frame_desc->ion_id[0], img->buffer.share_id, sizeof(img->buffer.share_id));
-	//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS]
-	memcpy(frame_desc->addr_offset[0], img->buffer.offset, sizeof(img->buffer.offset));
+	for (i = 0; i < MAX_GRAPHIC_BUF_COMP; i++)
+		frame_desc->addr_offset[0][i] = (uint32_t)img->buffer.offset[i];
+
 	vpf_dbg("bufferindex %d ion id %d\n", frame_desc->bufferindex, frame_desc->ion_id[0][0]);
 }
 
@@ -2456,6 +2470,7 @@ osal_static void vnode_image_cov_desc(hbn_vnode_image_t *img, frame_desc_t *fram
 osal_static void vnode_image_group_cov_desc(hbn_vnode_image_group_t *img_group, frame_desc_t *frame_desc)
 {
 	uint32_t i;
+	int32_t j;
 
 	//copy frame info
 	frame_desc->frameid.frame_id = img_group->info.frame_id;
@@ -2473,9 +2488,9 @@ osal_static void vnode_image_group_cov_desc(hbn_vnode_image_group_t *img_group, 
 		frame_desc->num_planes = (uint32_t)img_group->buf_group.graph_group[i].plane_cnt;
 		memcpy(frame_desc->ion_id[i], img_group->buf_group.graph_group[i].share_id,
 			sizeof(img_group->buf_group.graph_group[i].share_id));
-		//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS]
-		memcpy(frame_desc->addr_offset[i], img_group->buf_group.graph_group[i].offset,
-			sizeof(img_group->buf_group.graph_group[i].offset));
+
+		for (j = 0; j < MAX_GRAPHIC_BUF_COMP; j++)
+			frame_desc->addr_offset[i][j] = (uint32_t)img_group->buf_group.graph_group[i].offset[j];
 	}
 	vpf_dbg("bufferindex %d ion id %d\n", frame_desc->bufferindex, frame_desc->ion_id[0][0]);
 }
@@ -2581,7 +2596,6 @@ err:
 hobot_status hbn_vnode_sendframe(hbn_vnode_handle_t vnode_fd, uint32_t ichn_id, hbn_vnode_image_t *img)
 {
 	int32_t ret = 0;
-	uint32_t millisecondTimeout = HBN_GETFRAME_TIMEOUT;
 	frame_desc_t frame_desc;
 	vnode_entity_t *vnode;
 
@@ -2626,7 +2640,7 @@ hobot_status hbn_vnode_sendframe(hbn_vnode_handle_t vnode_fd, uint32_t ichn_id, 
 		goto err;
 	}
 
-	ret = vio_dev_node_dqbuf_poll(vnode->ichn_fd[ichn_id], &frame_desc, (int32_t)millisecondTimeout);
+	ret = vio_dev_node_dqbuf_poll(vnode->ichn_fd[ichn_id], &frame_desc, (int32_t)vnode->time_out);
 	if (ret < 0) {
 		if (ret != -HBN_STATUS_NODE_POLL_HUP) {
 			ret = -HBN_STATUS_NODE_DEQUE_ERROR;
@@ -2867,7 +2881,7 @@ hobot_status hbn_vnode_get_output_frame(hbn_vnode_handle_t vnode_fd, uint32_t oc
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
 		goto err;
 	}
-	//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS]
+
 	frame_desc_cov_info(&img->info, &frame_desc);
 	vpf_dbg("%s ctx%d bufferindex %d done\n", vnode->name, vnode->ctx_id, frame_desc.bufferindex);
 
@@ -3019,7 +3033,7 @@ hobot_status hbn_vnode_get_output_groupframe(hbn_vnode_handle_t vnode_fd,
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
 		goto err;
 	}
-	//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS]
+
 	frame_desc_cov_info(&img_group->info, &frame_desc);
 	vpf_dbg("%s ctx%d bufferindex %d done\n", vnode->name, vnode->ctx_id, frame_desc.bufferindex);
 
@@ -3305,20 +3319,34 @@ hobot_status hbn_check_version(int32_t fd, hbn_version_t *version)
 	return ret;
 }
 
+static void *hbn_vpf_event_cb_thread(void *arg)
+{
+	int32_t ret;
+	vnode_entity_t *vnode;
+	struct hbn_vevent vevent;
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5.01
+	vnode = (vnode_entity_t *) arg;
+	while (vnode->cb_run) {
+		vevent.pipe_id = vnode->evt_fliter.flow_id;
+		ret = vpf_ioc_event_callback(vnode->ichn_fd[0], &vevent, sizeof(vevent));
+		if (ret < 0) {
+			usleep(200 * 1000);
+			continue;
+		}
+		vnode->event_callback(&vevent);
+	}
+
+	return NULL;
+}
+
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 hobot_status hbn_vnode_set_event_callback(hbn_vnode_handle_t vnode_fd,
-    void (*event_callback)(void *fault_info))
+    void (*event_callback)(void *event_info))
 {
 	int32_t ret = 0;
-	char buf[ERR_INFO_SIZE];
 	vnode_entity_t *vnode;
-
-	if (event_callback == NULL) {
-		ret = -HBN_STATUS_INVALID_NULL_PTR;
-		vpf_err("event_callback is null %s %s\n", vpf_err_type(ret), vpf_err_info(ret));
-		return ret;
-	}
 
 	vnode = magic_fd_trans_vnode(vnode_fd);
 	if (vnode == NULL) {
@@ -3334,20 +3362,60 @@ hobot_status hbn_vnode_set_event_callback(hbn_vnode_handle_t vnode_fd,
 		return ret;
 	}
 
-	ret = vpf_ioc_event_callback(vnode->ichn_fd[0], buf, sizeof(buf));
-	if (ret < 0) {
-		ret = -HBN_STATUS_NOT_SUPPORT;
-		vpf_err("%s ctx %d vpf_ioc_event_callback failed %s %s\n", vnode->name, vnode->ctx_id,
-			vpf_err_type(ret), vpf_err_info(ret));
-		return ret;
+	if (event_callback != NULL) {
+		if (vnode->cb_run == 1u) {
+			ret = -HBN_STATUS_INVALID_NODE;
+			vpf_err("%s ctx %d vnode already run callback thread;%s %s\n", vnode->name, vnode->ctx_id,
+				vpf_err_type(ret), vpf_err_info(ret));
+			return ret;
+		}
+		vnode->event_callback = event_callback;
+		vnode->cb_run = 1;
+		ret = pthread_create(&vnode->cb_thread, NULL, hbn_vpf_event_cb_thread,
+							(void *)(vnode));
+	} else {
+		if (vnode->cb_run == 1u) {
+			vnode->cb_run = 0;
+			pthread_join(vnode->cb_thread, NULL);
+		}
+		memset(&vnode->evt_fliter, 0, sizeof(vnode_event_fliter_t));
 	}
-
-	event_callback(buf);
 	vpf_log("%s ctx%d done\n", vnode->name, vnode->ctx_id);
 
 	return ret;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+hobot_status hbn_vnode_set_event_filter(hbn_vnode_handle_t vnode_fd, vnode_event_fliter_t *evt_filter)
+{
+	int32_t ret = 0;
+	vnode_entity_t *vnode;
+
+	vnode = magic_fd_trans_vnode(vnode_fd);
+	if (vnode == NULL) {
+		ret = -HBN_STATUS_INVALID_NODE;
+		vpf_err("vnode is null %s %s\n", vpf_err_type(ret), vpf_err_info(ret));
+		return ret;
+	}
+
+	if (vnode->evt_fliter.event_fliter != 0u &&
+		vnode->evt_fliter.event_fliter != evt_filter->event_fliter) {
+		ret = -HBN_STATUS_INVALID_PARAMETER;
+		vpf_err("%s ctx %d vnode already set evt filter;%s %s\n", vnode->name, vnode->ctx_id,
+				vpf_err_type(ret), vpf_err_info(ret));
+		return ret;
+	}
+
+	ret = vpf_ioc_set_event_filter(vnode->ichn_fd[0], evt_filter->event_fliter);
+	if (ret < 0) {
+		ret = -HBN_STATUS_WRONG_CONFIG_ID;
+		vpf_err("vpf_ioc_set_event_filter failed\n");
+		return ret;
+	}
+	memcpy(&vnode->evt_fliter, evt_filter, sizeof(vnode_event_fliter_t));
+
+	return ret;
+}
 /**
  * @NO{S09E05C02U}
  * @ASIL{B}
@@ -3445,7 +3513,7 @@ hobot_status hbn_vflow_create(hbn_vflow_handle_t *vflow_fd)
 		goto err;
 	}
 	memset(vflow, 0, sizeof(vflow_entity_t));
-	clock_gettime(CLOCK_MONOTONIC, &vflow->init_timestamps);
+	clock_gettime(CLOCK_MONOTONIC_RAW, &vflow->init_timestamps);
 	pthread_mutex_init(&vflow->lock, NULL);
 
 	snprintf(name, sizeof(name), "/dev/flow");
@@ -3460,6 +3528,12 @@ hobot_status hbn_vflow_create(hbn_vflow_handle_t *vflow_fd)
 	ret = hbn_check_version(vflow->fd, &g_vpf_version);
 	if (ret < 0) {
 		vpf_err("check version failed\n");
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
+		goto err2;
+	}
+	ret = vpf_init_ip_version(vflow->fd);
+	if (ret < 0) {
+		vpf_err("check ip version failed\n");
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
 		goto err2;
 	}
@@ -3855,7 +3929,7 @@ hobot_status hbn_vflow_start(hbn_vflow_handle_t vflow_fd)
 			}
 		}
 	}
-	clock_gettime(CLOCK_MONOTONIC, &time_now);
+	clock_gettime(CLOCK_MONOTONIC_RAW, &time_now);
 	vpf_log("flow %d done, cost_time = %lld ms\n", vflow->flow_id,
 			timespec_diff_in_ms(&vflow->init_timestamps, &time_now));
 
@@ -3956,8 +4030,9 @@ hobot_status hbn_vflow_pause(hbn_vflow_handle_t vflow_fd)
 
 	ext_ctrl.id = 0;
 	ext_ctrl.arg = (void *)&vflow_pause;
+#ifdef __QNX__
 	ext_ctrl.data_size = (int32_t)sizeof(vflow_pause);
-
+#endif
 	ret = hbn_vnode_set_ctrl(vnode->magic_id, &ext_ctrl);
 
 	return ret;
@@ -4009,8 +4084,9 @@ hobot_status hbn_vflow_resume(hbn_vflow_handle_t vflow_fd)
 
 	ext_ctrl.id = 0;
 	ext_ctrl.arg = (void *)&vflow_pause;
-
+#ifdef __QNX__
 	ext_ctrl.data_size = (int32_t)sizeof(vflow_pause);
+#endif
 	ret = hbn_vnode_set_ctrl(vnode->magic_id, &ext_ctrl);
 
 	return ret;
@@ -4235,7 +4311,7 @@ hbn_vnode_handle_t hbn_vflow_get_vnode_handle(hbn_vflow_handle_t vflow_fd,
 	vnode = vflow->vnode[module_id][vnode_config_index];
 	if (vnode == NULL) {
 		ret = -HBN_STATUS_INVALID_NULL_PTR;
-		vpf_err("vnode is null %s %s\n", vpf_err_type(ret), vpf_err_info(ret));
+		vpf_warn("vnode is null %s %s\n", vpf_err_type(ret), vpf_err_info(ret));
 		return ret;
 	}
 	return vnode->magic_id;
@@ -4314,6 +4390,30 @@ err:
 	return ret;
 }
 
+/**
+ * @NO{S09E05C02U}
+ * @ASIL{B}
+ * @brief get ip version
+ *
+ * @param[in] None
+ * @param[out] *version: version pointer
+ *
+ * @retval zero: Success
+ * @retval Less than zero: Fail, return error code
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+uint32_t hbn_get_ip_version(hb_vnode_type vnode_type, uint32_t hw_id)
+{
+	return vpf_get_ip_version(vnode_type, hw_id);
+}
 /**
  * @NO{S09E05C02U}
  * @ASIL{B}
@@ -4409,3 +4509,45 @@ hobot_status hbn_get_codec_channel_idx(hbn_vnode_handle_t vnode_fd, int32_t enco
 {
 	return codec_vnode_get_channel_idx_jx(vnode_fd, encoder, channel_idx);
 }
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+/**
+ * @NO{S09E05C02U}
+ * @ASIL{B}
+ * @brief get vnode buffer info
+ *
+ * @param[in] vnode_buffer_mgr_t buf_mgr pointer
+ * @param[in] hbn_buf_info_t buf_info pointer
+ *
+ * @retval None
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+void hbn_get_buf_info(vnode_buffer_mgr_t *buf_mgr, hbn_buf_info_t *buf_info)
+{
+	uint32_t i;
+
+	if (buf_mgr != NULL) {
+		buf_info->buf_num = (int32_t)buf_mgr->num_buffers;
+		for (i = 0; i < buf_mgr->num_buffers; i++) {
+			if (buf_mgr->image != NULL) {
+				buf_info->buf_type = (uint32_t)HB_MEM_BUFFER_TYPE_GRAPHIC;
+				memcpy(&buf_info->buf[i], &buf_mgr->image[i].buffer,  sizeof(hb_mem_graphic_buf_t));
+			} else if (buf_mgr->image_group != NULL) {
+				buf_info->buf_type = (uint32_t)HB_MEM_BUFFER_TYPE_GRAPHIC_GROUP;
+				memcpy(&buf_info->group_buf[i], &buf_mgr->image_group[i].buf_group, sizeof(hb_mem_graphic_buf_group_t));
+			} else {
+				vpf_log("buf_mgr image and image_group all NULL, nothing todo\n");
+			}
+		}
+		vpf_log("done, buf_info->buf_type = %d\n", buf_info->buf_type);
+	}
+}
+#endif

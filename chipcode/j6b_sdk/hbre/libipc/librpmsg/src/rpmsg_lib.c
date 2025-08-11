@@ -1,6 +1,6 @@
 /*************************************************************************
  *                     COPYRIGHT NOTICE
- *            Copyright 2021-2023 Horizon Robotics, Inc.
+ *            Copyright 2021-2024 Horizon Robotics, Inc.
  *                   All rights reserved.
  *************************************************************************/
 
@@ -29,6 +29,7 @@
 #include <logging.h> /* come from hbre/liblog */
 #include <hb_rpmsg_interface.h>
 
+#ifdef __QNX__
 #if defined L_ERROR
 #undef L_ERROR
 #define L_ERROR
@@ -37,21 +38,25 @@
 #undef L_DEBUG
 #define L_DEBUG
 #endif
+#endif
 /* convenience wrappers for printing errors and debug messages */
 #define rpmsg_fmt(fmt) "hb-rpmsg: %s() [%d]: "fmt
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define rpmsg_err(fmt, ...) pr_err(rpmsg_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
 #ifdef DEBUG
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define rpmsg_dbg(fmt, ...) printf(rpmsg_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
-#else
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define rpmsg_dbg(fmt, ...) pr_debug(rpmsg_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
+#else
+#define rpmsg_dbg(fmt, ...)
 #endif
 
 /*ioctl*/
 #define RPMSG_CHRDEV_IOC_MAGIC  'h'
+#ifdef __QNX__
 #define RPMSG_IO_SET_TIMEOUT     _IOWR(RPMSG_CHRDEV_IOC_MAGIC, 0, int32_t)
+#else
+#define RPMSG_IO_SET_TIMEOUT     _IO(RPMSG_CHRDEV_IOC_MAGIC, 0)
+#endif
 #define RPMSG_IO_SET_CRC_CHECK   _IO(RPMSG_CHRDEV_IOC_MAGIC, 1)
 #define RPMSG_IO_GET_DRV_VERSION _IOWR(RPMSG_CHRDEV_IOC_MAGIC, 2, struct rpmsg_ver_check_info)
 
@@ -143,6 +148,21 @@ struct error_message {
 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	const char *error_message;/**< error string message*/
 };
+
+#ifdef __linux__
+/**
+ * @struct rpmsg_info_s
+ * Define the descriptor of rpmsg send and recv info.
+ * @NO{S17E09C01}
+ */
+struct rpmsg_info_s {
+	uint64_t buf;/** data buffer*/
+	int32_t len;/** data length*/
+	int32_t timeout;/** timeout in block transfer mode in milliseconds*/
+	uint32_t use_def_timeout;/** !0: use default timeout, 0: use new timeout*/
+};
+#endif
+
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct error_message message[RPMSG_ERR_NR] = {
 	{0, NULL},
@@ -330,9 +350,15 @@ static int32_t connect_server_open_device(int32_t flags, struct rpmsg_handle *ph
 
 static int32_t set_timeout(const struct rpmsg_handle *phandle, int32_t timeout) {
 	int32_t ret = 0;
+#ifdef __QNX__
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	ret = ioctl(phandle->fd, RPMSG_IO_SET_TIMEOUT, &timeout);/*PRQA S 4513*/ /* linux ioctl cmd */
+	ret = ioctl(phandle->fd, RPMSG_IO_SET_TIMEOUT, &timeout);
+#else
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	ret = ioctl(phandle->fd, RPMSG_IO_SET_TIMEOUT, timeout);/*PRQA S 4513*/ /* linux ioctl cmd */
+#endif
 	if (ret < 0) {
 		rpmsg_err("[rpmsg_lib]%s server set timeout fail\n", phandle->server_name);
 		ret = RPMSG_ERR_KER_USR_TRANS;
@@ -389,9 +415,9 @@ static int32_t connect_server_set_crc_check(struct rpmsg_handle *phandle, int32_
 
 	return 0;
 }
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
-//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 int32_t hb_rpmsg_connect_server(const char *server_name, int32_t flags, int32_t timeout,
 struct rpmsg_handle **handle)
 {
@@ -580,14 +606,22 @@ static void send_dump_error_message(int32_t error_index, int32_t error_no)
 	rpmsg_err("%s, errno[%d]\n", send_api_error_message[error_index].error_message, error_no);
 }
 
+#ifdef __QNX__
 static int32_t send_write_frame(const struct rpmsg_handle *handle, const char *buf, int32_t len)
+#else
+static int32_t send_write_frame(const struct rpmsg_handle *handle, struct rpmsg_info_s *pinfo)
+#endif
 {
 	int32_t ret = 0;
 	int32_t error_index = 0;
 	int32_t error_no = 0;
 
 	errno = 0;
+#ifdef __QNX__
 	ret = (int32_t)write(handle->fd, (const void *)buf, (size_t)len);
+#else
+	ret = (int32_t)write(handle->fd, (const void *)pinfo, sizeof(*pinfo));
+#endif
 	if (ret < 0) {
 		error_no = errno;
 		switch (error_no) {
@@ -637,6 +671,9 @@ static int32_t send_write_frame(const struct rpmsg_handle *handle, const char *b
 int32_t hb_rpmsg_send(const struct rpmsg_handle *handle, const char *buf, int32_t len)
 {
 	int32_t ret = 0;
+#ifdef __linux__
+	struct rpmsg_info_s param_info;
+#endif
 
 	// parameter check
 	ret = send_para_check(handle, buf, len);
@@ -645,9 +682,18 @@ int32_t hb_rpmsg_send(const struct rpmsg_handle *handle, const char *buf, int32_
 
 		return ret;
 	}
+#ifdef __QNX__
+	ret = send_write_frame(handle, buf, len);
+#else
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	param_info.buf = (uint64_t)buf;
+	param_info.len = len;
+	param_info.timeout = 0;
+	param_info.use_def_timeout = 1u;
 
 	// send frame
-	ret = send_write_frame(handle, buf, len);
+	ret = send_write_frame(handle, &param_info);
+#endif
 	if (ret < 0) {
 		rpmsg_err("send failed: %d\n", ret);
 	}
@@ -659,6 +705,9 @@ int32_t hb_rpmsg_send(const struct rpmsg_handle *handle, const char *buf, int32_
 int32_t hb_rpmsg_send_timeout(const struct rpmsg_handle *handle, const char *buf, int32_t len, int32_t timeout)
 {
 	int32_t ret = 0, err_msg_index = 0;
+#ifdef __linux__
+	struct rpmsg_info_s param_info;
+#endif
 
 	// parameter check
 	if (timeout < 0) {
@@ -675,7 +724,7 @@ int32_t hb_rpmsg_send_timeout(const struct rpmsg_handle *handle, const char *buf
 
 		return ret;
 	}
-
+#ifdef __QNX__
 	//set timeout
 	ret = set_timeout(handle, timeout);
 	if (ret < 0) {
@@ -686,6 +735,16 @@ int32_t hb_rpmsg_send_timeout(const struct rpmsg_handle *handle, const char *buf
 
 	// send frame
 	ret = send_write_frame(handle, buf, len);
+#else
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	param_info.buf = (uint64_t)buf;
+	param_info.len = len;
+	param_info.timeout = timeout;
+	param_info.use_def_timeout = 0u;
+
+	// send frame
+	ret = send_write_frame(handle, &param_info);
+#endif
 	if (ret < 0) {
 		rpmsg_err("send failed: %d\n", ret);
 	}
@@ -731,16 +790,30 @@ int32_t hb_rpmsg_recv(const struct rpmsg_handle *handle, char *buf, int32_t len)
 	int32_t ret;
 	int32_t error_index;
 	int32_t error_no = 0;
+#ifdef __linux__
+	struct rpmsg_info_s param_info;
+#endif
 
 	// parameter check
 	ret = recv_para_check(handle, buf, len);
 	if (ret != 0) {
 		return ret;
 	}
-
+#ifdef __QNX__
 	errno = 0;
 	// receive frame
 	ret = (int32_t)read(handle->fd, (void *)buf, (size_t)len);
+#else
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	param_info.buf = (uint64_t)buf;
+	param_info.len = len;
+	param_info.timeout = 0;
+	param_info.use_def_timeout = 1u;
+
+	errno = 0;
+	// receive frame
+	ret = (int32_t)read(handle->fd, (void *)&param_info, sizeof(param_info));
+#endif
 	if (ret < 0) {
 		error_no = errno;
 		switch (error_no) {
@@ -797,6 +870,9 @@ int32_t hb_rpmsg_recv_timeout(const struct rpmsg_handle *handle, char *buf, int3
 	int32_t ret = 0, err_msg_index = 0;
 	int32_t error_index;
 	int32_t error_no = 0;
+#ifdef __linux__
+	struct rpmsg_info_s param_info;
+#endif
 
 	// parameter check
 	if (timeout < 0) {
@@ -812,7 +888,7 @@ int32_t hb_rpmsg_recv_timeout(const struct rpmsg_handle *handle, char *buf, int3
 
 		return ret;
 	}
-
+#ifdef __QNX__
 	//set timeout
 	ret = set_timeout(handle, timeout);
 	if (ret < 0) {
@@ -824,6 +900,17 @@ int32_t hb_rpmsg_recv_timeout(const struct rpmsg_handle *handle, char *buf, int3
 	errno = 0;
 	// receive frame
 	ret = (int32_t)read(handle->fd, (void *)buf, (size_t)len);
+#else
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	param_info.buf = (uint64_t)buf;
+	param_info.len = len;
+	param_info.timeout = timeout;
+	param_info.use_def_timeout = 0u;
+
+	errno = 0;
+	// receive frame
+	ret = (int32_t)read(handle->fd, (void *)&param_info, sizeof(param_info));
+#endif
 	if (ret < 0) {
 		error_no = errno;
 		switch (error_no) {

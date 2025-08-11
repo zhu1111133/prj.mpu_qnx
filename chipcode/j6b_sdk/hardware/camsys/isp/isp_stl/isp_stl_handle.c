@@ -45,7 +45,7 @@ static HB_BOOL isp_hw_fault_reg_check(uint32_t hw_id, uint32_t slot_id, isp_hw_c
 {
 	int32_t ret;
 	uint32_t status;
-	uint8_t slot, slot_multiple;
+	uint8_t fault_slot, slot_multiple;
 	uint32_t status_value, slot_value;
 	uint32_t i, j, n;
 	HB_BOOL bFault = HB_FALSE;
@@ -78,7 +78,7 @@ static HB_BOOL isp_hw_fault_reg_check(uint32_t hw_id, uint32_t slot_id, isp_hw_c
 					system_isp_read_32(p_hw_ctx->isp_addr.regs_base_phy + FUSA_SLOT_ADDR_START +
 							   (status & ~FUSA_STATUS_SLOT_BIT_NUM));
 
-				slot = (uint8_t)((slot_value >>
+				fault_slot = (uint8_t)((slot_value >>
 						  ((status & FUSA_STATUS_SLOT_BIT_NUM) << FUSA_STATUS_SLOT_BIT_NUM)) &
 						 FUSA_STATUS_SLOT_MASK);
 				slot_multiple = ((slot_value >>
@@ -87,8 +87,7 @@ static HB_BOOL isp_hw_fault_reg_check(uint32_t hw_id, uint32_t slot_id, isp_hw_c
 							      1u :
 							      0u;
 
-				/* if the slot is safety slot ,ignore it, safety slot can be coverage by DS code*/
-				if (slot >= AID_SAFETY_SLOT_START_ID || ((module_id_mcbe == module_id) && (slot != slot_id))) {
+				if ((module_id_mcbe == module_id) && (fault_slot != slot_id)) {
 					continue;
 				}
 
@@ -115,62 +114,20 @@ static HB_BOOL isp_hw_fault_reg_check(uint32_t hw_id, uint32_t slot_id, isp_hw_c
 				else
 					acamera_isp_ctx_ptr->mcbe_fusa_occured = HB_TRUE;
 
-				ret = isp_stl_diag_repot_fault(hw_id, slot, status, AID_MOD_INVALID);
+				ret = isp_stl_diag_report_fault(hw_id, slot_id, status, AID_MOD_INVALID);
 				if (ret != 0) {
-					LOG(LOG_ERR, "[hw%d][slot%d] %s:isp_stl_diag_repot_fault fail ret = %d, status = %d",
+					LOG(LOG_ERR, "[hw%d][slot%d] %s:isp_stl_diag_report_fault fail ret = %d, status = %d",
 					hw_id, slot_id, module_id_name[module_id], ret, status);
 				}
 
-				LOG(LOG_ERR, "[hw%d][slot%d][S%d]%s:index:%d, fault:%d, slot:%d--slot_id(%d), mult:%d, fchm_err_code = %d,name:%-64s", hw_id, slot_id,
-					p_isp_ctx->flow_id, module_id_name[module_id], n, status, slot_id, slot, slot_multiple, p_hw_ctx->fchm_err_code, fault_status_to_str(status ));
+				LOG(LOG_ERR, "[hw%d][slot%d][S%d]%s:index:%d, fault:%d, slot_id:%d--fault_slot(%d), mult:%d, fchm_err_code = %d,name:%-64s", hw_id, slot_id,
+					p_isp_ctx->flow_id, module_id_name[module_id], n, status, slot_id, fault_slot, slot_multiple, p_hw_ctx->fchm_err_code, fault_status_to_str(status ));
 				++n;
 			}
 		}
 	}
 
 	return bFault;
-}
-
-/**
-* @NO{S08E05C01I}
-* @ASIL{B}
-* @brief Description for isp_hw_fault_status_check
-*
-* @param[in] TmpIn: hw_id
-*
-* @retval HB_SUCCESS: success
-* @retval HB_FAILURE: fail
-*
-* @data_read None
-* @data_updated None
-* @compatibility None
-*
-* @callgraph
-* @callergraph
-* @design
-*/
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],	## violation reason SYSSW_V_8.7_02
-int32_t isp_hw_fault_status_check(uint32_t hw_id)
-{
-	isp_hw_ctx_t *p_hw_ctx = HB_NULL;
-
-	p_hw_ctx = isp_drv_get_hw_ctx(hw_id);
-	if (p_hw_ctx == (isp_hw_ctx_t *)HB_NULL) {
-		LOG(LOG_ERR, "[hw%d]p_hw_ctx = %pK, is null", hw_id, p_hw_ctx);
-		return HB_FAILURE;
-	}
-
-	if ((SAFETY_STATUS_START != p_hw_ctx->power_bist_status) &&
-	    (SAFETY_STATUS_START != p_hw_ctx->runtime_bist_status)) {
-		LOG(LOG_NOTICE, "[hw%d]power_bist_status = %d, runtime_bist_status = %d, isp stl was down", hw_id,
-		    p_hw_ctx->power_bist_status, p_hw_ctx->runtime_bist_status);
-
-		return HB_FAILURE;
-	}
-
-	isp_hw_fault_reg_check(hw_id, 0, p_hw_ctx, module_id_mcbe, fault_interrupt_mask);
-
-	return HB_SUCCESS;
 }
 
 /**
@@ -303,9 +260,9 @@ int32_t isp_hw_fault_status_mcbe_check(uint32_t hw_id, uint32_t slot_id, uint32_
 			LOG(LOG_WARNING,"[hw%d][slot%d][ecc_fault%d][frameid%d]", hw_id, slot_id, ecc_fault, frameid);
 			if (1u != frameid) {
 				// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-				ret = isp_stl_diag_repot_fault(hw_id, slot_id, ISP_EVENT_ID_ECC, AID_MOD_INVALID);
+				ret = isp_stl_diag_report_fault(hw_id, slot_id, ISP_EVENT_ID_ECC, AID_MOD_INVALID);
 				if (HB_SUCCESS != ret) {
-					LOG(LOG_ERR, "[hw%d][slot%d] isp_stl_diag_repot_fault fail status = %d",
+					LOG(LOG_ERR, "[hw%d][slot%d] isp_stl_diag_report_fault fail status = %d",
 						hw_id, slot_id, ISP_EVENT_ID_ECC);
 				}
 			}

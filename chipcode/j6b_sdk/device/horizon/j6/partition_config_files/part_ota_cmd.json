@@ -9,6 +9,9 @@
 		"out_dir": "${PRODUCT_OTA_DIR}/",
 		"ota_process": "${OTA_TOOLS_DIR}/ota_process",
 		"image_dir": "${PRODUCT_IMAGE_DIR}/",
+		"compress_dir": "${IMG_COMPRESS_DIR}",
+		"compress_type": "${OTA_COMPRESS_TYPE}",
+		"compress_suffix": {"zip": [".zip", ""], "tar": [".zst.tar", ".zst"]},
 		"inc_sync": ["ab_sync"]
 	},
 	"tmp_node": {
@@ -61,25 +64,26 @@
 			"repack": true,
 			"prepare_dir": "repack",
 			"image_dir": "[input]",
-			"out": "out/ota_repack/all_in_one_repack.zip"
+			"out": "all_in_one_repack"
 		},
 		"sys_pkg": {
 			"prepare_dir": "all_in_one",
-			"out": "all_in_one.zip",
+			"out": "all_in_one",
 			"black_list": ["middleware", "app", "app_param", "HSM_FW", "HSM_RCA", "keyimage"]
 		},
 		"sys_pkg_signed": {
 			"is_secure": true,
 			"prepare_dir": "all_in_one_signed",
 			"medium_dir": {"nor": "ota_signed_img", "emmc": ""},
-			"out": "all_in_one_signed.zip",
+			"out": "all_in_one_signed",
 			"post_cmd": [ "ota_sign.py -f {out_img}" ],
 			"black_list": ["middleware", "app", "app_param"]
 		},
 		"mcu_pkg": {
 			"prepare_dir": "mcu_all_in_one",
 			"black_medium": ["emmc"],
-			"out": "mcu_all_in_one.zip"
+			"out": "mcu_all_in_one",
+			"black_list": ["HSM_FW", "HSM_RCA", "keyimage"]
 		},
 		"mcu_pkg_signed": {
 			"is_secure": true,
@@ -87,13 +91,13 @@
 			"medium_dir": {"nor": "ota_signed_img", "emmc": ""},
 			"black_medium": ["emmc"],
 			"post_cmd": [ "ota_sign.py -f {out_img}" ],
-			"out": "mcu_all_in_one_signed.zip"
+			"out": "mcu_all_in_one_signed"
 		},
 		"mcu_pkg_non_pcv": {
 			"prepare_dir": "mcu_all_in_one_non_pcv",
 			"non_pcv": true,
 			"black_medium": ["emmc"],
-			"out": "mcu_all_in_one_non_pcv.zip"
+			"out": "mcu_all_in_one_non_pcv"
 		},
 		"mcu_pkg_signed_non_pcv": {
 			"is_secure": true,
@@ -102,7 +106,7 @@
 			"medium_dir": {"nor": "ota_signed_img", "emmc": ""},
 			"black_medium": ["emmc"],
 			"post_cmd": [ "ota_sign.py -f {out_img}" ],
-			"out": "mcu_all_in_one_signed_non_pcv.zip"
+			"out": "mcu_all_in_one_signed_non_pcv"
 		},
 		"sys_pkg_signed_inc": {
 			"is_secure": true,
@@ -111,19 +115,19 @@
 			"ota_pkg": "[input]",
 			"old_dir": "all_in_one_signed_old",
 			"prepare_dir": "all_in_one_signed_inc",
-			"out": "all_in_one_signed_inc.zip",
+			"out": "all_in_one_signed_inc",
 			"post_cmd": [ "ota_sign.py -f {out_img}" ],
 			"black_list": ["middleware", "app", "app_param"]
 		},
 		"full_pkg": {
 			"prepare_dir": "all_in_one_full",
-			"out": "all_in_one_full.zip",
+			"out": "all_in_one_full",
 			"black_list": ["app_param", "HSM_FW", "HSM_RCA", "keyimage"]
 		},
 		"full_pkg_non_pcv": {
 			"non_pcv": true,
 			"prepare_dir": "all_in_one_full_non_pcv",
-			"out": "all_in_one_full_non_pcv.zip",
+			"out": "all_in_one_full_non_pcv",
 			"black_medium": ["nor"],
 			"black_list": ["app_param", "HSM_FW", "HSM_RCA", "keyimage"]
 		},
@@ -133,7 +137,7 @@
 			"prepare_dir": "clone",
 			"upgrade_method": "clone",
 			"medium_dir": {"nor": "ota_signed_img", "emmc": ""},
-			"out": "clone.zip",
+			"out": "clone",
 			"post_cmd": [ "ota_sign.py -f {out_img}" ],
 			"gpt_baclk_list": ["spl"],
 			"black_medium": ["nor"],
@@ -142,7 +146,7 @@
 		"full_pkg_signed": {
 			"is_secure": true,
 			"prepare_dir": "all_in_one_full_signed",
-			"out": "all_in_one_full_signed.zip",
+			"out": "all_in_one_full_signed",
 			"post_cmd": [ "ota_sign.py -f {out_img}" ],
 			"medium_dir": {"nor": "ota_signed_img", "emmc": ""},
 			"black_list": ["app_param"]
@@ -151,7 +155,7 @@
 			"is_secure": true,
 			"non_pcv": true,
 			"prepare_dir": "all_in_one_full_signed_non_pcv",
-			"out": "all_in_one_full_signed_non_pcv.zip",
+			"out": "all_in_one_full_signed_non_pcv",
 			"post_cmd": [ "ota_sign.py -f {out_img}" ],
 			"medium_dir": {"nor": "ota_signed_img", "emmc": ""},
 			"black_medium": ["nor"],
@@ -164,7 +168,7 @@
 			"ota_pkg": "[input]",
 			"old_dir": "all_in_one_full_signed_old",
 			"prepare_dir": "all_in_one_full_signed_inc",
-			"out": "all_in_one_full_signed_inc.zip",
+			"out": "all_in_one_full_signed_inc",
 			"post_cmd": [ "ota_sign.py -f {out_img}" ],
 			"black_list": ["app_param"]
 		},
@@ -176,7 +180,7 @@
 			"ota_pkg": "[input]",
 			"old_dir": "all_in_one_full_signed_non_pcv_old",
 			"prepare_dir": "all_in_one_full_signed_non_pcv_inc",
-			"out": "all_in_one_full_signed_non_pcv_inc.zip",
+			"out": "all_in_one_full_signed_non_pcv_inc",
 			"post_cmd": [ "ota_sign.py -f {out_img}" ],
 			"black_medium": ["nor"],
 			"black_list": ["app_param"]
@@ -185,7 +189,7 @@
 			"prepare_dir": "{part_name}",
 			"white_list": ["{part_name}"],
 			"raw_dir": "",
-			"out": "{part_name}.zip"
+			"out": "{part_name}"
 		},
 		"module_pkg_inc": {
 			"inc": true,
@@ -194,7 +198,7 @@
 			"ota_pkg": "[input]",
 			"prepare_dir": "{part_name}_inc",
 			"raw_dir": "",
-			"out": "{part_name}_inc.zip"
+			"out": "{part_name}_inc"
 		}
 	}
 }

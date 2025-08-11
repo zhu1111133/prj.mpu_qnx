@@ -5,7 +5,9 @@
  ***/
 #ifndef HB_MIPI_CSI_DEVICE_DEBUG_H
 #define HB_MIPI_CSI_DEVICE_DEBUG_H
-
+#ifdef __linux__
+#include <linux/types.h>
+#endif
 #include "hb_mipi_csi_device.h"
 extern struct mipi_csi_dev_debug_pri_t *g_csi_debug[MAX_MIPI_TX];
 

@@ -6,11 +6,17 @@
 #ifndef __HB_MEDIA_BASIC_TYPES_H__
 #define __HB_MEDIA_BASIC_TYPES_H__
 
+#ifdef __linux__
+#include <linux/kernel.h>
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif /* __cplusplus */
 
+#ifdef __QNX__
 #include <stdint.h>
+#endif
 
 /** hb_u8 is an 8 bit unsigned quantity that is byte aligned */
 typedef uint8_t hb_u8;

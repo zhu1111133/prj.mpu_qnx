@@ -43,12 +43,12 @@
 #define	SMMU_CHRDEV_NAME		"smmu"
 #define HOBOT_SMMU_DEVICE_NAME_LEN	32U
 
-#define IOMMU_PASID_INVALID	(-1U)
+#define IOMMU_PASID_INVALID	((uint32_t)(-1))
 
-#define IOMMU_FAULT_PERM_READ	(1 << 0) /* read */
-#define IOMMU_FAULT_PERM_WRITE	(1 << 1) /* write */
-#define IOMMU_FAULT_PERM_EXEC	(1 << 2) /* exec */
-#define IOMMU_FAULT_PERM_PRIV	(1 << 3) /* privileged */
+#define IOMMU_FAULT_PERM_READ	(1U << 0) /* read */
+#define IOMMU_FAULT_PERM_WRITE	(1U << 1) /* write */
+#define IOMMU_FAULT_PERM_EXEC	(1U << 2) /* exec */
+#define IOMMU_FAULT_PERM_PRIV	(1U << 3) /* privileged */
 
 /* Generic fault types, can be expanded IRQ remapping fault */
 enum iommu_fault_type {
@@ -106,25 +106,25 @@ enum iommu_fault_reason {
 #define IDR0_TTENDIAN_MIXED		0
 #define IDR0_TTENDIAN_LE		2
 #define IDR0_TTENDIAN_BE		3
-#define IDR0_CD2L			(1 << 19)
-#define IDR0_VMID16			(1 << 18)
-#define IDR0_PRI			(1 << 16)
-#define IDR0_SEV			(1 << 14)
-#define IDR0_MSI			(1 << 13)
-#define IDR0_ASID16			(1 << 12)
-#define IDR0_ATS			(1 << 10)
-#define IDR0_HYP			(1 << 9)
-#define IDR0_COHACC			(1 << 4)
+#define IDR0_CD2L			(1U << 19)
+#define IDR0_VMID16			(1U << 18)
+#define IDR0_PRI			(1U << 16)
+#define IDR0_SEV			(1U << 14)
+#define IDR0_MSI			(1U << 13)
+#define IDR0_ASID16			(1U << 12)
+#define IDR0_ATS			(1U << 10)
+#define IDR0_HYP			(1U << 9)
+#define IDR0_COHACC			(1U << 4)
 #define IDR0_TTF			GENMASK(3, 2)
 #define IDR0_TTF_AARCH64		2
 #define IDR0_TTF_AARCH32_64		3
-#define IDR0_S1P			(1 << 1)
-#define IDR0_S2P			(1 << 0)
+#define IDR0_S1P			(1U << 1)
+#define IDR0_S2P			(1U << 0)
 
 #define ARM_SMMU_IDR1			0x4
-#define IDR1_TABLES_PRESET		(1 << 30)
-#define IDR1_QUEUES_PRESET		(1 << 29)
-#define IDR1_REL			(1 << 28)
+#define IDR1_TABLES_PRESET		(1U << 30)
+#define IDR1_QUEUES_PRESET		(1U << 29)
+#define IDR1_REL			(1U << 28)
 #define IDR1_CMDQS			GENMASK(25, 21)
 #define IDR1_EVTQS			GENMASK(20, 16)
 #define IDR1_PRIQS			GENMASK(15, 11)
@@ -132,13 +132,13 @@ enum iommu_fault_reason {
 #define IDR1_SIDSIZE			GENMASK(5, 0)
 
 #define ARM_SMMU_IDR3			0xc
-#define IDR3_RIL			(1 << 10)
+#define IDR3_RIL			(1U << 10)
 
 #define ARM_SMMU_IDR5			0x14
 #define IDR5_STALL_MAX			GENMASK(31, 16)
-#define IDR5_GRAN64K			(1 << 6)
-#define IDR5_GRAN16K			(1 << 5)
-#define IDR5_GRAN4K			(1 << 4)
+#define IDR5_GRAN64K			(1U << 6)
+#define IDR5_GRAN16K			(1U << 5)
+#define IDR5_GRAN4K			(1U << 4)
 #define IDR5_OAS			GENMASK(2, 0)
 #define IDR5_OAS_32_BIT			0
 #define IDR5_OAS_36_BIT			1
@@ -151,11 +151,11 @@ enum iommu_fault_reason {
 #define IDR5_VAX_52_BIT			1
 
 #define ARM_SMMU_CR0			0x20
-#define CR0_ATSCHK			(1 << 4)
-#define CR0_CMDQEN			(1 << 3)
-#define CR0_EVTQEN			(1 << 2)
-#define CR0_PRIQEN			(1 << 1)
-#define CR0_SMMUEN			(1 << 0)
+#define CR0_ATSCHK			(1U << 4)
+#define CR0_CMDQEN			(1U << 3)
+#define CR0_EVTQEN			(1U << 2)
+#define CR0_PRIQEN			(1U << 1)
+#define CR0_SMMUEN			(1U << 0)
 
 #define ARM_SMMU_CR0ACK			0x24
 
@@ -172,31 +172,31 @@ enum iommu_fault_reason {
 #define CR1_CACHE_WT			2
 
 #define ARM_SMMU_CR2			0x2c
-#define CR2_PTM				(1 << 2)
-#define CR2_RECINVSID			(1 << 1)
-#define CR2_E2H				(1 << 0)
+#define CR2_PTM				(1U << 2)
+#define CR2_RECINVSID			(1U << 1)
+#define CR2_E2H				(1U << 0)
 
 #define ARM_SMMU_GBPA			0x44
-#define GBPA_UPDATE			(1 << 31)
-#define GBPA_ABORT			(1 << 20)
+#define GBPA_UPDATE			(1U << 31)
+#define GBPA_ABORT			(1U << 20)
 
 #define ARM_SMMU_IRQ_CTRL		0x50
-#define IRQ_CTRL_EVTQ_IRQEN		(1 << 2)
-#define IRQ_CTRL_PRIQ_IRQEN		(1 << 1)
-#define IRQ_CTRL_GERROR_IRQEN		(1 << 0)
+#define IRQ_CTRL_EVTQ_IRQEN		(1U << 2)
+#define IRQ_CTRL_PRIQ_IRQEN		(1U << 1)
+#define IRQ_CTRL_GERROR_IRQEN		(1U << 0)
 
 #define ARM_SMMU_IRQ_CTRLACK		0x54
 
 #define ARM_SMMU_GERROR			0x60
-#define GERROR_SFM_ERR			(1 << 8)
-#define GERROR_MSI_GERROR_ABT_ERR	(1 << 7)
-#define GERROR_MSI_PRIQ_ABT_ERR		(1 << 6)
-#define GERROR_MSI_EVTQ_ABT_ERR		(1 << 5)
-#define GERROR_MSI_CMDQ_ABT_ERR		(1 << 4)
-#define GERROR_PRIQ_ABT_ERR		(1 << 3)
-#define GERROR_EVTQ_ABT_ERR		(1 << 2)
-#define GERROR_CMDQ_ERR			(1 << 0)
-#define GERROR_ERR_MASK			0x1fd
+#define GERROR_SFM_ERR			(1U << 8)
+#define GERROR_MSI_GERROR_ABT_ERR	(1U << 7)
+#define GERROR_MSI_PRIQ_ABT_ERR		(1U << 6)
+#define GERROR_MSI_EVTQ_ABT_ERR		(1U << 5)
+#define GERROR_MSI_CMDQ_ABT_ERR		(1U << 4)
+#define GERROR_PRIQ_ABT_ERR		(1U << 3)
+#define GERROR_EVTQ_ABT_ERR		(1U << 2)
+#define GERROR_CMDQ_ERR			(1U << 0)
+#define GERROR_ERR_MASK			0x1fdU
 
 #define ARM_SMMU_GERRORN		0x64
 
@@ -247,9 +247,9 @@ enum iommu_fault_reason {
 #define ARM_SMMU_MEMATTR_DEVICE_nGnRE	0x1
 #define ARM_SMMU_MEMATTR_OIWB		0xf
 
-#define Q_IDX(llq, p)			((p) & ((1 << (llq)->max_n_shift) - 1))
-#define Q_WRP(llq, p)			((p) & (1 << (llq)->max_n_shift))
-#define Q_OVERFLOW_FLAG			(1U << 31)
+#define Q_IDX(llq, p)			((p) & (((u32)1 << (llq)->max_n_shift) - (u32)1))
+#define Q_WRP(llq, p)			((p) & ((u32)1 << (llq)->max_n_shift))
+#define Q_OVERFLOW_FLAG			((u32)1 << 31)
 #define Q_OVF(p)			((p) & Q_OVERFLOW_FLAG)
 #define Q_ENT(q, p)			((q)->base +			\
 					 Q_IDX(&((q)->llq), p) *	\
@@ -274,14 +274,14 @@ enum iommu_fault_reason {
  * 2lvl: 128k L1 entries,
  *       256 lazy entries per table (each table covers a PCI bus)
  */
-#define STRTAB_L1_SZ_SHIFT		20
-#define STRTAB_SPLIT			8
+#define STRTAB_L1_SZ_SHIFT		20U
+#define STRTAB_SPLIT			8U
 
-#define STRTAB_L1_DESC_DWORDS		1
+#define STRTAB_L1_DESC_DWORDS		1U
 #define STRTAB_L1_DESC_SPAN		GENMASK_ULL(4, 0)
 #define STRTAB_L1_DESC_L2PTR_MASK	GENMASK_ULL(51, 6)
 
-#define STRTAB_STE_DWORDS		8
+#define STRTAB_STE_DWORDS		8U
 #define STRTAB_STE_0_V			(1UL << 0)
 #define STRTAB_STE_0_CFG		GENMASK_ULL(3, 1)
 #define STRTAB_STE_0_CFG_ABORT		0
@@ -355,14 +355,14 @@ enum iommu_fault_reason {
  * 2lvl: at most 1024 L1 entries,
  *       1024 lazy entries per table.
  */
-#define CTXDESC_SPLIT			10
-#define CTXDESC_L2_ENTRIES		(1 << CTXDESC_SPLIT)
+#define CTXDESC_SPLIT			10U
+#define CTXDESC_L2_ENTRIES		(1U << CTXDESC_SPLIT)
 
-#define CTXDESC_L1_DESC_DWORDS		1
+#define CTXDESC_L1_DESC_DWORDS		1U
 #define CTXDESC_L1_DESC_V		(1UL << 0)
 #define CTXDESC_L1_DESC_L2PTR_MASK	GENMASK_ULL(51, 12)
 
-#define CTXDESC_CD_DWORDS		8
+#define CTXDESC_CD_DWORDS		8U
 #define CTXDESC_CD_0_TCR_T0SZ		GENMASK_ULL(5, 0)
 #define CTXDESC_CD_0_TCR_TG0		GENMASK_ULL(7, 6)
 #define CTXDESC_CD_0_TCR_IRGN0		GENMASK_ULL(9, 8)
@@ -393,8 +393,8 @@ enum iommu_fault_reason {
 #define CTXDESC_LINEAR_CDMAX		ilog2(SZ_64K / (CTXDESC_CD_DWORDS << 3))
 
 /* Command queue */
-#define CMDQ_ENT_SZ_SHIFT		4
-#define CMDQ_ENT_DWORDS			((1 << CMDQ_ENT_SZ_SHIFT) >> 3)
+#define CMDQ_ENT_SZ_SHIFT		4U
+#define CMDQ_ENT_DWORDS			((1U << CMDQ_ENT_SZ_SHIFT) >> 3)
 #define CMDQ_MAX_SZ_SHIFT		(Q_MAX_SZ_SHIFT - CMDQ_ENT_SZ_SHIFT)
 
 #define CMDQ_CONS_ERR			GENMASK(30, 24)
@@ -425,7 +425,7 @@ enum iommu_fault_reason {
 #define CMDQ_CFGI_1_RANGE		GENMASK_ULL(4, 0)
 
 #define CMDQ_TLBI_0_NUM			GENMASK_ULL(16, 12)
-#define CMDQ_TLBI_RANGE_NUM_MAX		31
+#define CMDQ_TLBI_RANGE_NUM_MAX		31U
 #define CMDQ_TLBI_0_SCALE		GENMASK_ULL(24, 20)
 #define CMDQ_TLBI_0_VMID		GENMASK_ULL(47, 32)
 #define CMDQ_TLBI_0_ASID		GENMASK_ULL(63, 48)
@@ -463,8 +463,8 @@ enum iommu_fault_reason {
 #define CMDQ_SYNC_1_MSIADDR_MASK	GENMASK_ULL(51, 2)
 
 /* Event queue */
-#define EVTQ_ENT_SZ_SHIFT		5
-#define EVTQ_ENT_DWORDS			((1 << EVTQ_ENT_SZ_SHIFT) >> 3)
+#define EVTQ_ENT_SZ_SHIFT		5U
+#define EVTQ_ENT_DWORDS			((1U << EVTQ_ENT_SZ_SHIFT) >> 3)
 #define EVTQ_MAX_SZ_SHIFT		(Q_MAX_SZ_SHIFT - EVTQ_ENT_SZ_SHIFT)
 
 #define EVTQ_0_ID			GENMASK_ULL(7, 0)
@@ -489,8 +489,8 @@ enum iommu_fault_reason {
 #define EVTQ_3_IPA			GENMASK_ULL(51, 12)
 
 /* PRI queue */
-#define PRIQ_ENT_SZ_SHIFT		4
-#define PRIQ_ENT_DWORDS			((1 << PRIQ_ENT_SZ_SHIFT) >> 3)
+#define PRIQ_ENT_SZ_SHIFT		4U
+#define PRIQ_ENT_DWORDS			((1U << PRIQ_ENT_SZ_SHIFT) >> 3)
 #define PRIQ_MAX_SZ_SHIFT		(Q_MAX_SZ_SHIFT - PRIQ_ENT_SZ_SHIFT)
 
 #define PRIQ_0_SID			GENMASK_ULL(31, 0)
@@ -782,30 +782,30 @@ struct arm_smmu_device {
 	void __iomem			*base;	/**< the smmu device resource base address.*/
 	void __iomem			*page1;	/**< the smmu device page1 register address.*/
 
-#define ARM_SMMU_FEAT_2_LVL_STRTAB	(1 << 0)
-#define ARM_SMMU_FEAT_2_LVL_CDTAB	(1 << 1)
-#define ARM_SMMU_FEAT_TT_LE		(1 << 2)
-#define ARM_SMMU_FEAT_TT_BE		(1 << 3)
-#define ARM_SMMU_FEAT_PRI		(1 << 4)
-#define ARM_SMMU_FEAT_ATS		(1 << 5)
-#define ARM_SMMU_FEAT_SEV		(1 << 6)
-#define ARM_SMMU_FEAT_MSI		(1 << 7)
-#define ARM_SMMU_FEAT_COHERENCY		(1 << 8)
-#define ARM_SMMU_FEAT_TRANS_S1		(1 << 9)
-#define ARM_SMMU_FEAT_TRANS_S2		(1 << 10)
-#define ARM_SMMU_FEAT_STALLS		(1 << 11)
-#define ARM_SMMU_FEAT_HYP		(1 << 12)
-#define ARM_SMMU_FEAT_STALL_FORCE	(1 << 13)
-#define ARM_SMMU_FEAT_VAX		(1 << 14)
-#define ARM_SMMU_FEAT_RANGE_INV		(1 << 15)
-#define ARM_SMMU_FEAT_BTM		(1 << 16)
-#define ARM_SMMU_FEAT_SVA		(1 << 17)
-#define ARM_SMMU_FEAT_E2H		(1 << 18)
+#define ARM_SMMU_FEAT_2_LVL_STRTAB	(1U << 0)
+#define ARM_SMMU_FEAT_2_LVL_CDTAB	(1U << 1)
+#define ARM_SMMU_FEAT_TT_LE		(1U << 2)
+#define ARM_SMMU_FEAT_TT_BE		(1U << 3)
+#define ARM_SMMU_FEAT_PRI		(1U << 4)
+#define ARM_SMMU_FEAT_ATS		(1U << 5)
+#define ARM_SMMU_FEAT_SEV		(1U << 6)
+#define ARM_SMMU_FEAT_MSI		(1U << 7)
+#define ARM_SMMU_FEAT_COHERENCY		(1U << 8)
+#define ARM_SMMU_FEAT_TRANS_S1		(1U << 9)
+#define ARM_SMMU_FEAT_TRANS_S2		(1U << 10)
+#define ARM_SMMU_FEAT_STALLS		(1U << 11)
+#define ARM_SMMU_FEAT_HYP		(1U << 12)
+#define ARM_SMMU_FEAT_STALL_FORCE	(1U << 13)
+#define ARM_SMMU_FEAT_VAX		(1U << 14)
+#define ARM_SMMU_FEAT_RANGE_INV		(1U << 15)
+#define ARM_SMMU_FEAT_BTM		(1U << 16)
+#define ARM_SMMU_FEAT_SVA		(1U << 17)
+#define ARM_SMMU_FEAT_E2H		(1U << 18)
 	uint32_t				features;	/**< smmu features*/
 
-#define ARM_SMMU_OPT_SKIP_PREFETCH	(1 << 0)
-#define ARM_SMMU_OPT_PAGE0_REGS_ONLY	(1 << 1)
-#define ARM_SMMU_OPT_MSIPOLL		(1 << 2)
+#define ARM_SMMU_OPT_SKIP_PREFETCH	(1U << 0)
+#define ARM_SMMU_OPT_PAGE0_REGS_ONLY	(1U << 1)
+#define ARM_SMMU_OPT_MSIPOLL		(1U << 2)
 	uint32_t				options;		/**< the smmu options*/
 
 	struct arm_smmu_cmdq		cmdq;	/**< the command queue structure*/
@@ -820,10 +820,10 @@ struct arm_smmu_device {
 	unsigned long			oas;	/**< the physical address bits*/
 	unsigned long			pgsize_bitmap;	/**< the page size bit map*/
 
-#define ARM_SMMU_MAX_ASIDS		(1 << 16)	/**< the max asid*/
+#define ARM_SMMU_MAX_ASIDS		(1U << 16)	/**< the max asid*/
 	unsigned int			asid_bits;	/**< the asid bits*/
 
-#define ARM_SMMU_MAX_VMIDS		(1 << 16)	/**< the max vmid*/
+#define ARM_SMMU_MAX_VMIDS		(1U << 16)	/**< the max vmid*/
 	unsigned int			vmid_bits;	/**< vmid bits*/
 	DECLARE_BITMAP(vmid_map, ARM_SMMU_MAX_VMIDS);	/**< the bit map for vmid*/
 
@@ -943,11 +943,12 @@ struct arm_smmu_domain {
 
 static inline struct arm_smmu_domain *to_smmu_domain(const struct iommu_domain *dom)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	return container_of(dom, struct arm_smmu_domain, domain);
 }
-
-int32_t hobot_iommu_save_mapping(const struct iommu_domain *domain);
-int32_t hobot_iommu_restore_mapping(const struct iommu_domain *domain);
 
 #ifndef __QNX__
 extern struct xarray arm_smmu_asid_xa;
@@ -955,7 +956,7 @@ extern osal_mutex_t arm_smmu_asid_lock;
 #else
 static inline void *dev_iommu_priv_get(struct device *dev)
 {
-	if (dev->iommu)
+	if (dev->iommu != NULL)
 		return dev->iommu->priv;
 	else
 		return NULL;
@@ -1031,6 +1032,7 @@ static inline bool arm_smmu_master_iopf_supported(struct arm_smmu_master *master
 static inline struct iommu_sva *
 arm_smmu_sva_bind(struct device *dev, struct mm_struct *mm, void *drvdata)
 {
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
 	return ERR_PTR(-ENODEV);
 }
 

@@ -23453,7 +23453,6 @@ static __inline uint8_t acamera_faults_cfg_faults_cfg_status_mcfe_error_serializ
 #define ACAMERA_FAULTS_CFG_FAULTS_CFG_STATUS_MCFE_ERROR_SERIALIZER3_OUTPUT_OVERFLOW_REG_ADDR 0x1c4c
 #define ACAMERA_FAULTS_CFG_FAULTS_CFG_STATUS_MCFE_ERROR_SERIALIZER3_OUTPUT_OVERFLOW_OFFSET 0x4c
 #define ACAMERA_FAULTS_CFG_FAULTS_CFG_STATUS_MCFE_ERROR_SERIALIZER3_OUTPUT_OVERFLOW_FIELD_MASK 0x2
-#ifdef ISP_J6
 // args: data (1-bit)--j6
 static __inline void acamera_faults_cfg_faults_cfg_status_mcfe_error_serializer3_output_overflow_write(uint32_t base, uint8_t data)
 {
@@ -23466,19 +23465,7 @@ static __inline uint8_t acamera_faults_cfg_faults_cfg_status_mcfe_error_serializ
 {
 	return (uint8_t)((system_isp_read_32(base + 0x1c4c) & 0x2) >> 1);
 }
-#else
-// args: data (1-bit)--j5
-static __inline void acamera_faults_cfg_faults_cfg_status_mcfe_error_serializer3_output_overflow_write( uint32_t base, uint8_t data )
-{
-    uint32_t curr = system_isp_read_32( base + 0x1c44 );
-    system_isp_write_32( base + 0x1c44, ( ( ( uint32_t )( data & 0x1 ) ) << 3 ) | ( curr & 0xfffffff7 ) );
-}
-//j5
-static __inline uint8_t acamera_faults_cfg_faults_cfg_status_mcfe_error_serializer3_output_overflow_read( uint32_t base )
-{
-    return ( uint8_t )( ( system_isp_read_32( base + 0x1c44 ) & 0x8 ) >> 3 );
-}
-#endif
+
 // ------------------------------------------------------------------------------ //
 // Register: Status mcfe error fifo in crc3 fifo crc mismatch
 // ------------------------------------------------------------------------------ //
@@ -39317,7 +39304,6 @@ static __inline uint8_t acamera_faults_cfg_faults_cfg_mask_interrupt_mcfe_error_
 #define ACAMERA_FAULTS_CFG_FAULTS_CFG_MASK_INTERRUPT_MCFE_ERROR_SERIALIZER3_OUTPUT_OVERFLOW_REG_ADDR 0x1c94
 #define ACAMERA_FAULTS_CFG_FAULTS_CFG_MASK_INTERRUPT_MCFE_ERROR_SERIALIZER3_OUTPUT_OVERFLOW_OFFSET 0x94
 #define ACAMERA_FAULTS_CFG_FAULTS_CFG_MASK_INTERRUPT_MCFE_ERROR_SERIALIZER3_OUTPUT_OVERFLOW_FIELD_MASK 0x2
-#ifdef ISP_J6
 // args: data (1-bit)--j6
 static __inline void acamera_faults_cfg_faults_cfg_mask_interrupt_mcfe_error_serializer3_output_overflow_write(uint32_t base, uint8_t data)
 {
@@ -39345,21 +39331,6 @@ static __inline uint8_t acamera_faults_cfg_faults_cfg_mask_interrupt_mcfe_error_
 	return (uint8_t)((system_isp_read_32(base + 0x1c94) & 0x2) >> 1);
     }
 }
-#else
-// args: data (1-bit)--j5
-static __inline void acamera_faults_cfg_faults_cfg_mask_interrupt_mcfe_error_serializer3_output_overflow_write( uint32_t base, uint8_t data )
-{
-    uint32_t curr = system_isp_read_32( base + 0x1c84 );
-    system_isp_write_32( base + 0x1c84, ( ( ( uint32_t )( data & 0x1 ) ) << 3 ) | ( curr & 0xfffffff7 ) );
-}
-//j5
-static __inline uint8_t acamera_faults_cfg_faults_cfg_mask_interrupt_mcfe_error_serializer3_output_overflow_read( uint32_t base )
-{
-    return ( uint8_t )( ( system_isp_read_32( base + 0x1c84 ) & 0x8 ) >> 3 );
-}
-#endif
-
-
 
 // ------------------------------------------------------------------------------ //
 // Register: Mask Interrupt mcfe error fifo in crc3 fifo crc mismatch

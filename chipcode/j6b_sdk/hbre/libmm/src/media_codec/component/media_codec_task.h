@@ -33,7 +33,15 @@ typedef enum {
 typedef enum {
 	MC_APP_NONE = -1,
 	MC_APP_VIDEO = 0,
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	MC_APP_VIDEO_HW1,
+	MC_APP_VIDEO_HW2,
+#endif
 	MC_APP_JPEG,
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	MC_APP_JPEG_HW1,
+	MC_APP_JPEG_HW2,
+#endif
 	MC_APP_AUDIO,
 	MC_APP_TYPE_TOTAL
 } MCAppType;
@@ -80,7 +88,7 @@ typedef struct MCTaskContext {
 	Uint32 numComponents;
 	void *componentList[MAX_COMPONENTS_IN_TASK];
 	MCAppContext *appCtx;
-	MCAppType type;
+	MCAppType type;			// base app type
 	media_codec_id_t id;
 	void *key;
 	BOOL isEncoder;
@@ -135,6 +143,16 @@ extern "C" {
 #endif				/* __cplusplus */
 
 	MCAppType MCTaskGetAppType(media_codec_id_t codec_id);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	MCAppType MCTaskGetAppTypeBase(media_codec_id_t codec_id);
+	media_codec_id_t MCTaskGetCodecTypeBase(media_codec_id_t codec_id);
+	int32_t MCTaskGetCoreIdxFromCodecId(media_codec_id_t codec_id);
+#else
+	#define MCTaskGetAppTypeBase	MCTaskGetAppType
+	#define MCTaskGetCodecTypeBase(codec_id)		(codec_id)
+	#define MCTaskGetCoreIdxFromCodecId(codec_id)	(DEFAULT_CORE_IDX)
+#endif
+
 	void MCTaskIncRef(MCTaskContext * task);
 	MCTaskContext *MCTaskCreate(void);
 	void MCTaskDecRef(MCTaskContext * task);

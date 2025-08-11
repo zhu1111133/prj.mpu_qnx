@@ -21,6 +21,13 @@
 #define __HOBOT_OTA_HL_H__
 
 #include <stdint.h>
+#ifndef fopen64
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
+#define fopen64 fopen
+	#ifndef _FILE_OFFSET_BITS
+	#define _FILE_OFFSET_BITS 64
+	#endif
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -402,8 +409,9 @@ int32_t otaGetOwnerFlag(ota_update_owner_e *owner);
  */
 int32_t otaCheckUpdate(void);
 
+#ifdef OTA_CLONE
 int32_t otaCloneBackPart(const char *direction);
-
+#endif
 /**
  * @NO{S21E03C02I}
  * @ASIL{B}
@@ -515,6 +523,7 @@ void otaClearFlags(void);
  */
 int otaNotifyMCU(hl_ota_msg msg);
 
+#ifdef OTA_CLONE
 /**
  * @NO{S21E03C04I}
  * @ASIL{B}
@@ -544,6 +553,7 @@ int otaSetSysVersion();
  * @design
  */
 int otaCheckSysVersion();
+#endif /* OTA_CLONE */
 
 #ifdef __cplusplus
 }

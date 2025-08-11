@@ -17,7 +17,11 @@
 #define FAKE_HEIGHT 1080
 #define DEFAULT_BITSTREAM_BUF_CNT 5
 #define DEFAULT_REFRESH_TYPE 2
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define DEFAULT_GOP_PRE_IDX 9
+#else
 #define DEFAULT_GOP_PRE_IDX 2
+#endif
 #define DEFAULT_VIDEO_NUMERATOR 1
 #define DEFAULT_VIDEO_DENOMINATOR 90000
 #define DEFAULT_FLAC_COMP_LEVEL 5
@@ -71,8 +75,8 @@ hb_s32 mr_check_recorder_video_source(const mr_video_encoder_params_t *params)
 			FILE_TAG, params->mr_video_source,
 			MR_VIDEO_SOURCE_DEFAULT,
 			MR_VIDEO_SOURCE_TOTAL);
-	} else if ((params->codec_id != MEDIA_CODEC_ID_H264) &&
-		(params->codec_id != MEDIA_CODEC_ID_H265)) {
+	} else if ((MCTaskGetCodecTypeBase(params->codec_id) != MEDIA_CODEC_ID_H264) &&
+		(MCTaskGetCodecTypeBase(params->codec_id) != MEDIA_CODEC_ID_H265)) {
 		VLOG(ERR, "%s Invalid recorder video codec id(%d) parameters. Should be %d or %d.\n",
 			FILE_TAG, params->codec_id,
 			MEDIA_CODEC_ID_H264, MEDIA_CODEC_ID_H265);
@@ -128,8 +132,8 @@ hb_s32 mr_check_recorder_video_source_ex(const mr_video_encoder_params_ex_t *par
 			FILE_TAG, params->mr_video_source,
 			MR_VIDEO_SOURCE_DEFAULT,
 			MR_VIDEO_SOURCE_TOTAL);
-	} else if ((params->codec_id != MEDIA_CODEC_ID_H264) &&
-		(params->codec_id != MEDIA_CODEC_ID_H265)) {
+	} else if ((MCTaskGetCodecTypeBase(params->codec_id) != MEDIA_CODEC_ID_H264) &&
+		(MCTaskGetCodecTypeBase(params->codec_id) != MEDIA_CODEC_ID_H265)) {
 		VLOG(ERR, "%s Invalid recorder video codec id(%d) parameters. Should be %d or %d.\n",
 			FILE_TAG, params->codec_id,
 			MEDIA_CODEC_ID_H264, MEDIA_CODEC_ID_H265);
@@ -244,6 +248,9 @@ static hb_s32 mr_setup_vio_handles(MRTaskContext *task)
 		}
 	}
 
+#ifdef __QNX__
+	dlerror();	/* clear old error for safe. */
+#endif
 	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	task->hb_vio_get_data = (int (*)(unsigned int, enum VIO_DATA_TYPE_S, void *))
 		dlsym(task->vio_handle, HB_VIO_GET_DATA);
@@ -534,7 +541,7 @@ hb_s32 mr_setup_video_recorder_context(const mr_video_encoder_params_t *params,
 	if (ret == 0) {
 		task->vcodec_ctx.codec_id = params->codec_id;
 		task->vcodec_ctx.encoder = TRUE;
-		if (task->vcodec_ctx.codec_id == MEDIA_CODEC_ID_H264) {
+		if (MCTaskGetCodecTypeBase(task->vcodec_ctx.codec_id) == MEDIA_CODEC_ID_H264) {
 			if (params->bit_rate != 0U) {
 				enc_params->rc_params.mode = MC_AV_RC_MODE_H264CBR;
 			} else {

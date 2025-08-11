@@ -11,13 +11,6 @@
 #include "pps.h"
 #include "pps_kernel.h"
 
-#define BUG_ON(condition)					\
-	do {								\
-		if (condition) {					\
-			osal_pr_err("[FAIL]\t%s:%d\n", __func__, __LINE__); \
-		}							\
-	} while (0)
-
 /*
  * Local functions
  */

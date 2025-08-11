@@ -42,7 +42,7 @@ $(shell [ -f $(CONFIG_H) ] && cat $(CONFIG_H) |grep "^#define CAM_CONFIG_" |grep
 
 # source files
 CAM_IF_SRCS = $(wildcard ./src/*.c)
-CAM_COMMON_SRCS = $(wildcard ./common/*.c)
+CAM_COMMON_SRCS = $(filter-out $(wildcard ./common/*qnx.c), $(wildcard ./common/*.c))
 CAM_RECOV_SRCS = $(wildcard ./recov/*.c)
 CAM_DIAG_SRCS = $(wildcard ./diag/*.c) $(wildcard ./diag/*/*.c)
 CAM_SENSOR_SRCS = $(wildcard ./sensor/*.c)
@@ -68,7 +68,6 @@ SRCS += $(CAM_RECOV_SRCS)
 else
 SRCS_IGN += $(CAM_RECOV_SRCS)
 endif
-
 # build params
 CFLAGS += -Wall -fPIC
 CXXFLAGS += -Wall -fPIC
@@ -80,6 +79,7 @@ ifneq ($(DEPLOY_ROOTFS_DEV_DIR),)
 INCS += -I$(DEPLOY_ROOTFS_DEV_DIR)/usr/include/cjson
 endif
 INCS := -I. -I$(SRC_PATH)/include -I$(SRC_PATH)/src/inc -I$(SRC_PATH)/src/inc/private -I$(SRC_PATH)/src/inc/develop $(INCS)
+INCS += -I$(SRC_PATH)/../include
 
 # use libalog?
 ifeq ($(LOG_USE_ALOG), y)

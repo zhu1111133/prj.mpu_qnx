@@ -23,17 +23,46 @@
 #include "acamera_ctrl_channel.h"
 #include "acamera_logger.h"
 #include "system_types.h"
+#ifdef __linux__
+#include <linux/device.h>
+#include <linux/cdev.h>
+#endif
 
-#include "acamera_ctrl_channel_k2u.h"
+#define CTRL_CHANNEL_FIFO_INPUT_SIZE (4 * 1024)
+#define CTRL_CHANNEL_FIFO_OUTPUT_SIZE (8 * 1024)
 
-uint32_t g_ctrl_channel_num;
+struct ctrl_channel_dev_context {
+	uint8_t dev_inited;
+	int dev_minor_id;
+	char dev_name[CTRL_CHANNEL_DEV_NAME_LEN];
+	int dev_opened;
+
+#ifdef __linux__
+	struct device *dev;
+	struct cdev ctrl_dev;
+	struct class *class;
+#elif defined(__QNX__)
+	struct qnx_cdev ctrl_dev;
+#endif
+	dev_t devno;
+	osal_mutex_t fops_lock;
+
+	osal_fifo_t ctrl_kfifo_in;
+	osal_fifo_t ctrl_kfifo_out;
+
+	struct ctrl_cmd_item cmd_item;
+};
+
+static struct class *g_ctrl_channel_class;
+static int g_ctrl_channel_major;
+static uint32_t g_ctrl_channel_num;
 static struct ctrl_channel_dev_context ctrl_channel_ctx[ISP_IP_MAX][FIRMWARE_SENSOR_NUMBER];
 
-
-int ctrl_channel_fops_open_inter(int major, int minor, void **pdata)
+static int ctrl_channel_fops_open(struct inode *inode, struct file *f)
 {
 	int rc;
 	struct ctrl_channel_dev_context *p_ctx = NULL;
+	int minor = iminor(inode);
 	uint32_t idx, j = 0;
 
 	LOG(LOG_INFO, "client is opening..., minor: %d.", minor);
@@ -49,44 +78,54 @@ int ctrl_channel_fops_open_inter(int major, int minor, void **pdata)
 			break;
 	}
 	if (idx >= FIRMWARE_SENSOR_NUMBER && j >= ISP_IP_MAX) {
-		LOG(LOG_CRIT, "Not matched ID, major id = %d, minor_id: %d", major, minor);
+		LOG(LOG_CRIT, "Not matched ID, major id = %d, minor_id: %d", g_ctrl_channel_major, minor);
 		return -ERESTARTSYS;
 	}
 
-	osal_mutex_lock(&p_ctx->fops_lock);
+	rc = osal_mutex_lock_interruptible(&p_ctx->fops_lock);
+	if (rc) {
+		LOG(LOG_ERR, "Error: lock failed of dev: %s.", p_ctx->dev_name);
+		goto lock_failure;
+	}
 
 	if (p_ctx->dev_opened) {
-		LOG(LOG_WARNING, "open(%s) duplicate, already opened.", p_ctx->dev_name);
+		LOG(LOG_ERR, "open(%s) failed, already opened.", p_ctx->dev_name);
 		rc = -EBUSY;
 	} else {
 		p_ctx->dev_opened = 1;
 		rc = 0;
 		LOG(LOG_INFO, "open(%s) succeed.", p_ctx->dev_name);
 
-		LOG(LOG_INFO, "Bf set, private_data: %pK.", *pdata);
-		*pdata = p_ctx;
-		LOG(LOG_INFO, "Af set, private_data: %pK.", *pdata);
+		LOG(LOG_INFO, "Bf set, private_data: %pK.", f->private_data);
+		f->private_data = p_ctx;
+		LOG(LOG_INFO, "Af set, private_data: %pK.", f->private_data);
 	}
 
 	osal_mutex_unlock(&p_ctx->fops_lock);
 
+lock_failure:
 	return rc;
 }
 
-int ctrl_channel_fops_release_inter(struct ctrl_channel_dev_context *p_ctx, void **pdata)
+static int ctrl_channel_fops_release(struct inode *inode, struct file *f)
 {
-	int rc;
+	int rc = 0;
+	struct ctrl_channel_dev_context *p_ctx = (struct ctrl_channel_dev_context *)f->private_data;
 
 	if (!p_ctx) {
 		LOG(LOG_ERR, "Inalid paramter: %pK, error", p_ctx);
 		return -EINVAL;
 	}
 
-	osal_mutex_lock(&p_ctx->fops_lock);
+	rc = osal_mutex_lock_interruptible(&p_ctx->fops_lock);
+	if (rc) {
+		LOG(LOG_ERR, "Error: lock failed of dev: %s.", p_ctx->dev_name);
+		return rc;
+	}
 
 	if (p_ctx->dev_opened) {
 		p_ctx->dev_opened = 0;
-		*pdata = NULL;
+		f->private_data = NULL;
 		osal_fifo_reset(&p_ctx->ctrl_kfifo_in);
 		osal_fifo_reset(&p_ctx->ctrl_kfifo_out);
 		LOG(LOG_INFO, "close(%s) succeed, private_data: %pK.", p_ctx->dev_name, p_ctx);
@@ -98,20 +137,24 @@ int ctrl_channel_fops_release_inter(struct ctrl_channel_dev_context *p_ctx, void
 
 	osal_mutex_unlock(&p_ctx->fops_lock);
 
-	return rc;
+	return 0;
 }
 
-ssize_t ctrl_channel_fops_write_inter(struct ctrl_channel_dev_context *p_ctx, const char __user *buf, size_t count, loff_t *ppos)
+static ssize_t ctrl_channel_fops_write(struct file *file, const char __user *buf, size_t count, loff_t *ppos)
 {
 	int rc;
 	unsigned int copied;
+	struct ctrl_channel_dev_context *p_ctx = (struct ctrl_channel_dev_context *)file->private_data;
 
 	if (!p_ctx) {
 		LOG(LOG_ERR, "Inalid paramter: %pK, error", p_ctx);
 		return -EINVAL;
 	}
 
-	osal_mutex_lock(&p_ctx->fops_lock);
+	if (osal_mutex_lock_interruptible(&p_ctx->fops_lock)) {
+		LOG(LOG_CRIT, "Fatal error: access lock failed.");
+		return -ERESTARTSYS;
+	}
 
 	rc = osal_fifo_copy_from_user(&p_ctx->ctrl_kfifo_in, buf, count, &copied);
 
@@ -122,17 +165,21 @@ ssize_t ctrl_channel_fops_write_inter(struct ctrl_channel_dev_context *p_ctx, co
 	return rc ? rc : copied;
 }
 
-ssize_t ctrl_channel_fops_read_inter(struct ctrl_channel_dev_context *p_ctx, char __user *buf, size_t count, loff_t *ppos)
+static ssize_t ctrl_channel_fops_read(struct file *file, char __user *buf, size_t count, loff_t *ppos)
 {
 	int rc = 0;
 	unsigned int copied = 0;
+	struct ctrl_channel_dev_context *p_ctx = (struct ctrl_channel_dev_context *)file->private_data;
 
 	if (!p_ctx) {
 		LOG(LOG_ERR, "Inalid paramter: %pK, error", p_ctx);
 		return -EINVAL;
 	}
 
-	osal_mutex_lock(&p_ctx->fops_lock);
+	if (osal_mutex_lock_interruptible(&p_ctx->fops_lock)) {
+		LOG(LOG_CRIT, "Fatal error: access lock failed.");
+		return -ERESTARTSYS;
+	}
 
 	if (!osal_fifo_is_empty(&p_ctx->ctrl_kfifo_out)) {
 		rc = osal_fifo_copy_to_user(&p_ctx->ctrl_kfifo_out, buf, count, &copied);
@@ -142,6 +189,15 @@ ssize_t ctrl_channel_fops_read_inter(struct ctrl_channel_dev_context *p_ctx, cha
 
 	return rc ? rc : copied;
 }
+
+static struct file_operations isp_fops = {
+	.owner = THIS_MODULE,
+	.open = ctrl_channel_fops_open,
+	.release = ctrl_channel_fops_release,
+	.read = ctrl_channel_fops_read,
+	.write = ctrl_channel_fops_write,
+	.llseek = noop_llseek,
+};
 
 static int32_t ctrl_channel_write(uint32_t hw_id, uint32_t slot_id, const struct ctrl_cmd_item *p_cmd, const void *data,
 				  uint32_t data_size)
@@ -167,7 +223,8 @@ static int32_t ctrl_channel_write(uint32_t hw_id, uint32_t slot_id, const struct
 
 int32_t ctrl_channel_init(uint32_t hw_id, uint32_t slot_id)
 {
-	int32_t rc = 0;
+	int32_t rc;
+	dev_t devno;
 
 	system_memset(&ctrl_channel_ctx[hw_id][slot_id], 0, sizeof(struct ctrl_channel_dev_context));
 	rc = snprintf(ctrl_channel_ctx[hw_id][slot_id].dev_name, CTRL_CHANNEL_DEV_NAME_LEN, CTRL_CHANNEL_DEV_NAME,
@@ -175,10 +232,62 @@ int32_t ctrl_channel_init(uint32_t hw_id, uint32_t slot_id)
 	if (rc > CTRL_CHANNEL_DEV_NAME_LEN) {
 		LOG(LOG_ERR, "Error: snprintf is failed, ret: %d.", rc);
 	}
-	rc = isp_register_contrl_channel_device_os(&ctrl_channel_ctx[hw_id][slot_id], hw_id, slot_id);
+#ifdef __linux__
+	// alloc cdev
+	if (g_ctrl_channel_major == 0) {
+		rc = alloc_chrdev_region(&devno, 0, ISP_IP_MAX * FIRMWARE_SENSOR_NUMBER, CTRL_CHANNEL_NAME);
+		if (rc) {
+			LOG(LOG_ERR, "Error: [hw%d][slot%d] alloc_chrdev_region is failed, ret: %d.", hw_id, slot_id,
+			    rc);
+			return rc;
+		}
+		g_ctrl_channel_major = MAJOR(devno);
+	}
 
-	if (rc < 0)
-		return rc;
+	devno = MKDEV(g_ctrl_channel_major, (slot_id + (hw_id * FIRMWARE_SENSOR_NUMBER)));
+	ctrl_channel_ctx[hw_id][slot_id].devno = devno;
+	// init cdev
+	cdev_init(&ctrl_channel_ctx[hw_id][slot_id].ctrl_dev, &isp_fops);
+	ctrl_channel_ctx[hw_id][slot_id].ctrl_dev.owner = THIS_MODULE;
+
+	// add cdev
+	rc = cdev_add(&ctrl_channel_ctx[hw_id][slot_id].ctrl_dev, devno, 1);
+	if (rc) {
+		LOG(LOG_ERR, "Error: [hw%d][slot%d] register ISP ctrl channel device failed, ret: %d.", hw_id, slot_id,
+		    rc);
+		goto failed_add_cdev;
+	}
+
+	if (!g_ctrl_channel_class) {
+		g_ctrl_channel_class = class_create(THIS_MODULE, CTRL_CHANNEL_NAME);
+		if (IS_ERR(g_ctrl_channel_class)) {
+			rc = PTR_ERR(g_ctrl_channel_class);
+			LOG(LOG_ERR, "Error: [hw%d][slot%d] alloc class is failed, ret: %d.", hw_id, slot_id, rc);
+			g_ctrl_channel_class = NULL;
+			goto failed_create_dev;
+		}
+	}
+
+	ctrl_channel_ctx[hw_id][slot_id].dev =
+		device_create(g_ctrl_channel_class, NULL, devno, NULL, ctrl_channel_ctx[hw_id][slot_id].dev_name);
+	if (IS_ERR(ctrl_channel_ctx[hw_id][slot_id].dev)) {
+		rc = PTR_ERR(ctrl_channel_ctx[hw_id][slot_id].dev);
+		LOG(LOG_ERR, "Error: [hw%d][slot%d] register ISP ctrl channel device failed, ret: %d.", hw_id, slot_id,
+		    rc);
+		ctrl_channel_ctx[hw_id][slot_id].dev = NULL;
+		goto failed_create_class;
+	}
+#elif defined(__QNX__)
+        devno = MKDEV(g_ctrl_channel_major, (slot_id + (hw_id * FIRMWARE_SENSOR_NUMBER)));
+        ctrl_channel_ctx[hw_id][slot_id].devno = devno;
+        ctrl_channel_ctx[hw_id][slot_id].ctrl_dev.pool_attr.hi_water = 2U;
+        rc = qnx_drv_register_ops_unlocked(&ctrl_channel_ctx[hw_id][slot_id].ctrl_dev, ctrl_channel_ctx[hw_id][slot_id].dev_name, devno, &isp_fops);
+        if (rc) {
+                LOG(LOG_ERR, "Error: [hw%d][slot%d] register ISP ctrl channel device failed, ret: %d.", hw_id, slot_id, rc);
+		goto failed_register_device;
+        }
+#endif
+
 
 	ctrl_channel_ctx[hw_id][slot_id].dev_minor_id = slot_id + (hw_id * FIRMWARE_SENSOR_NUMBER);
 	osal_mutex_init(&ctrl_channel_ctx[hw_id][slot_id].fops_lock);
@@ -204,8 +313,31 @@ int32_t ctrl_channel_init(uint32_t hw_id, uint32_t slot_id)
 
 failed_kfifo_out_alloc:
 	osal_fifo_free(&ctrl_channel_ctx[hw_id][slot_id].ctrl_kfifo_in);
+#ifdef __linux__
 failed_kfifo_in_alloc:
-	isp_unregister_contrl_channel_device_os(&ctrl_channel_ctx[hw_id][slot_id], hw_id, slot_id);
+	device_destroy(g_ctrl_channel_class, MKDEV(g_ctrl_channel_major, slot_id));
+failed_create_class:
+	if (g_ctrl_channel_num == 0) {
+		if (g_ctrl_channel_class) {
+			class_destroy(g_ctrl_channel_class);
+			g_ctrl_channel_class = NULL;
+		}
+	}
+failed_create_dev:
+	cdev_del(&ctrl_channel_ctx[hw_id][slot_id].ctrl_dev);
+failed_add_cdev:
+	if (g_ctrl_channel_num == 0) {
+		if (g_ctrl_channel_major) {
+			unregister_chrdev_region(MKDEV(g_ctrl_channel_major, 0), FIRMWARE_SENSOR_NUMBER);
+		}
+	}
+	LOG(LOG_ERR, " [hw%d][slot%d] ctrl_channel_dev_context(%s) init failed.", hw_id, slot_id,
+	    ctrl_channel_ctx[hw_id][slot_id].dev_name);
+#elif defined(__QNX__)
+failed_kfifo_in_alloc:
+	qnx_drv_unregister(&ctrl_channel_ctx[hw_id][slot_id].ctrl_dev);
+failed_register_device:
+#endif
 	return rc;
 }
 
@@ -220,8 +352,29 @@ void ctrl_channel_deinit(uint32_t hw_id, uint32_t slot_id)
 		osal_fifo_free(&ctrl_channel_ctx[hw_id][slot_id].ctrl_kfifo_in);
 
 		osal_fifo_free(&ctrl_channel_ctx[hw_id][slot_id].ctrl_kfifo_out);
+#ifdef __linux__
+		device_destroy(g_ctrl_channel_class,
+			       MKDEV(g_ctrl_channel_major, (slot_id + (hw_id * FIRMWARE_SENSOR_NUMBER))));
+		cdev_del(&ctrl_channel_ctx[hw_id][slot_id].ctrl_dev);
+		ctrl_channel_ctx[hw_id][slot_id].dev_inited = 0;
+		g_ctrl_channel_num--;
+		if (g_ctrl_channel_num == 0) {
+			if (g_ctrl_channel_major) {
+				unregister_chrdev_region(MKDEV(g_ctrl_channel_major, 0), FIRMWARE_SENSOR_NUMBER);
+			}
+			if (g_ctrl_channel_class) {
+				class_destroy(g_ctrl_channel_class);
+				g_ctrl_channel_class = NULL;
+			}
+		}
 
-		isp_unregister_contrl_channel_device_os(&ctrl_channel_ctx[hw_id][slot_id], hw_id, slot_id);
+#elif defined(__QNX__)
+		g_ctrl_channel_num--;
+		ctrl_channel_ctx[hw_id][slot_id].dev_inited = 0;
+		qnx_drv_unregister(&ctrl_channel_ctx[hw_id][slot_id].ctrl_dev);
+#endif
+		LOG(LOG_INFO, "[hw%d][slot%d] misc_deregister dev: %s.", hw_id, slot_id,
+		    ctrl_channel_ctx[hw_id][slot_id].dev_name);
 	} else {
 		LOG(LOG_INFO, "[hw%d][slot%d] dev not initialized, do nothing.", hw_id, slot_id);
 	}

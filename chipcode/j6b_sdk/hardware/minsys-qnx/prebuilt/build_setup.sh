@@ -66,6 +66,8 @@ if [ -d "$COMPILER_BIN_PATH" ]; then
     cp $COMPILER_BIN_PATH/bin/setfacl $BIN_PATH
     cp $COMPILER_BIN_PATH/bin/getfacl $BIN_PATH
     cp $COMPILER_BIN_PATH/sbin/devb-ram $SBIN_PATH
+    cp $COMPILER_BIN_PATH/lib/dll/mods-fdt.so $LIB_PATH
+    cp $COMPILER_BIN_PATH/lib/dll/mods-phy_fdt.so $LIB_PATH
     if [ "${HR_TARGET_MODE}" = "debug" ]; then
         cp $COMPILER_BIN_PATH/usr/sbin/tcpdump $USR_PATH/sbin
     fi
@@ -74,6 +76,12 @@ if [ -d "$COMPILER_BIN_PATH" ]; then
     mkdir -p $LIB_PATH/dll/
     mkdir -p $LIB_PATH/dll/pci/
     mkdir -p $USR_PATH/lib/
+
+    #python
+    cp $COMPILER_BIN_PATH/usr/bin/python3* $USR_PATH/bin/
+    cp $COMPILER_BIN_PATH/usr/lib/libpython3.11.so.1.0 $USR_PATH/lib/
+    cp -r $COMPILER_BIN_PATH/usr/lib/python3.11 $USR_PATH/lib/
+    rm $USR_PATH/lib/python3.11/config-3.11/libpython3.11.a
 fi
 
 if [ -d "$HR_TOP_DIR/hardware/bsp-qnx" ]; then
@@ -81,28 +89,7 @@ if [ -d "$HR_TOP_DIR/hardware/bsp-qnx" ]; then
     cp -r $HR_TOP_DIR/hardware/bsp-qnx/src/hardware/startup/ $HR_TOP_DIR/hardware/minsys-qnx
     cp -r $HR_TOP_DIR/hardware/minsys-qnx/startup_build.sh $HR_TOP_DIR/hardware/minsys-qnx/startup/build.sh
     cp $HR_TOP_DIR/hardware/bsp-qnx/prebuilt/aarch64le/sbin/devb-sdmmc-hobotj6x $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/sbin/
-    cp $HR_TOP_DIR/hardware/bsp-qnx/prebuilt/aarch64le/sbin/devc-ser8250-dw $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/sbin/
-    cp $HR_TOP_DIR/hardware/bsp-qnx/prebuilt/aarch64le/sbin/spi-dwc-hobotj6x $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/sbin/
     cp $HR_TOP_DIR/hardware/bsp-qnx/prebuilt/aarch64le/bin/wdtkick $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/bin/
-    cp $HR_TOP_DIR/hardware/bsp-qnx/prebuilt/aarch64le/lib/devs-dwceqos.so $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/lib/
-    cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/mods-fdt.so $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/lib/
-    cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/mods-phy_fdt.so $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/lib/
-    cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/devb-ufs $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/sbin
-    cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/devb-ufs-hobot-j6x.so $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/lib
-    cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/pci_hw-hobot_J6e-dvb.so $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/lib
-    cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/ptpd2 $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/sbin
-    cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/dma-test-mem-hot-j6 $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/sbin
-    cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/resource_seed $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/sbin
-    cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/libj6e-mdma.so $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/lib
-    cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/libj6e-pdma.so $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/lib
-    cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/devu-hcd-hobot_j6x-dwc3-xhci.so $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/lib
-    cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/spiinfo $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/sbin
-    cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/spixchng $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/sbin
-    cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/smmu-cfg-j6e.so $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/lib/
-    cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/smmu-armsmmuv3.so $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/lib/
-    cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/hobot-j6e.smmu $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/lib/
-    cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/libdma-j6.so $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/lib/
-    cp $HR_TOP_DIR/hardware/bsp-qnx/qnx-desktop/smmuman $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/sbin/
     cp $HR_TOP_DIR/hardware/bsp-qnx/prebuilt/aarch64le/bin/wdtkick $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/bin/
 else
     echo "not bsp-qnx"

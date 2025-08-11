@@ -13,14 +13,19 @@
 #ifndef HB_IPC_INTERFACE_H
 #define HB_IPC_INTERFACE_H
 
-#if defined(IPC_QNX)
+#ifdef __QNX__
 #include <stdint.h>
 #include <stddef.h>
 #endif
 
 /*trans infor*/
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#define MAX_MBOX_IDX			(64)/**< max index of mailbox channel*/
+#define MAX_NUM_INSTANCE		(64)/**< max index of ipc instance*/
+#else
 #define MAX_MBOX_IDX			(35)/**< max index of mailbox channel*/
 #define MAX_NUM_INSTANCE		(35)/**< max index of ipc instance*/
+#endif
 #define MAX_NUM_CHAN_PER_INSTANCE	(32)/**< max number of channel per instance*/
 #define MAX_NUM_POOL_PER_CHAN		(8)/**< max number of pool per channel*/
 #define MAX_NUM_BUF_PER_POOL		(1024)/**< max number of buffer per pool*/

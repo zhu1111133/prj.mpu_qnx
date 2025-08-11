@@ -28,8 +28,8 @@ CCOPTS=-g
 all: install
 	@echo done
 
-subdirs:=$(subst /Makefile,,$(wildcard */[Mm]akefile))
-subdirs:=$(filter-out vdsp_fw, $(subdirs))
+subdirs:=$(subst /Makefile,,$(wildcard $(HR_TOP_DIR)/*/[Mm]akefile))
+subdirs:=$(filter-out $(HR_TOP_DIR)/vdsp_fw, $(subdirs))
 clean:
 	$(foreach dir,$(subdirs), \
     $(if $(filter optee,$(notdir $(dir))),, $(MAKE) -C$(dir) clean) $(NEWLINE))

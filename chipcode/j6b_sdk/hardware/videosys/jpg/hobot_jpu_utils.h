@@ -6,20 +6,20 @@
 #ifndef HOBOT_JPU_UTILS_H
 #define HOBOT_JPU_UTILS_H
 
-// #include <stdint.h>
-#ifndef __QNX__
+#include "osal.h"
+
+#ifdef __linux__
+#include <linux/cdev.h>
+#include <ion.h>
 #include <hobot_ion_iommu.h>
+#else
+#include "rbtree.h"
+#include "mem_rb_tree.h"
+#include "ion_client.h"
 #endif
 
 #include "hobot_jpu_config.h"
 #include "hobot_jpu_user.h"
-#include "osal.h"
-
-#include "rbtree.h"
-#include "mem_rb_tree.h"
-#ifdef __QNX__
-#include "ion_client.h"
-#endif
 
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -32,12 +32,18 @@ extern struct ion_device *hb_ion_dev;
 /* if this driver knows the dedicated video memory address */
 /* JPU_SUPPORT_RESERVED_VIDEO_MEMORY should be disabled */
 
+#define MAX_DEV_NAME 16
 #define JPU_PLATFORM_DEVICE_NAME    "hb_jpu"
 #define JPU_JPEG_ACLK_NAME           "jpg_aclk"
 #define JPU_JPEG_CCLK_NAME           "jpg_cclk"
 
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIP
 #define JPU_MAX_JENC_CAPACITY (3840UL*2160UL*136UL)	// Fix me, max jenc fps test on j6x
 #define JPU_MAX_JDEC_CAPACITY (3840UL*2160UL*122UL)	// Fix me, max jdec fps test on j6x
+#else
+#define JPU_MAX_JENC_CAPACITY (3840UL*2160UL*114UL)	// Fix me, max jenc fps test on j6x
+#define JPU_MAX_JDEC_CAPACITY (3840UL*2160UL*112UL)	// Fix me, max jdec fps test on j6x
+#endif
 #define JPU_MAX_RADIO (1000UL)
 
 typedef struct hb_jpu_platform_data {
@@ -92,6 +98,7 @@ typedef struct hb_jpu_drv_resmem {
 } hb_jpu_drv_resmem_t;
 #endif
 
+#ifdef __QNX__
 typedef struct hb_jpu_user_handle {
 	struct rb_node hb_node;		/**< node in the client's handle rbtree */
 	int32_t id;
@@ -99,8 +106,10 @@ typedef struct hb_jpu_user_handle {
 	int32_t ref_cnt;
 //coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 } hb_user_handle_t;
+#endif
 
 typedef struct hb_jpu_dev {
+	int32_t hw_idx;
 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	struct device *device;
 	hb_jpu_platform_data_t *plat_data;
@@ -113,9 +122,10 @@ typedef struct hb_jpu_dev {
 	uint32_t jpu_dev_num;
 	uint32_t major;
 	uint32_t minor;
+	char dev_name[MAX_DEV_NAME];
 	struct class *jpu_class;
 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-#ifndef __QNX__
+#ifdef __linux__
 	struct cdev cdev;
 #else
 	struct qnx_cdev jpu_cdev;
@@ -129,19 +139,17 @@ typedef struct hb_jpu_dev {
 	struct ion_client *jpu_ion_client;
 
 	uint64_t jpu_inst_bitmap;
-	// DECLARE_BITMAP(jpu_inst_bitmap, MAX_NUM_JPU_INSTANCE); /* PRQA S 1840,3408 */
-#ifndef __QNX__
-	struct idr user_handle_idr;	/**< an idr space for allocating handle ids*/
-#endif
+#ifdef __QNX__
 	struct rb_root user_handles;	/**< an rb tree of all the handles in this client */
 	osal_mutex_t user_handle_lock;	/**< lock protecting the tree of handles */
+#endif
 
 	osal_waitqueue_t interrupt_wait_q[MAX_HW_NUM_JPU_INSTANCE];
 	int32_t interrupt_flag[MAX_HW_NUM_JPU_INSTANCE];
 	u32 interrupt_reason[MAX_HW_NUM_JPU_INSTANCE];
 	int64_t poll_event[MAX_NUM_JPU_INSTANCE];
-	int64_t poll_int_event;
 	osal_waitqueue_t poll_wait_q[MAX_NUM_JPU_INSTANCE];
+	int64_t poll_int_event;
 	osal_waitqueue_t poll_int_wait;
 	int64_t total_poll;
 	int64_t total_release;
@@ -198,6 +206,10 @@ typedef struct hb_jpu_priv {
 	hb_jpu_dev_t *jpu_dev;
 	u32 inst_index;
 	u32 is_irq_poll;
+#ifdef __QNX__
+	u32 block_wait_cnt;
+	u32 unblock_wakeup;
+#endif
 } hb_jpu_priv_t;
 
 #endif /* HOBOT_JPU_UTILS_H */

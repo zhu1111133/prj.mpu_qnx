@@ -6,14 +6,9 @@
 #define pr_fmt(fmt)		"[max96712]:[%s][%d]" fmt, __func__, __LINE__
 
 #include <string.h>
-#if 0
 #include "../../inc/hb_vin.h"
 #include "../hb_cam_utility.h"
 #include "../hb_i2c.h"
-#endif
-#include "hb_vin.h"
-#include "hb_cam_utility.h"
-#include "hb_i2c.h"
 #include "./max96712_setting.h"
 #include "./max_common.h"
 
@@ -38,7 +33,6 @@
 typedef struct pipe_info_s {
 	uint32_t pipe_num;
 	uint32_t pipe_config_index;
-	uint32_t pipe_embflag[DES_LINK_NUM_MAX];
 	uint32_t pipe_datatype[DES_LINK_NUM_MAX];
 	uint32_t pipe_to_csi[DES_LINK_NUM_MAX];
 	int32_t pipe_vc_arry[LINK_MAX][VC_MAX];
@@ -46,21 +40,6 @@ typedef struct pipe_info_s {
 
 uint16_t gmsl_reg_mask[LINK_MAX] = {0x0300, 0x3000, 0x0003, 0x0030};
 uint32_t gmsl_reg_shift[LINK_MAX] = {8, 12, 0, 4};
-
-#ifdef	CAM_DIAG
-typedef struct node_info_s {
-	uint8_t subid;
-	uint8_t subevent_id;
-	uint8_t subtype;
-	uint16_t mask;
-	int32_t reg_addr;
-	int32_t (*fault_judging)(struct diag_node_info_s *node);
-	int32_t (*fault_clear)(struct diag_node_info_s * node);
-	int32_t (*cb_inject)(struct diag_node_info_s * node);
-	int32_t (*test_fault_inject)(struct diag_node_info_s *node, int32_t inject);
-	void *cb_data;
-} node_info_t;
-#endif
 
 static inline int32_t max96712_addr_check(uint32_t deserial_addr)
 {
@@ -110,11 +89,6 @@ static uint32_t max96712_get_deserial_link_info(deserial_info_t *deserial_if,
 			} else {
 				pipe_info->pipe_to_csi[pipe_info->pipe_num] = csi_index;
 			}
-			if (SENSOR_INFO(i)->config_index & (BIT(B_EMBEDDED_MODE) | BIT(B_EMBEDDED_DATA))) {
-				pipe_info->pipe_embflag[pipe_info->pipe_num] = 1;
-			} else {
-				pipe_info->pipe_embflag[pipe_info->pipe_num] = 0;
-			}
 			pipe_info->pipe_num++;
 		} else if (deserial_if->port_desp[i] != NULL) {
 			if (strlen(deserial_if->port_desp[i]) == 0)
@@ -134,12 +108,6 @@ static uint32_t max96712_get_deserial_link_info(deserial_info_t *deserial_if,
 				return -1;
 			} else {
 				pipe_info->pipe_to_csi[pipe_info->pipe_num] = csi_index;
-			}
-			ret = vin_string_parse(deserial_if->port_desp[i], PDESP_F_SEN_CONFIG_INDEX);
-			if ((ret > 0) && (ret & (BIT(B_EMBEDDED_MODE) | BIT(B_EMBEDDED_DATA)))) {
-				pipe_info->pipe_embflag[pipe_info->pipe_num] = 1;
-			} else {
-				pipe_info->pipe_embflag[pipe_info->pipe_num] = 0;
 			}
 			pipe_info->pipe_num++;
 		}
@@ -455,7 +423,7 @@ int32_t max96712_link_disable(deserial_info_t *deserial_if, uint8_t link_mask)
 	return ret;
 }
 
-int32_t max96712_link_map(deserial_info_t *deserial_if, uint8_t *pipe_arr)
+static int32_t max96712_link_map(deserial_info_t *deserial_if, uint8_t *pipe_arr)
 {
 	int32_t ret = RET_OK;
 	uint16_t tmp = 0x2222;
@@ -463,6 +431,7 @@ int32_t max96712_link_map(deserial_info_t *deserial_if, uint8_t *pipe_arr)
 	uint8_t i = 0;
 	uint32_t bus = deserial_if->bus_num;
 	uint8_t slave_addr = deserial_if->deserial_addr;
+	uint32_t phy_mode, pipe_copy;
 
 	if (pipe_arr == NULL) {
 		vin_err("deserial%d %s vc_arr is NULL\n",
@@ -470,6 +439,7 @@ int32_t max96712_link_map(deserial_info_t *deserial_if, uint8_t *pipe_arr)
 		return -1;
 	}
 
+	phy_mode = DES_LANE_MODE_MODE(deserial_if->lane_mode);
 	for (i = 0; i < LINK_NUM; i++) {
 		tmp |= (pipe_arr[i] << (((i+1) * 4) - 2));
 	}
@@ -480,6 +450,16 @@ int32_t max96712_link_map(deserial_info_t *deserial_if, uint8_t *pipe_arr)
 		vin_err("write %d@0x%x reg 0x%x val 0x%x fail\n",
 				bus, slave_addr, LINK_MAP_REG1, val);
 	}
+	pipe_copy = DES_LANE_MODE_PIPE_COPY(deserial_if->lane_mode);
+	if (phy_mode >= 2 || pipe_copy) {
+		/* use pipe45 for 4a/b_2x2 */
+		ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr,
+				LINK_MAP_REG3, val);
+		if (ret < 0) {
+			vin_err("write %d@0x%x reg 0x%x val 0x%x fail\n",
+					bus, slave_addr, LINK_MAP_REG3, val);
+		}
+	}
 	val = tmp >> 8;
 	ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr,
 					   LINK_MAP_REG2, val);
@@ -487,13 +467,24 @@ int32_t max96712_link_map(deserial_info_t *deserial_if, uint8_t *pipe_arr)
 		vin_err("write %d@0x%x reg 0x%x val 0x%x fail\n",
 			    bus, slave_addr, LINK_MAP_REG2, val);
 	}
+	if (phy_mode >= 2 || pipe_copy) {
+		/* use pipe67 for 4a/b_2x2 */
+		ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr,
+				LINK_MAP_REG4, val);
+		if (ret < 0) {
+			vin_err("write %d@0x%x reg 0x%x val 0x%x fail\n",
+					bus, slave_addr, LINK_MAP_REG4, val);
+		}
+	}
 	return ret;
 }
+
 int32_t max96712_remote_control(deserial_info_t *deserial_if,
 				uint8_t link_mask)
 {
 	int32_t ret = RET_OK;
-	uint8_t val = 0xAA;
+	uint8_t val;
+	uint32_t i;
 	uint32_t bus = deserial_if->bus_num;
 	uint8_t slave_addr = deserial_if->deserial_addr;
 
@@ -502,11 +493,31 @@ int32_t max96712_remote_control(deserial_info_t *deserial_if,
 			deserial_if->index, deserial_if->deserial_name, deserial_if->deserial_addr);
 		return 0;
 	}
-	val |= (~link_mask);
-	ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, REMTCH_REG, val);
-	if (ret < 0)
-		vin_err("write %d@0x%x reg 0x%x val 0x%x fail\n", bus, slave_addr,
-			REMTCH_REG, val);
+	if (deserial_if->deserial_attr & BIT(7)) {
+		val = 0xF;
+		for (i = 0; i < 4; i++) {
+			if (link_mask & BIT(i*2)) {
+				val |= (~BIT(i));
+			}
+		}
+		ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, REMTCH_P2_REG, val);
+		if (ret < 0)
+			vin_err("write %d@0x%x reg 0x%x val 0x%x fail\n", bus, slave_addr,
+				REMTCH_REG, val);
+	} else {
+		if (deserial_if->deserial_attr & BIT(6)) {
+			val = 0x55;
+			val |= (~(link_mask << 1));
+		} else {
+			val = 0xAA;
+			val |= (~link_mask);
+		}
+		ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, REMTCH_REG, val);
+		if (ret < 0)
+			vin_err("write %d@0x%x reg 0x%x val 0x%x fail\n", bus, slave_addr,
+				REMTCH_REG, val);
+	}
+
 	return ret;
 }
 
@@ -676,16 +687,27 @@ static int32_t max96712_phy_lane_mode_cfg(deserial_info_t *deserial_if)
 	uint32_t bus = deserial_if->bus_num;
 	uint8_t slave_addr = deserial_if->deserial_addr;
 	uint32_t phy_mode;
-	uint32_t phy_type;
-	uint32_t phy_lane;
+	uint32_t phy_type, phy_type2, phy_type_csi;
+	uint32_t phy_lane, phy_lane_csi;
 	int32_t setting_size = 0;
 	uint32_t *pdata = NULL;
+	const char* phy_mode_names[4] = { "2x4", "4x2", "4a_2x2", "4b_2x2" };
+	int32_t phy_mode_lanes[4][4] = {
+		{ 2, 4, 4, 2 }, /* 2x4 */
+		{ 2, 2, 2, 2 }, /* 4x2 */
+		{ 2, 4, 2, 2 }, /* 4a_2x2 */
+		{ 2, 2, 4, 2 }, /* 4b_2x2 */
+	};
+	int32_t phy_mode_modes[4];
 
 	phy_mode = DES_LANE_MODE_MODE(deserial_if->lane_mode);
 	phy_type = DES_LANE_MODE_CPHY(deserial_if->lane_mode);
+	phy_type2 = DES_LANE_MODE_CPHY2(deserial_if->lane_mode);
 	phy_lane = DES_LANE_MODE_LANE_NUM(deserial_if->lane_mode);
-	vin_info("deserial%d %s %s %s %ulane\n", deserial_if->index, deserial_if->deserial_name,
-		(phy_mode) ? "4x2" : "2x4", (phy_type) ? "cphy" : "dphy", phy_lane);
+	vin_info("deserial%d %s %s %s%s %ulane\n", deserial_if->index, deserial_if->deserial_name,
+		phy_mode_names[phy_mode], (phy_type) ? "cphy" : "dphy",
+		((phy_type2) ? "+cphy" : "+dphy"),
+		phy_lane);
 	ret = max96712_phy_mode_sel_config(deserial_if, phy_mode);
 	if (ret < 0)
 		return ret;
@@ -696,9 +718,12 @@ static int32_t max96712_phy_lane_mode_cfg(deserial_info_t *deserial_if)
 			vin_err("read %d@0x%x reg 0x%x fail\n", bus, slave_addr, reg);
 			return ret;
 		}
+		// phy2/3 use phy mode default lane count
+		phy_lane_csi = (i < 2) ? ((phy_lane < phy_mode_lanes[phy_mode][i]) ? phy_lane : phy_mode_lanes[phy_mode][i]) : phy_mode_lanes[phy_mode][i];
+		phy_type_csi = (i < 2) ? phy_type : phy_type2;
 		val &= (~(MAXIM_PHYLANE_MASK | MAXIM_CPHYEN_MASK));
-		val |= ((phy_type) << MAXIM_CPHYEN_OFFSET);
-		val |= ((phy_lane - 1U) << MAXIM_PHYLANE_OFFSET);
+		val |= ((phy_type_csi) << MAXIM_CPHYEN_OFFSET);
+		val |= ((phy_lane_csi - 1U) << MAXIM_PHYLANE_OFFSET);
 		ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, reg, val);
 		if (ret < 0) {
 			vin_err("bus %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
@@ -709,7 +734,7 @@ static int32_t max96712_phy_lane_mode_cfg(deserial_info_t *deserial_if)
 			deserial_if->deserial_name, bus, slave_addr, reg, val);
 	}
 	/* cphy timing setting */
-	if (phy_type) {
+	if (phy_type || phy_type2) {
 		pdata = max96712_cphy_timing_config;
 		setting_size = sizeof(max96712_cphy_timing_config)/sizeof(uint32_t)/2;
 		ret = vin_write_array(bus, slave_addr, REG16_VAL8, setting_size, pdata);
@@ -748,18 +773,35 @@ int32_t max96712_phy_speed_cfg(deserial_info_t *deserial_if, uint32_t link_num)
 	uint16_t reg;
 	uint32_t bus = deserial_if->bus_num;
 	uint8_t slave_addr = deserial_if->deserial_addr;
-	uint8_t phy_speed;
-	uint32_t phy_copy, phy_type, deskew;
+	uint8_t phy_speed, phy_speed2, phy_speed_csi;
+	uint32_t phy_speed2_param = 0u;
+	uint32_t phy_mode;
+	uint32_t phy_copy, phy_type, phy_type2, deskew, pipe_copy;
+	uint32_t phy_cp0_src, phy_cp0_dst, phy_cp1_src, phy_cp1_dst;
 	uint32_t setting_size;
 
+	phy_mode = DES_LANE_MODE_MODE(deserial_if->lane_mode);
 	phy_type = DES_LANE_MODE_CPHY(deserial_if->lane_mode);
-	phy_copy = DES_LANE_MODE_COPY(deserial_if->lane_mode);
+	phy_type2 = DES_LANE_MODE_CPHY2(deserial_if->lane_mode);
+	//only same phy type can use phy_copy, otherwise use pipe copy
+	phy_copy = DES_LANE_MODE_COPY(deserial_if->lane_mode) && (phy_type == phy_type2);
+	pipe_copy = DES_LANE_MODE_PIPE_COPY(deserial_if->lane_mode);
 	if (link_num == 1) {
 		phy_speed = ((deserial_if->lane_speed) ? deserial_if->lane_speed : 1200) / 100;
 	} else {
 		phy_speed = ((deserial_if->lane_speed) ? deserial_if->lane_speed : 2000) / 100;
 	}
-	deskew = ((phy_type == 0U) && (phy_speed > 15U)) ? 1U : 0U;
+	/* auto speed2 add if cphy+dphy || pipe_copy */
+	phy_speed2 = ((phy_mode >= 2U || pipe_copy) && (phy_type != phy_type2)) ?
+		(((phy_speed + 5U) <= 25U) ? (phy_speed + 5U) : 25U) : 0;
+
+	ret = camera_deserial_param_parse(deserial_if, "deserial_debug/phy_speed2", ISINT, &phy_speed2_param);
+	if (ret == 0 && phy_speed2_param <= 2500u) {
+		phy_speed2 = phy_speed2_param / 100u;
+		vin_info("deserial%d %s phy_speed2 %u00Mbps\n", deserial_if->index, deserial_if->deserial_name, phy_speed2);
+	}
+
+	deskew = ((phy_speed2 > 15U) || ((phy_type == 0U) && (phy_speed > 15U))) ? 1U : 0U;
 	vin_info("deserial%d %s %u link %u00Mbps%s%s\n", deserial_if->index, deserial_if->deserial_name,
 			link_num, phy_speed, (deskew) ? " deskew" : "", (phy_copy) ? " copy" : "");
 	/* phy deskew config */
@@ -772,7 +814,7 @@ int32_t max96712_phy_speed_cfg(deserial_info_t *deserial_if, uint32_t link_num)
 		return ret;
 	}
 	/* phy speed config */
-    max96712_soft_rst_dpll_config(deserial_if, MAX96712_DPLL_HOLD);
+    	max96712_soft_rst_dpll_config(deserial_if, MAX96712_DPLL_HOLD);
 	for (i = 0; i < CSI_NUM; i++) {
 		reg = max96712_phy_speed_reg[i];
 		val = ret = hb_vin_i2c_read_reg16_data8(bus, slave_addr, reg);
@@ -780,8 +822,9 @@ int32_t max96712_phy_speed_cfg(deserial_info_t *deserial_if, uint32_t link_num)
 			vin_err("read %d@0x%x reg 0x%x fail\n", bus, slave_addr, reg);
 			return ret;
 		}
+		phy_speed_csi = ((phy_speed2 == 0U) || (phy_mode < 2U && (0U == pipe_copy)) || ((phy_mode % 2U) == (i / 2))) ? phy_speed : phy_speed2;
 		val &= (~MAXIM_PHYSPEED_MASK);
-		val |= phy_speed;
+		val |= phy_speed_csi;
 		ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, reg, val);
 		if (ret < 0) {
 			vin_err("bus %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
@@ -794,12 +837,28 @@ int32_t max96712_phy_speed_cfg(deserial_info_t *deserial_if, uint32_t link_num)
 	max96712_soft_rst_dpll_config(deserial_if, MAX96712_DPLL_REL);
 	/* phy copy config */
 	if (phy_copy == 1) {
-		setting_size = sizeof(max96712_phy_copy_init_setting)/sizeof(uint32_t)/2;
-		ret = vin_write_array(bus, slave_addr, REG16_VAL8,
-				      setting_size, max96712_phy_copy_init_setting);
-		if (ret < 0)
-			vin_err("deserial%d %s phy copy setting fail\n",
-				deserial_if->index, deserial_if->deserial_name);
+		phy_cp0_src = DES_LANE_MODE_CP0_SRC(deserial_if->lane_mode);
+		phy_cp0_dst = DES_LANE_MODE_CP0_DST(deserial_if->lane_mode);
+		phy_cp1_src = DES_LANE_MODE_CP1_SRC(deserial_if->lane_mode);
+		phy_cp1_dst = DES_LANE_MODE_CP1_DST(deserial_if->lane_mode);
+		if (phy_cp0_src != 0 || phy_cp0_dst != 0) {
+			val = BIT(7) | (phy_cp0_dst << 5) | (phy_cp0_src << 3);
+			ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, PHY_COPY0_REG, val);
+			if (ret < 0) {
+				vin_err("deserial%d %s phy copy0 set %d fail\n",
+					deserial_if->index, deserial_if->deserial_name, val);
+				return ret;
+			}
+		}
+		if (phy_cp1_src != 0 || phy_cp1_dst != 0) {
+			val = BIT(7) | (phy_cp1_dst << 5) | (phy_cp1_src << 3);
+			ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, PHY_COPY1_REG, val);
+			if (ret < 0) {
+				vin_err("deserial%d %s phy copy0 set %d fail\n",
+					deserial_if->index, deserial_if->deserial_name, val);
+				return ret;
+			}
+		}
 	}
 	return ret;
 }
@@ -852,13 +911,75 @@ int32_t data_intf_init(deserial_info_t *deserial_if, pipe_info_t *pipe_info, uin
 	return ret;
 }
 
+static uint32_t *max96712_pipe_setting_get(deserial_info_t *deserial_if, uint32_t *buff, uint32_t bsize, uint32_t *pdata, uint32_t psize, int32_t *setting_size)
+{
+	uint32_t phy_mode, pipe_copy, size, i;
+
+	phy_mode = DES_LANE_MODE_MODE(deserial_if->lane_mode);
+	pipe_copy = DES_LANE_MODE_PIPE_COPY(deserial_if->lane_mode);
+	/* 4x2 / 2x4 mode: direct use */
+	if (phy_mode < 2 && (0 == pipe_copy)) {
+		*setting_size = (int32_t)(psize /sizeof(uint32_t) / 2U);
+		return pdata;
+	}
+	/* 4a_2x2 / 4b_2x2 mode: copy and modify pipi0~3 to pipe 4~7 */
+	size = (bsize < psize) ? bsize : psize;
+	memcpy(buff, pdata, size);
+	size = size / sizeof(uint32_t) / 2U;
+	for (i = 0U; i < size; i ++) {
+		if ((buff[i * 2] >= 0x900U) && (buff[i * 2] < 0xA00U))
+			buff[i * 2] += 0x100U;
+	}
+	*setting_size = (int32_t)size;
+	return buff;
+}
+
+static int32_t max96712_pipe_con_config(deserial_info_t *deserial_if)
+{
+	int32_t ret = RET_OK, i;
+	uint32_t bus = deserial_if->bus_num;
+	uint32_t phy_mode;
+	uint8_t slave_addr = deserial_if->deserial_addr;
+	uint16_t reg;
+	uint8_t val;
+
+	phy_mode = DES_LANE_MODE_MODE(deserial_if->lane_mode);
+	/*
+	 * pipe con setting:
+	 * 4a_2x2: 2WxH pipi0(M)+1 -> csi-e / pipe2(M)+3 -> csi-f
+	 * 4b_2x2: 2WxH pipi0(M)+1 -> csi-c / pipe2(M)+3 -> csi-d
+	 */
+	for (i = 0; i < CSI_NUM; i++) {
+		if ((phy_mode % 2U) == (uint32_t)(i / 2))
+			continue;
+		reg = max96712_csi_con_reg[i];
+		val = ((i % 2) == 0) ? 0x83U : 0xACU;
+		ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, reg, val);
+		if (ret < 0) {
+			vin_err("bus %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
+					slave_addr, reg, val);
+			return ret;
+		}
+	}
+
+	return ret;
+}
+
 static int32_t max96712_pipe_config(deserial_info_t *deserial_if, pipe_info_t *pipe_info)
 {
 	int32_t ret = RET_OK, i;
 	uint8_t val = 0, intf_init = 0;
 	int32_t pipe_config_index, setting_size, setting_size_vc1 = 0;
+	uint32_t pdata_pipe_init[PIPE_SETTING_SIZE];		//use for copy pipe_to_mipi_config, avoid original array modification by multi-thread
+	uint32_t pdata_pipe_vc1_init[PIPE_VC1_SETTING_SIZE];
+	uint32_t pdata_pipe_copy_init[PIPE_SETTING_SIZE];
 	uint32_t *pdata = NULL;
 	uint32_t *pdata_vc1 = NULL;
+	uint32_t *pdata_pipe_copy = NULL;
+	uint32_t phy_mode, pipe_copy;
+	uint8_t pipe_copy_mask = 0;
+	uint32_t pdata_buf0[32];
+	uint32_t pdata_buf1[32];
 
 	/* Link-pipe Map */
 	pipe_config_index = pipe_info->pipe_config_index;
@@ -869,41 +990,92 @@ static int32_t max96712_pipe_config(deserial_info_t *deserial_if, pipe_info_t *p
 		return ret;
 	}
 
+	ret = camera_deserial_param_parse(deserial_if, "deserial_debug/pipe_copy_mask", ISINT, &pipe_copy_mask);
+	if (ret < 0) {
+		pipe_copy_mask = 0;
+	} else {
+		vin_info("deserial%d %s pipe copy mask %x\n", deserial_if->index, deserial_if->deserial_name, pipe_copy_mask);
+	}
+
+	phy_mode = DES_LANE_MODE_MODE(deserial_if->lane_mode);
+	pipe_copy = DES_LANE_MODE_PIPE_COPY(deserial_if->lane_mode);
 	max96712_get_pipe_vc(deserial_if, pipe_info, max96712_pipe_map[pipe_config_index]);
 	/* Pipe-mipi config */
 	for(i = 0; i < pipe_info->pipe_num; i++) {
 		if (pipe_info->pipe_datatype[i] == EMODE_RAW12) {
+			if (deserial_if->opt_mode & EMODE_OPT_DBL_MODE) {
+				pdata = max96712_bpp12dbl_setting;
+				setting_size = sizeof(max96712_bpp12dbl_setting)/sizeof(uint32_t)/2;
+				ret = vin_write_array(deserial_if->bus_num, deserial_if->deserial_addr,
+						REG16_VAL8, setting_size, pdata);
+				if (ret < 0) {
+					vin_err("deserial%d %s pipe max96712_bpp12dbl_setting fail\n",
+						deserial_if->index, deserial_if->deserial_name);
+					return ret;
+				}
+			}
 			if(pipe_info->pipe_vc_arry[i][0] >= 0) {        // override vc0 to dst vc
 				vin_dbg("deserial%d %s vc0 = %d, i = %d\n",
 					deserial_if->index, deserial_if->deserial_name, pipe_info->pipe_vc_arry[i][0], i);
-				deserial_change_pipe_vc(max96712_raw_pipe_to_mipi_config[i], (int32_t)PIPE_VC0_SETTING_IDX, (int32_t)pipe_info->pipe_vc_arry[i][0]);
-				pdata = max96712_raw_pipe_to_mipi_config[i];
-				setting_size = sizeof(max96712_raw_pipe_to_mipi_config[i])/sizeof(uint32_t)/2;
+				memcpy(&pdata_pipe_init, max96712_raw_pipe_to_mipi_config[i], sizeof(pdata_pipe_init));
+				pdata = max96712_pipe_setting_get(deserial_if, pdata_buf0, sizeof(pdata_buf0),
+					pdata_pipe_init, sizeof(max96712_raw_pipe_to_mipi_config[i]), &setting_size);
+				deserial_change_pipe_vc(pdata, (int32_t)PIPE_VC0_SETTING_IDX, (int32_t)pipe_info->pipe_vc_arry[i][0]);
+				/* if pipe_copy, pipe 0-3=>PortB Pipe 4-7=>PortA */
+				if (pipe_copy) {
+					memcpy(&pdata_pipe_copy_init, max96712_raw_pipe_to_mipi_config[i], sizeof(pdata_pipe_copy_init));
+					pdata_pipe_copy = pdata_pipe_copy_init;
+					deserial_change_pipe_vc(pdata_pipe_copy, (int32_t)PIPE_VC0_SETTING_IDX, (int32_t)pipe_info->pipe_vc_arry[i][0]);
+				}
 			}
 			if(pipe_info->pipe_vc_arry[i][1] > 0) {        // override vc1 to dst vc
 				vin_dbg("deserial%d %s vc1 = %d, i = %d\n",
 					deserial_if->index, deserial_if->deserial_name, pipe_info->pipe_vc_arry[i][1], i);
-				deserial_change_pipe_vc(max96712_raw_pipe_vc1_to_mipi_config[i], (int32_t)PIPE_VC1_SETTING_IDX, (int32_t)pipe_info->pipe_vc_arry[i][1]);
-				pdata_vc1 = max96712_raw_pipe_vc1_to_mipi_config[i];
-				setting_size_vc1 = sizeof(max96712_raw_pipe_vc1_to_mipi_config[i])/sizeof(uint32_t)/2;
+				memcpy(&pdata_pipe_vc1_init, max96712_raw_pipe_vc1_to_mipi_config[i], sizeof(pdata_pipe_vc1_init));
+				pdata_vc1 = max96712_pipe_setting_get(deserial_if, pdata_buf1, sizeof(pdata_buf1),
+					pdata_pipe_vc1_init, sizeof(max96712_raw_pipe_vc1_to_mipi_config[i]), &setting_size_vc1);
+				deserial_change_pipe_vc(pdata_vc1, (int32_t)PIPE_VC1_SETTING_IDX, (int32_t)pipe_info->pipe_vc_arry[i][1]);
 			}
 		} else if (pipe_info->pipe_datatype[i] == EMODE_YUV422) {
-			setting_size = sizeof(max96712_yuv_pipe_to_mipi_config[i])/sizeof(uint32_t)/2;
-			pdata = max96712_yuv_pipe_to_mipi_config[i];
+			memcpy(&pdata_pipe_init, max96712_yuv_pipe_to_mipi_config[i], sizeof(pdata_pipe_init));
+			pdata = max96712_pipe_setting_get(deserial_if, pdata_buf0, sizeof(pdata_buf0),
+				pdata_pipe_init, sizeof(max96712_yuv_pipe_to_mipi_config[i]), &setting_size);
 			ret = data_intf_init(deserial_if, pipe_info, &intf_init);
 			if (ret < 0) {
 				vin_err("deserial%d %s parse data intf fail\n",
 					deserial_if->index, deserial_if->deserial_name);
 			}
+
+			if (pipe_copy) {
+				memcpy(&pdata_pipe_copy_init, max96712_yuv_pipe_to_mipi_config[i], sizeof(pdata_pipe_copy_init));
+				pdata_pipe_copy = pdata_pipe_copy_init;
+			}
 		} else if (pipe_info->pipe_datatype[i] == EMODE_RAW10) {
-			setting_size = sizeof(max96712_raw10_pipe_to_mipi_config[0])/sizeof(uint32_t)/2;
-			pdata = max96712_raw10_pipe_to_mipi_config[i];
+			if (deserial_if->opt_mode & EMODE_OPT_DBL_MODE) {
+				pdata = max96712_bpp10dbl_setting;
+				setting_size = sizeof(max96712_bpp10dbl_setting)/sizeof(uint32_t)/2;
+				ret = vin_write_array(deserial_if->bus_num, deserial_if->deserial_addr,
+						REG16_VAL8, setting_size, pdata);
+				if (ret < 0) {
+					vin_err("deserial%d %s pipe max96712_bpp10dbl_setting fail\n",
+						deserial_if->index, deserial_if->deserial_name);
+					return ret;
+				}
+			}
+			memcpy(&pdata_pipe_init, max96712_raw10_pipe_to_mipi_config[i], sizeof(pdata_pipe_init));
+			pdata = max96712_pipe_setting_get(deserial_if, pdata_buf0, sizeof(pdata_buf0),
+				pdata_pipe_init, sizeof(max96712_raw10_pipe_to_mipi_config[i]), &setting_size);
+
+			if (pipe_copy) {
+				memcpy(&pdata_pipe_copy_init, max96712_raw10_pipe_to_mipi_config[i], sizeof(pdata_pipe_copy_init));
+				pdata_pipe_copy = pdata_pipe_copy_init;
+			}
 		} else {
 			vin_err("deserial%d %s Don't support datatype %d\n",
 				deserial_if->index, deserial_if->deserial_name, pipe_info->pipe_datatype[i]);
 			return ret;
 		}
-		if (pipe_info->pipe_to_csi[i] == 1) {
+		if ((pipe_info->pipe_to_csi[i] == 1) || (phy_mode == 3U)) {
 			if (pdata == NULL) {
 				vin_err("deserial%d %s config is null\n",
 					deserial_if->index, deserial_if->deserial_name);
@@ -927,8 +1099,24 @@ static int32_t max96712_pipe_config(deserial_info_t *deserial_if, pipe_info_t *p
 			return ret;
 		}
 
+		if (pipe_copy) {
+			if (pdata_pipe_copy == NULL) {
+				vin_err("deserial%d %s pipe copy config is null\n",
+					deserial_if->index, deserial_if->deserial_name);
+				return -RET_ERROR;
+			}
+			pdata_pipe_copy[3] = PIPE_MAP_TO_CSI1;
+			ret = vin_write_array(deserial_if->bus_num, deserial_if->deserial_addr,
+							REG16_VAL8, setting_size, pdata_pipe_copy);
+			if (ret < 0) {
+				vin_err("deserial%d %s pipe to mipi config fail\n",
+					deserial_if->index, deserial_if->deserial_name);
+				return ret;
+			}
+		}
+
 		if(pipe_info->pipe_vc_arry[i][1] > 0) {
-			if (pipe_info->pipe_to_csi[i] == 1) {
+			if ((pipe_info->pipe_to_csi[i] == 1) || (phy_mode == 3U)) {
 				if (pdata_vc1 == NULL) {
 					vin_err("deserial%d %s config is null\n",
 						deserial_if->index, deserial_if->deserial_name);
@@ -943,7 +1131,6 @@ static int32_t max96712_pipe_config(deserial_info_t *deserial_if, pipe_info_t *p
 				}
 				pdata_vc1[3] = PIPE_MAP_TO_CSI0;
 			}
-			// setting_size_vc1 = sizeof(max96712_raw_pipe_vc1_to_mipi_config[0])/sizeof(uint32_t)/2;
 			ret = vin_write_array(deserial_if->bus_num, deserial_if->deserial_addr,
 				      REG16_VAL8, setting_size_vc1, pdata_vc1);
 			if (ret < 0) {
@@ -952,22 +1139,25 @@ static int32_t max96712_pipe_config(deserial_info_t *deserial_if, pipe_info_t *p
 				return ret;
 			}
 		}
-
-		/* emb add config */
-		if ((pipe_info->pipe_embflag[i] != 0) && (pipe_info->pipe_datatype[i] == EMODE_RAW12)) {
-			setting_size = sizeof(max96712_emb_pipe_config[i])/sizeof(uint32_t)/2;
-			pdata = max96712_emb_pipe_config[i];
-			ret = vin_write_array(deserial_if->bus_num, deserial_if->deserial_addr,
-					REG16_VAL8, setting_size, pdata);
-			if (ret < 0) {
-				vin_err("max96712 pipe emb add config fail!!!\n");
-				return ret;
-			}
-		}
-
 		val |= (1 << i);
 	}
-	/* Pipe enable */
+	/* Pipe enable: all pipe if 4a_2x2/4b_2x2/pipe_copy */
+	if (phy_mode >= 2U || pipe_copy) {
+		val |= (val << 4);
+		if (pipe_copy_mask) {
+			val &= (~pipe_copy_mask);
+		}
+
+	}
+	/* superframe if 4a_2x2/4b_2x2 */
+	if (phy_mode >= 2U) {
+		ret = max96712_pipe_con_config(deserial_if);
+		if (ret < 0) {
+			vin_err("deserial%d %s pipe con config fail\n",
+				deserial_if->index, deserial_if->deserial_name);
+			return ret;
+		}
+	}
 	ret = hb_vin_i2c_write_reg16_data8(deserial_if->bus_num, deserial_if->deserial_addr,
 					   PIPE_ENABLE_REG, val);
 	if (ret < 0)
@@ -1052,6 +1242,50 @@ static int32_t deserializer_stream_off(deserial_info_t *max96712_info, uint32_t 
 	return ret;
 }
 
+static int32_t max96712_iic_port_init(deserial_info_t *deserial_if)
+{
+	int32_t ret = RET_OK;
+	int32_t setting_size = 0;
+	uint32_t *pdata = NULL;
+	uint32_t bus, deserial_addr;
+
+	if (deserial_if == NULL) {
+		vin_err("no deserial here error\n");
+		return -1;
+	}
+
+	bus = deserial_if->bus_num;
+	deserial_addr = deserial_if->deserial_addr;
+
+	if ((deserial_if->deserial_attr & BIT(6)) && (deserial_if->deserial_attr & BIT(7))) {
+		vin_err("deserial%d %s enable both iic1 and iic2!\n",
+				deserial_if->index, deserial_if->deserial_name);
+		return -1;
+	}
+
+	if (deserial_if->deserial_attr & BIT(7)) {
+		pdata = max96712_iic2_en;
+		setting_size = sizeof(max96712_iic2_en)/sizeof(uint32_t)/2;
+		ret = vin_write_array(bus, deserial_addr, REG16_VAL8, setting_size, pdata);
+		if (ret < 0) {
+			vin_err("Deserial%d %s enable iic2 fail!\n",
+					deserial_if->index, deserial_if->deserial_name);
+			return ret;
+		}
+	} else if (deserial_if->deserial_attr & BIT(6)) {
+		pdata = max96712_iic1_en;
+		setting_size = sizeof(max96712_iic1_en)/sizeof(uint32_t)/2;
+		ret = vin_write_array(bus, deserial_addr, REG16_VAL8, setting_size, pdata);
+		if (ret < 0) {
+			vin_err("Deserial%d %s enable iic1 fail!\n",
+					deserial_if->index, deserial_if->deserial_name);
+			return ret;
+		}
+	}
+
+	return ret;
+}
+
 int32_t  max96712_init(deserial_info_t *deserial_if)
 {
 	int32_t ret = RET_OK;
@@ -1129,6 +1363,13 @@ int32_t  max96712_init(deserial_info_t *deserial_if)
 	ret = max96712_pipe_config(deserial_if, &pipe_info);
 	if (ret < 0) {
 		vin_err("deserial%d %s pipe config fail\n",
+			deserial_if->index, deserial_if->deserial_name);
+		return ret;
+	}
+
+	ret = max96712_iic_port_init(deserial_if);
+	if (ret < 0) {
+		vin_err("deserial%d %s iic port config fail\n",
 			deserial_if->index, deserial_if->deserial_name);
 		return ret;
 	}
@@ -1347,7 +1588,7 @@ static void node_init(deserial_info_t *max96712_info, node_info_t node)
 				}
 			} else if (node.subtype == DES_VID_LOCK) {
 				reg_node->diag_info.t.reg.reg_active = 0;
-				reg_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
+				reg_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
 			} else {
 				reg_node->diag_info.t.reg.reg_active = (uint16_t)1u << i;  // 1: fault
 				reg_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;

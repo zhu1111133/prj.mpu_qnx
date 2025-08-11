@@ -2,6 +2,8 @@ menu "libtimesynchal"
 
 config HB_PKG_LIBTIMESYNCHAL
     depends on HB_COMP_HBRE
+    select HB_PKG_LIBLOG
+    select HB_PKG_LIBHBPCIE
     bool "Build package libtimesynchal"
     default y
 

@@ -56,6 +56,7 @@ static struct hobot_km_entry *hobot_km_keyid_list[MAX_KEYID_SLOT];
 /*********************************************************************
  ************************* Function Declaration  *********************
  *********************************************************************/
+extern int sha256_nolock(unsigned char *payload, unsigned int payload_len, unsigned char *outbuf);
 
 static TEE_Result hb_km_check_448_type(uint32_t key_type)
 {
@@ -396,11 +397,15 @@ static TEE_Result hobot_km_kek_gen(struct hobot_km_kek *kek, int32_t enlock)
 	uint16_t tmp_part_id = 0;
 
 	res = hsm_ipc_get_part(&part_type, &tmp_part_id);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	if(res != TEE_SUCCESS) {
+		EMSG("%s:fail to handle in hsm\n",__func__);
+		return res;
+	}
 	hsm_param.part_id = tmp_part_id;
 	// hsm_param.pdesc = malloc(sizeof(hb_key_desc));
 	hsm_param.session_ptr = NULL;
 
-	//WAITTODO part_id;
 	res = hsm_km_kek_derive(&hsm_param, kek->key, enlock);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (res != TEE_SUCCESS) {
@@ -409,11 +414,19 @@ static TEE_Result hobot_km_kek_gen(struct hobot_km_kek *kek, int32_t enlock)
 	}
 	kek->key_id = hsm_param.key_id_target[0];
 
-	res = hobot_km_sha256(kek->key, (uint32_t)sizeof(kek->key), sha256buf, (uint32_t)TEE_SHA256_HASH_SIZE);
-	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (res != TEE_SUCCESS) {
-		EMSG("%s:calulate kek iv failed, res 0x%x\n", __func__, res);
-		return res;
+	if(enlock){
+		res = hobot_km_sha256(kek->key, (uint32_t)sizeof(kek->key), sha256buf, (uint32_t)TEE_SHA256_HASH_SIZE);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		if (res != TEE_SUCCESS) {
+			EMSG("%s:calulate kek iv failed, res 0x%x\n", __func__, res);
+			return res;
+		}
+	} else {
+		res = sha256_nolock(kek->key, (uint32_t)sizeof(kek->key), sha256buf);
+		if (res != TEE_SUCCESS) {
+			EMSG("%s:calulate kek iv failed, res 0x%x\n", __func__, res);
+			return res;
+		}
 	}
 	memset(kek->iv, 0, HOBOT_KM_KEK_IV_SIZE);
 	for(i = 0; i < (uint32_t)TEE_SHA256_HASH_SIZE; i++) {
@@ -1552,7 +1565,7 @@ static TEE_Result hobot_km_get_custom_sec_prikey(struct hobot_km_ctx *ctx __unus
 		return TEE_ERROR_BAD_PARAMETERS;
 	}
 
-	ret = hsm_km_key_id_get(0x286, 0x9, &hsm_param);
+	ret = hsm_km_key_id_get(HB_KF_FUNC_SIGN, HB_KEY_USAGE_IMPORT_KEY, &hsm_param);
 	if (ret != 0U) {
 		EMSG("get key id fail 0x%x", ret);
 		return TEE_ERROR_BAD_PARAMETERS;
@@ -2070,6 +2083,7 @@ TEE_Result hobot_km_suspend(void)
 	hb_key_export_req *export_req;
 
 	memset(&pdesc, 0, sizeof(hb_key_desc));
+	memset(&param, 0, sizeof(struct hsm_km_param));
 
 	TAILQ_FOREACH_SAFE(entry, &g_ctx.key_ctxes, link, next)
 	{

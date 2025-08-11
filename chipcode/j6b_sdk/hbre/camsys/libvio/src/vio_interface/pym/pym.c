@@ -280,12 +280,12 @@ void pym_entity_destroy(pym_entity_t *pym_handle)
 osal_static buffer_mgr_t *pym_buf_mgr_init(pym_entity_t *handle, VIO_DATA_TYPE_E type)
 {
 	int32_t ret = 0;
-	uint32_t buf_size;
 	buf_offset_t buf_offset = { 0 };
 	uint32_t buf_num;
 	buffer_mgr_t *buf_mgr;
 	VIO_DATA_TYPE_E data_type;
 	pym_cfg_t *p_cfg;
+	int32_t format;
 
 	if (handle == NULL) {
 		/*! <explain> pym handle was not created*/
@@ -311,8 +311,7 @@ osal_static buffer_mgr_t *pym_buf_mgr_init(pym_entity_t *handle, VIO_DATA_TYPE_E
 		return NULL;
 	}
 
-	buf_size = (p_cfg->chn_ctrl.src_in_stride_y * p_cfg->chn_ctrl.src_in_height * 3u) / 2u;
-	if (buf_size == 0u) {
+	if (p_cfg->chn_ctrl.src_in_stride_y == 0u || p_cfg->chn_ctrl.src_in_height == 0u) {
 		/*! <explain> pym buffer size is 0*/
 		vio_err("pym buffer size error . w x h= (%u x %u).\n", p_cfg->chn_ctrl.src_in_stride_y,
 			p_cfg->chn_ctrl.src_in_height);
@@ -321,7 +320,16 @@ osal_static buffer_mgr_t *pym_buf_mgr_init(pym_entity_t *handle, VIO_DATA_TYPE_E
 	buf_offset.stride_size = p_cfg->chn_ctrl.src_in_stride_y;
 	buf_offset.width = p_cfg->chn_ctrl.src_in_width;
 	buf_offset.height = p_cfg->chn_ctrl.src_in_height;
-
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if(p_cfg->indata_type == PYM_SIGIB_10BIT_FORMAT)
+		format = (int32_t)MEM_PIX_FMT_NV12_10_8_8;
+	else if(p_cfg->indata_type == PYM_SIGIB_12BIT_FORMAT)
+		format = (int32_t)MEM_PIX_FMT_NV12_12_8_8;
+	else
+		format = (int32_t)MEM_PIX_FMT_NV12;
+#else
+	format = (int32_t)MEM_PIX_FMT_NV12;
+#endif
 	vio_log("pym buf size stride=%u, wxh=(%u x %u), buf_num=%u \n", p_cfg->chn_ctrl.src_in_stride_y,
 		p_cfg->chn_ctrl.src_in_width, p_cfg->chn_ctrl.src_in_height, buf_num);
 
@@ -332,7 +340,7 @@ osal_static buffer_mgr_t *pym_buf_mgr_init(pym_entity_t *handle, VIO_DATA_TYPE_E
 			if (p_cfg->in_buf_noncached == 1u) {
 				buf_mgr->buffer_no_cached = (BOOL)1;
 			}
-			ret = buffer_mgr_ion_alloc(buf_mgr, (void *)&buf_offset);
+			ret = buffer_mgr_ion_alloc(buf_mgr, (void *)&buf_offset, format);
 			if (ret < 0) {
 				/*! <explain> pym feedback src buffer_mgr_alloc failed*/
 				vio_err("pym feedback src buffer_mgr_alloc failed . Do deinit\n");

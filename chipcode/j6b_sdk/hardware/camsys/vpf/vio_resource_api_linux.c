@@ -123,7 +123,7 @@ s32 vio_reset_control_os(u32 module_id, u32 hw_id, const char *name)
 	}
 
 	if (i == vresource->nresets) {
-		dev_err(vresource->dev, "%s: rstc %s not support\n",
+		dev_warn(vresource->dev, "%s: rstc %s not support\n",
 			__func__, name);
 		return -EINVAL;
 	}

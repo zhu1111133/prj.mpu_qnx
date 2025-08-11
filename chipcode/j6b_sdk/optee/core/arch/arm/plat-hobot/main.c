@@ -12,6 +12,7 @@
 #include <mm/core_memprot.h>
 #include <platform_config.h>
 #include <stdint.h>
+#include "log/optee_log.h"
 #ifndef CFG_USE_MINI_HSM
 #include <hsm_km_drv.h>
 #include <hsm_crypto_drv.h>
@@ -62,6 +63,13 @@ register_phys_mem_pgdir(MEM_AREA_IO_SEC, GICD_BASE, GIC_DIST_REG_SIZE);
 //coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 register_phys_mem_pgdir(MEM_AREA_IO_SEC, GICC_BASE, GIC_DIST_REG_SIZE);
 
+//coverity[misra_c_2012_rule_5_1_violation:SUPPRESS], ## violation reason SYSSW_V_5.1_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+register_phys_mem(MEM_AREA_IO_SEC, TEE_LOG_START, TEE_LOG_SIZE);
+
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 void main_init_gic(void)
@@ -85,6 +93,14 @@ void console_init(void)
 {
 	ns16550_init(&console_data, CONSOLE_UART_BASE, IO_WIDTH_U32, 2);
 	register_serial_console(&console_data.chip);
+}
+
+static TEE_Result optee_log(void)
+{
+#ifdef CFG_OPTEELOG
+	optee_log_init(TEE_LOG_START, TEE_LOG_SIZE);
+#endif
+	return TEE_SUCCESS;
 }
 
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
@@ -116,3 +132,5 @@ TEE_Result tee_otp_get_hw_unique_key(struct tee_hw_unique_key *hwkey)
 
 	return res;
 }
+
+early_init(optee_log);

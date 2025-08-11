@@ -130,6 +130,17 @@ typedef enum _media_codec_id {
 
 	/* Subtitle Codecs */
 	MEDIA_CODEC_ID_MOV_TEXT,
+
+/* CONFIG_ARCH_HOBOT_SOC_SIGIP */
+	MEDIA_CODEC_ID_H264_HW1,
+	MEDIA_CODEC_ID_H264_HW2,
+	MEDIA_CODEC_ID_H265_HW1,
+	MEDIA_CODEC_ID_H265_HW2,
+	MEDIA_CODEC_ID_MJPEG_HW1,
+	MEDIA_CODEC_ID_MJPEG_HW2,
+	MEDIA_CODEC_ID_JPEG_HW1,
+	MEDIA_CODEC_ID_JPEG_HW2,
+
 	MEDIA_CODEC_ID_TOTAL,
 } media_codec_id_t;
 
@@ -282,6 +293,12 @@ typedef enum _mc_pixel_format {
 	MC_PIXEL_FORMAT_YUV440P,
 	/* Gray Y, YUV 4:0:0 */
 	MC_PIXEL_FORMAT_YUV400,
+
+	/* Y 10bit, CbCr 8bit. Only J6B support. */
+	MC_PIXEL_FORMAT_NV12_Y10C8,	/* msb */
+	MC_PIXEL_FORMAT_NV21_Y10C8,	/* msb */
+	MC_PIXEL_FORMAT_NV12_Y10C8_LSB,	/* lsb */
+	MC_PIXEL_FORMAT_NV21_Y10C8_LSB, /* lsb */
 
 	MC_PIXEL_FORMAT_TOTAL,
 } mc_pixel_format_t;
@@ -2169,6 +2186,8 @@ typedef struct _mc_video_gop_params {
 
 /**
  * A GOP structure preset option.
+ * Values [0, 9] for J6E/J6P
+ * Values {1, 9} for J6B
  * The valid numbers are as follows.
  *     0: Custom GOP
  *     1 : I-I-I-I,..I (all intra, gop_size=1)
@@ -2184,7 +2203,7 @@ typedef struct _mc_video_gop_params {
  * - Note: It's unchangable parameter.
  * - Encoding: Support.
  * - Decoding: Unsupport.
- * - Default: 2
+ * - Default:  2 for J6E/J6P, 9 for J6B.
  */
 	hb_u32 gop_preset_idx;
 
@@ -4524,6 +4543,17 @@ typedef struct _mc_h264_h265_output_stream_info {
  * - Default: 0
  */
 	hb_u32 longterm_ref_type;
+
+/**
+ * SSD reporting for each Y, Cb, Cr for every frame.
+ * The ssd value is a sum of the square of (source - recon).
+ *
+ * - Note:  h265 only
+ * - Encoding: Support.
+ * - Decoding: Unsupport.
+ * - Default:
+ */
+	hb_u64 ssd_y, ssd_cb, ssd_cr;
 } mc_h264_h265_output_stream_info_t;
 
 /**

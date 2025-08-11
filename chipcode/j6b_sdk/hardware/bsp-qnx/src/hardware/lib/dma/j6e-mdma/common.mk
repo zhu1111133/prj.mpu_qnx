@@ -22,6 +22,8 @@ EXTRA_LIBVPATH += $(PROJECT_ROOT)/../../../../../../../install/aarch64le/lib/
 
 
 LIBS += slog2 drvr smmuS cacheS fusa-driver
+CCFLAGS += -g
+
 
 
 include $(MKFILES_ROOT)/qtargets.mk

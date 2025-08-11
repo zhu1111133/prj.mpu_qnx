@@ -258,8 +258,8 @@ hb_s32 MXTaskAddStreamLocked(MXTaskContext * task,
 			if (ret != 0) {
 				VLOG(ERR, "%s%02d <%s:%d> Invalid muxer context.\n",
 					FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
-			} else if (((params->codec_id == MEDIA_CODEC_ID_H264) ||
-				(params->codec_id == MEDIA_CODEC_ID_H265)) &&
+			} else if (((MCTaskGetCodecTypeBase(params->codec_id) == MEDIA_CODEC_ID_H264) ||
+				(MCTaskGetCodecTypeBase(params->codec_id) == MEDIA_CODEC_ID_H265)) &&
 				(task->muxerCtx.haveVideo != FALSE)) {
 				VLOG(ERR, "%s%02d Video stream has been added.\n", FILE_TAG, task->instIdx);
 				ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;

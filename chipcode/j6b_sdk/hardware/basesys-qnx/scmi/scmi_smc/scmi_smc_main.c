@@ -75,7 +75,11 @@ static int smmu_power_on(struct hb_scmi_server *scmi_server)
 
 void *scmi_smc_main(void *args)
 {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	scmi_server_init(SCMI_SMC_DEV_NAME, SCMI_SMC_DRV_COMPATIBLE, NULL);
+#else
 	scmi_server_init(SCMI_SMC_DEV_NAME, SCMI_SMC_DRV_COMPATIBLE, smmu_power_on);
+#endif
 
 	return NULL;
 }

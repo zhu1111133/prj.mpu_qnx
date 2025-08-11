@@ -142,8 +142,13 @@ extern "C"
  * @brief Hsm IPC1 ID
  */
 #define HSM_IPC1 (1)
+#if defined(PLATFORM_FLAVOR_j6p)
+#define HSM_IPC_1_IRQ_OFFSET (932U)//(209 + 32 - 4)
+#define HSM_IPC_0_IRQ_OFFSET (922U)//(230 - 4 + 1)
+#else
 #define HSM_IPC_1_IRQ_OFFSET (237U)//(209 + 32 - 4)
 #define HSM_IPC_0_IRQ_OFFSET (227U)//(230 - 4 + 1)
+#endif
 
 #define IPC_MAX_IPC_HW_NUM   (1U)
 

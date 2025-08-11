@@ -14,7 +14,7 @@ SONAME := $(LINKNAME).$(LIB_VERSION_MAJOR)
 RELNAME := $(SONAME).$(LIB_VERSION_MINOR).$(LIB_VERSION_PATCH)
 
 LIB_NAME_A := libsecure_storage.a
-SRCS     := $(wildcard ./*/*.c)                     #定义C/CPP源码变量
+SRCS     := $(filter-out ./secure_storage_api/hb_st_api_qnx.c, $(wildcard ./*/*.c))                     #定义C/CPP源码变量
 OBJS     := $(addprefix ${OUT_DIR}/, $(patsubst %.c, %.o, ${SRCS})) #定义对应源码c文件的.o文件
 
 # 如果有多个目标：

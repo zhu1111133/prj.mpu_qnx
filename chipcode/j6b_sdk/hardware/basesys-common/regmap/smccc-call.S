@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2015, Linaro Limited
  */
- 
+
 #define __ASSEMBLY__
 
 

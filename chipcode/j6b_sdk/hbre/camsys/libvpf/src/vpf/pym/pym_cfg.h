@@ -18,8 +18,13 @@
 
 #define PYM_MIN_HEIGHT 32u
 #define PYM_MIN_WIDTH 32u
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 #define PYM_MAX_HEIGHT 4096u
 #define PYM_MAX_WIDTH 4096u
+#else
+#define PYM_MAX_HEIGHT 5696u
+#define PYM_MAX_WIDTH 5696u
+#endif
 #define PYM_SUFFIX_HB_MAX 152u
 #define PYM_SUFFIX_HB_MIN 16u
 #define PYM_PREFIX_HB_MAX 2u
@@ -57,5 +62,16 @@
 #define PYM_MAX_BUF_NUM 64u
 #define PYM_MAX_ADJUST_SRC_BUFFER_NUM 16u
 
+#define PYM_SIGIB_IN_TYPE_DEFAULT_VAL 0u    //0x0 8bit; 0x1 10bit; 0x2 12bit
+#define PYM_SIGIB_OUT_TYPE_DEFAULT_VAL 0u
+
+#define SIGIB_PYM0_BL_MAX_LAYER 4u
+#define SIGIB_PYM0_DS_MAX_LAYER_MASK 0x1Fu
+
+#define SIGIB_PYM4_BL_MAX_LAYER 3u
+#define SIGIB_PYM4_DS_MAX_LAYER_MASK 0x7u
+
+#define PYM_SIGIB_10BIT_FORMAT 1u
+#define PYM_SIGIB_12BIT_FORMAT 2u
 int32_t pym_node_parser_config(const void *root, pym_cfg_t *pym_cfg);
 #endif //__HBN_PYM_CFG_INTERFACE_H__

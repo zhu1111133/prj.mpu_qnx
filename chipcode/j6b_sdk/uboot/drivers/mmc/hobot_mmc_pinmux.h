@@ -32,6 +32,7 @@
 
 #define POWER_MODE_3_V_3 0
 #define POWER_MODE_1_V_8 3
+#define POWER_MODE_MMC_1_V_8 1
 
 #define DS_0  0
 #define DS_1  1
@@ -92,7 +93,13 @@ struct pinreg {
  * @note
  * @todo
  */
+#if defined(CONFIG_HOBOT_J6B)
+#define SD_POWER_MODE   0x25009040
+#elif defined(CONFIG_HOBOT_J6P)
+#define SD_POWER_MODE   0x39221040
+#else // others as j6e
 #define SD_POWER_MODE   0x39ff5040
+#endif
 
 static inline void set_pinctrl_powermode_reg(uint32_t val)
 {
@@ -123,6 +130,67 @@ static inline void set_pinctrl_ctrl_reg(bool st, bool pu, bool pd, bool ie, uint
 {
 	writel((ds << DS_SHIFT) | (ie << IE_SHIFT) | (pd << PD_SHIFT) | (pu << PU_SHIFT) | (st << ST_SHIFT), addr);
 }
+
+#if defined(CONFIG_HOBOT_J6B)
+#define PERI_IOMUX_BASE     (0x25009000)
+#define PERI_IO_PG4_BASE    (0x25008000)
+
+#define SD_CLK_FUNC       (PERI_IOMUX_BASE + 0xdc)
+#define SD_CMD_FUNC       (PERI_IOMUX_BASE + 0xe0)
+#define SD_DATA0_FUNC     (PERI_IOMUX_BASE + 0xe4)
+#define SD_DATA1_FUNC     (PERI_IOMUX_BASE + 0xe8)
+#define SD_DATA2_FUNC     (PERI_IOMUX_BASE + 0xec)
+#define SD_DATA3_FUNC     (PERI_IOMUX_BASE + 0xf0)
+#define SD_DATA4_FUNC     (PERI_IOMUX_BASE + 0xc8)
+#define SD_DATA5_FUNC     (PERI_IOMUX_BASE + 0xcc)
+#define SD_DATA6_FUNC     (PERI_IOMUX_BASE + 0xd0)
+#define SD_DATA7_FUNC     (PERI_IOMUX_BASE + 0xd4)
+#define SD_DATA_STRB_FUNC (PERI_IOMUX_BASE + 0xd8)
+#define SD_RST_FUNC       (PERI_IOMUX_BASE + 0x134)
+
+#define SD_CLK_CTRL       (PERI_IO_PG4_BASE + 0x8c)
+#define SD_CMD_CTRL       (PERI_IO_PG4_BASE + 0x90)
+#define SD_DATA0_CTRL     (PERI_IO_PG4_BASE + 0x94)
+#define SD_DATA1_CTRL     (PERI_IO_PG4_BASE + 0x98)
+#define SD_DATA2_CTRL     (PERI_IO_PG4_BASE + 0x9c)
+#define SD_DATA3_CTRL     (PERI_IO_PG4_BASE + 0xa0)
+#define SD_DATA4_CTRL     (PERI_IO_PG4_BASE + 0x78)
+#define SD_DATA5_CTRL     (PERI_IO_PG4_BASE + 0x7c)
+#define SD_DATA6_CTRL     (PERI_IO_PG4_BASE + 0x80)
+#define SD_DATA7_CTRL     (PERI_IO_PG4_BASE + 0x84)
+#define SD_DATA_STRB_CTRL (PERI_IO_PG4_BASE + 0x88)
+#define SD_RST_CTRL       (PERI_IO_PG4_BASE + 0xe4)
+
+#elif defined(CONFIG_HOBOT_J6P)
+
+#define PERI_IOMUX_BASE                 (0x39221000)
+#define PERI_IO_PG4_BASE                (0x39225000)
+
+#define SD_CLK_FUNC                     (PERI_IOMUX_BASE + 0x60)
+#define SD_CMD_FUNC                     (PERI_IOMUX_BASE + 0x64)
+#define SD_DATA0_FUNC                   (PERI_IOMUX_BASE + 0x68)
+#define SD_DATA1_FUNC                   (PERI_IOMUX_BASE + 0x6C)
+#define SD_DATA2_FUNC                   (PERI_IOMUX_BASE + 0x70)
+#define SD_DATA3_FUNC                   (PERI_IOMUX_BASE + 0x74)
+#define SD_DATA4_FUNC                   (PERI_IOMUX_BASE + 0x78)
+#define SD_DATA5_FUNC                   (PERI_IOMUX_BASE + 0x7C)
+#define SD_DATA6_FUNC                   (PERI_IOMUX_BASE + 0x80)
+#define SD_DATA7_FUNC                   (PERI_IOMUX_BASE + 0x84)
+#define SD_DATA_STRB_FUNC               (PERI_IOMUX_BASE + 0x88)
+
+#define SD_CLK_CTRL                     (PERI_IO_PG4_BASE + 0x10)
+#define SD_CMD_CTRL                     (PERI_IO_PG4_BASE + 0x14)
+#define SD_DATA0_CTRL                   (PERI_IO_PG4_BASE + 0x18)
+#define SD_DATA1_CTRL                   (PERI_IO_PG4_BASE + 0x1C)
+#define SD_DATA2_CTRL                   (PERI_IO_PG4_BASE + 0x20)
+#define SD_DATA3_CTRL                   (PERI_IO_PG4_BASE + 0x24)
+#define SD_DATA4_CTRL                   (PERI_IO_PG4_BASE + 0x28)
+#define SD_DATA5_CTRL                   (PERI_IO_PG4_BASE + 0x2C)
+#define SD_DATA6_CTRL                   (PERI_IO_PG4_BASE + 0x30)
+#define SD_DATA7_CTRL                   (PERI_IO_PG4_BASE + 0x34)
+#define SD_DATA_STRB_CTRL               (PERI_IO_PG4_BASE + 0x38)
+
+#else // else as j6e
 
 #define PERI_IOMUX_BASE                 (0x39FF5000)
 #define PERI_IO_PG4_BASE                (0x39FF6000)
@@ -155,6 +223,38 @@ static inline void set_pinctrl_ctrl_reg(bool st, bool pu, bool pd, bool ie, uint
 #define SD_DET_N_CTRL                   (PERI_IO_PG4_BASE + 0x4C)
 #define SD_WPROT_CTRL                   (PERI_IO_PG4_BASE + 0x50)
 
+#endif
+
+#if defined(CONFIG_HOBOT_J6B)
+static const struct pinreg sdemmc_pins[] = {
+       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_CLK_FUNC, SD_CLK_CTRL),
+       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_CMD_FUNC, SD_CMD_CTRL),
+       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA0_FUNC, SD_DATA0_CTRL),
+       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA1_FUNC, SD_DATA1_CTRL),
+       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA2_FUNC, SD_DATA2_CTRL),
+       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA3_FUNC, SD_DATA3_CTRL),
+       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA4_FUNC, SD_DATA4_CTRL),
+       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA5_FUNC, SD_DATA5_CTRL),
+       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA6_FUNC, SD_DATA6_CTRL),
+       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA7_FUNC, SD_DATA7_CTRL),
+       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_4, SD_DATA_STRB_FUNC, SD_DATA_STRB_CTRL),
+       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_2, SD_RST_FUNC, SD_RST_CTRL),
+};
+#elif defined(CONFIG_HOBOT_J6P)
+static const struct pinreg sdemmc_pins[] = {
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_5, SD_CLK_FUNC, SD_CLK_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_6, SD_CMD_FUNC, SD_CMD_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA0_FUNC, SD_DATA0_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA1_FUNC, SD_DATA1_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA2_FUNC, SD_DATA2_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA3_FUNC, SD_DATA3_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA4_FUNC, SD_DATA4_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA5_FUNC, SD_DATA5_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA6_FUNC, SD_DATA6_CTRL),
+       PINREG(FUNC_0, OFF, ON, OFF, ON, DS_4, SD_DATA7_FUNC, SD_DATA7_CTRL),
+       PINREG(FUNC_0, OFF, OFF, OFF, ON, DS_8, SD_DATA_STRB_FUNC, SD_DATA_STRB_CTRL),
+};
+#else //as j6e
 static const struct pinreg sdemmc_pins[] = {
        PINREG(FUNC_0, OFF, ON, OFF, ON, DS_8, SD_CLK_FUNC, SD_CLK_CTRL),
        PINREG(FUNC_0, OFF, ON, OFF, ON, DS_8, SD_CMD_FUNC, SD_CMD_CTRL),
@@ -171,6 +271,7 @@ static const struct pinreg sdemmc_pins[] = {
        PINREG(FUNC_3, OFF, ON, OFF, ON, DS_8, SD_DET_N_FUNC, SD_DET_N_CTRL),
        PINREG(FUNC_0, OFF, ON, OFF, ON, DS_8, SD_WPROT_FUNC, SD_WPROT_CTRL),
 };
+#endif
 
 #endif  // HOBOT_MMC_PINMUX_H_
 

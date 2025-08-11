@@ -520,9 +520,8 @@ static void isp_hb_mem_deinit(void)
 	(void)pthread_mutex_lock(&isp_hbmems_lock);
 	if (g_isp_ion_opened > 0u) {
 		g_isp_ion_opened--;
-		vpf_dbg("Try release hb mem  open count %d.\n", g_isp_ion_opened);
+		vpf_dbg("Try release hb mem open count %d.\n", g_isp_ion_opened);
 	}
-	(void)pthread_mutex_unlock(&isp_hbmems_lock);
 
 	if ((g_isp_ion_opened == 0u) && (m_isp_ionClient == 0)) {
 		ret = hb_mem_module_close();
@@ -531,11 +530,11 @@ static void isp_hb_mem_deinit(void)
 		} else {
 			vpf_dbg("isp release hb mem done.\n");
 		}
-		(void)pthread_mutex_lock(&isp_hbmems_lock);
 		m_isp_ionClient = -1;
 		g_isp_ion_opened = 0;
-		(void)pthread_mutex_unlock(&isp_hbmems_lock);
+
 	}
+	(void)pthread_mutex_unlock(&isp_hbmems_lock);
 
 	return;
 }
@@ -795,7 +794,9 @@ int32_t hbn_isp_get_version(hbn_vnode_handle_t vnode_fd, char *isp_ver, char *al
 
 		ext_data.id = (uint32_t)supply_id_get_calib_ver;
 		ext_data.arg = calib_ver;
+#ifdef __QNX__
 		ext_data.data_size = 100;
+#endif
 
 		ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 		if (ret < 0) {
@@ -861,7 +862,9 @@ int32_t hbn_isp_set_algo(hbn_vnode_handle_t vnode_fd, isp_algo_type_e algo_type,
 
 	ext_data.id = (uint32_t)supply_id_set_algo;
 	ext_data.arg = &algo_info;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_aglo_info_t);
+#endif
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;
@@ -909,7 +912,9 @@ int32_t hbn_isp_get_algo(hbn_vnode_handle_t vnode_fd, isp_algo_type_e algo_type,
 
 	ext_data.id = (uint32_t)supply_id_get_algo;
 	ext_data.arg = &algo_info;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_aglo_info_t);
+#endif
 
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret < 0) {
@@ -962,7 +967,9 @@ int32_t hbn_isp_set_module_control(hbn_vnode_handle_t vnode_fd, isp_module_ctrl_
 
 	ext_data.id = (uint32_t)supply_id_set_module_control;
 	ext_data.arg = mod_ctrl;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_module_ctrl_u);
+#endif
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;
@@ -1011,8 +1018,9 @@ int32_t hbn_isp_get_module_control(hbn_vnode_handle_t vnode_fd, isp_module_ctrl_
 
 	ext_data.id = (uint32_t)supply_id_get_module_control;
 	ext_data.arg = mod_ctrl;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_module_ctrl_u);
-
+#endif
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret < 0) {
 		ret = -HBN_STATUS_ISP_GET_CONTROL_FAIL;
@@ -1069,7 +1077,9 @@ int32_t hbn_isp_get_ae_statistics(hbn_vnode_handle_t vnode_fd, isp_statistics_t 
 	ae_time_statistics.time_out = time_out;
 	ext_data.id = (uint32_t)supply_id_get_ae_statistics;
 	ext_data.arg = &ae_time_statistics;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_ae_time_statistics_t);
+#endif
 
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
@@ -1199,7 +1209,9 @@ int32_t hbn_isp_release_ae_statistics(hbn_vnode_handle_t vnode_fd, isp_statistic
 	ae_time_statistics.stat_info.buf_idx = ae_statistics->buf_idx;
 	ext_data.id = (uint32_t)supply_id_release_ae_statistics;
 	ext_data.arg = &ae_time_statistics;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_ae_time_statistics_t);
+#endif
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;
@@ -1262,7 +1274,9 @@ int32_t hbn_isp_get_awb_statistics(hbn_vnode_handle_t vnode_fd, isp_statistics_t
 
 	ext_data.id = (uint32_t)supply_id_get_awb_statistics;
 	ext_data.arg = &awb_time_statistics;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_awb_time_statistics_t);
+#endif
 
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
@@ -1377,7 +1391,9 @@ int32_t hbn_isp_release_awb_statistics(hbn_vnode_handle_t vnode_fd, isp_statisti
 	awb_time_statistics.stat_info.buf_idx = awb_statistics->buf_idx;
 	ext_data.id = (uint32_t)supply_id_release_awb_statistics;
 	ext_data.arg = &awb_time_statistics;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_awb_time_statistics_t);
+#endif
 
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
@@ -1428,8 +1444,10 @@ int32_t hbn_isp_command(hbn_vnode_handle_t vnode_fd, isp_cmd_api_t *cmd_api)
 
 	ext_data.id = (uint32_t)supply_id_command;
 	ext_data.arg = cmd_api;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_cmd_api_t);
 	ext_data.need_return = 1;
+#endif
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;
@@ -1498,7 +1516,9 @@ int32_t hbn_isp_set_context(hbn_vnode_handle_t vnode_fd, const isp_context_t *pt
 
 	ext_data.id = (uint32_t)supply_id_get_cdma_base;
 	ext_data.arg = &isp_context_info;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_context_info_t);
+#endif
 
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
@@ -1588,8 +1608,9 @@ int32_t hbn_isp_get_context(hbn_vnode_handle_t vnode_fd, isp_context_t *ptx)
 
 	ext_data.id = (uint32_t)supply_id_get_context;
 	ext_data.arg = &isp_context_info;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_context_info_t);
-
+#endif
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
 		ret = -HBN_STATUS_ISP_GET_CONTROL_FAIL;
@@ -1603,7 +1624,9 @@ int32_t hbn_isp_get_context(hbn_vnode_handle_t vnode_fd, isp_context_t *ptx)
 	}
 
 	ext_data.id = (uint32_t)supply_id_free_context;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_context_info_t);
+#endif
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;
@@ -1652,7 +1675,9 @@ int32_t hbn_isp_set_ae_info(hbn_vnode_handle_t vnode_fd, ae_info_t *ae_info)
 
 	ext_data.id = (uint32_t)supply_id_set_exposure;
 	ext_data.arg = ae_info;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(ae_info_t);
+#endif
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;
@@ -1701,7 +1726,9 @@ int32_t hbn_isp_get_ae_info(hbn_vnode_handle_t vnode_fd, ae_info_t *ae_info)
 
 	ext_data.id = (uint32_t)supply_id_get_exposure;
 	ext_data.arg = ae_info;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(ae_info_t);
+#endif
 
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
@@ -1753,7 +1780,9 @@ int32_t hbn_isp_set_awb_info(hbn_vnode_handle_t vnode_fd, awb_info_t *awb_info)
 
 	ext_data.id = (uint32_t)supply_id_set_wb;
 	ext_data.arg = awb_info;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(awb_info_t);
+#endif
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;
@@ -1802,7 +1831,9 @@ int32_t hbn_isp_get_awb_info(hbn_vnode_handle_t vnode_fd, awb_info_t *awb_info)
 
 	ext_data.id = (uint32_t)supply_id_get_wb;
 	ext_data.arg = awb_info;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(awb_info_t);
+#endif
 
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
@@ -1859,8 +1890,9 @@ int32_t hbn_isp_get_ae5bin_statistics(hbn_vnode_handle_t vnode_fd, isp_statistic
 	ae5bin_time_statistics.time_out = time_out;
 	ext_data.id = (uint32_t)supply_id_get_ae5bin_statistics;
 	ext_data.arg = &ae5bin_time_statistics;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_ae5bin_time_statistics_t);
-
+#endif
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
 		ret = -HBN_STATUS_ISP_GET_CONTROL_FAIL;
@@ -1975,7 +2007,9 @@ int32_t hbn_isp_release_ae5bin_statistics(hbn_vnode_handle_t vnode_fd, isp_stati
 	ae5bin_time_statistics.stat_info.buf_idx = isp_ae5bin_stats->buf_idx;
 	ext_data.id = (uint32_t)supply_id_release_ae5bin_statistics;
 	ext_data.arg = &ae5bin_time_statistics;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_statistics_t);
+#endif
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;
@@ -2183,7 +2217,9 @@ int32_t hbn_isp_set_hist_thresh_info(hbn_vnode_handle_t vnode_fd, isp_hist_thres
 
 	ext_data.id = (uint32_t)supply_id_write_reg;
 	ext_data.arg = &reg;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_reg_t);
+#endif
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (ret != 0) {
 		vpf_err("[hw%d][path_info%d]isp thresh01 write reg fail %d.\n", vnode->hw_id, path_info, ret);
@@ -2195,7 +2231,9 @@ int32_t hbn_isp_set_hist_thresh_info(hbn_vnode_handle_t vnode_fd, isp_hist_thres
 
 	ext_data.id = (uint32_t)supply_id_write_reg;
 	ext_data.arg = &reg;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_reg_t);
+#endif
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (ret != 0) {
 		vpf_err("[hw%d][path_info%d]isp thresh12 write reg fail %d.\n", vnode->hw_id, path_info, ret);
@@ -2207,7 +2245,9 @@ int32_t hbn_isp_set_hist_thresh_info(hbn_vnode_handle_t vnode_fd, isp_hist_thres
 
 	ext_data.id = (uint32_t)supply_id_write_reg;
 	ext_data.arg = &reg;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_reg_t);
+#endif
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (ret != 0) {
 		vpf_err("[hw%d][path_info%d]isp thresh34 write reg fail %d.\n", vnode->hw_id, path_info, ret);
@@ -2219,7 +2259,9 @@ int32_t hbn_isp_set_hist_thresh_info(hbn_vnode_handle_t vnode_fd, isp_hist_thres
 
 	ext_data.id = (uint32_t)supply_id_write_reg;
 	ext_data.arg = &reg;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_reg_t);
+#endif
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (ret != 0) {
 		vpf_err("[hw%d][path_info%d]isp thresh45 write reg fail %d.\n", vnode->hw_id, path_info, ret);
@@ -2278,7 +2320,9 @@ int32_t hbn_isp_get_hist_thresh_info(hbn_vnode_handle_t vnode_fd, isp_hist_thres
 
 	ext_data.id = (uint32_t)supply_id_read_reg;
 	ext_data.arg = &reg;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_reg_t);
+#endif
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
 		vpf_err("[hw%d][flow%d]isp thresh01 read reg fail %d.\n", vnode->hw_id, flow_id, ret);
@@ -2290,7 +2334,9 @@ int32_t hbn_isp_get_hist_thresh_info(hbn_vnode_handle_t vnode_fd, isp_hist_thres
 
 	ext_data.id = (uint32_t)supply_id_read_reg;
 	ext_data.arg = &reg;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_reg_t);
+#endif
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
 		vpf_err("[hw%d][flow%d]isp thresh12 read reg fail %d.\n", vnode->hw_id, flow_id, ret);
@@ -2302,7 +2348,9 @@ int32_t hbn_isp_get_hist_thresh_info(hbn_vnode_handle_t vnode_fd, isp_hist_thres
 
 	ext_data.id = (uint32_t)supply_id_read_reg;
 	ext_data.arg = &reg;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_reg_t);
+#endif
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
 		vpf_err("[hw%d][flow%d]isp thresh34 read reg fail %d.\n", vnode->hw_id, flow_id, ret);
@@ -2314,7 +2362,9 @@ int32_t hbn_isp_get_hist_thresh_info(hbn_vnode_handle_t vnode_fd, isp_hist_thres
 
 	ext_data.id = (uint32_t)supply_id_read_reg;
 	ext_data.arg = &reg;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_reg_t);
+#endif
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
 		vpf_err("[hw%d][flow%d]isp thresh45 read reg fail %d.\n", vnode->hw_id, flow_id, ret);
@@ -2386,7 +2436,9 @@ int32_t hbn_isp_get_zone_info(hbn_vnode_handle_t vnode_fd, isp_info_type_e type,
 
 	ext_data.id = (uint32_t)supply_id_read_reg;
 	ext_data.arg = &reg;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_reg_t);
+#endif
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret == HB_SUCCESS) {
 		zoneinfo->h = (uint8_t)(reg.value & 0xffu); // 1111 0000 1111 & 0xff
@@ -2464,10 +2516,14 @@ int32_t hbn_isp_set_calibration_param(hbn_vnode_handle_t vnode_fd, const char *n
 	int32_t ret;
 	vpf_ext_ctrl_t ext_data;
 	vnode_entity_t *vnode;
+	uint32_t id = 0;
+#ifdef __linux__
+	isp_calib_lut_t calib_api;
+#elif defined(__QNX__)
 	uint32_t data_width = 0;
 	uint32_t data_len = 0;
-	uint32_t id = 0;
 	isp_calib_lut_t *calib_api;
+#endif
 
 	vnode = magic_fd_trans_vnode(vnode_fd);
 	if (vnode == NULL) {
@@ -2492,7 +2548,31 @@ int32_t hbn_isp_set_calibration_param(hbn_vnode_handle_t vnode_fd, const char *n
 			vpf_err("[hw%d][ctx_id%d]The calibration is not support!\n", vnode->hw_id, vnode->ctx_id);
 		return -HBN_STATUS_ISP_INVALID_PARAMETER;
 	}
+#ifdef __linux__
+	calib_api.id = id;
+	calib_api.dir = ISP_CMD_DIR_SET;
+	// calibration lut data width is 1 byte(uint8_t)
+	if (param_type == 1u) {
+		calib_api.width = ISP_LUT_CHAR;
+		calib_api.len = param_size;
+		// calibration lut data width is 2 byte(uint16_t)
+	} else if (param_type == 2u) {
+		calib_api.width = ISP_LUT_SHORT;
+		calib_api.len = param_size * 2u;
+		// calibration lut data width is 4 byte(uint32_t)
+	} else if (param_type == 4u) {
+		calib_api.width = ISP_LUT_INT;
+		calib_api.len = param_size * 4u;
+	} else {
+		return -HBN_STATUS_ISP_INVALID_PARAMETER;
+	}
 
+	calib_api.size = param_size;
+	calib_api.ptr = ptr;
+
+	ext_data.id = (uint32_t)supply_id_calibration_param;
+	ext_data.arg = &calib_api;
+#elif defined(__QNX__)
 	// calibration lut data width is 1 byte(uint8_t)
 	if (param_type == 1u) {
 		data_width = (uint32_t)ISP_LUT_CHAR;
@@ -2513,6 +2593,10 @@ int32_t hbn_isp_set_calibration_param(hbn_vnode_handle_t vnode_fd, const char *n
 	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	calib_api = malloc(sizeof(isp_calib_lut_t) + data_len);
+	if (calib_api == NULL) {
+		vpf_err("[hw%d][ctx_id%d]The set_calibration calib_api malloc buffer error!\n", vnode->hw_id, vnode->ctx_id);
+		return -HBN_STATUS_NOMEM;
+	}
 	calib_api->id = id;
 	calib_api->ptr = ptr;
 
@@ -2521,18 +2605,22 @@ int32_t hbn_isp_set_calibration_param(hbn_vnode_handle_t vnode_fd, const char *n
 	calib_api->width = (isp_calib_lut_type_e)data_width;
 	calib_api->len = data_len;
 	calib_api->size = param_size;
+
 	memcpy((void*)calib_api->data, (void*)ptr, data_len);
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS],
+	ext_data.data_size = (int32_t)sizeof(isp_calib_lut_t) + (int32_t)data_len;
 
 	ext_data.id = (uint32_t)supply_id_calibration_param;
 	ext_data.arg = calib_api;
-	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS],
-	ext_data.data_size = (int32_t)sizeof(isp_calib_lut_t) + (int32_t)data_len;
+#endif
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;
 	}
+#ifdef __QNX__
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 	free(calib_api);
+#endif
 	return ret;
 }
 
@@ -2566,11 +2654,14 @@ int32_t hbn_isp_get_calibration_param(hbn_vnode_handle_t vnode_fd, const char *n
 	int32_t ret;
 	vpf_ext_ctrl_t ext_data;
 	vnode_entity_t *vnode;
+	uint32_t id = 0;
+#ifdef __linux__
+	isp_calib_lut_t calib_api;
+#elif defined(__QNX__)
 	uint32_t data_width = 0;
 	uint32_t data_len = 0;
-	uint32_t id = 0;
 	isp_calib_lut_t *calib_api;
-
+#endif
 	vnode = magic_fd_trans_vnode(vnode_fd);
 	if (vnode == NULL) {
 		vpf_err("%s vnode is null\n", __func__);
@@ -2594,6 +2685,31 @@ int32_t hbn_isp_get_calibration_param(hbn_vnode_handle_t vnode_fd, const char *n
 			vpf_err("[hw%d][ctx_id%d]The calibration is not support!\n", vnode->hw_id, vnode->ctx_id);
 		return -HBN_STATUS_ISP_INVALID_PARAMETER;
 	}
+#ifdef __linux__
+	calib_api.id = id;
+	calib_api.dir = ISP_CMD_DIR_GET;
+	// calibration lut data width is 1 byte(uint8_t)
+	if (param_type == 1u) {
+		calib_api.width = ISP_LUT_CHAR;
+		calib_api.len = param_size;
+		// calibration lut data width is 2 byte(uint16_t)
+	} else if (param_type == 2u) {
+		calib_api.width = ISP_LUT_SHORT;
+		calib_api.len = param_size * 2u;
+		// calibration lut data width is 4 byte(uint32_t)
+	} else if (param_type == 4u) {
+		calib_api.width = ISP_LUT_INT;
+		calib_api.len = param_size * 4u;
+	} else {
+		return -HBN_STATUS_ISP_INVALID_PARAMETER;
+	}
+
+	calib_api.size = param_size;
+	calib_api.ptr = ptr;
+
+	ext_data.id = (uint32_t)supply_id_calibration_param;
+	ext_data.arg = &calib_api;
+#elif defined(__QNX__)
 	// calibration lut data width is 1 byte(uint8_t)
 	if (param_type == 1u) {
 		data_width = (uint32_t)ISP_LUT_CHAR;
@@ -2614,6 +2730,10 @@ int32_t hbn_isp_get_calibration_param(hbn_vnode_handle_t vnode_fd, const char *n
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
 	calib_api = malloc(sizeof(isp_calib_lut_t) + data_len);
+	if (calib_api == NULL) {
+		vpf_err("[hw%d][ctx_id%d]The get_calibration calib_api malloc buffer error!\n", vnode->hw_id, vnode->ctx_id);
+		return -HBN_STATUS_NOMEM;
+	}
 	calib_api->id = id;
 	calib_api->ptr = ptr;
 
@@ -2626,13 +2746,18 @@ int32_t hbn_isp_get_calibration_param(hbn_vnode_handle_t vnode_fd, const char *n
 	ext_data.id = (uint32_t)supply_id_calibration_param;
 	ext_data.arg = calib_api;
 	ext_data.data_size = (int32_t)sizeof(isp_calib_lut_t) + (int32_t)data_len;
+	ext_data.need_return = 1;
+#endif
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;
 	}
+#ifdef __QNX__
 	memcpy((void*)ptr, (void*)calib_api->data, data_len);
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 	free(calib_api);
+#endif
+
 	return ret;
 }
 
@@ -2955,7 +3080,11 @@ int32_t hbn_isp_get_hardware_param(hbn_vnode_handle_t vnode_fd, const char *name
 	uint8_t e = 0;
 	uint8_t bits = 0;
 	isp_reg_mask_t *rg_m;
+#ifdef __linux__
+	isp_lut_reg_t isp_lut_reg;
+#elif defined(__QNX__)
 	isp_lut_reg_t *isp_lut_reg;
+#endif
 	uint32_t i = 0;
 	void *rg_ptr = NULL;
 	vpf_ext_ctrl_t ext_data;
@@ -2992,21 +3121,39 @@ int32_t hbn_isp_get_hardware_param(hbn_vnode_handle_t vnode_fd, const char *name
 		return -HBN_STATUS_ISP_INVALID_PARAMETER;
 	}
 
+#ifdef __linux__
+	// get addr data
+	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	rg_ptr = malloc(len * sizeof(isp_reg_mask_t));
+#elif defined(__QNX__)
 	// get addr data
 	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	isp_lut_reg = malloc(sizeof(isp_lut_reg_t) + len * sizeof(isp_reg_mask_t));
+	if (isp_lut_reg == NULL) {
+		vpf_err("[hw%d][path_info%d]malloc mem failed!\n", vnode->hw_id, path_info);
+		return -HBN_STATUS_ISP_INVALID_NULL_PTR;
+	}
 	rg_ptr = isp_lut_reg->data;
+#endif
 	/*PRQA S 5118, 2707*/ /*allocate space*/
 	if (rg_ptr == NULL) {
 		vpf_err("[hw%d][path_info%d]malloc mem failed!\n", vnode->hw_id, path_info);
 		return -HBN_STATUS_ISP_INVALID_NULL_PTR;
 	}
 
+#ifdef __linux__
+	isp_lut_reg.ptr = rg_ptr;
+	isp_lut_reg.dir = ISP_CMD_DIR_GET;
+	isp_lut_reg.elem = len;
+#elif defined(__QNX__)
 	isp_lut_reg->ptr = rg_ptr;
 	isp_lut_reg->dir = ISP_CMD_DIR_GET;
 	isp_lut_reg->elem = len;
+#endif
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	rg_m = rg_ptr;
 	// fill hardware info
@@ -3030,8 +3177,13 @@ int32_t hbn_isp_get_hardware_param(hbn_vnode_handle_t vnode_fd, const char *name
 	}
 
 	ext_data.id = (uint32_t)supply_id_lut_reg_wr;
+#ifdef __linux__
+	ext_data.arg = &isp_lut_reg;
+#elif defined(__QNX__)
 	ext_data.arg = isp_lut_reg;
 	ext_data.data_size = (int32_t)sizeof(isp_lut_reg_t) + (int32_t)len * (int32_t)sizeof(isp_reg_mask_t);
+	ext_data.need_return = 1;
+#endif
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 
 	if (ret == HB_SUCCESS) {
@@ -3042,7 +3194,12 @@ int32_t hbn_isp_get_hardware_param(hbn_vnode_handle_t vnode_fd, const char *name
 
 	//release mem, calloc in this func
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+#ifdef __linux__
+	free(rg_ptr); /*PRQA S 5118*/ /*free space*/
+#elif defined(__QNX__)
+//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 	free(isp_lut_reg); /*PRQA S 5118*/ /*free space*/
+#endif
 
 	return ret;
 }
@@ -3070,6 +3227,7 @@ int32_t hbn_isp_get_hardware_param(hbn_vnode_handle_t vnode_fd, const char *name
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t hbn_isp_set_hardware_param(hbn_vnode_handle_t vnode_fd, const char *name, uint32_t param_size, uint32_t *ptr)
 {
@@ -3080,7 +3238,11 @@ int32_t hbn_isp_set_hardware_param(hbn_vnode_handle_t vnode_fd, const char *name
 	uint8_t e = 0;
 	uint8_t bits = 0;
 	isp_reg_mask_t *rg_m;
+#ifdef __linux__
+	isp_lut_reg_t isp_lut_reg;
+#elif defined(__QNX__)
 	isp_lut_reg_t *isp_lut_reg;
+#endif
 	uint32_t i = 0;
 	void *rg_ptr = NULL;
 	vpf_ext_ctrl_t ext_data;
@@ -3124,21 +3286,40 @@ int32_t hbn_isp_set_hardware_param(hbn_vnode_handle_t vnode_fd, const char *name
 		return -HBN_STATUS_ISP_INVALID_PARAMETER;
 	}
 
+#ifdef __linux__
+	// calloc mem to set addr data
+	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	rg_ptr = malloc(len * sizeof(isp_reg_mask_t));
+#elif defined(__QNX__)
 	// calloc mem to set addr data
 	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	isp_lut_reg = malloc(sizeof(isp_lut_reg_t) + len * sizeof(isp_reg_mask_t));
+	if (isp_lut_reg == NULL) {
+		vpf_err("[hw%d][path_info%d]malloc mem failed!\n", vnode->hw_id, path_info);
+		return -HBN_STATUS_ISP_INVALID_NULL_PTR;
+	}
 	rg_ptr = isp_lut_reg->data;
+#endif
+
 	/*PRQA S 5118, 2707*/ /*allocate space*/
 	if (rg_ptr == NULL) {
 		vpf_err("[hw%d][path_info%d]malloc mem failed!\n", vnode->hw_id, path_info);
 		return -HBN_STATUS_ISP_INVALID_NULL_PTR;
 	}
 
+#ifdef __linux__
+	isp_lut_reg.ptr = rg_ptr;
+	isp_lut_reg.dir = ISP_CMD_DIR_SET;
+	isp_lut_reg.elem = len;
+#elif defined(__QNX__)
 	isp_lut_reg->ptr = rg_ptr;
 	isp_lut_reg->dir = ISP_CMD_DIR_SET;
 	isp_lut_reg->elem = len;
+#endif
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	rg_m = rg_ptr;
 	// fill hardware info
@@ -3163,8 +3344,12 @@ int32_t hbn_isp_set_hardware_param(hbn_vnode_handle_t vnode_fd, const char *name
 	}
 
 	ext_data.id = (uint32_t)supply_id_lut_reg_wr;
+#ifdef __linux__
+	ext_data.arg = &isp_lut_reg;
+#elif defined(__QNX__)
 	ext_data.arg = isp_lut_reg;
 	ext_data.data_size = (int32_t)sizeof(isp_lut_reg_t) + (int32_t)len * (int32_t)sizeof(isp_reg_mask_t);
+#endif
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;
@@ -3172,8 +3357,12 @@ int32_t hbn_isp_set_hardware_param(hbn_vnode_handle_t vnode_fd, const char *name
 
 	//release mem, calloc in this func
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+#ifdef __linux__
+	free(rg_ptr); /*PRQA S 5118*/ /*free space*/
+#elif defined(__QNX__)
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
 	free(isp_lut_reg); /*PRQA S 5118*/ /*free space*/
-
+#endif
 	return ret;
 }
 
@@ -3291,8 +3480,9 @@ int32_t hbn_isp_get_pixel_consistency(hbn_vnode_handle_t vnode_fd, isp_statistic
 	pixel_consistency_time.time_out = time_out;
 	ext_data.id = (uint32_t)supply_id_get_pixel_consistency;
 	ext_data.arg = &pixel_consistency_time;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_pixel_consistency_time_t);
-
+#endif
 	ret = hbn_vnode_get_ctrl(vnode_fd, &ext_data);
 	if (ret != HB_SUCCESS) {
 		return -HBN_STATUS_ISP_GET_CONTROL_FAIL;
@@ -3396,7 +3586,9 @@ int32_t hbn_isp_release_pixel_consistency(hbn_vnode_handle_t vnode_fd, isp_stati
 	pixel_consistency_time.stat_info.buf_idx = pixel_consistency->buf_idx;
 	ext_data.id = (uint32_t)supply_id_release_pixel_consistency;
 	ext_data.arg = &pixel_consistency_time;
+#ifdef __QNX__
 	ext_data.data_size = (int32_t)sizeof(isp_pixel_consistency_time_t);
+#endif
 	ret = hbn_vnode_set_ctrl(vnode_fd, &ext_data);
 	if (HB_SUCCESS != ret) {
 		ret = -HBN_STATUS_ISP_SET_CONTROL_FAIL;

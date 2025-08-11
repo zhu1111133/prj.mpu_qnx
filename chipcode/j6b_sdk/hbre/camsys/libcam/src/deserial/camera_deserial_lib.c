@@ -24,6 +24,7 @@
 #include "camera_i2c.h"
 #include "camera_gpio.h"
 #include "camera_sys.h"
+#include "camera_json.h"
 #include "camera_deserial_dev.h"
 #include "camera_sensor_common.h"
 
@@ -316,6 +317,7 @@ int32_t camera_deserial_config_parse(deserial_handle_st *hdes, deserial_info_t *
 	uint32_t link_num = 0U;
 	uint32_t has_yuv = 0U;
 	int32_t emode_sen_dt = 0;
+	int32_t emode_opt_mode = 0;
 	uint32_t diag_gpio_disable;
 
 	if ((hdes == NULL) || (des_if == NULL))
@@ -422,6 +424,10 @@ int32_t camera_deserial_config_parse(deserial_handle_st *hdes, deserial_info_t *
 			emode_sen_dt = camera_sensor_string_datatype_parse(des_if->port_desp[i]);
 			if ((emode_sen_dt >= 0x18) && (emode_sen_dt <= 0x1F))
 				has_yuv = 1U;
+			emode_opt_mode = camera_sensor_emode_string_parse(des_if->port_desp[i], EMODE_F_SER_OPT_MODE);
+			if (emode_opt_mode >= 0) {
+				des_if->opt_mode |= (uint8_t)emode_opt_mode;
+			}
 		} else {
 			des_if->port_desp[i] = NULL;
 		}
@@ -492,8 +498,7 @@ int32_t camera_deserial_config_parse(deserial_handle_st *hdes, deserial_info_t *
 		des_if->deserial_gpio[PINT_GPIOARR_INDEX] = -2;
 	}
 
-	// TODO: others cfg
-	// cfg->deserial_param;
+	des_if->deserial_param_root = (void *)cfg->deserial_param;
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	poc_if = (poc_info_t *)des_if->poc_info;
@@ -519,6 +524,24 @@ int32_t camera_deserial_config_parse(deserial_handle_st *hdes, deserial_info_t *
 #endif
 
 	camera_debug_hcall_ro(hdes);
+	return ret;
+}
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+int32_t camera_deserial_param_parse(deserial_info_t *des_if, char *field_name, int32_t datatype, void *data)
+{
+	int32_t ret;
+	if (des_if == NULL) {
+		cam_err("des_if is NULL\n");
+		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+	}
+	if (des_if->deserial_param_root == NULL)
+		return -HBN_STATUS_CAM_INVALID_PARAMETER;
+
+	cam_dbg("deserial%d %s sensor_param_root valid parse %s\n",
+		des_if->index, des_if->deserial_name, field_name);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	ret = camera_json_string_parse((const char *)des_if->deserial_param_root,
+				field_name, datatype, data);
 	return ret;
 }
 
@@ -885,6 +908,9 @@ static void *camera_deserial_devop_func(void *arg)
 	if (arg == NULL) {
 		return NULL;
 	}
+#ifdef __QNX__
+	readjust_thread_priority(SCHED_FIFO, 30);
+#endif
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	des_if = (deserial_info_t *)(arg);
 	dindex = (int32_t)des_if->index;
@@ -901,7 +927,7 @@ static void *camera_deserial_devop_func(void *arg)
 	}
 
 	snprintf(tname, sizeof(tname), "des%d:%s", dindex, dname);
-	camera_prctl(PR_SET_NAME, tname);
+	camera_prctl_setname(tname);
 
 	des_if->thread_created = 1;
 	cam_info("thread %s work\n", tname);
@@ -1534,8 +1560,9 @@ int32_t camera_deserial_stream_off(deserial_info_t *des_if, int32_t link)
  * @callergraph
  * @design
  */
- //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
- //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static int32_t camera_deserial_get_csi_attr_default(deserial_info_t *des_if, uint32_t link_mask, uint32_t link_map, csi_attr_t *csi_attr)
 {
 	uint32_t i, vc, phy, dt_set = 0U;
@@ -1642,6 +1669,7 @@ static int32_t camera_deserial_get_csi_attr_default(deserial_info_t *des_if, uin
 int32_t camera_deserial_get_csi_attr(deserial_info_t *des_if, csi_attr_t *csi_attr)
 {
 	int32_t ret = RET_OK;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	uint32_t i, vc, link_mask = 0U, link_map;
 	int32_t emode_sen_dt;
 	int32_t pipeattr[4] = {0};
@@ -1820,3 +1848,39 @@ int32_t camera_deserial_dump(deserial_info_t *des_if, int32_t link_mask)
 
 	return ret;
 }
+
+/**
+ * @NO{S10E02C05I}
+ * @ASIL{B}
+ * @brief deserial module dump regs for debug with link_mask
+ *
+ * @param[in] des_if: deserial info struct
+ * @param[in] dev_addr: the device addr to add for debug
+ *
+ * @return 0:Success, <0:Failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+int32_t camera_deserial_debug_add(deserial_info_t *des_if, uint8_t dev_addr)
+{
+	int32_t ret = RET_OK;
+	deserial_handle_st *hdes = NULL;
+
+	if (des_if == NULL)
+		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+	ret = camera_run_des_get((int32_t)des_if->index, NULL, &hdes, NULL, NULL);
+	if ((ret < 0) && (hdes == NULL))
+		return -HBN_STATUS_CAM_NOT_INITIALIZED;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	camera_debug_devadd(hdes, des_if->bus_num, dev_addr);
+
+	return ret;
+}
+

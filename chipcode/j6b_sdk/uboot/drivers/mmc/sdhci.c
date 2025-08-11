@@ -385,6 +385,26 @@ static int sdhci_execute_tuning(struct udevice *dev, uint opcode)
 	return 0;
 }
 #endif
+
+#if defined(CONFIG_DM_MMC) && defined(CONFIG_MMC_SDHCI_HOBOT)
+static int sdhci_execute_training(struct udevice *dev)
+{
+	int err;
+	struct mmc *mmc = mmc_get_mmc_dev(dev);
+	struct sdhci_host *host = mmc->priv;
+
+	debug("%s\n", __func__);
+
+	if (host->ops && host->ops->platform_execute_training) {
+		err = host->ops->platform_execute_training(mmc);
+		if (err)
+			return err;
+		return 0;
+	}
+	return 0;
+}
+#endif
+
 int sdhci_set_clock(struct mmc *mmc, unsigned int clock)
 {
 	struct sdhci_host *host = mmc->priv;
@@ -850,6 +870,9 @@ const struct dm_mmc_ops sdhci_ops = {
 	.deferred_probe	= sdhci_deferred_probe,
 #ifdef MMC_SUPPORTS_TUNING
 	.execute_tuning	= sdhci_execute_tuning,
+#endif
+#ifdef CONFIG_MMC_SDHCI_HOBOT
+	.execute_training	= sdhci_execute_training,
 #endif
 	.wait_dat0	= sdhci_wait_dat0,
 #if CONFIG_IS_ENABLED(MMC_HS400_ES_SUPPORT)

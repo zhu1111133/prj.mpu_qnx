@@ -23,7 +23,10 @@
 #include "isp_vpf_driver.h"
 #include "isp_frameid.h"
 #include "system_chardev.h"
-#include "sbuf_func.h"
+#include "system_types.h"
+#ifdef __QNX__
+#include "qnx_cdev.h"
+#endif
 
 #if defined(CUR_MOD_NAME)
 #undef CUR_MOD_NAME
@@ -32,9 +35,47 @@
 #define CUR_MOD_NAME LOG_MODULE_SBUF
 #endif
 
+#define IOC_WAKE_UP_CTRL _IO('T', 0)
+#define IOC_CALIB_TOTAL_SIZE _IOWR('T', 1, uint32_t)
+#define IOC_ISP_VERSION _IOWR('T', 2, struct vio_version_info)
+#define IOC_ISP_COMBINE _IOWR('T', 3, isp_combine_t)
+#define IOC_ISP_SYNC_AE_INFO _IOWR('T', 4, isp_combine_perfor_t)
+#define IOC_ISP_SYNC_AWB_INFO _IOWR('T', 5, isp_combine_perfor_t)
+#define IOC_ISP_SYNC_IRIDIX_INFO _IOWR('T', 6, isp_combine_perfor_t)
+#define IOC_ISP_MAP_SHARED _IOWR('T', 7, uint64_t)
 
-struct sbuf_context sbuf_contexts[ISP_IP_MAX][FIRMWARE_SENSOR_NUMBER];
+struct sbuf_context {
+	struct sbuf_mgr sbuf_mgr;
 
+	osal_mutex_t fops_lock;
+	struct class *class;
+	int dev_minor_id;
+	char dev_name[SBUF_DEV_NAME_LEN];
+
+#ifdef __linux__
+	struct cdev ctrl_dev;
+#elif defined(__QNX__)
+	struct qnx_cdev ctrl_dev;
+#endif
+	dev_t devno;
+	struct device *dev;
+	int dev_opened;
+	uint8_t dev_inited;
+
+	uint32_t slot_id;
+	uint32_t hw_id;
+	uint8_t algo_stop;
+	sbuf_fsm_t *p_fsm;
+
+	osal_mutex_t idx_set_lock;
+	struct sbuf_idx_set idx_set;
+	osal_waitqueue_t idx_set_wait_queue;
+};
+
+static struct sbuf_context sbuf_contexts[ISP_IP_MAX][FIRMWARE_SENSOR_NUMBER];
+static int g_sbuf_channel_major;
+static uint32_t g_sbuf_channel_num;
+static struct class *g_sbuf_channel_class;
 
 static uint32_t get_cur_calibration_total_size(sbuf_fsm_ptr_t p_fsm)
 {
@@ -140,6 +181,7 @@ static int sbuf_ctx_init(struct sbuf_context *p_ctx)
  */
 void sbuf_update_ae_idx(sbuf_fsm_t *p_fsm)
 {
+	int rc = 0;
 	struct sbuf_item sbuf;
 #if defined(ISP_HAS_IRIDIX8_MANUAL_FSM)
 	struct sbuf_item sbuf_iridix;
@@ -187,7 +229,17 @@ void sbuf_update_ae_idx(sbuf_fsm_t *p_fsm)
 	}
 #endif
 
-	osal_mutex_lock(&p_ctx->idx_set_lock);
+	rc = osal_mutex_lock_interruptible(&p_ctx->idx_set_lock);
+	if (rc) {
+		LOG(LOG_ERR, "[hw%d][slot%d]Error: access lock failed, rc: %d.", hw_id, slot_id, rc);
+		sbuf.buf_status = SBUF_STATUS_DATA_EMPTY;
+		sbuf_set_item(p_ctx->hw_id, p_ctx->slot_id, &sbuf);
+#if defined(ISP_HAS_IRIDIX8_MANUAL_FSM)
+		sbuf_iridix.buf_status = SBUF_STATUS_DATA_EMPTY;
+		sbuf_set_item(p_ctx->hw_id, p_ctx->slot_id, &sbuf_iridix);
+#endif
+		return;
+	}
 
 	sbuf_ae_t *p_sbuf_ae;
 	p_sbuf_ae = (sbuf_ae_t *)sbuf.buf_base;
@@ -205,11 +257,12 @@ void sbuf_update_ae_idx(sbuf_fsm_t *p_fsm)
 
 	osal_mutex_unlock(&p_ctx->idx_set_lock);
 
-	osal_wake_up(&p_ctx->idx_set_wait_queue);
+	osal_wake_up_interruptible(&p_ctx->idx_set_wait_queue);
 }
 
 void sbuf_update_awb_idx(sbuf_fsm_t *p_fsm)
 {
+	int rc = 0;
 	struct sbuf_item sbuf;
 	struct sbuf_context *p_ctx = NULL;
 	uint32_t slot_id = ACAMERA_FSM_GET_FW_ID(p_fsm);
@@ -236,18 +289,25 @@ void sbuf_update_awb_idx(sbuf_fsm_t *p_fsm)
 		return;
 	}
 
-	osal_mutex_lock(&p_ctx->idx_set_lock);
+	rc = osal_mutex_lock_interruptible(&p_ctx->idx_set_lock);
+	if (rc) {
+		LOG(LOG_ERR, "[hw%d][slot%d]Error: access lock failed, rc: %d.", hw_id, slot_id, rc);
+		sbuf.buf_status = SBUF_STATUS_DATA_EMPTY;
+		sbuf_set_item(p_ctx->hw_id, p_ctx->slot_id, &sbuf);
+		return;
+	}
 
 	p_ctx->idx_set.awb_idx = sbuf.buf_idx;
 	p_ctx->idx_set.awb_idx_valid = 1;
 
 	osal_mutex_unlock(&p_ctx->idx_set_lock);
 
-	osal_wake_up(&p_ctx->idx_set_wait_queue);
+	osal_wake_up_interruptible(&p_ctx->idx_set_wait_queue);
 }
 
 void sbuf_update_af_idx(sbuf_fsm_t *p_fsm)
 {
+	int rc = 0;
 	struct sbuf_item sbuf;
 	struct sbuf_context *p_ctx = NULL;
 	uint32_t slot_id = ACAMERA_FSM_GET_FW_ID(p_fsm);
@@ -275,14 +335,20 @@ void sbuf_update_af_idx(sbuf_fsm_t *p_fsm)
 		return;
 	}
 
-	osal_mutex_lock(&p_ctx->idx_set_lock);
+	rc = osal_mutex_lock_interruptible(&p_ctx->idx_set_lock);
+	if (rc) {
+		LOG(LOG_ERR, "[hw%d][slot%d]Error: access lock failed, rc: %d.", hw_id, slot_id, rc);
+		sbuf.buf_status = SBUF_STATUS_DATA_EMPTY;
+		sbuf_set_item(p_ctx->hw_id, p_ctx->slot_id, &sbuf);
+		return;
+	}
 
 	p_ctx->idx_set.af_idx = sbuf.buf_idx;
 	p_ctx->idx_set.af_idx_valid = 1;
 
 	osal_mutex_unlock(&p_ctx->idx_set_lock);
 
-	osal_wake_up(&p_ctx->idx_set_wait_queue);
+	osal_wake_up_interruptible(&p_ctx->idx_set_wait_queue);
 }
 
 /**
@@ -295,6 +361,7 @@ void sbuf_update_af_idx(sbuf_fsm_t *p_fsm)
  */
 void sbuf_update_antifog_idx( sbuf_fsm_t *p_fsm )
 {
+	int rc = 0;
 	struct sbuf_item sbuf;
 	struct sbuf_context *p_ctx = NULL;
 	uint32_t slot_id = ACAMERA_FSM_GET_FW_ID( p_fsm );
@@ -323,17 +390,24 @@ void sbuf_update_antifog_idx( sbuf_fsm_t *p_fsm )
 		return;
 	}
 
-	osal_mutex_lock( &p_ctx->idx_set_lock );
+	rc = osal_mutex_lock_interruptible( &p_ctx->idx_set_lock );
+	if ( rc ) {
+		LOG( LOG_ERR, "Error: access lock failed, rc: %d.", rc );
+		sbuf.buf_status = SBUF_STATUS_DATA_EMPTY;
+		sbuf_set_item(hw_id, p_ctx->slot_id, &sbuf );
 
+		return;
+	}
 	p_ctx->idx_set.antifog_idx = sbuf.buf_idx;
 	p_ctx->idx_set.antifog_idx_valid = 1;
 
 	osal_mutex_unlock( &p_ctx->idx_set_lock );
 
-	osal_wake_up( &p_ctx->idx_set_wait_queue );
+	osal_wake_up_interruptible( &p_ctx->idx_set_wait_queue );
 }
 void sbuf_update_gamma_idx(sbuf_fsm_t *p_fsm)
 {
+	int rc = 0;
 	struct sbuf_item sbuf;
 	struct sbuf_context *p_ctx = NULL;
 	uint32_t slot_id = ACAMERA_FSM_GET_FW_ID(p_fsm);
@@ -361,14 +435,20 @@ void sbuf_update_gamma_idx(sbuf_fsm_t *p_fsm)
 		return;
 	}
 
-	osal_mutex_lock(&p_ctx->idx_set_lock);
+	rc = osal_mutex_lock_interruptible(&p_ctx->idx_set_lock);
+	if (rc) {
+		LOG(LOG_ERR, "[hw%d][slot%d]Error: access lock failed, rc: %d.", hw_id, slot_id, rc);
+		sbuf.buf_status = SBUF_STATUS_DATA_EMPTY;
+		sbuf_set_item(p_ctx->hw_id, p_ctx->slot_id, &sbuf);
+		return;
+	}
 
 	p_ctx->idx_set.gamma_idx = sbuf.buf_idx;
 	p_ctx->idx_set.gamma_idx_valid = 1;
 
 	osal_mutex_unlock(&p_ctx->idx_set_lock);
 
-	osal_wake_up(&p_ctx->idx_set_wait_queue);
+	osal_wake_up_interruptible(&p_ctx->idx_set_wait_queue);
 }
 
 static uint32_t sbuf_is_ready_to_send_data(struct sbuf_context *p_ctx)
@@ -455,7 +535,11 @@ static void sbuf_mgr_get_latest_idx_set(struct sbuf_context *p_ctx, struct sbuf_
 	// Set all items to invalid by default.
 	system_memset(p_idx_set, 0, sizeof(*p_idx_set));
 
-	osal_mutex_lock(&p_ctx->idx_set_lock);
+	rc = osal_mutex_lock_interruptible(&p_ctx->idx_set_lock);
+	if (rc) {
+		LOG(LOG_ERR, "[hw%d][slot%d]Error: access lock failed, rc: %d.", p_ctx->hw_id, p_ctx->slot_id, rc);
+		return;
+	}
 
 	if (is_idx_set_has_valid_item(&p_ctx->idx_set)) {
 		*p_idx_set = p_ctx->idx_set;
@@ -469,7 +553,12 @@ static void sbuf_mgr_get_latest_idx_set(struct sbuf_context *p_ctx, struct sbuf_
 	osal_mutex_unlock(&p_ctx->idx_set_lock);
 
 	if (wait) {
-		long time_out_in_jiffies = 2; /* Jiffies is dependant on HW, in x86 Ubuntu, it's 4 ms, 30 is 120ms. */
+#ifdef __linux__
+		long time_out_in_jiffies = 30; /* Jiffies is dependant on HW, in x86 Ubuntu, it's 4 ms, 30 is 120ms. */
+#endif
+#ifdef __QNX__
+		long time_out_in_jiffies = 2;
+#endif
 
 		/* Wait for the event */
 		LOG(LOG_DEBUG, "[hw%d][slot%d]Wait for data, timeout_in_jiffies: %ld, HZ: %d.", p_ctx->hw_id, p_ctx->slot_id, time_out_in_jiffies, HZ);
@@ -477,7 +566,11 @@ static void sbuf_mgr_get_latest_idx_set(struct sbuf_context *p_ctx, struct sbuf_
 		LOG(LOG_DEBUG, "[hw%d][slot%d]After timeout, rc: %d, is_idx_set_has_valid_item: %d.", p_ctx->hw_id, p_ctx->slot_id,
 		    rc, is_idx_set_has_valid_item(&p_ctx->idx_set));
 
-		osal_mutex_lock(&p_ctx->idx_set_lock);
+		rc = osal_mutex_lock_interruptible(&p_ctx->idx_set_lock);
+		if (rc) {
+			LOG(LOG_ERR, "[hw%d][slot%d]Error: 2nd access lock failed, rc: %d.", p_ctx->hw_id, p_ctx->slot_id, rc);
+			return;
+		}
 
 		*p_idx_set = p_ctx->idx_set;
 
@@ -589,9 +682,11 @@ static void sbuf_mgr_apply_new_param(struct sbuf_context *p_ctx, struct sbuf_idx
 			ACAMERA_FSM2FSMGR_PTR(p_ctx->p_fsm)
 				->AWB_fsm.p_high = p_sbuf_awb->p_high;
 			ACAMERA_FSM2FSMGR_PTR(p_ctx->p_fsm)->AWB_fsm.awb_ctrl_flag = p_sbuf_awb->awb_ctrl_flag;
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
 			ACAMERA_FSM2FSMGR_PTR(p_ctx->p_fsm)->AWB_fsm.ir_ratio_out_id = p_sbuf_awb->ir_ratio_out_id;
 			ACAMERA_FSM2FSMGR_PTR(p_ctx->p_fsm)->AWB_fsm.ir_ratio_sw_flag = p_sbuf_awb->ir_ratio_sw_flag;
-			memcpy(ACAMERA_FSM2FSMGR_PTR(p_ctx->p_fsm)->AWB_fsm.awb_reserved, p_sbuf_awb->awb_reserved, sizeof(uint32_t) * 8);
+			ACAMERA_FSM2FSMGR_PTR(p_ctx->p_fsm)->AWB_fsm.ir_ratio_ctrl = p_sbuf_awb->ir_ratio_ctrl;
+#endif
 			/* record awb param */
 			awb_p.rg_coef = p_sbuf_awb->awb_red_gain;
 			awb_p.bg_coef = p_sbuf_awb->awb_blue_gain;
@@ -905,6 +1000,7 @@ int sbuf_set_item(uint32_t hw_id, uint32_t slot_id, struct sbuf_item *item)
 	return sbuf_bfmgr_set_item(&(sbuf_contexts[hw_id][slot_id].sbuf_mgr), item);
 }
 
+#ifdef __QNX__
 static int sbuf_mmap_share(struct sbuf_context *p_ctx , uint64_t *share_handle, int32_t pid)
 {
 	int rc = 0;
@@ -930,6 +1026,8 @@ static int sbuf_mmap_share(struct sbuf_context *p_ctx , uint64_t *share_handle, 
 	return rc;
 	// LOG(LOG_INFO, "[hw%d][slot%d]mmap of %ld bytes OK.", p_ctx->hw_id, p_ctx->slot_id, user_buf_len);
 }
+#endif
+
 /**
  * @NO{S08E02C01}
  * @ASIL{B}
@@ -980,7 +1078,11 @@ static int sbuf_fops_open(struct inode *inode, struct file *f)
 
 	LOG(LOG_DEBUG, "[hw%d][slot%d]name: '%s' is found for opening.", p_ctx->hw_id, p_ctx->slot_id, p_ctx->dev_name);
 
-	osal_mutex_lock(&p_ctx->fops_lock);
+	rc = osal_mutex_lock_interruptible(&p_ctx->fops_lock);
+	if (rc) {
+		LOG(LOG_ERR, "[hw%d][slot%d]Access lock failed, rc: %d.", p_ctx->hw_id, p_ctx->slot_id, rc);
+		return rc;
+	}
 
 	if (p_ctx->dev_opened) {
 		// LOG(LOG_ERR, "[hw%d][slot%d]Open failed, already opened.", p_ctx->hw_id, p_ctx->slot_id);
@@ -1028,8 +1130,25 @@ static int sbuf_fops_release(struct inode *inode, struct file *f)
 
 	LOG(LOG_INFO, "[hw%d][slot%d]p_ctx: %pK, name: %s, minor_id: %d.", p_ctx->hw_id, p_ctx->slot_id, p_ctx, p_ctx->dev_name, p_ctx->dev_minor_id);
 
-	osal_mutex_lock(&p_ctx->fops_lock);
-
+	rc = osal_mutex_lock_interruptible(&p_ctx->fops_lock);
+	if (rc) {
+		LOG(LOG_ERR, "[hw%d][slot%d]Error: lock failed.", p_ctx->hw_id, p_ctx->slot_id);
+		return rc;
+	}
+#ifdef __linux__
+	if ((p_ctx->dev_opened) && (NULL != p_ctx->sbuf_mgr.sbuf_base)) {
+		p_ctx->dev_opened = 0;
+		f->private_data = NULL;
+		p_ctx->sbuf_mgr.sbuf_base->kf_info.cali_info.is_fetched = 0; // user-app will need this to
+		// read calibrations next time it runs
+		sbuf_mgr_reset(&p_ctx->sbuf_mgr);
+		LOG(LOG_DEBUG, "sbuf closed p_ctx: %pK, name: %s, slot_id: %d, minor_id: %d.",
+				p_ctx, p_ctx->dev_name, p_ctx->slot_id, p_ctx->dev_minor_id);
+	} else {
+		LOG(LOG_CRIT, "[hw%d][slot%d]Fatal error: wrong state dev_opened: %d.", p_ctx->hw_id, p_ctx->slot_id, p_ctx->dev_opened);
+		rc = -EINVAL;
+	}
+#elif defined(__QNX__)
 	if (p_ctx->dev_opened) {
 		p_ctx->dev_opened = 0;
 		f->private_data = NULL;
@@ -1047,10 +1166,11 @@ static int sbuf_fops_release(struct inode *inode, struct file *f)
 			p_ctx->dev_opened = 0;
 		rc = -EINVAL;
 	}
+#endif
 
 	osal_mutex_unlock(&p_ctx->fops_lock);
 
-	return rc;
+	return 0;
 }
 
 /**
@@ -1245,7 +1365,7 @@ static long sbuf_fops_ioctl(struct file *file, unsigned int cmd, unsigned long a
 	switch (cmd) {
 	case IOC_WAKE_UP_CTRL: {
 		p_ctx->algo_stop = 1;
-		osal_wake_up(&p_ctx->idx_set_wait_queue);
+		osal_wake_up_interruptible(&p_ctx->idx_set_wait_queue);
 		LOG(LOG_DEBUG, "[hw%d][slot%d]algo stop, wake up sbuf-thread.\n", p_ctx->hw_id, p_ctx->slot_id);
 	} break;
 	case IOC_CALIB_TOTAL_SIZE: {
@@ -1329,6 +1449,7 @@ static long sbuf_fops_ioctl(struct file *file, unsigned int cmd, unsigned long a
 		sbuf_set_perfor_info(p_ctx, (uint32_t)ISP_COMBINE_PERFOR_IRIDIX, &isp_iridix_perfor_info);
 
 	} break;
+#ifdef __QNX__
 	case IOC_ISP_MAP_SHARED: {
 		if (!arg) {
 			LOG(LOG_ERR, "[hw%d][slot%d] arg is null.", p_ctx->hw_id, p_ctx->slot_id);
@@ -1346,6 +1467,7 @@ static long sbuf_fops_ioctl(struct file *file, unsigned int cmd, unsigned long a
 			return -EFAULT;
 		}
 	} break;
+#endif
 	default:
 		ret = -EFAULT;
 		LOG(LOG_ERR, "[hw%d][slot%d] cmd[%d] is err.", p_ctx->hw_id, p_ctx->slot_id, cmd);
@@ -1367,7 +1489,370 @@ struct file_operations sbuf_mgr_fops = {
 	.compat_ioctl = sbuf_fops_ioctl,
 };
 
-int sbuf_register_chardev(struct sbuf_context *p_ctx)
+#ifdef HOBOT_MCU_CAMSYS
+int sbuf_mcu_open(uint32_t hw_id, uint32_t slot_id)
+{
+        int rc;
+        uint32_t i, j;
+        struct sbuf_context *p_ctx = NULL;
+        int minor = iminor(inode);
+        uint32_t context_number = FIRMWARE_SENSOR_NUMBER;
+
+        if (slot_id >= (uint32_t)ISP_SOC_SLOTS_MAX || hw_id >= FIRMWARE_SENSOR_NUMBER) {
+                LOG(LOG_ERR, "isp slot_id %d is invaild !\n", slot_id);
+                return -HB_VIO_ISP_ILLEGAL_PARAM;
+        }
+
+        p_ctx = &sbuf_contexts[hw_id][slot_id];
+
+	rc = osal_mutex_lock_interruptible(&p_ctx->fops_lock);
+	if (rc) {
+		LOG(LOG_ERR, "[hw%d][slot%d]Access lock failed, rc: %d.", p_ctx->hw_id, p_ctx->slot_id, rc);
+		return rc;
+	}
+
+        if (p_ctx->dev_opened) {
+                LOG(LOG_ERR, "[hw%d][slot%d]Open failed, already opened.", p_ctx->hw_id, p_ctx->slot_id);
+                rc = -EBUSY;
+        } else {
+                sbuf_mgr_init_sbuf(&p_ctx->sbuf_mgr);
+                system_memset(&p_ctx->idx_set, 0, sizeof(p_ctx->idx_set));
+
+                p_ctx->dev_opened = 1;
+                p_ctx->algo_stop = 0;
+                rc = 0;
+                LOG(LOG_DEBUG, "[hw%d][slot%d]Open succeed.", p_ctx->hw_id, p_ctx->slot_id);
+        }
+
+        osal_mutex_unlock(&p_ctx->fops_lock);
+
+        return rc;
+}
+
+/**
+ * @NO{S08E02C01}
+ * @ASIL{B}
+ * @brief: Close sbuf device node
+ *
+ * @param[in] *inode
+ * @param[in] *f
+ * @retval <0:Failure
+ * @retval =0:Success
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int sbuf_mcu_release(uint32_t hw_id, uint32_t slot_id)
+{
+        int rc = 0;
+        struct sbuf_context *p_ctx = NULL;
+
+        if (slot_id >= (uint32_t)ISP_SOC_SLOTS_MAX || hw_id >= FIRMWARE_SENSOR_NUMBER) {
+                LOG(LOG_ERR, "isp slot_id %d is invaild !\n", slot_id);
+                return -HB_VIO_ISP_ILLEGAL_PARAM;
+        }
+
+        p_ctx = &sbuf_contexts[hw_id][slot_id];
+
+	rc = osal_mutex_lock_interruptible(&p_ctx->fops_lock);
+	if (rc) {
+		LOG(LOG_ERR, "[hw%d][slot%d]Error: lock failed.", p_ctx->hw_id, p_ctx->slot_id);
+		return rc;
+	}
+
+        if (p_ctx->dev_opened) {
+                p_ctx->dev_opened = 0;
+                p_ctx->sbuf_mgr.sbuf_base->kf_info.cali_info.is_fetched = 0; // user-app will need this to
+                // read calibrations next time it runs
+                sbuf_mgr_reset(&p_ctx->sbuf_mgr);
+                LOG(LOG_DEBUG, "sbuf closed p_ctx: %pK, name: %s, slot_id: %d, minor_id: %d.",
+                                p_ctx, p_ctx->dev_name, p_ctx->slot_id, p_ctx->dev_minor_id);
+        } else {
+                LOG(LOG_CRIT, "[hw%d][slot%d]Fatal error: wrong state dev_opened: %d.", p_ctx->hw_id, p_ctx->slot_id, p_ctx->dev_opened);
+                rc = -EINVAL;
+        }
+
+        osal_mutex_unlock(&p_ctx->fops_lock);
+
+        return 0;
+}
+
+/**
+ * @NO{S08E02C01}
+ * @ASIL{B}
+ * @brief: Write data to sbuf device node
+ *
+ * @param[in] *file
+ * @param[in] *buf
+ * @param[in] count
+ * @param[in] *ppos
+ * @retval <0:Failure
+ * @retval =0:Success
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int sbuf_mcu_write(uint32_t hw_id, uint32_t slot_id, void *data, size_t count)
+{
+        int rc = 0;
+        struct sbuf_context *p_ctx = NULL;
+        struct sbuf_idx_set *idx_set = NULL;
+
+        if (slot_id >= (uint32_t)ISP_SOC_SLOTS_MAX || hw_id >= FIRMWARE_SENSOR_NUMBER || (data == (HB_VOID *)HB_NULL)) {
+                LOG(LOG_ERR, "isp slot_id %d is invaild !\n", slot_id);
+                return -HB_VIO_ISP_ILLEGAL_PARAM;
+        }
+
+        p_ctx = &sbuf_contexts[hw_id][slot_id];
+        idx_set = (struct sbuf_idx_set *)data;
+
+        LOG(LOG_DEBUG, "[hw%d][slot%d]write idx_set: %u(%u)-%u(%u)-%u(%u)-%u(%u)-%u(%u).",
+            p_ctx->hw_id, p_ctx->slot_id,
+            idx_set.ae_idx_valid, idx_set.ae_idx,
+            idx_set.awb_idx_valid, idx_set.awb_idx,
+            idx_set.af_idx_valid, idx_set.af_idx,
+            idx_set.gamma_idx_valid, idx_set.gamma_idx,
+            idx_set.iridix_idx_valid, idx_set.iridix_idx);
+
+        sbuf_mgr_apply_new_param(p_ctx, &idx_set);
+
+        return rc;
+}
+
+/**
+ * @NO{S08E02C01}
+ * @ASIL{B}
+ * @brief: Read data from sbuf device node
+ *
+ * @param[in] *file
+ * @param[in] *buf
+ * @param[in] count
+ * @param[in] *ppos
+ * @retval <0:Failure
+ * @retval =0:Success
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int sbuf_mcu_read(uint32_t hw_id, uint32_t slot_id, void *data, size_t count)
+{
+        int rc;
+        struct sbuf_idx_set idx_set;
+        struct sbuf_context *p_ctx = NULL;
+
+        if (slot_id >= (uint32_t)ISP_SOC_SLOTS_MAX || hw_id >= FIRMWARE_SENSOR_NUMBER || (data == (HB_VOID *)HB_NULL)) {
+                LOG(LOG_ERR, "isp slot_id %d is invaild !\n", slot_id);
+                return -HB_VIO_ISP_ILLEGAL_PARAM;
+        }
+
+        p_ctx = &sbuf_contexts[hw_id][slot_id];
+        idx_set = (struct sbuf_idx_set *)data;
+
+        if (sbuf_is_paused(p_ctx)) {
+                return -ENODATA;
+        }
+
+        if (!sbuf_is_ready_to_send_data(p_ctx)) {
+                LOG(LOG_ERR, "[hw%d][slot%d]Not ready to send data.", p_ctx->hw_id, p_ctx->slot_id);
+                return -ENODATA;
+        }
+
+        /* Get latest sbuf index set, it will wait if no data available. */
+        sbuf_mgr_get_latest_idx_set(p_ctx, &idx_set);
+
+        // 2nd Check because sbuf_mgr_get_latest_idx_set() will wait for data available.
+        if (!sbuf_is_ready_to_send_data(p_ctx)) {
+                // Recycle items to sbuf_mgr.
+                sbuf_recycle_idx_set(p_ctx, &idx_set);
+
+                LOG(LOG_ERR, "[hw%d][slot%d]Not ready to send data.", p_ctx->hw_id, p_ctx->slot_id);
+                return -ENODATA;
+        }
+
+        LOG(LOG_DEBUG, "[hw%d][slot%d]read idx_set: %u(%u)-%u(%u)-%u(%u)-%u(%u)-%u(%u).",
+            p_ctx->hw_id, p_ctx->slot_id,
+            idx_set.ae_idx_valid, idx_set.ae_idx,
+            idx_set.awb_idx_valid, idx_set.awb_idx,
+            idx_set.af_idx_valid, idx_set.af_idx,
+            idx_set.gamma_idx_valid, idx_set.gamma_idx,
+            idx_set.iridix_idx_valid, idx_set.iridix_idx);
+
+        /* Each time when user-FW read the data, we should keep kf_info updated. */
+        sbuf_update_kf_info(p_ctx);
+
+        return rc;
+}
+
+/**
+ * @NO{S08E02C01}
+ * @ASIL{B}
+ * @brief: Sbuf device node mmap ops
+ *
+ * @param[in] *file
+ * @param[in] cmd
+ * @param[in] arg
+ * @retval <0:Failure
+ * @retval =0:Success
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int sbuf_mcu_mmap(uint32_t hw_id, uint32_t slot_id, void *data, size_t count)
+{
+        unsigned long user_buf_len = count;
+        int rc;
+        struct sbuf_context *p_ctx = NULL;
+        struct sbuf_mgr *p_sbuf_mgr = NULL;
+
+        if (slot_id >= (uint32_t)ISP_SOC_SLOTS_MAX || hw_id >= FIRMWARE_SENSOR_NUMBER || (data == (HB_VOID *)HB_NULL)) {
+                LOG(LOG_ERR, "isp slot_id %d is invaild !\n", slot_id);
+                return -HB_VIO_ISP_ILLEGAL_PARAM;
+        }
+
+        p_ctx = &sbuf_contexts[hw_id][slot_id];
+        p_sbuf_mgr = &p_ctx->sbuf_mgr;
+
+        LOG(LOG_DEBUG, "[hw%d][slot%d]p_ctx: %pK, name: %s, minor_id: %d.", p_ctx->hw_id, p_ctx->slot_id, p_ctx, p_ctx->dev_name, p_ctx->dev_minor_id);
+
+        LOG(LOG_INFO, "[hw%d][slot%d]User app want to get %ld bytes.", p_ctx->hw_id, p_ctx->slot_id, user_buf_len);
+
+        /*
+        * The user_buf_len will be page aligned even if struct fw_sbuf is not
+        * page aligned. In this case, the size may be unmatched, but the
+        * delta should not exceed 1 page.
+        */
+        if ((user_buf_len != sizeof(struct fw_sbuf)) &&
+            (user_buf_len - sizeof(struct fw_sbuf) >= PAGE_SIZE)) {
+                LOG(LOG_ERR, "[hw%d][slot%d]Not matched buf size, User app size: %ld, kernel sbuf size: %zu.", p_ctx->hw_id, p_ctx->slot_id,
+                    user_buf_len,
+                    sizeof(struct fw_sbuf));
+                return -EINVAL;
+        }
+
+        if (!is_sbuf_inited(p_sbuf_mgr)) {
+                LOG(LOG_ERR, "[hw%d][slot%d]Error: sbuf is not initialized, can't map.", p_ctx->hw_id, p_ctx->slot_id);
+                return -ENOMEM;
+        }
+        /* Remap the kernel buffer into the user app address space. */
+        rc = remap_vmalloc_range(vma, (void *)p_sbuf_mgr->buf_used, vma->vm_pgoff);
+        if (rc < 0) {
+                LOG(LOG_ERR, "[hw%d][slot%d]remap of sbuf failed, return: %d.", p_ctx->hw_id, p_ctx->slot_id, rc);
+                return rc;
+        }
+
+        /* We initialize the kf_info values here so that it can be seen in user-FW. */
+        sbuf_update_kf_info(p_ctx);
+        sbuf_update_kf_algo_param(p_ctx);
+
+        LOG(LOG_INFO, "[hw%d][slot%d]mmap of %ld bytes OK.", p_ctx->hw_id, p_ctx->slot_id, user_buf_len);
+        return 0;
+}
+
+/**
+ * @NO{S08E02C01}
+ * @ASIL{B}
+ * @brief: Sbuf device node ioctl
+ *
+ * @param[in] *file
+ * @param[in] cmd
+ * @param[in] arg
+ * @retval <0:Failure
+ * @retval =0:Success
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+long sbuf_mcu_ioctl(uint32_t hw_id, uint32_t slot_id, unsigned int cmd, unsigned long *arg)
+{
+        long ret = 0;
+        struct sbuf_context *p_ctx = NULL;
+
+        if (slot_id >= (uint32_t)ISP_SOC_SLOTS_MAX || hw_id >= FIRMWARE_SENSOR_NUMBER) {
+                LOG(LOG_ERR, "isp slot_id %d is invaild !\n", slot_id);
+                return -HB_VIO_ISP_ILLEGAL_PARAM;
+        }
+
+        p_ctx = &sbuf_contexts[hw_id][slot_id];
+
+        switch (cmd) {
+        case IOC_WAKE_UP_CTRL: {
+                p_ctx->algo_stop = 1;
+                osal_wake_up_interruptible(&p_ctx->idx_set_wait_queue);
+                LOG(LOG_DEBUG, "[hw%d][slot%d]algo stop, wake up sbuf-thread.\n", p_ctx->hw_id, p_ctx->slot_id);
+        } break;
+        case IOC_CALIB_TOTAL_SIZE: {
+                if (!arg) {
+                        ret = -1;
+                }
+                uint32_t calib_total_size = CALIBRATION_TOTAL_SIZE;
+                arg = (void *)&calib_total_size;
+        } break;
+        case IOC_ISP_VERSION: {
+                if (!arg) {
+                        ret = -1;
+                }
+                struct vio_version_info isp_version;
+                ret = isp_get_version(&isp_version);
+                arg = (void *)&isp_version;
+        } break;
+        case IOC_ISP_COMBINE:{
+                if (!arg) {
+                        ret = -1;
+                }
+                isp_combine_t isp_combine_info;
+                sbuf_get_combine_info(p_ctx, &isp_combine_info);
+                arg = (void *)&isp_combine_info;
+        } break;
+        case IOC_ISP_SYNC_AE_INFO:{
+                if (!arg) {
+                        ret = -1;
+                }
+                isp_combine_perfor_t isp_ae_perfor_info;
+                sbuf_set_perfor_info(p_ctx, (uint32_t)ISP_COMBINE_PERFOR_AE, (isp_combine_perfor_t *)arg)
+
+        } break;
+        case IOC_ISP_SYNC_AWB_INFO:{
+                if (!arg) {
+                        ret = -1;
+                }
+                isp_combine_perfor_t isp_ae_perfor_info;
+                sbuf_set_perfor_info(p_ctx, (uint32_t)ISP_COMBINE_PERFOR_AWB, (isp_combine_perfor_t *)arg)
+
+        } break;
+        case IOC_ISP_SYNC_IRIDIX_INFO:{
+                if (!arg) {
+                        ret = -1;
+                }
+                isp_combine_perfor_t isp_ae_perfor_info;
+                sbuf_set_perfor_info(p_ctx, (uint32_t)ISP_COMBINE_PERFOR_IRIDIX, (isp_combine_perfor_t *)arg)
+
+        } break;
+        default:
+                ret = -1;
+                LOG(LOG_ERR, "[hw%d][slot%d] cmd[%d] is err.", p_ctx->hw_id, p_ctx->slot_id, cmd);
+                break;
+        }
+
+        return ret;
+}
+#endif
+
+static int sbuf_register_chardev(struct sbuf_context *p_ctx)
 {
 	int rc = 0;
 	//struct device *p_cdev = &g_sbuf_dev[p_ctx->slot_id].cdev;
@@ -1404,6 +1889,24 @@ void sbuf_config(sbuf_fsm_ptr_t p_fsm)
 
 	LOG(LOG_INFO, "[hw%d][slot%d]sbuf_update_calibration_data", hw_id, slot_id);
 }
+
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+void sbuf_reload(sbuf_fsm_ptr_t p_fsm)
+{
+	uint32_t slot_id = ACAMERA_FSM2ICTX_PTR(p_fsm)->slot_id;
+	uint32_t hw_id = (int)ACAMERA_FSM2ICTX_PTR(p_fsm)->hw_id;
+	struct sbuf_context *p_ctx = NULL;
+
+	p_ctx = &(sbuf_contexts[hw_id][slot_id]);
+	if (p_ctx->slot_id != slot_id) {
+		LOG(LOG_CRIT, "[hw%d][slot%d]Error: slot_id does not match, p_ctx slot_id: %d.", hw_id, slot_id, p_ctx->slot_id);
+		return;
+	}
+
+	sbuf_calibration_init(p_ctx);
+	LOG_PR_INFO("[hw%d][slot%d]sbuf_reload_calibration_data", hw_id, slot_id);
+}
+#endif
 
 void sbuf_fsm_init(sbuf_fsm_t *p_fsm)
 { // TODO: need to make the function able to be called multiple times (misc_register...).
@@ -1508,3 +2011,184 @@ void sbuf_deinit(sbuf_fsm_ptr_t p_fsm)
 
 	sbuf_mgr_free(&p_ctx->sbuf_mgr);
 }
+#ifdef __linux__
+int32_t sbuf_dev_init(uint32_t hw_id, uint32_t slot_id)
+{
+	int32_t rc;
+	dev_t devno;
+
+	system_memset(&sbuf_contexts[hw_id][slot_id], 0, sizeof(struct sbuf_context));
+	rc = snprintf(sbuf_contexts[hw_id][slot_id].dev_name, SBUF_DEV_NAME_LEN, SBUF_DEV_FORMAT, hw_id, slot_id);
+	if (rc > SBUF_DEV_NAME_LEN) {
+		LOG(LOG_ERR, "[hw%d][slot%d]Error: snprintf is failed, ret: %d.", hw_id, slot_id, rc);
+	}
+
+	// alloc cdev
+	if (g_sbuf_channel_major == 0) {
+		rc = alloc_chrdev_region(&devno, 0, ISP_IP_MAX * FIRMWARE_SENSOR_NUMBER, SBUF_CHANNEL_NAME);
+		if (rc) {
+			LOG(LOG_ERR, "[hw%d][slot%d]Error: alloc_chrdev_region is failed, ret: %d.", hw_id, slot_id, rc);
+			return rc;
+		}
+		g_sbuf_channel_major = MAJOR(devno);
+	}
+
+	devno = MKDEV(g_sbuf_channel_major, (slot_id + (hw_id * FIRMWARE_SENSOR_NUMBER)));
+	sbuf_contexts[hw_id][slot_id].devno = devno;
+	// init cdev
+	cdev_init(&sbuf_contexts[hw_id][slot_id].ctrl_dev, &sbuf_mgr_fops);
+	sbuf_contexts[hw_id][slot_id].ctrl_dev.owner = THIS_MODULE;
+
+	// add cdev
+	rc = cdev_add(&sbuf_contexts[hw_id][slot_id].ctrl_dev, devno, 1);
+	if (rc) {
+		LOG(LOG_ERR, "[hw%d][slot%d]Error: register ISP sbuf device failed, ret: %d.", hw_id, slot_id, rc);
+		goto failed_add_cdev;
+	}
+
+	if (!g_sbuf_channel_class) {
+		g_sbuf_channel_class = class_create(THIS_MODULE, SBUF_CHANNEL_NAME);
+		if (IS_ERR(g_sbuf_channel_class)) {
+			rc = PTR_ERR(g_sbuf_channel_class);
+			LOG(LOG_ERR, "[hw%d][slot%d]Error: alloc class is failed, ret: %d.", hw_id, slot_id, rc);
+			g_sbuf_channel_class = NULL;
+			goto failed_create_dev;
+		}
+	}
+
+	sbuf_contexts[hw_id][slot_id].dev = device_create(g_sbuf_channel_class, NULL, devno,
+							  NULL, sbuf_contexts[hw_id][slot_id].dev_name);
+	if (IS_ERR(sbuf_contexts[hw_id][slot_id].dev)) {
+		rc = PTR_ERR(sbuf_contexts[hw_id][slot_id].dev);
+		LOG(LOG_ERR, "[hw%d][slot%d]Error: register ISP sbuf device failed, ret: %d.", hw_id, slot_id, rc);
+		sbuf_contexts[hw_id][slot_id].dev = NULL;
+		goto failed_create_class;
+	}
+
+	sbuf_contexts[hw_id][slot_id].dev_minor_id = slot_id + (hw_id * FIRMWARE_SENSOR_NUMBER);
+
+	sbuf_contexts[hw_id][slot_id].dev_inited = 1;
+	g_sbuf_channel_num++;
+
+	LOG_PR_INFO("[hw%d][slot%d]sbuf_dev_init sbuf_context(%s) init OK.", hw_id, slot_id, sbuf_contexts[hw_id][slot_id].dev_name);
+
+	return 0;
+
+failed_create_class:
+	if (g_sbuf_channel_num == 0) {
+		if (g_sbuf_channel_class) {
+			class_destroy(g_sbuf_channel_class);
+			g_sbuf_channel_class = NULL;
+		}
+	}
+failed_create_dev:
+	cdev_del(&sbuf_contexts[hw_id][slot_id].ctrl_dev);
+failed_add_cdev:
+	if (g_sbuf_channel_num == 0) {
+		if (g_sbuf_channel_major) {
+			unregister_chrdev_region(MKDEV(g_sbuf_channel_major, 0), FIRMWARE_SENSOR_NUMBER);
+		}
+	}
+	LOG(LOG_ERR, "[hw%d][slot%d]sbuf_context(%s) init failed.", hw_id, slot_id, sbuf_contexts[hw_id][slot_id].dev_name);
+
+	return rc;
+}
+
+void sbuf_dev_deinit(uint32_t hw_id, uint32_t slot_id)
+{
+	uint32_t context_number = FIRMWARE_SENSOR_NUMBER;
+
+	if (slot_id >= context_number) {
+		LOG(LOG_CRIT, "[hw%d][slot%d]Fatal error: Invalid FW context ID max is: %d.", hw_id, slot_id, context_number - 1);
+		return;
+	}
+
+	LOG_PR_INFO("[hw%d][slot%d]sbuf_dev_deinit sbuf_context(%s) status(%d) deinit start.",
+		hw_id, slot_id, sbuf_contexts[hw_id][slot_id].dev_name, sbuf_contexts[hw_id][slot_id].dev_inited);
+	if (sbuf_contexts[hw_id][slot_id].dev_inited) {
+		device_destroy(g_sbuf_channel_class, MKDEV(g_sbuf_channel_major, (slot_id + (hw_id * FIRMWARE_SENSOR_NUMBER))));
+		cdev_del(&sbuf_contexts[hw_id][slot_id].ctrl_dev);
+		sbuf_contexts[hw_id][slot_id].dev_inited = 0;
+		g_sbuf_channel_num--;
+		LOG_PR_INFO("[hw%d][slot%d]sbuf_dev_deinit	unregister_chrdev_region.g_sbuf_channel_num = %d", hw_id, slot_id, g_sbuf_channel_num);
+		if (g_sbuf_channel_num == 0) {
+			if (g_sbuf_channel_major) {
+				LOG_PR_INFO("[hw%d][slot%d]sbuf_dev_deinit	unregister_chrdev_region", hw_id, slot_id);
+				unregister_chrdev_region(MKDEV(g_sbuf_channel_major, 0), FIRMWARE_SENSOR_NUMBER);
+			}
+			if (g_sbuf_channel_class) {
+				LOG_PR_INFO("[hw%d][slot%d]sbuf_dev_deinit	class_destroy", hw_id, slot_id);
+				class_destroy(g_sbuf_channel_class);
+				g_sbuf_channel_class = NULL;
+			}
+		}
+		LOG_PR_INFO("[hw%d][slot%d]Deinit dev: %s, devno: %d.",
+		    hw_id, slot_id,
+		    sbuf_contexts[hw_id][slot_id].dev_name,
+		    sbuf_contexts[hw_id][slot_id].devno);
+	} else {
+		LOG(LOG_WARNING, "[hw%d][slot%d]dev not inited, do nothing.", hw_id, slot_id);
+	}
+}
+#endif
+#ifdef __QNX__
+int32_t sbuf_dev_init(uint32_t hw_id, uint32_t slot_id)
+{
+        int32_t rc;
+        dev_t devno;
+
+        system_memset(&sbuf_contexts[hw_id][slot_id], 0, sizeof(struct sbuf_context));
+        rc = snprintf(sbuf_contexts[hw_id][slot_id].dev_name, SBUF_DEV_NAME_LEN, SBUF_DEV_FORMAT, hw_id, slot_id);
+        if (rc > SBUF_DEV_NAME_LEN) {
+                LOG(LOG_ERR, "[hw%d][slot%d]Error: snprintf is failed, ret: %d.", hw_id, slot_id, rc);
+        }
+
+        devno = MKDEV(g_sbuf_channel_major, (slot_id + (hw_id * FIRMWARE_SENSOR_NUMBER)));
+
+        sbuf_contexts[hw_id][slot_id].devno = devno;
+        sbuf_contexts[hw_id][slot_id].dev_minor_id = slot_id + (hw_id * FIRMWARE_SENSOR_NUMBER);
+
+        sbuf_contexts[hw_id][slot_id].ctrl_dev.io_size = PAGE_SIZE;
+        sbuf_contexts[hw_id][slot_id].ctrl_dev.pool_attr.hi_water = 2U;
+        rc = qnx_drv_register_ops_unlocked(&sbuf_contexts[hw_id][slot_id].ctrl_dev, sbuf_contexts[hw_id][slot_id].dev_name, devno, &sbuf_mgr_fops);
+        if (rc < 0) {
+                LOG(LOG_ERR, "[hw%d][slot%d]Error: register ISP sbuf device failed, ret: %d.", hw_id, slot_id, rc);
+                return rc;
+        }
+
+        sbuf_contexts[hw_id][slot_id].dev_inited = 1;
+        g_sbuf_channel_num++;
+
+        LOG_PR_INFO("[hw%d][slot%d]sbuf_dev_init sbuf_context(%s) init OK.\n", hw_id, slot_id, sbuf_contexts[hw_id][slot_id].dev_name);
+
+        return 0;
+}
+
+void sbuf_dev_deinit(uint32_t hw_id, uint32_t slot_id)
+{
+        uint32_t context_number = FIRMWARE_SENSOR_NUMBER;
+
+        if (slot_id >= context_number) {
+                LOG(LOG_CRIT, "[hw%d][slot%d]Fatal error: Invalid FW context ID max is: %d.", hw_id, slot_id, context_number - 1);
+                return;
+        }
+
+        LOG_PR_INFO("[hw%d][slot%d]sbuf_dev_deinit sbuf_context(%s) status(%d) deinit start.",
+                hw_id, slot_id, sbuf_contexts[hw_id][slot_id].dev_name, sbuf_contexts[hw_id][slot_id].dev_inited);
+        if (sbuf_contexts[hw_id][slot_id].dev_inited) {
+                qnx_drv_unregister(&sbuf_contexts[hw_id][slot_id].ctrl_dev);
+                sbuf_contexts[hw_id][slot_id].dev_inited = 0;
+                g_sbuf_channel_num--;
+                LOG_PR_INFO("[hw%d][slot%d]sbuf_dev_deinit      unregister_chrdev_region.g_sbuf_channel_num = %d", hw_id, slot_id, g_sbuf_channel_num);
+                if (g_sbuf_channel_num == 0) {
+                        /* release something */
+                }
+                LOG_PR_INFO("[hw%d][slot%d]Deinit dev: %s, devno: %d.",
+                    hw_id, slot_id,
+                    sbuf_contexts[hw_id][slot_id].dev_name,
+                    sbuf_contexts[hw_id][slot_id].devno);
+        } else {
+                LOG(LOG_WARNING, "[hw%d][slot%d]dev not inited, do nothing.", hw_id, slot_id);
+        }
+}
+#endif

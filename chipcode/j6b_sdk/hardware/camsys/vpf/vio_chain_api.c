@@ -517,6 +517,9 @@ u32 vio_check_drop_info(u32 flow_id, u32 frame_id)
 	if (flow_id == INVALID_FLOW_ID || frame_id == 0u)
 		return drop_flag;
 
+	if (frame_id == INVALID_FRAME_ID)
+		return 1u;
+
 	vchain = vio_get_chain(flow_id);
 	if (vchain == NULL) {
 		vio_warn("S%d %s: chain not work\n", flow_id, __func__);
@@ -580,8 +583,10 @@ void vio_set_drop_info(u32 flow_id, u32 frame_id)
 		return;
 	}
 
-	if (frame_id == 0xffffffffu) {
+	if (frame_id == INVALID_FRAME_ID) {
 		vio_get_frame_id_by_flowid(flow_id, &frameid);
+		if (frameid.frame_id == INVALID_FRAME_ID)
+			return;
 		frame_id = frameid.frame_id;
 	}
 
@@ -598,7 +603,7 @@ void vio_set_drop_info(u32 flow_id, u32 frame_id)
 	}
 
 	if (drop_mgr->last_drop_frameid < drop_mgr->drop_frameid[next_index])
-		vio_warn("%s: drop pool is overflow, drop frame id %d\n", __func__,
+		vio_dbg("%s: drop pool is overflow, drop frame id %d\n", __func__,
             drop_mgr->drop_frameid[next_index]);
 
 	if (drop_mgr->drop_frameid[cur_index] < frame_id) {
@@ -640,7 +645,7 @@ void *vio_get_metadata(u32 flow_id, u32 frame_id)
 	struct vio_metadata_mgr *meta_mgr;
 	struct vio_chain *vchain;
 
-	if (flow_id == INVALID_FLOW_ID)
+	if (flow_id == INVALID_FLOW_ID || frame_id == INVALID_FRAME_ID)
 		return NULL;
 
 	vchain = vio_get_chain(flow_id);

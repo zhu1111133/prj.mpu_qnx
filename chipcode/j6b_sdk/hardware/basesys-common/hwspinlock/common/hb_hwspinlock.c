@@ -11,12 +11,15 @@
  * @ASIL{B}
  */
 
+#ifdef __QNX__
+#include "hwspinlock_qnx.h"
+#else
 #include "hwspinlock_os.h"
+#endif
 #include "hb_hwspinlock.h"
 
 /*error code*/
 #define HWSPINLOCK_ERR		(-1)/**< hwspinlock error code*/
-#define HWSPINLOCK_TIMEOUT	(-2)/**< hwspinlock error code*/
 
 /*status code*/
 #define HWLOCK_IS_ERR		(-1)/**< error satus*/
@@ -38,55 +41,6 @@ struct spinlock_info {
 /*store the key value(callkey or returnkey) of holding the lock*/
 static struct spinlock_info spinlock_taken[NUM_HWLOCK_TOTAL];
 
-#if defined __QNX__
-static struct spinlock_base_info {
-	void *pa_base; /**< reg base pa */
-	void *va_base; /**< reg base va */
-} base_info[3] = {
-	{(void *)BPU_INS0_BASE},
-	{(void *)CPU_INS0_BASE},
-	{(void *)CPU_INS1_BASE},
-};
-
-__attribute__ ((constructor))
-static void hw_hwlock_base_init()
-{
-	for (int i = 0; i < sizeof(base_info)/sizeof(base_info[0]); i++) {
-		base_info[i].va_base = osal_iomap((uint64_t)base_info[i].pa_base, 0x10000);
-		hwlock_dbg("iomap [%d] pa:%#lx va:%#lx\n", i, base_info[i].pa_base, base_info[i].va_base);
-	}
-}
-
-__attribute__ ((destructor))
-static void hw_hwlock_base_uninit()
-{
-	for (int i = 0; i < sizeof(base_info)/sizeof(base_info[0]); i++) {
-		osal_iounmap(base_info[i].va_base);
-	}
-}
-
-static void* hw_get_hwlock_base(uint32_t lock_id)
-{
-	void *va_base = NULL;
-	void *lock_id_va_base = NULL;
-
-	if ((lock_id >= BPU_INS0_BASE_ID) &&
-	    (lock_id < BPU_INS0_BASE_ID + NUM_HWLOCK_BPU_INS0)) {
-		lock_id_va_base = base_info[0].va_base + (lock_id - BPU_INS0_BASE_ID) * SINGLE_LOCK_SIZE;
-	} else if ((lock_id >= CPU_INS0_BASE_ID) &&
-		   (lock_id < CPU_INS0_BASE_ID + NUM_HWLOCK_CPU_INS0)) {
-		lock_id_va_base = base_info[1].va_base + (lock_id - CPU_INS0_BASE_ID) * SINGLE_LOCK_SIZE;
-	} else if ((lock_id >= CPU_INS1_BASE_ID) &&
-		   (lock_id < CPU_INS1_BASE_ID + NUM_HWLOCK_CPU_INS1)) {
-		lock_id_va_base = base_info[2].va_base + (lock_id - CPU_INS1_BASE_ID) * SINGLE_LOCK_SIZE;
-	}
-	hwlock_dbg("lock_id[%d] va_base:%#x lock_id_va_base:%#x\n",
-		   lock_id, va_base, lock_id_va_base);
-
-	return lock_id_va_base;
-}
-#endif
-
 int32_t hb_hwspinlock_lock(uint32_t lock_id, uint32_t timeout, uint32_t flags)
 {
 	uint32_t key_value, call_value;
@@ -100,15 +54,25 @@ int32_t hb_hwspinlock_lock(uint32_t lock_id, uint32_t timeout, uint32_t flags)
 
 		return HWSPINLOCK_ERR;
 	}
+#ifdef __QNX__
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	current_lock_base = (uint8_t *)hw_get_hwlock_base_qnx(lock_id);
+#else
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	current_lock_base = (uint8_t *)hw_get_hwlock_base(lock_id);
+#endif
 	if (current_lock_base == NULL) {
 		hwlock_err("lock_id[%d] out of range\n", lock_id);
 
 		return HWSPINLOCK_ERR;
 	}
+#ifdef __QNX__
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	if (os_check_lockbase(current_lock_base) < 0) {
+#else
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	if (os_check_lockbase((uint32_t)current_lock_base) < 0) {
+#endif
 		hwlock_err("lock_id[%d] base out of range\n", lock_id);
 		return HWSPINLOCK_ERR;
 	}
@@ -132,8 +96,8 @@ int32_t hb_hwspinlock_lock(uint32_t lock_id, uint32_t timeout, uint32_t flags)
 
 	(void)os_preemption_disble();
 	spinlock_taken[lock_taken_id].irq_flag = os_interrupt_save();
-	if (spinlock_taken[lock_taken_id].err_flag != HWLOCK_IS_OK /*||
-	    spinlock_taken[lock_taken_id].taken_call_value != 0U*/) {
+	if (spinlock_taken[lock_taken_id].err_flag != HWLOCK_IS_OK ||
+	    spinlock_taken[lock_taken_id].taken_call_value != 0U) {
 		hwlock_err("lock_id[%d] has been taken or error, err_flag: %d, key: %d\n",
 			lock_id, spinlock_taken[lock_taken_id].err_flag,
 			spinlock_taken[lock_taken_id].taken_call_value);
@@ -166,9 +130,8 @@ int32_t hb_hwspinlock_lock(uint32_t lock_id, uint32_t timeout, uint32_t flags)
 				(void)os_swlock_unlock(&spinlock_taken[lock_taken_id].swlock);
 			hwlock_err("lock_id[%d] timeout: %d, count: %d key_value:%d call_value:%d\n",
 				lock_id, timeout, count, key_value, call_value);
-			(void)hb_hwspinlock_reset(lock_id);
 
-			return HWSPINLOCK_TIMEOUT;
+			return HWSPINLOCK_ERR;
 		}
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 		call_value = os_read_register(current_lock_base + CALLKEY_OFFSET);
@@ -186,8 +149,14 @@ int32_t hb_hwspinlock_unlock(uint32_t lock_id)
 	uint8_t *current_lock_base;
 	uint32_t lock_taken_id = 0;
 	uint32_t call_value;
+
+#ifdef __QNX__
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	current_lock_base = (uint8_t *)hw_get_hwlock_base_qnx(lock_id);
+#else
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	current_lock_base = (uint8_t *)hw_get_hwlock_base(lock_id);
+#endif
 	if (current_lock_base == NULL) {
 		hwlock_err("lock_id[%d] is invalid\n", lock_id);
 
@@ -297,8 +266,14 @@ int32_t hb_hwspinlock_reset(uint32_t lock_id)
 	uint32_t key_value, call_value;
 	uint32_t lock_taken_id = 0;
 	uint8_t *current_lock_base = NULL;
+
+#ifdef __QNX__
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	current_lock_base = (uint8_t *)hw_get_hwlock_base_qnx(lock_id);
+#else
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	current_lock_base = (uint8_t *)hw_get_hwlock_base(lock_id);
+#endif
 	if (current_lock_base == NULL) {
 		hwlock_err("lock_id[%d] out of range\n", lock_id);
 		return HWSPINLOCK_ERR;

@@ -72,6 +72,7 @@ static long pinctrl_fops_ioctl(struct file *file, unsigned int cmd, unsigned lon
     struct pinctrl_state *state_p;
     pinctrl_packet_t pinctrl_packet_p;
     struct device *dev;
+       uint32_t gpio;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
     dev = (struct device *)osal_malloc(sizeof(struct device));
     if (dev == NULL) {
@@ -130,12 +131,42 @@ static long pinctrl_fops_ioctl(struct file *file, unsigned int cmd, unsigned lon
             }
             osal_pr_info("Successfully selected pinctrl state %s\n", pinctrl_packet_p.state);
 	        break;
-	default:
-		osal_pr_err("cmd[%d] is err.", cmd);
-        //coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
-        free(dev);
-        dev = NULL;
-		break;
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+        //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+		case DCMD_GPIO_PINCTRL_REQ:
+			ret = (long)osal_copy_from_app(&gpio, user_ptr, sizeof(uint32_t));
+			if (ret) {
+				ret = -EFAULT;
+				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+				goto err_dev;
+			}
+			ret = pinctrl_gpio_request(gpio);
+			if (ret) {
+				ret = -EFAULT;
+				osal_pr_err("Failed to request gpio pinctrl\n");
+				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+				goto err_dev;
+			}
+			break;
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+        //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+		case DCMD_GPIO_PINCTRL_FREE:
+			ret = (long)osal_copy_from_app(&gpio, user_ptr, sizeof(uint32_t));
+			if (ret) {
+				ret = -EFAULT;
+				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+				goto err_dev;
+			}
+			pinctrl_gpio_free(gpio);
+			break;
+		default:
+			osal_pr_err("cmd[%d] is err.", cmd);
+			//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+			free(dev);
+			dev = NULL;
+			break;
 	}
     return 0;
 

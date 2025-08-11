@@ -41,7 +41,8 @@ static struct vio_version_info g_ynr_version = { .major = 1, .minor = 2 };
 
 /* YNR device structure */
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason  SYSSW_V_8.9_02
-static struct hobot_ynr_dev *g_ynr_dev = NULL;
+//coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason  SYSSW_V_11.9_01
+static struct hobot_ynr_dev *g_ynr_dev[YNR_MAX_HW_ID] = {NULL};
 
 /**
  * @NO{S09E01C01}
@@ -56,7 +57,10 @@ static struct hobot_ynr_dev *g_ynr_dev = NULL;
  * @design
  */
 struct hobot_ynr_dev* get_ynr_private_dev(u32 hw_id) {
-	return g_ynr_dev;
+	if (hw_id >= YNR_MAX_HW_ID)
+		return NULL;
+
+	return g_ynr_dev[hw_id];
 }
 
 /**
@@ -225,8 +229,8 @@ static irqreturn_t hobot_ynr_isr(int32_t irq, void *data)
 	int_status = ynr_hw_get_irq_status(ynr->base_reg);
 	if (int_status == 0u)
 		vio_send_irq_missmatch_error(YNR_MODULE, ynr->hw_id);
-	ynr_handle_interrupt(ynr, int_status);
 	ynr_hw_clear_irq_status(ynr->base_reg, int_status);
+	ynr_handle_interrupt(ynr, int_status);
 	ynr_dbg("int_status = %#x\n", int_status);
 	return IRQ_HANDLED;
 }
@@ -583,7 +587,11 @@ int32_t hobot_ynr_stl_register(struct hobot_ynr_stl *stl)
 		ynr_err("stl pointer is null\n");
 		return -1;
 	}
-	ynr = get_ynr_private_dev(1);
+	ynr = get_ynr_private_dev(stl->hw_id);
+	if (ynr == NULL) {
+		ynr_err("ynr[%d] pointer is null\n", stl->hw_id);
+		return -1;
+	}
 	ynr->stl = stl;
 	stl->base_reg = ynr->base_reg;
 	stl->hobot_ynr_clk_enable = hobot_ynr_clk_enable;
@@ -608,6 +616,7 @@ EXPORT_SYMBOL(hobot_ynr_stl_register);
  */
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void hobot_ynr_stl_unregister(struct hobot_ynr_stl *stl)
 {
 	struct hobot_ynr_dev* ynr;
@@ -615,7 +624,11 @@ void hobot_ynr_stl_unregister(struct hobot_ynr_stl *stl)
 		ynr_err("stl pointer is null");
 		return;
 	}
-	ynr = get_ynr_private_dev(1);
+	ynr = get_ynr_private_dev(stl->hw_id);
+	if (ynr == NULL) {
+		ynr_err("ynr[%d] pointer is null\n", stl->hw_id);
+		return;
+	}
 	ynr->stl = NULL;
 	stl->base_reg = NULL;
 	stl->ynr = NULL;
@@ -790,6 +803,7 @@ static int32_t hobot_ynr_device_node_init(struct hobot_ynr_dev *ynr)
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
+//coverity[misra_c_2012_rule_22_1_violation:SUPPRESS], ## violation reason  SYSSW_V_22.1_01
 static int32_t hobot_ynr_probe(struct platform_device *pdev)
 {
 	int32_t ret = 0;
@@ -810,11 +824,12 @@ static int32_t hobot_ynr_probe(struct platform_device *pdev)
 		return -ENOMEM;
 	}
 	ynr->pdev = pdev;
-	g_ynr_dev = ynr;
+
 
 	mem_res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	if (mem_res == NULL) {
-		ynr_err("%s Failed to get io memory region(%pK)", __func__, mem_res);
+		ynr_err("%s Failed to get io memory region", __func__);
+		osal_kfree(ynr);
 		return -EBUSY;
 	}
 
@@ -823,23 +838,9 @@ static int32_t hobot_ynr_probe(struct platform_device *pdev)
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason  SYSSW_V_11.6_02
 	ynr->base_reg = (void __iomem *)mmap_device_io(resource_size(mem_res), mem_res->start);
 	if (ynr->base_reg == NULL) {
-		ynr_err("%s Failed to remap io region(%pK)", __func__, ynr->base_reg);
+		ynr_err("%s Failed to remap io region", __func__);
 		return -ENOMEM;
 	}
-
-	dnode = dev->of_node;
-	ret = of_property_read_u32(dnode, "id", &ynr->hw_id);
-	if (ret < 0)
-		ynr_err("id read is fail(%d)", ret);
-
-	ret = hobot_ynr_device_node_init(ynr);
-	if (ret < 0) {
-		ynr_err("%s Failed to init ynr node", __func__);
-		return ret;
-	}
-
-	vio_reset_control(YNR_MODULE, ynr->hw_id, "ynr_pa");
-	vio_reset_control(YNR_MODULE, ynr->hw_id, "ynr_pix");
 
 	/* Get IRQ SPI number */
 	ynr->irq = platform_get_irq(pdev, 0);
@@ -856,6 +857,22 @@ static int32_t hobot_ynr_probe(struct platform_device *pdev)
 	}
 	osal_disable_irq((uint32_t)ynr->irq);
 
+	dnode = dev->of_node;
+	ret = of_property_read_u32(dnode, "id", &ynr->hw_id);
+	if (ret < 0 || ynr->hw_id >= YNR_MAX_HW_ID) {
+		dev_err(dev, "id read is fail(%d), hw_id = %d", ret, ynr->hw_id);
+		return ret;
+	}
+	ynr->hw_id = vio_get_alias_id(ynr->hw_id);
+
+	ret = hobot_ynr_device_node_init(ynr);
+	if (ret < 0) {
+		ynr_err("%s Failed to init ynr node", __func__);
+		return ret;
+	}
+
+	vio_reset_control(YNR_MODULE, ynr->hw_id, "ynr_pa");
+	vio_reset_control(YNR_MODULE, ynr->hw_id, "ynr_pix");
 	ret = sysfs_create_group(&dev->kobj, &ynr_attr_group);
 	if (ret < 0) {
 		ynr_err("%s: create debugfs failed (%d)\n", __func__, ret);
@@ -866,11 +883,12 @@ static int32_t hobot_ynr_probe(struct platform_device *pdev)
 	}
 	platform_set_drvdata(pdev, (void *)ynr);
 	osal_spin_init(&ynr->shared_slock);
+	osal_spin_init(&ynr->slock);
 	osal_mutex_init(&ynr->mlock);
 	osal_mutex_init(&ynr->mlock_map);
 	osal_atomic_set(&ynr->open_cnt, 0);
 	vio_register_callback_ops(&cb_ynr_interface, YNR_MODULE, COPS_0);
-
+	g_ynr_dev[ynr->hw_id] = ynr;
 	vio_info("%s ynr probe successfully", __func__);
 	return ret;
 }
@@ -911,6 +929,7 @@ static int32_t hobot_ynr_remove(struct platform_device *pdev)
 		vio_unregister_device_node(&ynr->vps_device[2]);
 		devm_free_irq(dev, (u32)ynr->irq, (void *)ynr);
 		platform_set_drvdata(pdev, NULL);
+		g_ynr_dev[ynr->hw_id] = NULL;
 		vio_info("%s ynr removed successfully", __func__);
 		return 0;
 	}

@@ -37,10 +37,11 @@ void AWB_fsm_clear(AWB_fsm_t *p_fsm)
 	p_fsm->switch_light_source_detect_frames_quantity = AWB_DLS_SWITCH_LIGHT_SOURCE_DETECT_FRAMES_QUANTITY;
 	p_fsm->switch_light_source_change_frames_quantity = AWB_DLS_SWITCH_LIGHT_SOURCE_CHANGE_FRAMES_QUANTITY;
 	p_fsm->awb_ctrl_flag = 0;
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	p_fsm->ir_ratio_in_id = 0;
 	p_fsm->ir_ratio_out_id = 0;
 	p_fsm->ir_ratio_sw_flag = 0;
-	memset(p_fsm->awb_reserved, 0, sizeof(uint32_t) * 8);
+#endif
 }
 
 void AWB_request_interrupt(AWB_fsm_ptr_t p_fsm, system_fw_interrupt_mask_t mask)

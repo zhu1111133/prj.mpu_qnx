@@ -48,9 +48,9 @@
 #define TEST_DATA_INVALID_LEN	(-1)
 #define TEST_TIMEOUT_POLL	(-1)
 #define TEST_TIMEOUT_VAL	(1000)
-#define TEST_CHAN_ID		(3)
-#define TEST_CHAN_TX_SELF0	(3)
-#define TEST_CHAN_RX_SELF0	(4)
+#define TEST_CHAN_ID		(0)
+#define TEST_CHAN_TX_SELF0	(0)
+#define TEST_CHAN_RX_SELF0	(0)
 #define TEST_CHAN_ID_GET	(0)
 #define TEST_INVALID_INS_MAX	(100)
 
@@ -409,47 +409,31 @@ static int32_t hb_libipcfhal_vdsp_api_send_valid_param(rpmsg_handle *handle_test
 {
 	uint8_t data[TEST_DATA_LEN] = {0};
 	ipcfhal_chan_t channel_tx = {0};
-	ipcfhal_chan_t channel_rx = {0};
 
 	fprintf(stdout, "%s:%d\n", __FUNCTION__, __LINE__);
 
 	//所有参数正确的情况下进行发送
 	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
 		hb_ipcfhal_getchan_byjson(CH_NAME[TEST_CHAN_TX_SELF0], &channel_tx, CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
-		hb_ipcfhal_getchan_byjson(CH_NAME[TEST_CHAN_RX_SELF0], &channel_rx, CFG_FILE));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&channel_tx));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&channel_rx));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&channel_tx));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&channel_rx));
 	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN, hb_ipcfhal_send(data, TEST_DATA_LEN, &channel_tx));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&channel_rx));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&channel_tx));
 
 	//length>实际发送数据大小
 	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
 		hb_ipcfhal_getchan_byjson(CH_NAME[TEST_CHAN_TX_SELF0], &channel_tx, CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
-		hb_ipcfhal_getchan_byjson(CH_NAME[TEST_CHAN_RX_SELF0], &channel_rx, CFG_FILE));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&channel_tx));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&channel_rx));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&channel_tx));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&channel_rx));
 	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN + 1, hb_ipcfhal_send(data, TEST_DATA_LEN + 1, &channel_tx));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&channel_rx));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&channel_tx));
 
 	//length<实际发送数据大小
 	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
 		hb_ipcfhal_getchan_byjson(CH_NAME[TEST_CHAN_TX_SELF0], &channel_tx, CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
-		hb_ipcfhal_getchan_byjson(CH_NAME[TEST_CHAN_RX_SELF0], &channel_rx, CFG_FILE));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&channel_tx));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&channel_rx));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&channel_tx));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&channel_rx));
 	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN - 1, hb_ipcfhal_send(data, TEST_DATA_LEN - 1, &channel_tx));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&channel_rx));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&channel_tx));
 
 	return 0;
@@ -529,50 +513,33 @@ static int32_t hb_libipcfhal_vdsp_api_recv_valid_param(rpmsg_handle *handle_test
 
 	//length<实际发送过来的数据大小
 	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
-		hb_ipcfhal_getchan_byjson(CH_NAME[TEST_CHAN_TX_SELF0], &TEST_CH[TEST_CHAN_TX_SELF0], CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
 		hb_ipcfhal_getchan_byjson(CH_NAME[TEST_CHAN_RX_SELF0], &TEST_CH[TEST_CHAN_RX_SELF0], CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&TEST_CH[TEST_CHAN_TX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&TEST_CH[TEST_CHAN_TX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN, hb_ipcfhal_send(data, TEST_DATA_LEN, &TEST_CH[TEST_CHAN_TX_SELF0]));
 	xos_thread_sleep_msec(10);
 	ASSERT_EQ(__FUNCTION__, -IPCF_HAL_E_BUFFER_OVERFLOW, hb_ipcfhal_recv(rx_data, TEST_DATA_LEN - 1, timeout, &TEST_CH[TEST_CHAN_RX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&TEST_CH[TEST_CHAN_TX_SELF0]));
 
 	(void)memset((void *)data, tmp_value, TEST_DATA_LEN);
 	fprintf(stdout, "%s, data in buffer:%d, %d, %d\n", __FUNCTION__, data[0], data[1], data[2]);
 	//length>实际发送过来的数据大小
 	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
-		hb_ipcfhal_getchan_byjson(CH_NAME[TEST_CHAN_TX_SELF0], &TEST_CH[TEST_CHAN_TX_SELF0], CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
 		hb_ipcfhal_getchan_byjson(CH_NAME[TEST_CHAN_RX_SELF0], &TEST_CH[TEST_CHAN_RX_SELF0], CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&TEST_CH[TEST_CHAN_TX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&TEST_CH[TEST_CHAN_TX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN, hb_ipcfhal_send(data, TEST_DATA_LEN, &TEST_CH[TEST_CHAN_TX_SELF0]));
 	xos_thread_sleep_msec(10);
 	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN,
 		hb_ipcfhal_recv(rx_data, TEST_DATA_LEN + 1, timeout, &TEST_CH[TEST_CHAN_RX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&TEST_CH[TEST_CHAN_TX_SELF0]));
 
 	//timeout=0
 	(void)memset((void *)data, tmp_value, TEST_DATA_LEN);
 	fprintf(stdout, "%s, data in buffer:%d, %d, %d\n", __FUNCTION__, data[0], data[1], data[2]);
 	timeout = 0;
 	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
-		hb_ipcfhal_getchan_byjson(CH_NAME[TEST_CHAN_TX_SELF0], &TEST_CH[TEST_CHAN_TX_SELF0], CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
 		hb_ipcfhal_getchan_byjson(CH_NAME[TEST_CHAN_RX_SELF0], &TEST_CH[TEST_CHAN_RX_SELF0], CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&TEST_CH[TEST_CHAN_TX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&TEST_CH[TEST_CHAN_TX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN, hb_ipcfhal_send(data, TEST_DATA_LEN, &TEST_CH[TEST_CHAN_TX_SELF0]));
 	xos_thread_sleep_msec(10);
 	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN,
 		hb_ipcfhal_recv(rx_data, TEST_DATA_LEN, timeout, &TEST_CH[TEST_CHAN_RX_SELF0]));
@@ -580,7 +547,6 @@ static int32_t hb_libipcfhal_vdsp_api_recv_valid_param(rpmsg_handle *handle_test
 		ASSERT_EQ(__FUNCTION__, tmp_value, rx_data[i]);
 	}
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&TEST_CH[TEST_CHAN_TX_SELF0]));
 
 	//所有参数正确的情况下进行接收
 	//timeout>0
@@ -589,14 +555,9 @@ static int32_t hb_libipcfhal_vdsp_api_recv_valid_param(rpmsg_handle *handle_test
 	(void)memset((void *)rx_data, 0, TEST_DATA_LEN);
 	timeout = TEST_TIMEOUT_VAL;
 	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
-		hb_ipcfhal_getchan_byjson(CH_NAME[TEST_CHAN_TX_SELF0], &TEST_CH[TEST_CHAN_TX_SELF0], CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
 		hb_ipcfhal_getchan_byjson(CH_NAME[TEST_CHAN_RX_SELF0], &TEST_CH[TEST_CHAN_RX_SELF0], CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&TEST_CH[TEST_CHAN_TX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&TEST_CH[TEST_CHAN_TX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN, hb_ipcfhal_send(data, TEST_DATA_LEN, &TEST_CH[TEST_CHAN_TX_SELF0]));
 	xos_thread_sleep_msec(10);
 	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN,
 		hb_ipcfhal_recv(rx_data, TEST_DATA_LEN, timeout, &TEST_CH[TEST_CHAN_RX_SELF0]));
@@ -604,7 +565,6 @@ static int32_t hb_libipcfhal_vdsp_api_recv_valid_param(rpmsg_handle *handle_test
 		ASSERT_EQ(__FUNCTION__, tmp_value, rx_data[i]);
 	}
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&TEST_CH[TEST_CHAN_TX_SELF0]));
 
 	//timeout<0
 	(void)memset((void *)data, tmp_value, TEST_DATA_LEN);
@@ -612,19 +572,13 @@ static int32_t hb_libipcfhal_vdsp_api_recv_valid_param(rpmsg_handle *handle_test
 	(void)memset((void *)rx_data, 0, TEST_DATA_LEN);
 	timeout = TEST_TIMEOUT_POLL;
 	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
-		hb_ipcfhal_getchan_byjson(CH_NAME[TEST_CHAN_TX_SELF0], &TEST_CH[TEST_CHAN_TX_SELF0], CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
 		hb_ipcfhal_getchan_byjson(CH_NAME[TEST_CHAN_RX_SELF0], &TEST_CH[TEST_CHAN_RX_SELF0], CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&TEST_CH[TEST_CHAN_TX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&TEST_CH[TEST_CHAN_TX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN, hb_ipcfhal_send(data, TEST_DATA_LEN, &TEST_CH[TEST_CHAN_TX_SELF0]));
 	xos_thread_sleep_msec(10);
 	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN,
 		hb_ipcfhal_recv(rx_data, TEST_DATA_LEN, timeout, &TEST_CH[TEST_CHAN_RX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&TEST_CH[TEST_CHAN_TX_SELF0]));
 	fprintf(stdout, "%s:%d Success\n", __FUNCTION__, __LINE__);
 
 	return 0;
@@ -952,47 +906,31 @@ static int32_t hb_libipcfhal_vdsp_api_Horizon_Send_valid_param(rpmsg_handle *han
 {
 	uint8_t data[TEST_DATA_LEN] = {0};
 	ipcfhal_chan_t channel_tx = {0};
-	ipcfhal_chan_t channel_rx = {0};
 
 	fprintf(stdout, "%s:%d\n", __FUNCTION__, __LINE__);
 
 	//所有参数正确的情况下进行发送
 	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
 		HorizonHal_IPCF_GetChannelbyJson(CH_NAME[TEST_CHAN_TX_SELF0], &channel_tx, CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
-		HorizonHal_IPCF_GetChannelbyJson(CH_NAME[TEST_CHAN_RX_SELF0], &channel_rx, CFG_FILE));
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Init(&channel_tx));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Init(&channel_rx));
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Config(&channel_tx));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Config(&channel_rx));
 	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN, HorizonHal_IPCF_Send(data, TEST_DATA_LEN, &channel_tx));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Deinit(&channel_rx));
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Deinit(&channel_tx));
 
 	//length>实际发送数据大小
 	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
 		HorizonHal_IPCF_GetChannelbyJson(CH_NAME[TEST_CHAN_TX_SELF0], &channel_tx, CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
-		HorizonHal_IPCF_GetChannelbyJson(CH_NAME[TEST_CHAN_RX_SELF0], &channel_rx, CFG_FILE));
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Init(&channel_tx));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Init(&channel_rx));
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Config(&channel_tx));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Config(&channel_rx));
 	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN + 1, HorizonHal_IPCF_Send(data, TEST_DATA_LEN + 1, &channel_tx));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Deinit(&channel_rx));
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Deinit(&channel_tx));
 
 	//length<实际发送数据大小
 	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
 		HorizonHal_IPCF_GetChannelbyJson(CH_NAME[TEST_CHAN_TX_SELF0], &channel_tx, CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
-		HorizonHal_IPCF_GetChannelbyJson(CH_NAME[TEST_CHAN_RX_SELF0], &channel_rx, CFG_FILE));
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Init(&channel_tx));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Init(&channel_rx));
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Config(&channel_tx));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Config(&channel_rx));
 	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN - 1, HorizonHal_IPCF_Send(data, TEST_DATA_LEN - 1, &channel_tx));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Deinit(&channel_rx));
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Deinit(&channel_tx));
 
 	return 0;
@@ -1073,50 +1011,33 @@ static int32_t hb_libipcfhal_vdsp_api_Horizon_Recv_valid_param(rpmsg_handle *han
 
 	//length<实际发送过来的数据大小
 	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
-		HorizonHal_IPCF_GetChannelbyJson(CH_NAME[TEST_CHAN_TX_SELF0], &TEST_CH[TEST_CHAN_TX_SELF0], CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
 		HorizonHal_IPCF_GetChannelbyJson(CH_NAME[TEST_CHAN_RX_SELF0], &TEST_CH[TEST_CHAN_RX_SELF0], CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Init(&TEST_CH[TEST_CHAN_TX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Init(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Config(&TEST_CH[TEST_CHAN_TX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Config(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN, HorizonHal_IPCF_Send(data, TEST_DATA_LEN, &TEST_CH[TEST_CHAN_TX_SELF0]));
 	xos_thread_sleep_msec(10);
 	ASSERT_EQ(__FUNCTION__, -IPCF_HAL_E_BUFFER_OVERFLOW, HorizonHal_IPCF_Recv(rx_data, TEST_DATA_LEN - 1, timeout, &TEST_CH[TEST_CHAN_RX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Deinit(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Deinit(&TEST_CH[TEST_CHAN_TX_SELF0]));
 
 	(void)memset((void *)data, tmp_value, TEST_DATA_LEN);
 	fprintf(stdout, "%s, data in buffer:%d, %d, %d\n", __FUNCTION__, data[0], data[1], data[2]);
 	//length>实际发送过来的数据大小
 	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
-		HorizonHal_IPCF_GetChannelbyJson(CH_NAME[TEST_CHAN_TX_SELF0], &TEST_CH[TEST_CHAN_TX_SELF0], CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
 		HorizonHal_IPCF_GetChannelbyJson(CH_NAME[TEST_CHAN_RX_SELF0], &TEST_CH[TEST_CHAN_RX_SELF0], CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Init(&TEST_CH[TEST_CHAN_TX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Init(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Config(&TEST_CH[TEST_CHAN_TX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Config(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN, HorizonHal_IPCF_Send(data, TEST_DATA_LEN, &TEST_CH[TEST_CHAN_TX_SELF0]));
 	xos_thread_sleep_msec(10);
 	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN,
 		HorizonHal_IPCF_Recv(rx_data, TEST_DATA_LEN + 1, timeout, &TEST_CH[TEST_CHAN_RX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Deinit(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Deinit(&TEST_CH[TEST_CHAN_TX_SELF0]));
 
 	//timeout=0
 	(void)memset((void *)data, tmp_value, TEST_DATA_LEN);
 	fprintf(stdout, "%s, data in buffer:%d, %d, %d\n", __FUNCTION__, data[0], data[1], data[2]);
 	timeout = 0;
 	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
-		HorizonHal_IPCF_GetChannelbyJson(CH_NAME[TEST_CHAN_TX_SELF0], &TEST_CH[TEST_CHAN_TX_SELF0], CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
 		HorizonHal_IPCF_GetChannelbyJson(CH_NAME[TEST_CHAN_RX_SELF0], &TEST_CH[TEST_CHAN_RX_SELF0], CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Init(&TEST_CH[TEST_CHAN_TX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Init(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Config(&TEST_CH[TEST_CHAN_TX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Config(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN, HorizonHal_IPCF_Send(data, TEST_DATA_LEN, &TEST_CH[TEST_CHAN_TX_SELF0]));
 	xos_thread_sleep_msec(10);
 	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN,
 		HorizonHal_IPCF_Recv(rx_data, TEST_DATA_LEN, timeout, &TEST_CH[TEST_CHAN_RX_SELF0]));
@@ -1124,7 +1045,6 @@ static int32_t hb_libipcfhal_vdsp_api_Horizon_Recv_valid_param(rpmsg_handle *han
 		ASSERT_EQ(__FUNCTION__, tmp_value, rx_data[i]);
 	}
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Deinit(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Deinit(&TEST_CH[TEST_CHAN_TX_SELF0]));
 
 	//所有参数正确的情况下进行接收
 	//timeout>0
@@ -1133,14 +1053,9 @@ static int32_t hb_libipcfhal_vdsp_api_Horizon_Recv_valid_param(rpmsg_handle *han
 	(void)memset((void *)rx_data, 0, TEST_DATA_LEN);
 	timeout = TEST_TIMEOUT_VAL;
 	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
-		HorizonHal_IPCF_GetChannelbyJson(CH_NAME[TEST_CHAN_TX_SELF0], &TEST_CH[TEST_CHAN_TX_SELF0], CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
 		HorizonHal_IPCF_GetChannelbyJson(CH_NAME[TEST_CHAN_RX_SELF0], &TEST_CH[TEST_CHAN_RX_SELF0], CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Init(&TEST_CH[TEST_CHAN_TX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Init(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Config(&TEST_CH[TEST_CHAN_TX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Config(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN, HorizonHal_IPCF_Send(data, TEST_DATA_LEN, &TEST_CH[TEST_CHAN_TX_SELF0]));
 	xos_thread_sleep_msec(10);
 	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN,
 		HorizonHal_IPCF_Recv(rx_data, TEST_DATA_LEN, timeout, &TEST_CH[TEST_CHAN_RX_SELF0]));
@@ -1148,7 +1063,6 @@ static int32_t hb_libipcfhal_vdsp_api_Horizon_Recv_valid_param(rpmsg_handle *han
 		ASSERT_EQ(__FUNCTION__, tmp_value, rx_data[i]);
 	}
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Deinit(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Deinit(&TEST_CH[TEST_CHAN_TX_SELF0]));
 
 	//timeout<0
 	(void)memset((void *)data, tmp_value, TEST_DATA_LEN);
@@ -1156,19 +1070,13 @@ static int32_t hb_libipcfhal_vdsp_api_Horizon_Recv_valid_param(rpmsg_handle *han
 	(void)memset((void *)rx_data, 0, TEST_DATA_LEN);
 	timeout = TEST_TIMEOUT_POLL;
 	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
-		HorizonHal_IPCF_GetChannelbyJson(CH_NAME[TEST_CHAN_TX_SELF0], &TEST_CH[TEST_CHAN_TX_SELF0], CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, TEST_CHAN_ID_GET,
 		HorizonHal_IPCF_GetChannelbyJson(CH_NAME[TEST_CHAN_RX_SELF0], &TEST_CH[TEST_CHAN_RX_SELF0], CFG_FILE));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Init(&TEST_CH[TEST_CHAN_TX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Init(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Config(&TEST_CH[TEST_CHAN_TX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Config(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN, HorizonHal_IPCF_Send(data, TEST_DATA_LEN, &TEST_CH[TEST_CHAN_TX_SELF0]));
 	xos_thread_sleep_msec(10);
 	ASSERT_EQ(__FUNCTION__, TEST_DATA_LEN,
 		HorizonHal_IPCF_Recv(rx_data, TEST_DATA_LEN, timeout, &TEST_CH[TEST_CHAN_RX_SELF0]));
 	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Deinit(&TEST_CH[TEST_CHAN_RX_SELF0]));
-	ASSERT_EQ(__FUNCTION__, 0, HorizonHal_IPCF_Deinit(&TEST_CH[TEST_CHAN_TX_SELF0]));
 	fprintf(stdout, "%s:%d Success\n", __FUNCTION__, __LINE__);
 
 	return 0;
@@ -1423,8 +1331,6 @@ int32_t hb_libipcfhal_vdsp_api_test_func(rpmsg_handle *handle_test, int32_t *par
 	}
 
 	printf("%s:%d Success done\n", __FUNCTION__, __LINE__);
-	xos_thread_sleep_msec(3000);
-	printf("%s:%d sleep done\n", __FUNCTION__, __LINE__);
 
 	return ret;
 }

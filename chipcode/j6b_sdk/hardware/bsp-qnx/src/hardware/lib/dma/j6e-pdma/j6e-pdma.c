@@ -63,14 +63,17 @@ static void* dma_hardware_ist(void* const param)
 {
 	uint32_t status;
 	int save_error = EOK;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	const struct j6e_pdmac_com *const p_dev_pdma = param;
 	int const id = InterruptAttachThread(DMA_INTERRUPT, _NTO_INTR_FLAGS_NO_UNMASK);
 	if (id == -1) {
 		save_error = errno;
 		dwc_dma_slogf(SLOG2_ERROR, "InterruptAttachThread failure:%s", strerror(save_error));
+		//coverity[misra_c_2012_rule_21_8_violation:SUPPRESS], ## violation reason SYSSW_V_21.8_01
 		abort();
 	}
 	while (1) {
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		int const rc = InterruptWait((int)(_NTO_INTR_WAIT_FLAGS_UNMASK | _NTO_INTR_WAIT_FLAGS_FAST), NULL);
 		if (rc == -1) {
 			save_error = errno;
@@ -88,6 +91,8 @@ static void* dma_hardware_ist(void* const param)
 			j6e_pdma_chan_irq_clear(chan_ptr, status);
 			struct hobot_xfer_chan_param* chn_xfer_ptr = chan_ptr->chan_xfer_ptr;
 			if(chn_xfer_ptr->event_flag == EVENT_INVALID) continue;
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			if ((chn_xfer_ptr->event.sigev_notify & SIGEV_FLAG_UPDATEABLE) != 0) {
 				chn_xfer_ptr->event.sigev_value.sival_int = (int)status;
 			}
@@ -107,36 +112,52 @@ static void* dma_hardware_ist(void* const param)
 static void chan_free_resources(struct hobot_xfer_chan_param* const chn_info_ptr)
 {
 	rsrc_request_t req = { 0 };
+	if (chn_info_ptr->chn_number >= XDMA_CHANNEL_NUM) {
+		dwc_dma_slogf(SLOG2_ERROR, "Invalid channel number");
+		return;
+	}
 	if (chn_info_ptr->llp_buffer != NULL) {
 		dma_addr_t addr;
 		addr.vaddr = (void*)chn_info_ptr->llp_buffer;
 		addr.paddr = (off64_t)chn_info_ptr->llp_array_phy;
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		addr.len = sizeof(struct hobot_pdma_lli ) * MAX_DESCRIPTORS;
 		dwc_dma_free_buffer((void*)chn_info_ptr, &addr);
 	}
 	if (chn_info_ptr->sop != NULL) {
 		struct smmu_map_entry entry;
 		entry.phys = (uintptr64_t)chn_info_ptr->llp_array_phy;
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		entry.len = sizeof(struct hobot_pdma_lli) * MAX_DESCRIPTORS;
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		smmu_mapping_add(chn_info_ptr->sop, SMF_NONE, 0, 1, &entry, 0);
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		smmu_device_add_mmio(NULL, DWC_PDMA_BASE + (chn_info_ptr->chn_number / 2) * PDMA_OFFSET_PER_CHAN, PDMA_CHC_SIZE);
 	}
-	if (chn_info_ptr->chn_number < XDMA_CHANNEL_NUM) {
+	{
 		req.length = 1;
 		req.start = chn_info_ptr->chn_number;
 		req.end = chn_info_ptr->chn_number;
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		req.flags = RSRCDBMGR_DMA_CHANNEL | RSRCDBMGR_FLAG_RANGE | RSRCDBMGR_FLAG_NAME;
 		req.name = "dwc-pdma";
 		if (rsrcdbmgr_detach(&req, 1) != EOK) {
 			dwc_dma_slogf(SLOG2_ERROR, "%s: rsrcdbmgr_detach failed with status %s", __func__, strerror(errno));
 		}
 	}
+	//coverity[misra_c_2012_rule_18_1_violation:SUPPRESS],  ## violation reason SYSSW_V_18.1_01
 	if (chan_entry[chn_info_ptr->chn_number].regs_base != NULL) {
+		//coverity[misra_c_2012_rule_18_1_violation:SUPPRESS],  ## violation reason SYSSW_V_18.1_01
 		munmap(chan_entry[chn_info_ptr->chn_number].regs_base, CHAN_REG_LEN);
 	}
 	if (chn_info_ptr->tpmfd > -1) {
 		close(chn_info_ptr->tpmfd);
 	}
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free(chn_info_ptr);
 }
 
@@ -155,7 +176,7 @@ static int dwc_dma_driver_info(dma_driver_info_t* info)
 	info->lib_rev = 0;
 	info->description = SEM_XDMA_DESCRIPTION_STR;
 	info->num_channels = XDMA_CHANNEL_NUM;
-	info->max_priority = XDMA_CHANNEL_NUM - 1;
+	info->max_priority = XDMA_CHANNEL_NUM - 1U;
 	return (0);
 }
 
@@ -175,10 +196,21 @@ static int dwc_dma_channel_info(const unsigned channel, dma_channel_info_t* info
 	info->max_src_segments = 0;
 	info->max_dst_segments = 0;
 	/* Supports 1,2,4 bytes unit sizes */
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	info->xfer_unit_sizes = 0x1|0x2|0x4;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	info->caps = DMA_CAP_EVENT_ON_COMPLETE |
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 				 DMA_CAP_EVENT_PER_SEGMENT |
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 				 DMA_CAP_DEVICE_TO_MEMORY |
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 				 DMA_CAP_MEMORY_TO_DEVICE;
 	info->mem_lower_limit = XDMA_LOWER_LIMIT;
 	info->mem_upper_limit = XDMA_UPPER_LIMIT;
@@ -211,6 +243,7 @@ static int parse_channel_options(struct hobot_xfer_chan_param* const chn_info_pt
 	while ((temp_ptr != NULL) && (*temp_ptr != '\0')) {
 		opt = getsubopt(&temp_ptr, channel_create_opts, &value);
 		if (opt == -1) {
+			//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 			free(temp_ptr_head);
 			return (-1);
 		}
@@ -218,23 +251,27 @@ static int parse_channel_options(struct hobot_xfer_chan_param* const chn_info_pt
 		case 0:
 			if ((value == NULL) || (*value == '\0')) {
 				dwc_dma_slogf(SLOG2_ERROR, "%s: Missing argument for option %s", __func__, value);
+				//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 				free(temp_ptr_head);
 				return (-1);
 			}
 			chn_info_ptr->tpmfd = posix_typed_mem_open(value, O_RDWR, POSIX_TYPED_MEM_ALLOCATE_CONTIG);
 			if (chn_info_ptr->tpmfd == -1) {
 				dwc_dma_slogf(SLOG2_ERROR, "%s: Typed memory [%s] open failed", __func__, value);
+				//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 				free(temp_ptr_head);
 				return (-1);
 			}
 			break;
 		default:
+			//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 			free(temp_ptr_head);
 			dwc_dma_slogf(SLOG2_ERROR, "%s: Unsupport channel option ", __func__);
 			return (-1);
 		}
 	}
 	if (temp_ptr_head != NULL) {
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 		free(temp_ptr_head);
 	}
 	return (0);
@@ -249,6 +286,7 @@ static int parse_channel_options(struct hobot_xfer_chan_param* const chn_info_pt
  */
 static void dwc_dma_query_channel(void* const handle, dma_channel_query_t* const chninfo)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	const struct hobot_xfer_chan_param* const cinfo = handle;
 	chninfo->chan_idx = cinfo->chn_number;
 	chninfo->irq = cinfo->chn_irq;
@@ -280,6 +318,8 @@ static uint32_t  request_usable_channel(const unsigned* const channel, const dma
 	while (1) {
 		/* Get channel from resource database manager. */
 		memset(&req, 0, sizeof(rsrc_request_t));
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		if ((flags & DMA_ATTACH_ANY_CHANNEL) != 0) {
 			/* Get any channel from database  dmac*/
 			req.start = first_chn;
@@ -295,6 +335,8 @@ static uint32_t  request_usable_channel(const unsigned* const channel, const dma
 			break;
 		}
 		req.length = 1;
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		req.flags = RSRCDBMGR_DMA_CHANNEL | RSRCDBMGR_FLAG_RANGE | RSRCDBMGR_FLAG_NAME;
 		req.name = "dwc-pdma";
 		if (rsrcdbmgr_attach(&req, 1) == -1) {
@@ -302,6 +344,7 @@ static uint32_t  request_usable_channel(const unsigned* const channel, const dma
 			break;
 		}
 		if (is_channel_usable(req.start)) {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			return (req.start);
 		}
 	}
@@ -321,6 +364,7 @@ static uint32_t  request_usable_channel(const unsigned* const channel, const dma
  * @param flags     Channel attache flags (DMA_ATTACH_EVENT_ON_COMPLETE, DMA_ATTACH_EVENT_PER_SEGMENT, DMA_ATTACH_ANY_CHANNEL are supported by this driver).
  * @return chn_infor_ptr on success ,or NULL on error
 */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void *dwc_dma_channel_attach(const char* const optstring, const struct sigevent* const event, unsigned* const channel, const int prio,
 									const dma_attach_flags flags)
 {
@@ -333,6 +377,8 @@ static void *dwc_dma_channel_attach(const char* const optstring, const struct si
 			dwc_dma_slogf(SLOG2_ERROR, "channel NULL\n");
 			break;
 		}
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 		chn_xfer_ptr = calloc(1, sizeof(struct hobot_xfer_chan_param));
 		if (chn_xfer_ptr == NULL) {
 			save_errno = errno;
@@ -346,14 +392,25 @@ static void *dwc_dma_channel_attach(const char* const optstring, const struct si
 			chn_xfer_ptr = NULL;
 			break;
 		}
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		unsigned const tx_rx = *channel % 2;
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
+		//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		chan_entry[*channel].regs_base = mmap(NULL, CHAN_REG_LEN, PROT_READ | PROT_WRITE | PROT_NOCACHE, MAP_SHARED | MAP_PHYS, NOFD, (long int)(DWC_PDMA_BASE+(*channel/2+1)*PDMA_OFFSET_PER_CHAN+tx_rx*CHAN_REG_LEN));
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 		if (chan_entry[*channel].regs_base == MAP_FAILED) {
 			save_errno = errno;
 			dwc_dma_slogf(SLOG2_ERROR, "*channel = %u,regs_base mmap failed.",*channel);
+			chan_free_resources(chn_xfer_ptr);
 			chn_xfer_ptr = NULL;
 			break;
 		}
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		chan_entry[*channel].direction = (pdma0chan[*channel].tx ? DMA_MEM_TO_DEV : DMA_DEV_TO_MEM);
 		chan_entry[*channel].handshake = pdma0chan[*channel].handshake;
 		chan_entry[*channel].tx = pdma0chan[*channel].tx;
@@ -378,13 +435,20 @@ static void *dwc_dma_channel_attach(const char* const optstring, const struct si
 			chn_xfer_ptr->event_flag = EVENT_INVALID;
 		}
 		chn_xfer_ptr->attach_flags = flags;
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+		//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
 		if (dwc_dma_alloc_buffer((void*)chn_xfer_ptr, &addr, sizeof(struct hobot_pdma_lli) * MAX_DESCRIPTORS, DMA_BUF_FLAG_NOCACHE ) != 0) {
 			save_errno = errno;
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 			dwc_dma_slogf(SLOG2_ERROR, "%s: mmap(llp_buffer, size: 0x%zx) failed", __func__, sizeof(struct hobot_pdma_lli) * MAX_DESCRIPTORS);
 			chan_free_resources(chn_xfer_ptr);
 			chn_xfer_ptr = NULL;
 			break;
 		}
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		chn_xfer_ptr->llp_buffer = addr.vaddr;
 		chn_xfer_ptr->llp_array_phy = (paddr_t)addr.paddr;
 		*channel = chn_xfer_ptr->chn_number;
@@ -411,6 +475,10 @@ static void *dwc_dma_channel_attach_smmu(const char* const optstring, const stru
 	int status = EOK;
 	struct hobot_xfer_chan_param* handle = NULL;
 	struct smmu_map_entry entry;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+	//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
 	handle = dwc_dma_channel_attach(optstring, event, channel, prio, flags);
 	if (handle == NULL) {
 		return (handle);
@@ -418,6 +486,9 @@ static void *dwc_dma_channel_attach_smmu(const char* const optstring, const stru
 	if (sop == NULL) {
 		return (handle);
 	}
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 	status = smmu_device_add_mmio(sop,DWC_PDMA_BASE + (handle->chn_number / 2) * PDMA_OFFSET_PER_CHAN, PDMA_CHC_SIZE);
 	if (status == -1) {
 		status = errno;
@@ -426,7 +497,10 @@ static void *dwc_dma_channel_attach_smmu(const char* const optstring, const stru
 		return (NULL);
 	}
 	entry.phys = (uintptr64_t)handle->llp_array_phy;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	entry.len = sizeof(struct hobot_pdma_lli) * MAX_DESCRIPTORS;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	if (smmu_mapping_add(sop, SMF_READ | SMF_WRITE, 0, 1, &entry, 0) == -1) {
 		status = errno;
 		chan_free_resources(handle);
@@ -440,6 +514,7 @@ static void *dwc_dma_channel_attach_smmu(const char* const optstring, const stru
 /**
  * Release resources allocated by dwc_dma_channel_attach() methods.
  *
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
  * @param handle Channel handle.
  */
 static void dwc_dma_channel_release(void* const handle)
@@ -447,6 +522,7 @@ static void dwc_dma_channel_release(void* const handle)
 	// Disable channel
 	dwc_dma_xfer_abort(handle);
 	// Free channel resources
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	chan_free_resources(handle);
 }
 
@@ -457,12 +533,17 @@ static void dwc_dma_channel_release(void* const handle)
  */
 static void dwc_dma_free_buffer(void *const handle, dma_addr_t *addr)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct hobot_xfer_chan_param* const chn_info_ptr = handle;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if ((addr->len != 0)&&(addr->vaddr != NULL)) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
 		if (chn_info_ptr && chn_info_ptr->sop) {
 			struct smmu_map_entry entry;
 			entry.phys = (uintptr64_t)addr->paddr;
 			entry.len = addr->len;
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			smmu_mapping_add(chn_info_ptr->sop, SMF_NONE, 0, 1, &entry, 0);
 		}
 		munmap(addr->vaddr, addr->len);
@@ -483,7 +564,9 @@ static void dwc_dma_free_buffer(void *const handle, dma_addr_t *addr)
  */
 static int dwc_dma_alloc_buffer(void* const handle, dma_addr_t *addr, const unsigned size, const unsigned flags)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct hobot_xfer_chan_param* const chn_info_ptr = handle;
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	int prot_flags = PROT_READ | PROT_WRITE;
 	int map_flags = MAP_SHARED;
 	int save_errno = EOK;
@@ -491,14 +574,21 @@ static int dwc_dma_alloc_buffer(void* const handle, dma_addr_t *addr, const unsi
 		errno = EFAULT;
 		return (-1);
 	}
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	if ((flags & DMA_BUF_FLAG_NOCACHE) != 0) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		prot_flags |= PROT_NOCACHE;
 	}
 	if (chn_info_ptr->tpmfd == -1) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		map_flags |= MAP_ANON | MAP_PHYS;
 	}
 	/* Allocate a physically contiguous buffer */
+	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
 	addr->vaddr = mmap(NULL, size, prot_flags, map_flags, chn_info_ptr->tpmfd, 0);
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 	if (addr->vaddr == MAP_FAILED) {
 		save_errno = errno;
 		dwc_dma_slogf(SLOG2_ERROR, "%s: mmap failed %d(%s), %d!", __func__, errno, strerror(errno), chn_info_ptr->tpmfd);
@@ -520,6 +610,7 @@ static int dwc_dma_alloc_buffer(void* const handle, dma_addr_t *addr, const unsi
 		struct smmu_map_entry entry;
 		entry.phys = (uintptr64_t)addr->paddr;
 		entry.len = addr->len;
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		if (smmu_mapping_add(chn_info_ptr->sop, SMF_READ | SMF_WRITE, 0, 1, &entry, 0) == -1) {
 			save_errno = errno;
 			munmap(addr->vaddr, addr->len);
@@ -542,6 +633,7 @@ static int dwc_dma_alloc_buffer(void* const handle, dma_addr_t *addr, const unsi
  * @param dir           direction
  * @return Returns number of bytes to be transfered.
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static uint32_t fill_llp_n(
 	uint32_t const                      frag_idx,
 	struct hobot_pdma_lli* const        llp_ptr,
@@ -558,26 +650,38 @@ static uint32_t fill_llp_n(
 	uint64_t const llp_ptr_phy = chn_xfer_ptr->llp_array_phy;
 	uint64_t llp;
 	uint32_t sof, dof;
-	uint32_t frag_size;
+	uint32_t frag_size = 0;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	uint32_t const src_data_width = (uint16_t)(tinfo->xfer_unit_size *8 / BURST_SIZE);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	uint32_t const dst_data_width = (uint16_t)(tinfo->xfer_unit_size *8 / BURST_SIZE);
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	sof = (tinfo->src_flags & DMA_ADDR_FLAG_NO_INCREMENT) ? 0u : 1u;   /* Source data width or no increment */
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	dof = (tinfo->dst_flags & DMA_ADDR_FLAG_NO_INCREMENT) ? 0u : 1u;   /* Destination data width or no increment */
 	struct hobot_xfer_params * params = &chn_xfer_ptr->param[frag_idx];
 	params->dir = dir;
 	params->status |= HOBOT_DMAC_LLI_VALID;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	if ((tinfo->mode_flags & DMA_MODE_FLAG_REPEAT) != 0) {
 		params->status |= HOBOT_DMAC_LLI_BLKTFR;
 	}
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	if (last_llp == SHADOWREG_OR_LLI_LAST && (tinfo->mode_flags & DMA_MODE_FLAG_REPEAT) == 0) {
 		params->status |= HOBOT_DMAC_LLI_LAST;
 	}
 	if (dir == MEM_TO_DEV) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		params->dir = DMA_MEM_TO_DEV;
 		buff_len = tinfo->src_addrs[0].len;
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		if ((tinfo->src_flags & DMA_ADDR_FLAG_SEGMENTED) != 0) {
-			params->sar = (uint64_t)(tinfo->src_addrs[0].paddr + (off64_t)(frag_idx * buff_len));
+			//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+			params->sar = (uint64_t)(tinfo->src_addrs[0].paddr + (off64_t)((off64_t)frag_idx * (off64_t)buff_len));
 		}
 		else {
 			params->sar = (uint64_t)(tinfo->src_addrs[frag_idx].paddr);
@@ -586,11 +690,15 @@ static uint32_t fill_llp_n(
 		params->dar = (uint64_t)tinfo->dst_addrs->paddr;
 	}
 	else {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		params->dir = DMA_DEV_TO_MEM;
 		buff_len = tinfo->dst_addrs[0].len;
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		if ((tinfo->dst_flags & DMA_ADDR_FLAG_SEGMENTED) != 0) {
 			frag_size = buff_len / max_frags;
-			params->dar = (uint64_t)(tinfo->dst_addrs[0].paddr + (off64_t)(frag_idx * frag_size));
+			//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+			params->dar = (uint64_t)(tinfo->dst_addrs[0].paddr + (off64_t)((off64_t)frag_idx * (off64_t)frag_size));
 		}
 		else {
 			params->dar = (uint64_t)(tinfo->dst_addrs[frag_idx].paddr);
@@ -608,20 +716,28 @@ static uint32_t fill_llp_n(
 		xfer_size = tinfo->xfer_bytes;              /*burst length in bytes */
 		xfer_count = buff_len / xfer_size;
 	}
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	if ((tinfo->dst_flags & DMA_ADDR_FLAG_SEGMENTED) != 0) {
 		chn_xfer_ptr->param[frag_idx].block_ts = frag_size;
 	}
 	else{
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS] ## violation reason SYSSW_V_10.6_01
 		chn_xfer_ptr->param[frag_idx].block_ts = (((xfer_count * xfer_size) / (tinfo->xfer_unit_size) - 1) & 0xfffu) + 1;
 	}
 
 
 	/* llp reg */
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 	llp = ((uint64_t)(llp_ptr_phy + (frag_idx + 1) * sizeof(struct hobot_pdma_lli)));// refer to next
 
 	llp_ptr->llp_lo = (uint32_t)(llp & 0xfffffffful); //lli struct llp is refer to next
 	llp_ptr->llp_hi = (uint32_t)(llp >> 32);
 	if (last_llp == SHADOWREG_OR_LLI_LAST) {
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		if ((tinfo->mode_flags & DMA_MODE_FLAG_REPEAT) != 0) {
 			/* refer to the first one */
 			llp = llp_ptr_phy; //
@@ -631,12 +747,16 @@ static uint32_t fill_llp_n(
 		}
 	}
 	chn_xfer_ptr->param[frag_idx].bus_max_burst = BURST_SIZE;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	if ((tinfo->dst_flags & DMA_ADDR_FLAG_MEMORY) != 0) {
 		chn_xfer_ptr->param[frag_idx].dst_width = 1;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		chn_xfer_ptr->param[frag_idx].src_width = src_data_width / 8;//range 1-4,register 0b00:8bits,0b01:16bits,0b10:24bits,0b11:32bits
 		chn_xfer_ptr->param[frag_idx].dst_inc = dof;
 	}
 	else {
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		chn_xfer_ptr->param[frag_idx].dst_width = dst_data_width / 8;
 		chn_xfer_ptr->param[frag_idx].src_width = 1;
 		chn_xfer_ptr->param[frag_idx].src_inc = sof;
@@ -669,8 +789,10 @@ static uint32_t fill_llp_n(
  *
  * @return Returns 0 on complete or -1 on error.
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int dwc_dma_setup_xfer(void* const handle, const dma_transfer_t* const tinfo)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct hobot_xfer_chan_param* chn_xfer_ptr = handle;
 	struct j6e_pdmac_chan* const chan_ptr = get_chan_ptr(chn_xfer_ptr->chn_number);
 	struct hobot_pdma_lli* llp_ptr;
@@ -679,22 +801,27 @@ static int dwc_dma_setup_xfer(void* const handle, const dma_transfer_t* const ti
 	uint32_t frag_idx;
 	uint32_t dir;
 	unsigned max_frags;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	if (((tinfo->src_flags & DMA_ADDR_FLAG_DECREMENT) != 0) || ((tinfo->dst_flags & DMA_ADDR_FLAG_DECREMENT) != 0)) {
 		dwc_dma_slogf(SLOG2_ERROR, "%s: decrment address is not support", __func__);
 		errno = EINVAL;
 		return (-1);
 	}
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (tinfo->src_fragments > MAX_DESCRIPTORS) {
 		dwc_dma_slogf(SLOG2_ERROR, "%s: ERROR tinfo->src_fragments(%d) > MAX_DESCRIPTORS(%d): %s", __func__, tinfo->src_fragments, MAX_DESCRIPTORS, strerror(errno));
 		errno = EINVAL;
 		return (-1);
 	}
 	llp_ptr = chn_xfer_ptr->llp_buffer;
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	if ((tinfo->src_flags & DMA_ADDR_FLAG_DEVICE) && (tinfo->dst_flags & DMA_ADDR_FLAG_MEMORY)) {
 		/* Scatter 1-n */
 		dir = DEV_TO_MEM;
 		max_frags = tinfo->dst_fragments;
 	}
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	else if ((tinfo->src_flags & DMA_ADDR_FLAG_MEMORY) && (tinfo->dst_flags & DMA_ADDR_FLAG_DEVICE)) {
 		dir = MEM_TO_DEV;
 		max_frags = tinfo->src_fragments;
@@ -707,9 +834,12 @@ static int dwc_dma_setup_xfer(void* const handle, const dma_transfer_t* const ti
 	}
 	for (frag_idx = 0; frag_idx < max_frags; frag_idx++) { //initial per dma llp description
 		buff_off = fill_llp_n(frag_idx, llp_ptr, chn_xfer_ptr, tinfo,
+					//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 					chan_ptr, (frag_idx == max_frags - 1), dir,max_frags);         /* True for last llp */
 		llp_ptr++;
  	}
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if((buff_off / (tinfo->xfer_unit_size)) > MAX_BLOCK_SIZE) {
 		errno = EINVAL;
 		return (-1);
@@ -733,12 +863,19 @@ static int dwc_dma_setup_xfer(void* const handle, const dma_transfer_t* const ti
  */
 static int dwc_dma_xfer_start(void* const handle)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	const struct hobot_xfer_chan_param* const chn_info_ptr = handle;
 	uint32_t const cidx = chn_info_ptr->chn_number;
 	struct j6e_pdmac_chan* const chan_ptr = get_chan_ptr(cidx);
 	uint32_t irq_mask = 0u;
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	irq_mask |= (uint32_t)(PDMA_INT_BLK_DONE);
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	irq_mask |= (uint32_t)(PDMA_INT_ALL_BLK_DONE) | (uint32_t)(PDMA_INT_ALL_ERR_EN);
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 	irq_mask |= (uint32_t)(PDMA_INT_CH_SUSPEND);
 	j6e_pdma_chan_irq_enable_mask(chan_ptr,irq_mask);
 	j6e_pdma_chan_irq_clear(chan_ptr, 0xffffffff);
@@ -747,8 +884,10 @@ static int dwc_dma_xfer_start(void* const handle)
 	return (0);
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int dwc_dma_set_channel_timeout(void* const handle, int32_t timeout)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	const struct hobot_xfer_chan_param* const chn_info_ptr = handle;
 	uint32_t const cidx = chn_info_ptr->chn_number;
 	struct j6e_pdmac_chan* const chan_ptr = get_chan_ptr(cidx);
@@ -766,6 +905,7 @@ int dwc_dma_set_channel_timeout(void* const handle, int32_t timeout)
  * @return Always returns 0.
  */
 static int dwc_dma_xfer_abort(void* const handle) {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	const struct hobot_xfer_chan_param* const chn_info_ptr = handle;
 	uint32_t const cidx = chn_info_ptr->chn_number;
 	struct j6e_pdmac_chan* const chan_ptr = get_chan_ptr(cidx);
@@ -781,6 +921,7 @@ static int dwc_dma_xfer_abort(void* const handle) {
  */
 static int dwc_dma_xfer_complete(void* const handle)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	const struct hobot_xfer_chan_param* const chn_info_ptr = handle;
 	uint32_t const cidx = chn_info_ptr->chn_number;
 	struct j6e_pdmac_chan* const chan_ptr = get_chan_ptr(cidx);
@@ -789,6 +930,7 @@ static int dwc_dma_xfer_complete(void* const handle)
 		j6e_pdma_chan_abort(chan_ptr);
 	}
 	j6e_pdma_chan_disable(chan_ptr);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (status != 0) {
 		errno = EINTR;
 		return (-1);
@@ -817,22 +959,28 @@ static int32_t parse_init_options(const char * const options, struct j6e_pdmac_c
 	while ((temp_ptr != NULL) && (*temp_ptr != '\0')) {
 		opt = getsubopt(&temp_ptr, keylist, &value);
 		if (opt == -1) {
+			//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 			free(temp_ptr_head);
 			return (-1);
 		}
 		switch (opt) {
 			case 0:
 				if ((value != NULL) && (*value != '\0')) {
+					//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+					//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+					//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
 					p_dmac_dev->ist_priority = (int)strtoimax(value, NULL, 10);
 				}
 				break;
 			default:
+				//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 				free(temp_ptr_head);
 				dwc_dma_slogf(SLOG2_ERROR, "%s: Unsupport init option ", __func__);
 				return (-1);
 		}
 	}
 	if (temp_ptr_head != NULL) {
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 		free(temp_ptr_head);
 	}
 	if ((p_dmac_dev->ist_priority > sched_get_priority_max( SCHED_RR )) || (p_dmac_dev->ist_priority <= 0)) {
@@ -862,7 +1010,10 @@ static int dwc_dma_init(const char* const options)
 				break;
 			}
 			// Map in DMA controllers reg_base
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+			//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
 			dmac_dev.regs_base = mmap(NULL, DWC_PDMA_OFFSET_CHAN, PROT_READ | PROT_WRITE | PROT_NOCACHE, MAP_SHARED | MAP_PHYS, NOFD, (long int)DWC_PDMA_BASE);
+			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 			if (dmac_dev.regs_base == MAP_FAILED) {
 				save_errno = errno;
 				dwc_dma_slogf(SLOG2_ERROR, "%s: map DMAC register failed(%s)", __func__, strerror(errno));
@@ -898,17 +1049,35 @@ static int dwc_dma_init(const char* const options)
 				break;
 			}
 			pthread_setname_np(id, "pdma_ist");
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 			iowrite32(PDMAC_ENABLE, dmac_dev.regs_base + PDMA_CFG_REG);
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 			iowrite32(PDMAC_IRQ_ENABLE, dmac_dev.regs_base + PDMA_INT_MASK_1);
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 			iowrite32(PDMAC_IRQ_ENABLE, dmac_dev.regs_base + PDMA_INT_MASK_0);
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 			iowrite32(PDMAC_IRQ_ENABLE, dmac_dev.regs_base + PDMA_INT_MASK_2);
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 			iowrite32(PDMAC_IRQ_ENABLE, dmac_dev.regs_base + PDMA_INT_MASK_3);
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 			iowrite32(PDMAC_IRQ_ENABLE, dmac_dev.regs_base + PDMA_INT_MASK_1);
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 			iowrite32(PDMAC_IRQ_ENABLE, dmac_dev.regs_base + PDMA_INT_MASK_4);
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 			iowrite32(PDMAC_IRQ_ENABLE, dmac_dev.regs_base + PDMA_INT_MASK_5);
 			for(uint32_t i = 0 ; i < XDMA_CHANNEL_NUM ; i++) {
 				pdma0chan[i].handshake = i;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 				pdma0chan[i].tx = i % 2;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 				pdma0chan[i].dev_id= i / 2;
 			}
 		}
@@ -959,11 +1128,14 @@ static void dwc_dma_fini(void)
  */
 static unsigned dwc_dma_bytes_left(void* const handle)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	const struct hobot_xfer_chan_param* const chn_info_ptr = handle;
 	const struct j6e_pdmac_chan* const chan_ptr = get_chan_ptr(chn_info_ptr->chn_number);
 	/* Read llp register for local access */
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	unsigned const cur_blocks = j6e_dmac_chan_ioread32(chan_ptr,PDMA_CHX_STATUS0) & TRANSFER_SIZE_MASK;
 	const struct hobot_pdma_lli* llp_ptr = chn_info_ptr->llp_buffer;
+	//coverity[misra_c_2012_rule_13_2_violation:SUPPRESS], ## violation reason SYSSW_V_13.2_01
 	const uint64_t llp_reg = ((uint64_t)(j6e_dmac_chan_ioread32(chan_ptr, PDMA_CHX_LLP_HI)) << 32) | (uint64_t)j6e_dmac_chan_ioread32(chan_ptr, PDMA_CHX_LLP_LO);
 	uint32_t const block_completed = (uint32_t)((llp_reg - (uint64_t)chn_info_ptr->llp_array_phy) / sizeof(struct hobot_pdma_lli));
 	uint32_t tr_blocks = 0;
@@ -990,22 +1162,40 @@ static unsigned dwc_dma_bytes_left(void* const handle)
  *
  * @return Always returns 0.
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 int get_dmafuncs(dma_functions_t *funcs, int const tabsize)
 {
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	DMA_ADD_FUNC(funcs, driver_info, dwc_dma_driver_info, tabsize);
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	DMA_ADD_FUNC(funcs, channel_info, dwc_dma_channel_info, tabsize);
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	DMA_ADD_FUNC(funcs, channel_attach, dwc_dma_channel_attach, tabsize);
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	DMA_ADD_FUNC(funcs, channel_release, dwc_dma_channel_release, tabsize);
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	DMA_ADD_FUNC(funcs, alloc_buffer, dwc_dma_alloc_buffer, tabsize);
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	DMA_ADD_FUNC(funcs, free_buffer, dwc_dma_free_buffer, tabsize);
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	DMA_ADD_FUNC(funcs, setup_xfer, dwc_dma_setup_xfer, tabsize);
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	DMA_ADD_FUNC(funcs, xfer_start, dwc_dma_xfer_start, tabsize);
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	DMA_ADD_FUNC(funcs, xfer_abort, dwc_dma_xfer_abort, tabsize);
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	DMA_ADD_FUNC(funcs, xfer_complete, dwc_dma_xfer_complete, tabsize);
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	DMA_ADD_FUNC(funcs, init, dwc_dma_init, tabsize);
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	DMA_ADD_FUNC(funcs, fini, dwc_dma_fini, tabsize);
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	DMA_ADD_FUNC(funcs, bytes_left, dwc_dma_bytes_left, tabsize);
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	DMA_ADD_FUNC(funcs, query_channel, dwc_dma_query_channel, tabsize);
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	DMA_ADD_FUNC(funcs, channel_attach_smmu, dwc_dma_channel_attach_smmu, tabsize);
 	return (0);
 }

@@ -6,10 +6,11 @@
 
 #ifndef HOBOT_VIDEOSYS_HW_REG_H
 #define HOBOT_VIDEOSYS_HW_REG_H
-
 #ifdef __linux__
 #include <linux/regmap.h>
-#include <linux/mfd/syscon-ipc.h> 
+#include <linux/mfd/syscon-ipc.h>
+#else
+#include "regmap.h"
 #endif
 
 #include "videosys_hw_common_api.h"
@@ -46,6 +47,6 @@ enum videosys_field {
 	NUM_OF_VIDEOSYS_FIELD,
 };
 
-// int32_t videosys_reset_submodule(struct regmap *regmap, uint32_t modules);
+int32_t videosys_module_reset(struct regmap *regmap, uint32_t modules);
 
 #endif //HOBOT_VIDEOSYS_HW_REG_H

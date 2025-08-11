@@ -144,6 +144,7 @@ extern int32_t camera_sensor_emode_datatype_hex(int32_t type);
 extern int32_t camera_sensor_param_get(sensor_info_t *sen_if, cam_parameter_t *csp);
 extern int32_t camera_sensor_config_do(sensor_info_t *sen_if, int32_t mask, sensor_config_func *funcs);
 extern void camera_sensor_lut_byte_swap(uint32_t *x, uint32_t n);
+extern void camera_sensor_tuning_common_data_fill(sensor_info_t *sen_if, sensor_tuning_data_t *tuning_data);
 
 #define camera_sensor_string_datatype_parse(str) \
 		camera_sensor_emode_datatype_hex(camera_sensor_emode_string_parse(str, EMODE_F_SEN_DATATYPE))

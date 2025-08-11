@@ -1,4 +1,6 @@
 
+include $(TOP_PATH)/scripts/Makefile.common
+
 SRC_PATH=$(shell pwd)
 
 INCS += -I$(TOP_PATH)/include
@@ -6,20 +8,26 @@ INCS += -I$(TOP_PATH)/bsp_project
 INCS += -I$(TOP_PATH)/bsp_project/hardware
 LDFLAGS += -Wl,--whole-archive -l$(MNAME) -Wl,--no-whole-archive
 
-INCS += -I$(TOP_PATH)/external
-INCS += -I$(TOP_PATH)/external/libxi/include
-INCS += -I$(TOP_PATH)/external/libxi_ref/include
-INCS += -I$(TOP_PATH)/external/xcvFrameLib/inc
-INCS += -I$(TOP_PATH)/external/xcvFrameLibRef/inc
-INCS += -I$(TOP_PATH)/external/TileManager/inc
-INCS += -I$(TOP_PATH)/external/TileManager_FIK/inc
+INCS += -I$(EXTERNAL_PATH)
+INCS += -I$(EXTERNAL_PATH)/libxi/include
+INCS += -I$(EXTERNAL_PATH)/libxi_ref/include
+INCS += -I$(EXTERNAL_PATH)/xcvFrameLib/inc
+INCS += -I$(EXTERNAL_PATH)/xcvFrameLibRef/inc
+INCS += -I$(EXTERNAL_PATH)/TileManager/inc
+INCS += -I$(EXTERNAL_PATH)/TileManager_FIK/inc
 CFLAGS += -DXI_XV_TILE_COMPATIBILITY
-LDFLAGS += -L$(TOP_PATH)/external/libxi_ref/lib
-LDFLAGS += -L$(TOP_PATH)/external/xcvFrameLibRef/lib
+LDFLAGS += -L$(EXTERNAL_PATH)/libxi_ref/lib
+LDFLAGS += -L$(EXTERNAL_PATH)/xcvFrameLibRef/lib
 LDFLAGS += -lxcv_frame_ref
 LDFLAGS += -lxi_ref
 
 TARGET_TYPE=bin
 BNAME_SUFFIX=_libxi
 
-include $(TOP_PATH)/scripts/Makefile.common
+DIRS += $(TOP_PATH)/test/autotest/benchmark/fpMatrixMultiply128x128_F32_Q8
+
+SRCS_C += $(TOP_PATH)/test/autotest/flip_stress_test.c
+SRCS_C += $(TOP_PATH)/test/autotest/flip_ivp_test.c
+SRCS_C += $(TOP_PATH)/test/autotest/flip_ivp_test/flip_ivp.c
+
+include $(TOP_PATH)/scripts/Makefile.build

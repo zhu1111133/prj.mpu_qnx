@@ -1172,7 +1172,13 @@ void init_context_params(context_params *params)
 	params->params[53].value = 0;
 	params->params[53].default_value = 0;
 	params->params[53].min = 0;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	params->params[53].max = 64;
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIE)
 	params->params[53].max = 32;
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	params->params[53].max = 16;
+#endif
 	params->params[53].flags = (PARAM_FLAG_RECONFIG | PARAM_FLAG_READ | PARAM_FLAG_WRITE);
 	params->params[53].values_list = NULL;
 	params->params[53].param_handler = NULL;

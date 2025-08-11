@@ -421,10 +421,8 @@ static int32_t ipc_buf_pool_match(struct ipc_shm_pool *pool, int32_t pool_id)
 #elif defined(IPC_FREERTOS)
 	osal_dma_cache_invalidate((const void *)pop_ring, sizeof(struct ipc_ring));
 #endif
-	ipc_err("Before remote-mcu read[%u], remote-mcu write[%u]; local-acore read[%u], local-acore write[%u]\n",
-			pop_ring->read_idx, pop_ring->write_idx, push_ring->read_idx, push_ring->write_idx);
 	if (pop_ring->read_idx >= elem_num) {
-		ipc_err("pool shm data is dirty, remote read[%u] >= elem_num[%d], local write will set 0\n",
+		ipc_dbg("pool shm data is dirty, remote read[%u] >= elem_num[%d], local write will set 0\n",
 			pop_ring->read_idx,
 			elem_num);
 		push_ring->write_idx = 0u;
@@ -433,16 +431,12 @@ static int32_t ipc_buf_pool_match(struct ipc_shm_pool *pool, int32_t pool_id)
 	}
 
 	if (pop_ring->write_idx >= elem_num) {
-		ipc_err("pool shm data is dirty, remote write[%u] >= elem_num[%d], local read will set 1\n",
+		ipc_dbg("pool shm data is dirty, remote write[%u] >= elem_num[%d], local read will set 1\n",
 			pop_ring->write_idx, elem_num);
 		push_ring->read_idx = 1u;
 	} else {
 		push_ring->read_idx = (pop_ring->write_idx + 1u) % elem_num;
 	}
-
-	ipc_err("After remote-mcu read[%u], remote-mcu write[%u]; local-acore read[%u], local-acore write[%u]\n",
-			pop_ring->read_idx, pop_ring->write_idx, push_ring->read_idx, push_ring->write_idx);
-
 #ifdef IPC_UBOOT_DCACHE
 	flush_dcache_range((unsigned long)(push_ring),
 		(unsigned long)((unsigned long)(push_ring) + sizeof(struct ipc_ring)));
@@ -457,7 +451,6 @@ static int32_t ipc_buf_pool_match(struct ipc_shm_pool *pool, int32_t pool_id)
 		bd.pool_id = (int16_t)pool_id;
 		bd.buf_id = i;
 		bd.data_size = 0;
-		ipc_err("ipc_queue_push is about to run in ipc_buf_pool_match");
 		err = ipc_queue_push(bd_queue, &bd);
 		if (err != 0) {
 			ipc_err("Unable to init queue with free buffer descriptors "
@@ -493,9 +486,6 @@ static int32_t ipc_buf_pool_init(int32_t instance, int32_t chan_id, int32_t pool
 		uint64_t data_local_shm, uint64_t data_remote_shm,
 		const struct ipc_instance_cfg *cfg)
 {
-	ipc_err("DEBUG INFO - Local Channel Address: %llx - Remote Channel Address %llx\n",
-				local_shm, remote_shm);
-
 	uint32_t queue_mem_size;
 	int32_t err;
 	struct ipc_shm_channel *chan = get_channel(instance, chan_id);
@@ -536,12 +526,6 @@ static int32_t ipc_buf_pool_init(int32_t instance, int32_t chan_id, int32_t pool
 	pool->data_size = pools_cfg->buf_size * pools_cfg->num_bufs;
 	pool->data_local_addr = data_local_shm;
 	pool->data_remote_addr = data_remote_shm;
-
-	ipc_err("DEBUG INFO - ctrl_size: %x, data_size: %x\n",
-				pool->ctrl_size, pool->data_size);
-
-	ipc_err("DEBUG INFO - ctrl_local_addr, pool: %llx, ctrl_remote_addr: %llx\n ==> data_local_addr: %llx, data_remote_addr: %llx\n",
-				pool->ctrl_local_addr, pool->ctrl_remote_addr, pool->data_local_addr, pool->data_remote_addr);
 
 	/* check if pool fits into shared memory */
 	if ((local_shm + pool->ctrl_size)
@@ -623,7 +607,7 @@ static void ipc_buf_chan_match( struct ipc_ring *push_ring,
 	osal_dma_cache_invalidate((const void *)pop_ring, sizeof(struct ipc_ring));
 #endif
 	if (pop_ring->read_idx >= elem_num) {
-		ipc_err("chan shm data is dirty, remote read[%u] >= elem_num[%d], local write will set 0\n",
+		ipc_dbg("chan shm data is dirty, remote read[%u] >= elem_num[%d], local write will set 0\n",
 			pop_ring->read_idx, elem_num);
 		push_ring->write_idx = 0u;
 	} else {
@@ -631,7 +615,7 @@ static void ipc_buf_chan_match( struct ipc_ring *push_ring,
 	}
 
 	if (pop_ring->write_idx >= elem_num) {
-		ipc_err("chan shm data is dirty, remote write[%u] >= elem_num[%d], local read will set 0\n",
+		ipc_dbg("chan shm data is dirty, remote write[%u] >= elem_num[%d], local read will set 0\n",
 			pop_ring->write_idx, elem_num);
 		push_ring->read_idx = 0u;
 	} else {
@@ -1011,7 +995,7 @@ int32_t ipc_shm_init_instance(int32_t instance,
 		ipc_cfg.custom_cfg.ctrl_local_addr = ipc_tmp.ctrl_local_addr;
 		ipc_cfg.custom_cfg.ctrl_remote_addr = ipc_tmp.ctrl_remote_addr;
 		ipc_cfg.custom_cfg.ctrl_size = ipc_tmp.ctrl_size;
-		ipc_err("instance %d using default dts infor:\n\
+		ipc_dbg("instance %d using default dts infor:\n\
 			data_local_addr[0x%llx]\n\
 			data_remote_addr[0x%llx]\n\
 			data_size[0x%x]\n\
@@ -1304,7 +1288,6 @@ int32_t ipc_shm_release_buf(int32_t instance, int32_t chan_id, const void *buf)
 	bd.data_size = 0; /* reset size of written data in buffer */
 	bd.pool_id = pool_id;
 	bd.buf_id = buf_id;
-	ipc_err("ipc_queue_push is about to run in ipc_shm_release_buf");
 	ret = ipc_queue_push(&pool->bd_queue, &bd);
 	if (ret != 0) {
 		ipc_err("Unable to release buffer %d from pool %d from channel %d with address %p :%d\n",
@@ -1405,7 +1388,6 @@ int32_t ipc_shm_tx(int32_t instance, int32_t chan_id, void *buf, size_t size)
 	bd.data_size = (uint32_t) size;
 	bd.pool_id = pool_id;
 	/* push buffer descriptor in queue */
-	ipc_err("ipc_queue_push is about to run in ipc_shm_tx");
 	ret = ipc_queue_push(&chan->bd_queue, &bd);
 	if (ret != 0) {
 		ipc_err("Unable to push buffer descriptor in channel queue: %d\n", ret);

@@ -31,8 +31,41 @@
 static const char g_vpu_debug_path[MAX_FILE_PATH] =
 	"/sys/module/hobot_ep_dev/parameters/vpu_debug_info";
 #else
+//TODO::
 static const char g_vpu_debug_path[MAX_FILE_PATH] =
 	"/sys/module/hobot_vpu/parameters/vpu_debug_info";
+#endif
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+media_codec_id_t mc_video_get_h26x_base_type(media_codec_id_t codec_id)
+{
+	media_codec_id_t ret = codec_id;
+	//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
+	if ((codec_id == MEDIA_CODEC_ID_H264_HW1) ||
+			(codec_id == MEDIA_CODEC_ID_H264_HW2)) {
+		ret = MEDIA_CODEC_ID_H264;
+	} else if ((codec_id == MEDIA_CODEC_ID_H265_HW1) ||
+			(codec_id == MEDIA_CODEC_ID_H265_HW2)) {
+		ret = MEDIA_CODEC_ID_H265;
+	}
+	return ret;
+}
+
+static int32_t mc_video_get_core_idx(media_codec_id_t codec_id)
+{
+	int32_t coreIdx = DEFAULT_CORE_IDX;
+	//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
+	if ((codec_id == MEDIA_CODEC_ID_H264_HW1) ||
+			(codec_id == MEDIA_CODEC_ID_H265_HW1)) {
+		coreIdx = 1;
+	} else if ((codec_id == MEDIA_CODEC_ID_H264_HW2) ||
+			(codec_id == MEDIA_CODEC_ID_H265_HW2)) {
+		coreIdx = 2;
+	}
+	return coreIdx;
+}
+#else
+#define mc_video_get_core_idx(codec_id)		(DEFAULT_CORE_IDX)
 #endif
 
 //PRQA S 0662 ++
@@ -2356,6 +2389,12 @@ Int32 mc_video_check_gop_params(const mc_video_gop_params_t * params,
 		VLOG(ERR, "%s Invalid GOP preset index(%u). Should be %u, %u or %u.\n",
 			FILE_TAG, params->gop_preset_idx, GOP_420_PRESET_IDX1,
 			GOP_420_PRESET_IDX2, GOP_420_PRESET_IDX6);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	} else if ((params->gop_preset_idx != GOP_420_PRESET_IDX1) &&
+		(params->gop_preset_idx != GOP_420_PRESET_IDX9)) {
+		VLOG(ERR, "%s Invalid GOP preset index(%u). Should be %u or %u.\n",
+			FILE_TAG, params->gop_preset_idx, GOP_420_PRESET_IDX1, GOP_420_PRESET_IDX9);
+#else
 	} else if (params->gop_preset_idx > GOP_MAX_PRESET_IDX) {
 		VLOG(ERR, "%s Invalid GOP preset index(%u). Should be [%u, %u].\n",
 			FILE_TAG, params->gop_preset_idx,
@@ -2366,6 +2405,7 @@ Int32 mc_video_check_gop_params(const mc_video_gop_params_t * params,
 		VLOG(ERR, "%s Invalid GOP custom size(%u). Should be [%u, %u]\n",
 			FILE_TAG, params->custom_gop_size,
 			GOP_MIN_CUSTOM_SIZE, GOP_MAX_CUSTOM_SIZE);
+#endif
 	} else if (params->gop_preset_idx != GOP_MIN_PRESET_IDX) {
 		ret = 0;
 	} else {
@@ -2374,6 +2414,43 @@ Int32 mc_video_check_gop_params(const mc_video_gop_params_t * params,
 
 	return ret;
 }
+
+
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+static mc_pixel_10bit_format_t mc_video_enc_get_p10_pixfmt(mc_pixel_format_t pix_fmt)
+{
+	mc_pixel_10bit_format_t p10_ret = FORMAT_P10_NONE;
+	//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
+	if ((pix_fmt == MC_PIXEL_FORMAT_NV12_Y10C8) ||
+			(pix_fmt == MC_PIXEL_FORMAT_NV21_Y10C8)) {
+		p10_ret = FORMAT_P10_16BIT_MSB;
+	} else if ((pix_fmt == MC_PIXEL_FORMAT_NV12_Y10C8_LSB) ||
+			(pix_fmt == MC_PIXEL_FORMAT_NV21_Y10C8_LSB)) {
+		p10_ret = FORMAT_P10_16BIT_LSB;
+	}
+	return p10_ret;
+}
+
+static bool mc_video_enc_pixfmt_unsupport(mc_pixel_format_t pix_fmt)
+{
+	if ((pix_fmt >= MC_PIXEL_FORMAT_YUV420P) && (pix_fmt <= MC_PIXEL_FORMAT_VYUY422))
+		return false;
+	else if ((pix_fmt >= MC_PIXEL_FORMAT_NV12_Y10C8) && (pix_fmt <= MC_PIXEL_FORMAT_NV21_Y10C8_LSB))
+		return false;
+	else
+		return true;
+}
+static bool mc_video_dec_pixfmt_unsupport(mc_pixel_format_t pix_fmt)
+{
+	if ((pix_fmt >= MC_PIXEL_FORMAT_YUV420P) && (pix_fmt <= MC_PIXEL_FORMAT_NV21))
+		return false;
+	else if ((pix_fmt >= MC_PIXEL_FORMAT_NV12_Y10C8) && (pix_fmt <= MC_PIXEL_FORMAT_NV21_Y10C8_LSB))
+		return false;
+	else
+		return true;
+}
+#endif
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
@@ -2414,11 +2491,18 @@ Int32 mc_video_check_h264enc_params(const mc_video_codec_enc_params_t * params,
 		VLOG(ERR, "%s Invalid h264 height(%d). Should be [%d, %d] and align with %d.\n",
 			FILE_TAG, params->height,
 			H264_MIN_ENC_PIX_HEIGHT, max_enc_height, H264_PIX_SIZE_ALIGN);
-	} else if ((params->pix_fmt < MC_PIXEL_FORMAT_YUV420P) ||
-		(params->pix_fmt > MC_PIXEL_FORMAT_VYUY422) ) {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	} else if (mc_video_enc_pixfmt_unsupport(params->pix_fmt)) {
+		VLOG(ERR, "%s Invalid h264 pixel format(%d). Should be [%d, %d] or [%d, %d].\n",
+			FILE_TAG, params->pix_fmt,
+			MC_PIXEL_FORMAT_YUV420P, MC_PIXEL_FORMAT_VYUY422,
+			MC_PIXEL_FORMAT_NV12_Y10C8, MC_PIXEL_FORMAT_NV21_Y10C8_LSB);
+#else
+	} else if ((params->pix_fmt < MC_PIXEL_FORMAT_YUV420P || params->pix_fmt > MC_PIXEL_FORMAT_VYUY422)) {
 		VLOG(ERR, "%s Invalid h264 pixel format(%d). Should be [%d, %d].\n",
 			FILE_TAG, params->pix_fmt,
 			MC_PIXEL_FORMAT_YUV420P, MC_PIXEL_FORMAT_VYUY422);
+#endif
 	} else if ((params->bitstream_buf_count < MIN_ENC_BITSTREAM_BUF_CNT) ||
 		(params->bitstream_buf_count > MAX_ENC_BITSTREAM_BUF_CNT)) {
 		VLOG(ERR, "%s Invalid h264 bitstream buffer count(%u). Should be [%u, %u].\n",
@@ -2546,11 +2630,19 @@ Int32 mc_video_check_h265enc_params(const mc_video_codec_enc_params_t * params,
 		VLOG(ERR, "%s Invalid h265 height(%d). Should be [%d, %d] and align with %d.\n",
 			FILE_TAG, params->height, H265_MIN_ENC_PIX_HEIGHT,
 			max_enc_height, H265_PIX_SIZE_ALIGN);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	} else if (mc_video_enc_pixfmt_unsupport(params->pix_fmt)) {
+		VLOG(ERR, "%s Invalid h265 pixel format(%d). Should be [%d, %d] or [%d, %d].\n",
+			FILE_TAG, params->pix_fmt,
+			MC_PIXEL_FORMAT_YUV420P, MC_PIXEL_FORMAT_VYUY422,
+			MC_PIXEL_FORMAT_NV12_Y10C8, MC_PIXEL_FORMAT_NV21_Y10C8_LSB);
+#else
 	} else if ((params->pix_fmt < MC_PIXEL_FORMAT_YUV420P) ||
 		(params->pix_fmt > MC_PIXEL_FORMAT_VYUY422) ) {
 		VLOG(ERR, "%s Invalid h265 pixel format(%d). Should be [%d, %d].\n",
 			FILE_TAG, params->pix_fmt,
 			MC_PIXEL_FORMAT_YUV420P, MC_PIXEL_FORMAT_VYUY422);
+#endif
 	} else if ((params->bitstream_buf_count < MIN_ENC_BITSTREAM_BUF_CNT) ||
 		(params->bitstream_buf_count > MAX_ENC_BITSTREAM_BUF_CNT)) {
 		VLOG(ERR, "%s Invalid h265 bitstream buffer count(%u). Should be [%u, %u].\n",
@@ -2693,11 +2785,19 @@ Int32 mc_video_check_h264dec_params(const mc_video_codec_dec_params_t * params,
 		VLOG(ERR, "%s Invalid feeding mode(%d). Should be [%d, %d].\n",
 			FILE_TAG, params->feed_mode,
 			MC_FEEDING_MODE_STREAM_SIZE, MC_FEEDING_MODE_FRAME_SIZE);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	} else if (mc_video_dec_pixfmt_unsupport(params->pix_fmt)) {
+		VLOG(ERR, "%s Invalid pixel format(%d). Should be [%d, %d] or [%d, %d].\n",
+			FILE_TAG, params->pix_fmt,
+			MC_PIXEL_FORMAT_YUV420P, MC_PIXEL_FORMAT_NV21,
+			MC_PIXEL_FORMAT_NV12_Y10C8, MC_PIXEL_FORMAT_NV21_Y10C8_LSB);
+#else
 	} else if ((params->pix_fmt < MC_PIXEL_FORMAT_YUV420P) ||
 		(params->pix_fmt > MC_PIXEL_FORMAT_NV21)) {
 		VLOG(ERR, "%s Invalid pixel format(%d). Should be [%d, %d].\n",
 			FILE_TAG, params->pix_fmt,
 			MC_PIXEL_FORMAT_YUV420P, MC_PIXEL_FORMAT_NV21);
+#endif
 	} else if ((params->bitstream_buf_size < MIN_DEC_BITSTREAM_BUF_SIZE) ||
 		(params->bitstream_buf_size > MAX_DEC_BITSTREAM_BUF_SIZE)) {
 		VLOG(ERR, "%s Invalid bitstream buffer size(%u). Should be [%u, %u].\n",
@@ -2760,11 +2860,19 @@ Int32 mc_video_check_h265dec_params(const mc_video_codec_dec_params_t * params,
 		VLOG(ERR, "%s Invalid feeding mode(%d). Should be [%d, %d].\n",
 			FILE_TAG, params->feed_mode,
 			MC_FEEDING_MODE_STREAM_SIZE, MC_FEEDING_MODE_FRAME_SIZE);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	} else if (mc_video_dec_pixfmt_unsupport(params->pix_fmt)) {
+		VLOG(ERR, "%s Invalid pixel format(%d). Should be [%d, %d] or [%d, %d].\n",
+			FILE_TAG, params->pix_fmt,
+			MC_PIXEL_FORMAT_YUV420P, MC_PIXEL_FORMAT_NV21,
+			MC_PIXEL_FORMAT_NV12_Y10C8, MC_PIXEL_FORMAT_NV21_Y10C8_LSB);
+#else
 	} else if ((params->pix_fmt <  MC_PIXEL_FORMAT_YUV420P) ||
 		(params->pix_fmt > MC_PIXEL_FORMAT_NV21)) {
 		VLOG(ERR, "%s Invalid pixel format(%d). Should be [%d, %d].\n",
 			FILE_TAG, params->pix_fmt,
 			MC_PIXEL_FORMAT_YUV420P, MC_PIXEL_FORMAT_NV21);
+#endif
 	} else if ((params->bitstream_buf_size < MIN_DEC_BITSTREAM_BUF_SIZE) ||
 		(params->bitstream_buf_size > MAX_DEC_BITSTREAM_BUF_SIZE)) {
 		VLOG(ERR, "%s Invalid bitstream buffer size(%u). Should be [%u, %u].\n",
@@ -2846,9 +2954,9 @@ Int32 mc_video_check_mc_context_init_validity(hb_s32 product_id, media_codec_id_
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
-	if (id == MEDIA_CODEC_ID_H264) {
+	if (mc_video_get_h26x_base_type(id) == MEDIA_CODEC_ID_H264) {
 		if (product_id == (int32_t)PRODUCT_ID_NONE) {
-			product_id = VPU_GetProductId(DEFAULT_CORE_IDX);
+			product_id = VPU_GetProductId(mc_video_get_core_idx(id));
 		}
 
 		if (product_id == (int32_t)PRODUCT_ID_420) {
@@ -2880,11 +2988,11 @@ Int32 mc_video_check_mc_context_validity(const media_codec_context_t * ctx,
 	}
 
 	if (product_id == (int32_t)PRODUCT_ID_NONE) {
-		product_id = VPU_GetProductId(DEFAULT_CORE_IDX);
+		product_id = VPU_GetProductId(mc_video_get_core_idx(ctx->codec_id));
 	}
 	if ((chip_id == (int32_t)CHIP_ID_X3E) && (ctx->encoder) &&
-		(ctx->codec_id == MEDIA_CODEC_ID_H264 ||
-		ctx->codec_id == MEDIA_CODEC_ID_H265)) {
+		(mc_video_get_h26x_base_type(ctx->codec_id) == MEDIA_CODEC_ID_H264 ||
+		 mc_video_get_h26x_base_type(ctx->codec_id) == MEDIA_CODEC_ID_H265)) {
 		if ((ctx->video_enc_params.width * ctx->video_enc_params.height >
 			MAX_X3E_H2645_RESOLUTION) ||
 			(ctx->video_enc_params.width > MAX_X3E_H2645_WIDTH) ||
@@ -2899,6 +3007,10 @@ Int32 mc_video_check_mc_context_validity(const media_codec_context_t * ctx,
 
 	switch (ctx->codec_id) {
 	case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H264_HW1:
+	case MEDIA_CODEC_ID_H264_HW2:
+#endif
 		if (product_id == (int32_t)PRODUCT_ID_420) {
 			VLOG(ERR, "%s Unsupported h264 for current product.\n", FILE_TAG);
 			ret = HB_MEDIA_ERR_UNSUPPORTED_FEATURE;
@@ -2913,6 +3025,10 @@ Int32 mc_video_check_mc_context_validity(const media_codec_context_t * ctx,
 		}
 		break;
 	case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H265_HW1:
+	case MEDIA_CODEC_ID_H265_HW2:
+#endif
 		if (ctx->encoder) {
 			ret = mc_video_check_h265enc_params(&(ctx->video_enc_params),
 					product_id);
@@ -2922,6 +3038,10 @@ Int32 mc_video_check_mc_context_validity(const media_codec_context_t * ctx,
 		}
 		break;
 	case MEDIA_CODEC_ID_MJPEG:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_MJPEG_HW1:
+	case MEDIA_CODEC_ID_MJPEG_HW2:
+#endif
 		if (ctx->encoder) {
 			ret = mc_video_check_mjpegenc_params(&(ctx->video_enc_params));
 		} else {
@@ -2929,6 +3049,10 @@ Int32 mc_video_check_mc_context_validity(const media_codec_context_t * ctx,
 		}
 		break;
 	case MEDIA_CODEC_ID_JPEG:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_JPEG_HW1:
+	case MEDIA_CODEC_ID_JPEG_HW2:
+#endif
 		if (ctx->encoder) {
 			ret = mc_video_check_jpegenc_params(&(ctx->video_enc_params));
 		} else {
@@ -3367,7 +3491,9 @@ static Int32 mc_video_setup_videoenc_openParams(media_codec_context_t * ctx,
 	params->sourceEndian = config->source_endian;
 	params->lineBufIntEn = config->lineBufIntEn;
 	params->cbcrOrder = (int32_t)CBCR_ORDER_NORMAL;
-
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	params->lowLightEnhance = config->low_light_enhance;
+#endif
 	waveParam = &params->EncStdParam.waveParam;
 	//useRecommendEncParam;cuSizeMode;weightPredEnable;coefClearDisable;rdoSkip
 	waveParam->cuSizeMode = 0x07;
@@ -3376,14 +3502,20 @@ static Int32 mc_video_setup_videoenc_openParams(media_codec_context_t * ctx,
 		waveParam->useRecommendEncParam = config->encode_mode;
 	}
 
-	if (ctx->codec_id == MEDIA_CODEC_ID_H264) {
+	if (mc_video_get_h26x_base_type(ctx->codec_id) == MEDIA_CODEC_ID_H264) {
 		extended_sequential = (int32_t)ctx->video_enc_params.h264_enc_config.extended_sequential;
-	} else if (ctx->codec_id == MEDIA_CODEC_ID_H265) {
+	} else if (mc_video_get_h26x_base_type(ctx->codec_id) == MEDIA_CODEC_ID_H265) {
 		extended_sequential = (int32_t)ctx->video_enc_params.h265_enc_config.extended_sequential;
 	} else {
 		VLOG(ERR, "%s [ERROR] Invalid codec_id.\n", FILE_TAG);
 	}
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if (ctx->video_enc_params.pix_fmt >= MC_PIXEL_FORMAT_NV12_Y10C8 &&
+		ctx->video_enc_params.pix_fmt <= MC_PIXEL_FORMAT_NV21_Y10C8_LSB) {
+		extended_sequential = (int32_t)mc_video_enc_get_p10_pixfmt(ctx->video_enc_params.pix_fmt);
+	}
+#endif
 	if (extended_sequential > (int32_t)FORMAT_P10_NONE) {
 		waveParam->internalBitDepth = 10;
 		params->outputFormat = FORMAT_420_P10_16BIT_MSB;
@@ -4229,8 +4361,8 @@ Int32 mc_video_setup_videoenc_params(media_codec_context_t * ctx,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
-	if ((ctx->codec_id != MEDIA_CODEC_ID_H264) &&
-		(ctx->codec_id != MEDIA_CODEC_ID_H265)) {
+	if ((mc_video_get_h26x_base_type(ctx->codec_id) != MEDIA_CODEC_ID_H264) &&
+		(mc_video_get_h26x_base_type(ctx->codec_id) != MEDIA_CODEC_ID_H265)) {
 		VLOG(ERR, "%s <%s:%d> Invalid codec id %d. Should be [%d, %d]!\n",
 			FILE_TAG, __FUNCTION__, __LINE__, ctx->codec_id, MEDIA_CODEC_ID_H264, MEDIA_CODEC_ID_H265);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
@@ -4238,7 +4370,7 @@ Int32 mc_video_setup_videoenc_params(media_codec_context_t * ctx,
 
 	enc_params = &(ctx->video_enc_params);
 	config->codec_ctx = *ctx;
-	config->stdMode = (ctx->codec_id == MEDIA_CODEC_ID_H264) ? STD_AVC : STD_HEVC;
+	config->stdMode = (mc_video_get_h26x_base_type(ctx->codec_id) == MEDIA_CODEC_ID_H264) ? STD_AVC : STD_HEVC;
 	config->picWidth = enc_params->width;
 	config->picHeight = enc_params->height;
 
@@ -4318,10 +4450,21 @@ Int32 mc_video_setup_videoenc_params(media_codec_context_t * ctx,
 
 	config->cbcrInterleave = ((enc_params->pix_fmt == MC_PIXEL_FORMAT_NV12) ||
 		(enc_params->pix_fmt == MC_PIXEL_FORMAT_NV21) ||
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+		(enc_params->pix_fmt == MC_PIXEL_FORMAT_NV12_Y10C8) ||
+		(enc_params->pix_fmt == MC_PIXEL_FORMAT_NV21_Y10C8) ||
+		(enc_params->pix_fmt == MC_PIXEL_FORMAT_NV12_Y10C8_LSB) ||
+		(enc_params->pix_fmt == MC_PIXEL_FORMAT_NV21_Y10C8_LSB) ||
+#endif
 		(enc_params->pix_fmt == MC_PIXEL_FORMAT_NV16) ||
 		(enc_params->pix_fmt == MC_PIXEL_FORMAT_NV61)) ?
 		1 : 0;
-	config->nv21 = (enc_params->pix_fmt == MC_PIXEL_FORMAT_NV21 || enc_params->pix_fmt == MC_PIXEL_FORMAT_NV61) ?
+	config->nv21 = ((enc_params->pix_fmt == MC_PIXEL_FORMAT_NV21) ||
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+		(enc_params->pix_fmt == MC_PIXEL_FORMAT_NV21_Y10C8) ||
+		(enc_params->pix_fmt == MC_PIXEL_FORMAT_NV21_Y10C8_LSB) ||
+#endif
+		(enc_params->pix_fmt == MC_PIXEL_FORMAT_NV61)) ?
 		1 : 0;
 	if (enc_params->pix_fmt == MC_PIXEL_FORMAT_YUYV422) {
 		config->packedFormat = (int32_t)PACKED_YUYV;
@@ -4344,13 +4487,20 @@ Int32 mc_video_setup_videoenc_params(media_codec_context_t * ctx,
 		config->srcFormat = FORMAT_420;
 	}
 
-	if (ctx->codec_id == MEDIA_CODEC_ID_H264) {
+	if (mc_video_get_h26x_base_type(ctx->codec_id) == MEDIA_CODEC_ID_H264) {
 		extended_sequential = (int32_t)enc_params->h264_enc_config.extended_sequential;
-	} else if (ctx->codec_id == MEDIA_CODEC_ID_H265) {
+	} else if (mc_video_get_h26x_base_type(ctx->codec_id) == MEDIA_CODEC_ID_H265) {
 		extended_sequential = (int32_t)enc_params->h265_enc_config.extended_sequential;
 	} else {
 		VLOG(ERR, "%s [ERROR] Invalid codec_id.\n", FILE_TAG);
 	}
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if (enc_params->pix_fmt >= MC_PIXEL_FORMAT_NV12_Y10C8 &&
+		enc_params->pix_fmt <= MC_PIXEL_FORMAT_NV21_Y10C8_LSB) {
+		config->low_light_enhance = TRUE;
+		extended_sequential = (int32_t)mc_video_enc_get_p10_pixfmt(enc_params->pix_fmt);
+	}
+#endif
 
 	if (extended_sequential > (int32_t)FORMAT_P10_NONE) {
 		if (config->packedFormat == (int32_t)PACKED_YUYV) {
@@ -4375,7 +4525,11 @@ Int32 mc_video_setup_videoenc_params(media_codec_context_t * ctx,
 			VLOG(ERR, "%s [ERROR] Invalid packedFormat or srcFormat.\n", FILE_TAG);
 		}
 
-		if (extended_sequential ==  (int32_t)FORMAT_P10_16BIT_LSB) {
+		if ((extended_sequential ==  (int32_t)FORMAT_P10_16BIT_LSB)
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+			|| (extended_sequential ==  (int32_t)FORMAT_P10_16BIT_MSB)
+#endif
+		) {
 			config->source_endian = (int32_t)VDI_128BIT_LE_BYTE_SWAP;
 		}
 	}
@@ -4385,7 +4539,7 @@ Int32 mc_video_setup_videoenc_params(media_codec_context_t * ctx,
 	config->encEOB = 0;
 	config->encEOS = 0;
 	config->outNum = -1;
-	config->coreIdx = DEFAULT_CORE_IDX;
+	config->coreIdx = mc_video_get_core_idx(ctx->codec_id);
 	config->pix_fmt = enc_params->pix_fmt;
 	config->external_framebuffer = enc_params->external_frame_buf;
 	config->id = ctx->codec_id;
@@ -4423,7 +4577,9 @@ static Int32 mc_video_setup_videoDec_openParams(media_codec_context_t * ctx,
 	params->streamEndian = config->streamEndian;
 	params->frameEndian = config->frameEndian;
 	params->enableNonRefFbcWrite = !config->wave.bwOptimization;
-
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	params->lowLightEnhance = config->low_light_enhance;
+#endif
 	params->debug = FALSE;
 	osal_memset(buf, 0x00, sizeof(buf));
 	fd = open(g_vpu_debug_path, (int32_t)((uint32_t)O_RDONLY | (uint32_t)O_CLOEXEC));
@@ -4458,8 +4614,8 @@ Int32 mc_video_setup_videodec_params(media_codec_context_t * ctx,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
-	if ((ctx->codec_id != MEDIA_CODEC_ID_H264) &&
-		(ctx->codec_id != MEDIA_CODEC_ID_H265)) {
+	if ((mc_video_get_h26x_base_type(ctx->codec_id) != MEDIA_CODEC_ID_H264) &&
+		(mc_video_get_h26x_base_type(ctx->codec_id) != MEDIA_CODEC_ID_H265)) {
 		VLOG(ERR, "%s <%s:%d> Invalid codec id %d. Should be [%d, %d]!\n",
 			FILE_TAG, __FUNCTION__, __LINE__, ctx->codec_id, MEDIA_CODEC_ID_H264, MEDIA_CODEC_ID_H265);
 		return HB_MEDIA_ERR_INVALID_PARAMS;
@@ -4484,18 +4640,41 @@ Int32 mc_video_setup_videodec_params(media_codec_context_t * ctx,
 	config->streamEndian = VPU_STREAM_ENDIAN;
 	config->frameEndian = VPU_FRAME_ENDIAN;
 	config->cbcrInterleave = ((dec_params->pix_fmt == MC_PIXEL_FORMAT_NV12) ||
+#ifdef	CONFIG_ARCH_HOBOT_SOC_SIGIB
+		(dec_params->pix_fmt == MC_PIXEL_FORMAT_NV12_Y10C8) ||
+		(dec_params->pix_fmt == MC_PIXEL_FORMAT_NV21_Y10C8) ||
+		(dec_params->pix_fmt == MC_PIXEL_FORMAT_NV12_Y10C8_LSB) ||
+		(dec_params->pix_fmt == MC_PIXEL_FORMAT_NV21_Y10C8_LSB) ||
+#endif
 		(dec_params->pix_fmt == MC_PIXEL_FORMAT_NV21)) ?
 		TRUE : FALSE;
-	config->nv21 = (dec_params->pix_fmt == MC_PIXEL_FORMAT_NV21) ? TRUE : FALSE;
-	config->bitFormat = (ctx->codec_id == MEDIA_CODEC_ID_H264) ? STD_AVC : STD_HEVC;
+	config->nv21 = ((dec_params->pix_fmt == MC_PIXEL_FORMAT_NV21)
+#ifdef	CONFIG_ARCH_HOBOT_SOC_SIGIB
+		|| (dec_params->pix_fmt == MC_PIXEL_FORMAT_NV21_Y10C8)
+		|| (dec_params->pix_fmt == MC_PIXEL_FORMAT_NV21_Y10C8_LSB)
+#endif
+		) ? TRUE : FALSE;
+	config->bitFormat = (mc_video_get_h26x_base_type(ctx->codec_id) == MEDIA_CODEC_ID_H264) ? STD_AVC : STD_HEVC;
 	config->renderType = RENDER_DEVICE_NULL;
 	config->mapType = COMPRESSED_FRAME_MAP;
 	config->enableWTL = TRUE;
 	config->wtlMode = FF_FRAME;
 	config->wtlFormat = FORMAT_420;	//!<< 8 bit YUV
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if ((dec_params->pix_fmt == MC_PIXEL_FORMAT_NV12_Y10C8) ||
+		(dec_params->pix_fmt == MC_PIXEL_FORMAT_NV21_Y10C8) ||
+		(dec_params->pix_fmt == MC_PIXEL_FORMAT_NV12_Y10C8_LSB) ||
+		(dec_params->pix_fmt == MC_PIXEL_FORMAT_NV21_Y10C8_LSB)) {
+		config->low_light_enhance = TRUE;
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		config->wtlFormat = (dec_params->pix_fmt == MC_PIXEL_FORMAT_NV12_Y10C8 || dec_params->pix_fmt == MC_PIXEL_FORMAT_NV21_Y10C8)?
+				FORMAT_420_P10_16BIT_MSB:FORMAT_420_P10_16BIT_LSB;
+	}
+#endif
+
 	// TRUE: non-ref pictures are not stored at reference picture buffer
 	// for saving bandwidth.
-	if (ctx->codec_id == MEDIA_CODEC_ID_H264) {
+	if (mc_video_get_h26x_base_type(ctx->codec_id) == MEDIA_CODEC_ID_H264) {
 		config->wave.bwOptimization = (dec_params->h264_dec_config.bandwidth_Opt) ? TRUE : FALSE;
 		config->reorder = (dec_params->h264_dec_config.reorder_enable) ? 1 : 0;
 		if ((uint32_t)dec_params->h264_dec_config.skip_mode == H264_DEC_SKIP_MODE_THUMB) {
@@ -4524,7 +4703,7 @@ Int32 mc_video_setup_videodec_params(media_codec_context_t * ctx,
 	}
 	config->wave.numVCores = 1;
 	config->fps = RC_DEFAULT_FRAME_RATE;
-	config->coreIdx = DEFAULT_CORE_IDX;
+	config->coreIdx = mc_video_get_core_idx(ctx->codec_id);
 	config->loopCount = 0;
 	config->enableUserData = DEFAULT_USERDATA_H265;
 	config->pix_fmt = dec_params->pix_fmt;
@@ -4698,7 +4877,7 @@ Int32 mc_video_check_intraRefresh_params(const mc_video_intra_refresh_params_t *
 			FILE_TAG, params->intra_refresh_mode,
 			INTRA_REFRESH_MODE_OFF, INTRA_REFRESH_ADAPTIVE_MODE);
 	} else if ((params->intra_refresh_mode == INTRA_REFRESH_ADAPTIVE_MODE) &&
-		(id == MEDIA_CODEC_ID_H264)) {
+		(mc_video_get_h26x_base_type(id) == MEDIA_CODEC_ID_H264)) {
 		VLOG(ERR, "%s H264 doesn't support adaptive intra refresh mode.", FILE_TAG);
 	} else if ((params->intra_refresh_mode == INTRA_REFRESH_ADAPTIVE_MODE) &&
 		(product_id == PRODUCT_ID_420)) {
@@ -4730,12 +4909,20 @@ void mc_video_get_default_intraRefresh_params(mc_video_intra_refresh_params_t *
 		osal_memset(params, 0x00, (int32_t)sizeof(mc_video_intra_refresh_params_t));
 		switch (id) {
 		case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		case MEDIA_CODEC_ID_H264_HW1:
+		case MEDIA_CODEC_ID_H264_HW2:
+#endif
 			params->intra_refresh_mode = (ret == FALSE) ?
 				INTRA_REFRESH_MODE_OFF : pCfg.waveCfg.intraMbRefreshMode;
 			params->intra_refresh_arg = (ret == FALSE) ?
 				0U : (uint32_t)pCfg.waveCfg.intraMbRefreshArg;
 			break;
 		case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		case MEDIA_CODEC_ID_H265_HW1:
+		case MEDIA_CODEC_ID_H265_HW2:
+#endif
 			params->intra_refresh_mode = (ret == FALSE) ?
 				INTRA_REFRESH_MODE_OFF : pCfg.waveCfg.intraRefreshMode;
 			params->intra_refresh_arg = (ret == FALSE) ?
@@ -4763,6 +4950,10 @@ Int32 mc_video_check_deblkFilter_params(const mc_video_deblk_filter_params_t * p
 	ret = HB_MEDIA_ERR_INVALID_PARAMS;
 	switch (id) {
 	case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H264_HW1:
+	case MEDIA_CODEC_ID_H264_HW2:
+#endif
 		if ((params->h264_deblk.disable_deblocking_filter_idc != DEBLK_FILTER_DISABLE_IDC0) &&
 			(params->h264_deblk.disable_deblocking_filter_idc != DEBLK_FILTER_DISABLE_IDC1) &&
 			(params->h264_deblk.disable_deblocking_filter_idc != DEBLK_FILTER_DISABLE_IDC2)) {
@@ -4784,6 +4975,10 @@ Int32 mc_video_check_deblkFilter_params(const mc_video_deblk_filter_params_t * p
 		}
 		break;
 	case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H265_HW1:
+	case MEDIA_CODEC_ID_H265_HW2:
+#endif
 		if ((params->h265_deblk.slice_deblocking_filter_disabled_flag != DEBLK_FILTER_DISABLE_IDC0) &&
 			(params->h265_deblk.slice_deblocking_filter_disabled_flag != DEBLK_FILTER_DISABLE_IDC1)) {
 			VLOG(ERR, "%s Invalid h265 slice_deblocking_filter_disabled_flag parameter(%u). Should be [%u, %u].\n",
@@ -4832,6 +5027,10 @@ void mc_video_get_default_deblkFilter_params(mc_video_deblk_filter_params_t *par
 		osal_memset(params, 0x00, (int32_t)sizeof(mc_video_deblk_filter_params_t));
 		switch (id) {
 		case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		case MEDIA_CODEC_ID_H264_HW1:
+		case MEDIA_CODEC_ID_H264_HW2:
+#endif
 			params->h264_deblk.disable_deblocking_filter_idc =
 				(ret == FALSE) ? DEBLK_FILTER_DISABLE_IDC0 :
 				(uint32_t)pCfg.waveCfg.disableDeblk;
@@ -4843,6 +5042,10 @@ void mc_video_get_default_deblkFilter_params(mc_video_deblk_filter_params_t *par
 				pCfg.waveCfg.betaOffsetDiv2;
 			break;
 		case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		case MEDIA_CODEC_ID_H265_HW1:
+		case MEDIA_CODEC_ID_H265_HW2:
+#endif
 			params->h265_deblk.slice_deblocking_filter_disabled_flag =
 				(ret == FALSE) ? DEBLK_FILTER_DISABLE_IDC0 :
 				(uint32_t)pCfg.waveCfg.disableDeblk;
@@ -4880,6 +5083,10 @@ Int32 mc_video_set_dynamic_deblkFilter_params(EncChangeParam * dynamicParams,
 
 	switch (encConfig->id) {
 	case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H264_HW1:
+	case MEDIA_CODEC_ID_H264_HW2:
+#endif
 		h264_deblk = &encConfig->deblk_filter.h264_deblk;
 		if ((h264_deblk->disable_deblocking_filter_idc != params->h264_deblk.disable_deblocking_filter_idc) ||
 			(h264_deblk->slice_alpha_c0_offset_div2 != params->h264_deblk.slice_alpha_c0_offset_div2) ||
@@ -4909,6 +5116,10 @@ Int32 mc_video_set_dynamic_deblkFilter_params(EncChangeParam * dynamicParams,
 		}
 		break;
 	case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H265_HW1:
+	case MEDIA_CODEC_ID_H265_HW2:
+#endif
 		h265_deblk = &encConfig->deblk_filter.h265_deblk;
 		if ((h265_deblk->slice_deblocking_filter_disabled_flag !=
 			params->h265_deblk.slice_deblocking_filter_disabled_flag) ||
@@ -5114,6 +5325,10 @@ Int32 mc_video_check_VUITiming_params(const mc_video_vui_timing_params_t * param
 	ret = HB_MEDIA_ERR_INVALID_PARAMS;
 	switch (id) {
 	case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H264_HW1:
+	case MEDIA_CODEC_ID_H264_HW2:
+#endif
 		if (params->h264_timing.vui_num_units_in_tick > (uint32_t)VUI_TIMING_MAX_TICK) {
 			VLOG(ERR, "%s Invalid h264 vui_num_units_in_tick parameter(%u). Should be [%u, %u].\n",
 				FILE_TAG, params->h264_timing.vui_num_units_in_tick,
@@ -5131,6 +5346,10 @@ Int32 mc_video_check_VUITiming_params(const mc_video_vui_timing_params_t * param
 		}
 		break;
 	case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H265_HW1:
+	case MEDIA_CODEC_ID_H265_HW2:
+#endif
 		if (params->h265_timing.vui_num_units_in_tick > (uint32_t)VUI_TIMING_MAX_TICK) {
 			VLOG(ERR, "%s Invalid h265 vui_num_units_in_tick parameter(%u). Should be [%u, %u].\n",
 				FILE_TAG, params->h265_timing.vui_num_units_in_tick,
@@ -5171,6 +5390,10 @@ void mc_video_get_default_VUITiming_params(mc_video_vui_timing_params_t * params
 		(void)osal_memset((void *)params, 0x00, sizeof(mc_video_vui_timing_params_t));
 		switch (id) {
 		case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		case MEDIA_CODEC_ID_H264_HW1:
+		case MEDIA_CODEC_ID_H264_HW2:
+#endif
 			params->h264_timing.vui_num_units_in_tick =
 				(ret == FALSE) ? VUI_TIMING_DEFAULT_TICK :
 				pCfg.waveCfg.numUnitsInTick;
@@ -5180,6 +5403,10 @@ void mc_video_get_default_VUITiming_params(mc_video_vui_timing_params_t * params
 			params->h264_timing.fixed_frame_rate_flag = 1;
 			break;
 		case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		case MEDIA_CODEC_ID_H265_HW1:
+		case MEDIA_CODEC_ID_H265_HW2:
+#endif
 			params->h265_timing.vui_num_units_in_tick =
 				(ret == FALSE) ? VUI_TIMING_DEFAULT_TICK :
 				pCfg.waveCfg.numUnitsInTick;
@@ -5212,6 +5439,10 @@ Int32 mc_video_check_VUI_params(const mc_video_vui_params_t * params,
 	ret = HB_MEDIA_ERR_INVALID_PARAMS;
 	switch (id) {
 	case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H264_HW1:
+	case MEDIA_CODEC_ID_H264_HW2:
+#endif
 		if (((int32_t)params->h264_vui.aspect_ratio_info_present_flag != 1) &&
 			((int32_t)params->h264_vui.aspect_ratio_info_present_flag != 0)) {
 			VLOG(ERR, "%s Invalid h264 aspect_ratio_info_present_flag flag(%u)."
@@ -5309,6 +5540,10 @@ Int32 mc_video_check_VUI_params(const mc_video_vui_params_t * params,
 		}
 		break;
 	case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H265_HW1:
+	case MEDIA_CODEC_ID_H265_HW2:
+#endif
 		if ((params->h265_vui.aspect_ratio_info_present_flag != 1U) &&
 			(params->h265_vui.aspect_ratio_info_present_flag != 0U)) {
 			VLOG(ERR, "%s Invalid h265 aspect_ratio_info_present_flag flag(%u)."
@@ -5437,6 +5672,10 @@ void mc_video_get_default_VUI_params(mc_video_vui_params_t *params,
 		(void)osal_memset((void *)params, 0x00, sizeof(mc_video_vui_params_t));
 		switch (id) {
 		case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		case MEDIA_CODEC_ID_H264_HW1:
+		case MEDIA_CODEC_ID_H264_HW2:
+#endif
 			params->h264_vui.aspect_ratio_idc = (ret == FALSE) ?
 				VUI_DEFAULT_ASPECT_RATION_IDC :
 				(uint8_t)pCfg.waveCfg.vuiParam.vuiAspectRatioIdc;
@@ -5455,6 +5694,10 @@ void mc_video_get_default_VUI_params(mc_video_vui_params_t *params,
 			params->h264_vui.vui_fixed_frame_rate_flag = 1;
 			break;
 		case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		case MEDIA_CODEC_ID_H265_HW1:
+		case MEDIA_CODEC_ID_H265_HW2:
+#endif
 			params->h265_vui.aspect_ratio_idc = (ret == FALSE) ?
 				VUI_DEFAULT_ASPECT_RATION_IDC :
 				(uint8_t)pCfg.waveCfg.vuiParam.vuiAspectRatioIdc;
@@ -5527,11 +5770,15 @@ Int32 mc_video_check_slice_params(const mc_video_slice_params_t * params,
 
 	h265_indep_slice_mode = params->h265_slice.h265_independent_slice_mode;
 	h265_dep_slice_mode = params->h265_slice.h265_dependent_slice_mode;
-	product_id = VPU_GetProductId(DEFAULT_CORE_IDX);
+	product_id = VPU_GetProductId(mc_video_get_core_idx(id));
 
 	ret = HB_MEDIA_ERR_INVALID_PARAMS;
 	switch (id) {
 	case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H264_HW1:
+	case MEDIA_CODEC_ID_H264_HW2:
+#endif
 		if ((params->h264_slice.h264_slice_mode != SLICE_H264_MODE_OFF) &&
 			(params->h264_slice.h264_slice_mode != SLICE_H264_MB_MODE)) {
 			VLOG(ERR, "%s Invalid h264 slice mode(%d). Should be [%d, %d].\n",
@@ -5558,6 +5805,10 @@ Int32 mc_video_check_slice_params(const mc_video_slice_params_t * params,
 		}
 		break;
 	case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H265_HW1:
+	case MEDIA_CODEC_ID_H265_HW2:
+#endif
 		if ((product_id == (int32_t)PRODUCT_ID_420) && (h265_indep_slice_mode > SLICE_H265_INDEPEND_CTU_MODE)) {
 			h265_indep_slice_mode -= SLICE_H265_INDEPEND_CTU_MODE;
 		}
@@ -5632,12 +5883,20 @@ void mc_video_get_default_slice_params(mc_video_slice_params_t * params,
 		(void)osal_memset((void *)params, 0x00, sizeof(mc_video_slice_params_t));
 		switch (id) {
 		case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		case MEDIA_CODEC_ID_H264_HW1:
+		case MEDIA_CODEC_ID_H264_HW2:
+#endif
 			params->h264_slice.h264_slice_arg = (ret == FALSE) ? 0 :
 				pCfg.waveCfg.avcSliceArg;
 			params->h264_slice.h264_slice_mode = (ret == FALSE) ? 0 :
 				pCfg.waveCfg.avcSliceMode;
 			break;
 		case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		case MEDIA_CODEC_ID_H265_HW1:
+		case MEDIA_CODEC_ID_H265_HW2:
+#endif
 			params->h265_slice.h265_dependent_slice_arg = (ret == FALSE) ? 0 :
 				pCfg.waveCfg.dependSliceModeArg;
 			params->h265_slice.h265_dependent_slice_mode = (ret == FALSE) ? 0 :
@@ -5649,6 +5908,12 @@ void mc_video_get_default_slice_params(mc_video_slice_params_t * params,
 			break;
 		case MEDIA_CODEC_ID_MJPEG:
 		case MEDIA_CODEC_ID_JPEG:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		case MEDIA_CODEC_ID_MJPEG_HW1:
+		case MEDIA_CODEC_ID_MJPEG_HW2:
+		case MEDIA_CODEC_ID_JPEG_HW1:
+		case MEDIA_CODEC_ID_JPEG_HW2:
+#endif
 			params->mjpeg_slice.mjpeg_slice_height = 0;
 			break;
 		default:
@@ -5676,6 +5941,10 @@ Int32 mc_video_set_dynamic_slice_params(EncChangeParam * dynamicParams,
 
 	switch (encConfig->id) {
 	case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H264_HW1:
+	case MEDIA_CODEC_ID_H264_HW2:
+#endif
 		h264_slice = &encConfig->slice_params.h264_slice;
 		if ((h264_slice->h264_slice_mode != params->h264_slice.h264_slice_mode) ||
 			(h264_slice->h264_slice_arg != params->h264_slice.h264_slice_arg)) {
@@ -5687,6 +5956,10 @@ Int32 mc_video_set_dynamic_slice_params(EncChangeParam * dynamicParams,
 		}
 		break;
 	case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H265_HW1:
+	case MEDIA_CODEC_ID_H265_HW2:
+#endif
 		h265_slice = &encConfig->slice_params.h265_slice;
 		if ((h265_slice->h265_independent_slice_mode != params->h265_slice.h265_independent_slice_mode) ||
 			(h265_slice->h265_independent_slice_arg != params->h265_slice.h265_independent_slice_arg)) {
@@ -5798,6 +6071,10 @@ Int32 mc_video_check_forcePicType_params(const mc_video_force_pic_type_t * param
 	ret = HB_MEDIA_ERR_INVALID_PARAMS;
 	switch (id) {
 	case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H264_HW1:
+	case MEDIA_CODEC_ID_H264_HW2:
+#endif
 		if (params->force_pic_type_enable == 0U) {
 			ret = 0;
 		} else if (params->force_pic_type > FORCE_PIC_TYPE_IDR) {
@@ -5809,6 +6086,10 @@ Int32 mc_video_check_forcePicType_params(const mc_video_force_pic_type_t * param
 		}
 		break;
 	case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H265_HW1:
+	case MEDIA_CODEC_ID_H265_HW2:
+#endif
 		if (params->force_pic_type_enable == 0U) {
 			ret = 0;
 		} else if (params->force_pic_type > FORCE_PIC_TYPE_CRA) {
@@ -5838,7 +6119,15 @@ void mc_video_get_default_forcePicType_params(
 		osal_memset(params, 0x00, sizeof(mc_video_force_pic_type_t));
 		switch (id) {
 		case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		case MEDIA_CODEC_ID_H264_HW1:
+		case MEDIA_CODEC_ID_H264_HW2:
+#endif
 		case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		case MEDIA_CODEC_ID_H265_HW1:
+		case MEDIA_CODEC_ID_H265_HW2:
+#endif
 		default:
 			VLOG(ERR, "%s [ERROR] Invalid media codec id.\n", FILE_TAG);
 			break;
@@ -6428,6 +6717,10 @@ Int32 mc_video_check_predUnit_params(const mc_video_pred_unit_params_t * params,
 	ret = HB_MEDIA_ERR_INVALID_PARAMS;
 	switch (id) {
 	case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H264_HW1:
+	case MEDIA_CODEC_ID_H264_HW2:
+#endif
 		if ((params->h264_intra_pred.constrained_intra_pred_flag != 1U) &&
 			(params->h264_intra_pred.constrained_intra_pred_flag != 0U)) {
 			VLOG(ERR, "%s Invalid h264 constrained intra perdict flag(%u). Should be %u or %u.\n",
@@ -6437,6 +6730,10 @@ Int32 mc_video_check_predUnit_params(const mc_video_pred_unit_params_t * params,
 		}
 		break;
 	case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H265_HW1:
+	case MEDIA_CODEC_ID_H265_HW2:
+#endif
 		if ((params->h265_pred_unit.intra_nxn_enable != 1U) &&
 			(params->h265_pred_unit.intra_nxn_enable != 0U)) {
 			VLOG(ERR, "%s Invalid h265 intra_nxn_enable flag(%u). Should be %u or %u.\n",
@@ -6484,11 +6781,19 @@ void mc_video_get_default_predUnit_params(mc_video_pred_unit_params_t * params,
 		(void)osal_memset((void *)params, 0x00, sizeof(mc_video_pred_unit_params_t));
 		switch (id) {
 		case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		case MEDIA_CODEC_ID_H264_HW1:
+		case MEDIA_CODEC_ID_H264_HW2:
+#endif
 			params->h264_intra_pred.constrained_intra_pred_flag =
 				(ret == FALSE) ? 0U :
 				(uint32_t)pCfg.waveCfg.constIntraPredFlag;
 			break;
 		case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		case MEDIA_CODEC_ID_H265_HW1:
+		case MEDIA_CODEC_ID_H265_HW2:
+#endif
 			params->h265_pred_unit.intra_nxn_enable =
 				(ret == FALSE) ? 1U :
 				(uint32_t)pCfg.waveCfg.intraNxNEnable;
@@ -6528,6 +6833,10 @@ Int32 mc_video_set_dynamic_predUnit_params(EncChangeParam * dynamicParams,
 
 	switch (encConfig->id) {
 	case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H264_HW1:
+	case MEDIA_CODEC_ID_H264_HW2:
+#endif
 		h264_intra_pred = &encConfig->pred_unit.h264_intra_pred;
 		if (h264_intra_pred->constrained_intra_pred_flag != params->h264_intra_pred.constrained_intra_pred_flag) {
 			dynamicParams->constIntraPredFlag = (int32_t)
@@ -6557,6 +6866,10 @@ Int32 mc_video_set_dynamic_predUnit_params(EncChangeParam * dynamicParams,
 		}
 		break;
 	case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H265_HW1:
+	case MEDIA_CODEC_ID_H265_HW2:
+#endif
 		h265_pred_unit = &encConfig->pred_unit.h265_pred_unit;
 		if (h265_pred_unit->constrained_intra_pred_flag !=
 			params->h265_pred_unit.constrained_intra_pred_flag) {
@@ -6664,6 +6977,10 @@ Int32 mc_video_check_transform_params(const mc_video_transform_params_t * params
 	ret = HB_MEDIA_ERR_INVALID_PARAMS;
 	switch (id) {
 	case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H264_HW1:
+	case MEDIA_CODEC_ID_H264_HW2:
+#endif
 		if ((params->h264_transform.transform_8x8_enable != 1U) &&
 			(params->h264_transform.transform_8x8_enable != 0U)) {
 			VLOG(ERR, "%s Invalid h264 transform_8x8_enable flag(%u). Should be %u or %u.\n",
@@ -6690,6 +7007,10 @@ Int32 mc_video_check_transform_params(const mc_video_transform_params_t * params
 		}
 		break;
 	case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H265_HW1:
+	case MEDIA_CODEC_ID_H265_HW2:
+#endif
 		if ((product_id == (int32_t)PRODUCT_ID_420) &&
 			((params->h265_transform.chroma_cb_qp_offset != TRANS_CHROMA_CB_DEFAULT_QP_OFFSET) ||
 			(params->h265_transform.chroma_cr_qp_offset != TRANS_CHROMA_CR_DEFAULT_QP_OFFSET))) {
@@ -6744,6 +7065,10 @@ void mc_video_get_default_transform_params(mc_video_transform_params_t * params,
 		(void)osal_memset((void *)params, 0x00, sizeof(mc_video_transform_params_t));
 		switch (id) {
 		case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		case MEDIA_CODEC_ID_H264_HW1:
+		case MEDIA_CODEC_ID_H264_HW2:
+#endif
 			params->h264_transform.transform_8x8_enable =
 				(ret == FALSE) ? 0U : (uint32_t)pCfg.waveCfg.transform8x8;
 			params->h264_transform.chroma_cb_qp_offset =
@@ -6755,6 +7080,10 @@ void mc_video_get_default_transform_params(mc_video_transform_params_t * params,
 			params->h264_transform.user_scaling_list_enable = 0;
 			break;
 		case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		case MEDIA_CODEC_ID_H265_HW1:
+		case MEDIA_CODEC_ID_H265_HW2:
+#endif
 			params->h265_transform.chroma_cb_qp_offset =
 				(ret == FALSE) ? TRANS_CHROMA_CB_DEFAULT_QP_OFFSET :
 				pCfg.waveCfg.chromaCbQpOffset;
@@ -6788,6 +7117,10 @@ Int32 mc_video_set_dynamic_transform_params(EncChangeParam * dynamicParams,
 
 	switch (encConfig->id) {
 	case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H264_HW1:
+	case MEDIA_CODEC_ID_H264_HW2:
+#endif
 		h264_transform = &params->h264_transform;
 		if ((h264_transform->chroma_cb_qp_offset != encConfig->transform_params.h264_transform.chroma_cb_qp_offset) ||
 			(h264_transform->chroma_cr_qp_offset != encConfig->transform_params.h264_transform.chroma_cr_qp_offset) ||
@@ -6824,6 +7157,10 @@ Int32 mc_video_set_dynamic_transform_params(EncChangeParam * dynamicParams,
 		}
 		break;
 	case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H265_HW1:
+	case MEDIA_CODEC_ID_H265_HW2:
+#endif
 		h265_transform = &params->h265_transform;
 		if ((h265_transform->chroma_cb_qp_offset != encConfig->transform_params.h265_transform.chroma_cb_qp_offset) ||
 			(h265_transform->chroma_cr_qp_offset != encConfig->transform_params.h265_transform.chroma_cr_qp_offset)) {
@@ -6953,13 +7290,21 @@ Int32 mc_video_check_roi_params(const mc_video_roi_params_t * params,
 		return HB_MEDIA_ERR_INVALID_PARAMS;
 	}
 
-	product_id = VPU_GetProductId(DEFAULT_CORE_IDX);
+	product_id = VPU_GetProductId(mc_video_get_core_idx(id));
 	switch (id) {
 	case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H264_HW1:
+	case MEDIA_CODEC_ID_H264_HW2:
+#endif
 		array_count =
 			(VPU_ALIGN16((hb_u32)width) >> ALIGN_16_BIT_SHIFT)*(VPU_ALIGN16((hb_u32)height) >> ALIGN_16_BIT_SHIFT);
 		break;
 	case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H265_HW1:
+	case MEDIA_CODEC_ID_H265_HW2:
+#endif
 		if (product_id == (int32_t)PRODUCT_ID_420) {
 			array_count =
 				(VPU_ALIGN64((hb_u32)width) >> ALIGN_64_BIT_SHIFT)*(VPU_ALIGN64((hb_u32)height) >> ALIGN_64_BIT_SHIFT);
@@ -7113,10 +7458,18 @@ Int32 mc_video_check_roi_params_ex(const mc_video_roi_params_ex_t * params,
 
 	switch (id) {
 	case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H264_HW1:
+	case MEDIA_CODEC_ID_H264_HW2:
+#endif
 		max_ctu_width = VPU_ALIGN16((hb_u32)width) >> ALIGN_16_BIT_SHIFT;
 		max_ctu_height = VPU_ALIGN16((hb_u32)height) >> ALIGN_16_BIT_SHIFT;
 		break;
 	case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H265_HW1:
+	case MEDIA_CODEC_ID_H265_HW2:
+#endif
 		max_ctu_width = VPU_ALIGN64((hb_u32)width) >> ALIGN_64_BIT_SHIFT;
 		max_ctu_height = VPU_ALIGN64((hb_u32)height) >> ALIGN_64_BIT_SHIFT;
 		break;

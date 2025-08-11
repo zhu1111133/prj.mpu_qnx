@@ -25,6 +25,15 @@ save_boot_params:
 	adr	x0, boot_start_addr
 	adr x1, _start
 	str	x1, [x0]
+#if defined(CONFIG_HOBOT_J6B)
+#if defined(CONFIG_SPL_BUILD)
+	mrs x6, sctlr_el3
+	bic x6, x6, #(1 << 19)    /* clear WXN to enable MMU in Secure-EL3 */
+	msr sctlr_el3, x6
+	dsb sy
+	isb
+#endif
+#endif
 
 	/* Returns */
 	b save_boot_params_ret

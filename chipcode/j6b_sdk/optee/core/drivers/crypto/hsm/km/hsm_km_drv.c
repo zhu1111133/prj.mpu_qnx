@@ -55,7 +55,8 @@ static uint8_t std_km_aad[65] __attribute__((aligned(4))) = {
     0xed, 0xfa, 0xce, 0xde, 0xad, 0xbe, 0xef, 0xfe, 0xed, 0xfa, 0xce, 0xde, 0xad, 0xbe, 0xef, 0xab, 0xad,
     0xda, 0xd2, 0x7C, 0xA4, 0x8E, 0x82, 0x99, 0xFC, 0x5A, 0xD3, 0xE9, 0x08, 0xB7, 0x65,
 };
-
+static uint32_t km_reserve_data[32];
+static uint32_t km_get_otp_done;
 /*********************************************************************
  ***************************** Structures  ***************************
  *********************************************************************/
@@ -803,93 +804,6 @@ static TEE_Result hsm_km_set_bin_data(struct hsm_key_obj *key_obj, uint8_t *key_
 
 	return res;
 }
-#if 0
-static TEE_Result hsm_km_alloc_key_buf(struct hsm_key_obj *key_obj,
-								uint32_t data_len,
-							    uint8_t key_type, 
-								uint32_t key_size, 
-								uint8_t key_curve,
-								uint8_t have_info)
-{
-	// uint8_t is_pub = 1;
-	TEE_Result res = TEE_SUCCESS;
-	// mbedtls_pk_context  k_ctx;
-	// mbedtls_rsa_context *p_rsa = NULL;
-	// mbedtls_ecp_keypair *p_ecc = NULL;
-
-	if(!key_obj) {
-		EMSG("%s %d: input buffer size error\n", __func__, __LINE__);
-		res = TEE_ERROR_BAD_PARAMETERS;
-		return res;
-	}
-
-	switch(key_type)
-	{
-		case HSM_KEY_TYPE_RSA_PAIR:
-		{
-			res = hsm_km_rsa_keypair_alloc(&key_obj->attr.rsa_pair, data_len, key_size, 0, have_info);
-			break;
-		}
-		case HSM_KEY_TYPE_RSA_PUB:
-		{
-			res = hsm_km_rsa_keypair_alloc(&key_obj->attr.rsa_pair, data_len, key_size, 1, have_info);
-			break;
-		}
-		case HSM_KEY_TYPE_ECC_PAIR:
-		case HSM_KEY_TYPE_SM2_PAIR:
-		{
-			res = hsm_km_ecc_keypair_alloc(&key_obj->attr.ecc_pair, data_len, key_type, key_curve, 0, have_info);
-			break;
-		}
-		case HSM_KEY_TYPE_ECC_PUB:
-		case HSM_KEY_TYPE_SM2_PUB:
-		{
-			res = hsm_km_ecc_keypair_alloc(&key_obj->attr.ecc_pair, data_len, key_type, key_curve, 1, have_info);
-			break;
-		}
-		case HSM_KEY_TYPE_AES:
-		case HSM_KEY_TYPE_SM4:
-		case HSM_KEY_TYPE_HMAC:
-		case HSM_KEY_TYPE_SYM:
-		case HSM_KEY_TYPE_SHARED_SECRET:
-		{
-			res = hsm_km_sym_keyobj_alloc(&key_obj->attr.sym_key, data_len, key_size, have_info);
-			break;
-		}
-		case HSM_KEY_TYPE_ED25519_PAIR:
-		case HSM_KEY_TYPE_X25519_PAIR:
-		{
-			res = hsm_km_edx_keyobj_alloc(&key_obj->attr.edx25519_pair, data_len, key_type, key_curve, 0, have_info);
-			break;
-		}
-		case HSM_KEY_TYPE_ED25519_PUB:
-		case HSM_KEY_TYPE_X25519_PUB:
-		{
-			res = hsm_km_edx_keyobj_alloc(&key_obj->attr.edx25519_pair, data_len, key_type, key_curve, 1, have_info);
-			break;
-		}
-		case HSM_KEY_TYPE_ED448_PAIR:
-		case HSM_KEY_TYPE_X448_PAIR:
-		{
-			res = hsm_km_edx_keyobj_alloc(&key_obj->attr.edx448_pair, data_len, key_type, key_curve, 0, have_info);
-			break;
-		}
-		case HSM_KEY_TYPE_X448_PUB:
-		case HSM_KEY_TYPE_ED448_PUB:
-		{
-			res = hsm_km_edx_keyobj_alloc(&key_obj->attr.edx448_pair, data_len, key_type, key_curve, 1, have_info);
-			break;
-		}
-		default:
-		{
-			res = TEE_ERROR_BAD_PARAMETERS;
-			break;
-		}
-	}
-
-	return res;
-}
-#endif
 
 static void hsm_km_free_bin_buf(struct hsm_key_obj *key_obj, uint32_t key_type)
 {
@@ -1546,7 +1460,7 @@ uint32_t hsm_km_key_info_get(struct hsm_km_param *param)
 	}
 
 	if(req_msg.Result == HSM_RSP_OK) {
-		EMSG("%s:success to handle in hsm\n",__func__);
+		IMSG("%s:success to handle in hsm\n",__func__);
 		p_desc->srv.info_req.key_type = hsm_req->KeyProps.KeyType;
 		p_desc->srv.info_req.key_curve = hsm_req->KeyProps.m.CurveType;
 		p_desc->srv.info_req.key_bit_len = hsm_req->KeyProps.KeyBitLen;
@@ -1900,6 +1814,13 @@ static uint32_t hsm_km_key_export_raw(struct hsm_km_param *param)
 		EMSG("alloc failed");
 		return res;
 	}
+
+#ifdef DDR_CACHE_COHERENCY
+	cache_operation(TEE_CACHECLEAN,
+		param->key_obj->attr.exenc_key.com_key_buf.data,
+		param->key_obj->attr.exenc_key.com_key_buf.length);
+#endif
+
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	param->key_obj->attr.exenc_key.elem_size = HSM_KM_RSA_PORT_MAXB;
 
@@ -1951,6 +1872,9 @@ static uint32_t hsm_km_key_export_raw(struct hsm_km_param *param)
 	}
 
 	if(req_msg.Result == HSM_RSP_OK) {
+#ifdef DDR_CACHE_COHERENCY
+		cache_operation(TEE_CACHEINVALIDATE, va_addr, hsm_req->KeyContainer.KeyContainerLen);
+#endif
 		memcpy((void *)param->data_addr, va_addr, hsm_req->KeyContainer.KeyContainerLen);
 		param->data_len = hsm_req->KeyContainer.KeyContainerLen;
 	} else {
@@ -1996,6 +1920,12 @@ uint32_t hsm_km_key_export_enc(struct hsm_km_param *param, int64_t kek_id, uint8
 		EMSG("alloc failed");
 		return res;
 	}
+
+#ifdef DDR_CACHE_COHERENCY
+	cache_operation(TEE_CACHECLEAN, param->key_obj->attr.exenc_key.com_key_buf.data,
+		param->key_obj->attr.exenc_key.elem_size);
+#endif
+
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	param->key_obj->attr.exenc_key.elem_size = HSM_KM_RSA_PORT_MAXB;
 
@@ -2055,6 +1985,9 @@ uint32_t hsm_km_key_export_enc(struct hsm_km_param *param, int64_t kek_id, uint8
 	}
 
 	if(req_msg.Result == HSM_RSP_OK) {
+#ifdef DDR_CACHE_COHERENCY
+		cache_operation(TEE_CACHEINVALIDATE, va_addr, hsm_req->KeyContainer.KeyContainerLen);
+#endif
 		memcpy((void *)param->data_addr, va_addr, hsm_req->KeyContainer.KeyContainerLen);
 		param->data_len = hsm_req->KeyContainer.KeyContainerLen;
 	} else {
@@ -2924,6 +2857,10 @@ uint32_t hsm_km_kek_derive(struct hsm_km_param *param, uint8_t *kekaddr, int32_t
 	Hsm_GenKekReqType   *hsm_req = NULL;
 	void *addr;
 
+#ifdef DDR_CACHE_COHERENCY
+	cache_operation(TEE_CACHECLEAN, kekaddr, HSM_ROOT_KEK_SIZE);
+#endif
+
 	memset(&req_msg, 0, sizeof(Hsm_MsgSrvType));
 
 	if((param->part_id & HSM_CORE_TYPE_MASK) == 0u) {
@@ -2971,6 +2908,9 @@ uint32_t hsm_km_kek_derive(struct hsm_km_param *param, uint8_t *kekaddr, int32_t
 		// IMSG("%s:success to handle in hsm\n",__func__);
 		param->key_id_target[0] = hsm_req->KeyId;
 		addr = phys_to_virt(hsm_req->KeyMatAddr, MEM_AREA_TEE_RAM, 32);
+#ifdef DDR_CACHE_COHERENCY
+		cache_operation(TEE_CACHEINVALIDATE, kekaddr, HSM_ROOT_KEK_SIZE);
+#endif
 		memcpy((void *)kekaddr, addr, 32);
 		//TODO
 	} else {
@@ -3095,7 +3035,7 @@ static uint32_t hsm_km_key_update_raw(struct hsm_km_param *param, uint8_t hsm_ke
 	}
 
 	if(req_msg.Result == HSM_RSP_OK) {
-		EMSG("%s:success to handle in hsm\n",__func__);
+		IMSG("%s:success to handle in hsm\n",__func__);
 		res = TEE_SUCCESS;
 	} else {
 		EMSG("%s:fail to handle in hsm (0x%x)\n",__func__,req_msg.Result);
@@ -3211,7 +3151,17 @@ TEE_Result hsm_km_get_unique_key(struct tee_hw_unique_key *hwkey)
 	Hsm_MsgSrvType        req_msg;
 	Hsm_GenKekReqType    *hsm_req = NULL;
 
+	if(km_get_otp_done)
+	{
+		memcpy(hwkey->data, km_reserve_data, HW_UNIQUE_KEY_LENGTH);
+		return ret_val;
+	}
+
 	memset(&req_msg, 0, sizeof(Hsm_MsgSrvType));
+
+#ifdef DDR_CACHE_COHERENCY
+	cache_operation(TEE_CACHECLEAN, hwkey->data, HW_UNIQUE_KEY_LENGTH);
+#endif
 
 	req_msg.Magic = HSM_MSG_DATA_MAGIC;
 	req_msg.SrvType = (uint32_t)HSM_SRV_KEYM;
@@ -3240,7 +3190,12 @@ TEE_Result hsm_km_get_unique_key(struct tee_hw_unique_key *hwkey)
 	}
 
 	if(req_msg.Result == HSM_RSP_OK) {
-		EMSG("%s:success to handle in hsm\n",__func__);
+		IMSG("%s:success to handle in hsm\n",__func__);
+#ifdef DDR_CACHE_COHERENCY
+		cache_operation(TEE_CACHEINVALIDATE, hwkey->data, HW_UNIQUE_KEY_LENGTH);
+#endif
+		memcpy(km_reserve_data, hwkey->data, HW_UNIQUE_KEY_LENGTH);
+		km_get_otp_done = 1;
 	} else {
 		EMSG("%s:fail to handle in hsm (0x%x)\n",__func__,req_msg.Result);
 		ret_val = TEE_ERROR_GENERIC;
@@ -3328,51 +3283,3 @@ TEE_Result hsm_km_get_ta_verify_key(uint8_t *key_data, uint32_t key_data_len, ui
 
 	return hsm_km_get_load_ta_key(&hsm_param, HB_KF_PORT_PUBKEY, key_data, key_data_len);
 }
-
-#if 0
-/**
- * @NO{S06E08C01I}
- * @ASIL{B}
- * @brief init km driver
- *
- * @return 0: success; others: fail
- *
- * @callgraph
- * @callergraph
- * @design
- */
-#ifdef HSM_KM_TEST
-uint32_t hsm_km_init(void)
-{
-	IMSG("%s %d Success\n", __func__, __LINE__);
-	return 0;
-}
-#else
-uint32_t hsm_km_init(void)
-{
-	uint32_t ret = 0;
-
-	// ret = hsm_ipc_service_init();
-
-	return ret;
-}
-#endif
-#endif
-
-#if 0
-/**
- * @NO{S06E08C01I}
- * @ASIL{B}
- * @brief deinit km driver
- *
- * @return 0: success; others: fail
- *
- * @callgraph
- * @callergraph
- * @design
- */
-uint32_t hsm_km_deinit(void)
-{
-	return 0;
-}
-#endif

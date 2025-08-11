@@ -9,6 +9,9 @@
 
 #include "iq_ctrl_ops.h"
 #include "iq_ctrl.h"
+#ifdef __linux__
+#include "linux/string.h"
+#endif
 #include "hobot_sensor_ops.h"
 
 // sensor iq call back
@@ -111,7 +114,7 @@ static int32_t iq_ynr_set_reference_frame_deviation_range(uint32_t flow_id, uint
 static uint32_t iq_ynr_ynr_get_status(uint32_t flow_id, uint32_t slave_mode)
 {
 	struct os_dev *dev = sensor_osdev_get(flow_id);
-	sen_err(dev, "[%s-%d]:ynr func is not register\n", __func__, __LINE__);
+	sen_info(dev, "[%s-%d]:ynr func is not register\n", __func__, __LINE__);
 	return 0;
 }
 

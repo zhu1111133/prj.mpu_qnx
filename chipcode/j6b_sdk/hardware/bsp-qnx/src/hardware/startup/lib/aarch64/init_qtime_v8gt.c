@@ -46,6 +46,7 @@ init_qtime_v8gt(unsigned const vcnt_intr, unsigned const hvcnt_intr) {
 	if (timer_freq == 0) {
 		timer_freq = aa64_sr_rd32(cntfrq_el0);
 	}
+	kprintf("timer_freq:%v\n", timer_freq);
 	invert_timer_freq(qtime, timer_freq);
 
 	/*

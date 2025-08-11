@@ -31,13 +31,16 @@ static slog2_buffer_t buffer_handle;
 int dwc_dma_slog2_init(void)
 {
 	static int init = 0;
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	if (!init) {
 		slog2_buffer_set_config_t buffer_config;
 		const char * const buffer_set_name = "mdma_lib";
 		const char * const buffer_name = "mdma_lib_buffer";
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 		buffer_config.buffer_set_name = (char *)buffer_set_name;
 		buffer_config.num_buffers = 1;
 		buffer_config.verbosity_level = SLOG2_INFO;
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 		buffer_config.buffer_config[0].buffer_name = (char *)buffer_name;
 		buffer_config.buffer_config[0].num_pages = 8;
 		if (slog2_register (&buffer_config, &buffer_handle, 0) == -1) {
@@ -52,9 +55,12 @@ int dwc_dma_slog2_init(void)
 int dwc_dma_slogf(const unsigned char severity, const char* const fmt, ...)
 {
 	int status;
+	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_list arg;
+	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_start (arg, fmt);
 	status = vslog2f (buffer_handle, 0, severity, fmt, arg);
+	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_end (arg);
 	return (status);
 }

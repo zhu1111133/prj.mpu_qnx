@@ -393,7 +393,7 @@ static ssize_t pym_stat_show(struct device *dev, struct device_attribute *attr, 
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],  ## violation reason SYSSW_V_11.5_02
 	pym = (struct j6_pym_dev *)dev_get_drvdata(dev);
-	for (i = 0; i < VIO_MAX_STREAM; i++) {
+	for (i = 0; i < PYM_CTX_MAXIMUM; i++) {
 		if ((pym->stat_info_flag & (u32)1u << i) == 0u)
 			continue;
 		vnode = &pym->vnode[i];
@@ -474,6 +474,43 @@ static DEVICE_ATTR(force_drop, 0220, NULL, pym_force_drop_store);/*PRQA S 4501,0
 /**
  * @NO{S09E02C01}
  * @ASIL{B}
+ * @brief Debug interface that show pym capability;
+ * @param[in] *dev: point to struct device instance;
+ * @param[in] *attr: point to struct device_attribute instance;
+ * @param[out] buf: store output nformation string;
+ * @retval "> 0": success
+ * @retval "<= 0": failure
+ * @param[out] *buf: store information string;
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+ //coverity[HIS_metric_violation:SUPPRESS]
+static ssize_t pym_caps_show(struct device *dev, struct device_attribute *attr, char* buf)
+{
+	u32 i;
+	s32 len;
+	size_t offset = 0;
+	struct j6_pym_dev *pym;
+
+	for (i = 0; i < PYM_MAX_HW_ID; i++) {
+		pym = pym_get_drvdata(i);
+		if (pym == NULL)
+			continue;
+		len = snprintf(&buf[offset], (size_t)PAGE_SIZE - offset,
+			"PYM%d: %d x %d@%dMhz\n", i, pym->max_witdh, pym->max_height, pym->max_frequency / 1000000u);
+		offset += (size_t)len;
+	}
+
+	return (ssize_t)offset;
+}
+static DEVICE_ATTR(pym_capability, 0444, pym_caps_show, NULL);/*PRQA S 4501,0636*/
+/**
+ * @NO{S09E02C01}
+ * @ASIL{B}
  * @brief Debug interface that set special crc value;
  * @param[in] *dev: point to struct device instance;
  * @param[in] *attr: point to struct device_attribute instance;
@@ -521,6 +558,7 @@ static struct attribute *debug_attributes[] = {
 	&dev_attr_loading.attr,
 	&dev_attr_force_drop.attr,
 	&dev_attr_crc_value.attr,
+	&dev_attr_pym_capability.attr,
 	NULL,
 };
 
@@ -549,6 +587,7 @@ static struct attribute_group pym_attr_group = {
  * @callergraph
  * @design
  */
+//coverity[HIS_metric_violation:SUPPRESS]
 static s32 j6_pym_probe(struct platform_device *pdev)
 {
 	s32 ret;
@@ -610,6 +649,22 @@ static s32 j6_pym_probe(struct platform_device *pdev)
 	if (ret < 0) {
 		dev_err(dev, "id read is fail(%d)", ret);
 		return ret;
+	}
+	pym->hw_id = vio_get_alias_id(pym->hw_id);
+
+	ret = of_property_read_u32(dnode, "max-frequency", &pym->max_frequency);
+	if (ret < 0) {
+		pym->max_frequency = PYM_MAX_FREQ;
+	}
+
+	ret = of_property_read_u32(dnode, "max-width", &pym->max_witdh);
+	if (ret < 0) {
+		pym->max_witdh = PYM_MAX_WIDTH;
+	}
+
+	ret = of_property_read_u32(dnode, "max-height", &pym->max_height);
+	if (ret < 0) {
+		pym->max_height = PYM_MAX_HEIGHT;
 	}
 
 	ret = j6_pym_device_node_init(pym);

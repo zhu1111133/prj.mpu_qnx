@@ -1,0 +1,189 @@
+集成指导
+=====================================================================
+
+时序图
+---------------------------------------------------------------------
+下面显示了使用Icu模块的一些时序图:
+
+如下序列图来自 AUTOSAR_SWS_IcuDriver.pdf。
+
+**Icu_Init**
+
+|init|
+
+**Icu_DeInit**
+
+|deinit|
+
+**Icu_SetActivationCondition**
+
+|setactivation|
+
+**Icu_DisableNotification**
+
+|disablenotification|
+
+**Icu_EnableNotification**
+
+|enablenotification|
+
+|setactivation1|
+
+**Icu_GetInputState**
+
+|getinputstate|
+
+**Icu Timestamping**
+
+|starttimestamp|
+
+|timestamps|
+
+**Icu Edge Counting**
+
+|enableedgecount|
+
+**Icu_GetTimeElapsed**
+
+|gettimeelapsed|
+
+**Icu_GetDutyCycleValues**
+
+|gettimeelapsed1|
+
+
+Memmap
+---------------------------------------------------------------------
++----------------------------------------+---------------+-------------------------+
+| **Section name**                       | **Type of     | **Description**         |
+|                                        | section**     |                         |
++----------------------------------------+---------------+-------------------------+
+|                                        |               | Start of Memory Section |
+| ICU_START_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration | for Config Data         |
+|                                        | Data          |                         |
++----------------------------------------+---------------+-------------------------+
+|                                        |               | End of Memory Section   |
+| ICU_STOP_SEC_CONFIG_DATA_UNSPECIFIED   | Configuration | for Config Data         |
+|                                        | Data          |                         |
++----------------------------------------+---------------+-------------------------+
+| ICU_START_SEC_CODE                     | Code          | Start of memory Section |
+|                                        |               | for Code                |
++----------------------------------------+---------------+-------------------------+
+| ICU_STOP_SEC_CODE                      | Code          | End of memory Section   |
+|                                        |               | for Code                |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | Used for variables,     |
+| ICU_START_SEC_VAR_CLEARED_UNSPECIFIED  |               | structures, arrays.     |
+|                                        |               | These variables are     |
+|                                        |               | initialized with zero   |
+|                                        |               | after every reset.      |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | End of above section.   |
+| ICU_STOP_SEC_VAR_CLEARED_UNSPECIFIED   |               |                         |
++----------------------------------------+---------------+-------------------------+
+|                                        | Constant      | Start of Memory Section |
+| ICU_START_SEC_VAR_CONST_UNSPECIFIED    |               | for Constant Data       |
++----------------------------------------+---------------+-------------------------+
+|                                        | Constant      | End of Memory Section   |
+| ICU_STOP_SEC_VAR_CONST_UNSPECIFIED     |               | for Constant Data       |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | Used for variables,     |
+| ICU_START_SEC_VAR_INIT_UNSPECIFIED     |               | structures, arrays.     |
+|                                        |               | These variables are     |
+|                                        |               | initialized with        |
+|                                        |               | certain values after    |
+|                                        |               | every reset.            |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | End of above section.   |
+| ICU_STOP_SEC_VAR_INIT_UNSPECIFIED      |               |                         |
++----------------------------------------+---------------+-------------------------+
+
+多核支持
+---------------------------------------------------------------------
+
+限制性说明
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* 针对J6B，GPIO共三个IO组，分别为GPIO0，GPIO1，GPIO_AON，同一个GPIO组的IO引脚只能配置到一个核上，不可跨核使用。
+
+
+* 同一个PWM IP对应的PWM通道只可绑定在一个核上，不可跨核使用。
+
+* 每一个核都可独立运行Icu_Init及Icu_DeInit接口，相互之间不会影响。
+
+* 当客户将特定ICU通道绑定在某个核上时，需保证该通道对应的中断也配置于该核上。
+
+* 客户可通过EB配置工具配置相应的GPIO组或PWM IP运行在指定的核上。
+
+ICU相关中断绑核说明
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+下图介绍一种基于OS配置工具的ICU中断绑核方式，客户可以此做参考
+
+.. image:: media/Icu_muticore1.png
+    :align: center
+
+举例：
+
+* Core0 配置GPIO组0中断Gpio_Icu0ExtIsr，中断号：68。
+
+* Core1 配置GPIO组1中断Gpio_Icu1ExtIsr，中断号：69。
+
+* Core1 配置PWM中断Pwm_Generic0Isr，中断号：111。
+
+* Core2 配置GPIO组2中断Gpio_Icu2ExtIsr，中断号：70。
+
+* Core2 配置GPIO组3（AON域）中断Gpio_Icu3ExtIsr，中断号：361。
+
+ICU多核EB配置方法
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Icu支持EB工具配置不同的GPIO组或PWM IP于指定的核上，配置方式如下图
+
+.. image:: media/Icu_muticore2.png
+    :align: center
+
+* 上图中，Gpio Module Id代表GPIO组。
+
+* 上图中，Gpio Operation core Id代表指定该GPIO组运行的MCU核。
+
+Other
+---------------------------------------------------------------------
+无。
+
+.. |init| image:: media/init.png
+   
+   
+.. |deinit| image:: media/deinit.png
+   
+   
+.. |setactivation| image:: media/setactivation.png
+   
+   
+.. |disablenotification| image:: media/disablenotification.png
+   
+   
+.. |enablenotification| image:: media/enablenotification.png
+   
+   
+.. |setactivation1| image:: media/setactivation1.png
+   
+   
+.. |getinputstate| image:: media/getinputstate.png
+   
+   
+.. |starttimestamp| image:: media/starttimestamp.png
+   
+   
+.. |timestamps| image:: media/timestamps.png
+   
+   
+.. |enableedgecount| image:: media/enableedgecount.png
+   
+   
+.. |gettimeelapsed| image:: media/gettimeelapsed.png
+   
+   
+.. |gettimeelapsed1| image:: media/gettimeelapsed1.png
+   
+   

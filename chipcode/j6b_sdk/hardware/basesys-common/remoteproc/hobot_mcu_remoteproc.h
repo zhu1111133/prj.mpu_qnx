@@ -12,7 +12,9 @@
 #ifndef HOBOT_MCU_REMOTEPROC_H
 #define HOBOT_MCU_REMOTEPROC_H
 
-// #include <linux/irqreturn.h>
+#ifdef __linux__
+#include <linux/irqreturn.h>
+#endif
 
 /**
  * @NO{S05E05C01U}

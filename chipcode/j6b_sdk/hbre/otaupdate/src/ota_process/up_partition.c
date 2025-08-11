@@ -23,7 +23,7 @@
 #include <math.h>
 #include <fcntl.h>
 #include <sys/ioctl.h>
-#ifdef KERNEL_VER
+#ifdef __linux__
 #include <linux/fs.h>
 #endif
 #include <dirent.h>
@@ -45,7 +45,9 @@ static uint64_t g_len_written;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static ota_upgrade_info g_upgrade_info = { "None", UPGRADE_NOT_START, 0U};
 
+#ifdef __QNX__
 static int32_t copy_part(char *part1, char *part2);
+#endif
 
 
 void set_imgname(const char *imgname) {
@@ -253,6 +255,9 @@ int32_t verify_image_checksum_with_part(const char *md5_expect,
 static void progress_update(ssize_t valid_burned_len) {
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 	uint32_t progress;
+	#ifdef OTA_ZST_TAR
+	static uint32_t cached_progress = 0;
+	#endif
 	g_len_written += (uint64_t)valid_burned_len;
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 	progress = (uint32_t)PROGRESS_START_WRITE + (uint32_t)(
@@ -260,7 +265,12 @@ static void progress_update(ssize_t valid_burned_len) {
 		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		   (float)(PROGRESS_END_WRITE - PROGRESS_START_WRITE));
 	progress =  progress > PROGRESS_END_WRITE ? PROGRESS_END_WRITE : progress;
+	#ifdef OTA_ZST_TAR
+	cached_progress = progress > cached_progress ? progress : cached_progress;
+	set_progress(cached_progress);
+	#else
 	set_progress(progress);
+	#endif
 }
 
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
@@ -299,6 +309,9 @@ static int32_t ota_update_image(partition_info_t *partition_info, int32_t nor_si
 	ota_file_info_t ori_file = { 0 };
 	ota_file_info_t dest_file = { 0 };
 	long img_size;
+	#ifdef OTA_ZST_TAR
+	char img_name[ARRAY_64];
+	#endif
 
 	if (get_part_device_name(partition_info->part_name, cur_dev_path,
 				 dest_file.path, partition_info->type)) {
@@ -313,10 +326,17 @@ static int32_t ota_update_image(partition_info_t *partition_info, int32_t nor_si
 
 	if (0 == strcmp(partition_info->part_name, HSMFW_PART_NAME) ||
 	    0 == strcmp(partition_info->part_name, HSMRCA_PART_NAME)) {
-		if(0 !=hb_uncompress_one(ota_pack_path, unzip_dir, partition_info->part_file)) {
-			OTA_LOGERR("Uncompress %s failed\n", partition_info->part_file);
+		//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+		if (hb_uncompress_one(ota_pack_path, unzip_dir, partition_info->part_file)) {
+			OTA_LOGERR("uncompress %s to %s failed\n", partition_info->part_file, unzip_dir);
 			return -1;
 		}
+		#ifdef OTA_ZST_TAR
+		remove_zst_suffix(partition_info->part_file, img_name, ARRAY_64);
+		//coverity[misra_c_2012_rule_9_1_violation:SUPPRESS], ## violation reason SYSSW_V_9.1_01
+		snprintf(ori_file.path, sizeof(ori_file.path), "%s/%s", unzip_dir,
+		 img_name);
+		#endif
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		if ((img_size = get_file_size(ori_file.path)) <= 0) {
 			OTA_LOGWARN("can not found part:%s image file!\n", ori_file.path);
@@ -342,6 +362,12 @@ static int32_t ota_update_image(partition_info_t *partition_info, int32_t nor_si
 			OTA_LOGERR("Uncompress %s failed\n", ori_file.path);
 			return -1;
 		}
+		#ifdef OTA_ZST_TAR
+		//coverity[misra_c_2012_rule_9_1_violation:SUPPRESS], ## violation reason SYSSW_V_9.1_01
+		remove_zst_suffix(partition_info->part_file, img_name, ARRAY_64);
+		snprintf(ori_file.path, sizeof(ori_file.path), "%s/%s", unzip_dir,
+		 img_name);
+		#endif
 		if ((img_size = get_file_size(ori_file.path)) <= 0) {
 			img_size = 0;
 			OTA_LOGWARN("can not found part:%s image file!\n", ori_file.path);
@@ -364,12 +390,20 @@ static int32_t ota_update_image(partition_info_t *partition_info, int32_t nor_si
 			   ori_file.path, dest_file.path);
 		return ret;
 	}
+	#ifndef OTA_SKIP_MAIN_BACK
 	if (partition_info->type != BAK && strcmp(partition_info->part_name, "keyimage") != 0
 		&& strcmp(partition_info->part_name, "keyimage_ohp") != 0
 	    && 0 != verify_image_checksum_with_part(partition_info->md5[0],
 					    partition_info->md5_scope[0],
 					    dest_file.path, offset)) {
-		OTA_LOGERR("partition:%s after burn emmc:%s check md5 fail\n",
+	#else
+	if (NULL == strstr(partition_info->part_name, "HSM") && strcmp(partition_info->part_name, "keyimage") != 0
+		&& strcmp(partition_info->part_name, "keyimage_ohp") != 0
+	    && 0 != verify_image_checksum_with_part(partition_info->md5[0],
+					    partition_info->md5_scope[0],
+					    dest_file.path, offset)) {
+	#endif /* OTA_SKIP_MAIN_BACK */
+		OTA_LOGERR("partition:%s after burn :%s check md5 fail\n",
 			   partition_info->part_name, dest_file.path);
 		return -1;
 	}
@@ -406,7 +440,6 @@ static int32_t ota_update_image_inc(partition_info_t *partition_info,
 	long img_size;
 	char	     img_path[ARRAY_128];
 
-	set_imgname(partition_info->part_name);
 	snprintf(img_path, sizeof(img_path), "%s/%s", unzip_dir, partition_info->part_file);
 	OTA_LOGINFO("uncompress %s\n", img_path);
 	if(0 != hb_uncompress_one(ota_pack_path, unzip_dir,
@@ -414,6 +447,7 @@ static int32_t ota_update_image_inc(partition_info_t *partition_info,
 		OTA_LOGERR("Uncompress %s failed\n", partition_info->part_file);
 		return -1;
 	}
+	set_imgname(partition_info->part_name);
 	if (get_part_device_name(partition_info->part_name, cur_dev_path,
 				 opp_dev_path, partition_info->type)) {
 		OTA_LOGERR(
@@ -421,6 +455,7 @@ static int32_t ota_update_image_inc(partition_info_t *partition_info,
 			partition_info->part_name);
 		return -1;
 	}
+	OTA_LOGINFO("%s  %s\n", unzip_dir, partition_info->part_file);
 	if ((verify_image_checksum_with_part(partition_info->md5[0],
 					     partition_info->md5_scope[0],
 					     cur_dev_path, 0))) {
@@ -428,9 +463,12 @@ static int32_t ota_update_image_inc(partition_info_t *partition_info,
 	}
 
 	OTA_LOGINFO("\n");
-
+#ifdef OTA_ZST_TAR
+	remove_zst_suffix(img_path, img_file_path, ARRAY_128);
+#else
 	snprintf(img_file_path, sizeof(img_file_path), "%s/%s", unzip_dir,
 		 partition_info->part_file);
+#endif
 	if (ota_check_file(img_file_path, IMAGE_TYPE_FILE) != 0) {
 		OTA_LOGERR("error: image file:%s not exit!\n", img_file_path);
 		return -1;
@@ -441,7 +479,12 @@ static int32_t ota_update_image_inc(partition_info_t *partition_info,
 		return -1;
 	}
 	OTA_LOGINFO("\n");
-	img_size = get_file_size(img_file_path);
+	#ifdef OTA_ZST_TAR
+		img_size = (long)partition_info->md5_scope[0];
+		OTA_LOGINFO("img size: %ld\n", img_size);
+	#else
+		img_size = get_file_size(img_file_path);
+	#endif
 	progress_update(img_size);
 	if (verify_image_checksum_with_part(partition_info->md5[1],
 					    partition_info->md5_scope[1],
@@ -454,6 +497,7 @@ static int32_t ota_update_image_inc(partition_info_t *partition_info,
 	return 0;
 }
 
+#ifdef __QNX__
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_03
 static int32_t ota_update_image_clone(partition_info_t *partition_info)
 {
@@ -492,6 +536,7 @@ static int32_t ota_update_image_clone(partition_info_t *partition_info)
 
 	return 0;
 }
+#endif /* ndef __linux__*/
 
 /**
  * @NO{S21E03C03U}
@@ -554,6 +599,7 @@ int32_t ota_update_partitions(const char *ota_pack_path ,const char *unzip_dir, 
 		case IMAGE_DIFF_UP:
 			ret = ota_update_image_inc(part_info, unzip_dir, ota_pack_path);
 			break;
+		#ifdef __QNX__
 		case CLONE_IMGAE:
 			if (part_info->type == BAK)
 				continue;
@@ -563,6 +609,7 @@ int32_t ota_update_partitions(const char *ota_pack_path ,const char *unzip_dir, 
 				OTA_LOGERR("Partition %s part_type is wrong\n", part_name);
 			}
 			break;
+		#endif
 		default:
 			OTA_LOGERR(
 				"only support image and image diff upgrade method\n");
@@ -735,6 +782,7 @@ int32_t copy_unupgraded_ab_parts(void) {
 		}
 		if (j == update_part->num) { /* Need copy */
 			OTA_LOGINFO("Copy %s to the opposite slot\n", abparts[i]);
+			#ifdef __QNX__
 			if (strlen(BYNAME_PATH) + strlen(abparts[i]) + strlen("_b") >= sizeof(part1)) {
 				OTA_LOGERR("part name trunctated")
 				return -1;
@@ -743,7 +791,7 @@ int32_t copy_unupgraded_ab_parts(void) {
 				OTA_LOGERR("part name trunctated")
 				return -1;
 			}
-
+			#endif
 			if (update_slot == 0) {
 				snprintf(part1, sizeof(part1), "%s%s%s", BYNAME_PATH, abparts[i], "_b");
 				snprintf(part2, sizeof(part2), "%s%s%s", BYNAME_PATH, abparts[i], "_a");

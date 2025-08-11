@@ -5,6 +5,7 @@
 		"medium": "nor",
 		"ota_is_update": false,
 		"part_type": "PERMANENT",
-		"size": "5888k"
+		"no_img": true,
+		"size": "7200k"
 	}
 }

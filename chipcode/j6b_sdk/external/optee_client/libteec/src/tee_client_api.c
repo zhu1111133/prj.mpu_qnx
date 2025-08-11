@@ -126,7 +126,12 @@ err:
 	return -1;
 }
 
+#ifdef __linux__
+static int teec_shm_alloc(int fd, size_t size, int *id)
+#endif
+#ifdef __QNX__
 static int teec_shm_alloc(int fd, size_t size, int *id, shm_handle_t *hd)
+#endif
 {
 	int shm_fd = 0;
 	struct tee_ioctl_shm_alloc_data data;
@@ -134,23 +139,28 @@ static int teec_shm_alloc(int fd, size_t size, int *id, shm_handle_t *hd)
 	memset(&data, 0, sizeof(data));
 
 	data.size = size;
-    data.pid = getpid();
+#ifdef __QNX__
+	data.pid = getpid();
 	data.shm_free = 0;
+#endif
 	shm_fd = ioctl(fd, TEE_IOC_SHM_ALLOC, &data);
 	if (shm_fd < 0)
 		return -1;
 	*id = data.id;
-    *hd = shm_fd;
+#ifdef __QNX__
+	*hd = shm_fd;
 
-    shm_fd = shm_open_handle(data.shm_hd, O_RDWR);
-    if (shm_fd < 0) {
-        EMSG("<%s, %d>shm_open_handle error\n", __FUNCTION__, __LINE__);
-        return -1;
-    }
+	shm_fd = shm_open_handle(data.shm_hd, O_RDWR);
+	if (shm_fd < 0) {
+		EMSG("<%s, %d>shm_open_handle error\n", __FUNCTION__, __LINE__);
+		return -1;
+	}
+#endif
 
 	return shm_fd;
 }
 
+#ifdef __QNX__
 static int teec_shm_free(int fd, int id)
 {
 	int shm_fd = 0;
@@ -159,15 +169,15 @@ static int teec_shm_free(int fd, int id)
 	memset(&data, 0, sizeof(data));
 
 	data.shm_free = 1;
-    data.pid = getpid();
-    data.id = id;
+	data.pid = getpid();
+	data.id = id;
 	shm_fd = ioctl(fd, TEE_IOC_SHM_ALLOC, &data);
 	if (shm_fd < 0)
 		return -1;
 
 	return 0;
 }
-
+#endif
 
 static int teec_shm_register(int fd, void *buf, size_t size, int *id)
 {
@@ -636,7 +646,12 @@ TEEC_Result TEEC_OpenSession(TEEC_Context *ctx, TEEC_Session *session,
 		struct tee_ioctl_open_session_arg arg;
 		uint8_t data[arg_size];
 	} buf;
+#ifdef __linux__
+	struct tee_ioctl_buf_data buf_data;
+#endif
+#ifdef __QNX__
 	struct tee_ioctl_buf_data_open_se buf_data;
+#endif
 	TEEC_SharedMemory shm[TEEC_CONFIG_PAYLOAD_REF_COUNT];
 
 	memset(&buf, 0, sizeof(buf));
@@ -649,8 +664,10 @@ TEEC_Result TEEC_OpenSession(TEEC_Context *ctx, TEEC_Session *session,
 		goto out;
 	}
 
-	/* buf_data.buf_ptr = (uintptr_t)&buf; */
-    /* buf_data.buf_len = sizeof(buf); */
+#ifdef __linux__
+	buf_data.buf_ptr = (uintptr_t)&buf;
+	buf_data.buf_len = sizeof(buf);
+#endif
 
 	arg = &buf.arg;
 	arg->num_params = TEEC_CONFIG_PAYLOAD_REF_COUNT;
@@ -666,17 +683,21 @@ TEEC_Result TEEC_OpenSession(TEEC_Context *ctx, TEEC_Session *session,
 		goto out_free_temp_refs;
 	}
 
-    buf_data.buf_len = sizeof(buf);
-    memcpy(&buf_data.open_arg, &buf, sizeof(buf));
+#ifdef __QNX__
+	buf_data.buf_len = sizeof(buf);
+	memcpy(&buf_data.open_arg, &buf, sizeof(buf));
+#endif
 
-    rc = ioctl(ctx->fd, TEE_IOC_OPEN_SESSION, &buf_data);
+	rc = ioctl(ctx->fd, TEE_IOC_OPEN_SESSION, &buf_data);
 	if (rc) {
 		EMSG("TEE_IOC_OPEN_SESSION failed");
 		eorig = TEEC_ORIGIN_COMMS;
 		res = ioctl_errno_to_res(errno);
 		goto out_free_temp_refs;
 	}
-    memcpy(&buf, &buf_data.open_arg, sizeof(buf));
+#ifdef __QNX__
+	memcpy(&buf, &buf_data.open_arg, sizeof(buf));
+#endif
 	res = arg->ret;
 	eorig = arg->ret_origin;
 	if (res == TEEC_SUCCESS) {
@@ -722,7 +743,12 @@ TEEC_Result TEEC_InvokeCommand(TEEC_Session *session, uint32_t cmd_id,
 		struct tee_ioctl_invoke_arg arg;
 		uint8_t data[arg_size];
 	} buf;
+#ifdef __linux__
+	struct tee_ioctl_buf_data buf_data;
+#endif
+#ifdef __QNX__
 	struct tee_ioctl_buf_data_invoke buf_data;
+#endif
 	TEEC_SharedMemory shm[TEEC_CONFIG_PAYLOAD_REF_COUNT];
 
 	memset(&buf, 0, sizeof(buf));
@@ -737,8 +763,10 @@ TEEC_Result TEEC_InvokeCommand(TEEC_Session *session, uint32_t cmd_id,
 
 	bm_timestamp();
 
-	/* buf_data.buf_ptr = (uintptr_t)&buf; */
-	/* buf_data.buf_len = sizeof(buf); */
+#ifdef __linux__
+	buf_data.buf_ptr = (uintptr_t)&buf;
+	buf_data.buf_len = sizeof(buf);
+#endif
 
 	arg = &buf.arg;
 	arg->num_params = TEEC_CONFIG_PAYLOAD_REF_COUNT;
@@ -759,8 +787,10 @@ TEEC_Result TEEC_InvokeCommand(TEEC_Session *session, uint32_t cmd_id,
 		goto out_free_temp_refs;
 	}
 
+#ifdef __QNX__
 	buf_data.buf_len = sizeof(buf);
-    memcpy(&buf_data.invoke_arg, &buf, sizeof(buf));
+	memcpy(&buf_data.invoke_arg, &buf, sizeof(buf));
+#endif
 
 	rc = ioctl(session->ctx->fd, TEE_IOC_INVOKE, &buf_data);
 	if (rc) {
@@ -769,7 +799,9 @@ TEEC_Result TEEC_InvokeCommand(TEEC_Session *session, uint32_t cmd_id,
 		res = ioctl_errno_to_res(errno);
 		goto out_free_temp_refs;
 	}
-    memcpy(&buf, &buf_data.invoke_arg, sizeof(buf));
+#ifdef __QNX__
+	memcpy(&buf, &buf_data.invoke_arg, sizeof(buf));
+#endif
 
 	res = arg->ret;
 	eorig = arg->ret_origin;
@@ -864,16 +896,22 @@ TEEC_Result TEEC_RegisterSharedMemory(TEEC_Context *ctx, TEEC_SharedMemory *shm)
 		shm->shadow_buffer = NULL;
 		return res;
 	} else {
+#ifdef __linux__
+		fd = teec_shm_alloc(ctx->fd, s, &shm->id);
+		if (fd < 0)
+			return TEEC_ERROR_OUT_OF_MEMORY;
+#endif
+#ifdef __QNX__
 		fd = teec_shm_alloc(ctx->fd, s, &shm->id, &shm->shm_hd);
 		if (fd < 0)
 			return TEEC_ERROR_OUT_OF_MEMORY;
-
-        shm->pid = getpid();
-        shm->fd = ctx->fd;
+		shm->pid = getpid();
+		shm->fd = ctx->fd;
+#endif
 
 		shm->shadow_buffer = mmap(NULL, s, PROT_READ | PROT_WRITE,
 					  MAP_SHARED, fd, 0);
-        close(fd);
+		close(fd);
 		if (shm->shadow_buffer == (void *)MAP_FAILED) {
 			shm->id = -1;
 			return TEEC_ERROR_OUT_OF_MEMORY;
@@ -943,16 +981,23 @@ TEEC_Result TEEC_AllocateSharedMemory(TEEC_Context *ctx, TEEC_SharedMemory *shm)
 		}
 		shm->registered_fd = fd;
 	} else {
+#ifdef __linux__
+		fd = teec_shm_alloc(ctx->fd, s, &shm->id);
+		if (fd < 0)
+			return TEEC_ERROR_OUT_OF_MEMORY;
+#endif
+#ifdef __QNX__
 		fd = teec_shm_alloc(ctx->fd, s, &shm->id, &shm->shm_hd);
 		if (fd < 0)
 			return TEEC_ERROR_OUT_OF_MEMORY;
 
-        shm->pid = getpid();
-        shm->fd = ctx->fd;
+		shm->pid = getpid();
+		shm->fd = ctx->fd;
+#endif
 
-        shm->buffer = mmap(NULL, s, PROT_READ | PROT_WRITE,
-                   MAP_SHARED, fd, 0);
-        close(fd);
+		shm->buffer = mmap(NULL, s, PROT_READ | PROT_WRITE,
+				   MAP_SHARED, fd, 0);
+		close(fd);
 		if (shm->buffer == (void *)MAP_FAILED) {
 			shm->id = -1;
 			return TEEC_ERROR_OUT_OF_MEMORY;
@@ -979,7 +1024,9 @@ void TEEC_ReleaseSharedMemory(TEEC_SharedMemory *shm)
 			close(shm->registered_fd);
 		} else {
 			munmap(shm->shadow_buffer, shm->alloced_size);
-            teec_shm_free(shm->fd, shm->id);
+#ifdef __QNX__
+			teec_shm_free(shm->fd, shm->id);
+#endif
 		}
 	} else if (shm->buffer) {
 		if (shm->registered_fd >= 0) {
@@ -988,7 +1035,9 @@ void TEEC_ReleaseSharedMemory(TEEC_SharedMemory *shm)
 			close(shm->registered_fd);
 		} else {
 			munmap(shm->buffer, shm->alloced_size);
-            teec_shm_free(shm->fd, shm->id);
+#ifdef __QNX__
+			teec_shm_free(shm->fd, shm->id);
+#endif
 		}
 	} else if (shm->registered_fd >= 0) {
 		close(shm->registered_fd);

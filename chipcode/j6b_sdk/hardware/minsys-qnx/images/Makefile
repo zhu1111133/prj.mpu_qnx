@@ -13,10 +13,10 @@ SUFFIXES := .build .ifs .bin
 all: clean j6
 
 
-j6: ifs-hobot-j6e.bin
+j6: ifs-hobot-j6b.bin
 
 
-ifs-hobot-j6e.bin: hobot_j6e.build
+ifs-hobot-j6b.bin: hobot_j6b.build
 	$(HOST_MKIFS) -vvvv -r../../../install $(MKIFSFLAGS) $^ $@
 
 clean:

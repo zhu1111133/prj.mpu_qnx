@@ -20,7 +20,7 @@
 #ifndef __HOBOT_DESERIAL_OPS_H__
 #define __HOBOT_DESERIAL_OPS_H__
 
-#include "hobot_deserial_dev_os.h"
+#include "hobot_deserial_osal.h"
 #include "hobot_vin_vcon_sub.h"
 #include "hobot_deserial_uapi.h"
 
@@ -248,9 +248,14 @@ extern int32_t deserial_device_status_user_show(struct deserial_device_s *des, c
 extern int32_t deserial_device_param_show(struct deserial_device_s *des, const char *name, char *buf);
 extern int32_t deserial_device_param_store(struct deserial_device_s *des, const char *name, const char *buf, int32_t count);
 extern int32_t deserial_device_init(struct deserial_device_s *des);
-extern int32_t deserial_device_unblock(struct deserial_device_s *des);
 extern void deserial_device_exit(struct deserial_device_s *des);
 extern int32_t deserial_driver_init(void);
 extern void deserial_driver_exit(void);
+#ifdef __QNX__
+extern int32_t hobot_deserial_module_init(void);
+extern void  hobot_deserial_module_exit(void);
+extern int deserial_fop_unblock(struct inode *pinode, struct file *pfile);
+extern void deserial_op_cancel(struct deserial_device_s *des);
+#endif
 
 #endif /* __HOBOT_DESERIAL_OPS_H__ */

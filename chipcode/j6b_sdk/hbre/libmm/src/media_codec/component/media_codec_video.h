@@ -157,11 +157,16 @@
 #define GOP_DECODING_REFRESH_TYPE_CRA       1
 #define GOP_DECODING_REFRESH_TYPE_IDR       2
 #define GOP_MIN_PRESET_IDX                  0U
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define GOP_DEFAULT_PRESET_IDX              9U
+#else
 #define GOP_DEFAULT_PRESET_IDX              2U
+#endif
 #define GOP_MAX_PRESET_IDX                  9U
 #define GOP_420_PRESET_IDX1                 1U
 #define GOP_420_PRESET_IDX2                 2U
 #define GOP_420_PRESET_IDX6                 6U
+#define GOP_420_PRESET_IDX9                 9U
 #define GOP_MIN_CUSTOM_SIZE                 1
 #define GOP_MAX_CUSTOM_SIZE                 8
 #define GOP_PIC_TYPE_I                      0U
@@ -383,6 +388,11 @@ typedef enum ENC_CONFIG_MESSAGE {
 #ifdef __cplusplus
 extern "C" {
 #endif				/* __cplusplus */
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	media_codec_id_t mc_video_get_h26x_base_type(media_codec_id_t codec_id);
+#else
+	#define mc_video_get_h26x_base_type(codec_id)	(codec_id)
+#endif
 	Int32 mc_video_check_h264_cbr_params(const mc_h264_cbr_params_t *params);
 	Int32 mc_video_check_h264_vbr_params(const mc_h264_vbr_params_t *params);
 	Int32 mc_video_check_h264_avbr_params(const mc_h264_avbr_params_t *params);

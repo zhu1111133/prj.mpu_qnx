@@ -17,6 +17,11 @@
 #define WWDT_DISABLE_STR				("$wdt_off")
 #define WWDT_ENABLE_STR					("wdt_on")
 
+/**< bootargs is stored at the beginning of the log shm and must be <
+ * log_size(which defined in dts)
+ */
+#define VDSP_BOOTARGS_SIZE (512U)
+
 enum hb_vdsp_notification_type {
 	HB_VDSP_NOTIFICATION_OFFLINE    = 0,
 	HB_VDSP_NOTIFICATION_RUNNING    = 2,

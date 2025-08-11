@@ -380,10 +380,12 @@ typedef struct calib_info_s {
 	int32_t is_legacy;
 	int32_t cal_idevfd;
 	char *sensor_name;
+#ifdef __QNX__
 	int shm_fd;
 	uint64_t handle;
 	int8_t *share_buf_base;
 	uint32_t shmem_size;
+#endif
 } calib_info_t;
 
 #ifdef __cplusplus

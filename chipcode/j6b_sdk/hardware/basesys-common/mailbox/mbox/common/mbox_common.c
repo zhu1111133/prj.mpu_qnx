@@ -64,6 +64,7 @@ int32_t com_clear_src(uint8_t *base, uint8_t mbox_id, uint8_t src_id)
 	uint8_t *addr = IPCMxSOURCE(base, mbox_id);
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 	if (os_read_register(addr) != (uint32_t)BIT(src_id)) {
+		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 		mbox_dbg("access denied\n");
 
 		return -EACCES;

@@ -542,15 +542,16 @@ static int32_t sensor_config_flip_split_setting(sensor_info_t *sensor_info)
 			(strcmp(deserial_if->deserial_name, "max96724") == 0)) {
 			/* max96718/max96722/max96724 not support splitter mode */
 			cam_info("flip setting as PortA-PipeY PortB-PipeZ Link%d\n", sensor_info->deserial_port);
-			if (deserial_if->deserial_addr != INVALID_DEV_ADDR) {
+			if ((deserial_if->deserial_addr != INVALID_DEV_ADDR) &&
+				 ((sensor_info->serial_addr != INVALID_DEV_ADDR) || ((sensor_info->isp_addr != 0U) && (sensor_info->isp_addr != INVALID_DEV_ADDR)))) {
 				pdata = max96712_flip_pipeyz_setting[sensor_info->deserial_port];
-				setting_size = sizeof(max96712_flip_pipeyz_setting[0])/sizeof(uint32_t)/2;
-				ret = camera_reg_i2c_write_array(deserial_if->bus_num, deserial_if->deserial_addr,
-						REG16_VAL8, setting_size, pdata);
-				if (ret < 0) {
-					cam_err("flip split setting des fail\n");
-					return -RET_ERROR;
-				}
+					setting_size = sizeof(max96712_flip_pipeyz_setting[0])/sizeof(uint32_t)/2;
+					ret = camera_reg_i2c_write_array(deserial_if->bus_num, deserial_if->deserial_addr,
+								REG16_VAL8, setting_size, pdata);
+					if (ret < 0) {
+						cam_err("flip split setting des fail\n");
+						return -RET_ERROR;
+					}
 			}
 			pdata = max9295e_flip_pipeyz_setting;
 			setting_size = sizeof(max9295e_flip_pipeyz_setting)/sizeof(uint32_t)/2;
@@ -613,6 +614,7 @@ static void sensor_common_data_init(sensor_info_t *sensor_info,
 	turning_data->reg_width = sensor_info->reg_width;
 	turning_data->mode = sensor_info->sensor_mode;
 	turning_data->sensor_addr = sensor_info->sensor_addr;
+	turning_data->sensor_data.fps = sensor_info->fps;
 	strncpy(turning_data->sensor_name, sensor_info->sensor_name,
 		sizeof(turning_data->sensor_name)-1);
 	return;
@@ -625,6 +627,44 @@ static int32_t sensor_param_init(sensor_info_t *sensor_info,
 	int32_t param_index = (sensor_info->format >> 16) & 0xFF;
 
 	switch(param_index) {
+	case 4:
+		// imx623
+		turning_data->sensor_data.HMAX = 2400;
+		turning_data->sensor_data.VMAX = 1750;
+
+		turning_data->sensor_data.active_width = 1920;
+		turning_data->sensor_data.active_height = 1536;
+		turning_data->sensor_data.lines_per_second = 52500;
+		turning_data->sensor_data.gain_max = 0;
+		turning_data->sensor_data.analog_gain_max = 1310720;
+		turning_data->sensor_data.digital_gain_max = 2088960;
+		turning_data->sensor_data.exposure_time_min = 1;
+		turning_data->sensor_data.exposure_time_max = 1742;
+		turning_data->sensor_data.exposure_time_long_max = 0;
+		turning_data->sensor_data.turning_type = 6;
+		turning_data->sensor_data.conversion = 1;
+		turning_data->sensor_data.exposure_max_bit_width = 24;
+		turning_data->sensor_awb.rb_prec = 8;
+		break;
+	case 3:
+		// imx728
+		turning_data->sensor_data.HMAX = 3856;
+		turning_data->sensor_data.VMAX = 2400;
+
+		turning_data->sensor_data.active_width = 3840;
+		turning_data->sensor_data.active_height = 2160;
+		turning_data->sensor_data.lines_per_second = 96000;
+		turning_data->sensor_data.gain_max = 0;
+		turning_data->sensor_data.analog_gain_max = 2064384;
+		turning_data->sensor_data.digital_gain_max = 2064384;
+		turning_data->sensor_data.exposure_time_min = 1;
+		turning_data->sensor_data.exposure_time_max = 2392;
+		turning_data->sensor_data.exposure_time_long_max = 2392;
+		turning_data->sensor_data.turning_type = 6;
+		turning_data->sensor_data.conversion = 1;
+		turning_data->sensor_data.exposure_max_bit_width = 24;
+		turning_data->sensor_awb.rb_prec = 8;
+		break;
 	case 2:
 		turning_data->sensor_data.HMAX = 2134;
 		turning_data->sensor_data.VMAX = 1265;
@@ -810,6 +850,7 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 	maxdes_ops_t *maxops;
 	deserial_pipe_info_t epipe_info;
 	deserial_info_t *deserial_if = sensor_info->deserial_info;
+	uint32_t enable_mask = 0, remote_mask = 0, i;
 
 	sensor_func(sensor_info, __func__);
 	vin_info("%s: i2c%d: serial 0x%02x extra_mode %d\n", __func__,
@@ -835,7 +876,12 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 				vin_err("max serial init fail\n");
 				return -1;
 			}
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE	//TODO: Adapt Matrix 6p/m same logic
+		} else if (((!SENSOR_CONFIG_ISEN(sensor_info, MIRROR | FLIP)) && (strcmp(deserial_if->deserial_name, "max96792") != 0)) ||
+			((sensor_info->isp_addr != 0U) && (sensor_info->isp_addr != INVALID_DEV_ADDR) && (strcmp(deserial_if->deserial_name, "max96792") == 0))) {
+#else
 		} else if ((sensor_info->isp_addr != 0U) && (sensor_info->isp_addr != INVALID_DEV_ADDR)) {
+#endif
 			(void)memset((void *)&epipe_info, 0, sizeof(epipe_info));
 			maxops = DESERIAL_MAXOPS(deserial_if);
 
@@ -846,6 +892,24 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 			ret = hb_vin_i2c_try_lock(deserial_if->bus_num, lock_timeout);
 			if (ret < 0)
 				return -1;
+
+			ret = camera_deserial_param_parse(deserial_if, "deserial_debug/remote_mask", ISINT, &remote_mask);
+			if (ret == 0) {
+				for (i = 0; i < 4; i++) {
+					if (!(BIT(i) & remote_mask)) {
+						enable_mask |= REMTCH_MASK(i);
+					}
+				}
+				if (maxops->remote_control != NULL) {
+					ret = maxops->remote_control(deserial_if, enable_mask);
+					if (ret < 0) {
+						vin_err("deserial%d %s remount control channel set 0x%x fail\n",
+							deserial_if->index, deserial_if->deserial_name, enable_mask);
+						hb_vin_i2c_unlock(deserial_if->bus_num);
+						return ret;
+					}
+				}
+			}
 
 			ret = maxops->link_enable(deserial_if, (uint8_t)(1 << sensor_info->deserial_port));
 			if (ret < 0) {

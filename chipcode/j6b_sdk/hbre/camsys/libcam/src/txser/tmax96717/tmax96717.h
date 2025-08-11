@@ -29,6 +29,9 @@ typedef struct emode_data_s {
 } emode_data_t;
 
 #define EMDATA_ADD(n, s) {n, sizeof(s), s}
+#define LINK_ALL_FLAG 0x0f
+#define MAX_BIT_NUM	8
+#define PIPE_MAX	4
 
 #define MAX96717_ATTR_BIT_IS_ENABLE(ti, b)	((ti->txser_attr & (0x1U << (b))) != 0U)
 #define MAX96717_ATTR_RESET_DISABLE(ti)		MAX96717_ATTR_BIT_IS_ENABLE(ti, 0U)
@@ -36,18 +39,30 @@ typedef struct emode_data_s {
 #define MAX96717_ATTR_REM_CC_DISABLE(ti)	MAX96717_ATTR_BIT_IS_ENABLE(ti, 2U)
 #define MAX96717_ATTR_GMSL_CHANGE(ti)		MAX96717_ATTR_BIT_IS_ENABLE(ti, 3U)
 #define MAX96717_ATTR_HEARTBEAT_DISABLE(ti)	MAX96717_ATTR_BIT_IS_ENABLE(ti, 4U)
-#define MAX96717_ATTR_INDEPENT_VS(ti)		MAX96717_ATTR_BIT_IS_ENABLE(ti, 5U)
-#define MAX96717_ATTR_DUALLINK_ENABLE(ti)	MAX96717_ATTR_BIT_IS_ENABLE(ti, 6U) /* not used */
-#define MAX96717_ATTR_REGLDO_ENABLE(ti)		MAX96717_ATTR_BIT_IS_ENABLE(ti, 7U) /* not used */
-#define MAX96717_ATTR_FORCE_CSI_ENABLE(ti)	MAX96717_ATTR_BIT_IS_ENABLE(ti, 8U)
-#define MAX96717_ATTR_PERF_ENABLE(ti)		MAX96717_ATTR_BIT_IS_ENABLE(ti, 9U)
+#define MAX96717_ATTR_QUICK_INIT_ENABLE(ti)	MAX96717_ATTR_BIT_IS_ENABLE(ti, 5U)
+#define MAX96717_ATTR_INDEPENT_VS(ti)		MAX96717_ATTR_BIT_IS_ENABLE(ti, 6U)
+#define MAX96717_ATTR_DUALLINK_ENABLE(ti)	MAX96717_ATTR_BIT_IS_ENABLE(ti, 7U) /* not used */
+#define MAX96717_ATTR_REGLDO_ENABLE(ti)		MAX96717_ATTR_BIT_IS_ENABLE(ti, 8U) /* not used */
+#define MAX96717_ATTR_FORCE_CSI_ENABLE(ti)	MAX96717_ATTR_BIT_IS_ENABLE(ti, 9U)
+#define MAX96717_ATTR_PERF_ENABLE(ti)		MAX96717_ATTR_BIT_IS_ENABLE(ti, 10U)
+#define MAX96717_ATTR_MIPI_RESET_DISABLE(ti)	MAX96717_ATTR_BIT_IS_ENABLE(ti, 11U)
+#define MAX96717_ATTR_INIT_ADDR(ti)		((ti->txser_attr >> 24) & 0x7F)
 
 #define INVALID_DEV_ADDR	(0xFF)
 #define MAX96717_DEFAULT_ADDR	(0x40)
 
 #define MAX96717_DEV_ID		(0xBF)
+#define MAX96717_VIDEO_TX2	(0x112)
 
 #define MAXIM_DEV_ID_REG_ADDR	(0xD)
+#define MAXIM_VIDEO_TX2_PCLKDET	(0x80)
+
+#define MAXIM_DIAG_EN_ADDR	(0x5)
+#define MAXIM_DIAG_EN_VAL	(0x90)
+
+#define PHY_LP_ERR_MAX96717REG 		(0x33B)
+#define PHY_LP_ERR_MAX96717REG_N	(6)
+#define POST_MLBIST_MAX96717REG		(0x1d20)
 
 #define MAX96717_DUMP_REGS { \
 	0x0013, \
@@ -166,6 +181,23 @@ uint8_t max96717_enable_spec_perf_setting[] = {
 	0x04, 0x80, 0x14, 0x17, 0x00,	// disable AGC/DFE adatation
 	0x04, 0x80, 0x14, 0x32, 0x7f,	// change OSN loop mode
 	0x04, 0x80, 0x14, 0xce, 0x19,	// enable GMSL negative output for 6G
+};
+
+uint8_t max96717_mipi_reset_setting[] = {
+	0x04, 0x80, 0x03, 0x30, 0x08,
+	0x04, 0x80, 0x03, 0x30, 0x00,
+};
+
+enum max96717_subid_reg {
+	MAX96717_UNLOCK			= 0,
+	MAX96717_MIPI_ERR		= 1,
+	MAX96717_POST_ERR		= 2,
+	MAX96717_VID_LOCK		= 7,
+};
+
+enum max96717_subid_gpio {
+	MAX96717_LOCK			= 14,
+	MAX96717_ERRB			= 15,
 };
 
 #ifdef __cplusplus

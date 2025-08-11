@@ -57,7 +57,7 @@
 
 #define NUM_VRINGS                   (0x02)
 //#define VRING_ALIGN                (CORE_COM_VRING_ALIGN)
-#define RING_TX                      (CORE_COM_SHMEM_BASE_A_SIDE)
+#define RING_TX                      (VDSP_IPC_MEM_ADDR_PA)
 #define RING_RX                      (RING_TX+VRING_SIZE)
 #define VRING_NUM                    (CORE_COM_TX_RX_BUFFER_NUM)
 /*#define SHMEM_LEN ((CORE_COM_TX_RX_BUFFER_NUM*CORE_COM_TX_RX_DESC_SIZE)*2)+ \

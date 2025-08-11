@@ -31,7 +31,7 @@ static int32_t poc_diag_node_init(poc_diag_info_t *info) {
   if (gpio_index > 0) {
     parent_node = cam_diag_get_nodes(1);
     if (parent_node) {
-      parent_node->diag_id = CAM_POC_DIAG_ID(info[n].rx, 0, POC_INT_ERR, info[n].poc_id);
+      parent_node->diag_id = CAM_POC_DIAG_ID(info[n].rx, 0xF, POC_INT_ERR, info[n].poc_id);
       parent_node->port_mask = info[n].port_mask;
       parent_node->diag_type = CAM_GPIO_TYPE(gpio_index);
       parent_node->diag_flag = DIAG_MON_START;
@@ -55,7 +55,7 @@ static int32_t poc_diag_node_init(poc_diag_info_t *info) {
         vin_err("Failed get diag nodes\n");
         return -1;
       }
-      reg_node->diag_id = CAM_POC_DIAG_ID(info[n].rx, 0, err, info[n].poc_id);
+      reg_node->diag_id = CAM_POC_DIAG_ID(info[n].rx, 0xF, err, info[n].poc_id);
       reg_node->diag_status = 0;
       reg_node->port_mask = info[n].port_mask;
       reg_node->diag_type = CAM_DIAG_REG;

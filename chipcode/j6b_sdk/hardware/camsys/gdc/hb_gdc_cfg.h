@@ -24,7 +24,6 @@ typedef struct gdc_config_s {
 	 * range:N/A; default: N/A
 	 */
 	uint64_t config_addr;
-
 	/**
 	 * @var gdc_config::config_size
 	 * gdc config size in 32bit parameters.

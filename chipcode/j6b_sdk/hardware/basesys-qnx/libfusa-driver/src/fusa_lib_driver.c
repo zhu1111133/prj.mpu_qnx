@@ -9,6 +9,7 @@
 /******************************************************************************/
 
 #include <osal.h>
+#include <hobot_diag.h>
 #include "fusa_lib_driver.h"
 #include "fusa_lib_driver_osal.h"
 #include <poll.h>
@@ -1104,7 +1105,7 @@ int32_t diag_clear_stl_errcnt(uint16_t module_id)
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
-int32_t fchm_code_set_vm(uint16_t fchm_id, uint16_t fchm_err_code, int8_t vm_id)
+int32_t fchm_code_set_vm(uint16_t fchm_id, uint16_t fchm_err_code, uint32_t vm_id)
 {
 	struct set_vm_fchm_info vm_info;
 	int32_t ret_r;

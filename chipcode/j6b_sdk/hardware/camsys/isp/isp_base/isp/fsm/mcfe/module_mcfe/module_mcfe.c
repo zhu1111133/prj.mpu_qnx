@@ -136,10 +136,6 @@ int module_mcfe_init(uint32_t hw_id)
 		mcfe_hwif_mcfe_output_hblank_write(hw_id, ISP_HBLANK_DEFAULT);
 	}
 
-	system_isp_write_32(phy_addr_isp(hw_id) + 0x404, 0x03c001e0);
-	system_isp_write_32(phy_addr_isp(hw_id) + 0x408, 0x03c001e0);
-	system_isp_write_32(phy_addr_isp(hw_id) + 0x40c, 0x03c001e0);
-	system_isp_write_32(phy_addr_isp(hw_id) + 0x410, 0x03c001e0);
 	acamera_frontend_mcfe_enable_flow_control_write(phy_addr_isp(hw_id), 1);
 
 	system_isp_write_32(phy_addr_isp(hw_id) + 0x72c, 0x00f000f0);

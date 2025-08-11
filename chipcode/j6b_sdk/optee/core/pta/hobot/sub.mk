@@ -17,3 +17,4 @@ subdirs-$(CFG_HB_OTFCRC) += otfcrc
 subdirs-$(CFG_HB_HSM_KM) += keymanager
 subdirs-$(CFG_HOBOT) += hsm_errcode_trans
 subdirs-$(CFG_HSMLOG) += hsm_log
+subdirs-$(CFG_OPTEELOG) += optee_log

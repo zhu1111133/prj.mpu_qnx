@@ -309,6 +309,8 @@ void frame_manager_close(struct vio_framemgr *this)
 		vio_err("%s: framemgr is NULL", __func__);
 		return;
 	}
+	if (this->num_frames == 0u)
+		return;
 
 	vio_e_barrier_irqs(this, flags);/*PRQA S 2996*/
 	this->num_frames = 0;
@@ -368,7 +370,7 @@ s32 frame_manager_flush(struct vio_framemgr *this)
 	vio_x_barrier_irqr(this, flags);/*PRQA S 2996*/
 
 	if (this->queued_count[FS_FREE] != this->num_frames) {
-		vio_err("%s: Free count != frame numbers\n", __func__);
+		vio_warn("%s: Free count != frame numbers\n", __func__);
 		return -EFAULT;
 	}
 
@@ -542,10 +544,8 @@ s32 vio_frame_iommu_map(void *iommu_dev,
 {
 	s32 ret = 0;
 
-#ifdef HOBOT_USE_SMMU
 	if (iommu_dev == NULL)
 		return ret;
-#endif
 	if (frame->internal_buf == 0u && frame->buf_shared == 0u) {
 		vio_frame_info_to_vbuf(frame);
 		ret = vio_handle_ext_buffer(&frame->vbuf);
@@ -583,10 +583,9 @@ EXPORT_SYMBOL(vio_frame_iommu_map);
 void vio_frame_iommu_unmap(void *iommu_dev,
 		struct vio_frame *frame)
 {
-#ifdef HOBOT_USE_SMMU
 	if (iommu_dev == NULL)
 		return;
-#endif
+
 	vio_iommu_unmap(iommu_dev, &frame->vbuf);
 
 	if (frame->internal_buf == 0u)

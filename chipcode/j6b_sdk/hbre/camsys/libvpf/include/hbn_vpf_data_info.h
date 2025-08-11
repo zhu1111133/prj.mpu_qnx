@@ -17,7 +17,7 @@ extern "C" {
 #include <hb_mem_mgr.h>
 #include "hb_gdc_data_info.h"
 
-#define HBN_VFLOW_PIPELINE_MAX 24u
+#define HBN_VFLOW_PIPELINE_MAX 64u
 #define HBN_VIO_BUFFER_MAX_PLANES 4u
 #define HBN_METADATA_SIZE (4 * 1024) //4KB
 
@@ -123,6 +123,45 @@ typedef enum vpf_bind_mode_e {
 	BIND_M2M_OUTPUT,
 } vpf_bind_mode_t;
 
+typedef enum HBN_VMODULE_TYPE {
+	HBN_VIN_MODULE,
+	HBN_ISP_MODULE,
+	HBN_PYM_MODULE,
+	HBN_MODULE_MAX
+} HBN_VMODULE_TYPE_E;
+
+typedef enum HBN_VEVENT_TYPE {
+	HBN_INFO_FRAME_START = 1u << 0u,
+	HBN_INFO_FRAME_DONE = 1u << 1u,
+	HBN_INFO_EVENT_ALL = 0xFFFFFFFF,
+} HBN_VEVENT_TYPE_E;
+
+struct hbn_vevent {
+	uint32_t pipe_id;//通路编号
+	HBN_VMODULE_TYPE_E module_type; //模块类型
+	HBN_VEVENT_TYPE_E event_type; //事件类型
+	uint32_t hw_frame_id; //硬件帧号，记录SOC收到的帧数
+	uint32_t sw_frame_id; //软件帧号，通路中通用帧号，除基于时间戳跳帧场景外，都等于硬件帧号
+	uint64_t hw_timestamps; //第一个pixel到CIM侧记录的RTC时间戳 （us）
+	uint64_t fs_timestamps; //帧处理开始的时间（us）
+	uint64_t fe_timestamps; //帧处理结束的时间（us）
+	uint64_t event_timestamps; //事件触发的时间（us）
+	uint32_t event_cnt; //事件触发的次数
+	uint32_t reserved[8];
+};
+
+#define HB_VIO_BUFF_MAX_NUM 16u
+typedef struct hbn_buf_info_s {
+	int32_t buf_num; /**< buffer number. */
+	uint32_t buf_type;
+	hb_mem_graphic_buf_t buf[HB_VIO_BUFF_MAX_NUM];
+	hb_mem_graphic_buf_group_t group_buf[HB_VIO_BUFF_MAX_NUM];
+} hbn_buf_info_t;
+
+typedef struct vio_buf_info_s {
+	hbn_buf_info_t ibuf;
+	hbn_buf_info_t obuf;
+} vio_buf_info_t;
 
 #ifdef __cplusplus
 }

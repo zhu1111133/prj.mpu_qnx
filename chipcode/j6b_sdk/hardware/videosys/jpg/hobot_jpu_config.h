@@ -12,14 +12,15 @@
 
 /* if the driver want to use interrupt service from kernel ISR */
 #define JPU_SUPPORT_ISR
-#define JPU_ENABLE_CLOCK
 
-#if defined(__linux__)
+#ifdef __linux__
+#define JPU_ENABLE_CLOCK
 #define USE_MUTEX_IN_KERNEL_SPACE
 /* SUPPORT_TIMEOUT_RESOLUTION for high resolution time control */
 #define SUPPORT_TIMEOUT_RESOLUTION
 #else
-#define USE_SHARE_SEM_BT_KERNEL_AND_USER
+// #define USE_SHARE_SEM_BT_KERNEL_AND_USER
+#define USE_MUTEX_IN_KERNEL_SPACE
 #endif
 
 #ifdef JPU_SUPPORT_ISR

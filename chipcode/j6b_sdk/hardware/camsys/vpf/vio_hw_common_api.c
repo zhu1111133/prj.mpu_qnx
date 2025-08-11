@@ -27,7 +27,7 @@ static void vio_check_rback_error(void __iomem *base_addr, const struct vio_reg_
 		vpf_dev->vstl->stl_ops.stl_rback(base_addr, reg, val);
 }
 
-
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
 void vio_send_irq_missmatch_error(u32 id, u32 hw_id)
 {
 	struct hobot_vpf_dev *vpf_dev;
@@ -263,11 +263,6 @@ void vio_hw_dump_regs(const void __iomem *base_addr,
 	u32 reg_value;
 
 	for(i = 0; i < total_cnt; i++) {
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_01
-#ifdef __QNX__
-		if (regs[i].sfr_offset == 0U)
-			continue;
-#endif
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		reg_value = readl(base_addr + regs[i].sfr_offset);/*PRQA S 0497*/
 		vio_info("[DUMP] reg:[%s][0x%04X], value:[0x%08X]\n",

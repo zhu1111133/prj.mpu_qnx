@@ -24,7 +24,7 @@
 /**
  * @NO{S21E13C01U}
  * @ASIL{B}
- * @brief allocate physical continuous memory
+ * @brief allocate memory from slub cache
  *
  * @param[in] size: memory size to allocate
  * @param[in] flags: allocation flags, mainly used to align linux GFP_ATOMIC and GFP_KERNEL
@@ -51,7 +51,7 @@ static inline void *osal_kmalloc(size_t size, uint32_t flags)
 /**
  * @NO{S21E13C01U}
  * @ASIL{B}
- * @brief allocate physical continuous memory and initialized with all 0
+ * @brief allocate memory from slub cache and initialized with all 0
  *
  * @param[in]  size: memory size to allocate
  * @param[in] flags: allocation flags, mainly used to align linux GFP_ATOMIC and GFP_KERNEL
@@ -86,6 +86,44 @@ static inline void osal_kfree(void *ptr)
 {
 	kfree(ptr);
 }
+
+
+/**
+ * @NO{S21E13C01U}
+ * @ASIL{B}
+ * @brief allocate physical continuous memory
+ *
+ * @param[in] size: memory size to allocate
+ * @param[in] flags: allocation flags, mainly used to align linux GFP_ATOMIC and GFP_KERNEL
+ *                   other OS can ignore this param
+ * @return virtual address.
+ */
+#define osal_kmalloc_pmc(size, flags) osal_kmalloc(size, flags)
+
+
+
+/**
+ * @NO{S21E13C01U}
+ * @ASIL{B}
+ * @brief allocate physical continuous memory and initialized with all 0
+ *
+ * @param[in]  size: memory size to allocate
+ * @param[in] flags: allocation flags, mainly used to align linux GFP_ATOMIC and GFP_KERNEL
+ *
+ * @return virtual address.
+ */
+#define osal_kzalloc_pmc(size, flags) osal_kzalloc(size, flags)
+
+
+/**
+ * @NO{S21E13C01U}
+ * @ASIL{B}
+ * @brief deallocate memory
+ *
+ * @param[in] ptr: pointer to memor
+ */
+#define osal_kfree_pmc(ptr) osal_kfree(ptr)
+
 
 /**
  * @NO{S21E13C01U}

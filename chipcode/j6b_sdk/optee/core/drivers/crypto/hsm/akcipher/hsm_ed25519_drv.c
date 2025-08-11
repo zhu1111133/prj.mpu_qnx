@@ -25,7 +25,7 @@
 
 #define HSM_ED25519_KEY_SIZE UL(256)
 
-TEE_Result crypto_acipher_gen_ed25519_key(struct montgomery_keypair *key __unused,
+TEE_Result crypto_acipher_gen_ed25519_key_hsm(struct montgomery_keypair *key __unused,
 					  size_t key_size __unused)
 {
 	return TEE_ERROR_NOT_IMPLEMENTED;
@@ -43,7 +43,7 @@ TEE_Result crypto_acipher_gen_ed25519_key(struct montgomery_keypair *key __unuse
  * @callergraph
  * @design
  */
-TEE_Result crypto_acipher_alloc_ed25519_keypair(struct montgomery_keypair *key,
+TEE_Result crypto_acipher_alloc_ed25519_keypair_hsm(struct montgomery_keypair *key,
 						size_t key_size_bits)
 {
 	if (key == NULL || key_size_bits != HSM_ED25519_KEY_SIZE)
@@ -81,7 +81,7 @@ TEE_Result crypto_acipher_alloc_ed25519_keypair(struct montgomery_keypair *key,
  * @callergraph
  * @design
  */
-TEE_Result crypto_acipher_alloc_ed25519_public_key(struct montgomery_public_key *key,
+TEE_Result crypto_acipher_alloc_ed25519_public_key_hsm(struct montgomery_public_key *key,
 						size_t key_size_bits)
 {
 	if (key == NULL || key_size_bits != HSM_ED25519_KEY_SIZE)
@@ -158,7 +158,7 @@ static TEE_Result hsm_acipher_ed25519_sign(Hsm_EddsaMode mode,
  * @callergraph
  * @design
  */
-TEE_Result crypto_acipher_ed25519ctx_sign(struct montgomery_keypair *key,
+TEE_Result crypto_acipher_ed25519ctx_sign_hsm(struct montgomery_keypair *key,
 					  const uint8_t *msg, size_t msg_len,
 					  uint8_t *sig, size_t *sig_len,
 					  bool ph_flag,
@@ -188,7 +188,7 @@ TEE_Result crypto_acipher_ed25519ctx_sign(struct montgomery_keypair *key,
  * @callergraph
  * @design
  */
-TEE_Result crypto_acipher_ed25519_sign(struct montgomery_keypair *key,
+TEE_Result crypto_acipher_ed25519_sign_hsm(struct montgomery_keypair *key,
 				       const uint8_t *msg, size_t msg_len,
 				       uint8_t *sig, size_t *sig_len)
 {
@@ -257,7 +257,7 @@ static TEE_Result hsm_acipher_ed25519_verify(Hsm_EddsaMode mode,
  * @callergraph
  * @design
  */
-TEE_Result crypto_acipher_ed25519ctx_verify(struct montgomery_public_key *key,
+TEE_Result crypto_acipher_ed25519ctx_verify_hsm(struct montgomery_public_key *key,
 					    const uint8_t *msg, size_t msg_len,
 					    const uint8_t *sig, size_t sig_len,
 					    bool ph_flag,
@@ -287,7 +287,7 @@ TEE_Result crypto_acipher_ed25519ctx_verify(struct montgomery_public_key *key,
  * @callergraph
  * @design
  */
-TEE_Result crypto_acipher_ed25519_verify(struct montgomery_public_key *key,
+TEE_Result crypto_acipher_ed25519_verify_hsm(struct montgomery_public_key *key,
 					 const uint8_t *msg, size_t msg_len,
 					 const uint8_t *sig, size_t sig_len)
 {

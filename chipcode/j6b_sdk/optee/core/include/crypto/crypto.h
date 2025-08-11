@@ -210,6 +210,18 @@ TEE_Result crypto_acipher_alloc_ecc_public_key(struct ecc_public_key *s,
 TEE_Result crypto_acipher_alloc_ecc_keypair(struct ecc_keypair *s,
 					    uint32_t key_type,
 					    size_t key_size_bits);
+TEE_Result crypto_acipher_alloc_ecc_public_key_lib(struct ecc_public_key *s,
+	uint32_t key_type,
+	size_t key_size_bits);
+TEE_Result crypto_acipher_alloc_ecc_keypair_lib(struct ecc_keypair *s,
+	uint32_t key_type,
+	size_t key_size_bits);
+TEE_Result crypto_acipher_alloc_ecc_public_key_hsm(struct ecc_public_key *s,
+						uint32_t key_type,
+						size_t key_size_bits);
+TEE_Result crypto_acipher_alloc_ecc_keypair_hsm(struct ecc_keypair *s,
+						 uint32_t key_type,
+						 size_t key_size_bits);
 void crypto_acipher_free_ecc_public_key(struct ecc_public_key *s);
 TEE_Result crypto_acipher_alloc_x25519_keypair(struct montgomery_keypair *s,
 					       size_t key_size_bits);
@@ -217,7 +229,10 @@ TEE_Result crypto_acipher_alloc_ed25519_keypair(struct montgomery_keypair *s,
 						size_t key_size_bits);
 TEE_Result crypto_acipher_alloc_ed25519_public_key(struct montgomery_public_key *key,
 					size_t key_size);
-
+TEE_Result crypto_acipher_alloc_ed25519_keypair_hsm(struct montgomery_keypair *s,
+						size_t key_size_bits);
+TEE_Result crypto_acipher_alloc_ed25519_public_key_hsm(struct montgomery_public_key *key,
+					size_t key_size);			
 /*
  * Key generation functions
  */
@@ -230,23 +245,40 @@ TEE_Result crypto_acipher_gen_x25519_key(struct montgomery_keypair *key,
 					 size_t key_size);
 TEE_Result crypto_acipher_gen_ed25519_key(struct montgomery_keypair *key,
 					  size_t key_size);
+TEE_Result crypto_acipher_gen_ed25519_key_hsm(struct montgomery_keypair *key,
+					size_t key_size);					  
 TEE_Result crypto_acipher_ed25519_sign(struct montgomery_keypair *key,
 				       const uint8_t *msg, size_t msg_len,
 				       uint8_t *sig, size_t *sig_len);
+TEE_Result crypto_acipher_ed25519_sign_hsm(struct montgomery_keypair *key,
+const uint8_t *msg, size_t msg_len,
+uint8_t *sig, size_t *sig_len);
 TEE_Result crypto_acipher_ed25519ctx_sign(struct montgomery_keypair *key,
 					  const uint8_t *msg, size_t msg_len,
 					  uint8_t *sig, size_t *sig_len,
 					  bool ph_flag,
 					  const uint8_t *ctx, size_t ctxlen);
+TEE_Result crypto_acipher_ed25519ctx_sign_hsm(struct montgomery_keypair *key,
+						const uint8_t *msg, size_t msg_len,
+						uint8_t *sig, size_t *sig_len,
+						bool ph_flag,
+						const uint8_t *ctx, size_t ctxlen);
 TEE_Result crypto_acipher_ed25519_verify(struct montgomery_public_key *key,
 					 const uint8_t *msg, size_t msg_len,
 					 const uint8_t *sig, size_t sig_len);
+TEE_Result crypto_acipher_ed25519_verify_hsm(struct montgomery_public_key *key,
+						const uint8_t *msg, size_t msg_len,
+						const uint8_t *sig, size_t sig_len);					
 TEE_Result crypto_acipher_ed25519ctx_verify(struct montgomery_public_key *key,
 					    const uint8_t *msg, size_t msg_len,
 					    const uint8_t *sig, size_t sig_len,
 					    bool ph_flag,
 					    const uint8_t *ctx, size_t ctxlen);
-
+TEE_Result crypto_acipher_ed25519ctx_verify_hsm(struct montgomery_public_key *key,
+							const uint8_t *msg, size_t msg_len,
+							const uint8_t *sig, size_t sig_len,
+							bool ph_flag,
+							const uint8_t *ctx, size_t ctxlen);
 TEE_Result crypto_acipher_dh_shared_secret(struct dh_keypair *private_key,
 					   struct bignum *public_key,
 					   struct bignum *secret);
@@ -503,5 +535,15 @@ TEE_Result crypto_aes_expand_enc_key(const void *key, size_t key_len,
  */
 void crypto_aes_enc_block(const void *enc_key, size_t enc_keylen,
 			  unsigned int rounds, const void *src, void *dst);
+
+/*
+ * crypto_set_solution_ver() - Set Solution version
+ * @version: 0: old solution;1:new solution
+ */
+void crypto_set_solution_ver(uint32_t version);
+/*
+ * crypto_set_solution_ver() - get Solution version
+ */
+uint32_t crypto_get_solution_ver(void);
 
 #endif /* __CRYPTO_CRYPTO_H */

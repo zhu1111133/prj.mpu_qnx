@@ -33,7 +33,6 @@ adbfs_cleanup() {
     if [ -d $USBCFS/usb_gadget/g1 ]; then
         echo ">>>>>>>>>>>>> g1 is exist. delete it!"
         cd $USBCFS/usb_gadget/g1
-        echo '' > UDC
 
         # remove function, configs & strings
         rm configs/c.1/ffs.adb
@@ -62,7 +61,13 @@ adbd_start() {
         modprobe hb_usb
     fi
 
-    devmem 0x39400030 32 0
+    # set ultrasoc bypass
+    soc_name="$(cat /sys/class/boardinfo/soc_name)"
+    if echo "$soc_name" | grep -qE 'J6[EM]';then
+        devmem 0x39400030 32 0
+    else
+        devmem 0x39030040 32 0
+    fi
     sleep 0.5
 
     #adb configfs cleanup
@@ -81,7 +86,7 @@ adbd_start() {
     mkdir strings/0x409
     soc_uid="$(cat /sys/class/boardinfo/soc_uid)"
     if echo "$soc_uid" | grep -qE '^0+$';then
-        serial="$(cat /proc/cmdline  | grep -oP '(?<=hobotboot.serial=)\d+')"
+        serial="$(cat /proc/cmdline  | grep -oP '(?<=hobotboot.serial=)\S+')"
     else
         serial="$(cat /sys/class/boardinfo/soc_uid | cut -c1-16)"
     fi
@@ -102,11 +107,15 @@ adbd_start() {
     #     fi
     # fi
 
+    if [ -z $serial ]; then
+        serial="Horizon Robotics Adb"   # Use default serial number for other cases(eg. Nand Boot without emmc)
+    fi
+
     echo $serial> strings/0x409/serialnumber
 
     #Update following if you want to
     echo "Horizon Robotics" > strings/0x409/manufacturer
-    echo "Journey 6E" > strings/0x409/product
+    echo "$soc_name" > strings/0x409/product
 
     #Create gadget configuration
     mkdir configs/c.1
@@ -135,17 +144,19 @@ adbd_start() {
     #Enable the Gadget
     #Replace "39820000.usb" with your platform UDC driver as found in /sys/class/udc/
     if  is_usb_gadget; then
-        echo "39820000.dwc3" > $USBCFS/usb_gadget/g1/UDC
+        ls /sys/bus/platform/devices |grep dwc3 |head -n 1 > $USBCFS/usb_gadget/g1/UDC
         echo "device mode adb gadget enabled"
     fi
 }
 
 adbd_stop() {
+    #stop adb daemon
+    killall -9 $NAME
+
+    sleep 0.5
+
     #adb configfs cleanup
     adbfs_cleanup
-
-    #stop adb daemon
-    kill -9 $NAME
 }
 
 case $1 in

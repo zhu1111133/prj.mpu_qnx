@@ -41,6 +41,9 @@ enum ion_heap_type {
 								 * contiguous*/
 	ION_HEAP_TYPE_SRAM_LIMIT,	/**< memory allocated from sram limit heap.*/
 	ION_HEAP_TYPE_INLINE_ECC,	/**< memory allocated from inline ecc heap.*/
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	ION_HEAP_TYPE_UNCACHE,
+#endif
 	ION_NUM_HEAPS = 16,
 };
 
@@ -53,12 +56,14 @@ enum ion_heap_type {
 #define ION_HEAP_CMA_RESERVED_MASK (1U << ION_HEAP_TYPE_CMA_RESERVED)		/**< cma reserved heap mask */
 #define ION_HEAP_TYPE_SRAM_LIMIT_MASK	(1U << ION_HEAP_TYPE_SRAM_LIMIT)	/**< limit sram heap mask.*/
 #define ION_HEAP_TYPE_INLINE_ECC_MASK	(1U << ION_HEAP_TYPE_INLINE_ECC)		/**< inline ecc heap mask.*/
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#define ION_HEAP_TYPE_UNCACHE_MASK	(uint32_t)((uint32_t)1U << (uint32_t)ION_HEAP_TYPE_UNCACHE)
+#endif
 
 #define ION_FLAG_CACHED 1				/**< cached flag */
 #define ION_FLAG_CACHED_NEEDS_SYNC 2	/**< cached needs sync flag */
 #define ION_FLAG_USE_POOL		4		/**< use memory pool flag*/
-#define ION_FLAG_READ_PORT		8
-#define ION_FLAG_WRITE_PORT		16
+#define ION_FLAG_USE_SG			8		/**< use memory scatter list alloc support flag*/
 #define ION_FLAG_INITIALIZED 256		/**< buffer alloc with initialized flag*/
 #define ION_FLAG_UNINITIALIZED 512		/**< buffer alloc with uninitialized flag*/
 
@@ -144,9 +149,6 @@ struct ion_share_and_phy_data {
 	uint64_t paddr;				/**< buffer physical address.*/
 	uint64_t len;				/**< buffer size.*/
 	uint64_t reserved;			/**< reserved.*/
-#ifdef __QNX__
-	shm_handle_t shm_handle;
-#endif
 };
 
 /**
@@ -242,11 +244,31 @@ struct ion_import_buf_group_data {
 	int64_t flags[ION_MAX_BUFFER_NUM];
 };
 
-struct ion_permission_data {
-	int32_t share_id;		/**< share handle id*/
-	uint32_t owner_flags;
-	uint32_t group_flags;
-	uint32_t other_flags;
+#define ION_LABEL_LEN	16U
+
+struct ion_buffer_label_data {
+	ion_user_handle_t	handle;		/**< ion handle id.*/
+	char				label[ION_LABEL_LEN];
+	uint32_t			reserved[3];
+};
+
+/**
+ * @struct ion_sg_info_data
+ * Define the descriptor of ion scatter list information data.
+ * @NO{S21E04C01I}
+ */
+struct ion_sg_info_data {
+	ion_user_handle_t handle;	/**< ion handle address.*/
+	uint64_t first_paddr;	/**< buffer1 physical address.*/
+	uint64_t first_len;			/**< buffer1 size.*/
+	uint64_t sec_paddr;		/**< buffer1 physical address.*/
+	uint64_t sec_len;				/**< buffer1 size.*/
+	uint64_t reserved;			/**< reserved.*/
+};
+
+struct ion_heap_info_data {
+	uint64_t heap_size[(uint32_t)ION_NUM_HEAPS];
+	int32_t num;
 };
 
 #define ION_IOC_MAGIC 0x49U
@@ -369,9 +391,11 @@ struct ion_permission_data {
 
 #define ION_IOC_FREE_GRAPH_BUF_GROUP		_IOWR(ION_IOC_MAGIC, 39U, struct ion_import_buf_group_data)	/**< ion driver free graphic buffer group command.*/
 
-#define ION_IOC_PERMISSION_SET				_IOWR(ION_IOC_MAGIC, 41U, struct ion_permission_data)
+#define ION_IOC_BUF_LABEL_SET		_IOWR(ION_IOC_MAGIC, 40U, struct ion_buffer_label_data)
 
-#define ION_IOC_PERMISSION_GET				_IOWR(ION_IOC_MAGIC, 42U, struct ion_permission_data)
+#define ION_IOC_BUF_SG_INFO_GET		_IOWR(ION_IOC_MAGIC, 41U, struct ion_sg_info_data)
+
+#define ION_IOC_HEAP_INFO_GET		_IOWR(ION_IOC_MAGIC, 44U, struct ion_heap_info_data)
 
 #ifdef __cplusplus
 }

@@ -36,12 +36,12 @@
 #include <hb_idu_common.h>
 #include <hb_idu_hw.h>
 
-#include "hb_mipi_tx_dphy_drv.h"
+#include "hb_mipi_tx_dphy_drv_qnx.h"
 #include "hb_mipi_csi_device_ops.h"
 #include "hb_mipi_csi_device_debug.h"
 #include "hb_mipi_dsi_host.h"
 #include "hb_mipi_dsi_host_ops.h"
-#include "hb_ide_wrapper_drv.h"
+#include "hb_ide_wrapper_drv_qnx.h"
 
 
 /*idu vnode head file*/
@@ -260,6 +260,7 @@ static int32_t hb_mipi_dsi_host_remove_os(struct platform_device *pdev)
 }
 
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 void *ide_thread(void *arg)
 {
 	static char ide_of_node[MAX_DISP_NUM][32] = {"ide"};
@@ -276,6 +277,7 @@ void *ide_thread(void *arg)
 }
 
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 void *mipidphy_thread(void *arg)
 {
 	static char mipidphy_of_node[MAX_DISP_NUM][32] = {"mipi_tx_dphy"};
@@ -292,11 +294,16 @@ void *mipidphy_thread(void *arg)
 }
 
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 void *idu_thread(void *arg)
 {
   	uint32_t index;
 	struct platform_device *pdev = NULL;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	static char idu_of_node[MAX_DISP_NUM][32] = {"idu0"};
+#else
 	static char idu_of_node[MAX_DISP_NUM][32] = {"idu0", "idu1"};
+#endif
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct camsys_thread_entity* idu_entity = (struct camsys_thread_entity *)arg;
 	if (idu_entity == NULL) {
@@ -318,11 +325,16 @@ void *idu_thread(void *arg)
 }
 
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 void *mipidev_thread(void *arg)
 {
 	uint32_t index;
 	struct platform_device *pdev = NULL;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	static char mipidev_of_node[MAX_DISP_NUM][32] = {"mipi_dev0"};
+#else
 	static char mipidev_of_node[MAX_DISP_NUM][32] = {"mipi_dev0", "mipi_dev1"};
+#endif
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct camsys_thread_entity* mipi_dev_entity = (struct camsys_thread_entity *)arg;
 	if (mipi_dev_entity == NULL) {
@@ -342,7 +354,7 @@ void *mipidev_thread(void *arg)
 	mipi_dev_entity->pdev[index]= pdev;
 	return NULL;
 }
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 void *mipidsi_thread(void *arg)
 {
@@ -369,5 +381,5 @@ void *mipidsi_thread(void *arg)
 	mipi_dsi_entity->pdev[index]= pdev;
 	return NULL;
 }
-
+#endif
 

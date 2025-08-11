@@ -12,18 +12,11 @@
 
 #define pr_fmt(fmt) "regmap-ipc: " fmt
 
-#if defined(REGMAP_QNX)
-#include <linux_compat.h>
+#ifdef __QNX__
 #include "regmap-ipc_qnx.h"
-#else
-#include "regmap-ipc_lnx.h"
 #endif
-
+#include "internal.h"
 #include "regmap-ipc.h"
-
-#ifdef __KERNEL__
-#include <asm/arch_timer.h>
-#endif
 
 /**
  * @def PL320_BASE_SIZE
@@ -265,7 +258,14 @@ regmap_ipc_ops(void *context, enum regmap_ipc_ops_type ops, uint32_t offset,
 	struct regmap_ipc_entry *entry;
 	uint32_t cpu_idx;
 	osal_spinlock_t *lock;
-	ulong flags;
+	uint64_t flags;
+#ifdef __linux__
+	unsigned long timeout_jiffies;
+	unsigned long start_jiffies;
+	unsigned long now_jiffies;
+#else
+	uint32_t timeout_us = (uint32_t)TIMEOUT_CNT * (uint32_t)USEC_PER_MSEC;
+#endif
 	uint32_t is_timeout = 0U;
 	uint32_t addr;
 	uint32_t timestamp_idx;
@@ -276,7 +276,6 @@ regmap_ipc_ops(void *context, enum regmap_ipc_ops_type ops, uint32_t offset,
 	uint64_t syscnt_val;
 	uint64_t val64;
 	uint64_t debug_count;
-	uint32_t timeout_us = (uint32_t)TIMEOUT_CNT * (uint32_t)USEC_PER_MSEC;
 
 	ret = regmap_ipc_check_valid(per_dev_data, offset);
 	if (ret < 0) {
@@ -318,6 +317,10 @@ regmap_ipc_ops(void *context, enum regmap_ipc_ops_type ops, uint32_t offset,
 	sram_writeq(syscnt_val, &timestamp_ptr->guest_request_sent);
 	syscnt_val = 0;
 
+#ifdef __linux__
+	start_jiffies = jiffies;
+	timeout_jiffies = start_jiffies + msecs_to_jiffies(TIMEOUT_CNT);
+#endif
 	while(1) {
 		addr = readl(&entry->addr);
 		if ((addr & REGMAP_IPC_OPERATION_MASK) == REGMAP_IPC_HOST_DONE_BIT) {
@@ -325,11 +328,21 @@ regmap_ipc_ops(void *context, enum regmap_ipc_ops_type ops, uint32_t offset,
 			break;
 		}
 
+#ifdef __linux__
+		/* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01 */
+		now_jiffies = jiffies;
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS] ## violation reason SYSSW_V_10.8_01
+		if (time_after(now_jiffies, timeout_jiffies)) {
+			is_timeout = 1U;
+			break;
+		}
+#else
 		if (--timeout_us == 0U) {
 			is_timeout = 1U;
 			break;
 		}
-
+#endif
 		/* coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01 */
 		osal_udelay(1);
 	}
@@ -350,28 +363,28 @@ regmap_ipc_ops(void *context, enum regmap_ipc_ops_type ops, uint32_t offset,
 		osal_pr_err("ipc timeout, begin dump debug msg:\n");
 
 		val64 = sram_readq(&share_mem->config.send_count);
-		osal_pr_err("global send_count: \t\t%lu\n", val64);
+		osal_pr_err("global send_count: \t\t%llu\n", val64);
 
 		val64 = sram_readq(&share_mem->config.receive_count);
-		osal_pr_err("global receive_count: \t%lu\n", val64);
+		osal_pr_err("global receive_count: \t%llu\n", val64);
 
 		debug_count = min((uint64_t)REGMAP_IPC_TIMESTAMP_SIZE, send_count);
 		for (i = 1; i <= debug_count; i++) {
 			timestamp_ptr = &core_data->debug_info->timestamp[(send_count - debug_count + i) % REGMAP_IPC_TIMESTAMP_SIZE];
 			val64 = sram_readq(&timestamp_ptr->send_count);
-			osal_pr_err("%lu:\n", val64);
+			osal_pr_err("%llu:\n", val64);
 
 			val64 = sram_readq(&timestamp_ptr->guest_request_sent);
-			osal_pr_err("\tguest_request_sent: \t%lu\n", val64);
+			osal_pr_err("\tguest_request_sent: \t%llu\n", val64);
 
 			val64 = sram_readq(&timestamp_ptr->host_begin_handle);
-			osal_pr_err("\thost_begin_handle: \t%lu\n", val64);
+			osal_pr_err("\thost_begin_handle: \t%llu\n", val64);
 
 			val64 = sram_readq(&timestamp_ptr->host_end_handle);
-			osal_pr_err("\thost_end_handle: \t%lu\n", val64);
+			osal_pr_err("\thost_end_handle: \t%llu\n", val64);
 
 			val64 = sram_readq(&timestamp_ptr->guest_receive_done);
-			osal_pr_err("\tguest_receive_done: \t%lu\n", val64);
+			osal_pr_err("\tguest_receive_done: \t%llu\n", val64);
 		}
 		ret = -ETIMEDOUT;
 		osal_spin_unlock(&core_data->lock);
@@ -621,6 +634,11 @@ struct regmap * __regmap_init_ipc(struct device *dev, uint32_t addr, uint32_t si
 	return res;
 }
 
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+EXPORT_SYMBOL_GPL(__regmap_init_ipc);
+
 /**
  * @NO{S18E15C01I}
  * @ASIL{B}
@@ -674,6 +692,11 @@ __devm_regmap_init_ipc(struct device *dev, uint32_t addr, uint32_t size,
 	return res;
 }
 
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+EXPORT_SYMBOL_GPL(__devm_regmap_init_ipc);
+
 /**
  * @NO{S18E15C01I}
  * @ASIL{B}
@@ -707,6 +730,10 @@ int32_t regmap_syscon_ipc_init(struct device *dev)
 
 	return 0;
 }
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+EXPORT_SYMBOL_GPL(regmap_syscon_ipc_init);
 
 /**
  * @NO{S18E15C01U}
@@ -739,11 +766,7 @@ regmap_ipc_init_share_mem(struct platform_device *pdev,
 	struct device *dev = &pdev->dev;
 	struct device_node *np = dev->of_node;
 
-#if defined(REGMAP_QNX)
-	possible_cpu_num = 6;
-#else
 	possible_cpu_num = num_possible_cpus();
-#endif
 
 	need_share_mem = (uint32_t)(sizeof(struct regmap_ipc_config) +
 		possible_cpu_num * sizeof(struct regmap_ipc_entry) + sizeof(struct regmap_share_mem_debug_info));
@@ -913,12 +936,15 @@ regmap_ipc_init_ipc_resource(struct platform_device *pdev,
 	}
 
 	share_mem = core_data->share_mem;
+	// coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 	dev_dbg(dev, "share_mem->config.magic:0x%x\n", share_mem->config.magic);
 
-	/* reset for test */
+#ifdef __QNX__
+	/* For regmap restart */
 	if (share_mem->config.magic == SHARE_MEM_ACORE_MAGIC) {
 		share_mem->config.magic = SHARE_MEM_MCU_MAGIC;
 	}
+#endif
 
 	if (share_mem->config.magic != SHARE_MEM_MCU_MAGIC) {
 		dev_warn(&pdev->dev, "host is not ready\n");
@@ -958,7 +984,12 @@ regmap_ipc_init_ipc_resource(struct platform_device *pdev,
  * @design
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+#ifdef __linux__
+static int regmap_ipc_probe(struct platform_device *pdev)
+#else
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int regmap_ipc_probe(struct platform_device *pdev)
+#endif
 {
 	struct device *dev = &pdev->dev;
 	int32_t ret;
@@ -1009,6 +1040,7 @@ int regmap_ipc_probe(struct platform_device *pdev)
 	return 0;
 }
 
+#ifdef __linux__
 /**
  * @NO{S18E15C01U}
  * @ASIL{B}
@@ -1069,3 +1101,80 @@ static int regmap_ipc_resume(struct device *dev)
 
 	return 0;
 }
+
+
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS] ## violation reason SYSSW_V_8.4_01
+_DEFINE_DEV_PM_OPS(regmap_ipc_pm, regmap_ipc_suspend, regmap_ipc_resume,
+			NULL, NULL, NULL);
+
+static const struct of_device_id regmap_ipc_of_match[] = {
+	{
+	 .compatible = "regmap-ipc",
+	 .data = NULL,
+	 },
+	{}, /* PRQA S 1041 */
+};
+
+static struct platform_driver regmap_ipc_driver = {
+	.probe = regmap_ipc_probe,
+	.remove = regmap_ipc_remove,
+	.driver = {
+		.name = "regmap-ipc",
+		.of_match_table = regmap_ipc_of_match,
+		.pm = &regmap_ipc_pm,
+	},
+};
+
+/**
+ * @NO{S18E15C01I}
+ * @ASIL{B}
+ * @brief Init function for regmap ipc
+ * It will register regmap-ipc driver into kernel module platform.
+ *
+ * @retval return_value: description
+ *
+ * @data_read regmap_ipc_driver: platform_driver of regmap ipc
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static int __init regmap_ipc_init(void)
+{
+	return platform_driver_register(&regmap_ipc_driver);
+}
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+arch_initcall(regmap_ipc_init);
+
+/**
+ * @NO{S18E15C01I}
+ * @ASIL{B}
+ * @brief Remove function for regmap ipc.
+ * It will remove regmap ipc driver from kernel module platform.
+ *
+ *
+ * @data_read regmap_ipc_driver: platform_driver of regmap ipc
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static void __exit regmap_ipc_exit(void)
+{
+	platform_driver_unregister(&regmap_ipc_driver);
+}
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+module_exit(regmap_ipc_exit);
+
+MODULE_AUTHOR("Zhipeng.Shi <zhipeng.shi@horizon.cc>");
+MODULE_DESCRIPTION("Regmap IPC Driver");
+MODULE_LICENSE("GPL v2");
+#endif

@@ -68,10 +68,9 @@
 //------------------------------------------------------------------------------
 // COMMON
 //------------------------------------------------------------------------------
-#define SUPPORT_MULTI_INST_INTR // qnx patch temp.
 
-#if defined(linux) || defined(__linux) || defined(ANDROID) || defined(CNM_FPGA_HAPS_INTERFACE)
-// #define SUPPORT_MULTI_INST_INTR
+#if defined(linux) || defined(__linux) || defined(ANDROID) || defined(__QNX__) || defined(CNM_FPGA_HAPS_INTERFACE)
+#define SUPPORT_MULTI_INST_INTR
 #endif
 #if defined(CNM_FPGA_HAPS_INTERFACE) || defined(CNM_FPGA_SIM_PLATFORM)
 #else
@@ -120,18 +119,16 @@
     #undef SUPPORT_INTERRUPT
 #endif
 
-
-// #define USE_MUTEX_IN_KERNEL_SPACE
+#define USE_SHARE_SEM_BT_KERNEL_AND_USER
 #if defined(__linux__)
 #define JPU_USE_MUTEX_IN_KERNEL_SPACE
 #else
-#define USE_SHARE_SEM_BT_KERNEL_AND_USER
-#define JPU_USE_SHARE_SEM_BT_KERNEL_AND_USER
+// #define JPU_USE_SHARE_SEM_BT_KERNEL_AND_USER
+#define JPU_USE_MUTEX_IN_KERNEL_SPACE
 #endif
 
 #define CUSTOMER_TEST_WRITE_ENDIAN_IN_ASIC
 
-//#define USE_SHARE_SEM_BT_KERNEL_AND_USER
 #define SUPPORT_WAVE4ENC_SLICE_INTERRUPT
 #define SUPPORT_ROI_MIN_MAX_QP
 #define SUPPORT_RESET_GOP_INTRA_PERIOD

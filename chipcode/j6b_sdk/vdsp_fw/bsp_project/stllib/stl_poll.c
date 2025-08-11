@@ -109,20 +109,9 @@ int32_t stl_thread_func(void * arg, int32_t unused)
 
 	wait_link_up();
 
-#ifdef CONFIG_VDSP0
-	ret = hb_rpmsg_start_server("dcore0_acore_diag_errcode", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL,0, &stl_handle);
+	ret = hb_rpmsg_start_server("dcore%d_acore_diag_errcode", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL,0, &stl_handle);
 	if(ret != 0)
 		DSP_ERR("hb_rpmsg_start_server fail!,ret =%d\n",ret);
-
-	//DSP_INFO("register service dcore0_acore_diag_errcode OK,start send and recv\n");
-#elif CONFIG_VDSP1
-	ret = hb_rpmsg_start_server("dcore1_acore_diag_errcode", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL,0, &stl_handle);
-	if(ret != 0)
-		DSP_ERR("hb_rpmsg_start_server fail!,ret =%d\n",ret);
-
-	//DSP_INFO("register service dcore1_acore_diag_errcode OK,start send and recv\n");
-#else
-#endif
 
 	ret = vdsp_server_ready(BOOT_COMPLETE_EVENT_MASK_BIT3);
 	if (ret != VDSP_OK) {
@@ -186,6 +175,8 @@ static int hb_stl_wwdt_keyreg_check()
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static void stl_loop()
 {
+#if !defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+
 #define STL_CASE_BEFORE_INTR_0()           \
 	uint32_t ps;                           \
 	(void)xos_preemption_disable();        \
@@ -267,6 +258,7 @@ static void stl_loop()
 	STL_CASE(0, xtstl_csrparity(), EventIdXtstl_csrparityErr);
 	STL_CASE(0, xtstl_wwdt(), EventIdXtstl_wwdtErr);
 	STL_CASE(1, hb_stl_wwdt_keyreg_check(), EventIdXtstl_hbwwdtkeyregcheckErr);
+#endif
 }
 
 static void stl_poll()
@@ -274,7 +266,7 @@ static void stl_poll()
 	uint32_t ccount1, ccount2;
 
 	DSP_INFO("%s: entry.\n", __func__);
-#ifdef CONFIG_J6E_SPARKLER
+#ifdef CONFIG_J6X_SPARKLER
 	//once
 #else
 	while ((hb_is_thread_stop() != 1) && (g_stl_cxt.state == E_STL_STATE_RUNNING))
@@ -282,7 +274,7 @@ static void stl_poll()
 	{
 		ccount1 = XT_RSR_CCOUNT();
 
-#ifdef CONFIG_J6E_SPARKLER
+#ifdef CONFIG_J6X_SPARKLER
 		// // Initialize WWDT
 		uint32_t wwdt_bound_reg_val = 0xafffffff;
 		uint32_t wwdt_bound_reg_addr = 0x00100808;
@@ -610,7 +602,7 @@ static void stl_poll()
 			}
 		}
 
-#ifdef CONFIG_J6E_SPARKLER
+#ifdef CONFIG_J6X_SPARKLER
 		result = xtstl_wwdt();
 		if(XTSTL_PASS != result) {
 			DSP_ERR("STL Failed : xtstl_wwdt 0x%x\n", result);
@@ -644,7 +636,9 @@ int32_t xtlx_correctecc_injection(char *recvbuf)
 {
 	DSP_INFO("%s: run %s.\n", __func__, recvbuf);
 
+#if !defined CONFIG_ARCH_HOBOT_SOC_SIGIB
 	xtstl_icache_prot_iram0();
+#endif
 	// xtstl_itag_prot_iram0();
 	// xtstl_dcache_ways();
 	// xtstl_iram_prot(iram0_test_buf);

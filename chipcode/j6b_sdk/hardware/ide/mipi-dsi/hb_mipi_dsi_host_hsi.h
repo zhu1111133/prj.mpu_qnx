@@ -6,7 +6,9 @@
 #ifndef __MIPI_DSI_HOST_HSI_H__
 #define __MIPI_DSI_HOST_HSI_H__
 
-
+#ifdef __linux__
+#include <linux/types.h>
+#endif
 
 #include "mipi_dsi_host_reg.h"
 
@@ -74,8 +76,8 @@ enum mipi_dsi_test_clk_st_e {
 };
 
 enum mipi_dsi_test_clr_st_e {
-	UNCLEAR,
-	CLEAR,
+	TEST_UNCLEAR,
+	TEST_CLEAR,
 	CLR_MODE_MAX,
 };
 

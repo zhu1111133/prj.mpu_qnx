@@ -13,6 +13,7 @@
 #define __OTA_UTILS_H__
 
 #include "hobot_ota_hl.h"
+#include "stdio.h"
 
 #ifndef ARRAY_SIZE
 #define ARRAY_SIZE(x) (sizeof(x) / sizeof((x)[0])) /**< array size */
@@ -22,7 +23,7 @@
 
 #define PROCESS_NAME "ota_process" /**< OTA process name */
 #define NOR_DEV_PATH "/dev/mtd0" /**< nor device file path */
-#ifndef KERNEL_VER
+#ifdef __QNX__
 	#define EMMC_DEV_PATH "/dev/hd0" /**< emmc device file path */
 	// #define EMMC_DEV_PATH "/userdata/block/platform/by-name/blk" /**< emmc device file path */
 	#define BYNAME_PATH "/userdata/block/platform/by-name/" /**< by-name file path */
@@ -62,6 +63,12 @@
 #define MCU_PRE_REBOOT_CMD "mcu_pre_reboot"
 #define HSM_FW_PRI_PART "HSM_FW"
 #define HSM_FW_BAK_PART "HSM_FW_bak"
+#define HSM_RCA_PRI_PART "HSM_RCA"
+#define HSM_RCA_BAK_PART "HSM_RCA_bak"
+#define KEYIMAGE_PRI_PART "keyimage"
+#define KEYIMAGE_BAK_PART "keyimage_bak"
+#define SBL_PRI_PART "SBL"
+#define SBL_BAK_PART "SBL_bak"
 #define MTD_NODE_FEATURE "mtd"
 
 #define WRITE true /**< write flag */
@@ -75,6 +82,7 @@
 #define OTA_GPT_FILE "gpt.conf" /**< OTA Profile Name */
 
 #define OTA_COMPRESS_METHOD "zip" /**< OTA packahe compress method */
+#define IMG_COMPRESS_METHOD "zst"
 
 #define IMAGE_TYPE_FILE "img" /**< OTA image file type */
 #define BIN_TYPE_FILE "bin" /**< OTA image file type */
@@ -92,7 +100,12 @@
 #define BOOT_PART_NAME "boot" /**< boot partition name */
 #define APP_PART_NAME "app" /**< app partition name */
 #define UBOOT_PART_NAME "uboot" /**< uboot partition name */
+#ifdef OTA_USE_IVF
+#define MISC_PARTITION_NAME "ivf" /**< misc partition name */
+#define IVF_PARTITION_PATH  "/userdata/block/platform/by-name/IVF"
+#else
 #define MISC_PARTITION_NAME "misc" /**< misc partition name */
+#endif
 
 #define A_SUFFIX "_a" /**< AB type partition suffix */
 #define B_SUFFIX "_b" /**< AB type partition suffix */
@@ -156,10 +169,12 @@ typedef enum ota_update_flag {
  * @brief partition medium
  * @NO{S21E03C04U}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 typedef enum ota_medium {
 	OTA_NOR = 0, /**< nor */
 	OTA_EMMC, /**< emmc */
 	OTA_MEDIUM_NUM
+	//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 } ota_medium_e;
 
 /**
@@ -197,7 +212,9 @@ typedef enum upgrade_method {
 	IMAGE_DIFF_UP, /**< image differential upgrade*/
 	FILE_UP, /**< file upgrade */
 	FILE_DIFF_UP, /**< file differential upgrade*/
+	#ifdef __QNX__
 	CLONE_IMGAE,
+	#endif
 	UPGRADE_METHOD_NUM
 } upgrade_method;
 
@@ -331,6 +348,7 @@ typedef enum ota_boot_mode {
 
 #define OTAFLASH_MAGIC                (0x46434d44u)        /* magic FCMD */
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 typedef struct fimage_update_s {
 	uint32_t magic;                /**< magic number */
 	uint32_t cmdtype;
@@ -350,6 +368,7 @@ typedef struct fimage_update_s {
 	uint32_t signlen;
 	uint8_t signdata[2048];
 	uint8_t miscdata[0];
+	//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 } fimage_update_t;
 
 /**
@@ -413,6 +432,7 @@ uint16_t CRC16(const uint8_t *buf, unsigned long size);
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 uint32_t CRC32(const uint8_t *buf, unsigned long size);
 
 /**
@@ -837,5 +857,8 @@ typedef enum msg2mcu{
 } msg2mcu;
 
 int notify_mcu(msg2mcu msg);
+
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+int remove_zst_suffix(const char *str, char *out_str, size_t max_len);
 
 #endif // __OTA_UTILS_H__

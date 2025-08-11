@@ -19,7 +19,7 @@
 #include "hb_vdsp_common.h"
 #include "hb_time_sync.h"
 
-#define FAIL(x) {fprintf(stderr, "%s:%d Failure\n", x, __LINE__); return -1;}
+#define FAIL(x) {DSP_INFO("%s:%d Failure\n", x, __LINE__); return -1;}
 #define SUSS(x) {;}
 
 #define ASSERT_EQ(f, a, b) \
@@ -52,6 +52,11 @@
 #define IPCFHAL_CALLBACK_LOOPBACK_TEST		10
 #define IPCFHAL_CALLBACK_MULTH_TEST		11
 #define IPCFHAL_CALLBACK_INS1CH2_TEST		12
+#define IPCFHAL_BPU_VDSP_FUNC_TEST		13
+#define IPCFHAL_BPU_VDSP_CRC_TEST		14
+#define IPCFHAL_BPU_VDSP_TIME_TEST		15
+#define IPCFHAL_BPU_VDSP_BANDWIDTH_TEST		16
+#define IPCFHAL_REQUESTCHAN_LOOPBACK_TEST	17
 #define IPCFHAL_THREAD_PRIO    			8
 #define CHAN_NAME_LEN    			32
 #define TX_ID_IDX				(0u)
@@ -61,8 +66,13 @@
 #define TEST_SLEEP_1US				(1u)//us
 #define TEST_SLEEP_10US				(10u)//us
 #define TEST_SLEEP_100US			(100u)//us
+#define TEST_S_TO_NS				(1000000000llu)
+#define TEST_S_TO_US				(1000000llu)
+#define TEST_S_TO_MS				(1000llu)
+#define TEST_200US				(200000llu)
 #define APP_START_TASK_STK_SIZE (XOS_STACK_MIN_SIZE + 0x2000)
-#define test_info(fmt, ...)	printf("vdsp-ipcfhal-test: %s()[%d] info: "fmt, __func__, __LINE__, ##__VA_ARGS__)
+#define REQUEST_CHAN_TOVDSP_NUM			(16)
+#define test_info(fmt, ...)	DSP_INFO("vdsp-ipcfhal-test: %s()[%d] info: "fmt, __func__, __LINE__, ##__VA_ARGS__)
 
 struct th_arg_t {
 	ipcfhal_chan_t ch;
@@ -855,7 +865,7 @@ static int32_t hb_libipchal_register_callback_func(rpmsg_handle *handle_test, in
 		hb_ipcfhal_getchan_byjson(TEST_CH_NAME[TEST_CHAN_TX], &TEST_CHANNEL[TEST_CHAN_TX], TEST_CFG_FILE));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&TEST_CHANNEL[TEST_CHAN_TX]));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&TEST_CHANNEL[TEST_CHAN_TX]));
-	ASSERT_EQ(__FUNCTION__, 0, 
+	ASSERT_EQ(__FUNCTION__, 0,
 		hb_ipcfhal_register_callback(&user_flag, test_ipcfhal_callback_func, &TEST_CHANNEL[TEST_CHAN_TX]));
 
 	while ((user_flag == 0) && (cnt--) ) {
@@ -864,7 +874,7 @@ static int32_t hb_libipchal_register_callback_func(rpmsg_handle *handle_test, in
 			hb_ipcfhal_recv(rx_data, TEST_DATA_LEN, 0, &TEST_CHANNEL[TEST_CHAN_TX]));
 	}
 
-	ASSERT_EQ(__FUNCTION__, 0, 
+	ASSERT_EQ(__FUNCTION__, 0,
 		hb_ipcfhal_register_callback(NULL, NULL, &TEST_CHANNEL[TEST_CHAN_TX]));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&TEST_CHANNEL[TEST_CHAN_TX]));
 	ASSERT_LE(__FUNCTION__, 0, cnt);
@@ -901,13 +911,13 @@ static int32_t hb_libipchal_register_callback_loopback(rpmsg_handle *handle_test
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&userdata.ch));
 	userdata.Is_Enable = true;
 	userdata.result = 0;
-	ASSERT_EQ(__FUNCTION__, 0, 
+	ASSERT_EQ(__FUNCTION__, 0,
 		hb_ipcfhal_register_callback((uint8_t *)&userdata, test_ipcfhal_callback_loopback, &userdata.ch));
 	while (userdata.Is_Enable == true) {
 		xos_thread_sleep_msec(100);
 	}
 
-	ASSERT_EQ(__FUNCTION__, 0, 
+	ASSERT_EQ(__FUNCTION__, 0,
 		hb_ipcfhal_register_callback(NULL, NULL, &userdata.ch));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&userdata.ch));
 	ASSERT_EQ(__FUNCTION__, 0, userdata.result);
@@ -1044,9 +1054,9 @@ static int32_t hb_libipchal_register_callback_multh(rpmsg_handle *handle_test, i
 		}
 	}
 
-	ASSERT_EQ(__FUNCTION__, 0, 
+	ASSERT_EQ(__FUNCTION__, 0,
 		hb_ipcfhal_register_callback(NULL, NULL, &tx_arg0.ch));
-	ASSERT_EQ(__FUNCTION__, 0, 
+	ASSERT_EQ(__FUNCTION__, 0,
 		hb_ipcfhal_register_callback(NULL, NULL, &tx_arg1.ch));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&tx_arg0.ch));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&tx_arg1.ch));
@@ -1072,13 +1082,13 @@ static int32_t hb_libipchal_register_callback_ins1chan2(rpmsg_handle *handle_tes
 		hb_ipcfhal_getchan_byjson("cpu-vdsp-ins2ch1", &tx_arg0.ch, TEST_CFG_FILE));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&tx_arg0.ch));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&tx_arg0.ch));
-	ASSERT_EQ(__FUNCTION__, 0, 
+	ASSERT_EQ(__FUNCTION__, 0,
 		hb_ipcfhal_register_callback((uint8_t *)&tx_arg0, test_ipcfhal_callback_multh, &tx_arg0.ch));
 	ASSERT_EQ(__FUNCTION__, 2,
 		hb_ipcfhal_getchan_byjson("cpu-vdsp-ins2ch2", &tx_arg1.ch, TEST_CFG_FILE));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&tx_arg1.ch));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&tx_arg1.ch));
-	ASSERT_EQ(__FUNCTION__, 0, 
+	ASSERT_EQ(__FUNCTION__, 0,
 		hb_ipcfhal_register_callback((uint8_t *)&tx_arg1, test_ipcfhal_callback_multh, &tx_arg1.ch));
 	ASSERT_LE(__FUNCTION__, 0, param[2]);
 	ASSERT_LE(__FUNCTION__, 0, param[3]);
@@ -1143,13 +1153,303 @@ static int32_t hb_libipchal_register_callback_ins1chan2(rpmsg_handle *handle_tes
 		}
 	}
 
-	ASSERT_EQ(__FUNCTION__, 0, 
+	ASSERT_EQ(__FUNCTION__, 0,
 		hb_ipcfhal_register_callback(NULL, NULL, &tx_arg0.ch));
-	ASSERT_EQ(__FUNCTION__, 0, 
+	ASSERT_EQ(__FUNCTION__, 0,
 		hb_ipcfhal_register_callback(NULL, NULL, &tx_arg1.ch));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&tx_arg0.ch));
 	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&tx_arg1.ch));
 	test_info("hb_libipchal_register_callback_ins1chan2 end\n");
+
+	return 0;
+}
+
+static int32_t hb_libipchal_bpu_vdsp_func(rpmsg_handle *handle_test, int32_t *param)
+{
+	int32_t ret = 0;
+	uint8_t user_flag = 0;
+	uint32_t cnt = 100u;
+	uint8_t tx_data[TEST_DATA_LEN]={0xa5, 0xb4, 0xc9};
+	ipcfhal_chan_t ch;
+	const char *name = "bpu-vdsp-ins3ch6";
+
+	test_info("hb_libipchal_bpu_vdsp_func start\n");
+	ASSERT_LE(__FUNCTION__, TEST_CHAN_ID0,
+		hb_ipcfhal_getchan_byjson(name, &ch, TEST_CFG_FILE));
+	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&ch));
+	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&ch));
+	ASSERT_EQ(__FUNCTION__, 0,
+		hb_ipcfhal_register_callback(&user_flag, test_ipcfhal_callback_func, &ch));
+
+	while ((user_flag == 0) && (cnt--) ) {
+		ret = hb_ipcfhal_send(tx_data, TEST_DATA_LEN, &ch);
+		if (ret < 0) {
+			test_info("[VDSP]hb_ipcfhal_send fail, ret = %d\n", ret);
+			break;
+		}
+		xos_thread_sleep_msec(1000);
+	}
+
+	ASSERT_EQ(__FUNCTION__, 0,
+		hb_ipcfhal_register_callback(NULL, NULL, &ch));
+	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&ch));
+	ASSERT_LE(__FUNCTION__, 0, cnt);
+	test_info("hb_libipchal_bpu_vdsp_func end\n");
+
+	return 0;
+}
+
+static int32_t hb_libipchal_bpu_vdsp_crc(rpmsg_handle *handle_test, int32_t *param)
+{
+	int32_t ret = 0;
+	int32_t timeout = 0;
+	struct th_arg_t tx_arg0, tx_arg1;
+	XosThread tid_tx0;
+	XosThread tid_tx1;
+	xos_thread_state_t thread_state;
+	uint8_t tx_data[TEST_DATA_LEN] = {"stop"};
+	uint64_t runtime = (uint64_t)param[1] * TEST_S_TO_NS;
+	uint64_t count0;
+	uint64_t freq = (uint64_t)xos_get_clock_freq();
+	uint64_t curtime = 0llu;
+	int32_t ins = 0, ch = 0;
+
+	test_info("hb_libipchal_bpu_vdsp_crc start\n");
+	ASSERT_LE(__FUNCTION__, TEST_CHAN_ID0,
+		hb_ipcfhal_getchan_byjson("bpu-vdsp-ins3ch6", &tx_arg0.ch, TEST_CFG_FILE));
+	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&tx_arg0.ch));
+	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&tx_arg0.ch));
+	ASSERT_EQ(__FUNCTION__, 0,
+		hb_ipcfhal_register_callback((uint8_t *)&tx_arg0, test_ipcfhal_callback_multh, &tx_arg0.ch));
+	ASSERT_LE(__FUNCTION__, TEST_CHAN_ID0,
+		hb_ipcfhal_getchan_byjson("bpu-vdsp-ins3ch7", &tx_arg1.ch, TEST_CFG_FILE));
+	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&tx_arg1.ch));
+	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&tx_arg1.ch));
+	ASSERT_EQ(__FUNCTION__, 0,
+		hb_ipcfhal_register_callback((uint8_t *)&tx_arg1, test_ipcfhal_callback_multh, &tx_arg1.ch));
+	ASSERT_LE(__FUNCTION__, 0, param[2]);
+	ASSERT_LE(__FUNCTION__, 0, param[3]);
+	tx_arg0.data_len = param[2];
+	tx_arg0.sleep_time = param[3] * 1000u;
+	tx_arg0.Is_Enable = true;
+	tx_arg0.result = 0;
+	tx_arg1.data_len = param[2];
+	tx_arg1.sleep_time = param[3] * 1000u;
+	tx_arg1.Is_Enable = true;
+	tx_arg1.result = 0;
+	(void)hb_enable_stack_track(ipc_tx_thread0_stack, sizeof(ipc_tx_thread0_stack)/sizeof(ipc_tx_thread0_stack[0]));
+	(void)hb_enable_stack_track(ipc_tx_thread1_stack, sizeof(ipc_tx_thread1_stack)/sizeof(ipc_tx_thread1_stack[0]));
+	xos_thread_sleep_msec(100);
+	ASSERT_EQ(__FUNCTION__, XOS_OK, xos_thread_create(&tid_tx0, NULL,
+							(XosThreadFunc *)tx_thread, (void *)&tx_arg0,
+							"ipcfhal_tx0",
+							ipc_tx_thread0_stack,
+							sizeof(ipc_tx_thread0_stack)/sizeof(ipc_tx_thread0_stack[0]),
+							IPCFHAL_THREAD_PRIO, NULL, 0));
+	ASSERT_EQ(__FUNCTION__, XOS_OK, xos_thread_create(&tid_tx1, NULL,
+							(XosThreadFunc *)tx_thread, (void *)&tx_arg1,
+							"ipcfhal_tx1",
+							ipc_tx_thread1_stack,
+							sizeof(ipc_tx_thread1_stack)/sizeof(ipc_tx_thread1_stack[0]),
+							IPCFHAL_THREAD_PRIO, NULL, 0));
+	count0 = (uint64_t)xos_get_system_cycles();
+	while ((tx_arg0.Is_Enable == true) && (tx_arg1.Is_Enable == true) && curtime < runtime) {
+		xos_thread_sleep_msec(1000);
+		curtime = ((((uint64_t)xos_get_system_cycles() - count0) * TEST_S_TO_MS / freq) * TEST_S_TO_US);
+	}
+	xos_thread_sleep_msec(10);
+	tx_arg0.Is_Enable = false;
+	tx_arg1.Is_Enable = false;
+	xos_thread_sleep_msec(2000);
+	ASSERT_EQ(__FUNCTION__, 0, tx_arg0.result);
+	ASSERT_EQ(__FUNCTION__, 0, tx_arg1.result);
+	ins = tx_arg0.ch.instance;
+	ch = tx_arg0.ch.id;
+	test_info("[VDSP] crc_rc end, ins[%d]ch[%d] rx_result[%d] rx_allcnt[%u] rc_failcnt[%u] crc_failcnt[%u]\n", ins, ch,
+		tx_arg0.result, g_cb_cnt[ins][ch].rx_cnt, g_cb_cnt[ins][ch].rc_fail_cnt, g_cb_cnt[ins][ch].crc_fail_cnt);
+	ins = tx_arg1.ch.instance;
+	ch = tx_arg1.ch.id;
+	test_info("[VDSP] crc_rc end, ins[%d]ch[%d] rx_result[%d] rx_allcnt[%u] rc_failcnt[%u] crc_failcnt[%u]\n", ins, ch,
+		tx_arg1.result, g_cb_cnt[ins][ch].rx_cnt, g_cb_cnt[ins][ch].rc_fail_cnt, g_cb_cnt[ins][ch].crc_fail_cnt);
+	thread_state = xos_thread_get_state(&tid_tx0);
+	if ((thread_state != XOS_THREAD_STATE_INVALID)
+		&& (thread_state != XOS_THREAD_STATE_EXITED)) {
+		/*
+		* thread abortion is not guaranteed to be immediate after this
+		* call, so join the thread until we make sure is exited to
+		* delete it and free up all its resources
+		*/
+		if (xos_thread_abort(&tid_tx0, 0) == XOS_OK) {
+			xos_thread_join(&tid_tx0, NULL);
+			xos_thread_delete(&tid_tx0);
+		}
+	}
+
+	thread_state = xos_thread_get_state(&tid_tx1);
+	if ((thread_state != XOS_THREAD_STATE_INVALID)
+		&& (thread_state != XOS_THREAD_STATE_EXITED)) {
+		if (xos_thread_abort(&tid_tx1, 0) == XOS_OK) {
+			xos_thread_join(&tid_tx1, NULL);
+			xos_thread_delete(&tid_tx1);
+		}
+	}
+
+	ASSERT_EQ(__FUNCTION__, 0,
+		hb_ipcfhal_register_callback(NULL, NULL, &tx_arg0.ch));
+	ASSERT_EQ(__FUNCTION__, 0,
+		hb_ipcfhal_register_callback(NULL, NULL, &tx_arg1.ch));
+	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&tx_arg0.ch));
+	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&tx_arg1.ch));
+	test_info("hb_libipchal_bpu_vdsp_crc end\n");
+
+	return 0;
+}
+
+static int32_t hb_libipchal_bpu_vdsp_time(rpmsg_handle *handle_test, int32_t *param)
+{
+	int32_t ret = 0;
+	uint8_t tx_data[TEST_DATA_LEN]={0xa5, 0xb4, 0xc9};
+	uint8_t rx_data[TEST_DATA_LEN] = {0};
+	ipcfhal_chan_t ch;
+	const char *name = "bpu-vdsp-ins3ch6";
+	uint64_t runtime = (uint64_t)param[1] * TEST_S_TO_NS;
+	uint64_t count0;
+	uint64_t freq = (uint64_t)xos_get_clock_freq();
+	uint64_t curtime = 0llu;
+	int32_t data_len = param[2];
+	int32_t sleep_time = param[3];
+	int32_t timeout = 5000;
+	uint64_t min_ts = 0, max_ts = 0, avg_ts = 0;
+	uint64_t tmp_ts = 0;
+	uint32_t rx_cnt = 0;
+	uint64_t tx_count0 = 0llu, tx_count1 = 0llu;
+
+	test_info("hb_libipchal_bpu_vdsp_time start\n");
+	ASSERT_LE(__FUNCTION__, data_len, TEST_DATA_LEN + 1);
+	ASSERT_LE(__FUNCTION__, TEST_CHAN_ID0,
+		hb_ipcfhal_getchan_byjson(name, &ch, TEST_CFG_FILE));
+	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&ch));
+	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&ch));
+
+	count0 = (uint64_t)xos_get_system_cycles();
+	while (curtime < runtime) {
+		tx_count0 = (uint64_t)xos_get_system_cycles();
+		ret = hb_ipcfhal_send(tx_data, data_len, &ch);
+		if (ret < 0) {
+			test_info("[VDSP]hb_ipcfhal_send fail, ret = %d\n", ret);
+			break;
+		}
+		ret = hb_ipcfhal_recv(rx_data, TEST_DATA_LEN, timeout, &ch);
+		if (ret < 0) {
+			test_info("[VDSP]hb_ipcfhal_recv fail, ret = %d\n", ret);
+			break;
+		}
+		tx_count1 = (uint64_t)xos_get_system_cycles();
+		tmp_ts =  ((tx_count1 - tx_count0) * TEST_S_TO_US / freq) * TEST_S_TO_MS;
+		rx_cnt++;
+		if (min_ts == 0 && max_ts == 0 && avg_ts == 0) {
+			min_ts = tmp_ts;
+			max_ts = tmp_ts;
+			avg_ts = tmp_ts;
+		} else {
+			min_ts = (tmp_ts < min_ts) ? tmp_ts : min_ts;
+			max_ts = (tmp_ts < max_ts) ? max_ts : tmp_ts;
+			avg_ts = (avg_ts * (rx_cnt - 1u) + tmp_ts) / (rx_cnt);
+		}
+		if (rx_cnt % 1000u == 10) {/*1000count log*/
+			test_info("[VDSP]min_ts[%llu]\tmax_ts[%llu]\tavg_ts[%llu]\n",
+				min_ts, max_ts, avg_ts);
+		}
+		xos_thread_sleep_msec(sleep_time);
+		curtime = ((((uint64_t)xos_get_system_cycles() - count0) * TEST_S_TO_MS / freq) * TEST_S_TO_US);
+	}
+
+	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&ch));
+	ASSERT_LE(__FUNCTION__, 0, ret);
+	ASSERT_LE(__FUNCTION__, max_ts, TEST_200US);
+	test_info("[VDSP] Total: min_ts[%llu]\tmax_ts[%llu]\tavg_ts[%llu]\n", min_ts, max_ts, avg_ts);
+	test_info("hb_libipchal_bpu_vdsp_time end\n");
+
+	return 0;
+}
+
+static int32_t hb_libipchal_bpu_vdsp_bandwidth(rpmsg_handle *handle_test, int32_t *param)
+{
+	int32_t ret = 0;
+	uint8_t user_flag = 0;
+	uint32_t cnt = 100u;
+	uint8_t tx_data[TEST_DATA_LEN]={0xa5, 0xb4, 0xc9};
+	ipcfhal_chan_t ch;
+	const char *name = "bpu-vdsp-ins3ch6";
+
+	test_info("hb_libipchal_bpu_vdsp_bandwidth start\n");
+	ASSERT_LE(__FUNCTION__, TEST_CHAN_ID0,
+		hb_ipcfhal_getchan_byjson(name, &ch, TEST_CFG_FILE));
+	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&ch));
+	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&ch));
+	ASSERT_EQ(__FUNCTION__, 0,
+		hb_ipcfhal_register_callback(&user_flag, test_ipcfhal_callback_func, &ch));
+
+	while ((user_flag == 0) && (cnt--) ) {
+		xos_thread_sleep_msec(1000);
+		ret = hb_ipcfhal_send(tx_data, TEST_DATA_LEN, &ch);
+		if (ret < 0) {
+			test_info("[VDSP]tx_thread fail, ret = %d\n", ret);
+			break;
+		}
+	}
+
+	ASSERT_EQ(__FUNCTION__, 0,
+		hb_ipcfhal_register_callback(NULL, NULL, &ch));
+	ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&ch));
+	ASSERT_LE(__FUNCTION__, 0, cnt);
+	test_info("hb_libipchal_bpu_vdsp_bandwidth end\n");
+
+	return 0;
+}
+
+struct th_arg_t qc_userdata[REQUEST_CHAN_TOVDSP_NUM];
+static bool is_all_enable(void)
+{
+	bool ret = true;
+	for (int32_t i = 0; i < REQUEST_CHAN_TOVDSP_NUM - 1; i++) {
+		ret = (ret && qc_userdata[i].Is_Enable);
+	}
+	return ret;
+}
+
+static int32_t hb_libipchal_request_channel_loopback(rpmsg_handle *handle_test, int32_t *param)
+{
+	int32_t ret = 0;
+	uint32_t cnt = 100u;
+	int32_t ins_id, ch_id;
+	char ch_name[64];
+
+	test_info("start\n");
+	for (int32_t i = 0; i < REQUEST_CHAN_TOVDSP_NUM; i++) {
+		ins_id = i / 8;
+		ch_id = i % 8;
+		(void)snprintf(ch_name, sizeof(ch_name), "cpu-vdsp-ins%dch%d", ins_id, ch_id);
+		ASSERT_EQ(__FUNCTION__, ch_id,
+			hb_ipcfhal_getchan_byjson(ch_name, &qc_userdata[i].ch, TEST_CFG_FILE));
+		ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&qc_userdata[i].ch));
+		ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&qc_userdata[i].ch));
+		qc_userdata[i].Is_Enable = true;
+		qc_userdata[i].result = 0;
+		ASSERT_EQ(__FUNCTION__, 0,
+			hb_ipcfhal_register_callback((uint8_t *)&qc_userdata[i], test_ipcfhal_callback_loopback, &qc_userdata[i].ch));
+	}
+	while (is_all_enable()) {
+		xos_thread_sleep_msec(100);
+	}
+
+	for (int32_t i = 0; i < REQUEST_CHAN_TOVDSP_NUM; i++) {
+		ASSERT_EQ(__FUNCTION__, 0,
+			hb_ipcfhal_register_callback(NULL, NULL, &qc_userdata[i].ch));
+		ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&qc_userdata[i].ch));
+		ASSERT_EQ(__FUNCTION__, 0, qc_userdata[i].result);
+	}
+	test_info("end\n");
 
 	return 0;
 }
@@ -1194,6 +1494,21 @@ int32_t hb_libipcfhal_multi_thread_test_func(rpmsg_handle *handle_test, int32_t 
 			break;
 		case IPCFHAL_CALLBACK_INS1CH2_TEST:
 			ret = hb_libipchal_register_callback_ins1chan2(handle_test, param);
+			break;
+		case IPCFHAL_BPU_VDSP_FUNC_TEST:
+			ret = hb_libipchal_bpu_vdsp_func(handle_test, param);
+			break;
+		case IPCFHAL_BPU_VDSP_CRC_TEST:
+			ret = hb_libipchal_bpu_vdsp_crc(handle_test, param);
+			break;
+		case IPCFHAL_BPU_VDSP_TIME_TEST:
+			ret = hb_libipchal_bpu_vdsp_time(handle_test, param);
+			break;
+		case IPCFHAL_BPU_VDSP_BANDWIDTH_TEST:
+			ret = hb_libipchal_bpu_vdsp_bandwidth(handle_test, param);
+			break;
+		case IPCFHAL_REQUESTCHAN_LOOPBACK_TEST:
+			ret = hb_libipchal_request_channel_loopback(handle_test, param);
 			break;
 		default:
 			fprintf(stderr, "%s:%d invalid parameter: %d\n", __FUNCTION__, __LINE__, param[0]);

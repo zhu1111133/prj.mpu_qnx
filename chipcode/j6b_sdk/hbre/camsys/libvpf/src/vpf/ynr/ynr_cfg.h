@@ -25,13 +25,13 @@
 #define MAX_TIME_OUT_MAX 0xFFFFFFFF
 #define MAX_SLOT_ID_MAX 11u
 #define MAX_IMG_WIDTH_MIN 8u
-#define MAX_IMG_WIDTH_MAX 4096u
 #define MAX_IMG_WIDTH_STEP 2u
 #define MAX_IMG_HEIGHT_MIN 8u
-#define MAX_IMG_HEIGHT_MAX 4096u
 #define MAX_IMG_HEIGHT_STEP 2u
 #define MAX_NR3D_PIX_OUT_DMA_BYPS_MAX 1u
 #define MAX_NR3D_DEBUG_EN_MAX 1u
+
+#define YNR_MAX_HWID 4u
 
 #include "hbn_ynr_cfg.h"
 

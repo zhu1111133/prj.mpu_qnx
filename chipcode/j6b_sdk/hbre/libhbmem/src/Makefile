@@ -25,6 +25,7 @@ LIBS += -lalog -lpthread
 SUB_DIRS  := mem_allocator/linux mem_pool mem_queue utils
 SRCS	 = $(wildcard *.c)
 SRCS	 += $(foreach subdir, $(SUB_DIRS), $(wildcard $(subdir)/*.c))
+SRCS	 := $(filter-out hb_mem_allocator_qnx.c, $(SRCS))
 OBJS	 = $(addprefix ${OUT_DIR}/, $(patsubst %.c, %.o, ${SRCS}))
 
 build: SUB_DIR $(LIB_SO)

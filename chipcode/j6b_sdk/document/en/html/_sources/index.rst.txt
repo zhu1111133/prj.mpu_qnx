@@ -1,0 +1,17 @@
+.. generated toc file
+
+Horizon Journey 6 System Software
+====================================
+
+This document applies to Journey(R) 6 series processors, which, unless otherwise specified, include product models such as J6, J6E, and J6M.
+
+.. toctree::
+    :maxdepth: 2
+    :caption: Contents
+
+    j6_dvb_user/index
+    j6_sysdev/index
+    j6_bringup/index
+    j6_mcu_guide/index
+    api/index
+    vdsp/index

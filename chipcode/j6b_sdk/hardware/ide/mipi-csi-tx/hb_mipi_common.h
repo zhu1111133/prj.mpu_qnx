@@ -10,6 +10,9 @@
 #if defined(HOBOT_MCU_CAMSYS)
 #include <camsys_common.h>
 #endif
+#ifdef __linux__
+#include <linux/types.h>
+#endif
 
 
 #ifndef MIPI_PRINT_INFO
@@ -140,10 +143,6 @@ enum hobot_mipi_data_type {
 	DT_RAW_20,
 };
 
-#ifndef ARRAY_SIZE
-	#define ARRAY_SIZE(ary) (sizeof((ary))/sizeof((ary)[0]))
-#endif
-
 #ifndef MASK
 	#define MASK(o, l) ((BIT(l) - 1U) << (o))
 #endif
@@ -214,4 +213,21 @@ void __iomem *_short_map(uint64_t phys_addr, uint64_t size);
  * @return none
  */
 void _short_unmap(void *virt_add);
+
+#define DPHY_TEST_CLK_RESETN (0x00000000)
+#define DPHY_TEST_EN_RESETN  (0x00000000)
+
+#define EN_WRITEDATA         (0x0)
+#define EN_WRITEADDR         (0x1)
+
+enum mipi_phy_test_clk_st_e {
+	TEST_CLK_LOW,
+	TEST_CLK_HIGH,
+	TEST_CLK_MODE_MAX,
+};
+
+
+#define BIT_15_8(n)          (((n) >> 8U) & 0xffU)
+#define BIT_7_0(n)           ((n) & 0xffU)
+
 #endif//HB_MIPI_COMMON_H

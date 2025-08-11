@@ -458,6 +458,7 @@ osal_static  int32_t json_parse_dst_bind_cfg(hbn_vflow_handle_t vflow_fd, int32_
  * @callergraph
  * @design
  */
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01, SYSSW_V_HIS_VOCF_01
 osal_static  int32_t ynr_bypass_check(hbn_vflow_handle_t vflow_fd, vpf_bind_ctrl_t *bind_ctrl)
 {
 	int32_t ret;
@@ -469,15 +470,13 @@ osal_static  int32_t ynr_bypass_check(hbn_vflow_handle_t vflow_fd, vpf_bind_ctrl
 	dst_vnode = magic_fd_trans_vnode(bind_ctrl->dst_vnode_fd);
 
 	if (src_vnode != NULL && dst_vnode != NULL &&
-		src_vnode->hw_id == 1u &&
 		src_vnode->vnode_type == HB_ISP &&
 		dst_vnode->vnode_type == HB_PYM &&
 		bind_ctrl->src_out_chn == 1u &&
 		bind_ctrl->dst_input_chn == 0u) {
 		ynr_vnode_fd = hbn_vflow_get_vnode_handle(vflow_fd, HB_YNR, 0);
-		if (ynr_vnode_fd < 0) {
-			vpf_err("get ynr vnode fd failed");
-			return -HBN_STATUS_INIT_BIND_ERROR;
+		if (ynr_vnode_fd < 0) { //j6e or j6b
+			return 0;
 		}
 		ret = hbn_vflow_bind_vnode(vflow_fd, bind_ctrl->src_vnode_fd, 1,
 						ynr_vnode_fd, 0);
@@ -489,6 +488,7 @@ osal_static  int32_t ynr_bypass_check(hbn_vflow_handle_t vflow_fd, vpf_bind_ctrl
 		}
 		return 1;
 	}
+
 	return 0;
 }
 

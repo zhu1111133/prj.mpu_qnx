@@ -1216,11 +1216,24 @@ dtb-$(CONFIG_TARGET_EA_LPC3250DEVKITV2) += lpc3250-ea3250.dtb
 dtb-$(CONFIG_ARCH_QEMU) += qemu-arm.dtb qemu-arm64.dtb
 
 dtb-$(CONFIG_HOBOT_J5)	+= hobot-j5dvb.dtb
-dtb-$(CONFIG_HOBOT_J6P)	+= hobot-j6p-qemu.dtb \
-			hobot-j6p-fpga.dtb
-dtb-$(CONFIG_HOBOT_J6E) += hobot-j6e-qemu.dtb \
-			hobot-j6e-evm.dtb \
-			hobot-j6e-mpc4A.dtb
+dtb-$(CONFIG_HOBOT_J6B)	+= hobot-j6b-evm.dtb \
+			hobot-j6b-mpc4-B0-onebox.dtb
+dtb-$(CONFIG_HOBOT_J6P)	+= hobot-j6p-matrix.dtb \
+			hobot-j6p-hdc366-A-000.dtb  \
+			hobot-j6p-hdc366-B-000.dtb  \
+			hobot-j6p-hdc366-A-200.dtb  \
+			hobot-j6p-hdc366-B-200.dtb
+dtb-$(CONFIG_HOBOT_J6E) += hobot-j6e-matrix.dtb \
+			hobot-j6e-matrixA.dtb \
+			hobot-j6e-matrixB.dtb \
+			hobot-j6e-matrix-galaxy.dtb \
+			hobot-j6e-matrix-sip.dtb \
+			hobot-j6e-matrix-sipA.dtb \
+			hobot-j6e-matrix-sipB.dtb \
+			hobot-j6e-starfish-sip.dtb \
+			hobot-j6e-galaxy.dtb \
+			hobot-j6e-brandy.dtb \
+			hobot-j6e-evm.dtb
 
 include $(srctree)/scripts/Makefile.dts
 

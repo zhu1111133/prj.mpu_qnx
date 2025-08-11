@@ -116,38 +116,6 @@ typedef uint64_t __le64;
 #define VIRTIO_F_RING_RESET		40
 
 
-#define WARN_ON(condition) ({					\
-	int __ret_warn_on = !!(condition);			\
-	if (__ret_warn_on)				\
-		printf("assertion failed at %s:%d\n",	\
-				__FILE__, __LINE__);		\
-	__ret_warn_on; \
-})
-
-#define WARN(condition, format...) ({					\
-	int __ret_warn_on = !!(condition);				\
-	if (__ret_warn_on)					\
-		printf(format);			\
-	__ret_warn_on;					\
-})
-
-#define WARN_ON_ONCE(condition) ({				\
-	int __ret_warn_on = !!(condition);			\
-	if (__ret_warn_on)				\
-		printf("WARN_ON_ONCE\n");	\
-	__ret_warn_on;				\
-})
-
-#define BUG_ON(condition)					\
-	do {								\
-		if (condition) {					\
-			printf("[FAIL]\t%s:%d\n", __func__, __LINE__); \
-		}							\
-	} while (0)
-
-
-
-
 static inline
 int virtio_find_vqs(struct virtio_device *vdev, unsigned nvqs,
 			struct virtqueue *vqs[], vq_callback_t *callbacks[],

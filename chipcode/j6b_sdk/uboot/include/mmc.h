@@ -489,6 +489,16 @@ struct dm_mmc_ops {
 	int (*execute_tuning)(struct udevice *dev, uint opcode);
 #endif
 
+#ifdef CONFIG_MMC_SDHCI_HOBOT
+	/**
+	 * execute_tuning() - Start the training process
+	 *
+	 * @dev:	Device to start the training
+	 * @return 0 if OK, -ve on error
+	 */
+	int (*execute_training)(struct udevice *dev);
+#endif
+
 	/**
 	 * wait_dat0() - wait until dat0 is in the target state
 	 *		(CLK must be running during the wait)
@@ -544,6 +554,9 @@ int mmc_set_ios(struct mmc *mmc);
 int mmc_getcd(struct mmc *mmc);
 int mmc_getwp(struct mmc *mmc);
 int mmc_execute_tuning(struct mmc *mmc, uint opcode);
+#ifdef CONFIG_MMC_SDHCI_HOBOT
+int mmc_execute_training(struct mmc *mmc);
+#endif
 int mmc_wait_dat0(struct mmc *mmc, int state, int timeout_us);
 int mmc_set_enhanced_strobe(struct mmc *mmc);
 int mmc_host_power_cycle(struct mmc *mmc);

@@ -14,6 +14,7 @@
 #include <sys/types.h>
 #include <unistd.h>
 #include <string.h>
+#include "logging.h"
 #include "diag_lib_internal.h"
 #if 0
 

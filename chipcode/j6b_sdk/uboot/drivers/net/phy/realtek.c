@@ -69,6 +69,37 @@
 #define RMSR_TX_TIMING_MASK		GENMASK(11, 8)
 #define RMSR_TX_TIMING_VAL		0x5
 
+/* RTL9010A PHY*/
+#define MIIM_RTL9010A_PAGE_SELECT      0x1f
+#define MIIM_RTL9010A_DEFAULT_PAGE     0x0a42
+
+/* RTL9010A PHY Status Register */
+#define MIIM_RTL9010A_PHY_STATUS         0x1a
+#define MIIM_RTL9010A_PHYSTAT_MM         0x0800
+#define MIIM_RTL9010A_PHYSTAT_SPEED      0x0030
+#define MIIM_RTL9010A_PHYSTAT_GBIT       0x0020
+#define MIIM_RTL9010A_PHYSTAT_100        0x0010
+#define MIIM_RTL9010A_PHYSTAT_DUPLEX     0x0008
+#define MIIM_RTL9010A_PHYSTAT_LINK       0x0004
+
+/* RTL9010A PHY Interrupt Enable Register*/
+#define MIIM_RTL9010A_PHY_INER         0x12
+#define MIIM_RTL9010A_PHY_INTR_DIS     0x0000
+
+#define mdio_write(addr, val)   phy_write(phydev, MDIO_DEVAD_NONE, addr, val)
+#define mdio_read(addr)         phy_read(phydev, MDIO_DEVAD_NONE, addr)
+typedef enum {
+	Weak_RGMII_3V3 =1,
+	Typical_RGMII_3V3 =2,
+	Strong_RGMII_3V3 =3,
+	Weak_RGMII_2V5 =4,
+	Typical_RGMII_2V5 =5,
+	Strong_RGMII_2V5 =6,
+	Weak_RGMII_1V8 =7,
+	Typical_RGMII_1V8 =8,
+	Strong_RGMII_1V8 =9
+} RGMII_Voltage;
+
 static int rtl8211f_phy_extread(struct phy_device *phydev, int addr,
 				int devaddr, int regnum)
 {
@@ -408,6 +439,537 @@ static int rtl8211f_startup(struct phy_device *phydev)
 	return rtl8211f_parse_status(phydev);
 }
 
+
+/**
+ * phy_read_mmd_indirect - reads data from the MMD registers
+ * @phydev: The PHY device bus
+ * @prtad: MMD Address
+ * @devad: MMD DEVAD
+ * @addr: PHY address on the MII bus
+ *
+ * Description: it reads data from the MMD registers (clause 22 to access to
+ * clause 45) of the specified phy address.
+ * To read these registers we have:
+ * 1) Write reg 13 // DEVAD
+ * 2) Write reg 14 // MMD Address
+ * 3) Write reg 13 // MMD Data Command for MMD DEVAD
+ * 3) Read  reg 14 // Read MMD data
+ */
+static int phy_read_mmd_indirect(struct phy_device *phydev, int devad, int prtad, int addr)
+{
+	int value = -1;
+
+	/* Write the desired MMD Devad */
+	phy_write(phydev, MDIO_DEVAD_NONE, MII_MMD_CTRL, devad);
+
+	/* Write the desired MMD register address */
+	phy_write(phydev, MDIO_DEVAD_NONE, MII_MMD_DATA, prtad);
+
+	/* Select the Function : DATA with no post increment */
+	phy_write(phydev, MDIO_DEVAD_NONE, MII_MMD_CTRL, (devad | MII_MMD_CTRL_NOINCR));
+
+	/* Read the content of the MMD's selected register */
+	value = phy_read(phydev, MDIO_DEVAD_NONE, MII_MMD_DATA);
+	return value;
+}
+#if 0
+/**
+ * phy_write_mmd_indirect - writes data to the MMD registers
+ * @phydev: The PHY device
+ * @prtad: MMD Address
+ * @devad: MMD DEVAD
+ * @addr: PHY address on the MII bus
+ * @data: data to write in the MMD register
+ *
+ * Description: Write data from the MMD registers of the specified
+ * phy address.
+ * To write these registers we have:
+ * 1) Write reg 13 // DEVAD
+ * 2) Write reg 14 // MMD Address
+ * 3) Write reg 13 // MMD Data Command for MMD DEVAD
+ * 3) Write reg 14 // Write MMD data
+ */
+static void phy_write_mmd_indirect(struct phy_device *phydev, int devad,
+			    int prtad, int addr, u16 data)
+{
+	/* Write the desired MMD Devad */
+	phy_write(phydev, MDIO_DEVAD_NONE, MII_MMD_CTRL, devad);
+
+	/* Write the desired MMD register address */
+	phy_write(phydev, MDIO_DEVAD_NONE, MII_MMD_DATA, prtad);
+
+	/* Select the Function : DATA with no post increment */
+	phy_write(phydev, MDIO_DEVAD_NONE, MII_MMD_CTRL, (devad | MII_MMD_CTRL_NOINCR));
+
+	/* Write the data into MMD's selected register */
+	phy_write(phydev, MDIO_DEVAD_NONE, MII_MMD_DATA, data);
+}
+#endif
+static inline void rtl9010a_spr_write(struct phy_device *phydev, int devad,
+                                    int addr, u16 val)
+{
+	phy_write(phydev, devad, 27, addr);
+	phy_write(phydev, devad, 28, val);
+}
+
+static inline int rtl9010a_spr_read(struct phy_device *phydev, int devad, int addr)
+{
+	phy_write(phydev, devad, 27, addr);
+	return phy_read(phydev, devad, 28);
+}
+
+static inline void rtl9010_page_write(struct phy_device *phydev, int page, int addr, u16 val)
+{
+	phy_write(phydev, MDIO_DEVAD_NONE, 31, page);
+	phy_write(phydev, MDIO_DEVAD_NONE, addr, val);
+}
+
+static inline int rtl9010_page_read(struct phy_device *phydev, int page, int addr)
+{
+	phy_write(phydev, MDIO_DEVAD_NONE, 31, page);
+	return phy_read(phydev, MDIO_DEVAD_NONE, addr);
+}
+
+static inline int rtl9010a_soft_reset(struct phy_device *phydev)
+{
+	int count;
+
+	/* software reset*/
+	phy_write(phydev, MDIO_DEVAD_NONE, MII_BMCR, BMCR_RESET);
+
+	/* Check soft-reset complete*/
+	for (count = 50; count > 0; count--) {
+		if (phy_read(phydev, MDIO_DEVAD_NONE, MII_BMCR) == 0x0140) {
+			break;
+		}
+	}
+	printf("phy soft-reset complete at: %d\n", count);
+	return 0;
+}
+
+
+static void rtl9010a_1000m_txc_delay(struct phy_device *phydev, u16 txc_timing)
+{
+	u16 reg_tr2;
+	u16 reg_tr3;
+
+	/* use the following step to change the level of 1000M_RGMII_TX_Timing*/
+
+	/* step1: Set 1000M_TXC_nodelay_en(bit7) to 0*/
+	reg_tr2 = rtl9010a_spr_read(phydev, MDIO_DEVAD_NONE, 0xD084);
+	reg_tr2 &= ~0x0080;
+	rtl9010a_spr_write(phydev, MDIO_DEVAD_NONE, 0xD084, reg_tr2);
+
+	/* step2: Set 1000M_RGMII_TXC_timing_delay_adjust_speed(bit[1:0]) to 2'b11*/
+	reg_tr3 = rtl9010a_spr_read(phydev, MDIO_DEVAD_NONE, 0xD082);
+	reg_tr3 |= 0x0003;
+	rtl9010a_spr_write(phydev, MDIO_DEVAD_NONE, 0xD082, reg_tr3);
+
+	/* step3: Change 1000M_RGMII_TXC_Timing(bit[15:14]) to desired level*/
+	reg_tr2 = rtl9010a_spr_read(phydev, MDIO_DEVAD_NONE, 0xD084);
+	reg_tr2 &= ~0xC000;
+	reg_tr2 |= (txc_timing << 14);
+	rtl9010a_spr_write(phydev, MDIO_DEVAD_NONE, 0xD084, reg_tr2);
+
+	/* step4: Set 1000M_RGMII_TXC_timing_delay_en(bit[2:0]) to 3'b111*/
+	reg_tr2 = rtl9010a_spr_read(phydev, MDIO_DEVAD_NONE, 0xD084);
+	reg_tr2 |= 0x0007;
+	rtl9010a_spr_write(phydev, MDIO_DEVAD_NONE, 0xD084, reg_tr2);
+
+}
+
+
+static void rtl9010a_rxc_delay(struct phy_device *phydev, u16 rxc_timing)
+{
+	u16 reg_tr1;
+
+	reg_tr1 = rtl9010a_spr_read(phydev, MDIO_DEVAD_NONE, 0xD04A);
+
+	if (rxc_timing) {
+		reg_tr1 |= 0x0004;
+	} else {
+		reg_tr1 &= ~0x0004;
+	}
+	rtl9010a_spr_write(phydev, MDIO_DEVAD_NONE, 0xD04A, reg_tr1);
+}
+
+
+#if 1
+// Refer to Errata_List_v0.4.pdf, Erratum#1
+static int RTL9010Ax_Initial_Configuration(struct phy_device *phydev)
+{
+	u32 mdio_data = 0;
+	u32 timer = 2000; // set a 2ms timer
+
+	// PHY Parameter Start //
+	mdio_write(31,0x0BC4);
+	mdio_write(21,0x16FE);
+
+	mdio_write(27, 0xB820);
+	mdio_write(28, 0x0010);
+	mdio_write(27, 0xB830);
+	mdio_write(28, 0x8000);
+	mdio_write(27, 0xB800);
+	mdio_data = ((u16) mdio_read(28) & 0x0040);
+	while (mdio_data != 0x0040)	{
+		mdio_write(27, 0xB800);
+		mdio_data = ((u16) mdio_read(28) & 0x0040);
+		timer--;
+		if (timer == 0) {
+			printf("%s:%d error\n", __func__, __LINE__);
+			return -1;
+		}
+	}
+
+	mdio_write(27, 0x8020);
+	mdio_write(28, 0x9100);
+	mdio_write(27, 0xB82E);
+	mdio_write(28, 0x0001);
+
+	mdio_write(27, 0xB820);
+	mdio_write(28, 0x0290);
+	mdio_write(27, 0xA012);
+	mdio_write(28, 0x0000);
+	mdio_write(27, 0xA014);
+	mdio_write(28, 0xD700);
+	mdio_write(28, 0x880F);
+	mdio_write(28, 0x262D);
+	mdio_write(27, 0xA01A);
+	mdio_write(28, 0x0000);
+	mdio_write(27, 0xA000);
+	mdio_write(28, 0x162C);
+	mdio_write(27, 0xB820);
+	mdio_write(28, 0x0210);
+	mdio_write(27, 0xB82E);
+	mdio_write(28, 0x0000);
+	mdio_write(27, 0x8020);
+	mdio_write(28, 0x0000);
+	mdio_write(27, 0xB820);
+	mdio_write(28, 0x0000);
+
+	mdio_write(27, 0xB800);
+	mdio_data = mdio_read(28)& 0x0040;
+	timer = 2000; // set a 2ms timer
+	while (mdio_data != 0x0000) {
+		mdio_write(27, 0xB800);
+		mdio_data = ((u16) mdio_read(28) & 0x0040);
+		timer--;
+		if (timer == 0) {
+			printf("%s:%d error\n", __func__, __LINE__);
+			return -1;
+		}
+	}
+	// End //
+
+    // soft reset
+    rtl9010a_soft_reset(phydev);
+
+	return 0;
+}
+
+
+s16 RTL9010Ax_Initial_Configuration_Check(struct phy_device *phydev)
+{
+	u16 mdio_data = 0, mdio_data_temp;
+	u16 mdio_data_chk = 0;
+	u32 timer = 2000; // set a 2ms timer
+	u16 param_check[1 * 3] = {0x0BC4, 21, 0x16FE};
+	u16 param_check2[3] = {0xD700, 0x880F, 0x262D};
+
+	u16 page;
+	u16 reg, i, param_address;
+
+	for (i = 0; i < 1 * 3; i = i + 3)
+	{
+		page = param_check[i];
+		mdio_data_chk = param_check[i + 2];
+		reg = param_check[i + 1];
+		if (page == 0)
+		{
+			mdio_write(27, reg);
+			mdio_data = mdio_read(28);
+		}
+		else
+		{
+			mdio_write(31, page);
+			mdio_data = mdio_read(reg);
+		}
+		if (mdio_data_chk != mdio_data)
+		{
+			printf("%dth param error page=0x%04X reg=0x%04X data=0x%04X\r\n", i / 3, page, reg, mdio_data);
+			return -1;
+		}
+	}
+
+	mdio_write(27, 0xB820);
+	mdio_write(28, 0x0010);
+	mdio_write(27, 0xB830);
+	mdio_write(28, 0x8000);
+	mdio_write(27, 0xB800);
+
+	do
+	{
+		mdio_data = ((u16)mdio_read(28) & 0x0040);
+		timer--;
+		if (timer == 0)
+		{
+			printf("%s:%d error\n", __func__, __LINE__);
+			return -1;
+		}
+	} while (mdio_data != 0x0040);
+	mdio_write(27, 0x8020);
+	mdio_write(28, 0x9100);
+	mdio_write(27, 0xB82E);
+	mdio_write(28, 0x0001);
+
+	param_address = 0;
+	for (i = 0; i < 3; i++)
+	{
+		mdio_write(31, 0xA01);
+		mdio_data_temp = mdio_read(17);
+		mdio_data_temp &= ~(0x1FF);
+		param_address &= 0x1FF;
+		mdio_write(17, (mdio_data_temp | param_address));
+		mdio_write(31, 0xA01);
+		mdio_data = mdio_read(18);
+		mdio_data_chk = param_check2[i];
+		if (mdio_data_chk != mdio_data)
+		{
+			printf("%dth param error data=0x%04X  expected_data=0x%04X\r\n", i, mdio_data, mdio_data_chk);
+			return -1;
+		}
+		param_address++;
+	}
+	mdio_write(27, 0xB82E);
+	mdio_write(28, 0x0000);
+	mdio_write(27, 0x8020);
+	mdio_write(28, 0x0000);
+	mdio_write(27, 0xB820);
+	mdio_write(28, 0x0000);
+	mdio_write(27, 0xB800);
+	timer = 2000;
+	do
+	{
+		mdio_data = ((u16)mdio_read(28) & 0x0040);
+		timer--;
+		if (timer == 0)
+		{
+			printf("%s:%d error\n", __func__, __LINE__);
+			return -1;
+		}
+	} while (mdio_data != 0x0000);
+
+	return 0;
+}
+#endif
+
+
+s16 RTL9010Ax_PHY_ready(struct phy_device *phydev)
+{
+	u32 mdio_data = 0;
+	// It need to set '4ms timer' when first polling after power-on/hardware reset.
+	unsigned long start = get_timer(0);
+	while (1) {
+		phy_write(phydev, MDIO_DEVAD_NONE, 0x1f, 0x0a42);
+		mdio_data = phy_read(phydev, MDIO_DEVAD_NONE, 0x10);
+		mdio_data = mdio_data & 0x0007;
+		if (mdio_data == 0x0003)
+			return 0;
+		if (get_timer(start) > 4)
+			break;
+		udelay(1);
+	}
+	return -1;
+}
+
+static int rtl9010a_config(struct phy_device *phydev)
+{
+	unsigned int mii_reg;
+
+	/* check phy is ready*/
+	if (RTL9010Ax_PHY_ready(phydev) < 0) {
+		printf("phy not ready\n");
+		return -1;
+	}
+
+	/* initialization of patch code*/
+	RTL9010Ax_Initial_Configuration(phydev);
+	/*config check, only debug*/
+	RTL9010Ax_Initial_Configuration_Check(phydev);
+
+	/* I/O Power Select DVDD 1.8V*/
+	mii_reg = rtl9010_page_read(phydev, 0x0A4C, 0x12);
+	mii_reg |= 0x2000;//bit 11-13 0x100
+	rtl9010_page_write(phydev, 0x0A4C, 0x12, mii_reg);
+	/* restore to default page*/
+	phy_write(phydev, MDIO_DEVAD_NONE, MIIM_RTL9010A_PAGE_SELECT,
+						 MIIM_RTL9010A_DEFAULT_PAGE);
+
+	/* for speed1000M enable rx/tx-delay for rgmii-id, otherwise disable it */
+	if (phydev->interface == PHY_INTERFACE_MODE_RGMII_ID) {
+		rtl9010a_1000m_txc_delay(phydev, 0x1);
+		rtl9010a_rxc_delay(phydev, 1);
+	}
+
+	/* config driver strength*/
+	//RTL9010Ax_RGMII_driving_strength(phydev, Typical_RGMII_1V8);
+
+	rtl9010a_soft_reset(phydev);
+
+	/*close expand freq*/
+	rtl9010a_spr_write(phydev, MDIO_DEVAD_NONE, 0xd012, 0);
+
+	/* set speed to 1000Mbps */
+	phy_write(phydev, MDIO_DEVAD_NONE, MII_BMCR, BMCR_FULLDPLX | BMCR_SPEED1000);
+
+	/* config led */
+	rtl9010a_spr_write(phydev, MDIO_DEVAD_NONE, 0xD040, 0xC627);
+
+	/* restore to default page*/
+	phy_write(phydev, MDIO_DEVAD_NONE, MIIM_RTL9010A_PAGE_SELECT, MIIM_RTL9010A_DEFAULT_PAGE);
+
+	//printf("disable autoneg\n");
+	phydev->pause = 0;
+	phydev->asym_pause = 0;
+	phydev->autoneg = AUTONEG_DISABLE;
+
+	return 0;
+}
+
+
+static int rtl9010a_parse_status(struct phy_device *phydev)
+{
+	unsigned int speed;
+	unsigned int mii_reg;
+	int i = 0;
+
+	mii_reg = phy_read(phydev, MDIO_DEVAD_NONE, MIIM_RTL9010A_PHY_STATUS);
+	phydev->link = 1;
+	while (!(mii_reg & MIIM_RTL9010A_PHYSTAT_LINK)) {
+		if (i > PHY_AUTONEGOTIATE_TIMEOUT) {
+			puts(" TIMEOUT !\n");
+			phydev->link = 0;
+			break;
+		}
+
+		if ((i++ % 1000) == 0)
+			putc('.');
+		udelay(1000);
+		mii_reg = phy_read(phydev, MDIO_DEVAD_NONE, MIIM_RTL9010A_PHY_STATUS);
+	}
+
+	if (mii_reg & MIIM_RTL9010A_PHYSTAT_DUPLEX) {
+		phydev->duplex = DUPLEX_FULL;
+	} else {
+		phydev->duplex = DUPLEX_HALF;
+	}
+
+	speed = (mii_reg & MIIM_RTL9010A_PHYSTAT_SPEED);
+
+	switch (speed) {
+	case MIIM_RTL9010A_PHYSTAT_GBIT:
+		phydev->speed = SPEED_1000;
+		break;
+	case MIIM_RTL9010A_PHYSTAT_100:
+		phydev->speed = SPEED_100;
+		break;
+	default:
+		phydev->speed = SPEED_10;
+	}
+
+	mii_reg = phy_read(phydev, MDIO_DEVAD_NONE, MIIM_RTL9010A_PHY_STATUS);
+	printf("\nrtl9010ax link = %d, duplex = %d, speed %dM\n", phydev->link, phydev->duplex, phydev->speed);
+
+	return 0;
+}
+
+
+/**
+ * rtl9010a_update_link - update link status in @phydev
+ * @phydev: target phy_device struct
+ *
+ * Description: Update the value in phydev->link to reflect the
+ *   current link value.  In order to do this, we need to read
+ *   the status register twice, keeping the second value.
+ */
+int rtl9010a_update_link(struct phy_device *phydev)
+{
+	unsigned int mii_reg;
+
+	/*
+	 * Wait if the link is up, and autonegotiation is in progress
+	 * (ie - we're capable and it's not done)
+	 */
+	// mii_reg = phy_read(phydev, MDIO_DEVAD_NONE, MII_BMSR);
+	mii_reg = phy_read_mmd_indirect(phydev, 7, 0x01, phydev->addr);
+
+	/*
+	 * If we already saw the link up, and it hasn't gone down, then
+	 * we don't need to wait for autoneg again
+	 */
+	if (phydev->link && mii_reg & BMSR_LSTATUS)
+		return 0;
+
+	if ((phydev->autoneg == AUTONEG_ENABLE) &&
+	    !(mii_reg & BMSR_ANEGCOMPLETE)) {
+		int i = 0;
+
+		printf("%s Waiting for PHY auto negotiation to complete",
+		       phydev->dev->name);
+		while (!(mii_reg & BMSR_ANEGCOMPLETE)) {
+			/*
+			 * Timeout reached ?
+			 */
+			if (i > PHY_ANEG_TIMEOUT) {
+				printf(" TIMEOUT !\n");
+				phydev->link = 0;
+				return -ETIMEDOUT;
+			}
+/*
+			if (ctrlc()) {
+				puts("user interrupt!\n");
+				phydev->link = 0;
+				return -EINTR;
+			}
+*/
+			if ((i++ % 500) == 0)
+				printf(".");
+
+			udelay(1000);	/* 1 ms */
+			// mii_reg = phy_read(phydev, MDIO_DEVAD_NONE, MII_BMSR);
+			mii_reg = phy_read_mmd_indirect(phydev, 7, 0x01, phydev->addr);
+		}
+		printf(" done\n");
+		phydev->link = 1;
+	} else {
+		/* Read the link a second time to clear the latched state */
+		// mii_reg = phy_read(phydev, MDIO_DEVAD_NONE, MII_BMSR);
+		mii_reg = phy_read_mmd_indirect(phydev, 7, 0x01, phydev->addr);
+
+		if (mii_reg & BMSR_LSTATUS)
+			phydev->link = 1;
+		else
+			phydev->link = 0;
+	}
+
+	return 0;
+}
+
+
+static int rtl9010a_startup(struct phy_device *phydev)
+{
+	int ret;
+
+	/* Read the Status (2x to make sure link is right) */
+	ret = rtl9010a_update_link(phydev);
+	if (ret) {
+		return ret;
+	}
+
+	/* Read the Status (2x to make sure link is right) */
+	return rtl9010a_parse_status(phydev);
+}
+
 /* Support for RTL8211B PHY */
 static struct phy_driver RTL8211B_driver = {
 	.name = "RealTek RTL8211B",
@@ -469,6 +1031,17 @@ static struct phy_driver RTL8201F_driver = {
 	.shutdown = &genphy_shutdown,
 };
 
+/* Support for RTL9010AA, RTL9010ARG, RTL9010AR, RTL9010AS PHYs*/
+static struct phy_driver RTL9010Ax_driver = {
+	.name = "RealTek RTL9010A",
+	.uid = 0x1ccb30,
+	.mask = 0xffffff,
+	.features = PHY_GBIT_FEATURES,
+	.config = &rtl9010a_config,
+	.startup = &rtl9010a_startup,
+	.shutdown = &genphy_shutdown,
+};
+
 int phy_realtek_init(void)
 {
 	phy_register(&RTL8211B_driver);
@@ -476,6 +1049,7 @@ int phy_realtek_init(void)
 	phy_register(&RTL8211F_driver);
 	phy_register(&RTL8211DN_driver);
 	phy_register(&RTL8201F_driver);
+	phy_register(&RTL9010Ax_driver);
 
 	return 0;
 }

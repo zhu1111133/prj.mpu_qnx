@@ -17,10 +17,7 @@ typedef struct semaphore osal_sem_t;
  * @param[in]  sem: the semaphore instance to init
  * @param[in]  val: the semaphore instance to init
  */
-static inline void osal_sema_init(osal_sem_t *sema, int32_t val)
-{
-	sema_init((struct semaphore *)sema, val);
-}
+#define osal_sema_init(sema, val) sema_init((struct semaphore *)(sema), (val))
 
 /**
  * @NO{S21E13C08U}

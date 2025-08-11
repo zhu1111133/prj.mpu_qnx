@@ -292,7 +292,7 @@ static hb_s32 vpf_read_video_frame(media_codec_context_t *context)
 
 		if (vpf_ctx->buffer[frameinfo.bufferindex].buffer.fd[0] > 0 &&
 			vpf_ctx->buffer[frameinfo.bufferindex].buffer_info.info->share_id[0] != frameinfo.ion_id[HB_LAYER_0][0]) {
-			hb_mem_free_buf(vpf_ctx->buffer[frameinfo.bufferindex].buffer.fd[0]);
+			(void)hb_mem_free_buf(vpf_ctx->buffer[frameinfo.bufferindex].buffer.fd[0]);
 			vpf_ctx->buffer[frameinfo.bufferindex].buffer.fd[0] = -1;
 		}
 

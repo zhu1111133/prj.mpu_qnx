@@ -57,11 +57,21 @@ static int32_t j6x_lpc_idle_enter(j6x_reset_dev *rs_dev, uint32_t index)
 	uint32_t read_val;
 	j6x_reset_idle *idle = &rs_dev->idle[index];
 	struct regmap *map = idle->map;
+	uint32_t req_value = 0;
+	uint32_t status_value = 0;
+
+	if ((idle->flags & IDLE_FLAGS_REQ_REVERT) != 0U) {
+		req_value = 0;
+		status_value = 0;
+	} else {
+		req_value = idle->idle_req_bit;
+		status_value = idle->idle_status_bit;
+	}
 
 	j6x_update_reg(map, idle->idle_req_off, idle->idle_req_bit,
-		       idle->idle_req_bit);
+		       req_value);
 	ret = j6x_wait_reg(map, idle->idle_status_off, idle->idle_status_bit,
-			   idle->idle_status_bit);
+			   status_value);
 	if (ret != 0) {
 		regmap_read(map, idle->idle_status_off, &read_val);
 		osal_pr_err("dev %s enter idle failed, off:0x%x, val:0x%x\n",
@@ -77,10 +87,20 @@ static int32_t j6x_lpc_idle_exit(j6x_reset_dev *rs_dev, uint32_t index)
 	uint32_t read_val;
 	j6x_reset_idle *idle = &rs_dev->idle[index];
 	struct regmap *map = idle->map;
+	uint32_t req_value = 0;
+	uint32_t status_value = 0;
 
-	j6x_update_reg(map, idle->idle_req_off, idle->idle_req_bit, 0);
+	if ((idle->flags & IDLE_FLAGS_REQ_REVERT) != 0U) {
+		req_value = idle->idle_req_bit;
+		status_value = idle->idle_status_bit;
+	} else {
+		req_value = 0;
+		status_value = 0;
+	}
+
+	j6x_update_reg(map, idle->idle_req_off, idle->idle_req_bit, req_value);
 	ret = j6x_wait_reg(map, idle->idle_status_off, idle->idle_status_bit,
-			   0);
+			   status_value);
 	if (ret != 0) {
 		regmap_read(map, idle->idle_status_off, &read_val);
 		osal_pr_err("dev %s exit idle failed, off:0x%x, val:0x%x\n",

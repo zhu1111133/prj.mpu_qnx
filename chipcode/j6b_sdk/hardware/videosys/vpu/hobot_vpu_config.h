@@ -17,7 +17,6 @@
 
 /* if the driver want to use interrupt service from kernel ISR */
 #define VPU_SUPPORT_ISR
-#define VPU_ENABLE_CLOCK
 
 // #define USE_MUTEX_IN_KERNEL_SPACE
 #define USE_SHARE_SEM_BT_KERNEL_AND_USER
@@ -28,13 +27,13 @@
 #if defined(PRIORITY)
 #define SUPPORT_SET_PRIORITY_FOR_COMMAND
 #endif
-
 #ifdef VPU_SUPPORT_ISR
 /* if the driver want to disable and enable IRQ whenever interrupt asserted. */
 #define VPU_IRQ_CONTROL
 #endif
 
-#if defined(__linux__)
+#ifdef __linux__
+#define VPU_ENABLE_CLOCK
 /* SUPPORT_TIMEOUT_RESOLUTION for high resolution time control */
 #define SUPPORT_TIMEOUT_RESOLUTION
 #endif
@@ -47,7 +46,13 @@
 
 #define MAX_VPU_INSTANCE_IDX            (~(uint32_t)0U)
 #define MAX_INTERRUPT_QUEUE             (16U*MAX_NUM_VPU_INSTANCE)
+
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIP
 #define MAX_NUM_VPU_CORE                (1U)
+#else
+#define MAX_NUM_VPU_CORE                (3U)
+#endif
+
 // PRQA S 3472 ++
 #define PRODUCT_CODE_W_SERIES(x)	(((x) == WAVE521_CODE) || ((x) == WAVE521C_CODE) || \
 									((x) == WAVE521C_DUAL_CODE) || \

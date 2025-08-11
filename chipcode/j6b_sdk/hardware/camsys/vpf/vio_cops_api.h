@@ -14,12 +14,10 @@
 #ifndef VIO_COPS_API_H
 #define VIO_COPS_API_H
 
-#if 1 // add back after other nodes added
 #include "../ynr/hobot_ynr_api.h"
 #include "../sensor/inc/hobot_sensor_iq_api.h"
 #include "../sensor/inc/common_camera.h"
 #include "../j6_cim/cim_isp_param.h"
-#endif
 
 #include "vio_framemgr.h"
 
@@ -82,6 +80,8 @@ struct camsys_interface_ops {
 	s32 (*cam_clk_disable)(const char *name);
 	u64 (*cam_clk_get_rate)(const char *name);
 	s32 (*cam_clk_set_rate)(const char *name, u64 frequence);
+	u32 (*cam_get_hw_id)(u32 alias_id);
+	u32 (*cam_get_alias_id)(u32 hw_id);
 };
 
 /**
@@ -89,7 +89,6 @@ struct camsys_interface_ops {
  * @brief Describes cim callback ops;
  * @NO{S09E05C01}
  */
-#if 1 // add back after other nodes added
 struct cim_interface_ops {
 	void (*get_frame_id)(struct vio_node *vnode, struct frame_id_desc *frameid);
 	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
@@ -120,9 +119,9 @@ struct isp_interface_ops {
 	void (*cim_trans_raw_frameid)(struct vio_node *vnode);
 	s32 (*isp_trans_frameid)(uint32_t flow_id, struct frame_id_desc *frameid);
 	int32_t (*get_isp_hw_fault_status)(struct vio_node *vnode);
+	int32_t (*isp_switch_crossbar)(struct vio_node *vnode, uint32_t switch_slot);
 };
 
-struct hobot_ynr_channel_config_data;
 /**
  * @struct ynr_interface_ops
  * @brief Describes ynr callback ops;
@@ -139,8 +138,6 @@ struct ynr_interface_ops {
 	int32_t (*hobot_ynr_bypass_shadow_updata)(uint32_t slot_id);
 	uint32_t (*hobot_ynr_get_status)(uint32_t flow_id, uint32_t slave_mode);
 };
-
-#endif
 
 /**
  * @struct dbg_interface_ops

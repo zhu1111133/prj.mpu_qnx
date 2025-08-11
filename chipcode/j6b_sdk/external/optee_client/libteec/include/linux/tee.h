@@ -30,18 +30,8 @@
 
 #ifdef __linux__
 #include <linux/ioctl.h>
+#endif
 #include <linux/types.h>
-#endif
-
-#ifdef __QNX__
-#include <sys/ioctl.h>
-#include <stdint.h>
-typedef uint32_t __u32;
-typedef int32_t __s32;
-typedef uint64_t __u64;
-typedef int64_t __s64;
-typedef uint8_t __u8;
-#endif
 
 /*
  * This file describes the API provided by a TEE driver to user space.
@@ -117,9 +107,11 @@ struct tee_ioctl_shm_alloc_data {
 	__u64 size;
 	__u32 flags;
 	__s32 id;
-    __u32 pid;
-    __u32 shm_free;
-    shm_handle_t shm_hd;
+#ifdef __QNX__
+	__u32 pid;
+	__u32 shm_free;
+	shm_handle_t shm_hd;
+#endif
 };
 
 /**
@@ -248,6 +240,7 @@ struct tee_ioctl_open_session_arg {
 	struct tee_ioctl_param params[];
 };
 
+#ifdef __QNX__
 #define TEEC_CONFIG_PAYLOAD_REF_COUNT 4
 #define OPEN_SE_BUF_SIZE (sizeof(struct tee_ioctl_open_session_arg) + \
             TEEC_CONFIG_PAYLOAD_REF_COUNT * \
@@ -260,6 +253,7 @@ struct tee_ioctl_buf_data_open_se {
 		uint8_t data[OPEN_SE_BUF_SIZE];
 	};
 };
+#endif
 
 /**
  * TEE_IOC_OPEN_SESSION - opens a session to a Trusted Application
@@ -268,8 +262,14 @@ struct tee_ioctl_buf_data_open_se {
  * tee_ioctl_open_session_arg followed by any array of struct
  * tee_ioctl_param
  */
+#ifdef __linux__
+#define TEE_IOC_OPEN_SESSION   _IOR(TEE_IOC_MAGIC, TEE_IOC_BASE + 2, \
+                                    struct tee_ioctl_buf_data)
+#endif
+#ifdef __QNX__
 #define TEE_IOC_OPEN_SESSION	_IOWR(TEE_IOC_MAGIC, TEE_IOC_BASE + 2, \
 				     struct tee_ioctl_buf_data_open_se)
+#endif
 
 /**
  * struct tee_ioctl_invoke_func_arg - Invokes a function in a Trusted
@@ -292,6 +292,7 @@ struct tee_ioctl_invoke_arg {
 	struct tee_ioctl_param params[];
 };
 
+#ifdef __QNX__
 #define INVOKE_BUF_SIZE (sizeof(struct tee_ioctl_invoke_arg) + \
             TEEC_CONFIG_PAYLOAD_REF_COUNT * \
                 sizeof(struct tee_ioctl_param))
@@ -303,6 +304,7 @@ struct tee_ioctl_buf_data_invoke {
 		uint8_t data[OPEN_SE_BUF_SIZE];
 	};
 };
+#endif
 
 /**
  * TEE_IOC_INVOKE - Invokes a function in a Trusted Application
@@ -310,8 +312,14 @@ struct tee_ioctl_buf_data_invoke {
  * Takes a struct tee_ioctl_buf_data which contains a struct
  * tee_invoke_func_arg followed by any array of struct tee_param
  */
+#ifdef __linux__
+#define TEE_IOC_INVOKE         _IOR(TEE_IOC_MAGIC, TEE_IOC_BASE + 3, \
+                                    struct tee_ioctl_buf_data)
+#endif
+#ifdef __QNX__
 #define TEE_IOC_INVOKE		_IOWR(TEE_IOC_MAGIC, TEE_IOC_BASE + 3, \
 				     struct tee_ioctl_buf_data_invoke)
+#endif
 
 /**
  * struct tee_ioctl_cancel_arg - Cancels an open session or invoke ioctl
@@ -326,8 +334,14 @@ struct tee_ioctl_cancel_arg {
 /**
  * TEE_IOC_CANCEL - Cancels an open session or invoke
  */
+#ifdef __linux__
+#define TEE_IOC_CANCEL         _IOR(TEE_IOC_MAGIC, TEE_IOC_BASE + 4, \
+				     struct tee_ioctl_cancel_arg)
+#endif
+#ifdef __QNX__
 #define TEE_IOC_CANCEL		_IOWR(TEE_IOC_MAGIC, TEE_IOC_BASE + 4, \
 				     struct tee_ioctl_cancel_arg)
+#endif
 
 /**
  * struct tee_ioctl_close_session_arg - Closes an open session
@@ -340,8 +354,14 @@ struct tee_ioctl_close_session_arg {
 /**
  * TEE_IOC_CLOSE_SESSION - Closes a session
  */
+#ifdef __linux__
+#define TEE_IOC_CLOSE_SESSION  _IOR(TEE_IOC_MAGIC, TEE_IOC_BASE + 5, \
+				     struct tee_ioctl_close_session_arg)
+#endif
+#ifdef __QNX__
 #define TEE_IOC_CLOSE_SESSION	_IOWR(TEE_IOC_MAGIC, TEE_IOC_BASE + 5, \
 				     struct tee_ioctl_close_session_arg)
+#endif
 
 /**
  * struct tee_iocl_supp_recv_arg - Receive a request for a supplicant function
@@ -359,6 +379,7 @@ struct tee_iocl_supp_recv_arg {
 	struct tee_ioctl_param params[];
 };
 
+#ifdef __QNX__
 #define RPC_NUM_PARAMS	5
 
 #define RPC_BUF_SIZE	(sizeof(struct tee_iocl_supp_recv_arg) + \
@@ -371,6 +392,7 @@ struct tee_ioctl_buf_data_recv {
         struct tee_iocl_supp_recv_arg recv;
     };
 };
+#endif
 
 /**
  * TEE_IOC_SUPPL_RECV - Receive a request for a supplicant function
@@ -378,8 +400,14 @@ struct tee_ioctl_buf_data_recv {
  * Takes a struct tee_ioctl_buf_data which contains a struct
  * tee_iocl_supp_recv_arg followed by any array of struct tee_param
  */
+#ifdef __linux__
+#define TEE_IOC_SUPPL_RECV     _IOR(TEE_IOC_MAGIC, TEE_IOC_BASE + 6, \
+                                    struct tee_ioctl_buf_data)
+#endif
+#ifdef __QNX__
 #define TEE_IOC_SUPPL_RECV	_IOWR(TEE_IOC_MAGIC, TEE_IOC_BASE + 6, \
 				     struct tee_ioctl_buf_data_recv)
+#endif
 
 /**
  * struct tee_iocl_supp_send_arg - Send a response to a received request
@@ -393,6 +421,7 @@ struct tee_iocl_supp_send_arg {
 	struct tee_ioctl_param params[];
 };
 
+#ifdef __QNX__
 struct tee_ioctl_buf_data_send {
 	__u64 buf_len;
     union {
@@ -400,6 +429,7 @@ struct tee_ioctl_buf_data_send {
         struct tee_iocl_supp_send_arg send;
     };
 };
+#endif
 
 /**
  * TEE_IOC_SUPPL_SEND - Receive a request for a supplicant function
@@ -407,8 +437,14 @@ struct tee_ioctl_buf_data_send {
  * Takes a struct tee_ioctl_buf_data which contains a struct
  * tee_iocl_supp_send_arg followed by any array of struct tee_param
  */
+#ifdef __linux__
+#define TEE_IOC_SUPPL_SEND     _IOR(TEE_IOC_MAGIC, TEE_IOC_BASE + 7, \
+                                    struct tee_ioctl_buf_data)
+#endif
+#ifdef __QNX__
 #define TEE_IOC_SUPPL_SEND	_IOWR(TEE_IOC_MAGIC, TEE_IOC_BASE + 7, \
 				     struct tee_ioctl_buf_data_send)
+#endif
 
 /**
  * struct tee_ioctl_shm_register_data - Shared memory register argument

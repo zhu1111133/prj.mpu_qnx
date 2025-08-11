@@ -1,1062 +1,1939 @@
 
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Horizon Robotics J6P PINCTRL device tree source
+ *
+ * Copyright (C) 2025 Horizon Robotics Co,.Ltd.
+ */
+
+/*
+ * SPECIAL NOTICE!!!
+ * e.g. hsi_uart5_txd_i2c7_scl
+ * io_domain: hsi
+ * func: uart5_txd
+ * pad/pin: i2c7_scl
+ * the naming reason: uart5_txd relates to two pads: pcm2_data0 and i2c7_scl
+ * including multi pinctrl for device dts:
+ * pinctrl-0 = <&hsi_uart5_txd_i2c7_scl &hsi_uart5_rxd_i2c7_sda>;
+ */
+
+// /dts-v1/;
 / {
 	soc {
-		pinctrl_top: pinctrl@58145000 {
+
+		/*hsi gpio 0*/
+		hsi_gpio0: gpio@33810000 {
+			compatible = "snps,dw-apb-gpio";
+			reg = <0x0 0x33810000 0x0 0x10000>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "okay";
+			hsi_port0: gpio-controller@0  {
+				compatible = "snps,dw-apb-gpio-port";
+				gpio-controller;
+				#gpio-cells = <2>;
+				snps,nr-gpios = <32>;
+				reg = <0>;
+				gpio-ranges = <&pinctrl_hsi 0 0 32>;
+				bank-name = "hsi_port0";
+			};
+		};
+#if 0
+		/*hsi gpio 1*/
+		hsi_gpio1: gpio@33814000 {
+			compatible = "snps,dw-apb-gpio";
+			reg = <0x0 0x33814000 0x0 0x10000>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "okay";
+			hsi_port1: gpio-controller@0  {
+				compatible = "snps,dw-apb-gpio-port";
+				gpio-controller;
+				#gpio-cells = <2>;
+				snps,nr-gpios = <32>;
+				reg = <0>;
+				gpio-ranges = <&pinctrl_hsi 0 32 32>;
+				bank-name = "hsi_port1";
+			};
+		};
+
+		/*hsi gpio 2*/
+		hsi_gpio2: gpio@33818000 {
+			compatible = "snps,dw-apb-gpio";
+			reg = <0x0 0x33818000 0x0 0x10000>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "okay";
+			hsi_port2: gpio-controller@0  {
+				compatible = "snps,dw-apb-gpio-port";
+				gpio-controller;
+				#gpio-cells = <2>;
+				snps,nr-gpios = <3>;
+				reg = <0>;
+				gpio-ranges = <&pinctrl_hsi 0 64 3>;
+				bank-name = "hsi_port2";
+			};
+		};
+#endif
+
+		pinctrl_hsi: pinctrl@33801000 {
 			compatible = "horizon,j6p-pinctrl";
-			reg = <0x0 0x58145000 0x0 0x1000>,
-			      <0x0 0x58141000 0x0 0x1000>;
+			reg = <0x0 0x33801000 0x0 0x1000>,
+			      <0x0 0x33805000 0x0 0x1000>;
+			pctldev-name = "hsi";
 			status = "okay";
 
-			top_lpwm0_func {
-				pinmux {
-					function = "top_lpwm0";
-					pins = "lpwm0_dout0", "lpwm0_dout1", "lpwm0_dout2",
-						   "lpwm0_dout3";
-				};
-				pinconf {
-					pins = "lpwm0_dout0", "lpwm0_dout1", "lpwm0_dout2",
-						   "lpwm0_dout3";
-					drive-strength = <1>;
-				};
-			};
-			top_gpio_func {
-				pinmux {
-					function = "top_gpio";
-					pins = "lpwm0_dout0", "lpwm0_dout1", "lpwm0_dout2",
-						   "lpwm0_dout3", "lpwm1_dout0", "lpwm1_dout1",
-						   "lpwm1_dout2", "lpwm1_dout3", "lpwm2_dout0", "lpwm2_dout1",
-						   "lpwm2_dout2", "lpwm2_dout3", "lpwm3_dout0",
-						   "lpwm3_dout1", "lpwm3_dout2", "lpwm3_dout3", "emac_mdc_hsi0",
-						   "emac_mdio_hsi0", "emac_mdc_hsi1",
-						   "emac_mdio_hsi1", "i2c0_scl", "i2c0_sda", "i2c1_scl",
-						   "i2c1_sda", "i2c2_scl", "i2c2_sda", "i2c3_scl",
-						   "i2c3_sda", "i2c4_scl", "i2c4_sda", "i2c5_scl", "i2c5_sda",
-						   "i2c6_scl", "i2c6_sda", "i2c7_scl", "i2c7_sda",
-						   "i2c8_scl", "i2c8_sda", "i2c9_scl", "i2c9_sda",
-						   "sensor0_err", "sensor1_err", "sensor2_err", "sensor3_err",
-						   "sensor4_err", "sensor5_err", "sensor6_err",
-						   "sensor7_err", "sensor8_err", "sensor9_err",
-						   "sensor10_err", "sensor11_err", "sensor12_err", "sensor13_err",
-						   "sensor14_err", "sensor15_err", "ufs_ref_clk",
-						   "ufs_rst_n", "clk_out0", "clk_out1", "clk_out2",
-						   "spi0_csn0", "spi0_csn1", "spi0_mosi", "spi0_miso",
-						   "spi0_sclk", "sd_1v8", "sd_det_n", "sd_wprot",
-						   "sd_bus_pow", "emmc_data4", "emmc_data5", "emmc_data6",
-						   "emmc_data7", "emmc_data_strb", "peri_rstn_out",
-						   "sd_clk", "sd_cmd", "sd_data0", "sd_data1",
-						   "sd_data2", "sd_data3", "sd_data4", "sd_data5", "sd_data6",
-						   "sd_data7", "sd_data_strb", "emmc_clk", "emmc_cmd",
-						   "emmc_data0", "emmc_data1", "emmc_data2",
-						   "emmc_data3", "pcm0_mclk", "pcm0_bclk", "pcm0_fsync",
-						   "pcm0_data0", "pcm0_data1", "pcm1_mclk", "pcm1_bclk",
-						   "pcm1_fsync", "pcm1_data0", "pcm1_data1", "pcm2_bclk",
-						   "pcm2_fsync", "pcm2_data0", "pcm2_data1",
-						   "pcm3_bclk", "pcm3_fsync", "pcm3_data0", "pcm3_data1",
-						   "uart2_txd", "uart2_rxd", "uart3_txd", "uart3_rxd",
-						   "uart4_txd", "uart4_rxd";
+#if 0
+			hsi_spi3_mosi_spi3_mosi: hsi_spi3_mosi_spi3_mosi_func {
+				pinmux {
+					function = "hsi_spi3_mosi_spi3_mosi";
+					groups = "hsi_spi3_mosi";
+				};
+				pinconf {
+					groups = "hsi_spi3_mosi";
+					drive-strength = <1>;
+				};
+			};
+			hsi_uart0_txd_spi3_mosi: hsi_uart0_txd_spi3_mosi_func {
+				pinmux {
+					function = "hsi_uart0_txd_spi3_mosi";
+					groups = "hsi_spi3_mosi";
+				};
+				pinconf {
+					groups = "hsi_spi3_mosi";
+					drive-strength = <1>;
+				};
+			};
+			hsi_bpu2: hsi_bpu2_func {
+				pinmux {
+					function = "hsi_bpu2";
+					groups = "hsi_spi3_mosi";
+				};
+				pinconf {
+					groups = "hsi_spi3_mosi";
+					drive-strength = <1>;
+				};
+			};
+			hsi_gpio: hsi_gpio_func {
+				pinmux {
+					function = "hsi_gpio";
+					groups = "hsi_spi3_mosi", "hsi_spi3_miso", "hsi_spi3_csn0",
+					       "hsi_spi3_sclk", "hsi_emac_mdc_hsi4",
+					       "hsi_emac_mdio_hsi4", "hsi_emac_mdc_hsi5", "hsi_emac_mdio_hsi5",
+					       "hsi_emac_mdc_hsi2", "hsi_emac_mdio_hsi2",
+					       "hsi_emac_mdc_hsi3", "hsi_emac_mdio_hsi3",
+					       "hsi_emac_mdc_hsi0", "hsi_emac_mdio_hsi0",
+					       "hsi_emac_mdc_hsi1", "hsi_emac_mdio_hsi1",
+					       "hsi_i2c0_scl", "hsi_i2c0_sda", "hsi_i2c1_scl",
+					       "hsi_i2c1_sda", "hsi_i2c2_scl", "hsi_i2c2_sda",
+					       "hsi_i2c3_scl", "hsi_i2c3_sda", "hsi_i2c4_scl",
+					       "hsi_i2c4_sda", "hsi_i2c5_scl", "hsi_i2c5_sda",
+					       "hsi_i2c6_scl", "hsi_i2c6_sda", "hsi_i2c7_scl",
+					       "hsi_i2c7_sda", "hsi_i2c8_scl", "hsi_i2c8_sda",
+					       "hsi_i2c9_scl", "hsi_i2c9_sda", "hsi_pcm0_mclk",
+					       "hsi_pcm0_bclk", "hsi_pcm0_fsync", "hsi_pcm0_data0",
+					       "hsi_pcm0_data1", "hsi_pcm1_mclk", "hsi_pcm1_bclk",
+					       "hsi_pcm1_fsync", "hsi_pcm1_data0", "hsi_pcm1_data1",
+					       "hsi_pcm2_mclk", "hsi_pcm3_mclk",
+					       "hsi_pcm2_bclk", "hsi_pcm2_fsync", "hsi_pcm2_data0",
+					       "hsi_pcm2_data1", "hsi_pcm3_bclk", "hsi_pcm3_fsync",
+					       "hsi_pcm3_data0", "hsi_pcm3_data1",
+					       "hsi_uart2_txd", "hsi_uart2_rxd", "hsi_uart3_txd",
+					       "hsi_uart3_rxd", "hsi_uart4_txd", "hsi_uart4_rxd",
+					       "hsi_spi0_csn0", "hsi_spi0_csn1", "hsi_spi0_mosi",
+					       "hsi_spi0_miso", "hsi_spi0_sclk";
+				};
+				pinconf {
+					groups = "hsi_spi3_mosi", "hsi_spi3_miso", "hsi_spi3_csn0",
+					       "hsi_spi3_sclk", "hsi_emac_mdc_hsi4",
+					       "hsi_emac_mdio_hsi4", "hsi_emac_mdc_hsi5", "hsi_emac_mdio_hsi5",
+					       "hsi_emac_mdc_hsi2", "hsi_emac_mdio_hsi2",
+					       "hsi_emac_mdc_hsi3", "hsi_emac_mdio_hsi3",
+					       "hsi_emac_mdc_hsi0", "hsi_emac_mdio_hsi0",
+					       "hsi_emac_mdc_hsi1", "hsi_emac_mdio_hsi1",
+					       "hsi_i2c0_scl", "hsi_i2c0_sda", "hsi_i2c1_scl",
+					       "hsi_i2c1_sda", "hsi_i2c2_scl", "hsi_i2c2_sda",
+					       "hsi_i2c3_scl", "hsi_i2c3_sda", "hsi_i2c4_scl",
+					       "hsi_i2c4_sda", "hsi_i2c5_scl", "hsi_i2c5_sda",
+					       "hsi_i2c6_scl", "hsi_i2c6_sda", "hsi_i2c7_scl",
+					       "hsi_i2c7_sda", "hsi_i2c8_scl", "hsi_i2c8_sda",
+					       "hsi_i2c9_scl", "hsi_i2c9_sda", "hsi_pcm0_mclk",
+					       "hsi_pcm0_bclk", "hsi_pcm0_fsync", "hsi_pcm0_data0",
+					       "hsi_pcm0_data1", "hsi_pcm1_mclk", "hsi_pcm1_bclk",
+					       "hsi_pcm1_fsync", "hsi_pcm1_data0", "hsi_pcm1_data1",
+					       "hsi_pcm2_mclk", "hsi_pcm3_mclk",
+					       "hsi_pcm2_bclk", "hsi_pcm2_fsync", "hsi_pcm2_data0",
+					       "hsi_pcm2_data1", "hsi_pcm3_bclk", "hsi_pcm3_fsync",
+					       "hsi_pcm3_data0", "hsi_pcm3_data1",
+					       "hsi_uart2_txd", "hsi_uart2_rxd", "hsi_uart3_txd",
+					       "hsi_uart3_rxd", "hsi_uart4_txd", "hsi_uart4_rxd",
+					       "hsi_spi0_csn0", "hsi_spi0_csn1", "hsi_spi0_mosi",
+					       "hsi_spi0_miso", "hsi_spi0_sclk";
+					drive-strength = <1>;
+				};
+			};
+			hsi_spi3_miso_spi3_miso: hsi_spi3_miso_spi3_miso_func {
+				pinmux {
+					function = "hsi_spi3_miso_spi3_miso";
+					groups = "hsi_spi3_miso";
+				};
+				pinconf {
+					groups = "hsi_spi3_miso";
+					drive-strength = <1>;
+				};
+			};
+			hsi_uart0_rxd_spi3_miso: hsi_uart0_rxd_spi3_miso_func {
+				pinmux {
+					function = "hsi_uart0_rxd_spi3_miso";
+					groups = "hsi_spi3_miso";
+				};
+				pinconf {
+					groups = "hsi_spi3_miso";
+					drive-strength = <1>;
+				};
+			};
+			hsi_bpu3: hsi_bpu3_func {
+				pinmux {
+					function = "hsi_bpu3";
+					groups = "hsi_spi3_miso";
+				};
+				pinconf {
+					groups = "hsi_spi3_miso";
+					drive-strength = <1>;
+				};
+			};
+			hsi_spi3_csn0_spi3_csn0: hsi_spi3_csn0_spi3_csn0_func {
+				pinmux {
+					function = "hsi_spi3_csn0_spi3_csn0";
+					groups = "hsi_spi3_csn0";
+				};
+				pinconf {
+					groups = "hsi_spi3_csn0";
+					drive-strength = <1>;
+				};
+			};
+			hsi_uart1_txd_spi3_csn0: hsi_uart1_txd_spi3_csn0_func {
+				pinmux {
+					function = "hsi_uart1_txd_spi3_csn0";
+					groups = "hsi_spi3_csn0";
+				};
+				pinconf {
+					groups = "hsi_spi3_csn0";
+					drive-strength = <1>;
+				};
+			};
+			hsi_clk_out1: hsi_clk_out1_func {
+				pinmux {
+					function = "hsi_clk_out1";
+					groups = "hsi_spi3_csn0";
+				};
+				pinconf {
+					groups = "hsi_spi3_csn0";
+					drive-strength = <1>;
+				};
+			};
+			hsi_spi3_sclk_spi3_sclk: hsi_spi3_sclk_spi3_sclk_func {
+				pinmux {
+					function = "hsi_spi3_sclk_spi3_sclk";
+					groups = "hsi_spi3_sclk";
+				};
+				pinconf {
+					groups = "hsi_spi3_sclk";
+					drive-strength = <1>;
+				};
+			};
+			hsi_uart1_rxd_spi3_sclk: hsi_uart1_rxd_spi3_sclk_func {
+				pinmux {
+					function = "hsi_uart1_rxd_spi3_sclk";
+					groups = "hsi_spi3_sclk";
+				};
+				pinconf {
+					groups = "hsi_spi3_sclk";
+					drive-strength = <1>;
+				};
+			};
+			hsi_clk_out2: hsi_clk_out2_func {
+				pinmux {
+					function = "hsi_clk_out2";
+					groups = "hsi_spi3_sclk";
+				};
+				pinconf {
+					groups = "hsi_spi3_sclk";
+					drive-strength = <1>;
+				};
+			};
+			hsi_emac_mdc_hsi4_emac_mdc_hsi4: hsi_emac_mdc_hsi4_emac_mdc_hsi4_func {
+				pinmux {
+					function = "hsi_emac_mdc_hsi4_emac_mdc_hsi4";
+					groups = "hsi_emac_mdc_hsi4";
+				};
+				pinconf {
+					groups = "hsi_emac_mdc_hsi4";
+					drive-strength = <1>;
+				};
+			};
+			hsi_sensor8_err: hsi_sensor8_err_func {
+				pinmux {
+					function = "hsi_sensor8_err";
+					groups = "hsi_emac_mdc_hsi4";
+				};
+				pinconf {
+					groups = "hsi_emac_mdc_hsi4";
+					drive-strength = <1>;
+				};
+			};
+			hsi_emac_mdio_hsi4_emac_mdio_hsi4: hsi_emac_mdio_hsi4_emac_mdio_hsi4_func {
+				pinmux {
+					function = "hsi_emac_mdio_hsi4_emac_mdio_hsi4";
+					groups = "hsi_emac_mdio_hsi4";
+				};
+				pinconf {
+					groups = "hsi_emac_mdio_hsi4";
+					drive-strength = <1>;
+				};
+			};
+			hsi_sensor9_err: hsi_sensor9_err_func {
+				pinmux {
+					function = "hsi_sensor9_err";
+					groups = "hsi_emac_mdio_hsi4";
+				};
+				pinconf {
+					groups = "hsi_emac_mdio_hsi4";
+					drive-strength = <1>;
+				};
+			};
+			hsi_emac_mdc_hsi5_emac_mdc_hsi5: hsi_emac_mdc_hsi5_emac_mdc_hsi5_func {
+				pinmux {
+					function = "hsi_emac_mdc_hsi5_emac_mdc_hsi5";
+					groups = "hsi_emac_mdc_hsi5";
+				};
+				pinconf {
+					groups = "hsi_emac_mdc_hsi5";
+					drive-strength = <1>;
+				};
+			};
+			hsi_sensor10_err: hsi_sensor10_err_func {
+				pinmux {
+					function = "hsi_sensor10_err";
+					groups = "hsi_emac_mdc_hsi5";
+				};
+				pinconf {
+					groups = "hsi_emac_mdc_hsi5";
+					drive-strength = <1>;
+				};
+			};
+			hsi_emac_mdio_hsi5_emac_mdio_hsi5: hsi_emac_mdio_hsi5_emac_mdio_hsi5_func {
+				pinmux {
+					function = "hsi_emac_mdio_hsi5_emac_mdio_hsi5";
+					groups = "hsi_emac_mdio_hsi5";
+				};
+				pinconf {
+					groups = "hsi_emac_mdio_hsi5";
+					drive-strength = <1>;
+				};
+			};
+			hsi_sensor11_err: hsi_sensor11_err_func {
+				pinmux {
+					function = "hsi_sensor11_err";
+					groups = "hsi_emac_mdio_hsi5";
+				};
+				pinconf {
+					groups = "hsi_emac_mdio_hsi5";
+					drive-strength = <1>;
+				};
+			};
+			hsi_emac_mdc_hsi2_emac_mdc_hsi2: hsi_emac_mdc_hsi2_emac_mdc_hsi2_func {
+				pinmux {
+					function = "hsi_emac_mdc_hsi2_emac_mdc_hsi2";
+					groups = "hsi_emac_mdc_hsi2";
+				};
+				pinconf {
+					groups = "hsi_emac_mdc_hsi2";
+					drive-strength = <1>;
+				};
+			};
+			hsi_sensor12_err: hsi_sensor12_err_func {
+				pinmux {
+					function = "hsi_sensor12_err";
+					groups = "hsi_emac_mdc_hsi2";
+				};
+				pinconf {
+					groups = "hsi_emac_mdc_hsi2";
+					drive-strength = <1>;
+				};
+			};
+			hsi_emac_phy_int0: hsi_emac_phy_int0_func {
+				pinmux {
+					function = "hsi_emac_phy_int0";
+					groups = "hsi_emac_mdc_hsi2";
+				};
+				pinconf {
+					groups = "hsi_emac_mdc_hsi2";
+					drive-strength = <1>;
+				};
+			};
+			hsi_emac_mdio_hsi2_emac_mdio_hsi2: hsi_emac_mdio_hsi2_emac_mdio_hsi2_func {
+				pinmux {
+					function = "hsi_emac_mdio_hsi2_emac_mdio_hsi2";
+					groups = "hsi_emac_mdio_hsi2";
+				};
+				pinconf {
+					groups = "hsi_emac_mdio_hsi2";
+					drive-strength = <1>;
+				};
+			};
+			hsi_sensor13_err: hsi_sensor13_err_func {
+				pinmux {
+					function = "hsi_sensor13_err";
+					groups = "hsi_emac_mdio_hsi2";
+				};
+				pinconf {
+					groups = "hsi_emac_mdio_hsi2";
+					drive-strength = <1>;
+				};
+			};
+			hsi_emac_phy_int1: hsi_emac_phy_int1_func {
+				pinmux {
+					function = "hsi_emac_phy_int1";
+					groups = "hsi_emac_mdio_hsi2";
+				};
+				pinconf {
+					groups = "hsi_emac_mdio_hsi2";
+					drive-strength = <1>;
+				};
+			};
+			hsi_emac_mdc_hsi3_emac_mdc_hsi3: hsi_emac_mdc_hsi3_emac_mdc_hsi3_func {
+				pinmux {
+					function = "hsi_emac_mdc_hsi3_emac_mdc_hsi3";
+					groups = "hsi_emac_mdc_hsi3";
+				};
+				pinconf {
+					groups = "hsi_emac_mdc_hsi3";
+					drive-strength = <1>;
+				};
+			};
+			hsi_sensor14_err: hsi_sensor14_err_func {
+				pinmux {
+					function = "hsi_sensor14_err";
+					groups = "hsi_emac_mdc_hsi3";
+				};
+				pinconf {
+					groups = "hsi_emac_mdc_hsi3";
+					drive-strength = <1>;
+				};
+			};
+			hsi_emac_phy_int2: hsi_emac_phy_int2_func {
+				pinmux {
+					function = "hsi_emac_phy_int2";
+					groups = "hsi_emac_mdc_hsi3";
+				};
+				pinconf {
+					groups = "hsi_emac_mdc_hsi3";
+					drive-strength = <1>;
+				};
+			};
+			hsi_emac_mdio_hsi3_emac_mdio_hsi3: hsi_emac_mdio_hsi3_emac_mdio_hsi3_func {
+				pinmux {
+					function = "hsi_emac_mdio_hsi3_emac_mdio_hsi3";
+					groups = "hsi_emac_mdio_hsi3";
+				};
+				pinconf {
+					groups = "hsi_emac_mdio_hsi3";
+					drive-strength = <1>;
+				};
+			};
+			hsi_sensor15_err: hsi_sensor15_err_func {
+				pinmux {
+					function = "hsi_sensor15_err";
+					groups = "hsi_emac_mdio_hsi3";
+				};
+				pinconf {
+					groups = "hsi_emac_mdio_hsi3";
+					drive-strength = <1>;
+				};
+			};
+#endif
+			hsi_emac_0: hsi_emac_0_func {
+				pinmux {
+					function = "hsi_emac_0";
+					groups = "hsi_emac_mdc_hsi0", "hsi_emac_mdio_hsi0";
+				};
+				pinconf {
+					groups = "hsi_emac_mdc_hsi0", "hsi_emac_mdio_hsi0";
+					drive-strength = <5>;
+				};
+			};
+#if 0
+			hsi_emac_mdc_hsi2_emac_mdc_hsi0: hsi_emac_mdc_hsi2_emac_mdc_hsi0_func {
+				pinmux {
+					function = "hsi_emac_mdc_hsi2_emac_mdc_hsi0";
+					groups = "hsi_emac_mdc_hsi0";
+				};
+				pinconf {
+					groups = "hsi_emac_mdc_hsi0";
+					drive-strength = <1>;
+				};
+			};
+			hsi_emac_mdc_hsi4_emac_mdc_hsi0: hsi_emac_mdc_hsi4_emac_mdc_hsi0_func {
+				pinmux {
+					function = "hsi_emac_mdc_hsi4_emac_mdc_hsi0";
+					groups = "hsi_emac_mdc_hsi0";
+				};
+				pinconf {
+					groups = "hsi_emac_mdc_hsi0";
+					drive-strength = <1>;
+				};
+			};
+			hsi_emac_mdio_hsi2_emac_mdio_hsi0: hsi_emac_mdio_hsi2_emac_mdio_hsi0_func {
+				pinmux {
+					function = "hsi_emac_mdio_hsi2_emac_mdio_hsi0";
+					groups = "hsi_emac_mdio_hsi0";
+				};
+				pinconf {
+					groups = "hsi_emac_mdio_hsi0";
+					drive-strength = <1>;
+				};
+			};
+			hsi_emac_mdio_hsi4_emac_mdio_hsi0: hsi_emac_mdio_hsi4_emac_mdio_hsi0_func {
+				pinmux {
+					function = "hsi_emac_mdio_hsi4_emac_mdio_hsi0";
+					groups = "hsi_emac_mdio_hsi0";
+				};
+				pinconf {
+					groups = "hsi_emac_mdio_hsi0";
+					drive-strength = <1>;
+				};
+			};
+#endif
+			hsi_emac_1: hsi_emac_1_func {
+				pinmux {
+					function = "hsi_emac_1";
+					groups = "hsi_emac_mdc_hsi1", "hsi_emac_mdio_hsi1";
+				};
+				pinconf {
+					groups = "hsi_emac_mdc_hsi1", "hsi_emac_mdio_hsi1";
+					drive-strength = <5>;
+				};
+			};
+#if 0
+			hsi_emac_mdc_hsi3_emac_mdc_hsi1: hsi_emac_mdc_hsi3_emac_mdc_hsi1_func {
+				pinmux {
+					function = "hsi_emac_mdc_hsi3_emac_mdc_hsi1";
+					groups = "hsi_emac_mdc_hsi1";
+				};
+				pinconf {
+					groups = "hsi_emac_mdc_hsi1";
+					drive-strength = <1>;
+				};
+			};
+			hsi_emac_mdc_hsi5_emac_mdc_hsi1: hsi_emac_mdc_hsi5_emac_mdc_hsi1_func {
+				pinmux {
+					function = "hsi_emac_mdc_hsi5_emac_mdc_hsi1";
+					groups = "hsi_emac_mdc_hsi1";
+				};
+				pinconf {
+					groups = "hsi_emac_mdc_hsi1";
+					drive-strength = <1>;
+				};
+			};
+			hsi_emac_mdio_hsi3_emac_mdio_hsi1: hsi_emac_mdio_hsi3_emac_mdio_hsi1_func {
+				pinmux {
+					function = "hsi_emac_mdio_hsi3_emac_mdio_hsi1";
+					groups = "hsi_emac_mdio_hsi1";
+				};
+				pinconf {
+					groups = "hsi_emac_mdio_hsi1";
+					drive-strength = <1>;
+				};
+			};
+			hsi_emac_mdio_hsi5_emac_mdio_hsi1: hsi_emac_mdio_hsi5_emac_mdio_hsi1_func {
+				pinmux {
+					function = "hsi_emac_mdio_hsi5_emac_mdio_hsi1";
+					groups = "hsi_emac_mdio_hsi1";
+				};
+				pinconf {
+					groups = "hsi_emac_mdio_hsi1";
+					drive-strength = <1>;
+				};
+			};
+			hsi_i2c0: hsi_i2c0_func {
+				pinmux {
+					function = "hsi_i2c0";
+					groups = "hsi_i2c0_scl", "hsi_i2c0_sda";
+				};
+				pinconf {
+					groups = "hsi_i2c0_scl", "hsi_i2c0_sda";
+					drive-strength = <1>;
+				};
+			};
+			hsi_i2c1: hsi_i2c1_func {
+				pinmux {
+					function = "hsi_i2c1";
+					groups = "hsi_i2c1_scl", "hsi_i2c1_sda";
+				};
+				pinconf {
+					groups = "hsi_i2c1_scl", "hsi_i2c1_sda";
+					drive-strength = <1>;
+				};
+			};
+			hsi_i2c2: hsi_i2c2_func {
+				pinmux {
+					function = "hsi_i2c2";
+					groups = "hsi_i2c2_scl", "hsi_i2c2_sda";
+				};
+				pinconf {
+					groups = "hsi_i2c2_scl", "hsi_i2c2_sda";
+					drive-strength = <1>;
+				};
+			};
+			hsi_spi1_csn1_i2c2_scl: hsi_spi1_csn1_i2c2_scl_func {
+				pinmux {
+					function = "hsi_spi1_csn1_i2c2_scl";
+					groups = "hsi_i2c2_scl";
+				};
+				pinconf {
+					groups = "hsi_i2c2_scl";
+					drive-strength = <1>;
+				};
+			};
+			hsi_spi3_csn1_i2c2_sda: hsi_spi3_csn1_i2c2_sda_func {
+				pinmux {
+					function = "hsi_spi3_csn1_i2c2_sda";
+					groups = "hsi_i2c2_sda";
+				};
+				pinconf {
+					groups = "hsi_i2c2_sda";
+					drive-strength = <1>;
+				};
+			};
+			hsi_i2c3: hsi_i2c3_func {
+				pinmux {
+					function = "hsi_i2c3";
+					groups = "hsi_i2c3_scl", "hsi_i2c3_sda";
+				};
+				pinconf {
+					groups = "hsi_i2c3_scl", "hsi_i2c3_sda";
+					drive-strength = <1>;
+				};
+			};
+			hsi_spi1_csn0_i2c3_scl: hsi_spi1_csn0_i2c3_scl_func {
+				pinmux {
+					function = "hsi_spi1_csn0_i2c3_scl";
+					groups = "hsi_i2c3_scl";
+				};
+				pinconf {
+					groups = "hsi_i2c3_scl";
+					drive-strength = <1>;
+				};
+			};
+			hsi_spi1_mosi_i2c3_sda: hsi_spi1_mosi_i2c3_sda_func {
+				pinmux {
+					function = "hsi_spi1_mosi_i2c3_sda";
+					groups = "hsi_i2c3_sda";
+				};
+				pinconf {
+					groups = "hsi_i2c3_sda";
+					drive-strength = <1>;
+				};
+			};
+			hsi_i2c4: hsi_i2c4_func {
+				pinmux {
+					function = "hsi_i2c4";
+					groups = "hsi_i2c4_scl", "hsi_i2c4_sda";
+				};
+				pinconf {
+					groups = "hsi_i2c4_scl", "hsi_i2c4_sda";
+					drive-strength = <1>;
+				};
+			};
+			hsi_spi1_miso_i2c4_scl: hsi_spi1_miso_i2c4_scl_func {
+				pinmux {
+					function = "hsi_spi1_miso_i2c4_scl";
+					groups = "hsi_i2c4_scl";
+				};
+				pinconf {
+					groups = "hsi_i2c4_scl";
+					drive-strength = <1>;
+				};
+			};
+			hsi_spi1_sclk_i2c4_sda: hsi_spi1_sclk_i2c4_sda_func {
+				pinmux {
+					function = "hsi_spi1_sclk_i2c4_sda";
+					groups = "hsi_i2c4_sda";
+				};
+				pinconf {
+					groups = "hsi_i2c4_sda";
+					drive-strength = <1>;
+				};
+			};
+			hsi_i2c5: hsi_i2c5_func {
+				pinmux {
+					function = "hsi_i2c5";
+					groups = "hsi_i2c5_scl", "hsi_i2c5_sda";
+				};
+				pinconf {
+					groups = "hsi_i2c5_scl", "hsi_i2c5_sda";
+					drive-strength = <1>;
+				};
+			};
+			hsi_uart1_rtsn: hsi_uart1_rtsn_func {
+				pinmux {
+					function = "hsi_uart1_rtsn";
+					groups = "hsi_i2c5_scl";
+				};
+				pinconf {
+					groups = "hsi_i2c5_scl";
+					drive-strength = <1>;
+				};
+			};
+			hsi_spi2_csn0_i2c5_scl: hsi_spi2_csn0_i2c5_scl_func {
+				pinmux {
+					function = "hsi_spi2_csn0_i2c5_scl";
+					groups = "hsi_i2c5_scl";
+				};
+				pinconf {
+					groups = "hsi_i2c5_scl";
+					drive-strength = <1>;
+				};
+			};
+			hsi_uart1_ctsn: hsi_uart1_ctsn_func {
+				pinmux {
+					function = "hsi_uart1_ctsn";
+					groups = "hsi_i2c5_sda";
+				};
+				pinconf {
+					groups = "hsi_i2c5_sda";
+					drive-strength = <1>;
+				};
+			};
+			hsi_spi2_mosi_i2c5_sda: hsi_spi2_mosi_i2c5_sda_func {
+				pinmux {
+					function = "hsi_spi2_mosi_i2c5_sda";
+					groups = "hsi_i2c5_sda";
+				};
+				pinconf {
+					groups = "hsi_i2c5_sda";
+					drive-strength = <1>;
+				};
+			};
+			hsi_i2c6: hsi_i2c6_func {
+				pinmux {
+					function = "hsi_i2c6";
+					groups = "hsi_i2c6_scl", "hsi_i2c6_sda";
+				};
+				pinconf {
+					groups = "hsi_i2c6_scl", "hsi_i2c6_sda";
+					drive-strength = <1>;
+				};
+			};
+			hsi_uart0_rtsn: hsi_uart0_rtsn_func {
+				pinmux {
+					function = "hsi_uart0_rtsn";
+					groups = "hsi_i2c6_scl";
+				};
+				pinconf {
+					groups = "hsi_i2c6_scl";
+					drive-strength = <1>;
+				};
+			};
+			hsi_spi2_miso_i2c6_scl: hsi_spi2_miso_i2c6_scl_func {
+				pinmux {
+					function = "hsi_spi2_miso_i2c6_scl";
+					groups = "hsi_i2c6_scl";
+				};
+				pinconf {
+					groups = "hsi_i2c6_scl";
+					drive-strength = <1>;
+				};
+			};
+			hsi_uart0_ctsn: hsi_uart0_ctsn_func {
+				pinmux {
+					function = "hsi_uart0_ctsn";
+					groups = "hsi_i2c6_sda";
+				};
+				pinconf {
+					groups = "hsi_i2c6_sda";
+					drive-strength = <1>;
+				};
+			};
+			hsi_spi2_sclk_i2c6_sda: hsi_spi2_sclk_i2c6_sda_func {
+				pinmux {
+					function = "hsi_spi2_sclk_i2c6_sda";
+					groups = "hsi_i2c6_sda";
+				};
+				pinconf {
+					groups = "hsi_i2c6_sda";
+					drive-strength = <1>;
+				};
+			};
+			hsi_i2c7: hsi_i2c7_func {
+				pinmux {
+					function = "hsi_i2c7";
+					groups = "hsi_i2c7_scl", "hsi_i2c7_sda";
+				};
+				pinconf {
+					groups = "hsi_i2c7_scl", "hsi_i2c7_sda";
+					drive-strength = <1>;
+				};
+			};
+			hsi_uart5_txd_i2c7_scl: hsi_uart5_txd_i2c7_scl_func {
+				pinmux {
+					function = "hsi_uart5_txd_i2c7_scl";
+					groups = "hsi_i2c7_scl";
+				};
+				pinconf {
+					groups = "hsi_i2c7_scl";
+					drive-strength = <1>;
+				};
+			};
+			hsi_spi2_csn1_i2c7_scl: hsi_spi2_csn1_i2c7_scl_func {
+				pinmux {
+					function = "hsi_spi2_csn1_i2c7_scl";
+					groups = "hsi_i2c7_scl";
+				};
+				pinconf {
+					groups = "hsi_i2c7_scl";
+					drive-strength = <1>;
+				};
+			};
+			hsi_uart5_rxd_i2c7_sda: hsi_uart5_rxd_i2c7_sda_func {
+				pinmux {
+					function = "hsi_uart5_rxd_i2c7_sda";
+					groups = "hsi_i2c7_sda";
+				};
+				pinconf {
+					groups = "hsi_i2c7_sda";
+					drive-strength = <1>;
+				};
+			};
+			hsi_spi3_csn1_i2c7_sda: hsi_spi3_csn1_i2c7_sda_func {
+				pinmux {
+					function = "hsi_spi3_csn1_i2c7_sda";
+					groups = "hsi_i2c7_sda";
+				};
+				pinconf {
+					groups = "hsi_i2c7_sda";
+					drive-strength = <1>;
+				};
+			};
+			hsi_i2c8: hsi_i2c8_func {
+				pinmux {
+					function = "hsi_i2c8";
+					groups = "hsi_i2c8_scl", "hsi_i2c8_sda";
+				};
+				pinconf {
+					groups = "hsi_i2c8_scl", "hsi_i2c8_sda";
+					drive-strength = <1>;
+				};
+			};
+			hsi_uart6_txd_i2c8_scl: hsi_uart6_txd_i2c8_scl_func {
+				pinmux {
+					function = "hsi_uart6_txd_i2c8_scl";
+					groups = "hsi_i2c8_scl";
+				};
+				pinconf {
+					groups = "hsi_i2c8_scl";
+					drive-strength = <1>;
+				};
+			};
+			hsi_spi3_csn0_i2c8_scl: hsi_spi3_csn0_i2c8_scl_func {
+				pinmux {
+					function = "hsi_spi3_csn0_i2c8_scl";
+					groups = "hsi_i2c8_scl";
+				};
+				pinconf {
+					groups = "hsi_i2c8_scl";
+					drive-strength = <1>;
+				};
+			};
+			hsi_uart6_rxd_i2c8_sda: hsi_uart6_rxd_i2c8_sda_func {
+				pinmux {
+					function = "hsi_uart6_rxd_i2c8_sda";
+					groups = "hsi_i2c8_sda";
 				};
 				pinconf {
-					pins = "lpwm0_dout0", "lpwm0_dout1", "lpwm0_dout2",
-						   "lpwm0_dout3", "lpwm1_dout0", "lpwm1_dout1",
-						   "lpwm1_dout2", "lpwm1_dout3", "lpwm2_dout0", "lpwm2_dout1",
-						   "lpwm2_dout2", "lpwm2_dout3", "lpwm3_dout0",
-						   "lpwm3_dout1", "lpwm3_dout2", "lpwm3_dout3", "emac_mdc_hsi0",
-						   "emac_mdio_hsi0", "emac_mdc_hsi1",
-						   "emac_mdio_hsi1", "i2c0_scl", "i2c0_sda", "i2c1_scl",
-						   "i2c1_sda", "i2c2_scl", "i2c2_sda", "i2c3_scl",
-						   "i2c3_sda", "i2c4_scl", "i2c4_sda", "i2c5_scl", "i2c5_sda",
-						   "i2c6_scl", "i2c6_sda", "i2c7_scl", "i2c7_sda",
-						   "i2c8_scl", "i2c8_sda", "i2c9_scl", "i2c9_sda",
-						   "sensor0_err", "sensor1_err", "sensor2_err", "sensor3_err",
-						   "sensor4_err", "sensor5_err", "sensor6_err",
-						   "sensor7_err", "sensor8_err", "sensor9_err",
-						   "sensor10_err", "sensor11_err", "sensor12_err", "sensor13_err",
-						   "sensor14_err", "sensor15_err", "ufs_ref_clk",
-						   "ufs_rst_n", "clk_out0", "clk_out1", "clk_out2",
-						   "spi0_csn0", "spi0_csn1", "spi0_mosi", "spi0_miso",
-						   "spi0_sclk", "sd_1v8", "sd_det_n", "sd_wprot",
-						   "sd_bus_pow", "emmc_data4", "emmc_data5", "emmc_data6",
-						   "emmc_data7", "emmc_data_strb", "peri_rstn_out",
-						   "sd_clk", "sd_cmd", "sd_data0", "sd_data1",
-						   "sd_data2", "sd_data3", "sd_data4", "sd_data5", "sd_data6",
-						   "sd_data7", "sd_data_strb", "emmc_clk", "emmc_cmd",
-						   "emmc_data0", "emmc_data1", "emmc_data2",
-						   "emmc_data3", "pcm0_mclk", "pcm0_bclk", "pcm0_fsync",
-						   "pcm0_data0", "pcm0_data1", "pcm1_mclk", "pcm1_bclk",
-						   "pcm1_fsync", "pcm1_data0", "pcm1_data1", "pcm2_bclk",
-						   "pcm2_fsync", "pcm2_data0", "pcm2_data1",
-						   "pcm3_bclk", "pcm3_fsync", "pcm3_data0", "pcm3_data1",
-						   "uart2_txd", "uart2_rxd", "uart3_txd", "uart3_rxd",
-						   "uart4_txd", "uart4_rxd";
+					groups = "hsi_i2c8_sda";
 					drive-strength = <1>;
 				};
 			};
-			top_lpwm1_func {
+			hsi_spi3_mosi_i2c8_sda: hsi_spi3_mosi_i2c8_sda_func {
 				pinmux {
-					function = "top_lpwm1";
-					pins = "lpwm1_dout0", "lpwm1_dout1", "lpwm1_dout2",
-						   "lpwm1_dout3";
+					function = "hsi_spi3_mosi_i2c8_sda";
+					groups = "hsi_i2c8_sda";
 				};
 				pinconf {
-					pins = "lpwm1_dout0", "lpwm1_dout1", "lpwm1_dout2",
-						   "lpwm1_dout3";
+					groups = "hsi_i2c8_sda";
 					drive-strength = <1>;
 				};
 			};
-			top_lpwm2_func {
+			hsi_i2c9: hsi_i2c9_func {
 				pinmux {
-					function = "top_lpwm2";
-					pins = "lpwm2_dout0", "lpwm2_dout1", "lpwm2_dout2",
-						   "lpwm2_dout3";
+					function = "hsi_i2c9";
+					groups = "hsi_i2c9_scl", "hsi_i2c9_sda";
 				};
 				pinconf {
-					pins = "lpwm2_dout0", "lpwm2_dout1", "lpwm2_dout2",
-						   "lpwm2_dout3";
+					groups = "hsi_i2c9_scl", "hsi_i2c9_sda";
 					drive-strength = <1>;
 				};
 			};
-			top_lpwm3_func {
+			hsi_uart7_txd_i2c9_scl: hsi_uart7_txd_i2c9_scl_func {
 				pinmux {
-					function = "top_lpwm3";
-					pins = "lpwm3_dout0", "lpwm3_dout1", "lpwm3_dout2",
-						   "lpwm3_dout3";
+					function = "hsi_uart7_txd_i2c9_scl";
+					groups = "hsi_i2c9_scl";
 				};
 				pinconf {
-					pins = "lpwm3_dout0", "lpwm3_dout1", "lpwm3_dout2",
-						   "lpwm3_dout3";
+					groups = "hsi_i2c9_scl";
 					drive-strength = <1>;
 				};
 			};
-			top_uart1_txd_func {
+			hsi_spi3_miso_i2c9_scl: hsi_spi3_miso_i2c9_scl_func {
 				pinmux {
-					function = "top_uart1_txd";
-					pins = "lpwm3_dout2";
+					function = "hsi_spi3_miso_i2c9_scl";
+					groups = "hsi_i2c9_scl";
 				};
 				pinconf {
-					pins = "lpwm3_dout2";
+					groups = "hsi_i2c9_scl";
 					drive-strength = <1>;
 				};
 			};
-			top_uart1_rxd_func {
+			hsi_uart7_rxd_i2c9_sda: hsi_uart7_rxd_i2c9_sda_func {
 				pinmux {
-					function = "top_uart1_rxd";
-					pins = "lpwm3_dout3";
+					function = "hsi_uart7_rxd_i2c9_sda";
+					groups = "hsi_i2c9_sda";
 				};
 				pinconf {
-					pins = "lpwm3_dout3";
+					groups = "hsi_i2c9_sda";
 					drive-strength = <1>;
 				};
 			};
-			top_emac_func {
+			hsi_spi3_sclk_i2c9_sda: hsi_spi3_sclk_i2c9_sda_func {
 				pinmux {
-					function = "top_emac";
-					pins = "emac_mdc_hsi0", "emac_mdio_hsi0", "emac_mdc_hsi1",
-						   "emac_mdio_hsi1";
+					function = "hsi_spi3_sclk_i2c9_sda";
+					groups = "hsi_i2c9_sda";
 				};
 				pinconf {
-					pins = "emac_mdc_hsi0", "emac_mdio_hsi0", "emac_mdc_hsi1",
-						   "emac_mdio_hsi1";
+					groups = "hsi_i2c9_sda";
 					drive-strength = <1>;
 				};
 			};
-			top_i2c0_func {
+			hsi_pcm0: hsi_pcm0_func {
 				pinmux {
-					function = "top_i2c0";
-					pins = "i2c0_scl", "i2c0_sda";
+					function = "hsi_pcm0";
+					groups = "hsi_pcm0_mclk", "hsi_pcm0_bclk", "hsi_pcm0_fsync",
+					       "hsi_pcm0_data0", "hsi_pcm0_data1";
 				};
 				pinconf {
-					pins = "i2c0_scl", "i2c0_sda";
+					groups = "hsi_pcm0_mclk", "hsi_pcm0_bclk", "hsi_pcm0_fsync",
+					       "hsi_pcm0_data0", "hsi_pcm0_data1";
 					drive-strength = <1>;
 				};
 			};
-			top_i2c1_func {
+			hsi_spi0_csn0_pcm0_mclk: hsi_spi0_csn0_pcm0_mclk_func {
 				pinmux {
-					function = "top_i2c1";
-					pins = "i2c1_scl", "i2c1_sda";
+					function = "hsi_spi0_csn0_pcm0_mclk";
+					groups = "hsi_pcm0_mclk";
 				};
 				pinconf {
-					pins = "i2c1_scl", "i2c1_sda";
+					groups = "hsi_pcm0_mclk";
 					drive-strength = <1>;
 				};
 			};
-			top_i2c2_func {
+			hsi_spi0_csn1_pcm0_bclk: hsi_spi0_csn1_pcm0_bclk_func {
 				pinmux {
-					function = "top_i2c2";
-					pins = "i2c2_scl", "i2c2_sda";
+					function = "hsi_spi0_csn1_pcm0_bclk";
+					groups = "hsi_pcm0_bclk";
 				};
 				pinconf {
-					pins = "i2c2_scl", "i2c2_sda";
+					groups = "hsi_pcm0_bclk";
 					drive-strength = <1>;
 				};
 			};
-			top_i2c3_func {
+			hsi_spi0_mosi_pcm0_fsync: hsi_spi0_mosi_pcm0_fsync_func {
 				pinmux {
-					function = "top_i2c3";
-					pins = "i2c3_scl", "i2c3_sda";
+					function = "hsi_spi0_mosi_pcm0_fsync";
+					groups = "hsi_pcm0_fsync";
 				};
 				pinconf {
-					pins = "i2c3_scl", "i2c3_sda";
+					groups = "hsi_pcm0_fsync";
 					drive-strength = <1>;
 				};
 			};
-			top_i2c4_func {
+			hsi_spi0_miso_pcm0_data0: hsi_spi0_miso_pcm0_data0_func {
 				pinmux {
-					function = "top_i2c4";
-					pins = "i2c4_scl", "i2c4_sda";
+					function = "hsi_spi0_miso_pcm0_data0";
+					groups = "hsi_pcm0_data0";
 				};
 				pinconf {
-					pins = "i2c4_scl", "i2c4_sda";
+					groups = "hsi_pcm0_data0";
 					drive-strength = <1>;
 				};
 			};
-			top_i2c5_func {
+			hsi_spi0_sclk_pcm0_data1: hsi_spi0_sclk_pcm0_data1_func {
 				pinmux {
-					function = "top_i2c5";
-					pins = "i2c5_scl", "i2c5_sda";
+					function = "hsi_spi0_sclk_pcm0_data1";
+					groups = "hsi_pcm0_data1";
 				};
 				pinconf {
-					pins = "i2c5_scl", "i2c5_sda";
+					groups = "hsi_pcm0_data1";
 					drive-strength = <1>;
 				};
 			};
-			top_i2c6_func {
+			hsi_pcm1: hsi_pcm1_func {
 				pinmux {
-					function = "top_i2c6";
-					pins = "i2c6_scl", "i2c6_sda";
+					function = "hsi_pcm1";
+					groups = "hsi_pcm1_mclk", "hsi_pcm1_bclk", "hsi_pcm1_fsync",
+					       "hsi_pcm1_data0", "hsi_pcm1_data1";
 				};
 				pinconf {
-					pins = "i2c6_scl", "i2c6_sda";
+					groups = "hsi_pcm1_mclk", "hsi_pcm1_bclk", "hsi_pcm1_fsync",
+					       "hsi_pcm1_data0", "hsi_pcm1_data1";
 					drive-strength = <1>;
 				};
 			};
-			top_i2c7_func {
+			hsi_uart0_txd_pcm1_bclk: hsi_uart0_txd_pcm1_bclk_func {
 				pinmux {
-					function = "top_i2c7";
-					pins = "i2c7_scl", "i2c7_sda";
+					function = "hsi_uart0_txd_pcm1_bclk";
+					groups = "hsi_pcm1_bclk";
 				};
 				pinconf {
-					pins = "i2c7_scl", "i2c7_sda";
+					groups = "hsi_pcm1_bclk";
 					drive-strength = <1>;
 				};
 			};
-			top_i2c8_func {
+			hsi_spi1_csn0_pcm1_bclk: hsi_spi1_csn0_pcm1_bclk_func {
 				pinmux {
-					function = "top_i2c8";
-					pins = "i2c8_scl", "i2c8_sda";
+					function = "hsi_spi1_csn0_pcm1_bclk";
+					groups = "hsi_pcm1_bclk";
 				};
 				pinconf {
-					pins = "i2c8_scl", "i2c8_sda";
+					groups = "hsi_pcm1_bclk";
 					drive-strength = <1>;
 				};
 			};
-			top_uart0_txd_func {
+			hsi_uart0_rxd_pcm1_fsync: hsi_uart0_rxd_pcm1_fsync_func {
 				pinmux {
-					function = "top_uart0_txd";
-					pins = "i2c8_scl";
+					function = "hsi_uart0_rxd_pcm1_fsync";
+					groups = "hsi_pcm1_fsync";
 				};
 				pinconf {
-					pins = "i2c8_scl";
+					groups = "hsi_pcm1_fsync";
 					drive-strength = <1>;
 				};
 			};
-			top_uart0_rxd_func {
+			hsi_spi1_mosi_pcm1_fsync: hsi_spi1_mosi_pcm1_fsync_func {
 				pinmux {
-					function = "top_uart0_rxd";
-					pins = "i2c8_sda";
+					function = "hsi_spi1_mosi_pcm1_fsync";
+					groups = "hsi_pcm1_fsync";
 				};
 				pinconf {
-					pins = "i2c8_sda";
+					groups = "hsi_pcm1_fsync";
 					drive-strength = <1>;
 				};
 			};
-			top_i2c9_func {
+			hsi_uart1_txd_pcm1_data0: hsi_uart1_txd_pcm1_data0_func {
 				pinmux {
-					function = "top_i2c9";
-					pins = "i2c9_scl", "i2c9_sda";
+					function = "hsi_uart1_txd_pcm1_data0";
+					groups = "hsi_pcm1_data0";
 				};
 				pinconf {
-					pins = "i2c9_scl", "i2c9_sda";
+					groups = "hsi_pcm1_data0";
 					drive-strength = <1>;
 				};
 			};
-			top_uart0_rtsn_func {
+			hsi_spi1_miso_pcm1_data0: hsi_spi1_miso_pcm1_data0_func {
 				pinmux {
-					function = "top_uart0_rtsn";
-					pins = "i2c9_scl";
+					function = "hsi_spi1_miso_pcm1_data0";
+					groups = "hsi_pcm1_data0";
 				};
 				pinconf {
-					pins = "i2c9_scl";
+					groups = "hsi_pcm1_data0";
 					drive-strength = <1>;
 				};
 			};
-			top_uart0_ctsn_func {
+			hsi_uart1_rxd_pcm1_data1: hsi_uart1_rxd_pcm1_data1_func {
 				pinmux {
-					function = "top_uart0_ctsn";
-					pins = "i2c9_sda";
+					function = "hsi_uart1_rxd_pcm1_data1";
+					groups = "hsi_pcm1_data1";
 				};
 				pinconf {
-					pins = "i2c9_sda";
+					groups = "hsi_pcm1_data1";
 					drive-strength = <1>;
 				};
 			};
-			top_sensor0_err_func {
+			hsi_spi1_sclk_pcm1_data1: hsi_spi1_sclk_pcm1_data1_func {
 				pinmux {
-					function = "top_sensor0_err";
-					pins = "sensor0_err";
+					function = "hsi_spi1_sclk_pcm1_data1";
+					groups = "hsi_pcm1_data1";
 				};
 				pinconf {
-					pins = "sensor0_err";
+					groups = "hsi_pcm1_data1";
 					drive-strength = <1>;
 				};
 			};
-			top_sensor1_func {
+			hsi_pcm2: hsi_pcm2_func {
 				pinmux {
-					function = "top_sensor1";
-					pins = "sensor1_err";
+					function = "hsi_pcm2";
+					groups = "hsi_pcm2_mclk", "hsi_pcm2_bclk", "hsi_pcm2_fsync",
+					       "hsi_pcm2_data0", "hsi_pcm2_data1";
 				};
 				pinconf {
-					pins = "sensor1_err";
+					groups = "hsi_pcm2_mclk", "hsi_pcm2_bclk", "hsi_pcm2_fsync",
+					       "hsi_pcm2_data0", "hsi_pcm2_data1";
 					drive-strength = <1>;
 				};
 			};
-			top_sensor2_err_func {
+			hsi_uart1_txd_pcm2_mclk: hsi_uart1_txd_pcm2_mclk_func {
 				pinmux {
-					function = "top_sensor2_err";
-					pins = "sensor2_err";
+					function = "hsi_uart1_txd_pcm2_mclk";
+					groups = "hsi_pcm2_mclk";
 				};
 				pinconf {
-					pins = "sensor2_err";
+					groups = "hsi_pcm2_mclk";
 					drive-strength = <1>;
 				};
 			};
-			top_sensor3_err_func {
+			hsi_bpu0: hsi_bpu0_func {
 				pinmux {
-					function = "top_sensor3_err";
-					pins = "sensor3_err";
+					function = "hsi_bpu0";
+					groups = "hsi_pcm2_mclk";
 				};
 				pinconf {
-					pins = "sensor3_err";
+					groups = "hsi_pcm2_mclk";
 					drive-strength = <1>;
 				};
 			};
-			top_sensor4_err_func {
+			hsi_pcm3: hsi_pcm3_func {
 				pinmux {
-					function = "top_sensor4_err";
-					pins = "sensor4_err";
+					function = "hsi_pcm3";
+					groups = "hsi_pcm3_mclk", "hsi_pcm3_bclk", "hsi_pcm3_fsync",
+					       "hsi_pcm3_data0", "hsi_pcm3_data1";
 				};
 				pinconf {
-					pins = "sensor4_err";
+					groups = "hsi_pcm3_mclk", "hsi_pcm3_bclk", "hsi_pcm3_fsync",
+					       "hsi_pcm3_data0", "hsi_pcm3_data1";
 					drive-strength = <1>;
 				};
 			};
-			top_sensor5_err_func {
+			hsi_uart1_rxd_pcm3_mclk: hsi_uart1_rxd_pcm3_mclk_func {
 				pinmux {
-					function = "top_sensor5_err";
-					pins = "sensor5_err";
+					function = "hsi_uart1_rxd_pcm3_mclk";
+					groups = "hsi_pcm3_mclk";
 				};
 				pinconf {
-					pins = "sensor5_err";
+					groups = "hsi_pcm3_mclk";
 					drive-strength = <1>;
 				};
 			};
-			top_sensor6_err_func {
+			hsi_bpu1: hsi_bpu1_func {
 				pinmux {
-					function = "top_sensor6_err";
-					pins = "sensor6_err";
+					function = "hsi_bpu1";
+					groups = "hsi_pcm3_mclk";
 				};
 				pinconf {
-					pins = "sensor6_err";
+					groups = "hsi_pcm3_mclk";
 					drive-strength = <1>;
 				};
 			};
-			top_sensor7_err_func {
+			hsi_uart4_txd_pcm2_bclk: hsi_uart4_txd_pcm2_bclk_func {
 				pinmux {
-					function = "top_sensor7_err";
-					pins = "sensor7_err";
+					function = "hsi_uart4_txd_pcm2_bclk";
+					groups = "hsi_pcm2_bclk";
 				};
 				pinconf {
-					pins = "sensor7_err";
+					groups = "hsi_pcm2_bclk";
 					drive-strength = <1>;
 				};
 			};
-			top_sensor8_err_func {
+			hsi_spi2_csn0_pcm2_bclk: hsi_spi2_csn0_pcm2_bclk_func {
 				pinmux {
-					function = "top_sensor8_err";
-					pins = "sensor8_err";
+					function = "hsi_spi2_csn0_pcm2_bclk";
+					groups = "hsi_pcm2_bclk";
 				};
 				pinconf {
-					pins = "sensor8_err";
+					groups = "hsi_pcm2_bclk";
 					drive-strength = <1>;
 				};
 			};
-			top_sensor9_err_func {
+			hsi_uart4_rxd_pcm2_fsync: hsi_uart4_rxd_pcm2_fsync_func {
 				pinmux {
-					function = "top_sensor9_err";
-					pins = "sensor9_err";
+					function = "hsi_uart4_rxd_pcm2_fsync";
+					groups = "hsi_pcm2_fsync";
 				};
 				pinconf {
-					pins = "sensor9_err";
+					groups = "hsi_pcm2_fsync";
 					drive-strength = <1>;
 				};
 			};
-			top_sensor10_err_func {
+			hsi_spi2_mosi_pcm2_fsync: hsi_spi2_mosi_pcm2_fsync_func {
 				pinmux {
-					function = "top_sensor10_err";
-					pins = "sensor10_err";
+					function = "hsi_spi2_mosi_pcm2_fsync";
+					groups = "hsi_pcm2_fsync";
 				};
 				pinconf {
-					pins = "sensor10_err";
+					groups = "hsi_pcm2_fsync";
 					drive-strength = <1>;
 				};
 			};
-			top_sensor11_err_func {
+			hsi_uart5_txd_pcm2_data0: hsi_uart5_txd_pcm2_data0_func {
 				pinmux {
-					function = "top_sensor11_err";
-					pins = "sensor11_err";
+					function = "hsi_uart5_txd_pcm2_data0";
+					groups = "hsi_pcm2_data0";
 				};
 				pinconf {
-					pins = "sensor11_err";
+					groups = "hsi_pcm2_data0";
 					drive-strength = <1>;
 				};
 			};
-			top_sensor12_err_func {
+			hsi_spi2_miso_pcm2_data0: hsi_spi2_miso_pcm2_data0_func {
 				pinmux {
-					function = "top_sensor12_err";
-					pins = "sensor12_err";
+					function = "hsi_spi2_miso_pcm2_data0";
+					groups = "hsi_pcm2_data0";
 				};
 				pinconf {
-					pins = "sensor12_err";
+					groups = "hsi_pcm2_data0";
 					drive-strength = <1>;
 				};
 			};
-			top_sensor13_err_func {
+			hsi_uart5_rxd_pcm2_data1: hsi_uart5_rxd_pcm2_data1_func {
 				pinmux {
-					function = "top_sensor13_err";
-					pins = "sensor13_err";
+					function = "hsi_uart5_rxd_pcm2_data1";
+					groups = "hsi_pcm2_data1";
 				};
 				pinconf {
-					pins = "sensor13_err";
+					groups = "hsi_pcm2_data1";
 					drive-strength = <1>;
 				};
 			};
-			top_sensor14_err_func {
+			hsi_spi2_sclk_pcm2_data1: hsi_spi2_sclk_pcm2_data1_func {
 				pinmux {
-					function = "top_sensor14_err";
-					pins = "sensor14_err";
+					function = "hsi_spi2_sclk_pcm2_data1";
+					groups = "hsi_pcm2_data1";
 				};
 				pinconf {
-					pins = "sensor14_err";
+					groups = "hsi_pcm2_data1";
 					drive-strength = <1>;
 				};
 			};
-			top_pcie0_clkreq_func {
+			hsi_uart6_txd_pcm3_bclk: hsi_uart6_txd_pcm3_bclk_func {
 				pinmux {
-					function = "top_pcie0_clkreq";
-					pins = "sensor14_err";
+					function = "hsi_uart6_txd_pcm3_bclk";
+					groups = "hsi_pcm3_bclk";
 				};
 				pinconf {
-					pins = "sensor14_err";
+					groups = "hsi_pcm3_bclk";
 					drive-strength = <1>;
 				};
 			};
-			top_sensor15_err_func {
+			hsi_spi1_csn1_pcm3_bclk: hsi_spi1_csn1_pcm3_bclk_func {
 				pinmux {
-					function = "top_sensor15_err";
-					pins = "sensor15_err";
+					function = "hsi_spi1_csn1_pcm3_bclk";
+					groups = "hsi_pcm3_bclk";
 				};
 				pinconf {
-					pins = "sensor15_err";
+					groups = "hsi_pcm3_bclk";
 					drive-strength = <1>;
 				};
 			};
-			top_pcie1_clkreq_func {
+			hsi_uart6_rxd_pcm3_fsync: hsi_uart6_rxd_pcm3_fsync_func {
 				pinmux {
-					function = "top_pcie1_clkreq";
-					pins = "sensor15_err";
+					function = "hsi_uart6_rxd_pcm3_fsync";
+					groups = "hsi_pcm3_fsync";
 				};
 				pinconf {
-					pins = "sensor15_err";
+					groups = "hsi_pcm3_fsync";
 					drive-strength = <1>;
 				};
 			};
-			top_ufs_func {
+			hsi_spi2_csn1_pcm3_fsync: hsi_spi2_csn1_pcm3_fsync_func {
 				pinmux {
-					function = "top_ufs";
-					pins = "ufs_ref_clk", "ufs_rst_n";
+					function = "hsi_spi2_csn1_pcm3_fsync";
+					groups = "hsi_pcm3_fsync";
 				};
 				pinconf {
-					pins = "ufs_ref_clk", "ufs_rst_n";
+					groups = "hsi_pcm3_fsync";
 					drive-strength = <1>;
 				};
 			};
-			top_clk_func {
+			hsi_bpu3_vsen_out0: hsi_bpu3_vsen_out0_func {
 				pinmux {
-					function = "top_clk";
-					pins = "clk_out0", "clk_out1", "clk_out2";
+					function = "hsi_bpu3_vsen_out0";
+					groups = "hsi_pcm3_data0";
 				};
 				pinconf {
-					pins = "clk_out0", "clk_out1", "clk_out2";
+					groups = "hsi_pcm3_data0";
 					drive-strength = <1>;
 				};
 			};
-			top_bpu0_func {
+			hsi_uart7_txd_pcm3_data0: hsi_uart7_txd_pcm3_data0_func {
 				pinmux {
-					function = "top_bpu0";
-					pins = "clk_out0";
+					function = "hsi_uart7_txd_pcm3_data0";
+					groups = "hsi_pcm3_data0";
 				};
 				pinconf {
-					pins = "clk_out0";
+					groups = "hsi_pcm3_data0";
 					drive-strength = <1>;
 				};
 			};
-			top_uart1_rtsn_func {
+			hsi_bpu3_vsen_out1: hsi_bpu3_vsen_out1_func {
 				pinmux {
-					function = "top_uart1_rtsn";
-					pins = "clk_out1";
+					function = "hsi_bpu3_vsen_out1";
+					groups = "hsi_pcm3_data1";
 				};
 				pinconf {
-					pins = "clk_out1";
+					groups = "hsi_pcm3_data1";
 					drive-strength = <1>;
 				};
 			};
-			top_bpu1_func {
+			hsi_uart7_rxd_pcm3_data1: hsi_uart7_rxd_pcm3_data1_func {
 				pinmux {
-					function = "top_bpu1";
-					pins = "clk_out1";
+					function = "hsi_uart7_rxd_pcm3_data1";
+					groups = "hsi_pcm3_data1";
 				};
 				pinconf {
-					pins = "clk_out1";
+					groups = "hsi_pcm3_data1";
 					drive-strength = <1>;
 				};
 			};
-			top_uart1_ctsn_func {
+#endif
+			hsi_ufs: hsi_ufs_func {
 				pinmux {
-					function = "top_uart1_ctsn";
-					pins = "clk_out2";
+					function = "hsi_ufs";
+					groups = "hsi_ufs_ref_clk", "hsi_ufs_rst_n";
 				};
 				pinconf {
-					pins = "clk_out2";
+					groups = "hsi_ufs_ref_clk", "hsi_ufs_rst_n";
 					drive-strength = <1>;
 				};
 			};
-			top_bpu2_func {
+#if 0
+			hsi_clkin_26m: hsi_clkin_26m_func {
 				pinmux {
-					function = "top_bpu2";
-					pins = "clk_out2";
+					function = "hsi_clkin_26m";
+					groups = "hsi_clkin_26m";
 				};
 				pinconf {
-					pins = "clk_out2";
+					groups = "hsi_clkin_26m";
 					drive-strength = <1>;
 				};
 			};
-			top_spi0_func {
+			hsi_uart2: hsi_uart2_func {
 				pinmux {
-					function = "top_spi0";
-					pins = "spi0_csn0", "spi0_csn1", "spi0_mosi",
-						   "spi0_miso", "spi0_sclk";
+					function = "hsi_uart2";
+					groups = "hsi_uart2_txd", "hsi_uart2_rxd";
 				};
 				pinconf {
-					pins = "spi0_csn0", "spi0_csn1", "spi0_mosi",
-						   "spi0_miso", "spi0_sclk";
+					groups = "hsi_uart2_txd", "hsi_uart2_rxd";
 					drive-strength = <1>;
 				};
 			};
-			top_peri_canfd1_txd_func {
+			hsi_bpu0_vsen_out0: hsi_bpu0_vsen_out0_func {
 				pinmux {
-					function = "top_peri_canfd1_txd";
-					pins = "spi0_csn0";
+					function = "hsi_bpu0_vsen_out0";
+					groups = "hsi_uart2_txd";
 				};
 				pinconf {
-					pins = "spi0_csn0";
+					groups = "hsi_uart2_txd";
 					drive-strength = <1>;
 				};
 			};
-			top_peri_canfd3_txd_func {
+			hsi_bpu0_vsen_out1: hsi_bpu0_vsen_out1_func {
 				pinmux {
-					function = "top_peri_canfd3_txd";
-					pins = "spi0_csn1";
+					function = "hsi_bpu0_vsen_out1";
+					groups = "hsi_uart2_rxd";
 				};
 				pinconf {
-					pins = "spi0_csn1";
+					groups = "hsi_uart2_rxd";
 					drive-strength = <1>;
 				};
 			};
-			top_peri_canfd1_rxd_func {
+			hsi_uart3: hsi_uart3_func {
 				pinmux {
-					function = "top_peri_canfd1_rxd";
-					pins = "spi0_mosi";
+					function = "hsi_uart3";
+					groups = "hsi_uart3_txd", "hsi_uart3_rxd";
 				};
 				pinconf {
-					pins = "spi0_mosi";
+					groups = "hsi_uart3_txd", "hsi_uart3_rxd";
 					drive-strength = <1>;
 				};
 			};
-			top_peri_canfd0_txd_func {
+			hsi_bpu1_vsen_out0: hsi_bpu1_vsen_out0_func {
 				pinmux {
-					function = "top_peri_canfd0_txd";
-					pins = "spi0_miso";
+					function = "hsi_bpu1_vsen_out0";
+					groups = "hsi_uart3_txd";
 				};
 				pinconf {
-					pins = "spi0_miso";
+					groups = "hsi_uart3_txd";
 					drive-strength = <1>;
 				};
 			};
-			top_peri_canfd0_rxd_func {
+			hsi_peri_canfd2_txd: hsi_peri_canfd2_txd_func {
 				pinmux {
-					function = "top_peri_canfd0_rxd";
-					pins = "spi0_sclk";
+					function = "hsi_peri_canfd2_txd";
+					groups = "hsi_uart3_txd";
 				};
 				pinconf {
-					pins = "spi0_sclk";
+					groups = "hsi_uart3_txd";
 					drive-strength = <1>;
 				};
 			};
-			top_sd_func {
+			hsi_bpu1_vsen_out1: hsi_bpu1_vsen_out1_func {
 				pinmux {
-					function = "top_sd";
-					pins = "sd_1v8", "sd_det_n", "sd_wprot", "sd_bus_pow",
-						   "sd_clk", "sd_cmd", "sd_data0", "sd_data1",
-						   "sd_data2", "sd_data3", "sd_data4", "sd_data5",
-						   "sd_data6", "sd_data7", "sd_data_strb";
+					function = "hsi_bpu1_vsen_out1";
+					groups = "hsi_uart3_rxd";
 				};
 				pinconf {
-					pins = "sd_1v8", "sd_det_n", "sd_wprot", "sd_bus_pow",
-						   "sd_clk", "sd_cmd", "sd_data0", "sd_data1",
-						   "sd_data2", "sd_data3", "sd_data4", "sd_data5",
-						   "sd_data6", "sd_data7", "sd_data_strb";
+					groups = "hsi_uart3_rxd";
 					drive-strength = <1>;
 				};
 			};
-			top_spi1_csn0_func {
+			hsi_peri_canfd2_rxd: hsi_peri_canfd2_rxd_func {
 				pinmux {
-					function = "top_spi1_csn0";
-					pins = "sd_1v8";
+					function = "hsi_peri_canfd2_rxd";
+					groups = "hsi_uart3_rxd";
 				};
 				pinconf {
-					pins = "sd_1v8";
+					groups = "hsi_uart3_rxd";
 					drive-strength = <1>;
 				};
 			};
-			top_uart6_txd_func {
+			hsi_uart4_txd_uart4_txd: hsi_uart4_txd_uart4_txd_func {
 				pinmux {
-					function = "top_uart6_txd";
-					pins = "sd_1v8";
+					function = "hsi_uart4_txd_uart4_txd";
+					groups = "hsi_uart4_txd";
 				};
 				pinconf {
-					pins = "sd_1v8";
+					groups = "hsi_uart4_txd";
 					drive-strength = <1>;
 				};
 			};
-			top_spi1_sclk_func {
+			hsi_bpu2_vsen_out0: hsi_bpu2_vsen_out0_func {
 				pinmux {
-					function = "top_spi1_sclk";
-					pins = "sd_det_n";
+					function = "hsi_bpu2_vsen_out0";
+					groups = "hsi_uart4_txd";
 				};
 				pinconf {
-					pins = "sd_det_n";
+					groups = "hsi_uart4_txd";
 					drive-strength = <1>;
 				};
 			};
-			top_uart6_rxd_func {
+			hsi_peri_canfd3_txd: hsi_peri_canfd3_txd_func {
 				pinmux {
-					function = "top_uart6_rxd";
-					pins = "sd_det_n";
+					function = "hsi_peri_canfd3_txd";
+					groups = "hsi_uart4_txd";
 				};
 				pinconf {
-					pins = "sd_det_n";
+					groups = "hsi_uart4_txd";
 					drive-strength = <1>;
 				};
 			};
-			top_spi1_mosi_func {
+			hsi_uart4_rxd_uart4_rxd: hsi_uart4_rxd_uart4_rxd_func {
 				pinmux {
-					function = "top_spi1_mosi";
-					pins = "sd_wprot";
+					function = "hsi_uart4_rxd_uart4_rxd";
+					groups = "hsi_uart4_rxd";
 				};
 				pinconf {
-					pins = "sd_wprot";
+					groups = "hsi_uart4_rxd";
 					drive-strength = <1>;
 				};
 			};
-			top_peri_canfd2_txd_func {
+			hsi_bpu2_vsen_out1: hsi_bpu2_vsen_out1_func {
 				pinmux {
-					function = "top_peri_canfd2_txd";
-					pins = "sd_wprot";
+					function = "hsi_bpu2_vsen_out1";
+					groups = "hsi_uart4_rxd";
 				};
 				pinconf {
-					pins = "sd_wprot";
+					groups = "hsi_uart4_rxd";
 					drive-strength = <1>;
 				};
 			};
-			top_spi1_miso_func {
+			hsi_peri_canfd3_rxd: hsi_peri_canfd3_rxd_func {
 				pinmux {
-					function = "top_spi1_miso";
-					pins = "sd_bus_pow";
+					function = "hsi_peri_canfd3_rxd";
+					groups = "hsi_uart4_rxd";
 				};
 				pinconf {
-					pins = "sd_bus_pow";
+					groups = "hsi_uart4_rxd";
 					drive-strength = <1>;
 				};
 			};
-			top_peri_canfd2_rxd_func {
+			hsi_spi0_csn0_spi0_csn0: hsi_spi0_csn0_spi0_csn0_func {
 				pinmux {
-					function = "top_peri_canfd2_rxd";
-					pins = "sd_bus_pow";
+					function = "hsi_spi0_csn0_spi0_csn0";
+					groups = "hsi_spi0_csn0";
 				};
 				pinconf {
-					pins = "sd_bus_pow";
+					groups = "hsi_spi0_csn0";
 					drive-strength = <1>;
 				};
 			};
-			top_emmc_func {
+			hsi_peri_canfd1_txd: hsi_peri_canfd1_txd_func {
 				pinmux {
-					function = "top_emmc";
-					pins = "emmc_data4", "emmc_data5", "emmc_data6",
-						   "emmc_data7", "emmc_data_strb", "emmc_clk", "emmc_cmd",
-						   "emmc_data0", "emmc_data1", "emmc_data2",
-						   "emmc_data3";
+					function = "hsi_peri_canfd1_txd";
+					groups = "hsi_spi0_csn0";
 				};
 				pinconf {
-					pins = "emmc_data4", "emmc_data5", "emmc_data6",
-						   "emmc_data7", "emmc_data_strb", "emmc_clk", "emmc_cmd",
-						   "emmc_data0", "emmc_data1", "emmc_data2",
-						   "emmc_data3";
+					groups = "hsi_spi0_csn0";
 					drive-strength = <1>;
 				};
 			};
-			top_peri_rstn_out_func {
+			hsi_spi0_csn1_spi0_csn1: hsi_spi0_csn1_spi0_csn1_func {
 				pinmux {
-					function = "top_peri_rstn_out";
-					pins = "peri_rstn_out";
+					function = "hsi_spi0_csn1_spi0_csn1";
+					groups = "hsi_spi0_csn1";
 				};
 				pinconf {
-					pins = "peri_rstn_out";
+					groups = "hsi_spi0_csn1";
 					drive-strength = <1>;
 				};
 			};
-			top_spi1_csn1_func {
+			hsi_spi0_mosi_spi0_mosi: hsi_spi0_mosi_spi0_mosi_func {
 				pinmux {
-					function = "top_spi1_csn1";
-					pins = "sd_clk";
+					function = "hsi_spi0_mosi_spi0_mosi";
+					groups = "hsi_spi0_mosi";
 				};
 				pinconf {
-					pins = "sd_clk";
+					groups = "hsi_spi0_mosi";
 					drive-strength = <1>;
 				};
 			};
-			top_spi2_csn0_func {
+			hsi_peri_canfd1_rxd: hsi_peri_canfd1_rxd_func {
 				pinmux {
-					function = "top_spi2_csn0";
-					pins = "sd_cmd";
+					function = "hsi_peri_canfd1_rxd";
+					groups = "hsi_spi0_mosi";
 				};
 				pinconf {
-					pins = "sd_cmd";
+					groups = "hsi_spi0_mosi";
 					drive-strength = <1>;
 				};
 			};
-			top_spi2_csn1_func {
+			hsi_spi0_miso_spi0_miso: hsi_spi0_miso_spi0_miso_func {
 				pinmux {
-					function = "top_spi2_csn1";
-					pins = "sd_data0";
+					function = "hsi_spi0_miso_spi0_miso";
+					groups = "hsi_spi0_miso";
 				};
 				pinconf {
-					pins = "sd_data0";
+					groups = "hsi_spi0_miso";
 					drive-strength = <1>;
 				};
 			};
-			top_spi2_mosi_func {
+			hsi_peri_canfd0_txd: hsi_peri_canfd0_txd_func {
 				pinmux {
-					function = "top_spi2_mosi";
-					pins = "sd_data1";
+					function = "hsi_peri_canfd0_txd";
+					groups = "hsi_spi0_miso";
 				};
 				pinconf {
-					pins = "sd_data1";
+					groups = "hsi_spi0_miso";
 					drive-strength = <1>;
 				};
 			};
-			top_spi2_miso_func {
+			hsi_spi0_sclk_spi0_sclk: hsi_spi0_sclk_spi0_sclk_func {
 				pinmux {
-					function = "top_spi2_miso";
-					pins = "sd_data2";
+					function = "hsi_spi0_sclk_spi0_sclk";
+					groups = "hsi_spi0_sclk";
 				};
 				pinconf {
-					pins = "sd_data2";
+					groups = "hsi_spi0_sclk";
 					drive-strength = <1>;
 				};
 			};
-			top_spi2_sclk_func {
+			hsi_peri_canfd0_rxd: hsi_peri_canfd0_rxd_func {
 				pinmux {
-					function = "top_spi2_sclk";
-					pins = "sd_data3";
+					function = "hsi_peri_canfd0_rxd";
+					groups = "hsi_spi0_sclk";
 				};
 				pinconf {
-					pins = "sd_data3";
+					groups = "hsi_spi0_sclk";
 					drive-strength = <1>;
 				};
+			};
+#endif
+		};
+#if 0
+		/*cam gpio 0*/
+		cam_gpio0: gpio@37130000 {
+			compatible = "snps,dw-apb-gpio";
+			reg = <0x0 0x37130000 0x0 0x10000>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "okay";
+			cam_port0: gpio-controller@0  {
+				compatible = "snps,dw-apb-gpio-port";
+				gpio-controller;
+				#gpio-cells = <2>;
+				snps,nr-gpios = <16>;
+				reg = <0>;
+				gpio-ranges = <&pinctrl_cam 0 0 16>;
+				bank-name = "cam_port0";
 			};
-			top_spi3_csn1_func {
+		};
+
+#endif
+		pinctrl_cam: pinctrl@37121000 {
+			compatible = "horizon,j6p-pinctrl";
+			reg = <0x0 0x37121000 0x0 0x1000>,
+			      <0x0 0x37125000 0x0 0x1000>;
+			pctldev-name = "cam";
+			status = "okay";
+#if 0
+
+			cam_lpwm0: cam_lpwm0_func {
 				pinmux {
-					function = "top_spi3_csn1";
-					pins = "sd_data4";
+					function = "cam_lpwm0";
+					groups = "cam_lpwm0_dout0", "cam_lpwm0_dout1",
+					       "cam_lpwm0_dout2", "cam_lpwm0_dout3";
 				};
 				pinconf {
-					pins = "sd_data4";
+					groups = "cam_lpwm0_dout0", "cam_lpwm0_dout1",
+					       "cam_lpwm0_dout2", "cam_lpwm0_dout3";
 					drive-strength = <1>;
 				};
 			};
-			top_peri_canfd3_rxd_func {
+			cam_gpio: cam_gpio_func {
 				pinmux {
-					function = "top_peri_canfd3_rxd";
-					pins = "sd_data4";
+					function = "cam_gpio";
+					groups = "cam_lpwm0_dout0", "cam_lpwm0_dout1",
+					       "cam_lpwm0_dout2", "cam_lpwm0_dout3", "cam_lpwm1_dout0",
+					       "cam_lpwm1_dout1", "cam_lpwm1_dout2",
+					       "cam_lpwm1_dout3", "cam_lpwm2_dout0", "cam_lpwm2_dout1",
+					       "cam_lpwm2_dout2", "cam_lpwm2_dout3", "cam_lpwm3_dout0",
+					       "cam_lpwm3_dout1", "cam_lpwm3_dout2",
+					       "cam_lpwm3_dout3";
 				};
 				pinconf {
-					pins = "sd_data4";
+					groups = "cam_lpwm0_dout0", "cam_lpwm0_dout1",
+					       "cam_lpwm0_dout2", "cam_lpwm0_dout3", "cam_lpwm1_dout0",
+					       "cam_lpwm1_dout1", "cam_lpwm1_dout2",
+					       "cam_lpwm1_dout3", "cam_lpwm2_dout0", "cam_lpwm2_dout1",
+					       "cam_lpwm2_dout2", "cam_lpwm2_dout3", "cam_lpwm3_dout0",
+					       "cam_lpwm3_dout1", "cam_lpwm3_dout2",
+					       "cam_lpwm3_dout3";
 					drive-strength = <1>;
 				};
 			};
-			top_spi3_csn0_func {
+			cam_lpwm1: cam_lpwm1_func {
 				pinmux {
-					function = "top_spi3_csn0";
-					pins = "sd_data5";
+					function = "cam_lpwm1";
+					groups = "cam_lpwm1_dout0", "cam_lpwm1_dout1",
+					       "cam_lpwm1_dout2", "cam_lpwm1_dout3";
 				};
 				pinconf {
-					pins = "sd_data5";
+					groups = "cam_lpwm1_dout0", "cam_lpwm1_dout1",
+					       "cam_lpwm1_dout2", "cam_lpwm1_dout3";
 					drive-strength = <1>;
 				};
 			};
-			top_uart5_txd_func {
+			cam_lpwm2: cam_lpwm2_func {
 				pinmux {
-					function = "top_uart5_txd";
-					pins = "sd_data5";
+					function = "cam_lpwm2";
+					groups = "cam_lpwm2_dout0", "cam_lpwm2_dout1",
+					       "cam_lpwm2_dout2", "cam_lpwm2_dout3";
 				};
 				pinconf {
-					pins = "sd_data5";
+					groups = "cam_lpwm2_dout0", "cam_lpwm2_dout1",
+					       "cam_lpwm2_dout2", "cam_lpwm2_dout3";
 					drive-strength = <1>;
 				};
 			};
-			top_spi3_mosi_func {
+			cam_sensor0_err: cam_sensor0_err_func {
 				pinmux {
-					function = "top_spi3_mosi";
-					pins = "sd_data6";
+					function = "cam_sensor0_err";
+					groups = "cam_lpwm2_dout0";
 				};
 				pinconf {
-					pins = "sd_data6";
+					groups = "cam_lpwm2_dout0";
 					drive-strength = <1>;
 				};
 			};
-			top_uart5_rxd_func {
+			cam_sensor1_err: cam_sensor1_err_func {
 				pinmux {
-					function = "top_uart5_rxd";
-					pins = "sd_data6";
+					function = "cam_sensor1_err";
+					groups = "cam_lpwm2_dout1";
 				};
 				pinconf {
-					pins = "sd_data6";
+					groups = "cam_lpwm2_dout1";
 					drive-strength = <1>;
 				};
 			};
-			top_spi3_miso_func {
+			cam_sensor2_err: cam_sensor2_err_func {
 				pinmux {
-					function = "top_spi3_miso";
-					pins = "sd_data7";
+					function = "cam_sensor2_err";
+					groups = "cam_lpwm2_dout2";
 				};
 				pinconf {
-					pins = "sd_data7";
+					groups = "cam_lpwm2_dout2";
 					drive-strength = <1>;
 				};
 			};
-			top_uart7_rxd_func {
+			cam_sensor3_err: cam_sensor3_err_func {
 				pinmux {
-					function = "top_uart7_rxd";
-					pins = "sd_data7";
+					function = "cam_sensor3_err";
+					groups = "cam_lpwm2_dout3";
 				};
 				pinconf {
-					pins = "sd_data7";
+					groups = "cam_lpwm2_dout3";
 					drive-strength = <1>;
 				};
 			};
-			top_spi3_sclk_func {
+			cam_lpwm3: cam_lpwm3_func {
 				pinmux {
-					function = "top_spi3_sclk";
-					pins = "sd_data_strb";
+					function = "cam_lpwm3";
+					groups = "cam_lpwm3_dout0", "cam_lpwm3_dout1",
+					       "cam_lpwm3_dout2", "cam_lpwm3_dout3";
 				};
 				pinconf {
-					pins = "sd_data_strb";
+					groups = "cam_lpwm3_dout0", "cam_lpwm3_dout1",
+					       "cam_lpwm3_dout2", "cam_lpwm3_dout3";
 					drive-strength = <1>;
 				};
 			};
-			top_uart7_txd_func {
+			cam_sensor4_err: cam_sensor4_err_func {
 				pinmux {
-					function = "top_uart7_txd";
-					pins = "sd_data_strb";
+					function = "cam_sensor4_err";
+					groups = "cam_lpwm3_dout0";
 				};
 				pinconf {
-					pins = "sd_data_strb";
+					groups = "cam_lpwm3_dout0";
 					drive-strength = <1>;
 				};
 			};
-			top_pcm0_func {
+			cam_sensor5_err: cam_sensor5_err_func {
 				pinmux {
-					function = "top_pcm0";
-					pins = "pcm0_mclk", "pcm0_bclk", "pcm0_fsync",
-						   "pcm0_data0", "pcm0_data1";
+					function = "cam_sensor5_err";
+					groups = "cam_lpwm3_dout1";
 				};
 				pinconf {
-					pins = "pcm0_mclk", "pcm0_bclk", "pcm0_fsync",
-						   "pcm0_data0", "pcm0_data1";
+					groups = "cam_lpwm3_dout1";
 					drive-strength = <1>;
 				};
 			};
-			top_pcm2_func {
+			cam_sensor6_err: cam_sensor6_err_func {
 				pinmux {
-					function = "top_pcm2";
-					pins = "pcm0_mclk", "pcm2_bclk", "pcm2_fsync",
-						   "pcm2_data0", "pcm2_data1";
+					function = "cam_sensor6_err";
+					groups = "cam_lpwm3_dout2";
 				};
 				pinconf {
-					pins = "pcm0_mclk", "pcm2_bclk", "pcm2_fsync",
-						   "pcm2_data0", "pcm2_data1";
+					groups = "cam_lpwm3_dout2";
 					drive-strength = <1>;
 				};
 			};
-			top_pcm1_func {
+			cam_sensor7_err: cam_sensor7_err_func {
 				pinmux {
-					function = "top_pcm1";
-					pins = "pcm1_mclk", "pcm1_bclk", "pcm1_fsync",
-						   "pcm1_data0", "pcm1_data1";
+					function = "cam_sensor7_err";
+					groups = "cam_lpwm3_dout3";
 				};
 				pinconf {
-					pins = "pcm1_mclk", "pcm1_bclk", "pcm1_fsync",
-						   "pcm1_data0", "pcm1_data1";
+					groups = "cam_lpwm3_dout3";
 					drive-strength = <1>;
+				};
+			};
+#endif
+		};
+#if 0
+		/*peri gpio 0*/
+		peri_gpio0: gpio@390b0000 {
+			compatible = "snps,dw-apb-gpio";
+			reg = <0x0 0x390b0000 0x0 0x10000>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "okay";
+			peri_port0: gpio-controller@0  {
+				compatible = "snps,dw-apb-gpio-port";
+				gpio-controller;
+				#gpio-cells = <2>;
+				snps,nr-gpios = <27>;
+				reg = <0>;
+				gpio-ranges = <&pinctrl_peri 0 0 27>;
+				bank-name = "peri_port0";
+			};
+		};
+#endif
+
+		pinctrl_peri: pinctrl@39221000 {
+			compatible = "horizon,j6p-pinctrl";
+			reg = <0x0 0x39221000 0x0 0x1000>,
+			      <0x0 0x39225000 0x0 0x1000>;
+			pctldev-name = "peri";
+			status = "okay";
+
+			peri_emmc: peri_emmc_func {
+				pinmux {
+					function = "peri_emmc";
+					groups = "peri_emmc_clk", "peri_emmc_cmd", "peri_emmc_data0",
+					       "peri_emmc_data1", "peri_emmc_data2",
+					       "peri_emmc_data3", "peri_emmc_data4", "peri_emmc_data5",
+					       "peri_emmc_data6", "peri_emmc_data7";
+				};
+				pinconf {
+					groups = "peri_emmc_clk", "peri_emmc_cmd", "peri_emmc_data0",
+					       "peri_emmc_data1", "peri_emmc_data2",
+					       "peri_emmc_data3", "peri_emmc_data4", "peri_emmc_data5",
+					       "peri_emmc_data6", "peri_emmc_data7";
+					drive-strength = <8>;
+					bias-pull-up;
+					input-enable;
+				};
+			};
+			peri_emmc_strb: peri_emmc_func_strb {
+				pinmux {
+					function = "peri_emmc";
+					groups = "peri_emmc_data_strb";
+				};
+				pinconf {
+					groups = "peri_emmc_data_strb";
+					drive-strength = <8>;
+					input-enable;
 				};
 			};
-			top_pcm3_func {
+#if 0
+			peri_gpio: peri_gpio_func {
 				pinmux {
-					function = "top_pcm3";
-					pins = "pcm1_mclk", "pcm3_bclk", "pcm3_fsync",
-						   "pcm3_data0", "pcm3_data1";
+					function = "peri_gpio";
+					groups = "peri_emmc_clk", "peri_emmc_cmd", "peri_emmc_data0",
+					       "peri_emmc_data1", "peri_emmc_data2",
+					       "peri_emmc_data3", "peri_emmc_data4", "peri_emmc_data5",
+					       "peri_emmc_data6", "peri_emmc_data7",
+					       "peri_emmc_data_strb", "peri_peri_rstn_out",
+					       "peri_sd_1v8", "peri_sd_det_n", "peri_sd_wprot",
+					       "peri_sd_bus_pow", "peri_sd_clk", "peri_sd_cmd",
+					       "peri_sd_data0", "peri_sd_data1", "peri_sd_data2",
+					       "peri_sd_data3", "peri_sd_data4", "peri_sd_data5",
+					       "peri_sd_data6", "peri_sd_data7", "peri_sd_data_strb";
 				};
 				pinconf {
-					pins = "pcm1_mclk", "pcm3_bclk", "pcm3_fsync",
-						   "pcm3_data0", "pcm3_data1";
+					groups = "peri_emmc_clk", "peri_emmc_cmd", "peri_emmc_data0",
+					       "peri_emmc_data1", "peri_emmc_data2",
+					       "peri_emmc_data3", "peri_emmc_data4", "peri_emmc_data5",
+					       "peri_emmc_data6", "peri_emmc_data7",
+					       "peri_emmc_data_strb", "peri_peri_rstn_out",
+					       "peri_sd_1v8", "peri_sd_det_n", "peri_sd_wprot",
+					       "peri_sd_bus_pow", "peri_sd_clk", "peri_sd_cmd",
+					       "peri_sd_data0", "peri_sd_data1", "peri_sd_data2",
+					       "peri_sd_data3", "peri_sd_data4", "peri_sd_data5",
+					       "peri_sd_data6", "peri_sd_data7", "peri_sd_data_strb";
 					drive-strength = <1>;
 				};
 			};
-			top_emac_1_func {
+			peri_peri_rstn_out: peri_peri_rstn_out_func {
 				pinmux {
-					function = "top_emac_1";
-					pins = "pcm2_bclk", "pcm2_fsync", "pcm2_data0",
-						   "pcm2_data1", "pcm3_bclk", "pcm3_fsync", "pcm3_data0",
-						   "pcm3_data1";
+					function = "peri_peri_rstn_out";
+					groups = "peri_peri_rstn_out";
 				};
 				pinconf {
-					pins = "pcm2_bclk", "pcm2_fsync", "pcm2_data0",
-						   "pcm2_data1", "pcm3_bclk", "pcm3_fsync", "pcm3_data0",
-						   "pcm3_data1";
+					groups = "peri_peri_rstn_out";
 					drive-strength = <1>;
 				};
 			};
-			top_uart2_func {
+			peri_sd: peri_sd_func {
 				pinmux {
-					function = "top_uart2";
-					pins = "uart2_txd", "uart2_rxd";
+					function = "peri_sd";
+					groups = "peri_sd_1v8", "peri_sd_det_n", "peri_sd_wprot",
+					       "peri_sd_bus_pow", "peri_sd_clk", "peri_sd_cmd",
+					       "peri_sd_data0", "peri_sd_data1", "peri_sd_data2",
+					       "peri_sd_data3", "peri_sd_data4",
+					       "peri_sd_data5", "peri_sd_data6", "peri_sd_data7",
+					       "peri_sd_data_strb";
 				};
 				pinconf {
-					pins = "uart2_txd", "uart2_rxd";
+					groups = "peri_sd_1v8", "peri_sd_det_n", "peri_sd_wprot",
+					       "peri_sd_bus_pow", "peri_sd_clk", "peri_sd_cmd",
+					       "peri_sd_data0", "peri_sd_data1", "peri_sd_data2",
+					       "peri_sd_data3", "peri_sd_data4",
+					       "peri_sd_data5", "peri_sd_data6", "peri_sd_data7",
+					       "peri_sd_data_strb";
 					drive-strength = <1>;
 				};
 			};
-			top_bpu0_vsen_out0_func {
+			peri_clk_out0: peri_clk_out0_func {
 				pinmux {
-					function = "top_bpu0_vsen_out0";
-					pins = "uart2_txd";
+					function = "peri_clk_out0";
+					groups = "peri_sd_clk";
 				};
 				pinconf {
-					pins = "uart2_txd";
+					groups = "peri_sd_clk";
 					drive-strength = <1>;
 				};
 			};
-			top_emac_2_func {
+			peri_sensor16_err: peri_sensor16_err_func {
 				pinmux {
-					function = "top_emac_2";
-					pins = "uart2_txd", "uart2_rxd", "uart3_txd",
-						   "uart3_rxd";
+					function = "peri_sensor16_err";
+					groups = "peri_sd_data0";
 				};
 				pinconf {
-					pins = "uart2_txd", "uart2_rxd", "uart3_txd",
-						   "uart3_rxd";
+					groups = "peri_sd_data0";
 					drive-strength = <1>;
 				};
 			};
-			top_bpu0_vsen_out1_func {
+			peri_sensor17_err: peri_sensor17_err_func {
 				pinmux {
-					function = "top_bpu0_vsen_out1";
-					pins = "uart2_rxd";
+					function = "peri_sensor17_err";
+					groups = "peri_sd_data1";
 				};
 				pinconf {
-					pins = "uart2_rxd";
+					groups = "peri_sd_data1";
 					drive-strength = <1>;
 				};
 			};
-			top_uart3_func {
+			peri_sensor18_err: peri_sensor18_err_func {
 				pinmux {
-					function = "top_uart3";
-					pins = "uart3_txd", "uart3_rxd";
+					function = "peri_sensor18_err";
+					groups = "peri_sd_data2";
 				};
 				pinconf {
-					pins = "uart3_txd", "uart3_rxd";
+					groups = "peri_sd_data2";
 					drive-strength = <1>;
 				};
 			};
-			top_bpu1_vsen_out0_func {
+			peri_sensor19_err: peri_sensor19_err_func {
 				pinmux {
-					function = "top_bpu1_vsen_out0";
-					pins = "uart3_txd";
+					function = "peri_sensor19_err";
+					groups = "peri_sd_data3";
 				};
 				pinconf {
-					pins = "uart3_txd";
+					groups = "peri_sd_data3";
 					drive-strength = <1>;
 				};
 			};
-			top_bpu1_vsen_out1_func {
+			peri_sensor20_err: peri_sensor20_err_func {
 				pinmux {
-					function = "top_bpu1_vsen_out1";
-					pins = "uart3_rxd";
+					function = "peri_sensor20_err";
+					groups = "peri_sd_data4";
 				};
 				pinconf {
-					pins = "uart3_rxd";
+					groups = "peri_sd_data4";
 					drive-strength = <1>;
 				};
 			};
-			top_uart4_func {
+			peri_sensor21_err: peri_sensor21_err_func {
 				pinmux {
-					function = "top_uart4";
-					pins = "uart4_txd", "uart4_rxd";
+					function = "peri_sensor21_err";
+					groups = "peri_sd_data5";
 				};
 				pinconf {
-					pins = "uart4_txd", "uart4_rxd";
+					groups = "peri_sd_data5";
 					drive-strength = <1>;
 				};
 			};
-			top_bpu2_vsen_out0_func {
+			peri_sensor22_err: peri_sensor22_err_func {
 				pinmux {
-					function = "top_bpu2_vsen_out0";
-					pins = "uart4_txd";
+					function = "peri_sensor22_err";
+					groups = "peri_sd_data6";
 				};
 				pinconf {
-					pins = "uart4_txd";
+					groups = "peri_sd_data6";
 					drive-strength = <1>;
 				};
 			};
-			top_bpu2_vsen_out1_func {
+			peri_sensor23_err: peri_sensor23_err_func {
 				pinmux {
-					function = "top_bpu2_vsen_out1";
-					pins = "uart4_rxd";
+					function = "peri_sensor23_err";
+					groups = "peri_sd_data7";
 				};
 				pinconf {
-					pins = "uart4_rxd";
+					groups = "peri_sd_data7";
 					drive-strength = <1>;
 				};
 			};
+#endif
 		};
 	};
 };

@@ -29,6 +29,11 @@ static inline void osal_disable_irq(uint32_t irq)
     disable_irq(irq);
 }
 
+static inline void osal_disable_irq_nosync(uint32_t irq)
+{
+	disable_irq_nosync(irq);
+}
+
 #define osal_panic  panic
 
 

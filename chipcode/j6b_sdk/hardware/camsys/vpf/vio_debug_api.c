@@ -329,7 +329,7 @@ EXPORT_SYMBOL(vio_set_stat_info);
  * @design
  */
 //coverity[HIS_metric_violation:SUPPRESS] # sys debug interface
-s32 vio_fps_snapshot(char* buf, size_t size, u32 flowid_mask)
+s32 vio_fps_snapshot(char* buf, size_t size, u64 flowid_mask)
 {
 	u32 i, j, k;
 	u32 flow_id;
@@ -341,7 +341,7 @@ s32 vio_fps_snapshot(char* buf, size_t size, u32 flowid_mask)
 	struct frame_debug *fdebug;
 
 	for (flow_id = 0; flow_id < VIO_MAX_STREAM; flow_id++) {
-		if ((((u32)1u << flow_id) & flowid_mask) == 0u)
+		if ((((u64)1u << flow_id) & flowid_mask) == 0u)
 			continue;
 		vchain = vio_get_chain(flow_id);
 		if (vchain == NULL)
@@ -401,7 +401,7 @@ s32 vio_fps_snapshot(char* buf, size_t size, u32 flowid_mask)
 	}
 
 	for (flow_id = 0; flow_id < VIO_MAX_STREAM; flow_id++) {
-		if ((((u32)1u << flow_id) & flowid_mask) == 0u)
+		if ((((u64)1u << flow_id) & flowid_mask) == 0u)
 			continue;
 		vchain = vio_get_chain(flow_id);
 		if (vchain == NULL)
@@ -455,7 +455,7 @@ s32 vio_fps_snapshot(char* buf, size_t size, u32 flowid_mask)
  * @design
  */
 //coverity[HIS_metric_violation:SUPPRESS] # sys debug interface
-s32 vio_fps_stats(char* buf, size_t size, u32 flowid_mask)
+s32 vio_fps_stats(char* buf, size_t size, u64 flowid_mask)
 {
 	u32 i, j, k;
 	u32 flow_id;
@@ -481,7 +481,7 @@ s32 vio_fps_stats(char* buf, size_t size, u32 flowid_mask)
 
 	cur_timestamps = osal_time_get_ns();
 	for (flow_id = 0; flow_id < VIO_MAX_STREAM; flow_id++) {
-		if ((((u32)1u << flow_id) & flowid_mask) == 0u)
+		if ((((u64)1u << flow_id) & flowid_mask) == 0u)
 			continue;
 		vchain = vio_get_chain(flow_id);
 		if (vchain == NULL)
@@ -560,7 +560,7 @@ s32 vio_fps_stats(char* buf, size_t size, u32 flowid_mask)
  * @design
  */
 //coverity[HIS_metric_violation:SUPPRESS] # sys debug interface
-s32 vio_delay_stats(char* buf, size_t size, u32 flowid_mask)
+s32 vio_delay_stats(char* buf, size_t size, u64 flowid_mask)
 {
 	u32 i, j, k;
 	u32 flow_id;
@@ -583,7 +583,7 @@ s32 vio_delay_stats(char* buf, size_t size, u32 flowid_mask)
 	offset += (size_t)len;
 
 	for (flow_id = 0; flow_id < VIO_MAX_STREAM; flow_id++) {
-		if ((((u32)1u << flow_id) & flowid_mask) == 0u)
+		if ((((u64)1u << flow_id) & flowid_mask) == 0u)
 			continue;
 		vchain = vio_get_chain(flow_id);
 		if (vchain == NULL)
@@ -655,7 +655,7 @@ s32 vio_delay_stats(char* buf, size_t size, u32 flowid_mask)
  * @design
  */
 //coverity[HIS_metric_violation:SUPPRESS] # sys debug interface
-s32 vio_drop_stats(char* buf, size_t size, u32 flowid_mask)
+s32 vio_drop_stats(char* buf, size_t size, u64 flowid_mask)
 {
 	u32 i, j, k, m;
 	u32 flow_id;
@@ -681,7 +681,7 @@ s32 vio_drop_stats(char* buf, size_t size, u32 flowid_mask)
 	offset += (size_t)len;
 	cur_timestamps = osal_time_get_ns();
 	for (flow_id = 0; flow_id < VIO_MAX_STREAM; flow_id++) {
-		if ((((u32)1u << flow_id) & flowid_mask) == 0u)
+		if ((((u64)1u << flow_id) & flowid_mask) == 0u)
 			continue;
 		vchain = vio_get_chain(flow_id);
 		if (vchain == NULL)
@@ -760,7 +760,7 @@ s32 vio_drop_stats(char* buf, size_t size, u32 flowid_mask)
  * @design
  */
 //coverity[HIS_metric_violation:SUPPRESS] # sys debug interface
-s32 vio_fmgr_stats(char* buf, size_t size, u32 head_index, u32 flowid_mask)
+s32 vio_fmgr_stats(char* buf, size_t size, u32 head_index, u64 flowid_mask)
 {
 	u32 i, j, k;
 	u32 flow_id;
@@ -785,7 +785,7 @@ s32 vio_fmgr_stats(char* buf, size_t size, u32 head_index, u32 flowid_mask)
 	}
 
 	for (flow_id = 0; flow_id < VIO_MAX_STREAM; flow_id++) {
-		if ((((u32)1u << flow_id) & flowid_mask) == 0u)
+		if ((((u64)1u << flow_id) & flowid_mask) == 0u)
 			continue;
 		vchain = vio_get_chain(flow_id);
 		if (vchain == NULL)
@@ -1061,7 +1061,7 @@ static s32 vpf_dbg_get_fmgr_stats(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	s32 ret = 0;
 	s32 len = 0;
-	u32 flowid_mask;
+	u64 flowid_mask;
 	size_t offset = 0;
 	size_t copy_ret = 0;
 	char buf[TMP_BUF];
@@ -1071,7 +1071,7 @@ static s32 vpf_dbg_get_fmgr_stats(struct vio_video_ctx *vctx, unsigned long arg)
 	if (vchain == NULL)
 		return ret;
 
-	flowid_mask = ((u32)1u << vctx->flow_id);
+	flowid_mask = ((u64)1u << vctx->flow_id);
 	len = vio_fmgr_stats(&buf[offset], TMP_BUF - offset, 0, flowid_mask);
 	offset += (size_t)len;
 	if (offset > TMP_BUF)

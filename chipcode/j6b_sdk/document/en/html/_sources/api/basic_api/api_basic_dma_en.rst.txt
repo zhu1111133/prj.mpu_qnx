@@ -1,0 +1,26 @@
+DMA Module Description (MDMA & PDMA)
+====================================================
+
+Overview
+------------
+MDMA (Memory DMA) and PDMA (Peripheral DMA) are provided in the form of dynamic libraries, and the related interfaces are defined in the header file ``hw/dma.h``.
+
+Interface Features
+------------------------
+
+Initialization Functions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. c:function:: int      init(const char *options)
+
+- ​Note: None of the initialization functions support the ``options`` parameter.
+
+Channel hookup function
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. c:function:: void* channel_attach(const char *options, const struct sigevent *event, \
+                                   unsigned *channel, int priority, dma_attach_flags flags)
+
+.. c:function:: void* channel_attach_smmu(const char *options, const struct sigevent *event, \
+                                        unsigned *channel, int priority, dma_attach_flags flags, \
+                                        struct smmu_object *sop)
+
+- Note: None of the above functions support the ``prio`` (priority) parameter.

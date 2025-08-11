@@ -7,6 +7,5 @@ config HB_PKG_HRUT_DDR
 config HB_PKG_HRUT_DDR_PATH
     depends on HB_PKG_HRUT_DDR
     string "Path to hrut_ddr driver"
-    default "hbre/hbutils/hrut_ddr"
-
+    default "hbre/hbutils/hrut_ddr/"
 endmenu

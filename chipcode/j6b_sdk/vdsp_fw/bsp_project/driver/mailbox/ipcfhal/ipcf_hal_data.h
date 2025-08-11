@@ -7,6 +7,7 @@
 #define IPCF_HAL_DATA_H
 
 #include <xtensa/xos_types.h>
+#include <xtensa/xos.h>
 #include <stddef.h>
 #include <stdint.h>
 
@@ -14,13 +15,17 @@
 #include "hb_ipcfhal_interface.h"
 
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define IPCF_HAL_LOGINFO(fmt, ...)    vdsp_log_print(INFO_TYPE_LEVEL, fmt, ##__VA_ARGS__)
+#define IPCF_HAL_LOGINFO(fmt, ...)    vdsp_log_print(INFO_TYPE_LEVEL, "ipcfhal: %s()[%d] info: "fmt, \
+								__func__, __LINE__, ##__VA_ARGS__)
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define IPCF_HAL_LOGERR(fmt, ...)     vdsp_log_print(ERR_TYPE_LEVEL, fmt, ##__VA_ARGS__)
+#define IPCF_HAL_LOGERR(fmt, ...)     vdsp_log_print(ERR_TYPE_LEVEL, "ipcfhal: %s()[%d] error: "fmt, \
+								__func__, __LINE__, ##__VA_ARGS__)
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define IPCF_HAL_LOGWARN(fmt, ...)    vdsp_log_print(WARN_TYPE_LEVEL, fmt, ##__VA_ARGS__)
+#define IPCF_HAL_LOGWARN(fmt, ...)    vdsp_log_print(WARN_TYPE_LEVEL, "ipcfhal: %s()[%d] warn: "fmt, \
+								__func__, __LINE__, ##__VA_ARGS__)
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define IPCF_HAL_LOGDEBUG(fmt, ...)     vdsp_log_print(DBG_TYPE_LEVEL, fmt, ##__VA_ARGS__)
+#define IPCF_HAL_LOGDEBUG(fmt, ...)     vdsp_log_print(DBG_TYPE_LEVEL, "ipcfhal: %s()[%d] debug: "fmt, \
+								__func__, __LINE__, ##__VA_ARGS__)
 
 #define IPCFHAL_CHANNEL_CONFIG_MIN (0)/**< min config channel id*/
 #define CONFIG_FILE_PATH_LEN (128u)/**< max length of file path*/

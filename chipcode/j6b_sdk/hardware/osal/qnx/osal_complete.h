@@ -142,6 +142,57 @@ static inline int64_t osal_complete_wait_interruptible_timeout(osal_complete_t *
 }
 
 /**
+ * @NO{S21E13C09U}
+ * @ASIL{B}
+ *
+ * @brief wait a condition for timeout msecs, uninterruptible
+ *
+ * @param[in] cmpl complete instance
+ * @param[in] timeout wait for timeout in millseconds
+ *
+ * @return  0 if timed out,
+ *          positive (at least 1, or number of msecs left till timeout) if completed.
+ *          negative if other errors
+ */
+static inline int64_t
+osal_complete_wait_uninterruptible_timeout(osal_complete_t *cmpl,
+					 uint32_t timeout_ms)
+{
+	int ret = (int)timeout_ms;
+	struct timespec timeout_abstime;
+
+	(void)pthread_mutex_lock(&cmpl->mutex);
+
+	clock_gettime(CLOCK_MONOTONIC, &timeout_abstime);
+	timeout_abstime.tv_sec += ((long)timeout_ms) / 1000L;
+	timeout_abstime.tv_nsec += (((long)timeout_ms) % 1000L) * 1000000L;
+
+	if (timeout_abstime.tv_nsec >= 1000000000) {
+		timeout_abstime.tv_nsec -= 1000000000;
+		timeout_abstime.tv_sec ++;
+	}
+
+	while (cmpl->done == 0U) {
+		ret = pthread_cond_timedwait(&cmpl->cond, &cmpl->mutex, &timeout_abstime);
+		if (ret == ETIMEDOUT) {
+			ret = 0;
+			break;
+		} else if (ret == EOK) {
+			ret = 1;
+		} else {
+			ret = -1 * ret;
+			break;
+		}
+	}
+
+	if (cmpl->done > 0U)
+		cmpl->done--;
+	(void)pthread_mutex_unlock(&cmpl->mutex);
+
+	return ret;
+}
+
+/**
  * @brief wake up a process waiting on the completion object
  *
  * @param[in] cmpl complete instance

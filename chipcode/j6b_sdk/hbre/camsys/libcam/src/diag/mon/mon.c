@@ -242,8 +242,9 @@ static int32_t reg_fault_judging(diag_node_info_t *node)
 	} else {
 		fault = (((uint32_t)reg_val & (uint32_t)mask) == (uint32_t)active ? 1 : 0);
 	}
+	node->diag_info.t.reg.reg_value = reg_val;
 
-	vin_warn("diag_id 0x%x, bus 0x%x, dev 0x%x, reg 0x%x, pval 0x%x val 0x%x\n",
+	vin_dbg("diag_id 0x%x, bus 0x%x, dev 0x%x, reg 0x%x, pval 0x%x val 0x%x\n",
 			node->diag_id, bus, dev, addr, reg_pvalue, reg_val);
 
 	return fault;
@@ -297,13 +298,16 @@ void mon_pre_read_dnode(diag_node_info_t *dnode)
 uint32_t mon_node_is_invalid(diag_node_info_t *dnode, uint32_t init, uint32_t start)
 {
 	uint32_t invalid = 0;
-	// port_mask, hotplug status
-	if ((dnode->diag_flag & DIAG_LINK_LOCK) != 0U) {
-		return RET_OK;
-	}
 
 	if ((DIAG_DEVTYPE(dnode->diag_id) == (uint32_t)CAM_TXS)) {
 		return RET_OK;
+	}
+
+	// port_mask, hotplug status
+	if ((dnode->diag_flag & DIAG_LINK_LOCK) != 0U) {
+		// ignore link lock before start
+		invalid = ((dnode->port_mask & start) != 0u) ? 0u : 1u;
+		return invalid;
 	}
 
 	if ((dnode->port_mask & cam_diag_get_port_mask()) == 0u && (DIAG_DEVTYPE(dnode->diag_id) != (uint32_t)CAM_POC)) {
@@ -318,6 +322,9 @@ uint32_t mon_node_is_invalid(diag_node_info_t *dnode, uint32_t init, uint32_t st
 		}
 	}
 	if (invalid) {
+		if (((dnode->diag_flag & DIAG_MON_INIT) != 0u) || ((dnode->diag_flag & DIAG_MON_START) != 0u)) {
+			dnode->diag_flag &= (~DIAG_PREREAD_DONE);
+		}
 		vin_dbg("diag_id 0x%x port_mask 0x%x init 0x%x start 0x%x\n",
 			dnode->diag_id, dnode->port_mask, init, start);
 	}
@@ -475,23 +482,27 @@ static bool gpio_is_low(diag_node_info_t *tmp)
 #if defined __linux__
 	char buffer[2] = {0};
 
-	if (lseek(tmp->diag_info.t.gpio.gpio_fd, 0, SEEK_SET) < 0)
-		vin_err("lseek fail\n");
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3.01
-	rret = read(tmp->diag_info.t.gpio.gpio_fd, buffer, sizeof(buffer));
-	if (rret < 0) {
-		vin_err("read err:%d\n", tmp->diag_info.t.gpio.gpio_index);
+	if (tmp->diag_info.t.gpio.gpio_fd > 0) {
+		if (lseek(tmp->diag_info.t.gpio.gpio_fd, 0, SEEK_SET) < 0)
+			vin_err("lseek fail\n");
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3.01
+		rret = read(tmp->diag_info.t.gpio.gpio_fd, buffer, sizeof(buffer));
+		if (rret < 0) {
+			vin_err("read err:%d\n", tmp->diag_info.t.gpio.gpio_index);
+		}
+		//coverity[misra_c_2012_rule_21_7_violation:SUPPRESS], ## violation reason SYSSW_V_21.7.01
+		gpio_data_record = atoi(buffer);
+		ret = (gpio_data_record == 0) ? true : false;
+	} else {
+		vin_dbg("gpio_index %d, fd is %d\n", tmp->diag_info.t.gpio.gpio_index, tmp->diag_info.t.gpio.gpio_fd);
 	}
-	//coverity[misra_c_2012_rule_21_7_violation:SUPPRESS], ## violation reason SYSSW_V_21.7.01
-	gpio_data_record = atoi(buffer);
 #elif defined __QNX__
 	rret = vin_gpio_get_value(tmp->diag_info.t.gpio.gpio_index, (uint32_t *)&gpio_data_record);
 	if (rret < 0) {
 		vin_err("read err:%d\n", tmp->diag_info.t.gpio.gpio_index);
 	}
-#endif
 	ret = (gpio_data_record == 0) ? true : false;
-
+#endif
 	return ret;
 }
 
@@ -499,24 +510,22 @@ int32_t mon_gpio_soft_filter(int cur_gpio, diag_node_info_t *tmp)
 {
 	int32_t tmp_gpio = 0;
 	for (int cnt = 0; cnt < (int32_t)tmp->diag_info.t.gpio.gpio_count; cnt++) {
-		if (gpio_is_low(tmp)) {
-			cur_gpio = (cur_gpio <= 0) ? 1 : 2;
+	if (gpio_is_low(tmp)) {
+		cur_gpio = (cur_gpio <= 0) ? 1 : 2;
+	} else {
+		cur_gpio = (cur_gpio >= 0) ? -1 : -2;
+	}
+	vin_dbg("soft_filter cur_gpio %d\n", cur_gpio);
+	if (-2 == cur_gpio || 2 == cur_gpio) {  // 2 low,   -2,high
+		if (cur_gpio == 2) {
+			tmp_gpio = 0;
 		} else {
-			cur_gpio = (cur_gpio >= 0) ? -1 : -2;
+			tmp_gpio = 1;
 		}
-		vin_dbg("soft_filter cur_gpio %d\n", cur_gpio);
-		if (-2 == cur_gpio || 2 == cur_gpio) {  // 2 low,   -2,high
-			if (cur_gpio == 2) {
-				tmp_gpio = 0;
-			} else {
-				if (cur_gpio == -2) {
-					tmp_gpio = 1;
-				}
-			}
-			break;
-		} else {
-			usleep(3000);  // 3ms
-		}
+		break;
+	} else {
+		usleep(3000);  // 3ms
+	}
 	}
 	return tmp_gpio;
 }
@@ -555,10 +564,10 @@ void *mon_sub_list_thread(void *mon)
 	}
 
 	if (mon_gpio->mon_type == (int32_t)CAM_DIAG_GPIO) {
-		pthread_setname_np(0, MON_GPIO_SUB_TH);
+		camera_prctl_setname(MON_GPIO_SUB_TH);
 	} else {
 		if (mon_gpio->mon_type == (int32_t)CAM_DIAG_EGPIO)
-			pthread_setname_np(0, MON_EGPIO_SUB_TH);
+			camera_prctl_setname(MON_EGPIO_SUB_TH);
 	}
 
 	while (mon_gpio->mgr->diag_run) {
@@ -716,7 +725,6 @@ void mon_close_gpio_file(uint32_t gpio_id, int32_t gpio_fd)
 
 	if (working == 0) {
 		(void)snprintf(file_path, sizeof(file_path), MON_SYSFS_GPIO_DIR "/gpio%d", gpio_id);
-		(void)snprintf(file_path, sizeof(file_path), "/dev/gpio");
 		if (access(file_path, 0) == 0) {
 			ret = vin_gpio_unexport(gpio_id);
 			if (ret < 0) {

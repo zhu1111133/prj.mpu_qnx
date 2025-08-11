@@ -27,9 +27,14 @@
 #define STRCPY_JSON_STRING(n, f, out) \
 	((tmp_node = cJSON_GetObjectItem(n, #f)) == NULL) ? 0 : strncpy(out, tmp_node->valuestring, sizeof(out) - 1U)
 #define MAX_BOARD_CFG_FILE_LENGTH 512
+#define IDU_BLANKING_RATIO 	(1.15)
+#define IDU_BLANKING_SYNC_RATIO (0.02)
+#define IDU_HBLANKING_RATIO 	(1.25)
+#define IDU_VBLANKING_RATIO 	(0.8)
+#define IDU_BLANKING_H_RATIO 	(0.02)
 
 int32_t idu_vnode_parser_borad_configfile(char *cfg_file, disp_cfg_t *disp_cfg);
-
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 int32_t disp_channel_cfg_log(channel_base_cfg_t *channel)
@@ -130,6 +135,7 @@ void disp_output_cfg_log(struct output_cfg_s *cfg)
 		vpf_log("\t\t lpclk_mode: %d\n", cfg->csi_tx_cfg.lpclk_mode);
 		vpf_log("\t\t vpg_mode: %d\n", cfg->csi_tx_cfg.vpg_mode);
 		vpf_log("\t\t vpg_hsyncpkt_en: %d\n", cfg->csi_tx_cfg.vpg_hsyncpkt_en);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	} else if ((uint32_t)OCHN_MIPI_DSI == cfg->out_sel) {
 		vpf_log("\t MIPI DSI HOST config\n");
 		vpf_log("\t\t enable: %d\n", cfg->dsi_cfg.enable);
@@ -156,16 +162,19 @@ void disp_output_cfg_log(struct output_cfg_s *cfg)
 		vpf_log("\t\t vpg: %d\n", cfg->dsi_cfg.vpg);
 	} else {
 		vpf_err("Unknow config\n");
+#endif
 	}
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	vpf_log("\t Writeback config\n");
 	vpf_log("\t\t enable: %d\n", cfg->wb_cfg.enable);
 	vpf_log("\t\t format: %d\n", cfg->wb_cfg.format);
 	vpf_log("\t\t point: %x\n", cfg->wb_cfg.point);
+#endif
 }
 
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 void disp_board_cfg_log(struct board_info_s *cfg)
 {
 	vpf_log("board config\n");
@@ -229,6 +238,51 @@ void disp_board_cfg_log(struct board_info_s *cfg)
 //	return (uint32_t)statbuf.st_size;
 //}
 
+static int32_t idu_get_json_value_check(const cJSON *node, const char *json_string)
+{
+	cJSON *p_node;
+	int32_t ret = -HB_DISP_FAILED;
+
+	if ((node == NULL) || (json_string == NULL)) {
+		vpf_log("node or string is null\n");
+		return -HB_DISP_FAILED;
+	}
+	p_node = cJSON_GetObjectItem(node, json_string);
+	if (p_node == NULL) {
+		/*! <explain> node has empty json value*/
+		vpf_warn("%s has empty json value\n", json_string);
+		return -HB_DISP_FAILED;
+	}
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	if (p_node->type == cJSON_String) {
+		if ((p_node->valuestring == NULL) || (p_node->valuestring[0] != '0')) {
+			vpf_warn("json %s value not valid error\n", json_string);
+			return -HB_DISP_FAILED;
+		}
+		errno = 0;
+		ret = (int32_t)strtol(p_node->valuestring, NULL, 0);
+		if (errno != 0) {
+			vpf_warn("strtol fail, errno: %d\n", errno);
+		}
+	} else {
+		ret = p_node->valueint;
+	}
+	return ret;
+}
+
+static uint32_t idu_get_json_value_default(const cJSON *node, const char *json_string, uint32_t def)
+{
+	int32_t ret = 0;
+
+	ret = idu_get_json_value_check(node, json_string);
+	if (ret < 0) {
+		vpf_dbg("%s use default %d\n", json_string, def);
+		ret = (int32_t)def;
+	}
+
+	return (uint32_t)ret;
+}
+
 /**
  * @NO{S12E02C04U}
  * @ASIL{B}
@@ -256,14 +310,14 @@ static void parser_configfile_channel_cfg(const void *root, disp_cfg_t *disp_cfg
 	cJSON *scale_node;
 #endif
 	for (i = 0u; i < (uint32_t)IDU_ICHN_NUM; i++) {
+		channel_cfg = &disp_cfg->channel_base_cfg[i];
 		(void)snprintf(node, sizeof(node), "channel%d_config", i);
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5.04
 		channel_node = cJSON_GetObjectItem((const cJSON *)root, node);
 		if (NULL != channel_node) {
-			channel_cfg = &disp_cfg->channel_base_cfg[i];
-			channel_cfg->channel = i;
 			channel_cfg->enable = (uint32_t)vpf_get_json_value(channel_node, "ch_en");
-			channel_cfg->pri = (uint32_t)vpf_get_json_value(channel_node, "pri");
+			channel_cfg->channel = i;
+			channel_cfg->pri = (uint32_t)idu_get_json_value_default(channel_node, "pri", i);
 			channel_cfg->width = (uint32_t)vpf_get_json_value(channel_node, "src_width");
 			channel_cfg->height = (uint32_t)vpf_get_json_value(channel_node, "src_height");
 			channel_cfg->format = (uint32_t)vpf_get_json_value(channel_node, "format");
@@ -274,53 +328,138 @@ static void parser_configfile_channel_cfg(const void *root, disp_cfg_t *disp_cfg
 			channel_cfg->alpha_en = (uint32_t)vpf_get_json_value(channel_node, "alpha_en");
 			channel_cfg->alpha = (uint32_t)vpf_get_json_value(channel_node, "alpha");
 #ifdef CONFIG_HOBOT_CHIP_J5
-			channel_cfg->keycolor = vpf_get_json_value(channel_node, "keycolor");
+			channel_cfg->keycolor = (uint32_t)vpf_get_json_value(channel_node, "keycolor");
 #endif
 			channel_cfg->crop_x = (uint32_t)vpf_get_json_value(channel_node, "crop_x");
 			channel_cfg->crop_y = (uint32_t)vpf_get_json_value(channel_node, "crop_y");
 
-			channel_cfg->crop_width = (uint32_t)vpf_get_json_value(channel_node, "crop_width");
-			channel_cfg->crop_height = (uint32_t)vpf_get_json_value(channel_node, "crop_height");
+			channel_cfg->crop_width = (uint32_t)idu_get_json_value_default(channel_node, "crop_width", channel_cfg->width);
+			channel_cfg->crop_height = (uint32_t)idu_get_json_value_default(channel_node, "crop_height", channel_cfg->height);
 #ifdef CONFIG_HOBOT_CHIP_J6X
 			channel_cfg->keycolor_hig = (uint32_t)vpf_get_json_value(channel_node, "keycolor_high");
 			channel_cfg->keycolor_low = (uint32_t)vpf_get_json_value(channel_node, "keycolor_low");
 #endif
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 			if (i == (uint32_t)IDU_ICHN3 || i == (uint32_t)IDU_ICHN4) {
 				channel_cfg->rgb565_convert_sel = (uint32_t)vpf_get_json_value(channel_node, "rgb565_to_rgb888");
 				channel_cfg->argb_endian_sel = (uint32_t)vpf_get_json_value(channel_node, "big_endian");
 			} else {
+#endif
 				channel_cfg->rotation = (uint32_t)vpf_get_json_value(channel_node, "rotation");
 #ifdef CONFIG_HOBOT_CHIP_J6X
 				scale_node = cJSON_GetObjectItem((const cJSON *)channel_node, "upscale_config");
 				channel_cfg->up_scaling_enable = (uint32_t)vpf_get_json_value(scale_node, "up_scaling_enable");
-				channel_cfg->dst_width = (uint32_t)vpf_get_json_value(scale_node, "dst_width");
-				channel_cfg->dst_height = (uint32_t)vpf_get_json_value(scale_node, "dst_height");
+				channel_cfg->dst_width = (uint32_t)idu_get_json_value_default(scale_node, "dst_width", channel_cfg->crop_width);
+				channel_cfg->dst_height = (uint32_t)idu_get_json_value_default(scale_node, "dst_height", channel_cfg->crop_height);
 #endif
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 			}
+#endif
 		} else {
-			vpf_warn("fail get layer %d from json file!\n", i);
+			channel_cfg->channel = i;
+			channel_cfg->pri = i;
+			vpf_dbg("layer %d use default setting\n", i);
 		}
 	}
 }
 
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_04
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_PARAM_01
+static int32_t idu_cal_timing_param(uint32_t width, uint32_t height, uint32_t fps, uint32_t *pixclk,
+		uint32_t *hbp, uint32_t *hfp, uint32_t *hs,
+		uint32_t *vbp, uint32_t *vfp, uint32_t *vs)
+{
+	double_t total_ratio, target_pclk, base_pclk;
+	uint32_t htotal, vtotal, hblank, vblank, h_remain, v_remain, pclk;
+
+	if (fps == 0U || width == 0U || height == 0U) {
+		return -HB_DISP_FAILED;
+	}
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	base_pclk = (double)(fps * width * height);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	target_pclk = MAX_IDU_PCLK;
+#else
+	if (base_pclk < (double_t)MIM_IDU_PCLK) {
+		target_pclk = (double_t)MIM_IDU_PCLK * IDU_BLANKING_RATIO;
+	} else if (base_pclk > (double_t)MAX_IDU_PCLK) {
+		return -HB_DISP_FAILED;
+	} else {
+		target_pclk = (double_t)base_pclk * IDU_BLANKING_RATIO;
+	}
+#endif
+
+	total_ratio = sqrt(target_pclk / base_pclk);
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	pclk = (uint32_t)round((double)(fps * width * height) * total_ratio * total_ratio);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	htotal = (uint32_t)round(width * total_ratio * IDU_HBLANKING_RATIO);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	vtotal = (uint32_t)round(height * total_ratio * IDU_VBLANKING_RATIO);
+
+	if (htotal < width + 10U) {
+		htotal = width + 10U;
+	}
+
+	if (vtotal < height + 10U) {
+		vtotal = height + 10U;
+	}
+
+	hblank = htotal - width;
+	vblank = vtotal - height;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	*hs = (uint32_t)round(hblank * IDU_BLANKING_SYNC_RATIO);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	*vs = (uint32_t)round(vblank * IDU_BLANKING_SYNC_RATIO);
+
+	if (*hs < 4U)
+		*hs = 4U;
+	if (*vs < 4U)
+		*vs = 4U;
+
+	h_remain = hblank - *hs;
+	v_remain = vblank - *vs;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	*hfp = h_remain * IDU_BLANKING_H_RATIO;
+	*hbp = h_remain - *hfp;
+	*vfp = v_remain / 2U;
+	*vbp = v_remain - *vfp;
+
+	if (pclk < (uint32_t)MIM_IDU_PCLK || pclk > (uint32_t)MAX_IDU_PCLK) {
+		return -HB_DISP_FAILED;
+	}
+
+	if (*hfp == 0U || *hbp == 0U || *vfp == 0U || *vbp == 0U) {
+		return -HB_DISP_FAILED;
+	}
+	*pixclk = pclk / 1000U;
+	vpf_log("pclk = %dKhz hfp = %d hbp = %d hs = %d vfp = %d vbp = %d vs = %d\n", *pixclk, *hfp, *hbp, *hs, *vfp, *vbp, *vs);
+
+	return 0;
+}
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void parse_ouput_cfg_csi(const cJSON *ochn_node, disp_cfg_t *disp_cfg)
 {
 	struct csi_dev_channel_cfg_s *csi_cfg = &disp_cfg->output_cfg.csi_tx_cfg;
 	csi_cfg->enable = (uint16_t)vpf_get_json_value(ochn_node, "enable");
-	csi_cfg->lanes = (uint16_t)vpf_get_json_value(ochn_node, "lanes");
-	csi_cfg->fps = (uint16_t)vpf_get_json_value(ochn_node, "fps");
+	csi_cfg->lanes = (uint16_t)idu_get_json_value_default(ochn_node, "lanes", 4);
+	if (csi_cfg->fps == 0U) {
+		csi_cfg->fps = (uint16_t)vpf_get_json_value(ochn_node, "fps");
+	}
 	csi_cfg->datatype = (uint32_t)vpf_get_json_value(ochn_node, "datatype");
 	csi_cfg->mipiclk = (uint16_t)vpf_get_json_value(ochn_node, "mipiclk");
-	csi_cfg->width = (uint16_t)vpf_get_json_value(ochn_node, "width");
-	csi_cfg->height = (uint16_t)vpf_get_json_value(ochn_node, "height");
+	csi_cfg->width = (uint16_t)idu_get_json_value_default(ochn_node, "width", disp_cfg->output_cfg.width);
+	csi_cfg->height = (uint16_t)idu_get_json_value_default(ochn_node, "height", disp_cfg->output_cfg.height);
 	csi_cfg->linelenth = (uint16_t)vpf_get_json_value(ochn_node, "linelenth");
 	csi_cfg->framelenth = (uint16_t)vpf_get_json_value(ochn_node, "framelenth");
 	csi_cfg->ipi_lines = (uint16_t)vpf_get_json_value(ochn_node, "ipi_lines");
 	csi_cfg->settle = (uint16_t)vpf_get_json_value(ochn_node, "settle");
 	csi_cfg->vpg = (uint16_t)vpf_get_json_value(ochn_node, "vpg");
-	csi_cfg->channel_num = (uint16_t)vpf_get_json_value(ochn_node, "channel_num");
-	csi_cfg->lpclk_mode = (uint8_t)vpf_get_json_value(ochn_node, "lpclk_mode");
+	csi_cfg->channel_num = (uint16_t)idu_get_json_value_default(ochn_node, "channel_num", 1);
+	csi_cfg->lpclk_mode = (uint8_t)idu_get_json_value_default(ochn_node, "lpclk_mode", 1);
 	csi_cfg->vpg_mode = (uint8_t)vpf_get_json_value(ochn_node, "vpg_mode");
 	csi_cfg->vpg_hsyncpkt_en = (uint8_t)vpf_get_json_value(ochn_node, "vpg_hsyncpkt_en");
 }
@@ -409,8 +548,11 @@ static int32_t parse_output_serial_cfg(const cJSON *board_node, disp_cfg_t *disp
 	}
 	bus_node = cJSON_GetArrayItem(node, board_info->dsi_id);
 	if (bus_node == NULL) {
-		vpf_warn("can't get bus_node config for board!\n");
-		return -HB_DISP_FAILED;
+		bus_node = cJSON_GetArrayItem(node, 0);
+		if (bus_node == NULL) {
+			vpf_warn("can't get bus_node config for board!\n");
+			return -HB_DISP_FAILED;
+		}
 	}
 	board_info->bus_num = (uint32_t)bus_node->valueint;
 
@@ -488,13 +630,14 @@ static int32_t parse_output_serial_cfg(const cJSON *board_node, disp_cfg_t *disp
 	return 0;
 }
 
-static int32_t parse_output_board_cfg(const cJSON *board_node, disp_cfg_t *disp_cfg)
+static int32_t parse_output_board_cfg(cJSON *board_node, disp_cfg_t *disp_cfg)
 {
 	int32_t ret = 0;
 	void *txser_fd = NULL;
 	// static int32_t (*fn)(uint32_t port) = NULL;
 
 	disp_cfg->board_info.dsi_id = (int32_t)disp_cfg->disp_id;
+	//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
 	if (disp_cfg->board_info.type == TXSER) {
 		txser_fd = dlopen("libtxser_adapter.so", RTLD_LAZY);
 		if (txser_fd == NULL) {
@@ -510,10 +653,11 @@ static int32_t parse_output_board_cfg(const cJSON *board_node, disp_cfg_t *disp_
 
 		ret = hbn_disp_txser_parse_cfg(disp_cfg, board_node);
 
-	} else {
+	} else if (disp_cfg->board_info.type == SERDES) {
 		ret = parse_output_serial_cfg(board_node, disp_cfg);
-	}
+	} else if (disp_cfg->board_info.type == DSI2HDMI) {
 
+	}
 
 	return ret;
 }
@@ -558,7 +702,7 @@ static void parse_output_cfg_capture(const cJSON *node, disp_cfg_t *disp_cfg)
 	cfg->point = (uint16_t)vpf_get_json_value(node, "src_sel");
 	cfg->format = (uint16_t)vpf_get_json_value(node, "format");
 }
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void parse_ouput_cfg_dsi(const cJSON *ochn_node, disp_cfg_t *disp_cfg)
 {
@@ -587,7 +731,7 @@ static void parse_ouput_cfg_dsi(const cJSON *ochn_node, disp_cfg_t *disp_cfg)
 	dsi_cfg->video_mode = (uint16_t)vpf_get_json_value(ochn_node, "video_mode");
 	dsi_cfg->vpg = (uint16_t)vpf_get_json_value(ochn_node, "vpg");
 }
-
+#endif
 /**
  * @NO{S12E02C04U}
  * @ASIL{B}
@@ -627,6 +771,7 @@ static int32_t parse_output_cfg_output(const cJSON *outputcfg, disp_cfg_t *disp_
 	if (output_cfg->montior_enable != 0U) {
 		output_cfg->montior_frame_cnt = (uint16_t)vpf_get_json_value(outputcfg, "monitor_frame_cnt");
 	}
+	output_cfg->csi_tx_cfg.fps = (uint16_t)vpf_get_json_value(outputcfg, "fps");
 
 	switch (output_cfg->out_sel) {
 	case (uint16_t)OCHN_MIPI_CSI_DEV:
@@ -637,6 +782,7 @@ static int32_t parse_output_cfg_output(const cJSON *outputcfg, disp_cfg_t *disp_
 		}
 		parse_ouput_cfg_csi(ochn_node, disp_cfg);
 		break;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	case (uint16_t)OCHN_MIPI_DSI:
 		ochn_node = cJSON_GetObjectItem((const cJSON *)outputcfg, "dsi_host_channel");
 		if (ochn_node == NULL) {
@@ -645,6 +791,7 @@ static int32_t parse_output_cfg_output(const cJSON *outputcfg, disp_cfg_t *disp_
 		}
 		parse_ouput_cfg_dsi(ochn_node, disp_cfg);
 		break;
+#endif
 	default:
 		vpf_err("Unkown config\n");
 		break;
@@ -652,10 +799,10 @@ static int32_t parse_output_cfg_output(const cJSON *outputcfg, disp_cfg_t *disp_
 
 	wb_node = cJSON_GetObjectItem((const cJSON *)outputcfg, "writeback");
 	if (wb_node == NULL) {
-		vpf_err("fail get writeback config from json file!\n");
-		return -HB_DISP_FAILED;
+		vpf_warn("can't get writeback config\n");
+	} else {
+		parse_output_cfg_capture(wb_node, disp_cfg);
 	}
-	parse_output_cfg_capture(wb_node, disp_cfg);
 
 	board_node = cJSON_GetObjectItem((const cJSON *)outputcfg, "board");
 	if (board_node == NULL) {
@@ -793,18 +940,16 @@ static void parse_configfile_timing_cfg(const void *root, disp_timing_t *timing_
 	cJSON *timing_node;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5.04
 	timing_node = cJSON_GetObjectItem((const cJSON *)root, "timing_config");
-	if (timing_node == NULL) {
-		vpf_warn("no timing cfg find from json file!\n");
+	if (timing_node != NULL) {
+		timing_cfg->hbp = (uint32_t)vpf_get_json_value(timing_node, "hbp");
+		timing_cfg->hfp = (uint32_t)vpf_get_json_value(timing_node, "hfp");
+		timing_cfg->hs = (uint32_t)vpf_get_json_value(timing_node, "hs");
+		timing_cfg->vbp = (uint32_t)vpf_get_json_value(timing_node, "vbp");
+		timing_cfg->vfp = (uint32_t)vpf_get_json_value(timing_node, "vfp");
+		timing_cfg->vs = (uint32_t)vpf_get_json_value(timing_node, "vs");
+		timing_cfg->vfp_cnt = (uint32_t)vpf_get_json_value(timing_node, "vfp_cnt");
+		timing_cfg->pix_rate = (uint32_t)vpf_get_json_value(timing_node, "pixel_rate");
 	}
-
-	timing_cfg->hbp = (uint32_t)vpf_get_json_value(timing_node, "hbp");
-	timing_cfg->hfp = (uint32_t)vpf_get_json_value(timing_node, "hfp");
-	timing_cfg->hs = (uint32_t)vpf_get_json_value(timing_node, "hs");
-	timing_cfg->vbp = (uint32_t)vpf_get_json_value(timing_node, "vbp");
-	timing_cfg->vfp = (uint32_t)vpf_get_json_value(timing_node, "vfp");
-	timing_cfg->vs = (uint32_t)vpf_get_json_value(timing_node, "vs");
-	timing_cfg->vfp_cnt = (uint32_t)vpf_get_json_value(timing_node, "vfp_cnt");
-	timing_cfg->pix_rate = (uint32_t)vpf_get_json_value(timing_node, "pixel_rate");
 }
 
 /**
@@ -861,8 +1006,11 @@ static int32_t parser_configfile_output_cfg(const void *root, disp_cfg_t *disp_c
  * @data_updated NULL
  * @design
  */
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t paser_disp_configfile(const cJSON *disp_node, disp_cfg_t *disp_cfg)
 {
+	int32_t ret = 0;
+
 	parser_configfile_channel_cfg(disp_node, disp_cfg);
 
 	if (parser_configfile_output_cfg(disp_node, disp_cfg) != HB_DISP_SUCCESS) {
@@ -872,6 +1020,40 @@ static int32_t paser_disp_configfile(const cJSON *disp_node, disp_cfg_t *disp_cf
 
 	//parser_configfile_scale_cfg(disp_node, disp_cfg);
 	parse_configfile_timing_cfg(disp_node, &disp_cfg->output_cfg.timing);
+	if (disp_cfg->output_cfg.timing.pix_rate == 0U ||
+		disp_cfg->output_cfg.timing.hbp == 0U ||
+		disp_cfg->output_cfg.timing.hfp == 0U ||
+		disp_cfg->output_cfg.timing.hs == 0U ||
+		disp_cfg->output_cfg.timing.vbp == 0U ||
+		disp_cfg->output_cfg.timing.vfp == 0U ||
+		disp_cfg->output_cfg.timing.vs == 0U) {
+		ret = idu_cal_timing_param(disp_cfg->output_cfg.width,
+					disp_cfg->output_cfg.height,
+					disp_cfg->output_cfg.csi_tx_cfg.fps,
+					&disp_cfg->output_cfg.timing.pix_rate,
+					&disp_cfg->output_cfg.timing.hbp,
+					&disp_cfg->output_cfg.timing.hfp,
+					&disp_cfg->output_cfg.timing.hs,
+					&disp_cfg->output_cfg.timing.vbp,
+					&disp_cfg->output_cfg.timing.vfp,
+					&disp_cfg->output_cfg.timing.vs);
+		if (ret) {
+			vpf_err("Calculation %dx%d@%d timing param failed\n", disp_cfg->output_cfg.width,
+						disp_cfg->output_cfg.height,
+						disp_cfg->output_cfg.csi_tx_cfg.fps);
+			return ret;
+		}
+	}
+
+	if (disp_cfg->output_cfg.out_sel == 0U) {
+		if (disp_cfg->output_cfg.csi_tx_cfg.ipi_lines == 0U) {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			disp_cfg->output_cfg.csi_tx_cfg.ipi_lines = disp_cfg->output_cfg.timing.vbp +
+				disp_cfg->output_cfg.timing.vfp +
+				disp_cfg->output_cfg.timing.vs +
+				disp_cfg->output_cfg.height;
+		}
+	}
 
 	return 0;
 }
@@ -947,14 +1129,14 @@ int32_t idu_vnode_parser_configfile(char *cfg_file, disp_cfg_t *disp_cfg)
 	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_01
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5.04
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
-	cfgbuf = (char *)malloc((size_t)statbuf.st_size);
+	cfgbuf = (char *)malloc((size_t)statbuf.st_size + 1u);
 	if (NULL == cfgbuf) {
 		vpf_err("Filed to malloc cfgbuf.\n");
 		fclose(f_file);
 		return -HB_DISP_OPEN_DEVICE_FAIL;
 	}
 
-	memset(cfgbuf, 0, (size_t)statbuf.st_size);
+	memset(cfgbuf, 0, (size_t)statbuf.st_size + 1u);
 	ret = (int32_t)fread(cfgbuf, (size_t)statbuf.st_size, 1, f_file);
 	vpf_dbg("cfgbuf read size: %d\n", ret);
 
@@ -1425,8 +1607,7 @@ int32_t hbn_disp_board_deinit(board_info_t *board_info)
 
 	return ret;
 }
-
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hbn_disp_txser_parse_cfg(disp_cfg_t *disp_cfg, const cJSON *board_node)
 {
 	int32_t ret = 0;
@@ -1435,7 +1616,6 @@ int32_t hbn_disp_txser_parse_cfg(disp_cfg_t *disp_cfg, const cJSON *board_node)
 	if (disp_cfg->board_info.txser_info.txser_fd == NULL) {
 		return -HB_DISP_FAILED;
 	}
-
 	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	parse_cfg = dlsym(disp_cfg->board_info.txser_info.txser_fd, "hbn_txser_adapter_cfg_init");
 	if (parse_cfg == NULL) {
@@ -1460,7 +1640,6 @@ int32_t hbn_disp_txser_init(disp_cfg_t *disp_cfg)
 	if (disp_cfg->board_info.txser_info.txser_fd == NULL) {
 		return -HB_DISP_FAILED;
 	}
-
 	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	init = dlsym(disp_cfg->board_info.txser_info.txser_fd, "hbn_txser_adapter_init");
 	if (init == NULL) {
@@ -1485,7 +1664,6 @@ int32_t hbn_disp_txser_deinit(disp_cfg_t *disp_cfg)
 	if (disp_cfg->board_info.txser_info.txser_fd == NULL) {
 		return -HB_DISP_FAILED;
 	}
-
 	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	deinit = dlsym(disp_cfg->board_info.txser_info.txser_fd, "hbn_txser_adapter_deinit");
 	if (deinit == NULL) {

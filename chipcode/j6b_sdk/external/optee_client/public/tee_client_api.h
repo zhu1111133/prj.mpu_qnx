@@ -37,7 +37,9 @@ extern "C" {
 #include <stddef.h>
 #include <stdbool.h>
 #include <limits.h>
+#ifdef __QNX__
 #include <sys/mman.h>
+#endif
 
 /*
  * Defines the number of available memory references in an open session or
@@ -304,9 +306,11 @@ typedef struct {
 		bool dummy;
 		uint8_t flags;
 	} internal;
+#ifdef __QNX__
     int pid;
     shm_handle_t shm_hd;
     int fd;
+#endif
 } TEEC_SharedMemory;
 
 /**

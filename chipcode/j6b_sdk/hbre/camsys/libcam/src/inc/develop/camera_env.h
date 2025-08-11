@@ -80,6 +80,13 @@ extern "C" {
 #define CAMENV_CTRL_DISABLE		"CAM_CTRL_DISABLE"
 
 /**
+ * @def CAMENV_TUNING_NOAUTO
+ * camera env sting: sensor tuning common info not auto init?
+ *   env value type: bool
+ */
+#define CAMENV_TUNING_NOAUTO		"CAM_TUNING_NOAUTO"
+
+/**
  * @def CAMENV_POWER_AUTO
  * camera env sting: sensor auot enable power gpio config: bit0-auto on, bit1-auto off
  *   env value type: number
@@ -228,6 +235,7 @@ extern "C" {
 	CAMENV_I2C_TIMEOUT, \
 	CAMENV_CONFIG_PATH, \
 	CAMENV_CTRL_DISABLE, \
+	CAMENV_TUNING_NOAUTO, \
 	CAMENV_POWER_AUTO, \
 	CAMENV_POWER_CTRLF, \
 	CAMENV_IPARAM_MODE, \

@@ -47,6 +47,7 @@ static u64 g_start_time = 0;
  * @design
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
 osal_timer_fn_ret_t watchdog_timer_callback(void *data)
 {
 	u32 frame_cnt = 0;
@@ -56,7 +57,10 @@ osal_timer_fn_ret_t watchdog_timer_callback(void *data)
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason  SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason  SYSSW_V_20.7_01
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason  SYSSW_V_11.6_02
+#ifdef __QNX__
 	ThreadCtl( _NTO_TCTL_IO_LEVEL, (void*)_NTO_IO_LEVEL_1 );
+#endif
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason  SYSSW_V_11.5_02
 	struct hobot_stitch_dev *sth = (struct hobot_stitch_dev *)data;
 
 	ctx_id = sth->cur_ctx_id;
@@ -65,7 +69,9 @@ osal_timer_fn_ret_t watchdog_timer_callback(void *data)
 			ctx_id, (osal_time_get_ns() - g_start_time) / TIME_CONVERSION_UNIT, sth->watchdog_timeout_cnt);
 
 	if (sth_judge_done(sth->base_reg, &frame_cnt) == 0) {
-		// dsb(sy);
+#ifdef __linux__
+		dsb(sy);
+#endif
 		if (sth_hw_judge_irq_state(sth->base_reg) != 0) {
 			sth_warn("[C%d] have done isr, cancel hrtimer, watchdog_timeout_us = %lld, cnt = %d\n",
 				ctx_id, (osal_time_get_ns() - g_start_time) / TIME_CONVERSION_UNIT, sth->watchdog_timeout_cnt);
@@ -158,7 +164,9 @@ s32 sth_close(struct vio_video_ctx *vctx, u32 rst_en)
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason  SYSSW_V_11.5_02
 		sth_iommu_ummap_lut(vctx->vdevice->iommu_dev, &sth->subnode[vctx->ctx_id]);
 	if (osal_atomic_dec_return(&sth->open_cnt) == 0) {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 		osal_timer_stop(&sth->watchdog_timer);
+#endif
 		sth_hw_set_irq_mask(sth->base_reg, 0);
 		osal_disable_irq((u32)sth->irq);
 		if (sth->stl_ops != NULL) {
@@ -216,7 +224,9 @@ static void sth_config_regs(struct stitch_subnode* subnode)
 	g_start_time = osal_time_get_ns();
 	sth->frame_cnt = sth_get_framedone_cnt(sth->base_reg);
 	sth_hw_triger_start(sth->base_reg);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	osal_timer_start(&sth->watchdog_timer, (u64)subnode->watchdog_timeout_us);
+#endif
 	vio_x_barrier_irqr(sth, flag);
 }
 
@@ -559,6 +569,7 @@ void sth_handle_interrupt(struct hobot_stitch_dev *sth, u32 status)
 	u32 frame_cnt = 0;
 
 	if (status == INT_PROCESS_DONE) {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 		if (sth_judge_done(sth->base_reg, &frame_cnt) != 0 ||
 			(sth->frame_cnt >= frame_cnt &&
 			!(sth->frame_cnt == STH_HW_DEBUG_FRAME_CNT_MASK_LOW && frame_cnt == 0u))) {
@@ -566,6 +577,7 @@ void sth_handle_interrupt(struct hobot_stitch_dev *sth, u32 status)
 					sth->cur_ctx_id, sth->frame_cnt, frame_cnt);
 			return;
 		}
+#endif
 		sth_dbg("[C%d] done interrupt cost(%d)us\n", sth->cur_ctx_id,
 				sth_hw_get_runtime(sth->base_reg) / (MAX_CAM_STH_FREQ / TIME_CONVERSION_UNIT / TIME_CONVERSION_UNIT));
 		sth->frame_cnt = frame_cnt;
@@ -983,6 +995,7 @@ s32 sth_set_ichn_attr(struct vio_video_ctx *vctx, unsigned long arg)
 	return ret;
 }
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 /**
  * @NO{S09E04C01}
  * @ASIL{B}
@@ -1012,8 +1025,9 @@ static void cal_watchdog_timer_timeout(struct stitch_cfg *cfg, struct stitch_sub
 	subnode->watchdog_timeout_us = (u32)(((u64)total_size * MAX_STH_PROCESS_LATENCY_US) / MAX_STH_FRAME_SIZE +
 									TIME_CONVERSION_UNIT);	//要测一下最差的性能
 	sth_dbg("[C%d] watchdog_timeout_us = %d\n", subnode->ctx_id, subnode->watchdog_timeout_us);
-}
 
+}
+#endif
 /**
  * @NO{S09E04C01I}
  * @ASIL{B}
@@ -1054,7 +1068,9 @@ s32 sth_set_ochn_attr(struct vio_video_ctx *vctx, unsigned long arg)
 											sth_cfg->och_attr.height;
 	vctx->vdev->dynamic_plane_size[0][1] = (u64)sth_cfg->och_attr.strid[1] *
 											sth_cfg->och_attr.height / 2u;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	cal_watchdog_timer_timeout(sth_cfg, subnode);
+#endif
 	return ret;
 }
 

@@ -72,6 +72,11 @@ static int32_t pl320_mbox_request(struct mbox_chan *chan)
 		return -EINVAL;
 	}
 
+	err = com_clear_src(ipcmbase, mchan->send_mbox_id, mchan->local_id);
+	if (err < 0){
+		mbox_dbg("send_mbox %d src register has been cleared\n", mchan->send_mbox_id);
+	}
+
 	if (com_get_src(ipcmbase, mchan->send_mbox_id) != 0) {
 		mbox_err("mailbox channel send mbox %d busy\n", mchan->send_mbox_id);
 

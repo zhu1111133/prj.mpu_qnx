@@ -11,7 +11,7 @@ endef
 
 
 NAME=vio
-CCFLAGS := -O2 -g -DJ6E_PROJECT -DCONFIG_HOBOT_CHIP_J6X -DJ6_CAMSYS
+CCFLAGS += -O2 -g -DJ6E_PROJECT -DCONFIG_HOBOT_CHIP_J6X -DJ6_CAMSYS
 LIBS += camera vpf alog cjson gdcbin hbmem socket
 
 PUBLIC_INCVPATH += $(PROJECT_ROOT)/include

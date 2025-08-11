@@ -28,6 +28,16 @@
 #define IP_NAME "VPF"
 #endif
 
+#if defined __linux__
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define vio_err(fmt, ...)	(void)osal_pr_err("[E|%s|%s+%d]: "fmt, IP_NAME, __FILENAME__, __LINE__, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define vio_warn(fmt, ...)	(void)osal_pr_warn("[W|%s|%s+%d]: "fmt, IP_NAME, __FILENAME__, __LINE__, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define vio_dbg(fmt, ...)	osal_pr_debug("[D|%s|%s+%d]: "fmt, IP_NAME, __FILENAME__, __LINE__, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define vio_info(fmt, ...)	(void)osal_pr_info("[I|%s|%s+%d]: "fmt, IP_NAME, __FILENAME__, __LINE__, ##__VA_ARGS__)
+#elif defined __QNX__
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define vio_err(fmt, ...)	(void)osal_pr_err("[E|%s|%s+%d]: "fmt "\n", IP_NAME, __FILENAME__, __LINE__, ##__VA_ARGS__)
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
@@ -37,8 +47,11 @@
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define vio_info(fmt, ...)	(void)osal_pr_info("[I|%s|%s+%d]: "fmt "\n", IP_NAME, __FILENAME__, __LINE__, ##__VA_ARGS__)
 #endif
+#endif
 
-#define VIO_MAX_STREAM	24u
+#define VIO_MAX_STREAM	64u
+#define VIO_FLOW_ID_RESERVED 8u
+#define VIO_STREAM_MASK 0xFFFFFFFFFFFFFFFFULL
 
 #define HW_FORMAT_YUV422_8BIT	0x1Eu
 #define HW_FORMAT_YUV422_10BIT	0x1Fu
@@ -142,7 +155,11 @@ struct vpf_ext_ctrl {
 #define VIO_IOC_SET_ATTR    	 _IOW(VIO_IOC_MAGIC, 1, int)
 #define VIO_IOC_GET_ATTR         _IOR(VIO_IOC_MAGIC, 2, int)
 #define VIO_IOC_SET_ATTR_EX      _IOW(VIO_IOC_MAGIC, 3, int)
+#if defined __linux__
+#define VIO_IOC_GET_ATTR_EX      _IOW(VIO_IOC_MAGIC, 4, int)
+#else
 #define VIO_IOC_GET_ATTR_EX      _IOWR(VIO_IOC_MAGIC, 4, int)
+#endif
 
 #define VIO_IOC_SET_ICH_ATTR     _IOW(VIO_IOC_MAGIC, 5, int)
 #define VIO_IOC_SET_ICH_ATTR_EX  _IOW(VIO_IOC_MAGIC, 6, int)
@@ -152,16 +169,22 @@ struct vpf_ext_ctrl {
 #define VIO_IOC_GET_OCH_ATTR	 _IOR(VIO_IOC_MAGIC, 10, int)
 #define VIO_IOC_QUERYBUF       	 _IOWR(VIO_IOC_MAGIC, 11, int)
 #define VIO_IOC_REQBUFS     	 _IOW(VIO_IOC_MAGIC, 12, int)
-#define VIO_IOC_START			 _IOW(VIO_IOC_MAGIC, 13, int)
-#define VIO_IOC_STOP      		 _IOW(VIO_IOC_MAGIC, 14, int)
-#define VIO_IOC_DQBUF     		 _IOR(VIO_IOC_MAGIC, 15, int)
-#define VIO_IOC_QBUF      		 _IOW(VIO_IOC_MAGIC, 16, int)
+#define VIO_IOC_START		 _IOW(VIO_IOC_MAGIC, 13, int)
+#define VIO_IOC_STOP      	 _IOW(VIO_IOC_MAGIC, 14, int)
+#define VIO_IOC_DQBUF     	 _IOR(VIO_IOC_MAGIC, 15, int)
+#define VIO_IOC_QBUF       	 _IOW(VIO_IOC_MAGIC, 16, int)
+#if defined __linux__
+#define VIO_IOC_SET_CTRL     	 _IOW(VIO_IOC_MAGIC, 17, int)
+#define VIO_IOC_GET_CTRL	 _IOWR(VIO_IOC_MAGIC, 18, int)
+#else
 #define VIO_IOC_SET_CTRL     	 _IOWR(VIO_IOC_MAGIC, 17, struct vpf_ext_ctrl)
-#define VIO_IOC_GET_CTRL      	_IOWR(VIO_IOC_MAGIC, 18, struct vpf_ext_ctrl)
+#define VIO_IOC_GET_CTRL	 _IOWR(VIO_IOC_MAGIC, 18, struct vpf_ext_ctrl)
+#endif
 #define VIO_IOC_FLUSH_FRAME    	 _IO(VIO_IOC_MAGIC, 19)
 #define VIO_IOC_SET_INTER_ATTR   _IOW(VIO_IOC_MAGIC, 20, int)
 #define VIO_IOC_GET_VERSION      _IOR(VIO_IOC_MAGIC, 21, int)
 #define VIO_IOC_EVENT_CB     	 _IOWR(VIO_IOC_MAGIC, 22, int)
+#define VIO_IOC_EVENT_FILTER     _IOW(VIO_IOC_MAGIC, 23, int)
 
 #define VIO_IOC_BIND_FLOW        _IOWR(VIO_IOC_MAGIC, 30, int)
 #define VIO_IOC_BIND_NODE        _IOWR(VIO_IOC_MAGIC, 31, int)
@@ -172,5 +195,6 @@ struct vpf_ext_ctrl {
 #define VIO_IOC_DEL_NODE         _IOW(VIO_IOC_MAGIC, 36, int)
 
 #define VIO_IOC_DBG_CTRL     	 _IOWR(VIO_IOC_MAGIC, 50, int)
+#define VIO_IOC_SYS_INFO         _IOWR(VIO_IOC_MAGIC, 51, int)
 
 #endif /* HOBOT_VIO_CONFIG_H */

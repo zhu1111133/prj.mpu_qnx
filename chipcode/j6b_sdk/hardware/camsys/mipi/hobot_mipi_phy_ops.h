@@ -20,16 +20,32 @@
 #ifndef __HOBOT_MIPI_PHY_OPS_H__
 #define __HOBOT_MIPI_PHY_OPS_H__ /* PRQA S 0603 */ /* header file macro */
 
-#include "hobot_mipi_phy.h"
 #include "hobot_mipi_osal.h"
+
+#include "hobot_mipi_phy.h"
 #include "hobot_mipi_utils.h"
 
 #ifdef CONFIG_HOBOT_DIAG_FUSA
 #include "hobot_mipi_csi_stl.h"
 #endif
 
+/**
+ * @struct mipi_dpdev_s
+ * mipi phy debug struct for char device
+ * @NO{S10E03C01}
+ */
+typedef struct mipi_dpdev_s {
+	struct os_dev      osdev;
+	struct class      *p_class;
+	const struct mipi_phy_ops_s *ops;
+	const struct mipi_phy_dbg_ops_s *dops;
+} mipi_dpdev_t;
+
 /* module params of reged num */
 extern uint32_t host_num;
+
+/* module params of cdphy lp0 itiminrx_set */
+extern uint32_t cdphy_lp0_itiminrx_set;
 
 #if defined MODULE && !defined CONFIG_ARCH_HOBOT
 #define EX_MODULE
@@ -51,8 +67,10 @@ extern uint32_t host_num;
 #define RXPHY_V400_PROG_DEFFAULT	(4U)
 #define RXPHY_DESKEW_DEFFAULT		(0U)
 
-#define PARTIAL_GOOD_MIN_MIPI_RX		(1) /*minimum MIPI RX id supported partial good*/
-#define PARTIAL_GOOD_MAX_MIPI_RX		(3) /*maximum MIPI RX id supported partial good*/
+#define PARTIAL_GOOD_MIN_MIPI_RX		(1u) /*minimum MIPI RX id supported partial good*/
+#define PARTIAL_GOOD_MAX_MIPI_RX		(2u) /*maximum MIPI RX id supported partial good*/
+#define MIPI_HOST_CPE1_PG (1u << 24u)
+#define MIPI_HOST_CPE0_PG (1u << 23u)
 #define MAX_MIPI_DPHY_LANE_BITRATE		(4500)	/*max mipi bitrate of one lane */
 #define MIN_MIPI_DPHY_LANE_BITRATE		(80)	/*min mipi bitrate of one lane */
 #define MAX_MIPI_CPHY_LANE_BITRATE		(3500)	/*max mipi bitrate of one lane (3500Msps) */
@@ -63,7 +81,10 @@ extern uint32_t rxdphy_vrefcd_lprx;
 extern uint32_t rxdphy_v400_prog;
 extern uint32_t rxdphy_deskew_cfg;
 /* TODO: cdphy adapt to fix */
-extern uint32_t mipi_csi_host_partial_good;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+extern uint32_t mipi_partial_good_rx0; /*0: normal, 1: rx0 to cpe1*/
+extern uint32_t mipi_partial_good_rx1; /*0: normal, 1: rx1 to cpe2*/
+#endif
 extern uint32_t rx_debug;
 extern uint32_t rx_fixed_lane_rate;
 extern uint32_t rx_cfg_clk_enum;
@@ -117,6 +138,12 @@ static inline uint32_t mipi_dphy_pinctrl0_sel(int32_t sel) {
 #define DPHY_TEST_CLK            (0x00000002U)
 #define DPHY_TEST_ENABLE         (0x00010000U)
 #define DPHY_TEST_DATA_MAX       (4)
+#define DPHY_TEST_CLK_RESETN     (0x00000000)
+#define DPHY_TEST_EN_RESETN      (0x00000000)
+#define EN_WRITEDATA             (0x0) /* on the rising edge of testclk */
+#define EN_WRITEADDR             (0x1)
+#define BIT_15_8(n)              (((n) >> 8u) & 0xffu)
+#define BIT_7_0(n)               ((n)&0xffu)
 
 #define TX_REFSCLK_DEFAULT       (24U)
 #define TX_PLL_INPUT_DIV_MIN     (1U)
@@ -220,6 +247,7 @@ struct mipi_phy_param_s {
 	"dbg_value", \
 	MIPI_PHY_STL_PARAM_STRINGS \
 }
+
 /* mipi host/dev phy info struct */
 struct mipi_phy_s {
 	struct mipi_phy_sub_s sub;

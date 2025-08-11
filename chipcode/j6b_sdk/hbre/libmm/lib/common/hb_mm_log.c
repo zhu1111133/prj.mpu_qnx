@@ -18,8 +18,11 @@
 #endif
 #include <time.h>
 #include "common/inc/hb_mm_log.h"
+#ifdef __linux__
+#include <sys/syscall.h>
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
-#define gettid() pthread_self()
+#define gettid() syscall(SYS_gettid)
+#endif
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static int32_t max_log_level = MAX_LOG_LEVEL;
@@ -68,7 +71,7 @@ void logging(int32_t level, const char *format, ...) {
 	if (level > max_log_level)
 		return;
 
-	snprintf(secPrefix, MAX_PRINT_LENGTH, "[%.5lf][%d:%d]",
+	snprintf(secPrefix, MAX_PRINT_LENGTH, "[%.5lf][%d:%ld]",
 		(double)mm_gettime_us()/1000000.0, getpid(), gettid());
 
 	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01

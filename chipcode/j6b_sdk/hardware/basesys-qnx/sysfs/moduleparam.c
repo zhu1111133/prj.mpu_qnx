@@ -85,6 +85,7 @@ int32_t qnx_param_create_group(struct sysfs *sfs, struct qnx_param **grp, char *
 	sfs->exit = 0;
 	sfs->root = root_node;
 	sfs->priv = grp;
+	sfs->self = NULL;
 	ret = os_sysfs_init(sfs);
 	if (ret < 0) {
 		osal_free(root_node);

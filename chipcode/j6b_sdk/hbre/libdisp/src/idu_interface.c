@@ -48,7 +48,7 @@
 #define MAX_DISP_CAPTURE_FRAME 6U
 #define MAX_DISP_SOURCE_FRAME 6U
 #define MAX_DISP_CAPTURE_FULL 0x3fu
-#define IDU_PIPELINE_OFFSET 20U
+#define IDU_PIPELINE_MAGIC_NUM 0x5a5a00
 
 typedef struct disp_handle_s {
 	int32_t		   idu_id;
@@ -60,8 +60,11 @@ typedef struct disp_handle_s {
 	uint32_t cap_index;
 	uint32_t src_index[IDU_ICHN_NUM];
 } display_handle_t;
-
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+static struct disp_handle_s *disp_handle[MAX_DISP_NUM] = { NULL };
+#else
 static struct disp_handle_s *disp_handle[MAX_DISP_NUM] = { NULL, NULL };
+#endif
 static int32_t hbmem_format_for_layer_check(uint32_t format, uint32_t layer);
 /* Unit interface */
 
@@ -311,7 +314,9 @@ static int32_t hb_disp_init_dev_cfg_handle_cfgfile_check(const char *cfg_file,
 		disp_err("Failed to open config file %s\n", config_file);
 		hb_disp_init_error_handle(cfg, (cJSON **)NULL);
 		uninit_dev(0);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		uninit_dev(1);
+#endif
 		return -HB_DISP_OPEN_CFG_FILE_FAIL;
 	}
 #endif
@@ -357,7 +362,7 @@ static int32_t hb_disp_init_dev_cfg_handle_cfgfile(
 			ret = -HB_DISP_OPEN_CFG_FILE_FAIL;
 			break;
 		}
-
+		cfg->disp_id = disp_id;
 		ret = disp_parser_configfile_id(root, disp_id, cfg);
 		if (ret != HB_DISP_SUCCESS) {
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -788,12 +793,7 @@ static int32_t hb_disp_check_output_par(output_cfg_t *cfg)
 			 cfg->width, cfg->height, MAX_OUTPUT_WIDTH, MAX_OUTPUT_HEIGHT);
 		return -HB_DISP_INVALID_PAR_RANGE;
 	}
-	if ((cfg->width * cfg->height) > MAX_FRAME_WH) {
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		disp_err("Config output size out of hardware limit (%d > %d)\n", cfg->width * cfg->height, MAX_FRAME_WH);
-		return -HB_DISP_INVALID_PAR_RANGE;
-	}
+
 	if (hb_disp_check_output_ppcon1_par(cfg) != HB_DISP_SUCCESS)
 		return -HB_DISP_INVALID_PAR_RANGE;
 
@@ -868,6 +868,7 @@ static int32_t hb_disp_check_layer_no(uint32_t no)
  * @design
  */
  //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_03
+ //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 static int32_t hb_disp_check_upscaling_par(const upscaling_cfg_t *cfg)
 {
 	if (hb_disp_check_upscaling_range(cfg))
@@ -887,11 +888,18 @@ static int32_t hb_disp_check_upscaling_par(const upscaling_cfg_t *cfg)
 		return -HB_DISP_FAILED;
 	}
 
-	if ((cfg->tgt_width < cfg->src_width) ||
-	    (cfg->tgt_height < cfg->src_height)) {
+	if ((cfg->tgt_width < cfg->src_width) || (cfg->tgt_height < cfg->src_height)) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 		disp_err("Upscale tgt video size smaller than src size (%dx%d < %dx%d)\n", cfg->tgt_width, cfg->tgt_height,
+								cfg->src_width, cfg->src_height);
+		return -HB_DISP_FAILED;
+	}
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	if ((cfg->tgt_width % 2U) || (cfg->src_width % 2U) || (cfg->tgt_height %2U) || (cfg->src_height % 2U)) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+		disp_err("Upscale parameters is odd (%dx%d -> %dx%d)\n", cfg->tgt_width, cfg->tgt_height,
 								cfg->src_width, cfg->src_height);
 		return -HB_DISP_FAILED;
 	}
@@ -908,6 +916,7 @@ static int32_t hb_disp_check_upscaling_par(const upscaling_cfg_t *cfg)
 	return HB_DISP_SUCCESS;
 }
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_03
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 static int32_t hb_disp_check_channel_base_size(uint32_t chn, channel_base_cfg_t *cfg)
 {
 	if (cfg->width > MAX_FRAME_WIDTH || cfg->height > MAX_FRAME_HEIGHT) {
@@ -918,13 +927,6 @@ static int32_t hb_disp_check_channel_base_size(uint32_t chn, channel_base_cfg_t 
 		return -HB_DISP_FAILED;
 	}
 
-	if ((cfg->width * cfg->height) > MAX_FRAME_WH) {
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		disp_err("Layer%d frame size out of range (%d > %d\n", chn, cfg->width * cfg->height, MAX_FRAME_WH);
-		return -HB_DISP_FAILED;
-	}
-
 	if (cfg->xposition > MAX_OUTPUT_HEIGHT || cfg->yposition > MAX_OUTPUT_HEIGHT) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
@@ -932,10 +934,19 @@ static int32_t hb_disp_check_channel_base_size(uint32_t chn, channel_base_cfg_t 
 								 MAX_OUTPUT_HEIGHT, MAX_OUTPUT_HEIGHT);
 		return -HB_DISP_FAILED;
 	}
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	if ((cfg->width % 2U) || (cfg->height % 2U) || (cfg->xposition %2U) || (cfg->yposition % 2U)) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+		disp_err("Channerl%d base parameters is odd (%dx%d | %d,%d)\n", chn, cfg->width, cfg->height,
+								cfg->xposition, cfg->yposition);
+		return -HB_DISP_FAILED;
+	}
 
 	return HB_DISP_SUCCESS;
 }
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_03
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 static int32_t hb_disp_check_channel_crop_size(uint32_t chn, channel_base_cfg_t *cfg)
 {
 	if (cfg->crop_width > MAX_INPUT_WIDTH || cfg->crop_height > MAX_INPUT_HEIGHT ) {
@@ -966,6 +977,15 @@ static int32_t hb_disp_check_channel_crop_size(uint32_t chn, channel_base_cfg_t 
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 		disp_err("Layer%d crop region out of input range (crop_h + crop_x > input_w) => (%d > %d)\n",
 					chn, cfg->crop_height + cfg->crop_y, cfg->height);
+		return -HB_DISP_FAILED;
+	}
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	if ((cfg->crop_width % 2U) || (cfg->crop_height % 2U) ||
+	    (cfg->crop_x %2U) || (cfg->crop_y % 2U)) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+		disp_err("Channerl%d crop parameters is odd (%dx%d | %d,%d)\n", chn, cfg->crop_width, cfg->crop_height,
+								cfg->crop_x, cfg->crop_y);
 		return -HB_DISP_FAILED;
 	}
 
@@ -1086,6 +1106,16 @@ static uint32_t hbmem_format_to_bpp(int32_t format)
 		case (int32_t)MEM_PIX_FMT_RAW8:
 			bpp = 8U;
 			break;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+		case (int32_t)MEM_PIX_FMT_NV12_10_8_8:
+		case (int32_t)MEM_PIX_FMT_NV12_12_8_8:
+			bpp = 20U;
+			break;
+		case (int32_t)MEM_PIX_FMT_NV16_10_8_8:
+		case (int32_t)MEM_PIX_FMT_NV16_12_8_8:
+			bpp = 24U;
+			break;
+#endif
 		default:
 			bpp = 0U;
 			break;
@@ -1123,7 +1153,14 @@ static int32_t hbmem_format_for_layer_check(uint32_t format, uint32_t layer)
 			is_rgb = -HB_DISP_FAILED;
 			break;
 	}
-
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if (is_rgb == 1) {
+		ret = -HB_DISP_FAILED;
+	}
+	if (is_rgb == 0 && (layer == (uint32_t)IDU_ICHN1)) {
+		ret = HB_DISP_SUCCESS;
+	}
+#else
 	if (is_rgb == 1 && (layer == (uint32_t)IDU_ICHN3 || layer == (uint32_t)IDU_ICHN4)) {
 		ret = HB_DISP_SUCCESS;
 	}
@@ -1132,6 +1169,7 @@ static int32_t hbmem_format_for_layer_check(uint32_t format, uint32_t layer)
 	 (layer == (uint32_t)IDU_ICHN1 || layer == (uint32_t)IDU_ICHN2 || layer == (uint32_t)IDU_ICHN5 || layer == (uint32_t)IDU_ICHN6)) {
 		ret = HB_DISP_SUCCESS;
 	}
+#endif
 
 	return ret;
 }
@@ -1140,7 +1178,9 @@ static int32_t hbmem_format_for_layer_check(uint32_t format, uint32_t layer)
 static int32_t hb_disp_init_dev(uint32_t disp_id, disp_cfg_t *disp_cfg)
 {
 	int32_t ret;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	hbn_buf_alloc_attr_t alloc_attr;
+#endif
 	vnode_entity_t *vnode = NULL;
 
 	/* init disp config, Only assign struct when different */
@@ -1148,7 +1188,8 @@ static int32_t hb_disp_init_dev(uint32_t disp_id, disp_cfg_t *disp_cfg)
 		disp_handle[disp_id]->disp_cfg = *disp_cfg;
 	}
 
-	ret = hbn_vflow_create_pipeline(&disp_handle[disp_id]->idu_vflow_fd, disp_id + IDU_PIPELINE_OFFSET);
+	disp_handle[disp_id]->idu_vflow_fd = IDU_PIPELINE_MAGIC_NUM;
+	ret = hbn_vflow_create(&disp_handle[disp_id]->idu_vflow_fd);
 	if (HBN_STATUS_SUCESS != ret) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
@@ -1162,7 +1203,7 @@ static int32_t hb_disp_init_dev(uint32_t disp_id, disp_cfg_t *disp_cfg)
 	if (HBN_STATUS_SUCESS != ret) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		disp_err("[idu%d] Filed to open flow%d vnode(ret = %d)", disp_id, 0, ret);
+		disp_err("[idu%d] Failed to open flow%d vnode(ret = %d)", disp_id, 0, ret);
 		hbn_vflow_destroy(disp_handle[disp_id]->idu_vflow_fd);
 		uninit_dev(disp_id);
 		return -HB_DISP_OPEN_DEVICE_FAIL;
@@ -1173,7 +1214,7 @@ static int32_t hb_disp_init_dev(uint32_t disp_id, disp_cfg_t *disp_cfg)
 	if (HBN_STATUS_SUCESS != ret) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		disp_err("[idu%d] Filed to add vnode to vflow %ld (ret = %d)", disp_id, disp_handle[disp_id]->idu_vflow_fd,
+		disp_err("[idu%d] Failed to add vnode to vflow %ld (ret = %d)", disp_id, disp_handle[disp_id]->idu_vflow_fd,
 			 ret);
 		hbn_vnode_close(disp_handle[disp_id]->idu_vnode_fd);
 		hbn_vflow_destroy(disp_handle[disp_id]->idu_vflow_fd);
@@ -1185,7 +1226,7 @@ static int32_t hb_disp_init_dev(uint32_t disp_id, disp_cfg_t *disp_cfg)
 	if (vnode == NULL) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		disp_err("[idu%d] Filed to get vnode entity", disp_id);
+		disp_err("[idu%d] Failed to get vnode entity", disp_id);
 
 		return -HB_DISP_OPEN_DEVICE_FAIL;
 	}
@@ -1196,7 +1237,7 @@ static int32_t hb_disp_init_dev(uint32_t disp_id, disp_cfg_t *disp_cfg)
 	if (ret < 0) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		disp_err("[idu%d] Filed to set vnode attr(ret = %d)", disp_id, ret);
+		disp_err("[idu%d] Failed to set vnode attr(ret = %d)", disp_id, ret);
 		hbn_vflow_destroy(disp_handle[disp_id]->idu_vflow_fd);
 		uninit_dev(disp_id);
 		return ret;
@@ -1237,8 +1278,8 @@ static int32_t hb_disp_init_dev(uint32_t disp_id, disp_cfg_t *disp_cfg)
 		uninit_dev(disp_id);
 		return -HB_DISP_SET_OUT_CFG_FAIL;
 	}
-	//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
-	if (disp_handle[disp_id]->disp_cfg.board_info.type == SERDES || disp_handle[disp_id]->disp_cfg.board_info.type == DSI2HDMI) {
+
+	if (disp_handle[disp_id]->disp_cfg.board_info.type == SERDES) {
 		ret = hbn_disp_board_init(&disp_handle[disp_id]->disp_cfg.board_info);
 		if (ret) {
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -1254,7 +1295,12 @@ static int32_t hb_disp_init_dev(uint32_t disp_id, disp_cfg_t *disp_cfg)
 			disp_err("[idu%d] Failed to init serdes (ret = %d)\n", disp_cfg->disp_id, ret);
 			return -HB_DISP_FAILED;
 		}
+	} else {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+		disp_dbg("[idu%d] init hdmi board\n", disp_id);
 	}
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	if (disp_handle[disp_id]->disp_cfg.output_cfg.wb_cfg.enable) {
 		ret = hbn_vnode_set_ochn_attr(
 		disp_handle[disp_id]->idu_vnode_fd,
@@ -1290,7 +1336,7 @@ static int32_t hb_disp_init_dev(uint32_t disp_id, disp_cfg_t *disp_cfg)
 			return -HB_DISP_SET_OUT_CFG_FAIL;
 		}
 	}
-
+#endif
 
 	ret = calculate_one_frame_time(disp_id);
 	if (ret != HB_DISP_SUCCESS) {
@@ -1509,6 +1555,11 @@ HB_API int32_t hb_disp_layer_on(uint32_t layer_number)
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 HB_API int32_t hb_disp_layer_on_id(uint32_t layer_number, uint32_t disp_id)
 {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	disp_dbg("Unsupport dynamic layer on\n");
+#else
 	int32_t			  ret;
 	struct disp_dynamic_cfg_s disp_attr_ex = { 0 };
 	uint32_t ichn_id = layer_number;
@@ -1545,7 +1596,7 @@ HB_API int32_t hb_disp_layer_on_id(uint32_t layer_number, uint32_t disp_id)
 	disp_dbg("[idu%d] Layer%d is on!\n", disp_id, layer_number);
 
 	disp_handle[disp_id]->disp_cfg.channel_base_cfg[layer_number].enable = 1;
-
+#endif
 	return HB_DISP_SUCCESS;
 }
 
@@ -1563,6 +1614,11 @@ HB_API int32_t hb_disp_layer_off(uint32_t layer_number)
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 HB_API int32_t hb_disp_layer_off_id(uint32_t layer_number, uint32_t disp_id)
 {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	disp_dbg("Unsupport dynamic layer off\n");
+#else
 	int32_t			  ret;
 	struct disp_dynamic_cfg_s disp_attr_ex = { 0 };
 	uint32_t ichn_id = layer_number;
@@ -1599,7 +1655,7 @@ HB_API int32_t hb_disp_layer_off_id(uint32_t layer_number, uint32_t disp_id)
 	disp_dbg("[idu%d] Layer%d is off!\n", disp_id, layer_number);
 
 	disp_handle[disp_id]->disp_cfg.channel_base_cfg[layer_number].enable = 0;
-
+#endif
 	return HB_DISP_SUCCESS;
 }
 
@@ -1684,8 +1740,7 @@ HB_API int32_t hb_disp_set_video_bufaddr_id(uint32_t disp_id, uint32_t layer_no,
 	if (HBN_STATUS_SUCESS != ret) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		disp_err("[idu%d] Failed to send frame%d ion_id%d to layer%d\n", disp_id, buf_index, v_frame.buffer.share_id[0], disp_id,
-			 layer_no);
+		disp_err("[idu%d] Failed to send frame%d ion_id%d to layer%d\n", disp_id, buf_index, v_frame.buffer.share_id[0], layer_no);
 		return -HB_DISP_SET_DISP_ADDR_FAIL;
 	}
 	disp_handle[disp_id]->src_index[layer_no] = buf_index + 1U;
@@ -1712,6 +1767,11 @@ HB_API int32_t hb_disp_set_layer_cfg_id(uint32_t layer_no, uint32_t width,
 					uint32_t height, uint32_t x_pos,
 					uint32_t y_pos, uint32_t disp_id)
 {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	disp_dbg("Unsupport dynamic set layer cfg\n");
+#else
 	int32_t			   ret;
 	struct disp_dynamic_cfg_s  disp_attr_ex = { 0 };
 	struct channel_base_cfg_s *chn_cfg;
@@ -1762,7 +1822,7 @@ HB_API int32_t hb_disp_set_layer_cfg_id(uint32_t layer_no, uint32_t width,
 	chn_cfg->height = height;
 	chn_cfg->xposition = x_pos;
 	chn_cfg->yposition = y_pos;
-
+#endif
 	return HB_DISP_SUCCESS;
 }
 
@@ -1810,7 +1870,9 @@ HB_API int32_t hb_disp_set_timing_id(struct disp_timing_s *user_timing,
 	disp_attr_ex.timing_cfg = *user_timing;
 	ext_ctrl.id = (uint32_t)DISPLAY_EXT_SET_TIMING_CFG;
 	ext_ctrl.arg = &disp_attr_ex;
+#ifdef __QNX__
 	ext_ctrl.data_size = (int32_t)sizeof(struct disp_dynamic_cfg_s);
+#endif
 	ret = hbn_vnode_set_ctrl(disp_handle[disp_id]->idu_vnode_fd, &ext_ctrl);
 	if (ret != HB_DISP_SUCCESS) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -1837,6 +1899,11 @@ HB_API int32_t hb_disp_get_gamma_cfg(float32_t *gamma_val)
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 HB_API int32_t hb_disp_get_gamma_cfg_id(float32_t *gamma_val, uint32_t disp_id)
 {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	disp_dbg("Unsupport gamma cfg\n");
+#else
 	int32_t ret = 0;
 
 	ret = hb_disp_precheck_common(disp_id);
@@ -1856,7 +1923,7 @@ HB_API int32_t hb_disp_get_gamma_cfg_id(float32_t *gamma_val, uint32_t disp_id)
 
 	*gamma_val =
 		disp_handle[disp_id]->disp_cfg.output_cfg.ppcon2.gamma_value;
-
+#endif
 	return HB_DISP_SUCCESS;
 }
 
@@ -1874,6 +1941,12 @@ HB_API int32_t hb_disp_set_gamma_cfg(float32_t gamma_user)
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_03
 HB_API int32_t hb_disp_set_gamma_cfg_id(float32_t gamma_user, uint32_t disp_id)
 {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	int32_t ret = 0;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	disp_dbg("Unsupport gamma cfg\n");
+#else
 	int32_t	     ret;
 	output_cfg_t cfg;
 	vpf_ext_ctrl_t ext_ctrl;
@@ -1913,7 +1986,9 @@ HB_API int32_t hb_disp_set_gamma_cfg_id(float32_t gamma_user, uint32_t disp_id)
 	cfg.ppcon2.gamma_value = gamma_user;
 	ext_ctrl.id = (uint32_t)DISPLAY_EXT_SET_GAMMA_CFG;
 	ext_ctrl.arg = &cfg;
+#ifdef __QNX__
 	ext_ctrl.data_size = (int32_t)sizeof(output_cfg_t);
+#endif
 	ret = hbn_vnode_set_ctrl(disp_handle[disp_id]->idu_vnode_fd, &ext_ctrl);
 	if (ret != HB_DISP_SUCCESS) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -1923,12 +1998,17 @@ HB_API int32_t hb_disp_set_gamma_cfg_id(float32_t gamma_user, uint32_t disp_id)
 
 	disp_handle[disp_id]->disp_cfg.output_cfg.ppcon1.gamma_en = 1;
 	disp_handle[disp_id]->disp_cfg.output_cfg.ppcon2.gamma_value = gamma_user;
-
+#endif
 	return ret;
 }
 // coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 HB_API int32_t hb_disp_set_output_dynamic_cfg_id(output_dynamic_cfg_t *dynamic_cfg, uint32_t disp_id)
 {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	disp_dbg("Unsupport dynamic output cfg\n");
+#else
 	int32_t ret;
 	vpf_ext_ctrl_t ext_ctrl;
 
@@ -1949,7 +2029,9 @@ HB_API int32_t hb_disp_set_output_dynamic_cfg_id(output_dynamic_cfg_t *dynamic_c
 
 	ext_ctrl.id = (uint32_t)DISPLAY_EXT_SET_OUTPUT_DYNAMIC_CFG;
 	ext_ctrl.arg = dynamic_cfg;
+#ifdef __QNX__
 	ext_ctrl.data_size = (int32_t)sizeof(output_dynamic_cfg_t);
+#endif
 	ret = hbn_vnode_set_ctrl(disp_handle[disp_id]->idu_vnode_fd, &ext_ctrl);
 	if (ret != HB_DISP_SUCCESS) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -1957,7 +2039,7 @@ HB_API int32_t hb_disp_set_output_dynamic_cfg_id(output_dynamic_cfg_t *dynamic_c
 		disp_err("[idu%d] Failed to config dynamic output (ret = %d)\n", disp_id, ret);
 		return -HB_DISP_SET_OUT_CFG_FAIL;
 	}
-
+#endif
 	return HB_DISP_SUCCESS;
 }
 
@@ -2051,8 +2133,9 @@ HB_API int32_t hb_disp_set_output_cfg_id(output_cfg_t *cfg, uint32_t disp_id)
 	disp_attr_ex.output_cfg = *cfg;
 	ext_ctrl.id = (uint32_t)DISPLAY_EXT_SET_OUTPUT_CFG;
 	ext_ctrl.arg = &disp_attr_ex;
+#ifdef __QNX__
 	ext_ctrl.data_size = (int32_t)sizeof(struct disp_dynamic_cfg_s);
-
+#endif
 	ret = hbn_vnode_set_ctrl(disp_handle[disp_id]->idu_vnode_fd, &ext_ctrl);
 	if (ret != HB_DISP_SUCCESS) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -2082,6 +2165,11 @@ HB_API int32_t hb_disp_get_upscaling_cfg(upscaling_cfg_t *cfg) //TODO:scale cfg
 HB_API int32_t hb_disp_get_upscaling_cfg_id(upscaling_cfg_t *cfg,
 					    uint32_t	     disp_id)
 {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	disp_dbg("Unsupport upscale cfg\n");
+#else
 	struct disp_dynamic_cfg_s disp_attr_ex = { 0 };
 	int32_t ret = 0;
 
@@ -2112,7 +2200,7 @@ HB_API int32_t hb_disp_get_upscaling_cfg_id(upscaling_cfg_t *cfg,
 	(void)memcpy((void *)cfg,
 		     (const void *)&disp_attr_ex.upscale_cfg,
 		     sizeof(upscaling_cfg_t));
-
+#endif
 	return HB_DISP_SUCCESS;
 }
 
@@ -2132,6 +2220,11 @@ HB_API int32_t hb_disp_set_upscaling_cfg(const upscaling_cfg_t *cfg)
 HB_API int32_t hb_disp_set_upscaling_cfg_id(const upscaling_cfg_t *cfg,
 					    uint32_t		   disp_id)
 {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	disp_dbg("Unsupport upscale cfg\n");
+#else
 	int32_t			  ret;
 	struct disp_dynamic_cfg_s disp_attr_ex = { 0 };
 	struct channel_base_cfg_s *chn_cfg;
@@ -2186,7 +2279,7 @@ HB_API int32_t hb_disp_set_upscaling_cfg_id(const upscaling_cfg_t *cfg,
 	chn_cfg->crop_width = cfg->src_width;
 	chn_cfg->crop_height = cfg->src_height;
 #endif
-
+#endif
 	return HB_DISP_SUCCESS;
 }
 
@@ -2251,6 +2344,11 @@ HB_API int32_t hb_disp_set_channel_cfg(uint32_t chn, channel_base_cfg_t *cfg)
 HB_API int32_t hb_disp_set_channel_cfg_id(uint32_t chn, channel_base_cfg_t *cfg,
 					  uint32_t disp_id)
 {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	disp_dbg("Unsupport dyname set channel cfg\n");
+#else
 	int32_t			  ret;
 	struct disp_dynamic_cfg_s disp_attr_ex = { 0 };
 
@@ -2298,7 +2396,7 @@ HB_API int32_t hb_disp_set_channel_cfg_id(uint32_t chn, channel_base_cfg_t *cfg,
 	(void)memcpy(&disp_handle[disp_id]->disp_cfg.channel_base_cfg[chn],
 		     cfg, sizeof(channel_base_cfg_t));
 	disp_handle[disp_id]->disp_cfg.channel_base_cfg[chn].channel = chn;
-
+#endif
 	return HB_DISP_SUCCESS;
 }
 
@@ -2321,6 +2419,12 @@ HB_API int32_t hb_disp_out_upscale_id(uint32_t src_w, uint32_t src_h,
 				      uint32_t tag_w, uint32_t tag_h,
 				      uint32_t disp_id)
 {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	int32_t ret = 0;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	disp_dbg("Unsupport upscale cfg\n");
+#else
 	int32_t			  ret, i;
 	struct disp_dynamic_cfg_s disp_attr_ex = { 0 };
 	struct channel_base_cfg_s *chn_cfg;
@@ -2368,9 +2472,11 @@ HB_API int32_t hb_disp_out_upscale_id(uint32_t src_w, uint32_t src_h,
 	disp_attr_ex.disp_id = disp_id;
 	disp_attr_ex.type = DISP_DYNAMIC_UPSCALE;
 	for (i = 0; i < (int32_t)IDU_ICHN_NUM; i++) {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		if (i == (int32_t)IDU_ICHN3 || i == (int32_t)IDU_ICHN4) { // skip rgb channel
 			continue;
 		}
+#endif
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		ret = hb_disp_get_channel_cfg_id(i, &chn_check_cfg, disp_id);
 		if (ret) {
@@ -2405,16 +2511,18 @@ HB_API int32_t hb_disp_out_upscale_id(uint32_t src_w, uint32_t src_h,
 	}
 
 	for (i = 0; i < (int32_t)IDU_ICHN_NUM; i++) {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		if (i == (int32_t)IDU_ICHN3 || i == (int32_t)IDU_ICHN4) { // skip rgb channel
 			continue;
 		}
+#endif
 		chn_cfg = &disp_handle[disp_id]->disp_cfg.channel_base_cfg[i];
 		chn_cfg->crop_width = src_w;
 		chn_cfg->crop_height = src_h;
 		chn_cfg->dst_width = tag_w;
 		chn_cfg->dst_height = tag_h;
 	}
-
+#endif
 	return ret;
 }
 
@@ -2443,8 +2551,9 @@ HB_API int32_t hb_disp_get_disp_done_sync_id(uint32_t disp_id, uint64_t rel_seq)
 
 	ext_ctrl.id = (uint32_t)DISPLAY_EXT_GET_WAIT_VSYNC;
 	ext_ctrl.arg = (void *)&rel_seq;
+#ifdef __QNX__
 	ext_ctrl.data_size = (int32_t)sizeof(rel_seq);
-
+#endif
 	ret = hbn_vnode_get_ctrl(disp_handle[disp_id]->idu_vnode_fd, &ext_ctrl);
 	if (0 != ret) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -2473,8 +2582,9 @@ HB_API int32_t hb_disp_get_display_done_id(uint32_t disp_id)
 
 	ext_ctrl.id = (uint32_t)DISPLAY_EXT_GET_DONE_FLAG;
 	ext_ctrl.arg = (void *)&disp_done;
+#ifdef __QNX__
 	ext_ctrl.data_size = (int32_t)sizeof(disp_done);
-
+#endif
 	ret = hbn_vnode_get_ctrl(disp_handle[disp_id]->idu_vnode_fd, &ext_ctrl);
 	if (0 != ret) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -2487,10 +2597,15 @@ HB_API int32_t hb_disp_get_display_done_id(uint32_t disp_id)
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_02
 HB_API int32_t hb_disp_get_capture_buf_id(uint32_t disp_id, uint32_t timeout, struct hb_mem_graphic_buf_t *out_buf)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	int32_t ret;
 	uint32_t i;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	uint32_t k;
+#endif
 
 	ret = hb_disp_precheck_common(disp_id);
 	if (ret) {
@@ -2531,14 +2646,27 @@ HB_API int32_t hb_disp_get_capture_buf_id(uint32_t disp_id, uint32_t timeout, st
 	}
 
 	disp_handle[disp_id]->cap_index |= (uint32_t)1U << i;
-	memcpy(out_buf, &disp_handle[disp_id]->capture_imgs[i].buffer, sizeof(struct hb_mem_graphic_buf_t));
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	for (k = 0; k < disp_handle[disp_id]->capture_imgs[i].buffer.plane_cnt; k++) {
+		if (disp_handle[disp_id]->capture_imgs[i].buffer.size[k] != 0u) {
+			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+			hb_mem_invalidate_buf_with_vaddr((uint64_t)disp_handle[disp_id]->capture_imgs[i].buffer.virt_addr[k],
+				 disp_handle[disp_id]->capture_imgs[i].buffer.size[k]);
+		}
+	}
+#endif
+
+	memcpy(out_buf, &disp_handle[disp_id]->capture_imgs[i].buffer, sizeof(struct hb_mem_graphic_buf_t));
+#endif
 	return 0;
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 HB_API int32_t hb_disp_release_capture_buf_id(uint32_t disp_id, struct hb_mem_graphic_buf_t *out_buf)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	int32_t ret;
 	uint32_t i, j, match;
 	struct hbn_vnode_image_s *img;
@@ -2592,13 +2720,13 @@ HB_API int32_t hb_disp_release_capture_buf_id(uint32_t disp_id, struct hb_mem_gr
 		return -HB_DISP_PUT_FRAME_FAIL;
 	}
 	disp_handle[disp_id]->cap_index &= ~((uint32_t)1U << i);
-
-	return ret;
+#endif
+	return 0;
 }
 // coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_disp_get_video_display_done(uint32_t layer)
 {
-	return hb_disp_get_video_display_done_id(layer, 0);;
+	return hb_disp_get_video_display_done_id(layer, 0);
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
@@ -2611,7 +2739,7 @@ HB_API int32_t hb_disp_get_video_display_done_id(uint32_t layer, uint32_t idu_id
 		return -HB_DISP_INVALID_CHN_NO;
 	}
 
-	return hb_disp_get_display_done_id(idu_id);;
+	return hb_disp_get_display_done_id(idu_id);
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
@@ -2721,13 +2849,13 @@ HB_API int32_t hb_disp_check_video_bufaddr_valid_id(size_t   graphic_size,
 	if (channel_buf_size > graphic_size) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		disp_err("[idu%d] Graphic is unmatch with display layer-%d (%lld > %lld)\n", disp_id, disp_layer_no, channel_buf_size, graphic_size);
+		disp_err("[idu%d] Graphic is unmatch with display layer (%lld < %lld)\n", disp_id, graphic_size, channel_buf_size);
 		return -HB_DISP_CHN_SIZE_LARGE_THAN_IMAGE_SIZE;
 	}
 	if (channel_buf_size < graphic_size) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		disp_err("[idu%d] Graphic is larger than display channel (%lld < %lld)\n", disp_id, channel_buf_size, graphic_size);
+		disp_err("[idu%d] Graphic is larger than display channel (%lld > %lld)\n", disp_id, graphic_size, channel_buf_size);
 		return -HB_DISP_CHN_SIZE_SMALL_THAN_IMAGE_SIZE;
 	}
 
@@ -2749,8 +2877,9 @@ HB_API int32_t hb_disp_set_disp_oneshot_trigger_id(uint32_t disp_id)
 	}
 
 	ext_ctrl.id = (uint32_t)DISPLAY_EXT_SET_ONESHOT_TRIG;
+#ifdef __QNX__
 	ext_ctrl.data_size = 0;
-
+#endif
 	ret = hbn_vnode_set_ctrl(disp_handle[disp_id]->idu_vnode_fd, &ext_ctrl);
 	if (0 != ret) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -2764,6 +2893,11 @@ HB_API int32_t hb_disp_set_disp_oneshot_trigger_id(uint32_t disp_id)
 // coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 HB_API int32_t hb_disp_get_display_capture_crc_id(uint32_t disp_id, uint32_t *crc)
 {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+	disp_dbg("Unsupport capture crc\n");
+#else
 	int32_t ret;
 	vpf_ext_ctrl_t ext_ctrl;
 
@@ -2777,8 +2911,9 @@ HB_API int32_t hb_disp_get_display_capture_crc_id(uint32_t disp_id, uint32_t *cr
 
 	ext_ctrl.id = (uint32_t)DISPLAY_EXT_GET_CAPTURE_CRC;
 	ext_ctrl.arg = (void *)crc;
+#ifdef __QNX__
 	ext_ctrl.data_size = (int32_t)sizeof(crc);
-
+#endif
 	ret = hbn_vnode_get_ctrl(disp_handle[disp_id]->idu_vnode_fd, &ext_ctrl);
 	if (0 != ret) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -2790,6 +2925,6 @@ HB_API int32_t hb_disp_get_display_capture_crc_id(uint32_t disp_id, uint32_t *cr
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 	disp_dbg("[idu%d] get crc  0x%x\n", disp_id, *crc);
-
+#endif
 	return 0;
 }

@@ -75,16 +75,6 @@ int32_t hb_platform_init(void)
 	int32_t ret = 0;
 	uint32_t i = 0U;
 
-	config_reg_mpu_region_attr();
-
-	xos_set_clock_freq(DSP_FREQ);
-
-	(void)init_subsys_time();
-
-#ifdef CONFIG_UART_INIT_BY_VDSP
-	uart_init();
-#endif
-	mbox_log_disable();
 	ret = hb_hwspinlock_init();
 	if (ret < 0) {
 		DSP_ERR("hb_hwspinlock_init fail.\n");
@@ -304,7 +294,7 @@ static int32_t cycle_check(void * arg, int32_t unused)
 		ps= xos_disable_interrupts();
 		DSP_INFO("\nDSP%d Status----------\n", xthal_get_prid());
 		hb_xos_display_threads(NULL, &hb_xos_tiny_printf);
-		if (XOS_ERR_INVALID_PARAMETER == xos_get_cpu_load(stats, &count, 1)) {
+		if (XOS_ERR_INVALID_PARAMETER == xos_get_cpu_load(stats, &count, 0)) {
 			DSP_ERR("xos_get_cpu_load fail due to invalid paramerter\n");
 			break;
 		}
@@ -513,13 +503,15 @@ static int32_t dsp_wdt_off(char *recvbuf)
 	return ret;
 }
 
-static uint32_t get_sys_loading()
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+uint32_t get_sys_loading()
 {
 	uint32_t ret = 0;
 	const int32_t countMax = 32;
 	int32_t count = countMax;
 	XosThreadStats stats[countMax];
-	if (XOS_ERR_INVALID_PARAMETER == xos_get_cpu_load(stats, &count, 1)) {
+	if (XOS_ERR_INVALID_PARAMETER == xos_get_cpu_load(stats, &count, 0)) {
 		DSP_WARN("xos_get_cpu_load fail due to invalid paramerter\n");
 		return 0;
 	}
@@ -658,6 +650,13 @@ static int32_t dsp_shell_wwdt_inject(struct devcontrol_cxt *cxt, const char *cmd
 	return 0;
 }
 
+static int32_t dsp_shell_status_get(struct devcontrol_cxt *cxt, const char *cmd)
+{
+	char buf[4] = {};
+	(void)snprintf(buf, sizeof(buf), "%d", hb_is_thread_stop() != 1);
+	return hb_rpmsg_send(cxt->handle, buf, sizeof(buf));
+}
+
 #define DSP_SHELL_PROMPT "$"
 static int32_t dsp_shell(struct devcontrol_cxt *cxt)
 {
@@ -667,6 +666,7 @@ static int32_t dsp_shell(struct devcontrol_cxt *cxt)
 		const char *cmd;
 		int32_t (*cmd_func)(struct devcontrol_cxt *cxt, const char *cmd);
 	}cmd_table[] = {
+		{"status_get", dsp_shell_status_get},
 		{"loading", dsp_shell_loading},
 		{"heartbeat_enable_get", dsp_shell_heartbeat_enable_get},
 		{"heartbeat_enable_set", dsp_shell_heartbeat_enable_set},
@@ -737,17 +737,9 @@ int32_t dev_thread_func(void * arg, int32_t unused)
 
 	wait_link_up();
 
-#ifdef CONFIG_VDSP0
-	ret = hb_rpmsg_start_server("dcore0_device_op", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL,0, &handle);
+	ret = hb_rpmsg_start_server("dcore%d_device_op", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL,0, &handle);
 	if(ret != 0)
 		DSP_ERR("hb_rpmsg_start_server fail!,ret =%d\n",ret);
-#elif CONFIG_VDSP1
-	ret = hb_rpmsg_start_server("dcore1_device_op", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL,0, &handle);
-	if(ret != 0)
-		DSP_ERR("hb_rpmsg_start_server fail!,ret =%d\n",ret);
-	//DSP_INFO("register service dcore1_device_op OK,start send and recv\n");
-#else
-#endif
 
 	DSP_INFO("-----rpmsg start device server ok-----\n");
 
@@ -786,7 +778,7 @@ int32_t dev_thread_func(void * arg, int32_t unused)
 		}
 		struct devcontrol_cxt cxt = { handle, buffer_rev, };
 		result = exec_devcontrol(&cxt);
-		DSP_INFO("%s dev control result is %d\n", buffer_rev, result);
+		DSP_INFO("dev_ctrl:'%s' -> %d\n", buffer_rev, result);
 	}
 
 	return VDSP_ERR_FAULT;
@@ -820,6 +812,20 @@ int32_t devctl_start()
 void __memmap_init()
 {
 	(void)memcpy((void*)&boot_data, (const void*)&_logbuffer_start, sizeof(boot_data));
+}
+
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+void board_init(void)
+{
+	// Do not call C stdio related routines from this function.
+	config_reg_mpu_region_attr();
+	xos_set_clock_freq(DSP_FREQ);
+	(void)init_subsys_time();
+#ifdef CONFIG_UART_INIT_BY_VDSP
+	uart_init();
+#endif
+	mbox_log_disable();
 }
 
 // param1=val1 param2=val2 ...
@@ -869,6 +875,30 @@ static void loglevel_setup(char *str)
 	log_change_console_level(dsp_stoi(str));
 }
 __setup("loglevel=", loglevel_setup);
+
+static void uartlog_state_setup(char *str)
+{
+	hb_vdsp_get_log_attr()->uart.state = dsp_stoi(str);
+}
+__setup("uartlog.state=", uartlog_state_setup)
+
+static void uartlog_level_setup(char *str)
+{
+	hb_vdsp_get_log_attr()->uart.level = dsp_stoi(str);
+}
+__setup("uartlog.level=", uartlog_level_setup)
+
+static void shmlog_state_setup(char *str)
+{
+	hb_vdsp_get_log_attr()->shm.state = dsp_stoi(str);
+}
+__setup("shmlog.state=", shmlog_state_setup)
+
+static void shmlog_level_setup(char *str)
+{
+	hb_vdsp_get_log_attr()->shm.level = dsp_stoi(str);
+}
+__setup("shmlog.level=", shmlog_level_setup)
 
 static void boottime_setup(char *str)
 {

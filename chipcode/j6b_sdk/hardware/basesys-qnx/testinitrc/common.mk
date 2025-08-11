@@ -9,7 +9,7 @@ LIBS+=drvr of miscfs qh slog2 secpol fusa-driver
 NAME=testinitrc
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
-CCFLAGS = -g -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"initrc\""
+CCFLAGS += -g -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"initrc\""
 
 #include $(PROJECT_ROOT)/pinfo.mk
 

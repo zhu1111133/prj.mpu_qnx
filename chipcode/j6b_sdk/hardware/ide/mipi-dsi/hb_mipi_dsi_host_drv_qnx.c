@@ -1,3 +1,8 @@
+/***
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2019-2025, Horizon Robotics Co., Ltd.
+ *                   All rights reserved.
+ ***/
 #include "stdint.h"
 #ifdef DEBUG_ONLY
 uint32_t mipi_dsi_host_nocheck = 1;

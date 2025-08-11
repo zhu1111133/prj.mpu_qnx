@@ -8,6 +8,7 @@
 
 #include "vpf_inter_data_info.h"
 #include "gdc_vnode.h"
+#include "vpf_error.h"
 #include "vpf_ioctl.h"
 #include "vpf_log.h"
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
@@ -131,15 +132,24 @@ int32_t gdc_vnode_close(vnode_entity_t *vnode)
  */
 osal_static int32_t gdc_config_trans_setting(gdc_cfg_t *gdc_cfg, gdc_settings_t *gdc_setting)
 {
+	uint32_t multiplier = 1u;
+	uint8_t divisor = 0;
+
+	if (gdc_cfg->format == GDC_SIGIB_Y10_UV88_FORMAT || gdc_cfg->format == GDC_SIGIB_Y12_UV88_FORMAT) {
+		multiplier = 2u;
+		divisor = 1u;
+	}
+
 	memset(gdc_setting, 0, sizeof(gdc_settings_t));
 	gdc_setting->gdc_config.input_height = gdc_cfg->input_height;
 	gdc_setting->gdc_config.input_width = gdc_cfg->input_width;
-	gdc_setting->gdc_config.input_stride = ALIGN_UP(gdc_cfg->input_width, 16u);
+	gdc_setting->gdc_config.input_stride = ALIGN_UP(gdc_cfg->input_width * multiplier, 16u);
 	gdc_setting->gdc_config.total_planes = 2;
 	gdc_setting->gdc_config.output_height = gdc_cfg->output_height;
 	gdc_setting->gdc_config.output_width = gdc_cfg->output_width;
-	gdc_setting->gdc_config.output_stride = ALIGN_UP(gdc_cfg->output_width, 16u);
-	gdc_setting->gdc_config.sequential_mode = 0;
+	gdc_setting->gdc_config.output_stride = ALIGN_UP(gdc_cfg->output_width * multiplier, 16u);
+	gdc_setting->gdc_config.div_width = divisor;
+	gdc_setting->gdc_config.sequential_mode = (uint8_t)gdc_cfg->format;
 	gdc_setting->magicNumber = MAGIC_NUMBER;
 
 	vpf_log("--- done --- \n");
@@ -171,15 +181,26 @@ hbn_vnode_handle_t gdc_vnode_init(void *gdc)
 	gdc_settings_t gdc_setting;
 	hbn_vnode_handle_t vnode_magic_id;
 	hbn_buf_alloc_attr_t alloc_attr;
+	vnode_entity_t *vnode;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5.04
 	gdc_cfg = (gdc_cfg_t *) gdc;
 	gdc_config_trans_setting(gdc_cfg, &gdc_setting);
 
-	ret = hbn_vnode_open(HB_GDC, 0, AUTO_ALLOC_ID, &vnode_magic_id);
+	ret = hbn_vnode_open(HB_GDC, gdc_cfg->hw_id, AUTO_ALLOC_ID, &vnode_magic_id);
 	if (ret < 0) {
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
 		goto err;
 	}
+
+	vnode = magic_fd_trans_vnode(vnode_magic_id);
+	if (vnode == NULL) {
+		ret = -HBN_STATUS_INVALID_NODE;
+		vpf_err("vnode is null %s %s\n", vpf_err_type(ret), vpf_err_info(ret));
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
+		goto err;
+	}
+
+	vnode->time_out = gdc_cfg->time_out;
 
 	ret = hbn_vnode_set_attr(vnode_magic_id, &gdc_setting);
 	if (ret < 0) {

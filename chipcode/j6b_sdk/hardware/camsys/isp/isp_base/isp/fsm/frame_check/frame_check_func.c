@@ -318,10 +318,16 @@ void frame_check_config(frame_check_fsm_ptr_t p_fsm)
 			break;
 
 		case 2:
-			if (acamera_isp_ctx_ptr->hw_id == ISP0_HW_ID)
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+			acamera_isp_frame_check_isp_out_2_active_width_write(acamera_isp_ctx_ptr->settings.isp_base, plane_cfg->width);
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+			acamera_isp_frame_check_isp_out_2_active_width_write(acamera_isp_ctx_ptr->settings.isp_base, plane_cfg->width * 2);
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIE)
+			if (acamera_isp_ctx_ptr->hw_id == ISP_HW0)
 				acamera_isp_frame_check_isp_out_2_active_width_write(acamera_isp_ctx_ptr->settings.isp_base, plane_cfg->width * 2);
 			else
 				acamera_isp_frame_check_isp_out_2_active_width_write(acamera_isp_ctx_ptr->settings.isp_base, plane_cfg->width);
+#endif
 			acamera_isp_frame_check_isp_out_2_active_height_write(acamera_isp_ctx_ptr->settings.isp_base, plane_cfg->height);
 			acamera_isp_frame_check_isp_out_2_hblank_max_write(acamera_isp_ctx_ptr->settings.isp_base, ISP_HBLANK_MAX_DEFAULT);
 			break;

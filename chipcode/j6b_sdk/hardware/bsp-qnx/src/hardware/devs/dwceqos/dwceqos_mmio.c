@@ -43,10 +43,17 @@
 #include <dev/mii/miivar.h>
 #include <dev/mii/mii_fdt.h>
 #include <qnx/qnx_modload.h>
+#include <qnx/qnx_smmu.h>
 
 #include <dev/ofw/ofw_bus.h>
 #include <dev/ofw/ofw_bus_subr.h>
+#include <dev/ofw/openfirm.h>
+
 #include "dwceqos.h"
+#include "dwceqos_if.h"
+//#include "imx_ccm.h"
+#include "mdio_if.h"
+#include "miibus_if.h"
 
 extern int iolevel;
 extern int g_disable_iolevel_check;
@@ -63,7 +70,7 @@ static struct ofw_compat_data compat_data[] = {
 
 /* used by aarch64 bus Alloc Resources */
 struct resource_spec dwceqos_spec[] = {
-	{ SYS_RES_MEMORY,	0,	RF_ACTIVE },
+	{ SYS_RES_MEMORY,	0,	RF_ACTIVE | RF_SHAREABLE },
 	RESOURCE_SPEC_END
 };
 struct resource_spec dwceqos_irq_spec[] = {
@@ -72,8 +79,8 @@ struct resource_spec dwceqos_irq_spec[] = {
 	RESOURCE_SPEC_END
 };
 
-int
-dwceqos_probe(device_t dev)
+static int
+dwceqos_mmio_probe(device_t dev)
 {
 	if (!ofw_bus_status_okay(dev)) {
 		return (ENXIO);
@@ -87,8 +94,8 @@ dwceqos_probe(device_t dev)
 	return (BUS_PROBE_DEFAULT);
 }
 
-void
-dwceqos_set_device_type(device_t dev)
+static void
+dwceqos_mmio_set_device_type(device_t dev)
 {
 	struct dwceqos_softc *sc;
 	phandle_t root;
@@ -130,15 +137,18 @@ dwceqos_set_device_type(device_t dev)
 	}
 }
 
-int
-dwceqos_get_phyinfo(struct dwceqos_softc *sc)
+static int
+dwceqos_mmio_get_phyinfo(device_t dev)
 {
 	phandle_t node;
 	phandle_t child_node;
+	struct dwceqos_softc *sc;
 
 	/* 1000baseT as default. */
 	int  speed = 1000;
 	int  duplex = 0;
+
+	sc = device_get_softc(dev);
 
 	node = ofw_bus_get_node(sc->dev);
 	if (node == -1) {
@@ -170,15 +180,19 @@ dwceqos_get_phyinfo(struct dwceqos_softc *sc)
 		if (OF_hasprop(child_node, "full-duplex")) {
 			duplex = 1;
 		}
-		device_printf(sc->dev, "fixed link Speed %d %s\n",
-		    speed, duplex == 1? "Full duplex" : "Half duplex");
+		DEVPRINTF(sc->dev, "fixed link Speed %d %s, phy_mode:%d \n",
+		    speed, duplex == 1? "Full duplex" : "Half duplex",
+		    sc->phy_mode);
 	}
-
-	DEVPRINTF(sc->dev, "get_phyinfo - phy_mode:%d phynum:%d\n",
-	    sc->phy_mode, sc->phynum);
 
 	sc->media_rate = speed;
 	sc->duplex = duplex;
+
+	if (ofw_bus_is_compatible(sc->dev, "nxp,imx93-dwmac-eqos")) {
+		sc->mac_rgmii_txclk_supports_auto_adj = TRUE;
+	} else {
+		sc->mac_rgmii_txclk_supports_auto_adj = FALSE;
+	}
 
 	return 0;
 }
@@ -243,7 +257,7 @@ dwceqos_set_s32g_mux(device_t dev, uint32_t divider)
 		mux_reg = CGM6_MUX_1_DC_0;
 		break;
 	default:
-		device_printf(dev, "device_type not handled in %s [%d]\n", 
+		device_printf(dev, "device_type not handled in %s [%d]\n",
 		    __func__, sc->device_type);
 		return;
 	}
@@ -265,7 +279,7 @@ fail:
 /*
  * Called from _attach for S32G
  */
-void
+static void
 dwceqos_set_s32g_clk_div(device_t dev, unsigned long dclk)
 {
 	struct dwceqos_softc *sc;
@@ -281,7 +295,7 @@ dwceqos_set_s32g_clk_div(device_t dev, unsigned long dclk)
 
 	if (sc->device_type == DEVICE_TYPE_S32G3) {
 		if ((g_disable_iolevel_check == 0) && (iolevel < 2)) {
-			device_printf(sc->dev, 
+			device_printf(sc->dev,
 			    "iolevel is insufficient to set clock mux [%d]\n",
 			    iolevel);
 			return;
@@ -320,13 +334,14 @@ fail:
  * PLL _READ_ handling functions for S32G clock
  * Called from _attach for S32G
  */
-void
+static unsigned long
 dwceqos_read_s32g_clock_from_pll(device_t dev)
 {
 	struct dwceqos_softc *sc;
 	uintptr_t pll_base;
 	uint32_t pllclkmux = 0;
 	unsigned long ref_rate = 0;
+	unsigned long clk_rate = 0;
 
 	uint32_t rdiv = 0, mfi = 0, mfn = 0;
 	uint32_t plldv = 0;
@@ -360,19 +375,180 @@ dwceqos_read_s32g_clock_from_pll(device_t dev)
 		rdiv = 1;
 	}
 
-	sc->vco = (ref_rate * (18432 * mfi + mfn)) / (18432 * rdiv);
+	clk_rate = (ref_rate * (18432 * mfi + mfn)) / (18432 * rdiv);
 fail:
 	if (pll_base != MAP_DEVICE_FAILED) {
 		munmap_device_io (pll_base, S32G_PERIPH_PLL_MEM_LEN);
 	}
+
+	return (clk_rate);
+}
+
+static uint32_t
+dwceqos_s32g_ptp_read_clock_from_pll(struct dwceqos_softc *const sc)
+{
+	uintptr_t pll_base;
+	uint32_t clk_div_mul, div, pll_clk_mux;
+	uint32_t multiplier, divider;
+	uint32_t ptp_clk_rate = 0;
+
+	pll_base = mmap_device_io(0x100, S32G_PERIPH_PLL_BASE);
+	if (pll_base == MAP_DEVICE_FAILED) {
+		device_printf(sc->dev,
+		    "%s: mmap_device_io() for S32G PLL registers failed",
+		    __func__);
+		return (ptp_clk_rate);
+	}
+	clk_div_mul = *(volatile uint32_t *)(pll_base + S32G_PLLDIV);
+	div = *(volatile uint32_t *)(pll_base + PLLODIV_4);
+	pll_clk_mux = *(volatile uint32_t *)(pll_base + S32G_PLLCLCKMUX);
+	if ((div & DE) && (pll_clk_mux & REFCLKSEL)) {
+		multiplier = clk_div_mul & MFI_MASK;
+		divider = ((div & DIV_MASK)>>DIV_SHIFT) + 1;
+		/* divider will always be set to at least 1 */
+		ptp_clk_rate = (uint32_t)((double)FXOSC_CLOCK)*
+		    (((double)multiplier)/((double)divider));
+	}
+
+	munmap_device_io(pll_base, 0x100);
+
+	return (ptp_clk_rate);
+}
+
+static phandle_t
+dwceqos_fdt_find_child_node(phandle_t node, const char *child_name)
+{
+	phandle_t child;
+	char *name;
+
+	for (child = OF_child(node); child != 0; child = OF_peer(child)) {
+		if (OF_getprop_alloc(child, "name", (void **)&name) < 0) {
+			continue;
+		}
+		if (strncmp(child_name, name, strlen(child_name)) != 0) {
+			OF_prop_free(name);
+			continue;
+		} else {
+			OF_prop_free(name);
+			break;
+		}
+	}
+	return child;
+}
+
+static const struct ofw_bus_devinfo *
+dwceqos_get_devinfo(device_t bus __unused, device_t child)
+{
+	struct ofw_bus_devinfo	*ndi = NULL;
+
+	ndi = device_get_ivars(child);
+
+	return (ndi);
+}
+
+static int
+dwceqos_add_mdio_device(device_t dev)
+{
+	struct dwceqos_softc *sc;
+	phandle_t node, mdio_node;
+	struct ofw_bus_devinfo *mdio_node_dinfo;
+	device_t mdio_child;
+	int error = 0;
+
+	sc = device_get_softc(dev);
+	sc->is_mii_bus_server = false;
+
+	node = ofw_bus_get_node(dev);
+	if (node == -1) {
+		device_printf(dev, "Can't find ofw bus node\n");
+		error = ENXIO;
+		goto fail;
+	}
+
+	mdio_node = dwceqos_fdt_find_child_node(node, "mdio");
+	if (mdio_node == 0) {
+		device_printf(dev, "Can't find ethernet-ports node\n");
+		error = ENXIO;
+		goto fail;
+	}
+
+	mdio_node_dinfo = malloc(sizeof(*mdio_node_dinfo), M_DEVBUF, M_WAITOK | M_ZERO);
+	if (ofw_bus_gen_setup_devinfo(mdio_node_dinfo, mdio_node) != 0) {
+		device_printf(dev, "ofw_bus_gen_setup_devinfo fails\n");
+		free(mdio_node_dinfo, M_DEVBUF);
+		error = ENXIO;
+		goto fail;
+	}
+
+	mdio_child = device_add_child(dev, "dwceqos_mdio", -1);
+
+	if (mdio_child == NULL) {
+		device_printf(dev, "mdio_dev addition failed\n");
+		error = ENOMEM;
+		ofw_bus_gen_destroy_devinfo(mdio_node_dinfo);
+		free(mdio_node_dinfo, M_DEVBUF);
+		goto fail;
+	}
+
+	sc->mdio_dev = mdio_child;
+	sc->is_mii_bus_server = true;
+	device_set_ivars(mdio_child, mdio_node_dinfo);
+	bus_generic_probe(dev);
+	bus_generic_attach(dev);
+
+fail:
+	if (error != 0) {
+		device_printf(dev, "%s failed with error:  %d\n", __func__, error);
+	}
+	return error;
+}
+
+static int
+dwceqos_find_hetero_mii_res(struct dwceqos_softc *sc)
+{
+	phandle_t node, phy_node, parent;
+	pcell_t phy_handle;
+	device_t mdio_dev;
+
+	sc->mdio_dev = NULL;
+	if ((node = ofw_bus_get_node(sc->dev)) == -1) {
+		device_printf(sc->dev, "Impossible: Can't find ofw bus node\n");
+		return (ENXIO);
+	}
+
+	if (OF_getencprop(node, "phy-handle", (void *)&phy_handle,sizeof(phy_handle)) <= 0) {
+		device_printf(sc->dev, "error in getting prop phy-handle\n");
+		return (ENXIO);
+	}
+
+	phy_node = OF_node_from_xref(phy_handle);
+
+	/* Get the ancestor of the phynode with phy-handle */
+	parent = OF_parent(phy_node);
+	if (parent == 0) {
+		device_printf(sc->dev, "error getting parent handle\n");
+		return (ENXIO);
+	}
+
+	mdio_dev = OF_device_from_xref(parent);
+
+	if (mdio_dev != NULL) {
+		device_printf(sc->dev, "Found MDIO driver for current phy.\n");
+		sc->mdio_dev = mdio_dev;
+	} else {
+		device_printf(sc->dev, "No standalone MDIO driver exists.\n");
+		return (ENXIO);
+	}
+
+	return (0);
 }
 
 /*
  * Allocate and Release Bus Resources for aarch64
  *   :for Open Firmware (OFW) bus interfaces
  */
-int
-dwceqos_bus_alloc_resources(device_t dev)
+static int
+dwceqos_mmio_bus_alloc_resources(device_t dev)
 {
 	struct dwceqos_softc *sc;
 	int error = 0;
@@ -396,17 +572,30 @@ dwceqos_bus_alloc_resources(device_t dev)
 	} else {
 		DEVPRINTF(dev,  "allocated interrupt resources\n");
 	}
+
+	add_mmio_smmu(rman_get_start(sc->res), rman_get_size(sc->res));
+
+	if (sc->fixed_link == 0) {
+		error = dwceqos_add_mdio_device(dev);
+		if (error != 0) {
+			error = dwceqos_find_hetero_mii_res(sc);
+		}
+	}
+
 fail:
 	return error;
 }
 
-void
-dwceqos_bus_release_resources(device_t dev)
+static void
+dwceqos_mmio_bus_release_resources(device_t dev)
 {
 	struct dwceqos_softc *sc;
 	int irq_idx;
 
 	sc = device_get_softc(dev);
+
+	del_mmio_smmu(rman_get_start(sc->res), rman_get_size(sc->res));
+
 	/* Release bus resources. */
 	for (irq_idx = 0; irq_idx < DWCEQOS_MAX_IRQ_NUM; irq_idx++) {
 		if (sc->intr_cookie[irq_idx] != NULL) {
@@ -422,11 +611,14 @@ dwceqos_bus_release_resources(device_t dev)
 	}
 }
 
-int
-dwceqos_setup_intr(struct dwceqos_softc *sc)
+static int
+dwceqos_mmio_setup_intr(device_t dev)
 {
+	struct dwceqos_softc *sc;
 	int error;
 	int irq_idx;
+
+	sc = device_get_softc(dev);
 
 	for (irq_idx = 0; irq_idx < DWCEQOS_MAX_IRQ_NUM; irq_idx++) {
 		if (sc->irq_res[irq_idx] != NULL) {
@@ -445,7 +637,8 @@ dwceqos_setup_intr(struct dwceqos_softc *sc)
 /*
  * PHY Register Dump
  */
-void dump_phy_regs(device_t dev)
+static void
+dwceqos_mmio_dump_phy_regs(device_t dev)
 {
 	struct dwceqos_softc *sc;
 
@@ -464,7 +657,7 @@ void dump_phy_regs(device_t dev)
 	device_printf(sc->dev, " -  PHY %d Registers -\n", phy);
 
 	for (reg = 0; reg < 16; reg++) {
-		data = dwceqos_miibus_read_reg(dev, phy, reg);
+		data = MDIO_READREG(sc->mdio_dev, phy, reg);
 		/* print working regs */
 		if (data != 0xffff) {
 			device_printf(sc->dev, "reg: %2d 0x%4x\n", reg, data);
@@ -472,75 +665,8 @@ void dump_phy_regs(device_t dev)
 	}
 }
 
-static int
-dwceqos_fixed_media_change(struct ifnet * ifp)
-{
-	/* Can't change media in fixed-link mode. */
-	return 0;
-}
-
-static void
-dwceqos_fixed_media_status(struct ifnet * ifp, struct ifmediareq *ifmr)
-{
-	struct dwceqos_softc *sc;
-
-	sc = if_getsoftc(ifp);
-
-	ifmr->ifm_status = IFM_AVALID | IFM_ACTIVE;
-	ifmr->ifm_active = sc->fixed_ifmedia.ifm_cur->ifm_media;
-}
-
-/* init media info for fixed link type phy. */
-int
-dwceqos_init_media_fixed_link(struct dwceqos_softc *sc)
-{
-	struct ifmedia  *ifm = NULL;
-	int              media;
-
-	if (sc->fixed_link == 0) {
-		return 0;
-	}
-
-	ifm = &sc->fixed_ifmedia;
-
-	ifmedia_init(ifm, IFM_IMASK, dwceqos_fixed_media_change, dwceqos_fixed_media_status);
-
-	media = IFM_ETHER;
-
-	if (sc->media_rate == 0) {
-		/* 1000baseT as default. */
-		sc->media_rate = 1000;
-	}
-
-	if (sc->duplex == 1) {
-		media |= IFM_FDX; 
-	}
-
-	switch (sc->media_rate) {
-	case 10:
-		media |= IFM_10_T;
-		break;
-	case 100:
-		media |= IFM_100_TX;
-		break;
-	case 1000:
-		media |= IFM_1000_T;
-		break;
-	default:
-		/* should never happen */
-		device_printf(sc->dev, "devs-dwceqos: unknown media rate: 0x%X, duplex = %d.\n",
-		    sc->media_rate, sc->duplex);
-		return (ENXIO);
-	}
-
-	ifmedia_add(ifm, media, 0, NULL);
-	ifmedia_set(ifm, media);
-
-	return 0;
-}
-
 /* Get ptp clock rate from dtb file for j6x. */
-uint32_t
+static uint32_t
 dwceqos_hobotj6x_clk(device_t dev)
 {
 	phandle_t node, parent, clk_node;
@@ -618,3 +744,161 @@ dwceqos_hobotj6x_clk(device_t dev)
 
 	return clk_frequency;
 }
+
+static unsigned long
+dwceqos_mmio_read_clock_from_pll(device_t dev, int type)
+{
+	struct dwceqos_softc *sc;
+	unsigned long val = 0;
+
+	sc = device_get_softc(dev);
+
+	switch (sc->device_type) {
+	case DEVICE_TYPE_S32G2:
+	case DEVICE_TYPE_S32G3:
+		if (type == DWCEQOS_MAC_CLK) {
+			val = dwceqos_read_s32g_clock_from_pll(dev);
+		} else if (type == DWCEQOS_MAC_PTP_CLK) {
+			val = dwceqos_s32g_ptp_read_clock_from_pll(sc);
+		}
+		break;
+	case DEVICE_TYPE_IMX:
+		//val = imx_ccm_read_clock_from_pll(type);
+		break;
+	case DEVICE_TYPE_HJ6:
+		if (type == DWCEQOS_MAC_PTP_CLK) {
+			val = dwceqos_hobotj6x_clk(dev);
+		}
+		break;
+	default:
+		break;
+	}
+
+	return (val);
+}
+
+static void
+dwceqos_mmio_set_clk_div(device_t dev, int type, unsigned long dclk)
+{
+	struct dwceqos_softc *sc;
+
+	sc = device_get_softc(dev);
+
+	switch (sc->device_type) {
+	case DEVICE_TYPE_S32G2:
+	case DEVICE_TYPE_S32G3:
+		if (type == DWCEQOS_MAC_CLK) {
+			dwceqos_set_s32g_clk_div(dev, dclk);
+		}
+		break;
+	case DEVICE_TYPE_IMX:
+		//imx_ccm_set_clk_div(sc->vco, dclk, type);
+		break;
+	default:
+		break;
+	}
+}
+/*
+ * MII bus access (read / write )
+ */
+static int
+dwceqos_mmio_miibus_read_reg(device_t dev, int phy, int reg)
+{
+	int data;
+	struct dwceqos_softc *sc;
+
+	sc = device_get_softc(dev);
+
+	data = MDIO_READREG(sc->mdio_dev, phy, reg);
+
+	DEVPRINTFN(DBG_LVL5, sc->dev,
+	    " phy: %d reg: %2d  data: 0x%4x\n",
+	    phy, reg, data);
+
+	return (data);
+}
+
+static int
+dwceqos_mmio_miibus_write_reg(device_t dev, int phy, int reg, int val)
+{
+	struct dwceqos_softc *sc;
+	int err;
+
+	sc = device_get_softc(dev);
+
+	err = MDIO_WRITEREG(sc->mdio_dev, phy, reg, val);
+
+	if (err != 0) {
+		DEVPRINTFN(DBG_LVL5, sc->dev,
+	            "phy: %d reg: %2d wrote: 0x%4x\n",
+		     phy, reg, val);
+	}
+	return (err);
+}
+
+static int
+dwceqos_mmio_miibus_read_extreg(device_t dev, int phy, int devad, int reg)
+{
+	int data;
+	struct dwceqos_softc *sc;
+
+	sc = device_get_softc(dev);
+
+	data = MDIO_READEXTREG(sc->mdio_dev, phy, devad, reg);
+
+	return (data);
+}
+
+static int
+dwceqos_mmio_miibus_write_extreg(device_t dev, int phy, int devad, int reg, int val)
+{
+	struct dwceqos_softc *sc;
+	int err;
+
+	sc = device_get_softc(dev);
+
+	err = MDIO_WRITEEXTREG(sc->mdio_dev, phy, devad, reg, val);
+
+	return (err);
+}
+
+
+static device_method_t dwceqos_mmio_methods[] = {
+	DEVMETHOD(device_probe,			 dwceqos_mmio_probe),
+
+	DEVMETHOD(dwceqos_bus_alloc_resources,	 dwceqos_mmio_bus_alloc_resources),
+	DEVMETHOD(dwceqos_bus_release_resources, dwceqos_mmio_bus_release_resources),
+	DEVMETHOD(dwceqos_set_device_type,	 dwceqos_mmio_set_device_type),
+	DEVMETHOD(dwceqos_get_phyinfo,		 dwceqos_mmio_get_phyinfo),
+	DEVMETHOD(dwceqos_setup_intr,		 dwceqos_mmio_setup_intr),
+	DEVMETHOD(dwceqos_get_clk_freq,		 dwceqos_mmio_read_clock_from_pll),
+	DEVMETHOD(dwceqos_set_clk_freq,		 dwceqos_mmio_set_clk_div),
+	DEVMETHOD(dwceqos_dump_phy_regs,	 dwceqos_mmio_dump_phy_regs),
+
+	/* ofw_bus interface */
+	DEVMETHOD(ofw_bus_get_devinfo,		 dwceqos_get_devinfo),
+	DEVMETHOD(ofw_bus_get_compat,		 ofw_bus_gen_get_compat),
+	DEVMETHOD(ofw_bus_get_model,		 ofw_bus_gen_get_model),
+	DEVMETHOD(ofw_bus_get_name,		 ofw_bus_gen_get_name),
+	DEVMETHOD(ofw_bus_get_node,		 ofw_bus_gen_get_node),
+	DEVMETHOD(ofw_bus_get_type,		 ofw_bus_gen_get_type),
+
+	/* MII interface */
+	DEVMETHOD(miibus_readreg,		 dwceqos_mmio_miibus_read_reg),
+	DEVMETHOD(miibus_writereg,		 dwceqos_mmio_miibus_write_reg),
+	DEVMETHOD(miibus_readextreg,	 dwceqos_mmio_miibus_read_extreg),
+	DEVMETHOD(miibus_writeextreg,	 dwceqos_mmio_miibus_write_extreg),
+
+	DEVMETHOD_END
+};
+
+static devclass_t dwceqos_mmio_devclass;
+
+extern driver_t dwceqos_driver;
+
+DEFINE_CLASS_1(dwceqos, dwceqos_mmio_driver, dwceqos_mmio_methods,
+    sizeof(struct dwceqos_softc), dwceqos_driver);
+
+DRIVER_MODULE(dwceqos, simplebus, dwceqos_mmio_driver, dwceqos_mmio_devclass, NULL, NULL);
+
+MODULE_DEPEND(dwceqos, ptp, 1, 1, 1);

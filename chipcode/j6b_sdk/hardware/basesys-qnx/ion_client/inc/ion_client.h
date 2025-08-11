@@ -59,6 +59,7 @@ typedef struct os_mutex {
  * @brief Define the ion device
  * @NO{S21E04C01I}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_device {
 	//struct miscdevice dev;	/**< the actual misc device */
 	//struct rb_root buffers;	/**< an rb tree of all the existing buffers */
@@ -73,6 +74,7 @@ struct ion_device {
  * @brief Define the descriptor of hobot mapping region
  * @NO{S17E08C01I}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct hobot_vm_region {
 	osal_list_head_t list;	/**< the mapping region list.*/
 	dma_addr_t start;		/**< the io virtual address.*/
@@ -88,6 +90,7 @@ struct hobot_vm_region {
  * @brief Define the descriptor of hobot iovmm
  * @NO{S17E08C01I}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct hobot_iovmm {
 	struct device *dev;				/**< the master device structure.*/
 	const char *domain_name;		/**< the domain name.*/
@@ -170,6 +173,7 @@ struct ion_handle_set {
  * @brief Define the ion client
  * @NO{S21E04C01I}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_client {
 	//struct rb_node hb_node;	/**< node in the tree of all clients */
 	struct ion_device *dev;	/**< backpointer to ion device */
@@ -215,6 +219,7 @@ struct ion_client {
  * @brief Define the ion buffer
  * @NO{S21E04C01I}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_buffer {
 	struct ion_device *dev;		/**< back pointer to the ion_device */
 	unsigned long flags;		/**< buffer specific flags */
@@ -252,6 +257,7 @@ struct ion_buffer {
  * @brief Define the ion handle
  * @NO{S21E04C01I}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_handle {
 	//struct kref ref;				/**< reference count */
 	struct ion_client *client;		/**< back pointer to the client the buffer resides in */
@@ -302,6 +308,7 @@ static inline void os_mutex_unlock(os_mutex_t *mutex)
  * @brief defines a ion dma buf using by smmu
  * @NO{S21E04C01I}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_dma_buf_data {
 	struct ion_client *client;			/**< back pointer to the ion client */
 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01

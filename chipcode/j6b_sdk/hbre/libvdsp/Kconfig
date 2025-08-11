@@ -2,6 +2,8 @@ menu "libvdsp"
 
 config HB_PKG_LIBVDSP
     depends on HB_COMP_HBRE
+    select HB_PKG_LIBLOG
+    select HB_PKG_LIBHBMEM
     bool "Build package libvdsp"
     default y
 

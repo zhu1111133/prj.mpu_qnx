@@ -155,6 +155,7 @@ struct _cmos_fsm_t {
 	uint32_t gamma_lut[((ACAMERA_OUT_FORMAT_LUT_RGB_SIZE >> 2) + 1)];
 	uint32_t last_iridix_lut_update_exp;
 	uint32_t iridix_lut[ACAMERA_ISP_IRIDIX_LUT_ASYMMETRY_LUT_NODES];
+	uint32_t iridix_gtm_lut[ACAMERA_ISP_IRIDIX_LUT_GLOBALTM_Y_LUT_NODES];
 	uint32_t tuning_status;
 	uint32_t frame_count;
 	struct vio_callback_ops *isp_iq_ops;

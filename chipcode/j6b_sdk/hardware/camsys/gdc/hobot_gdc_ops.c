@@ -54,31 +54,6 @@ s32 gdc_get_version(struct vio_version_info *version)
 /**
  * @NO{S09E03C01}
  * @ASIL{B}
- * @brief Clear dynamic update flag;
- * @param[in] *vdev: point to struct vio_subdev instance;
- * @retval None
- * @param[out] None
- * @data_read None
- * @data_updated None
- * @compatibility None
- * @callgraph
- * @callergraph
- * @design
- */
-static void gdc_clear_dynamic_update(struct vio_subdev *vdev)
-{
-	struct gdc_subdev *subdev;
-
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-	subdev = container_of(vdev, struct gdc_subdev, vdev);
-	subdev->dynamic_update = 0u;
-}
-
-/**
- * @NO{S09E03C01}
- * @ASIL{B}
  * @brief Get iommu virsual address as subdev;
  * @param[in] *vdev: point to struct vio_subdev instance;
  * @retval None
@@ -125,8 +100,17 @@ static u8 gdc_set_subdev_config(struct vio_subdev *vdev, struct gdc_iommu_addr *
 		dma_enable = 1u;
 	} else {
 		vio_set_hw_free(vnode);
-		gdc_clear_dynamic_update(vdev);
 		framemgr_print_queues(framemgr);
+		if (vnode->ich_subdev[0]->prev == NULL) {
+			vio_e_barrier_irqs(vdev, flags);
+			for (uint32_t i = 0u; i < VIO_MAX_SUB_PROCESS; i++) {
+				if (osal_test_bit(i, &vdev->val_ctx_mask)) {
+					vdev->vctx[i]->event = VIO_FRAME_NDONE;
+					osal_wake_up_poll(&vdev->vctx[i]->done_wq);
+				}
+			}
+			vio_x_barrier_irqr(vdev, flags);
+		}
 		vio_warn("[%s][S%d][C%d] %s: no frame\n", vdev->name, vnode->flow_id, vnode->ctx_id, __func__);
 		dma_enable = 0u;
 	}
@@ -173,7 +157,7 @@ void gdc_frame_work(struct vio_node *vnode)
 	dma_enable = gdc_set_subdev_config(och_vdev, map_addr);
 	if (dma_enable == 0u) {
 		vio_frame_done(ich_vdev);//src frame invalid run;
-				return;
+		return;
 	}
 
 	gdc_subdev_process(ich_vdev);
@@ -302,6 +286,7 @@ static void gdc_config_input(struct gdc_subdev *subdev)
 	u32 lineoffset;
 	u32 total_planes;
 	u32 *input_addr;
+	u32 y_bit_depth_val = 0u;
 	struct hobot_gdc_dev *gdc;
 	gdc_config_t *gdc_cfg;
 
@@ -314,7 +299,17 @@ static void gdc_config_input(struct gdc_subdev *subdev)
 			gdc_cfg->input_stride, gdc_cfg->input_height,
 			gdc_cfg->div_width, gdc_cfg->div_height);
 
-	gdc_set_rdma_img_width(gdc->base_reg, gdc_cfg->input_width);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if (gdc_cfg->sequential_mode == 1u) {
+		y_bit_depth_val = Y_BIT_DEPTH_10_VAL;
+	} else if (gdc_cfg->sequential_mode == 2u) {
+		y_bit_depth_val = Y_BIT_DEPTH_12_VAL;
+	} else {
+		y_bit_depth_val = Y_BIT_DEPTH_8_VAL;
+	}
+#endif
+
+	gdc_set_rdma_img_width(gdc->base_reg, gdc_cfg->input_width | y_bit_depth_val);
 	gdc_set_rdma_img_height(gdc->base_reg, gdc_cfg->input_height);
 	if (total_planes > YUV_PLANE_0) {
 		lineoffset = gdc_cfg->input_stride;
@@ -541,6 +536,7 @@ static s32 gdc_check_ichn_bind_param(struct vio_subdev *vdev, struct vio_chn_att
 	s32 ret = 0;
 	struct gdc_subdev *subdev;
 	gdc_config_t *gdc_cfg;
+	s32 expect_format = (s32)MEM_PIX_FMT_NV12;
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
@@ -555,15 +551,25 @@ static s32 gdc_check_ichn_bind_param(struct vio_subdev *vdev, struct vio_chn_att
 		return -EFAULT;
 	}
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if (gdc_cfg->sequential_mode == 1u) {
+		expect_format = (s32)MEM_PIX_FMT_NV12_10_8_8;
+	} else if (gdc_cfg->sequential_mode == 2u) {
+		expect_format = (s32)MEM_PIX_FMT_NV12_12_8_8;
+	} else {
+		expect_format = (s32)MEM_PIX_FMT_NV12;
+	}
+#endif
+
 	if (gdc_cfg->input_stride != chn_attr->wstride) {
 		vio_err("%s: wrong stride %d, expect %d", __func__,
 			gdc_cfg->input_stride, chn_attr->wstride);
 		return -EFAULT;
 	}
 
-	if (chn_attr->format != (s32)MEM_PIX_FMT_NV12) {
+	if (chn_attr->format != expect_format) {
 		vio_err("%s: wrong format(%d), expect(%d)\n", __func__,
-			chn_attr->format, MEM_PIX_FMT_NV12);
+			chn_attr->format, expect_format);
 		return -EFAULT;
 	}
 
@@ -589,17 +595,29 @@ static void gdc_set_ochn_bind_param(struct vio_subdev *vdev)
 {
 	struct gdc_subdev *subdev;
 	gdc_config_t *gdc_cfg;
+	s32 format = (s32)MEM_PIX_FMT_NV12;
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	subdev = container_of(vdev, struct gdc_subdev, vdev);
 	gdc_cfg = &subdev->gdc_setting.gdc_config;
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if (gdc_cfg->sequential_mode == 1u) {
+		format = (s32)MEM_PIX_FMT_NV12_10_8_8;
+	} else if (gdc_cfg->sequential_mode == 2u) {
+		format = (s32)MEM_PIX_FMT_NV12_12_8_8;
+	} else {
+		format = (s32)MEM_PIX_FMT_NV12;
+	}
+#endif
+
 	vdev->chn_attr.width = gdc_cfg->output_width;
 	vdev->chn_attr.height = gdc_cfg->output_height;
 	vdev->chn_attr.wstride = gdc_cfg->output_stride;
 	vdev->chn_attr.vstride =  gdc_cfg->output_height;
-	vdev->chn_attr.format = (s32)MEM_PIX_FMT_NV12;
+	vdev->chn_attr.format = format;
 }
 
 /**
@@ -681,34 +699,6 @@ static s32 gdc_check_status(u32 status)
 		ret = -1;
 	}
 	return ret;
-}
-
-/**
- * @NO{S09E03C01}
- * @ASIL{B}
- * @brief Check gdc hw status when timeout;
- * @param[in] *gdc: point to struct hobot_gdc_dev instance;
- * @retval "= 0": success
- * @retval "< 0": failure
- * @param[out] None
- * @data_read None
- * @data_updated None
- * @compatibility None
- * @callgraph
- * @callergraph
- * @design
- */
-s32 gdc_check_hw_status(struct hobot_gdc_dev *gdc)
-{
-	s32 ret;
-	u32 gdc_status;
-
-	gdc_status = gdc_get_status(gdc->base_reg);
-	ret = gdc_check_status(gdc_status);
-	if (ret < 0)
-		gdc_hw_dump(gdc->base_reg);
-
-	return 0;
 }
 
 /**
@@ -805,13 +795,18 @@ void gdc_handle_interrupt(struct hobot_gdc_dev *gdc, u32 status)
 	vio_dbg("[S%d][C%d] %s: status 0x%x gdc_status = 0x%x\n",
 		vnode->flow_id, ctx_id, __func__, status, gdc_status);
 
-	vio_frame_done(vnode->ich_subdev[0]);
-	gdc_clear_dynamic_update(vnode->ich_subdev[0]);
-	if (gdc_check_status(gdc_status) == 0 && gdc_check_stl_drop(gdc, vnode) == 0u)
-
-		vio_frame_done(vnode->och_subdev[0]);
-	else
+	if (status == 0u) {
+		gdc_check_status(gdc_status);
+		vio_frame_ndone(vnode->ich_subdev[0]);
 		vio_frame_ndone(vnode->och_subdev[0]);
+	} else {
+		vio_frame_done(vnode->ich_subdev[0]);
+
+		if (gdc_check_status(gdc_status) == 0 && gdc_check_stl_drop(gdc, vnode) == 0u)
+			vio_frame_done(vnode->och_subdev[0]);
+		else
+			vio_frame_ndone(vnode->och_subdev[0]);
+	}
 
 	vio_set_stat_info(vnode->flow_id, GDC_MODULE, STAT_FE, vnode->frameid.frame_id);
 
@@ -819,6 +814,39 @@ void gdc_handle_interrupt(struct hobot_gdc_dev *gdc, u32 status)
 	vio_loading_calculate(&gdc->loading, STAT_FE);
 
 	vio_set_hw_free(vnode);
+}
+
+/**
+ * @NO{S09E03C01}
+ * @ASIL{B}
+ * @brief Check gdc hw status when timeout;
+ * @param[in] *gdc: point to struct hobot_gdc_dev instance;
+ * @retval "= 0": success
+ * @retval "< 0": failure
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+s32 gdc_check_hw_status(struct vio_video_ctx *vctx)
+{
+	s32 ret = 0;
+	struct hobot_gdc_dev *gdc;
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	gdc = (struct hobot_gdc_dev *)vctx->device;
+	if (vctx->ctx_id == (u32)osal_atomic_read(&gdc->ctx_id)) {
+		if (gdc->state == (u32)GDC_DEV_PROCESS)
+			gdc_handle_interrupt(gdc, 0);
+
+		gdc_hw_dump(gdc->base_reg);
+	}
+	vio_info("[S%d][C%d] %s: done\n", vctx->flow_id, vctx->ctx_id, __func__);
+
+	return ret;
 }
 
 /**
@@ -847,7 +875,7 @@ s32 gdc_subdev_open(struct vio_video_ctx *vctx)
 
 	if (osal_atomic_inc_return(&gdc->open_cnt) == 1) {
 		gdc_fusa_set_pwd(gdc->base_reg, PASSWD_KEY);
-		gdc_fusa_set_irq_mask(gdc->base_reg, 0);
+		gdc_set_irq_mask(gdc->base_reg, 0);
 		if (gdc->vstl != NULL && gdc->vstl->stl_ops.stl_enable != NULL)
 			gdc->vstl->stl_ops.stl_enable(gdc);
 	}
@@ -882,7 +910,7 @@ static void gdc_device_close(struct hobot_gdc_dev *gdc, s32 rst_en)
 
 		if (gdc->vstl != NULL && gdc->vstl->stl_ops.stl_disable != NULL)
 			gdc->vstl->stl_ops.stl_disable(gdc);
-		gdc_fusa_set_irq_mask(gdc->base_reg, 1);
+		gdc_set_irq_mask(gdc->base_reg, 1);
 		gdc_fusa_set_pwd(gdc->base_reg, DEFAULT_PASSWD_KEY);
 
 		if (rst_en == 1)
@@ -928,8 +956,6 @@ s32 gdc_subdev_close(struct vio_video_ctx *vctx, s32 rst_en)
 	subdev = container_of(vdev, struct gdc_subdev, vdev);
 
 	gdc_iommu_ummap(subdev);
-
-	gdc_clear_dynamic_update(vdev);
 	gdc_device_close(gdc, rst_en);
 
 	vio_info("[%s][S%d][C%d] %s: cnt %d\n",

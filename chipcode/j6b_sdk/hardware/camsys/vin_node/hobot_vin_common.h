@@ -12,12 +12,24 @@
 #include "vio_mem.h"
 #include "osal.h"
 
+#ifndef HOBOT_MCU_CAMSYS
+typedef osal_raw_spinlock_t cim_spinlock_t;
+#define cim_spin_init(lock)				osal_raw_spin_init(lock)
+#define cim_spin_lock_irqsave(lock, flag)		osal_raw_spin_lock_irqsave(lock, &flag)
+#define cim_spin_unlock_irqrestore(lock, flag)		osal_raw_spin_unlock_irqrestore(lock, &flag)
+#else
+typedef osal_spinlock_t cim_spinlock_t;
+#define cim_spin_init(lock)				osal_spin_init(lock)
+#define cim_spin_lock_irqsave(lock, flag)		osal_spin_lock(lock, &flag)
+#define cim_spin_unlock_irqrestore(lock, flag)		osal_spin_unlock(lock, &flag)
+#endif  // HOBOT_MCU_CAMSYS
+
 /**
  * @def VIN_NODE_MAX_DEVICE
  * The maximum number of devices supported by the node driver
  * @NO{S10E01C01}
  */
-#define VIN_NODE_MAX_DEVICE  5u
+#define VIN_NODE_MAX_DEVICE  6u
 /**
  * @def MAX_CHN_DEVICE
  * The maximum number of channels supported by the node driver
@@ -114,6 +126,7 @@ struct vin_common_ops {
 	s32 (*video_error_callback)(struct vio_video_ctx *vctx, void *error_info);
 	s32 (*video_reset)(struct vio_video_ctx *vctx);
 	s32 (*video_s_ctrl)(struct vio_video_ctx *vctx, u32 cmd, unsigned long arg);
+	s32 (*video_g_ctrl)(struct vio_video_ctx *vctx, u32 cmd, unsigned long arg);
 };
 
 #endif/*__HOBOT_VIN_COMMON_CIM_H__*/

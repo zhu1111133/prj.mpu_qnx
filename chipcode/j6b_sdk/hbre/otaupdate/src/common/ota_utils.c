@@ -19,7 +19,7 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/ioctl.h>
-#ifdef KERNEL_VER
+#ifdef __linux__
 #include <linux/fs.h>
 #endif
 #include <ctype.h>
@@ -160,6 +160,7 @@ uint16_t CRC16(const uint8_t *buf, size_t size)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 uint32_t CRC32(const uint8_t *buf, size_t size)
 {
 	static uint32_t crc_table[256] = { 0 };
@@ -202,11 +203,13 @@ uint32_t CRC32(const uint8_t *buf, size_t size)
 int32_t get_file_lock(char *lock_file)
 {
 	int32_t lockfd;
+	#ifdef __QNX__
 	struct flock lock;
 	lock.l_type = F_WRLCK;
 	lock.l_whence = SEEK_SET;
 	lock.l_start = 0;
 	lock.l_len = 0;
+	#endif
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	lockfd = open(lock_file, O_WRONLY | O_CREAT, 0766);
@@ -214,8 +217,13 @@ int32_t get_file_lock(char *lock_file)
 		OTA_LOGERR("open file %s failed.\n", lock_file);
 		return -1;
 	}
+	#ifdef __linux__
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	if (flock(lockfd, LOCK_EX | LOCK_NB) == 0) {
+	#else
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	if (fcntl(lockfd, F_SETLK, &lock) == 0) {
+	#endif
 		OTA_LOGINFO("lock file %s successfully.\n", lock_file);
 		g_lockfd = lockfd;
 		return 0;
@@ -245,14 +253,20 @@ int32_t get_file_lock(char *lock_file)
 int32_t put_file_lock(char *lock_file)
 {
 	int ret = 0;
+	#ifdef __QNX__
 	struct flock lock;
 	lock.l_type = F_UNLCK;
 	lock.l_whence = SEEK_SET;
 	lock.l_start = 0;
 	lock.l_len = 0;
+	#endif /* __linux__ */
 	if (g_lockfd == -1)
 		return -1;
+	#ifdef __QNX__
 	if (fcntl(g_lockfd, F_SETLKW, &lock) == 0) {
+	#else
+	if (flock(g_lockfd, LOCK_UN) == 0) {
+	#endif
 		OTA_LOGINFO("unlock file %s successfully\n", lock_file);
 		ret = 0;
 	} else {
@@ -300,10 +314,11 @@ int32_t get_system_version(const char *ver_path, char *verbuf)
 		OTA_LOGERR("open ver_path:%s error!\n", ver_path);
 		return -1;
 	}
-	fseek(fpread, 0, SEEK_END);
+	(void)fseek(fpread, 0, SEEK_END);
 	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
 	size_len = ftell(fpread);
-	fseek(fpread, 0, SEEK_SET);
+	//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+	(void)fseek(fpread, 0, SEEK_SET);
 	if (size_len < 0 || fread(ver_tmp, sizeof(char), (size_t)size_len, fpread) != (uint64_t)size_len) {
 		OTA_LOGERR("read %s version error!\n", ver_path);
 	}
@@ -762,6 +777,7 @@ int32_t is_xxx_file(const char *file, const char *cmp_name)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t ota_check_two_partition_md5(const char *partition1_path,
 				    const char *partition2_path,
 				    int32_t garbage)
@@ -780,6 +796,21 @@ int32_t ota_check_two_partition_md5(const char *partition1_path,
 		OTA_LOGERR("md5 %s fail\n", partition2_path);
 		return -1;
 	}
+	OTA_LOGINFO("part1_md5: "
+		"%02x%02x%02x%02x%02x%02x%02x%02x"
+		"%02x%02x%02x%02x%02x%02x%02x%02x\n",
+		part1_md5[0], part1_md5[1], part1_md5[2], part1_md5[3], part1_md5[4],
+		part1_md5[5], part1_md5[6], part1_md5[7], part1_md5[8], part1_md5[9],
+		part1_md5[10], part1_md5[11], part1_md5[12], part1_md5[13],
+		part1_md5[14], part1_md5[15]);
+
+	OTA_LOGINFO("part2_md5: "
+		"%02x%02x%02x%02x%02x%02x%02x%02x"
+		"%02x%02x%02x%02x%02x%02x%02x%02x\n",
+		part2_md5[0], part2_md5[1], part2_md5[2], part2_md5[3],
+		part2_md5[4], part2_md5[5], part2_md5[6], part2_md5[7],
+		part2_md5[8], part2_md5[9], part2_md5[10], part2_md5[11],
+		part2_md5[12], part2_md5[13], part2_md5[14], part2_md5[15]);
 	for (int i = 0; i < (int)sizeof(part1_md5); i++) {
 		if (part1_md5[i] != part2_md5[i]) {
 			OTA_LOGERR("dev:%s md5 not equal dev:%s\n",
@@ -920,9 +951,12 @@ int32_t get_boot_mode()
 			}
 		}
 		//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
+		//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		if (strcmp(p, "recovery") == 0) {
 			OTA_LOGINFO("recovery mode\n");
 			ret = (int32_t)RECOVERY_MODE;
+		//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		} else if (strcmp(p, "normal") == 0) {
 			OTA_LOGINFO("normal mode\n");
 			ret = (int32_t)NORMAL_MODE;
@@ -936,7 +970,7 @@ exit:
 
 static int32_t get_config_values(const char *file_path, char *const ota_dir) {
     OTA_LOGDEBUG("runtime_config file path: %s\n", file_path);
-	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+    //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
     FILE *file = fopen(file_path, "r");
     if (NULL == file) {
         OTA_LOGINFO("warning runtime_config not opend\n");
@@ -1122,9 +1156,9 @@ int32_t get_all_ab_partitions(char abparts[][MAX_FILE_PTAH_LEN]) {
 		convert_partname(gpt_entries[i].part_name, name_translated);
 		len = strlen(name_translated);
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-		if (strncmp(name_translated + len - 2, "_a", 2) == 0 ||
+		if ( len >= 2U && (strncmp(name_translated + len - 2, "_a", 2) == 0 ||
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-		    strncmp(name_translated + len - 2, "_b", 2) == 0) {
+		    strncmp(name_translated + len - 2, "_b", 2) == 0)) {
 			name_translated[len - 2U] = '\0';
 			for(j = 0; j < local_index; j++) {
 				if (strcmp(name_translated, abparts[j]) == 0)
@@ -1229,3 +1263,32 @@ int notify_mcu(msg2mcu msg){
 	free(cmd_buf);
 	return 0;
 }
+
+#ifdef OTA_ZST_TAR
+int remove_zst_suffix(const char *str, char *out_str, size_t max_len) {
+	if (str == NULL || out_str == NULL || max_len == 0U) {
+		OTA_LOGERR("Invalid input parameters\n");
+		return -1;
+	}
+
+	size_t len = strlen(str);
+	if (len >= max_len) {
+		OTA_LOGERR("Input string too long for output buffer\n");
+		return -1;
+	}
+
+	strncpy(out_str, str, max_len);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	out_str[max_len - 1] = '\0';  // Ensure null-termination
+
+	// Check if string ends with ".zst" and remove it
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	if (len >= 4 && strcmp(str + len - 4, ".zst") == 0) {
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		out_str[len - 4] = '\0';
+	}
+
+	return 0;
+}
+#endif

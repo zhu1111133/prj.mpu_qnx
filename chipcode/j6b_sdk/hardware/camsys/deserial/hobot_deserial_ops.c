@@ -336,7 +336,6 @@ static int32_t deserial_opu_do(struct deserial_device_s *des, deserial_op_info_t
 			g_des_op_state_names[p_user->op_state],
 			p_user->opu_wait);
 	}
-
 	osal_mutex_unlock(&p_user->ops_mutex);
 	// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_01
 	// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason 10_4_violation
@@ -355,6 +354,7 @@ static int32_t deserial_opu_do(struct deserial_device_s *des, deserial_op_info_t
 	p_user->opu_wait--;
 	if (ret < 0) {
 		/* as cancel break by signal as last */
+		//coverity[DEADCODE:SUPPRESS], ## violation reason
 		if (p_user->opu_wait == 0U)
 			p_user->op_state = (uint32_t)DES_OP_STATE_CANCEL;
 		return ret;
@@ -590,7 +590,9 @@ static int32_t deserial_opk_do(struct deserial_device_s *des, deserial_op_info_t
  * @design
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
-static void deserial_op_cancel(struct deserial_device_s *des)
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+void deserial_op_cancel(struct deserial_device_s *des)
 {
 	struct deserial_user_s *p_user = &des->muser;
 	struct os_dev * dev = &des->osdev;
@@ -627,12 +629,13 @@ static void deserial_op_nop_wake(struct deserial_device_s *des)
 {
 	struct deserial_user_s *p_user = &des->muser;
 	struct os_dev * dev = &des->osdev;
+	uint32_t i;
 
 	if (p_user->op_state != (uint32_t)DES_OP_STATE_DEFAULT) {
 		des_info(dev, "nop wake %s opu %d\n", g_des_op_state_names[p_user->op_state], p_user->opu_wait);
 		p_user->nop_state = p_user->op_state;
 		p_user->op_state = (uint32_t)DES_OP_STATE_NOP_WAKE;
-		for (uint32_t i = 0U; i < p_user->opu_wait; i++)
+		for (i = 0U; i < p_user->opu_wait; i++)
 			osal_wake_up(&p_user->opu_wq);
 	}
 
@@ -863,6 +866,7 @@ static int32_t deserial_init_result(struct deserial_device_s *des, unsigned long
 		des_err(dev, "%s arg NULL error\n", __func__);
 		return -EINVAL;
 	}
+
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	if (osal_copy_from_app(&result, (uint32_t *)arg, sizeof(uint32_t)) != 0U) {
 		des_err(dev, "%s get data from user failed", __func__);
@@ -1275,7 +1279,7 @@ static int32_t deserial_stream_put(struct deserial_device_s *des, unsigned long 
 	}
 	osal_mutex_lock(&p_user->ops_mutex);
 
-	des_debug(dev, "%s op %d:%d %s\n", __func__,
+	des_debug(dev, "%s op %d:%d %s", __func__,
 		(p_user->op_info != NULL) ? (p_user->op_store.type) : -1,
 		(p_user->op_info != NULL) ? (p_user->op_store.data) : -1,
 		(result == 0) ? "done" : "error");
@@ -1465,7 +1469,7 @@ int32_t deserial_device_open(struct deserial_device_s *des)
 	dev = &des->osdev;
 
 	osal_mutex_lock(&p_user->open_mutex);
-	des_debug(dev, "open as %u\n", p_user->open_cnt);
+	des_debug(dev, "open as %u", p_user->open_cnt);
 	if (p_user->open_cnt == 0U) {
 		osal_mutex_init(&p_user->ops_mutex); /* PRQA S 3334 */ /* mutex_init macro */
 		osal_waitqueue_init(&p_user->pre_wq);
@@ -1550,20 +1554,6 @@ int32_t deserial_device_close(struct deserial_device_s *des)
 	return 0;
 }
 
-#ifdef __QNX__
-int32_t deserial_device_unblock(struct deserial_device_s *des)
-{
-	struct deserial_user_s *p_user;
-	if (des == NULL)
-		return -ENODEV;
-	p_user = &des->muser;
-	osal_mutex_lock(&p_user->ops_mutex);
-	deserial_op_cancel(des);
-	osal_mutex_unlock(&p_user->ops_mutex);
-
-	return 0;
-}
-#endif
 /**
  * @NO{S10E02C11}
  * @ASIL{B}

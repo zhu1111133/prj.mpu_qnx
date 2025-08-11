@@ -7,7 +7,6 @@
 #ifndef HOBOT_LPWM_HW_REG_J6_H_
 #define HOBOT_LPWM_HW_REG_J6_H_
 
-#define LPWM_J6E
 #define LPWM_CORE_REG_OFFSET	12		/**< Offset of each lpwm core attr reg */
 
 /* LPWM reg bit */
@@ -151,7 +150,7 @@ extern void lpwm_single_channel_config_enable(void __iomem *base_reg, uint32_t c
 /* lpwm fusa control register */
 #define LPWM_SUBSYS_PASSWD_OFFSET	0x300	/**< Offset of passwd to base */
 #define LPWM_FAULT_INJECT_OFFSET	0x304	/**< Offset of fault injection to base */
-#ifndef LPWM_J6E //J6P REG
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP //J6P REG
 #define LPWM_FAULT_INJECT_SHIFT 	15	/**< Shift of fault injection */
 #define LPWM_FAULT_INJECT_WIDTH 	2	/**< width of fault injection */
 #define LPWM_ERR_MASK_OFFSET 		0X328	/**< Offset of err mask to base */

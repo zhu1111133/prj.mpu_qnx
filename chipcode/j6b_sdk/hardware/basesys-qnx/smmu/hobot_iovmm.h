@@ -47,7 +47,7 @@ int32_t hobot_iommu_debug_show(struct seq_file *s, void *unused);
 
 int32_t hobot_iommu_create_vmm(struct arm_smmu_master *master, struct iommu_domain *domain);
 int32_t hobot_iommu_destroy_vmm(struct arm_smmu_master *master);
-
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 struct iommu_domain *hobot_iovmm_get_domain_from_dev(struct device *dev);
 int32_t hobot_iovmm_create_debugfs(void);
 

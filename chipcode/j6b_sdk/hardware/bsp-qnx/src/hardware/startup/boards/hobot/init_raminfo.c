@@ -28,8 +28,8 @@
 #include <sys/libfdt_private.h>
 #include "startup.h"
 #include "board.h"
-#include "hobot_j6e.h"
 
+#define FDT_EXTRA_SIZE (0x80000UL)
 #define ARRAY_SIZE(x)                   (sizeof(x) / sizeof((x)[0]))
 
 static struct mem_region mem_rsvd[HOBOT_RESERVE_RAM_SIZE];
@@ -48,7 +48,7 @@ static void board_fdt_get_reserved(int node, const char *name, struct mem_region
 		return;
 	}
 
-	if (fdt_get_reg64_cells(fdt, node, 0, 1, &p_mem_rsv[heap_id].paddr, 
+	if (fdt_get_reg64_cells(fdt, node, 0, 1, &p_mem_rsv[heap_id].paddr,
 						&p_mem_rsv[heap_id].size, 2, 2) >= 0) {
 		str = strchr(name, (int)'@');
 		if (str != NULL) {
@@ -103,13 +103,13 @@ void init_raminfo(void)
 
 		add_ram(ram_rgns[i].paddr, ram_rgns[i].size);
 	}
-
+#if 0
 	/*Add sram region*/
 	as_add_containing(SRAM_START_ADDR, SRAM_START_ADDR + SRAM_SIZE - 1U, AS_ATTR_RAM, "sram", "memory");
 
 	/*Add vdsp tcm region*/
 	as_add_containing(VDSP_TCM_ADDR, VDSP_TCM_ADDR + VDSP_TCM_SIZE - 1U, AS_ATTR_RAM, "vdsp_tcm", "memory");
-
+#endif
 	/* Get reserved memory from fdt */
 	board_fdt_reserved_prepare();
 
@@ -125,8 +125,9 @@ void init_raminfo(void)
 	}
 
 	/* fdt memory */
-	alloc_ram(fdt_paddr, fdt_size, 4096);
-	as_add_containing(fdt_paddr, fdt_paddr + fdt_size - 1U, AS_ATTR_DEV, "fdt", "ram");
-
+	alloc_ram(fdt_paddr, fdt_size + FDT_EXTRA_SIZE, 4096);
+	as_add_containing(fdt_paddr, fdt_paddr + fdt_size + FDT_EXTRA_SIZE - 1U, AS_ATTR_DEV, "fdt", "ram");
+	memset((void*)(fdt_paddr + fdt_size), 0, FDT_EXTRA_SIZE);
+	fdt_size += FDT_EXTRA_SIZE;
 #endif
 }

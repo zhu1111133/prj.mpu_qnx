@@ -13,7 +13,7 @@ LIBS+=drvr hbmem ion-client regmap qh of slog2 miscfs smmu
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
 WARNING_SET= -Wno-unused-but-set-variable -Wno-unused-function -Wno-unused-variable -Wno-pointer-sign -Wno-format
-CCFLAGS = -g  $(WARNING_SET)
+CCFLAGS += -g  $(WARNING_SET)
 CCFLAGS += -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"videosys\""
 CCFLAGS += -DCONFIG_PREEMPT_RT -DPRIORITY
 CCFLAGS += -DENABLE_QNX_SMMU

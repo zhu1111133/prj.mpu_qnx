@@ -740,4 +740,22 @@
 #define ModuleId_Uart9 732
 #define ModuleId_Display0 733
 #define ModuleId_Display1 734
+
+#define ACORE_VM0 0
+#define ACORE_VM1 1
+#define ACORE_VM2 2
+#define ACORE_VM3 3
+#define ACORE_VM4 4
+#define ACORE_VM5 5
+#define ACORE_VM6 6
+#define ACORE_VM7 7
+#define RCORE_VM0 8
+#define RCORE_VM1 9
+#define RCORE_VM2 10
+#define RCORE_VM3 11
+#define RCORE_VM4 12
+#define RCORE_VM5 13
+#define RCORE_VM6 14
+#define RCORE_VM7 15
+
 #endif

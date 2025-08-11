@@ -14,6 +14,7 @@ unsigned long misc_minors[MISC_MINOR_NUM];
 osal_mutex_t misc_mtx;
 bool is_lock_init = false;
 static pthread_attr_t pthread_default_attr;
+static osal_mutex_t default_attr_lock = PTHREAD_MUTEX_INITIALIZER;
 
 static int32_t cdev_common_open(resmgr_context_t *ctp, io_open_t *msg,
 			RESMGR_HANDLE_T *handle, void *extra)
@@ -349,13 +350,20 @@ int32_t qnx_drv_register_ops(struct qnx_cdev *cdev, const char *dev_name, dev_t 
 static void init_default_attr(pthread_attr_t *attr)
 {
 	struct sched_param param;
-	pthread_attr_init(attr);
-	pthread_attr_setschedpolicy(attr, SCHED_FIFO);
-	param.sched_priority = DEFAULT_DISPATCH_PRIORITY;
-	pthread_attr_setschedparam(attr, &param);
-	sched_setparam(0, &param);
-	pthread_attr_setstacksize(attr, 64 * 1024 * 2);
-	pthread_attr_setinheritsched(attr, PTHREAD_EXPLICIT_SCHED);
+	static uint32_t init_flag = 0;
+
+	osal_mutex_lock(&default_attr_lock);
+	if (init_flag == 0) {
+		memset(&param, 0, sizeof(param));
+		pthread_attr_init(attr);
+		pthread_attr_setschedpolicy(attr, SCHED_FIFO);
+		param.sched_priority = DEFAULT_DISPATCH_PRIORITY;
+		pthread_attr_setschedparam(attr, &param);
+		pthread_attr_setstacksize(attr, 64 * 1024 * 2);
+		pthread_attr_setinheritsched(attr, PTHREAD_EXPLICIT_SCHED);
+		init_flag = 1;
+	}
+	osal_mutex_unlock(&default_attr_lock);
 }
 
 static void *qnx_cdev_io_thread(void *data)
@@ -452,7 +460,8 @@ int32_t qnx_drv_register(struct qnx_cdev *cdev, const char *dev_name)
 			cdev->pool_attr.hi_water = 4U;
 		if (cdev->pool_attr.increment == 0U)
 			cdev->pool_attr.increment = 1U;
-		cdev->pool_attr.maximum = 25;
+		if (cdev->pool_attr.maximum == 0U)
+			cdev->pool_attr.maximum = 50U;
 		cdev->pool_attr.tid_name = cdev->name;
 
 		if((cdev->tpp = thread_pool_create(&cdev->pool_attr,

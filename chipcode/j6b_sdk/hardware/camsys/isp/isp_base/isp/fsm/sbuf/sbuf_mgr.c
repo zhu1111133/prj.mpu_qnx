@@ -18,7 +18,6 @@
 */
 
 #include "sbuf_mgr.h"
-#include "sbuf_func.h"
 
 #if defined(CUR_MOD_NAME)
 #undef CUR_MOD_NAME
@@ -59,6 +58,7 @@ int is_sbuf_inited(struct sbuf_mgr *p_sbuf_mgr)
 
 static int sbuf_mgr_alloc_sbuf(struct sbuf_mgr *p_sbuf_mgr)
 {
+	int i;
 
 	if (is_sbuf_inited(p_sbuf_mgr)) {
 		LOG(LOG_ERR, "[hw%d][slot%d]Error: sbuf alloc should not be called twice.", p_sbuf_mgr->hw_id, p_sbuf_mgr->slot_id);
@@ -70,8 +70,45 @@ static int sbuf_mgr_alloc_sbuf(struct sbuf_mgr *p_sbuf_mgr)
 
 	/* Allocate one more page for user-space mapping. */
 	p_sbuf_mgr->len_allocated = p_sbuf_mgr->len_used - 1 + PAGE_SIZE;
+#ifdef __linux__
+	p_sbuf_mgr->buf_allocated = vmalloc_user(p_sbuf_mgr->len_allocated);
+	if (!p_sbuf_mgr->buf_allocated) {
+		LOG(LOG_CRIT, "[hw%d][slot%d]Alloc memory failed.", p_sbuf_mgr->hw_id, p_sbuf_mgr->slot_id);
+		return -ENOMEM;
+	}
 
-	sbuf_alloc_share_memory_os(p_sbuf_mgr);
+	/* Make the used buffer page aligned. */
+	p_sbuf_mgr->buf_used = (void *)(((unsigned long)p_sbuf_mgr->buf_allocated + PAGE_SIZE - 1) & PAGE_MASK);
+
+	LOG(LOG_INFO, "[hw%d][slot%d]sbuf: len_needed: %zu, len_alloc: %u, len_used: %u, page_size: %lu, buf_alloc: %pK, buf_used: %pK.",
+	    p_sbuf_mgr->hw_id, p_sbuf_mgr->slot_id, sizeof(struct fw_sbuf), p_sbuf_mgr->len_allocated, p_sbuf_mgr->len_used,
+	    PAGE_SIZE, p_sbuf_mgr->buf_allocated, p_sbuf_mgr->buf_used);
+
+	/* Set the page as reserved so that it won't be swapped out. */
+	for (i = 0; i < p_sbuf_mgr->len_used; i += PAGE_SIZE) {
+		SetPageReserved(vmalloc_to_page(p_sbuf_mgr->buf_used + i));
+	}
+#elif defined(__QNX__)
+        p_sbuf_mgr->shm_fd = shm_open(SHM_ANON, O_RDWR | O_CREAT | O_TRUNC, 0600);
+        if(p_sbuf_mgr->shm_fd < 0) {
+                LOG(LOG_CRIT, "[hw%d][slot%d] shm_open failed.", p_sbuf_mgr->hw_id, p_sbuf_mgr->slot_id);
+                return -EBADF;
+        }
+        ftruncate(p_sbuf_mgr->shm_fd, p_sbuf_mgr->len_allocated);
+        p_sbuf_mgr->buf_allocated = mmap(NULL, p_sbuf_mgr->len_allocated, PROT_READ | PROT_WRITE, MAP_SHARED, p_sbuf_mgr->shm_fd, 0);
+        if (!p_sbuf_mgr->buf_allocated) {
+                close(p_sbuf_mgr->shm_fd);
+                LOG(LOG_CRIT, "[hw%d][slot%d]Alloc memory failed.", p_sbuf_mgr->hw_id, p_sbuf_mgr->slot_id);
+                return -ENOMEM;
+        }
+        /* Make the used buffer page aligned. */
+        //p_sbuf_mgr->buf_used = (void *)(((unsigned long)p_sbuf_mgr->buf_allocated + PAGE_SIZE - 1) & PAGE_MASK);
+        p_sbuf_mgr->buf_used = p_sbuf_mgr->buf_allocated;
+
+        LOG(LOG_INFO, "[hw%d][slot%d]sbuf: len_needed: %zu, len_alloc: %u, len_used: %u, page_size: %lu, buf_alloc: %pK, buf_used: %pK.",
+            p_sbuf_mgr->hw_id, p_sbuf_mgr->slot_id, sizeof(struct fw_sbuf), p_sbuf_mgr->len_allocated, p_sbuf_mgr->len_used,
+            PAGE_SIZE, p_sbuf_mgr->buf_allocated, p_sbuf_mgr->buf_used);
+#endif
 	return 0;
 }
 

@@ -6,8 +6,10 @@
 #ifndef HOBOT_JPU_REG_H
 #define HOBOT_JPU_REG_H
 
-#ifndef __QNX__
+#ifdef __linux__
 #include <linux/io.h>
+#else
+#include "linux_compat/io.h"
 #endif
 
 #define JPU_READL(addr)                 (readl(dev->regs_base + (addr)))

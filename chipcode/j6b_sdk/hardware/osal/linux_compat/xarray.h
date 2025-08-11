@@ -28,35 +28,12 @@
 #define __rcu
 #define CONFIG_BASE_SMALL 0
 
-
-#define BUG()	printf("\n%s:%d, bug occurs!\n", __FUNCTION__, __LINE__)
-#define BUG_ON(condition) do { if (unlikely(condition)) BUG(); } while (0)
-#define WARN()	printf("\n%s:%d, warning!\n", __FUNCTION__, __LINE__)
-#define WARN_ON(condition) do { if (unlikely(condition)) WARN(); } while (0)
-
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct callback_head {
 	struct callback_head *next;
 	void (*func)(struct callback_head *head);
 };
 #define rcu_head callback_head
-
-
-static inline int __ffs(unsigned int x) {
-	if (x == 0U) {
-		return 0;
-	}
-
-	return 1 + __builtin_ctz(x);
-}
-
-static inline unsigned long __ffsl(unsigned long word)
-{
-	if (word == 0UL) {
-		return 0UL;
-	}
-	return 1UL + (unsigned long)__builtin_ctzl(word);
-}
 
 /*
  * The bottom two bits of the entry determine how the XArray interprets
@@ -91,6 +68,7 @@ static inline unsigned long __ffsl(unsigned long word)
  */
 static inline void *xa_mk_value(unsigned long value)
 {
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
 	WARN_ON((long)value < 0);
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
 	return (void *)((value << 1U) | 1U);

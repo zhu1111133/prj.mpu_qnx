@@ -25,6 +25,10 @@ int32_t hb_vin_i2c_read(uint32_t port, uint32_t reg_addr);
 
 int32_t hb_vin_i2c_write(uint32_t port, uint32_t reg_addr, uint16_t value);
 
+int32_t hb_vin_i2c_block_read(uint32_t port, uint32_t subdev, uint32_t reg_addr, char *buffer, uint32_t size);
+
+int32_t hb_vin_i2c_block_write(uint32_t port, uint32_t subdev, uint32_t reg_addr, char *buffer, uint32_t size);
+
 int32_t hb_vin_dynamic_switch_fps(uint32_t port, uint32_t fps);
 
 int32_t hb_vin_parse_embed_data(uint32_t port, char *embed_raw, struct embed_data_info_s *embed_info);

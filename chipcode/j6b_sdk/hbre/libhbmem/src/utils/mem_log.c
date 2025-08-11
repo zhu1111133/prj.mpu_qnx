@@ -9,9 +9,7 @@
 #ifdef __linux__
 #include <sys/syscall.h>
 #define hb_gettid() syscall(SYS_gettid)
-#endif
-
-#ifdef __QNX__
+#else
 #include <process.h>
 #define hb_gettid() gettid()
 #endif
@@ -84,8 +82,13 @@ void mem_osal_log(int32_t level, const char *format, ...)
 		return;
 	}
 
+#ifdef __QNX__
 	(void)snprintf(secPrefix, MAX_PRINT_LENGTH, "[%.5lf][%d:%d]",
 		(float)mem_gettime_us()/1000000.0, getpid(), hb_gettid());
+#else
+	(void)snprintf(secPrefix, MAX_PRINT_LENGTH, "[%.5lf][%d:%ld]",
+		(float)mem_gettime_us()/1000000.0, getpid(), hb_gettid());
+#endif
 
 	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_start(ptr, format);/* PRQA S 5140 */

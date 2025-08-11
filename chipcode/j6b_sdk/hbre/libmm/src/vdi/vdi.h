@@ -3,19 +3,15 @@
  *            Copyright 2019 Horizon Robotics, Inc.
  *                   All rights reserved.
  *************************************************************************/
-#ifndef HB_LINUX_VDI_H
-#define HB_LINUX_VDI_H
+#ifndef HB_VDI_H
+#define HB_VDI_H
 
 #include <stddef.h>
 #include <stdio.h>
 #include "vpuconfig.h"
 #include "vputypes.h"
 #define USE_ION
-#if defined(__QNX__)
-#include "qnx/include/hobot_vpu_user.h"
-#else
 #include "linux/include/hobot_vpu_user.h"
-#endif
 #ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
 #include "wave5/wave/wave5_regdefine.h"
 #endif
@@ -30,7 +26,7 @@
 #define VPU_LOCK_BUSY_CHECK_TIMEOUT          120000
 #define VPU_LOCK_BUSY_CHECK_CNT              60
 
-#define SUPPORT_MULTI_CORE_IN_ONE_DRIVER
+// #define SUPPORT_MULTI_CORE_IN_ONE_DRIVER
 #define MAX_VPU_CORE_NUM MAX_NUM_VPU_CORE
 
 #define MAX_VPU_BUFFER_POOL 1000
@@ -88,6 +84,16 @@ extern "C" {
 	Int32 vdi_probe(Int32 core_idx);
 	Int32 vdi_init(Int32 core_idx);
 	Int32 vdi_release(Int32 core_idx);	//this function may be called only at system off.
+
+#ifdef __QNX__
+	#define VPU_INSTANCE_POOL_PATH "/tmp/vpu_inst_pool_shm"
+	uint64_t vdi_mmap_register_addr(uint64_t phys, uint32_t size);
+	void vdi_munmap_register_addr(uint64_t virt, uint32_t size);
+	uint64_t vdi_mmap_instance_pool(const char *shm_path, uint32_t size, int32_t *shm_fd);
+	void vdi_munmap_instance_pool(uint64_t virt, uint32_t size, int32_t shm_fd);
+	uint64_t vdi_mmap_combuf_vaddr(hb_vpu_drv_buffer_t *vdb);
+	void vdi_munmap_combuf_vaddr(hb_vpu_drv_buffer_t *vdb);
+#endif
 
 	hb_vpu_instance_pool_t * vdi_get_instance_pool(Int32 core_idx);
 	Int32 vdi_get_common_memory(Int32 core_idx, vpu_buffer_t *vb);
@@ -172,4 +178,4 @@ extern "C" {
 #if defined (__cplusplus)
 }
 #endif
-#endif				/* HB_LINUX_VDI_H */
+#endif				/* HB_VDI_H */

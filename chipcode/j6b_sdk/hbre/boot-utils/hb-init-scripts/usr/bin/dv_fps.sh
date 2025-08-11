@@ -195,7 +195,7 @@ fps_pipe()
 pipe_init_mask=0
 fps_do()
 {
-	flow_fps_info=$(cat /sys/devices/virtual/vps/flow/fps)
+	flow_fps_info=$(cat /sys/kernel/debug/vps/fps)
 	ret=0
 	pipe_has=0
 	while IFS= read -r line; do
@@ -219,7 +219,8 @@ fps_do()
 				ofps1=$(echo $line | grep -Eo 'och1\ +[0-9]+'|awk -F ' ' '{print $2}')
 				ofps3=$(echo $line | grep -Eo 'och3\ +[0-9]+'|awk -F ' ' '{print $2}')
 				ofps4=$(echo $line | grep -Eo 'och4\ +[0-9]+'|awk -F ' ' '{print $2}')
-				ofps=$(echo "$ofps0 $ofps1 $ofps3 $ofps4" | tr ' ' '\n' | sort -n | awk '$1!=0 {print; exit}')
+				ofps=$(echo "$ofps0 $ofps1 $ofps3 $ofps4" | tr ' ' '\n' | sort -n |\
+						awk ' $1!=0 && !found {print $1;found=1;exit} END {if (!found) print 0}')
 			else
 				ofps=$(echo $line | grep -Eo 'och0\ +[0-9]+'|awk -F ' ' '{print $2}')
 			fi

@@ -63,7 +63,7 @@ typedef struct txser_emode_type_s {
  * v     - version string of this emode
  * d     - the private data for this emode
  */
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+ //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10.01
 #define TXSER_EMADD(m, v, d)	{ (int32_t)(m), #m, v, (void *)(d) }
 /**
  * @def TXSER_EMEND
@@ -85,6 +85,7 @@ typedef struct txser_info_s {
 	uint32_t txser_addr;
 	uint32_t bus_timeout;
 #ifdef CAM_CONFIG_INFO_LEGACY_COMPATIBLE
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 	uint32_t gpio_num;
 	int32_t gpio_pin[GPIO_NUMBER];
 	int32_t gpio_level[GPIO_NUMBER];
@@ -93,7 +94,7 @@ typedef struct txser_info_s {
 	int32_t gpio_levels;
 	uint32_t lane_mode; /* bit[1:0/3:2]-0:default,n:lane num; bit[4]-0:dphy,1:cphy; bit[5]-0:2*4mode,1:4*2mode; bit[6]-phy deskew */
 	uint32_t reset_delay;
-	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 	uint32_t extra_mode;
 	uint32_t txser_attr;
 	int32_t txser_gpio[TXS_GPIO_MAX];

@@ -27,7 +27,11 @@
 #define VIO_IOC_SET_ATTR _IOW(VIO_IOC_MAGIC, 1u, int)
 #define VIO_IOC_GET_ATTR _IOR(VIO_IOC_MAGIC, 2u, int)
 #define VIO_IOC_SET_ATTR_EX _IOW(VIO_IOC_MAGIC, 3u, int)
+#ifdef __linux__
+#define VIO_IOC_GET_ATTR_EX _IOW(VIO_IOC_MAGIC, 4u, int)
+#elif defined(__QNX__)
 #define VIO_IOC_GET_ATTR_EX _IOWR(VIO_IOC_MAGIC, 4u, int)
+#endif
 
 #define VIO_IOC_SET_ICH_ATTR _IOW(VIO_IOC_MAGIC, 5u, int)
 #define VIO_IOC_SET_ICH_ATTR_EX _IOW(VIO_IOC_MAGIC, 6u, int)
@@ -41,12 +45,18 @@
 #define VIO_IOC_STOP _IOW(VIO_IOC_MAGIC, 14u, int)
 #define VIO_IOC_DQBUF _IOR(VIO_IOC_MAGIC, 15u, int)
 #define VIO_IOC_QBUF _IOW(VIO_IOC_MAGIC, 16u, int)
+#ifdef __linux__
+#define VIO_IOC_SET_CTRL _IOW(VIO_IOC_MAGIC, 17u, int)
+#define VIO_IOC_GET_CTRL _IOWR(VIO_IOC_MAGIC, 18u, int)
+#elif defined(__QNX__)
 #define VIO_IOC_SET_CTRL _IOWR(VIO_IOC_MAGIC, 17u, struct vpf_ext_ctrl)
 #define VIO_IOC_GET_CTRL _IOWR(VIO_IOC_MAGIC, 18u, struct vpf_ext_ctrl)
+#endif
 #define VIO_IOC_FLUSH_FRAME _IO(VIO_IOC_MAGIC, 19u)
 #define VIO_IOC_SET_INTER_ATTR _IOW(VIO_IOC_MAGIC, 20u, int)
 #define VIO_IOC_GET_VERSION _IOR(VIO_IOC_MAGIC, 21u, int)
 #define VIO_IOC_EVENT_CB    _IOWR(VIO_IOC_MAGIC, 22u, int)
+#define VIO_IOC_EVENT_FILTER    _IOW(VIO_IOC_MAGIC, 23u, int)
 
 #define VIO_IOC_BIND_FLOW _IOWR(VIO_IOC_MAGIC, 30u, int)
 #define VIO_IOC_BIND_NODE _IOWR(VIO_IOC_MAGIC, 31u, int)
@@ -56,6 +66,7 @@
 #define VIO_IOC_DEL_NODE _IOW(VIO_IOC_MAGIC, 36u, int)
 
 #define VIO_IOC_DBG_CTRL _IOWR(VIO_IOC_MAGIC, 50u, int)
+#define VIO_IOC_SYS_INFO _IOWR(VIO_IOC_MAGIC, 51u, int)
 
 /* debug sys */
 #define VIO_DBG_GET_FMGR_STATS 0xf500001
@@ -97,16 +108,16 @@ int32_t vpf_node_get_shm_buffer(int32_t dev_fd, vpf_shm_buf_t *share_buf, uint32
 	int32_t ret = 0;
 	struct _server_info info;
 
-	if (size == 0u) {
-		share_buf->size = 0;
-		return 0;
-	}
-
 	if (share_buf == NULL) {
-		ret = HBN_STATUS_INVALID_NULL_PTR;
+		ret = -HBN_STATUS_INVALID_NULL_PTR;
 		vpf_err("share_buf is null\n");
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],  ## violation reason SYSSW_V_15.1_01
 		goto err;
+	}
+
+	if (size == 0u) {
+		share_buf->size = 0;
+		return 0;
 	}
 
 	if (ConnectServerInfo(0, dev_fd, &info) != dev_fd) {
@@ -270,6 +281,9 @@ int32_t vpf_ioc_bind_ctx(int32_t fd, int32_t *value)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_BIND_CTX, value, sizeof(*value));
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_BIND_CTX (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -307,6 +321,9 @@ int32_t vpf_ioc_set_attr(int32_t fd, void *attr, size_t size)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_SET_ATTR, attr, size);
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_SET_ATTR (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -343,7 +360,9 @@ int32_t vpf_ioc_get_attr(int32_t fd, void *attr, size_t size)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
-
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_GET_ATTR, attr, size);
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_GET_ATTR (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -381,6 +400,9 @@ int32_t vpf_ioc_set_attr_ex(int32_t fd, void *attr, size_t size)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_SET_ATTR_EX, attr, size);
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_SET_ATTR_EX (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -418,6 +440,9 @@ int32_t vpf_ioc_get_attr_ex(int32_t fd, void *attr, size_t size)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_GET_ATTR_EX, attr, size);
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_GET_ATTR_EX (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -455,6 +480,9 @@ int32_t vpf_ioc_reqbufs(int32_t fd, void *alloc_attr, size_t size)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_REQBUFS, alloc_attr, size);
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_REQBUFS (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -492,6 +520,9 @@ int32_t vpf_ioc_querybuf(int32_t fd, void *buf_info, size_t size)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_QUERYBUF, buf_info, size);
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_QUERYBUF (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -529,6 +560,9 @@ int32_t vpf_ioc_set_och_attr(int32_t fd, void *attr, size_t size)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_SET_OCH_ATTR, attr, size);
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_SET_OCH_ATTR (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -566,6 +600,9 @@ int32_t vpf_ioc_set_och_attr_ex(int32_t fd, void *attr, size_t size)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_SET_OCH_ATTR_EX, attr, size);
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_SET_OCH_ATTR_EX (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -603,6 +640,9 @@ int32_t vpf_ioc_get_ochn_attr(int32_t fd, void *attr, size_t size)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_GET_OCH_ATTR, attr, size);
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_GET_OCH_ATTR (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -640,6 +680,9 @@ int32_t vpf_ioc_set_ich_attr(int32_t fd, void *attr, size_t size)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_SET_ICH_ATTR, attr, size);
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_SET_ICH_ATTR (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -677,6 +720,9 @@ int32_t vpf_ioc_set_ich_attr_ex(int32_t fd, void *attr, size_t size)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_SET_ICH_ATTR_EX, attr, size);
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_SET_ICH_ATTR_EX (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -714,6 +760,9 @@ int32_t vpf_ioc_get_ich_attr(int32_t fd, void *attr, size_t size)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_GET_ICH_ATTR, attr, size);
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_GET_ICH_ATTR (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -751,6 +800,9 @@ int32_t vpf_ioc_set_inter_attr(int32_t fd, void *attr, size_t size)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_SET_INTER_ATTR, attr, size);
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_SET_INTER_ATTR (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -788,6 +840,9 @@ int32_t vpf_ioc_set_ctrl(int32_t fd, void *ext_ctrl, size_t size)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_SET_CTRL, ext_ctrl, size);
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_SET_CTRL (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -825,6 +880,9 @@ int32_t vpf_ioc_get_ctrl(int32_t fd, void *ext_ctrl, size_t size)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_GET_CTRL, ext_ctrl, size);
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_GET_CTRL (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -862,6 +920,9 @@ osal_static int32_t vpf_ioc_dbg_ctrl(int32_t fd, void *ext_ctrl, size_t size)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_DBG_CTRL, ext_ctrl, size);
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_DBG_CTRL (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -898,7 +959,9 @@ int32_t vpf_ioc_start(int32_t fd)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
-
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_START, NULL, 0);
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_START (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -935,6 +998,9 @@ int32_t vpf_ioc_stop(int32_t fd)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_STOP, NULL, 0);
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_STOP (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -973,6 +1039,9 @@ int32_t vpf_ioc_dqbuf(int32_t fd, frame_desc_t *framedesc)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_DQBUF, framedesc, sizeof(*framedesc));
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_DQBUF (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -1010,6 +1079,9 @@ int32_t vpf_ioc_qbuf(int32_t fd, frame_desc_t *framedesc)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_QBUF, framedesc, sizeof(*framedesc));
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_QBUF (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -1047,6 +1119,9 @@ int32_t vpf_ioc_event_callback(int32_t fd, void *data, size_t size)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_EVENT_CB, data, size);
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_EVENT_CB (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -1100,13 +1175,13 @@ osal_static void vio_dbg_log_show(int32_t fd, uint32_t id)
 #if defined __linux__
 	if (ret < 0)
 		return;
-	vpf_log("\n%s", ext_ctrl.arg);
+	vpf_log("\n%s", buf);
 #elif defined __QNX__
 	if (ret < 0) {
 		vpf_node_put_shm_buffer(&ext_ctrl.shm_buf);
 		return;
 	}
-	vpf_log("\n%s", ext_ctrl.arg);
+	vpf_log("\n%s", buf);
 	vpf_node_put_shm_buffer(&ext_ctrl.shm_buf);
 #endif
 }
@@ -1225,8 +1300,11 @@ int32_t vpf_ioc_flush_frame(int32_t fd)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_FLUSH_FRAME, NULL, 0);
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_FLUSH_FRAME (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -1264,6 +1342,9 @@ int32_t vpf_ioc_get_version(int32_t fd, hbn_version_t *version)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_GET_VERSION, version, sizeof(*version));
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_GET_VERSION (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -1301,6 +1382,9 @@ int32_t vpf_ioc_bind_flow(int32_t fd, uint32_t *flow_id)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_BIND_FLOW, flow_id, sizeof(*flow_id));
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_BIND_FLOW (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -1338,6 +1422,9 @@ int32_t vpf_ioc_add_node(int32_t fd, uint32_t flow_id)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_ADD_NODE, &flow_id, sizeof(flow_id));
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_ADD_NODE (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -1375,7 +1462,10 @@ int32_t vpf_ioc_del_node(int32_t fd, uint32_t flow_id)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
-	ret = ioctl(fd, VIO_IOC_DEL_NODE, &flow_id);
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+	ret = osal_ioctl(fd, VIO_IOC_DEL_NODE, &flow_id, sizeof(flow_id));
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_DEL_NODE (%d - %s)\n", /*PRQA S 1036,4423,1035*/
 			errno, strerror(errno));
@@ -1411,6 +1501,9 @@ int32_t vpf_ioc_bind_node(int32_t fd, uint32_t bind_flag)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_BIND_NODE, &bind_flag, sizeof(bind_flag));
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_BIND_NODE (%d - %s)\n", /*PRQA S 1036,4423,1035*/
@@ -1421,6 +1514,45 @@ int32_t vpf_ioc_bind_node(int32_t fd, uint32_t bind_flag)
 	return 0;
 }
 
+/**
+ * @NO{S09E05C02U}
+ * @ASIL{B}
+ * @brief Send bind command to build up binding relationship;
+ *
+ * @param[in] fd: vnode channel fd
+ * @param[in] flow_id: flow id
+ *
+ * @retval zero: Success
+ * @retval Less than zero: Fail, return error code
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t vpf_ioc_set_event_filter(int32_t fd, uint32_t event_filter)
+{
+	int32_t ret = -1;
+
+	if (fd < 0) {
+		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
+		return ret;
+	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+	ret = osal_ioctl(fd, VIO_IOC_EVENT_FILTER, &event_filter, sizeof(event_filter));
+	if (ret < 0) {
+		vpf_err("failed to ioctl: VIO_IOC_EVENT_FILTER (%d - %s)\n", /*PRQA S 1036,4423,1035*/
+			errno, strerror(errno));
+		return ret;
+	}
+
+	return 0;
+}
 /**
  * @NO{S09E05C02U}
  * @ASIL{B}
@@ -1448,7 +1580,10 @@ int32_t vpf_ioc_unbind_node(int32_t fd, uint32_t bind_flag)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
-	ret = ioctl(fd, VIO_IOC_UNBIND_NODE, &bind_flag);
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+	ret = osal_ioctl(fd, VIO_IOC_UNBIND_NODE, &bind_flag, sizeof(bind_flag));
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_UNBIND_NODE (%d - %s)\n", /*PRQA S 1036,4423,1035*/
 			errno, strerror(errno));
@@ -1458,6 +1593,49 @@ int32_t vpf_ioc_unbind_node(int32_t fd, uint32_t bind_flag)
 	return 0;
 }
 
+/**
+ * @NO{S09E05C02U}
+ * @ASIL{B}
+ * @brief Get camsys ip information;
+ *
+ * @param[in] fd: vnode channel fd
+ * @param[in] flow_id: flow id
+ *
+ * @retval zero or one: Success
+ * @retval Less than zero: Fail, return error code
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+ int32_t vpf_ioc_get_sys_info(int32_t fd, void *param, size_t size)
+ {
+	int32_t ret = -1;
+
+	if (fd < 0) {
+		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
+		return ret;
+	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+	ret = osal_ioctl(fd, VIO_IOC_SYS_INFO, param, size);
+	if (ret < 0) {
+		if (errno == EFAULT) {
+			vpf_warn("get sys info by ioctl no success(%d - %s)\n", /*PRQA S 1036,4423,1035*/
+				errno, strerror(errno));
+			return 1;
+		}
+		vpf_err("failed to ioctl: VIO_IOC_SYS_INFO (%d - %s)\n", /*PRQA S 1036,4423,1035*/
+			errno, strerror(errno));
+		return ret;
+	}
+	return 0;
+ }
 /**
  * @NO{S09E05C02U}
  * @ASIL{B}
@@ -1485,8 +1663,11 @@ int32_t vpf_ioc_check_hw_status(int32_t fd)
 		vpf_err("invalid param: %d\n", fd); /*PRQA S 1036,4423,1035*/
 		return ret;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(fd, VIO_IOC_CHK_HW_STATUS, NULL, 0);
 	if (ret < 0) {
 		vpf_err("failed to ioctl: VIO_IOC_CHK_HW_STATUS (%d - %s)\n", /*PRQA S 1036,4423,1035*/

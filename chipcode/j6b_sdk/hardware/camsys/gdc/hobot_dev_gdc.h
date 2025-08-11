@@ -24,6 +24,7 @@
 #define GDC1_HW_ID  1u
 #define GDC_MAX_HW_ID  2u
 
+#define GDC_CTX_MAXIMUM 24u
 /**
  * @enum gdc_dev_status
  * Describe gdc working mode
@@ -96,12 +97,6 @@ struct gdc_subdev {
 	 * range:N/A; default: N/A
 	 */
 	struct gdc_iommu_addr map_addr;
-	/**
-	 * @var gdc_subdev::dynamic_update
-	 * dynamic update flag.
-	 * range:N/A; default: N/A
-	 */
-	u32 dynamic_update;
 };
 
 /**
@@ -155,7 +150,7 @@ struct hobot_gdc_dev {
 	 * The interrupt number of the gdc.
 	 * range:N/A; default: N/A
 	 */
-   	s32 irq;
+	s32 irq;
 	/**
 	 * @var hobot_gdc_dev::ctx_id
 	 * current working context id.
@@ -185,13 +180,13 @@ struct hobot_gdc_dev {
 	 * gdc sub-device.
 	 * range:N/A; default: N/A
 	 */
-	struct gdc_subdev subdev[VIO_MAX_STREAM][2];
+	struct gdc_subdev subdev[GDC_CTX_MAXIMUM][2];
 	/**
 	 * @var hobot_gdc_dev::vnode
 	 * gdc abstract virtual node.
 	 * range:N/A; default: N/A
 	 */
-	struct vio_node vnode[VIO_MAX_STREAM];
+	struct vio_node vnode[GDC_CTX_MAXIMUM];
 	/**
 	 * @var hobot_gdc_dev::vnode
 	 * gdc hardware loading description.

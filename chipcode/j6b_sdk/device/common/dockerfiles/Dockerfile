@@ -30,7 +30,7 @@ RUN apt update && \
     libncurses-dev libgmp-dev qemu-user-static \
     python3-dev python3 python3-venv python3-pip python-is-python3 \
     rsync lz4 u-boot-tools device-tree-compiler libpcre3 fakeroot libfdt-dev \
-    libmpc-dev docker.io \
+    libmpc-dev docker.io lsb-release python3-requests\
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
@@ -48,8 +48,16 @@ RUN python3 -m venv ${HOME}/.local/build-python3-env
 RUN . ${HOME}/.local/build-python3-env/bin/activate && \
     python3 -m pip install --upgrade pip && \
     pip3 install cffi cryptography progressbar pycparser pyelftools fastecdsa \
-    meson==0.63.0 ninja==1.11.1 \
+    meson==0.63.0 ninja==1.11.1 zstandard==0.23.0\
     GitPython==3.1.41 sel4-deps==0.3.1 pyopenssl -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+# for lantin hypervisor
+RUN apt update && apt install -y --no-install-recommends dialog ninja-build libxml2-utils libarchive-dev haskell-stack
+
+RUN . ${HOME}/.local/build-python3-env/bin/activate && \
+    pip3 install pyyaml pyfdt pylibfdt jinja2 plyplus future aenum pyelftools \
+    sortedcontainers ordered_set six simpleeval libarchive-c ruamel.yaml==0.17.21 anytree lopper==1.1.0 textual==0.19.1 jsonschema --upgrade packaging
+# end for lantin hypervisor
 
 # external port
 EXPOSE 22

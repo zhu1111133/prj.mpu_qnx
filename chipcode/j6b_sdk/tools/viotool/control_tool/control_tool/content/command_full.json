@@ -1636,6 +1636,22 @@
 			"description": "iridix_gtm_lut_y",
             "value": 129
         },
+	"CALIBRATION_IRIDIX_GTM_ENABLE": {
+			"description": "iridix_gtm_lut_enable",
+            "value": 205
+        },
+        "CALIBRATION_IRIDIX_GTM_LUT_Y_EV1": {
+			"description": "iridix_gtm_lut_y_ev1",
+            "value": 206
+        },
+        "CALIBRATION_IRIDIX_GTM_LUT_Y_EV2": {
+			"description": "iridix_gtm_lut_y_ev2",
+            "value": 207
+        },
+        "CALIBRATION_IRIDIX_GTM_THRESHOLD": {
+			"description": "iridix_gtm_threshold,[0]ev1_threshold [1]ev2_threshold [2]dynamic_gtm_sw",
+            "value": 208
+        },
         "CALIBRATION_GAMMA_BLACK_LEVELS": {
 			"description": "gamma_black_levels: [0]FE Black level in / BE Black level out [1]FE Black level out / BE Black level in [2]Alpha, r0 only.",
             "value": 131
@@ -1689,8 +1705,12 @@
 			"description": "calibration gamma ev2 lut",
             "value": 145
         },
+		"CALIBRATION_GAMMA_EV3": {
+			"description": "calibration gamma ev3 lut",
+            "value": 209
+        },
 		"CALIBRATION_GAMMA_THRESHOLD": {
-			"description": "calibration dynamic gamma threshold, [0] ev1_threshold [1] ev2_threshold [2] dynamic_gamma_sw [4] exp th",
+			"description": "calibration dynamic gamma threshold, [0] ev1_threshold [1] ev2_threshold [2] dynamic_gamma_sw [3] exp th [4] ev3_threshold",
             "value": 146
         },
 		"CALIBRATION_IRIDIX_ASYMMETRY_EV1": {
@@ -1741,16 +1761,12 @@
 			"description": "ccm temper threshold. [0]:medium/low threshold [1]:high/medium threshold; -a-[0]-d40-[1]-d50-",
             "value": 161
         },
-		"CALIBRATION_TUNING_CHANGE_PARAM": {
-			"description": "rgbir mode ctrl. [0]:ev1 [1]:ev_l_holg [2]:ev_h_hold [3]: frame_count",
-            "value": 162
-        },
 		"CALIBRATION_MODULE_BYPASS_PARAM": {
 			"description": "module bypass, value:[0,1]. [0]:ge [1]:dp [2]:dpc [3]:digital_gain [4]:fs_channel_switch [5]:sinter [6]:white_balance [7]:radial_shanding [8]:mesh_shading [9]:iridix [10]:demosaic [11]:digital_gain_iridix [12]:position_digital_gain [13]:cnr [14]:sensor_offset_wdr [15]:wdr_gain [16]: ca_correction [17]: pf; [18]: ccm",
             "value": 163
         },
         "CALIBRATION_CIM_DEC_CONFIG": {
-			"description": "CIM DEC CFG. [0]:enable/disable, value:[0,1]; [1]:valid id, value:[0,32]; [2]:l_clip, value:[0, 2^20-1]; [4]:h_clip, value:[l_clip, 2^24-1];",
+			"description": "CIM DEC CFG. [0]:enable/disable, value:[0,1]; [1]:valid id, value:[0,32]; [2]:l_clip, value:[0, 2^20-1]; [3]:h_clip, value:[l_clip, 2^24-1];",
             "value": 301
         },
         "CALIBRATION_CIM_DEC_LUT_IN": {
@@ -1766,7 +1782,7 @@
             "value": 304
         },
         "CALIBRATION_CIM_CPD_CONFIG": {
-			"description": "CIM CPD CFG. [0]:enable/disable, value:[0,1]; [1]: valid id, value:[0, 32]; [2]: l_clip, value:[0, 2^20-1]; [4]:h_clip, value:[l_clip, 2^20-1];",
+			"description": "CIM CPD CFG. [0]:enable/disable, value:[0,1]; [1]: valid id, value:[0, 32]; [2]: l_clip, value:[0, 2^20-1]; [3]:h_clip, value:[l_clip, 2^20-1];",
             "value": 305
         },
         "CALIBRATION_CIM_CPD_LUT_IN": {
@@ -1781,6 +1797,122 @@
 			"description": "CIM CPD LUT SLOPE. value:[0,2^25]",
             "value": 308
         },
+		"CALIBRATION_LIGHT_SRC_A": {
+            "description": "CALIBRATION_LIGHT_SRC_A",
+            "value": 172
+        },
+		"CALIBRATION_LIGHT_SRC_TL84": {
+            "description": "CALIBRATION_LIGHT_SRC_TL84",
+            "value": 173
+        },
+		"CALIBRATION_LIGHT_SRC_D50": {
+            "description": "CALIBRATION_LIGHT_SRC_D50",
+            "value": 174
+        },
+		"CALIBRATION_RG_POS_A": {
+            "description": "CALIBRATION_RG_POS_A",
+            "value": 175
+        },
+		"CALIBRATION_RG_POS_TL84": {
+            "description": "CALIBRATION_RG_POS_TL84",
+            "value": 176
+        },
+		"CALIBRATION_RG_POS_D50": {
+            "description": "CALIBRATION_RG_POS_D50",
+            "value": 177
+        },
+		"CALIBRATION_BG_POS_A": {
+            "description": "CALIBRATION_BG_POS_A",
+            "value": 178
+        },
+		"CALIBRATION_BG_POS_TL84": {
+            "description": "CALIBRATION_BG_POS_TL84",
+            "value": 179
+        },
+		"CALIBRATION_BG_POS_D50": {
+            "description": "CALIBRATION_BG_POS_D50",
+            "value": 180
+        },
+		"CALIBRATION_MESH_RGBG_WEIGHT_A": {
+            "description": "CALIBRATION_MESH_RGBG_WEIGHT_A",
+            "value": 181
+        },
+		"CALIBRATION_MESH_RGBG_WEIGHT_TL84": {
+            "description": "CALIBRATION_MESH_RGBG_WEIGHT_TL84",
+            "value": 182
+        },
+		"CALIBRATION_MESH_RGBG_WEIGHT_D50": {
+            "description": "CALIBRATION_MESH_RGBG_WEIGHT_D50",
+            "value": 183
+        },
+		"CALIBRATION_MESH_COLOR_TEMPERATURE_A": {
+            "description": "CALIBRATION_MESH_COLOR_TEMPERATURE_A",
+            "value": 184
+        },
+		"CALIBRATION_MESH_COLOR_TEMPERATURE_TL84": {
+            "description": "CALIBRATION_MESH_COLOR_TEMPERATURE_TL84",
+            "value": 185
+        },
+		"CALIBRATION_MESH_COLOR_TEMPERATURE_D50": {
+            "description": "CALIBRATION_MESH_COLOR_TEMPERATURE_D50",
+            "value": 186
+        },
+		"CALIBRATION_CT_RG_POS_CALC_A": {
+            "description": "CALIBRATION_CT_RG_POS_CALC_A",
+            "value": 187
+        },
+		"CALIBRATION_CT_RG_POS_CALC_TL84": {
+            "description": "CALIBRATION_CT_RG_POS_CALC_TL84",
+            "value": 188
+        },
+		"CALIBRATION_CT_RG_POS_CALC_D50": {
+            "description": "CALIBRATION_CT_RG_POS_CALC_D50",
+            "value": 189
+        },
+		"CALIBRATION_CT_BG_POS_CALC_A": {
+            "description": "CALIBRATION_CT_BG_POS_CALC_A",
+            "value": 190
+        },
+		"CALIBRATION_CT_BG_POS_CALC_TL84": {
+            "description": "CALIBRATION_CT_BG_POS_CALC_TL84",
+            "value": 191
+        },
+		"CALIBRATION_CT_BG_POS_CALC_D50": {
+            "description": "CALIBRATION_CT_BG_POS_CALC_D50",
+            "value": 192
+        },
+		"CALIBRATION_COLOR_TEMP_A": {
+            "description": "CALIBRATION_COLOR_TEMP_A",
+            "value": 193
+        },
+		"CALIBRATION_COLOR_TEMP_TL84": {
+            "description": "CALIBRATION_COLOR_TEMP_TL84",
+            "value": 194
+        },
+		"CALIBRATION_COLOR_TEMP_D50": {
+            "description": "CALIBRATION_COLOR_TEMP_D50",
+            "value": 195
+        },
+		"CALIBRATION_STATIC_WB_A": {
+            "description": "CALIBRATION_STATIC_WB_A",
+            "value": 196
+        },
+		"CALIBRATION_STATIC_WB_TL84": {
+            "description": "CALIBRATION_STATIC_WB_TL84",
+            "value": 197
+        },
+		"CALIBRATION_STATIC_WB_D50": {
+            "description": "CALIBRATION_STATIC_WB_D50",
+            "value": 198
+        },
+	"CALIBRATION_TUNING_CHANGE_PARAM": {
+			"description": "rgbir mode ctrl. [0]:ev1 [1]:ev_l_holg [2]:ev_h_hold [3]: frame_count",
+            "value": 162
+        },
+        "CALIBRATION_IRREMOVE_RATIO_PARAM": {
+            "description": "ir remove ratio:[0]:irremove ratio ctrl [1]:temper_th num [2]:anti-flutuation threshold [3]temper_th[A-TL84] [4] temper_th[TL84-D50] ",
+            "value": 171
+        },
         "CALIBRATION_CIM_RGBIR_CONFIG_LUT": {
 			"description": "GRBIR CONFIG. [0]:remosaic_on, value:[0,1]; [1]:switch_mode, value:[0,3]; [2]:rgb_mode_irremove_on, value:[0,1]; [3]:green_grad_thre, value:[0,1048575];",
             "value": 309
@@ -1793,6 +1925,34 @@
 			"description": "GRBIR BLENDING CONFIG. [0]:blending_thres_l, value:[0, blending_thres_h]; [1]:blending_thres_h, value:[0, 2^20-1]; [2]:scale_rate_min, value:[0,scale_rate_max]; [3]:scale_rate_max, value:[0, 1792];",
             "value": 311
         },
+        "CALIBRATION_CIM_RGBIR_IRREMOVE_LUT_A": {
+            "description": "GRBIR IRREMOVE CONFIG. [0]:irremove_global_rate, value:[0,256]; [1]:blending_rgb_rate, value:[0,256]; [2]:irremove_r_rate_l, value:[0,256]; [3]:irremove_r_rate_h, value:[0,256]; [4]:irremove_g_rate_l, value:[0,256]; [5]:irremove_g_rate_h, value:[0,256]; [6]:irremove_b_rate_l, value:[0,256]; [7]:irremove_b_rate_h, value:[0,256]; [8]:irremove_highlight_r_max, value:[0,2^20-1]; [9]:irremove_highlight_g_max, value:[0,2^20-1]; [10]:irremove_highlight_b_max, value:[0,2^20-1]; [11]:ir_mode_blending_weight, value:[0,256]; [12]:blending_rgb_cal_mode, value:[0,1];",
+            "value": 321
+        },
+        "CALIBRATION_CIM_RGBIR_IRREMOVE_LUT_TL84": {
+            "description": "GRBIR IRREMOVE CONFIG. [0]:irremove_global_rate, value:[0,256]; [1]:blending_rgb_rate, value:[0,256]; [2]:irremove_r_rate_l, value:[0,256]; [3]:irremove_r_rate_h, value:[0,256]; [4]:irremove_g_rate_l, value:[0,256]; [5]:irremove_g_rate_h, value:[0,256]; [6]:irremove_b_rate_l, value:[0,256]; [7]:irremove_b_rate_h, value:[0,256]; [8]:irremove_highlight_r_max, value:[0,2^20-1]; [9]:irremove_highlight_g_max, value:[0,2^20-1]; [10]:irremove_highlight_b_max, value:[0,2^20-1]; [11]:ir_mode_blending_weight, value:[0,256]; [12]:blending_rgb_cal_mode, value:[0,1];",
+            "value": 322
+        },
+        "CALIBRATION_CIM_RGBIR_IRREMOVE_LUT_D50": {
+            "description": "GRBIR IRREMOVE CONFIG. [0]:irremove_global_rate, value:[0,256]; [1]:blending_rgb_rate, value:[0,256]; [2]:irremove_r_rate_l, value:[0,256]; [3]:irremove_r_rate_h, value:[0,256]; [4]:irremove_g_rate_l, value:[0,256]; [5]:irremove_g_rate_h, value:[0,256]; [6]:irremove_b_rate_l, value:[0,256]; [7]:irremove_b_rate_h, value:[0,256]; [8]:irremove_highlight_r_max, value:[0,2^20-1]; [9]:irremove_highlight_g_max, value:[0,2^20-1]; [10]:irremove_highlight_b_max, value:[0,2^20-1]; [11]:ir_mode_blending_weight, value:[0,256]; [12]:blending_rgb_cal_mode, value:[0,1];",
+            "value": 323
+        },
+        "CALIBRATION_CIM_RGBIR_BLENDING_LUT_A": {
+            "description": "GRBIR BLENDING CONFIG. [0]:blending_thres_l, value:[0, blending_thres_h]; [1]:blending_thres_h, value:[0, 2^20-1]; [2]:scale_rate_min, value:[0,scale_rate_max]; [3]:scale_rate_max, value:[0, 1792];",
+            "value": 324
+        },
+        "CALIBRATION_CIM_RGBIR_BLENDING_LUT_TL84": {
+            "description": "GRBIR BLENDING CONFIG. [0]:blending_thres_l, value:[0, blending_thres_h]; [1]:blending_thres_h, value:[0, 2^20-1]; [2]:scale_rate_min, value:[0,scale_rate_max]; [3]:scale_rate_max, value:[0, 1792];",
+            "value": 325
+        },
+        "CALIBRATION_CIM_RGBIR_BLENDING_LUT_D50": {
+            "description": "GRBIR BLENDING CONFIG. [0]:blending_thres_l, value:[0, blending_thres_h]; [1]:blending_thres_h, value:[0, 2^20-1]; [2]:scale_rate_min, value:[0,scale_rate_max]; [3]:scale_rate_max, value:[0, 1792];",
+            "value": 326
+        },
+	"CALIBRATION_CIM_RGBIR_SHIFT": {
+	    "description": "RGBIR SHIFT BIT CONFIG. [0]:dec_shift_bit; [1]:cpd_shift_bit",
+	    "value": 327
+	},
         "CALIBRATION_CIM_BLC_CONFIG_LUT": {
 			"description": "BLC CONFIG. [0]:blc_enable, value:[0,1]; [1]:blc_add_back_enable, value:[0,1];",
             "value": 312

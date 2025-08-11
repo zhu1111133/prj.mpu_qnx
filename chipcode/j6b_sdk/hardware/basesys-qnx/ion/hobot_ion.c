@@ -405,6 +405,35 @@ static long hobot_ion_ioctl(struct ion_client *client,
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+int32_t ion_get_all_heap_size(uint64_t *heap_size, int32_t num)
+{
+	size_t heap_num = 0;
+	int32_t i = 0;
+
+	if (heap_size == NULL) {
+		(void)pr_err("Invalid heap size ptr!!\n");
+		return -EINVAL;
+	}
+
+	if (num <= 0) {
+		(void)pr_err("invalid paramter num:%d, should be [%ld, )!!\n", num, heap_num);
+		return -EINVAL;
+	}
+
+	heap_num = sizeof(hobot_heaps) / sizeof(hobot_heaps[0]);
+	if ((size_t)num < heap_num) {
+		(void)pr_err("invalid paramter num:%d, should be [%ld, )!!\n", num, heap_num);
+		return -EINVAL;
+	}
+
+	for (i = 0; (size_t)i < heap_num; i++) {
+		heap_size[i] = hobot_heaps[i].size;
+	}
+
+	return 0;
+}
+
 /**
  * @NO{S21E04C01I}
  * @ASIL{B}
@@ -433,6 +462,12 @@ int32_t ion_check_in_heap_carveout(phys_addr_t start, size_t size)
 	phys_addr_t end_addr = start + size;
 
 	if ((start == 0ULL) || (size == 0UL)) {
+		(void)pr_err("invalid input parameter, start: 0x%lx, size: 0x%lx\n", start, size);
+		return -EINVAL;
+	}
+
+	//rolling
+	if (start > end_addr) {
 		(void)pr_err("invalid input parameter, start: 0x%lx, size: 0x%lx\n", start, size);
 		return -EINVAL;
 	}
@@ -498,7 +533,8 @@ struct ion_device *hobot_ion_get_ion_device(void)
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 #endif
-#ifdef USE_above4G
+
+#define HOBOT_ION_MEMORY_END		0x1000000000UL
 /**
  * @NO{S21E04C01U}
  * @ASIL{B}
@@ -520,15 +556,16 @@ struct ion_device *hobot_ion_get_ion_device(void)
 static int32_t hobot_check_heap_valid(phys_addr_t heap_base, phys_addr_t heap_end)
 {
 	//uint64_t i = 0;
-	phys_addr_t block_start = 0;
-	phys_addr_t block_end = 0x1000000000 - 1;
+	phys_addr_t block_start = 0UL;
+	phys_addr_t block_end = HOBOT_ION_MEMORY_END;
 
 	//for_each_mem_range(i, &block_start, &block_end) {
-	if ((heap_base >= block_start) && (heap_end <= block_end)) {
+	if ((heap_base > block_start) && (heap_end <= block_end)) {
 		return 0;
 	} else {
 		return -EINVAL;
 	}
+}
 
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
 static int32_t hobot_ion_get_heap_info(struct device_node *rnode, char *heap_name, int32_t heap_id,
@@ -550,7 +587,7 @@ static int32_t hobot_ion_get_heap_info(struct device_node *rnode, char *heap_nam
 					= ion_pool_reserved.start;
 				hobot_heaps[heap_id].size
 					= resource_size(&ion_pool_reserved);
-				(void)pr_info("Reserverd %s MEM start 0x%llx, size 0x%lx\n",
+				(void)pr_info("Reserverd %s MEM start 0x%lx, size 0x%lx\n",
 						heap_name,
 						hobot_heaps[heap_id].base,
 						hobot_heaps[heap_id].size);
@@ -590,12 +627,10 @@ static int32_t hobot_ion_get_heap_info(struct device_node *rnode, char *heap_nam
  * @callergraph
  * @design
  */
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t hobot_heaps_prepare(struct hobot_ion *hb_ion_data)
 {
-	struct resource ion_pool_reserved, ion_sram_reserved;
 	struct device_node *hb_node, *rnode;
-	const char *status;
 	int32_t err = 0, ret = 0;
 
 	if (hb_ion_data == NULL) {
@@ -619,16 +654,18 @@ static int32_t hobot_heaps_prepare(struct hobot_ion *hb_ion_data)
 		return 0;
 	}
 
-	ret = hobot_ion_get_heap_info(rnode, "ion-pool", (int32_t)ION_HEAP_TYPE_CARVEOUT,
+	ret = hobot_ion_get_heap_info(rnode, "ion-pool", (int32_t)ION_HEAP_TYPE_CMA_RESERVED,
+							//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 							(size_t)DFT_CMA_CARVEOUT_SIZE);
-				if (ret < 0) {
+	if (ret < 0) {
 		(void)pr_info("Hobot ion-pool memory range get failed\n");
 		return ret;
 	}
 
-	ret = hobot_ion_get_heap_info(rnode, "ion-carveout", (int32_t)ION_HEAP_TYPE_CMA_RESERVED,
+	ret = hobot_ion_get_heap_info(rnode, "ion-carveout", (int32_t)ION_HEAP_TYPE_CARVEOUT,
+							//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 							(size_t)DFT_CMA_CARVEOUT_SIZE);
-				if (ret < 0) {
+	if (ret < 0) {
 		(void)pr_info("Hobot ion-carveout memory range get failed\n");
 		return ret;
 	}
@@ -650,58 +687,35 @@ static int32_t hobot_heaps_prepare(struct hobot_ion *hb_ion_data)
 
 	ret = hobot_ion_get_heap_info(rnode, "ion-sram", (int32_t)ION_HEAP_TYPE_CUSTOM,
 							(size_t)0UL);
-				if (ret < 0) {
+	if (ret < 0) {
 		(void)pr_info("Hobot ion-sram memory range get failed\n");
 		return ret;
 	}
 
 	ret = hobot_ion_get_heap_info(rnode, "ion-sram-limit", (int32_t)ION_HEAP_TYPE_SRAM_LIMIT,
 							(size_t)0UL);
-				if (ret < 0) {
+	if (ret < 0) {
 		(void)pr_info("Hobot ion-sram-limit memory range get failed\n");
 		return ret;
 	}
 
 	ret = hobot_ion_get_heap_info(rnode, "ion-inline-ecc", (int32_t)ION_HEAP_TYPE_INLINE_ECC,
 							(size_t)0UL);
-				if (ret < 0) {
+	if (ret < 0) {
 		(void)pr_info("Hobot ion-inline-ecc memory range get failed\n");
 		return ret;
 	}
 
 	ret = hobot_ion_get_heap_info(rnode, "ion-cma", (int32_t)ION_HEAP_TYPE_DMA,
 							(size_t)0UL);
-				if (ret < 0) {
+	if (ret < 0) {
 		(void)pr_info("Hobot ion-cma memory range get failed\n");
 		return ret;
 	}
 
 	return 0;
 }
-#else
-//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
-static int32_t hobot_heaps_prepare(struct hobot_ion *hb_ion_data)
-{
-	hobot_heaps[ION_HEAP_TYPE_DMA].base = ION_CMA_START_ADDR;
-	hobot_heaps[ION_HEAP_TYPE_DMA].size = ION_CMA_SIZE;
 
-	hobot_heaps[ION_HEAP_TYPE_CMA_RESERVED].base = ION_RESERVED_START_ADDR;
-	hobot_heaps[ION_HEAP_TYPE_CMA_RESERVED].size = ION_RESERVED_SIZE;
-
-	hobot_heaps[ION_HEAP_TYPE_CARVEOUT].base = ION_CARVEOUT_START_ADDR;
-	hobot_heaps[ION_HEAP_TYPE_CARVEOUT].size = ION_CARVEOUT_SIZE;
-
-	osal_pr_info("Reserved ion-cma MEM start 0x%lx, size 0x%lx\n",
-					hobot_heaps[ION_HEAP_TYPE_DMA].base, hobot_heaps[ION_HEAP_TYPE_DMA].size);
-	osal_pr_info("Reserved ion-carveout MEM start 0x%lx, size 0x%lx\n",
-					hobot_heaps[ION_HEAP_TYPE_CMA_RESERVED].base, hobot_heaps[ION_HEAP_TYPE_CMA_RESERVED].size);
-	osal_pr_info("Reserved ion-pool MEM start 0x%lx, size 0x%lx\n",
-					hobot_heaps[ION_HEAP_TYPE_CARVEOUT].base, hobot_heaps[ION_HEAP_TYPE_CARVEOUT].size);
-
-	return 0;
-}
-
-#endif
 /* code review E1: Linux interface without return value */
 /**
  * @NO{S21E04C01U}

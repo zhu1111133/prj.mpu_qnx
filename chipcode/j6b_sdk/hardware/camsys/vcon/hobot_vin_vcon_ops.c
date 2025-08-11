@@ -19,7 +19,6 @@
 
 #include "hobot_vin_common.h"
 #include "hobot_dev_vin_node.h"
-#include "hobot_vin_vcon_dev.h"
 
 /**
  * @var g_vcon_attr_names
@@ -36,35 +35,6 @@ static const uint32_t g_vcon_attr_v_nums[] = VCON_ATTR_V_NUMS;
  * covert global vcon device struct
  */
 static struct vin_vcon_s g_vcon = {};
-
-/**
- * @NO{S10E01C02}
- * @ASIL{B}
- * @brief vin vcont probe get index a device struct from platform
- *
- * @param[in] pdev: vin vcon platform device
- * @param[in] pvcon: vin vcon device struct point store addr
- *
- * @return 0:Success, <0:Failure
- *
- * @data_read None
- * @data_updated None
- * @compatibility None
- *
- * @callgraph
- * @callergraph
- * @design
- */
-int32_t hobot_vin_vcon_probe_get_vcon(int32_t index, struct vcon_device_s **pvcon)
-{
-	int32_t ret;
-
-	ret = vcon_device_init_get(index, pvcon);
-	if ((ret == 0) && (*pvcon != NULL))
-		(*pvcon)->attr_show = vcon_attr_show_return();
-
-	return ret;
-}
 
 /**
  * @NO{S10E02C08}
@@ -297,7 +267,7 @@ static int32_t vcon_deserial_attach(struct vcon_device_s *vcon, struct vcon_inte
 	struct vcon_user_s *p_user;
 	struct vcon_grp_s *grp;
 	struct vcon_ctx_s *ctx;
-	struct vin_vcon_os_dev *dev;
+	struct os_dev *dev;
 	int32_t ret = 0;
 	uint32_t ctx_mask;
 
@@ -415,7 +385,7 @@ static int32_t vcon_deserial_start(struct vcon_device_s *vcon)
 {
 	struct vcon_user_s *p_user;
 	struct vcon_grp_s *grp;
-	struct vin_vcon_os_dev *dev;
+	struct os_dev *dev;
 	int32_t ret = 0;
 
 	if (vcon == NULL)
@@ -478,7 +448,7 @@ static int32_t vcon_deserial_stop(struct vcon_device_s *vcon)
 {
 	struct vcon_user_s *p_user;
 	struct vcon_grp_s *grp;
-	struct vin_vcon_os_dev *dev;
+	struct os_dev *dev;
 	int32_t ret = 0;
 
 	if (vcon == NULL)
@@ -581,7 +551,7 @@ static int32_t vcon_sensor_attach(struct vcon_device_s *vcon, struct vcon_inter_
 	struct vcon_user_s *p_user;
 	struct vcon_grp_s *grp;
 	struct vcon_ctx_s *ctx;
-	struct vin_vcon_os_dev *dev;
+	struct os_dev *dev;
 	int32_t ret = 0;
 	uint32_t ctx_mask;
 
@@ -693,7 +663,7 @@ static int32_t vcon_sensor_start(struct vcon_device_s *vcon, uint32_t ctx_id)
 {
 	struct vcon_user_s *p_user;
 	struct vcon_ctx_s *ctx;
-	struct vin_vcon_os_dev *dev;
+	struct os_dev *dev;
 	int32_t ret = 0;
 
 	if ((vcon == NULL)  || (ctx_id >= VCON_CTX_MAX_NUM))
@@ -757,7 +727,7 @@ static int32_t vcon_sensor_stop(struct vcon_device_s *vcon, uint32_t ctx_id)
 {
 	struct vcon_user_s *p_user;
 	struct vcon_ctx_s *ctx;
-	struct vin_vcon_os_dev *dev;
+	struct os_dev *dev;
 	int32_t ret = 0;
 
 	if ((vcon == NULL)  || (ctx_id >= VCON_CTX_MAX_NUM))
@@ -1048,7 +1018,7 @@ static struct vcon_device_s* vcon_by_flow(int32_t flow_id, struct vcon_ctx_s **p
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void vcon_attr_show(struct vcon_device_s *vcon, struct vcon_attr_s *attr_info)
 {
-	struct vin_vcon_os_dev *dev = &vcon->osdev;
+	struct os_dev *dev = &vcon->osdev;
 	struct vcon_attr_s *info = (attr_info != NULL) ? attr_info : &vcon->info;
 	int32_t show = (vcon->attr_show != NULL) ? *vcon->attr_show : 0;
 	uint32_t i, j, b, n = 0;
@@ -1252,7 +1222,7 @@ static int32_t vcon_tx_attach(struct vcon_device_s *vcon, struct vcon_inter_attr
 	struct vcon_device_s *vcon_tx;
 	struct vcon_user_s *p_user;
 	struct vcon_grp_s *grp;
-	struct vin_vcon_os_dev *dev;
+	struct os_dev *dev;
 	int32_t ret = 0;
 
 	if ((vcon == NULL) || (pinattr == NULL) || (pinattr->ctx_id >= (int32_t)VCON_CTX_MAX_NUM))
@@ -1332,7 +1302,7 @@ static int32_t vcon_open(struct vio_video_ctx *vctx)
 {
 	struct vcon_device_s *vcon = vcon_get_by_vctx(vctx);
 	struct vcon_user_s *p_user;
-	struct vin_vcon_os_dev *dev;
+	struct os_dev *dev;
 
 	if (vcon == NULL)
 		return -ENODEV;
@@ -1391,7 +1361,7 @@ static int32_t vcon_close(struct vio_video_ctx *vctx)
 	struct vcon_user_s *p_user;
 	struct vcon_grp_s *grp;
 	struct vcon_ctx_s *ctx;
-	struct vin_vcon_os_dev *dev;
+	struct os_dev *dev;
 	uint32_t i;
 	struct vcon_inter_attr_s inattr = {
 		.attach = 0,
@@ -1488,7 +1458,7 @@ static int32_t vcon_set_init_attr(struct vio_video_ctx *vctx, void *arg)
 	struct vcon_device_s *vcon = vcon_get_by_vctx(vctx);
 	struct vcon_user_s *p_user;
 	struct vcon_grp_s *grp;
-	struct vin_vcon_os_dev *dev;
+	struct os_dev *dev;
 
 	if (vcon == NULL)
 		return -ENODEV;
@@ -1536,7 +1506,7 @@ static int32_t vcon_set_internal_attr(struct vio_video_ctx *vctx, void *arg)
 {
 	struct vcon_device_s *vcon = vcon_get_by_vctx(vctx);
 	struct vcon_inter_attr_s inattr;
-	struct vin_vcon_os_dev *dev;
+	struct os_dev *dev;
 	int32_t ret;
 
 	if (vcon == NULL)
@@ -1612,7 +1582,7 @@ static int32_t vcon_set_internal_attr(struct vio_video_ctx *vctx, void *arg)
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 static int32_t vcon_get_attr_from(struct vcon_device_s *vcon, struct vcon_attr_s *config)
 {
-	struct vin_vcon_os_dev *dev;
+	struct os_dev *dev;
 	struct vcon_device_s *vcon_r;
 
 	if ((vcon == NULL) || (config == NULL))
@@ -1674,7 +1644,7 @@ static int32_t vcon_get_attr(struct vio_video_ctx *vctx, void *arg)
 	struct vcon_device_s *vcon_tx;
 	struct vcon_attr_s *config;
 	struct vcon_user_s *p_user;
-	struct vin_vcon_os_dev *dev;
+	struct os_dev *dev;
 	int32_t tx_index;
 	int32_t ret = 0;
 
@@ -1926,7 +1896,7 @@ static int32_t vcon_event_cb(int32_t flow_id, int32_t event_id, void *event_data
 	struct vcon_ctx_s *ctx;
 	struct vcon_grp_s *grp;
 	struct vcon_attr_s *info;
-	struct vin_vcon_os_dev *dev;
+	struct os_dev *dev;
 	int32_t attr[sizeof(struct vcon_attr_s) / sizeof(int32_t)] = { 0 };
 	int32_t l = 0;
 	uint32_t n, i, j, b;
@@ -2214,7 +2184,7 @@ int32_t vcon_device_init_get(int32_t index, struct vcon_device_s **pvcon)
 	(void)memset((void *)vcon, 0, sizeof(struct vcon_device_s));
 	/* prepare: report */
 	vcon->index = index;
-	vcon_device_get_devnum(vcon, (uint32_t)index);
+	vcon->osdev.devno = (uint32_t)index;
 
 	osal_mutex_init(&vcon->vuser.open_mutex);
 	osal_mutex_init(&vcon->vuser.ops_mutex);
@@ -2284,7 +2254,7 @@ void vcon_device_exit_put(struct vcon_device_s *vcon)
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t vcon_device_attr_parse(struct vcon_device_s *vcon)
 {
-	struct vin_vcon_os_dev *dev = &vcon->osdev;
+	struct os_dev *dev = &vcon->osdev;
 	struct vcon_attr_s *info = &vcon->info;
 
 	vcon->rx_index = VCON_ATTR_INVALID;
@@ -2336,7 +2306,7 @@ int32_t vcon_device_attr_parse(struct vcon_device_s *vcon)
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void vcon_device_attr_show(struct vcon_device_s *vcon)
 {
-	struct vin_vcon_os_dev *dev = &vcon->osdev;
+	struct os_dev *dev = &vcon->osdev;
 	struct vcon_attr_s *info = &vcon->info;
 	int32_t show = (vcon->attr_show != NULL) ? *vcon->attr_show : 0;
 	const char *vcon_dev_type_names[] = VCON_DEV_TYPTE_NAMES;

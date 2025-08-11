@@ -80,7 +80,7 @@ buffer_mgr_t *buffer_mgr_create(uint32_t pipeline_id, VIO_DATA_TYPE_E buffer_typ
 void buffer_mgr_destroy(buffer_mgr_t *this_mgr); //no need return value for check
 int32_t buffer_mgr_init(buffer_mgr_t *this_mgr, uint32_t buffer_num);
 void buffer_mgr_deinit(buffer_mgr_t *this_mgr); //no need return value for check
-int32_t buffer_mgr_ion_alloc(buffer_mgr_t *this_mgr, const void *img_info);
+int32_t buffer_mgr_ion_alloc(buffer_mgr_t *this_mgr, const void *img_info, int32_t format);
 int32_t buffer_mgr_ion_free(const buffer_mgr_t *this_mgr);
 int32_t vpm_hb_mem_alloc_phy(uint32_t size, int32_t *fd, uint32_t buf_type, char **vaddr, uint64_t *paddr,
 			     BOOL no_cached);

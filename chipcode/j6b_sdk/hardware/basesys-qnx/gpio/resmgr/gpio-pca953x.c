@@ -454,6 +454,7 @@ static int32_t pca953x_irq_init(gpio_res_t *gpio_res, struct device_node *np)
 {
 //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct pca953x_info *info = (struct pca953x_info *)gpio_res->reserved;
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 	uint32_t gpio_num = 0;
 	uint32_t gpio_type = 0;
 	int32_t ret;

@@ -49,6 +49,7 @@ typedef struct {
 typedef struct {
 	EncHandle handle;
 	Int32 instIdx;
+	ComponentImpl *component;
 	VideoEncConfig videoEncConfig;
 	EncOpenParam encOpenParam;
 	ParamEncNeedFrameBufferNum fbCount;
@@ -106,6 +107,9 @@ typedef struct {
 	Uint32 firmwareSize;
 	char * fwPath;
 	MapEnc mapEnc[MAXMAPENCNUM];
+#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
+	BOOL wait_cmd_intr_long;
+#endif
 } VideoEncEncoderCtx;
 
 typedef struct H2645RawSEIUserDataUnregistered {
@@ -167,11 +171,13 @@ static BOOL addRawSEI(VideoEncEncoderCtx * ctx,
 	H2645RawSEI sei;
 	H2645RawSEIUserDataUnregistered *udu =
 		&sei.payload.payload.user_data_unregistered;
+	ComponentImpl *com = (ComponentImpl *)ctx->component;
 
 	if ((idx < 0) || (idx >= MAX_EXTERNAL_USER_DATA)) {
-		VLOG(ERR, "%s%02d Fail to add sei data!\n", FILE_TAG, ctx->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Fail to add sei data!\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return FALSE;
 	}
+
 
 	osal_memset(&sei, 0x00, sizeof(sei));
 	*outlen = 0;
@@ -184,8 +190,8 @@ static BOOL addRawSEI(VideoEncEncoderCtx * ctx,
 		sei.nal_unit_header = ((uint32_t)MC_H265_NALU_TYPE_SEI << 1U) | (0x01U << 8U);
 		sei.payload.payload_type = (uint32_t)USER_DATA_UNREGISTERED;
 	} else {
-		VLOG(ERR, "%s%02d Fail to add sei data for unsupported codec id %d!\n",
-			FILE_TAG, ctx->instIdx, ctx->videoEncConfig.stdMode);
+		VLOG(ERR, "%s[core%02d]%02d Fail to add sei data for unsupported codec id %d!\n",
+			FILE_TAG, com->coreIdx, com->instIdx, ctx->videoEncConfig.stdMode);
 		return FALSE;
 	}
 	for (i = 0; j < 32U && (info->virt_addr[i] != 0U); i++) {
@@ -197,8 +203,8 @@ static BOOL addRawSEI(VideoEncEncoderCtx * ctx,
 			v = (c <= '9' ? (uint32_t)c - (uint32_t)'0' :
 				(uint32_t)c - (uint32_t)'a' + 10U);
 		} else {
-			VLOG(ERR, "%s%02d <%s:%d> Invalid user UUID: must be \"UUID+string\".\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+			VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid user UUID: must be \"UUID+string\".\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 			return FALSE;
 		}
 		if (j & 1U) {
@@ -247,8 +253,8 @@ static BOOL addRawSEI(VideoEncEncoderCtx * ctx,
 		 	userdatas, (int32_t)userdatas_len, (int32_t)VDI_128BIT_BIG_ENDIAN);
 		*outlen = (int32_t)userdatas_len;
 	} else {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid user data: must be \"UUID+string\".\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid user data: must be \"UUID+string\".\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -277,14 +283,16 @@ static BOOL setSeiNALData(VideoEncEncoderCtx * ctx,
 	Uint32 outlen;
 	HevcSEIDataEnc seiDataEnc;
 	mc_external_user_data_info_t *info;
+	ComponentImpl *com;
 
 	if ((ctx == NULL) || (params == NULL)) {
 		VLOG(ERR, "%s Fail to set sei data!\n", FILE_TAG);
 		return FALSE;
 	}
 
+	com = (ComponentImpl *)ctx->component;
 	if (Queue_IsFull(ctx->seiNALQ) == TRUE) {
-		VLOG(ERR, "%s%02d User data buffer is full!\n", FILE_TAG, ctx->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d User data buffer is full!\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return FALSE;
 	}
 
@@ -313,7 +321,7 @@ static BOOL setSeiNALData(VideoEncEncoderCtx * ctx,
 		 }
 	}
 	if (i == num) {
-		VLOG(ERR, "%s%02d User data cache(%d) is full!\n", FILE_TAG, ctx->instIdx, num);
+		VLOG(ERR, "%s[core%02d]%02d User data cache(%d) is full!\n", FILE_TAG, com->coreIdx, com->instIdx, num);
 		return FALSE;
 	}
 
@@ -334,6 +342,7 @@ static BOOL SetRoiMapBuf(VideoEncEncoderCtx * ctx, Uint8 * mapVirtAddr, Int32 ma
 	roiDeltaQp = ROI_CTU_DEFAULT_DELTA_QP;
 	mc_video_rate_control_mode_t rcMode = ctx->videoEncConfig.rc_params.mode;
 	BOOL mapDataValid = (mapVirtAddr != NULL) && (mapSize > 0) ? TRUE : FALSE;
+	ComponentImpl *com = (ComponentImpl *)ctx->component;
 
 	if ((rcMode == MC_AV_RC_MODE_H264QPMAP) ||
 		(rcMode == MC_AV_RC_MODE_H265QPMAP) ||
@@ -362,7 +371,7 @@ static BOOL SetRoiMapBuf(VideoEncEncoderCtx * ctx, Uint8 * mapVirtAddr, Int32 ma
 				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 				ctuQpMapBuf = (Uint8 *)osal_malloc(ctuQpMapCount * sizeof(Uint8));
 				if (ctuQpMapBuf == NULL) {
-					VLOG(ERR, "%s%02d Fail to alloc CTU QP map buf.\n", FILE_TAG, ctx->instIdx);
+					VLOG(ERR, "%s[core%02d]%02d Fail to alloc CTU QP map buf.\n", FILE_TAG, com->coreIdx, com->instIdx);
 					return FALSE;
 				}
 				osal_memset(ctuQpMapBuf, 0x00, ctuQpMapCount);
@@ -398,7 +407,7 @@ static BOOL SetRoiMapBuf(VideoEncEncoderCtx * ctx, Uint8 * mapVirtAddr, Int32 ma
 			}
 			roiMode = ROI_CTU_ROI_QP_MODE;
 		} else {
-			VLOG(ERR, "%s%02d Invalid rcMode.\n", FILE_TAG, ctx->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d Invalid rcMode.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		}
 
 		if (ctx->productID == PRODUCT_ID_420) {
@@ -406,9 +415,9 @@ static BOOL SetRoiMapBuf(VideoEncEncoderCtx * ctx, Uint8 * mapVirtAddr, Int32 ma
 			&ctx->encOpenParam, &ctx->encParam, ctx->videoEncConfig.picWidth,
 			ctx->videoEncConfig.picHeight, &ctx->vbCustomMap, mapVir,
 			(int32_t)count, (int32_t)roiDeltaQp, (int32_t)roiMode) != 0 ? TRUE : FALSE;
-			VLOG(INFO, "%s%02d Finish ROI map parameters setting(mapVir=%p, count=%d, "
+			VLOG(INFO, "%s[core%02d]%02d Finish ROI map parameters setting(mapVir=%p, count=%d, "
 				"roiDeltaQp=%d, roiMode=%d), retVal=%d.\n",
-				FILE_TAG, ctx->instIdx,
+				FILE_TAG, com->coreIdx, com->instIdx,
 				mapVir, count, roiDeltaQp, roiMode, retVal);
 			if (ctuQpMapBuf != NULL) {
 				osal_free(ctuQpMapBuf);
@@ -657,7 +666,7 @@ static void setEncPicParam(ComponentImpl * com, PortContainerYuv * in,
 	if (ctx->prevMapReuse == FALSE) {
 		if (ctx->productID == PRODUCT_ID_420) {
 			if (encParam->customMapOpt.customRoiMapEnable) {
-				VLOG(INFO, "%s%02d Set ROI map parameters.\n", FILE_TAG, ctx->instIdx);
+				VLOG(INFO, "%s[core%02d]%02d Set ROI map parameters.\n", FILE_TAG, com->coreIdx, com->instIdx);
 				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 				SetRoiMapBuf(ctx, in->mapVirtAddr, in->mapSize, 1);
 			}
@@ -776,8 +785,8 @@ static BOOL registerFrameBuffers(ComponentImpl * com)
 				reconFbStride, reconFbHeight,
 				mapType);
 	if (result != RETCODE_SUCCESS) {
-		VLOG(ERR, "%s%02d <%s:%d> Fail to VPU_EncRegisterFrameBuffer(%d)\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, result);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to VPU_EncRegisterFrameBuffer(%d)\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, result);
 		ChekcAndPrintDebugInfo(ctx->handle, TRUE, result);
 		return FALSE;
 	}
@@ -787,8 +796,8 @@ static BOOL registerFrameBuffers(ComponentImpl * com)
 	srcFbAllocInfo = paramFb.srcFbAllocInfo;
 	result = VPU_EncAllocateFrameBuffer(ctx->handle, srcFbAllocInfo, pSrcFb);
 	if (result != RETCODE_SUCCESS) {
-		VLOG(ERR, "%s%02d VPU_EncAllocateFrameBuffer fail to allocate source frame "
-			"buffer\n", FILE_TAG, ctx->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d VPU_EncAllocateFrameBuffer fail to allocate source frame "
+			"buffer\n", FILE_TAG, com->coreIdx, com->instIdx);
 		ChekcAndPrintDebugInfo(ctx->handle, TRUE, result);
 		return FALSE;
 	}
@@ -799,7 +808,7 @@ static BOOL registerFrameBuffers(ComponentImpl * com)
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 		ctx->encodedSrcFrmIdxArr = osal_malloc(ctx->fbCount.srcFbNum * sizeof(Int32));
 		if (ctx->encodedSrcFrmIdxArr == NULL) {
-			VLOG(ERR, "%s%02d Fail to allocate encoded src idx addr.\n", FILE_TAG, ctx->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d Fail to allocate encoded src idx addr.\n", FILE_TAG, com->coreIdx, com->instIdx);
 			return FALSE;
 		}
 		osal_memset(ctx->encodedSrcFrmIdxArr, 0x00, ctx->fbCount.srcFbNum * sizeof(Int32));
@@ -807,7 +816,7 @@ static BOOL registerFrameBuffers(ComponentImpl * com)
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 		ctx->ptsMap = osal_malloc(ctx->fbCount.srcFbNum * sizeof(Uint64));
 		if (ctx->ptsMap == NULL) {
-			VLOG(ERR, "%s%02d Fail to allocate pts map.\n", FILE_TAG, ctx->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d Fail to allocate pts map.\n", FILE_TAG, com->coreIdx, com->instIdx);
 			osal_free(ctx->encodedSrcFrmIdxArr);
 			return FALSE;
 		}
@@ -843,20 +852,20 @@ static CNMComponentParamRet VideoEncGetParamEncoder(ComponentImpl * from,
 	MCTaskContext *taskCtx = (MCTaskContext *) com->taskCtx;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
 	if (taskCtx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL taskCtx.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL taskCtx.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
 	if (data == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
@@ -1060,7 +1069,7 @@ static CNMComponentParamRet VideoEncGetParamEncoder(ComponentImpl * from,
 		pthread_mutex_unlock(&taskCtx->dynamicParamsMutexLock);
 		break;
 	default:
-		VLOG(INFO, "%s%02d CommandType not support:%d\n", FILE_TAG, ctx->instIdx, commandType);
+		VLOG(INFO, "%s[core%02d]%02d CommandType not support:%d\n", FILE_TAG, com->coreIdx, com->instIdx, commandType);
 		ret = CNM_COMPONENT_PARAM_NOT_FOUND;
 		break;
 	}
@@ -1082,20 +1091,20 @@ static CNMComponentParamRet VideoEncSetParamEncoder(ComponentImpl * from,
 	MCTaskContext *taskCtx = (MCTaskContext *) com->taskCtx;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return CNM_COMPONENT_PARAM_NOT_READY;
 	}
 
 	if (taskCtx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL taskCtx.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL taskCtx.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return CNM_COMPONENT_PARAM_NOT_READY;
 	}
 
 	if (data == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
@@ -1239,7 +1248,7 @@ static CNMComponentParamRet VideoEncSetParamEncoder(ComponentImpl * from,
 					(mc_video_roi_params_t *) data) != 0 ? FALSE : TRUE;
 		// Try to update roi map buffer
 		if (result == TRUE) {
-			VLOG(INFO, "%s%02d Set ROI map Buffer.\n", FILE_TAG, ctx->instIdx);
+			VLOG(INFO, "%s[core%02d]%02d Set ROI map Buffer.\n", FILE_TAG, com->coreIdx, com->instIdx);
 			result = SetRoiMapBuf(ctx, NULL, 0, 0);
 		}
 		break;
@@ -1256,7 +1265,7 @@ static CNMComponentParamRet VideoEncSetParamEncoder(ComponentImpl * from,
 					(mc_video_roi_params_ex_t *) data) != 0 ? FALSE : TRUE;
 		// Try to update roi map buffer
 		if (result == TRUE) {
-			VLOG(INFO, "%s%02d Set ROI ex map Buffer.\n", FILE_TAG, ctx->instIdx);
+			VLOG(INFO, "%s[core%02d]%02d Set ROI ex map Buffer.\n", FILE_TAG, com->coreIdx, com->instIdx);
 			result = SetRoiMapBuf(ctx, NULL, 0, 0);
 		}
 		break;
@@ -1272,7 +1281,7 @@ static CNMComponentParamRet VideoEncSetParamEncoder(ComponentImpl * from,
 			*(Int32 *) data;
 		break;
 	default:
-		VLOG(INFO, "%s%02d CommandType not support:%d\n", FILE_TAG, ctx->instIdx, commandType);
+		VLOG(INFO, "%s[core%02d]%02d CommandType not support:%d\n", FILE_TAG, com->coreIdx, com->instIdx, commandType);
 		result = FALSE;
 		break;
 	}
@@ -1301,20 +1310,26 @@ static VideoEncIntStatus handlingInterruptFlag(ComponentImpl * com)
 	if (ctx->startTimeout == 0ULL) {
 		ctx->startTimeout = osal_gettime();
 	}
+#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
+	if (ctx->wait_cmd_intr_long == TRUE) {
+		ctx->wait_cmd_intr_long = FALSE;
+		interruptWaitTime = VPU_WAIT_TIME_OUT_LONG;
+	}
+#endif
 	do {
 		interruptFlag = (Uint32)VPU_WaitInterruptEx(handle, (Int32)interruptWaitTime);
 		if (INTERRUPT_TIMEOUT_VALUE == interruptFlag) {
 			Uint64 currentTimeout = osal_gettime();
 
 			if ((currentTimeout - ctx->startTimeout) > interruptTimeout) {
-				VLOG(ERR, "%s%02d INSNTANCE #%d INTERRUPT TIMEOUT.\n",
-					FILE_TAG, ctx->instIdx, handle->instIndex);
-				VLOG(ERR, "%s%02d <%s:%d> startTimeout(%llu) currentTime(%llu) diff(%llu).\n",
-					FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, ctx->startTimeout,
+				VLOG(ERR, "%s[core%02d]%02d INSNTANCE #%d INTERRUPT TIMEOUT.\n",
+					FILE_TAG, com->coreIdx, com->instIdx, handle->instIndex);
+				VLOG(ERR, "%s[core%02d]%02d <%s:%d> startTimeout(%llu) currentTime(%llu) diff(%llu).\n",
+					FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, ctx->startTimeout,
 					currentTimeout, (currentTimeout - ctx->startTimeout));
 				if (taskCtx != NULL) {
-					VLOG(ERR, "%s%02d Status: curIn=%d, curOut=%d, totalIn=%d, totalOut=%d.\n",
-						FILE_TAG, ctx->instIdx, taskCtx->status.cur_input_buf_cnt,
+					VLOG(ERR, "%s[core%02d]%02d Status: curIn=%d, curOut=%d, totalIn=%d, totalOut=%d.\n",
+						FILE_TAG, com->coreIdx, com->instIdx, taskCtx->status.cur_input_buf_cnt,
 						taskCtx->status.cur_output_buf_cnt,
 						taskCtx->status.total_input_buf_cnt,
 						taskCtx->status.total_output_buf_cnt);
@@ -1323,6 +1338,12 @@ static VideoEncIntStatus handlingInterruptFlag(ComponentImpl * com)
 				status = VIDEO_ENC_INT_STATUS_TIMEOUT;
 				break;
 			}
+#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
+			if (interruptWaitTime == VPU_WAIT_TIME_OUT_LONG) {
+				VLOG(WARN, "%s[core%02d]%02d Timeout to wait intr flag long(%dms).\n",
+						FILE_TAG, com->coreIdx, com->instIdx, interruptWaitTime);
+			}
+#endif
 			interruptFlag = 0;
 		}
 
@@ -1370,8 +1391,8 @@ static VideoEncIntStatus handlingInterruptFlag(ComponentImpl * com)
 					break;
 				}
 			} else {
-				VLOG(ERR, "%s%02d <%s:%d> Invalid product ID %d\n",
-					FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, ctx->productID);
+				VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid product ID %d\n",
+					FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, ctx->productID);
 				status = VIDEO_ENC_INT_STATUS_NONE;
 			}
 		}
@@ -1401,8 +1422,8 @@ static BOOL setSequenceInfo(ComponentImpl * com)
 			} while ((ret == RETCODE_QUEUEING_FAILURE) && (com->terminate == FALSE));
 
 			if (ret != RETCODE_SUCCESS) {
-				VLOG(ERR, "%s%02d <%s:%d> Fail to VPU_EncIssueSeqInit() ret(%d).\n",
-					FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, ret);
+				VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to VPU_EncIssueSeqInit() ret(%d).\n",
+					FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, ret);
 				ChekcAndPrintDebugInfo(ctx->handle, TRUE, ret);
 				return FALSE;
 			}
@@ -1419,20 +1440,20 @@ static BOOL setSequenceInfo(ComponentImpl * com)
 				return TRUE;
 			}
 			if (status == VIDEO_ENC_INT_STATUS_TIMEOUT) {
-				VLOG(INFO, "%s%02d <%s:%d> INSTANCE #%d INTERRUPT TIMEOUT.\n",
-					FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, handle->instIndex);
+				VLOG(INFO, "%s[core%02d]%02d <%s:%d> INSTANCE #%d INTERRUPT TIMEOUT.\n",
+					FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, handle->instIndex);
 				HandleEncoderError(ctx->handle, ctx->frameIdx, NULL);
 				return FALSE;
 			}
-			VLOG(INFO, "%s%02d <%s:%d> Unknown interrupt status: %d.\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, status);
+			VLOG(INFO, "%s[core%02d]%02d <%s:%d> Unknown interrupt status: %d.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, status);
 			return FALSE;
 		}
 
 		ret = VPU_EncCompleteSeqInit(handle, initialInfo);
 		if (ret != RETCODE_SUCCESS) {
-			VLOG(ERR, "%s%02d <%s:%d> FAILED TO ENC_PIC_HDR: ret(%d), SEQERR(%08x).\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, ret,
+			VLOG(ERR, "%s[core%02d]%02d <%s:%d> FAILED TO ENC_PIC_HDR: ret(%d), SEQERR(%08x).\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, ret,
 				initialInfo->seqInitErrReason);
 			ChekcAndPrintDebugInfo(ctx->handle, TRUE, ret);
 			return FALSE;
@@ -1440,13 +1461,13 @@ static BOOL setSequenceInfo(ComponentImpl * com)
 	} else if (ctx->productID == PRODUCT_ID_420) {
 		ret = VPU_EncGetInitialInfo(handle, initialInfo);
 		if (ret != RETCODE_SUCCESS) {
-			VLOG(ERR, "%s%02d VPU_EncGetInitialInfo failed Error code is 0x%x.\n",
-				FILE_TAG, ctx->instIdx, ret);
+			VLOG(ERR, "%s[core%02d]%02d VPU_EncGetInitialInfo failed Error code is 0x%x.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, ret);
 			return FALSE;
 		}
 	} else {
-		VLOG(INFO, "%s%02d <%s:%d> Unknown PRODUCT ID: %d\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, ctx->productID);
+		VLOG(INFO, "%s[core%02d]%02d <%s:%d> Unknown PRODUCT ID: %d\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, ctx->productID);
 		return FALSE;
 	}
 	lsnpCompleteSeq.handle = handle;
@@ -1456,8 +1477,8 @@ static BOOL setSequenceInfo(ComponentImpl * com)
 	ctx->fbCount.reconFbNum = (Uint32)initialInfo->minFrameBufferCount;
 	// COMMAND_QUEUE_DEPTH
 	ctx->fbCount.srcFbNum = (Uint32)initialInfo->minSrcFrameCount + EXTRA_SRC_BUFFER_NUM;
-	VLOG(INFO, "%s%02d Component %s encoder needs %d reconfb and %d fb.\n",
-		FILE_TAG, ctx->instIdx, com->name, ctx->fbCount.reconFbNum, ctx->fbCount.srcFbNum);
+	VLOG(INFO, "%s[core%02d]%02d Component %s encoder needs %d reconfb and %d fb.\n",
+		FILE_TAG, com->coreIdx, com->instIdx, com->name, ctx->fbCount.reconFbNum, ctx->fbCount.srcFbNum);
 
 	if ((Uint32)ctx->encOpenParam.sourceBufCount > ctx->fbCount.srcFbNum) {
 		ctx->fbCount.srcFbNum = (Uint32)ctx->encOpenParam.sourceBufCount;
@@ -1466,14 +1487,14 @@ static BOOL setSequenceInfo(ComponentImpl * com)
 	if (ctx->subFrameSyncCfg.subFrameSyncOn == 1U) {
 		if (ctx->fbCount.srcFbNum > 5U) {
 			ctx->fbCount.srcFbNum = 5U;
-			VLOG(TRACE, "%s%02d Set src frame buffer number to 5 if subFrameSync is "
-				"enabled(constraint)\n", FILE_TAG, ctx->instIdx);
+			VLOG(TRACE, "%s[core%02d]%02d Set src frame buffer number to 5 if subFrameSync is "
+				"enabled(constraint)\n", FILE_TAG, com->coreIdx, com->instIdx);
 		}
 	}
 	ctx->fbCountValid = 1;
 
-	VLOG(INFO, "%s%02d Component %s required reconFbCount=%d, srcFbCount=%d, outNum=%d, %dx%d\n",
-		FILE_TAG, ctx->instIdx, com->name, ctx->fbCount.reconFbNum, ctx->fbCount.srcFbNum,
+	VLOG(INFO, "%s[core%02d]%02d Component %s required reconFbCount=%d, srcFbCount=%d, outNum=%d, %dx%d\n",
+		FILE_TAG, com->coreIdx, com->instIdx, com->name, ctx->fbCount.reconFbNum, ctx->fbCount.srcFbNum,
 		ctx->videoEncConfig.outNum, ctx->encOpenParam.picWidth,
 		ctx->encOpenParam.picHeight);
 	ctx->stateDoing = FALSE;
@@ -1618,8 +1639,8 @@ static void unmapInPhysAddr(VideoEncEncoderCtx *ctx, MapEnc *mapCtx)
 			continue;
 		}
 		if ((int32_t)Vpu_UnmapIONPhys((uint32_t)coreIdx, map) < 0) {
-			VLOG(ERR, "%s%02d <%s:%d> Fail to unmap iova=0x%llx, size=%d.\n",
-				FILE_TAG, instIdx, __FUNCTION__, __LINE__, map->iova, map->size);
+			VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to unmap iova=0x%llx, size=%d.\n",
+				FILE_TAG, coreIdx, instIdx, __FUNCTION__, __LINE__, map->iova, map->size);
 		}
 		osal_memset(map, 0, sizeof(*map));
 	}
@@ -1630,17 +1651,18 @@ static void unmapInPhysAddr(VideoEncEncoderCtx *ctx, MapEnc *mapCtx)
 static void mapInPhysAddrUnref(VideoEncEncoderCtx *ctx, FrameBuffer* fb)
 {
 	Uint32 idx = 0;
+	ComponentImpl *com = ctx->component;
 	if (findMapEncIdx(ctx, fb, &idx) == 0) {
 		if (ctx->mapEnc[idx].addr[0].iova != 0ULL) {
 			ctx->mapEnc[idx].refCnt--;
-			// VLOG(TRACE, "%s%02d <%s:%d> [-]Unref map idx[%d] "
+			// VLOG(TRACE, "%s[core%02d]%02d <%s:%d> [-]Unref map idx[%d] "
 			// 	"fb.bufY = 0x%llx, iova=0x%llx, ref_cnt=%d.\n",
-			// 	FILE_TAG, ctx->handle->instIndex, __FUNCTION__, __LINE__,
+			// 	FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__,
 			// 	idx, fb->bufY, ctx->mapEnc[idx].addr[0].iova, ctx->mapEnc[idx].refCnt);
 		}
 	} else {
-		VLOG(TRACE, "%s%02d <%s:%d> Warning: findMapDecIdx phys=0x%llx fail.\n",
-				FILE_TAG, ctx->handle->instIndex, __FUNCTION__, __LINE__, fb->bufY);
+		VLOG(TRACE, "%s[core%02d]%02d <%s:%d> Warning: findMapDecIdx phys=0x%llx fail.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, fb->bufY);
 	}
 }
 
@@ -1650,12 +1672,14 @@ static BOOL mapInPhysAddr(VideoEncEncoderCtx *ctx, PortContainerYuv* in)
 	RetCode ret;
 	hb_vpu_ion_phys_map_t map = {0, };
 	Uint32 bufYSize = 0, bufCbSize = 0, bufCrSize = 0;
-	Int32 coreIdx = ctx->handle->coreIdx;
-	Int32 instIdx = ctx->handle->instIndex;
+	ComponentImpl *com = ctx->component;
+	Int32 coreIdx = com->coreIdx;
+	Int32 instIdx = com->instIdx;
 	Uint32 idx = 0;
 	if ((findMapEncIdx(ctx, &in->fb, &idx) != 0) &&
 		(getAvaliableMapEncIdx(ctx, &idx) != 0)) {
-		VLOG(ERR, "%s%02d <%s:%d> Get map idx fail.\n", FILE_TAG, instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Get map idx fail.\n",
+			FILE_TAG, coreIdx, instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -1672,16 +1696,16 @@ static BOOL mapInPhysAddr(VideoEncEncoderCtx *ctx, PortContainerYuv* in)
 			map.size = bufYSize;
 			ret = Vpu_MapIONPhys((uint32_t)coreIdx, instIdx, &map);
 			if (ret != RETCODE_SUCCESS) {
-				VLOG(ERR, "%s%02d <%s:%d> Fail to map phys=0x%llx, size=%d.\n",
-					FILE_TAG, instIdx, __FUNCTION__, __LINE__, map.phys_addr, map.size);
+				VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to map phys=0x%llx, size=%d.\n",
+					FILE_TAG, coreIdx, instIdx, __FUNCTION__, __LINE__, map.phys_addr, map.size);
 				return FALSE;
 			}
 			ctx->mapEnc[idx].hasMap = TRUE;
 			ctx->mapEnc[idx].refCnt = 1;
 			in->fb.bufYIova = map.iova;
 			osal_memcpy(&ctx->mapEnc[idx].addr[0], &map, sizeof(map));
-			// VLOG(TRACE, "%s%02d <%s:%d> [+]map[%d] phys=0x%llx, iova=0x%llx.\n",
-			// 		FILE_TAG, instIdx, __FUNCTION__, __LINE__, idx, map.phys_addr, map.iova);
+			// VLOG(TRACE, "%s[core%02d]%02d <%s:%d> [+]map[%d] phys=0x%llx, iova=0x%llx.\n",
+			// 		FILE_TAG, coreIdx, instIdx, __FUNCTION__, __LINE__, idx, map.phys_addr, map.iova);
 		}
 	}
 	if (in->fb.bufCbSize) {
@@ -1692,8 +1716,8 @@ static BOOL mapInPhysAddr(VideoEncEncoderCtx *ctx, PortContainerYuv* in)
 			map.size = bufCbSize;
 			ret = Vpu_MapIONPhys((uint32_t)coreIdx, instIdx, &map);
 			if (ret != RETCODE_SUCCESS) {
-				VLOG(ERR, "%s%02d <%s:%d> Fail to map phys=0x%llx, size=%d.\n",
-					FILE_TAG, instIdx, __FUNCTION__, __LINE__, map.phys_addr, map.size);
+				VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to map phys=0x%llx, size=%d.\n",
+					FILE_TAG, coreIdx, instIdx, __FUNCTION__, __LINE__, map.phys_addr, map.size);
 				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 				goto err_map;
 			}
@@ -1710,8 +1734,8 @@ static BOOL mapInPhysAddr(VideoEncEncoderCtx *ctx, PortContainerYuv* in)
 			map.size = bufCrSize;
 			ret = Vpu_MapIONPhys((uint32_t)coreIdx, instIdx, &map);
 			if (ret != RETCODE_SUCCESS) {
-				VLOG(ERR, "%s%02d <%s:%d> Fail to map phys=0x%llx, size=%d.\n",
-					FILE_TAG, instIdx, __FUNCTION__, __LINE__, map.phys_addr, map.size);
+				VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to map phys=0x%llx, size=%d.\n",
+					FILE_TAG, coreIdx, instIdx, __FUNCTION__, __LINE__, map.phys_addr, map.size);
 				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 				goto err_map;
 			}
@@ -1739,8 +1763,8 @@ err_map:
 		map.size = bufYSize;
 		map.iova = fb->bufYIova;
 		if ((int32_t)Vpu_UnmapIONPhys((uint32_t)coreIdx, &map) < 0) {
-			VLOG(ERR, "%s%02d <%s:%d> Fail to unmap iova=0x%llx, size=%d.\n",
-				FILE_TAG, instIdx, __FUNCTION__, __LINE__, map.iova, map.size);
+			VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to unmap iova=0x%llx, size=%d.\n",
+				FILE_TAG, coreIdx, instIdx, __FUNCTION__, __LINE__, map.iova, map.size);
 		}
 	}
 
@@ -1748,8 +1772,8 @@ err_map:
 		map.size = bufCbSize;
 		map.iova = fb->bufCbIova;
 		if ((int32_t)Vpu_UnmapIONPhys((uint32_t)coreIdx, &map) < 0) {
-			VLOG(ERR, "%s%02d <%s:%d> Fail to unmap iova=0x%llx, size=%d.\n",
-				FILE_TAG, instIdx, __FUNCTION__, __LINE__, map.iova, map.size);
+			VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to unmap iova=0x%llx, size=%d.\n",
+				FILE_TAG, coreIdx, instIdx, __FUNCTION__, __LINE__, map.iova, map.size);
 		}
 	}
 
@@ -1757,8 +1781,8 @@ err_map:
 		map.size = bufCrSize;
 		map.iova = fb->bufCrIova;
 		if ((int32_t)Vpu_UnmapIONPhys((uint32_t)coreIdx, &map) < 0) {
-			VLOG(ERR, "%s%02d <%s:%d> Fail to unmap iova=0x%llx, size=%d.\n",
-				FILE_TAG, instIdx, __FUNCTION__, __LINE__, map.iova, map.size);
+			VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to unmap iova=0x%llx, size=%d.\n",
+				FILE_TAG, coreIdx, instIdx, __FUNCTION__, __LINE__, map.iova, map.size);
 		}
 	}
 }*/
@@ -1819,16 +1843,16 @@ static RetCode changeDynamicParam(ComponentImpl * com, PortContainerYuv * in,
 		result = SetChangeParam(ctx->handle, &ctx->videoEncConfig,
 					&ctx->encOpenParam, &ctx->changeParam);
 		if (result == RETCODE_SUCCESS) {
-			VLOG(TRACE, "%s%02d ENC_SET_PARA_CHANGE queue success\n", FILE_TAG, ctx->instIdx);
+			VLOG(TRACE, "%s[core%02d]%02d ENC_SET_PARA_CHANGE queue success\n", FILE_TAG, com->coreIdx, com->instIdx);
 			ctx->changedCount++;
 			ctx->videoEncConfig.dynamicParamChanged = FALSE;
 			ctx->changeParam.enable_option = 0;
 		} else if (result == RETCODE_QUEUEING_FAILURE) {	// Just retry
-			VLOG(INFO, "%s%02d ENC_SET_PARA_CHANGE Queue Full\n", FILE_TAG, ctx->instIdx);
+			VLOG(INFO, "%s[core%02d]%02d ENC_SET_PARA_CHANGE Queue Full\n", FILE_TAG, com->coreIdx, com->instIdx);
 		} else {	// Error
-			VLOG(ERR, "%s%02d VPU_EncGiveCommand[ENC_SET_PARA_CHANGE] failed Error "
+			VLOG(ERR, "%s[core%02d]%02d VPU_EncGiveCommand[ENC_SET_PARA_CHANGE] failed Error "
 				"code is 0x%x \n",
-				FILE_TAG, ctx->instIdx, result);
+				FILE_TAG, com->coreIdx, com->instIdx, result);
 			ChekcAndPrintDebugInfo(ctx->handle, TRUE, result);
 		}
 	}
@@ -1852,8 +1876,8 @@ static BOOL DoEncodeVideo(ComponentImpl * com, PortContainerYuv * in,
 	if (((ctx->videoEncConfig.external_framebuffer != FALSE) && (in != NULL)) &&
 			 ((in->srcFbIndex >= 0) && (in->srcFbIndex < (Int32)ctx->fbCount.srcFbNum))) {
 			if(mapInPhysAddr(ctx, in) != TRUE) {
-				VLOG(WARN, "%s%02d <%s:%d> Fail to map phsical address 0x%llx.\n",
-					FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, in->fb.bufY);
+				VLOG(WARN, "%s[core%02d]%02d <%s:%d> Fail to map phsical address 0x%llx.\n",
+					FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, in->fb.bufY);
 				ctx->stateDoing = FALSE;
 				return FALSE;
 			}
@@ -1890,14 +1914,28 @@ static BOOL DoEncodeVideo(ComponentImpl * com, PortContainerYuv * in,
 		// Just retry
 		VPU_EncGiveCommand(ctx->handle, ENC_GET_QUEUE_STATUS, (void *)&qStatus);
 		if (qStatus.instanceQueueCount == 0U) {
-			VLOG(ERR, "%s%02d <%s:%d> The queue is empty but it can't add a command\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+			VLOG(ERR, "%s[core%02d]%02d <%s:%d> The queue is empty but it can't add a command\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 			ctx->stateDoing = FALSE;
 			return FALSE;
 		}
-	} else {	// Error
-		VLOG(ERR, "%s%02d VPU_EncStartOneFrame failed Error code is 0x%x.\n",
-			FILE_TAG, ctx->instIdx, result);
+	}
+#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
+	else if (result == RETCODE_CMD_QUEUE_NOT_READY) {
+		// Just retry
+		return TRUE;
+	} else if (result == RETCODE_CMD_IN_PROCESS) {
+		/*
+			Some ENC_PIC commands of instance already queued,
+			Don't need queue next command, Wait the interrupt firstly.
+		*/
+		ctx->wait_cmd_intr_long = TRUE;
+		return TRUE;
+	}
+#endif
+	else {	// Error
+		VLOG(ERR, "%s[core%02d]%02d VPU_EncStartOneFrame failed Error code is 0x%x.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, result);
 		CheckAndPrintDebugInfo2(ctx->handle, TRUE, result);
 		//MCErrorSet(MC_ERROR_HANGUP);
 		HandleEncoderError(ctx->handle, ctx->frameIdx, NULL);
@@ -1922,9 +1960,9 @@ static BOOL processSliceBuf(ComponentImpl * com, PortContainerYuv * in,
 	Int32 sliceSize;
 
 	VPU_EncGetBitstreamBuffer(ctx->handle, &paRdPtr, &paWrPtr, &sliceSize);
-	VLOG(TRACE, "%s%02d <%s:%d> W4_INT_ENC_SLICE_INT inst=%d, paRdPtr=0x%llx, "
+	VLOG(TRACE, "%s[core%02d]%02d <%s:%d> W4_INT_ENC_SLICE_INT inst=%d, paRdPtr=0x%llx, "
 		"paWrPtr=0x%llx, sliceSize=%d.\n",
-		FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, ctx->handle->instIndex, paRdPtr,
+		FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, ctx->handle->instIndex, paRdPtr,
 		paWrPtr, sliceSize);
 	VPU_ClearInterrupt((Uint32)ctx->videoEncConfig.coreIdx);
 	if (in != NULL) {
@@ -1949,8 +1987,8 @@ static BOOL processSliceBuf(ComponentImpl * com, PortContainerYuv * in,
 		out->reuse = TRUE;
 	}
 	if (findEsBuffer(ctx, paRdPtr, &ctx->sliceBuffer) == FALSE) {
-		VLOG(ERR, "%s%02d <%s:%d> Fail to find buffer(0x%llx)\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, paRdPtr);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to find buffer(0x%llx)\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, paRdPtr);
 		ctx->stateDoing = FALSE;
 		return FALSE;
 	}
@@ -1978,8 +2016,8 @@ static BOOL processBufFull(ComponentImpl * com, PortContainerYuv * in,
 	Int32 size = 0;
 
 	VPU_EncGetBitstreamBuffer(ctx->handle, &paRdPtr, &paWrPtr, &size);
-	VLOG(TRACE, "%s%02d <%s:%d> INT_BSBUF_FULL inst=%d, paRdPtr=0x%llx, paWrPtr=0x%llx, size=%d.\n",
-		FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, ctx->handle->instIndex, paRdPtr,
+	VLOG(TRACE, "%s[core%02d]%02d <%s:%d> INT_BSBUF_FULL inst=%d, paRdPtr=0x%llx, paWrPtr=0x%llx, size=%d.\n",
+		FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, ctx->handle->instIndex, paRdPtr,
 		paWrPtr, size);
 
 	lsnpFull.handle = ctx->handle;
@@ -1987,7 +2025,7 @@ static BOOL processBufFull(ComponentImpl * com, PortContainerYuv * in,
 		(void *)&lsnpFull);
 
 	if (intStatus == VIDEO_ENC_INT_STATUS_FULL) {
-		VLOG(ERR, "%s%02d Bitstream buffer is too small!\n", FILE_TAG, ctx->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Bitstream buffer is too small!\n", FILE_TAG, com->coreIdx, com->instIdx);
 		ctx->errCode = RETCODE_STREAM_BUF_FULL;
 		encOutputInfo.result =
 			VPU_EncGetOutputInfo(ctx->handle, &encOutputInfo);
@@ -2010,8 +2048,8 @@ static BOOL processBufFull(ComponentImpl * com, PortContainerYuv * in,
 			ctx->encOpenParam.bitstreamBufferSize;
 	} else {
 		if (findEsBuffer(ctx, paRdPtr, &out->buf) == FALSE) {
-			VLOG(ERR, "%s%02d <%s:%d> Fail to find buffer(0x%llx)\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, paRdPtr);
+			VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to find buffer(0x%llx)\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, paRdPtr);
 			ctx->stateDoing = FALSE;
 			return FALSE;
 		}
@@ -2047,8 +2085,8 @@ static BOOL encodeVideo(ComponentImpl * com, PortContainerYuv * in,
 	MCTaskContext *taskCtx = (MCTaskContext *) com->taskCtx;
 
 	if (taskCtx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL taskCtx.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL taskCtx.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		com->terminate = TRUE;
 		return FALSE;
 	}
@@ -2123,9 +2161,9 @@ static BOOL encodeVideo(ComponentImpl * com, PortContainerYuv * in,
 	}
 	if (doEncode == TRUE) {
 		if (in == NULL || in->last != (BOOL)0) {
-			VLOG(TRACE, "%s%02d in->last = (%d)\n",
+			VLOG(TRACE, "%s[core%02d]%02d in->last = (%d)\n",
 			//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5.01
-						FILE_TAG, ctx->instIdx, (in != NULL)? (Int32)in->last:-1);
+						FILE_TAG, com->coreIdx, com->instIdx, (in != NULL)? (Int32)in->last:-1);
 		}
 		if (DoEncodeVideo(com, in, out, encParam) == FALSE) {
 			return FALSE;
@@ -2142,7 +2180,7 @@ static BOOL encodeVideo(ComponentImpl * com, PortContainerYuv * in,
 		}
 		if (ctx->productID == PRODUCT_ID_420) {
 			PrintVpuStatus((uint32_t)ctx->videoEncConfig.coreIdx, (uint32_t)ctx->productID);
-			VLOG(WARN, "%s%02d VPU interrupt wait timeout.\n", FILE_TAG, ctx->instIdx);
+			VLOG(WARN, "%s[core%02d]%02d VPU interrupt wait timeout.\n", FILE_TAG, com->coreIdx, com->instIdx);
 			VPU_SWReset((uint32_t)ctx->videoEncConfig.coreIdx, SW_RESET_SAFETY, ctx->handle);
 		}
 		ctx->stateDoing = FALSE;
@@ -2196,35 +2234,48 @@ static BOOL encodeVideo(ComponentImpl * com, PortContainerYuv * in,
 	encOutputInfo.result = VPU_EncGetOutputInfo(ctx->handle, &encOutputInfo);
 	if (ctx->productID == PRODUCT_ID_521) {
 		if (encOutputInfo.result == RETCODE_REPORT_NOT_READY) {
-			VLOG(INFO, "%s%02d Encoding is not completed!!!\n", FILE_TAG, ctx->instIdx);
+			VLOG(INFO, "%s[core%02d]%02d Encoding is not completed!!!\n", FILE_TAG, com->coreIdx, com->instIdx);
 			out->size = 0;
 			out->reuse = TRUE;
 			return TRUE;	/* Not encoded yet */
 		}
 		if (encOutputInfo.result == RETCODE_VLC_BUF_FULL) {
-			VLOG(ERR, "%s%02d VLC BUFFER FULL!!! ALLOCATE MORE TASK BUFFER(%d)!!!\n",
-				FILE_TAG, ctx->instIdx, ONE_TASKBUF_SIZE_FOR_CQ);
+			VLOG(ERR, "%s[core%02d]%02d VLC BUFFER FULL!!! ALLOCATE MORE TASK BUFFER(%d)!!!\n",
+				FILE_TAG, com->coreIdx, com->instIdx, ONE_TASKBUF_SIZE_FOR_CQ);
 			return FALSE;
 		}
 		if (encOutputInfo.result != RETCODE_SUCCESS) {
-			/* ERROR */
-			VLOG(ERR, "%s%02d Fail to encode error = %d, 0x%x\n", FILE_TAG, ctx->instIdx,
-				encOutputInfo.result, encOutputInfo.errorReason);
-			ChekcAndPrintDebugInfo(ctx->handle, TRUE, encOutputInfo.result);
-			HandleEncoderError(ctx->handle, (Uint32)encOutputInfo.encPicCnt,
-				&encOutputInfo);
-			VPU_SWReset((Uint32)ctx->videoEncConfig.coreIdx, SW_RESET_SAFETY,
-				ctx->handle);
-			ctx->stateDoing = FALSE;
-			return FALSE;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+			// Notes: if watchdog timeout, drop this frame.
+			if (encOutputInfo.errorReason == WAVE5_SYSERR_WATCHDOG_TIMEOUT) {
+				VLOG(WARN, "%s[core%02d]%02d Fail to encode error = %d, 0x%x\n",
+					FILE_TAG, com->coreIdx, com->instIdx,
+					encOutputInfo.result, encOutputInfo.errorReason);
+				//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
+				result = RETCODE_SUCCESS;
+			} else {
+#endif
+				/* ERROR */
+				VLOG(ERR, "%s[core%02d]%02d Fail to encode error = %d, 0x%x\n", FILE_TAG, com->coreIdx, com->instIdx,
+					encOutputInfo.result, encOutputInfo.errorReason);
+				ChekcAndPrintDebugInfo(ctx->handle, TRUE, encOutputInfo.result);
+				HandleEncoderError(ctx->handle, (Uint32)encOutputInfo.encPicCnt,
+					&encOutputInfo);
+				VPU_SWReset((Uint32)ctx->videoEncConfig.coreIdx, SW_RESET_SAFETY,
+					ctx->handle);
+				ctx->stateDoing = FALSE;
+				return FALSE;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+			}
+#endif
 		}
 	}
 	if (ctx->productID == PRODUCT_ID_420) {
 		if (encOutputInfo.result != RETCODE_SUCCESS) {
-			VLOG(ERR, "%s%02d VPU_EncGetOutputInfo failed Error code is 0x%x.\n",
-				FILE_TAG, ctx->instIdx, encOutputInfo.result);
+			VLOG(ERR, "%s[core%02d]%02d VPU_EncGetOutputInfo failed Error code is 0x%x.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, encOutputInfo.result);
 			if (encOutputInfo.result == RETCODE_STREAM_BUF_FULL) {
-				VLOG(ERR, "%s%02d RETCODE_STREAM_BUF_FULL\n", FILE_TAG, ctx->instIdx);
+				VLOG(ERR, "%s[core%02d]%02d RETCODE_STREAM_BUF_FULL\n", FILE_TAG, com->coreIdx, com->instIdx);
 			} else if (encOutputInfo.result ==
 				RETCODE_MEMORY_ACCESS_VIOLATION ||
 				encOutputInfo.result == RETCODE_CP0_EXCEPTION ||
@@ -2247,7 +2298,7 @@ static BOOL encodeVideo(ComponentImpl * com, PortContainerYuv * in,
 	}
 
 	if (encOutputInfo.reconFrameIndex == RECON_IDX_FLAG_CHANGE_PARAM) {
-		VLOG(TRACE, "%s%02d CHANGE PARAMETER!\n", FILE_TAG, ctx->instIdx);
+		VLOG(TRACE, "%s[core%02d]%02d CHANGE PARAMETER!\n", FILE_TAG, com->coreIdx, com->instIdx);
 		if ((in != NULL) && (ctx->productID == PRODUCT_ID_420)) {
 			in->reuse = TRUE;
 		}
@@ -2302,11 +2353,19 @@ static BOOL encodeVideo(ComponentImpl * com, PortContainerYuv * in,
 	if (ctx->encOpenParam.ringBufferEnable != 0) {
 		out->buf.phys_addr = (PhysicalAddress)encOutputInfo.rdPtr;
 		out->size = encOutputInfo.bitstreamSize;
-		out->reuse = (out->size == 0U) ? TRUE : FALSE;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		if (encOutputInfo.errorReason == WAVE5_SYSERR_WATCHDOG_TIMEOUT) {
+			out->reuse = FALSE;
+		} else {
+#endif
+			out->reuse = (out->size == 0U) ? TRUE : FALSE;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		}
+#endif
 	} else {
 		if (findEsBuffer(ctx, encOutputInfo.bitstreamBuffer, &out->buf) == FALSE) {
-			VLOG(ERR, "%s%02d <%s:%d> Fail to find buffer(0x%llx)\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__,
+			VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to find buffer(0x%llx)\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__,
 				encOutputInfo.bitstreamBuffer);
 			ctx->stateDoing = FALSE;
 			return FALSE;
@@ -2348,7 +2407,15 @@ static BOOL encodeVideo(ComponentImpl * com, PortContainerYuv * in,
 			}
 		}
 		out->size = encOutputInfo.bitstreamSize;
-		out->reuse = (out->size == 0U) ? TRUE : FALSE;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		if (encOutputInfo.errorReason == WAVE5_SYSERR_WATCHDOG_TIMEOUT) {
+			out->reuse = FALSE;
+		} else {
+#endif
+			out->reuse = (out->size == 0U) ? TRUE : FALSE;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		}
+#endif
 		if (ctx->productID == PRODUCT_ID_420 &&
 			ctx->sliceBufTrigger != 0) {
 			out->rdPtr = ctx->slicePaWrPtr;
@@ -2368,16 +2435,16 @@ static BOOL encodeVideo(ComponentImpl * com, PortContainerYuv * in,
 	if (encOutputInfo.reconFrameIndex == RECON_IDX_FLAG_ENC_END) {
 		if ((ctx->videoEncConfig.outNum != encOutputInfo.encPicCnt) &&
 			(ctx->videoEncConfig.outNum != -1)) {
-			VLOG(ERR, "%s%02d outnum(%d) != encoded cnt(%d)\n",
-				FILE_TAG, ctx->instIdx, ctx->videoEncConfig.outNum,
+			VLOG(ERR, "%s[core%02d]%02d outnum(%d) != encoded cnt(%d)\n",
+				FILE_TAG, com->coreIdx, com->instIdx, ctx->videoEncConfig.outNum,
 				encOutputInfo.encPicCnt);
 			ctx->stateDoing = FALSE;
 			return FALSE;
 		}
 		out->last = TRUE;	// Send finish signal
 		out->reuse = FALSE;
-		VLOG(INFO, "%s%02d Component %s gets the last stream(size=%d).\n",
-			FILE_TAG, ctx->instIdx, com->name, out->size);
+		VLOG(INFO, "%s[core%02d]%02d Component %s gets the last stream(size=%d).\n",
+			FILE_TAG, com->coreIdx, com->instIdx, com->name, out->size);
 		ctx->stateDoing = FALSE;
 		com->terminate = TRUE;
 		//to read remain data
@@ -2409,11 +2476,12 @@ static BOOL writeUserVuiRbsp(VideoEncEncoderCtx * ctx) {
 	Uint8 *pVuiRbspBuf = NULL;
 	spp_enc_context context = NULL;
 	mc_video_vui_params_t *params = NULL;
+	ComponentImpl *com = (ComponentImpl *)ctx->component;
 
 	if ((ctx->encOpenParam.encodeVuiRbsp == 0U) &&
 		(ctx->changeParam.encodeVuiRbsp == 0U)) {
-		VLOG(ERR, "%s%02d Fail to write vui data due to disabled vui setting!\n",
-			FILE_TAG, ctx->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Fail to write vui data due to disabled vui setting!\n",
+			FILE_TAG, com->coreIdx, com->instIdx);
 		return FALSE;
 	}
 	params = &ctx->videoEncConfig.vui_params;
@@ -2485,14 +2553,14 @@ static BOOL writeUserVuiRbsp(VideoEncEncoderCtx * ctx) {
 		h265_vui.bitstream_restriction_flag =
 			params->h265_vui.bitstream_restriction_flag;
 	} else {
-		VLOG(ERR, "%s%02d Fail to write sei data!\n", FILE_TAG, ctx->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Fail to write sei data!\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return FALSE;
 	}
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	pVuiRbspBuf = (Uint8*)osal_malloc(VUI_HRD_RBSP_BUF_SIZE);
 	if (pVuiRbspBuf == NULL) {
-		VLOG(ERR, "%s%02d Fail to allocate vui temp buffer!\n", FILE_TAG, ctx->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Fail to allocate vui temp buffer!\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return FALSE;
 	}
 	osal_memset(pVuiRbspBuf, 0, VUI_HRD_RBSP_BUF_SIZE);
@@ -2762,7 +2830,7 @@ static BOOL allocateCustomBuffer(EncHandle handle, ComponentImpl * com)
 		if (vdi_allocate_dma_memory
 			(videoEncConfig.coreIdx, &ctx->vbCustomLambda, ENC_ETC,
 			ctx->handle->instIndex) < 0) {
-			VLOG(ERR, "%s%02d Fail to allocate Lambda map buffer\n", FILE_TAG, ctx->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d Fail to allocate Lambda map buffer\n", FILE_TAG, com->coreIdx, com->instIdx);
 			return FALSE;
 		}
 		pParam->customLambdaAddr = ctx->vbCustomLambda.iova;
@@ -2799,13 +2867,13 @@ static BOOL openEncoder(ComponentImpl * com)
 	result = VPU_EncOpen(&ctx->handle, &ctx->encOpenParam, com->instIdx);
 	if (result != RETCODE_SUCCESS) {
 		if (result == RETCODE_VPU_RESPONSE_TIMEOUT) {
-			VLOG(INFO, "%s%02d VPU_EncOpen timeout Error code is 0x%x \n",
-				FILE_TAG, ctx->instIdx, result);
+			VLOG(INFO, "%s[core%02d]%02d VPU_EncOpen timeout Error code is 0x%x \n",
+				FILE_TAG, com->coreIdx, com->instIdx, result);
 			VPU_InitWithBitcode((uint32_t)ctx->videoEncConfig.coreIdx, ctx->firmware,
 				ctx->firmwareSize, ctx->fwPath);
 			return TRUE;
 		}
-		VLOG(ERR, "%s%02d VPU_EncOpen failed Error code is 0x%x \n", FILE_TAG, ctx->instIdx, result);
+		VLOG(ERR, "%s[core%02d]%02d VPU_EncOpen failed Error code is 0x%x \n", FILE_TAG, com->coreIdx, com->instIdx, result);
 		return FALSE;
 	}
 
@@ -2877,14 +2945,14 @@ static BOOL VideoEncExecuteEncoder(ComponentImpl * com, PortContainer * in,
 	BOOL ret = TRUE;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (taskCtx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL taskCtx.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL taskCtx.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -2893,8 +2961,8 @@ static BOOL VideoEncExecuteEncoder(ComponentImpl * com, PortContainer * in,
 		ret = openEncoder(com);
 		if (ctx->stateDoing == FALSE) {
 			ctx->state = VIDEO_ENCODER_STATE_INIT_SEQ;
-			VLOG(INFO, "%s%02d Component %s enters into VIDEO_ENCODER_STATE_INIT_SEQ.\n",
-				FILE_TAG, ctx->instIdx, com->name);
+			VLOG(INFO, "%s[core%02d]%02d Component %s enters into VIDEO_ENCODER_STATE_INIT_SEQ.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		}
 		break;
 	case VIDEO_ENCODER_STATE_INIT_SEQ:
@@ -2909,20 +2977,20 @@ static BOOL VideoEncExecuteEncoder(ComponentImpl * com, PortContainer * in,
 				if (vlcBufSize > 0U) {
 					pEncInfo->vlcBufSize = vlcBufSize;
 				} else {
-					VLOG(ERR, "%s%02d Invalid User VLC buffer size %d!\n",
-						FILE_TAG, ctx->instIdx, vlcBufSize);
+					VLOG(ERR, "%s[core%02d]%02d Invalid User VLC buffer size %d!\n",
+						FILE_TAG, com->coreIdx, com->instIdx, vlcBufSize);
 				}
 			}
-			VLOG(INFO, "%s%02d Component %s enters into VIDEO_ENCODER_STATE_REGISTER_FB.\n",
-				FILE_TAG, ctx->instIdx, com->name);
+			VLOG(INFO, "%s[core%02d]%02d Component %s enters into VIDEO_ENCODER_STATE_REGISTER_FB.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		}
 		break;
 	case VIDEO_ENCODER_STATE_REGISTER_FB:
 		ret = registerFrameBuffers(com);
 		if (ctx->stateDoing == FALSE) {
 			ctx->state = VIDEO_ENCODER_STATE_ENCODE_HEADER;
-			VLOG(INFO, "%s%02d Component %s enters into VIDEO_ENCODER_STATE_ENCODE_HEADER.\n",
-				FILE_TAG, ctx->instIdx, com->name);
+			VLOG(INFO, "%s[core%02d]%02d Component %s enters into VIDEO_ENCODER_STATE_ENCODE_HEADER.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		}
 		break;
 	case VIDEO_ENCODER_STATE_ENCODE_HEADER:
@@ -2940,8 +3008,8 @@ static BOOL VideoEncExecuteEncoder(ComponentImpl * com, PortContainer * in,
 				VPU_EncUpdateBitstreamBuffer(ctx->handle, size);
 				if (findEsBuffer(ctx, paRdPtr,
 					&outbuf->buf) == FALSE) {
-					VLOG(ERR, "%s%02d <%s:%d> Fail to find buffer(0x%llx)\n",
-						FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, paRdPtr);
+					VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to find buffer(0x%llx)\n",
+						FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, paRdPtr);
 					return FALSE;
 				}
 				outbuf->size = (uint32_t)size;
@@ -2963,8 +3031,8 @@ static BOOL VideoEncExecuteEncoder(ComponentImpl * com, PortContainer * in,
 		}
 		if (ctx->stateDoing == FALSE) {
 			ctx->state = VIDEO_ENCODER_STATE_ENCODING;
-			VLOG(INFO, "%s%02d Component %s enters into VIDEO_ENCODER_STATE_ENCODING.\n",
-				FILE_TAG, ctx->instIdx, com->name);
+			VLOG(INFO, "%s[core%02d]%02d Component %s enters into VIDEO_ENCODER_STATE_ENCODING.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		}
 		break;
 	case VIDEO_ENCODER_STATE_ENCODING:
@@ -2997,14 +3065,14 @@ static BOOL VideoEncPrepareEncoder(ComponentImpl * com, BOOL * done)
 	Uint32 i;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (done == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL done.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL done.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -3020,12 +3088,12 @@ static BOOL VideoEncPrepareEncoder(ComponentImpl * com, BOOL * done)
 	if (ctx->encOpenParam.ringBufferEnable == TRUE) {
 		ctx->bsBuffer = osal_malloc(sizeof(vpu_buffer_t *) * com->numSinkPortQueue);
 		if (ctx->bsBuffer == NULL) {
-			VLOG(ERR, "%s%02d Fail to allocate bsBuffer room!\n", FILE_TAG, ctx->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d Fail to allocate bsBuffer room!\n", FILE_TAG, com->coreIdx, com->instIdx);
 			return FALSE;
 		}
 		ctx->encOutQ = Queue_Create(com->numSinkPortQueue, sizeof(vpu_buffer_t));
 		if (ctx->encOutQ == NULL) {
-			VLOG(ERR, "%s%02d Fail to create enc output queue!\n", FILE_TAG, ctx->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d Fail to create enc output queue!\n", FILE_TAG, com->coreIdx, com->instIdx);
 			osal_free(ctx->bsBuffer);
 			return FALSE;
 		}
@@ -3044,7 +3112,7 @@ static BOOL VideoEncPrepareEncoder(ComponentImpl * com, BOOL * done)
 #endif
 	ctx->encOutQ = Queue_Create(ctx->bsBuf.num, (uint32_t)sizeof(vpu_buffer_t));
 	if (ctx->encOutQ == NULL) {
-		VLOG(ERR, "%s%02d Fail to create enc output queue!\n", FILE_TAG, ctx->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Fail to create enc output queue!\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return FALSE;
 	}
 	for (i = 0; i < ctx->bsBuf.num; i++) {
@@ -3053,7 +3121,7 @@ static BOOL VideoEncPrepareEncoder(ComponentImpl * com, BOOL * done)
 
 	*done = TRUE;
 
-	VLOG(TRACE, "%s%02d Success to prepare %s.\n", FILE_TAG, ctx->instIdx, com->name);
+	VLOG(TRACE, "%s[core%02d]%02d Success to prepare %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 
 	return TRUE;
 }
@@ -3088,7 +3156,7 @@ static BOOL VideoEncDestroyEncoder(ComponentImpl * com)
 				intStatus = handlingInterruptFlag(com);
 			} while (intStatus == VIDEO_ENC_INT_STATUS_NONE);
 			if (intStatus == VIDEO_ENC_INT_STATUS_DONE) {
-				VLOG(INFO, "%s%02d VideoEncDestroyEncoder() : CLEAR REMAIN INTERRUPT\n", FILE_TAG, ctx->instIdx);
+				VLOG(INFO, "%s[core%02d]%02d VideoEncDestroyEncoder() : CLEAR REMAIN INTERRUPT\n", FILE_TAG, com->coreIdx, com->instIdx);
 			}
 			VPU_EncGetOutputInfo(ctx->handle, &outputInfo);
 		}
@@ -3098,9 +3166,9 @@ static BOOL VideoEncDestroyEncoder(ComponentImpl * com)
 				intStatus = handlingInterruptFlag(com);
 				if (++timeout >= VPU_STILL_RUNNING_CHECK_TIMEOUT) {
 					timeout = 0;
-					VLOG(INFO, "%s%02d VPU encoder is still running without interrupt\n", FILE_TAG, ctx->instIdx);
-					VLOG(INFO, "%s%02d VPU Current status: curIn=%d, curOut=%d, totalIn=%d, totalOut=%d, numReadyEncode=%d.\n",
-						FILE_TAG, ctx->instIdx, taskCtx->status.cur_input_buf_cnt,
+					VLOG(INFO, "%s[core%02d]%02d VPU encoder is still running without interrupt\n", FILE_TAG, com->coreIdx, com->instIdx);
+					VLOG(INFO, "%s[core%02d]%02d VPU Current status: curIn=%d, curOut=%d, totalIn=%d, totalOut=%d, numReadyEncode=%d.\n",
+						FILE_TAG, com->coreIdx, com->instIdx, taskCtx->status.cur_input_buf_cnt,
 						taskCtx->status.cur_output_buf_cnt,
 						taskCtx->status.total_input_buf_cnt,
 						taskCtx->status.total_output_buf_cnt,
@@ -3110,15 +3178,15 @@ static BOOL VideoEncDestroyEncoder(ComponentImpl * com)
 			} while ((ctx->stateDoing == TRUE) && (intStatus == VIDEO_ENC_INT_STATUS_NONE));
 			if (intStatus == VIDEO_ENC_INT_STATUS_TIMEOUT) {
 				HandleEncoderError(ctx->handle, ctx->frameIdx, NULL);
-				VLOG(ERR, "%s%02d NO RESPONSE FROM VPU_EncClose2()\n", FILE_TAG, ctx->instIdx);
+				VLOG(ERR, "%s[core%02d]%02d NO RESPONSE FROM VPU_EncClose2()\n", FILE_TAG, com->coreIdx, com->instIdx);
 				success = FALSE;
 				break;
 			} else if (intStatus == VIDEO_ENC_INT_STATUS_DONE) {
-				VLOG(INFO, "%s%02d VPU_EncClose() : CLEAR REMAIN INTERRUPT\n", FILE_TAG, ctx->instIdx);
+				VLOG(INFO, "%s[core%02d]%02d VPU_EncClose() : CLEAR REMAIN INTERRUPT\n", FILE_TAG, com->coreIdx, com->instIdx);
 				VPU_EncGetOutputInfo(ctx->handle, &outputInfo);
 				continue;
 			} else {
-				VLOG(TRACE, "%s%02d IntStatus is %d.\n", FILE_TAG, ctx->instIdx, intStatus);
+				VLOG(TRACE, "%s[core%02d]%02d IntStatus is %d.\n", FILE_TAG, com->coreIdx, com->instIdx, intStatus);
 			}
 
 			osal_msleep(10);
@@ -3185,7 +3253,7 @@ static BOOL VideoEncDestroyEncoder(ComponentImpl * com)
 
 	VPU_DeInit((Uint32)ctx->videoEncConfig.coreIdx);
 
-	VLOG(TRACE, "%s%02d Success to Destroy %s.\n", FILE_TAG, ctx->instIdx, com->name);
+	VLOG(TRACE, "%s[core%02d]%02d Success to Destroy %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 #if defined(J5) || defined(J6)
 	if (ctx->handle != NULL) {
 		unmapInAllPhysAddr(ctx);
@@ -3211,8 +3279,8 @@ static Component VideoEncCreateEncoder(ComponentImpl * com,
 	HevcSEIDataEnc seiDataEnc;
 
 	if (componentParam == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL componentParam.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL componentParam.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return NULL;
 	}
 	coreIdx = componentParam->videoEncConfig.coreIdx;
@@ -3222,11 +3290,12 @@ static Component VideoEncCreateEncoder(ComponentImpl * com,
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	ctx = osal_malloc(sizeof(VideoEncEncoderCtx));
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d Fail to allocate VideoEncEncoderCtx.\n", FILE_TAG, com->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Fail to allocate VideoEncEncoderCtx.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return NULL;
 	}
 	osal_memset((void *)ctx, 0, sizeof(VideoEncEncoderCtx));
 	ctx->instIdx = com->instIdx;
+	ctx->component = com;
 	ctx->handle = NULL;
 	ctx->frameIdx = 0;
 	ctx->fbCount.reconFbNum = 0;
@@ -3248,8 +3317,8 @@ static Component VideoEncCreateEncoder(ComponentImpl * com,
 	retCode = VPU_InitWithBitcode((Uint32)coreIdx, firmware, firmwareSize,
 				componentParam->fwPath);
 	if ((retCode != RETCODE_SUCCESS) && (retCode != RETCODE_CALLED_BEFORE)) {
-		VLOG(INFO, "%s%02d <%s:%d> Fail to VPU_InitWidthBitCode, ret(%08x)\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, retCode);
+		VLOG(INFO, "%s[core%02d]%02d <%s:%d> Fail to VPU_InitWidthBitCode, ret(%08x)\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, retCode);
 		osal_free(ctx);
 		return NULL;
 	}
@@ -3261,8 +3330,8 @@ static Component VideoEncCreateEncoder(ComponentImpl * com,
 	}
 	if (retCode == RETCODE_VPU_RESPONSE_TIMEOUT) {
 		//MCErrorSet(MC_ERROR_HANGUP);
-		VLOG(INFO, "%s%02d <%s:%d> Fail to PrintVpuProductInfo()\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(INFO, "%s[core%02d]%02d <%s:%d> Fail to PrintVpuProductInfo()\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		HandleEncoderError(ctx->handle, 0, NULL);
 		VideoEncDestroyEncoder(com);
 		com->context = NULL;
@@ -3280,7 +3349,7 @@ static Component VideoEncCreateEncoder(ComponentImpl * com,
 			if (vdi_allocate_dma_memory(ctx->videoEncConfig.coreIdx, &ctx->vbPrefixSeiNal[i],
 				ENC_ETC, ctx->instIdx) < 0) {
 				ctx->vbPrefixSeiNal[i].size = 0;
-				VLOG(ERR, "%s%02d Fail to allocate SEI buffer.\n", FILE_TAG, ctx->instIdx);
+				VLOG(ERR, "%s[core%02d]%02d Fail to allocate SEI buffer.\n", FILE_TAG, com->coreIdx, com->instIdx);
 				VideoEncDestroyEncoder(com);
 				com->context = NULL;
 				return NULL;
@@ -3293,7 +3362,7 @@ static Component VideoEncCreateEncoder(ComponentImpl * com,
 			}
 		}
 	} else {
-		VLOG(ERR, "%s%02d Fail to allocate SEI queue.\n", FILE_TAG, ctx->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Fail to allocate SEI queue.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		VideoEncDestroyEncoder(com);
 		com->context = NULL;
 		return NULL;
@@ -3304,9 +3373,8 @@ static Component VideoEncCreateEncoder(ComponentImpl * com,
 		if (vdi_allocate_dma_memory
 			(ctx->videoEncConfig.coreIdx, &ctx->vbScalingList, ENC_ETC,
 			ctx->instIdx) < 0) {
-			VLOG(ERR,
-				"%s%02d Fail to allocate scaling list buffer.\n",
-				FILE_TAG, ctx->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d Fail to allocate scaling list buffer.\n",
+				FILE_TAG, com->coreIdx, com->instIdx);
 			VideoEncDestroyEncoder(com);
 			com->context = NULL;
 			return NULL;
@@ -3325,7 +3393,7 @@ static Component VideoEncCreateEncoder(ComponentImpl * com,
 					(int32_t)VDI_LITTLE_ENDIAN);
 			} else {
 				ctx->encOpenParam.EncStdParam.waveParam.scalingListEnable = 0;
-				VLOG(ERR, "%s%02d Fail to get scaling list.\n", FILE_TAG, ctx->instIdx);
+				VLOG(ERR, "%s[core%02d]%02d Fail to get scaling list.\n", FILE_TAG, com->coreIdx, com->instIdx);
 				VideoEncDestroyEncoder(com);
 				com->context = NULL;
 				return NULL;
@@ -3338,7 +3406,7 @@ static Component VideoEncCreateEncoder(ComponentImpl * com,
 			STD_AVC) ? MAX_MB_NUM : MAX_CTU_NUM * 8U;
 		if (vdi_allocate_dma_memory(ctx->videoEncConfig.coreIdx, &ctx->vbCustomMap,
 			ENC_ETC, ctx->instIdx) < 0) {
-			VLOG(ERR, "%s%02d Fail to allocate ROI buffer\n", FILE_TAG, ctx->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d Fail to allocate ROI buffer\n", FILE_TAG, com->coreIdx, com->instIdx);
 			VideoEncDestroyEncoder(com);
 			com->context = NULL;
 			return NULL;
@@ -3350,7 +3418,7 @@ static Component VideoEncCreateEncoder(ComponentImpl * com,
 				STD_AVC) ? MAX_MB_NUM : MAX_CTU_NUM;
 			if (vdi_allocate_dma_memory(ctx->videoEncConfig.coreIdx, &ctx->vbRoiImportantLevel,
 				ENC_ETC, ctx->instIdx) < 0) {
-				VLOG(ERR, "%s%02d Fail to allocate ROI buffer\n", FILE_TAG, ctx->instIdx);
+				VLOG(ERR, "%s[core%02d]%02d Fail to allocate ROI buffer\n", FILE_TAG, com->coreIdx, com->instIdx);
 				VideoEncDestroyEncoder(com);
 				com->context = NULL;
 				return NULL;
@@ -3358,7 +3426,7 @@ static Component VideoEncCreateEncoder(ComponentImpl * com,
 		}
 	}
 	// Try to set ROI map buffer
-	VLOG(INFO, "%s%02d Initialize ROI map Buffer.\n", FILE_TAG, ctx->instIdx);
+	VLOG(INFO, "%s[core%02d]%02d Initialize ROI map Buffer.\n", FILE_TAG, com->coreIdx, com->instIdx);
 	SetRoiMapBuf(ctx, NULL, 0, 0);
 
 	// Allocate vui data
@@ -3366,7 +3434,7 @@ static Component VideoEncCreateEncoder(ComponentImpl * com,
 		ctx->vbVuiRbsp.size = VUI_HRD_RBSP_BUF_SIZE;
 		if (vdi_allocate_dma_memory(ctx->videoEncConfig.coreIdx, &ctx->vbVuiRbsp, ENC_ETC,
 			ctx->instIdx) < 0) {
-			VLOG(ERR, "%s%02d Fail to allocate VUI rbsp buffer\n", FILE_TAG, ctx->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d Fail to allocate VUI rbsp buffer\n", FILE_TAG, com->coreIdx, com->instIdx);
 			ctx->vbVuiRbsp.size = 0;
 			VideoEncDestroyEncoder(com);
 			com->context = NULL;
@@ -3382,7 +3450,7 @@ static Component VideoEncCreateEncoder(ComponentImpl * com,
 			ctx->vbHrdRbsp.size = VUI_HRD_RBSP_BUF_SIZE;
 			if (vdi_allocate_dma_memory(ctx->videoEncConfig.coreIdx, &ctx->vbHrdRbsp, ENC_ETC,
 				ctx->instIdx) < 0) {
-				VLOG(ERR, "%s%02d Fail to allocate HRD rbsp buffer\n", FILE_TAG, ctx->instIdx);
+				VLOG(ERR, "%s[core%02d]%02d Fail to allocate HRD rbsp buffer\n", FILE_TAG, com->coreIdx, com->instIdx);
 				ctx->vbHrdRbsp.size = 0;
 				VideoEncDestroyEncoder(com);
 				com->context = NULL;
@@ -3391,7 +3459,7 @@ static Component VideoEncCreateEncoder(ComponentImpl * com,
 		}
 	}
 
-	VLOG(TRACE, "%s%02d Success to create %s.\n", FILE_TAG, ctx->instIdx, com->name);
+	VLOG(TRACE, "%s[core%02d]%02d Success to create %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 
 	return (Component) com;
 }
@@ -3405,8 +3473,8 @@ static Uint32 VideoEncGetPortContainerSizeEncoder(struct ComponentImpl *com,
 	PortContainerES *outPort = (PortContainerES *) data;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return 0;
 	}
 
@@ -3429,14 +3497,14 @@ static BOOL VideoEncSignalWaitQueueEncoder(ComponentImpl *com,
 	RetCode ret;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	ret = VPU_SignalPollFd((uint32_t)ctx->videoEncConfig.coreIdx, instIdx, reason);
 	if (ret != RETCODE_SUCCESS) {
-		VLOG(ERR, "%s%02d %s failed(ret=%d).\n", FILE_TAG, ctx->instIdx, __FUNCTION__, ret);
+		VLOG(ERR, "%s[core%02d]%02d %s failed(ret=%d).\n", FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, ret);
 		return FALSE;
 	}
 
@@ -3457,14 +3525,14 @@ static BOOL VideoEncSetComStatusEncoder(ComponentImpl *com, PortContainer *data,
 	Int32 expect_recv_num, left_recv_num, left_enc_num;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (status == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL status.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL status.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -3495,7 +3563,7 @@ static BOOL VideoEncSetComStatusEncoder(ComponentImpl *com, PortContainer *data,
 		mc_h264_h265_output_stream_info_t *info = &mc_status.stream_info;
 		info->frame_index = srcData->info.encPicCnt != 0 ? TRUE : FALSE;
 		info->nalu_type = srcData->info.picType;
-		if (ctx->videoEncConfig.id == MEDIA_CODEC_ID_H264) {
+		if (mc_video_get_h26x_base_type(ctx->videoEncConfig.id) == MEDIA_CODEC_ID_H264) {
 			info->slice_num = (hb_u32)srcData->info.numOfSlices;
 			info->dependent_slice_num = 0;
 			info->independent_slice_num = 0;
@@ -3503,6 +3571,11 @@ static BOOL VideoEncSetComStatusEncoder(ComponentImpl *com, PortContainer *data,
 			info->slice_num = 0;
 			info->dependent_slice_num = (Uint32)srcData->info.numOfSlices >> 16U;
 			info->independent_slice_num = (Uint32)srcData->info.numOfSlices & 0xFFU;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+			info->ssd_y = ((uint64_t)srcData->info.picDistortionHigh << 32) | srcData->info.picDistortionLow;
+			info->ssd_cb = ((uint64_t)srcData->info.picDistortionUHigh << 32) | srcData->info.picDistortionULow;
+			info->ssd_cr = ((uint64_t)srcData->info.picDistortionVHigh << 32) | srcData->info.picDistortionVLow;
+#endif
 		}
 		info->pic_skipped = (hb_u32)srcData->info.picSkipped;
 		info->intra_block_num = (hb_u32)srcData->info.numOfIntra;
@@ -3519,7 +3592,7 @@ static BOOL VideoEncSetComStatusEncoder(ComponentImpl *com, PortContainer *data,
 	}
 	ret = VPU_SetMCStatus((uint32_t)ctx->videoEncConfig.coreIdx, instIdx, &mc_status);
 	if (ret != RETCODE_SUCCESS) {
-		VLOG(ERR, "%s%02d %s failed(ret=%d).\n", FILE_TAG, ctx->instIdx, __FUNCTION__, ret);
+		VLOG(ERR, "%s[core%02d]%02d %s failed(ret=%d).\n", FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, ret);
 		return FALSE;
 	}
 
@@ -3551,21 +3624,21 @@ static BOOL VideoEncGetPollIntFdEncoder(ComponentImpl *com, Int32 *fd) {
 	RetCode ret;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (fd == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL fd ptr.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL fd ptr.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
 	ret = VPU_OpenPollFd((uint32_t)ctx->videoEncConfig.coreIdx, com->instIdx,
 			(int32_t)VPU_INST_INTERRUPT, fd);
 	if (ret != RETCODE_SUCCESS) {
-		VLOG(ERR, "%s%02d Fail to get poll intfd(ret=%d).\n", FILE_TAG, ctx->instIdx, ret);
+		VLOG(ERR, "%s[core%02d]%02d Fail to get poll intfd(ret=%d).\n", FILE_TAG, com->coreIdx, com->instIdx, ret);
 		return FALSE;
 	}
 
@@ -3580,8 +3653,8 @@ static BOOL VideoEncIsExecutableEncoder(struct ComponentImpl *com, PortContainer
 	QueueStatusInfo qStatus;
 
 	if ((ctx == NULL) || (stateDoing == NULL)) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 

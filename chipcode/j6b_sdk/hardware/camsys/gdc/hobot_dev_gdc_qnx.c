@@ -112,7 +112,7 @@ static irqreturn_t gdc_isr(s32 irq, void *data)
 
  	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],  ## violation reason SYSSW_V_11.5_01
 	gdc = (struct hobot_gdc_dev *)data;
-	status = gdc_fusa_get_irq_status(gdc->base_reg);
+	status = gdc_get_irq_status(gdc->base_reg);
 	if (status == 0u)
 		vio_send_irq_missmatch_error(GDC_MODULE, gdc->hw_id);
 	gdc_handle_interrupt(gdc, status);

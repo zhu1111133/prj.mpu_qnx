@@ -53,6 +53,8 @@ extern "C" {
 					mem_osal_alloc_handle_t priv_handle0,
 					mem_osal_alloc_handle_t priv_handle1,
 					mem_osal_alloc_handle_t priv_handle2);
+	int32_t mem_get_graph_buf_group_nolock(mem_manager_ctx_t *ctx, mem_tree_mem_node_t *group_node,
+						hb_mem_graphic_buf_group_t *buf_group);
 
 #ifdef __cplusplus
 }

@@ -14,7 +14,7 @@
 #define __OTA_SERVICE_OTA_LOG_H__
 #include <stdint.h>
 #include <stdlib.h>
-#ifdef KERNEL_VER
+#ifdef __linux__
 #include <linux/fs.h>
 #endif
 #include "log.h"

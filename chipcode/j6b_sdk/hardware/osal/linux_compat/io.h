@@ -15,7 +15,8 @@
 #define isb()		asm volatile("isb" : : : "memory")
 /* coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02 */
 #define dmb(opt)	asm volatile("dmb " #opt : : : "memory")
-// #define dsb(opt)	asm volatile("dsb " #opt : : : "memory")
+/* coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_02 */
+#define dsb_opt(opt)	asm volatile("dsb " #opt : : : "memory")
 
 #define dma_mb()	dmb(osh)
 #define dma_rmb()	dmb(oshld)

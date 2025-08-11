@@ -1065,11 +1065,12 @@ static int do_extend_last_partition(struct blk_desc *dev_desc)
 	debug("new partition table with %d partitions is:\n", numparts);
  out:
 	del_gpt_info();
-#ifdef CONFIG_RANDOM_UUID
-	free(str_disk_guid);
-#endif
-	free(new_partitions);
-	free(partitions_list);
+	if (str_disk_guid)
+		free(str_disk_guid);
+	if (new_partitions)
+		free(new_partitions);
+	if (partitions_list)
+		free(partitions_list);
 	return ret;
 }
 

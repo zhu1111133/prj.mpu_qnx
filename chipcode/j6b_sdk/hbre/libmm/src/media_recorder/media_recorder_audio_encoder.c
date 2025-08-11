@@ -69,6 +69,9 @@ hb_s32 mr_audio_encoder_init(MRTaskContext *task)
 		}
 	}
 
+#ifdef __QNX__
+	dlerror();	/* clear old error for safe. */
+#endif
 	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	pcm_get_error_f = (const char *(*)(const struct pcm *))dlsym(task->alsa_handle, PCM_GET_ERR);
 	error = dlerror();

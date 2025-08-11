@@ -33,6 +33,32 @@
 #define SYSTEM_CHARDEV_FIFO_SIZE 4 * 8192
 
 #define SYSTEM_CHARDEV_NAME "ac_isp"
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+uint32_t passthru_delay = 0u;
+#endif
+struct isp_dev_context {
+	uint8_t dev_inited;
+	int dev_minor_id;
+	char *dev_name;
+	int dev_opened;
+
+	struct miscdevice isp_dev;
+
+	osal_mutex_t fops_lock;
+
+	osal_fifo_t isp_kfifo_in;
+	osal_fifo_t isp_kfifo_out;
+
+	osal_waitqueue_t kfifo_in_queue;
+	osal_waitqueue_t kfifo_out_queue;
+};
+
+
+struct isp_system_chardev {
+	char *chardev_name;
+	struct miscdevice isp_chardev;
+	uint32_t start_flag;
+};
 
 /* First item for ACT Control, second for user-FW. */
 static struct isp_dev_context isp_dev_ctx;
@@ -100,7 +126,11 @@ static int isp_fops_open(struct inode *inode, struct file *f)
 		return -ERESTARTSYS;
 	}
 
-	osal_mutex_lock(&p_ctx->fops_lock);
+	rc = osal_mutex_lock_interruptible(&p_ctx->fops_lock);
+	if (rc) {
+		LOG(LOG_ERR, "Error: lock failed of dev: %s.", p_ctx->dev_name);
+		goto lock_failure;
+	}
 
 	if (p_ctx->dev_opened) {
 		LOG(LOG_ERR, "Open(%s) failed, already opened.", p_ctx->dev_name);
@@ -117,6 +147,7 @@ static int isp_fops_open(struct inode *inode, struct file *f)
 
 	osal_mutex_unlock(&p_ctx->fops_lock);
 
+lock_failure:
 	return rc;
 }
 
@@ -149,7 +180,11 @@ static int isp_fops_release(struct inode *inode, struct file *f)
 		return -EINVAL;
 	}
 
-	osal_mutex_lock(&p_ctx->fops_lock);
+	rc = osal_mutex_lock_interruptible(&p_ctx->fops_lock);
+	if (rc) {
+		LOG(LOG_ERR, "Error: lock failed of dev: %s.", p_ctx->dev_name);
+		return rc;
+	}
 
 	if (p_ctx->dev_opened) {
 		p_ctx->dev_opened = 0;
@@ -157,13 +192,13 @@ static int isp_fops_release(struct inode *inode, struct file *f)
 		osal_fifo_reset(&p_ctx->isp_kfifo_in);
 		osal_fifo_reset(&p_ctx->isp_kfifo_out);
 	} else {
-		LOG(LOG_CRIT, "Fatal error: wrong state of dev: %s, dev_opened: %d.", p_ctx->dev_name, p_ctx->dev_opened);
+		LOG(LOG_WARNING, "incorrect state of dev: %s, dev_opened: %d.", p_ctx->dev_name, p_ctx->dev_opened);
 		rc = -EINVAL;
 	}
 
 	osal_mutex_unlock(&p_ctx->fops_lock);
 
-	return rc;
+	return 0;
 }
 
 /**
@@ -199,12 +234,15 @@ static ssize_t isp_fops_write(struct file *file, const char __user *buf, size_t 
 		return -EINVAL;
 	}
 
-	osal_mutex_lock(&p_ctx->fops_lock);
+	if (osal_mutex_lock_interruptible(&p_ctx->fops_lock)) {
+		LOG(LOG_CRIT, "Fatal error: access lock failed.");
+		return -ERESTARTSYS;
+	}
 
 	rc = osal_fifo_copy_from_user(&p_ctx->isp_kfifo_in, buf, count, &copied);
 
 	/* Awake any reader */
-	osal_wake_up(&p_ctx->kfifo_in_queue);
+	osal_wake_up_interruptible(&p_ctx->kfifo_in_queue);
 
 	LOG(LOG_DEBUG, "Wake up reader.");
 
@@ -245,7 +283,10 @@ static ssize_t isp_fops_read(struct file *file, char __user *buf, size_t count, 
 		return -EINVAL;
 	}
 
-	osal_mutex_lock(&p_ctx->fops_lock); 
+	if (osal_mutex_lock_interruptible(&p_ctx->fops_lock)) {
+		LOG(LOG_CRIT, "Fatal error: access lock failed.");
+		return -ERESTARTSYS;
+	}
 
 	if (osal_fifo_is_empty(&p_ctx->isp_kfifo_out)) {
 		long time_out_in_jiffies = 1; /* Jiffies is depend on HW, in x86 Ubuntu, it's 4 ms, 1 is 4ms. */
@@ -267,7 +308,10 @@ static ssize_t isp_fops_read(struct file *file, char __user *buf, size_t count, 
 		LOG(LOG_DEBUG, "Data is coming or timeout, kfifo_out size: %u, rc: %d.", osal_fifo_len(&p_ctx->isp_kfifo_out), rc);
 
 		/* After wake up, we need to re-gain the mutex. */
-		osal_mutex_lock(&p_ctx->fops_lock);
+		if (osal_mutex_lock_interruptible(&p_ctx->fops_lock)) {
+			LOG(LOG_CRIT, "Fatal error: access lock failed.");
+			return -ERESTARTSYS;
+		}
 	}
 
 	rc = osal_fifo_copy_to_user(&p_ctx->isp_kfifo_out, buf, count, &copied);
@@ -296,6 +340,13 @@ isp_iq_param_t *get_isp_iq_param(void)
 		{(uint32_t)ISP_IQ_OPS_FLOW_ID, (uint32_t)0, "flow_id"},
 		{(uint32_t)ISP_IQ_OPS_COMBINE_PERFOR_INFO, (uint32_t)0, "combine_perfor_info"},
 		{(uint32_t)ISP_IQ_OPS_MEDADATA_2A_INFO, (uint32_t)0, "metadata_2a_info"},
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+		{(uint32_t)ISP_IQ_OPS_RGBIR_CALIB_ID, (uint32_t)0, "rgbir_calib_id"},
+		{(uint32_t)ISP_IQ_OPS_RGBIR_IRREMOVE_ID, (uint32_t)0, "rgbir_irremove_id"},
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+		{(uint32_t)ISP_IQ_OPS_PASSTHRU_DELAY, (uint32_t)0, "passthru_delay"},
+#endif
 	};
 
 	return &isp_iq_param[ISP_IQ_OPS_NULL];
@@ -432,6 +483,14 @@ int32_t isp_iq_device_param_show(isp_iq_param_t *p_node, uint32_t max_node,
 	int32_t ret = 0;
 	uint32_t ret_val = 0u;
 	char calib_ver[100] = {0};
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+	acamera_isp_ctx_ptr_t acamera_isp_ctx_ptr;
+	cmos_fsm_t* p_cmos_fsm;
+	AWB_fsm_t* p_awb_fsm;
+	uint32_t i = 0u;
+	uint32_t j = 0u;
+	uint32_t flow_id = 0u;
+#endif
 
 	if ((p_node == NULL) || (name == NULL) || (s == NULL)) {
 		return -EFAULT;
@@ -514,6 +573,58 @@ int32_t isp_iq_device_param_show(isp_iq_param_t *p_node, uint32_t max_node,
 			l += sprintf(&s[l], "%d\n", p_node[idx].val);
 		}
 		break;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+		case (uint32_t)ISP_IQ_OPS_PASSTHRU_DELAY: {
+			l += sprintf(&s[l], "%d\n", passthru_delay);
+		}
+		break;
+#endif
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+		case (uint32_t)ISP_IQ_OPS_RGBIR_CALIB_ID: {
+			l += sprintf(&s[l], "------regbir_calib_id-----\n");
+			for (i = 0u; i < (uint32_t)ISP_IP_MAX; i++) {
+				for (j = 0u; j < (uint32_t)ISP_IP_SLOTS; j++) {
+					ret = isp_get_isp_flow_id(i, j, &flow_id);
+					if (ret == 0) {
+						acamera_isp_ctx_ptr = (acamera_isp_ctx_ptr_t)get_ctx_ptr(i, j);
+						p_cmos_fsm = &acamera_isp_ctx_ptr->fsmgr.cmos_fsm;
+						l += sprintf(&s[l], "flow[%d] id:%d\n",
+								flow_id, p_cmos_fsm->tuning_status);
+					}
+				}
+			}
+			l += sprintf(&s[l], "-----------end-----------\n");
+		}
+		break;
+		case (uint32_t)ISP_IQ_OPS_RGBIR_IRREMOVE_ID: {
+			const char *id_strings[] = { "[A]", "[TL84]", "[D50]" };
+			const char *unknown_string = "[unknown]";
+			l += sprintf(&s[l], "------rgbir_irremove_id-----\n");
+			for (i = 0u; i < (uint32_t)ISP_IP_MAX; i++) {
+				for (j = 0u; j < (uint32_t)ISP_IP_SLOTS; j++) {
+					ret = isp_get_isp_flow_id(i, j, &flow_id);
+					if (ret == 0) {
+						acamera_isp_ctx_ptr = (acamera_isp_ctx_ptr_t)get_ctx_ptr(i, j);
+						p_awb_fsm = &acamera_isp_ctx_ptr->fsmgr.AWB_fsm;
+						if((p_awb_fsm->ir_ratio_sw_flag != 0u) && (p_awb_fsm->ir_ratio_ctrl != 0u)) {
+							if (p_awb_fsm->ir_ratio_out_id >= sizeof(id_strings) / sizeof(id_strings[0])) {
+								l += sprintf(&s[l], "flow[%d] id:%d%s\n",
+									flow_id, p_awb_fsm->ir_ratio_out_id, unknown_string);
+							} else {
+								l += sprintf(&s[l], "flow[%d] id:%d%s\n",
+									flow_id, p_awb_fsm->ir_ratio_out_id,
+									id_strings[p_awb_fsm->ir_ratio_out_id]);
+							}
+						} else {
+							l += sprintf(&s[l], "flow[%d] disable_ir_ratio_ctrl\n", flow_id);
+						}
+					}
+				}
+			}
+			l += sprintf(&s[l], "-----------end-----------\n");
+		}
+		break;
+#endif
 	}
 
 	return l;
@@ -549,11 +660,78 @@ int32_t isp_iq_device_param_store(isp_iq_param_t *p_node, uint32_t max_node,
 				ret = isp_iq_param_log_ctrl(p_node, (uint32_t)ALOG_LOGGER_LEVEL,
 					(uint32_t)COMMAND_SET, p_node[idx].val, &ret_val);
 				break;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+			case (uint32_t)ISP_IQ_OPS_PASSTHRU_DELAY:
+				if (val > 50)
+					val = 50;
+				passthru_delay = val;
+				LOG(LOG_WARNING, "passthru_dalay=%d", passthru_delay);
+				break;
+#endif
 			break;
 		}
 	}
 	return ((ret < 0) ? ret : count);
 }
+
+static ssize_t isp_iq_param_show(struct device *dev,
+		struct device_attribute *attr, char *buf)
+{
+	isp_iq_param_t *p_node = get_isp_iq_param();
+	return isp_iq_device_param_show(p_node, (uint32_t)ISP_IQ_OPS_MAX, attr->attr.name, buf);
+}
+
+static ssize_t isp_iq_param_store(struct device *dev,
+		struct device_attribute *attr, const char *buf, size_t count)
+{
+	isp_iq_param_t *p_node = get_isp_iq_param();
+	return isp_iq_device_param_store(p_node, (uint32_t)ISP_IQ_OPS_MAX, attr->attr.name, buf, (int32_t)count);
+}
+
+/* sysfs for sensor devices' param */
+static DEVICE_ATTR(log_mask, (S_IWUSR | S_IRUGO), isp_iq_param_show, isp_iq_param_store);
+static DEVICE_ATTR(log_level, (S_IWUSR | S_IRUGO), isp_iq_param_show, isp_iq_param_store);
+static DEVICE_ATTR(quick_start_flag, (S_IWUSR | S_IRUGO), isp_iq_param_show, isp_iq_param_store);
+static DEVICE_ATTR(calib_info, S_IRUGO, isp_iq_param_show, NULL);
+static DEVICE_ATTR(flow_id, (S_IWUSR | S_IRUGO), isp_iq_param_show, isp_iq_param_store);
+static DEVICE_ATTR(combine_perfor_info, S_IRUGO, isp_iq_param_show, NULL);
+static DEVICE_ATTR(metadata_2a_info, (S_IWUSR | S_IRUGO), isp_iq_param_show, isp_iq_param_store);
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+static DEVICE_ATTR(rgbir_calib_id, S_IRUGO, isp_iq_param_show, NULL);
+static DEVICE_ATTR(rgbir_irremove_id, S_IRUGO, isp_iq_param_show, NULL);
+#endif
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+static DEVICE_ATTR(passthru_delay, S_IWUSR | S_IRUGO, isp_iq_param_show, isp_iq_param_store);
+#endif
+
+static struct attribute *param_attr[] = {
+	&dev_attr_log_mask.attr,
+	&dev_attr_log_level.attr,
+	&dev_attr_quick_start_flag.attr,
+	&dev_attr_calib_info.attr,
+	&dev_attr_flow_id.attr,
+	&dev_attr_combine_perfor_info.attr,
+	&dev_attr_metadata_2a_info.attr,
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+	&dev_attr_rgbir_calib_id.attr,
+	&dev_attr_rgbir_irremove_id.attr,
+#endif
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	&dev_attr_passthru_delay.attr,
+#endif
+	NULL,
+};
+
+static const struct attribute_group param_attr_group = {
+	.name = __stringify(param),
+	.attrs = param_attr,
+};
+
+/* sysfs attr groups */
+static const struct attribute_group *attr_groups[] = {
+	&param_attr_group,
+	NULL,
+};
 
 static int isp_dev_context_init(struct isp_dev_context *p_ctx)
 {
@@ -658,7 +836,7 @@ int system_chardev_write(const char *data, int size)
 	rc = osal_fifo_in(&isp_dev_ctx.isp_kfifo_out, (void *)data, size);
 
 	/* Awake any reader. */
-	osal_wake_up(&isp_dev_ctx.kfifo_out_queue);
+	osal_wake_up_interruptible(&isp_dev_ctx.kfifo_out_queue);
 	LOG(LOG_DEBUG, "Wake up reader waiting on kfifo out.");
 
 	osal_mutex_unlock(&isp_dev_ctx.fops_lock);
@@ -675,4 +853,88 @@ int system_chardev_destroy(void)
 	}
 
 	return 0;
+}
+
+/**
+ * @NO{S08E02C02}
+ * @ASIL{B}
+ * @brief register control tool driver node
+ *
+ * @retval "= 0": success
+ * @retval "< 0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility SW: None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t system_chardev_register(void)
+{
+	int32_t rc = 0;
+	struct miscdevice *p_chardev = NULL;
+
+	if (g_system_chardev.start_flag) {
+		return 0;
+	}
+
+	LOG(LOG_INFO, "system char init");
+
+	p_chardev = &g_system_chardev.isp_chardev;
+	system_memset(p_chardev, 0, sizeof(*p_chardev));
+	p_chardev->name = SYSTEM_CHARDEV_NAME;
+	g_system_chardev.chardev_name = SYSTEM_CHARDEV_NAME;
+#ifdef __QNX__
+	p_chardev->cdev.pool_attr.hi_water = 2U;
+#endif
+	p_chardev->minor = MISC_DYNAMIC_MINOR;
+	p_chardev->fops = &isp_fops;
+
+	p_chardev->groups = attr_groups;
+
+	rc = misc_register(p_chardev);
+	if (rc) {
+		LOG(LOG_ERR, "Error: register ISP device failed, ret: %d.", rc);
+		return rc;
+	}
+	g_system_chardev.start_flag = 1;
+
+	return rc;
+}
+
+/**
+ * @NO{S08E02C02}
+ * @ASIL{B}
+ * @brief unregister control tool driver node
+ *
+ * @retval "= 0": success
+ * @retval "< 0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility SW: None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+void system_chardev_unregister(void)
+{
+	struct miscdevice *p_chardev = NULL;
+	p_chardev = &g_system_chardev.isp_chardev;
+
+	if (!g_system_chardev.start_flag) {
+		return;
+	}
+
+	if (!p_chardev->name) {
+		LOG(LOG_INFO, "Skip chardev deregister due to NULL name.");
+		return;
+	} else {
+		misc_deregister(p_chardev);
+		LOG(LOG_DEBUG, "misc_deregister dev: %s.", p_chardev->name);
+	}
+	g_system_chardev.start_flag = 0;
 }

@@ -1,0 +1,15 @@
+{
+	"HSM_FW_recovery": {
+		"components":["${TARGET_DEPLOY_DIR}/hsm/hsmfw_se.pkg:384k"],
+		"post_cmd":[
+			"pack_flash_img.sh add_header_sign {part_conf} {out_img} ota_signed_img"
+		],
+		"fs_type": null,
+		"medium": "nor",
+		"load_addr": "0x08004400",
+		"entry_addr": "0x08004400",
+		"ota_is_update": true,
+		"part_type": "BAK",
+		"size": "384k"
+	}
+}

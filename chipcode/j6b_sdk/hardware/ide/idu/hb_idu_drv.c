@@ -558,7 +558,7 @@ static int32_t hb_dc_set_gamma(struct device *dev, struct drm_crtc *crtc,
 
 	if (size != (uint32_t)dc->hw->info->max_gamma_size) {
 		DRM_DEV_ERROR(dev, "gamma size does not match!\n");
-		return -EINVAL;;
+		return -EINVAL;
 	}
 
 	bits = dc->hw->info->gamma_bits;

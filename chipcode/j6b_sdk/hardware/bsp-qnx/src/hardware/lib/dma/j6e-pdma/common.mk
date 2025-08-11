@@ -15,8 +15,8 @@ SOC :=$(notdir $(SECTION_ROOT))
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../public/
 
 LIBS += slog2 drvr smmuS cacheS
-CCFLAGS = -g
+CCFLAGS += -g
 
 include $(MKFILES_ROOT)/qtargets.mk
-   INSTALL_ROOT_nto = $(PROJECT_ROOT)/../../../../../install
+   INSTALL_ROOT_nto = $(PROJECT_ROOT)/../../../../../../../install
    USE_INSTALL_ROOT=1

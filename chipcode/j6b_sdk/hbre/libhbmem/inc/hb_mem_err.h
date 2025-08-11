@@ -14,7 +14,9 @@
 
 #include <errno.h>
 #include <stddef.h>
+#ifdef __QNX__
 #include <stdint.h>
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -65,7 +67,9 @@ extern "C" {
 #define HB_MEM_ERR_CHECK_VER_FAIL			(-16777196) /**< Fail to check version.*/
 #define HB_MEM_ERR_REGISTER_FAIL			(-16777195) /**< Fail to register graphic buffer group.*/
 #define HB_MEM_ERR_INVALID_GROUPID			(-16777194) /**< invalidate groupid*/
+#ifdef __QNX__
 #define HB_MEM_ERR_PERMISSION_ERR			(-16777193)	/**< permission error*/
+#endif
 
 /**
  * Query a description of the HB_MEM_ERR code.

@@ -7,44 +7,33 @@
 
 #define SENSOR_ADDRESS 		(0x36)
 
-#define X5B_AGAIN_ADDR_L 	(0x3508)
-#define X5B_AGAIN_ADDR_H 	(0x3509)
-#define X5B_LINE_ADDR_L 	(0x3501)
-#define X5B_LINE_ADDR_H 	(0x3502)
+#define X5B_AGAIN_ADDR_H 	(0x3508)
+#define X5B_AGAIN_ADDR_L 	(0x3509)
+#define X5B_LINE_ADDR_H 	(0x3501)
+#define X5B_LINE_ADDR_L 	(0x3502)
+#define X5B_DGAIN_ADDR_H 	(0x350A)
+#define X5B_DGAIN_ADDR_M 	(0x350B)
+#define X5B_DGAIN_ADDR_L 	(0x350C)
+
+#define AGAIN_MIN (0)
+#define AGAIN_MAX (15.5)
+#define DGAIN_MIN (0)
+#define DGAIN_MAX (15.5)
 
 #define OVX5B_30FPS_VMAX 	(2128)
 #define OVX5B_30FPS_HMAX 	(376)
 #define ACTIVE_WIDTH 		(2592)
 #define ACTIVE_HEIGHT 		(1944)
-#define FILENAME_RAW "/userdata/x5b/ovx5b_config_raw.json"
-#define FILENAME_YUV "/userdata/x5b/ovx5b_config_yuv.json"
 
 #include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
-#include <assert.h>
-#include <getopt.h>
 #include <fcntl.h>
-#include <unistd.h>
-#include <errno.h>
-#include <malloc.h>
-#include <sys/ioctl.h>
-#ifdef __linux__
-#include <linux/i2c-dev.h>
-#endif
-
 #include "inc/ovx5b_setting.h"
-#include "inc/hb_vin.h"
-#include "./hb_cam_utility.h"
-#include "./hb_i2c.h"
-#include "inc/sensor_effect_common.h"
 #include "inc/sensorstd_common.h"
 #include "../serial/max_serial.h"
-// #include "cJSON.h"
+#include <math.h>
 
 #define EN_DRIVER_CONTROL 0U
-#define ISP_ADDRESS 0x24
 
 typedef int32_t (*SENSOR_CONFIG_FUNC)(sensor_info_t *sensor_info);
 static uint32_t ae_enable[CAM_MAX_NUM];
@@ -60,14 +49,14 @@ static uint32_t awb_enable[CAM_MAX_NUM];
 	)
 
 emode_data_t emode_data[MODE_TYPE_MAX] = {
-	[SENSING_M24F140D10_S1T7E3] = {
+	[SENSING_M24F140D10_S0T7E3R0] = {
 		.serial_addr = 0x40,		// serial i2c addr
 		.sensor_addr = 0x36,		// sensor i2c addr
 		.eeprom_addr = 0x50,		// eeprom i2c addr
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 0,          // if serial_rclk_out = 1, the rclk output on rclk_mfp
 	},
-	[SENSING_M24F140D8_S1T7E3] = {
+	[SENSING_M24F140D4_S0T7E3R0] = {
 		.serial_addr = 0x40,		// serial i2c addr
 		.sensor_addr = 0x36,		// sensor i2c addr
 		.eeprom_addr = 0x50,		// eeprom i2c addr
@@ -77,8 +66,8 @@ emode_data_t emode_data[MODE_TYPE_MAX] = {
 };
 
 static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
-	SENSOR_EMADD(SENSING_M24F140D10_S1T7E3, "0.0.1", "null", "null", &emode_data[SENSING_M24F140D10_S1T7E3]),
-	SENSOR_EMADD(SENSING_M24F140D8_S1T7E3, "0.0.1", "null", "null", &emode_data[SENSING_M24F140D10_S1T7E3]),
+	SENSOR_EMADD(SENSING_M24F140D10_S0T7E3R0, "0.0.1", "null", "null", &emode_data[SENSING_M24F140D10_S0T7E3R0]),
+	SENSOR_EMADD(SENSING_M24F140D4_S0T7E3R0, "0.0.1", "null", "null", &emode_data[SENSING_M24F140D4_S0T7E3R0]),
 	SENSOR_EMEND(),
 };
 
@@ -95,7 +84,7 @@ static SENSOR_CONFIG_FUNC sensor_config_index_funcs[B_CONFIG_INDEX_MAX] = {
 	// [B_TEST_PATTERN] = sensor_config_index_test_pattern,
 	// [B_FLIP] = sensor_config_index_filp_setting,
 	// [B_MIRROR] = sensor_config_index_mirror_setting,
-	// [B_TRIG_SHUTTER_SYNC] = sensor_config_index_trig_shutter_mode,
+	[B_TRIG_SHUTTER_SYNC] = sensor_config_index_trig_shutter_mode,
 };
 
 static int32_t sensor_config_index_awb_disable(sensor_info_t *sensor_info)
@@ -191,6 +180,9 @@ static int32_t sensor_config_index_trig_shutter_mode(sensor_info_t *sensor_info)
 		vin_err("%s mfp trig config fail!!!\n", deserial_if->deserial_name);
 		return ret;
 	}
+
+	usleep(20*1000);
+
 	ret = max_serial_mfp_config(sensor_info->bus_num, serial_addr,
 				ser_trig_mfp, GPIO_RX_GMSL, gpio_id);
 	if (ret < 0) {
@@ -198,6 +190,7 @@ static int32_t sensor_config_index_trig_shutter_mode(sensor_info_t *sensor_info)
 		return ret;
 	}
 
+	usleep(100*1000);
     return ret;
 }
 
@@ -210,6 +203,7 @@ void sensor_common_data_init(sensor_info_t *sensor_info,
 	turning_data->reg_width = sensor_info->reg_width;
 	turning_data->mode = sensor_info->sensor_mode;
 	turning_data->sensor_addr = sensor_info->sensor_addr;
+	turning_data->sensor_data.fps = sensor_info->fps;
 	strncpy(turning_data->sensor_name, sensor_info->sensor_name,
 		sizeof(turning_data->sensor_name));
 	turning_data->sensor_name[(sizeof(turning_data->sensor_name) - 1)] = '\0';
@@ -249,9 +243,9 @@ int32_t sensor_param_init(sensor_info_t *sensor_info,
         vin_err("Invalid sensor mode: %d\n", sensor_info->sensor_mode);
         return -RET_ERROR;
     }
-	turning_data->sensor_data.gain_max = 64 * 8192;
-	turning_data->sensor_data.analog_gain_max = 64*8192;
-	turning_data->sensor_data.digital_gain_max = 64*8192;
+	turning_data->sensor_data.gain_max = 1024 * 8192;
+	turning_data->sensor_data.analog_gain_max = 1024*8192;
+	turning_data->sensor_data.digital_gain_max = 1024*8192;
 
 	/* calculate lines_per_second
 	hts = 376, sclk = 24mhz
@@ -266,7 +260,6 @@ int32_t sensor_param_init(sensor_info_t *sensor_info,
 		   turning_data->sensor_data.active_width, turning_data->sensor_data.active_height,
 		   turning_data->sensor_data.lines_per_second, sensor_info->sensor_clk, sensor_info->fps);
 
-	sensor_data_bayer_fill(&turning_data->sensor_data, 10, BAYER_START_R, BAYER_PATTERN_RGGB);
 	sensor_data_bits_fill(&turning_data->sensor_data, 20);
 
 	return ret;
@@ -395,7 +388,15 @@ static int32_t sensor_pwl_data_init(sensor_info_t *sensor_info)
     /* isp gain result directly write to 16 bit sensor. */
     turning_data.sensor_awb.rb_prec = 8;
 
-    ret = ioctl(sensor_info->sen_devfd, SENSOR_TURNING_PARAM, &turning_data);
+    turning_data.sensor_data.data_width = 10;
+    turning_data.sensor_data.bayer_pattern = BAYER_PATTERN_GRBIR_4X4;
+    turning_data.sensor_data.bayer_start = 3;
+    turning_data.led_info.type = 1;
+    turning_data.led_info.neg_value = 0x0;
+    turning_data.led_info.pos_value = 0xff;
+    turning_data.led_info.reg_addr = 0x3b20;
+
+    ret = vin_sensor_tuning_init(sensor_info, &turning_data); /* PRQA S 4513 */
     if (ret < 0) {
         vin_err("sensor_%d ioctl turning param fail %d\n",
 				sensor_info->port, ret);
@@ -418,115 +419,6 @@ err_exit:
     }
 #endif
     return ret;
-}
-
-
-int32_t serdes_init(sensor_info_t *sensor_info)
-{
-	int ret = 0;
-	int setting_size = 0;
-    uint32_t value = 0;
-	deserial_info_t *deserial_if = NULL;
-	deserial_if = (deserial_info_t *)sensor_info->deserial_info;
-
-	// reset 9296
-	ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, deserial_if->deserial_addr, 0x0010, 0xF1);
-	if(ret){
-		vin_err("reset 9296 failed\n");
-		return ret;
-	}
-	usleep(100*1000);
-
-	// turn down poc
-	ret = hb_vin_i2c_write_reg8_data8(sensor_info->bus_num, 0x28, 0x01, 0x10);
-	if(ret){
-		vin_err("poc turn down failed\n");
-		return ret;
-	}
-	usleep(100*1000);
-
-	// turn on poc
-	ret = hb_vin_i2c_write_reg8_data8(sensor_info->bus_num, 0x28, 0x01, 0x1F);
-	if(ret){
-		vin_err("poc turn on failed\n");
-		return ret;
-	}
-	usleep(100*1000);
-
-	setting_size = sizeof(ovx5b_stream_off_setting) / sizeof(uint32_t)/2;
-	vin_info("ovx5b_stream_off_setting setting_size = %d\n", setting_size);
-	ret = vin_write_array(sensor_info->bus_num, deserial_if->deserial_addr, 2,
-						setting_size, ovx5b_stream_off_setting);
-	if (ret < 0) {
-		vin_err("write ovx5b_stream_off_setting error\n");
-		return ret;
-	}
-
-	if(sensor_info->extra_mode == RAW_TYPE){
-		setting_size = sizeof(max9295_raw_init_setting) / sizeof(uint32_t)/2;
-		ret = vin_write_array(sensor_info->bus_num, sensor_info->serial_addr, 2, setting_size, max9295_raw_init_setting);
-		if(ret < 0) {
-			vin_err("max9295_raw_init_setting %s fail\n", sensor_info->sensor_name);
-			return -1;
-		}		
-	} else if (sensor_info->extra_mode == YUV422_TYPE) {
-		setting_size = sizeof(max9295_yuv_init_setting) / sizeof(uint32_t)/2;
-		ret = vin_write_array(sensor_info->bus_num, sensor_info->serial_addr, 2, setting_size, max9295_yuv_init_setting);
-		if(ret < 0) {
-			vin_err("max9295_yuv_init_setting %s fail\n", sensor_info->sensor_name);
-			return -1;
-		}			
-	}
-
-	setting_size = sizeof(max9296_init_setting) / sizeof(uint32_t)/2;
-	vin_info("9296 raw init setting_size = %d\n", setting_size);
-	ret = vin_write_array(sensor_info->bus_num, deserial_if->deserial_addr, 2,
-						setting_size, max9296_init_setting);
-	if (ret < 0) {
-		vin_err("write max9296_init_setting error\n");
-		return ret;
-	}
-
-    usleep(100*1000);
-    ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, deserial_if->deserial_addr, 0x0003, 0x40);
-    if(ret){
-        vin_err("write 0x0003 failed\n");
-		return ret;
-    }
-    ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, deserial_if->deserial_addr, 0x02C0, 0xa7);
-    if(ret){
-        vin_err("write 0x02C0 failed\n");
-		return ret;
-    }
-    ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, deserial_if->deserial_addr, 0x02C1, 0x07);
-    if(ret){
-        vin_err("write 0x02C1 failed\n");
-		return ret;
-    }
-    ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, deserial_if->deserial_addr, 0x02BF, 0xeb);
-    if(ret){
-        vin_err("write 0x02BF failed\n");
-		return ret;
-    }
-	usleep(100*1000);
-    ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, sensor_info->serial_addr, 0x02D3, 0xF4);
-    if(ret){
-        vin_err("write 0x02D3 failed\n");
-		return ret;
-    }
-    ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, sensor_info->serial_addr, 0x02D4, 0x67);
-    if(ret){
-        vin_err("write 0x02D4 failed\n");
-		return ret;
-    }
-    ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, sensor_info->serial_addr, 0x02D5, 0x07);
-    if(ret){
-        vin_err("write 0x02D5 failed\n");
-		return ret;
-    }
-	usleep(100*1000);       
-
-	return ret;
 }
 
 int32_t sensor_poweron(sensor_info_t *sensor_info)
@@ -557,17 +449,13 @@ int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 	int32_t ret = RET_OK;
 	int32_t setting_size = 0, i;
 
-	vin_info("port:%d config sensor_mode: %d\n", sensor_info->port, sensor_info->sensor_mode);
+	vin_info("port:%d config sensor_mode: %d extra_mode: %d\n", sensor_info->port,
+			sensor_info->sensor_mode, sensor_info->extra_mode);
 
 	/*sensor_init*/
 	if(sensor_info->extra_mode == RAW_TYPE){
-		// ret = parse_sensor_setting(sensor_info, FILENAME_RAW);
-		// if(ret < 0) {
-		// 	vin_err("parse_sensor_setting failed\n");
-		// 	return ret;
-		// }
 		setting_size = sizeof(ovx5b_raw_init_setting) / sizeof(uint32_t)/2;
-		ret = vin_write_array(sensor_info->bus_num, ISP_ADDRESS, 2, setting_size, ovx5b_raw_init_setting);
+		ret = vin_write_array(sensor_info->bus_num, sensor_info->isp_addr, 2, setting_size, ovx5b_raw_init_setting);
 		if(ret < 0) {
 			vin_err("ovx5b_raw_init_setting %s fail\n", sensor_info->sensor_name);
 			return -1;
@@ -579,23 +467,17 @@ int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 			vin_err("write ovx5b_INIT_setting error\n");
 			return ret;
 		}
-		// from ov, bypass x4000isp config
-		hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, ISP_ADDRESS, (uint16_t)0x3000, (uint16_t)0x00);
-		hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, ISP_ADDRESS, (uint16_t)0x3001, (uint16_t)0x00);
-		hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, ISP_ADDRESS, (uint16_t)0x3002, (uint16_t)0x00);
-		hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, ISP_ADDRESS, (uint16_t)0x3003, (uint16_t)0x18);
-		hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, ISP_ADDRESS, (uint16_t)0x3004, (uint16_t)0x00);
-		hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, ISP_ADDRESS, (uint16_t)0x3005, (uint16_t)0x02);
-		hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, ISP_ADDRESS, (uint16_t)0x3006, (uint16_t)0x8C);
-		hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, ISP_ADDRESS, (uint16_t)0x3007, (uint16_t)0xFF);				
+
+		setting_size = sizeof(ovx5b_isp_bypass_setting) / sizeof(uint32_t)/2;
+		ret = vin_write_array(sensor_info->bus_num, sensor_info->isp_addr, 2,
+							setting_size, ovx5b_isp_bypass_setting);
+		if (ret < 0) {
+			vin_err("write ovx5b_isp_bypass_setting error\n");
+			return ret;
+		}
 	} else if (sensor_info->extra_mode == YUV422_TYPE) {
-		// ret = parse_sensor_setting(sensor_info, FILENAME_YUV);
-		// if(ret < 0) {
-		// 	vin_err("parse_sensor_setting failed\n");
-		// 	return ret;
-		// }
 		setting_size = sizeof(ovx5b_yuv_init_setting) / sizeof(uint32_t)/2;
-		ret = vin_write_array(sensor_info->bus_num, ISP_ADDRESS, 2, setting_size, ovx5b_yuv_init_setting);
+		ret = vin_write_array(sensor_info->bus_num, sensor_info->isp_addr, 2, setting_size, ovx5b_yuv_init_setting);
 		if(ret < 0) {
 			vin_err("ovx5b_yuv_init_setting %s fail\n", sensor_info->sensor_name);
 			return -1;
@@ -608,8 +490,6 @@ int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 			return ret;
 		}			
 	}
-
-	usleep(100*1000);
 
 	switch(sensor_info->sensor_mode) {
 		case NORMAL_M:  //  normal
@@ -634,77 +514,6 @@ int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 
 	return ret;
 }
-
-// static int32_t parse_sensor_setting(sensor_info_t *info, const char *filename)
-// {
-// 	char *filebuf;
-// 	FILE *fp;
-// 	int32_t ret;
-// 	struct stat statbuf;
-// 	cJSON *node;
-// 	cJSON *arrayitem, *addr, *val;
-// 	int32_t array_size, array_index;
-// 	uint32_t read_size;
-// 	uint32_t init_setting[2] = {0};
-// 	if(filename == NULL) {
-// 		vin_err("cam config file is null !!\n"); /* PRQA S ALL */ /* print api */
-// 		return -1;
-// 	}
-// 	vin_dbg("filename = %s \n", filename); /* PRQA S ALL */ /* print api */
-// 	ret = stat(filename, &statbuf);
-// 	if((ret < 0) || (0 == statbuf.st_size)) {
-// 		vin_err("cam config file size is zero !!\n"); /* PRQA S ALL */ /* print api */
-// 		return -1;
-// 	}
-// 	fp = fopen(filename,"r"); /* PRQA S ALL */
-// 	if(fp == NULL) {
-// 		vin_err("open %s fail!!\n", filename); /* PRQA S ALL */ /* print api */
-// 		return -1;
-// 	}
-// 	filebuf = (char *)malloc((uint32_t)(statbuf.st_size + 1)); /*PRQA S ALL */
-// 	if(NULL == filebuf) {
-// 		vin_err("malloc buff fail !!\n"); /* PRQA S ALL */ /* print api */
-// 		(void)fclose(fp);
-// 		return -1;
-// 	}
-// 	(void)memset((void *)filebuf, 0, (size_t)(statbuf.st_size + 1));
-// 	read_size = (uint32_t)fread((void *)filebuf, (size_t)statbuf.st_size, (size_t)1, fp);
-// 	if (read_size < 1u) {
-// 		vin_err("read json fail\n"); /* PRQA S ALL */ /* print api */
-// 		free((void *)filebuf);	/* PRQA S 5118*/
-// 		filebuf = NULL;
-// 	}
-// 	root=cJSON_Parse((const char *)filebuf); /* PRQA S ALL */
-// 	if(NULL == root) {
-// 		vin_err("parse json fail\n"); /* PRQA S ALL */ /* print api */
-// 		free((void *)filebuf);	/* PRQA S 5118*/
-// 		filebuf = NULL;
-// 	}
-// 	node = cJSON_GetObjectItem(root, "config");
-// 	if(NULL != node) {
-// 		array_size = cJSON_GetArraySize(node);
-// 		for(array_index = 0; array_index < array_size; array_index++) {
-// 			arrayitem = cJSON_GetArrayItem(node, array_index);
-// 			if(NULL != arrayitem) {
-// 				addr = cJSON_GetObjectItem(arrayitem, "addr");
-// 				if(NULL != addr) {
-// 					init_setting[0] = (uint32_t)vin_htoi(addr->valuestring);
-// 				}
-// 				val = cJSON_GetObjectItem(arrayitem, "val");
-// 				if(NULL != val) {
-// 					init_setting[1] = (uint32_t)vin_htoi(val->valuestring);
-// 				}				
-// 			}
-// 			ret = hb_vin_i2c_write_reg16_data8(info->bus_num, info->sensor_addr, init_setting[0], init_setting[1]);
-// 			if(ret < 0){
-// 				cJSON_Delete(root);
-// 				return -1;
-// 			}
-// 		}
-// 	}	
-
-// 	return ret;
-// }
 
 int sensor_init(sensor_info_t *sensor_info)
 {
@@ -734,30 +543,25 @@ int sensor_init(sensor_info_t *sensor_info)
 			return -RET_ERROR;
 		}
 	}
-	vin_dbg("/dev/port_%d success sensor_info->sen_devfd %d===\n",
+	vin_dbg("/dev/port_%d success sensor_info->sen_devfd %d\n",
 			 sensor_info->dev_port, sensor_info->sen_devfd);
 
 	/* 2. sensor mode config */
-	// ret = max_serial_init(sensor_info);
-	// if (ret < 0) {
-	// 	vin_err("max serial init error\n");
-	// 	return ret;
-	// }										
-	/*======serdes init======*/
-	ret = serdes_init(sensor_info);
-	if (ret < 0) {
-		vin_err("serdes_init fail\n");
+	 ret = max_serial_init(sensor_info);
+	 if (ret < 0) {
+		vin_err("max serial init error\n");
 		return ret;
 	}
 
-	/* 3. sensor mode config */
+	/* 3. config_index_init */
+	ret = sensor_config_do(sensor_info, CONFIG_INDEX_ALL, sensor_config_index_funcs);
+
+	/* 4. sensor mode config */
 	ret = sensor_mode_config_init(sensor_info);
 	if (ret < 0) {
 		vin_err("%d : init %s fail\n", __LINE__, sensor_info->sensor_name);
 	}
-	/* 4. config_index_init */
-	ret = sensor_config_do(sensor_info, CONFIG_INDEX_ALL, sensor_config_index_funcs);
-														
+
 	return ret;
 }
 
@@ -774,7 +578,7 @@ int32_t sensor_start(sensor_info_t *sensor_info)
 		vin_err("start %s fail\n", sensor_info->sensor_name);
     	return -1;
 	}
-    usleep(100*1000); 					   
+
 	return ret;
 }
 
@@ -849,30 +653,42 @@ static int32_t sensor_aexp_line_gain_control(hal_control_info_t *info, uint32_t 
 	int bus = info->bus_num;
 	uint8_t sensor_addr = info->sensor_addr;
 	uint16_t gval;
-	uint8_t gval_l,gval_h;
+	uint8_t gval_l,gval_h,gval_m;
 	uint16_t lval;
 	uint8_t lval_l,lval_h;	
+	uint16_t real_again;
+	uint16_t real_dgain;
 
-	vin_dbg("port:%d, aexp mode %d, line:%d -> 0x%x, again:%d -> 0x%x, dgain:%d -> 0x%x\n",
-			info->port, mode, line[0], line[0], again[0], rgbir_ovx5b_again[again[0]], dgain[0], rgbir_ovx5b_dgain[dgain[0]]);
+	vin_dbg("port:%d, aexp mode %d, line:%d, again:%d, dgain:%d\n",
+			info->port, mode, line[0], again[0], dgain[0]);
 
     if (PWL_M == info->sensor_mode) {
-        curse_index = sizeof(rgbir_ovx5b_again) / sizeof(uint32_t) - 1;
-        if (again[0] > curse_index)
-            again[0] = curse_index;
-        else
-            curse_index = again[0];
+        // curse_index = sizeof(rgbir_ovx5b_again) / sizeof(uint32_t) - 1;
+        // if (again[0] > curse_index)
+        //     again[0] = curse_index;
+        // else
+        //     curse_index = again[0];
 
-        gval = (uint16_t)rgbir_ovx5b_again[curse_index];
-		vin_info(" again = %d \n", gval);
-		gval_l = gval & 0xff;
-		gval_h = (gval >> 8) & 0xff;
-		vin_info("index: %d again val high = 0x%x val low = 0x%x\n", curse_index, gval_h, gval_l);
-		ret = hb_vin_i2c_write_reg16_data8(info->bus_num, info->sensor_addr, X5B_AGAIN_ADDR_H, gval_l);
+        // gval = (uint16_t)rgbir_ovx5b_again[curse_index];
+		// vin_info(" again = %d \n", gval);
+		// gval_l = gval & 0xff;
+		// gval_h = (gval >> 8) & 0xff;
+		float f_total_gain, f_again, f_dgain;
+		f_total_gain = pow(2, ((float)(again[0] + dgain[0]) / 32));
+		//again
+		f_again = f_total_gain;
+		COMPARE_AND_ASSIGN(f_again, AGAIN_MIN, AGAIN_MAX);
+		real_again = (uint16_t)(f_again * 16);
+		real_again = real_again << 4;
+		gval_h = real_again >> 8;
+		gval_l = real_again & 0xff;
+		vin_dbg("again val total %f again %f high = 0x%x val low = 0x%x\n",
+				f_total_gain, f_again, gval_h, gval_l);
+		ret = hb_vin_i2c_write_reg16_data8(info->bus_num, info->sensor_addr, X5B_AGAIN_ADDR_L, gval_l);
 		if(ret < 0) {
 			return ret;
 		}
-		ret = hb_vin_i2c_write_reg16_data8(info->bus_num, info->sensor_addr, X5B_AGAIN_ADDR_L, gval_h);
+		ret = hb_vin_i2c_write_reg16_data8(info->bus_num, info->sensor_addr, X5B_AGAIN_ADDR_H, gval_h);
 		if(ret < 0) {
 			return ret;
 		}
@@ -881,12 +697,34 @@ static int32_t sensor_aexp_line_gain_control(hal_control_info_t *info, uint32_t 
 		lval = line[0];
 		lval_l = lval & 0xff;
 		lval_h = (lval >> 8) & 0xff;
-		vin_info(" line val high = 0x%x val low = 0x%x\n", lval_h, lval_l);
-		ret = hb_vin_i2c_write_reg16_data8(info->bus_num, info->sensor_addr, X5B_LINE_ADDR_H, lval_l);
+		vin_dbg(" line val high = 0x%x val low = 0x%x\n", lval_h, lval_l);
+		ret = hb_vin_i2c_write_reg16_data8(info->bus_num, info->sensor_addr, X5B_LINE_ADDR_L, lval_l);
 		if(ret < 0) {
 			return ret;
 		}
-		ret = hb_vin_i2c_write_reg16_data8(info->bus_num, info->sensor_addr, X5B_LINE_ADDR_L, lval_h);
+		ret = hb_vin_i2c_write_reg16_data8(info->bus_num, info->sensor_addr, X5B_LINE_ADDR_H, lval_h);
+		if(ret < 0) {
+			return ret;
+		}
+
+		//dgain
+		f_dgain = f_total_gain / f_again;
+		COMPARE_AND_ASSIGN(f_dgain, DGAIN_MIN, DGAIN_MAX);
+		real_dgain = (uint16_t)(f_dgain * 1024);
+		gval_h = (uint8_t)(real_dgain >> 10);
+		gval_m = (uint8_t)(real_dgain >> 2);
+		gval_l = (uint8_t)((real_dgain & 0x0003) << 6);
+		vin_dbg("dgain val total = %d, high = 0x%x med = 0x%x low = 0x%x\n",
+				real_dgain, gval_h, gval_m, gval_l);
+		ret = hb_vin_i2c_write_reg16_data8(info->bus_num, info->sensor_addr, X5B_DGAIN_ADDR_H, gval_h);
+		if(ret < 0) {
+			return ret;
+		}
+		ret = hb_vin_i2c_write_reg16_data8(info->bus_num, info->sensor_addr, X5B_DGAIN_ADDR_M, gval_m);
+		if(ret < 0) {
+			return ret;
+		}
+		ret = hb_vin_i2c_write_reg16_data8(info->bus_num, info->sensor_addr, X5B_DGAIN_ADDR_L, gval_l);
 		if(ret < 0) {
 			return ret;
 		}

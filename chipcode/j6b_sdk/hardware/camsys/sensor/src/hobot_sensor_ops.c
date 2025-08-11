@@ -221,20 +221,6 @@ int32_t sensor_device_close(struct sensor_device_s *sen)
 	return 0;
 }
 
-#ifdef __QNX__
-int32_t sensor_device_unblock(struct sensor_device_s *sen)
-{
-	struct sensor_user_s *p_user;
-	if (sen == NULL)
-		return -ENODEV;
-	p_user = &sen->muser;
-	osal_mutex_lock(&p_user->ops_mutex);
-	sensor_ev_cancel(sen);
-	osal_mutex_unlock(&p_user->ops_mutex);
-
-	return 0;
-}
-#endif
 /**
  * @NO{S10E02C08}
  * @ASIL{B}

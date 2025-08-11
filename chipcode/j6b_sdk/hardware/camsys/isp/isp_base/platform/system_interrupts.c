@@ -39,6 +39,7 @@
 #ifdef ISP_STL
 #include "isp_stl_common.h"
 #include "isp_stl_handle.h"
+#include "isp_stl_diag.h"
 
 #endif
 
@@ -48,7 +49,11 @@ static int isp_button_half_thread(void *data)
 	isp_ctx_t *p_isp_ctx = (isp_ctx_t *)HB_NULL;
 	acamera_isp_ctx_ptr_t acamera_isp_ctx_ptr = (acamera_isp_ctx_ptr_t)data;
 	isp_hw_ctx_t *p_hw_ctx = (isp_hw_ctx_t *)HB_NULL;
+
+#ifdef __QNX__
+	//delete after verified
 	ThreadCtl( _NTO_TCTL_IO_LEVEL, (void*)_NTO_IO_LEVEL_1 );
+#endif
 
 	p_hw_ctx = isp_drv_get_hw_ctx(acamera_isp_ctx_ptr->hw_id);
 	if ((isp_hw_ctx_t *)HB_NULL == p_hw_ctx) {
@@ -319,7 +324,10 @@ put_free_node:
 static irqreturn_t system_interrupt_handler(int irq, void *dev_id)
 {
 	(void)irq; // Unused.
+#ifdef __QNX__
+	//delete after verified
 	ThreadCtl( _NTO_TCTL_IO_LEVEL, (void*)_NTO_IO_LEVEL_1 );
+#endif
 	isp_hw_ctx_t *p_hw_ctx = (isp_hw_ctx_t *)dev_id;
 
 	isp_work_item_node_t *isp_work_item_node = (isp_work_item_node_t *)HB_NULL;
@@ -343,15 +351,18 @@ static irqreturn_t system_interrupt_handler(int irq, void *dev_id)
 	    isp_work_item_node->stWork.data.slot, isp_work_item_node->stWork.data.regs.stats,
 	    isp_work_item_node->stWork.data.regs.mcfe, isp_work_item_node->stWork.data.regs.sof, isp_work_item_node->stWork.data.regs.eof);
 
+#ifdef __QNX__
+#ifdef ISP_STL
 	if (isp_work_item_node->stWork.data.regs.mcfe == 0u &&
 			isp_work_item_node->stWork.data.regs.sof == 0u &&
 			isp_work_item_node->stWork.data.regs.eof == 0u) {
 		LOG(LOG_ERR, "[hw%d][slot%d]Invalid interrupt",
 				p_hw_ctx->hw_id,
 				isp_work_item_node->stWork.data.slot);
-		(void)diag_send_event_software(((ISP0_HW_ID == p_hw_ctx->hw_id) ? (uint16_t)ModuleId_Isp0 : (uint16_t)ModuleId_Isp1), (uint16_t)EventId_IrqMismatch, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail);
+		(void)diag_send_event_software(isp_stl_get_module_id(p_hw_ctx->hw_id), (uint16_t)EventId_IrqMismatch, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail);
 	}
-
+#endif
+#endif
 	update_fe_start_frame_id(p_hw_ctx->hw_id, isp_work_item_node, isp_work_item_node->stWork.data.slot, isp_work_item_node->stWork.data.regs);
 	interlock_check_manual_sched(p_hw_ctx->hw_id);
 
@@ -405,25 +416,25 @@ static irqreturn_t system_interrupt_fusa_handler(int irq, void *dev_id)
 
 	/* step1: disable interrupt mask and cpu route mask*/
 	acamera_frontend_interrupts_stats_mask_write(phy_addr_isp(p_hw_ctx->hw_id), 0u);
-#ifdef ISP_J6
 	acamera_faults_cfg_faults_cfg_mask_interrupt_frame_check_isp_out_2_fault_o_write(phy_addr_isp(p_hw_ctx->hw_id), 0u);
 	acamera_faults_cfg_faults_cfg_mask_interrupt_frame_check_isp_out_1_fault_o_write(phy_addr_isp(p_hw_ctx->hw_id), 0u);
-#else
-	acamera_faults_cfg_faults_cfg_mask_interrupt_mcfe_error_serializer3_output_overflow_write(phy_addr_isp(p_hw_ctx->hw_id), 0u);
-#endif
 
 	/* step-2: Read interrupt ISP registers.*/
 	stats = acamera_frontend_interrupts_stats_status_read(phy_addr_isp(p_hw_ctx->hw_id)) & ACAMERA_FRONTEND_INTERRUPTS_FAULT_COLLECTOR_STATUS_FIELD_MASK;
+
+#ifdef __QNX__
+#ifdef ISP_STL
 	if (stats == 0u) {
 		LOG(LOG_ERR, "[hw%d][slot%d]Invalid fusa interrupt", p_hw_ctx->hw_id, slot_id);
-		(void)diag_send_event_software(((ISP0_HW_ID == p_hw_ctx->hw_id) ? (uint16_t)ModuleId_Isp0 : (uint16_t)ModuleId_Isp1), (uint16_t)EventId_IrqMismatch, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail);
+		(void)diag_send_event_software(isp_stl_get_module_id(p_hw_ctx->hw_id), (uint16_t)EventId_IrqMismatch, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail);
 	}
+#endif
+#endif
 
 	/* step-3: clear interrupt ISP fusa stats registers.*/
 	acamera_frontend_interrupts_stats_clear_write(phy_addr_isp(p_hw_ctx->hw_id), stats);
 
 	/* step-4: clear flag */
-#ifdef ISP_J6
 	if (0 != acamera_faults_cfg_faults_cfg_status_frame_check_isp_out_2_fault_o_read(phy_addr_isp(p_hw_ctx->hw_id))) {
 		acamera_faults_cfg_faults_cfg_status_frame_check_isp_out_2_fault_o_write(phy_addr_isp(p_hw_ctx->hw_id), 1u);
 	}
@@ -431,11 +442,6 @@ static irqreturn_t system_interrupt_fusa_handler(int irq, void *dev_id)
 	if (0 != acamera_faults_cfg_faults_cfg_status_frame_check_isp_out_1_fault_o_read(phy_addr_isp(p_hw_ctx->hw_id))) {
 		acamera_faults_cfg_faults_cfg_status_frame_check_isp_out_1_fault_o_write(phy_addr_isp(p_hw_ctx->hw_id), 1u);
 	}
-#else
-	if (0 != acamera_faults_cfg_faults_cfg_status_mcfe_error_serializer3_output_overflow_read(phy_addr_isp(p_hw_ctx->hw_id))) {
-		acamera_faults_cfg_faults_cfg_status_mcfe_error_serializer3_output_overflow_write(phy_addr_isp(p_hw_ctx->hw_id), 1u);
-	}
-#endif
 
 	acamera_faults_cfg_faults_cfg_status_mcfe_error_deserializer1_geometry_write(phy_addr_isp(p_hw_ctx->hw_id), 1u);
 	wmb();
@@ -444,12 +450,9 @@ static irqreturn_t system_interrupt_fusa_handler(int irq, void *dev_id)
 	LOG_PR_INFO("[hw%d] geo_stats=%#x", p_hw_ctx->hw_id, geo_stats);
 
 	/* step-5: restore interrupt mask and cpu route mask */
-#ifdef ISP_J6
 	acamera_faults_cfg_faults_cfg_mask_interrupt_frame_check_isp_out_2_fault_o_write(phy_addr_isp(p_hw_ctx->hw_id), 1u);
 	acamera_faults_cfg_faults_cfg_mask_interrupt_frame_check_isp_out_1_fault_o_write(phy_addr_isp(p_hw_ctx->hw_id), 1u);
-#else
-	acamera_faults_cfg_faults_cfg_mask_interrupt_mcfe_error_serializer3_output_overflow_write(phy_addr_isp(p_hw_ctx->hw_id), 1u);
-#endif
+
 	acamera_frontend_interrupts_stats_mask_write(phy_addr_isp(p_hw_ctx->hw_id), ACAMERA_FRONTEND_INTERRUPTS_FAULT_COLLECTOR_STATUS_FIELD_MASK);
 
 	// Succeeded to queue up work.

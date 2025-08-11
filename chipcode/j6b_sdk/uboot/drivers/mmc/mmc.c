@@ -2180,6 +2180,13 @@ static int mmc_select_mode_and_width(struct mmc *mmc, uint card_caps)
 #endif
 			}
 
+#ifdef CONFIG_MMC_SDHCI_HOBOT
+			err = mmc_execute_training(mmc);
+			if (err) {
+				pr_debug("training failed : %d\n", err);
+				goto error;
+			}
+#endif
 			/* do a transfer to check the configuration */
 			err = mmc_read_and_compare_ext_csd(mmc);
 			if (!err)

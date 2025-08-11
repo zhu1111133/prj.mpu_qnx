@@ -6,7 +6,11 @@
 #ifndef HOBOT_VPU_USER_H
 #define HOBOT_VPU_USER_H
 
-#include "osal.h"
+#ifdef __linux__
+#include <linux/types.h>
+#else
+#include "linux_compat/types.h"
+#endif
 #include "inc/hb_media_codec.h"
 #include "hobot_vpu_config.h"
 
@@ -144,21 +148,21 @@ typedef struct hb_vpu_instance_pool {
 	uint32_t lastPerformanceCycles;
 } hb_vpu_instance_pool_t;
 
-#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
-typedef struct hb_vpu_instance_pool_data {
-	hb_vpu_drv_buffer_t vdb;
-	uint32_t cmd_type;
-} hb_vpu_instance_pool_data_t;
-#endif
-
 typedef struct hb_vpu_version_info_data {
 	uint32_t major;
 	uint32_t minor;
 } hb_vpu_version_info_data_t;
 
+#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
+typedef struct hb_vpu_prio_enc_data {
+	uint32_t inst_idx;
+	uint32_t priority;
+} hb_vpu_prio_enc_data_t;
+#endif
+
 #define VDI_IOCTL_MAGIC						((uint8_t)'V')
 
-#ifndef __QNX__
+#ifdef __linux__
 #define VDI_IOCTL_ALLOCATE_PHYSICAL_MEMORY			\
 	_IO(VDI_IOCTL_MAGIC, 0U)
 #define VDI_IOCTL_FREE_PHYSICALMEMORY				\
@@ -213,7 +217,7 @@ typedef struct hb_vpu_version_info_data {
 #define VDI_IOCTL_SET_ENC_DEC_PIC	\
 	_IO(VDI_IOCTL_MAGIC, 26U)
 #endif
-#else
+#else	/* __QNX__ */
 #define VDI_IOCTL_ALLOCATE_PHYSICAL_MEMORY		_IOWR(VDI_IOCTL_MAGIC, 0U, hb_vpu_drv_buffer_t)
 #define VDI_IOCTL_FREE_PHYSICALMEMORY			_IOW(VDI_IOCTL_MAGIC, 1U, hb_vpu_drv_buffer_t)
 #define VDI_IOCTL_WAIT_INTERRUPT				_IOWR(VDI_IOCTL_MAGIC, 2U, hb_vpu_drv_intr_t)
@@ -244,6 +248,6 @@ typedef struct hb_vpu_version_info_data {
 #ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
 #define VDI_IOCTL_SET_ENC_DEC_PIC				_IOW(VDI_IOCTL_MAGIC, 26U, hb_vpu_prio_enc_data_t)
 #endif
-#endif
+#endif	/* end of __linux__ */
 
 #endif /* HOBOT_VPU_USER_H */

@@ -327,18 +327,25 @@ void mcfe_hwif_input_fifo_config_init(uint32_t hw_id, uint8_t input)
 
 void mcfe_hwif_input_fifo_config(uint32_t hw_id, uint8_t input, uint16_t data_width, uint16_t width)
 {
+	uint16_t fifo_low_watermark;
+
+	fifo_low_watermark = width * data_width / 64;
+	if (RAW_WIDTH_20 == data_width || RAW_WIDTH_24 == data_width) {
+		fifo_low_watermark = 0x1e0;
+	}
+
 	switch (input) {
 	case 0:
-		acamera_frontend_mcfe_fifo1_low_watermark_write(phy_addr_isp(hw_id), width * data_width / 64);
+		acamera_frontend_mcfe_fifo1_low_watermark_write(phy_addr_isp(hw_id), fifo_low_watermark);
 		break;
 	case 1:
-		acamera_frontend_mcfe_fifo2_low_watermark_write(phy_addr_isp(hw_id), width * data_width / 64);
+		acamera_frontend_mcfe_fifo2_low_watermark_write(phy_addr_isp(hw_id), fifo_low_watermark);
 		break;
 	case 2:
-		acamera_frontend_mcfe_fifo3_low_watermark_write(phy_addr_isp(hw_id), width * data_width / 64);
+		acamera_frontend_mcfe_fifo3_low_watermark_write(phy_addr_isp(hw_id), fifo_low_watermark);
 		break;
 	case 3:
-		acamera_frontend_mcfe_fifo4_low_watermark_write(phy_addr_isp(hw_id), width * data_width / 64);
+		acamera_frontend_mcfe_fifo4_low_watermark_write(phy_addr_isp(hw_id), fifo_low_watermark);
 		break;
 	}
 }

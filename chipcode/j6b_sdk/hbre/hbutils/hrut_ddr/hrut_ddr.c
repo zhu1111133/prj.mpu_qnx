@@ -30,7 +30,6 @@ pthread_t g_show_tid;
 bool g_thread_exit = false;
 struct timeval g_tv;
 
-
 input_config_t g_in_cfg;
 
 /**
@@ -77,7 +76,7 @@ void set_port_info_cfg_from_range(const uint32_t port_id_range,
 static void usage()
 {
     printf("Usage: hrut_ddr [OPTION]...\n");
-    printf("Show and calculate memory throughput through AIX bus in each period.\n");
+    printf("Show and calculate memory throughput through AXI bus in each period.\n");
     printf("\n");
     printf("Mandatory arguments to long options are mandatory for short options too.\n");
 
@@ -99,11 +98,25 @@ static void usage()
     printf("                  cpu        only monitor the throughput of CPU master range\n");
     printf("                  bpu        only monitor the throughput of BPU master range\n");
     printf("                  cam        only monitor the throughput of Camera master range\n");
+    #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
     printf("                  all        monitor the throughput of all range types (default)\n");
+    printf("                  J6E/J6M Note: type 'all' contains all types, cam contains cpe cpelite");
+    #endif
+    #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+    printf("                  J6P Note: cam contains cpe, cpelite, idu. "
+				"bpu id range: bpu_p0, bpu_p1(only in vm), bpu_p2(only in vm)\n");
+    #endif
     printf("                  rr_all     RoundRobin between all range types\n");
     printf("   -p, --period   The sample period for monitored range. (unit: us, default: 1000, range:[1000, 2000000])\n");
-    printf("   -d, --device   The char device of DDR Perf Monitor. [0~5] 0: ddrsys0 mon0, 2 ddrsys1_mon0\n");
-    printf("                    all (default)\n");
+    printf("   -d, --device   The char device of DDR Perf Monitor.\n");
+    #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+    printf("                  J6E: [0~5]\n");
+    #endif
+    #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+    printf("                  J6P: [0~15]\n");
+    #endif
+    printf("                    all (default). DDR sys is in interleaving mode by default,");
+    printf("                    the DDR bandwidth is evenly distributed across each DDR performance device.\n");
     printf("   -n, --number   The sampling period times for monitored range before copying to userspace. (0~%d] default: 100\n",
            MAX_RECORD_CNT);
     printf("                  !!!When in roundrobin mode, this is forcely set to 1\n");
@@ -113,13 +126,43 @@ static void usage()
     printf("   -c, --csv      Output csv format data\n");
     printf("   -D, --dissh    Disable shell output\n");
     printf("\n");
+    #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
     printf(DDR_PERF_INTRODUCTION);
+    #endif
     printf("Example:\n");
+    #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
     printf("hrut_ddr -t all -p 1000 -d 0\n");
     printf("hrut_ddr -t all -p 1000 -r\n");
     printf("hrut_ddr -t cpu -p 1000\n");
     printf("hrut_ddr -t \"cpu mcu\" -p 1000 -f \"mon0.csv\"\n");
     printf("hrut_ddr -d \"0 1\" -p 1000\n");
+    #endif
+    #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+    printf("hrut_ddr -t cpu -p 1000 -d 0\n");
+    printf("hrut_ddr -t cpu -p 1000 -r\n");
+    printf("hrut_ddr -t cpu -p 1000\n");
+    printf("hrut_ddr -t \"cpu mcu\" -p 1000 -f \"mon0.csv\"\n");
+    printf("hrut_ddr -d \"0 1\" -p 1000\n");
+    printf("SLC: A portion of the CPU's bandwidth is routed through the SLC cache; therefore, the CPU and SLC must be tested together.\n");
+    printf("Measurement error margins: BPU <9%% (via subtraction), VDO ~0.97%%, CAM ~4%%.\n");
+    #endif
+}
+
+thread_data_t g_merge_thread_data;
+
+thread_data_t* malloc_g_merged_thread_data(void){
+		g_merge_thread_data.ddr_info = malloc(MAX_RECORD_CNT * sizeof(monitor_data_t));
+		if (g_merge_thread_data.ddr_info == NULL)
+			return NULL;
+	return &g_merge_thread_data;
+}
+
+void free_g_merged_thread_data(void){
+	free(g_merge_thread_data.ddr_info);
+}
+
+thread_data_t* get_g_merged_thread_data(void){
+	return &g_merge_thread_data;
 }
 
 /**
@@ -147,13 +190,18 @@ static void merge_all_ddr_monitor_perf(thread_data_t *t_data_lists,
 	int idx_sys = 0, idx_info = 0;
 	monitor_data_t *ddr_info_0, *ddr_info_1;
 	uint32_t *p0, *p1, *p0_end;
+	thread_data_t * merged_t_data = get_g_merged_thread_data();
 
-	for (idx_sys = 1; idx_sys < DDR_MONITOR_CNT; idx_sys++) {
-		ddr_info_0 = t_data_lists[0].ddr_info;
+	memset(merged_t_data->ddr_info, 0, MAX_RECORD_CNT * sizeof(monitor_data_t));
+	for (idx_sys = 0; idx_sys < DDR_MONITOR_CNT; idx_sys++) {
+		if (g_in_cfg.devices_enable[idx_sys] != true)
+			continue;
+		ddr_info_0 = merged_t_data->ddr_info;
 		ddr_info_1 = t_data_lists[idx_sys].ddr_info;
 		/* add ddr_info_1 to ddr_info_0, 64 bits elapsed_us excluded */
 		for (idx_info = 0; idx_info < info_grps_cnt;
 		     idx_info++, ddr_info_0++, ddr_info_1++) {
+			ddr_info_0->elapsed_us = ddr_info_1->elapsed_us;
 			p0 = (uint32_t *)ddr_info_0 +
 			     sizeof(uint64_t) / sizeof(uint32_t);
 			p1 = (uint32_t *)ddr_info_1 +
@@ -401,6 +449,7 @@ static void cmd_show_monitor_data_raw(uint64_t elapsed_us, port_data_t *port,
  * @callergraph
  * @design
  */
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 uint64_t raw_to_MB_s(const uint64_t num, const int use_bl2,
 							const uint32_t usecs)
 {
@@ -413,6 +462,81 @@ uint64_t raw_to_MB_s(const uint64_t num, const int use_bl2,
 		ret = num * 30.518 / usecs;
 	}
 	return (uint64_t)ret;
+}
+#else
+/**
+ * Converts raw data rate to megabytes per second (MB/s).
+ *
+ * This function calculates the data transfer rate in MB/s based on the raw data volume, burst length, and time.
+ * It primarily addresses the conversion of data volumes in specific contexts, considering the difference in data width between the storage medium and the MCU.
+ *
+ * @param num The raw data volume, representing the amount of data transferred.
+ * @param burst_len The burst length, indicating the number of data units transferred in a single burst.
+ * @param usecs The time taken in microseconds, used to calculate the data transfer rate.
+ * @return Returns the data transfer rate in MB/s as a uint64_t type.
+ *
+ * Note: The calculation involves converting raw data to actual data volume and considering the burst transfer characteristics of the data.
+ *       The conversion factor of "30.518" is used to convert raw data to MB/s, which is derived from specific hardware characteristics and conversion requirements.
+ */
+uint64_t raw_to_MB_s(const uint64_t num, const int burst_len,
+                     const uint32_t usecs)
+{
+    /* one raddr 512 bits. except mcu 256 bits*/
+    double ret;
+    ret = num * 30.518 * burst_len / usecs;
+    return (uint64_t)ret;
+}
+
+/**
+ * Retrieves the burst length associated with the given read configuration.
+ *
+ * This function searches for a matching read configuration in the predefined
+ * port ID range array `g_port_id_range`. If a match is found, it returns the
+ * corresponding burst length from the `g_bl` array. If no match is found,
+ * the default burst length of 2 is returned.
+ *
+ * @param rd_cfg The read configuration value used to determine the burst length.
+ * @return The burst length corresponding to the provided read configuration.
+ */
+float get_busrt_len(const uint32_t rd_cfg, bl_type_t bl_type)
+{
+	float ret = 2;
+	int has_ret = 0;
+	for(int i = 0; i < TYPE_CNT; i++) {
+		if (rd_cfg == g_port_id_range[i]) {
+			has_ret = 1;
+			if (bl_type == BL_READ)
+				ret = g_bl[i][0];
+			if (bl_type == BL_WRITE)
+				ret = g_bl[i][1];
+		}
+	}
+	if (0 == has_ret) {
+		printf("[HRUT_DDR_ERROR] No match found for rd_cfg 0x%x", rd_cfg);
+		ret = 2; /* default to cpu burst len 2*/
+	}
+	return ret;
+}
+
+int find_first_enabled_device(void){
+	int idx = 0;
+	for (; idx < DDR_MONITOR_CNT; idx++) {
+		if(true == g_in_cfg.devices_enable[idx])
+			break;
+	}
+	return idx;
+}
+
+#endif
+
+
+int get_enabled_devices_cnt(void){
+	int cnt = 0;
+	for (int i = 0; i < DDR_MONITOR_CNT; i++) {
+		if(true == g_in_cfg.devices_enable[i])
+			cnt++;
+	}
+	return cnt;
 }
 
 /**
@@ -495,7 +619,13 @@ static void cmd_show_monitor_data(uint64_t elapsed_us, port_data_t *ports,
 	int idx_col = 0;
 	int idx_row = 0;
 	int idx_port = 0;
+	#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	int use_bl2 = 1; /* 1 addr 2 blusrt ddr io*/
+	#else
+	float rd_bl = 2;
+	float wr_bl = 2;
+	int devices_enabled = 0;
+	#endif
 	char row_name[][NAME_WIDTH] = { "Read", "Write" };
 	uint64_t r_bandwidth = 0;
 	uint64_t w_bandwidth = 0;
@@ -537,9 +667,10 @@ static void cmd_show_monitor_data(uint64_t elapsed_us, port_data_t *ports,
 
 	/* construct data */
 	/* read and write row*/
+	#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	for (idx_port = 0, idx_col = 0;
 		 idx_port < ports_cnt; idx_port++, idx_col++) {
-		if(is_type_mcu(ports[idx_port].master_rid_cfg))
+		if(is_type_mcu(ports[idx_port].master_rid_cfg / get_enabled_devices_cnt()))
 			use_bl2 = 0;
 		else
 			use_bl2 = 1;
@@ -547,6 +678,17 @@ static void cmd_show_monitor_data(uint64_t elapsed_us, port_data_t *ports,
 		cell[1 * cell_cols + idx_col] =
 			raw_to_MB_s(ports[idx_port].waddr_tx_num, use_bl2, g_in_cfg.sample.period);
 	}
+	#else
+	for (idx_port = 0, idx_col = 0;
+		idx_port < ports_cnt; idx_port++, idx_col++) {
+		devices_enabled = get_enabled_devices_cnt();
+		rd_bl = get_busrt_len(ports[idx_port].master_rid_cfg/devices_enabled, BL_READ);
+		wr_bl = get_busrt_len(ports[idx_port].master_rid_cfg/devices_enabled, BL_WRITE);
+		cell[idx_col] = raw_to_MB_s(ports[idx_port].raddr_tx_num, rd_bl, g_in_cfg.sample.period);
+		cell[1 * cell_cols + idx_col] =
+			raw_to_MB_s(ports[idx_port].waddr_tx_num, wr_bl, g_in_cfg.sample.period);
+	}
+	#endif
 	/* range sum */
 	for (idx_row = 0; idx_row < 2; idx_row++) {
 		sum = 0;
@@ -563,8 +705,13 @@ static void cmd_show_monitor_data(uint64_t elapsed_us, port_data_t *ports,
 	}
 	r_bandwidth /= ports_cnt;
 	w_bandwidth /= ports_cnt;
+	#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	cell[cell_cols - 1] = raw_to_MB_s(r_bandwidth, 0, g_in_cfg.sample.period);
 	cell[2 * cell_cols - 1] = raw_to_MB_s(w_bandwidth, 0, g_in_cfg.sample.period);
+	#else
+	cell[cell_cols - 1] = raw_to_MB_s(r_bandwidth, J6P_RW_DATA_BL, g_in_cfg.sample.period);
+	cell[2 * cell_cols - 1] = raw_to_MB_s(w_bandwidth, J6P_RW_DATA_BL, g_in_cfg.sample.period);
+	#endif
 
 	printf("\n");
 	printf("Elapsed time[%.3lf] ms", elapsed_us / MS_TO_US);
@@ -612,6 +759,13 @@ static void fprintf_monitor_data_fd(FILE *fd, uint64_t elapsed_us,
 	int i = 0, j = 0;
 	int port_idx = 0;
 	uint64_t num_u64 = 0;
+	#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIE
+	float burst_len = 2;
+	float rd_bl = 2;
+	float wr_bl = 2;
+	uint32_t rd_cfg = 0;
+	int devices_enabled = 0;
+	#endif
 
 	fprintf(fd, "%.3lf", elapsed_us / MS_TO_US);
 	p_u32 = (uint32_t *)&monitor_attr->enable_status;
@@ -624,6 +778,7 @@ static void fprintf_monitor_data_fd(FILE *fd, uint64_t elapsed_us,
 	for (i = 0; i < ports_cnt; i++) {
 		p_u32 = &ports[port_idx].master_rid_cfg;
 		fprintf(fd, ",%s", ports_name[i]);
+		#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 		for (j = 0; j < port_mem_cnt; j++, p_u32++) {
 			if (1 == j || 6 == j) {
 				num_u64 = raw_to_MB_s(*p_u32, 1, g_in_cfg.sample.period);
@@ -635,6 +790,30 @@ static void fprintf_monitor_data_fd(FILE *fd, uint64_t elapsed_us,
 			else
 				fprintf(fd, ",%u", *p_u32);
 		}
+		#else
+		rd_cfg = p_u32[0];
+		devices_enabled = get_enabled_devices_cnt();
+		rd_bl = get_busrt_len(rd_cfg/devices_enabled, BL_READ);
+		wr_bl = get_busrt_len(rd_cfg/devices_enabled, BL_WRITE);
+		for (j = 0; j < port_mem_cnt; j++, p_u32++) {
+			/* for rw_addr, multiple burst_len */
+			if (1 == j || 6 == j) {
+				if (1 == j) {
+					burst_len = rd_bl;
+				} else {
+					burst_len = wr_bl;
+				}
+				num_u64 = raw_to_MB_s(*p_u32, burst_len, g_in_cfg.sample.period);
+				fprintf(fd, ",%lu", num_u64);
+			} else if (2 == j || 7 == j){
+				/* for rdata_tx_num and wdata_tx_num, burst len set to 2 */
+				num_u64 = raw_to_MB_s(*p_u32, J6P_RW_DATA_BL, g_in_cfg.sample.period);
+				fprintf(fd, ",%lu", num_u64);
+			}
+			else
+				fprintf(fd, ",%u", *p_u32);
+		}
+		#endif
 		port_idx++;
 	}
 
@@ -736,15 +915,9 @@ static int show_all_ddr_monitor_perf(thread_data_t *t_data_list,
 		return -1;
 	}
 
-	if (g_in_cfg.device_index == DDR_MONITOR_CNT) {
-		/* elapsed_us save all raw data into csv file */
-		merge_all_ddr_monitor_perf(t_data_list, min_records_cnt);
-		t_data_list->records_cnt = min_records_cnt;
-		show_single_ddr_monitor_perf(t_data_list);
-	} else {
-		show_single_ddr_monitor_perf(t_data_list +
-					     g_in_cfg.device_index);
-	}
+	merge_all_ddr_monitor_perf(t_data_list, min_records_cnt);
+	g_merge_thread_data.records_cnt  = min_records_cnt;
+	show_single_ddr_monitor_perf(&g_merge_thread_data);
 
 	return 0;
 }
@@ -840,7 +1013,7 @@ static void *read_thread(void *arg)
 	thread_data_t *data = arg;
 	monitor_data_t *ddr_info = data->ddr_info;
 	int fd = data->ddrmonitor_fd;
-	int size_per_read = MAX_RECORD_CNT * sizeof(monitor_data_t);
+	const int size_per_read = MAX_RECORD_CNT * sizeof(monitor_data_t);
 
 	if (ddr_info == NULL)
 		return NULL;
@@ -853,7 +1026,6 @@ static void *read_thread(void *arg)
 			pthread_exit(NULL);
 		data->times_exit--;
 		pthread_mutex_lock(&data->lock);
-		size_per_read = g_in_cfg.sample.num * sizeof(monitor_data_t);
 		ret = read(fd, ddr_info, size_per_read);
 		if (ret > 0 && ret <= size_per_read) {
 			data->records_cnt = ret / sizeof(monitor_data_t);
@@ -970,7 +1142,6 @@ static int open_devices(bool devices_enable[DDR_MONITOR_CNT])
 			printf("Error: %s not found!\n", dev_name);
 			return -1;
 		}
-
 		g_ddr_info[i] = malloc(MAX_RECORD_CNT * sizeof(monitor_data_t));
 		if (g_ddr_info[i] == NULL)
 			return -ENOSPC;
@@ -1364,6 +1535,43 @@ exit:
 	return 0;
 }
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+static int32_t get_ddrsys_cnt(void) {
+	int fd;
+	uint32_t value = 0;
+	char buf[32] = {0};
+	ssize_t bytes_read;
+	char *endptr;
+
+	fd = open(PG_MAP_PATH, O_RDONLY);
+	if (fd < 0) {
+		perror("Failed to open file");
+		return DDR_MONITOR_CNT;
+	}
+
+	bytes_read = read(fd, buf, sizeof(buf) - 1);
+	if (bytes_read <= 0) {
+		close(fd);
+		return DDR_MONITOR_CNT;
+	}
+
+	close(fd);
+
+	buf[bytes_read] = '\0';
+	value = strtoul(buf, &endptr, 0);
+	if (endptr == buf) {
+		return DDR_MONITOR_CNT;
+	}
+
+	if (value & BIT_26_MASK) {
+		return 12;
+	} else {
+		return DDR_MONITOR_CNT;
+	}
+}
+#endif
+
+
 static int handle_op_d(char *token)
 {
 	int idx = 0;
@@ -1417,7 +1625,11 @@ static int option_parse(int argc, char *argv[])
 	int period, num;
 	int max_opts_left = 100;
 	int is_opt_t_empty = 1; /* whether -t is used */
+	#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	char str_all_array[10] = {"all"};
+	#else
+	char str_all_array[10] = {"cpu"};
+	#endif
 	ddr_monitor_sample_t sample = { 1000, 100 };
 	input_config_t cfg = {
 		.device_index = DDR_MONITOR_CNT,
@@ -1519,9 +1731,22 @@ static int option_parse(int argc, char *argv[])
 	if (g_in_cfg.port_type == TYPE_CNT)
 		memset(&g_in_cfg.virtual_ports_enable, true, TYPE_CNT);
 	else if (g_in_cfg.port_type == TYPE_NONE) {
+		#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 		g_in_cfg.port_type = TYPE_ALL;
 		g_in_cfg.virtual_ports_enable[TYPE_ALL] = true;
+		#else
+		g_in_cfg.port_type = TYPE_CPU;
+		g_in_cfg.virtual_ports_enable[TYPE_CPU] = true;
+		#endif
 	}
+
+	#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	int32_t dev_cnt = get_ddrsys_cnt();
+	for (int32_t i = dev_cnt; i < DDR_MONITOR_CNT; i++) {
+		g_in_cfg.devices_enable[i] = false;
+	}
+
+	#endif
 	print_cfg(&g_in_cfg);
 
 	return 1;
@@ -1597,8 +1822,9 @@ int get_single_mondata(monitor_data_t mondata[DDR_MONITOR_CNT], port_t idx_type)
 		printf("Error: close threads failed!\n");
 	}
 	for (int idx_mon = 0; idx_mon < DDR_MONITOR_CNT; idx_mon++) {
-		/* discard first record, it contains count of last cfg */
-		memcpy(&mondata[idx_mon], &g_ddr_info[idx_mon][1], sizeof(monitor_data_t));
+		if (g_in_cfg.devices_enable[idx_mon] == true)
+			/* discard first record, it contains count of last cfg */
+			memcpy(&mondata[idx_mon], &g_ddr_info[idx_mon][1], sizeof(monitor_data_t));
 	}
 	return ret;
 }
@@ -1819,6 +2045,9 @@ int main(int argc, char *argv[])
 		return 0;
 	} else if (ret < 0) {
 		printf("Error: Invalid arguments.\n");
+		#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIE
+		usage();
+		#endif
 		return -1;
 	}
 
@@ -1834,6 +2063,11 @@ int main(int argc, char *argv[])
 			return -1;
 		}
 		print_header_fd(g_in_cfg.csv_fd);
+	}
+
+	if (NULL == malloc_g_merged_thread_data()) {
+		printf("Error: malloc g_merged_thread_data failed!\n");
+		return -ENOSPC;
 	}
 
 	ret = open_devices(g_in_cfg.devices_enable);
@@ -1864,6 +2098,7 @@ int main(int argc, char *argv[])
 		fclose(g_in_cfg.csv_fd);
 		printf("file %s closed\n", g_in_cfg.csv_name);
 	}
+	free_g_merged_thread_data();
 	/* close device */
 	close_devices();
 	return ret;

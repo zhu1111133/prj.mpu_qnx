@@ -98,12 +98,14 @@
 		"stdin=serial\0" 				\
 		"stderr=serial\0"				\
 		"scriptaddr=0xA8200000\0"     \
-		"fdt_addr_r=0xABA00000\0"		\
+		"fdt_addr_r=0xAb000000\0"		\
 		"xen_addr_r=0x8a000000\0"		\
-		"kernel_addr_r=0x89000000\0"  \
+		"kernel_addr_r=0x90000000\0"  \
 		"domu1_addr_r=0x8f000000\0"	\
 		"ramdisk_addr_r=0x98000000\0" \
 		"ramdisk_max_size=0x4000000\0" \
+		ENV_QNX_ADDR_R "=0x89000000\0"  \
+		ENV_QNX_FDT_ADDR_R "=0xABA00000\0"		\
 		"dfu_load_kernel=setenv dfu_alt_info kernel ram $kernel_addr_r 0x2000000; dfu 0 ram 0\0"  \
 		"dfu_load_rootfs=setenv dfu_alt_info rootfs ram $ramdisk_addr_r $ramdisk_max_size; dfu 0 ram 0\0"  \
 		"dfu_load_fdt=setenv dfu_alt_info fdt ram $fdt_addr_r 0x2000000; dfu 0 ram 0\0"  \
@@ -144,6 +146,9 @@
 #define ENV_DISTRO_BOOTCMD "distro_bootcmd"
 #define ENV_ENTER_SAFETY_CMD "enter_safety_cmd"
 
+#define ENV_QNX_ADDR_R                 "qnx_addr_r"
+#define ENV_QNX_FDT_ADDR_R              "qnx_fdt_addr_r"
+
 #define ENV_BOOTINTF    "bootintf"
 #define ENV_BOOTDEV     "bootdev"
 
@@ -153,6 +158,15 @@
 #define CONFIG_SYS_NONCACHED_MEMORY (1 << 20)
 
 #define PHY_ANEG_TIMEOUT                (400000)
+
+
+#define MMC_QUICKBOOT_PARA_BLK 128
+#define UFS_QUICKBOOT_PARA_BLK 16
+#define DDR_PARAM_SRAM_ADDR        (0x08080000U) // ddr param in sram addr size 62k
+#define DDR_QUICKBOOT_LEN          (0xF800U)     // 62k
+#define AON_SRAM_DDR_RESUME_PARAM  (0x232105E0u)     /* size 0x6C00 */
+#define AON_SRAM_DDR_RESUME_SIZE   (0x6C00U)     // 27k
+#define DDRSYS_SYS_EN              (0x7U) /**<  ddr sys enable, for J6P*/
 
 
 /*

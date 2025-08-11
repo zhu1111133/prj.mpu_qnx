@@ -152,8 +152,13 @@ static inline void qnx_vio_module_remove(struct camsys_thread_entity* entity)
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 static struct camsys_thread_entity cim, isp, pym, gdc, mipidebug, vinnode;
 static struct camsys_thread_entity lpwm, mipihost, deserial, sensor, ynr, stitch;
+
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
-static struct camsys_thread_entity idu, mipidev, mipidsi, ide_wrapper, txdphy;
+static struct camsys_thread_entity idu, mipidev, ide_wrapper_th, txdphy;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+static struct camsys_thread_entity mipidsi;
+#endif
+
 
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
@@ -196,10 +201,10 @@ static void common_remove_func(int signum)
 
 	//remove mipi tx
 	qnx_vio_module_remove(&mipidev);
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	//remove mipi dsi
 	qnx_vio_module_remove(&mipidsi);
-
+#endif
 	//remove idu
 	qnx_vio_module_remove(&idu);
 
@@ -258,12 +263,13 @@ int main(int argc, char **argv)
 	if(!alloc_system_wq())
 		return	-1;
 
+	vpf_thread(NULL);
+
 	ret = j6_camsys_init();
 	if (ret < 0) {
 		vio_err("j6 camsys init err\n");
 		return ret;
 	}
-	vpf_thread(NULL);
 
 	memset(&vinnode, 0, sizeof(struct camsys_thread_entity));
 	vinnode.hw_nums = VIN_NODE_MAX_NUM;
@@ -386,8 +392,8 @@ int main(int argc, char **argv)
 	}
 
 	pthread_create(&txdphy.thread_id, NULL, mipidphy_thread, NULL);
-	pthread_create(&ide_wrapper.thread_id, NULL, ide_thread, NULL);
-	pthread_join(ide_wrapper.thread_id, NULL);
+	pthread_create(&ide_wrapper_th.thread_id, NULL, ide_thread, NULL);
+	pthread_join(ide_wrapper_th.thread_id, NULL);
 	pthread_join(txdphy.thread_id, NULL);
 
 	memset(&mipidev, 0, sizeof(struct camsys_thread_entity));
@@ -400,7 +406,7 @@ int main(int argc, char **argv)
 		vio_err("Create mipidev thread error\n");
 		return -1;
 	}
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	memset(&mipidsi, 0, sizeof(struct camsys_thread_entity));
 	mipidsi.hw_nums = MIPIDEV_MAX_NUM;
 	mipidsi.stl_init_symbol = "hobot_mipi_dsi_stl_init";
@@ -411,7 +417,7 @@ int main(int argc, char **argv)
 		vio_err("Create mipidsi thread error\n");
 		return -1;
 	}
-
+#endif
 	memset(&idu, 0, sizeof(struct camsys_thread_entity));
 	idu.hw_nums = IDU_MAX_NUM;
 	idu.stl_init_symbol = "hobot_idu_stl_drv_init";
@@ -422,6 +428,7 @@ int main(int argc, char **argv)
 		vio_err("Create idu thread error\n");
 		return -1;
 	}
+
 	pthread_join(cim.thread_id, NULL);
 	pthread_join(isp.thread_id, NULL);
 	pthread_join(stitch.thread_id, NULL);
@@ -433,7 +440,9 @@ int main(int argc, char **argv)
 	pthread_join(deserial.thread_id, NULL);
 	pthread_join(idu.thread_id, NULL);
 	pthread_join(mipidev.thread_id, NULL);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	pthread_join(mipidsi.thread_id, NULL);
+#endif
 	if (g_stl_handle != NULL) {
 		stl_init_func("hobot_vio_stl_init");
 	}

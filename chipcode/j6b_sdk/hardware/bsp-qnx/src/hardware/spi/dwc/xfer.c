@@ -178,6 +178,9 @@ int  dw_xfer(void *const hdl, spi_dev_t *const spi_dev, uint8_t *const buf, cons
     /* Enable FIFO Interrupts and SPI */
     dw_device_reset(spi);
 
+    /* Cancel SPI select slave */
+    dw_write32(spi, DW_SPI_SER, 0UL);
+
     /* Prefill transmit FIFO */
     spi_slogf(_SLOG_DEBUG1, "%s: Starting prefill transmit FIFO", __func__);
 

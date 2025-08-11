@@ -223,13 +223,6 @@ static int32_t mem_check_yuv_buf_valid(hb_mem_graphic_buf_t * buf, int32_t i,
 		break;
 	}
 #endif
-	MEMLOG(TRACE, "%s <%s:%d> ------fd[0:%d]\n", TAG, __FUNCTION__, __LINE__, buf->fd[0]);
-	MEMLOG(TRACE, "%s <%s:%d> ------ buf->flags:0x%016lx\n", TAG, __FUNCTION__, __LINE__, buf->flags);
-	MEMLOG(TRACE, "%s <%s:%d> ------buf->format:%d\n", TAG, __FUNCTION__, __LINE__, buf->format);
-	MEMLOG(TRACE, "%s <%s:%d> ------buf->height:%d\n", TAG, __FUNCTION__, __LINE__, buf->height);
-	MEMLOG(TRACE, "%s <%s:%d> ------buf->width :%d\n", TAG, __FUNCTION__, __LINE__, buf->width);
-	MEMLOG(TRACE, "%s <%s:%d> ------buf->is_contig :%d\n", TAG, __FUNCTION__, __LINE__, buf->is_contig);
-	MEMLOG(TRACE, "%s <%s:%d> ------buf->share_id[%d] :%d\n", TAG, __FUNCTION__, __LINE__, i, buf->share_id[i]);
 
 	if ((buf->is_contig != 1) && (buf->share_id[i] <= 0)) {
 		MEMLOG(ERR, "%s <%s:%d> Invalid graphic buffer share id[%d] %d.\n",
@@ -275,12 +268,12 @@ static int32_t mem_check_yuv_format_valid(hb_mem_graphic_buf_t * buf)
 {
 	int32_t ret = HB_MEM_ERR_INVALID_PARAMS, planes = 0, i;
 	size_t luma_size = 0, chroma_size = 0, total_size = 0;
-	MEMLOG(TRACE, "%s <%s:%d> ------\n", TAG, __FUNCTION__, __LINE__);
 
-	if ((buf->format < (int32_t)MEM_PIX_FMT_YUV420P) || (buf->format > (int32_t)MEM_PIX_FMT_YUV400)) {
-		MEMLOG(ERR, "%s <%s:%d> Invalid graphic buffer format %d. Should be [%d, %d].\n",
+	if (((buf->format < (int32_t)MEM_PIX_FMT_YUV420P) || (buf->format > (int32_t)MEM_PIX_FMT_YUV400)) &&
+		((buf->format < (int32_t)MEM_PIX_FMT_YUV420P_10_8_8) || (buf->format > (int32_t)MEM_PIX_FMT_NV16_12_8_8))){
+		MEMLOG(ERR, "%s <%s:%d> Invalid graphic buffer format %d. Should be [%d, %d] or [%d, %d].\n",
 			TAG, __FUNCTION__, __LINE__,
-			buf->format, MEM_PIX_FMT_YUV420P, MEM_PIX_FMT_YUV400);
+			buf->format, MEM_PIX_FMT_YUV420P, MEM_PIX_FMT_YUV400, MEM_PIX_FMT_YUV420P_10_8_8, MEM_PIX_FMT_NV16_12_8_8);
 		return HB_MEM_ERR_INVALID_PARAMS;
 	}
 	(void)mem_osal_get_ycbcr_info(buf, &planes, &luma_size, &chroma_size, &total_size);
@@ -306,7 +299,6 @@ static int32_t mem_check_yuv_format_valid(hb_mem_graphic_buf_t * buf)
 			TAG, __FUNCTION__, __LINE__, buf->is_contig);
 		return HB_MEM_ERR_INVALID_PARAMS;
 	}
-	MEMLOG(TRACE, "%s <%s:%d> ------\n", TAG, __FUNCTION__, __LINE__);
 
 	for (i = 0; i < planes; i++) {
 		ret = mem_check_yuv_buf_valid(buf, i, chroma_size, luma_size);
@@ -423,6 +415,8 @@ static int32_t mem_check_raw_format_valid(hb_mem_graphic_buf_t * buf)
  * @design
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 static int32_t mem_check_graph_buf_valid(hb_mem_graphic_buf_t * buf)
 {
 	int32_t ret = 0;
@@ -444,6 +438,12 @@ static int32_t mem_check_graph_buf_valid(hb_mem_graphic_buf_t * buf)
 	} else if ((buf->vstride != 0) && (buf->vstride < buf->height)) {
 		MEMLOG(ERR, "%s <%s:%d> Invalid graphic buffer stride %d. Should be 0 or [%d, ).\n",
 			TAG, __FUNCTION__, __LINE__, buf->vstride, buf->height);
+#ifdef __linux__
+	} else if ((((uint64_t)buf->flags & (uint64_t)HB_MEM_USAGE_GRAPHIC_CONTIGUOUS_BUF) != 0UL)
+				&& (((uint64_t)buf->flags & (uint64_t)HB_MEM_USAGE_SG) != 0UL)) {
+		MEMLOG(ERR, "%s <%s:%d> Invalid graphic buffer flags(0x%lx), HB_MEM_USAGE_GRAPHIC_CONTIGUOUS_BUF can't use with HB_MEM_USAGE_SG.\n",
+			TAG, __FUNCTION__, __LINE__, buf->flags);
+#endif
 	} else {
 		ret = 0;
 	}
@@ -455,11 +455,11 @@ static int32_t mem_check_graph_buf_valid(hb_mem_graphic_buf_t * buf)
 	if (buf->format <= (int32_t)MEM_PIX_FMT_BGRA) {
 		ret = mem_check_rgb_format_valid(buf);
 	} else if ((buf->format > (int32_t)MEM_PIX_FMT_BGRA) && (buf->format <= (int32_t)MEM_PIX_FMT_YUV400)){
-	
-		MEMLOG(TRACE, "%s <%s:%d> ------\n", TAG, __FUNCTION__, __LINE__);
 		ret = mem_check_yuv_format_valid(buf);
-	} else {
+	} else if ((buf->format > (int32_t)MEM_PIX_FMT_YUV400) && (buf->format <= (int32_t)MEM_PIX_FMT_RAW24)) {
 		ret = mem_check_raw_format_valid(buf);
+	} else {
+		ret = mem_check_yuv_format_valid(buf);
 	}
 
 	return ret;
@@ -487,12 +487,11 @@ static int32_t mem_check_graph_buf_valid(hb_mem_graphic_buf_t * buf)
  * @callergraph
  * @design
  */
-//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t mem_try_import_com_buf_locked(mem_manager_ctx_t * ctx,
 				hb_mem_common_buf_t * buf, hb_mem_common_buf_t * out_buf)
 {
 	int32_t ret;
-	size_t size_phy = 0UL;
+	size_t size_phy;
 	mem_tree_mem_node_t *fd_node = NULL, *vaddr_node = NULL, *mmap_node = NULL;
 	mem_osal_alloc_handle_t priv_handle;
 	hb_mem_common_buf_t return_buf = { 0, };
@@ -501,6 +500,7 @@ static int32_t mem_try_import_com_buf_locked(mem_manager_ctx_t * ctx,
 	int32_t alloc_fd;
 
 	alloc_fd = ctx->mem_alloc_fd;
+	//coverity[misra_c_2012_rule_9_1_violation:SUPPRESS], ## violation reason SYSSW_V_9.1_01
 	ret = mem_osal_import_com_buf(alloc_fd, buf,
 			&return_buf, &priv_handle, &size_phy);
 	if (ret != 0) {
@@ -736,7 +736,6 @@ int32_t hb_mem_import_graph_buf(hb_mem_graphic_buf_t * buf, hb_mem_graphic_buf_t
 		MEMLOG(ERR, "%s <%s:%d> Invalid NULL out_buf.\n", TAG, __FUNCTION__, __LINE__);
 		return HB_MEM_ERR_INVALID_PARAMS;
 	}
-
 	ret = mem_check_graph_buf_valid(buf);
 	if (ret != 0) {
 		return ret;
@@ -785,7 +784,7 @@ int32_t hb_mem_import_graph_buf(hb_mem_graphic_buf_t * buf, hb_mem_graphic_buf_t
  * @design
  */
 static int32_t mem_try_import_com_buf_with_paddr_locked(mem_manager_ctx_t * ctx, uint64_t phys_addr,
-				uint32_t size, uint64_t flag, hb_mem_common_buf_t *out_buf)
+				uint64_t size, uint64_t flag, hb_mem_common_buf_t *out_buf)
 {
 	int32_t ret = 0;
 	mem_osal_alloc_handle_t priv_handle;
@@ -891,7 +890,7 @@ int32_t hb_mem_import_com_buf_with_paddr(uint64_t phys_addr,
 	// Don't use the memory pool flag
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	new_flags = (uint64_t)flags & (~((uint64_t)HB_MEM_USAGE_MEM_POOL | (uint64_t)HB_MEM_USAGE_MEM_SHARE_POOL));
-	ret = mem_try_import_com_buf_with_paddr_locked(ctx, phys_addr, (uint32_t)size, (uint64_t)new_flags, buf);
+	ret = mem_try_import_com_buf_with_paddr_locked(ctx, phys_addr, size, (uint64_t)new_flags, buf);
 	if (ret != 0) {
 		MEMLOG(ERR, "%s <%s:%d> Fail to import common buffer(ret=%d).\n",
 			TAG, __FUNCTION__, __LINE__, ret);
@@ -949,6 +948,14 @@ static int32_t mem_try_dma_copy_locked(mem_manager_ctx_t * ctx,
 			(size_t)HB_MEM_ERR_MAX_STR_SIZE));
 		return HB_MEM_ERR_INVALID_VADDR;
 	}
+#ifdef __linux__
+	if (((uint64_t)flags & (uint64_t)HB_MEM_USAGE_SG) != 0UL) {
+		(void)pthread_mutex_unlock(alloc_mutex);
+		MEMLOG(ERR, "%s <%s:%d> HB_MEM_USAGE_SG buffer don't support dma.\n",
+			TAG, __FUNCTION__, __LINE__);
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+#endif
 
 	ret = mem_get_vaddr_info(ctx, src_vaddr, &src_buf_size, &src_buf_handle, &src_start_virt_addr,
 			&src_start_phys_addr, &flags);
@@ -960,6 +967,14 @@ static int32_t mem_try_dma_copy_locked(mem_manager_ctx_t * ctx,
 			(size_t)HB_MEM_ERR_MAX_STR_SIZE));
 		return HB_MEM_ERR_INVALID_VADDR;
 	}
+#ifdef __linux__
+	if (((uint64_t)flags & (uint64_t)HB_MEM_USAGE_SG) != 0UL) {
+		(void)pthread_mutex_unlock(alloc_mutex);
+		MEMLOG(ERR, "%s <%s:%d> HB_MEM_USAGE_SG buffer don't support dma.\n",
+			TAG, __FUNCTION__, __LINE__);
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+#endif
 	alloc_fd = ctx->mem_alloc_fd;
 	mem_osal_allocator_inc_ref(alloc_fd, &dst_buf_handle);
 	mem_osal_allocator_inc_ref(alloc_fd, &src_buf_handle);
@@ -1070,13 +1085,18 @@ static int32_t mem_try_inc_com_buf_consume_cnt_locked(mem_manager_ctx_t * ctx,
 	int32_t ret = 0;
 	mem_tree_mem_node_t *node = NULL;
 	char mem_err_str[HB_MEM_ERR_MAX_STR_SIZE];
+	pthread_mutex_t *alloc_mutex;
 
+	alloc_mutex = &ctx->mem_alloc_mutex;
+	(void)pthread_mutex_lock(alloc_mutex);
 	node = mem_search_mem_node_with_fd(&ctx->mem_node_mmap_tree, buf->fd);
 	if (node == NULL) {
+		(void)pthread_mutex_unlock(alloc_mutex);
 		MEMLOG(ERR, "%s <%s:%d> Fail to find buf with fd %d.\n",
 			TAG, __FUNCTION__, __LINE__, buf->fd);
 		return HB_MEM_ERR_INVALID_FD;
 	}
+	(void)pthread_mutex_unlock(alloc_mutex);
 
 	ret = mem_osal_inc_com_buf_consume_cnt(ctx->mem_alloc_fd, buf);
 	if (ret != 0) {
@@ -1421,13 +1441,18 @@ static int32_t mem_try_inc_graph_buf_consume_cnt_locked(mem_manager_ctx_t * ctx,
 	int32_t ret = 0;
 	mem_tree_mem_node_t *node = NULL;
 	char mem_err_str[HB_MEM_ERR_MAX_STR_SIZE];
+	pthread_mutex_t *alloc_mutex;
 
+	alloc_mutex = &ctx->mem_alloc_mutex;
+	(void)pthread_mutex_lock(alloc_mutex);
 	node = mem_search_mem_node_with_fd(&ctx->mem_node_mmap_tree, buf->fd[0]);
 	if (node == NULL) {
+		(void)pthread_mutex_unlock(alloc_mutex);
 		MEMLOG(ERR, "%s <%s:%d> Fail to find buf with fd %d.\n",
 			TAG, __FUNCTION__, __LINE__, buf->fd[0]);
 		return HB_MEM_ERR_INVALID_FD;
 	}
+	(void)pthread_mutex_unlock(alloc_mutex);
 
 	ret = mem_osal_inc_graph_buf_consume_cnt(ctx->mem_alloc_fd, buf);
 	if (ret != 0) {
@@ -1587,9 +1612,6 @@ static int32_t mem_import_and_register_graph_buf_group(mem_manager_ctx_t * ctx, 
 			hb_mem_make_error_string(ret, mem_err_str,
 			(size_t)HB_MEM_ERR_MAX_STR_SIZE));
 		return ret;
-	} else {
-		MEMLOG(TRACE, "%s <%s:%d> Insert groupid %d to tree 0x%lx with fd %d.\n",
-				TAG, __FUNCTION__, __LINE__, group_id, &ctx->mem_node_groupid_tree, ctx->mem_alloc_fd);
 	}
 	__sync_fetch_and_add(&node->group_data->ref_cnt, 1);
 
@@ -1654,53 +1676,62 @@ static void mem_set_graphic_buf_group_offset(hb_mem_graphic_buf_group_t *in_grou
  * @design
 */
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t mem_try_import_graph_buf_group_locked(mem_manager_ctx_t * ctx, hb_mem_graphic_buf_group_t *in_group,
 							hb_mem_graphic_buf_group_t *out_group)
 {
 	int32_t ret = 0, group_id, hb_fd = -1;
-	uint32_t i = 0;
 	hb_mem_graphic_buf_group_t tmp_group = {0};
 	mem_tree_mem_node_t *group_node = NULL;
 	pthread_mutex_t *alloc_mutex;
+	uint32_t bitmap_mask;
 
 	//whether group id in group id tree
 	group_id = in_group->group_id;
 	alloc_mutex = &ctx->mem_alloc_mutex;
+	(void)pthread_mutex_lock(&ctx->mem_group_mutex);
 	(void)pthread_mutex_lock(alloc_mutex);
 	group_node = mem_search_mem_node_with_groupid(&ctx->mem_node_groupid_tree, group_id);
 	if (group_node != NULL) {
-		(void)__sync_fetch_and_add(&group_node->group_data->ref_cnt, 1);
-		(void)pthread_mutex_unlock(alloc_mutex);
+		bitmap_mask = (1U << HB_MEM_MAXIMUM_GRAPH_BUF) - 1U;
+
+		if ((group_node->group_data->bitmap & bitmap_mask) != 
+			(in_group->bit_map & bitmap_mask)) {
+			MEMLOG(ERR, "%s <%s:%d> invalid input bitmap 0x%x, should be 0x%x.\n",
+				TAG, __FUNCTION__, __LINE__, in_group->bit_map, group_node->group_data->bitmap);
+			(void)pthread_mutex_unlock(alloc_mutex);
+			(void)pthread_mutex_unlock(&ctx->mem_group_mutex);
+			return HB_MEM_ERR_INVALID_PARAMS;
+		}
+
+		//add graphic buffer group node ref
+		ret = mem_get_graph_buf_group_nolock(ctx, group_node, &tmp_group);
+		if (ret != 0) {
+			MEMLOG(ERR, "%s <%s:%d> Get graph buf group failed.\n",
+				TAG, __FUNCTION__, __LINE__, hb_fd);
+			(void)pthread_mutex_unlock(alloc_mutex);
+			(void)pthread_mutex_unlock(&ctx->mem_group_mutex);
+			return ret;
+		}
+		tmp_group.bit_map = in_group->bit_map;
+		tmp_group.group_id = group_id;
+
 		ret = mem_osal_import_graph_buf_group(ctx->mem_alloc_fd, in_group);
 		if (ret != 0) {
 			MEMLOG(ERR, "%s <%s:%d> Import graph buf group with groupid %d.\n",
 				TAG, __FUNCTION__, __LINE__, group_id);
-			(void)__sync_sub_and_fetch(&group_node->group_data->ref_cnt, 1);
+			(void)pthread_mutex_unlock(alloc_mutex);
+			(void)pthread_mutex_unlock(&ctx->mem_group_mutex);
 			return ret;
 		}
-		for (i = 0; i < (uint32_t)HB_MEM_MAXIMUM_GRAPH_BUF; i++) {
-			if ((in_group->bit_map & ((uint32_t)1U << i)) != 0U) {
-				hb_fd = in_group->graph_group[i].fd[0];
-				break;
-			}
-		}
-		//add graphic buffer group node ref
-		ret = mem_try_get_graph_buf_group_locked(ctx, hb_fd, &tmp_group);
-		if (ret != 0) {
-			MEMLOG(ERR, "%s <%s:%d> Get graph buf group with fd %d failed.\n",
-				TAG, __FUNCTION__, __LINE__, hb_fd);
-			(void)mem_osal_free_graph_buf_group(ctx->mem_alloc_fd, in_group);
-			(void)__sync_sub_and_fetch(&group_node->group_data->ref_cnt, 1);
-			return ret;
-		}
+		(void)__sync_fetch_and_add(&group_node->group_data->ref_cnt, 1);
+		(void)pthread_mutex_unlock(alloc_mutex);
+		(void)pthread_mutex_unlock(&ctx->mem_group_mutex);
 
 		mem_set_graphic_buf_group_offset(in_group, &tmp_group);
 
 		*out_group = tmp_group;
 		return ret;
-	} else {
-		MEMLOG(TRACE, "%s <%s:%d> Can't find group id %d at tree 0x%lx with fd %d \n,",
-				TAG, __FUNCTION__, __LINE__, group_id, &ctx->mem_node_groupid_tree, ctx->mem_alloc_fd);
 	}
 	(void)pthread_mutex_unlock(alloc_mutex);
 
@@ -1709,6 +1740,7 @@ static int32_t mem_try_import_graph_buf_group_locked(mem_manager_ctx_t * ctx, hb
 		MEMLOG(ERR, "%s <%s:%d> Import and register graph buf group failed.\n",
 				TAG, __FUNCTION__, __LINE__);
 	}
+	(void)pthread_mutex_unlock(&ctx->mem_group_mutex);
 
 	return ret;
 }

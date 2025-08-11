@@ -18,6 +18,7 @@ typedef enum {
 
 typedef struct {
 	Int32 instIdx;
+	ComponentImpl *component;
 	EncHandle handle;
 	Uint32 streamBufCount;
 	Uint32 streamBufSize;
@@ -45,14 +46,14 @@ static CNMComponentParamRet VideoEncGetParamReader(ComponentImpl * from,
 	CNMComponentParamRet ret = CNM_COMPONENT_PARAM_SUCCESS;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
 	if (data == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
@@ -101,8 +102,8 @@ static BOOL VideoEncExecuteReader(ComponentImpl * com, PortContainer * in,
 	CNMComponentParamRet ret;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
@@ -118,8 +119,8 @@ static BOOL VideoEncExecuteReader(ComponentImpl * com, PortContainer * in,
 		}
 
 		ctx->state = VIDEO_ENC_READER_STATE_READING;
-		VLOG(INFO, "%s%02d Component %s enters into VIDEO_ENC_READER_STATE_READING.\n", FILE_TAG,
-			ctx->instIdx, com->name);
+		VLOG(INFO, "%s[core%02d]%02d Component %s enters into VIDEO_ENC_READER_STATE_READING.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		srcData->reuse = TRUE;
 		break;
 	case VIDEO_ENC_READER_STATE_READING:
@@ -189,8 +190,8 @@ static BOOL VideoEncExecuteReader(ComponentImpl * com, PortContainer * in,
 
 		srcData->ownedByClient = TRUE;
 		if (srcData->last) {
-			VLOG(INFO, "%s%02d Component %s gets the last stream.\n",
-				FILE_TAG, ctx->instIdx, com->name);
+			VLOG(INFO, "%s[core%02d]%02d Component %s gets the last stream.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		}
 		break;
 	default:
@@ -212,14 +213,14 @@ static BOOL VideoEncPrepareReader(ComponentImpl * com, BOOL * done)
 	MCTaskContext *taskCtx = (MCTaskContext *) com->taskCtx;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (taskCtx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL taskCtx.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL taskCtx.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -231,7 +232,7 @@ static BOOL VideoEncPrepareReader(ComponentImpl * com, BOOL * done)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	bsBuffer = (vpu_buffer_t *) osal_malloc(num * sizeof(vpu_buffer_t));
 	if (bsBuffer == NULL) {
-		VLOG(ERR, "%s%02d Fail to allocate bsBuffer room!\n", FILE_TAG, ctx->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Fail to allocate bsBuffer room!\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return FALSE;
 	}
 
@@ -239,8 +240,8 @@ static BOOL VideoEncPrepareReader(ComponentImpl * com, BOOL * done)
 		bsBuffer[i].size = ctx->streamBufSize;
 		if (vdi_allocate_dma_memory(ctx->coreIdx, &bsBuffer[i], ENC_BS,
 			taskCtx->instIdx) < 0) {
-			VLOG(ERR, "%s%02d <%s:%d> Fail to allocate bitstream buffer\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+			VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to allocate bitstream buffer\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 			for (j = 0; j < i; j++) {
 				vdi_free_dma_memory(ctx->coreIdx,
 					&bsBuffer[j], ENC_BS, ctx->instIdx);
@@ -250,22 +251,22 @@ static BOOL VideoEncPrepareReader(ComponentImpl * com, BOOL * done)
 			return FALSE;
 		}
 	}
-	VLOG(INFO, "%s%02d Component %s allocate stream buffer(size=%d).\n",
-		FILE_TAG, ctx->instIdx, com->name, ctx->streamBufSize);
+	VLOG(INFO, "%s[core%02d]%02d Component %s allocate stream buffer(size=%d).\n",
+		FILE_TAG, com->coreIdx, com->instIdx, com->name, ctx->streamBufSize);
 	ctx->bsBuffer = bsBuffer;
 	ctx->state = VIDEO_ENC_READER_STATE_OPEN;
 	if (ctx->bitstreamFileName[0]) {
 		ctx->fp = osal_fopen(ctx->bitstreamFileName, "wb");
 		if (ctx->fp == NULL) {
-			VLOG(INFO, "%s%02d Faile to open output bin file: %s.\n",
-				FILE_TAG, ctx->instIdx, ctx->bitstreamFileName);
+			VLOG(INFO, "%s[core%02d]%02d Faile to open output bin file: %s.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, ctx->bitstreamFileName);
 		}
-		VLOG(INFO, "%s%02d Output bin file: %s.\n", FILE_TAG, ctx->instIdx, ctx->bitstreamFileName);
+		VLOG(INFO, "%s[core%02d]%02d Output bin file: %s.\n", FILE_TAG, com->coreIdx, com->instIdx, ctx->bitstreamFileName);
 	}
 
 	*done = TRUE;
 
-	VLOG(TRACE, "%s%02d Success to prepare %s.\n", FILE_TAG, ctx->instIdx, com->name);
+	VLOG(TRACE, "%s[core%02d]%02d Success to prepare %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 
 	return TRUE;
 }
@@ -302,7 +303,7 @@ static BOOL VideoEncDestroyReader(ComponentImpl * com)
 			osal_fclose(ctx->fp);
 		}
 
-		VLOG(TRACE, "%s%02d Success to destroy %s.\n", FILE_TAG, ctx->instIdx, com->name);
+		VLOG(TRACE, "%s[core%02d]%02d Success to destroy %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		osal_free(ctx);
 		com->context = NULL;
 	}
@@ -317,15 +318,15 @@ static Component VideoEncCreateReader(ComponentImpl * com,
 	VideoEncReaderContext *ctx;
 
 	if (componentParam == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL componentParam.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL componentParam.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return NULL;
 	}
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	ctx = osal_malloc(sizeof(VideoEncReaderContext));
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d Fail to allocate VideoEncReaderContext.\n", FILE_TAG, com->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Fail to allocate VideoEncReaderContext.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return NULL;
 	}
 	osal_memset((void *)ctx, 0, sizeof(VideoEncReaderContext));
@@ -344,6 +345,7 @@ static Component VideoEncCreateReader(ComponentImpl * com,
 		componentParam->encOpenParam.ringBufferWrapEnable != 0 ? TRUE : FALSE;
 	ctx->id = componentParam->videoEncConfig.id;
 	ctx->instIdx = com->instIdx;
+	ctx->component = com;
 
 	com->context = ctx;
 	com->numSinkPortQueue = ctx->streamBufCount;
@@ -351,7 +353,7 @@ static Component VideoEncCreateReader(ComponentImpl * com,
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	com->debugLevel = componentParam->encOpenParam.debug;
 
-	VLOG(TRACE, "%s%02d Success to create %s.\n", FILE_TAG, ctx->instIdx, com->name);
+	VLOG(TRACE, "%s[core%02d]%02d Success to create %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 
 	return (Component) com;
 }
@@ -366,20 +368,20 @@ static BOOL VideoEncGetBufInfoReader(ComponentImpl * com, PortContainer * data,
 	PortContainerES *srcData = (PortContainerES *) data;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (buffer == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL buffer.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL buffer.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
 	if (srcData == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -416,7 +418,7 @@ static BOOL VideoEncGetBufInfoReader(ComponentImpl * com, PortContainer * data,
 		info->frame_index = srcData->info.encPicCnt != 0 ? TRUE : FALSE;
 		// TODO update this nalu type
 		info->nalu_type = srcData->info.picType;
-		if (ctx->id == MEDIA_CODEC_ID_H264) {
+		if (mc_video_get_h26x_base_type(ctx->id) == MEDIA_CODEC_ID_H264) {
 			info->slice_num = (hb_u32)srcData->info.numOfSlices;
 			info->dependent_slice_num = 0;
 			info->independent_slice_num = 0;
@@ -424,6 +426,11 @@ static BOOL VideoEncGetBufInfoReader(ComponentImpl * com, PortContainer * data,
 			info->slice_num = 0;
 			info->dependent_slice_num = (hb_u32)srcData->info.numOfSlices >> 16U;
 			info->independent_slice_num = (hb_u32)srcData->info.numOfSlices & 0xFFU;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+			info->ssd_y = ((uint64_t)srcData->info.picDistortionHigh << 32) | srcData->info.picDistortionLow;
+			info->ssd_cb = ((uint64_t)srcData->info.picDistortionUHigh << 32) | srcData->info.picDistortionULow;
+			info->ssd_cr = ((uint64_t)srcData->info.picDistortionVHigh << 32) | srcData->info.picDistortionVLow;
+#endif
 		}
 		info->pic_skipped = (hb_u32)srcData->info.picSkipped;
 		info->intra_block_num = (hb_u32)srcData->info.numOfIntra;
@@ -443,7 +450,7 @@ static BOOL VideoEncGetBufInfoReader(ComponentImpl * com, PortContainer * data,
 		info->longterm_ref_type = srcData->info.longterm_ref_type;
 	}
 #ifdef USE_ION
-	if ((com->cache_invalid_en == NULL) && (buffer->vstream_buf.size > 0U)) {
+	if ((osal_env_is_empty(com->cache_invalid_en)) && (buffer->vstream_buf.size > 0U)) {
 		// Invalide the cache buffer
 		if (ctx->productID == PRODUCT_ID_420 &&
 			(srcData->sliceBufEnable != 0 ? TRUE : FALSE)) {
@@ -455,15 +462,15 @@ static BOOL VideoEncGetBufInfoReader(ComponentImpl * com, PortContainer * data,
 			}
 			if (vdi_invalidate_dma_memory(ctx->coreIdx, &srcData->newBsBuf,
 				0, inv_size, ENC_BS, ctx->handle->instIndex) < 0) {
-				VLOG(ERR, "%s%02d Component %s fails to invalidate slice buffer(phy=0x%llx, size=%d).\n",
-					FILE_TAG, ctx->instIdx, com->name, srcData->newBsBuf.phys_addr, inv_size);
+				VLOG(ERR, "%s[core%02d]%02d Component %s fails to invalidate slice buffer(phy=0x%llx, size=%d).\n",
+					FILE_TAG, com->coreIdx, com->instIdx, com->name, srcData->newBsBuf.phys_addr, inv_size);
 			}
 		} else {
 			if (vdi_invalidate_dma_memory(ctx->coreIdx, &srcData->buf,
 				0, buffer->vstream_buf.size, ENC_BS,
 				ctx->handle->instIndex) < 0) {
-				VLOG(ERR, "%s%02d Component %s fails to invalidate buffer(phy=0x%llx, size=%d).\n",
-					FILE_TAG, ctx->instIdx, com->name, srcData->buf.phys_addr,
+				VLOG(ERR, "%s[core%02d]%02d Component %s fails to invalidate buffer(phy=0x%llx, size=%d).\n",
+					FILE_TAG, com->coreIdx, com->instIdx, com->name, srcData->buf.phys_addr,
 					buffer->vstream_buf.size);
 			}
 		}
@@ -482,20 +489,20 @@ static BOOL VideoEncCheckBufValidReader(ComponentImpl * com, PortContainer * dat
 	PortContainerES *sinkData = (PortContainerES *) data;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (buffer == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL buffer.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL buffer.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
 	if (sinkData == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -519,10 +526,10 @@ static BOOL VideoEncCheckBufValidReader(ComponentImpl * com, PortContainer * dat
 		}
 	}
 
-	VLOG(INFO, "%s%02d Invalid output buffer information: Buffer type=%d, "
+	VLOG(INFO, "%s[core%02d]%02d Invalid output buffer information: Buffer type=%d, "
 		"Virtual addr=%p, Physical addr=0x%llx, Size=%u.\nThe right buffer information "
 		"should be Buffer type=%d, Virtual addr=0x%llx, Physical addr=0x%llx, Size=%u.\n",
-		FILE_TAG, ctx->instIdx, buffer->type, buffer->vstream_buf.vir_ptr,
+		FILE_TAG, com->coreIdx, com->instIdx, buffer->type, buffer->vstream_buf.vir_ptr,
 		buffer->vstream_buf.phy_ptr, buffer->vstream_buf.size, MC_VIDEO_STREAM_BUFFER,
 		sinkData->buf.virt_addr, sinkData->buf.phys_addr, sinkData->buf.size);
 
@@ -537,14 +544,14 @@ static Uint32 VideoEncGetPortContainerSizeReader(struct ComponentImpl *com,
 	PortContainerES *outPort =  (PortContainerES *) data;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return 0;
 	}
 
 	if (data == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL inPort.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL inPort.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return 0;
 	}
 

@@ -58,7 +58,9 @@ int32_t idu_vpf_streamon(struct vio_video_ctx *vctx);
 int32_t idu_vpf_streamoff(struct vio_video_ctx *vctx);
 int32_t idu_open(struct vio_video_ctx *vctx, uint32_t rst_en);
 int32_t idu_close(struct vio_video_ctx *vctx, uint32_t rst_en);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 void idu_frame_work(struct vio_node *vnode);
+#endif
 void idu_channel_frame_handle(struct vio_subdev *vdev, struct vio_frame *frame);
 int32_t idu_set_init_attr(struct vio_video_ctx *vctx, unsigned long arg);
 int32_t idu_set_ichn_attr_ex(struct vio_video_ctx *vctx, unsigned long arg);

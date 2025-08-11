@@ -6,6 +6,11 @@
 #ifndef HOBOT_VPU_REG_WAVE4_H
 #define HOBOT_VPU_REG_WAVE4_H
 
+#ifdef __linux__
+#include <linux/io.h>
+#else
+#include "linux_compat/io.h"
+#endif
 #include "hobot_vpu_utils.h"
 
 /* WAVE4 registers */

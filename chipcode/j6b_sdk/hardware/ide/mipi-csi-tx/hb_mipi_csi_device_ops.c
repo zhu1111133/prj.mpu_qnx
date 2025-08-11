@@ -16,6 +16,9 @@
 #include "hb_mipi_csi_device_ops.h"
 #include "hb_mipi_csi_device_debug.h"
 #include "hb_ide_wrapper_drv.h"
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#include "hobot_camsys_ops.h"
+#endif
 
 #ifdef  MIPI_PRINT_INFO
 #undef MIPI_PRINT_INFO
@@ -39,13 +42,6 @@ static struct mipi_csi_dev_priv_s csi_priv[2];
 #define DEV_DPHY_STATE(s)                 (((s) >> 6))                               /*b'00 1xxx*/
 #define DEV_DPHY_STATE_STOP(l)            (0xFFU >> ((MAX_OF_PHY_LANES - (l)) << 1U))  /*b'11 11 11 11 (00 1xxx)*/
 
-#define DPHY_TEST_CLEAR                   (0x00000001)
-#define DPHY_TEST_RESETN                  (0x00000000)
-#define DPHY_TEST_CLK                     (0x00000002)
-#define DPHY_TEST_ENABLE                  (0x00010000)
-
-#define BIT_15_8(n)                 ((((uint32_t)n) >> 8u) & 0xffu)
-#define BIT_7_0(n)                  (((uint32_t)n) & 0xffu)
 #define CLKMGR_RAISE                      (0x09)
 #define CSI2_RAISE                        (0x01)
 #define CONTI_CLK_MODE                    (0x1)
@@ -60,6 +56,10 @@ static struct mipi_csi_dev_priv_s csi_priv[2];
 
 #define EN_WRITEDATA						(0x0)
 #define EN_WRITEADDR						(0x1)
+
+#define TXDATAWIDTH_8BIT                  (0)
+#define TXDATAWIDTH_16BIT                 (1)
+#define TXDATAWIDTH_32BIT                 (2)
 
 enum mipi_csi_dev_test_clk_st_e {
 	CLK_LOW,
@@ -102,6 +102,9 @@ static struct intr_mask_t g_intr_mask[] = {
 	// {_IRQ_NAME_REG(MIPI_CSI_DEV_R_INT_MASK_N_MT_IPI), 0xffffffff},
 	{_IRQ_NAME_REG(MIPI_CSI_DEV_R_INT_MASK_N_FAP_VPG), 0x00000001},
 	{_IRQ_NAME_REG(MIPI_CSI_DEV_R_INT_MASK_N_FAP_IDI), 0x000003ff},
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIE
+	{_IRQ_NAME_REG(MIPI_CSI_DEV_R_INT_MASK_N_FAP_IDI_VCX), 0x00000fff},
+#endif
 	{_IRQ_NAME_REG(MIPI_CSI_DEV_R_INT_MASK_N_FAP_IPI), 0x0000001f},
 	{_IRQ_NAME_REG(MIPI_CSI_DEV_R_INT_MASK_N_FAP_PHY), 0x00000007},
 	{_IRQ_NAME_REG(MIPI_CSI_DEV_R_MASK_N_IPI_AP_STATUS), 0x00000005},
@@ -122,7 +125,6 @@ static struct intr_mask_t g_intr_mask[] = {
 	{_IRQ_NAME_REG(MIPI_CSI_DEV_R_INT_MASK_N_DIAG0), 0x000fffff},
 };
 
-//static DEFINE_SPINLOCK(csi_io_lock);
 static osal_spinlock_t csi_io_lock;
 
 static uint32_t mipi_csi_dev_read_reg(uint32_t id, void *regbase, enum mipi_csi_dev_reg_name reg)
@@ -320,8 +322,8 @@ static uint16_t mipi_csi_dev_vpg_get_blk(uint32_t id, uint16_t framelenth, uint1
 {
 	uint32_t blanking;
 #if defined(__QNX__) || defined(HOBOT_MCU_CAMSYS)
-	blanking = framelenth - MIPI_CSI_DEV_R_VPG_VSA_LINES -
-						MIPI_CSI_DEV_R_VPG_VBP_LINES - MIPI_CSI_DEV_R_VPG_VFP_LINES - height;
+	blanking = framelenth - MIPI_CSI_DEV_VPG_VSA_LINES -
+						MIPI_CSI_DEV_VPG_VBP_LINES - MIPI_CSI_DEV_VPG_VFP_LINES - height;
 #elif defined(__linux__)
 	blanking = framelenth - g_csi_debug[id]->vpg_cfg.vs -
 						g_csi_debug[id]->vpg_cfg.vbp - g_csi_debug[id]->vpg_cfg.vfp - height;
@@ -412,8 +414,10 @@ static int32_t mipi_csi_dev_initialize_vpg(uint32_t id, void *regbase, struct mi
 	uint32_t status = 0;
 	uint32_t value = 0;
 	uint32_t  vc = (config->channel_num != 0U) ? config->channel_sel[0] : 0U;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	(void)hb_ide_wrapper_path_cfg(id, TX_IPI, RGB2YUV_OUT_DT_RGB888);
+	(void)hb_ide_wrapper_path_cfg(id, TX_IPI, RGB2YUV_OUT_DT_RGB888, 0);
+#endif
 
 	/* Disable the Video Pattern Generator */
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_VPG_CTRL_F_VPG_EN, DISABLE);
@@ -552,6 +556,11 @@ static int32_t mipi_csi_dev_start(uint32_t id, void *regbase, struct mipi_csi_de
 	}
 
 	mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_CSI2_RESETN, CSI2_RAISE);
+	if ((config->mipiclk / config->lanes) > 1500U) {
+		mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_PHY_CAL, 0x01);
+		osal_usleep(80);
+		mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_PHY_CAL, 0x0);
+	}
 
 	ret = mipi_csi_dev_wait_phy_ready(id, regbase, config->lanes);
 	if (0 != ret) {
@@ -567,7 +576,6 @@ static int32_t mipi_csi_dev_start(uint32_t id, void *regbase, struct mipi_csi_de
 			return ret;
 		}
 	}
-
 
 	/* Configure the High-Speed clock */
 	if (config->lpclk_mode)
@@ -595,13 +603,14 @@ static int32_t mipi_csi_dev_connector_start(uint32_t id, void *regbase, struct m
 		MIPI_WARN("[P%d]mipi dev can't start, because status=0x%x\n", id, csi_priv[id].status);
 		return -EBUSY;
 	}
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 #if IS_ENABLED(CONFIG_HOBOT_IDE_WRAPPER)
-	ret = hb_ide_wrapper_path_cfg((uint32_t)id, TX_IDI, (int8_t)RGB2YUV_OUT_DT_YUV422_8BIT);	//close ipi wait phy stop
+	ret = hb_ide_wrapper_path_cfg((uint32_t)id, TX_IDI, (int8_t)RGB2YUV_OUT_DT_YUV422_8BIT, 0);	//close ipi wait phy stop
 	if (0 != ret) {
 		MIPI_ERR("ide data path cfg failed.[%d]\n", ret);
 		return ret;
 	}
+#endif
 #endif
 
 	mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_CSI2_RESETN, CSI2_RAISE);
@@ -620,13 +629,14 @@ static int32_t mipi_csi_dev_connector_start(uint32_t id, void *regbase, struct m
 			return ret;
 		}
 	}
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 #if IS_ENABLED(CONFIG_HOBOT_IDE_WRAPPER)
-	ret = hb_ide_wrapper_path_cfg((uint32_t)id, TX_IPI, (int8_t)RGB2YUV_OUT_DT_YUV422_8BIT);
+	ret = hb_ide_wrapper_path_cfg((uint32_t)id, TX_IPI, (int8_t)RGB2YUV_OUT_DT_YUV422_8BIT, 0);
 	if (0 != ret) {
 		MIPI_ERR("ide data path cfg failed.[%d]\n", ret);
 		return ret;
 	}
+#endif
 #endif
 
 	/* Configure the High-Speed clock */
@@ -666,7 +676,8 @@ static int32_t mipi_csi_dev_stop(uint32_t id, void *regbase)
 
 	return 0;
 }
-#ifdef CONFIG_HOBOT_CHIP_J6X
+
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_03
 uint8_t mipi_csi_dev_dphy_testdata_read(uint32_t id, void *regbase, uint16_t testcode)
 {
@@ -680,14 +691,14 @@ uint8_t mipi_csi_dev_dphy_testdata_read(uint32_t id, void *regbase, uint16_t tes
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL0_F_PHY0_TESTCLK, (uint32_t)CLK_LOW);	/*set testen to low*/
 	mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL1, DPHY_TEST_EN_RESETN);	/*set testen to low*/
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL1_F_PHY0_TESTDIN,
-			BIT_15_8(testcode));	/*place 0x00 in testdin*/
+			BIT_15_8((uint32_t)testcode));	/*place 0x00 in testdin*/
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL0_F_PHY0_TESTCLK, (uint32_t)CLK_HIGH);	/*set testen to low*/
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL0_F_PHY0_TESTCLK, (uint32_t)CLK_LOW);	/*set testen to low*/
 
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL1_F_PHY0_TESTEN, EN_WRITEADDR);	/*set testen to low*/
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL0_F_PHY0_TESTCLK, (uint32_t)CLK_HIGH);	/*set testen to low*/
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL1_F_PHY0_TESTDIN,
-			BIT_7_0(testcode));	/*place 0x00 in testdin*/
+			BIT_7_0((uint32_t)testcode));	/*place 0x00 in testdin*/
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL0_F_PHY0_TESTCLK, (uint32_t)CLK_LOW);	/*set testen to low*/
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL1_F_PHY0_TESTEN, EN_WRITEDATA);	/*set testen to low*/
 
@@ -715,19 +726,19 @@ void mipi_csi_dev_dphy_testdata(uint32_t id, void *regbase, uint16_t testcode, u
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL0_F_PHY0_TESTCLK, (uint32_t)CLK_LOW);	/*set testen to low*/
 	mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL1, DPHY_TEST_EN_RESETN);	/*set testen to low*/
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL1_F_PHY0_TESTDIN,
-			BIT_15_8(testcode));	/*place 0x00 in testdin*/
+			BIT_15_8((uint32_t)testcode));	/*place 0x00 in testdin*/
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL0_F_PHY0_TESTCLK, (uint32_t)CLK_HIGH);	/*set testen to low*/
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL0_F_PHY0_TESTCLK, (uint32_t)CLK_LOW);	/*set testen to low*/
 
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL1_F_PHY0_TESTEN, EN_WRITEADDR);	/*set testen to low*/
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL0_F_PHY0_TESTCLK, (uint32_t)CLK_HIGH);	/*set testen to low*/
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL1_F_PHY0_TESTDIN,
-			BIT_7_0(testcode));	/*place 0x00 in testdin*/
+			BIT_7_0((uint32_t)testcode));	/*place 0x00 in testdin*/
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL0_F_PHY0_TESTCLK, (uint32_t)CLK_LOW);	/*set testen to low*/
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL1_F_PHY0_TESTEN, EN_WRITEDATA);	/*set testen to low*/
 
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL1_F_PHY0_TESTDIN,
-			BIT_7_0(testdata));	/*place 0x00 in testdin*/
+			BIT_7_0((uint32_t)testdata));	/*place 0x00 in testdin*/
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL0_F_PHY0_TESTCLK, (uint32_t)CLK_HIGH);	/*set testen to low*/
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL0_F_PHY0_TESTCLK, (uint32_t)CLK_LOW);	/*set testen to low*/
 }
@@ -736,7 +747,18 @@ void mipi_csi_dev_dphy_testdata(uint32_t id, void *regbase, uint16_t testcode, u
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 EXPORT_SYMBOL(mipi_csi_dev_dphy_testdata);
-#else
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+uint8_t mipi_csi_dev_dphy_testdata_read(uint32_t id, void *regbase, uint16_t testcode)
+{
+	return hobot_mipi_tx_dphy_testdata_read(MIPI_CSI_TX_TYPE, id, testcode);
+}
+
+void mipi_csi_dev_dphy_testdata(uint32_t id, void *regbase, uint16_t testcode, uint8_t testdata)
+{
+	return hobot_mipi_tx_dphy_testdata(MIPI_CSI_TX_TYPE, id, testcode, testdata);
+}
+
+#elif defined (CONFIG_HOBOT_CHIP_J5)
 uint8_t mipi_csi_dev_dphy_testdata_read(uint32_t id, void *regbase, uint16_t testcode)
 {
 	uint8_t regv = 0;
@@ -799,17 +821,38 @@ void mipi_csi_dev_dphy_testdata(uint32_t id, void *regbase, uint16_t testcode, u
 //coverity[misra_c_2012_rule_5_1_violation:SUPPRESS], ## violation reason SYSSW_V_5.1_01
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
-EXPORT_SYMBOL(mipi_csi_dev_dphy_testdata);
+EXPORT_SYMBOL_GPL(mipi_csi_dev_dphy_testdata);
 #endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+void mipi_csi_dev_dphy_dummy_testclk(uint32_t id, void *regbase)
+{
+	int32_t i;
+
+	for (i= 0; i < 10; i++) {
+		mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL0, DPHY_TEST_CLK_RESETN);
+		mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL0, 0x2);
+	}
+	return ;
+}
+#endif
+
 static int32_t mipi_csi_dev_dphy_initialize(uint32_t id, void *regbase, void *phy_regbase,
 		uint16_t mipiclk, uint16_t lane, uint16_t settle)
 {
 	int32_t ret = 0;
 
+	MIPI_INFO("[P%d]dphy initialize begin\n", id);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	mipi_csi_dev_dphy_dummy_testclk(id, regbase);
+#endif
+
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	/*Configure the D-PHY PLL*/
 	/*Ensure that testclk and testen is set to low*/
-	mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL0, DPHY_TEST_RESETN);
-
+	mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_PHY0_TST_CTRL0, DPHY_TEST_CLK_RESETN);
+#endif
 	ret = hobot_mipi_tx_dphy_configure(MIPI_CSI_TX_TYPE, (int32_t)id, (int16_t)mipiclk, (int16_t)lane, 0);
 	// mipi_csi_dev_dphy_dump(id, regbase, 0, 0x270);
 
@@ -824,6 +867,8 @@ static void mipi_csi_dev_dphy_reset(uint32_t id)
 
 static int32_t mipi_csi_dev_init(uint32_t id, void *regbase, void *phy_regbase, struct mipi_csi_dev_cfg_t *config)
 {
+	int32_t ret = 0;
+
 	if (BIT(MIPI_CSI_DEV_STOP) != csi_priv[id].status && BIT(MIPI_CSI_DEV_DEINIT) != csi_priv[id].status) {
 		MIPI_ERR("[P%d]mipi dev can't init, becaus status=0x%x\n", id, csi_priv[id].status);
 		return -EBUSY;
@@ -832,20 +877,27 @@ static int32_t mipi_csi_dev_init(uint32_t id, void *regbase, void *phy_regbase, 
 			uint16_t mipiclk, uint16_t lane, uint16_t settle);
 	mipi_csi_dev_phy_initialize = mipi_csi_dev_dphy_initialize;
 	/* Reset up csi2 device */
+	MIPI_INFO("[P%d]mipi device init begin\n", id);
 	mipi_csi_dev_dphy_reset(id);
 	mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_CSI2_RESETN, 0);
 	/* Shut down and reset SNPS D-PHY */
 	mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_PHY_RSTZ, 0);
 	mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_CLKMGR_CFG, 0);
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIE
+	/* Select PHY mode dphy */
+	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY_MODE_F_PHY_MODE, 0);
+	/* Configure PPI width */
+	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY_MODE_F_TXDATAWIDTHHS, TXDATAWIDTH_8BIT);
+#endif
 	/* Configure the number of lanes */
 	mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_PHY_IF_CFG, ((uint32_t)config->lanes - (uint32_t)1U));
 
 	mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_CLKMGR_CFG, CLKMGR_RAISE);
 
-	/*Initialize the PHY*/
-	if (mipi_csi_dev_phy_initialize(id, regbase, phy_regbase, config->mipiclk, config->lanes, config->settle) != 0) {
+	ret = mipi_csi_dev_phy_initialize(id, regbase, phy_regbase, config->mipiclk, config->lanes, config->settle);
+	if (ret != 0) {
 		MIPI_ERR("[P%d]mipi dev initialize error!\n", id);
-		return -1;
+		return ret;
 	}
 	/* Power on PHY */
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_PHY_RSTZ_F_PHY_ENABLECLK, ENABLE);
@@ -890,6 +942,12 @@ static int32_t mipi_csi_dev_uninit(uint32_t id, void *regbase)
 	/* Set mipi csi2 device reset */
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_VPG_CTRL_F_VPG_EN, DISABLE);
 	mipi_csi_dev_write_reg(id, regbase, MIPI_CSI_DEV_R_CSI2_RESETN, 0);
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	camsys_set_tx_fun(id, 0x2);
+	mipi_csi_dev_dphy_dummy_testclk(id, regbase);
+#endif
+
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	csi_priv[id].status = BIT(MIPI_CSI_DEV_DEINIT);
 
@@ -902,7 +960,8 @@ static int32_t mipi_csi_dev_uninit(uint32_t id, void *regbase)
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 #define RECORD_IRQ(id, base, type, reg)         \
 	st_sub = mipi_csi_dev_read_reg(id, base, reg);               \
-	MIPI_DBG("[P%d]%s: 0x%x\n", id, #type, st_sub);
+	MIPI_DBG("[P%d]%s: 0x%x\n", id, #type, st_sub);	\
+	mipi_csi_dev_save_curr_irq((uint8_t)id, type, st_sub);
 /**
  * @brief mipi device interrupt handler
  *
@@ -921,6 +980,14 @@ void mipi_csi_dev_irq_func(uint32_t id)
 	regbase = priv->regs;
 
 	st_main = mipi_csi_dev_read_reg(id, regbase, MIPI_CSI_DEV_R_INT_ST_MAIN);
+	if (st_main) {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+		//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+		MIPI_DBG("[P%d]Dev IRQ Status: 0x%x\n", id, st_main);
+		mipi_csi_dev_save_curr_irq((uint8_t)id, MIPI_CSI_DEV_INT_MAIN, st_sub);
+	}
 
 
 	if (mipi_csi_dev_get_field_val(st_main, MIPI_CSI_DEV_R_INT_ST_MAIN_F_INT_ST_VPG)) {

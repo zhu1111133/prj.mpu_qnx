@@ -79,6 +79,10 @@ hb_s32 mx_check_stream_params(const mx_stream_params_t * params)
 	ret = HB_MEDIA_ERR_INVALID_PARAMS;
 	switch (params->codec_id) {
 	case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H264_HW1:
+	case MEDIA_CODEC_ID_H264_HW2:
+#endif
 		if (params->numerator <= 0) {
 			VLOG(ERR, "%s Invalid numerator. Should be larger than 0.\n",
 				FILE_TAG);
@@ -127,6 +131,10 @@ hb_s32 mx_check_stream_params(const mx_stream_params_t * params)
 		}
 		break;
 	case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H265_HW1:
+	case MEDIA_CODEC_ID_H265_HW2:
+#endif
 		if (params->numerator <= 0) {
 			VLOG(ERR, "%s Invalid numerator. Should be larger than 0.\n",
 				FILE_TAG);

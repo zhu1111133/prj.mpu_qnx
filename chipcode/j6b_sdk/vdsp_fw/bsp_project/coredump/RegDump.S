@@ -85,6 +85,7 @@ __a_my_Stack: .space my_STACK_SIZE
 
  _RMCDump:
 
+#if !defined CONFIG_ARCH_HOBOT_SOC_SIGIB
 // Save a few registers so we can do some work:
 	abi_entry
 	wsr a2, TEMP_REG // save a2
@@ -208,4 +209,5 @@ __a_my_Stack: .space my_STACK_SIZE
 
 	retw
 
+#endif
 

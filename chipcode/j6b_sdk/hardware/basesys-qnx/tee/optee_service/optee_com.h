@@ -24,26 +24,7 @@
 #define OPTEE_PRINT(fmt, ...) (void)0
 #endif // !DEBUG
 
-#define WARN_ON(condition) ({					\
-	int __ret_warn_on = !!(condition);			\
-	if (__ret_warn_on)				\
-		printf("assertion failed at %s:%d\n",	\
-				__FILE__, __LINE__);		\
-	__ret_warn_on; \
-})
-
-
-#define BUG_ON(condition) ({					\
-	int __ret_bug_on = !!(condition);			\
-	if (__ret_bug_on)				\
-		printf("BUG:assertion failed at %s:%d\n",	\
-				__FILE__, __LINE__);		\
-	__ret_bug_on; \
-})
-
 /* #define BITS_PER_LONG 64 */
-
-#define BUG() printf("BUG:assertion failed at %s:%d\n",	__FILE__, __LINE__);
 
 #define BITMAP_FIRST_WORD_MASK(start) (~0UL << ((start) & (BITS_PER_LONG - 1)))
 #define BITMAP_LAST_WORD_MASK(nbits) (~0UL >> (-(nbits) & (BITS_PER_LONG - 1)))

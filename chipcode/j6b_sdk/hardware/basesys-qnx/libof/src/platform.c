@@ -86,9 +86,9 @@ int of_irq_parse_raw(const __be32 *addr, struct of_phandle_args *out_irq)
 	const __be32 *match_array = initial_match_array;
 	//coverity[misra_c_2012_rule_9_5_violation:SUPPRESS], ## violation reason SYSSW_V_9.5_01
 	const __be32 *tmp, *imap, *imask, dummy_imask[] = { [0 ... MAX_PHANDLE_ARGS] = cpu_to_be32(~0UL) };
-	u32 intsize = 1, addrsize, newintsize = 0, newaddrsize = 0;
+	uint32_t intsize = 1, addrsize, newintsize = 0, newaddrsize = 0;
 	int imaplen, i, rc = -EINVAL;
-	u32 match;
+	uint32_t match;
 
 #ifdef DEBUG
 	of_print_phandle_args("of_irq_parse_raw: ", out_irq);
@@ -119,9 +119,6 @@ int of_irq_parse_raw(const __be32 *addr, struct of_phandle_args *out_irq)
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto fail;
 
-	/* Look for this #address-cells. We have to implement the old linux
-	 * trick of looking for the parent here as some device-trees rely on it
-	 */
 	old = of_node_get(ipar);
 	do {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
@@ -138,7 +135,7 @@ int of_irq_parse_raw(const __be32 *addr, struct of_phandle_args *out_irq)
 	fdt_dbg(" -> addrsize=%d\n", addrsize);
 
 	/* Range check so that the temporary buffer doesn't overflow */
-	if (WARN_ON(addrsize + intsize > (u32)MAX_PHANDLE_ARGS)) {
+	if (WARN_ON(addrsize + intsize > (uint32_t)MAX_PHANDLE_ARGS)) {
 		rc = -EFAULT;
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto fail;
@@ -152,13 +149,6 @@ int of_irq_parse_raw(const __be32 *addr, struct of_phandle_args *out_irq)
 
 	/* Now start the actual "proper" walk of the interrupt tree */
 	while (ipar != NULL) {
-		/*
-		 * Now check if cursor is an interrupt-controller and
-		 * if it is then we are done, unless there is an
-		 * interrupt-map which takes precedence except on one
-		 * of these broken platforms that want to parse
-		 * interrupt-map themselves for $reason.
-		 */
 		bool intc = of_property_read_bool(ipar, "interrupt-controller");
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		imap = of_get_property(ipar, "interrupt-map", &imaplen);
@@ -174,32 +164,26 @@ int of_irq_parse_raw(const __be32 *addr, struct of_phandle_args *out_irq)
 			return 0;
 		}
 #endif
-		/*
-		 * interrupt-map parsing does not work without a reg
-		 * property when #address-cells != 0
-		 */
+
 		if ((addrsize != 0U) && (addr == NULL)) {
 			fdt_dbg(" -> no reg passed in when needed !\n");
 			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto fail;
 		}
 
-		/* No interrupt map, check for an interrupt parent */
 		if (imap == NULL) {
 			fdt_dbg(" -> no map, getting parent\n");
 			newpar = of_irq_find_parent(ipar);
 			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto skiplevel;
 		}
-		imaplen /= (int)sizeof(u32);
+		imaplen /= (int)sizeof(uint32_t);
 
-		/* Look for a mask */
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		imask = of_get_property(ipar, "interrupt-map-mask", NULL);
 		if (imask == NULL)
 			imask = dummy_imask;
 
-		/* Parse interrupt-map */
 		match = 0;
 		while (imaplen > ((int)addrsize + (int)intsize + 1) && (match == 0U)) {
 			/* Compare specifiers */
@@ -209,7 +193,6 @@ int of_irq_parse_raw(const __be32 *addr, struct of_phandle_args *out_irq)
 
 			fdt_dbg(" -> match=%d (imaplen=%d)\n", match, imaplen);
 
-			/* Get the interrupt parent */
 			// if (of_irq_workarounds & OF_IMAP_NO_PHANDLE)
 			// 	newpar = of_node_get(of_irq_dflt_pic);
 			// else
@@ -217,7 +200,6 @@ int of_irq_parse_raw(const __be32 *addr, struct of_phandle_args *out_irq)
 			imap++;
 			--imaplen;
 
-			/* Check if not found */
 			if (newpar == NULL) {
 				fdt_dbg(" -> imap parent not found !\n");
 				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
@@ -227,9 +209,6 @@ int of_irq_parse_raw(const __be32 *addr, struct of_phandle_args *out_irq)
 			if (!of_device_is_available(newpar))
 				match = 0;
 
-			/* Get #interrupt-cells and #address-cells of new
-			 * parent
-			 */
 			if (of_property_read_u32(newpar, "#interrupt-cells",
 						 &newintsize)) {
 				fdt_dbg(" -> parent lacks #interrupt-cells!\n");
@@ -243,8 +222,7 @@ int of_irq_parse_raw(const __be32 *addr, struct of_phandle_args *out_irq)
 			fdt_dbg(" -> newintsize=%d, newaddrsize=%d\n",
 			    newintsize, newaddrsize);
 
-			/* Check for malformed properties */
-			if (WARN_ON(newaddrsize + newintsize > (u32)MAX_PHANDLE_ARGS)
+			if (WARN_ON(newaddrsize + newintsize > (uint32_t)MAX_PHANDLE_ARGS)
 			    || (imaplen < (int)newaddrsize + (int)newintsize)) {
 				rc = -EFAULT;
 				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
@@ -311,27 +289,18 @@ int of_irq_parse_one(struct device_node *device, int index, struct of_phandle_ar
 {
 	struct device_node *p;
 	const __be32 *addr;
-	u32 intsize;
+	uint32_t intsize;
 	int i, res;
 
 	fdt_dbg("of_irq_parse_one: dev=%pOF, index=%d\n", device, index);
 
-	/* Get the reg property (if any) */
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	addr = of_get_property(device, "reg", NULL);
 
-	// /* Try the new-style interrupts-extended first */
-	// res = of_parse_phandle_with_args(device, "interrupts-extended",
-	// 				"#interrupt-cells", index, out_irq);
-	// if (!res)
-	// 	return of_irq_parse_raw(addr, out_irq);
-
-	/* Look for the interrupt parent. */
 	p = of_irq_find_parent(device);
 	if (p == NULL)
 		return -EINVAL;
 
-	/* Get size of interrupt specifier */
 	if (of_property_read_u32(p, "#interrupt-cells", &intsize)) {
 		res = -EINVAL;
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
@@ -340,13 +309,12 @@ int of_irq_parse_one(struct device_node *device, int index, struct of_phandle_ar
 
 	fdt_dbg(" parent=%pOF, intsize=%d\n", p, intsize);
 
-	/* Copy intspec into irq structure */
 	out_irq->np = p;
 	out_irq->args_count = (int)intsize;
 	for (i = 0; i < (int)intsize; i++) {
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 		res = of_property_read_u32_index(device, "interrupts",
-						 (((u32)index * intsize) + (u32)i),
+						 (((uint32_t)index * intsize) + (uint32_t)i),
 						 //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 						 out_irq->args + i);
 		if (res)
@@ -356,8 +324,6 @@ int of_irq_parse_one(struct device_node *device, int index, struct of_phandle_ar
 
 	fdt_dbg(" intspec=%d\n", *out_irq->args);
 
-
-	/* Check if there are any interrupt-map translations to process */
 	res = of_irq_parse_raw(addr, out_irq);
  out:
 	of_node_put(p);
@@ -401,7 +367,7 @@ int of_irq_get(struct device_node *dev, int index)
 struct resource *platform_get_resource(struct platform_device *dev,
 				       unsigned int type, unsigned int num)
 {
-	u32 i;
+	uint32_t i;
 
 	for (i = 0; i < dev->num_resources; i++) {
 		struct resource *r = &dev->resource[i];
@@ -417,7 +383,6 @@ struct resource *platform_get_resource(struct platform_device *dev,
 int platform_get_irq_optional(struct platform_device *dev, unsigned int num)
 {
 	int ret;
-	// struct resource *r;
 
 	if (dev->dev.of_node != NULL) {
 		ret = of_irq_get(dev->dev.of_node, (int)num);
@@ -426,57 +391,8 @@ int platform_get_irq_optional(struct platform_device *dev, unsigned int num)
 			goto out;
 	}
 
-	// r = platform_get_resource(dev, IORESOURCE_IRQ, num);
-	// if (has_acpi_companion(&dev->dev)) {
-	// 	if (r && r->flags & IORESOURCE_DISABLED) {
-	// 		ret = acpi_irq_get(ACPI_HANDLE(&dev->dev), num, r);
-	// 		if (ret)
-	// 			goto out;
-	// 	}
-	// }
-
-// TODO_gaoxu
-	/*
-	 * The resources may pass trigger flags to the irqs that need
-	 * to be set up. It so happens that the trigger flags for
-	 * IORESOURCE_BITS correspond 1-to-1 to the IRQF_TRIGGER*
-	 * settings.
-	 */
-	// if (r && r->flags & IORESOURCE_BITS) {
-	// 	struct irq_data *irqd;
-
-	// 	irqd = irq_get_irq_data(r->start);
-	// 	if (!irqd)
-	// 		goto out_not_found;
-	// 	irqd_set_trigger_type(irqd, r->flags & IORESOURCE_BITS);
-	// }
-
-	// if (r) {
-	// 	ret = r->start;
-	// 	fdt_dbg("get irq id:%d\n", ret);
-	// 	goto out;
-	// }
-
-	// /*
-	//  * For the index 0 interrupt, allow falling back to GpioInt
-	//  * resources. While a device could have both Interrupt and GpioInt
-	//  * resources, making this fallback ambiguous, in many common cases
-	//  * the device will only expose one IRQ, and this fallback
-	//  * allows a common code path across either kind of resource.
-	//  */
-	// if (num == 0 && has_acpi_companion(&dev->dev)) {
-	// 	ret = acpi_dev_gpio_irq_get(ACPI_COMPANION(&dev->dev), num);
-	// 	/* Our callers expect -ENXIO for missing IRQs. */
-	// 	if (ret >= 0 || ret == -EPROBE_DEFER)
-	// 		goto out;
-	// }
-
-// out_not_found:
 	ret = -ENXIO;
 out:
-	// if (WARN((ret == 0), "0 is an invalid IRQ number\n"))
-	// 	return -EINVAL;
-
 	fdt_dbg("get irq id:%d\n", ret);
 	ret += GIC_SPI_IRQ_MIN;
 	return ret;
@@ -508,7 +424,7 @@ struct resource *platform_get_resource_byname(struct platform_device *dev,
 					      unsigned int type,
 					      const char *name)
 {
-	u32 i;
+	uint32_t i;
 
 	for (i = 0; i < dev->num_resources; i++) {
 		struct resource *r = &dev->resource[i];

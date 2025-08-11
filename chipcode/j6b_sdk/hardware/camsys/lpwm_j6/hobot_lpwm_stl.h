@@ -5,7 +5,6 @@
   *************************************************************/
 #ifndef HOBOT_LPWM_STL_H_
 #define HOBOT_LPWM_STL_H_
-#define LPWM_J6E
 #include <osal.h>
 #if defined __linux__
 #include <linux/regmap.h>
@@ -16,7 +15,14 @@
 #endif
 #include "vio_hw_common_api.h"
 
-#ifdef LPWM_J6E
+#define CORE_BEGIN_BIT 1u
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+#define APB_BEGIN_BIT 4u
+#else
+#define APB_BEGIN_BIT 5u
+#endif
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 #define LPWM_INUM		3u		/**< Instance number of lpwm */
 #else
 #define LPWM_INUM		4u		/**< Instance number of lpwm */
@@ -24,6 +30,7 @@
 #define LPWM_RET_OK		0
 #define LPWM_STL_SNPRINTF_MAX	256u	/**< Max size to snprintf */
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 #define LPWM_ERR_DCLS_CORE_0	168u
 #define LPWM_ERR_DCLS_CORE_1	169u
 #define LPWM_ERR_DCLS_CORE_2	170u
@@ -32,10 +39,17 @@
 #define LPWM_ERR_DCLS_APB_1		172u
 #define LPWM_ERR_DCLS_APB_2		173u
 #define LPWM_ERR_DCLS_APB_3		1u
-#ifdef LPWM_J6E
 #define LPWM_ERR_DCLS_CORE_MAX LPWM_ERR_DCLS_CORE_2
 #define LPWM_ERR_DCLS_APB_MAX  LPWM_ERR_DCLS_APB_2
 #else
+#define LPWM_ERR_DCLS_CORE_0	159u
+#define LPWM_ERR_DCLS_CORE_1	160u
+#define LPWM_ERR_DCLS_CORE_2	161u
+#define LPWM_ERR_DCLS_CORE_3	162u
+#define LPWM_ERR_DCLS_APB_0		163u
+#define LPWM_ERR_DCLS_APB_1		164u
+#define LPWM_ERR_DCLS_APB_2		165u
+#define LPWM_ERR_DCLS_APB_3		166u
 #define LPWM_ERR_DCLS_CORE_MAX LPWM_ERR_DCLS_CORE_3
 #define LPWM_ERR_DCLS_APB_MAX  LPWM_ERR_DCLS_APB_3
 #endif
@@ -91,7 +105,7 @@ enum lpwm_stl_status {
 
 enum lpwm_stl_reg_e {
 	TOP_SOFT_RST,
-#ifdef LPWM_J6E
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	IO_CFG,
 #else
 	LPWM_CLK_EN,
@@ -111,7 +125,7 @@ enum lpwm_stl_reg_field_e {
 	LPWM1_APB_SOFT_RST,
 	LPWM2_SOFT_RST,
 	LPWM2_APB_SOFT_RST,
-#ifndef LPWM_J6E
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	LPWM3_SOFT_RST,
 	LPWM3_APB_SOFT_RST,
 #endif
@@ -138,7 +152,7 @@ enum lpwm_stl_reg_field_e {
 	LPWM_DCLS_APB_STATUS,
 };
 
-#ifdef LPWM_J6E
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	/* LPWM STL regs */
 	static struct vio_reg_def cam_sub_sys_regs[]={
 		{"TOP_SOFT_RST", 			0x01C, FUSA_RW, 0x0},
@@ -160,6 +174,17 @@ static struct vio_reg_def cam_sub_sys_regs[]={
 	{"MISSIONINT_STATUS_SET",	0x32C, FUSA_WO, 0x0},
 	{"MISSIONINT_STATUS", 		0x330, FUSA_W1C, 0x0},
 };
+#endif
+#ifdef __QNX__
+extern int32_t lpwm_stl_probe(struct platform_device *pdev);
+extern int32_t lpwm_fusa_reg_init();
+extern int32_t lpwm_fusa_periodic_check_cb(void *data, struct diag_cb_info *cb_info);
+extern int32_t lpwm_stl_report_status(enum lpwm_stl_status status);
+extern int32_t lpwm_fusa_func_unregister(void);
+extern struct lpwm_fusa g_fusa[LPWM_INUM];
+extern uint32_t core_id;
+extern uint32_t apb_id;
+extern void *lpwm_kfifo_buffer;
 #endif
 
 #endif  // HOBOT_LPWM_STL_H_

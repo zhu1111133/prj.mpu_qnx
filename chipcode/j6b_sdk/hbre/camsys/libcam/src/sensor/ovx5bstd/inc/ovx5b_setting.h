@@ -5,6 +5,13 @@
 ***************************************************************************/
 #ifndef UTILITY_SENSOR_INC_OVX5BSTD_SETTING_H_
 #define UTILITY_SENSOR_INC_OVX5BSTD_SETTING_H_
+#define COMPARE_AND_ASSIGN(value, preset1, preset2)	\
+	do {		\
+		if ((value) <= (preset1))		\
+			(value) = (preset1);		\
+		else if ((value) >= (preset2))	\
+			(value) = (preset2);		\
+	} while (0)
 
 enum extra_mode_type {
 	RAW_TYPE = 0,
@@ -12,8 +19,8 @@ enum extra_mode_type {
 };
 
 enum MODE_TYPE {
-	SENSING_M24F140D10_S1T7E3,
-	SENSING_M24F140D8_S1T7E3,
+	SENSING_M24F140D10_S0T7E3R0,
+	SENSING_M24F140D4_S0T7E3R0,
 	MODE_TYPE_MAX,
 	MODE_TYPE_NUM,
 };
@@ -37,12 +44,12 @@ uint32_t max9296_init_setting[] = {
 };
 
 uint32_t ovx5b_stream_on_setting[] = {
-    0x0313, 0x02,
+    0x040b, 0x02,
 };
 
 
 uint32_t ovx5b_stream_off_setting[] = {
-    0x0313, 0x00,
+    0x040b, 0x00,
 };
 
 uint32_t ovx5b_raw_init_setting[] = {
@@ -77,9 +84,23 @@ uint32_t ovx5b_yuv_init_setting[] = {
 
 };
 
+uint32_t ovx5b_isp_bypass_setting[] = {
+// from ov, bypass x4000isp config
+	0x3000, 0x00,
+	0x3001, 0x00,
+	0x3002, 0x00,
+	0x3003, 0x18,
+	0x3004, 0x00,
+	0x3005, 0x02,
+	0x3006, 0x8c,
+	0x3007, 0xff,
+	0x80bc, 0x01,
+};
+
+
 uint32_t ovx5b_strobe_setting[] = {
 // strobe
-	0x3b20, 0xff,
+	// 0x3b20, 0xff,
 	0x3a9f, 0x08,
 	0x3aa0, 0x00,
 	0x3aa1, 0x00,

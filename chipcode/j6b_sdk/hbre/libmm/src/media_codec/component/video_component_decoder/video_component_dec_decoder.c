@@ -64,6 +64,7 @@ typedef struct {
 #define USERDATA_QUEUE_DEPTH   6
 typedef struct {
 	Int32 instIdx;
+	ComponentImpl *component;
 	VideoDecConfig videoDecConfig;
 	DecOpenParam decOpenParam;
 	DecParam decParam;
@@ -108,6 +109,9 @@ typedef struct {
 	Uint32 firmwareSize;
 	char * fwPath;
 	MapDec mapDec[MAXMAPENCNUM];
+#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
+	BOOL wait_cmd_intr_long;
+#endif
 } VideoDecDecoderCtx;
 
 static BOOL getDecUserData(ComponentImpl *com,
@@ -140,8 +144,8 @@ static BOOL registerFrameBuffers(ComponentImpl * com)
 	ctx->fbSize = pFrame[0].size;
 	framebufStride = paramFb->stride;
 
-	VLOG(TRACE, "%s%02d Component %s needs COMPRESSED: %d, LINEAR: %d\n",
-		FILE_TAG, ctx->instIdx, com->name,
+	VLOG(TRACE, "%s[core%02d]%02d Component %s needs COMPRESSED: %d, LINEAR: %d\n",
+		FILE_TAG, com->coreIdx, com->instIdx, com->name,
 		paramFb->nonLinearNum, paramFb->linearNum);
 
 	if ((ctx->attr.productId == (uint32_t)PRODUCT_ID_521) &&
@@ -178,8 +182,8 @@ static BOOL registerFrameBuffers(ComponentImpl * com)
 		(void *)&lsnpRegisterFb);
 
 	if (result != RETCODE_SUCCESS) {
-		VLOG(ERR, "%s%02d <%s:%d> Fail to VPU_DecRegisterFrameBufferEx(%d)\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, result);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to VPU_DecRegisterFrameBufferEx(%d)\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, result);
 		if (ctx->productId == PRODUCT_ID_521) {
 			ChekcAndPrintDebugInfo(ctx->handle, FALSE, result);
 		}
@@ -238,7 +242,7 @@ static BOOL sequenceChange(ComponentImpl * com, DecOutputInfo * outputInfo)
 			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 			DecOutputInfo* pDecOutInfo = (DecOutputInfo*)osal_malloc(sizeof(DecOutputInfo)*MAX_GDI_IDX);
 			if (pDecOutInfo == NULL) {
-				VLOG(ERR, "%s%02d Fail to allocate output info.\n", FILE_TAG, ctx->instIdx);
+				VLOG(ERR, "%s[core%02d]%02d Fail to allocate output info.\n", FILE_TAG, com->coreIdx, com->instIdx);
 				return FALSE;
 			}
 			VPU_DecFrameBufferFlush(ctx->handle, pDecOutInfo, &retNum);
@@ -268,8 +272,8 @@ static BOOL sequenceChange(ComponentImpl * com, DecOutputInfo * outputInfo)
 					}
 					tmp.pDecOutInfo.sequenceChanged = (int32_t)sequenceChangeFlag;
 					Queue_Enqueue(ctx->displayQ, (void*)&tmp);
-					VLOG(INFO, "%s%02d PUSH SEQ[%02d] LINEAR(%02d) COMPRESSED(%02d) "
-						"fbdispFlag=0x%x\n", FILE_TAG, ctx->instIdx,
+					VLOG(INFO, "%s[core%02d]%02d PUSH SEQ[%02d] LINEAR(%02d) COMPRESSED(%02d) "
+						"fbdispFlag=0x%x\n", FILE_TAG, com->coreIdx, com->instIdx,
 						pDecOutInfo[info_index].sequenceNo, pDecOutInfo[info_index].indexFrameDisplay,
 						pDecOutInfo[info_index].indexFrameDisplayForTiled,
 						fbDispFlag);
@@ -278,9 +282,9 @@ static BOOL sequenceChange(ComponentImpl * com, DecOutputInfo * outputInfo)
 			osal_free(pDecOutInfo);
 		}
 		if (FALSE == intReschanged) {
-			VLOG(INFO, "%s%02d ----- SEQUENCE CHANGED -----\n", FILE_TAG, ctx->instIdx);
+			VLOG(INFO, "%s[core%02d]%02d ----- SEQUENCE CHANGED -----\n", FILE_TAG, com->coreIdx, com->instIdx);
 		} else {
-			VLOG(INFO, "%s%02d ----- INTER RESOLUTION CHANGED -----\n", FILE_TAG, ctx->instIdx);
+			VLOG(INFO, "%s[core%02d]%02d ----- INTER RESOLUTION CHANGED -----\n", FILE_TAG, com->coreIdx, com->instIdx);
 			decReallocFB.indexInterFrameDecoded = outputInfo->indexInterFrameDecoded;
 			decReallocFB.width = (Uint32)initialInfo.picWidth;
 			decReallocFB.height = (Uint32)initialInfo.picHeight;
@@ -288,15 +292,15 @@ static BOOL sequenceChange(ComponentImpl * com, DecOutputInfo * outputInfo)
 		// Get current(changed) sequence information.
 		// Flush all remaining framebuffers of previous sequence.
 
-		VLOG(INFO, "%s%02d sequenceChanged : %x\n", FILE_TAG, ctx->instIdx,
+		VLOG(INFO, "%s[core%02d]%02d sequenceChanged : %x\n", FILE_TAG, com->coreIdx, com->instIdx,
 			sequenceChangeFlag);
-		VLOG(INFO, "%s%02d SEQUENCE NO     : %d\n", FILE_TAG, ctx->instIdx,
+		VLOG(INFO, "%s[core%02d]%02d SEQUENCE NO     : %d\n", FILE_TAG, com->coreIdx, com->instIdx,
 			initialInfo.sequenceNo);
-		VLOG(INFO, "%s%02d DPB COUNT       : %d\n", FILE_TAG, ctx->instIdx,
+		VLOG(INFO, "%s[core%02d]%02d DPB COUNT       : %d\n", FILE_TAG, com->coreIdx, com->instIdx,
 			initialInfo.minFrameBufferCount);
-		VLOG(INFO, "%s%02d BITDEPTH        : LUMA(%d), CHROMA(%d)\n", FILE_TAG, ctx->instIdx,
+		VLOG(INFO, "%s[core%02d]%02d BITDEPTH        : LUMA(%d), CHROMA(%d)\n", FILE_TAG, com->coreIdx, com->instIdx,
 			initialInfo.lumaBitdepth, initialInfo.chromaBitdepth);
-		VLOG(INFO, "%s%02d SIZE            : WIDTH(%d), HEIGHT(%d)\n", FILE_TAG, ctx->instIdx,
+		VLOG(INFO, "%s[core%02d]%02d SIZE            : WIDTH(%d), HEIGHT(%d)\n", FILE_TAG, com->coreIdx, com->instIdx,
 			initialInfo.picWidth, initialInfo.picHeight);
 
 		if (FALSE == intReschanged) {
@@ -329,7 +333,7 @@ static BOOL sequenceChange(ComponentImpl * com, DecOutputInfo * outputInfo)
 				(void*)&decReallocFB);
 		}
 
-		VLOG(INFO, "%s%02d ----------------------------\n", FILE_TAG, ctx->instIdx);
+		VLOG(INFO, "%s[core%02d]%02d ----------------------------\n", FILE_TAG, com->coreIdx, com->instIdx);
 	}
 
 	return TRUE;
@@ -399,14 +403,14 @@ static void clearDpb(ComponentImpl * com, BOOL backupDpb)
 			flushedFbs |= (Uint32)outputInfo.indexFrameDisplay;
 			VPU_DecClrDispFlag(ctx->handle,
 				outputInfo.indexFrameDisplay);
-			VLOG(INFO, "%s%02d <%s:%d> FLUSH DPB INDEX: %d\n", FILE_TAG,
-				ctx->instIdx, __FUNCTION__, __LINE__, outputInfo.indexFrameDisplay);
+			VLOG(INFO, "%s[core%02d]%02d <%s:%d> FLUSH DPB INDEX: %d\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, outputInfo.indexFrameDisplay);
 		}
 		osal_msleep(1);
 	}
 
-	VLOG(INFO, "%s%02d ========== FLUSH FRAMEBUFFER & CMDs ========== \n",
-		FILE_TAG, ctx->instIdx);
+	VLOG(INFO, "%s[core%02d]%02d ========== FLUSH FRAMEBUFFER & CMDs ========== \n",
+		FILE_TAG, com->coreIdx, com->instIdx);
 	timeoutCount = 0;
 	while (VPU_DecFrameBufferFlush(ctx->handle, NULL, NULL) ==
 		RETCODE_VPU_STILL_RUNNING) {
@@ -424,8 +428,8 @@ static void clearDpb(ComponentImpl * com, BOOL backupDpb)
 
 		if (timeoutCount >= flushTimeout) {
 			VLOG(ERR,
-				"%s%02d NO RESPONSE FROM VPU_DecFrameBufferFlush()\n",
-				FILE_TAG, ctx->instIdx);
+				"%s[core%02d]%02d NO RESPONSE FROM VPU_DecFrameBufferFlush()\n",
+				FILE_TAG, com->coreIdx, com->instIdx);
 			return;
 		}
 		timeoutCount++;
@@ -434,13 +438,14 @@ static void clearDpb(ComponentImpl * com, BOOL backupDpb)
 
 	VPU_DecGetOutputInfo(ctx->handle, &outputInfo);
 	VPU_DecGiveCommand(ctx->handle, DEC_GET_QUEUE_STATUS, &cqInfo);
-	VLOG(INFO, "%s%02d <%s:%d> REPORT_QUEUE(%d), INSTANCE_QUEUE(%d)\n", FILE_TAG,
-		ctx->instIdx, __FUNCTION__, __LINE__, cqInfo.reportQueueCount, cqInfo.instanceQueueCount);
+	VLOG(INFO, "%s[core%02d]%02d <%s:%d> REPORT_QUEUE(%d), INSTANCE_QUEUE(%d)\n",
+		FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__,
+		cqInfo.reportQueueCount, cqInfo.instanceQueueCount);
 
 	if (TRUE == backupDpb) {
 		for (idx = 0; idx < 32U; idx++) {
 			if (flushedFbs & ((uint32_t)1 << idx)) {
-				VLOG(INFO, "%s%02d SET DISPLAY FLAG : %d\n", FILE_TAG, ctx->instIdx, idx);
+				VLOG(INFO, "%s[core%02d]%02d SET DISPLAY FLAG : %d\n", FILE_TAG, com->coreIdx, com->instIdx, idx);
 				VPU_DecGiveCommand(ctx->handle,
 					DEC_SET_DISPLAY_FLAG, (void *)&idx);
 			}
@@ -465,8 +470,8 @@ static void clearCpb(ComponentImpl * com)
 		VPU_DecGetBitstreamBuffer(ctx->handle, &curRdPtr, &curWrPtr,
 			NULL);
 		VPU_DecSetRdPtr(ctx->handle, curWrPtr, 1);
-		VLOG(INFO, "%s%02d CLEAR CPB(RD_PTR: %016llx, WR_PTR: %016llx)\n",
-			FILE_TAG, ctx->instIdx, curRdPtr, curWrPtr);
+		VLOG(INFO, "%s[core%02d]%02d CLEAR CPB(RD_PTR: %016llx, WR_PTR: %016llx)\n",
+			FILE_TAG, com->coreIdx, com->instIdx, curRdPtr, curWrPtr);
 	}
 }
 
@@ -514,6 +519,12 @@ static VideoDecIntStatus handlingInterruptFlag(ComponentImpl * com)
 	if (ctx->startTimeout == 0ULL) {
 		ctx->startTimeout = osal_gettime();
 	}
+#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
+	if (ctx->wait_cmd_intr_long == TRUE) {
+		ctx->wait_cmd_intr_long = FALSE;
+		interruptWaitTime = VPU_WAIT_TIME_OUT_LONG;
+	}
+#endif
 	do {
 		interruptFlag = (Uint32)VPU_WaitInterruptEx(handle, (Int32)interruptWaitTime);
 		if (INTERRUPT_TIMEOUT_VALUE == interruptFlag) {
@@ -521,19 +532,25 @@ static VideoDecIntStatus handlingInterruptFlag(ComponentImpl * com)
 			if ((0U < interruptTimeout) &&
 				((currentTimeout - ctx->startTimeout) >
 				interruptTimeout)) {
-				VLOG(ERR, "%s%02d INSNTANCE #%d INTERRUPT TIMEOUT.\n",
-					FILE_TAG, ctx->instIdx, handle->instIndex);
-				VLOG(ERR, "%s%02d <%s:%d> startTimeout(%llu) currentTime(%llu) diff(%llu)\n",
-					FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, ctx->startTimeout,
+				VLOG(ERR, "%s[core%02d]%02d INSNTANCE #%d INTERRUPT TIMEOUT.\n",
+					FILE_TAG, com->coreIdx, com->instIdx, handle->instIndex);
+				VLOG(ERR, "%s[core%02d]%02d <%s:%d> startTimeout(%llu) currentTime(%llu) diff(%llu)\n",
+					FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, ctx->startTimeout,
 					currentTimeout, (currentTimeout - ctx->startTimeout));
-				VLOG(ERR, "%s%02d Status: curIn=%d, curOut=%d, totalIn=%d, totalOut=%d.\n",
-					FILE_TAG, ctx->instIdx, taskCtx->status.cur_input_buf_cnt,
+				VLOG(ERR, "%s[core%02d]%02d Status: curIn=%d, curOut=%d, totalIn=%d, totalOut=%d.\n",
+					FILE_TAG, com->coreIdx, com->instIdx, taskCtx->status.cur_input_buf_cnt,
 					taskCtx->status.cur_output_buf_cnt,
 					taskCtx->status.total_input_buf_cnt,
 					taskCtx->status.total_output_buf_cnt);
 				status = VIDEO_DEC_INT_STATUS_TIMEOUT;
 				break;
 			}
+#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
+			if (interruptWaitTime == VPU_WAIT_TIME_OUT_LONG) {
+				VLOG(WARN, "%s[core%02d]%02d Timeout to wait intr flag long(%dms).\n",
+						FILE_TAG, com->coreIdx, com->instIdx, interruptWaitTime);
+			}
+#endif
 			interruptFlag = 0;
 		}
 
@@ -564,8 +581,8 @@ static VideoDecIntStatus handlingInterruptFlag(ComponentImpl * com)
 					break;
 				}
 			} else {
-				VLOG(ERR, "%s%02d <%s:%d> Invalid product ID %d\n",
-					FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, ctx->productId);
+				VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid product ID %d\n",
+					FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, ctx->productId);
 				status = VIDEO_DEC_INT_STATUS_NONE;
 			}
 		}
@@ -609,7 +626,7 @@ static BOOL doReset(ComponentImpl * com)
 		return TRUE;
 #endif /* SUPPORT_GDB */
 
-	VLOG(INFO, "%s%02d ========== %s ==========\n", FILE_TAG, ctx->instIdx, __FUNCTION__);
+	VLOG(INFO, "%s[core%02d]%02d ========== %s ==========\n", FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__);
 
 	ComponentSetParameter(com, com->srcPort.connectedComponent,
 		SET_PARAM_COM_PAUSE, (void *)&pause_flag);
@@ -623,14 +640,14 @@ static BOOL doReset(ComponentImpl * com)
 	while (RETCODE_SUCCESS == VPU_DecGetOutputInfo(ctx->handle, &outputInfo)) {
 		if (0 <= outputInfo.indexFrameDisplay) {
 			VPU_DecClrDispFlag(ctx->handle, outputInfo.indexFrameDisplay);
-			VLOG(INFO, "%s%02d <%s:%d> FLUSH DPB INDEX: %d\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__,
+			VLOG(INFO, "%s[core%02d]%02d <%s:%d> FLUSH DPB INDEX: %d\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__,
 				outputInfo.indexFrameDisplay);
 		}
 		osal_msleep(1);
 	}
 
-	VLOG(INFO, "%s%02d > Reset VPU\n", FILE_TAG, ctx->instIdx);
+	VLOG(INFO, "%s[core%02d]%02d > Reset VPU\n", FILE_TAG, com->coreIdx, com->instIdx);
 	if (0ULL == ctx->startTimeout) {
 		ctx->startTimeout = osal_gettime();
 	}
@@ -640,15 +657,15 @@ static BOOL doReset(ComponentImpl * com)
 	if (RETCODE_SUCCESS != ret) {
 		if (RETCODE_VPU_STILL_RUNNING == ret) {
 			if ((currentTimeout - ctx->startTimeout) > timeout) {
-				VLOG(ERR, "%s%02d \n INSNTANCE #%d VPU SWRest TIMEOUT.\n", FILE_TAG,
-					ctx->instIdx, ctx->handle->instIndex);
+				VLOG(ERR, "%s[core%02d]%02d \n INSNTANCE #%d VPU SWRest TIMEOUT.\n",
+					FILE_TAG, com->coreIdx, com->instIdx, ctx->handle->instIndex);
 				return FALSE;
 			}
 			return TRUE;
 		}
 
-		VLOG(ERR, "%s%02d <%s:%d> Fail to VPU_SWReset() ret(%d)\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, ret);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to VPU_SWReset() ret(%d)\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, ret);
 		return FALSE;
 	}
 
@@ -658,11 +675,11 @@ static BOOL doReset(ComponentImpl * com)
 		VPU_DecSetRdPtr(ctx->handle, curWrPtr, 1);
 	}
 
-	VLOG(INFO, "%s%02d ========== %s ==========\n", FILE_TAG, ctx->instIdx, __FUNCTION__);
+	VLOG(INFO, "%s[core%02d]%02d ========== %s ==========\n", FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__);
 
 	ComponentNotifyListeners(com, COMPONENT_EVENT_DEC_RESET_DONE, NULL);
 
-	VLOG(INFO, "%s%02d > FLUSH INPUT PORT\n", FILE_TAG, ctx->instIdx);
+	VLOG(INFO, "%s[core%02d]%02d > FLUSH INPUT PORT\n", FILE_TAG, com->coreIdx, com->instIdx);
 	ComponentPortFlush(com);
 
 	pause_flag = FALSE;
@@ -674,8 +691,8 @@ static BOOL doReset(ComponentImpl * com)
 	ctx->autoErrorRecovery.enable = TRUE;
 	ctx->autoErrorRecovery.skipCmd = (Uint32)ctx->decParam.skipframeMode;
 	ctx->decParam.skipframeMode = WAVE_SKIPMODE_NON_IRAP;
-	VLOG(INFO, "%s%02d ========== %s Finished==========\n",
-		FILE_TAG, ctx->instIdx, __FUNCTION__);
+	VLOG(INFO, "%s[core%02d]%02d ========== %s Finished==========\n",
+		FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__);
 
 	return TRUE;
 }
@@ -723,16 +740,17 @@ static Int32 getAvaliableMapDecIdx(VideoDecDecoderCtx *ctx, Uint32 *idx)
 static void unmapInPhysAddr(VideoDecDecoderCtx *ctx, MapDec *mapCtx)
 {
 	hb_vpu_ion_phys_map_t *map = NULL;
-	Int32 coreIdx = ctx->handle->coreIdx;
-	Int32 instIdx = ctx->handle->instIndex;
+	ComponentImpl *com = ctx->component;
+	Int32 coreIdx = com->coreIdx;
+	Int32 instIdx = com->instIdx;
 	if (mapCtx == NULL || mapCtx->hasMap == FALSE) {
 		return ;
 	}
 
 	map = &mapCtx->addr;
 	if ((int32_t)Vpu_UnmapIONPhys((uint32_t)coreIdx, map) < 0) {
-		VLOG(ERR, "%s%02d Fail to unmap phys=0x%llx, iova=0x%llx, size=%d.\n",
-			FILE_TAG, instIdx, map->phys_addr, map->iova, map->size);
+		VLOG(ERR, "%s[core%02d]%02d Fail to unmap phys=0x%llx, iova=0x%llx, size=%d.\n",
+			FILE_TAG, coreIdx, instIdx, map->phys_addr, map->iova, map->size);
 	}
 	osal_memset(map, 0, sizeof(*map));
 	mapCtx->hasMap = FALSE;
@@ -741,15 +759,16 @@ static void unmapInPhysAddr(VideoDecDecoderCtx *ctx, MapDec *mapCtx)
 static void mapInPhysAddrUnref(VideoDecDecoderCtx *ctx, PortContainerES *in)
 {
 	Uint32 idx = 0;
+	ComponentImpl *com = ctx->component;
 	if (findMapDecIdx(ctx, in, &idx) == 0) {
 		if (ctx->mapDec[idx].addr.iova != 0ULL) {
 			ctx->mapDec[idx].refCnt--;
-			// VLOG(TRACE, "%s%02d <%s:%d> Unref map idx %d, ref_cnt=%d.\n",
-			// 	FILE_TAG, ctx->handle->instIndex, __FUNCTION__, __LINE__, idx, ctx->mapDec[idx].refCnt);
+			// VLOG(TRACE, "%s[core%02d]%02d <%s:%d> Unref map idx %d, ref_cnt=%d.\n",
+			// 	FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, idx, ctx->mapDec[idx].refCnt);
 		}
 	} else {
-		VLOG(TRACE, "%s%02d <%s:%d> Warning: findMapDecIdx phys=0x%llx fail.\n",
-				FILE_TAG, ctx->handle->instIndex, __FUNCTION__, __LINE__, in->buf.phys_addr);
+		VLOG(TRACE, "%s[core%02d]%02d <%s:%d> Warning: findMapDecIdx phys=0x%llx fail.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, in->buf.phys_addr);
 	}
 }
 
@@ -757,11 +776,13 @@ static void mapInPhysAddrUnref(VideoDecDecoderCtx *ctx, PortContainerES *in)
 static BOOL mapInPhysAddr(VideoDecDecoderCtx * ctx, PortContainerES * in) {
 	Uint32 idx = 0U;
  	hb_vpu_ion_phys_map_t map = {0, };
-	Int32 coreIdx = ctx->handle->coreIdx;
-	Int32 instIdx = ctx->handle->instIndex;
+	ComponentImpl *com = ctx->component;
+	Int32 coreIdx = com->coreIdx;
+	Int32 instIdx = com->instIdx;
 	if ((findMapDecIdx(ctx, in, &idx) != 0) &&
 		(getAvaliableMapDecIdx(ctx, &idx) != 0)) {
-		VLOG(ERR, "%s%02d <%s:%d> Get map idx fail.\n", FILE_TAG, instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Get map idx fail.\n",
+			FILE_TAG, coreIdx, instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -773,8 +794,8 @@ static BOOL mapInPhysAddr(VideoDecDecoderCtx * ctx, PortContainerES * in) {
 			map.phys_addr = in->buf.phys_addr;
 			map.size = in->buf.size;
 			if (Vpu_MapIONPhys((uint32_t)coreIdx, instIdx, &map) != RETCODE_SUCCESS) {
-				VLOG(ERR, "%s%02d Fail to map phys=0x%llx, size=%d.\n",
-					FILE_TAG, instIdx, map.phys_addr, map.size);
+				VLOG(ERR, "%s[core%02d]%02d Fail to map phys=0x%llx, size=%d.\n",
+					FILE_TAG, coreIdx, instIdx, map.phys_addr, map.size);
 				return FALSE;
 			}
 			in->buf.iova = map.iova;
@@ -796,8 +817,8 @@ static BOOL mapInPhysAddr(VideoDecDecoderCtx * ctx, PortContainerES * in) {
 		map.iova = in->buf.iova;
 		map.size = in->buf.size;
 		if ((int32_t)Vpu_UnmapIONPhys((uint32_t)coreIdx, &map) < 0) {
-			VLOG(ERR, "%s%02d Fail to unmap phys=0x%llx, iova=0x%llx, size=%d.\n",
-				FILE_TAG, instIdx, map.phys_addr, map.iova, map.size);
+			VLOG(ERR, "%s[core%02d]%02d Fail to unmap phys=0x%llx, iova=0x%llx, size=%d.\n",
+				FILE_TAG, coreIdx, instIdx, map.phys_addr, map.iova, map.size);
 		}
 		in->buf.iova = 0;
 	}
@@ -868,8 +889,8 @@ static void prepareUserdataBuf(ComponentImpl *com)
 		Queue_Enqueue(ctx->userDataUsingQ, p_userData);
 	} else {
 		//coverity[misra_c_2012_rule_13_2_violation:SUPPRESS], ## violation reason SYSSW_V_13.2_01
-		VLOG(INFO, "%s%02d <%s:%d> Warning: Empty Input Queue. In(%d), Using(%d).\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__,
+		VLOG(INFO, "%s[core%02d]%02d <%s:%d> Warning: Empty Input Queue. In(%d), Using(%d).\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__,
 			Queue_Get_Cnt(ctx->userDataInputQ), Queue_Get_Cnt(ctx->userDataUsingQ));
 	}
 }
@@ -884,8 +905,8 @@ static void reclaimUserdataBuf(ComponentImpl *com)
 		Queue_Enqueue(ctx->userDataInputQ, p_userData);
 	} else {
 		//coverity[misra_c_2012_rule_13_2_violation:SUPPRESS], ## violation reason SYSSW_V_13.2_01
-		VLOG(INFO, "%s%02d <%s:%d> Warning: Empty Using Queue. In(%d), Using(%d).\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__,
+		VLOG(INFO, "%s[core%02d]%02d <%s:%d> Warning: Empty Using Queue. In(%d), Using(%d).\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__,
 			Queue_Get_Cnt(ctx->userDataInputQ), Queue_Get_Cnt(ctx->userDataUsingQ));
 	}
 }
@@ -904,8 +925,8 @@ static void processUserdata(ComponentImpl * com, PortContainerES * in,
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	VideoDecUserDataCtx *userDataCtx = Queue_Dequeue(ctx->userDataUsingQ);
 	if (userDataCtx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Fail to dequeue userDataUsingQ.\n",
-			FILE_TAG, taskCtx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to dequeue userDataUsingQ.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return ;
 	}
 
@@ -922,8 +943,8 @@ static void processUserdata(ComponentImpl * com, PortContainerES * in,
 			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 			ret = pthread_mutex_trylock(taskCtx->mutexLock);
 			if ((ret == 0) || (com->terminate == TRUE) || (com->portFlush == TRUE)) {
-				VLOG(TRACE, "%s%02d <%s:%d> Enqueue userdata(size=%d) to userdataQ.\n",
-					FILE_TAG, taskCtx->instIdx, __FUNCTION__, __LINE__, userdata.size);
+				VLOG(TRACE, "%s[core%02d]%02d <%s:%d> Enqueue userdata(size=%d) to userdataQ.\n",
+					FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, userdata.size);
 				Queue_Enqueue_With_Dequeue_Lock(ctx->userdataQ, &userdata, &dqUserdata);
 				if ((dqUserdata.virt_addr != NULL) && (dqUserdata.size != 0U)) {
 					freeDecUserData(com, &dqUserdata);
@@ -964,8 +985,8 @@ static BOOL decodeVideo(ComponentImpl * com, PortContainerES * in,
 	VideoDecUserDataCtx* p_userData = NULL;
 
 	if (taskCtx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL taskCtx.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL taskCtx.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		com->terminate = TRUE;
 		return FALSE;
 	}
@@ -1058,8 +1079,8 @@ static BOOL decodeVideo(ComponentImpl * com, PortContainerES * in,
 					ctx->esMap[0].size = in->size;
 					ctx->esMap[0].pts = in->pts;
 				} else {
-					VLOG(INFO, "%s%02d Invalid src bs index(%d). Should be "
-						"[%d, %d)\n", FILE_TAG, ctx->instIdx,
+					VLOG(INFO, "%s[core%02d]%02d Invalid src bs index(%d). Should be "
+						"[%d, %d)\n", FILE_TAG, com->coreIdx, com->instIdx,
 						in->srcBsIndex, 0, ctx->bsBufNum);
 				}
 			}
@@ -1069,7 +1090,19 @@ static BOOL decodeVideo(ComponentImpl * com, PortContainerES * in,
 			if (ctx->videoDecConfig.enableUserData != 0U) {
 				prepareUserdataBuf(com);
 			}
-		} else if (result == RETCODE_QUEUEING_FAILURE) {
+		}
+#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
+		else if (result == RETCODE_CMD_IN_PROCESS) {
+			/*
+				Some DEC_PIC commands of instance already queued,
+				Don't need queue next command, Wait the interrupt firstly.
+			*/
+			ctx->wait_cmd_intr_long = TRUE;
+		}
+		else if ((result == RETCODE_QUEUEING_FAILURE) || (result == RETCODE_CMD_QUEUE_NOT_READY)) {
+#else
+		else if (result == RETCODE_QUEUEING_FAILURE) {
+#endif
 			// Just retry
 			if (in != NULL) {
 				if (bsMode == BS_MODE_PIC_END) {
@@ -1079,10 +1112,12 @@ static BOOL decodeVideo(ComponentImpl * com, PortContainerES * in,
 							TRUE : FALSE;
 				}
 			}
-		} else if (result == RETCODE_VPU_RESPONSE_TIMEOUT) {
+		}
+
+		else if (result == RETCODE_VPU_RESPONSE_TIMEOUT) {
 			VLOG(INFO,
-				"%s%02d <%s:%d> Fail to VPU_DecStartOneFrame() ret(%d)\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, result);
+				"%s[core%02d]%02d <%s:%d> Fail to VPU_DecStartOneFrame() ret(%d)\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, result);
 			//MCErrorSet(MC_ERROR_HANGUP);
 			CheckAndPrintDebugInfo2(ctx->handle, FALSE, result);
 			HandleDecoderError(ctx->handle, ctx->numDecoded, NULL);
@@ -1090,8 +1125,8 @@ static BOOL decodeVideo(ComponentImpl * com, PortContainerES * in,
 			return FALSE;
 		} else {
 			VLOG(ERR,
-				"%s%02d VPU_DecStartOneFrame failed Error code is 0x%x \n",
-				FILE_TAG, ctx->instIdx, result);
+				"%s[core%02d]%02d VPU_DecStartOneFrame failed Error code is 0x%x \n",
+				FILE_TAG, com->coreIdx, com->instIdx, result);
 			ChekcAndPrintDebugInfo(ctx->handle, FALSE, result);
 			ctx->stateDoing = FALSE;
 			return FALSE;
@@ -1119,15 +1154,16 @@ static BOOL decodeVideo(ComponentImpl * com, PortContainerES * in,
 		}
 		if (ctx->productId == PRODUCT_ID_420) {
 			PrintVpuStatus((Uint32)ctx->handle->coreIdx, (uint32_t)ctx->productId);
-			VLOG(WARN, "%s%02d VPU interrupt wait timeout\n", FILE_TAG, ctx->instIdx);
+			VLOG(WARN, "%s[core%02d]%02d VPU interrupt wait timeout\n", FILE_TAG, com->coreIdx, com->instIdx);
 			VPU_SWReset((Uint32)ctx->handle->coreIdx, SW_RESET_SAFETY, ctx->handle);
 		}
 		return (TRUE == ctx->videoDecConfig.ignoreHangup) ? TRUE : FALSE;
 	case VIDEO_DEC_INT_STATUS_EMPTY:
-		VLOG(INFO, "%s%02d VPU needs more stream.\n", FILE_TAG, ctx->instIdx);
+		VLOG(INFO, "%s[core%02d]%02d VPU needs more stream.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		if (bsMode == BS_MODE_INTERRUPT) {
 			ctx->emptyInterrupt = TRUE;
 		}
+		do {} while (0);  /* fallthrough */
 	case VIDEO_DEC_INT_STATUS_NONE:
 		if ((ctx->productId == PRODUCT_ID_420) && (in != NULL) &&
 			(bsMode == BS_MODE_PIC_END)) {
@@ -1164,7 +1200,7 @@ static BOOL decodeVideo(ComponentImpl * com, PortContainerES * in,
 	}
 	if (result != RETCODE_SUCCESS) {
 		/* ERROR */
-		VLOG(ERR, "%s%02d Fail to decode error %d\n", FILE_TAG, ctx->instIdx, result);
+		VLOG(ERR, "%s[core%02d]%02d Fail to decode error %d\n", FILE_TAG, com->coreIdx, com->instIdx, result);
 		if (ctx->productId == PRODUCT_ID_521) {
 			ChekcAndPrintDebugInfo(ctx->handle, FALSE, result);
 		}
@@ -1342,7 +1378,7 @@ static BOOL getDecUserData(ComponentImpl *com,
 	ctx = (VideoDecDecoderCtx *)com->context;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	if ((userDataCtx->userDataPtr == NULL) || (userDataCtx->userDataPtr->virt_addr == 0ULL) || (data == NULL)) {
-		VLOG(ERR, "%s%02d %s invalid param\n", FILE_TAG, ctx->instIdx, __FUNCTION__);
+		VLOG(ERR, "%s[core%02d]%02d %s invalid param\n", FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__);
 		return FALSE;
 	}
 
@@ -1352,18 +1388,18 @@ static BOOL getDecUserData(ComponentImpl *com,
 	if ((ctx->decOpenParam.bitstreamFormat == STD_AVC) &&
 				(userDataCtx->userDataHeader & (1UL << H264_USERDATA_FLAG_UNREGISTERED))) {
 		item = &pEntry[H264_USERDATA_FLAG_UNREGISTERED];
-		VLOG(TRACE, "%s%02d found [AVC::SEI::USER_DATA_UNREGISTERED]\n", FILE_TAG, ctx->instIdx);
+		VLOG(TRACE, "%s[core%02d]%02d found [AVC::SEI::USER_DATA_UNREGISTERED]\n", FILE_TAG, com->coreIdx, com->instIdx);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	} else if ((ctx->decOpenParam.bitstreamFormat == STD_HEVC) &&
 			   (userDataCtx->userDataHeader & (1UL << H265_USERDATA_FLAG_UNREGISTERED_PRE))) {
 		item = &pEntry[H265_USERDATA_FLAG_UNREGISTERED_PRE];
-		VLOG(TRACE, "%s%02d found [H265::SEI::USER_DATA_UNREGISTERED (PREFIX)]\n", FILE_TAG, ctx->instIdx);
+		VLOG(TRACE, "%s[core%02d]%02d found [H265::SEI::USER_DATA_UNREGISTERED (PREFIX)]\n", FILE_TAG, com->coreIdx, com->instIdx);
 	} else {
 		// Not USER_DATA_UNREGISTERED, Skip.
 		return FALSE;
 	}
-	VLOG(TRACE, "%s%02d <%s:%d> Status(flag=0x%x, decodedPOC=%d, iova=0x%llx), report=0x%llx\n",
-		FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__,
+	VLOG(TRACE, "%s[core%02d]%02d <%s:%d> Status(flag=0x%x, decodedPOC=%d, iova=0x%llx), report=0x%llx\n",
+		FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__,
 		userDataCtx->userDataHeader, userDataCtx->userDataPocIdx,
 		userDataCtx->userDataPtr->iova, userDataCtx->userDataBufAddr);
 
@@ -1372,7 +1408,7 @@ static BOOL getDecUserData(ComponentImpl *com,
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 		data->virt_addr = osal_malloc(item->size);
 		if (data->virt_addr == NULL) {
-			VLOG(ERR, "%s%02d Fail to allocate user data memory.\n", FILE_TAG, ctx->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d Fail to allocate user data memory.\n", FILE_TAG, com->coreIdx, com->instIdx);
 			data->user_data_valid = FALSE;
 			return FALSE;
 		}
@@ -1395,8 +1431,8 @@ static BOOL freeDecUserData(ComponentImpl *com,
 				mc_user_data_buffer_t *data)
 {
 	if (data == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 	if ((data->size != 0U) && (data->virt_addr != NULL)) {
@@ -1405,8 +1441,8 @@ static BOOL freeDecUserData(ComponentImpl *com,
 		return TRUE;
 	}
 
-	VLOG(ERR, "%s%02d <%s:%d> Invalid data size %d or virt addr %p.\n",
-		FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, data->size, data->virt_addr);
+	VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid data size %d or virt addr %p.\n",
+		FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, data->size, data->virt_addr);
 	return FALSE;
 }
 
@@ -1430,14 +1466,14 @@ static CNMComponentParamRet VideoDecGetParamDecoder(ComponentImpl * from,
 	mc_user_data_buffer_t *userDataBuf;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
 	if (data == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
@@ -1506,8 +1542,8 @@ static CNMComponentParamRet VideoDecGetParamDecoder(ComponentImpl * from,
 			fbNum->linearNum    = (ctx->decOpenParam.wtlEnable != 0) ? 1U : 0U;
 			fbNum->nonLinearNum = 1;
 		}
-		VLOG(INFO, "%s%02d Decoder needs linearNum=%d, nonLinearNum=%d, frameBufDelay=%d\n",
-			FILE_TAG, ctx->instIdx, fbNum->linearNum, fbNum->nonLinearNum,
+		VLOG(INFO, "%s[core%02d]%02d Decoder needs linearNum=%d, nonLinearNum=%d, frameBufDelay=%d\n",
+			FILE_TAG, com->coreIdx, com->instIdx, fbNum->linearNum, fbNum->nonLinearNum,
 			ctx->initialInfo.frameBufDelay);
 		break;
 	case GET_PARAM_DEC_BITSTREAM_BUF_POS:
@@ -1562,7 +1598,7 @@ static CNMComponentParamRet VideoDecGetParamDecoder(ComponentImpl * from,
 		result = freeDecUserData(com, userDataBuf);
 		break;
 	default:
-		VLOG(INFO, "%s%02d CommandType not support:%d\n", FILE_TAG, ctx->instIdx, commandType);
+		VLOG(INFO, "%s[core%02d]%02d CommandType not support:%d\n", FILE_TAG, com->coreIdx, com->instIdx, commandType);
 		result = FALSE;
 		break;
 	}
@@ -1583,14 +1619,14 @@ static CNMComponentParamRet VideoDecSetParamDecoder(ComponentImpl * from,
 	ParamDecTargetTid *tid = NULL;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return CNM_COMPONENT_PARAM_NOT_READY;
 	}
 
 	if (data == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
@@ -1637,7 +1673,7 @@ static CNMComponentParamRet VideoDecSetParamDecoder(ComponentImpl * from,
 		clearDpb(com, TRUE);
 		break;
 	default:
-		VLOG(INFO, "%s%02d CommandType not support:%d\n", FILE_TAG, ctx->instIdx, commandType);
+		VLOG(INFO, "%s[core%02d]%02d CommandType not support:%d\n", FILE_TAG, com->coreIdx, com->instIdx, commandType);
 		result = FALSE;
 		break;
 	}
@@ -1659,8 +1695,8 @@ static BOOL updateDecoderBitstream(ComponentImpl* com,
 	if (in == NULL) {
 		if (bsMode == BS_MODE_INTERRUPT) {
 			if (ctx->emptyTimeout != FALSE) {
-				VLOG(INFO, "%s%02d Empty interrupt timeout and send explicit end.\n",
-					FILE_TAG, ctx->instIdx);
+				VLOG(INFO, "%s[core%02d]%02d Empty interrupt timeout and send explicit end.\n",
+					FILE_TAG, com->coreIdx, com->instIdx);
 				ctx->emptyInterrupt = FALSE;
 				ctx->emptyTimeout = FALSE;
 				VPU_DecUpdateBitstreamBuffer(ctx->handle, EXPLICIT_END_SET_FLAG, 1);
@@ -1679,14 +1715,14 @@ static BOOL updateDecoderBitstream(ComponentImpl* com,
 		if ((ctx->videoDecConfig.externalBitstreamBuffer != FALSE) &&
 			(in->size != 0U) &&
 			(mapInPhysAddr(ctx, in) == FALSE)) {
-			VLOG(WARN, "%s%02d <%s:%d> Fail to map phsical address 0x%llx.\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, in->buf.phys_addr);
+			VLOG(WARN, "%s[core%02d]%02d <%s:%d> Fail to map phsical address 0x%llx.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, in->buf.phys_addr);
 			return FALSE;
 		}
 #endif
 		if (ctx->debugLevel >= DEBUG_LEVEL6) {
-			VLOG(TRACE, "%s%02d <%s:%d> feeding size = %u in phy 0x%llx in rdptr 0x%llx\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, in->size,
+			VLOG(TRACE, "%s[core%02d]%02d <%s:%d> feeding size = %u in phy 0x%llx in rdptr 0x%llx\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, in->size,
 				in->buf.phys_addr, in->rdPtr);
 		}
 		VPU_DecSetRdPtr(ctx->handle, in->buf.iova, 1);
@@ -1699,15 +1735,15 @@ static BOOL updateDecoderBitstream(ComponentImpl* com,
 			PhysicalAddress base = ctx->decOpenParam.bitstreamBuffer;
 			Uint32 bufSize = ctx->decOpenParam.bitstreamBufferSize;
 			if (ctx->debugLevel >= DEBUG_LEVEL6) {
-				VLOG(TRACE, "%s%02d <%s:%d> feeding size = %d in phy 0x%llx in rdptr %llx\n",
-					FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, totalFeedingSize,
+				VLOG(TRACE, "%s[core%02d]%02d <%s:%d> feeding size = %d in phy 0x%llx in rdptr %llx\n",
+					FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, totalFeedingSize,
 					in->buf.phys_addr, in->rdPtr);
 			}
 			VPU_DecGetBitstreamBuffer(ctx->handle, &rdPtr, &wrPtr,
 						  &room);
 			if (ctx->debugLevel >= DEBUG_LEVEL6) {
-				VLOG(TRACE, "%s%02d <%s:%d> WRPTR: %llx RDPTR: %llx ROOM: %u\n",
-					FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, wrPtr, rdPtr, room);
+				VLOG(TRACE, "%s[core%02d]%02d <%s:%d> WRPTR: %llx RDPTR: %llx ROOM: %u\n",
+					FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, wrPtr, rdPtr, room);
 			}
 			feedingSizeOfIntMode = (totalFeedingSize > room) ? room : totalFeedingSize;
 			leftSize = feedingSizeOfIntMode;
@@ -1725,8 +1761,8 @@ static BOOL updateDecoderBitstream(ComponentImpl* com,
 							(Int32)ctx->decOpenParam.streamEndian);
 						in->rdPtr += rightSize;
 						if (ctx->debugLevel >= DEBUG_LEVEL6) {
-							VLOG(TRACE, "%s%02d <%s:%d> RDPTR: %llx right SIZE: %d\n",
-								FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, in->rdPtr, rightSize);
+							VLOG(TRACE, "%s[core%02d]%02d <%s:%d> RDPTR: %llx right SIZE: %d\n",
+								FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, in->rdPtr, rightSize);
 						}
 					}
 					wrPtr = base;
@@ -1739,8 +1775,8 @@ static BOOL updateDecoderBitstream(ComponentImpl* com,
 					(Int32)ctx->decOpenParam.streamEndian);
 				in->rdPtr += leftSize;
 				if (ctx->debugLevel >= DEBUG_LEVEL6) {
-					VLOG(TRACE, "%s%02d <%s:%d> RDPTR: 0x%llx left SIZE: %d\n",
-						FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, in->rdPtr, leftSize);
+					VLOG(TRACE, "%s[core%02d]%02d <%s:%d> RDPTR: 0x%llx left SIZE: %d\n",
+						FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, in->rdPtr, leftSize);
 				}
 			}
 		}
@@ -1766,8 +1802,8 @@ static BOOL updateDecoderBitstream(ComponentImpl* com,
 		ret = VPU_DecUpdateBitstreamBuffer(ctx->handle,	(Int32)updateSize, 1);
 		if (ret != RETCODE_SUCCESS) {
 			VLOG(INFO,
-				"%s%02d <%s:%d> Fail to VPU_DecUpdateBitstreamBuffer() ret(%d)\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, ret);
+				"%s[core%02d]%02d <%s:%d> Fail to VPU_DecUpdateBitstreamBuffer() ret(%d)\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, ret);
 			ChekcAndPrintDebugInfo(ctx->handle, FALSE, ret);
 			return FALSE;
 		}
@@ -1813,7 +1849,7 @@ static BOOL openDecoder(ComponentImpl * com)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	ctx->esMap = osal_malloc(bsBuf.num * sizeof(VideoDecBsPtsMap));
 	if (ctx->esMap == NULL) {
-		VLOG(ERR, "%s%02d Fail to allocate pts map.\n", FILE_TAG, ctx->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Fail to allocate pts map.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return FALSE;
 	}
 	osal_memset(ctx->esMap, 0x00, bsBuf.num * sizeof(VideoDecBsPtsMap));
@@ -1880,7 +1916,7 @@ static BOOL openDecoder(ComponentImpl * com)
 		ctx->vbUserDataPool.size = userdata_size * (Uint32)USERDATA_QUEUE_DEPTH;
 		if (vdi_allocate_dma_memory(ctx->videoDecConfig.coreIdx,
 				&ctx->vbUserDataPool, DEC_ETC, ctx->handle->instIndex) < 0) {
-			VLOG(ERR, "%s%02d Fail to allocate userdata buffer\n", FILE_TAG, ctx->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d Fail to allocate userdata buffer\n", FILE_TAG, com->coreIdx, com->instIdx);
 			VPU_DecClose(ctx->handle);
 			osal_free(ctx->esMap);
 			ctx->esMap = NULL;
@@ -1962,8 +1998,8 @@ static BOOL decodeHeader(ComponentImpl * com, PortContainerES * in, BOOL * done)
 		ComponentNotifyListeners(com, COMPONENT_EVENT_DEC_ISSUE_SEQ, NULL);
 		if (ret != RETCODE_SUCCESS) {
 			ChekcAndPrintDebugInfo(ctx->handle, FALSE, ret);
-			VLOG(ERR, "%s%02d <%s:%d> Fail to VPU_DecIssueSeqInit() ret(%d)\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, ret);
+			VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to VPU_DecIssueSeqInit() ret(%d)\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, ret);
 			return FALSE;
 		}
 	}
@@ -1991,8 +2027,8 @@ static BOOL decodeHeader(ComponentImpl * com, PortContainerES * in, BOOL * done)
 			return TRUE;
 		}
 
-		VLOG(INFO, "%s%02d <%s:%d> Unknown interrupt status: %d\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, status);
+		VLOG(INFO, "%s[core%02d]%02d <%s:%d> Unknown interrupt status: %d\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, status);
 		return FALSE;
 	}
 
@@ -2021,17 +2057,17 @@ static BOOL decodeHeader(ComponentImpl * com, PortContainerES * in, BOOL * done)
 	if (ret != RETCODE_SUCCESS) {
 		if (ret == RETCODE_REPORT_NOT_READY){
 			ctx->stateDoing = FALSE;
-			VLOG(INFO, "%s%02d <%s:%d> Decoder not ready, try again.\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+			VLOG(INFO, "%s[core%02d]%02d <%s:%d> Decoder not ready, try again.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 			return TRUE;
 		}
-		VLOG(ERR, "%s%02d <%s:%d> Fail to DEC_PIC_HDR: ret(%d), SEQERR(%08x)\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, ret,
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to DEC_PIC_HDR: ret(%d), SEQERR(%08x)\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, ret,
 			initialInfo->seqInitErrReason);
 		if (ctx->productId == PRODUCT_ID_521) {
 			ChekcAndPrintDebugInfo(ctx->handle, FALSE, ret);
 			if (initialInfo->seqInitErrReason) {
-				VLOG(INFO, "%s%02d HEADER PARSIGN PROGRESS ERR \n", FILE_TAG, ctx->instIdx);
+				VLOG(INFO, "%s[core%02d]%02d HEADER PARSIGN PROGRESS ERR \n", FILE_TAG, com->coreIdx, com->instIdx);
 				com->terminate = TRUE;
 				return FALSE;
 			}
@@ -2106,15 +2142,15 @@ static BOOL VideoDecExecuteDecoder(ComponentImpl * com, PortContainer * in,
 	MCTaskContext *taskCtx = (MCTaskContext *) com->taskCtx;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 	bsMode = ctx->decOpenParam.bitstreamMode;
 
 	if (taskCtx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL taskCtx.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL taskCtx.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -2159,16 +2195,16 @@ static BOOL VideoDecExecuteDecoder(ComponentImpl * com, PortContainer * in,
 		ret = openDecoder(com);
 		if (ctx->stateDoing == FALSE) {
 			ctx->state = VIDEO_DEC_STATE_INIT_SEQ;
-			VLOG(INFO, "%s%02d Component %s enters into VIDEO_DEC_STATE_INIT_SEQ.\n",
-				FILE_TAG, ctx->instIdx, com->name);
+			VLOG(INFO, "%s[core%02d]%02d Component %s enters into VIDEO_DEC_STATE_INIT_SEQ.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		}
 		break;
 	case VIDEO_DEC_STATE_INIT_SEQ:
 		ret = decodeHeader(com, (PortContainerES *) in, &done);
 		if (TRUE == done) {
 			ctx->state = VIDEO_DEC_STATE_REGISTER_FB;
-			VLOG(INFO, "%s%02d Component %s enters into VIDEO_DEC_STATE_REGISTER_FB.\n",
-				FILE_TAG, ctx->instIdx, com->name);
+			VLOG(INFO, "%s[core%02d]%02d Component %s enters into VIDEO_DEC_STATE_REGISTER_FB.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name);
 			if (taskCtx->vlcBufCallback.on_vlc_buffer_message != NULL) {
 				DecInfo *pDecInfo = VPU_HANDLE_TO_DECINFO(ctx->handle);
 				hb_u32 vlcBufSize = pDecInfo->vlcBufSize;
@@ -2177,8 +2213,8 @@ static BOOL VideoDecExecuteDecoder(ComponentImpl * com, PortContainer * in,
 				if (vlcBufSize > 0U) {
 					pDecInfo->vlcBufSize = vlcBufSize;
 				} else {
-					VLOG(ERR, "%s%02d Invalid User VLC buffer size %d!\n",
-						FILE_TAG, ctx->instIdx, vlcBufSize);
+					VLOG(ERR, "%s[core%02d]%02d Invalid User VLC buffer size %d!\n",
+						FILE_TAG, com->coreIdx, com->instIdx, vlcBufSize);
 				}
 			}
 			if ((ret == TRUE) && (taskCtx->chip_id == CHIP_ID_X3E)) {
@@ -2186,9 +2222,9 @@ static BOOL VideoDecExecuteDecoder(ComponentImpl * com, PortContainer * in,
 					MAX_X3E_H2645_RESOLUTION) ||
 					(ctx->initialInfo.picWidth > MAX_X3E_H2645_WIDTH) ||
 					(ctx->initialInfo.picHeight > MAX_X3E_H2645_HEIGHT_ROT)) {
-					VLOG(ERR, "%s%02d Invalid decode width(%d) and height(%d). "
+					VLOG(ERR, "%s[core%02d]%02d Invalid decode width(%d) and height(%d). "
 						"MAX resolution is %d(%d*%d).\n",
-						FILE_TAG, ctx->instIdx, ctx->initialInfo.picWidth,
+						FILE_TAG, com->coreIdx, com->instIdx, ctx->initialInfo.picWidth,
 						ctx->initialInfo.picHeight, MAX_X3E_H2645_RESOLUTION,
 						MAX_X3E_H2645_WIDTH, MAX_X3E_H2645_HEIGHT);
 					ret = FALSE;
@@ -2203,8 +2239,8 @@ static BOOL VideoDecExecuteDecoder(ComponentImpl * com, PortContainer * in,
 			DisplayDecodedInformation(ctx->handle,
 				ctx->decOpenParam.bitstreamFormat, 0, NULL,
 				ctx->videoDecConfig.performance, 0);
-			VLOG(INFO, "%s%02d Component %s enters into VIDEO_DEC_STATE_DECODING.\n",
-				FILE_TAG, ctx->instIdx, com->name);
+			VLOG(INFO, "%s[core%02d]%02d Component %s enters into VIDEO_DEC_STATE_DECODING.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		}
 		break;
 	case VIDEO_DEC_STATE_DECODING:
@@ -2234,14 +2270,14 @@ static BOOL VideoDecPrepareDecoder(ComponentImpl * com, BOOL * done)
 	VideoDecDecoderCtx *ctx = (VideoDecDecoderCtx *) com->context;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (done == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL done.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL done.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -2249,13 +2285,13 @@ static BOOL VideoDecPrepareDecoder(ComponentImpl * com, BOOL * done)
 	ctx->userDataInputQ = Queue_Create_With_Lock(USERDATA_QUEUE_DEPTH,
 		(uint32_t)sizeof(VideoDecUserDataCtx));
 	if (ctx->userDataInputQ == NULL) {
-		VLOG(ERR, "%s%02d Fail to allocate userdata input queue!\n", FILE_TAG, ctx->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Fail to allocate userdata input queue!\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return FALSE;
 	}
 	ctx->userDataUsingQ = Queue_Create_With_Lock(USERDATA_QUEUE_DEPTH,
 		(uint32_t)sizeof(VideoDecUserDataCtx));
 	if (ctx->userDataUsingQ == NULL) {
-		VLOG(ERR, "%s%02d Fail to allocate userdata using queue!\n", FILE_TAG, ctx->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Fail to allocate userdata using queue!\n", FILE_TAG, com->coreIdx, com->instIdx);
 		Queue_Destroy(ctx->userDataInputQ);
 		ctx->userDataInputQ = NULL;
 		return FALSE;
@@ -2263,7 +2299,7 @@ static BOOL VideoDecPrepareDecoder(ComponentImpl * com, BOOL * done)
 	ctx->userdataQ = Queue_Create_With_Lock(ctx->userdataCacheSize,
 		(uint32_t)sizeof(mc_user_data_buffer_t));
 	if (ctx->userdataQ == NULL) {
-		VLOG(ERR, "%s%02d Fail to allocate userdata queue!\n", FILE_TAG, ctx->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Fail to allocate userdata queue!\n", FILE_TAG, com->coreIdx, com->instIdx);
 		Queue_Destroy(ctx->userDataInputQ);
 		Queue_Destroy(ctx->userDataUsingQ);
 		ctx->userDataInputQ = ctx->userDataUsingQ = NULL;
@@ -2277,14 +2313,14 @@ static BOOL VideoDecPrepareDecoder(ComponentImpl * com, BOOL * done)
 			Queue_Destroy(ctx->userDataUsingQ);
 			Queue_Destroy(ctx->userdataQ);
 			ctx->userDataInputQ = ctx->userDataUsingQ = ctx->userdataQ =NULL;
-			VLOG(ERR, "%s%02d Fail to allocate display queue!\n", FILE_TAG, ctx->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d Fail to allocate display queue!\n", FILE_TAG, com->coreIdx, com->instIdx);
 			return FALSE;
 		}
 	}
 
 	*done = TRUE;
 
-	VLOG(TRACE, "%s%02d Success to prepare %s.\n", FILE_TAG, ctx->instIdx, com->name);
+	VLOG(TRACE, "%s[core%02d]%02d Success to prepare %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 
 	return TRUE;
 }
@@ -2320,8 +2356,8 @@ static BOOL VideoDecDestroyDecoder(ComponentImpl * com)
 				intStatus = handlingInterruptFlag(com);
 			} while (intStatus == VIDEO_DEC_INT_STATUS_NONE);
 			if (intStatus == VIDEO_DEC_INT_STATUS_DONE) {
-				VLOG(INFO, "%s%02d VideoDecDestroyDecoder() : CLEAR REMAIN INTERRUPT\n",
-					FILE_TAG, ctx->instIdx);
+				VLOG(INFO, "%s[core%02d]%02d VideoDecDestroyDecoder() : CLEAR REMAIN INTERRUPT\n",
+					FILE_TAG, com->coreIdx, com->instIdx);
 			}
 			VPU_DecGetOutputInfo(ctx->handle, &outputInfo);
 		}
@@ -2331,9 +2367,10 @@ static BOOL VideoDecDestroyDecoder(ComponentImpl * com)
 				intStatus = handlingInterruptFlag(com);
 				if (++timeout >= VPU_STILL_RUNNING_CHECK_TIMEOUT) {
 					timeout = 0;
-					VLOG(INFO, "%s%02d VPU decoder is still running without interrupt\n", FILE_TAG, ctx->instIdx);
-					VLOG(INFO, "%s%02d VPU current status: curIn=%d, curOut=%d, totalIn=%d, totalOut=%d.\n",
-						FILE_TAG, ctx->instIdx, taskCtx->status.cur_input_buf_cnt,
+					VLOG(INFO, "%s[core%02d]%02d VPU decoder is still running without interrupt\n",
+						FILE_TAG, com->coreIdx, com->instIdx);
+					VLOG(INFO, "%s[core%02d]%02d VPU current status: curIn=%d, curOut=%d, totalIn=%d, totalOut=%d.\n",
+						FILE_TAG, com->coreIdx, com->instIdx, taskCtx->status.cur_input_buf_cnt,
 						taskCtx->status.cur_output_buf_cnt,
 						taskCtx->status.total_input_buf_cnt,
 						taskCtx->status.total_output_buf_cnt);
@@ -2343,13 +2380,13 @@ static BOOL VideoDecDestroyDecoder(ComponentImpl * com)
 			//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
 			if (intStatus == VIDEO_DEC_INT_STATUS_TIMEOUT) {
 				HandleDecoderError(ctx->handle, ctx->numDecoded, NULL);
-				VLOG(ERR, "%s%02d <%s:%d> NO RESPONSE FROM VPU_DecClose()\n",
-					FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+				VLOG(ERR, "%s[core%02d]%02d <%s:%d> NO RESPONSE FROM VPU_DecClose()\n",
+					FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 				success = FALSE;
 				break;
 			} else if (intStatus == VIDEO_DEC_INT_STATUS_DONE) {
-				VLOG(INFO, "%s%02d VPU_DecClose() : CLEAR REMAIN INTERRUPT\n",
-					FILE_TAG, ctx->instIdx);
+				VLOG(INFO, "%s[core%02d]%02d VPU_DecClose() : CLEAR REMAIN INTERRUPT\n",
+					FILE_TAG, com->coreIdx, com->instIdx);
 				VPU_DecGetOutputInfo(ctx->handle, &outputInfo);
 				continue;
 			}
@@ -2402,7 +2439,7 @@ static BOOL VideoDecDestroyDecoder(ComponentImpl * com)
 
 	VPU_DeInit(ctx->decOpenParam.coreIdx);
 
-	VLOG(TRACE, "%s%02d Success to Destroy %s.\n", FILE_TAG, ctx->instIdx, com->name);
+	VLOG(TRACE, "%s[core%02d]%02d Success to Destroy %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 #if defined(J5) || defined(J6)
 	if (ctx->handle != NULL) {
 		unmapInAllPhysAddr(ctx);
@@ -2425,8 +2462,8 @@ static Component VideoDecCreateDecoder(ComponentImpl * com,
 	RetCode retCode;
 
 	if (componentParam == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL componentParam.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL componentParam.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return NULL;
 	}
 
@@ -2437,7 +2474,7 @@ static Component VideoDecCreateDecoder(ComponentImpl * com,
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	ctx = (VideoDecDecoderCtx *) osal_malloc(sizeof(VideoDecDecoderCtx));
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d Fail to allocate VideoDecDecoderCtx.\n", FILE_TAG, com->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Fail to allocate VideoDecDecoderCtx.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return NULL;
 	}
 	osal_memset(ctx, 0x00, sizeof(VideoDecDecoderCtx));
@@ -2445,8 +2482,8 @@ static Component VideoDecCreateDecoder(ComponentImpl * com,
 	retCode = VPU_InitWithBitcode(coreIdx, firmware, firmwareSize,
 				componentParam->fwPath);
 	if ((retCode != RETCODE_SUCCESS) && (retCode != RETCODE_CALLED_BEFORE)) {
-		VLOG(INFO, "%s%02d <%s:%d> Fail to VPU_InitiWithBitcode, ret(%08x)\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, retCode);
+		VLOG(INFO, "%s[core%02d]%02d <%s:%d> Fail to VPU_InitiWithBitcode, ret(%08x)\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, retCode);
 		osal_free(ctx);
 		return NULL;
 	}
@@ -2454,8 +2491,8 @@ static Component VideoDecCreateDecoder(ComponentImpl * com,
 	retCode = PrintVpuProductInfo(coreIdx, &ctx->attr);
 	if (retCode == RETCODE_VPU_RESPONSE_TIMEOUT) {
 		//MCErrorSet(MC_ERROR_HANGUP);
-		VLOG(INFO, "%s%02d <%s:%d> Fail to PrintVpuProductInfo()\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__);
+		VLOG(INFO, "%s[core%02d]%02d <%s:%d> Fail to PrintVpuProductInfo()\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		HandleDecoderError(ctx->handle, ctx->numDecoded, NULL);
 		VideoDecDestroyDecoder(com);
 		return NULL;
@@ -2467,6 +2504,7 @@ static Component VideoDecCreateDecoder(ComponentImpl * com,
 	}
 
 	ctx->instIdx = com->instIdx;
+	ctx->component = com;
 	ctx->userdataCacheSize = 16;
 	ctx->decOpenParam = componentParam->decOpenParam;
 	ctx->wtlFormat = componentParam->videoDecConfig.wtlFormat;
@@ -2480,8 +2518,8 @@ static Component VideoDecCreateDecoder(ComponentImpl * com,
 	ctx->stateDoing = FALSE;
 	ctx->debugLevel = com->debugLevel;
 
-	VLOG(INFO, "%s%02d Component %s bitstream mode: %d PRODUCT ID: %d\n", FILE_TAG,
-		ctx->instIdx, com->name, ctx->decOpenParam.bitstreamMode,
+	VLOG(INFO, "%s[core%02d]%02d Component %s bitstream mode: %d PRODUCT ID: %d\n",
+		FILE_TAG, com->coreIdx, com->instIdx, com->name, ctx->decOpenParam.bitstreamMode,
 		ctx->attr.productId);
 
 	com->context = ctx;
@@ -2489,7 +2527,7 @@ static Component VideoDecCreateDecoder(ComponentImpl * com,
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	com->debugLevel = componentParam->decOpenParam.debug;
 
-	VLOG(TRACE, "%s%02d Success to create %s.\n", FILE_TAG, ctx->instIdx, com->name);
+	VLOG(TRACE, "%s[core%02d]%02d Success to create %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 
 	return (Component) com;
 }
@@ -2503,8 +2541,8 @@ static Uint32 VideoDecGetPortContainerSizeDecoder(struct ComponentImpl *com,
 	PortContainerDisplay *outPort = (PortContainerDisplay *) data;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return 0;
 	}
 
@@ -2531,14 +2569,14 @@ static BOOL VideoDecSignalWaitQueueDecoder(ComponentImpl *com,
 	RetCode ret;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	ret = VPU_SignalPollFd((uint32_t)ctx->videoDecConfig.coreIdx, instIdx, reason);
 	if (ret != RETCODE_SUCCESS) {
-		VLOG(ERR, "%s%02d %s failed(ret=%d).\n", FILE_TAG, ctx->instIdx, __FUNCTION__, ret);
+		VLOG(ERR, "%s[core%02d]%02d %s failed(ret=%d).\n", FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, ret);
 		return FALSE;
 	}
 
@@ -2559,14 +2597,14 @@ static BOOL VideoDecSetComStatusDecoder(ComponentImpl *com, PortContainer *data,
 	uint32_t tmp;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (status == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL status.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL status.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -2620,7 +2658,7 @@ static BOOL VideoDecSetComStatusDecoder(ComponentImpl *com, PortContainer *data,
 	}
 	ret = VPU_SetMCStatus((uint32_t)ctx->videoDecConfig.coreIdx, instIdx, &mc_status);
 	if (ret != RETCODE_SUCCESS) {
-		VLOG(ERR, "%s%02d %s failed(ret=%d).\n", FILE_TAG, ctx->instIdx, __FUNCTION__, ret);
+		VLOG(ERR, "%s[core%02d]%02d %s failed(ret=%d).\n", FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, ret);
 		return FALSE;
 	}
 
@@ -2633,22 +2671,22 @@ static BOOL VideoDecGetPollIntFdDecoder(ComponentImpl *com, Int32 *fd) {
 	RetCode ret;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (fd == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL fd ptr.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL fd ptr.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
 	ret = VPU_OpenPollFd((uint32_t)ctx->videoDecConfig.coreIdx,
 			com->instIdx, (int32_t)VPU_INST_INTERRUPT, fd);
 	if (ret != RETCODE_SUCCESS) {
-		VLOG(ERR, "%s%02d Fail to get poll intfd(ret=%d).\n",
-			FILE_TAG, ctx->instIdx, ret);
+		VLOG(ERR, "%s[core%02d]%02d Fail to get poll intfd(ret=%d).\n",
+			FILE_TAG, com->coreIdx, com->instIdx, ret);
 		return FALSE;
 	}
 
@@ -2664,8 +2702,8 @@ static BOOL VideoDecIsExecutableDecoder(struct ComponentImpl *com, PortContainer
 	QueueStatusInfo qStatus;
 
 	if ((ctx == NULL) || (stateDoing == NULL)) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 

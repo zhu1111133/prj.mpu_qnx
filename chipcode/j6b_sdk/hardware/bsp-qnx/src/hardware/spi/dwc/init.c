@@ -21,6 +21,7 @@
 #include <dwc_variant.h>
 #include "spi-dw-stl.h"
 #include "hobot_diag.h"
+#include "pinctrl-client.h"
 
 extern int32_t dw_spi_debugfs_init(dw_spi_t *dws);
 
@@ -250,6 +251,44 @@ static int dw_init_device(dw_spi_t *const spi)
     return status;
 }
 
+int
+hobot_spi_parse_devicetree(dw_spi_t *spi)
+{
+    int ret = 0;
+    struct device_node *dev_node = NULL;
+    struct resource res;
+    ret = libfdt_init_once();
+    if (ret) {
+        spi_slogf(_SLOG_ERROR, "libfdt_init_once error: %d", ret);
+        return -1;
+    }
+
+    while ((dev_node = of_find_compatible_node(dev_node, NULL, "hobot,hb-dw-spi")) != NULL) {
+        ret = of_address_to_resource(dev_node, 0, &res);
+        if (ret) {
+            spi_slogf(_SLOG_ERROR, "of_address_to_resource error: %d", ret);
+            return -1;
+        }
+        if (res.start == spi->pbase) {
+            spi_slogf(_SLOG_DEBUG1, "find spi-0x%x dts node", res.start);
+            ret = of_property_read_u32(dev_node, "module-id", &spi->module_id);
+            if (ret) {
+                spi_slogf(_SLOG_ERROR, "of_property_read_u32 error: %d", ret);
+                return -1;
+            }
+            ret = devm_pinctrl_set(dev_node->index, "default");
+            if (ret < 0) {
+                spi_slogf(_SLOG_ERROR, "devm_pinctrl_set error: %d", ret);
+                return -1;
+            }
+            spi_slogf(_SLOG_DEBUG1, "set spi-0x%x pinctrl successed", res.start);
+            return 0;
+        }
+    }
+
+    return -1;
+}
+
 /**
  *  @brief             SPI initialization.
  *  @param  bus        The SPI bus structure.
@@ -357,13 +396,9 @@ int spi_init(spi_bus_t *bus)
     /* Save driver structure to drvhdl */
     bus->drvhdl = spi;
 
-    (void)dw_spi_debugfs_init(spi);
+    (void)hobot_spi_parse_devicetree(spi);
 
-    if (bus->busno == 0) {
-        spi->module_id = ModuleId_Spi0;
-    } else if (bus->busno == 1) {
-        spi->module_id = ModuleId_Spi1;
-    }
+    (void)dw_spi_debugfs_init(spi);
 
     (void)hobot_spi_stl_init(spi);
 

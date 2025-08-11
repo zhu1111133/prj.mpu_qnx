@@ -61,6 +61,12 @@ enum mem_pixel_format_t {
 	MEM_PIX_FMT_RAW16,		/**< raw16 format*/
 	MEM_PIX_FMT_RAW20,		/**< raw20 format*/
 	MEM_PIX_FMT_RAW24,		/**< raw24 format*/
+	MEM_PIX_FMT_YUV420P_10_8_8,	/**< planar YUV 4:2:0, 10bit 8bit 8bit */
+	MEM_PIX_FMT_YUV420P_12_8_8,	/**< planar YUV 4:2:0, 12bit 8bit 8bit */
+	MEM_PIX_FMT_NV12_10_8_8,	/**< planar YUV 4:2:0, 10bit 8bit 8bit */
+	MEM_PIX_FMT_NV12_12_8_8,	/**< planar YUV 4:2:0, 12bit 8bit 8bit */
+	MEM_PIX_FMT_NV16_10_8_8,	/**< planar YUV 4:2:2, 10bit 8bit 8bit */
+	MEM_PIX_FMT_NV16_12_8_8,	/**< planar YUV 4:2:2, 12bit 8bit 8bit */
 	MEM_PIX_FMT_TOTAL,		/**< the number of pix format*/
 };
 

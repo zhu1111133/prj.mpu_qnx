@@ -80,7 +80,7 @@ static TEE_Result hobot_debugctrl_read(uint32_t types,
 static uint32_t run_thread_count(void)
 {
 	int i = 0;
-	int count = 0;
+	uint32_t count = 0;
 
 	for (i = 0; i < CFG_NUM_THREADS; i++) {
 		if (threads[i].state != THREAD_STATE_FREE) {
@@ -98,6 +98,7 @@ static TEE_Result hobot_optee_stat_read(uint32_t types,
 	uint16_t   part_id = 0;
 	uint32_t   ret_val = TEE_SUCCESS;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	if (types != (uint32_t)TEE_PARAM_TYPES(TEE_PARAM_TYPE_VALUE_OUTPUT,
 					TEE_PARAM_TYPE_NONE,
 					TEE_PARAM_TYPE_NONE,
@@ -110,7 +111,7 @@ static TEE_Result hobot_optee_stat_read(uint32_t types,
 	ret_val = hsm_ipc_get_part(&part_type, &part_id);
 	if(ret_val != 0U) {
 		EMSG("get hsm ipc part ip failed .\n");
-		return (unsigned long)ret_val;
+		return (TEE_Result)ret_val;
 	}
 
 	ret_val = hsm_ipc_pm_setlock(part_type, 1);
@@ -132,6 +133,7 @@ static TEE_Result hobot_optee_enable_ipc(uint32_t types,
 
 	(void) params;
 
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	if (types != (uint32_t)TEE_PARAM_TYPES(TEE_PARAM_TYPE_NONE,
 					TEE_PARAM_TYPE_NONE,
 					TEE_PARAM_TYPE_NONE,
@@ -144,7 +146,7 @@ static TEE_Result hobot_optee_enable_ipc(uint32_t types,
 	ret_val = hsm_ipc_get_part(&part_type, &part_id);
 	if(ret_val != 0U) {
 		EMSG("get hsm ipc part ip failed .\n");
-		return (unsigned long)ret_val;
+		return (TEE_Result)ret_val;
 	}
 
 	ret_val = hsm_ipc_pm_setlock(part_type, 0);

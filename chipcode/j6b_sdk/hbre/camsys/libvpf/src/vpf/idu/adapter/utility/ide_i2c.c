@@ -8,8 +8,9 @@
 #include <stdint.h>
 #ifdef __QNX__
 #include <hw/i2c.h>
-#include "i2c.h"
-#include "i2c-dev.h"
+#else
+#include <linux/i2c.h>
+#include <linux/i2c-dev.h>
 #endif
 #include <sys/ioctl.h>
 #include <fcntl.h>
@@ -22,8 +23,10 @@
 #include "ide_i2c.h"
 
 #define I2C_MSG_BUF_LEN 12
-
-static int32_t ide_fd[IDE_FD_NUMBER] = {-1, -1, -1, -1, -1, -1};
+#ifdef __QNX__
+#define I2C_SMBUS_BLOCK_MAX	32
+#endif
+static int32_t ide_fd[IDE_FD_NUMBER] = IDE_FD_INIT_VAL;
 static pthread_mutex_t mutex[IDE_FD_NUMBER];
 
 int32_t ide_i2c_init(int32_t bus)
@@ -94,7 +97,7 @@ int32_t ide_i2c_deinit(int32_t bus)
 	return ret;
 }
 
-#ifndef __QNX__
+#ifdef __linux__
 int32_t ide_i2c_read_reg16_data16(int32_t bus, uint8_t i2c_addr, uint16_t reg_addr)
 {
 	int32_t ret = HB_DISP_SUCCESS, value = 0;
@@ -138,7 +141,7 @@ int32_t ide_i2c_read_reg16_data16(int32_t bus, uint8_t i2c_addr, uint16_t reg_ad
 	if(ret != (int32_t)sizeof(wr_data)) {	//check write 2 byte success
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		vpf_err("write reg16_data16 fail\n");
+		vpf_warn("write reg16_data16 unsuccessful\n");
 		pthread_mutex_unlock(&mutex[bus]);
 		return -HB_DISP_FAILED;
 	}
@@ -146,7 +149,7 @@ int32_t ide_i2c_read_reg16_data16(int32_t bus, uint8_t i2c_addr, uint16_t reg_ad
 	if(ret != (int32_t)sizeof(rdata)) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		vpf_err("read reg16_data16 fail\n");
+		vpf_warn("read reg16_data16 unsuccessful\n");
 		pthread_mutex_unlock(&mutex[bus]);
 		return -HB_DISP_FAILED;
 	}
@@ -202,7 +205,7 @@ int32_t ide_i2c_read_reg16_data8(int32_t bus, uint8_t i2c_addr, uint16_t reg_add
 	if(ret != (int32_t)sizeof(wr_data)) {	//check write 2 byte success
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		vpf_err("write reg16_data8 bus%d addr %x reg %x fail\n", bus, i2c_addr, reg_addr);
+		vpf_warn("write reg16_data8 bus%d addr %x reg %x unsuccessful\n", bus, i2c_addr, reg_addr);
 		pthread_mutex_unlock(&mutex[bus]);
 		return -HB_DISP_FAILED;
 	}
@@ -210,7 +213,7 @@ int32_t ide_i2c_read_reg16_data8(int32_t bus, uint8_t i2c_addr, uint16_t reg_add
 	if(ret != (int32_t)sizeof(rdata)) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		vpf_err("read reg16_data8 fail\n");
+		vpf_warn("read reg16_data8 unsuccessful\n");
 		pthread_mutex_unlock(&mutex[bus]);
 		return -HB_DISP_FAILED;
 	}
@@ -260,7 +263,7 @@ int32_t ide_i2c_read_reg8_data8(int32_t bus, uint8_t i2c_addr, uint16_t reg_addr
 	if(ret != (int32_t)sizeof(wr_data)) {	//check write 1 byte success
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		vpf_err("write reg8_data8 fail\n");
+		vpf_warn("write reg8_data8 unsuccessful\n");
 		pthread_mutex_unlock(&mutex[bus]);
 		return -HB_DISP_FAILED;
 	}
@@ -268,7 +271,7 @@ int32_t ide_i2c_read_reg8_data8(int32_t bus, uint8_t i2c_addr, uint16_t reg_addr
 	if(ret != (int32_t)sizeof(rdata)) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		vpf_err("read reg8_data8 fail\n");
+		vpf_warn("read reg8_data8 unsuccessful\n");
 		pthread_mutex_unlock(&mutex[bus]);
 		return -HB_DISP_FAILED;
 	}
@@ -319,7 +322,7 @@ int32_t ide_i2c_read_reg8_data16(int32_t bus, uint8_t i2c_addr, uint16_t reg_add
 	if(ret != (int32_t)sizeof(wr_data)) {	//check write 1 byte success
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		vpf_err("write reg8_data16 fail\n");
+		vpf_warn("write reg8_data16 unsuccessful\n");
 		pthread_mutex_unlock(&mutex[bus]);
 		return -HB_DISP_FAILED;
 	}
@@ -327,7 +330,7 @@ int32_t ide_i2c_read_reg8_data16(int32_t bus, uint8_t i2c_addr, uint16_t reg_add
 	if(ret != (int32_t)sizeof(rdata)) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		vpf_err("read reg8_data16 fail\n");
+		vpf_warn("read reg8_data16 unsuccessful\n");
 		pthread_mutex_unlock(&mutex[bus]);
 		return -HB_DISP_FAILED;
 	}
@@ -383,7 +386,7 @@ int32_t ide_i2c_write_reg16_data16(int32_t bus, uint8_t i2c_addr,
 	if(ret != (int32_t)sizeof(wr_data)) {	//check write 4 byte success
 		 //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		 //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		 vpf_err("write_reg16_data16 slave %x addr %x reg %x:%x fail\n", bus, i2c_addr, reg_addr, value);
+		 vpf_warn("write_reg16_data16 slave %x addr %x reg %x:%x unsuccessful\n", bus, i2c_addr, reg_addr, value);
 		 pthread_mutex_unlock(&mutex[bus]);
 		 return -HB_DISP_FAILED;
 	}
@@ -434,7 +437,7 @@ int32_t ide_i2c_write_reg16_data8(int32_t bus, uint8_t i2c_addr,
 	if(ret != 3) {	//check write 3 byte success
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		vpf_err("write_reg16_data8 slave %x addr %x %x:%x fail\n", bus, i2c_addr, reg_addr, value);
+		vpf_warn("write_reg16_data8 slave %x addr %x %x:%x unsuccessful\n", bus, i2c_addr, reg_addr, value);
 		pthread_mutex_unlock(&mutex[bus]);
 		return -HB_DISP_FAILED;
 	}
@@ -486,7 +489,7 @@ int32_t ide_i2c_write_reg8_data16(int32_t bus, uint8_t i2c_addr,
 	if(ret != 3) {	//check write 3 byte success
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		vpf_err("write_reg8_data16 slave %x addr %x reg %x:%x fail\n", bus, i2c_addr, reg_addr, value);
+		vpf_warn("write_reg8_data16 slave %x addr %x reg %x:%x unsuccessful\n", bus, i2c_addr, reg_addr, value);
 		pthread_mutex_unlock(&mutex[bus]);
 		return -HB_DISP_FAILED;
 	}
@@ -541,7 +544,7 @@ int32_t ide_i2c_write_reg8_data8(int32_t bus, uint8_t i2c_addr,
 	if(ret != (int32_t)sizeof(wr_data)) {	//check write 2 byte success
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		vpf_err("write_reg8_data8 slave %x addr %x %x:%x fail\n", bus, i2c_addr, reg_addr, value);
+		vpf_warn("write_reg8_data8 slave %x addr %x %x:%x unsuccessful\n", bus, i2c_addr, reg_addr, value);
 		pthread_mutex_unlock(&mutex[bus]);
 		return -HB_DISP_FAILED;
 	}
@@ -1085,3 +1088,98 @@ int32_t ide_i2c_write_reg8_data8(int32_t bus, uint8_t i2c_addr,
 }
 
 #endif
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+int32_t ide_reg_i2c_read_retry(int32_t bus, uint8_t i2c_addr, int32_t reg_width, uint16_t reg_addr)
+{
+	int32_t ret = HB_DISP_SUCCESS;
+	int32_t k, al = 16, dl;
+
+	k = IDE_I2C_RETRY_MAX;
+	do {
+		if (reg_width == (int32_t)I2C_REG16_VAL16) {
+			al = 16;
+			dl = 16;
+			ret = ide_i2c_read_reg16_data16(bus, i2c_addr, reg_addr);
+		} else if (reg_width == (int32_t)I2C_REG16_VAL8) {
+			al = 16;
+			dl = 8;
+			ret = ide_i2c_read_reg16_data8(bus, i2c_addr, reg_addr);
+		} else if (reg_width == (int32_t)I2C_REG8_VAL8) {
+			al = 8;
+			dl = 8;
+			ret = ide_i2c_read_reg8_data8(bus, i2c_addr, reg_addr);
+		} else if (reg_width == (int32_t)I2C_REG8_VAL16) {
+			al = 8;
+			dl = 16;
+			ret = ide_i2c_read_reg8_data16(bus, i2c_addr, reg_addr);
+		} else {
+			vpf_err("reg R%d %d@0x%02x: reg_width %d invalid\n", al, bus, i2c_addr, reg_width);
+			return -HB_DISP_FAILED;
+		}
+		if (ret >= 0) {
+			vpf_dbg("reg R%d %d@0x%02x: 0x%0*x = 0x%0*x\n",
+				al, bus, i2c_addr, al / 4, reg_addr, dl / 4, ret);
+			break;
+		} else {
+			vpf_warn("reg R%d %d@0x%02x: 0x%0*x retry %d\n",
+				al, bus, i2c_addr, al / 4, reg_addr, IDE_I2C_RETRY_MAX + 1 - k);
+		}
+		if (k > 0)
+			usleep(IDE_I2C_RETRY_SLEEP_MS * 1000);
+	} while (k--);
+
+	if (ret < 0)
+		vpf_err("reg R%d %d@0x%02x: 0x%0*x failed\n",
+			al, bus, i2c_addr, al / 4, reg_addr);
+	return ret;
+
+}
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+int32_t ide_reg_i2c_write_retry(uint32_t bus, uint8_t i2c_addr, int32_t reg_width,
+			uint16_t reg_addr, uint16_t value)
+{
+	int32_t ret = HB_DISP_SUCCESS;
+	int32_t k, al, dl;
+
+	k = IDE_I2C_RETRY_MAX;
+	do {
+		if (reg_width == (int32_t)I2C_REG16_VAL16) {
+			al = 16;
+			dl = 16;
+			ret = ide_i2c_write_reg16_data16((int32_t)bus, i2c_addr, reg_addr, value);
+		} else if (reg_width == (int32_t)I2C_REG16_VAL8) {
+			al = 16;
+			dl = 8;
+			ret = ide_i2c_write_reg16_data8((int32_t)bus, i2c_addr, reg_addr, (uint8_t)value);
+		} else if (reg_width == (int32_t)I2C_REG8_VAL8) {
+			al = 8;
+			dl = 8;
+			ret = ide_i2c_write_reg8_data8((int32_t)bus, i2c_addr, reg_addr, (uint8_t)value);
+		} else if (reg_width == (int32_t)I2C_REG8_VAL16) {
+			al = 8;
+			dl = 16;
+			ret = ide_i2c_write_reg8_data16((int32_t)bus, i2c_addr, reg_addr, (uint8_t)value);
+		} else {
+			vpf_err("reg W %d@0x%02x: reg_width %d invalid\n", bus, i2c_addr, reg_width);
+			return -HB_DISP_FAILED;
+		}
+		if (ret == HB_DISP_SUCCESS) {
+			vpf_dbg("reg W%d %d@0x%02x: 0x%0*x = 0x%0*x\n",
+				al, bus, i2c_addr, al / 4, reg_addr, dl / 4, value);
+			break;
+		} else {
+			vpf_warn("reg W%d %d@0x%02x: 0x%0*x = 0x%0*x retry %d\n",
+				al, bus, i2c_addr, al / 4, reg_addr, dl / 4, value,
+				IDE_I2C_RETRY_MAX + 1 - k);
+		}
+
+		if (k > 0)
+			usleep(IDE_I2C_RETRY_SLEEP_MS * 1000);
+	} while (k--);
+
+	if (ret < 0)
+		vpf_err("reg W%d %d@0x%02x: 0x%0*x = 0x%0*x failed\n",
+			al, bus, i2c_addr, al / 4, reg_addr, dl / 4, value);
+	return ret;
+}

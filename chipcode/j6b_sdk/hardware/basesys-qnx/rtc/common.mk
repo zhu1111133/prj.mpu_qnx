@@ -3,7 +3,7 @@ QCONFIG=qconfig.mk
 endif
 include $(QCONFIG)
 
-LIBS+=drvr of fusa-driver regmap interrupt qh slog2
+LIBS+=drvr of fusa-driver qh slog2
 NAME=rtc
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin

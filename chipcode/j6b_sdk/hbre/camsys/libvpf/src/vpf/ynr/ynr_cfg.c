@@ -12,6 +12,53 @@
 #include "vpf_cfg_parse.h"
 #include <stdio.h>
 
+struct max_size_s {
+	uint32_t max_w;
+	uint32_t max_h;
+	uint32_t max_2d3d_w;
+	uint32_t max_2d3d_h;
+};
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+static struct max_size_s ynr_max_size[YNR_MAX_HWID] = {
+	{	//J6P ynr0
+		.max_w = 5696,
+		.max_h = 5696,
+		.max_2d3d_w = 5696,
+		.max_2d3d_h = 5696,
+	},
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+	{	//J6E ynr1
+		.max_w = 4096,
+		.max_h = 4096,
+		.max_2d3d_w = 2048,
+		.max_2d3d_h = 2048,
+	},
+#else
+	{	//J6P ynr1
+		.max_w = 5696,
+		.max_h = 5696,
+		.max_2d3d_w = 5696,
+		.max_2d3d_h = 5696,
+	},
+#endif
+	{	//J6P ynr2
+		.max_w = 5696,
+		.max_h = 5696,
+		.max_2d3d_w = 5696,
+		.max_2d3d_h = 5696
+	},
+	{	//J6P ynr3
+		.max_w = 4096,
+		.max_h = 4096,
+		.max_2d3d_w = 4096,
+		.max_2d3d_h = 4096,
+	},
+};
+
+
+
+
+
 /**
  * @NO{S09E01C02}
  * @ASIL{B}
@@ -57,7 +104,7 @@ int32_t ynr_node_parser_config(void *ynr, ynr_info_t *info)
 {
 	int32_t err_count = 0;
 	cJSON *config;
-
+	struct max_size_s max_size = {0};
 	if (ynr == NULL || info == NULL) {
 		vpf_err("%s ynr or ynr_info_t is NULL", __func__);
 		return -1;
@@ -65,10 +112,14 @@ int32_t ynr_node_parser_config(void *ynr, ynr_info_t *info)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5.04
 	config = cJSON_GetObjectItem(ynr, "config");
 	info->hw_id = (uint32_t)vpf_get_json_value(config, "hw_id");
-	if ((info->hw_id != YNR_CFG_HW_ID)) {
-		vpf_err("%s %d hw_id should be %d.", __func__, __LINE__, YNR_CFG_HW_ID);
-		err_count++;
+	if (info->hw_id >= YNR_MAX_HWID) {
+		vpf_err("%s %d ynr hw_id should be [0-%d).", __func__, __LINE__, YNR_MAX_HWID);
+		return -1;
 	}
+	max_size = ynr_max_size[info->hw_id];
+
+	vpf_dbg("max_w = %d, max_h = %d, max_2d3d_w  = %d, max_2d3d_h = %d\n ", max_size.max_w,
+			max_size.max_h, max_size.max_2d3d_w, max_size.max_2d3d_h);
 	info->link_mode = (uint32_t)vpf_get_json_value(config, "link_mode");
 	if ((info->link_mode > MAX_LINK_MODE_MAX)) {
 		vpf_err("%s %d link_mode should be [0-%d].", __func__, __LINE__, MAX_LINK_MODE_MAX);
@@ -82,16 +133,20 @@ int32_t ynr_node_parser_config(void *ynr, ynr_info_t *info)
 			err_count++;
 		}
 	}
+
 	info->ch_img_width = (uint32_t)vpf_get_json_value(config, "ch_img_width");
-	if ((info->ch_img_width < MAX_IMG_WIDTH_MIN) || (info->ch_img_width > MAX_IMG_WIDTH_MAX) || (info->ch_img_width % MAX_IMG_WIDTH_STEP != 0u)) {
+	if ((info->ch_img_width < MAX_IMG_WIDTH_MIN) ||
+		(info->ch_img_width > max_size.max_w) || (info->ch_img_width % MAX_IMG_WIDTH_STEP != 0u)) {
 		vpf_err("%s %d ch_img_width should be a multiple of %d, and valid range is [%d-%d].", __func__,
-				__LINE__, MAX_IMG_WIDTH_STEP, MAX_IMG_WIDTH_MIN, MAX_IMG_WIDTH_MAX);
+				__LINE__, MAX_IMG_WIDTH_STEP, MAX_IMG_WIDTH_MIN, max_size.max_w);
 		err_count++;
 	}
+
 	info->ch_img_height = (uint32_t)vpf_get_json_value(config, "ch_img_height");
-	if ((info->ch_img_height < MAX_IMG_HEIGHT_MIN) || (info->ch_img_height > MAX_IMG_HEIGHT_MAX) || (info->ch_img_height % MAX_IMG_HEIGHT_STEP != 0u)) {
+	if ((info->ch_img_height < MAX_IMG_HEIGHT_MIN) ||
+		(info->ch_img_height > max_size.max_h) || (info->ch_img_height % MAX_IMG_HEIGHT_STEP != 0u)) {
 		vpf_err("%s %d ch_img_height should be a multiple of %d, and valid range is [%d-%d].", __func__,
-				__LINE__, MAX_IMG_HEIGHT_STEP, MAX_IMG_HEIGHT_MIN, MAX_IMG_HEIGHT_MAX);
+				__LINE__, MAX_IMG_HEIGHT_STEP, MAX_IMG_HEIGHT_MIN, max_size.max_h);
 		err_count++;
 	}
 	info->nr2d_en = (uint32_t)vpf_get_json_value(config, "nr2d_en");
@@ -104,8 +159,10 @@ int32_t ynr_node_parser_config(void *ynr, ynr_info_t *info)
 		vpf_err("%s %d nr2d_en should be [0-1].", __func__, __LINE__);
 		err_count++;
 	}
-	if (info->nr3d_en == 1u && (info->ch_img_width > 2840u || info->ch_img_height > 2840u)) {
-		vpf_err("%s %d ch_img_width & ch_img_height should be < 2840.", __func__, __LINE__);
+
+	if ((info->nr3d_en == 1u || info->nr2d_en == 1u)
+		&& (info->ch_img_width > max_size.max_2d3d_w || info->ch_img_height > max_size.max_2d3d_h)) {
+		vpf_err("%s %d ch_img_width & ch_img_height should be < %d\n", __func__, __LINE__, max_size.max_2d3d_w);
 		err_count++;
 	}
 

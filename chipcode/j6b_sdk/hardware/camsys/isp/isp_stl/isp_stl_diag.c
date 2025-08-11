@@ -41,6 +41,70 @@ static int32_t isp_stl_check_hw(uint32_t hw_id)
 	return HB_SUCCESS;
 }
 
+static uint16_t isp_stl_get_fchm_id(uint32_t hw_id)
+{
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+uint16_t default_fchm_id = ISP_HW3_FCHM_ID;
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIE)
+uint16_t default_fchm_id = ISP_HW1_FCHM_ID;
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+uint16_t default_fchm_id = ISP_HW0_FCHM_ID;
+#endif
+
+	switch (hw_id) {
+		case ISP_HW0:
+			return ISP_HW0_FCHM_ID;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIE)
+		case ISP_HW1:
+			return ISP_HW1_FCHM_ID;
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		case ISP_HW2:
+			return ISP_HW2_FCHM_ID;
+		case ISP_HW3:
+			return ISP_HW3_FCHM_ID;
+#endif
+		default:
+			LOG(LOG_ERR, "hw_id %d, is invaild, it must below ISP_IP_MAX %d", hw_id, ISP_IP_MAX);
+			return default_fchm_id;
+	}
+}
+#ifdef __linux__
+static uint16_t isp_stl_get_module_id(uint32_t hw_id)
+#elif defined(__QNX__)
+uint16_t isp_stl_get_module_id(uint32_t hw_id)
+#endif
+{
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	uint16_t default_module_id = (uint16_t)ModuleId_Isp3;
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
+	uint16_t default_module_id = (uint16_t)ModuleId_Isp1;
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	uint16_t default_module_id = (uint16_t)ModuleId_Isp0;
+#endif
+
+#ifdef __linux__
+	switch (vio_get_hw_id(hw_id)) {
+#elif defined(__QNX__)
+	switch (hw_id) {
+#endif
+		case ISP_HW0:
+			return (uint16_t)ModuleId_Isp0;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIE)
+		case ISP_HW1:
+			return (uint16_t)ModuleId_Isp1;
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		case ISP_HW2:
+			return (uint16_t)ModuleId_Isp2;
+		case ISP_HW3:
+			return (uint16_t)ModuleId_Isp3;
+#endif
+		default:
+			LOG(LOG_ERR, "hw_id %d, is invaild, it must below ISP_IP_MAX %d", hw_id, ISP_IP_MAX);
+			return default_module_id;
+	}
+}
 
 /**
 * @NO{S08E05C01I}
@@ -62,7 +126,7 @@ static int32_t isp_stl_check_hw(uint32_t hw_id)
 * @callergraph
 * @design
 */
-int32_t isp_stl_diag_repot_fault(uint32_t hw_id, uint32_t slot_id, uint32_t isp_fault, aid_module_t module_id)
+int32_t isp_stl_diag_report_fault(uint32_t hw_id, uint32_t slot_id, uint32_t isp_fault, aid_module_t module_id)
 {
 	int32_t ret;
 	struct fchm_info info = {0};
@@ -76,12 +140,19 @@ int32_t isp_stl_diag_repot_fault(uint32_t hw_id, uint32_t slot_id, uint32_t isp_
 	LOG(LOG_WARNING, "[hw%d][slot%d]isp_fault = %d, name:%-64s", hw_id, slot_id, isp_fault,
 	    fault_status_to_str(isp_fault));
 
-	info.fchm_id = (ISP0_HW_ID == hw_id) ? ISP_HW0_FCHM_ID : ISP_HW1_FCHM_ID;
+	info.fchm_id = isp_stl_get_fchm_id(hw_id);
 	info.fchm_err_code = ISP_FCHM_ERR_CODE_FAULT;
-	ret = diag_send_event_hardware_payload(((ISP0_HW_ID == hw_id) ? (uint16_t)ModuleId_Isp0 : (uint16_t)ModuleId_Isp1), (uint16_t)EventId_HardwareStatusErr,
+	ret = diag_send_event_hardware_payload(isp_stl_get_module_id(hw_id), (uint16_t)EventId_HardwareStatusErr,
 				   (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail, &info, payload);
 	if (ret != 0) {
 		LOG(LOG_ERR, "[hw%d][slot%d]diagnose_send_event fail ret = %d, isp_fault = %d", hw_id,
+		    slot_id, ret, isp_fault);
+	}
+
+	ret = diag_send_event_hardware(isp_stl_get_module_id(hw_id), (uint16_t)EventId_HardwareStatusErr,
+				   (uint8_t)NCF_LEVEL, (uint8_t)EventStaSuccess, &info);
+	if (ret != 0) {
+		LOG(LOG_ERR, "[hw%d][slot%d]diagnose send EventStaSuccess fail ret = %d, isp_fault = %d", hw_id,
 		    slot_id, ret, isp_fault);
 	}
 
@@ -147,6 +218,10 @@ static int32_t isp_stl_diag_selfcheck_cb(void *dev, struct diag_cb_info* cb_info
 		return HB_FAILURE;
 	}
 
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	vio_reset_control(ISP_MODULE, hw_id, "isp_rst");
+#endif
+
 	(HB_VOID)isp_stl_post_tests(hw_id);
 
 	vio_hw_resource_put(p_hw_ctx->vps_device[0].vresource);
@@ -211,7 +286,7 @@ static int32_t isp_stl_diag_selfcheck_clear_cb(void *dev, struct diag_cb_info* c
 		info.fchm_id = cb_info->fchm_err.fchm_id;
 		info.fchm_err_code = cb_info->fchm_err.fchm_err_code;
 		info.fchm_fault_sequence = cb_info->fchm_err.fchm_fault_sequence;
-		ret = diag_send_event_hardware(((ISP0_HW_ID == hw_id) ? (uint16_t)ModuleId_Isp0 : (uint16_t)ModuleId_Isp1),
+		ret = diag_send_event_hardware(isp_stl_get_module_id(hw_id),
 						  (uint16_t)EventId_HardwareStatusErr, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail, &info);
 	}
 
@@ -258,7 +333,7 @@ static int32_t isp_stl_diag_fusa_handler_cb(void *dev, struct diag_cb_info* cb_i
 	info.fchm_fault_sequence = cb_info->fchm_err.fchm_fault_sequence;
 
 	/* send EventStaFail */
-	ret = diag_send_event_hardware((ISP0_HW_ID == hw_id) ? (uint16_t)ModuleId_Isp0 : (uint16_t)ModuleId_Isp1,
+	ret = diag_send_event_hardware(isp_stl_get_module_id(hw_id),
 	      (uint16_t)EventId_HardwareStatusErr, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail, &info);
 	if (HB_SUCCESS != ret) {
 		LOG( LOG_ERR,"[hw%d]Sample stl send event fail", hw_id);
@@ -279,7 +354,7 @@ static int32_t isp_stl_diag_fusa_handler_cb(void *dev, struct diag_cb_info* cb_i
 			  bFault);
 
 	/* send EventStaSuccess */
-	ret = diag_send_event_hardware((ISP0_HW_ID == hw_id) ? (uint16_t)ModuleId_Isp0 : (uint16_t)ModuleId_Isp1,
+	ret = diag_send_event_hardware(isp_stl_get_module_id(hw_id),
 	      (uint16_t)EventId_HardwareStatusErr, (uint8_t)NCF_LEVEL, (uint8_t)EventStaSuccess, &info);
 	if (HB_SUCCESS != ret) {
 		LOG(LOG_ERR,"[hw%d]stl send event fail bFault = %d", hw_id, bFault);
@@ -396,9 +471,11 @@ static int32_t isp_stl_diag_periodic_check_cb(void *dev, struct diag_cb_info* cb
 	uint32_t hw_id;
 	isp_hw_ctx_t * p_hw_ctx = HB_NULL;
 	uint32_t isp_version;
+#ifdef __QNX__
 	uint32_t mask[ISP_ECC_CPE_TOP_STATUS_NUM];
 	uint32_t mask_default[ISP_ECC_CPE_TOP_STATUS_NUM] = {0x1eu, 0x1fffu, 0xffffffffu, 0xffffffffu,
 		0xffffffffu, 0x1fffu, 0xffffffffu, 0xffffffffu, 0xffffffffu};
+#endif
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_02
 	hw_id = *(uint32_t *)dev;
@@ -432,6 +509,7 @@ static int32_t isp_stl_diag_periodic_check_cb(void *dev, struct diag_cb_info* cb
 	} else {
 		LOG(LOG_NOTICE, "[hw%d]isp_stl_diag_periodic_check_cb is ok", hw_id);
 	}
+#ifdef __QNX__
 	mask[0] = ioread32((HB_VOID *)(&p_hw_ctx->isp_addr.isp_ipe_vir->isp_mission_int_mask0));
 	mask[1] = ioread32((HB_VOID *)(&p_hw_ctx->isp_addr.isp_ipe_vir->isp_mission_int_mask1));
 	mask[2] = ioread32((HB_VOID *)(&p_hw_ctx->isp_addr.isp_ipe_vir->isp_mission_int_mask2));
@@ -446,10 +524,11 @@ static int32_t isp_stl_diag_periodic_check_cb(void *dev, struct diag_cb_info* cb
 			osal_sema_up(&p_hw_ctx->hw_sem);
 			LOG(LOG_ERR, "[hw%d]isp_stl_diag_periodic_check_cb mask%u fail, mask=0x%x default=0x%x",
 					hw_id, i, mask[i], mask_default[i]);
-			diag_send_event_software(((ISP0_HW_ID == hw_id) ? (uint16_t)ModuleId_Isp0 : (uint16_t)ModuleId_Isp1), (uint16_t)EventId_MaskRegErr, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail);
+			diag_send_event_software(isp_stl_get_module_id(hw_id), (uint16_t)EventId_MaskRegErr, (uint8_t)NCF_LEVEL, (uint8_t)EventStaFail);
 			return DIAG_PERIODIC_CHECK_MASK_INVALID;
 		}
 	}
+#endif
 
 	osal_sema_up(&p_hw_ctx->hw_sem);
 
@@ -485,7 +564,7 @@ int32_t isp_stl_diagnose_register(uint32_t hw_id)
 		return HB_FAILURE;
 	}
 
-	register_info.module_id = (ISP0_HW_ID == hw_id) ? (uint16_t)ModuleId_Isp0 : (uint16_t)ModuleId_Isp1;
+	register_info.module_id = isp_stl_get_module_id(hw_id);
 	register_info.selfcheck_cb = isp_stl_diag_selfcheck_cb;
 	register_info.clear_cb = isp_stl_diag_selfcheck_clear_cb;
 	register_info.fusa_handler_cb = isp_stl_diag_fusa_handler_cb;
@@ -493,7 +572,7 @@ int32_t isp_stl_diagnose_register(uint32_t hw_id)
 	register_info.periodic_check_cb = isp_stl_diag_periodic_check_cb;
 	register_info.data = &p_hw_ctx->hw_id;
 
-	(void)diag_set_stl_location((ISP0_HW_ID == hw_id) ? (uint16_t)ModuleId_Isp0 : (uint16_t)ModuleId_Isp1, (int8_t)KERNEL_SPACE_STL);
+	(void)diag_set_stl_location(isp_stl_get_module_id(hw_id), (int8_t)KERNEL_SPACE_STL);
 	ret = diag_fusa_func_register(&register_info);
 	if (ret) {
 		LOG(LOG_ERR, "[hw%d]diag_fusa_func_register fail, ret = %d", hw_id, ret);
@@ -533,7 +612,7 @@ int32_t isp_stl_diagnose_unregister(uint32_t hw_id)
 		return HB_FAILURE;
 	}
 
-	ret = diag_fusa_func_unregister((ISP0_HW_ID == hw_id) ? (uint16_t)ModuleId_Isp0 : (uint16_t)ModuleId_Isp1);
+	ret = diag_fusa_func_unregister(isp_stl_get_module_id(hw_id));
 	if (ret < 0) {
 		LOG(LOG_ERR, "[hw%d]isp diag_fusa_func_unregister fail, ret(%d)", hw_id, ret);
 		return ret;

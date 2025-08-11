@@ -11,10 +11,9 @@
 #include <string.h>
 #include <fcntl.h>
 #include <errno.h>
-#include <devctl.h>
 #include <pthread.h>
-
 #ifdef __QNX__
+#include <devctl.h>
 #include <sys/neutrino.h>
 #include <sys/iomsg.h>
 #endif
@@ -62,13 +61,16 @@ out:
 	return ret;
 }
 
-#define osal_ioctl(handle, cmd, data, size)					\
-	({																															\
-		int __ret, __ret_value = -1;                       					\
-		__ret = devctl((handle), (cmd), (data), (size), &__ret_value);  \
-		errno = ((__ret == EOK) ? (-__ret_value) : (__ret));					\
-		(__ret == EOK) ? __ret_value : __ret;							\
-	})
+static int32_t inline dev_ioctl(int32_t handle, int32_t cmd, void *data, size_t size)
+{
+	int __ret, __ret_value = -1;
+	__ret = devctl((handle), (cmd), (data), (size), &__ret_value);
+	__ret = (__ret == EOK) ? __ret_value : -__ret;
+	errno = -__ret;
+	return __ret;
+}
+
+#define osal_ioctl(handle, cmd, data, size)  dev_ioctl((handle), (cmd), (data), (size));
 #else
 #define osal_ioctl(handle, cmd, data, size) ioctl((handle), (cmd), (data))
 #endif
@@ -80,7 +82,22 @@ out:
 #endif /* __cplusplus */
 
 #ifdef __QNX__
+#ifndef _IOC_NR
+#define _IOC_NR(nr)     (((nr) >> 0) & ((1 << 8) - 1))
+#endif
+
+#ifndef CLOCK_MONOTONIC_RAW
 #define CLOCK_MONOTONIC_RAW  CLOCK_MONOTONIC
+#endif
+
+inline  uint16_t bswap_16(uint16_t data)
+{
+    uint16_t i, tmp;
+	tmp = 0;
+    for(i = 0; i < 4; i++)
+        tmp |= (((data & (0xf << 4*i)) >> 4*i) << ((3-i)*4));
+    return tmp;
+}
 #endif
 
 #endif // HB_COMM_OSAL_H_

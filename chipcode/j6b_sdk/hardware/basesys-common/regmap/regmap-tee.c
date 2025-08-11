@@ -16,20 +16,11 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#if defined(REGMAP_QNX)
-#include <linux_compat.h>
-#include <regmap/internal.h>
-#include "regmap-ipc_qnx.h"
-#else
-#include <linux/err.h>
-#include <linux/of.h>
-#include <linux/io.h>
-#include <linux/module.h>
-#include <linux/regmap.h>
-#include <linux/slab.h>
-#include <linux/arm-smccc.h>
-
+#include <osal.h>
 #include "internal.h"
+#include "regmap-tee.h"
+#ifdef __QNX__
+#include "regmap-ipc_qnx.h"
 #endif
 
 // coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
@@ -87,7 +78,6 @@ static void hobot_smccc_smc(unsigned long a0, unsigned long a1,
 			    unsigned long a6, unsigned long a7,
 			    struct arm_smccc_res *res)
 {
-	regmap_dbg("fid:0x%lx, cmd:0x%lx, reg:0x%lx, val:0x%lx, mask:0x%lx\n", a0, a1, a2, a3, a4);
 	arm_smccc_smc(a0, a1, a2, a3, a4, a5, a6, a7, res);
 }
 
@@ -650,6 +640,13 @@ struct regmap *__regmap_init_tee(struct device *dev, struct device_node *np,
 			     lock_name);
 }
 
+// coverity[misra_c_2012_rule_5_1_violation:SUPPRESS], ## violation reason SYSSW_V_5.1_01
+// coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+// coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+// coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+EXPORT_SYMBOL_GPL(__regmap_init_tee);
+
 /**
  * @NO{S18E15C01I}
  * @ASIL{B}
@@ -687,3 +684,12 @@ __devm_regmap_init_tee(struct device *dev, struct device_node *np,
 	return __devm_regmap_init(dev, &regmap_tee, ctx, config, lock_key,
 				  lock_name);
 }
+
+// coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+// coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+// coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+// coverity[misra_c_2012_rule_5_1_violation:SUPPRESS], ## violation reason SYSSW_V_5.1_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+EXPORT_SYMBOL_GPL(__devm_regmap_init_tee);
+
+MODULE_LICENSE("GPL v2");

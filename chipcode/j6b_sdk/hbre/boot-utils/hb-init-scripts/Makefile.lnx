@@ -30,7 +30,7 @@ all: install deb
 
 install:
 	@mkdir -p ${MODULE_OUT_DIR}/
-	rsync -a ${SRC_PATH}/ ${MODULE_OUT_DIR}/ --exclude="Kconfig" --exclude="Makefile"
+	rsync -a ${SRC_PATH}/ ${MODULE_OUT_DIR}/ --exclude="Kconfig" --exclude="Makefile" --exclude="Makefile.lnx" --exclude="aarch64/" --exclude="Makefile.qnx" --exclude="common.mk" --exclude="usr/bin/hobot-log-j6e-qnx" --exclude="usr/bin/hobot-log-j6b-qnx" --exclude="usr/bin/dumpstat" --exclude="usr/bin/hobot-qnx-kdump" --exclude="usr/bin/hobot-qnx-log.sh"
 
 clean:
 	rm -f ${PRODUCT_DEB_DIR}/**/${MODULE_NAME}*.deb

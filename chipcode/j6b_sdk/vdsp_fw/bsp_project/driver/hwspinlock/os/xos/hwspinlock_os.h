@@ -23,10 +23,12 @@
 // #define DEBUG
 /* convenience wrappers for printing errors and debug messages */
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define hwlock_err(fmt, ...) printf("hwlock-drv: %s()[%d] error: "fmt, __func__, __LINE__, ##__VA_ARGS__)
+#define hwlock_err(fmt, ...) printf("hwlock-drv: [DSP%u] %s()[%d] error: "fmt, xthal_get_prid(), \
+								__func__, __LINE__, ##__VA_ARGS__)
 #ifdef DEBUG
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define hwlock_dbg(fmt, ...) printf("hwlock-drv: %s()[%d] debug: "fmt, __func__, __LINE__, ##__VA_ARGS__)
+#define hwlock_dbg(fmt, ...) printf("hwlock-drv: [DSP%u] %s()[%d] debug: "fmt, xthal_get_prid(), \
+								__func__, __LINE__, ##__VA_ARGS__)
 #else
 #define hwlock_dbg(fmt, ...)
 #endif

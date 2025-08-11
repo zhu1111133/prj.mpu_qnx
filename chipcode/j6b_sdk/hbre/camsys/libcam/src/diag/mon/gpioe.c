@@ -225,8 +225,10 @@ void gpio_value_record(struct diag_mon_list *dlist_nodes, diag_node_info_t **dno
 					vin_dbg("gpio_fd %d: gpio_index %d gpio_value %d \n", dnode_s->diag_info.t.gpio.gpio_fd,
 																dnode_s->diag_info.t.gpio.gpio_index, gpio_data_record);
 					if (gpio_data_record) {
+						//coverity[BAD_SHIFT : SUPPRESS]
 						(*gpio_val) = (*gpio_val) | (1UL << index);
 					} else {
+						//coverity[BAD_SHIFT : SUPPRESS]
 						(*gpio_val) = (*gpio_val) & ~(1UL << index);
 					}
 				}
@@ -245,6 +247,7 @@ void gpio_value_record(struct diag_mon_list *dlist_nodes, diag_node_info_t **dno
 			}
 #endif
 		} else {
+			//coverity[BAD_SHIFT : SUPPRESS]
 			(*gpio_val) = (*gpio_val) & ~(1UL << index);
 		}
 
@@ -319,7 +322,7 @@ static void *gpioe_epoll_thread(void *egpio_head)
 		}
 		usleep(10*1000);
 	}
-	pthread_setname_np(0, MON_EGPIO_TH);
+	camera_prctl_setname(MON_EGPIO_TH);
 	clock_gettime(CLOCK_MONOTONIC_RAW, &enter);
 	mon_pre_read_gpio_sublist(mon_egpio);
 	while (mon_egpio->mgr->diag_run) {
@@ -389,6 +392,7 @@ static void *gpioe_epoll_thread(void *egpio_head)
 		pthread_mutex_lock(&dlist_nodes->list_lock);
 
 		for (index = 0; (uint32_t)index < MON_GPIO_MAX; index++) {
+			//coverity[BAD_SHIFT : SUPPRESS]
 			if ((gpio_change_mask & (1UL << (uint32_t)index)) == 0U) {
 				continue;
 			}
@@ -397,7 +401,8 @@ static void *gpioe_epoll_thread(void *egpio_head)
 			if (dnode == NULL || dnode->node_report_next != NULL) {
 				continue;
 			}
-			if ((dnode->diag_id == 0U) && (dnode->diag_info.t.gpio.gpio_index == 0U))
+			if (((dnode->diag_id == 0U) && (dnode->diag_info.t.gpio.gpio_index == 0U))
+				|| (dnode->diag_info.t.gpio.gpio_fd <= 0))
 				continue;
 			dnode->diag_info.t.gpio.gpio_value =
 					mon_gpio_soft_filter(0, dnode);
@@ -406,18 +411,20 @@ static void *gpioe_epoll_thread(void *egpio_head)
 				dnode->diag_info.t.gpio.gpio_value);
 		}
 		for (index = 0; (uint32_t)index < MON_GPIO_MAX; index++) {
+			//coverity[BAD_SHIFT : SUPPRESS]
 			if ((gpio_change_mask & (1UL << (uint32_t)index)) == 0U) {
 				continue;
 			}
 			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5.01
 			dnode = (diag_node_info_t *)dnode_arry[index];
-			if (dnode == NULL) {
+			if ((dnode == NULL) || (dnode->diag_info.t.gpio.gpio_fd <= 0)) {
 				continue;
 			}
 			fault = mon_node_fault_judging(dnode);
 			if ((dnode->diag_flag & DIAG_MON_DELAY) == 0u) {
 				if ((uint32_t)fault != dnode->diag_status) {
-					if ((fault == 0) && (DIAG_SUBTYPE(dnode->diag_id) == (uint32_t)DES_UNLOCK)) {
+					if ((fault == 0) && (DIAG_DEVTYPE(dnode->diag_id) != (uint32_t)CAM_TXS) &&
+						(DIAG_SUBTYPE(dnode->diag_id) == (uint32_t)DES_UNLOCK)) {
 						vin_dbg("there is ok but status changed, so clear all sub node status\n");
 						clear_flag = 1;
 					} else {

@@ -112,14 +112,14 @@ static inline void iommu_iotlb_gather_init(struct iommu_iotlb_gather *gather)
 
 static inline void iommu_flush_iotlb_all(struct iommu_domain *domain)
 {
-	if (domain->ops->flush_iotlb_all)
+	if (domain->ops->flush_iotlb_all != NULL)
 		domain->ops->flush_iotlb_all(domain);
 }
 
 static inline void iommu_iotlb_sync(struct iommu_domain *domain,
 				  struct iommu_iotlb_gather *iotlb_gather)
 {
-	if (domain->ops->iotlb_sync)
+	if (domain->ops->iotlb_sync != NULL)
 		domain->ops->iotlb_sync(domain, iotlb_gather);
 
 	iommu_iotlb_gather_init(iotlb_gather);
@@ -140,10 +140,10 @@ static inline
 bool iommu_iotlb_gather_is_disjoint(struct iommu_iotlb_gather *gather,
 				    unsigned long iova, size_t size)
 {
-	unsigned long start = iova, end = start + size - 1;
+	unsigned long start = iova, end = start + size - 1UL;
 
-	return gather->end != 0 &&
-		(end + 1 < gather->start || start > gather->end + 1);
+	return gather->end != 0UL &&
+		(end + 1UL < gather->start || start > gather->end + 1UL);
 }
 
 
@@ -160,7 +160,7 @@ bool iommu_iotlb_gather_is_disjoint(struct iommu_iotlb_gather *gather,
 static inline void iommu_iotlb_gather_add_range(struct iommu_iotlb_gather *gather,
 						unsigned long iova, size_t size)
 {
-	unsigned long end = iova + size - 1;
+	unsigned long end = iova + size - 1UL;
 
 	if (gather->start > iova)
 		gather->start = iova;
@@ -188,7 +188,7 @@ static inline void iommu_iotlb_gather_add_page(struct iommu_domain *domain,
 	 * a different granularity, then sync the TLB so that the gather
 	 * structure can be rewritten.
 	 */
-	if ((gather->pgsize && gather->pgsize != size) ||
+	if ((gather->pgsize != 0UL && gather->pgsize != size) ||
 	    iommu_iotlb_gather_is_disjoint(gather, iova, size))
 		iommu_iotlb_sync(domain, gather);
 

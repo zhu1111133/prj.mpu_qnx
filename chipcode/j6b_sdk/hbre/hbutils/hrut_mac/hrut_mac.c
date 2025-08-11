@@ -44,6 +44,8 @@ static int check_mac_para(char *c, int len)
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 int main(int argc, char **argv)
 {
 	char flag[6] = { 0 };
@@ -71,6 +73,26 @@ int main(int argc, char **argv)
         mac_offset = VEEPROMBAK_ETH0_MACADDR_OFFSET;
         mac_size = VEEPROMBAK_ETH0_MACADDR_SIZE;
         mac_path = "/tmp/ip_mac_eth0";
+		num = 3;
+    } else if (argc > 2 && (0 == strncmp(argv[2], "eth2", strlen(argv[2])))) {
+        mac_offset = VEEPROMBAK_ETH2_MACADDR_OFFSET;
+        mac_size = VEEPROMBAK_ETH2_MACADDR_SIZE;
+        mac_path = "/tmp/ip_mac_eth2";
+		num = 3;
+    } else if (argc > 2 && (0 == strncmp(argv[2], "eth3", strlen(argv[2])))) {
+        mac_offset = VEEPROMBAK_ETH3_MACADDR_OFFSET;
+        mac_size = VEEPROMBAK_ETH3_MACADDR_SIZE;
+        mac_path = "/tmp/ip_mac_eth3";
+		num = 3;
+    } else if (argc > 2 && (0 == strncmp(argv[2], "eth4", strlen(argv[2])))) {
+        mac_offset = VEEPROMBAK_ETH4_MACADDR_OFFSET;
+        mac_size = VEEPROMBAK_ETH4_MACADDR_SIZE;
+        mac_path = "/tmp/ip_mac_eth4";
+		num = 3;
+    } else if (argc > 2 && (0 == strncmp(argv[2], "eth5", strlen(argv[2])))) {
+        mac_offset = VEEPROMBAK_ETH5_MACADDR_OFFSET;
+        mac_size = VEEPROMBAK_ETH5_MACADDR_SIZE;
+        mac_path = "/tmp/ip_mac_eth5";
 		num = 3;
     } else {
         mac_offset = VEEPROMBAK_ETH0_MACADDR_OFFSET;
@@ -117,7 +139,6 @@ int main(int argc, char **argv)
 		}
 		addr = argv[num];
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-		//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
 		if (check_mac_para(addr, strlen(addr))) {
 			printf("Error: invalid MAC value %s !\n", addr);
 			help();

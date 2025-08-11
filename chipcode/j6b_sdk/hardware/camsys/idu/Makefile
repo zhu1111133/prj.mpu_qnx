@@ -35,7 +35,7 @@ ccflags-y += -I$(srctree)/drivers/gpu/drm/hobot/ide/hardware
 endif
 
 ifneq ($(CONFIG_HOBOT_IDU_VNODE),)
-hobot_idu_vnode-y:= hobot_idu_vnode_dev.o hobot_idu_vnode_ops.o hobot_idu_vnode_debug.o hobot_idu_vnode_dev_linux.o hobot_idu_vnode_dev_os.o
+hobot_idu_vnode-y:= hobot_idu_vnode_dev.o hobot_idu_vnode_ops.o hobot_idu_vnode_debug.o
 obj-$(CONFIG_HOBOT_IDU_VNODE) += hobot_idu_vnode.o
 endif
 

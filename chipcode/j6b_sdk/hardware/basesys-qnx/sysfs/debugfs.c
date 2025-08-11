@@ -172,31 +172,60 @@ ssize_t simple_attr_write_signed(struct file *file_flag, const char __user *buf,
 {
 	return simple_attr_write_xsigned(file_flag, buf, len, ppos, true);
 }
+
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_HIS_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
+static struct dentry* debugfs_get_entry(struct dentry *parent, const char *name)
+{
+	struct dentry *tmp, *entry;
+	struct dentry *found = NULL;
+
+	osal_spin_lock(&parent->d_lock);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],  ## violation reason SYSSW_V_20.7_01
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	osal_list_for_each_entry_safe(entry, tmp, &parent->child, list) {
+		if (entry->is_dir) {
+			found = debugfs_get_entry(entry, name);
+			if (found != NULL)
+				break;
+			continue;
+		}
+
+		if (strcmp(entry->name, name) == 0) {
+			found = entry;
+			break;
+		}
+	}
+	osal_spin_unlock(&parent->d_lock);
+
+	return found;
+}
+
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_06
 static int32_t osal_debugfs_show(struct sysfs *sys, const char *name, char *buf, uint32_t len)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	struct dentry *root = (struct dentry *)sys->priv;
-	struct dentry *tmp, *entry;
+	struct dentry *entry = NULL;
 	int32_t ret = 0;
 	loff_t ppos = 0;
 
-	osal_spin_lock(&root->d_lock);
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_03
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],  ## violation reason SYSSW_V_20.7_01
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
-	osal_list_for_each_entry_safe(entry, tmp, &root->child, list) {
-		if(strcmp(entry->name, name) == 0) {
-			entry->inode_info.i_private = entry->priv_data;
-			entry->ops->open(&entry->inode_info, &entry->file_info);
-			if (entry->ops->read != NULL)
-				ret = (int32_t)entry->ops->read(&entry->file_info, buf, len, &ppos);
-			if (entry->ops->release != NULL)
-				entry->ops->release(&entry->inode_info, &entry->file_info);
-			break;
-		}
+	if (root == NULL) {
+		return 0;
 	}
-	osal_spin_unlock(&root->d_lock);
+
+	entry = debugfs_get_entry(root, name);
+	if (entry == NULL) {
+		return 0;
+	}
+
+	entry->inode_info.i_private = entry->priv_data;
+	entry->ops->open(&entry->inode_info, &entry->file_info);
+	if (entry->ops->read != NULL)
+		ret = (int32_t)entry->ops->read(&entry->file_info, buf, len, &ppos);
+	if (entry->ops->release != NULL)
+		entry->ops->release(&entry->inode_info, &entry->file_info);
 
 	return ret;
 }
@@ -206,24 +235,24 @@ static int32_t osal_debugfs_store(struct sysfs *sys, const char *name, char *buf
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	struct dentry *root = (struct dentry *)sys->priv;
-	struct dentry *tmp, *entry;
+	struct dentry *entry;
 	loff_t ppos = 0;
 
-	osal_spin_lock(&root->d_lock);
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_03
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],  ## violation reason SYSSW_V_20.7_01
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
-	osal_list_for_each_entry_safe(entry, tmp, &root->child, list) {
-		if(strcmp(entry->name, name) == 0) {
-			entry->inode_info.i_private = entry->priv_data;
-			entry->ops->open(&entry->inode_info, &entry->file_info);
-			if (entry->ops->write != NULL)
-				entry->ops->write(&entry->file_info, buf, len, &ppos);
-			if (entry->ops->release != NULL)
-				entry->ops->release(&entry->inode_info, &entry->file_info);
-		}
+	if (root == NULL) {
+		return 0;
 	}
-	osal_spin_unlock(&root->d_lock);
+
+	entry = debugfs_get_entry(root, name);
+	if (entry == NULL) {
+		return 0;
+	}
+
+	entry->inode_info.i_private = entry->priv_data;
+	entry->ops->open(&entry->inode_info, &entry->file_info);
+	if (entry->ops->write != NULL)
+		entry->ops->write(&entry->file_info, buf, len, &ppos);
+	if (entry->ops->release != NULL)
+		entry->ops->release(&entry->inode_info, &entry->file_info);
 
 	return 0;
 }
@@ -238,45 +267,82 @@ struct dentry *debugfs_create_dir(const char *name, struct dentry *parent)
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	entry = osal_kzalloc(sizeof(struct dentry), OSAL_KMALLOC_KERNEL);
-	if (entry == NULL)
-		return NULL;
-
-	sys_fs = &entry->sys_fs;
-	if (parent != NULL) {
-		ret = snprintf(sys_fs->path, sizeof(sys_fs->path), "%s/%s", parent->sys_fs.path, name);
-	} else {
-		ret = snprintf(sys_fs->path, sizeof(sys_fs->path), "/sys/kernel/debug/%s", name);
-	}
-	if (ret <= 0) {
-		osal_kfree(entry);
-		return NULL;
-	}
-	entry->child_cnt = 0;
-	entry->is_dir = true;
-	strncpy(entry->name, name, sizeof(entry->name) - 1U);
-
-	sys_fs->self = NULL;
-	sys_fs->nbytes = MAX_DEBUGFS_DATA_SIZE;
-	sys_fs->isparam = 0;
-	sys_fs->exit = 0;
-	sys_fs->root = NULL;
-	sys_fs->priv = entry;
-
-	osal_spin_init(&entry->d_lock);
-	osal_list_head_init(&entry->child);
-	osal_list_head_init(&entry->list);
-
-	ret = os_sysfs_init(sys_fs);
-	if (ret < 0) {
-		osal_kfree(entry);
+	if (entry == NULL) {
 		return NULL;
 	}
 
 	if (parent != NULL) {
+		sys_fs = parent->sys_fs;
+		entry->sys_fs = sys_fs;
+
+		strncpy(entry->name, name, sizeof(entry->name) - 1U);
+		entry->child_cnt = 0;
+		entry->is_dir = true;
+
+		entry->node.name = entry->name;
+		entry->node.isdir = 1;
+		osal_list_head_init(&entry->node.child_head);
+
+		if (parent->is_root) {
+			entry->node.parent = NULL;
+		} else {
+			entry->node.parent = &parent->node;
+		}
+
+		ret = os_sysfs_create_file(sys_fs, &entry->node);
+		if (ret != 0) {
+			osal_pr_err("%s: create debugfs node %s error\n", __func__, entry->name);
+			osal_kfree(entry);
+			return NULL;
+		}
+
+		osal_spin_init(&entry->d_lock);
+		osal_list_head_init(&entry->child);
+		osal_list_head_init(&entry->list);
+
 		entry->d_parent = parent;
 		osal_spin_lock(&parent->d_lock);
 		osal_list_add(&entry->list, &parent->child);
+		parent->child_cnt++;
 		osal_spin_unlock(&parent->d_lock);
+	} else {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+		sys_fs = osal_kzalloc(sizeof(struct sysfs), OSAL_KMALLOC_KERNEL);
+		if (sys_fs == NULL) {
+			osal_kfree(entry);
+			return NULL;
+		}
+
+		entry->sys_fs = sys_fs;
+		entry->d_parent = NULL;
+		entry->is_root = true;
+
+		ret = snprintf(sys_fs->path, sizeof(sys_fs->path), "/sys/kernel/debug/%s", name);
+
+		if (ret <= 0) {
+			osal_kfree(entry);
+			return NULL;
+		}
+		entry->child_cnt = 0;
+		entry->is_dir = true;
+		strncpy(entry->name, name, sizeof(entry->name) - 1U);
+
+		sys_fs->self = NULL;
+		sys_fs->nbytes = MAX_DEBUGFS_DATA_SIZE;
+		sys_fs->isparam = 0;
+		sys_fs->exit = 0;
+		sys_fs->root = NULL;
+		sys_fs->priv = entry;
+
+		osal_spin_init(&entry->d_lock);
+		osal_list_head_init(&entry->child);
+		osal_list_head_init(&entry->list);
+
+		ret = os_sysfs_init(sys_fs);
+		if (ret < 0) {
+			osal_kfree(entry);
+			return NULL;
+		}
 	}
 
 	return entry;
@@ -298,7 +364,7 @@ struct dentry *debugfs_create_file(const char *name, umode_t mode,
 
 	if (parent->child_cnt > (uint32_t)MAX_DEBUGFS_CHILED_NODE - 2U) {
 		osal_pr_err("%s: %s exceed max node num %d\n", __func__,
-				parent->sys_fs.path, MAX_DEBUGFS_CHILED_NODE - 1);
+				parent->sys_fs->path, MAX_DEBUGFS_CHILED_NODE - 1);
 		return NULL;
 	}
 
@@ -307,7 +373,7 @@ struct dentry *debugfs_create_file(const char *name, umode_t mode,
 	if (entry == NULL)
 		return NULL;
 
-	sys_fs = &parent->sys_fs;
+	sys_fs = parent->sys_fs;
 
 	strncpy(entry->name, name, sizeof(entry->name) - 1U);
 	entry->child_cnt = 0;
@@ -317,6 +383,11 @@ struct dentry *debugfs_create_file(const char *name, umode_t mode,
 	entry->node.isdir = 0;
 	entry->node.func.show = osal_debugfs_show;
 	entry->node.func.store = osal_debugfs_store;
+	if (parent->is_root) {
+		entry->node.parent = NULL;
+	} else {
+		entry->node.parent = &parent->node;
+	}
 
 	ret = os_sysfs_create_file(sys_fs, &entry->node);
 	if (ret != 0) {
@@ -343,26 +414,34 @@ struct dentry *debugfs_create_file(const char *name, umode_t mode,
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_04
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
-void debugfs_remove(struct dentry *dentry_flag)
+//coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_HIS_CYCLE_01
+//coverity[misra_c_2012_rule_17_2_violation:SUPPRESS], ## violation reason SYSSW_V_17.2_01
+void debugfs_remove(struct dentry *p_dentry)
 {
 	struct dentry *d_child = NULL;
 	struct dentry *d_parent = NULL;
 	struct dentry *temp = NULL;
 	int32_t ret = 0;
 
-	if (dentry_flag == NULL)
+	if (p_dentry == NULL)
 		return;
 
-	if (dentry_flag->is_dir) {
-		osal_spin_lock(&dentry_flag->d_lock);
+	if (p_dentry->is_dir) {
+		osal_spin_lock(&p_dentry->d_lock);
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_03
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],  ## violation reason SYSSW_V_20.7_01
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
-		osal_list_for_each_entry_safe(d_child, temp, &dentry_flag->child, list) {
+		osal_list_for_each_entry_safe(d_child, temp, &p_dentry->child, list) {
 			osal_list_del(&d_child->list);
-			dentry_flag->child_cnt--;
+			p_dentry->child_cnt--;
+
+			if (d_child->is_dir) {
+				debugfs_remove(d_child);
+				continue;
+			}
+
 			//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
-			ret = os_sysfs_delete_file(&dentry_flag->sys_fs, &d_child->node);
+			ret = os_sysfs_delete_file(p_dentry->sys_fs, &d_child->node);
 			if (ret != 0) {
 				osal_pr_err("%s: delete debugfs node %s error\n", __func__, d_child->name);
 				return;
@@ -370,27 +449,36 @@ void debugfs_remove(struct dentry *dentry_flag)
 
 			osal_kfree(d_child);
 		}
-		osal_spin_unlock(&dentry_flag->d_lock);
+		osal_spin_unlock(&p_dentry->d_lock);
 
-		os_sysfs_exit(&dentry_flag->sys_fs);
+		if (p_dentry->is_root) {
+			os_sysfs_exit(p_dentry->sys_fs);
+			osal_kfree(p_dentry->sys_fs);
+		} else {
+			ret = os_sysfs_delete_file(p_dentry->sys_fs, &p_dentry->node);
+			if (ret != 0) {
+				osal_pr_err("%s: delete debugfs node %s error\n", __func__, p_dentry->name);
+				return;
+			}
+		}
 	} else {
-		d_parent = dentry_flag->d_parent;
+		d_parent = p_dentry->d_parent;
 		if (d_parent != NULL) {
 			//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
-			ret = os_sysfs_delete_file(&d_parent->sys_fs, &dentry_flag->node);
+			ret = os_sysfs_delete_file(d_parent->sys_fs, &p_dentry->node);
 			if (ret != 0) {
-				osal_pr_err("%s: delete debugfs node %s error\n", __func__, dentry_flag->name);
+				osal_pr_err("%s: delete debugfs node %s error\n", __func__, p_dentry->name);
 				return;
 			}
 
 			osal_spin_lock(&d_parent->d_lock);
-			osal_list_del(&dentry_flag->list);
+			osal_list_del(&p_dentry->list);
 			d_parent->child_cnt--;
 			osal_spin_unlock(&d_parent->d_lock);
 		} else {
-			osal_pr_err("%s: debugfs node %s d_parent is null\n", __func__, dentry_flag->name);
+			osal_pr_err("%s: debugfs node %s d_parent is null\n", __func__, p_dentry->name);
 		}
 	}
 
-	osal_kfree(dentry_flag);
+	osal_kfree(p_dentry);
 }

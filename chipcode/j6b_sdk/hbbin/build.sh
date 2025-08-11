@@ -30,10 +30,10 @@ function mk_bl31
 {
 	if [ "${HR_TARGET_MODE}" = "debug" ]; then
 		mkdir -p ${TARGET_DEPLOY_DIR}/bl31/
-		cpfiles ${SRC_HBBIN_DIR}/boot/j6e/debug/bl31.bin ${TARGET_DEPLOY_DIR}/bl31/
+		cpfiles ${SRC_HBBIN_DIR}/boot/j6b/debug/bl31.bin ${TARGET_DEPLOY_DIR}/bl31/
 	elif [ "${HR_TARGET_MODE}" = "release" ]; then
 		mkdir -p ${TARGET_DEPLOY_DIR}/bl31/
-		cpfiles ${SRC_HBBIN_DIR}/boot/j6e/release/bl31.bin ${TARGET_DEPLOY_DIR}/bl31/
+		cpfiles ${SRC_HBBIN_DIR}/boot/j6b/release/bl31.bin ${TARGET_DEPLOY_DIR}/bl31/
 	fi
 }
 
@@ -45,14 +45,10 @@ function mk_misc
 
 function mk_acore_cfg
 {
-	local board='j6e'
-
-	${SRC_HBBIN_DIR}/boot/${board}/bl31-dts/build.sh all
+	${SRC_HBBIN_DIR}/boot/${HR_TARGET_PROJECT}/bl31-dts/build.sh all
 
 	mkdir -p ${TARGET_DEPLOY_DIR}/acore_cfg/
-	cpfiles ${OUTPUT_BUILD_DIR}/hbbin/boot/${board}/bl31-dts/hobot-j6e-fpga-bl31.dtb ${TARGET_DEPLOY_DIR}/acore_cfg/
-	cpfiles ${OUTPUT_BUILD_DIR}/hbbin/boot/${board}/bl31-dts/hobot-j6e-bl31.dtb ${TARGET_DEPLOY_DIR}/acore_cfg/
-	cpfiles ${OUTPUT_BUILD_DIR}/hbbin/boot/${board}/bl31-dts/hobot-bl31-dtb.bin ${TARGET_DEPLOY_DIR}/acore_cfg/
+	cp ${OUTPUT_BUILD_DIR}/${HB_PKG_HBBIN_PATH}/boot/${HR_TARGET_PROJECT}/bl31-dts/hobot-${HR_TARGET_PROJECT}-bl31.dtb ${TARGET_DEPLOY_DIR}/acore_cfg/hobot-j6x-bl31.dtb
 }
 
 function mk_hsm

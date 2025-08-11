@@ -15,11 +15,10 @@ uint64_t tuning_gettime_us(void)
 {
 	struct timespec tp;
 	uint64_t timeTmp;
-#ifdef __QNX__
-	(void)clock_gettime(CLOCK_MONOTONIC, &tp);
-#endif
 #ifdef __linux__
 	(void)clock_gettime(CLOCK_MONOTONIC_RAW, &tp);
+#elif defined(__QNX__)
+	(void)clock_gettime(CLOCK_MONOTONIC, &tp);
 #endif
 	timeTmp = (((uint64_t)tp.tv_sec * 1000000) +
 		   ((uint64_t)tp.tv_nsec / 1000));

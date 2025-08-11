@@ -1,13 +1,14 @@
-EXTRA_SRCVPATH += $(PROJECT_ROOT)/src/
-EXTRA_SRCVPATH += $(PROJECT_ROOT)/src/hw_io/bpu_hw_io_j6/
-EXTRA_SRCVPATH += $(PROJECT_ROOT)/src/hw_io/bpu_hw_io_j6/message/
-EXTRA_SRCVPATH += $(PROJECT_ROOT)/src/hw_io/bpu_hw_io_j6/utils
-EXTRA_SRCVPATH += $(PROJECT_ROOT)/src/hw_io/bpu_hw_io_j6/message/protobuf-c/
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/hw_io/bpu_hw_io_j6/
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/hw_io/bpu_hw_io_j6/message/
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/hw_io/bpu_hw_io_j6/utils
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/utils
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/hw_io/bpu_hw_io_j6/message/protobuf-c/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../osal/common/src/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../basesys-qnx/hbmemmgr/client_lib
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../osal/qnx/
 
-EXTRA_INCVPATH += $(PROJECT_ROOT)/include/
+EXTRA_INCVPATH += $(PROJECT_ROOT)/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-qnx/hbmemmgr/client_lib
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../osal/qnx/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../basesys-common/osal/qnx/

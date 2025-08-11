@@ -13,7 +13,11 @@ LIB_SO = ${OUT_DIR}/$(RELNAME)
 
 LDFLAGS := -L${OUT_DIR} -L${OUT_DIR}/.. -L${SRC_PATH}/src/ ${LDFLAGS}
 INCS := -I${SRC_PATH}/include -I${SRC_PATH}/src/inc ${INCS}
-LIBS += -lcjson -lminizip -lz -lalog
+ifeq ($(OTA_COMPRESS_TYPE),tar)
+	LIBS += -lcjson -lminizip -lz -lalog -lzstd
+else
+	LIBS += -lcjson -lminizip -lz -lalog
+endif
 CFLAGS += -fPIC '-DOTA_LIB_VERSION="$(OTA_COMMON_VERSION_MAJOR).$(OTA_COMMON_VERSION_MINOR).$(OTA_COMMON_VERSION_PATCH)"'
 
 SRCS	 = $(wildcard *.c)
@@ -22,7 +26,6 @@ OBJS     = $(addprefix ${OUT_DIR}/, $(patsubst %.c, %.o, ${SRCS}))
 build: $(LIB_SO)
 
 $(LIB_SO): $(OBJS)
-	$(Q)echo OUTDIR $(OUT_DIR)
 	$(Q)mkdir -p $(abspath $(dir $@))
 	$(Q)echo CC $@
 	$(Q)$(CC) $(CFLAGS_DYNAMIC) $(CFLAGS) $(INCS) $^ $(LDFLAGS) $(LIBS) -Wl,-soname,$(SONAME) -o $@

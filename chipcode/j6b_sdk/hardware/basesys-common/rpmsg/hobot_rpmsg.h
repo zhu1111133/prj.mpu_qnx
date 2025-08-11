@@ -1,6 +1,6 @@
 /*************************************************************************
  *                     COPYRIGHT NOTICE
- *            Copyright 2021 Horizon Robotics, Inc.
+ *            Copyright 2021-2025 Horizon Robotics, Inc.
  *                   All rights reserved.
  *************************************************************************/
 
@@ -13,8 +13,7 @@
 
 #ifndef HOBOT_RPMSG_H
 #define HOBOT_RPMSG_H
-#if defined(RPROC_QNX)
-#include <osal.h>
+#ifdef __QNX__
 #include <rpmsg/rpmsg.h>
 #else
 #include <linux/rpmsg.h>

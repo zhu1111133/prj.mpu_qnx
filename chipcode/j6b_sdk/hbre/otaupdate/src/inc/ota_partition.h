@@ -22,11 +22,13 @@
  * @brief partition information struct
  * @NO{S21E03C04U}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 typedef struct ota_file_info_s {
 	uint64_t     offset;
 	uint64_t     size;
 	ota_medium_e medium;
 	char	     path[ARRAY_128];
+	//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 } ota_file_info_t;
 
 /**
@@ -128,6 +130,7 @@ int32_t ota_file_to_file(ota_file_info_t *ori_file, ota_file_info_t *dest_file,
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 int32_t ota_write_flashcmd(const char *cmd, void *misc_data, uint32_t data_len, uint32_t offset);
 
 /**
@@ -150,6 +153,83 @@ int32_t ota_write_flashcmd(const char *cmd, void *misc_data, uint32_t data_len, 
  */
 int32_t ota_set_bd_secure(int sec);
 
+/**
+ * @NO{S21E03C04U}
+ * @ASIL{B}
+ * @brief Uncompress a file to the specified destination.
+ *
+ * This function uncompresses the source file and writes it to the specified output file.
+ * It also updates the provided ota_file_info_t structure with information about the uncompressed file.
+ *
+ * @param[in] src: Path to the source compressed file.
+ * @param[in] file: Name of the target file where the decompressed data will be written.
+ * @param[out] dest_file: Pointer to an ota_file_info_t structure that will be filled with information about the decompressed file.
+ * @param[in] read_cb: Callback function to report the number of valid bytes burned during the process.
+ *
+ * @retval =0: Success
+ * @retval <0: Failed
+ *
+ * @data_read Source compressed file
+ * @data_updated Target file, ota_file_info_t structure
+ * @compatibility Compatible with standard compression formats (e.g., gzip, zlib)
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 int32_t hb_uncompress_file_to(const char *src, const char *file, ota_file_info_t *dest_file, void (*read_cb)(ssize_t valid_burned_len));
+
+/**
+ * @NO{S21E03C06U}
+ * @ASIL{B}
+ * @brief Untar and uncompress a file from a tar archive to a specified output file.
+ *
+ * This function extracts a specific file from a tar archive, uncompresses it if necessary,
+ * and writes the result to the specified output file.
+ *
+ * @param[in] tar_filename: Path to the tar archive.
+ * @param[in] compressed_name: Name of the file within the tar archive to extract and uncompress.
+ * @param[in] output_filename: Path to the output file where the extracted and uncompressed data will be written.
+ * @param[in] read_cb: Read call back to update progress
+ *
+ * @retval =0: Success
+ * @retval <0: Failed
+ *
+ * @data_read Tar archive, compressed file within the archive
+ * @data_updated Output file
+ * @compatibility Compatible with tar archives containing files in standard compression formats (e.g., gzip, zlib)
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+int ota_untar_unzst_to_file(const char *tar_filename, const char *compressed_name, const char *output_filename, void (*read_cb)(ssize_t valid_burned_len));
+
+/**
+ * @NO{S21E03C04U}
+ * @ASIL{B}
+ * @brief Extract a specific file from a tar archive to a specified output directory.
+ *
+ * This function extracts a specific file from a tar archive and writes it to the specified output directory.
+ *
+ * @param[in] tar_filename: Path to the tar archive.
+ * @param[in] target_file: Name of the file within the tar archive to extract.
+ * @param[in] output_dir: Directory where the extracted file will be placed.
+ *
+ * @retval =0: Success
+ * @retval <0: Failed
+ *
+ * @data_read Tar archive, target file within the archive
+ * @data_updated Output directory
+ * @compatibility Compatible with tar archives
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+int untar(const char *tar_filename, const char *target_file, const char *output_dir);
+
 
 #endif // __OTA_PARTITION_H__

@@ -32,6 +32,7 @@
 #include "isp_context.h"
 #include "isp_buffer.h"
 #include "module_ctrl.h"
+#include "acamera_frontend_config.h"
 
 #ifdef ISP_STL
 #include "arm/aid/mechanism/aid_tlb.h"
@@ -684,6 +685,8 @@ void acamera_isp_ctx_process_interrupt(acamera_isp_ctx_ptr_t acamera_isp_ctx_ptr
 	}
 
 	if (event == ACAMERA_IRQ_BE_FRAME_START) {
+		LOG(LOG_NOTICE, "[hw%d][slot%d][S%d]BE_START, frame_id = %d", acamera_isp_ctx_ptr->hw_id,
+			acamera_isp_ctx_ptr->slot_id, p_isp_ctx->flow_id, p_isp_ctx->frameid_sets.fs_start_frameid.frame_id);
 		// Back End Frame Start
 		acamera_isp_ctx_ptr->be_frame_counter++;
 		if (acamera_isp_ctx_ptr->be_frame_counter != acamera_isp_ctx_ptr->fe_frame_counter) {
@@ -824,7 +827,7 @@ void acamera_isp_ctx_process_interrupt(acamera_isp_ctx_ptr_t acamera_isp_ctx_ptr
 		if (1u == p_hw_ctx->frame_monitor.slot_mcbe_counter[acamera_isp_ctx_ptr->slot_id]) {
 			(HB_VOID) isp_drv_set_fault_enable(p_hw_ctx->hw_id);
 		}
-#ifdef ISP_J6
+
 #if (ISP_RTL_VERSION_R >= 1) //TODO: Figure out the behaviour for R2, for now assume same as R1
 		// TODO: to move this to somewhere-else.
 		if (acamera_isp_ctx_ptr->be_frame_counter == 2) {
@@ -832,7 +835,6 @@ void acamera_isp_ctx_process_interrupt(acamera_isp_ctx_ptr_t acamera_isp_ctx_ptr
 			acamera_faults_cfg_faults_cfg_status_ic_sconfig_pclk2_top_apb_fault_s_address_range_write(phy_addr_isp(acamera_isp_ctx_ptr->hw_id), 1);
 			acamera_faults_cfg_faults_cfg_status_ic_sconfig_frontend_top_fault_s_address_range_write(phy_addr_isp(acamera_isp_ctx_ptr->hw_id), 1);
 		}
-#endif
 #endif
 		if (acamera_isp_ctx_ptr->frame_end_counter != acamera_isp_ctx_ptr->be_frame_counter) {
 			if (acamera_isp_ctx_ptr->be_frame_counter < 20)
@@ -866,6 +868,11 @@ void acamera_isp_ctx_process_interrupt(acamera_isp_ctx_ptr_t acamera_isp_ctx_ptr
 
 			// isp_frame_done(p_hw_ctx->hw_id, acamera_isp_ctx_ptr->slot_id, 0);
 			acamera_isp_ctx_fsm_isphw_frame_end(acamera_isp_ctx_ptr);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+			if (is_fw_freeze == 0) {
+				acamera_isp_ctx_fsm_update_hw(acamera_isp_ctx_ptr);
+			}
+#endif
 		} else {
 			isp_frame_done(p_hw_ctx->hw_id, acamera_isp_ctx_ptr->slot_id, 0);
 			if (is_fw_freeze == 0) {
@@ -876,7 +883,11 @@ void acamera_isp_ctx_process_interrupt(acamera_isp_ctx_ptr_t acamera_isp_ctx_ptr
 		if (HB_TRUE == p_isp_ctx->isp_attr.isp_sw_ctrl.ctx_buf_en && p_hw_ctx->sched_mode == SCHED_MODE_PASS_THRU) {
 			isp_dump_context(acamera_isp_ctx_ptr->hw_id, acamera_isp_ctx_ptr->slot_id, ACAMERA_IRQ_BE_FRAME_END);
 		}
-		isp_frame_done(p_hw_ctx->hw_id, acamera_isp_ctx_ptr->slot_id, 0);
+		if (SCHED_MODE_PASS_THRU != p_hw_ctx->sched_mode) {
+			isp_frame_done(p_hw_ctx->hw_id, acamera_isp_ctx_ptr->slot_id, 0);
+		} else {
+			acamera_isp_ctx_fsm_isphw_frame_end(acamera_isp_ctx_ptr);
+		}
 		if (is_fw_freeze == 0) {
 			acamera_isp_ctx_fsm_update_hw(acamera_isp_ctx_ptr);
 		}

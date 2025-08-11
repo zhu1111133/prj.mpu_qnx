@@ -8,7 +8,7 @@
 #include "hobot_videosys_dev.h"
 
 //coverity[HIS_metric_violation:SUPPRESS]
-int32_t hb_jpu_hw_reset(void)
+int32_t hb_jpu_hw_reset(int32_t hw_idx)
 {
 	int32_t ret = 0;
 
@@ -17,7 +17,7 @@ int32_t hb_jpu_hw_reset(void)
 	JPU_DEBUG("request jpu reset from application. \n"); /* PRQA S 3432,4543,4403,4558,4542,1861,3344 */
 
 #if defined(CONFIG_HOBOT_VIDEOSYS) || defined(CONFIG_HOBOT_VIDEOSYS_MODULE)
-	ret = videosys_set_module_reset(VIDEOSYS_MODULE_JPU);
+	ret = videosys_set_module_reset((uint32_t)hw_idx, VIDEOSYS_MODULE_JPU);
 #endif
 	return ret;
 }

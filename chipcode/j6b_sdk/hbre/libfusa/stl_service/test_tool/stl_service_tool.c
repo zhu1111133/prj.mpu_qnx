@@ -13,14 +13,13 @@
 #if defined(__linux__)
 #include <sys/time.h>
 #include "logging.h"
-#include "test_libs.h"
-#include <sys/ioctl.h>
+#include "../src/test_libs.h"
 #endif
 #include <stdio.h>
 #include <unistd.h>
 #include <stdint.h>
 #include <signal.h>
-
+#include <sys/ioctl.h>
 #include "diag_lib.h"
 #include "diaglib.h"
 #include "diag_lib_internal.h"
@@ -32,15 +31,18 @@
 
 #include <string.h>
 
-#define USER_STL_MAX 23
-uint16_t user_module_list[USER_STL_MAX] = {ModuleId_Emmc0, ModuleId_Timer0, ModuleId_Timer1, ModuleId_Timer3, ModuleId_Timer4, ModuleId_Timer5, 
+#define IOCS_SET_INJECT_FLAG                    _IOWR(FUSA_STL_MAGIC, 0x83, int)
+
+#ifdef __QNX__
+#define USER_STL_ALL 23
+uint16_t user_module_list[USER_STL_ALL] = {ModuleId_Emmc0, ModuleId_Timer0, ModuleId_Timer1, ModuleId_Timer3, ModuleId_Timer4, ModuleId_Timer5, 
                             ModuleId_Vdsp0, ModuleId_Mailbox3, ModuleId_Mailbox4, ModuleId_Hwspinlock1, ModuleId_Hwspinlock2,
                             ModuleId_Mdma2, ModuleId_Mdma3, ModuleId_Gmac1, ModuleId_Gmac2, ModuleId_Spi0, ModuleId_Xpcs0, ModuleId_Xpcs1,
                             ModuleId_Gpio0, ModuleId_Gpio1, ModuleId_Gpio2, ModuleId_Gpio3};
 uint8_t stl_location_module_id(uint16_t module_id) {
     int32_t i;
 
-    for (i = 0; i < USER_STL_MAX; i++) {
+    for (i = 0; i < USER_STL_ALL; i++) {
         if (user_module_list[i] != module_id) {
             continue;
         }
@@ -72,10 +74,7 @@ int32_t diag_set_period_permit(struct diaglib_period_permit *permit_info)
 {
     int32_t fd;
     int32_t ret;
-    int32_t  flags;
-    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-    flags = (int32_t)O_CREAT | (int32_t)O_TRUNC | (int32_t)O_RDWR;
-    if ((fd = open("/dev/diag_dev", flags)) < 0) {
+    if ((fd = open("/dev/diag_dev", (int32_t)O_RDWR)) < 0) {
         pr_err("open diag dev error\n");
         return -1;
     }
@@ -85,7 +84,9 @@ int32_t diag_set_period_permit(struct diaglib_period_permit *permit_info)
     permit_info_to.period_time = permit_info->period_time;
     permit_info_to.module_id = permit_info->module_id;
     permit_info_to.module_permit = permit_info->module_permit;
-    ret = osal_ioctl(fd, IOCS_SET_PERIOD_PERMIT, &permit_info_to, sizeof(permit_info_to));
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    ret = osal_ioctl(fd, IOCS_SET_PERIOD_PERMIT, &permit_info_to, sizeof(struct diaglib_period_permit));
     if (ret < 0) {
         pr_err("osal_ioctl diag dev error, IOCS_SET_PERIOD_PERMIT\n");
         close(fd);
@@ -94,6 +95,9 @@ int32_t diag_set_period_permit(struct diaglib_period_permit *permit_info)
     close(fd);
     return 0;
 }
+#else
+extern int32_t diag_set_period_permit(struct diaglib_period_permit *permit_info);
+#endif
 
 static void help_info(void)
 {
@@ -159,7 +163,7 @@ static int32_t diag_transfer_diag_driver_msg(uint16_t module_id, uint16_t event_
     int32_t fd;
     int32_t ret;
 
-    if ((fd = open("/dev/diag_test_dev", O_CREAT | O_TRUNC | O_RDWR)) < 0) {
+    if ((fd = open("/dev/diag_test_dev", O_RDWR, 0666)) < 0) {
         pr_err("open diag dev error\n");
         return -1;
     }
@@ -172,8 +176,9 @@ static int32_t diag_transfer_diag_driver_msg(uint16_t module_id, uint16_t event_
     msg.fchm_fault_sequence = fchm_fault_sequence;
     msg.send_type = send_type;
     msg.send_num = send_num;
-
-    ret = osal_ioctl(fd, IOCS_TRANSFER_TEST, &msg, sizeof(msg));
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    ret = osal_ioctl(fd, IOCS_TRANSFER_TEST, &msg, sizeof(struct diag_test_arg));
     if (ret < 0) {
         pr_err("osal_ioctl diag test dev error, ret:%d\n", ret);
         close(fd);
@@ -184,17 +189,37 @@ static int32_t diag_transfer_diag_driver_msg(uint16_t module_id, uint16_t event_
     return 0;
 }
 
+static int32_t driver_inject_error_set_flag(void)
+{
+    int32_t fd;
+    int32_t ret;
+
+    /* kernel space stl inject */
+    if ((fd = open("/dev/diag_dev", O_RDWR, 0666)) < 0) {
+        pr_err("open diag dev error\n");
+        return -2;
+    }
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    ret = osal_ioctl(fd, IOCS_SET_INJECT_FLAG, NULL, 0);
+    if (ret < 0) {
+        pr_err("ioctl diag dev IOCS_SET_INJECT_FLAG error, ret:%d\n", ret);
+        close(fd);
+        return -3;
+    }
+    close(fd);
+    return 0;
+}
+
 static int32_t driver_inject_error(uint16_t module_id, uint16_t source_id, uint16_t fchm_id, uint16_t fchm_err_code, uint16_t err_bit)
 {
     struct stl_inject_info inject_info;
-    int32_t flags;
     int32_t fd;
     int32_t ret;
 
     pr_warn("Kernel stl_inject begin inject hardware error, module_id %d, source_Id:%d, magic1_id %d, magic2_id %d, begin inject error\n", module_id, source_id, fchm_id, fchm_err_code);
     /* kernel space stl inject */
-    flags = O_CREAT | O_TRUNC | O_RDWR;
-    if ((fd = open("/dev/diag_dev", flags)) < 0) {
+    if ((fd = open("/dev/diag_dev", O_RDWR, 0666)) < 0) {
         pr_err("open diag dev error\n");
         return -2;
     }
@@ -204,7 +229,9 @@ static int32_t driver_inject_error(uint16_t module_id, uint16_t source_id, uint1
     inject_info.fchm_id = fchm_id;
     inject_info.fchm_err_code = fchm_err_code;
     inject_info.err_bit = err_bit;
-    ret = osal_ioctl(fd, IOCS_INJECT_ERR_INFO, &inject_info, sizeof(inject_info));
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    ret = osal_ioctl(fd, IOCS_INJECT_ERR_INFO, &inject_info, sizeof(struct stl_inject_info));
     if (ret < 0) {
         pr_err("osal_ioctl diag dev IOCS_INJECT_ERR_INFO error, ret:%d\n", ret);
         close(fd);
@@ -217,16 +244,16 @@ static int32_t driver_inject_error(uint16_t module_id, uint16_t source_id, uint1
 static int32_t diag_print_switch(int32_t print_switch)
 {
     int32_t printswitch = print_switch;
-    int32_t flags;
     int32_t fd;
     int32_t ret;
 
-    flags = O_CREAT | O_TRUNC | O_RDWR;
-    if ((fd = open("/dev/diag_dev", flags)) < 0) {
+    if ((fd = open("/dev/diag_dev", O_RDWR, 0666)) < 0) {
         pr_err("open diag dev error\n");
         return -2;
     }
-    ret = osal_ioctl(fd, IOCS_PRINT_SWITCH, &printswitch, sizeof(printswitch));
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    ret = osal_ioctl(fd, IOCS_PRINT_SWITCH, &printswitch, sizeof(int32_t));
     if (ret < 0) {
         pr_err("osal_ioctl diag dev IOCS_PRINT_SWITCH error, ret:%d\n", ret);
         close(fd);
@@ -242,6 +269,7 @@ static int32_t stl_service_inject_error(uint16_t module_id, uint16_t source_id, 
     uint8_t stl_loc;
     int32_t ret;
 
+    (void)driver_inject_error_set_flag();
     stl_loc = stl_location_module_id(module_id);
     /* user space stl inject */
     if (stl_loc == USER_SPACE_LOC) {
@@ -258,13 +286,15 @@ static int32_t stl_service_inject_error(uint16_t module_id, uint16_t source_id, 
             pr_err("[%s, %d] open STL_SERVICE_FILE faild\n", __func__, __LINE__);
             return -1;
         }
-        ret = osal_ioctl(fd, IOCS_INJECT_CB, &stl_info, sizeof(stl_info));
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+        ret = osal_ioctl(fd, IOCS_INJECT_CB, &stl_info, sizeof(struct user_stl_func));
         if (ret) {
             pr_err("[%s, %d] DIAG_IPC_FILE osal_ioctl failed\n", __func__, __LINE__);
             close(fd);
             return -2;
         }
-#elif
+#else
         ret = hb_send_inject_err(&stl_info);
 #endif
         if (0 != ret) {
@@ -284,14 +314,16 @@ int32_t stl_service_get_errcode_count(uint16_t fchm_id, uint16_t fchm_err_code)
     int32_t fd;
     int32_t ret;
 
-    if ((fd = open("/dev/diag_dev", O_CREAT | O_TRUNC | O_RDWR)) < 0) {
+    if ((fd = open("/dev/diag_dev", O_RDWR, 0666)) < 0) {
         pr_err("open diag dev error\n");
         return -1;
     }
 
     ncf_cnt.fchm_id = fchm_id;
     ncf_cnt.fchm_err_code = fchm_err_code;
-    ret = osal_ioctl(fd, IOCS_NCF_COUNT_INFO, &ncf_cnt, sizeof(ncf_cnt));
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    ret = osal_ioctl(fd, IOCS_NCF_COUNT_INFO, &ncf_cnt, sizeof(struct ncf_count));
     if (ret < 0) {
         pr_err("osal_ioctl diag dev IOCS_NCF_COUNT_INFO error, ret:%d\n", ret);
         close(fd);
@@ -309,7 +341,7 @@ int32_t stl_get_inject_result(uint16_t module_id, uint16_t event_id, uint8_t eve
     int32_t fd;
     int32_t ret = -1;
 
-    if ((fd = open("/dev/diag_dev", O_CREAT | O_TRUNC | O_RDWR)) < 0) {
+    if ((fd = open("/dev/diag_dev", O_RDWR, 0666)) < 0) {
         pr_err("open diag dev error\n");
         return -1;
     }
@@ -320,7 +352,9 @@ int32_t stl_get_inject_result(uint16_t module_id, uint16_t event_id, uint8_t eve
     inject_info.fchm_id = fchm_id;
     inject_info.fchm_err_code = fchm_err_code;
     inject_info.result = -1;
-    ret = osal_ioctl(fd, IOCS_GET_INJECT_RESULT, &inject_info, sizeof(inject_info));
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    ret = osal_ioctl(fd, IOCS_GET_INJECT_RESULT, &inject_info, sizeof(struct stl_inject_result));
     if (ret < 0) {
         close(fd);
         return -2;
@@ -335,12 +369,13 @@ int32_t stl_service_dynamics_open_fchm(uint16_t fchm_id)
     int32_t ret;
     uint16_t fchmid = fchm_id;
 
-    if ((fd = open("/dev/diag_dev", O_CREAT | O_TRUNC | O_RDWR)) < 0) {
+    if ((fd = open("/dev/diag_dev", O_RDWR, 0666)) < 0) {
         pr_err("open diag dev error\n");
         return -1;
     }
-
-    ret = osal_ioctl(fd, IOCS_DYNAMIC_FCHM_FUNC, &fchmid, sizeof(fchmid));
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    ret = osal_ioctl(fd, IOCS_DYNAMIC_FCHM_FUNC, &fchmid, sizeof(uint16_t));
     if (ret < 0) {
         pr_err("osal_ioctl diag dev IOCS_DYNAMIC_FCHM_FUNC error, ret:%d\n", ret);
         close(fd);
@@ -357,14 +392,16 @@ int32_t stl_service_get_register(uint16_t module_id)
     int32_t fd;
     int32_t ret;
 
-    if ((fd = open("/dev/diag_dev", O_CREAT | O_TRUNC | O_RDWR)) < 0) {
+    if ((fd = open("/dev/diag_dev", O_RDWR, 0666)) < 0) {
         pr_err("open diag dev error\n");
         return -1;
     }
 
     result.module_id = module_id;
     result.register_result = 0;
-    ret = osal_ioctl(fd, IOCS_GET_REGISTER_RESULT, &result, sizeof(result));
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    ret = osal_ioctl(fd, IOCS_GET_REGISTER_RESULT, &result, sizeof(struct register_result_g));
     if (ret < 0) {
         pr_err("osal_ioctl diag dev IOCS_GET_REGISTER_RESULT error:%s, ret:%d\n", strerror(errno), ret);
         close(fd);
@@ -384,14 +421,16 @@ int32_t stl_service_get_selfcheck_result(uint16_t module_id)
     int32_t fd;
     int32_t ret;
 
-    if ((fd = open("/dev/diag_dev", O_CREAT | O_TRUNC | O_RDWR)) < 0) {
+    if ((fd = open("/dev/diag_dev", O_RDWR, 0666)) < 0) {
         pr_err("open diag dev error\n");
         return -1;
     }
 
     result.module_id = module_id;
     result.selfcheck_result = 0;
-    ret = osal_ioctl(fd, IOCS_GET_SELFCHECK_RESULT, &result, sizeof(result));
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    ret = osal_ioctl(fd, IOCS_GET_SELFCHECK_RESULT, &result, sizeof(struct stl_selfcheck_result));
     if (ret < 0) {
         pr_err("osal_ioctl diag dev IOCS_GET_SELFCHECK_RESULT error:%s, ret:%d\n", strerror(errno), ret);
         close(fd);
@@ -407,12 +446,13 @@ int32_t stl_service_get_fusa_info(uint16_t module_id)
     int32_t fd;
     int32_t ret;
 
-    if ((fd = open("/dev/diag_dev", O_CREAT | O_TRUNC | O_RDWR)) < 0) {
+    if ((fd = open("/dev/diag_dev", O_RDWR, 0666)) < 0) {
         pr_err("open diag dev error\n");
         return -1;
     }
-
-    ret = osal_ioctl(fd, IOCS_GET_MODULE_ERR_INFO, &moduleid, sizeof(moduleid));
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    ret = osal_ioctl(fd, IOCS_GET_MODULE_ERR_INFO, &moduleid, sizeof(uint16_t));
     if (ret < 0) {
         pr_err("osal_ioctl diag dev IOCS_GET_MODULE_ERR_INFO error, ret:%d\n", ret);
         close(fd);
@@ -561,6 +601,10 @@ int main(int argc, char **argv)
                 } else if (func_arg == 104) {
                 } else if (func_arg == 105) {
                 } else if (func_arg == 106) {
+#ifdef __linux__
+                } else if (func_arg == 200) {
+                    pr_info("Userspace stl resume!\n");
+#endif
                 } else {
                     pr_err("wrong para, please check!\n");
                     usage(argv[0]);
@@ -584,7 +628,7 @@ int main(int argc, char **argv)
             pr_err("[INJECT HW]Please input correct moduleid!\n");
             break;
         }
-        if (fchm_id == 0 || fchm_id >= MAX_L2_FCHM_ID) {
+        if (fchm_id == 0) {
             pr_err("[INJECT HW]Please input correct fchm_id!\n");
             break;
         }
@@ -593,17 +637,29 @@ int main(int argc, char **argv)
             break;
         }
         for (i = 0; i <= num; i++) {
+            pr_info("[INJECT HW]module_id:%d, magic1_id:%d, magic2_id:%d inject hardware code!\n", module_id, fchm_id, fchm_err_code);
             ret = stl_service_inject_error(module_id, source_id, fchm_id, fchm_err_code, err_bit);
             if (ret) {
                 pr_err("[INJECT HW]inject_fchm_error failed, ret = %d\n", ret);
                 break;
             }
-            pr_info("[INJECT HW]module_id:%d, magic1_id:%d, magic2_id:%d inject hardware succ!\n", module_id, fchm_id, fchm_err_code);
-            if (event_id != 0 && event_status != 0 && event_level != 0) {
+            if (event_id != 0 && event_level != 0) {
                 usleep(20000);
                 ret = -1;
-                ret = stl_get_inject_result(module_id, event_id, event_status, event_level, fchm_id, fchm_err_code);
-                pr_info("[INJECT HW]stl_get_inject_result, ret = %d\n", ret);
+                ret = stl_get_inject_result(module_id, event_id, EventStaFail, event_level, fchm_id, fchm_err_code);
+                if (ret == 0) {
+                    ret = stl_get_inject_result(module_id, event_id, EventStaSuccess, event_level, fchm_id, fchm_err_code);
+                    if (ret == 0) {
+                        pr_info("[INJECT HW]stl_get_inject_result successfully!\n");
+                    } else {
+                        pr_err("[INJECT HW]stl_get_inject_result get EventStaSuccess fail\n");
+                        ret = -2;
+                    }
+                    break;
+                } else {
+                    pr_err("[INJECT HW]stl_get_inject_result get EventStaFail fail, ret:%d\n", ret);
+                    ret = -1;
+                }
             }
             usleep(period_time);
         }
@@ -623,7 +679,7 @@ int main(int argc, char **argv)
         break;
 
     case 3:
-        if (fchm_id == 0 || fchm_id >= MAX_L2_FCHM_ID) {
+        if (fchm_id == 0 || fchm_id >= FchmId_Mcu) {
             pr_err("[COUNT]Please input correct fchm_id!\n");
             break;
         }
@@ -681,7 +737,7 @@ int main(int argc, char **argv)
         break;
 
     case 7:
-        if (fchm_id == 0 || fchm_id >= MAX_L2_FCHM_ID) {
+        if (fchm_id == 0 || fchm_id >= FchmId_Mcu) {
             pr_err("[SWITCH_HW]Please input correct fchm_id!\n");
             break;
         }
@@ -702,7 +758,7 @@ int main(int argc, char **argv)
         break;
 
     case 8:
-        if (fchm_id == 0 || fchm_id >= MAX_L2_FCHM_ID) {
+        if (fchm_id == 0 || fchm_id >= FchmId_Mcu) {
             pr_err("[OPEN_FCHM]Please input correct fchm_id!\n");
             break;
         }
@@ -758,7 +814,7 @@ int main(int argc, char **argv)
         break;
 
     case 12:
-        if (fchm_id == 0 || fchm_id >= MAX_L2_FCHM_ID) {
+        if (fchm_id == 0 || fchm_id >= FchmId_Mcu) {
             pr_err("[ANS_CORE]Please input correct fchm_id!\n");
             break;
         }
@@ -880,7 +936,6 @@ int main(int argc, char **argv)
         }
         pr_info("[Send Kernel EVENT]module_id %d, event_id:%d, event_status %d send successfully!\n", module_id,
             event_id, event_status);
-        ret = 0;
         break;
 
     // regmap cpu mp2 inject
@@ -922,6 +977,12 @@ int main(int argc, char **argv)
             break;
         }
         break;
+#ifdef __linux__
+    // resume stl
+    case 200:
+        user_stl_init();
+        break;
+#endif
 
     default:
         pr_err("[stl tool]wrong func arg:%d!\n", func_arg);

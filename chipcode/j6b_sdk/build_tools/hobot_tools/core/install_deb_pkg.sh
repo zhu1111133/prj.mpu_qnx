@@ -37,13 +37,13 @@ function update_deb_pkg()
         echo "Unable to locate package ${remote_pkg_name}"
         exit 1
     fi
-    if [ ! -d "${deb_dl_dir}" ] || [ ! -f "$(find "${deb_dl_dir}" -name "${remote_pkg_name}*" 2>/dev/zero | tail -n 1)" ]; then
+    if [ ! -d "${deb_dl_dir}" ] || [ ! -f "$(find "${deb_dl_dir}" -name "${remote_pkg_name}*" 2>/dev/zero)" ]; then
         echo "download ${remote_pkg_name}_${pkg_ver}"
         download_deb "${remote_pkg_name}" "${pkg_ver}" "${deb_dl_dir}"
         return
     fi
 
-    deb_name=$(find "${deb_dl_dir}" -name "${remote_pkg_name}*" 2>/dev/zero | tail -n 1)
+    deb_name=$(find "${deb_dl_dir}" -name "${remote_pkg_name}*" 2>/dev/zero)
     remote_sha1=$(apt-cache show "${remote_pkg_name}" | grep "SHA1" | awk '{print $2}')
     local_sha1=$(sha1sum "${deb_name}" | awk '{print $1}')
 
@@ -66,7 +66,7 @@ function install_dev_deb_pkg()
 
     update_deb_pkg "${pkg}" "${pkg_ver}" "${deb_dl_dir}"
     if [ ${flag} == 1 ] || [ -f "${install_dir}/rootfs_recreated" ]; then
-        deb_name=$(find "${deb_dl_dir}" -name "${pkg}*" 2>/dev/zero | tail -n 1)
+        deb_name=$(find "${deb_dl_dir}" -name "${pkg}*" 2>/dev/zero)
         eval echo "unpack ${pkg}" "${log_relocated}"
         dpkg-deb -x "${deb_name}" "${install_dir}"
     fi
@@ -124,7 +124,7 @@ function update_local_pkg()
 	local all_suffix=".deb .tar.gz .tar.xz .tar"
 
 	for suffix_dl in ${all_suffix}; do
-		dl_pkg_name=$(find "${deb_dl_dir}" -name "${pkg}_${pkg_ver}*${suffix_dl}" 2>/dev/zero | tail -n 1)
+		dl_pkg_name=$(find "${deb_dl_dir}" -name "${pkg}_${pkg_ver}*${suffix_dl}" 2>/dev/zero)
 		if [ ! -f "${dl_pkg_name}" ]; then
 			continue
 		else
@@ -133,7 +133,7 @@ function update_local_pkg()
 	done
 
 	for suffix_lc in ${all_suffix}; do
-		local_pkg_name=$(find "${local_pkg_dir}" -name "${pkg}_${pkg_ver}*${suffix_lc}" 2>/dev/zero | tail -n 1)
+		local_pkg_name=$(find "${local_pkg_dir}" -name "${pkg}_${pkg_ver}_*${suffix_lc}" 2>/dev/zero)
 		if [ ! -f "${local_pkg_name}" ]; then
 			continue
 		fi
@@ -161,7 +161,7 @@ function install_local_dev_pkg()
 	if [ ${flag} == 1 ] || [ -f "${install_dir}/rootfs_recreated" ]; then
 		eval echo "unpack ${pkg}"
 		for suffix in ${all_suffix}; do
-			dl_pkg_name=$(find "${deb_dl_dir}" -name "${pkg}_${pkg_ver}*${suffix}" 2>/dev/zero | tail -n 1)
+			dl_pkg_name=$(find "${deb_dl_dir}" -name "${pkg}_${pkg_ver}*${suffix}" 2>/dev/zero)
 			if [ ! -f "${dl_pkg_name}" ]; then
 				continue
 			fi
@@ -209,9 +209,12 @@ function handle_local_pkg()
 	bash "${local_scripts_dir}/handle_toolchain.sh" || {
 		exit 1
 	}
-	bash "${local_scripts_dir}/handle_base_rootfs.sh" || {
-		exit 1
-	}
+
+	if [ ! "$qnx" = "y" ]; then
+		bash "${local_scripts_dir}/handle_base_rootfs.sh" || {
+			exit 1
+		}
+	fi
 }
 
 deb_dl_dir="${PRODUCT_DEB_DIR}"

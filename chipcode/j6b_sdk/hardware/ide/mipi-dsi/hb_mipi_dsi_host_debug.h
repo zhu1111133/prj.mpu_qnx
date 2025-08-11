@@ -5,7 +5,9 @@
  ***/
 #ifndef __MIPI_DSI_HOST_DEBUG_H__
 #define __MIPI_DSI_HOST_DEBUG_H__
-
+#ifdef __linux__
+#include <linux/types.h>
+#endif
 
 #define DSI_DEBUG_NUM			(128U)
 #define IRQ_NAME_MAX			(128)

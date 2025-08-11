@@ -15,20 +15,27 @@
 
 #define DEFAULT_WT_CTRL 0xE40Fu
 #define DEFAULT_WT_THRES 0x78787878u
-//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
-struct j6_camsys_dev *camsys_get_drvdata(u32 hw_id);
-void camsys_set_drvdata(struct j6_camsys_dev *camsys);
+#define INVALID_ALIAS_ID 0xffu
 
-void camsys_set_fusa_passwd(u32 rx_index, u32 cfg);
-void camsys_set_ipi_mission_mask(u32 rx_index, u32 cfg);
-u32 camsys_get_ipi_mission_mask(u32 rx_index);
-void camsys_set_ipi_mission_set(u32 rx_index, u32 cfg);
-u32 camsys_get_ipi_mission_status(u32 rx_index, u8 clear);
-void camsys_set_rx_diag_mask(u32 rx_index, u32 mask);
-u32 camsys_get_rx_diag_mask(u32 rx_index);
+void camsys_set_fusa_passwd(u32 hw_id, u32 cfg);
+void camsys_set_ipi_mission_mask(u32 hw_id, u32 cfg);
+void camsys_set_ipi_mission_set(u32 hw_id, u32 cfg);
+u32 camsys_get_ipi_mission_status(u32 hw_id, u8 clear);
+void camsys_set_rx_diag_mask(u32 hw_id, u32 mask);
 void camsys_set_tx_fun(u32 tx_index, u32 cfg);
 void camsys_set_wt_ctrl(u32 hw_id, u32 cfg);
 void camsys_set_wt_thres(u32 hw_id, u32 cfg);
 void camsys_set_wt_reset(u32 hw_id, u32 cfg);
+u32 camsys_get_alias_id(u32 hw_id);
+u32 camsys_get_hw_id(u32 alias_id);
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+void camsys_mutex_lock(void);
+void camsys_mutex_unlock(void);
+#endif
+
+#ifdef __QNX__
+u32 camsys_get_ipi_mission_mask(u32 hw_id);
+u32 camsys_get_rx_diag_mask(u32 hw_id);
+#endif
 #endif

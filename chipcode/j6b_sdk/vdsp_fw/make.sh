@@ -6,9 +6,7 @@ CURDIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 
 . ${CURDIR}/scripts/functions.sh
 
-if [ "clean" != "$1" ]; then
-    probe_vdsp_build_env
-fi
+probe_vdsp_build_env
 
 gen_buildinfo
 

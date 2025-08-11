@@ -1,4 +1,6 @@
 
+include $(TOP_PATH)/scripts/Makefile.common
+
 SRC_PATH=$(shell pwd)
 
 INCS += -I$(TOP_PATH)/include
@@ -28,13 +30,22 @@ INCS += -I$(TOP_PATH)/external/xcvFrameLibRef/inc
 INCS += -I$(TOP_PATH)/external/TileManager/inc
 INCS += -I$(TOP_PATH)/external/TileManager_FIK/inc
 CFLAGS += -DXI_XV_TILE_COMPATIBILITY
-LDFLAGS += -L$(TOP_PATH)/external/libxi_ref/lib
-LDFLAGS += -L$(TOP_PATH)/external/xcvFrameLibRef/lib
+INCS += -I$(VDSP_TC_PATH)
+INCS += -I$(VDSP_TC_PATH)/inc
+INCS += -I$(VDSP_TC_PATH)/autotest/flip_ivp_test
+INCS += -I$(EXTERNAL_PATH)
+INCS += -I$(EXTERNAL_PATH)/libxi/include
+INCS += -I$(EXTERNAL_PATH)/libxi_ref/include
+INCS += -I$(EXTERNAL_PATH)/xcvFrameLib/inc
+INCS += -I$(EXTERNAL_PATH)/xcvFrameLibRef/inc
+INCS += -I$(EXTERNAL_PATH)/TileManager/inc
+INCS += -I$(EXTERNAL_PATH)/TileManager_FIK/inc
+LDFLAGS += -L$(EXTERNAL_PATH)/libxi_ref/lib
+LDFLAGS += -L$(EXTERNAL_PATH)/xcvFrameLibRef/lib
 LDFLAGS += -lxcv_frame_ref
 LDFLAGS += -lxi_ref
 endif
 
 TARGET_TYPE=bin
 
-include $(TOP_PATH)/scripts/Makefile.common
-
+include $(TOP_PATH)/scripts/Makefile.build

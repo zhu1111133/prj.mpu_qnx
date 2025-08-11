@@ -366,7 +366,12 @@ enum pkcs11_rc entry_create_object(struct pkcs11_client *client,
 	rc = check_access_attrs_against_token(session, head);
 	if (rc)
 		goto out;
-
+#ifdef CFG_PKCS11_TA_EC_POINT_DUMMY_ATTRIBUTE
+	rc = create_priv_key_dummy_attributes(&head, head, 0);
+	if (rc) {
+		EMSG("create_priv_key_dummy_attributes fail(0x%x)\n",rc);
+	}
+#endif
 	/*
 	 * At this stage the object is almost created: all its attributes are
 	 * referenced in @head, including the key value and are assumed

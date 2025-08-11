@@ -20,9 +20,11 @@
 #ifndef __HOBOT_MIPI_PHY_H__
 #define __HOBOT_MIPI_PHY_H__
 
+#ifdef __linux__
+#include <linux/types.h>
+#endif
 
 #include "hobot_mipi_utils.h"
-#include "hobot_mipi_phy_os.h"
 
 /**
  * struct mipi_phy_sub_s - define the dphy node of mipi host or dev
@@ -133,7 +135,17 @@ extern int32_t mipi_phy_unregister(int32_t type, int32_t port);
  * @return int32_t:		error code(0-sucess, <0-errorcode).
  */
 extern int32_t mipi_phy_resume(int32_t type, int32_t port);
-
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+/**
+ * struct mipi_dphy_force_rx_mode - initialize mipi  dphy rx mode enable
+ *
+ * @param[in] port:	 j6 port id or rx id.
+ * @param[in] enalbe:	set mode enable.
+ *
+ * @return void:		NONE.
+ */
+extern void mipi_dphy_force_rx_mode(int8_t port, bool enable);
+#endif
 /**
  * struct mipi_host_phy_initialize - initialize mipi host phy
  *
@@ -266,6 +278,5 @@ typedef struct mipi_phy_dbg_ops_s {
 } mipi_phy_dbg_ops_t;
 
 extern int32_t hobot_mipi_phy_debug_setup(const mipi_phy_dbg_ops_t *phy_dbg_ops);
-extern int32_t hobot_mipi_phy_probe(struct platform_device *pdev);
 
 #endif /*__HOBOT_MIPI_PHY_H__*/

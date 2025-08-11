@@ -19,7 +19,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-// #include "logging.h"
+#include "logging.h"
 #include "hb_ipcf_hal.h"
 #include "ipcf_hal_errno.h"
 /******************************************************************************/

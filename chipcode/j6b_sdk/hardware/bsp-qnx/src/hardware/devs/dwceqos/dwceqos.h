@@ -22,42 +22,7 @@
 #ifndef	__DWCEQOS_H__
 #define	__DWCEQOS_H__
 
-#ifdef DWCEQOS_PCI_SUPPORT
-#define ELKHART_LAKE_PHY_NUM	1
-#else
-/* functions moved into the mmio specific files */
-extern void dwceqos_read_s32g_clock_from_pll(device_t dev);
-extern void dwceqos_set_s32g_clk_div(device_t dev, unsigned long dclk);
-#endif
-
-extern int dwceqos_probe(device_t dev);
-extern int dwceqos_detach(device_t dev);
-extern int dwceqos_attach(device_t dev);
-extern void dwceqos_set_device_type(device_t dev);
-extern int dwceqos_bus_alloc_resources(device_t dev);
-extern int dwceqos_miibus_read_reg(device_t dev, int phy, int reg);
-extern int dwceqos_miibus_write_reg(device_t dev, int phy, int reg, int val);
-extern void dump_phy_regs(device_t dev);
-extern void dwceqos_bus_release_resources(device_t dev);
-
-extern int  dwceqos_transmit(struct ifnet *ifp, struct mbuf *m);
-extern void dwceqos_tq_tx(void *arg, int pending);
-extern void dwceqos_qflush(struct ifnet *ifp);
-extern void dwceqos_init(void *if_softc);
-extern void dwceqos_media_status(struct ifnet * ifp, struct ifmediareq *ifmr);
-extern int  dwceqos_media_change(struct ifnet * ifp);
-extern int  dwceqos_ioctl(struct ifnet *ifp, u_long cmd, caddr_t data);
-extern void dwceqos_intr(void *arg);
-extern int  setup_dma(struct dwceqos_softc *sc);
-extern int  dwceqos_get_hwaddr(struct dwceqos_softc *sc, uint8_t *hwaddr);
-extern int  dwceqos_reset(device_t dev);
-extern void dwceqos_read_clock_from_pll(device_t dev);
-extern void dwceqos_stop_locked(struct dwceqos_softc *sc);
-
-extern int dwceqos_get_phyinfo(struct dwceqos_softc *sc);
-extern int dwceqos_setup_intr(struct dwceqos_softc *sc);
-extern int dwceqos_init_media_fixed_link(struct dwceqos_softc *sc);
-extern uint32_t dwceqos_hobotj6x_clk(device_t dev);
+void dwceqos_intr(void *arg);
 
 #define DELAY_USEC(x) DELAY(x)
 #define DELAY_MSEC(x) DELAY(1000*x)
@@ -67,9 +32,9 @@ extern int32_t	debug_ptp;
 extern int32_t	debug_reg_dump;
 
 #define DBG_OFF		0
-#define DBG_INIT	1
-#define DBG_PHY		5
-#define DBG_TRAFFIC	9
+#define DBG_LVL1	1
+#define DBG_LVL5	5
+#define DBG_LVL9	9
 
 #define	DEVPRINTFN(n, dev, fmt, ...) do {        \
 	if (debug >= n) {          \
@@ -77,7 +42,7 @@ extern int32_t	debug_reg_dump;
 		    __func__ , ##__VA_ARGS__);   \
 	}                                        \
 } while (0)
-#define DEVPRINTF(...) DEVPRINTFN(DBG_INIT, __VA_ARGS__)
+#define DEVPRINTF(...) DEVPRINTFN(DBG_LVL1, __VA_ARGS__)
 
 #define	READ4(_sc, _reg) \
 	bus_read_4((_sc)->res, _reg)
@@ -1823,6 +1788,8 @@ extern int32_t	debug_reg_dump;
 #define PLL_PHI5		5
 #define PLL_PHI6		6
 #define PLL_PHI7		7
+
+#define	FXOSC_CLOCK		40000000	/* 40 MHz */
 
 struct dwceqos_mmc_counters {
 	uint32_t tx_octet_count_gb;

@@ -64,6 +64,11 @@ typedef struct vnode_buffer_mgr_s {
 	pthread_mutex_t lock;
 } vnode_buffer_mgr_t;
 
+typedef struct vnode_event_fliter_s {
+	uint32_t flow_id;
+	uint32_t event_fliter;
+} vnode_event_fliter_t;
+
 struct vflow_entity_s;
 typedef struct vnode_entity_s {
 	char name[NODE_NAME_SIZE];
@@ -92,6 +97,11 @@ typedef struct vnode_entity_s {
 	int32_t (*vnode_attr_check)(void *attr, vpf_attr_type attr_type);
 	uint32_t vnode_status;
 	struct timespec init_timestamps;
+	pthread_t cb_thread;
+	void (*event_callback)(void *info);
+	uint8_t cb_run;
+	vnode_event_fliter_t evt_fliter;
+	uint32_t time_out;
 } vnode_entity_t;
 
 typedef struct vflow_entity_s {

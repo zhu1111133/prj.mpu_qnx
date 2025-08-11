@@ -47,9 +47,10 @@ cache_sizes(unsigned csel, unsigned *nsets, unsigned *assoc, unsigned *lsize)
 {
 	aa64_sr_wr32(csselr_el1, csel);
 	isb();
-	unsigned const ccsidr = aa64_sr_rd32(ccsidr_el1);
-	*nsets = ((ccsidr >> 13) & 0x7fff) + 1;
-	*assoc = ((ccsidr >> 3) & 0x3ff) + 1;
+
+	unsigned long const ccsidr = aa64_sr_rd64(ccsidr_el1);
+	*nsets = ((ccsidr >> 32) & 0xffffff) + 1;
+	*assoc = ((ccsidr >> 3) & 0x1fffff) + 1;
 	*lsize = 1 << ((ccsidr & 7) + 4);
 }
 

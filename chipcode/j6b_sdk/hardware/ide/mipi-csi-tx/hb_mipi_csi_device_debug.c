@@ -5,6 +5,9 @@
  ***/
 
 #include "osal.h"
+#ifdef __linux__
+#include <linux/debugfs.h>
+#endif
 #include "hb_mipi_csi_device_debug.h"
 #include "hb_mipi_csi_device_ops.h"
 #include "hb_mipi_common.h"
@@ -17,6 +20,7 @@
 /************************************************
 * Global variable
 ************************************************/
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 struct mipi_csi_dev_debug_pri_t *g_csi_debug[MAX_MIPI_TX] = {NULL, NULL};
 
 /************************************************
@@ -336,7 +340,7 @@ struct dentry *mipi_csi_dev_create_debugfs(struct mipi_csi_dev_debug_pri_t *debu
 
 	return debugfs;
 }
-
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 void mipi_csi_dev_save_curr_irq(uint8_t id, enum mipi_csi_dev_irq_type_e type, uint32_t irq)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02

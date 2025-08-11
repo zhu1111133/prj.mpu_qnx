@@ -22,13 +22,14 @@
 #include "linux/refcount.h"
 #include "regmap.h"
 
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_01
 typedef int64_t	ktime_t;
 
 #define DECLARE_BITMAP(name, bits) \
 	unsigned long name[BITS_TO_LONGS(bits)]
 #define DMA_BIT_MASK(n)	(((n) == 64) ? ~0ULL : ((1ULL<<(n))-1))
 #define SMP_CACHE_BYTES		64
-#define U32_MAX		((u32)~0U)
+#define U32_MAX		(~((u32)0))
 #define writel_relaxed		writel
 #define writeq_relaxed		writeq
 #define readl_relaxed		readl
@@ -61,7 +62,7 @@ static inline int ktime_compare(const int64_t cmp1, const int64_t cmp2)
 
 static inline int64_t ktime_add_us(const int64_t kt, const uint64_t usec)
 {
-	return kt + usec;
+	return kt + (int64_t)usec;
 }
 
 #define READ_ONCE(x)			atomic_load(&(x))
@@ -96,14 +97,14 @@ static inline int64_t ktime_add_us(const int64_t kt, const uint64_t usec)
 	(cond) ? 0 : -ETIMEDOUT;													\
 })
 
-#define SMMU_DIV_ROUND_UP(n, d) (((n) + (d) - 1) / (d))
-#define SMMU_BITS_TO_U64(nr)		SMMU_DIV_ROUND_UP(nr, (sizeof(uint64_t) * 8))
-
+#define SMMU_DIV_ROUND_UP(n, d) (((n) + (d) - 1UL) / (d))
+#define SMMU_BITS_TO_U64(nr)		SMMU_DIV_ROUND_UP(nr, (sizeof(uint64_t) * 8UL))
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 static inline int ilog2(unsigned int value)
 {
 	int result = -1;
 
-	while (value > 0) {
+	while (value > 0U) {
 		value >>= 1;
 		result++;
 	}

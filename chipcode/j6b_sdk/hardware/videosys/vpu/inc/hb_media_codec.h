@@ -130,6 +130,17 @@ typedef enum _media_codec_id {
 
 	/* Subtitle Codecs */
 	MEDIA_CODEC_ID_MOV_TEXT,
+
+/* CONFIG_ARCH_HOBOT_SOC_SIGIP */
+	MEDIA_CODEC_ID_H264_HW1,
+	MEDIA_CODEC_ID_H264_HW2,
+	MEDIA_CODEC_ID_H265_HW1,
+	MEDIA_CODEC_ID_H265_HW2,
+	MEDIA_CODEC_ID_MJPEG_HW1,
+	MEDIA_CODEC_ID_MJPEG_HW2,
+	MEDIA_CODEC_ID_JPEG_HW1,
+	MEDIA_CODEC_ID_JPEG_HW2,
+
 	MEDIA_CODEC_ID_TOTAL,
 } media_codec_id_t;
 
@@ -283,8 +294,25 @@ typedef enum _mc_pixel_format {
 	/* Gray Y, YUV 4:0:0 */
 	MC_PIXEL_FORMAT_YUV400,
 
+	/* Y 10bit, CbCr 8bit. Only J6B support. */
+	MC_PIXEL_FORMAT_NV12_Y10C8,	/* msb */
+	MC_PIXEL_FORMAT_NV21_Y10C8,	/* msb */
+	MC_PIXEL_FORMAT_NV12_Y10C8_LSB,	/* lsb */
+	MC_PIXEL_FORMAT_NV21_Y10C8_LSB, /* lsb */
+
 	MC_PIXEL_FORMAT_TOTAL,
 } mc_pixel_format_t;
+
+/**
+* Define the pixel 10bit format types.
+**/
+typedef enum mc_pixel_10bit_format {
+	FORMAT_P10_NONE = 0,	/* 8bit */
+	FORMAT_P10_16BIT_MSB,	/* lsb |000000xx|xxxxxxxx | msb */
+	FORMAT_P10_16BIT_LSB,	/* lsb |xxxxxxx |xx000000 | msb */
+	FORMAT_P10_32BIT_MSB,	/* lsb |00xxxxxxxxxxxxxxxxxxxxxxxxxxx| msb */
+	FORMAT_P10_32BIT_LSB,	/* lsb |xxxxxxxxxxxxxxxxxxxxxxxxxxx00| msb */
+} mc_pixel_10bit_format_t;
 
 /**
 * Define the audio sample format.
@@ -2235,6 +2263,16 @@ typedef struct _mc_h264_enc_config {
  * - Default: MC_H264_LEVEL_UNSPECIFIED
  */
 	mc_h264_level_t h264_level;
+
+/**
+ * Set the 10bit mode.
+ *
+ * - Note: It's unchangable parameters.
+ * - Encoding: Support.
+ * - Decoding: Unsupport.
+ * - Default: 0;
+ */
+	mc_pixel_10bit_format_t extended_sequential;
 } mc_h264_enc_config_t;
 
 /**
@@ -2339,6 +2377,16 @@ typedef struct _mc_h265_enc_config {
  * - Default: 0
  */
 	hb_u32 wpp_enable;
+
+	/**
+ * Set the 10bit mode.
+ *
+ * - Note: It's unchangable parameters.
+ * - Encoding: Support.
+ * - Decoding: Support.
+ * - Default: 0;
+ */
+	mc_pixel_10bit_format_t extended_sequential;
 } mc_h265_enc_config_t;
 
 /**
@@ -2690,7 +2738,8 @@ typedef struct _mc_video_codec_enc_params {
 
 /**
  * The number of input FrameBuffer.
- * Values[1,65536]
+ * Values[1,65536] for MJPEG/JPEG
+ * Values[1,31] for H264/H265
  *
  * - Note: It's unchangable parameters in the same sequence.
  * - Encoding: Support.
@@ -3144,7 +3193,7 @@ typedef struct _mc_video_codec_dec_params {
 
 /**
  * Specify the count of bitstream buffers.
- * Values[1,65536] for XJ3
+ * Values[1,65536] for XJ3/J6
  * Values[2,65536] for J5
  *
  * - Note: It's unchangable parameters in the same sequence.
@@ -4488,6 +4537,17 @@ typedef struct _mc_h264_h265_output_stream_info {
  * - Default: 0
  */
 	hb_u32 longterm_ref_type;
+
+/**
+ * SSD reporting for each Y, Cb, Cr for every frame.
+ * The ssd value is a sum of the squre of (source - recon).
+ *
+ * - Note:  h265 only
+ * - Encoding: Support.
+ * - Decoding: Unsupport.
+ * - Default:
+ */
+	hb_u64 ssd_y, ssd_cb, ssd_cr;
 } mc_h264_h265_output_stream_info_t;
 
 /**
@@ -4677,6 +4737,7 @@ typedef struct _mc_video_frame_buffer_info {
  * - Decoding: Support.
  * - Default: 0
  */
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	hb_s32 fd[3];
 
 /**
@@ -4808,6 +4869,7 @@ typedef struct _mc_video_stream_buffer_info {
  * - Decoding: Support.
  * - Default: 0
  */
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	hb_s32 fd;
 
 /**

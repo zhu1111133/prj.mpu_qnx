@@ -1,7 +1,7 @@
 menu "libautosense"
 
 config HB_PKG_LIBAUTOSENSE
-	depends on HB_COMP_HBRE
+	select HB_PKG_OPTEE_CLIENT_DEV
     bool "Build package libautosense"
     default y
 

@@ -3,10 +3,21 @@ if HOBOT_J6
 choice
 	prompt "Hobot Jounery 6 board select"
 
+config TARGET_EVM_J6B
+	bool "J6B Development Verification board"
+	select HOBOT_J6B
+	select TARGET_EVM
+	select HOBOT_DW8250
+	help
+	  J6B-EVM is a development board for Hobot Jounery 6 Pro SoC,
+	  with full function and physical connectors support like MIPI,
+	  JTAG, MAC, SD card, CAN, QSPI, PCIe, USB-to-serial...
+
 config TARGET_EVM_J6P
 	bool "J6P Development Verification board"
 	select HOBOT_J6P
 	select TARGET_EVM
+	select HOBOT_DW8250
 	help
 	  J6P-EVM is a development board for Hobot Jounery 6 Pro SoC,
 	  with full function and physical connectors support like MIPI,
@@ -61,6 +72,9 @@ config TARGET_FPGA_J6E
 	  JTAG, eMMC, PCIe, USB-to-serial...
 
 endchoice
+
+config HOBOT_J6B
+	bool
 
 config HOBOT_J6P
 	bool
@@ -132,6 +146,11 @@ config HOBOT_INVALID_RUNTIME_SLOT_ON
 	  This option is used to open or close the feature--when secure boot failed,the system
 	  could invalid current a/b slot
 
+config HOBOT_PROTECT_SECURE_MEMORY
+	bool "Support to protect secure memory"
+	help
+	  This option is used to reserved secure memory.
+
 config HB_SEC_ENHANCE
 	bool "HOBOT Secure Ehancement"
 	default n
@@ -147,6 +166,7 @@ endmenu
 config SYS_CONFIG_NAME
 	default "hobot-j6e" if HOBOT_J6E
 	default "hobot-j6p" if HOBOT_J6P
+	default "hobot-j6b" if HOBOT_J6B
 config HB_HW_CONFIG_DTB
 	bool "Horizon hardware config dtb"
 	depends on OF_CONTROL

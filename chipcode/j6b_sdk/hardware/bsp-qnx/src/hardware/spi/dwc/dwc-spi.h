@@ -40,7 +40,9 @@
 #undef dma_addr_t
 #include <hw/io-spi.h>
 
+#undef  _SLOG_DEBUG1
 #define _SLOG_DEBUG1                             8                // excessive details for debugging
+#undef  _SLOG_DEBUG2
 #define _SLOG_DEBUG2                             8                // excessive details for debugging
 #define _SLOG_DEBUG3                             8                // excessive details for debugging
 

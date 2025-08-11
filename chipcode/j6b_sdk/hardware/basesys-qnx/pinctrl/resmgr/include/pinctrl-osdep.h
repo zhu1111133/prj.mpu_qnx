@@ -22,15 +22,6 @@ extern const char *of_prop_next_string(struct property *prop, const char *cur);
 #define GENMASK(h, l) \
 	(((~0UL) - (1UL << (l)) + 1) & (~0UL >> (BITS_PER_LONG - 1 - (h))))
 
-#define WARN_ON(condition) ({					\
-	int __ret_warn_on = !!(condition);			\
-	if (__ret_warn_on)				\
-		osal_pr_warn("assertion failed at %s:%d\n",	\
-				__FILE__, __LINE__);		\
-	__ret_warn_on; \
-})
-
-
 #define of_property_for_each_string(np, propname, prop, s)	\
 	for (prop = of_find_property(np, propname, NULL),	\
 		s = of_prop_next_string(prop, NULL);		\

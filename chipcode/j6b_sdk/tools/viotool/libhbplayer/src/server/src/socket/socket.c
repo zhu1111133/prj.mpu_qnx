@@ -270,7 +270,11 @@ int32_t start_socket_service(tool_base_t *t_base)
 		printf("start_hbplayer_thread start failed. \n");
 		return -1;
 	} else {
+#ifdef __linux__
+		printf("start_hbplayer_thread start success. pid %ld\n", t_base->socket.socket_pid);
+#elif defined(__QNX__)
 		printf("start_hbplayer_thread start success. pid %d\n", t_base->socket.socket_pid);
+#endif
 	}
 
 	return 0;

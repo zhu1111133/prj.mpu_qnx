@@ -40,7 +40,7 @@
 #include <qnx/qnx_modload.h>
 
 #include "dwceqos.h"
-#include "imx_ccm.h"
+#include "dwceqos_if.h"
 #include "dwceqos_ptp.h"
 
 #include <netinet/udp.h>
@@ -60,23 +60,17 @@ static void	dwceqos_config_PPS(struct dwceqos_softc const *const sc);
 static void	configure_ptp_clock_params(struct dwceqos_softc *const sc);
 static void	config_sub_second_increment(
 		    struct dwceqos_softc const *const sc);
-static uint32_t	ptp_read_clock_from_pll(struct dwceqos_softc *const sc);
 
 /* ioctl support */
 static int	dwceqos_ptp_wait_on_ctrl(struct dwceqos_softc *sc,
 		    int cmd, int delay_ms);
 
 #define	CLOCK_PTP_RATE		200000000	/* 200 MHz */
-#define	FXOSC_CLOCK		40000000	/* 40 MHz */
 
 int
 dwceqos_ptp_start(struct dwceqos_softc *sc)
 {
 	int status;
-
-	if (sc->device_type == DEVICE_TYPE_PCI_EHL) {
-		return (EOK);
-	}
 
 	status = dwceqos_ptp_init_hw(sc);
 	if (status != EOK) {
@@ -99,10 +93,6 @@ dwceqos_ptp_start(struct dwceqos_softc *sc)
 int
 dwceqos_ptp_stop(struct dwceqos_softc *sc)
 {
-	if (sc->device_type == DEVICE_TYPE_PCI_EHL) {
-		return (EOK);
-	}
-
 	if (sc->ptp != NULL) {
 		ptp_detach(sc->ptp);
 	}
@@ -254,15 +244,7 @@ static void
 configure_ptp_clock_params(struct dwceqos_softc *sc)
 {
 	if (sc->ptp_clk_rate == 0) {
-		if (sc->device_type == DEVICE_TYPE_S32G2  || 
-		    sc->device_type == DEVICE_TYPE_S32G3) {
-			sc->ptp_clk_rate = ptp_read_clock_from_pll(sc);
-		} else if (sc->device_type == DEVICE_TYPE_IMX) {
-			sc->ptp_clk_rate = imx_ccm_read_clock_from_pll(
-				IMX_ENET_QOS_PTP);
-		} else if (sc->device_type == DEVICE_TYPE_HJ6) {
-			sc->ptp_clk_rate = dwceqos_hobotj6x_clk(sc->dev);
-		}
+		sc->ptp_clk_rate = DWCEQOS_GET_CLK_FREQ(sc->dev, DWCEQOS_MAC_PTP_CLK);
 		if (sc->ptp_clk_rate == 0) {
 			sc->ptp_clk_rate = CLOCK_PTP_RATE;
 		}
@@ -280,37 +262,6 @@ config_sub_second_increment(struct dwceqos_softc const *const sc)
 
 	ssinc = (ssinc << SSINC_SHIFT) & SSINC_MASK;
 	WRITE4(sc, MAC_SUB_SECOND_INC, ssinc);
-}
-
-static uint32_t
-ptp_read_clock_from_pll(struct dwceqos_softc *const sc)
-{
-	uintptr_t pll_base;
-	uint32_t clk_div_mul, div, pll_clk_mux;
-	uint32_t multiplier, divider;
-	uint32_t ptp_clk_rate = 0;
-
-	pll_base = mmap_device_io(0x100, S32G_PERIPH_PLL_BASE);
-	if (pll_base == MAP_DEVICE_FAILED) {
-		device_printf(sc->dev,
-		    "%s: mmap_device_io() for S32G PLL registers failed",
-		    __func__);
-		return (ptp_clk_rate);
-	}
-	clk_div_mul = *(volatile uint32_t *)(pll_base + S32G_PLLDIV);
-	div = *(volatile uint32_t *)(pll_base + PLLODIV_4);
-	pll_clk_mux = *(volatile uint32_t *)(pll_base + S32G_PLLCLCKMUX);
-	if ((div & DE) && (pll_clk_mux & REFCLKSEL)) {
-		multiplier = clk_div_mul & MFI_MASK;
-		divider = ((div & DIV_MASK)>>DIV_SHIFT) + 1;
-		/* divider will always be set to at least 1 */
-		ptp_clk_rate = (uint32_t)((double)FXOSC_CLOCK)*
-		    (((double)multiplier)/((double)divider));
-	}
-
-	munmap_device_io(pll_base, 0x100);
-
-	return (ptp_clk_rate);
 }
 
 static inline int

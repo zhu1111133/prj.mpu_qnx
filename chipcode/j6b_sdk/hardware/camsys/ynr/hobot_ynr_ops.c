@@ -121,7 +121,11 @@ s32 ynr_open(struct vio_video_ctx *vctx, u32 rst_en)
 		osal_atomic_set(&ynr->nr3d_en_cnt, 0);
 		//开中断
 		ynr_hw_clear_irq_status(ynr->base_reg, 0xFFFFFF);
+#if defined(YNR_IRQ_OPTIMIZE) && defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+		ynr_hw_set_irq_en(ynr->base_reg, (u32)YNR_INT_ENABLE_VAL_IRQ_OPTIMIZE);
+#else
 		ynr_hw_set_irq_en(ynr->base_reg, (u32)YNR_INT_ENABLE_VAL);
+#endif
 		//开fusa
 		if (ynr->stl != NULL && ynr->stl->hobot_ynr_fusa_enable != NULL)
 			ynr->stl->hobot_ynr_fusa_enable(ynr->stl, true);
@@ -534,6 +538,10 @@ s32 ynr_video_set_attr(struct vio_video_ctx *vctx, unsigned long arg)
 					ynr->stl->hobot_ynr_framecrc_enable(ynr->stl, false);
 			}
 		}
+#if defined(YNR_IRQ_OPTIMIZE) && defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+		if ((subdev->ynr_cfg->attr.nr_static_switch  & 0x2) != 0u)
+			ynr_hw_set_irq_en(ynr->base_reg, (u32)YNR_INT_ENABLE_VAL);
+#endif
 		vdev->leader = 1;
 		ynr_info("[C%d][%s] nr3d_en = %d, nr_static_switch = %d, work_mode = %d, nr3d_en_cnt = %d\n",
 			ctx_id, vctx->name, subdev->ynr_cfg->attr.nr3d_en,
@@ -737,7 +745,7 @@ static void ynr_set_ref_subdev_config(struct vio_subdev *vdev, u32 shd_idx)
 								frame->vbuf.iommu_paddr[0][1], attr->in_stride[0],
 								attr->in_stride[1]);
 			ynr_hw_shd_cfg_inblkbuf(ynr->base_reg, shd_idx, frame->vbuf.iommu_paddr[1][0],
-								attr->in_stride[0]/8u*3u);
+								ALIGN(attr->in_stride[0]/8u*3u, 16));
 			ynr_dbg("[C%d] ref shd_idx = %u, iommu_paddr[0][0] = %#x, \
 					iommu_paddr[0][1] = %#x, attr.in_stride[0] = %u, \
 					in_stride[1] = %u", subdev->ctx_id, shd_idx, frame->vbuf.iommu_paddr[0][0],
@@ -745,7 +753,7 @@ static void ynr_set_ref_subdev_config(struct vio_subdev *vdev, u32 shd_idx)
 					subdev->ynr_cfg->attr.in_stride[1]);
 			ynr_dbg("[C%d] blk shd_idx = %u, iommu_paddr[1][0] = %#x, \
 					in_stride[0] = %u", subdev->ctx_id, shd_idx, frame->vbuf.iommu_paddr[1][0],
-					attr->in_stride[0]/8u*3u);
+					ALIGN(attr->in_stride[0]/8u*3u, 16));
 			subdev->is_first_frame = 0;
 		} else {
 			vio_x_barrier_irqr(framemgr, flags);
@@ -865,7 +873,7 @@ static s32 ynr_set_dst_subdev_config(struct vio_subdev *vdev, u32 shd_idx)
 			memcpy(&frame->frameinfo.frameid, &vnode->frameid, sizeof(struct frame_id_desc));
 			//输出blk
 			ynr_hw_shd_cfg_outblkbuf(ynr->base_reg, shd_idx, frame->vbuf.iommu_paddr[1][0],
-									attr->width / 8u * 3u);
+									ALIGN(attr->width / 8u * 3u, 16));
 			if (attr->dma_output_en == 1u)
 				ynr_hw_shd_cfg_outbuf(ynr->base_reg, shd_idx, frame->vbuf.iommu_paddr[0][0],
 							frame->vbuf.iommu_paddr[0][1], attr->width, attr->width);
@@ -873,8 +881,8 @@ static s32 ynr_set_dst_subdev_config(struct vio_subdev *vdev, u32 shd_idx)
 					out_stride[0] = %u, out_stride[1] = %u\n", subdev->ctx_id, shd_idx, frame->vbuf.iommu_paddr[0][0],
 					frame->vbuf.iommu_paddr[0][1], attr->width, attr->width);
 			ynr_dbg("[C%d] blk shd_idx = %u, iommu_paddr[1][0] = %#x, \
-					in_stride[0] = %u", subdev->ctx_id, shd_idx, frame->vbuf.iommu_paddr[1][0],
-					attr->in_stride[0]);
+					stride = %u", subdev->ctx_id, shd_idx, frame->vbuf.iommu_paddr[1][0],
+					ALIGN(attr->width/8u*3u, 16));
 		} else {
 			vio_x_barrier_irqr(framemgr, flags);
 			ret = -1;
@@ -1444,13 +1452,12 @@ void ynr_handle_interrupt(struct hobot_ynr_dev *ynr, u32 int_status)
 			osal_clear_bit((u32)YNR_IRQ_STATUS_END, &ynr->state);
 			ynr_fstart_handle(ynr);
 		} else {
-			ynr_warn("miss fdone or fend\n");
+			ynr_dbg("miss fdone or fend\n");
 		}
 	}
 
 	frame_done = ynr_fdone_status_check(ynr, int_status);
-
-    //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS],  ## violation reason SYSSW_V_4.7_01
+	//coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
 	frame_drop = ynr_error_status_check(ynr, int_status);
 
 	if (frame_done == 1u || frame_drop == 1u) {
@@ -1459,7 +1466,7 @@ void ynr_handle_interrupt(struct hobot_ynr_dev *ynr, u32 int_status)
 			osal_clear_bit((u32)YNR_IRQ_STATUS_START, &ynr->state);
 			ynr_fdone_handle(ynr, frame_done, frame_drop);
 		} else {
-			ynr_warn("miss fstart, frame_done = %d, frame_drop = %d\n", frame_done, frame_drop != 0u);
+			ynr_dbg("miss fstart, frame_done = %d, frame_drop = %d\n", frame_done, frame_drop != 0u);
 		}
 	}
 }

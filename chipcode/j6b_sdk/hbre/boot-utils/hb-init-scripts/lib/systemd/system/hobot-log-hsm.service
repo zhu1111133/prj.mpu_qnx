@@ -2,7 +2,7 @@
 
 [Unit]
 Description=Hobot log hsm
-After=hobot-log-daemon.service
+After=hobot-log-daemon.service tee-supplicant.service
 Wants=hobot-log-daemon.service
 
 [Service]

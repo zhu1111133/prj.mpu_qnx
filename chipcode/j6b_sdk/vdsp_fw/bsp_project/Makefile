@@ -1,4 +1,6 @@
 
+include $(TOP_PATH)/scripts/Makefile.common
+
 SRC_PATH=$(shell pwd)
 
 INCS += -I$(TOP_PATH)/include
@@ -40,4 +42,6 @@ endif
 
 TARGET_TYPE=lib
 
-include $(TOP_PATH)/scripts/Makefile.common
+DIRS += $(MLSP) # mpu_table.c
+
+include $(TOP_PATH)/scripts/Makefile.build

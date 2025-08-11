@@ -8,7 +8,9 @@
 
 #define osdev_pre	"[STL]"
 
-
+#ifdef __linux__
+#include <linux/module.h>
+#endif
 
 #include "hobot_mipi_csi_stl.h"
 #include "hobot_mipi_host_ops.h"
@@ -74,7 +76,7 @@ static void mipi_csi_stli_diagsend_do(struct mipi_csi_stl_priv *stl, int32_t eve
 			uint8_t state, uint16_t errcode, const uint8_t *payload, uint32_t len,
 			uint8_t prio, uint32_t error_cnt)
 {
-	uint32_t paylen = len, payshow = 0U, event_id = 0U;
+	uint32_t paylen = len, payshow = 0U;
 	const struct mipi_csi_stl_event_desp *desp;
 	uint8_t event_level;
 	uint8_t payload_store[MAX_PAYLOAD_SIZE] = { 0 };
@@ -87,7 +89,9 @@ static void mipi_csi_stli_diagsend_do(struct mipi_csi_stl_priv *stl, int32_t eve
 	} else {
 		event_level = prio;
 	}
-	event_id = (errcode == 0U) ? desp->id : stl->event_id;
+#ifdef __QNX__
+	 uint32_t event_id = (errcode == 0U) ? desp->id : stl->event_id;
+#endif
 	finfo.fchm_err_code = (errcode == 0U) ? FCHM_ERR_CODE_STL_NONE : errcode;
 	finfo.fchm_id = stl->fchm_id;
 	finfo.fchm_fault_sequence = stl->fchm_fault_sequence;
@@ -99,8 +103,19 @@ static void mipi_csi_stli_diagsend_do(struct mipi_csi_stl_priv *stl, int32_t eve
 			paylen = (uint32_t)MAX_PAYLOAD_SIZE;
 		}
 		(void)memcpy((void *)&payload_store, (const void *)payload, paylen);
+#if defined __linux__
+		mstl_dbg(stl, "send %s: state=%u code=%u prio=%u payload=%u\n",
+			desp->name, state, finfo.fchm_err_code, event_level, paylen);
+#elif defined __QNX__
 		mstl_dbg(stl, " event_id %d send %s: state=%u code=%u prio=%u payload=%u\n",
 			event_id, desp->name, state, finfo.fchm_err_code, event_level, paylen);
+#endif
+#if defined __linux__
+		if (finfo.fchm_err_code != FCHM_ERR_CODE_STL_NONE)
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			(void)diag_send_event_hardware_payload(stl->module_id, stl->event_id,
+					event_level, state, &finfo, payload_store);
+#elif defined __QNX__
 		if (finfo.fchm_err_code != FCHM_ERR_CODE_STL_NONE)
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			(void)diag_send_event_hardware_payload(stl->module_id, event_id,
@@ -109,9 +124,16 @@ static void mipi_csi_stli_diagsend_do(struct mipi_csi_stl_priv *stl, int32_t eve
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			(void)diag_send_event_software_payload(stl->module_id, event_id,
 					(uint8_t)event_level, (uint8_t)state, payload_store);
+#endif
 	} else {
 		mstl_dbg(stl, "send %s: state=%u code=%u prio=%u\n",
 			desp->name, state, finfo.fchm_err_code, event_level);
+#if defined __linux__
+		if (finfo.fchm_err_code != FCHM_ERR_CODE_STL_NONE)
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			(void)diag_send_event_hardware(stl->module_id, stl->event_id,
+					event_level, state, &finfo);
+#elif defined __QNX__
 		if (finfo.fchm_err_code != FCHM_ERR_CODE_STL_NONE)
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			(void)diag_send_event_hardware(stl->module_id, event_id,
@@ -120,6 +142,7 @@ static void mipi_csi_stli_diagsend_do(struct mipi_csi_stl_priv *stl, int32_t eve
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			(void)diag_send_event_software(stl->module_id, event_id,
 					(uint8_t)event_level, (uint8_t)state);
+#endif
 	}
 	osal_set_bit((uint32_t)event_index, &stl->event); /* qacfix: conversion */
 #ifdef CONFIG_MIPI_CSI_STL_PILE_ENABLE
@@ -1006,8 +1029,7 @@ static int32_t mipi_csi_stl_inject_call(struct mipi_csi_stl_priv *stl, const cha
 		maskex = (osal_test_bit((uint32_t)CSI_STL_FLAGS_INTMASK, &stl->flags) != false) ? 1 : 0;
 		ret = kstrtoint(s, 0, &val);
 		if (ret < 0)
-			return ret;
-
+			return -1;
 		if (ignore != 0) {
 			/* +... for ignore set */
 			ret = mipi_csi_stl_inject_set_ignore(stl, ret, val, s);
@@ -1090,7 +1112,15 @@ static const struct mipi_csi_stl_call mipi_csi_stl_calls = {
 /* module params of host num */
 #ifdef CONFIG_HOBOT_MIPI_CSI_HOST_STL
 static uint32_t host = CONFIG_HOBOT_MIPI_HOST_MAX_NUM;
-module_param(host, uint, 0444); /* PRQA S 0605,0636,4501 */ /* module_param macro */
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+osal_module_param(host, uint, 0444); /* PRQA S 0605,0636,4501 */ /* module_param macro */
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
+osal_module_param_define(mipi_csi_stl, MODULE_PARAM(host));
 #endif
 
 /**
@@ -1122,6 +1152,7 @@ static void hobot_mipi_stl_module_remove(void)
 		}
 		mstl_info(NULL, "mipi stl remove %d host done\n", num);
 	}
+	osal_module_param_init(mipi_csi_stl); /* PRQA S 0605,0636,4501 */ /* module_param macro */
 #endif
 }
 

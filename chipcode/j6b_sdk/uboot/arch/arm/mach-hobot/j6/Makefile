@@ -4,10 +4,6 @@
 
 ccflags-y +=-Iarch/arm/mach-hobot/j6/include
 obj-y	+= lowlevel_init.o
-obj-y	+= j6x_board.o
-obj-y	+= fdt_setup.o
-obj-y	+= boot_info.o
-obj-y   += hb_memdump.o
 obj-$(CONFIG_OPTEE) += hobot_efuse.o
 obj-$(CONFIG_HB_HW_CONFIG_DTB) += hb_ofnode.o
 ifndef CONFIG_SPL_BUILD
@@ -22,15 +18,26 @@ endif
 ifdef CONFIG_HOBOT_J6P
 obj-y	+= j6p.o
 obj-y	+= j6p_board.o
+obj-y	+= j6p_fdt_setup.o
+obj-y	+= j6p_boot_info.o
+obj-y   += hb_memdump.o
 endif
 
 ifdef CONFIG_HOBOT_J6E
 obj-y	+= j6e.o
 obj-y	+= j6e_board.o
+obj-y	+= j6x_board.o
+obj-y	+= fdt_setup.o
+obj-y	+= boot_info.o
+obj-y   += hb_memdump.o
 endif
 
-ifeq ($(QTD_ENABLE), yes)
-	ccflags-y += -DQTD_ENABLED_CMD
+ifdef CONFIG_HOBOT_J6B
+obj-y	+= j6b.o
+obj-y	+= j6b_board.o
+obj-y	+= j6b_fdt_setup.o
+obj-y	+= j6b_boot_info.o
+obj-y   += hb_memdump.o
 endif
 
 ifdef CONFIG_HB_SEC_ENHANCE

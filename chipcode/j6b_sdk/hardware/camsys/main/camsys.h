@@ -29,6 +29,7 @@ struct camsys_thread_entity {
     char* stl_exit_symbol;
 	void *data;
 };
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 /**
  * The MAX hardware instance number of CIM
  */
@@ -57,15 +58,6 @@ struct camsys_thread_entity {
  * The MAX hardware instance number of VIN
  */
 #define VIN_NODE_MAX_NUM 3
-#define CAMSYS_MAX_NUM		1
-/**
- * The MAX hardware instance number of MIPI PYH
- */
-#define MIPI_PYH_MAX_NUM	1
-/**
- * The MAX hardware instance number of LPWM
- */
-#define LPWM_MAX_NUM  3
 /**
  * The MAX hardware instance number of IDU
  */
@@ -74,9 +66,46 @@ struct camsys_thread_entity {
  * The MAX hardware instance number of MIPIDEV
  */
 #define MIPIDEV_MAX_NUM  2
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+/**
+ * The MAX hardware instance number of CIM
+ */
+#define CIM_MAX_NUM		2
+/**
+ * The MAX hardware instance number of ISP
+ */
+#define ISP_MAX_NUM		1
+/**
+ * The MAX hardware instance number of PYM
+ */
+#define PYM_MAX_NUM		2
+/**
+ * The MAX hardware instance number of GDC
+ */
+#define GDC_MAX_NUM		1
+/**
+ * The MAX hardware instance number of STITCH
+ */
+#define YNR_MAX_NUM		0
+/**
+ * The MAX hardware instance number of STITCH
+ */
+#define STITCH_MAX_NUM  0
+/**
+ * The MAX hardware instance number of VIN
+ */
+#define VIN_NODE_MAX_NUM 2
+/**
+ * The MAX hardware instance number of IDU
+ */
+#define IDU_MAX_NUM  1
+/**
+ * The MAX hardware instance number of MIPIDEV
+ */
+#define MIPIDEV_MAX_NUM  1
+#endif
 
 /*MIPI driver CONFIG*/
-#define CONFIG_ARCH_HOBOT_SOC_SIGIE
 #define CONFIG_HOBOT_MIPI_CSI
 #define CONFIG_HOBOT_MIPI_CSI_DRV
 #define CONFIG_HOBOT_MIPI_HOST

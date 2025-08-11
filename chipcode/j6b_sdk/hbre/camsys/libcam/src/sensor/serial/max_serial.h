@@ -9,10 +9,12 @@
 #include "./hb_cam_utility.h"
 
 #define POC_ADDR_DEFT			0x28
+#define POC_MPQ_ADDR_DEFT		0x70
 #define POC_REG_ADDR			0x01
 #define POC_RESET_ALL			0x1F
 #define POC_MAP_DEFT			0x3210    // Link A~D POC chanel, Bit[0~3]:A, [4~7]:B, [8~11]:C, [12~15]:D
 #define POC_MASK(m, i)			((uint8_t)(1 << (((m) >> ((i) * 4)) & 0xf)))    // m:poc_map, i:Link_index
+#define MPQ_POC_MASK(m, i)		((uint8_t)(1 << (1 + (2 * (((m) >> ((i) * 4)) & 0xf)))))    // m:poc_map, i:Link_index
 
 // deserial remote channel mask
 #define REMTCH_MASK(i)     ((uint8_t)(1 << ((i) * 2)))  // max96712 reg 0x03: bit 0/2/4/6 -- link A/B/C/D
@@ -74,6 +76,12 @@ typedef struct emode_data_s {
 } emode_data_t;
 #endif
 
+#ifdef CAM_DIAG
+#define PHY_LP_ERR_SER_MAX96717REG 		(0x33B)
+#define PHY_LP_ERR_SER_MAX96717REG_N	(6)
+#define POST_MLBIST_SER_MAX96717REG		(0x1d20)
+#endif
+
 /*
  * poc_reset() - Set poc reg to contrl sensor power Down and Up
  * @bus: i2c bus num
@@ -131,6 +139,10 @@ int32_t serial_pipe_stream_id_config(uint32_t bus, uint8_t slave_addr, uint8_t s
 int32_t max_serial_init(sensor_info_t *sensor_info);
 int32_t max_serial_errb_mfp_map(sensor_info_t *sensor_info);
 int32_t max_serial_local_control_config(sensor_info_t *sensor_info, uint8_t enable);
+
+#ifdef CAM_DIAG
+int32_t max_serial_diag_nodes_init(sensor_info_t *sensor_info);
+#endif
 
 #if 0
 uint8_t serial_sensor_i2c_addr_map[] = {

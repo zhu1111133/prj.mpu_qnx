@@ -47,7 +47,6 @@ enum mmc_io_type {
 	IO_WRITE
 };
 
-int32_t hb_check_secure(void);
 AvbOps *avb_ops_alloc(const char *intf, int boot_device);
 void avb_ops_free(AvbOps *ops);
 

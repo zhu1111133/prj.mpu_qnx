@@ -78,8 +78,12 @@ function print_warning()
 	local compile_log_dir=$(find "${OUTPUT_LOG_DIR}"/*/ -maxdepth 0 -type d -exec ls -td {} + | head -n 1)
 
 	for log_file in $(find ${compile_log_dir} -name *_err.log); do
+		local log_name=${log_file##*/}
+		if [ x"${log_name%%_*}" == x"kernel" ];then
+			sed -i '/dpkg-*/d' $log_file
+			sed -i '/.*debian\/rules.*/d' $log_file
+		fi
 		if [ -n "${log_file}" ] && [ -f "${log_file}" ] && [ -s "${log_file}" ]; then
-			local log_name=${log_file##*/}
 			echo -e "\e[33m ${log_name%%_*}-warning \e[0m"
 			cat "$log_file"
 		fi
@@ -108,6 +112,46 @@ function finish_build()
     echo "========================================="
 }
 
+# build test check
+function build_check()
+{
+	if [ "$qnx" = "y" ]; then
+		return
+	fi
+	echo "build check"
+
+	file_lists=`find ${PRODUCT_IMAGE_DIR} -type f -size 0`
+	if [ x"$file_lists" != x"" ];then
+		echo "$file_lists is empty"
+		exit 1
+	fi
+
+	deb_diff_dir="${HB_PREBUILT_PKG_LOCAL_PATH}/hbre_hijack"
+	if [ x"${HR_TARGET_PROJECT}" != x"j6e" ];then
+		deb_diff_dir=${deb_diff_dir}_${HR_TARGET_PROJECT}
+	fi
+
+	find ${HB_PREBUILT_PKG_LOCAL_PATH} -type d -name hbre_hijack* |while read line
+	do
+		find $line -name *.deb -printf "%f\n" | while read deb
+		do
+			abc=`find ${TARGET_PRODUCT_DIR}/deb/ -name $deb`
+			if [ x"$line" == x"${deb_diff_dir}" ];then # check in
+				if [ x"$abc" == x"" ];then
+					echo "$deb should exist for ${HR_TARGET_PROJECT} in package, pack deb failed !!! "
+					exit 1
+				fi
+			else # check not in
+				if [ x"$abc" != x"" ];then
+					echo "$deb should not exist for ${HR_TARGET_PROJECT} in package, pack deb failed !!! "
+					exit 1
+				fi
+			fi
+		done
+	done
+	echo "build check done"
+}
+
 function docker_cleanup()
 {
 	if docker ps -a --filter "name=^${container_name}$" | grep "${container_name}" > /dev/null 2>&1 ;then
@@ -125,20 +169,34 @@ function update_system_version()
 	if [ -n "${TAG_NAME}" ]; then
 		version="${TAG_NAME} ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S')"
 	fi
-
-	if [ ! -f "${HR_TOP_DIR}/prebuilt/etc/version" ]; then
-		touch "${HR_TOP_DIR}/prebuilt/etc/version"
+	if [ "$qnx" = "y" ]; then
+		if [ ! -f "${HR_TOP_DIR}/install/etc/version" ]; then
+			touch "${HR_TOP_DIR}/install/etc/version"
+		fi
+		echo "${version}" > "${HR_TOP_DIR}"/install/etc/version
+	else
+		if [ -d "${DEPLOY_ROOTFS_DIR}/etc" ]; then
+			echo "${version}" > "${DEPLOY_ROOTFS_DIR}"/etc/version
+		else
+			echo "Please . envsetup.sh to uncompress rootfs pkg"
+			exit 1
+		fi
 	fi
-	echo "${version}" > "${HR_TOP_DIR}"/prebuilt/etc/version
 }
-
 
 function update_runtime_config()
 {
-	local config_dir="${HR_TOP_DIR}/prebuilt/etc"
-	if [ -d "${config_dir}" ]; then
-		cp ${HR_RUNTIME_CONFIG} "${config_dir}/runtime_config"
-		# cp ${HR_FSTAB_CONFIG} "${config_dir}/etc/hb-fstab"
+	if [ "$qnx" = "y" ]; then
+		local config_dir="${HR_TOP_DIR}/install/etc"
+		if [ -d "${config_dir}" ]; then
+			cp ${HR_RUNTIME_CONFIG} "${config_dir}/runtime_config"
+			# cp ${HR_FSTAB_CONFIG} "${config_dir}/etc/hb-fstab"
+		fi
+	else
+		if [ -d "${DEPLOY_ROOTFS_DIR}/etc" ]; then
+			cp ${HR_RUNTIME_CONFIG} "${DEPLOY_ROOTFS_DIR}"/etc/runtime_config
+			cp ${HR_FSTAB_CONFIG} "${DEPLOY_ROOTFS_DIR}"/etc/hb-fstab
+		fi
 	fi
 }
 
@@ -310,7 +368,11 @@ function build_sdk
 		echo -e "\t(e.g.) compile appsdk, run \"build.sh sdk appsdk\""
 	elif [[ "$1" == "appsdk" ]]; then
 		echo "==========Start build appsdk==========="
-		make_appsdk
+		if [ "$qnx" = "y" ]; then
+			make_appsdk
+		else
+			mk_sdk.py appsdk
+		fi
 	elif [[ "$1" == "platformsdk" ]]; then
 		echo "==========Start build platformsdk==========="
 		mk_sdk.py platformsdk
@@ -328,11 +390,29 @@ function build_symbols
 		echo "    Add symbols to packages"
 		return
 	fi
-	mkdir -p ${TARGET_PRODUCT_DIR}/symbols/basesystem/
-	cp -raf ${HR_TOP_DIR}/install/aarch64le/lib ${TARGET_PRODUCT_DIR}/symbols/basesystem/
-	cp -raf ${HR_TOP_DIR}/install/aarch64le/bin ${TARGET_PRODUCT_DIR}/symbols/basesystem/
-	cp -raf ${HR_TOP_DIR}/install/aarch64le/sbin ${TARGET_PRODUCT_DIR}/symbols/basesystem/
-	cp ${HR_TOP_DIR}/hardware/minsys-qnx/images/*.sym ${TARGET_PRODUCT_DIR}/symbols/basesystem/sbin/
+	if [ "$qnx" = "y" ]; then
+		mkdir -p ${TARGET_PRODUCT_DIR}/symbols/basesystem/
+		cp -raf ${HR_TOP_DIR}/install/aarch64le/lib ${TARGET_PRODUCT_DIR}/symbols/basesystem/
+		cp -raf ${HR_TOP_DIR}/install/aarch64le/bin ${TARGET_PRODUCT_DIR}/symbols/basesystem/
+		cp -raf ${HR_TOP_DIR}/install/aarch64le/sbin ${TARGET_PRODUCT_DIR}/symbols/basesystem/
+		cp ${HR_TOP_DIR}/hardware/minsys-qnx/images/*.sym ${TARGET_PRODUCT_DIR}/symbols/basesystem/sbin/
+	else
+		mkdir -p ${TARGET_PRODUCT_DIR}/symbols/vendor/hobot-drivers/
+		cp -raf ${DEPLOY_BASESYS_DIR}/lib ${TARGET_PRODUCT_DIR}/symbols/vendor/
+		find ${OUTPUT_BUILD_DIR}/hobot-drivers -name '*.ko' -type f -exec cp -f {} ${TARGET_PRODUCT_DIR}/symbols/vendor/hobot-drivers/ \;
+
+		mkdir -p ${TARGET_PRODUCT_DIR}/symbols/optee/
+		cp -f ${OUTPUT_BUILD_DIR}/optee/core/tee.elf ${TARGET_PRODUCT_DIR}/symbols/optee/
+		find ${TARGET_DEPLOY_DIR}/optee/${HR_TARGET_MODE}/ta -type f -name "*.elf" -exec cp -f {} ${TARGET_PRODUCT_DIR}/symbols/optee/ \;
+
+		mkdir -p ${TARGET_PRODUCT_DIR}/symbols/boot/
+		mkdir -p ${TARGET_PRODUCT_DIR}/symbols/kernel/
+		cp -f ${OUTPUT_BUILD_DIR}/uboot/u-boot ${TARGET_PRODUCT_DIR}/symbols/boot/
+		cp -f ${OUTPUT_BUILD_DIR}/uboot/spl/u-boot-spl ${TARGET_PRODUCT_DIR}/symbols/boot/
+		cp -f ${OUTPUT_BUILD_DIR}/kernel/vmlinux ${TARGET_PRODUCT_DIR}/symbols/kernel/
+		cp -f ${OUTPUT_BUILD_DIR}/kernel/System.map ${TARGET_PRODUCT_DIR}/symbols/kernel/
+		find ${OUTPUT_BUILD_DIR}/kernel -name '*.ko' -type f ! -path '*/debian/*' -exec cp -f {} ${TARGET_PRODUCT_DIR}/symbols/kernel/ \;
+	fi
 }
 
 function build_misc
@@ -353,13 +433,29 @@ function build_img
 		return
 	fi
 
-    	echo "==========Start build diskimg==========="
+    echo "==========Start build diskimg==========="
+	if [ "$qnx" = "y" ]; then
+		PATH=$PATH:$QNX_HOST/usr/bin:$QNX_CONFIGURATION/bin:$QNX_BASE/jre/bin:$QNX_BASE/host/common/bin
+		update_system_version
+		update_runtime_config
+	else
+		if [ ! -f "${DEPLOY_ROOTFS_DIR}"/etc/version ]; then
+			update_system_version
+		fi
 
-	PATH=$PATH:$QNX_HOST/usr/bin:$QNX_CONFIGURATION/bin:$QNX_BASE/jre/bin:$QNX_BASE/host/common/bin
+		if [ ! -f "${DEPLOY_ROOTFS_DIR}"/etc/runtime_config ] || [ ! -f "${DEPLOY_ROOTFS_DIR}"/etc/hb-fstab ]; then
+			update_runtime_config
+		fi
+	fi
 
-	partitions.py -m "$1"
+	partitions.py -m "${@:1}"
+	if [ x"${USE_MINI_HSM}" == x"true" ];then
+		cp ${PRODUCT_IMAGE_DIR}/fpt_nose.img ${PRODUCT_IMAGE_DIR}/fpt.img
+		cp ${PRODUCT_IMAGE_DIR}/SBL_nose.img ${PRODUCT_IMAGE_DIR}/SBL.img
+		cp ${PRODUCT_IMAGE_DIR}/ota_signed_img/SBL_nose_signed.img ${PRODUCT_IMAGE_DIR}/ota_signed_img/SBL_signed.img
+	fi
 
-	finish_build
+    finish_build
 }
 
 function build_otapackage
@@ -382,37 +478,95 @@ function build_otapackage
 		return
 	fi
     echo "==========Start begin otapackage==========="
-	case "$1" in
-		"all" | "sys" | "full" | "sys_inc" | "non_pcv" | "non_pcv_signed")
-			mk_otapackage.py "${@}"
-			;;
-		"app")
-			mk_otapackage.py app_pkg "${@:2}"
-			;;
-		"middleware")
-			mk_otapackage.py middleware_pkg "${@:2}"
-			;;
-		"app_inc")
-			mk_otapackage.py app_pkg_inc "${@:2}"
-			;;
-		"middleware_inc")
-			mk_otapackage.py middleware_pkg_inc "${@:2}"
-			;;
-		"clone")
-			mk_otapackage.py clone_pkg_signed "${@:2}"
-			;;
-		"help")
-			print_help
-			exit 0
-			;;
-		*)
-			echo "Unknown cmd: $1"
-			print_help
-			exit 1
-			;;
-	esac
+	if [ x"${OTA_COMPRESS_TYPE}" == x"tar" ];then
+		zstd.py ${PRODUCT_IMAGE_DIR} ${TARGET_DEPLOY_DIR}/imgs_compressed
+		export IMG_COMPRESS_DIR="${TARGET_DEPLOY_DIR}/imgs_compressed"
+	fi
+	if [ "$qnx" = "y" ]; then
+		case "$1" in
+			"all" | "sys" | "full" | "sys_inc" | "non_pcv" | "non_pcv_signed")
+				mk_otapackage.py "${@}"
+				;;
+			"app")
+				mk_otapackage.py app_pkg "${@:2}"
+				;;
+			"middleware")
+				mk_otapackage.py middleware_pkg "${@:2}"
+				;;
+			"app_inc")
+				mk_otapackage.py app_pkg_inc "${@:2}"
+				;;
+			"middleware_inc")
+				mk_otapackage.py middleware_pkg_inc "${@:2}"
+				;;
+			"clone")
+				mk_otapackage.py clone_pkg_signed "${@:2}"
+				;;
+			"help")
+				print_help
+				exit 0
+				;;
+			*)
+				echo "Unknown cmd: $1"
+				print_help
+				exit 1
+				;;
+		esac
+	else
+		case "$1" in
+			"all" | "sys" | "full" | "sys_inc" | "non_pcv" | "non_pcv_signed")
+				mk_otapackage.py "${@}"
+				;;
+			"app")
+				mk_otapackage.py app_pkg "${@:2}"
+				;;
+			"middleware")
+				mk_otapackage.py middleware_pkg "${@:2}"
+				;;
+			"app_inc")
+				mk_otapackage.py app_pkg_inc "${@:2}"
+				;;
+			"middleware_inc")
+				mk_otapackage.py middleware_pkg_inc "${@:2}"
+				;;
+			"help")
+				print_help
+				exit 0
+				;;
+			*)
+				echo "Unknown cmd: $1"
+				print_help
+				exit 1
+				;;
+		esac
+	fi
 
     finish_build
+}
+
+function build_preaction
+{
+	if [ "$qnx" = "y" ]; then
+		# execute build_setup.sh the first time
+		[ -f ${HR_TOP_DIR}/external/glm/Makefile.dnm ] || bash ${HR_TOP_DIR}/prebuilt/build_setup.sh
+
+		# PATH
+		PATH=$PATH:$QNX_HOST/usr/bin:$QNX_CONFIGURATION/bin:$QNX_BASE/jre/bin:$QNX_BASE/host/common/bin
+
+		# get toolchain
+		mkdir -p ${HR_TOP_DIR}/install
+		cp -rf ${HR_TOP_DIR}/prebuilt/* ${HR_TOP_DIR}/install
+
+		if [[ "$1" == "--help" ]];then
+			echo "build toolchain"
+			return
+		fi
+		[ -f ${HR_TOP_DIR}/out/host/toolchain ] || mkdir -p ${HR_TOP_DIR}/out/host/toolchain
+		cp ${HR_TOP_DIR}/prebuilt/toolchain/aarch64-linux-hb-gcc_12.2.0_amd64.deb ${HR_TOP_DIR}/out/host/toolchain/
+		if [ ! -d "${HR_TOP_DIR}/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu" ]; then
+			dpkg-deb -x ${HR_TOP_DIR}/out/host/toolchain/aarch64-linux-hb-gcc_12.2.0_amd64.deb ${HR_TOP_DIR}/out/host/toolchain/
+		fi
+	fi
 }
 
 function build_module
@@ -424,15 +578,8 @@ function build_module
 		return
 	fi
 
-   	echo "==========Start build $1 module==========="
-	export HR_BUILD_ALL_FROM_TOP="true"
-	PATH=$PATH:$QNX_HOST/usr/bin:$QNX_CONFIGURATION/bin:$QNX_BASE/jre/bin:$QNX_BASE/host/common/bin
-	# execute build_setup.sh the first time
-	[ -f ${HR_TOP_DIR}/external/glm/Makefile.dnm ] || bash ${HR_TOP_DIR}/prebuilt/build_setup.sh
-
-	make prebuilt
-	build_toolchain
-
+	echo "==========Start build $1 module==========="
+	build_preaction
 	paral_build.py build "$1"
 
 	# print compile warning
@@ -465,97 +612,10 @@ function build_cleanall
 		return
 	fi
 	echo "==========Start clean all module==========="
+	paral_build.py clean all
 
-
-	bash ${HR_TOP_DIR}/optee/build.sh clean
-	bash ${HR_TOP_DIR}/uboot/build.sh clean
-
-	# save PATH
-	OLD_PYTHONPATH=$PYTHONPATH
-
-	# build qnx
-	PATH=$PATH:$QNX_HOST/usr/bin:$QNX_CONFIGURATION/bin:$QNX_BASE/jre/bin:$QNX_BASE/host/common/bin
-	make -C ${HR_TOP_DIR} clean
-
-	# restore PATH
-	export PYTHONPATH=$OLD_PYTHONPATH
-
-	bash ${HR_TOP_DIR}/hbbin/build.sh clean
-	bash ${HR_TOP_DIR}/tools/misc_tools/build.sh clean
-
-	rm -rf ${TARGET_PRODUCT_DIR}/symbols/basesystem/
-
-	# paral_build.py clean all
 	rm -rf ${OUTPUT_HBROOTFS_DIR}
 	finish_build
-}
-
-function build_toolchain
-{
-	if [[ "$1" == "--help" ]];then
-		echo "build toolchain"
-		return
-	fi
-	[ -f ${HR_TOP_DIR}/out/host/toolchain ] || mkdir -p ${HR_TOP_DIR}/out/host/toolchain
-	cp ${HR_TOP_DIR}/prebuilt/toolchain/aarch64-linux-hb-gcc_12.2.0_amd64.deb ${HR_TOP_DIR}/out/host/toolchain/
-	if [ ! -d "${HR_TOP_DIR}/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu" ]; then
-    	dpkg-deb -x ${HR_TOP_DIR}/out/host/toolchain/aarch64-linux-hb-gcc_12.2.0_amd64.deb ${HR_TOP_DIR}/out/host/toolchain/
-	fi
-}
-
-# build all projects
-function build_demo
-{
-	if [[ "$1" == "--help" ]];then
-		echo "build all image in partition config"
-		return
-	fi
-
-	export HR_BUILD_ALL_FROM_TOP="true"
-	# List relationship information
-	echo "============================================"
-	echo "TARGET_ARCH=${ARCH}"
-	echo "TARGET_MODE=${HR_TARGET_MODE}"
-	echo "TARGET_CHIP=${HR_TARGET_PROJECT}"
-	echo "TARGET_BASE_BOARD=${HR_BASE_BOARD_TYPE}"
-	echo "TARGET_SUB_BOARD=${HR_SUB_BOARD_TYPE}"
-	echo "TARGET_TOOLCHAIN_CONFIG=${TOOLCHAIN_NAME}"
-	echo "============================================"
-
-	# execute build_setup.sh the first time
-	[ -f ${HR_TOP_DIR}/external/glm/Makefile.dnm ] || bash ${HR_TOP_DIR}/prebuilt/build_setup.sh
-
-	update_system_version
-	update_runtime_config
-
-	# get toolchain for uboot
-	build_toolchain
-	bash ${HR_TOP_DIR}/uboot/build.sh
-
-	# save PATH
-	OLD_PYTHONPATH=$PYTHONPATH
-
-	# build qnx
-	PATH=$PATH:$QNX_HOST/usr/bin:$QNX_CONFIGURATION/bin:$QNX_BASE/jre/bin:$QNX_BASE/host/common/bin
-	make -C ${HR_TOP_DIR}
-
-	# restore PATH
-	export PYTHONPATH=$OLD_PYTHONPATH
-
-	# build hbbin
-	build_module hbbin
-	# build misc_tools
-	build_module misc_tools
-
-	# make image
-	build_img all
-
-
-
-	build_symbols
-
-	build_misc
-
 }
 
 
@@ -578,33 +638,24 @@ function build_all
 	echo "TARGET_TOOLCHAIN_CONFIG=${TOOLCHAIN_NAME}"
 	echo "============================================"
 
-	# execute build_setup.sh the first time
-	[ -f ${HR_TOP_DIR}/external/glm/Makefile.dnm ] || bash ${HR_TOP_DIR}/prebuilt/build_setup.sh
-
-	update_system_version
-	update_runtime_config
-
-	# PATH
-	PATH=$PATH:$QNX_HOST/usr/bin:$QNX_CONFIGURATION/bin:$QNX_BASE/jre/bin:$QNX_BASE/host/common/bin
-
-	# get toolchain
-	make prebuilt
-	build_toolchain
-
+	# Start to call each project
+	build_preaction
 	paral_build.py build all
 	# print compile warning
 	print_warning
 
-	# make image
+	# make all img
 	build_img all
 
-
-
+	# package symbols
 	build_symbols
+
+	# package misc
 	build_misc
 	# print img pack warning
 	print_warning
 
+	build_check
 	# finish
 	log_file=$(ls -td "${OUTPUT_LOG_DIR}"/* | head -n 2)
 	echo "******************************"
@@ -622,7 +673,7 @@ function build_all
 function build_disk
 {
 	if [[ "$1" == "--help" ]];then
-		echo "build all image in partition config"
+		echo "build all image in partition config and all disk"
 		return
 	fi
 
@@ -637,33 +688,24 @@ function build_disk
 	echo "TARGET_TOOLCHAIN_CONFIG=${TOOLCHAIN_NAME}"
 	echo "============================================"
 
-	# execute build_setup.sh the first time
-	[ -f ${HR_TOP_DIR}/external/glm/Makefile.dnm ] || bash ${HR_TOP_DIR}/prebuilt/build_setup.sh
-
-	update_system_version
-	update_runtime_config
-
-	# PATH
-	PATH=$PATH:$QNX_HOST/usr/bin:$QNX_CONFIGURATION/bin:$QNX_BASE/jre/bin:$QNX_BASE/host/common/bin
-
-	# get toolchain
-	make prebuilt
-	build_toolchain
-
+	# Start to call each project
+	build_preaction
 	paral_build.py build all
 	# print compile warning
 	print_warning
 
-	# make image
+	# make disk.img
 	build_img disk
 
-
-
+	# package symbols
 	build_symbols
+
+	# package misc
 	build_misc
 	# print img pack warning
 	print_warning
 
+	build_check
     # finish
 	log_file=$(ls -td "${OUTPUT_LOG_DIR}"/* | head -n 2)
     echo "******************************"

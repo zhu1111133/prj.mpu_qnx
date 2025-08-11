@@ -449,9 +449,10 @@ osal_static uint32_t gdc_calc_buf_size(const gdc_cfg_t *cfg, buf_offset_t *buf_o
 
 	buf_offset->width = w;
 	buf_offset->height = h;
-	size = buf_offset->width * buf_offset->height;
 	//there no stride setting request in Gdc register
-	buf_offset->stride_size = w;
+	buf_offset->stride_size = buf_offset->width *
+		((cfg->format == GDC_SIGIB_Y10_UV88_FORMAT || cfg->format == GDC_SIGIB_Y12_UV88_FORMAT) ? 2u : 1u);
+	size = buf_offset->stride_size * buf_offset->height;
 
 	buf_offset->offset[0] = base_addr;
 	base_addr = size;
@@ -516,6 +517,7 @@ osal_static void gdc_buf_mgr_init_cache_config(const gdc_entity_t *handle, buffe
 osal_static buffer_mgr_t *gdc_buf_mgr_init(const gdc_entity_t *handle, VIO_DATA_TYPE_E type)
 {
 	int32_t ret = 0;
+	int32_t format = -1;
 	uint32_t buf_size;
 	buf_offset_t buf_offset = { 0 };
 	uint32_t buf_num;
@@ -566,12 +568,27 @@ osal_static buffer_mgr_t *gdc_buf_mgr_init(const gdc_entity_t *handle, VIO_DATA_
 		return NULL;
 	}
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if(cfg->format == GDC_SIGIB_Y8_UV88_FORMAT)
+		format = (int32_t)MEM_PIX_FMT_NV12;
+	else if (cfg->format == GDC_SIGIB_Y10_UV88_FORMAT)
+		format = (int32_t)MEM_PIX_FMT_NV12_10_8_8;
+	else if (cfg->format == GDC_SIGIB_Y12_UV88_FORMAT)
+		format = (int32_t)MEM_PIX_FMT_NV12_12_8_8;
+	else {
+		vio_err("Invalid format %d.\n", cfg->format);
+		return NULL;
+	}
+#else
+	format = (int32_t)MEM_PIX_FMT_NV12;
+#endif
+
 	buf_mgr = buffer_mgr_create(handle->pipeline_id, data_type);
 	if (buf_mgr != NULL) {
 		gdc_buf_mgr_init_cache_config(handle, buf_mgr, data_type);
 		ret = buffer_mgr_init(buf_mgr, buf_num);
 		if (ret == 0) {
-			ret = buffer_mgr_ion_alloc(buf_mgr, (void *)&buf_offset);
+			ret = buffer_mgr_ion_alloc(buf_mgr, (void *)&buf_offset, format);
 			if (ret < 0) {
 				/*! <explain> Gdc buffer_mgr_alloc failed*/
 				vio_err("Gdc buffer_mgr_alloc failed , Do deinit\n");
@@ -648,6 +665,12 @@ int32_t gdc_entity_init(gdc_entity_t *handle)
 		/*! <explain> gdc alloc binary failed*/
 		vio_err("Pipe:%u Gdc alloc binary failed\n", pipe_id);
 		return -HB_VIO_GDC_ALLOC_BINARY_FAIL;
+	}
+	ret = hbn_vnode_get_attr(handle->gdc_vnode_fd, &handle->gdc_set);
+	if (ret < 0) {
+		/*! <explain> hbn_vnode_get_attr failed*/
+		vio_err("hbn vnode get attr failed [ret=%d]", ret);
+		return -HB_VIO_GDC_GET_VNODE_NULL;
 	}
 	vio_log("Pipe:%u Gdc entity init done.\n", pipe_id);
 	return ret;
@@ -915,7 +938,7 @@ int32_t gdc_entity_get_buf(const gdc_entity_t *handle, VIO_DATA_TYPE_E data_type
  * @design
  */
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
-osal_static int32_t gdc_usr_process(uint32_t pipeline_id, hbn_vnode_handle_t gdc_vnode_fd, const hb_vio_buffer_t *src_buf,
+osal_static int32_t gdc_usr_process(gdc_entity_t *gdc_handle, hbn_vnode_handle_t gdc_vnode_fd, const hb_vio_buffer_t *src_buf,
 			       hb_vio_buffer_t *dst_buf, int32_t adv_user)
 {
 	int32_t ret = 0;
@@ -926,6 +949,8 @@ osal_static int32_t gdc_usr_process(uint32_t pipeline_id, hbn_vnode_handle_t gdc
 	hbn_vnode_image_t src_img;
 	hbn_vnode_image_t out_img;
 	hbn_vnode_image_t t_img;
+	uint32_t pipeline_id = gdc_handle->pipeline_id;
+
 	vio_dbg("gdc_usr_process start, pipeline_id =%d", pipeline_id);
 	ret = hb_utils_vio_buffer_to_vnode_image(&src_img, src_buf);
 	if (ret < 0) {
@@ -969,7 +994,7 @@ osal_static int32_t gdc_usr_process(uint32_t pipeline_id, hbn_vnode_handle_t gdc
 			return ret;
 		}
 
-		ret = hbn_vnode_getframe(gdc_vnode_fd, 0, HBN_GETFRAME_TIMEOUT, &out_img);
+		ret = hbn_vnode_getframe(gdc_vnode_fd, 0, gdc_handle->cfg.time_out, &out_img);
 		if (ret < 0) {
 			/*! <explain> gdc process failed*/
 			vio_err("gdc process failed [ret=%d]", ret);
@@ -1019,9 +1044,11 @@ osal_static int32_t gdc_param_check(const gdc_cfg_t *gdc_cfg, const gdc_settings
 {
 	uint32_t output_config_size, output_buffer_stride;
 	const char* gdc_check_ignore = NULL;
+	bool y_10_12_bit_enabled = false;
+
 	gdc_check_ignore = (char*)getenv("GDC_BIN_IGNORE_ERROR_CHECK");
 	if (NULL != gdc_check_ignore) {
-		vio_log("gdc param check ignore\n");
+		vio_dbg("gdc param check ignore\n");
 		return 0;
 	}
 
@@ -1032,11 +1059,13 @@ osal_static int32_t gdc_param_check(const gdc_cfg_t *gdc_cfg, const gdc_settings
 				       VPMC);
 		return -HB_VIO_GDC_INVALID_CONFIG;
 	}
+	y_10_12_bit_enabled = gdc_user_set->gdc_config.sequential_mode == 0u ? false : true;
 	if ((uint32_t)src_buf->img_addr.height * (uint32_t)src_buf->img_addr.stride_size != src_buf->img_info.size[0] ||
-	    src_buf->img_info.size[0] != 2u * src_buf->img_info.size[1]) {
+	    src_buf->img_info.size[0] != (y_10_12_bit_enabled ? 4u : 2u) * src_buf->img_info.size[1]) {
 		/*! <explain> invalid source buffer */
-		vio_err("invalid source buffer,size0=%d,size1=%d,stride,height=%dx%d", src_buf->img_info.size[0],
-			src_buf->img_info.size[1], src_buf->img_addr.stride_size, src_buf->img_addr.height);
+		vio_err("invalid source buffer,size0=%d,size1=%d,stride,height=%dx%d, ybitsize:%u", src_buf->img_info.size[0],
+			src_buf->img_info.size[1], src_buf->img_addr.stride_size, src_buf->img_addr.height,
+			gdc_user_set->gdc_config.sequential_mode);
 		return -HB_VIO_GDC_INVALID_CONFIG;
 	}
 	if ((rotate != (int32_t)GDC_ROTATE_0) && (rotate != (int32_t)GDC_ROTATE_90) &&
@@ -1051,23 +1080,33 @@ osal_static int32_t gdc_param_check(const gdc_cfg_t *gdc_cfg, const gdc_settings
 	    (gdc_user_set->gdc_config.input_height > src_buf->img_addr.height) ||
 	    (gdc_user_set->gdc_config.input_width > src_buf->img_addr.width) ||
 	    (gdc_user_set->gdc_config.input_stride > src_buf->img_addr.stride_size) ||
-	    (gdc_user_set->gdc_config.input_height <= 0u) || (gdc_user_set->gdc_config.input_width <= 0u) ||
-	    (gdc_user_set->gdc_config.input_stride <= 0u) || (gdc_user_set->gdc_config.input_height > 3840u) ||
-	    (gdc_user_set->gdc_config.input_width > 3840u) || (gdc_user_set->gdc_config.input_stride > 3840u)) {
+	    (gdc_user_set->gdc_config.input_height <= 0u) ||
+	    (gdc_user_set->gdc_config.input_width <= 0u) ||
+	    (gdc_user_set->gdc_config.input_stride <= 0u) ||
+	    (gdc_user_set->gdc_config.input_height > 3840u) ||
+	    (gdc_user_set->gdc_config.input_width > 3840u) ||
+	    (gdc_user_set->gdc_config.input_stride > (uint32_t)(y_10_12_bit_enabled ? 2u : 1u) * 3840u) ||
+	    (gdc_user_set->gdc_config.sequential_mode != 0u &&
+	     gdc_user_set->gdc_config.sequential_mode != 1u &&
+	     gdc_user_set->gdc_config.sequential_mode != 2u)) {
 		/*! <explain> gdc invalid cfg*/
-		vio_err("gdc invalid cfg plane%u.set input:wxh = %ux%u stride %u src buf:wxh = %ux%u stride %u\n",
+		vio_err("gdc invalid cfg plane%u.set input:wxh = %ux%u stride %u src buf:wxh = %ux%u stride %u format %u\n",
 			gdc_user_set->gdc_config.total_planes, gdc_user_set->gdc_config.input_width,
 			gdc_user_set->gdc_config.input_height, gdc_user_set->gdc_config.input_stride,
-			src_buf->img_addr.width, src_buf->img_addr.height, src_buf->img_addr.stride_size);
+			src_buf->img_addr.width, src_buf->img_addr.height, src_buf->img_addr.stride_size,
+			gdc_user_set->gdc_config.sequential_mode);
 		hb_utils_send_sfmu_msg(EventIdGdcParameterCheckErr, __LINE__, SUB_EVENT_NUMBER_3, EVENT_ERROR_LEVEL_1,
 				       VPMC);
 		return -HB_VIO_GDC_INVALID_CONFIG;
 	}
 	if ((rotate == (int32_t)GDC_ROTATE_90) || (rotate == (int32_t)GDC_ROTATE_270)) {
-		if ((gdc_user_set->gdc_config.output_height > 3840u) || (gdc_user_set->gdc_config.output_width > 3840u) ||
-		    (gdc_user_set->gdc_config.output_stride > 3840u) || (gdc_user_set->gdc_config.output_height <= 0u) ||
-		    (gdc_user_set->gdc_config.output_stride <= 0u) || (gdc_user_set->gdc_config.output_width <= 0u) ||
-		    (gdc_user_set->gdc_config.output_stride > align_up16(gdc_user_set->gdc_config.input_height)) ||
+		if ((gdc_user_set->gdc_config.output_height > 3840u) ||
+		    (gdc_user_set->gdc_config.output_width > 3840u) ||
+		    (gdc_user_set->gdc_config.output_stride > (uint32_t)(y_10_12_bit_enabled ? 2u : 1u) * 3840u) ||
+		    (gdc_user_set->gdc_config.output_height <= 0u) ||
+		    (gdc_user_set->gdc_config.output_stride <= 0u) ||
+		    (gdc_user_set->gdc_config.output_width <= 0u) ||
+		    (gdc_user_set->gdc_config.output_stride > align_up16(gdc_user_set->gdc_config.input_stride)) ||
 		    (gdc_user_set->gdc_config.output_height > gdc_user_set->gdc_config.input_width) ||
 		    (gdc_user_set->gdc_config.output_width > gdc_user_set->gdc_config.input_height)) {
 			/*! <explain> gdc switch invalid cfg set output*/
@@ -1093,9 +1132,12 @@ osal_static int32_t gdc_param_check(const gdc_cfg_t *gdc_cfg, const gdc_settings
 		}
 
 	} else {
-		if ((gdc_user_set->gdc_config.output_height > 3840u) || (gdc_user_set->gdc_config.output_width > 3840u) ||
-		    (gdc_user_set->gdc_config.output_stride > 3840u) || (gdc_user_set->gdc_config.output_height <= 0u) ||
-		    (gdc_user_set->gdc_config.output_stride <= 0u) || (gdc_user_set->gdc_config.output_width <= 0u) ||
+		if ((gdc_user_set->gdc_config.output_height > 3840u) ||
+		    (gdc_user_set->gdc_config.output_width > 3840u) ||
+		    (gdc_user_set->gdc_config.output_stride > (uint32_t)(y_10_12_bit_enabled ? 2u : 1u) * 3840u) ||
+		    (gdc_user_set->gdc_config.output_height <= 0u) ||
+		    (gdc_user_set->gdc_config.output_stride <= 0u) ||
+		    (gdc_user_set->gdc_config.output_width <= 0u) ||
 		    (gdc_user_set->gdc_config.output_stride > gdc_user_set->gdc_config.input_stride) ||
 		    (gdc_user_set->gdc_config.output_height > gdc_user_set->gdc_config.input_height) ||
 		    (gdc_user_set->gdc_config.output_width > gdc_user_set->gdc_config.input_width)) {
@@ -1143,7 +1185,7 @@ osal_static int32_t gdc_param_check(const gdc_cfg_t *gdc_cfg, const gdc_settings
 			return -HB_VIO_GDC_INVALID_CONFIG;
 		}
 	} else {
-		output_buffer_stride = align_up16(gdc_cfg->output_width);
+		output_buffer_stride = align_up16(gdc_cfg->output_width) * (y_10_12_bit_enabled ? 2u : 1u);
 		if (output_config_size > output_buffer_stride * gdc_cfg->output_height) {
 			/*! <explain> gdc switch invalid cfg set output*/
 			vio_err("invalid set, config output size=%u,json stride=%u,height=%u", output_config_size,
@@ -1183,7 +1225,6 @@ osal_static void gdc_process_wrapper_adjust_dst_param(const gdc_config_t *user_g
 	if (user_gdc_cfg == NULL) {
 		dst_buf->img_addr.width = (uint16_t)gdc_cfg->output_width;
 		dst_buf->img_addr.height = (uint16_t)gdc_cfg->output_height;
-		dst_buf->img_addr.stride_size = (uint16_t)align_up16(gdc_cfg->output_width);
 		vio_dbg("gdc buf whs =%d,%d,%d\n", dst_buf->img_addr.width, dst_buf->img_addr.height,
 			dst_buf->img_addr.stride_size);
 	} else {
@@ -1278,21 +1319,8 @@ int32_t gdc_process_wrapper(gdc_entity_t *gdc_handle, const gdc_config_t *user_g
 	(void)memset((void *)&gdc_set, 0, sizeof(gdc_settings_t));
 
 	if (user_gdc_cfg == NULL) {
-		ret = hbn_vnode_get_attr(gdc_vnode_fd, &gdc_set);
-		if (ret < 0) {
-			/*! <explain> hbn_vnode_get_attr failed*/
-			(void)pthread_mutex_unlock(&gdc_handle->mutex);
-			vio_err("hbn vnode get attr failed [ret=%d]", ret);
-			return -HB_VIO_GDC_PROCESS_FAIL;
-		}
+		(void)memcpy((void *)&gdc_set, (const void *)&gdc_handle->gdc_set, sizeof(gdc_settings_t));
 	} else {
-		ret = hbn_vnode_get_attr(gdc_vnode_fd, &gdc_set);
-		if (ret < 0) {
-			/*! <explain> hbn_vnode_get_attr failed*/
-			(void)pthread_mutex_unlock(&gdc_handle->mutex);
-			vio_err("hbn vnode get attr failed [ret=%d]", ret);
-			return -HB_VIO_GDC_PROCESS_FAIL;
-		}
 		vio_dbg("pipe:%u  gdc process using user config.\n", pipe_id);
 		(void)memcpy((void *)&gdc_set.gdc_config, (const void *)user_gdc_cfg, sizeof(gdc_config_t));
 
@@ -1308,6 +1336,7 @@ int32_t gdc_process_wrapper(gdc_entity_t *gdc_handle, const gdc_config_t *user_g
 		//coverity[misra_c_2012_rule_9_1_violation:SUPPRESS]
 		gdc_set.binary_offset = gdc_cfg_buf.offset;
 		gdc_set.gdc_config.total_planes = user_gdc_cfg->total_planes;
+		gdc_set.magicNumber = MAGIC_NUMBER;
 		vio_dbg("Pipe %u cfg vaddr=0x%lx,size =%d, share id=%d\n", pipe_id, gdc_set.gdc_config.config_addr,
 			gdc_set.gdc_config.config_size, gdc_set.binary_ion_id);
 		vio_dbg("pipe:%u GDC Input wxh=%ux%u,stride=%u,Plane=%u "
@@ -1346,7 +1375,7 @@ int32_t gdc_process_wrapper(gdc_entity_t *gdc_handle, const gdc_config_t *user_g
 		}
 	}
 
-	ret = gdc_usr_process(gdc_handle->pipeline_id, gdc_vnode_fd, src_buf, dst_buf, adv_user);
+	ret = gdc_usr_process(gdc_handle, gdc_vnode_fd, src_buf, dst_buf, adv_user);
 	if (ret < 0) {
 		(void)pthread_mutex_unlock(&gdc_handle->mutex);
 		vio_dbg("pipe:%u  GDC process failed.\n", pipe_id);

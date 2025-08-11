@@ -11,8 +11,7 @@
 #include <stdbool.h>
 #include <fcntl.h>
 #include <errno.h>
-
-#define PARTNAME		"/userdata/block/platform/by-name/quickboot"
+#include "hrut_ddr_tool.h"
 
 #define OFFSET_ECC_MODE				0
 #define OFFSET_ECC_REGION_MAP			8U
@@ -23,20 +22,10 @@
 #define MASK_ECC_REGION_MAP			(0x7fU)
 #define MASK_ECC_REGION_MAP_OTHER		(0x1U)
 #define MASK_ECC_REGION_MAP_GRANU		(0x3U)
-#define DEFAULT_OPTION_NUM				3
+#define DEFAULT_OPTION_NUM				3U
 
-#define DDR_USER_CONFIG_MAGIC (0xdeadbade)
-//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
-int ddr_para_fd;
-
-struct ddr_user_config
-{
-	uint32_t magic;
-	uint32_t crc;
-	uint32_t inline_ecc; /* bit0: inline ecc on/off; other reserved */
-	uint32_t reserved[13];
-};
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+static int ddr_para_fd;
 
 static void help(void)
 {
@@ -69,76 +58,6 @@ static void help(void)
 	printf("	    1 represents ecc protected for other regions\n");
 }
 
-//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
-uint32_t crc32_byte(uint32_t crc, uint8_t data) {
-	return __builtin_aarch64_crc32b(crc, data);
-}
-
-//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
-uint32_t crc32_word(uint32_t crc, uint32_t data) {
-	return __builtin_aarch64_crc32w(crc, data);
-}
-
-//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
-uint32_t calculate_crc32(uint8_t *buffer, size_t len)
-{
-	uint32_t crc = 0xFFFFFFFF;  // 初始值
-	size_t i = 0;
-
-	// 对齐到32位边界
-	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_02
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-	for (; (i < len) && (((uintptr_t)(buffer + i) & 3UL) != 0UL); i++) {
-		crc = crc32_byte(crc, buffer[i]);
-	}
-
-	// 处理32位对齐的部分
-	for (; i + 4UL <= len; i += 4UL) {
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-		uint32_t data = *(uint32_t *)(buffer + i);
-		crc = crc32_word(crc, data);
-	}
-
-	// 处理剩余的字节
-	for (; i < len; i++) {
-		crc = crc32_byte(crc, buffer[i]);
-	}
-
-	return crc ^ 0xFFFFFFFF;  // 最后异或操作
-}
-
-static void hrut_ddr_ecc_prepare_write(struct ddr_user_config *config)
-{
-	uint32_t crc_new;
-
-	config->magic = DDR_USER_CONFIG_MAGIC;
-	config->crc = 0;
-	crc_new = calculate_crc32((uint8_t*)config, sizeof(struct ddr_user_config));
-	config->crc = crc_new;
-}
-
-static int hrut_ddr_ecc_check(struct ddr_user_config *config)
-{
-	uint32_t crc_calc;
-	uint32_t crc_orig;
-
-	crc_orig = config->crc;
-	config->crc = 0;
-
-	crc_calc = calculate_crc32((uint8_t*)config, sizeof(struct ddr_user_config));
-	config->crc = crc_orig;
-	if (crc_calc != crc_orig)
-		return -1;
-
-	if (config->magic != DDR_USER_CONFIG_MAGIC)
-		return -1;
-
-	return 0;
-}
-
 static void print_ecc_config(uint32_t ecc_config)
 {
 	uint32_t ecc_mode = 0;
@@ -161,44 +80,36 @@ static void print_ecc_config(uint32_t ecc_config)
 			(ecc_config & (0x1U << OFFSET_ECC_REGION_MAP_OTHER)) >> OFFSET_ECC_REGION_MAP_OTHER);
 }
 
-static int32_t read_ddr_user_config(struct ddr_user_config *config)
+
+static void hrut_ddr_print_ddr_ecc_config(void)
 {
-	int32_t ret;
-	if (config == NULL) {
-		printf("config is NULL\n");
-		return -1;
+	int ret = 0;
+	struct ddr_user_config config;
+
+	ret = read_ddr_user_config(ddr_para_fd, &config);
+	if (ret) {
+		printf("get config failed\n");
+		return;
 	}
 
-	if (lseek(ddr_para_fd, 0, SEEK_SET) < 0) {
-		printf("Error: lseek sector 0 fail\n");
-		return -1;
+	if (hrut_ddr_check(&config)) {
+		printf("check not ok, ddr ecc config might corrupt\n");
+		printf("may need run set config first\n");
+		return;
 	}
 
-	if ((ret = (int32_t)read(ddr_para_fd, config, sizeof(struct ddr_user_config))) < 0) {
-		printf("Error: read sector 0 fail:%s\n", strerror(errno));
-		return -1;
-	}
-
-	return 0;
+	print_ecc_config(config.inline_ecc);
 }
 
-static int32_t write_ddr_user_config(struct ddr_user_config *config)
+static int32_t write_ecc_ddr_user_config(struct ddr_user_config *config)
 {
-	if (config == NULL) {
-		printf("config is NULL\n");
-		return -1;
-	}
+	int ret = 0;
 
 	printf("update ecc para begin\n");
 
-	hrut_ddr_ecc_prepare_write(config);
-	// printf("%d ddr_cfg %x %x\n", __LINE__, sinfo.ddr_cfg, sinfo.info_csum);
-
-	if (lseek(ddr_para_fd, 0, SEEK_SET) < 0) {
-		printf("Error: lseek sector 0 fail\n");
-	}
-	if (write(ddr_para_fd, config, sizeof(struct ddr_user_config)) != (long)sizeof(struct ddr_user_config)) {
-		printf("write %s error\n", PARTNAME);
+	ret = write_ddr_user_config(ddr_para_fd, config);
+	if (ret) {
+		printf("write ddr user config failed\n");
 		return -1;
 	}
 
@@ -209,25 +120,6 @@ static int32_t write_ddr_user_config(struct ddr_user_config *config)
 	return 0;
 }
 
-static void hrut_ddr_print_ddr_ecc_config(void)
-{
-	int ret = 0;
-	struct ddr_user_config config;
-
-	ret = read_ddr_user_config(&config);
-	if (ret) {
-		printf("get config failed\n");
-		return;
-	}
-
-	if (hrut_ddr_ecc_check(&config)) {
-		printf("check not ok, ddr ecc config might corrupt\n");
-		printf("may need run set config first\n");
-		return;
-	}
-
-	print_ecc_config(config.inline_ecc);
-}
 
 static void set_ddr_ecc_config(struct ddr_user_config *config, unsigned int ecc_para, uint32_t mask)
 {
@@ -254,7 +146,7 @@ static int32_t set_ddr_ecc_granularity(struct ddr_user_config *config, unsigned 
 
 static int32_t set_ddr_ecc_map(struct ddr_user_config *config, unsigned int map)
 {
-	if (map < 1U || map > MASK_ECC_REGION_MAP) {
+	if ((map < 1U) || (map > MASK_ECC_REGION_MAP)) {
 		printf("Error: invalid map %d\n", map);
 		return -1;
 	}
@@ -265,7 +157,7 @@ static int32_t set_ddr_ecc_map(struct ddr_user_config *config, unsigned int map)
 
 static int32_t set_ddr_ecc_mode(struct ddr_user_config *config, unsigned int mode)
 {
-	if (mode != 0U && mode != 4U && mode != 7U) {
+	if ((mode != 0U) && (mode != 4U) && (mode != 7U)) {
 		printf("Error: invalid mode %d\n", mode);
 		return -1;
 	}
@@ -276,7 +168,7 @@ static int32_t set_ddr_ecc_mode(struct ddr_user_config *config, unsigned int mod
 
 static int32_t set_ddr_ecc_map_other(struct ddr_user_config *config, unsigned int map_other)
 {
-	if (map_other != 0U && map_other != 1U) {
+	if ((map_other != 0U) && (map_other != 1U)) {
 		printf("Error: invalid map_other %d\n", map_other);
 		return -1;
 	}
@@ -286,20 +178,19 @@ static int32_t set_ddr_ecc_map_other(struct ddr_user_config *config, unsigned in
 	return 0;
 }
 
-//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
-uint32_t option_choose[DEFAULT_OPTION_NUM][3] = {
-	{4, 0, 0x7f},
-	{4, 1, 0x7f},
-	{4, 2, 0x7f},
-};
 
-static void set_ddr_ecc_option_config(struct ddr_user_config *config, unsigned int option)
+
+static void set_ddr_ecc_option_config(struct ddr_user_config *config, unsigned int opt_idx)
 {
-	set_ddr_ecc_mode(config, option_choose[option][0]);
-	set_ddr_ecc_granularity(config, option_choose[option][1]);
-	set_ddr_ecc_map(config, option_choose[option][2]);
+	uint32_t option_choose[DEFAULT_OPTION_NUM][3] = {
+		{4, 0, 0x7f},
+		{4, 1, 0x7f},
+		{4, 2, 0x7f},
+	};
+
+	set_ddr_ecc_mode(config, option_choose[opt_idx][0]);
+	set_ddr_ecc_granularity(config, option_choose[opt_idx][1]);
+	set_ddr_ecc_map(config, option_choose[opt_idx][2]);
 	set_ddr_ecc_map_other(config, 0);
 }
 
@@ -308,7 +199,7 @@ static int32_t hrut_ddr_ecc_on_off(char *usr_input)
 	int ret = 0;
 	struct ddr_user_config config;
 
-	ret = read_ddr_user_config(&config);
+	ret = read_ddr_user_config(ddr_para_fd, &config);
 	if (ret) {
 		printf("get config failed\n");
 		return -1;
@@ -330,7 +221,7 @@ static int32_t hrut_ddr_ecc_on_off(char *usr_input)
 		return -1;
 	}
 
-	ret = write_ddr_user_config(&config);
+	ret = write_ecc_ddr_user_config(&config);
 	if (ret) {
 		printf("write ddr ecc config failed\n");
 		return -1;
@@ -339,33 +230,20 @@ static int32_t hrut_ddr_ecc_on_off(char *usr_input)
 	return 0;
 
 }
-//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
-int parameter_check(char *c, int len)
-{
-	int i = 0;
-
-	for (i = 0; i < len; i++) {
-	if (c[i] < '0' || c[i] > 'f')
-		return 1;
-	}
-
-	return 0;
-}
 
 static int32_t hrut_ddr_ecc_argc_4_handle(char *name, uint32_t val)
 {
 	int ret = 0;
 	struct ddr_user_config config;
 
-	ret = read_ddr_user_config(&config);
+	ret = read_ddr_user_config(ddr_para_fd, &config);
 	if (ret) {
 		printf("get config failed\n");
 		return -1;
 	}
 
 	if (strcmp(name, "option") == 0) {
-		if (val > ((uint32_t)DEFAULT_OPTION_NUM - 1U)) {
+		if (val > (DEFAULT_OPTION_NUM - 1U)) {
 			printf("Error: the parameter of option %d not support !\n", val);
 			return -1;
 		}
@@ -397,7 +275,7 @@ static int32_t hrut_ddr_ecc_argc_4_handle(char *name, uint32_t val)
 		return -1;
 	}
 
-	ret = write_ddr_user_config(&config);
+	ret = write_ecc_ddr_user_config(&config);
 	if (ret) {
 		printf("write ddr ecc config failed\n");
 		return -1;
@@ -407,15 +285,18 @@ static int32_t hrut_ddr_ecc_argc_4_handle(char *name, uint32_t val)
 }
 
 
-
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 int main(int argc, char **argv)
 {
 	char data[32] = { 0 };
 	unsigned int value = 0;
-	int argv_len, ret = 0;
+	size_t argv_len;
+	int ret = 0;
 	char *endptr;
 
-	ddr_para_fd = open(PARTNAME, (int)((uint32_t)O_RDWR | (uint32_t)O_SYNC));
+	ddr_para_fd = open(PARTNAME,
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			  (unsigned int)O_RDWR | (unsigned int)O_SYNC);
 	if (ddr_para_fd < 0) {
 		printf("Error: open %s fail\n", PARTNAME);
 		return -1;
@@ -444,8 +325,8 @@ int main(int argc, char **argv)
 		}
 
 		/* enable/disable ecc function */
-		argv_len = (int)strlen(argv[2]);
-		if (argv_len > (int)sizeof(data) - 1) {
+		argv_len = (size_t)strlen(argv[2]);
+		if (argv_len > sizeof(data) - 1U) {
 			printf("Error: paramter %s is illegal !\n", argv[2]);
 			return -1;
 		}
@@ -465,7 +346,7 @@ int main(int argc, char **argv)
 			break;
 		}
 
-		//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+		errno = 0;
 		value = (unsigned int)strtol(argv[3], &endptr, 0);
 		if (errno != 0 || *endptr != '\0') {
 			printf("Error converting string\n");

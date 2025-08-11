@@ -37,6 +37,7 @@ static int32_t g_VpmStartStatus[HB_VIO_PIPELINE_MAX] = { 0 };
  * @ASIL{B}
  */
 
+
 /**
  * @NO{S09E06C01}
  * @ASIL{B}
@@ -1153,8 +1154,11 @@ int32_t hb_cam_i2c_write_byte(uint32_t port, uint32_t reg_addr, uint8_t value)
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_cam_i2c_block_write(uint32_t port, uint32_t subdev, uint32_t reg_addr, char *buffer, uint32_t size)
 {
-	vcs_err("not support api function");
-	return -HB_VIO_NOT_SUPPORT_FUNC;
+	int32_t ret;
+
+	ret = hb_vin_i2c_block_write(port, subdev, reg_addr, buffer, size);
+
+	return ret;
 }
 
 /**
@@ -1178,8 +1182,11 @@ int32_t hb_cam_i2c_block_write(uint32_t port, uint32_t subdev, uint32_t reg_addr
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_cam_i2c_block_read(uint32_t port, uint32_t subdev, uint32_t reg_addr, char *buffer, uint32_t size)
 {
-	vcs_err("not support api function");
-	return -HB_VIO_NOT_SUPPORT_FUNC;
+	int32_t ret;
+
+	ret = hb_vin_i2c_block_read(port, subdev, reg_addr, buffer, size);
+
+	return ret;
 }
 
 /**
@@ -1602,6 +1609,70 @@ int32_t hb_vio_set_callbacks(uint32_t pipeline_id, VIO_CALLBACK_TYPE_E type, dat
 	return -HB_VIO_NOT_SUPPORT_FUNC;
 }
 
+/**
+ * @NO{S09E06C01I}
+ * @ASIL{B}
+ * @brief set event callback function;设置事件回调函数
+ *
+ * @param[in] uint32_t pipeline_id:pipeline id ; 软件通道id;range:[0, 23],default:0
+ * @param[in] void (*event_callback)(cam_event_t* fault_info): callback function handler;回调函数指针
+ * @param[out] None
+ *
+ * @retval zero: Success;成功
+ * @retval less than zero: Fail, return error code;失败,返回错误码;range:[-10000,-1]
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J5/X5/J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+int32_t hb_vio_set_event_callback(uint32_t pipeline_id, VIO_MODULE_TYPE_E module_type,
+	VIO_EVENT_TYPE_E event_type, void (*event_callback)(void *event_info))
+{
+	int32_t ret = 0;
+
+	ret = hb_vpm_set_event_callback(pipeline_id, module_type, event_type, event_callback);
+
+	return ret;
+}
+
+/**
+ * @NO{S09E06C01I}
+ * @ASIL{B}
+ * @brief Get the parameters of the corresponding pipeline through info_type; 通过info_type获取对应pipeline的参数。
+ *
+ * @param[in] uint32_t pipeline_id:pipeline id ; 软件通道id;range:[0, 23],default:0
+ * @param[in] VIO_MODULE_TYPE_E module_type：模块类型编号
+ * @param[in] VIO_INFO_E info_type 信息类型
+ *
+ * @param[out] void *info:Parameters to be obtained; 需要获取的参数。
+ *
+ * @retval E_OK: Success;成功
+ * @retval E_NOT_OK: Fail,return error code;失败,返回错误码;range:[-10000,-1]
+ *
+ * @data_read g_multi_flag:multi process flag;多进程共享处理标志
+ * @data_updated None
+ * @compatibility HW: X3/J3/J5/X5/J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+ int32_t hb_vio_get_info(uint32_t pipeline_id, VIO_MODULE_TYPE_E module_type, VIO_INFO_E info_type, void *info)
+{
+	int32_t ret = 0;
+
+	ret = hb_vpm_get_info(pipeline_id, module_type, info_type, info);
+
+	return ret;
+}
 /**
  * @NO{S09E06C01}
  * @ASIL{B}

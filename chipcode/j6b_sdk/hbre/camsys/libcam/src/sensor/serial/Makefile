@@ -1,5 +1,5 @@
 ifdef KERNEL_VER
 include Makefile.lnx
 else
-include Makefile.dnm
+include Makefile.qnx
 endif

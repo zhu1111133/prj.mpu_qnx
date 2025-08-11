@@ -36,6 +36,7 @@ typedef sensor_config_func SENSOR_CONFIG_FUNC;
 //coverity[misra_c_2012_rule_20_1_violation:SUPPRESS], ## violation reason SYSSW_V_20.1_01
 #include "camera_mod_deserial_data.h"
 extern uint32_t camera_deserial_port_mask(deserial_info_t *des_if, int32_t link_mask);
+extern int32_t camera_deserial_param_parse(deserial_info_t *des_if, char *field_name, int32_t datatype, void *data);
 
 #define vin_port_mask_of_des(d, m)			camera_deserial_port_mask(d, m)
 
@@ -156,6 +157,7 @@ extern uint32_t camera_deserial_port_mask(deserial_info_t *des_if, int32_t link_
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define vin_dbg(fmt, ...)			cam_dbg(fmt, ##__VA_ARGS__)
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 #define vin_info(fmt, ...)			cam_info(fmt, ##__VA_ARGS__)
 
 /* diag event apis */

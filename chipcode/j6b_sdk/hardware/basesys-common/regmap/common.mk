@@ -9,7 +9,7 @@ USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
 LIBS += of regmap slog2 qh
 
-WARNING_SET = -Wno-unused-but-set-variable -Wno-unused-function -Wno-unused-variable -Wno-pointer-sign
+WARNING_SET = -Wno-format
 CCFLAGS = -g -DREGMAP_QNX $(WARNING_SET)
 CCFLAGS+= -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"regmap\""
 

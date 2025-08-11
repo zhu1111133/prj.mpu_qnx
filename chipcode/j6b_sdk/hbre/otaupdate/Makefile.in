@@ -73,3 +73,8 @@ ifeq ($(HB_PKG_OTAUPDATE_SRC_TAR), y)
 						--ori_dir ${SRC_PATH} \
 						--out_dir ${PRODUCT_DEB_DIR}
 endif
+
+ifeq ($(OTA_COMPRESS_TYPE),tar)
+    $(info OTA_PACKAGE FORMAT OTA_ZST_TAR)
+    CFLAGS += -DOTA_ZST_TAR
+endif

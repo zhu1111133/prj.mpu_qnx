@@ -14,7 +14,9 @@
 #ifndef __DIAG_LIB_INTERNAL_H
 #define __DIAG_LIB_INTERNAL_H
 
-//#include <linux/netlink.h>
+#ifdef __linux__
+#include <linux/netlink.h>
+#endif
 #include <sys/socket.h>
 #include <errno.h>
 #include <mqueue.h>
@@ -172,13 +174,12 @@ struct diag_msg {
 /*
  * message from netlink: nlmsghdr + data
  */
-#if 0 //fixme, qnx has no netlink
+#ifdef __linux__
 struct netlink_msg {
     struct nlmsghdr hdr;
     uint8_t data[MAX_DATA_SIZE];
 };
 #endif
-
 struct switch_fchm_info {
     uint16_t fchm_id;
     uint16_t fchm_err_code;
@@ -209,10 +210,10 @@ struct hb_regmap_info {
 };
 
 #define DIAG_LIB_IOC_MAGIC  'd'
-#define DIAG_TEST_IOC_MAGIC  'd'
 #define IOCS_REGMAP_READ       _IOWR(DIAG_LIB_IOC_MAGIC, 21, int)
 #define IOCS_REGMAP_WRITE      _IOWR(DIAG_LIB_IOC_MAGIC, 22, int)
 #define IOCS_REGMAP_BIT_WRITE  _IOWR(DIAG_LIB_IOC_MAGIC, 23, int)
+#define DIAG_TEST_IOC_MAGIC  'd'
 #define IOCS_TRANSFER_TEST     _IOWR(DIAG_TEST_IOC_MAGIC, 24, int)
 
 

@@ -197,8 +197,11 @@ typedef struct camera_module_s {
  * all sub standard module struct should use this as header.
  * use union for compatibility to the legacy version module source.
  */
-//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7.01
-#define CAMERA_MODULE_HEADER union { const char *module; const camera_module_t *module_st; }
+#define CAMERA_MODULE_HEADER \
+    union { \
+	const char *module; \
+	const camera_module_t *module_st; \
+    }
 
 /**
  * @struct camera_module_lib_s

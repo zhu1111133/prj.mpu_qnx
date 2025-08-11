@@ -16,6 +16,9 @@
 #include "hb_mipi_dsi_host_hsi.h"
 #include "hb_mipi_dsi_host_debug.h"
 #include "mipi-dsi/hb_mipi_dsi_host.h"
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#include "hobot_camsys_ops.h"
+#endif
 
 #ifdef  MIPI_PRINT_INFO
 #undef MIPI_PRINT_INFO
@@ -253,7 +256,19 @@ static int32_t mipi_dsi_host_config_dpi(uint8_t id, void *regbase, struct mipi_d
 
 	return 0;
 }
-
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+void mipi_dsi_host_dphy_dummy_testclk(uint8_t id, void *regbase)
+{
+	int i;
+	for (i = 0; i < 10; i++) {
+		mipi_dsi_host_dphy_test_clock(id, regbase, CLK_LOW);
+		mipi_dsi_host_dphy_test_clock(id, regbase, CLK_HIGH);
+	}
+	return;
+}
+#endif
 
 static int32_t mipi_dsi_host_dphy_init(uint8_t id, void *regbase, struct mipi_dsi_host_cfg_t *config)
 {
@@ -272,9 +287,13 @@ static int32_t mipi_dsi_host_dphy_init(uint8_t id, void *regbase, struct mipi_ds
 	mipi_dsi_host_max_rd_time(id, regbase, MAX_BTA_CYCLES);
 
 	/* Reset PHY */
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	mipi_dsi_host_phy_enable(id, regbase, DISABLE);
-	mipi_dsi_host_dphy_test_clear(id, regbase, CLEAR);
-	mipi_dsi_host_dphy_test_clear(id, regbase, UNCLEAR);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	mipi_dsi_host_dphy_dummy_testclk(id, regbase);
+#endif
+	mipi_dsi_host_dphy_test_clear(id, regbase, TEST_CLEAR);
+	mipi_dsi_host_dphy_test_clear(id, regbase, TEST_UNCLEAR);
 
 	/* D-PHY Configuration*/
 #ifndef CONFIG_DISP_SPARKLER_DEBUG
@@ -487,6 +506,10 @@ static int32_t mipi_dsi_host_uninit(uint8_t id, void *regbase)
 	mipi_dsi_host_hsclk_ctrl(id, regbase, DISABLE);
 	mipi_dsi_host_phy_enable(id, regbase, DISABLE);
 	mipi_dsi_host_power_ctrl(id, regbase, DISABLE);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	camsys_set_tx_fun(id, 0x0);
+	mipi_dsi_host_dphy_dummy_testclk(id, regbase);
+#endif
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	dsi_priv[id].status = BIT(MIPI_DSI_HOST_DEINIT);
 
@@ -497,6 +520,11 @@ static int32_t mipi_dsi_host_uninit(uint8_t id, void *regbase)
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 #define RECORD_IRQ(id, base, type, reg, irq) \
 	st = mipi_dsi_host_get_irq((id), base, (reg));\
+	if (st) {					\
+		MIPI_DBG("[P%d]%s: 0x%x", (id), #type, st);\
+		irq->irq[(type)] |= st;\
+		mipi_dsi_host_save_curr_irq((id), (type), st);\
+	}
 
 /**
  * @brief mipi host interrupt handler
@@ -523,7 +551,9 @@ void mipi_dsi_host_irq_func(uint8_t id, void *regbase, struct mipi_dsi_host_irq_
 
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define DIAG_FAULTS(id, index, base, type, reg) \
-	status = mipi_dsi_host_get_irq(id, base, reg);
+	status = mipi_dsi_host_get_irq(id, base, reg); \
+	if (status)									\
+		mipi_dsi_host_save_irq(id, index, #type, status, type);
 
 
 static void mipi_dsi_host_diag_faults(uint8_t id, void *regbase, int32_t index)

@@ -22,8 +22,10 @@
 
 #include "osal.h"
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 typedef struct os_dev {
 	dev_t              devno;
+	//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 } os_dev_t;
 
 /**

@@ -1,0 +1,37 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Horizon Robotics J6B SOC board cfg include file
+ *
+ * Copyright (C) 2025 Horizon Robotics Co,.Ltd.
+ */
+
+/ {
+	board_cfg {
+		u-boot,dm-spl;
+		#address-cells = <2>;
+		#size-cells = <2>;
+		j6b_evm_1_0 {
+			u-boot,dm-spl;
+			boardid = <0x0000007>;            /* adc0 adc1 adc2 adc4 adc5 adc6 adc7 */
+			soc_name = "J6B";                 /* soc name: as <J6P>, limit no more than 7 character */
+			hw_name = "MPC4_B0_ONEBOX";               /* hw_name: board hardware name. limit no more than 15 character */
+			version = "V1.0";                 /* version: board version. limit no more than 15 character */
+			pcie_mode = "rc";                 /* pcie_mode: pcie mode <rc> <ep>. limit no more than 7 character */
+			fdt_feat = "hobot-j6b-mpc4-B0-onebox";    /* fdt_feat: the selected uboot dtb. limit no more than 31 character */
+			pxe_label = "j6b-mpc4-B0-onebox-kernel";  /* pxe_label: the kernel boot label in extlinux conf. limit no more than 31 character */
+			bootsrc = "emmc";             /* bootsrc: support <strappin> <ufs> <emmc>. limit no more than 15 character */
+		};
+		j6b_mpc4_B0_1_0 {
+			u-boot,dm-spl;
+			boardid = <0x0000006>;            /* adc0 adc1 adc2 adc4 adc5 adc6 adc7 */
+			soc_name = "J6B";                 /* soc name: as <J6P>, limit no more than 7 character */
+			hw_name = "MPC4_B0_ONEBOX";               /* hw_name: board hardware name. limit no more than 15 character */
+			version = "V1.0";                 /* version: board version. limit no more than 15 character */
+			pcie_mode = "rc";                 /* pcie_mode: pcie mode <rc> <ep>. limit no more than 7 character */
+			fdt_feat = "hobot-j6b-mpc4-B0-onebox";    /* fdt_feat: the selected uboot dtb. limit no more than 31 character */
+			pxe_label = "j6b-mpc4-B0-onebox-kernel";  /* pxe_label: the kernel boot label in extlinux conf. limit no more than 31 character */
+			bootsrc = "emmc";             /* bootsrc: support <strappin> <ufs> <emmc>. limit no more than 15 character */
+		};
+	};
+};
+

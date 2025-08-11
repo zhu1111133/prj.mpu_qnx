@@ -7,10 +7,10 @@
 		"depends": ["spl_a"],
 		"medium": "nor",
 		"fs_type": null,
-		"load_addr": "0x08000000",
-		"entry_addr": "0x08000000",
+		"load_addr": "0x61100000",
+		"entry_addr": "0x61100000",
 		"part_type": "PERMANENT",
 		"magic": "HSPL",
-		"size": "768k"
+		"size": "384k"
 	}
 }

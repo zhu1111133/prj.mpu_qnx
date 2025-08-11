@@ -10,8 +10,11 @@
 #define __HBN_IDU_CFG_H__
 
 #include "cJSON.h"
-
-#define MAX_DISP_NUM (2U)
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define MAX_DISP_NUM 		(1U)
+#else
+#define MAX_DISP_NUM 		(2U)
+#endif
 #define DISP_DEV_MASK (0x11U)
 #define PALETTE_SIZE 		(256)
 #define PORT_MAX 		(2)
@@ -66,8 +69,31 @@ typedef double float64_t;
 #define HB_DISP_SUCCESS ((int32_t)0)
 #define HB_DISP_FAILED ((int32_t)1)
 
+#define MAX_FRAME_WIDTH (3840u)
+#define MAX_FRAME_HEIGHT (2160u)
+
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#define MAX_INPUT_WIDTH (3840u)
+#else
+#define MAX_INPUT_WIDTH (2880u)
+#endif
+
+#define MAX_INPUT_HEIGHT (2160u)
+#define MAX_OUTPUT_WIDTH (3840u)
+#define MAX_OUTPUT_HEIGHT (2160u)
+#define MAX_FRAME_BUF_SIZE (MAX_FRAME_WIDTH * MAX_FRAME_HEIGHT * 4u)
+#define MIM_IDU_PCLK	(70000000)
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#define MAX_IDU_PCLK	(400000000)
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+#define MAX_IDU_PCLK	(625000000)
+#else
+#define MAX_IDU_PCLK	(600000000)
+#endif
+
 typedef enum {
 	IDU_ICHN1 = 0,
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	IDU_ICHN2,
 	IDU_ICHN3,
 	IDU_ICHN4,
@@ -75,13 +101,16 @@ typedef enum {
 	IDU_ICHN5,
 	IDU_ICHN6,
 #endif
+#endif
 	IDU_ICHN_NUM,
 } idu_input_channel_e;
 
 typedef enum {
 	OCHN_MIPI_CSI_DEV = 0,
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	OCHN_MIPI_DSI,
 	OCHN_WRITEBACK,
+#endif
 	OCHN_NUM,
 } idu_output_type_e;
 
@@ -385,7 +414,7 @@ typedef struct deserial_info_s {
 } deserial_info_t;
 
 typedef struct dsi2hdmi_info_s {
-	char			dsi2hdmi_name[10];
+	char			*dsi2hdmi_name;
 	int32_t			dsi2hdmi_addr;
 	int32_t			bus_num;
 	pin_ctrl_info_t	pin_ctrl_info[PIN_CTRL_PURP_MAX];

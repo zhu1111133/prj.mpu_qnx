@@ -11,7 +11,9 @@
  */
 #include <stdlib.h>
 #include <string.h>
+#ifdef __QNX__
 #include <stdio.h>
+#endif
 #include "hb_mem_mgr.h"
 #include "hb_mem_err.h"
 #include "hb_mem_allocator.h"
@@ -108,6 +110,7 @@ static void dec_module_cnt(void)
 	return;
 }
 
+#ifdef __linux__
 /**
  * @NO{S21E04C02I}
  * @ASIL{B}
@@ -115,7 +118,7 @@ static void dec_module_cnt(void)
  *
  * @param[out] major: Major version number
  * @param[out] minor: Minor version number
- * @param[out] patch_version: Patch version number
+ * @param[out] patch: Patch version number
  *
  * @retval "0": succeed
  * @retval "-1": failed
@@ -130,16 +133,17 @@ static void dec_module_cnt(void)
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
-int32_t hbmem_version(uint32_t *major, uint32_t *minor, uint32_t *patch_version)
+int32_t hbmem_version(uint32_t *major, uint32_t *minor, uint32_t *patch)
 {
 	int32_t ret = -1;
 
-	if (hb_mem_get_version(major, minor, patch_version) == 0) {
+	if (hb_mem_get_version(major, minor, patch) == 0) {
 		ret = 0;
 	}
 
 	return ret;
 }
+#endif
 
 /**
  * @NO{S21E04C02U}
@@ -398,7 +402,6 @@ hbmem_addr_t hbmem_mmap_with_share_id(uint64_t phyaddr, uint32_t size,
 	const char * hbmem_cacheable;
 	hb_mem_common_buf_t in_buf = {0, };
 	hb_mem_common_buf_t out_buf = {0, };
-	ydb("----yellow yellow yellow -----");
 
 	ret = inc_module_cnt();
 	if (ret != 0) {

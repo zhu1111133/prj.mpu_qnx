@@ -1,0 +1,319 @@
+MCU Log System
+=====================================================================
+
+The Horizon MCU provides two print functions: LogSync and LogNotice. LogSync is a wrapper for the Log_FunSync interface, used for printing logs with lower priority.
+It outputs normally in the debug image but stops outputting in the release image and can only be indirectly obtained through the transfer function to Acore introduced later in this chapter.
+LogNotice is a wrapper for the Log_FunSyncCritical interface, used for printing logs with higher priority. It outputs normally to the serial port in both debug and release images.
+
+By adding the header file ./Service/Log/inc/Log.h, you can call the LogSync and LogNotice interfaces for printing. The functionality for outputting logs to the serial port and transferring logs to Acore is controlled by two macros in ./Service/Log/inc/Log_Cfg.h:
+LOG_SEND_TO_UART and LOG_SEND_TO_ACORE. If logging is not required in a specific scenario, you can disable it by defining these macros as STD_OFF.
+
+.. code:: c
+
+	#define LOG_SEND_TO_ACORE  (STD_ON)
+	#ifdef MCU_RELEASE
+		#define LOG_SEND_TO_UART   (STD_OFF)
+	#else
+		#define LOG_SEND_TO_UART   (STD_ON)
+	#endif
+
+
+Log Acore Transfer
+---------------------------------------------------------------------
+
+.. image:: media_en/Log_Acore.png
+	:align: center
+
+The MCU's log transfer function is implemented by using a contiguous section of the MCU's SRAM as shared memory.
+
+In the figure, MCU_LOG_ADDR is a macro for the starting address of this shared SRAM segment, and MCU_LOG_SIZE is a macro for the size of the writable memory, which is currently set to 6k Bytes for Horizon's MCU log SRAM.
+
+MCU_LOG_WRITE_INDEX_REG is an address macro that stores the total number of writes. This number increases with each write, and the address offset is determined by taking the modulus of the memory size. It is also read by the Acore side to determine the write position index write_index.
+
+On the Acore side, a read position index read_index is maintained internally, which follows the changes of write_index to read the memory.
+
+
+MCU-side Log Writing
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The MCU-side logic is located in ./Service/Log/src/Log_Acore.c.
+
+Log_Send_To_Acore continuously updates MCU_Log_WRITE_INDEX_REG to record the current offset position of the log in the MCU SRAM. After filling 6K, it resets to position 0 and starts over:
+
+.. code:: c
+
+	// Some codes are omitted and only the main logic is listed
+	Std_ReturnType Log_Send_To_Acore(uint8 *Data, uint32 Num)
+	{
+		// Initialize data pointer
+		uint8 *Ptr;
+		// Determine the remaining bytes to write
+		uint32 Remaining = Num;
+		// Initialize writable data size
+		uint32 WriteSize;
+		// Determine the starting write position
+		uint32 Pos = (*(volatile uint32 *)(MCU_LOG_WRITE_INDEX_REG)) % MCU_LOG_SIZE;
+
+		while (Remaining > 0U)
+		{
+			// Compare remaining buffer space with remaining write size, confirm writable data size
+			if (MCU_LOG_SIZE - Pos > Remaining) 
+			{
+				WriteSize = Remaining;
+			}
+			else
+			{
+				WriteSize = MCU_LOG_SIZE - Pos;
+			}
+			// Calculate the write address
+			Ptr = (uint8 *)(MCU_LOG_ADDR + Pos);
+			// Copy data to the ring buffer
+			Log_Memcpy(Ptr, Data, WriteSize);
+			// Update the remaining write size
+			Remaining -= WriteSize;
+			// Update data pointer
+			Data += WriteSize;
+			// Update write index
+			Pos = (Pos + WriteSize) % MCU_LOG_SIZE;
+			// Update write index register data
+			*(volatile uint32 *)(MCU_LOG_WRITE_INDEX_REG) = *(volatile uint32 *)(MCU_LOG_WRITE_INDEX_REG) + WriteSize;
+		}
+	}
+
+As the MCU Log transfer API to Acore, you only need to include the header file "Log_Acore.h". The API information is shown in the table below:
+
+Log_Send_To_Acore
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++-----------------+--------------------------+--------------------------+
+| **Service       |                          |                          |
+| Name**          | Log_Send_To_Acore        |                          |
++-----------------+--------------------------+--------------------------+
+| **Syntax**      | Std_ReturnType           |                          |
+|                 | Log_Send_To_Acore(       |                          |
+|                 | uint8\* Data, uint32 Num |                          |
+|                 | )                        |                          |
++-----------------+--------------------------+--------------------------+
+| **Service       | 0x00                     |                          |
+| Id[hex]**       |                          |                          |
++-----------------+--------------------------+--------------------------+
+| **Source**      | Horizon specification    |                          |
++-----------------+--------------------------+--------------------------+
+|                 | Synchronous              |                          |
+| **Sync/Async**  |                          |                          |
++-----------------+--------------------------+--------------------------+
+|                 | No Reentrant             |                          |
+| **Reentrancy**  |                          |                          |
++-----------------+--------------------------+--------------------------+
+| **Parameters    | Data                     | Pointer of stored string |
+| (in):**         |                          |                          |
++-----------------+--------------------------+--------------------------+
+|                 | Num                      | Length of stored string  |
+|                 |                          |                          |
++-----------------+--------------------------+--------------------------+
+| **Parameters    | None                     |                          |
+| (inout)**       |                          |                          |
++-----------------+--------------------------+--------------------------+
+| **Parameters    | None                     |                          |
+| (out)**         |                          |                          |
++-----------------+--------------------------+--------------------------+
+| **Return        | Std_ReturnType           | E_OK: no error has been  |
+| value**         |                          | detected                 |
+|                 |                          |                          |
+|                 |                          | E_NOT_OK: aborted due to |
+|                 |                          | errors                   |
++-----------------+--------------------------+--------------------------+
+| **Description** | Store MCU Log message to Acore by shared sram       |
++-----------------+--------------------------+--------------------------+
+| **Available     | Log_Acore.h              |                          |
+| via**           |                          |                          |
++-----------------+--------------------------+--------------------------+
+
+Note:
+
+1.The default performance for Horizon's log transfer to Acore is a maximum of 6K Bytes/40ms. Exceeding this performance may result in logs being overwritten and discarded due to Acore's delayed retrieval.
+
+This performance metric also depends on the load on your Acore CPU. If the load is too high, causing delayed data retrieval by Acore, the actual performance may fall below this metric.
+
+Additionally, the API has a maximum limit of 4096 Bytes for each log transfer. Log data exceeding this size will be truncated to the first 4096 Bytes for transfer to Acore.
+
+2.This API does not provide atomicity protection internally.
+
+Providing atomicity protection would degrade the performance of this interface, affecting system real-time performance, which would be counterproductive. Therefore, Horizon does not provide atomic protection for log transfer to Acore by default.
+
+Therefore, when multiple tasks on the MCU call this API simultaneously, there may be issues such as disorder and truncation. If necessary, please implement locking outside the API (as shown in the Lock/Unlock example for illustration).
+
+.. code:: c
+
+	//...
+	Lock();
+		LogSync( ... );
+	Unlock();
+	//...
+	Lock();
+		Log_Send_To_Acore( ... );
+	Unlock();
+	//...
+
+
+Acore Side Log Reading
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The logic on the Acore side is located in the Acore Linux kernel under hobot-drivers/remoteproc/hobot_mcu_remoteproc.c and is represented on the board side through the sysfs node /sys/class/remoteproc/remoteproc0/log.
+
+Acore refreshes the MCU-side logs to the sysfs node by calling the hobot_log_show function:
+
+.. code:: c
+
+	// Some codes are omitted and only the main logic is listed
+	static int hobot_log_show(struct device *dev, struct device_attribute *attr, char *buf) {
+		// Initialize variables
+		uint32_t write_index = 0;
+		uint32_t read_index = 0;
+		uint32_t need_read = 0;
+		uint32_t log_size = 0;
+		void __iomem *log_write_index_reg_va;
+		void __iomem *log_addr_va;
+
+		// Obtain device and platform data
+		struct rproc *rproc = container_of(dev, struct rproc, dev);
+		struct hobot_rproc_pdata *pdata = rproc->priv;
+		log_write_index_reg_va = pdata->log_write_index_reg_va;
+		log_addr_va = pdata->log_addr_va;
+		log_size = pdata->log_size;
+
+		// Read the write index
+		write_index = readl(log_write_index_reg_va);
+		get_read_index_by_pid(pdata, current->pid, &read_index);
+
+		// Wait for log writing
+		while (write_index == read_index) {
+			if (signal_pending(current)) {
+				clr_read_index_by_pid(pdata, current->pid);
+				return -EINTR;
+			}
+			msleep(10);
+			write_index = readl(log_write_index_reg_va);
+		}
+
+		// Obtain the mutex lock
+		int ret = mutex_lock_interruptible(&(pdata->log_read_mutex));
+		if (ret) {
+			clr_read_index_by_pid(pdata, current->pid);
+			return -EINVAL;
+		}
+
+		// Re-obtain write index
+		write_index = readl(log_write_index_reg_va);
+
+		// Calculate the read amount
+		if (write_index < log_size) {
+			need_read = write_index - read_index;
+		} else {
+			need_read = (write_index - read_index) % log_size;
+		}
+
+		// Read the log
+		uint8_t *p = (uint8_t *)(log_addr_va + read_index);
+		log_memcpy(buf, p, need_read);
+
+		// Release the mutex lock
+		mutex_unlock(&(pdata->log_read_mutex));
+
+		// Update the read index
+		set_read_index_by_pid(pdata, current->pid, write_index);
+
+		// Check for signal interruption
+		if (signal_pending(current)) {
+			clr_read_index_by_pid(pdata, current->pid);
+		}
+
+		// Return the number of bytes read
+		return (int)len;
+	
+	}
+
+The Acore side runs hobot-log-mcu.service periodically to obtain the MCU logs from the /sys/class/remoteproc/remoteproc0/log node and writes them into /log/mcu/message. For details, see :doc:`Log System Partition Planning <../../../j6_sysdev/log/j6_sysdev_log_system_partition_plan_en>`.
+
+The hobot-log-mcu.service code is located in hbre/boot-utils/hb-init-scripts/lib/systemd/system/hobot-log-mcu.service.
+
+To adjust the cycle for reading the log node, you can modify the usleep duration in the hbre/hbutils/log/hrut_remoteproc_log.c. However, changing this parameter will impact the CPU usage and also affect the retrieval cycle for other inter-core communication log services (such as bl31/vdsp/bpu).
+
+.. code:: c
+
+	// Some codes are omitted and only the main logic is listed
+	int32_t main(int32_t argc, char *argv[]) {
+		// Initialize variables
+		char read_log[READ_LOG_LEN] = {0};
+		char write_log[READ_LOG_LEN] = {0};
+		int32_t read_count = 0;
+		int32_t write_count = 0;
+
+		// Parse command-line arguments
+		if (parse_args(argc, argv) < 0) {
+			return -1;
+		}
+
+		// Initialize signal handling
+		init_signal();
+
+		// Open log input file
+		g_in_fd = open(g_nodename, O_RDONLY);
+		if (g_in_fd < 0) {
+			printf("ERR: open %s error %d\n", g_nodename, g_in_fd);
+			return g_in_fd;
+		}
+
+		while (1) {
+			
+			usleep(40000);		// Sleep time, control the log node reading cycle
+
+			// Reset the count
+			write_count = 0;
+
+			// Reset the file pointer
+			lseek(g_in_fd, 0, SEEK_SET);
+
+			// Obtain log information
+			read_count = read(g_in_fd, read_log, READ_LOG_LEN);
+			if (read_count < 0) {
+				printf("ERR: read log %d\n", read_count);
+				close(g_in_fd);
+				return read_count;
+			}
+
+			// Process log information
+			for (int32_t i = 0; i < read_count; i++) {
+				if (read_log[i] != '\0') {
+					write_log[write_count++] = read_log[i];
+				}
+			}
+
+			// Transfer log data
+			ret = (int32_t)write(g_out_fd, write_log, (uint64_t)write_count);
+			if (ret < 0) {
+				printf("ERR: output to %s %d\n", g_output_filename, ret);
+			}
+		}
+	}
+
+
+Log Serial Port Printing
+---------------------------------------------------------------------
+
+In the aforementioned printchar function, Horizon MCU keeps the LOG_SEND_TO_UART enabled by default. The put_char function will call the UART serial port logic to implement shell printing.
+
+The implementation of put_char can be found in the initial macro definition section of ./Service/Log/src/Printf_Stdarg.c.
+
+.. code:: c
+
+	#define put_char(c) do {\
+		
+		//...
+		Uart_SyncDataTrans(); \
+		//...
+		
+		} \
+	} while(0)
+
+For details about UART logic, see :doc:`UART Application Programming Interface (API) <../../mcu_mcalcdd/cdd_uart/mcu_mcallcdd_uart_3_api_en>` for the Uart_SyncDataTrans interface.
+

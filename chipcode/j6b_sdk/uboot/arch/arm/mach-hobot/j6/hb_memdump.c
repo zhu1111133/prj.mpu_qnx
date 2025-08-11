@@ -15,6 +15,7 @@
 #include "mtd_node.h"
 #include <avb_verify.h>
 #include <hobot/hb_reboot_reason_ctrl.h>
+#include <hb_info.h>
 
 #ifdef CONFIG_CMD_MEMDUMP
 void memdump_mmc1(void)
@@ -62,7 +63,21 @@ error:
 }
 #endif
 
+static int has_minidump_enabled(void)
+{
+	char *bootargs = env_get("bootargs");
+
+	if (!bootargs)
+		return 0;
+
+	if (strstr(bootargs, "minidump_enable=1"))
+		return 1;
+
+	return 0;
+}
+
 extern struct AvbOps *avb_ops;
+extern void acore_boot_monitor_wdt_reset(void);
 void eval_memdump(void)
 {
 	int ret;
@@ -90,7 +105,7 @@ void eval_memdump(void)
 	if ((reason != HB_REBOOT_REASON_KPANIC))
 		goto error;
 
-	if (hb_check_secure()) {
+	if (hb_check_secure_flags()) {
 		if (!avb_ops) {
 			ret = run_command("avb init ${bootintf} ${bootdev}", 0);
 			if (ret != 0 || NULL == avb_ops) {
@@ -111,6 +126,17 @@ void eval_memdump(void)
 		}
 	}
 
+	acore_boot_monitor_wdt_reset();
+
+	if (has_minidump_enabled()) {
+		ret = run_command("memdump mini", 0);
+		if (ret != 0) {
+			printf("memdump mini failed!\n");
+			goto error;
+		}
+		clear_minidump_meta();
+	}
+
 	env = env_get("ramdump_in");
 	if (env) {
 		if(!strcmp(env, "map"))
@@ -118,6 +144,7 @@ void eval_memdump(void)
 		else if (!strcmp(env, "mmc"))
 			memdump_mmc1();
 	}
+
 error:
 	return;
 }

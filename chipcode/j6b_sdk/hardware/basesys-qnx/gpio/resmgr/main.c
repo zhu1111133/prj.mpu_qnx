@@ -15,9 +15,10 @@
 #include "./gpio_interface.h"
 #include "osal_log_ctx.h"
 #include "osal.h"
+#include "pinctrl-client.h"
 
-
-static gpio_res_t *form_num_to_res(uint32_t gpio_num, uint32_t *gpio)
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+static gpio_res_t *from_num_to_res(uint32_t gpio_num, uint32_t *gpio)
 {
 	osal_list_head_t *pos, *pos_n;
 	gpio_res_t *gpio_res;
@@ -34,11 +35,29 @@ static gpio_res_t *form_num_to_res(uint32_t gpio_num, uint32_t *gpio)
 				*gpio = gpio_res->gpio_nr - num;
 				return gpio_res;
 			}
-			else
-				num = num - gpio_res->gpio_nr;
+		else
+			num = num - gpio_res->gpio_nr;
 		}
 	}
 	return NULL;
+}
+
+static uint32_t from_res_to_num(gpio_res_t *gpio_res, uint32_t gpio)
+{
+	uint32_t num = 0;
+	osal_list_head_t *pos, *pos_n;
+	gpio_res_t *res;
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	osal_list_for_each_safe_reverse(pos, pos_n, &g_gpio_list) {
+//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		res = (gpio_res_t *)osal_list_entry(pos, gpio_res_t, list);
+		num += res->gpio_nr;
+		if (res == gpio_res)
+			break;
+	}
+	return (512u - num + gpio);
 }
 
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CM_01
@@ -79,10 +98,10 @@ static int32_t gpio_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T
 //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_02
 		goto exit;
 	}
-	gpio_head->gpio_requested_head = &gpio_file->list_h;
+	gpio_head->gpio_requested_head = &gpio_file->cdev->request_list_h;
 	status = iofunc_devctl_default(ctp, msg, ocb);
 //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
-    unsigned int reg = _RESMGR_DEFAULT;
+	unsigned int reg = _RESMGR_DEFAULT;
 	if (status != (int)reg) {
 		GPIO_ALOGE("error, status: %d\n", status);
 		return status;
@@ -92,8 +111,7 @@ static int32_t gpio_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	packet = (gpio_packet_t*)_DEVCTL_DATA(msg->i);
-
-	gpio_res = form_num_to_res(packet->gpio, &ngpio);
+	gpio_res = from_num_to_res(packet->gpio, &ngpio);
 	if (gpio_res == NULL) {
 		GPIO_ALOGE("gpio_res NULL pointer\n");
 		status = -ENOSYS;
@@ -153,10 +171,14 @@ static int32_t gpio_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB_T
 //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		case DCMD_GPIO_REQUEST:
 			status = j6_gpio_request(gpio_res, ngpio, (void *)gpio_head);
+			if (status == 0)
+				status = gpio_pinctrl_request(packet->gpio);
 			break;
 //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		case DCMD_GPIO_FREE:
 			status = j6_gpio_free(gpio_res, ngpio, (void *)gpio_head);
+			if (status == 0)
+				gpio_pinctrl_free(packet->gpio);
 			break;
 //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		case DCMD_GPIO_CLEAR_INTR:
@@ -205,12 +227,12 @@ static int32_t get_gpio_resource(gpio_cdev_t *j6_gpio_cdev, int argc, char* argv
 //coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
 //coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 //coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
-				j6_gpio_cdev->qnx_dev.version = (unsigned int)strtoul(optarg, NULL, 0);
-				break;
+	j6_gpio_cdev->qnx_dev.version = (unsigned int)strtoul(optarg, NULL, 0);
+	break;
 			default:
-				ret = -1;
-				GPIO_ALOGE("invalid parameter: 0x%x\n", c);
-				return ret;
+	ret = -1;
+	GPIO_ALOGE("invalid parameter: 0x%x\n", c);
+	return ret;
 		}
 	}
 	ret = gpio_init();
@@ -239,32 +261,42 @@ static int32_t gpio_close_ocb(resmgr_context_t *ctp, void *reserved, RESMGR_OCB_
 	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 	gpio_requested_t *gpio_request_p, *n;
 	gpio_irq_t *gpio_irq_p, *gpio_irq_next;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
-	gpio_file_t *gpio_file = (gpio_file_t *)ocb->reserved;
+	gpio_file_t *gpio_file;
+	gpio_cdev_t *gpio_cdev;
 	gpio_res_t *res;
 
 	if (ocb->reserved == NULL)
 		return 0;
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-	osal_list_for_each_entry_safe(gpio_request_p, n, &gpio_file->list_h, list) {
-		res = gpio_request_p->res;
-		res->gpio_requested_flag[gpio_request_p->gpio] = 0;
-		osal_list_del(&gpio_request_p->list);
-	}
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
-	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
-	osal_list_for_each_entry_safe(gpio_irq_p, gpio_irq_next, &gpio_file->irq_list_h, list) {
-		if(gpio_irq_p->res->gpio_coid[gpio_irq_p->gpio_num][gpio_irq_p->index] > 0) {
-			name_close(gpio_irq_p->res->gpio_coid[gpio_irq_p->gpio_num][gpio_irq_p->index]);
-			gpio_irq_p->res->gpio_coid[gpio_irq_p->gpio_num][gpio_irq_p->index] = -1;
-			osal_list_del(&gpio_irq_p->list);
+	gpio_file = (gpio_file_t *)ocb->reserved;
+	gpio_cdev = (gpio_cdev_t *)gpio_file->cdev;
+	osal_atomic_dec(&gpio_cdev->usr_cnt);
+	if (gpio_cdev->usr_cnt == 0) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		osal_list_for_each_entry_safe(gpio_request_p, n, &gpio_cdev->request_list_h, list) {
+			res = gpio_request_p->res;
+			if (res->gpio_requested_flag[gpio_request_p->gpio] > 0u) {
+				res->gpio_requested_flag[gpio_request_p->gpio] = 0;
+				GPIO_ALOGI("free %d pinctrl, res nr %d, gpio %d.\n",
+						from_res_to_num(res, gpio_request_p->gpio), res->gpio_nr, gpio_request_p->gpio);
+				gpio_pinctrl_free(from_res_to_num(res, gpio_request_p->gpio));
+				osal_list_del(&gpio_request_p->list);
+			}
 		}
-		gpio_close_irq(gpio_irq_p);
-
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
+		osal_list_for_each_entry_safe(gpio_irq_p, gpio_irq_next, &gpio_cdev->irq_list_h, list) {
+			if(gpio_irq_p->res->gpio_coid[gpio_irq_p->gpio_num][gpio_irq_p->index] > 0) {
+				name_close(gpio_irq_p->res->gpio_coid[gpio_irq_p->gpio_num][gpio_irq_p->index]);
+				gpio_irq_p->res->gpio_coid[gpio_irq_p->gpio_num][gpio_irq_p->index] = -1;
+				osal_list_del(&gpio_irq_p->list);
+			}
+			gpio_close_irq(gpio_irq_p);
+		}
 	}
 
 	osal_kfree(gpio_file);
@@ -300,9 +332,6 @@ static int32_t gpio_open(resmgr_context_t *ctp, io_open_t *msg, RESMGR_HANDLE_T 
 		return -ENOMEM;
 	}
 	gpio_file->cdev = gpio_cdev;
-	osal_list_head_init(&gpio_file->list_h);
-	osal_list_head_init(&gpio_file->irq_list_h);
-	osal_mutex_init(&gpio_file->irq_list_lock);
 	ocb->reserved = (void *)gpio_file;
 	ret = iofunc_ocb_attach(ctp, msg, ocb, &gpio_cdev->qnx_dev.hdr, NULL);
 	if (ret != 0) {
@@ -312,6 +341,7 @@ static int32_t gpio_open(resmgr_context_t *ctp, io_open_t *msg, RESMGR_HANDLE_T 
 
 		return ret;
 	}
+	osal_atomic_inc(&gpio_cdev->usr_cnt);
 	return 0;
 }
 
@@ -358,6 +388,9 @@ int main(int argc, char *argv[])
 		GPIO_ALOGE("get gpio resource fail\n");
 		return -1;
 	}
+	osal_list_head_init(&gpio_cdev->request_list_h);
+	osal_list_head_init(&gpio_cdev->irq_list_h);
+	osal_mutex_init(&gpio_cdev->irq_list_lock);
 	/*
 	 * Intialize the connect functions and I/O functions tables to
 	 * their defaults and then override the defaults with the

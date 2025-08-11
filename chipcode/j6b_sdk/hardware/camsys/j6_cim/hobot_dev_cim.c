@@ -1,17 +1,21 @@
+/**
+ * @file: hobot_dev_cim.c
+ * @
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @Copyright (c) 2023 by horizon, All Rights Reserved.
+ */
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright TIMEOUT_CNT19 Horizon Robotics, Inc.
  *                     All rights reserved.
  ***************************************************************************/
-
-
-
+#ifdef __linux__
+#include <linux/types.h>
+#endif
 #include "cim_hw_api.h"
 #include "hobot_cim_ops.h"
-/* #include "hobot_cim_stl.h" */
-/* #include "hobot_dev_vin_node.h" */
 #include "hobot_dev_cim.h"
-#include "hobot_dev_cim_os.h"
 
 /**
  * @def cim_dev
@@ -23,6 +27,70 @@ static struct j6_cim_dev *g_cim_dev[CIM_MAX_HW_ID];
 /* extern struct j6_vin_node_dev *vin_node_dev[VIN_NODE_MAX_DEVICE]; */
 
 /**
+ * @def MODULE_NAME
+ * dirver name
+ * @NO{S10E04C01}/
+ */
+#define MODULE_NAME "j6 CIM"
+
+/**
+ * Purpose: cim test pattern fps
+ * Value: 1~30
+ * Range: hobot_dev_cim.c
+ * Attention: NA
+ */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+int g_tpn_fps = 30;
+/**
+ * Purpose: cim reset flag
+ * Value: 0:disable reset when exiting; 1:enable reset when exiting.
+ * Range: hobot_dev_cim.c
+ * Attention: NA
+ */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+int g_cim_rst_en = 1;
+
+static int g_phase_th_us = 5000;
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+int g_rgbir_order = -1;
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+int g_shift_bit = 0;
+/**
+ * Purpose: cim clk_freq for debug
+ * Value: 0~
+ * Range: hobot_cim_hw_reg.c
+ * Attention: NA
+ */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_04
+int g_clk_freq = 0;
+#ifdef HOBOT_MCU_CAMSYS
+
+#else
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+osal_module_param(g_tpn_fps, int, 0644);/*PRQA S 0605,0636,4501*/
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+osal_module_param(g_clk_freq, int, 0644);/*PRQA S 0605,0636,4501*/
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+osal_module_param(g_cim_rst_en, int, 0644);/*PRQA S 0605,0636,4501*/
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+osal_module_param(g_phase_th_us, int, 0644);/*PRQA S 0605,0636,4501*/
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+osal_module_param(g_rgbir_order, int, 0644);
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+osal_module_param(g_shift_bit, int, 0644);
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_06
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+osal_module_param_define(hobot_cim, MODULE_PARAM(g_tpn_fps), MODULE_PARAM(g_clk_freq),
+						MODULE_PARAM(g_cim_rst_en),MODULE_PARAM(g_phase_th_us),
+						MODULE_PARAM(g_rgbir_order),MODULE_PARAM(g_shift_bit));
+#endif
+/**
  * Purpose: config cim blank
  * Value: 0~N
  * Range: cim driver
@@ -31,6 +99,20 @@ static struct j6_cim_dev *g_cim_dev[CIM_MAX_HW_ID];
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 uint32_t g_cim_tp_blank = 0;
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: Get cim device instance;
+ * @retval cim device instance
+ * @param[in] hw_id: hardware id
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 struct j6_cim_dev *cim_get_dev(u32 hw_id)
 {
 	if (hw_id >= CIM_MAX_HW_ID)
@@ -40,9 +122,62 @@ struct j6_cim_dev *cim_get_dev(u32 hw_id)
 }
 EXPORT_SYMBOL(cim_get_dev);
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: Get cim clk frequency;
+ * @retval clk frequency
+ * @param[in] None
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+u32 cim_get_clk_freq(void)
+{
+	return (u32) g_clk_freq;
+}
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: Set cim device;
+ * @retval None
+ * @param[in] cim_dev: cim device instance
+ * @param[in] hw_id: hardware id
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_04
 void cim_set_dev(struct j6_cim_dev *cim_dev, u32 hw_id)
 {
 	g_cim_dev[hw_id] = cim_dev;
+}
+
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: Get phase threshold
+ * @retval phase value
+ * @param[in] None
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+u32 cim_get_phase_th(void)
+{
+	return (u32)g_phase_th_us;
 }
 
 /**
@@ -109,7 +244,7 @@ static s32 cim_video_streamon(struct vio_video_ctx *vctx)
 {
 	s32 ret;
 
-	ret = cim_subdev_start(vctx, (u32)cim_tpn_fps());
+	ret = cim_subdev_start(vctx, (u32)g_tpn_fps);
 	if (ret < 0) {
 		vio_err("[S%d][V%d]%s error\n", vctx->vdev->vnode->flow_id, vctx->ctx_id, __func__);
 	}
@@ -186,6 +321,7 @@ static s32 cim_video_pre_stop(struct vio_video_ctx *vctx)
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_04
 irqreturn_t cim_isr(int irq, void *data)
 {
 	struct j6_cim_dev *cim;
@@ -251,7 +387,7 @@ static s32 cim_video_close(struct vio_video_ctx *vctx)
 {
 	s32 ret = 0;
 
-	ret = cim_close(vctx, (u32)cim_reset_en());
+	ret = cim_close(vctx, (u32)g_cim_rst_en);
 	vio_info("[S%d]%s done\n", vctx->ctx_id, __func__);
 	return ret;
 }
@@ -483,7 +619,13 @@ static s32 cim_video_reset(struct vio_video_ctx *vctx)
 static s32 cim_video_error_callback(struct vio_video_ctx *vctx, void *error_info)
 {
 	s32 ret = 0;
-	vio_info("[S%d]%s done\n", vctx->ctx_id, __func__);
+	struct vio_event *vevent;
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	vevent = (struct vio_event *)error_info;
+	ret = cim_wait_event(vctx, vevent);
+
+	vio_dbg("[S%d]%s done\n", vevent->pipe_id, __func__);
 	return ret;
 }
 
@@ -533,6 +675,87 @@ static s32 cim_video_set_ctrl(struct vio_video_ctx *vctx, u32 cmd, unsigned long
 	return ret;
 }
 
+/* @NO{S10E04C01I}
+ * @ASIL{B}
+ * @brief: get ctrl function
+ * @retval 0: success
+ * @retval <0: fail
+ * @param[in] *vctx: vio_video_ctx
+ * @param[in] cmd: command id
+ * @param[in] arg: variable argument arg depends on cmd to specify the length and type;
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static s32 cim_video_get_ctrl(struct vio_video_ctx *vctx, u32 cmd, unsigned long arg)
+{
+	s32 ret = 0;
+	u64 copy_ret;
+	u32 fps, status = 0;
+	u32 pipeline_id = 0;
+	struct vio_node *vnode;
+	struct vio_subdev *vdev;
+
+	if (vctx->id != VNODE_ID_SRC)
+		return 0;
+
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
+	copy_ret = osal_copy_from_app((void *)&pipeline_id, (void __user *)arg, sizeof(u32));
+	if (copy_ret != 0u) {
+		vio_err("%s: failed to copy from user, ret = %lld\n", __func__, copy_ret);
+		return -EFAULT;
+	}
+
+	switch (cmd) {
+		case (u32)FPS_INFO:
+			vnode = vio_get_vnode(pipeline_id, VIN_MODULE);
+			if (vnode == NULL)
+				return -EFAULT;
+			vdev = vnode->ich_subdev[0];
+
+			fps = cim_subdev_get_active_fps(vdev);
+			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
+			copy_ret = osal_copy_to_app((void __user *) arg, (void *)&fps, sizeof(u32));
+			if (copy_ret != 0u) {
+				vio_err("%s: failed to copy from user, ret = %lld\n", __func__, copy_ret);
+				return -EFAULT;
+			}
+			break;
+		case (u32)WORK_STATUS:
+			vnode = vio_get_vnode(pipeline_id, VIN_MODULE);
+			if (vnode == NULL) {
+				status = 0;
+			} else {
+				vdev = vnode->ich_subdev[0];
+				if (osal_test_bit((u32)VIO_SUBDEV_INIT_ATTR, &vdev->state) ||
+					osal_test_bit((u32)VIO_SUBDEV_CHN_ATTR, &vdev->state) ||
+					osal_test_bit((u32)VIO_SUBDEV_REQBUF, &vdev->state))
+					status = (u32)VIO_NODE_INIT;
+
+				if (osal_test_bit((u32)VIO_SUBDEV_STREAM_ON, &vdev->state))
+					status = (u32)VIO_NODE_START;
+			}
+			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
+			copy_ret = osal_copy_to_app((void __user *) arg, (void *)&status, sizeof(u32));
+			if (copy_ret != 0u) {
+				vio_err("%s: failed to copy from user, ret = %lld\n", __func__, copy_ret);
+				return -EFAULT;
+			}
+			break;
+		default:
+			vio_err("unsupport ctrl\n");
+			break;
+	}
+	vio_dbg("[S%d] %s done\n", pipeline_id, __func__);
+
+	return ret;
+}
+
 /**
  * @NO{S10E04C01}
  * @ASIL{B}
@@ -556,11 +779,12 @@ static void cim_video_get_frameid(struct vio_node *vnode, struct frame_id_desc *
 }
 
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_04
 struct cim_interface_ops cim_cops = {
 	.get_frame_id = cim_video_get_frameid,
 	.cim_isp_write_reg = cim_isp_write_reg,
 	.cim_isp_read_reg = cim_isp_read_reg,
-	.cim_isp_update_calib_param = cim_isp_update_calib_param,
+	.cim_isp_update_calib_param = cim_nisp_update_calib_param,
 	.cim_get_lpwm_timestamps = cim_get_lpwm_timestamps,
 	.cim_mipi_drop_notify = cim_mipi_drop_notify,
 	.cim_mipi_reset_notify = cim_mipi_reset_notify,
@@ -569,6 +793,9 @@ struct cim_interface_ops cim_cops = {
 	.cim_sensor_pre_start = cim_sensor_notify_pre_start,
 };
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
+//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
+DECLARE_VIO_CALLBACK_OPS(cim_interface, 0, &cim_cops);
 
 #ifdef CIM_ISP_COPS
 static void empty_ipi_lost_fe_state(struct vio_node *vnode)
@@ -583,12 +810,19 @@ static void empty_cim_trans_raw_frameid(struct vio_node *vnode)
 
 }
 
+static int32_t empty_isp_switch_crossbar(struct vio_node *vnode, uint32_t switch_slot)
+{
+	vio_info("empty_isp_switch_crossbar\n");
+	return 0;
+}
+
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_04
 struct isp_interface_ops g_cim_isp_cops = {
 	.ipi_lost_fe_state = empty_ipi_lost_fe_state,
 	.cim_trans_raw_frameid = empty_cim_trans_raw_frameid,
-
+	.isp_switch_crossbar = empty_isp_switch_crossbar,
 };
 #endif
 
@@ -616,6 +850,7 @@ static int32_t empty_sensor_get_ts_compen(int32_t flow_id)
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_04
 struct sensor_cim_ops_s g_cim_sensor_cops = {
 	.sensor_get_para = empty_common_get_param,
 	.sensor_frame_event = empty_sensor_frame_event_2a,
@@ -639,6 +874,7 @@ static struct vin_common_ops cim_vops = {
 	.video_reset = cim_video_reset,
 	.video_error_callback = cim_video_error_callback,
 	.video_s_ctrl = cim_video_set_ctrl,
+	.video_g_ctrl = cim_video_get_ctrl,
 };
 
 /**
@@ -656,6 +892,7 @@ static struct vin_common_ops cim_vops = {
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_04
 s32 j6_cim_device_node_init(void)
 {
 	s32 ret = 0;
@@ -702,40 +939,7 @@ static ssize_t cim_reg_dump(struct device *dev,
 	return 0;
 }
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-DEVICE_ATTR(regdump, 0444, cim_reg_dump, NULL);/*PRQA S 4501,0636*/
-
-#ifdef CIM_DEBUG
-static ssize_t cim_simu_irq(struct device *dev,
-		struct device_attribute *attr, char* buf)
-{
-	struct j6_cim_dev *cim;
-
-	cim = (struct j6_cim_dev *)dev_get_drvdata(dev);
-	if (cim == NULL)
-		return -EFAULT;
-
-	if (cim_set_clk_enable(cim, 1u) < 0)
-		return -EFAULT;
-
-	writel(0x1, cim->base_reg + IPI0_REG_OFFSET + 0x1c);  // fs
-	cim_isr(0, cim);
-	writel(0x0, cim->base_reg + IPI0_REG_OFFSET + 0x1c);
-
-	writel(0x1, cim->base_reg + IPI0_REG_OFFSET + 0x20);  // fe
-	cim_isr(0, cim);
-	writel(0x0, cim->base_reg + IPI0_REG_OFFSET + 0x20);
-
-	writel(0x1, cim->base_reg + 0x20);  // wch0 done
-	cim_isr(0, cim);
-	writel(0x0, cim->base_reg + 0x20);
-
-	(void)cim_set_clk_enable(cim, 0u);
-	return 0;
-}
-//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-DEVICE_ATTR(simu_irq, 0444, cim_simu_irq, NULL);/*PRQA S 4501,0636*/
-#endif
-
+static DEVICE_ATTR(regdump, 0444, cim_reg_dump, NULL);/*PRQA S 4501,0636*/
 
 static ssize_t cim_tp_blank_show(struct device *dev,
 		struct device_attribute *attr, char *buf)
@@ -760,7 +964,7 @@ static ssize_t cim_tp_blank_store(struct device *dev,
 	return (ssize_t)count;
 }
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-DEVICE_ATTR(tp_blank, (S_IWUSR | S_IRUGO), cim_tp_blank_show, cim_tp_blank_store);/*PRQA S 4501,0636*/
+static DEVICE_ATTR(tp_blank, (S_IWUSR | S_IRUGO), cim_tp_blank_show, cim_tp_blank_store);/*PRQA S 4501,0636*/
 
 static ssize_t cim_simu_size_err_show(struct device *dev,
 		struct device_attribute *attr, char *buf)
@@ -809,7 +1013,7 @@ static ssize_t cim_simu_size_err_store(struct device *dev,
 	return (ssize_t)count;
 }
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-DEVICE_ATTR(simu_size_err, (S_IWUSR | S_IRUGO), cim_simu_size_err_show, cim_simu_size_err_store);/*PRQA S 4501,0636*/
+static DEVICE_ATTR(simu_size_err, (S_IWUSR | S_IRUGO), cim_simu_size_err_show, cim_simu_size_err_store);/*PRQA S 4501,0636*/
 
 
 static ssize_t cim_isp_param_show(struct device *dev,
@@ -839,14 +1043,14 @@ static ssize_t cim_isp_param_store(struct device *dev,
 				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0},
 				{738201600, 671092736, 805339136, 805437440,
 				0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}};
-	cim_isp_blc_param_t blc_param = {1, 0, 0, 65536, 65536, 65536, 65536, 65536};
+	cim_isp_blc_param_t blc_param = {1, 0, 982016, 65536, 65536, 65536, 65536, 65536};
 	cim_isp_dpc_param_t dpc_param = {1, 1, 330, 400, 235000, 94000, 20000, 50000,
 					15000, 58080, 22000, 1600, 0, 18000, 2100,
 					0, 2600, 700, 0, 2, 1048575, 12799, 12799,
 					10000, 25600, 204800, 65536 };
-	cim_isp_rgbir_param_t rgbir_param = {1, 0, 1, 8192, 1047552, 0, 0, 0, 256,
-					120, 80, 160, 805253, 932915, 127662, 256,
-					295, 0, 0, 0, 798720, 798720, 932915};
+	cim_isp_rgbir_param_t rgbir_param = {1, 0, 1, 8192, 1047552, 0, 0, 135, 192,
+					256, 241, 248, 805253, 932915, 127662, 256,
+					256, 0, 0, 0, 696320, 696320, 932915};
 
 	ret = kstrtou32(buf, 16, &module_type);
 	if (ret)
@@ -873,7 +1077,7 @@ static ssize_t cim_isp_param_store(struct device *dev,
 			return (ssize_t)count;
 	}
 
-	ret = cim_isp_update_calib_param(0, module_type, param);
+	ret = cim_nisp_update_calib_param(0, module_type, param);
 	if (ret)  {
 		vio_err("cim update isp param type %d fail\n", module_type);
 	}
@@ -882,7 +1086,7 @@ static ssize_t cim_isp_param_store(struct device *dev,
 	return (ssize_t)count;
 }
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-DEVICE_ATTR(isp_param, (S_IWUSR | S_IRUGO), cim_isp_param_show, cim_isp_param_store);/*PRQA S 4501,0636*/
+static DEVICE_ATTR(isp_param, (S_IWUSR | S_IRUGO), cim_isp_param_show, cim_isp_param_store);/*PRQA S 4501,0636*/
 
 
 /**
@@ -956,31 +1160,37 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 				cim_priv_attr->ddr_in_en) == 0u)
 			continue;
 
-		len = snprintf(&buf[offset], (size_t)PAGE_SIZE - (size_t)offset,
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"-------------------CIM IPI%d INFO -------------------\n", i);
 		offset += len;
 
-		len = snprintf(&buf[offset], (size_t)PAGE_SIZE - (size_t)offset,
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"source_input:\tmipi:%d test_pattern:%d ddr_in:%d \n",
 			cim_priv_attr->mipi_en, cim_priv_attr->tpg_en, cim_priv_attr->ddr_in_en);
 		offset += len;
 
-		len = snprintf(&buf[offset], (size_t)PAGE_SIZE - (size_t)offset,
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"\t\tmipi_rx:%d vc_index:%d ipi_channels:%d\n",
 			cim_attr->mipi_rx, cim_attr->vc_index, cim_attr->ipi_channels);
 		offset += len;
 
-		len = snprintf(&buf[offset], (size_t)PAGE_SIZE - (size_t)offset,
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"\t\tinput_size: %dx%d format 0x%x\n",
 			vin_ichn_attr->width, vin_ichn_attr->height, vin_ichn_attr->format);
 		offset += len;
 
-		len = snprintf(&buf[offset], (size_t)PAGE_SIZE - (size_t)offset,
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"online_output:\tisp_flyby:%d pym_flyby:%d\n\n",
 			cim_attr->cim_isp_flyby, cim_attr->cim_pym_flyby);
 		offset += len;
 		/* main frame */
-		len = snprintf(&buf[offset], (size_t)PAGE_SIZE - (size_t)offset,
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"main_channel:\tddr_en:%d rawds_en:%d format:0x%x pack_mode:%d bufnum:%d\n",
 			main_ochn_attr->ddr_en, main_ochn_attr->rawds_en,
 			main_ochn_attr->vin_basic_attr.format,
@@ -988,7 +1198,8 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 			vin_attr->vin_ochn_buff_attr[VIN_MAIN_FRAME].buffers_num);
 		offset += len;
 
-		len = snprintf(&buf[offset], (size_t)PAGE_SIZE - (size_t)offset,
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"\t\troi_en:%d x:%d y:%d width:%d height:%d\n\n",
 			main_ochn_attr->roi_en,
 			main_ochn_attr->roi_attr.roi_x,
@@ -998,7 +1209,8 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 		offset += len;
 
 		/* roi channel */
-		len = snprintf(&buf[offset], (size_t)PAGE_SIZE - (size_t)offset,
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"roi_channel:\troi_en:%d x:%d y:%d width:%d height:%d\n\n",
 			roi_ochn_attr->roi_en,
 			roi_ochn_attr->roi_attr.roi_x,
@@ -1007,14 +1219,16 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 			roi_ochn_attr->roi_attr.roi_height);
 		offset += len;
 		/* emb channel */
-		len = snprintf(&buf[offset], (size_t)PAGE_SIZE - (size_t)offset,
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"emb_channel:\temb_en:%d emb_dep%d emb_width%d emb_height%d\n",
 			emb_ochn_attr->emb_en,
 			emb_ochn_attr->emb_attr.embeded_dependence,
 			emb_ochn_attr->emb_attr.embeded_width,
 			emb_ochn_attr->emb_attr.embeded_height);
 		offset += len;
-		len = snprintf(&buf[offset], (size_t)PAGE_SIZE - (size_t)offset,
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"\t\troi_en:%d x:%d y:%d width:%d height:%d\n",
 			emb_ochn_attr->roi_en,
 			emb_ochn_attr->roi_attr.roi_x,
@@ -1023,18 +1237,21 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 			emb_ochn_attr->roi_attr.roi_height);
 		offset += len;
 
-		len = snprintf(&buf[offset], (size_t)PAGE_SIZE - (size_t)offset,
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"\nstatistics:\tfs_cnt:%lld fe_cnt:%lld ipi_drop_cnt:%lld drop_done_cnt:%lld\n",
 			stat->fs_cnt, stat->fe_cnt, stat->ipi_drop_cnt, stat->ipi_drop_done_cnt);
 		offset += len;
 
-		len = snprintf(&buf[offset], (size_t)PAGE_SIZE - (size_t)offset,
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 			"\t\tw_err_cnt:%lld h_err_cnt:%lld emb_size_error_cnt:%lld\n",
 			stat->w_err_cnt, stat->h_err_cnt, stat->emb_err_cnt);
 		offset += len;
 
 		if (cim_priv_attr->ddr_en) {
-			len = snprintf(&buf[offset], (size_t)PAGE_SIZE - (size_t)offset,
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 				"\t\tmain:\tdma_done_cnt:%lld dma_drop_cnt:%lld dma_disable_cnt:%lld\n",
 				stat->dma_done_cnt[MAIN_WR_CH],
 				stat->dma_drop_cnt[MAIN_WR_CH],
@@ -1043,7 +1260,8 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 
 			vdev = vnode->och_subdev[VIN_MAIN_FRAME];
 			framemgr = vdev->cur_fmgr;
-			len = snprintf(&buf[offset], (size_t)PAGE_SIZE - (size_t)offset,
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 				"\t\t\tbuf queue: free%d request%d process%d done%d used%d\n",
 				framemgr->queued_count[FS_FREE],
 				framemgr->queued_count[FS_REQUEST],
@@ -1054,7 +1272,8 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 		}
 
 		if (cim_priv_attr->roi_en[VIN_ROI]) {
-			len = snprintf(&buf[offset], (size_t)PAGE_SIZE - (size_t)offset,
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 				"\t\troi :\tdma_done_cnt:%lld dma_drop_cnt:%lld dma_disable_cnt:%lld\n",
 				stat->dma_done_cnt[ROI_WR_CH],
 				stat->dma_drop_cnt[ROI_WR_CH],
@@ -1063,7 +1282,8 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 
 			vdev = vnode->och_subdev[VIN_ROI];
 			framemgr = vdev->cur_fmgr;
-			len = snprintf(&buf[offset], (size_t)PAGE_SIZE - (size_t)offset,
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 				"\t\t\tbuf queue: free%d request%d process%d done%d used%d\n",
 				framemgr->queued_count[FS_FREE],
 				framemgr->queued_count[FS_REQUEST],
@@ -1074,7 +1294,8 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 		}
 
 		if (cim_priv_attr->embeded_en) {
-			len = snprintf(&buf[offset], (size_t)PAGE_SIZE - (size_t)offset,
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 				"\t\temb :\tdma_done_cnt:%lld dma_drop_cnt:%lld dma_disable_cnt:%lld\n",
 				stat->dma_done_cnt[EMB_WR_CH],
 				stat->dma_drop_cnt[EMB_WR_CH],
@@ -1083,7 +1304,8 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 
 			vdev = vnode->och_subdev[VIN_EMB];
 			framemgr = vdev->cur_fmgr;
-			len = snprintf(&buf[offset], (size_t)PAGE_SIZE - (size_t)offset,
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 				"\t\t\tbuf queue: free%d request%d process%d done%d used%d\n",
 				framemgr->queued_count[FS_FREE],
 				framemgr->queued_count[FS_REQUEST],
@@ -1094,7 +1316,8 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 		}
 
 		if (cim_priv_attr->ddr_in_en) {
-			len = snprintf(&buf[offset], (size_t)PAGE_SIZE - (size_t)offset,
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			len = snprintf(&buf[offset], PAGE_SIZE - (size_t)offset,
 				"\t\trdma:\tdma_done_cnt:%lld\n",
 				stat->rdma_done_cnt);
 			offset += len;
@@ -1104,7 +1327,7 @@ static ssize_t cim_stat_show(struct device *dev, struct device_attribute *attr, 
 	return offset;
 }
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-DEVICE_ATTR(cim_stat, 0444, cim_stat_show, NULL);/*PRQA S 4501,0636*/
+static DEVICE_ATTR(cim_stat, 0444, cim_stat_show, NULL);/*PRQA S 4501,0636*/
 
 #define COLLECT_TIMES		120u
 #define COLLECT_MS		2u
@@ -1212,5 +1435,476 @@ err:
 	return offset;
 }
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-DEVICE_ATTR(cim_sync, 0444, cim_sync_show, NULL);/*PRQA S 4501,0636*/
-#endif /* HOBOT_MCU_CAMSYS */
+static DEVICE_ATTR(cim_sync, 0444, cim_sync_show, NULL);/*PRQA S 4501,0636*/
+
+/**
+ * @NO{S09E02C01}
+ * @ASIL{B}
+ * @brief Debug interface that show cim capability;
+ * @param[in] *dev: point to struct device instance;
+ * @param[in] *attr: point to struct device_attribute instance;
+ * @param[out] buf: store output nformation string;
+ * @retval "> 0": success
+ * @retval "<= 0": failure
+ * @param[out] *buf: store information string;
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+ //coverity[HIS_metric_violation:SUPPRESS]
+static ssize_t cim_caps_show(struct device *dev, struct device_attribute *attr, char* buf)
+{
+	u32 i, j;
+	s32 len;
+	size_t offset = 0;
+	struct j6_cim_dev *cim;
+	struct cim_capacity *cim_cap;
+
+	for (i = 0; i < CIM_MAX_HW_ID; i++) {
+		cim = cim_get_dev(i);
+		if (cim == NULL)
+			continue;
+		cim_cap = &cim->cim_cap;
+		len = snprintf(&buf[offset], (size_t)PAGE_SIZE - offset,
+			"=========== CIM%d %dMhz==========\n", i, cim_cap->max_frequency / 1000000u);
+		offset += (size_t)len;
+		for (j = 0; j < CIM_IPI_MAX_NUM; j++) {
+			len = snprintf(&buf[offset], (size_t)PAGE_SIZE - offset,
+			"IPI%d: %d x %d\n", j, cim_cap->max_width[j], cim_cap->max_width[j]);
+			offset += (size_t)len;
+		}
+	}
+
+	return (ssize_t)offset;
+}
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+static DEVICE_ATTR(cim_capability, 0444, cim_caps_show, NULL);
+
+/**
+ * Purpose: debug sys attributes
+ * Value: NA
+ * Range: hobot_dev_pym.c
+ * Attention: NA
+ */
+ static struct attribute *debug_attributes[] = {
+	&dev_attr_regdump.attr,
+	&dev_attr_cim_stat.attr,
+	&dev_attr_cim_sync.attr,
+	&dev_attr_tp_blank.attr,
+	&dev_attr_isp_param.attr,
+	&dev_attr_simu_size_err.attr,
+	&dev_attr_cim_capability.attr,
+	NULL,
+};
+
+/**
+ * Purpose: debug sys group attributes
+ * Value: NA
+ * Range: hobot_dev_pym.c
+ * Attention: NA
+ */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_04
+struct attribute_group cim_attr_group = {
+	.attrs	= debug_attributes,
+};
+#ifdef __linux__
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: cimdriver detection registration function
+ * @retval 0: success
+ * @retval <0: fail
+ * @param[in] *pdev: platform_device
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_metric_violation:SUPPRESS]
+static s32 j6_cim_probe(struct platform_device *pdev)
+{
+	s32 ret = 0;
+	u32 i;
+	struct j6_cim_dev *cim;
+	struct resource *mem_res;
+	struct device *dev;
+	struct j6_vin_node_dev *vin_node_dev;
+	struct device_node *dnode;
+	struct cim_capacity *cim_cap;
+
+	dev = &pdev->dev;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	cim = (struct j6_cim_dev *)devm_kzalloc(&pdev->dev, sizeof(struct j6_cim_dev), GFP_KERNEL);
+	if (cim == NULL) {
+		dev_err(dev, "cim is NULL");
+		return -ENOMEM;
+	}
+	cim->pdev = pdev;
+	mem_res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	if (mem_res == NULL) {
+		dev_err(dev, "Failed to get io memory region(%pK)", mem_res);
+		return -EBUSY;
+	}
+
+	cim->regs_start = mem_res->start;
+	cim->regs_end = mem_res->end;
+	cim->base_reg = devm_ioremap(&pdev->dev,
+			mem_res->start,
+			resource_size(mem_res));
+	if (cim->base_reg == NULL) {
+		dev_err(dev, "Failed to remap io region(%pK)", cim->base_reg);
+		return -ENOMEM;
+	}
+
+	/* Get IRQ SPI number */
+	cim->irq = platform_get_irq(pdev, 0);
+	if (cim->irq < 0) {
+		dev_err(dev, "Failed to get cim_irq(%d)", cim->irq);
+		return -EBUSY;
+	}
+	ret = devm_request_irq(&pdev->dev, (u32)cim->irq, cim_isr, IRQF_TRIGGER_HIGH, "cim", cim);
+	if (ret < 0) {
+		dev_err(dev, "request_irq(IRQ_CIM %d) is fail(%d)", cim->irq, ret);
+		return ret;
+	}
+	disable_irq((u32)cim->irq);
+
+	dnode = dev->of_node;
+	ret = of_property_read_u32(dnode, "id", &cim->hw_id);
+	if (ret < 0)
+		dev_err(dev, "id read is fail(%d)", ret);
+	cim->hw_id = vio_get_alias_id(cim->hw_id);
+
+	cim_cap = &cim->cim_cap;
+	ret = of_property_read_u32_array(dnode, "max-width", cim_cap->max_width, CIM_IPI_MAX_NUM);
+	if (ret < 0) {
+		dev_info(dev, "max_width not define, use default 4096\n");
+		for (u8 ipi_index = 0; ipi_index < CIM_IPI_MAX_NUM; ipi_index++)
+			cim_cap->max_width[ipi_index] = WIDTH_MAX;
+	}
+
+	ret = of_property_read_u32(dnode, "max-frequency", &cim_cap->max_frequency);
+	if (ret < 0) {
+		cim_cap->max_frequency = CIM_DEFALUT_CLK;
+	}
+
+	of_property_read_u32_array(dnode, "rdma-support", cim_cap->rdma_support, CIM_IPI_MAX_NUM);
+	of_property_read_u32_array(dnode, "rgbir-support", cim_cap->rgbir_support, CIM_IPI_MAX_NUM);
+	of_property_read_u32_array(dnode, "dpc-support", cim_cap->dpc_support, CIM_IPI_MAX_NUM);
+	of_property_read_u32_array(dnode, "cpd-support", cim_cap->cpd_support, CIM_IPI_MAX_NUM);
+	of_property_read_u32_array(dnode, "dec-support", cim_cap->dec_support, CIM_IPI_MAX_NUM);
+
+	if (g_clk_freq != 0 && g_clk_freq != (s32)cim_cap->max_frequency)
+		vio_warn("mismatch max_frequency %d\n", cim_cap->max_frequency);
+
+	g_clk_freq = (s32)cim_cap->max_frequency;
+
+	ret = vin_device_node_init(cim->hw_id, (void *)cim);
+	if (ret < 0) {
+		vio_err("vin_device_node_init fail\n");
+		return ret;
+	}
+
+	ret = vin_node_device_node_init((u8)cim->hw_id);
+	if (ret < 0) {
+		vio_err("vin_node_device_node_init fail\n");
+		vin_device_node_deinit(cim->hw_id);
+		return ret;
+	}
+
+	ret = sysfs_create_group(&dev->kobj, &cim_attr_group);
+	if (ret < 0) {
+		vin_node_device_node_deinit((u8)cim->hw_id);
+		vin_device_node_deinit(cim->hw_id);
+		vio_err("%s: create debugfs failed (%d)\n", __func__, ret);
+		return ret;
+	}
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	vin_node_dev = (struct j6_vin_node_dev *) cim->vin_node_dev;
+	ret = sysfs_create_group(&vin_node_dev->vps_device[0].osdev.dev.kobj, &cim_attr_group);
+	if (ret < 0) {
+		vin_node_device_node_deinit((u8)cim->hw_id);
+		vin_device_node_deinit(cim->hw_id);
+		sysfs_remove_group(&dev->kobj, &cim_attr_group);
+		vio_err("%s: create debugfs failed (%d)\n", __func__, ret);
+		return ret;
+	}
+	dev_set_drvdata(&vin_node_dev->vps_device[0].osdev.dev, (void *)cim);
+
+	vio_register_callback_ops(&cb_cim_interface, VIN_MODULE, COPS_0);
+	vio_register_callback_ops(&cb_cim_interface, VIN_MODULE, COPS_1);
+	vio_register_callback_ops(&cb_cim_interface, VIN_MODULE, COPS_8);
+	vio_register_callback_ops(&cb_cim_interface, VIN_MODULE, COPS_9);
+	vio_register_callback_ops(&cb_cim_interface, VIN_MODULE, COPS_10);
+#ifdef CIM_ISP_COPS
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	cim->isp_cops = vio_get_callback_ops(&g_cim_isp_cops, ISP_MODULE, COPS_0);
+#endif
+#ifdef CIM_SENSOR_COPS
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	cim->sensor_cops = vio_get_callback_ops(&g_cim_sensor_cops, VIN_MODULE, COPS_5);
+#endif
+
+	platform_set_drvdata(pdev, (void *)cim);
+	osal_spin_init(&cim->slock);
+	osal_mutex_init(&cim->mlock);/*PRQA S 3334*/
+	osal_sema_init(&cim->sem, 0);
+	osal_atomic_set(&cim->rsccount, 0);
+	osal_atomic_set(&cim->open_cnt, 0);
+
+	for (i = 0; i < CIM_IPI_MAX_NUM; i++)
+		osal_spin_init(&cim->ipi_slock[i]);
+
+	cim_set_dev(cim, cim->hw_id);
+
+	vio_info("%s hw_id %d done\n", __func__, cim->hw_id);
+	return ret;
+}
+
+
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: cim driver removal function
+ * @retval 0: success
+ * @retval <0: fail
+ * @param[in] *pdev: platform_device
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static s32 j6_cim_remove(struct platform_device *pdev)
+{
+	s32 ret = 0;
+	struct j6_cim_dev *cim;
+	struct device *dev;
+	struct j6_vin_node_dev *vin_node_dev;
+
+	if (pdev == NULL) {
+		vio_err("%s failed\n", __func__);
+		return -EFAULT;
+	}
+
+	dev = &pdev->dev;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	cim = (struct j6_cim_dev *)platform_get_drvdata(pdev);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	vin_node_dev = (struct j6_vin_node_dev *) cim->vin_node_dev;
+
+	sysfs_remove_group(&vin_node_dev->vps_device[0].osdev.dev.kobj, &cim_attr_group);
+	sysfs_remove_group(&dev->kobj, &cim_attr_group);
+
+	devm_free_irq(dev, (u32)cim->irq, cim);
+	vio_unregister_callback_ops(VIN_MODULE, COPS_0);
+	vio_unregister_callback_ops(VIN_MODULE, COPS_1);
+	vio_unregister_callback_ops(VIN_MODULE, COPS_8);
+	vio_unregister_callback_ops(VIN_MODULE, COPS_9);
+	vio_unregister_callback_ops(VIN_MODULE, COPS_10);
+	vin_node_device_node_deinit((u8)cim->hw_id);
+	vin_device_node_deinit(cim->hw_id);
+	cim_set_dev(NULL, cim->hw_id);
+	devm_kfree(dev, (void *)cim);
+	dev_info(dev, "%s\n", __func__);
+	return ret;
+}
+
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief cim sleep processing function
+ * @retval 0: success
+ * @retval <0: fail
+ * @param[in] *dev: device abstraction
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static s32 j6_cim_suspend(struct device *dev)
+{
+	s32 ret = 0;
+	struct j6_cim_dev *cim;
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	cim = (struct j6_cim_dev *)dev_get_drvdata(dev);
+	if (osal_atomic_read(&cim->open_cnt) > 0) {
+		dev_err(dev, "%s open cnt %d\n", __func__, osal_atomic_read(&cim->open_cnt));
+		ret = -EBUSY;
+	}
+
+	dev_info(dev, "%s\n", __func__);
+
+	return ret;
+}
+
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Wake-up function of cim
+ * @retval 0: success
+ * @retval <0: fail
+ * @param[in] *dev: device abstraction
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static s32 j6_cim_resume(struct device *dev)
+{
+	s32 ret = 0;
+
+	dev_info(dev, "%s\n", __func__);
+
+	return ret;
+}
+
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief cim's runtime sleep processing function
+ * @retval 0: success
+ * @retval <0: fail
+ * @param[in] *dev: device abstraction
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static s32 j6_cim_runtime_suspend(struct device *dev)
+{
+	s32 ret = 0;
+
+	dev_info(dev, "%s\n", __func__);
+
+	return ret;
+}
+
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief Wake-up runtime function of cim
+ * @retval 0: success
+ * @retval <0: fail
+ * @param[in] *dev: device abstraction
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static s32 j6_cim_runtime_resume(struct device *dev)
+{
+	s32 ret = 0;
+
+	dev_info(dev, "%s\n", __func__);
+
+	return ret;
+}
+
+static const struct dev_pm_ops j6_cim_pm_ops = {
+	.suspend = j6_cim_suspend,
+	.resume = j6_cim_resume,
+	.runtime_suspend = j6_cim_runtime_suspend,
+	.runtime_resume = j6_cim_runtime_resume,
+};
+
+#ifdef CONFIG_OF
+static const struct of_device_id j6_cim_match[] = {
+	{
+		.compatible = "hobot,j6-cim",
+	},
+	{},
+};
+
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+MODULE_DEVICE_TABLE(of, j6_cim_match);
+
+static struct platform_driver j6_cim_driver = {
+	.probe = j6_cim_probe,
+	.remove = j6_cim_remove,
+	.driver = {
+		.name = MODULE_NAME,
+		.owner = THIS_MODULE,
+		.pm = &j6_cim_pm_ops,
+		.of_match_table = j6_cim_match,
+#if defined(CONFIG_FAULT_INJECTION_ATTR) && defined(CONFIG_HOBOT_CAMSYS_STL)
+		.fault_injection_store = j6_cim_fault_injection_store,
+		.fault_injection_show = j6_cim_fault_injection_show,
+#endif
+	}
+};
+
+#else
+static struct platform_device_id j6_cim_driver_ids[] = {
+	{
+		.name = MODULE_NAME,
+		.driver_data = 0,
+	},
+	{},
+};
+
+MODULE_DEVICE_TABLE(platform, j6_cim_driver_ids);
+
+static struct platform_driver j6_cim_driver = {
+	.probe = j6_cim_probe,
+	.remove = __devexit_p(j6_cim_remove),
+	.id_table = j6_cim_driver_ids,
+	.driver = {
+		.name = MODULE_NAME,
+		.owner = THIS_MODULE,
+		.pm = &j6_cim_pm_ops,
+	}
+};
+#endif
+
+static s32 __init j6_cim_init(void)
+{
+	s32 ret = platform_driver_register(&j6_cim_driver);
+	if (ret != 0)
+		vio_err("platform_driver_register failed: %d\n", ret);
+
+	ret = j6_cim_device_node_init();
+	if (ret < 0) {
+		vio_err("j6_cim_device_node_init fail\n");
+	}
+	return ret;
+}
+
+late_initcall(j6_cim_init);/*PRQA S 0605*/
+
+static void __exit j6_cim_exit(void)
+{
+	platform_driver_unregister(&j6_cim_driver);
+}
+
+module_exit(j6_cim_exit);/*PRQA S 0605*/
+MODULE_AUTHOR("Wang Fenfen<fenfen.wang@horizon.com>");
+MODULE_DESCRIPTION("j6 CIM DMA driver");
+MODULE_LICENSE("GPL");
+
+#endif /* __linux__ */
+
+#endif
+

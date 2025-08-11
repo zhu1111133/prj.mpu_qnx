@@ -20,8 +20,8 @@ endif
 
 common_dir := $(INC_DIR)/sensor
 srcfiles := $(subst $(common_dir)/,,$(wildcard $(common_dir)/src/*.c $(common_dir)/src/*/*.c))
-qnxfile := $(subst $(common_dir)/,,$(wildcard $(common_dir)/src/*_qnx.c) $(common_dir)/src/*/*.c))
-srcfiles := $(filter-out $(qnxfile), $(srcfiles))
+qnxfiles := $(subst $(common_dir)/,,$(wildcard $(common_dir)/src/*_qnx.c $(common_dir)/src/*/*_qnx.c))
+srcfiles := $(filter-out $(qnxfiles), $(srcfiles))
 hobot_sensor-objs += $(patsubst %.c,%.o,$(srcfiles))
 
 ccflags-y += -I$(INC_DIR)/sensor

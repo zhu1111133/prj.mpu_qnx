@@ -14,7 +14,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <fcntl.h>
-#ifdef KERNEL_VER
+#ifdef __linux__
 #include <linux/fs.h>
 #endif
 #include <sys/stat.h>
@@ -65,6 +65,7 @@ static uint32_t g_hsm_img_size = 0; /**< HSM image size */
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 int32_t ota_back_slot_stat(uint8_t *value)
 {
 	FILE *fp = NULL;
@@ -107,7 +108,7 @@ int32_t ota_back_slot_stat(uint8_t *value)
 	//coverity[misra_c_2012_rule_21_7_violation:SUPPRESS], ## violation reason SYSSW_V_21.7_01
 	bootcount = atoi(p);
 	OTA_LOGINFO("bootcount %d\n", bootcount);
-	if (bootcount >= 4) {
+	if (bootcount > 4) {
 		OTA_LOGINFO("booting from bak\n");
 		*value = 1;
 	} else {
@@ -118,6 +119,83 @@ int32_t ota_back_slot_stat(uint8_t *value)
 	return 0;
 }
 
+#ifdef __linux__
+/**
+ * @NO{S21E03C02}
+ * @ASIL{B}
+ * @brief Synchronization of primary and backup partitions
+ *
+ * @retval 0: Synchronization success
+ * @retval other: Synchronization fail
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J5/J6
+ * @compatibility SW: 1.0.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+int32_t ota_sync_back_part(const char *direction)
+{
+	int32_t		  ret = 0;
+	char		  pri_part[ARRAY_128] = { 0 };
+	char		  bak_part[ARRAY_128] = { 0 };
+	OTA_LOGINFO("Start to sync bak partitions with direction %s\n", direction);
+
+
+	ret = ota_write_flashcmd(direction, NULL, 0, 0);
+
+	/* partition MD5 check */
+	/* check HSM FW */
+	snprintf(pri_part, sizeof(pri_part), "%s/%s", BYNAME_PATH,
+		 HSM_FW_PRI_PART);
+	snprintf(bak_part, sizeof(bak_part), "%s/%s", BYNAME_PATH,
+		 HSM_FW_BAK_PART);
+	ret = ota_check_two_partition_md5(pri_part, bak_part, 0x800);
+	if (ret < 0) {
+		OTA_LOGERR("%s and %s md5 check failed\n", pri_part, bak_part);
+		return ret;
+	}
+
+	/* check HSM RCA */
+	snprintf(pri_part, sizeof(pri_part), "%s/%s", BYNAME_PATH,
+		 HSM_RCA_PRI_PART);
+	snprintf(bak_part, sizeof(bak_part), "%s/%s", BYNAME_PATH,
+		 HSM_RCA_BAK_PART);
+	ret = ota_check_two_partition_md5(pri_part, bak_part, 0x800);
+	if (ret < 0) {
+		OTA_LOGERR("%s and %s md5 check failed\n", pri_part, bak_part);
+		return ret;
+	}
+
+	/* check keyimage */
+	snprintf(pri_part, sizeof(pri_part), "%s/%s", BYNAME_PATH,
+		 KEYIMAGE_PRI_PART);
+	snprintf(bak_part, sizeof(bak_part), "%s/%s", BYNAME_PATH,
+		 KEYIMAGE_BAK_PART);
+	ret = ota_check_two_partition_md5(pri_part, bak_part, 0x800);
+	if (ret < 0) {
+		OTA_LOGERR("%s and %s md5 check failed\n", pri_part, bak_part);
+		return ret;
+	}
+
+	/* check SBL */
+	snprintf(pri_part, sizeof(pri_part), "%s/%s", BYNAME_PATH,
+		 SBL_PRI_PART);
+	snprintf(bak_part, sizeof(bak_part), "%s/%s", BYNAME_PATH,
+		 SBL_BAK_PART);
+	ret = ota_check_two_partition_md5(pri_part, bak_part, 0x800);
+	if (ret < 0) {
+		OTA_LOGERR("%s and %s md5 check failed\n", pri_part, bak_part);
+		return ret;
+	}
+
+	return ret;
+}
+#else
 /**
  * @NO{S21E03C02}
  * @ASIL{B}
@@ -250,6 +328,7 @@ int32_t ota_sync_back_part(const char *direction)
 
 	return 0;
 }
+#endif
 
 /**
  * @NO{S21E03C02}

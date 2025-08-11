@@ -20,10 +20,10 @@
 #
 import os
 from struct import unpack, pack
-import OpenSSL
-from OpenSSL import crypto
 import warnings
 import hashlib
+
+from hb_sec import blk_img_sec
 
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 
@@ -139,17 +139,12 @@ class HBIMG(HbBaseImage):
         image_len = os.path.getsize(self.rawimg)
         self.header['image_len'] = image_len + (32 - (image_len % 32))
         self.key_file = key_file
-        with open(self.key_file, "r") as f:
-            key = f.read().encode('UTF-8')
-            pkey = crypto.load_privatekey(crypto.FILETYPE_PEM, key)
-            self.pkey = pkey
-            pass
+        self.imgsec = blk_img_sec(self.key_file)
 
         with open(self.rawimg, "rb") as f:
             self.blob_file = f.read()
-            sign = OpenSSL.crypto.sign(self.pkey,
-                                       self.blob_file + self.pad_blob,
-                                       "sha256")
+            hash_data = hashlib.sha256(self.blob_file + self.pad_blob).digest()
+            sign = self.imgsec.sign(hash_data)
             self.header['signature_i'] = sign
             pass
 
@@ -164,7 +159,7 @@ class HBIMG(HbBaseImage):
                            self.header['antirollback_version'],
                            self.header['reserved'])
 
-        sign = OpenSSL.crypto.sign(self.pkey, blob_header_sign, "sha256")
+        sign = self.imgsec.sign(hashlib.sha256(blob_header_sign).digest())
         self.header['signature_h'] = sign
 
         blob_header = pack('<%ds%dsIIII%ds' % (self.RSA_SIGN_SIZE,
@@ -211,13 +206,9 @@ class HBIMG_V2(HbBaseImage):
             pass
 
         self.key_file = key_file
-        with open(self.key_file, "r") as f:
-            key = f.read().encode('UTF-8')
-            pkey = crypto.load_privatekey(crypto.FILETYPE_PEM, key)
-            self.pkey = pkey
-            pass
+        self.imgsec = blk_img_sec(self.key_file)
 
-        self.pks_blob = crypto.dump_publickey(crypto.FILETYPE_ASN1, self.pkey)
+        self.pks_blob = self.imgsec.publickey()
         if len(self.pks_blob) != 294:
             raise BaseException("public key length not supported\n")
 
@@ -244,10 +235,10 @@ class HBIMG_V2(HbBaseImage):
 
         with open(self.rawimg, "rb") as f:
             self.blob_file = f.read()
-            sign = OpenSSL.crypto.sign(self.pkey, 
-                                       blob_header_sign + self.pks_blob +
+            data_hash = hashlib.sha256(blob_header_sign + self.pks_blob +
                                        self.pks_pad + self.blob_file +
-                                       self.pad_blob, "sha256")
+                                       self.pad_blob).digest()
+            sign = self.imgsec.sign(data_hash)
             self.header['signature_i'] = sign
             pass
 
@@ -283,11 +274,7 @@ class HBIMG_V3(HbBaseImage):
                        'reserved': bytes(self.HB_RESERVE_SIZE)}
 
         self.key_file = key_file
-        with open(self.key_file, "r") as f:
-            key = f.read().encode('UTF-8')
-            pkey = crypto.load_privatekey(crypto.FILETYPE_PEM, key)
-            self.pkey = pkey
-            pass
+        self.imgsec = blk_img_sec(self.key_file)
 
         # self.pks_blob = crypto.dump_publickey(crypto.FILETYPE_PEM, self.pkey)
         # print(len(self.pks_blob))
@@ -322,9 +309,9 @@ class HBIMG_V3(HbBaseImage):
 
         with open(self.rawimg, "rb") as f:
             self.blob_file = f.read()
-            sign = OpenSSL.crypto.sign(self.pkey, blob_header_sign +
-                                       self.blob_file + self.pad_blob,
-                                       "sha256")
+            data_hash = hashlib.sha256(blob_header_sign +
+                                       self.blob_file + self.pad_blob).digest()
+            sign = self.imgsec.sign(data_hash)
             self.header['signature_i'] = sign
             print(len(sign))
             pass
@@ -373,11 +360,7 @@ class HBIMG_V4_POST_HASH(HbBaseImage):
             self.header['uboot_sha256_d'] = calculate_sha256(uboot_post_img)
 
         self.key_file = key_file
-        with open(self.key_file, "r") as f:
-            key = f.read().encode('UTF-8')
-            pkey = crypto.load_privatekey(crypto.FILETYPE_PEM, key)
-            self.pkey = pkey
-            pass
+        self.imgsec = blk_img_sec(self.key_file)
 
         # self.pks_blob = crypto.dump_publickey(crypto.FILETYPE_PEM, self.pkey)
         # print(len(self.pks_blob))
@@ -415,9 +398,9 @@ class HBIMG_V4_POST_HASH(HbBaseImage):
 
         with open(self.rawimg, "rb") as f:
             self.blob_file = f.read()
-            sign = OpenSSL.crypto.sign(self.pkey, blob_header_sign +
-                                       self.blob_file + self.pad_blob,
-                                       "sha256")
+            data_hash = hashlib.sha256(blob_header_sign +
+                                       self.blob_file + self.pad_blob).digest()
+            sign = self.imgsec.sign(data_hash)
             self.header['signature_i'] = sign
             print(len(sign))
             pass

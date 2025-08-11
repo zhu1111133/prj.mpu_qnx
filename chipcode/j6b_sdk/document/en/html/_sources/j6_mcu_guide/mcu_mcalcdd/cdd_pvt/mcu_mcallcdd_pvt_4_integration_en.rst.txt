@@ -1,0 +1,104 @@
+Integration Guide
+=====================================================================
+
+Configurations
+---------------------------------------------------------------------
+
+Example: General
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+By enabling the **PvtDevErrorDetect** option, you can determine whether to enable error detection.  
+
+.. image:: media_en/image3.png
+    :align: center
+
+Example: TsMapConfig
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+All temperature sensors need to be integrated, with individual sensor monitoring controlled via the Enable option for each line.
+Temperature threshold values can be manually configured based on specific application requirements.  
+
+.. image:: media_en/image4.png
+    :align: center
+
+Example: VmMapConfig
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+All voltage sensors need to be integrated, with individual sensor monitoring controlled via the Enable option for each line. 
+Due to the stability and functional safety requirements of the chip operation, the base values and threshold values for voltage monitoring nodes are fixed and cannot be manually configured.  
+
+.. image:: media_en/image5.png
+    :align: center
+
+.. _Example_Over Temperature Protection (OTP):
+
+Example: Over Temperature Protection (OTP)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+If the MCU has added and enabled **SafetyLib**, temperature monitoring and protection can be implemented by calling the `Task_SoftAlarm()` function in `./Service/PvtMonitor/src/PvtM.c`.  
+
+.. code:: c
+	
+	void Os_Entry_Core0_Task_50ms (void)
+	{
+	//...
+	#if (SOC_ENABLE_SAFETYLIB == STD_ON)
+		if(BOOTSUC == BootStage)
+		{
+			Task_SoftAlarm();
+		}
+	#endif
+	//...
+	}
+	
+        
+If the MCU does not enable **SafetyLib**, over-temperature protection can be achieved by adding the `Pvt_CheckTs()` function. 
+
+.. For reference, see the document: :doc:`PVT高温Sample <../../../sample_doc/platform_samples/sample_doc_platform_samples_high_temperature_sample>`.
+
+.. code:: c
+	
+	void Os_Entry_Core0_Task_50ms (void)
+	{
+	//...
+	#if (SOC_ENABLE_SAFETYLIB == STD_OFF)
+		if(BOOTSUC == BootStage)
+		{
+			Pvt_CheckTs();
+		}
+	#endif
+	//...
+	}
+	
+
+
+Initialization
+---------------------------------------------------------------------
+The initialization of PVT resources for the MCU domain is implemented in `Pvt_Init`, while the initialization of resources for the CMN and BPU domains is handled in the **Power** callback.
+
+* Pvt_ReportPowerOnEventCallback() executes after “Power On Done”
+
+* Pvt_ReportPowerOffEventCallback() executes before “Power Off Start”
+
+.. image:: media_en/image0.png
+    :align: center
+
+
+Hardware Monitoring Solution
+---------------------------------------------------------------------
+
+* Horizon's default temperature hardware alarm will trigger FCHM to report and restart the entire machine. During the restart phase, the MCU will start first to determine whether the temperature has recovered before deciding whether to start ACORE
+
+* Horizon's default voltage hardware alarm only retains FCHM reports, and users can create their own processing solutions in the corresponding 'CustomerHandler' provided by FCHM
+
+* The temperature hardware alarm threshold can be configured in the EB tool, while the voltage hardware alarm threshold and base value horizon are not configurable by default
+
+
+Software Monitoring Solution
+---------------------------------------------------------------------
+
+* Each temperature and voltage software alarm line consists of one high and one low threshold.
+
+* Temperature software alarm thresholds can be configured via the EB tool, while Horizon does not allow configurations to voltage software alarm thresholds and base values.
+
+
+System Integration Notes for Software Monitoring
+---------------------------------------------------------------------
+
+

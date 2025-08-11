@@ -50,7 +50,7 @@ obj-$(CONFIG_AVB_VERIFY_BLK) += avb_verify_blk.o
 
 endif # !CONFIG_SPL_BUILD
 
-obj-$(CONFIG_MEMDUMP) += memdump.o
+obj-$(CONFIG_MEMDUMP) += memdump.o minidump.o
 obj-$(CONFIG_$(SPL_TPL_)BOOTSTAGE) += bootstage.o
 obj-$(CONFIG_$(SPL_TPL_)BLOBLIST) += bloblist.o
 

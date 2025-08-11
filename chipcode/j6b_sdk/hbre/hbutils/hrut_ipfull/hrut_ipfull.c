@@ -30,6 +30,7 @@ static void help(void)
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 int main(int argc, char **argv)
 {
     char flag[4] = {0};
@@ -74,6 +75,54 @@ int main(int argc, char **argv)
         ip_path = "/tmp/ip_ip_eth0";
         mask_path = "/tmp/ip_mask_eth0";
         gate_path = "/tmp/ip_gw_eth0";
+		num = 3;
+    } else if (argc > 2 && (0 == strncmp(argv[2], "eth2", strlen(argv[2])))) {
+        ip_offset = VEEPROMBAK_ETH2_IPADDR_OFFSET;
+        mask_offset = VEEPROMBAK_ETH2_IPMASK_OFFSET;
+        mask_offset = VEEPROMBAK_ETH2_IPMASK_OFFSET;
+        gate_offset = VEEPROMBAK_ETH2_IPGATE_OFFSET;
+        ip_size = VEEPROMBAK_ETH2_IPADDR_SIZE;
+        mask_size = VEEPROMBAK_ETH2_IPMASK_SIZE;
+        gate_size = VEEPROMBAK_ETH2_IPGATE_SIZE;
+        ip_path = "/tmp/ip_ip_eth2";
+        mask_path = "/tmp/ip_mask_eth2";
+        gate_path = "/tmp/ip_gw_eth2";
+		num = 3;
+    } else if (argc > 2 && (0 == strncmp(argv[2], "eth3", strlen(argv[2])))) {
+        ip_offset = VEEPROMBAK_ETH3_IPADDR_OFFSET;
+        mask_offset = VEEPROMBAK_ETH3_IPMASK_OFFSET;
+        mask_offset = VEEPROMBAK_ETH3_IPMASK_OFFSET;
+        gate_offset = VEEPROMBAK_ETH3_IPGATE_OFFSET;
+        ip_size = VEEPROMBAK_ETH3_IPADDR_SIZE;
+        mask_size = VEEPROMBAK_ETH3_IPMASK_SIZE;
+        gate_size = VEEPROMBAK_ETH3_IPGATE_SIZE;
+        ip_path = "/tmp/ip_ip_eth3";
+        mask_path = "/tmp/ip_mask_eth3";
+        gate_path = "/tmp/ip_gw_eth3";
+		num = 3;
+    } else if (argc > 2 && (0 == strncmp(argv[2], "eth4", strlen(argv[2])))) {
+        ip_offset = VEEPROMBAK_ETH4_IPADDR_OFFSET;
+        mask_offset = VEEPROMBAK_ETH4_IPMASK_OFFSET;
+        mask_offset = VEEPROMBAK_ETH4_IPMASK_OFFSET;
+        gate_offset = VEEPROMBAK_ETH4_IPGATE_OFFSET;
+        ip_size = VEEPROMBAK_ETH4_IPADDR_SIZE;
+        mask_size = VEEPROMBAK_ETH4_IPMASK_SIZE;
+        gate_size = VEEPROMBAK_ETH4_IPGATE_SIZE;
+        ip_path = "/tmp/ip_ip_eth4";
+        mask_path = "/tmp/ip_mask_eth4";
+        gate_path = "/tmp/ip_gw_eth4";
+		num = 3;
+    } else if (argc > 2 && (0 == strncmp(argv[2], "eth5", strlen(argv[2])))) {
+        ip_offset = VEEPROMBAK_ETH5_IPADDR_OFFSET;
+        mask_offset = VEEPROMBAK_ETH5_IPMASK_OFFSET;
+        mask_offset = VEEPROMBAK_ETH5_IPMASK_OFFSET;
+        gate_offset = VEEPROMBAK_ETH5_IPGATE_OFFSET;
+        ip_size = VEEPROMBAK_ETH5_IPADDR_SIZE;
+        mask_size = VEEPROMBAK_ETH5_IPMASK_SIZE;
+        gate_size = VEEPROMBAK_ETH5_IPGATE_SIZE;
+        ip_path = "/tmp/ip_ip_eth5";
+        mask_path = "/tmp/ip_mask_eth5";
+        gate_path = "/tmp/ip_gw_eth5";
 		num = 3;
     } else {
         ip_offset = VEEPROMBAK_ETH0_IPADDR_OFFSET;

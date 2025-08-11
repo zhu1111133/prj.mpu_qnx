@@ -13,7 +13,9 @@
 
 #ifndef __HB_CAMERA_RECOV_H__
 #define __HB_CAMERA_RECOV_H__
-// #include <bits/pthreadtypes.h>
+#ifdef __linux__
+#include <bits/pthreadtypes.h>
+#endif
 #include <stdint.h>
 #include <sys/types.h>
 #include <semaphore.h>

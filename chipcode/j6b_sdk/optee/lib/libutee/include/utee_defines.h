@@ -65,15 +65,15 @@
 
 static inline uint32_t __tee_alg_get_class(uint32_t algo)
 {
-	if (algo == TEE_ALG_SM2_PKE)
+	if (algo == TEE_ALG_SM2_PKE || algo == TEE_ALG_SM2_PKE_HSM)
 		return TEE_OPERATION_ASYMMETRIC_CIPHER;
-	if (algo == TEE_ALG_SM2_KEP)
+	if (algo == TEE_ALG_SM2_KEP || algo == TEE_ALG_SM2_KEP_HSM)
 		return TEE_OPERATION_KEY_DERIVATION;
 	if (algo == TEE_ALG_RSASSA_PKCS1_V1_5)
 		return TEE_OPERATION_ASYMMETRIC_SIGNATURE;
 	if (algo == TEE_ALG_DES3_CMAC)
 		return TEE_OPERATION_MAC;
-	if (algo == TEE_ALG_SM4_XTS)
+	if (algo == TEE_ALG_SM4_XTS || (algo == TEE_ALG_SM4_XTS_HSM))
 		return TEE_OPERATION_CIPHER;
 
 	return (algo >> 28) & 0xF; /* Bits [31:28] */
@@ -85,16 +85,22 @@ static inline uint32_t __tee_alg_get_main_alg(uint32_t algo)
 {
 	switch (algo) {
 	case TEE_ALG_SM2_PKE:
+	case TEE_ALG_SM2_PKE_HSM:
 		return TEE_MAIN_ALGO_SM2_PKE;
 	case TEE_ALG_SM2_KEP:
+	case TEE_ALG_SM2_KEP_HSM:
 		return TEE_MAIN_ALGO_SM2_KEP;
 	case TEE_ALG_X25519:
+	case TEE_ALG_X25519_HSM:
 		return TEE_MAIN_ALGO_X25519;
 	case TEE_ALG_ED25519:
+	case TEE_ALG_ED25519_HSM:
 		return TEE_MAIN_ALGO_ED25519;
 	case TEE_ALG_X448:
+	case TEE_ALG_X448_HSM:
 		return TEE_MAIN_ALGO_X448;
 	case TEE_ALG_ED448:
+	case TEE_ALG_ED448_HSM:
 		return TEE_MAIN_ALGO_ED448;
 	default:
 		break;
@@ -118,7 +124,7 @@ static inline uint32_t __tee_alg_get_main_alg(uint32_t algo)
 
 static inline uint32_t __tee_alg_get_digest_hash(uint32_t algo)
 {
-	if (algo == TEE_ALG_SM2_DSA_SM3)
+	if (algo == TEE_ALG_SM2_DSA_SM3 || algo == TEE_ALG_SM2_DSA_SM3_HSM)
 		return __TEE_MAIN_HASH_SM3;
 
 	/* Bits [15:12] */
@@ -142,6 +148,23 @@ static inline uint32_t __tee_alg_get_key_type(uint32_t algo, bool with_priv)
 
 #define TEE_ALG_GET_KEY_TYPE(algo, with_private_key) \
 	__tee_alg_get_key_type(algo, with_private_key)
+
+static inline uint32_t __tee_alg_get_hsm_tag(uint32_t type)
+{
+	uint32_t tag = 0;
+	uint32_t hsm_alg_tag = 0;
+
+	tag = (type >> 25) & 0x7;
+	hsm_alg_tag = (TEE_ALG_HSM_TAG>>25);
+	
+	if(tag == hsm_alg_tag) {
+		return 1;
+	}
+
+	return 0;
+}
+
+#define TEE_ALG_GET_HSM_TAG(type) __tee_alg_get_hsm_tag(type)
 
 static inline uint32_t __tee_alg_hash_algo(uint32_t main_hash)
 {
@@ -207,25 +230,43 @@ static inline size_t __tee_alg_get_digest_size(uint32_t algo)
 	case TEE_ALG_DSA_SHA224:
 	case TEE_ALG_SHA3_224:
 	case TEE_ALG_HMAC_SHA3_224:
+	case TEE_ALG_SHA224_HSM:
+	case TEE_ALG_HMAC_SHA224_HSM:
+	case TEE_ALG_SHA3_224_HSM:
+	case TEE_ALG_HMAC_SHA3_224_HSM:	
 		return TEE_SHA224_HASH_SIZE;
 	case TEE_ALG_SHA256:
 	case TEE_ALG_HMAC_SHA256:
 	case TEE_ALG_DSA_SHA256:
 	case TEE_ALG_SHA3_256:
 	case TEE_ALG_HMAC_SHA3_256:
+	case TEE_ALG_SHA256_HSM:
+	case TEE_ALG_HMAC_SHA256_HSM:
+	case TEE_ALG_SHA3_256_HSM:
+	case TEE_ALG_HMAC_SHA3_256_HSM:
 		return TEE_SHA256_HASH_SIZE;
 	case TEE_ALG_SHA384:
 	case TEE_ALG_HMAC_SHA384:
 	case TEE_ALG_SHA3_384:
 	case TEE_ALG_HMAC_SHA3_384:
+	case TEE_ALG_SHA384_HSM:
+	case TEE_ALG_HMAC_SHA384_HSM:
+	case TEE_ALG_SHA3_384_HSM:
+	case TEE_ALG_HMAC_SHA3_384_HSM:
 		return TEE_SHA384_HASH_SIZE;
 	case TEE_ALG_SHA512:
 	case TEE_ALG_HMAC_SHA512:
 	case TEE_ALG_SHA3_512:
 	case TEE_ALG_HMAC_SHA3_512:
+	case TEE_ALG_SHA512_HSM:
+	case TEE_ALG_HMAC_SHA512_HSM:
+	case TEE_ALG_SHA3_512_HSM:
+	case TEE_ALG_HMAC_SHA3_512_HSM:
 		return TEE_SHA512_HASH_SIZE;
 	case TEE_ALG_SM3:
 	case TEE_ALG_HMAC_SM3:
+	case TEE_ALG_SM3_HSM:
+	case TEE_ALG_HMAC_SM3_HSM:
 		return TEE_SM3_HASH_SIZE;
 	case TEE_ALG_AES_CBC_MAC_NOPAD:
 	case TEE_ALG_AES_CBC_MAC_PKCS5:
@@ -233,6 +274,8 @@ static inline size_t __tee_alg_get_digest_size(uint32_t algo)
 	case TEE_ALG_AES_GMAC:
 	case TEE_ALG_SM4_CMAC:
 	case TEE_ALG_SM4_GMAC:
+	case TEE_ALG_AES_CMAC_HSM:
+	case TEE_ALG_SM4_CMAC_HSM:
 		return TEE_AES_BLOCK_SIZE;
 	case TEE_ALG_DES_CBC_MAC_NOPAD:
 	case TEE_ALG_DES_CBC_MAC_PKCS5:

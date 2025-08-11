@@ -6,7 +6,6 @@ import logging
 import subprocess
 from kconfiglib import Kconfig, Symbol, MENU
 
-
 def run_shell(cmdline):
     print(' '.join(cmdline))
     done_proc = subprocess.run(
@@ -30,6 +29,8 @@ def parse_config(node, menu_name, mod_d, conf_d):
                 mod_cfg_name = "HB_PKG_" + menu_name.upper()
             if mod_cfg_name == node.item.name:
                 for select in node.item.selects:
+                    if select[0].user_value is None:
+                        continue
                     dep_cfg_name = select[0].name
                     depends.append(
                         "_".join(dep_cfg_name.split('_')[2:]).lower())

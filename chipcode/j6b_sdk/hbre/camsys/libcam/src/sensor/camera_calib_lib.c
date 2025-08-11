@@ -517,12 +517,14 @@ static int32_t camera_calib_mem_relayout(calib_info_t *cal_if, camera_calib_t *p
 	cal_if->shm_fd = shm_open_handle(cal_if->handle, O_RDWR);
 	if (cal_if->shm_fd < 0) {
 		cam_err("sensor shm_open_handle error %d \n", cal_if->handle);
+		camera_sensor_idev_put_share_handle(cal_if, &share_info);
 		ret = cal_if->shm_fd;
 		return ret;
 	}
 	cal_if->share_buf_base = mmap(0, share_info.mem_size , PROT_READ | PROT_WRITE, MAP_SHARED, cal_if->shm_fd, 0);
 	if (cal_if->share_buf_base == NULL) {
 		cam_err("sensor mmap error %d\n");
+		camera_sensor_idev_put_share_handle(cal_if, &share_info);
 		close(cal_if->shm_fd);
 		ret = -HBN_STATUS_CAM_NOMEM;
 		return ret;
@@ -568,9 +570,7 @@ static int32_t camera_calib_mem_release(calib_info_t *cal_if)
 	ret = camera_sensor_idev_put_share_handle(cal_if, &share_info);
 	if (ret < 0) {
 		cam_err("sensor %d put share mem error %d\n", cal_if->port, ret);
-		return ret;
 	}
-
 	munmap(cal_if->share_buf_base, cal_if->shmem_size);
 	close(cal_if->shm_fd);
 
@@ -596,33 +596,40 @@ static int32_t camera_calib_mem_release(calib_info_t *cal_if)
  */
 static int32_t camera_calib_data_init(calib_info_t *cal_if)
 {
-	int32_t ret;
+	int32_t ret = RET_OK;
 	int32_t sindex;
 	char *sname;
-	camera_calib_t *pcalib = malloc(sizeof(camera_calib_t));
+	camera_calib_t *pcalib;
 
 	if (cal_if == NULL)
 		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
 	sindex = cal_if->port;
 	sname = cal_if->sensor_name;
 
-	ret = camera_calib_mem_relayout(cal_if, pcalib);
-	if (ret < 0) {
+	pcalib = malloc(sizeof(camera_calib_t));
+	if (pcalib == NULL) {
+		cam_err("sensor%d %s malloc pcalib error \n", sindex, sname);
 		return -HBN_STATUS_CAM_NOMEM;
 	}
-	ret = camera_sensor_idev_init(cal_if, pcalib);
 
+	ret = camera_calib_mem_relayout(cal_if, pcalib);
+	if (ret < 0) {
+		ret = -HBN_STATUS_CAM_NOMEM;
+		goto out;
+	}
+	ret = camera_sensor_idev_init(cal_if, pcalib);
 	if (ret < 0) {
 		cam_err("sensor%d %s init calib[%d] num %d tsize: %d error %d\n",
 			sindex, sname, pcalib->total_calib, cal_if->calib_total_size[0],
 			pcalib->mem_size[0], ret);
-		return ret;
 	}
 
 	camera_calib_mem_release(cal_if);
 	cam_info("sensor%d %s init calib[%d] num %d tsize: %d done\n",
 		sindex, sname, pcalib->total_calib, cal_if->calib_total_size[0],
 		pcalib->mem_size[0]);
+
+out:
 	free(pcalib);
 	return ret;
 }

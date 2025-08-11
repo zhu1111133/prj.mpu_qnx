@@ -288,7 +288,10 @@ static inline int32_t osal_timer_stop(osal_timer_t *timer)
 	timer->its.it_value.tv_nsec = 0;
 	timer->its.it_interval.tv_sec = 0;
 	timer->its.it_interval.tv_nsec = 0;
-	timer_settime(timer->timer, 0, &timer->its, NULL);
+	ret = timer_settime(timer->timer, 0, &timer->its, NULL);
+	if (ret == -1) {
+		ret = -errno;
+	}
 	timer->is_active = false;
 
 	osal_mutex_unlock(&timer->mlock);

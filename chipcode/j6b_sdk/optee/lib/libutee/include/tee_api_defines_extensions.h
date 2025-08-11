@@ -115,6 +115,71 @@
 #define TEE_ALG_ECIES_P384  					0x60000450                   
 #define TEE_ALG_ECIES_P521  					0x60000550               
 
+/* Algorithm Identifiers FOR HSM START */
+#define TEE_ALG_HSM_TAG                             (0x0E000000)
+#define TEE_ALG_AES_ECB_NOPAD_HSM                   (TEE_ALG_AES_ECB_NOPAD|TEE_ALG_HSM_TAG) //1
+#define TEE_ALG_AES_CBC_NOPAD_HSM                   (TEE_ALG_AES_CBC_NOPAD|TEE_ALG_HSM_TAG)
+#define TEE_ALG_AES_CFB_HSM                         (TEE_ALG_AES_CFB|TEE_ALG_HSM_TAG)
+#define TEE_ALG_AES_OFB_HSM                         (TEE_ALG_AES_OFB|TEE_ALG_HSM_TAG)
+#define TEE_ALG_AES_CTR_HSM                         (TEE_ALG_AES_CTR|TEE_ALG_HSM_TAG)
+#define TEE_ALG_AES_XTS_HSM                         (TEE_ALG_AES_XTS|TEE_ALG_HSM_TAG)
+#define TEE_ALG_SM4_ECB_NOPAD_HSM                   (TEE_ALG_SM4_ECB_NOPAD|TEE_ALG_HSM_TAG)
+#define TEE_ALG_SM4_CBC_NOPAD_HSM                   (TEE_ALG_SM4_CBC_NOPAD|TEE_ALG_HSM_TAG)
+#define TEE_ALG_SM4_CFB_HSM                         (TEE_ALG_SM4_CFB|TEE_ALG_HSM_TAG)
+#define TEE_ALG_SM4_OFB_HSM                         (TEE_ALG_SM4_OFB|TEE_ALG_HSM_TAG)
+#define TEE_ALG_SM4_CTR_HSM                         (TEE_ALG_SM4_CTR|TEE_ALG_HSM_TAG)
+#define TEE_ALG_SM4_XTS_HSM                         (TEE_ALG_SM4_XTS|TEE_ALG_HSM_TAG)//F
+#define TEE_ALG_SHA224_HSM                          (TEE_ALG_SHA224|TEE_ALG_HSM_TAG)//5
+#define TEE_ALG_SHA256_HSM                          (TEE_ALG_SHA256|TEE_ALG_HSM_TAG)
+#define TEE_ALG_SHA384_HSM                          (TEE_ALG_SHA384|TEE_ALG_HSM_TAG)
+#define TEE_ALG_SHA512_HSM                          (TEE_ALG_SHA512|TEE_ALG_HSM_TAG)
+#define TEE_ALG_SHA3_224_HSM                        (TEE_ALG_SHA3_224|TEE_ALG_HSM_TAG)
+#define TEE_ALG_SHA3_256_HSM                        (TEE_ALG_SHA3_256|TEE_ALG_HSM_TAG)
+#define TEE_ALG_SHA3_384_HSM                        (TEE_ALG_SHA3_384|TEE_ALG_HSM_TAG)
+#define TEE_ALG_SHA3_512_HSM                        (TEE_ALG_SHA3_512|TEE_ALG_HSM_TAG)
+#define TEE_ALG_SM3_HSM                             (TEE_ALG_SM3|TEE_ALG_HSM_TAG)
+#define TEE_ALG_HMAC_SHA224_HSM                     (TEE_ALG_HMAC_SHA224|TEE_ALG_HSM_TAG)//3
+#define TEE_ALG_HMAC_SHA256_HSM                     (TEE_ALG_HMAC_SHA256|TEE_ALG_HSM_TAG)
+#define TEE_ALG_HMAC_SHA384_HSM                     (TEE_ALG_HMAC_SHA384|TEE_ALG_HSM_TAG)
+#define TEE_ALG_HMAC_SHA512_HSM                     (TEE_ALG_HMAC_SHA512|TEE_ALG_HSM_TAG)
+#define TEE_ALG_HMAC_SHA3_224_HSM                   (TEE_ALG_HMAC_SHA3_224|TEE_ALG_HSM_TAG)
+#define TEE_ALG_HMAC_SHA3_256_HSM                   (TEE_ALG_HMAC_SHA3_256|TEE_ALG_HSM_TAG)
+#define TEE_ALG_HMAC_SHA3_384_HSM                   (TEE_ALG_HMAC_SHA3_384|TEE_ALG_HSM_TAG)
+#define TEE_ALG_HMAC_SHA3_512_HSM                   (TEE_ALG_HMAC_SHA3_512|TEE_ALG_HSM_TAG)
+#define TEE_ALG_HMAC_SM3_HSM                        (TEE_ALG_HMAC_SM3|TEE_ALG_HSM_TAG)
+#define TEE_ALG_AES_CMAC_HSM                        (TEE_ALG_AES_CMAC|TEE_ALG_HSM_TAG)
+#define TEE_ALG_SM4_CMAC_HSM                        (TEE_ALG_SM4_CMAC|TEE_ALG_HSM_TAG)
+#define TEE_ALG_AES_CCM_HSM                         (TEE_ALG_AES_CCM|TEE_ALG_HSM_TAG)//4
+#define TEE_ALG_AES_GCM_HSM                         (TEE_ALG_AES_GCM|TEE_ALG_HSM_TAG)
+#define TEE_ALG_SM4_CCM_HSM                         (TEE_ALG_SM4_CCM|TEE_ALG_HSM_TAG)
+#define TEE_ALG_SM4_GCM_HSM                         (TEE_ALG_SM4_GCM|TEE_ALG_HSM_TAG)
+#define TEE_ALG_RSASSA_PKCS1_V1_5_SHA256_HSM        (TEE_ALG_RSASSA_PKCS1_V1_5_SHA256|TEE_ALG_HSM_TAG) //7
+#define TEE_ALG_RSASSA_PKCS1_V1_5_SHA384_HSM        (TEE_ALG_RSASSA_PKCS1_V1_5_SHA384|TEE_ALG_HSM_TAG)
+#define TEE_ALG_RSASSA_PKCS1_V1_5_SHA512_HSM        (TEE_ALG_RSASSA_PKCS1_V1_5_SHA512|TEE_ALG_HSM_TAG)
+#define TEE_ALG_RSASSA_PKCS1_PSS_MGF1_SHA256_HSM    (TEE_ALG_RSASSA_PKCS1_PSS_MGF1_SHA256|TEE_ALG_HSM_TAG)
+#define TEE_ALG_RSASSA_PKCS1_PSS_MGF1_SHA384_HSM    (TEE_ALG_RSASSA_PKCS1_PSS_MGF1_SHA384|TEE_ALG_HSM_TAG)
+#define TEE_ALG_RSASSA_PKCS1_PSS_MGF1_SHA512_HSM    (TEE_ALG_RSASSA_PKCS1_PSS_MGF1_SHA512|TEE_ALG_HSM_TAG)
+#define TEE_ALG_RSAES_PKCS1_V1_5_HSM                (TEE_ALG_RSAES_PKCS1_V1_5|TEE_ALG_HSM_TAG) //6
+#define TEE_ALG_RSAES_PKCS1_OAEP_MGF1_SHA256_HSM    (TEE_ALG_RSAES_PKCS1_OAEP_MGF1_SHA256|TEE_ALG_HSM_TAG)
+#define TEE_ALG_RSAES_PKCS1_OAEP_MGF1_SHA384_HSM    (TEE_ALG_RSAES_PKCS1_OAEP_MGF1_SHA384|TEE_ALG_HSM_TAG)
+#define TEE_ALG_RSAES_PKCS1_OAEP_MGF1_SHA512_HSM    (TEE_ALG_RSAES_PKCS1_OAEP_MGF1_SHA512|TEE_ALG_HSM_TAG)
+#define TEE_ALG_ECDSA_P256_HSM                      (TEE_ALG_ECDSA_P256|TEE_ALG_HSM_TAG)
+#define TEE_ALG_ECDSA_P384_HSM                      (TEE_ALG_ECDSA_P384|TEE_ALG_HSM_TAG)
+#define TEE_ALG_ECDSA_P521_HSM                      (TEE_ALG_ECDSA_P521|TEE_ALG_HSM_TAG)
+#define TEE_ALG_SM2_PKE_HSM                         (TEE_ALG_SM2_PKE|TEE_ALG_HSM_TAG)
+#define TEE_ALG_SM2_DSA_SM3_HSM                     (TEE_ALG_SM2_DSA_SM3|TEE_ALG_HSM_TAG)
+#define TEE_ALG_ED25519_HSM                         (TEE_ALG_ED25519|TEE_ALG_HSM_TAG)
+#define TEE_ALG_ED448_HSM                           (TEE_ALG_ED448|TEE_ALG_HSM_TAG)
+
+#define TEE_ALG_ECDH_P256_HSM                       (TEE_ALG_ECDH_P256|TEE_ALG_HSM_TAG)
+#define TEE_ALG_ECDH_P384_HSM                       (TEE_ALG_ECDH_P384|TEE_ALG_HSM_TAG)
+#define TEE_ALG_ECDH_P521_HSM                       (TEE_ALG_ECDH_P521|TEE_ALG_HSM_TAG)
+#define TEE_ALG_SM2_KEP_HSM                         (TEE_ALG_SM2_KEP|TEE_ALG_HSM_TAG)
+#define TEE_ALG_X25519_HSM                          (TEE_ALG_X25519|TEE_ALG_HSM_TAG)
+#define TEE_ALG_X448_HSM                            (TEE_ALG_X448|TEE_ALG_HSM_TAG)
+
+/* Algorithm Identifiers FOR HSM END */
+
 #define TEE_TYPE_SM9_DSA_PUBLIC_KEY         0xA000004a
 #define TEE_TYPE_SM9_DSA_KEYPAIR            0xA100004a
 #define TEE_TYPE_SM9_KEP_PUBLIC_KEY         0xA000004b
@@ -145,8 +210,7 @@
 #define TEE_ATTR_X448_KEYID        			0xF0001052
 
 #define TEE_ATTR_HSM_CRYPTO             	0xF0001000
-
-
+#define TEE_ATTR_OPTEE_KEYID             	0xF0001001
 /*
  * Implementation-specific object storage constants
  */

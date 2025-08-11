@@ -810,8 +810,10 @@ static init_fnc_t init_sequence_r[] = {
 	mac_read_from_eeprom,
 #endif
 	INIT_FUNC_WATCHDOG_RESET
-#ifdef CONFIG_CMD_NET
+#ifdef CONFIG_CMD_NET 
+#if defined(CONFIG_HOBOT_J6E) || defined(CONFIG_HOBOT_J6P)
 	eth_phy_init,
+#endif
 #endif
 #if defined(CONFIG_PCI_INIT_R) && !defined(CONFIG_SYS_EARLY_PCI_INIT)
 	/*

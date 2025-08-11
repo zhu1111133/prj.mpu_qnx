@@ -1,0 +1,10 @@
+.. _section-lite-introduction:
+
+MCU Lite Image Description
+============================================================
+
+J6B MCU Lite image based on ETAS RTA-OS, which runs on J6X MCU soc as lightweight as possible.
+
+The Lite image is a reference example project provided by Horizon, which offers a most basic project (only ensuring normal power-up and startup of the MCU and Main domain) to accelerate customer development speed.
+
+The Lite image compliles with J6B_LITE_IMAGE macro, and this will disable all other BSW code related macros, only compile necessary code.

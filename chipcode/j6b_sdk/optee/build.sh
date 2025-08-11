@@ -10,12 +10,13 @@ set -e
 OPTEE_PLATFORM=hobot
 OPTEE_FLAVOR=${HR_TARGET_PROJECT}
 TA_DEVKIT_TARGET_DIR=""
+TEE_CRYPTO_ENABLE=true
 
 export CUR_DEVKIT_DIR=$PWD/external/hobot_tee_devkit
 export DEPLOY_OPTEE_DIR=${TARGET_DEPLOY_DIR}/optee/${HR_TARGET_MODE}
 
 if [ x"${USE_MINI_HSM}" != "xtrue" ]; then
-	all_ta=("aead" "akcipher" "hb_secure_save" "hb_secure_storage" "kpp" "md" "skcipher")
+	all_ta=("aead" "akcipher" "hb_secure_save" "hb_secure_storage" "kpp" "md" "skcipher" "pkcs11")
 else
 	all_ta=("hb_secure_storage")
 fi
@@ -29,7 +30,7 @@ function build
 	make -j${N} CROSS_COMPILE_ta_arm64=${CROSS_COMPILE} \
 		PLATFORM=${OPTEE_PLATFORM} \
 		PLATFORM_FLAVOR=${OPTEE_FLAVOR} \
-		ARCH=arm USE_MINI_HSM=${USE_MINI_HSM}\
+		ARCH=arm USE_MINI_HSM=${USE_MINI_HSM} TEE_CRYPTO_ENABLE=${TEE_CRYPTO_ENABLE} \
 		O=${OUT_DIR} DEBUG=0 || {
 			echo "make ${OPTEE_PLATFORM}-${OPTEE_FLAVOR} failed"
 			exit 1
@@ -40,7 +41,7 @@ function build
 		make -j${N} CROSS_COMPILE_ta_arm64=${CROSS_COMPILE} \
 		PLATFORM=${OPTEE_PLATFORM} \
 		PLATFORM_FLAVOR=${OPTEE_FLAVOR} \
-		ARCH=arm USE_MINI_HSM=${USE_MINI_HSM}\
+		ARCH=arm USE_MINI_HSM=${USE_MINI_HSM} TEE_CRYPTO_ENABLE=${TEE_CRYPTO_ENABLE} \
 		O=${OUT_DIR} DEBUG=1 || {
 			echo "make ${OPTEE_PLATFORM}-${OPTEE_FLAVOR} failed"
 			exit 1

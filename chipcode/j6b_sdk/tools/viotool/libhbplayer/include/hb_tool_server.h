@@ -36,6 +36,8 @@ enum YUV_TYEP {
 	YUV444 = 3,
 	YUVI420 = 4,
 	RGB888 = 5,
+	YUV_NV12_Y_10BIT,
+	YUV_NV12_Y_12BIT,
 };
 
 enum VIDEO_TYPE {
@@ -216,8 +218,8 @@ typedef struct _awb_stats_info_s {
 	hb_tool_mesh_rgbg_weight_t weight;
 	hb_tool_zone_attr_t zone;
 	uint16_t wb_info[4];
-	uint32_t rgain;
-	uint32_t bgain;
+	uint32_t avg_rg;
+	uint32_t avg_bg;
 } awb_stats_info;
 
 typedef struct _ae_1024bin_stats_info_s {

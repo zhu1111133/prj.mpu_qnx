@@ -267,9 +267,10 @@ TEE_Result crypto_skcipher_init(struct skcipher_ctx *ctx, uint32_t algo, TEE_Ope
 		return res;
 	}
 
+	algo = ctx->algo|TEE_ALG_HSM_TAG;
 	/* Allocate operation */
 	res = TEE_AllocateOperation(&ctx->op_handle,
-				    ctx->algo,
+				    algo,
 				    ctx->mode,
 				    ctx->obj_key_size);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01

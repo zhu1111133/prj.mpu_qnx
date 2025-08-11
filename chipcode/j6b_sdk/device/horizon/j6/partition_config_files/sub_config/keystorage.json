@@ -7,6 +7,7 @@
 		"ota_is_update": false,
 		"ota_update_mode": "image",
 		"part_type": "PERMANENT",
-		"size": "512k"
+		"no_img": true,
+		"size": "32k"
 	}
 }

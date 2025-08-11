@@ -24,10 +24,15 @@
 #define COMBOPHY_DPHY           (0x0)
 #define COMBOPHY_CPHY           (0x1)
 
+#define CPHY_LP0_ITIMINRX_FILTER_WIDTH_DEFAULT	3	/* the default reg value of cphy LP_0_ITMINRX_REG */
+
 enum cfg_clk_freq_e {
 	CFG_CLK_19_2_MHZ, /* 19.2MHz*/
 	CFG_CLK_20_0_MHZ, /* 20.0MHz*/
 	CFG_CLK_24_0_MHZ, /* 24.0MHz*/
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	CFG_CLK_25_0_MHZ, /* 25.0MHz*/
+#endif
 	CFG_CLK_26_0_MHZ, /* 26.0MHz*/
 	CFG_CLK_27_0_MHZ, /* 27.0MHz*/
 	CFG_CLK_38_4_MHZ, /* 38.4MHz*/

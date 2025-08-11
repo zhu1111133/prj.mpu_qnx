@@ -37,11 +37,12 @@ CFG_CRYPTO_DRIVER_DEBUG ?= 1
 CFG_HWRNG_PTA ?= y
 CFG_HWRNG_QUALITY ?= 1024
 CFG_CRYPTO_HSM_TRNG ?= y
+CFG_OPTEELOG ?= y
 
 $(call force,CFG_RPMB_FS,y)
 $(call force,CFG_RPMB_WRITE_KEY,y)
-$(call force,CFG_CRYPTOLIB_NAME,mbedtls)
-$(call force,CFG_CRYPTOLIB_DIR,lib/libmbedtls)
+#$(call force,CFG_CRYPTOLIB_NAME,mbedtls)
+#$(call force,CFG_CRYPTOLIB_DIR,lib/libmbedtls)
 # $(call force,CFG_RPMB_TESTKEY,y)
 $(call force,CFG_REE_FS_ALLOW_RESET,y)
 
@@ -52,21 +53,27 @@ endif
 ifeq ($(USE_MINI_HSM), true)
 $(call force, CFG_USE_MINI_HSM, y)
 $(call force,CFG_HOBOT,n)
+$(call force,CFG_HB_MINILIFECYCLE,y)
 CFG_HSM_CRYPTO_DRIVER ?= n
 else
 $(call force,CFG_HOBOT,y)
 CFG_HSM_CRYPTO_DRIVER ?= y
+$(call force,CFG_HB_MINILIFECYCLE,n)
+endif
+
+ifeq ($(TEE_CRYPTO_ENABLE), true)
+$(call force, CFG_TEE_CRYPTO_ENABLE, y)
 endif
 
 CFG_CORE_HEAP_SIZE ?= 0x200000	#2MB
 
 ifeq ($(PLATFORM_FLAVOR),j6p)
 
-CFG_TEE_CORE_NB_CORE = 14
+CFG_TEE_CORE_NB_CORE = 18
 CFG_TEE_RAM_VA_SIZE := 0x600000                #6MB
 #0x1002000000, 0x8000000
 CFG_TZDRAM_START ?= 0xA2000000
-CFG_TZDRAM_SIZE  ?= 0x03E00000
+CFG_TZDRAM_SIZE  ?= 0x03DF8000
 # SHM chosen arbitrary, in a way that it does not interfere
 # with initial location of linux kernel, dtb and initrd.
 CFG_SHMEM_START ?= 0xA5E00000
@@ -86,7 +93,28 @@ CFG_TEE_CORE_NB_CORE = 6
 CFG_TEE_RAM_VA_SIZE := 0x600000		#6MB
 
 CFG_TZDRAM_START ?= 0xA2000000
-CFG_TZDRAM_SIZE  ?= 0x03E00000		#62M
+CFG_TZDRAM_SIZE  ?= 0x03DF8000		#62M-32k
+
+# SHM chosen arbitrary, in a way that it does not interfere
+# with initial location of linux kernel, dtb and initrd.
+CFG_SHMEM_START ?= 0xA5E00000
+CFG_SHMEM_SIZE  ?= 0x04000000		#64M
+
+#0xA4000000, 0x100000
+CFG_IPCDRAM_START ?= 0xA9E00000
+CFG_IPCDRAM_SIZE  ?= 0x200000		#2MB
+CFG_IPC_MCUSRAM_START ?= 0xCDF9000  #no use
+CFG_IPC_MCUSRAM_SIZE  ?= 0x5000  #no use
+
+endif
+
+ifeq ($(PLATFORM_FLAVOR),j6b)
+CFG_TEE_CORE_NB_CORE = 6
+
+CFG_TEE_RAM_VA_SIZE := 0x600000		#6MB
+
+CFG_TZDRAM_START ?= 0xA2000000
+CFG_TZDRAM_SIZE  ?= 0x03DF8000		#62M-32k
 
 # SHM chosen arbitrary, in a way that it does not interfere
 # with initial location of linux kernel, dtb and initrd.

@@ -713,9 +713,10 @@ TEE_Result crypto_kpp_init(struct kpp_ctx *ctx, uint32_t algo,
 	ctx->algo = algo;
 	ctx->mode = (uint32_t)TEE_MODE_DERIVE;
 
+	algo = ctx->algo|TEE_ALG_HSM_TAG;
 	/* Allocate operation */
 	res = TEE_AllocateOperation(&ctx->op_handle,
-				    ctx->algo,
+				    algo,
 				    ctx->mode,
 				    ctx->obj_key_size);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
@@ -1100,8 +1101,8 @@ TEE_Result crypto_kpp_derive(struct kpp_ctx *ctx, uint8_t *peer_key, uint32_t pe
 	if (ctx->optee_soft_lib_flag == 0U) {
 		TEE_InitValueAttribute(&attr[count], TEE_ATTR_HSM_CRYPTO, 1, 0);
 		count++;
-	}
-
+	} 
+	
 	if (TEE_ALG_GET_MAIN_ALG(ctx->algo) == (uint32_t)TEE_MAIN_ALGO_ECDH) {
 		res = ecdh_set_derive_attribute(ctx, attr, &count);
 	}
@@ -1120,6 +1121,10 @@ TEE_Result crypto_kpp_derive(struct kpp_ctx *ctx, uint8_t *peer_key, uint32_t pe
 		EMSG("kpp set attribute failed with code 0x%x", res);
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err;
+	}
+	if (ctx->optee_soft_lib_flag != 0U) {
+		TEE_InitValueAttribute(&attr[count], TEE_ATTR_OPTEE_KEYID, 1, 0);
+		count++;
 	}
 
 	TEE_DeriveKey(ctx->op_handle, attr, count, ctx->derived_key_handle);

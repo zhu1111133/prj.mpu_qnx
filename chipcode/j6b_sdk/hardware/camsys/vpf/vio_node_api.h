@@ -61,6 +61,10 @@
 
 #define OTF_MODE 2u
 
+#define INVALID_FRAME_ID 0xffffffffu
+
+#define SELF_CHECK_TIMEOUT 100u
+
 #define vio_e_barrier_irqs(this, flag)	osal_spin_lock_irqsave(&(this)->slock, &(flag))
 #define vio_x_barrier_irqr(this, flag)	osal_spin_unlock_irqrestore(&(this)->slock, &(flag))
 
@@ -146,6 +150,8 @@ struct vio_stl_ops {
 struct vio_stl {
 	osal_atomic_t stl_enable;
 	u32 polling_value;
+	osal_complete_t self_comp;
+	u16 self_err_code;
 	struct vio_stl_ops stl_ops;
 };
 
@@ -156,6 +162,56 @@ struct vio_stl {
 #endif /*BIT*/
 
 
+typedef enum VIO_MODULE_TYPE {
+	HB_VIN_MODULE,
+	HB_ISP_MODULE,
+	HB_PYM_MODULE,
+	HB_MODULE_MAX
+} VIO_MODULE_TYPE_E;
+
+typedef enum VIO_EVENT_TYPE {
+	HB_INFO_FRAME_START = 1u << 0u,
+	HB_INFO_FRAME_DONE = 1u << 1u,
+	HB_INFO_FRAME_DROP = 1u << 2u,
+	HB_INFO_EVENT_ALL = 0xFFFFFFFF,
+} VIO_EVENT_TYPE_E;
+
+typedef struct vnode_event_fliter_s {
+	uint32_t flow_id;
+	uint32_t event_fliter;
+} vnode_event_fliter_t;
+
+struct vio_event {
+	uint32_t pipe_id;//通路编号
+	VIO_MODULE_TYPE_E module_type; //模块类型
+	VIO_EVENT_TYPE_E event_type; //事件类型
+	uint32_t hw_frame_id; //硬件帧号，记录SOC收到的帧数；
+	uint32_t sw_frame_id; //软件帧号，通路中通用帧号，除基于时间戳跳帧场景外，都等于硬件帧号
+	uint64_t hw_timestamps; //第一个pixel到SOC侧记录的RTC时间戳 （us）
+	uint64_t fs_timestamps; //帧处理开始的时间（us）
+	uint64_t fe_timestamps; //帧处理结束的时间（us）
+	uint64_t event_timestamps; //事件触发的时间（us）
+	uint32_t event_cnt; //事件触发的次数；
+	uint32_t reserved[8];
+};
+
+typedef enum VIO_INFO_S {
+	FPS_INFO,
+	WORK_STATUS,
+	MAX_INFO_ID,
+} VIO_INFO_E;
+
+#define VEVENT_FS 0u
+#define VEVENT_FE 1u
+#define VEVENT_FDROP 2u
+#define VEVENT_TYPE_NUM 3u
+struct vio_event_mgr {
+	u8 event_en;
+	u32 event_type;
+	u32 cb_ctx_id;
+	osal_waitqueue_t event_queue;
+	struct vio_event vevent[VEVENT_TYPE_NUM];
+};
 /**
  * @struct vpf_device
  * @brief Define the descriptor of vpf device used to register device nodes.
@@ -196,6 +252,7 @@ struct vio_video_ctx {
 	u32 ctx_index;
 	u32 flow_id;
 	u32 ctx_id;
+	u32 event_fliter;
 	struct vpf_device *vdevice;
 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],  ## violation reason SYSSW_V_5.7_01
 	void *file;// only for isp;
@@ -315,6 +372,8 @@ struct vio_node {
 	void (*enable_input)(struct vio_node *vnode);
 	s32 (*allow_bind)(struct vio_subdev *vdev, struct vio_subdev *remote_vdev,
 			enum vio_bind_type bind_type);
+
+	struct vio_event_mgr vevent_mgr;
 };
 
 /**
@@ -381,5 +440,8 @@ s32 vio_debug_ctrl(struct vio_video_ctx *vctx, u32 cmd, unsigned long arg);
 
 s32 vio_notify_recovery(struct vio_node *vnode, enum vio_err_type event);
 void vio_recovery_done(struct vio_node *vnode);
+void vio_selfcheck_init(struct vio_stl *vstl, u16 error_code);
+s32 vio_selfcheck_wait(struct vio_stl *vstl, u16 error_code);
+void vio_selfcheck_complete(struct vio_stl *vstl, u16 error_code);
 
 #endif

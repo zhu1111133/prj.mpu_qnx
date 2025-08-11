@@ -26,7 +26,7 @@ extern "C" {
 /*-----------------------------------Macros-----------------------------------*/
 /******************************************************************************/
 #define IPCFHAL_CHANNEL_PACKAGE_SIZE_MIN (0u)/**< min package size*/
-#define IPCFHAL_CHANNEL_ID_UNUSED (1u)/**< unused channel id*/
+#define IPCFHAL_CHANNEL_ID_UNUSED (1)/**< unused channel id*/
 /******************************************************************************/
 /*--------------------------------Enumerations--------------------------------*/
 /******************************************************************************/
@@ -384,6 +384,26 @@ int32_t HorizonHal_IPCF_Recv(uint8_t *data, uint32_t length, int32_t timeout,
  * @design
  */
 int32_t HorizonHal_IPCF_Deinit(IPCFHAL_Channel *channel);
+
+/**
+ * @NO{S17E09C01I}
+ * @ASIL{B}
+ * @brief ipcfhal request a channel for acore2vdsp
+ *
+ * @param[in] dsp_id: dsp id, range:[0,1].
+ * @param[out] channel: requested channel handle.
+ *
+ * @retval "=0": success
+ * @retval "<0": failure
+ *
+ * @compatibility HW: J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hb_ipcfhal_request_channel_tovdsp(int32_t dsp_id, ipcfhal_chan_t *channel);
 
 #ifdef __cplusplus
 }

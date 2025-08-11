@@ -50,7 +50,7 @@ const media_codec_descriptor_t *hb_mm_mc_get_descriptor(media_codec_id_t codec_i
 		return NULL;
 	}
 
-	return mc_desc_get_desc(codec_id);
+	return mc_desc_get_desc(MCTaskGetCodecTypeBase(codec_id));
 }
 
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
@@ -82,6 +82,10 @@ hb_s32 hb_mm_mc_get_default_context(media_codec_id_t codec_id, hb_bool encoder,
 
 	switch (codec_id) {
 	case MEDIA_CODEC_ID_H264:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H264_HW1:
+	case MEDIA_CODEC_ID_H264_HW2:
+#endif
 		if (encoder != FALSE) {
 			mc_video_get_default_h264enc_params(&context->video_enc_params);
 		} else {
@@ -89,6 +93,10 @@ hb_s32 hb_mm_mc_get_default_context(media_codec_id_t codec_id, hb_bool encoder,
 		}
 		break;
 	case MEDIA_CODEC_ID_H265:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_H265_HW1:
+	case MEDIA_CODEC_ID_H265_HW2:
+#endif
 		if (encoder != FALSE) {
 			mc_video_get_default_h265enc_params(&context->video_enc_params);
 		} else {
@@ -96,6 +104,10 @@ hb_s32 hb_mm_mc_get_default_context(media_codec_id_t codec_id, hb_bool encoder,
 		}
 		break;
 	case MEDIA_CODEC_ID_MJPEG:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_MJPEG_HW1:
+	case MEDIA_CODEC_ID_MJPEG_HW2:
+#endif
 		if (encoder != FALSE) {
 			mc_video_get_default_mjpegenc_params(&context->video_enc_params);
 		} else {
@@ -103,6 +115,10 @@ hb_s32 hb_mm_mc_get_default_context(media_codec_id_t codec_id, hb_bool encoder,
 		}
 		break;
 	case MEDIA_CODEC_ID_JPEG:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	case MEDIA_CODEC_ID_JPEG_HW1:
+	case MEDIA_CODEC_ID_JPEG_HW2:
+#endif
 		if (encoder != FALSE) {
 			mc_video_get_default_jpegenc_params(&context->video_enc_params);
 		} else {
@@ -181,8 +197,8 @@ hb_s32 hb_mm_mc_initialize(media_codec_context_t * context)
 				if (ret == 0) {
 					ret = MCAppAddTaskLocked(task);
 					if (ret == 0) {
-						VLOG(INFO, "%s%02d <%s:%d> Success to initialize the media codec(task=%p, instance id=%d).\n",
-							FILE_TAG, task->instIdx, __FUNCTION__, __LINE__, task, task->instIdx);
+						VLOG(INFO, "%s[core%02d]%02d <%s:%d> Success to initialize the media codec task.\n",
+							FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 						context->instance_index = task->instIdx;
 					} else {
 						VLOG(ERR, "%s <%s:%d> Fail to add codec task.(%s)\n",
@@ -340,8 +356,8 @@ hb_s32 hb_mm_mc_configure(media_codec_context_t * context)
 	if (queryErr == MC_TASK_EXIST) {
 		ret = MCTaskConfigureLocked(task, context);
 		if (ret == 0) {
-			VLOG(INFO, "%s%02d <%s:%d> Success to configure codec task.\n",
-				FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+			VLOG(INFO, "%s[core%02d]%02d <%s:%d> Success to configure codec task.\n",
+				FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		} else {
 			VLOG(ERR, "%s <%s:%d> Fail to configure codec task.(%s)\n",
 				FILE_TAG, __FUNCTION__, __LINE__, hb_mm_err2str(ret)); /* PRQA S 3469 */
@@ -374,8 +390,8 @@ hb_s32 hb_mm_mc_start(media_codec_context_t * context,
 	if (queryErr == MC_TASK_EXIST) {
 		ret = MCTaskStartLocked(task, info);
 		if (ret == 0) {
-			VLOG(INFO, "%s%02d <%s:%d> Success to start codec task.\n",
-				FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+			VLOG(INFO, "%s[core%02d]%02d <%s:%d> Success to start codec task.\n",
+				FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 			ret = codec_vpf_task_start(context, task);
 			if (ret != 0) {
 				VLOG(ERR, "%s <%s:%d> vpf_task_start failed.(%s)\n",
@@ -418,8 +434,8 @@ hb_s32 hb_mm_mc_stop(media_codec_context_t * context)
 
 		ret = MCTaskStopLocked(task);
 		if (ret == 0) {
-			VLOG(INFO, "%s%02d <%s:%d> Success to stop task.\n",
-				FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+			VLOG(INFO, "%s[core%02d]%02d <%s:%d> Success to stop codec task.\n",
+				FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		} else {
 			VLOG(ERR, "%s <%s:%d> Fail to stop task.(%s)\n",
 				FILE_TAG, __FUNCTION__, __LINE__, hb_mm_err2str(ret)); /* PRQA S 3469 */
@@ -452,8 +468,8 @@ hb_s32 hb_mm_mc_pause(media_codec_context_t * context)
 	if (queryErr == MC_TASK_EXIST) {
 		ret = MCTaskPauseLocked(task);
 		if (ret == 0) {
-			VLOG(INFO, "%s%02d <%s:%d> Success to pause task.\n",
-				FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+			VLOG(INFO, "%s[core%02d]%02d <%s:%d> Success to pause task.\n",
+				FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		} else {
 			VLOG(ERR, "%s <%s:%d> Fail to pause task.(%s)\n",
 				FILE_TAG, __FUNCTION__, __LINE__, hb_mm_err2str(ret)); /* PRQA S 3469 */
@@ -486,8 +502,8 @@ hb_s32 hb_mm_mc_flush(media_codec_context_t * context)
 	if (queryErr == MC_TASK_EXIST) {
 		ret = MCTaskFlushLocked(task);
 		if (ret == 0) {
-			VLOG(INFO, "%s%02d <%s:%d> Success to flush task.\n",
-				FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+			VLOG(INFO, "%s[core%02d]%02d <%s:%d> Success to flush task.\n",
+				FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 		} else {
 			VLOG(ERR, "%s <%s:%d> Fail to flush task.(%s)\n",
 				FILE_TAG, __FUNCTION__, __LINE__, hb_mm_err2str(ret)); /* PRQA S 3469 */
@@ -521,8 +537,8 @@ hb_s32 hb_mm_mc_release(media_codec_context_t * context)
 		if (ret == 0) {
 			ret = MCAppDeleteTaskLocked(task);
 			if (ret == 0) {
-				VLOG(INFO, "%s%02d <%s:%d> Success to delete task.\n",
-					FILE_TAG, task->instIdx, __FUNCTION__, __LINE__);
+				VLOG(INFO, "%s[core%02d]%02d <%s:%d> Success to delete task.\n",
+					FILE_TAG, task->coreIdx, task->instIdx, __FUNCTION__, __LINE__);
 			} else {
 				VLOG(ERR, "%s <%s:%d> Fail to delete task.(%s)\n",
 					FILE_TAG, __FUNCTION__, __LINE__, hb_mm_err2str(ret)); /* PRQA S 3469 */
@@ -759,7 +775,7 @@ hb_s32 hb_mm_mc_get_longterm_ref_mode(media_codec_context_t * context,
 		ret = MCTaskGetConfig(task, context, ENC_CONFIG_LONGTERM_REF, (void *)params);
 	} else if ((queryErr != MC_TASK_INVALID_PARAMS) &&
 		(queryErr != MC_TASK_WRONG_INST_IDX)) {
-		if ((MCTaskGetAppType(context->codec_id) == MC_APP_VIDEO) &&
+		if ((MCTaskGetAppTypeBase(context->codec_id) == MC_APP_VIDEO) &&
 			(context->encoder != FALSE)) {
 			mc_video_get_default_longtermRef_params(params);
 			ret = 0;
@@ -834,8 +850,8 @@ hb_s32 hb_mm_mc_get_intra_refresh_config(media_codec_context_t * context,
 		ret = MCTaskGetConfig(task, context, ENC_CONFIG_INTRA_REFRESH, (void *)params);
 	} else if ((queryErr != MC_TASK_INVALID_PARAMS) &&
 		(queryErr != MC_TASK_WRONG_INST_IDX)) {
-		if (((MCTaskGetAppType(context->codec_id) == MC_APP_VIDEO) &&
-			(context->encoder != FALSE))) {
+		if ((MCTaskGetAppTypeBase(context->codec_id) == MC_APP_VIDEO) &&
+			(context->encoder != FALSE)) {
 			mc_video_get_default_intraRefresh_params(params, context->codec_id);
 			ret = 0;
 		} else {
@@ -910,7 +926,7 @@ hb_s32 hb_mm_mc_get_rate_control_config(media_codec_context_t * context,
 		ret = MCTaskGetConfig(task, context, ENC_CONFIG_RATE_CONTROL, (void *)params);
 	} else if ((queryErr != MC_TASK_INVALID_PARAMS) &&
 		(queryErr != MC_TASK_WRONG_INST_IDX)) {
-		appType = MCTaskGetAppType(context->codec_id);
+		appType = MCTaskGetAppTypeBase(context->codec_id);
 		if ((context->encoder != FALSE) &&
 			((appType == MC_APP_VIDEO) || (appType == MC_APP_JPEG))) {
 			ret = mc_video_get_default_rate_control_params(params);
@@ -986,7 +1002,7 @@ hb_s32 hb_mm_mc_get_max_bit_rate_config(media_codec_context_t *context,
 		ret = MCTaskGetConfig(task, context, ENC_CONFIG_TRANS_BITRATE, (void *)params);
 	} else if ((queryErr != MC_TASK_INVALID_PARAMS) &&
 		(queryErr != MC_TASK_WRONG_INST_IDX)) {
-		if ((MCTaskGetAppType(context->codec_id) == MC_APP_VIDEO) &&
+		if ((MCTaskGetAppTypeBase(context->codec_id) == MC_APP_VIDEO) &&
 			(context->encoder != FALSE)) {
 			mc_video_get_default_transrate_params(params);
 		} else {
@@ -1057,7 +1073,7 @@ hb_s32 hb_mm_mc_get_deblk_filter_config(media_codec_context_t * context,
 		ret = MCTaskGetConfig(task, context, ENC_CONFIG_DEBLK_FILTER, (void *)params);
 	} else if ((queryErr != MC_TASK_INVALID_PARAMS) &&
 		(queryErr != MC_TASK_WRONG_INST_IDX)) {
-		if ((MCTaskGetAppType(context->codec_id) == MC_APP_VIDEO) &&
+		if ((MCTaskGetAppTypeBase(context->codec_id) == MC_APP_VIDEO) &&
 			(context->encoder != FALSE)) {
 			mc_video_get_default_deblkFilter_params(params, context->codec_id);
 			ret = 0;
@@ -1132,7 +1148,7 @@ hb_s32 hb_mm_mc_get_sao_config(media_codec_context_t * context,
 		ret = MCTaskGetConfig(task, context, ENC_CONFIG_SAO, (void *)params);
 	} else if ((queryErr != MC_TASK_INVALID_PARAMS) &&
 		(queryErr != MC_TASK_WRONG_INST_IDX)) {
-		if ((context->codec_id == MEDIA_CODEC_ID_H265)
+		if ((MCTaskGetCodecTypeBase(context->codec_id) == MEDIA_CODEC_ID_H265)
 			&& (context->encoder != FALSE)) {
 			mc_video_get_default_sao_params(params);
 			ret = 0;
@@ -1208,7 +1224,7 @@ hb_s32 hb_mm_mc_get_entropy_config(media_codec_context_t * context,
 		ret = MCTaskGetConfig(task, context, ENC_CONFIG_ENTROPY, (void *)params);
 	} else if ((queryErr != MC_TASK_INVALID_PARAMS) &&
 		(queryErr != MC_TASK_WRONG_INST_IDX)) {
-		if ((context->codec_id == MEDIA_CODEC_ID_H264) &&
+		if ((MCTaskGetCodecTypeBase(context->codec_id) == MEDIA_CODEC_ID_H264) &&
 			(context->encoder != FALSE)) {
 			mc_video_get_default_entropy_params(params);
 			ret = 0;
@@ -1286,7 +1302,7 @@ hb_s32 hb_mm_mc_get_vui_timing_config(media_codec_context_t * context,
 	} else if ((queryErr != MC_TASK_INVALID_PARAMS) &&
 		(queryErr != MC_TASK_WRONG_INST_IDX)) {
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
-		if ((MCTaskGetAppType(context->codec_id) == MC_APP_VIDEO) &&
+		if ((MCTaskGetAppTypeBase(context->codec_id) == MC_APP_VIDEO) &&
 			(context->encoder != FALSE)) {
 			frameRate = mc_video_get_enc_frame_rate(context);
 			if (frameRate != 0U) {
@@ -1371,7 +1387,7 @@ hb_s32 hb_mm_mc_get_vui_config(media_codec_context_t * context,
 	} else if ((queryErr != MC_TASK_INVALID_PARAMS) &&
 		(queryErr != MC_TASK_WRONG_INST_IDX)) {
 		ret = HB_MEDIA_ERR_OPERATION_NOT_ALLOWED;
-		if ((MCTaskGetAppType(context->codec_id) == MC_APP_VIDEO) &&
+		if ((MCTaskGetAppTypeBase(context->codec_id) == MC_APP_VIDEO) &&
 			(context->encoder != FALSE)) {
 			frameRate = mc_video_get_enc_frame_rate(context);
 			if (frameRate != 0U) {
@@ -1437,7 +1453,6 @@ hb_s32 hb_mm_mc_get_slice_config(media_codec_context_t * context,
 		mc_video_slice_params_t * params)
 {
 	hb_s32 ret;
-	MCAppType appType;
 	MCTaskContext *task = NULL;
 	MCTaskQueryError queryErr;
 
@@ -1456,9 +1471,9 @@ hb_s32 hb_mm_mc_get_slice_config(media_codec_context_t * context,
 		ret = MCTaskGetConfig(task, context, ENC_CONFIG_SLICE, (void *)params);
 	} else if ((queryErr != MC_TASK_INVALID_PARAMS) &&
 		(queryErr != MC_TASK_WRONG_INST_IDX)) {
-		appType = MCTaskGetAppType(context->codec_id);
 		if ((context->encoder != FALSE) &&
-			((appType == MC_APP_VIDEO) || (appType == MC_APP_JPEG))) {
+			((MCTaskGetAppTypeBase(context->codec_id) == MC_APP_VIDEO) || 
+			 (MCTaskGetAppTypeBase(context->codec_id) == MC_APP_JPEG))) {
 			mc_video_get_default_slice_params(params, context->codec_id);
 			ret = 0;
 		} else {
@@ -1677,8 +1692,9 @@ hb_s32 hb_mm_mc_get_3dnr_enc_config(media_codec_context_t * context,
 		ret = MCTaskGetConfig(task, context, ENC_CONFIG_3DNR, (void *)params);
 	} else if ((queryErr != MC_TASK_INVALID_PARAMS) &&
 		(queryErr != MC_TASK_WRONG_INST_IDX)) {
-		if ((MCTaskGetAppType(context->codec_id) == MC_APP_VIDEO) &&
-			(context->encoder != FALSE) && (context->codec_id == MEDIA_CODEC_ID_H265)) {
+		if ((MCTaskGetAppTypeBase(context->codec_id) == MC_APP_VIDEO) &&
+			(context->encoder != FALSE) && 
+			(MCTaskGetCodecTypeBase(context->codec_id) == MEDIA_CODEC_ID_H265)) {
 			mc_video_get_default_3dnr_params(params);
 			ret = 0;
 		} else {
@@ -1753,7 +1769,7 @@ hb_s32 hb_mm_mc_get_smart_bg_enc_config(media_codec_context_t * context,
 		ret = MCTaskGetConfig(task, context, ENC_CONFIG_SMART_BG, (void *)params);
 	} else if ((queryErr != MC_TASK_INVALID_PARAMS) &&
 		(queryErr != MC_TASK_WRONG_INST_IDX)) {
-		if ((MCTaskGetAppType(context->codec_id) == MC_APP_VIDEO) &&
+		if ((MCTaskGetAppTypeBase(context->codec_id) == MC_APP_VIDEO) &&
 			(context->encoder != FALSE)) {
 			mc_video_get_default_smartBG_params(params);
 			ret = 0;
@@ -1830,7 +1846,7 @@ hb_s32 hb_mm_mc_get_monochroma_config(media_codec_context_t * context,
 		ret = MCTaskGetConfig(task, context, ENC_CONFIG_MONOCHROMA, (void *)params);
 	} else if ((queryErr != MC_TASK_INVALID_PARAMS) &&
 		(queryErr != MC_TASK_WRONG_INST_IDX)) {
-		if ((MCTaskGetAppType(context->codec_id) == MC_APP_VIDEO) &&
+		if ((MCTaskGetAppTypeBase(context->codec_id) == MC_APP_VIDEO) &&
 			(context->encoder != FALSE)) {
 			mc_video_get_default_monochroma_params(params);
 			ret = 0;
@@ -1908,7 +1924,7 @@ hb_s32 hb_mm_mc_get_pred_unit_config(media_codec_context_t * context,
 		ret = MCTaskGetConfig(task, context, ENC_CONFIG_PRED_UNIT, (void *)params);
 	} else if ((queryErr != MC_TASK_INVALID_PARAMS) &&
 		(queryErr != MC_TASK_WRONG_INST_IDX)) {
-		if ((MCTaskGetAppType(context->codec_id) == MC_APP_VIDEO) &&
+		if ((MCTaskGetAppTypeBase(context->codec_id) == MC_APP_VIDEO) &&
 			(context->encoder != FALSE)) {
 			mc_video_get_default_predUnit_params(params, context->codec_id);
 			ret = 0;
@@ -1984,7 +2000,7 @@ hb_s32 hb_mm_mc_get_transform_config(media_codec_context_t * context,
 		ret = MCTaskGetConfig(task, context, ENC_CONFIG_TRANSFORM, (void *)params);
 	} else if ((queryErr != MC_TASK_INVALID_PARAMS) &&
 		(queryErr != MC_TASK_WRONG_INST_IDX)) {
-		if ((MCTaskGetAppType(context->codec_id) == MC_APP_VIDEO) &&
+		if ((MCTaskGetAppTypeBase(context->codec_id) == MC_APP_VIDEO) &&
 			(context->encoder != FALSE)) {
 			mc_video_get_default_transform_params(params, context->codec_id);
 			ret = 0;
@@ -2060,7 +2076,7 @@ hb_s32 hb_mm_mc_get_roi_config(media_codec_context_t * context,
 		ret = MCTaskGetConfig(task, context, ENC_CONFIG_ROI, (void *)params);
 	} else if ((queryErr != MC_TASK_INVALID_PARAMS) &&
 		(queryErr != MC_TASK_WRONG_INST_IDX)) {
-		if ((MCTaskGetAppType(context->codec_id) == MC_APP_VIDEO) &&
+		if ((MCTaskGetAppTypeBase(context->codec_id) == MC_APP_VIDEO) &&
 			(context->encoder != FALSE)) {
 			mc_video_get_default_roi_params(params);
 			ret = 0;
@@ -2136,7 +2152,7 @@ hb_s32 hb_mm_mc_get_roi_avg_qp(media_codec_context_t * context,
 		ret = MCTaskGetConfig(task, context, ENC_CONFIG_ROI_AVG_QP, (void *)params);
 	} else if ((queryErr != MC_TASK_INVALID_PARAMS) &&
 		(queryErr != MC_TASK_WRONG_INST_IDX)) {
-		if ((MCTaskGetAppType(context->codec_id) == MC_APP_VIDEO) &&
+		if ((MCTaskGetAppTypeBase(context->codec_id) == MC_APP_VIDEO) &&
 			(context->encoder != FALSE)) {
 			mc_video_get_default_roi_avgQP_params(params);
 			ret = 0;
@@ -2210,7 +2226,7 @@ hb_s32 hb_mm_mc_get_roi_config_ex(media_codec_context_t * context,
 		ret = MCTaskGetConfig(task, context, ENC_CONFIG_ROI_EX, (void *)params);
 	} else if ((queryErr != MC_TASK_INVALID_PARAMS) &&
 		(queryErr != MC_TASK_WRONG_INST_IDX)) {
-		if ((MCTaskGetAppType(context->codec_id) == MC_APP_VIDEO) &&
+		if ((MCTaskGetAppTypeBase(context->codec_id) == MC_APP_VIDEO) &&
 			(context->encoder != FALSE)) {
 			mc_video_get_default_roi_params_ex(roi_idx, params);
 			ret = 0;
@@ -2288,7 +2304,7 @@ hb_s32 hb_mm_mc_get_mode_decision_config(media_codec_context_t * context,
 	} else if ((queryErr != MC_TASK_INVALID_PARAMS) &&
 		(queryErr != MC_TASK_WRONG_INST_IDX)) {
 		if ((context->encoder != FALSE) &&
-			(context->codec_id == MEDIA_CODEC_ID_H265)) {
+			(MCTaskGetCodecTypeBase(context->codec_id) == MEDIA_CODEC_ID_H265)) {
 			mc_video_get_default_modeDecision_params(params);
 			ret = 0;
 		} else {
@@ -2503,7 +2519,7 @@ hb_s32 hb_mm_mc_get_explicit_header_config(
 					(void *)status);
 	} else if ((queryErr != MC_TASK_INVALID_PARAMS) &&
 		(queryErr != MC_TASK_WRONG_INST_IDX)) {
-		if ((MCTaskGetAppType(context->codec_id) == MC_APP_VIDEO) &&
+		if ((MCTaskGetAppTypeBase(context->codec_id) == MC_APP_VIDEO) &&
 			(context->encoder != FALSE)) {
 			mc_video_get_default_explicitHeader_params(status);
 			ret = 0;
@@ -2577,7 +2593,7 @@ hb_s32 hb_mm_mc_get_mjpeg_config(media_codec_context_t *context,
 	} else if ((queryErr != MC_TASK_INVALID_PARAMS) &&
 		(queryErr != MC_TASK_WRONG_INST_IDX)) {
 		if ((context->encoder != FALSE) &&
-			(context->codec_id == MEDIA_CODEC_ID_MJPEG)) {
+			(MCTaskGetCodecTypeBase(context->codec_id) == MEDIA_CODEC_ID_MJPEG)) {
 			mc_video_get_default_mjpeg_params(params);
 			ret = 0;
 		} else {
@@ -2653,7 +2669,7 @@ hb_s32 hb_mm_mc_get_jpeg_config(media_codec_context_t *context,
 	} else if ((queryErr != MC_TASK_INVALID_PARAMS) &&
 		(queryErr != MC_TASK_WRONG_INST_IDX)) {
 		if ((context->encoder != FALSE) &&
-			(context->codec_id == MEDIA_CODEC_ID_JPEG)) {
+			(MCTaskGetCodecTypeBase(context->codec_id) == MEDIA_CODEC_ID_JPEG)) {
 			mc_video_get_default_jpeg_params(params);
 			ret = 0;
 		} else {

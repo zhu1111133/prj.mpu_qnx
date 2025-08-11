@@ -1,0 +1,89 @@
+简介
+=====================================================================
+本用户文档旨在提供SPI驱动的相关信息，包括功能、配置参数、API以及集成指导。
+SPI驱动依据AUTOSAR标准实现，适用于地平线J6X芯片。
+
+范围
+---------------------------------------------------------------------
+本文档主要阐述下述SPI实现相关的内容：
+
+- 与SPI相关的J6X芯片外设
+- SPI驱动的文件结构
+- SPI驱动参数的配置
+- SPI驱动的API说明
+- 集成指导
+
+缩略词
+---------------------------------------------------------------------
++----------------+-----------------------------------------------------+
+|   术语/缩写    |                   定义 & 缩写术语                   |
++================+=====================================================+
+| SPI            | Serial Peripheral Interface                         |
++----------------+-----------------------------------------------------+
+| ECU            | Electric Control Unit                               |
++----------------+-----------------------------------------------------+
+| MCU            | Microcontroller Unit                                |
++----------------+-----------------------------------------------------+
+| CS             | Chip Select                                         |
++----------------+-----------------------------------------------------+
+| MISO           | Master Input Slave Output                           |
++----------------+-----------------------------------------------------+
+| MOSI           | Master Output Slave Input                           |
++----------------+-----------------------------------------------------+
+| EB             | Externally buffered channels. Buffers containing    |
+|                | data to transfer are outside the SPI Handler/Driver.|
++----------------+-----------------------------------------------------+
+| IB             | IB Internally buffered channels. Buffers containing |
+|                | data to transfer are inside the SPI Handler/Driver. |
++----------------+-----------------------------------------------------+
+| ID             | Identification Number of an                         |
+|                | element (Channel, Job, Sequence).                   |
++----------------+-----------------------------------------------------+
+| Channel        | A Channel is a software exchange medium for data    |
+|                | that are defined with the same criteria: Config.    |
+|                | Parameters, Number of Data elements with same size  |
+|                | and data pointers (Source & Destination)            |
+|                | or location.                                        |
++----------------+-----------------------------------------------------+
+| Job            | A Job is composed of one or several Channels with   |
+|                | the same Chip Select                                |
+|                | (is not released during the processing of Job).     |
+|                | A Job is considered atomic and therefore cannot be  |
+|                | interrupted by another Job. A Job has an            |
+|                | assigned priority.                                  |
++----------------+-----------------------------------------------------+
+| Sequence       | A Sequence is a number of consecutive Jobs to       |
+|                | transmit but it can be rescheduled between Jobs     |
+|                | using a priority mechanism. A Sequence transmission |
+|                | is interruptible (by another Sequence transmission) |
+|                | or not depending on a static configuration.         |
++----------------+-----------------------------------------------------+
+| LSB            | Application Programming Interface                   |
++----------------+-----------------------------------------------------+
+| MSB            | Most Significant Bit                                |
++----------------+-----------------------------------------------------+
+| API            | Application Programming Interface                   |
++----------------+-----------------------------------------------------+
+| DET            | Default Error Tracer                                |
++----------------+-----------------------------------------------------+
+| MCAL           | Microcontroller Abstraction Layer                   |
++----------------+-----------------------------------------------------+
+| DMA            | Direct Memory Access                                |
++----------------+-----------------------------------------------------+
+
+引用
+---------------------------------------------------------------------
++-----+----------------------------------+--------+---------+
+|序号 |               名称               | 作者   |   版本  |
++=====+==================================+========+=========+
+| 1   | List of Basic Software Modules   |        | R4.4.0  |
+|     | AUTOSAR_TR_BSWModuleList.pdf     |        |         |
++-----+----------------------------------+--------+---------+
+| 2   | Specification of SPI Driver,     |        | R4.4.0  |
+|     |                                  |        |         |
+|     | AUTOSAR_SWS_SPIHandlerDriver.pdf |        |         |
++-----+----------------------------------+--------+---------+
+| 3   | Specification of Standard Types, |        | R4.4.0  |
+|     |                                  |        |         |
+|     | AUTOSAR_SWS_StandardTypes.pdf    |        |         |
++-----+----------------------------------+--------+---------+

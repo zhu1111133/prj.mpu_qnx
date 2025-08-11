@@ -698,18 +698,6 @@ extern "C" {
 #endif
 
 /**
-* @brief This function returns whether the JPU is initialized and ready to be used.
-* @return
-@verbatim
-@* 0: The JPU hardware is not initialized yet. In that case, host application should call JPU_Init().
-@* 1: The JPU hardware is initialized.
-@endverbatim
-*/
-Uint32 JPU_IsInit(
-	void
-	);
-
-/**
 * @brief This function waits until an interrupt arises and returns the interrupt reason if it occurs.
 * @param handle [Input] An instance handle obtained from JPU_EncOpen() or JPU_DecOpen()
 * @param timeout [Input] A timeout value in millisecond
@@ -719,7 +707,7 @@ Uint32 JPU_IsInit(
 @* 1: The JPU hardware is initialized.
 @endverbatim
 */
-    Int32		JPU_WaitInterrupt(JpgHandle handle, int timeout);
+    Int32		JPU_WaitInterrupt(Uint32 coreIdx, JpgHandle handle, int timeout);
 /**
 * @brief This function returns whether JPU has completed processing a frame or not.
 * @param handle [Input] An instance handle obtained from JPU_EncOpen() or JPU_DecOpen()
@@ -729,7 +717,7 @@ Uint32 JPU_IsInit(
 @* Non-zero value: The JPU hardware is busy with processing a frame.
 @endverbatim
 */
-	int			JPU_IsBusy(JpgHandle handle);
+	int			JPU_IsBusy(Uint32 coreIdx, JpgHandle handle);
 /**
 * @brief This function returns the reason of JPU interrupt.
 * @param handle [Input] An instance handle obtained from JPU_EncOpen() or JPU_DecOpen()
@@ -739,14 +727,24 @@ Uint32 JPU_IsInit(
 @* Non-zero value: It is an interrupt reason. Refer to <<jpuapi_h_InterruptJpu>> to know the meaning of each bit.
 @endverbatim
 */
-    Uint32		JPU_GetStatus(JpgHandle handle);
+    Uint32		JPU_GetStatus(Uint32 coreIdx, JpgHandle handle);
 /**
 * @brief Clearing Interrupt
 * @param handle [Input] An instance handle obtained from JPU_EncOpen()
 * @param val [Input] The interrupt bit to be cleared
 * @return None
 */
-    void		JPU_ClrStatus(JpgHandle handle, Uint32 val);
+    void		JPU_ClrStatus(Uint32 coreIdx, JpgHandle handle, Uint32 val);
+
+/**
+* @brief This function returns whether the JPU is initialized and ready to be used.
+* @return
+@verbatim
+@* 0: The JPU hardware is not initialized yet. In that case, host application should call JPU_Init().
+@* 1: The JPU hardware is initialized.
+@endverbatim
+*/
+Uint32 JPU_IsInit(Uint32 coreIdx);
 
 /**
 * @brief This function initializes the JPU hardware and proper data structures/resources. Applications
@@ -760,19 +758,19 @@ Operation was done successfully, which means the JPU initialized successfully.
 Operation was failed, which means the JPU initialized with fail.
 @endverbatim
 */
-    JpgRet		JPU_Init();
+    JpgRet		JPU_Init(Uint32 coreIdx);
 /**
 * @brief This function frees all the resources allocated by API.
 * @param None
 * @return None
 */
-	void		JPU_DeInit();
+	void		JPU_DeInit(Uint32 coreIdx);
 /**
 * @brief This function returns the number of instances that have opened.
 * @param None
 * @return The number of instance that is currently running
 */
-    int			JPU_GetOpenInstanceNum();
+    int			JPU_GetOpenInstanceNum(Uint32 coreIdx);
 /**
 * @brief Applications can read out the version information running on the system.
 * @param  apiVersion [output] API version ID
@@ -790,6 +788,7 @@ initialize JPU by calling JPU_Init() before calling this function.
 @endverbatim
 */
     JpgRet		JPU_GetVersionInfo(
+        Uint32 coreIdx,
         Uint32 *apiVersion,
         Uint32 *hwRevision,
         Uint32 *hwProductId);
@@ -808,7 +807,7 @@ Operation was done successfully, which means the JPU has been reset successfully
 Operation was failed, which means the JPU was unable to reset.
 @endverbatim
 */
-	JpgRet JPU_HWReset();
+	JpgRet JPU_HWReset(Uint32 coreIdx);
 /**
 * @brief This function resets JPU by using the reset register.
 * @param None
@@ -818,7 +817,7 @@ Operation was failed, which means the JPU was unable to reset.
 Operation was done successfully, which means the JPU has been reset successfully.
 @endverbatim
 */
-    JpgRet JPU_SWReset();
+    JpgRet JPU_SWReset(Uint32 coreIdx, JpgHandle handle);
 
     // function for decode
 /**
@@ -850,6 +849,7 @@ etc.).
 @endverbatim
 */
 	JpgRet JPU_DecOpen(
+		Uint32 coreIdx,
 		JpgDecHandle* handle,
 		JpgDecOpenParam* openParam,
 		Int32 instIdx);
@@ -875,6 +875,7 @@ etc.).
 @endverbatim
 */
     JpgRet JPU_DecClose(
+		Uint32 coreIdx,
 		JpgDecHandle handle);
 /**
 * @brief
@@ -912,6 +913,7 @@ etc.).
 @endverbatim
 */
     JpgRet JPU_DecGetInitialInfo(
+        Uint32 coreIdx,
         JpgDecHandle handle,
         JpgDecInitialInfo * info);
 /**
@@ -977,6 +979,7 @@ decoded picture width, or is not a multiple of 8 in this case.
 @endverbatim
 */
     JpgRet JPU_DecRegisterFrameBuffer(
+        Uint32 coreIdx,
         JpgDecHandle handle,
         JPG_FRAME_BUF * bufArray,
         int num,
@@ -1044,6 +1047,7 @@ decoded picture width, or is not a multiple of 8 in this case.
 @endverbatim
 */
 	JpgRet JPU_DecGetBitstreamBuffer(
+        Uint32 coreIdx,
         JpgDecHandle handle,
         PhysicalAddress * prdPrt,
         PhysicalAddress * pwrPtr,
@@ -1070,6 +1074,7 @@ etc.).
 @endverbatim
 */
 	JpgRet JPU_DecUpdateBitstreamBuffer(
+        Uint32 coreIdx,
         JpgDecHandle handle,
         int size);
 
@@ -1125,6 +1130,7 @@ This means the stream ends.
 @endverbatim
 */
     JpgRet JPU_DecStartOneFrame(
+        Uint32 coreIdx,
         JpgDecHandle handle,
         JpgDecParam *param );
 /**
@@ -1158,6 +1164,7 @@ pointer, or given values for some member variables are improper values.
 @endverbatim
 */
 	JpgRet JPU_DecGetOutputInfo(
+        Uint32 coreIdx,
         JpgDecHandle handle,
         JpgDecOutputInfo * info);
 /**
@@ -1195,6 +1202,7 @@ etc.).
 @endverbatim
 */
 	JpgRet JPU_DecGiveCommand(
+        Uint32 coreIdx,
         JpgDecHandle handle,
         JpgCommand cmd,
         void * parameter);
@@ -1227,6 +1235,7 @@ JPU_DecSetRdPtr().
 @endverbatim
 */
 	JpgRet JPU_DecSetRdPtr(
+        Uint32 coreIdx,
         JpgDecHandle handle,
         PhysicalAddress addr,
         BOOL updateWrPtr);
@@ -1260,6 +1269,7 @@ JPU_DecSetRdPtr().
 @endverbatim
 */
 	JpgRet JPU_DecSetRdPtrEx(
+        Uint32 coreIdx,
         JpgDecHandle handle,
         PhysicalAddress addr,
         BOOL updateWrPtr);
@@ -1289,6 +1299,7 @@ etc.).
 @endverbatim
 */
     JpgRet JPU_EncOpen(
+		Uint32 coreIdx,
 		JpgEncHandle* handle,
 		JpgEncOpenParam* openParam,
 		Int32 instIdx);
@@ -1322,6 +1333,7 @@ JPU_DecGetOutputInfo() to proceed this function call.
 @endverbatim
 */
     JpgRet JPU_EncClose(
+		Uint32 coreIdx,
 		JpgEncHandle handle);
 /**
 * @brief
@@ -1346,6 +1358,7 @@ values.
 @endverbatim
 */
     JpgRet JPU_EncGetBitstreamBuffer(
+        Uint32 coreIdx,
         JpgEncHandle handle,
         PhysicalAddress * prdPrt,
         PhysicalAddress * pwrPtr,
@@ -1373,6 +1386,7 @@ etc.).
 @endverbatim
 */
 	JpgRet JPU_EncUpdateBitstreamBuffer(
+        Uint32 coreIdx,
         JpgEncHandle handle,
         int size);
 /**
@@ -1418,6 +1432,7 @@ pointer, or given values for some member variables are improper values.
 @endverbatim
 */
 	JpgRet JPU_EncStartOneFrame(
+        Uint32 coreIdx,
         JpgEncHandle handle,
         JpgEncParam * param );
 /**
@@ -1453,6 +1468,7 @@ pointer, or given values for some member variables are improper values.
 @endverbatim
 */
 	JpgRet JPU_EncGetOutputInfo(
+        Uint32 coreIdx,
         JpgEncHandle handle,
         JpgEncOutputInfo * info);
 /**
@@ -1496,22 +1512,23 @@ etc.).
 @endverbatim
 */
 	JpgRet JPU_EncGiveCommand(
+        Uint32 coreIdx,
         JpgEncHandle handle,
         JpgCommand cmd,
         void * parameter);
 
-	JpgRet JPU_AllocateInstId(Int32 * instIdx);
-	JpgRet JPU_FreeInstId(Int32 instIdx);
-	JpgRet JPU_OpenPollFd(Int32 instIdx, Int32 reason, Int32 *pollFd);
-	JpgRet JPU_ClosePollFd(Int32 pollFd);
-	JpgRet JPU_SignalPollFd(Int32 instIdx, Int32 reason);
-	JpgRet JPU_SetMCCtxInfo(Int32 instIdx, hb_jpu_ctx_info_t * config);
-	JpgRet JPU_SetMCStatus(Int32 instIdx, hb_jpu_status_info_t * status);
+	JpgRet JPU_AllocateInstId(Uint32 coreIdx, Int32 * instIdx);
+	JpgRet JPU_FreeInstId(Uint32 coreIdx, Int32 instIdx);
+	JpgRet JPU_OpenPollFd(Uint32 coreIdx, Int32 instIdx, Int32 reason, Int32 *pollFd);
+	JpgRet JPU_ClosePollFd(Uint32 coreIdx, Int32 pollFd);
+	JpgRet JPU_SignalPollFd(Uint32 coreIdx, Int32 instIdx, Int32 reason);
+	JpgRet JPU_SetMCCtxInfo(Uint32 coreIdx, Int32 instIdx, hb_jpu_ctx_info_t * config);
+	JpgRet JPU_SetMCStatus(Uint32 coreIdx, Int32 instIdx, hb_jpu_status_info_t * status);
+	JpgRet JPU_MapIONPhys(Uint32 coreIdx, Int32 instIdx, hb_jpu_ion_phys_map_t * map);
+	JpgRet JPU_UnmapIONPhys(Uint32 coreIdx, Int32 instIdx, hb_jpu_ion_phys_map_t * unmap);
+	JpgRet JPU_MapIONFd(Uint32 coreIdx, Int32 instIdx, hb_jpu_ion_fd_map_t * map);
+	JpgRet JPU_UnmapIONFd(Uint32 coreIdx, Int32 instIdx, hb_jpu_ion_fd_map_t * unmap);
 	Int32 JPU_GetMediaErrorCode(JpgRet retVal);
-	JpgRet JPU_MapIONPhys(Int32 instIdx, hb_jpu_ion_phys_map_t * map);
-	JpgRet JPU_UnmapIONPhys(Int32 instIdx, hb_jpu_ion_phys_map_t * unmap);
-	JpgRet JPU_MapIONFd(Int32 instIdx, hb_jpu_ion_fd_map_t * map);
-	JpgRet JPU_UnmapIONFd(Int32 instIdx, hb_jpu_ion_fd_map_t * unmap);
 #ifdef __cplusplus
 }
 #endif

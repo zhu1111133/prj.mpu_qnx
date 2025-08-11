@@ -188,5 +188,10 @@ struct hobot_pinctrl {
 
 int32_t hobot_pinctrl_init(struct platform_device *pdev,
 			   struct hobot_pinctrl_soc_data *pdata, uint32_t num);
-void* j6e_pinctrl_init(void *arg);
+
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
+int32_t j6e_pinctrl_init();
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+int32_t j6b_pinctrl_init();
+#endif
 #endif // DRIVERS_PINCTRL_HOBOT_PINCTRL_HOBOT_H_

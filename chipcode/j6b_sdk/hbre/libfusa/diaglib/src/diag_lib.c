@@ -10,13 +10,14 @@
  * the Free Software Foundation; either version 2 of the License, or
  * (at your option) any later version.
  */
-
+#include "logging.h"
 #include <string.h>
-#include "../include/diag_lib_osal.h"
+#include <sys/ioctl.h>
 #include "../include/diag_lib_internal.h"
 #include "../include/diag_lib.h"
+#include "../include/diag_lib_osal.h"
 #ifdef __QNX__
-#include "../include/qnx_diag_lib_id.h"
+#include "../include/diag_lib_id_qnx.h"
 #endif
 
 static int32_t send_switch = 1;
@@ -48,8 +49,11 @@ static int32_t send_switch = 1;
 static void diag_user_msg_show(struct diag_user_msg *send_kernel_msg)
 {
     struct timespec ts;
-
+#ifdef __QNX__
     (void)clock_gettime(CLOCK_MONOTONIC, &ts);
+#else
+    (void)clock_gettime(CLOCK_BOOTTIME, &ts);
+#endif
     pr_warn("[A][%s :%ld s, %ld ms] [U] stl_service Rcv_%s_msg: %d-%d-%s-%s (%d, %d, %d) \n",
         EVENT_TIME_SHOW(send_kernel_msg->event_status), ts.tv_sec, ts.tv_nsec / 1000000,
         EVENT_STA_SHOW(send_kernel_msg->event_status), send_kernel_msg->module_id,
@@ -80,7 +84,7 @@ static void diag_user_msg_show(struct diag_user_msg *send_kernel_msg)
 static int32_t diag_user_check_fchm(struct diag_user_msg *send_kernel_msg)
 {
     if (send_kernel_msg->fchm_err_code != (uint16_t)0xffff) {
-        if (send_kernel_msg->fchm_id == (uint16_t)FchmId_Invalid || send_kernel_msg->fchm_id > (uint16_t)FchmId_Cpu_Mp2 ||
+        if (send_kernel_msg->fchm_id == (uint16_t)0 || send_kernel_msg->fchm_id >= (uint16_t)FchmId_Mcu  ||
             send_kernel_msg->fchm_err_code == (uint16_t)0) {
             pr_err("[check fchm]invalid user msg, moduleid:%d, event_id:%d, event_level:%d, event_sta:%d, magic1_id:%d,"
                 "magic2_id:%d, fchm_fault_sequence%d\n", send_kernel_msg->module_id, send_kernel_msg->event_id,
@@ -157,11 +161,13 @@ int32_t diag_send_switch(int32_t sendswitch)
 
     send_switch  = sendswitch;
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-    if ((fd = open("/dev/diag_dev", O_CREAT | O_TRUNC | O_RDWR)) < 0) {
+    if ((fd = open("/dev/diag_dev", O_RDWR, 0666)) < 0) {
         pr_err("[diag_send_switch]open diag dev error\n");
         return -2;
     }
-    ret = osal_ioctl(fd, IOCS_SEND_SWITCH, &send_switch, sizeof(send_switch));
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    ret = osal_ioctl(fd, IOCS_SEND_SWITCH, &send_switch, sizeof(int32_t));
     if (ret < 0) {
         pr_err("[diag_send_switch]osal_ioctl diag dev IOCS_SEND_SWITCH error, ret:%d\n", ret);
         close(fd);
@@ -205,22 +211,15 @@ static int32_t diag_report_diag_driver_msg(struct diag_user_msg *send_kernel_msg
         return ret;
     }
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-    if ((fd = open("/dev/diag_dev", O_CREAT | O_TRUNC | O_RDWR)) < 0) {
+    if ((fd = open("/dev/diag_dev", O_RDWR, 0666)) < 0) {
         pr_err("open diag dev error\n");
         return -3;
     }
     diag_user_msg_show(send_kernel_msg);
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    ret = osal_ioctl(fd, IOCS_USER_EVENT_INFO, send_kernel_msg, sizeof(struct diag_user_msg));
 
-    struct diag_user_msg send_kernel_msg_to;
-    send_kernel_msg_to.module_id = send_kernel_msg->module_id;
-    send_kernel_msg_to.event_id = send_kernel_msg->event_id;
-    send_kernel_msg_to.event_status = send_kernel_msg->event_status;
-    send_kernel_msg_to.event_level = send_kernel_msg->event_level;
-    send_kernel_msg_to.fchm_id = send_kernel_msg->fchm_id;
-    send_kernel_msg_to.fchm_err_code = send_kernel_msg->fchm_err_code;
-    send_kernel_msg_to.fchm_fault_sequence = send_kernel_msg->fchm_fault_sequence;
-    memcpy(send_kernel_msg_to.payload, send_kernel_msg->payload, sizeof(send_kernel_msg_to.payload));
-    ret = osal_ioctl(fd, IOCS_USER_EVENT_INFO, &send_kernel_msg_to, sizeof(send_kernel_msg_to));
     if (ret < 0) {
         pr_err("osal_ioctl diag dev error, ret:%d\n", ret);
         close(fd);
@@ -676,14 +675,16 @@ int32_t hb_set_fchm_error_switch(uint16_t fchm_id, uint16_t fchm_err_code, enum 
     int32_t ret;
 
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-    if ((fd = open("/dev/diag_dev", O_CREAT | O_TRUNC | O_RDWR)) < 0) {
+    if ((fd = open("/dev/diag_dev", O_RDWR, 0666)) < 0) {
         pr_err("[hb_set_fchm_error_switch]open diag dev error\n");
         return -2;
     }
     info.fchm_id = fchm_id;
     info.fchm_err_code = fchm_err_code;
     info.switch_flag = (uint8_t)turn_state;
-    ret = osal_ioctl(fd, IOCS_ERRCODE_SWITCH, &info, sizeof(info));
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    ret = osal_ioctl(fd, IOCS_ERRCODE_SWITCH, &info, sizeof(struct switch_fchm_info));
     if (ret < 0) {
         pr_err("[hb_set_fchm_error_switch]osal_ioctl diag dev error, IOCS_ERRCODE_SWITCH ret:%d\n", ret);
         close(fd);
@@ -722,19 +723,21 @@ int32_t hb_set_fchm_answer_core(uint16_t fchm_id, uint16_t fchm_err_code, uint8_
     int32_t fd;
     int32_t ret;
 
-    if (fchm_id == (uint16_t)0 || fchm_id > (uint16_t)FchmId_Cpu_Mp2 || ans_core > (uint8_t)RCORE_ANS) {
+    if (fchm_id == (uint16_t)0 || fchm_id >= (uint16_t)FchmId_Mcu  || ans_core > (uint8_t)RCORE_ANS) {
         pr_err("[hb_set_fchm_answer_core]wrong para, magic1_id:%d, ans_core:%d\n", fchm_id, ans_core);
         return -1;
     }
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-    if ((fd = open("/dev/diag_dev", O_CREAT | O_TRUNC | O_RDWR)) < 0) {
+    if ((fd = open("/dev/diag_dev", O_RDWR, 0666)) < 0) {
         pr_err("[hb_set_fchm_answer_core]open diag dev error\n");
         return -2;
     }
     info.fchm_id = fchm_id;
     info.fchm_err_code = fchm_err_code;
     info.core = ans_core;
-    ret = osal_ioctl(fd, IOCS_ERRCODE_ANS_CORE, &info, sizeof(info));
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    ret = osal_ioctl(fd, IOCS_ERRCODE_ANS_CORE, &info, sizeof(struct core_fchm_info));
     if (ret < 0) {
         pr_err("[hb_set_fchm_answer_core]osal_ioctl diag dev error, IOCS_ERRCODE_ANS_CORE ret:%d\n", ret);
         close(fd);
@@ -777,13 +780,15 @@ int32_t stl_uio_lock(uint16_t module_id, uint16_t lock)
         return -1;
     }
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-    if ((fd = open("/dev/diag_dev", O_CREAT | O_TRUNC | O_RDWR)) < 0) {
+    if ((fd = open("/dev/diag_dev", O_RDWR, 0666)) < 0) {
         pr_err("[stl_uio_lock]open diag dev error\n");
         return -2;
     }
     uio_info.module_id = module_id;
     uio_info.lock_flag = lock;
-    ret = osal_ioctl(fd, IOCS_UIO_LOCK, &uio_info, sizeof(uio_info));
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    ret = osal_ioctl(fd, IOCS_UIO_LOCK, &uio_info, sizeof(struct uio_lock));
     if (ret < 0) {
         pr_err("[stl_uio_lock]osal_ioctl diag dev error, IOCS_UIO_LOCK ret:%d\n", ret);
         close(fd);
@@ -882,7 +887,7 @@ int32_t hb_regmap_read(uint16_t module_id, uint32_t offset)
     int32_t fd;
     int32_t ret;
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-    if ((fd = open("/dev/hb_regmap", O_CREAT | O_TRUNC | O_RDWR)) < 0) {
+    if ((fd = open("/dev/hb_regmap", O_RDWR, 0666)) < 0) {
         pr_err("[hb_regmap_read]open hb_regmap error\n");
         return -2;
     }
@@ -892,7 +897,7 @@ int32_t hb_regmap_read(uint16_t module_id, uint32_t offset)
     info.ret_status = 0;
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-    ret = osal_ioctl(fd, IOCS_REGMAP_READ, &info, sizeof(info));
+    ret = osal_ioctl(fd, IOCS_REGMAP_READ, &info, sizeof(struct hb_regmap_info));
     if (ret < 0) {
         pr_err("[hb_regmap_read]osal_ioctl hobot regmap error, IOCS_REGMAP_READ ret:%d\n", ret);
         close(fd);
@@ -936,7 +941,7 @@ int32_t hb_regmap_write(uint16_t module_id, uint32_t offset, uint32_t val)
     int32_t fd;
     int32_t ret;
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-    if ((fd = open("/dev/hb_regmap", O_CREAT | O_TRUNC | O_RDWR)) < 0) {
+    if ((fd = open("/dev/hb_regmap", O_RDWR, 0666)) < 0) {
         pr_err("[hb_regmap_write]open hb_regmap error\n");
         return -2;
     }
@@ -947,7 +952,7 @@ int32_t hb_regmap_write(uint16_t module_id, uint32_t offset, uint32_t val)
     info.ret_status = 0;
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-    ret = osal_ioctl(fd, IOCS_REGMAP_WRITE, &info, sizeof(info));
+    ret = osal_ioctl(fd, IOCS_REGMAP_WRITE, &info, sizeof(struct hb_regmap_info));
     if (ret < 0) {
         pr_err("[hb_regmap_write]osal_ioctl hobot regmap error, IOCS_REGMAP_WRITE ret:%d\n", ret);
         close(fd);
@@ -992,7 +997,7 @@ int32_t hb_regmap_write_bits(uint16_t module_id, uint32_t offset, uint32_t mask,
     int32_t ret;
 
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-    if ((fd = open("/dev/hb_regmap", O_CREAT | O_TRUNC | O_RDWR)) < 0) {
+    if ((fd = open("/dev/hb_regmap", O_RDWR, 0666)) < 0) {
         pr_err("[hb_regmap_write_bits]open hb_regmap error\n");
         return -2;
     }
@@ -1004,7 +1009,7 @@ int32_t hb_regmap_write_bits(uint16_t module_id, uint32_t offset, uint32_t mask,
     info.ret_status = 0;
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-    ret = osal_ioctl(fd, IOCS_REGMAP_BIT_WRITE, &info, sizeof(info));
+    ret = osal_ioctl(fd, IOCS_REGMAP_BIT_WRITE, &info, sizeof(struct hb_regmap_info));
     if (ret < 0) {
         pr_err("[hb_regmap_write_bits]osal_ioctl hobot regmap error, IOCS_REGMAP_BIT_WRITE ret:%d\n", ret);
         close(fd);

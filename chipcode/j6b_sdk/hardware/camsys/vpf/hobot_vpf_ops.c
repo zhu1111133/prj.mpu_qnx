@@ -17,6 +17,7 @@
 #include "vio_node_api_os.h"
 
 #define PIPELINE_MAGIC_NUM 0x5050u
+#define PIPELINE_RESERVED_MAGIC_NUM 0x5a5au
 #define PIPELINE_MAGIC_MASK 0xffffu
 #define ERR_INFO_SIZE 1024u
 
@@ -632,6 +633,9 @@ static s32 vpf_unbind_vnode(struct vio_video_ctx *vctx, u32 bind_flag)
  * @ASIL{B}
  * @brief Bind vio chain and get flow id;
  * @param[in] *vcore: point to struct vio_core instance;
+ * @param[in] start: The flow_id at which the traversal starts;
+ * @param[in] end: The flow_id at which the traversal ends;
+ * @param[out] flow_id: pipeline id;
  * @retval "= 0": success
  * @retval "< 0": failure
  * @param[out] *flow_id: flow id;
@@ -642,14 +646,14 @@ static s32 vpf_unbind_vnode(struct vio_video_ctx *vctx, u32 bind_flag)
  * @callergraph
  * @design
  */
-static s32 vpf_bind_chain(struct vio_core *vcore, u32 *flow_id)
+static s32 vpf_bind_chain(struct vio_core *vcore, u32 *flow_id, u32 start, u32 end)
 {
 	u32 i;
 	s32 ret = 0;
 	struct vio_chain *vchain;
 
 	osal_mutex_lock(&vcore->mlock);
-	for (i = 0; i < VIO_MAX_STREAM; i++) {
+	for (i = start; i < end; i++) {
 		vchain = &vcore->vchain[i];
 		if (!osal_test_bit((u32)VIO_CHAIN_OPEN, &vchain->state)) {
 			osal_set_bit((u32)VIO_CHAIN_OPEN, &vchain->state);
@@ -657,7 +661,7 @@ static s32 vpf_bind_chain(struct vio_core *vcore, u32 *flow_id)
 			break;
 		}
 	}
-	if (i == VIO_MAX_STREAM) {
+	if (i == end) {
 		vio_err("%s: alloc chain failed\n", __func__);
 		ret = -EFAULT;
 	}
@@ -1580,6 +1584,22 @@ static void vpf_update_plane_size(struct vbuf_info *vinfo)
 			vinfo->planeSize[1] = vinfo->planeSize[0] / 2u;
 			vinfo->planeSize[2] = vinfo->planeSize[1];
 			break;
+		case (s32)MEM_PIX_FMT_NV12_10_8_8:
+		case (s32)MEM_PIX_FMT_NV12_12_8_8:
+			vinfo->planeSize[0] = (u64)buf_attr->wstride * buf_attr->vstride;
+			vinfo->planeSize[1] = vinfo->planeSize[0] / 4u;
+			break;
+		case (s32)MEM_PIX_FMT_NV16_10_8_8:
+		case (s32)MEM_PIX_FMT_NV16_12_8_8:
+			vinfo->planeSize[0] = (u64)buf_attr->wstride * buf_attr->vstride;
+			vinfo->planeSize[1] = vinfo->planeSize[0] / 2u;
+			break;
+		case (s32)MEM_PIX_FMT_YUV420P_10_8_8:
+		case (s32)MEM_PIX_FMT_YUV420P_12_8_8:
+			vinfo->planeSize[0] = (u64)buf_attr->wstride * buf_attr->vstride;
+			vinfo->planeSize[1] = vinfo->planeSize[0] / 8u;
+			vinfo->planeSize[2] = vinfo->planeSize[1];
+			break;
 		default:
 			vio_dbg("%s: wrong format(%d)\n", __func__, buf_attr->format);
 			break;
@@ -1628,7 +1648,7 @@ static void vpf_update_group_info(struct vio_subdev *vdev, struct vbuf_group_inf
 
 		vpf_update_plane_size(vinfo);
 		(void)memcpy(vdev->dynamic_plane_size[i], vinfo->planeSize,
-				sizeof(s32) * VIO_BUFFER_MAX_PLANES);
+				sizeof(u64) * VIO_BUFFER_MAX_PLANES);
 		vio_dbg("[%s] %s: L%d plane0 0x%llx plane1 0x%llx\n", vdev->name, __func__, i,
 			vinfo->planeSize[0], vinfo->planeSize[1]);
 	}
@@ -1934,13 +1954,13 @@ static void vpf_fdebug_save(struct vio_node *vnode)
 {
 	s32 len;
 	size_t offset = 0;
-	u32 flowid_mask;
+	u64 flowid_mask;
 	struct vio_chain *vchain;
 
 	vchain = vnode->vchain;
 	if (vchain != NULL && vchain->debug_info_size == 0u) {
 		vchain->save_debug_info = 0u;
-		flowid_mask = (u32)1u << vchain->id;
+		flowid_mask = (u64)1u << vchain->id;
 		len = vio_fps_stats(&vchain->debug_buf[offset], DEBUG_SIZE, flowid_mask);
 		offset += (size_t)len;
 		if (DEBUG_SIZE > offset) {
@@ -2510,8 +2530,10 @@ static s32 vpf_video_dqbuf(struct vio_video_ctx *vctx, unsigned long arg)
 		(void)memcpy(&frameinfo, &vdev->curinfo, sizeof(struct frame_info));
 		vio_dbg("[%s][S%d] %s: preint %d\n", vctx->name, vctx->flow_id, __func__, frameinfo.frame_done);
 	} else {
+#if defined __QNX__
 		if (vctx->event == VIO_FRAME_DONE)
 			vctx->event = VIO_FRAME_NONE;
+#endif
 		ret = vio_subdev_dqbuf(vdev, &frameinfo);
 	}
 
@@ -2854,14 +2876,18 @@ static s32 vpf_video_bind_pipeline(struct vio_video_ctx *vctx, unsigned long arg
 	if ((flow_id >> 8u & PIPELINE_MAGIC_MASK) == PIPELINE_MAGIC_NUM) {
 		flow_id = flow_id & 0xffu;
 		ret = vpf_bind_chain_with_flowid(&vpf_dev->vcore, flow_id);
+	} else if ((flow_id >> 8u & PIPELINE_MAGIC_MASK) == PIPELINE_RESERVED_MAGIC_NUM) {
+		//Allocate from the reserved flow id
+		ret = vpf_bind_chain(&vpf_dev->vcore, &flow_id, VIO_MAX_STREAM - VIO_FLOW_ID_RESERVED, VIO_MAX_STREAM);
 	} else {
-		ret = vpf_bind_chain(&vpf_dev->vcore, &flow_id);
+		ret = vpf_bind_chain(&vpf_dev->vcore, &flow_id, 0, VIO_MAX_STREAM - VIO_FLOW_ID_RESERVED);
 	}
 	if (ret < 0)
 		return ret;
 
 	vctx->ctx_id = flow_id;
 	vctx->flow_id = flow_id;
+	//coverity[misra_c_2012_directive_4_14_violation], ## violation reason SYSSW_V_4.14_01
 	ret = vio_chain_init(&vpf_dev->vcore.vchain[flow_id], flow_id);
 	if (ret < 0)
 		return ret;
@@ -2954,6 +2980,37 @@ static s32 vpf_video_unbind_vnode(struct vio_video_ctx *vctx, unsigned long arg)
 /**
  * @NO{S09E05C01I}
  * @ASIL{B}
+ * @brief Unbind previous vio node output channel to current vio node input channel;
+ * @param[in] *vctx: point to struct vio_video_ctx instance;
+ * @param[in] arg: variable argument arg depends on cmd to specify the length and type;
+ * @retval "= 0": success
+ * @retval "< 0": failure
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+ static s32 vpf_video_get_camsys_info(struct vio_video_ctx *vctx, unsigned long arg)
+ {
+	size_t copy_ret;
+
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
+	copy_ret = osal_copy_to_app((void __user *) arg, vio_get_camsys_info(), sizeof(struct camsys_ip_info));
+
+	if (copy_ret != 0u) {
+		vio_err("[%s] %s: failed to copy to app, ret = %ld\n",
+			vctx->name, __func__, copy_ret);
+		return -EINVAL;
+	}
+	return 0;
+ }
+
+/**
+ * @NO{S09E05C01I}
+ * @ASIL{B}
  * @brief debug information when timeout;
  * @param[in] *vctx: point to struct vio_video_ctx instance;
  * @retval "= 0": success
@@ -3001,28 +3058,71 @@ static s32 vpf_video_event_cb(struct vio_video_ctx *vctx, unsigned long arg)
 {
 	s32 ret = 0;
 	size_t copy_ret;
-	char buf[ERR_INFO_SIZE];
+	struct vio_event vevent;
 	struct vpf_device *vdevice;
 
 	vdevice = vctx->vdevice;
-	if (vdevice->vps_ops != NULL && vdevice->vps_ops->video_error_callback != NULL) {
-		ret = vdevice->vps_ops->video_error_callback(vctx, buf);
-		if (ret < 0) {
-			vio_err("[%s][C%d] %s: ret = %d\n", vctx->name, vctx->ctx_id, __func__, ret);
-			return ret;
-		}
+	if (vdevice->vps_ops == NULL || vdevice->vps_ops->video_error_callback == NULL) {
+		vio_err("[%s] %s: not support error callback", vctx->name, __func__);
+		return -EFAULT;
 	}
 
-	if (ret > 0) {
-		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
-		copy_ret = osal_copy_to_app((void __user *) arg, buf, (size_t)ret);
-		if (copy_ret != 0u) {
-			vio_err("[%s] %s: failed to copy to app, ret = %ld\n",
-				vctx->name, __func__, copy_ret);
-			return -EFAULT;
-		}
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],  ## violation reason SYSSW_V_11.6_02
+	copy_ret = osal_copy_from_app(&vevent, (void __user *) arg, sizeof(vevent));
+	if (copy_ret != 0u) {
+		vio_err("[%s] %s: copy_from_user failed, ret(%ld)",
+			vctx->name, __func__, copy_ret);
+		return -EFAULT;
 	}
-	vio_info("[%s][C%d] %s: ret = %d\n", vctx->name, vctx->ctx_id, __func__, ret);
+
+	ret = vdevice->vps_ops->video_error_callback(vctx, &vevent);
+	if (ret < 0) {
+		vio_err("[%s][C%d] %s: ret = %d\n", vctx->name, vctx->ctx_id, __func__, ret);
+		return ret;
+	}
+
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],	## violation reason SYSSW_V_11.6_02
+	copy_ret = osal_copy_to_app((void __user *) arg, &vevent, sizeof(vevent));
+	if (copy_ret != 0u) {
+		vio_err("[%s] %s: failed to copy to app, ret = %ld\n",
+			vctx->name, __func__, copy_ret);
+		return -EFAULT;
+	}
+
+	vio_dbg("[%s][C%d] %s\n", vctx->name, vctx->ctx_id, __func__);
+
+	return 0;
+}
+
+/**
+ * @NO{S09E05C01I}
+ * @ASIL{B}
+ * @brief Call video_error_callback of ip driver to get error event information;
+ * @param[in] *vctx: point to struct vio_video_ctx instance;
+ * @param[in] arg: variable argument arg depends on cmd to specify the length and type;
+ * @retval "= 0": success
+ * @retval "< 0": failure
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static s32 vpf_video_set_event_filter(struct vio_video_ctx *vctx, unsigned long arg)
+{
+	size_t copy_ret;
+
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS],  ## violation reason SYSSW_V_11.6_02
+	copy_ret = osal_copy_from_app(&vctx->event_fliter, (void __user *) arg, sizeof(u32));
+	if (copy_ret != 0u) {
+		vio_err("[%s] %s: copy_from_user failed, ret(%ld)",
+			vctx->name, __func__, copy_ret);
+		return -EFAULT;
+	}
+
+	vio_info("[%s][C%d] %s\n", vctx->name, vctx->ctx_id, __func__);
 
 	return 0;
 }
@@ -3105,8 +3205,6 @@ s32 vpf_manager_ioctl(struct vio_video_ctx *vctx, u32 cmd, unsigned long arg)
 {
     s32 ret = 0;
 
-	vio_dbg("dectl cmd:0x%x", cmd);
-
 	switch (cmd) {
 		case VIO_IOC_BIND_CTX:
 			ret = vpf_video_bind_context(vctx, arg);
@@ -3180,6 +3278,9 @@ s32 vpf_manager_ioctl(struct vio_video_ctx *vctx, u32 cmd, unsigned long arg)
 		case VIO_IOC_EVENT_CB:
 			ret = vpf_video_event_cb(vctx, arg);
 			break;
+		case VIO_IOC_EVENT_FILTER:
+			ret = vpf_video_set_event_filter(vctx, arg);
+			break;
 		case VIO_IOC_DBG_CTRL:
 			ret = vpf_video_dbg_ctrl(vctx, arg);
 			break;
@@ -3198,6 +3299,9 @@ s32 vpf_manager_ioctl(struct vio_video_ctx *vctx, u32 cmd, unsigned long arg)
 			break;
 		case VIO_IOC_UNBIND_NODE:
 			ret = vpf_video_unbind_vnode(vctx, arg);
+			break;
+		case VIO_IOC_SYS_INFO:
+			ret = vpf_video_get_camsys_info(vctx, arg);
 			break;
 		default:
 			vio_err("%s wrong command 0x%x\n", __func__, cmd);

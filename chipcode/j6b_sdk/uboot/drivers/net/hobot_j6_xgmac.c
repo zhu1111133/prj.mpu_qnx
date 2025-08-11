@@ -35,7 +35,9 @@
 #include <wait_bit.h>
 #include <asm/gpio.h>
 #include <asm/io.h>
+#include <eth_phy.h>
 
+#include "hobot_j6_xpcs.h"
 
 
 /* Core registers */
@@ -251,6 +253,7 @@ struct xgmac_priv {
 	struct udevice *dev;
 	const struct xgmac_config *config;
 	fdt_addr_t regs;
+	fdt_addr_t xpcs_regs;
 	struct xgmac_regs *mac_regs;
 	struct xgmac_mtl_regs *mtl_regs;
 	struct xgmac_dma_regs *dma_regs;
@@ -353,13 +356,9 @@ static int xgmac_c22_format(struct mii_dev *bus, int phyaddr,
 	u32 tmp;
 	struct xgmac_priv *xgmac = bus->priv;
 
-	/* to do HW does not support C22 addr >= 4 */
-	//if (phyaddr > MII_XGMAC_MAX_C22ADDR)
-	//	return -ENODEV;
 
 	/* Set port as Clause 22 */
 	tmp = readl(&xgmac->mac_regs->mdio_c22p);
-	tmp &= ~MII_XGMAC_C22P_MASK;
 	tmp |= BIT(phyaddr);
 	writel(tmp, &xgmac->mac_regs->mdio_c22p);
 
@@ -407,12 +406,11 @@ static int xgmac_mdio_read(struct mii_dev *bus, int mdio_addr, int mdio_devad,
 
 	if (mdio_devad == MDIO_DEVAD_NONE) {/*c22*/
 		xgmac_c22_format(bus, mdio_addr, mdio_reg, &addr);
-		val |= XGMAC_MDIO_DATA_SADDR;
 	} else {/*c45*/
 		xgmac_c45_format(bus, mdio_addr, mdio_devad, mdio_reg, &addr);
 	}
 
-	val |=	XGMAC_MDIO_DATA_READ |
+	val |=	XGMAC_MDIO_DATA_SBUY | XGMAC_MDIO_DATA_READ |
 			(XGMAC_MDIO_DATA_CR_400_450 << XGMAC_MDIO_DATA_CR_SHIFT);
 	
 	writel(addr, &xgmac->mac_regs->mdio_address);
@@ -455,11 +453,10 @@ static int xgmac_mdio_write(struct mii_dev *bus, int mdio_addr, int mdio_devad,
 
 	if (mdio_devad == MDIO_DEVAD_NONE) {/*c22*/
 		xgmac_c22_format(bus, mdio_addr, mdio_reg, &addr);
-		val |= XGMAC_MDIO_DATA_SADDR;
 	} else {/*c45*/
 		xgmac_c45_format(bus, mdio_addr, mdio_devad, mdio_reg, &addr);
 	}
-	val |=	XGMAC_MDIO_DATA_WRITE | mdio_val |
+	val |=	XGMAC_MDIO_DATA_SBUY | XGMAC_MDIO_DATA_WRITE | mdio_val |
 			(XGMAC_MDIO_DATA_CR_400_450 << XGMAC_MDIO_DATA_CR_SHIFT);
 
 	writel(val, &xgmac->mac_regs->mdio_address);
@@ -566,58 +563,29 @@ static int xgmac_set_xgmii_speed(struct udevice *dev)
 	return 0;
 }
 
-
-static int xgmac_set_tx_clk_speed(struct udevice *dev)
+static int xgmac_set_mii_speed_100(struct udevice *dev)
 {
 	struct xgmac_priv *xgmac = dev_get_priv(dev);
-	struct ofnode_phandle_args args;
-	char *config_prop = NULL;
-	int ret = 0;
 
 	debug("%s(dev=%p):\n", __func__, dev);
 
-	switch (xgmac->phy->speed) {
-	case SPEED_1000:
-		config_prop = "hobot,1000m-config";
-		break;
-	case SPEED_100:
-		config_prop = "hobot,100m-config";
-		break;
-	case SPEED_10:
-		break;
-	default:
-		pr_err("%s: invalid speed %d\n", dev->name, xgmac->phy->speed);
-		return -EINVAL;
-	}
+	clrsetbits_le32(&xgmac->mac_regs->tx_configuration,
+	             XGMAC_TX_CONFIG_SS_MASK << XGMAC_TX_CONFIG_SS_SHIFT,
+	             0x4 << XGMAC_TX_CONFIG_SS_SHIFT);
 
+	return 0;
+}
 
-	if (NULL == config_prop) {
-		return 0;
-	}
-	//to do write syscon clock tree
-#if 0
-	ret = ofnode_parse_phandle_with_args(
-		dev->node, config_prop, NULL, 3, 0, &args);
-	if (!ret) {
-		struct regmap *regmap;
+static int xgmac_set_mii_speed_5000(struct udevice *dev)
+{
+	struct xgmac_priv *xgmac = dev_get_priv(dev);
 
-		regmap = syscon_node_to_regmap(args.node);
-		if (IS_ERR(regmap)) {
-			pr_err("%s: unable to find regmap (%ld)\n", __func__,
-				PTR_ERR(regmap));
-			return PTR_ERR(regmap);
-		}
+	debug("%s(dev=%p):\n", __func__, dev);
 
-		regmap_update_bits(regmap, args.args[0], args.args[1], args.args[2]);
-	}
-#endif
-#if 0
-	//ret = clk_set_rate(&xgmac->clk_tx, rate);
-	if (ret < 0) {
-		pr_err("%s: clk_set_rate(tx_clk, %lu) failed: %d\n", dev->name, rate, ret);
-		return ret;
-	}
-#endif
+	clrsetbits_le32(&xgmac->mac_regs->tx_configuration,
+	             XGMAC_TX_CONFIG_SS_MASK << XGMAC_TX_CONFIG_SS_SHIFT,
+	             0x5 << XGMAC_TX_CONFIG_SS_SHIFT);
+
 	return 0;
 }
 
@@ -641,6 +609,12 @@ static int xgmac_adjust_link(struct udevice *dev)
 	case SPEED_10000:
 		ret = xgmac_set_xgmii_speed(dev);
 		break;
+	case SPEED_100:
+		ret = xgmac_set_mii_speed_100(dev);
+		break;
+	case SPEED_5000:
+		ret = xgmac_set_mii_speed_5000(dev);
+		break;
 	default:
 		pr_err("%s: invalid speed %d\n", dev->name, xgmac->phy->speed);
 		return -EINVAL;
@@ -650,11 +624,6 @@ static int xgmac_adjust_link(struct udevice *dev)
 		return ret;
 	}
 
-	ret = xgmac_set_tx_clk_speed(dev);
-	if (ret < 0) {
-		pr_err("%s: xgmac_set_tx_clk_speed() failed: %d\n", dev->name, ret);
-		return ret;
-	}
 
 	return 0;
 }
@@ -721,7 +690,6 @@ static int xgmac_start(struct udevice *dev)
 	const void *blob = gd->fdt_blob;
 	int node = dev_of_offset(dev);
 	int phy_addr = 0;
-	ulong media_mode = 0;
 	const char *phy_mode;
 
 	debug("%s(dev=%p):\n", __func__, dev);
@@ -751,9 +719,9 @@ static int xgmac_start(struct udevice *dev)
 		pr_err("%s: XGMAC_DMA_MODE_SWR stuck\n", dev->name);
 		goto err_stop_resets;
 	}
-	//rate = xgmac_get_tick_clk_rate(dev);
-	//val = (rate / 1000000) - 1;
-	//writel(val, &xgmac->mac_regs->us_tic_counter);
+	rate = xgmac_get_tick_clk_rate(dev);
+	val = (rate / 1000000) - 1;
+	writel(val, &xgmac->mac_regs->us_tic_counter);
 
 	phy_addr = fdtdec_get_int(blob, node, "phyaddr",0);
 #ifdef CONFIG_DM_ETH_PHY
@@ -761,12 +729,6 @@ static int xgmac_start(struct udevice *dev)
 #endif
 	printf("phy_addr:%d\n", phy_addr);
 
-	/*1 fiber, default copper*/
-	media_mode = env_get_ulong("media_mode", 10, ~0UL);
-	if (media_mode == ~0UL) {
-		media_mode = fdtdec_get_int(blob, node, "media-mode", 0);
-	}
-	printf("media-mode:%s\n", media_mode ? "fiber" : "copper");
 
 	phy_mode = fdt_getprop(blob, node, "phy-mode", NULL);
 	if (phy_mode)
@@ -780,11 +742,7 @@ static int xgmac_start(struct udevice *dev)
 	}
 	debug("Phy name:%s\n",xgmac->phy->drv->name);
 	debug("Phy uid:%x\n",xgmac->phy->drv->uid);
-	if (media_mode) {
-		xgmac->phy->supported |= SUPPORTED_FIBRE;
-	} else {
-		xgmac->phy->supported &= (~SUPPORTED_FIBRE);
-	}
+
 	ret = phy_config(xgmac->phy);
 	if (ret < 0) {
 		pr_err("%s: phy_config() failed: %d\n", dev->name, ret);
@@ -803,6 +761,14 @@ static int xgmac_start(struct udevice *dev)
 		pr_err("%s: No link\n", dev->name);
 		goto err_shutdown_phy;
 	}
+
+#ifdef CONFIG_HOBOT_J6P_XPCS
+	ret = hobot_get_xpcs_link((void *)xgmac->xpcs_regs, xgmac->interface);
+	if (ret < 0) {
+		pr_err("%s: xpcs get_link failed: %d\n", dev->name, ret);
+		goto err_shutdown_phy;
+	}
+#endif
 
 	ret = xgmac_adjust_link(dev);
 	if (ret < 0) {
@@ -1248,7 +1214,7 @@ static int xgmac_probe_resources_core(struct udevice *dev)
 		goto err_free_tx_dma_buf;
 	}
 	debug("%s: tx_dma_buf=%p\n", __func__, xgmac->rx_dma_buf);
-	eqos_inval_buffer(eqos->rx_dma_buf, EQOS_MAX_PACKET_SIZE * EQOS_DESCRIPTORS_RX);
+	xgmac_inval_buffer(xgmac->rx_dma_buf, XGMAC_MAX_PACKET_SIZE * XGMAC_DESCRIPTORS_RX);
 
 
 
@@ -1309,7 +1275,7 @@ static int xgmac_remove_resources(struct udevice *dev)
 static int xgmac_probe(struct udevice *dev)
 {
 	struct xgmac_priv *xgmac = dev_get_priv(dev);
-	struct ofnode_phandle_args args;
+	//struct ofnode_phandle_args args;
 	int ret;
 
 	debug("%s(dev=%p):\n", __func__, dev);
@@ -1325,6 +1291,14 @@ static int xgmac_probe(struct udevice *dev)
 	xgmac->mac_regs = (void *)(xgmac->regs + XGMAC_REGS_BASE);
 	xgmac->mtl_regs = (void *)(xgmac->regs + XGMAC_MTL_REGS_BASE);
 	xgmac->dma_regs = (void *)(xgmac->regs + XGMAC_DMA_REGS_BASE);
+
+#ifdef CONFIG_HOBOT_J6P_XPCS
+	xgmac->xpcs_regs = devfdt_get_addr_index(dev, 1);
+	if (xgmac->xpcs_regs == FDT_ADDR_T_NONE) {
+		pr_err("%s: get xpcs regs failed\n", dev->name);
+		return -ENODEV;
+	}
+#endif
 
 	ret = xgmac_probe_resources_core(dev);
 	if (ret < 0) {
@@ -1381,14 +1355,12 @@ static int xgmac_probe(struct udevice *dev)
 	debug("%s: OK\n", __func__);
 	return 0;
 
-err_reset_bulk:
 err_free_mdio:
 	mdio_free(xgmac->mii);
 err_remove_resources_tegra:
 	xgmac_remove_resources(dev);
 err_remove_resources_core:
 	xgmac_remove_resources_core(dev);
-
 	debug("%s: returns %d\n", __func__, ret);
 	return ret;
 }

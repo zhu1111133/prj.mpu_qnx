@@ -4,7 +4,7 @@
 	"nor_img_split_size": 2097152,
 	"nor_sign_size": 2048,
 	"blk_sz": {"emmc": 512, "ufs": 4096},
-	"erase_size": {"emmc": 524288, "ufs": 524288, "nor": 262144, "hyper": 262144},
+	"erase_size": {"emmc": 524288, "ufs": 524288, "nor": 32768, "hyper": 262144},
 	"medium_map": {"nor": "nor", "emmc": "emmc", "ufs": "emmc"},
 	"part_recovery_en": "${PART_RECOVERY_ENABLE}",
 	"hr_top_dir": "${HR_TOP_DIR}",
@@ -30,5 +30,7 @@
 	"part_key_path": "${PART_CRYPT_KEY_PATH}",
 	"nor_img_header_support": "${NOR_IMG_HEADER_SUPPORT}",
 	"nor_header_blacklist": ["fpt", "HSM_FW", "HSM_RCA", "misc"],
+	"life_suffix": {"L0": "_L0", "L1": "_L1"},
+	"life_level": "${LIFE_LEVEL}",
 	"crypt_ia_mode": "0"
 }

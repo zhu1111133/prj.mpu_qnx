@@ -17,16 +17,25 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <errno.h>
+#include <xtensa/xos.h>
 
 #include "mbox_platform.h"
 
 // #define DEBUG
 /* convenience wrappers for printing errors and debug messages */
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define mbox_err(fmt, ...)	printf("mbox: %s()[%d] error: "fmt, __func__, __LINE__, ##__VA_ARGS__)
+#define mbox_err(fmt, ...)		printf("mbox-drv: [DSP%u] %s()[%d] error: "fmt, xthal_get_prid(), \
+								__func__, __LINE__, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define mbox_warn(fmt, ...)		printf("mbox-drv: [DSP%u] %s()[%d] warn: "fmt, xthal_get_prid(), \
+								__func__, __LINE__, ##__VA_ARGS__)
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define mbox_info(fmt, ...)		printf("mbox-drv: [DSP%u] %s()[%d] info: "fmt, xthal_get_prid(), \
+								__func__, __LINE__, ##__VA_ARGS__)
 #ifdef DEBUG
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define mbox_dbg(fmt, ...)	printf("mbox: %s()[%d] debug: "fmt, __func__, __LINE__, ##__VA_ARGS__)
+#define mbox_dbg(fmt, ...)		printf("mbox-drv: [DSP%u] %s()[%d] debug: "fmt, xthal_get_prid(), \
+								__func__, __LINE__, ##__VA_ARGS__)
 #else
 #define mbox_dbg(fmt, ...)
 #endif

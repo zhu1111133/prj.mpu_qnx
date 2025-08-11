@@ -47,8 +47,10 @@ struct pxe_label {
 	char *lantin;
 	char *domu[MAX_DOMU];
 	char *domu_initrd[MAX_DOMU];
+	char *domu_fdt[MAX_DOMU];
 	int domu_num;
 	int domu_initrd_num;
+	int domu_fdt_num;
 	char *kernel;
 	char *config;
 	char *append;

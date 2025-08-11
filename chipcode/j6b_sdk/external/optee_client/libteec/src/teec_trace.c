@@ -79,7 +79,8 @@ void _dprintf(const char *function, int line, int level, const char *prefix,
 	if (function) {
 #ifdef __linux__
 		int thread_id = syscall(SYS_gettid);
-#else
+#endif
+#ifdef __QNX__
 		int thread_id = getpid();
 #endif
 

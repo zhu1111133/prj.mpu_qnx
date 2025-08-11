@@ -16,10 +16,12 @@ EXTRA_INCVPATH += $(PROJECT_ROOT)/stl/include/
 TYPE = $(firstword $(filter a o dll, $(VARIANTS)) o)
 CCFLAGS += $(CCFLAGS_$(SECTION)_$(CPU))
 
-CCFLAGS += -fstack-protector-strong -fPIC -D_FORTIFY_SOURCE=2 -Wtrampolines -Wall -Wformat=2 -Werror=format-extra-args
+CCFLAGS += -fstack-protector-strong -fPIC -D_FORTIFY_SOURCE=2 -Wtrampolines -Wall -Werror=format-extra-args
 LDFLAGS += -Wl,-z,relro -Wl,-z,now
 
-LIBS += io-spi slog2 secpol miscfs fusa-driver spi_stl
+LIBS += io-spi slog2 secpol miscfs fusa-driver spi_stl pinctrl_client of
+
+INSTALLDIR=sbin
 
 # Include the SOC specific extra.mk if it exists
 -include $(SECTION_ROOT)/extra.mk

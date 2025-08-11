@@ -24,7 +24,13 @@
 
 #define memcpy_fromio(a,c,l)	__memcpy_fromio((a),(c),(l))
 
-//#define osal_mutex_lock_interruptible(lock)                    mutex_lock_interruptible(lock)
+#ifdef __linux__
+#define osal_mutex_lock_interruptible(lock)     mutex_lock_interruptible(lock)
+#define osal_wake_up_interruptible(queue)	wake_up_interruptible(queue)
+#elif defined(__QNX__)
+#define osal_mutex_lock_interruptible(lock)	({ int32_t ret = 0; osal_mutex_lock(lock); ret; })
+#define osal_wake_up_interruptible(queue)	osal_wake_up(queue)
+#endif
 
 #ifdef HOBOT_MCU_CAMSYS
 /***************************freertos**************************************/

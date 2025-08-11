@@ -21,7 +21,7 @@
 #include <dirent.h>
 #include <pthread.h>
 #include <sys/stat.h>
-#ifdef KERNEL_VER
+#ifdef __linux__
 #include <linux/fs.h>
 #endif
 #include <sys/ioctl.h>
@@ -130,6 +130,11 @@ static int32_t ota_process(const char *zip_path)
 
 	/* Get ota_process from the first zip package */
 	ret = get_ota_process(zip_path, process_path, ARRAY_128);
+	#ifdef OTA_ZST_TAR
+	if (ret)
+	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	#endif
 
 	/* /ota/process/process -z "zip_path" -p /tmp/ota_pipe */
 	/*temp code*/
@@ -137,13 +142,25 @@ static int32_t ota_process(const char *zip_path)
 	//OTA_LOGINFO("LD:%s\n", ld_env);
 	snprintf(env_ld, sizeof(env_ld), "LD_LIBRARY_PATH=%s", ld_env);
 	env[0] = env_ld;
+	#ifdef __QNX__
 	env[1] = "QH_LOG_CONFIG_CTX=all:slog2=info";
+	#endif
 
 	//printf("path:%s, cmd:%s, env:%s\n", process_path, cmd[1], env[0]);
-
+	#ifdef OTA_ZST_TAR
+	ret = chmod(process_path, 0755);
+	if (ret != 0) {
+		perror("chmod ota_process failed");
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+	#endif
 	ret = execve(process_path, cmd, env);
 	OTA_LOGERR("ota process exit abnormal!!!!,ret:%d errno:%s\n", ret,
 		   strerror(errno));
+#ifdef OTA_ZST_TAR
+err_exit:
+#endif
 	//coverity[misra_c_2012_rule_21_8_violation:SUPPRESS], ## violation reason SYSSW_V_21.8_01
 	exit(-1);
 }
@@ -581,6 +598,8 @@ int32_t otaSetPartition(uint8_t partition)
  * @callergraph
  * @design
  */
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t otaRequestStart(const char *zip_path, ota_update_owner_e owner)
 {
 	pid_t	  pid;
@@ -725,16 +744,20 @@ int32_t otaCheckUpdate(void)
 	ota_update_flag_e update_status = 0;
 	ota_boot_mode_e	  boot_mode = 0;
 	uint32_t	  veeprom_slot = 0;
+	#ifndef OTA_SKIP_MAIN_BACK
 	uint8_t		  bakslot;
+	#endif
 
 	if ((ret = ota_get_next_slot(&veeprom_slot))) {
 		return -(int32_t)OTAERR_IO;
 	}
 
+	#ifndef OTA_SKIP_MAIN_BACK
 	if (ota_back_slot_stat(&bakslot) < 0) {
 		OTA_LOGERR("Get bak slot failed\n");
 		return -(int32_t)OTAERR_IO;
 	}
+	#endif
 
 	if (ota_get_up_status(&update_status) != 0 ||
 	    update_status < OTA_FLAG_NORMAL || update_status > OTA_FLAG_VERIFIED) {
@@ -766,10 +789,12 @@ int32_t otaCheckUpdate(void)
 		return -(int32_t)OTAERR_BOOT_FAILED;
 	}
 
+	#ifndef OTA_SKIP_MAIN_BACK
 	if (bakslot != (uint8_t)0) {
 		OTA_LOGERR("OTA bak slot boot failed\n");
 		return -(int32_t)OTAERR_BOOT_FAILED;
 	}
+	#endif
 
 	if (ota_get_cur_slot() != (int32_t)veeprom_slot) {
 		OTA_LOGERR("OTA ab slot verify failed\n");
@@ -781,11 +806,14 @@ int32_t otaCheckUpdate(void)
 	return 0;
 }
 
+#ifdef __QNX__
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 int32_t otaCloneBackPart(const char *direction)
 {
 	return ota_sync_back_part(direction);
 }
+#endif
 
 /**
  * @NO{S21E03C02I}
@@ -814,7 +842,9 @@ int32_t otaPartitionSync(void)
 	int32_t		ret = 0;
 	uint8_t		flash_ab_update = 0;
 	update_part_t	update_part = { 0 };
+	#ifndef OTA_SKIP_MAIN_BACK
 	ota_update_flag_e m2b_status;
+	#endif
 
 	if (g_is_ota_init == false) {
 		return -(int32_t)OTAERR_NOTINIT;
@@ -840,6 +870,7 @@ int32_t otaPartitionSync(void)
 		}
 	}
 
+	#ifndef OTA_SKIP_MAIN_BACK
 	if (0 == ota_get_backup_up_status(&m2b_status)) {
 		OTA_LOGINFO("m2b_status %d\n", m2b_status);
 	}
@@ -873,6 +904,7 @@ int32_t otaPartitionSync(void)
 	if (0 == ota_get_backup_up_status(&m2b_status)) {
 		OTA_LOGINFO("m2b_status %d\n", m2b_status);
 	}
+	#endif /* OTA_SKIP_MAIN_BACK */
 	if (flash_ab_update == (uint8_t)1) {
 		ret = ota_flash_ab_sync(&update_part);
 		if (ret < 0) {
@@ -882,6 +914,7 @@ int32_t otaPartitionSync(void)
 			goto ret_lock;
 		}
 	}
+	//coverity[misra_c_2012_directive_4_14_violation:SUPPRESS], ## violation reason SYSSW_V_4.14_01
 	ret = ota_mmc_ab_sync(&update_part);
 	if (ret < 0) {
 		OTA_LOGERR("mmc AB part sync failed\n");
@@ -926,6 +959,7 @@ ret_lock:
 int32_t otaMarkOTASuccessful(void)
 {
 	int32_t slot = 0;
+	ota_update_flag_e update_status;
 
 	if (g_is_ota_init == false) {
 		return -(int32_t)OTAERR_NOTINIT;
@@ -946,9 +980,16 @@ int32_t otaMarkOTASuccessful(void)
 		return -(int32_t)OTAERR_IO;
 	}
 
-	if (ota_set_up_status(OTA_FLAG_VERIFIED) != 0) {
-		OTA_LOGERR("Set up status to verified failed\n");
+	if (ota_get_up_status(&update_status)) {
+		OTA_LOGERR("Get update status failed\n");
 		return -(int32_t)OTAERR_IO;
+	}
+
+	if (OTA_FLAG_VERIFY == update_status) {
+		if (ota_set_up_status(OTA_FLAG_VERIFIED) != 0) {
+			OTA_LOGERR("Set up status to verified failed\n");
+			return -(int32_t)OTAERR_IO;
+		}
 	}
 
 	return (int32_t)OTA_SUCCESS;
@@ -1019,11 +1060,15 @@ int32_t otaVerifySecImg(ota_sec_info_t *sec_info)
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void otaClearFlags(void) {
 	ota_update_flag_e update_status = 0;
+	#ifndef OTA_SKIP_MAIN_BACK
 	ota_update_flag_e m2b_status = 0;
+	#endif
+
 	if (ota_get_up_status(&update_status) != 0 ||
 	    (int32_t)update_status < 0 ||  (int32_t)update_status >  (int32_t)OTA_FLAG_VERIFIED) {
 		OTA_LOGERR("get ota update status failed\n");
 	}
+	#ifndef OTA_SKIP_MAIN_BACK
 	if (ota_get_backup_up_status(&m2b_status) != 0 ) {
 		OTA_LOGERR("get ota m2b_status failed, using OTA_FLAG_NORMAL\n");
 		m2b_status = OTA_FLAG_NORMAL;
@@ -1031,12 +1076,14 @@ void otaClearFlags(void) {
 	else {
 		OTA_LOGINFO("m2b_status %d\n", m2b_status);
 	}
+	#endif
 	if (get_file_lock(OTA_LOCK_FILE) != 0) {
 		OTA_LOGERR("OTA_LOCK_FILE flock failed\n");
 		return;
 	}
 	/* This upgrade task is failed */
 	if (update_status != OTA_FLAG_VERIFIED) {
+	#ifndef OTA_SKIP_MAIN_BACK
 		if (m2b_status == OTA_FLAG_NORMAL) {
 			OTA_LOGINFO("Start to sync bak partitions from back to main\n")
 			if (ota_sync_back_part(HSM_B2M_CMD) < 0) {
@@ -1046,6 +1093,7 @@ void otaClearFlags(void) {
 		else {
 			OTA_LOGWARN("main to bak sync in progress, will not do back to main\n");
 		}
+	#endif
 	}
 	ota_set_veeprom_flag_default();
 	if (put_file_lock(OTA_LOCK_FILE) != 0) {
@@ -1076,6 +1124,7 @@ int otaNotifyMCU(hl_ota_msg msg){
 	return notify_mcu((msg2mcu)msg);
 }
 
+#ifdef __QNX__
 /**
  * @NO{S21E03C04U}
  * @ASIL{B}
@@ -1094,6 +1143,7 @@ int otaNotifyMCU(hl_ota_msg msg){
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_03
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7.01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 int otaSetSysVersion(){
 	int32_t		ret = 0;
 	int32_t		current_slot = 0;
@@ -1142,6 +1192,7 @@ int otaSetSysVersion(){
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_03
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 int otaCheckSysVersion(){
 	int32_t		ret = 0;
 	int32_t		current_slot = 0;
@@ -1186,3 +1237,4 @@ int otaCheckSysVersion(){
 
 	return (int32_t)OTA_SUCCESS;
 }
+#endif

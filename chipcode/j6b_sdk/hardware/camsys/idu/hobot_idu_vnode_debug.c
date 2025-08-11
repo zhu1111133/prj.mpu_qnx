@@ -13,13 +13,12 @@
  * GNU General Public License for more details.
  *
  */
-
 #include <osal.h>
 #include "hobot_idu_vnode_debug.h"
 #include "vio_mem.h"
 #define MAX_DUMP_FRAME 30U
 struct hobot_idu_debug_priv *g_debug_priv[IDU_DEV_NUM] = { NULL, NULL };
-
+#ifdef __linux__
 static int32_t dump_file_pre_check(struct hobot_idu_dev *idu, struct dc_hw *hw, u64 val)
 {
 	if (!osal_test_bit((uint32_t)VIO_NODE_START, &idu->vnode.state)) {
@@ -42,22 +41,75 @@ static int32_t dump_file_pre_check(struct hobot_idu_dev *idu, struct dc_hw *hw, 
 
 static int32_t dump_file_func(struct hobot_idu_dev *idu, struct dc_hw *hw, uint32_t index)
 {
+	struct ion_client *i_client = NULL;
+	struct ion_handle *i_handle = NULL;
 	struct frame_info cap_frame;
-	s32 ret = 0;
+	void *vaddr;
 	uint32_t frame_cnt;
+	char file_name[60];
+	struct file *dumpfile;
+	uint32_t buf_size;
+	int32_t ret;
 
-	frame_cnt = (uint32_t)osal_atomic_read(&idu->subnode.vsync.count);
 	ret = vio_subdev_dqbuf(idu->vnode.och_subdev[OCHN_WRITEBACK], &cap_frame);
-	if (ret > 0) {
-		ret = dump_file_func_os(&cap_frame, index, frame_cnt, idu->port, hw->capture.base.width, hw->capture.base.height);
+	if (ret == 0) {
+#ifndef CONFIG_PCIE_HOBOT_EP_DEV_AI
+		i_client = vio_get_ion_client(0);
+		if (i_client == NULL) {
+			vio_subdev_qbuf(idu->vnode.och_subdev[OCHN_WRITEBACK], &cap_frame);
+			IDU_VNODE_ERR("Failed to get ion client\n");
+
+			return -EFAULT;
+		}
+#endif
+		i_handle = ion_import_dma_buf_with_shareid(i_client, cap_frame.ion_id[0][0]);
+		if (IS_ERR_OR_NULL(i_handle)) {
+			vio_subdev_qbuf(idu->vnode.och_subdev[OCHN_WRITEBACK], &cap_frame);
+			IDU_VNODE_ERR("Failed to import dma buf\n");
+
+			return -EFAULT;
+		}
+
+		vaddr = ion_map_kernel(i_client, i_handle);
+		if (IS_ERR_OR_NULL(vaddr)) {
+			ion_free(i_client, i_handle);
+			vio_subdev_qbuf(idu->vnode.och_subdev[OCHN_WRITEBACK], &cap_frame);
+			IDU_VNODE_ERR("Failed to map kernel\n");
+
+			return -EFAULT;
+		}
+
+		frame_cnt = (uint32_t)osal_atomic_read(&idu->subnode.vsync.count);
+		snprintf(file_name, sizeof(file_name), "/userdata/idu%d_dump_%dx%d_nv12_i%d_f%d.yuv",
+			idu->port, hw->capture.base.width, hw->capture.base.height, index, frame_cnt);
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		dumpfile = filp_open(file_name, O_WRONLY | O_CREAT, 0644);
+		if (IS_ERR_OR_NULL(dumpfile)) {
+			ion_unmap_kernel(i_client, i_handle);
+			ion_free(i_client, i_handle);
+			vio_subdev_qbuf(idu->vnode.och_subdev[OCHN_WRITEBACK], &cap_frame);
+			IDU_VNODE_ERR("Failed to open: %s\n", file_name);
+
+			return -EFAULT;
+		}
+
+		buf_size = hw->capture.base.width * hw->capture.base.height * 3U / 2U;
+		ret = (int32_t)kernel_write(dumpfile, vaddr, buf_size, &dumpfile->f_pos);
+		if (ret < 0)
+			IDU_VNODE_ERR("Failed to write: %s (ret = %d)\n", file_name, ret);
+
+		ion_unmap_kernel(i_client, i_handle);
+		ion_free(i_client, i_handle);
+		filp_close(dumpfile, NULL);
+		vio_subdev_qbuf(idu->vnode.och_subdev[OCHN_WRITEBACK], &cap_frame);
 	} else {
 		IDU_VNODE_WARN("No complete capture buffer\n");
 	}
 
-	vio_subdev_qbuf(idu->vnode.och_subdev[OCHN_WRITEBACK], &cap_frame);
-	return ret;
+	return 0;
 }
-
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 static int32_t store_dump_file(void *data, u64 val)
 {
@@ -107,7 +159,7 @@ static int32_t store_dump_file(void *data, u64 val)
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],  ## violation reason SYSSW_V_5.7_01
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 DEFINE_SIMPLE_ATTRIBUTE(dump_file, NULL, store_dump_file, "%llu\n");
-
+#endif
 static int store_config_log_enable(void *data, u64 val)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
@@ -143,7 +195,9 @@ struct dentry *hobot_idu_vnode_create_debugfs(struct hobot_idu_debug_priv *debug
 	}
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	debugfs_create_file("config_log_enable", (umode_t)0644, debugfs, debug_priv, &config_log_enable);
+#ifdef __linux__
 	debugfs_create_file("dump_file", (umode_t)0644, debugfs, debug_priv, &dump_file);
+#endif
 	g_debug_priv[id] = debug_priv;
 	g_debug_priv[id]->id = id;
 

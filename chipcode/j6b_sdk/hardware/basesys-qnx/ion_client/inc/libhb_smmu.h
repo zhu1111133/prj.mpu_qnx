@@ -62,5 +62,6 @@ int32_t hobot_smmu_attach_dev(uint32_t reg_base, int32_t *sid);
 int32_t hobot_smmu_detach_dev(int32_t sid);
 int32_t hobot_smmu_vaddr_to_pa(int32_t sid, uint64_t vaddr, size_t size,
 		dma_addr_t *phys_addr);
+struct device_node* hobot_smmu_get_device_by_base(uint32_t reg_base);
 
 #endif /* HOBOT_SMMU_API_H */

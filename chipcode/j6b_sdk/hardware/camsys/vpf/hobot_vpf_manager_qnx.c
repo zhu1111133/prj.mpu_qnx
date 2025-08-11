@@ -923,7 +923,8 @@ static struct hobot_vpf_dev *vpf_manager_init(void)
 	vpf_set_drvdata(vpf_dev);
 	//vio_get_callback_ops(&g_cim_cops, VIN_MODULE, COPS_0); // TODO: add back later
 	vio_get_callback_ops(&g_camsys_cops, CAMSYS_MODULE, COPS_1);
-	vpf_dev->flowid_mask = ((u32)1u << VIO_MAX_STREAM) - 1u;
+	//vpf_dev->flowid_mask = ((u32)1u << VIO_MAX_STREAM) - 1u;
+	vpf_dev->flowid_mask = VIO_STREAM_MASK;
 
 	return vpf_dev;
 }

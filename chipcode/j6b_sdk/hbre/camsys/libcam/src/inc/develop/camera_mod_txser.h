@@ -97,12 +97,12 @@ typedef struct txser_module_s {
  * @def TXSER_MODULE_GET_EMODE
  * get so_data of emode with txser_emode_type_t struct
  */
-#define TXSER_MODULE_GET_EMODE(m)	((txser_emode_type_t*)((CAMERA_MODULE_GET_DATA(m, 0))))
+#define TXSER_MODULE_GET_EMODE(m)	((txser_emode_type_t*)((CAMERA_MODULE_GET_DATA(m, 0U))))
 /**
  * @def TXSER_MODULE_GET_DREGS
  * get so_data of dump regs with int32_t array
  */
-#define TXSER_MODULE_GET_DREGS(m)	((int32_t *)((CAMERA_MODULE_GET_DATA(m, 1))))
+#define TXSER_MODULE_GET_DREGS(m)	((int32_t *)((CAMERA_MODULE_GET_DATA(m, 1U))))
 
 /**
  * @def TXSER_MODULE_T

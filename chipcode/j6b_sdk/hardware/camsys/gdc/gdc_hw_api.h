@@ -43,8 +43,8 @@ u32 gdc_get_status(const void __iomem *base_addr);
 
 //j6e
 void gdc_fusa_set_pwd(void __iomem *base_addr, u32 pwd);
-void gdc_fusa_set_irq_mask(void __iomem *base_addr, u32 enable);
-u32 gdc_fusa_get_irq_status(void __iomem *base_addr);
+void gdc_set_irq_mask(void __iomem *base_addr, u32 enable);
+u32 gdc_get_irq_status(void __iomem *base_addr);
 
 void gdc_hw_dump(const void __iomem *base_reg);
 

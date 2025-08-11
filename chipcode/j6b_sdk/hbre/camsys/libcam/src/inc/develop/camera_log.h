@@ -79,7 +79,6 @@ typedef enum camera_loglevel_e {
 //coverity[misra_c_2012_rule_20_1_violation:SUPPRESS], ## violation reason SYSSW_V_20.1_01
 #include <logging.h>
 
-#if 1
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define camera_printLog_dbg(fmt, ...)	android_printLog(3, NULL, fmt, ##__VA_ARGS__)  /*PRQA S 0342,1038*/
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
@@ -88,17 +87,6 @@ typedef enum camera_loglevel_e {
 #define camera_printLog_warn(fmt, ...)	android_printLog(5, NULL, fmt, ##__VA_ARGS__)  /*PRQA S 0342,1038*/
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define camera_printLog_err(fmt, ...)	android_printLog(6, NULL, fmt, ##__VA_ARGS__)  /*PRQA S 0342,1038*/
-#else
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define camera_printLog_dbg(fmt, ...)	printf(fmt, ##__VA_ARGS__)  /*PRQA S 0342,1038*/
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define camera_printLog_info(fmt, ...)	printf(fmt, ##__VA_ARGS__)  /*PRQA S 0342,1038*/
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define camera_printLog_warn(fmt, ...)	printf(fmt, ##__VA_ARGS__)  /*PRQA S 0342,1038*/
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define camera_printLog_err(fmt, ...)	printf(fmt, ##__VA_ARGS__)  /*PRQA S 0342,1038*/
-#endif
-
 #else
 #include <stdio.h>
 
@@ -114,7 +102,6 @@ typedef enum camera_loglevel_e {
 
 extern void camera_log_warpper(camera_loglevel_t level, const char *format, ...);
 #endif /* HOBOT_MCU_CAMSYS */
-
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define cam_err(fmt, ...)		camera_log_warpper(CAM_ERR, pr_fmt(fmt), ##__VA_ARGS__)  /*PRQA S 0342,1038*/
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01

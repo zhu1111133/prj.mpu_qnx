@@ -3447,8 +3447,6 @@ uint16_t ar0820_trigger_gpio_setting[][8] = {
 
 uint32_t ar0820_enalbe_embedded[] = {
 	0x3064, 0x0100,
-	0x3040, 0x0000,
-	0x31D2, 0x1234,
 };
 
 uint32_t ar0820_datatype_raw16[] = {

@@ -19,31 +19,57 @@ extern "C" {
 #endif /* __cplusplus */
 
 /* clk config */
-#ifdef CONFIG_J6E_SPARKLER
-#define DSP_FREQ					(12000000UL)
-#else
-#define DSP_FREQ					(1000000000UL)
+#ifdef CONFIG_J6X_SPARKLER
+#  if defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+#    define DSP_FREQ (18000000UL)
+#  else
+#    define DSP_FREQ (12000000UL)
+#  endif
+#else /*CONFIG_J6X_SPARKLER end*/
+#  if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#    define DSP_FREQ (800000000UL)
+#  else
+#    define DSP_FREQ (1000000000UL)
+#  endif
 #endif
-#define TICK_CYCLES					(xos_get_clock_freq()/100U)		/* 10ms a tick */
+
+/* 10ms a tick */
+#define TICK_CYCLES (xos_get_clock_freq()/100U)
 
 /* mem config */
-#define VDSP_TCM_BASE_ADDR				(0x08000000)
-#define VDSP_TCM_SIZE               			(0x90000)
-#define VDSP_DTCM_SIZE               			(0x40000U)
-
-#define VDSP_RESERVED_IOVA_DDR				(0xF0000000)
-#ifdef CONFIG_VDSP0
-#define ARM_RESERVED_PA_DDR				(0xB0000000)
-#define ARM_RESERVED_SIZE               		(0x4000000)
-#elif CONFIG_VDSP1
-#define ARM_RESERVED_PA_DDR				(0xB0000000)
-#define ARM_RESERVED_SIZE               		(0x4000000)
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define VDSP_TCM_BASE_DEV_ADDR				(0x23000000)
 #else
+#define VDSP_TCM_BASE_DEV_ADDR				(0x08000000)
 #endif
 
+#define VDSP_TCM_BASE_ADDR				(VDSP_TCM_BASE_DEV_ADDR)
+#define ARM_RESERVED_PA_DDR				(0xB0000000)
+
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define VDSP_TCM_SIZE               			(0x100000)
+#else
+#define VDSP_TCM_SIZE               			(0x90000)
+#endif
+
+#define VDSP_DTCM_SIZE               			(0x40000U)
+
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define VDSP_RESERVED_IOVA_DDR				(0xB0000000)
+#else
+#define VDSP_RESERVED_IOVA_DDR				(0xF0000000)
+#endif
+
+#define ARM_RESERVED_SIZE				(0x4000000)
+
 /* IPC share mem config */
-#define VDSP_IPC_MEM_ADDR_ACORE				(0xB3FDE000)
+#define VDSP_IPC_MEM_ADDR_PA				(0xB3FDE000)
+#define VDSP_IPC_MEM_ADDR_ACORE				(VDSP_IPC_MEM_ADDR_PA + xthal_get_prid() * 0x08000000)
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define VDSP_IPC_MEM_ADDR_VDSP				(VDSP_IPC_MEM_ADDR_PA)
+#else
 #define VDSP_IPC_MEM_ADDR_VDSP				(0xF3FDE000)
+#endif
 
 /* uart config */
 #define UART0_BASE					(CPU_UART0_REG_BASE)
@@ -52,49 +78,80 @@ extern "C" {
 #define UART3_BASE					(CPU_UART1_REG_BASE)
 #define UART4_BASE					(CPU_UART1_REG_BASE)
 #define UART_BASE					UART1_BASE
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+// J6P
+#define UART_CLK_SRC					(18000000UL)
+#define UART_BAUDRATE					(576000U)
+#else
+// J6E
 #define UART_CLK_SRC					(200000000UL)
 #define UART_BAUDRATE					(115200U)
-/* open this macro when vdsp use uart only */
-//#define CONFIG_UART_INIT_BY_VDSP
+#endif
+
+#if defined CONFIG_J6X_SPARKLER
+/* open this macro when vdsp use uart only, generally acore uart already init when boot */
+// #define CONFIG_UART_INIT_BY_VDSP
+#endif
 
 /* mailbox config */
-#define MBOX_RPMSG_IPCM					(0U)/**< mbox ipcm id for rpmsg */
-#define MBOX_RPMSG_CHAN					(9U)/**< mbox channel id for rpmsg */
-#define MBOX_RPMSG_SEND_MBOX				(15)/**< send mbox id for rpmsg */
-#define MBOX_RPMSG_RECV_MBOX				(31)/**< recv mbox id for rpmsg */
-#define MBOX_RPMSG_LOCAL_ID				(15)/**< mbox local id for rpmsg */
-#define MBOX_RPMSG_REMOTE_ID				(31)/**< mbox remote id for rpmsg */
-#define MBOX_RPMSG_IRQ					(9)/**< mbox irq for rpmsg */
-#define MBOX_RPMSG_TIMEOUT				(1)/**< mbox timeout for rpmsg */
-#define MBOX_RPMSG_TRANS_FLGAS				(0x0)/**< mbox trans_flags for rpmsg */
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+#define HW_MBOX_BASE_ID					(7)
+#define HW_MBOX_ID_OFFSET				(16)
+#define HW_MBOX_IRQ_OFFSET				(27)
+#define HW_MBOX_CHAN_OFFSET				(7U)
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define HW_MBOX_BASE_ID					(5)
+#define HW_MBOX_ID_OFFSET				(8)
+#define HW_MBOX_IRQ_OFFSET				(23)
+#define HW_MBOX_CHAN_OFFSET				(3U)
+#else
+#define HW_MBOX_BASE_ID					(13)
+#define HW_MBOX_ID_OFFSET				(16)
+#define HW_MBOX_IRQ_OFFSET				(7)
+#define HW_MBOX_CHAN_OFFSET				(7U)
+#endif
 
-#define MBOX_BOOT_IPCM					(0U)/**< mbox ipcm id for rpmsg */
-#define MBOX_BOOT_CHAN					(8U)/**< mbox channel id for rpmsg */
-#define MBOX_BOOT_SEND_MBOX				(14)/**< send mbox id for rpmsg */
-#define MBOX_BOOT_RECV_MBOX				(30)/**< recv mbox id for rpmsg */
-#define MBOX_BOOT_LOCAL_ID				(14)/**< mbox local id for rpmsg */
-#define MBOX_BOOT_REMOTE_ID				(30)/**< mbox remote id for rpmsg */
-#define MBOX_BOOT_IRQ					(8)/**< mbox irq for rpmsg */
-#define MBOX_BOOT_TIMEOUT				(1)/**< mbox timeout for rpmsg */
-#define MBOX_BOOT_TRANS_FLGAS				(0x5)/**< mbox trans_flags for rpmsg */
+#define MBOX_IPC_IPCM  					(0U)/**< mbox ipcm id */
 
-#define MBOX_LOG_IPCM					(0U)/**< mbox ipcm id for rpmsg */
-#define MBOX_LOG_CHAN					(7U)/**< mbox channel id for rpmsg */
-#define MBOX_LOG_SEND_MBOX				(13)/**< send mbox id for rpmsg */
-#define MBOX_LOG_RECV_MBOX				(29)/**< recv mbox id for rpmsg */
-#define MBOX_LOG_LOCAL_ID				(13)/**< mbox local id for rpmsg */
-#define MBOX_LOG_REMOTE_ID				(29)/**< mbox remote id for rpmsg */
-#define MBOX_LOG_IRQ					(7)/**< mbox irq for rpmsg */
-#define MBOX_LOG_TIMEOUT				(1)/**< mbox timeout for rpmsg */
-#define MBOX_LOG_TRANS_FLGAS				(0x5)/**< mbox trans_flags for rpmsg */
+#define MBOX_RPMSG_IPCM					(MBOX_IPC_IPCM)/**< mbox ipcm id for log */
+#define MBOX_RPMSG_CHAN					(2U + HW_MBOX_CHAN_OFFSET)/**< mbox channel id for log */
+#define MBOX_RPMSG_SEND_MBOX				(2 + HW_MBOX_BASE_ID)/**< send mbox id for log */
+#define MBOX_RPMSG_RECV_MBOX				(2 + HW_MBOX_BASE_ID + HW_MBOX_ID_OFFSET)/**< recv mbox id for log */
+#define MBOX_RPMSG_LOCAL_ID				(MBOX_RPMSG_SEND_MBOX)/**< mbox local id for log */
+#define MBOX_RPMSG_REMOTE_ID				(MBOX_RPMSG_RECV_MBOX)/**< mbox remote id for log */
+#define MBOX_RPMSG_IRQ					(2 + HW_MBOX_IRQ_OFFSET)/**< mbox irq for log */
+#define MBOX_RPMSG_TIMEOUT				(1)/**< mbox timeout for log */
+#define MBOX_RPMSG_TRANS_FLGAS				(0x0)/**< mbox trans_flags for log */
 
-#define MBOX_IPC_IPCM  					(0U)
+#define MBOX_BOOT_IPCM					(MBOX_IPC_IPCM)/**< mbox ipcm id for boot */
+#define MBOX_BOOT_CHAN					(1U + HW_MBOX_CHAN_OFFSET)/**< mbox channel id for boot */
+#define MBOX_BOOT_SEND_MBOX				(1 + HW_MBOX_BASE_ID)/**< send mbox id for boot */
+#define MBOX_BOOT_RECV_MBOX				(1 + HW_MBOX_BASE_ID + HW_MBOX_ID_OFFSET)/**< recv mbox id for boot */
+#define MBOX_BOOT_LOCAL_ID				(MBOX_BOOT_SEND_MBOX)/**< mbox local id for boot */
+#define MBOX_BOOT_REMOTE_ID				(MBOX_BOOT_RECV_MBOX)/**< mbox remote id for boot */
+#define MBOX_BOOT_IRQ					(1 + HW_MBOX_IRQ_OFFSET)/**< mbox irq for boot */
+#define MBOX_BOOT_TIMEOUT				(1)/**< mbox timeout for boot */
+#define MBOX_BOOT_TRANS_FLGAS				(0x5)/**< mbox trans_flags for boot */
+
+#define MBOX_LOG_IPCM					(MBOX_IPC_IPCM)/**< mbox ipcm id for log */
+#define MBOX_LOG_CHAN					(0U + HW_MBOX_CHAN_OFFSET)/**< mbox channel id for log */
+#define MBOX_LOG_SEND_MBOX				(0 + HW_MBOX_BASE_ID)/**< send mbox id for log */
+#define MBOX_LOG_RECV_MBOX				(0 + HW_MBOX_BASE_ID + HW_MBOX_ID_OFFSET)/**< recv mbox id for log */
+#define MBOX_LOG_LOCAL_ID				(MBOX_LOG_SEND_MBOX)/**< mbox local id for log */
+#define MBOX_LOG_REMOTE_ID				(MBOX_LOG_RECV_MBOX)/**< mbox remote id for log */
+#define MBOX_LOG_IRQ					(0 + HW_MBOX_IRQ_OFFSET)/**< mbox irq for log */
+#define MBOX_LOG_TIMEOUT				(1)/**< mbox timeout for log */
+#define MBOX_LOG_TRANS_FLGAS				(0x5)/**< mbox trans_flags for log */
 
 /* dsp log config */
 #define DSP_LOG_SIZE					(0x2000U)
 
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define HW_SPINLOCK_ID_VDSP0_SHM_LOG			(140)
+#else
 #define HW_SPINLOCK_ID_VDSP0_SHM_LOG			(144)
-#define HW_SPINLOCK_ID_VDSP1_SHM_LOG			(145)
+#endif
+#define HW_SPINLOCK_ID_VDSP1_SHM_LOG			(176)
 
 /* boot event mask */
 #define BOOT_SERVER_WAIT_TIMEOUT_MS			(1000U) /* timeout ms */
@@ -154,20 +211,29 @@ extern "C" {
 #define DSP_ARITHMETIC_INJECT				"arithmetic_injection"
 
 // register interrupt for waiti
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+#define CPUSYS_ROUTER_TRIG_VDSP_OFFSET 		(0x1000U + (uint32_t)xthal_get_prid() * 8u)
+#define CPUSYS_ROUTER_TRIG_ACORE_OFFSET 		(0x1010U + (uint32_t)xthal_get_prid() * 4u)
+#define CPU_TRIG_VDSP_INTERRUPT0			(36U)
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIE
+#define CPUSYS_ROUTER_TRIG_VDSP_OFFSET 		(0x7000U)
+#define CPUSYS_ROUTER_TRIG_ACORE_OFFSET 		(0x400CU)
 #define CPU_TRIG_VDSP_INTERRUPT0			(10U)
 #define CPU_TRIG_VDSP_INTERRUPT1			(11U)
 #define CPU_TRIG_VDSP_INTERRUPT2			(12U)
 #define CPU_TRIG_VDSP_INTERRUPT3			(13U)
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+// TODO
+#define CPUSYS_ROUTER_TRIG_VDSP_OFFSET 		(0x1000U + (uint32_t)xthal_get_prid() * 8u)
+#define CPUSYS_ROUTER_TRIG_ACORE_OFFSET 		(0x1010U + (uint32_t)xthal_get_prid() * 4u)
+#define CPU_TRIG_VDSP_INTERRUPT0			(36U)
+#else
+#error "unsupport CONFIG_ARCH_HOBOT_SOC"
+#endif
 
 /* stl poll config */
-// TODO
 #define CONFIG_STL_THREAD
 #define STL_THREAD_TEST_PERIOD				(133U)
-
-
-/* test config */
-// #define CONFIG_STRESS_TEST
-
 
 /* register mpu config */
 void config_reg_mpu_region_attr(void);
@@ -252,4 +318,5 @@ int32_t stl_thread_func(void * arg, int32_t unused);
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */
+
 #endif /* HB_HARDWARE_CFG_H */

@@ -37,6 +37,11 @@ void config_reg_mpu_region_attr(void)
 	/* config mpu region attr for cpu uart1 */
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	xthal_mpu_set_region_attribute((void*)CPU_UART1_REG_BASE, CPU_UART1_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT);
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+	/* config mpu region attr for cpu mbox0 */
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+	xthal_mpu_set_region_attribute((void*)CPU_MBOX0_REG_BASE, CPU_MBOX0_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT);
+#endif
 	/* config mpu region attr for cpu mbox1 */
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	xthal_mpu_set_region_attribute((void*)CPU_MBOX1_REG_BASE, CPU_MBOX1_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT);
@@ -46,12 +51,24 @@ void config_reg_mpu_region_attr(void)
 	/* config mpu region attr for cpu hwspinlock ins0 */
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	xthal_mpu_set_region_attribute((void*)CPU_HWSPINLOCK_INS0_REG_BASE, CPU_HWSPINLOCK_INS0_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT);
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIP || defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 	/* config mpu region attr for cpu hwspinlock ins1 */
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	xthal_mpu_set_region_attribute((void*)CPU_HWSPINLOCK_INS1_REG_BASE, CPU_HWSPINLOCK_INS1_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT);
+#endif
 	/* config mpu region attr for cpusys router */
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	xthal_mpu_set_region_attribute((void*)CPUSYS_ROUTER_REG_BASE, CPUSYS_ROUTER_REG_LENGTH, XTHAL_AR_RWXrwx, XTHAL_MEM_DEVICE, XTHAL_CAFLAG_EXACT);
+}
+
+/* get ipcm base*/
+static inline uint32_t get_ipcmbase(void)
+{
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+	return CPU_IPCM0_BASE + xthal_get_prid() * IPCM_SIZE;
+#else
+	return CPU_IPCM1_BASE;
+#endif
 }
 
 /* mbox for boot*/
@@ -94,9 +111,11 @@ void mbox_config_chan_boot(void)
 
 void mbox_deconfig_chan_boot(void)
 {
+	uint32_t ipcm_base = get_ipcmbase();
+
 	(void)hb_mbox_close_chan(MBOX_BOOT_IPCM, MBOX_BOOT_CHAN);
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
-	(void)com_clear_src((uint8_t *)CPU_IPCM1_BASE, MBOX_BOOT_SEND_MBOX, MBOX_BOOT_LOCAL_ID);
+	(void)com_clear_src((uint8_t *)ipcm_base, MBOX_BOOT_SEND_MBOX, MBOX_BOOT_LOCAL_ID);
 }
 
 static int32_t mbox_send_notify_boot(uint32_t reason)
@@ -184,10 +203,12 @@ void mbox_config_chan_log(void)
 
 void mbox_deconfig_chan_log(void)
 {
+	uint32_t ipcm_base = get_ipcmbase();
+
 	mbox_log_disable();
 	(void)hb_mbox_close_chan(MBOX_LOG_IPCM, MBOX_LOG_CHAN);
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
-	(void)com_clear_src((uint8_t *)CPU_IPCM1_BASE, MBOX_LOG_SEND_MBOX, MBOX_LOG_LOCAL_ID);
+	(void)com_clear_src((uint8_t *)ipcm_base, MBOX_LOG_SEND_MBOX, MBOX_LOG_LOCAL_ID);
 }
 
 static int32_t mbox_send_notify_log(uint32_t reason)
@@ -252,9 +273,11 @@ void mbox_config_chan_rpmsg(void)
 
 void mbox_deconfig_chan_rpmsg(void)
 {
+	uint32_t ipcm_base = get_ipcmbase();
+
 	(void)hb_mbox_close_chan(MBOX_RPMSG_IPCM, MBOX_RPMSG_CHAN);
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
-	(void)com_clear_src((uint8_t *)CPU_IPCM1_BASE, MBOX_RPMSG_SEND_MBOX, MBOX_RPMSG_LOCAL_ID);
+	(void)com_clear_src((uint8_t *)ipcm_base, MBOX_RPMSG_SEND_MBOX, MBOX_RPMSG_LOCAL_ID);
 }
 
 int32_t mbox_send_notify_rpmsg(void)
@@ -276,7 +299,7 @@ int32_t vdsp_vic_int_to_acore(uint32_t dsp_id, uint32_t reason)
 {
 	int32_t  ret = 0;
 
-	if (NUM_VDSP0 == dsp_id) {
+	if (NUM_VDSP0 == dsp_id || NUM_VDSP1 == dsp_id) {
 		if (IPI_REASON_RPMSG == reason) {
 			ret = mbox_send_notify_rpmsg();
 		} else if (IPI_REASON_BOOT_SYNC == reason) {
@@ -286,9 +309,6 @@ int32_t vdsp_vic_int_to_acore(uint32_t dsp_id, uint32_t reason)
 		} else {
 			//other reason
 		}
-	} else if (NUM_VDSP1 == dsp_id) {
-		printf("%s: J6E dsp1 no supported", __func__);
-		return VDSP_ERR_INVALID_PARAMS;
 	} else {
 		printf("%s: invalid dsp id %d", __func__, dsp_id);
 		return VDSP_ERR_INVALID_PARAMS;
@@ -299,11 +319,13 @@ int32_t vdsp_vic_int_to_acore(uint32_t dsp_id, uint32_t reason)
 
 void mbox_deconfig_chan_ipc(void)
 {
+	uint32_t ipcm_base = get_ipcmbase();
+
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	for (uint8_t i = 0; i < INS_ENABLE_NUM; i++) {
 		(void)hb_mbox_close_chan(MBOX_IPC_IPCM, i);
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
-		(void)com_clear_src((uint8_t *)CPU_IPCM1_BASE, g_mcdev[i].send_mbox_id, g_mcdev[i].local_id);
+		(void)com_clear_src((uint8_t *)ipcm_base, g_mcdev[i].send_mbox_id, g_mcdev[i].local_id);
 	}
 }
 
@@ -364,13 +386,13 @@ int32_t vdsp_server_waitall_timeout(uint64_t msecs)
 void hb_vdsp_sync_stop(void)
 {
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
-	*(volatile uint32_t *)(CPUSYS_ROUTER_REG_BASE + 0x400CU) = (1U);
+	*(volatile uint32_t *)(CPUSYS_ROUTER_REG_BASE + CPUSYS_ROUTER_TRIG_ACORE_OFFSET) = (1U);
 }
 
 // register interrupt for waiti
 void hb_vdsp_reginter_trig(uint32_t intidx)
 {
-	uint32_t retint_trigrreg = CPUSYS_ROUTER_REG_BASE + 0x7000U + (intidx - CPU_TRIG_VDSP_INTERRUPT0) * 4U;
+	uint32_t retint_trigrreg = CPUSYS_ROUTER_REG_BASE + CPUSYS_ROUTER_TRIG_VDSP_OFFSET + (intidx - CPU_TRIG_VDSP_INTERRUPT0) * 4U;
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	*(volatile uint32_t *)(retint_trigrreg) = (1U);
 	printf("%s-%d intidx=%d trigrreg=0x%x.\n", __func__, __LINE__, intidx, retint_trigrreg);
@@ -379,7 +401,7 @@ void hb_vdsp_reginter_trig(uint32_t intidx)
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 void hb_vdsp_reginter_clear(uint32_t intidx)
 {
-	uint32_t retint_clearreg = CPUSYS_ROUTER_REG_BASE + 0x7000U + (intidx - CPU_TRIG_VDSP_INTERRUPT0) * 4U;
+	uint32_t retint_clearreg = CPUSYS_ROUTER_REG_BASE + CPUSYS_ROUTER_TRIG_VDSP_OFFSET + (intidx - CPU_TRIG_VDSP_INTERRUPT0) * 4U;
 	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 	*(volatile uint32_t *)(retint_clearreg) = (0U);
 	printf("%s-%d intidx=%d clearreg=0x%x.\n", __func__, __LINE__, intidx, retint_clearreg);

@@ -7,8 +7,11 @@
 
 #ifndef __CALIB_IQ_CTRL_H__
 #define __CALIB_IQ_CTRL_H__ /* PRQA S 0603*/ /*macro*/
-
+#if defined __linux__
+#include <linux/types.h>
+#elif defined __QNX__
 #include "osal.h"
+#endif
 #include "iq_ctrl_ops.h"
 #include "hobot_sensor_uapi.h"
 
@@ -44,15 +47,16 @@
 #define CALIBRATION_CIM_DPC_DIFF_THRESHOLD_LUT (320u) /**< calibration param, cim dpc diff threshold parameter */
 
 //coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
-#define CALIBRATION_CIM_RGBIR_IRREMOVE_LUT_H_TEMPER (321u) /**< calibration param, cim rgbir irremove config parameter */
+#define CALIBRATION_CIM_RGBIR_IRREMOVE_LUT_A (321u) /**< calibration param, cim rgbir irremove config parameter */
 //coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
-#define CALIBRATION_CIM_RGBIR_IRREMOVE_LUT_M_TEMPER (322u) /**< calibration param, cim rgbir irremove config parameter */
-#define CALIBRATION_CIM_RGBIR_IRREMOVE_LUT_L_TEMPER (323u) /**< calibration param, cim rgbir irremove config parameter */
+#define CALIBRATION_CIM_RGBIR_IRREMOVE_LUT_TL84 (322u) /**< calibration param, cim rgbir irremove config parameter */
+#define CALIBRATION_CIM_RGBIR_IRREMOVE_LUT_D50 (323u) /**< calibration param, cim rgbir irremove config parameter */
 //coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
-#define CALIBRATION_CIM_RGBIR_BLENDING_LUT_H_TEMPER (324u) /**< calibration param, cim rgbir blend config parameter */
+#define CALIBRATION_CIM_RGBIR_BLENDING_LUT_A (324u) /**< calibration param, cim rgbir blend config parameter */
 //coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
-#define CALIBRATION_CIM_RGBIR_BLENDING_LUT_M_TEMPER (325u) /**< calibration param, cim rgbir blend config parameter */
-#define CALIBRATION_CIM_RGBIR_BLENDING_LUT_L_TEMPER (326u) /**< calibration param, cim rgbir blend config parameter */
+#define CALIBRATION_CIM_RGBIR_BLENDING_LUT_TL84 (325u) /**< calibration param, cim rgbir blend config parameter */
+#define CALIBRATION_CIM_RGBIR_BLENDING_LUT_D50 (326u) /**< calibration param, cim rgbir blend config parameter */
+#define CALIBRATION_CIM_RGBIR_SHIFT (327u) /**< calibration param, cim rgbir shift bit parameter */
 
 #define CALIBRATION_YNR_OFFSET (400u) /**< calibration param, ynr parameter offset */
 #define CALIBRATION_YNR_CONFIG (401u) /**< calibration param, ynr config parameter */
@@ -80,7 +84,7 @@
 #define CALIBRATION_YNR_3DNR_MOTION_MAP_OUT_LUT (418u) /**< calibration param, ynr 3dnr motion map out lut */
 #define CALIBRATION_YNR_3DNR_FRAME_DEVIATION_LUT (419u)
 
-#define SENSOR_IQ_MAX_CALIB_DATA_SIZE (524288u) /**< malloc calib data size, 512* 1024 */
+#define SENSOR_IQ_MAX_CALIB_DATA_SIZE (131072u) /**< malloc calib data size, 128* 1024 */
 #define SENSOR_IQ_MAX_CTX_NUM (24u) /**< iq max pipeline id */
 #define IQ_CALIBRATION_TOTAL_SIZE (500u) /**< calibration lut cols total size */
 
@@ -223,6 +227,11 @@ typedef struct iq_cim_rgbir_blending_config_s {
 	uint32_t scale_rate_min; // range [0, scale_rate_max]
 	uint32_t scale_rate_max; // range [0, 1792]
 } iq_cim_rgbir_blending_config_t;
+
+typedef struct iq_cim_rgbir_shift_config_s {
+	uint32_t dec_shift_bit; // range [0, blending_thres_h]
+	uint32_t cpd_shift_bit; // range [0, clip_val_diff_blc]
+} iq_cim_rgbir_shift_config_t;
 
 typedef struct iq_cim_blc_config_s {
 	uint32_t blc_enable; // range [0, 1]

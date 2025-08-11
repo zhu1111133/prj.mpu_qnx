@@ -29,6 +29,11 @@ int32_t hb_reboot_reason_get(uint32_t *reason, uint64_t *timestamp, uint8_t *rea
 	struct arm_smccc_res res;
 	phys_addr_t addr;
 
+	if (hb_rr_data == NULL) {
+		pr_err("please init reboot reason drv\n");
+		return -1;
+	}
+
 	addr = virt_to_phys(reason_name);
 
 	arm_smccc_smc(hb_rr_data->fid, hb_rr_data->g_cmd,
@@ -52,6 +57,11 @@ int32_t hb_reboot_reason_set(enum hb_reboot_reason_setsel reason_id)
 	uint32_t magic;
 
 	debug("%s set reason_id:%d\n", __func__, reason_id);
+
+	if (hb_rr_data == NULL) {
+		pr_err("please init reboot reason drv\n");
+		return -1;
+	}
 
 	switch (reason_id) {
 		case HB_REBOOT_REASON_NORMAL:

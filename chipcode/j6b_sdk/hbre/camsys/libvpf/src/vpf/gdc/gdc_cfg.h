@@ -54,6 +54,12 @@ typedef struct gdc_cfg_s {
     */
     uint32_t fb_buf_num;
     /**
+    * @var gdc_cfg_s::timeout
+    * timeout(milliseconds) period for waiting for output buffer.
+    * range:N/A; default: N/A
+    */
+    uint32_t time_out;
+    /**
     * @var gdc_cfg_s::in_buf_noclean
     * gdc input buffer not clean parameters.
     * range:N/A; default: N/A
@@ -83,6 +89,18 @@ typedef struct gdc_cfg_s {
     * range:N/A; default: N/A
     */
     uint32_t gdc_pipeline;
+    /**
+    * @var gdc_cfg_s::hw_id
+    * gdc pipline parameters.
+    * range:N/A; default: N/A
+    */
+	uint32_t hw_id;
+    /**
+    * @var gdc_cfg_s::format
+    * it define pixel bit witdh of y plane(0->8bit, 1->10bit, 2->12bit).
+    * range:0/1/2; default: 0
+    */
+	uint32_t format;
 } gdc_cfg_t;
 
 #define GDC_MIN_WIDTH 96u
@@ -93,7 +111,11 @@ typedef struct gdc_cfg_s {
 #define GDC_DIVIDE_2 2u
 #define GDC_MAX_BUF 32u
 #define GDC_ALIGN_16 16u
+#define GDC_MAX_HW_ID (1u)
+#define GDC_SIGIB_Y8_UV88_FORMAT 0u
+#define GDC_SIGIB_Y10_UV88_FORMAT 1u
+#define GDC_SIGIB_Y12_UV88_FORMAT 2u
 
-int32_t gdc_node_parser_config(const void *root, gdc_cfg_t *cfg);
+extern int32_t gdc_node_parser_config(const void *root, gdc_cfg_t *cfg);
 
 #endif

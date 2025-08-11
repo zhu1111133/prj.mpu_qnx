@@ -1179,7 +1179,7 @@ kprintf("writing GICD_ICENABLER/ICPENDR/IGROUPR/IGRPMODERn<%u> @ 0x%P/%P/%P/%P\n
 		}
 
 		/* set pps irq to dege triggered */
-		pps_set_intr_trig_mode();
+		// pps_set_intr_trig_mode();
 
 		add_interrupt(intrinfo);
 	}

@@ -111,7 +111,6 @@ static void show_usage(char *process)
 	       "   -n, --noreboot                     request ota without reboot.\n"
 	       "   -c, --checksign                    signature check.\n"
 	       "   -i, --signature                    signature information file.\n"
-	       "   -f, --force                        reboot to recovery mode and start force upgrading automatically.\n"
 #ifdef OTA_NON_PCV
 	       "   -k, --skip_set_partition           skipping setting partition to the opposite.\n"
 #endif
@@ -211,7 +210,7 @@ static int ota_system_exe(const char *cmd)
 	return -1;
 }
 
-#ifdef KERNEL_VER
+#ifdef __linux__
 /**
  * @NO{S21E03C01U}
  * @ASIL{B}

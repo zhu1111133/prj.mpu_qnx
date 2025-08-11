@@ -418,7 +418,7 @@ hb_s32 MRTaskSetVideoSourceExLocked(MRTaskContext * task, media_recorder_context
 
 	return ret;
 }
-
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 hb_s32 MRTaskGetAudioSourceLocked(MRTaskContext * task, media_recorder_context_t *ctx,
 		mr_audio_encoder_params_t *params)
 {
@@ -463,6 +463,7 @@ hb_s32 MRTaskGetAudioSourceLocked(MRTaskContext * task, media_recorder_context_t
 }
 
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 hb_s32 MRTaskSetAudioSourceLocked(MRTaskContext * task, media_recorder_context_t *ctx,
 		const mr_audio_encoder_params_t *params)
 {

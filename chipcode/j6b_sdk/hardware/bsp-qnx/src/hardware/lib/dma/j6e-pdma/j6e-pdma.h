@@ -18,7 +18,12 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <hw/dma.h>
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define DWC_PDMA_BASE                   (0x2501E000ul)
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 #define DWC_PDMA_BASE                   (0x39090000ul)
+#endif
 #define DWC_PDMA_OFFSET_CHAN            (0x1000ul)
 #define DWC_DMAC_SIZE                   (0x10000ul)
 #define DWC_NUM_BYTE_REGISTERS          (0x1000ul)
@@ -30,18 +35,23 @@
 
 /** xDMA driver description string */
 #ifndef SEM_XDMA_DESCRIPTION_STR
-    #define SEM_XDMA_DESCRIPTION_STR    "J6E PDMA Controller driver"
+    #define SEM_XDMA_DESCRIPTION_STR    "J6B PDMA Controller driver"
 #endif
 
-#define XDMA_CHANNEL_NUM                (28u)
+#define XDMA_CHANNEL_NUM                (7u)
 #define XDMA_FIRST_CHANNEL              (0)
-#define XDMA_LAST_CHANNEL               (27)
+#define XDMA_LAST_CHANNEL               (6)
 #define XDMA_MAX_TRANS_SIZE             (0x10000)
 #define XDMA_UPPER_LIMIT                (0xFFFFFFFFFFFFFFFFul)
 #define XDMA_LOWER_LIMIT                (0)
 #define RELEASED                        (1)
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define DMA_INTERRUPT                   (106+32)
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 #define DMA_INTERRUPT                   (177+32)
+#endif
 #define XDMA_DMAC_AP_NUM                (2)
 #define MAX_BLOCK_SIZE                  (0x1000)
 #define EVENT_VALID                     (1)
@@ -325,41 +335,53 @@ void j6e_pdma_set_lli(const struct j6e_pdmac_chan *const j6e_chan,const struct h
 bool j6e_pdma_chan_is_hw_enable(const struct j6e_pdmac_chan *const j6e_chan);
 void j6e_pdma_chan_irq_clear(struct j6e_pdmac_chan *const j6e_chan, const uint32_t irq_mask);
 void j6e_pdma_chan_irq_enable_mask(struct j6e_pdmac_chan *const j6e_chan, const uint32_t irq_mask);
-void j6e_pdma_chan_dump_reg(struct j6e_pdmac_chan *const j6e_chan);
 int32_t j6e_pdma_chan_abort(struct j6e_pdmac_chan *const j6e_chan);
 int32_t j6e_pdma_chan_set_ctrl(const struct hobot_xfer_params * const params, uint32_t * const ch_ctrl);
 int dwc_dma_set_channel_timeout(void* const handle, int32_t timeout);
 uint16_t hb_pdma_chan_crc_axi(uint64_t addr, uint32_t burst_length, uint32_t block_ts);
 uint16_t hb_pdma_chan_crc_apb(uint64_t addr, uint32_t addr_fix, uint32_t apb_vld, uint32_t block_ts);
+void j6e_pdma_chan_set_fifo_timeout(struct j6e_pdmac_chan *const j6e_chan,int32_t timeout);
 
 
-inline void j6e_dmac_chan_iowrite32(struct j6e_pdmac_chan *const j6e_chan, const uint32_t reg, const uint32_t val)
+
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+static inline void j6e_dmac_chan_iowrite32(struct j6e_pdmac_chan *const j6e_chan, const uint32_t reg, const uint32_t val)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 	iowrite32(val, j6e_chan->regs_base + reg);
 }
 
-inline uint32_t j6e_dmac_chan_ioread32(const struct j6e_pdmac_chan *const j6e_chan, const uint32_t reg)
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+static inline uint32_t j6e_dmac_chan_ioread32(const struct j6e_pdmac_chan *const j6e_chan, const uint32_t reg)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 	return ioread32(j6e_chan->regs_base + reg);
 }
 
-inline uint32_t j6e_pdma_chan_irq_read(const struct j6e_pdmac_chan *const j6e_chan)
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+static inline uint32_t j6e_pdma_chan_irq_read(const struct j6e_pdmac_chan *const j6e_chan)
 {
 	return j6e_dmac_chan_ioread32(j6e_chan, PDMA_INTERRUPT_STATUS) & (uint32_t)PDMA_INT_ALL_STATUS;
 }
 
-inline void j6e_pdma_chan_irq_disable_all(struct j6e_pdmac_chan * const j6e_chan)
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+static inline void j6e_pdma_chan_irq_disable_all(struct j6e_pdmac_chan * const j6e_chan)
 {
 	j6e_dmac_chan_iowrite32(j6e_chan, PDMA_INTERRUPT_EN, 0x0);
 }
 
-inline uint16_t j6e_pdma_chan_crc_axi(const uint64_t addr, const uint32_t burst_length, const uint32_t block_ts)
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+static inline uint16_t j6e_pdma_chan_crc_axi(const uint64_t addr, const uint32_t burst_length, const uint32_t block_ts)
 {
 	return hb_pdma_chan_crc_axi(addr, burst_length, block_ts);
 }
 
-inline uint16_t j6e_pdma_chan_crc_apb(const uint64_t addr, const bool addr_fix, const uint32_t apb_vld, const uint32_t block_ts)
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+static inline uint16_t j6e_pdma_chan_crc_apb(const uint64_t addr, const bool addr_fix, const uint32_t apb_vld, const uint32_t block_ts)
 {
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	return hb_pdma_chan_crc_apb(addr, addr_fix, apb_vld, block_ts);
 }
 #endif

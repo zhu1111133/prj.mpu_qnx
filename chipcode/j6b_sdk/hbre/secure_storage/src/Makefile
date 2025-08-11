@@ -1,2 +1,5 @@
-EARLY_DIRS = libpersistency  libsecure_storage
-include recurse.mk
+ifdef KERNEL_VER
+include Makefile.lnx
+else
+include Makefile.qnx
+endif

@@ -23,6 +23,11 @@
 #include "runtime_initialization_settings.h"
 #include "isp_debug.h"
 
+#ifdef __linux
+#include <linux/seq_file.h>
+#include <linux/proc_fs.h>
+#endif
+
 extern acamera_settings settings[ISP_IP_MAX][FIRMWARE_CONTEXT_NUMBER];
 
 
@@ -418,6 +423,10 @@ static const char *isp_axi_output_format(isp_axi_output_mode_e axi_output_mode)
 		ret = "raw16";
 		break;
 
+	case AXI_OUTPUT_MODE_RAW16_LSB:
+		ret = "raw16_lsb";
+		break;
+
 	case AXI_OUTPUT_MODE_RAW24:
 		ret = "raw24";
 		break;
@@ -450,10 +459,30 @@ static const char *isp_axi_output_format(isp_axi_output_mode_e axi_output_mode)
 		ret = "yuv420_raw16";
 		break;
 
+	case AXI_OUTPUT_MODE_YUV420_RAW16_LSB:
+		ret = "yuv420_raw16_lsb";
+		break;
+
 	case AXI_OUTPUT_MODE_YUV422_RAW16:
 		ret = "yuv422_raw16";
 		break;
-
+	case AXI_OUTPUT_MODE_YUV422_RAW16_LSB:
+		ret = "yuv422_raw16_lsb";
+		break;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	case AXI_OUTPUT_MODE_YUV420_10_8_8:
+		ret = "yuv420_10_8_8";
+		break;
+	case AXI_OUTPUT_MODE_YUV420_12_8_8:
+		ret = "yuv420_12_8_8";
+		break;
+	case AXI_OUTPUT_MODE_YUV422_10_8_8:
+		ret = "yuv422_10_8_8";
+		break;
+	case AXI_OUTPUT_MODE_YUV422_12_8_8:
+		ret = "yuv422_12_8_8";
+		break;
+#endif
 	default:
 		ret = "invaild";
 		break;
@@ -481,18 +510,32 @@ static const char *isp_axi_output_format(isp_axi_output_mode_e axi_output_mode)
  * @callergraph
  * @design
  */
-static const char *isp_stream_output_format(isp_stream_output_mode_e stream_output_mode)
+static const char *isp_stream_output_format(uint32_t hw_id, isp_stream_output_mode_e stream_output_mode)
 {
 	const char *ret;
+
+	if (hw_id >= ISP_IP_MAX) {
+		ret = "invaild";
+		return ret;
+	}
+
 	switch (stream_output_mode) {
 	case STREAM_OUTPUT_MODE_DISABLE:
 		ret = "disable";
 		break;
 
 	case STREAM_OUTPUT_MODE_ENABLE:
-		ret = "yuv422";
+		#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+			ret = "yuv420";
+		#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+			ret = "yuv422";
+		#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
+			if (ISP_HW0 == hw_id)
+				ret = "yuv422";
+			else
+				ret = "yuv420";
+		#endif
 		break;
-
 	default:
 		ret = "invaild";
 		break;
@@ -541,7 +584,7 @@ static void isp_seq_show_sensor_slot(struct seq_file *p_file, uint32_t i, uint32
 
 	seq_printf(p_file, "%-10s%-16s%-16s\n", "slot", "axi_output", "stream_output");
 	seq_printf(p_file, "%-10d%-16s%-16s\n", i, isp_axi_output_format(p_isp_ctx->ochn_attr.axi_output_mode),
-		   isp_stream_output_format(p_isp_ctx->ochn_attr.stream_output_mode));
+		   isp_stream_output_format(p_hw_ctx->hw_id, p_isp_ctx->ochn_attr.stream_output_mode));
 
 	seq_printf(p_file, "%-10s%-16s%-16s%-10s%-12s%-12s\n", "slot", "input_crop", "rect.x", "rect.y", "rect.width",
 		   "rect.height");
@@ -708,11 +751,7 @@ static int32_t isp_seq_show(struct seq_file *p_file, void *v)
  */
 static int32_t isp_proc_open(struct inode *p_inode, struct file *p_file)
 {
-	#ifdef ISP_J6
 	return single_open(p_file, isp_seq_show, pde_data(p_inode));
-	#else
-	return single_open(p_file, isp_seq_show, PDE_DATA(p_inode));
-	#endif
 }
 
 /**
@@ -752,15 +791,26 @@ int32_t isp_proc_init(uint32_t hw_id)
 						.proc_release = single_release
 						};
 
-	if (hw_id == ISP0_HW_ID) {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
 		p_hw_ctx->entry =
-			proc_create_data("hb_isp", 0, (struct proc_dir_entry *)HB_NULL, &hb_isp_proc_fops, (void *)p_hw_ctx);
-	} else if (hw_id == ISP1_HW_ID) {
+			proc_create_data("hb_isp", 0, (HB_VOID *)HB_NULL, &hb_isp_proc_fops, (void *)p_hw_ctx);
+#else
+	char proc_name[ISP_PROC_NAME_MAX_LEN] = {0};
+
+	if (hw_id == ISP_HW0) {
 		p_hw_ctx->entry =
-			proc_create_data("hb_isp_hw1", 0, (struct proc_dir_entry *)HB_NULL, &hb_isp_proc_fops, (void *)p_hw_ctx);
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+			proc_create_data("hb_isp", 0, (HB_VOID *)HB_NULL, &hb_isp_proc_fops, (void *)p_hw_ctx);
+	} else if (hw_id >= ISP_HW1 && hw_id < ISP_IP_MAX) {
+		snprintf(proc_name, ISP_PROC_NAME_MAX_LEN, "hb_isp_hw%d", hw_id);
+		p_hw_ctx->entry =
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+			proc_create_data(proc_name, 0, (HB_VOID *)HB_NULL, &hb_isp_proc_fops, (void *)p_hw_ctx);
 	} else {
 		LOG(LOG_ERR, "[hw%d]wrong hw id\n", hw_id);
 	}
+#endif
 
 	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS],	## violation reason 11_2_violation
 	if (IS_ERR_OR_NULL(p_hw_ctx->entry)) {

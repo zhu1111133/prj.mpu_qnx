@@ -23,4 +23,6 @@
 #include "reset.h"
 #include "arch.h"
 #include "ktime.h"
+#include "bug.h"
+#include "bitops.h"
 #endif

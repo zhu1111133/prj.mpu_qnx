@@ -229,6 +229,13 @@ class pack_img(paral):
                 sys.exit(1)
 
             sub_mod = self.conf[sub_mod_name]
+            if part_conf["life_img"]:
+                life_suffix = g_env["life_suffix"][g_env["life_level"]]
+                sub_mod_name = sub_mod_name + life_suffix
+                if sub_mod_name not in self.conf.keys():
+                    mod.error("mod {} not build".format(sub_mod_name))
+                    sys.exit(1)
+                sub_mod = self.conf[sub_mod_name]
             sub_img = sub_mod["out"]
             mod.info("sub {} img {}".format(sub_mod_name, sub_img))
             disk_f.seek(part_conf["start"])
@@ -395,7 +402,13 @@ class package:
                 os.remove(fl)
 
         for file in self.cmd_conf["post"]["ota_files"]:
-            shutil.copy2(os.path.expandvars(file), g_env["ota_tools_out_path"])
+            if os.path.isdir(file):
+                bname = os.path.basename(file.strip('/'))
+                shutil.copytree(os.path.expandvars(file),
+                                g_env["ota_tools_out_path"] + "/" + bname)
+            else:
+                shutil.copy2(os.path.expandvars(file),
+                             g_env["ota_tools_out_path"] + "/")
 
     def dump_ota_info(self, module="all"):
         if module not in ["all", "disk"]:
@@ -425,6 +438,7 @@ class package:
             tmp["secure"] = mod["secure"]
             tmp["part_type"] = mod["config"]["part_type"]
             tmp["multi_img"] = mod["config"]["multi_img"]
+            tmp["life_img"] = mod["config"]["life_img"]
             tmp["multi_key"] = mod["config"]["multi_key"]
             tmp["have_anti_ver"] = mod["config"]['have_anti_ver']
             tmp["size"] = mod["config"]["size"]
@@ -456,9 +470,19 @@ class package:
         with open(out_file, "w") as f:
             json.dump(self.mod_set, f, indent=4)
 
+    def parse_mod_attr(self, config, key):
+        if config[key] and config[key] in ["true", "y"]:
+            config[key] = True
+        else:
+            config[key] = False
+
     def parse_img_mod(self, part, m_conf):
         part_set = []
         for ikey, img in m_conf.items():
+            self.parse_mod_attr(img, "bak_diff")
+            self.parse_mod_attr(img, "life_img")
+            if img["keys"]:
+                img["keys"] = [k for k in img["keys"] if k != ""]
             if not img["bak_diff"] and ikey.endswith(("_b", "_bak")):
                 continue
             tmp = {}
@@ -472,7 +496,6 @@ class package:
             tmp["out"] = "empty"
             tmp["post_cmd"] = part["post_cmd"]
             tmp["config"] = copy.deepcopy(img)
-            tmp["config"]["multi_img"] = False
             tmp["config"]["multi_key"] = False
             tmp["config"]["secure"] = True
             self.mod_set[tmp["name"]] = tmp 
@@ -488,11 +511,14 @@ class package:
                 continue
             for key, attr in img.items():
                 # make img by img module action()
-                if key in ["components", "pre_cmd",
+                if key in ["components", "pre_cmd", "raw_img_list",
                            "post_cmd"] and attr and len(attr):
                     tmp["out"] = part["out"] + base_name + ".img"
                     break
             if tmp["out"] in ["empty"]:
+                if not img["no_img"]:
+                    raise BaseException("{} part should have img, but not"
+                                        .format(ikey))
                 continue
             comp = "components"
             if ikey.endswith(("_b", "_bak")):  # for bak diff part
@@ -503,6 +529,7 @@ class package:
                 # unified components for pack
                 tmp1["config"]["components"] = img[comp + "_nose"]
                 tmp1["name"] = base_name + "_nose"
+                tmp1["depends"].append(tmp["name"])
                 tmp1["secure"] = False
                 tmp1["config"]["secure"] = False
                 tmp1["out"] = part["out"] + tmp1["name"] + ".img"
@@ -521,7 +548,10 @@ class package:
 
             if img["raw_img_list"]:
                 tmp["config"]["raw_img_list"] = []
-                tmp["config"]["multi_img"] = True
+                # life img alse use raw_img_list
+                if not tmp["config"]["life_img"] and \
+                   not tmp["config"]["multi_img"]:
+                    continue
                 for raw_img in img["raw_img_list"]:
                     tmp1 = copy.deepcopy(tmp)
                     raw = raw_img.split(':')
@@ -534,13 +564,15 @@ class package:
                         tmp1["config"]["start"] = bconfig["start"]
                         tmp1["config"]["end"] = bconfig["end"]
                     if suffix.endswith(("_a", "_b")):
-                        tmp1["config"]["bak_diff"] = "true"
+                        tmp1["config"]["bak_diff"] = True
                     tmp1["config"]["components"] = [contents]
                     tmp1["name"] += "_" + suffix
                     tmp1["out"] = part["out"] + base_name +\
                         "_" + suffix + ".img"
                     part_set.append(tmp1["name"])
                     self.mod_set[tmp1["name"]] = tmp1
+                if len(tmp["config"]["components"]) == 0:
+                    tmp["config"]["components"] = tmp1["config"]["components"]
         return part_set
 
     def parse_mod(self, clas, conf):
@@ -576,12 +608,20 @@ class package:
                 tmp["out"] = part["out"]
                 tmp["config"] = m_conf
                 self.mod_set[mod_name] = tmp
+            medium_imgs = self.img_part_set[g_env["medium_map"][mkey]]
+            for key in medium_imgs["recovery"]:
+                old_depends = self.mod_set[key]["depends"]
+                new_depends = medium_imgs["normal"]
+                self.mod_set[key]["depends"] = \
+                    list(set(old_depends + new_depends))
 
     # only for mcu raw_img_list
     def parse_mul_disk(self, base_mod, suffix=""):
         raw_img_list = None
         diff_key = None
         for key, img in base_mod["config"].items():
+            if not img["multi_img"]:
+                continue
             if img["raw_img_list"] and not raw_img_list:
                 raw_img_list = img["raw_img_list"]
                 diff_key = key
@@ -636,8 +676,9 @@ class package:
                     mod1["base_diff"] = []
                     for key, img in mod["config"].items():
                         if img["nose_support"]:
-                            nose_key = key + "_nose"
-                            if nose_key in list(self.mod_set.keys()):
+                            nose_key = img["base_name"] + "_nose"
+                            if nose_key in list(self.mod_set.keys()) and\
+                               nose_key not in mod1["base_diff"]:
                                 mod1["base_diff"].append(nose_key)
 
                     mod1["name"] += "_nose"

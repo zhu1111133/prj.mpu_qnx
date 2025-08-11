@@ -187,13 +187,14 @@ int32_t ynr_set_ref_frame_deviation_range(u32 flow_id, u32 slave_mode, u32 value
 {
 	struct hobot_ynr_dev *ynr = NULL;
 	struct vio_node *vnode;
+
 	vnode = vio_get_vnode(flow_id, YNR_MODULE);
-	if ( vnode== NULL) {
+	if (vnode== NULL) {
 		return -1;
 	}
 
 	ynr = get_ynr_private_dev(vnode->hw_id);
-	ynr->ref_subdev[flow_id].ref_deviation_num = value;
+	ynr->ref_subdev[vnode->ctx_id].ref_deviation_num = value;
 	ynr_info("[S%d] Set the deviation range of the reference frame to %d", flow_id, value);
 
 	return 0;
@@ -494,7 +495,7 @@ int32_t ynr_set_device_noise_reduction_parameter(u32 flow_id, u32 slave_mode,
 	struct hobot_ynr_subdev *subdev;
 	struct ynr_config *ynr_cfg;
 	struct ynr_init_attr *attr;
-
+	uint32_t status;
 
 	vnode = vio_get_vnode(flow_id, YNR_MODULE);
 	if (vnode== NULL || data == NULL) {
@@ -508,7 +509,7 @@ int32_t ynr_set_device_noise_reduction_parameter(u32 flow_id, u32 slave_mode,
 	ret = ynr_nr2d_info_check(data);
 	if (ret != 0 || ynr_nr3d_info_check(data) != 0)
 			return ret;
-
+	status = attr->nr2d_en | (attr->nr3d_en << 1);
 	vio_e_barrier_irqs(subdev, flags);
 	if (m_choose & (u32)YNR_2D_CHOOSE) {
 		attr->nr2d_en = data->ch0_nr2d_en & (attr->nr_static_switch & (u32)YNR_2D_CHOOSE);
@@ -518,10 +519,13 @@ int32_t ynr_set_device_noise_reduction_parameter(u32 flow_id, u32 slave_mode,
 		subdev->next_nr3d_en = data->ch0_nr3d_en & ((attr->nr_static_switch & (u32)YNR_3D_CHOOSE) >> 1u);
 		nr3d_sw_update(subdev->next_nr3d_en, &data->channel_dynamic_config_3dnr_data, &ynr_cfg->shd_cfg.nr3d_cfg);
 	}
+
+	m_choose = (u32)osal_atomic_read(&subdev->shd_updated) | m_choose;
 	osal_atomic_set(&subdev->shd_updated, (int32_t)m_choose);
 	vio_x_barrier_irqr(subdev, flags);
 
-	ynr_info("[C%d] nr2d_en %d, nr3d_en %d\n", subdev->ctx_id, data->ch0_nr2d_en, data->ch0_nr3d_en);
+	if (status != (attr->nr2d_en | (subdev->next_nr3d_en << 1)))
+		ynr_info("[C%d] nr2d_en %d, nr3d_en %d\n", subdev->ctx_id, data->ch0_nr2d_en, data->ch0_nr3d_en);
 
 	show_channel_data(data);
 	return ret;

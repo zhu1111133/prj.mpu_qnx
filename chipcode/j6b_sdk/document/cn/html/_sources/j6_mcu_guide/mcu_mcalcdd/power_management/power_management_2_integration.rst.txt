@@ -1,0 +1,7 @@
+集成指导
+=====================================================================
+
+示例代码
+---------
+
+请参考 :doc:`电源管理使用示例 <../../../sample_doc/platform_samples/sample_doc_platform_samples_power_control>`

@@ -31,7 +31,10 @@
 #include "media_codec/component/media_codec_component.h"
 
 #define FILE_TAG "[PFMonitor]"
-#define gettid() pthread_self()
+#ifdef __linux__
+#include <sys/syscall.h>
+#define gettid() syscall(SYS_gettid)
+#endif
 
 typedef struct {
     osal_file_t fp;

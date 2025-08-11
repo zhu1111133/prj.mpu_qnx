@@ -15,8 +15,6 @@
 #include <sys/file.h>
 #ifdef __QNX__
 #include <hw/i2c.h>
-#include "i2c.h"
-#include "i2c-dev.h"
 #endif
 #include <dlfcn.h>
 
@@ -26,7 +24,6 @@
 #include "ide_i2c.h"
 #include "vpf_log.h"
 
-#define IDE_I2C_RETRY_MAX	(10)
 #define IDE_I2C_DELAY		(0xffffU)
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
@@ -48,7 +45,7 @@ void ide_doffset(uint32_t *x, uint32_t n)
 		break;
 	}
 }
-
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t ide_power_ctrl(uint32_t gpio, int32_t on_off, int32_t power_delay)
 {
 	int32_t ret = HB_DISP_SUCCESS;

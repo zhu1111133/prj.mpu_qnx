@@ -1,12 +1,6 @@
 #ifndef REGMAP_TEE_H
 #define REGMAP_TEE_H
 
-#if defined(REGMAP_QNX)
-#include <regmap.h>
-#else
-#include <linux/regmap.h>
-#endif
-
 
 // coverity[misra_c_2012_rule_5_1_violation:SUPPRESS], ## violation reason SYSSW_V_5.1_01
 struct regmap *__regmap_init_tee(struct device *dev, struct device_node *np,

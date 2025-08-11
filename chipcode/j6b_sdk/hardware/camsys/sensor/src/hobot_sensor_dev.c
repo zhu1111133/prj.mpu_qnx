@@ -17,9 +17,18 @@
  * @NO{S10E02C08}
  * @ASIL{B}
  */
-
+#if defined __linux__
+#include <linux/init.h>
+#include <linux/kernel.h>
+#include <linux/module.h>
+#include <linux/types.h>
+#include <linux/ioctl.h>
+#include <linux/miscdevice.h>
+#include <linux/vmalloc.h>
+#elif defined __QNX__
 #include "osal.h"
 #include "hobot_sensor_osal.h"
+#endif
 #include "hobot_sensor_ops.h"
 
 /**
@@ -195,17 +204,6 @@ static long sensor_fop_ioctl(struct file *pfile, uint32_t cmd, unsigned long arg
 	return ret;
 }
 
-#ifdef __QNX__
-static int sensor_fop_unblock(struct inode *pinode, struct file *pfile)
-{
-	int32_t ret;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
-	struct sensor_device_s *sen = (struct sensor_device_s *)pfile->private_data;
-
-	ret = sensor_device_unblock(sen);
-	return ret;
-}
-#endif
 /**
  * @NO{S10E02C08}
  * @ASIL{B}
@@ -574,6 +572,10 @@ static int32_t sensor_miscdev_init(struct sensor_device_s *sen)
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	static DEVICE_ATTR(ev_op_mode, (S_IWUSR | S_IRUGO), sensor_param_show, sensor_param_store);
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	static DEVICE_ATTR(vtime_percent, (S_IWUSR | S_IRUGO), sensor_param_show, sensor_param_store);
 
 	static struct attribute *param_attr[] = {
@@ -588,6 +590,7 @@ static int32_t sensor_miscdev_init(struct sensor_device_s *sen)
 		&dev_attr_ctrl_timeout_ms.attr,
 		&dev_attr_ev_timeout_ms.attr,
 		&dev_attr_ev_retry_max.attr,
+		&dev_attr_ev_op_mode.attr,
 		&dev_attr_vtime_percent.attr,
 		NULL,
 	};
@@ -645,7 +648,7 @@ static int32_t sensor_miscdev_init(struct sensor_device_s *sen)
 #endif
 	ret = misc_register(&dev->miscdev);
 	if (ret < 0) {
-		sen_err(NULL, "misc_register failed %d\n", ret);
+		sen_err(&dev, "misc_register failed %d\n", ret);
 		return ret;
 	}
 
@@ -680,7 +683,6 @@ static void sensor_miscdev_exit(struct sensor_device_s *sen)
 
 	return;
 }
-
 
 /**
  * @NO{S10E02C08}
@@ -756,6 +758,8 @@ static void sensor_dev_exit(struct sensor_device_s *sen)
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hobot_sensor_module_init(void)
 {
 	int32_t ret;
@@ -831,6 +835,7 @@ init_error_devexit:
  * @senign
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 void hobot_sensor_module_exit(void)
 {
@@ -855,4 +860,10 @@ void hobot_sensor_module_exit(void)
 	return;
 }
 
-
+//coverity[misra_c_2012_rule_8_1_violation:SUPPRESS], ## violation reason SYSSW_V_8.1_01
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+late_initcall_sync(hobot_sensor_module_init); /* PRQA S 0605 */ /* late_initcall_sync macro */
+module_exit(hobot_sensor_module_exit); /* PRQA S 0605 */ /* module_exit macro */
+MODULE_LICENSE("GPL"); /* PRQA S ALL */ /* linux macro */
+MODULE_AUTHOR("Lan Mingang <mingang.lan@horizon.ai>"); /* PRQA S ALL */ /* linux macro */
+MODULE_DESCRIPTION("HOBOT VIN SENSOR Driver"); /* PRQA S ALL */ /* linux macro */

@@ -1,8 +1,2 @@
-LIST=CPU VARIANT
-ifndef QRECURSE
-QRECURSE=recurse.mk
-ifdef QCONFIG
-QRDIR=$(dir $(QCONFIG))
-endif
-endif
-include $(QRDIR)$(QRECURSE)
+EARLY_DIRS=dwceqos_pinctrl
+include recurse.mk

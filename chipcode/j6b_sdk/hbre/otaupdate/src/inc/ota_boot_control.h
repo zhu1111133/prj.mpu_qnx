@@ -40,6 +40,7 @@
 #include <assert.h>
 #include <stddef.h>
 
+#ifndef OTA_USE_IVF
 #define BOOT_CTRL_VERSION \
 	1 /**< the version of AB boot control information structure */
 #define BOOT_CTRL_MAGIC \
@@ -74,6 +75,7 @@
  * uncrypt. Move it into struct bootloader_message_ab to avoid the
  * issue.
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct bootloader_message {
 	char command[32];
 	char status[32];
@@ -122,6 +124,8 @@ static_assert(
  * The update_channel field is used to store the Omaha update channel
  * if update_engine is compiled with Omaha support.
  */
+//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct bootloader_message_ab {
 	struct bootloader_message message;
 	char			  slot_suffix[32];
@@ -140,6 +144,7 @@ static_assert(sizeof(struct bootloader_message_ab) == 4096,
 	      "struct bootloader_message_ab size changes");
 #endif
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct slot_metadata {
 	// Slot priority with 15 meaning highest priority, 1 lowest
 	// priority and 0 the slot is unbootable.
@@ -154,6 +159,7 @@ struct slot_metadata {
 	uint8_t reserved : 7;
 } __attribute__((packed));
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct bootloader_control {
 	// NUL terminated active slot suffix.
 	char		     slot_suffix[4];
@@ -182,6 +188,45 @@ static_assert(sizeof(struct bootloader_control) ==
 	      "struct bootloader_control has wrong size");
 #endif
 
+#endif /* !OTA_USE_IVF */
+
+
+#ifdef OTA_USE_IVF
+typedef struct ota_ivf{
+	uint8_t		ivf_flag;
+	uint8_t		rsvd;
+	uint16_t	ivf_version;
+	uint32_t	jump_flag; 	/* 0xCD319AA6: slot_a primary slot, 0x32CE6559:slot_a primary slot, others: corrupted */
+	uint32_t	slot_a_validity; /* 0xCD319AA6: slot_a valid, 0x32CE6559:slot_a invalidt, others: corrupted */
+	uint32_t	slot_b_validity; /* 0xCD319AA6: slot_b valid, 0x32CE6559:slot_b invalidt, others: corrupted */
+	uint32_t	slot_r_validity; /* 0xCD319AA6: slot_r valid, 0x32CE6559:slot_r invalidt, others: corrupted */
+	uint8_t		try_limit;	/* slot try max cnt from 0 to 6 */
+	uint8_t		rsvd2[23];
+	uint32_t	crc32;
+	uint8_t		cmac[16];
+}ota_ivf;
+
+// Slot definitions
+typedef enum {
+	SLOT_A = 0,      // Primary slot A
+	SLOT_B = 1,      // Backup slot B
+	SLOT_R = 2,      // Recovery slot R
+	SLOT_INVALID = -1
+} ota_slot_t;
+
+typedef enum {
+	SLOT_BOOTABLE = 0,
+	SLOT_UNBOOTABLE = 1
+} ota_slot_bootable;
+#define IVF_DEFAULT_TRY_LIMIT (0x3U)
+
+// Flag definitions
+#define JUMP_SLOT_A_FLAG  (0xCD319AA6U)  // Boot SLOT_A next
+#define JUMP_SLOT_B_FLAG  (0x32CE6559U)  // Boot SLOT_B next
+#define SLOT_VALID_FLAG   (0xCD319AA6U)  // Slot is valid/bootable
+#define SLOT_INVALID_FLAG (0x32CE6559U)  // Slot is invalid/unbootable
+#endif
+
 /**
  * @NO{S21E03C04U}
  * @ASIL{B}
@@ -199,6 +244,8 @@ static_assert(sizeof(struct bootloader_control) ==
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 int32_t ota_get_next_expected_slot();
 
 /**
@@ -219,6 +266,7 @@ int32_t ota_get_next_expected_slot();
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 int32_t ota_set_next_expected_slot(int32_t slot);
 
 /**

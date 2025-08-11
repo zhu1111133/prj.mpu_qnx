@@ -3,13 +3,18 @@
 #include "hb_vpm_data_info.h"
 #include "hbn_vpf_interface.h"
 #include "hb_isp_internal.h"
+#include "hb_media_codec.h"
+#include "hb_media_error.h"
 #include <stdio.h>
 #define ISP_TOOL (1u)
 #define ISP_FB_TOOL (2u)
+#define ISP_FB_MULTI_TOOL (3u)
+#define CIM_FB_TOOL (4u)
 #define CTX_SIZE (0x20000) //128k
 #define FORMAT_RAW8 (1u)
 #define FORMAT_RAW12 (2u)
 #define FORMAT_RAW16 (3u)
+#define FORMAT_RAW20 (4u)
 #define CONTEXT_GET (1u)
 #define CONTEXT_SET (2u)
 #ifdef ENABLE_HBPLAYER
@@ -21,6 +26,108 @@ char g_ctx_list[MAX_FILES][MAX_PATH] = {0};
 int32_t g_frameid = 0;
 int32_t g_dump_count;
 
+media_codec_context_t codec_context = { 0 };
+media_codec_context_t *context = &codec_context;
+static int32_t parse_isp_attr(tool_param_t *param) {
+	int32_t ret;
+	isp_attr_t isp_attr;
+	isp_ochn_attr_t isp_ochn_attr;
+	hbn_vnode_handle_t isp_vnode_fd;
+	ret = get_isp_pipe(param->vpm_param.pipe_id, &isp_vnode_fd);
+	if (ret < 0) {
+		tuning_log("get isp pipe failed, pipe_id = %d",
+			   param->vpm_param.pipe_id);
+		return -1;
+	}
+
+	ret = hbn_vnode_get_attr(isp_vnode_fd, &isp_attr);
+	if (ret < 0) {
+		tuning_log("pipe(%u)hbn_vnode_get_attr failed\n",
+			   param->vpm_param.pipe_id);
+		return -1;
+	}
+	param->isp_param.height = isp_attr.size.height;
+	param->isp_param.width = isp_attr.size.width;
+	ret = hbn_vnode_get_ochn_attr(isp_vnode_fd, 0, &isp_ochn_attr);
+	if (ret < 0) {
+		tuning_log("pipe(%u)hbn_vnode_get_ochn_attr failed\n",
+			   param->vpm_param.pipe_id);
+		return -1;
+	}
+
+	if (param->codec_param.enable != 0u) {
+		if (isp_ochn_attr.axi_output_mode != AXI_OUTPUT_MODE_YUV420 &&
+		    isp_ochn_attr.axi_output_mode != AXI_OUTPUT_MODE_YUV420_RAW12 &&
+		    isp_ochn_attr.axi_output_mode != AXI_OUTPUT_MODE_YUV420_RAW16 &&
+		    isp_ochn_attr.axi_output_mode != AXI_OUTPUT_MODE_YUV420_RAW16_LSB) {
+			tuning_log("pipe(%u)axi_output_mode %d not NV12 ,failed\n", param->vpm_param.pipe_id,
+				   isp_ochn_attr.axi_output_mode);
+			return -1;
+		}
+	}
+
+	if (isp_ochn_attr.axi_output_mode == AXI_OUTPUT_MODE_RGB888) {
+		param->isp_param.type = RGB;
+	} else if (isp_ochn_attr.axi_output_mode >= AXI_OUTPUT_MODE_RAW8 &&
+			isp_ochn_attr.axi_output_mode  <= AXI_OUTPUT_MODE_RAW24) {
+		param->isp_param.type = RAW;
+	} else if (isp_ochn_attr.axi_output_mode >= AXI_OUTPUT_MODE_YUV444 &&
+			isp_ochn_attr.axi_output_mode <= AXI_OUTPUT_MODE_YUV420) {
+		param->isp_param.type = YUV;
+	} else if (isp_ochn_attr.axi_output_mode >= AXI_OUTPUT_MODE_YUV420_RAW12 &&
+			isp_ochn_attr.axi_output_mode <= AXI_OUTPUT_MODE_YUV422_RAW16) {
+		param->isp_param.type = YUV_RAW;
+	}
+
+	return 0;
+}
+
+static int32_t init_encoding_jpeg_nv12(tool_param_t *param) {
+	int32_t ret;
+	mc_av_codec_startup_params_t startup_params;
+	memset(&startup_params, 0x00, sizeof(mc_av_codec_startup_params_t));
+
+	context->codec_id = MEDIA_CODEC_ID_JPEG;
+	context->encoder = 1;
+	mc_video_codec_enc_params_t *params;
+	params = &context->video_enc_params;
+	params->width = param->isp_param.width;
+	params->height = param->isp_param.height;
+	params->pix_fmt = MC_PIXEL_FORMAT_NV12;
+	params->frame_buf_count = 3;
+	params->rot_degree = MC_CCW_0;
+	params->mir_direction = MC_DIRECTION_NONE;
+	params->frame_cropping_flag = 0;
+	params->external_frame_buf = 1;
+	params->jpeg_enc_config.extended_sequential = 0;
+	params->bitstream_buf_count = 3;
+	if(param->codec_param.quality_factor != 0u) {
+		params->jpeg_enc_config.quality_factor = param->codec_param.quality_factor;
+		tuning_log("codec quality_factor=%d", param->codec_param.quality_factor);
+	}
+	ret = hb_mm_mc_initialize(context);
+	if (ret < 0) {
+		tuning_log("hb_mm_mc_initialize failed");
+		return ret;
+	}
+	ret = hb_mm_mc_configure(context);
+	if (ret < 0) {
+		tuning_log("hb_mm_mc_configure failed");
+		return ret;
+	}
+	ret = hb_mm_mc_start(context, &startup_params);
+	if (ret < 0) {
+		tuning_log("hb_mm_mc_start failed");
+		return ret;
+	}
+	return ret;
+}
+
+static void deinit_encoding_jpeg_nv12() {
+	hb_mm_mc_stop(context);
+	hb_mm_mc_release(context);
+}
+
 static int32_t load_raw_from_file(hb_vio_buffer_t *fb_data, int32_t i, tool_param_t *param)
 {
 	int32_t ret;
@@ -29,6 +136,7 @@ static int32_t load_raw_from_file(hb_vio_buffer_t *fb_data, int32_t i, tool_para
 	int32_t filesize_2ainfo_short;
 	struct stat statbuf;
 	ae_info_t ae_info;
+	awb_info_t awb_info;
 	char* raw_addr = NULL;
 	FILE* file = NULL;
 
@@ -41,6 +149,9 @@ static int32_t load_raw_from_file(hb_vio_buffer_t *fb_data, int32_t i, tool_para
 	} else if (param->isp_param.raw_format == FORMAT_RAW16) {
 		filesize = fb_data->img_addr.width * fb_data->img_addr.height * 2;
 		filesize_2ainfo = fb_data->img_addr.width * (fb_data->img_addr.height + 1) * 2;
+	} else if (param->isp_param.raw_format == FORMAT_RAW20) {
+		filesize = fb_data->img_addr.width * fb_data->img_addr.height * 5 / 2;
+		filesize_2ainfo = fb_data->img_addr.width * (fb_data->img_addr.height + 1) * 5 / 2;
 	} else {
 		tuning_log("Illegal raw format %d", param->isp_param.raw_format);
 		return -1;
@@ -83,16 +194,14 @@ static int32_t load_raw_from_file(hb_vio_buffer_t *fb_data, int32_t i, tool_para
 
 	if (param->isp_param.en_set_aeinfo) {
 		if (statbuf.st_size != filesize) {
-			if (((uint8_t)raw_addr[filesize] == 0x1) && ((uint8_t)raw_addr[filesize + 1] == 0xff) &&
-			    ((uint8_t)raw_addr[filesize + 2] == 0xff) && ((uint8_t)raw_addr[filesize + 3] == 0xff)) {
+			uint32_t* ptr;
+			ptr = (uint32_t*)&raw_addr[filesize];
+			if (*ptr == 0xffffff01) {
 				uint32_t *t_ae_info_u32 = (uint32_t *)(&ae_info);
+				ptr = (uint32_t*)&raw_addr[filesize + 4];
 				for (int32_t j = 0; j < 7; j++) {
-					t_ae_info_u32[j] = (raw_addr[filesize + 4 + j * 4 + 3] << 24) +
-							   (raw_addr[filesize + 4 + j * 4 + 2] << 16) +
-							   (raw_addr[filesize + 4 + j * 4 + 1] << 8) +
-							   raw_addr[filesize + 4 + j * 4 + 0];
+					t_ae_info_u32[j] = ptr[j];
 				}
-
 				tuning_log("ae_exposure %d, again %d, dgain %d, ispgain %d, sys_exposure %d",
 					   ae_info.ae_exposure, ae_info.again, ae_info.dgain, ae_info.ispgain,
 					   ae_info.sys_exposure);
@@ -118,6 +227,32 @@ static int32_t load_raw_from_file(hb_vio_buffer_t *fb_data, int32_t i, tool_para
 				}
 			} else {
 				tuning_log("ae info format erorr");
+				ret = -1;
+				goto err;
+			}
+
+			ptr = (uint32_t*)&raw_addr[filesize + 40];
+			if (*ptr == 0xffffff02) {
+				uint32_t *t_awb_info_u32 = (uint32_t *)(&awb_info);
+				for (int32_t j = 0; j < 3; j++) {
+					ptr = (uint32_t*)&raw_addr[filesize + 44];
+					t_awb_info_u32[j] = ptr[j];
+				}
+				tuning_log("rgain %d, bgain %d, cct %d", awb_info.rgain, awb_info.bgain, awb_info.cct);
+				ret = hbn_isp_set_algo(param->isp_param.vnode_fd, ISP_ALGO_AWB, OPT_MODE_MANUAL);
+				if (ret < 0) {
+					tuning_log("set awb algo fail, ret=%d", ret);
+					ret = -1;
+					goto err;
+				}
+				ret = hb_isp_set_awb_info(param->vpm_param.pipe_id, &awb_info);
+				if (ret < 0) {
+					tuning_log("set awb info fail, ret=%d", ret);
+					ret = -1;
+					goto err;
+				}
+			} else {
+				tuning_log("awb info format erorr");
 				ret = -1;
 				goto err;
 			}
@@ -242,7 +377,7 @@ static int32_t isp_dump_func(tool_param_t *param, int32_t dump_count)
 				hb_mem_invalidate_buf_with_vaddr((uint64_t)pym_buffer->ds_out[j].addr[1],
 								 plane_size[1]);
 				snprintf(yuv_file, sizeof(yuv_file), "%s/%s_pym_layer%d_index%d_frameid%d.yuv",
-					 param->isp_param.dirpath, g_format, j, param->pym_param.dump_index,
+					 param->isp_param.output_dirpath, g_format, j, param->pym_param.dump_index,
 					 pym_buffer->pym_img_info.frame_id);
 				dumpToFile2plane(yuv_file, pym_buffer->ds_out[j].addr[0], pym_buffer->ds_out[j].addr[1],
 						 plane_size[0], plane_size[1]);
@@ -267,7 +402,7 @@ static int32_t isp_dump_func(tool_param_t *param, int32_t dump_count)
 			return -1;
 		}
 
-		if (ochn_attr.axi_output_mode <= AXI_OUTPUT_MODE_RAW24) {
+		if (ochn_attr.axi_output_mode <= AXI_OUTPUT_MODE_RAW24 || ochn_attr.axi_output_mode == AXI_OUTPUT_MODE_RAW16_LSB) {
 			param->isp_param.data_type = HB_VIO_ISP_RAW_DATA;
 			raw_dump = 1;
 		} else if (ochn_attr.axi_output_mode <= AXI_OUTPUT_MODE_YUV420) {
@@ -343,7 +478,7 @@ static int32_t isp_dump_func(tool_param_t *param, int32_t dump_count)
 			param->isp_param.dump_index++;
 			if (yuv_dump) {
 				snprintf(yuv_file, sizeof(yuv_file), "%s/%s_index%d_frameid%d.yuv",
-					 param->isp_param.dirpath, g_format, param->isp_param.dump_index,
+					 param->isp_param.output_dirpath, g_format, param->isp_param.dump_index,
 					 param->isp_param.isp_buf[i].img_info.frame_id);
 				dumpToFile2plane(yuv_file, param->isp_param.isp_buf[i].img_addr.addr[0],
 						 param->isp_param.isp_buf[i].img_addr.addr[1],
@@ -354,7 +489,7 @@ static int32_t isp_dump_func(tool_param_t *param, int32_t dump_count)
 			if (raw_dump) {
 				if (param->isp_param.en_get_aeinfo) {
 					snprintf(raw_file, sizeof(raw_file), "%s/%s_index%d_2ainfo_frameid%d.raw",
-						 param->isp_param.dirpath, g_format, param->isp_param.dump_index,
+						 param->isp_param.output_dirpath, g_format, param->isp_param.dump_index,
 						 param->isp_param.isp_ctx[i].frame_id);
 					if (yuv_dump) {
 						dumpToFile(raw_file, param->isp_param.isp_buf[i].img_addr.addr[2],
@@ -367,7 +502,7 @@ static int32_t isp_dump_func(tool_param_t *param, int32_t dump_count)
 							 sizeof(tuning_data_t));
 				} else {
 					snprintf(raw_file, sizeof(raw_file), "%s/%s_index%d_frameid%d.raw",
-						 param->isp_param.dirpath, g_format, param->isp_param.dump_index,
+						 param->isp_param.output_dirpath, g_format, param->isp_param.dump_index,
 						 param->isp_param.isp_buf[i].img_info.frame_id);
 					if (yuv_dump) {
 						dumpToFile(raw_file, param->isp_param.isp_buf[i].img_addr.addr[2],
@@ -381,7 +516,7 @@ static int32_t isp_dump_func(tool_param_t *param, int32_t dump_count)
 
 			if (param->isp_param.en_get_ctx) {
 				snprintf(ctx_file, sizeof(ctx_file), "%s/%s_index%d_frameid%d.ctx",
-					 param->isp_param.dirpath, g_format, param->isp_param.dump_index,
+					 param->isp_param.output_dirpath, g_format, param->isp_param.dump_index,
 					 param->isp_param.isp_ctx[i].frame_id);
 				dumpToFile(ctx_file, (char *)&param->isp_param.isp_ctx[i].crc16,
 					   sizeof(param->isp_param.isp_ctx[i].crc16));
@@ -476,7 +611,7 @@ static int32_t isp_get_data_func(tool_param_t *param)
 			return -1;
 		}
 
-		if (ochn_attr.axi_output_mode <= AXI_OUTPUT_MODE_RAW24) {
+		if (ochn_attr.axi_output_mode <= AXI_OUTPUT_MODE_RAW24 || ochn_attr.axi_output_mode == AXI_OUTPUT_MODE_RAW16_LSB) {
 			param->isp_param.data_type = HB_VIO_ISP_RAW_DATA;
 		} else if (ochn_attr.axi_output_mode <= AXI_OUTPUT_MODE_YUV420) {
 			param->isp_param.data_type = HB_VIO_ISP_YUV_DATA;
@@ -565,6 +700,10 @@ static int32_t isp_get_data_func(tool_param_t *param)
 #ifdef ENABLE_HBPLAYER
 		hbn_vnode_image_group_t out_img_group;
 		ret = hbn_vnode_getframe_group(isp_vnode_fd, 0, 1000, &out_img_group);
+		if (ret < 0) {
+			tuning_log("get isp data failed");
+			return -1;
+		}
 		if (param->isp_param.en_hbplayer) {
 				ae_info_t ae_info;
 				awb_info_t awb_info;
@@ -646,7 +785,188 @@ static void *isp_get_data_thread(void *arg)
 		usleep(10 * 1000);
 	}
 }
+static int32_t get_2a_info(int32_t pipe_id, tuning_data_t *tuning_data)
+{
+	int32_t ret;
+	ae_info_t ae_info;
+	awb_info_t awb_info;
+	ret = hb_isp_get_ae_info(pipe_id, &ae_info);
+	if (ret < 0) {
+		tuning_log("get ae info failed");
+		return -1;
+	} else {
+		tuning_data->ae_head = 0xffffff01;
+		tuning_data->ae_info[0] = ae_info.ae_exposure;
+		tuning_data->ae_info[1] = ae_info.again;
+		tuning_data->ae_info[2] = ae_info.dgain;
+		tuning_data->ae_info[3] = ae_info.ispgain;
+		tuning_data->ae_info[4] = ae_info.sys_exposure;
+		tuning_data->ae_info[5] = ae_info.status_info_exp_log2;
+		tuning_data->ae_info[6] = ae_info.cur_lux;
+	}
 
+	ret = hb_isp_get_awb_info(pipe_id, &awb_info);
+	if (ret < 0) {
+		tuning_log("get awb info failed");
+		return -1;
+	} else {
+		tuning_data->awb_head = 0xffffff02;
+		tuning_data->awb_info[0] = awb_info.rgain;
+		tuning_data->awb_info[1] = awb_info.bgain;
+		tuning_data->awb_info[2] = awb_info.cct;
+	}
+	return 0;
+}
+
+static int32_t isp_raw_fb_multi_dump(tool_param_t* param, char* raw_file_name)
+{
+	int32_t ret;
+	hb_vio_buffer_t isp_buf;
+	char output_file[MAX_PATH];
+	char *path = param->isp_param.output_dirpath;
+	char *raw_file = strrchr(raw_file_name, '/');
+
+	param->isp_param.data_type = HB_VIO_ISP_YUV_DATA;
+	if (param->isp_param.type == RGB || param->isp_param.type == RAW) {
+		param->isp_param.data_type = HB_VIO_ISP_RAW_DATA;
+	}
+
+	ret = hb_vio_get_data(param->vpm_param.pipe_id, param->isp_param.data_type, &isp_buf);
+	if (ret < 0) {
+		tuning_log("get isp data fail %d", ret);
+		return -1;
+	}
+
+	raw_file = (raw_file != NULL) ? (raw_file + 1) : raw_file;
+	if (param->codec_param.enable != 0u) {
+		snprintf(output_file, sizeof(output_file), "%s/%.*s.jpg", path, (int)(strlen(raw_file) - 4), raw_file);
+		media_codec_buffer_t inputBuffer;
+		memset(&inputBuffer, 0, sizeof(media_codec_buffer_t));
+		media_codec_buffer_t outputBuffer;
+		memset(&outputBuffer, 0, sizeof(media_codec_buffer_t));
+
+		ret = hb_mm_mc_dequeue_input_buffer(context, &inputBuffer, 3000);
+		if (ret < 0) {
+			tuning_log("hb_mm_mc_dequeue_input_buffer failed");
+			return ret;
+		}
+		inputBuffer.vframe_buf.phy_ptr[0] = isp_buf.img_addr.paddr[0];
+		inputBuffer.vframe_buf.phy_ptr[1] = isp_buf.img_addr.paddr[1];
+		inputBuffer.vframe_buf.vir_ptr[0] = (uint8_t *)isp_buf.img_addr.addr[0];
+		inputBuffer.vframe_buf.vir_ptr[1] = (uint8_t *)isp_buf.img_addr.addr[1];
+		ret = hb_mm_mc_queue_input_buffer(context, &inputBuffer, 100);
+		if (ret < 0) {
+			tuning_log("hb_mm_mc_queue_input_buffer failed");
+			return ret;
+		}
+		ret = hb_mm_mc_dequeue_output_buffer(context, &outputBuffer, NULL, 1000);
+		if (ret < 0) {
+			tuning_log("hb_mm_mc_dequeue_output_buffer failed");
+			return ret;
+		}
+		dumpToFile(output_file, (char *)outputBuffer.vframe_buf.vir_ptr[0], outputBuffer.vstream_buf.size);
+		ret = hb_mm_mc_queue_output_buffer(context, &outputBuffer, 100);
+		if (ret < 0) {
+			tuning_log("hb_mm_mc_queue_output_buffer failed");
+			return ret;
+		}
+	} else {
+		if (param->isp_param.type == RGB) {
+			snprintf(output_file, sizeof(output_file), "%s/%.*s.rgb", path, (int)(strlen(raw_file) - 4),
+				 raw_file);
+			dumpToFile(output_file, isp_buf.img_addr.addr[0], isp_buf.img_info.size[0]);
+		} else if (param->isp_param.type == YUV) {
+			snprintf(output_file, sizeof(output_file), "%s/%.*s.yuv", path, (int)(strlen(raw_file) - 4),
+				 raw_file);
+			dumpToFile2plane(output_file, isp_buf.img_addr.addr[0], isp_buf.img_addr.addr[1],
+					 isp_buf.img_info.size[0], isp_buf.img_info.size[1]);
+		} else if (param->isp_param.type == RAW) {
+			if (param->isp_param.en_get_aeinfo) {
+				tuning_data_t tuning_data;
+				ret = get_2a_info(param->vpm_param.pipe_id, &tuning_data);
+				if (ret < 0) {
+					tuning_log("get 2a info failed");
+					return ret;
+				}
+				snprintf(output_file, sizeof(output_file), "%s/%.*s.raw_2ainfo", path, (int)(strlen(raw_file) - 4),
+					raw_file);
+				dumpToFile(output_file, isp_buf.img_addr.addr[0], isp_buf.img_info.size[0]);
+				dumpToFileAppend(output_file, (char *)&tuning_data, sizeof(tuning_data_t));
+			} else {
+				snprintf(output_file, sizeof(output_file), "%s/%.*s.raw", path, (int)(strlen(raw_file) - 4),
+					raw_file);
+				dumpToFile(output_file, isp_buf.img_addr.addr[0], isp_buf.img_info.size[0]);
+
+			}
+		}
+		else { // raw+yuv only dump yuv
+			snprintf(output_file, sizeof(output_file), "%s/%.*s.yuv", path, (int)(strlen(raw_file) - 4),
+				 raw_file);
+			dumpToFile2plane(output_file, isp_buf.img_addr.addr[0], isp_buf.img_addr.addr[1],
+					 isp_buf.img_info.size[0], isp_buf.img_info.size[1]);
+		}
+	}
+	ret = hb_vio_free_ispbuf(param->vpm_param.pipe_id, &isp_buf);
+	if (ret < 0) {
+		tuning_log("hb_vio_free_ispbuf failed");
+		return ret;
+	}
+	return 0;
+}
+
+static int32_t isp_raw_fb_multi_func(tool_param_t *param)
+{
+	int32_t ret;
+	int32_t i;
+	int32_t proctime;
+	struct timeval time_start = { 0 };
+	struct timeval time_proc = { 0 };
+	hb_vio_buffer_t fb_data;
+
+	param->isp_param.raw_num = get_raw_files(param->isp_param.input_dirpath, g_raw_list);
+	if (param->isp_param.raw_num == 0) {
+		tuning_log("don't have raw file");
+		return -1;
+	}
+
+	for (i = 0; i < param->isp_param.raw_num; i++) {
+		gettimeofday(&time_start, NULL);
+		ret = hb_vio_get_data(param->vpm_param.pipe_id, HB_VIO_SIF_FEEDBACK_SRC_DATA, &fb_data);
+		if (ret < 0) {
+			tuning_log("get isp raw buffer failed");
+			return ret;
+		}
+
+		ret = load_raw_from_file(&fb_data, i, param);
+		if (ret < 0) {
+			tuning_log("load raw file fail %d", ret);
+			return ret;
+		}
+
+		g_frameid++;
+		fb_data.img_info.frame_id = g_frameid;
+		ret = hb_vio_run_raw(param->vpm_param.pipe_id, &fb_data, 30000);
+		if (ret < 0) {
+			tuning_log("run raw fail %d", ret);
+			return ret;
+		}
+
+		// tuning_log("run raw success");
+		gettimeofday(&time_proc, NULL);
+		proctime = time_cost_ms(&time_start, &time_proc);
+		if (proctime < 33) {
+			proctime = 33 - proctime;
+			usleep(proctime * 1000);
+		}
+
+		ret = isp_raw_fb_multi_dump(param, g_raw_list[i]);
+		if (ret < 0) {
+			tuning_log("isp_raw_fb_multi_dump fail %d", ret);
+			return ret;
+		}
+	}
+	return ret;
+}
 
 static int32_t isp_raw_fb_func(tool_param_t *param)
 {
@@ -717,14 +1037,14 @@ static void *isp_raw_fb_thread(void *arg)
 	tool_param_t param;
 	memcpy(&param, arg, sizeof(tool_param_t));
 
-	param.isp_param.raw_num = get_raw_files(param.isp_param.dirpath, g_raw_list);
+	param.isp_param.raw_num = get_raw_files(param.isp_param.input_dirpath, g_raw_list);
 	if (param.isp_param.raw_num == 0) {
 		tuning_log("don't have raw file");
 		return NULL;
 	}
 
 	if (param.isp_param.en_set_ctx) {
-		param.isp_param.ctx_num = get_ctx_files(param.isp_param.dirpath, g_ctx_list);
+		param.isp_param.ctx_num = get_ctx_files(param.isp_param.input_dirpath, g_ctx_list);
 		if (param.isp_param.ctx_num == 0) {
 			tuning_log("don't have ctx file");
 			return NULL;
@@ -907,10 +1227,204 @@ static int32_t isp_fd_tool(tool_param_t *param)
 	return 0;
 }
 
+static int32_t isp_fd_multi_tool(tool_param_t *param)
+{
+	int32_t ret;
+
+	ret = hb_vio_init(param->vpm_param.vpm_file);
+	if (ret < 0) {
+		tuning_log("hb_vio_init fail ret %d", ret);
+		return ret;
+	}
+
+	if (param->vin_param.vin_file) {
+		ret = hb_cam_init(0, param->vin_param.vin_file);
+		if (ret < 0) {
+			tuning_log("hb_cam_init fail ret %d", ret);
+			return ret;
+		} else {
+			tuning_log("hb_cam_init success");
+		}
+	}
+
+	ret = hb_vio_start_pipeline(param->vpm_param.pipe_id);
+	if (ret < 0) {
+		tuning_log("hb_vio_start_pipeline pipeid:%d fail ret %d", param->vpm_param.pipe_id, ret);
+		return ret;
+	}
+
+	ret = parse_isp_attr(param);
+	if ( ret < 0 )  {
+		tuning_log("parse_isp_attr failed");
+		return ret;
+	}
+
+	if (param->codec_param.enable != 0u) {
+		ret = init_encoding_jpeg_nv12(param);
+		if (ret < 0) {
+			tuning_log("init encoder failed ret %d", param->vpm_param.pipe_id, ret);
+			return ret;
+		}
+	}
+
+	ret = isp_raw_fb_multi_func(param);
+	if (ret < 0) {
+		tuning_log("raw fb multi failed ret %d", param->vpm_param.pipe_id, ret);
+		return ret;
+	}
+
+	if (param->codec_param.enable != 0u) {
+		deinit_encoding_jpeg_nv12();
+	}
+
+	if (param->vin_param.vin_file) {
+		hb_cam_stop(0);
+	}
+
+	hb_vio_stop_pipeline(param->vpm_param.pipe_id);
+
+	if (param->vin_param.vin_file) {
+		hb_cam_deinit(0);
+	}
+	hb_vio_deinit();
+	return 0;
+}
+
+static int32_t cim_raw_fb_func(tool_param_t *param)
+{
+	int32_t ret = 0;
+	int32_t i;
+	int32_t proctime;
+	struct timeval time_start = { 0 };
+	struct timeval time_proc = { 0 };
+	hb_vio_buffer_t fb_data;
+
+	for (i = 0; i < param->isp_param.raw_num; i++) {
+		gettimeofday(&time_start, NULL);
+		ret = hb_vio_get_data(param->vpm_param.pipe_id, HB_VIO_CIM_FEEDBACK_SRC_DATA, &fb_data);
+		if (ret < 0) {
+			tuning_log("get isp raw buffer failed");
+			return ret;
+		}
+
+		ret = load_raw_from_file(&fb_data, i, param);
+		if (ret < 0) {
+			tuning_log("load raw file fail %d", ret);
+			return ret;
+		}
+
+		g_frameid++;
+		fb_data.img_info.frame_id = g_frameid;
+		ret = hb_vio_run_raw(param->vpm_param.pipe_id, &fb_data, 30000);
+		if (ret < 0) {
+			tuning_log("run raw fail %d", ret);
+			return ret;
+		}
+
+		// tuning_log("run raw success");
+		gettimeofday(&time_proc, NULL);
+		proctime = time_cost_ms(&time_start, &time_proc);
+		if (proctime < 33) {
+			proctime = 33 - proctime;
+			usleep(proctime * 1000);
+		}
+
+		if (g_dump_count != 0) {
+			ret = isp_dump_func(param, 1);
+			g_dump_count--;
+		} else {
+			ret = isp_get_data_func(param);
+		}
+	}
+	return ret;
+}
+
+static void *cim_raw_fb_thread(void *arg)
+{
+	int32_t ret = 0;
+	tool_param_t param;
+	memcpy(&param, arg, sizeof(tool_param_t));
+
+	param.isp_param.raw_num = get_raw_files(param.isp_param.input_dirpath, g_raw_list);
+	if (param.isp_param.raw_num == 0) {
+		tuning_log("don't have raw file");
+		return NULL;
+	}
+
+	while (param.isp_param.fb_loop_cnt) {
+		ret = cim_raw_fb_func(&param);
+		if (ret < 0) {
+			tuning_log("fb_func fail %d", ret);
+			break;
+		}
+		param.isp_param.fb_loop_cnt--;
+	}
+	return NULL;
+}
+
+static int32_t cim_fb_tool(tool_param_t *param)
+{
+	int32_t ret;
+	pthread_t pid[2];
+
+	ret = hb_vio_init(param->vpm_param.vpm_file);
+	if (ret < 0) {
+		tuning_log("hb_vio_init fail ret %d", ret);
+		return ret;
+	}
+
+	ret = hb_cam_init(0, param->vin_param.vin_file);
+	if (ret < 0) {
+		tuning_log("hb_cam_init fail ret %d", ret);
+		return ret;
+	} else {
+		tuning_log("hb_cam_init success");
+	}
+
+	ret = hb_vio_start_pipeline(param->vpm_param.pipe_id);
+	if (ret < 0) {
+		tuning_log("hb_vio_start_pipeline pipeid:%d fail ret %d", param->vpm_param.pipe_id, ret);
+		return ret;
+	}
+
+	ret = pthread_create(&pid[0], NULL, cim_raw_fb_thread, param);
+	if (ret < 0) {
+		tuning_log("isp feedback thread create faided, ret =%d", ret);
+		return ret;
+	}
+	ret = pthread_create(&pid[1], NULL, isp_scanf_thread, param);
+	if (ret < 0) {
+		tuning_log("isp scanf thread create faided, ret =%d", ret);
+		return ret;
+	}
+	usleep(30 * 1000);
+
+	while (param->isp_param.run_time) {
+		sleep(1);
+		ret = pthread_kill(pid[0], 0) | pthread_kill(pid[1], 0);
+		if (ret != 0) {
+			tuning_log("raw feedback thread exited.");
+			break;
+		}
+		param->isp_param.run_time--;
+	}
+
+	if (param->vin_param.vin_file) {
+		hb_cam_stop(0);
+	}
+	hb_vio_stop_pipeline(param->vpm_param.pipe_id);
+	if (param->vin_param.vin_file) {
+		hb_cam_deinit(0);
+	}
+	hb_vio_deinit();
+	return 0;
+}
+
 static void init_param(tool_param_t *param)
 {
 	param->isp_param.run_time = 2147483647;
-	param->isp_param.dirpath = ".";
+	param->isp_param.input_dirpath = ".";
+	param->isp_param.output_dirpath = ".";
 	param->isp_param.raw_format = FORMAT_RAW16; //raw 16
 }
 
@@ -922,9 +1436,9 @@ static void print_usage(const char *prog)
 	     "              1: ISP_FB_TOOL\n"
 	     " -v       vpm_config path\n"
 	     " -c       cam_config path\n"
-	     " -p	pipe_id\n"
-	     " -M	dual_sensor\n"
-	     " -i	camera_index\n"
+	     " -p       pipe_id\n"
+	     " -M       dual_sensor\n"
+	     " -i       camera_index\n"
 	     " -r       run time for isp tool (second)\n"
 	     " -l       loop count for feedback mode\n"
 	     " -E       enable hobotplayer\n"
@@ -932,11 +1446,14 @@ static void print_usage(const char *prog)
 	     " -B       enable set ae info\n"
 	     " -z       enable get context\n"
 	     " -Z       enable set context\n"
-	     " -D       raw/context file path\n"
+	     " -D       input path\n"
+	     " -o       output path\n"
 	     " -y       get yuv after ynr\n"
 	     " -Y       enable ynr debug\n"
 	     " -F       raw-format 1:raw8 2:raw12 3:raw16\n"
 	     " -d       dump count brfore scanf\n"
+	     " -q       codec quality factor\n"
+	     " -e       enable codec\n"
 	     " -h       usage help");
 	exit(1);
 }
@@ -944,7 +1461,7 @@ static void print_usage(const char *prog)
 static void parse_opts(int argc, char *argv[], tool_param_t *param)
 {
 	int cmd_ret;
-	static const char short_options[] = "m:v:c:r:l:E:b:B:z:Z:D:y:Y:F:d:p:M:i:h";
+	static const char short_options[] = "m:v:c:r:l:E:b:B:z:Z:D:y:Y:F:d:p:M:i:h:o:q:e:";
 	while (1) {
 		cmd_ret = getopt(argc, argv, short_options);
 		if (cmd_ret == -1) {
@@ -992,8 +1509,12 @@ static void parse_opts(int argc, char *argv[], tool_param_t *param)
 			tuning_log("==== en_set_ctx: %u", param->isp_param.en_set_ctx);
 			break;
 		case 'D':
-			param->isp_param.dirpath = optarg;
-			tuning_log("==== dirpath: %s", param->isp_param.dirpath);
+			param->isp_param.input_dirpath = optarg;
+			tuning_log("==== input_dirpath: %s", param->isp_param.input_dirpath);
+			break;
+		case 'o':
+			param->isp_param.output_dirpath = optarg;
+			tuning_log("==== output_dirpath: %s", param->isp_param.output_dirpath);
 			break;
 		case 'y':
 			param->isp_param.en_ynr = atoi(optarg);
@@ -1022,6 +1543,14 @@ static void parse_opts(int argc, char *argv[], tool_param_t *param)
 		case 'i':
 			param->vin_param.index = atoi(optarg);
 			tuning_log("==== camera_index: %u", param->vin_param.index);
+			break;
+		case 'q':
+			param->codec_param.quality_factor = atoi(optarg);
+			tuning_log("==== codec quality_factor: %u", param->codec_param.quality_factor);
+			break;
+		case 'e':
+			param->codec_param.enable = atoi(optarg);
+			tuning_log("==== codec enable: %u", param->codec_param.enable);
 			break;
 		case 'h':
 		default:
@@ -1066,6 +1595,14 @@ int main(int argc, char *argv[])
 	case ISP_FB_TOOL:
 		g_format = "fb";
 		(void)isp_fd_tool(&param);
+		break;
+	case ISP_FB_MULTI_TOOL:
+		g_format = "fb";
+		(void)isp_fd_multi_tool(&param);
+		break;
+	case CIM_FB_TOOL:
+		g_format = "cim_fb";
+		(void)cim_fb_tool(&param);
 		break;
 	default:
 		ret = -1;

@@ -1,278 +1,268 @@
 /*************************************************************************
  *                     COPYRIGHT NOTICE
- *            Copyright (C) 2020-2024, Horizon Robotics Co., Ltd.
+ *            Copyright (C) 2020-2025, Horizon Robotics Co., Ltd.
  *                    All rights reserved.
  *************************************************************************/
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
-#include <time.h>
-#include <sys/time.h>
+#include <string.h>
+#include <stdbool.h>
 #include <unistd.h>
 #include <signal.h>
-#include <string.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <unistd.h>
-#include <sys/types.h>
-#include <sys/stat.h>
-#include <fcntl.h>
-#include <pthread.h>
-#include <time.h>
 #include <errno.h>
-#include <sys/ioctl.h>
-
+#include <fcntl.h>
+#include <time.h>
+#include <sys/time.h>
+#include <getopt.h>
 #if defined __QNX__
 #include <logging.h>
 #endif
 
-#define MAX_TIMESTAMP_LEN 32
-#define PERIOD_TIMER 10
+/**
+ * this is a simple timesync service for vdsp mcu and other core
+ */
 
-static uint32_t currenttime_second;
-static uint32_t currenttime_nanosecond;
-static int32_t currenttime_second_diff;
+static int32_t timesync_interval = 10; // unit: sec
 
-static int32_t fd_timestamp_mcore;
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
-static int32_t fd_timestamp_dcore0;
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
-static int32_t fd_timestamp_dcore1;
+#ifndef TS_TAG
+#define TS_TAG "rproc-timesync"
+#endif
+#ifndef pr_info
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define pr_info(fmt, ...) printf("[I]%s: "fmt, TS_TAG, ##__VA_ARGS__)
+#endif
+#ifndef pr_error
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define pr_error(fmt, ...) fprintf(stderr, "[E]%s: "fmt, TS_TAG, ##__VA_ARGS__)
+#endif
 
-static void notify_remotecores(void)
+struct timesync_ts {
+	uint32_t sec;
+	uint32_t ns;
+	int32_t sec_diff;
+};
+
+typedef void (*timesync_handler)(int fd, struct timesync_ts *ts);
+
+struct timesync_node {
+	int fd;
+	const char *node_path;
+	timesync_handler ts_handler;
+};
+
+struct timesync_ctx {
+	bool need_quit;
+	int32_t tz_diff;
+};
+
+static void timesync_handler_type1(int fd, struct timesync_ts *ts)
 {
 	ssize_t ret;
 	uint32_t timestamp[3];
-	timestamp[0] = currenttime_second;
-	timestamp[1] = currenttime_nanosecond;
-	timestamp[2] = (uint32_t)currenttime_second_diff;
 
-	//pr_info("timestamp =%d %d \n",timestamp[0],timestamp[1]);
+	timestamp[0] = ts->sec;
+	timestamp[1] = ts->ns;
+	timestamp[2] = (uint32_t)ts->sec_diff;
 
-	ret = write(fd_timestamp_mcore,  timestamp, (size_t)sizeof(timestamp));
-	if (ret < 0)
-	{
-		pr_info("write fd_timestamp_mcore node fail,ret %ld\n",ret);
-		close(fd_timestamp_mcore);
-		#if 0
-		ret = write(fd_timestamp_dcore0, timestamp, sizeof(timestamp));
-		if (ret < 0)
-		{
-			pr_info("write fd_timestamp_dcore0 node fail,ret %ld\n",ret);
-			close(fd_timestamp_dcore0);
-			ret = write(fd_timestamp_dcore1, timestamp, sizeof(timestamp));
-			if (ret < 0)
-			{
-				pr_info("write fd_timestamp_dcore1 node fail,ret %ld\n",ret);
-				close(fd_timestamp_dcore1);
-			}
-		}
-		#endif
+	ret = write(fd,  timestamp, (size_t)sizeof(timestamp));
+	if (ret < 0) {
+		pr_error("write fd(%d) node fail with ret:%ld\n", fd, ret);
 	}
 }
-//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
-static ssize_t localreadch(int fd, char *ptr)
-{
-	static ssize_t      count = 0;
-	static char*        read_ptr = NULL;
-	static char         read_buf[1024*4] = {0};
 
-	if (count <= 0)
+static struct timesync_node timesynx_nodes [] = {
 	{
-		int32_t again = 0;
-		do {
-			again = 0;
-			count = read(fd, read_buf, (size_t)sizeof(read_buf));
-			if (-1 == count) {
-				if (EINTR == errno)
-					again = 1;
-				else
-					return -1;
-			} else if (0 == count) {
-				return 0;
-			} else {
-				// read success
-			}
-		} while (0 != again);
-
-		read_ptr = read_buf;
-	}
-
-	count--;
-	*ptr = *read_ptr++;
-
-	return 1;
-}
-//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
-static ssize_t localreadline(int fd, char *vptr, ssize_t maxlen)
-{
-	ssize_t         i = 0;
-	ssize_t         ret = 0;
-	char            ch = '\0';
-	char*           ptr = NULL;
-
-	ptr = (char *)vptr;
-
-	for (i = 1; i < maxlen; ++i)
+		.node_path = "/sys/class/remoteproc/remoteproc1/timesync",
+		.ts_handler = timesync_handler_type1,
+	},
 	{
-		ret = localreadch(fd, &ch);
-		if (1 == ret)
-		{
-			*ptr++ = ch;
-			if ('\n' == ch)
-				break;
-		}
-		else if (0 == ret)
-		{
-			*ptr = '\0';
-			return i-1;
-		}
-		else
-			return -1;
-	}
+		.node_path = "/sys/class/remoteproc/remoteproc2/timesync",
+		.ts_handler = timesync_handler_type1,
+	},
+};
 
-	*ptr = '\0';
+static struct timesync_ctx g_timesync_ctx = {
+	.need_quit = false,
+	.tz_diff = 0,
+};
 
-	return i;
- }
-//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
-static void get_current_time(void)
+static int32_t timesync_node_init()
 {
-	struct timespec current_time;
-	static int32_t diff = 0;
-	static char  valueline[4096];
-	char* p;
-	char* p1;
-	ssize_t i;
-	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
-	static int fd = 0;
-
-	if(0 == diff){
-		if(0 == fd){
-			fd = open("/etc/profile", O_RDONLY);
+	for (uint32_t i = 0; i < sizeof(timesynx_nodes)/sizeof(timesynx_nodes[0]); i++) {
+		struct timesync_node *node = &timesynx_nodes[i];
+		node->fd = open(node->node_path, O_RDWR);
+		if (node->fd >= 0) {
+			pr_info("open %s success\n", node->node_path);
 		}
-		if(fd > 0){
-			while(1){
-				i = localreadline(fd, valueline, 4096);
-				if(i == 0){
-					break;
-				}
-
-				if(NULL != strstr(valueline,"TZ=")){
-					pr_info("valueline %s\n",valueline);
-
-					p = strchr(valueline, (int)'-');
-					if(NULL != p){
-						p1 = strchr(valueline, (int)':');
-						if(NULL != p1){
-							*p1 = '\0';
-							p++;
-							//coverity[misra_c_2012_rule_21_7_violation:SUPPRESS], ## violation reason SYSSW_V_21.7_01
-							diff += atoi(p);
-						}
-					}else {
-						p = strchr(valueline, (int)'+');
-						if(NULL != p){
-							p1 = strchr(valueline, (int)':');
-							if(NULL != p1){
-								*p1 = '\0';
-								p++;
-								//coverity[misra_c_2012_rule_21_7_violation:SUPPRESS], ## violation reason SYSSW_V_21.7_01
-								diff -= atoi(p);
-							}
-						}
-					}
-				}
-			}
-		}
-	}
-	pr_debug("hrut_remoteproc_timesync diff %d\n",diff);
-
-	clock_gettime(CLOCK_REALTIME, &current_time);
-	currenttime_second = (uint32_t)current_time.tv_sec;
-	currenttime_nanosecond = (uint32_t)current_time.tv_nsec;
-	currenttime_second_diff = diff*3600;
-}
-
-static void gettime_info(int signo)
-{
-	get_current_time();
-	notify_remotecores();
-}
-
-static int open_timestamp_node(void)
-{
-	fd_timestamp_mcore = open("/sys/class/remoteproc/remoteproc1/timesync", O_RDWR);
-	//fd_timestamp_dcore0 = open("/sys/class/remoteproc/remoteproc1/timestamp");
-	//fd_timestamp_dcore1 = open("/sys/class/remoteproc/remoteproc2/timestamp");
-
-	if (fd_timestamp_mcore < 0)
-	{
-		pr_info("fd_timestamp_mcore: %d,fd_timestamp_dcore0: %d,fd_timestamp_dcore1: %d\n",fd_timestamp_mcore,fd_timestamp_dcore0,fd_timestamp_dcore1);
-		return -1;
 	}
 
 	return 0;
 }
-static void init_sigaction(void)
+
+static int32_t timesync_node_deinit()
 {
-	struct sigaction tact;
-	tact.sa_handler = gettime_info;
-	tact.sa_flags = 0;
-	sigemptyset(&tact.sa_mask);
-	sigaction(SIGALRM, &tact, NULL);
+	for (uint32_t i = 0; i < sizeof(timesynx_nodes)/sizeof(timesynx_nodes[0]); i++) {
+		struct timesync_node *node = &timesynx_nodes[i];
+		if (node->fd < 0) {
+			continue;
+		}
+		(void)close(node->fd);
+	}
+	return 0;
 }
 
-static void init_time()
+static int32_t timesync_stoi(char *p)
 {
+	int32_t val = 0;
+	if (NULL != p) {
+		sscanf(p, "%d", &val);
+	}
+	return val;
+}
+
+static int32_t timesync_get_tz_diff()
+{
+	const char *profile = "/etc/profile";
+
+	FILE *stream;
+	char *line = NULL;
+	size_t len = 0;
+	ssize_t nread;
+	int32_t tz_diff = 0;
+
+	stream = fopen(profile, "r");
+	if (stream == NULL) {
+		return tz_diff;
+	}
+
+	while ((nread = getline(&line, &len, stream)) != -1) {
+		// TZ="[+|-]hh[:mm[:ss]]", man timezone to get more details
+		char *p_TZ = strstr(line, "TZ=");
+		if (NULL == p_TZ) {
+			break;
+		}
+		char *p_h = strchr(p_TZ, (int)':');
+		if (NULL == p_h) {
+			break;
+		}
+		char *p_symbol_pos = strchr(p_TZ, (int)'+');
+		char *p_symbol_neg = strchr(p_TZ, (int)'-');
+		if (NULL != p_symbol_pos) {
+			tz_diff = timesync_stoi(p_symbol_pos);
+		} else if (NULL != p_symbol_neg) {
+			tz_diff = timesync_stoi(p_symbol_neg);
+		} else {
+			//
+		}
+	}
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+	free(line);
+	fclose(stream);
+
+	return tz_diff;
+}
+
+static void timesync_get_cur_ts(struct timesync_ts *ts)
+{
+	struct timespec cur_time;
+	clock_gettime(CLOCK_REALTIME, &cur_time);
+	ts->sec = (uint32_t)cur_time.tv_sec;
+	ts->ns = (uint32_t)cur_time.tv_nsec;
+	ts->sec_diff = g_timesync_ctx.tz_diff * 3600; // hour to sec
+}
+
+static void timesync_sig_alrm_handler(int signo)
+{
+	struct timesync_ts ts;
+
+	timesync_get_cur_ts(&ts);
+
+	for (uint32_t i = 0; i < sizeof(timesynx_nodes)/sizeof(timesynx_nodes[0]); i++) {
+		struct timesync_node *node = &timesynx_nodes[i];
+		if (node->fd < 0) {
+			continue;
+		}
+		node->ts_handler(node->fd, &ts);
+	}
+}
+
+static int32_t timesync_timer_init()
+{
+	// register SIGALRM signal
+	struct sigaction sa = {};
+	sa.sa_handler = timesync_sig_alrm_handler;
+	sa.sa_flags = 0;
+	sigemptyset(&sa.sa_mask);
+	sigaction(SIGALRM, &sa, NULL);
+
+	// config TIMER
 	struct itimerval value;
-	value.it_value.tv_sec = PERIOD_TIMER;
+	value.it_value.tv_sec = timesync_interval;
 	value.it_value.tv_usec = 0;
 	value.it_interval = value.it_value;
 	setitimer((int)ITIMER_REAL, &value, NULL);
-}
 
+	// get tz diff
+	g_timesync_ctx.tz_diff = timesync_get_tz_diff();
 
-static void *gettime_thread(void *arg)
-{
-	init_sigaction();
-	init_time();
-
-	for (;;) {
-		pause();
-	}
-
-	//coverity[misra_c_2012_rule_2_1_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
-	return NULL;
-}
-
-//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
-//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_02
-int main ()
-{
-	int ret;
-
-	ret = open_timestamp_node();
-	if(ret < 0)
-	{
-		pr_info("open timestamp node fail\n");
-		return 1;
-	}
-
-	pthread_t work_time_t;
-	if(pthread_create(&work_time_t, NULL, gettime_thread, NULL))
-	{
-		pr_err("create work time thread error\n");
-		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-		goto create_thread_error;
-	}
-
-	pthread_join(work_time_t, NULL);
-
-create_thread_error:
-	pthread_cancel(work_time_t);
-	pthread_join(work_time_t, NULL);
+	pr_info("tz_diff: %d\n", g_timesync_ctx.tz_diff);
 
 	return 0;
+}
+
+static int32_t timesync_loop_start()
+{
+	for (; !g_timesync_ctx.need_quit;) {
+		pause(); // wait signal
+	}
+
+	return 0;
+}
+
+static void timesync_getopt(int argc, char **argv)
+{
+	int opt;
+
+	while ((opt = getopt(argc, argv, "i:h")) != -1) {
+		switch (opt) {
+		case (int)'i':
+			timesync_interval = timesync_stoi(optarg);
+			break;
+		case (int)'h': // continue
+		default: /* '?' */
+			fprintf(stderr, "Usage: %s [-i nsecs]\n", argv[0]);
+			//coverity[misra_c_2012_rule_21_8_violation:SUPPRESS], ## violation reason SYSSW_V_21.8_01
+			exit(EXIT_FAILURE);
+		}
+	}
+}
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+int32_t main(int argc, char **argv)
+{
+	int32_t ret = 0;
+
+	timesync_getopt(argc, argv);
+
+	ret = timesync_node_init();
+	if (ret != 0) {
+		pr_error("init node failed with ret:%d\n", ret);
+		return -1;
+	}
+
+	ret = timesync_timer_init();
+	if (ret != 0) {
+		pr_error("init timer failed with ret:%d\n", ret);
+		return -2;
+	}
+
+	ret = timesync_loop_start();
+	if (ret != 0) {
+		pr_error("start loop failed with ret:%d\n", ret);
+		return -3;
+	}
+
+	(void)timesync_node_deinit();
+
+	return ret;
 }

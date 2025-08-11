@@ -189,7 +189,7 @@ typedef enum vpm_log_level { NONE = 0, VPM_ERR, VPM_WARN, VPM_INFO, VPM_DEBUG, M
 
 // #define __FILENAME__ (strrchr(__FILE__, '/') ? strrchr(__FILE__, '/') + 1 : __FILE__)
 #define __FILENAME__ (&strrchr("/" __FILE__, (int)'/')[1])
-#define vpm_pr_fmt(fmt) "[%s]:[%s][%d]" fmt "\n", __FILENAME__, __func__, __LINE__
+#define vpm_pr_fmt(fmt) "[%s]:[%s][%d]" fmt, __FILENAME__, __func__, __LINE__
 
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS]
 #define vio_err(fmt, ...) hb_utils_log_warpper(VPM_ERR, vpm_pr_fmt(fmt), ##__VA_ARGS__)
@@ -200,7 +200,6 @@ typedef enum vpm_log_level { NONE = 0, VPM_ERR, VPM_WARN, VPM_INFO, VPM_DEBUG, M
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS]
 #define vio_log(fmt, ...) hb_utils_log_warpper(VPM_INFO, vpm_pr_fmt(fmt), ##__VA_ARGS__)
 
-#if 1
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS]
 #define android_printLog_dbg(fmt, ...) android_printLog(3, NULL, fmt, ##__VA_ARGS__)
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS]
@@ -209,16 +208,6 @@ typedef enum vpm_log_level { NONE = 0, VPM_ERR, VPM_WARN, VPM_INFO, VPM_DEBUG, M
 #define android_printLog_warn(fmt, ...) android_printLog(5, NULL, fmt, ##__VA_ARGS__)
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS]
 #define android_printLog_err(fmt, ...) android_printLog(6, NULL, fmt, ##__VA_ARGS__)
-#else
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS]
-#define android_printLog_dbg(fmt, ...) printf(fmt, ##__VA_ARGS__)
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS]
-#define android_printLog_info(fmt, ...) printf(fmt, ##__VA_ARGS__)
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS]
-#define android_printLog_warn(fmt, ...) printf(fmt, ##__VA_ARGS__)
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS]
-#define android_printLog_err(fmt, ...) printf(fmt, ##__VA_ARGS__)
-#endif
 
 int32_t hb_utils_format_convert_to_vps(int32_t *img_format);
 int32_t hb_utils_vio_buffer_to_vnode_image(hbn_vnode_image_t *dst_img, const hb_vio_buffer_t *src_buf);

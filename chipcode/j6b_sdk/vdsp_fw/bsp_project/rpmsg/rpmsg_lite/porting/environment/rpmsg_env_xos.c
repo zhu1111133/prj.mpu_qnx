@@ -271,9 +271,11 @@ uint32_t env_map_vatopa(void *address)
 void *env_map_patova(uint32_t address)
 {
 //	return (void *)(platform_patova(address) - VDSP_ARM_ADDR_OFFSET);/*PRQA S 0497*/
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if ((address >= VDSP_IPC_MEM_ADDR_ACORE) && (address < (VDSP_IPC_MEM_ADDR_ACORE + HBVR_BUFFER_SIZE))) {
 		// printf("%s-%d 0x%x.\n.", __func__, __LINE__, address);
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		return (void *)(VDSP_IPC_MEM_ADDR_VDSP + (address - VDSP_IPC_MEM_ADDR_ACORE));
 	}
 	return (void *)(platform_patova(address));/*PRQA S 0497*/
@@ -447,13 +449,7 @@ void rpmsg_handler(void* arg)//This rpmsg framework,NO need change
 {
 	uint32_t rval;
 
-	#ifdef CONFIG_VDSP0
-	rval = int_handler_vic(0);
-	#elif CONFIG_VDSP1
-	rval = int_handler_vic(1);
-	#else
-	#endif
-
+	rval = int_handler_vic(xthal_get_prid());
 	if ((rval & CONST_0X100) == CONST_0X100) {
 		env_isr(0);
 		env_isr(1);

@@ -20,22 +20,8 @@
 #include "hb_ide_wrapper_drv.h"
 
 #define IDE_DEVICE_NAME "ide wrapper"
-
-struct ide_wrapper_dev {
-	struct platform_device *pdev;
-	struct device *dev;
-	void __iomem *iomem;
-	struct reset_control *dpi0_rst;
-	struct reset_control *dpi1_rst;
-	struct reset_control *idi0_rst;
-	struct reset_control *idi1_rst;
-	struct clk *tx0_apb;
-	struct clk *tx1_apb;
-	osal_spinlock_t slock;
-	osal_raw_spinlock_t reset_lock;
-};
-
-static struct ide_wrapper_dev *ide_wrapper = NULL;
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+struct ide_wrapper_dev *ide_wrapper = NULL;
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hb_ide_wrapper_idi_frame_id_set(uint32_t id, uint32_t vc, uint32_t set)
@@ -156,8 +142,8 @@ EXPORT_SYMBOL(hb_ide_wrapper_idi_vc_mask);
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hb_ide_wrapper_dpi_colormode_set(uint32_t id, bool colorm)
 {
-	int32_t ret;
-
+	int32_t ret = 0;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	if (id >= (uint32_t)TX_WRAP_ID_MAX) {
 		dev_err(ide_wrapper->dev, "Invalid tx wrapper id %d\n", id);
 		return -EINVAL;
@@ -168,7 +154,7 @@ int32_t hb_ide_wrapper_dpi_colormode_set(uint32_t id, bool colorm)
 		dev_err(ide_wrapper->dev, "Fail to set dsi dpi color\n");
 	}
 	osal_spin_unlock(&ide_wrapper->slock);
-
+#endif
 	return ret;
 }
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
@@ -180,7 +166,8 @@ EXPORT_SYMBOL(hb_ide_wrapper_dpi_colormode_set);
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hb_ide_wrapper_dpi_shutdown(uint32_t id, bool shutdn)
 {
-	int32_t ret;
+	int32_t ret = 0;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 
 	if (id >= (uint32_t)TX_WRAP_ID_MAX) {
 		dev_err(ide_wrapper->dev, "Invalid tx wrapper id %d\n", id);
@@ -192,7 +179,7 @@ int32_t hb_ide_wrapper_dpi_shutdown(uint32_t id, bool shutdn)
 		dev_err(ide_wrapper->dev, "Fail to set dpi shutdown\n");
 	}
 	osal_spin_unlock(&ide_wrapper->slock);
-
+#endif
 	return ret;
 }
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
@@ -204,8 +191,8 @@ EXPORT_SYMBOL(hb_ide_wrapper_dpi_shutdown);
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hb_ide_wrapper_dpi_update_cfg(uint32_t id, bool update)
 {
-	int32_t ret;
-
+	int32_t ret = 0;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	if (id >= (uint32_t)TX_WRAP_ID_MAX) {
 		dev_err(ide_wrapper->dev, "Invalid tx wrapper id %d\n", id);
 		return -EINVAL;
@@ -216,7 +203,7 @@ int32_t hb_ide_wrapper_dpi_update_cfg(uint32_t id, bool update)
 		dev_err(ide_wrapper->dev, "Fail to update dpi cfg\n");
 	}
 	osal_spin_unlock(&ide_wrapper->slock);
-
+#endif
 	return ret;
 }
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
@@ -228,8 +215,8 @@ EXPORT_SYMBOL(hb_ide_wrapper_dpi_update_cfg);
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hb_ide_wrapper_dsi_tear_request(uint32_t id, bool active)
 {
-	int32_t ret;
-
+	int32_t ret = 0;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	if (id >= (uint32_t)TX_WRAP_ID_MAX) {
 		dev_err(ide_wrapper->dev, "Invalid tx wrapper id %d\n", id);
 		return -EINVAL;
@@ -240,7 +227,7 @@ int32_t hb_ide_wrapper_dsi_tear_request(uint32_t id, bool active)
 		dev_err(ide_wrapper->dev, "Fail to Activate Tearing Effect\n");
 	}
 	osal_spin_unlock(&ide_wrapper->slock);
-
+#endif
 	return ret;
 }
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
@@ -252,8 +239,8 @@ EXPORT_SYMBOL(hb_ide_wrapper_dsi_tear_request);
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hb_ide_wrapper_dsi_edpite_get(uint32_t id, uint32_t *te_indication)
 {
-	int32_t ret;
-
+	int32_t ret = 0;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	if (id >= (uint32_t)TX_WRAP_ID_MAX) {
 		dev_err(ide_wrapper->dev, "Invalid tx wrapper id %d\n", id);
 		return -EINVAL;
@@ -264,7 +251,7 @@ int32_t hb_ide_wrapper_dsi_edpite_get(uint32_t id, uint32_t *te_indication)
 		dev_err(ide_wrapper->dev, "Fail to get Tearing Effect Indication\n");
 	}
 	osal_spin_unlock(&ide_wrapper->slock);
-
+#endif
 	return ret;
 }
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
@@ -272,11 +259,11 @@ int32_t hb_ide_wrapper_dsi_edpite_get(uint32_t id, uint32_t *te_indication)
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 EXPORT_SYMBOL(hb_ide_wrapper_dsi_edpite_get);
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
-int32_t hb_ide_wrapper_path_cfg(uint32_t id, enum ide_tx_intf_e intf, int8_t data_type)
+int32_t hb_ide_wrapper_path_cfg(uint32_t id, enum ide_tx_intf_e intf, int8_t data_type, uint32_t src_yuv)
 {
-	int32_t ret;
+	int32_t ret = 0;
 
 	if (id >= (uint32_t)TX_WRAP_ID_MAX) {
 		dev_err(ide_wrapper->dev, "Invalid tx wrapper id %d\n", id);
@@ -289,7 +276,7 @@ int32_t hb_ide_wrapper_path_cfg(uint32_t id, enum ide_tx_intf_e intf, int8_t dat
 	}
 
 	osal_spin_lock(&ide_wrapper->slock);
-	ret = ide_dpi2ipi_wrapper_cfg(id, intf, data_type);
+	ret = ide_dpi2ipi_wrapper_cfg(id, intf, data_type, src_yuv);
 	if (0 != ret) {
 		dev_err(ide_wrapper->dev, "Fail to set tx wrapper path and data type\n");
 	}
@@ -303,12 +290,41 @@ int32_t hb_ide_wrapper_path_cfg(uint32_t id, enum ide_tx_intf_e intf, int8_t dat
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 EXPORT_SYMBOL(hb_ide_wrapper_path_cfg);
 
-static void hb_ide_wrapper_path_default_set(void)
+#else
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+int32_t hb_ide_wrapper_idi_path_cfg(uint32_t id, uint32_t width, uint32_t height, uint8_t vc_idx)
 {
+	int32_t ret = 0;
+	if (id >= (uint32_t)TX_WRAP_ID_MAX) {
+			dev_err(ide_wrapper->dev, "Invalid tx wrapper id %d\n", id);
+			return -EINVAL;
+		}
+
+		osal_spin_lock(&ide_wrapper->slock);
+		ret = ide_dpi2idi_cfg(id, width, height, vc_idx);
+		if (0 != ret) {
+			dev_err(ide_wrapper->dev, "Fail to set tx wrapper path\n");
+		}
+		osal_spin_unlock(&ide_wrapper->slock);
+
+		return ret;
+	}
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+//coverity[misra_c_2012_rule_5_1_violation:SUPPRESS], ## violation reason SYSSW_V_5.1_01
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+EXPORT_SYMBOL(hb_ide_wrapper_idi_path_cfg);
+#endif
+
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+void hb_ide_wrapper_path_default_set(void)
+{
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	(void)hb_ide_wrapper_path_cfg(0, TX_IPI, RGB2YUV_OUT_DT_RGB888);
+	(void)hb_ide_wrapper_path_cfg(0, TX_IPI, RGB2YUV_OUT_DT_RGB888, 0);
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	(void)hb_ide_wrapper_path_cfg(1, TX_IPI, RGB2YUV_OUT_DT_RGB888);
+	(void)hb_ide_wrapper_path_cfg(1, TX_IPI, RGB2YUV_OUT_DT_RGB888, 0);
+#endif
 }
 
 static int32_t ide_wrapper_reset_get(struct ide_wrapper_dev *ide)
@@ -325,7 +341,7 @@ static int32_t ide_wrapper_reset_get(struct ide_wrapper_dev *ide)
 		return PTR_ERR(rst);
 	}
 	ide->dpi0_rst = rst;
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	rst = devm_reset_control_get(dev, "ide_dpi1");
 	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_01
 	if (IS_ERR_OR_NULL(rst)) {
@@ -335,7 +351,7 @@ static int32_t ide_wrapper_reset_get(struct ide_wrapper_dev *ide)
 		return PTR_ERR(rst);
 	}
 	ide->dpi1_rst = rst;
-
+#endif
 	rst = devm_reset_control_get(dev, "ide_idi0");
 	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_01
 	if (IS_ERR_OR_NULL(rst)) {
@@ -345,7 +361,7 @@ static int32_t ide_wrapper_reset_get(struct ide_wrapper_dev *ide)
 		return PTR_ERR(rst);
 	}
 	ide->idi0_rst = rst;
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	rst = devm_reset_control_get(dev, "ide_idi1");
 	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_01
 	if (IS_ERR_OR_NULL(rst)) {
@@ -355,11 +371,12 @@ static int32_t ide_wrapper_reset_get(struct ide_wrapper_dev *ide)
 		return PTR_ERR(rst);
 	}
 	rst = ide->idi1_rst;
-
+#endif
 	return 0;
 }
 
-static int32_t ide_wrapper_reset_init(struct ide_wrapper_dev *ide)
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+int32_t ide_wrapper_reset_init(struct ide_wrapper_dev *ide)
 {
 	int32_t ret = 0;
 	struct device *dev = ide->dev;
@@ -374,25 +391,25 @@ static int32_t ide_wrapper_reset_init(struct ide_wrapper_dev *ide)
 		dev_err(dev, "failed to reset dpi0\n");
 		return ret;
 	}
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	ret = reset_control_reset(ide->dpi1_rst);
 	if (ret != 0) {
 		dev_err(dev, "failed to reset dpi1\n");
 		return ret;
 	}
-
+#endif
 	ret = reset_control_reset(ide->idi0_rst);
 	if (ret != 0) {
 		dev_err(dev, "failed to reset idi0\n");
 		return ret;
 	}
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	ret = reset_control_reset(ide->idi1_rst);
 	if (ret != 0) {
 		dev_err(dev, "failed to reset idi1\n");
 		return ret;
 	}
-
+#endif
 	return 0;
 }
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_02
@@ -408,6 +425,7 @@ int32_t hb_ide_wrppaer_reset_dpi(uint32_t id)
 			osal_raw_spin_unlock(&ide_wrapper->reset_lock);
 			return ret;
 		}
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	} else if (id == (uint32_t)TX_WRAP1) {
 		ret = reset_control_reset(ide_wrapper->dpi1_rst);
 		if (ret != 0) {
@@ -415,6 +433,7 @@ int32_t hb_ide_wrppaer_reset_dpi(uint32_t id)
 			osal_raw_spin_unlock(&ide_wrapper->reset_lock);
 			return ret;
 		}
+#endif
 	} else {
 		dev_err(ide_wrapper->dev, "invalid id %d\n", id);
 		ret = -EINVAL;
@@ -443,6 +462,7 @@ int32_t hb_ide_wrppaer_reset_idi(uint32_t id)
 			dev_err(ide_wrapper->dev, "failed to reset idi0\n");
 			return ret;
 		}
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	} else if (id == (uint32_t)TX_WRAP1) {
 		ret = reset_control_reset(ide_wrapper->idi1_rst);
 		if (ret != 0) {
@@ -450,6 +470,7 @@ int32_t hb_ide_wrppaer_reset_idi(uint32_t id)
 			dev_err(ide_wrapper->dev, "failed to reset idi1\n");
 			return ret;
 		}
+#endif
 	} else {
 		dev_err(ide_wrapper->dev, "invalid id %d\n", id);
 		ret = -EINVAL;
@@ -465,90 +486,28 @@ int32_t hb_ide_wrppaer_reset_idi(uint32_t id)
 //coverity[misra_c_2012_rule_5_1_violation:SUPPRESS], ## violation reason SYSSW_V_5.1_01
 EXPORT_SYMBOL(hb_ide_wrppaer_reset_idi);
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_03
 void hb_ide_wrapper_reset_lock(void)
 {
 	osal_raw_spin_lock(&ide_wrapper->reset_lock);
 }
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20_7_01
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_03
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+//coverity[misra_c_2012_rule_5_1_violation:SUPPRESS], ## violation reason SYSSW_V_5.1_01
 EXPORT_SYMBOL(hb_ide_wrapper_reset_lock);
-
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_03
 void hb_ide_wrapper_reset_unlock(void)
 {
 	osal_raw_spin_unlock(&ide_wrapper->reset_lock);
 }
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20_7_01
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_03
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+//coverity[misra_c_2012_rule_5_1_violation:SUPPRESS], ## violation reason SYSSW_V_5.1_01
 EXPORT_SYMBOL(hb_ide_wrapper_reset_unlock);
-
-#ifdef __QNX__
-int32_t ide_wrapper_probe_os(struct platform_device *pdev)
-{
-	int32_t ret = 0;
-	struct resource *res = NULL;
-	struct device *dev = &pdev->dev;
-	dev_info(NULL, "ide wrapper probe begin\n");
-	ide_wrapper = osal_kzalloc(sizeof(struct ide_wrapper_dev), 0);
-	if (NULL == ide_wrapper) {
-		dev_err(dev, "Fail to alloc struct ide_wrapper_dev\n");
-		return -EFAULT;
-	}
-
-	ide_wrapper->dev = dev;
-	ide_wrapper->pdev = pdev;
-
-	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-	ide_wrapper->iomem = devm_ioremap_resource(dev, res);
-	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_02
-	if (IS_ERR_OR_NULL(ide_wrapper->iomem)) {
-		dev_err(dev, "Fail to ioremap ide wrapper register\n");
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_01
-		return PTR_ERR(ide_wrapper->iomem);
-	}
-
-	ret = ide_wrapper_reset_init(ide_wrapper);
-	if (ret != 0) {
-		return ret;
-	}
-#ifndef CONFIG_DISP_SPARKLER_DEBUG
-	// ide_wrapper->tx0_apb = devm_clk_get_optional(dev, "mipi_tx0_apb");
-	// //coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_02
-	// if (IS_ERR_OR_NULL(ide_wrapper->tx0_apb)) {
-	// 	dev_err(dev, "failed to get tx0_apb\n");
-	// 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	// 	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_01
-	// 	return PTR_ERR(ide_wrapper->tx0_apb);
-	// }
-	// ide_wrapper->tx1_apb = devm_clk_get_optional(dev, "mipi_tx1_apb");
-	// //coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_02
-	// if (IS_ERR_OR_NULL(ide_wrapper->tx1_apb)) {
-	// 	dev_err(dev, "failed to get tx1_apb\n");
-	// 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	// 	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_01
-	// 	return PTR_ERR(ide_wrapper->tx1_apb);
-	// }
-
-	// ret = clk_prepare_enable(ide_wrapper->tx0_apb);
-	// if (ret < 0) {
-	// 	dev_err(dev, "Failed to prepare/enable tx0_apb.\n");
-	// 	return ret;
-	// }
-
-	// ret = clk_prepare_enable(ide_wrapper->tx1_apb);
-	// if (ret < 0) {
-	// 	clk_disable_unprepare(ide_wrapper->tx0_apb);
-	// 	dev_err(dev, "Failed to prepare/enable tx1_apb.\n");
-	// 	return ret;
-	// }
-#endif
-
-	ide_set_ioreg_addr(ide_wrapper->iomem);
-	hb_ide_wrapper_path_default_set();
-	osal_spin_init(&ide_wrapper->slock);
-#if IS_ENABLED(CONFIG_HOBOT_IDE_STL)
-	ide_fusa_enable();
-#endif
-	dev_info(NULL, "ide wrapper probe done\n");
-	return ret;
-}
-#endif
 
 static int32_t ide_wrapper_probe(struct platform_device *pdev)
 {
@@ -570,6 +529,10 @@ static int32_t ide_wrapper_probe(struct platform_device *pdev)
 
 	ide_wrapper->dev = dev;
 	ide_wrapper->pdev = pdev;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	osal_spin_init(&ide_wrapper->slock);
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	osal_raw_spin_init(&ide_wrapper->reset_lock);
 
 #ifdef __linux__
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
@@ -581,12 +544,12 @@ static int32_t ide_wrapper_probe(struct platform_device *pdev)
 		//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_01
 		return PTR_ERR(ide_wrapper->iomem);
 	}
-
+#ifndef CONFIG_DISP_SPARKLER_DEBUG
 	ret = ide_wrapper_reset_init(ide_wrapper);
 	if (ret != 0) {
 		return ret;
 	}
-#ifndef CONFIG_DISP_SPARKLER_DEBUG
+
 	ide_wrapper->tx0_apb = devm_clk_get_optional(dev, "mipi_tx0_apb");
 	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_02
 	if (IS_ERR_OR_NULL(ide_wrapper->tx0_apb)) {
@@ -617,19 +580,20 @@ static int32_t ide_wrapper_probe(struct platform_device *pdev)
 		return ret;
 	}
 #endif
-#elif defined(__freertos__)
+#elif defined(HOBOT_MCU_CAMSYS)
 	ide_wrapper->iomem = camsys_get_dev(DEV_ID_IDE)->base_reg;
 #endif
 	ide_set_ioreg_addr(ide_wrapper->iomem);
 	hb_ide_wrapper_path_default_set();
-	osal_spin_init(&ide_wrapper->slock);
+
 #if IS_ENABLED(CONFIG_HOBOT_IDE_STL)
 	ide_fusa_enable();
 #endif
 
 	return ret;
 }
-
+ //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t ide_wrapper_remove(struct platform_device *pdev)
 {
 

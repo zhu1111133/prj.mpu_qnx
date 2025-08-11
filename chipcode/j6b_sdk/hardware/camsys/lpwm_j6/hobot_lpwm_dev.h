@@ -6,16 +6,19 @@
 
 #ifndef HOBOT_LPWM_DEV_J6_H_
 #define HOBOT_LPWM_DEV_J6_H_
-
+#if defined __linux__
+#include <linux/cdev.h>
+#include <linux/pwm.h>
+#elif defined __QNX__
+#include "pwm.h"
+#endif
 #include <osal.h>
-#include "hobot_lpwm_dev_os.h"
 #include "hobot_vin_common.h"
 #include "hbn_vin_cfg.h"
-#include "pwm.h"
 
 #define LPWM_NAME		"hobot-lpwm"	/**< Name of lpwm */
 #define LPWM_CNUM		4U		/**< Core number of lpwm */
-#ifdef LPWM_J6E
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 #define LPWM_INUM		3U		/**< Instance number of lpwm */
 #else
 #define LPWM_INUM		4U		/**< Instance number of lpwm */
@@ -70,7 +73,6 @@ typedef enum chip_type {
  * @NO{S10E05C01}
  */
 struct hobot_lpwm_ins {
-	// struct osctx		osctx;
 	struct pwm_chip		chip;			/**< Struct of pwm chip dev */
 	char			name[16];		/**< Name of lpwm */
 	struct clk		*lpwm_clk;			/**< Pointer of lpwm clock */
@@ -91,6 +93,18 @@ struct hobot_lpwm_ins {
 	int32_t valid_chn[LPWM_CNUM];		// lpwm channel index 4.
 };
 
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS],	## violation reason 8_5_01
 extern struct hobot_lpwm_ins *lpwm_ins_ptr(uint32_t i_id);
+#ifdef __QNX__
+extern int32_t hobot_lpwm_probe(struct platform_device *pdev);
+extern int32_t lpwm_sysfs_create(struct platform_device *pdev, struct hobot_lpwm_ins *lpwm);
+int32_t lpwm_sysfs_remove(struct platform_device *pdev);
+extern int lpwm_chip_cdev_create(struct hobot_lpwm_ins *lpwm);
+extern struct hobot_lpwm_ins *lpwm_ins_ptr(uint32_t i_id);
+extern struct device_attribute dev_attr_lpwm_interrupt; 
+extern struct device_attribute dev_attr_lpwm_config_info;
+extern struct device_attribute dev_attr_trigger_source;
+extern const struct file_operations lpwm_cdev_ops;
+#endif
 
 #endif  // HOBOT_LPWM_DEV_J6_H_

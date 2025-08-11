@@ -20,7 +20,18 @@
 #ifndef __HOBOT_MIPI_HOST_H__
 #define __HOBOT_MIPI_HOST_H__
 
-#include "hobot_mipi_host_os.h"
+#ifdef __linux__
+#include <linux/types.h>
+#endif
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#define MIPI_CPE1_PG (1u << 24u)
+#define MIPI_CPE0_PG (1u << 23u)
+
+#define PG_MIN_MIPI_RX		(1) /*minimum MIPI RX id supported partial good*/
+#define PG_MAX_MIPI_RX		(2) /*maximum MIPI RX id supported partial good*/
+#endif
+
 #if 1
 /* config defined in vin nod */
 #include "hbn_vin_cfg.h"
@@ -308,5 +319,4 @@ typedef struct mipi_host_reg_s {
 #define MIPIHOSTIOC_READ		     _IOWR(MIPIHOSTIOC_MAGIC, 16, mipi_host_reg_t)
 #define MIPIHOSTIOC_WRITE		     _IOW(MIPIHOSTIOC_MAGIC, 17, mipi_host_reg_t)
 
-int32_t hobot_mipi_host_probe(struct platform_device *pdev);
 #endif /*__HOBOT_MIPI_HOST_H__*/

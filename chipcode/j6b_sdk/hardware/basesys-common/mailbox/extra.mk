@@ -16,3 +16,4 @@ EXTRA_SRCVPATH += $(PROJECT_ROOT)/mbox/common/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/mbox/os/qnx/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../../osal/qnx/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/../../osal/common/src/
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/../../basesys-qnx/helper

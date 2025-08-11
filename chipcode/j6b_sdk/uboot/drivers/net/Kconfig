@@ -215,7 +215,14 @@ config HOBOT_J6_XGMAC
 	  This driver supports the Hobot Ethernet XGMAC IP block.
 
 config HOBOT_J6_XPCS
-	bool "Horizon robotics J6 mac xpcs phy device support"
+	bool "Horizon robotics J6E mac xpcs phy device support"
+	depends on DM_ETH
+	select PHYLIB
+	help
+	  This driver supports the Hobot Ethernet xpcs phy.
+
+config HOBOT_J6P_XPCS
+	bool "Horizon robotics J6P mac xpcs phy device support"
 	depends on DM_ETH
 	select PHYLIB
 	help

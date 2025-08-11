@@ -29,7 +29,7 @@
 #define ANSI_COLOR_RESET    "\x1b[0m"        // RESET
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
-static int32_t max_log_level = MAX_LOG_LEVEL;
+static int32_t max_log_level = ERR;
 
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01

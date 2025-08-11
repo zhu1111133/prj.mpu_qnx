@@ -78,4 +78,6 @@ struct logger_entry_v2 {
 #define LOGGER_GET_VERSION		_IO(__LOGGERIO, 5) /* abi version */
 #define LOGGER_SET_VERSION		_IO(__LOGGERIO, 6) /* abi version */
 
+typedef int (*_log_print)(int prio, const char *tag, const char *msg);
+
 #endif /* _UTILS_LOGGER_H */

@@ -1,0 +1,115 @@
+概览
+=====================================================================
+
+假设和限制
+---------------------------------------------------------------------
+无
+
+依赖
+---------------------------------------------------------------------
+- BDISO：用于跨域访问。
+- DET：DET 模块用于启用开发错误检测。使用的 API 函数是 Det_ReportError()。开发错误检测的激活/停用可使用Det_ReportError()配置参数进行配置。
+- RESOURCE：RESOURCE模块用于选择微控制器衍生产品。
+- RTE：RTE 模块用于管理 PVT 驱动器内部的专用区域。
+- 操作系统：操作系统模块用于操作系统配置。PVT 模块需要操作系统来检索应用信息。
+- MCU：MCU 驱动程序为所有软件子模块所需的基本微控制器初始化、关断功能、复位和微控制器特定功能提供服务。在使用 PVT 驱动程序之前，需要初始化时钟，并且对PVT的CMN和BPU资源上下电。
+- POWER：PVT 模块传感器监控功能的实现依赖 POWER 模块的正常工作。
+
+文件结构
+---------------------------------------------------------------------
+
+文件列表
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+- McalCdd\\Pvt\\config\\Pvt.xdm
+- McalCdd\\Pvt\\generate_PB\\src\\Pvt_PBcfg.c
+- McalCdd\\Pvt\\generate_PB\\include\\Pvt_PBcfg.h
+- McalCdd\\Pvt\\inc\\Pvt_Lld_J6.h
+- McalCdd\\Pvt\\inc\\Pvt_Lld.h
+- McalCdd\\Pvt\\inc\\Pvt_Prv.h
+- McalCdd\\Pvt\\inc\\Pvt_Types.h
+- McalCdd\\Pvt\\inc\\Pvt.h
+- McalCdd\\Pvt\\src\\Pvt_Lld_J6.c
+- McalCdd\\Pvt\\src\\Pvt_Lld.c
+- McalCdd\\Pvt\\src\\Pvt.c
+
+
+描述
+---------------------------------------------------------------------
+S01E27 PVT子系统属于 CDD 模块，S01E27 PVT子系统提供：温度、电压传感器数据获取；
+阈值配置；软件alarm和硬件alarm。
+
+.. image:: media/image0.png
+    :align: center
+
+
+传感器说明
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+温度数值单位：m℃
+
+温度感知范围：-40℃ ~ 125℃
+
+
+电压数值单位：mV
+
+
+传感器读取
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+MCU侧示例
+
+.. code:: shell
+
+    pvtread 0x31000001 // 读温度
+
+    pvtread 0x41000100 // 读电压
+
+
+
+硬件Alarm
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+硬件alarm是为了监测到实际温度或者电压超过芯片理论工作范围时，软件能够以最快的速度识别到，并下电或者重启。
+
+配置HighAlarm>HighHyst，硬件进入Rising Alarm监控模式（高温高压）
+
+配置LowAlarm<LowHyst，硬件进入Falling Alarm监控模式（低温低压）
+
+注意：针对HighHyst和LowHyst，在EB工具中提供了example值。实际监测过程中（例如Rising Alarm），
+需要确保温度值从小于HighHyst，到最终大于HighAlarm，才能触发硬件alarm。
+
+.. image:: media/image1.png
+    :align: center
+
+软件Alarm
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+软件alarm是在硬件alarm基础上，为了提早发现温度电压异常，而设置的方案。MCU侧
+将启动一个周期Task，检查温度与电压。如果想实现一个简单的软件alarm demo，查考文档见 :doc:`PVT高温Sample <../../../sample_doc/platform_samples/sample_doc_platform_samples_high_temperature_sample>`
+
+.. image:: media/image2.png
+    :align: center
+
+电压阈值配置
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+电压Base代表监测电压，其余阈值代表百分比。其中HighAlarm代表芯片工作最大阈值百分比，HighHyst代表最大阈值防抖线。
+LowAlarm与LowHyst同理。HighSoft与LowSoft为软件Alarm阈值。
+通常建议HighHyst低于HighAlarm 3%~4%，实现防抖。通常建议高压场景HighSoft低于HighAlarm 3%~4%，低压场景LowSoft高于LowAlarm 3%~4% ，实现提前监测。
+
+- Base
+- HighAlarm
+- HighHyst
+- LowAlarm
+- LowHyst
+- HighSoft
+- LowSoft
+
+温度阈值配置
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+其中HighAlarm代表芯片工作最大阈值，HighHyst代表最大阈值防抖线。LowAlarm与LowHyst同理。HighSoft和LowSoft为软件Alarm阈值。
+通常建议HighHyst低于HighAlarm 5~10摄氏度，实现防抖。通常建议高温场景HighSoft低于HighAlarm 5~10摄氏度，低温场景LowSoft高于LowAlarm 5~10摄氏度，实现提前监测。
+当监测到软件alarm高温时，建议上层软件进行降压降频或者关闭冗余应用等处理。
+
+
+- HighAlarm
+- HighHyst
+- LowAlarm
+- LowHyst
+- HighSoft
+- LowSoft

@@ -34,6 +34,10 @@ VpuAttr g_VpuCoreAttributes[MAX_NUM_VPU_CORE];
 
 static Int32 s_ProductIds[MAX_NUM_VPU_CORE] = {
     PRODUCT_ID_NONE,
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+    PRODUCT_ID_NONE,
+    PRODUCT_ID_NONE,
+#endif
 };
 
 typedef struct FrameBufInfoStruct {
@@ -46,26 +50,26 @@ typedef struct FrameBufInfoStruct {
 
 Uint32 ProductVpuScan(Uint32 coreIdx)
 {
-    Uint32  i, productId;
+    Uint32  productId;
     Uint32 foundProducts = 0;
 
     /* Already scanned */
     if (s_ProductIds[coreIdx] != PRODUCT_ID_NONE) 
         return 1;
 
-    for (i=0; i<MAX_NUM_VPU_CORE; i++) {
+    // for (i=0; i<MAX_NUM_VPU_CORE; i++) {
 #ifdef CODA9
-        productId = Coda9VpuGetProductId(i);
+        productId = Coda9VpuGetProductId(coreIdx);
 #else
         productId = PRODUCT_ID_NONE;
-#endif
         if (productId == PRODUCT_ID_NONE) 
-            productId = WaveVpuGetProductId(i);
+            productId = WaveVpuGetProductId(coreIdx);
+#endif
         if (productId != PRODUCT_ID_NONE) {
-            s_ProductIds[i] = productId;
+            s_ProductIds[coreIdx] = productId;
             foundProducts++;
         }
-    }
+    // }
 
     return (foundProducts >= 1);
 }
@@ -1383,6 +1387,18 @@ RetCode ProductCheckEncOpenParam(EncOpenParam* pop)
 			FILE_TAG, pop->bitstreamFormat);
         return RETCODE_NOT_SUPPORTED_FEATURE;
 	}
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+    if (pop->lowLightEnhance == TRUE) {
+        if ((pop->srcFormat != FORMAT_420_P10_16BIT_MSB) && (pop->srcFormat != FORMAT_420_P10_16BIT_LSB)) {
+            VLOG(ERR, "%s Invalid srcFormat %d.\n", FILE_TAG, pop->srcFormat);
+            return RETCODE_NOT_SUPPORTED_FEATURE;
+        }
+        if (pop->cbcrInterleave == 0) {
+            VLOG(ERR, "%s Invalid cbcrInterleave(0).\n", FILE_TAG);
+            return RETCODE_NOT_SUPPORTED_FEATURE;
+        }
+    }
+#endif
 
     if (pop->ringBufferEnable == TRUE) {
         if (pop->bitstreamBuffer % 8) {

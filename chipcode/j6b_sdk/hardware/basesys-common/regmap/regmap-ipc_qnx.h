@@ -22,8 +22,8 @@
 #include <osal.h>
 
 #include <regmap.h>
-// #include <regmap/internal.h>
-#include "regmap-ipc.h"
+
+#define EXPORT_SYMBOL_GPL(func)
 
 #ifdef REGMAP_DEBUG
 #define regmap_dbg(fmt, ...)	osal_pr_debug("regmap: %s()[%d] debug: "fmt, __func__, __LINE__, ##__VA_ARGS__)
@@ -42,6 +42,7 @@
 #define for_each_present_cpu(cpu)	for ((cpu) = 0; (cpu) < 1; (cpu)++)
 #define per_cpu_ptr(data, cpu) (data)
 #define smp_processor_id() (0)
+#define num_possible_cpus() (6)
 
 #define devm_alloc_percpu(dev, type)      \
 	((typeof(type) __percpu *)__devm_alloc_percpu((dev), sizeof(type)))

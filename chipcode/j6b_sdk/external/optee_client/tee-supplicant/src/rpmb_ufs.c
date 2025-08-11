@@ -21,16 +21,16 @@
 #include <scsi/sg.h>
 
 #define RPMB_DEBUG
-#define SENSE_BUFF_LEN			18
-#define SEC_SPEC_OFFSET 		2
-#define SEC_TRANS_LEN_OFFSET 	6
-#define SEC_PROTOCOL_CMD_SIZE	12
-#define SEC_PROTOCOL_UFS		0xEC
-#define SEC_SPECIFIC_UFS_RPMB	0x0001
-#define SECOND_BYTE_MASK 		0xFF00
-#define SECURITY_PROTOCOL_IN  	0xa2
-#define SECURITY_PROTOCOL_OUT 	0xb5
-#define MAX_RETRY 				3
+#define SENSE_BUFFER_LEN			18
+#define SECURITY_SPEC_OFFSET 		2
+#define SECURITY_TRANS_LEN_OFFSET 	6
+#define SECURITY_PROTOCOL_CMD_SIZE	12
+#define SECURITY_PROTOCOL_UFS		0xEC
+#define SECURITY_SPECIFIC_UFS_RPMB	0x0001
+#define SECOND_BYTE_MASK 			0xFF00
+#define SECURITY_PROTOCOL_IN  		0xa2
+#define SECURITY_PROTOCOL_OUT 		0xb5
+#define MAX_RETRY 					3
 
 /*
  * Request and response definitions must be in sync with the secure side
@@ -373,68 +373,64 @@ static void hexdump(void *ptr, int size, int show_ascii, const char *name)
 }
 
 /**
- * send_scsi_cmd - Utility function for SCSI command sending
- * @fd: bsg driver file descriptor
- * @cdb: pointer to SCSI cmd cdb buffer
- * @buf: pointer to the SCSI cmd data buffer
+ * send_scsi_cmd - send scsi cmd to ufs bsg fd
+ * @fd: ufs bsg fd
+ * @cmd: scsi cmd
+ * @buf: scsi data buffer
  * @cmd_len: SCSI command length
- * @byte_cnt: SCSI data length
+ * @cnt: SCSI data length
  * @dir: The cmd direction
- *
  **/
-static int send_scsi_cmd(int fd, const uint8_t *cdb, void *buf, uint8_t cmd_len, uint32_t byte_cnt, int dir)
+static int send_scsi_cmd(int fd, const uint8_t *cmd, void *buf, uint8_t cmd_len, uint32_t cnt, int dir)
 {
-	int ret;
-	void *sg_struct;
-	struct sg_io_v4 io_hdr_v4 = { 0 };
-	uint8_t sense_buffer[SENSE_BUFF_LEN] = { 0 };
+	int ret = 0;
+	void *sg_io_ptr;
+	struct sg_io_v4 sg_io = { 0 };
+	uint8_t sense_buf[SENSE_BUFFER_LEN] = { 0 };
 
-	if ((byte_cnt && buf == NULL) || cdb == NULL) {
+	if ((cnt && buf == NULL) || cmd == NULL) {
 		EMSG("send_scsi_cmd: wrong parameters");
 		return -EINVAL;
 	}
 
-	io_hdr_v4.guard = 'Q';
-	io_hdr_v4.protocol = BSG_PROTOCOL_SCSI;
-	io_hdr_v4.subprotocol = BSG_SUB_PROTOCOL_SCSI_CMD;
-	io_hdr_v4.response = (uint64_t)sense_buffer;
-	io_hdr_v4.max_response_len = SENSE_BUFF_LEN;
-	io_hdr_v4.request_len = cmd_len;
+	sg_io.guard = 'Q';
+	sg_io.protocol = BSG_PROTOCOL_SCSI;
+	sg_io.subprotocol = BSG_SUB_PROTOCOL_SCSI_CMD;
+	sg_io.max_response_len = SENSE_BUFFER_LEN;
+	sg_io.response = (uint64_t)sense_buf;
+	sg_io.request_len = cmd_len;
+	sg_io.request = (uint64_t)cmd;
 	if (dir == SG_DXFER_FROM_DEV) {
-		io_hdr_v4.din_xfer_len = (uint32_t)byte_cnt;
-		io_hdr_v4.din_xferp = (uint64_t)buf;
+		sg_io.din_xfer_len = (uint32_t)cnt;
+		sg_io.din_xferp = (uint64_t)buf;
 	} else {
-		io_hdr_v4.dout_xfer_len = (uint32_t)byte_cnt;
-		io_hdr_v4.dout_xferp = (uint64_t)buf;
+		sg_io.dout_xfer_len = (uint32_t)cnt;
+		sg_io.dout_xferp = (uint64_t)buf;
 	}
-		io_hdr_v4.request = (uint64_t)cdb;
-	sg_struct = &io_hdr_v4;
+	sg_io_ptr = &sg_io;
 
-	DMSG("Start : %s cmd = %x len %d", __func__, cdb[0], byte_cnt);
+	DMSG("Start: cmd = 0x%x len %d", cmd[0], cnt);
 
-	while (((ret = ioctl(fd, SG_IO, sg_struct)) < 0) &&
+	while (((ret = ioctl(fd, SG_IO, sg_io_ptr)) < 0) &&
 		((errno == EINTR) || (errno == EAGAIN)));
-	if (io_hdr_v4.info != 0) {
-		if (sense_buffer[2] == 0x06 && sense_buffer[12] == 0x29 && sense_buffer[13] == 0x00)
+	if (sg_io.info != 0) {
+		if (sense_buf[2] == 0x06 && sense_buf[12] == 0x29 && sense_buf[13] == 0x00)
 			return 0;
-		EMSG("Command fail with status %x, senseKey 0x%02x, asc 0x%02x, ascq 0x%02x",
-				io_hdr_v4.info,
-				sense_buffer[2],
-				sense_buffer[12],
-				sense_buffer[13]);
+		EMSG("Cmd failed, status 0x%x, senseKey 0x%02x, asc 0x%02x, ascq 0x%02x", sg_io.info,
+		     sense_buf[2], sense_buf[12], sense_buf[13]);
 		ret = -EINVAL;
 	}
 
 	return ret;
 }
 
-static int scsi_security_in(int fd, struct rpmb_data_frame *frame, uint32_t cnt, uint8_t region)
+static int scsi_security_protocol_in(int fd, struct rpmb_data_frame *frame, uint32_t cnt, uint8_t region)
 {
-	int ret;
+	int ret = 0;
 	uint32_t trans_len = cnt * sizeof(struct rpmb_data_frame);
-	uint16_t sec_spec = (region << 8) | SEC_SPECIFIC_UFS_RPMB;
-	uint8_t sec_in_cmd[SEC_PROTOCOL_CMD_SIZE] = {
-			SECURITY_PROTOCOL_IN, SEC_PROTOCOL_UFS,
+	uint16_t sec_spec = (region << 8) | SECURITY_SPECIFIC_UFS_RPMB;
+	uint8_t sec_in_cmd[SECURITY_PROTOCOL_CMD_SIZE] = {
+			SECURITY_PROTOCOL_IN, SECURITY_PROTOCOL_UFS,
 			0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
 	if (fd < 0 || frame == NULL || cnt <= 0) {
@@ -442,21 +438,21 @@ static int scsi_security_in(int fd, struct rpmb_data_frame *frame, uint32_t cnt,
 		return -EINVAL;
 	}
 
-	*(uint16_t *)(sec_in_cmd + SEC_SPEC_OFFSET) = htobe16(sec_spec);
-	*(uint32_t *)(sec_in_cmd + SEC_TRANS_LEN_OFFSET) = htobe32(trans_len);
-	ret = send_scsi_cmd(fd, sec_in_cmd, frame, SEC_PROTOCOL_CMD_SIZE,
+	*(uint16_t *)(sec_in_cmd + SECURITY_SPEC_OFFSET) = htobe16(sec_spec);
+	*(uint32_t *)(sec_in_cmd + SECURITY_TRANS_LEN_OFFSET) = htobe32(trans_len);
+	ret = send_scsi_cmd(fd, sec_in_cmd, frame, SECURITY_PROTOCOL_CMD_SIZE,
 		trans_len, SG_DXFER_FROM_DEV);
 
 	return ret;
 }
 
-static int scsi_security_out(int fd, struct rpmb_data_frame *frame_in, uint32_t cnt, uint8_t region)
+static int scsi_security_protocol_out(int fd, struct rpmb_data_frame *frame_in, uint32_t cnt, uint8_t region)
 {
-	int ret;
+	int ret = 0;
 	uint32_t trans_len = cnt * sizeof(struct rpmb_data_frame);
-	uint16_t sec_spec = (region << 8) | SEC_SPECIFIC_UFS_RPMB;
-	uint8_t sec_out_cmd[SEC_PROTOCOL_CMD_SIZE] = {
-			SECURITY_PROTOCOL_OUT, SEC_PROTOCOL_UFS,
+	uint16_t sec_spec = (region << 8) | SECURITY_SPECIFIC_UFS_RPMB;
+	uint8_t sec_out_cmd[SECURITY_PROTOCOL_CMD_SIZE] = {
+			SECURITY_PROTOCOL_OUT, SECURITY_PROTOCOL_UFS,
 			0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
 	if (fd < 0 || frame_in == NULL || cnt <= 0) {
@@ -464,9 +460,9 @@ static int scsi_security_out(int fd, struct rpmb_data_frame *frame_in, uint32_t 
 		return -EINVAL;
 	}
 
-	*(uint16_t *)(sec_out_cmd + SEC_SPEC_OFFSET) = htobe16(sec_spec);
-	*(uint32_t *)(sec_out_cmd + SEC_TRANS_LEN_OFFSET) = htobe32(trans_len);
-	ret = send_scsi_cmd(fd, sec_out_cmd, frame_in, SEC_PROTOCOL_CMD_SIZE, 
+	*(uint16_t *)(sec_out_cmd + SECURITY_SPEC_OFFSET) = htobe16(sec_spec);
+	*(uint32_t *)(sec_out_cmd + SECURITY_TRANS_LEN_OFFSET) = htobe32(trans_len);
+	ret = send_scsi_cmd(fd, sec_out_cmd, frame_in, SECURITY_PROTOCOL_CMD_SIZE,
 		trans_len, SG_DXFER_TO_DEV);
 
 	return ret;
@@ -495,7 +491,7 @@ do_retry:
 
 	// fprintf(stderr, "dump 0x%x: \n", ntohs(frame_in->msg_type));
 	// hexdump(gframe_in, sizeof(struct rpmb_data_frame), 0, "req_frm");
-	ret = scsi_security_out(fd, gframe_in, in_cnt, region);
+	ret = scsi_security_protocol_out(fd, gframe_in, in_cnt, region);
 	if (ret) {
 		EMSG("SO 1st RPMB cmd failed");
 		return ret;
@@ -508,7 +504,7 @@ do_retry:
 		memset(&gframe_in[0], 0, sizeof(gframe_in[0]));
 		msg_type = (msg_type & SECOND_BYTE_MASK) | RPMB_MSG_TYPE_REQ_RESULT_READ;
 		gframe_in[0].msg_type = htobe16(msg_type);
-		ret = scsi_security_out(fd, &gframe_in[0], 1, region);
+		ret = scsi_security_protocol_out(fd, &gframe_in[0], 1, region);
 		if (ret) {
 			EMSG("SO 2nd RPMB cmd failed");
 			return ret;
@@ -516,7 +512,7 @@ do_retry:
 	}
 
 	// hexdump(gframe_out, sizeof(struct rpmb_data_frame), 0, "gframe_out");
-	ret = scsi_security_in(fd, gframe_out, out_cnt, region);
+	ret = scsi_security_protocol_in(fd, gframe_out, out_cnt, region);
 	if (ret) {
 		EMSG("SI RPMB cmd failed");
 		return ret;

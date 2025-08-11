@@ -23,6 +23,8 @@
 #define TX_MAP_BUFFER_LEN 1024 /* should be <= TX_DESC_COUNT */
 #define TX_DMA_MFUF_CHUNK 40
 #define TX_DESC_SIZE	(sizeof(struct dwceqos_hwdesc) * TX_DESC_COUNT)
+#define TX_DWC_MAX_SIZE		65535
+#define TX_DWC_SEG_SIZE		16384
 
 #define PTP_RX_TS_LIST_SIZE		32
 #define PTP_TX_HDR_LIST_SIZE		32
@@ -49,6 +51,18 @@ struct dwceqos_bufmap {
 	struct mbuf			*mbuf;
 	int				last_desc;
 };
+
+/* TODO: Should separate pci and mmio defines next */
+typedef enum dwceqos_pci_intr_mode_e{
+	DWCEQOS_PCI_INTR_LEGACY,
+	DWCEQOS_PCI_INTR_MSI,
+	DWCEQOS_PCI_INTR_MSIX
+} dwceqos_pci_intr_mode;
+
+typedef enum dwceqos_clk_type_e {
+	DWCEQOS_MAC_CLK = 0,
+	DWCEQOS_MAC_PTP_CLK,
+} dwceqos_clk_type;
 
 struct dwceqos_softc {
 	struct resource			*res;
@@ -105,16 +119,7 @@ struct dwceqos_softc {
 
 	/* PCIe */
 	struct resource			*sc_irq;  // see irq_res[2] above
-	/* BAR 0 resource */
-	struct resource			*sc_mem;
-	bus_space_tag_t			sc_st;
-	bus_space_handle_t		sc_sh;
-	/* BAR 1 resource */
-	bus_space_tag_t			sc_st_2;
-	bus_space_handle_t		sc_sh_2;
-
-	bus_size_t			sc_sz;
-	bus_dma_tag_t			sc_dmat;
+	dwceqos_pci_intr_mode		pci_irq_mode;
 	void				*sc_ih;
 	
 	/* HW Features */
@@ -122,6 +127,9 @@ struct dwceqos_softc {
 	uint32_t			rqs;
 	uint32_t			hash_regs;
 	uint32_t			hash_shift;
+	uint16_t			tso_supported;
+	uint16_t			tx_csum_supported;
+	uint16_t			rx_csum_supported;
 
 	/* PTP */
 	struct ptp_ctx			*ptp;
@@ -129,6 +137,8 @@ struct dwceqos_softc {
 	unsigned long			ptp_clk_rate;
 	uint32_t			csrclk;
 	uint32_t			ssync;
+	device_t			mdio_dev;
+	bool				is_mii_bus_server;
 };
 
 /*

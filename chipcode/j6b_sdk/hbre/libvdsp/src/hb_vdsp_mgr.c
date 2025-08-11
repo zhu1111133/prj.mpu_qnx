@@ -41,6 +41,8 @@
 #if defined __QNX__
 #include <devctl.h>
 #include <qh/log.h>
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 QH_LOG_DEFAULT_CONTEXT_INIT()
 #endif
@@ -213,7 +215,7 @@ static vdsp_mgr_ctx_t * vdsp_mgr_get_ctx(int32_t dsp_id)
 
 	return ctx;
 }
-
+// coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hb_vdsp_get_version(uint32_t *major, uint32_t *minor, uint32_t *patch)
 {
@@ -252,6 +254,7 @@ int32_t hb_vdsp_get_version(uint32_t *major, uint32_t *minor, uint32_t *patch)
  * @callergraph
  * @design
  */
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 static int32_t hb_vdsp_check_version(int32_t dsp_id)
 {
 	int32_t ret = HB_VDSP_OK;
@@ -290,6 +293,7 @@ static int32_t hb_vdsp_check_version(int32_t dsp_id)
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 int32_t hb_vdsp_start(int32_t dsp_id, int32_t timeout, const char* pathname)
 {
 	int32_t ret, pathname_len = 0;
@@ -324,9 +328,13 @@ int32_t hb_vdsp_start(int32_t dsp_id, int32_t timeout, const char* pathname)
 	(void)memset(&info_data, 0, sizeof(info_data));
 	info_data.dsp_id = dsp_id;
 	info_data.timeout = timeout;
+#if defined __QNX__
 	if (pathname != NULL) {
 		strncpy(info_data.pathname, pathname, (size_t)pathname_len + 1u);
 	}
+#else
+	info_data.pathname = pathname;
+#endif
 	info_data.pathnamelen = pathname_len;
 
 	ret = ioctl(ctx->vdsp_fd, VDSP_IOCTL_START_VDSP, &info_data);
@@ -375,6 +383,7 @@ int32_t hb_vdsp_stop(int32_t dsp_id)
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 int32_t hb_vdsp_get_status(int32_t dsp_id, int32_t *status)
 {
 	int32_t ret;
@@ -448,6 +457,7 @@ int32_t hb_vdsp_reset(int32_t dsp_id)
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 int32_t hb_vdsp_set_path(int32_t dsp_id, const char* strpath)
 {
 	int32_t ret, path_len;
@@ -479,7 +489,11 @@ int32_t hb_vdsp_set_path(int32_t dsp_id, const char* strpath)
 
 	(void)memset(&info_data, 0, sizeof(info_data));
 	info_data.dsp_id = dsp_id;
+#if defined __QNX__
 	strncpy(info_data.pathname, strpath, (size_t)path_len + 1u);
+#else
+	info_data.pathname = strpath;
+#endif
 	info_data.pathnamelen = path_len;
 
 	ret = ioctl(ctx->vdsp_fd, VDSP_IOCTL_SET_FIRMWARE_PATH, &info_data);
@@ -495,6 +509,7 @@ int32_t hb_vdsp_set_path(int32_t dsp_id, const char* strpath)
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 int32_t hb_vdsp_set_name(int32_t dsp_id, const char* name)
 {
 	int32_t ret, name_len;
@@ -526,7 +541,11 @@ int32_t hb_vdsp_set_name(int32_t dsp_id, const char* name)
 
 	(void)memset(&info_data, 0, sizeof(info_data));
 	info_data.dsp_id = dsp_id;
+#if defined __QNX__
 	strncpy(info_data.pathname, name, (size_t)name_len + 1u);
+#else
+	info_data.pathname = name;
+#endif
 	info_data.pathnamelen = name_len;
 
 	ret = ioctl(ctx->vdsp_fd, VDSP_IOCTL_SET_FIRMWARE_NAME, &info_data);
@@ -623,6 +642,7 @@ int32_t hb_vdsp_close_fd(int32_t vdspfd)
  * @callergraph
  * @design
  */
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 static int32_t vdsp_mmu_map(int32_t dsp_id,
 	int32_t fdmem, int32_t buf_share_id, uint64_t va, uint64_t size, uint64_t *vdspiova)
 {
@@ -660,6 +680,7 @@ static int32_t vdsp_mmu_map(int32_t dsp_id,
 		vdsp_mgr_dec_ref(ctx);
 		return HB_VDSP_ERR_IOC_SMMU_MAP;
 	}
+
 	*vdspiova = data.smmuiova;
 	VDSP_ALOGD("vdsp%d fdmem-%d,va=0x%lx,size=0x%lx,vdspiova=0x%lx.\n", dsp_id, fdmem, va, size, *vdspiova);
 
@@ -692,6 +713,7 @@ static int32_t vdsp_mmu_map(int32_t dsp_id,
  * @callergraph
  * @design
  */
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 static int32_t vdsp_mmu_unmap(int32_t dsp_id,
 	int32_t fdmem, int32_t buf_share_id, uint64_t va, uint64_t size)
 {
@@ -737,6 +759,7 @@ static int32_t vdsp_mmu_unmap(int32_t dsp_id,
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 int32_t hb_vdsp_mem_alloc(int32_t dsp_id,
 	uint64_t size, int64_t flags, uint64_t *va, uint64_t *vdspiova)
 {
@@ -814,11 +837,8 @@ static int32_t vdsp_get_graph_buf_fd(
 	int32_t ret = HB_VDSP_OK;
 	int32_t idx, count;
 
-	if (graph_buf->is_contig != 0) {
-		count = 1;
-	} else {
-		count = graph_buf->plane_cnt;
-	}
+	count = graph_buf->plane_cnt;
+
 	for (idx = 0; idx < count; idx++) {
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 		if ((va >= (uint64_t)graph_buf->virt_addr[idx])
@@ -832,13 +852,14 @@ static int32_t vdsp_get_graph_buf_fd(
 		VDSP_ALOGE("vdsp%d va-0x%lx idx=%d.\n", dsp_id, va, idx);
 		return HB_VDSP_PARAM_INVALID;
 	}
-	*buf_fd = graph_buf->fd[idx];
-	*buf_share_id = graph_buf->share_id[idx];
+	*buf_fd = graph_buf->fd[(0 == graph_buf->is_contig) ? idx : 0];
+	*buf_share_id = graph_buf->share_id[(0 == graph_buf->is_contig) ? idx : 0];
 	*p_idx = idx;
 
 	return ret;
 }
 
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 static int32_t vdsp_get_buf_info_by_va(
 	int32_t dsp_id, uint64_t va,
 	hb_mem_buffer_type_t *type, hb_mem_common_buf_t *common_buf, hb_mem_graphic_buf_t *graph_buf,
@@ -876,6 +897,7 @@ static int32_t vdsp_get_buf_info_by_va(
 	return ret;
 }
 
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 static int32_t vdsp_mem_free_nonlock(
 	int32_t dsp_id, uint64_t va, vdsp_mgr_ctx_t *ctx, vdsp_tree_node_t *vnode, int32_t buf_fd, int32_t buf_share_id)
 {
@@ -910,6 +932,7 @@ static int32_t vdsp_mem_free_nonlock(
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 int32_t hb_vdsp_mem_free(int32_t dsp_id, uint64_t va)
 {
 	int32_t ret = HB_VDSP_OK;
@@ -984,6 +1007,7 @@ static bool check_va_size_in_range(
 		&& check_va_in_range(va+va_size-1u, va_start, va_start_size);
 }
 
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 static uint64_t get_hbmem_offset_by_va(
 	int32_t dsp_id, uint64_t va, hb_mem_buffer_type_t type,
 	hb_mem_common_buf_t *com_buf, hb_mem_graphic_buf_t *graph_buf)
@@ -1003,7 +1027,7 @@ static uint64_t get_hbmem_offset_by_va(
 		int i = 0;
 		for (; i < graph_buf->plane_cnt; i++) {
 			if (check_va_in_range(va, p_2_uint64_t(graph_buf->virt_addr[i]), graph_buf->size[i])) {
-				offset = va - p_2_uint64_t(graph_buf->virt_addr[i]);
+				offset = va - p_2_uint64_t(graph_buf->virt_addr[(0 == graph_buf->is_contig) ? i : 0]);
 				break;
 			}
 		}
@@ -1020,6 +1044,7 @@ static uint64_t get_hbmem_offset_by_va(
 }
 
 // get hbmem buf owner base info: buf start va and the whole buf size
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 static int32_t get_hbmem_base_info_by_va(
 	int32_t dsp_id, uint64_t va, hb_mem_buffer_type_t type,
 	hb_mem_common_buf_t *com_buf, hb_mem_graphic_buf_t *graph_buf,
@@ -1040,6 +1065,19 @@ static int32_t get_hbmem_base_info_by_va(
 		break;
 	case (int32_t)HB_MEM_BUFFER_TYPE_GRAPHIC:
 		int32_t i = 0;
+		if (0 != graph_buf->is_contig) {  // map the whole buf once
+			uint8_t *va0 = graph_buf->virt_addr[0];
+			uint64_t total_size = 0;
+			for (; i < graph_buf->plane_cnt; i++) {
+				total_size += graph_buf->size[i];
+			}
+			if (check_va_in_range(va, p_2_uint64_t(va0), total_size)) {
+				*va_base = p_2_uint64_t(va0);
+				*va_size = total_size;
+				ret = HB_VDSP_OK;
+			}
+			break;
+		}
 		for (; i < graph_buf->plane_cnt; i++) {
 			if (check_va_in_range(va, p_2_uint64_t(graph_buf->virt_addr[i]), graph_buf->size[i])) {
 				*va_base = p_2_uint64_t(graph_buf->virt_addr[i]);
@@ -1236,6 +1274,7 @@ static uint64_t vdsp_mmu_unmap_adjust_va(vdsp_tree_node_t *vnode, uint64_t va)
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 int32_t hb_vdsp_mmu_unmap(int32_t dsp_id, uint64_t va)
 {
 	int32_t ret = HB_VDSP_OK;
@@ -1326,6 +1365,7 @@ int32_t hb_vdsp_mmu_unmap(int32_t dsp_id, uint64_t va)
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 int32_t hb_vdsp_init(int32_t dsp_id)
 {
 	int32_t ret = HB_VDSP_OK;
@@ -1360,7 +1400,8 @@ int32_t hb_vdsp_init(int32_t dsp_id)
 	snprintf(devname, VDSP_PATH_BUF_SIZE, "%s%d", VDSP_DEVICE_NAME, dsp_id);
 	ctx->vdsp_fd = open(devname, O_RDWR);
 	if (ctx->vdsp_fd < 0) {
-		VDSP_ALOGE("vdsp%d Fail to open %s err:%s\n", dsp_id, devname, strerror(errno));
+		int32_t errno_ = errno;
+		VDSP_ALOGE("vdsp%d Fail to open %s err:%s\n", dsp_id, devname, strerror(errno_));
 		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 		free(ctx);
 		(void)pthread_mutex_unlock(&g_vdsp_mgr_mutex[dsp_id]);
@@ -1411,6 +1452,7 @@ int32_t hb_vdsp_init(int32_t dsp_id)
  * @callergraph
  * @design
  */
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 static int32_t vdsp_rbtree_erase_destroy_unmap_free_all(int32_t dsp_id)
 {
 	int32_t ret = HB_VDSP_OK;
@@ -1483,6 +1525,7 @@ static int32_t vdsp_rbtree_erase_destroy_unmap_free_all(int32_t dsp_id)
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 int32_t hb_vdsp_deinit(int32_t dsp_id)
 {
 	int32_t ret = HB_VDSP_OK;

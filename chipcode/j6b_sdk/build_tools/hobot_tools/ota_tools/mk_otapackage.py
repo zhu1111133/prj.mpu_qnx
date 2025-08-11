@@ -10,6 +10,8 @@ import shutil
 import hashlib
 import traceback
 import subprocess
+import tarfile
+import zstandard as zstd
 
 from parse_env import env_setup
 from paral_build import paral
@@ -124,6 +126,52 @@ def compress_zip(out_file, files_list):
             zf.write(files_list, files_list[files_list.rfind("/") + 1:])
 
 
+def compress_tar(out_file, files_list):
+    """
+    @description: Compress files or directories into a .tar archive.
+    ---------
+    @param:
+        out_file: The name of the output .tar file
+        files_list: A list of files and directories to be compressed
+    -------
+    @Returns:
+    -------
+    None
+    """
+    with tarfile.open(out_file, "w") as tar:
+        if not isinstance(files_list, list):
+            if os.path.isfile(files_list):
+                tar.add(files_list, arcname=os.path.basename(files_list))
+            else:
+                logging.error(f"compress failed, {files_list} not found")
+                sys.exit(-1)
+            return
+
+        for _file in files_list:
+            if os.path.isfile(_file):
+                tar.add(_file, arcname=os.path.basename(_file))
+                continue
+            elif not os.path.isdir(_file):
+                continue
+            for root, dirs, files in os.walk(_file):
+                for filename in files:
+                    arcname1 = os.path.join(os.path.relpath(root, _file),
+                                            filename)
+                    tar.add(os.path.join(root, filename),
+                            arcname=arcname1)
+
+
+def compress_zst(in_file, out_file):
+    if not os.path.exists(in_file):
+        logging.error("{} not exist")
+        sys.exit(-1)
+
+    with open(in_file, 'rb') as img_file:
+        with open(out_file, 'wb') as zst_file:
+            compressor = zstd.ZstdCompressor()
+            compressor.copy_stream(img_file, zst_file)
+
+
 def uncompress_zip(pkg, ori_file, out_dir):
     try:
         command = ['unzip', '-o', ori_file, '-d', out_dir]
@@ -134,6 +182,27 @@ def uncompress_zip(pkg, ori_file, out_dir):
         logging.error(f"pkg {ori_file} uncompress failed {e}")
         sys.exit(-1)
 
+
+def uncompress_tar(pkg, ori_file, out_dir):
+    try:
+        command = ['tar', '-xf', ori_file, '-C', out_dir]
+        if run_shell(pkg, command).returncode != 0:
+            logging.error("tar unzip failed")
+            sys.exit(-1)
+    except Exception as e:
+        logging.error(f"pkg {ori_file} uncompress failed {e}")
+        sys.exit(-1)
+
+
+def uncompress_zst(pkg, in_file, out_file):
+    if not os.path.exists(in_file):
+        logging.error("{} not exist".format(in_file))
+        sys.exit(-1)
+
+    with open(in_file, 'rb') as compressed:
+        dctx = zstd.ZstdDecompressor()
+        with open(out_file, 'wb') as destination:
+            dctx.copy_stream(compressed, destination)
 
 class hb_ota_build(paral):
     # thread entry is action() in paral build class
@@ -147,6 +216,8 @@ class hb_ota_build(paral):
             conf = json.load(f)
 
         self.env = env_setup(conf["config"])
+        if self.env["compress_type"] not in self.env["compress_suffix"].keys():
+            self.env["compress_type"] = "zip"
 
         os.makedirs(self.env["out_dir"], exist_ok=True)
         # part img
@@ -240,6 +311,7 @@ class hb_ota_build(paral):
     def parse_conf(self, conf):
         tmp_node = conf["tmp_node"]
 
+        pkg_suffix = self.env["compress_suffix"][self.env["compress_type"]][0]
         pkg_set = {}
         for key, mod in conf["modules"].items():
             pkg = copy.deepcopy(tmp_node)
@@ -256,6 +328,8 @@ class hb_ota_build(paral):
                     pkg["image_dir"] = self.env["image_dir"] + \
                                        pkg["image_dir"]
             pkg["out"] = self.env["out_dir"] + pkg["out"]
+            if key not in ["unpack"]:
+                pkg["out"] += pkg_suffix
             pkg["data"]['antirollbackUpdate_host'] =\
                 self.part_info['global']['antirollbackUpdate_host']
             pkg["data"]['antirollbackUpdate_hsm'] =\
@@ -282,10 +356,14 @@ class hb_ota_build(paral):
             self.unpack(pkg, pkg["ota_pkg"], pkg["out"])
             return 0
 
+        if os.path.isfile(pkg["image_dir"]):
+            pkg["image_dir"] = os.path.dirname(pkg["image_dir"])
+
         os.makedirs(pkg["prepare_dir"], exist_ok=True)
         if pkg["inc"]:  # unpack old pkg and new pkg first for inc pkg
             self.unpack(pkg, pkg["old_pkg"], pkg["old_dir"])
             self.unpack(pkg, pkg["ota_pkg"], pkg["prepare_dir"])
+            self.env["compress_dir"] = pkg["prepare_dir"]
         else:
             if os.path.isfile(pkg["out"]):
                 os.remove(pkg["out"])
@@ -340,7 +418,17 @@ class hb_ota_build(paral):
             shutil.rmtree(out_dir)
         os.makedirs(out_dir, exist_ok=True)
 
-        uncompress_zip(pkg, ota_pkg, out_dir)
+        if self.env["compress_type"] in ["tar"]:
+            uncompress_tar(pkg, ota_pkg, out_dir)
+            suffix = self.env["compress_suffix"][self.env["compress_type"]][1]
+            for root, dirs, files in os.walk(out_dir):
+                for file in files:
+                    if not file.endswith(suffix):
+                        continue
+                    img_file = out_dir + "/" + file
+                    uncompress_zst(pkg, img_file, img_file[:-len(suffix)])
+        else:
+            uncompress_zip(pkg, ota_pkg, out_dir)
 
     def get_diff_img(self, pkg, old_img, new_img, inc_img):
         diff_tool = self.env["diffpatch_dir"] + "/hdiffz"
@@ -365,13 +453,15 @@ class hb_ota_build(paral):
             sys.exit(-1)
 
     def add_part_info(self, pkg, part):
+        suffix = self.env["compress_suffix"][self.env["compress_type"]][1]
+
         if part["out"] in ["empty"]:
-            return None
+            return None, None
         if part["nose_support"]:
             if pkg["is_secure"] and not part["secure"]:
-                return None
+                return None, None
             if not pkg["is_secure"] and part["secure"]:
-                return None
+                return None, None
 
         # only nor part secure img have special ota signed name
         if pkg["is_secure"] and part["medium"] in ["nor"]:
@@ -389,14 +479,14 @@ class hb_ota_build(paral):
             # repack and inc pkg only pack img they have
             if pkg["repack"] or pkg["inc"]:
                 if not os.path.isfile(out_img):
-                    return None
+                    return None, None
             imgsize = os.path.getsize(out_img)
             imgsize -= ((imgsize // (2*1024*1024 + 2*1024 + 1) + 1)
                         * (2*1024))
             if part["multi_img"]:  # for part like MCU
                 imgname = part["base_name"]
                 imgname += "_${board_name}_signed.img"
-            elif part["multi_key"]:
+            elif part["multi_key"] or part["life_img"]:
                 imgname = part["base_name"]
                 imgname += "%s_signed.img"
             else:
@@ -408,13 +498,13 @@ class hb_ota_build(paral):
             out_img = pkg["image_dir"] + "/" + img_name
             if pkg["repack"] or pkg["inc"]:
                 if not os.path.isfile(out_img):
-                    return None
+                    return None, None
             imgsize = os.path.getsize(out_img)
 
             if part["multi_img"]:
                 imgname = part["base_name"]
                 imgname += "_${board_name}.img"
-            elif part["multi_key"]:
+            elif part["multi_key"] or part["life_img"]:
                 imgname = part["base_name"]
                 imgname += "%s.img"
             else:
@@ -436,7 +526,7 @@ class hb_ota_build(paral):
             part_info["part_type"] = part['part_type']
             part_info["have_anti_ver"] = part['have_anti_ver']
             part_info["upgrade_method"] = ota_update_mode
-            part_info["imgname"] = imgname
+            part_info["imgname"] = imgname + suffix
             pkg["data"]["partition_info"][pbase_name] = part_info
             pkg["data"]["update_partition"].append(pbase_name)
         else:
@@ -446,9 +536,9 @@ class hb_ota_build(paral):
            and part_info["medium"] != 'nor':
             old_img = pkg["old_dir"] + "/" + img_name
             part_img = pkg["prepare_dir"] + "/" + img_name
-            old_img_name = "old_" + part["base_name"] + "_inc.img"
-            new_img_name = part["base_name"] + "_inc.img"
-            part_info["imgname"] = part['base_name'] + '_inc.img'
+            old_img_name = "old_" + part["base_name"] + "_inc.img" + suffix
+            new_img_name = part["base_name"] + "_inc.img" + suffix
+            part_info["imgname"] = part['base_name'] + '_inc.img' + suffix
             part_info["md5sum"][old_img_name] = get_file_md5(old_img)
             part_info["md5sum"][new_img_name] = get_file_md5(part_img)
             part_info["md5_scope"][old_img_name] = os.path.getsize(old_img)
@@ -456,14 +546,20 @@ class hb_ota_build(paral):
             diff_img = pkg["prepare_dir"] + "/" + part['base_name'] + \
                 "_inc.img"
             self.get_diff_img(pkg, old_img, part_img, diff_img)
-            out_img = diff_img
+            out_img = diff_img + suffix
+            if self.env["compress_type"] in ["tar"]:
+                compress_zst(diff_img, out_img)
+            imgsize = os.path.getsize(diff_img)
         else:
+            img_name += suffix
             part_info["md5_scope"][img_name] = imgsize
             part_info["md5sum"][img_name] = get_file_md5(out_img, with_sign)
             pkg.info("ota img {} md5 {}\
                 ".format(out_img, part_info["md5sum"][img_name]))
+            if self.env["compress_type"] in ["tar"]:
+                out_img = self.env["compress_dir"] + "/" + img_name
 
-        return out_img
+        return out_img, imgsize
 
     def update_inc_flag(self, pkg):
         if not pkg["inc"]:
@@ -515,6 +611,7 @@ class hb_ota_build(paral):
             shutil.copyfile(partition_file, gpt_file)
         file_list.append(gpt_file)
         file_list.append(ota_data)
+        all_img_size = 0
         for _, m in enumerate(self.env["medium"]):
             for part_name, part in self.part_info[m].items():
                 # only add part in white_list if white_list is not empty
@@ -525,10 +622,12 @@ class hb_ota_build(paral):
                 if part["base_name"] in pkg["black_list"] or \
                    part["medium"] in pkg["black_medium"]:
                     continue
-                file = self.add_part_info(pkg, part)
+                file, size = self.add_part_info(pkg, part)
                 if file and not pkg["noimg"]:
                     file_list.append(file)
+                    all_img_size += size
         file_list.append(self.env["ota_process"])
+        pkg["data"]["size"] = all_img_size
         # dump data.json
         with open(ota_data, 'w') as f:
             json.dump(pkg["data"], f, indent=4)
@@ -561,7 +660,10 @@ class hb_ota_build(paral):
             pkg_info += f"\t adding: {os.path.basename(c_file)}\n"
         pkg.info(pkg_info)
 
-        compress_zip(pkg["out"], compress_file_list)
+        if self.env["compress_type"] in ["tar"]:
+            compress_tar(pkg["out"], compress_file_list)
+        else:
+            compress_zip(pkg["out"], compress_file_list)
 
         self.run_cmd(pkg, pkg["post_cmd"])
 

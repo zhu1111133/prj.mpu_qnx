@@ -23,11 +23,227 @@
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 #define seq_puts			seq_printf
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define HOBOT_MAX_CFG_REG_NUM	16
+#define HOBOT_PHY_PTE_SHIFT       (28U)
+#define HOBOT_MIN_SECTION_SIZE    (0x10000000U)
+#endif
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 static pthread_mutex_t g_smmu_init_mutex = PTHREAD_MUTEX_INITIALIZER;
+#endif
 
 static int32_t g_smmu_init_flag = 0;
 
+struct ion_platform_heap {
+	enum ion_heap_type type;	/**< type of the heap from ion_heap_type enum */
+	unsigned int id;	/**< unique identifier for heap. */
+	const char *name;	/**< used for debug purposes */
+	const char *raw_name; /**< used for debugfs */
+	phys_addr_t base;	/**< base address of heap in physical memory if applicable */
+	size_t size;	/**< size of the heap in bytes if applicable */
+	phys_addr_t align;	/**< Physical address alignment */
+	void *priv;		/**< private info passed from the board file */
+};
+
+static struct ion_platform_heap g_hobot_heaps[] = {
+		{
+			.id	= (uint32_t)ION_HEAP_TYPE_SYSTEM,
+			.type	= ION_HEAP_TYPE_SYSTEM,
+		},
+		{
+			.id	= (uint32_t)ION_HEAP_TYPE_SYSTEM_CONTIG,
+			.type	= ION_HEAP_TYPE_SYSTEM_CONTIG,
+		},
+		{
+			.id	= (uint32_t)ION_HEAP_TYPE_CARVEOUT,
+			.type	= ION_HEAP_TYPE_CARVEOUT,
+		},
+		{
+			.id	= (uint32_t)ION_HEAP_TYPE_CHUNK,
+			.type	= ION_HEAP_TYPE_CHUNK,
+		},
+		{
+			.id	= (uint32_t)ION_HEAP_TYPE_DMA,
+			.type	= ION_HEAP_TYPE_DMA,
+		},
+		{
+			.id     = (uint32_t)ION_HEAP_TYPE_CUSTOM,
+			.type   = ION_HEAP_TYPE_CUSTOM,
+		},
+		{
+			.id 	= (uint32_t)ION_HEAP_TYPE_CMA_RESERVED,
+			.type	= ION_HEAP_TYPE_CMA_RESERVED,
+		},
+		{
+			.id = (uint32_t)ION_HEAP_TYPE_SRAM_LIMIT,
+			.type	= ION_HEAP_TYPE_SRAM_LIMIT,
+		},
+		{
+			.id = (uint32_t)ION_HEAP_TYPE_INLINE_ECC,
+			.type	= ION_HEAP_TYPE_INLINE_ECC,
+		},
+};
+
 static int ion_client_handle_add(struct ion_client *client, struct ion_handle *handle);
+
+#define HOBOT_ION_CLIENT_MEMORY_END		0x1000000000UL
+/**
+ * @NO{S21E04C01U}
+ * @ASIL{B}
+ * @brief check whether heap range in memory range
+ *
+ * @param[in] heap_base: the heap start address
+ * @param[in] heap_end: the heap end address
+ *
+ * @retval "0": success
+ * @retval "-EINVAL": invalid parameter
+ *
+ * @data_read None
+ * @data_updated None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static int32_t hobot_client_check_heap_valid(phys_addr_t heap_base, phys_addr_t heap_end)
+{
+	//uint64_t i = 0;
+	phys_addr_t block_start = 0UL;
+	phys_addr_t block_end = HOBOT_ION_CLIENT_MEMORY_END;
+
+	//for_each_mem_range(i, &block_start, &block_end) {
+	if ((heap_base > block_start) && (heap_end <= block_end)) {
+		return 0;
+	} else {
+		return -EINVAL;
+	}
+}
+
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
+static int32_t hobot_ion_get_heap_info(struct device_node *rnode, char *heap_name, int32_t heap_id,
+				size_t default_size)
+{
+	struct device_node *hb_node;
+	struct resource ion_pool_reserved;
+	const char *status;
+	int32_t ret = 0;
+
+	hb_node = of_find_compatible_node(rnode, NULL, heap_name);
+	if (hb_node != NULL) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		status = of_get_property(hb_node, "status", NULL);
+		if ((status == NULL) || (strcmp(status, "okay") == 0)
+				|| (strcmp(status, "ok") == 0)) {
+			if (of_address_to_resource(hb_node, 0, &ion_pool_reserved) == 0) {
+				g_hobot_heaps[heap_id].base
+					= ion_pool_reserved.start;
+				g_hobot_heaps[heap_id].size
+					= resource_size(&ion_pool_reserved);
+				MEMLOG(INFO, "%s <%s:%d> Reserverd %s MEM start 0x%lx, size 0x%lx\n",
+							CDTAG, __FUNCTION__, __LINE__, heap_name,
+							g_hobot_heaps[heap_id].base,
+							g_hobot_heaps[heap_id].size);
+				ret = hobot_client_check_heap_valid(g_hobot_heaps[heap_id].base,
+						g_hobot_heaps[heap_id].base + g_hobot_heaps[heap_id].size);
+				if (ret < 0) {
+					MEMLOG(ERR, "%s <%s:%d> Hobot ion-pool not in memory range\n",
+							CDTAG, __FUNCTION__, __LINE__);
+					of_node_put(hb_node);
+					return -EINVAL;
+				}
+			}
+		} else {
+			g_hobot_heaps[heap_id].size = default_size;
+		}
+		of_node_put(hb_node);
+	} else {
+		(void)of_node_get(rnode);
+	}
+
+	return ret;
+}
+
+/**
+ * @NO{S21E04C01U}
+ * @ASIL{B}
+ * @brief prepare the heaps, read the information from dts
+ *
+ * @param[in] hb_ion: the hobot ion information structure
+ *
+ * @retval "0": in the carveout heap range
+ * @retval "-EINVAL": invalid parameter
+ *
+ * @data_read None
+ * @data_updated None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+
+static int32_t hobot_heaps_prepare(void)
+{
+	struct device_node *rnode;
+	int32_t ret = 0;
+
+	rnode = of_find_node_by_path("/reserved-memory");
+	if (rnode == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> Hobot ION can't find reserved mem for heaps\n",
+				CDTAG, __FUNCTION__, __LINE__);
+		return 0;
+	}
+
+	ret = hobot_ion_get_heap_info(rnode, "ion-pool", (int32_t)ION_HEAP_TYPE_CARVEOUT,
+							(size_t)0UL);
+	if (ret < 0) {
+		MEMLOG(ERR, "%s <%s:%d> Hobot ion-pool memory range get failed\n",
+				CDTAG, __FUNCTION__, __LINE__);
+		return ret;
+	}
+
+	ret = hobot_ion_get_heap_info(rnode, "ion-carveout", (int32_t)ION_HEAP_TYPE_CMA_RESERVED,
+							(size_t)0UL);
+	if (ret < 0) {
+		MEMLOG(ERR, "%s <%s:%d> Hobot ion-carveout memory range get failed\n",
+				CDTAG, __FUNCTION__, __LINE__);
+		return ret;
+	}
+
+	ret = hobot_ion_get_heap_info(rnode, "ion-sram", (int32_t)ION_HEAP_TYPE_CUSTOM,
+							(size_t)0UL);
+	if (ret < 0) {
+		MEMLOG(ERR, "%s <%s:%d> Hobot ion-sram memory range get failed\n",
+				CDTAG, __FUNCTION__, __LINE__);
+		return ret;
+	}
+
+	ret = hobot_ion_get_heap_info(rnode, "ion-sram-limit", (int32_t)ION_HEAP_TYPE_SRAM_LIMIT,
+							(size_t)0UL);
+	if (ret < 0) {
+		MEMLOG(ERR, "%s <%s:%d> Hobot ion-sram-limit memory range get failed\n",
+				CDTAG, __FUNCTION__, __LINE__);
+		return ret;
+	}
+
+	ret = hobot_ion_get_heap_info(rnode, "ion-inline-ecc", (int32_t)ION_HEAP_TYPE_INLINE_ECC,
+							(size_t)0UL);
+	if (ret < 0) {
+		MEMLOG(ERR, "%s <%s:%d> Hobot ion-inline-ecc memory range get failed\n",
+				CDTAG, __FUNCTION__, __LINE__);
+		return ret;
+	}
+
+	ret = hobot_ion_get_heap_info(rnode, "ion-cma", (int32_t)ION_HEAP_TYPE_DMA,
+							(size_t)0UL);
+	if (ret < 0) {
+		MEMLOG(ERR, "%s <%s:%d> Hobot ion-cma memory range get failed\n",
+				CDTAG, __FUNCTION__, __LINE__);
+		return ret;
+	}
+
+	return 0;
+}
 
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
@@ -1271,23 +1487,26 @@ struct ion_handle *ion_import_dma_buf_with_shareid(struct ion_client *client, in
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t ion_check_in_heap_carveout(phys_addr_t start, size_t size)
 {
-	int32_t ret, ion_ret;
+	struct ion_platform_heap *cvt = &g_hobot_heaps[ION_HEAP_TYPE_CARVEOUT];
+	struct ion_platform_heap *cma_reserved = &g_hobot_heaps[ION_HEAP_TYPE_CMA_RESERVED];
+	struct ion_platform_heap *dma = &g_hobot_heaps[ION_HEAP_TYPE_DMA];
+	phys_addr_t end_addr = start + size;
 
 	if ((start == 0ULL) || (size == 0UL)) {
-		MEMLOG(ERR, "%s <%s:%d> invalid input parameter, start: 0x%lx, size: 0x%lx\n", 
-				CDTAG, __FUNCTION__, __LINE__, start, size);
+		MEMLOG(ERR, "%s <%s:%d>invalid input parameter, start: 0x%lx, size: 0x%lx.\n",
+			CDTAG, __FUNCTION__, __LINE__, start, size);
 		return -EINVAL;
 	}
 
-	ret = hb_mem_check_in_heap_carveout(start, size, &ion_ret);
-
-	if (ret != 0) {
-		MEMLOG(ERR, "%s <%s:%d>Failed to do ion_check_in_heap_carveout(%d).\n",
-			CDTAG, __FUNCTION__, __LINE__, ret);
+	//rolling
+	if (start > end_addr) {
+		MEMLOG(ERR, "invalid input parameter, start: 0x%lx, size: 0x%lx\n", start, size);
 		return -EINVAL;
 	}
 
-	if (ion_ret != 0) {
+	if ((start < cvt->base || end_addr > cvt->base + cvt->size)
+		&& (start < cma_reserved->base || end_addr > cma_reserved->base + cma_reserved->size)
+		&& (start < dma->base || end_addr > dma->base + dma->size)) {
 		return -EINVAL;
 	}
 
@@ -1504,7 +1723,7 @@ int32_t ion_iommu_map_ion_handle(struct device *dev, struct ion_dma_buf_data *dm
 		vaddr = hobot_smmu_get_static_mapping(client->smmu, paddr, len);
 		if (vaddr == 0UL) {
 			//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
-			MEMLOG(ERR, "%s <%s:%d>Get wrong vaddr: 0x%lx \n", CDTAG, __FUNCTION__, __LINE__, (uint64_t)vaddr);
+			MEMLOG(ERR, "%s <%s:%d>Get wrong vaddr: 0x%lx with paddr:0x%lx\n", CDTAG, __FUNCTION__, __LINE__, (uint64_t)vaddr, paddr);
 			return -EFAULT;
 		}
 	} else {
@@ -2005,11 +2224,13 @@ static int32_t smmu_unmap_phys(struct smmu_client *client, uint64_t iova, uint64
 
 	return smmu_unmap_one(client, iova, len);
 }
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t smmu_create_fixed_mapping(struct smmu_client *client, int32_t fd, struct smmu_fixed_map_entry *entries)
 {
 	int ret = 0;
 	uint64_t tmp_vaddr = 0UL;
-	int32_t map_prot = (int32_t)((uint32_t)PROT_READ | (uint32_t)PROT_WRITE);
+	int32_t map_prot = (int32_t)PROT_NONE;  //(int32_t)((uint32_t)PROT_READ | (uint32_t)PROT_WRITE);
 	uint64_t fixed_paddr = entries->fixed_paddr;
 	uint64_t fixed_vaddr = entries->fixed_vaddr, ret_vaddr;
 	uint64_t map_len = entries->mapping_len;
@@ -2085,6 +2306,10 @@ static int32_t smmu_create_fixed_mapping(struct smmu_client *client, int32_t fd,
 	return ret;
 }
 
+#define HOBOT_SMMU_ARRAY_CNTS		2U
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static int32_t smmu_fixed_map(struct smmu_client *client, struct smmu_fixed_map_entry *entries, uint32_t entry_num)
 {
 	/*
@@ -2109,14 +2334,117 @@ static int32_t smmu_fixed_map(struct smmu_client *client, struct smmu_fixed_map_
 	int i = 0;
 	int ret;
 	int fd = 0;
-	struct smmu_fixed_map_entry *store_entries = NULL;
+	struct smmu_fixed_map_entry *store_entries = NULL, *map_entries = NULL;
+	struct device_node *dev_node = NULL;
+	uint32_t map_entry_num = 0U;
+	uint32_t reserved_num;
+	size_t reserved_array_num;
+	uint32_t *reserved_prot;
+	uint64_t *reserved_iova_reg, *reserved_paddr_reg;
+	int32_t default_map = 1;
+
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	dev_node = hobot_smmu_get_device_by_base(client->client_dev_info[0][0]);
+	if (IS_ERR_OR_NULL(dev_node)) {
+		MEMLOG(INFO, "%s <%s:%d> get device node by reg base:0x%lx failed, use default mapping\n",
+				CDTAG, __FUNCTION__, __LINE__, client->client_dev_info[0][0]);
+		map_entry_num = entry_num;
+		map_entries = entries;
+		default_map = 1;
+	} else {
+		if (of_property_read_u32(dev_node, "indirect-reserved-num", &reserved_num)) {
+			MEMLOG(INFO, "%s <%s:%d> not find indirect-reserved-num property, use default mapping\n",
+				CDTAG, __FUNCTION__, __LINE__);
+			map_entry_num = entry_num;
+			map_entries = entries;
+			default_map = 1;
+		} else {
+			map_entry_num = reserved_num;
+			default_map = 0;
+		}
+	}
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-	store_entries = (struct smmu_fixed_map_entry *)osal_malloc(sizeof(struct smmu_fixed_map_entry) * entry_num);
+	store_entries = (struct smmu_fixed_map_entry *)osal_malloc(sizeof(struct smmu_fixed_map_entry) * map_entry_num);
 	if (store_entries == NULL) {
 		MEMLOG(ERR, "%s <%s:%d> Fail to alloc fixed map entry memory!\n",
 			CDTAG, __FUNCTION__, __LINE__);
 		return -ENOMEM;
+	}
+
+	if (default_map == 0) {
+		map_entries = store_entries;
+		reserved_array_num = (size_t)HOBOT_SMMU_ARRAY_CNTS * (size_t)reserved_num;
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		reserved_iova_reg = osal_malloc(reserved_array_num * sizeof(uint64_t));
+		if (NULL == reserved_iova_reg) {
+			MEMLOG(ERR, "%s <%s:%d> alloc reserved iova reg array failed\n",
+				CDTAG, __FUNCTION__, __LINE__);
+			osal_free(store_entries);
+			return -ENOMEM;
+		}
+
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		reserved_paddr_reg = osal_malloc(reserved_array_num * sizeof(uint64_t));
+		if (NULL == reserved_paddr_reg) {
+			MEMLOG(ERR, "%s <%s:%d> alloc reserved paddr reg array failed\n",
+				CDTAG, __FUNCTION__, __LINE__);
+			osal_free(reserved_iova_reg);
+			osal_free(store_entries);
+			return -ENOMEM;
+		}
+
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		reserved_prot = (uint32_t *)osal_malloc((size_t)reserved_num * sizeof(uint32_t));
+		if (NULL == reserved_prot) {
+			MEMLOG(ERR, "%s <%s:%d> alloc reserved prot array failed\n",
+				CDTAG, __FUNCTION__, __LINE__);
+			osal_free(reserved_iova_reg);
+			osal_free(reserved_paddr_reg);
+			osal_free(store_entries);
+			return -ENOMEM;
+		}
+
+		if (of_property_read_u32_array(dev_node, "indirect-reserved-prot", reserved_prot, reserved_num)) {
+			MEMLOG(INFO, "%s <%s:%d> use default iommu prot:R/W\n",
+				CDTAG, __FUNCTION__, __LINE__);
+			for (i = 0; (uint32_t)i < reserved_num; i++) {
+				//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+				//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+				reserved_prot[i] = (uint32_t)IOMMU_READ | (uint32_t)IOMMU_WRITE;
+			}
+		}
+
+		if (of_property_read_u64_array(dev_node, "indirect-reserved-iova", reserved_iova_reg, reserved_array_num)) {
+			MEMLOG(ERR, "%s <%s:%d> Failed to get indirect-reserved-iova base\n",
+				CDTAG, __FUNCTION__, __LINE__);
+			osal_free(reserved_prot);
+			osal_free(reserved_iova_reg);
+			osal_free(reserved_paddr_reg);
+			osal_free(store_entries);
+			return -EINVAL;
+		}
+		if (of_property_read_u64_array(dev_node, "indirect-reserved-paddr", reserved_paddr_reg, reserved_array_num)) {
+			MEMLOG(ERR, "%s <%s:%d> Failed to get indirect-reserved-paddr base\n",
+				CDTAG, __FUNCTION__, __LINE__);
+			osal_free(reserved_prot);
+			osal_free(reserved_iova_reg);
+			osal_free(reserved_paddr_reg);
+			osal_free(store_entries);
+			return -EINVAL;
+		}
+
+		for (i = 0; (uint32_t)i < reserved_num; i++) {
+			map_entries[i].fixed_vaddr = reserved_iova_reg[(uint32_t)i * HOBOT_SMMU_ARRAY_CNTS];
+			map_entries[i].fixed_paddr = reserved_paddr_reg[(uint32_t)i * HOBOT_SMMU_ARRAY_CNTS];
+			map_entries[i].mapping_len = reserved_iova_reg[(uint32_t)i * HOBOT_SMMU_ARRAY_CNTS + 1U];
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			map_entries[i].iommu_port = reserved_prot[i];
+		}
+		map_entry_num = reserved_num;
+		osal_free(reserved_prot);
+		osal_free(reserved_iova_reg);
+		osal_free(reserved_paddr_reg);
 	}
 
 	fd = posix_typed_mem_open("/memory", O_RDWR, POSIX_TYPED_MEM_MAP_ALLOCATABLE);
@@ -2137,22 +2465,35 @@ static int32_t smmu_fixed_map(struct smmu_client *client, struct smmu_fixed_map_
 		return ret;
 	}
 
-	for (i = 0; (uint32_t)i < entry_num; i++) {
-		ret = smmu_create_fixed_mapping(client, fd, &entries[i]);
+	for (i = 0; (uint32_t)i < map_entry_num; i++) {
+		ret = smmu_create_fixed_mapping(client, fd, &map_entries[i]);
 		if (ret) {
 			MEMLOG(ERR, "%s <%s:%d>Create fixed mapping failed, paddr:0x%lx vaddr:0x%lx len:0x%lx\n", \
-				CDTAG, __FUNCTION__, __LINE__, entries[i].fixed_paddr, entries[i].fixed_vaddr, entries[i].mapping_len);
+				CDTAG, __FUNCTION__, __LINE__, map_entries[i].fixed_paddr, map_entries[i].fixed_vaddr, map_entries[i].mapping_len);
 			close(fd);
 			osal_free(store_entries);
 			return ret;
 		}
-		(void)memcpy(&store_entries[i], &entries[i], sizeof(struct smmu_fixed_map_entry));
+		if (default_map != 0) {
+			(void)memcpy(&store_entries[i], &map_entries[i], sizeof(struct smmu_fixed_map_entry));
+		}
 	}
 	client->entries = store_entries;
-	client->mapping_entries_num = entry_num;
+	client->mapping_entries_num = map_entry_num;
+	for (i = 0; (uint32_t)i < client->mapping_entries_num; i++) {
+		MEMLOG(TRACE, "%s <%s:%d>fixed mapping, paddr:0x%lx vaddr:0x%lx len:0x%lx\n", \
+				CDTAG, __FUNCTION__, __LINE__, client->entries[i].fixed_paddr, client->entries[i].fixed_vaddr, client->entries[i].mapping_len);
+	}
 	close(fd);
+
 	return 0;
 }
+#else
+static int32_t smmu_fixed_map(struct smmu_client *client, struct smmu_fixed_map_entry *entries, uint32_t entry_num)
+{
+	return 0;
+}
+#endif
 
 /**
  * @NO{S17E08C01U}
@@ -2276,6 +2617,68 @@ static const struct file_operations hobot_iovmm_debug_fops = {
 	.release = single_release,
 };
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+static int32_t hobot_iommu_mapping_info_get(struct smmu_client *client,
+			uint64_t client_dev_info[][2])
+{
+	int32_t ret = 0, i = 0;
+	struct smmu_fixed_map_entry *store_entries = NULL;
+	struct device_node *dev_node = NULL;
+	struct device_node *ref_np;
+	uint32_t reg_val[HOBOT_MAX_CFG_REG_NUM];
+	struct property *prop = NULL;
+	const __be32 *cur_ptr = NULL;
+	uint32_t reg_value;
+	int32_t index = 0;
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	store_entries = (struct smmu_fixed_map_entry *)osal_malloc(sizeof(struct smmu_fixed_map_entry) * HOBOT_MAX_CFG_REG_NUM);
+	if (store_entries == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to alloc fixed map entry memory!\n",
+			CDTAG, __FUNCTION__, __LINE__);
+		return -ENOMEM;
+	}
+
+	//get device node
+	dev_node = hobot_smmu_get_device_by_base(client_dev_info[0][0]);
+	if (IS_ERR_OR_NULL(dev_node)) {
+		//use default config
+		MEMLOG(ERR, "%s <%s:%d> invalid regbase information:0x%lx!\n",
+			CDTAG, __FUNCTION__, __LINE__, client_dev_info[0][0]);
+		osal_free(store_entries);
+		return -EINVAL;
+	}
+
+	ref_np = of_parse_phandle(dev_node, "iommus", 0);
+	if (ref_np == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> Failed to parse iommus for :0x%lx!\n",
+			CDTAG, __FUNCTION__, __LINE__, client_dev_info[0][0]);
+		osal_free(store_entries);
+		return -EINVAL;
+	}
+
+	of_property_for_each_u32(ref_np, "reg_cfg", prop, cur_ptr, reg_value) {
+		reg_val[index] = reg_value;
+		index++;
+		if (index >= HOBOT_MAX_CFG_REG_NUM) {
+			MEMLOG(WARN, "%s <%s:%d> Get %d register value done, others data will be drop, for :0x%lx\n",
+				CDTAG, __FUNCTION__, __LINE__, HOBOT_MAX_CFG_REG_NUM, client_dev_info[0][0]);
+			break;
+		}
+	}
+
+	for (i = 0; i < HOBOT_MAX_CFG_REG_NUM; i++) {
+		store_entries[i].fixed_vaddr = (uint64_t)((uint32_t)i << HOBOT_PHY_PTE_SHIFT);
+		store_entries[i].fixed_paddr = (uint64_t)reg_val[i] << (uint64_t)HOBOT_PHY_PTE_SHIFT;
+		store_entries[i].mapping_len = (uint64_t)HOBOT_MIN_SECTION_SIZE;
+	}
+	client->entries = store_entries;
+	client->mapping_entries_num = HOBOT_MAX_CFG_REG_NUM;
+
+	return ret;
+}
+#endif
+
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 struct smmu_client *smmu_client_create(uint64_t client_dev_info[][2], uint32_t dev_num, uint32_t flags)
@@ -2283,7 +2686,9 @@ struct smmu_client *smmu_client_create(uint64_t client_dev_info[][2], uint32_t d
 	int result = 0;
 	// struct smmu_object *sop;
 	int i = 0;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	int smmu_client_num = (int32_t)dev_num;
+#endif
 	struct smmu_client *p_smmu_client;
 	struct dentry *debug_file;
 	char smmu_dir_name[MAX_STR_LEN];
@@ -2310,6 +2715,19 @@ struct smmu_client *smmu_client_create(uint64_t client_dev_info[][2], uint32_t d
 		return (struct smmu_client *)ERR_PTR(-ENOMEM);
 	}
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	//only use for J6B
+	result = hobot_iommu_mapping_info_get(p_smmu_client, client_dev_info);
+	if (result != 0) {
+		MEMLOG(ERR, "%s <%s:%d> hobot iommu mapping info get failed.\n", CDTAG, __FUNCTION__, __LINE__);
+		osal_free(p_smmu_client->client_dev_info);
+		osal_free(p_smmu_client);
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+		return (struct smmu_client *)ERR_PTR(result);
+	}
+#endif
+
 	p_smmu_client->vmm = hobot_iovmm_create_single_iovmm(NULL, NULL);
 	if (IS_ERR_OR_NULL(p_smmu_client->vmm)) {
 		MEMLOG(ERR, "%s <%s:%d> hobot_iovmm_create_single_iovmm failed for no memory left.\n", CDTAG, __FUNCTION__, __LINE__);
@@ -2328,6 +2746,7 @@ struct smmu_client *smmu_client_create(uint64_t client_dev_info[][2], uint32_t d
 		goto SMMU_CLINET_OUT1;
 	}
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	pthread_mutex_lock(&g_smmu_init_mutex);
 	if (__sync_fetch_and_add(&g_smmu_init_flag, 1) ==  0U) {
 		MEMLOG(INFO, "%s <%s:%d> ready to init smmu\n", CDTAG, __FUNCTION__, __LINE__);
@@ -2363,6 +2782,7 @@ struct smmu_client *smmu_client_create(uint64_t client_dev_info[][2], uint32_t d
 		p_smmu_client->client_dev_info[i][1] = client_dev_info[i][1];
 	}
 	pthread_mutex_unlock(&g_smmu_init_mutex);
+#endif
 
 	snprintf(smmu_dir_name, sizeof(smmu_dir_name), "%s-0x%lx",
 		"smmu", client_dev_info[0][0]);
@@ -2389,6 +2809,7 @@ struct smmu_client *smmu_client_create(uint64_t client_dev_info[][2], uint32_t d
 	p_smmu_client->vmm->num_map = 0;
 	p_smmu_client->vmm->num_unmap = 0;
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	if ((flags & HOBOT_SMMU_DYNAMIC_MAPPING) != 0U) {
 		MEMLOG(INFO, "%s <%s:%d> use dynamic mapping method(%d)\n", CDTAG, __FUNCTION__, __LINE__, gettid());
 		p_smmu_client->mapping_method = HOBOT_SMMU_DYNAMIC_MAPPING;	//0x1
@@ -2396,6 +2817,9 @@ struct smmu_client *smmu_client_create(uint64_t client_dev_info[][2], uint32_t d
 		MEMLOG(INFO, "%s <%s:%d> use static mapping method(%d)\n", CDTAG, __FUNCTION__, __LINE__, gettid());
 		p_smmu_client->mapping_method = HOBOT_SMMU_STATIC_MAPPING; //0x0
 	}
+#else
+	p_smmu_client->mapping_method = HOBOT_SMMU_STATIC_MAPPING;
+#endif
 
 	osal_mutex_init(&p_smmu_client->lock);
 	// p_smmu_client->client_dev_info = client_dev_info;
@@ -2434,7 +2858,9 @@ SMMU_CLINET_OUT1:
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 void smmu_client_destroy(struct smmu_client *p_smmu_client)
 {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	int i = 0;
+#endif
 	struct hobot_iovmm *vmm;
 	unsigned long flags;
 	struct hobot_vm_region *region, *tmp_region;
@@ -2465,7 +2891,7 @@ void smmu_client_destroy(struct smmu_client *p_smmu_client)
 		osal_spin_unlock_irqrestore(&vmm->vmlist_lock, &flags);/*PRQA S 2996*//*kernel function*/
 	}
 
-
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	for (i = 0; (uint32_t)i < p_smmu_client->client_dev_num; i++) {
 		// smmu_device_add_mmio(NULL, p_smmu_client->client_dev_info[i][0], (uint32_t)p_smmu_client->client_dev_info[i][1]);
 		hobot_smmu_detach_dev(p_smmu_client->sid[i]);
@@ -2478,8 +2904,17 @@ void smmu_client_destroy(struct smmu_client *p_smmu_client)
 		hobot_smmu_deinit();
 	}
 	pthread_mutex_unlock(&g_smmu_init_mutex);
+#endif
 	osal_free(p_smmu_client->entries);
 	osal_free(p_smmu_client->client_dev_info);
 	osal_free(p_smmu_client);
 	p_smmu_client = NULL;
+}
+
+__attribute__((constructor))
+static void ion_client_init(void)
+{
+	MEMLOG(INFO, "%s <%s:%d> ready to init ion client so\n", CDTAG, __FUNCTION__, __LINE__);
+	libfdt_init_once();
+    (void)hobot_heaps_prepare();
 }

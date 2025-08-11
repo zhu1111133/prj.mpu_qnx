@@ -13,7 +13,7 @@
 #define HOBOT_VDSP_H
 
 #if defined __QNX__
-#include <hobot_remoteproc_compat.h>
+#include <hobot_vdsp_qnx.h>
 #include <hobot_remoteproc.h>
 #include <linux/kref.h>
 #include <rbtree.h>
@@ -31,6 +31,7 @@
 #include <linux/platform_device.h>
 #include <linux/of_device.h>
 #include <linux/poll.h>
+#include <linux/kfifo.h>
 #include <linux/interrupt.h>
 #include <ion.h>
 #include <hobot_ion_iommu.h>
@@ -38,6 +39,7 @@
 #include <linux/hobot_diag.h>
 #include <linux/hobot_diag_id.h>
 #endif
+#include <osal.h>
 #include "hobot_vdsp_ioctl.h"
 
 #define VDSP_DRIVER_API_VERSION_MAJOR			(1)
@@ -64,6 +66,7 @@
 
 #define VDSP0_IDX					(0)
 #define VDSP1_IDX					(1)
+#define VDSPMAX_IDX					(2)
 
 #define VDSP_BOOT_MODE_ASYNC				(0)
 
@@ -86,6 +89,9 @@
 #define WARN_TYPE_LEVEL					(1u)
 #define INFO_TYPE_LEVEL					(2u)
 #define DBG_TYPE_LEVEL					(3u)
+
+#define DSP_STATUS_OFFLINE (0u)
+#define DSP_STATUS_RUNNING (2u)
 
 /**
  * @struct hobot_vdsp_state
@@ -115,9 +121,15 @@ struct hobot_vdsp_dev_data
 	osal_mutex_t vdsp_smmu_lock;			/**< smmu mutex lock */
 	struct rb_root vdsp_filp_root;			/**< filp rbtree.*/
 	struct ion_client *vdsp_ion_client;		/**< ion client*/
-	struct work_struct work_poll;			/*poll work*/
-	struct workqueue_struct *wq_poll;		/*poll singlethread workqueue*/
-	struct hobot_vdsp_state vdsp_state;		/*vdsp state*/
+	struct work_struct work_poll;			/**<poll work*/
+	struct workqueue_struct *wq;			/**<vdsp singlethread workqueue*/
+	struct hobot_vdsp_state vdsp_state;		/**<vdsp state*/
+	struct list_head readers;			/**< poll reader list*/
+	int32_t rpmsg_recv_timeout;			/**< timeout for rpmsg recv API using*/
+	// delay unmap feature
+	struct delayed_work dwork;			/**< delay work struct*/
+	uint32_t unmap_delay;				/**< unmap mapped buffer delay time(unit:ms) */
+	struct list_head unmap_delay_list;		/**< list to save vdsp_filp_info need to delay unmap */
 };
 
 /**
@@ -147,5 +159,7 @@ struct vdsp_smmu_info {
 	uint64_t mem_size;				/**< map size of the mem.*/
 	struct ion_dma_buf_data dmabuf;			/**< Mapped IO address of the mem.*/
 };
+
+int32_t vdsp_get_status_from_core(struct hobot_vdsp_dev_data *pdata, uint32_t *status);
 
 #endif /*HOBOT_VDSP_H*/

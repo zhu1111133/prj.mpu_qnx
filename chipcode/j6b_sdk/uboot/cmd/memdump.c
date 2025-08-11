@@ -138,12 +138,27 @@ static int do_memdump_to_userdata(struct cmd_tbl *cmdtp, int flag,
 }
 #endif
 
+static int do_memdump_mini(struct cmd_tbl *cmdtp, int flag,
+		int argc, char * const argv[])
+{
+	int ret;
+
+	ret = memdump_mini();
+	if (ret) {
+		printf("memdump mini failed!\n");
+		return CMD_RET_FAILURE;
+	}
+
+	return CMD_RET_SUCCESS;
+}
+
 static struct cmd_tbl cmd_swinfo[] = {
 	U_BOOT_CMD_MKENT(init, 4, 0, do_memdump_init, "", ""),
 	U_BOOT_CMD_MKENT(dumpall, 2, 0, do_memdump_all, "", ""),
 #ifdef ENABLE_USERDATA_MEMDUMP
 	U_BOOT_CMD_MKENT(userdata, 1, 0, do_memdump_to_userdata, "", ""),
 #endif
+	U_BOOT_CMD_MKENT(mini, 1, 0, do_memdump_mini, "", ""),
 };
 
 static inline void set_memdump_test_false(void)
@@ -184,4 +199,5 @@ U_BOOT_CMD(
 #ifdef ENABLE_USERDATA_MEMDUMP
 	"memdump userdata - dump memory to ext4 map/DDRCS*.bin\n"
 #endif
+	"memdump mini - dump usefull content to ext4 userdata/log/ramdump/\n"
 	);

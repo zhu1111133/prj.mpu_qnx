@@ -5,15 +5,15 @@ import json
 import sys
 import getopt
 import logging
-from cryptography.hazmat.primitives.asymmetric import padding
-from cryptography.hazmat.backends import default_backend
-from cryptography.hazmat.primitives.serialization import load_pem_private_key
-from cryptography.hazmat.primitives import hashes
+
+import hashlib
+from hb_sec import ota_pkg_sec
 from parse_env import env_setup
 
 
 class ota_sign():
     def __init__(self, ota_conf="${OTA_CONFIG_FILE}"):
+        self.MAX_BUFFER = 128 * 1024 * 1024  # 128MB
         ota_conf = os.path.expandvars(ota_conf)
         if not os.path.isfile(ota_conf):
             logging.error(f"ota config file {ota_conf} not exits")
@@ -23,19 +23,21 @@ class ota_sign():
             conf = json.load(f)
 
         self.env = env_setup(conf["config"])
-        with open(self.env["sign_key"], 'rb') as f:
-            key_data = f.read()
-            self.pkey = load_pem_private_key(key_data,
-                                             password=None,
-                                             backend=default_backend())
+        self.otasg = ota_pkg_sec(self.env["sign_key"])
 
     def sign_pkg(self, pkg):
+        # hash
+        sha = hashlib.sha256()
         with open(pkg, 'rb') as f:
-            pkg_data = f.read()
+            while True:
+                pkg_data = f.read(self.MAX_BUFFER)
+                if not pkg_data:
+                    break
 
-        signature = self.pkey.sign(pkg_data,
-                                   padding.PKCS1v15(),
-                                   hashes.SHA256())
+                sha.update(pkg_data)
+
+        signature = self.otasg.sign(sha.digest())
+
         sigh_file = os.path.join(os.path.dirname(
             pkg), os.path.basename(pkg).split('.')[0] + '.signature')
 

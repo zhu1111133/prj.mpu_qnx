@@ -27,7 +27,11 @@
 
 #include "config.h"
 
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIP
 #define MAX_NUM_JPU_CORE                1
+#else
+#define MAX_NUM_JPU_CORE                3
+#endif
 
 #define JPU_FRAME_ENDIAN                JDI_LITTLE_ENDIAN
 #define JPU_STREAM_ENDIAN               JDI_LITTLE_ENDIAN

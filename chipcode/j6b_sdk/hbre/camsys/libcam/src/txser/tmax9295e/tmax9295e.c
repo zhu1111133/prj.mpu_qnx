@@ -13,6 +13,7 @@
 
 #define pr_fmt(fmt)		"[tmax9295e]:" fmt
 
+#include <string.h>
 #include "hb_camera_error.h"
 #include "hb_cam_utility.h"
 #include "camera_log.h"
@@ -24,34 +25,21 @@
 
 #define LINK_ALL_FLAG 0x0f
 #define MAX_BIT_NUM	8
+#define PIPE_MAX	4
 
 #ifdef	CAM_DIAG
-typedef struct node_info_s {
-	uint8_t subid;
-	uint8_t subevent_id;
-	uint8_t subtype;
-	uint16_t mask;
-	int32_t reg_addr;
-	int32_t (*fault_judging)(struct diag_node_info_s *node);
-	int32_t (*fault_clear)(struct diag_node_info_s * node);
-	int32_t (*cb_inject)(struct diag_node_info_s * node);
-	int32_t (*test_fault_inject)(struct diag_node_info_s *node, int32_t inject);
-	void *cb_data;
-} node_info_t;
-
 static void sub_node_init(txser_info_t *max9295e_info, diag_node_info_t *parent_node,
 		node_info_t sub_node)
 {
 	int32_t entry_num;
-	//uint32_t i, link, bit_field, link_mask, m_port_mask, m_diag_id;
-	uint32_t i, link, bit_field, m_port_mask, m_diag_id;
+	uint32_t i, link, bit_field, link_mask, m_port_mask, m_diag_id;
 	diag_node_info_t *sub_reg_node = NULL;
 	entry_num = max9295e_info->index;
 	for (i = 0, bit_field = 0; i < MAX_BIT_NUM; i++) {
 		if ((sub_node.mask & ((uint8_t)1u << i)) != 0) {
 			link = (sub_node.subevent_id) ? (sub_node.subevent_id + bit_field) : (i+1);
 			m_diag_id = CAM_TXS_DIAG_ID(entry_num, link, sub_node.subtype, sub_node.subid);
-			//link_mask = (sub_node.subevent_id == LINK_ALL_FLAG) ? LINK_ALL_FLAG : BIT(link-1);
+			link_mask = (sub_node.subevent_id == LINK_ALL_FLAG) ? LINK_ALL_FLAG : BIT(link-1);
 			m_port_mask = 0x0F;
 			sub_reg_node = cam_diag_get_nodes(1);
 			if (sub_reg_node == NULL) {
@@ -77,11 +65,63 @@ static void sub_node_init(txser_info_t *max9295e_info, diag_node_info_t *parent_
 			if (sub_node.subtype == TXS_UNLOCK) {
 				sub_reg_node->diag_info.t.reg.reg_active = 0;
 				sub_reg_node->diag_flag = DIAG_LINK_LOCK | DIAG_MON_START | DIAG_REPORT_EN;
+			} else if (sub_node.subtype == TXS_POST_ERR_FLAG) {
+				sub_reg_node->diag_info.t.reg.reg_active = 0;
+				sub_reg_node->diag_flag = DIAG_MON_DELAY | DIAG_MON_START | DIAG_REPORT_EN;
 			} else {
 				sub_reg_node->diag_info.t.reg.reg_active = (uint16_t)1u << i;  // 1: fault
 				sub_reg_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
 			}
 			cam_diag_add_subnode(parent_node, sub_reg_node);
+			bit_field++;
+		}
+	}
+}
+
+static void node_init(txser_info_t *max9295e_info, node_info_t node)
+{
+	int32_t entry_num;
+	uint32_t i, link, bit_field, link_mask, m_port_mask, m_diag_id;
+	diag_node_info_t *reg_node = NULL;
+	entry_num = max9295e_info->index;
+	for (i = 0, bit_field = 0; i < MAX_BIT_NUM; i++) {
+		if ((node.mask & ((uint8_t)1u << i)) != 0) {
+			link = (node.subevent_id) ? (node.subevent_id + bit_field) : (i+1);
+			m_diag_id = CAM_TXS_DIAG_ID(entry_num, link, node.subtype, node.subid);
+			link_mask = (node.subevent_id == LINK_ALL_FLAG) ? LINK_ALL_FLAG : BIT(link-1);
+			m_port_mask = 0x0F;
+			reg_node = cam_diag_get_nodes(1);
+			if (reg_node == NULL) {
+				bit_field++;
+				vin_err("deserial%d %s reg_addr0x%x bit%d, get node fail\n",
+					max9295e_info->index, max9295e_info->txser_name,
+					node.reg_addr, i);
+				continue;
+			}
+			(void)memset((void *)reg_node, 0, sizeof(diag_node_info_t));
+			reg_node->diag_id = m_diag_id;
+			reg_node->port_mask = m_port_mask;
+			reg_node->diag_status = 0;
+			reg_node->diag_type = CAM_DIAG_REG;
+			reg_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
+			reg_node->diag_info.t.reg.reg_bus = max9295e_info->bus_num;
+			reg_node->diag_info.t.reg.reg_dev = max9295e_info->txser_addr;
+			reg_node->diag_info.t.reg.reg_addr = node.reg_addr;
+			reg_node->diag_info.t.reg.reg_mask = (uint16_t)1u << i;  // bit0~3, linka
+			reg_node->fault_clear = node.fault_clear;
+			reg_node->cb_data = node.cb_data;
+			reg_node->test_fault_inject = node.test_fault_inject;
+			if (node.subtype == TXS_UNLOCK) {
+				reg_node->diag_info.t.reg.reg_active = 0;
+				reg_node->diag_flag = DIAG_LINK_LOCK | DIAG_MON_START | DIAG_REPORT_EN;
+			} else if (node.subtype == TXS_VID_LOCK) {
+				reg_node->diag_info.t.reg.reg_active = 0;
+				reg_node->diag_flag = DIAG_MON_DELAY | DIAG_MON_START | DIAG_REPORT_EN;
+			} else {
+				reg_node->diag_info.t.reg.reg_active = (uint16_t)1u << i;  // 1: fault
+				reg_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
+			}
+			cam_diag_node_register(reg_node);
 			bit_field++;
 		}
 	}
@@ -231,7 +271,6 @@ static void max_setting_modify(uint8_t *pdata, uint32_t size, uint8_t addr, uint
 			case 3:
 				r = pdata[i + 2];
 				break;
-			case 0:
 			default:
 				r = 0xffff;
 				break;
@@ -255,7 +294,6 @@ static void max_setting_modify(uint8_t *pdata, uint32_t size, uint8_t addr, uint
 					pdata[i + 3] |= v & 0xff;
 					v = pdata[i + 3];
 					break;
-				case 0:
 				default:
 					break;
 				}
@@ -283,8 +321,10 @@ static void max_setting_modify(uint8_t *pdata, uint32_t size, uint8_t addr, uint
 static int32_t max_setting_write_regs(txser_info_t *txser_info, int32_t modify, uint8_t *pdata, uint32_t setting_size)
 {
 	int32_t ret;
+	uint32_t index = txser_info->index;
 	uint32_t bus = txser_info->bus_num;
 	uint32_t txser_addr = txser_info->txser_addr;
+	uint16_t numa, numb;
 
 	if (modify) {
 		if (txser_info->lane_mode) {
@@ -354,6 +394,8 @@ static int32_t txser_init(txser_info_t *txser_info)
 	uint8_t *pdata;
 	int32_t setting_size;
 	emode_data_t *emdata;
+	uint32_t video_tx2_regs[MAX9295E_VIDEO_TX2_CNT] = MAX9295E_VIDEO_TX2;
+	int32_t i, toignore = 0;
 
 	if (txser_addr == INVALID_DEV_ADDR) {
 		cam_dbg("txser%d init ignore\n", txser_info->index);
@@ -366,6 +408,25 @@ static int32_t txser_init(txser_info_t *txser_info)
 			index, bus_num, txser_addr);
 		return -RET_ERROR;
 	}
+
+	/* quick init? */
+	if (MAX9295E_ATTR_QUICK_INIT_ENABLE(txser_info)) {
+		for (i = 0; i < MAX9295E_VIDEO_TX2_CNT; i++) {
+			ret = max_read_reg_check(bus_num, txser_addr, video_tx2_regs[i], MAXIM_VIDEO_TX2_PCLKDET, MAXIM_VIDEO_TX2_PCLKDET, 0);
+			if (ret == 0) {
+				cam_info("txser%d i2c%d@0x%02x pclkdet detected to ignore\n",
+					index, bus_num, txser_addr);
+				toignore = 1;
+				break;
+			}
+		}
+		if (toignore != 0) {
+			cam_info("txser%d i2c%d@0x%02x pclkdet not detected to init\n",
+				index, bus_num, txser_addr);
+			return ret;
+		}
+	}
+
 
 	cam_info("txser%d i2c%d@0x%02x init %d: %s\n",
 		index, bus_num, txser_addr,
@@ -474,7 +535,103 @@ static int32_t txser_init(txser_info_t *txser_info)
 		}
 	}
 
+	/* mipi reset at last */
+	if (!MAX9295E_ATTR_MIPI_RESET_DISABLE(txser_info)) {
+		pdata = max9295e_mipi_reset_setting;
+		setting_size = sizeof(max9295e_mipi_reset_setting);
+		ret = max_setting_write_regs(txser_info, 0, pdata, setting_size);
+		if (ret < 0) {
+			cam_err("txser%d i2c%d@0x%02x mipi reset failed\n",
+				index, bus_num, txser_addr);
+			return ret;
+		}
+	}
+
 	return ret;
+}
+#ifdef	CAM_DIAG
+
+static void inject_pf(struct diag_node_info_s * node, int32_t inject)
+{
+	vin_info("diag_id 0x%x, %s\n", node->diag_id, inject ? "inject":"disable");
+}
+
+int32_t test_video_lock_inject(struct diag_node_info_s * node, int32_t inject)
+{
+	txser_info_t *max9295e_info = (txser_info_t*)node->cb_data;
+	uint16_t value, event_id, index, enable_pipe;
+
+	event_id = DIAG_DEVINDEX(node->diag_id);
+	index = event_id & 0x0fu;
+
+	enable_pipe = (0x10u << (index - 1u)) | 0x3u;  // pipe enable
+	inject_pf(node, inject);
+	value = inject ? 0x03u : enable_pipe;
+	vin_i2c_write_retry(max9295e_info->bus_num,
+			max9295e_info->txser_addr,
+			REG16_VAL8,
+			0x02u,
+			value);
+	return 0;
+}
+
+static void video_lock_diag_init(txser_info_t *max9295e_info)
+{
+	node_info_t node_info;
+	uint32_t pipe_config_index = 0x4;
+	uint32_t vid_lock_regs[4] = {0x102, 0x10a, 0x112, 0x11a};
+	(void)memset((void*)&node_info, 0, sizeof(node_info_t));
+
+	for (uint32_t i = 0; i < PIPE_MAX; i++) {
+		if (pipe_config_index & (uint32_t)0x01 << i) {
+			node_info.mask = 0x80;  // bit7, vid_lock
+			node_info.reg_addr = vid_lock_regs[i];
+			node_info.subid = MAX9295E_VID_LOCK;
+			node_info.subtype = TXS_VID_LOCK;
+			node_info.subevent_id = i + 1;
+			node_info.cb_data = (void*)max9295e_info;
+			node_info.test_fault_inject = test_video_lock_inject;
+			node_init(max9295e_info, node_info);
+		}
+	}
+}
+
+static int32_t mipi_err_fault_clear(struct diag_node_info_s * node)
+{
+	uint8_t i;
+	int32_t bus, dev, reg;
+	unsigned char val[PHY_LP_ERR_MAX9295EREG_N];
+	bus = node->diag_info.t.reg.reg_bus;
+	dev = node->diag_info.t.reg.reg_dev;
+	reg = PHY_LP_ERR_MAX9295EREG;
+
+	vin_i2c_read_block_retry(bus, dev, REG16_VAL8, reg, val, PHY_LP_ERR_MAX9295EREG_N);
+	return 0;
+}
+
+int32_t test_mipi_err_fault_inject(struct diag_node_info_s * node, int32_t inject)
+{
+	// TODO: mipi err inject?
+	inject_pf(node, inject);
+	return 0;
+}
+
+static void mipi_err_diag_init(txser_info_t *max9295e_info, diag_node_info_t *parent_node)
+{
+	node_info_t sub_node_info;
+	(void)memset((void *)&sub_node_info, 0, sizeof(sub_node_info));
+	sub_node_info.mask = 0x1;  // bit0, mipi_err
+	sub_node_info.reg_addr = 0x1f;  // mipi_err
+	sub_node_info.subid = MAX9295E_MIPI_ERR;
+	sub_node_info.subtype = TXS_MIPI_ERR_FLAG;
+	sub_node_info.fault_clear = mipi_err_fault_clear;
+	sub_node_info.cb_data = (void*)max9295e_info;
+	sub_node_info.test_fault_inject = test_mipi_err_fault_inject;
+	if (parent_node == NULL) {
+		node_init(max9295e_info, sub_node_info);
+	} else {
+		sub_node_init(max9295e_info, parent_node, sub_node_info);
+	}
 }
 
 static void link_lock_diag_init(txser_info_t *max9295e_info, diag_node_info_t *parent_node)
@@ -491,26 +648,26 @@ static void link_lock_diag_init(txser_info_t *max9295e_info, diag_node_info_t *p
 	}
 }
 
-//static void errb_diag_init(txser_info_t *max9295e_info, diag_node_info_t *parent_node)
-//{
-//	node_info_t sub_node_info;
-//	(void)memset((void *)&sub_node_info, 0, sizeof(sub_node_info));
-//	sub_node_info.mask = 4;  // bit3, linka
-//	sub_node_info.reg_addr = 0x13;  // link lock
-//	sub_node_info.subid = MAX9295E_ERRB;
-//	sub_node_info.subtype = TXS_ERRB;
-//	sub_node_info.subevent_id = LINK_ALL_FLAG;
-//	if (parent_node != NULL) {
-//		sub_node_init(max9295e_info, parent_node, sub_node_info);
-//	}
-//}
+static void errb_diag_init(txser_info_t *max9295e_info, diag_node_info_t *parent_node)
+{
+	node_info_t sub_node_info;
+	(void)memset((void *)&sub_node_info, 0, sizeof(sub_node_info));
+	sub_node_info.mask = 4;  // bit3, linka
+	sub_node_info.reg_addr = 0x13;  // link lock
+	sub_node_info.subid = MAX9295E_ERRB;
+	sub_node_info.subtype = TXS_ERRB;
+	sub_node_info.subevent_id = LINK_ALL_FLAG;
+	if (parent_node != NULL) {
+		sub_node_init(max9295e_info, parent_node, sub_node_info);
+	}
+}
 
 static int32_t serial_diag_nodes_init(txser_info_t *max9295e_info)
 {
-	int32_t entry_num = 0;
+	int32_t entry_num;
 	int32_t ret = RET_OK;
 	int32_t gpio_index = -1;
-	//sensor_info_t *sensor_info = NULL;
+	sensor_info_t *sensor_info = NULL;
 	diag_node_info_t *parent_node = NULL;
 	diag_node_info_t *parent_node1 = NULL;
 
@@ -527,6 +684,7 @@ static int32_t serial_diag_nodes_init(txser_info_t *max9295e_info)
 	// gpio_index = ERRB_PIN(max96712_info);
 	// entry_num = get_enrty_num_of_sen(max96712_info);
 	// entry_num = (entry_num < 0) ? 0xf : entry_num;
+	entry_num = max9295e_info->index;
 
 	gpio_index = TXS_ERRB_PIN(max9295e_info);
 	if (gpio_index > 0) {
@@ -549,6 +707,7 @@ static int32_t serial_diag_nodes_init(txser_info_t *max9295e_info)
 				parent_node->diag_info.t.gpio.gpio_active);
 		}
 	}
+	mipi_err_diag_init(max9295e_info, parent_node);
 
 	gpio_index = TXS_LOCK_PIN(max9295e_info);
 	if (gpio_index > 0) {
@@ -573,11 +732,13 @@ static int32_t serial_diag_nodes_init(txser_info_t *max9295e_info)
 	}
 	link_lock_diag_init(max9295e_info, parent_node1);
 
+	video_lock_diag_init(max9295e_info);
+
 	vin_info("txser%d %s diad init end\n",
 		max9295e_info->index, max9295e_info->txser_name);
 	return ret;
 }
-
+#endif
 /**
  * @NO{S10E02C05}
  * @ASIL{B}

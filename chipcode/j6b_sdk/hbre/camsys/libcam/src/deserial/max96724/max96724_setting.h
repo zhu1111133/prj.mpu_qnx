@@ -35,6 +35,8 @@
 #define PHY2_SPEED_REG 0x41B
 #define PHY3_SPEED_REG 0x41E
 #define PHY1_RESET_REG 0x1C00
+#define PHY_COPY0_REG 0x08A9
+#define PHY_COPY1_REG 0x08AA
 #define MAXIM_PHYSPEED_MASK		0x1F
 #define MAXIM_PHYLANE_MASK		0xC0
 #define MAXIM_PHYLANE_OFFSET		6U
@@ -130,6 +132,9 @@
 #define MAX96724_PYH2_DPLL		0x41b
 #define MAX96724_PYH3_DPLL		0x41e
 
+#define PIPE_SETTING_SIZE	20
+#define PIPE_VC1_SETTING_SIZE	22
+
 /* Max96724 reset*/
 uint8_t max96724_reset_seting[]={
 	0x04, 0x90, 0x00, 0x13, 0x40, 	// reset all
@@ -157,6 +162,16 @@ uint8_t max96724_pipe_map[16][4] = {
 	{0, 1, 2, 3},       // 1111 Link-A+B+C+D
 };
 
+uint32_t max96724_bpp10dbl_setting[] = {
+	0x973u, 0x04u,
+	0x9b3u, 0x04u,
+};
+
+uint32_t max96724_bpp12dbl_setting[] = {
+	0x973u, 0x01u,
+	0x9b3u, 0x01u,
+};
+
 uint32_t max96724_base_setting[] = {
 	0x1449, 0x75,  // Enable ErrChPwrUp, Enhance link stability
 	0x1549, 0x75,
@@ -165,7 +180,6 @@ uint32_t max96724_base_setting[] = {
 	// solve unlock issue by excessive jitter on the GMSL link over a narrow temperature range
 	0x06C2, 0x10,
 
-	0x0933, 0x10,   // Un-double 8-bit data on controller 0
 	0x0973, 0x10,   // Un-double 8-bit data on controller 1
 
 	0x040b, 0x00,    // Disable CSI output
@@ -209,7 +223,7 @@ uint32_t max96724_phy_deskew_config[2][8] = {
 	}
 };
 
-uint32_t max96724_phy_mode_config[2][6] = {
+uint32_t max96724_phy_mode_config[4][6] = {
 	{
 		0x08A0, 0x04,    // 2x4 mode
 		0x08A3, 0xE4,    // Map data lanes for PHY 1
@@ -219,6 +233,16 @@ uint32_t max96724_phy_mode_config[2][6] = {
 		0x08A0, 0x01,    // 4x2 mode
 		0x08A3, 0x44,    // Map data lanes for PHY 1
 		0x08A4, 0x44,    // Map data lanes for PHY 0
+	},
+	{
+		0x08A0, 0x08,    // 4a_2x2 mode
+		0x08A3, 0xE4,    // Map data lanes for PHY 1
+		0x08A4, 0x44,    // Map data lanes for PHY 0
+	},
+	{
+		0x08A0, 0x10,    // 4b_2x2 mode
+		0x08A3, 0x44,    // Map data lanes for PHY 1
+		0x08A4, 0xE4,    // Map data lanes for PHY 0
 	}
 };
 
@@ -227,6 +251,11 @@ uint16_t max96724_phy_lane_reg[] = {
 	0x094A,
 	0x098A,
 	0x09CA,
+};
+
+uint32_t max96724_cphy_timing_config[] = {
+	0x08ad, 0x3f,
+	0x08ae, 0x7e,
 };
 
 uint32_t phy_speed_reset_dpll_config[2][8] = {
@@ -251,7 +280,7 @@ uint16_t max96724_phy_speed_reg[] = {
 	0x041E,
 };
 
-uint32_t max96724_raw10_pipe_to_mipi_config[4][20] = {
+const uint32_t max96724_raw10_pipe_to_mipi_config[4][PIPE_SETTING_SIZE] = {
 	{
 		0x090B, 0x0F,    // Map source 0~2 for Link A
 		0x092D, 0x55,    // Map source to controller 1
@@ -302,7 +331,7 @@ uint32_t max96724_raw10_pipe_to_mipi_config[4][20] = {
 	},
 };
 
-uint32_t max96724_raw_pipe_to_mipi_config[4][20] = {
+const uint32_t max96724_raw_pipe_to_mipi_config[4][PIPE_SETTING_SIZE] = {
 	{
 		0x090B, 0x0F,    // Map source 0~2 for Link A
 		0x092D, 0x55,    // Map source to controller 1
@@ -353,7 +382,7 @@ uint32_t max96724_raw_pipe_to_mipi_config[4][20] = {
 	},
 };
 
-uint32_t max96724_raw_pipe_vc1_to_mipi_config[4][22] = {
+const uint32_t max96724_raw_pipe_vc1_to_mipi_config[4][PIPE_VC1_SETTING_SIZE] = {
 	{
 		0x090B, 0xFF,    // Map source 0~2 for Link A
 		0x092E, 0x55,    // Map source to controller 1
@@ -408,7 +437,7 @@ uint32_t max96724_raw_pipe_vc1_to_mipi_config[4][22] = {
 	},
 };
 
-uint32_t max96724_yuv_pipe_to_mipi_config[4][20] = {
+const uint32_t max96724_yuv_pipe_to_mipi_config[4][PIPE_SETTING_SIZE] = {
 	{
 		0x090B, 0x0f,    // Map source 0~2 for Link A
 		0x092D, 0x55,    // Map source to controller 1
@@ -456,25 +485,6 @@ uint32_t max96724_yuv_pipe_to_mipi_config[4][20] = {
 		0x09D2, 0xC1,
 		0x09D3, 0x12,
 		0x09D4, 0x92,
-	},
-};
-
-uint32_t max96724_emb_pipe_config[4][4] = {
-	{
-		0x0100,  0x23,	// Disable sequence miss and packet detect on pipe
-		0x0106,  0x0a,	// Disable heartbeat on pipe
-	},
-	{
-		0x0112,  0x23,	// Disable sequence miss and packet detect on pipe
-		0x0118,  0x0a,	// Disable heartbeat on pipe
-	},
-	{
-		0x0124,  0x23,	// Disable sequence miss and packet detect on pipe
-		0x012a,  0x0a,	// Disable heartbeat on pipe
-	},
-	{
-		0x0136,  0x23,	// Disable sequence miss and packet detect on pipe
-		0x013c,  0x0a,	// Disable heartbeat on pipe
 	},
 };
 
@@ -657,7 +667,7 @@ static uint32_t max96724_datatype_bpp_mux_init_setting[4][18] = {
 
 static uint32_t max96724_diag_cfg[] = {
 	0x0005, 0xc8,  // ERRB_EN(bit6, default 1, bit3 errb reset)
-	0x0029, 0x08,  // INTR6 LCRC_ERR_OEN(bit3), FSYNC_ERR_OEN bit(0)
+	0x0029, 0x0a,  // INTR6 LCRC_ERR_OEN(bit3), FSYNC_ERR_OEN bit(0), REMZ_ERR bit(1)
 	0x0025, 0x0f,  // INTR2 DEC_ERR_FLAG_A,B,C,D
 	0x002b, 0x0f,  // INTR8 IDLE_ERR_FLAG_A,B,C,D
 	0x002d, 0xff,  // INTR10 RT_CNT_FLAG_A,B,C,D  MAX_RT_FLAG_A,B,C,D
@@ -665,6 +675,13 @@ static uint32_t max96724_diag_cfg[] = {
 	0x0516, 0x72,  // enadble linkB CC ARQ, MAX_RT_ERR_OEN_C(b1)
 	0x0526, 0x72,  // enadble linkC CC ARQ, MAX_RT_ERR_OEN_C(b1)
 	0x0536, 0x72,  // enaable linkD CC ARQ, MAX_RT_ERR_OEN_C(b1)
+};
+
+uint32_t max96724_tunnel_mode_config[] = {
+	0x0933, 0x20,
+	0x0936, 0x19,
+	0x0973, 0x20,
+	0x0976, 0x19,
 };
 
 enum max96724_subid_reg {

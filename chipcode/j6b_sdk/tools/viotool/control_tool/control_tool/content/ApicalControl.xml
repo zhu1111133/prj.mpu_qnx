@@ -17814,10 +17814,10 @@
       <byte name="rgbir_irremove_global_rate (7:0)" addr="(84=24)1E.7:0" mode="RW" default="0x00" tooltip="global irremove rate, can adjust this ratio according to color temperature"/>
       <byte name="rgbir_irremove_r_rate_l (8:8)" addr="(84=24)1D.0:0" mode="RW" default="0x00" tooltip="irremove rate of red channel obtained by IR portion calibration"/>
       <byte name="rgbir_irremove_r_rate_l (7:0)" addr="(84=24)1C.7:0" mode="RW" default="0x00" tooltip="irremove rate of red channel obtained by IR portion calibration"/>
-      <byte name="rgbir_irremove_b_rate_l (8:8)" addr="(84=24)23.0:0" mode="RW" default="0x00" tooltip="irremove rate of blue channel obtained by IR portion calibration"/>
-      <byte name="rgbir_irremove_b_rate_l (7:0)" addr="(84=24)22.7:0" mode="RW" default="0x00" tooltip="irremove rate of blue channel obtained by IR portion calibration"/>
       <byte name="rgbir_irremove_g_rate_l (8:8)" addr="(84=24)21.0:0" mode="RW" default="0x00" tooltip="irremove rate of green channel obtained by IR portion calibration"/>
       <byte name="rgbir_irremove_g_rate_l (7:0)" addr="(84=24)20.7:0" mode="RW" default="0x00" tooltip="irremove rate of green channel obtained by IR portion calibration"/>
+      <byte name="rgbir_irremove_b_rate_l (8:8)" addr="(84=24)23.0:0" mode="RW" default="0x00" tooltip="irremove rate of blue channel obtained by IR portion calibration"/>
+      <byte name="rgbir_irremove_b_rate_l (7:0)" addr="(84=24)22.7:0" mode="RW" default="0x00" tooltip="irremove rate of blue channel obtained by IR portion calibration"/>
       <byte name="rgbir_scale_rate_min (2:0)" addr="(84=24)27.2:0" mode="RW" default="0x00" tooltip="ratio for reducing the difference in highlight gray scale vaules"/>
       <byte name="rgbir_scale_rate_min (7:0)" addr="(84=24)26.7:0" mode="RW" default="0x00" tooltip="ratio for reducing the difference in highlight gray scale vaules"/>
       <byte name="rgbir_scale_rate_max (2:0)" addr="(84=24)25.2:0" mode="RW" default="0x00" tooltip="ratio for reducing the difference in highlight gray scale vaules"/>
@@ -17831,21 +17831,21 @@
       <byte name="rgbir_irremove_highlight_b_max (19:16)" addr="(84=24)32.3:0" mode="RW" default="0x00" tooltip="distinguish the highlighted area of blue channel"/>
       <byte name="rgbir_irremove_highlight_b_max (15:8)" addr="(84=24)31.7:0" mode="RW" default="0x00" tooltip="distinguish the highlighted area of blue channel"/>
       <byte name="rgbir_irremove_highlight_b_max (7:0)" addr="(84=24)30.7:0" mode="RW" default="0x00" tooltip="distinguish the highlighted area of blue channel"/>     
-      <byte name="rgbir_coef_r (37:32)" addr="(84=24)42.5:0" mode="RW" default="0x00" tooltip="MSB 6 bit of irremove params for red channel highlight area"/>
-      <byte name="rgbir_coef_r (31:24)" addr="(84=24)37.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for red channel highlight area"/>
-      <byte name="rgbir_coef_r (23:16)" addr="(84=24)36.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for red channel highlight area"/>
-      <byte name="rgbir_coef_r (15:8)" addr="(84=24)35.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for red channel highlight area"/>
-      <byte name="rgbir_coef_r (7:0)" addr="(84=24)34.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for red channel highlight area"/>  
-      <byte name="rgbir_coef_g (38:32)" addr="(84=24)41.5:0" mode="RW" default="0x00" tooltip="MSB 6 bit of irremove params for green channel highlight area"/>
-      <byte name="rgbir_coef_g (31:24)" addr="(84=24)3B.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for green channel highlight area"/>
-      <byte name="rgbir_coef_g (23:16)" addr="(84=24)3A.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for green channel highlight area"/>
-      <byte name="rgbir_coef_g (15:8)" addr="(84=24)39.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for green channel highlight area"/>
-      <byte name="rgbir_coef_g (7:0)" addr="(84=24)38.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for green channel highlight area"/> 	  
-      <byte name="rgbir_coef_b (38:32)" addr="(84=24)40.5:0" mode="RW" default="0x00" tooltip="MSB 6 bit of irremove params for blue channel highlight area"/>   
-      <byte name="rgbir_coef_b (31:24)" addr="(84=24)3F.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for blue channel highlight area"/>
-      <byte name="rgbir_coef_b (23:16)" addr="(84=24)3E.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for blue channel highlight area"/>
-      <byte name="rgbir_coef_b (15:8)" addr="(84=24)3D.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for blue channel highlight area"/>
-      <byte name="rgbir_coef_b (7:0)" addr="(84=24)3C.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for blue channel highlight area"/> 
+      <byte name="rgbir_coef_r_h (6:0)" addr="(84=24)42.5:0" mode="RW" default="0x00" tooltip="MSB 6 bit of irremove params for red channel highlight area"/>
+      <byte name="rgbir_coef_r_l (31:24)" addr="(84=24)37.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for red channel highlight area"/>
+      <byte name="rgbir_coef_r_l (23:16)" addr="(84=24)36.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for red channel highlight area"/>
+      <byte name="rgbir_coef_r_l (15:8)" addr="(84=24)35.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for red channel highlight area"/>
+      <byte name="rgbir_coef_r_l (7:0)" addr="(84=24)34.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for red channel highlight area"/>
+      <byte name="rgbir_coef_g_h (6:0)" addr="(84=24)41.5:0" mode="RW" default="0x00" tooltip="MSB 6 bit of irremove params for green channel highlight area"/>
+      <byte name="rgbir_coef_g_l (31:24)" addr="(84=24)3B.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for green channel highlight area"/>
+      <byte name="rgbir_coef_g_l (23:16)" addr="(84=24)3A.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for green channel highlight area"/>
+      <byte name="rgbir_coef_g_l (15:8)" addr="(84=24)39.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for green channel highlight area"/>
+      <byte name="rgbir_coef_g_l (7:0)" addr="(84=24)38.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for green channel highlight area"/>
+      <byte name="rgbir_coef_b_h (6:0)" addr="(84=24)40.5:0" mode="RW" default="0x00" tooltip="MSB 6 bit of irremove params for blue channel highlight area"/>
+      <byte name="rgbir_coef_b_l (31:24)" addr="(84=24)3F.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for blue channel highlight area"/>
+      <byte name="rgbir_coef_b_l (23:16)" addr="(84=24)3E.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for blue channel highlight area"/>
+      <byte name="rgbir_coef_b_l (15:8)" addr="(84=24)3D.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for blue channel highlight area"/>
+      <byte name="rgbir_coef_b_l (7:0)" addr="(84=24)3C.7:0" mode="RW" default="0x00" tooltip="LSB 32 bit of irremove params for blue channel highlight area"/>
       <byte name="rgbir_r_ch_black_level (19:16)" addr="(84=24)46.3:0" mode="RW" default="0x00" tooltip="black level value of red channel in RGBIR raw image"/>
       <byte name="rgbir_r_ch_black_level (15:8)" addr="(84=24)45.7:0" mode="RW" default="0x00" tooltip="black level value of red channel in RGBIR raw image"/>
       <byte name="rgbir_r_ch_black_level (7:0)" addr="(84=24)44.7:0" mode="RW" default="0x00" tooltip="black level value of red channel in RGBIR raw image"/>	  
@@ -18242,69 +18242,69 @@
 	  <byte name="ch_nr2d_uv_sigma_lut_slope_2 (7:0)" addr="(84=80)7e.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
 	  <byte name="ch_nr2d_uv_sigma_lut_slope_3 (12:8)" addr="(84=80)7d.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
 	  <byte name="ch_nr2d_uv_sigma_lut_slope_3 (7:0)" addr="(84=80)7c.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_4 (12:8)" addr="(84=80)83.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_4 (7:0)" addr="(84=80)82.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_5 (12:8)" addr="(84=80)81.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_5 (7:0)" addr="(84=80)80.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_6 (12:8)" addr="(84=80)87.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_6 (7:0)" addr="(84=80)86.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_7 (12:8)" addr="(84=80)85.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_7 (7:0)" addr="(84=80)84.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_8 (12:8)" addr="(84=80)8b.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_8 (7:0)" addr="(84=80)8a.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_9 (12:8)" addr="(84=80)89.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_9 (7:0)" addr="(84=80)88.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_10 (12:8)" addr="(84=80)8f.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_10 (7:0)" addr="(84=80)8e.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_11 (12:8)" addr="(84=80)8d.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_11 (7:0)" addr="(84=80)8c.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_12 (12:8)" addr="(84=80)93.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_12 (7:0)" addr="(84=80)92.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_13 (12:8)" addr="(84=80)91.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_13 (7:0)" addr="(84=80)90.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_14 (12:8)" addr="(84=80)97.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_14 (7:0)" addr="(84=80)96.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_15 (12:8)" addr="(84=80)95.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
-	  <byte name="ch_nr2d_uv_sigma_lut_slope_15 (7:0)" addr="(84=80)94.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_4 (12:8)" addr="(84=81)03.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_4 (7:0)" addr="(84=81)02.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_5 (12:8)" addr="(84=81)01.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_5 (7:0)" addr="(84=81)00.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_6 (12:8)" addr="(84=81)07.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_6 (7:0)" addr="(84=81)06.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_7 (12:8)" addr="(84=81)05.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_7 (7:0)" addr="(84=81)04.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_8 (12:8)" addr="(84=81)0b.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_8 (7:0)" addr="(84=81)0a.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_9 (12:8)" addr="(84=81)09.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_9 (7:0)" addr="(84=81)08.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_10 (12:8)" addr="(84=81)0f.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_10 (7:0)" addr="(84=81)0e.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_11 (12:8)" addr="(84=81)0d.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_11 (7:0)" addr="(84=81)0c.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_12 (12:8)" addr="(84=81)13.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_12 (7:0)" addr="(84=81)12.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_13 (12:8)" addr="(84=81)11.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_13 (7:0)" addr="(84=81)10.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_14 (12:8)" addr="(84=81)17.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_14 (7:0)" addr="(84=81)16.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_15 (12:8)" addr="(84=81)15.4:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
+	  <byte name="ch_nr2d_uv_sigma_lut_slope_15 (7:0)" addr="(84=81)14.7:0" mode="RW" default="0x0" tooltip="2dnr sigma lut slope"/>
 
-	  <byte name="ch_nr2d_uv_match_dist_thd (15:8)" addr="(84=81)99.7:0" mode="RW" default="0x32" tooltip="ynr2d uv block sad threshold"/>
-	  <byte name="ch_nr2d_y_match_dist_thd (7:0)" addr="(84=81)98.7:0" mode="RW" default="0x32" tooltip="ynr2d y block sad threshold"/>
+	  <byte name="ch_nr2d_uv_match_dist_thd (15:8)" addr="(84=81)19.7:0" mode="RW" default="0x32" tooltip="ynr2d uv block sad threshold"/>
+	  <byte name="ch_nr2d_y_match_dist_thd (7:0)" addr="(84=81)18.7:0" mode="RW" default="0x32" tooltip="ynr2d y block sad threshold"/>
     </device>
 
     <device name="YNR_3DNR" addr="32">
       <text>The following register diagrams show the ynr registers</text>
-	  <bit name="ch_nr3d_first_frame" addr="(84=81)9D.1" mode="RW" default="0x00" tooltip="set ynr3d first frame"/>
-	  <bit name="ch_nr3d_pix_out_dma_byps" addr="(84=81)9D.0" mode="RW" default="0x00" tooltip="1: bypass ynr3d pixel base output to AXI bus, 0: disable"/>
-	  <byte name="ch_nr3d_debug_mode (7:5)" addr="(84=81)9C.7:5" mode="RW" default="0x0B" tooltip="ynr3d debug mode selection"/>
-	  <bit name="ch_nr3d_debug_en" addr="(84=81)9C.4" mode="RW" default="0x00" tooltip="1: enable ynr3d debug mode, 0: disable"/>
-	  <bit name="ch_nr3d_force_en" addr="(84=81)9C.3" mode="RW" default="0x00" tooltip="1: only use pre frame image to output, 0: use current and pre frame image to output"/>
-	  <bit name="ch_nr3d_blk_uvd_en" addr="(84=81)9C.2" mode="RW" default="0x00" tooltip="1: enable ynr3d block mode uv motion detection, 0: disable"/>
-	  <bit name="ch_nr3d_pix_blk_en" addr="(84=81)9C.1" mode="RW" default="0x01" tooltip="1: enable ynr3d pixel base block mode motion detection, 0: disable"/>
-	  <bit name="ch_nr3d_en" addr="(84=81)9C.0" mode="RW" default="0x01" tooltip="1: enable ynr3d, 0: disable"/>	  
-	  <byte name="ch_nr3d_md_blk_strength (22:16)" addr="(84=81)A2.6:0" mode="RW" default="0x60" tooltip="ynr3d motion detect block base strength"/>
-	  <byte name="ch_nr3d_md_pix_strength (12:8)" addr="(84=81)A1.4:0" mode="RW" default="0x00" tooltip="ynr3d motion detect pixel base strength"/>
-	  <byte name="ch_nr3d_md_mode (1:0)" addr="(84=81)A0.1:0" mode="RW" default="0x00" tooltip="ynr3d motion detect mode 0: blend pixel base and block base 1: only block base 2: only pixel base 3: maximum of pixel base and block base"/>    
-	  <byte name="ch_nr3d_mr_blend_wgt (23:16)" addr="(84=81)A6.7:0" mode="RW" default="0x80" tooltip="ynr3d pixel base and block base blend weight"/>
-	  <byte name="ch_nr3d_mr_thd_h (15:8)" addr="(84=81)A5.7:0" mode="RW" default="0xFF" tooltip="ynr3d motion high threshold"/>
-	  <byte name="ch_nr3d_mr_thd_l (7:0)" addr="(84=81)A4.7:0" mode="RW" default="0x10" tooltip="ynr3d motion low threshold"/>		  
-	  <byte name="ch_nr3d_motion_lut_slope_0 (31:24)" addr="(84=81)AB.7:0" mode="RW" default="0x04" tooltip="ynr3d motion lut slope[0]"/>
-	  <byte name="ch_nr3d_motion_lut_slope_0 (23:16)" addr="(84=81)AA.7:0" mode="RW" default="0x49" tooltip="ynr3d motion lut slope[0]"/>
-	  <byte name="ch_nr3d_motion_lut_thd_o_0 (15:8)" addr="(84=81)A9.7:0" mode="RW" default="0x00" tooltip="ynr3d motion lut output threshold[0]"/>
-	  <byte name="ch_nr3d_motion_lut_thd_i_0 (7:0)" addr="(84=81)A8.7:0" mode="RW" default="0x00" tooltip="ynr3d motion lut input threshold[0]"/>	
-	  <byte name="ch_nr3d_motion_lut_slope_1 (31:24)" addr="(84=81)AF.7:0" mode="RW" default="0x0F" tooltip="ynr3d motion lut slope[1]"/>
-	  <byte name="ch_nr3d_motion_lut_slope_1 (23:16)" addr="(84=81)AE.7:0" mode="RW" default="0x00" tooltip="ynr3d motion lut slope[1]"/>
-	  <byte name="ch_nr3d_motion_lut_thd_o_1 (15:8)" addr="(84=81)AD.7:0" mode="RW" default="0x1E" tooltip="ynr3d motion lut output threshold[1]"/>
-	  <byte name="ch_nr3d_motion_lut_thd_i_1 (7:0)" addr="(84=81)AC.7:0" mode="RW" default="0x07" tooltip="ynr3d motion lut input threshold[1]"/>
-	  <byte name="ch_nr3d_motion_lut_slope_2 (31:24)" addr="(84=81)B3.7:0" mode="RW" default="0x0E" tooltip="ynr3d motion lut slope[2]"/>
-	  <byte name="ch_nr3d_motion_lut_slope_2 (23:16)" addr="(84=81)B2.7:0" mode="RW" default="0x00" tooltip="ynr3d motion lut slope[2]"/>
-	  <byte name="ch_nr3d_motion_lut_thd_o_2 (15:8)" addr="(84=81)B1.7:0" mode="RW" default="0x96" tooltip="ynr3d motion lut output threshold[2]"/>
-	  <byte name="ch_nr3d_motion_lut_thd_i_2 (7:0)" addr="(84=81)B0.7:0" mode="RW" default="0x0F" tooltip="ynr3d motion lut input threshold[2]"/>
-	  <byte name="ch_nr3d_motion_lut_slope_3 (31:24)" addr="(84=81)B7.7:0" mode="RW" default="0x03" tooltip="ynr3d motion lut slope[3]"/>
-	  <byte name="ch_nr3d_motion_lut_slope_3 (23:16)" addr="(84=81)B6.7:0" mode="RW" default="0x80" tooltip="ynr3d motion lut slope[3]"/>
-	  <byte name="ch_nr3d_motion_lut_thd_o_3 (15:8)" addr="(84=81)B5.7:0" mode="RW" default="0xDC" tooltip="ynr3d motion lut output threshold[3]"/>
-	  <byte name="ch_nr3d_motion_lut_thd_i_3 (7:0)" addr="(84=81)B4.7:0" mode="RW" default="0x14" tooltip="ynr3d motion lut input threshold[3]"/>
-	  <byte name="ch_nr3d_motion_lut_thd_o_4 (15:8)" addr="(84=81)B9.7:0" mode="RW" default="0xFF" tooltip="ynr3d motion lut output threshold[4]"/>
-	  <byte name="ch_nr3d_motion_lut_thd_i_4 (7:0)" addr="(84=81)B8.7:0" mode="RW" default="0x1E" tooltip="ynr3d motion lut input threshold[4]"/>
+	  <bit name="ch_nr3d_first_frame" addr="(84=81)1D.1" mode="RW" default="0x00" tooltip="set ynr3d first frame"/>
+	  <bit name="ch_nr3d_pix_out_dma_byps" addr="(84=81)1D.0" mode="RW" default="0x00" tooltip="1: bypass ynr3d pixel base output to AXI bus, 0: disable"/>
+	  <byte name="ch_nr3d_debug_mode (7:5)" addr="(84=81)1C.7:5" mode="RW" default="0x0B" tooltip="ynr3d debug mode selection"/>
+	  <bit name="ch_nr3d_debug_en" addr="(84=81)1C.4" mode="RW" default="0x00" tooltip="1: enable ynr3d debug mode, 0: disable"/>
+	  <bit name="ch_nr3d_force_en" addr="(84=81)1C.3" mode="RW" default="0x00" tooltip="1: only use pre frame image to output, 0: use current and pre frame image to output"/>
+	  <bit name="ch_nr3d_blk_uvd_en" addr="(84=81)1C.2" mode="RW" default="0x00" tooltip="1: enable ynr3d block mode uv motion detection, 0: disable"/>
+	  <bit name="ch_nr3d_pix_blk_en" addr="(84=81)1C.1" mode="RW" default="0x01" tooltip="1: enable ynr3d pixel base block mode motion detection, 0: disable"/>
+	  <bit name="ch_nr3d_en" addr="(84=81)1C.0" mode="RW" default="0x01" tooltip="1: enable ynr3d, 0: disable"/>	  
+	  <byte name="ch_nr3d_md_blk_strength (22:16)" addr="(84=81)22.6:0" mode="RW" default="0x60" tooltip="ynr3d motion detect block base strength"/>
+	  <byte name="ch_nr3d_md_pix_strength (12:8)" addr="(84=81)21.4:0" mode="RW" default="0x00" tooltip="ynr3d motion detect pixel base strength"/>
+	  <byte name="ch_nr3d_md_mode (1:0)" addr="(84=81)20.1:0" mode="RW" default="0x00" tooltip="ynr3d motion detect mode 0: blend pixel base and block base 1: only block base 2: only pixel base 3: maximum of pixel base and block base"/>    
+	  <byte name="ch_nr3d_mr_blend_wgt (23:16)" addr="(84=81)26.7:0" mode="RW" default="0x80" tooltip="ynr3d pixel base and block base blend weight"/>
+	  <byte name="ch_nr3d_mr_thd_h (15:8)" addr="(84=81)25.7:0" mode="RW" default="0xFF" tooltip="ynr3d motion high threshold"/>
+	  <byte name="ch_nr3d_mr_thd_l (7:0)" addr="(84=81)24.7:0" mode="RW" default="0x10" tooltip="ynr3d motion low threshold"/>		  
+	  <byte name="ch_nr3d_motion_lut_slope_0 (31:24)" addr="(84=81)2B.7:0" mode="RW" default="0x04" tooltip="ynr3d motion lut slope[0]"/>
+	  <byte name="ch_nr3d_motion_lut_slope_0 (23:16)" addr="(84=81)2A.7:0" mode="RW" default="0x49" tooltip="ynr3d motion lut slope[0]"/>
+	  <byte name="ch_nr3d_motion_lut_thd_o_0 (15:8)" addr="(84=81)29.7:0" mode="RW" default="0x00" tooltip="ynr3d motion lut output threshold[0]"/>
+	  <byte name="ch_nr3d_motion_lut_thd_i_0 (7:0)" addr="(84=81)28.7:0" mode="RW" default="0x00" tooltip="ynr3d motion lut input threshold[0]"/>	
+	  <byte name="ch_nr3d_motion_lut_slope_1 (31:24)" addr="(84=81)2F.7:0" mode="RW" default="0x0F" tooltip="ynr3d motion lut slope[1]"/>
+	  <byte name="ch_nr3d_motion_lut_slope_1 (23:16)" addr="(84=81)2E.7:0" mode="RW" default="0x00" tooltip="ynr3d motion lut slope[1]"/>
+	  <byte name="ch_nr3d_motion_lut_thd_o_1 (15:8)" addr="(84=81)2D.7:0" mode="RW" default="0x1E" tooltip="ynr3d motion lut output threshold[1]"/>
+	  <byte name="ch_nr3d_motion_lut_thd_i_1 (7:0)" addr="(84=81)2C.7:0" mode="RW" default="0x07" tooltip="ynr3d motion lut input threshold[1]"/>
+	  <byte name="ch_nr3d_motion_lut_slope_2 (31:24)" addr="(84=81)33.7:0" mode="RW" default="0x0E" tooltip="ynr3d motion lut slope[2]"/>
+	  <byte name="ch_nr3d_motion_lut_slope_2 (23:16)" addr="(84=81)32.7:0" mode="RW" default="0x00" tooltip="ynr3d motion lut slope[2]"/>
+	  <byte name="ch_nr3d_motion_lut_thd_o_2 (15:8)" addr="(84=81)31.7:0" mode="RW" default="0x96" tooltip="ynr3d motion lut output threshold[2]"/>
+	  <byte name="ch_nr3d_motion_lut_thd_i_2 (7:0)" addr="(84=81)30.7:0" mode="RW" default="0x0F" tooltip="ynr3d motion lut input threshold[2]"/>
+	  <byte name="ch_nr3d_motion_lut_slope_3 (31:24)" addr="(84=81)37.7:0" mode="RW" default="0x03" tooltip="ynr3d motion lut slope[3]"/>
+	  <byte name="ch_nr3d_motion_lut_slope_3 (23:16)" addr="(84=81)36.7:0" mode="RW" default="0x80" tooltip="ynr3d motion lut slope[3]"/>
+	  <byte name="ch_nr3d_motion_lut_thd_o_3 (15:8)" addr="(84=81)35.7:0" mode="RW" default="0xDC" tooltip="ynr3d motion lut output threshold[3]"/>
+	  <byte name="ch_nr3d_motion_lut_thd_i_3 (7:0)" addr="(84=81)34.7:0" mode="RW" default="0x14" tooltip="ynr3d motion lut input threshold[3]"/>
+	  <byte name="ch_nr3d_motion_lut_thd_o_4 (15:8)" addr="(84=81)39.7:0" mode="RW" default="0xFF" tooltip="ynr3d motion lut output threshold[4]"/>
+	  <byte name="ch_nr3d_motion_lut_thd_i_4 (7:0)" addr="(84=81)38.7:0" mode="RW" default="0x1E" tooltip="ynr3d motion lut input threshold[4]"/>
     </device>
 
   </layout>

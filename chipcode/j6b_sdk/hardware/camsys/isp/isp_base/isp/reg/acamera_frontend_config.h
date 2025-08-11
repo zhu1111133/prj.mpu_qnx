@@ -1106,11 +1106,7 @@ static __inline uint8_t acamera_frontend_interrupts_bist_status_read(uint32_t ba
 #define ACAMERA_FRONTEND_INTERRUPTS_FAULT_COLLECTOR_STATUS_REG_ADDR 0xac
 #define ACAMERA_FRONTEND_INTERRUPTS_FAULT_COLLECTOR_STATUS_OFFSET 0x2c
 
-#ifdef ISP_J6
 #define ACAMERA_FRONTEND_INTERRUPTS_FAULT_COLLECTOR_STATUS_FIELD_MASK 0x400
-#else
-#define ACAMERA_FRONTEND_INTERRUPTS_FAULT_COLLECTOR_STATUS_FIELD_MASK 0x8000
-#endif
 
 // args: data (1-bit)
 static __inline void acamera_frontend_interrupts_fault_collector_status_write(uint32_t base, uint8_t data)
@@ -1163,7 +1159,6 @@ static __inline uint8_t acamera_frontend_interrupts_mcfe_processing_queue_status
 #define ACAMERA_FRONTEND_INTERRUPTS_STATS_MASK_REG_ADDR 0xb0
 #define ACAMERA_FRONTEND_INTERRUPTS_STATS_MASK_OFFSET 0x30
 #define ACAMERA_FRONTEND_INTERRUPTS_STATS_MASK_FIELD_MASK 0xfff
-#ifdef ISP_J6
 // args: data (12-bit)--j6
 static __inline void acamera_frontend_interrupts_stats_mask_write(uint32_t base, uint16_t data)
 {
@@ -1191,19 +1186,6 @@ static __inline uint16_t acamera_frontend_interrupts_stats_mask_read(uint32_t ba
 	return (uint16_t)((system_isp_read_32(base + 0xb0) & 0xfff) >> 0);
     }
 }
-#else
-// args: data (17-bit)--j5
-static __inline void acamera_frontend_interrupts_stats_mask_write( uint32_t base, uint32_t data )
-{
-    uint32_t curr = system_isp_read_32( base + 0xb0 );
-    system_isp_write_32( base + 0xb0, ( ( ( uint32_t )( data & 0x1ffff ) ) << 0 ) | ( curr & 0xfffe0000 ) );
-}
-//j5
-static __inline uint32_t acamera_frontend_interrupts_stats_mask_read( uint32_t base )
-{
-    return ( uint32_t )( ( system_isp_read_32( base + 0xb0 ) & 0x1ffff ) >> 0 );
-}
-#endif
 
 // ------------------------------------------------------------------------------ //
 // Register: Stats status
@@ -1219,19 +1201,12 @@ static __inline uint32_t acamera_frontend_interrupts_stats_mask_read( uint32_t b
 #define ACAMERA_FRONTEND_INTERRUPTS_STATS_STATUS_REG_ADDR 0xb4
 #define ACAMERA_FRONTEND_INTERRUPTS_STATS_STATUS_OFFSET 0x34
 #define ACAMERA_FRONTEND_INTERRUPTS_STATS_STATUS_FIELD_MASK 0xfff
-#ifdef ISP_J6
 // retval: 12-bit
 static __inline uint16_t acamera_frontend_interrupts_stats_status_read(uint32_t base)
 {
 	return (uint16_t)((system_isp_read_32(base + 0xb4) & 0xfff) >> 0);
 }
-#else
-// args: data (17-bit)
-static __inline uint32_t acamera_frontend_interrupts_stats_status_read( uint32_t base )
-{
-    return ( uint32_t )( ( system_isp_read_32( base + 0xb4 ) & 0x1ffff ) >> 0 );
-}
-#endif
+
 // ------------------------------------------------------------------------------ //
 // Register: Stats clear
 // ------------------------------------------------------------------------------ //
@@ -1246,7 +1221,6 @@ static __inline uint32_t acamera_frontend_interrupts_stats_status_read( uint32_t
 #define ACAMERA_FRONTEND_INTERRUPTS_STATS_CLEAR_REG_ADDR 0xb8
 #define ACAMERA_FRONTEND_INTERRUPTS_STATS_CLEAR_OFFSET 0x38
 #define ACAMERA_FRONTEND_INTERRUPTS_STATS_CLEAR_FIELD_MASK 0xfff
-#ifdef ISP_J6
 // args: data (12-bit)--j6
 static __inline void acamera_frontend_interrupts_stats_clear_write(uint32_t base, uint16_t data)
 {
@@ -1274,20 +1248,6 @@ static __inline uint16_t acamera_frontend_interrupts_stats_clear_read(uint32_t b
 	return (uint16_t)((system_isp_read_32(base + 0xb8) & 0xfff) >> 0);
     }
 }
-#else
-// args: data (17-bit)--j5
-static __inline void acamera_frontend_interrupts_stats_clear_write( uint32_t base, uint32_t data )
-{
-    uint32_t curr = system_isp_read_32( base + 0xb8 );
-    system_isp_write_32( base + 0xb8, ( ( ( uint32_t )( data & 0x1ffff ) ) << 0 ) | ( curr & 0xfffe0000 ) );
-}
-//j5
-static __inline uint32_t acamera_frontend_interrupts_stats_clear_read( uint32_t base )
-{
-    return ( uint32_t )( ( system_isp_read_32( base + 0xb8 ) & 0x1ffff ) >> 0 );
-}
-#endif
-
 
 // ------------------------------------------------------------------------------ //
 // Register: Stats level0
@@ -1303,7 +1263,6 @@ static __inline uint32_t acamera_frontend_interrupts_stats_clear_read( uint32_t 
 #define ACAMERA_FRONTEND_INTERRUPTS_STATS_LEVEL0_REG_ADDR 0xbc
 #define ACAMERA_FRONTEND_INTERRUPTS_STATS_LEVEL0_OFFSET 0x3c
 #define ACAMERA_FRONTEND_INTERRUPTS_STATS_LEVEL0_FIELD_MASK 0xfff
-#ifdef ISP_J6
 // args: data (12-bit)--j6
 static __inline void acamera_frontend_interrupts_stats_level0_write(uint32_t base, uint16_t data)
 {
@@ -1330,19 +1289,6 @@ static __inline uint16_t acamera_frontend_interrupts_stats_level0_read(uint32_t 
 	return (uint16_t)((system_isp_read_32(base + 0xbc) & 0xfff) >> 0);
     }
 }
-#else
-// args: data (17-bit)--j5
-static __inline void acamera_frontend_interrupts_stats_level0_write( uint32_t base, uint32_t data )
-{
-    uint32_t curr = system_isp_read_32( base + 0xbc );
-    system_isp_write_32( base + 0xbc, ( ( ( uint32_t )( data & 0x1ffff ) ) << 0 ) | ( curr & 0xfffe0000 ) );
-}
-//j5
-static __inline uint32_t acamera_frontend_interrupts_stats_level0_read( uint32_t base )
-{
-    return ( uint32_t )( ( system_isp_read_32( base + 0xbc ) & 0x1ffff ) >> 0 );
-}
-#endif
 
 // ------------------------------------------------------------------------------ //
 // Register: Stats level1
@@ -12565,7 +12511,7 @@ static __inline uint8_t acamera_frontend_mcfe_enable_flow_control_read(uint32_t 
 //
 // ------------------------------------------------------------------------------ //
 
-#define ACAMERA_FRONTEND_MCFE_FIFO1_LOW_WATERMARK_DEFAULT 16
+#define ACAMERA_FRONTEND_MCFE_FIFO1_LOW_WATERMARK_DEFAULT 480
 #define ACAMERA_FRONTEND_MCFE_FIFO1_LOW_WATERMARK_DATASIZE 16
 #define ACAMERA_FRONTEND_MCFE_FIFO1_LOW_WATERMARK_FIELD_OFFSET 0
 #define ACAMERA_FRONTEND_MCFE_FIFO1_LOW_WATERMARK_REG_ADDR 0x404
@@ -12610,7 +12556,7 @@ static __inline uint16_t acamera_frontend_mcfe_fifo1_low_watermark_read(uint32_t
 //
 // ------------------------------------------------------------------------------ //
 
-#define ACAMERA_FRONTEND_MCFE_FIFO1_HIGH_WATERMARK_DEFAULT 2032
+#define ACAMERA_FRONTEND_MCFE_FIFO1_HIGH_WATERMARK_DEFAULT 960
 #define ACAMERA_FRONTEND_MCFE_FIFO1_HIGH_WATERMARK_DATASIZE 16
 #define ACAMERA_FRONTEND_MCFE_FIFO1_HIGH_WATERMARK_FIELD_OFFSET 16
 #define ACAMERA_FRONTEND_MCFE_FIFO1_HIGH_WATERMARK_REG_ADDR 0x404
@@ -12655,7 +12601,7 @@ static __inline uint16_t acamera_frontend_mcfe_fifo1_high_watermark_read(uint32_
 //
 // ------------------------------------------------------------------------------ //
 
-#define ACAMERA_FRONTEND_MCFE_FIFO2_LOW_WATERMARK_DEFAULT 16
+#define ACAMERA_FRONTEND_MCFE_FIFO2_LOW_WATERMARK_DEFAULT 480
 #define ACAMERA_FRONTEND_MCFE_FIFO2_LOW_WATERMARK_DATASIZE 16
 #define ACAMERA_FRONTEND_MCFE_FIFO2_LOW_WATERMARK_FIELD_OFFSET 0
 #define ACAMERA_FRONTEND_MCFE_FIFO2_LOW_WATERMARK_REG_ADDR 0x408
@@ -12700,7 +12646,7 @@ static __inline uint16_t acamera_frontend_mcfe_fifo2_low_watermark_read(uint32_t
 //
 // ------------------------------------------------------------------------------ //
 
-#define ACAMERA_FRONTEND_MCFE_FIFO2_HIGH_WATERMARK_DEFAULT 2032
+#define ACAMERA_FRONTEND_MCFE_FIFO2_HIGH_WATERMARK_DEFAULT 960
 #define ACAMERA_FRONTEND_MCFE_FIFO2_HIGH_WATERMARK_DATASIZE 16
 #define ACAMERA_FRONTEND_MCFE_FIFO2_HIGH_WATERMARK_FIELD_OFFSET 16
 #define ACAMERA_FRONTEND_MCFE_FIFO2_HIGH_WATERMARK_REG_ADDR 0x408
@@ -12745,7 +12691,7 @@ static __inline uint16_t acamera_frontend_mcfe_fifo2_high_watermark_read(uint32_
 //
 // ------------------------------------------------------------------------------ //
 
-#define ACAMERA_FRONTEND_MCFE_FIFO3_LOW_WATERMARK_DEFAULT 16
+#define ACAMERA_FRONTEND_MCFE_FIFO3_LOW_WATERMARK_DEFAULT 480
 #define ACAMERA_FRONTEND_MCFE_FIFO3_LOW_WATERMARK_DATASIZE 16
 #define ACAMERA_FRONTEND_MCFE_FIFO3_LOW_WATERMARK_FIELD_OFFSET 0
 #define ACAMERA_FRONTEND_MCFE_FIFO3_LOW_WATERMARK_REG_ADDR 0x40c
@@ -12790,7 +12736,7 @@ static __inline uint16_t acamera_frontend_mcfe_fifo3_low_watermark_read(uint32_t
 //
 // ------------------------------------------------------------------------------ //
 
-#define ACAMERA_FRONTEND_MCFE_FIFO3_HIGH_WATERMARK_DEFAULT 2032
+#define ACAMERA_FRONTEND_MCFE_FIFO3_HIGH_WATERMARK_DEFAULT 960
 #define ACAMERA_FRONTEND_MCFE_FIFO3_HIGH_WATERMARK_DATASIZE 16
 #define ACAMERA_FRONTEND_MCFE_FIFO3_HIGH_WATERMARK_FIELD_OFFSET 16
 #define ACAMERA_FRONTEND_MCFE_FIFO3_HIGH_WATERMARK_REG_ADDR 0x40c
@@ -12835,7 +12781,7 @@ static __inline uint16_t acamera_frontend_mcfe_fifo3_high_watermark_read(uint32_
 //
 // ------------------------------------------------------------------------------ //
 
-#define ACAMERA_FRONTEND_MCFE_FIFO4_LOW_WATERMARK_DEFAULT 16
+#define ACAMERA_FRONTEND_MCFE_FIFO4_LOW_WATERMARK_DEFAULT 480
 #define ACAMERA_FRONTEND_MCFE_FIFO4_LOW_WATERMARK_DATASIZE 16
 #define ACAMERA_FRONTEND_MCFE_FIFO4_LOW_WATERMARK_FIELD_OFFSET 0
 #define ACAMERA_FRONTEND_MCFE_FIFO4_LOW_WATERMARK_REG_ADDR 0x410
@@ -12880,7 +12826,7 @@ static __inline uint16_t acamera_frontend_mcfe_fifo4_low_watermark_read(uint32_t
 //
 // ------------------------------------------------------------------------------ //
 
-#define ACAMERA_FRONTEND_MCFE_FIFO4_HIGH_WATERMARK_DEFAULT 2032
+#define ACAMERA_FRONTEND_MCFE_FIFO4_HIGH_WATERMARK_DEFAULT 960
 #define ACAMERA_FRONTEND_MCFE_FIFO4_HIGH_WATERMARK_DATASIZE 16
 #define ACAMERA_FRONTEND_MCFE_FIFO4_HIGH_WATERMARK_FIELD_OFFSET 16
 #define ACAMERA_FRONTEND_MCFE_FIFO4_HIGH_WATERMARK_REG_ADDR 0x410

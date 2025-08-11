@@ -15,6 +15,7 @@
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static const struct reg_def_s mipi_phy_wrap_regs[MIPI_PHY_WRAP_REG_CNT] = MIPI_PHY_WRAP_REGS_ARRAYS;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 static const struct reg_field_def_s mipi_phy_wrap_fields[MIPI_PHY_WRAP_REG_FIELD_CNT] = MIPI_PHY_WRAP_FIELDS_ARRAYS;
 /************************************************
  * Utility
@@ -30,8 +31,8 @@ static const struct reg_field_def_s mipi_phy_wrap_fields[MIPI_PHY_WRAP_REG_FIELD
  * return {*}
  */
  //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
- //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
- void mipi_phy_wrap_write_field(void *reg_base, enum mipi_phy_wrap_field_names field, uint32_t field_value)
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+void mipi_phy_wrap_write_field(void *reg_base, enum mipi_phy_wrap_field_name field, uint32_t field_value)
 {
 #ifndef DEBUG_ONLY
 	uint32_t						val = 0;
@@ -89,8 +90,8 @@ uint32_t mipi_phy_wrap_read_field(void *reg_base, enum mipi_phy_wrap_field_name 
  * param {uint32_t} value, register value
  * return {*}
  */
- //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
-void mipi_phy_wrap_write_reg(void *reg_base, enum mipi_phy_wrap_reg_names reg, uint32_t value)
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+void mipi_phy_wrap_write_reg(void *reg_base, enum mipi_phy_wrap_reg_name reg, uint32_t value)
 {
 
 	if (reg_base == NULL) {
@@ -151,6 +152,7 @@ void __iomem *mipi_phy_wrap_get_phy_base(void)
  //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t mipi_phy_wrap_idi_enable(int32_t rx_id, int32_t enable)
 {
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	void __iomem *phy_base = mipi_phy_wrap_get_phy_base;
 	int8_t phy_id = mipi_phy_wrap_id_get((uint32_t)rx_id);
 
@@ -171,6 +173,7 @@ int32_t mipi_phy_wrap_idi_enable(int32_t rx_id, int32_t enable)
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10_3_03
 		mipi_phy_wrap_write_field(mipi_phy_wrap_get_phy_base(),
 			(uint32_t)MIPI_PHY_WRAP_R_RX_IDI_CLOCK_ENABLE_F_REG_MIPI_RX0_IDI_CLK_EN - (uint32_t)phy_id, ENABLE);
+#endif
 	return 0;
 }
 
@@ -178,13 +181,16 @@ int32_t mipi_phy_wrap_idi_enable(int32_t rx_id, int32_t enable)
  * mipi phy wrap id exchange from rx_id:
  * j6e: rx_id 0 1 4 -> phy_id 0 1 2;
  * j6p: rx_id 0 1 2 3 4 5 -> phy_id 0 1 2 3 4 5;
+ * j6b: rx_id 0 4 -> phy_id 0 1;
  */
 int8_t mipi_phy_wrap_id_get(uint32_t rx_id)
 {
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 	int8_t phy_ids[MAX_MIPI_RX] = { 0, 1, -1, -1, 2, -1 };
-#else
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
 	int8_t phy_ids[MAX_MIPI_RX] = { 0, 1, 2, 3, 4, 5 };
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+	int8_t phy_ids[MAX_MIPI_RX] = { 0, -1, -1, -1, 1, -1 };
 #endif
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (rx_id >= ARRAY_SIZE(phy_ids))
@@ -197,14 +203,27 @@ int8_t mipi_phy_wrap_id_get(uint32_t rx_id)
  * mipi phy wrap rx_id exchange from phy id:
  * j6e: rx_id 0 1 4 <- phy_id 0 1 2;
  * j6p: rx_id 0 1 2 3 4 5 <- phy_id 0 1 2 3 4 5;
+ * j6b: rx_id 0 4  <- phy_id 0 1;
  */
 int8_t mipi_phy_wrap_rxid_get(uint8_t phy_id)
 {
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 	int8_t rx_ids[MAX_MIPI_RX] = { 0, 1, 4, -1, -1, -1 };
-#else
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
 	int8_t rx_ids[MAX_MIPI_RX] = { 0, 1, 2, 3, 4, 5 };
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+	int8_t rx_ids[MAX_MIPI_RX] = { 0, 4, -1, -1, -1, -1};
 #endif
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10_4_03
+	if (phy_id <= PARTIAL_GOOD_MAX_MIPI_RX) {
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10_4_03
+			if (((phy_id == PARTIAL_GOOD_MAX_MIPI_RX) && (mipi_partial_good_rx1 == 1u)) || (mipi_partial_good_rx0 == 1u))
+					phy_id = phy_id - 1u;
+	}
+#endif
+
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (phy_id >= ARRAY_SIZE(rx_ids))
 		return (int8_t)-1;

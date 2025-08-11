@@ -9,6 +9,7 @@
 #include "acamera.h"
 #include "ae5bin_statistics.h"
 #include "init.h"
+#include "system_types.h"
 
 /**
  * @NO{S08E01C01U}
@@ -184,7 +185,7 @@ int32_t ae5bin_put_stat(uint32_t hw_id, uint32_t slot_id, void const *ae5bin_buf
 	isp_hw_ctx_t *p_hw_ctx;
 	struct frame_id_desc frameid = { 0 };
 	sensor_private_t *priv;
-	sensor_param_t *cfg;
+	sensor_param_t *cfg = NULL;
 
 	p_isp_ctx = isp_drv_get_ctx(hw_id, slot_id);
 	p_hw_ctx = isp_drv_get_hw_ctx(hw_id);
@@ -202,7 +203,6 @@ int32_t ae5bin_put_stat(uint32_t hw_id, uint32_t slot_id, void const *ae5bin_buf
 		LOG(LOG_ERR, "[hw%d][slot%d]ae5bin_buffer is NULL!\n", hw_id, slot_id);
 		return -HB_VIO_ISP_NULL_POINTER;
 	}
-	cfg = NULL;
 
 	osal_spin_lock(&p_isp_ctx->isp_ae5bin_stat.stat_list_spinlock);
 	isp_stat_node = ae5bin_get_free_node(p_isp_ctx);
@@ -254,7 +254,7 @@ int32_t ae5bin_put_stat(uint32_t hw_id, uint32_t slot_id, void const *ae5bin_buf
 
 	(HB_VOID) ae5bin_put_busy_node(p_isp_ctx, isp_stat_node);
 	osal_spin_unlock(&p_isp_ctx->isp_ae5bin_stat.stat_list_spinlock);
-	osal_wake_up(&p_isp_ctx->isp_ae5bin_stat.stat_wait);
+	osal_wake_up_interruptible(&p_isp_ctx->isp_ae5bin_stat.stat_wait);
 
 	return HB_SUCCESS;
 }

@@ -82,6 +82,7 @@ typedef struct os_dev {
 #ifndef __FILENAME__
 #define __FILENAME__ (&((char *)(__builtin_strrchr(__FILE__, '/')))[1])
 #endif
+
 /**
  * @def mipi_pr
  * mipi print macro: support debug,info,err,...

@@ -1,1 +1,1 @@
-hardware/minsys-qnx/Makefile.all
+build_tools/kbuild_tools/Makefile

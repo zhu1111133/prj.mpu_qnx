@@ -112,6 +112,8 @@
 /* Enable MAC address for PTP Frame Filtering */
 #define PTP_TCR_CSC     BIT(19)
 
+#define PTP_TRIG_SRC_SEL 0x4
+
 /*mac clk*/
 #define CLOCK_125M          125000000
 #define CLOCK_25M           25000000
@@ -211,9 +213,16 @@ struct plat_config_data {
     s32 module_index;
 };
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 struct hsis_xpcs_resource {
 	struct regmap *sys_reg_regmap;
 };
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+struct emac_resource {
+	void __iomem *emac_ioaddr;
+};
+#endif
 
 struct hobot_priv {
 	void __iomem *ioaddr;

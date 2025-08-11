@@ -127,6 +127,22 @@ int mmc_execute_tuning(struct mmc *mmc, uint opcode)
 }
 #endif
 
+#ifdef CONFIG_MMC_SDHCI_HOBOT
+static int dm_mmc_execute_training(struct udevice *dev)
+{
+	struct dm_mmc_ops *ops = mmc_get_ops(dev);
+
+	if (!ops->execute_training)
+		return -ENOSYS;
+	return ops->execute_training(dev);
+}
+
+int mmc_execute_training(struct mmc *mmc)
+{
+	return dm_mmc_execute_training(mmc->dev);
+}
+#endif
+
 #if CONFIG_IS_ENABLED(MMC_HS400_ES_SUPPORT)
 static int dm_mmc_set_enhanced_strobe(struct udevice *dev)
 {

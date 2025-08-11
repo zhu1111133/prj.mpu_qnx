@@ -21,6 +21,8 @@
 #define ARRAY_SIZE(x) (sizeof(x) / sizeof((x)[0]))
 #endif
 
+#define IDLE_FLAGS_REQ_REVERT (0x1U)
+
 typedef struct {
 	char *name;
 	char *node_name;
@@ -31,6 +33,7 @@ typedef struct {
 	uint32_t idle_req_bit;
 	uint32_t idle_status_off;
 	uint32_t idle_status_bit;
+	uint32_t flags;
 	uint8_t repeat_reg;
 	void __iomem *base;
 	struct regmap *map;
@@ -130,6 +133,19 @@ int32_t j6x_reset_assert(struct j6x_reset_data *data, uint32_t id);
 		.idle_req_bit = _idle_req_bit,                                 \
 		.idle_status_off = _idle_status_off,                           \
 		.idle_status_bit = _idle_status_bit,                           \
+	}
+
+/* coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01 */
+#define DECLARE_J6X_TEE_IDLE_FLAGS(_name, _node_name, _regbase, _regsize,            \
+			     _idle_req_off, _idle_req_bit, _idle_status_off,   \
+			     _idle_status_bit, _flags)                                 \
+	{                                                                      \
+		.name = #_name, .node_name = #_node_name, .regbase = _regbase, \
+		.regsize = _regsize, .idle_req_off = _idle_req_off,            \
+		.idle_req_bit = _idle_req_bit,                                 \
+		.idle_status_off = _idle_status_off,                           \
+		.idle_status_bit = _idle_status_bit,                           \
+		.flags = _flags,                                                \
 	}
 
 #endif

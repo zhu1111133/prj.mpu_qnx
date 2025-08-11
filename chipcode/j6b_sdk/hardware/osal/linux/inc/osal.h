@@ -6,11 +6,13 @@
 #include <linux/ioctl.h>
 #include <linux/errno.h>
 #include <asm/io.h>
-#include <linux/debugfs.h>
+#include <linux/device.h>
+#include <linux/platform_device.h>
 #include <linux/seq_file.h>
-#include <linux/proc_fs.h>
-#include <linux/regmap.h>
-#include <linux/miscdevice.h>
+#include <linux/fs.h>
+#include <linux/debugfs.h>
+#include <linux/of.h>
+#include <linux/of_address.h>
 #endif
 
 #include "osal_spinlock.h"

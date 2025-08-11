@@ -316,8 +316,6 @@ RetCode Wave5VpuInit(Uint32 coreIdx, void* firmware, Uint32 size)
 	if (vdi_set_bit_firmware_to_pm(coreIdx, (Uint16 *) firmware) < 0) {
 		return RETCODE_FAILURE;
 	}
-    VLOG(INFO, "%s Write firmware!!!\n", FILE_TAG);
-
     regVal = 0;
     VpuWriteReg(coreIdx, W5_PO_CONF, regVal);
 
@@ -406,7 +404,6 @@ RetCode Wave5VpuInit(Uint32 coreIdx, void* firmware, Uint32 size)
         return RETCODE_FAILURE;
     }
     ret = SetupWave5Properties(coreIdx);
-    VLOG(INFO, "%s Setup wave5 properties.\n", FILE_TAG);
     return ret;
 }
 
@@ -471,11 +468,9 @@ RetCode Wave5VpuBuildUpDecParam(CodecInst* instance, DecOpenParam* param)
     vdi_get_common_memory(instance->coreIdx, &vb);
     pDecInfo->vbTemp.phys_addr = vb.phys_addr + WAVE5_TEMPBUF_OFFSET;
     pDecInfo->vbTemp.size      = WAVE5_TEMPBUF_SIZE;
-
-    if (pDecInfo->vbWork.virt_addr != 0) {
-        vdi_clear_memory(instance->coreIdx, pDecInfo->vbWork.phys_addr, pDecInfo->vbWork.size, 0);
-    }
-
+#ifdef __linux__
+    vdi_clear_memory(instance->coreIdx, pDecInfo->vbWork.phys_addr, pDecInfo->vbWork.size, 0);
+#endif
     VpuWriteReg(instance->coreIdx, W5_ADDR_WORK_BASE, pDecInfo->vbWork.iova);
     VpuWriteReg(instance->coreIdx, W5_WORK_SIZE,      pDecInfo->vbWork.size);
 
@@ -815,14 +810,16 @@ RetCode Wave5VpuDecRegisterFramebuffer(CodecInst* inst, FrameBuffer* fbArr, Tile
     Uint32       stride;
     Uint32       colorFormat  = 0;
     Uint32       outputFormat = 0;
-    Uint32       axiID;
     Uint32       initPicWidth = 0, initPicHeight = 0;
     Uint32       pixelOrder=1;
     Uint32       bwbFlag = (mapType == LINEAR_FRAME_MAP) ? 1 : 0;
-
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+    BOOL   lowLightEnhance = pDecInfo->openParam.lowLightEnhance;
+#else
+    Uint32 axiID   = pDecInfo->openParam.virtAxiID;
+#endif
 
     coreIdx        = inst->coreIdx;
-    axiID          = pDecInfo->openParam.virtAxiID;
     cbcrInterleave = pDecInfo->openParam.cbcrInterleave;
     nv21           = pDecInfo->openParam.nv21;
     mvColSize      = fbcYTblSize = fbcCTblSize = 0;
@@ -1012,7 +1009,17 @@ RetCode Wave5VpuDecRegisterFramebuffer(CodecInst* inst, FrameBuffer* fbArr, Tile
         outputFormat |= (cbcrInterleave << 0);
     }
 
-
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+    regVal =
+        (bwbFlag      << 28) |
+        (lowLightEnhance        << 24) |
+        (pixelOrder   << 23) | /* PIXEL ORDER in 128bit. first pixel in low address */
+        (yuvFormat    << 20) |
+        (colorFormat  << 19) |
+        (nv21         << 17) |
+        (outputFormat << 16) |
+        (stride);
+#else
     regVal =
         (bwbFlag      << 28) |
         (axiID        << 24) |
@@ -1022,6 +1029,7 @@ RetCode Wave5VpuDecRegisterFramebuffer(CodecInst* inst, FrameBuffer* fbArr, Tile
         (nv21         << 17) |
         (outputFormat << 16) |
         (stride);
+#endif
 
     VpuWriteReg(coreIdx, W5_COMMON_PIC_INFO, regVal); //// 0x008012c0
 
@@ -2554,10 +2562,9 @@ RetCode Wave5VpuBuildUpEncParam(CodecInst* instance, EncOpenParam* param)
         pEncInfo->vbWork.virt_addr  = 0;
         return RETCODE_INSUFFICIENT_RESOURCE;
     }
-
-    if (pEncInfo->vbWork.virt_addr != 0) {
-        vdi_clear_memory(instance->coreIdx, pEncInfo->vbWork.phys_addr, pEncInfo->vbWork.size, 0);
-    }
+#ifdef __linux__
+    vdi_clear_memory(instance->coreIdx, pEncInfo->vbWork.phys_addr, pEncInfo->vbWork.size, 0);
+#endif
 
     VpuWriteReg(instance->coreIdx, W5_ADDR_WORK_BASE, pEncInfo->vbWork.iova);
     VpuWriteReg(instance->coreIdx, W5_WORK_SIZE,      pEncInfo->vbWork.size);
@@ -3462,7 +3469,6 @@ RetCode Wave5VpuEncRegisterFramebuffer(CodecInst* inst, FrameBuffer* fbArr, Tile
 
     VpuWriteReg(coreIdx, W5_COMMON_PIC_INFO, regVal);
 
-
     remain = count;
     q      = (remain+7)/8;
     idx    = 0;
@@ -3675,6 +3681,9 @@ RetCode Wave5VpuEncode(CodecInst* instance, EncParam* option)
     VpuWriteReg(coreIdx, W5_CMD_ENC_PIC_SRC_FORMAT, (srcFrameFormat<<0)  |
                                                     (formatNo<<3)        |
                                                     (justified<<5)       |
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+                                                    (pOpenParam->lowLightEnhance<<10) |
+#endif
                                                     (bsEndian<<6));
 
     VpuWriteReg(coreIdx, W5_CMD_ENC_PIC_CUSTOM_MAP_OPTION_ADDR, option->customMapOpt.addrCustomMap);
@@ -3839,7 +3848,11 @@ RetCode Wave5VpuEncGetResult(CodecInst* instance, EncOutputInfo* result)
         if (result->errorReason == WAVE5_SYSERR_VLC_BUF_FULL) {
             return RETCODE_VLC_BUF_FULL;
         }
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+        ret = RETCODE_FAILURE;
+#else
         return RETCODE_FAILURE;
+#endif
     } else {
         result->warnInfo = VpuReadReg(instance->coreIdx, W5_RET_ENC_WARN_INFO);
     }
@@ -3875,9 +3888,20 @@ RetCode Wave5VpuEncGetResult(CodecInst* instance, EncOutputInfo* result)
     result->releaseSrcFlag  = VpuReadReg(coreIdx, W5_RET_ENC_SRC_BUF_FLAG);
     pEncInfo->streamWrPtr   = VpuReadReg(coreIdx, pEncInfo->streamWrPtrRegAddr);
     pEncInfo->streamRdPtr   = VpuReadReg(coreIdx, pEncInfo->streamRdPtrRegAddr);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+    if (result->errorReason == WAVE5_SYSERR_WATCHDOG_TIMEOUT) {
+        pEncInfo->streamWrPtr = pEncInfo->streamRdPtr;  // set read bytes = 0.
+    }
+#endif
 
     result->picDistortionLow    = VpuReadReg(coreIdx, W5_RET_ENC_PIC_DIST_LOW);
     result->picDistortionHigh   = VpuReadReg(coreIdx, W5_RET_ENC_PIC_DIST_HIGH);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+    result->picDistortionULow   = VpuReadReg(coreIdx, W5_RET_ENC_PIC_DIST_U_LOW);
+    result->picDistortionUHigh  = VpuReadReg(coreIdx, W5_RET_ENC_PIC_DIST_U_HIGH);
+    result->picDistortionVLow   = VpuReadReg(coreIdx, W5_RET_ENC_PIC_DIST_V_LOW);
+    result->picDistortionVHigh  = VpuReadReg(coreIdx, W5_RET_ENC_PIC_DIST_V_HIGH);
+#endif
 
     result->bitstreamBuffer = VpuReadReg(coreIdx, pEncInfo->streamRdPtrRegAddr);
     result->rdPtr = pEncInfo->streamRdPtr;

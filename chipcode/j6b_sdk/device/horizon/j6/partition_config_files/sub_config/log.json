@@ -5,6 +5,7 @@
 		"medium": "emmc",
 		"ota_is_update": false,
 		"part_type": "PERMANENT",
-		"size": "4096m"
+		"no_img": true,
+		"size": "512m"
 	}
 }

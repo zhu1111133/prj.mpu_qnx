@@ -10,7 +10,7 @@
  *             Copyright 2019 Horizon Robotics, Inc.
  *                     All rights reserved.
  ***************************************************************************/
- #if defined(__linux__)
+#ifdef __linux__
 #include <asm/cacheflush.h>
 #endif
 #include "osal.h"
@@ -62,6 +62,34 @@ struct ion_client *vio_get_ion_client(u32 dev_num)
 EXPORT_SYMBOL(vio_get_ion_client);
 #endif
 
+#ifdef ENABLE_QNX_SMMU
+#define J6E_CIM0_BASE            0x37430000
+#define J6E_CIM1_BASE            0x37630000
+#define J6E_CIM4_BASE            0x37C30000
+#define J6E_CIM_SIZE			 0x10000
+
+#define J6E_ISP0_BASE			0x37440000
+#define J6E_ISP1_BASE			0x37640000
+#define J6E_ISP_SIZE			0x20000
+
+#define J6E_PYM0_BASE			0x37470000
+#define J6E_PYM1_BASE			0x37670000
+#define J6E_PYM2_BASE			0x37C90000
+#define J6E_PYM_SIZE			0x10000
+
+#define J6E_YNR_BASE			0x37660000
+#define J6E_YNR_SIZE			0x10000
+
+#define J6E_STITCH_BASE			0x37c50000
+#define J6E_STITCH_SIZE			0x10000
+
+#define J6E_GDC_BASE			0x37C80000
+#define J6E_GDC_SIZE			0x10000
+
+#define J6E_IDU0_BASE			0X37e70000
+#define J6E_IDU1_BASE			0X37e80000
+#define J6E_IDU_BASE			0x10000
+
 /**
  * @NO{S09E05C01}
  * @ASIL{B}
@@ -82,31 +110,29 @@ s32 vio_ion_create(void)
 {
 	s32 ret = 0;
 	struct ion_device *hb_ion_dev = NULL;
-#ifdef ENABLE_QNX_SMMU
 	static u64 vio_smmu_client_dev_info[][2] = {
-	{J6E_CIM0_BASE, J6E_CIM_SIZE},
-	{J6E_CIM1_BASE, J6E_CIM_SIZE},
-	{J6E_CIM4_BASE, J6E_CIM_SIZE},
-	{J6E_ISP0_BASE, J6E_ISP_SIZE},
-	{J6E_ISP1_BASE, J6E_ISP_SIZE},
-	{J6E_PYM0_BASE, J6E_PYM_SIZE},
-	{J6E_PYM1_BASE, J6E_PYM_SIZE},
-	{J6E_PYM2_BASE, J6E_PYM_SIZE},
-	{J6E_YNR_BASE, J6E_YNR_SIZE},
-	{J6E_STITCH_BASE, J6E_STITCH_SIZE},
-	{J6E_GDC_BASE, J6E_GDC_SIZE},
-	{J6E_IDU0_BASE, J6E_IDU_BASE},
-	{J6E_IDU1_BASE, J6E_IDU_BASE},
-};
+		{J6E_CIM0_BASE, J6E_CIM_SIZE},
+		{J6E_CIM1_BASE, J6E_CIM_SIZE},
+		{J6E_CIM4_BASE, J6E_CIM_SIZE},
+		{J6E_ISP0_BASE, J6E_ISP_SIZE},
+		{J6E_ISP1_BASE, J6E_ISP_SIZE},
+		{J6E_PYM0_BASE, J6E_PYM_SIZE},
+		{J6E_PYM1_BASE, J6E_PYM_SIZE},
+		{J6E_PYM2_BASE, J6E_PYM_SIZE},
+		{J6E_YNR_BASE, J6E_YNR_SIZE},
+		{J6E_STITCH_BASE, J6E_STITCH_SIZE},
+		{J6E_GDC_BASE, J6E_GDC_SIZE},
+		{J6E_IDU0_BASE, J6E_IDU_BASE},
+		{J6E_IDU1_BASE, J6E_IDU_BASE},
+	};
 	static struct smmu_client *g_smmu_client;
-#endif
 
 	hb_ion_dev = hobot_ion_get_ion_device();
 	if (hb_ion_dev == NULL) {
 		vio_err("%s: hb_ion_dev is null.\n", __func__);
 		return -EFAULT;
 	}
-#ifdef ENABLE_QNX_SMMU
+
 	size_t smmu_size = sizeof(vio_smmu_client_dev_info) / sizeof(vio_smmu_client_dev_info[0]);
 	g_smmu_client = smmu_client_create(vio_smmu_client_dev_info, \
 		(u32)smmu_size, HOBOT_SMMU_STATIC_MAPPING);
@@ -151,21 +177,49 @@ s32 vio_ion_create(void)
 		}
 		g_iclient->smmu = g_smmu_client;
 	}
-#else
-	if (g_iclient == NULL) {
-		g_iclient = ion_client_create(hb_ion_dev, "vio_driver_ion");
-		if (IS_ERR((void *)g_iclient)) {
-			vio_err("%s: ion client create failed.\n", __func__);
-			osal_free(hb_ion_dev);
-			return -EFAULT;
-		}
-	}
-#endif
 	osal_free(hb_ion_dev);
 
 	return ret;
 }
+#else
+/**
+ * @NO{S09E05C01}
+ * @ASIL{B}
+ * @brief Create ion client in probe;
+ * @retval "= 0": success
+ * @retval "< 0": failure
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+s32 vio_ion_create(void)
+{
+	s32 ret = 0;
+	struct ion_device *hb_ion_dev = NULL;
 
+	hb_ion_dev = hobot_ion_get_ion_device();
+	if (hb_ion_dev == NULL) {
+		vio_err("%s: hb_ion_dev is null.\n", __func__);
+		return -EFAULT;
+	}
+
+	if (g_iclient == NULL) {
+		g_iclient = ion_client_create(hb_ion_dev, "vio_driver_ion");
+		if (IS_ERR((void *)g_iclient)) {
+			vio_err("%s: ion client create failed.\n", __func__);
+			ret = -EFAULT;
+		}
+	}
+
+	return ret;
+}
+#endif
 /**
  * @NO{S09E05C01}
  * @ASIL{B}
@@ -398,7 +452,12 @@ s32 vio_ion_alloc(struct vio_buffer *vbuf)
 		m_ionFlags = (m_ionFlags & (~(VIO_ION_MEM_TYPE_MASK << VIO_ION_MEM_TYPE_BIT_SHIFT)))
 						| (vgroup_info->vbuf_type_mask << VIO_ION_MEM_TYPE_BIT_SHIFT);
 
+#ifdef __QNX__
 	m_ionHeapMask = ION_HEAP_CMA_RESERVED_MASK;
+#else
+	m_ionHeapMask = ION_HEAP_TYPE_CMA_RESERVED_MASK;
+#endif
+
 	if (vbuf->ion_cached == 1u)
 		m_ionFlags |= (u32)ION_FLAG_CACHED | (u32)ION_FLAG_CACHED_NEEDS_SYNC;
 

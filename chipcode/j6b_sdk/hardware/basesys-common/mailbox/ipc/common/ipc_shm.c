@@ -13,7 +13,7 @@
 #include "ipc_os.h"
 #include "ipc_shm.h"
 #include "hb_ipc_interface.h"
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 #include "osal.h"
 #elif defined(IPC_XOS)
 #include "osal_alloc.h"
@@ -22,7 +22,7 @@
 #include "osal_lantin.h"
 #endif
 
-#if defined(IPC_QNX)
+#ifdef __QNX__
 #define IPC_SHM_INS_MUTEX
 #define IPC_SHM_CHN_MUTEX
 #endif
@@ -91,7 +91,7 @@ struct ipc_shm_channel {
 	uint8_t *userdata;/**< optional receive callback argument*/
 #ifdef IPC_SHM_CHN_MUTEX
 	osal_mutex_t chn_send_mutex;/**< channel send mutex*/
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 	osal_spinlock_t chn_send_spinlock;/**< channel send spinlock*/
 	osal_spinlock_t chn_release_spinlock;/**< channel release spinlock*/
 	osal_spinlock_t chn_acquire_spinlock;/**< channel acquire spinlock*/
@@ -129,17 +129,13 @@ struct ipc_shm_priv {
  	struct ipc_shm_channel channels[MAX_NUM_CHAN_PER_INSTANCE];/**< ipc channels private data*/
  	struct ipc_shm_global *global;/**< local global data shared with remote*/
 #ifdef IPC_SHM_INS_MUTEX
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 	osal_spinlock_t ins_shm_spinlock;/**< instance shm spinlock*/
 #endif
 	osal_mutex_t ins_shm_mutex;/**< instance shm mutex*/
 #endif
 };
-
-/**
- * @global_var IPC shared memory private data
- * @NO{S17E09C06}
- */
+/* ipc shm private data */
 static struct ipc_shm_priv g_ipc_shm_priv_data[INS_ENABLE_NUM];
 
 void ipc_shm_mutex_init(void)
@@ -147,7 +143,7 @@ void ipc_shm_mutex_init(void)
 	for (int32_t i = 0; i < INS_ENABLE_NUM; i++) {
 		for (int32_t j = 0; j < MAX_NUM_CHAN_PER_INSTANCE; j++) {
 #ifdef IPC_SHM_CHN_MUTEX
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 			osal_spin_init(&g_ipc_shm_priv_data[i].channels[j].chn_send_spinlock);
 			osal_spin_init(&g_ipc_shm_priv_data[i].channels[j].chn_release_spinlock);
 			osal_spin_init(&g_ipc_shm_priv_data[i].channels[j].chn_acquire_spinlock);
@@ -159,7 +155,7 @@ void ipc_shm_mutex_init(void)
 #endif
 		}
 #ifdef IPC_SHM_CHN_MUTEX
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 	osal_spin_init(&g_ipc_shm_priv_data[i].ins_shm_spinlock);
 #endif
 	osal_mutex_init(&g_ipc_shm_priv_data[i].ins_shm_mutex);
@@ -183,19 +179,19 @@ static inline struct ipc_shm_channel *get_channel(int32_t instance,
 
 static inline void lock_chn_send(struct ipc_shm_channel *chan)
 {
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 	uint32_t sync_flag;
 	uint32_t spin_flag;
 #endif
 #ifdef IPC_SHM_CHN_MUTEX
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 	osal_spin_lock(&chan->chn_send_spinlock);
 #else
 	osal_mutex_lock(&chan->chn_send_mutex);
 #endif
 #endif
 
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 	sync_flag = (uint32_t)chan->trans_flags & (uint32_t)SYNC_TRANS;
 	spin_flag = (uint32_t)chan->trans_flags & (uint32_t)SPIN_WAIT;
 	if (sync_flag > 0U && spin_flag == 0U) {
@@ -209,11 +205,11 @@ static inline void lock_chn_send(struct ipc_shm_channel *chan)
 
 static inline void unlock_chn_send(struct ipc_shm_channel *chan)
 {
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 	uint32_t sync_flag;
 	uint32_t spin_flag;
 #endif
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 	sync_flag = (uint32_t)chan->trans_flags & (uint32_t)SYNC_TRANS;
 	spin_flag = (uint32_t)chan->trans_flags & (uint32_t)SPIN_WAIT;
 	if (sync_flag > 0U && spin_flag == 0U) {
@@ -235,7 +231,7 @@ static inline void unlock_chn_send(struct ipc_shm_channel *chan)
 static inline void lock_chn_acquire(struct ipc_shm_channel *chan)
 {
 #ifdef IPC_SHM_CHN_MUTEX
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 	osal_spin_lock(&chan->chn_acquire_spinlock);
 #else
 	osal_mutex_lock(&chan->chn_acquire_mutex);
@@ -246,7 +242,7 @@ static inline void lock_chn_acquire(struct ipc_shm_channel *chan)
 static inline void unlock_chn_acquire(struct ipc_shm_channel *chan)
 {
 #ifdef IPC_SHM_CHN_MUTEX
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 	osal_spin_unlock(&chan->chn_acquire_spinlock);
 #else
 	osal_mutex_unlock(&chan->chn_acquire_mutex);
@@ -257,7 +253,7 @@ static inline void unlock_chn_acquire(struct ipc_shm_channel *chan)
 static inline void lock_chn_release(struct ipc_shm_channel *chan)
 {
 #ifdef IPC_SHM_CHN_MUTEX
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 	osal_spin_lock(&chan->chn_release_spinlock);
 #else
 	osal_mutex_lock(&chan->chn_release_mutex);
@@ -268,7 +264,7 @@ static inline void lock_chn_release(struct ipc_shm_channel *chan)
 static inline void unlock_chn_release(struct ipc_shm_channel *chan)
 {
 #ifdef IPC_SHM_CHN_MUTEX
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 	osal_spin_unlock(&chan->chn_release_spinlock);
 #else
 	osal_mutex_unlock(&chan->chn_release_mutex);
@@ -279,7 +275,7 @@ static inline void unlock_chn_release(struct ipc_shm_channel *chan)
 static inline void lock_ins_shm(struct ipc_shm_priv *priv_data)
 {
 #ifdef IPC_SHM_INS_MUTEX
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 	osal_spin_lock(&priv_data->ins_shm_spinlock);
 #else
 	osal_mutex_lock(&priv_data->ins_shm_mutex);
@@ -290,7 +286,7 @@ static inline void lock_ins_shm(struct ipc_shm_priv *priv_data)
 static inline void unlock_ins_shm(struct ipc_shm_priv *priv_data)
 {
 #ifdef IPC_SHM_INS_MUTEX
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 	osal_spin_unlock(&priv_data->ins_shm_spinlock);
 #else
 	osal_mutex_unlock(&priv_data->ins_shm_mutex);
@@ -311,13 +307,6 @@ static inline int32_t ins_cnt_test_and_inc(struct ipc_shm_priv *priv_data)
 	priv_data->ins_used_cnt++;
 	unlock_ins_shm(priv_data);
 	return 0;
-}
-
-static inline void ins_cnt_dec(struct ipc_shm_priv *priv_data)
-{
-	lock_ins_shm(priv_data);
-	priv_data->ins_used_cnt--;
-	unlock_ins_shm(priv_data);
 }
 
 static inline void ins_cnt_dec_and_test(struct ipc_shm_priv *priv_data, int32_t instance)
@@ -411,7 +400,7 @@ static int32_t ipc_shm_rx(int32_t instance, int32_t budget)
 
 	return work;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t ipc_buf_pool_match(struct ipc_shm_pool *pool, int32_t pool_id)
 {
 	int32_t err = 0;
@@ -474,10 +463,13 @@ static int32_t ipc_buf_pool_match(struct ipc_shm_pool *pool, int32_t pool_id)
 
 /*resume instance element, used in linux kernel acore & mcu resume only*/
 #if defined (IPC_LINUX_KERNEL)
+static void ipc_buf_chan_match( struct ipc_ring *push_ring,
+			struct ipc_ring *pop_ring, uint16_t elem_num);
 int32_t ipc_shm_resume_element(int32_t instance)
 {
 	struct ipc_shm_channel *chan = NULL;
 	int32_t err = 0;
+	struct ipc_queue *bd_queue;
 
 	if ((instance >= INS_ENABLE_NUM) || (instance < 0)) {
 		ipc_err("instance %d is invalid, out of [%d, %d]\n",
@@ -486,6 +478,8 @@ int32_t ipc_shm_resume_element(int32_t instance)
 	}
 	for (int32_t ch = 0; ch < g_ipc_shm_priv_data[instance].num_chans; ch++) {
 		chan = get_channel_priv(instance, ch);
+		bd_queue = &chan->bd_queue;
+		ipc_buf_chan_match(bd_queue->push_ring, bd_queue->pop_ring, bd_queue->elem_num);
 		for (int32_t pl = 0; pl < chan->num_pools; pl++) {
 			err = ipc_buf_pool_match(&chan->pools[pl], pl);
 			if (err < 0) {
@@ -690,6 +684,7 @@ static void ipc_buf_chan_match( struct ipc_ring *push_ring,
  * @design
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 static int32_t ipc_shm_channel_init(int32_t instance, int32_t chan_id,
 		uint64_t local_shm, uint64_t remote_shm,
 		uint64_t data_local_shm, uint64_t data_remote_shm,
@@ -856,7 +851,7 @@ static int32_t init_instance_shm(int32_t instance,
 	size_t chan_offset;
 	int32_t err, i;
 #ifdef IPC_SHM_INS_MUTEX
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 	osal_spinlock_t *ins_shm_spinlock;
 #endif
 	osal_mutex_t *ins_shm_mutex;
@@ -879,7 +874,7 @@ static int32_t init_instance_shm(int32_t instance,
 #ifdef IPC_SHM_INS_MUTEX
 	ins_shm_mutex = &g_ipc_shm_priv_data[instance].ins_shm_mutex;
 	osal_mutex_lock(ins_shm_mutex);
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 	ins_shm_spinlock = &g_ipc_shm_priv_data[instance].ins_shm_spinlock;
 	osal_spin_lock(ins_shm_spinlock);
 #endif
@@ -887,7 +882,7 @@ static int32_t init_instance_shm(int32_t instance,
 	if (g_ipc_shm_priv_data[instance].ins_used_cnt > 0) {
 		ipc_err("ipc shm instance:%d have initialized!\n", instance);
 #ifdef IPC_SHM_INS_MUTEX
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 		osal_spin_unlock(ins_shm_spinlock);
 #endif
 		osal_mutex_unlock(ins_shm_mutex);
@@ -895,7 +890,7 @@ static int32_t init_instance_shm(int32_t instance,
 		return -EBUSY;
 	}
 #ifdef IPC_SHM_INS_MUTEX
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 	osal_spin_unlock(ins_shm_spinlock);
 #endif
 #endif
@@ -1075,12 +1070,16 @@ int32_t ipc_shm_init_instance(int32_t instance,
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t ipc_shm_free_instance(int32_t instance)
 {
+#if defined (IPC_LINUX_KERNEL)
+	uint32_t ins_irq;
+#endif
 
 #ifdef IPC_SHM_INS_MUTEX
 	osal_mutex_lock(&g_ipc_shm_priv_data[instance].ins_shm_mutex);
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 	osal_spin_lock(&g_ipc_shm_priv_data[instance].ins_shm_spinlock);
 #endif
 #endif
@@ -1089,7 +1088,7 @@ int32_t ipc_shm_free_instance(int32_t instance)
 		ipc_err("instance%d shm have been freed, the ins_used_cnt is %d\n",
 			instance, g_ipc_shm_priv_data[instance].ins_used_cnt);
 #ifdef IPC_SHM_INS_MUTEX
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 		osal_spin_unlock(&g_ipc_shm_priv_data[instance].ins_shm_spinlock);
 #endif
 		osal_mutex_unlock(&g_ipc_shm_priv_data[instance].ins_shm_mutex);
@@ -1097,7 +1096,7 @@ int32_t ipc_shm_free_instance(int32_t instance)
 		return -EINVAL;
 	} else {
 #ifdef IPC_SHM_INS_MUTEX
-#if defined (IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 		osal_spin_unlock(&g_ipc_shm_priv_data[instance].ins_shm_spinlock);
 #endif
 #endif
@@ -1111,6 +1110,10 @@ int32_t ipc_shm_free_instance(int32_t instance)
 			osal_dma_cache_clean((const void *)&g_ipc_shm_priv_data[instance].global->state,
 				sizeof(g_ipc_shm_priv_data[instance].global->state));
 #endif
+#if defined (IPC_LINUX_KERNEL)
+			ins_irq = ipc_os_get_ins_irq(instance);
+			disable_irq(ins_irq);
+#endif
 			g_ipc_shm_priv_data[instance].ins_used_cnt--;
 			if (g_ipc_shm_priv_data[instance].ins_used_cnt == 0) {
 				g_ipc_shm_priv_data[instance].global = NULL;
@@ -1119,6 +1122,9 @@ int32_t ipc_shm_free_instance(int32_t instance)
 				ipc_info("instance%d shm still used, the ins_used_cnt is %d\n",
 					instance, g_ipc_shm_priv_data[instance].ins_used_cnt);
 			}
+#if defined (IPC_LINUX_KERNEL)
+			enable_irq(ins_irq);
+#endif
 		}
 	}
 
@@ -1223,7 +1229,7 @@ void *ipc_shm_acquire_buf(int32_t instance, int32_t chan_id, size_t size)
 	return (void *)buf_addr;
 
 err1:
-	ins_cnt_dec(priv_data);
+	ins_cnt_dec_and_test(priv_data, instance);
 err:
 	return NULL;
 }
@@ -1349,7 +1355,7 @@ int32_t ipc_shm_release_buf(int32_t instance, int32_t chan_id, const void *buf)
 err2:
 	unlock_chn_release(chan);
 err1:
-	ins_cnt_dec(priv_data);
+	ins_cnt_dec_and_test(priv_data, instance);
 err:
 	return ret;
 }
@@ -1409,7 +1415,7 @@ int32_t ipc_shm_tx(int32_t instance, int32_t chan_id, void *buf, size_t size)
 	}
 
 	if ((buf == NULL) || (size == 0u)) {
-		ipc_err("instance %d buf is null or  size[%ld] is 0\n", instance, (uint64_t)size);
+		ipc_err("instance %d buf is null or  size[%lld] is 0\n", instance, (uint64_t)size);
 		ret = -EINVAL;
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err1;
@@ -1457,7 +1463,7 @@ int32_t ipc_shm_tx(int32_t instance, int32_t chan_id, void *buf, size_t size)
 err2:
 	unlock_chn_send(chan);
 err1:
-	ins_cnt_dec(priv_data);
+	ins_cnt_dec_and_test(priv_data, instance);
 err:
 	return ret;
 }
@@ -1496,7 +1502,7 @@ int32_t ipc_shm_is_remote_ready(int32_t instance)
 
 	if (remote_global->state != IPC_SHM_STATE_READY) {
 		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
-		ipc_err("instance %d no ready, shmem:0x%p\n", instance, remote_global);
+		ipc_dbg("instance %d no ready\n", instance);
 		unlock_ins_shm(priv_data);
 		return -EAGAIN;
 	}

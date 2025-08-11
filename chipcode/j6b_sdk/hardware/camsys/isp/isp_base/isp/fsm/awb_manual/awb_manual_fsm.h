@@ -100,12 +100,14 @@ struct _AWB_fsm_t {
 	uint32_t switch_light_source_detect_frames_quantity;
 	uint32_t switch_light_source_change_frames_quantity;
 	uint32_t awb_ctrl_flag;
-	uint32_t awb_reserved[8];
 	uint32_t light_source_threshold[2];
 	uint32_t low_light_ccm_valid;
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	uint32_t ir_ratio_in_id;
 	uint32_t ir_ratio_out_id;
 	uint32_t ir_ratio_sw_flag;
+	uint32_t ir_ratio_ctrl;
+#endif
 	struct vio_callback_ops *isp_iq_ops;
 };
 

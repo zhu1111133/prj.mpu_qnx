@@ -48,6 +48,9 @@
 /* Timeout after 30 msecs if NOP OUT hangs without response */
 #define NOP_OUT_TIMEOUT    30 /* msecs */
 
+/* Polling time to wait for fDeviceInit */
+#define FDEVICEINIT_COMPL_TIMEOUT 1500 /* millisecs */
+
 /* Only use one Task Tag for all requests */
 #define TASK_TAG	0
 
@@ -1668,7 +1671,7 @@ static int ufshcd_get_max_pwr_mode(struct ufs_hba *hba)
 	}
 
 	hba->max_pwr_info.is_valid = true;
-	return 0;
+	return ufshcd_ops_get_max_pwr_mode(hba, &hba->max_pwr_info);
 }
 
 static int ufshcd_change_power_mode(struct ufs_hba *hba,
@@ -1762,9 +1765,9 @@ static int ufshcd_verify_dev_init(struct ufs_hba *hba)
  */
 static int ufshcd_complete_dev_init(struct ufs_hba *hba)
 {
-	int i;
-	int err;
+	int err = 0;
 	bool flag_res = 1;
+	unsigned long start = 0;
 
 	err = ufshcd_query_flag_retry(hba, UPIU_QUERY_OPCODE_SET_FLAG,
 				      QUERY_FLAG_IDN_FDEVICEINIT, NULL);
@@ -1775,8 +1778,9 @@ static int ufshcd_complete_dev_init(struct ufs_hba *hba)
 		goto out;
 	}
 
-	/* poll for max. 1000 iterations for fDeviceInit flag to clear */
-	for (i = 0; i < 1000 && !err && flag_res; i++)
+	/* poll for max. FDEVICEINIT_COMPL_TIMEOUT for fDeviceInit flag to clear */
+	start = get_timer(0);
+	while (!err && flag_res && get_timer(start) < FDEVICEINIT_COMPL_TIMEOUT)
 		err = ufshcd_query_flag_retry(hba, UPIU_QUERY_OPCODE_READ_FLAG,
 					      QUERY_FLAG_IDN_FDEVICEINIT,
 					      &flag_res);

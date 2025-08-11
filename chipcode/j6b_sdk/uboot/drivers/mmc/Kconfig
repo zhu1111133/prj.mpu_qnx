@@ -552,6 +552,26 @@ config MMC_SDHCI_HOBOT
 	help
 	  This selects the HOBOT SD/SDIO/eMMC driver.
 
+config MMC_SDHCI_HOBOT_DISABLE_POWERMODE_SET
+	bool "Hobot sdhci disable powermode set"
+	depends on MMC_SDHCI_HOBOT
+
+config MMC_SDHCI_HOBOT_DISABLE_PERI_RST
+	bool "Hobot sdhci disable peripheral reset action"
+	depends on MMC_SDHCI_HOBOT
+
+config MMC_SDHCI_HOBOT_PHY_SUPPORTS
+	bool "Hobot sdhci controller phy support"
+	depends on MMC_SDHCI_HOBOT
+
+config MMC_SDHCI_HOBOT_PHY_RAW_TRAINING
+	bool "Hobot sdhci controller phy raw training support"
+	depends on MMC_SDHCI_HOBOT_PHY_SUPPORTS
+
+config MMC_SDHCI_HOBOT_PHY_FAST_TRAINING
+	bool "Hobot sdhci controller phy fast training support"
+	depends on MMC_SDHCI_HOBOT_PHY_SUPPORTS
+
 config MMC_SDHCI_AM654
 	bool "SDHCI Controller on TI's Am654 devices"
 	depends on ARCH_K3

@@ -5,6 +5,7 @@
 #include <scsi.h>
 #include <mmc.h>
 #include <asm/io.h>
+#include <hobot/hb_reboot_reason_ctrl.h>
 
 #define NOTICE(format, ...) printf("NOTICE: " format, ##__VA_ARGS__)
 #define ERROR(format, ...) printf("ERROR: " format, ##__VA_ARGS__)
@@ -59,23 +60,26 @@ typedef enum {
 #define RESET_REASON_FCHM_HARD      (RESET_REASON_BASE + (uint32_t)0xb)
 #define RESET_REASON_BDISO          (RESET_REASON_BASE + (uint32_t)0xc)
 #define RESET_REASON_OFFSLEEP       (RESET_REASON_BASE + (uint32_t)0xd)
+#define RESET_REASON_MAINREBOOT     (RESET_REASON_BASE + (uint32_t)0xf)
+#define RESET_REASON_INVALIDTEMP    (RESET_REASON_BASE + (uint32_t)0x10)
+#define RESET_REASON_LIGHTSLEEP     (RESET_REASON_BASE + (uint32_t)0x11)
 #define RESET_REASON_POR            (RESET_REASON_BASE + (uint32_t)0xff)
 
-
 static uint32_t ddr_could_reset_micron_pstore_reboot_reason[] = {
+	(RESET_REASON_SRC_SCP | RESET_REASON_MAINREBOOT), 	/* mainreboot */
+	(RESET_REASON_SRC_SCP | RESET_REASON_OFFSLEEP), 	/* offsleep */
 	(RESET_REASON_SRC_HW | RESET_REASON_POR), 		/* poweroff */
 	(RESET_REASON_SRC_HW | RESET_REASON_HWRESET), 		/* hwreset */
 	(RESET_REASON_SRC_MCU | RESET_REASON_REBOOT), 		/* mreboot */
+	(RESET_REASON_SRC_SCP | RESET_REASON_LIGHTSLEEP), 	/* lightsleep */
 	(RESET_REASON_SRC_SCP | RESET_REASON_DEEPSLEEP), 	/* deepsleep */
-	(RESET_REASON_SRC_SCP | RESET_REASON_REBOOT), 		/* sreboot */
-	(RESET_REASON_SRC_SPL | RESET_REASON_PANIC), 		/* spanic */
+	(RESET_REASON_SRC_SCP | RESET_REASON_REBOOT), 		/* scpreboot */
+	(RESET_REASON_SRC_SPL | RESET_REASON_REBOOT), 		/* splreboot */
 	(RESET_REASON_SRC_FIRMWARE | RESET_REASON_REBOOT), 	/* freboot */
 	(RESET_REASON_SRC_OPTEE | RESET_REASON_REBOOT), 	/* oreboot */
 	(RESET_REASON_SRC_UBOOT | RESET_REASON_REBOOT), 	/* ureboot */
 	(RESET_REASON_SRC_UBOOT | RESET_REASON_PANIC), 		/* upanic */
 	(RESET_REASON_SRC_OS | RESET_REASON_REBOOT), 		/* kreboot */
-	(RESET_REASON_SRC_HW | RESET_REASON_POR), 		/* unknown */
-	(RESET_REASON_SRC_SCP | RESET_REASON_OFFSLEEP) 		/* offsleep */
 };
 
 typedef struct {
@@ -95,6 +99,7 @@ static uint32_t ddr_should_maintain_pstore(void)
 	uint32_t reset_reason_src = ResetReasonDetails->ResetRaw;
 	uint32_t reason_raw = reset_reason_src | ResetReason;
 
+
 	if (reason_raw == 0) {
 		return 0;
 	}
@@ -106,6 +111,23 @@ static uint32_t ddr_should_maintain_pstore(void)
 	}
 
 	NOTICE("reason_raw = 0x%x, should maintain pstore\n", reason_raw);
+	return 1;
+}
+
+static uint32_t ddr_should_maintain_ramdump(void)
+{
+#define RESETREASON_SAVE_ADDR (0x232175a0)
+
+	ResetReasonDetailsType *ResetReasonDetails = (ResetReasonDetailsType *)RESETREASON_SAVE_ADDR;
+	uint32_t ResetReason = ResetReasonDetails->ResetReason;
+	uint32_t reset_reason_src = ResetReasonDetails->ResetRaw;
+	uint32_t reason_raw = reset_reason_src | ResetReason;
+
+	if (reason_raw != HB_REBOOT_REASON_KPANIC) {
+		return 0;
+	}
+
+	NOTICE("reason_raw = 0x%x, should maintain ramdump\n", reason_raw);
 	return 1;
 }
 
@@ -126,22 +148,25 @@ static inline int32_t DDR_Init_Parse(hb_module_t** hb_m, struct ddr_init *init, 
 
 static uint32_t DDR_Read_Adc_Code(void)
 {
-//	return 681;
 	uint32_t ddr_code = U32_VAL(ADC_CH2);
 	NOTICE("%s: %u\n", __func__, ddr_code);
 	return ddr_code;
 }
 
-#define DDR_QUICKBOOT_FLS_ADDR     (0x000C0000U) // ddr param a in norflash addr
-#define DDR_PARAM_SRAM_ADDR        (0x08080000U) // ddr param in sram addr size 62k
-#define DDR_QUICKBOOT_LEN                   (0xF800U)     // 62k
-#define FLS_ERASE_PACKET           (0x40000U)    // 256k
-#define AON_SRAM_DDR_RESUME_SIZE   (0x6C00U)     // 27k
-#define AON_SRAM_DDR_RESUME_PARAM     (0x232105E0u)     /* size 0x6C00 */
+#ifdef CONFIG_HOBOT_J6P
+static uint32_t DDR_Read_Sys_Status(void)
+{
+	uint32_t ddr_status = DDRSYS_SYS_EN;
 
-#define AON_APB_SW_REGISTR10 (0x2320004cU)
-#define READY_SHUTDOWN_MAGIC (0xdead5a5aU)
-#define DO_SHUTDOWN_MAGIC (0xdeadbeefU)
+	if (U32_VAL(CHIP_PG_MAP) & BIT(PGMAP_DDR))
+		ddr_status = DDRSYS_SYS_PG; //ddr sys is partial good
+	else
+		ddr_status = DDRSYS_SYS_EN;
+
+	NOTICE("%s: %u\n", __func__, ddr_status);
+	return ddr_status;
+}
+#endif
 
 static int32_t RunImage_Lld_GetDefaultDdrPara(struct ddr_para *DdrParaPtr)
 {
@@ -151,7 +176,11 @@ static int32_t RunImage_Lld_GetDefaultDdrPara(struct ddr_para *DdrParaPtr)
 	}
 
 	DdrParaPtr->para_in.boot_freq = 6400;
+#ifdef CONFIG_HOBOT_J6P
+	DdrParaPtr->para_in.init_sys = DDR_Read_Sys_Status();         /* ddr sys enable, bit effective */
+#else
 	DdrParaPtr->para_in.init_sys = DDRSYS_SYS_EN;         /* ddr sys enable, bit effective */
+#endif
 	DdrParaPtr->para_in.ddr_adc = DDR_Read_Adc_Code();         /* get ddr vol from adc */
 	DdrParaPtr->para_in.inline_ecc = 0;                   /* no use now */
 	DdrParaPtr->para_in.inlv_mode = DDRSYS_INLV_MODE;
@@ -170,11 +199,10 @@ static int32_t RunImage_Lld_GetDefaultDdrPara(struct ddr_para *DdrParaPtr)
 		DdrParaPtr->para_in.misc_flag &= ~BIT(DDR_MAINTAIN_PSTORE_BIT);
 	}
 
-	if (readl(AON_APB_SW_REGISTR10) == READY_SHUTDOWN_MAGIC) {
-		DdrParaPtr->para_in.misc_flag |= BIT(DDR_MARCH_TEST_BIT);
-		printf("let ddr driver do march test\n");
+	if (ddr_should_maintain_ramdump()) {
+		DdrParaPtr->para_in.misc_flag |= BIT(DDR_MAINTAIN_RAMDUMP_BIT);
 	} else {
-		DdrParaPtr->para_in.misc_flag &= ~BIT(DDR_MARCH_TEST_BIT);
+		DdrParaPtr->para_in.misc_flag &= ~BIT(DDR_MAINTAIN_RAMDUMP_BIT);
 	}
 
 	return 0;
@@ -273,9 +301,9 @@ static int32_t hb_blk_quickboot_io(struct blk_desc *block_dev, lbaint_t quickboo
 
 	blk_type = hb_get_blk_type();
 	if (blk_type == 1u)
-		blkcnt = 128; /* for mmc ddr quick boot */
+		blkcnt = MMC_QUICKBOOT_PARA_BLK; /* for mmc ddr quick boot */
 	else
-		blkcnt = 16; /* for scsi ddr quick boot */
+		blkcnt = UFS_QUICKBOOT_PARA_BLK; /* for ufs ddr quick boot */
 
 	if (io == 0) {
 		count = blk_dread(block_dev, quickboot_start_lba, blkcnt, buffer);
@@ -370,34 +398,11 @@ int32_t RunImage_Lld_RunInitDDR(uintptr_t DDR_InitFWAddr)
 
     NOTICE("begin init ddr, freq:%d mode:%d\r\n", para.para_in.boot_freq, para.para_in.inlv_mode);
     ret = init.p_ddr_init(&para);
-
-	if (readl(AON_APB_SW_REGISTR10) == READY_SHUTDOWN_MAGIC) {
-		NOTICE("ready to shutdown\n");
-		if (para.para_out.update_quickboot_para)
-		{
-			// RetVal = DDR_Write_Param_To_Fls();
-			if (0 != DDR_Write_Param_To_Fls(block_dev, quickboot_start_lba, quickboot_status))
-			{
-				ERROR("update ddr para failed\r\n");
-			}
-		}
-		writel(DO_SHUTDOWN_MAGIC, AON_APB_SW_REGISTR10);
-		hb_spl_set_ddr_label(DDR_INIT_SUCCESS);
-		while(1);
-	}
-	if (ret)
-	{
-		ERROR("init ddr failed\r\n");
-		if (para.para_out.update_quickboot_para)
-		{
-			// RetVal = DDR_Write_Param_To_Fls();
-			if (0 != DDR_Write_Param_To_Fls(block_dev, quickboot_start_lba, quickboot_status))
-			{
-				ERROR("update ddr para failed\r\n");
-			}
-		}
+    if (ret)
+    {
+        ERROR("init ddr failed\r\n");
 		hb_spl_set_ddr_label(DDR_INIT_FAILED);
-		return -1;
+        return -1;
 	} else {
 		hb_spl_set_ddr_label(DDR_INIT_SUCCESS);
 	}

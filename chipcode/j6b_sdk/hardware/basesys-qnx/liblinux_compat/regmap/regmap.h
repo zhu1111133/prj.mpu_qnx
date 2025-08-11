@@ -1077,6 +1077,10 @@ static inline struct regmap *regmap_init_mmio(struct device *dev, void *regs, co
 	struct regmap *regmap;
 
 	regmap = regmap_init_mmio_clk(dev, NULL, regs, config);
+	if (regmap == NULL) {
+		return NULL;
+	}
+
 	regmap->ops_type = REGMAP_OPS_TYPE_NATIVE;
 
 	return regmap;

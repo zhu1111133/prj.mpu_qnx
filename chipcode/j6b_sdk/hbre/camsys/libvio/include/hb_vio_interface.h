@@ -770,7 +770,7 @@ int32_t hb_cam_i2c_write_byte(uint32_t port, uint32_t reg_addr, uint8_t value);
  * @brief Not support; 不支持
  *
  * @param[in] uint32_t port: Corresponding to the port set in the configuration file; 和配置文件中设置的port 相对应;range:[0, 23],default:0
- * @param[in] uint32_t subdev: device; 写入的设备;range:[0, 3000000],default:0
+ * @param[in] uint32_t subdev: device; 写入的设备;0 sensor;1 eeprom,default:0
  * @param[in] uint32_t reg_addr:i2c address to access; 表示要写入的寄存器地址
  * @param[in] char *buffer:address to access; 表示写入的值
  * @param[in] uint32_t size:Indicates the value written;表示写入的大小
@@ -795,7 +795,7 @@ int32_t hb_cam_i2c_block_write(uint32_t port, uint32_t subdev, uint32_t reg_addr
  * @brief Not support; 不支持
  *
  * @param[in] uint32_t port: Corresponding to the port set in the configuration file; 和配置文件中设置的port 相对应;range:[0, 23],default:0
- * @param[in] uint32_t subdev: device; 写入的设备;range:[0, 3000000],default:0
+ * @param[in] uint32_t subdev: device; 写入的设备;0 sensor;1 eeprom,default:0
  * @param[in] uint32_t reg_addr:i2c address to access; 表示要写入的寄存器地址
  * @param[in] uint32_t size:Indicates the value written;表示写入的大小
  * @param[out] char *buffer:address to access; 表示读取的值
@@ -1063,6 +1063,57 @@ int32_t hb_vio_start_pipeline(uint32_t pipeline_id);
  * @design
  */
 int32_t hb_vio_stop_pipeline(uint32_t pipeline_id);
+
+/**
+ * @NO{S09E06C01I}
+ * @ASIL{B}
+ * @brief set event callback function;设置事件回调函数
+ *
+ * @param[in] uint32_t pipeline_id:pipeline id ; 软件通道id;range:[0, 23],default:0
+ * @param[in] VIO_MODULE_TYPE_E module_type: 模块类型编号
+ * @param[in] IO_EVENT_TYPE_E event_type：事件类型
+ * @param[in] void (*event_callback)(void* fault_info): callback function handler;回调函数指针
+ * @param[out] None
+ *
+ * @retval zero: Success;成功
+ * @retval less than zero: Fail, return error code;失败,返回错误码;range:[-10000,-1]
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J5/X5/J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hb_vio_set_event_callback(uint32_t pipeline_id, VIO_MODULE_TYPE_E module_type,
+	VIO_EVENT_TYPE_E event_type, void (*event_callback)(void *event_info));
+
+/**
+ * @NO{S09E06C01I}
+ * @ASIL{B}
+ * @brief Get the parameters of the corresponding pipeline through info_type; 通过info_type获取对应pipeline的参数。
+ *
+ * @param[in] uint32_t pipeline_id:pipeline id ; 软件通道id;range:[0, 23],default:0
+ * @param[in] VIO_MODULE_TYPE_E module_type：模块类型编号
+ * @param[in] VIO_INFO_E info_type 信息类型
+ *
+ * @param[out] void *info:Parameters to be obtained; 需要获取的参数。
+ *
+ * @retval E_OK: Success;成功
+ * @retval E_NOT_OK: Fail,return error code;失败,返回错误码;range:[-10000,-1]
+ *
+ * @data_read g_multi_flag:multi process flag;多进程共享处理标志
+ * @data_updated None
+ * @compatibility HW: X3/J3/J5/X5/J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hb_vio_get_info(uint32_t pipeline_id, VIO_MODULE_TYPE_E module_type, VIO_INFO_E info_type, void *info);
 
 /**
  * @NO{S09E06C01I}

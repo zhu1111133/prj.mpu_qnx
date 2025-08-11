@@ -35,3 +35,17 @@ uint32_t __attribute__((weak)) calc_modulation_u32(uint32_t x, const modulation_
 err_exit_flag:
 	return data;
 }
+
+uint64_t calc_saturated_division(uint64_t numerator, uint64_t denominator, uint32_t bit_width, uint32_t is_negative) 
+{
+    if (denominator == 0u || numerator == 0u || bit_width == 0u || bit_width > 63u) {
+	    return 0;
+    }
+    const uint64_t quotient = numerator / denominator;
+    const uint32_t data_bits = bit_width - 1u;
+    const uint64_t max_magnitude = (1ULL << data_bits) - 1u;
+    const uint64_t saturated = (quotient > max_magnitude) ? max_magnitude : quotient;
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS],	## violation reason 10_1_violation
+    const uint64_t sign_bit = (uint64_t)is_negative ? (1ULL << (uint64_t)data_bits) : (uint64_t)0;
+    return (saturated | sign_bit) & ((1ULL << bit_width) - 1u);
+}

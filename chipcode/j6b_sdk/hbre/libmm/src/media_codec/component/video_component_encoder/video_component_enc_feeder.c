@@ -18,6 +18,7 @@ typedef enum {
 
 typedef struct {
 	Int32 instIdx;
+	ComponentImpl *component;
 	EncHandle handle;
 	VideoEncConfig videoEncConfig;
 	EncOpenParam encOpenParam;
@@ -59,14 +60,14 @@ static CNMComponentParamRet VideoEncGetParamYuvFeeder(ComponentImpl * from,
 	ParamEncFrameBuffer *allocFb = NULL;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
 	if (data == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
@@ -84,7 +85,7 @@ static CNMComponentParamRet VideoEncGetParamYuvFeeder(ComponentImpl * from,
 		}
 		break;
 	default:
-		VLOG(INFO, "%s%02d CommandType not support:%d\n", FILE_TAG, ctx->instIdx, commandType);
+		VLOG(INFO, "%s[core%02d]%02d CommandType not support:%d\n", FILE_TAG, com->coreIdx, com->instIdx, commandType);
 		ret = CNM_COMPONENT_PARAM_NOT_FOUND;
 		break;
 	}
@@ -102,16 +103,16 @@ static CNMComponentParamRet VideoEncSetParamYuvFeeder(ComponentImpl * from,
 	CNMComponentParamRet ret = CNM_COMPONENT_PARAM_SUCCESS;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return CNM_COMPONENT_PARAM_NOT_READY;
 	}
 
 	switch (commandType) {
 	case SET_PARAM_RECEIVE_NUMBER_PARAMS:
 		if (data == NULL) {
-			VLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+			VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 			ret = CNM_COMPONENT_PARAM_FAILURE;
 		} else {
 			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -122,8 +123,8 @@ static CNMComponentParamRet VideoEncSetParamYuvFeeder(ComponentImpl * from,
 		}
 		break;
 	default:
-		VLOG(ERR, "%s%2d Unknown SetParameterCMD Type : %d\n", FILE_TAG, commandType,
-			ctx->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Unknown SetParameterCMD Type : %d\n",
+				FILE_TAG, com->coreIdx, com->instIdx, commandType);
 		ret = CNM_COMPONENT_PARAM_NOT_FOUND;
 		break;
 	}
@@ -156,8 +157,8 @@ static BOOL allocateFrameBuffer(ComponentImpl * com)
 		fbHeight = VPU_ALIGN8((Uint32)encOpenParam.picHeight);
 		fbAllocInfo.endian = encOpenParam.sourceEndian;
 	} else {
-		VLOG(ERR, "%s%2d <%s:%d> Unsupported product id %d!",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, ctx->productID);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Unsupported product id %d!",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, ctx->productID);
 		return FALSE;
 	}
 
@@ -182,8 +183,8 @@ static BOOL allocateFrameBuffer(ComponentImpl * com)
 	fbAllocInfo.nv21 = encOpenParam.nv21;
 
 	if (ctx->videoEncConfig.external_framebuffer != FALSE) {
-		VLOG(INFO, "%s%2d Component %s use external input framebuffer.\n",
-			FILE_TAG, ctx->instIdx, com->name);
+		VLOG(INFO, "%s[core%02d]%02d Component %s use external input framebuffer.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		for (i = 0; i < (int32_t)ctx->fbCount.srcFbNum; i++) {
 			osal_memset(&ctx->pFbSrcMem[i], 0x00, sizeof(vpu_buffer_t));
 			ctx->pFbSrc[i].bufY = (~0UL);
@@ -217,7 +218,7 @@ static BOOL allocateFrameBuffer(ComponentImpl * com)
 				_fbSize, ctx->fbCount.srcFbNum, ENC_SRC,
 				ctx->handle->instIndex);
 		if (ret == FALSE) {
-			VLOG(ERR, "%s%02d fail to allocate source buffers.\n", FILE_TAG, ctx->instIdx);
+			VLOG(ERR, "%s[core%02d]%02d fail to allocate source buffers.\n", FILE_TAG, com->coreIdx, com->instIdx);
 			return FALSE;
 		}
 		for (i = 0; i < (int32_t)ctx->fbCount.srcFbNum; i++) {
@@ -275,7 +276,7 @@ static BOOL allocateFrameBuffer(ComponentImpl * com)
 			fbSize, ctx->fbCount.reconFbNum, ENC_FBC,
 			ctx->handle->instIndex);
 	if (ret == FALSE) {
-		VLOG(ERR, "%s%02d fail to allocate recon buffers.\n", FILE_TAG, ctx->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d fail to allocate recon buffers.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		if (ctx->videoEncConfig.external_framebuffer == FALSE) {
 			for (i = 0; i < (int32_t)ctx->fbCount.srcFbNum; i++) {
 				if (ctx->pFbSrcMem[i].size) {
@@ -309,14 +310,14 @@ static BOOL VideoEncPrepareYuvFeeder(ComponentImpl * com, BOOL * done)
 	Uint32 i;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (done == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL done.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL done.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -337,7 +338,7 @@ static BOOL VideoEncPrepareYuvFeeder(ComponentImpl * com, BOOL * done)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	ctx->pFbSrc = (FrameBuffer *) osal_malloc(ctx->fbCount.srcFbNum * sizeof(FrameBuffer));
 	if (ctx->pFbSrc == NULL) {
-		VLOG(ERR, "%s%02d Fail to allocate source FrameBuffer room.\n", FILE_TAG, ctx->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Fail to allocate source FrameBuffer room.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return FALSE;
 	}
 	osal_memset((void *)ctx->pFbSrc, 0x00, ctx->fbCount.srcFbNum * sizeof(FrameBuffer));
@@ -347,13 +348,13 @@ static BOOL VideoEncPrepareYuvFeeder(ComponentImpl * com, BOOL * done)
 	if (ctx->pFbSrcMem == NULL) {
 		osal_free(ctx->pFbSrc);
 		ctx->pFbSrc = NULL;
-		VLOG(ERR, "%s%02d Fail to allocate vpu buffer room.\n", FILE_TAG, ctx->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Fail to allocate vpu buffer room.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return FALSE;
 	}
 	osal_memset((void *)ctx->pFbSrcMem, 0x00, ctx->fbCount.srcFbNum * sizeof(vpu_buffer_t));
 
 	if (FALSE == allocateFrameBuffer(com)) {
-		VLOG(ERR, "%s%02d AllocateFramBuffer() error\n", FILE_TAG, ctx->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d AllocateFramBuffer() error\n", FILE_TAG, com->coreIdx, com->instIdx);
 		osal_free(ctx->pFbSrc);
 		ctx->pFbSrc = NULL;
 		osal_free(ctx->pFbSrcMem);
@@ -392,17 +393,17 @@ static BOOL VideoEncPrepareYuvFeeder(ComponentImpl * com, BOOL * done)
 			ctx->yuvFilePath, ctx->instIdx);
 		ctx->fp = osal_fopen(ctx->yuvFileName, "wb");
 		if (ctx->fp == NULL) {
-			VLOG(INFO, "%s%02d Fail to open yuv file \"%s\"\n",
-				FILE_TAG, ctx->instIdx, ctx->yuvFileName);
+			VLOG(INFO, "%s[core%02d]%02d Fail to open yuv file \"%s\"\n",
+				FILE_TAG, com->coreIdx, com->instIdx, ctx->yuvFileName);
 		} else {
-			VLOG(INFO, "%s%02d Success to open yuv file \"%s\"\n",
-				FILE_TAG, ctx->instIdx, ctx->yuvFileName);
+			VLOG(INFO, "%s[core%02d]%02d Success to open yuv file \"%s\"\n",
+				FILE_TAG, com->coreIdx, com->instIdx, ctx->yuvFileName);
 		}
 	}
 
 	*done = TRUE;
 
-	VLOG(TRACE, "%s%02d Success to prepare %s.\n", FILE_TAG, ctx->instIdx, com->name);
+	VLOG(TRACE, "%s[core%02d]%02d Success to prepare %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 
 	return TRUE;
 }
@@ -416,14 +417,14 @@ static BOOL VideoEncExecuteYuvFeeder(ComponentImpl * com, PortContainer * in,
 	PortContainerYuv *sinkData = (PortContainerYuv *) out;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (sinkData == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL out data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL out data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -442,8 +443,8 @@ static BOOL VideoEncExecuteYuvFeeder(ComponentImpl * com, PortContainer * in,
 			return TRUE;
 		}
 		ctx->state = VIDEO_ENC_YUV_FEEDER_STATE_FEEDING;
-		VLOG(INFO, "%s%02d Component %s enters into VIDEO_ENC_YUV_FEEDER_STATE_FEEDING.\n",
-			FILE_TAG, ctx->instIdx, com->name);
+		VLOG(INFO, "%s[core%02d]%02d Component %s enters into VIDEO_ENC_YUV_FEEDER_STATE_FEEDING.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		out->reuse = FALSE;
 	}
 
@@ -511,7 +512,7 @@ static BOOL VideoEncDestroyYuvFeeder(ComponentImpl * com)
 			osal_fclose(ctx->fp);
 		}
 
-		VLOG(TRACE, "%s%02d Success to destroy %s.\n", FILE_TAG, ctx->instIdx, com->name);
+		VLOG(TRACE, "%s[core%02d]%02d Success to destroy %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		osal_free(ctx);
 		com->context = NULL;
 	}
@@ -526,15 +527,15 @@ static Component VideoEncCreateYuvFeeder(ComponentImpl * com,
 	VideoEncYuvFeederContext *ctx = NULL;
 
 	if (componentParam == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL componentParam.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL componentParam.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return NULL;
 	}
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	ctx = osal_malloc(sizeof(VideoEncYuvFeederContext));
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d Fail to allocate VideoEncYuvFeederContext.\n", FILE_TAG, com->instIdx);
+		VLOG(ERR, "%s[core%02d]%02d Fail to allocate VideoEncYuvFeederContext.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return NULL;
 	}
 
@@ -565,6 +566,7 @@ static Component VideoEncCreateYuvFeeder(ComponentImpl * com,
 	ctx->videoEncConfig = componentParam->videoEncConfig;
 	ctx->productID = componentParam->videoEncConfig.productId;
 	ctx->instIdx = com->instIdx;
+	ctx->component = com;
 	ctx->yuvFilePath = osal_getenv(ENV_VPU_ENC_INPUT_FILE_PATH);
 	ctx->debugLevel = componentParam->encOpenParam.debug;
 
@@ -573,7 +575,7 @@ static Component VideoEncCreateYuvFeeder(ComponentImpl * com,
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	com->debugLevel = componentParam->encOpenParam.debug;
 
-	VLOG(TRACE, "%s%02d Success to create %s.\n", FILE_TAG, ctx->instIdx, com->name);
+	VLOG(TRACE, "%s[core%02d]%02d Success to create %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 
 	return (Component) com;
 }
@@ -587,20 +589,20 @@ static BOOL VideoEncGetBufInfoFeeder(ComponentImpl * com, PortContainer * data,
 	PortContainerYuv *sinkData = (PortContainerYuv *) data;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (buffer == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL buffer.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL buffer.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
 	if (sinkData == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -654,7 +656,7 @@ static void getSinkData(ComponentImpl * com, media_codec_buffer_t * buffer, Port
 	if (buffer->vframe_buf.frame_end) {
 		sinkData->last = TRUE;
 		ctx->last = TRUE;
-		VLOG(INFO, "%s%02d Component %s reaches the last.\n", FILE_TAG, ctx->instIdx, com->name);
+		VLOG(INFO, "%s[core%02d]%02d Component %s reaches the last.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 	}
 
 	if ((buffer->vframe_buf.qp_map_valid != FALSE) &&
@@ -663,9 +665,9 @@ static void getSinkData(ComponentImpl * com, media_codec_buffer_t * buffer, Port
 		sinkData->mapVirtAddr = buffer->vframe_buf.qp_map_array;
 		sinkData->mapSize = (Int32)buffer->vframe_buf.qp_map_array_count;
 	} else if (buffer->vframe_buf.qp_map_valid != FALSE) {
-		VLOG(WARN, "%s%02d Component %s Invalid QP map values(qp_map_array=%p "
+		VLOG(WARN, "%s[core%02d]%02d Component %s Invalid QP map values(qp_map_array=%p "
 			"qp_map_array_count=%u).\n",
-			FILE_TAG, ctx->instIdx, com->name, buffer->vframe_buf.qp_map_array,
+			FILE_TAG, com->coreIdx, com->instIdx, com->name, buffer->vframe_buf.qp_map_array,
 			buffer->vframe_buf.qp_map_array_count);
 	} else {
 		sinkData->mapVirtAddr = NULL;
@@ -701,20 +703,20 @@ static BOOL VideoEncCheckBufValidFeeder(ComponentImpl * com, PortContainer * dat
 	PortContainerYuv *sinkData = (PortContainerYuv *) data;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (buffer == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL buffer.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL buffer.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
 	if (sinkData == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -732,10 +734,10 @@ static BOOL VideoEncCheckBufValidFeeder(ComponentImpl * com, PortContainer * dat
 					buffer->vframe_buf.vir_ptr[0])) ||
 					((sinkData->fb.bufY != 0U && (sinkData->fb.bufY != (~0U))) &&
 					(sinkData->fb.bufY != buffer->vframe_buf.phy_ptr[0]))) {
-					VLOG(INFO, "%s%02d Invalid external input buffer information: "
+					VLOG(INFO, "%s[core%02d]%02d Invalid external input buffer information: "
 						"Buffer type = %d, Virtual addr = %p, Physical addr "
 						"= %llx. It's in using! \n",
-						FILE_TAG, ctx->instIdx, buffer->type, buffer->vframe_buf.vir_ptr[0],
+						FILE_TAG, com->coreIdx, com->instIdx, buffer->type, buffer->vframe_buf.vir_ptr[0],
 						buffer->vframe_buf.phy_ptr[0]);
 				}
 			}
@@ -753,9 +755,9 @@ static BOOL VideoEncCheckBufValidFeeder(ComponentImpl * com, PortContainer * dat
 				sinkData->fb.stride = buffer->vframe_buf.stride;
 			}
 			if (buffer->vframe_buf.stride != 0 && buffer->vframe_buf.stride < buffer->vframe_buf.width) {
-				VLOG(WARN, "%s%02d Invalid input buffer information: "
+				VLOG(WARN, "%s[core%02d]%02d Invalid input buffer information: "
 						"buffer->vframe_buf.stride %d, stride must eq 0 or ge %d\n",
-						FILE_TAG, ctx->instIdx, buffer->vframe_buf.stride, buffer->vframe_buf.width);
+						FILE_TAG, com->coreIdx, com->instIdx, buffer->vframe_buf.stride, buffer->vframe_buf.width);
 			}
 			if (buffer->vframe_buf.vstride != 0) {
 				sinkData->fb.strideC = buffer->vframe_buf.vstride;
@@ -774,8 +776,8 @@ static BOOL VideoEncCheckBufValidFeeder(ComponentImpl * com, PortContainer * dat
 				if (vdi_flush_dma_memory(ctx->encOpenParam.coreIdx,
 					&ctx->pFbSrcMem[sinkData->srcFbIndex], 0, sinkData->fb.size,
 					ENC_SRC, ctx->handle->instIndex) < 0) {
-					VLOG(ERR, "%s%02d Component %s fails to flush buffer(phy=0x%llx, size=%d).\n",
-						FILE_TAG, ctx->instIdx, com->name,
+					VLOG(ERR, "%s[core%02d]%02d Component %s fails to flush buffer(phy=0x%llx, size=%d).\n",
+						FILE_TAG, com->coreIdx, com->instIdx, com->name,
 						ctx->pFbSrcMem[sinkData->srcFbIndex].phys_addr, sinkData->fb.size);
 				}
 			}
@@ -783,11 +785,11 @@ static BOOL VideoEncCheckBufValidFeeder(ComponentImpl * com, PortContainer * dat
 #endif
 			return TRUE;
 		}
-		VLOG(WARN, "%s%02d Invalid external input buffer information: "
+		VLOG(WARN, "%s[core%02d]%02d Invalid external input buffer information: "
 			"Buffer type=%d, Virtual addr=%p, Physical addr=0x%llx, Size=%u.\n"
 			"The right buffer information should be Buffer type=%d, "
 			"Virtual addr=0x%llx, Physical addr=0x%llx, Size=%u.\n",
-			FILE_TAG, ctx->instIdx, buffer->type, buffer->vframe_buf.vir_ptr[0],
+			FILE_TAG, com->coreIdx, com->instIdx, buffer->type, buffer->vframe_buf.vir_ptr[0],
 			buffer->vframe_buf.phy_ptr[0], buffer->vframe_buf.size, MC_VIDEO_FRAME_BUFFER,
 			ctx->pFbSrcMem[sinkData->srcFbIndex].virt_addr,
 			sinkData->fb.bufY, ctx->pFbSrcMem[sinkData->srcFbIndex].size);
@@ -811,8 +813,8 @@ static BOOL VideoEncCheckBufValidFeeder(ComponentImpl * com, PortContainer * dat
 			if (vdi_flush_dma_memory((int32_t)ctx->encOpenParam.coreIdx,
 				&ctx->pFbSrcMem[sinkData->srcFbIndex], 0, sinkData->fb.size,
 				ENC_SRC, ctx->handle->instIndex) < 0) {
-				VLOG(ERR, "%s%02d Component %s fails to flush buffer(phy=0x%llx, size=%d).\n",
-					FILE_TAG, ctx->instIdx, com->name,
+				VLOG(ERR, "%s[core%02d]%02d Component %s fails to flush buffer(phy=0x%llx, size=%d).\n",
+					FILE_TAG, com->coreIdx, com->instIdx, com->name,
 					ctx->pFbSrcMem[sinkData->srcFbIndex].phys_addr, sinkData->fb.size);
 			}
 		}
@@ -820,10 +822,10 @@ static BOOL VideoEncCheckBufValidFeeder(ComponentImpl * com, PortContainer * dat
 		return TRUE;
 	}
 
-	VLOG(INFO, "%s%02d Invalid input buffer information: Buffer type=%d, "
+	VLOG(INFO, "%s[core%02d]%02d Invalid input buffer information: Buffer type=%d, "
 		"Virtual addr=%p, Physical addr=0x%llx, Size=%u.\nThe right buffer information "
 		"should be Buffer type=%d, Virtual addr=0x%llx, Physical addr=0x%llx, Size=%u.\n",
-		FILE_TAG, ctx->instIdx, buffer->type, buffer->vframe_buf.vir_ptr[0],
+		FILE_TAG, com->coreIdx, com->instIdx, buffer->type, buffer->vframe_buf.vir_ptr[0],
 		buffer->vframe_buf.phy_ptr[0], buffer->vframe_buf.size, MC_VIDEO_FRAME_BUFFER,
 		ctx->pFbSrcMem[sinkData->srcFbIndex].virt_addr, sinkData->fb.bufY,
 		ctx->pFbSrcMem[sinkData->srcFbIndex].size);
@@ -839,14 +841,14 @@ static Uint32 VideoEncGetPortContainerSizeFeeder(struct ComponentImpl *com,
 	PortContainerYuv *inPort = (PortContainerYuv *) data;
 
 	if (ctx == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return 0;
 	}
 
 	if (inPort == NULL) {
-		VLOG(ERR, "%s%02d <%s:%d> Invalid NULL inPort.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		VLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL inPort.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return 0;
 	}
 

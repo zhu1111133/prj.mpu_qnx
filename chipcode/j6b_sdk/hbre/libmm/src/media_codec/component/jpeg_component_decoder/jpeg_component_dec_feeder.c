@@ -17,6 +17,7 @@
 
 typedef struct {
 	Int32 instIdx;
+	ComponentImpl *component;
 	JpgDecConfig decConfig;
 	jpu_buffer_t *bsBuffer;
 	Uint32 numBuffers;
@@ -44,18 +45,19 @@ static Component JpgDecCreateFeeder(ComponentImpl *com, mc_component_config *com
 	JpgDecFeederCtx *ctx;
 
 	if (componentParam == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL componentParam.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL componentParam.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return NULL;
 	}
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	ctx = (JpgDecFeederCtx *)osal_malloc(sizeof(JpgDecFeederCtx));
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d Fail to allocate JpgDecFeederCtx.\n", FILE_TAG, com->instIdx);
+		JLOG(ERR, "%s[core%02d]%02d Fail to allocate JpgDecFeederCtx.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return NULL;
 	}
 	osal_memset(ctx, 0x00, sizeof(JpgDecFeederCtx));
 	ctx->instIdx = com->instIdx;
+	ctx->component = com;
 	ctx->decConfig = componentParam->jpgDecConfig;
 	ctx->numBuffers = ctx->decConfig.streamBufCount;
 	ctx->bsAllocated = FALSE;
@@ -67,7 +69,7 @@ static Component JpgDecCreateFeeder(ComponentImpl *com, mc_component_config *com
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	com->debugLevel = componentParam->jpgDecOpenParam.debug;
 
-	JLOG(TRACE, "%s%02d Success to create %s.\n", FILE_TAG, ctx->instIdx, com->name);
+	JLOG(TRACE, "%s[core%02d]%02d Success to create %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 
 	return (Component)com;
 }
@@ -92,14 +94,14 @@ static CNMComponentParamRet JpgDecGetParamFeeder(ComponentImpl *from,
 	PortContainer *container;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
 	if (data == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
@@ -120,7 +122,7 @@ static CNMComponentParamRet JpgDecGetParamFeeder(ComponentImpl *from,
 		bsBuf->jpu_bs = ctx->bsBuffer;
 		break;
 	default:
-		JLOG(INFO, "%s%02d CommandType not support:%d\n", FILE_TAG, ctx->instIdx, commandType);
+		JLOG(INFO, "%s[core%02d]%02d CommandType not support:%d\n", FILE_TAG, com->coreIdx, com->instIdx, commandType);
 		ret = CNM_COMPONENT_PARAM_NOT_FOUND;
 		break;
 	}
@@ -136,16 +138,16 @@ static CNMComponentParamRet JpgDecSetParamFeeder(ComponentImpl * from,
 	JpgDecFeederCtx *ctx = (JpgDecFeederCtx *)com->context;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return CNM_COMPONENT_PARAM_NOT_READY;
 	}
 
 	switch (commandType) {
 	case SET_PARAM_COM_PAUSE:
 		if (data == NULL) {
-			JLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+			JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 			ret = CNM_COMPONENT_PARAM_FAILURE;
 		} else {
 			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -153,7 +155,7 @@ static CNMComponentParamRet JpgDecSetParamFeeder(ComponentImpl * from,
 		}
 		break;
 	default:
-		JLOG(INFO, "%s%02d CommandType not support:%d\n", FILE_TAG, ctx->instIdx, commandType);
+		JLOG(INFO, "%s[core%02d]%02d CommandType not support:%d\n", FILE_TAG, com->coreIdx, com->instIdx, commandType);
 		ret = CNM_COMPONENT_PARAM_NOT_FOUND;
 		break;
 	}
@@ -184,20 +186,20 @@ static BOOL JpgDecPrepareFeeder(ComponentImpl *com, BOOL *done)
 	PortContainerES container;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (done == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL done.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL done.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
 	if (taskCtx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL taskCtx.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL taskCtx.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -205,15 +207,15 @@ static BOOL JpgDecPrepareFeeder(ComponentImpl *com, BOOL *done)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	bsBuffer = (jpu_buffer_t *)osal_malloc(ctx->numBuffers * sizeof(jpu_buffer_t));
 	if (bsBuffer == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Fail to allocate bs buffer room.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to allocate bs buffer room.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 	bsSize = (config->bsSize == 0U) ? STREAM_BUF_SIZE : config->bsSize;
 
 	if (config->externalBitstreamBuffer != FALSE) {
-		JLOG(INFO, "%s%02d Component %s use external input streambuffer.\n",
-			FILE_TAG, ctx->instIdx, com->name);
+		JLOG(INFO, "%s[core%02d]%02d Component %s use external input streambuffer.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		for (i = 0; i < ctx->numBuffers; i++) {
 			osal_memset(&bsBuffer[i], 0x00, sizeof(jpu_buffer_t));
 			bsBuffer[i].size = config->bsSize;
@@ -221,11 +223,11 @@ static BOOL JpgDecPrepareFeeder(ComponentImpl *com, BOOL *done)
 	} else {
 		for (i = 0; i < ctx->numBuffers; i++) {
 			bsBuffer[i].size = bsSize;
-			if (jdi_allocate_dma_memory(&bsBuffer[i], DEC_BS, taskCtx->instIdx) < 0) {
-				JLOG(ERR, "%s%02d <%s:%d> Fail to allocate bitstream buffer.\n",
-					FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+			if (jdi_allocate_dma_memory(com->coreIdx, &bsBuffer[i], DEC_BS, taskCtx->instIdx) < 0) {
+				JLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to allocate bitstream buffer.\n",
+					FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 				for (j = 0; j < i; j++) {
-					jdi_free_dma_memory(&bsBuffer[j], ctx->instIdx);
+					jdi_free_dma_memory(com->coreIdx, &bsBuffer[j]);
 					osal_memset(&bsBuffer[j], 0x00, sizeof(jpu_buffer_t));
 				}
 				osal_free(bsBuffer);
@@ -253,17 +255,17 @@ static BOOL JpgDecPrepareFeeder(ComponentImpl *com, BOOL *done)
 			ctx->bitstreamFilePath, ctx->instIdx);
 		ctx->fp = osal_fopen(ctx->bitstreamFileName, "wb");
 		if (ctx->fp == NULL) {
-			JLOG(INFO, "%s%02d Fail to open bitstream file \"%s\"\n",
-				FILE_TAG, ctx->instIdx, ctx->bitstreamFileName);
+			JLOG(INFO, "%s[core%02d]%02d Fail to open bitstream file \"%s\"\n",
+				FILE_TAG, com->coreIdx, com->instIdx, ctx->bitstreamFileName);
 		} else {
-			JLOG(INFO, "%s%02d Success to open bitstream file \"%s\"\n",
-				FILE_TAG, ctx->instIdx, ctx->bitstreamFileName);
+			JLOG(INFO, "%s[core%02d]%02d Success to open bitstream file \"%s\"\n",
+				FILE_TAG, com->coreIdx, com->instIdx, ctx->bitstreamFileName);
 		}
 	}
 
 	*done = TRUE;
 
-	JLOG(TRACE, "%s%02d Success to prepare %s.\n", FILE_TAG, ctx->instIdx, com->name);
+	JLOG(TRACE, "%s[core%02d]%02d Success to prepare %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 
 	return TRUE;
 }
@@ -292,14 +294,14 @@ static BOOL JpgDecExecuteFeeder(ComponentImpl *com, PortContainer *in,
 	PortContainerES *sinkData = (PortContainerES *)out;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (sinkData == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL out data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL out data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -335,7 +337,7 @@ static void JpgDecReleaseFeeder(ComponentImpl *com)
 		if (ctx->decConfig.externalBitstreamBuffer == FALSE) {
 			for (i = 0; i < ctx->numBuffers; i++) {
 				if ((ctx->bsBuffer[i].phys_addr != 0U) && (ctx->bsBuffer[i].size != 0U)) {
-					jdi_free_dma_memory(&ctx->bsBuffer[i], ctx->instIdx);
+					jdi_free_dma_memory(com->coreIdx, &ctx->bsBuffer[i]);
 					osal_memset(&ctx->bsBuffer[i], 0x00, sizeof(jpu_buffer_t));
 				}
 			}
@@ -363,7 +365,7 @@ static BOOL JpgDecDestroyFeeder(ComponentImpl *com)
 		if (ctx->fp != NULL) {
 			osal_fclose(ctx->fp);
 		}
-		JLOG(TRACE, "%s%02d Success to destroy %s.\n", FILE_TAG, ctx->instIdx, com->name);
+		JLOG(TRACE, "%s[core%02d]%02d Success to destroy %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		osal_free(ctx);
 		com->context = NULL;
 	}
@@ -393,20 +395,20 @@ static BOOL JpgDecGetBufInfoFeeder(ComponentImpl *com, PortContainer *data,
 	PortContainerES *sinkData = (PortContainerES *)data;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (buffer == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL buffer.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL buffer.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
 	if (sinkData == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -448,20 +450,20 @@ static BOOL JpgDecCheckBufValidFeeder(ComponentImpl * com, PortContainer * data,
 	Uint32 size = 0;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (buffer == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL buffer.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL buffer.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
 	if (sinkData == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -485,10 +487,10 @@ static BOOL JpgDecCheckBufValidFeeder(ComponentImpl * com, PortContainer * data,
 					((hb_u8 *)sinkData->buf.virt_addr != buffer->vstream_buf.vir_ptr)) ||
 					((sinkData->buf.phys_addr != 0U) && (sinkData->buf.phys_addr != (~0U)) &&
 					(sinkData->buf.phys_addr != buffer->vstream_buf.phy_ptr))) {
-					JLOG(INFO, "%s%02d Invalid external input buffer information: "
+					JLOG(INFO, "%s[core%02d]%02d Invalid external input buffer information: "
 						"Buffer type=%d, Virtual addr=%p, Physical addr "
 						"=0x%llx. It's in using!\n",
-						FILE_TAG, ctx->instIdx, buffer->type, buffer->vstream_buf.vir_ptr,
+						FILE_TAG, com->coreIdx, com->instIdx, buffer->type, buffer->vstream_buf.vir_ptr,
 						buffer->vstream_buf.phy_ptr);
 				}
 			}
@@ -503,8 +505,8 @@ static BOOL JpgDecCheckBufValidFeeder(ComponentImpl * com, PortContainer * data,
 			if (buffer->vstream_buf.stream_end) {
 				sinkData->last = TRUE;
 				ctx->last = TRUE;
-				JLOG(INFO, "%s%02d Component %s reaches the last external buffer.\n",
-					FILE_TAG, ctx->instIdx, com->name);
+				JLOG(INFO, "%s[core%02d]%02d Component %s reaches the last external buffer.\n",
+					FILE_TAG, com->coreIdx, com->instIdx, com->name);
 			}
 			sinkData->wrPtr = sinkData->buf.phys_addr + sinkData->size;
 			sinkData->rdPtr = sinkData->buf.phys_addr;
@@ -513,11 +515,11 @@ static BOOL JpgDecCheckBufValidFeeder(ComponentImpl * com, PortContainer * data,
 #ifdef USE_ION
 			// Flush the cache buffer
 			if (sinkData->size > 0) {
-				if (jdi_flush_dma_memory(&sinkData->buf, 0,
+				if (jdi_flush_dma_memory(com->coreIdx, &sinkData->buf, 0,
 					((sinkData->size < buffer->vstream_buf.size) ? sinkData->size :
 					buffer->vstream_buf.size)) < 0) {
-					JLOG(ERR, "%s%02d Component %s fails to flush buffer(phy=0x%llx, size=%d).\n",
-						FILE_TAG, ctx->instIdx, com->name, sinkData->buf.phys_addr, sinkData->buf.size);
+					JLOG(ERR, "%s[core%02d]%02d Component %s fails to flush buffer(phy=0x%llx, size=%d).\n",
+						FILE_TAG, com->coreIdx, com->instIdx, com->name, sinkData->buf.phys_addr, sinkData->buf.size);
 				}
 			}
 #endif
@@ -525,12 +527,12 @@ static BOOL JpgDecCheckBufValidFeeder(ComponentImpl * com, PortContainer * data,
 			return TRUE;
 		}
 
-		JLOG(WARN, "%s%02d Invalid external input buffer information: "
+		JLOG(WARN, "%s[core%02d]%02d Invalid external input buffer information: "
 			"Buffer type=%d, Virtual add =%p, Physical addr=0x%llx, Size=%u.\n"
 			"The right buffer information "
 			"should be Buffer type=%d, Virtual addr=%p, "
 			"Physical addr=0x%llx, Size=%u.\n",
-			FILE_TAG, ctx->instIdx, buffer->type, buffer->vstream_buf.vir_ptr,
+			FILE_TAG, com->coreIdx, com->instIdx, buffer->type, buffer->vstream_buf.vir_ptr,
 			buffer->vstream_buf.phy_ptr, buffer->vstream_buf.size, MC_VIDEO_STREAM_BUFFER,
 			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 			(uint8_t *) sinkData->buf.virt_addr, sinkData->buf.phys_addr,
@@ -547,8 +549,8 @@ static BOOL JpgDecCheckBufValidFeeder(ComponentImpl * com, PortContainer * data,
 		if (buffer->vstream_buf.stream_end) {
 			sinkData->last = TRUE;
 			ctx->last = TRUE;
-			JLOG(INFO, "%s%02d Component %s reaches the last buffer.\n",
-				FILE_TAG, ctx->instIdx, com->name);
+			JLOG(INFO, "%s[core%02d]%02d Component %s reaches the last buffer.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name);
 		}
 
 		/* update the container size */
@@ -558,21 +560,21 @@ static BOOL JpgDecCheckBufValidFeeder(ComponentImpl * com, PortContainer * data,
 #ifdef USE_ION
 		// Flush the cache buffer
 		if (sinkData->size > 0U) {
-			if (jdi_flush_dma_memory(&sinkData->buf, 0,
+			if (jdi_flush_dma_memory(com->coreIdx, &sinkData->buf, 0,
 				((sinkData->size < buffer->vstream_buf.size) ? sinkData->size :
 				buffer->vstream_buf.size)) < 0) {
-				JLOG(ERR, "%s%02d Component %s fails to flush buffer(phy=0x%llx, size=%d).\n",
-					FILE_TAG, ctx->instIdx, com->name, sinkData->buf.phys_addr, sinkData->buf.size);
+				JLOG(ERR, "%s[core%02d]%02d Component %s fails to flush buffer(phy=0x%llx, size=%d).\n",
+					FILE_TAG, com->coreIdx, com->instIdx, com->name, sinkData->buf.phys_addr, sinkData->buf.size);
 			}
 		}
 #endif
 		return TRUE;
 	}
 
-	JLOG(INFO, "%s%02d Invalid input buffer information: Buffer type=%d, "
+	JLOG(INFO, "%s[core%02d]%02d Invalid input buffer information: Buffer type=%d, "
 		"Virtual addr=%p, Physical addr=0x%llx, Size=%u.\nThe right buffer information "
 		"should be Buffer type=%d, Virtual addr=%p, Physical addr=0x%llx, Size=%u.\n",
-		FILE_TAG, ctx->instIdx, buffer->type, buffer->vstream_buf.vir_ptr,
+		FILE_TAG, com->coreIdx, com->instIdx, buffer->type, buffer->vstream_buf.vir_ptr,
 		buffer->vstream_buf.phy_ptr, buffer->vstream_buf.size,
 		MC_VIDEO_STREAM_BUFFER,
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
@@ -590,14 +592,14 @@ static Uint32 JpgDecGetPortContainerSizeFeeder(struct ComponentImpl *com,
 	PortContainerES *inPort = (PortContainerES *)data;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return 0;
 	}
 
 	if (inPort == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL inPort.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL inPort.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return 0;
 	}
 

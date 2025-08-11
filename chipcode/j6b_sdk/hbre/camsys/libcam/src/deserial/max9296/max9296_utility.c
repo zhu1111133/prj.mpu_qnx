@@ -36,19 +36,6 @@ typedef struct pipe_info_s {
 // coverity[misra_c_2012_rule_5_6_violation:SUPPRESS]
 }pipe_info_t;
 
-#ifdef CAM_DIAG
-typedef struct node_info_s {
-	uint8_t subid;
-	uint8_t subevent_id;
-	uint8_t subtype;
-	uint16_t mask;
-	int32_t reg_addr;
-	int32_t (*fault_judging)(struct diag_node_info_s *node);
-	int32_t (*fault_clear)(struct diag_node_info_s * node);
-	int32_t (*test_fault_inject)(struct diag_node_info_s *node, int32_t inject);
-	void *cb_data;
-} node_info_t;
-#endif
 
 // PRQA S 3206++
 
@@ -1155,7 +1142,7 @@ static void node_init(deserial_info_t *max9296_info, node_info_t node)
 				reg_node->diag_flag = DIAG_LINK_LOCK | DIAG_MON_START | DIAG_REPORT_EN;
 			} else if (node.subtype == (uint8_t)DES_VID_LOCK) {
 				reg_node->diag_info.t.reg.reg_active = 0;
-				reg_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
+				reg_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
 			} else {
 				reg_node->diag_info.t.reg.reg_active = (uint16_t)1u << i;  // 1: fault
 				reg_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;

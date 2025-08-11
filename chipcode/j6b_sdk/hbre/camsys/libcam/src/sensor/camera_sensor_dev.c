@@ -28,6 +28,7 @@
 #include "camera_env.h"
 #include "camera_sensor_dev.h"
 #include "camera_i2c.h"
+#include "hb_camsys_osal.h"
 
 #define DERERIAL_STREAM_FLAG_ADDR   (0x108)
 #define DERERIAL_STREAM_ON_FLAG     (BIT(5) | BIT(6))
@@ -228,7 +229,11 @@ static int32_t camera_sensor_dev_ioctl(sensor_info_t *sen_if, int32_t cmd, void 
 			sen_if->port, sen_if->sensor_name, camera_sensor_dev_ioc_name(cmd));
 		return -HBN_STATUS_CAM_NOT_PERM;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_22_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
 	ret = osal_ioctl(sen_if->sen_devfd, cmd, arg, size);
 	if (ret < 0) {
 #if defined(__linux__)
@@ -287,6 +292,8 @@ int32_t camera_sensor_dev_tuning_init(sensor_info_t *sen_if, sensor_tuning_data_
 			camera_sensor_dev_ioc_name(SENSOR_TUNING_PARAM), ret);
 		ret = -HBN_STATUS_CAM_SENSOR_DEV_ERROR;
 	}
+
+	sen_if->tuning_inited = 1u;
 
 	return ret;
 }
@@ -1132,7 +1139,11 @@ static int32_t camera_sensor_cdev_ioctl(sensor_info_t *sen_if, int32_t cmd, void
 			sen_if->port, sen_if->sensor_name, camera_sensor_cdev_ioc_name(cmd));
 		return -HBN_STATUS_CAM_NOT_PERM;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+	//coverity[misra_c_2012_rule_22_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 	ret = osal_ioctl(sen_if->sen_cdevfd, cmd, arg, size);
 	if (ret < 0) {
 #if defined(__linux__)
@@ -1417,10 +1428,14 @@ static int32_t camera_sensor_idev_ioctl(calib_info_t *cal_if, int32_t cmd, void 
 			cal_if->port, cal_if->sensor_name, camera_sensor_idev_ioc_name(cmd));
 		return -HBN_STATUS_CAM_NOT_PERM;
 	}
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+	//coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+	//coverity[misra_c_2012_rule_22_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 	ret = osal_ioctl(cal_if->cal_idevfd, cmd, arg, size);
 	if (ret < 0) {
-	#if defined(__linux__)
+#if defined(__linux__)
 		ret = errno;
 		cam_dbg("sensor%d %s iq ioctl %s %p ret %d: %s\n",
 			cal_if->port, cal_if->sensor_name,
@@ -1605,6 +1620,42 @@ int32_t camera_sensor_idev_get_version(calib_info_t *cal_if, sensor_version_info
 	return ret;
 }
 
+/**
+ * @NO{S10E02C04I}
+ * @ASIL{B}
+ * @brief sensor get mcu init flag
+ *
+ * @param[in] sen_if: sensor_info struct
+ *
+ * @return 0: The mcu did not initialize the sensor, >0: The mcu has initialized the sensor
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t camera_sensor_dev_get_mcu_init_flag(sensor_info_t *sen_if)
+{
+	int32_t is_mcu_init = 0;
+	deserial_info_t *des_if;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04s
+	des_if = (deserial_info_t *)sen_if->deserial_info;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	is_mcu_init = camera_i2c_read_reg16_data8(des_if->bus_num, des_if->deserial_addr, DERERIAL_STREAM_FLAG_ADDR);
+	 if (is_mcu_init < 0) {
+		is_mcu_init = 0;
+	} else {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		is_mcu_init = (uint32_t)is_mcu_init & DERERIAL_STREAM_ON_FLAG;
+	}
+
+	return is_mcu_init;
+}
+
+#ifdef __QNX__
 int32_t camera_sensor_idev_get_share_handle(calib_info_t *cal_if, calib_buf_t *arg)
 {
 	int32_t ret = RET_OK;
@@ -1640,38 +1691,4 @@ int32_t camera_sensor_idev_put_share_handle(calib_info_t *cal_if, calib_buf_t *a
 			camera_sensor_idev_ioc_name(AC_CALIB_PUT_MAP_SHARE), ret);
 	return ret;
 }
-
-/**
- * @NO{S10E02C04I}
- * @ASIL{B}
- * @brief sensor get mcu init flag
- *
- * @param[in] sen_if: sensor_info struct
- *
- * @return 0: The mcu did not initialize the sensor, >0: The mcu has initialized the sensor
- *
- * @data_read None
- * @data_updated None
- * @compatibility None
- *
- * @callgraph
- * @callergraph
- * @design
- */
-int32_t camera_sensor_dev_get_mcu_init_flag(sensor_info_t *sen_if)
-{
-	int32_t is_mcu_init = 0;
-	deserial_info_t *des_if;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04s
-	des_if = (deserial_info_t *)sen_if->deserial_info;
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	is_mcu_init = camera_i2c_read_reg16_data8(des_if->bus_num, des_if->deserial_addr, DERERIAL_STREAM_FLAG_ADDR);
-	 if (is_mcu_init < 0) {
-		is_mcu_init = 0;
-	} else {
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		is_mcu_init = (uint32_t)is_mcu_init & DERERIAL_STREAM_ON_FLAG;
-	}
-
-	return is_mcu_init;
-}
+#endif

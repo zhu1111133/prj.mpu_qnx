@@ -36,6 +36,7 @@ s32 vin_node_close(struct vio_video_ctx *vctx);
 s32 vin_node_reqbufs(struct vio_video_ctx *vctx,
 		struct vbuf_group_info *group_attr);
 s32 vin_node_set_ctrl(struct vio_video_ctx *vctx, u32 cmd, unsigned long arg);
+s32 vin_node_get_ctrl(struct vio_video_ctx *vctx, u32 cmd, unsigned long arg);
 s32 vin_node_bind_check(struct vio_subdev *vdev, struct vio_subdev *remote_vdev, enum vio_bind_type bind_type);
 void vin_node_set_ochn_bind_param(struct vio_video_ctx *vctx);
 

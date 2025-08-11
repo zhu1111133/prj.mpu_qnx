@@ -90,6 +90,7 @@ MODULE_PARM_DESC(rpm_enable, "enable runtime pm support");
 #define CDTAG "[HOBOT_SMMU]"
 
 static bool disable_bypass = false;
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static bool disable_msipolling = true;
 #endif
 
@@ -106,6 +107,7 @@ enum arm_smmu_msi_cfg_index {
 	IRQ_CFG2,
 };
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static phys_addr_t arm_smmu_msi_cfg[ARM_SMMU_MAX_MSIS][3] = {
 	[EVTQ_MSI_INDEX] = {
 		ARM_SMMU_EVTQ_IRQ_CFG0,
@@ -141,10 +143,13 @@ static struct idr arm_smmu_asid_xa;
  * Special value used by SVA when a process dies, to quiesce a CD without
  * disabling it.
  */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 struct arm_smmu_ctx_desc quiet_cd = { 0 };
 
 static struct dentry *g_hobot_iommu_debugfs_root = NULL;
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct arm_smmu_option_prop arm_smmu_options[] = {
 	{ ARM_SMMU_OPT_SKIP_PREFETCH, "hisilicon,broken-prefetch-cmd" },
 	{ ARM_SMMU_OPT_PAGE0_REGS_ONLY, "cavium,cn9900-broken-page1-regspace"},
@@ -166,6 +171,7 @@ static void parse_driver_options(struct arm_smmu_device *smmu)
 }
 
 /* Low-level queue manipulation functions */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 static bool queue_has_space(struct arm_smmu_ll_queue *q, u32 n)
 {
 	u32 space, prod, cons;
@@ -174,25 +180,28 @@ static bool queue_has_space(struct arm_smmu_ll_queue *q, u32 n)
 	cons = Q_IDX(q, q->cons);
 
 	if (Q_WRP(q, q->prod) == Q_WRP(q, q->cons))
-		space = (1 << q->max_n_shift) - (prod - cons);
+		space = ((u32)1 << q->max_n_shift) - (prod - cons);
 	else
 		space = cons - prod;
 
 	return space >= n;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 static bool queue_full(struct arm_smmu_ll_queue *q)
 {
 	return Q_IDX(q, q->prod) == Q_IDX(q, q->cons) &&
 	       Q_WRP(q, q->prod) != Q_WRP(q, q->cons);
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 static bool queue_empty(struct arm_smmu_ll_queue *q)
 {
 	return Q_IDX(q, q->prod) == Q_IDX(q, q->cons) &&
 	       Q_WRP(q, q->prod) == Q_WRP(q, q->cons);
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 static bool queue_consumed(struct arm_smmu_ll_queue *q, u32 prod)
 {
 	return ((Q_WRP(q, q->cons) == Q_WRP(q, prod)) &&
@@ -215,9 +224,10 @@ static void queue_sync_cons_out(struct arm_smmu_queue *q)
 	writel_relaxed(q->llq.cons, q->cons_reg);
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 static void queue_inc_cons(struct arm_smmu_ll_queue *q)
 {
-	u32 cons = (Q_WRP(q, q->cons) | Q_IDX(q, q->cons)) + 1;
+	u32 cons = (Q_WRP(q, q->cons) | Q_IDX(q, q->cons)) + 1U;
 	q->cons = Q_OVF(q->cons) | Q_WRP(q, cons) | Q_IDX(q, cons);
 }
 
@@ -240,9 +250,10 @@ static int queue_sync_prod_in(struct arm_smmu_queue *q)
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 static u32 queue_inc_prod_n(struct arm_smmu_ll_queue *q, int n)
 {
-	u32 prod = (Q_WRP(q, q->prod) | Q_IDX(q, q->prod)) + n;
+	u32 prod = (Q_WRP(q, q->prod) | Q_IDX(q, q->prod)) + (uint32_t)n;
 	return Q_OVF(q->prod) | Q_WRP(q, prod) | Q_IDX(q, prod);
 }
 
@@ -251,13 +262,14 @@ static void queue_poll_init(struct arm_smmu_device *smmu,
 {
 	qp->delay = 1;
 	qp->spin_cnt = 0;
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	qp->wfe = !!(smmu->features & ARM_SMMU_FEAT_SEV);
-	qp->timeout = ktime_add_us(ktime_get(), ARM_SMMU_POLL_TIMEOUT_US);
+	qp->timeout = ktime_add_us((int64_t)ktime_get(), ARM_SMMU_POLL_TIMEOUT_US);
 }
 
 static int queue_poll(struct arm_smmu_queue_poll *qp)
 {
-	if (ktime_compare(ktime_get(), qp->timeout) > 0)
+	if (ktime_compare((int64_t)ktime_get(), qp->timeout) > 0)
 		return -ETIMEDOUT;
 
 #ifndef __QNX__
@@ -272,7 +284,7 @@ static int queue_poll(struct arm_smmu_queue_poll *qp)
 	}
 #else
 	osal_udelay(qp->delay);
-	qp->delay *= 2;
+	qp->delay *= 2U;
 	qp->spin_cnt = 0;
 #endif
 
@@ -283,7 +295,7 @@ static void queue_write(__le64 *dst, u64 *src, size_t n_dwords)
 {
 	int i;
 
-	for (i = 0; i < n_dwords; ++i)
+	for (i = 0; i < (int)n_dwords; ++i)
 		*dst++ = cpu_to_le64(*src++);
 }
 
@@ -291,7 +303,7 @@ static void queue_read(u64 *dst, __le64 *src, size_t n_dwords)
 {
 	int i;
 
-	for (i = 0; i < n_dwords; ++i)
+	for (i = 0; i < (int)n_dwords; ++i)
 		*dst++ = le64_to_cpu(*src++);
 }
 
@@ -300,6 +312,8 @@ static int queue_remove_raw(struct arm_smmu_queue *q, u64 *ent)
 	if (queue_empty(&q->llq))
 		return -EAGAIN;
 
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 	queue_read(ent, Q_ENT(q, q->llq.cons), q->ent_dwords);
 	queue_inc_cons(&q->llq);
 	queue_sync_cons_out(q);
@@ -307,81 +321,118 @@ static int queue_remove_raw(struct arm_smmu_queue *q, u64 *ent)
 }
 
 /* High-level queue accessors */
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 static int arm_smmu_cmdq_build_cmd(u64 *cmd, struct arm_smmu_cmdq_ent *ent)
 {
-	memset(cmd, 0, 1 << CMDQ_ENT_SZ_SHIFT);
-	cmd[0] |= FIELD_PREP(CMDQ_0_OP, ent->opcode);
+	memset(cmd, 0, 1U << CMDQ_ENT_SZ_SHIFT);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	cmd[0] |= (u64)FIELD_PREP(CMDQ_0_OP, ent->opcode);
 
 	switch (ent->opcode) {
 	case CMDQ_OP_TLBI_EL2_ALL:
 	case CMDQ_OP_TLBI_NSNH_ALL:
 		break;
 	case CMDQ_OP_PREFETCH_CFG:
-		cmd[0] |= FIELD_PREP(CMDQ_PREFETCH_0_SID, ent->prefetch.sid);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[0] |= (u64)FIELD_PREP(CMDQ_PREFETCH_0_SID, ent->prefetch.sid);
 		break;
 	case CMDQ_OP_CFGI_CD:
-		cmd[0] |= FIELD_PREP(CMDQ_CFGI_0_SSID, ent->cfgi.ssid);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[0] |= (u64)FIELD_PREP(CMDQ_CFGI_0_SSID, ent->cfgi.ssid);
 #ifndef __QNX__
 		fallthrough;
 #endif
 	case CMDQ_OP_CFGI_STE:
-		cmd[0] |= FIELD_PREP(CMDQ_CFGI_0_SID, ent->cfgi.sid);
-		cmd[1] |= FIELD_PREP(CMDQ_CFGI_1_LEAF, ent->cfgi.leaf);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[0] |= (u64)FIELD_PREP(CMDQ_CFGI_0_SID, ent->cfgi.sid);
+		//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
+		cmd[1] |= FIELD_PREP(CMDQ_CFGI_1_LEAF, (uint32_t)ent->cfgi.leaf);
 		break;
 	case CMDQ_OP_CFGI_CD_ALL:
-		cmd[0] |= FIELD_PREP(CMDQ_CFGI_0_SID, ent->cfgi.sid);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[0] |= (u64)FIELD_PREP(CMDQ_CFGI_0_SID, ent->cfgi.sid);
 		break;
 	case CMDQ_OP_CFGI_ALL:
 		/* Cover the entire SID range */
-		cmd[1] |= FIELD_PREP(CMDQ_CFGI_1_RANGE, 31);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[1] |= (u64)FIELD_PREP(CMDQ_CFGI_1_RANGE, 31);
 		break;
 	case CMDQ_OP_TLBI_NH_VA:
-		cmd[0] |= FIELD_PREP(CMDQ_TLBI_0_VMID, ent->tlbi.vmid);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[0] |= (u64)FIELD_PREP(CMDQ_TLBI_0_VMID, ent->tlbi.vmid);
 #ifndef __QNX__
 		fallthrough;
 #endif
 	case CMDQ_OP_TLBI_EL2_VA:
-		cmd[0] |= FIELD_PREP(CMDQ_TLBI_0_NUM, ent->tlbi.num);
-		cmd[0] |= FIELD_PREP(CMDQ_TLBI_0_SCALE, ent->tlbi.scale);
-		cmd[0] |= FIELD_PREP(CMDQ_TLBI_0_ASID, ent->tlbi.asid);
-		cmd[1] |= FIELD_PREP(CMDQ_TLBI_1_LEAF, ent->tlbi.leaf);
-		cmd[1] |= FIELD_PREP(CMDQ_TLBI_1_TTL, ent->tlbi.ttl);
-		cmd[1] |= FIELD_PREP(CMDQ_TLBI_1_TG, ent->tlbi.tg);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[0] |= (u64)FIELD_PREP(CMDQ_TLBI_0_NUM, ent->tlbi.num);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[0] |= (u64)FIELD_PREP(CMDQ_TLBI_0_SCALE, ent->tlbi.scale);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[0] |= (u64)FIELD_PREP(CMDQ_TLBI_0_ASID, ent->tlbi.asid);
+		//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
+		cmd[1] |= FIELD_PREP(CMDQ_TLBI_1_LEAF, (uint32_t)ent->cfgi.leaf);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[1] |= (u64)FIELD_PREP(CMDQ_TLBI_1_TTL, ent->tlbi.ttl);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[1] |= (u64)FIELD_PREP(CMDQ_TLBI_1_TG, ent->tlbi.tg);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		cmd[1] |= ent->tlbi.addr & CMDQ_TLBI_1_VA_MASK;
 		break;
 	case CMDQ_OP_TLBI_S2_IPA:
-		cmd[0] |= FIELD_PREP(CMDQ_TLBI_0_NUM, ent->tlbi.num);
-		cmd[0] |= FIELD_PREP(CMDQ_TLBI_0_SCALE, ent->tlbi.scale);
-		cmd[0] |= FIELD_PREP(CMDQ_TLBI_0_VMID, ent->tlbi.vmid);
-		cmd[1] |= FIELD_PREP(CMDQ_TLBI_1_LEAF, ent->tlbi.leaf);
-		cmd[1] |= FIELD_PREP(CMDQ_TLBI_1_TTL, ent->tlbi.ttl);
-		cmd[1] |= FIELD_PREP(CMDQ_TLBI_1_TG, ent->tlbi.tg);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[0] |= (u64)FIELD_PREP(CMDQ_TLBI_0_NUM, ent->tlbi.num);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[0] |= (u64)FIELD_PREP(CMDQ_TLBI_0_SCALE, ent->tlbi.scale);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[0] |= (u64)FIELD_PREP(CMDQ_TLBI_0_VMID, ent->tlbi.vmid);
+		//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
+		cmd[1] |= FIELD_PREP(CMDQ_TLBI_1_LEAF, (uint32_t)ent->cfgi.leaf);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[1] |= (u64)FIELD_PREP(CMDQ_TLBI_1_TTL, ent->tlbi.ttl);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[1] |= (u64)FIELD_PREP(CMDQ_TLBI_1_TG, ent->tlbi.tg);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		cmd[1] |= ent->tlbi.addr & CMDQ_TLBI_1_IPA_MASK;
 		break;
 	case CMDQ_OP_TLBI_NH_ASID:
-		cmd[0] |= FIELD_PREP(CMDQ_TLBI_0_ASID, ent->tlbi.asid);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[0] |= (u64)FIELD_PREP(CMDQ_TLBI_0_ASID, ent->tlbi.asid);
 #ifndef __QNX__
 		fallthrough;
 #endif
 	case CMDQ_OP_TLBI_S12_VMALL:
-		cmd[0] |= FIELD_PREP(CMDQ_TLBI_0_VMID, ent->tlbi.vmid);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[0] |= (u64)FIELD_PREP(CMDQ_TLBI_0_VMID, ent->tlbi.vmid);
 		break;
 	case CMDQ_OP_TLBI_EL2_ASID:
-		cmd[0] |= FIELD_PREP(CMDQ_TLBI_0_ASID, ent->tlbi.asid);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[0] |= (u64)FIELD_PREP(CMDQ_TLBI_0_ASID, ent->tlbi.asid);
 		break;
 	case CMDQ_OP_ATC_INV:
-		cmd[0] |= FIELD_PREP(CMDQ_0_SSV, ent->substream_valid);
-		cmd[0] |= FIELD_PREP(CMDQ_ATC_0_GLOBAL, ent->atc.global);
-		cmd[0] |= FIELD_PREP(CMDQ_ATC_0_SSID, ent->atc.ssid);
-		cmd[0] |= FIELD_PREP(CMDQ_ATC_0_SID, ent->atc.sid);
-		cmd[1] |= FIELD_PREP(CMDQ_ATC_1_SIZE, ent->atc.size);
+		//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
+		cmd[0] |= FIELD_PREP(CMDQ_0_SSV, (uint32_t)ent->substream_valid);
+		//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
+		cmd[0] |= FIELD_PREP(CMDQ_ATC_0_GLOBAL, (uint32_t)ent->atc.global);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[0] |= (u64)FIELD_PREP(CMDQ_ATC_0_SSID, ent->atc.ssid);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[0] |= (u64)FIELD_PREP(CMDQ_ATC_0_SID, ent->atc.sid);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[1] |= (u64)FIELD_PREP(CMDQ_ATC_1_SIZE, ent->atc.size);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		cmd[1] |= ent->atc.addr & CMDQ_ATC_1_ADDR_MASK;
 		break;
 	case CMDQ_OP_PRI_RESP:
-		cmd[0] |= FIELD_PREP(CMDQ_0_SSV, ent->substream_valid);
-		cmd[0] |= FIELD_PREP(CMDQ_PRI_0_SSID, ent->pri.ssid);
-		cmd[0] |= FIELD_PREP(CMDQ_PRI_0_SID, ent->pri.sid);
-		cmd[1] |= FIELD_PREP(CMDQ_PRI_1_GRPID, ent->pri.grpid);
+		//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
+		cmd[0] |= FIELD_PREP(CMDQ_0_SSV, (uint32_t)ent->substream_valid);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[0] |= (u64)FIELD_PREP(CMDQ_PRI_0_SSID, ent->pri.ssid);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[0] |= (u64)FIELD_PREP(CMDQ_PRI_0_SID, ent->pri.sid);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[1] |= (u64)FIELD_PREP(CMDQ_PRI_1_GRPID, ent->pri.grpid);
 		switch (ent->pri.resp) {
 		case PRI_RESP_DENY:
 		case PRI_RESP_FAIL:
@@ -390,22 +441,31 @@ static int arm_smmu_cmdq_build_cmd(u64 *cmd, struct arm_smmu_cmdq_ent *ent)
 		default:
 			return -EINVAL;
 		}
-		cmd[1] |= FIELD_PREP(CMDQ_PRI_1_RESP, ent->pri.resp);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[1] |= (u64)FIELD_PREP(CMDQ_PRI_1_RESP, ent->pri.resp);
 		break;
 	case CMDQ_OP_RESUME:
-		cmd[0] |= FIELD_PREP(CMDQ_RESUME_0_SID, ent->resume.sid);
-		cmd[0] |= FIELD_PREP(CMDQ_RESUME_0_RESP, ent->resume.resp);
-		cmd[1] |= FIELD_PREP(CMDQ_RESUME_1_STAG, ent->resume.stag);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[0] |= (u64)FIELD_PREP(CMDQ_RESUME_0_SID, ent->resume.sid);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[0] |= (u64)FIELD_PREP(CMDQ_RESUME_0_RESP, ent->resume.resp);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[1] |= (u64)FIELD_PREP(CMDQ_RESUME_1_STAG, ent->resume.stag);
 		break;
 	case CMDQ_OP_CMD_SYNC:
 		if (ent->sync.msiaddr) {
-			cmd[0] |= FIELD_PREP(CMDQ_SYNC_0_CS, CMDQ_SYNC_0_CS_IRQ);
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			cmd[0] |= (u64)FIELD_PREP(CMDQ_SYNC_0_CS, (u8)CMDQ_SYNC_0_CS_IRQ);
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 			cmd[1] |= ent->sync.msiaddr & CMDQ_SYNC_1_MSIADDR_MASK;
 		} else {
-			cmd[0] |= FIELD_PREP(CMDQ_SYNC_0_CS, CMDQ_SYNC_0_CS_SEV);
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			cmd[0] |= (u64)FIELD_PREP(CMDQ_SYNC_0_CS, (u8)CMDQ_SYNC_0_CS_SEV);
 		}
-		cmd[0] |= FIELD_PREP(CMDQ_SYNC_0_MSH, ARM_SMMU_SH_ISH);
-		cmd[0] |= FIELD_PREP(CMDQ_SYNC_0_MSIATTR, ARM_SMMU_MEMATTR_OIWB);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[0] |= (u64)FIELD_PREP(CMDQ_SYNC_0_MSH, (u8)ARM_SMMU_SH_ISH);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		cmd[0] |= (u64)FIELD_PREP(CMDQ_SYNC_0_MSIATTR, (u8)ARM_SMMU_MEMATTR_OIWB);
 		break;
 	default:
 		return -ENOENT;
@@ -431,17 +491,20 @@ static void arm_smmu_cmdq_build_sync_cmd(u64 *cmd, struct arm_smmu_device *smmu,
 	 * payload, so the write will zero the entire command on that platform.
 	 */
 	if (smmu->options & ARM_SMMU_OPT_MSIPOLL) {
-		ent.sync.msiaddr = q->base_dma + Q_IDX(&q->llq, prod) *
-				   q->ent_dwords * 8;
+		prod = Q_IDX(&q->llq, prod);
+		ent.sync.msiaddr = q->base_dma + (u64)prod *
+				   q->ent_dwords * 8UL;
 	}
 
 	arm_smmu_cmdq_build_cmd(cmd, &ent);
 }
 
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void __arm_smmu_cmdq_skip_err(struct arm_smmu_device *smmu,
 				     struct arm_smmu_queue *q)
 {
-	static const char * const cerror_str[] = {
+	static const char * const cerror_str[4] = {
 		[CMDQ_ERR_CERROR_NONE_IDX]	= "No error",
 		[CMDQ_ERR_CERROR_ILL_IDX]	= "Illegal command",
 		[CMDQ_ERR_CERROR_ABT_IDX]	= "Abort on command fetch",
@@ -449,9 +512,10 @@ static void __arm_smmu_cmdq_skip_err(struct arm_smmu_device *smmu,
 	};
 
 	int i;
-	u64 cmd[CMDQ_ENT_DWORDS];
+	u64 cmd[CMDQ_ENT_DWORDS] = {0};
 	u32 cons = readl_relaxed(q->cons_reg);
-	u32 idx = FIELD_GET(CMDQ_CONS_ERR, cons);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	u32 idx = (u32)FIELD_GET(CMDQ_CONS_ERR, cons);
 	struct arm_smmu_cmdq_ent cmd_sync = {
 		.opcode = CMDQ_OP_CMD_SYNC,
 	};
@@ -475,6 +539,7 @@ static void __arm_smmu_cmdq_skip_err(struct arm_smmu_device *smmu,
 		return;
 	case CMDQ_ERR_CERROR_ILL_IDX:
 	default:
+		//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
 		break;
 	}
 
@@ -482,9 +547,11 @@ static void __arm_smmu_cmdq_skip_err(struct arm_smmu_device *smmu,
 	 * We may have concurrent producers, so we need to be careful
 	 * not to touch any of the shadow cmdq state.
 	 */
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 	queue_read(cmd, Q_ENT(q, cons), q->ent_dwords);
 	dev_err(smmu->dev, "skipping command in error state:\n");
-	for (i = 0; i < ARRAY_SIZE(cmd); ++i)
+	for (i = 0; i < (int)ARRAY_SIZE(cmd); ++i)
 		dev_err(smmu->dev, "\t0x%016llx\n", (unsigned long long)cmd[i]);
 
 	/* Convert the erroneous command into a CMD_SYNC */
@@ -493,6 +560,8 @@ static void __arm_smmu_cmdq_skip_err(struct arm_smmu_device *smmu,
 		return;
 	}
 
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 	queue_write(Q_ENT(q, cons), cmd, q->ent_dwords);
 }
 
@@ -527,13 +596,14 @@ static void arm_smmu_cmdq_shared_lock(struct arm_smmu_cmdq *cmdq)
 	if (atomic_fetch_inc_relaxed(&cmdq->lock) >= 0)
 		return;
 #else
-	if (atomic_fetch_add(&cmdq->lock, 1) >= 0)
+	if (atomic_fetch_add(&cmdq->lock, 1) >= 0U)
 		return;
 #endif
 
 	do {
+		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
 		val = atomic_cond_read_relaxed(&cmdq->lock, VAL >= 0);
-	} while (atomic_cmpxchg_relaxed(&cmdq->lock, val, val + 1) != val);
+	} while (atomic_cmpxchg_relaxed(&cmdq->lock, (uint64_t)val, (uint64_t)val + 1UL) != (uint64_t)val);
 }
 
 static void arm_smmu_cmdq_shared_unlock(struct arm_smmu_cmdq *cmdq)
@@ -555,7 +625,7 @@ static bool arm_smmu_cmdq_shared_tryunlock(struct arm_smmu_cmdq *cmdq)
 ({									\
 	bool __ret;							\
 	local_irq_save(flags);						\
-	__ret = !atomic_cmpxchg_relaxed(&cmdq->lock, 0, INT_MIN);	\
+	__ret = (atomic_cmpxchg_relaxed(&cmdq->lock, 0UL, (uint64_t)INT_MIN) == 0UL);	\
 	if (!__ret)							\
 		local_irq_restore(flags);				\
 	__ret;								\
@@ -564,11 +634,11 @@ static bool arm_smmu_cmdq_shared_tryunlock(struct arm_smmu_cmdq *cmdq)
 #define arm_smmu_cmdq_exclusive_trylock_irqsave(cmdq, flags)		\
 ({									\
 	bool __ret;							\
-	int val = 0;							\
-	osal_spin_lock_irqsave(&cmdq->cmdq_lock, &flags);	\
-	__ret = !atomic_cmpxchg_relaxed(&cmdq->lock, val, INT_MIN);	\
+	uint64_t val = 0;							\
+	osal_spin_lock_irqsave(&(cmdq)->cmdq_lock, &(flags));	\
+	__ret = (atomic_cmpxchg_relaxed(&(cmdq)->lock, val, (uint64_t)INT_MIN) == 0UL);	\
 	if (!__ret)							\
-		osal_spin_unlock_irqrestore(&cmdq->cmdq_lock, &flags); \
+		osal_spin_unlock_irqrestore(&(cmdq)->cmdq_lock, &(flags)); \
 	__ret;								\
 })
 #endif
@@ -582,8 +652,8 @@ static bool arm_smmu_cmdq_shared_tryunlock(struct arm_smmu_cmdq *cmdq)
 #else
 #define arm_smmu_cmdq_exclusive_unlock_irqrestore(cmdq, flags)		\
 ({									\
-	atomic_set_release(&cmdq->lock, 0);				\
-	osal_spin_unlock_irqrestore(&cmdq->cmdq_lock, &flags); \
+	atomic_set_release(&(cmdq)->lock, 0);				\
+	osal_spin_unlock_irqrestore(&(cmdq)->cmdq_lock, &(flags)); \
 })
 #endif
 
@@ -627,32 +697,36 @@ static bool arm_smmu_cmdq_shared_tryunlock(struct arm_smmu_cmdq *cmdq)
  * SYNC completion and freeing up space in the queue before we think that it is
  * full.
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 static void __arm_smmu_cmdq_poll_set_valid_map(struct arm_smmu_cmdq *cmdq,
 					       u32 sprod, u32 eprod, bool set)
 {
-	u32 swidx, sbidx, ewidx, ebidx;
+	u32 swidx, sbidx, ewidx, ebidx, q_idx;
 	struct arm_smmu_ll_queue llq = {
 		.max_n_shift	= cmdq->q.llq.max_n_shift,
 		.prod		= sprod,
 	};
 
-	ewidx = BIT_WORD(Q_IDX(&llq, eprod));
-	ebidx = Q_IDX(&llq, eprod) % BITS_PER_LONG;
+	q_idx = Q_IDX(&llq, eprod);
+	ewidx = (u32)BIT_WORD((u64)q_idx);
+	ebidx = q_idx % (u32)BITS_PER_LONG;
 
 	while (llq.prod != eprod) {
 		unsigned long mask;
 		osal_atomic_long_t *ptr;
-		u32 limit = BITS_PER_LONG;
+		u32 limit = (u32)BITS_PER_LONG;
 
-		swidx = BIT_WORD(Q_IDX(&llq, llq.prod));
-		sbidx = Q_IDX(&llq, llq.prod) % BITS_PER_LONG;
+		q_idx = Q_IDX(&llq, llq.prod);
+		swidx = (u32)BIT_WORD((u64)q_idx);
+		sbidx = q_idx % (u32)BITS_PER_LONG;
 
 		ptr = &cmdq->valid_map[swidx];
 
 		if ((swidx == ewidx) && (sbidx < ebidx))
 			limit = ebidx;
 
-		mask = GENMASK(limit - 1, sbidx);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		mask = GENMASK((u64)limit - 1UL, sbidx);
 
 		/*
 		 * The valid bit is the inverse of the wrap bit. This means
@@ -669,11 +743,12 @@ static void __arm_smmu_cmdq_poll_set_valid_map(struct arm_smmu_cmdq *cmdq,
 		} else { /* Poll */
 			unsigned long valid;
 
-			valid = (ULONG_MAX + !!Q_WRP(&llq, llq.prod)) & mask;
-			atomic_long_cond_read_relaxed(ptr, (VAL & mask) == valid);
+			valid = (ULONG_MAX + ((Q_WRP(&llq, llq.prod) != 0U) ? 1UL : 0UL)) & mask;
+			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
+			atomic_long_cond_read_relaxed(ptr, ((uint64_t)VAL & mask) == valid);
 		}
 
-		llq.prod = queue_inc_prod_n(&llq, limit - sbidx);
+		llq.prod = queue_inc_prod_n(&llq, (int)limit - (int)sbidx);
 	}
 }
 
@@ -704,6 +779,7 @@ static int arm_smmu_cmdq_poll_until_not_full(struct arm_smmu_device *smmu,
 	 * Try to update our copy of cons by grabbing exclusive cmdq access. If
 	 * that fails, spin until somebody else updates it for us.
 	 */
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
 	if (arm_smmu_cmdq_exclusive_trylock_irqsave(cmdq, flags)) {
 		WRITE_ONCE(cmdq->q.llq.cons, readl_relaxed(cmdq->q.cons_reg));
 		arm_smmu_cmdq_exclusive_unlock_irqrestore(cmdq, flags);
@@ -718,7 +794,7 @@ static int arm_smmu_cmdq_poll_until_not_full(struct arm_smmu_device *smmu,
 			break;
 
 		ret = queue_poll(&qp);
-	} while (!ret);
+	} while (ret == 0);
 
 	return ret;
 }
@@ -733,6 +809,8 @@ static int __arm_smmu_cmdq_poll_until_msi(struct arm_smmu_device *smmu,
 	int ret = 0;
 	struct arm_smmu_queue_poll qp;
 	struct arm_smmu_cmdq *cmdq = arm_smmu_get_cmdq(smmu);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 	u32 *cmd = (u32 *)(Q_ENT(&cmdq->q, llq->prod));
 
 	queue_poll_init(smmu, &qp);
@@ -742,8 +820,9 @@ static int __arm_smmu_cmdq_poll_until_msi(struct arm_smmu_device *smmu,
 	 * into the command queue.
 	 */
 	qp.wfe = false;
-	smp_cond_load_relaxed(cmd, !VAL || (ret = queue_poll(&qp)));
-	llq->cons = ret ? llq->prod : queue_inc_prod_n(llq, 1);
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
+	smp_cond_load_relaxed(cmd, (VAL == 0U) || ((ret = queue_poll(&qp)) != 0));
+	llq->cons = (ret != 0) ? llq->prod : queue_inc_prod_n(llq, 1);
 	return ret;
 }
 
@@ -796,7 +875,7 @@ static int __arm_smmu_cmdq_poll_until_consumed(struct arm_smmu_device *smmu,
 		 * Requires us to see CPU 0's shared_lock() acquisition.
 		 */
 		llq->cons = readl(cmdq->q.cons_reg);
-	} while (!ret);
+	} while (ret == 0);
 
 	return ret;
 }
@@ -820,9 +899,11 @@ static void arm_smmu_cmdq_write_entries(struct arm_smmu_cmdq *cmdq, u64 *cmds,
 	};
 
 	for (i = 0; i < n; ++i) {
-		u64 *cmd = &cmds[i * CMDQ_ENT_DWORDS];
+		u64 *cmd = &cmds[(u32)i * CMDQ_ENT_DWORDS];
 
 		prod = queue_inc_prod_n(&llq, i);
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		queue_write(Q_ENT(&cmdq->q, prod), cmd, CMDQ_ENT_DWORDS);
 	}
 }
@@ -843,6 +924,7 @@ static void arm_smmu_cmdq_write_entries(struct arm_smmu_cmdq *cmdq, u64 *cmds,
  *   insert their own list of commands then all of the commands from one
  *   CPU will appear before any of the commands from the other CPU.
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int arm_smmu_cmdq_issue_cmdlist(struct arm_smmu_device *smmu,
 				       u64 *cmds, int n, bool sync)
 {
@@ -866,7 +948,7 @@ static int arm_smmu_cmdq_issue_cmdlist(struct arm_smmu_device *smmu,
 	do {
 		u64 old;
 
-		while (!queue_has_space(&llq, n + sync)) {
+		while (!queue_has_space(&llq, (u32)n + (sync ? 1U : 0U))) {
 #ifndef __QNX__
 			local_irq_restore(flags);
 #else
@@ -883,7 +965,7 @@ static int arm_smmu_cmdq_issue_cmdlist(struct arm_smmu_device *smmu,
 		}
 
 		head.cons = llq.cons;
-		head.prod = queue_inc_prod_n(&llq, n + sync) |
+		head.prod = queue_inc_prod_n(&llq, n + (sync ? 1 : 0)) |
 					     CMDQ_PROD_OWNED_FLAG;
 
 		old = cmpxchg_relaxed(&cmdq->q.llq.val, llq.val, head.val);
@@ -893,7 +975,7 @@ static int arm_smmu_cmdq_issue_cmdlist(struct arm_smmu_device *smmu,
 
 		llq.val = old;
 	} while (1);
-	owner = !(llq.prod & CMDQ_PROD_OWNED_FLAG);
+	owner = ((llq.prod & CMDQ_PROD_OWNED_FLAG) == 0U);
 	head.prod &= ~CMDQ_PROD_OWNED_FLAG;
 	llq.prod &= ~CMDQ_PROD_OWNED_FLAG;
 
@@ -905,6 +987,8 @@ static int arm_smmu_cmdq_issue_cmdlist(struct arm_smmu_device *smmu,
 	if (sync) {
 		prod = queue_inc_prod_n(&llq, n);
 		arm_smmu_cmdq_build_sync_cmd(cmd_sync, smmu, &cmdq->q, prod);
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
 		queue_write(Q_ENT(&cmdq->q, prod), cmd_sync, CMDQ_ENT_DWORDS);
 
 		/*
@@ -927,7 +1011,8 @@ static int arm_smmu_cmdq_issue_cmdlist(struct arm_smmu_device *smmu,
 	/* 4. If we are the owner, take control of the SMMU hardware */
 	if (owner) {
 		/* a. Wait for previous owner to finish */
-		atomic_cond_read_relaxed(&cmdq->owner_prod, VAL == llq.prod);
+		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
+		atomic_cond_read_relaxed(&cmdq->owner_prod, (u32)VAL == llq.prod);
 
 		/* b. Stop gathering work by clearing the owned flag */
 		prod = atomic_fetch_andnot_relaxed(CMDQ_PROD_OWNED_FLAG,
@@ -952,7 +1037,7 @@ static int arm_smmu_cmdq_issue_cmdlist(struct arm_smmu_device *smmu,
 		 * Make sure we've updated the hardware first, so that we don't
 		 * race to update prod and potentially move it backwards.
 		 */
-		atomic_set_release(&cmdq->owner_prod, prod);
+		atomic_set_release(&cmdq->owner_prod, (int)prod);
 	}
 
 	/* 5. If we are inserting a CMD_SYNC, we must wait for it to complete */
@@ -1023,14 +1108,14 @@ static void arm_smmu_cmdq_batch_add(struct arm_smmu_device *smmu,
 				    struct arm_smmu_cmdq_batch *cmds,
 				    struct arm_smmu_cmdq_ent *cmd)
 {
-	int index;
+	u32 index;
 
-	if (cmds->num == CMDQ_BATCH_ENTRIES) {
+	if ((u64)(cmds->num) == CMDQ_BATCH_ENTRIES) {
 		arm_smmu_cmdq_issue_cmdlist(smmu, cmds->cmds, cmds->num, false);
 		cmds->num = 0;
 	}
 
-	index = cmds->num * CMDQ_ENT_DWORDS;
+	index = (u32)(cmds->num) * CMDQ_ENT_DWORDS;
 	if (unlikely(arm_smmu_cmdq_build_cmd(&cmds->cmds[index], cmd))) {
 		dev_warn(smmu->dev, "ignoring unknown CMDQ opcode 0x%x\n",
 			 cmd->opcode);
@@ -1087,11 +1172,14 @@ static int arm_smmu_page_response(struct device *dev,
 #endif
 
 /* Context descriptor manipulation functions */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 void arm_smmu_tlb_inv_asid(struct arm_smmu_device *smmu, u16 asid)
 {
 	struct arm_smmu_cmdq_ent cmd = {
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		.opcode	= smmu->features & ARM_SMMU_FEAT_E2H ?
-			CMDQ_OP_TLBI_EL2_ASID : CMDQ_OP_TLBI_NH_ASID,
+				CMDQ_OP_TLBI_EL2_ASID : CMDQ_OP_TLBI_NH_ASID,
 		.tlbi.asid = asid,
 	};
 
@@ -1109,7 +1197,7 @@ static void arm_smmu_sync_cd(struct arm_smmu_domain *smmu_domain,
 	struct arm_smmu_cmdq_ent cmd = {
 		.opcode	= CMDQ_OP_CFGI_CD,
 		.cfgi	= {
-			.ssid	= ssid,
+			.ssid	= (uint32_t)ssid,
 			.leaf	= leaf,
 		},
 	};
@@ -1117,6 +1205,9 @@ static void arm_smmu_sync_cd(struct arm_smmu_domain *smmu_domain,
 	cmds.num = 0;
 
 	osal_spin_lock_irqsave(&smmu_domain->devices_lock, &flags);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	osal_list_for_each_entry(master, &smmu_domain->devices, domain_head) {
 		for (i = 0; i < master->num_streams; i++) {
 			cmd.cfgi.sid = master->streams[i].id;
@@ -1137,9 +1228,10 @@ static int arm_smmu_alloc_cd_leaf_table(struct arm_smmu_device *smmu,
 	l1_desc->l2ptr = dmam_alloc_coherent(smmu->dev, size,
 					     &l1_desc->l2ptr_dma, GFP_KERNEL);
 #else
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	l1_desc->l2ptr = hobot_smmu_mem_alloc(size, &l1_desc->l2ptr_dma, 0);
 #endif
-	if (!l1_desc->l2ptr) {
+	if (l1_desc->l2ptr == NULL) {
 		dev_warn(smmu->dev,
 			 "failed to allocate context descriptor table\n");
 		return -ENOMEM;
@@ -1150,6 +1242,7 @@ static int arm_smmu_alloc_cd_leaf_table(struct arm_smmu_device *smmu,
 static void arm_smmu_write_cd_l1_desc(__le64 *dst,
 				      struct arm_smmu_l1_ctx_desc *l1_desc)
 {
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	u64 val = (l1_desc->l2ptr_dma & CTXDESC_L1_DESC_L2PTR_MASK) |
 		  CTXDESC_L1_DESC_V;
 
@@ -1166,24 +1259,29 @@ static __le64 *arm_smmu_get_cd_ptr(struct arm_smmu_domain *smmu_domain,
 	struct arm_smmu_device *smmu = smmu_domain->smmu;
 	struct arm_smmu_ctx_desc_cfg *cdcfg = &smmu_domain->s1_cfg.cdcfg;
 
-	if (smmu_domain->s1_cfg.s1fmt == STRTAB_STE_0_S1FMT_LINEAR)
+	if (smmu_domain->s1_cfg.s1fmt == (u8)STRTAB_STE_0_S1FMT_LINEAR)
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		return cdcfg->cdtab + ssid * CTXDESC_CD_DWORDS;
 
 	idx = ssid >> CTXDESC_SPLIT;
 	l1_desc = &cdcfg->l1_desc[idx];
-	if (!l1_desc->l2ptr) {
+	if (l1_desc->l2ptr == NULL) {
 		if (arm_smmu_alloc_cd_leaf_table(smmu, l1_desc))
 			return NULL;
 
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		l1ptr = cdcfg->cdtab + idx * CTXDESC_L1_DESC_DWORDS;
 		arm_smmu_write_cd_l1_desc(l1ptr, l1_desc);
 		/* An invalid L1CD can be cached */
-		arm_smmu_sync_cd(smmu_domain, ssid, false);
+		arm_smmu_sync_cd(smmu_domain, (int)ssid, false);
 	}
-	idx = ssid & (CTXDESC_L2_ENTRIES - 1);
+	idx = ssid & (CTXDESC_L2_ENTRIES - 1U);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	return l1_desc->l2ptr + idx * CTXDESC_CD_DWORDS;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int arm_smmu_write_ctx_desc(struct arm_smmu_domain *smmu_domain, int ssid,
 			    struct arm_smmu_ctx_desc *cd)
 {
@@ -1202,28 +1300,34 @@ int arm_smmu_write_ctx_desc(struct arm_smmu_domain *smmu_domain, int ssid,
 	bool cd_live;
 	__le64 *cdptr;
 
-	if (WARN_ON(ssid >= (1 << smmu_domain->s1_cfg.s1cdmax)))
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	if (WARN_ON(ssid >= (int)(1U << smmu_domain->s1_cfg.s1cdmax)) != 0)
 		return -E2BIG;
 
-	cdptr = arm_smmu_get_cd_ptr(smmu_domain, ssid);
-	if (!cdptr)
+	cdptr = arm_smmu_get_cd_ptr(smmu_domain, (u32)ssid);
+	if (cdptr == NULL)
 		return -ENOMEM;
 
 	val = le64_to_cpu(cdptr[0]);
-	cd_live = !!(val & CTXDESC_CD_0_V);
+	cd_live = ((val & CTXDESC_CD_0_V) != 0UL);
 
-	if (!cd) { /* (5) */
+	if (cd == NULL) { /* (5) */
 		val = 0;
 	} else if (cd == &quiet_cd) { /* (4) */
 		val |= CTXDESC_CD_0_TCR_EPD0;
 	} else if (cd_live) { /* (3) */
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		val &= ~CTXDESC_CD_0_ASID;
-		val |= FIELD_PREP(CTXDESC_CD_0_ASID, cd->asid);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		val |= (u64)FIELD_PREP(CTXDESC_CD_0_ASID, cd->asid);
 		/*
 		 * Until CD+TLB invalidation, both ASIDs may be used for tagging
 		 * this substream's traffic
 		 */
 	} else { /* (1) and (2) */
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		cdptr[1] = cpu_to_le64(cd->ttbr & CTXDESC_CD_1_TTB0_MASK);
 		cdptr[2] = 0;
 		cdptr[3] = cpu_to_le64(cd->mair);
@@ -1240,9 +1344,10 @@ int arm_smmu_write_ctx_desc(struct arm_smmu_domain *smmu_domain, int ssid,
 			CTXDESC_CD_0_ENDI |
 #endif
 			CTXDESC_CD_0_R | CTXDESC_CD_0_A |
-			(cd->mm ? 0 : CTXDESC_CD_0_ASET) |
+			((cd->mm != NULL) ? 0U : CTXDESC_CD_0_ASET) |
 			CTXDESC_CD_0_AA64 |
-			FIELD_PREP(CTXDESC_CD_0_ASID, cd->asid) |
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			(u64)FIELD_PREP(CTXDESC_CD_0_ASID, cd->asid) |
 			CTXDESC_CD_0_V;
 
 		if (smmu_domain->stall_enabled)
@@ -1272,17 +1377,17 @@ static int arm_smmu_alloc_cd_tables(struct arm_smmu_domain *smmu_domain)
 	struct arm_smmu_s1_cfg *cfg = &smmu_domain->s1_cfg;
 	struct arm_smmu_ctx_desc_cfg *cdcfg = &cfg->cdcfg;
 
-	max_contexts = 1 << cfg->s1cdmax;
+	max_contexts = 1UL << cfg->s1cdmax;
 
-	if (!(smmu->features & ARM_SMMU_FEAT_2_LVL_CDTAB) ||
-	    max_contexts <= CTXDESC_L2_ENTRIES) {
+	if (((smmu->features & ARM_SMMU_FEAT_2_LVL_CDTAB) == 0U) ||
+	    (max_contexts <= CTXDESC_L2_ENTRIES)) {
 		cfg->s1fmt = STRTAB_STE_0_S1FMT_LINEAR;
-		cdcfg->num_l1_ents = max_contexts;
+		cdcfg->num_l1_ents = (uint32_t)max_contexts;
 
 		l1size = max_contexts * (CTXDESC_CD_DWORDS << 3);
 	} else {
 		cfg->s1fmt = STRTAB_STE_0_S1FMT_64K_L2;
-		cdcfg->num_l1_ents = DIV_ROUND_UP(max_contexts,
+		cdcfg->num_l1_ents = (uint32_t)DIV_ROUND_UP(max_contexts,
 						  CTXDESC_L2_ENTRIES);
 
 #ifndef __QNX__
@@ -1290,31 +1395,34 @@ static int arm_smmu_alloc_cd_tables(struct arm_smmu_domain *smmu_domain)
 					      sizeof(*cdcfg->l1_desc),
 					      GFP_KERNEL);
 #else
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 		cdcfg->l1_desc = osal_kzalloc(cdcfg->num_l1_ents * sizeof(*cdcfg->l1_desc),
 					      GFP_KERNEL);
 #endif
-		if (!cdcfg->l1_desc)
+		if (cdcfg->l1_desc == NULL)
 			return -ENOMEM;
 
-		l1size = cdcfg->num_l1_ents * (CTXDESC_L1_DESC_DWORDS << 3);
+		l1size = (u64)(cdcfg->num_l1_ents) * ((u64)CTXDESC_L1_DESC_DWORDS << 3);
 	}
 
 #ifndef __QNX__
 	cdcfg->cdtab = dmam_alloc_coherent(smmu->dev, l1size, &cdcfg->cdtab_dma,
 					   GFP_KERNEL);
 #else
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	cdcfg->cdtab = hobot_smmu_mem_alloc(l1size, &cdcfg->cdtab_dma, 0);
 #endif
-	if (!cdcfg->cdtab) {
+	if (cdcfg->cdtab == NULL) {
 		dev_warn(smmu->dev, "failed to allocate context descriptor\n");
 		ret = -ENOMEM;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_free_l1;
 	}
 
 	return 0;
 
 err_free_l1:
-	if (cdcfg->l1_desc) {
+	if (cdcfg->l1_desc != NULL) {
 #ifndef __QNX__
 		devm_kfree(smmu->dev, cdcfg->l1_desc);
 #else
@@ -1328,19 +1436,22 @@ err_free_l1:
 #ifndef __QNX__
 static void arm_smmu_free_cd_tables(struct arm_smmu_domain *smmu_domain)
 #else
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 void arm_smmu_free_cd_tables(struct arm_smmu_domain *smmu_domain)
 #endif
 {
 	int i;
 	size_t size, l1size;
+#ifndef __QNX__
 	struct arm_smmu_device *smmu = smmu_domain->smmu;
+#endif
 	struct arm_smmu_ctx_desc_cfg *cdcfg = &smmu_domain->s1_cfg.cdcfg;
 
-	if (cdcfg->l1_desc) {
+	if (cdcfg->l1_desc != NULL) {
 		size = CTXDESC_L2_ENTRIES * (CTXDESC_CD_DWORDS << 3);
 
-		for (i = 0; i < cdcfg->num_l1_ents; i++) {
-			if (!cdcfg->l1_desc[i].l2ptr)
+		for (i = 0; i < (int)(cdcfg->num_l1_ents); i++) {
+			if (cdcfg->l1_desc[i].l2ptr == NULL)
 				continue;
 
 #ifndef __QNX__
@@ -1358,9 +1469,9 @@ void arm_smmu_free_cd_tables(struct arm_smmu_domain *smmu_domain)
 #endif
 		cdcfg->l1_desc = NULL;
 
-		l1size = cdcfg->num_l1_ents * (CTXDESC_L1_DESC_DWORDS << 3);
+		l1size = (u64)(cdcfg->num_l1_ents) * ((u64)CTXDESC_L1_DESC_DWORDS << 3);
 	} else {
-		l1size = cdcfg->num_l1_ents * (CTXDESC_CD_DWORDS << 3);
+		l1size = (u64)(cdcfg->num_l1_ents) * ((u64)CTXDESC_CD_DWORDS << 3);
 	}
 #ifndef __QNX__
 	dmam_free_coherent(smmu->dev, l1size, cdcfg->cdtab, cdcfg->cdtab_dma);
@@ -1371,12 +1482,14 @@ void arm_smmu_free_cd_tables(struct arm_smmu_domain *smmu_domain)
 	cdcfg->cdtab = NULL;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 bool arm_smmu_free_asid(struct arm_smmu_ctx_desc *cd)
 {
 	bool free;
+#ifndef __QNX__
 	struct arm_smmu_ctx_desc *old_cd;
-
-	if (!cd->asid)
+#endif
+	if (cd->asid == 0U)
 		return false;
 
 	free = refcount_dec_and_test(&cd->refs);
@@ -1385,7 +1498,7 @@ bool arm_smmu_free_asid(struct arm_smmu_ctx_desc *cd)
 		old_cd = xa_erase(&arm_smmu_asid_xa, cd->asid);
 		WARN_ON(old_cd != cd);
 #else
-		idr_remove(&arm_smmu_asid_xa, cd->asid);
+		idr_remove(&arm_smmu_asid_xa, (int)cd->asid);
 #endif
 	}
 	return free;
@@ -1397,7 +1510,9 @@ arm_smmu_write_strtab_l1_desc(__le64 *dst, struct arm_smmu_strtab_l1_desc *desc)
 {
 	uint64_t val = 0;
 
-	val |= FIELD_PREP(STRTAB_L1_DESC_SPAN, desc->span);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	val |= (u64)FIELD_PREP(STRTAB_L1_DESC_SPAN, desc->span);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	val |= desc->l2ptr_dma & STRTAB_L1_DESC_L2PTR_MASK;
 
 	/* See comment in arm_smmu_write_ctx_desc() */
@@ -1417,6 +1532,8 @@ static void arm_smmu_sync_ste_for_sid(struct arm_smmu_device *smmu, u32 sid)
 	arm_smmu_cmdq_issue_cmd_with_sync(smmu, &cmd);
 }
 
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void arm_smmu_write_strtab_ent(struct arm_smmu_master *master, u32 sid,
 				      __le64 *dst)
 {
@@ -1449,12 +1566,12 @@ static void arm_smmu_write_strtab_ent(struct arm_smmu_master *master, u32 sid,
 		},
 	};
 
-	if (master) {
+	if (master != NULL) {
 		smmu_domain = master->domain;
 		smmu = master->smmu;
 	}
 
-	if (smmu_domain) {
+	if (smmu_domain != NULL) {
 		switch (smmu_domain->stage) {
 		case ARM_SMMU_DOMAIN_S1:
 			s1_cfg = &smmu_domain->s1_cfg;
@@ -1464,11 +1581,13 @@ static void arm_smmu_write_strtab_ent(struct arm_smmu_master *master, u32 sid,
 			s2_cfg = &smmu_domain->s2_cfg;
 			break;
 		default:
+			//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
 			break;
 		}
 	}
 
 	if (val & STRTAB_STE_0_V) {
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		switch (FIELD_GET(STRTAB_STE_0_CFG, val)) {
 		case STRTAB_STE_0_CFG_BYPASS:
 			break;
@@ -1477,6 +1596,7 @@ static void arm_smmu_write_strtab_ent(struct arm_smmu_master *master, u32 sid,
 			ste_live = true;
 			break;
 		case STRTAB_STE_0_CFG_ABORT:
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 			BUG_ON(!disable_bypass);
 			break;
 		default:
@@ -1488,65 +1608,80 @@ static void arm_smmu_write_strtab_ent(struct arm_smmu_master *master, u32 sid,
 	val = STRTAB_STE_0_V;
 
 	/* Bypass/fault */
-	if (!smmu_domain || !(s1_cfg || s2_cfg)) {
-		if (!smmu_domain && disable_bypass)
-			val |= FIELD_PREP(STRTAB_STE_0_CFG, STRTAB_STE_0_CFG_ABORT);
+	if ((smmu_domain == NULL) || !(s1_cfg != NULL || s2_cfg != NULL)) {
+		if ((smmu_domain == NULL) && disable_bypass)
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			val |= (u64)FIELD_PREP(STRTAB_STE_0_CFG, (u8)STRTAB_STE_0_CFG_ABORT);
 		else
-			val |= FIELD_PREP(STRTAB_STE_0_CFG, STRTAB_STE_0_CFG_BYPASS);
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			val |= (u64)FIELD_PREP(STRTAB_STE_0_CFG, (u8)STRTAB_STE_0_CFG_BYPASS);
 
 		dst[0] = cpu_to_le64(val);
-		dst[1] = cpu_to_le64(FIELD_PREP(STRTAB_STE_1_SHCFG,
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		dst[1] = cpu_to_le64((u64)FIELD_PREP(STRTAB_STE_1_SHCFG,
 						STRTAB_STE_1_SHCFG_INCOMING));
 		dst[2] = 0; /* Nuke the VMID */
 		/*
 		 * The SMMU can perform negative caching, so we must sync
 		 * the STE regardless of whether the old value was live.
 		 */
-		if (smmu)
+		if (smmu != NULL)
 			arm_smmu_sync_ste_for_sid(smmu, sid);
 		return;
 	}
 
-	if (s1_cfg) {
-		u64 strw = smmu->features & ARM_SMMU_FEAT_E2H ?
+	if (s1_cfg != NULL) {
+		u64 strw = ((smmu->features & ((ARM_SMMU_FEAT_E2H != 0U) ? 1U : 0U)) != 0U) ?
 			STRTAB_STE_1_STRW_EL2 : STRTAB_STE_1_STRW_NSEL1;
 
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		BUG_ON(ste_live);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		dst[1] = cpu_to_le64(
-			 FIELD_PREP(STRTAB_STE_1_S1DSS, STRTAB_STE_1_S1DSS_SSID0) |
-			 FIELD_PREP(STRTAB_STE_1_S1CIR, STRTAB_STE_1_S1C_CACHE_WBRA) |
-			 FIELD_PREP(STRTAB_STE_1_S1COR, STRTAB_STE_1_S1C_CACHE_WBRA) |
-			 FIELD_PREP(STRTAB_STE_1_S1CSH, ARM_SMMU_SH_ISH) |
-			 FIELD_PREP(STRTAB_STE_1_STRW, strw));
+			 (u64)FIELD_PREP(STRTAB_STE_1_S1DSS, (u8)STRTAB_STE_1_S1DSS_SSID0) |
+			 (u64)FIELD_PREP(STRTAB_STE_1_S1CIR, STRTAB_STE_1_S1C_CACHE_WBRA) |
+			 (u64)FIELD_PREP(STRTAB_STE_1_S1COR, STRTAB_STE_1_S1C_CACHE_WBRA) |
+			 (u64)FIELD_PREP(STRTAB_STE_1_S1CSH, (u8)ARM_SMMU_SH_ISH) |
+			 (u64)FIELD_PREP(STRTAB_STE_1_STRW, strw));
 
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		if (smmu->features & ARM_SMMU_FEAT_STALLS &&
 		    !master->stall_enabled)
 			dst[1] |= cpu_to_le64(STRTAB_STE_1_S1STALLD);
 
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		val |= (s1_cfg->cdcfg.cdtab_dma & STRTAB_STE_0_S1CTXPTR_MASK) |
-			FIELD_PREP(STRTAB_STE_0_CFG, STRTAB_STE_0_CFG_S1_TRANS) |
-			FIELD_PREP(STRTAB_STE_0_S1CDMAX, s1_cfg->s1cdmax) |
-			FIELD_PREP(STRTAB_STE_0_S1FMT, s1_cfg->s1fmt);
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			(u64)FIELD_PREP(STRTAB_STE_0_CFG, (u8)STRTAB_STE_0_CFG_S1_TRANS) |
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			(u64)FIELD_PREP(STRTAB_STE_0_S1CDMAX, s1_cfg->s1cdmax) |
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			(u64)FIELD_PREP(STRTAB_STE_0_S1FMT, s1_cfg->s1fmt);
 	}
 
-	if (s2_cfg) {
+	if (s2_cfg != NULL) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 		BUG_ON(ste_live);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		dst[2] = cpu_to_le64(
-			 FIELD_PREP(STRTAB_STE_2_S2VMID, s2_cfg->vmid) |
-			 FIELD_PREP(STRTAB_STE_2_VTCR, s2_cfg->vtcr) |
+			 (u64)FIELD_PREP(STRTAB_STE_2_S2VMID, s2_cfg->vmid) |
+			 (u64)FIELD_PREP(STRTAB_STE_2_VTCR, s2_cfg->vtcr) |
 #ifdef __BIG_ENDIAN
 			 STRTAB_STE_2_S2ENDI |
 #endif
 			 STRTAB_STE_2_S2PTW | STRTAB_STE_2_S2AA64 |
 			 STRTAB_STE_2_S2R);
 
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		dst[3] = cpu_to_le64(s2_cfg->vttbr & STRTAB_STE_3_S2TTB_MASK);
 
-		val |= FIELD_PREP(STRTAB_STE_0_CFG, STRTAB_STE_0_CFG_S2_TRANS);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		val |= (u64)FIELD_PREP(STRTAB_STE_0_CFG, (u8)STRTAB_STE_0_CFG_S2_TRANS);
 	}
 
 	if (master->ats_enabled)
-		dst[1] |= cpu_to_le64(FIELD_PREP(STRTAB_STE_1_EATS,
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		dst[1] |= cpu_to_le64((u64)FIELD_PREP(STRTAB_STE_1_EATS,
 						 STRTAB_STE_1_EATS_TRANS));
 
 	arm_smmu_sync_ste_for_sid(smmu, sid);
@@ -1555,25 +1690,30 @@ static void arm_smmu_write_strtab_ent(struct arm_smmu_master *master, u32 sid,
 	arm_smmu_sync_ste_for_sid(smmu, sid);
 
 	/* It's likely that we'll want to use the new STE soon */
-	if (!(smmu->options & ARM_SMMU_OPT_SKIP_PREFETCH))
+	if ((smmu->options & ARM_SMMU_OPT_SKIP_PREFETCH) == 0U)
 		arm_smmu_cmdq_issue_cmd(smmu, &prefetch_cmd);
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 static void arm_smmu_init_bypass_stes(__le64 *strtab, unsigned int nent, bool force)
 {
 	unsigned int i;
 	uint64_t val = STRTAB_STE_0_V;
 
 	if (disable_bypass && !force)
-		val |= FIELD_PREP(STRTAB_STE_0_CFG, STRTAB_STE_0_CFG_ABORT);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		val |= (u64)FIELD_PREP(STRTAB_STE_0_CFG, (u8)STRTAB_STE_0_CFG_ABORT);
 	else
-		val |= FIELD_PREP(STRTAB_STE_0_CFG, STRTAB_STE_0_CFG_BYPASS);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		val |= (u64)FIELD_PREP(STRTAB_STE_0_CFG, (u8)STRTAB_STE_0_CFG_BYPASS);
 
 	for (i = 0; i < nent; ++i) {
 		strtab[0] = cpu_to_le64(val);
-		strtab[1] = cpu_to_le64(FIELD_PREP(STRTAB_STE_1_SHCFG,
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		strtab[1] = cpu_to_le64((u64)FIELD_PREP(STRTAB_STE_1_SHCFG,
 						   STRTAB_STE_1_SHCFG_INCOMING));
 		strtab[2] = 0;
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		strtab += STRTAB_STE_DWORDS;
 	}
 }
@@ -1585,27 +1725,29 @@ static int arm_smmu_init_l2_strtab(struct arm_smmu_device *smmu, u32 sid)
 	struct arm_smmu_strtab_cfg *cfg = &smmu->strtab_cfg;
 	struct arm_smmu_strtab_l1_desc *desc = &cfg->l1_desc[sid >> STRTAB_SPLIT];
 
-	if (desc->l2ptr)
+	if (desc->l2ptr != NULL)
 		return 0;
 
-	size = 1 << (STRTAB_SPLIT + ilog2(STRTAB_STE_DWORDS) + 3);
+	size = 1UL << (STRTAB_SPLIT + (uint32_t)ilog2(STRTAB_STE_DWORDS) + 3U);
 	strtab = &cfg->strtab[(sid >> STRTAB_SPLIT) * STRTAB_L1_DESC_DWORDS];
 
-	desc->span = STRTAB_SPLIT + 1;
+	desc->span = STRTAB_SPLIT + 1U;
 #ifndef __QNX__
 	desc->l2ptr = dmam_alloc_coherent(smmu->dev, size, &desc->l2ptr_dma,
 					  GFP_KERNEL);
 #else
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	desc->l2ptr = hobot_smmu_mem_alloc(size, &desc->l2ptr_dma, 0);
 #endif
-	if (!desc->l2ptr) {
+	if (desc->l2ptr == NULL) {
 		dev_err(smmu->dev,
 			"failed to allocate l2 stream table for SID %u\n",
 			sid);
 		return -ENOMEM;
 	}
 
-	arm_smmu_init_bypass_stes(desc->l2ptr, 1 << STRTAB_SPLIT, false);
+	arm_smmu_init_bypass_stes(desc->l2ptr, 1U << STRTAB_SPLIT, false);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	arm_smmu_write_strtab_l1_desc(strtab, desc);
 	return 0;
 }
@@ -1621,7 +1763,10 @@ arm_smmu_find_master(struct arm_smmu_device *smmu, u32 sid)
 #endif
 
 	node = smmu->streams.rb_node;
-	while (node) {
+	while (node != NULL) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 		stream = rb_entry(node, struct arm_smmu_stream, node);
 		if (stream->id < sid)
 			node = node->rb_right;
@@ -1634,61 +1779,68 @@ arm_smmu_find_master(struct arm_smmu_device *smmu, u32 sid)
 	return NULL;
 }
 
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int arm_smmu_handle_evt(struct arm_smmu_device *smmu, u64 *evt)
 {
-	int ret;
+	int ret = 0;
+#ifndef __QNX__
 	u32 reason;
 	u32 perm = 0;
+#endif
 	struct arm_smmu_master *master;
-	bool ssid_valid = evt[0] & EVTQ_0_SSV;
-	u32 sid = FIELD_GET(EVTQ_0_SID, evt[0]);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	u32 sid = (u32)FIELD_GET(EVTQ_0_SID, evt[0]);
 #ifndef __QNX__
+	bool ssid_valid = ((evt[0] & EVTQ_0_SSV) != 0UL);
 	struct iommu_fault_event fault_evt = { };
 	struct iommu_fault *flt = &fault_evt.fault;
 #endif
 	static DEFINE_RATELIMIT_STATE(rs, DEFAULT_RATELIMIT_INTERVAL,
 				      DEFAULT_RATELIMIT_BURST);
 
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	switch (FIELD_GET(EVTQ_0_ID, evt[0])) {
 	case EVT_ID_TRANSLATION_FAULT:
-		reason = IOMMU_FAULT_REASON_PTE_FETCH;
 #ifndef __QNX__
-		if (!__ratelimit(&rs))
+		reason = (u32)IOMMU_FAULT_REASON_PTE_FETCH;
+		if (__ratelimit(&rs) == 0)
 #else
-		if (!__ratelimit(&rs, __func__))
+		if (__ratelimit(&rs, __func__) == 0)
 #endif
 			break;
 		dev_err(smmu->dev, "iommu pte fetch failed, sid: 0x%08x, input address: 0x%016llx\n",
 				sid, (unsigned long long)evt[2]);
 		break;
 	case EVT_ID_ADDR_SIZE_FAULT:
-		reason = IOMMU_FAULT_REASON_OOR_ADDRESS;
 #ifndef __QNX__
-		if (!__ratelimit(&rs))
+		reason = (u32)IOMMU_FAULT_REASON_OOR_ADDRESS;
+		if (__ratelimit(&rs) == 0)
 #else
-		if (!__ratelimit(&rs, __func__))
+		if (__ratelimit(&rs, __func__) == 0)
 #endif
 			break;
 		dev_err(smmu->dev, "iommu address size error, sid: 0x%08x, input address: 0x%016llx\n",
 				sid, (unsigned long long)evt[2]);
 		break;
 	case EVT_ID_ACCESS_FAULT:
-		reason = IOMMU_FAULT_REASON_ACCESS;
 #ifndef __QNX__
-		if (!__ratelimit(&rs))
+		reason = (u32)IOMMU_FAULT_REASON_ACCESS;
+		if (__ratelimit(&rs) == 0)
 #else
-		if (!__ratelimit(&rs, __func__))
+		if (__ratelimit(&rs, __func__) == 0)
 #endif
 			break;
 		dev_err(smmu->dev, "iommu access error, sid: 0x%08x, input address: 0x%016llx\n",
 				sid, (unsigned long long)evt[2]);
 		break;
 	case EVT_ID_PERMISSION_FAULT:
-		reason = IOMMU_FAULT_REASON_PERMISSION;
 #ifndef __QNX__
-		if (!__ratelimit(&rs))
+		reason = (u32)IOMMU_FAULT_REASON_PERMISSION;
+		if (__ratelimit(&rs) == 0)
 #else
-		if (!__ratelimit(&rs, __func__))
+		if (__ratelimit(&rs, __func__) == 0)
 #endif
 			break;
 		dev_err(smmu->dev, "iommu permission error, sid: 0x%08x, input address: 0x%016llx\n",
@@ -1700,16 +1852,16 @@ static int arm_smmu_handle_evt(struct arm_smmu_device *smmu, u64 *evt)
 
 	if (FIELD_GET(EVTQ_1_RnW, evt[1]) != 0U) {
 #ifndef __QNX__
-		if (__ratelimit(&rs))
+		if (__ratelimit(&rs) != 0)
 #else
-		if (!__ratelimit(&rs, __func__))
+		if (__ratelimit(&rs, __func__) == 0)
 #endif
 			dev_err(smmu->dev, "RnW: access read\n");
 	} else {
 #ifndef __QNX__
-		if (__ratelimit(&rs))
+		if (__ratelimit(&rs) != 0)
 #else
-		if (!__ratelimit(&rs, __func__))
+		if (__ratelimit(&rs, __func__) == 0)
 #endif
 			dev_err(smmu->dev, "RnW: access write\n");
 	}
@@ -1718,6 +1870,7 @@ static int arm_smmu_handle_evt(struct arm_smmu_device *smmu, u64 *evt)
 	if (evt[1] & EVTQ_1_S2)
 		return -EFAULT;
 
+#ifndef __QNX__
 	if (evt[1] & EVTQ_1_RnW)
 		perm |= IOMMU_FAULT_PERM_READ;
 	else
@@ -1729,7 +1882,6 @@ static int arm_smmu_handle_evt(struct arm_smmu_device *smmu, u64 *evt)
 	if (evt[1] & EVTQ_1_PnU)
 		perm |= IOMMU_FAULT_PERM_PRIV;
 
-#ifndef __QNX__
 	if (evt[1] & EVTQ_1_STALL) {
 		flt->type = IOMMU_FAULT_PAGE_REQ;
 		flt->prm = (struct iommu_fault_page_request) {
@@ -1761,8 +1913,9 @@ static int arm_smmu_handle_evt(struct arm_smmu_device *smmu, u64 *evt)
 
 	osal_mutex_lock(&smmu->streams_mutex);
 	master = arm_smmu_find_master(smmu, sid);
-	if (!master) {
+	if (master == NULL) {
 		ret = -EINVAL;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out_unlock;
 	}
 
@@ -1784,9 +1937,11 @@ out_unlock:
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static irqreturn_t arm_smmu_evtq_thread(int irq, void *dev)
 {
 	int i, ret;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	struct arm_smmu_device *smmu = dev;
 	struct arm_smmu_queue *q = &smmu->evtq.q;
 	struct arm_smmu_ll_queue *llq = &q->llq;
@@ -1795,22 +1950,24 @@ static irqreturn_t arm_smmu_evtq_thread(int irq, void *dev)
 	u64 evt[EVTQ_ENT_DWORDS];
 
 	do {
-		while (!queue_remove_raw(q, evt)) {
-			u8 id = FIELD_GET(EVTQ_0_ID, evt[0]);
-			uint32_t sid = FIELD_GET(EVTQ_0_SID, evt[0]);
-
+		while (queue_remove_raw(q, evt) == 0) {
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			u8 id = (u8)FIELD_GET(EVTQ_0_ID, evt[0]);
+#ifndef __QNX__
+			uint32_t sid = (uint32_t)FIELD_GET(EVTQ_0_SID, evt[0]);
+#endif
 			ret = arm_smmu_handle_evt(smmu, evt);
 #ifndef __QNX__
-			if (!ret || !__ratelimit(&rs))
+			if ((ret  == 0) || (__ratelimit(&rs) == 0))
 				continue;
 			(void)hobot_smmu_devname_print_by_sid(smmu, sid);
 #else
-			if (!__ratelimit(&rs, __func__))
+			if (__ratelimit(&rs, __func__) == 0)
 				continue;
 #endif
 
 			dev_info(smmu->dev, "event 0x%02x received:\n", id);
-			for (i = 0; i < ARRAY_SIZE(evt); ++i)
+			for (i = 0; i < (int)(ARRAY_SIZE(evt)); ++i)
 				dev_info(smmu->dev, "\t0x%016llx\n",
 					 (unsigned long long)evt[i]);
 #ifndef __QNX__
@@ -1879,7 +2036,7 @@ static irqreturn_t arm_smmu_priq_thread(int irq, void *dev)
 	u64 evt[PRIQ_ENT_DWORDS];
 
 	do {
-		while (!queue_remove_raw(q, evt))
+		while (queue_remove_raw(q, evt) == 0)
 			arm_smmu_handle_ppr(smmu, evt);
 
 		if (queue_sync_prod_in(q) == -EOVERFLOW)
@@ -1895,24 +2052,27 @@ static irqreturn_t arm_smmu_priq_thread(int irq, void *dev)
 #endif
 
 static int arm_smmu_device_disable(struct arm_smmu_device *smmu);
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static irqreturn_t arm_smmu_gerror_handler(int irq, void *dev)
 {
 	u32 gerror, gerrorn, active;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	struct arm_smmu_device *smmu = dev;
 
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	gerror = readl_relaxed(smmu->base + ARM_SMMU_GERROR);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	gerrorn = readl_relaxed(smmu->base + ARM_SMMU_GERRORN);
 
 	active = gerror ^ gerrorn;
-	if (!(active & GERROR_ERR_MASK))
+	if ((active & GERROR_ERR_MASK) == 0U)
 		return IRQ_NONE; /* No errors pending */
 
 	dev_warn(smmu->dev,
 		 "unexpected global error reported (0x%08x), this could be serious\n",
 		 active);
 
-	if (active & GERROR_SFM_ERR) {
+	if (active & GERROR_SFM_ERR) {  
 		dev_err(smmu->dev, "device has entered Service Failure Mode!\n");
 		arm_smmu_device_disable(smmu);
 	}
@@ -1938,12 +2098,14 @@ static irqreturn_t arm_smmu_gerror_handler(int irq, void *dev)
 	if (active & GERROR_CMDQ_ERR)
 		arm_smmu_cmdq_skip_err(smmu);
 
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	writel(gerror, smmu->base + ARM_SMMU_GERRORN);
 	return IRQ_HANDLED;
 }
 
 static irqreturn_t arm_smmu_cmd_sync_handler(int irq, void *dev)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	struct arm_smmu_device *smmu = dev;
 
 	dev_info(smmu->dev, "get cmd-sync\n");	// just for  smmu cmd-sync debug
@@ -1995,17 +2157,17 @@ arm_smmu_atc_inv_to_cmd(int ssid, unsigned long iova, size_t size,
 	 */
 	*cmd = (struct arm_smmu_cmdq_ent) {
 		.opcode			= CMDQ_OP_ATC_INV,
-		.substream_valid	= !!ssid,
+		.substream_valid	= (ssid != 0),
 		.atc.ssid		= ssid,
 	};
 
-	if (!size) {
+	if (size == 0UL) {
 		cmd->atc.size = ATC_INV_SIZE_ALL;
 		return;
 	}
 
 	page_start	= iova >> inval_grain_shift;
-	page_end	= (iova + size - 1) >> inval_grain_shift;
+	page_end	= (iova + size - 1U) >> inval_grain_shift;
 
 	/*
 	 * In an ATS Invalidate Request, the address must be aligned on the
@@ -2032,12 +2194,12 @@ arm_smmu_atc_inv_to_cmd(int ssid, unsigned long iova, size_t size,
 #else
 	log2_span	= __fls(page_start ^ page_end);
 #endif
-	span_mask	= (1ULL << log2_span) - 1;
+	span_mask	= (1ULL << log2_span) - 1U;
 
 	page_start	&= ~span_mask;
 
 	cmd->atc.addr	= page_start << inval_grain_shift;
-	cmd->atc.size	= log2_span;
+	cmd->atc.size	= (uint8_t)log2_span;
 }
 
 static int arm_smmu_atc_inv_master(struct arm_smmu_master *master)
@@ -2049,7 +2211,7 @@ static int arm_smmu_atc_inv_master(struct arm_smmu_master *master)
 	arm_smmu_atc_inv_to_cmd(0, 0, 0, &cmd);
 
 	cmds.num = 0;
-	for (i = 0; i < master->num_streams; i++) {
+	for (i = 0; i < (int)(master->num_streams); i++) {
 		cmd.atc.sid = master->streams[i].id;
 		arm_smmu_cmdq_batch_add(master->smmu, &cmds, &cmd);
 	}
@@ -2057,6 +2219,7 @@ static int arm_smmu_atc_inv_master(struct arm_smmu_master *master)
 	return arm_smmu_cmdq_batch_submit(master->smmu, &cmds);
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int arm_smmu_atc_inv_domain(struct arm_smmu_domain *smmu_domain, int ssid,
 			    unsigned long iova, size_t size)
 {
@@ -2066,7 +2229,7 @@ int arm_smmu_atc_inv_domain(struct arm_smmu_domain *smmu_domain, int ssid,
 	struct arm_smmu_master *master;
 	struct arm_smmu_cmdq_batch cmds;
 
-	if (!(smmu_domain->smmu->features & ARM_SMMU_FEAT_ATS))
+	if ((smmu_domain->smmu->features & ARM_SMMU_FEAT_ATS) == 0U)
 		return 0;
 
 	/*
@@ -2088,7 +2251,7 @@ int arm_smmu_atc_inv_domain(struct arm_smmu_domain *smmu_domain, int ssid,
 		return 0;
 #else
 	__sync_synchronize();
-	if (!osal_atomic_read(&smmu_domain->nr_ats_masters))
+	if (osal_atomic_read(&smmu_domain->nr_ats_masters) == 0)
 		return 0;
 #endif
 
@@ -2097,11 +2260,14 @@ int arm_smmu_atc_inv_domain(struct arm_smmu_domain *smmu_domain, int ssid,
 	cmds.num = 0;
 
 	osal_spin_lock_irqsave(&smmu_domain->devices_lock, &flags);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	osal_list_for_each_entry(master, &smmu_domain->devices, domain_head) {
 		if (!master->ats_enabled)
 			continue;
 
-		for (i = 0; i < master->num_streams; i++) {
+		for (i = 0; i < (int)(master->num_streams); i++) {
 			cmd.atc.sid = master->streams[i].id;
 			arm_smmu_cmdq_batch_add(smmu_domain->smmu, &cmds, &cmd);
 		}
@@ -2114,6 +2280,7 @@ int arm_smmu_atc_inv_domain(struct arm_smmu_domain *smmu_domain, int ssid,
 /* IO_PGTABLE API */
 static void arm_smmu_tlb_inv_context(void *cookie)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	struct arm_smmu_domain *smmu_domain = cookie;
 	struct arm_smmu_device *smmu = smmu_domain->smmu;
 	struct arm_smmu_cmdq_ent cmd;
@@ -2145,7 +2312,7 @@ static void __arm_smmu_tlb_inv_range(struct arm_smmu_cmdq_ent *cmd,
 	size_t inv_range = granule;
 	struct arm_smmu_cmdq_batch cmds;
 
-	if (!size)
+	if (size == 0UL)
 		return;
 
 	if (smmu->features & ARM_SMMU_FEAT_RANGE_INV) {
@@ -2153,10 +2320,10 @@ static void __arm_smmu_tlb_inv_range(struct arm_smmu_cmdq_ent *cmd,
 		tg = __ffs(smmu_domain->domain.pgsize_bitmap);
 
 		/* Convert page size of 12,14,16 (log2) to 1,2,3 */
-		cmd->tlbi.tg = (tg - 10) / 2;
+		cmd->tlbi.tg = (uint8_t)((tg - 10U) / 2U);
 
 		/* Determine what level the granule is at */
-		cmd->tlbi.ttl = 4 - ((ilog2(granule) - 3) / (tg - 3));
+		cmd->tlbi.ttl = 4U - (uint8_t)(((uint32_t)ilog2((uint32_t)granule) - 3U) / ((uint32_t)tg - 3U));
 
 		num_pages = size >> tg;
 	}
@@ -2176,11 +2343,11 @@ static void __arm_smmu_tlb_inv_range(struct arm_smmu_cmdq_ent *cmd,
 
 			/* Determine the power of 2 multiple number of pages */
 			scale = __ffs(num_pages);
-			cmd->tlbi.scale = scale;
+			cmd->tlbi.scale = (uint8_t)scale;
 
 			/* Determine how many chunks of 2^scale size we have */
 			num = (num_pages >> scale) & CMDQ_TLBI_RANGE_NUM_MAX;
-			cmd->tlbi.num = num - 1;
+			cmd->tlbi.num = (uint8_t)num - (uint8_t)1;
 
 			/* range is num * 2^scale * pgsize */
 			inv_range = num << (scale + tg);
@@ -2207,6 +2374,8 @@ static void arm_smmu_tlb_inv_range_domain(unsigned long iova, size_t size,
 	};
 
 	if (smmu_domain->stage == ARM_SMMU_DOMAIN_S1) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		cmd.opcode	= smmu_domain->smmu->features & ARM_SMMU_FEAT_E2H ?
 				  CMDQ_OP_TLBI_EL2_VA : CMDQ_OP_TLBI_NH_VA;
 		cmd.tlbi.asid	= smmu_domain->s1_cfg.cd.asid;
@@ -2223,15 +2392,18 @@ static void arm_smmu_tlb_inv_range_domain(unsigned long iova, size_t size,
 	arm_smmu_atc_inv_domain(smmu_domain, 0, iova, size);
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 void arm_smmu_tlb_inv_range_asid(unsigned long iova, size_t size, int asid,
 				 size_t granule, bool leaf,
 				 struct arm_smmu_domain *smmu_domain)
 {
 	struct arm_smmu_cmdq_ent cmd = {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		.opcode	= smmu_domain->smmu->features & ARM_SMMU_FEAT_E2H ?
 			  CMDQ_OP_TLBI_EL2_VA : CMDQ_OP_TLBI_NH_VA,
 		.tlbi = {
-			.asid	= asid,
+			.asid	= (uint16_t)asid,
 			.leaf	= leaf,
 		},
 	};
@@ -2243,6 +2415,7 @@ static void arm_smmu_tlb_inv_page_nosync(struct iommu_iotlb_gather *gather,
 					 unsigned long iova, size_t granule,
 					 void *cookie)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	struct arm_smmu_domain *smmu_domain = cookie;
 	struct iommu_domain *domain = &smmu_domain->domain;
 
@@ -2252,9 +2425,11 @@ static void arm_smmu_tlb_inv_page_nosync(struct iommu_iotlb_gather *gather,
 static void arm_smmu_tlb_inv_walk(unsigned long iova, size_t size,
 				  size_t granule, void *cookie)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	arm_smmu_tlb_inv_range_domain(iova, size, granule, false, cookie);
 }
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static const struct iommu_flush_ops arm_smmu_flush_ops = {
 	.tlb_flush_all	= arm_smmu_tlb_inv_context,
 	.tlb_flush_walk = arm_smmu_tlb_inv_walk,
@@ -2325,7 +2500,8 @@ static struct iommu_domain *arm_smmu_domain_alloc(unsigned type)
 
 static int arm_smmu_bitmap_alloc(unsigned long *map, int span)
 {
-	int idx, size = 1 << span;
+	int idx;
+	u32 size = (u32)1 << (u32)span;
 
 #ifndef __QNX__
 	do {
@@ -2335,10 +2511,10 @@ static int arm_smmu_bitmap_alloc(unsigned long *map, int span)
 	} while (test_and_set_bit(idx, map));
 #else
 	do {
-		idx = osal_find_first_zero_bit(map, size);
-		if (idx == size)
+		idx = (int)osal_find_first_zero_bit(map, (size_t)size);
+		if (idx == (int)size)
 			return -ENOSPC;
-	} while (osal_test_and_set_bit(idx, map));
+	} while (osal_test_and_set_bit((u32)idx, map));
 #endif
 
 	return idx;
@@ -2349,7 +2525,7 @@ static void arm_smmu_bitmap_free(unsigned long *map, int idx)
 #ifndef __QNX__
 	clear_bit(idx, map);
 #else
-	osal_clear_bit(idx, map);
+	osal_clear_bit((uint32_t)idx, map);
 #endif
 }
 
@@ -2386,14 +2562,14 @@ void arm_smmu_domain_free(struct iommu_domain *domain)
 
 		/* Prevent SVA from touching the CD while we're freeing it */
 		osal_mutex_lock(&arm_smmu_asid_lock);
-		if (cfg->cdcfg.cdtab)
+		if (cfg->cdcfg.cdtab != NULL)
 			arm_smmu_free_cd_tables(smmu_domain);
 		arm_smmu_free_asid(&cfg->cd);
 		osal_mutex_unlock(&arm_smmu_asid_lock);
 	} else {
 		struct arm_smmu_s2_cfg *cfg = &smmu_domain->s2_cfg;
 		if (cfg->vmid)
-			arm_smmu_bitmap_free(smmu->vmid_map, cfg->vmid);
+			arm_smmu_bitmap_free(smmu->vmid_map, (int)cfg->vmid);
 	}
 
 	osal_kfree(smmu_domain);
@@ -2419,13 +2595,16 @@ void arm_smmu_domain_free(struct iommu_domain *domain)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int arm_smmu_domain_finalise_s1(struct arm_smmu_domain *smmu_domain,
 				       struct arm_smmu_master *master,
 				       struct io_pgtable_cfg *pgtbl_cfg)
 {
 	int ret;
 	u32 asid;
+#ifndef __QNX__
 	struct arm_smmu_device *smmu = smmu_domain->smmu;
+#endif
 	struct arm_smmu_s1_cfg *cfg = &smmu_domain->s1_cfg;
 	typeof(&pgtbl_cfg->arm_lpae_s1_cfg.tcr) tcr = &pgtbl_cfg->arm_lpae_s1_cfg.tcr;
 
@@ -2439,29 +2618,37 @@ static int arm_smmu_domain_finalise_s1(struct arm_smmu_domain *smmu_domain,
 	if (ret)
 		goto out_unlock;
 #else
-	asid = idr_alloc(&arm_smmu_asid_xa, smmu_domain, 1, 0, 0);
-	if (asid < 0) {
+	asid = (u32)idr_alloc(&arm_smmu_asid_xa, smmu_domain, 1, 0, 0);
+	if (asid < 0U) {
 		osal_pr_err("%s: failed alloc asid [%d]\n", __func__, asid);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out_unlock;
 	}
 #endif
 
-	cfg->s1cdmax = master->ssid_bits;
+	cfg->s1cdmax = (uint8_t)master->ssid_bits;
 
 	smmu_domain->stall_enabled = master->stall_enabled;
 
 	ret = arm_smmu_alloc_cd_tables(smmu_domain);
 	if (ret)
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out_free_asid;
 
 	cfg->cd.asid	= (u16)asid;
 	cfg->cd.ttbr	= pgtbl_cfg->arm_lpae_s1_cfg.ttbr;
-	cfg->cd.tcr	= FIELD_PREP(CTXDESC_CD_0_TCR_T0SZ, tcr->tsz) |
-			  FIELD_PREP(CTXDESC_CD_0_TCR_TG0, tcr->tg) |
-			  FIELD_PREP(CTXDESC_CD_0_TCR_IRGN0, tcr->irgn) |
-			  FIELD_PREP(CTXDESC_CD_0_TCR_ORGN0, tcr->orgn) |
-			  FIELD_PREP(CTXDESC_CD_0_TCR_SH0, tcr->sh) |
-			  FIELD_PREP(CTXDESC_CD_0_TCR_IPS, tcr->ips) |
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	cfg->cd.tcr	= (u64)FIELD_PREP(CTXDESC_CD_0_TCR_T0SZ, tcr->tsz) |
+			  //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			  (u64)FIELD_PREP(CTXDESC_CD_0_TCR_TG0, tcr->tg) |
+			  //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			  (u64)FIELD_PREP(CTXDESC_CD_0_TCR_IRGN0, tcr->irgn) |
+			  //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			  (u64)FIELD_PREP(CTXDESC_CD_0_TCR_ORGN0, tcr->orgn) |
+			  //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			  (u64)FIELD_PREP(CTXDESC_CD_0_TCR_SH0, tcr->sh) |
+			  //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			  (u64)FIELD_PREP(CTXDESC_CD_0_TCR_IPS, tcr->ips) |
 			  CTXDESC_CD_0_TCR_EPD1 | CTXDESC_CD_0_AA64;
 	cfg->cd.mair	= pgtbl_cfg->arm_lpae_s1_cfg.mair;
 
@@ -2472,6 +2659,7 @@ static int arm_smmu_domain_finalise_s1(struct arm_smmu_domain *smmu_domain,
 	 */
 	ret = arm_smmu_write_ctx_desc(smmu_domain, 0, &cfg->cd);
 	if (ret)
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out_free_cd_tables;
 
 	osal_mutex_unlock(&arm_smmu_asid_lock);
@@ -2486,6 +2674,7 @@ out_unlock:
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int arm_smmu_domain_finalise_s2(struct arm_smmu_domain *smmu_domain,
 				       struct arm_smmu_master *master,
 				       struct io_pgtable_cfg *pgtbl_cfg)
@@ -2495,20 +2684,27 @@ static int arm_smmu_domain_finalise_s2(struct arm_smmu_domain *smmu_domain,
 	struct arm_smmu_s2_cfg *cfg = &smmu_domain->s2_cfg;
 	typeof(&pgtbl_cfg->arm_lpae_s2_cfg.vtcr) vtcr;
 
-	vmid = arm_smmu_bitmap_alloc(smmu->vmid_map, smmu->vmid_bits);
+	vmid = arm_smmu_bitmap_alloc(smmu->vmid_map, (int)smmu->vmid_bits);
 	if (vmid < 0)
 		return vmid;
 
 	vtcr = &pgtbl_cfg->arm_lpae_s2_cfg.vtcr;
 	cfg->vmid	= (u16)vmid;
 	cfg->vttbr	= pgtbl_cfg->arm_lpae_s2_cfg.vttbr;
-	cfg->vtcr	= FIELD_PREP(STRTAB_STE_2_VTCR_S2T0SZ, vtcr->tsz) |
-			  FIELD_PREP(STRTAB_STE_2_VTCR_S2SL0, vtcr->sl) |
-			  FIELD_PREP(STRTAB_STE_2_VTCR_S2IR0, vtcr->irgn) |
-			  FIELD_PREP(STRTAB_STE_2_VTCR_S2OR0, vtcr->orgn) |
-			  FIELD_PREP(STRTAB_STE_2_VTCR_S2SH0, vtcr->sh) |
-			  FIELD_PREP(STRTAB_STE_2_VTCR_S2TG, vtcr->tg) |
-			  FIELD_PREP(STRTAB_STE_2_VTCR_S2PS, vtcr->ps);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	cfg->vtcr	= (u64)FIELD_PREP(STRTAB_STE_2_VTCR_S2T0SZ, vtcr->tsz) |
+			  //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			  (u64)FIELD_PREP(STRTAB_STE_2_VTCR_S2SL0, vtcr->sl) |
+			  //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			  (u64)FIELD_PREP(STRTAB_STE_2_VTCR_S2IR0, vtcr->irgn) |
+			  //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			  (u64)FIELD_PREP(STRTAB_STE_2_VTCR_S2OR0, vtcr->orgn) |
+			  //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			  (u64)FIELD_PREP(STRTAB_STE_2_VTCR_S2SH0, vtcr->sh) |
+			  //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			  (u64)FIELD_PREP(STRTAB_STE_2_VTCR_S2TG, vtcr->tg) |
+			  //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			  (u64)FIELD_PREP(STRTAB_STE_2_VTCR_S2PS, vtcr->ps);
 	return 0;
 }
 
@@ -2557,18 +2753,18 @@ int arm_smmu_domain_finalise(struct iommu_domain *domain,
 #endif
 
 	/* Restrict the stage to what we can actually support */
-	if (!(smmu->features & ARM_SMMU_FEAT_TRANS_S1)) {
+	if ((smmu->features & ARM_SMMU_FEAT_TRANS_S1) == 0U) {
 		osal_pr_info("%s(%d) use stage1\n", __func__, __LINE__);
 		smmu_domain->stage = ARM_SMMU_DOMAIN_S2;
 	}
-	if (!(smmu->features & ARM_SMMU_FEAT_TRANS_S2)) {
+	if ((smmu->features & ARM_SMMU_FEAT_TRANS_S2) == 0U) {
 		osal_pr_info("%s(%d) use stage2\n", __func__, __LINE__);
 		smmu_domain->stage = ARM_SMMU_DOMAIN_S1;
 	}
 
 	switch (smmu_domain->stage) {
 	case ARM_SMMU_DOMAIN_S1:
-		ias = (smmu->features & ARM_SMMU_FEAT_VAX) ? 52 : 48;
+		ias = ((smmu->features & ARM_SMMU_FEAT_VAX) != 0U) ? 52UL : 48UL;
 		ias = min((unsigned long)ias, (unsigned long)VA_BITS);
 		oas = smmu->ias;
 		fmt = ARM_64_LPAE_S1;
@@ -2595,7 +2791,7 @@ int arm_smmu_domain_finalise(struct iommu_domain *domain,
 	};
 
 	pgtbl_ops = alloc_io_pgtable_ops(fmt, &pgtbl_cfg, smmu_domain);
-	if (!pgtbl_ops)
+	if (pgtbl_ops == NULL)
 		return -ENOMEM;
 
 	domain->pgsize_bitmap = pgtbl_cfg.pgsize_bitmap;
@@ -2621,12 +2817,12 @@ static __le64 *arm_smmu_get_step_for_sid(struct arm_smmu_device *smmu, u32 sid)
 
 	if (smmu->features & ARM_SMMU_FEAT_2_LVL_STRTAB) {
 		struct arm_smmu_strtab_l1_desc *l1_desc;
-		int idx;
+		u32 idx;
 
 		/* Two-level walk */
 		idx = (sid >> STRTAB_SPLIT) * STRTAB_L1_DESC_DWORDS;
 		l1_desc = &cfg->l1_desc[idx];
-		idx = (sid & ((1 << STRTAB_SPLIT) - 1)) * STRTAB_STE_DWORDS;
+		idx = (sid & ((1U << STRTAB_SPLIT) - 1U)) * STRTAB_STE_DWORDS;
 		step = &l1_desc->l2ptr[idx];
 	} else {
 		/* Simple linear lookup */
@@ -2649,9 +2845,8 @@ void arm_smmu_install_ste_for_dev(struct arm_smmu_master *master)
 {
 	int i, j;
 	struct arm_smmu_device *smmu = master->smmu;
-	struct arm_smmu_cmdq_ent cmd;
 
-	for (i = 0; i < master->num_streams; ++i) {
+	for (i = 0; i < (int)(master->num_streams); ++i) {
 		u32 sid = master->streams[i].id;
 		__le64 *step = arm_smmu_get_step_for_sid(smmu, sid);
 
@@ -2968,10 +3163,12 @@ static int arm_smmu_map_pages(struct iommu_domain *domain, unsigned long iova,
 	struct io_pgtable_ops *ops = to_smmu_domain(domain)->pgtbl_ops;
 	struct arm_smmu_domain *smmu_domain = to_smmu_domain(domain);
 
-	if (!ops)
+	if (ops == NULL)
 		return -ENODEV;
 
-	if (!(prot & (IOMMU_READ | IOMMU_WRITE))) {
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	if (((uint32_t)prot & ((uint32_t)IOMMU_READ | (uint32_t)IOMMU_WRITE)) == 0U) {
 		dev_err(smmu_domain->smmu->dev, "smmu map do not support no read and no write\n");
 		return -EFAULT;
 	}
@@ -2986,7 +3183,7 @@ static size_t arm_smmu_unmap_pages(struct iommu_domain *domain, unsigned long io
 	struct arm_smmu_domain *smmu_domain = to_smmu_domain(domain);
 	struct io_pgtable_ops *ops = smmu_domain->pgtbl_ops;
 
-	if (!ops)
+	if (ops == NULL)
 		return 0;
 
 	return ops->unmap_pages(ops, iova, pgsize, pgcount, gather);
@@ -3010,7 +3207,7 @@ static void arm_smmu_flush_iotlb_all(struct iommu_domain *domain)
 {
 	struct arm_smmu_domain *smmu_domain = to_smmu_domain(domain);
 
-	if (smmu_domain->smmu)
+	if (smmu_domain->smmu != NULL)
 		arm_smmu_tlb_inv_context(smmu_domain);
 }
 
@@ -3034,11 +3231,11 @@ static void arm_smmu_iotlb_sync(struct iommu_domain *domain,
 {
 	struct arm_smmu_domain *smmu_domain = to_smmu_domain(domain);
 
-	if (!gather->pgsize)
+	if (gather->pgsize == 0UL)
 		return;
 
 	arm_smmu_tlb_inv_range_domain(gather->start,
-				      gather->end - gather->start + 1,
+				      gather->end - gather->start + 1U,
 				      gather->pgsize, true, smmu_domain);
 }
 
@@ -3065,7 +3262,7 @@ arm_smmu_iova_to_phys(struct iommu_domain *domain, dma_addr_t iova)
 {
 	struct io_pgtable_ops *ops = to_smmu_domain(domain)->pgtbl_ops;
 
-	if (!ops)
+	if (ops == NULL)
 		return 0;
 
 	return ops->iova_to_phys(ops, iova);
@@ -3141,6 +3338,7 @@ static int arm_smmu_insert_master(struct arm_smmu_device *smmu,
 		/* Insert into SID tree */
 		new_node = &(smmu->streams.rb_node);
 		while (*new_node) {
+			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 			cur_stream = rb_entry(*new_node, struct arm_smmu_stream,
 					      node);
 			parent_node = *new_node;
@@ -3217,17 +3415,21 @@ static struct iommu_device *arm_smmu_probe_device(struct device *dev)
 	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(dev);
 
 	if (!fwspec || fwspec->ops != &arm_smmu_ops)
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-ENODEV);
 
 	if (WARN_ON_ONCE(dev_iommu_priv_get(dev)))
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-EBUSY);
 
 	smmu = arm_smmu_get_by_fwnode(fwspec->iommu_fwnode);
 	if (!smmu)
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-ENODEV);
 
 	master = kzalloc(sizeof(*master), GFP_KERNEL);
 	if (!master)
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
 		return ERR_PTR(-ENOMEM);
 
 	master->dev = dev;
@@ -3289,6 +3491,7 @@ static struct iommu_device *arm_smmu_probe_device(struct device *dev)
 err_free_master:
 	kfree(master);
 	dev_iommu_priv_set(dev, NULL);
+	//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
 	return ERR_PTR(ret);
 }
 
@@ -3310,7 +3513,7 @@ static void arm_smmu_release_device(struct device *dev)
 {
 	struct arm_smmu_master *master = dev_iommu_priv_get(dev);
 
-	if (WARN_ON(arm_smmu_master_sva_enabled(master)))
+	if (WARN_ON(arm_smmu_master_sva_enabled(master)) != 0)
 		iopf_queue_remove_device(master->smmu->evtq.iopf, dev);
 
 	arm_smmu_detach_dev(master);
@@ -3558,6 +3761,7 @@ static struct iommu_ops arm_smmu_ops = {
 	}
 };
 #else
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct iommu_domain_ops smmu_ops = {
 	.map_pages		= arm_smmu_map_pages,
 	.unmap_pages		= arm_smmu_unmap_pages,
@@ -3572,9 +3776,9 @@ static int32_t hobot_smmu_debug_show(struct seq_file *s, void *unused)
 	return hobot_iommu_debug_show(s, unused);
 }
 
-static int32_t hobot_smmu_debug_open(struct inode *inode, struct file *file)
+static int32_t hobot_smmu_debug_open(struct inode *inode_ptr, struct file *file_ptr)
 {
-	return single_open(file, hobot_smmu_debug_show, inode->i_private);
+	return single_open(file_ptr, hobot_smmu_debug_show, inode_ptr->i_private);
 }
 
 static ssize_t hobot_smmu_debug_write(struct file *filp, const char __user *p,
@@ -3609,6 +3813,7 @@ static ssize_t hobot_smmu_debug_write(struct file *filp, const char __user *p,
 	return (ssize_t)len;
 }
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static const struct file_operations hobot_iommu_debug_fops = {
 	.open = hobot_smmu_debug_open,
 	.read = seq_read,
@@ -3641,6 +3846,7 @@ static const struct file_operations hobot_iommu_debug_fops = {
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int arm_smmu_init_one_queue(struct arm_smmu_device *smmu,
 				   struct arm_smmu_queue *q,
 				   void __iomem *page,
@@ -3651,38 +3857,47 @@ static int arm_smmu_init_one_queue(struct arm_smmu_device *smmu,
 	size_t qsz;
 
 	do {
-		qsz = ((1 << q->llq.max_n_shift) * dwords) << 3;
+		qsz = ((1UL << q->llq.max_n_shift) * dwords) << 3;
 #ifndef __QNX__
 		q->base = dmam_alloc_coherent(smmu->dev, qsz, &q->base_dma,
 					      GFP_KERNEL);
 #else
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 		q->base = hobot_smmu_mem_alloc(qsz, &q->base_dma, 1);
 #endif
-		if (q->base || qsz < PAGE_SIZE)
+		if ((q->base != NULL) || (qsz < (u8)PAGE_SIZE))
 			break;
 
 		q->llq.max_n_shift--;
 	} while (1);
 
-	if (!q->base) {
+	if (q->base == NULL) {
 		dev_err(smmu->dev,
 			"failed to allocate queue (0x%zx bytes) for %s\n",
 			qsz, name);
 		return -ENOMEM;
 	}
 
-	if (!WARN_ON(q->base_dma & (qsz - 1))) {
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	if (WARN_ON((q->base_dma & (qsz - 1UL)) != 0UL) == 0) {
 		dev_info(smmu->dev, "allocated %u entries for %s\n",
-			 1 << q->llq.max_n_shift, name);
+			 1U << q->llq.max_n_shift, name);
 	}
 
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	q->prod_reg	= page + prod_off;
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	q->cons_reg	= page + cons_off;
 	q->ent_dwords	= dwords;
 
 	q->q_base  = Q_BASE_RWA;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	q->q_base |= q->base_dma & Q_BASE_ADDR_MASK;
-	q->q_base |= FIELD_PREP(Q_BASE_LOG2SIZE, q->llq.max_n_shift);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	q->q_base |= (u64)FIELD_PREP(Q_BASE_LOG2SIZE, q->llq.max_n_shift);
 
 	q->llq.prod = q->llq.cons = 0;
 	return 0;
@@ -3708,7 +3923,7 @@ static int arm_smmu_init_one_queue(struct arm_smmu_device *smmu,
 static int arm_smmu_cmdq_init(struct arm_smmu_device *smmu)
 {
 	struct arm_smmu_cmdq *cmdq = &smmu->cmdq;
-	unsigned int nents = 1 << cmdq->q.llq.max_n_shift;
+	unsigned int nents = (u32)1 << cmdq->q.llq.max_n_shift;
 
 	atomic_set(&cmdq->owner_prod, 0);
 	atomic_set(&cmdq->lock, 0);
@@ -3717,9 +3932,10 @@ static int arm_smmu_cmdq_init(struct arm_smmu_device *smmu)
 	cmdq->valid_map = (osal_atomic_long_t *)devm_bitmap_zalloc(smmu->dev, nents,
 							      GFP_KERNEL);
 #else
-	cmdq->valid_map = (osal_atomic_long_t *)osal_kzalloc(SMMU_BITS_TO_U64(nents) * sizeof(unsigned long), OSAL_KMALLOC_KERNEL);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	cmdq->valid_map = (osal_atomic_long_t *)osal_kzalloc(SMMU_BITS_TO_U64(nents) * sizeof(unsigned long), (u8)OSAL_KMALLOC_KERNEL);
 #endif
-	if (!cmdq->valid_map)
+	if (cmdq->valid_map == NULL)
 		return -ENOMEM;
 
 #ifdef __QNX__
@@ -3754,18 +3970,18 @@ static int arm_smmu_init_queues(struct arm_smmu_device *smmu)
 	ret = arm_smmu_init_one_queue(smmu, &smmu->cmdq.q, smmu->base,
 				      ARM_SMMU_CMDQ_PROD, ARM_SMMU_CMDQ_CONS,
 				      CMDQ_ENT_DWORDS, "cmdq");
-	if (ret)
+	if (ret != 0)
 		return ret;
 
 	ret = arm_smmu_cmdq_init(smmu);
-	if (ret)
+	if (ret != 0)
 		return ret;
 
 	/* evtq */
 	ret = arm_smmu_init_one_queue(smmu, &smmu->evtq.q, smmu->page1,
 				      ARM_SMMU_EVTQ_PROD, ARM_SMMU_EVTQ_CONS,
 				      EVTQ_ENT_DWORDS, "evtq");
-	if (ret)
+	if (ret != 0)
 		return ret;
 
 #ifndef __QNX__
@@ -3778,7 +3994,7 @@ static int arm_smmu_init_queues(struct arm_smmu_device *smmu)
 #endif
 
 	/* priq */
-	if (!(smmu->features & ARM_SMMU_FEAT_PRI))
+	if ((smmu->features & ARM_SMMU_FEAT_PRI) == 0U)
 		return 0;
 
 	return arm_smmu_init_one_queue(smmu, &smmu->priq.q, smmu->page1,
@@ -3813,19 +4029,23 @@ static int arm_smmu_init_l1_strtab(struct arm_smmu_device *smmu)
 	cfg->l1_desc = devm_kcalloc(smmu->dev, cfg->num_l1_ents,
 				    sizeof(*cfg->l1_desc), GFP_KERNEL);
 #else
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	cfg->l1_desc = osal_kzalloc(cfg->num_l1_ents * sizeof(*cfg->l1_desc), GFP_KERNEL);
 #endif
-	if (!cfg->l1_desc)
+	if (cfg->l1_desc == NULL)
 		return -ENOMEM;
 
 	for (i = 0; i < cfg->num_l1_ents; ++i) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 		arm_smmu_write_strtab_l1_desc(strtab, &cfg->l1_desc[i]);
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		strtab += STRTAB_L1_DESC_DWORDS << 3;
 	}
 
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int arm_smmu_init_strtab_2lvl(struct arm_smmu_device *smmu)
 {
 	void *strtab;
@@ -3834,9 +4054,9 @@ static int arm_smmu_init_strtab_2lvl(struct arm_smmu_device *smmu)
 	struct arm_smmu_strtab_cfg *cfg = &smmu->strtab_cfg;
 
 	/* Calculate the L1 size, capped to the SIDSIZE. */
-	size = STRTAB_L1_SZ_SHIFT - (ilog2(STRTAB_L1_DESC_DWORDS) + 3);
+	size = STRTAB_L1_SZ_SHIFT - ((u32)ilog2(STRTAB_L1_DESC_DWORDS) + 3U);
 	size = min(size, smmu->sid_bits - STRTAB_SPLIT);
-	cfg->num_l1_ents = 1 << size;
+	cfg->num_l1_ents = (u32)1 << size;
 
 	size += STRTAB_SPLIT;
 	if (size < smmu->sid_bits)
@@ -3851,19 +4071,23 @@ static int arm_smmu_init_strtab_2lvl(struct arm_smmu_device *smmu)
 #else
 	strtab = hobot_smmu_mem_alloc(l1size, &cfg->strtab_dma, 0);
 #endif
-	if (!strtab) {
+	if (strtab == NULL) {
 		dev_err(smmu->dev,
 			"failed to allocate l1 stream table (%u bytes)\n",
 			l1size);
 		return -ENOMEM;
 	}
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	cfg->strtab = strtab;
 
 	/* Configure strtab_base_cfg for 2 levels */
-	reg  = FIELD_PREP(STRTAB_BASE_CFG_FMT, STRTAB_BASE_CFG_FMT_2LVL);
-	reg |= FIELD_PREP(STRTAB_BASE_CFG_LOG2SIZE, size);
-	reg |= FIELD_PREP(STRTAB_BASE_CFG_SPLIT, STRTAB_SPLIT);
-	cfg->strtab_base_cfg = reg;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	reg  = (u64)FIELD_PREP(STRTAB_BASE_CFG_FMT, (u8)STRTAB_BASE_CFG_FMT_2LVL);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	reg |= (u64)FIELD_PREP(STRTAB_BASE_CFG_LOG2SIZE, size);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	reg |= (u64)FIELD_PREP(STRTAB_BASE_CFG_SPLIT, STRTAB_SPLIT);
+	cfg->strtab_base_cfg = (uint32_t)reg;
 
 	return arm_smmu_init_l1_strtab(smmu);
 }
@@ -3885,6 +4109,7 @@ static int arm_smmu_init_strtab_2lvl(struct arm_smmu_device *smmu)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int arm_smmu_init_strtab_linear(struct arm_smmu_device *smmu)
 {
 	void *strtab;
@@ -3892,27 +4117,31 @@ static int arm_smmu_init_strtab_linear(struct arm_smmu_device *smmu)
 	uint32_t size;
 	struct arm_smmu_strtab_cfg *cfg = &smmu->strtab_cfg;
 
-	size = (1 << smmu->sid_bits) * (STRTAB_STE_DWORDS << 3);
+	size = ((u32)1 << smmu->sid_bits) * ((u32)STRTAB_STE_DWORDS << 3);
 #ifndef __QNX__
 	strtab = dmam_alloc_coherent(smmu->dev, size, &cfg->strtab_dma,
 				     GFP_KERNEL);
 #else
 	strtab = hobot_smmu_mem_alloc(size, &cfg->strtab_dma, 0);
 #endif
-	if (!strtab) {
+	if (strtab == NULL) {
 		dev_err(smmu->dev,
 			"failed to allocate linear stream table (%u bytes)\n",
 			size);
 		return -ENOMEM;
 	}
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	cfg->strtab = strtab;
-	cfg->num_l1_ents = 1 << smmu->sid_bits;
+	cfg->num_l1_ents = (u32)1 << smmu->sid_bits;
 
 	/* Configure strtab_base_cfg for a linear table covering all SIDs */
-	reg  = FIELD_PREP(STRTAB_BASE_CFG_FMT, STRTAB_BASE_CFG_FMT_LINEAR);
-	reg |= FIELD_PREP(STRTAB_BASE_CFG_LOG2SIZE, smmu->sid_bits);
-	cfg->strtab_base_cfg = reg;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	reg  = (u64)FIELD_PREP(STRTAB_BASE_CFG_FMT, (u8)STRTAB_BASE_CFG_FMT_LINEAR);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	reg |= (u64)FIELD_PREP(STRTAB_BASE_CFG_LOG2SIZE, smmu->sid_bits);
+	cfg->strtab_base_cfg = (uint32_t)reg;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	arm_smmu_init_bypass_stes(strtab, cfg->num_l1_ents, false);
 	return 0;
 }
@@ -3939,7 +4168,7 @@ static int arm_smmu_init_strtab(struct arm_smmu_device *smmu)
 	uint64_t reg;
 	int ret;
 
-	if (smmu->features & ARM_SMMU_FEAT_2_LVL_STRTAB) {
+	if ((smmu->features & ARM_SMMU_FEAT_2_LVL_STRTAB) != 0U) {
 		dev_dbg(smmu->dev, "smmu STE table uses L2\n");
 		ret = arm_smmu_init_strtab_2lvl(smmu);
 	}
@@ -3952,6 +4181,7 @@ static int arm_smmu_init_strtab(struct arm_smmu_device *smmu)
 		return ret;
 
 	/* Set the strtab base address */
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	reg  = smmu->strtab_cfg.strtab_dma & STRTAB_BASE_ADDR_MASK;
 	reg |= STRTAB_BASE_RA;
 	smmu->strtab_cfg.strtab_base = reg;
@@ -4001,28 +4231,32 @@ static int arm_smmu_write_reg_sync(struct arm_smmu_device *smmu, uint32_t val,
 {
 	uint32_t reg = 0U;
 
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	writel_relaxed(val, smmu->base + reg_off);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	return readl_relaxed_poll_timeout(smmu->base + ack_off, reg, reg == val,
-					  1, ARM_SMMU_POLL_TIMEOUT_US);
+					  1U, ARM_SMMU_POLL_TIMEOUT_US);
 }
 
 static int arm_smmu_update_gbpa(struct arm_smmu_device *smmu, uint32_t set, uint32_t clr)
 {
 	int ret;
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	uint32_t reg = 0U, __iomem *gbpa = smmu->base + ARM_SMMU_GBPA;
 
-	ret = readl_relaxed_poll_timeout(gbpa, reg, !(reg & GBPA_UPDATE),
-					 1, ARM_SMMU_POLL_TIMEOUT_US);
-	if (ret)
+	ret = readl_relaxed_poll_timeout(gbpa, reg, (reg & GBPA_UPDATE) == 0U,
+					 1U, ARM_SMMU_POLL_TIMEOUT_US);
+	if (ret != 0)
 		return ret;
 
 	reg &= ~clr;
 	reg |= set;
 	writel_relaxed(reg | GBPA_UPDATE, gbpa);
-	ret = readl_relaxed_poll_timeout(gbpa, reg, !(reg & GBPA_UPDATE),
-					 1, ARM_SMMU_POLL_TIMEOUT_US);
+	ret = readl_relaxed_poll_timeout(gbpa, reg, (reg & GBPA_UPDATE) == 0U,
+					 1U, ARM_SMMU_POLL_TIMEOUT_US);
 
-	if (ret)
+	if (ret != 0)
 		dev_err(smmu->dev, "GBPA not responding to update\n");
 	return ret;
 }
@@ -4061,14 +4295,16 @@ static void hobot_smmu_setup_msis(struct arm_smmu_device *smmu)
 #endif
 
 	/* Clear the MSI address regs */
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	writeq_relaxed(0, smmu->base + ARM_SMMU_GERROR_IRQ_CFG0);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	writeq_relaxed(0, smmu->base + ARM_SMMU_EVTQ_IRQ_CFG0);
 
-	if (!(smmu->features & ARM_SMMU_FEAT_MSI))
+	if ((smmu->features & ARM_SMMU_FEAT_MSI) == 0U)
 		return;
 
 	ret = of_property_read_u32(dev->of_node, "msi-addr", &msi_addr);
-	if (ret || (msi_addr == U32_MAX)) {
+	if ((ret != 0) || (msi_addr == U32_MAX)) {
 		dev_warn(dev, "not find msi-addr\n");
 		return;
 	}
@@ -4079,23 +4315,29 @@ static void hobot_smmu_setup_msis(struct arm_smmu_device *smmu)
 #endif
 
 	cfg = arm_smmu_msi_cfg[EVTQ_MSI_INDEX];
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	writeq_relaxed(msi_addr, smmu->base + cfg[IRQ_CFG0]);
 #ifndef __QNX__
 	data = irq_get_irq_data(smmu->evtq.q.irq);
 	writel_relaxed(irqd_to_hwirq(data), smmu->base + cfg[IRQ_CFG1]);
 #else
-	writel_relaxed(smmu->evtq.q.irq , smmu->base + cfg[IRQ_CFG1]);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	writel_relaxed((uint32_t)smmu->evtq.q.irq , smmu->base + cfg[IRQ_CFG1]);
 #endif
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	writel_relaxed(0, smmu->base + cfg[IRQ_CFG2]);
 
 	cfg = arm_smmu_msi_cfg[GERROR_MSI_INDEX];
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	writeq_relaxed(msi_addr, smmu->base + cfg[IRQ_CFG0]);
 #ifndef __QNX__
 	data = irq_get_irq_data(smmu->gerr_irq);
 	writel_relaxed(irqd_to_hwirq(data), smmu->base + cfg[IRQ_CFG1]);
 #else
-	writel_relaxed(smmu->gerr_irq, smmu->base + cfg[IRQ_CFG1]);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	writel_relaxed((uint32_t)smmu->gerr_irq, smmu->base + cfg[IRQ_CFG1]);
 #endif
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	writel_relaxed(0, smmu->base + cfg[IRQ_CFG2]);
 }
 
@@ -4152,6 +4394,7 @@ static void __maybe_unused arm_smmu_setup_msis(struct arm_smmu_device *smmu)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void arm_smmu_setup_unique_irqs(struct arm_smmu_device *smmu)
 {
 	int irq, ret;
@@ -4167,7 +4410,7 @@ static void arm_smmu_setup_unique_irqs(struct arm_smmu_device *smmu)
 						IRQF_ONESHOT,
 						"arm-smmu-v3-evtq", smmu);
 #else
-		ret = devm_request_irq(smmu->dev, irq,
+		ret = devm_request_irq(smmu->dev, (uint32_t)irq,
 					arm_smmu_evtq_thread, IRQF_ONESHOT, "arm-smmu-v3-evtq", smmu);
 #endif
 		if (ret < 0)
@@ -4178,7 +4421,7 @@ static void arm_smmu_setup_unique_irqs(struct arm_smmu_device *smmu)
 
 	irq = smmu->gerr_irq;
 	if (irq) {
-		ret = devm_request_irq(smmu->dev, irq, arm_smmu_gerror_handler,
+		ret = devm_request_irq(smmu->dev, (uint32_t)irq, arm_smmu_gerror_handler,
 				       0, "arm-smmu-v3-gerror", smmu);
 		if (ret < 0)
 			dev_warn(smmu->dev, "failed to enable gerror irq\n");
@@ -4188,7 +4431,7 @@ static void arm_smmu_setup_unique_irqs(struct arm_smmu_device *smmu)
 
 	irq = smmu->cmd_sync_irq;
 	if (irq) {
-		ret = devm_request_irq(smmu->dev, irq, arm_smmu_cmd_sync_handler,
+		ret = devm_request_irq(smmu->dev, (uint32_t)irq, arm_smmu_cmd_sync_handler,
 							   0, "arm-smmu-v3-cmd-sync", smmu);
 		if (ret < 0)
 			dev_warn(smmu->dev, "failed to enable cmd-sync irq\n");
@@ -4324,6 +4567,8 @@ static int arm_smmu_device_disable(struct arm_smmu_device *smmu)
  * @callergraph
  * @design
  */
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int arm_smmu_device_reset(struct arm_smmu_device *smmu, bool bypass)
 {
 	int ret;
@@ -4331,6 +4576,7 @@ static int arm_smmu_device_reset(struct arm_smmu_device *smmu, bool bypass)
 	struct arm_smmu_cmdq_ent cmd;
 
 	/* Clear CR0 and sync (disables SMMU and queue processing) */
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	reg = readl_relaxed(smmu->base + ARM_SMMU_CR0);
 	if (reg & CR0_SMMUEN) {
 		dev_warn(smmu->dev, "SMMU currently enabled! Resetting...\n");
@@ -4345,12 +4591,19 @@ static int arm_smmu_device_reset(struct arm_smmu_device *smmu, bool bypass)
 		return ret;
 
 	/* CR1 (table and queue memory attributes) */
-	reg = FIELD_PREP(CR1_TABLE_SH, ARM_SMMU_SH_ISH) |
-	      FIELD_PREP(CR1_TABLE_OC, CR1_CACHE_WB) |
-	      FIELD_PREP(CR1_TABLE_IC, CR1_CACHE_WB) |
-	      FIELD_PREP(CR1_QUEUE_SH, ARM_SMMU_SH_ISH) |
-	      FIELD_PREP(CR1_QUEUE_OC, CR1_CACHE_WB) |
-	      FIELD_PREP(CR1_QUEUE_IC, CR1_CACHE_WB);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	reg = (uint32_t)(FIELD_PREP(CR1_TABLE_SH, (u8)ARM_SMMU_SH_ISH) |
+		  //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	      (uint32_t)FIELD_PREP(CR1_TABLE_OC, (u8)CR1_CACHE_WB) |
+		  //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	      (uint32_t)FIELD_PREP(CR1_TABLE_IC, (u8)CR1_CACHE_WB) |
+		  //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	      (uint32_t)FIELD_PREP(CR1_QUEUE_SH, (u8)ARM_SMMU_SH_ISH) |
+		  //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	      (uint32_t)FIELD_PREP(CR1_QUEUE_OC, (u8)CR1_CACHE_WB) |
+		  //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	      (uint32_t)FIELD_PREP(CR1_QUEUE_IC, (u8)CR1_CACHE_WB));
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	writel_relaxed(reg, smmu->base + ARM_SMMU_CR1);
 
 	/* CR2 (random crap) */
@@ -4359,17 +4612,23 @@ static int arm_smmu_device_reset(struct arm_smmu_device *smmu, bool bypass)
 	if (smmu->features & ARM_SMMU_FEAT_E2H)
 		reg |= CR2_E2H;
 
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	writel_relaxed(reg, smmu->base + ARM_SMMU_CR2);
 
 	/* Stream table */
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	writeq_relaxed(smmu->strtab_cfg.strtab_base,
 		       smmu->base + ARM_SMMU_STRTAB_BASE);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	writel_relaxed(smmu->strtab_cfg.strtab_base_cfg,
 		       smmu->base + ARM_SMMU_STRTAB_BASE_CFG);
 
 	/* Command queue */
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	writeq_relaxed(smmu->cmdq.q.q_base, smmu->base + ARM_SMMU_CMDQ_BASE);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	writel_relaxed(smmu->cmdq.q.llq.prod, smmu->base + ARM_SMMU_CMDQ_PROD);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	writel_relaxed(smmu->cmdq.q.llq.cons, smmu->base + ARM_SMMU_CMDQ_CONS);
 
 	enables = CR0_CMDQEN;
@@ -4394,8 +4653,11 @@ static int arm_smmu_device_reset(struct arm_smmu_device *smmu, bool bypass)
 	arm_smmu_cmdq_issue_cmd_with_sync(smmu, &cmd);
 
 	/* Event queue */
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	writeq_relaxed(smmu->evtq.q.q_base, smmu->base + ARM_SMMU_EVTQ_BASE);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	writel_relaxed(smmu->evtq.q.llq.prod, smmu->page1 + ARM_SMMU_EVTQ_PROD);
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	writel_relaxed(smmu->evtq.q.llq.cons, smmu->page1 + ARM_SMMU_EVTQ_CONS);
 
 	enables |= CR0_EVTQEN;
@@ -4482,15 +4744,20 @@ static int arm_smmu_device_reset(struct arm_smmu_device *smmu, bool bypass)
  * @callergraph
  * @design
  */
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int arm_smmu_device_hw_probe(struct arm_smmu_device *smmu)
 {
 	uint32_t reg;
-	bool coherent = smmu->features & ARM_SMMU_FEAT_COHERENCY;
+	bool coherent = ((smmu->features & ARM_SMMU_FEAT_COHERENCY) != 0U);
 
 	/* IDR0 */
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	reg = readl_relaxed(smmu->base + ARM_SMMU_IDR0);
 
 	/* 2-level structures */
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (FIELD_GET(IDR0_ST_LVL, reg) == IDR0_ST_LVL_2LVL)
 		smmu->features |= ARM_SMMU_FEAT_2_LVL_STRTAB;
 
@@ -4502,6 +4769,7 @@ static int arm_smmu_device_hw_probe(struct arm_smmu_device *smmu)
 	 * We currently require the same endianness as the CPU, but this
 	 * could be changed later by adding a new IO_PGTABLE_QUIRK.
 	 */
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	switch (FIELD_GET(IDR0_TTENDIAN, reg)) {
 	case IDR0_TTENDIAN_MIXED:
 		smmu->features |= ARM_SMMU_FEAT_TT_LE | ARM_SMMU_FEAT_TT_BE;
@@ -4521,10 +4789,10 @@ static int arm_smmu_device_hw_probe(struct arm_smmu_device *smmu)
 	}
 
 	/* Boolean feature flags */
-	if (IS_ENABLED(CONFIG_PCI_PRI) && reg & IDR0_PRI)
+	if ((IS_ENABLED(CONFIG_PCI_PRI) != 0) && ((reg & IDR0_PRI) != 0U))
 		smmu->features |= ARM_SMMU_FEAT_PRI;
 
-	if (IS_ENABLED(CONFIG_PCI_ATS) && reg & IDR0_ATS)
+	if ((IS_ENABLED(CONFIG_PCI_ATS) != 0) && ((reg & IDR0_ATS) != 0U))
 		smmu->features |= ARM_SMMU_FEAT_ATS;
 
 	if (reg & IDR0_SEV)
@@ -4548,16 +4816,20 @@ static int arm_smmu_device_hw_probe(struct arm_smmu_device *smmu)
 	 * The coherency feature as set by FW is used in preference to the ID
 	 * register, but warn on mismatch.
 	 */
-	if (!!(reg & IDR0_COHACC) != coherent)
+	if (((reg & IDR0_COHACC) != 0U) != coherent)
 		dev_warn(smmu->dev, "IDR0.COHACC overridden by FW configuration (%s)\n",
 			 coherent ? "true" : "false");
 
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	switch (FIELD_GET(IDR0_STALL_MODEL, reg)) {
 	case IDR0_STALL_MODEL_FORCE:
 		smmu->features |= ARM_SMMU_FEAT_STALL_FORCE;
 		//fallthrough;
 	case IDR0_STALL_MODEL_STALL:
 		smmu->features |= ARM_SMMU_FEAT_STALLS;
+	default:
+		//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
+		break;
 	}
 
 	if (reg & IDR0_S1P)
@@ -4566,12 +4838,13 @@ static int arm_smmu_device_hw_probe(struct arm_smmu_device *smmu)
 	if (reg & IDR0_S2P)
 		smmu->features |= ARM_SMMU_FEAT_TRANS_S2;
 
-	if (!(reg & (IDR0_S1P | IDR0_S2P))) {
+	if ((reg & (IDR0_S1P | IDR0_S2P)) == 0U) {
 		dev_err(smmu->dev, "no translation support!\n");
 		return -ENXIO;
 	}
 
 	/* We only support the AArch64 table format at present */
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	switch (FIELD_GET(IDR0_TTF, reg)) {
 	case IDR0_TTF_AARCH32_64:
 		smmu->ias = 40;
@@ -4584,10 +4857,11 @@ static int arm_smmu_device_hw_probe(struct arm_smmu_device *smmu)
 	}
 
 	/* ASID/VMID sizes */
-	smmu->asid_bits = reg & IDR0_ASID16 ? 16 : 8;
-	smmu->vmid_bits = reg & IDR0_VMID16 ? 16 : 8;
+	smmu->asid_bits = (reg & IDR0_ASID16) != 0U ? 16U : 8U;
+	smmu->vmid_bits = (reg & IDR0_VMID16) != 0U ? 16U : 8U;
 
 	/* IDR1 */
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	reg = readl_relaxed(smmu->base + ARM_SMMU_IDR1);
 	if (reg & (IDR1_TABLES_PRESET | IDR1_QUEUES_PRESET | IDR1_REL)) {
 		dev_err(smmu->dev, "embedded implementation not supported\n");
@@ -4595,9 +4869,10 @@ static int arm_smmu_device_hw_probe(struct arm_smmu_device *smmu)
 	}
 
 	/* Queue sizes, capped to ensure natural alignment */
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	smmu->cmdq.q.llq.max_n_shift = min((uint32_t)CMDQ_MAX_SZ_SHIFT,
 					     (uint32_t)FIELD_GET(IDR1_CMDQS, reg));
-	if (smmu->cmdq.q.llq.max_n_shift <= ilog2(CMDQ_BATCH_ENTRIES)) {
+	if (smmu->cmdq.q.llq.max_n_shift <= (u32)ilog2((u32)CMDQ_BATCH_ENTRIES)) {
 		/*
 		 * We don't support splitting up batches, so one batch of
 		 * commands plus an extra sync needs to fit inside the command
@@ -4609,14 +4884,18 @@ static int arm_smmu_device_hw_probe(struct arm_smmu_device *smmu)
 		return -ENXIO;
 	}
 
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	smmu->evtq.q.llq.max_n_shift = min((uint32_t)EVTQ_MAX_SZ_SHIFT,
 					     (uint32_t)FIELD_GET(IDR1_EVTQS, reg));
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	smmu->priq.q.llq.max_n_shift = min((uint32_t)PRIQ_MAX_SZ_SHIFT,
 					     (uint32_t)FIELD_GET(IDR1_PRIQS, reg));
 
 	/* SID/SSID sizes */
-	smmu->ssid_bits = FIELD_GET(IDR1_SSIDSIZE, reg);
-	smmu->sid_bits = FIELD_GET(IDR1_SIDSIZE, reg);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	smmu->ssid_bits = (uint32_t)FIELD_GET(IDR1_SSIDSIZE, reg);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	smmu->sid_bits = (uint32_t)FIELD_GET(IDR1_SIDSIZE, reg);
 
 	/*
 	 * If the SMMU supports fewer bits than would fill a single L2 stream
@@ -4630,15 +4909,18 @@ static int arm_smmu_device_hw_probe(struct arm_smmu_device *smmu)
 		smmu->features &= ~ARM_SMMU_FEAT_2_LVL_STRTAB;
 
 	/* IDR3 */
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	reg = readl_relaxed(smmu->base + ARM_SMMU_IDR3);
-	if (FIELD_GET(IDR3_RIL, reg))
+	if (FIELD_GET(IDR3_RIL, reg) != 0U)
 		smmu->features |= ARM_SMMU_FEAT_RANGE_INV;
 
 	/* IDR5 */
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 	reg = readl_relaxed(smmu->base + ARM_SMMU_IDR5);
 
 	/* Maximum number of outstanding stalls */
-	smmu->evtq.max_stalls = FIELD_GET(IDR5_STALL_MAX, reg);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	smmu->evtq.max_stalls = (uint32_t)FIELD_GET(IDR5_STALL_MAX, reg);
 
 	/* Page sizes */
 	if (reg & IDR5_GRAN64K)
@@ -4648,14 +4930,14 @@ static int arm_smmu_device_hw_probe(struct arm_smmu_device *smmu)
 	if (reg & IDR5_GRAN4K)
 		smmu->pgsize_bitmap |= SZ_4K | SZ_2M | SZ_1G;
 
-	if (smmu->config_page_size > PAGE_SIZE)
+	if (smmu->config_page_size > (u32)PAGE_SIZE)
 		smmu->config_page_size = PAGE_SIZE;
 
-	if ((smmu->config_page_size & SZ_4K) && (smmu->pgsize_bitmap & SZ_4K)) {
+	if (((smmu->config_page_size & SZ_4K) != 0UL) && ((smmu->pgsize_bitmap & SZ_4K) != 0UL)) {
 		smmu->pgsize_bitmap = SZ_4K | SZ_2M | SZ_1G;
-	} else if ((smmu->config_page_size & SZ_16K) && (smmu->pgsize_bitmap & SZ_16K)) {
+	} else if (((smmu->config_page_size & SZ_16K) != 0UL) && ((smmu->pgsize_bitmap & SZ_16K) != 0UL)) {
 		smmu->pgsize_bitmap = SZ_16K | SZ_32M;
-	} else if ((smmu->config_page_size & SZ_64K) && (smmu->pgsize_bitmap & SZ_64K)) {
+	} else if (((smmu->config_page_size & SZ_64K) != 0UL) && ((smmu->pgsize_bitmap & SZ_64K) != 0UL)) {
 		smmu->pgsize_bitmap = SZ_64K | SZ_512M;
 	} else {
 		//default
@@ -4664,10 +4946,12 @@ static int arm_smmu_device_hw_probe(struct arm_smmu_device *smmu)
 	dev_info(smmu->dev, "pgsize_bitmap:0x%lx\n", smmu->pgsize_bitmap);
 
 	/* Input address size */
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (FIELD_GET(IDR5_VAX, reg) == IDR5_VAX_52_BIT)
 		smmu->features |= ARM_SMMU_FEAT_VAX;
 
 	/* Output address size */
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	switch (FIELD_GET(IDR5_OAS, reg)) {
 	case IDR5_OAS_32_BIT:
 		smmu->oas = 32;
@@ -4823,7 +5107,7 @@ static void hobot_smmu_bypass_ste(struct arm_smmu_device *smmu)
 	int ret;
 
 	// set bypass sid
-	if ((smmu->bypass_sid != U32_MAX) && (smmu->features & ARM_SMMU_FEAT_2_LVL_STRTAB)) {
+	if ((smmu->bypass_sid != U32_MAX) && ((smmu->features & ARM_SMMU_FEAT_2_LVL_STRTAB) != 0U)) {
 		dev_info(smmu->dev, "do bypass ste %d\n", smmu->bypass_sid);
 		ret = arm_smmu_init_l2_strtab(smmu, smmu->bypass_sid);
 		if (ret) {
@@ -4866,7 +5150,7 @@ static int arm_smmu_device_dt_probe(struct platform_device *pdev,
 
 	if (of_property_read_u32(dev->of_node, "#iommu-cells", &cells))
 		dev_err(dev, "missing #iommu-cells property\n");
-	else if (cells != 1)
+	else if (cells != 1U)
 		dev_err(dev, "invalid #iommu-cells value (%d)\n", cells);
 	else
 		ret = 0;
@@ -4882,18 +5166,18 @@ static int arm_smmu_device_dt_probe(struct platform_device *pdev,
 
 	// set bypass sid
 	smmu->bypass_sid = U32_MAX;	// invalid sid val
-	if (!of_property_read_u32(smmu->dev->of_node, "bypass-sid", &smmu->bypass_sid)) {
+	if (of_property_read_u32(smmu->dev->of_node, "bypass-sid", &smmu->bypass_sid) == 0) {
 		dev_info(smmu->dev, "bypass sid %d\n", smmu->bypass_sid);
 	}
 
 #ifndef __QNX__
 	smmu->config_page_size = SZ_4K;
-	if (!of_property_read_u32(smmu->dev->of_node, "enable_page_size", &smmu->config_page_size)) {
+	if (of_property_read_u32(smmu->dev->of_node, "enable_page_size", &smmu->config_page_size) == 0) {
 		dev_info(smmu->dev, "enable_page_size 0x%x\n", smmu->config_page_size);
 	}
 
 	smmu->module_id = 0;
-	if (!of_property_read_u32(smmu->dev->of_node, "module-id", &smmu->module_id)) {
+	if (of_property_read_u32(smmu->dev->of_node, "module-id", &smmu->module_id) == 0) {
 		dev_info(smmu->dev, "get smmu module id %d\n", smmu->module_id);
 	}
 
@@ -4968,6 +5252,10 @@ static void arm_smmu_rmr_install_bypass_ste(struct arm_smmu_device *smmu)
  * @callergraph
  * @design
  */
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 int32_t hobot_smmu_probe(struct platform_device *pdev)
 {
 	int irq, ret;
@@ -4977,8 +5265,9 @@ int32_t hobot_smmu_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	bool bypass;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	smmu = osal_kzalloc(sizeof(*smmu), GFP_KERNEL);
-	if (!smmu) {
+	if (smmu == NULL) {
 		dev_err(dev, "%s(%d): alloc smmu device structure memory failed\n", __func__, __LINE__);
 		return -ENOMEM;
 	}
@@ -5013,12 +5302,13 @@ int32_t hobot_smmu_probe(struct platform_device *pdev)
 #endif
 
 	/* Set bypass mode according to firmware probing result */
-	bypass = !!ret;
+	bypass = (ret != 0);
 
 	/* Base address */
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-	if (!res) {
+	if (res == NULL) {
 		ret = -EINVAL;
+		//coverity[misra_c_2012_rule_22_1_violation:SUPPRESS],  ## violation reason SYSSW_V_22.1_01
 		return ret;
 	}
 	if (resource_size(res) < arm_smmu_resource_size(smmu)) {
@@ -5035,24 +5325,26 @@ int32_t hobot_smmu_probe(struct platform_device *pdev)
 #ifndef __QNX__
 	smmu->base = arm_smmu_ioremap(dev, ioaddr, ARM_SMMU_REG_SZ);
 #else
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
 	smmu->base = (void *)mmap_device_io(ARM_SMMU_REG_SZ, ioaddr);
 #endif
 	if (IS_ERR(smmu->base)) {
 		dev_err(dev, "%s(%d): smmu base address ioremap failed\n", __func__, __LINE__);
-		ret = PTR_ERR(smmu->base);
+		ret = (int)PTR_ERR(smmu->base);
 		return ret;
 	}
 
-	if (arm_smmu_resource_size(smmu) > SZ_64K) {
+	if (arm_smmu_resource_size(smmu) > (u32)SZ_64K) {
 #ifndef __QNX__
 		smmu->page1 = arm_smmu_ioremap(dev, ioaddr + SZ_64K,
 					       ARM_SMMU_REG_SZ);
 #else
-		smmu->page1 = (void *)mmap_device_io(ARM_SMMU_REG_SZ, ioaddr + SZ_64K);
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
+		smmu->page1 = (void *)mmap_device_io(ARM_SMMU_REG_SZ, ioaddr + (u32)SZ_64K);
 #endif
 		if (IS_ERR(smmu->page1)) {
 			dev_err(dev, "%s(%d): smmu page1 base address ioremap failed\n", __func__, __LINE__);
-			ret = PTR_ERR(smmu->page1);
+			ret = (int)PTR_ERR(smmu->page1);
 			return ret;
 		}
 	} else {
@@ -5274,6 +5566,7 @@ static int32_t hobot_smmu_runtime_resume(struct device *dev)
 	//1. get master
 	mutex_lock(&smmu->streams_mutex);
 	for (n = rb_first(&smmu->streams); n != NULL; n = rb_next(n)) {
+		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 		struct arm_smmu_stream *stream = rb_entry(n, struct arm_smmu_stream,
 						     node);
 		struct arm_smmu_domain *smmu_domain = stream->master->domain;
@@ -5402,6 +5695,7 @@ static int32_t hobot_smmu_resume(struct device *dev)
 	//1. get master
 	mutex_lock(&smmu->streams_mutex);
 	for (n = rb_first(&smmu->streams); n != NULL; n = rb_next(n)) {
+		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 		struct arm_smmu_stream *stream = rb_entry(n, struct arm_smmu_stream,
 						     node);
 		struct arm_smmu_domain *smmu_domain = stream->master->domain;
@@ -5542,6 +5836,8 @@ static void *smmu_probe_thread(void *arg)
 	return NULL;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t hobot_smmu_module_init(void)
 {
 	int32_t ret = 0;
@@ -5591,6 +5887,7 @@ int main(int argc, char *argv[])
     int ret = 0;
 
 	osal_pr_info("----------- init smmu ------------\n");
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason SYSSW_V_11.6_03
 	ThreadCtl( _NTO_TCTL_IO_LEVEL, (void*)_NTO_IO_LEVEL_1 );
 
 	ret = hobot_smmu_module_init();
@@ -5603,6 +5900,4 @@ int main(int argc, char *argv[])
 	while(1) {
 		osal_msleep(1000);
 	}
-
-	return ret;
 }

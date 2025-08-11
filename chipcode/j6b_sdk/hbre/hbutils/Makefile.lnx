@@ -1,8 +1,8 @@
 include Makefile.in
 $(shell mkdir -p ${MODULE_OUT_DIR})
 
-.PHONY: all clean deb log boardinfo hrut_ddr mcu_shell mcu_panic_dump utility veeprom hrut_remoteproc_timesync hrut_ipfull hrut_mac install
-all: log boardinfo hrut_ddr mcu_shell mcu_panic_dump utility veeprom hrut_remoteproc_timesync hrut_ipfull hrut_mac install deb
+.PHONY: all clean deb log boardinfo hrut_ddr hrut_ddr_ecc mcu_shell mcu_panic_dump utility veeprom hrut_remoteproc_timesync hrut_ipfull hrut_mac install
+all: log boardinfo hrut_ddr hrut_ddr_ecc mcu_shell mcu_panic_dump utility veeprom hrut_remoteproc_timesync hrut_ipfull hrut_mac install deb
 
 boardinfo:
 	$(Q)$(MAKE) -C boardinfo
@@ -12,6 +12,9 @@ log:
 
 hrut_ddr:
 	$(Q)$(MAKE) -C hrut_ddr
+
+hrut_ddr_ecc:
+	$(Q)$(MAKE) -C hrut_ddr_ecc
 
 mcu_panic_dump:
 	$(Q)$(MAKE) -C mcu_panic_dump
@@ -34,6 +37,9 @@ hrut_ipfull:
 hrut_mac:
 	$(Q)$(MAKE) -C hrut_mac
 
+hrut_boot_control:
+	$(Q)$(MAKE) -C hrut_boot_control
+
 clean:
 	rm -rf ${MODULE_OUT_DIR}/*
 	rm -f ${PRODUCT_DEB_DIR}/*/${MODULE_NAME}*.deb
@@ -47,4 +53,4 @@ install:
 	$(Q)$(MAKE) install -C hrut_ipfull
 	$(Q)$(MAKE) install -C hrut_mac
 	$(Q)$(MAKE) install -C pcie_tool
-	$(Q)$(MAKE) install -C security_policies
+	$(Q)$(MAKE) install -C hrut_boot_control

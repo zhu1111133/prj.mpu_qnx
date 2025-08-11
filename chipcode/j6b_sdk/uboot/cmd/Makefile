@@ -11,10 +11,6 @@ obj-y += help.o
 obj-y += panic.o
 obj-y += version.o
 
-ifeq ($(QTD_ENABLE), yes)
-       ccflags-y += -DQTD_ENABLED_AVB_CMD
-endif
-
 # command
 obj-$(CONFIG_CMD_ACPI) += acpi.o
 obj-$(CONFIG_CMD_ADDRMAP) += addrmap.o
@@ -221,6 +217,10 @@ obj-$(CONFIG_CMD_AUTOSENSE) += hb_autosense.o
 endif # !CONFIG_SPL_BUILD
 
 obj-$(CONFIG_$(SPL_)CMD_TLV_EEPROM) += tlv_eeprom.o
+
+obj-$(CONFIG_CONSOLE_RECORD) += umesg.o
+
+obj-$(CONFIG_MMC_SDHCI_HOBOT_PHY_SUPPORTS) += hb_mmc.o
 
 # core command
 obj-y += nvedit.o

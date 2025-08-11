@@ -14,23 +14,45 @@ fi
 
 is_in_docker=$(ps -o comm= 1 | grep -Eq "systemd|init" || echo "in_docker")
 
-# if not in docker, set qnx config
-if [ -z "$is_in_docker" ];then
-    for var in QNX_HOST QNX_TARGET MAKEFLAGS; do
-        if ! grep -q "^export $var=" .config; then
-            echo "export $var=${!var}" >> .config
-        else
-            sed -i "s|^export $var=.*|export $var=${!var}|" .config
-        fi
-    done
-fi
-
 # .config depends on previous declaration of SRC directories and partition names
 if [ ! -f ${HR_TOP_DIR}/.config ];then
     echo "Please run make menuconfig, and config project!"
     return
 fi
+
+unset_env=`cat ${HR_TOP_DIR}/.config | grep "is not set" | cut -d ' ' -f 3`
+unset $unset_env HB_PKG_LANTINHV KEYMGT_V2
+
 source ${HR_TOP_DIR}/.config
+
+# set qnx config
+if [  "$qnx" = "y" ]; then
+    for var in QNX_HOST QNX_TARGET MAKEFLAGS CCFLAGS CXXFLAGS; do
+
+        # get raw value
+        val="${!var}"
+
+        # judge
+        if [ "$var" = "CCFLAGS" ] || [ "$var" = "CXXFLAGS" ]; then
+            if [ "$J6P" = "y" ] && [[ ! "$val" =~ -DCONFIG_ARCH_HOBOT_SOC_SIGIP=y ]]; then
+                val="$val -DCONFIG_ARCH_HOBOT_SOC_SIGIP=y"
+            elif [ "$J6E" = "y" ] && [[ ! "$val" =~ -DCONFIG_ARCH_HOBOT_SOC_SIGIE=y ]]; then
+                val="$val-DCONFIG_ARCH_HOBOT_SOC_SIGIE=y"
+            elif [ "$J6B" = "y" ] && [[ ! "$val" =~ -DCONFIG_ARCH_HOBOT_SOC_SIGIB=y ]]; then
+                val="$val-DCONFIG_ARCH_HOBOT_SOC_SIGIB=y"
+            fi
+        fi
+
+        # set into .config
+        if ! grep -q "^export $var=" .config; then
+            echo "export $var=$val" >> .config
+        else
+            sed -i "s|^export $var=.*|export $var=$val|" .config
+        fi
+    done
+    # If in docker, build will not source again, let's source for config again
+    source ${HR_TOP_DIR}/.config
+fi
 
 function printconfig()
 {
@@ -39,6 +61,13 @@ function printconfig()
         echo $1=${str#*=}
     fi
 }
+
+if [ ! "$qnx" = "y" ]; then
+    kernel_version=$(awk '/^VERSION =/{print $3}' ${SRC_KERNEL_DIR}/Makefile)
+    kernel_patch_lvl=$(awk '/^PATCHLEVEL =/{print $3}' ${SRC_KERNEL_DIR}/Makefile)
+    kernel_sublevel=$(awk '/^SUBLEVEL =/{print $3}' ${SRC_KERNEL_DIR}/Makefile)
+    export KERNEL_VER="${kernel_version}.${kernel_patch_lvl}.${kernel_sublevel}"
+fi
 
 # add tools and script directory to system PATH
 export PYTHONPATH="${SRC_CORE_SCRIPTS_DIR}":\
@@ -148,6 +177,9 @@ printconfig HR_TARGET_VENDOR
 printconfig HR_TARGET_PROJECT
 printconfig HR_TARGET_MODE
 printconfig HR_TARGET_BIT
+if [ ! "$qnx" = "y" ]; then
+    printconfig KERNEL_VER
+fi
 echo "========================================="
 
 # Define shortcut functions

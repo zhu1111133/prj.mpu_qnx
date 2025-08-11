@@ -303,20 +303,25 @@ static void awb_normalise(AWB_fsm_t *p_fsm)
 	uint32_t hw_id = (int)ACAMERA_FSM2ICTX_PTR(p_fsm)->hw_id;
 	uint32_t slot_id = ACAMERA_FSM_GET_FW_ID(p_fsm);
 	uint32_t idx = CALIBRATION_STATIC_WB;
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	const uint32_t low_temper_id = 0;
 	const uint32_t med_temper_id = 1;
 	const uint32_t high_temper_id = 2;
 
 	if (p_fsm->ir_ratio_sw_flag) {
-		if (p_fsm->ir_ratio_out_id == low_temper_id) {
-			idx = CALIBRATION_STATIC_WB_L_TEMPER;
-		} else if (p_fsm->ir_ratio_out_id == med_temper_id) {
-			idx = CALIBRATION_STATIC_WB_M_TEMPER;
-		} else if (p_fsm->ir_ratio_out_id == high_temper_id) {
-			idx = CALIBRATION_STATIC_WB_H_TEMPER;
+		if (p_fsm->ir_ratio_ctrl == 1u) {
+			if (p_fsm->ir_ratio_out_id == low_temper_id) {
+				idx = CALIBRATION_STATIC_WB_A;
+			} else if (p_fsm->ir_ratio_out_id == med_temper_id) {
+				idx = CALIBRATION_STATIC_WB_TL84;
+			} else if (p_fsm->ir_ratio_out_id == high_temper_id) {
+				idx = CALIBRATION_STATIC_WB_D50;
+			}
+			p_fsm->ir_ratio_in_id = p_fsm->ir_ratio_out_id;
 		}
 		isp_ir_remove_ratio_ctrl(p_fsm);
 	}
+#endif
 
 	if (!calib_mgr_lut_exists(ACAMERA_FSM2CM_PTR(p_fsm), idx)) {
 		LOG(LOG_ERR, "[hw%d][slot%d]CALIBRATION_STATIC_WB is missing, module will not be configured correctly",
@@ -646,7 +651,9 @@ static int awb_read_statistics(AWB_fsm_t *p_fsm)
 		}
 		p_sbuf_awb_stats->curr_AWB_ZONES = p_fsm->curr_AWB_ZONES;
 		isp_get_stats_done_timestamps(hw_id, slot_id, &p_sbuf_awb_stats->timestamps, &p_sbuf_awb_stats->frameid);
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		p_sbuf_awb_stats->ir_ratio_in_id = p_fsm->ir_ratio_in_id;
+#endif
 
 		for (awb_record = 0; awb_record < p_fsm->curr_AWB_ZONES; ++awb_record) {
 			const uint32_t data = awb_get_data(hw_id, isp_base, awb_record << 1);

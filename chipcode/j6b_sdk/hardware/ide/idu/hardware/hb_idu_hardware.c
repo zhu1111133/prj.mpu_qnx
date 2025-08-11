@@ -9,7 +9,11 @@
 #include "osal.h"
 #include "hb_idu_common.h"
 #ifdef CONFIG_HOBOT_CHIP_J6X
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#include "hb_idu_reg_j6b.h"
+#else
 #include "hb_idu_reg_j6x.h"
+#endif
 #elif CONFIG_HOBOT_CHIP_J5
 #include "hb_idu_reg_j5.h"
 #endif
@@ -46,7 +50,8 @@
 /* Global virtual register base address relating to idu index */
 static volatile uint8_t *g_reg_base[IDU_DEV_NUM] = {NULL, NULL};
 #ifdef __linux__
-static raw_spinlock_t idu_reg_lock;
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8_9_01
+static DEFINE_RAW_SPINLOCK(idu_reg_lock);
 #endif
 
 struct idu_addr_cfg {
@@ -130,15 +135,9 @@ static uint32_t idu_read_reg(uint32_t idu_index, enum idu_reg_name reg)
 		return 0;
 	}
 
-#ifdef __linux__
-	raw_spin_lock(&idu_reg_lock);
-#endif
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18_4_02
 	regval = readl(g_reg_base[idu_index] + idu_regs[reg].offset);
 
-#ifdef __linux__
-	raw_spin_unlock(&idu_reg_lock);
-#endif
 	return regval;
 }
 
@@ -181,21 +180,15 @@ __attribute__((unused)) static uint32_t idu_read_field(uint32_t idu_index, uint3
 		IDU_ERR("[P%d]Golbal reg base address is NULL.", idu_index);
 		return 0;
 	}
-#ifdef __linux__
-	raw_spin_lock(&idu_reg_lock);
-#endif
+
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18_4_02
 	value = readl(g_reg_base[idu_index] + idu_fields[field].reg_offset);
 	field_value = IDU_GET_FIELD(field, value);
 
-#ifdef __linux__
-	raw_spin_unlock(&idu_reg_lock);
-#endif
-
 	return field_value;
 }
-#if 0
-static void idu_write_field(uint32_t idu_index, uint32_t field, uint32_t value)
+
+__attribute__((unused)) static void idu_write_field(uint32_t idu_index, uint32_t field, uint32_t value)
 {
 	uint32_t reg_value = 0;
 
@@ -226,7 +219,6 @@ static void idu_write_field(uint32_t idu_index, uint32_t field, uint32_t value)
 
 	return;
 }
-#endif
 
 static void idu_calc_rgb_addr(uint32_t idu_index, uint32_t channel_id, uint32_t *offset, uint32_t *last_line_offset)
 {
@@ -313,6 +305,26 @@ static void idu_calc_yuv_addr(uint32_t idu_index, uint32_t channel_id, uint32_t 
 			last_line_offset[U_PLANAR] = (img_width * (start_y / 2U + roi_height / 2U - 1U) + start_x) / 2U;
 			last_line_offset[V_PLANAR] = (img_width * (start_y / 2U + roi_height / 2U - 1U) + start_x) / 2U;
 			break;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+		case FORMAT_YUV422SP_UV_10_8_8:
+		case FORMAT_YUV422SP_VU_10_8_8:
+		case FORMAT_YUV422SP_UV_12_8_8:
+		case FORMAT_YUV422SP_VU_12_8_8:
+			offset[Y_PLANAR] = (img_width * start_y + start_x) * 2;
+			offset[U_PLANAR] = img_width * start_y + start_x;
+			last_line_offset[Y_PLANAR] = (img_width * (start_y + roi_height - 1) + start_x) * 2;
+			last_line_offset[U_PLANAR] = img_width * (start_y + roi_height - 1) + start_x;
+			break;
+		case FORMAT_YUV420SP_UV_10_8_8:
+		case FORMAT_YUV420SP_VU_10_8_8:
+		case FORMAT_YUV420SP_UV_12_8_8:
+		case FORMAT_YUV420SP_VU_12_8_8:
+			offset[Y_PLANAR] = (img_width * start_y + start_x) * 2;
+			offset[U_PLANAR] = img_width * start_y / 2 + start_x;
+			last_line_offset[Y_PLANAR] = (img_width * (start_y + roi_height - 1) + start_x) * 2;
+			last_line_offset[U_PLANAR] = img_width * (start_y / 2 + roi_height / 2 - 1) + start_x;
+			break;
+#endif
 		default:
 			IDU_ERR("[P%d][L%d] unsupport yuv format: %d.", idu_index, channel_id, yuv_format);
 			break;
@@ -324,12 +336,15 @@ static void idu_calc_addr(uint32_t idu_index, uint32_t channel_id)
 	uint32_t offset[MAX_PLANAR] = {0};
 	uint32_t last_line_offset[MAX_PLANAR] = {0};
 	uint32_t i = 0;
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	if (channel_id == (uint32_t)IDU_CHANNEL3 || channel_id == (uint32_t)IDU_CHANNEL4) {
 		idu_calc_rgb_addr(idu_index, channel_id, offset, last_line_offset);
 	} else {
 		idu_calc_yuv_addr(idu_index, channel_id, offset, last_line_offset);
 	}
+#else
+	idu_calc_yuv_addr(idu_index, channel_id, offset, last_line_offset);
+#endif
 	for (i = 0; i < (uint32_t)MAX_PLANAR; i++) {
 		g_idu_addr_cfg[idu_index][channel_id].roi_offset[i] = offset[i];
 		g_idu_addr_cfg[idu_index][channel_id].last_line_offset[i] = last_line_offset[i];
@@ -349,16 +364,18 @@ static void idu_calc_addr(uint32_t idu_index, uint32_t channel_id)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	g_idu_addr_cfg[idu_index][channel_id].changed = false;
 }
-
-static int32_t idu_hw_config_default_palette(uint32_t idu_index, uint32_t channel_id)
+#ifdef __QNX__
+ //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+int32_t idu_hw_config_default_palette(uint32_t idu_index, uint32_t channel_id)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 #ifdef CONFIG_HOBOT_CHIP_J6X
 	enum idu_reg_name target_reg = 0;
 #endif
 	uint32_t reg_value = 0;
 	uint32_t i = 0;
 
-#ifdef CONFIG_HOBOT_CHIP_J6X
 	target_reg = (channel_id == (uint32_t)IDU_CHANNEL3) ? IDU_R_PALETTE_WR_RD3 : IDU_R_PALETTE_WR_RD4;
 	for (i = 0; i < PALETTE_SRAM_SIZE; i++) {
 		reg_value = IDU_SET_FIELD(IDU_R_PALETTE_WR_RD3_F_PALETTE_INDEX_WR_RD3, i, (uint32_t)0U);
@@ -366,20 +383,15 @@ static int32_t idu_hw_config_default_palette(uint32_t idu_index, uint32_t channe
 			i << IDU_PALETTE_DEFAULT_Y_OFFSET | IDU_PALETTE_DEFAULT_UV, reg_value);
 		idu_write_reg(idu_index, target_reg, reg_value);
 	}
-#elif CONFIG_HOBOT_CHIP_J5
-	for (i = 0; i < PALETTE_SRAM_SIZE; i++) {
-		reg_value = IDU_SET_FIELD(IDU_R_PALETTE_F_PALETTE_INDEX, i, 0);
-		reg_value = IDU_SET_FIELD(IDU_R_PALETTE_F_PALETTE_DATA, i << 16 | 0x8080, reg_value);
-		idu_write_reg(idu_index, IDU_R_PALETTE, reg_value);
-	}
 #endif
-
 	return 0;
 }
+#endif
 
 static int32_t idu_hw_config_palette(uint32_t idu_index, uint32_t channel_id, uint32_t *palette_value,
 				     uint32_t palette_size)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 #ifdef CONFIG_HOBOT_CHIP_J6X
 	enum idu_reg_name target_reg = 0;
 #endif
@@ -410,6 +422,7 @@ static int32_t idu_hw_config_palette(uint32_t idu_index, uint32_t channel_id, ui
 		reg_value = IDU_SET_FIELD(IDU_R_PALETTE_F_PALETTE_DATA, i << 16 | 0x8080, reg_value);
 		idu_write_reg(idu_index, IDU_R_PALETTE, reg_value);
 	}
+#endif
 #endif
 
 	return 0;
@@ -470,6 +483,7 @@ int32_t idu_hw_get_revison(uint32_t idu_index, uint32_t *rev_num)
  //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_03
 int32_t idu_hw_config_bchs(uint32_t idu_index, struct idu_bchs_cfg *bchs)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	uint32_t pp_con1_value = 0, pp_con2_value = 0;
 
 	if (idu_index >= IDU_DEV_NUM || NULL == bchs) {
@@ -509,7 +523,7 @@ int32_t idu_hw_config_bchs(uint32_t idu_index, struct idu_bchs_cfg *bchs)
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		bchs->dirty = false;
 	}
-
+#endif
 	return 0;
 }
 
@@ -536,6 +550,7 @@ int32_t idu_hw_config_bchs(uint32_t idu_index, struct idu_bchs_cfg *bchs)
  //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t idu_hw_config_dither(uint32_t idu_index, struct idu_dither_cfg *dither)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	uint32_t value = 0;
 
 	if (idu_index >= IDU_DEV_NUM || NULL == dither) {
@@ -551,7 +566,7 @@ int32_t idu_hw_config_dither(uint32_t idu_index, struct idu_dither_cfg *dither)
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		dither->dirty = false;
 	}
-
+#endif
 	return 0;
 }
 
@@ -577,6 +592,7 @@ int32_t idu_hw_config_dither(uint32_t idu_index, struct idu_dither_cfg *dither)
  */
 int32_t idu_hw_config_gamma(uint32_t idu_index, struct idu_gamma_cfg *gamma)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	uint32_t value = 0;
 
 	if (idu_index >= IDU_DEV_NUM || NULL == gamma) {
@@ -626,7 +642,7 @@ int32_t idu_hw_config_gamma(uint32_t idu_index, struct idu_gamma_cfg *gamma)
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		gamma->dirty = false;
 	}
-
+#endif
 	return 0;
 }
 
@@ -653,6 +669,8 @@ int32_t idu_hw_config_gamma(uint32_t idu_index, struct idu_gamma_cfg *gamma)
  */
 int32_t idu_hw_config_keycolor(uint32_t idu_index, uint32_t channel_id, struct idu_keycolor_cfg *keycolor)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+
 	if (idu_index >= IDU_DEV_NUM || channel_id >= (uint32_t)IDU_CHANNEL_NUM || NULL == keycolor) {
 		IDU_ERR("[P%d] invalid arguments!", idu_index);
 		return -EINVAL;
@@ -669,7 +687,7 @@ int32_t idu_hw_config_keycolor(uint32_t idu_index, uint32_t channel_id, struct i
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		keycolor->dirty = false;
 	}
-
+#endif
 	return 0;
 }
 
@@ -697,6 +715,7 @@ int32_t idu_hw_config_keycolor(uint32_t idu_index, uint32_t channel_id, struct i
  //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_03
 int32_t idu_hw_config_alpha_blend(uint32_t idu_index, uint32_t channel_id, struct idu_alpha_blending_cfg *cfg)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	uint32_t value = 0;
 	uint32_t alpha_value = 0;
 	enum idu_field_name target_field = 0;
@@ -777,7 +796,7 @@ int32_t idu_hw_config_alpha_blend(uint32_t idu_index, uint32_t channel_id, struc
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		cfg->dirty = false;
 	}
-
+#endif
 	return 0;
 }
 
@@ -804,6 +823,7 @@ int32_t idu_hw_config_alpha_blend(uint32_t idu_index, uint32_t channel_id, struc
  */
 int32_t idu_hw_config_position(uint32_t idu_index, uint32_t channel_id, struct idu_position_cfg *pos)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	enum idu_reg_name target_reg = 0;
 	uint32_t value = 0;
 
@@ -821,7 +841,7 @@ int32_t idu_hw_config_position(uint32_t idu_index, uint32_t channel_id, struct i
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		pos->dirty = false;
 	}
-
+#endif
 	return 0;
 }
 
@@ -851,6 +871,7 @@ int32_t idu_hw_config_position(uint32_t idu_index, uint32_t channel_id, struct i
  //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_03
 int32_t idu_hw_config_scaling(uint32_t idu_index, enum idu_input_channel channel_id, struct idu_scaling_cfg *scaling)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	uint32_t offset = 0;
 	enum idu_field_name target_field = 0;
 	enum idu_reg_name target_reg = 0;
@@ -893,7 +914,7 @@ int32_t idu_hw_config_scaling(uint32_t idu_index, enum idu_input_channel channel
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		scaling->dirty = false;
 	}
-
+#endif
 	return 0;
 }
 
@@ -921,6 +942,7 @@ int32_t idu_hw_config_scaling(uint32_t idu_index, enum idu_input_channel channel
  //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_03
 int32_t idu_hw_config_scaling_ex(uint32_t idu_index, uint32_t channel_id, struct idu_scaling_ex_cfg *scaling)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	uint32_t offset = 0;
 	enum idu_field_name target_field = 0;
 	enum idu_reg_name target_reg = 0;
@@ -985,7 +1007,7 @@ int32_t idu_hw_config_scaling_ex(uint32_t idu_index, uint32_t channel_id, struct
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		scaling->dirty = false;
 	}
-
+#endif
 	return 0;
 }
 #elif CONFIG_HOBOT_CHIP_J5
@@ -1204,6 +1226,7 @@ int32_t idu_hw_config_channel_enable(uint32_t idu_index, uint32_t channel_id, ui
 
 int32_t idu_hw_config_mirror_enable(uint32_t idu_index, uint32_t channel_id, uint32_t enable)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	enum idu_field_name target_field = 0;
 	uint32_t value = 0;
 
@@ -1219,7 +1242,7 @@ int32_t idu_hw_config_mirror_enable(uint32_t idu_index, uint32_t channel_id, uin
 	value = IDU_SET_FIELD(target_field, (uint32_t)enable, value);
 	idu_write_reg(idu_index, IDU_R_MIRROR_EN, value);
 #endif
-
+#endif
 	return 0;
 }
 
@@ -1250,6 +1273,7 @@ int32_t idu_hw_config_flip_enable(uint32_t idu_index, uint32_t channel_id, uint3
 
 static int32_t idu_hw_config_bt(uint32_t idu_index, uint32_t enable)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	uint32_t value = 0;
 
 	if (idu_index >= IDU_DEV_NUM) {
@@ -1261,7 +1285,7 @@ static int32_t idu_hw_config_bt(uint32_t idu_index, uint32_t enable)
 	value = IDU_SET_FIELD(IDU_R_FORMAT_ORGANIZATION_F_BT601_709_SEL, enable,
 			value);
 	idu_write_reg(idu_index, IDU_R_FORMAT_ORGANIZATION, value);
-
+#endif
 	return 0;
 }
 
@@ -1316,7 +1340,7 @@ int32_t idu_hw_config_base(uint32_t idu_index, uint32_t channel_id, struct idu_c
 		target_field = (uint32_t)IDU_R_FORMAT_ORGANIZATION_F_IMAGE_FORMAT_ORG_RD1 - channel_id;
 		value = IDU_SET_FIELD(target_field, base->format, value);
 		g_idu_addr_cfg[idu_index][channel_id].format = base->format;
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		if (channel_id == (uint32_t)IDU_CHANNEL3 || channel_id == (uint32_t)IDU_CHANNEL4) {
 			if (base->format == (uint32_t)FORMAT_ARGB8888 || base->format == (uint32_t)FORMAT_RGBA8888) {
 				if (channel_id == (uint32_t)IDU_CHANNEL3)
@@ -1345,6 +1369,7 @@ int32_t idu_hw_config_base(uint32_t idu_index, uint32_t channel_id, struct idu_c
 			}
 
 		}
+#endif
 		idu_write_reg(idu_index, IDU_R_FORMAT_ORGANIZATION, value);
 
 #elif CONFIG_HOBOT_CHIP_J5
@@ -1421,13 +1446,14 @@ int32_t idu_hw_reset_rd_config(uint32_t idu_index, uint32_t channel_id)
 	target_reg = (uint32_t)IDU_R_IMAGE_WIDTH_FBUF_RD1 - channel_id;
 	idu_write_reg(idu_index, target_reg, 0);
 	(void)idu_reset_addr_config(idu_index);
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	// disable upscale
 	value = idu_read_reg(idu_index, IDU_R_UP_SCALING_CON);
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	target_field = (uint32_t)IDU_R_UP_SCALING_CON_F_UP_SCALING_EN_RD1 - offset;
 	value = IDU_SET_FIELD(target_field, (uint32_t)0, value);
 	idu_write_reg(idu_index, IDU_R_UP_SCALING_CON, value);
+#endif
 
 	(void)idu_hw_config_channel_enable(idu_index, channel_id, 0);
 	(void)idu_hw_config_flip_enable(idu_index, channel_id, 0);
@@ -1465,6 +1491,7 @@ int32_t idu_hw_config_rd_address(uint32_t idu_index, enum idu_input_channel chan
 #ifdef CONFIG_HOBOT_CHIP_J6X
 	uint32_t last_addr[MAX_PLANAR] = {0};
 #endif
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	enum idu_reg_name idu_rd_addr0_reg[IDU_CHANNEL_NUM] = {IDU_R_FBUF_ADDR_RD1_Y, IDU_R_FBUF_ADDR_RD2_Y,
 							 IDU_R_FBUF_ADDR_RD3, IDU_R_FBUF_ADDR_RD4,
 							 IDU_R_FBUF_ADDR_RD5_Y, IDU_R_FBUF_ADDR_RD6_Y};
@@ -1483,7 +1510,12 @@ int32_t idu_hw_config_rd_address(uint32_t idu_index, enum idu_input_channel chan
 	enum idu_reg_name idu_rd_lastaddr2_reg[IDU_CHANNEL_NUM] = {IDU_R_FBUF_LAST_ADDR_RD1_V, IDU_R_FBUF_LAST_ADDR_RD2_V,
 							 IDU_REG_CNT, IDU_REG_CNT,
 							 IDU_R_FBUF_LAST_ADDR_RD5_V, IDU_R_FBUF_LAST_ADDR_RD6_V};
-
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	enum idu_reg_name idu_rd_addr0_reg[IDU_CHANNEL_NUM] = {IDU_R_FBUF_ADDR_RD1_Y};
+	enum idu_reg_name idu_rd_addr1_reg[IDU_CHANNEL_NUM] = {IDU_R_FBUF_ADDR_RD1_U};
+	enum idu_reg_name idu_rd_lastaddr0_reg[IDU_CHANNEL_NUM] = {IDU_R_FBUF_LAST_ADDR_RD1_Y};
+	enum idu_reg_name idu_rd_lastaddr1_reg[IDU_CHANNEL_NUM] = {IDU_R_FBUF_LAST_ADDR_RD1_U};
+#endif
 	if (idu_index >= IDU_DEV_NUM || (uint32_t)channel_id >= (uint32_t)IDU_CHANNEL_NUM || NULL == address) {
 		IDU_ERR("[P%d] invalid arguments!", idu_index);
 		return -EINVAL;
@@ -1503,6 +1535,7 @@ int32_t idu_hw_config_rd_address(uint32_t idu_index, enum idu_input_channel chan
 	idu_write_reg(idu_index, idu_rd_lastaddr0_reg[channel_id], last_addr[Y_PLANAR]);
 #endif
 
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	if (channel_id != IDU_CHANNEL3 && channel_id != IDU_CHANNEL4) {
 		if (roi_addr[U_PLANAR])
 			idu_write_reg(idu_index, idu_rd_addr1_reg[channel_id], roi_addr[U_PLANAR]);
@@ -1515,6 +1548,13 @@ int32_t idu_hw_config_rd_address(uint32_t idu_index, enum idu_input_channel chan
 			idu_write_reg(idu_index, idu_rd_lastaddr2_reg[channel_id], last_addr[V_PLANAR]);
 #endif
 	}
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	if (roi_addr[U_PLANAR])
+			idu_write_reg(idu_index, idu_rd_addr1_reg[channel_id], roi_addr[U_PLANAR]);
+	if (last_addr[U_PLANAR])
+			idu_write_reg(idu_index, idu_rd_lastaddr1_reg[channel_id], last_addr[U_PLANAR]);
+#endif
+
 
 	return ret;
 }
@@ -1572,6 +1612,8 @@ static int32_t idu_hw_calc_wdma_bytenum(enum idu_format_capture_e format, uint32
  */
 int32_t idu_hw_config_wr_address(uint32_t idu_index, uint32_t *address)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+
 	if (idu_index >= IDU_DEV_NUM || NULL == address) {
 		IDU_ERR("[P%d] invalid arguments!", idu_index);
 		return -EINVAL;
@@ -1581,7 +1623,7 @@ int32_t idu_hw_config_wr_address(uint32_t idu_index, uint32_t *address)
 	idu_write_reg(idu_index, IDU_R_CURRENT_CBUF_ADDR_WR_Y, address[Y_PLANAR]);
 	if (address[U_PLANAR])
 		idu_write_reg(idu_index, IDU_R_CURRENT_CBUF_ADDR_WR_UV, address[U_PLANAR]);
-
+#endif
 	return 0;
 }
 
@@ -1608,6 +1650,7 @@ int32_t idu_hw_config_wr_address(uint32_t idu_index, uint32_t *address)
  //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_03
 int32_t idu_hw_config_capture(uint32_t idu_index, struct idu_capture_base_cfg *capture)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	uint32_t value = 0;
 #ifdef CONFIG_HOBOT_CHIP_J6X
 	uint32_t wdma0_bytenum = 0, wdma1_bytenum = 0;
@@ -1644,7 +1687,7 @@ int32_t idu_hw_config_capture(uint32_t idu_index, struct idu_capture_base_cfg *c
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		capture->dirty = false;
 	}
-
+#endif
 	return 0;
 }
 
@@ -1670,6 +1713,8 @@ int32_t idu_hw_config_capture(uint32_t idu_index, struct idu_capture_base_cfg *c
  */
 int32_t idu_hw_config_background(uint32_t idu_index, struct idu_bg_cfg *bg)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+
 	if (idu_index >= IDU_DEV_NUM || NULL == bg) {
 		IDU_ERR("[P%d] invalid arguments!", idu_index);
 		return -EINVAL;
@@ -1687,7 +1732,7 @@ int32_t idu_hw_config_background(uint32_t idu_index, struct idu_bg_cfg *bg)
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		bg->dirty = false;
 	}
-
+#endif
 	return 0;
 }
 
@@ -1727,19 +1772,32 @@ int32_t idu_hw_config_output(uint32_t idu_index, struct idu_output_cfg *output)
 		value = IDU_SET_FIELD(IDU_R_DE_REFRESH_EN_F_ONE_SHOT_EN, (uint32_t)output->one_shot_en, value);
 		idu_write_reg(idu_index, IDU_R_DE_REFRESH_EN, value);
 #endif
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		/* Set DPI interface format. */
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+		if (output->format == DPI_YUV) {
+			idu_write_reg(idu_index, IDU_R_PP_CONVERT_CTRL, 0);
+		} else {
+			idu_write_reg(idu_index, IDU_R_PP_CONVERT_CTRL, 1);
+			value = idu_read_reg(idu_index, IDU_R_CAPTURE_CON);
+			value = IDU_SET_FIELD(IDU_R_CAPTURE_CON_F_DPI_FORMAT, (uint32_t)output->format, value);
+			idu_write_reg(idu_index, IDU_R_CAPTURE_CON, value);
+		}
+#else
 		value = idu_read_reg(idu_index, IDU_R_CAPTURE_CON);
-#ifdef CONFIG_HOBOT_CHIP_J6X
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 		value = IDU_SET_FIELD(IDU_R_CAPTURE_CON_F_DPI_FORMAT, (uint32_t)output->format, value);
 #elif CONFIG_HOBOT_CHIP_J5
 		value = IDU_SET_FIELD(IDU_R_CAPTURE_CON_F_OUTPUT_FORMAT, output->format, value);
 #endif
 		idu_write_reg(idu_index, IDU_R_CAPTURE_CON, value);
+#endif
 
 		/* Set panel display size. */
 		value = IDU_SET_FIELD(IDU_R_PANEL_SIZE_F_PANEL_WIDTH, output->width, 0U);
 		value = IDU_SET_FIELD(IDU_R_PANEL_SIZE_F_PANEL_HEIGHT, output->height, value);
 		idu_write_reg(idu_index, IDU_R_PANEL_SIZE, value);
+#endif
 
 #ifdef CONFIG_HOBOT_CHIP_J6X
 		/* Set hsync control timing sequence, note that hbp contains hsw. */
@@ -1878,8 +1936,9 @@ int32_t idu_hw_config_burst(uint32_t idu_index, uint32_t wr_len, uint32_t rd_len
 		IDU_ERR("[P%d] invalid arguments!", idu_index);
 		return -EINVAL;
 	}
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	value = IDU_SET_FIELD(IDU_R_BURST_LEN_F_BURST_LEN_WR, wr_len, 0U);
+#endif
 	value = IDU_SET_FIELD(IDU_R_BURST_LEN_F_BURST_LEN_RD, rd_len, value);
 	idu_write_reg(idu_index, IDU_R_BURST_LEN, value);
 
@@ -1920,19 +1979,28 @@ int32_t idu_hw_config_rd_maxosnum(uint32_t idu_index, enum idu_input_channel cha
 	}
 
 #ifdef CONFIG_HOBOT_CHIP_J6X
-	if ((uint32_t)channel_id < (uint32_t)IDU_CHANNEL5)
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIP || defined CONFIG_ARCH_HOBOT_SOC_SIGIE
+	if (channel_id < IDU_CHANNEL5)
 		target_reg = IDU_R_DE_MAXOSNUM_RD_REG0;
 	else
 		target_reg = IDU_R_DE_MAXOSNUM_RD_REG1;
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+	target_reg = IDU_R_DE_MAXOSNUM_RD_REG0;
+#endif
 
 	value = idu_read_reg(idu_index, target_reg);
 	switch (channel_id) {
 	case IDU_CHANNEL1:
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	case IDU_CHANNEL5:
+#endif
 		value = IDU_SET_FIELD(IDU_R_DE_MAXOSNUM_RD_REG0_F_MAXOSNUM_DMA0_RD1, maxosnum[Y_PLANAR], value);
 		value = IDU_SET_FIELD(IDU_R_DE_MAXOSNUM_RD_REG0_F_MAXOSNUM_DMA1_RD1, maxosnum[U_PLANAR], value);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		value = IDU_SET_FIELD(IDU_R_DE_MAXOSNUM_RD_REG0_F_MAXOSNUM_DMA2_RD1, maxosnum[V_PLANAR], value);
+#endif
 		break;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	case IDU_CHANNEL2:
 	case IDU_CHANNEL6:
 		value = IDU_SET_FIELD(IDU_R_DE_MAXOSNUM_RD_REG0_F_MAXOSNUM_DMA0_RD2, maxosnum[Y_PLANAR], value);
@@ -1945,6 +2013,7 @@ int32_t idu_hw_config_rd_maxosnum(uint32_t idu_index, enum idu_input_channel cha
 	case IDU_CHANNEL4:
 		value = IDU_SET_FIELD(IDU_R_DE_MAXOSNUM_RD_REG0_F_MAXOSNUM_RD4, maxosnum[Y_PLANAR], value);
 		break;
+#endif
 	default:
 		IDU_ERR("[P%d] err channel id = %d set maxosnum", idu_index, channel_id);
 		return -EINVAL;
@@ -2003,6 +2072,8 @@ int32_t idu_hw_config_rd_maxosnum(uint32_t idu_index, enum idu_input_channel cha
  //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t idu_hw_config_wr_maxosnum(uint32_t idu_index, uint32_t *maxosnum)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+
 	uint32_t value = 0;
 
 	if (idu_index >= IDU_DEV_NUM || NULL == maxosnum) {
@@ -2013,7 +2084,7 @@ int32_t idu_hw_config_wr_maxosnum(uint32_t idu_index, uint32_t *maxosnum)
 	value = IDU_SET_FIELD(IDU_R_DE_MAXOSNUM_WR_F_MAXOSNUM_DMA0_WR, maxosnum[Y_PLANAR], 0U);
 	value = IDU_SET_FIELD(IDU_R_DE_MAXOSNUM_WR_F_MAXOSNUM_DMA1_WR, maxosnum[U_PLANAR], value);
 	idu_write_reg(idu_index, IDU_R_DE_MAXOSNUM_WR, value);
-
+#endif
 	return 0;
 }
 
@@ -2157,6 +2228,7 @@ int32_t idu_hw_enable_irq(uint32_t idu_index, bool enable, uint32_t mask)
  //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t idu_hw_wr_rst(uint32_t idu_index)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	uint32_t value = 0;
 
 	if (idu_index >= IDU_DEV_NUM) {
@@ -2169,7 +2241,7 @@ int32_t idu_hw_wr_rst(uint32_t idu_index)
 
 	value = IDU_SET_FIELD(IDU_R_DE_SW_RST_F_WR_RST, (uint32_t)0U, (uint32_t)0x1U);
 	idu_write_reg(idu_index, IDU_R_DE_SW_RST, value);
-
+#endif
 	return 0;
 }
 
@@ -2195,6 +2267,7 @@ int32_t idu_hw_wr_rst(uint32_t idu_index)
  //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t idu_hw_rd_rst(uint32_t idu_index)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	uint32_t value = 0;
 
 	if (idu_index >= IDU_DEV_NUM) {
@@ -2211,7 +2284,7 @@ int32_t idu_hw_rd_rst(uint32_t idu_index)
 	value = IDU_SET_FIELD(IDU_R_DE_SW_RST_F_RD_RST, 0, 0x1);
 	idu_write_reg(idu_index, IDU_R_DE_SW_RST, value);
 #endif
-
+#endif
 	return 0;
 }
 
@@ -2394,13 +2467,15 @@ int32_t idu_hw_config_output_sel(uint32_t idu_index, uint32_t enable)
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t idu_hw_get_writeback_crc(uint32_t idu_index, uint32_t *crc)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+
 	if (idu_index >= IDU_DEV_NUM || NULL == crc) {
 		IDU_ERR("[P%d] invalid arguments!", idu_index);
 		return -EINVAL;
 	}
 
 	*crc = idu_read_reg(idu_index, IDU_R_WRITE_BACK_CRC);
-
+#endif
 	return 0;
 }
 #if 0

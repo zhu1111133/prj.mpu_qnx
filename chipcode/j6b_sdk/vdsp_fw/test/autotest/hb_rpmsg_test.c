@@ -91,7 +91,7 @@ static int32_t rpmsg_loopback_thread(void *arg, int32_t wake_value)
 	struct th_arg_t *pth_arg = (struct th_arg_t *)arg;
 
 	printf("rpmsg_loopback_thread start\n");
-	ret = hb_rpmsg_start_server("dcore0_acore_heart", pth_arg->flag, NULL, NULL, 0, &pth_arg->hd);
+	ret = hb_rpmsg_start_server("dcore%d_acore_heart", pth_arg->flag, NULL, NULL, 0, &pth_arg->hd);
 	if (ret != 0) {
 		pth_arg->result = -1;
 		pth_arg->Is_Enable = false;
@@ -225,7 +225,7 @@ static int32_t test_j6x_4646_timeout(int32_t *param)
 	if (param[1] == 0) {
 		//acore send_timeout_calltrace
 		if (param[2] == 0) {
-			ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &tmout_hd);
+			ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &tmout_hd);
 			if (ret != 0) {
 				DSP_ERR("rpmst start server failed, ret = %d\n", ret);
 				return -1;
@@ -242,12 +242,12 @@ static int32_t test_j6x_4646_timeout(int32_t *param)
 		// non-block时timeout值无效
 		if (param[2] == 0) {
 			if (param[3] == 0) {
-				ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_NONBLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &tmout_hd);
+				ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_NONBLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &tmout_hd);
 				if (ret != 0) {
 					DSP_ERR("rpmst start server failed, ret = %d\n", ret);
 					return -1;
 				}
-				DSP_INFO("vdsp recv_timeout, dcore0_acore_heart start ok\n");
+				DSP_INFO("vdsp recv_timeout, dcore*_acore_heart start ok\n");
 				return 0;
 			} else if (param[3] == 1) {
 				(void)hb_rpmsg_stop_server(tmout_hd);
@@ -270,12 +270,12 @@ static int32_t test_j6x_4646_timeout(int32_t *param)
 			}
 		} else if (param[2] == 1) {//block时timeout值1000，connect默认值100
 			if (param[3] == 0) {
-				ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 100, &tmout_hd);
+				ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 100, &tmout_hd);
 				if (ret != 0) {
 					DSP_ERR("rpmst start server failed, ret = %d\n", ret);
 					return -1;
 				}
-				DSP_INFO("vdsp recv_timeout, dcore0_acore_heart start ok\n");
+				DSP_INFO("vdsp recv_timeout, dcore*_acore_heart start ok\n");
 				return 0;
 			} else if (param[3] == 1) {
 				(void)hb_rpmsg_stop_server(tmout_hd);
@@ -298,12 +298,12 @@ static int32_t test_j6x_4646_timeout(int32_t *param)
 			}
 		} else if (param[2] == 2) {//block时timeout值100，connect默认值1000
 			if (param[3] == 0) {
-				ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 1000, &tmout_hd);
+				ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 1000, &tmout_hd);
 				if (ret != 0) {
 					DSP_ERR("rpmst start server failed, ret = %d\n", ret);
 					return -1;
 				}
-				DSP_INFO("vdsp recv_timeout, dcore0_acore_heart start ok\n");
+				DSP_INFO("vdsp recv_timeout, dcore*_acore_heart start ok\n");
 				return 0;
 			} else if (param[3] == 1) {
 				(void)hb_rpmsg_stop_server(tmout_hd);
@@ -326,12 +326,12 @@ static int32_t test_j6x_4646_timeout(int32_t *param)
 			}
 		} else if (param[2] == 3) {//block时recv/recv_timeout组合使用，timeout值1000，connect默认值100，循环2次
 			if (param[3] == 0) {
-				ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 100, &tmout_hd);
+				ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 100, &tmout_hd);
 				if (ret != 0) {
 					DSP_ERR("rpmst start server failed, ret = %d\n", ret);
 					return -1;
 				}
-				DSP_INFO("vdsp recv_timeout, dcore0_acore_heart start ok\n");
+				DSP_INFO("vdsp recv_timeout, dcore*_acore_heart start ok\n");
 				return 0;
 			} else if (param[3] == 1) {
 				(void)hb_rpmsg_stop_server(tmout_hd);
@@ -393,12 +393,12 @@ static int32_t test_j6x_4646_timeout(int32_t *param)
 			}
 		} else if (param[2] == 4) {//block时recv/recv_timeout组合使用，timeout值100，connect默认值1000，循环2次
 			if (param[3] == 0) {
-				ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 1000, &tmout_hd);
+				ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 1000, &tmout_hd);
 				if (ret != 0) {
 					DSP_ERR("rpmst start server failed, ret = %d\n", ret);
 					return -1;
 				}
-				DSP_INFO("vdsp recv_timeout, dcore0_acore_heart start ok\n");
+				DSP_INFO("vdsp recv_timeout, dcore*_acore_heart start ok\n");
 				return 0;
 			} else if (param[3] == 1) {
 				(void)hb_rpmsg_stop_server(tmout_hd);
@@ -465,12 +465,12 @@ static int32_t test_j6x_4646_timeout(int32_t *param)
 	} else if (param[1] == 2) {//vdsp send_timeout
 		if (param[2] == 0) {//non-block
 			if (param[3] == 0) {
-				ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_NONBLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &tmout_hd);
+				ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_NONBLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &tmout_hd);
 				if (ret != 0) {
 					DSP_ERR("rpmst start server failed, ret = %d\n", ret);
 					return -1;
 				}
-				DSP_INFO("vdsp send_timeout non-block, dcore0_acore_heart start ok\n");
+				DSP_INFO("vdsp send_timeout non-block, dcore*_acore_heart start ok\n");
 				return 0;
 			} else if (param[3] == 1) {
 				(void)hb_rpmsg_stop_server(tmout_hd);
@@ -486,12 +486,12 @@ static int32_t test_j6x_4646_timeout(int32_t *param)
 			}
 		} else if (param[2] == 1) {//block
 			if (param[3] == 0) {
-				ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &tmout_hd);
+				ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &tmout_hd);
 				if (ret != 0) {
 					DSP_ERR("rpmst start server failed, ret = %d\n", ret);
 					return -1;
 				}
-				DSP_INFO("vdsp send_timeout block, dcore0_acore_heart start ok\n");
+				DSP_INFO("vdsp send_timeout block, dcore*_acore_heart start ok\n");
 				return 0;
 			} else if (param[3] == 1) {
 				(void)hb_rpmsg_stop_server(tmout_hd);
@@ -512,12 +512,12 @@ static int32_t test_j6x_4646_timeout(int32_t *param)
 	} else if (param[1] == 3) {
 		//acore send_timeout
 		if (param[2] == 0) {
-			ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 100, &tmout_hd);
+			ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 100, &tmout_hd);
 			if (ret != 0) {
 				DSP_ERR("rpmst start server failed, ret = %d\n", ret);
 				return -1;
 			}
-			DSP_INFO("acore send_timeout, dcore0_acore_heart start ok, sleep %d s\n", param[3]);
+			DSP_INFO("acore send_timeout, dcore*_acore_heart start ok, sleep %d s\n", param[3]);
 			xos_thread_sleep_msec(param[3] * 1000);
 			while (ret >= 0) {
 				ret = hb_rpmsg_recv(tmout_hd, (char *)rx_data, MAX_RPMASG_SIZE);
@@ -592,7 +592,7 @@ int32_t hb_mem_vdsp_acore_rpmsg_test1_func(rpmsg_handle *handle_test, int32_t *p
 		loopback_arg.flag = param[2];
 		loopback_arg.data_len = param[3];
 		loopback_arg.sleep_time = param[4];
-		ret = hb_rpmsg_start_server("dcore0_acore_heart", crc_flag, NULL, NULL, 0, &loopback_arg.hd);
+		ret = hb_rpmsg_start_server("dcore%d_acore_heart", crc_flag, NULL, NULL, 0, &loopback_arg.hd);
 		if (ret != 0) {
 			printf("rpmst start server failed, ret = %d\n", ret);
 			return -1;
@@ -651,10 +651,11 @@ int32_t hb_mem_vdsp_acore_rpmsg_test1_func(rpmsg_handle *handle_test, int32_t *p
 int32_t hb_mem_vdsp_acore_rpmsg_test2_func(rpmsg_handle *handle_test, int32_t *param)
 {
 	rpmsg_handle *handle_test_bpu = NULL;
-	int8_t buffer_send[RPMASG_SIZE] = {"dcore0_rpmsg_bpu_test"};
+	int8_t buffer_send[RPMASG_SIZE] = {};
 	int32_t ret = 0;
 
-	ret = hb_rpmsg_start_server("dcore0_rpmsg_bpu", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_bpu);
+	snprintf((char *)buffer_send, sizeof(buffer_send), "dcore%d_rpmsg_bpu_test", xthal_get_prid());
+	ret = hb_rpmsg_start_server("dcore%d_rpmsg_bpu", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_bpu);
 	if (ret != 0) {
 		DSP_ERR("hb_rpmsg_start_server fail!!!!!!!!!!!!!!!!!\n");
 		return -1;
@@ -693,13 +694,13 @@ int32_t hb_mem_vdsp_acore_rpmsg_test2_func(rpmsg_handle *handle_test, int32_t *p
 int32_t hb_mem_vdsp_acore_rpmsg_test3_func(rpmsg_handle *handle_test, int32_t *param)
 {
 	rpmsg_handle *handle_gtest = NULL;
-	int8_t buffer_send[RPMASG_SIZE] = {"dcore0_rpmsg_bpu_test"};
-	// int8_t buffer_send1[RPMASG_SIZE] = {"dcore0_rpmsg_op_test"};
+	int8_t buffer_send[RPMASG_SIZE] = {};
 	int8_t buffer_rev[MAX_RPMASG_SIZE] = {0};
 	char rb_success_buf[RPMASG_SIZE] = "success";
 	char rb_fail_buf[RPMASG_SIZE] = "failed";
 	int32_t ret = 0;
 
+	snprintf((char *)buffer_send, sizeof(buffer_send), "dcore%d_rpmsg_bpu_test", xthal_get_prid());
 	DSP_INFO("hb_mem_vdsp_acore_rpmsg_test3_func: receive cmd, param0: %d, param1: %d", param[0], param[1]);
 
 	if (param[0] == 1) {
@@ -714,9 +715,8 @@ int32_t hb_mem_vdsp_acore_rpmsg_test3_func(rpmsg_handle *handle_test, int32_t *p
 			return -1;
 		}
 	} else if (param[0] == 2) {
-		//dcore0_rpmsg_bpu
 		//接收到Acore的指令之后初始化
-		ret = hb_rpmsg_start_server("dcore0_rpmsg_bpu", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_gtest);
+		ret = hb_rpmsg_start_server("dcore%d_rpmsg_bpu", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_gtest);
 		if (ret != 0) {
 			DSP_ERR("hb_rpmsg_start_server fail!!!!!!!!!!!!!!!!!\n");
 			return -1;
@@ -808,12 +808,15 @@ int32_t hb_mem_vdsp_acore_rpmsg_test3_func(rpmsg_handle *handle_test, int32_t *p
 
 int32_t hb_mem_vdsp_acore_rpmsg_test4_func(rpmsg_handle *handle_test, int32_t *param)
 {
-	int8_t buffer_send[RPMASG_SIZE] = {"dcore0_rpmsg_bpu_test"};
-	int8_t buffer_send1[RPMASG_SIZE] = {"dcore0_rpmsg_op_test"};
+	int8_t buffer_send[RPMASG_SIZE] = {};
+	int8_t buffer_send1[RPMASG_SIZE] = {};
 	int8_t buffer_rev[MAX_RPMASG_SIZE] = {0};
 	// char rb_success_buf[RPMASG_SIZE] = "success";
 	char rb_fail_buf[RPMASG_SIZE] = "failed";
 	int32_t ret = 0;
+
+	snprintf((char *)buffer_send, sizeof(buffer_send), "dcore%d_rpmsg_bpu_test", xthal_get_prid());
+	snprintf((char *)buffer_send1, sizeof(buffer_send1), "dcore%d_rpmsg_op_test", xthal_get_prid());
 
 	DSP_INFO("hb_mem_vdsp_acore_rpmsg_test4_func: receive cmd, param0: %d, param1: %d\n", param[0], param[1]);
 

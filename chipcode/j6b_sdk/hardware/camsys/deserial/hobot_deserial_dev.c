@@ -16,7 +16,13 @@
  * @NO{S10E02C11}
  * @ASIL{B}
  */
-
+#ifdef __linux__
+#include <linux/init.h>
+#include <linux/module.h>
+#include <linux/types.h>
+#include <linux/kernel.h>
+#include <linux/miscdevice.h>
+#endif
 #include "hobot_deserial_ops.h"
 
 /**
@@ -25,7 +31,9 @@
  */
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static uint32_t deserial_num = DESERIAL_NUM_DEFAULT;
-module_param(deserial_num, uint, 0644);
+//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+osal_module_param(deserial_num, uint, 0644);
 
 /**
  * @NO{S10E02C11}
@@ -79,7 +87,7 @@ static struct deserial_device_s* deserial_dev_by_minor(int32_t minor)
  * @callergraph
  * @design
  */
-struct deserial_device_s* deserial_dev_by_device(struct device *dev)
+static struct deserial_device_s* deserial_dev_by_device(struct device *dev)
 {
 	uint32_t i;
 	struct deserial_device_s *des;
@@ -120,7 +128,6 @@ static int32_t deserial_fop_open(struct inode *pinode, struct file *pfile)
 	int32_t ret;
 	int32_t minor = (int32_t)iminor(pinode);
 	struct deserial_device_s *des = deserial_dev_by_minor(minor);
-
 
 	ret = deserial_device_open(des);
 	if (ret < 0)
@@ -169,17 +176,7 @@ static int32_t deserial_fop_release(struct inode *pinode, struct file *pfile)
 
 	return ret;
 }
-#ifdef __QNX__
-static int deserial_fop_unblock(struct inode *pinode, struct file *pfile)
-{
-	int32_t ret;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
-	struct deserial_device_s *des = (struct deserial_device_s *)pfile->private_data;
 
-	ret = deserial_device_unblock(des);
-	return ret;
-}
-#endif
 /**
  * @NO{S10E02C11I}
  * @ASIL{B}
@@ -208,7 +205,163 @@ static long deserial_fop_ioctl(struct file *pfile, uint32_t cmd, unsigned long a
 	return ret;
 }
 
-extern const struct attribute_group *deserial_attr_groups[];
+/**
+ * @NO{S10E02C11}
+ * @ASIL{B}
+ * @brief camera deserial status info show of sysfs
+ *
+ * @param[in] dev: the deserial device struct
+ * @param[in] attr: the sysfs attr struct
+ * @param[out] buf: the buffer to show string store
+ *
+ * @return >=0:Success-string length, <0:Failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static ssize_t deserial_status_info_show(struct device *dev,
+		struct device_attribute *attr, char *buf)
+{
+	struct deserial_device_s *des = deserial_dev_by_device(dev);
+	return deserial_device_status_info_show(des, buf);
+}
+
+/**
+ * @NO{S10E02C11}
+ * @ASIL{B}
+ * @brief camera deserial status cfg show of sysfs
+ *
+ * @param[in] dev: the deserial device struct
+ * @param[in] attr: the sysfs attr struct
+ * @param[out] buf: the buffer to show string store
+ *
+ * @return >=0:Success-string length, <0:Failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static ssize_t deserial_status_cfg_show(struct device *dev,
+		struct device_attribute *attr, char *buf)
+{
+	struct deserial_device_s *des = deserial_dev_by_device(dev);
+	return deserial_device_status_cfg_show(des, buf);
+}
+
+/**
+ * @NO{S10E02C11}
+ * @ASIL{B}
+ * @brief camera deserial status regs show of sysfs
+ *
+ * @param[in] dev: the deserial device struct
+ * @param[in] attr: the sysfs attr struct
+ * @param[out] buf: the buffer to show string store
+ *
+ * @return >=0:Success-string length, <0:Failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static ssize_t deserial_status_regs_show(struct device *dev,
+		struct device_attribute *attr, char *buf)
+{
+	struct deserial_device_s *des = deserial_dev_by_device(dev);
+	return deserial_device_status_regs_show(des, buf);
+}
+
+/**
+ * @NO{S10E02C11}
+ * @ASIL{B}
+ * @brief camera deserial status user show of sysfs
+ *
+ * @param[in] dev: the deserial device struct
+ * @param[in] attr: the sysfs attr struct
+ * @param[out] buf: the buffer to show string store
+ *
+ * @return >=0:Success-string length, <0:Failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static ssize_t deserial_status_user_show(struct device *dev,
+		struct device_attribute *attr, char *buf)
+{
+	struct deserial_device_s *des = deserial_dev_by_device(dev);
+	return deserial_device_status_user_show(des, buf);
+}
+
+/**
+ * @NO{S10E02C11}
+ * @ASIL{B}
+ * @brief camera deserial param show of sysfs
+ *
+ * @param[in] dev: the deserial device struct
+ * @param[in] attr: the sysfs attr struct
+ * @param[out] buf: the buffer to show string store
+ *
+ * @return >=0:Success-string length, <0:Failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static ssize_t deserial_param_show(struct device *dev,
+		struct device_attribute *attr, char *buf)
+{
+	struct deserial_device_s *des = deserial_dev_by_device(dev);
+	return deserial_device_param_show(des, attr->attr.name, buf);
+}
+
+/**
+ * @NO{S10E02C11}
+ * @ASIL{B}
+ * @brief camera deserial param store of sysfs
+ *
+ * @param[in] dev: the deserial device struct
+ * @param[in] attr: the sysfs attr struct
+ * @param[in] buf: the buffer to store string
+ * @param[in] count: the buffer string length
+ *
+ * @return >0:Success-the count, <0:Failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static ssize_t deserial_param_store(struct device *dev,
+		struct device_attribute *attr, const char *buf, size_t count)
+{
+	struct deserial_device_s *des = deserial_dev_by_device(dev);
+	return deserial_device_param_store(des, attr->attr.name, buf, (int32_t)count);
+}
+
 /**
  * @NO{S10E02C11}
  * @ASIL{B}
@@ -234,6 +387,59 @@ static int32_t deserial_miscdev_init(struct deserial_device_s *des)
 	struct deserial_miscdev_s *mdev = &des->mdev;
 	struct os_dev *dev = &des->osdev;
 
+	/* sysfs attr for deserial devices' status */
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	static DEVICE_ATTR(info, S_IRUGO, deserial_status_info_show, NULL);
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	static DEVICE_ATTR(cfg, S_IRUGO, deserial_status_cfg_show, NULL);
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	static DEVICE_ATTR(regs, S_IRUGO, deserial_status_regs_show, NULL);
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	static DEVICE_ATTR(user, S_IRUGO, deserial_status_user_show, NULL);
+
+	static struct attribute *status_attr[] = {
+		&dev_attr_info.attr,
+		&dev_attr_cfg.attr,
+		&dev_attr_regs.attr,
+		&dev_attr_user.attr,
+		NULL,
+	};
+
+	static const struct attribute_group status_attr_group = {
+		.name = __stringify(status),
+		.attrs = status_attr,
+	};
+
+	/* sysfs for deserial devices' param */
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	static DEVICE_ATTR(op_timeout_ms, (S_IWUSR | S_IRUGO), deserial_param_show, deserial_param_store);
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	static DEVICE_ATTR(op_retry_max, (S_IWUSR | S_IRUGO), deserial_param_show, deserial_param_store);
+
+	static struct attribute *param_attr[] = {
+		&dev_attr_op_timeout_ms.attr,
+		&dev_attr_op_retry_max.attr,
+		NULL,
+	};
+
+	static const struct attribute_group param_attr_group = {
+		.name = __stringify(param),
+		.attrs = param_attr,
+	};
+
+	/* sysfs attr groups */
+	static const struct attribute_group *attr_groups[] = {
+		&param_attr_group,
+		&status_attr_group,
+		NULL,
+	};
+
 	/**
 	 * deserial driver ops for dev file
 	 */
@@ -252,7 +458,7 @@ static int32_t deserial_miscdev_init(struct deserial_device_s *des)
 	dev->miscdev.name = mdev->name;
 	dev->miscdev.minor = MISC_DYNAMIC_MINOR;
 	dev->miscdev.fops = &deserial_fops;
-	dev->miscdev.groups = deserial_attr_groups;
+	dev->miscdev.groups = attr_groups;
 
 	ret = misc_register(&dev->miscdev);
 	if (ret < 0) {
@@ -261,6 +467,7 @@ static int32_t deserial_miscdev_init(struct deserial_device_s *des)
 	}
 
 	dev->minor_id = dev->miscdev.minor;
+
 	return ret;
 }
 
@@ -366,6 +573,8 @@ static void deserial_dev_exit(struct deserial_device_s *des)
  //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
  //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
  //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hobot_deserial_module_init(void)
 {
 	int32_t ret;
@@ -436,6 +645,7 @@ int32_t hobot_deserial_module_init(void)
  * @design
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 void  hobot_deserial_module_exit(void)
 {
@@ -459,3 +669,10 @@ void  hobot_deserial_module_exit(void)
 
 	return;
 }
+#ifdef __linux__
+late_initcall_sync(hobot_deserial_module_init); /* PRQA S 0605 */ /* late_initcall_sync macro */
+module_exit(hobot_deserial_module_exit); /* PRQA S 0605 */ /* module_exit macro */
+MODULE_LICENSE("GPL"); /* PRQA S ALL */ /* linux macro */
+MODULE_AUTHOR("Lan Mingang <mingang.lan@horizon.ai>"); /* PRQA S ALL */ /* linux macro */
+MODULE_DESCRIPTION("HOBOT VIN DESERIAL Driver"); /* PRQA S ALL */ /* linux macro */
+#endif

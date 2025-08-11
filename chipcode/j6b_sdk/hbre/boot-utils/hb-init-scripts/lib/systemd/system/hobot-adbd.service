@@ -7,6 +7,7 @@ Wants=hobot-appinit.service
 
 [Service]
 Type=oneshot
+EnvironmentFile=/etc/default/adbenv
 ExecStart=/usr/bin/hobot-adbd start
 RemainAfterExit=yes
 TimeoutStartSec=infinity

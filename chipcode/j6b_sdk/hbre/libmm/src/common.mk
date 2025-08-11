@@ -12,7 +12,7 @@ CCFLAGS += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}
 CCFLAGS += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}
 CCFLAGS += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}
 CCFLAGS += -DENABLE_JPEG -DENABLE_AUDIO -DENABLE_MUXER -DENABLE_RECODER
-CCFLAGS += -DJ6 -DCONFIG_PREEMPT_RT -DENABLE_SYSTEM_LOG -DTEST_RECORDER_AUDIO
+CCFLAGS += -DJ6 -DCONFIG_PREEMPT_RT -DENABLE_SYSTEM_LOG -g
 CCFLAGS += -Wno-format -Wno-deprecated-declarations
 LIBS += alog hbmem ffmedia
 
@@ -24,10 +24,19 @@ LIBS += alog hbmem ffmedia
    USE_INSTALL_ROOT=1
 ##############################################################
 
+ifeq ($(HR_TARGET_PROJECT), x5)
+FW_FILE = $(PROJECT_ROOT)/../firmware/x5/chagall.bin
+else ifeq ($(HR_TARGET_PROJECT), j6p)
+FW_FILE = $(PROJECT_ROOT)/../firmware/j6p/chagall.bin
+else ifeq ($(HR_TARGET_PROJECT), j6b)
+FW_FILE = $(PROJECT_ROOT)/../firmware/j6b/chagall.bin
+else
 FW_FILE = $(PROJECT_ROOT)/../firmware/chagall.bin
+endif
+
 DEST_DIR = ${INSTALL_ROOT_nto}/aarch64le/lib/
 POST_INSTALL = \
-    @echo "Copying codec firmware to $(DEST_DIR)"; \
+    @echo "Copying codec $(FW_FILE) to $(DEST_DIR)"; \
     cp $(FW_FILE) $(DEST_DIR); \
     cp $(PROJECT_ROOT)/../inc/* ${INSTALL_ROOT_nto}/usr/include/; \
 

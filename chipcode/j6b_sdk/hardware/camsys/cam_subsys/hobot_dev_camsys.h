@@ -12,8 +12,10 @@
 
 #ifndef HOBOT_DEV_CAMSYS_H
 #define HOBOT_DEV_CAMSYS_H
-
-
+#ifdef __linux__
+#include <linux/delay.h>
+#include <linux/platform_device.h>
+#endif
 #include "vio_node_api.h"
 #include "camsys_hw_api.h"
 
@@ -25,10 +27,30 @@
 #define CAM_HW_ID 0u
 #define CAM_MAX_HW_ID 1u
 
+#define CPE0_TOP_REG 0u
+#define CPE1_TOP_REG 1u
+#define CPE2_TOP_REG 2u
+#define CPE3_TOP_REG 3u
+#define CPEL_TOP_REG 4u
+#define CPEL_1_TOP_REG 5u
+#define CAM_SYS_REG 6u
+#define HW_SYS_NUM 7u
+
+#define MAX_TX_NUM 2u
+
+#define CPE2_PG (1u << 25u)
+#define CPE1_PG (1u << 24u)
+#define CPE0_PG (1u << 23u)
+
 struct j6_camsys_dev {
-	struct regmap *map[HW_REG_NUM];
+	struct regmap *map[HW_SYS_NUM];
 	osal_spinlock_t	slock;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	osal_mutex_t dphy_mutex_lock;
+#endif
 };
 
+struct regmap *camsys_get_regmap(u32 hw_id);
 struct j6_camsys_dev *camsys_get_drvdata(u32 hw_id);
+void camsys_set_alias_id(u32 pg_map);
 #endif

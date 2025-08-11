@@ -129,10 +129,10 @@ TEE_Result crypto_md_hash_init(struct md_ctx *ctx, uint32_t algo)
 
 	ctx->algo = algo;
 	ctx->mode = (uint32_t)TEE_MODE_DIGEST;
-
+	algo = ctx->algo|TEE_ALG_HSM_TAG;
 	/* Allocate operation */
 	res = TEE_AllocateOperation(&ctx->op_handle,
-				    ctx->algo,
+				    algo,
 				    ctx->mode,
 				    0);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
@@ -237,9 +237,10 @@ TEE_Result crypto_md_mac_init(struct md_ctx *ctx, uint32_t algo,
 	ctx->algo = algo;
 	ctx->mode = (uint32_t)TEE_MODE_MAC;
 
+	algo = ctx->algo|TEE_ALG_HSM_TAG;
 	/* Allocate operation */
 	res = TEE_AllocateOperation(&ctx->op_handle,
-				    ctx->algo,
+				    algo,
 				    ctx->mode,
 				    ctx->obj_key_size);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01

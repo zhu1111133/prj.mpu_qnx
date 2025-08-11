@@ -348,6 +348,9 @@ int sha256_init(hash_state * md);
 int sha256_process(hash_state * md, const unsigned char *in, unsigned long inlen);
 int sha256_done(hash_state * md, unsigned char *out);
 int sha256_test(void);
+
+int sha256_process_nolock(hash_state * md, const unsigned char *in, unsigned long inlen);
+int sha256_nolock(unsigned char *payload, unsigned int payload_len, unsigned char *outbuf);
 extern const struct ltc_hash_descriptor sha256_desc;
 
 #ifdef LTC_SHA224

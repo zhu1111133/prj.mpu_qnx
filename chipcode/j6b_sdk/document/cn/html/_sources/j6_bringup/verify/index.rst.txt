@@ -1,0 +1,12 @@
+.. generated toc file
+
+Bringup 验证
+=============
+
+.. toctree::
+   :caption: Contents:
+
+   ./build_and_download.rst
+   ./j6_bringup_i2c_verify.rst
+   ./j6_bringup_spi_verify_qnx.rst
+   ./j6_bringup_mcu_eth_verify.rst

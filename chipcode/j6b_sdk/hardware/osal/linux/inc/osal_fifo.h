@@ -147,7 +147,12 @@ static inline uint32_t osal_fifo_out_spinlocked(osal_fifo_t *fifo, void *buf,
  */
 static inline void osal_fifo_skip_n(osal_fifo_t *fifo, uint32_t n)
 {
-	kfifo_skip_len((struct kfifo *)fifo, n);
+	int i = 0;
+
+	for(i = 0; i < n; i++)
+	{
+		kfifo_skip(fifo);
+	}
 }
 
 /**

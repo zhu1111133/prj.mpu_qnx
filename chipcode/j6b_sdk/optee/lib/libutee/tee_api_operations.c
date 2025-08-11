@@ -44,8 +44,8 @@ TEE_Result TEE_AllocateOperation(TEE_OperationHandle *operation,
 	if (!operation)
 		TEE_Panic(0);
 
-	if (algorithm == TEE_ALG_AES_XTS || algorithm == TEE_ALG_SM2_KEP ||
-	    algorithm == TEE_ALG_SM4_XTS)
+	if (algorithm == TEE_ALG_AES_XTS || algorithm == TEE_ALG_AES_XTS_HSM ||algorithm == TEE_ALG_SM2_KEP ||
+	    algorithm == TEE_ALG_SM2_KEP_HSM ||algorithm == TEE_ALG_SM4_XTS || algorithm == TEE_ALG_SM4_XTS_HSM)
 		handle_state = TEE_HANDLE_FLAG_EXPECT_TWO_KEYS;
 
 	/* Check algorithm max key size */
@@ -85,11 +85,16 @@ TEE_Result TEE_AllocateOperation(TEE_OperationHandle *operation,
 	case TEE_ALG_ECDH_P256:
 	case TEE_ALG_SM2_PKE:
 	case TEE_ALG_SM2_DSA_SM3:
+	case TEE_ALG_ECDSA_P256_HSM:
+	case TEE_ALG_SM2_PKE_HSM:
+	case TEE_ALG_SM2_DSA_SM3_HSM:
+	case TEE_ALG_ECDH_P256_HSM:
 		if (maxKeySize != 256)
 			return TEE_ERROR_NOT_SUPPORTED;
 		break;
 
 	case TEE_ALG_SM2_KEP:
+	case TEE_ALG_SM2_KEP_HSM:
 		/* Two 256-bit keys */
 		if (maxKeySize != 512)
 			return TEE_ERROR_NOT_SUPPORTED;
@@ -97,25 +102,33 @@ TEE_Result TEE_AllocateOperation(TEE_OperationHandle *operation,
 
 	case TEE_ALG_ECDSA_P384:
 	case TEE_ALG_ECDH_P384:
+	case TEE_ALG_ECDSA_P384_HSM:
+	case TEE_ALG_ECDH_P384_HSM:
 		if (maxKeySize != 384)
 			return TEE_ERROR_NOT_SUPPORTED;
 		break;
 
 	case TEE_ALG_ECDSA_P521:
 	case TEE_ALG_ECDH_P521:
+	case TEE_ALG_ECDSA_P521_HSM:
+	case TEE_ALG_ECDH_P521_HSM:
 		if (maxKeySize != 521)
 			return TEE_ERROR_NOT_SUPPORTED;
 		break;
 	case TEE_ALG_ED25519:
 	case TEE_ALG_X25519:
+	case TEE_ALG_ED25519_HSM:
+	case TEE_ALG_X25519_HSM:
 		if (maxKeySize != 256)
 			return TEE_ERROR_NOT_SUPPORTED;
 		break;
 	case TEE_ALG_ED448:
+	case TEE_ALG_ED448_HSM:
 		if (maxKeySize != 456)
 			return TEE_ERROR_NOT_SUPPORTED;
 		break;
 	case TEE_ALG_X448:
+	case TEE_ALG_X448_HSM:
 		if (maxKeySize != 448)
 			return TEE_ERROR_NOT_SUPPORTED;
 		break;
@@ -128,6 +141,8 @@ TEE_Result TEE_AllocateOperation(TEE_OperationHandle *operation,
 	case TEE_ALG_AES_CTS:
 	case TEE_ALG_AES_XTS:
 	case TEE_ALG_SM4_XTS:
+	case TEE_ALG_AES_XTS_HSM:
+	case TEE_ALG_SM4_XTS_HSM:
 		buffer_two_blocks = true;
 		fallthrough;
 	case TEE_ALG_AES_ECB_NOPAD:
@@ -144,6 +159,16 @@ TEE_Result TEE_AllocateOperation(TEE_OperationHandle *operation,
 	case TEE_ALG_SM4_CFB:
 	case TEE_ALG_SM4_OFB:
 	case TEE_ALG_SM4_CCM:
+	case TEE_ALG_AES_ECB_NOPAD_HSM:
+	case TEE_ALG_AES_CBC_NOPAD_HSM:
+	case TEE_ALG_AES_CFB_HSM:
+	case TEE_ALG_AES_OFB_HSM:
+	case TEE_ALG_SM4_ECB_NOPAD_HSM:
+	case TEE_ALG_SM4_CBC_NOPAD_HSM:
+	case TEE_ALG_SM4_CFB_HSM:
+	case TEE_ALG_SM4_OFB_HSM:
+	case TEE_ALG_AES_CCM_HSM:
+	case TEE_ALG_SM4_CCM_HSM:
 		if (TEE_ALG_GET_MAIN_ALG(algorithm) == TEE_MAIN_ALGO_AES)
 			block_size = TEE_AES_BLOCK_SIZE;
 		else if (TEE_ALG_GET_MAIN_ALG(algorithm) == TEE_MAIN_ALGO_SM4)
@@ -155,6 +180,10 @@ TEE_Result TEE_AllocateOperation(TEE_OperationHandle *operation,
 	case TEE_ALG_AES_GCM:
 	case TEE_ALG_SM4_CTR:
 	case TEE_ALG_SM4_GCM:
+	case TEE_ALG_AES_CTR_HSM:
+	case TEE_ALG_SM4_CTR_HSM:
+	case TEE_ALG_AES_GCM_HSM:
+	case TEE_ALG_SM4_GCM_HSM:
 #ifdef CFG_CRYPTO_HSM_SKCIPHER
 		if (TEE_ALG_GET_MAIN_ALG(algorithm) == TEE_MAIN_ALGO_AES)
 			block_size = TEE_AES_BLOCK_SIZE;
@@ -194,6 +223,18 @@ TEE_Result TEE_AllocateOperation(TEE_OperationHandle *operation,
 	case TEE_ALG_SM2_DSA_SM3:
 	case TEE_ALG_ED25519:
 	case TEE_ALG_ED448:
+	case TEE_ALG_RSASSA_PKCS1_V1_5_SHA256_HSM:
+	case TEE_ALG_RSASSA_PKCS1_V1_5_SHA384_HSM:
+	case TEE_ALG_RSASSA_PKCS1_V1_5_SHA512_HSM:
+	case TEE_ALG_RSASSA_PKCS1_PSS_MGF1_SHA512_HSM:
+	case TEE_ALG_RSASSA_PKCS1_PSS_MGF1_SHA256_HSM:
+	case TEE_ALG_RSASSA_PKCS1_PSS_MGF1_SHA384_HSM:
+	case TEE_ALG_ECDSA_P256_HSM:
+	case TEE_ALG_ECDSA_P384_HSM:
+	case TEE_ALG_ECDSA_P521_HSM:
+	case TEE_ALG_SM2_DSA_SM3_HSM:
+	case TEE_ALG_ED448_HSM:
+	case TEE_ALG_ED25519_HSM:
 		if (mode == TEE_MODE_SIGN) {
 			with_private_key = true;
 			req_key_usage = TEE_USAGE_SIGN;
@@ -211,6 +252,11 @@ TEE_Result TEE_AllocateOperation(TEE_OperationHandle *operation,
 	case TEE_ALG_RSAES_PKCS1_OAEP_MGF1_SHA384:
 	case TEE_ALG_RSAES_PKCS1_OAEP_MGF1_SHA512:
 	case TEE_ALG_SM2_PKE:
+	case TEE_ALG_RSAES_PKCS1_V1_5_HSM:
+	case TEE_ALG_RSAES_PKCS1_OAEP_MGF1_SHA256_HSM:
+	case TEE_ALG_RSAES_PKCS1_OAEP_MGF1_SHA384_HSM:
+	case TEE_ALG_RSAES_PKCS1_OAEP_MGF1_SHA512_HSM:
+	case TEE_ALG_SM2_PKE_HSM:
 		if (mode == TEE_MODE_ENCRYPT) {
 			req_key_usage = TEE_USAGE_ENCRYPT;
 		} else if (mode == TEE_MODE_DECRYPT) {
@@ -253,6 +299,12 @@ TEE_Result TEE_AllocateOperation(TEE_OperationHandle *operation,
 	case TEE_ALG_SM2_KEP:
 	case TEE_ALG_X25519:
 	case TEE_ALG_X448:
+	case TEE_ALG_ECDH_P256_HSM:
+	case TEE_ALG_ECDH_P384_HSM:
+	case TEE_ALG_ECDH_P521_HSM:
+	case TEE_ALG_SM2_KEP_HSM:
+	case TEE_ALG_X25519_HSM:
+	case TEE_ALG_X448_HSM:	
 		if (mode != TEE_MODE_DERIVE)
 			return TEE_ERROR_NOT_SUPPORTED;
 		with_private_key = true;
@@ -270,6 +322,15 @@ TEE_Result TEE_AllocateOperation(TEE_OperationHandle *operation,
 	case TEE_ALG_SHA3_384:
 	case TEE_ALG_SHA3_512:
 	case TEE_ALG_SM3:
+	case TEE_ALG_SHA224_HSM:
+	case TEE_ALG_SHA256_HSM:
+	case TEE_ALG_SHA384_HSM:
+	case TEE_ALG_SHA512_HSM:
+	case TEE_ALG_SHA3_224_HSM:
+	case TEE_ALG_SHA3_256_HSM:
+	case TEE_ALG_SHA3_384_HSM:
+	case TEE_ALG_SHA3_512_HSM:
+	case TEE_ALG_SM3_HSM:
 		if (mode != TEE_MODE_DIGEST)
 			return TEE_ERROR_NOT_SUPPORTED;
 		if (maxKeySize)
@@ -299,6 +360,17 @@ TEE_Result TEE_AllocateOperation(TEE_OperationHandle *operation,
 	case TEE_ALG_HMAC_SHA3_512:
 	case TEE_ALG_HMAC_SM3:
 	case TEE_ALG_SM4_CMAC:
+	case TEE_ALG_HMAC_SHA224_HSM:
+	case TEE_ALG_HMAC_SHA256_HSM:
+	case TEE_ALG_HMAC_SHA384_HSM:
+	case TEE_ALG_HMAC_SHA512_HSM:
+	case TEE_ALG_HMAC_SHA3_224_HSM:
+	case TEE_ALG_HMAC_SHA3_256_HSM:
+	case TEE_ALG_HMAC_SHA3_384_HSM:
+	case TEE_ALG_HMAC_SHA3_512_HSM:
+	case TEE_ALG_HMAC_SM3_HSM:
+	case TEE_ALG_SM4_CMAC_HSM:
+	case TEE_ALG_AES_CMAC_HSM:
 		if (mode != TEE_MODE_MAC)
 			return TEE_ERROR_NOT_SUPPORTED;
 		req_key_usage = TEE_USAGE_MAC;
@@ -344,7 +416,10 @@ TEE_Result TEE_AllocateOperation(TEE_OperationHandle *operation,
 		uint32_t mks = maxKeySize;
 		TEE_ObjectType key_type = TEE_ALG_GET_KEY_TYPE(algorithm,
 						       with_private_key);
-
+		
+		if(TEE_ALG_GET_HSM_TAG(algorithm)) {
+			key_type |= TEE_ALG_HSM_TAG;
+		}
 		/*
 		 * If two keys are expected the max key size is the sum of
 		 * the size of both keys.
@@ -892,7 +967,8 @@ void TEE_CipherInit(TEE_OperationHandle operation, const void *IV,
 		if (operation->info.algorithm == TEE_ALG_AES_ECB_NOPAD ||
 		    operation->info.algorithm == TEE_ALG_DES_ECB_NOPAD ||
 		    operation->info.algorithm == TEE_ALG_DES3_ECB_NOPAD ||
-		    operation->info.algorithm == TEE_ALG_SM4_ECB_NOPAD)
+		    operation->info.algorithm == TEE_ALG_SM4_ECB_NOPAD ||
+			operation->info.algorithm == TEE_ALG_SM4_ECB_NOPAD_HSM)
 			TEE_Panic(0);
 	}
 
@@ -1132,7 +1208,9 @@ TEE_Result TEE_CipherDoFinal(TEE_OperationHandle operation,
 	    operation->info.algorithm == TEE_ALG_DES3_ECB_NOPAD ||
 	    operation->info.algorithm == TEE_ALG_DES3_CBC_NOPAD ||
 	    operation->info.algorithm == TEE_ALG_SM4_ECB_NOPAD ||
-	    operation->info.algorithm == TEE_ALG_SM4_CBC_NOPAD) {
+	    operation->info.algorithm == TEE_ALG_SM4_CBC_NOPAD ||
+		operation->info.algorithm == TEE_ALG_SM4_ECB_NOPAD_HSM ||
+		operation->info.algorithm == TEE_ALG_SM4_CBC_NOPAD_HSM) {
 		if (((operation->buffer_offs + srcLen) % operation->block_size)
 		    != 0) {
 			res = TEE_ERROR_BAD_PARAMETERS;
@@ -1365,7 +1443,8 @@ TEE_Result TEE_AEInit(TEE_OperationHandle operation, const void *nonce,
 	 * according to the same principle so we have to check here instead to
 	 * be GP compliant.
 	 */
-	if (operation->info.algorithm == TEE_ALG_AES_GCM || operation->info.algorithm == TEE_ALG_SM4_GCM) {
+	if (operation->info.algorithm == TEE_ALG_AES_GCM || operation->info.algorithm == TEE_ALG_SM4_GCM ||
+		operation->info.algorithm == TEE_ALG_AES_GCM_HSM ||operation->info.algorithm == TEE_ALG_SM4_GCM_HSM) {
 		/*
 		 * From GP spec: For AES-GCM, can be 128, 120, 112, 104, or 96
 		 */

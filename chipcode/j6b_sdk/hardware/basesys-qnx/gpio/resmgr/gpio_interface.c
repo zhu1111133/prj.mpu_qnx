@@ -76,6 +76,7 @@ static void reg_bit_clr(gpio_res_t *gpio_res, uintptr_t reg, uint32_t bit)
 	pthread_spin_unlock(&dev->bank_lock);
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t j6_gpio_request(void *gpio_res, uint32_t gpio, void *gpio_request_head)
 {
 //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
@@ -84,32 +85,35 @@ int32_t j6_gpio_request(void *gpio_res, uint32_t gpio, void *gpio_request_head)
 	gpio_head_t *gpio_head = (gpio_head_t *)gpio_request_head;
 	gpio_requested_t *gpio_request_partial;
 
-//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
-//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
-//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS] ## violation reason SYSSW_V_4.12_02
-	gpio_request_partial = (gpio_requested_t *)malloc(sizeof(gpio_requested_t));
-	if (NULL == gpio_request_partial) {
-		GPIO_ALOGE("fail to malloc gpio node");
-		return -ENOMEM;
-	}
-	memset(gpio_request_partial, 0, sizeof(gpio_requested_t));
-
 	pthread_spin_lock(&gpio_head->lock);
-
-	if (dev->gpio_requested_flag[gpio] != 0U) {
+	if(dev->gpio_requested_flag[gpio] == 0u) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+		//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS] ## violation reason SYSSW_V_4.12_02
+		gpio_request_partial = (gpio_requested_t *)malloc(sizeof(gpio_requested_t));
+		if (NULL == gpio_request_partial) {
+			pthread_spin_unlock(&gpio_head->lock);
+			GPIO_ALOGE("fail to malloc gpio node");
+			return -ENOMEM;
+		}
+		memset(gpio_request_partial, 0, sizeof(gpio_requested_t));
+		dev->gpio_requested_flag[gpio]++;
+		dev->gpio = gpio;
+		gpio_request_partial->gpio = gpio;
+		gpio_request_partial->res = dev;
+		osal_list_add(&gpio_request_partial->list, gpio_head->gpio_requested_head);
 		pthread_spin_unlock(&gpio_head->lock);
-//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
-		free(gpio_request_partial);
-		GPIO_ALOGI("The GPIO to be requested is in use.\n");
+		return EOK;
+	} else if (dev->gpio_requested_flag[gpio] > 0U) {
+		dev->gpio_requested_flag[gpio]++;
+		pthread_spin_unlock(&gpio_head->lock);
+		GPIO_ALOGI("The GPIO have been requested.\n");
 		return -EBUSY;
-	}
-	dev->gpio_requested_flag[gpio] = 1;
-	dev->gpio = gpio;
-	gpio_request_partial->gpio = gpio;
-	gpio_request_partial->res = dev;
-	osal_list_add(&gpio_request_partial->list, gpio_head->gpio_requested_head);
-	pthread_spin_unlock(&gpio_head->lock);
-	return EOK;
+    } else {
+		GPIO_ALOGE("Gpio request flag < 0\n");
+		pthread_spin_unlock(&gpio_head->lock);
+		return -EFAULT;
+    }
 }
 
 /*
@@ -129,28 +133,33 @@ int32_t j6_gpio_free(void *gpio_res, uint32_t gpio, void *gpio_request_head)
 	// If it is currently requested, try to find it and release it if it can be found.
 	if (dev->gpio_requested_flag[gpio] == 0U) {
 		pthread_spin_unlock(&gpio_head->lock);
-		GPIO_ALOGI("The GPIO to be released has not been requested.\n");
+		GPIO_ALOGI("The GPIO have been free.\n");
 		return -ENODEV;
 	}
+	dev->gpio_requested_flag[gpio]--;
 //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-	osal_list_for_each_entry_safe(gpio_request_partial, n, gpio_head->gpio_requested_head, list) {
-		if(gpio_request_partial->res != NULL) {
-			if (gpio_request_partial->gpio == gpio) {
-				osal_list_del(&gpio_request_partial->list);
-				dev->gpio_requested_flag[gpio] = 0;
-				pthread_spin_unlock(&gpio_head->lock);
-//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
-				free(gpio_request_partial);
-				gpio_request_partial = NULL;
-				return 0;
+	if (dev->gpio_requested_flag[gpio] == 0U) {
+		osal_list_for_each_entry_safe(gpio_request_partial, n, gpio_head->gpio_requested_head, list) {
+			if(gpio_request_partial->res != NULL) {
+				if (gpio_request_partial->gpio == gpio) {
+					osal_list_del(&gpio_request_partial->list);
+					pthread_spin_unlock(&gpio_head->lock);
+					//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+					free(gpio_request_partial);
+					gpio_request_partial = NULL;
+					return EOK;
+				}
 			}
 		}
+	} else {
+		pthread_spin_unlock(&gpio_head->lock);
+		return -ENODEV;
 	}
 	pthread_spin_unlock(&gpio_head->lock);
-	GPIO_ALOGI("It is forbidden to release the GPIO requested by other module.\n");
-	return 0;
+	GPIO_ALOGI("it shouldn't reach here.\n");
+	return -ENODEV;
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
@@ -446,11 +455,13 @@ int32_t j6_gpio_intr_clear(void *gpio_res, uint32_t gpio)
 
 
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 int32_t j6_attach_connect(void *gpio_res, uint32_t gpio, uint32_t gpio_num, uint32_t index, gpio_file_t *gpio_file)
 {
 	int32_t coid;
 //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	gpio_res_t *dev = (gpio_res_t *)gpio_res;
+	gpio_cdev_t *gpio_cdev = (gpio_cdev_t *)gpio_file->cdev;
 	uint32_t msg;
 	char name[MAX_NAME_LEN];
 	gpio_irq_t *gpio_irq_p;
@@ -491,9 +502,9 @@ int32_t j6_attach_connect(void *gpio_res, uint32_t gpio, uint32_t gpio_num, uint
 	gpio_irq_p->res = dev;
 	gpio_irq_p->index = index;
 	gpio_irq_p->gpio_num = gpio;
-	osal_mutex_lock(&gpio_file->irq_list_lock);
-	osal_list_add_tail(&gpio_irq_p->list, &gpio_file->irq_list_h);
-	osal_mutex_unlock(&gpio_file->irq_list_lock);
+	osal_mutex_lock(&gpio_cdev->irq_list_lock);
+	osal_list_add_tail(&gpio_irq_p->list, &gpio_cdev->irq_list_h);
+	osal_mutex_unlock(&gpio_cdev->irq_list_lock);
 	return EOK;
 }
 
@@ -502,17 +513,18 @@ int32_t j6_attach_disconnect(void *gpio_res, uint32_t gpio, uint32_t index, gpio
 {
 //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	gpio_res_t *dev = (gpio_res_t *)gpio_res;
+	gpio_cdev_t *gpio_cdev = (gpio_cdev_t *)gpio_file->cdev;
 	gpio_irq_t *gpio_irq, *gpio_irq_next;
 	int32_t i;
 	if (dev->gpio_coid[gpio][index] > 0) {
 		name_close(dev->gpio_coid[gpio][index]);
 		dev->gpio_coid[gpio][index] = -1;
 	}
-	osal_mutex_lock(&gpio_file->irq_list_lock);
+	osal_mutex_lock(&gpio_cdev->irq_list_lock);
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
-	osal_list_for_each_entry_safe(gpio_irq, gpio_irq_next, &gpio_file->irq_list_h, list) {
+	osal_list_for_each_entry_safe(gpio_irq, gpio_irq_next, &gpio_cdev->irq_list_h, list) {
 		if (gpio_irq->gpio_num == gpio && gpio_irq->index == index) {
 			osal_list_del(&gpio_irq->list);
 
@@ -529,7 +541,7 @@ int32_t j6_attach_disconnect(void *gpio_res, uint32_t gpio, uint32_t index, gpio
 		}
 
 	}
-	osal_mutex_unlock(&gpio_file->irq_list_lock);
+	osal_mutex_unlock(&gpio_cdev->irq_list_lock);
 	return EOK;
 }
 

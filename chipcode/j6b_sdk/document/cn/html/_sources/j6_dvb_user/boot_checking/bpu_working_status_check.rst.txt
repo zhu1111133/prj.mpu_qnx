@@ -1,0 +1,29 @@
+BPU工作状态检查
+------------------
+
+使用以下命令检查BPU工作状态和当前运行的BPU firmware的版本：
+
+检查BPU工作状态：
+~~~~~~~~~~~~~~~~~~~~
+
+在shell中执行以下命令，显示“BPU Test Case(1) Pass” 并且输出消耗的时间表明整个BPU正常工作，否则表示BPU没有正常工作。(注：执行dmesg -c会清空之前kernel日志)
+
+.. code:: shell
+
+   root@hobot:~# dmesg -c
+   root@hobot:~# ...
+   root@hobot:~# echo 1 >/sys/devices/system/bpu/bpu0/power_enable
+   root@hobot:~# echo 1 >/sys/devices/system/bpu/bpu0/test
+   root@hobot:~# dmesg | grep bpu
+   *** BPU Test Case(1) Pass, Use time(226us)!
+
+
+检查BPU firmware的版本：
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+在shell中执行命令cat /sys/devices/system/bpu/bpu0/fw_version，即可查看BPU固件的版本号信息。
+
+.. code:: shell
+
+   root@hobot:~# cat /sys/devices/system/bpu/bpu0/fw_version
+   1.0.1

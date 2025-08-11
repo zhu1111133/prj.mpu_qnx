@@ -6,11 +6,10 @@
 #define pr_fmt(fmt)    "hobot_videosys_hw_reg: " fmt
 
 #include "osal.h"
-#include "regmap.h"
+
 #include "hobot_videosys_hw_reg.h"
 #include "hobot_videosys_dev.h"
 
-// #define SOFT_RST_EN 					0x4U
 #define VPU_SOFT_RST 					0x1U
 #define JPU_SOFT_RST 					0x2U
 #define CMM_SOFT_RST 					0x4U
@@ -96,9 +95,9 @@ static int32_t videosys_ip_reset(struct regmap *regmaps, uint32_t idlereq, uint3
 	return 0;
 }
 
-//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
-int32_t videosys_reset_submodule(struct regmap *regmaps, uint32_t modules)
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+int32_t videosys_module_reset(struct regmap *regmaps, uint32_t modules)
 {
 	int32_t ret = 0;
 

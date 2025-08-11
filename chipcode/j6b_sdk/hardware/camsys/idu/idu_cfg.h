@@ -16,13 +16,17 @@
 
 #ifndef IDU_CFG_H
 #define IDU_CFG_H
-
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define MAX_DISP_NUM 		(1U)
+#else
 #define MAX_DISP_NUM 		(2U)
+#endif
 #define DISP_DEV_MASK		(0x11U)
 #define PALETTE_SIZE 256
 
 typedef enum {
 	IDU_ICHN1 = 0,
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	IDU_ICHN2,
 	IDU_ICHN3,
 	IDU_ICHN4,
@@ -30,13 +34,16 @@ typedef enum {
 	IDU_ICHN5,
 	IDU_ICHN6,
 #endif
+#endif
 	IDU_ICHN_NUM,
 } idu_input_channel_e;
 
 typedef enum {
 	OCHN_MIPI_CSI_DEV = 0,
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	OCHN_MIPI_DSI,
 	OCHN_WRITEBACK,
+#endif
 	OCHN_NUM,
 } idu_output_type_e;
 

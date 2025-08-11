@@ -89,6 +89,8 @@ static int do_fastboot_usb(int argc, char *const argv[],
 		usb_gadget_handle_interrupts(controller_index);
 	}
 
+	HB_CHECK_ISR_REGISTER();
+
 	ret = CMD_RET_SUCCESS;
 
 exit:

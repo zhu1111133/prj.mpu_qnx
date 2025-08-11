@@ -9,7 +9,6 @@
 #include <linux/err.h>
 #include <linux/io.h>
 #include <linux/ioport.h>
-#include <linux/platform_device.h>
 #include <linux/stddef.h>
 #include <linux/suspend.h>
 #include <linux/types.h>
@@ -25,7 +24,8 @@
 #include "hb_mipi_tx_dphy_debug.h"
 
 #define MIPI_DPHY_NAME		"mipi_tx_wrap_dphy"
-static struct hobot_mipi_tx_wrap_phy_s g_dphy;
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+struct hobot_mipi_tx_wrap_phy_s g_dphy;
 
 
 static ssize_t fixed_lane_rate_show(struct device *dev, struct device_attribute *attr, char* buf)
@@ -292,15 +292,21 @@ static const struct component_ops hobot_mipi_tx_dphy_ops = {
 	.unbind = hobot_mipi_tx_dphy_unbind,
 };
 #endif
-
-static void hobot_mipi_tx_dphy_reg_init(struct platform_device *pdev, struct hobot_mipi_tx_wrap_phy_s *dphy)
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+void hobot_mipi_tx_dphy_reg_init(struct platform_device *pdev, struct hobot_mipi_tx_wrap_phy_s *dphy)
 {
 	struct resource *res;
+#if defined (__linux__)
 	struct device *dev = &pdev->dev;
+#endif
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 
 	if (NULL != res) {
+#if defined (__linux__)
+		dphy->regs = devm_ioremap(dev, res->start, resource_size(res));
+#else
 		dphy->regs = devm_ioremap_resource(&pdev->dev, res);
+#endif
 		if ( IS_ERR_OR_NULL(dphy->regs)) {
 			dphy->regs = NULL;
 		}
@@ -404,11 +410,7 @@ int32_t hobot_mipi_tx_dphy_configure(int32_t type, int32_t port, int16_t mipiclk
 	ret = ops->init(ctrl, &cfg, tx_phy->regs);
 	osal_spin_unlock_irqrestore(&tx_phy->lock, &flags);
 	if (0 != ret) {
-#ifdef __linux__
 		dev_err(tx_phy->dev, "init failed[%d].\n", ret);
-#else
-		MIPI_ERR("init failed[%d].\n", ret);
-#endif
 	}
 
 	return ret;
@@ -418,7 +420,7 @@ int32_t hobot_mipi_tx_dphy_configure(int32_t type, int32_t port, int16_t mipiclk
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 EXPORT_SYMBOL(hobot_mipi_tx_dphy_configure);
-
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hobot_mipi_tx_dphy_reset(int32_t type, int32_t port)
 {
 	uint64_t flags;
@@ -611,7 +613,7 @@ int32_t hobot_mipi_tx_dphy_get_lanemode(int32_t type, int32_t port)
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 EXPORT_SYMBOL(hobot_mipi_tx_dphy_get_lanemode);
-
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hobot_mipi_tx_dphy_wait_srcal(int32_t type, int32_t port)
 {
 	int32_t ret = 0;
@@ -647,36 +649,48 @@ int32_t hobot_mipi_tx_dphy_wait_srcal(int32_t type, int32_t port)
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 //coverity[misra_c_2012_rule_5_1_violation:SUPPRESS], ## violation reason SYSSW_V_5.1_01
 EXPORT_SYMBOL(hobot_mipi_tx_dphy_wait_srcal);
-
-int32_t hobot_mipi_tx_dphy_probe_os(struct platform_device *pdev)
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+uint8_t hobot_mipi_tx_dphy_testdata_read(int32_t type, int32_t port, uint16_t testcode)
 {
 	int32_t ret = 0;
-	struct hobot_mipi_tx_wrap_phy_s *tx_dphy;
-	struct device *dev = &pdev->dev;
+	struct hobot_mipi_tx_wrap_phy_s *tx_phy = NULL;
+	struct hobot_mipi_tx_dphy_state *ctrl = NULL;
+	struct hobot_mipi_tx_dphy_hw_ops *ops = NULL;
 
-	tx_dphy = &g_dphy;
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	osal_spin_init(&tx_dphy->lock);
-	tx_dphy->ops = &mipi_tx_dphy_hw_ops;
-
-	hobot_mipi_tx_dphy_reg_init(pdev, tx_dphy);
-	if (NULL == tx_dphy->regs) {
-		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-		MIPI_ERR("Get iomem failed.\n");
-		return  -ENOMEM;
+	if (!TYPE_IS_OK(type, MIPI_CTRL_MAX_NUM)) {
+		return  -ERANGE;
+	}
+	if (!PORT_IS_OK(port, MIPI_TX_DPHY_MAX_NUM)) {
+		return  -ERANGE;
 	}
 
-	tx_dphy->debugfs = mipi_tx_dphy_create_debugfs(&tx_dphy->debug);
-	if (NULL == tx_dphy->debugfs) {
-		dev_err(dev, "tx_dphy create debugfs failed(%d)", ret);
-		ret = -EFAULT;
-		return ret;
-	}
-	dev_set_drvdata(dev, tx_dphy);
+	tx_phy = &g_dphy;
+
+	ret = mipi_tx_dphy_testdata_read(tx_phy->regs, testcode);
 
 	return ret;
 }
 
+void hobot_mipi_tx_dphy_testdata(int32_t type, int32_t port, uint16_t testcode, uint8_t testdata)
+{
+		int32_t ret = 0;
+	struct hobot_mipi_tx_wrap_phy_s *tx_phy = NULL;
+	struct hobot_mipi_tx_dphy_state *ctrl = NULL;
+	struct hobot_mipi_tx_dphy_hw_ops *ops = NULL;
+
+	if (!TYPE_IS_OK(type, MIPI_CTRL_MAX_NUM)) {
+		return ;
+	}
+	if (!PORT_IS_OK(port, MIPI_TX_DPHY_MAX_NUM)) {
+		return ;
+	}
+
+	tx_phy = &g_dphy;
+
+	mipi_tx_dphy_testdata(tx_phy->regs, testcode, testdata);
+}
+#endif
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t hobot_mipi_tx_dphy_probe(struct platform_device *pdev)
 {
 	int32_t ret = 0;
@@ -719,7 +733,8 @@ static int32_t hobot_mipi_tx_dphy_probe(struct platform_device *pdev)
 
 	return ret;
 }
-
+ //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hobot_mipi_tx_dphy_remove(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;

@@ -42,13 +42,44 @@ struct hb_j6x_btype_node {
 };
 
 const static struct hb_j6x_btype_node hb_j6x_btype_list[] = {
-	{0x4, 0x2, "hobot-j6e-mpc4", "j6e-mpc4-kernel"},
-	{0x4, 0x4, "hobot-j6e-mpc4", "j6e-mpc4-kernel"},
-	{0x4, 0x5, "hobot-j6e-mpc4", "j6e-mpc4-kernel"},
-	{0x4, 0x6, "hobot-j6e-mpc4", "j6e-mpc4-kernel"},
-	{0x4, 0x7, "hobot-j6e-mpc4", "j6e-mpc4-kernel"},
-	{0x4, 0xC, "hobot-j6e-mpc4", "j6e-mpc4-kernel"},
-	{0x4, 0xD, "hobot-j6e-mpc4", "j6e-mpc4-kernel"},
+	{0x3, 0x9, "hobot-j6e-evm", "j6e-evm-kernel"},
+	{0x3, 0xA, "hobot-j6e-evm", "j6e-evm-kernel"},
+	{0x3, 0xB, "hobot-j6e-evm", "j6e-evm-kernel"},
+	{0x3, 0xC, "hobot-j6e-evm", "j6e-evm-kernel"},
+	{0x4, 0x2, "hobot-j6e-matrixA", "j6e-matrixA-kernel"},
+	{0x4, 0x3, "hobot-j6e-matrixA", "j6e-matrixA-kernel"},
+	{0x4, 0x4, "hobot-j6e-matrixB", "j6e-matrixB-kernel"},
+	{0x4, 0x5, "hobot-j6e-matrixB", "j6e-matrixB-kernel"},
+	{0x4, 0x8, "hobot-j6e-matrix", "j6e-matrix-kernel"},
+	{0x4, 0xA, "hobot-j6e-matrixA", "j6e-matrixA-kernel"},
+	{0x4, 0xB, "hobot-j6e-matrixA", "j6e-matrixA-kernel"},
+	{0x4, 0xC, "hobot-j6e-matrixB", "j6e-matrixB-kernel"},
+	{0x4, 0xD, "hobot-j6e-matrixB", "j6e-matrixB-kernel"},
+	{0x6, 0x0, "hobot-j6e-matrix-sip", "j6e-matrix-sip-kernel"},
+	{0x6, 0x1, "hobot-j6e-matrix-sip", "j6e-matrix-sip-kernel"},
+	{0x6, 0x2, "hobot-j6e-matrix-sipA", "j6e-matrix-sipA-kernel"},
+	{0x6, 0x3, "hobot-j6e-matrix-sipA", "j6e-matrix-sipA-kernel"},
+	{0x6, 0x4, "hobot-j6e-matrix-sipB", "j6e-matrix-sipB-kernel"},
+	{0x6, 0x5, "hobot-j6e-matrix-sipB", "j6e-matrix-sipB-kernel"},
+	{0x6, 0xA, "hobot-j6e-matrix-sipB", "j6e-matrix-sipB-kernel"},
+	{0x6, 0xB, "hobot-j6e-matrix-sipB", "j6e-matrix-sipB-kernel"},
+	{0xC, 0x0, "hobot-j6e-matrix", "j6e-matrix-galaxy-kernel"},
+	{0xC, 0x1, "hobot-j6e-matrix", "j6e-matrix-galaxy-kernel"},
+	{0xC, 0x2, "hobot-j6e-matrix", "j6e-matrix-galaxy-kernel"},
+	{0xC, 0x3, "hobot-j6e-matrix", "j6e-matrix-galaxy-kernel"},
+	{0xD, 0x8, "hobot-j6e-brandy", "j6e-brandy-kernel"},
+	{0xD, 0xA, "hobot-j6e-brandy", "j6e-brandy-kernel"},
+	{0xD, 0xB, "hobot-j6e-brandy", "j6e-brandy-kernel"},
+	{0xE, 0x8, "hobot-j6e-starfish-sip", "j6e-starfish-sip-kernel"},
+	{0xE, 0x9, "hobot-j6e-starfish-sip", "j6e-starfish-sip-kernel"},
+	{0xE, 0xA, "hobot-j6e-starfish-sip", "j6e-starfish-sip-kernel"},
+	{0xE, 0xB, "hobot-j6e-starfish-sip", "j6e-starfish-sip-kernel"},
+	{0xF, 0x0, "hobot-j6e-galaxy", "j6e-galaxy-kernel"},
+	{0xF, 0x1, "hobot-j6e-galaxy", "j6e-galaxy-kernel"},
+	{0xF, 0x2, "hobot-j6e-galaxy", "j6e-galaxy-kernel"},
+	{0xF, 0x3, "hobot-j6e-galaxy", "j6e-galaxy-kernel"},
+	{0xB, 0x3, "hobot-j6e-galaxy", "j6e-galaxy-kernel"},
+	{0x9, 0x3, "hobot-j6e-galaxy", "j6e-galaxy-kernel"},
 };
 
 static struct hb_j6x_btype_node btype_select_node = {0, 0, "hobot-j6e-evm", "j6e-evm-kernel"};
@@ -82,6 +113,8 @@ void acore_boot_monitor_wdt_reset(void)
 void show_boot_progress(int progress)
 {
 	if (progress == BOOTSTAGE_ID_ENTER_CLI_LOOP) {
+		if (IS_ENABLED(CONFIG_SILENT_CONSOLE))
+			gd->flags &= ~GD_FLG_SILENT; /* set console not silent */
 		acore_boot_monitor_wdt_reset();
 	}
 }
@@ -233,12 +266,19 @@ static void board_env_setup(void)
 	env_set("pxe_label_override", btype_select_node.pxe_label);
 	/* set fastboot env */
 	env_set("fastboot.bootintf", bootinf_str[boot_block_device]);
-	env_set_ulong("fastboot.secflag", hb_check_secure());
+	env_set_ulong("fastboot.secflag", hb_check_secure_flags());
 	env_set("fastboot.soc_name", hb_get_soc_name());
 	env_set("fastboot.hw_name", hb_get_hw_name());
 	env_set("fastboot.version", hb_get_version());
 	env_set_ulong("fastboot.lifecycle", hb_get_secure_lifecycle());
 	hb_serial_set();
+#ifdef __QNX__
+#ifdef QTD_ENABLE
+	env_set_ulong("qtd_enable", hb_check_secure_flags());
+#else
+	env_set_ulong("qtd_enable", 0);
+#endif
+#endif
 }
 
 
@@ -264,6 +304,10 @@ int chip_last_stage_init(void)
 #ifdef CONFIG_HB_UBOOT_RELEASE
 		ENV_CONSOLE_SILENT,
 		ENV_SILENT_LINUX,
+#endif
+#ifdef __QNX__
+		ENV_QNX_ADDR_R,
+		ENV_QNX_FDT_ADDR_R,
 #endif
 	};
 	hb_set_sci_boot_flags();
@@ -500,12 +544,6 @@ void board_bootargs_setup(void)
 	uint64_t timestamp;
 	uint8_t reason_name[16];
 
-#ifdef QTD_ENABLED_CMD
-	char *qtd_enable = "yes";
-#else
-	char *qtd_enable = "no";
-#endif
-
 	ipaddr = env_get("ipaddr");
 	if (ipaddr)
 		printf("ipaddr in uboot-env is %s\n", ipaddr);
@@ -539,7 +577,6 @@ void board_bootargs_setup(void)
 	serial_no = env_get("serial#");
 	snprintf(boot_args, sizeof(boot_args),
 		"console=%s "
-		"qtd_enable=%s "
 		"systemd.show-status=auto "
 		"loglevel=%ld hobot.kernel_in=%s "
 		"hobotboot.socname=%s board.hwname=%s board.ver=%s "
@@ -553,7 +590,6 @@ void board_bootargs_setup(void)
 		"hobotboot.serial=%s "
 		" %s %s",
 		console_args,
-		qtd_enable,
 		env_get_ulong("loglevel", 10, 1), env_get("kernel_in_dev"),
 		hb_get_soc_name(), hb_get_hw_name(), hb_get_version(),
 		hb_get_pcie_mode(),
@@ -634,6 +670,7 @@ int board_early_init_r(void)
 }
 
 #ifdef CONFIG_HB_SEC_ENHANCE
+#ifdef __QNX__
 static uint32_t uboot_code_fw0_region_idx = HB_FIREWALL_REGION_COUNT;
 static uint32_t uboot_code_fw1_region_idx = HB_FIREWALL_REGION_COUNT;
 static uint32_t uboot_code_fw2_region_idx = HB_FIREWALL_REGION_COUNT;
@@ -659,4 +696,5 @@ void board_prep_linux(bootm_headers_t *images)
 {
 	hb_board_prep_os();
 }
+#endif
 #endif

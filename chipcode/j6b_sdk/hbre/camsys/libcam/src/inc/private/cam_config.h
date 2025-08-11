@@ -33,7 +33,7 @@
  * @def CAM_CONFIG_TXSER_MAX
  * camera config: txser handle max
  */
-#define CAM_CONFIG_TXSER_MAX	((CAM_CONFIG_DESERIAL_MAX * 2) + CAM_CONFIG_TX_MAX)
+#define CAM_CONFIG_TXSER_MAX		((CAM_CONFIG_DESERIAL_MAX * 2) + CAM_CONFIG_TX_MAX)
 /**
  * @def CAM_CONFIG_HANDLE_NUM_MAX
  * camera config: the max number of all handle
@@ -124,12 +124,11 @@
  * camera config: i2c bus max supported
  */
 #define CAM_CONFIG_I2C_BUS_MAX	(10U)
-/* i2cbus lock is not support*/
-///**
-// * @def CAM_CONFIG_I2C_BUSLOCK_EN
-// * camera config: i2c buslock function enable
-// */
-//#define CAM_CONFIG_I2C_BUSLOCK_EN
+/**
+ * @def CAM_CONFIG_I2C_BUSLOCK_EN
+ * camera config: i2c buslock function enable
+ */
+#define CAM_CONFIG_I2C_BUSLOCK_EN
 /**
  * @def CAM_CONFIG_I2C_TIMEOUT_MS
  * camera config: i2c bus timeout ms default

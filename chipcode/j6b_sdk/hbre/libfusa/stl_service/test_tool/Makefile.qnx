@@ -1,5 +1,3 @@
-LIST=CPU
-EXCLUDE_OBJS=
 ifndef QRECURSE
 QRECURSE=recurse.mk
 ifdef QCONFIG

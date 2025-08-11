@@ -21,13 +21,21 @@
 /**********user stl func**************/
 #define STL_ON_SELFCHECK 1
 #define STL_OFF_SELFCHECK 2
-
-#define USER_STL_MAX 19
-
 #define IOCS_GET_PERMIT_INFO                            _IOWR(FUSA_DEV_MAGIC, 0x40, int)
 #define IOCS_GET_STL_RUN                                _IOWR(FUSA_DEV_MAGIC, 0x58, int)
 
-#define PERIODIC_FAULT_MAXINUM      5
+#ifdef __QNX__
+#define USER_STL_MAX 19
+#endif
+
+#ifdef __linux__
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
+#define USER_STL_MAX 24
+#else
+#define USER_STL_MAX 33
+#endif
+#endif
+
 
 struct stl_permit_info {
 	uint16_t module_id;
@@ -50,8 +58,10 @@ struct user_stl_run {
     int32_t access_size;
 #endif
 };
+#define PERIODIC_FAULT_MAXINUM      5
 
 #if defined(__QNX__)
+
 struct get_stl_restart_status {
     uint16_t module_id;
     uint32_t status;
@@ -72,5 +82,4 @@ void user_stl_periodic_check(void);
 uint8_t stl_location_module_id(uint16_t module_id);
 int32_t stl_get_stl_status(void);
 void stl_set_stl_status(int32_t stl_status);
-
 #endif

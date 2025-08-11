@@ -31,7 +31,6 @@ typedef enum module_id_s {
 } module_id_t;
 
 
-extern int32_t isp_hw_fault_status_check(uint32_t hw_id);
 extern int32_t isp_hw_fault_status_mcfe_check(uint32_t hw_id, uint32_t isp_pipe, uint32_t frameid);
 extern int32_t isp_hw_fault_status_mcbe_check(uint32_t hw_id, uint32_t isp_pipe, uint32_t frameid);
 

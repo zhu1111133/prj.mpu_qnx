@@ -828,11 +828,13 @@ typedef struct camera_calib_s {
 #endif
 } camera_calib_t;
 
+#ifdef __QNX__
 typedef struct camera_calib_buf_s {
 	int mem_size;
 	int64_t handle;
 	uint32_t flow_id;
 } calib_buf_t;
+#endif
 
 #ifndef HOBOT_MCU_CAMSYS
 #define AC_CALIB_IOC_MAGIC 'd'
@@ -840,13 +842,24 @@ typedef struct camera_calib_buf_s {
 #define AC_CALIB_RELEASE _IOW(AC_CALIB_IOC_MAGIC, 1u, camera_calib_t)
 #define AC_CALIB_TOTAL_SIZE _IOWR(AC_CALIB_IOC_MAGIC, 4u, uint32_t)
 #define AC_CALIB_GET_VERSION _IOR(AC_CALIB_IOC_MAGIC, 5u, sensor_version_info_t)
+#ifdef __QNX__
 #define AC_CALIB_GET_MAP_SHARE _IOWR(AC_CALIB_IOC_MAGIC, 6u, calib_buf_t)
 #define AC_CALIB_PUT_MAP_SHARE _IOW(AC_CALIB_IOC_MAGIC, 7u, calib_buf_t)
+#endif
 
 /**
  * @def SENSOR_IQ_IOC_NAMES
  * sensor iq ioctl command name string array
  */
+#if defined __linux__
+#define SENSOR_IQ_IOC_NAMES { \
+	"AC_CALIB_INIT", \
+	"AC_CALIB_RELEASE", \
+	"NC3", \
+	"AC_CALIB_TOTAL_SIZE", \
+	"AC_CALIB_GET_VERSION", \
+}
+#elif defined __QNX__
 #define SENSOR_IQ_IOC_NAMES { \
 	"AC_CALIB_INIT", \
 	"AC_CALIB_RELEASE", \
@@ -856,6 +869,7 @@ typedef struct camera_calib_buf_s {
 	"AC_CALIB_GET_MAP_SHARE", \
 	"AC_CALIB_PUT_MAP_SHARE", \
 }
+#endif
 #endif /* HOBOT_MCU_CAMSYS */
 
 #ifdef __cplusplus

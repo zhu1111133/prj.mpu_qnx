@@ -14,6 +14,7 @@
 #define pr_mod	"camera_diag_gpio"
 #define CAM_DIAG_DBG	(0x19U)
 
+#include "hb_camsys_osal.h"
 #include "legacy/camera_legacy.h"
 #include "diag/mon/gpio.h"
 
@@ -109,7 +110,9 @@ static void *gpio_polling_thread(void *gpio_head)
 		}
 		usleep(10*1000);
 	}
-	pthread_setname_np(0, MON_GPIO_TH);
+
+	camera_prctl_setname(MON_GPIO_TH);
+
 	clock_gettime(CLOCK_MONOTONIC_RAW, &enter);
 	mon_pre_read_gpio_sublist(mon_gpio);
 	while (mon_gpio->mgr->diag_run) {
@@ -143,7 +146,8 @@ static void *gpio_polling_thread(void *gpio_head)
 			// DIAG_MON_DELAY node need wait for stream stability
 			if ((dnode->diag_flag & DIAG_MON_DELAY) == 0u) {
 				if ((uint32_t)fault != dnode->diag_status) {
-					if ((fault == 0) && (DIAG_SUBTYPE(dnode->diag_id) == (uint32_t)DES_UNLOCK)) {
+					if ((fault == 0) && (DIAG_DEVTYPE(dnode->diag_id) != (uint32_t)CAM_TXS) &&
+						(DIAG_SUBTYPE(dnode->diag_id) == (uint32_t)DES_UNLOCK)) {
 						vin_dbg("there is ok but status changed, so clear all sub node status\n");
 						clear_flag = 1;
 					} else {

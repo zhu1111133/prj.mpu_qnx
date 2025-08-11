@@ -45,8 +45,8 @@ void board_mmu_enable(void)
     static uint64_t hobot_tlb[TLB_SIZE] __attribute__ ((aligned(64 * 1024)));
     static aarch64_tlb_t board_tlb[] = {
         {
-            .start = HOBOT_SDRAM_BASE,
-            .len   = HOBOT_STARTUP_SDRAM_SIZE,
+            .start = 0x90000000,
+            .len   = 0x70000000,
             .attr  = ((uint64_t)0x4 << (uint64_t)2),
         },
         {

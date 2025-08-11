@@ -56,13 +56,17 @@
 #include <unistd.h>
 
 #include "optee_msg_supplicant.h"
-#include <sys/iofunc.h>
-#include <sys/procmgr.h>
 
 #ifndef __aligned
 #define __aligned(x) __attribute__((__aligned__(x)))
 #endif
 #include <linux/tee.h>
+#ifdef __linux__
+#define RPC_NUM_PARAMS 5
+
+#define RPC_BUF_SIZE   (sizeof(struct tee_iocl_supp_send_arg) + \
+                        RPC_NUM_PARAMS * sizeof(struct tee_ioctl_param))
+#endif
 
 char **ta_path;
 char *ta_path_str;
@@ -80,9 +84,11 @@ struct tee_shm {
 	bool registered;
 	int fd;
 	struct tee_shm *next;
-    int pid;
-    shm_handle_t shm_hd;
-    int ctx_fd;
+#ifdef __QNX__
+	int pid;
+	shm_handle_t shm_hd;
+	int ctx_fd;
+#endif
 };
 
 struct thread_arg {
@@ -111,23 +117,6 @@ struct tee_supplicant_params supplicant_params = {
 };
 
 static void *thread_main(void *a);
-
-/* static int QNX_priv_enable()
- * {
- *     int ret;
- *     ret = procmgr_ability(0, PROCMGR_AID_MEM_PHYS |PROCMGR_AID_IO | PROCMGR_AOP_ALLOW |
- *             PROCMGR_ADN_ROOT | PROCMGR_AID_EOL);
- *     if(ret != EOK) {
- *         printf("res not ok, res %d\n", ret);
- *         return ret;
- *     }
- *     ret = ThreadCtl(_NTO_TCTL_IO_PRIV , 0);
- *     if(ret != EOK) {
- *         printf("res not ok, errno %d\n", errno);
- *         return ret;
- *     }
- *     return ret;
- * } */
 
 static size_t num_waiters_inc(struct thread_arg *arg)
 {
@@ -346,8 +335,17 @@ static struct tee_shm *alloc_shm(int fd, size_t size)
 	if (!shm)
 		return NULL;
 
+#ifdef __linux__
 	data.size = size;
-    data.pid = getpid();
+	shm->fd = ioctl(fd, TEE_IOC_SHM_ALLOC, &data);
+	if (shm->fd < 0) {
+		free(shm);
+		return NULL;
+	}
+#endif
+#ifdef __QNX__
+	data.size = size;
+	data.pid = getpid();
 	data.shm_free = 0;
 	shm->shm_hd = ioctl(fd, TEE_IOC_SHM_ALLOC, &data);
 	if (shm->shm_hd < 0) {
@@ -355,12 +353,13 @@ static struct tee_shm *alloc_shm(int fd, size_t size)
 		return NULL;
 	}
 
-    shm->fd = shm_open_handle(data.shm_hd, O_RDWR);
-    if (shm->fd < 0) {
-        EMSG("<%s, %d>shm_open_handle error\n", __FUNCTION__, __LINE__);
-        free(shm);
+	shm->fd = shm_open_handle(data.shm_hd, O_RDWR);
+	if (shm->fd < 0) {
+		EMSG("<%s, %d>shm_open_handle error\n", __FUNCTION__, __LINE__);
+		free(shm);
 		return NULL;
 	}
+#endif
 
 	shm->p = mmap(NULL, data.size, PROT_READ | PROT_WRITE, MAP_SHARED,
 		      shm->fd, 0);
@@ -370,8 +369,10 @@ static struct tee_shm *alloc_shm(int fd, size_t size)
 		return NULL;
 	}
 
-    shm->pid = getpid();
-    shm->ctx_fd = fd;
+#ifdef __QNX__
+	shm->pid = getpid();
+	shm->ctx_fd = fd;
+#endif
 	shm->id = data.id;
 	shm->registered = false;
 	return shm;
@@ -436,6 +437,7 @@ static uint32_t process_alloc(struct thread_arg *arg, size_t num_params,
 	return TEEC_SUCCESS;
 }
 
+#ifdef __QNX__
 static int teec_shm_free(int fd, int id)
 {
 	int shm_fd = 0;
@@ -444,14 +446,15 @@ static int teec_shm_free(int fd, int id)
 	memset(&data, 0, sizeof(data));
 
 	data.shm_free = 1;
-    data.pid = getpid();
-    data.id = id;
+	data.pid = getpid();
+	data.id = id;
 	shm_fd = ioctl(fd, TEE_IOC_SHM_ALLOC, &data);
 	if (shm_fd < 0)
 		return -1;
 
 	return 0;
 }
+#endif
 
 static uint32_t process_free(size_t num_params, struct tee_ioctl_param *params)
 {
@@ -479,7 +482,9 @@ static uint32_t process_free(size_t num_params, struct tee_ioctl_param *params)
 			return TEEC_ERROR_BAD_PARAMETERS;
 		}
 	}
+#ifdef __QNX__
     teec_shm_free(shm->ctx_fd, shm->id);
+#endif
 
 	free(shm);
 	return TEEC_SUCCESS;
@@ -501,7 +506,7 @@ static int open_dev(const char *devname, uint32_t *gen_caps)
 	if (fd < 0)
 		return -1;
 
-    if (ioctl(fd, TEE_IOC_VERSION, &vers))
+	if (ioctl(fd, TEE_IOC_VERSION, &vers))
 		goto err;
 
 	/* Only OP-TEE supported */
@@ -567,37 +572,64 @@ static uint32_t process_rpmb(size_t num_params, struct tee_ioctl_param *params)
 
 static bool read_request(int fd, union tee_rpc_invoke *request)
 {
+#ifdef __linux__
+       struct tee_ioctl_buf_data data;
+
+       memset(&data, 0, sizeof(data));
+
+       data.buf_ptr = (uintptr_t)request;
+       data.buf_len = sizeof(*request);
+       if (ioctl(fd, TEE_IOC_SUPPL_RECV, &data)) {
+               EMSG("TEE_IOC_SUPPL_RECV: %s", strerror(errno));
+               return false;
+       }
+#endif
+#ifdef __QNX__
 	struct tee_ioctl_buf_data_recv data;
 
 	memset(&data, 0, sizeof(data));
 
-	/* data.buf_ptr = (uintptr_t)request; */
 	data.buf_len = sizeof(*request);
-    memcpy(&data.recv, request, sizeof(*request));
+	memcpy(&data.recv, request, sizeof(*request));
 	if (ioctl(fd, TEE_IOC_SUPPL_RECV, &data)) {
 		EMSG("TEE_IOC_SUPPL_RECV: %s", strerror(errno));
 		return false;
 	}
-    memcpy(request, &data.recv, sizeof(*request));
+	memcpy(request, &data.recv, sizeof(*request));
+#endif
 	return true;
 }
 
 static bool write_response(int fd, union tee_rpc_invoke *request)
 {
-	struct tee_ioctl_buf_data_send data;
+#ifdef __linux__
+	struct tee_ioctl_buf_data data;
 
 	memset(&data, 0, sizeof(data));
 
-	/* data.buf_ptr = (uintptr_t)&request->send; */
+	data.buf_ptr = (uintptr_t)&request->send;
 	data.buf_len = sizeof(struct tee_iocl_supp_send_arg) +
 		       sizeof(struct tee_ioctl_param) *
 				(__u64)request->send.num_params;
-    memcpy(&data.send, &request->send, data.buf_len);
     if (ioctl(fd, TEE_IOC_SUPPL_SEND, &data)) {
 		EMSG("TEE_IOC_SUPPL_SEND: %s", strerror(errno));
 		return false;
 	}
-    /* memcpy(request, &data.send, sizeof(*request)); */
+#endif
+#ifdef __QNX__
+	struct tee_ioctl_buf_data_send data;
+
+	memset(&data, 0, sizeof(data));
+
+	data.buf_len = sizeof(struct tee_iocl_supp_send_arg) +
+		       sizeof(struct tee_ioctl_param) *
+				(__u64)request->send.num_params;
+	memcpy(&data.send, &request->send, data.buf_len);
+	if (ioctl(fd, TEE_IOC_SUPPL_SEND, &data)) {
+		EMSG("TEE_IOC_SUPPL_SEND: %s", strerror(errno));
+		return false;
+	}
+#endif
 	return true;
 }
 
@@ -687,7 +719,7 @@ static bool process_one_request(struct thread_arg *arg)
 		return false;
 
 	if (num_meta && !num_waiters_dec(arg) && !spawn_thread(arg))
-	    return false;
+		return false;
 
 	switch (func) {
 	case OPTEE_MSG_RPC_CMD_LOAD_TA:
@@ -725,7 +757,7 @@ static bool process_one_request(struct thread_arg *arg)
 	}
 
 	request.send.ret = ret;
-    return write_response(arg->fd, &request);
+	return write_response(arg->fd, &request);
 }
 
 static void *thread_main(void *a)
@@ -847,11 +879,6 @@ int main(int argc, char *argv[])
 	int long_index = 0;
 	int opt = 0;
 
-	/* if (QNX_priv_enable()) {
-     *     printf("QNX_priv_enable failed!\n");
-     *     return -EINVAL;
-	 * } */
-
 	e = pthread_mutex_init(&arg.mutex, NULL);
 	if (e) {
 		EMSG("pthread_mutex_init: %s", strerror(e));
@@ -877,7 +904,9 @@ int main(int argc, char *argv[])
 				return usage(EXIT_SUCCESS);
 				break;
 			case 'd':
-				daemonize = false;
+#ifdef __linux
+				daemonize = true;
+#endif
 				break;
 			case 'f':
 				supplicant_params.fs_parent_path = optarg;
@@ -910,8 +939,8 @@ int main(int argc, char *argv[])
 	set_ta_path();
 
 	if (plugin_load_all() != 0) {
-        EMSG("failed to load plugins");
-        exit(EXIT_FAILURE);
+		EMSG("failed to load plugins");
+		exit(EXIT_FAILURE);
 	}
 
 	if (daemonize) {
@@ -929,7 +958,7 @@ int main(int argc, char *argv[])
 	if (dev) {
 		arg.fd = open_dev(dev, &arg.gen_caps);
 		if (arg.fd < 0) {
-            EMSG("failed to open \"%s\"", argv[1]);
+			EMSG("failed to open \"%s\"", argv[1]);
 			exit(EXIT_FAILURE);
 		}
 	} else {

@@ -24,9 +24,31 @@
 #define DUAL_PATCH_CHECK_REG	(0x83)
 #define DUAL_PATCH_CHECK_VAL	BIT(2)
 
+#ifdef CAM_DIAG
+#define MAX_BIT_NUM	8
+enum max96717_subid_reg {
+	MAX96717_SER_MIPI_ERR		= 1,
+	MAX96717_SER_POST_ERR		= 2,
+};
+
+enum max96717_subid_gpio {
+	MAX96717_SER_ERRB			= 15,
+};
+#endif
+
+
 static uint32_t max9295_ldo_enable[] = {
 	0x10, 0x04, 0x04,
 	0x12, 0x10, 0x10,
+};
+uint32_t max9295_pipeline_raw12_emb_setting[] = {
+	0x0312u, 0x04u,   // Double EMB8 on pipe Z
+	0x031Eu, 0x2Cu,   // Min BPP = 12 on pipe Z
+	0x0111u, 0x50u,   // Max BPP = 16
+	0x0110u, 0x60u,   // Disble auto BPP
+
+	//0x0112u, 0x0Eu,   // Limit heartbeat
+	0x0057u, 0x00u,
 };
 
 uint32_t max9295_pipeline_raw10_setting[] = {
@@ -43,6 +65,16 @@ uint32_t max9295_pipeline_raw12_setting[] = {
 	0x0311u, 0x40u,    // Start Video Pipe Z form mipi csi B
 	0x0318u, 0x6cu,    // Enalbe datatype routing, and set datatype raw
 	0x0057u, 0x00u,
+};
+
+uint32_t max96717_bpp12dbl_setting[] = {
+	0x0313u, 0x40u,
+	0x031Eu, 0x38u,
+};
+
+uint32_t max96717_bpp10dbl_setting[] = {
+	0x0313u, 0x4u,
+	0x031Eu, 0x34u,
 };
 
 uint32_t max96717_oneshot_reset_setting[] = {
@@ -63,15 +95,6 @@ uint32_t max96717_pipeline_raw12_setting[] = {
 	0x0311u, 0x40u,    // Start Video Pipe Z form mipi csi B
 	0x0318u, 0x6cu,    // Enalbe datatype routing, and set datatype raw
 	0x0383u, 0x00u,    // Default Pixel mode
-};
-
-uint32_t maxserial_pipelinez_raw12_emb_add_setting[] = {
-	0x0110u, 0x60u,	   // PizeZ: not auto bpp
-	0x0111u, 0x50u,	   // Pipez: bpp 16
-	0x0112u, 0x0cu,	   // PipeZ: heartbeat disable
-	0x0312u, 0x04u,	   // PipeZ: 8bit as 16bit
-	0x0319u, 0x52u,	   // PipeZ: emb 0x12
-	0x031eu, 0x2cu,	   // PipeZ: soft bpp 12bit
 };
 
 uint32_t max9295_pipeline_yuv_setting[] = {
@@ -237,7 +260,8 @@ int32_t dvp_sensor_serial_init(sensor_info_t *sensor_info)
 
 	return ret;
 }
-int32_t max9295_pipeline_init(uint32_t bus, uint8_t slave_addr, uint8_t datatype)
+int32_t max9295_pipeline_init(uint32_t bus, uint8_t slave_addr,
+			      uint8_t datatype, uint32_t emb_flag)
 {
 	int32_t ret = RET_OK;
 	uint32_t *pdata = NULL;
@@ -251,8 +275,13 @@ int32_t max9295_pipeline_init(uint32_t bus, uint8_t slave_addr, uint8_t datatype
 	}
 	switch (datatype) {
 		case EMODE_RAW12:
-			pdata = max9295_pipeline_raw12_setting;
-			setting_size = sizeof(max9295_pipeline_raw12_setting)/sizeof(uint32_t)/2;
+			if (emb_flag == 1) {
+				pdata = max9295_pipeline_raw12_emb_setting;
+				setting_size = sizeof(max9295_pipeline_raw12_emb_setting)/sizeof(uint32_t)/2;
+			} else {
+				pdata = max9295_pipeline_raw12_setting;
+				setting_size = sizeof(max9295_pipeline_raw12_setting)/sizeof(uint32_t)/2;
+			}
 			break;
 		case EMODE_YUV422:
 			pdata = max9295_pipeline_yuv_setting;
@@ -263,7 +292,7 @@ int32_t max9295_pipeline_init(uint32_t bus, uint8_t slave_addr, uint8_t datatype
 			setting_size = sizeof(max9295_pipeline_raw10_setting)/sizeof(uint32_t)/2;
 			break;
 		default:
-			vin_err("Don't support datatype 0x%x\n", datatype);
+			vin_err("Don't support datatype 0x%x", datatype);
 			return -1;
 	}
 	ret = vin_write_array(bus, slave_addr, REG16_VAL8,
@@ -301,9 +330,17 @@ int32_t max96717_pipeline_init(uint32_t bus, uint8_t slave_addr, uint8_t datatyp
 		}
 		usleep(100*1000);
 	}
-
 	switch (datatype) {
 		case EMODE_RAW12:
+			if (des_if->opt_mode & EMODE_OPT_DBL_MODE) {
+				pdata = max96717_bpp12dbl_setting;
+       				setting_size = sizeof(max96717_bpp12dbl_setting) / sizeof(uint32_t) / 2;
+      				ret = vin_write_array(bus, slave_addr, REG16_VAL8, setting_size, pdata);
+				if (ret < 0) {
+               				vin_err("serial %d@0x%02x pipeline max96717_bpp12dbl_setting fail\n", bus, slave_addr);
+               				return ret;
+       				}
+			}
 			pdata = max96717_pipeline_raw12_setting;
 			setting_size = sizeof(max96717_pipeline_raw12_setting)/sizeof(uint32_t)/2;
 			break;
@@ -312,11 +349,20 @@ int32_t max96717_pipeline_init(uint32_t bus, uint8_t slave_addr, uint8_t datatyp
 			setting_size = sizeof(max96717_pipeline_yuv_setting)/sizeof(uint32_t)/2;
 			break;
 		case EMODE_RAW10:
+			if (des_if->opt_mode & EMODE_OPT_DBL_MODE) {
+				pdata = max96717_bpp10dbl_setting;
+       				setting_size = sizeof(max96717_bpp10dbl_setting) / sizeof(uint32_t) / 2;
+      				ret = vin_write_array(bus, slave_addr, REG16_VAL8, setting_size, pdata);
+				if (ret < 0) {
+               				vin_err("serial %d@0x%02x pipeline max96717_bpp10dbl_setting fail\n", bus, slave_addr);
+               				return ret;
+       				}
+			}
 			pdata = max96717_pipeline_raw10_setting;
 			setting_size = sizeof(max96717_pipeline_raw10_setting)/sizeof(uint32_t)/2;
 			break;
 		default:
-			vin_err("Don't support datatype 0x%x\n", datatype);
+			vin_err("Don't support datatype 0x%x", datatype);
 			return -1;
 	}
 	ret = vin_write_array(bus, slave_addr, REG16_VAL8,
@@ -336,29 +382,6 @@ int32_t max96717_pipe_tunnel_init(uint32_t bus, uint8_t slave_addr)
 	ret = vin_write_array(bus, slave_addr, REG16_VAL8, setting_size, pdata);
 	if (ret < 0)
 		vin_err("serial %d@0x%02x pipe tunnel init fail\n", bus, slave_addr);
-	return ret;
-}
-int32_t maxserial_pipeline_emb_init(uint32_t bus, uint8_t slave_addr, uint8_t datatype)
-{
-	int32_t ret = RET_OK;
-	uint32_t *pdata = NULL;
-	int32_t setting_size = 0;
-
-	switch (datatype) {
-		case EMODE_RAW12:
-			pdata = maxserial_pipelinez_raw12_emb_add_setting;
-			setting_size = sizeof(maxserial_pipelinez_raw12_emb_add_setting)/sizeof(uint32_t)/2;
-			break;
-		case EMODE_YUV422:
-		case EMODE_RAW10:
-		default:
-			vin_err("Don't support datatype 0x%x with emb\n", datatype);
-			return -1;
-	}
-	ret = vin_write_array(bus, slave_addr, REG16_VAL8,
-						  setting_size, pdata);
-	if (ret < 0)
-		vin_err("serial pipeline emb init fail!\n");
 	return ret;
 }
 
@@ -414,7 +437,7 @@ int32_t serial_pipeline_init(sensor_info_t *sensor_info)
 					sensor_info->port, sensor_info->sensor_name, ser_model);
 				return -1;
 			} else {
-				ret = max9295_pipeline_init(bus, slave_addr, datatype);
+				ret = max9295_pipeline_init(bus, slave_addr, datatype, emb_flag);
 				if (ret < 0) {
 					vin_err("sensor%d %s max9295_pipeline_init fail\n",
 						sensor_info->port, sensor_info->sensor_name);
@@ -445,14 +468,6 @@ int32_t serial_pipeline_init(sensor_info_t *sensor_info)
 			vin_err("sensor%d %s Don't support serial 0x%x\n",
 				sensor_info->port, sensor_info->sensor_name, ser_model);
 			return -1;
-	}
-	if (ret < 0)
-		return ret;
-	if  (emb_flag != 0) {
-		vin_dbg("serial %d@0x%02x S%d init emb with 0x%x", ser_model, bus, slave_addr, datatype);
-		ret = maxserial_pipeline_emb_init(bus, slave_addr, datatype);
-		if (ret < 0)
-			return ret;
 	}
 	lane_num = vin_sensor_emode_parse(sensor_info, 'N');
 	ret = max_serial_lane_config(bus, slave_addr, lane_num);
@@ -587,26 +602,40 @@ int32_t max_serial_mfp_config(uint32_t bus, uint8_t slave_addr,
 		}
 	}
 
-	val = GPIO_BASE_VAL;
-	ret = vin_i2c_write_retry(bus, slave_addr, REG16_VAL8,
-				  REG_ADDR_GPIO(gpio_index), (uint8_t)val);
-	if (ret < 0) {
-		vin_err("write %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
-				slave_addr,
-				GPIO_BASE_REG + (gpio_index * 3),
-				val);
-		return ret;
-	}
-	usleep(5);
-	val = GPIO_BASE_VAL | gpio_mode;
-	ret = vin_i2c_write_retry(bus, slave_addr, REG16_VAL8,
-				  REG_ADDR_GPIO(gpio_index), (uint8_t)val);
-	if (ret < 0) {
-		vin_err("write %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
-				slave_addr,
-				GPIO_BASE_REG + (gpio_index * 3),
-				val);
-		return ret;
+	if ((gpio_mode & GPIO_RX_GMSL) || (gpio_mode & GPIO_TX_GMSL))
+	{
+		val = GPIO_BASE_VAL | gpio_mode;
+		ret = vin_i2c_write_retry(bus, slave_addr, REG16_VAL8,
+					  REG_ADDR_GPIO(gpio_index), (uint8_t)val);
+		if (ret < 0) {
+			vin_err("write %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
+					slave_addr,
+					GPIO_BASE_REG + (gpio_index * 3),
+					val);
+			return ret;
+		}
+	} else {
+		val = GPIO_BASE_VAL;
+		ret = vin_i2c_write_retry(bus, slave_addr, REG16_VAL8,
+					  REG_ADDR_GPIO(gpio_index), (uint8_t)val);
+		if (ret < 0) {
+			vin_err("write %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
+					slave_addr,
+					GPIO_BASE_REG + (gpio_index * 3),
+					val);
+			return ret;
+		}
+		usleep(5);
+		val = GPIO_BASE_VAL | gpio_mode;
+		ret = vin_i2c_write_retry(bus, slave_addr, REG16_VAL8,
+					  REG_ADDR_GPIO(gpio_index), (uint8_t)val);
+		if (ret < 0) {
+			vin_err("write %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
+					slave_addr,
+					GPIO_BASE_REG + (gpio_index * 3),
+					val);
+			return ret;
+		}
 	}
 
 	return ret;
@@ -947,6 +976,7 @@ static int32_t i2c_addr_map(sensor_info_t *sensor_info)
 	/* map serial i2c addr */
 	if (!strcmp(deserial_if->deserial_name, "max9296") ||
 	    !strcmp(deserial_if->deserial_name, "max96718") ||
+	    !strcmp(deserial_if->deserial_name, "max96714") ||
 	    !strcmp(deserial_if->deserial_name, "max96792")) {
 		ret = dual_serial_i2c_addr_map(sensor_info, maxops);
 	} else if (!strcmp(deserial_if->deserial_name, "max96712") ||
@@ -1065,7 +1095,11 @@ int32_t max_serial_init(sensor_info_t *sensor_info)
 	if (deserial_if->poc_addr != INVALID_POC_ADDR) {
 		poc_addr = deserial_if->poc_addr ? deserial_if->poc_addr : POC_ADDR_DEFT;
 		poc_map = deserial_if->poc_map ? deserial_if->poc_map : POC_MAP_DEFT;
-		poc_mask = POC_MASK(poc_map, sensor_info->deserial_port);
+		if (poc_addr == POC_MPQ_ADDR_DEFT) {
+			poc_mask = MPQ_POC_MASK(poc_map, sensor_info->deserial_port);
+		} else {
+			poc_mask = POC_MASK(poc_map, sensor_info->deserial_port);
+		}
 		vin_info("deserial%d %s poc_map = 0x%x, poc_mask = 0x%x\n",
 			deserial_if->index, deserial_if->deserial_name, poc_map, poc_mask);
 		ret = poc_reset(sensor_info, (uint8_t)poc_addr, poc_mask);
@@ -1114,6 +1148,7 @@ int32_t max_serial_init(sensor_info_t *sensor_info)
 
 	if (!strcmp(deserial_if->deserial_name, "max9296") ||
 		!strcmp(deserial_if->deserial_name, "max96718") ||
+		!strcmp(deserial_if->deserial_name, "max96714") ||
 		!strcmp(deserial_if->deserial_name, "max96792")) {
 		ret = serial_pipe_stream_id_config(bus, serial_addr, (uint8_t)(sensor_info->deserial_port + 1));
 		if (ret < 0) {
@@ -1207,3 +1242,243 @@ int32_t max_serial_errb_mfp_map(sensor_info_t *sensor_info)
 
 	return ret;
 }
+
+
+
+#ifdef CAM_DIAG
+static void max_sub_node_init(sensor_info_t *sensor_info, diag_node_info_t *parent_node,
+		node_info_t sub_node)
+{
+	int32_t entry_num;
+	uint32_t i, bit_field, m_port_mask, m_diag_id;
+	diag_node_info_t *sub_reg_node = NULL;
+	entry_num = sensor_info->port + 1;
+	for (i = 0, bit_field = 0; i < MAX_BIT_NUM; i++) {
+		if ((sub_node.mask & ((uint8_t)1u << i)) != 0) {
+			m_diag_id = CAM_SER_DIAG_ID(entry_num, sub_node.subtype, sub_node.subid);
+			m_port_mask = 0x0F;
+			sub_reg_node = cam_diag_get_nodes(1);
+			if (sub_reg_node == NULL) {
+				bit_field++;
+				vin_err("sensor_info->port serial %d %s reg_addr0x%x bit%d, get node fail\n",
+					sensor_info->port, sensor_info->sensor_name,
+					sub_node.reg_addr, i);
+				continue;
+			}
+			(void)memset((void *)sub_reg_node, 0, sizeof(diag_node_info_t));
+			sub_reg_node->diag_id = m_diag_id;
+			sub_reg_node->port_mask = m_port_mask;
+			sub_reg_node->diag_status = 0;
+			sub_reg_node->diag_type = CAM_DIAG_REG;
+			sub_reg_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
+			sub_reg_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+			sub_reg_node->diag_info.t.reg.reg_dev = sensor_info->serial_addr;
+			sub_reg_node->diag_info.t.reg.reg_addr = sub_node.reg_addr;
+			sub_reg_node->diag_info.t.reg.reg_mask = (uint16_t)1u << i;  // bit0~3, linka
+			sub_reg_node->fault_clear = sub_node.fault_clear;
+			sub_reg_node->cb_data = sub_node.cb_data;
+			sub_reg_node->test_fault_inject = sub_node.test_fault_inject;
+			if (sub_node.subtype == SER_POST_ERR_FLAG) {
+				sub_reg_node->diag_info.t.reg.reg_active = 0;
+				sub_reg_node->diag_flag = DIAG_MON_DELAY | DIAG_MON_START | DIAG_REPORT_EN;
+			} else {
+				sub_reg_node->diag_info.t.reg.reg_active = (uint16_t)1u << i;  // 1: fault
+				sub_reg_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
+			}
+
+
+			vin_info("sensor_info->port serial %d %s reg_addr0x%x bit%d, sub_node.subtype= %d, sub_reg_node->diag_id = %#x\n",
+				sensor_info->port, sensor_info->sensor_name,
+				sub_node.reg_addr, i, sub_node.subtype, sub_reg_node->diag_id);
+			cam_diag_add_subnode(parent_node, sub_reg_node);
+			bit_field++;
+		}
+	}
+}
+
+static void max_node_init(sensor_info_t *sensor_info, node_info_t node)
+{
+	int32_t entry_num;
+	uint32_t i, bit_field, m_port_mask, m_diag_id;
+	diag_node_info_t *reg_node = NULL;
+	entry_num = sensor_info->port + 1;
+	for (i = 0, bit_field = 0; i < MAX_BIT_NUM; i++) {
+		if ((node.mask & ((uint8_t)1u << i)) != 0) {
+			m_diag_id = CAM_SER_DIAG_ID(entry_num, node.subtype, node.subid);
+			m_port_mask = 0x0F;
+			reg_node = cam_diag_get_nodes(1);
+			if (reg_node == NULL) {
+				bit_field++;
+				vin_err("sensor_info->port serial %d %s reg_addr0x%x bit%d, get node fail\n",
+					sensor_info->port, sensor_info->sensor_name,
+					node.reg_addr, i);
+				continue;
+			}
+			(void)memset((void *)reg_node, 0, sizeof(diag_node_info_t));
+			reg_node->diag_id = m_diag_id;
+			reg_node->port_mask = m_port_mask;
+			reg_node->diag_status = 0;
+			reg_node->diag_type = CAM_DIAG_REG;
+			reg_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
+			reg_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+			reg_node->diag_info.t.reg.reg_dev = sensor_info->serial_addr;
+			reg_node->diag_info.t.reg.reg_addr = node.reg_addr;
+			reg_node->diag_info.t.reg.reg_mask = (uint16_t)1u << i;  // bit0~3, linka
+			reg_node->fault_clear = node.fault_clear;
+			reg_node->cb_data = node.cb_data;
+			reg_node->test_fault_inject = node.test_fault_inject;
+			if (node.subtype == SER_POST_ERR_FLAG) {
+				reg_node->diag_info.t.reg.reg_active = 0;
+				reg_node->diag_flag = DIAG_MON_DELAY | DIAG_MON_START | DIAG_REPORT_EN;
+			} else {
+				reg_node->diag_info.t.reg.reg_active = (uint16_t)1u << i;  // 1: fault
+				reg_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
+			}
+
+
+			vin_info("sensor_info->port serial %d %s reg_addr0x%x bit%d, node.subtype= %d, reg_node->diag_id = %#x\n",
+				sensor_info->port, sensor_info->sensor_name,
+				node.reg_addr, i, node.subtype, reg_node->diag_id);
+			cam_diag_node_register(reg_node);
+			bit_field++;
+		}
+	}
+}
+
+static void max_inject_pf(struct diag_node_info_s * node, int32_t inject)
+{
+	vin_info("diag_id 0x%x, %s\n", node->diag_id, inject ? "inject":"disable");
+}
+
+static int32_t max_mipi_err_fault_clear(struct diag_node_info_s * node)
+{
+	uint8_t i;
+	int32_t bus, dev, reg, ret;
+	unsigned char val[PHY_LP_ERR_SER_MAX96717REG_N];
+	bus = node->diag_info.t.reg.reg_bus;
+	dev = node->diag_info.t.reg.reg_dev;
+	reg = PHY_LP_ERR_SER_MAX96717REG;
+
+	ret = vin_i2c_read_block_retry(bus, dev, REG16_VAL8, reg, val, PHY_LP_ERR_SER_MAX96717REG_N);
+	if (ret < 0) {
+		vin_err("max serial port:%d read mipi err reg error\n", DIAG_SNR_PORT(node->diag_id));
+		return ret;
+	} else {
+		for (i = 0; i < PHY_LP_ERR_SER_MAX96717REG_N; i++) {
+			if (val[i] != 0)
+				vin_info("[port%d] max_mipi_err_fault reg %#x, value  0x%x\n",
+					DIAG_SNR_PORT(node->diag_id), (reg + 0x4u*i), val[i]);
+		}
+	}
+	return 0;
+}
+
+int32_t test_max_mipi_err_fault_inject(struct diag_node_info_s * node, int32_t inject)
+{
+	// TODO: mipi err inject?
+	max_inject_pf(node, inject);
+	return 0;
+}
+
+static void max_mipi_err_diag_init(sensor_info_t *sensor_info, diag_node_info_t *parent_node)
+{
+	node_info_t sub_node_info;
+	(void)memset((void *)&sub_node_info, 0, sizeof(sub_node_info));
+	sub_node_info.mask = 0x1;  // bit0, mipi_err
+	sub_node_info.reg_addr = 0x1f;  // mipi_err
+	sub_node_info.subid = MAX96717_SER_MIPI_ERR;
+	sub_node_info.subtype = SER_MIPI_ERR_FLAG;
+	sub_node_info.fault_clear = max_mipi_err_fault_clear;
+	sub_node_info.cb_data = (void*)sensor_info;
+	sub_node_info.test_fault_inject = test_max_mipi_err_fault_inject;
+	if (parent_node == NULL) {
+		max_node_init(sensor_info, sub_node_info);
+	} else {
+		max_sub_node_init(sensor_info, parent_node, sub_node_info);
+	}
+}
+
+static int32_t max_post_err_fault_clear(struct diag_node_info_s * node)
+{
+	uint8_t i;
+	int32_t bus, dev, reg;
+	bus = node->diag_info.t.reg.reg_bus;
+	dev = node->diag_info.t.reg.reg_dev;
+	reg = POST_MLBIST_SER_MAX96717REG;
+
+	// TODO: post err clear?
+	vin_i2c_read_retry(bus, dev, REG16_VAL8, reg);
+	return 0;
+}
+
+int32_t test_max_post_err_fault_inject(struct diag_node_info_s * node, int32_t inject)
+{
+	// TODO: post err inject?
+	max_inject_pf(node, inject);
+	return 0;
+}
+
+static void max_post_err_diag_init(sensor_info_t *sensor_info, diag_node_info_t *parent_node)
+{
+	node_info_t sub_node_info;
+	(void)memset((void *)&sub_node_info, 0, sizeof(sub_node_info));
+	sub_node_info.mask = 0xe0;  // bit7~5, post done
+	sub_node_info.reg_addr = 0x1d20;  // post done
+	sub_node_info.subid = MAX96717_SER_POST_ERR;
+	sub_node_info.subtype = SER_POST_ERR_FLAG;
+	sub_node_info.fault_clear = max_post_err_fault_clear;
+	sub_node_info.cb_data = (void*)sensor_info;
+	sub_node_info.test_fault_inject = test_max_post_err_fault_inject;
+	if (parent_node == NULL) {
+		max_node_init(sensor_info, sub_node_info);
+	} else {
+		max_sub_node_init(sensor_info, parent_node, sub_node_info);
+	}
+}
+
+int32_t max_serial_diag_nodes_init(sensor_info_t *sensor_info)
+{
+	int32_t entry_num;
+	int32_t ret = RET_OK;
+	int32_t gpio_index, ser_model = -1;
+	diag_node_info_t *parent_node = NULL;
+	diag_node_info_t *parent_node1 = NULL;
+	deserial_info_t *deserial_if = sensor_info->deserial_info;
+
+	ser_model = vin_sensor_emode_parse(sensor_info, 'S');
+	gpio_index = ERRB_PIN(deserial_if);
+	entry_num = sensor_info->port + 1;
+
+	vin_info("port%d %s , ser_model = %d, gpio_index = %d serial diag init\n",
+		sensor_info->port, sensor_info->sensor_name, ser_model, gpio_index);
+	if (ser_model != (int32_t)MAX96717 && ser_model != (int32_t)MAX96717F)
+		return RET_OK;
+
+	if (gpio_index > 0) {
+		parent_node = cam_diag_get_nodes(1);
+		if (parent_node) {
+			parent_node->diag_id = \
+			CAM_SER_DIAG_ID((uint8_t)entry_num, SER_ERRB, MAX96717_SER_ERRB);
+			// parent_node1->port_mask = vin_port_mask_of_des(max96712_info, LINK_MASK_ALL);
+			parent_node->diag_type = CAM_GPIO_TYPE(gpio_index);
+			parent_node->diag_flag = DIAG_MON_START;
+			parent_node->diag_info.t.gpio.gpio_type = CAM_GPIO_TYPE(gpio_index);
+			parent_node->diag_info.t.gpio.gpio_index = (uint32_t)gpio_index;
+			parent_node->diag_info.t.gpio.gpio_active = 0;
+			parent_node->diag_info.t.gpio.gpio_count = 3;
+			cam_diag_node_register(parent_node);
+			vin_info("camera serial port %d ser_model = %d err pin %d, gpio_type %d, gpio_active %d， parent_node->diag_id = %#x\n",
+				sensor_info->port, ser_model,
+				parent_node->diag_info.t.gpio.gpio_index,
+				parent_node->diag_info.t.gpio.gpio_type,
+				parent_node->diag_info.t.gpio.gpio_active, parent_node->diag_id);
+		}
+	}
+	max_mipi_err_diag_init(sensor_info, parent_node);
+	max_post_err_diag_init(sensor_info, parent_node);
+
+	vin_info("port%d %s , ser_model = %d, gpio_index = %d serial diag end\n",
+		sensor_info->port, sensor_info->sensor_name, ser_model, gpio_index);
+	return ret;
+}
+#endif

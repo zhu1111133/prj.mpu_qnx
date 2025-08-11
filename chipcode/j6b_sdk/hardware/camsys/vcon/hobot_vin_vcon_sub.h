@@ -19,8 +19,9 @@
 
 #ifndef __HOBOT_VIN_VCON_SUB_H__
 #define __HOBOT_VIN_VCON_SUB_H__ /* PRQA S 0603 */ /* header file macro */
-
-
+#ifdef __linux__
+#include <linux/types.h>
+#endif
 #include "vio_framemgr.h"
 #include "vio_node_api.h"
 #include "osal.h"

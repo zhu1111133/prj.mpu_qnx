@@ -78,7 +78,7 @@ static inline int32_t osal_complete_wait_interruptible(osal_complete_t *cmpl)
  * @NO{S21E13C09U}
  * @ASIL{B}
  *
- * @brief wait a condition for timeout msecs
+ * @brief wait a condition for timeout msecs, interruptible
  *
  * @param[in] cmpl complete instance
  * @param[in] timeout wait for timeout in millseconds
@@ -93,6 +93,32 @@ osal_complete_wait_interruptible_timeout(osal_complete_t *cmpl,
 {
 	int64_t ret;
 	ret = wait_for_completion_interruptible_timeout(
+		cmpl, msecs_to_jiffies(timeout_ms));
+	if (ret > 0)
+		ret = (int64_t)jiffies_to_msecs((const unsigned long)ret);
+
+	return ret;
+}
+
+/**
+ * @NO{S21E13C09U}
+ * @ASIL{B}
+ *
+ * @brief wait a condition for timeout msecs, uninterruptible
+ *
+ * @param[in] cmpl complete instance
+ * @param[in] timeout wait for timeout in millseconds
+ *
+ * @return  0 if timed out,
+ *          positive (at least 1, or number of msecs left till timeout) if completed.
+ *          negative if other errors
+ */
+static inline int64_t
+osal_complete_wait_uninterruptible_timeout(osal_complete_t *cmpl,
+					 uint32_t timeout_ms)
+{
+	int64_t ret;
+	ret = wait_for_completion_timeout(
 		cmpl, msecs_to_jiffies(timeout_ms));
 	if (ret > 0)
 		ret = (int64_t)jiffies_to_msecs((const unsigned long)ret);

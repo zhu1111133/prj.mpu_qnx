@@ -181,7 +181,7 @@ void wake_up_release_work(uint32_t pipeline)
 }
 
 // remove from list
-// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
@@ -361,7 +361,7 @@ static int32_t common_write_register(uint32_t chn, uint32_t address, uint32_t da
 	return ret;
 }
 
-// coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int32_t common_get_param(uint32_t chn, struct _setting_param_t *user_para)
 {
 	struct os_dev* dev = sensor_osdev_get(chn);
@@ -422,6 +422,7 @@ static int32_t common_awb_param(uint32_t chn, uint32_t rgain, uint32_t bgain,
 
 // coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static int32_t camera_set_led(uint32_t chn, uint32_t brightness, struct sensor_led_s *cam_led)
 {
 	int32_t ret = 0;
@@ -432,6 +433,8 @@ static int32_t camera_set_led(uint32_t chn, uint32_t brightness, struct sensor_l
 	address = cam_led->reg_addr;
 	type = cam_led->type;
 
+	sen_debug(dev, "%s brightness %d leg_addr %x n_value %d p_value %d\n", __func__,
+			brightness, address, cam_led->neg_value, cam_led->pos_value);
 	switch(type) {
 		case (uint32_t)ON_OFF:
 			if (brightness <= 49u) {

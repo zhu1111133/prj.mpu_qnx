@@ -20,9 +20,11 @@
 #include <time.h>
 #include <termios.h>
 #include <unistd.h>
+#ifdef __linux__
 #include <sys/syscall.h>
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 #define gettid() syscall(SYS_gettid)
+#endif
 
 #define FILE_TAG "[VDIOSAL]"
 
@@ -110,6 +112,23 @@ Int32 GetMaxLogLevel()
 	return max_log_level;
 }
 
+void SettingLogLevel()
+{
+	int32_t tmplevel;
+	const char *env = NULL;
+	env = getenv("LOGLEVEL");
+	if (env == NULL) {
+		return ;
+	}
+	errno = 0;
+	//coverity[misra_c_2012_rule_21_19_violation:SUPPRESS], ## violation reason SYSSW_V_21.19_01
+	tmplevel = (int32_t)strtol(env, NULL, 0);
+	if ((errno == 0) &&
+		(tmplevel > NONE) && (tmplevel < MAX_LOG_LEVEL)) {
+		max_log_level = tmplevel;
+	}
+}
+
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 void LogMsg(Int32 level, const char *format, ...)
 {
@@ -117,6 +136,8 @@ void LogMsg(Int32 level, const char *format, ...)
 	va_list ptr;
 	char logBuf[MAX_LARGE_PRINT_LENGTH] = {0};
 	char secPrefix[MAX_PRINT_LENGTH] = { 0 };
+	Uint64 tid;
+	Int32 pid;
 
 	if (level > max_log_level)
 		return;
@@ -124,8 +145,10 @@ void LogMsg(Int32 level, const char *format, ...)
 	pthread_mutex_lock(&s_log_mutex);
 #endif
 
+	pid = (Int32)getpid();
+	tid =  (Uint64)gettid();
 	snprintf(secPrefix, MAX_PRINT_LENGTH, "[%.5lf][%d:%ld]",
-		(double)osal_gettime_us()/1000000.0, getpid(), gettid());
+		(double)osal_gettime_us()/1000000.0, pid, tid);
 
 	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_start(ptr, format);
@@ -139,17 +162,18 @@ void LogMsg(Int32 level, const char *format, ...)
 	fputs(logBuf, stderr);
 #else
 	switch (level) {
-	case INFO:
-		pr_info("%s%s", secPrefix, logBuf);
-		break;
 	case ERR:
 		pr_err("[ERROR]%s%s", secPrefix, logBuf);
 		break;
-	case TRACE:
-		pr_debug("%s%s", secPrefix, logBuf);
-		break;
 	case WARN:
 		pr_warn("[WARN ]%s%s", secPrefix, logBuf);
+		break;
+	case INFO:
+		pr_info("%s%s", secPrefix, logBuf);
+		break;
+	case TRACE:
+	case VERBOSE:
+		pr_debug("%s%s", secPrefix, logBuf);
 		break;
 	default:
 		pr_debug("%s%s", secPrefix, logBuf);
@@ -420,6 +444,7 @@ Int32 osal_thread_timedjoin(osal_thread_t thread, void** retval, Uint32 millisec
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	pthreadHandle = *(pthread_t*)thread;
 
+#ifdef __linux__
 	clock_gettime(CLOCK_REALTIME, &absTime);
 	absTime.tv_nsec += (int64_t)millisecond*1000000;
 	if (1000000000 < absTime.tv_nsec) {
@@ -427,6 +452,15 @@ Int32 osal_thread_timedjoin(osal_thread_t thread, void** retval, Uint32 millisec
 		absTime.tv_nsec -= 1000000000;
 	}
 	ret = pthread_timedjoin_np(pthreadHandle, NULL, &absTime);
+#else	/* qnx */
+	clock_gettime(CLOCK_MONOTONIC, &absTime);
+	absTime.tv_nsec += (int64_t)millisecond*1000000;
+	if (1000000000 < absTime.tv_nsec) {
+		absTime.tv_sec += absTime.tv_nsec/1000000000;
+		absTime.tv_nsec = absTime.tv_nsec%1000000000;
+	}
+	ret = pthread_timedjoin_monotonic(pthreadHandle, retval, &absTime);
+#endif	/* end of __linux__ */
 	if (ret == 0) {
 		osal_free(thread);
 		return 0;

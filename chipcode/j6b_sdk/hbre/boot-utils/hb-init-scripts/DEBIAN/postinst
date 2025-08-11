@@ -10,6 +10,8 @@ echo 'DefaultEnvironment="LD_HWCAP_MASK=0x00000000"' >> /etc/systemd/system.conf
 echo 'DumpCore=yes' >> /etc/systemd/system.conf
 echo 'DefaultLimitCORE=infinity' >> /etc/systemd/system.conf
 echo 'ShutdownWatchdogSec=0' >> /etc/systemd/system.conf
+[ ${HR_TARGET_MODE} == "release" ] && echo 'DefaultEnvironment="LOGLEVEL=3"' >> /etc/systemd/system.conf || echo 'DefaultEnvironment="LOGLEVEL=5"' >> /etc/systemd/system.conf
+[ ${HR_TARGET_MODE} == "release" ] && echo LOGLEVEL=3 >> /etc/environment || echo LOGLEVEL=5 >> /etc/environment
 
 #config /etc/sysctl.conf
 sed -i 's/^kernel.printk/#kernel.printk/' /etc/sysctl.conf
@@ -39,6 +41,10 @@ ln -sf /lib/systemd/system/hobot-loadko.service /etc/systemd/system/sysinit.targ
 #mount
 echo "start mount service ..."
 ln -sf /lib/systemd/system/hobot-mount.service /etc/systemd/system/sysinit.target.wants/hobot-mount.service
+#not umount in umount.target, will umount when shutdown
+for mountpoint in $(cat /etc/hb-fstab | grep -v "^#" | awk '{print $2}' | sed 's#^/##g' | sed 's#/$##g' | sed 's#/#-#g'); do
+    cp /lib/systemd/system/mountpoint.mount /lib/systemd/system/${mountpoint}.mount
+done
 
 #defaultip
 echo "start defaultip service ..."
@@ -73,15 +79,35 @@ ln -sf /lib/systemd/system/hobot-log-klogd.service /etc/systemd/system/basic.tar
 ln -sf /lib/systemd/system/hobot-log-syslogd.service /etc/systemd/system/basic.target.wants/hobot-log-syslogd.service
 ln -sf /lib/systemd/system/hobot-log-logcat.service /etc/systemd/system/basic.target.wants/hobot-log-logcat.service
 ln -sf /lib/systemd/system/hobot-log-bl31.service /etc/systemd/system/basic.target.wants/hobot-log-bl31.service
+ln -sf /lib/systemd/system/hobot-log-optee.service /etc/systemd/system/basic.target.wants/hobot-log-optee.service
 ln -sf /lib/systemd/system/hobot-log-dsp0.service /etc/systemd/system/basic.target.wants/hobot-log-dsp0.service
-ln -sf /lib/systemd/system/hobot-log-bpu.service /etc/systemd/system/basic.target.wants/hobot-log-bpu.service
+ln -sf /lib/systemd/system/hobot-log-bpu0.service /etc/systemd/system/basic.target.wants/hobot-log-bpu0.service
 ln -sf /lib/systemd/system/hobot-log-mcu.service /etc/systemd/system/basic.target.wants/hobot-log-mcu.service
 ln -sf /lib/systemd/system/hobot-log-hsm.service /etc/systemd/system/basic.target.wants/hobot-log-hsm.service
+ln -sf /lib/systemd/system/hobot-log-rename.service /etc/systemd/system/basic.target.wants/hobot-log-rename.service
+if [ x"${J6P}" == x"y" ]; then
+    ln -sf /lib/systemd/system/hobot-log-dsp1.service /etc/systemd/system/basic.target.wants/hobot-log-dsp1.service
+    ln -sf /lib/systemd/system/hobot-log-bpu1.service /etc/systemd/system/basic.target.wants/hobot-log-bpu1.service
+    ln -sf /lib/systemd/system/hobot-log-bpu2.service /etc/systemd/system/basic.target.wants/hobot-log-bpu2.service
+    ln -sf /lib/systemd/system/hobot-log-bpu3.service /etc/systemd/system/basic.target.wants/hobot-log-bpu3.service
+fi
+if [ x"${HB_PKG_LANTINHV}" == x"y" ]; then
+    ln -sf /lib/systemd/system/hobot-log-lantin.service /etc/systemd/system/basic.target.wants/hobot-log-lantin.service
+fi
 
 #stackdump
 echo "start stackdump service ..."
 ln -sf /lib/systemd/system/hobot-stackdump.service /etc/systemd/system/basic.target.wants/hobot-stackdump.service
 
+#minidump
+echo "start minidump service ..."
+ln -sf /lib/systemd/system/hobot-minidump.service /etc/systemd/system/basic.target.wants/hobot-minidump.service
+
+#lantin
+if [ x"${HB_PKG_LANTINHV}" == x"y" ]; then
+	echo "start lantin service ..."
+	ln -sf /lib/systemd/system/hobot-lantin-vptp.service /etc/systemd/system/basic.target.wants/hobot-lantin-vptp.service
+fi
 #hbst
 ln -sf /lib/systemd/system/hobot-hbst.service /etc/systemd/system/multi-user.target.wants/hobot-hbst.service
 

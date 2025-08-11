@@ -53,7 +53,7 @@ static int32_t hb_mem_rpmsg_vdsp_api_test_start(rpmsg_handle *handle_test, int32
 	int32_t ret = 0;
 
 	//IPC通信，启动dsp server，server_name为合法值dcore0_rpmsg_op、dcore1_rpmsg_op
-	ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
+	ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 	ret = hb_rpmsg_stop_server(handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
@@ -66,24 +66,24 @@ static int32_t hb_mem_rpmsg_vdsp_api_test_start(rpmsg_handle *handle_test, int32
 	ASSERT_LE(__FUNCTION__, ret, 0); */
 
 	//IPC通信，启动dsp server，flags为合法值RPMSG_F_BLOCK、RPMSG_F_NONBLOCK、RPMSG_F_QUEUE_RECV等
-	ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
+	ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 	ret = hb_rpmsg_stop_server(handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 
-	ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_NONBLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
+	ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_NONBLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 	ret = hb_rpmsg_stop_server(handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 
 	//IPC通信，启动dsp server，flags为异常值0xffffffff==》正常值
-	ret = hb_rpmsg_start_server("dcore0_acore_heart", 0XFFFFFFFF, NULL, NULL, 0, &handle_test_heart);
+	ret = hb_rpmsg_start_server("dcore%d_acore_heart", 0XFFFFFFFF, NULL, NULL, 0, &handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 	ret = hb_rpmsg_stop_server(handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 
 	//IPC通信，启动dsp server，rx_cb为合法值NULL等
-	ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
+	ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 	ret = hb_rpmsg_stop_server(handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
@@ -92,7 +92,7 @@ static int32_t hb_mem_rpmsg_vdsp_api_test_start(rpmsg_handle *handle_test, int32
 	//怎么样算异常值
 
 	//IPC通信，启动dsp server，rx_cb_data为合法值NULL等
-	ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
+	ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 	ret = hb_rpmsg_stop_server(handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
@@ -101,48 +101,48 @@ static int32_t hb_mem_rpmsg_vdsp_api_test_start(rpmsg_handle *handle_test, int32
 	//怎么样算异常值
 
 	//IPC通信，启动dsp server，timeout为合法值0,10,100
-	ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_NONBLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
+	ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_NONBLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 	ret = hb_rpmsg_stop_server(handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 
-	ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_NONBLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 10, &handle_test_heart);
+	ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_NONBLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 10, &handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 	ret = hb_rpmsg_stop_server(handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 
-	ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_NONBLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 100, &handle_test_heart);
+	ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_NONBLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 100, &handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 	ret = hb_rpmsg_stop_server(handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 
 	//IPC通信，启动dsp server，timeout为异常值0xffffffff==>正常值
-	ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_NONBLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0xFFFFFFFF, &handle_test_heart);
+	ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_NONBLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0xFFFFFFFF, &handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 	ret = hb_rpmsg_stop_server(handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 
 	//IPC通信，启动dsp server，handle为合法值指向NULL的指针
-	ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
+	ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 	ret = hb_rpmsg_stop_server(handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 
 	//IPC通信，启动dsp server，handle为异常值NULL
-	ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_NONBLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, NULL);
+	ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_NONBLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, NULL);
 	ASSERT_LE(__FUNCTION__, ret, 0);
 
 	//调用hb_rpmsg_start_server后，进行hb_rpmsg_stop_server
-	ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
+	ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 	ret = hb_rpmsg_stop_server(handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 
 	//连续调用两次hb_rpmsg_start_server
-	ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
+	ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 	//是否可以多次start==》不可多次open
-	ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart2);
+	ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart2);
 	ASSERT_LE(__FUNCTION__, ret, 0);
 	ret = hb_rpmsg_stop_server(handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
@@ -160,13 +160,13 @@ static int32_t hb_mem_rpmsg_vdsp_api_test_stop(rpmsg_handle *handle_test, int32_
 	ASSERT_LE(__FUNCTION__, ret, 0);
 
 	//IPC通信，停止dsp server，handle为合法值rpmsg_handle类型指针
-	ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
+	ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 	ret = hb_rpmsg_stop_server(handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 
 	//IPC通信，停止dsp server，handle为异常值NULL
-	ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
+	ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 	ret = hb_rpmsg_stop_server(NULL);
 	ASSERT_LE(__FUNCTION__, ret, 0);
@@ -174,7 +174,7 @@ static int32_t hb_mem_rpmsg_vdsp_api_test_stop(rpmsg_handle *handle_test, int32_
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 
 	//调用hb_rpmsg_start_server后，连续进行两次hb_rpmsg_stop_server
-	ret = hb_rpmsg_start_server("dcore0_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
+	ret = hb_rpmsg_start_server("dcore%d_acore_heart", RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV, NULL, NULL, 0, &handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 	ret = hb_rpmsg_stop_server(handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
@@ -187,8 +187,10 @@ static int32_t hb_mem_rpmsg_vdsp_api_test_stop(rpmsg_handle *handle_test, int32_
 /* int32_t hb_rpmsg_send(const rpmsg_handle* handle, char *buf, uint32_t len); */
 static int32_t hb_mem_rpmsg_vdsp_api_test_send_invalid_param(rpmsg_handle *handle_test, int32_t *param)
 {
-	int8_t buffer_send[RPMASG_SIZE] = {"dcore0_rpmsg_heart_test"};
+	int8_t buffer_send[RPMASG_SIZE] = {};
 	int32_t ret = 0;
+
+	snprintf((char *)buffer_send, sizeof(buffer_send), "dcore%d_rpmsg_heart_test", xthal_get_prid());
 
 	//IPC通信，发送rpmsg消息，handle为异常值NULL
 	ret = hb_rpmsg_send(NULL, (char *)buffer_send, RPMASG_SIZE);
@@ -215,10 +217,11 @@ static int32_t hb_mem_rpmsg_vdsp_api_test_send_invalid_param(rpmsg_handle *handl
 static int32_t hb_mem_rpmsg_start_server_func(rpmsg_handle *handle_test, uint32_t flags)
 {
 	int32_t ret = 0;
-	int8_t buffer_send[RPMASG_SIZE] = {"init_dcore0_acore_heart"};
+	int8_t buffer_send[RPMASG_SIZE] = {};
 	int8_t buffer_recv[RPMASG_SIZE] = {0};
+	snprintf((char *)buffer_send, sizeof(buffer_send), "init_dcore%d_acore_heart", xthal_get_prid());
 
-	ret = hb_rpmsg_start_server("dcore0_acore_heart", flags, NULL, NULL, 10000, &handle_test_heart);
+	ret = hb_rpmsg_start_server("dcore%d_acore_heart", flags, NULL, NULL, 10000, &handle_test_heart);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
 
 	ret = hb_rpmsg_send(handle_test, (char *)buffer_send, RPMASG_SIZE);
@@ -234,8 +237,10 @@ static int32_t hb_mem_rpmsg_start_server_func(rpmsg_handle *handle_test, uint32_
 static int32_t hb_mem_rpmsg_stop_server_func(rpmsg_handle *handle_test)
 {
 	int32_t ret = 0;
-	int8_t buffer_send[RPMASG_SIZE] = {"deinit_dcore0_acore_heart"};
+	int8_t buffer_send[RPMASG_SIZE] = {};
 	int8_t buffer_recv[RPMASG_SIZE] = {0};
+
+	snprintf((char *)buffer_send, sizeof(buffer_send), "deinit_dcore%d_acore_heart", xthal_get_prid());
 
 	ret = hb_rpmsg_send(handle_test, (char *)buffer_send, RPMASG_SIZE);
 	ASSERT_EQ(__FUNCTION__, ret, RPMASG_SIZE);
@@ -269,7 +274,9 @@ static int32_t hb_mem_rpmsg_send_func(rpmsg_handle *handle_test)
 static int32_t hb_mem_rpmsg_vdsp_api_test_send_valid_param(rpmsg_handle *handle_test, int32_t *param)
 {
 	int32_t ret = 0;
-	int8_t buffer_send[RPMASG_SIZE] = {"dcore0_rpmsg_heart_test"};
+	int8_t buffer_send[RPMASG_SIZE] = {};
+
+	snprintf((char *)buffer_send, sizeof(buffer_send), "dcore%d_rpmsg_heart_test", xthal_get_prid());
 
 	ret = hb_mem_rpmsg_start_server_func(handle_test, RPMSG_F_BLOCK | RPMSG_F_QUEUE_RECV);
 	ASSERT_EQ(__FUNCTION__, ret, 0);
@@ -444,8 +451,10 @@ static int32_t hb_mem_rpmsg_vdsp_api_recv_valid_param(rpmsg_handle *handle_test,
 /* int32_t hb_rpmsg_send_timeout(const rpmsg_handle* handle, char *buf, uint32_t len, uint32_t timeout); */
 static int32_t hb_mem_rpmsg_vdsp_api_send_timeout_invalid_param(rpmsg_handle *handle_test, int32_t *param)
 {
-	int8_t buffer_send[RPMASG_SIZE] = {"dcore0_rpmsg_heart_test"};
+	int8_t buffer_send[RPMASG_SIZE] = {};
 	int32_t ret = 0;
+
+	snprintf((char *)buffer_send, sizeof(buffer_send), "dcore%d_rpmsg_heart_test", xthal_get_prid());
 
 	//IPC通信，发送rpmsg消息超时，handle为异常值NULL
 	ret = hb_rpmsg_send_timeout(NULL, (char *)buffer_send, RPMASG_SIZE, NORMAL_TIMEOUT);
@@ -479,7 +488,9 @@ static int32_t hb_mem_rpmsg_vdsp_api_send_timeout_invalid_param(rpmsg_handle *ha
 static int32_t hb_mem_rpmsg_vdsp_api_send_timeout_valid_param(rpmsg_handle *handle_test, int32_t *param)
 {
 	int32_t ret = 0;
-	int8_t buffer_send[RPMASG_SIZE] = {"dcore0_rpmsg_heart_test"};
+	int8_t buffer_send[RPMASG_SIZE] = {};
+
+	snprintf((char *)buffer_send, sizeof(buffer_send), "dcore%d_rpmsg_heart_test", xthal_get_prid());
 
 	ret = hb_mem_rpmsg_start_server_func(handle_test, RPMSG_F_NONBLOCK | RPMSG_F_QUEUE_RECV);
 	ASSERT_EQ(__FUNCTION__, ret, 0);

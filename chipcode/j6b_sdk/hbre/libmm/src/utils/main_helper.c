@@ -630,26 +630,26 @@ void DisplayDecodedInformationForHevc(
 
     if (decodedInfo == NULL) {
         if ( performance == TRUE ) {
-            VLOG(INFO, "[VPUDecoder]                                                                                                                    | FRAME  |  HOST | SEEK_S SEEK_E    SEEK  | PARSE_S PARSE_E  PARSE  | DEC_S  DEC_E   DEC   |\n");
-            VLOG(INFO, "[VPUDecoder]I    NO  T     POC     NAL DECO   DISP  DISPFLAG  RD_PTR   WR_PTR  FRM_START FRM_END FRM_SIZE    WxH      SEQ  TEMP | CYCLE  |  TICK |  TICK   TICK     CYCLE |  TICK    TICK    CYCLE  |  TICK   TICK   CYCLE | RQ IQ VCore\n");
-            VLOG(INFO, "[VPUDecoder]-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n");
+            VLOG(VERBOSE, "[VPUDecoder]                                                                                                                    | FRAME  |  HOST | SEEK_S SEEK_E    SEEK  | PARSE_S PARSE_E  PARSE  | DEC_S  DEC_E   DEC   |\n");
+            VLOG(VERBOSE, "[VPUDecoder]I    NO  T     POC     NAL DECO   DISP  DISPFLAG  RD_PTR   WR_PTR  FRM_START FRM_END FRM_SIZE    WxH      SEQ  TEMP | CYCLE  |  TICK |  TICK   TICK     CYCLE |  TICK    TICK    CYCLE  |  TICK   TICK   CYCLE | RQ IQ VCore\n");
+            VLOG(VERBOSE, "[VPUDecoder]-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n");
         }
         else {
-            VLOG(INFO, "[VPUDecoder]I    NO  T     POC     NAL DECO   DISP  DISPFLAG  RD_PTR   WR_PTR  FRM_START FRM_END FRM_SIZE    WxH      SEQ  TEMP  CYCLE  (   Seek,   Parse,    Dec)    RQ IQ VCore\n");
-            VLOG(INFO, "[VPUDecoder]---------------------------------------------------------------------------------------------------------------------------------------------------------------------\n");
+            VLOG(VERBOSE, "[VPUDecoder]I    NO  T     POC     NAL DECO   DISP  DISPFLAG  RD_PTR   WR_PTR  FRM_START FRM_END FRM_SIZE    WxH      SEQ  TEMP  CYCLE  (   Seek,   Parse,    Dec)    RQ IQ VCore\n");
+            VLOG(VERBOSE, "[VPUDecoder]---------------------------------------------------------------------------------------------------------------------------------------------------------------------\n");
         }
     }
     else {
         logLevel = ((decodedInfo->decodingSuccess&0x01) == 0 &&
-            frameNo) ? ERR : INFO;
+            frameNo) ? WARN : VERBOSE;
         frameStAddr = decodedInfo->bytePosFrameStart;
         frameEdAddr = decodedInfo->bytePosFrameEnd;
         frameSize = (frameEdAddr > frameStAddr) ? (frameEdAddr - frameStAddr) : (frameStAddr - frameEdAddr);
         // Print informations
         if ( performance == TRUE ) {
-            VLOG(logLevel, "[VPUDecoder]%02d %5d %d %4d(%4d) %3d %2d(%2d) %2d(%2d) %08x %08x %08x %16llx %16llx"
+            VLOG(logLevel, "[VPUDecoder][core%02d]%02d %5d %d %4d(%4d) %3d %2d(%2d) %2d(%2d) %08x %08x %08x %16llx %16llx"
                 "%8llu %4dx%-4d %4d  %4d  %8d %8d (%6u,%6u,%8u) (%6u,%6u,%8u) (%6u,%6u,%8u) %u %u %d\n",
-                handle->instIndex, frameNo, decodedInfo->picType,
+                handle->coreIdx, handle->instIndex, frameNo, decodedInfo->picType,
                 decodedInfo->decodedPOC, decodedInfo->displayPOC, decodedInfo->nalType,
                 decodedInfo->indexFrameDecoded, decodedInfo->indexFrameDecodedForTiled,
                 decodedInfo->indexFrameDisplay, decodedInfo->indexFrameDisplayForTiled,
@@ -666,9 +666,9 @@ void DisplayDecodedInformationForHevc(
                 );
         }
         else {
-            VLOG(logLevel, "[VPUDecoder]%02d %5d %d %4d(%4d) %3d %2d(%2d) %2d(%2d) %08x %08x %08x %16llx %16llx"
+            VLOG(logLevel, "[VPUDecoder][core%02d]%02d %5d %d %4d(%4d) %3d %2d(%2d) %2d(%2d) %08x %08x %08x %16llx %16llx"
                 "%8llu %4dx%-4d %4d  %4d  %8d(%8u,%8u,%8u) %u %u %d\n",
-                handle->instIndex, frameNo, decodedInfo->picType,
+                handle->coreIdx, handle->instIndex, frameNo, decodedInfo->picType,
                 decodedInfo->decodedPOC, decodedInfo->displayPOC, decodedInfo->nalType,
                 decodedInfo->indexFrameDecoded, decodedInfo->indexFrameDecodedForTiled,
                 decodedInfo->indexFrameDisplay, decodedInfo->indexFrameDisplayForTiled,
@@ -681,13 +681,13 @@ void DisplayDecodedInformationForHevc(
                 0
                 );
         }
-        if (logLevel == ERR) {
-            VLOG(WARN, "[VPUDecoder]%02d >>ERROR REASON: 0x%08x(0x%08x)\n",
-                handle->instIndex, decodedInfo->errorReason, decodedInfo->errorReasonExt);
+        if (logLevel == WARN) {
+            VLOG(WARN, "[VPUDecoder][core%02d]%02d >>ERROR REASON: 0x%08x(0x%08x)\n",
+                handle->coreIdx, handle->instIndex, decodedInfo->errorReason, decodedInfo->errorReasonExt);
         }
         if (decodedInfo->numOfErrMBs) {
-            VLOG(WARN, "[VPUDecoder]%02d >>ErrorBlock: %d\n",
-                handle->instIndex, decodedInfo->numOfErrMBs);
+            VLOG(WARN, "[VPUDecoder][core%02d]%02d >>ErrorBlock: %d\n",
+                handle->coreIdx, handle->instIndex, decodedInfo->numOfErrMBs);
         }
     }
 }
@@ -752,12 +752,12 @@ void DisplayDecodedInformationForAVS2(
                 queueStatus.reportQueueCount, queueStatus.instanceQueueCount);
         }
         if (logLevel == ERR) {
-            VLOG(ERR, "[VPUDecoder]%02d >>ERROR REASON: 0x%08x(0x%08x)\n",
-                handle->instIndex, decodedInfo->errorReason, decodedInfo->errorReasonExt);
+            VLOG(ERR, "[VPUDecoder][core%02d]%02d >>ERROR REASON: 0x%08x(0x%08x)\n",
+                handle->coreIdx, handle->instIndex, decodedInfo->errorReason, decodedInfo->errorReasonExt);
         }
         if (decodedInfo->numOfErrMBs) {
-            VLOG(WARN, "[VPUDecoder]%02d >> ErrorBlock: %d\n",
-                handle->instIndex, decodedInfo->numOfErrMBs);
+            VLOG(WARN, "[VPUDecoder][core%02d]%02d >> ErrorBlock: %d\n",
+                handle->coreIdx, handle->instIndex, decodedInfo->numOfErrMBs);
         }
     }
 }
@@ -819,12 +819,12 @@ void DisplayDecodedInformationForVP9(
                 queueStatus.reportQueueCount, queueStatus.instanceQueueCount);
         }
         if (logLevel == ERR) {
-            VLOG(ERR, "[VPUDecoder]%02d >>ERROR REASON: 0x%08x(0x%08x)\n",
-                handle->instIndex, decodedInfo->errorReason, decodedInfo->errorReasonExt);
+            VLOG(ERR, "[VPUDecoder][core%02d]%02d >>ERROR REASON: 0x%08x(0x%08x)\n",
+                handle->coreIdx, handle->instIndex, decodedInfo->errorReason, decodedInfo->errorReasonExt);
         }
         if (decodedInfo->numOfErrMBs) {
-            VLOG(WARN, "[VPUDecoder]%02d >> ErrorBlock: %d\n",
-                handle->instIndex, decodedInfo->numOfErrMBs);
+            VLOG(WARN, "[VPUDecoder][core%02d]%02d >> ErrorBlock: %d\n",
+                handle->coreIdx, handle->instIndex, decodedInfo->numOfErrMBs);
         }
     }
 }
@@ -844,25 +844,25 @@ void DisplayDecodedInformationForAVC(
     if (decodedInfo == NULL) {
         // Print header
         if ( performance == TRUE ) {
-            VLOG(INFO, "[VPUDecoder]                                                                                                                    | FRAME  |  HOST | SEEK_S SEEK_E    SEEK  | PARSE_S PARSE_E  PARSE  | DEC_S  DEC_E   DEC   |\n");
-            VLOG(INFO, "[VPUDecoder]I    NO  T     POC     NAL DECO   DISP  DISPFLAG  RD_PTR   WR_PTR  FRM_START FRM_END FRM_SIZE    WxH      SEQ  TEMP | CYCLE  |  TICK |  TICK   TICK     CYCLE |  TICK    TICK    CYCLE  |  TICK   TICK   CYCLE | RQ IQ VCore\n");
+            VLOG(VERBOSE, "[VPUDecoder]                                                                                                                    | FRAME  |  HOST | SEEK_S SEEK_E    SEEK  | PARSE_S PARSE_E  PARSE  | DEC_S  DEC_E   DEC   |\n");
+            VLOG(VERBOSE, "[VPUDecoder]I    NO  T     POC     NAL DECO   DISP  DISPFLAG  RD_PTR   WR_PTR  FRM_START FRM_END FRM_SIZE    WxH      SEQ  TEMP | CYCLE  |  TICK |  TICK   TICK     CYCLE |  TICK    TICK    CYCLE  |  TICK   TICK   CYCLE | RQ IQ VCore\n");
         }
         else {
-            VLOG(INFO, "[VPUDecoder]I    NO  T     POC     NAL DECO   DISP  DISPFLAG  RD_PTR   WR_PTR  FRM_START FRM_END FRM_SIZE    WxH      SEQ  TEMP  CYCLE  (   Seek,   Parse,    Dec)    RQ IQ VCore\n");
+            VLOG(VERBOSE, "[VPUDecoder]I    NO  T     POC     NAL DECO   DISP  DISPFLAG  RD_PTR   WR_PTR  FRM_START FRM_END FRM_SIZE    WxH      SEQ  TEMP  CYCLE  (   Seek,   Parse,    Dec)    RQ IQ VCore\n");
         }
-        VLOG(INFO, "[VPUDecoder]-----------------------------------------------------------------------------------------------------------------------------------------------\n");
+        VLOG(VERBOSE, "[VPUDecoder]-----------------------------------------------------------------------------------------------------------------------------------------------\n");
     }
     else {
         logLevel = ((decodedInfo->decodingSuccess&0x01) == 0 &&
-            frameNo) ? ERR : INFO;
+            frameNo) ? WARN : VERBOSE;
         frameStAddr = decodedInfo->bytePosFrameStart;
         frameEdAddr = decodedInfo->bytePosFrameEnd;
         frameSize = (frameEdAddr > frameStAddr) ? (frameEdAddr - frameStAddr) : (frameStAddr - frameEdAddr);
         // Print informations
         if (performance == TRUE) {
-            VLOG(logLevel, "[VPUDecoder]%02d %5d %d %4d(%4d) %3d %2d(%2d) %2d(%2d) %08x %08x %08x %16llx %16llx"
+            VLOG(logLevel, "[VPUDecoder][core%02d]%02d %5d %d %4d(%4d) %3d %2d(%2d) %2d(%2d) %08x %08x %08x %16llx %16llx"
                 "%8llu %4dx%-4d %4d  %4d  %8d %8us (%6u,%6u,%8u) (%6u,%6u,%8u) (%6u,%6u,%8u) %u %u %d\n",
-                handle->instIndex, frameNo, decodedInfo->picType, decodedInfo->decodedPOC, decodedInfo->displayPOC, decodedInfo->nalType,
+                handle->coreIdx, handle->instIndex, frameNo, decodedInfo->picType, decodedInfo->decodedPOC, decodedInfo->displayPOC, decodedInfo->nalType,
                 decodedInfo->indexFrameDecoded, decodedInfo->indexFrameDecodedForTiled,
                 decodedInfo->indexFrameDisplay, decodedInfo->indexFrameDisplayForTiled,
                 decodedInfo->frameDisplayFlag,decodedInfo->rdPtr, decodedInfo->wrPtr,
@@ -877,9 +877,9 @@ void DisplayDecodedInformationForAVC(
                 );
         }
         else {
-            VLOG(logLevel, "[VPUDecoder]%02d %5d %d %4d(%4d) %3d %2d(%2d) %2d(%2d) %08x %08x %08x %16llx %16llx"
+            VLOG(logLevel, "[VPUDecoder][core%02d]%02d %5d %d %4d(%4d) %3d %2d(%2d) %2d(%2d) %08x %08x %08x %16llx %16llx"
                 "%8llu %4dx%-4d %4d  %4d  %8d(%8d,%8u,%8u) %u %u %u\n",
-                handle->instIndex, frameNo, decodedInfo->picType, decodedInfo->decodedPOC, decodedInfo->displayPOC, decodedInfo->nalType,
+                handle->coreIdx, handle->instIndex, frameNo, decodedInfo->picType, decodedInfo->decodedPOC, decodedInfo->displayPOC, decodedInfo->nalType,
                 decodedInfo->indexFrameDecoded, decodedInfo->indexFrameDecodedForTiled,
                 decodedInfo->indexFrameDisplay, decodedInfo->indexFrameDisplayForTiled,
                 decodedInfo->frameDisplayFlag,decodedInfo->rdPtr, decodedInfo->wrPtr,
@@ -891,13 +891,13 @@ void DisplayDecodedInformationForAVC(
                 );
         }
 
-        if (logLevel == ERR) {
-            VLOG(WARN, "[VPUDecoder]%02d >>ERROR REASON: 0x%08x(0x%08x)\n",
-                handle->instIndex, decodedInfo->errorReason, decodedInfo->errorReasonExt);
+        if (logLevel == WARN) {
+            VLOG(WARN, "[VPUDecoder][core%02d]%02d >>ERROR REASON: 0x%08x(0x%08x)\n",
+                handle->coreIdx, handle->instIndex, decodedInfo->errorReason, decodedInfo->errorReasonExt);
         }
         if (decodedInfo->numOfErrMBs) {
-            VLOG(WARN, "[VPUDecoder]%02d >> ErrorBlock: %d\n",
-                handle->instIndex, decodedInfo->numOfErrMBs);
+            VLOG(WARN, "[VPUDecoder][core%02d]%02d >> ErrorBlock: %d\n",
+                handle->coreIdx, handle->instIndex, decodedInfo->numOfErrMBs);
         }
     }
 }
@@ -959,12 +959,12 @@ void DisplayDecodedInformationForAV1(
                 queueStatus.reportQueueCount, queueStatus.instanceQueueCount);
         }
         if (logLevel == ERR) {
-            VLOG(ERR, "[VPUDecoder]%02d >>ERROR REASON: 0x%08x(0x%08x)\n",
-                handle->instIndex, decodedInfo->errorReason, decodedInfo->errorReasonExt);
+            VLOG(ERR, "[VPUDecoder][core%02d]%02d >>ERROR REASON: 0x%08x(0x%08x)\n",
+                handle->coreIdx, handle->instIndex, decodedInfo->errorReason, decodedInfo->errorReasonExt);
         }
         if (decodedInfo->numOfErrMBs) {
-            VLOG(WARN, "[VPUDecoder]%02d >> ErrorBlock: %d\n",
-                handle->instIndex, decodedInfo->numOfErrMBs);
+            VLOG(WARN, "[VPUDecoder][core%02d]%02d >> ErrorBlock: %d\n",
+                handle->coreIdx, handle->instIndex, decodedInfo->numOfErrMBs);
         }
     }
 }
@@ -986,7 +986,7 @@ void DisplayDecodedInformationCommon(
         VpuRect rc    = decodedInfo->rcDisplay;
         Uint32 width  = rc.right - rc.left;
         Uint32 height = rc.bottom - rc.top;
-        logLevel = (decodedInfo->decodingSuccess&0x01) == 0 ? WARN : INFO;
+        logLevel = (decodedInfo->decodingSuccess&0x01) == 0 ? WARN : VERBOSE;
         frameStAddr = decodedInfo->bytePosFrameStart;
         frameEdAddr = decodedInfo->bytePosFrameEnd;
         frameSize = (frameEdAddr > frameStAddr) ? (frameEdAddr - frameStAddr) : (frameStAddr - frameEdAddr);
@@ -1088,12 +1088,12 @@ static void Wave4DisplayEncodedInformation(
     )
 {
     if (encodedInfo == NULL) {
-        VLOG(INFO, "[VPUEncoder]------------------------------------------------------------------------------\n");
-        VLOG(INFO, "[VPUEncoder]I     NO     T   RECON   RD_PTR    WR_PTR     BYTES  SRCIDX  USEDSRCIDX Cycle \n");
-        VLOG(INFO, "[VPUEncoder]------------------------------------------------------------------------------\n");
+        VLOG(VERBOSE, "[VPUEncoder]------------------------------------------------------------------------------\n");
+        VLOG(VERBOSE, "[VPUEncoder]I     NO     T   RECON   RD_PTR    WR_PTR     BYTES  SRCIDX  USEDSRCIDX Cycle \n");
+        VLOG(VERBOSE, "[VPUEncoder]------------------------------------------------------------------------------\n");
     } else {
-        VLOG(INFO, "[VPUEncoder]%02d %5d %5d %5d    %08x  %08x %8x     %2d        %2d    %8d\n",
-            handle->instIndex, encodedInfo->encPicCnt, encodedInfo->picType, encodedInfo->reconFrameIndex, encodedInfo->rdPtr, encodedInfo->wrPtr,
+        VLOG(VERBOSE, "[VPUEncoder][core%02d]%02d %5d %5d %5d    %08x  %08x %8x     %2d        %2d    %8d\n",
+            handle->coreIdx, handle->instIndex, encodedInfo->encPicCnt, encodedInfo->picType, encodedInfo->reconFrameIndex, encodedInfo->rdPtr, encodedInfo->wrPtr,
             encodedInfo->bitstreamSize, (srcEndFlag == 1 ? -1 : srcFrameIdx), encodedInfo->encSrcIdx, encodedInfo->frameCycle);
     }
 }
@@ -1114,21 +1114,21 @@ static void Wave5DisplayEncodedInformation(
 
     if (encodedInfo == NULL) {
         if (performance == TRUE ) {
-            VLOG(INFO, "[VPUEncoder]----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n");
-            VLOG(INFO, "[VPUEncoder]                                                           USEDSRC            | FRAME  |  HOST  |  PREP_S   PREP_E    PREP   |  PROCE_S   PROCE_E  PROCE  |  ENC_S    ENC_E     ENC    |\n");
-            VLOG(INFO, "[VPUEncoder]I     NO     T   RECON  RD_PTR   WR_PTR     BYTES  SRCIDX  IDX IDC      Vcore | CYCLE  |  TICK  |   TICK     TICK     CYCLE  |   TICK      TICK    CYCLE  |   TICK     TICK     CYCLE  | RQ IQ\n");
-            VLOG(INFO, "[VPUEncoder]----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n");
+            VLOG(VERBOSE, "[VPUEncoder]----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n");
+            VLOG(VERBOSE, "[VPUEncoder]                                                           USEDSRC            | FRAME  |  HOST  |  PREP_S   PREP_E    PREP   |  PROCE_S   PROCE_E  PROCE  |  ENC_S    ENC_E     ENC    |\n");
+            VLOG(VERBOSE, "[VPUEncoder]I     NO     T   RECON  RD_PTR   WR_PTR     BYTES  SRCIDX  IDX IDC      Vcore | CYCLE  |  TICK  |   TICK     TICK     CYCLE  |   TICK      TICK    CYCLE  |   TICK     TICK     CYCLE  | RQ IQ\n");
+            VLOG(VERBOSE, "[VPUEncoder]----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n");
         }
         else {
-            VLOG(INFO, "[VPUEncoder]---------------------------------------------------------------------------------------------------------------------------\n");
-            VLOG(INFO, "[VPUEncoder]                                                              USEDSRC         |                CYCLE\n");
-            VLOG(INFO, "[VPUEncoder]I     NO     T   RECON   RD_PTR    WR_PTR     BYTES  SRCIDX   IDX IDC   Vcore | FRAME PREPARING PROCESSING ENCODING | RQ IQ\n");
-            VLOG(INFO, "[VPUEncoder]---------------------------------------------------------------------------------------------------------------------------\n");
+            VLOG(VERBOSE, "[VPUEncoder]---------------------------------------------------------------------------------------------------------------------------\n");
+            VLOG(VERBOSE, "[VPUEncoder]                                                              USEDSRC         |                CYCLE\n");
+            VLOG(VERBOSE, "[VPUEncoder]I     NO     T   RECON   RD_PTR    WR_PTR     BYTES  SRCIDX   IDX IDC   Vcore | FRAME PREPARING PROCESSING ENCODING | RQ IQ\n");
+            VLOG(VERBOSE, "[VPUEncoder]---------------------------------------------------------------------------------------------------------------------------\n");
         }
     } else {
         if (performance == TRUE) {
-            VLOG(INFO, "[VPUEncoder]%02d %5d %5d %5d   %08x %08x %8x    %2d     %2d %08x    %2d  %8u %8u (%8u,%8u,%8u) (%8u,%8u,%8u) (%8u,%8u,%8u)   %d  %d\n",
-                handle->instIndex, encodedInfo->encPicCnt, encodedInfo->picType, encodedInfo->reconFrameIndex, encodedInfo->rdPtr, encodedInfo->wrPtr,
+            VLOG(VERBOSE, "[VPUEncoder][core%02d]%02d %5d %5d %5d   %08x %08x %8x    %2d     %2d %08x    %2d  %8u %8u (%8u,%8u,%8u) (%8u,%8u,%8u) (%8u,%8u,%8u)   %d  %d\n",
+                handle->coreIdx, handle->instIndex, encodedInfo->encPicCnt, encodedInfo->picType, encodedInfo->reconFrameIndex, encodedInfo->rdPtr, encodedInfo->wrPtr,
                 encodedInfo->bitstreamSize, (srcEndFlag == 1 ? -1 : srcFrameIdx), encodedInfo->encSrcIdx,
                 encodedInfo->releaseSrcFlag,
                 0,
@@ -1139,8 +1139,8 @@ static void Wave5DisplayEncodedInformation(
                 queueStatus.reportQueueCount, queueStatus.instanceQueueCount);
         }
         else {
-            VLOG(INFO, "[VPUEncoder]%02d %5d %5d %5d    %08x  %08x %8x     %2d     %2d %04x    %d  %8d %8d %8d %8d      %d %d\n",
-                handle->instIndex, encodedInfo->encPicCnt, encodedInfo->picType, encodedInfo->reconFrameIndex, encodedInfo->rdPtr, encodedInfo->wrPtr,
+            VLOG(VERBOSE, "[VPUEncoder][core%02d]%02d %5d %5d %5d    %08x  %08x %8x     %2d     %2d %04x    %d  %8d %8d %8d %8d      %d %d\n",
+                handle->coreIdx, handle->instIndex, encodedInfo->encPicCnt, encodedInfo->picType, encodedInfo->reconFrameIndex, encodedInfo->rdPtr, encodedInfo->wrPtr,
                 encodedInfo->bitstreamSize, (srcEndFlag == 1 ? -1 : srcFrameIdx), encodedInfo->encSrcIdx,
                 encodedInfo->releaseSrcFlag,
                 0,

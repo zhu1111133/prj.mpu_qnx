@@ -33,6 +33,7 @@ typedef struct {
 
 typedef struct {
 	Int32 instIdx;
+	ComponentImpl *component;
 	JpgEncHandle handle;
 	JpgEncConfig encConfig;
 	JpgEncOpenParam encOpenParam;
@@ -112,6 +113,7 @@ static JpgRet setCropInfo(JpgFrameBuffer *buf, JpgEncOpenParam *pParams)
 static Int32 getMapEncIdx(JpgEncEncoderContext *ctx, PortContainerYuv* in, Uint32 *idx)
 {
 	Int32 i = 0;
+	ComponentImpl *com = (ComponentImpl *)ctx->component;
 	/* check buffer in map array */
 	for (i = 0; i < MAXMAPENCNUM; i++) {
 		if ((ctx->mapEnc[i].addr[0].phys_addr == in->fb.bufY) &&
@@ -128,8 +130,8 @@ static Int32 getMapEncIdx(JpgEncEncoderContext *ctx, PortContainerYuv* in, Uint3
 			return 0;
 		}
 	}
-	VLOG(ERR, "%s%02d <%s:%d> Fail to get map idx!\n",
-		FILE_TAG, ctx->handle->instIndex, __FUNCTION__, __LINE__);
+	VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to get map idx!\n",
+		FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 	return -1;
 }
 
@@ -137,6 +139,7 @@ static Int32 getMapEncIdx(JpgEncEncoderContext *ctx, PortContainerYuv* in, Uint3
 static Int32 getMapEncIdx2(JpgEncEncoderContext *ctx, JPG_FRAME_BUF *pFrame, Uint32 *idx)
 {
 	Int32 i = 0;
+	ComponentImpl *com = (ComponentImpl *)ctx->component;
 	/* check buffer in map array */
 	for (i = 0; i < MAXMAPENCNUM; i++) {
 		if ((ctx->mapEnc[i].addr[0].phys_addr == pFrame->vbY.phys_addr) &&
@@ -153,8 +156,8 @@ static Int32 getMapEncIdx2(JpgEncEncoderContext *ctx, JPG_FRAME_BUF *pFrame, Uin
 			return 0;
 		}
 	}
-	VLOG(ERR, "%s%02d <%s:%d> Fail to get map idx!\n",
-		FILE_TAG, ctx->handle->instIndex, __FUNCTION__, __LINE__);
+	VLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to get map idx!\n",
+		FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 	return -1;
 }
 
@@ -162,7 +165,8 @@ static void unmapInPhysAddr(JpgEncEncoderContext *ctx, JpgMapEnc *mapCtx)
 {
 	Int32 plane;
 	hb_jpu_ion_phys_map_t *map = NULL;
-	Int32 instIdx = ctx->handle->instIndex;
+	Int32 instIdx = ctx->component->instIdx;
+	Int32 coreIdx = ctx->component->coreIdx;
 	if (mapCtx == NULL || mapCtx->hasMap == FALSE) {
 		return ;
 	}
@@ -172,9 +176,9 @@ static void unmapInPhysAddr(JpgEncEncoderContext *ctx, JpgMapEnc *mapCtx)
 		if (map->size == 0U) {
 			continue;
 		}
-		if ((int32_t)JPU_UnmapIONPhys(instIdx, map) < 0) {
-			JLOG(ERR, "%s%02d <%s:%d> Fail to unmap iova=0x%llx, size=%d.\n",
-				FILE_TAG, instIdx, __FUNCTION__, __LINE__, map->iova, map->size);
+		if ((int32_t)JPU_UnmapIONPhys((Uint32)coreIdx, instIdx, map) < 0) {
+			JLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to unmap iova=0x%llx, size=%d.\n",
+				FILE_TAG, coreIdx, instIdx, __FUNCTION__, __LINE__, map->iova, map->size);
 		}
 		osal_memset(map, 0, sizeof(*map));
 	}
@@ -185,7 +189,8 @@ static void unmapInPhysAddr(JpgEncEncoderContext *ctx, JpgMapEnc *mapCtx)
 static JpgRet mapInPhysAddr2(JpgEncEncoderContext *ctx, JPG_FRAME_BUF *pFrame) {
  	JpgRet ret;
  	hb_jpu_ion_phys_map_t map = {0, };
-	Int32 instIdx = ctx->handle->instIndex;
+	Int32 instIdx = ctx->component->instIdx;
+	Uint32 coreIdx = (Uint32)ctx->component->coreIdx;
 	Uint32 idx = 0;
 	Int32 rets;
 
@@ -200,10 +205,10 @@ static JpgRet mapInPhysAddr2(JpgEncEncoderContext *ctx, JPG_FRAME_BUF *pFrame) {
 		} else {
 			map.phys_addr = pFrame->vbY.phys_addr;
 			map.size = pFrame->vbY.size;
-			ret = JPU_MapIONPhys(instIdx, &map);
+			ret = JPU_MapIONPhys(coreIdx, instIdx, &map);
 			if (ret != JPG_RET_SUCCESS) {
-				JLOG(ERR, "%s%02d <%s:%d> Fail to map phys=0x%llx, size=%d.\n",
-					FILE_TAG, instIdx, __FUNCTION__, __LINE__, map.phys_addr, map.size);
+				JLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to map phys=0x%llx, size=%d.\n",
+					FILE_TAG, coreIdx, instIdx, __FUNCTION__, __LINE__, map.phys_addr, map.size);
 				return ret;
 			}
 			pFrame->vbY.iova = map.iova;
@@ -218,10 +223,10 @@ static JpgRet mapInPhysAddr2(JpgEncEncoderContext *ctx, JPG_FRAME_BUF *pFrame) {
 		} else {
 			map.phys_addr = pFrame->vbCb.phys_addr;
 			map.size = pFrame->vbCb.size;
-			ret = JPU_MapIONPhys(instIdx, &map);
+			ret = JPU_MapIONPhys(coreIdx, instIdx, &map);
 			if (ret != JPG_RET_SUCCESS) {
-				JLOG(ERR, "%s%02d <%s:%d> Fail to map phys=0x%llx, size=%d.\n",
-					FILE_TAG, instIdx, __FUNCTION__, __LINE__, map.phys_addr, map.size);
+				JLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to map phys=0x%llx, size=%d.\n",
+					FILE_TAG, coreIdx, instIdx, __FUNCTION__, __LINE__, map.phys_addr, map.size);
 				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 				goto err_map;
 			}
@@ -237,10 +242,10 @@ static JpgRet mapInPhysAddr2(JpgEncEncoderContext *ctx, JPG_FRAME_BUF *pFrame) {
 		} else {
 			map.phys_addr = pFrame->vbCr.phys_addr;
 			map.size = pFrame->vbCr.size;
-			ret = JPU_MapIONPhys(instIdx, &map);
+			ret = JPU_MapIONPhys(coreIdx, instIdx, &map);
 			if (ret != JPG_RET_SUCCESS) {
-				JLOG(ERR, "%s%02d <%s:%d> Fail to map phys=0x%llx, size=%d.\n",
-					FILE_TAG, instIdx, __FUNCTION__, __LINE__, map.phys_addr, map.size);
+				JLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to map phys=0x%llx, size=%d.\n",
+					FILE_TAG, coreIdx, instIdx, __FUNCTION__, __LINE__, map.phys_addr, map.size);
 				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 				goto err_map;
 			}
@@ -261,7 +266,8 @@ err_map:
 static JpgRet mapInPhysAddr(JpgEncEncoderContext *ctx, PortContainerYuv* in) {
  	JpgRet ret;
  	hb_jpu_ion_phys_map_t map = {0, };
-	Int32 instIdx = ctx->handle->instIndex;
+	Int32 instIdx = ctx->component->instIdx;
+	Uint32 coreIdx = (Uint32)ctx->component->coreIdx;
 	Uint32 idx = 0;
 	Int32 rets;
 	rets = getMapEncIdx(ctx, in, &idx);
@@ -275,10 +281,10 @@ static JpgRet mapInPhysAddr(JpgEncEncoderContext *ctx, PortContainerYuv* in) {
 		} else {
 			map.phys_addr = in->fb.bufY;
 			map.size = in->fb.bufYSize;
-			ret = JPU_MapIONPhys(instIdx, &map);
+			ret = JPU_MapIONPhys(coreIdx, instIdx, &map);
 			if (ret != JPG_RET_SUCCESS) {
-				JLOG(ERR, "%s%02d <%s:%d> Fail to map phys=0x%llx, size=%d.\n",
-					FILE_TAG, instIdx, __FUNCTION__, __LINE__, map.phys_addr, map.size);
+				JLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to map phys=0x%llx, size=%d.\n",
+					FILE_TAG, coreIdx, instIdx, __FUNCTION__, __LINE__, map.phys_addr, map.size);
 				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 				goto err_map;
 			}
@@ -293,10 +299,10 @@ static JpgRet mapInPhysAddr(JpgEncEncoderContext *ctx, PortContainerYuv* in) {
 		} else {
 			map.phys_addr = in->fb.bufCb;
 			map.size = in->fb.bufCbSize;
-			ret = JPU_MapIONPhys(instIdx, &map);
+			ret = JPU_MapIONPhys(coreIdx, instIdx, &map);
 			if (ret != JPG_RET_SUCCESS) {
-				JLOG(ERR, "%s%02d <%s:%d> Fail to map phys=0x%llx, size=%d.\n",
-					FILE_TAG, instIdx, __FUNCTION__, __LINE__, map.phys_addr, map.size);
+				JLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to map phys=0x%llx, size=%d.\n",
+					FILE_TAG, coreIdx, instIdx, __FUNCTION__, __LINE__, map.phys_addr, map.size);
 				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 				goto err_map;
 			}
@@ -312,10 +318,10 @@ static JpgRet mapInPhysAddr(JpgEncEncoderContext *ctx, PortContainerYuv* in) {
 		} else {
 			map.phys_addr = in->fb.bufCr;
 			map.size = in->fb.bufCrSize;
-			ret = JPU_MapIONPhys(instIdx, &map);
+			ret = JPU_MapIONPhys(coreIdx, instIdx, &map);
 			if (ret != JPG_RET_SUCCESS) {
-				JLOG(ERR, "%s%02d <%s:%d> Fail to map phys=0x%llx, size=%d.\n",
-					FILE_TAG, instIdx, __FUNCTION__, __LINE__, map.phys_addr, map.size);
+				JLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to map phys=0x%llx, size=%d.\n",
+					FILE_TAG, coreIdx, instIdx, __FUNCTION__, __LINE__, map.phys_addr, map.size);
 				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 				goto err_map;
 			}
@@ -340,9 +346,9 @@ err_map:
 	if (encParam->sourceFrame.bufYSize) {
 		map.size = encParam->sourceFrame.bufYSize;
 		map.iova = encParam->sourceFrame.bufY;
-		if ((int32_t)JPU_UnmapIONPhys(instIdx, &map) < 0) {
-			JLOG(ERR, "%s%02d <%s:%d> Fail to unmap iova=0x%llx, size=%d.\n",
-				FILE_TAG, instIdx, __FUNCTION__, __LINE__, map.iova, map.size);
+		if ((int32_t)JPU_UnmapIONPhys(coreIdx, instIdx, &map) < 0) {
+			JLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to unmap iova=0x%llx, size=%d.\n",
+				FILE_TAG, coreIdx, instIdx, __FUNCTION__, __LINE__, map.iova, map.size);
 		}
 		encParam->sourceFrame.bufYSize = 0;
 		in->fb.bufYIova = 0;
@@ -351,9 +357,9 @@ err_map:
 	if (encParam->sourceFrame.bufCbSize) {
 		map.size = encParam->sourceFrame.bufCbSize;
 		map.iova = encParam->sourceFrame.bufCb;
-		if ((int32_t)JPU_UnmapIONPhys(instIdx, &map) < 0) {
-			JLOG(ERR, "%s%02d <%s:%d> Fail to unmap iova=0x%llx, size=%d.\n",
-				FILE_TAG, instIdx, __FUNCTION__, __LINE__, map.iova, map.size);
+		if ((int32_t)JPU_UnmapIONPhys(coreIdx, instIdx, &map) < 0) {
+			JLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to unmap iova=0x%llx, size=%d.\n",
+				FILE_TAG, coreIdx, instIdx, __FUNCTION__, __LINE__, map.iova, map.size);
 		}
 		encParam->sourceFrame.bufCbSize = 0;
 		in->fb.bufCbIova = 0;
@@ -362,9 +368,9 @@ err_map:
 	if (encParam->sourceFrame.bufCrSize) {
 		map.size = encParam->sourceFrame.bufCrSize;
 		map.iova = encParam->sourceFrame.bufCr;
-		if ((int32_t)JPU_UnmapIONPhys(instIdx, &map) < 0) {
-			JLOG(ERR, "%s%02d <%s:%d> Fail to unmap iova=0x%llx, size=%d.\n",
-				FILE_TAG, instIdx, __FUNCTION__, __LINE__, map.iova, map.size);
+		if ((int32_t)JPU_UnmapIONPhys(coreIdx, coreIdxinstIdx, &map) < 0) {
+			JLOG(ERR, "%s[core%02d]%02d <%s:%d> Fail to unmap iova=0x%llx, size=%d.\n",
+				FILE_TAG, coreIdx, instIdx, __FUNCTION__, __LINE__, map.iova, map.size);
 		}
 		encParam->sourceFrame.bufCrSize = 0;
 		in->fb.bufCrIova = 0;
@@ -391,7 +397,7 @@ static void unmapInAllPhysAddr(JpgEncEncoderContext *ctx)
 	if (out->size) {
 		map.phys_addr = out->phys_addr;
 		map.size = out->size;
-		ret = JPU_MapIONPhys(instIdx, &map);
+		ret = JPU_MapIONPhys(coreIdx, instIdx, &map);
 		if (ret != JPG_RET_SUCCESS) {
 			return ret;
 		}
@@ -406,7 +412,7 @@ static void UnmapOutPhysAddr(Int32 instIdx, jpu_buffer_t *out) {
 		map.phys_addr = out->phys_addr;
 		map.iova = out->iova;
 		map.size = out->size;
-		JPU_UnmapIONPhys(instIdx, &map);
+		JPU_UnmapIONPhys(coreIdx, instIdx, &map);
 		out->iova = 0;
 	}
 }
@@ -431,7 +437,7 @@ static JpgRet convertYUYV422(ComponentImpl * com, PortContainerYuv *in)
 	}
 
 	if (ctx->yuvBuf.pFrameBuf == NULL || ctx->yuvBuf.pBackFrameBuf == NULL) {
-		JLOG(ERR, "%s%02d NULL pFrameBuf or pBackFrameBuf!\n", FILE_TAG, ctx->instIdx);
+		JLOG(ERR, "%s[core%02d]%02d NULL pFrameBuf or pBackFrameBuf!\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return JPG_RET_FAILURE;
 	}
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
@@ -439,8 +445,8 @@ static JpgRet convertYUYV422(ComponentImpl * com, PortContainerYuv *in)
 	pFrame = ctx->yuvBuf.pBackFrameBuf;
 
 	if ((in->srcFbIndex < 0) || (in->srcFbIndex >= (Int32)ctx->fbCount)) {
-		JLOG(ERR, "%s%02d Invalid source frame idx %d.\n",
-			FILE_TAG, ctx->instIdx, in->srcFbIndex);
+		JLOG(ERR, "%s[core%02d]%02d Invalid source frame idx %d.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, in->srcFbIndex);
 		return JPG_RET_FAILURE;
 	}
 	y_addr = ctx->yuvBuf.pFrameBuf[in->srcFbIndex].vbY.virt_addr;
@@ -528,9 +534,9 @@ static JpgRet convertYUYV422(ComponentImpl * com, PortContainerYuv *in)
 
 #ifdef USE_ION
 	// Flush the cache buffer
-	if (jdi_flush_dma_memory(ctx->yuvBuf.pBackVbBase, 0, ctx->yuvBuf.pBackVbBase->size) < 0) {
-		JLOG(ERR, "%s%02d Component %s fails to flush buffer(phy=0x%llx, size=%d).\n",
-			FILE_TAG, ctx->instIdx, com->name, ctx->yuvBuf.pBackVbBase->phys_addr,
+	if (jdi_flush_dma_memory(com->coreIdx, ctx->yuvBuf.pBackVbBase, 0, ctx->yuvBuf.pBackVbBase->size) < 0) {
+		JLOG(ERR, "%s[core%02d]%02d Component %s fails to flush buffer(phy=0x%llx, size=%d).\n",
+			FILE_TAG, com->coreIdx, com->instIdx, com->name, ctx->yuvBuf.pBackVbBase->phys_addr,
 			ctx->yuvBuf.pBackVbBase->size);
 		return JPG_RET_FAILURE;
 	}
@@ -538,8 +544,8 @@ static JpgRet convertYUYV422(ComponentImpl * com, PortContainerYuv *in)
 #if defined(J5) || defined(J6)
 	if (ctx->encConfig.externel_buffer != FALSE) {
 		if (mapInPhysAddr2(ctx, pFrame) != JPG_RET_SUCCESS) {
-			JLOG(WARN, "%s%02d <%s:%d> Fail to map phsical address 0x%llx.\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, pFrame->vbY.phys_addr);
+			JLOG(WARN, "%s[core%02d]%02d <%s:%d> Fail to map phsical address 0x%llx.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, pFrame->vbY.phys_addr);
 			return JPG_RET_FAILURE;
 		}
 	}
@@ -607,23 +613,24 @@ static JpgRet openJpgEncoder(ComponentImpl *com)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	JpgEncEncoderContext *ctx = (JpgEncEncoderContext *)com->context;
 	JpgRet ret;
+	Uint32 coreIdx = (Uint32)com->coreIdx;
 
 	calcSliceHeight(&ctx->encOpenParam, ctx->encConfig.sliceHeight);
 	ctx->stateDoing = TRUE;
 	ctx->encOpenParam.bitstreamBuffer = ctx->bsBuf.jpu_bs[0].phys_addr;
 	ctx->encOpenParam.bitstreamBufferSize = ctx->bsBuf.jpu_bs[0].size;
 
-	ret = JPU_EncOpen(&ctx->handle, &ctx->encOpenParam, com->instIdx);
+	ret = JPU_EncOpen(coreIdx, &ctx->handle, &ctx->encOpenParam, com->instIdx);
 	if (ret != JPG_RET_SUCCESS) {
-		JLOG(ERR, "%s%02d JPU_EncOpen failed! error code (0x%x)\n", FILE_TAG,
-				ctx->instIdx, ret);
+		JLOG(ERR, "%s[core%02d]%02d JPU_EncOpen failed! error code (0x%x)\n",
+				FILE_TAG, com->coreIdx, com->instIdx, ret);
 		return ret;
 	}
 
 	ctx->outputInfo.encodeState = ENCODE_STATE_NEW_FRAME;
-	JPU_EncGiveCommand(ctx->handle, SET_JPG_DEBUG_LOG, &ctx->encOpenParam.debug);
+	JPU_EncGiveCommand(coreIdx, ctx->handle, SET_JPG_DEBUG_LOG, &ctx->encOpenParam.debug);
 	if (com->debugLevel >= DEBUG_LEVEL5) {
-		JPU_EncGiveCommand(ctx->handle, ENABLE_JPG_LOGGING, NULL);
+		JPU_EncGiveCommand(coreIdx, ctx->handle, ENABLE_JPG_LOGGING, NULL);
 	}
 	ctx->stateDoing = FALSE;
 
@@ -634,6 +641,7 @@ static JpgRet releaseUserData(JpgEncEncoderContext * ctx,
 			mc_external_user_data_info_t * params) {
 	Uint32 i, num;
 	mc_external_user_data_info_t *info;
+	ComponentImpl *com = (ComponentImpl *)ctx->component;
 
 	num = (Uint32)(sizeof(ctx->userdataBuf)/sizeof(ctx->userdataBuf[0]));
 	info = ctx->encConfig.external_user_data;
@@ -648,7 +656,7 @@ static JpgRet releaseUserData(JpgEncEncoderContext * ctx,
 		}
 	}
 	if (i == num) {
-		JLOG(ERR, "%s%02d Fail to release user data!\n", FILE_TAG, ctx->instIdx);
+		JLOG(ERR, "%s[core%02d]%02d Fail to release user data!\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return JPG_RET_FAILURE;
 	}
 
@@ -672,7 +680,7 @@ static JpgRet changeEncDynamicParam(ComponentImpl *com, MCTaskContext *taskCtx)
 		qFactor = ctx->encConfig.encQualityPercentage;
 		restartInterval = ctx->encOpenParam.restartInterval;
 
-		if (ctx->encConfig.id == MEDIA_CODEC_ID_MJPEG) {
+		if (mc_video_get_jpeg_base_type(ctx->encConfig.id) == MEDIA_CODEC_ID_MJPEG) {
 			qFactor = ctx->encConfig.encQualityPercentage;
 			restartInterval = ctx->encConfig.mjpeg_params.restart_interval;
 			yTable = ctx->encConfig.mjpeg_params.luma_quant_table;
@@ -697,8 +705,8 @@ static JpgRet changeEncDynamicParam(ComponentImpl *com, MCTaskContext *taskCtx)
 				ctx->encConfig.jpeg_params.crop_rect.height;
 			// update crop
 			if(openJpgEncoder(com) != JPG_RET_SUCCESS) {
-				JLOG(ERR, "%s%02d Fail to reopen encoder.\n",
-					FILE_TAG, ctx->instIdx);
+				JLOG(ERR, "%s[core%02d]%02d Fail to reopen encoder.\n",
+					FILE_TAG, com->coreIdx, com->instIdx);
 				pthread_mutex_unlock(&taskCtx->dynamicParamsMutexLock);
 				return JPG_RET_FAILURE;
 			}
@@ -711,11 +719,11 @@ static JpgRet changeEncDynamicParam(ComponentImpl *com, MCTaskContext *taskCtx)
 			ctx->encConfig.encQualityPercentage = qFactor;
 		}
 		// update restart interval
-		ret = JPU_EncGiveCommand(ctx->handle, SET_JPG_RESTART_INTERVAL,
+		ret = JPU_EncGiveCommand((Uint32)com->coreIdx, ctx->handle, SET_JPG_RESTART_INTERVAL,
 				&restartInterval);
 		if (ret != JPG_RET_SUCCESS) {
-			JLOG(ERR, "%s%02d Fail to set restart interval.\n",
-				FILE_TAG, ctx->instIdx);
+			JLOG(ERR, "%s[core%02d]%02d Fail to set restart interval.\n",
+				FILE_TAG, com->coreIdx, com->instIdx);
 			pthread_mutex_unlock(&taskCtx->dynamicParamsMutexLock);
 			return JPG_RET_FAILURE;
 		}
@@ -739,11 +747,11 @@ static JpgRet changeEncDynamicParam(ComponentImpl *com, MCTaskContext *taskCtx)
 				ctx->encConfig.encQualityPercentage);
 		}
 		ctx->encConfig.paramChanged = FALSE;
-		JLOG(INFO, "%s%02d Parameter Changed.\n", FILE_TAG, ctx->instIdx);
-		JLOG(INFO, "%s%02d Qfactor: %d.\n", FILE_TAG, ctx->instIdx,
+		JLOG(INFO, "%s[core%02d]%02d Parameter Changed.\n", FILE_TAG, com->coreIdx, com->instIdx);
+		JLOG(INFO, "%s[core%02d]%02d Qfactor: %d.\n", FILE_TAG, com->coreIdx, com->instIdx,
 			ctx->encConfig.encQualityPercentage);
-		JLOG(INFO, "%s%02d Restart interval: %d.\n",
-			FILE_TAG, ctx->instIdx, restartInterval);
+		JLOG(INFO, "%s[core%02d]%02d Restart interval: %d.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, restartInterval);
 	}
 	pthread_mutex_unlock(&taskCtx->dynamicParamsMutexLock);
 
@@ -800,28 +808,28 @@ static JpgRet processPreEncoding(ComponentImpl *com, PortContainerYuv *in,
 				ctx->encHeaderParam.user_data_len = 0;
 			}
 			if (pJpgParamSet->pParaSet != NULL) {
-				ret = JPU_EncGiveCommand(ctx->handle, ENC_JPG_GET_HEADER, pJpgParamSet);
+				ret = JPU_EncGiveCommand((Uint32)com->coreIdx, ctx->handle, ENC_JPG_GET_HEADER, pJpgParamSet);
 				if (ret != JPG_RET_SUCCESS) {
-					JLOG(ERR, "%s%02d Fail to get jpeg stream header.\n",
-						FILE_TAG, ctx->instIdx);
+					JLOG(ERR, "%s[core%02d]%02d Fail to get jpeg stream header.\n",
+						FILE_TAG, com->coreIdx, com->instIdx);
 					return ret;
 				}
 				ctx->jpgHeaderSize = pJpgParamSet->size;
 #ifdef J5
 				/*if (MapOutPhysAddr(ctx->handle->instIndex, outBuf) ==
 					FALSE) {
-					JLOG(ERR, "%s%02d Fail to map output phsical address.\n",
-						FILE_TAG, ctx->instIdx);
+					JLOG(ERR, "%s[core%02d]%02d Fail to map output phsical address.\n",
+						FILE_TAG, com->coreIdx, com->instIdx);
 					return FALSE;
 				}*/
 #endif
 				stream_buf.phys_addr = outBuf->iova + (Uint64)pJpgParamSet->size;
 				stream_buf.size = (outBuf->size - (Uint32)pJpgParamSet->size);
-				ret = JPU_EncGiveCommand(ctx->handle, SET_JPG_ENC_STREAM_BUFFER,
+				ret = JPU_EncGiveCommand((Uint32)com->coreIdx, ctx->handle, SET_JPG_ENC_STREAM_BUFFER,
 						&stream_buf);
 				if (ret != JPG_RET_SUCCESS) {
-					JLOG(ERR, "%s%02d Fail to set jpeg stream buffer.\n",
-						FILE_TAG, ctx->instIdx);
+					JLOG(ERR, "%s[core%02d]%02d Fail to set jpeg stream buffer.\n",
+						FILE_TAG, com->coreIdx, com->instIdx);
 					return ret;
 				}
 			}
@@ -836,8 +844,8 @@ static JpgRet processPreEncoding(ComponentImpl *com, PortContainerYuv *in,
 	if (ctx->encConfig.enable_convert) {
 		ret = convertYUYV422(com, in);
 		if (ret != JPG_RET_SUCCESS && ret != JPG_RET_NOT_SUPPORT) {
-			JLOG(ERR, "%s%02d Fail to convert to yuyv422.\n",
-				FILE_TAG, ctx->instIdx);
+			JLOG(ERR, "%s[core%02d]%02d Fail to convert to yuyv422.\n",
+				FILE_TAG, com->coreIdx, com->instIdx);
 			return ret;
 		}
 	}
@@ -845,8 +853,8 @@ static JpgRet processPreEncoding(ComponentImpl *com, PortContainerYuv *in,
 #if defined(J5) || defined(J6)
 		if (ctx->encConfig.externel_buffer != FALSE) {
 			if (mapInPhysAddr(ctx, in) != JPG_RET_SUCCESS) {
-				JLOG(WARN, "%s%02d <%s:%d> Fail to map phsical address 0x%llx.\n",
-					FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, in->fb.bufY);
+				JLOG(WARN, "%s[core%02d]%02d <%s:%d> Fail to map phsical address 0x%llx.\n",
+					FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, in->fb.bufY);
 				return JPG_RET_FAILURE;
 			}
 		}
@@ -861,12 +869,12 @@ static JpgRet processPreEncoding(ComponentImpl *com, PortContainerYuv *in,
 		encParam->sourceFrame.strideC = (Uint32)in->fb.strideC;
 	}
 
-	if ((ctx->encConfig.id == MEDIA_CODEC_ID_JPEG) &&
+	if ((mc_video_get_jpeg_base_type(ctx->encConfig.id) == MEDIA_CODEC_ID_JPEG) &&
 		(ctx->encConfig.jpeg_params.crop_en != FALSE)) {
 		ret = setCropInfo(&encParam->sourceFrame, &ctx->encOpenParam);
 		if (ret != JPG_RET_SUCCESS) {
-			JLOG(ERR, "%s%02d Fail to set crop info.\n",
-				FILE_TAG, ctx->instIdx);
+			JLOG(ERR, "%s[core%02d]%02d Fail to set crop info.\n",
+				FILE_TAG, com->coreIdx, com->instIdx);
 			return ret;
 		}
 	}
@@ -894,7 +902,7 @@ static JpgRet processLastInputFrame(ComponentImpl *com, PortContainerYuv *in,
 	if ((in->srcFbIndex > 0) && (in->srcFbIndex < (int32_t)ctx->fbCount)) {
 		ctx->encodedSrcFrmIdxArr[in->srcFbIndex] = 1;
 	}
-	if (ctx->encConfig.id == MEDIA_CODEC_ID_MJPEG) {
+	if (mc_video_get_jpeg_base_type(ctx->encConfig.id) == MEDIA_CODEC_ID_MJPEG) {
 		out->pts = (ctx->encOpenParam.enablePTS == TRUE) ? ctx->curPTS : in->pts;
 		if (ctx->encOpenParam.enablePTS) {
 			ctx->curPTS += 90000UL/(ctx->fps != 0U ? (Uint64)ctx->fps : 30UL); /* 90KHz/fps */
@@ -909,15 +917,15 @@ static JpgRet processLastInputFrame(ComponentImpl *com, PortContainerYuv *in,
 	ctx->frameIndex++;
 	ctx->numEncoded++;
 	com->terminate = TRUE;
-	DisplayJpgEncodedInformation(ctx->handle, ctx->frameIndex, &out->jpgInfo,
+	DisplayJpgEncodedInformation((Uint32)com->coreIdx, ctx->handle, ctx->frameIndex, &out->jpgInfo,
 		ctx->jpgHeaderSize, ctx->last ? 1 : 0, in->srcFbIndex);
 	lsnpPicDone.jpgHandle = ctx->handle;
 	lsnpPicDone.jpgOutput = &out->jpgInfo;
 	ComponentNotifyListeners(com, COMPONENT_EVENT_ENC_GET_OUTPUT_INFO,
 		(void *)&lsnpPicDone);
 
-	JLOG(INFO, "%s%02d Component %s gets the last stream(size=%d).\n",
-		FILE_TAG, ctx->instIdx, com->name, out->size);
+	JLOG(INFO, "%s[core%02d]%02d Component %s gets the last stream(size=%d).\n",
+		FILE_TAG, com->coreIdx, com->instIdx, com->name, out->size);
 
 	return JPG_RET_SUCCESS;
 }
@@ -935,8 +943,8 @@ static JpgRet processEncodedFrame(ComponentImpl *com, PortContainerYuv *in,
 	if (in->last) {
 		out->size = 0;
 		com->terminate = TRUE;
-		JLOG(INFO, "%s%02d Component %s gets the last stream(size=%d).\n",
-			FILE_TAG, ctx->instIdx, com->name, out->size);
+		JLOG(INFO, "%s[core%02d]%02d Component %s gets the last stream(size=%d).\n",
+			FILE_TAG, com->coreIdx, com->instIdx, com->name, out->size);
 	} else {
 		out->size = ctx->jpgHeaderSize + ctx->outputInfo.bitstreamSize;
 	}
@@ -946,7 +954,7 @@ static JpgRet processEncodedFrame(ComponentImpl *com, PortContainerYuv *in,
 	if ((in->srcFbIndex >= 0) && (in->srcFbIndex < (int32_t)ctx->fbCount)) {
 		ctx->encodedSrcFrmIdxArr[in->srcFbIndex] = 1;
 	}
-	if (ctx->encConfig.id == MEDIA_CODEC_ID_MJPEG) {
+	if (mc_video_get_jpeg_base_type(ctx->encConfig.id) == MEDIA_CODEC_ID_MJPEG) {
 		out->pts = (ctx->encOpenParam.enablePTS == TRUE) ? ctx->curPTS : in->pts;
 		if (ctx->encOpenParam.enablePTS) {
 			ctx->curPTS += (uint64_t)90000 / (ctx->fps != 0U ?
@@ -986,7 +994,7 @@ static JpgRet processEncodedFrame(ComponentImpl *com, PortContainerYuv *in,
 		// out->info = ctx->outputInfo;
 	ctx->frameIndex++;
 	ctx->numEncoded++;
-	DisplayJpgEncodedInformation(ctx->handle, ctx->frameIndex, &out->jpgInfo,
+	DisplayJpgEncodedInformation((Uint32)com->coreIdx, ctx->handle, ctx->frameIndex, &out->jpgInfo,
 	ctx->jpgHeaderSize, ctx->last ? 1 : 0, in->srcFbIndex);
 	lsnpPicDone.jpgHandle = ctx->handle;
 	lsnpPicDone.jpgOutput = &out->jpgInfo;
@@ -1013,6 +1021,7 @@ static JpgRet encodeJpg(ComponentImpl *com, PortContainerYuv *in, PortContainerE
 	JpgEncEncoderContext *ctx = (JpgEncEncoderContext *)com->context;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	MCTaskContext *taskCtx = (MCTaskContext *) com->taskCtx;
+	Uint32 coreIdx = (Uint32)com->coreIdx;
 	JpgEncParam *encParam = &ctx->encParam;
 	JpgRet ret = JPG_RET_SUCCESS;
 	Uint64 currentTimeout;
@@ -1024,8 +1033,8 @@ static JpgRet encodeJpg(ComponentImpl *com, PortContainerYuv *in, PortContainerE
 	CNMComListenerEncReadyOneFrame lsnpReadyOneFrame = { 0, };
 
 	if (taskCtx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL taskCtx.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL taskCtx.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		com->terminate = TRUE;
 		return JPG_RET_INVALID_PARAM;
 	}
@@ -1046,7 +1055,7 @@ static JpgRet encodeJpg(ComponentImpl *com, PortContainerYuv *in, PortContainerE
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 		outBuf = (jpu_buffer_t *) Queue_Peek(ctx->encOutQ);
 	} else {
-		JLOG(ERR, "%s%02d No available output buffer.\n", FILE_TAG, ctx->instIdx);
+		JLOG(ERR, "%s[core%02d]%02d No available output buffer.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return JPG_RET_SUCCESS;
 	}
 
@@ -1065,16 +1074,16 @@ static JpgRet encodeJpg(ComponentImpl *com, PortContainerYuv *in, PortContainerE
 		ctx->stateDoing = TRUE;
 		ret = changeEncDynamicParam(com, taskCtx);
 		if (ret != JPG_RET_SUCCESS) {
-			JLOG(ERR, "%s%02d Fail to change dynamic parameters.\n",
-				FILE_TAG, ctx->instIdx);
+			JLOG(ERR, "%s[core%02d]%02d Fail to change dynamic parameters.\n",
+				FILE_TAG, com->coreIdx, com->instIdx);
 			ctx->stateDoing = FALSE;
 			return ret;
 		}
 
 		ret = processPreEncoding(com, in, out, outBuf);
 		if (ret != JPG_RET_SUCCESS) {
-			JLOG(ERR, "%s%02d Fail to process preencoding.\n",
-				FILE_TAG, ctx->instIdx);
+			JLOG(ERR, "%s[core%02d]%02d Fail to process preencoding.\n",
+				FILE_TAG, com->coreIdx, com->instIdx);
 			ctx->stateDoing = FALSE;
 			return ret;
 		}
@@ -1082,12 +1091,12 @@ static JpgRet encodeJpg(ComponentImpl *com, PortContainerYuv *in, PortContainerE
 		// for slice instance mode and search for the key word sliceInstMode
 		if ((ctx->encOpenParam.sliceInstMode == TRUE) &&
 			(ctx->outputInfo.encodeState != ENCODE_STATE_SLICE_DONE)) {
-			JpgEnterLock();
+			JpgEnterLock(coreIdx);
 		}
-		ret = JPU_EncStartOneFrame(ctx->handle, encParam);
+		ret = JPU_EncStartOneFrame(coreIdx, ctx->handle, encParam);
 		if (ret != JPG_RET_SUCCESS) {
-			JLOG(ERR, "%s%02d JPU_EncStartOneFrame failed(ret=%d).\n",
-				FILE_TAG, ctx->instIdx, ret);
+			JLOG(ERR, "%s[core%02d]%02d JPU_EncStartOneFrame failed(ret=%d).\n",
+				FILE_TAG, com->coreIdx, com->instIdx, ret);
 			ctx->stateDoing = FALSE;
 			return ret;
 		}
@@ -1098,12 +1107,12 @@ static JpgRet encodeJpg(ComponentImpl *com, PortContainerYuv *in, PortContainerE
 	}
 
 	/* wait jpu interrupt */
-	int_reason = JPU_WaitInterrupt(ctx->handle, JPU_INTERRUPT_TIMEOUT_MS);
+	int_reason = JPU_WaitInterrupt(coreIdx, ctx->handle, JPU_INTERRUPT_TIMEOUT_MS);
 	if (int_reason == -1) {
 		currentTimeout = osal_gettime();
 		if ((currentTimeout - ctx->startTimeout) > JPU_ENC_TIMEOUT) {
-			JLOG(ERR, "%s%02d <%s:%d> StartTimeout(%lld) currentTime(%lld) diff(%lld)\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, ctx->startTimeout,
+			JLOG(ERR, "%s[core%02d]%02d <%s:%d> StartTimeout(%lld) currentTime(%lld) diff(%lld)\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, ctx->startTimeout,
 				currentTimeout, (currentTimeout - ctx->startTimeout));
 			ret = JPG_RET_FAILURE;
 		}
@@ -1113,7 +1122,7 @@ static JpgRet encodeJpg(ComponentImpl *com, PortContainerYuv *in, PortContainerE
 			ctx->startTimeout = 0ULL;
 		}
 		if (ret != JPG_RET_SUCCESS) {
-			JPU_EncGetOutputInfo(ctx->handle, &ctx->outputInfo);
+			JPU_EncGetOutputInfo(coreIdx, ctx->handle, &ctx->outputInfo);
 			ctx->stateDoing = FALSE;
 		}
 
@@ -1123,8 +1132,8 @@ static JpgRet encodeJpg(ComponentImpl *com, PortContainerYuv *in, PortContainerE
 	ctx->startTimeout = 0ULL;
 
 	if (int_reason == -2) {
-		JLOG(WARN, "%s%02d Interrupt occured. "
-				"but this interrupt is not for my instance\n", FILE_TAG, ctx->instIdx);
+		JLOG(WARN, "%s[core%02d]%02d Interrupt occured. "
+				"but this interrupt is not for my instance\n", FILE_TAG, com->coreIdx, com->instIdx);
 		in->reuse = TRUE;
 		out->reuse = TRUE;
 		// just wait next interrupt
@@ -1135,32 +1144,32 @@ static JpgRet encodeJpg(ComponentImpl *com, PortContainerYuv *in, PortContainerE
 		PhysicalAddress paBsBufWrPtr;
 		PhysicalAddress paBsBufRdPtr;
 		int size = 0;
-		JLOG(INFO, "%s%02d INT_JPU_BIT_BUF_FULL interrupt issued INSTANCE %d.\n",
-			FILE_TAG, ctx->instIdx, instIdx);
-		JLOG(ERR, "%s%02d Bitstream buffer is too small.\n", FILE_TAG, ctx->instIdx);
-		//JPU_ClrStatus(ctx->handle, (1 << INT_JPU_BIT_BUF_FULL));
+		JLOG(INFO, "%s[core%02d]%02d INT_JPU_BIT_BUF_FULL interrupt issued INSTANCE %d.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, instIdx);
+		JLOG(ERR, "%s[core%02d]%02d Bitstream buffer is too small.\n", FILE_TAG, com->coreIdx, com->instIdx);
+		//JPU_ClrStatus(com->coreIdx, ctx->handle, (1 << INT_JPU_BIT_BUF_FULL));
 
 		in->reuse = TRUE;
 		out->reuse = TRUE;
 		ctx->errCode = JPG_RET_BIT_FULL;
 
-		ret = JPU_EncGetBitstreamBuffer(ctx->handle, &paBsBufRdPtr, &paBsBufWrPtr, &size);
+		ret = JPU_EncGetBitstreamBuffer(coreIdx, ctx->handle, &paBsBufRdPtr, &paBsBufWrPtr, &size);
 		if (JPG_RET_SUCCESS != ret) {
-			JLOG(ERR, "%s%02d <%s:%d> JPU_EncGetBitstreamBuffer failed Error code is 0x%x \n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, ret);
+			JLOG(ERR, "%s[core%02d]%02d <%s:%d> JPU_EncGetBitstreamBuffer failed Error code is 0x%x \n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, ret);
 			return ret;
 		}
-		ret = JPU_EncUpdateBitstreamBuffer(ctx->handle, 0);
+		ret = JPU_EncUpdateBitstreamBuffer(coreIdx, ctx->handle, 0);
 		if (JPG_RET_SUCCESS != ret) {
-			JLOG(ERR, "%s%02d <%s:%d> JPU_EncUpdateBitstreamBuffer failed Error code is 0x%x.\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, ret);
+			JLOG(ERR, "%s[core%02d]%02d <%s:%d> JPU_EncUpdateBitstreamBuffer failed Error code is 0x%x.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, ret);
 			return ret;
 		}
 
-		ret = JPU_EncGetOutputInfo(ctx->handle, &ctx->outputInfo);
+		ret = JPU_EncGetOutputInfo(coreIdx, ctx->handle, &ctx->outputInfo);
 		if (ret != JPG_RET_SUCCESS) {
-			JLOG(ERR, "%s%02d <%s:%d> JPU_EncGetOuputInfo failed(ret=%d).\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, ret);
+			JLOG(ERR, "%s[core%02d]%02d <%s:%d> JPU_EncGetOuputInfo failed(ret=%d).\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, ret);
 		}
 		ctx->stateDoing = FALSE;
 
@@ -1173,10 +1182,10 @@ static JpgRet encodeJpg(ComponentImpl *com, PortContainerYuv *in, PortContainerE
 			(void *)&lsnpHandlingInt);
 
 		/* get output info */
-		ret = JPU_EncGetOutputInfo(ctx->handle, &ctx->outputInfo);
+		ret = JPU_EncGetOutputInfo(coreIdx, ctx->handle, &ctx->outputInfo);
 		if (ret != JPG_RET_SUCCESS) {
-			JLOG(ERR, "%s%02d <%s:%d> JPU_EncGetOuputInfo failed(ret=%d).\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, ret);
+			JLOG(ERR, "%s[core%02d]%02d <%s:%d> JPU_EncGetOuputInfo failed(ret=%d).\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, ret);
 			return ret;
 		}
 // #if defined(J5) || defined(J6)
@@ -1189,14 +1198,14 @@ static JpgRet encodeJpg(ComponentImpl *com, PortContainerYuv *in, PortContainerE
 		processEncodedFrame(com, in, out, outBuf);
 		ctx->stateDoing = FALSE;
 	} else {
-		JLOG(ERR, "%s%02d Unknown interrupt = %d.\n", FILE_TAG, ctx->instIdx, int_reason);
+		JLOG(ERR, "%s[core%02d]%02d Unknown interrupt = %d.\n", FILE_TAG, com->coreIdx, com->instIdx, int_reason);
 		in->reuse = TRUE;
 		out->reuse = TRUE;
 		// reset stateDoing and leave the lock to encode again
-		ret = JPU_EncGetOutputInfo(ctx->handle, &ctx->outputInfo);
+		ret = JPU_EncGetOutputInfo(coreIdx, ctx->handle, &ctx->outputInfo);
 		if (ret != JPG_RET_SUCCESS) {
-			JLOG(ERR, "%s%02d <%s:%d> JPU_EncGetOuputInfo failed(ret=%d).\n",
-				FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__, ret);
+			JLOG(ERR, "%s[core%02d]%02d <%s:%d> JPU_EncGetOuputInfo failed(ret=%d).\n",
+				FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, ret);
 			return ret;
 		}
 		ctx->stateDoing = FALSE;
@@ -1210,15 +1219,17 @@ static JpgRet setUserData(JpgEncEncoderContext * ctx,
 			mc_external_user_data_info_t * params) {
 	Uint32 i, num;
 	mc_external_user_data_info_t *info, insert;
+	ComponentImpl *com;
 
 	if (ctx == NULL || params == NULL) {
 		JLOG(ERR, "%s Fail to set user data!\n", FILE_TAG);
 		return JPG_RET_INVALID_PARAM;
 	}
 
+	com = (ComponentImpl *)ctx->component;
 	if (Queue_IsFull(ctx->userDataQ)) {
-		JLOG(ERR, "%s%02d User data buffer is full(%d)!\n",
-			FILE_TAG, ctx->instIdx, Queue_Get_Cnt(ctx->userDataQ));
+		JLOG(ERR, "%s[core%02d]%02d User data buffer is full(%d)!\n",
+			FILE_TAG, com->coreIdx, com->instIdx, Queue_Get_Cnt(ctx->userDataQ));
 		return JPG_RET_INVALID_PARAM;
 	}
 
@@ -1241,7 +1252,7 @@ static JpgRet setUserData(JpgEncEncoderContext * ctx,
 		 }
 	}
 	if (i == num) {
-		JLOG(ERR, "%s%02d User data cache(%d) is full!\n", FILE_TAG, ctx->instIdx, num);
+		JLOG(ERR, "%s[core%02d]%02d User data cache(%d) is full!\n", FILE_TAG, com->coreIdx, com->instIdx, num);
 		return JPG_RET_FAILURE;
 	}
 
@@ -1254,42 +1265,44 @@ static Component JpgEncCreateEncoder(ComponentImpl * com,
 {
 	JpgEncEncoderContext *ctx;
 	JpgRet ret;
-	Uint32 i, num;
+	Uint32 i, num, coreIdx;
+	coreIdx = (Uint32)com->coreIdx;
 
 	if (componentParam == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL componentParam.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL componentParam.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return NULL;
 	}
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	ctx = (JpgEncEncoderContext *)osal_malloc(sizeof(JpgEncEncoderContext));
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d Fail to allocate JpgEncEncoderContext.\n", FILE_TAG, com->instIdx);
+		JLOG(ERR, "%s[core%02d]%02d Fail to allocate JpgEncEncoderContext.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		return NULL;
 	}
 	osal_memset((void *)ctx, 0, sizeof(JpgEncEncoderContext));
 
-	ret = JPU_Init();
+	ret = JPU_Init(coreIdx);
 	if ((ret != JPG_RET_SUCCESS) && (ret != JPG_RET_CALLED_BEFORE)) {
-		JLOG(ERR, "%s%02d JPU_Init failed(ret=0x%x)!\n", FILE_TAG, com->instIdx, ret);
+		JLOG(ERR, "%s[core%02d]%02d JPU_Init failed(ret=0x%x)!\n", FILE_TAG, com->coreIdx, com->instIdx, ret);
 		osal_free(ctx);
 		return NULL;
 	}
 
-	JPU_GetVersionInfo(&ctx->productInfo.apiVersion,
+	JPU_GetVersionInfo(coreIdx,
+				&ctx->productInfo.apiVersion,
 				&ctx->productInfo.hwRevision,
 				&ctx->productInfo.hwProductId);
 
-	JLOG(INFO, "%s%02d JPU Version api_version(0x%x), "
-			"hw_revision(0x%x), hw_product_id(0x%x)\n", FILE_TAG, ctx->instIdx,
+	JLOG(INFO, "%s[core%02d]%02d JPU Version api_version(0x%x), "
+			"hw_revision(0x%x), hw_product_id(0x%x)\n", FILE_TAG, com->coreIdx, com->instIdx,
 			ctx->productInfo.apiVersion, ctx->productInfo.hwRevision,
 			ctx->productInfo.hwProductId);
 
 	if (ctx->productInfo.hwProductId != (uint32_t)PRODUCT_ID_CODAJ12) {
-		JLOG(ERR, "%s%02d Error JPU hw_product_id(0x%x), expect(0x%x).\n",
-			FILE_TAG, ctx->instIdx, ctx->productInfo.hwProductId, PRODUCT_ID_CODAJ12);
-		JPU_DeInit();
+		JLOG(ERR, "%s[core%02d]%02d Error JPU hw_product_id(0x%x), expect(0x%x).\n",
+			FILE_TAG, com->coreIdx, com->instIdx, ctx->productInfo.hwProductId, PRODUCT_ID_CODAJ12);
+		JPU_DeInit(coreIdx);
 		osal_free(ctx);
 		return NULL;
 	}
@@ -1297,16 +1310,17 @@ static Component JpgEncCreateEncoder(ComponentImpl * com,
 	ctx->encConfig = componentParam->jpgEncConfig;
 	ctx->encOpenParam = componentParam->jpgEncOpenParam;
 	ctx->fbCount = ctx->encOpenParam.sourceBufCount;
-	ctx->fps = (ctx->encConfig.id == MEDIA_CODEC_ID_MJPEG) ?
+	ctx->fps = (mc_video_get_jpeg_base_type(ctx->encConfig.id) == MEDIA_CODEC_ID_MJPEG) ?
 		ctx->encConfig.rc_params.mjpeg_fixqp_params.frame_rate : 0U;
 	ctx->instIdx = com->instIdx;
+	ctx->component = com;
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	ctx->encodedSrcFrmIdxArr = osal_malloc(ctx->fbCount * sizeof(Int32));
 	if (ctx->encodedSrcFrmIdxArr == NULL) {
-		JLOG(ERR, "%s%02d Fail to allocate encoded src idx addr.\n",
-			FILE_TAG, ctx->instIdx);
-		JPU_DeInit();
+		JLOG(ERR, "%s[core%02d]%02d Fail to allocate encoded src idx addr.\n",
+			FILE_TAG, com->coreIdx, com->instIdx);
+		JPU_DeInit(coreIdx);
 		osal_free(ctx);
 		return NULL;
 	}
@@ -1317,20 +1331,20 @@ static Component JpgEncCreateEncoder(ComponentImpl * com,
 	num = (Uint32)(sizeof(ctx->userdataBuf)/sizeof(ctx->userdataBuf[0]));
 	ctx->userDataQ = Queue_Create_With_Lock(num, (uint32_t)sizeof(mc_external_user_data_info_t));
 	if (ctx->userDataQ == NULL) {
-		JLOG(ERR, "%s%02d Fail to allocate userdata queue.\n", FILE_TAG, ctx->instIdx);
+		JLOG(ERR, "%s[core%02d]%02d Fail to allocate userdata queue.\n", FILE_TAG, com->coreIdx, com->instIdx);
 		osal_free(ctx->encodedSrcFrmIdxArr);
-		JPU_DeInit();
+		JPU_DeInit(coreIdx);
 		osal_free(ctx);
 		return NULL;
 	}
 	for (i = 0; i < num; i++) {
 		ctx->userdataBuf[i] = osal_malloc(USER_DATA_BUF_SIZE);
 		if (ctx->userdataBuf[i] == NULL) {
-			JLOG(ERR, "%s%02d Fail to allocate userdata buffer.\n",
-				FILE_TAG, ctx->instIdx);
+			JLOG(ERR, "%s[core%02d]%02d Fail to allocate userdata buffer.\n",
+				FILE_TAG, com->coreIdx, com->instIdx);
 			Queue_Destroy(ctx->userDataQ);
 			osal_free(ctx->encodedSrcFrmIdxArr);
-			JPU_DeInit();
+			JPU_DeInit(coreIdx);
 			osal_free(ctx);
 			return NULL;
 		}
@@ -1348,7 +1362,7 @@ static Component JpgEncCreateEncoder(ComponentImpl * com,
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	com->debugLevel = componentParam->jpgEncOpenParam.debug;
 
-	JLOG(TRACE, "%s%02d Success to create %s.\n", FILE_TAG, ctx->instIdx, com->name);
+	JLOG(TRACE, "%s[core%02d]%02d Success to create %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 
 	return (Component)com;
 }
@@ -1367,20 +1381,20 @@ static CNMComponentParamRet JpgEncGetParamEncoder(ComponentImpl * from,
 	Uint32 i, num;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
 	if (taskCtx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL taskCtx.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL taskCtx.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
 	if (data == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
@@ -1432,7 +1446,7 @@ static CNMComponentParamRet JpgEncGetParamEncoder(ComponentImpl * from,
 		pthread_mutex_unlock(&taskCtx->dynamicParamsMutexLock);
 		break;
 	default:
-		JLOG(INFO, "%s%02d CommandType not support:%d\n", FILE_TAG, ctx->instIdx, commandType);
+		JLOG(INFO, "%s[core%02d]%02d CommandType not support:%d\n", FILE_TAG, com->coreIdx, com->instIdx, commandType);
 		ret = CNM_COMPONENT_PARAM_NOT_FOUND;
 		break;
 	}
@@ -1451,20 +1465,20 @@ static CNMComponentParamRet JpgEncSetParamEncoder(ComponentImpl * from,
 	BOOL result = TRUE;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return CNM_COMPONENT_PARAM_NOT_READY;
 	}
 
 	if (taskCtx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL taskCtx.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL taskCtx.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return CNM_COMPONENT_PARAM_NOT_READY;
 	}
 
 	if (data == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL data.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL data.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return CNM_COMPONENT_PARAM_FAILURE;
 	}
 
@@ -1518,7 +1532,7 @@ static CNMComponentParamRet JpgEncSetParamEncoder(ComponentImpl * from,
 			*(Int32 *) data;
 		break;
 	default:
-		JLOG(INFO, "%s%02d CommandType not support:%d\n", FILE_TAG, ctx->instIdx, commandType);
+		JLOG(INFO, "%s[core%02d]%02d CommandType not support:%d\n", FILE_TAG, com->coreIdx, com->instIdx, commandType);
 		result = FALSE;
 		break;
 	}
@@ -1547,14 +1561,14 @@ static BOOL JpgEncPrepareEncoder(ComponentImpl * com, BOOL * done)
 	Uint32 i;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (done == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL done.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL done.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -1573,8 +1587,8 @@ static BOOL JpgEncPrepareEncoder(ComponentImpl * com, BOOL * done)
 
 	ctx->encOutQ = Queue_Create(ctx->bsBuf.num, (uint32_t)sizeof(jpu_buffer_t));
 	if (ctx->encOutQ == NULL) {
-		JLOG(ERR, "%s%02d Fail to allocate enc output queue.\n",
-			FILE_TAG, ctx->instIdx);
+		JLOG(ERR, "%s[core%02d]%02d Fail to allocate enc output queue.\n",
+			FILE_TAG, com->coreIdx, com->instIdx);
 		return FALSE;
 	}
 
@@ -1584,7 +1598,7 @@ static BOOL JpgEncPrepareEncoder(ComponentImpl * com, BOOL * done)
 
 	*done = TRUE;
 
-	JLOG(TRACE, "%s%02d Success to prepare %s.\n", FILE_TAG, ctx->instIdx, com->name);
+	JLOG(TRACE, "%s[core%02d]%02d Success to prepare %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 
 	return TRUE;
 }
@@ -1608,8 +1622,8 @@ static BOOL JpgEncExecuteEncoder(ComponentImpl * com, PortContainer * in,
 	CNMComListenerEncCompleteSeq lsnpCompleteSeq = { 0 };
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
@@ -1618,9 +1632,9 @@ static BOOL JpgEncExecuteEncoder(ComponentImpl * com, PortContainer * in,
 		jpg_ret = openJpgEncoder(com);
 		if (ctx->stateDoing == FALSE) {
 			ctx->state = JPG_ENC_ENCODER_STATE_ENCODING;
-			JLOG(INFO, "%s%02d Component %s enters into JPG_ENC_ENCODER_STATE_ENCODING.\n",
-				FILE_TAG, ctx->instIdx, com->name);
-			DisplayJpgEncodedInformation(ctx->handle, 0, NULL, 0, 0, 0);
+			JLOG(INFO, "%s[core%02d]%02d Component %s enters into JPG_ENC_ENCODER_STATE_ENCODING.\n",
+				FILE_TAG, com->coreIdx, com->instIdx, com->name);
+			DisplayJpgEncodedInformation((Uint32)com->coreIdx, ctx->handle, 0, NULL, 0, 0, 0);
 			lsnpCompleteSeq.jpgHandle = ctx->handle;
 			ComponentNotifyListeners(com, COMPONENT_EVENT_ENC_COMPLETE_SEQ,
 				(void *)&lsnpCompleteSeq);
@@ -1656,20 +1670,21 @@ static BOOL JpgEncDestroyEncoder(ComponentImpl * com)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	JpgEncEncoderContext *ctx = (JpgEncEncoderContext *)com->context;
-	Uint32 i, ret, num = 0;
+	Uint32 i, ret, num = 0, coreIdx;
+	coreIdx = (Uint32)com->coreIdx;
 
 	if (ctx != NULL) {
 		if (ctx->handle != NULL) {
 			if ((ctx->stateDoing == TRUE) && (ctx->state == JPG_ENC_ENCODER_STATE_ENCODING)) {
-				JPU_EncGetOutputInfo(ctx->handle, &ctx->outputInfo);
+				JPU_EncGetOutputInfo(coreIdx, ctx->handle, &ctx->outputInfo);
 			}
-			ret = (uint32_t)JPU_EncClose(ctx->handle);
+			ret = (uint32_t)JPU_EncClose(coreIdx, ctx->handle);
 			if (ret == (uint32_t)JPG_RET_FRAME_NOT_COMPLETE) {
-				ret = (uint32_t)JPU_EncClose(ctx->handle);
+				ret = (uint32_t)JPU_EncClose(coreIdx, ctx->handle);
 			}
 			if (ret != 0U) {
-				JLOG(ERR, "%s%02d JPU_EncClose failed(ret=%d).\n",
-					FILE_TAG, ctx->instIdx, ret);
+				JLOG(ERR, "%s[core%02d]%02d JPU_EncClose failed(ret=%d).\n",
+					FILE_TAG, com->coreIdx, com->instIdx, ret);
 			}
 		}
 
@@ -1693,8 +1708,8 @@ static BOOL JpgEncDestroyEncoder(ComponentImpl * com)
 		}
 		ComponentNotifyListeners(com, COMPONENT_EVENT_ENC_CLOSE, NULL);
 
-		JPU_DeInit();
-		JLOG(TRACE, "%s%02d Success to Destroy %s.\n", FILE_TAG, ctx->instIdx, com->name);
+		JPU_DeInit(coreIdx);
+		JLOG(TRACE, "%s[core%02d]%02d Success to Destroy %s.\n", FILE_TAG, com->coreIdx, com->instIdx, com->name);
 #if defined(J5) || defined(J6)
 		unmapInAllPhysAddr(ctx);
 #endif
@@ -1714,14 +1729,14 @@ static Uint32 JpgEncGetPortContainerSizeEncoder(struct ComponentImpl *com,
 	PortContainerES *outPort = (PortContainerES *) data;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return 0;
 	}
 
 	if (data == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL inPort.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL inPort.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return 0;
 	}
 
@@ -1740,14 +1755,15 @@ static BOOL JpgEncSignalWaitQueueEncoder(ComponentImpl *com,
 	JpgRet ret;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
-	ret = JPU_SignalPollFd(instIdx, reason);
+	ret = JPU_SignalPollFd((Uint32)com->coreIdx, instIdx, reason);
 	if (ret != JPG_RET_SUCCESS) {
-		JLOG(ERR, "%s%02d %s failed(ret=%d).\n", FILE_TAG, ctx->instIdx, __FUNCTION__, ret);
+		JLOG(ERR, "%s[core%02d]%02d %s failed(ret=%d).\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, ret);
 		return FALSE;
 	}
 
@@ -1769,14 +1785,14 @@ static BOOL JpgEncSetComStatusEncoder(ComponentImpl *com, PortContainer *data,
 	uint32_t tmp = 0;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (status == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL status.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL status.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
@@ -1805,9 +1821,9 @@ static BOOL JpgEncSetComStatusEncoder(ComponentImpl *com, PortContainer *data,
 		info->frame_cycle = sinkData->jpgInfo.frameCycle;
 	}
 
-	ret = JPU_SetMCStatus(instIdx, &mc_status);
+	ret = JPU_SetMCStatus((Uint32)com->coreIdx, instIdx, &mc_status);
 	if (ret != JPG_RET_SUCCESS) {
-		JLOG(ERR, "%s%02d %s failed(ret=%d).\n", FILE_TAG, ctx->instIdx, __FUNCTION__, ret);
+		JLOG(ERR, "%s[core%02d]%02d %s failed(ret=%d).\n", FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, ret);
 		return FALSE;
 	}
 
@@ -1839,20 +1855,20 @@ static BOOL JpgEncGetPollIntFdEncoder(ComponentImpl *com, Int32 *fd) {
 	JpgRet ret;
 
 	if (ctx == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 
 	if (fd == NULL) {
-		JLOG(ERR, "%s%02d <%s:%d> Invalid NULL fd ptr.\n",
-			FILE_TAG, ctx->instIdx, __FUNCTION__, __LINE__);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Invalid NULL fd ptr.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__);
 		return FALSE;
 	}
 
-	ret = JPU_OpenPollFd(com->instIdx, (int32_t)JPU_INST_INTERRUPT, fd);
+	ret = JPU_OpenPollFd((Uint32)com->coreIdx, com->instIdx, (int32_t)JPU_INST_INTERRUPT, fd);
 	if (ret != JPG_RET_SUCCESS) {
-		JLOG(ERR, "%s%02d %s failed(ret=%d).\n", FILE_TAG, ctx->instIdx, __FUNCTION__, ret);
+		JLOG(ERR, "%s[core%02d]%02d %s failed(ret=%d).\n", FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, ret);
 		return FALSE;
 	}
 
@@ -1866,8 +1882,8 @@ static BOOL JpgEncIsExecutableEncoder(struct ComponentImpl *com, PortContainer *
 	JpgEncEncoderContext *ctx = (JpgEncEncoderContext *)com->context;
 
 	if ((ctx == NULL) || (stateDoing == NULL)) {
-		JLOG(ERR, "%s%02d <%s:%d> Component %s context isn't ready.\n",
-			FILE_TAG, com->instIdx, __FUNCTION__, __LINE__, com->name);
+		JLOG(ERR, "%s[core%02d]%02d <%s:%d> Component %s context isn't ready.\n",
+			FILE_TAG, com->coreIdx, com->instIdx, __FUNCTION__, __LINE__, com->name);
 		return FALSE;
 	}
 

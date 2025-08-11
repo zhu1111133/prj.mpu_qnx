@@ -77,7 +77,10 @@ typedef struct sysfs sysfs_t;
 typedef struct sysfs_node {
 	const char *name;
 	int32_t isdir;
+	ino_t i_node;
+	struct sysfs_node *parent;
 	osal_list_head_t list;
+	osal_list_head_t child_head;
 	union {
 		const struct sysfs_node *child;
 		struct sysfs_func {
@@ -88,7 +91,7 @@ typedef struct sysfs_node {
 } sysfs_node_t;
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define SYSFS_DIR_START(d) \
-	static const struct sysfs_node _sysfs_node_dir_##d[] = {
+	static struct sysfs_node _sysfs_node_dir_##d[] = {
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define SYSFS_DIR_ADD_FILE(f, sh, st)	{ \
 		.name = #f, \
@@ -100,6 +103,7 @@ typedef struct sysfs_node {
 		.name = #d, \
 		.isdir = 1, \
 		.child = _sysfs_node_dir_##d, \
+		.child_head = {&.child_head, &.child_head}, \
 	}
 #define SYSFS_DIR_END() { \
 		.name = NULL, \
@@ -137,6 +141,7 @@ struct sysfs_open_node {
 	const void *node;
 	char *buf;
 	size_t data_size;
+	int readdir_idx;
 };
 
 

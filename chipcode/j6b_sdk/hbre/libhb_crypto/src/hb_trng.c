@@ -116,6 +116,7 @@ int hb_get_hwrng(void *buf, size_t len)
 	}
 
 err1:
+    //coverity[misra_c_2012_rule_9_1_violation:SUPPRESS], ## violation reason SYSSW_V_9.1_01
 	trng_terminate_tee_session(&ctx);
 
 	return (int)res;

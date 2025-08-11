@@ -51,6 +51,43 @@ static inline void osal_time_get(osal_time_t *t)
 }
 
 /**
+ * @brief get time delta between te and ts
+ *
+ * @param[out] te: osal_time_t instance to store end time
+ *
+ * @param[out] ts: osal_time_t instance to store start time
+ *
+ * @return time delta between te and ts
+ */
+static inline osal_time_t osal_time_sub(osal_time_t *te, osal_time_t *ts)
+{
+	osal_time_t delta;
+
+	delta.tv_sec = te->tv_sec - ts->tv_sec;
+	if (te->tv_nsec < ts->tv_nsec) {
+		te->tv_nsec += NS_PER_SEC;
+		delta.tv_sec--;
+	}
+	delta.tv_nsec = te->tv_nsec - ts->tv_nsec;
+	return delta;
+}
+
+/**
+ * @brief get time delta between te and ts by usecond
+ *
+ * @param[out] te: osal_time_t instance to store end time
+ *
+ * @param[out] ts: osal_time_t instance to store start time
+ *
+ * @return time delta between te and ts by usecond
+ */
+static inline uint64_t osal_time_sub_us(osal_time_t *te, osal_time_t *ts)
+{
+	osal_time_t delta = osal_time_sub(te, ts);
+	return (((uint64_t)delta.tv_sec) * 1000000UL + delta.tv_nsec/1000UL);
+}
+
+/**
  * @NO{S21E13C14U}
  * @ASIL{B}
  * @brief get time of day in nano seconds
@@ -235,7 +272,9 @@ static inline int32_t osal_timer_stop(osal_timer_t *timer)
 	if (timer == NULL)
 		return -EINVAL;
 
-	return	hrtimer_cancel(&timer->hrt);
+	(void)hrtimer_cancel(&timer->hrt);
+
+	return 0;
 }
 
 static inline int32_t osal_timer_active(osal_timer_t *timer)

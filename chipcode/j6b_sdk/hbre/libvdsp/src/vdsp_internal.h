@@ -8,6 +8,7 @@
 
 #include <stdint.h>
 #include <pthread.h>
+#include <logging.h>
 #include "utils/rb_tree.h"
 
 #ifdef __cplusplus
@@ -46,13 +47,13 @@ typedef struct vdsp_mgr_ctx_t {
 #else
 #define VDSP_FMT(fmt) "%s-%d: "fmt
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define VDSP_ALOGE(fmt, ...)  ALOGE(VDSP_FMT(fmt), __FUNCTION__, __LINE__, ##__VA_ARGS__)
+#define VDSP_ALOGE(fmt, ...)  pr_err(VDSP_FMT(fmt), __FUNCTION__, __LINE__, ##__VA_ARGS__)
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define VDSP_ALOGI(fmt, ...)  ALOGI(VDSP_FMT(fmt), __FUNCTION__, __LINE__, ##__VA_ARGS__)
+#define VDSP_ALOGI(fmt, ...)  pr_info(VDSP_FMT(fmt), __FUNCTION__, __LINE__, ##__VA_ARGS__)
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define VDSP_ALOGW(fmt, ...)  ALOGW(VDSP_FMT(fmt), __FUNCTION__, __LINE__, ##__VA_ARGS__)
+#define VDSP_ALOGW(fmt, ...)  pr_warn(VDSP_FMT(fmt), __FUNCTION__, __LINE__, ##__VA_ARGS__)
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define VDSP_ALOGD(fmt, ...)  ALOGD(VDSP_FMT(fmt), __FUNCTION__, __LINE__, ##__VA_ARGS__)
+#define VDSP_ALOGD(fmt, ...)  pr_debug(VDSP_FMT(fmt), __FUNCTION__, __LINE__, ##__VA_ARGS__)
 #endif
 
 #ifdef __cplusplus

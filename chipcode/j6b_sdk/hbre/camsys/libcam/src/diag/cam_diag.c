@@ -30,7 +30,6 @@
 #include <fcntl.h>
 #include <netinet/in.h>
 
-
 #if 0
 #include "inc/vin_log.h"
 #include "inc/cam_common.h"
@@ -44,7 +43,6 @@
 #include "diag/report/report.h"
 #include "diag/mon/gpio.h"
 #include "diag/mon/reg.h"
-
 
 static cam_diag_mgr_t *g_cam_diag_mgr = NULL;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9.01
@@ -938,6 +936,7 @@ static int32_t diag_mask_disabled(diag_node_info_t *diag_node)
 }
 
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t invalid_diag_node(diag_node_info_t *diag_node)
 {
 	int32_t invalid = 1, gpio_index = 0;
@@ -957,6 +956,12 @@ static int32_t invalid_diag_node(diag_node_info_t *diag_node)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3.01
 	case CAM_SNR:
 		if (DIAG_SUBTYPE(diag_node->diag_id) < (uint32_t)SNR_SUBTYPE_MAX) {
+			invalid = 0;
+		}
+		break;
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3.01
+	case CAM_SER:
+		if (DIAG_SUBTYPE(diag_node->diag_id) < (uint32_t)SER_SUBTYPE_MAX) {
 			invalid = 0;
 		}
 		break;
@@ -1297,6 +1302,7 @@ int32_t cam_diag_node_register(diag_node_info_t *diag_node)
 		vin_err("not support diag_type %d\n", diag_node->diag_type);
 		return ret;
 	}
+
 	cam_diag_add_node(diag_mon, diag_node);
 	cam_diag_link_dummy_add(diag_node);
 	return RET_OK;
@@ -1339,8 +1345,8 @@ static int32_t diag_subnode_unregister(diag_node_info_t *sub_list)
 	diag_node_info_t *dnode = sub_list;
 	diag_node_info_t *tmpnode = NULL;
 	while (dnode != NULL) {
-	    vin_dbg("bus %d dev 0x%x addr 0x%x\n",dnode->diag_info.t.reg.reg_bus,
-	                            dnode->diag_info.t.reg.reg_dev, dnode->diag_info.t.reg.reg_addr);
+	    vin_dbg("bus %d dev 0x%x addr 0x%x, reg_mask 0x%x\n",dnode->diag_info.t.reg.reg_bus,
+			dnode->diag_info.t.reg.reg_dev, dnode->diag_info.t.reg.reg_addr, dnode->diag_info.t.reg.reg_mask);
 	    tmpnode = dnode->node_next;
 	    ret = cam_diag_put_nodes(dnode);
 	    if (ret < 0) {
@@ -1467,7 +1473,7 @@ int32_t cam_diag_desnode_unregister_with_busnum(int32_t deserial_index, uint32_t
 					mon_reg->index, dnode->diag_info.t.reg.reg_bus,
 					dnode->diag_info.t.reg.reg_dev,
 					dnode->diag_info.t.reg.reg_addr);
-				diag_subnode_unregister(dnode->diag_sub_list);
+				ret = diag_subnode_unregister(dnode->diag_sub_list);
 				if (ret < 0) {
 					vin_err("diag_subnode_unregister fail\n");
 					pthread_mutex_unlock(&dlist_nodes->list_lock);
@@ -1518,7 +1524,8 @@ int32_t cam_diag_camnode_unregister_with_busnum(int32_t cam_index, int32_t deser
 		list_for_each_safe(node, node_n, &dlist_nodes->dlist) {
 			dnode = (diag_node_info_t *) node;
 			if (((dnode->diag_id >> _DIAG_DEVINDEX_SHIFT) & 0xfu) == ((uint32_t)cam_index + 1u)
-				&& ((dnode->diag_id >> _DIAG_DEVTYPE_SHIFT) & 0xfu) == (uint32_t)CAM_SNR){
+				&& (((dnode->diag_id >> _DIAG_DEVTYPE_SHIFT) & 0xfu) == (uint32_t)CAM_SNR
+				|| ((dnode->diag_id >> _DIAG_DEVTYPE_SHIFT) & 0xfu) == (uint32_t)CAM_SER)){
 				vin_dbg("index %d pin %d\n", mon_gpio->index, dnode->diag_info.t.gpio.gpio_index);
 				ret = diag_subnode_unregister(dnode->diag_sub_list);
 				if (ret < 0) {
@@ -1556,7 +1563,8 @@ int32_t cam_diag_camnode_unregister_with_busnum(int32_t cam_index, int32_t deser
 		list_for_each_safe(node, node_n, &dlist_nodes->dlist) {
 			dnode = (diag_node_info_t *) node;
 			if (((dnode->diag_id >> _DIAG_DEVINDEX_SHIFT) & 0xfu) == ((uint32_t)cam_index + 1u)
-				&& ((dnode->diag_id >> _DIAG_DEVTYPE_SHIFT) & 0xfu) == (uint32_t)CAM_SNR){
+				&& (((dnode->diag_id >> _DIAG_DEVTYPE_SHIFT) & 0xfu) == (uint32_t)CAM_SNR
+				|| ((dnode->diag_id >> _DIAG_DEVTYPE_SHIFT) & 0xfu) == (uint32_t)CAM_SER)){
 				vin_dbg("index %d pin %d\n", mon_egpio->index, dnode->diag_info.t.gpio.gpio_index);
 				ret = diag_subnode_unregister(dnode->diag_sub_list);
 				if (ret < 0) {
@@ -1606,12 +1614,13 @@ int32_t cam_diag_camnode_unregister_with_busnum(int32_t cam_index, int32_t deser
 		list_for_each_safe(node, node_n, &dlist_nodes->dlist) {
 			dnode = (diag_node_info_t *) node;
 			if (((dnode->diag_id >> _DIAG_DEVINDEX_SHIFT) & 0xfu) == ((uint32_t)cam_index + 1u)
-				&& ((dnode->diag_id >> _DIAG_DEVTYPE_SHIFT) & 0xfu) == (uint32_t)CAM_SNR){
+				&& (((dnode->diag_id >> _DIAG_DEVTYPE_SHIFT) & 0xfu) == (uint32_t)CAM_SNR
+				|| ((dnode->diag_id >> _DIAG_DEVTYPE_SHIFT) & 0xfu) == (uint32_t)CAM_SER)){
 				vin_dbg("index %d bus %d dev 0x%x addr 0x%x\n",
 					mon_reg->index, dnode->diag_info.t.reg.reg_bus,
 					dnode->diag_info.t.reg.reg_dev,
 					dnode->diag_info.t.reg.reg_addr);
-				diag_subnode_unregister(dnode->diag_sub_list);
+				ret = diag_subnode_unregister(dnode->diag_sub_list);
 				if (ret < 0) {
 					vin_err("diag_subnode_unregister fail\n");
 					pthread_mutex_unlock(&dlist_nodes->list_lock);
@@ -1763,7 +1772,7 @@ int32_t cam_diag_txsnode_unregister_with_busnum(int32_t txs_index, uint32_t bus_
 					mon_reg->index, dnode->diag_info.t.reg.reg_bus,
 					dnode->diag_info.t.reg.reg_dev,
 					dnode->diag_info.t.reg.reg_addr);
-				diag_subnode_unregister(dnode->diag_sub_list);
+				ret = diag_subnode_unregister(dnode->diag_sub_list);
 				if (ret < 0) {
 					vin_err("diag_subnode_unregister fail\n");
 					pthread_mutex_unlock(&dlist_nodes->list_lock);

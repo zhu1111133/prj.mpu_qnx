@@ -14,12 +14,11 @@
 #ifndef IPCF_HAL_LOG_H
 #define IPCF_HAL_LOG_H
 
-#ifdef IPC_QNX
+#ifdef __QNX__
 #include <stdio.h>
 #else
 #include <linux/types.h>
 #endif
-#include <log.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -27,6 +26,7 @@
 #include <sys/time.h>
 #include <libgen.h>
 #include <pthread.h>
+#include <log.h>
 
 #ifdef LOG_TAG
 #undef LOG_TAG
@@ -36,7 +36,11 @@
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define STRINGIZE_NO_EXPANSION(x) #x
 #define STRINGIZE(x) STRINGIZE_NO_EXPANSION(x)
+#ifdef __QNX__
 #define FILENAME ({const char *p = strrchr(__FILE__, '/'); p ? p+1 : __FILE__;})
+#else
+#define FILENAME __FILE__
+#endif
 #define HERE "%s" ":" STRINGIZE(__LINE__)
 #define L_INFO "[INFO][" HERE "] "/**< information*/
 #define L_WARNING "[WARNING][" HERE "] "/**< warning*/

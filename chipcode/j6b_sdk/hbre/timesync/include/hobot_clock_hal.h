@@ -48,9 +48,12 @@ extern "C" {
 
 #define CLOCKFD 3
 #define FD_TO_CLOCKID(fd)   ((clockid_t) (((~fd) << 3) | CLOCKFD))
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 #define CLOCKID_TO_FD(clock)	(~((clock) >> 3))
 
+#ifdef __QNX__
 #undef  NS_PER_SEC
+#endif
 #define NS_PER_SEC 1000000000L
 #define US_PER_SEC 1000000L
 
@@ -115,6 +118,12 @@ enum timesynClockID {
     CLOCK_SYS_ID,
     CLOCK_PHC0_ID,
     CLOCK_PHC1_ID,
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+    CLOCK_PHC2_ID,
+    CLOCK_PHC3_ID,
+    CLOCK_PHC4_ID,
+    CLOCK_PHC5_ID,
+#endif
     CLOCK_PCIE0_ID,
     CLOCK_PCIE1_ID,
     CLOCK_EXRTC_32000_ID,
@@ -130,7 +139,9 @@ enum timesyncSnapshotSource {
     SNAPSHOT_SOURCE_RTC,
     SNAPSHOT_SOURCE_GPS_PPS,
     SNAPSHOT_SOURCE_LIDAR,
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
     SNAPSHOT_SOURCE_AP,
+#endif
     SNAPSHOT_SOURCE_MCU_ETH,
     SNAPSHOT_SOURCE_RESERVED,
 };

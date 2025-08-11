@@ -29,6 +29,7 @@
 #define OV_HTS_DCG           (0x380C)
 #define OV_HTS_S             (0x384C)
 #define OV_HTS_VS            (0x388C)
+#define OV_VS_EXPO_FINE      (0x35C6)
 #define OV_X_OUTPUT          (0x3808)
 #define OV_Y_OUTPUT          (0x380A)
 #define OV_AWB_HCG_B         (0x5280)
@@ -62,6 +63,8 @@
 #define OV_VFIFO_FCNT0       (0x4623)
 #define OV_AVER_TEMPER       (0x4D2A)
 #define OV_SCCB_CRC          (0x3180)
+
+#define OV_AWB_COPY_MODE     (0x500d)
 
 #define OV_TC_R_INIT_MAIN	(0x3826)
 #define OV_SYNC_ROW_CNT_ADJ	(0x3882)

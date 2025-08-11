@@ -3,7 +3,7 @@ QCONFIG=qconfig.mk
 endif
 include $(QCONFIG)
 
-include $(MKFILES_ROOT)/qtargets.mk
+include $(MKFILES_ROOT)/qmacros.mk
 
 LIBS+=drvr of miscfs qh slog2
 NAME=bl31_log

@@ -52,26 +52,6 @@ typedef u64 __be64;
 #define is_power_of_2(x)	((x) != 0 && (((x) & ((x) - 1)) == 0))
 
 // #define IS_ALIGNED(x, a)		(((x) & ((typeof(x))(a) - 1)) == 0)
-#ifndef WARN_ON
-#define WARN_ON(condition) ({					\
-	int __ret_warn_on = !!(condition);			\
-	if (__ret_warn_on)				\
-		printf("assertion failed at %s:%d\n",	\
-				__FILE__, __LINE__);		\
-	__ret_warn_on; \
-})
-#endif
-
-#define BUG_ON(condition) ({					\
-	int __ret_bug_on = !!(condition);			\
-	if (__ret_bug_on)				\
-		printf("BUG:assertion failed at %s:%d\n",	\
-				__FILE__, __LINE__);		\
-	__ret_bug_on; \
-})
-
-#define BUG() printf("BUG:assertion failed at %s:%d\n",	__FILE__, __LINE__);
-#define WARN_ONCE(a, b) WARN_ON(a)
 
 #define GENMASK_INPUT_CHECK(h, l) 0
 #define __GENMASK(h, l) \

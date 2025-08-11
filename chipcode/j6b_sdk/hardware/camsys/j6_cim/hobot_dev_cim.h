@@ -7,8 +7,27 @@
 #ifndef HOBOT_DEV_CIM_H
 #define HOBOT_DEV_CIM_H
 
+#ifdef HOBOT_MCU_CAMSYS
+#include "camsys_common.h"
+#else
+#ifdef __linux__
+#include <uapi/linux/types.h>
+#include <linux/sched.h>
+#include <uapi/linux/sched/types.h>
+#include <linux/kthread.h>
+#include <linux/cdev.h>
+#include <linux/wait.h>
+#include <linux/delay.h>
+#include <linux/device.h>
+#include <linux/platform_device.h>
+#include <linux/interrupt.h>
+#include <linux/module.h>
+#include <linux/slab.h>
+#include <linux/io.h>
+#include <linux/poll.h>
 // #include <linux/hobot_diag.h>
-
+#endif /* __linux__ */
+#endif
 #include "hbn_vin_cfg.h"
 #include "hobot_dev_vin_node.h"
 #include "vio_config.h"
@@ -17,17 +36,24 @@
 //#include "acamera_aframe.h"
 
 #include "hobot_vpf_manager.h"
-#include "cim_isp_param.h"
-#include "hobot_dev_cim_os.h"
 #include "osal.h"
 
-// #define CIM_DEBUG
+#define CIM_PREINT_EN 0
 
 #ifdef IP_NAME
 #undef IP_NAME
 #define IP_NAME "CIM"
 #endif
 
+#ifdef __linux__
+#ifndef HOBOT_MCU_CAMSYS
+#ifdef CONFIG_HOBOT_GLOBAL_TIME
+#ifdef CONFIG_HOBOT_CIM_PHC
+#define CIM_TIME_SYNC
+#endif  // CONFIG_HOBOT_CIM_PHC
+#endif  // CONFIG_HOBOT_GLOBAL_TIME
+#endif  // HOBOT_MCU_CAMSYS
+#endif
 /**
  * @def CIM_IPI_MAX_NUM
  * ipi max number
@@ -48,14 +74,29 @@
 #define FIFO_R_CHN_MAX	2u
 #define FIFO_DMA_NUM	2u
 
+#define SIGIB_CIM0_IPI_MAX_NUM	2u
+#define SIGIB_CIM0_FIFO_DMA_NUM	1u
+
 #define W_CHNS_EACH_IPI	3u
 
 #define MAIN_WR_CH	0u
 #define ROI_WR_CH	1u
 #define EMB_WR_CH	2u
-#define DDRIN_WR_CH	4u
+#define DDRIN_WR_CH	3u
 
+#define MNR_TIMEOUT_PER_FRAME	1536u  /* 1536 * 1.67 * 0x10000 ns ~= 168ms */
+#define MNR_TIMEOUT_FIRST_FRAME	10240u
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+#define MNR_TIMEOUT_NS(m)      (((m) * 1666u / 1000u * 0x10000u))
 #define IPI_SUPPORT_DDRIN	3u
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+#define IPI_SUPPORT_DDRIN	2u
+#define MNR_TIMEOUT_NS(m)      (((m) * 1486u / 1000u * 0x10000u))
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define IPI_SUPPORT_DDRIN	0xffu
+#define MNR_TIMEOUT_NS(m)      (((m) * 1486u / 1000u * 0x10000u))
+#endif
 
 #define FIFO_DMA0_REG_OFFSET	0x1000u
 #define FIFO_DMA1_REG_OFFSET	0x2000u
@@ -87,6 +128,11 @@
 #define CIM_RAWDS_WEIGHT_1		0x4444u
 
 #define RTC_CLK_CYCLE  		30518u  /* 1 / 32768Hz */
+
+#define XGMAC_CLK_CYCLE  	16384u
+#define XGMAC_INDEX_BEGIN	3u
+#define XGMAC_INDEX_END		5u
+
 #define CIM_THREAD_PRIORITY	30u
 #define CIM_SEM_TIMEOUT		1000u
 
@@ -102,10 +148,6 @@
 #define MAX_BUF_NUM_IN_PROCESS	2u
 
 #define MAX_SHIFT_BITS		24u
-
-#define MNR_TIMEOUT_PER_FRAME	1536u  /* 1536 * 1.67 * 0x10000 ns ~= 168ms */
-#define MNR_TIMEOUT_FIRST_FRAME	10240u
-#define MNR_TIMEOUT_NS(m)	(((m) * 1666u / 1000u * 0x10000u))
 
 #define CIM_PERIODIC_CHECK_INTERVAL	(100u * 1000u * 1000u)  /* 100ms */
 #define CIM_SYNC_THRESHOLD		(10u * 1000u * 1000u)   /* 10ms */
@@ -128,6 +170,7 @@ struct cim_statistics {
 };
 
 struct cim_capacity {
+	u32 max_frequency;
 	u32 max_width[CIM_IPI_MAX_NUM];
 	u32 rdma_support[CIM_IPI_MAX_NUM];
 	u32 rgbir_support[CIM_IPI_MAX_NUM];
@@ -137,8 +180,42 @@ struct cim_capacity {
 };
 
 struct j6_cim_dev {
-	struct vio_stl stl;
-	struct hobot_cim_dev_os osdev;
+#ifdef HOBOT_MCU_CAMSYS
+#else
+	/**
+	 * @var j6_cim_dev:s*pdev
+	 * pointers to platform device drivers.
+	 * range:N/A; default: N/A
+	 */
+	struct platform_device *pdev;
+#if defined __linux__
+	/**
+	 * @var j6_cim_dev:*class
+	 * device classes.
+	 * range:N/A; default: N/A
+	 */
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],  ## violation reason SYSSW_V_5.7_01
+	struct class *class;
+	/**
+	 * @var j6_cim_dev:cdev
+	 * char device.
+	 * range:N/A; default: N/A
+	 */
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],  ## violation reason SYSSW_V_5.7_01
+	struct cdev cdev;
+	/**
+	 * @var j6_cim_dev:devno
+	 * devno.
+	 * range:N/A; default: N/A
+	 */
+	dev_t devno;
+	/**
+	  * @var j6_cim_dev::*base_reg
+	  * ynr register base address.
+	  * range:N/A; default: N/A
+	  */
+#endif  /* __linux__ */
+#endif
 	void __iomem *base_reg;
 	u32 stl_drop_flag;
 	/**
@@ -209,7 +286,7 @@ struct j6_cim_dev {
 	 * point to the vin_node's vnode
 	 * range:N/A; default: N/A
 	 */
-	struct vio_node *vnode[VIO_MAX_STREAM];
+	struct vio_node *vnode[VIN_CTX_MAXIMUM];
 	/**
 	 * @var j6_cim_dev:stat
 	 * record cim statistics
@@ -221,6 +298,8 @@ struct j6_cim_dev {
 	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 	struct vio_callback_ops *isp_cops;
 	u32 global_time_type;
+	u32 phc_index;
+	struct vio_stl stl;
 	osal_thread_t thread;
 	int32_t thread_run;
 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],  ## violation reason SYSSW_V_5.7_01
@@ -228,11 +307,21 @@ struct j6_cim_dev {
 	struct cim_capacity cim_cap;
 	osal_complete_t stop_complete[CIM_IPI_MAX_NUM];
 	u8 frame_done_checker[CIM_IPI_MAX_NUM];
+	u64 hw_timestamps[CIM_IPI_MAX_NUM];
+	u32 hw_frame_id[CIM_IPI_MAX_NUM];
+	struct frame_id_desc last_sw_frameid[CIM_IPI_MAX_NUM];
+	osal_spinlock_t ipi_slock[CIM_IPI_MAX_NUM];
+	u32 process_limit[CIM_IPI_MAX_NUM];
+	u64 timestamps_checker[CIM_IPI_MAX_NUM];
+	u32 slave_flow_id;
+	u32 master_flow_id;
 };
 struct j6_cim_dev *cim_get_dev(u32 hw_id);
+u32 cim_get_clk_freq(void);
+u32 cim_get_phase_th(void);
 s32 cim_set_clk_enable(struct j6_cim_dev *cim, u32 enable);
 void cim_set_dev(struct j6_cim_dev *cim_dev, u32 hw_id);
 s32 j6_cim_device_node_init(void);
 irqreturn_t cim_isr(int irq, void *data);
-
+extern struct attribute_group cim_attr_group;
 #endif/*HOBOT_DEV_CIM_H*/

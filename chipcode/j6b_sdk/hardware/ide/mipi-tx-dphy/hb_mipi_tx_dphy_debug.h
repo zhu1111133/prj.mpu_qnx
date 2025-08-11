@@ -5,7 +5,9 @@
  ***/
 #ifndef HB_MIPI_TX_DPHY_DEBUG_H
 #define HB_MIPI_TX_DPHY_DEBUG_H
-
+#ifdef __linux__
+#include <linux/types.h>
+#endif
 #include "hb_mipi_common.h"
 
 struct hobot_mipi_tx_wrap_phy_params_s {

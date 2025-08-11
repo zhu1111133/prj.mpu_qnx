@@ -12,6 +12,8 @@
  * @NO{S09E06C01U}
  * @ASIL{B}
  */
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9.01
+static hbn_vnode_handle_t g_vnode_fd[HB_VIO_PIPELINE_MAX][HB_MODULE_MAX] = { 0 };
 
 /**
  * @NO{S09E06C01}
@@ -32,7 +34,6 @@
  * @callergraph
  * @design
  */
-
 int32_t hb_vpm_init(const char *cfg_file)
 {
 	int32_t ret;
@@ -1032,16 +1033,12 @@ int32_t hb_vpm_set_gdc_cfg(uint32_t pipeline_id, const uint32_t *cfg_buf, uint64
 int32_t hb_vpm_set_gdc_cfg_opt(uint32_t pipeline_id, uint32_t gdc_id, const uint32_t *cfg_buf, uint64_t cfg_size)
 {
 	hb_vio_pipeline_t *pipe_handle;
+	uint32_t hw_id;
 
 	if (pipeline_id >= HB_VIO_PIPELINE_MAX) {
 		/*! <explain> Wrong pipe id was set*/
 		vio_err("Pipe:%u Wrong pipe id was set. Max allow %d", pipeline_id, HB_VIO_PIPELINE_MAX_ID);
 		return -HB_VIO_PIPELINE_ID_INVALID;
-	}
-
-	if (gdc_id > GDC_MAX_HW_ID) {
-		vio_err("Pipe:%u invalid gdc hw id %d was set. Max allow %d", pipeline_id, gdc_id, GDC_MAX_HW_ID);
-		return -HB_VIO_GDC_INVALID_HW_ID;
 	}
 
 	if (g_pipeline[pipeline_id] == NULL) {
@@ -1062,8 +1059,19 @@ int32_t hb_vpm_set_gdc_cfg_opt(uint32_t pipeline_id, uint32_t gdc_id, const uint
 		return -HB_VIO_INVALID_OPERATION;
 	}
 
+	if (pipe_handle->gdc_entity == NULL) {
+		vio_err("gdc handle was invaild\n");
+		return -HB_VIO_GDC_NULL_POINTER;
+	}
+	hw_id = pipe_handle->gdc_entity->cfg.hw_id;
+	if (gdc_id != hw_id || gdc_id > GDC_MAX_HW_ID) {
+		vio_err("Pipe:%u invalid gdc id %d was set.cfg %d, Max allow %d", pipeline_id, gdc_id, hw_id, GDC_MAX_HW_ID);
+		return -HB_VIO_GDC_INVALID_HW_ID;
+	}
+
 	return vio_pipeline_set_gdc_cfgbin(pipe_handle, (const char *)cfg_buf, cfg_size);
 }
+
 
 /**
  * @NO{S09E06C01}
@@ -1185,6 +1193,7 @@ int32_t hb_vpm_run_gdc_opt(uint32_t pipeline_id, uint32_t gdc_id, const hb_vio_b
 			   hb_vio_buffer_t *dst_img_info, int32_t rotate)
 {
 	int32_t ret;
+	uint32_t hw_id;
 	hb_vio_pipeline_t *pipe_handle;
 #ifdef HB_VPM_MEASURE_TIME
 	struct timeval time_start;
@@ -1196,11 +1205,6 @@ int32_t hb_vpm_run_gdc_opt(uint32_t pipeline_id, uint32_t gdc_id, const hb_vio_b
 		/*! <explain> Wrong pipe id was set*/
 		vio_err("Pipe:%u Wrong pipe id was set. Max allow %d", pipeline_id, HB_VIO_PIPELINE_MAX_ID);
 		return -HB_VIO_PIPELINE_ID_INVALID;
-	}
-
-	if (gdc_id > GDC_MAX_HW_ID) {
-		vio_err("Pipe:%u invalid gdc hw id %d was set. Max allow %d", pipeline_id, gdc_id, GDC_MAX_HW_ID);
-		return -HB_VIO_GDC_INVALID_HW_ID;
 	}
 
 	if ((src_img_info == NULL) || (dst_img_info == NULL)) {
@@ -1225,6 +1229,15 @@ int32_t hb_vpm_run_gdc_opt(uint32_t pipeline_id, uint32_t gdc_id, const hb_vio_b
 	pipe_handle = g_pipeline[pipeline_id];
 
 	if (pipe_handle != NULL) {
+		if (pipe_handle->gdc_entity == NULL) {
+			vio_err("gdc handle was invaild\n");
+			return -HB_VIO_GDC_NULL_POINTER;
+		}
+		hw_id = pipe_handle->gdc_entity->cfg.hw_id;
+		if (gdc_id != hw_id || gdc_id > GDC_MAX_HW_ID) {
+			vio_err("Pipe:%u invalid gdc id %d was set.cfg %d, Max allow %d", pipeline_id, gdc_id, hw_id, GDC_MAX_HW_ID);
+			return -HB_VIO_GDC_INVALID_HW_ID;
+		}
 		if ((pipe_handle->pipe_state >= PIPELINE_STATE_DEINIT) ||
 		    (pipe_handle->pipe_state < PIPELINE_STATE_START) ||
 		    (pipe_handle->pipe_state == PIPELINE_STATE_STOP)) {
@@ -1282,6 +1295,7 @@ int32_t hb_vpm_run_gdc_adv(uint32_t pipeline_id, uint32_t gdc_id, const gdc_conf
 			   const hb_vio_buffer_t *src_img_info, hb_vio_buffer_t *dst_img_info, int32_t rotate)
 {
 	int32_t ret;
+	uint32_t hw_id;
 	hb_vio_pipeline_t *pipe_handle;
 #ifdef HB_VPM_MEASURE_TIME
 	struct timeval time_start;
@@ -1293,11 +1307,6 @@ int32_t hb_vpm_run_gdc_adv(uint32_t pipeline_id, uint32_t gdc_id, const gdc_conf
 		/*! <explain> Wrong pipe id was set*/
 		vio_err("Pipe:%u Wrong pipe id was set. Max allow %d", pipeline_id, HB_VIO_PIPELINE_MAX_ID);
 		return -HB_VIO_PIPELINE_ID_INVALID;
-	}
-
-	if (gdc_id > GDC_MAX_HW_ID) {
-		vio_err("Pipe:%u invalid gdc hw id %d was set. Max allow %d", pipeline_id, gdc_id, GDC_MAX_HW_ID);
-		return -HB_VIO_GDC_INVALID_HW_ID;
 	}
 
 	if ((src_img_info == NULL) || (dst_img_info == NULL) || (gdc_cfg == NULL)) {
@@ -1325,6 +1334,15 @@ int32_t hb_vpm_run_gdc_adv(uint32_t pipeline_id, uint32_t gdc_id, const gdc_conf
 	pipe_handle = g_pipeline[pipeline_id];
 
 	if (pipe_handle != NULL) {
+		if (pipe_handle->gdc_entity == NULL) {
+			vio_err("gdc handle was invaild\n");
+			return -HB_VIO_GDC_NULL_POINTER;
+		}
+		hw_id = pipe_handle->gdc_entity->cfg.hw_id;
+		if (gdc_id != hw_id || gdc_id > GDC_MAX_HW_ID) {
+			vio_err("Pipe:%u invalid gdc id %d was set.cfg %d, Max allow %d", pipeline_id, gdc_id, hw_id, GDC_MAX_HW_ID);
+			return -HB_VIO_GDC_INVALID_HW_ID;
+		}
 		if ((pipe_handle->pipe_state >= PIPELINE_STATE_DEINIT) ||
 		    (pipe_handle->pipe_state < PIPELINE_STATE_START) ||
 		    (pipe_handle->pipe_state == PIPELINE_STATE_STOP)) {
@@ -1382,6 +1400,7 @@ int32_t hb_vpm_run_gdc_adv_user(uint32_t pipeline_id, uint32_t gdc_id, const gdc
 				const hb_vio_buffer_t *src_img_info, hb_vio_buffer_t *dst_img_info, int32_t rotate)
 {
 	int32_t ret;
+	uint32_t hw_id;
 	hb_vio_pipeline_t *pipe_handle;
 #ifdef HB_VPM_MEASURE_TIME
 	struct timeval time_start;
@@ -1393,11 +1412,6 @@ int32_t hb_vpm_run_gdc_adv_user(uint32_t pipeline_id, uint32_t gdc_id, const gdc
 		/*! <explain> Wrong pipe id was set*/
 		vio_err("Pipe:%u Wrong pipe id was set. Max allow %d", pipeline_id, HB_VIO_PIPELINE_MAX_ID);
 		return -HB_VIO_PIPELINE_ID_INVALID;
-	}
-
-	if (gdc_id > GDC_MAX_HW_ID) {
-		vio_err("Pipe:%u invalid gdc hw id %d was set. Max allow %d", pipeline_id, gdc_id, GDC_MAX_HW_ID);
-		return -HB_VIO_GDC_INVALID_HW_ID;
 	}
 
 	if ((src_img_info == NULL) || (dst_img_info == NULL) || (gdc_cfg == NULL)) {
@@ -1425,6 +1439,15 @@ int32_t hb_vpm_run_gdc_adv_user(uint32_t pipeline_id, uint32_t gdc_id, const gdc
 	pipe_handle = g_pipeline[pipeline_id];
 
 	if (pipe_handle != NULL) {
+		if (pipe_handle->gdc_entity == NULL) {
+			vio_err("gdc handle was invaild\n");
+			return -HB_VIO_GDC_NULL_POINTER;
+		}
+		hw_id = pipe_handle->gdc_entity->cfg.hw_id;
+		if (gdc_id != hw_id || gdc_id > GDC_MAX_HW_ID) {
+			vio_err("Pipe:%u invalid gdc id %d was set.cfg %d, Max allow %d", pipeline_id, gdc_id, hw_id, GDC_MAX_HW_ID);
+			return -HB_VIO_GDC_INVALID_HW_ID;
+		}
 		if ((pipe_handle->pipe_state >= PIPELINE_STATE_DEINIT) ||
 		    (pipe_handle->pipe_state < PIPELINE_STATE_START) ||
 		    (pipe_handle->pipe_state == PIPELINE_STATE_STOP)) {
@@ -1651,3 +1674,229 @@ int32_t hb_vpm_resume_pipeline(uint32_t pipeline_id)
 	return ret;
 }
 
+/**
+ * @NO{S09E06C01I}
+ * @ASIL{B}
+ * @brief Convert module type to vnode type; 把模块类型转成vnode类型
+ *
+ * @param[in] VIO_MODULE_TYPE_E module_type;模块类型
+ * @param[out] None
+ *
+ * @retval E_OK: Success;成功
+ * @retval E_NOT_OK: Fail,return error code;失败,返回错误码;range:[-10000,-1]
+ *
+ * @data_read g_pipeline
+ * @data_updated None
+ * @compatibility HW: J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static hb_vnode_type module_type_cov_vnode_type(VIO_MODULE_TYPE_E module_type)
+{
+	hb_vnode_type vnode_type;
+
+	switch (module_type) {
+		case HB_VIN_MODULE:
+			vnode_type = HB_VIN;
+			break;
+		default:
+			vnode_type = HB_VNODE_TYPE_MAX;
+			vio_err("wrong module_type %d\n", module_type);
+			break;
+	}
+
+	return vnode_type;
+}
+
+/**
+ * @NO{S09E06C01I}
+ * @ASIL{B}
+ * @brief Get vnode handle; 获取vnode句柄
+ *
+ * @param[in] uint32_t pipeline_id:pipeline id;软件通道id;range:[0, 23],default:0
+ * @param[in] VIO_MODULE_TYPE_E module_type: 模块类型
+ * @param[out] hbn_vnode_handle_t *vnode_fd: vnode handle
+ *
+ * @retval E_OK: Success;成功
+ * @retval E_NOT_OK: Fail,return error code;失败,返回错误码;range:[-10000,-1]
+ *
+ * @data_read g_pipeline
+ * @data_updated None
+ * @compatibility HW: J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static int32_t vpm_get_vnode_handle(uint32_t pipeline_id, VIO_MODULE_TYPE_E module_type, hbn_vnode_handle_t *vnode_fd)
+{
+	int32_t ret = 0;
+	hb_vnode_type vnode_type;
+	hbn_vnode_handle_t tmp_fd;
+	hbn_vflow_handle_t vflow_fd[HB_VIO_PIPELINE_MAX];
+
+	ret = hbn_vflow_get_fd(vflow_fd);
+	if (ret < 0) {
+		vio_err("hbn_vflow_get_fd fail ret %d\n", ret);
+		return ret;
+	}
+
+	vnode_type = module_type_cov_vnode_type(module_type);
+	if (vflow_fd[pipeline_id] != 0) {
+		tmp_fd = hbn_vflow_get_vnode_handle(vflow_fd[pipeline_id], vnode_type, 0);
+		if (tmp_fd > 0) {
+			*vnode_fd = tmp_fd;
+			return 0;
+		}
+	}
+
+	if (g_vnode_fd[pipeline_id][module_type] != 0) {
+		*vnode_fd = g_vnode_fd[pipeline_id][module_type];
+		return 0;
+	}
+
+	ret = hbn_vnode_open(vnode_type, 0, AUTO_ALLOC_ID, &tmp_fd);
+	if (ret < 0) {
+		vio_err("hbn_vnode_open fail ret %d\n", ret);
+		return ret;
+	}
+	*vnode_fd = tmp_fd;
+	g_vnode_fd[pipeline_id][module_type] = tmp_fd;
+
+	return ret;
+}
+
+/**
+ * @NO{S09E06C01I}
+ * @ASIL{B}
+ * @brief set event callback function;设置事件回调函数
+ *
+ * @param[in] uint32_t pipeline_id:pipeline id ; 软件通道id;range:[0, 23],default:0
+ * @param[in] VIO_MODULE_TYPE_E module_type: 模块类型编号
+ * @param[in] VIO_EVENT_TYPE_E event_type：事件类型
+ * @param[in] void (*event_callback)(void* fault_info): callback function handler;回调函数指针
+ * @param[out] None
+ *
+ * @retval zero: Success;成功
+ * @retval less than zero: Fail, return error code;失败,返回错误码;range:[-10000,-1]
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J5/X5/J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hb_vpm_set_event_callback(uint32_t pipeline_id, VIO_MODULE_TYPE_E module_type,
+	VIO_EVENT_TYPE_E event_type, void (*event_callback)(void *event_info))
+{
+	int32_t ret = 0;
+	hbn_vnode_handle_t vnode_fd;
+	vnode_event_fliter_t evt_filter;
+
+	if (pipeline_id >= HB_VIO_PIPELINE_MAX || module_type >= HB_MODULE_MAX) {
+		/*! <explain> Pipe id more than HB_VIO_PIPELINE_MAX*/
+		vio_err("Pipe:%u Wrong pipe id was set. Max allow %d or wrong module type %d\n",
+				pipeline_id, HB_VIO_PIPELINE_MAX_ID, module_type);
+		return -HB_VIO_PIPELINE_ID_INVALID;
+	}
+
+	ret = vpm_get_vnode_handle(pipeline_id, module_type, &vnode_fd);
+	if (ret < 0) {
+		vio_err("vpm_get_vnode_handle fail ret %d\n", ret);
+		return ret;
+	}
+
+	evt_filter.flow_id = pipeline_id;
+	evt_filter.event_fliter = (uint32_t) event_type;
+	ret = hbn_vnode_set_event_filter(vnode_fd, &evt_filter);
+	if (ret < 0) {
+		vio_err("hbn_vnode_set_event_filter fail ret %d\n", ret);
+		return ret;
+	}
+	ret = hbn_vnode_set_event_callback(vnode_fd, event_callback);
+	if (ret < 0) {
+		vio_err("hbn_vnode_set_event_callback failed ret %d\n", ret);
+		return ret;
+	}
+
+	return ret;
+}
+
+/**
+ * @NO{S09E06C01I}
+ * @ASIL{B}
+ * @brief Get the parameters of the corresponding pipeline through info_type; 通过info_type获取对应pipeline的参数。
+ *
+ * @param[in] uint32_t pipeline_id:pipeline id ; 软件通道id;range:[0, 23],default:0
+ * @param[in] VIO_MODULE_TYPE_E module_type：模块类型编号
+ * @param[in] VIO_INFO_E info_type 信息类型
+ *
+ * @param[out] void *info:Parameters to be obtained; 需要获取的参数。
+ *
+ * @retval E_OK: Success;成功
+ * @retval E_NOT_OK: Fail,return error code;失败,返回错误码;range:[-10000,-1]
+ *
+ * @data_read g_multi_flag:multi process flag;多进程共享处理标志
+ * @data_updated None
+ * @compatibility HW: X3/J3/J5/X5/J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hb_vpm_get_info(uint32_t pipeline_id, VIO_MODULE_TYPE_E module_type, VIO_INFO_E info_type, void *info)
+{
+	int32_t ret = 0;
+	uint32_t param = 0;
+	hbn_vnode_handle_t vnode_fd;
+	vpf_ext_ctrl_t ext_ctrl;
+
+	if (pipeline_id >= HB_VIO_PIPELINE_MAX || module_type >= HB_MODULE_MAX) {
+		/*! <explain> Pipe id more than HB_VIO_PIPELINE_MAX*/
+		vio_err("Pipe:%u Wrong pipe id was set. Max allow %d or wrong module type %d\n",
+				pipeline_id, HB_VIO_PIPELINE_MAX_ID, module_type);
+		return -HB_VIO_PIPELINE_ID_INVALID;
+	}
+
+	if (info == NULL){
+		vio_err("info = NULL\n");
+		return -HB_VIO_PIPELINE_NULL_POINTER;
+	}
+
+	ret = vpm_get_vnode_handle(pipeline_id, module_type, &vnode_fd);
+	if (ret < 0) {
+		vio_err("vpm_get_vnode_handle fail ret %d\n", ret);
+		return ret;
+	}
+
+	switch (info_type) {
+		case FPS_INFO:
+		case WORK_STATUS:
+			param = pipeline_id;
+			ext_ctrl.id = (uint32_t)info_type;
+			ext_ctrl.arg = &param;
+			ret = hbn_vnode_get_ctrl(vnode_fd, &ext_ctrl);
+			if (ret < 0) {
+				vio_err("hbn_vnode_get_ctrl fail ret %d\n", ret);
+				return ret;
+			}
+			break;
+		default:
+			ret = -HB_VIO_INVALID_DATATYPE;
+			vio_err("wrong info type %d\n", info_type);
+			break;
+	}
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	*(uint32_t *)info = param;
+
+	return ret;
+}

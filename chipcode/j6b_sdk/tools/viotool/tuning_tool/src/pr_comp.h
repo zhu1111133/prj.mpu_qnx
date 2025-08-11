@@ -7,14 +7,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
-#ifdef __linux__
-#include <sys/sysinfo.h>
-#endif
-#ifdef __QNX__
-#include <hw/sysinfo.h>
-#endif
-
 #include <sys/types.h>
 #include <time.h>
 #include <unistd.h>

@@ -31,7 +31,7 @@ OBJECT := ${OUT_DIR}/hbpkg
 LIB_SO = ${OUT_DIR}/$(RELNAME)
 
 OBJECT = $(LIB_SO)
-ifeq (${J6E}, y)
+ifeq ($(filter y,$(J6E) $(J6P)),y)
 	CFLAGS += -Wall -DCONFIG_HOBOT_CHIP_J6X
 	CXXFLAGS += -Wall -DCONFIG_HOBOT_CHIP_J6X
 else

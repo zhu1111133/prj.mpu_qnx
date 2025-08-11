@@ -229,6 +229,7 @@ extern void camera_debug_handle_init(camera_handle_head_t *handle_head);
 extern void camera_debug_handle_deinit(camera_handle_head_t *handle_head);
 extern void camera_debug_handle_attach(camera_handle_head_t *handle_head);
 extern void camera_debug_handle_detach(camera_handle_head_t *handle_head);
+extern void camera_debug_handle_devadd(camera_handle_head_t *handle_head, uint8_t bus, uint8_t addr);
 extern void camera_debug_handle_enable(camera_handle_head_t *handle_head, uint32_t enable);
 extern void camera_debug_handle_level(camera_handle_head_t *handle_head,  uint32_t level);
 extern void camera_debug_handle_call_record(camera_handle_head_t *handle_head, const char *func_name,
@@ -252,6 +253,7 @@ extern void camera_debug_done(const char *file, int32_t state);
 #define camera_debug_handle_deinit(handle_head)
 #define camera_debug_handle_attach(handle_head)
 #define camera_debug_handle_detach(handle_head)
+#define camera_debug_handle_devadd(handle_head, bus, addr)
 #define camera_debug_handle_enable(handle_head, enable)
 #define camera_debug_handle_level(handle_head, level)
 #define camera_debug_handle_call_record(handle_head, func_name, line, tag_name, step)
@@ -272,6 +274,8 @@ extern void camera_debug_done(const char *file, int32_t state);
 #define camera_debug_deinit(h)		camera_debug_handle_deinit(&(h)->head)
 #define camera_debug_attach(h)		camera_debug_handle_attach(&(h)->head)
 #define camera_debug_detach(h)		camera_debug_handle_detach(&(h)->head)
+#define camera_debug_devadd(h, bus, addr) \
+					camera_debug_handle_devadd(&(h)->head, bus, addr)
 #define camera_debug_enable(h, enable)	camera_debug_handle_enable(&(h)->head, enable)
 #define camera_debug_level(h, level)	camera_debug_handle_level(&(h)->head, level)
 #define camera_debug_hcall_record(h, func_name, line, tag_name, step) \

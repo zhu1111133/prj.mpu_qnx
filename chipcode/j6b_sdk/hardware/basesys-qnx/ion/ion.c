@@ -4931,6 +4931,7 @@ int32_t hb_mem_server_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB
 		struct ion_import_share_id_data import_share_id_data;
 		struct ion_permission_data permission_data;
 		struct ion_gid_data	gid_data;
+		struct ion_heap_info_data heap_info_data;
 	} data;
 	(void)memset(&data, 0x00, sizeof(data));
 
@@ -5527,6 +5528,15 @@ int32_t hb_mem_server_devctl(resmgr_context_t *ctp, io_devctl_t *msg, RESMGR_OCB
 		ret = ion_buf_gid_set(client, &data.gid_data, ctp->info.pid);
 		if (ret != 0) {
 			pr_err("set gid falied\n");
+		}
+		break;
+	}
+	case ION_IOC_HEAP_INFO_GET :
+	{
+		ret = ion_get_all_heap_size(data.heap_info_data.heap_size, data.heap_info_data.num);
+		if (ret != 0) {
+			(void)pr_err("%s:%d fail to get heap info [%d].",
+					__func__, __LINE__, ret);
 		}
 		break;
 	}

@@ -76,6 +76,7 @@ struct tee_cryp_obj_secret {
 #define TEE_TYPE_ATTR_GEN_KEY_OPT	BIT(4)
 #define TEE_TYPE_ATTR_GEN_KEY_REQ	BIT(5)
 #define TEE_TYPE_ATTR_BIGNUM_MAXBITS	BIT(6)
+#define TEE_TYPE_ATTR_KEYID_OPT	    BIT(7)
 
     /* Handle storing of generic secret keys of varying lengths */
 #define ATTR_OPS_INDEX_SECRET     0
@@ -134,7 +135,7 @@ static const struct tee_cryp_obj_type_attrs tee_cryp_obj_rsa_pub_key_attrs[] = {
 	
 	{
 	.attr_id = TEE_ATTR_RSA_KEYID,
-	.flags = TEE_TYPE_ATTR_OPTIONAL_GROUP,
+	.flags = TEE_TYPE_ATTR_KEYID_OPT,
 	.ops_index = ATTR_OPS_INDEX_VALUE,
 	RAW_DATA(struct rsa_public_key, keyid)
 	},
@@ -199,7 +200,7 @@ static const struct tee_cryp_obj_type_attrs tee_cryp_obj_rsa_keypair_attrs[] = {
 	
 	{
 	.attr_id = TEE_ATTR_RSA_KEYID,
-	.flags = TEE_TYPE_ATTR_OPTIONAL_GROUP,
+	.flags = TEE_TYPE_ATTR_KEYID_OPT,
 	.ops_index = ATTR_OPS_INDEX_VALUE,
 	RAW_DATA(struct rsa_keypair, keyid)
 	},
@@ -383,7 +384,7 @@ static const struct tee_cryp_obj_type_attrs tee_cryp_obj_ecc_pub_key_attrs[] = {
 	
 	{
 	.attr_id = TEE_ATTR_ECC_KEYID,
-	.flags = TEE_TYPE_ATTR_OPTIONAL_GROUP,
+	.flags = TEE_TYPE_ATTR_KEYID_OPT,
 	.ops_index = ATTR_OPS_INDEX_VALUE,
 	RAW_DATA(struct ecc_public_key, keyid)
 	},
@@ -421,7 +422,7 @@ static const struct tee_cryp_obj_type_attrs tee_cryp_obj_ecc_keypair_attrs[] = {
 	
 	{
 	.attr_id = TEE_ATTR_ECC_KEYID,
-	.flags = TEE_TYPE_ATTR_OPTIONAL_GROUP,
+	.flags = TEE_TYPE_ATTR_KEYID_OPT,
 	.ops_index = ATTR_OPS_INDEX_VALUE,
 	RAW_DATA(struct ecc_keypair, keyid)
 	},
@@ -444,7 +445,7 @@ static const struct tee_cryp_obj_type_attrs tee_cryp_obj_sm2_pub_key_attrs[] = {
 	
 	{
 	.attr_id = TEE_ATTR_ECC_KEYID,
-	.flags = TEE_TYPE_ATTR_OPTIONAL_GROUP,
+	.flags = TEE_TYPE_ATTR_KEYID_OPT,
 	.ops_index = ATTR_OPS_INDEX_VALUE,
 	RAW_DATA(struct ecc_public_key, keyid)
 	},
@@ -474,7 +475,7 @@ static const struct tee_cryp_obj_type_attrs tee_cryp_obj_sm2_keypair_attrs[] = {
 	
 	{
 	.attr_id = TEE_ATTR_ECC_KEYID,
-	.flags = TEE_TYPE_ATTR_OPTIONAL_GROUP,
+	.flags = TEE_TYPE_ATTR_KEYID_OPT,
 	.ops_index = ATTR_OPS_INDEX_VALUE,
 	RAW_DATA(struct ecc_keypair, keyid)
 	},
@@ -498,7 +499,7 @@ const struct tee_cryp_obj_type_attrs tee_cryp_obj_x25519_keypair_attrs[] = {
 	
 	{
 	.attr_id = TEE_ATTR_X25519_KEYID,
-	.flags = TEE_TYPE_ATTR_OPTIONAL_GROUP,
+	.flags = TEE_TYPE_ATTR_KEYID_OPT,
 	.ops_index = ATTR_OPS_INDEX_VALUE,
 	RAW_DATA(struct montgomery_keypair, keyid)
 	},
@@ -515,7 +516,7 @@ const struct tee_cryp_obj_type_attrs tee_cryp_obj_ed25519_pub_key_attrs[] = {
 	
 	{
 	.attr_id = TEE_ATTR_ED25519_KEYID,
-	.flags = TEE_TYPE_ATTR_OPTIONAL_GROUP,
+	.flags = TEE_TYPE_ATTR_KEYID_OPT,
 	.ops_index = ATTR_OPS_INDEX_VALUE,
 	RAW_DATA(struct montgomery_public_key, keyid)
 	},
@@ -539,7 +540,7 @@ const struct tee_cryp_obj_type_attrs tee_cryp_obj_ed25519_keypair_attrs[] = {
 	
 	{
 	.attr_id = TEE_ATTR_ED25519_KEYID,
-	.flags = TEE_TYPE_ATTR_OPTIONAL_GROUP,
+	.flags = TEE_TYPE_ATTR_KEYID_OPT,
 	.ops_index = ATTR_OPS_INDEX_VALUE,
 	RAW_DATA(struct montgomery_keypair, keyid)
 	},
@@ -1907,11 +1908,16 @@ TEE_Result tee_obj_set_type(struct tee_obj *o, uint32_t obj_type,
 {
 	TEE_Result res = TEE_SUCCESS;
 	const struct tee_cryp_obj_type_props *type_props;
+	unsigned int options = 1; /* 1: base on inner lib; 0:base on hsm*/
 
 	/* Can only set type for newly allocated objs */
 	if (o->attr)
 		return TEE_ERROR_BAD_STATE;
 
+	if(TEE_ALG_GET_HSM_TAG(obj_type)) {
+		options = 0;
+		obj_type &= (~TEE_ALG_HSM_TAG);
+	}
 	/*
 	 * Verify that maxKeySize is supported and find out how
 	 * much should be allocated.
@@ -1960,28 +1966,74 @@ TEE_Result tee_obj_set_type(struct tee_obj *o, uint32_t obj_type,
 	case TEE_TYPE_SM2_DSA_PUBLIC_KEY:
 	case TEE_TYPE_SM2_PKE_PUBLIC_KEY:
 	case TEE_TYPE_SM2_KEP_PUBLIC_KEY:
-		res = crypto_acipher_alloc_ecc_public_key(o->attr, obj_type,
-							  max_key_size);
+		if (!crypto_get_solution_ver()) {
+			res = crypto_acipher_alloc_ecc_public_key(o->attr, obj_type,
+								max_key_size);
+		} else {
+			if(options == 0) {
+#ifndef CFG_USE_MINI_HSM
+				res = crypto_acipher_alloc_ecc_public_key_hsm(o->attr,
+								obj_type, max_key_size);
+#else
+				res = TEE_ERROR_NOT_IMPLEMENTED;
+#endif
+			} else {
+				res = crypto_acipher_alloc_ecc_public_key_lib(o->attr,
+								obj_type, max_key_size);
+			}
+		}
 		break;
 	case TEE_TYPE_ECDSA_KEYPAIR:
 	case TEE_TYPE_ECDH_KEYPAIR:
 	case TEE_TYPE_SM2_DSA_KEYPAIR:
 	case TEE_TYPE_SM2_PKE_KEYPAIR:
 	case TEE_TYPE_SM2_KEP_KEYPAIR:
-		res = crypto_acipher_alloc_ecc_keypair(o->attr, obj_type,
-						       max_key_size);
+		if (!crypto_get_solution_ver()) {
+			res = crypto_acipher_alloc_ecc_keypair(o->attr, obj_type,
+									max_key_size);
+		} else {
+			if(options == 0) {
+#ifndef CFG_USE_MINI_HSM
+				res = crypto_acipher_alloc_ecc_keypair_hsm(o->attr,
+									obj_type, max_key_size);
+#else
+				res = TEE_ERROR_NOT_IMPLEMENTED;
+#endif
+			} else {
+				res = crypto_acipher_alloc_ecc_keypair_lib(o->attr,
+									obj_type, max_key_size);
+			}
+		}
 		break;
 	case TEE_TYPE_X25519_KEYPAIR:
 		res = crypto_acipher_alloc_x25519_keypair(o->attr,
 							  max_key_size);
 		break;
 	case TEE_TYPE_ED25519_KEYPAIR:
-		res = crypto_acipher_alloc_ed25519_keypair(o->attr,
-							   max_key_size);
+		if(options == 0 || !crypto_get_solution_ver()) {
+#ifndef CFG_USE_MINI_HSM
+			res = crypto_acipher_alloc_ed25519_keypair_hsm(o->attr,
+								max_key_size);
+#else
+			res = TEE_ERROR_NOT_IMPLEMENTED;
+#endif
+		} else {
+			res = crypto_acipher_alloc_ed25519_keypair(o->attr,
+				max_key_size);
+		}
 		break;
 	case TEE_TYPE_ED25519_PUBLIC_KEY:
-		res = crypto_acipher_alloc_ed25519_public_key(o->attr,
+		if(options == 0 || !crypto_get_solution_ver()) {
+#ifndef CFG_USE_MINI_HSM
+			res = crypto_acipher_alloc_ed25519_public_key_hsm(o->attr,
 							      max_key_size);
+#else
+			res = TEE_ERROR_NOT_IMPLEMENTED;
+#endif
+		} else {
+			res = crypto_acipher_alloc_ed25519_public_key(o->attr,
+				max_key_size);
+		}
 		break;
 	case TEE_TYPE_X448_KEYPAIR:
 		res = crypto_acipher_alloc_x448_keypair(o->attr,
@@ -2191,6 +2243,10 @@ static TEE_Result tee_svc_cryp_check_attr(enum attr_usage usage,
 		/* attribute not defined in current object type */
 		if (idx < 0)
 			return TEE_ERROR_ITEM_NOT_FOUND;
+
+		flags = type_props->type_attrs[idx].flags;
+		if(flags & TEE_TYPE_ATTR_KEYID_OPT)
+			continue;
 
 		bit = 1 << idx;
 
@@ -3168,6 +3224,7 @@ TEE_Result syscall_cryp_state_alloc(unsigned long algo, unsigned long mode,
 	struct tee_cryp_state *cs = NULL;
 	struct tee_obj *o1 = NULL;
 	struct tee_obj *o2 = NULL;
+	unsigned int options = 1; /* 1: base on inner lib; 0:base on hsm*/
 
 	if (key1 != 0) {
 		res = tee_obj_get(utc, uref_to_vaddr(key1), &o1);
@@ -3189,6 +3246,13 @@ TEE_Result syscall_cryp_state_alloc(unsigned long algo, unsigned long mode,
 		if (res != TEE_SUCCESS)
 			return res;
 	}
+	if(TEE_ALG_GET_HSM_TAG(algo)) {
+		options = 0;
+		algo &= (~TEE_ALG_HSM_TAG);
+	}
+	if (!crypto_get_solution_ver()) {
+		options = 0;
+	}
 
 	cs = calloc(1, sizeof(struct tee_cryp_state));
 	if (!cs)
@@ -3206,7 +3270,7 @@ TEE_Result syscall_cryp_state_alloc(unsigned long algo, unsigned long mode,
 		    (key1 == 0 || key2 != 0))) {
 			res = TEE_ERROR_BAD_PARAMETERS;
 		} else {
-			res = crypto_cipher_alloc_ctx(&cs->ctx, algo, 0);
+			res = crypto_cipher_alloc_ctx(&cs->ctx, algo, options);
 			if (res != TEE_SUCCESS)
 				break;
 		}
@@ -3215,7 +3279,7 @@ TEE_Result syscall_cryp_state_alloc(unsigned long algo, unsigned long mode,
 		if (key1 == 0 || key2 != 0) {
 			res = TEE_ERROR_BAD_PARAMETERS;
 		} else {
-			res = crypto_authenc_alloc_ctx(&cs->ctx, algo, 0);
+			res = crypto_authenc_alloc_ctx(&cs->ctx, algo, options);
 			if (res != TEE_SUCCESS)
 				break;
 		}
@@ -3224,7 +3288,7 @@ TEE_Result syscall_cryp_state_alloc(unsigned long algo, unsigned long mode,
 		if (key1 == 0 || key2 != 0) {
 			res = TEE_ERROR_BAD_PARAMETERS;
 		} else {
-			res = crypto_mac_alloc_ctx(&cs->ctx, algo, 0);
+			res = crypto_mac_alloc_ctx(&cs->ctx, algo, options);
 			if (res != TEE_SUCCESS)
 				break;
 		}
@@ -3233,7 +3297,7 @@ TEE_Result syscall_cryp_state_alloc(unsigned long algo, unsigned long mode,
 		if (key1 != 0 || key2 != 0) {
 			res = TEE_ERROR_BAD_PARAMETERS;
 		} else {
-			res = crypto_hash_alloc_ctx(&cs->ctx, algo, 0);
+			res = crypto_hash_alloc_ctx(&cs->ctx, algo, options);
 			if (res != TEE_SUCCESS)
 				break;
 		}
@@ -3964,18 +4028,76 @@ static int get_hsm_crypto_flag(const TEE_Attribute *params, uint32_t num_params)
 	size_t n;
 
 	assert(params != NULL);
-	assert(num_params != 0);
 
 	for (n = 0; n < num_params; n++) {
 		if (params[n].attributeID == TEE_ATTR_HSM_CRYPTO &&
 			params[n].content.value.a != 0) {
 				return 1;
 		}
+		else if ((params[n].attributeID == TEE_ATTR_OPTEE_KEYID &&
+			params[n].content.value.a != 0)) {
+				return 2; //syscall_asymm_operate,return keyid
+		}
+		else {
+			/* do nothing */
+		}
+	}
+	if (!crypto_get_solution_ver()) {
+		return 3; //old version
 	}
 	return 0;
 }
 
 #if defined(CFG_HSM_CRYPTO_DRIVER) && defined(CFG_CRYPTO_HSM_AKCIPHER)
+static TEE_Result
+tee_svc_obj_ed25519_sign_hsm(struct montgomery_keypair *key,
+			 const uint8_t *msg, size_t msg_len,
+			 uint8_t *sig, size_t *sig_len,
+			 const TEE_Attribute *params, size_t num_params)
+{
+	TEE_Result err = TEE_ERROR_GENERIC;
+	size_t ctx_len = 0;
+	const uint8_t *ctx = NULL;
+	bool ph_flag = false;
+
+	err = tee_svc_obj_ed25519_parse_params(params, num_params, &ph_flag,
+					       &ctx, &ctx_len);
+	if (err != TEE_SUCCESS)
+		return err;
+
+	if (ph_flag || ctx) {
+		return crypto_acipher_ed25519ctx_sign_hsm(key, msg, msg_len, sig,
+						      sig_len, ph_flag,
+						      ctx, ctx_len);
+	}
+
+	return crypto_acipher_ed25519_sign_hsm(key, msg, msg_len, sig, sig_len);
+}
+
+static TEE_Result
+tee_svc_obj_ed25519_verify_hsm(struct montgomery_public_key *key,
+			   const uint8_t *msg, size_t msg_len,
+			   const uint8_t *sig, size_t sig_len,
+			   const TEE_Attribute *params, size_t num_params)
+{
+	TEE_Result err = TEE_ERROR_GENERIC;
+	size_t ctx_len = 0;
+	const uint8_t *ctx = NULL;
+	bool ph_flag = false;
+
+	err = tee_svc_obj_ed25519_parse_params(params, num_params, &ph_flag,
+					       &ctx, &ctx_len);
+	if (err)
+		return err;
+
+	if (ph_flag || ctx) {
+		return crypto_acipher_ed25519ctx_verify_hsm(key, msg, msg_len, sig,
+							sig_len, ph_flag,
+							ctx, ctx_len);
+	}
+
+	return crypto_acipher_ed25519_verify_hsm(key, msg, msg_len, sig, sig_len);
+}
 
 static TEE_Result cryp_derive_key_hsm(struct user_ta_ctx *utc, struct tee_cryp_state *cs,
 									struct tee_obj *ko, struct tee_obj *so,
@@ -4225,7 +4347,7 @@ static TEE_Result asymm_operate_hsm(struct tee_cryp_state *cs, struct tee_obj *o
 		break;
 
 	case TEE_ALG_ED25519:
-		res = tee_svc_obj_ed25519_sign(o->attr, src_data, src_len,
+		res = tee_svc_obj_ed25519_sign_hsm(o->attr, src_data, src_len,
 					       dst_data, dst_len, params,
 					       num_params);
 		break;
@@ -4274,7 +4396,7 @@ static TEE_Result asymm_verify_hsm(struct tee_cryp_state *cs, struct tee_obj *o,
 		break;
 
 	case TEE_MAIN_ALGO_ED25519:
-		res = tee_svc_obj_ed25519_verify(o->attr, data,
+		res = tee_svc_obj_ed25519_verify_hsm(o->attr, data,
 						 data_len, sig, sig_len,
 						 params, num_params);
 		break;
@@ -4342,6 +4464,7 @@ TEE_Result syscall_cryp_derive_key(unsigned long state,
 	const struct tee_cryp_obj_type_props *type_props = NULL;
 	TEE_Attribute *params = NULL;
 	size_t alloc_size = 0;
+	int ret_opt = 0;
 #if defined(CFG_CRYPTO_X25519)
 	int64_t keyid;
 #endif
@@ -4378,10 +4501,13 @@ TEE_Result syscall_cryp_derive_key(unsigned long state,
 		res = TEE_ERROR_NOT_SUPPORTED;
 		goto out;
 	}
-
-	if (get_hsm_crypto_flag(params, param_count))
+	ret_opt = get_hsm_crypto_flag(params, param_count);
+	/* ret_opt==1:dervie in hsm */
+	if (ret_opt == 1)
 		return cryp_derive_key_hsm(utc, cs, ko, so, params, param_count);
-
+	/* derive in optee, but return keyid */
+	if (ret_opt == 2 && param_count > 1)
+		param_count -= 1;
 	if (cs->algo == TEE_ALG_DH_DERIVE_SHARED_SECRET) {
 		struct bignum *pub = NULL;
 		struct bignum *ss = NULL;
@@ -4455,7 +4581,7 @@ TEE_Result syscall_cryp_derive_key(unsigned long state,
 		}
 
 		/* Create the public key */
-		res = crypto_acipher_alloc_ecc_public_key(&key_public, key_type,
+		res = crypto_acipher_alloc_ecc_public_key_lib(&key_public, key_type,
 							  alloc_size);
 		if (res != TEE_SUCCESS)
 			goto out;
@@ -4634,11 +4760,22 @@ TEE_Result syscall_cryp_derive_key(unsigned long state,
 							  &pt_secret_len);
 
 		if (res == TEE_SUCCESS) {
-			res = crypto_import_share_secret(0, pt_secret, pt_secret_len, &keyid);
-			if (res != TEE_SUCCESS)
-				goto out;
-			memcpy(pt_secret, &keyid, sizeof(keyid));
-			sk->key_size = sizeof(keyid);
+#ifndef CFG_USE_MINI_HSM
+			/* ret_opt==2:dervie in optee,return keyid */
+			if (ret_opt == 2 || ret_opt == 3) {
+				res = crypto_import_share_secret(0, pt_secret, pt_secret_len, &keyid);
+				if (res != TEE_SUCCESS)
+					goto out;
+				memcpy(pt_secret, &keyid, sizeof(keyid));
+				sk->key_size = sizeof(keyid);
+			} /* else:dervie in optee,return key material */
+			else {
+				sk->key_size = pt_secret_len;
+			}
+#else
+			(void)keyid;
+			sk->key_size = pt_secret_len;
+#endif
 			so->info.handleFlags |= TEE_HANDLE_FLAG_INITIALIZED;
 			set_attribute(so, type_props, TEE_ATTR_SECRET_VALUE);
 		}
@@ -4992,6 +5129,7 @@ TEE_Result syscall_asymm_operate(unsigned long state,
 	int salt_len = 0;
 	TEE_Attribute *params = NULL;
 	size_t alloc_size = 0;
+	int ret_opt = 0;
 
 	res = tee_svc_cryp_get_state(sess, uref_to_vaddr(state), &cs);
 	if (res != TEE_SUCCESS)
@@ -5037,7 +5175,8 @@ TEE_Result syscall_asymm_operate(unsigned long state,
 		goto out;
 	}
 
-	if (get_hsm_crypto_flag(params, num_params)) {
+	ret_opt = get_hsm_crypto_flag(params, num_params);
+	if (ret_opt == 1) {
 		res = asymm_operate_hsm(cs, o, params, num_params, src_data, src_len, dst_data, &dlen);
 		goto out;
 	}
@@ -5182,6 +5321,7 @@ TEE_Result syscall_asymm_verify(unsigned long state,
 	uint32_t hash_algo = 0;
 	int salt_len = 0;
 	size_t alloc_size = 0;
+	int ret_opt = 0;
 
 	res = tee_svc_cryp_get_state(sess, uref_to_vaddr(state), &cs);
 	if (res != TEE_SUCCESS)
@@ -5225,7 +5365,8 @@ TEE_Result syscall_asymm_verify(unsigned long state,
 		goto out;
 	}
 
-	if (get_hsm_crypto_flag(params, num_params))
+	ret_opt = get_hsm_crypto_flag(params, num_params);
+	if (ret_opt == 1)
 		return asymm_verify_hsm(cs, o, params, num_params, data, data_len, sig, sig_len);
 
 	switch (TEE_ALG_GET_MAIN_ALG(cs->algo)) {

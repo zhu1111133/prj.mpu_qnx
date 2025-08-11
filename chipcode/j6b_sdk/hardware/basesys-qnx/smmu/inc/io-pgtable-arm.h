@@ -15,13 +15,13 @@
 
 #define VA_BITS				48
 
-#define ARM_LPAE_TCR_TG0_4K		0
-#define ARM_LPAE_TCR_TG0_64K		1
-#define ARM_LPAE_TCR_TG0_16K		2
+#define ARM_LPAE_TCR_TG0_4K		0U
+#define ARM_LPAE_TCR_TG0_64K		1U
+#define ARM_LPAE_TCR_TG0_16K		2U
 
-#define ARM_LPAE_TCR_TG1_16K		1
-#define ARM_LPAE_TCR_TG1_4K		2
-#define ARM_LPAE_TCR_TG1_64K		3
+#define ARM_LPAE_TCR_TG1_16K		1U
+#define ARM_LPAE_TCR_TG1_4K		2U
+#define ARM_LPAE_TCR_TG1_64K		3U
 
 #define ARM_LPAE_TCR_SH_NS		0
 #define ARM_LPAE_TCR_SH_OS		2
@@ -257,7 +257,7 @@ struct io_pgtable {
 
 static inline void io_pgtable_tlb_flush_all(struct io_pgtable *iop)
 {
-	if (iop->cfg.tlb && iop->cfg.tlb->tlb_flush_all)
+	if ((iop->cfg.tlb != NULL) && (iop->cfg.tlb->tlb_flush_all != NULL))
 		iop->cfg.tlb->tlb_flush_all(iop->cookie);
 }
 
@@ -265,7 +265,7 @@ static inline void
 io_pgtable_tlb_flush_walk(struct io_pgtable *iop, unsigned long iova,
 			  size_t size, size_t granule)
 {
-	if (iop->cfg.tlb && iop->cfg.tlb->tlb_flush_walk)
+	if ((iop->cfg.tlb != NULL) && (iop->cfg.tlb->tlb_flush_walk != NULL))
 		iop->cfg.tlb->tlb_flush_walk(iova, size, granule, iop->cookie);
 }
 
@@ -274,7 +274,7 @@ io_pgtable_tlb_add_page(struct io_pgtable *iop,
 			struct iommu_iotlb_gather * gather, unsigned long iova,
 			size_t granule)
 {
-	if (iop->cfg.tlb && iop->cfg.tlb->tlb_add_page)
+	if ((iop->cfg.tlb != NULL) && (iop->cfg.tlb->tlb_add_page != NULL))
 		iop->cfg.tlb->tlb_add_page(gather, iova, granule, iop->cookie);
 }
 
@@ -292,7 +292,7 @@ struct io_pgtable_init_fns {
 
 static inline bool iommu_iotlb_gather_queued(struct iommu_iotlb_gather *gather)
 {
-	return gather && gather->queued;
+	return (gather != NULL) && gather->queued;
 }
 
 #endif/*IO_PGTABLE_ARM_H*/

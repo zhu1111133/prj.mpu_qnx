@@ -60,6 +60,19 @@ static inline uint32_t MIPI_HOST_ST_INVALID_US(uint16_t fps, uint32_t frame) {
 #define MIPI_HOST_FUSA_DISABLE_MASK	(0x3FFFFU)
 #endif
 
+/**
+ * @struct mipi_dhdev_s
+ * mipi host debug struct for char device
+ * @NO{S10E03C01}
+ */
+typedef struct mipi_dhdev_s {
+	uint32_t            port;
+	struct os_dev      osdev;
+	struct class      *p_class;
+	const struct mipi_sub_ops_s *ops;
+	const struct mipi_dbg_ops_s *dops;
+} mipi_dhdev_t;
+
 #if (defined CONFIG_HOBOT_J5 || defined CONFIG_HOBOT_FPGA_J5)
 // #define MIPI_HOST_J5_DROP
 #define MIPI_HOST_J5_CIMDMA_OPTIMIZE
@@ -84,12 +97,20 @@ static inline int32_t MIPI_HOST_PORT_FOR_CIMDMA(int32_t port) {
 #else
 #define MIPI_HOST_CFGCLK_MHZ	MIPI_HOST_CLK_ENABLE_ONLY
 #define MIPI_HOST_REFCLK_MHZ	MIPI_HOST_CLK_ENABLE_ONLY
+
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define MIPI_HOST_IPICLK_DEFAULT 667000000UL
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+#define MIPI_HOST_IPICLK_DEFAULT 670000000UL
+#else
 #define MIPI_HOST_IPICLK_DEFAULT 600000000UL
+#endif
+
 #endif
 #define MIPI_HOST_FSYNC_TYPE_DEFULT ((uint32_t)2)
 #define MIPI_HOST_CLOCK_NONE	"none"
 #define MIPI_HOST_HW_MODE_DEF	(0)
-#define MIPI_HOST_HW_IPI_MAX	(4)
+#define MIPI_HOST_HW_IPI_MAX	(4u)
 #define MIPI_HOST_HW_VC_MAX		(4)
 #define MIPI_HOST_ADD_CLK_MAX	(6)
 
@@ -510,9 +531,10 @@ struct mipi_host_icnt_s {
 	uint32_t logger_err;
 };
 #define MIPI_HOST_ICNT_NUM (sizeof(struct mipi_host_icnt_s)/sizeof(uint32_t))
+#define MIPI_HOST_ICNT_BNDRY_FRM_FATAL  (4U)
 #define MIPI_HOST_ICNT_IPI	    (13U)
 #define MIPI_HOST_ICNT_IPIE     (20U)
-#define MIPI_HOST_ICNT_IPI_MASK	((uint32_t)(0xFFUL << 13))
+#define MIPI_HOST_ICNT_IPI_MASK	((uint32_t)((0xFFUL << 13) | 0x10UL))
 #define MIPI_HOST_ICNT_APIPI	(22U)
 #define MIPI_HOST_ICNT_APIPIE	(29U)
 /* interrupt error counts of sysfs, see: struct mipi_host_icnt_s */
@@ -674,6 +696,9 @@ struct mipi_hdev_s {
 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS],   ## violation reason 5_7_violation
 	struct mipi_user_s user;
 	struct mipi_cb_s   cb;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	uint32_t           pg_map;
+#endif
 	const struct mipi_host_port_hw_mode_s *hw_mode;
 #if MIPI_HOST_INT_DBG && defined MIPI_HOST_INT_USE_TIMER
 	osal_timer_t       irq_timer;

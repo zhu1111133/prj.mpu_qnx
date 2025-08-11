@@ -17,7 +17,6 @@
 #include <stdint.h>
 #include <time.h>
 #include <unistd.h>
-#include "hb_camsys_osal.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -89,8 +88,8 @@ extern "C" {
 #ifdef __linux__
 //coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_1
 typedef unsigned long int  pthread_t;
-//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_1
 #endif
+//coverity[misra_c_2012_rule_1_1_violation:SUPPRESS], ## violation reason SYSSW_V_1.1_1
 #define camera_pthread_t        pthread_t
 
 #define camera_pthread_create(id, attr, func, arg) \
@@ -101,8 +100,10 @@ typedef unsigned long int  pthread_t;
 				pthread_cancel(id)
 #define camera_pthread_exit(ret) \
 				pthread_exit(ret)
-#if defined(HOBOT_MCU_CAMSYS)
+#ifdef HOBOT_MCU_CAMSYS
+#include "osal_time.h"
 
+#define usleep(s)			osal_usleep(s)
 #define camera_prctl(op, ...)
 #define camera_sys_get_board_id()	({int32_t __ret = 0; ret;})
 #define camera_sys_gettime_ts(ts)	({int32_t __ret = 0; ret;})
@@ -115,10 +116,32 @@ typedef unsigned long int  pthread_t;
 #include <unistd.h>
 #include <sys/time.h>
 //coverity[misra_c_2012_rule_20_1_violation:SUPPRESS], ## violation reason SYSSW_V_20.1_01
+#if defined __linux__
+#include <sys/prctl.h>
+#endif
 
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define camera_prctl(op, ...)		pthread_setname_np(0, ##__VA_ARGS__)
+#if defined __linux__
+#define camera_prctl_setname(name)		prctl(PR_SET_NAME, name)
+#elif defined __QNX__
+#define camera_prctl_setname(name)		pthread_setname_np(pthread_self(), name)
 
+#ifndef CLOCK_MONOTONIC_RAW
+#define CLOCK_MONOTONIC_RAW  CLOCK_MONOTONIC
+#endif
+
+static void inline readjust_thread_priority(int32_t sched_policy, int32_t sched_priority)
+{
+	int32_t cur_policy;
+	struct sched_param parm = {0};
+	pthread_getschedparam(pthread_self(), &cur_policy, &parm);
+	if (sched_policy < cur_policy)
+		cur_policy = sched_policy;
+	if (sched_priority > parm.sched_priority)
+		parm.sched_priority = sched_priority;
+	pthread_setschedparam(pthread_self(), cur_policy, &parm);
+}
+#endif
 
 #define camera_sys_gettid()		pthread_self()
 #define camera_sys_getpid()		getpid()

@@ -53,6 +53,7 @@
 #define CHIP_ID_BOARDUID2            (0x232105B8u)
 #define CHIP_ID_BOARDUID3            (0x232105Bcu)
 #define CHIP_ID_CHIPID              (0x232105C0u)
+#define CHIP_PG_MAP                 (0x232105C4u)
 #define AON_SRAM_ADC_VALUE          (0x232105D0u)     /* size 0x10 */
 #define AON_SRAM_SPL_INFO           (0x232173E0u)     /* size 0x10 */
 //#define SPL_INFO_SHM_SLOT           (AON_SRAM_SPL_INFO + 0u)
@@ -62,7 +63,7 @@
 #define SPL_INFO_SHM_BASE           (0x232173E4u)
 #define SPL_INFO_SHM_SIZE           (0x232173E8u)
 #define AON_SRAM_DDR_INIT           (0x232173F0u)     /* size 0x10 */
-#define AON_SRAM_DDR_RESUME_PARAM   (0x232105E0u)     /* size 0x6C00 */
+//#define AON_SRAM_DDR_RESUME_PARAM   (0x232105E0u)     /* size 0x6C00 */
 
 
 //#define U32_VAL(x) 	(*((uint32_t*)x))

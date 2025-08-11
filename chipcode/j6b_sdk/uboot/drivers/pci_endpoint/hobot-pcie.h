@@ -23,10 +23,10 @@
 #define PCIE_APB_PHY_BASE           0x330d0000
 #define PCIE_PHY0_BASE              0x33c00000
 #define PCIE_PHY1_BASE              0x33c20000
-#define PCIE0_OATU_REGION0_BASE     0x80000000
-#define PCIE1_OATU_REGION0_BASE     0xa0000000
-#define PCIE0_OATU_REGION1_BASE     0x8000000000
-#define PCIE1_OATU_REGION1_BASE     0xa000000000
+#define PCIE0_OATU_REGION0_BASE     0x60000000
+#define PCIE1_OATU_REGION0_BASE     0x70000000
+#define PCIE0_OATU_REGION1_BASE     0xc000000000
+#define PCIE1_OATU_REGION1_BASE     0xe000000000
 
 #elif defined(CONFIG_HOBOT_J6E)
 #define HSI_SYS_BASE                0x33000000
@@ -41,12 +41,16 @@
 #endif
 
 /* PCIE APB PHY */
+#define PHY0_REG_CTRL_REG                   0x0u
+ #define PHY0_REF_USE_PAD                   BIT(16)
 #define PHY0_SRAM_CTRL_REG                  0x8u
 #define PHY0_ROM_CEB                        (u32)BIT(0)
 #define PHY0_SRAM_EXT_LD_DONE               (u32)BIT(4)
 #define PHY0_SRAM_BYPASS                    (u32)BIT(5)
 #define PHY0_SRAM_BOOTLOAD_BYPASS           (u32)BIT(6)
 #define PHY0_SRAM_INIT_DONE                 (u32)BIT(16)
+
+#define PHY_SRC_SEL_REG                     0x20u
 
 /* PCIE PHY */
 #define PCIE_PHY0_SRAM_ADDR_START           (0xc000u << 1)
@@ -266,8 +270,25 @@
 #define  DMA7_OFF   0
 #define  DMA6_OFF   16
 #define APB_MSTR_RID_OVRD   0x27c
+#define APB_READINESS_CFG   0x2c0
+#define  APB_APP_REQ_RETRY_EN       BIT(16)
 
-
+/* hsi reg */
+#define HSI_CFG                 0x0
+ #define HSI_PCIE_MASK           0xf
+ #define HSI_PCIE_1X4            0x1
+ #define HSI_PCIE_2X2            0x2
+ #define HSI_PCIE_1X2            0x4
+ #define HSI_PCIE_2X1            0x8
+#ifdef CONFIG_HOBOT_J6E
+#define PCIE_NOC_TBU_RESET_REG  0x20
+#define PCIE_PHY_SOFT_RESET_REG 0x28
+ #define PCIE_PHY_SOFT_POWER_UP_RST   BIT(0)
+#elif defined(CONFIG_HOBOT_J6P)
+#define PCIE_NOC_TBU_RESET_REG  0x8
+#define PCIE_PHY_SOFT_RESET_REG 0x10
+ #define PCIE_PHY_SOFT_POWER_UP_RST   BIT(0)
+#endif
 
 #define DEFAULT_DBI_ATU_OFFSET BIT(21)
 #define PCIE_GET_ATU_OUTB_UNR_REG_OFFSET(region) ((region) << 9)
@@ -286,6 +307,8 @@ int32_t hobot_pcie_init(struct hobot_pcie *hdev, int32_t is_rc);
 void hobot_pcie_release(struct hobot_pcie *hdev);
 int32_t hobot_pcie_outbound_setup(struct hobot_pcie *hdev, int32_t index, u8 func_no,
 							int32_t type, u64 local_phys, u64 target_phys, u64 size);
+void hobot_pcie_block_cfg_request(struct hobot_pcie *hdev);
+void hobot_pcie_unblock_cfg_request(struct hobot_pcie *hdev);
 
 #define HOBOT_PCIE_EP_VID           0x16c3
 #define HOBOT_PCIE_EP_PF_DID        0x1117
@@ -296,7 +319,6 @@ int32_t hobot_pcie_outbound_setup(struct hobot_pcie *hdev, int32_t index, u8 fun
 
 #define LINK_WAIT_MAX_IATU_RETRIES  5
 #define LINK_WAIT_IATU          9
-
 
 #define DBI_DMA_REG_OFF ((u32)0x28 << 16)
 #define HDMA_EN_OFF_WRCH(i)    (0x2000 * (i) + 0x0)

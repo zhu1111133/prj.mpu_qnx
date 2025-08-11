@@ -32,36 +32,6 @@ static const char *abort_sources[ABRT_NUM] = {
 	[ABRT_SLAVE_RD_INTX] = "incorrect slave-transmitter mode configuration",
 };
 
-static unsigned long __ffs(unsigned long word)
-{
-	int num = 0;
-
-#if BITS_PER_LONG == 64
-	if ((word & 0xffffffffUL) == 0UL) {
-	num += 32;
-	word >>= 32;
-	}
-#endif
-	if ((word & 0xffffUL) == 0UL) {
-	num += 16;
-	word >>= 16;
-	}
-	if ((word & 0xffUL) == 0U) {
-	num += 8;
-	word >>= 8;
-	}
-	if ((word & 0xfUL) == 0UL) {
-	num += 4;
-	word >>= 4;
-	}
-	if ((word & 0x3UL) == 0UL) {
-	num += 2;
-	word >>= 2;
-	}
-	if ((word & 0x1UL) == 0UL)
-	num += 1;
-	return (unsigned long)num;
-}
 /*
  * This is a common helper function for find_next_bit, find_next_zero_bit, and
  * find_next_and_bit. The differences are:
@@ -214,8 +184,10 @@ void hobot_j6i2c_enable_and_wait(const hobot_j6i2c_t *dev, uint32_t enable)
 
 uint32_t hobot_j6i2c_clk_rate(const hobot_j6i2c_t *dev)
 {
-	if (!(dev->get_clk_rate_khz != NULL))
-		return 0;
+	if (!(dev->get_clk_rate_khz != NULL)) {
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		return HOBOT_J6I2C_DEFAULT_APBCLK / I2C_KHZ_DIV;
+	}
 	/*
 	 * Clock is not necessary if we got LCNT/HCNT values directly from
 	 * the platform code.

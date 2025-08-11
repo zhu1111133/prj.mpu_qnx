@@ -7,8 +7,6 @@
 #ifndef HB_MIPI_TX_DPHY_OPS_H
 #define HB_MIPI_TX_DPHY_OPS_H
 
-
-
 #define MIPI_TX_DPHY_MAX_NUM 2
 #define MIPI_CTRL_MAX_NUM 2
 #define TYPE_IS_OK(t, m) (((0) <= (t)) && ((t) < ((int32_t)(m))))
@@ -19,8 +17,6 @@
 #define MIPI_IP_VERSION_1P4  (0x31343000)
 
 #ifdef __linux__
-//#ifdef __QNX__
-//#define printk printf
 #ifndef DEBUG_ONLY
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define mipi_tx_inf(id, format, ...) { \
@@ -39,11 +35,6 @@
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define mipi_tx_err(id, format, ...) { \
 	printk(KERN_ERR "[mipi_tx%d][E] " format "\n", id, ##__VA_ARGS__); \
-}
-#else
-#define KERN_WARNING "W"
-#define mipi_tx_wrn(id, format, ...) { \
-	printf(KERN_WARNING "[mipi_tx%d][W] " format "\n", id, ##__VA_ARGS__); \
 }
 #endif
 /* reg macro */
@@ -128,5 +119,11 @@ struct mipi_tx_dphy_transitions_t {
 extern struct hobot_mipi_tx_dphy_hw_ops mipi_tx_dphy_hw_ops;
 extern int32_t mipi_tx_dphy_get_transition_times(uint8_t id, void *regbase, uint32_t lane_rate,
 		struct mipi_tx_dphy_transitions_t *times);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+uint8_t mipi_tx_dphy_testdata_read(void *regbase, uint16_t testcode);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+void mipi_tx_dphy_testdata(void *regbase, uint16_t testcode, uint8_t testdata);
+#endif
 
 #endif //HB_MIPI_TX_DPHY_OPS_H

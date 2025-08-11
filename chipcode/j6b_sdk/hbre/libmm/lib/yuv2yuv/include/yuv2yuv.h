@@ -121,7 +121,7 @@ void hb_yuv2yuv_nv61toyuyv_c(const uint8_t *ySrc,
          const uint8_t *cbSrc, const uint8_t *crSrc,
          uint8_t *dst, int32_t width, int32_t height, int32_t bytePerPix);
 
-#ifndef __QNX__
+#ifdef __linux__
 /**
 * tranfer yuv420nv12 to yuv422yuy2 use 4-thread bind on 4-cpu cores use neon
 *

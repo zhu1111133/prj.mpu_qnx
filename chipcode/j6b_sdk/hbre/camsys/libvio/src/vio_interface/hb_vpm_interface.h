@@ -233,6 +233,23 @@ int32_t hb_vpm_pause_pipeline(uint32_t pipeline_id);
 int32_t hb_vpm_resume_pipeline(uint32_t pipeline_id);
 //---------------------------------------------------------
 
+/**
+ * @param[in] uint32_t pipeline_id:pipeline id ; 软件通道id;range:[0, 23],default:0
+ * @param[in] VIO_MODULE_TYPE_E module_type: 模块类型编号
+ * @param[in] VIO_EVENT_TYPE_E event_type：事件类型
+ * @param[in] void (*event_callback)(void* fault_info): callback function handler;回调函数指针
+ * @param[out] None
+ */
+int32_t hb_vpm_set_event_callback(uint32_t pipeline_id, VIO_MODULE_TYPE_E module_type,
+	VIO_EVENT_TYPE_E event_type, void (*event_callback)(void *event_info));
+
+/**
+ * @param[in] uint32_t pipeline_id:pipeline id ; 软件通道id;range:[0, 23],default:0
+ * @param[in] VIO_MODULE_TYPE_E module_type：模块类型编号
+ * @param[in] VIO_INFO_E info_type 信息类型
+ */
+int32_t hb_vpm_get_info(uint32_t pipeline_id, VIO_MODULE_TYPE_E module_type, VIO_INFO_E info_type, void *info);
+
 #ifdef __cplusplus
 }
 #endif

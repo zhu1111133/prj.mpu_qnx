@@ -356,7 +356,8 @@ int32_t cam_recov_init(void)
 		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
 		bit = (int32_t)(0x1u << (uint32_t)i);
 		queue_manage_work = &g_cam_recov_mgr->queue_work[i];
-		if ((queue_manage_work->thread_id == 0) && (queue_manage_work->port_mask != 0)) {
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4.01
+		if ((queue_manage_work->thread_id == 0U) && (queue_manage_work->port_mask != 0)) {
 			queue_manage_work->work_id = i;
 			queue_manage_work->mgr = g_cam_recov_mgr;
 			queue_manage_work->add_idx = 0;
@@ -378,7 +379,8 @@ int32_t cam_recov_init(void)
 			queue_work_mask |= bit;
 		}
 		work = &g_cam_recov_mgr->work[i];
-		if ((work->thread_id == 0) && (work->port_mask != 0)) {
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4.01
+		if ((work->thread_id == 0U) && (work->port_mask != 0)) {
 			work->work_id = i;
 			work->mgr = g_cam_recov_mgr;
 			sem_init(&work->recov_sem, 0, 0);

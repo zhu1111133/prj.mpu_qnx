@@ -6,8 +6,10 @@
 #ifndef HOBOT_JPU_USER_H
 #define HOBOT_JPU_USER_H
 
-#ifndef __QNX__
+#ifdef __linux__
 #include <linux/types.h>
+#else
+#include "linux_compat/types.h"
 #endif
 #include "inc/hb_media_codec.h"
 

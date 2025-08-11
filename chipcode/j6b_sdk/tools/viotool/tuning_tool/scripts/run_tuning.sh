@@ -24,7 +24,8 @@ exec_bin=/app/utils/tuning_tool/bin/tuning_bin
 # WMODE -- work mode: feedback/sensor
 # FFMT  -- fb raw format: raw8/raw12/raw16
 # FLOOP -- fb loop count
-# FPATH -- fb path
+# INPUT_PATH -- input path
+# OUTPUT_PATH -- output path
 # AEINFO-- ae feedback
 # CONTEXT  -- context feedback
 # DUMP_CNT -- dump count before scanf
@@ -50,7 +51,8 @@ exec_params_default()
 	# isp fb config.
 	FFMT=
 	FLOOP=3000000
-	FPATH=./
+	INPUT_PATH=./
+	OUTPUT_PATH=./
 	SET_AEINFO=
 	GET_AEINFO=
 	SET_CONTEXT=
@@ -62,6 +64,10 @@ exec_params_default()
 	YNR=
 	YNR_DEBUG=
 	DUAL_SENSOR=
+
+	# codec config
+	QUALITY_FACTOR=
+	CODEC=
 }
 
 # bin params show.
@@ -223,18 +229,22 @@ exec_params_get()
 	exec_params="${exec_params} -c ${CPATH}/${CJSON} -i ${CID}"
 
 
-	if [ ${WMODE} -eq 2 ]; then
+	if [[ ${WMODE} -eq 2 || ${WMODE} -eq 3 || ${WMODE} -eq 4 ]] ; then
 		if [ -z "${FFMT}" ] || [ ${FFMT} -lt 1 ] || [ ${FFMT} -gt 4 ]; then
 			echo "** FFMT not supported: ${FFMT}"
 			exit 1
 		fi
 		exec_params="${exec_params} -F ${FFMT}"
 
-		# Specify the dirpath for feedback
-		if [ -n "${FPATH}" ] && [ -d ${FPATH} ]; then
-			exec_params="${exec_params} -D ${FPATH}"
+		# Specify the dirpath for feedback	
+		if [ -n "${INPUT_PATH}" ] && [ -d ${INPUT_PATH} ]; then
+			exec_params="${exec_params} -D ${INPUT_PATH}"
 		fi
 
+		if [ -n "${OUTPUT_PATH}" ] && [ -d ${OUTPUT_PATH} ]; then
+			exec_params="${exec_params} -o ${OUTPUT_PATH}"
+		fi
+		
 		exec_params="${exec_params} -l ${FLOOP}"
 
 		# modify isp output format
@@ -270,7 +280,7 @@ exec_params_get()
 			RTIME=$((0x7FFFFFFF))
 		fi
 	fi
-	exec_params="${exec_params} -r ${RTIME}"
+	exec_params="${exec_params} -r ${RTIME}"	
 	if [ ! "0" -eq "${HBPLAYER}" ]; then
 		exec_params="${exec_params} -E ${HBPLAYER}"
 	fi
@@ -285,6 +295,14 @@ exec_params_get()
 
 	if [ ! -z "${DUAL_SENSOR}" ]; then
 		exec_params="${exec_params} -M ${DUAL_SENSOR}"
+	fi
+
+	if [ ! -z "${QUALITY_FACTOR}" ]; then
+		exec_params="${exec_params} -q ${QUALITY_FACTOR}"
+	fi
+
+	if [ ! -z "${CODEC}" ]; then
+		exec_params="${exec_params} -e ${CODEC}"
 	fi
 }
 
@@ -666,7 +684,7 @@ exec_fmt=
 for arg in "$@"; do
 	if [ "${arg}" == "-h" ]; then
 cat <<EOF
-`basename $0` [.sh] [#] [r#] [g#] [G#] [D#] [E] [a] [x#] [n] [-h]
+`basename $0` [.sh] [#] [r#] [g#] [G#] [D#] [E] [a] [x#] [n] [-h] [b#] [B#] [z#] [Z#] [m#] [input=#] [output=#] [Y#] [q#] [e#]
   .sh      -- case menu files, default as ${menu_file}
   #        -- menu select index list
   r#       -- runtime seconds
@@ -674,10 +692,20 @@ cat <<EOF
   G#       -- kernel loglevel
   D#       -- isp dump(-M 8 -D 1): cnt default ${dump_cnt}
   a        -- run with yuv+raw16(A for yuv+raw12, a# for oth fmt) for hbplayer
-  E        -- enable ae_info for isp feedback
+  E        -- enable hbplayer
   x#       -- show all support items as depth
   n        -- not run, only show info
   -h       -- show this help tips
+  b#       -- get ae info
+  B#       -- set ae info
+  z#       -- get context
+  Z#       -- set context
+  input=#  -- input path
+  output=# -- output path
+  m#       -- mode 1 sensor 2 fb 3 multi_fb(jpeg)
+  Y#       -- ynr debug
+  q#       -- codec_quality_factor, default 50
+  e#       -- enable codec, default 0
 EOF
 		exit 0
 	elif [ "${arg:0-3}" == ".sh" ]; then
@@ -715,10 +743,20 @@ EOF
 		FLOOP="${arg/l/}"
 	elif [ "${arg/E[0-9]*/}" == "" ]; then
 		HBPLAYER="${arg/E/}"
+	elif [ "${arg/e[0-9]*/}" == "" ]; then
+		CODEC="${arg/e/}"
 	elif [ "${arg/y[0-9]*/}" == "" ]; then
 		YNR="${arg/y/}"
 	elif [ "${arg/Y[0-9]*/}" == "" ]; then
 		YNR_DEBUG="${arg/Y/}"
+	elif [ "${arg/input=*/}" == "" ]; then
+		INPUT_PATH="${arg/input=/}"
+	elif [ "${arg/output=*/}" == "" ]; then
+		OUTPUT_PATH="${arg/output=/}"
+	elif [ "${arg/m[0-9]/}" == "" ]; then
+		WMODE="${arg/m/}"
+	elif [ "${arg/q[0-9]*/}" == "" ]; then
+		QUALITY_FACTOR="${arg/q/}"
 	elif [ "${arg}" == "n" ]; then
 		notrun=y
 	else

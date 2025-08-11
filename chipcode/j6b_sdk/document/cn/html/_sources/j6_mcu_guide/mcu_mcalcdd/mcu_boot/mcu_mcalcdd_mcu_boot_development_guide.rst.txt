@@ -1,0 +1,194 @@
+MCU Boot 方案设计
+====================
+
+.. _MCU Boot 方案设计:
+
+整体Boot流程
+-----------------
+
+Boot模块详细介绍可参考 :doc:`J6X Boot Mode <../../../j6_sysdev/boot/j6_sysdev_boot_bootmode>`
+
+整体Boot流程如下图所示：
+
+
+使用Flash存放Boardid
+----------------------
+
+使用Flash存放Boardid流程如下图所示：
+
+.. image:: media/sbl_flash_boardid.png
+    :align: center
+
+Flash内存中存放Boardid数据的具体地址 :ref:`Flash 分区表 <section-fpt>`
+
+
+MCU Boot简述
+-----------------
+
+在MCU Boot的执行流程时：
+
+1. 首先需要完成一些必要模块的初始化；
+
+2. 然后根据BootInfo解析启动方式；
+
+3. 再根据启动方式选择镜像的加载方式；
+
+4. 完成镜像的加载后，对镜像进行校验，校验通过则执行镜像，否则进入到错误处理流程。
+
+模块初始化
+-----------------
+
+相关模块以及初始化功能说明：
+
+- Syscnt：开启系统时钟源。
+- Uart：初始化Uart模块。
+- MCUsysClk：MCU 外设时钟配置。
+- ADC：根据ADC接口获取Boardid。
+- PmicGpio：根据Boardid识别板子类型，对相关PmicGpio进行配置。
+- CrcHw：硬件Crc初始化。
+- Fls：初始化Flash模块。
+- Gic：初始化Gic（Secure模式才会执行）。
+- Ipc_Irq：注册Secure模式下使用到的Ipc的中断处理函数（Secure模式才会执行）。
+- Ipc：初始化Ipc模块（Secure模式才会执行）。
+- Crypto：初始化Crypto模块（Secure模式才会执行）。
+- Usb：初始化Usb模块（Usb下载方式才会执行）。
+
+获取BootInfo
+-----------------
+
+MCU Boot获取BootInfo流程如下图所示：
+
+.. image:: media/BootInfo.png
+    :align: center
+
+BootStrap根据硬件拨码配置；AonBootInfo的值存放Aon寄存器，默认无效；BootCount的值也是存放在Aon寄存器，由BootRom进行累加。
+
+BootMode3情况下，启动模式设置为NonSecure；BootMode1情况下设置为Secure。
+
+
+PmicGpio配置
+-----------------
+
+由于Serial下载模式，需要将SPL镜像下载到Main域，这个时候需要提前给Main域上电，因此需要使能Main域的Pmic然后调用Main域上电的函数给Main域上电。
+
+加载镜像
+-----------------
+
+根据BootInfo选择加载镜像的方式：
+
+- BootDownloadSrc分为 Flash、Serial两种；
+
+- Serial模式根据BootSrc分为：Uart和Usb两种。
+
+校验、执行镜像
+-----------------
+
+NonSecure（Flash）、Secure模式下需要校验镜像。
+
+NonSecure Flash模式需要分别对镜像的Header和Code做Crc校验。
+
+Secure模式下：
+
+- 先计算镜像Header的Hash；再对Header的Hash进行验签。
+
+- 镜像的Header校验通过后，再对镜像的Code做一遍上述操作。
+
+- 镜像Header和Code的校验都通过之后，跳转到镜像的执行地址，执行对应的镜像。
+
+密钥更换
+-----------------
+
+SBL侧使用的密钥更换流程可参考 :ref:`SBL安全启动介绍 <SBL安全启动介绍>`
+
+MCU Boot
+-----------------
+
+MCU Boot分为了两个阶段，SBL Boot和 MCU Boot。
+
+Flash下载模式，SBL 阶段下载、校验、运行MCU镜像；MCU Boot阶段下载、校验、运行SPL镜像。
+
+Serial下载模式，SBL 阶段下载、校验SPL、MCU镜像，再运行MCU镜像。考虑到SPL镜像启动后同样需要使用Usb驱动，
+为避免同时有两个Usb驱动工作的情况，SPL镜像加载完成后并不会立刻执行，而是在MCU Boot阶段执行SPL镜像。
+
+.. attention::
+
+	Secure模式，Flash启动时MCU镜像需要保证Crypto以及Crypto使用到的IPC、相关中断正常使用，否则MCU镜像在校验SPL镜像时会出现验签失败的情况。
+
+Main Boot
+-----------------
+
+SPL镜像完成DDR初始化后会在Aonsram中写一个标记，MCU镜像有一个task在循环监测标记是否被设置，标记被设置后需要使用DDR的模块才会做初始化操作，
+比如PwrIf、Scmi等。SPL镜像运行结束，Main Boot进入到bl31阶段时，会判断MCU镜像中的ScmiProcess是否在运行，有一个10秒的等待。
+MCU镜像中Scmi初始化完成，ScmiProcess运行后，bl31就会继续执行。
+
+异常重启说明
+-----------------
+
+MCU Boot阶段记录的重启原因统一用SBL Panic记录，启动log中SBL version
+在镜像下载、校验失败情况下执行重启流程。
+
+镜像下载失败场景举例：
+1.  解析出来的镜像地址是个异常地址，比如使用32M flash，但是镜像地址在32M~64M之间；
+2.  镜像length是个异常数据，导致超出flash地址范围。
+
+镜像校验失败场景举例：
+1.  镜像被破坏导致镜像校验失败；
+2.  镜像存放的sram异常导致镜像校验失败，比如存放SPL镜像的vdsp sram异常或未正常初始化导致SPL镜像镜像校验失败；
+3.  密钥更换导致镜像验签失败；
+4.  Crypto使用的中断关闭，导致调用Crypto接口进行Hash计算、验签失败。
+
+MCU Boot进入Recovery分区机制
+------------------------------
+
+.. _MCU Boot进入Recovery分区机制:
+
+MCU Boot以下情况会进入到Recovery分区：
+
+
+2.  Aon寄存器recovery_cmd标记位被置为0x5；
+3.  Misc分区解析出的Slot数据，A/B分区都被标记为已损坏。
+
+Rom BootCount说明
+------------------------------
+
+.. _Rom BootCount说明:
+
+1. 主备分区根据rom bootcount来判断，该count 寄存器在rom启动时自增；
+2. MCU Only模式中，Autosar阶段判断启动模式时（normal/mcu only），如果是mcu only，mcu会将rom bootcount清0；
+3. uboot在响应reset命令进行重启前，会将rom bootcount清0；
+4. 正常进入kernel才会将rom bootcount清0，如果测试case未能正常进入到kernel，需要在mcu侧主动调用Bl_ClearBootCount接口将rom bootcount清0.
+
+
+SBL内板级特制化架构
+------------------------------
+
+.. _SBL内板级特制化架构:
+
+因部分IO在SBL内做功能配置的需求，以及其他板级特制化功能要求，SBL内实现了板级特制化框架，用以提供给客户使用
+
+1. 框架介绍
+
+板级特制化结构图如下图所示：
+
+.. image:: media/Boot.png
+    :align: center
+
+2. handle功能接口介绍
+
+- Handler_General_Init：SBL所使用特制化外设功能初始化，如I2C，PORT。
+- Handler_Pmic_Init: 如若需要初始化PMIC，则在该回调内编码，注意，软件复位场景PMIC WDG依然在运行，如需使用喂狗，无需做PMIC Init。
+- Handler_p_Feed：喂狗逻辑具体编码执行。
+- Handler_p_CloseDog：关狗逻辑具体编码执行。
+- Handler_p_PmicGpio：PMIC GPIO配置编码。
+- Handler_Pmic_Deinit：PMIC DeInit逻辑编码。
+- Handler_General_Deinit：SBL所使用特制化外设功能反初始化，注销相应资源，防止影响到Autosar的使用。
+
+3. 如何使用该框架
+
+- 本节以PORT模块为例，介绍如何使用该框架，除非特殊说明，否则以下所涉及的代码路径均位于BootLoader/BoardId/
+- 首先准备好配置文件Port_PBcfg.c，参考Config/xxx/xxxx/Port/src路径下的Port_PBcfg.c。
+- 修改Port_PBcfg.c文件，Port_McuPinConfigs只需放置需要用到的IO配置即可。
+- sys/路径下源文件内定义Board_Customer.c，并仿照其他板级源文件具体编码即可。
+- Board_main.c文件Board_GetType接口内根据自己板子的Board ID，编写获取BoardData_Type类型全局变量的地址，这里假设全局变量名为Customer_Data。
+- Handler_General_Init初始化：调用位置首先要保证在SBL读取Board ID之后，SBL路径下main.c有调用示例。
+- 在完成相关功能后要保证调用Handler_General_Deinit以注销相应外设资源，否则会影响Autosar的使用。

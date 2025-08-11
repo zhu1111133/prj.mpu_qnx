@@ -15,6 +15,9 @@
  */
 #ifndef HOBOT_IDU_VNODE_DEBUG_H
 #define HOBOT_IDU_VNODE_DEBUG_H
+#ifdef __linux__
+#include <linux/debugfs.h>
+#endif
 #include "hobot_idu_vnode_dev.h"
 
 extern struct hobot_idu_debug_priv *g_debug_priv[IDU_DEV_NUM];

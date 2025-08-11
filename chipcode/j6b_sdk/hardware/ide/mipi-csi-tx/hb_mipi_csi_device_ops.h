@@ -5,19 +5,33 @@
  ***/
 #ifndef HB_MIPI_CSI_DEVICE_OPS_H
 #define HB_MIPI_CSI_DEVICE_OPS_H
-
-
+#ifdef __linux__
+#include <linux/types.h>
+#endif
 #include "hb_mipi_common.h"
 #include "hb_mipi_csi_device.h"
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 #include "hardware/hb_mipi_csi_device_reg.h"
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+#include "hardware/hb_mipi_csi_device_reg_j6p.h"
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#include "hardware/hb_mipi_csi_device_reg_v4_j6b.h"
+#endif
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#define MIPI_CSI_TX_CFGCLK_MHZ		26000000UL
+#else
 #define MIPI_CSI_TX_CFGCLK_MHZ		24000000UL
+#endif
+
 #ifdef CONFIG_HOBOT_CHIP_J6X
 #define MIPI_CSI_TX_REFCLK_MHZ		26000000UL
 #else
 #define MIPI_CSI_TX_REFCLK_MHZ		24000000UL
 #endif
+
 #define MIPI_CSI_TX_APBCLK_MHZ		24000000UL
+
 #ifdef CONFIG_DISP_SPARKLER_DEBUG
 #define  MIPI_DEV_SPARKLER_CLK	6250000
 #endif

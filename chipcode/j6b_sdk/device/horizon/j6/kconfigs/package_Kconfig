@@ -1,5 +1,13 @@
 menu "Pakcage Configurations"
 
+menu "qnx"
+
+config HB_PKG_QNX
+	bool "Build Qnx"
+	default y
+
+endmenu
+
 menu "hbbin"
 
 config HB_PKG_HBBIN
@@ -11,20 +19,6 @@ config HB_PKG_HBBIN_PATH
 	depends on HB_PKG_HBBIN
 	string "Path to package hbbin"
 	default "hbbin"
-
-endmenu
-
-menu "prebuilts"
-
-source "prebuilts/recovery_rootfs/Kconfig"
-
-source "prebuilts/deb_package/Kconfig"
-
-source "prebuilts/deb_package/hbre_hijack/bpu_fw/Kconfig"
-
-source "prebuilts/deb_package/hbre_hijack/libbpu/Kconfig"
-
-source "prebuilts/deb_package/hbre_hijack/stl/Kconfig"
 
 endmenu
 
@@ -54,138 +48,139 @@ config HB_PKG_OPTEE_PATH
 
 endmenu
 
-menu "kernel"
-
-config HB_PKG_KERNEL
-	bool "Build package kernel"
-	default y
-
-config HB_PKG_KERNEL_PATH
-	depends on HB_PKG_KERNEL
-	string "Path to package kernel"
-	default "kernel"
-
-config HB_PKG_SUPPORT_KERNEL_DEB
-	bool "Build support kernel make deb"
-	default n
-
-endmenu
-
 menu "hbre"
 
 config HB_COMP_HBRE
 	bool "Build all packages in component hbre"
 	default y
 
-source "hbre/secure_storage/Kconfig"
-
-source "hbre/otaupdate/Kconfig"
-
-source "hbre/boot-utils/hb-init-scripts/Kconfig"
-
-source "hbre/boot-utils/hb-configs/Kconfig"
-
-source "hbre/hbutils/Kconfig"
-
-source "hbre/libhbmem/Kconfig"
-
-source "hbre/camsys/libcam/Kconfig"
-
+source "hbre/camsys/libcam/Kconfig.qnx"
+source "hbre/camsys/libvio/Kconfig.qnx"
+source "hbre/camsys/libvpf/Kconfig.qnx"
+source "hbre/camsys/libvpfhl/Kconfig.qnx"
+source "hbre/camsys/txser-adapter/Kconfig.qnx"
+source "hbre/hbutils/hrut_remoteproc_timesync/Kconfig"
+source "hbre/hbutils/boardinfo/Kconfig.qnx"
+source "hbre/libarmce/Kconfig"
+source "hbre/libautosense/Kconfig.qnx"
+source "hbre/libdisp/Kconfig.qnx"
+source "hbre/libefuse/Kconfig.qnx"
 source "hbre/libfusa/diaglib/Kconfig"
-
-source "hbre/libfusa/stl_service/Kconfig"
-
-source "hbre/camsys/libvpf/Kconfig"
-
-source "hbre/camsys/libvio/Kconfig"
-
-source "hbre/camsys/libvpfhl/Kconfig"
-
-source "hbre/libautosense/Kconfig"
-
-source "hbre/libefuse/Kconfig"
-
-source "hbre/libhsm-update/Kconfig"
-
-source "hbre/liblifecycle/Kconfig"
-
-source "hbre/libload-hbm/Kconfig"
-
-source "hbre/libhsm-prov/Kconfig"
-
-source "hbre/libhost-prov/Kconfig"
-
-source "hbre/libmm/Kconfig"
-
-source "hbre/cgroup/Kconfig"
-
-source "hbre/virt_can/Kconfig"
-
-source "hbre/timesync/Kconfig"
-
+source "hbre/libfusa/stl_service/Kconfig.qnx"
+source "hbre/libhbmem/Kconfig.qnx"
+source "hbre/libmm/Kconfig.qnx"
+source "hbre/libhb_crypto/Kconfig.qnx"
 source "hbre/libipc/librpmsg/Kconfig"
-
-source "hbre/libipc/libipcfhal/Kconfig"
-
-source "hbre/libhbpcie/Kconfig"
-
-source "hbre/libhbpciehl/Kconfig"
-
-source "hbre/libsystrace/Kconfig"
-
-source "hbre/stackdump/Kconfig"
-
-source "hbre/libdisp/Kconfig"
-
+source "hbre/liblifecycle/Kconfig.qnx"
+source "hbre/libotfcrc/Kconfig"
 source "hbre/libvdsp/Kconfig"
-
-source "hbre/libhb_crypto/Kconfig"
-
-source "hbre/openssl-engine/Kconfig"
-
 source "hbre/power-ctl/Kconfig"
+source "hbre/timesync/Kconfig.qnx"
+source "hbre/libipc/libipcfhal/Kconfig.qnx"
+source "hbre/openssl-engine/Kconfig.qnx"
+source "hbre/secure_storage/Kconfig.qnx"
+source "hbre/hbutils/security_policies/Kconfig"
+source "hbre/hbutils/log/Kconfig"
+source "hbre/hbutils/utility/Kconfig"
+source "hbre/otaupdate/Kconfig.qnx"
+source "hbre/boot-utils/hb-init-scripts/Kconfig"
+source "hbre/virt_can/Kconfig"
+source "hbre/libhsm-prov/Kconfig.qnx"
+source "hbre/libhost-prov/Kconfig.qnx"
+source "hbre/hbutils/hrut_ddr/Kconfig.qnx"
+source "hbre/hbutils/hrut_ddr_ecc/Kconfig.qnx"
+source "hbre/hbutils/qveeprom/Kconfig.qnx"
+source "hbre/hbutils/hrut_ipfull/Kconfig.qnx"
+source "hbre/hbutils/hrut_mac/Kconfig.qnx"
 
-source "hbre/perflock/Kconfig"
-
-source "hbre/gpu/Kconfig"
-
-source "vdsp_fw/Kconfig"
 
 endmenu
 
 menu "prebuilts_third_party"
 
-source "external/glm/Kconfig"
-
+source "external/Kconfig"
 source "external/liblog/Kconfig"
-
-source "external/libdrm/Kconfig"
-
-source "external/vulkan_loader/Kconfig"
-
-source "external/wayland/Kconfig"
-
-source "external/minizip/Kconfig"
-
-source "external/selinux/Kconfig"
-
-source "external/optee_client/Kconfig"
 
 endmenu
 
 menu "tools"
 
 source "tools/misc_tools/Kconfig"
-
+source "tools/viotool/libhbplayer/Kconfig"
+source "tools/viotool/tuning_tool/Kconfig"
 source "tools/misc_tools/provision_tool/provision_tool/Kconfig"
 
-source "tools/misc_tools/factory_tools/Kconfig"
 
-source "tools/viotool/libhbplayer/Kconfig"
+endmenu
 
-source "tools/viotool/tuning_tool/Kconfig"
+menu "prebuilt"
 
-source "tools/hobot-monitor/Kconfig"
+source "prebuilt/kconfig/libbpu/Kconfig"
+source "prebuilt/deb_package/hbre_hijack/stl/Kconfig.qnx"
+
+endmenu
+
+endmenu
+
+menu "Hardware Configurations"
+
+menu "hardware"
+
+config HB_COMP_HARDWARE
+    bool "Build all packages in component hardware"
+    default y
+
+source "hardware/basesys-qnx/boardinfo/Kconfig"
+source "hardware/basesys-qnx/libof/Kconfig"
+source "hardware/basesys-qnx/sysfs/Kconfig"
+source "hardware/basesys-qnx/cpu/stl/Kconfig"
+source "hardware/basesys-qnx/apbtimer/Kconfig"
+source "hardware/basesys-qnx/libregmap/Kconfig"
+source "hardware/basesys-qnx/interrupt/Kconfig"
+source "hardware/basesys-qnx/libinterrupt/Kconfig"
+source "hardware/basesys-qnx/libfusa-driver/Kconfig"
+source "hardware/basesys-qnx/gpio/Kconfig.qnx"
+source "hardware/basesys-qnx/pinctrl/Kconfig.qnx"
+source "hardware/basesys-qnx/ion/Kconfig.qnx"
+source "hardware/basesys-qnx/ion_client/Kconfig"
+source "hardware/bpu/Kconfig.qnx"
+source "hardware/camsys/Kconfig.qnx"
+source "hardware/videosys/Kconfig.qnx"
+source "hardware/basesys-qnx/rtc/Kconfig"
+source "hardware/basesys-qnx/pps/Kconfig"
+source "hardware/basesys-qnx/ptp/Kconfig"
+source "hardware/basesys-qnx/libptpclock/Kconfig"
+source "hardware/basesys-qnx/global_time/Kconfig"
+source "hardware/basesys-qnx/libglobaltime/Kconfig"
+source "hardware/basesys-qnx/libpwm/Kconfig"
+source "hardware/basesys-qnx/i2c/j6/Kconfig"
+source "hardware/basesys-qnx/tee/optee_service/Kconfig"
+source "hardware/basesys-qnx/tee/security/Kconfig.qnx"
+source "hardware/basesys-qnx/hb_reboot/Kconfig"
+source "hardware/basesys-qnx/bootloader_log/Kconfig.qnx"
+source "hardware/basesys-qnx/smmu/Kconfig.qnx"
+source "hardware/basesys-qnx/litemmu/Kconfig.qnx"
+
+
+source "hardware/basesys-common/mailbox/Kconfig.qnx"
+source "hardware/basesys-common/regmap/Kconfig.qnx"
+source "hardware/basesys-common/remoteproc/Kconfig.qnx"
+source "hardware/basesys-common/fusa/Kconfig.qnx"
+
+source "hardware/minsys-qnx/StartupKconfig"
+source "vdsp_fw/Kconfig"
+source "hardware/basesys-qnx/scmi/Kconfig"
+source "hardware/basesys-qnx/reset/Kconfig"
+source "hardware/basesys-qnx/vspiflash/Kconfig.qnx"
+source "hardware/basesys-qnx/bl31_log/Kconfig.qnx"
+source "hardware/basesys-qnx/ddr_monitor/Kconfig.qnx"
+source "hardware/basesys-qnx/testinitrc/Kconfig"
+source "hardware/basesys-qnx/watchdog/Kconfig.qnx"
+source "hardware/bsp-qnx/src/hardware/spi/Kconfig"
+source "hardware/bsp-qnx/src/hardware/devc/Kconfig"
+source "hardware/bsp-qnx/src/hardware/lib/dma/j6e-mdma/Kconfig"
+source "hardware/bsp-qnx/src/hardware/lib/dma/j6e-pdma/Kconfig"
+source "hardware/bsp-qnx/src/hardware/devs/dwceqos/Kconfig"
 
 endmenu
 

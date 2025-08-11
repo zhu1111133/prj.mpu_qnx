@@ -28,16 +28,15 @@ function handle_vendor()
 		append_line "source \"${project_dir_rel}/kconfigs/toolchain_Kconfig\"\n" "${project_kconfig_f}"
 		append_line "source \"${project_dir_rel}/kconfigs/partition_Kconfig\"\n" "${project_kconfig_f}"
 		append_line "source \"${project_dir_rel}/kconfigs/out_dir_Kconfig\"\n" "${project_kconfig_f}"
-		append_line "source \"${project_dir_rel}/kconfigs/package_Kconfig.qnx\"\n" "${project_kconfig_f}"
-		append_line "source \"${project_dir_rel}/kconfigs/sample_Kconfig.qnx\"\n" "${project_kconfig_f}"
-		append_line "source \"${project_dir_rel}/kconfigs/hardware_Kconfig\"\n" "${project_kconfig_f}"
+		append_line "source \"${project_dir_rel}/kconfigs/package_Kconfig\"\n" "${project_kconfig_f}"
+		append_line "source \"${project_dir_rel}/kconfigs/sample_Kconfig\"\n" "${project_kconfig_f}"
 		if [ -e "${HR_TOP_DIR}/test/qualitytest/IntegrationTest_Kconfig" ]; then
-			append_line "source \"test/qualitytest/IntegrationTest_Kconfig.qnx\"\n" "${project_kconfig_f}"
+			append_line "source \"test/qualitytest/IntegrationTest_Kconfig\"\n" "${project_kconfig_f}"
 		fi
 		if [ -e "${HR_TOP_DIR}/test/qualitytest/QualificationTest_Kconfig" ]; then
-			append_line "source \"test/qualitytest/QualificationTest_Kconfig.qnx\"\n" "${project_kconfig_f}"
+			append_line "source \"test/qualitytest/QualificationTest_Kconfig\"\n" "${project_kconfig_f}"
 		fi
-	done  <<< $(ls -d ${vendor_dir}/*/)
+	done  <<< $(ls -d ${vendor_dir}/${CHIP_DIR}/)
 	append_line "endmenu\n" "${vendor_kconfig_f}"
 }
 
@@ -53,6 +52,7 @@ fi
 mkdir -p "${GEN_KCONFIG_DIR}"
 touch "${VENDOR_KCONFIG_MAIN_F}"
 
+source ${HR_TOP_DIR}/out/.env
 ls -d ${HR_DEVICE_DIR}/*/ | while read -r vendor_dir
 do
 	if [[ "${vendor_dir}" == *"common"* ]]; then

@@ -54,6 +54,8 @@ static struct vio_reg_def gdc_regs[NUM_OF_GDC_REG]={
 	{"GDC_AXI_SETTING_CONFIG_READER",   0x00a8, RW, 0x100F},
 	{"GDC_AXI_SETTING_TILE_READER",     0x00ac, RW, 0x100F},
 	{"GDC_AXI_SETTING_TILE_WRITER",     0x00b0, RW, 0x100F},
+	{"GDC_INT_MASK",		    0x0204, RW, 0x1},
+	{"GDC_INT_STATUS",		    0x0208, W1C, 0x0},
 	{"GDC_FUSA_PWD",		    0x0300, FUSA_RW, 0x0},
 	{"GDC_FUSA_INT_MASK",		    0x0308, FUSA_RW, 0x0},
 	{"GDC_FUSA_INT_STATUS",		    0x0310, FUSA_W1C, 0x0},
@@ -599,10 +601,14 @@ void gdc_fusa_set_pwd(void __iomem *base_addr, u32 pwd)
  * @callergraph
  * @design
  */
-void gdc_fusa_set_irq_mask(void __iomem *base_addr, u32 mask)
+void gdc_set_irq_mask(void __iomem *base_addr, u32 mask)
 {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	vio_hw_set_field(base_addr, &gdc_regs[GDC_FUSA_INT_MASK],
 		&gdc_fields[GDC_F_IRQ_MASK], mask);
+#else
+	vio_hw_set_reg(base_addr, &gdc_regs[GDC_INT_MASK], mask);
+#endif
 }
 
 /**
@@ -619,12 +625,17 @@ void gdc_fusa_set_irq_mask(void __iomem *base_addr, u32 mask)
  * @callergraph
  * @design
  */
-u32 gdc_fusa_get_irq_status(void __iomem *base_addr)
+u32 gdc_get_irq_status(void __iomem *base_addr)
 {
 	u32 status;
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	status = vio_hw_get_reg(base_addr, &gdc_regs[GDC_FUSA_INT_STATUS]);
 	vio_hw_set_reg(base_addr, &gdc_regs[GDC_FUSA_INT_STATUS], status);
+#else
+	status = vio_hw_get_reg(base_addr, &gdc_regs[GDC_INT_STATUS]);
+	vio_hw_set_reg(base_addr, &gdc_regs[GDC_INT_STATUS], status);
+#endif
 
 	return status;
 }

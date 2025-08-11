@@ -679,7 +679,7 @@ BOOL GetJpgEncOpenParam(JpgEncOpenParam *pEncOP, JpgEncConfig *pEncConfig)
     return TRUE;
 }
 
-int StoreYuvImageBurstFormat_V20(int chromaStride, Uint8 * dst, int picWidth, int picHeight, Uint32 bitDepth,
+int StoreYuvImageBurstFormat_V20(Uint32 coreIdx, int chromaStride, Uint8 * dst, int picWidth, int picHeight, Uint32 bitDepth,
     int addrY, int addrCb, int addrCr, int stride, JpgFrameFormat format, int endian, 
     JpgCbCrInterLeave interLeave, PackedFormat packed)
 {
@@ -765,7 +765,7 @@ int StoreYuvImageBurstFormat_V20(int chromaStride, Uint8 * dst, int picWidth, in
 
     if ((picWidth == stride) && (chromaWidth == chromaStride_i))
     {
-        JpuReadMem(addr, (Uint8 *)( puc ), lumaSize, endian);
+        JpuReadMem(coreIdx, addr, (Uint8 *)( puc ), lumaSize, endian);
 
         if(packed)
             return size;
@@ -774,23 +774,23 @@ int StoreYuvImageBurstFormat_V20(int chromaStride, Uint8 * dst, int picWidth, in
         {
             puc = dst + lumaSize;
             addr = addrCb;
-            JpuReadMem(addr, (Uint8 *)(puc), chromaSize, endian);
+            JpuReadMem(coreIdx, addr, (Uint8 *)(puc), chromaSize, endian);
         }
         else
         {
             puc = dst + lumaSize;
             addr = addrCb;
-            JpuReadMem(addr, (Uint8 *)(puc), chromaSize, endian);
+            JpuReadMem(coreIdx, addr, (Uint8 *)(puc), chromaSize, endian);
 
             puc = dst + lumaSize + chromaSize;
             addr = addrCr;
-            JpuReadMem(addr, (Uint8 *)(puc), chromaSize, endian);
+            JpuReadMem(coreIdx, addr, (Uint8 *)(puc), chromaSize, endian);
         }
     }
     else
     {
         for (y = 0; y < nY; ++y) {
-            JpuReadMem(addr + stride * y, (Uint8 *)(puc + y * picWidth), picWidth,  endian);
+            JpuReadMem(coreIdx, addr + stride * y, (Uint8 *)(puc + y * picWidth), picWidth,  endian);
         }
 
         if(packed)
@@ -802,7 +802,7 @@ int StoreYuvImageBurstFormat_V20(int chromaStride, Uint8 * dst, int picWidth, in
             puc = dst + lumaSize;
             addr = addrCb;
             for (y = 0; y < (chromaHeight/2); ++y) {
-                JpuReadMem(addr + (chromaStride_i)*y, (Uint8 *)(puc + y*(chromaWidth)), (chromaWidth), endian);
+                JpuReadMem(coreIdx, addr + (chromaStride_i)*y, (Uint8 *)(puc + y*(chromaWidth)), (chromaWidth), endian);
             }
         }
         else
@@ -810,13 +810,13 @@ int StoreYuvImageBurstFormat_V20(int chromaStride, Uint8 * dst, int picWidth, in
             puc = dst + lumaSize;
             addr = addrCb;
             for (y = 0; y < nCb; ++y) {
-                JpuReadMem(addr + chromaStride_i * y, (Uint8 *)(puc + y * chromaWidth), chromaWidth,  endian);
+                JpuReadMem(coreIdx, addr + chromaStride_i * y, (Uint8 *)(puc + y * chromaWidth), chromaWidth,  endian);
             }
 
             puc = dst + lumaSize + chromaSize;
             addr = addrCr;
             for (y = 0; y < nCr; ++y) {
-                JpuReadMem(addr + chromaStride_i * y, (Uint8 *)(puc + y * chromaWidth), chromaWidth,  endian);
+                JpuReadMem(coreIdx, addr + chromaStride_i * y, (Uint8 *)(puc + y * chromaWidth), chromaWidth,  endian);
             }
 
         }
@@ -1336,6 +1336,7 @@ BOOL ParseMultiLongOptions(TestMultiConfig* config, const char* argName, char* v
 #endif
 
 void DisplayJpgEncodedInformation(
+    Uint32 coreIdx,
     JpgEncHandle       handle,
     Uint32          frameNo,
     JpgEncOutputInfo*  encodedInfo,
@@ -1344,12 +1345,12 @@ void DisplayJpgEncodedInformation(
     Int32           releaseSrcIdx)
 {
     if (encodedInfo == NULL) {
-        VLOG(INFO, "[JPUEncoder]---------------------------------------------------------------------------------------------------------------------------\n");
-        VLOG(INFO, "[JPUEncoder]I     NO     RD_PTR     WR_PTR    YPos    BYTES    HSize    SRCIDX    IDC          CYCLE\n");
-        VLOG(INFO, "[JPUEncoder]---------------------------------------------------------------------------------------------------------------------------\n");
+        VLOG(VERBOSE, "[JPUEncoder]---------------------------------------------------------------------------------------------------------------------------\n");
+        VLOG(VERBOSE, "[JPUEncoder]I     NO     RD_PTR     WR_PTR    YPos    BYTES    HSize    SRCIDX    IDC          CYCLE\n");
+        VLOG(VERBOSE, "[JPUEncoder]---------------------------------------------------------------------------------------------------------------------------\n");
     } else {
-        VLOG(INFO, "[JPUEncoder]%02d %5u   %16llx   %16llx   %5u %8u %8u     %2d      %2d      %10u\n",
-            handle->instIndex, frameNo, encodedInfo->streamRdPtr,
+        VLOG(VERBOSE, "[JPUEncoder][core%02d]%02d %5u   %16llx   %16llx   %5u %8u %8u     %2d      %2d      %10u\n",
+            coreIdx, handle->instIndex, frameNo, encodedInfo->streamRdPtr,
             encodedInfo->streamWrPtr, encodedInfo->encodedSliceYPos,
             encodedInfo->bitstreamSize, headerSize,
             (srcEndFlag == 1 ? -1 : encodedInfo->encSrcIdx),
@@ -1358,18 +1359,19 @@ void DisplayJpgEncodedInformation(
 }
 
 void DisplayJpgDecodedInformation(
+    Uint32 coreIdx,
     JpgDecHandle       handle,
     Uint32          frameNo,
     JpgDecOutputInfo*  decodedInfo,
     Int32           releaseSrcIdx)
 {
     if (decodedInfo == NULL) {
-        VLOG(INFO, "[JPUDecoder]---------------------------------------------------------------------------------------------------------------------------\n");
-        VLOG(INFO, "[JPUDecoder]I     NO     RD_PTR     WR_PTR    FrameStart    ECS_START    BYTES    WxH    SRCIDX    IDC          CYCLE\n");
-        VLOG(INFO, "[JPUDecoder]---------------------------------------------------------------------------------------------------------------------------\n");
+        VLOG(VERBOSE, "[JPUDecoder]---------------------------------------------------------------------------------------------------------------------------\n");
+        VLOG(VERBOSE, "[JPUDecoder]I     NO     RD_PTR     WR_PTR    FrameStart    ECS_START    BYTES    WxH    SRCIDX    IDC          CYCLE\n");
+        VLOG(VERBOSE, "[JPUDecoder]---------------------------------------------------------------------------------------------------------------------------\n");
     } else {
-        VLOG(INFO, "[JPUDecoder]%02d %5u   %8x   %8x    %5u      %8u     %8u  %4dx%4d   %2d      %2d      %10u\n",
-            handle->instIndex, frameNo, decodedInfo->rdPtr,
+        VLOG(VERBOSE, "[JPUDecoder][core%02d]%02d %5u   %8x   %8x    %5u      %8u     %8u  %4dx%4d   %2d      %2d      %10u\n",
+            coreIdx, handle->instIndex, frameNo, decodedInfo->rdPtr,
             decodedInfo->wrPtr, decodedInfo->bytePosFrameStart,
             decodedInfo->ecsPtr,
             decodedInfo->consumedByte, decodedInfo->decPicWidth,

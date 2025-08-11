@@ -283,7 +283,7 @@ static int32_t check_valid(const char *server_name, uint32_t flags,rl_ept_rx_cb_
 }
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-int32_t hb_rpmsg_start_server(const char *server_name, uint32_t flags, rl_ept_rx_cb_t rx_cb,
+int32_t hb_rpmsg_start_server(const char *server_name_fmt, uint32_t flags, rl_ept_rx_cb_t rx_cb,
 			void *rx_cb_data, uint32_t timeout, rpmsg_handle **handle)
 {
 	int32_t ret = 0;
@@ -293,12 +293,15 @@ int32_t hb_rpmsg_start_server(const char *server_name, uint32_t flags, rl_ept_rx
 	uint32_t queue = flags & RPMSG_F_QUEUE_RECV;
 	uint32_t crc_check = flags & RPMSG_F_CRC_CHECK;
 	struct rpmsg_handle_t *phandle = NULL;
+	char server_name[RPMSG_NAME_SIZE];
 
 	// parameter check
-	if ((server_name == NULL) || (handle == NULL)) {
+	if ((server_name_fmt == NULL) || (handle == NULL)) {
 		ret = RPMSG_ERR_INVALID_ARG;
 		return ret;
 	}
+
+	(void)snprintf(server_name, sizeof(server_name), server_name_fmt, xthal_get_prid());
 
 	env_lock_mutex(handle_array->lock);
 	for(i = 0; i < RPMSG_SERVER_MAX; i++) {

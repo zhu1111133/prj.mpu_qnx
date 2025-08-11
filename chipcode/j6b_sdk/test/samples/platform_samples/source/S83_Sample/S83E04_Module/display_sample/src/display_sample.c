@@ -242,6 +242,10 @@ uint32_t hbmem_format_to_bpp(int32_t format)
 		case  MEM_PIX_FMT_RAW8:
 			bpp = 8;
 			break;
+		case (uint32_t)MEM_PIX_FMT_NV12_10_8_8:
+		case (uint32_t)MEM_PIX_FMT_NV12_12_8_8:
+			bpp = 20U;
+			break;
 		default:
 			bpp = 0;
 			break;
@@ -376,6 +380,42 @@ int read_yuv420sp_file(const char *filename, uint8_t *addr0, uint8_t *addr1, uin
 	}
 
 	if (fread(addr1, 1, y_size / 2, Fd) != y_size / 2) {
+		disp_sample_dbg("read bin(%s) to addr fail #2\n", filename);
+		fclose(Fd);
+		return -1;
+	}
+
+	fflush(Fd);
+
+	if (Fd)
+		fclose(Fd);
+
+	disp_sample_dbg("(%s):file read(%s), size(%d)\n", __func__, filename, y_size);
+	return 0;
+}
+
+int read_yuv420sp_1088_file(const char *filename, uint8_t *addr0, uint8_t *addr1, uint32_t y_size, uint32_t uv_size, uint32_t order)
+{
+	if (filename == NULL || addr0 == NULL || y_size == 0) {
+		disp_sample_dbg("ERR(%s):null param.\n", __func__);
+		return -1;
+	}
+
+	FILE *Fd = NULL;
+	Fd = fopen(filename, "r");
+
+	if (Fd == NULL) {
+		disp_sample_dbg("ERR(%s):open(%s) fail\n", __func__, filename);
+		return -1;
+	}
+
+	if (fread(addr0, 1, y_size, Fd) != y_size) {
+		disp_sample_dbg("read bin(%s) to addr fail #1\n", filename);
+		fclose(Fd);
+		return -1;
+	}
+
+	if (fread(addr1, 1, uv_size, Fd) != uv_size) {
 		disp_sample_dbg("read bin(%s) to addr fail #2\n", filename);
 		fclose(Fd);
 		return -1;
@@ -540,6 +580,10 @@ int32_t read_pattern_file(const char* filename, hb_mem_graphic_buf_t *buf)
 		case MEM_PIX_FMT_RGB565:
 		case MEM_PIX_FMT_RAW8:
 			ret = read_packed_file(filename, buf->virt_addr[0], buf->size[0]);
+			break;
+		case MEM_PIX_FMT_NV12_10_8_8:
+		case MEM_PIX_FMT_NV12_12_8_8:
+			ret = read_yuv420sp_1088_file(filename, buf->virt_addr[0], buf->virt_addr[1], buf->size[0], buf->size[1], 0);
 			break;
 		default:
 			ret = -1;
@@ -938,8 +982,8 @@ void* idu_feedback_loopback_work_func(void *data)
 		}
 
 		if (param->set_pattern) {
-			read_pattern_file(param->pattern, &img[i].buffer);
-			disp_sample_dbg("Use set pattern:%s\n", param->pattern);
+			ret = read_pattern_file(param->pattern, &img[i].buffer);
+			disp_sample_dbg("Use set pattern:%s ret=%d\n", param->pattern, ret);
 		}
 	}
 
@@ -1122,8 +1166,8 @@ void* idu_feedback_work_func(void *data)
 		}
 
 		if (param->set_pattern) {
-			read_pattern_file(param->pattern, &img[i].buffer);
-			disp_sample_dbg("Use set pattern:%s\n", param->pattern);
+			ret = read_pattern_file(param->pattern, &img[i].buffer);
+			disp_sample_dbg("Use set pattern:%s ret=%d\n", param->pattern, ret);
 		}
 	}
 

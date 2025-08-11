@@ -1,4 +1,5 @@
 #!/bin/bash -e
+exec 2>&1
 
 function extlinux_conf()
 {
@@ -31,7 +32,11 @@ kernel_release=$(cat ${OUTPUT_BUILD_DIR}/kernel/include/config/kernel.release)
 
 mkdir -p ${DEPLOY_ROOTFS_DIR}/boot/extlinux/
 
-cp -a ${SRC_DEVICE_CONFIG_DIR}/extlinux/${HR_TARGET_PROJECT}_extlinux ${DEPLOY_ROOTFS_DIR}/boot/extlinux/extlinux.conf
+if [ x"${HB_PKG_LANTINHV}" == x"y" ]; then
+	cp -a ${SRC_DEVICE_CONFIG_DIR}/extlinux/${HR_TARGET_PROJECT}_extlinux_lantin ${DEPLOY_ROOTFS_DIR}/boot/extlinux/extlinux.conf
+else
+	cp -a ${SRC_DEVICE_CONFIG_DIR}/extlinux/${HR_TARGET_PROJECT}_extlinux ${DEPLOY_ROOTFS_DIR}/boot/extlinux/extlinux.conf
+fi
 extlinux_conf ${DEPLOY_ROOTFS_DIR}/boot/extlinux/extlinux.conf
 
 prepare_initramfs

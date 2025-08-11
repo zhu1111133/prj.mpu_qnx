@@ -5,9 +5,9 @@
  ***/
 #ifndef __MIPI_DSI_HOST_OPS_H__
 #define __MIPI_DSI_HOST_OPS_H__
-
-
-
+#ifdef __linux__
+#include <linux/types.h>
+#endif
 #include "hb_mipi_dsi_host.h"
 #include "hb_mipi_dsi_host_hsi.h"
 #include "hb_ide_wrapper_hardware.h"

@@ -706,12 +706,12 @@ int32_t hbn_camera_read_register(camera_handle_t cam_fd, camera_reg_type_t type,
 	camera_debug_hcall_ri(hcam);
 
 	if (hcam->camera_index < 0) {
-		cam_err("camera %s change_fps not attach error\n", hcam->cam_config.name);
+		cam_err("camera %s read_register not attach error\n", hcam->cam_config.name);
 		return -HBN_STATUS_CAM_NOT_BINDED;
 	}
 	ret = camera_run_cam_get(hcam->camera_index, NULL, NULL, &sen_if, NULL);
 	if ((ret < 0) || (sen_if == NULL)) {
-		cam_err("camera%d %s change_fps runtime error\n",
+		cam_err("camera%d %s read_register runtime error\n",
 			hcam->camera_index, hcam->cam_config.name);
 		return -HBN_STATUS_CAM_NOT_INITIALIZED;
 	}
@@ -719,6 +719,121 @@ int32_t hbn_camera_read_register(camera_handle_t cam_fd, camera_reg_type_t type,
 	if (ret < 0)
 		cam_err("camera%d %s read_register %d 0x%x error %d\n",
 			hcam->camera_index, hcam->cam_config.name, type, reg_addr, ret);
+
+	camera_debug_hcall_ro(hcam);
+
+	return ret;
+}
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+int32_t hbn_camera_write_register(camera_handle_t cam_fd, camera_reg_type_t type, uint32_t reg_addr, uint32_t reg_value)
+{
+	int32_t ret;
+	camera_handle_st *hcam = camera_handle_st_by_fd(cam_fd, __func__);
+	sensor_info_t *sen_if = NULL;
+
+	if (hcam == NULL)
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4.01
+		//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5.01
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
+		return ((CAMERA_HANDLE_TCHECK(cam_fd)) ? (-HBN_STATUS_CAM_NODE_UNEXIST) : (-HBN_STATUS_CAM_INVALID_NODE));
+	camera_debug_hcall_ri(hcam);
+
+	if (hcam->camera_index < 0) {
+		cam_err("camera %s write_register not attach error\n", hcam->cam_config.name);
+		return -HBN_STATUS_CAM_NOT_BINDED;
+	}
+	ret = camera_run_cam_get(hcam->camera_index, NULL, NULL, &sen_if, NULL);
+	if ((ret < 0) || (sen_if == NULL)) {
+		cam_err("camera%d %s write_register runtime error\n",
+			hcam->camera_index, hcam->cam_config.name);
+		return -HBN_STATUS_CAM_NOT_INITIALIZED;
+	}
+	ret = camera_sensor_write_register(sen_if, type, reg_addr, reg_value);
+	if (ret < 0)
+		cam_err("camera%d %s write_register %d 0x%x=0x%x error %d\n",
+			hcam->camera_index, hcam->cam_config.name, type, reg_addr, reg_value, ret);
+
+	camera_debug_hcall_ro(hcam);
+
+	return ret;
+}
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+int32_t hbn_camera_read_registers(camera_handle_t cam_fd, camera_reg_type_t type, uint32_t *reg_addr,
+		uint32_t *reg_value, uint32_t size_addr, uint32_t size_value)
+{
+	int32_t ret;
+	camera_handle_st *hcam = camera_handle_st_by_fd(cam_fd, __func__);
+	sensor_info_t *sen_if = NULL;
+
+	if (hcam == NULL)
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4.01
+		//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5.01
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
+		return ((CAMERA_HANDLE_TCHECK(cam_fd)) ? (-HBN_STATUS_CAM_NODE_UNEXIST) : (-HBN_STATUS_CAM_INVALID_NODE));
+	if ((reg_addr == NULL) || (reg_value == NULL)) {
+		cam_err("camera read_registers reg_addr %p reg_value %p invalid\n", reg_addr, reg_value);
+		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+	}
+	camera_debug_hcall_ri(hcam);
+
+	if (hcam->camera_index < 0) {
+		cam_err("camera %s read_registers not attach error\n", hcam->cam_config.name);
+		return -HBN_STATUS_CAM_NOT_BINDED;
+	}
+	ret = camera_run_cam_get(hcam->camera_index, NULL, NULL, &sen_if, NULL);
+	if ((ret < 0) || (sen_if == NULL)) {
+		cam_err("camera%d %s read_registers runtime error\n",
+			hcam->camera_index, hcam->cam_config.name);
+		return -HBN_STATUS_CAM_NOT_INITIALIZED;
+	}
+	ret = camera_sensor_read_registers(sen_if, type, reg_addr, reg_value, size_addr, size_value);
+	if (ret < 0)
+		cam_err("camera%d %s read_registers %d 0x%x %d/%d error %d\n",
+			hcam->camera_index, hcam->cam_config.name, type, *reg_addr,
+			size_addr, size_value, ret);
+
+	camera_debug_hcall_ro(hcam);
+
+	return ret;
+}
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+int32_t hbn_camera_write_registers(camera_handle_t cam_fd, camera_reg_type_t type, uint32_t *reg_addr,
+		uint32_t *reg_value, uint32_t *reg_hist, uint32_t size_addr, uint32_t size_value)
+{
+	int32_t ret;
+	camera_handle_st *hcam = camera_handle_st_by_fd(cam_fd, __func__);
+	sensor_info_t *sen_if = NULL;
+
+	if (hcam == NULL)
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4.01
+		//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5.01
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
+		return ((CAMERA_HANDLE_TCHECK(cam_fd)) ? (-HBN_STATUS_CAM_NODE_UNEXIST) : (-HBN_STATUS_CAM_INVALID_NODE));
+	if ((reg_addr == NULL) || (reg_value == NULL)) {
+		cam_err("camera write_registers reg_addr %p reg_value %p invalid\n", reg_addr, reg_value);
+		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
+	}
+	camera_debug_hcall_ri(hcam);
+
+	if (hcam->camera_index < 0) {
+		cam_err("camera %s write_registers not attach error\n", hcam->cam_config.name);
+		return -HBN_STATUS_CAM_NOT_BINDED;
+	}
+	ret = camera_run_cam_get(hcam->camera_index, NULL, NULL, &sen_if, NULL);
+	if ((ret < 0) || (sen_if == NULL)) {
+		cam_err("camera%d %s write_registers runtime error\n",
+			hcam->camera_index, hcam->cam_config.name);
+		return -HBN_STATUS_CAM_NOT_INITIALIZED;
+	}
+	ret = camera_sensor_write_registers(sen_if, type, reg_addr, reg_value, reg_hist, size_addr, size_value);
+
+	if (ret < 0)
+		cam_err("camera%d %s write_registers %d 0x%x=0x%x%s %d/%d error %d\n",
+			hcam->camera_index, hcam->cam_config.name, type, *reg_addr, *reg_value,
+			(reg_hist != NULL) ? " hist" : "",size_addr, size_value, ret);
 
 	camera_debug_hcall_ro(hcam);
 
@@ -1137,7 +1252,7 @@ static int32_t camera_config_init_seq(camera_json_cfg_t *jcfg)
 		}
 		ndes++;
 	}
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
 	for (i = 0u; i < (uint32_t)CAM_CONFIG_TXSER_MAX; i++) {
 		if (ctxs[i] == NULL)
 			continue;
@@ -1431,7 +1546,7 @@ static void *camera_config_init_cam_func(void *arg)
 	gcfg = icam->gcfg;
 
 	snprintf(tname, sizeof(tname), "init:sen%d", camera_index);
-	camera_prctl(PR_SET_NAME, tname);
+	camera_prctl_setname(tname);
 
 	start_us = camera_sys_gettime_us();
 	cam_info("thread %s work\n", tname);
@@ -1620,8 +1735,7 @@ static void *camera_config_init_des_func(void *arg)
 	gcfg = ides->gcfg;
 
 	snprintf(tname, sizeof(tname), "init:des%d", deserial_index);
-	camera_prctl(PR_SET_NAME, tname);
-
+	camera_prctl_setname(tname);
 	start_us = camera_sys_gettime_us();
 	cam_info("thread %s work\n", tname);
 	/* get link mask */
@@ -1803,7 +1917,7 @@ static void *camera_config_init_txs_func(void *arg)
 	byp = itxs->byp;
 
 	snprintf(tname, sizeof(tname), "init:txs%d", txser_index);
-	camera_prctl(PR_SET_NAME, tname);
+	camera_prctl_setname(tname);
 
 	start_us = camera_sys_gettime_us();
 	cam_info("thread %s work\n", tname);
@@ -2106,7 +2220,7 @@ static int32_t camera_config_init_mul(camera_json_cfg_t *jcfg)
 	return ret;
 
 err_config_init_txsthread:
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
 	for (i = 0; i < (int32_t)CAM_CONFIG_TXSER_MAX; i++) {
 		itxs = &init_txs[i];
 		th = &itxs->th;
@@ -2156,7 +2270,7 @@ err_config_init_camthread:
 	camera_debug_show();
 	camera_debug_dump_err(NULL);
 	/* destroy handles */
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8.01
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
 	for (i = 0; i < (int32_t)CAM_CONFIG_TXSER_MAX; i++) {
 		itxs = &init_txs[i];
 		if (itxs->txs_hdl != 0L) {
@@ -2286,7 +2400,7 @@ static void *camera_config_deinit_cam_func(void *arg)
 	camera_index = icam->camera_index;
 
 	snprintf(tname, sizeof(tname), "deinit:sen%d", camera_index);
-	camera_prctl(PR_SET_NAME, tname);
+	camera_prctl_setname(tname);
 
 	start_us = camera_sys_gettime_us();
 	cam_dbg("thread %s work\n", tname);
@@ -2373,7 +2487,7 @@ static void *camera_config_deinit_des_func(void *arg)
 	gcfg = ides->gcfg;
 
 	snprintf(tname, sizeof(tname), "deinit:des%d", deserial_index);
-	camera_prctl(PR_SET_NAME, tname);
+	camera_prctl_setname(tname);
 
 	start_us = camera_sys_gettime_us();
 	cam_dbg("thread %s work\n", tname);
@@ -2472,7 +2586,7 @@ static void *camera_config_deinit_txs_func(void *arg)
 	byp = itxs->byp;
 
 	snprintf(tname, sizeof(tname), "deinit:txs%d", txser_index);
-	camera_prctl(PR_SET_NAME, tname);
+	camera_prctl_setname(tname);
 
 	start_us = camera_sys_gettime_us();
 	cam_dbg("thread %s work\n", tname);
@@ -2739,10 +2853,6 @@ int32_t hbn_camera_init_cfg(const char *cfg_file)
 	camera_global_config_t *gcfg = &jcfg.gconfig;
 	uint64_t start_us, use_us;
 
-	if (cfg_file != NULL)
-		cam_info("camera init %s\n", cfg_file);
-	else
-		cam_info("camera init null\n");
 	start_us = camera_sys_gettime_us();
 	if ((cfg_file == NULL) || (strlen(cfg_file) == 0u)) {
 		ret = camera_config_deinit();

@@ -5,7 +5,8 @@
 		"medium": "emmc",
 		"ota_is_update": false,
 		"part_type": "PERMANENT",
-		"size": "2048m"
+		"no_img": true,
+		"size": "64m"
 	},
 	"userdata_starfish_common": {
 		"components":[],
@@ -13,6 +14,7 @@
 		"medium": "emmc",
 		"ota_is_update": false,
 		"part_type": "PERMANENT",
+		"no_img": true,
 		"size": "6144m"
 	}
 }

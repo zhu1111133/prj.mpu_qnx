@@ -52,6 +52,9 @@ void sbuf_update_antifog_idx( sbuf_fsm_ptr_t p_fsm );
 void sbuf_update_gamma_idx(sbuf_fsm_ptr_t p_fsm);
 int32_t sbuf_dev_init(uint32_t hw_id, uint32_t slot_id);
 void sbuf_dev_deinit(uint32_t hw_id, uint32_t slot_id);
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+void sbuf_reload(sbuf_fsm_ptr_t p_fsm);
+#endif
 
 struct _sbuf_fsm_t {
 	acamera_fsmgr_t *p_fsmgr;

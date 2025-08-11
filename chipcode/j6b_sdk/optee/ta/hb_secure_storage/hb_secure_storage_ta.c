@@ -24,7 +24,8 @@ static TEE_Result obj_add_session(struct obj_entries *session, TEE_ObjectHandle 
 {
 	struct obj_entry *entry;
 
-	entry = TEE_Malloc(sizeof(struct obj_entry), TEE_MALLOC_FILL_ZERO);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	entry = TEE_Malloc((uint32_t)sizeof(struct obj_entry), TEE_MALLOC_FILL_ZERO);
 	if (entry == NULL) {
 		IMSG("Opensession failed, No enough space");
 		return TEE_ERROR_OUT_OF_MEMORY;
@@ -132,7 +133,9 @@ static TEE_Result TA_secure_storage_create(void *session, uint32_t param_types, 
 		return res;
 	}
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	res = obj_add_session(session, object);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (res != TEE_SUCCESS) {
 		EMSG("obj_add_session failed 0x%08x", res);
 		TEE_CloseObject(object);
@@ -211,7 +214,9 @@ static TEE_Result TA_secure_storage_open(void *session, uint32_t param_types, TE
 		return res;
 	}
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	res = obj_add_session(session, object);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	if (res != TEE_SUCCESS) {
 		EMSG("obj_add_session failed 0x%08x", res);
 		TEE_CloseObject(object);
@@ -256,6 +261,7 @@ static TEE_Result TA_secure_storage_close(void *session, uint32_t param_types, T
 
 	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_01
 	object = (TEE_ObjectHandle)(uint64_t)params[0].value.a;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	obj_remove_session(session, object);
 	TEE_CloseObject(object);
 
@@ -497,6 +503,7 @@ static TEE_Result TA_secure_storage_delete(void __unused *session, uint32_t para
 	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_01
 	object = (TEE_ObjectHandle)(uint64_t)params[0].value.a;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	obj_remove_session(session, object);
 	TEE_CloseAndDeletePersistentObject1(object);
 
@@ -650,11 +657,13 @@ TEE_Result TA_OpenSessionEntryPoint(uint32_t __unused param_types,
 				    TEE_Param __unused params[4],
 				    void **session)
 {
-	*session = TEE_Malloc(sizeof(struct obj_entries), TEE_MALLOC_FILL_ZERO);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	*session = TEE_Malloc((uint32_t)sizeof(struct obj_entries), TEE_MALLOC_FILL_ZERO);
 	if (*session == NULL) {
 		IMSG("Opensession failed, No enough space");
 		return TEE_ERROR_OUT_OF_MEMORY;
 	}
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	TAILQ_INIT((struct obj_entries *)*session);
 	return TEE_SUCCESS;
 }
@@ -676,7 +685,9 @@ void TA_CloseSessionEntryPoint(void *session)
 {
 	struct obj_entry *ptr, *ptr_tmp;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	TAILQ_FOREACH_SAFE(ptr, (struct obj_entries *)session, link, ptr_tmp) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		TAILQ_REMOVE((struct obj_entries *)session, ptr, link);
 		TEE_CloseObject(ptr->object);
 		TEE_Free(ptr);

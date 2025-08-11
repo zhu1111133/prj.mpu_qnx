@@ -56,6 +56,20 @@ osal_static int32_t isp_output_mode_to_buf_format(isp_axi_output_mode_e axi_outp
 	case AXI_OUTPUT_MODE_YUV420:
 		dst_buf->img_info.img_format = (int32_t)HB_YUV420SP;
 		break;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	case AXI_OUTPUT_MODE_YUV420_10_8_8:
+		dst_buf->img_info.img_format = (int32_t)HB_YUV420SP_10_8_8;
+		break;
+	case AXI_OUTPUT_MODE_YUV420_12_8_8:
+		dst_buf->img_info.img_format = (int32_t)HB_YUV420SP_12_8_8;
+		break;
+	case AXI_OUTPUT_MODE_YUV422_10_8_8:
+		dst_buf->img_info.img_format = (int32_t)HB_YUV422_10_8_8;
+		break;
+	case AXI_OUTPUT_MODE_YUV422_12_8_8:
+		dst_buf->img_info.img_format = (int32_t)HB_YUV422_12_8_8;
+		break;
+#endif
 	case AXI_OUTPUT_MODE_YUV444:
 		dst_buf->img_info.img_format = (int32_t)HB_YUV444;
 		break;
@@ -69,6 +83,7 @@ osal_static int32_t isp_output_mode_to_buf_format(isp_axi_output_mode_e axi_outp
 		dst_buf->img_info.img_format = (int32_t)HB_RAW12;
 		break;
 	case AXI_OUTPUT_MODE_RAW16:
+	case AXI_OUTPUT_MODE_RAW16_LSB:
 		dst_buf->img_info.img_format = (int32_t)HB_RAW16;
 		break;
 	case AXI_OUTPUT_MODE_RAW24:
@@ -81,9 +96,11 @@ osal_static int32_t isp_output_mode_to_buf_format(isp_axi_output_mode_e axi_outp
 		dst_buf->img_info.img_format = (int32_t)HB_YUV422_RAW12;
 		break;
 	case AXI_OUTPUT_MODE_YUV420_RAW16:
+	case AXI_OUTPUT_MODE_YUV420_RAW16_LSB:
 		dst_buf->img_info.img_format = (int32_t)HB_YUV420SP_RAW16;
 		break;
 	case AXI_OUTPUT_MODE_YUV422_RAW16:
+	case AXI_OUTPUT_MODE_YUV422_RAW16_LSB:
 		dst_buf->img_info.img_format = (int32_t)HB_YUV422_RAW16;
 		break;
 	case AXI_OUTPUT_MODE_IR8:
@@ -305,7 +322,7 @@ osal_static buffer_mgr_t *isp_buf_mgr_init(isp_entity_t *handle, VIO_DATA_TYPE_E
 	switch (type) {
 	case HB_VIO_SIF_FEEDBACK_SRC_DATA:
 		data_type = HB_VIO_SIF_FEEDBACK_SRC_DATA;
-		buf_num = 3;
+		buf_num = p_cfg->fb_buf_num;
 		break;
 	default:
 		/*! <explain> invalid isp data type*/
@@ -339,7 +356,7 @@ osal_static buffer_mgr_t *isp_buf_mgr_init(isp_entity_t *handle, VIO_DATA_TYPE_E
 			if (p_cfg->ichn_attr.in_buf_noncached == 1u) {
 				buf_mgr->buffer_no_cached = (BOOL)1;
 			}
-			ret = buffer_mgr_ion_alloc(buf_mgr, (void *)&buf_offset);
+			ret = buffer_mgr_ion_alloc(buf_mgr, (void *)&buf_offset, (int32_t)MEM_PIX_FMT_RAW24);
 			if (ret < 0) {
 				/*! <explain> isp feedback src buffer_mgr_alloc failed*/
 				vio_err("isp feedback src buffer_mgr_alloc failed.Do deinit\n");
@@ -399,7 +416,7 @@ int32_t isp_entity_init(isp_entity_t *handle)
 	slot_id = isp_cfg->isp_attr.channel.slot_id;
 	(void)pthread_mutex_init(&handle->mutex, NULL);
 
-	if (slot_id > 3u) {
+	if (slot_id > 3u && isp_cfg->fb_buf_num != 0u) {
 		handle->fb_src_mgr = isp_buf_mgr_init(handle, HB_VIO_SIF_FEEDBACK_SRC_DATA);
 		if (handle->fb_src_mgr == NULL) {
 			vio_err("Pipe:%u isp buf mgr init fail\n", pipe_id);
@@ -876,10 +893,11 @@ osal_static int32_t isp_src_buf_check(const isp_entity_t *handle, const hb_vio_b
 		return -HB_VIO_ISP_ILLEGAL_PARAM;
 	}
 
-	if (p_cfg->isp_attr.size.width * 3u != buf->img_addr.stride_size ||
+	if ((p_cfg->isp_attr.size.width * 3u != buf->img_addr.stride_size && buf->img_info.data_type == HB_VIO_SIF_FEEDBACK_SRC_DATA) ||
+	    (p_cfg->isp_attr.size.width * 3u / 2u != buf->img_addr.stride_size && buf->img_info.data_type == HB_VIO_CIM_RAW_DATA) ||
 	    p_cfg->isp_attr.size.width != buf->img_addr.width || p_cfg->isp_attr.size.height != buf->img_addr.height) {
-		vio_err("pipe:%u isp invalid param,%d,%d,%d\n", handle->pipeline_id, buf->img_addr.stride_size,
-			buf->img_addr.width, buf->img_addr.height);
+		vio_err("pipe:%u isp invalid param,stide=%d, width=%d, height=%d, type=%d\n", handle->pipeline_id, buf->img_addr.stride_size,
+			buf->img_addr.width, buf->img_addr.height, buf->img_info.data_type);
 		return -HB_VIO_ISP_ILLEGAL_PARAM;
 	}
 
@@ -949,19 +967,21 @@ int32_t isp_process_wrapper(const isp_entity_t *handle, const hb_vio_buffer_t *b
 		return -HB_VIO_ISP_RPOCESS_FAIL;
 	}
 
-	buf_mgr = handle->fb_src_mgr;
-	if (buf_mgr != NULL) {
-		ret = buffer_mgr_put_done_buf(buf_mgr, buf);
-		if (ret < 0) {
-			vio_err("Pipe:%u buffer mgr put done buf failed, ret = %d\n", handle->pipeline_id, ret);
-			return ret;
+	if (buf->img_info.data_type == HB_VIO_SIF_FEEDBACK_SRC_DATA) {
+		buf_mgr = handle->fb_src_mgr;
+		if (buf_mgr != NULL) {
+			ret = buffer_mgr_put_done_buf(buf_mgr, buf);
+			if (ret < 0) {
+				vio_err("Pipe:%u buffer mgr put done buf failed, ret = %d\n", handle->pipeline_id, ret);
+				return ret;
+			}
+		} else {
+			/*! <explain> isp src buffer manager NULL*/
+			vio_err("Pipe:%u isp src buffer manager is NULL\n", handle->pipeline_id);
+			return -HB_VIO_ISP_BUF_MANAGER_NULL;
 		}
-	} else {
-		/*! <explain> isp src buffer manager NULL*/
-		vio_err("Pipe:%u isp src buffer manager is NULL\n", handle->pipeline_id);
-		return -HB_VIO_ISP_BUF_MANAGER_NULL;
+		vio_dbg("Pipe:%u isp Put fb src buf %d sucess.\n", handle->pipeline_id, buf->img_info.buf_index);
 	}
-	vio_dbg("Pipe:%u isp Put fb src buf %d sucess.\n", handle->pipeline_id, buf->img_info.buf_index);
 
 	return ret;
 }

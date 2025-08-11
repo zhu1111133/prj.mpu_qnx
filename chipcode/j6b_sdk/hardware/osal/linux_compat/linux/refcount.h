@@ -9,7 +9,6 @@
 #include <sync.h>
 #include <linux/kernel.h>
 
-#if !defined _LINUX_RPMSG_H
 /**
  * refcount_t - variant of atomic_t specialized for reference counts
  * @refs: atomic_t counter field
@@ -23,7 +22,6 @@ typedef struct refcount_struct {
 	volatile unsigned refs;
 //coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 } refcount_t;
-#endif
 
 #define REFCOUNT_INIT(n)	{ .refs = ATOMIC_INIT(n), }
 

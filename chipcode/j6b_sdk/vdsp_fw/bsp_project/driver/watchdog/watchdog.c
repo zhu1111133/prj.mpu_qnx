@@ -16,12 +16,18 @@
 
 #define WDT_THREAD_NAME				"watchdogT"
 #define WDT_THREAD_PRIO				(15)
-#ifdef CONFIG_J6E_SPARKLER
+#ifdef CONFIG_J6X_SPARKLER
 #define WDT_THREAD_KICK_PERIOD			(600U)
 #else
 #define WDT_THREAD_KICK_PERIOD			(30U)
 #endif
 #define WDT_KICK_RETRY_CNT			(33U)
+
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+// wwdt of v130(j6b) is nmi interrupt no need register with xos_register_interrupt_handler
+#else
+#define CONFIG_WWDT_INTR_HANDLER_REGISTER
+#endif
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static XosThread wtd_thread_tcb;
@@ -118,11 +124,13 @@ int8_t hb_wwdt_is_inited(void)
 	return g_wwdt_inited;
 }
 
+#if defined CONFIG_WWDT_INTR_HANDLER_REGISTER
 static void wwdt_timeout_handler(void *arg)
 {
 	UNUSED(arg);
 	// do nothing, wwdt need a custom handler otherwise will report pfatal error
 }
+#endif
 
 static int32_t wdt_init(void)
 {
@@ -174,10 +182,12 @@ static int32_t wdt_init(void)
 		}
 	}
 
+#if defined CONFIG_WWDT_INTR_HANDLER_REGISTER
 	result = xos_register_interrupt_handler(XCHAL_WWDT_INTERRUPT, wwdt_timeout_handler, NULL);
 	if (result != XOS_OK) {
 		DSP_ERR("xos_register_interrupt XCHAL_WWDT_INTERRUPT failed ret:%d\n", result);
 	}
+#endif
 
 	return result;
 }

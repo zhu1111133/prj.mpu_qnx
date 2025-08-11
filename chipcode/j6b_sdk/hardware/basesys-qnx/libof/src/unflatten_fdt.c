@@ -39,7 +39,6 @@
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 void *initial_boot_params = NULL;
 
-
 /******************************************************************************/
 /*-----------------------------------Macros-----------------------------------*/
 /******************************************************************************/
@@ -51,7 +50,7 @@ void *initial_boot_params = NULL;
 #define OF_OVERLAY		5 /* allocated for an overlay */
 #define OF_OVERLAY_FREE_CSET	6 /* in overlay cset being freed */
 
-#define OF_BAD_ADDR	((u64)-1)
+#define OF_BAD_ADDR	((uint64_t)-1)
 
 #define FWNODE_FLAG_LINKS_ADDED			BIT(0)
 #define FWNODE_FLAG_NOT_DEVICE			BIT(1)
@@ -81,12 +80,6 @@ void *initial_boot_params = NULL;
 /*---------------------------- Global variables  -----------------------------*/
 /******************************************************************************/
 
-extern osal_spinlock_t devtree_lock;
-
-extern osal_list_head_t aliases_lookup;
-extern struct device_node *of_root;
-extern struct device_node *of_chosen;
-extern struct device_node *of_aliases;
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
@@ -105,7 +98,7 @@ static const char *of_stdout_options;
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
 bool of_have_populated_dt(void)
 {
-	return of_root != NULL;
+	return g_of_desc->of_root != NULL;
 }
 
 char *strchrnul(const char *s, int c)
@@ -264,28 +257,14 @@ static void populate_properties(const void *blob,
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 		pp = unflatten_dt_alloc(mem, sizeof(struct property),
 					__alignof__(struct property));
-		
+
 		if (dryrun)
 			continue;
 
-		/* We accept flattened tree phandles either in
-		 * ePAPR-style "phandle" properties, or the
-		 * legacy "linux,phandle" properties.  If both
-		 * appear and have different values, things
-		 * will get weird. Don't do that.
-		 */
-		if ((strcmp(pname, "phandle") == 0) ||
-		    (strcmp(pname, "linux,phandle") == 0)) {
+		if (strcmp(pname, "phandle") == 0) {
 			if (np->phandle == 0U)
 				np->phandle = be32_to_cpup(val);
 		}
-
-		/* And we process the "ibm,phandle" property
-		 * used in pSeries dynamic device tree
-		 * stuff
-		 */
-		if (strcmp(pname, "ibm,phandle") == 0)
-			np->phandle = be32_to_cpup(val);
 
 		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 		pp->name   = (char *)pname;
@@ -296,7 +275,7 @@ static void populate_properties(const void *blob,
 		pprev      = &pp->next;
 		pp->index  = (int)property_num++;
 
-		fdt_info("pp_id:%03lu, property_name:%s, length:%d\n", property_num, pp->name, pp->length);
+		fdt_dbg("pp_id:%03lu, property_name:%s, length:%d\n", property_num, pp->name, pp->length);
 	}
 
 	/* With version 0x10 we may not have the name property,
@@ -327,7 +306,8 @@ static void populate_properties(const void *blob,
 		pp = unflatten_dt_alloc(mem, sizeof(struct property) + (unsigned long)len,
 					__alignof__(struct property));
 		if (!dryrun) {
-			pp->name   = "name";
+			// pp->name   = "name";
+			pp->name   = g_of_desc->pp_def_name;
 			pp->length = len;
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 			pp->value  = pp + 1;
@@ -338,7 +318,7 @@ static void populate_properties(const void *blob,
 			((char *)pp->value)[len - 1] = (char)0;
 			fdt_dbg("fixed up name for %s -> %s\n",
 				 nodename, (char *)pp->value);
-			fdt_info("pp_id:%03lu, property_name:%s, value:%s\n", property_num, pp->name, (char *)pp->value);
+			fdt_dbg("pp_id:%03lu, property_name:%s, value:%s\n", property_num, pp->name, (char *)pp->value);
 		}
 	}
 }
@@ -376,7 +356,7 @@ static int populate_node(const void *blob,
 		memcpy(fn, pathp, (size_t)len);
 
 		np->index = (int)node_num++;
-		fdt_info("np_id:%03lu, full_name:%s\n", node_num, np->full_name);
+		fdt_dbg("np_id:%03lu, full_name:%s\n", node_num, np->full_name);
 
 		if (dad != NULL) {
 			np->parent = dad;
@@ -390,8 +370,10 @@ static int populate_node(const void *blob,
 	if (!dryrun) {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 		np->name = of_get_property(np, "name", NULL);
-		if (np->name == NULL)
-			np->name = "<NULL>";
+		if (np->name == NULL) {
+			// np->name = "<NULL>";
+			np->name = g_of_desc->np_def_name;
+		}
 	}
 
 	*pnp = np;
@@ -415,13 +397,6 @@ static int unflatten_dt_nodes(const void *blob,
 	if (nodepp != NULL)
 		*nodepp = NULL;
 
-	/*
-	 * We're unflattening device sub-tree if @dad is valid. There are
-	 * possibly multiple nodes in the first level of depth. We need
-	 * set @depth to 1 to make fdt_next_node() happy as it bails
-	 * immediately when negative @depth is found. Otherwise, the device
-	 * nodes except the first one won't be unflattened successfully.
-	 */
 	if (dad != NULL)
 		depth = initial_depth = 1;
 
@@ -475,7 +450,7 @@ static int unflatten_dt_nodes(const void *blob,
 void *__unflatten_device_tree(const void *blob,
 			      struct device_node *dad,
 			      struct device_node **mynodes,
-			      void *(*dt_alloc)(u64 size, u64 align),
+			      void *(*dt_alloc)(uint64_t size, uint64_t align),
 			      bool detached)
 {
 	int size;
@@ -577,7 +552,7 @@ struct device_node *of_find_node_opts_by_path(const char *path, const char **opt
 {
 	struct device_node *np = NULL;
 	struct property *pp;
-	unsigned long flags;
+	// unsigned long flags;
 	const char *separator = strchr(path, (int)':');
 
 	if (opts != NULL)
@@ -585,7 +560,7 @@ struct device_node *of_find_node_opts_by_path(const char *path, const char **opt
 		*opts = (separator != NULL) ? separator + 1 : NULL;
 
 	if (strcmp(path, "/") == 0)
-		return of_node_get(of_root);
+		return of_node_get(g_of_desc->of_root);
 
 	/* The path could begin with an alias */
 	if (*path != '/') {
@@ -597,11 +572,11 @@ struct device_node *of_find_node_opts_by_path(const char *path, const char **opt
 		len = (int)(p - path);
 
 		/* of_aliases must not be NULL */
-		if (of_aliases == NULL)
+		if (g_of_desc->of_aliases == NULL)
 			return NULL;
 
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-		for_each_property_of_node(of_aliases, pp) {
+		for_each_property_of_node(g_of_desc->of_aliases, pp) {
 			if (strlen(pp->name) == (size_t)len && (strncmp(pp->name, path, (size_t)len) == 0)) {
 				//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 				np = of_find_node_by_path(pp->value);
@@ -614,11 +589,11 @@ struct device_node *of_find_node_opts_by_path(const char *path, const char **opt
 	}
 
 	/* Step down the tree matching path components */
-	osal_spin_lock_irqsave(&devtree_lock, &flags);
+	// osal_spin_lock_irqsave(&g_of_lock->dts_spinlock, &flags);
 	if (np == NULL)
-		np = of_node_get(of_root);
+		np = of_node_get(g_of_desc->of_root);
 	np = __of_find_node_by_full_path(np, path);
-	osal_spin_unlock_irqrestore(&devtree_lock, &flags);
+	// osal_spin_unlock_irqrestore(&g_of_lock->dts_spinlock, &flags);
 	return np;
 }
 
@@ -629,28 +604,28 @@ static void of_alias_add(struct alias_prop *ap, struct device_node *np,
 	ap->id = id;
 	strncpy(ap->stem, stem, (size_t)stem_len);
 	ap->stem[stem_len] = (char)0;
-	osal_list_add_tail(&ap->link, &aliases_lookup);
+	osal_list_add_tail(&ap->link, &g_of_desc->aliases_lookup);
 	fdt_dbg("adding DT alias:%s: stem=%s id=%i node=%pOF\n",
 		 ap->alias, ap->stem, ap->id, np);
 }
 
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_04
-void of_alias_scan(void * (*dt_alloc)(u64 size, u64 align))
+void of_alias_scan(void * (*dt_alloc)(uint64_t size, uint64_t align))
 {
 	struct property *pp;
 
-	of_aliases = of_find_node_by_path("/aliases");
-	of_chosen = of_find_node_by_path("/chosen");
-	if (of_chosen == NULL)
-		of_chosen = of_find_node_by_path("/chosen@0");
+	g_of_desc->of_aliases = of_find_node_by_path("/aliases");
+	g_of_desc->of_chosen = of_find_node_by_path("/chosen");
+	if (g_of_desc->of_chosen == NULL)
+		g_of_desc->of_chosen = of_find_node_by_path("/chosen@0");
 
-	if (of_chosen != NULL) {
+	if (g_of_desc->of_chosen != NULL) {
 		/* linux,stdout-path and /aliases/stdout are for legacy compatibility */
 		const char *name = NULL;
 
-		if (of_property_read_string(of_chosen, "stdout-path", &name))
-			of_property_read_string(of_chosen, "linux,stdout-path",
+		if (of_property_read_string(g_of_desc->of_chosen, "stdout-path", &name))
+			of_property_read_string(g_of_desc->of_chosen, "linux,stdout-path",
 						&name);
 		// if (IS_ENABLED(CONFIG_PPC) && !name)
 		// 	of_property_read_string(of_aliases, "stdout", &name);
@@ -660,11 +635,11 @@ void of_alias_scan(void * (*dt_alloc)(u64 size, u64 align))
 		// 	of_stdout->fwnode.flags |= FWNODE_FLAG_BEST_EFFORT;
 	}
 
-	if (of_aliases == NULL)
+	if (g_of_desc->of_aliases == NULL)
 		return;
 
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
-	for_each_property_of_node(of_aliases, pp) {
+	for_each_property_of_node(g_of_desc->of_aliases, pp) {
 		const char *start = pp->name;
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 		const char *end = start + strlen(start);
@@ -709,7 +684,7 @@ void of_alias_scan(void * (*dt_alloc)(u64 size, u64 align))
 
 		/* Allocate an alias_prop with enough space for the stem */
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
-		ap = dt_alloc((u64)(sizeof(*ap) + (unsigned char)len + 1UL), __alignof__(*ap));
+		ap = dt_alloc((uint64_t)(sizeof(*ap) + (unsigned char)len + 1UL), __alignof__(*ap));
 		if (ap == NULL)
 			continue;
 		memset(ap, 0, (size_t)(sizeof(*ap) + (unsigned int)len + 1UL));
@@ -718,7 +693,7 @@ void of_alias_scan(void * (*dt_alloc)(u64 size, u64 align))
 	}
 }
 
-static void *early_init_dt_alloc_memory_arch(u64 size, u64 align)
+static void *early_init_dt_alloc_memory_arch(uint64_t size, uint64_t align)
 {
 	void *ptr = osal_malloc(size);
 
@@ -743,7 +718,7 @@ static void *early_init_dt_alloc_memory_arch(u64 size, u64 align)
  */
 void unflatten_device_tree(void)
 {
-	__unflatten_device_tree(initial_boot_params, NULL, &of_root,
+	__unflatten_device_tree(initial_boot_params, NULL, &g_of_desc->of_root,
 				early_init_dt_alloc_memory_arch, false);
 
 	/* Get pointer to "/chosen" and "/aliases" nodes for use everywhere */

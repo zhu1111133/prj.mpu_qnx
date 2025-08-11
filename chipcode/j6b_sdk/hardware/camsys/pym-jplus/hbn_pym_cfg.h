@@ -7,10 +7,6 @@
 #ifndef __HBN_PYM_CFG_H__
 #define __HBN_PYM_CFG_H__
 
-#ifdef __QNX__
-#include "osal.h"
-#endif
-
 #define MAX_DS_NUM (6u)
 #define MAX_PRE_INT (8u)
 
@@ -91,7 +87,10 @@ typedef struct {
 	int32_t layer_num_share_prev;
 	chn_ctrl_t chn_ctrl;
 	uint32_t fb_buf_num;
-	uint32_t reserved[6];
+	uint8_t indata_type;
+	uint8_t outdata_type;
+	uint8_t reserved_u8[2];
+	uint32_t reserved[5];
 	uint32_t magicNumber;
 } pym_cfg_t;
 

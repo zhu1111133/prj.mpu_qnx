@@ -194,7 +194,7 @@ static s32 j6_pym_device_node_init(struct j6_pym_dev *pym)
 
 	vnode = pym->vnode;
 	pym->gtask.no_worker = 1;
-	for (i = 0; i < VIO_MAX_STREAM; i++) {
+	for (i = 0; i < PYM_CTX_MAXIMUM; i++) {
 		vnode[i].id = PYM_MODULE;
 		vnode[i].hw_id = pym->hw_id;
 		vnode[i].flow_id = INVALID_FLOW_ID;
@@ -216,7 +216,7 @@ static s32 j6_pym_device_node_init(struct j6_pym_dev *pym)
 	pym->vps_device[0].ip_dev = pym;
 	pym->vps_device[0].vid = VNODE_ID_SRC;
 	pym->vps_device[0].vnode = vnode;
-	pym->vps_device[0].max_ctx = VIO_MAX_STREAM;
+	pym->vps_device[0].max_ctx = PYM_CTX_MAXIMUM;
 
 
 	snprintf(name, sizeof(name), "pym%d_src", pym->hw_id);
@@ -227,7 +227,7 @@ static s32 j6_pym_device_node_init(struct j6_pym_dev *pym)
 	pym->vps_device[1].ip_dev = pym;
 	pym->vps_device[1].vid = VNODE_ID_CAP;
 	pym->vps_device[1].vnode = vnode;
-	pym->vps_device[1].max_ctx = VIO_MAX_STREAM;
+	pym->vps_device[1].max_ctx = PYM_CTX_MAXIMUM;
 	snprintf(name, sizeof(name), "pym%d_cap", pym->hw_id);
 	ret = vio_register_device_node(name, &pym->vps_device[1]);
 	if (ret < 0)

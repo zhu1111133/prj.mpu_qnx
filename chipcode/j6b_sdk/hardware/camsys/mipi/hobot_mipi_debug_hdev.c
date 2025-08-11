@@ -18,9 +18,35 @@
  */
 
 #define osdev_pre	"[DEBUG][HOST]"
+#ifdef __linux__
+#include <linux/init.h>
+#include <linux/module.h>
+#include <linux/device.h>
+#include <linux/slab.h>
+#include <linux/cdev.h>
+#endif
 #include "hobot_mipi_csi.h"
 #include "hobot_mipi_host_ops.h"
-#include "hobot_mipi_debug.h"
+
+/* global var */
+/**
+ * @var g_mh_majo
+ * the major id of device, valid if not 0.
+ * see: hobot_mipi_host_probe_cdev, hobot_mipi_host_remove_cdev
+ */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+uint32_t g_mh_major;
+/**
+ * @var g_dhdevs
+ * the struct array of debug devices.
+ */
+static struct mipi_dhdev_s *g_dhdevs;
+/**
+ * @var g_dhdev_mask
+ * the number mask of debug devices.
+ */
+static uint32_t g_dhdev_mask;
 
 static int32_t hobot_mipi_host_open(struct inode *inodeptr, struct file *fileptr) /* PRQA S 3673 */ /* linux cb func */
 {
@@ -99,6 +125,7 @@ static mipi_ioc_ret_t hobot_mipi_host_ioctl(struct file *fileptr, uint32_t cmd, 
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 const struct file_operations hobot_mipi_host_fops = {
 	.owner		= THIS_MODULE,
 	.open		= hobot_mipi_host_open,
@@ -115,10 +142,9 @@ static ssize_t mipi_host_param_show(struct device *dev, /* PRQA S 3673 */ /* lin
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	struct mipi_dhdev_s *dhdev = (struct mipi_dhdev_s *)dev_get_drvdata(dev);
 
-	if ((dhdev->ops != NULL) && (dhdev->ops->sys != NULL)) {
+	if ((dhdev->ops != NULL) && (dhdev->ops->sys != NULL))
 		ret = dhdev->ops->sys(dhdev->port, MIPI_HOST_SYS_PARAM, MIPI_SYS_SHOW,
 			attr->attr.name, buf, PAGE_SIZE);
-	}
 	return ret;
 }
 
@@ -611,6 +637,7 @@ static const struct attribute_group fault_injection_attr_group = {
 /* sysfs attr groups */
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 const struct attribute_group *host_attr_groups[] = {
 	&param_attr_group,
 	&status_attr_group,
@@ -621,3 +648,187 @@ const struct attribute_group *host_attr_groups[] = {
 #endif
 	NULL,
 };
+
+#if defined __linux__
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static int32_t hobot_mipi_host_probe_cdev(struct mipi_dhdev_s *dhdev)
+{
+	int32_t ret;
+	dev_t devno;
+	struct os_dev *osdev = &dhdev->osdev;
+	struct cdev *p_cdev;
+	struct class *p_class = NULL;
+
+
+	if ((dhdev->dops != NULL) && (dhdev->dops->class_host != NULL))
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		p_class = (struct class *)dhdev->dops->class_host(1);
+	if(p_class == NULL) {
+		mipi_info(NULL, "[%s] no class support\n", __func__);
+		return 0;
+	}
+
+	devno = MKDEV(g_mh_major, (uint32_t)(dhdev->port));
+	osdev->devno = devno;
+	p_cdev = &osdev->cdev_s;
+	cdev_init(p_cdev, &hobot_mipi_host_fops);
+	p_cdev->owner = THIS_MODULE;
+	ret = cdev_add(p_cdev, devno, 1);
+	if (ret != 0) {
+		mipi_err(NULL, "[%s] cdev add error %d\n", __func__, ret);
+		dhdev->dops->class_host(0);
+		return ret;
+	}
+	osdev->dev = device_create_with_groups(p_class, NULL, devno,
+			(void *)dhdev, host_attr_groups,
+			"%s%d", MIPI_HOST_DNAME, dhdev->port);
+	if (IS_ERR((void *)osdev->dev)) {
+		ret = (int32_t)PTR_ERR((void *)osdev->dev);
+		osdev->dev = NULL;
+		mipi_err(NULL, "[%s] deivce create error %d\n", __func__, ret);
+		cdev_del(&osdev->cdev_s);
+		dhdev->dops->class_host(0);
+		return ret;
+	}
+	dhdev->p_class = p_class;
+
+	return 0;
+}
+
+static void hobot_mipi_host_remove_cdev(struct mipi_dhdev_s *dhdev)
+{
+	struct os_dev *osdev = &dhdev->osdev;
+
+	if (dhdev->p_class != NULL) {
+		device_destroy(dhdev->p_class, osdev->devno);
+		cdev_del(&osdev->cdev_s);
+	}
+
+	osdev->dev = NULL;
+}
+#elif defined __QNX__
+extern int32_t hobot_mipi_host_probe_cdev(struct mipi_dhdev_s *dhdev);
+extern void hobot_mipi_host_remove_cdev(struct mipi_dhdev_s *dhdev);
+#endif
+
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+int32_t hobot_mipi_host_debug_remove(uint32_t mask)
+{
+	struct mipi_dhdev_s *dhdev;
+	uint32_t i;
+	uint32_t n = (mask == (uint32_t)0) ? g_dhdev_mask : mask;
+
+	if (g_dhdevs != NULL) {
+		for (i = 0; i < (uint32_t)MIPI_CSI_RXNUM; i++) {
+			if ((n & ((uint32_t)0x1 << i)) == 0U)
+				continue;
+			dhdev = &g_dhdevs[i];
+
+			mipi_info(&dhdev->osdev, "debug remove\n");
+			hobot_mipi_host_remove_cdev(dhdev);
+			if ((dhdev->ops != NULL) && (dhdev->ops->osdev != NULL)) {
+				struct os_dev *osdev = dhdev->ops->osdev(i);
+				if ((osdev != NULL) && (osdev->dev != NULL))  {
+					osdev->dev = NULL;
+				}
+			}
+			if ((dhdev->dops != NULL) && (dhdev->dops->class_host != NULL))
+				dhdev->dops->class_host(0);
+		}
+		g_dhdev_mask &= ~n;
+		if (g_dhdev_mask == 0U) {
+			osal_kfree(g_dhdevs);
+			g_dhdevs = NULL;
+
+			if (g_mh_major != 0U) {
+#ifdef __linux__
+				unregister_chrdev_region((dev_t)(MKDEV(g_mh_major, 0U)), MIPI_CSI_RXNUM);
+#endif
+				g_mh_major = 0U;
+			}
+		}
+	}
+
+	return 0;
+}
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+int32_t hobot_mipi_host_debug_probe(uint32_t mask, const struct mipi_sub_ops_s *ops,
+		const struct mipi_dbg_ops_s *dops)
+{
+	struct mipi_dhdev_s *dhdev;
+	dev_t devno;
+	int32_t ret;
+	uint32_t done = 0U;
+	uint32_t size = 0;
+	uint32_t i;
+
+	if (mask == (uint32_t)0)
+		return -ENODEV;
+	if (g_dhdev_mask != 0U)
+		return -EBUSY;
+
+	for (i = 0; i < (uint32_t)MIPI_CSI_RXNUM; i++) {
+		if ((mask & ((uint32_t)0x1 << i)) != 0U)
+			size = i + (uint32_t)1;
+	}
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	g_dhdevs = (struct mipi_dhdev_s *)osal_kmalloc(sizeof(struct mipi_dhdev_s) * size, OSAL_KMALLOC_KERNEL);
+	if (IS_ERR(g_dhdevs)) {
+		mipi_err(NULL, "[%s] malloc failed\n", __func__);
+		g_dhdevs = NULL;
+		return -ENOMEM;
+	}
+	(void)memset((void *)g_dhdevs, 0, sizeof(struct mipi_dhdev_s) * size);
+
+	if (g_mh_major == 0U) {
+#if defined __linux__
+		ret = alloc_chrdev_region(&devno, 0, MIPI_CSI_RXNUM, MIPI_HOST_DNAME);
+		if (ret < 0) {
+			mipi_err(NULL, "[%s] alloc chrdev %s error %d\n", __func__,
+					MIPI_HOST_DNAME, ret);
+			return ret;
+		}
+#elif defined __QNX__
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		devno = MKDEV(1, 0);
+#endif
+		g_mh_major = MAJOR(devno);
+	}
+
+	for (i = 0; i < (uint32_t)MIPI_CSI_RXNUM; i++) {
+		if ((mask & ((uint32_t)0x1 << i)) == 0U)
+			continue;
+		/* prepare: dhdev */
+		dhdev = &g_dhdevs[i];
+		/* prepare: base */
+		dhdev->port = i;
+		dhdev->ops = ops;
+		dhdev->dops = dops;
+		/* prepare: cdev */
+		ret = hobot_mipi_host_probe_cdev(dhdev);
+		if (ret != 0) {
+			mipi_err(NULL, "[%s] hobot_mipi_host_probe_cdev error %d\n", __func__, ret);
+#ifdef __linux__
+			unregister_chrdev_region((dev_t)(MKDEV(g_mh_major, 0U)), MIPI_CSI_RXNUM);
+#endif
+			g_mh_major = 0U;
+			hobot_mipi_host_debug_remove(done);
+			return ret;
+		}
+		if ((dhdev->ops != NULL) && (dhdev->ops->osdev != NULL)) {
+			struct os_dev *osdev = dhdev->ops->osdev(i);
+			if ((osdev != NULL) && (osdev->dev == NULL))  {
+				osdev->dev = dhdev->osdev.dev;
+			}
+		}
+		done |= ((uint32_t)0x1 << i);
+		mipi_info(&dhdev->osdev, "debug probed\n");
+	}
+	g_dhdev_mask = mask;
+
+	return 0;
+}

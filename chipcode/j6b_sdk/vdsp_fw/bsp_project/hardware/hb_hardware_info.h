@@ -19,6 +19,8 @@ extern "C" {
 #define NUM_VDSP0			(0U)
 #define NUM_VDSP1			(1U)
 
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
+
 #define MCU_UART0_REG_BASE (0x23400000U)
 #define MCU_UART0_REG_LENGTH (4096U)
 #define MCU_UART1_REG_BASE (0x23410000U)
@@ -27,6 +29,8 @@ extern "C" {
 #define CPU_UART0_REG_LENGTH (4096U)
 #define CPU_UART1_REG_BASE (0x394B0000U)
 #define CPU_UART1_REG_LENGTH (4096U)
+#define CPU_MBOX0_REG_BASE (0x29f00000U)
+#define CPU_MBOX0_REG_LENGTH (4096U)
 #define CPU_MBOX1_REG_BASE (0x29f01000U)
 #define CPU_MBOX1_REG_LENGTH (4096U)
 
@@ -46,7 +50,22 @@ extern "C" {
 #define CPUSYS_ROUTER_REG_BASE (0x290F0000U)
 #define CPUSYS_ROUTER_REG_LENGTH (0x10000U)
 
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+
+#include "hb_hardware_info_j6p.h"
+
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+
+#include "hb_hardware_info_j6b.h"
+
+#else
+
+#error "unsupport platform hardware info"
+
+#endif
+
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */
+
 #endif /* HB_HARDWARE_INFO_H */

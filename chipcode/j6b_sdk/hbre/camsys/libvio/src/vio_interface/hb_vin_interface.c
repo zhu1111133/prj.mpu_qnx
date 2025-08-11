@@ -106,7 +106,7 @@ int32_t hb_vin_i2c_read(uint32_t port, uint32_t reg_addr)
 	int32_t ret;
 	camera_handle_t cam_fd;
 	cam_fd = hb_vin_get_camera_handle((int32_t)port);
-	if (cam_fd <= 0) {
+	if (cam_fd < 0) {
 		vio_err("hbn_camera_get_handle failed!\n");
 		return -HB_VIO_GET_CAMERA_HANDLE_FAIL;
 	}
@@ -121,9 +121,66 @@ int32_t hb_vin_i2c_read(uint32_t port, uint32_t reg_addr)
 
 int32_t hb_vin_i2c_write(uint32_t port, uint32_t reg_addr, uint16_t value)
 {
-	vio_err("not support api function");
-	return -HB_VIO_NOT_SUPPORT_FUNC;
+	int32_t ret;
+	camera_handle_t cam_fd;
+	cam_fd = hb_vin_get_camera_handle((int32_t)port);
+	if (cam_fd < 0) {
+		vio_err("hbn_camera_get_handle failed!\n");
+		return -HB_VIO_GET_CAMERA_HANDLE_FAIL;
+	}
+	ret = hbn_camera_write_register(cam_fd, CAMERA_SENSOR_REG, reg_addr, value);
+	if (ret < 0) {
+		vio_err("vin hbn_camera_write_register failed!\n");
+		return -HB_VIO_CAM_WRITE_I2C_FAIL;
+	}
+	vio_log("hbn_camera_write_register success,cam fd = %ld\n", cam_fd);
+	return ret;
 }
+
+int32_t hb_vin_i2c_block_read(uint32_t port, uint32_t subdev, uint32_t reg_addr, char *buffer, uint32_t size)
+{
+	int32_t ret;
+	camera_handle_t cam_fd;
+	cam_fd = hb_vin_get_camera_handle((int32_t)port);
+	if (cam_fd < 0) {
+		vio_err("hbn_camera_get_handle failed!\n");
+		return -HB_VIO_GET_CAMERA_HANDLE_FAIL;
+	}
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
+	//coverity[misra_c_2012_rule_18_1_violation:SUPPRESS], ## violation reason SYSSW_V_18.1_01
+	//coverity[ARRAY_VS_SINGLETON : SUPPRESS]
+	ret = hbn_camera_read_registers(cam_fd, (camera_reg_type_t)subdev, &reg_addr, (uint32_t *)buffer, 0u, size);
+	if (ret < 0) {
+		vio_err("vin hbn_camera_read_registers failed!\n");
+		return -HB_VIO_CAM_RAED_I2C_FAIL;
+	}
+	vio_log("hbn_camera_read_registers success,cam fd = %ld\n", cam_fd);
+	return ret;
+}
+
+int32_t hb_vin_i2c_block_write(uint32_t port, uint32_t subdev, uint32_t reg_addr, char *buffer, uint32_t size)
+{
+	int32_t ret;
+	camera_handle_t cam_fd;
+	cam_fd = hb_vin_get_camera_handle((int32_t)port);
+	if (cam_fd < 0) {
+		vio_err("hbn_camera_get_handle failed!\n");
+		return -HB_VIO_GET_CAMERA_HANDLE_FAIL;
+	}
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	//coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
+	//coverity[misra_c_2012_rule_18_1_violation:SUPPRESS], ## violation reason SYSSW_V_18.1_01
+	//coverity[ARRAY_VS_SINGLETON : SUPPRESS]
+	ret = hbn_camera_write_registers(cam_fd, (camera_reg_type_t)subdev, &reg_addr, (uint32_t *)buffer, NULL, 0u, size);
+	if (ret < 0) {
+		vio_err("vin hbn_camera_write_registers failed!\n");
+		return -HB_VIO_CAM_RAED_I2C_FAIL;
+	}
+	vio_log("hbn_camera_write_registers success,cam fd = %ld\n", cam_fd);
+	return ret;
+}
+
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 int32_t hb_vin_set_fps_ctrl(uint32_t port, uint32_t skip_frame, uint32_t in_fps, uint32_t out_fps)
 {
@@ -245,8 +302,7 @@ int32_t hb_vin_get_sns_info(uint32_t port, cam_parameter_t *sp, uint8_t type)
 
 	cam_fd = hb_vin_get_camera_handle((int32_t)port);
 	if (cam_fd <= 0) {
-		vio_err("hbn_camera_get_handle failed!\n");
-		return -HB_VIO_GET_CAMERA_HANDLE_FAIL;
+		cam_fd = (camera_handle_t) port;
 	}
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	ret = hbn_camera_get_sns_info(cam_fd, type, sp);

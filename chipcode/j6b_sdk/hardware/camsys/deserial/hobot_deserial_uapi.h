@@ -126,12 +126,21 @@ typedef struct deserial_op_info_s {
 #define DESERIAL_START_REQ      _IOW((uint32_t)DESERIAL_IOC_MAGIC, 4U, int32_t)
 #define DESERIAL_START_RESULT   _IOW((uint32_t)DESERIAL_IOC_MAGIC, 5U, int32_t)
 #define DESERIAL_STOP_REQ       _IOW((uint32_t)DESERIAL_IOC_MAGIC, 6U, int32_t)
+#if defined __linux__
+#define DESERIAL_STREAM_GET     _IOR((uint32_t)DESERIAL_IOC_MAGIC, 7U, deserial_op_info_t)
+#elif defined __QNX__
 #define DESERIAL_STREAM_GET     _IOWR((uint32_t)DESERIAL_IOC_MAGIC, 7U, deserial_op_info_t)
+#endif
 #define DESERIAL_STREAM_PUT     _IOW((uint32_t)DESERIAL_IOC_MAGIC, 8U, int32_t)
 #define DESERIAL_STREAM_ON      _IOW((uint32_t)DESERIAL_IOC_MAGIC, 9U, int32_t)
 #define DESERIAL_STREAM_OFF     _IOW((uint32_t)DESERIAL_IOC_MAGIC, 10U, int32_t)
+#if defined __linux__
+#define DESERIAL_GET_VERSION    _IOR((uint32_t)DESERIAL_IOC_MAGIC, 11U, deserial_version_info_t)
+#define DESERIAL_STATE_CHECK    _IOR((uint32_t)DESERIAL_IOC_MAGIC, 12U, uint32_t)
+#elif defined __QNX__
 #define DESERIAL_GET_VERSION    _IOWR((uint32_t)DESERIAL_IOC_MAGIC, 11U, deserial_version_info_t)
 #define DESERIAL_STATE_CHECK    _IOWR((uint32_t)DESERIAL_IOC_MAGIC, 12U, uint32_t)
+#endif
 #define DESERIAL_STATE_CONFIRM  _IOW((uint32_t)DESERIAL_IOC_MAGIC, 13U, uint32_t)
 #define DESERIAL_STATE_CLEAR    _IOW((uint32_t)DESERIAL_IOC_MAGIC, 14U, uint32_t)
 

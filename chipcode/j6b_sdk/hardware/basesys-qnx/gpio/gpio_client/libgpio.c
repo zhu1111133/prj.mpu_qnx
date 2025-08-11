@@ -26,6 +26,7 @@ struct libgpio_irq {
 	osal_list_head_t list;
 	pthread_t th;
     void *attach;
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
     uint32_t gpio_num;
 	int index;
 	void (*handle)(void *);
@@ -333,6 +334,7 @@ static void *gpio_irq_thread(void *data)
 	return NULL;
 }
 
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 static int32_t create_gpio_irq_path(uint32_t gpio_num, name_attach_t **attach)
 {
     char name[MAX_NAME_LEN];
@@ -357,6 +359,7 @@ static int32_t create_gpio_irq_path(uint32_t gpio_num, name_attach_t **attach)
     return -EIO;
 }
 
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t gpio_set_irq_mode(uint32_t gpio_num, int mode)
 {
@@ -381,6 +384,7 @@ static int32_t gpio_set_irq_mode(uint32_t gpio_num, int mode)
 	return 0;
 }
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t gpio_irq_register(uint32_t gpio_num, int mode, void (*handle)(void *), void *__arg)
 {
@@ -454,6 +458,7 @@ int32_t gpio_irq_register(uint32_t gpio_num, int mode, void (*handle)(void *), v
 	return index;
 }
 
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 void gpio_irq_unregister(uint32_t gpio_num, uint32_t index)
 {

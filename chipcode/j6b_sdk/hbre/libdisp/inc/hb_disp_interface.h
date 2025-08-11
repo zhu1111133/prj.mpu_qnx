@@ -18,14 +18,6 @@ extern "C" {
 
 #define DEFAULT_CFG_PATH ""
 
-#define MAX_FRAME_WIDTH (3840u)
-#define MAX_FRAME_HEIGHT (2160u)
-#define MAX_INPUT_WIDTH (2880u)
-#define MAX_INPUT_HEIGHT (2160u)
-#define MAX_OUTPUT_WIDTH (3840u)
-#define MAX_OUTPUT_HEIGHT (2160u)
-#define MAX_FRAME_BUF_SIZE (MAX_FRAME_WIDTH * MAX_FRAME_HEIGHT * 4u)
-
 typedef enum {
 	DISP_PRI_1 = 0,
 	DISP_PRI_2 = 1,

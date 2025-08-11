@@ -47,7 +47,6 @@ static s32 hobot_vin_node_probe(struct platform_device *pdev)
 		vio_err("vin_node is NULL");
 		return -ENOMEM;
 	}
-	vin_node->osdev.pdev = pdev;
 
 	dnode = dev->of_node;
 	ret = of_property_read_u32(dnode, "id", &vin_node->hw_id);
@@ -190,7 +189,11 @@ void *hobot_vin_node_thread(void *arg)
 	u32 index;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct camsys_thread_entity* vin_node_entity = (struct camsys_thread_entity *)arg;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	static char vin_of_node[VIN_NODE_MAX_NUM][32] = {"vin_node0", "vin_node4"};
+#else
 	static char vin_of_node[VIN_NODE_MAX_NUM][32] = {"vin_node0", "vin_node1", "vin_node4"};
+#endif
 	struct platform_device *pdev = NULL;
 
 	index = vin_node_entity->index;

@@ -250,7 +250,7 @@ camera_handle_st* camera_handle_st_by_fd(camera_handle_t cam_fd, const char *fun
 	const char *desp = (func != NULL) ? func : "check";
 
 	if (!CAMERA_HANDLE_TCHECK(cam_fd)) {
-		cam_err("%s cam_fd 0x%llx not valid error\n", desp, cam_fd);
+		cam_info("%s cam_fd 0x%llx not open\n", desp, cam_fd);
 		return NULL;
 	}
 	head = camera_handle_by_fd(cam_fd);

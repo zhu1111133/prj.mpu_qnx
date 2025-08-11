@@ -69,39 +69,34 @@ extern acamera_settings settings[ISP_IP_MAX][FIRMWARE_CONTEXT_NUMBER];
 static int connection_thread(void *foo)
 {
 	isp_hw_ctx_t *p_hw_ctx = (isp_hw_ctx_t *)foo;
+
+#ifdef __QNX__
 	isp_fw_ctx_t *p_fw_ctx = isp_drv_get_fw_ctx();
+	//delete after verified
 	ThreadCtl( _NTO_TCTL_IO_LEVEL, (void*)_NTO_IO_LEVEL_1 );
+#endif
 	LOG(LOG_INFO, "[hw%d]Connection_thread start", p_hw_ctx->hw_id);
 	acamera_connection_init(p_hw_ctx->hw_id);
-
-    while ( !osal_thread_should_stop(&p_fw_ctx->isp_fw_connections_thread) ) {
+#ifdef __linux__
+	while ( !osal_thread_should_stop(&p_hw_ctx->isp_fw_process_thread) ) {
+#elif defined(__QNX__)
+	while ( !osal_thread_should_stop(&p_fw_ctx->isp_fw_connections_thread) ) {
+#endif
 		acamera_connection_process(p_hw_ctx->hw_id);
 #if ISP_HAS_CONNECTION_BUFFER
 		system_timer_usleep(ISP_CONNECTION_PERIOD_MS * 1000);
 #endif
 	}
 	// tmp modify
+#ifdef __linux__
+	acamera_connection_destroy();
+#endif
 	// acamera_connection_destroy();
-	// LOG(LOG_INFO, "[hw%d]Connection_thread stop", p_hw_ctx->hw_id);
 	LOG_PR_INFO("[hw%d]Connection_thread stop", p_hw_ctx->hw_id);
 	return HB_SUCCESS;
 }
 #endif
 
-static int isp_hw1_fw_process(void *data)
-{
-	isp_hw_ctx_t *p_hw_ctx = (isp_hw_ctx_t *)data;
-
-	int32_t ret = HB_RET_SUCCESS;
-
-    while ( !osal_thread_should_stop(&p_hw_ctx->isp_fw_process_thread) || ret ) {
-		system_semaphore_wait(p_hw_ctx->isp_sync_semaphore, 1);
-
-		ret = acamera_process_event(p_hw_ctx->hw_id);
-	}
-	LOG(LOG_INFO, "[hw%d]isp_fw_process stop", p_hw_ctx->hw_id);
-	return HB_SUCCESS;
-}
 
 static int isp_fw_process(void *data)
 {
@@ -109,7 +104,7 @@ static int isp_fw_process(void *data)
 
 	int32_t ret = HB_RET_SUCCESS;
 
-    while ( !osal_thread_should_stop(&p_hw_ctx->isp_fw_process_thread) || ret ) {
+	while ( !osal_thread_should_stop(&p_hw_ctx->isp_fw_process_thread) || ret ) {
 		system_semaphore_wait(p_hw_ctx->isp_sync_semaphore, 1);
 
 		ret = acamera_process_event(p_hw_ctx->hw_id);
@@ -247,19 +242,17 @@ int32_t isp_fw_init_func(uint32_t hw_id)
 			memset(&thread_attr, 0, sizeof(thread_attr));
 			thread_attr.priority = ISP_PROCESS_SCHED_PRIORITY;
 			thread_attr.sched_policy = OSAL_SCHED_FIFO;
-			if (hw_id == ISP0_HW_ID) {
-				snprintf(thread_attr.name, sizeof(thread_attr.name), "isp_process");
+
+			snprintf(thread_attr.name, sizeof(thread_attr.name), "isp_hw%d_process", hw_id);
+			if (ISP_IP_MAX > hw_id ) {
 				thread_fn = isp_fw_process;
-			} else if (hw_id == ISP1_HW_ID) {
-				snprintf(thread_attr.name, sizeof(thread_attr.name), "isp_hw1_process");
-				thread_fn = isp_hw1_fw_process;
 			} else {
 				LOG(LOG_ERR, "wrong hw id = %d\n", hw_id);
 				thread_fn = NULL;
 			}
 
 			if ((osal_thread_id(&p_hw_ctx->isp_fw_process_thread) == 0) && (thread_fn != NULL)) {
-				ret = osal_thread_init(&p_hw_ctx->isp_fw_process_thread, &thread_attr, isp_fw_process, p_hw_ctx);
+				ret = osal_thread_init(&p_hw_ctx->isp_fw_process_thread, &thread_attr, thread_fn, p_hw_ctx);
 				if (HB_SUCCESS != ret) {
 					LOG(LOG_ERR, "[hw%d]Failed to init %s thread.", hw_id, thread_attr.name);
 				} else {
@@ -322,8 +315,10 @@ int32_t isp_fw_deinit_func(uint32_t hw_id)
 	if (osal_thread_id(&p_fw_ctx->isp_fw_connections_thread) > 0) {
 		// blocks until isp_fw_connections_thread terminates
 		osal_thread_destory(&p_fw_ctx->isp_fw_connections_thread );
+#ifdef __QNX__
 		// tmp modify
 		acamera_connection_destroy();
+#endif
 	}
 	memset(&p_fw_ctx->isp_fw_connections_thread, 0, sizeof(osal_thread_t));
 	osal_sema_up(&p_fw_ctx->fw_sem);
@@ -357,17 +352,43 @@ int32_t isp_fw_deinit_func(uint32_t hw_id)
 struct isp_interface_ops isp_cops = {
 	.ipi_lost_fe_state = isp_ipi_lost_fe_state,
 	.cim_trans_raw_frameid = isp_cim_trans_raw_frameid,
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	.isp_switch_crossbar = isp_switch_crossbar,
+#endif
 };
 
 DECLARE_VIO_CALLBACK_OPS(isp_interface, 0, &isp_cops);
+
+static DEVICE_ATTR(isp_hblank, 0664, isp_show_blanking, isp_set_blanking);
+static DEVICE_ATTR(v3a, S_IRUGO | S_IWUSR, isp_v3a_show, isp_v3a_store);
+
+static DEVICE_ATTR(isp_cim_crc, 0664, NULL, isp_set_cim_crc);
+
+VPF_LOADING_SHOW_MACRO(isp, isp_hw_ctx_t, loading);
+VPF_LOADING_STORE_MACRO(isp, isp_hw_ctx_t, loading);
+static DEVICE_ATTR(loading, 0660, isp_loading_show, isp_loading_store);/*PRQA S 4501,0636*/
+
+
+static struct attribute *debug_attributes[] = {
+	&dev_attr_v3a.attr,
+	&dev_attr_isp_hblank.attr,
+	&dev_attr_isp_cim_crc.attr,
+	&dev_attr_loading.attr,
+	NULL,
+};
+
+static struct attribute_group isp_attr_group = {
+	.attrs	= debug_attributes,
+};
 
 int32_t isp_platform_probe(struct platform_device *pdev)
 {
 	int32_t rc = 0;
 	uint32_t idx;
 	isp_fw_ctx_t *p_fw_ctx = HB_NULL;
-	struct resource mem_res;
-	uint32_t hw_id;
+	struct resource *mem_res;
+	struct device_node *dnode;
+	uint32_t hw_id = 0;
 	struct vbuf_group_info *vgroup_info;
 	uint32_t i;
 
@@ -378,11 +399,27 @@ int32_t isp_platform_probe(struct platform_device *pdev)
 		return HB_FAILURE;
 	}
 
-	rc = isp_get_hw_id_os(pdev, &hw_id);
-	if (rc < 0)
+#ifdef __linux
+#ifdef CONFIG_OF
+	dnode = pdev->dev.of_node;
+	rc = of_property_read_u32(dnode, "id", &hw_id);
+	if (rc < 0) {
+		LOG(LOG_ERR, "id read is fail(%d)", rc);
 		return rc;
+	}
+#endif
+#elif defined(__QNX__)
+	dnode = pdev->dev.of_node;
+	rc = of_property_read_u32(dnode, "id", &hw_id);
+	if (rc < 0) {
+		LOG(LOG_ERR, "id read is fail(%d)", rc);
+		return rc;
+	}
+#endif
 
-
+#ifdef __linux__
+	hw_id = vio_get_alias_id(hw_id);
+#endif
 	(HB_VOID) system_memset((HB_VOID *)&p_fw_ctx->hw_ctx[hw_id], 0x00, sizeof(isp_hw_ctx_t));
 
 	osal_atomic_set(&p_fw_ctx->hw_ctx[hw_id].isp_open_cnt, 0);
@@ -415,37 +452,52 @@ int32_t isp_platform_probe(struct platform_device *pdev)
 	}
 
 	// Initialize MEMs
-	rc = isp_get_platform_resource_os(pdev, hw_id, &(mem_res.start), &(mem_res.end));
-	if (rc < 0) {
-		return rc;
+	mem_res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	if (mem_res == NULL) {
+		LOG(LOG_ERR, "[hw%d]Failed to get io memory region(%pK)", hw_id, mem_res);
+		return -EBUSY;
 	}
 
 	#ifdef ISP_STL
-	p_fw_ctx->hw_ctx[hw_id].isp_addr.phy_addr_ipe = mem_res.start - CPE_TOP_OFFSET;
+	p_fw_ctx->hw_ctx[hw_id].isp_addr.phy_addr_ipe = mem_res->start - CPE_TOP_OFFSET;
 	#endif
-	p_fw_ctx->hw_ctx[hw_id].isp_addr.regs_base_phy = mem_res.start;
-	p_fw_ctx->hw_ctx[hw_id].isp_addr.regs_end = mem_res.end;
+	p_fw_ctx->hw_ctx[hw_id].isp_addr.regs_base_phy = mem_res->start;
+	p_fw_ctx->hw_ctx[hw_id].isp_addr.regs_end = mem_res->end;
 
-	p_fw_ctx->hw_ctx[hw_id].isp_addr.reg_base_vir = osal_iomap(
-								     mem_res.start,
-								     resource_size(&mem_res));
+	p_fw_ctx->hw_ctx[hw_id].isp_addr.reg_base_vir = osal_iomap(mem_res->start,
+								     resource_size(mem_res));
 	if (IS_ERR_OR_NULL(p_fw_ctx->hw_ctx[hw_id].isp_addr.reg_base_vir)) {
 		LOG(LOG_ERR, "[hw%d]Failed to remap io region, reg_base_vir = %pK is err",
 		    hw_id, p_fw_ctx->hw_ctx[hw_id].isp_addr.reg_base_vir);
 		return -ENOMEM;
 	}
 	p_fw_ctx->hw_ctx[hw_id].pdev = pdev;
-
 	p_fw_ctx->hw_ctx[hw_id].hw_id = hw_id;
 
 	// Initialize IRQs
-	rc = isp_get_platform_irq_os(p_fw_ctx, pdev, hw_id, i);
-	if (rc < 0) 
-		return rc;
+	for (i = 0; i < MAX_ISP_IRQ_CNT; i++) {
+		p_fw_ctx->hw_ctx[hw_id].isp_irq.irq_num[i] = platform_get_irq(pdev, i);
+		if (p_fw_ctx->hw_ctx[hw_id].isp_irq.irq_num[i] < 0) {
+			LOG(LOG_ERR, "[hw%d]Failed to get irq_num[%d]:%d",
+			    hw_id, i, p_fw_ctx->hw_ctx[hw_id].isp_irq.irq_num[i]);
+			return -EBUSY;
+		}
 
+		LOG(LOG_WARNING, "[hw%d]irq_num[%d]:%d", hw_id, i, p_fw_ctx->hw_ctx[hw_id].isp_irq.irq_num[i]);
+	}
+
+	p_fw_ctx->hw_ctx[hw_id].isp_irq.irq_flags = (IRQF_TRIGGER_HIGH & IRQF_TRIGGER_MASK) | IRQF_NO_THREAD;
+	p_fw_ctx->hw_ctx[hw_id].ctx_attach = p_fw_ctx->attach.ctx_attach[hw_id];
 
 	system_semaphore_init(&p_fw_ctx->hw_ctx[hw_id].isp_sync_semaphore, 1);
 
+#ifdef __linux__
+	rc = system_interrupts_init(hw_id);
+	if (rc < 0) {
+		LOG(LOG_ERR, "[hw%d]system_interrupts_init fail, ret = %d \n", hw_id, rc);
+		return rc;
+	}
+#endif
 	p_fw_ctx->hw_ctx[hw_id].isp_addr.cdma_buffer.ion_cached = 0;
 	p_fw_ctx->hw_ctx[hw_id].isp_addr.cdma_buffer.ion_mmap = 1;
 	vgroup_info = &p_fw_ctx->hw_ctx[hw_id].isp_addr.cdma_buffer.vgroup_info;
@@ -528,16 +580,22 @@ int32_t isp_platform_probe(struct platform_device *pdev)
 	p_fw_ctx->hw_ctx[hw_id].isp_blanking = ISP_HBLANK_DEFAULT;
 	hobot_isp_device_node_init(hw_id);
 
+#ifdef __QNX__
 	vio_reset_control(ISP_MODULE, hw_id, "isp_rst");
 	rc = system_interrupts_init(hw_id);
 	if (rc < 0) {
 		LOG(LOG_ERR, "[hw%d]system_interrupts_init fail, ret = %d \n", hw_id, rc);
 		return rc;
 	}
+#endif
 
-
-	rc = isp_create_sysfs_os(p_fw_ctx, hw_id);
+#ifdef __linux__
+	rc = sysfs_create_group(&p_fw_ctx->hw_ctx[hw_id].vps_device[0].osdev.dev.kobj, &isp_attr_group);
+#elif defined(__QNX__)
+	rc = sysfs_create_group(&p_fw_ctx->hw_ctx[hw_id].pdev->dev.kobj, &isp_attr_group);
+#endif
 	if (rc < 0) {
+		LOG(LOG_ERR, "[hw%d]create device file failed, rc = %d\n", hw_id, rc);
 		goto exit_free_sbuf;
 	}
 
@@ -559,8 +617,8 @@ int32_t isp_platform_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, (void *)&p_fw_ctx->hw_ctx[hw_id]);
 	LOG(LOG_NOTICE, "[hw%d]isp_platform_probe done: pdev = %pK\n", hw_id, pdev);
-
 	return rc;
+
 #ifdef ISP_STL
 exit_aid_safety_config_deinit:
 	aid_safety_config_deinit(hw_id);
@@ -620,7 +678,10 @@ int32_t fw_module_remove(struct platform_device *pdev)
 	}
 #endif
 
-	isp_destroy_sysfs_os(p_hw_ctx);
+#ifdef __linux__
+	sysfs_remove_group(&p_hw_ctx->vps_device[0].osdev.dev.kobj, &isp_attr_group);
+	vio_unregister_callback_ops(ISP_MODULE, COPS_0);
+#endif
 	isp_proc_deinit(p_hw_ctx->hw_id);
 
 	system_semaphore_destroy(p_hw_ctx->isp_sync_semaphore);
@@ -652,7 +713,6 @@ int32_t fw_module_remove(struct platform_device *pdev)
 	isp_stl_diagnose_unregister(p_hw_ctx->hw_id);
 #endif
 	isp_module_deinit_ops();
-
 	p_hw_ctx->pdev = HB_NULL;
 
 	return HB_SUCCESS;

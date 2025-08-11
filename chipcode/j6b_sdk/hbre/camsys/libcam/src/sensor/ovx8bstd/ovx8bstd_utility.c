@@ -1420,6 +1420,7 @@ static void sensor_common_data_init(sensor_info_t *sensor_info,
 	turning_data->reg_width = sensor_info->reg_width;
 	turning_data->mode = sensor_info->sensor_mode;
 	turning_data->sensor_addr = sensor_info->sensor_addr;
+	turning_data->sensor_data.fps = sensor_info->fps;
 	strncpy(turning_data->sensor_name, sensor_info->sensor_name,
 		sizeof(turning_data->sensor_name) - 1);
 	return;
@@ -3634,6 +3635,9 @@ static int32_t sensor_diag_nodes_init(sensor_info_t *sensor_info)
 	diag_node->fault_judging = camera_ov_diag_temperature;
 	diag_node->test_fault_inject = ov_sensor_diag_fault_inject;
 	cam_diag_node_register(diag_node);
+
+	//add camera serial diag
+	max_serial_diag_nodes_init(sensor_info);
 
 	return 0;
 }

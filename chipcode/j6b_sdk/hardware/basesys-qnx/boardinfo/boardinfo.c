@@ -48,17 +48,75 @@ struct hobot_ddr_info {
 	char* ddr_type;
 };
 
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct hobot_board_info board_of_id[] = {
-	/* J6E Midtrim */
-	{"0x42", "J6E", "MPC4", "rc", "A"},
-	{"0x44", "J6E", "MPC4", "rc", "A"},
-	{"0x45", "J6E", "MPC4", "rc", "A"},
-	{"0x46", "J6E", "MPC4", "rc", "A"},
-	{"0x47", "J6E", "MPC4", "rc", "A"},
-	{"0x4C", "J6E", "MPC4", "rc", "B"},
-	{"0x4D", "J6E", "MPC4", "rc", "B"},
+	/* J6E CVB */
+	{"0x22", "J6E", "CVB", "rc", "V1.0"},
+	{"0x23", "J6E", "CVB", "ep", "V1.0"},
+	/* J6M EVM */
+	{"0x30", "J6M", "EVM", "ep", "V1.0"},
+	{"0x39", "J6M", "EVM", "rc", "V1.0"},
+	/* J6E EVM */
+	{"0x3A", "J6E", "EVM", "rc", "V1.0"},
+	{"0x3B", "J6E", "EVM", "ep", "V1.0"},
+	/* J6E Matrix */
+	{"0x40", "J6E", "Matrix", "rc", "V1.0"},
+	{"0x41", "J6E", "Matrix", "ep", "V1.0"},
+	{"0x42", "J6E", "Matrix", "rc", "V1.1"},
+	{"0x43", "J6E", "Matrix", "ep", "V1.1"},
+	/* J6E Matrix B*/
+	{"0x44", "J6E", "Matrix", "rc", "V2.0"},
+	{"0x45", "J6E", "Matrix", "ep", "V2.0"},
+	/* J6M Matrix */
+	{"0x48", "J6M", "Matrix", "rc", "V1.0"},
+	{"0x49", "J6M", "Matrix", "ep", "V1.0"},
+	{"0x4A", "J6M", "Matrix", "rc", "V1.1"},
+	{"0x4B", "J6M", "Matrix", "ep", "V1.1"},
+	/* J6M Matrix B*/
+	{"0x4C", "J6M", "Matrix", "rc", "V2.0"},
+	{"0x4D", "J6M", "Matrix", "ep", "V2.0"},
+	/* J6E/M EMC */
+	{"0x50", "J6E", "EMC", "", "V1.0"},
+	{"0x51", "J6M", "EMC", "", "V1.0"},
+	/* J6M SIP Matrix */
+	{"0x60", "J6M", "SIP_Matrix", "rc", "V1.0"},
+	{"0x61", "J6M", "SIP_Matrix", "ep", "V1.0"},
+	{"0x62", "J6M", "SIP_Matrix", "rc", "V1.1"},
+	{"0x63", "J6M", "SIP_Matrix", "ep", "V1.1"},
+	{"0x64", "J6M", "SIP_Matrix", "rc", "V2.0"},
+	{"0x65", "J6M", "SIP_Matrix", "ep", "V2.0"},
+	/* J6E SIP Matrix */
+	{"0x68", "J6E", "SIP_Matrix", "rc", "V1.1"},
+	{"0x69", "J6E", "SIP_Matrix", "ep", "V1.1"},
+	{"0x6A", "J6E", "SIP_Matrix", "rc", "V2.0"},
+	{"0x6B", "J6E", "SIP_Matrix", "ep", "V2.0"},
+	/* J6E SIP CVB */
+	{"0x70", "J6E", "SIP_CVB", "rc", "V1.0"},
+	{"0x71", "J6E", "SIP_CVB", "ep", "V1.0"},
+	/* J6M PAC */
+	{"0x80", "J6M", "PAC", "", "V1.0"},
+	{"0x81", "J6M", "PAC", "", "V1.0"},
+	/* J6E SLT */
+	{"0x90", "J6E", "SLT", "", "V1.0"},
+	/* J6E SIP EMC */
+	{"0xA0", "J6E", "SIP_EMC", "", "V1.0"},
+	/* Other */
+	{"0xC0", "J6E", "Matrix_GALAXY", "rc", "V1.1"},
+	{"0xC1", "J6E", "Matrix_GALAXY", "ep", "V1.1"},
+	{"0xC2", "J6M", "Matrix_GALAXY", "rc", "V1.1"},
+	{"0xC3", "J6M", "Matrix_GALAXY", "ep", "V1.1"},
+	{"0xD8", "J6M", "Brandy", "", "V1.0"},
+	{"0xDA", "J6M", "Brandy", "", "V2.0"},
+	{"0xE8", "J6E", "SIP_Starfish", "", "V1.0"},
+	{"0xE9", "J6E", "SIP_Starfish", "", "V2.0"},
+	{"0xEA", "J6M", "SIP_Starfish", "", "V2.0"},
+	{"0xF0", "J6E", "Galaxy", "", "V1.0"},
+	{"0xF1", "J6E", "Galaxy", "", "V1.0"},
+	{"0xF2", "J6E", "Galaxy", "", "V1.0"},
+	{"0xF3", "J6E", "Galaxy", "", "V1.0"}
 };
+#endif
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct hobot_ddr_info ddr_info[] = {
@@ -73,6 +131,7 @@ static void boardinfo_parse(void)
 	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 	uint32_t index;
 
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4.01
 	for (index = 0; index < ARRAY_SIZE(board_of_id); index++) {
 		if (strcmp(board_of_id[index].code, adc_boardid) == 0) {
@@ -83,7 +142,7 @@ static void boardinfo_parse(void)
 			break;
 		}
 	}
-
+#endif
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4.01
 	for (index = 0; index < ARRAY_SIZE(ddr_info); index++) {
 		if (strcmp(ddr_info[index].code, ddr_type) == 0) {
@@ -183,6 +242,7 @@ static ssize_t ddr_size_show(struct device *dev,
 	return (ssize_t)strlen(buf);
 }
 
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static ssize_t pcie_mode_show(struct device *dev,
 			struct device_attribute *attr, char *buf)
@@ -193,6 +253,7 @@ static ssize_t pcie_mode_show(struct device *dev,
 
 	return (ssize_t)strlen(buf);
 }
+#endif
 
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static ssize_t board_name_show(struct device *dev,
@@ -261,8 +322,10 @@ static DEVICE_ATTR(soc_uid, 0660, soc_uid_show, soc_store);
 static DEVICE_ATTR(ddr_type, 0660, ddr_type_show, soc_store);
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(ddr_size, 0660, ddr_size_show, soc_store);
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(pcie_mode, 0660, pcie_mode_show, soc_store);
+#endif
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(board_name, 0660, board_name_show, soc_store);
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
@@ -281,7 +344,9 @@ static struct attribute *boardinfo_attributes[] = {
 	&dev_attr_soc_uid.attr,
 	&dev_attr_ddr_type.attr,
 	&dev_attr_ddr_size.attr,
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 	&dev_attr_pcie_mode.attr,
+#endif
 	&dev_attr_board_name.attr,
 	&dev_attr_adc_boardid.attr,
 	&dev_attr_hw_version.attr,
@@ -357,6 +422,30 @@ static int boardinfo_probe(struct platform_device *pdev)
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
 		goto exit;
 	}
+
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+	ret = of_property_read_string(pdev->dev.of_node, "version",
+		&version);
+	if (ret != 0) {
+		pr_err("of_property_read_string error\n");
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
+		goto exit;
+	}
+	ret = of_property_read_string(pdev->dev.of_node, "hw_name",
+		&hw_name);
+	if (ret != 0) {
+		pr_err("of_property_read_string error\n");
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
+		goto exit;
+	}
+	ret = of_property_read_string(pdev->dev.of_node, "soc_name",
+		&soc_name);
+	if (ret != 0) {
+		pr_err("of_property_read_string error\n");
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
+		goto exit;
+	}
+#endif
 
 	cmdline = of_get_cmdline();
 	if (cmdline == NULL) {

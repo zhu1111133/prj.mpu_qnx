@@ -59,12 +59,22 @@ static inline void osal_mutex_unlock(osal_mutex_t *lock)
 	pthread_mutex_unlock((pthread_mutex_t *)lock);
 }
 
+/**
+ * @NO{S21E13C07U}
+ * @ASIL{B}
+ * @brief destroy a mutex lock
+ *
+ * @param[in] lock: the mutex instance to operate
+ * @return 0 if success, negative if other errors
+ */
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
-static inline int osal_mutex_destroy(osal_mutex_t *lock)
+static inline int32_t osal_mutex_destroy(osal_mutex_t *lock)
 {
-	return pthread_mutex_destroy((pthread_mutex_t *)lock);
+	int32_t ret;
+	ret = pthread_mutex_destroy((pthread_mutex_t *)lock);
+	if (ret != EOK)
+		return (int32_t)-1 * ret;
+	return 0;
 }
-
-
 #endif
 

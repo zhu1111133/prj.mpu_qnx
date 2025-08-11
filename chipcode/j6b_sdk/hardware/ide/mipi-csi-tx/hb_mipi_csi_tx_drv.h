@@ -45,5 +45,4 @@ struct hobot_mipi_csi_tx_s {
 };
 
 extern struct platform_driver hobot_mipi_csi_tx_driver;
-extern int32_t hobot_mipi_csi_tx_probe_os(struct platform_device *pdev);
 #endif //HOBOT_MIPI_CSI_TX_H

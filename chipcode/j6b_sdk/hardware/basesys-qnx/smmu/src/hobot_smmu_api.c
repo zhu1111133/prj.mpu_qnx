@@ -32,7 +32,7 @@
 #include "hobot_iovmm.h"
 
 struct smmu_server {
-	struct qnx_cdev cdev;
+	struct qnx_cdev cdev_smmu;
 	struct arm_smmu_device *smmu;
 	const struct iommu_domain_ops *ops;
 	int32_t major;
@@ -49,13 +49,14 @@ struct smmu_sid_data {
 	const char	dev_name[HOBOT_SMMU_MASTER_NAME_LEN];
 };
 
-struct smmu_client {
+struct smmu_client_t {
 	struct rb_node			node;
 	struct smmu_server		*server;
 	struct rb_root			masters;
 	osal_mutex_t			client_lock;
 };
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct smmu_sid_data hb_smmu_sid_data[] = {
 	/*camsys*/
 	{.regbase = 0x37430000, .sid_regbase = 0x37400000, .sid = 0x1, .smmu_regmap_flag = 0, .offset = {0x8, 0x10},.dev_name = "cim0"},
@@ -88,7 +89,7 @@ static int32_t hobot_smmu_get_sid_by_reg(uint32_t reg_base, struct smmu_sid_data
 	int32_t sid = -1, i = 0;
 	int32_t array_range = 0;
 	
-	array_range = sizeof(hb_smmu_sid_data) / sizeof(hb_smmu_sid_data[0]);
+	array_range = (int32_t)sizeof(hb_smmu_sid_data) /  (int32_t)sizeof(hb_smmu_sid_data[0]);
 	for (i = 0; i < array_range; i++) {
 		if (hb_smmu_sid_data[i].regbase == reg_base) {
 			*sid_data = &hb_smmu_sid_data[i];
@@ -99,7 +100,7 @@ static int32_t hobot_smmu_get_sid_by_reg(uint32_t reg_base, struct smmu_sid_data
 	return sid;
 }
 
-static int smmu_master_add(struct smmu_client *client, struct arm_smmu_master *master)
+static int smmu_master_add(struct smmu_client_t *client, struct arm_smmu_master *master)
 {
 	struct rb_node **p = &client->masters.rb_node;
 	struct rb_node *parent = NULL;
@@ -130,6 +131,7 @@ static int smmu_master_add(struct smmu_client *client, struct arm_smmu_master *m
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_06
 static int hobot_smmu_insert_master(struct arm_smmu_device *smmu,
 				  struct arm_smmu_master *master, int32_t sid)
 {
@@ -137,8 +139,9 @@ static int hobot_smmu_insert_master(struct arm_smmu_device *smmu,
 	struct arm_smmu_stream *new_stream, *cur_stream;
 	struct rb_node **new_node, *parent_node = NULL;
 
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	master->streams = osal_kzalloc(sizeof(*master->streams), GFP_KERNEL);
-	if (!master->streams) {
+	if (master->streams == NULL) {
 		osal_pr_err("%s(%d) failed to alloc master stream\n", __func__, __LINE__);
 		return -ENOMEM;
 	}
@@ -146,10 +149,10 @@ static int hobot_smmu_insert_master(struct arm_smmu_device *smmu,
 
 	osal_mutex_lock(&smmu->streams_mutex);
 	new_stream = master->streams;
-	new_stream->id = sid;
+	new_stream->id = (uint32_t)sid;
 	new_stream->master = master;
 	//osal_pr_info("insert the sid 0x%x to rbtree\n", new_stream->id);
-	ret = arm_smmu_init_sid_strtab(smmu, sid);
+	ret = arm_smmu_init_sid_strtab(smmu, (uint32_t)sid);
 	if (ret != 0) {
 		osal_pr_err("init the master sid %d strtab entry failed\n", sid);
 		osal_mutex_unlock(&smmu->streams_mutex);
@@ -159,7 +162,10 @@ static int hobot_smmu_insert_master(struct arm_smmu_device *smmu,
 
 	/* Insert into SID tree */
 	new_node = &(smmu->streams.rb_node);
-	while (*new_node) {
+	while (*new_node != NULL) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 		cur_stream = rb_entry(*new_node, struct arm_smmu_stream,
 						node);
 		parent_node = *new_node;
@@ -186,10 +192,10 @@ static int hobot_smmu_insert_master(struct arm_smmu_device *smmu,
 
 static void hobot_smmu_remove_master(struct arm_smmu_master *master)
 {
-	int i;
+
 	struct arm_smmu_device *smmu = master->smmu;
 
-	if (!smmu || !master->streams) {
+	if ((smmu == NULL) || (master->streams == NULL)) {
 		osal_pr_err("%s(%d) invalid parameters\n", __func__, __LINE__);
 		return;
 	}
@@ -208,7 +214,10 @@ static struct arm_smmu_master *hobot_smmu_find_master(struct arm_smmu_device *sm
 	struct arm_smmu_stream *stream;
 
 	node = smmu->streams.rb_node;
-	while (node) {
+	while (node != NULL) {
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 		stream = rb_entry(node, struct arm_smmu_stream, node);
 		if (stream->id < sid)
 			node = node->rb_right;
@@ -221,18 +230,20 @@ static struct arm_smmu_master *hobot_smmu_find_master(struct arm_smmu_device *sm
 	return NULL;
 }
 
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t hobot_smmu_set_sid_with_regmap_qnx(struct arm_smmu_device *smmu,
 			struct smmu_sid_data *sid_data)
 {
 	struct device_node *np = NULL;
 	int32_t ret = 0, map_count = 0, i;
-	uint32_t sid_reg_offset = 0, sid;
-	uint32_t val, index;
+	uint32_t sid;
+	uint32_t val;
 	uint32_t same_sid_flag = 0;
 	struct regmap **array;
-	struct property *prop = NULL;
-	const __be32 *cur_ptr = NULL;
-	struct arm_smmu_master *master = NULL;
+#ifdef __QNX__
+	int32_t err_index = 0;
+#endif
 
 	np = of_find_node_by_name(NULL, sid_data->dev_name);
 	if (np == NULL) {
@@ -248,7 +259,7 @@ static int32_t hobot_smmu_set_sid_with_regmap_qnx(struct arm_smmu_device *smmu,
 		return -ENODEV;
 	}
 	//osal_pr_info("%s(%d) regmap-reg map count:%d", __func__, __LINE__, map_count);
-
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	array = (struct regmap **)osal_kzalloc((size_t)map_count * sizeof(struct regmap *), GFP_KERNEL);
 	if (array == NULL) {
 		osal_pr_err("Alloc regmap array memory failed\n");
@@ -268,33 +279,61 @@ static int32_t hobot_smmu_set_sid_with_regmap_qnx(struct arm_smmu_device *smmu,
 		if (IS_ERR(array[i])) {
 			//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_02
 			osal_pr_err("Get regmap %d failed, ret is %d", i, (int32_t)PTR_ERR(array[i]));
+#ifdef __QNX__
+			err_index = i;
+			ret = -EFAULT;
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+			goto exit;
+#else
 			osal_kfree(array);
 			return -EFAULT;
+#endif
 		}
 	}
 
-	for (i = 0; i < SID_OFFSET_SIZE; i++) {
+	for (i = 0; i < (int32_t)SID_OFFSET_SIZE; i++) {
 		if (sid_data->offset[i] == 0U) {
 			break;
 		}
-		sid = sid_data->sid;
+		sid = (uint32_t)sid_data->sid;
 
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		ret = regmap_write_bits(array[0], sid_data->offset[i], (uint32_t)GENMASK(15, 0), sid);
 		if (ret != 0) {
 			osal_pr_err("sid %u set failed, offset %u\n", sid, sid_data->offset[i]);
+#ifdef __QNX__
+			err_index = map_count;
+			ret = -EFAULT;
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+			goto exit;
+#else
 			osal_kfree(array);
 			return -EFAULT;
+#endif
 		}
 		ret = regmap_read(array[0], sid_data->offset[i], &val);
 		if (ret != 0) {
 			osal_pr_err("read after set failed\n");
+#ifdef __QNX__
+			err_index = map_count;
+			ret = -EFAULT;
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+			goto exit;
+#else
 			osal_kfree(array);
 			return -EFAULT;
+#endif
 		}
 		osal_pr_info("%s: write sid okay, read val is 0x%x to reg offset 0x%x\n", __func__,
 					val, sid_data->offset[i]);
 	}
+#ifdef __QNX__
+	err_index = map_count;
+exit:
+	for (i = err_index - 1; i >= 0; i--) {
+		regmap_exit(array[i]);
+	}
+#endif
 	osal_kfree(array);
 
 	return ret;
@@ -305,24 +344,26 @@ static int32_t hobot_smmu_set_sid_with_ioremap_qnx(struct arm_smmu_device *smmu,
 {
 	int32_t ret = 0, i = 0;
 	void * base = NULL;
-
+    //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason SYSSW_V_11.6_02
 	base = (void *)mmap_device_io(SZ_64K, sid_data->sid_regbase);
 	if (IS_ERR(base)) {
 		osal_pr_err("%s(%d): sid:%d base address:0x%x ioremap failed\n", __func__, __LINE__,
 					sid_data->sid, sid_data->sid_regbase);
-		ret = PTR_ERR(base);
+		ret = (int32_t)PTR_ERR(base);
 		return ret;
 	}
 
-	for (i = 0; i < SID_OFFSET_SIZE; i++) {
+	for (i = 0; i < (int32_t)SID_OFFSET_SIZE; i++) {
 		if (sid_data->offset[i] == 0U) {
 			break;
 		} else {
-			writel(sid_data->sid, base + sid_data->offset[i]);
+			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+			writel((uint32_t)sid_data->sid, base + sid_data->offset[i]);
 			osal_pr_info("%s(%d): set sid:%d to base address:0x%x success\n", __func__, __LINE__,
 					sid_data->sid, sid_data->sid_regbase + sid_data->offset[i]);
 		}
 	}
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason SYSSW_V_11.6_02
 	munmap_device_io((uint64_t)base, SZ_64K);
 
 	return ret;
@@ -333,7 +374,7 @@ static int32_t hobot_smmu_set_sid_qnx(struct arm_smmu_device *smmu,
 {
 	int32_t ret = 0;
 
-	if (sid_data->smmu_regmap_flag != 0) {
+	if (sid_data->smmu_regmap_flag != 0U) {
 		//set sid with regmap
 		ret = hobot_smmu_set_sid_with_regmap_qnx(smmu, sid_data);
 	} else {
@@ -343,8 +384,10 @@ static int32_t hobot_smmu_set_sid_qnx(struct arm_smmu_device *smmu,
 
 	return ret;
 }
-
-static int32_t hobot_smmu_dev_attach(struct smmu_client *client,
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static int32_t hobot_smmu_dev_attach(struct smmu_client_t *client,
 			struct smmu_attach_dev_data *attach_data)
 {
 	int32_t ret = 0;
@@ -384,6 +427,7 @@ static int32_t hobot_smmu_dev_attach(struct smmu_client *client,
 	//osal_pr_info("%s(%d) attach sid:%d\n", __func__, __LINE__, sid);
 
 	//create smmu_master_device
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	master = (struct arm_smmu_master *)osal_kzalloc(sizeof(struct arm_smmu_master), GFP_KERNEL);
 	if (master == NULL) {
 		osal_pr_err("<%s:%d> Fail to create master device.\n", __FUNCTION__, __LINE__);
@@ -402,6 +446,7 @@ static int32_t hobot_smmu_dev_attach(struct smmu_client *client,
 	}
 
 	//alloc smmu domain
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	smmu_domain = (struct arm_smmu_domain *)osal_kzalloc(sizeof(*smmu_domain), GFP_KERNEL);
 	if (smmu_domain == NULL) {
 		osal_pr_err("<%s:%d> Fail to alloc smmu domain struct.\n", __FUNCTION__, __LINE__);
@@ -428,11 +473,12 @@ static int32_t hobot_smmu_dev_attach(struct smmu_client *client,
 	}
 
 	//cd table init and page table init
-	if (!smmu_domain->smmu) {
+	if (smmu_domain->smmu == NULL) {
 		smmu_domain->smmu = smmu;
 		ret = arm_smmu_domain_finalise(domain, master);
 		if (ret) {
 			smmu_domain->smmu = NULL;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01	
 			goto out_unlock;
 		}
 	} else if (smmu_domain->smmu != smmu) {
@@ -440,19 +486,24 @@ static int32_t hobot_smmu_dev_attach(struct smmu_client *client,
 			dev_name(smmu_domain->smmu->dev),
 			dev_name(smmu->dev));
 		ret = -ENXIO;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out_unlock;
 	} else if (smmu_domain->stage == ARM_SMMU_DOMAIN_S1 &&
 		   master->ssid_bits != smmu_domain->s1_cfg.s1cdmax) {
 		osal_pr_err("cannot attach to incompatible domain (%u SSID bits != %u)\n",
 			smmu_domain->s1_cfg.s1cdmax, master->ssid_bits);
 		ret = -EINVAL;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out_unlock;
-	} else if (smmu_domain->stage == ARM_SMMU_DOMAIN_S1 &&
-		   smmu_domain->stall_enabled != master->stall_enabled) {
-		osal_pr_err("cannot attach to stall-%s domain\n",
-			smmu_domain->stall_enabled ? "enabled" : "disabled");
-		ret = -EINVAL;
-		goto out_unlock;
+	} else {
+		if (smmu_domain->stage == ARM_SMMU_DOMAIN_S1 &&
+			smmu_domain->stall_enabled != master->stall_enabled) {
+			osal_pr_err("cannot attach to stall-%s domain\n",
+				smmu_domain->stall_enabled ? "enabled" : "disabled");
+			ret = -EINVAL;
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+			goto out_unlock;
+	 	}
 	}
 	master->domain = smmu_domain;
 
@@ -471,6 +522,7 @@ static int32_t hobot_smmu_dev_attach(struct smmu_client *client,
 	osal_mutex_unlock(&client->client_lock);
 	if (ret != 0) {
 		osal_pr_err("%s(%d) add master into rbtree failed\n", __func__, __LINE__);
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out_detach;
 	}
 
@@ -496,10 +548,10 @@ out_unlock:
 	return ret;
 }
 
-static int32_t hobot_smmu_dev_detach(struct smmu_client *client,
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static int32_t hobot_smmu_dev_detach(struct smmu_client_t *client,
 			struct smmu_detach_dev_data *detach_data)
 {
-	int32_t ret = 0;
 	struct smmu_server *server = NULL;
 	struct arm_smmu_master *master = NULL;
 	struct arm_smmu_domain *smmu_domain = NULL;
@@ -524,13 +576,16 @@ static int32_t hobot_smmu_dev_detach(struct smmu_client *client,
 		return -EINVAL;
 	}
 
-	master = hobot_smmu_find_master(smmu, detach_data->sid);
+	master = hobot_smmu_find_master(smmu, (uint32_t)detach_data->sid);
 	if (IS_ERR_OR_NULL(master)) {
 		osal_pr_err("<%s:%d> Fail to find master with sid(%d).\n", __FUNCTION__, __LINE__, detach_data->sid);
 		return -EINVAL;
 	}
 
 	osal_mutex_lock(&client->client_lock);
+
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01	
 	if (!RB_EMPTY_NODE(&master->hb_node))
 		rb_erase(&master->hb_node, &client->masters);
 	osal_mutex_lock(&client->client_lock);
@@ -563,30 +618,35 @@ static int32_t hobot_smmu_dev_detach(struct smmu_client *client,
 static size_t iommu_pgsize(struct iommu_domain *domain, unsigned long iova,
 			   phys_addr_t paddr, size_t size, size_t *count)
 {
-	unsigned int pgsize_idx, pgsize_idx_next;
+	unsigned long pgsize_idx, pgsize_idx_next;
 	unsigned long pgsizes;
 	size_t offset, pgsize, pgsize_next;
 	unsigned long addr_merge = paddr | iova;
 
 	/* Page sizes supported by the hardware and small enough for @size */
-	pgsizes = domain->pgsize_bitmap & GENMASK(__fls(size), 0);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	pgsizes = domain->pgsize_bitmap & GENMASK(__fls(size), 0U);
 
 	/* Constrain the page sizes further based on the maximum alignment */
 	if (likely(addr_merge))
-		pgsizes &= GENMASK(__ffs(addr_merge), 0);
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		pgsizes &= GENMASK(__ffs(addr_merge), 0U);
 
 	/* Make sure we have at least one suitable page size */
-	BUG_ON(!pgsizes);
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	BUG_ON(pgsizes == 0UL);
 
 	/* Pick the biggest page size remaining */
 	pgsize_idx = __fls(pgsizes);
 	pgsize = BIT(pgsize_idx);
-	if (!count)
+	if (count == NULL)
 		return pgsize;
 
 	/* Find the next biggest support page size, if it exists */
-	pgsizes = domain->pgsize_bitmap & ~GENMASK(pgsize_idx, 0);
-	if (!pgsizes)
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	pgsizes = domain->pgsize_bitmap & ~GENMASK(pgsize_idx, 0U);
+	if (pgsizes == 0UL)
+	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out_set_count;
 
 	pgsize_idx_next = __ffs(pgsizes);
@@ -596,11 +656,12 @@ static size_t iommu_pgsize(struct iommu_domain *domain, unsigned long iova,
 	 * There's no point trying a bigger page size unless the virtual
 	 * and physical addresses are similarly offset within the larger page.
 	 */
-	if ((iova ^ paddr) & (pgsize_next - 1))
+	if ((iova ^ paddr) & (pgsize_next - 1UL))
+	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto out_set_count;
 
 	/* Calculate the offset to the next page size alignment boundary */
-	offset = pgsize_next - (addr_merge & (pgsize_next - 1));
+	offset = pgsize_next - (addr_merge & (pgsize_next - 1UL));
 
 	/*
 	 * If size is big enough to accommodate the larger page, reduce
@@ -622,7 +683,7 @@ static size_t __iommu_unmap_pages(struct iommu_domain *domain,
 	size_t pgsize, count;
 
 	pgsize = iommu_pgsize(domain, iova, iova, size, &count);
-	return ops->unmap_pages ?
+	return (ops->unmap_pages != NULL) ?
 	       ops->unmap_pages(domain, iova, pgsize, count, iotlb_gather) :
 	       ops->unmap(domain, iova, pgsize, iotlb_gather);
 }
@@ -633,10 +694,12 @@ static size_t __iommu_unmap(struct iommu_domain *domain,
 {
 	const struct iommu_domain_ops *ops = domain->ops;
 	size_t unmapped_page, unmapped = 0;
+#ifndef __QNX__
 	unsigned long orig_iova = iova;
+#endif
 	unsigned int min_pagesz;
 
-	if (unlikely(!(ops->unmap || ops->unmap_pages) ||
+	if (unlikely(!(ops->unmap != NULL || ops->unmap_pages != NULL)||
 		     domain->pgsize_bitmap == 0UL))
 		return 0;
 
@@ -646,7 +709,7 @@ static size_t __iommu_unmap(struct iommu_domain *domain,
 #endif
 
 	/* find out the minimum page size supported */
-	min_pagesz = 1 << __ffs(domain->pgsize_bitmap);
+	min_pagesz = (uint32_t)1 << __ffs(domain->pgsize_bitmap);
 
 	/*
 	 * The virtual address, as well as the size of the mapping, must be
@@ -669,7 +732,7 @@ static size_t __iommu_unmap(struct iommu_domain *domain,
 		unmapped_page = __iommu_unmap_pages(domain, iova,
 						    size - unmapped,
 						    iotlb_gather);
-		if (!unmapped_page)
+		if (unmapped_page == 0U)
 			break;
 
 
@@ -682,7 +745,7 @@ static size_t __iommu_unmap(struct iommu_domain *domain,
 	return unmapped;
 }
 
-size_t iommu_unmap(struct iommu_domain *domain,
+static size_t iommu_unmap(struct iommu_domain *domain,
 		   unsigned long iova, size_t size)
 {
 	struct iommu_iotlb_gather iotlb_gather;
@@ -699,9 +762,9 @@ static int32_t hobot_iommu_align_contiguous_pages(struct iommu_domain *domain, u
 				phys_addr_t paddr, size_t size, size_t *map_size, size_t *count, size_t *pgsize)
 {
 	int32_t ret = 0;
-	unsigned int pgsize_idx;
+	unsigned long pgsize_idx;
 	unsigned long pgsizes, granule;
-	unsigned long block_size1 = 0UL, block_size2 = 0UL;
+	unsigned long block_size1 = 0UL;
 	unsigned long up_align_iova;
 	size_t offset, hb_pgsize;
 
@@ -709,12 +772,16 @@ static int32_t hobot_iommu_align_contiguous_pages(struct iommu_domain *domain, u
 	pgsize_idx = __ffs(pgsizes);
 
 	//get support smmu page size
-	if (pgsizes & PAGE_SIZE) {
+	if (pgsizes & (unsigned long)PAGE_SIZE) {
 		granule = PAGE_SIZE;
-	} else if (pgsizes & ~PAGE_MASK) {
-		granule = 1UL << __fls(pgsizes & ~PAGE_MASK);
-	} else if (pgsizes & PAGE_MASK) {
-		granule = 1UL << __ffs(pgsizes & PAGE_MASK);
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01	
+	} else if (pgsizes & ~(unsigned long)PAGE_MASK) {
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		granule = 1UL << __fls(pgsizes & ~(unsigned long)PAGE_MASK);
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	} else if (pgsizes & (unsigned long)PAGE_MASK) {
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		granule = 1UL << __ffs(pgsizes & (unsigned long)PAGE_MASK);
 	} else {
 		osal_pr_err("%s(%d): invalid bitmap 0x%lx\n", __func__, __LINE__, domain->pgsize_bitmap);
 		ret = -EINVAL;
@@ -729,7 +796,7 @@ static int32_t hobot_iommu_align_contiguous_pages(struct iommu_domain *domain, u
 			break;
 		case SZ_16K:
 			block_size1 = SZ_2M;
-			block_size2 = SZ_1G;
+			//block_size2 = SZ_1G;
 			hb_pgsize = SZ_16K;
 			break;
 		case SZ_64K:
@@ -753,9 +820,9 @@ static int32_t hobot_iommu_align_contiguous_pages(struct iommu_domain *domain, u
 
 	//check whether can use contiguous,
 	//if iova offset != paddr offset, can't user contiguous bit
-	if ((iova ^ paddr) & (block_size1 - 1))
+	if ((iova ^ paddr) & (block_size1 - 1UL))
 		return ret;
-	if (offset > 0) {
+	if (offset > 0UL) {
 		//if size < offset , mapsize use input size
 		//if reserved size < block size, can't use contiguous pages config
 		if ((size > offset) && (size - offset >= block_size1)) {
@@ -784,6 +851,7 @@ static int __iommu_map_pages(struct iommu_domain *domain, unsigned long iova,
 	size_t pgsize, count, contig_pgsize = 0UL, contig_count;
 	size_t map_size = 0, contig_mapsize = 0;
 	int ret, iommu_prot;
+	uint32_t summu_tmp;
 
 	iommu_prot = prot;
 	pgsize = iommu_pgsize(domain, iova, paddr, size, &count);
@@ -803,7 +871,10 @@ static int __iommu_map_pages(struct iommu_domain *domain, unsigned long iova,
 			map_size = contig_mapsize;
 			pgsize = iommu_pgsize(domain, iova, paddr, map_size, &count);
 		} else {
-			iommu_prot = prot | IOMMU_CONTIG;
+			//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
+			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+			summu_tmp =((uint32_t)prot | (uint32_t)IOMMU_CONTIG);
+			iommu_prot =  (int32_t)summu_tmp;
 			pgsize = contig_pgsize;
 			count = contig_count;
 		}
@@ -812,12 +883,12 @@ static int __iommu_map_pages(struct iommu_domain *domain, unsigned long iova,
 	// osal_pr_info("%s(%d)mapping: iova 0x%lx pa 0x%lx pgsize 0x%zx count %zu\n", __func__, __LINE__,
 	// 	 iova, paddr, pgsize, count);
 
-	if (ops->map_pages) {
+	if (ops->map_pages != NULL) {
 		ret = ops->map_pages(domain, iova, paddr, pgsize, count, iommu_prot,
 				     gfp, mapped);
 	} else {
 		ret = ops->map(domain, iova, paddr, pgsize, iommu_prot, gfp);
-		*mapped = ret ? 0 : pgsize;
+		*mapped = ret != 0 ? 0UL : pgsize;
 	}
 
 	return ret;
@@ -830,10 +901,12 @@ static int __iommu_map(struct iommu_domain *domain, unsigned long iova,
 	unsigned long orig_iova = iova;
 	unsigned int min_pagesz;
 	size_t orig_size = size;
+#ifndef __QNX__
 	phys_addr_t orig_paddr = paddr;
+#endif
 	int ret = 0;
 
-	if (unlikely(!(ops->map || ops->map_pages) ||
+	if (unlikely(!(ops->map != NULL || ops->map_pages != NULL) ||
 		     domain->pgsize_bitmap == 0UL))
 		return -ENODEV;
 
@@ -843,7 +916,7 @@ static int __iommu_map(struct iommu_domain *domain, unsigned long iova,
 #endif
 
 	/* find out the minimum page size supported */
-	min_pagesz = 1 << __ffs(domain->pgsize_bitmap);
+	min_pagesz = (uint32_t)1 << __ffs(domain->pgsize_bitmap);
 
 	/*
 	 * both the virtual address and the physical one, as well as
@@ -894,7 +967,7 @@ static int iommu_map(struct iommu_domain *domain, unsigned long iova,
 	int ret;
 
 	ret = __iommu_map(domain, iova, paddr, size, prot, GFP_KERNEL);
-	if (ret == 0 && ops->iotlb_sync_map)
+	if (ret == 0 && ops->iotlb_sync_map != NULL)
 		ops->iotlb_sync_map(domain, iova, size);
 
 	return ret;
@@ -927,6 +1000,7 @@ static dma_addr_t hobot_iovmm_map_page_internal(struct arm_smmu_master *master,
 
 	smmu_domain = master->domain;
 	domain = &smmu_domain->domain;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	vmm = (struct hobot_iovmm *)master->vmm_data;
 	ret = iommu_map(domain, hb_iova, start_phys, iova_map_size, iommu_prot);
 	if (ret != 0) {
@@ -960,13 +1034,13 @@ static dma_addr_t hobot_iovmm_map_page_internal(struct arm_smmu_master *master,
 	return hb_iova;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static dma_addr_t hobot_iovmm_map_page(struct arm_smmu_master *master,
 		phys_addr_t phys_addr, size_t size, dma_addr_t iova, int32_t iommu_prot)
 {
 	dma_addr_t start_phys;
 	phys_addr_t offset;
 	size_t len;
-	struct iommu_domain *domain;
 	int32_t ret;
 	size_t iova_off;
 	dma_addr_t hb_iova;
@@ -975,9 +1049,9 @@ static dma_addr_t hobot_iovmm_map_page(struct arm_smmu_master *master,
 	if (size <= 0U) {
 		osal_pr_err("%s: input size is invalid, size:0x%lx\n", __func__, size);
 		ret = -EINVAL;/*PRQA S 2890*//*kernel macro*/
-		return ret;
+		return (dma_addr_t)ret;
 	}
-
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01 
 	iova_off = phys_addr - ALIGN_DOWN(phys_addr, PAGE_SIZE);
 	iova_map_size = ALIGN(size + iova_off, PAGE_SIZE);
 
@@ -1015,6 +1089,7 @@ static dma_addr_t hobot_iovmm_map_page(struct arm_smmu_master *master,
 	return hb_iova + offset;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t hobot_iovmm_unmap_page(struct arm_smmu_master *master,
 		dma_addr_t hb_iova, size_t size)
 {
@@ -1035,9 +1110,11 @@ static int32_t hobot_iovmm_unmap_page(struct arm_smmu_master *master,
 		return ret;
 	}
 
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 	vmm = (struct hobot_iovmm *)master->vmm_data;
 	domain = vmm->domain;
 
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	iova_off = hb_iova - ALIGN_DOWN(hb_iova, PAGE_SIZE);
 	dma_addr -= iova_off;
 	iova_map_size = ALIGN(iova_map_size + iova_off, PAGE_SIZE);
@@ -1076,7 +1153,8 @@ static int32_t hobot_iovmm_unmap_page(struct arm_smmu_master *master,
 
 	return 0;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 static int32_t hobot_smmu_map_pages(struct arm_smmu_device *smmu,
 			struct smmu_map_pages_data *map_data)
 {
@@ -1088,7 +1166,7 @@ static int32_t hobot_smmu_map_pages(struct arm_smmu_device *smmu,
 	size_t size;
 	int32_t map_port;
 
-	master = hobot_smmu_find_master(smmu, map_data->sid);
+	master = hobot_smmu_find_master(smmu, (uint32_t)map_data->sid);
 	if (master == NULL) {
 		osal_pr_err("<%s:%d> Fail to find master with sid(%d).\n", __FUNCTION__, __LINE__, map_data->sid);
 		return -EINVAL;
@@ -1106,6 +1184,7 @@ static int32_t hobot_smmu_map_pages(struct arm_smmu_device *smmu,
 
 	//mapping
 	ret_iova = hobot_iovmm_map_page(master, phys_addr, size, iova_addr, map_port);
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason SYSSW_V_11.6_02
 	if (IS_ERR_VALUE(ret_iova)) {
 		osal_pr_err("<%s:%d> Fail to map iova:0x%lx to phys:0x%lx size:0x%lx, ret(%ld).\n",
 				__FUNCTION__, __LINE__, iova_addr, phys_addr, size, ret_iova);
@@ -1115,7 +1194,7 @@ static int32_t hobot_smmu_map_pages(struct arm_smmu_device *smmu,
 
 	return 0;
 }
-
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
 static int32_t hobot_smmu_unmap_pages(struct arm_smmu_device *smmu,
 			struct smmu_unmap_pages_data *unmap_data)
 {
@@ -1126,7 +1205,7 @@ static int32_t hobot_smmu_unmap_pages(struct arm_smmu_device *smmu,
 	dma_addr_t iova_addr;
 	size_t size;
 
-	master = hobot_smmu_find_master(smmu, unmap_data->sid);
+	master = hobot_smmu_find_master(smmu, (uint32_t)unmap_data->sid);
 	if (master == NULL) {
 		osal_pr_err("<%s:%d> Fail to find master with sid(%d).\n", __FUNCTION__, __LINE__, unmap_data->sid);
 		return -EINVAL;
@@ -1150,13 +1229,12 @@ static int32_t hobot_smmu_unmap_pages(struct arm_smmu_device *smmu,
 static int32_t hobot_smmu_iova_to_pa(struct arm_smmu_device *smmu,
 			struct smmu_va_to_pa *addr_data)
 {
-	int32_t ret = 0;
 	struct arm_smmu_master *master = NULL;
 	struct arm_smmu_domain *smmu_domain = NULL;
 	struct iommu_domain *domain = NULL;
 	dma_addr_t phys_addr;
 
-	master = hobot_smmu_find_master(smmu, addr_data->sid);
+	master = hobot_smmu_find_master(smmu, (uint32_t)addr_data->sid);
 	if (master == NULL) {
 		osal_pr_err("<%s:%d> Fail to find master with sid(%d).\n", __FUNCTION__, __LINE__, addr_data->sid);
 		return -EINVAL;
@@ -1173,20 +1251,23 @@ static int32_t hobot_smmu_iova_to_pa(struct arm_smmu_device *smmu,
 
 	return 0;
 }
-
-static struct smmu_client *smmu_client_create(struct smmu_server *server)
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
+static struct smmu_client_t *smmu_client_create(struct smmu_server *server)
 {
-	struct smmu_client *client = NULL;
+	struct smmu_client_t *client = NULL;
 
 	if (server == NULL) {
 		osal_pr_err("%s(%d) invalid parameters\n", __func__, __LINE__);
 		return NULL;
 	}
 
-	client = (struct smmu_client*)osal_kzalloc(sizeof(struct smmu_client), GFP_KERNEL);
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	client = (struct smmu_client_t*)osal_kzalloc(sizeof(struct smmu_client_t), GFP_KERNEL);
 	if (client == NULL) {
 		osal_pr_err("%s(%d) invalid parameters\n", __func__, __LINE__);
-		return (struct smmu_client *)ERR_PTR(-ENOMEM);;
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		return (struct smmu_client_t *)ERR_PTR(-ENOMEM);;
 	}
 
 	client->server = server;
@@ -1196,7 +1277,8 @@ static struct smmu_client *smmu_client_create(struct smmu_server *server)
 	return client;
 }
 
-void smmu_client_destroy(struct smmu_client *client)
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
+static void smmu_client_destroy(struct smmu_client_t *client)
 {
 	struct rb_node *n = NULL;
 	struct smmu_server *server = NULL;
@@ -1213,6 +1295,8 @@ void smmu_client_destroy(struct smmu_client *client)
 		struct arm_smmu_domain *smmu_domain = NULL;
 		struct iommu_domain *domain = NULL;
 
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 		if (!RB_EMPTY_NODE(&master->hb_node))
 			rb_erase(&master->hb_node, &client->masters);
 
@@ -1244,12 +1328,14 @@ void smmu_client_destroy(struct smmu_client *client)
 	osal_mutex_unlock(&client->client_lock);
 }
 
-static int32_t hb_smmu_server_open(struct inode *inode, struct file *file)
+static int32_t hb_smmu_server_open(struct inode *inode_info, struct file *file_info)
 {
-	struct smmu_server *hb_smmu_server = container_of(inode->i_cdev, /* PRQA S 0662, 1021, 0497, 0306 */
-			struct smmu_server, cdev);
-	int32_t ret = 0;
-	struct smmu_client *client = NULL;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	struct smmu_server *hb_smmu_server = container_of(inode_info->i_cdev, /* PRQA S 0662, 1021, 0497, 0306 */
+			struct smmu_server, cdev_smmu);
+	struct smmu_client_t *client = NULL;
 
 	//osal_pr_info("in %s\n", __func__);
 	client = smmu_client_create(hb_smmu_server);
@@ -1258,29 +1344,30 @@ static int32_t hb_smmu_server_open(struct inode *inode, struct file *file)
 		return (int32_t)PTR_ERR(client);
 	}
 
-	file->private_data = (void *)client;
+	file_info->private_data = (void *)client;
 
 	return 0;
 }
 
-static ssize_t hb_smmu_server_read(struct file *file, char __user *buf, /* PRQA S 3673 */
+static ssize_t hb_smmu_server_read(struct file *file_info, char __user *buf, /* PRQA S 3673 */
 				 size_t size, loff_t *ppos)
 {
-	return size;
+	return (ssize_t)size;
 }
 
-static ssize_t hb_smmu_server_write(struct file *file, const char __user *buf, /* PRQA S 3673 */
+static ssize_t hb_smmu_server_write(struct file *file_info, const char __user *buf, /* PRQA S 3673 */
 				size_t count, loff_t *ppos)
 {
-	return count;
+	return (ssize_t)count;
 }
 
-static long hb_smmu_server_ioctl(struct file *file, unsigned int cmd, /* PRQA S 3673 */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static long hb_smmu_server_ioctl(struct file *file_info, unsigned int cmd, /* PRQA S 3673 */
 			       unsigned long args)
 {
 	int32_t ret = 0;
-	uint16_t d_size = 0;
-	struct smmu_client *client = (struct smmu_client *)(file->private_data);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	struct smmu_client_t *client = (struct smmu_client_t *)(file_info->private_data);
 	struct smmu_server *server = client->server;
 	struct arm_smmu_device *smmu = server->smmu;
 
@@ -1292,7 +1379,8 @@ static long hb_smmu_server_ioctl(struct file *file, unsigned int cmd, /* PRQA S 
 		struct smmu_va_to_pa addr_data;
 	} data;
 	(void)memset(&data, 0x00, sizeof(data));
-
+    //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason SYSSW_V_11.6_02
+	 //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
 	ret = copy_from_user(&data, (void *)args, sizeof(data));
 	if (ret != 0) {
 		osal_pr_err("%s(%d) Failed to copy from user\n", __FUNCTION__, __LINE__);
@@ -1335,24 +1423,26 @@ static long hb_smmu_server_ioctl(struct file *file, unsigned int cmd, /* PRQA S 
 			return -EFAULT;
 	}
 
+    //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS] ## violation reason SYSSW_V_11.6_02
 	(void)copy_to_user((void *)args, (void *)(&data), sizeof(data));
 
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	return ret;
 }
 
-static int32_t hb_smmu_server_release(struct inode *inode, struct file *file)
+static int32_t hb_smmu_server_release(struct inode *inode_info, struct file *file_info)
 {
-	struct smmu_client *client = NULL;
+	struct smmu_client_t *client = NULL;
 
 	//osal_pr_info("in %s\n", __func__);
-	client = (struct smmu_client *)(file->private_data);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	client = (struct smmu_client_t *)(file_info->private_data);
 
 	smmu_client_destroy(client);
 
 	return 0;
 }
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct file_operations smmu_fops = {
 	.owner = THIS_MODULE,
 	.open = hb_smmu_server_open,
@@ -1369,6 +1459,7 @@ int32_t init_smmu_chrdev(struct arm_smmu_device *smmu, const struct iommu_domain
 	int32_t ret = 0;
 	struct smmu_server *hb_smmu_server = NULL;
 
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	hb_smmu_server = (struct smmu_server *)osal_calloc(1, sizeof(struct smmu_server));
 	if (hb_smmu_server == NULL) {
 		osal_pr_err("<%s:%d> Fail to allocate mem_server.\n", __FUNCTION__, __LINE__);
@@ -1377,10 +1468,10 @@ int32_t init_smmu_chrdev(struct arm_smmu_device *smmu, const struct iommu_domain
 	}
 	hb_smmu_server->smmu = smmu;
 	hb_smmu_server->ops = ops;
-	hb_smmu_server->major = (uint32_t)MAJOR(1);
+	hb_smmu_server->major = (int32_t)MAJOR((uint32_t)1);
 
 	snprintf(dev_path, sizeof(dev_path), "%s", smmu->dev->of_node->full_name);
-	ret = qnx_drv_register_ops_unlocked(&hb_smmu_server->cdev, dev_path, MKDEV(hb_smmu_server->major, 1), &smmu_fops);
+	ret = qnx_drv_register_ops_unlocked(&hb_smmu_server->cdev_smmu, dev_path, MKDEV((uint32_t)hb_smmu_server->major, 1U), &smmu_fops);
 	if (ret != 0) {
 		osal_pr_err("<%s:%d> Fail to register ops.\n", __FUNCTION__, __LINE__);
 		ret = -ENOMEM;

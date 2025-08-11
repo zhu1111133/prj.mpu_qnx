@@ -109,42 +109,6 @@ typedef struct
 	unsigned			num_clks;
 } hwiattr_uart_t;
 
-/*******************************************************************************
-* hwi_add_gpio
-*
-* Adds an 'hwinfo' entry for a gpio bus.
-* Added attribute tags are as follows...
-*
-* 	- common attributes
-* 	- input clock (1 per possible source)
-*
-* Unset tag fields should be set in the BSP init_hwinfo() and/or init_intrinfo()
-* functions. This includes the input clock information for each clock source
-*
-* Returns: the offset in the hwinfo section of the added device or HWI_NULL_OFF
-* 			on error
-*/
-typedef struct
-{
-	hwiattr_common_t	common;
-	unsigned			num_clks;
-} hwiattr_gpio_t;
-
-typedef struct
-{
-	hwiattr_common_t	common;
-} hwiattr_pinctrl_t;
-
-typedef struct
-{
-	hwiattr_common_t	common;
-} hwiattr_irq_router_t;
-
-typedef struct
-{
-	hwiattr_common_t	common;
-	unsigned			num_clks;
-} hwiattr_vrtc_t;
 
 /*******************************************************************************
 * hwidev_add_enet
@@ -415,158 +379,6 @@ typedef struct
 } hwiattr_can_t;
 
 
-/*******************************************************************************
-* hwi_add_bpu
-*
-* Adds an 'hwinfo' entry for a UART device.
-* Added attribute tags are as follows...
-*
-*       - common attributes
-*       - input clock (1 per possible source)
-*
-* Unset tag fields should be set in the BSP init_hwinfo() and/or init_intrinfo()
-* functions. This includes the input clock information for each clock source
-*
-* Returns: the offset in the hwinfo section of the added device or HWI_NULL_OFF
-*                       on error
-*/
-typedef struct
-{
-        hwiattr_common_t        common;
-        unsigned                        num_clks;
-} hwiattr_bpu_t;
-
-/*******************************************************************************
-* hwi_add_vio
-*
-* Adds an 'hwinfo' entry for a VIO device.
-* Added attribute tags are as follows...
-*
-*       - common attributes
-*       - input clock (1 per possible source)
-*
-* Unset tag fields should be set in the BSP init_hwinfo() and/or init_intrinfo()
-* functions. This includes the input clock information for each clock source
-*
-* Returns: the offset in the hwinfo section of the added device or HWI_NULL_OFF
-*                       on error
-*/
-typedef struct
-{
-	hwiattr_common_t	common;
-	unsigned			num_clks;
-} hwiattr_vio_t;
-
-/*******************************************************************************
-* hwi_add_isp
-*
-* Adds an 'hwinfo' entry for a ISP device.
-* Added attribute tags are as follows...
-*
-*       - common attributes
-*       - input clock (1 per possible source)
-*
-* Unset tag fields should be set in the BSP init_hwinfo() and/or init_intrinfo()
-* functions. This includes the input clock information for each clock source
-*
-* Returns: the offset in the hwinfo section of the added device or HWI_NULL_OFF
-*                       on error
-*/
-typedef struct
-{
-	hwiattr_common_t	common;
-	unsigned			num_clks;
-} hwiattr_isp_t;
-
-/*******************************************************************************
-* hwi_add_stitching
-*
-* Adds an 'hwinfo' entry for a stitching device.
-* Added attribute tags are as follows...
-*
-*       - common attributes
-*       - input clock (1 per possible source)
-*
-* Unset tag fields should be set in the BSP init_hwinfo() and/or init_intrinfo()
-* functions. This includes the input clock information for each clock source
-*
-* Returns: the offset in the hwinfo section of the added device or HWI_NULL_OFF
-*                       on error
-*/
-typedef struct
-{
-    hwiattr_common_t    common;
-    unsigned            num_clks;
-} hwiattr_stitching_t;
-
-/*******************************************************************************
-* hwi_add_pwm
-*
-* Adds an 'hwinfo' entry for a PWM device.
-* Added attribute tags are as follows...
-*
-*       - common attributes
-*       - input clock (1 per possible source)
-*
-* Unset tag fields should be set in the BSP init_hwinfo() and/or init_intrinfo()
-* functions. This includes the input clock information for each clock source
-*
-* Returns: the offset in the hwinfo section of the added device or HWI_NULL_OFF
-*                       on error
-*/
-typedef struct
-{
-	hwiattr_common_t	common;
-//	unsigned			num_clks;
-} hwiattr_pwm_t;
-
-/*******************************************************************************
-* hwi_add_lkof
-*
-* Adds an 'hwinfo' entry for a LKOF device.
-* Added attribute tags are as follows...
-*
-*       - common attributes
-*       - input clock (1 per possible source)
-*
-* Unset tag fields should be set in the BSP init_hwinfo() and/or init_intrinfo()
-* functions. This includes the input clock information for each clock source
-*
-* Returns: the offset in the hwinfo section of the added device or HWI_NULL_OFF
-*                       on error
-*/
-typedef struct
-{
-        hwiattr_common_t        common;
-        unsigned                        num_clks;
-} hwiattr_lkof_t;
-/*******************************************************************************
-* hwi_add_litemmu
-*
-* Adds an 'hwinfo' entry for a LiteMMU device.
-* Added attribute tags are as follows...
-*
-*       - common attributes
-*       - input clock (1 per possible source)
-*
-* Unset tag fields should be set in the BSP init_hwinfo() and/or init_intrinfo()
-* functions. This includes the input clock information for each clock source
-*
-* Returns: the offset in the hwinfo section of the added device or HWI_NULL_OFF
-*                       on error
-*/
-typedef struct
-{
-        hwiattr_common_t        common;
-        unsigned                        num_clks;
-} hwiattr_litemmu_t;
-typedef struct {
-    char *name;
-    uint32_t base;
-    uint32_t len;
-    unsigned irq;
-    char *opt;
-} litemmu_dev_info_t;
 
 typedef enum
 {
@@ -580,26 +392,6 @@ hwi_devclass_first = 1,
 	hwi_devclass_DISK,
 	hwi_devclass_GRAPHICS,
 	hwi_devclass_TIMER,
-	hwi_devclass_BPU,
-	hwi_devclass_CAMSYS,
-	hwi_devclass_CIM,
-	hwi_devclass_ISP,
-	hwi_devclass_PYM,
-	hwi_devclass_LKOF,
-	hwi_devclass_GDC,
-	hwi_devclass_STITCHING,
-	hwi_devclass_MIPIHOST,
-	hwi_devclass_MIPIDEV,
-	hwi_devclass_MIPIDPHY,
-	hwi_devclass_VIO,
-	hwi_devclass_PWM,
-	hwi_devclass_LPWM,
-	hwi_devclass_PCIE,
-	hwi_devclass_LITEMMU,
-	hwi_devclass_HWSPINLOCK,
-	hwi_devclass_REMOTEPROC,
-	hwi_devclass_IRQROUTER,
-	hwi_devclass_VRTC,
 
 hwi_devclass_last
 } hwi_devclass_e;
@@ -612,18 +404,12 @@ typedef union
 	hwiattr_enet_t		enet;
 	hwiattr_rtc_t		rtc;
 	hwiattr_dma_t		dma;
-	hwiattr_vio_t           vio;
-	hwiattr_isp_t           isp;
-	hwiattr_pwm_t           pwm;
-	hwiattr_stitching_t     stitching;
 	/* buses */
 	hwiattr_i2c_t		i2c;
 	hwiattr_spi_t		spi;
 	hwiattr_sdio_t		sdio;
 	hwiattr_usb_t		usb;
 	hwiattr_pci_t		pci;
-	hwiattr_gpio_t		gpio;
-	hwiattr_can_t		can;
 } hwiattr_t;
 
 

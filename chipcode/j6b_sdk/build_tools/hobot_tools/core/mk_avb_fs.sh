@@ -15,7 +15,13 @@ function create_config_file()
     partition_size=$(GPTParse.py -s "${part_name}_a:size")
     outimage=${PRODUCT_IMAGE_DIR}/${part_name}.img
     indir=$(eval echo "$(GPTParse.py -s "${part_name}_a:components")")
-    partition_align_size=$((${partition_size} - 512*1024))
+    is_hashtree_verity=$(GPTParse.py -s "${part_name}_a:is_hashtree_verity")
+    hashtree_data_size=$(GPTParse.py -s "${part_name}_a:hashtree_data_size")
+    if [[ "${is_hashtree_verity}" == "True" && "${hashtree_data_size}" != "None" ]]; then
+         partition_align_size=$((${partition_size} - ${hashtree_data_size} - 512*1024))
+    else
+         partition_align_size=$((${partition_size} - 512*1024))
+    fi
     if [ "${part_name}" == "system" ]; then
         uuid="da594c53-9beb-f85c-85c5-cedf76546f7a"
     else
@@ -28,8 +34,9 @@ function create_config_file()
     echo "partition_name=${part_name}" >> "${file}"
     echo "uuid=${uuid}" >> "${file}"
     echo "ext_mkuserimg=${build_image_tools}/mkuserimg_mke2fs" >> "${file}"
-    # echo "selinux_fc=${DEPLOY_ROOTFS_DIR}/etc/selinux/targeted/contexts/files/file_contexts" >> "${file}"
-
+    if [ "$qnx" != "y" ]; then
+        echo "selinux_fc=${DEPLOY_ROOTFS_DIR}/etc/selinux/targeted/contexts/files/file_contexts" >> "${file}"
+    fi
     echo "verity_block_device=/dev/mmcblk0p${part_id}" >> "${file}"
     echo "skip_fsck=true" >> "${file}"
 }

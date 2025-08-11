@@ -20,7 +20,11 @@
 extern "C" {
 #endif /* __cplusplus */
 
+#ifdef __linux__
+#define MEM_POOL_PAGE_SIZE (65536ULL)		/**< the memory pool page size.*/
+#else
 #define MEM_POOL_PAGE_SIZE (4096ULL)		/**< the memory pool page size.*/
+#endif
 
 typedef uint64_t mem_pool_handle_t;			/**< the memory pool handle addr.*/
 

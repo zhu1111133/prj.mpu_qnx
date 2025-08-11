@@ -1,9 +1,9 @@
-/** 
+/**
  * @file: gdc_cfg.c
  * @
  * @NO{S09E03C02}
  * @ASIL{B}
- * @Copyright (c) 2023 by horizon, All Rights Reserved. 
+ * @Copyright (c) 2023 by horizon, All Rights Reserved.
  */
 
 #include "gdc_cfg.h"
@@ -135,7 +135,7 @@ osal_static uint32_t gdc_output_resolution_check(const gdc_cfg_t *cfg)
  * @callergraph
  * @design
  */
-osal_static int32_t gdc_cfg_check(const gdc_cfg_t *cfg)
+osal_static int32_t gdc_cfg_check(gdc_cfg_t *cfg)
 {
 	int32_t ret = 0;
 	uint32_t err_count = 0;
@@ -151,6 +151,23 @@ osal_static int32_t gdc_cfg_check(const gdc_cfg_t *cfg)
 	if (cfg->fb_buf_num > GDC_MAX_BUF) {
 		vpf_err("error,gdc fb_buf_num %d should be [0, 32]", cfg->fb_buf_num);
 		err_count++;
+	}
+
+	if (cfg->hw_id > GDC_MAX_HW_ID) {
+		vpf_err("gdc cfg wrong, hw_id %d beyond %d.\n", cfg->hw_id, GDC_MAX_HW_ID);
+		err_count++;
+	}
+
+	if (cfg->time_out < 50u) {
+		vpf_warn("gdc cfg time_out is %d, less than 50ms, "
+			 "set to 50ms to prevent unexpected situations.\n", cfg->time_out);
+		cfg->time_out = 50u;
+	} else if ((int32_t)(cfg->time_out) > HBN_GETFRAME_TIMEOUT) {
+		vpf_warn("gdc cfg time_out is %d, bigger than %dms, set to %dms.\n",
+			 cfg->time_out, HBN_GETFRAME_TIMEOUT, HBN_GETFRAME_TIMEOUT);
+		cfg->time_out = HBN_GETFRAME_TIMEOUT;
+	} else {
+		vpf_log("gdc cfg time_out is set to %d.\n", cfg->time_out);
 	}
 
 	if (err_count > 0u) {
@@ -177,7 +194,7 @@ osal_static int32_t gdc_cfg_check(const gdc_cfg_t *cfg)
  * @callergraph
  * @design
  */
-
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t gdc_node_parser_config(const void *root, gdc_cfg_t *cfg)
 {
 	int32_t ret = 0;
@@ -202,6 +219,8 @@ int32_t gdc_node_parser_config(const void *root, gdc_cfg_t *cfg)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5.04
 	cfg->fb_buf_num = (uint32_t)vpf_get_json_value(root, "fb_buf_num");
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5.04
+	cfg->time_out = (uint32_t)vpf_get_json_value_default(root, "time_out", HBN_GETFRAME_TIMEOUT);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5.04
 	cfg->in_buf_noclean = (uint32_t)vpf_get_json_value_default(root, "in_buf_noclean", 1);
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5.04
 	cfg->in_buf_noncached = (uint32_t)vpf_get_json_value(root, "in_buf_noncached");
@@ -209,6 +228,12 @@ int32_t gdc_node_parser_config(const void *root, gdc_cfg_t *cfg)
 	cfg->out_buf_noinvalid = (uint32_t)vpf_get_json_value_default(root, "out_buf_noinvalid", 1);
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5.04
 	cfg->out_buf_noncached = (uint32_t)vpf_get_json_value(root, "out_buf_noncached");
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5.04
+	cfg->hw_id = (uint32_t)vpf_get_json_value_default(root, "hw_id", 0);
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5.04
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	cfg->format = (uint32_t)vpf_get_json_value_default(root, "format", (int32_t)GDC_SIGIB_Y8_UV88_FORMAT);
+#endif
 
 	ret = gdc_cfg_check(cfg);
 
@@ -408,7 +433,7 @@ int32_t gdc_attr_check(void *attr, vpf_attr_type attr_type)
 	if (err_count > 0u)
 		ret = -HBN_STATUS_GDC_INVALID_PARAMETER;
 
-	vpf_log("attr type %d check done", attr_type);
+	vpf_dbg("attr type %d check done", attr_type);
 
 	return ret;
 }

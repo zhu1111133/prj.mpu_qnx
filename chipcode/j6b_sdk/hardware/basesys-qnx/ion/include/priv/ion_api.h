@@ -27,7 +27,9 @@
 #include "ioctl.h"
 //#include "hobot_j6e.h"
 
+//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 typedef int64_t ion_user_handle_t;	/**< ion user handle id */
+//coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
 typedef int32_t ion_share_handle_t;	/**< ion share handle id */
 
 /**
@@ -50,6 +52,7 @@ typedef int32_t ion_share_handle_t;	/**< ion share handle id */
  * @brief Define the descriptor of ion heap type.
  * @NO{S21E04C01I}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 enum ion_heap_type {
 	ION_HEAP_TYPE_SYSTEM,	/**< memory allocated via vmalloc */
 	ION_HEAP_TYPE_SYSTEM_CONTIG,	/**< memory allocated via kmalloc */
@@ -79,21 +82,37 @@ enum ion_heap_type {
 #define TYPED_MEMORY_INLINE_ECC		"/memory/below4G/system"
 #define TYPED_MEMORY_DMA_EX			"/memory/below4G/system"
 //以上路径需要check
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 #define TYPED_MEMORY_CARVEOUT		"/memory/ram/ion_carveout"
 #define TYPED_MEMORY_CUSTOM 		"/memory/below4G/sram"
 #define TYPED_MEMORY_CMA 			"/memory/ram/ion_cma"
 #define TYPED_MEMORY_CMA_RESERVED 	"/memory/ram/ion_reserved"
+#else
+#define TYPED_MEMORY_CARVEOUT		"/memory/below4G/ram/ion_carveout"
+#define TYPED_MEMORY_CUSTOM 		"/memory/below4G/sram"
+#define TYPED_MEMORY_CMA 			"/memory/below4G/ram/ion_cma"
+#define TYPED_MEMORY_CMA_RESERVED 	"/memory/below4G/ram/ion_reserved"
+#endif
 
 //将hardware/minsys-qnx/startup/lib/public/aarch64/hobot_j6e.h
 //里的内容直接拷贝过来，不要包含其头文件。因为下面的宏被编译宏控制，
 //直接包含头文件的话，编译宏被忽略，导致拿到了错误分支的定义
 #ifdef ENABLE_QNX_SMMU
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 #define J6E_RESERVED_ADDR   0x400000000
 #define J6E_RESERVED_SIZE   0x68000000
 #define J6E_CARVEOUT_ADDR   0x468000000
 #define J6E_CARVEOUT_SIZE   0x68000000
 #define J6E_CMA_ADDR        0x800000000
 #define J6E_CMA_SIZE        0x50000000
+#else
+#define J6E_RESERVED_ADDR   0xC0000000
+#define J6E_RESERVED_SIZE   0x10000000
+#define J6E_CARVEOUT_ADDR   0xD0000000
+#define J6E_CARVEOUT_SIZE   0x10000000
+#define J6E_CMA_ADDR        0xE0000000
+#define J6E_CMA_SIZE        0x10000000
+#endif
 #else
 #define J6E_RESERVED_ADDR   0xAB400000
 #define J6E_RESERVED_SIZE   0x04C00000
@@ -190,6 +209,7 @@ enum ion_heap_type {
  * @brief metadata passed from userspace for allocations
  * @NO{S21E04C01I}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_allocation_data {
 	size_t len;						/**< size of the allocation */
 	size_t align;					/**< required alignment of the allocation */
@@ -245,6 +265,7 @@ struct ion_heap_data {
  * @brief collection of data about all heaps
  * @NO{S21E04C01I}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_heap_query {
 	uint32_t cnt;			/**< Total number of heaps to be copied */
 	uint32_t reserved0;	/**< align to 64bits */
@@ -271,6 +292,7 @@ struct ion_heap_query {
  * @brief metadata passed to/from userspace for a handle/fd pair
  * @NO{S21E04C01I}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_fd_data {
 	ion_user_handle_t handle;	/**< a handle */
 	int hb_fd;						/**< a file descriptor representing that handle */
@@ -288,6 +310,7 @@ struct ion_fd_data {
  * @brief a handle passed to/from the kernel
  * @NO{S21E04C01I}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_handle_data {
 	ion_user_handle_t handle;	/**< a handle */
 	int64_t user_pid[2];			/**< the current user thread's pid.*/
@@ -298,6 +321,7 @@ struct ion_handle_data {
  * Define the descriptor of ion share and physical data.
  * @NO{S21E04C01I}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_share_and_phy_data {
 	ion_user_handle_t handle;	/**< ion handle address.*/
  	int hb_fd;						/**< share fd of ion buffer.*/
@@ -310,6 +334,7 @@ struct ion_share_and_phy_data {
 #endif
 };
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_import_share_id_data {
 	ion_user_handle_t handle;		/**< ion handle id.*/
 	phys_addr_t paddr;				/**< buffer physical address.*/
@@ -331,6 +356,7 @@ struct ion_import_share_id_data {
  * @brief ion handle and share handle passed to/from the kernel
  * @NO{S21E04C01I}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_share_handle_data {
 	ion_user_handle_t handle;		/**< ion handle */
 	int64_t flags;					/**< memory flags */
@@ -351,6 +377,7 @@ struct ion_share_handle_data {
  * @brief ion share pool data passed to/from the kernel
  * @NO{S21E04C01I}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_share_pool_data {
 	ion_user_handle_t handle;		/**< ion handle id.*/
 	int32_t sh_fd;					/**< share fd of ion share handle.*/
@@ -371,6 +398,7 @@ struct ion_share_pool_data {
  * @brief handle passed to/from the kernel and get the client cnt
  * @NO{S21E04C01I}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_share_info_data {
 	ion_user_handle_t handle;	/**< ion handle */
 	int64_t timeout;			/**< wait time */
@@ -385,6 +413,7 @@ struct ion_share_info_data {
  * @brief a handle passed to/from the kernel
  * @NO{S21E04C01I}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_process_info_data {
 	int32_t share_id;		/**< share handle id*/
 	int32_t num;			/**< the process number of the buffer*/
@@ -396,6 +425,7 @@ struct ion_process_info_data {
  * Define the descriptor of version info data.
  * @NO{S21E04C02I}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_version_info_data {
 	uint32_t major;		/**< the major version number*/
 	uint32_t minor;		/**< the minor version number.*/
@@ -410,6 +440,7 @@ struct ion_version_info_data {
  * @brief transfer info with usersapce in hobot custom ioctl
  * @NO{S21E04C01U}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_phy_data {
 	ion_user_handle_t handle;	/**< ion dst handle handle*/
 	ion_user_handle_t src_handle;	/**< ion source handle id*/
@@ -434,6 +465,7 @@ struct ion_phy_data {
  * @brief metadata passed to/from userspace for a custom ioctl
  * @NO{S21E04C01I}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_custom_data {
 	unsigned int cmd;	/**< the custom ioctl function to call command */
 	struct ion_phy_data arg;	/**< additional data to pass to the custom ioctl, typically a user pointer to a predefined structure */
@@ -444,6 +476,7 @@ struct ion_custom_data {
  * @brief metadata passed to/from userspace for a custom ioctl
  * @NO{S21E04C01I}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_consume_info_data {
 	ion_user_handle_t handle;		/**< ion handle id.*/
 	int64_t timeout;				/**< wait time.*/
@@ -460,6 +493,7 @@ struct ion_consume_info_data {
  * Define the descriptor of register buffer group data.
  * @NO{S21E04C02I}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_register_buf_group_data {
 	uint32_t bitmap;		/**< graphic buffer bitmap*/
 	ion_share_handle_t share_id[ION_MAX_BUFFER_NUM * ION_MAX_SUB_BUFFER_NUM];	/**< share id of sub bufer*/
@@ -471,6 +505,7 @@ struct ion_register_buf_group_data {
  * Define the descriptor of register buffer group data.
  * @NO{S21E04C02I}
  */
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_import_buf_group_data {
 	uint32_t bitmap;
 	ion_share_handle_t share_id[ION_MAX_BUFFER_NUM * ION_MAX_SUB_BUFFER_NUM];
@@ -480,6 +515,7 @@ struct ion_import_buf_group_data {
 	int64_t flags[ION_MAX_BUFFER_NUM];
 };
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_permission_data {
 	ion_share_handle_t share_id;		/**< share handle id*/
 	uint32_t pid_flags;
@@ -488,9 +524,17 @@ struct ion_permission_data {
 	uint32_t other_flags;
 };
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct ion_gid_data {
 	ion_share_handle_t share_id;		/**< share handle id*/
 	gid_t hb_gid;
+};
+
+#define MAX_ION_HEAP_NUM	16U
+
+struct ion_heap_info_data {
+	uint64_t heap_size[MAX_ION_HEAP_NUM];
+	int32_t num;
 };
 
 #define ION_CUSTOM_OPEN (4)			/**< the open custom cmd.*/
@@ -639,5 +683,7 @@ struct ion_gid_data {
 #define ION_IOC_PERMISSION_GET				_IOWR(ION_IOC_MAGIC, 42U, struct ion_permission_data)
 
 #define ION_IOC_GID_SET				_IOWR(ION_IOC_MAGIC, 43U, struct ion_gid_data)
+
+#define ION_IOC_HEAP_INFO_GET		_IOWR(ION_IOC_MAGIC, 44U, struct ion_heap_info_data)
 
 #endif /* _UAPI_LINUX_ION_H */

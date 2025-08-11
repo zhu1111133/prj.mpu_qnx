@@ -17,12 +17,11 @@
 
 #include <sync.h>
 #include <linux/refcount.h>
-#if !defined _LINUX_RPMSG_H
+
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct kref {
 	refcount_t refcount;
 };
-#endif
 
 #define KREF_INIT(n)	{ .refcount = REFCOUNT_INIT(n), }
 

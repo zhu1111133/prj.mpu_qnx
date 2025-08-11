@@ -32,6 +32,11 @@
 #define MODULE_NAME "IDU_VNODE"
 #define DRV_VERSION "1.0.0"
 
+static int rst_en = 0;
+#ifdef __linux__
+module_param(rst_en, int, 0644); /*PRQA S 0605,0636,4501*/
+#endif
+
 static int32_t hbmem_format_to_planecnt(uint32_t format)
 {
 	int32_t plane_num = 0;
@@ -53,6 +58,12 @@ static int32_t hbmem_format_to_planecnt(uint32_t format)
 		case (int32_t)MEM_PIX_FMT_NV61:
 		case (int32_t)MEM_PIX_FMT_NV12:
 		case (int32_t)MEM_PIX_FMT_NV21:
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+		case (int32_t)MEM_PIX_FMT_NV12_10_8_8:
+		case (int32_t)MEM_PIX_FMT_NV12_12_8_8:
+		case (int32_t)MEM_PIX_FMT_NV16_10_8_8:
+		case (int32_t)MEM_PIX_FMT_NV16_12_8_8:
+#endif
 			plane_num = 2;
 			break;
 		case (int32_t)MEM_PIX_FMT_YUV422P:
@@ -98,6 +109,16 @@ static int32_t hbmem_format_to_bpp(uint32_t format)
 		case (int32_t)MEM_PIX_FMT_YUV420P:
 			bpp = 12;
 			break;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+		case (int32_t)MEM_PIX_FMT_NV12_10_8_8:
+		case (int32_t)MEM_PIX_FMT_NV12_12_8_8:
+			bpp = 20;
+			break;
+		case (int32_t)MEM_PIX_FMT_NV16_10_8_8:
+		case (int32_t)MEM_PIX_FMT_NV16_12_8_8:
+			bpp = 24;
+			break;
+#endif
 		default:
 			bpp = -EINVAL;
 			break;
@@ -122,7 +143,9 @@ static int32_t hbmem_format_to_bpp(uint32_t format)
  * @design
  */
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
-void idu_vnode_isr_inter(int this_irq, void *data)
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+static irqreturn_t idu_vnode_isr(int this_irq, void *data)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct hobot_idu_dev *idu = (struct hobot_idu_dev *)data;
@@ -136,11 +159,13 @@ void idu_vnode_isr_inter(int this_irq, void *data)
 	if (!IS_ERR_OR_NULL((void *)idu->hw)) {
 		// read and clear interrupt
 		irq_status = dc_hw_get_irq_status(idu->port);
+#ifdef __QNX__
 		if (irq_status == 0u) {
 			vio_send_irq_missmatch_error(DPU_MODULE, idu->port);
 		}
+#endif
 		dc_hw_clear_irq_status(idu->port, irq_status);
-#ifdef CONFIG_HOBOT_CHIP_J6X
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		if (irq_status & BIT(IDU_ST_CBUF_FRAME_END)) {
 			if (idu->hw->capture.base.enable) {
 				vio_set_hw_free(&idu->vnode);
@@ -171,12 +196,19 @@ void idu_vnode_isr_inter(int this_irq, void *data)
 			}
 			idu->subnode.frame_end = 1;
 			osal_wake_up(&idu->subnode.done);
-			//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+			if (idu->csi_priv != NULL) {
+#else
 			if (idu->csi_priv != NULL && idu->dsi_priv != NULL) {
+#endif
+				//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
 				if (BIT(MIPI_CSI_DEV_START) == idu->csi_priv->status) {
 					mipi_vdev = &idu->subnode.idu_ochn_sdev[OCHN_MIPI_CSI_DEV].vdev;
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 				} else if (BIT(MIPI_DSI_HOST_START) == idu->dsi_priv->status) {
 					mipi_vdev = &idu->subnode.idu_ochn_sdev[OCHN_MIPI_DSI].vdev;
+#endif
 				}
 
 				if (mipi_vdev != NULL) {
@@ -208,7 +240,7 @@ void idu_vnode_isr_inter(int this_irq, void *data)
 
 	}
 
-	return ;
+	return IRQ_HANDLED;
 }
 
 /**
@@ -235,7 +267,7 @@ static int32_t idu_vpf_open(struct vio_video_ctx *vctx)
 {
 	int32_t ret;
 
-	ret = idu_open(vctx, idu_get_rst_en_os());
+	ret = idu_open(vctx, (uint32_t)rst_en);
 
 	return ret;
 }
@@ -264,7 +296,7 @@ static int32_t idu_vpf_close(struct vio_video_ctx *vctx)
 {
 	int32_t ret;
 
-	ret = idu_close(vctx, idu_get_rst_en_os());
+	ret = idu_close(vctx, (uint32_t)rst_en);
 
 	return ret;
 }
@@ -290,6 +322,8 @@ static int32_t idu_vpf_close(struct vio_video_ctx *vctx)
  * @design
  */
  //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+ //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+ //coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
 static int32_t idu_get_buf_attr(struct vio_video_ctx	  *vctx,
 				struct vbuf_group_info *group_attr)
 {
@@ -317,11 +351,15 @@ static int32_t idu_get_buf_attr(struct vio_video_ctx	  *vctx,
 		group_attr->info[0].buf_attr.width = idu->hw->plane[vdev->id].chan_base.img_width;
 		group_attr->info[0].buf_attr.height = idu->hw->plane[vdev->id].chan_base.img_height;
 		group_attr->bit_map = 1;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		if (vctx->id == (uint32_t)IDU_ICHN3 || vctx->id == (uint32_t)IDU_ICHN4) {
 			format = idu_rgbformat_to_hbmem(idu->hw->plane[vdev->id].chan_base.format);
 		} else {
+#endif
 			format = idu_yuvformat_to_hbmem(idu->hw->plane[vdev->id].chan_base.format);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		}
+#endif
 		group_attr->info[0].buf_attr.format = format;
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		group_attr->info[0].buf_attr.planecount = (uint32_t)hbmem_format_to_planecnt(format);
@@ -330,10 +368,24 @@ static int32_t idu_get_buf_attr(struct vio_video_ctx	  *vctx,
 			group_attr->info[0].buf_attr.wstride =
 				(uint32_t)hbmem_format_to_bpp(group_attr->info[0].buf_attr.format) * group_attr->info[0].buf_attr.width / 8U;
 		} else {
-			group_attr->info[0].buf_attr.wstride = group_attr->info[0].buf_attr.width;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			if (format == MEM_PIX_FMT_NV12_10_8_8
+				//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+				|| format == MEM_PIX_FMT_NV12_12_8_8
+				//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+				|| format == MEM_PIX_FMT_NV16_10_8_8
+				//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+				|| format == MEM_PIX_FMT_NV16_12_8_8)
+				group_attr->info[0].buf_attr.wstride = group_attr->info[0].buf_attr.width * 2U;
+			else
+#endif
+				group_attr->info[0].buf_attr.wstride = group_attr->info[0].buf_attr.width;
+
 		}
 		group_attr->info[0].buf_attr.vstride = group_attr->info[0].buf_attr.height;
 		group_attr->is_alloc = 0;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	}  else if (vctx->id == VNODE_ID_CAP + (uint32_t)OCHN_WRITEBACK) {
 		group_attr->info[0].buf_attr.format = idu_capture_to_hbmem(idu->hw->capture.base.format);
 		group_attr->info[0].buf_attr.width = idu->hw->display.h_active;
@@ -351,10 +403,14 @@ static int32_t idu_get_buf_attr(struct vio_video_ctx	  *vctx,
 		group_attr->bit_map = 1;
 		group_attr->is_alloc = 0;
 	} else {
+#endif
+		//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 		IDU_VNODE_DBG("[S%d][P%d][V%d]\n", idu->vnode.flow_id, idu->port, vctx->id);
 	}
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+	//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 	IDU_VNODE_DBG("[S%d][P%d][V%d]: format %d plane_cnt %d\n",
 		 idu->vnode.flow_id, idu->port, vctx->id,
 		 group_attr->info[0].buf_attr.format,
@@ -380,6 +436,7 @@ static int32_t idu_vpf_wait_vsync_ioctl(struct hobot_idu_dev *idu, unsigned long
 #endif
 
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 	IDU_VNODE_DBG("[S%d][P%d]Request %lld vsync\n", idu->vnode.flow_id, idu->port, req_seq);
 	ret = idu_wait_vsync(&idu->subnode.vsync, req_seq);
 	if (ret != 0) {
@@ -390,7 +447,8 @@ static int32_t idu_vpf_wait_vsync_ioctl(struct hobot_idu_dev *idu, unsigned long
 
 	return ret;
 }
-
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_LEVEL_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t idu_vpf_get_done_flag_ioctl(struct hobot_idu_dev *idu , unsigned long arg)
 {
@@ -495,6 +553,7 @@ static int32_t idu_vpf_set_ctrl(struct vio_video_ctx *vctx, u32 cmd, unsigned lo
 static int32_t idu_vpf_err_callback(struct vio_video_ctx *vctx, void *error_info)
 {
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 	IDU_VNODE_DBG("VPF err callback\n");
 
 	return 0;
@@ -548,6 +607,7 @@ static struct vio_common_ops idu_vops = {
  * @design
  */
  //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_03
+ //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static int32_t idu_device_node_init(struct hobot_idu_dev *idu)
 {
 	int32_t		 ret = 0;
@@ -584,7 +644,9 @@ static int32_t idu_device_node_init(struct hobot_idu_dev *idu)
 
 	vnode->gtask = &idu->gtask;
 	vnode->gtask->no_worker = 1;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	vnode->frame_work = idu_frame_work;
+#endif
 	vnode->allow_bind = idu_allow_bind;
 	idu->subnode.flow_id = 0;
 	idu->subnode.idu = idu;
@@ -595,8 +657,8 @@ static int32_t idu_device_node_init(struct hobot_idu_dev *idu)
 		idu->vps_device[j].vid = VNODE_ID_SRC + j;
 		idu->vps_device[j].vnode = vnode;
 		idu->vps_device[j].max_ctx = MAX_IDU_PROCESS_PIPELINE;
-		idu_init_vps_osdev_os(&idu->vps_device[j], idu);
-#ifdef __QNX__
+		idu->vps_device[j].iommu_dev = &idu->pdev->dev;
+#if defined(__QNX__)
 		idu->vps_device[j].osdev.cdev.pool_attr.hi_water = 1U;
 #endif
 		sprintf(name, "idu%d_ich%d", idu->port, j);
@@ -616,8 +678,8 @@ static int32_t idu_device_node_init(struct hobot_idu_dev *idu)
 		idu->vps_device[(uint32_t)IDU_ICHN_NUM + k].vnode = vnode;
 		idu->vps_device[(uint32_t)IDU_ICHN_NUM + k].max_ctx =
 			MAX_IDU_PROCESS_PIPELINE;
-		idu_init_vps_osdev_os(&idu->vps_device[(uint32_t)IDU_ICHN_NUM + k], idu);
-#ifdef __QNX__
+		idu->vps_device[(uint32_t)IDU_ICHN_NUM + k].iommu_dev = &idu->pdev->dev;
+#if defined(__QNX__)
 		idu->vps_device[(uint32_t)IDU_ICHN_NUM + k].osdev.cdev.pool_attr.hi_water = 1U;
 #endif
 		sprintf(name, "idu%d_och%d", idu->port, k);
@@ -636,9 +698,12 @@ static int32_t idu_device_node_init(struct hobot_idu_dev *idu)
 	return ret;
 
 err_unregister_ochn:
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	for (i = 0; i < k; i++) {
 		vio_unregister_device_node(&idu->vps_device[(uint32_t)IDU_ICHN_NUM + i]);
 	}
+#endif
+	IDU_VNODE_DBG("[S%d][P%d] unregister ochn done\n", idu->vnode.flow_id, idu->port);
 
 err_unregister_ichn:
 	for (i = 0; i < j; i++) {
@@ -647,7 +712,71 @@ err_unregister_ichn:
 
 	return -EFAULT;
 }
+#ifdef __QNX__
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static int32_t hobot_idu_hw_init_qnx(struct hobot_idu_dev *idu)
+{
+	struct dc_hw *hw;
+	struct device *dev = &idu->pdev->dev;
+	int32_t ret = 0;
+	void __iomem *base;
+	struct resource *res;
 
+	hw = dc_hw_get_hw_data(idu->port);
+	if (IS_ERR_OR_NULL(hw)) {
+		IDU_VNODE_ERR("Failed to get dc_hw data\n");
+		return -ENOMEM;
+	}
+	hw->port = idu->port;
+
+	res = platform_get_resource(idu->pdev, IORESOURCE_MEM, 0);
+	base = devm_ioremap_resource(dev, res);
+	if (IS_ERR_OR_NULL(base)) {
+		return -ENOMEM;
+	}
+
+	ret = dc_hw_set_regbase(idu->port, base);
+	if (ret < 0) {
+		IDU_VNODE_ERR("Failed to set register base addr.\n");
+		return ret;
+	}
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+	hw->dpi_clk = devm_clk_get_optional(dev, "idu_dpi");
+	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_02
+	if (IS_ERR_OR_NULL(hw->dpi_clk)) {
+		IDU_VNODE_ERR("failed to get dpi_clk source\n");
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_02
+		return PTR_ERR(hw->dpi_clk);
+	}
+
+	hw->axi_clk = devm_clk_get_optional(dev, "idu_axi");
+	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_02
+	if (IS_ERR_OR_NULL(hw->axi_clk)) {
+		IDU_VNODE_ERR("failed to get ipi_clk source\n");
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_02
+		return PTR_ERR(hw->axi_clk);
+	}
+
+	hw->apb_clk = devm_clk_get_optional(dev, "idu_apb");
+	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_02
+	if (IS_ERR_OR_NULL(hw->apb_clk)) {
+		IDU_VNODE_ERR("failed to get ipi_clk source\n");
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_02
+		return PTR_ERR(hw->apb_clk);
+	}
+#endif
+	ret = dc_hw_init(idu->port);
+	if (ret != 0) {
+		IDU_VNODE_ERR("Failed to init DC HW.[%d]\n", ret);
+		return ret;
+	}
+
+	return 0;
+}
+#endif
 
 /**
  * @NO{S12E01C11}
@@ -665,11 +794,28 @@ err_unregister_ichn:
  * @callergraph
  * @design
  */
-int32_t hobot_idu_probe_inter(void *pdata)
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+int32_t hobot_idu_probe(struct platform_device *pdev)
 {
 	int32_t		ret;
+	int32_t		port;
 	struct hobot_idu_dev *idu;
+	struct device	     *dev = &pdev->dev;
+	int32_t irq;
+#ifdef __QNX__
+	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
+	void __iomem *base;
+#endif
 
+#ifdef __linux__
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+	idu = (struct hobot_idu_dev *)devm_kzalloc(
+		dev, sizeof(struct hobot_idu_dev), GFP_KERNEL);
+#else
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 	idu = osal_kzalloc(sizeof(struct hobot_idu_dev), OSAL_KMALLOC_KERNEL);
@@ -679,13 +825,55 @@ int32_t hobot_idu_probe_inter(void *pdata)
 
 		return ret;
 	}
-
-	ret = idu_irq_init_os(idu, pdata);
-	if (ret < 0)
+#endif
+#ifdef __QNX__
+	port = of_alias_get_id(dev->of_node, "idu");
+#elif defined (__linux__)
+	port = of_alias_get_id(dev->of_node, "iduvnode");
+#endif
+	if (port < 0 && (uint32_t)port >= IDU_DEV_NUM) {
+		IDU_VNODE_ERR("Failed to get idu port(%d)", port);
+#ifdef __QNX__
+		osal_kfree(idu);
+#endif
+		ret = -EINVAL;
+		//coverity[misra_c_2012_rule_22_1_violation:SUPPRESS], ## violation reason SYSSW_V_22.1_01
 		return ret;
+	}
+	idu->port = (uint32_t)port;
 
-	idu_dev_init_os(idu, pdata);
+	/* Get func IRQ  number */
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	irq = platform_get_irq(pdev, 0);
+	if (irq < 0) {
+		IDU_VNODE_ERR("[P%d]Failed to get idu_irq(%d)", idu->port, irq);
+#ifdef __QNX__
+		osal_kfree(idu);
+#endif
+		ret = -EBUSY;
+		//coverity[misra_c_2012_rule_22_1_violation:SUPPRESS], ## violation reason SYSSW_V_22.1_01
+		return ret;
+	}
+	idu->irq = (uint32_t)irq;
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
+	ret = devm_request_irq(dev, (uint32_t)idu->irq, idu_vnode_isr,
+			       IRQF_TRIGGER_HIGH | IRQF_SHARED, dev_name(dev),
+			       (void *)idu);
+	if (ret != 0) {
+		IDU_VNODE_ERR("[P%d]request_irq(IRQ_idu %d) is fail(%d)",
+				 idu->port, idu->irq, ret);
+		return ret;
+	}
 
+	idu->pdev = pdev;
+#ifdef __QNX__
+	ret = hobot_idu_hw_init_qnx(idu);
+	if (ret < 0) {
+		IDU_VNODE_ERR("Failed to init hw.\n");
+		return ret;
+	}
+#endif
 	ret = idu_device_node_init(idu);
 	if (ret < 0) {
 		IDU_VNODE_ERR("[P%d]idu device node init is fail(%d)", idu->port, ret);
@@ -698,9 +886,175 @@ int32_t hobot_idu_probe_inter(void *pdata)
 	osal_waitqueue_init(&idu->subnode.cap_done);
 	osal_mutex_init(&idu->mlock);
 	idu_vsync_init(&idu->subnode.vsync);
+	idu->debugfs = hobot_idu_vnode_create_debugfs(&idu->debug, (uint8_t)idu->port);
+	if (NULL == idu->debugfs) {
+		IDU_VNODE_ERR("[P%d]idu_vnode create debugfs file(%d)", idu->port, ret);
+		ret = -EFAULT;
+		return ret;
+	}
+	platform_set_drvdata(pdev, (void *)idu);
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	IDU_VNODE_INFO("[P%d] probe sucess\n", idu->port);
 
-	ret = idu_debug_init_os(idu, pdata);
+	return 0;
+}
+
+/**
+ * @NO{S12E01C11}
+ * @brief idu platform driver remove interface
+ *
+ * @param[in] pdev: platform device struct
+ * @param[out] None
+ *
+ * @retval "= 0": success
+ * @retval "< 0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+ //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+int32_t hobot_idu_remove(struct platform_device *pdev) /*PRQA S 3673*/
+{
+	int32_t		      ret = 0;
+	uint32_t	      i;
+	struct hobot_idu_dev *idu;
+
+	if (pdev == NULL) {
+		IDU_VNODE_ERR("pdev = NULL\n");
+		return -EFAULT;
+	}
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	idu = (struct hobot_idu_dev *)platform_get_drvdata(pdev);
+
+	debugfs_remove(idu->debugfs);
+
+	for (i = 0; i < IDU_MAX_DEVICE; i++) {
+		vio_unregister_device_node(&idu->vps_device[i]);
+	}
+
+	dev_info(&idu->pdev->dev, "%s\n", __func__);
+#ifdef __linux__
+	devm_kfree(&pdev->dev, (void *)idu);
+#else
+	osal_kfree((void *)idu);
+#endif
+
+	return ret;
+}
+#ifdef __linux__
+#ifdef CONFIG_PM_SLEEP
+static int32_t hb_idu_vnode_suspend(struct device *dev)
+{
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	struct hobot_idu_dev *idu = dev_get_drvdata(dev);
+
+	vio_info("idu%d suspend.\n", idu->port);
+
+	disable_irq(idu->irq);
+
+	return 0;
+}
+
+static int32_t hb_idu_vnode_resume(struct device *dev)
+{
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	struct hobot_idu_dev *idu = dev_get_drvdata(dev);
+
+	vio_info("idu%d resume.\n", idu->port);
+
+	enable_irq(idu->irq);
+
+	return 0;
+}
+
+static SIMPLE_DEV_PM_OPS(hb_idu_vnode, hb_idu_vnode_suspend, hb_idu_vnode_resume);
+#endif
+static const struct of_device_id idu_match[] = {
+	{
+		.compatible = "hobot,hobot-vnode-idu",
+	},
+	{ /* sentinel */ } /*PRQA S 1041*/
+};
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+MODULE_DEVICE_TABLE(of, idu_match); /*PRQA S 0605*/
+
+static struct platform_driver idu_driver = {
+	.probe = hobot_idu_probe,
+	.remove = hobot_idu_remove,
+	.driver = {
+		.name = MODULE_NAME,
+		.owner = THIS_MODULE,
+#if defined (CONFIG_PM_SLEEP)
+		.pm = &hb_idu_vnode,
+#endif
+		.of_match_table = idu_match,
+
+	} };
+
+/**
+ * @NO{S12E01C11}
+ * @brief idu platform driver register interface
+ *
+ * @param[in] None
+ * @param[out] None
+ *
+ * @retval "= 0": success
+ * @retval "< 0": failure
+ *
+ * @data_read None
+ * @data_updated None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+ //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+int32_t __init hobot_idu_init(void)
+{
+	int32_t ret;
+
+	ret = platform_driver_register(&idu_driver); /*PRQA S 3469*/
+	if (ret != 0) {
+		IDU_VNODE_ERR("platform_driver_register failed: %d\n", ret);
+	}
+
 	return ret;
 }
 
+/**
+ * @NO{S12E01C11}
+ * @brief idu platform driver unregister interface
+ *
+ * @param[in] None
+ * @param[out] None
+ *
+ *
+ * @data_read None
+ * @data_updated None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+ //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+ //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+void __exit hobot_idu_exit(void)
+{
+	platform_driver_unregister(&idu_driver);
+}
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+late_initcall(hobot_idu_init); /*PRQA S 0605,3219*/
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+module_exit(hobot_idu_exit); /*PRQA S 0605,3219*/
 
+MODULE_VERSION(DRV_VERSION);
+MODULE_DESCRIPTION(MODULE_NAME); /*PRQA S 0633*/
+MODULE_LICENSE("GPL"); /*PRQA S 0633,0629*/
+#endif

@@ -34,6 +34,49 @@ static char* vps_module_name[] = {
     "idu",
 };
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
+//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS], ## violation reason SYSSW_V_9.3_01
+static struct camsys_ip_info g_cam_ip_info = {
+	"J6E",
+	{
+		{1, 1, 0, 1, 1, 1, 0, 0},
+		{1, 1, 1, 1, 0, 0, 0, 0},
+	}
+};
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
+//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS], ## violation reason SYSSW_V_9.3_01
+static struct camsys_ip_info g_cam_ip_info = {
+    "J6P",
+    {
+        {1, 1, 1, 1, 1, 1, 0, 0},
+        {1, 1, 1, 1, 1, 0, 0, 0},
+        {1, 1, 1, 1, 0, 0, 0, 0},
+        {1, 1, 1, 1, 0, 0, 0, 0},
+    }
+};
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
+//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS], ## violation reason SYSSW_V_9.3_01
+static struct camsys_ip_info g_cam_ip_info = {
+    "J6B",
+    {
+        {1, 1, 0, 1, 1, 0, 0, 0},
+    }
+};
+#else
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
+//coverity[misra_c_2012_rule_9_3_violation:SUPPRESS], ## violation reason SYSSW_V_9.3_01
+static struct camsys_ip_info g_cam_ip_info = {
+	"J6E",
+	{
+		{1, 1, 0, 1, 1, 1, 0, 0},
+		{1, 1, 1, 1, 0, 0, 0, 0},
+	}
+};
+#endif
+
 /**
  * @NO{S09E05C01}
  * @ASIL{B}
@@ -53,6 +96,11 @@ char *vio_get_ip_name(u32 module_id)
     return vps_module_name[module_id];
 }
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
+struct camsys_ip_info *vio_get_camsys_info(void)
+{
+    return &g_cam_ip_info;
+}
 /**
  * @NO{S09E05C01}
  * @ASIL{B}
@@ -213,6 +261,46 @@ void vio_reset_module(u32 module_id, u32 cfg)
 	}
 }
 EXPORT_SYMBOL(vio_reset_module);/*PRQA S 0605,0307*/
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+u32 vio_get_hw_id(u32 alias_id)
+{
+	u32 hw_id;
+	struct camsys_interface_ops *camsys_cops;
+	struct hobot_vpf_dev *vpf_dev;
+
+	vpf_dev = vpf_get_drvdata();
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_02
+	camsys_cops = (struct camsys_interface_ops *) vpf_dev->sys_cops[COPS_1].cops;
+	if (camsys_cops->cam_get_hw_id != NULL) {
+		hw_id = camsys_cops->cam_get_hw_id(alias_id);
+	} else {
+		hw_id = alias_id;
+	}
+
+	return hw_id;
+}
+EXPORT_SYMBOL(vio_get_hw_id);
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+u32 vio_get_alias_id(u32 hw_id)
+{
+	u32 alias_id;
+	struct camsys_interface_ops *camsys_cops;
+	struct hobot_vpf_dev *vpf_dev;
+
+	vpf_dev = vpf_get_drvdata();
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_02
+	camsys_cops = (struct camsys_interface_ops *) vpf_dev->sys_cops[COPS_1].cops;
+	if (camsys_cops->cam_get_alias_id != NULL) {
+		alias_id = camsys_cops->cam_get_alias_id(hw_id);
+	} else {
+		alias_id = hw_id;
+	}
+
+	return alias_id;
+}
+EXPORT_SYMBOL(vio_get_alias_id);
 
 /**
  * @NO{S09E05C01}

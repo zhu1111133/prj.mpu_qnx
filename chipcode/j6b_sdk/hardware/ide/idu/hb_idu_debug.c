@@ -64,10 +64,12 @@ static int32_t idu_debug_config_show(struct seq_file *s, void *unused)
 		seq_printf(s, "  Base config:\n");
 		seq_printf(s, "\t enable: %d\n", plane->chan_base.enable);
 		seq_printf(s, "\t format: %d\n", plane->chan_base.format);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		if (i  ==  (uint32_t)IDU_CHANNEL3 || i == (uint32_t)IDU_CHANNEL4) {
 			seq_printf(s, "\t endian_sel: %d\n", plane->chan_base.endian_sel);
 			seq_printf(s, "\t 565_convert: %d\n", plane->chan_base.rgb565_convert_sel);
 		}
+#endif
 		seq_printf(s, "\t width: %d\n", plane->chan_base.img_width);
 		seq_printf(s, "\t height: %d\n", plane->chan_base.img_height);
 		seq_printf(s, "\t xposition: %d\n",  plane->pos.xposition);

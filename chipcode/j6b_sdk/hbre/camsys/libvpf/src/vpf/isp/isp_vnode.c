@@ -51,7 +51,8 @@ osal_static int32_t isp_vnode_2a_init(hbn_vnode_handle_t vnode_fd)
 	}
 	//tmp deinit 2a use isp_ctg.isp_attr.channel.hw_id/isp_ctg.isp_attr.channel.ctx_id
 	if (isp_attr.algo_state == 0u) {
-		return -HBN_STATUS_ISP_INVALID_NULL_PTR;
+		vpf_log("[hw%d][slot%d]disable 2a.\n", vnode->hw_id, isp_attr.channel.slot_id);
+		return 0;
 	}
 	if ((p_algo == NULL) || (p_algo->func == NULL)) {
 		vpf_err("[hw%d][slot%d]invaild algo fd.\n", vnode->hw_id, isp_attr.channel.slot_id);
@@ -111,8 +112,7 @@ osal_static int32_t isp_vnode_2a_deinit(hbn_vnode_handle_t vnode_fd)
 	}
 	//tmp deinit 2a use isp_ctg.isp_attr.channel.hw_id/isp_ctg.isp_attr.channel.ctx_id
 	if (isp_attr.algo_state == 0u) {
-		ret = -HBN_STATUS_ISP_INVALID_NULL_PTR;
-		return ret;
+		return 0;
 	}
 	if ((p_algo == NULL) || (p_algo->func == NULL)) {
 		vpf_err("[hw%d][slot%d]invaild algo fd.\n", vnode->hw_id, isp_attr.channel.slot_id);
@@ -155,7 +155,7 @@ int32_t isp_vnode_open(vnode_entity_t *vnode)
 	static hbn_version_t g_isp_version = { 1, 1 };
 	char name[60];
 	int32_t ret;
-	static isp_algo_t algo[2][12];
+	static isp_algo_t algo[ISP_IP_MAX][ISP_IP_SENSOR_SLOTS];
 	isp_algo_t *p_algo = NULL;
 	snprintf(vnode->name, sizeof(vnode->name), "isp%d", vnode->hw_id);
 

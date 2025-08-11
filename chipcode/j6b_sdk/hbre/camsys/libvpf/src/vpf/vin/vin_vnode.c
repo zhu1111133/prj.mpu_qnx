@@ -6,7 +6,7 @@
 #include "vpf_ioctl.h"
 #include "vpf_log.h"
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
-static hbn_version_t g_vin_node_version = { 1, 4 };
+static hbn_version_t g_vin_node_version = { 1, 5 };
 
 /**
  * @NO{S10E01C03U}
@@ -172,7 +172,7 @@ hbn_vnode_handle_t vin_vnode_init(void *vin)
 
 	ret = hbn_vnode_set_attr(vnode_magic_id, vin_attr);
 	if (ret < 0) {
-		vpf_err("hbn_vnode_set_attr fail ret %d\n", ret);
+		vpf_err("hbn_vnode_set_attr fail ret %d, size 0x%lx\n", ret, sizeof(vin_node_attr_t));
 		hbn_vnode_close(vnode_magic_id);
 		return ret;
 	}

@@ -27,7 +27,7 @@
 #endif
 
 unsigned					paddr_bits = CPU_PADDR_BITS;
-int							debug_flag = 0;
+int							debug_flag = 1;
 struct reserved_ram			*reserved_ram_list = NULL;
 unsigned long				cpu_freq;
 unsigned long				cycles_freq;

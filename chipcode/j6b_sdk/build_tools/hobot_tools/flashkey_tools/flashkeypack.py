@@ -5,6 +5,7 @@ import os
 import struct
 import argparse
 import zlib
+import re
 
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.backends import default_backend
@@ -69,6 +70,21 @@ def write_update_data(element):
         write_update_data(sub_element)
 
 
+def parse_env(in_file, out_file):
+    with open(in_file, 'r', encoding='utf-8') as f:
+        content = f.read()
+
+    def replace_match(match):
+        env_var = match.group(1)
+        return os.environ.get(env_var, f'${{{env_var}}}')
+
+    pattern = re.compile(r'\$\{(.+?)\}')
+    new_content = pattern.sub(replace_match, content)
+
+    with open(out_file, 'w', encoding='utf-8') as f:
+        f.write(new_content)
+
+
 # 创建 ArgumentParser 对象
 parser = argparse.ArgumentParser(description='Parse XML file.')
 parser.add_argument('input_file', help='Input XML file to parse')
@@ -78,9 +94,11 @@ args = parser.parse_args()
 
 # 获取输入文件名
 input_file = args.input_file
+tmp_file = "./layout_flash_key_tmp.xml"
+parse_env(input_file, tmp_file)
 
 # 加载XML文件
-tree = ET.parse(input_file)
+tree = ET.parse(tmp_file)
 root = tree.getroot()
 
 if os.path.exists(file_path_out):
@@ -89,4 +107,7 @@ if os.path.exists(file_path_out):
     # 调用递归函数开始处理节点树
 for child in root:
     write_update_data(child)
+
+if os.path.exists(tmp_file):
+    os.remove(tmp_file)
 

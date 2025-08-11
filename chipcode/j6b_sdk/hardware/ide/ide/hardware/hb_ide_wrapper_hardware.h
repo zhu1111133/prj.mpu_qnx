@@ -7,13 +7,15 @@
 #ifndef HB_IDE_WRAPPER_HARDWARE_H
 #define HB_IDE_WRAPPER_HARDWARE_H
 
-#if defined(__FREERTOS__)
+#if defined(HOBOT_MCU_CAMSYS)
 #include <camsys_common.h>
 #endif
 #include <osal.h>
 
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
 #include "hb_ide_reg_j6p.h"
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#include "hb_ide_reg_j6b.h"
 #else
 #include "hb_ide_reg_j6e.h"
 #endif
@@ -53,7 +55,9 @@ enum idi_vc_id_e {
 
 enum tx_wrapper_id_e {
 	TX_WRAP0 = 0U,
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	TX_WRAP1,
+#endif
 	TX_WRAP_ID_MAX
 };
 
@@ -94,12 +98,16 @@ int32_t ide_mipi_tx_idi_frame_id_set(uint32_t id, uint32_t vc, uint32_t set);
 int32_t ide_mipi_tx_idi_frame_id_en(uint32_t id, uint32_t vc, uint32_t en);
 int32_t ide_mipi_tx_idi_frame_id_init(uint32_t id, uint32_t vc, uint16_t init_frame_id);
 int32_t ide_mipi_tx_idi_vc_mask(uint32_t id, uint32_t vc, bool mask);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 int32_t ide_mipi_tx_dsi_dpicolorm(uint32_t id, bool reduced_colorm);
 int32_t ide_mipi_tx_dsi_dpishutdn(uint32_t id, bool shutdn);
 int32_t ide_mipi_tx_dsi_dpiupdatecfg(uint32_t id, bool updatecfg);
 int32_t ide_mipi_tx_dsi_hw_tear_request(uint32_t id, bool activate_hw_te);
 int32_t ide_mipi_tx_dsi_edpite(uint32_t id, uint32_t *te_indication);
-int32_t ide_dpi2ipi_wrapper_cfg(uint32_t id, enum ide_tx_intf_e intf, int8_t rgb2yuv_dt);
+int32_t ide_dpi2ipi_wrapper_cfg(uint32_t id, enum ide_tx_intf_e intf, int8_t rgb2yuv_dt, uint32_t src_yuv);
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+int ide_dpi2idi_cfg(uint8_t id, uint32_t width, uint32_t height, uint8_t vc_idx);
+#endif
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 void ide_fusa_enable(void);
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01

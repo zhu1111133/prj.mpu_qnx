@@ -33,6 +33,11 @@ do
 	kill -9 $line 2>/dev/null
 done
 
+for line in $(ps -ef | grep optee_log | awk '{print $2}')
+do
+	kill -9 $line 2>/dev/null
+done
+
 for line in $(ps -ef | grep hrut_remoteproc_log | awk '{print $2}')
 do
 	kill -9 $line 2>/dev/null

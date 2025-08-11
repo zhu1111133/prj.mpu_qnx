@@ -6,7 +6,11 @@
 #ifndef HOBOT_JPU_USER_H
 #define HOBOT_JPU_USER_H
 
+#ifdef __linux__
 #include <linux/types.h>
+#else	/* qnx */
+#include <sys/types.h>
+#endif
 #include "inc/hb_media_codec.h"
 
 #ifdef CONFIG_HOBOT_CODEC_PAC
@@ -101,8 +105,10 @@ typedef struct hb_jpu_version_info_data {
 	uint32_t minor;
 } hb_jpu_version_info_data_t;
 
+
 #define JDI_IOCTL_MAGIC  'J'
 
+#ifdef __linux__
 #define JDI_IOCTL_ALLOCATE_PHYSICAL_MEMORY          \
     _IO(JDI_IOCTL_MAGIC, 0)
 #define JDI_IOCTL_FREE_PHYSICAL_MEMORY              \
@@ -149,5 +155,33 @@ typedef struct hb_jpu_version_info_data {
 	_IO(JDI_IOCTL_MAGIC, 24)
 #define JDI_IOCTL_GET_VERSION_INFO    \
 	_IO(JDI_IOCTL_MAGIC, 25)
+
+#else	/* qnx */
+
+#define JDI_IOCTL_ALLOCATE_PHYSICAL_MEMORY      _IOWR(JDI_IOCTL_MAGIC, 0U, hb_jpu_drv_buffer_t)
+#define JDI_IOCTL_FREE_PHYSICAL_MEMORY		_IOW(JDI_IOCTL_MAGIC, 1U, hb_jpu_drv_buffer_t)
+#define JDI_IOCTL_WAIT_INTERRUPT        	_IOWR(JDI_IOCTL_MAGIC, 2U, hb_jpu_drv_intr_t)
+#define JDI_IOCTL_SET_CLOCK_GATE        	_IOW(JDI_IOCTL_MAGIC, 3U, uint32_t)
+#define JDI_IOCTL_RESET                 	_IO(JDI_IOCTL_MAGIC, 4U)
+#define JDI_IOCTL_GET_INSTANCE_POOL            	_IOWR(JDI_IOCTL_MAGIC, 5U, hb_jpu_drv_buffer_t)
+#define JDI_IOCTL_GET_RESERVED_VIDEO_MEMORY_INFO  _IOR(JDI_IOCTL_MAGIC, 6U, hb_jpu_drv_buffer_t)
+#define JDI_IOCTL_GET_REGISTER_INFO    		_IOR(JDI_IOCTL_MAGIC, 7U, hb_jpu_drv_buffer_t)
+#define JDI_IOCTL_OPEN_INSTANCE         	_IOWR(JDI_IOCTL_MAGIC, 8U, hb_jpu_drv_inst_t)
+#define JDI_IOCTL_CLOSE_INSTANCE        	_IOWR(JDI_IOCTL_MAGIC, 9U, hb_jpu_drv_inst_t)
+#define JDI_IOCTL_GET_INSTANCE_NUM      	_IOWR(JDI_IOCTL_MAGIC, 10U, hb_jpu_drv_inst_t)
+#define JDI_IOCTL_ALLOCATE_INSTANCE_ID		_IOWR(JDI_IOCTL_MAGIC, 14U, hb_jpu_drv_inst_t)
+#define JDI_IOCTL_FREE_INSTANCE_ID  		_IOW(JDI_IOCTL_MAGIC, 15U, hb_jpu_drv_inst_t)
+#define JDI_IOCTL_POLL_WAIT_INSTANCE 		_IOW(JDI_IOCTL_MAGIC, 16U, hb_jpu_drv_intr_t)
+#define JDI_IOCTL_SET_CTX_INFO			_IOW(JDI_IOCTL_MAGIC, 17U, hb_jpu_ctx_info_t)
+#define JDI_IOCTL_SET_STATUS_INFO 		_IOW(JDI_IOCTL_MAGIC, 18U, hb_jpu_status_info_t)
+#define JDI_IOCTL_MAP_ION_FD        		_IOWR(JDI_IOCTL_MAGIC, 19U, hb_jpu_ion_fd_map_t)
+#define JDI_IOCTL_UNMAP_ION_FD      		_IOWR(JDI_IOCTL_MAGIC, 20U, hb_jpu_ion_fd_map_t)
+#define JDI_IOCTL_MAP_ION_PHYS      		_IOWR(JDI_IOCTL_MAGIC, 21U, hb_jpu_ion_phys_map_t)
+#define JDI_IOCTL_UNMAP_ION_PHYS    		_IOWR(JDI_IOCTL_MAGIC, 22U, hb_jpu_ion_phys_map_t)
+#define JDI_IOCTL_JDI_LOCK			_IOW(JDI_IOCTL_MAGIC, 23U, hb_jpu_mutex_t)
+#define JDI_IOCTL_JDI_UNLOCK			_IOW(JDI_IOCTL_MAGIC, 24U, hb_jpu_mutex_t)
+#define JDI_IOCTL_GET_VERSION_INFO 		_IOR(JDI_IOCTL_MAGIC, 25U, hb_jpu_version_info_data_t)
+
+#endif	/* end of __linux__ */
 
 #endif /* HOBOT_JPU_USER_H */

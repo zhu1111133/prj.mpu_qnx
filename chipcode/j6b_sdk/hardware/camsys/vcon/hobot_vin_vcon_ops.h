@@ -20,10 +20,9 @@
 #ifndef __HOBOT_VIN_VCON_OPS_H__
 #define __HOBOT_VIN_VCON_OPS_H__ /* PRQA S 0603 */ /* header file macro */
 
+#include "hobot_vin_vcon_osal.h"
 #include "hobot_vin_vcon_sub.h"
 #include "hbn_vin_cfg.h"
-#include "hobot_vin_vcon_dev_os.h"
-#include "hobot_vin_vcon_dev.h"
 
 /**
  * @def VCON_DEV_MAX_NUM
@@ -43,7 +42,7 @@
  * @def VCON_CTX_MAX_NUM
  * vcon contex nax number
  */
-#define VCON_CTX_MAX_NUM	(4U)
+#define VCON_CTX_MAX_NUM	(24U)
 /**
  * @def VCON_FLOW_MAX_NUM
  * vcon contex nax number
@@ -54,7 +53,7 @@
  * @def VCON_ATTR_V_BUS_MAIN
  * vcon attr valid bit mask: bus_main
  */
-#define  VCON_ATTR_V_BUS_MAIN 	(0x1U << 0U)
+#define VCON_ATTR_V_BUS_MAIN	(0x1U << 0U)
 /**
  * @def VCON_ATTR_V_BUS_SEC
  * vcon attr valid bit mask: bus_sec
@@ -401,17 +400,17 @@ typedef struct vcon_device_s vcon_device_t;
  * @NO{S10E01C02}
  */
 struct vcon_device_s {
-	int32_t                 index;
-	int32_t                 rx_index;
-	int32_t                 tx_index;
-	int32_t                 *attr_show;
-	struct vin_vcon_os_dev  osdev;
+	int32_t            index;
+	int32_t            rx_index;
+	int32_t            tx_index;
+	int32_t            *attr_show;
+	struct os_dev      osdev;
 
-	struct vcon_attr_s      info;
-	struct vcon_attr_s      config;
-	struct vcon_user_s      vuser;
-	struct vcon_grp_s       grp;
-	struct vcon_ctx_s       ctx[VCON_CTX_MAX_NUM];
+	struct vcon_attr_s info;
+	struct vcon_attr_s config;
+	struct vcon_user_s vuser;
+	struct vcon_grp_s grp;
+	struct vcon_ctx_s ctx[VCON_CTX_MAX_NUM];
 }; // vcon设备结构体.
 
 /**
@@ -430,56 +429,6 @@ typedef struct vin_vcon_s {
 	struct vio_callback_ops *sub_cops[VCON_SUBNUM];
 } vin_vcon_t;
 
-/**
- * @def osdev_mod
- * vcon print mod string macro
- */
-#ifndef osdev_mod
-#define osdev_mod	"VCON"
-#endif
-/**
- * @def osdev_name
- * vcon print name string macro
- */
-#ifndef osdev_name
-#define osdev_name	"VCON"
-#endif
-/**
- * @def osdev_pre
- * vcon print pre string macro
- */
-#ifndef osdev_pre
-#define osdev_pre
-#endif
-
-/**
- * @def __FILENAME__
- * file name string only macro
- */
-#ifndef __FILENAME__
-#define __FILENAME__ (&((char *)(__builtin_strrchr(__FILE__, '/')))[1])
-#endif
-
-/**
- * @def vcon_pr
- * vcon print macro: support debug,info,err,...
- */
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define vcon_pr(level_pr, lev, dev, fmt, ...) do { \
-		if ((dev) == NULL) \
-			level_pr("[" lev osdev_mod "|%s+%d]:[" osdev_name "]" osdev_pre ": " fmt, \
-				__FILENAME__, __LINE__, ##__VA_ARGS__); \
-		else \
-			level_pr("[" lev osdev_mod "|%s+%d]:[" osdev_name "%u]" osdev_pre ": " fmt, \
-				__FILENAME__, __LINE__, ((((os_dev_t *)(dev))->devno) & 0xFFU), ##__VA_ARGS__); \
-	} while(0)
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define vcon_debug(dev, fmt, ...)	vcon_pr(osal_pr_debug, "D|", dev, fmt, ##__VA_ARGS__)
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define vcon_info(dev, fmt, ...)	vcon_pr(osal_pr_info, "I|", dev, fmt, ##__VA_ARGS__)
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define vcon_err(dev, fmt, ...)		vcon_pr(osal_pr_err, "E|", dev, fmt, ##__VA_ARGS__)
-
 /* inter apis */
 extern int32_t vcon_device_init_get(int32_t index, struct vcon_device_s **pvcon);
 extern void vcon_device_exit_put(struct vcon_device_s *vcon);
@@ -487,7 +436,11 @@ extern int32_t vcon_device_attr_parse(struct vcon_device_s *vcon);
 extern void vcon_device_attr_show(struct vcon_device_s *vcon);
 extern int32_t vcon_driver_init_done(void);
 extern void vcon_driver_exit_done(void);
-extern int32_t hobot_vin_vcon_probe_get_vcon(int32_t index, struct vcon_device_s **pvcon);
-// extern int32_t hobot_vin_vcon_probe_attr_init(struct vcon_device_s *vcon);
+#ifdef __QNX__
+extern int32_t hobot_vin_vcon_probe_get_vcon(struct platform_device *pdev, struct vcon_device_s **pvcon);
+extern int32_t hobot_vin_vcon_probe_attr_init(struct platform_device *pdev, struct vcon_device_s *vcon);
+#endif
+/* depend apis */
+extern int32_t vcon_sub_dummy_return(void);
 
 #endif // __HOBOT_VIN_VCON_OPS_H__

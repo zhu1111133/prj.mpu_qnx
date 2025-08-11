@@ -1,2 +1,5 @@
-EARLY_DIRS = dma libfusa libhbmem 
-include recurse.mk
+ifdef KERNEL_VER
+include Makefile.lnx
+else
+include Makefile.qnx
+endif

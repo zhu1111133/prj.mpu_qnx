@@ -73,14 +73,7 @@
 
 /*----------  IRQ MASK FRAME END  ----------*/
 /** Bit mask of eof interrupts in use */
-#ifdef ISP_J6
 #define IRQ_MASK_FRAME_END (0)
-#else
-#define IRQ_MASK_FRAME_END (ACAMERA_FRONTEND_INTERRUPTS_ISP_START1_FIELD_MASK | \
-			    ACAMERA_FRONTEND_INTERRUPTS_ISP_START2_FIELD_MASK | \
-			    ACAMERA_FRONTEND_INTERRUPTS_ISP_START3_FIELD_MASK | \
-			    ACAMERA_FRONTEND_INTERRUPTS_ISP_START4_FIELD_MASK)
-#endif
 
 /*----------  IRQ MASK STATS  ----------*/
 /** Bit mask of stats interrupts in use */

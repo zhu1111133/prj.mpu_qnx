@@ -712,7 +712,9 @@ void board_init_r(gd_t *dummy1, ulong dummy2)
 	/* set relocaddr save tlb*/
 //	gd->relocaddr = SPL_TLB_ADDR;
 //	/* enable mmc and cache for reduce boot time*/
-//	hb_enable_mmu_cache();
+#ifdef CONFIG_HOBOT_J6B
+	hb_enable_mmu_cache();
+#endif
 
 #if defined(CONFIG_SYS_SPL_MALLOC_START)
 	mem_malloc_init(CONFIG_SYS_SPL_MALLOC_START,

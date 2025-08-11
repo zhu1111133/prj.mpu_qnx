@@ -15,10 +15,11 @@ ccflags-y += -I$(srctree)/../hobot-drivers/osal/linux/inc/
 ccflags-y += -I$(srctree)/../hobot-drivers/ion/
 ccflags-y += -I$(srctree)/../hobot-drivers/smmu/
 ccflags-y += -I$(srctree)/../hobot-drivers/global_time/
+ccflags-y += -I$(srctree)/../hobot-drivers/camsys/cam_subsys/
 endif
 
 obj-$(CONFIG_HOBOT_CIM_JPLUS) += hobot_cim.o
-hobot_cim-objs := hobot_cim_hw_reg.o hobot_cim_ops.o hobot_dev_cim.o hobot_dev_cim_linux.o hobot_dev_cim_os.o
+hobot_cim-objs := hobot_cim_hw_reg.o hobot_cim_ops.o hobot_dev_cim.o
 ccflags-y += -I$(INC_DIR)/vpf/
 ccflags-y += -I$(INC_DIR)/vin_node/
 ccflags-y += -I$(INC_DIR)/j6_cim/

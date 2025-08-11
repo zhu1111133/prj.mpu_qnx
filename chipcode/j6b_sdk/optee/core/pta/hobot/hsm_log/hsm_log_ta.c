@@ -46,15 +46,17 @@ static struct hsm_log_dev g_hsm_log_dev;
 
 static void * pmemcpy(void * dest, const void *src, uint32_t n)
 {
-    char *d = (char *)dest;
-    const char * s = (char *)src;
-    uint32_t i = 0;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	char *d = (char *)dest;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	const char * s = (const char *)src;
+	uint32_t i = 0;
 
-    for (i = 0; i < n; i++) {
-        d[i] = s[i];
-    }
+	for (i = 0; i < n; i++) {
+		d[i] = s[i];
+	}
 
-    return dest;
+	return dest;
 }
 
 static TEE_Result hsm_log_buf_init(struct hsm_log_dev *dev)
@@ -167,9 +169,9 @@ static TEE_Result hsm_log_mov(struct hsm_log_dev *dev, uint8_t *buf, uint32_t re
 
 	if (read_size + rp_pos >= dev->log_buf_len) {
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-		pmemcpy((void *)buf, (void *)(dev->handle->log_buf + rp_pos), log_buf_len - (size_t)rp_pos);
+		pmemcpy((void *)buf, (void *)(dev->handle->log_buf + rp_pos), (uint32_t)(log_buf_len - (size_t)rp_pos));
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-		pmemcpy((void *)(buf + dev->log_buf_len - rp_pos), (void *)dev->handle->log_buf, (size_t)read_size + (size_t)rp_pos - log_buf_len);
+		pmemcpy((void *)(buf + dev->log_buf_len - rp_pos), (void *)dev->handle->log_buf, (uint32_t)((size_t)read_size + (size_t)rp_pos - log_buf_len));
 	} else {
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		pmemcpy((void *)buf, (void *)(dev->handle->log_buf + rp_pos), read_size);

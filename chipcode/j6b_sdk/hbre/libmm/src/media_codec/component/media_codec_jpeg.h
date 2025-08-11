@@ -46,6 +46,11 @@
 #ifdef __cplusplus
 extern "C" {
 #endif				/* __cplusplus */
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	media_codec_id_t mc_video_get_jpeg_base_type(media_codec_id_t codec_id);
+#else
+	#define mc_video_get_jpeg_base_type(codec_id)	(codec_id)
+#endif
 	void mc_video_get_default_mjpeg_fixqp_params(
 			mc_mjpeg_fix_qp_params_t * params);
 	Int32 mc_video_check_mjpeg_fixqp_params(

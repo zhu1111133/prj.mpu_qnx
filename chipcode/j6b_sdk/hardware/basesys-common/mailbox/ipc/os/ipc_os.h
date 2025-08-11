@@ -18,7 +18,9 @@
 #include <linux/module.h>
 #include <linux/slab.h>
 #include <linux/types.h>
+#include <linux/interrupt.h>
 #include <asm/io.h>
+#include <osal.h>
 
 #define DRIVER_NAME			"ipc-shm-dev"
 
@@ -36,7 +38,7 @@
 #include <string.h>
 #include <cpu_func.h>
 #include <linux/io.h>
-#elif defined(IPC_QNX)
+#elif defined(__QNX__)
 #include <stdio.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -45,7 +47,6 @@
 #include <errno.h>
 #include <osal.h>
 #include <qh/log.h>
-#include "hb_mbox.h"
 #endif
 #if defined(IPC_FREERTOS)
 #include <stdbool.h>
@@ -62,10 +63,23 @@
 #elif defined(IPC_FREERTOS)
 #define INS_ENABLE_NUM			(3)/**< enable ipc instance number*/
 #define EXT_CPU_INS			(1)/**< cpu&bpu ipc instance*/
-#elif defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#elif defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 #define INS_ENABLE_NUM			(MAX_NUM_INSTANCE)/**< enable ipc instance number*/
-#define MCU_INS_MAX			(14)/**< mcu instance max*/
-#define BPU_INSTANCE			(32)/**< bpu instance*/
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#define MCU_INS_EXTERNAL_MIN		(0)/**< mcu instance external max*/
+#define MCU_INS_EXTERNAL_MAX		(19)/**< mcu instance external max*/
+#define MCU_INS_INTERNAL_MIN		(50)/**< mcu instance internal min*/
+#define MCU_INS_INTERNAL_MAX		(63)/**< mcu instance internal max*/
+#define BPU_INS_MIN			(32)/**< bpu instance min*/
+#define BPU_INS_MAX			(41)/**< bpu instance max*/
+#else
+#define MCU_INS_EXTERNAL_MIN		(0)/**< mcu instance external max*/
+#define MCU_INS_EXTERNAL_MAX		(10)/**< mcu instance external max*/
+#define MCU_INS_INTERNAL_MIN		(11)/**< mcu instance internal min*/
+#define MCU_INS_INTERNAL_MAX		(14)/**< mcu instance internal max*/
+#define BPU_INS_MIN			(32)/**< bpu instance min*/
+#define BPU_INS_MAX			(35)/**< bpu instance max*/
+#endif
 #elif defined(IPC_UBOOT)
 #define INS_ENABLE_NUM			(1)/**< enable ipc instance number*/
 #endif
@@ -73,7 +87,7 @@
 /* softirq work budget used to prevent CPU starvation */
 #define IPC_SOFTIRQ_BUDGET			128u
 
-#if defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(IPC_QNX)
+#if defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(__QNX__)
 /*ipc device*/
 struct ipc_platform_device {
 	int32_t instance;/**< instance id*/
@@ -87,7 +101,7 @@ struct ipc_platform_device {
 };
 #endif
 
-#ifdef IPC_QNX
+#ifdef __QNX__
 
 #define ___GFP_IO		0x40u
 #define ___GFP_FS		0x80u
@@ -144,7 +158,7 @@ struct mbox_controller {
 	int num_chans;
 	bool txdone_irq;
 	bool txdone_poll;
-	
+
 	struct mbox_chan *(*of_xlate)(struct mbox_controller *mbox,
 				      const struct of_phandle_args *spec);
 	osal_list_head_t node;
@@ -166,7 +180,6 @@ struct ipc_res_ddr {
 	uint64_t end;/*end addr*/
 };
 #endif
-
 #if defined(IPC_XOS) || defined(IPC_FREERTOS)
 extern struct mbox_chan_dev g_mcdev[INS_ENABLE_NUM];
 extern struct ipc_platform_device g_ipc_plat_dev[INS_ENABLE_NUM];
@@ -185,53 +198,18 @@ extern struct ipc_instance_cfg g_custom_cfg_instances[INS_ENABLE_NUM];
 #define BIT(n)				(1u << n)
 #endif /*BIT*/
 
-#if defined(IPC_LINUX_KERNEL) || defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
 #define IPC_VERSION_NO_MATCH 		(-1)
-
-/**
- * @def ipc_fmt
- * @brief ipc driver print information format
- * @NO{S17E09C06}
- */
+/* convenience wrappers for printing errors and debug messages */
 #define ipc_fmt(fmt)			"ipc-drv: %s() [%d]: "fmt
-
-/**
- * @def ipc_err
- * @brief error level message print in ipc driver
- * @NO{S17E09C06}
- */
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define ipc_err(fmt, ...)		osal_pr_err(ipc_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
-
-/**
- * @def ipc_warn
- * @brief warning level message print in ipc driver
- * @NO{S17E09C06}
- */
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define ipc_warn(fmt, ...)		osal_pr_warn(ipc_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
-
-/**
- * @def ipc_info
- * @brief information level message print in ipc driver
- * @NO{S17E09C06}
- */
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define ipc_info(fmt, ...)		osal_pr_info(ipc_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
-
-#ifdef IPC_DEBUG
-/**
- * @def ipc_dbg
- * @brief debug level message print in ipc driver
- * @NO{S17E09C06}
- */
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define ipc_dbg(fmt, ...)		osal_pr_debug(ipc_fmt(fmt), __func__, __LINE__, ##__VA_ARGS__)
-#else
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define ipc_dbg(fmt, ...)		do {} while (0)
-#endif
-
 #elif defined(IPC_XOS) || defined(IPC_FREERTOS) || defined(IPC_UBOOT)
 /* convenience wrappers for printing errors and debug messages */
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
@@ -240,11 +218,11 @@ extern struct ipc_instance_cfg g_custom_cfg_instances[INS_ENABLE_NUM];
 #define ipc_warn(fmt, ...)		printf("ipc: %s()[%d] warn: "fmt, __func__, __LINE__, ##__VA_ARGS__)
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define ipc_info(fmt, ...)		printf("ipc: %s()[%d] info: "fmt, __func__, __LINE__, ##__VA_ARGS__)
-#ifdef IPC_DEBUG
+#ifdef DEBUG
 //coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
 #define ipc_dbg(fmt, ...)		printf("ipc: %s()[%d] debug: "fmt, __func__, __LINE__, ##__VA_ARGS__)
 #else
-#define ipc_dbg(fmt, ...)		do {} while (0)
+#define ipc_dbg(fmt, ...)
 #endif
 #endif
 
@@ -268,7 +246,7 @@ int32_t ipc_os_poll_channels(int32_t instance);
 #if defined(IPC_XOS) || defined(IPC_FREERTOS)
 int32_t hb_ipc_remove(struct ipc_platform_device *pdev);
 int32_t hb_ipc_probe(struct ipc_platform_device *pdev);
-#elif defined(IPC_QNX)
+#elif defined(__QNX__)
 int32_t hb_ipc_remove(struct platform_device *pdev);
 int32_t hb_ipc_probe(struct platform_device *pdev);
 #endif
@@ -277,7 +255,24 @@ int32_t hb_ipc_probe(struct platform_device *pdev);
 void ipc_shm_clear_global_variables(void);
 #endif
 
-#if defined(IPC_QNX)
+#if defined(IPC_LINUX_KERNEL) || defined(__QNX__)
+uint32_t ipc_os_get_ins_irq(int32_t instance);
+#endif
+
+#if defined(IPC_LINUX_KERNEL) || defined(IPC_UBOOT) || defined(__QNX__)
+static inline bool ipc_os_check_bpuins(int32_t ins)
+{
+	return ins >= BPU_INS_MIN && ins <= BPU_INS_MAX;
+}
+
+static inline bool ipc_os_check_mcuins(int32_t ins)
+{
+	return (ins >= MCU_INS_EXTERNAL_MIN && ins <= MCU_INS_EXTERNAL_MAX) ||
+		(ins >= MCU_INS_INTERNAL_MIN && ins <= MCU_INS_INTERNAL_MAX);
+}
+#endif
+
+#if defined(__QNX__)
 bool is_instance_enabled(int32_t instance);
 #endif
 
@@ -305,7 +300,17 @@ static inline void ipc_os_memcpy_fromio(void *to, const volatile void __iomem *f
 		memcpy_fromio((void *)(t + i), from + i, sizeof(uint8_t));
 	}
 }
-#elif defined(IPC_QNX)
+#elif defined(IPC_XOS) || defined(IPC_FREERTOS)
+static inline void ipc_os_memcpy_toio(void *to, const void *from, uint32_t count)
+{
+	memcpy(to, from, count);
+}
+
+static inline void ipc_os_memcpy_fromio(void *to, void *from, uint32_t count)
+{
+	memcpy(to, from, count);
+}
+#elif defined(__QNX__)
 static inline void ipc_os_memcpy_toio(volatile void __iomem *to, const void *from, size_t count)
 {
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -328,16 +333,6 @@ static inline void ipc_os_memcpy_fromio(void *to, const volatile void __iomem *f
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 		*(t + i) = ioread8(from + i);
 	}
-}
-#elif defined(IPC_XOS) || defined(IPC_FREERTOS)
-static inline void ipc_os_memcpy_toio(void *to, const void *from, uint32_t count)
-{
-	memcpy(to, from, count);
-}
-
-static inline void ipc_os_memcpy_fromio(void *to, void *from, uint32_t count)
-{
-	memcpy(to, from, count);
 }
 #endif
 

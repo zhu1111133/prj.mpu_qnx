@@ -149,9 +149,18 @@ static module_mcfe_bufset_t mcfe_bufsets[ISP_IP_MAX][MCFE_MAX_BUFSET] = { 0 };
 static module_mcfe_bufset_pool_t pool[ISP_IP_MAX] = {
 	{ .bufsets = mcfe_bufsets[0],
 	  .bufsets_max = MCFE_MAX_BUFSET },
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIE)
 
 	{ .bufsets = mcfe_bufsets[1],
 	  .bufsets_max = MCFE_MAX_BUFSET },
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	{ .bufsets = mcfe_bufsets[2],
+	  .bufsets_max = MCFE_MAX_BUFSET },
+
+	{ .bufsets = mcfe_bufsets[3],
+	  .bufsets_max = MCFE_MAX_BUFSET }
+#endif
 };
 
 static void module_mcfe_bufset_init_pool(uint32_t hw_id)

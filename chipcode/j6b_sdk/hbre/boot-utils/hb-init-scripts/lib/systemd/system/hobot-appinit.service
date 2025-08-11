@@ -3,7 +3,7 @@ Description=Hobot app init
 DefaultDependencies=no
 Before=shutdown.target
 Conflicts=shutdown.target
-After=hobot-mount.service hobot-loadko.service hobot-defaultip.service
+After=hobot-mount.service hobot-loadko.service hobot-defaultip.service tee-supplicant.service
 Wants=hobot-mount.service hobot-loadko.service hobot-otatool.service hobot-defaultip.service
 
 [Service]

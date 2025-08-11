@@ -728,6 +728,7 @@ osal_static int32_t vpm_alloc_graphic_buffer(hb_vio_buffer_t *buf, uint32_t buf_
 		buf->img_addr.addr[planeIndex] = (char *)graphic_buf.virt_addr[planeIndex];
 		buf->img_info.fd[planeIndex] = graphic_buf.fd[planeIndex];
 		buf->img_addr.fd[planeIndex] = graphic_buf.fd[planeIndex];
+		buf->img_info.size[planeIndex] = (uint32_t)graphic_buf.size[planeIndex];
 	}
 
 	buf->img_info.planeCount = planeCount;
@@ -769,7 +770,7 @@ osal_static int32_t vpm_alloc_graphic_buffer(hb_vio_buffer_t *buf, uint32_t buf_
  * @design
  */
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-int32_t buffer_mgr_ion_alloc(buffer_mgr_t *this, const void *img_info)
+int32_t buffer_mgr_ion_alloc(buffer_mgr_t *this, const void *img_info, int32_t format)
 {
 	int32_t ret = 0;
 	const buf_offset_t *offset_info;
@@ -812,26 +813,9 @@ int32_t buffer_mgr_ion_alloc(buffer_mgr_t *this, const void *img_info)
 
 		buf_type = buffer_type_convertion(this->buffer_type);
 
-		if (this->buffer_type == HB_VIO_SIF_FEEDBACK_SRC_DATA) {
-			vio_log("vpm_alloc_graphic_buffer alloc isp src buffer \n");
-			vpm_alloc_graphic_buffer(normal_buf_temp, buf_type, this->buffer_no_cached, (int32_t)MEM_PIX_FMT_RAW24);
-			normal_buf_temp->img_info.size[0] =
-				(uint32_t)normal_buf_temp->img_addr.stride_size * normal_buf_temp->img_addr.height;
-			normal_buf_temp->img_info.size[1] = 0;
 
-		} else if (this->buffer_type == HB_VIO_CIM_FEEDBACK_SRC_DATA) {
-			vio_log("vpm_alloc_graphic_buffer alloc cim src buffer \n");
-			vpm_alloc_graphic_buffer(normal_buf_temp, buf_type, this->buffer_no_cached, (int32_t)MEM_PIX_FMT_RAW8);
-			normal_buf_temp->img_info.size[0] =
-				(uint32_t)normal_buf_temp->img_addr.stride_size * normal_buf_temp->img_addr.height;
-			normal_buf_temp->img_info.size[1] = 0;
-
-		} else {
-			vpm_alloc_graphic_buffer(normal_buf_temp, buf_type, this->buffer_no_cached, (int32_t)MEM_PIX_FMT_NV12);
-			normal_buf_temp->img_info.size[0] =
-				(uint32_t)normal_buf_temp->img_addr.stride_size * normal_buf_temp->img_addr.height;
-			normal_buf_temp->img_info.size[1] = normal_buf_temp->img_info.size[0] / UV_PLANE_SHIFT;
-		}
+		vpm_alloc_graphic_buffer(normal_buf_temp, buf_type, this->buffer_no_cached, format);
+	
 	}
 
 	for (uint32_t i = 0; i < (uint32_t)BUFFER_INVALID; i++) {
@@ -845,7 +829,7 @@ int32_t buffer_mgr_ion_alloc(buffer_mgr_t *this, const void *img_info)
 					     MGR_LOCK);
 	}
 
-	vio_dbg("Pipe:%u  buf type:%d  alloc done.\n", this->pipeline_id, (int32_t)this->buffer_type);
+	vio_dbg("Pipe:%u  buf type:%d  format:%d  alloc done.\n", this->pipeline_id, (int32_t)this->buffer_type, format);
 	return ret;
 }
 /**

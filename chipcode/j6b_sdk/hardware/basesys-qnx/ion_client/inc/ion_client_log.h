@@ -14,6 +14,7 @@
 #include <time.h>
 #include "logging.h"
 
+//coverity[misra_c_2012_rule_5_5_violation:SUPPRESS], ## violation reason SYSSW_V_5.5_01
 enum {NONE = 0, INFO, WARN, ERR, TRACE, MAX_LOG_LEVEL};
 
 #define MAX_PRINT_LENGTH 256

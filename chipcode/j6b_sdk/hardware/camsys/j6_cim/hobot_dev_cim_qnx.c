@@ -6,14 +6,13 @@
 
 #include "cim_hw_api.h"
 #include "hobot_cim_ops.h"
-/* #include "hobot_cim_stl.h" */
-/* #include "hobot_dev_vin_node.h" */
 #include "hobot_dev_cim.h"
 #include "osal.h"
 #include "camsys.h"
 #include "global_time.h"
 
 extern uint32_t g_cim_tp_blank;
+extern int g_clk_freq;
 extern struct sensor_cim_ops_s g_cim_sensor_cops;
 extern struct isp_interface_ops g_cim_isp_cops;
 
@@ -29,20 +28,6 @@ extern struct isp_interface_ops g_cim_isp_cops;
 extern struct cim_interface_ops cim_cops;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 DECLARE_VIO_CALLBACK_OPS(cim_interface, 0, &cim_cops);
-
-static struct attribute *debug_attributes[] = {
-    &dev_attr_regdump.attr,
-    &dev_attr_cim_stat.attr,
-    &dev_attr_tp_blank.attr,
-    &dev_attr_isp_param.attr,
-    &dev_attr_simu_size_err.attr,
-    &dev_attr_cim_sync.attr,
-    NULL,
-};
-
-static struct attribute_group cim_attr_group = {
-    .attrs = debug_attributes,
-};
 
 /**
  * @NO{S10E04C01}
@@ -62,7 +47,7 @@ static struct attribute_group cim_attr_group = {
 //coverity[HIS_metric_violation:SUPPRESS]
 static s32 j6_cim_probe(struct platform_device *pdev)
 {
-	s32 ret;
+	s32 ret, i;
 	struct j6_cim_dev *cim;
 	struct resource *mem_res;
 	struct device *dev;
@@ -79,7 +64,7 @@ static s32 j6_cim_probe(struct platform_device *pdev)
 		return -ENOMEM;
 	}
 
-	cim->osdev.pdev = pdev;
+	cim->pdev = pdev;
 	mem_res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	if (mem_res == NULL) {
 		vio_err( "Failed to get io memory region(%p)", mem_res);
@@ -114,11 +99,21 @@ static s32 j6_cim_probe(struct platform_device *pdev)
 		for (uint32_t ipi_index = 0; ipi_index < CIM_IPI_MAX_NUM; ipi_index++)
 			cim_cap->max_width[ipi_index] = WIDTH_MAX;
 	}
+	ret = of_property_read_u32(dnode, "max-frequency", &cim_cap->max_frequency);
+	if (ret < 0) {
+		cim_cap->max_frequency = CIM_DEFALUT_CLK;
+	}
+
 	of_property_read_u32_array(dnode, "rdma-support", cim_cap->rdma_support, CIM_IPI_MAX_NUM);
 	of_property_read_u32_array(dnode, "rgbir-support", cim_cap->rgbir_support, CIM_IPI_MAX_NUM);
 	of_property_read_u32_array(dnode, "dpc-support", cim_cap->dpc_support, CIM_IPI_MAX_NUM);
 	of_property_read_u32_array(dnode, "cpd-support", cim_cap->cpd_support, CIM_IPI_MAX_NUM);
 	of_property_read_u32_array(dnode, "dec-support", cim_cap->dec_support, CIM_IPI_MAX_NUM);
+
+	if (g_clk_freq != 0 && g_clk_freq != (s32)cim_cap->max_frequency)
+		vio_warn("mismatch max_frequency %d\n", cim_cap->max_frequency);
+
+	g_clk_freq = (s32)cim_cap->max_frequency;
 
 	/* ret = diagnose_report_startup_status((u16)ModuleDiag_cim + (u16)cim->hw_id, (u8)MODULE_STARTUP_BEGIN); */
 	/* if (ret != 0) */
@@ -178,22 +173,10 @@ static s32 j6_cim_probe(struct platform_device *pdev)
 	osal_atomic_set(&cim->rsccount, 0);
 	osal_atomic_set(&cim->open_cnt, 0);
 
-#ifdef CONFIG_HOBOT_VIO_STL
-	ret = of_property_read_u32(dnode, "stl_enable",
-			&cim->stl.stl_enable);
-	if (ret != 0)
-		vio_err("Failed to get stl_enable.\n");
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	for (i = 0; i < CIM_IPI_MAX_NUM; i++)
+		osal_spin_init(&cim->ipi_slock[i]);
 
-	cim_fusa_setup_ops(cim);
-	if(cim->stl.stl_ops->stl_init != NULL)
-		cim->stl.stl_ops->stl_init((void *)cim);
-#endif
-
-	// cim_set_irq_thread_priority(cim);
-	vio_info("[FRT:D] %s(%d)\n", __func__, ret);
-       /*  ret = diagnose_report_startup_status((u16)ModuleDiag_cim + (u16)cim->hw_id, (u8)MODULE_STARTUP_END); */
-	/* if (ret != 0) */
-		/* dev_warn(dev, "diagnose_report_startup_status fail! ret=%d\n", ret); */
 	cim_set_dev(cim, cim->hw_id);
 
 	vio_info("%s hw_id %d done\n", __func__, cim->hw_id);
@@ -256,7 +239,11 @@ static s32 j6_cim_remove(struct platform_device *pdev)
 void *cim_thread(void *arg)
 {
 	u32 index;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	static char cim_of_node[CIM_MAX_NUM][32] = {"cim0", "cim4"};
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 	static char cim_of_node[CIM_MAX_NUM][32] = {"cim0", "cim1", "cim4"};
+#endif
 	int ret = 0;
 	static int node_init = 0;
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02

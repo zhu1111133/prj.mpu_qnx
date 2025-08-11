@@ -282,6 +282,7 @@ struct eqos_priv {
 	bool started;
 	bool reg_access_ok;
 	phy_interface_t interface;
+	bool combophy;
 };
 
 /*
@@ -830,18 +831,43 @@ static int eqos_start(struct udevice *dev)
 		goto err_shutdown_phy;
 	}
 
+
 #ifdef CONFIG_HOBOT_J6_XPCS
 	ret = hobot_config_xpcs((void *)eqos->xpcs_regs);
 	if (ret < 0) {
 		pr_err("%s: config_xpcs failed: %d\n", dev->name, ret);
 		goto err_shutdown_phy;
 	}
+
 	ret = hobot_get_xpcs_link((void *)eqos->xpcs_regs);
 	if (ret < 0) {
 		pr_err("%s: xpcs get_link failed: %d\n", dev->name, ret);
 		goto err_shutdown_phy;
 	}
+
 	if ( ofnode_eth_uses_inband_aneg(dev_ofnode(dev)) ) {
+		ret = hobot_xpcs_autoneg_config((void *)eqos->xpcs_regs);
+		if (ret < 0) {
+			pr_err("%s: xpcs autonet failed: %d\n", dev->name, ret);
+			goto err_shutdown_phy;
+		}
+	}
+#endif
+#ifdef CONFIG_HOBOT_J6P_XPCS
+	ret = hobot_config_sgmii((void *)eqos->xpcs_regs, eqos->combophy);
+	if (ret < 0) {
+		pr_err("%s: config_xpcs failed: %d\n", dev->name, ret);
+		goto err_shutdown_phy;
+	}
+
+	ret = hobot_get_xpcs_link((void *)eqos->xpcs_regs, eqos->interface);
+	if (ret < 0) {
+		pr_err("%s: xpcs get_link failed: %d\n", dev->name, ret);
+		goto err_shutdown_phy;
+	}
+
+	phy_mode = ofnode_read_string(dev_ofnode(dev), "hobot,managed");
+	if (phy_mode && !strcmp(phy_mode, "sgmii-autoneg")) {
 		ret = hobot_xpcs_autoneg_config((void *)eqos->xpcs_regs);
 		if (ret < 0) {
 			pr_err("%s: xpcs autonet failed: %d\n", dev->name, ret);
@@ -1363,6 +1389,8 @@ static int eqos_probe_resources(struct udevice *dev)
 	if (ret) {
 		debug("%s:no phy-reset-gpios\n", __func__);
 	}
+
+	eqos->combophy = dev_read_bool(dev, "hobot-combophy");
 	return 0;
 }
 
@@ -1377,6 +1405,7 @@ static int eqos_remove_resources(struct udevice *dev)
 	return 0;
 }
 
+#define ETH1_CLK_CTRL 0x25006214
 
 static int eqos_probe(struct udevice *dev)
 {
@@ -1386,6 +1415,7 @@ static int eqos_probe(struct udevice *dev)
 
 	debug("%s(dev=%p):\n", __func__, dev);
 
+	writel(0x109, (void *)ETH1_CLK_CTRL); // ETH1 100M
 
 	eqos->dev = dev;
 	eqos->config = (void *)dev_get_driver_data(dev);
@@ -1399,7 +1429,7 @@ static int eqos_probe(struct udevice *dev)
 	eqos->mtl_regs = (void *)(eqos->regs + EQOS_MTL_REGS_BASE);
 	eqos->dma_regs = (void *)(eqos->regs + EQOS_DMA_REGS_BASE);
 
-#ifdef CONFIG_HOBOT_J6_XPCS
+#if defined(CONFIG_HOBOT_J6_XPCS) || defined(CONFIG_HOBOT_J6P_XPCS)
 	eqos->xpcs_regs = devfdt_get_addr_index(dev, 1);
 	if (eqos->xpcs_regs == FDT_ADDR_T_NONE) {
 		pr_err("%s: get xpcs regs failed\n", dev->name);

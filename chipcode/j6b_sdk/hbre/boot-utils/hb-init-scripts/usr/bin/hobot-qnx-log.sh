@@ -4,7 +4,7 @@ TARGET_FILE="/dev/tty"
 ROTATESIZE=16
 ROTATESIZE_BYTES=$((${ROTATESIZE} * 1024))
 ROTATEGENS=4
-ROTATETYPE="kernel"
+ROTATETYPE="all"
 
 function help
 {
@@ -30,13 +30,16 @@ function write_log
 				if [ "$size" -gt "$ROTATESIZE_BYTES" ]; then
 					mv $TARGET_FILE ${TARGET_FILE}.${rotate_num}
 					let rotate_num+=1
+					if [ ${rotate_num} -ge ${ROTATEGENS} ]; then
+						rotate_num=1
+					fi
 					slog2info -W -S | grep -v ALOG > $TARGET_FILE &
 					NEW_LOG_PID=$!
 					kill -9 $ORI_LOG_PID
 					ORI_LOG_PID=$NEW_LOG_PID
 				fi
 			fi
-			sleep 5  # 每5秒检查一次
+			sleep 2
 		done
 	elif [ $ROTATETYPE == "app" ]; then
 		slog2info -w -S | grep ALOG > $TARGET_FILE &
@@ -47,13 +50,16 @@ function write_log
 				if [ "$size" -gt "$ROTATESIZE_BYTES" ]; then
 					mv $TARGET_FILE ${TARGET_FILE}.${rotate_num}
 					let rotate_num+=1
+					if [ ${rotate_num} -ge ${ROTATEGENS} ]; then
+						rotate_num=1
+					fi
 					slog2info -W -S | grep ALOG > $TARGET_FILE &
 					NEW_LOG_PID=$!
 					kill -9 $ORI_LOG_PID
 					ORI_LOG_PID=$NEW_LOG_PID
 				fi
 			fi
-			sleep 5  # 每5秒检查一次
+			sleep 2
 		done
 	else
 		slog2info -w -S > $TARGET_FILE &
@@ -64,13 +70,16 @@ function write_log
 				if [ "$size" -gt "$ROTATESIZE_BYTES" ]; then
 					mv $TARGET_FILE ${TARGET_FILE}.${rotate_num}
 					let rotate_num+=1
+					if [ ${rotate_num} -ge ${ROTATEGENS} ]; then
+						rotate_num=1
+					fi
 					slog2info -W -S > $TARGET_FILE &
 					NEW_LOG_PID=$!
 					kill -9 $ORI_LOG_PID
 					ORI_LOG_PID=$NEW_LOG_PID
 				fi
 			fi
-			sleep 5  # 每5秒检查一次
+			sleep 2
 		done
 	fi
 	echo "$LOG_CMD"

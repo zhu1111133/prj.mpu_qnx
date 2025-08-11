@@ -21,8 +21,10 @@
 #define __SYSTEM_CHARDEV_H__
 
 #include "system_types.h"
-#ifdef __QNX__
+#if defined(__QNX__)
 #include "qnx_cdev.h"
+#elif defined(__linux__)
+#include <linux/miscdevice.h>
 #endif
 /**
  *   Spawn (misc) character device as the access channel for the Control Software.
@@ -74,6 +76,11 @@ enum ISP_IQ_OPS_INFO_E {
 	ISP_IQ_OPS_FLOW_ID,
 	ISP_IQ_OPS_COMBINE_PERFOR_INFO,
 	ISP_IQ_OPS_MEDADATA_2A_INFO,
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+	ISP_IQ_OPS_RGBIR_CALIB_ID,
+	ISP_IQ_OPS_RGBIR_IRREMOVE_ID,
+#endif
+	ISP_IQ_OPS_PASSTHRU_DELAY,
 	ISP_IQ_OPS_MAX,
 };
 
@@ -83,39 +90,9 @@ typedef struct isp_iq_param_s {
 	char *name;
 } isp_iq_param_t;
 
-struct isp_dev_context {
-	uint8_t dev_inited;
-	int dev_minor_id;
-	char *dev_name;
-	int dev_opened;
-
-	struct miscdevice isp_dev;
-
-	osal_mutex_t fops_lock;
-
-	osal_fifo_t isp_kfifo_in;
-	osal_fifo_t isp_kfifo_out;
-
-	osal_waitqueue_t kfifo_in_queue;
-	osal_waitqueue_t kfifo_out_queue;
-};
-
-
-struct isp_system_chardev {
-	char *chardev_name;
-	struct miscdevice isp_chardev;
-	uint32_t start_flag;
-};
-
 extern uint32_t get_ae_quick_start_flag(void);
 extern uint32_t get_metadata_2a_flag(void);
-
-isp_iq_param_t *get_isp_iq_param(void);
-int32_t isp_iq_device_param_show(isp_iq_param_t *p_node, uint32_t max_node,
-		const char *name, char *buf);
-int32_t isp_iq_device_param_store(isp_iq_param_t *p_node, uint32_t max_node,
-		const char *name, const char *buf, int32_t count);
-
-extern struct file_operations isp_fops;
-extern struct isp_system_chardev g_system_chardev;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+extern uint32_t passthru_delay;
+#endif
 #endif /* __SYSTEM_CHARDEV_H__ */

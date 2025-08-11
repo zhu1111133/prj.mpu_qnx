@@ -35,7 +35,6 @@
 #ifdef __linux__
 #include <rpmb_ufs.h>
 #endif /* __linux__ */
-
 #ifdef __QNX__
 #include <qnx_rpmb_ufs.h>
 #endif

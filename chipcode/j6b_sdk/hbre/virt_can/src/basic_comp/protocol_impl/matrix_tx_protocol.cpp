@@ -75,7 +75,7 @@ ErrorCode MatrixTxProtocol::PackRawData(CanFramePack &frames, RawPack &raw_msg) 
  //coverity[autosar_cpp14_a5_2_4_violation:SUPPRESS]
   MsgHeader_st *msg_header = reinterpret_cast<MsgHeader_st *>(data_ptr);
   msg_header->message_id = static_cast<std::uint16_t>(0x0104);
-  msg_header->protocol_id = static_cast<std::uint16_t>(0x00535049);
+  msg_header->protocol_id = static_cast<std::uint32_t>(0x00535049);
   memcpy(msg_header->timestamp, &(static_cast<CanFrame*>(frames.GetUserBufPtr()))->time_stamp, sizeof(msg_header->timestamp));
 
   uint32_t offset = sizeof(MsgHeader_st);

@@ -1,0 +1,15 @@
+SPI Verification
+**********************************
+
+You can use the SPI testing tool ported under QNX for verification. Refer to the test command below:
+
+.. code:: bash
+
+	# Run SPI internal loopback test (The principle is that the SPI hardware IP sends data from the TX FIFO to the RX FIFO to form a loopback)
+
+	root@hobot:/map# ./spidev_test -D /dev/io-spi/spi1/dev0 -s 1000000 -S 100 -l -v -p "\x01\x02\x03\x04"
+	spi mode: 0x20
+	bits per word: 8
+	max speed: 1000000 Hz (1000 kHz)
+	TX | 01 02 03 04 __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __  |....|
+	RX | 01 02 03 04 __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __  |....|

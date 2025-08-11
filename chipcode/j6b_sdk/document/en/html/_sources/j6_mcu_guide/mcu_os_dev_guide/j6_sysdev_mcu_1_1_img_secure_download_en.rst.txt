@@ -1,0 +1,330 @@
+MCU Image Flashing Guide in Secure Mode
+==============================================================================
+
+.. For overall image flashing process (including main domain images), refer to :doc:`镜像烧写工具使用 <../../j6_dvb_user/j6_dvb_user_image_burning>`.
+
+This section focuses on the MCU image flashing in Secure mode, providing methods for quickly flashing MCU images as well as blank chip flashing and bricked device recovery.
+
+The software tools include the DFU tool and the Fastboot tool. The Fastboot tool can be used for heavyweight flashing of U-Boot + Fastboot and Acore-related images, but it requires pre-packaging the images, which is more complicated.
+If debugging or usage only involves the MCU, the DFU tool is recommended. It is suitable for lightweight MCU image flashing, with simple steps for flashing only the MCU image.
+
+Flashing the MCU Image via DFU in Secure Mode (Commonly Used for Debugging)
+---------------------------------------------------------------------------------------------------------
+
+1. Adjust the DIP switches on the development board to USB flashing mode.
+
+.. You can refer to the :ref:`开发板启动模式设置 <section-8>` section in :doc:`快速部署指南 <../../j6_dvb_user/j6_dvb_user_quick_start>`.
+
+2. After restarting the board, verify whether the DFU tool detects it:
+
+	.. image::  ./media_en/dfu_list.png
+
+	In the red area of the above figure, `name="Device Fireware Upgreade"` indicates correct detection.
+
+3. Load the relevant images and automatically run the MCU image loaded into SRAM:
+
+	.. code:: bash
+
+		# Load and run the HSM image.
+		dfu-util -d,3652:6610  -a 0 -D cmd_load_hsmfw
+		timeout /T 2
+		dfu-util -d,3652:6610  -a 0 -D hsmfw_se.pkg
+		timeout /T 2
+		dfu-util -d,3652:6610  -a 0 -D cmd_exit_hsmfw
+		timeout /T 3
+
+		# Load and run the SBL image.
+		dfu-util -d,3652:6615  -a 0 -D fpt.img -R
+		timeout /T 3
+		dfu-util -d,3652:6615  -a 0 -D keyimage.img -R
+		timeout /T 3
+		dfu-util -d,3652:6615  -a 0 -D SBL.img -R
+		timeout /T 3
+		dfu-util -d,3652:6615  -a 0 -D hsmrca.pkg -R
+		timeout /T 3
+
+		# Load the SPL image.
+		dfu-util -d,3652:6620  -a 0 -D spl.img -R
+		timeout /T 5
+
+		# Load the MCU image into SRAM and jump to execute the MCU image. Please rename the file to match the one you are using.
+		dfu-util -d,3652:6620  -a 0 -D [Your MCU image file (img)] -R
+		timeout /T 3
+
+4. After the final command is executed, the MCU will start running the MCU image normally.
+
+.. attention::
+
+	The MCU image in this method is loaded into SRAM, and the image will disappear if the power is off or the system is reset. After restarting, you can repeat the above process to reload and run the MCU image.
+
+	This method is typically used when debugging the MCU, as it is efficient and allows for easy replacement of the image.
+
+Flashing the MCU Image in Flash via DFU in Secure Mode
+------------------------------------------------------------------------------------------------------------
+
+This mode uses the DFU tool to flash the MCU image (.img) to a specific location of the flash.
+
+Flashing the MCU.img relies on the flash_secure.py, which can be found in the MCU-related directory within the deliverable folder.
+
+1. Adjust the DIP switches on the development board to USB flashing mode.
+
+.. You can refer to the :ref:`开发板启动模式设置 <section-8>` section in :doc:`快速部署指南 <../../j6_dvb_user/j6_dvb_user_quick_start>`.
+
+2. After restarting the board, verify whether the DFU tool detects it:
+
+	.. image::  ./media_en/dfu_list.png
+
+	In the red area of the above figure, `name="Device Fireware Upgreade"` indicates correct detection.
+
+3. Download the HSM image:
+
+	.. code:: bash
+
+		dfu-util -d,3652:6610  -a 0 -D cmd_load_hsmfw
+		timeout /T 2
+		dfu-util -d,3652:6610  -a 0 -D hsmfw_se.pkg
+		timeout /T 2
+		dfu-util -d,3652:6610  -a 0 -D cmd_exit_hsmfw
+		timeout /T 3
+
+4. Download the SBL image:
+
+	.. code:: bash
+
+		dfu-util -d,3652:6615  -a 0 -D fpt.img -R
+		timeout /T 3
+		dfu-util -d,3652:6615  -a 0 -D keyimage.img -R
+		timeout /T 3
+		dfu-util -d,3652:6615  -a 0 -D SBL.img -R
+		timeout /T 3
+		dfu-util -d,3652:6615  -a 0 -D hsmrca.pkg -R
+		timeout /T 3
+
+5. Flash the MCU image:
+
+	.. code:: bash
+
+		# In Secure mode, the downloaded file is an .img file.
+		# Note that you need to place the J6_MCU_DEBUG.img in the same directory as flash_secure.py.
+		# Flash J6_MCU_DEBUG.img to the corresponding MCU image position in the flash.
+		python flash_secure.py
+
+6.  After that, switch the dip switch back to flash boot mode, restart the system, and the new MCU image will be loaded and started.
+
+Blank Chip Download or Bricked Device Recovery in Secure Mode
+------------------------------------------------------------------------------------------------------------
+
+1. Adjust the DIP switches on the development board to USB flashing mode.
+
+.. You can refer to the :ref:`开发板启动模式设置 <section-8>` section in :doc:`快速部署指南 <../../j6_dvb_user/j6_dvb_user_quick_start>`.
+
+2. After restarting the board, verify whether the DFU tool detects it:
+
+	.. image::  ./media_en/dfu_list.png
+
+	In the red area of the above figure, `name="Device Fireware Upgreade"` indicates correct detection.
+
+3. At this point, we load the HSM image, MCU image, Acore uboot, and other images via USB:
+
+	.. code:: bash
+
+		# Load and run the HSM image.
+		dfu-util -d,3652:6610  -a 0 -D cmd_load_hsmfw
+		timeout /T 2
+		dfu-util -d,3652:6610  -a 0 -D hsmfw_se.pkg
+		timeout /T 2
+		dfu-util -d,3652:6610  -a 0 -D cmd_exit_hsmfw
+		timeout /T 3
+
+		# Load and run the SLB image.
+		dfu-util -d,3652:6615  -a 0 -D fpt.img -R
+		timeout /T 3
+		dfu-util -d,3652:6615  -a 0 -D keyimage.img -R
+		timeout /T 3
+		dfu-util -d,3652:6615  -a 0 -D SBL.img -R
+		timeout /T 3
+		dfu-util -d,3652:6615  -a 0 -D hsmrca.pkg -R
+		timeout /T 3
+
+		# Load and run the SPL image.
+		dfu-util -d,3652:6620  -a 0 -D spl.img -R
+		timeout /T 5
+
+		# Load the MCU image into SRAM and jump to execute the MCU image. Please rename the file to match the one you are using.
+		dfu-util -d,3652:6620  -a 0 -D [Your MCU image file (img)] -R
+		timeout /T 3
+
+		# Download the uboot and other images required to boot Acore.
+		dfu-util -d,3652:6625  -a 0 -D acore_cfg.img
+		timeout /T 5
+		dfu-util -d,3652:6625  -a 1 -D bl31.img
+		timeout /T 5
+		dfu-util -d,3652:6625  -a 2 -D optee.img
+		timeout /T 5
+		dfu-util -d,3652:6625  -a 3 -D uboot.img -R
+		timeout /T 3
+
+4. Once the above process is completed, you can see the uboot start from the Acore serial port. By pressing `CTRL+C` on the Acore serial port, you can enter the command line.
+
+5. Enter the following in the Acore serial port command line:
+
+	.. code:: bash
+
+		dcache off
+		fastboot 0
+
+6. At this point, Acore will enter fastboot mode. Then, locate the full image package from the release version (which includes both the MCU and Acore images), go to the img_packages directory, and run the `flash_all.sh` flashing script to automatically flash the complete flash image.
+
+
+7. After flashing is complete, power off, switch the dip switch back to the flash boot mode, and then power on to load the image from the flash and start normally.
+
+Flashing the MCU Image Independently with Fastboot in Secure Mode
+---------------------------------------------------------------------------------------------------------------------
+
+1. Adjust the DIP switches on the development board to USB flashing mode.
+
+.. You can refer to the :ref:`开发板启动模式设置 <section-8>` section in :doc:`快速部署指南 <../../j6_dvb_user/j6_dvb_user_quick_start>`.
+
+2. After restarting the board, verify whether the DFU tool detects it:
+
+	.. image::  ./media_en/dfu_list.png
+
+	In the red area of the above figure, `name="Device Fireware Upgreade"` indicates correct detection.
+
+3. At this point, we load the HSM image, MCU image, Acore uboot, and other images via USB:
+
+	.. code:: bash
+
+		# Load and run the HSM image.
+		dfu-util -d,3652:6610  -a 0 -D cmd_load_hsmfw
+		timeout /T 2
+		dfu-util -d,3652:6610  -a 0 -D hsmfw_se.pkg
+		timeout /T 2
+		dfu-util -d,3652:6610  -a 0 -D cmd_exit_hsmfw
+		timeout /T 3
+
+		# Load and run the SLB image.
+		dfu-util -d,3652:6615  -a 0 -D fpt.img -R
+		timeout /T 3
+		dfu-util -d,3652:6615  -a 0 -D keyimage.img -R
+		timeout /T 3
+		dfu-util -d,3652:6615  -a 0 -D SBL.img -R
+		timeout /T 3
+		dfu-util -d,3652:6615  -a 0 -D hsmrca.pkg -R
+		timeout /T 3
+
+		# Load and run the SPL image.
+		dfu-util -d,3652:6620  -a 0 -D spl.img -R
+		timeout /T 5
+
+		# Load the MCU image into SRAM and jump to execute the MCU image. Please rename the file to match the one you are using.
+		dfu-util -d,3652:6620  -a 0 -D [Your MCU image file (img)] -R
+		timeout /T 3
+
+		#  Download the uboot and other images required to boot Acore.
+		dfu-util -d,3652:6625  -a 0 -D acore_cfg.img
+		timeout /T 5
+		dfu-util -d,3652:6625  -a 1 -D bl31.img
+		timeout /T 5
+		dfu-util -d,3652:6625  -a 2 -D optee.img
+		timeout /T 5
+		dfu-util -d,3652:6625  -a 3 -D uboot.img -R
+		timeout /T 3
+
+4. Once the above process is completed, you can see the uboot start from the Acore serial port. By pressing `CTRL+C` on the Acore serial port, you can enter the command line.
+
+5. Enter the following in the Acore serial port command line:
+
+	.. code:: bash
+
+		dcache off
+		fastboot 0
+
+6. Execute the following command in the img_packages directory of the release image package:
+
+	.. code:: bash
+
+		fastboot oem interface:mtd
+		# Update the MCU Image in Partition A
+		fastboot flash MCU_a [Your MCU image file (img)]
+		# Update the MCU Image in Partition B
+		fastboot flash MCU_b [Your MCU image file (img)]
+
+7. After flashing is complete, power off, switch the dip switch back to the flash boot mode, and then power on to load the image from the flash and start normally.
+
+Flashing the SBL Image Independently with Fastboot in Secure Mode
+---------------------------------------------------------------------------------------------------------------
+
+1. Adjust the DIP switches on the development board to USB flashing mode.
+
+.. You can refer to the :ref:`开发板启动模式设置 <section-8>` section in :doc:`快速部署指南 <../../j6_dvb_user/j6_dvb_user_quick_start>`.
+
+2. After restarting the board, verify whether the DFU tool detects it:
+
+	.. image::  ./media_en/dfu_list.png
+
+	In the red area of the above figure, `name="Device Fireware Upgreade"` indicates correct detection.
+
+3. At this point, we load the HSM image, MCU image, Acore uboot, and other images via USB:
+
+	.. code:: bash
+
+		# Load and run the HSM image.
+		dfu-util -d,3652:6610  -a 0 -D cmd_load_hsmfw
+		timeout /T 2
+		dfu-util -d,3652:6610  -a 0 -D hsmfw_se.pkg
+		timeout /T 2
+		dfu-util -d,3652:6610  -a 0 -D cmd_exit_hsmfw
+		timeout /T 3
+
+		# Load and run the SLB image.
+		dfu-util -d,3652:6615  -a 0 -D fpt.img -R
+		timeout /T 3
+		dfu-util -d,3652:6615  -a 0 -D keyimage.img -R
+		timeout /T 3
+		dfu-util -d,3652:6615  -a 0 -D SBL.img -R
+		timeout /T 3
+		dfu-util -d,3652:6615  -a 0 -D hsmrca.pkg -R
+		timeout /T 3
+
+		# Load and run the SPL image.
+		dfu-util -d,3652:6620  -a 0 -D spl.img -R
+		timeout /T 5
+
+		# Load the MCU image into SRAM and jump to execute the MCU image. Please rename the file to match the one you are using.
+		dfu-util -d,3652:6620  -a 0 -D [Your MCU image file (img)] -R
+		timeout /T 3
+
+		# Download the uboot and other images required to boot Acore.
+		dfu-util -d,3652:6625  -a 0 -D acore_cfg.img
+		timeout /T 5
+		dfu-util -d,3652:6625  -a 1 -D bl31.img
+		timeout /T 5
+		dfu-util -d,3652:6625  -a 2 -D optee.img
+		timeout /T 5
+		dfu-util -d,3652:6625  -a 3 -D uboot.img -R
+		timeout /T 3
+
+4. Once the above process is completed, you can see the uboot start from the Acore serial port. By pressing `CTRL+C` on the Acore serial port, you can enter the command line.
+
+5. Enter the following in the Acore serial port command line:
+
+	.. code:: bash
+
+		dcache off
+		fastboot 0
+
+6. Execute the following command in the img_packages directory of the release image package:
+
+	.. code:: bash
+
+		fastboot oem interface:mtd
+		# Flash SBL.img in Secure Mode
+		fastboot flash SBL SBL.img
+
+7. After flashing is complete, power off, switch the dip switch back to the flash boot mode, and then power on to load the image from the flash and start normally.
+
+Flashing the MCU Image Using the dd Command
+---------------------------------------------------------------------------
+
+Please refer to: :ref:`Using the dd Command for Flashing <section-dd>`.

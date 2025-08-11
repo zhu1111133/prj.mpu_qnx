@@ -5,7 +5,7 @@
 obj-$(CONFIG_HOBOT_VCON) += hobot_vin_vcon.o
 
 hobot_vin_vcon-objs += hobot_vin_vcon_dev.o
-hobot_vin_vcon-objs += hobot_vin_vcon_ops.o hobot_vin_vcon_dev_linux.o hobot_vin_vcon_dev_os.o
+hobot_vin_vcon-objs += hobot_vin_vcon_ops.o
 
 ifeq ($(OUTPUT_BUILD_DIR),)
 #J5

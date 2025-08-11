@@ -14,7 +14,9 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#ifdef __QNX__
 #include <sys/neutrino.h>
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -22,6 +24,7 @@ extern "C" {
 
 #define MAX_GRAPHIC_BUF_COMP 3		/**< max graphic buffer number.*/
 
+#ifdef __QNX__
 #define DEFAULT_ION_ALIGNMENT       0x10	/**< ion default aligment.*/
 #define ION_ALIGNMENT_0X20          0x20	/**< ion aligment.*/
 #define ION_ALIGNMENT_0X40          0x40	/**< ion aligment.*/
@@ -61,7 +64,7 @@ typedef enum ion_mem_type {
 	ION_MEM_TYPE_YNR,				/**< ynr ion memory type.*/
 	ION_MEM_TYPE_OTHER,				/**< other ion memory type.*/
 }ion_mem_type;
-
+#endif
 
 /**
  * @enum mem_pixel_format_t
@@ -110,6 +113,22 @@ typedef enum mem_pixel_format_t {
 	MEM_PIX_FMT_RAW16,		/**< raw16 format*/
 	MEM_PIX_FMT_RAW20,		/**< raw20 format*/
 	MEM_PIX_FMT_RAW24,		/**< raw24 format*/
+	MEM_PIX_FMT_YUV420P_10_8_8,	/**< planar YUV 4:2:0, 10bit 8bit 8bit */
+	MEM_PIX_FMT_YUV420P_12_8_8,	/**< planar YUV 4:2:0, 12bit 8bit 8bit */
+	MEM_PIX_FMT_NV12_10_8_8,	/**< planar YUV 4:2:0, 10bit 8bit 8bit, 1 plane for Y and
+							 * 1 plane for the UV components, which are
+							 * interleaved (first byte U and the following
+							 * byte V). */
+	MEM_PIX_FMT_NV12_12_8_8,	/**< planar YUV 4:2:0, 12bit 8bit 8bit, 1 plane for Y and
+							 * 1 plane for the UV components, which are
+							 * interleaved (first byte U and the following
+							 * byte V). */
+	MEM_PIX_FMT_NV16_10_8_8, /**< 10bit 8bit 8bit interleaved chroma (first byte U and the following byte V)
+							 * YUV 4:2:2, 16bpp, (1 Cr & Cb sample per 2x1 Y samples)
+							 */
+	MEM_PIX_FMT_NV16_12_8_8, /**< 12bit 8bit 8bit interleaved chroma (first byte U and the following byte V)
+							 * YUV 4:2:2, 16bpp, (1 Cr & Cb sample per 2x1 Y samples)
+							 */
 	MEM_PIX_FMT_TOTAL,		/**< the number of pix format*/
 } mem_pixel_format_t;
 
@@ -151,7 +170,11 @@ typedef enum mem_usage_t {
 	HB_MEM_USAGE_MEM_POOL				 = 0x10000000LL,	/**< It only indicates the buffer is a memory pool. Don't use this flag */
 	HB_MEM_USAGE_MEM_SHARE_POOL			 = 0x20000000LL,	/* It only indicates the buffer is a share pool. Don't use this flag
 															 * to allocate buffer. It's useless.*/
+#ifdef __QNX__
 	HB_MEM_USAGE_STRICT_RW_PERMISSION	 = 0x40000000LL,	/* Only lower permission can input when import buffer with this flags*/
+#else
+	HB_MEM_USAGE_SG						 = 0x40000000LL,	/**< mask for scatter list memory alloc (sram heap only)*/
+#endif
 	HB_MEM_USAGE_TRIVIAL_MASK            = 0xFF000000LL,	/**< mask for the trivial flag.*/
 
 	HB_MEM_USAGE_PRIV_HEAP_DMA           = 0x000000000LL,	/**< buffer will be allocated from CMA heap in linux system */
@@ -164,13 +187,14 @@ typedef enum mem_usage_t {
 	HB_MEM_USAGE_PRIV_HEAP_INLINE_ECC    = 0x1000000000LL,	/**< buffer will be allocated from inline ecc heap.*/
 	HB_MEM_USAGE_PRIV_MASK               = 0xFF00000000LL,	/**< mask for the private flag */
 
+#ifdef __QNX__
 	HB_MEM_USAGE_ALLOC_ALIGN_0x10        = 0x000000000000LL,   	/**< 16B alignment */
 	HB_MEM_USAGE_ALLOC_ALIGN_0x20        = 0x010000000000LL,   	/**< 32B alignment */
 	HB_MEM_USAGE_ALLOC_ALIGN_0x40        = 0x020000000000LL,   	/**< 64B alignment */
 	HB_MEM_USAGE_ALLOC_ALIGN_0x80        = 0x040000000000LL,   	/**< 128B alignment */
 	HB_MEM_USAGE_ALLOC_ALIGN_0x100       = 0x080000000000LL,   	/**< 256B alignment */
 	HB_MEM_USAGE_ALIGN_MASK              = 0xFF0000000000LL,	/**< mask for the alignment flag */
-	
+#endif
 } mem_usage_t;
 
 /**
@@ -310,6 +334,7 @@ typedef struct hb_mem_share_pool_t {
 	int32_t reserved;		/**< reserved*/
 } hb_mem_share_pool_t;
 
+#ifdef __QNX__
 /**
  * @NO{S21E04C02I}
  * @ASIL{B}
@@ -332,6 +357,30 @@ typedef struct hb_mem_share_pool_t {
  * @design
  */
 int32_t hb_mem_get_version(uint32_t *major, uint32_t *minor, uint32_t *patch_version);
+#else
+/**
+ * @NO{S21E04C02I}
+ * @ASIL{B}
+ * @brief Get the memory module version.
+ *
+ * @param[out] major: major version number
+ * @param[out] minor: minor version number
+ * @param[out] patch: patch version number
+ *
+ * @retval "0": succeed
+ * @retval "HB_MEM_ERR_INVALID_PARAMS": invalid parameter
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: XJ3/J5/J6
+ * @compatibility SW: 0.1.1
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+int32_t hb_mem_get_version(uint32_t *major, uint32_t *minor, uint32_t *patch);
+#endif
 
 /**
  * @NO{S21E04C02I}
@@ -371,7 +420,6 @@ int32_t hb_mem_module_open(void);
  * @design
  */
 int32_t hb_mem_module_close(void);
-int32_t hb_mem_get_ion_fd(void);
 
 /**
  * @NO{S21E04C02I}
@@ -2000,11 +2048,17 @@ int32_t hb_mem_inc_user_consume_cnt_with_vaddr(uint64_t virt_addr);
 */
 int32_t hb_mem_dec_user_consume_cnt_with_vaddr(uint64_t virt_addr);
 
+#ifdef __QNX__
+int32_t hb_mem_get_ion_fd(void);
 int32_t hb_mem_set_buf_rw_permission(int32_t fd, int64_t owner_flags, int64_t group_flags, int64_t other_flags);
 int32_t hb_mem_set_buf_gid(int32_t fd, gid_t hb_gid);
 
 int32_t hb_mem_check_in_heap_carveout(uint64_t phy_addr, uint64_t len, int32_t *ion_ret);
 int32_t hb_mem_import_dma_buf_with_shareid(int32_t share_id, hb_mem_common_buf_t * buf);
+#endif
+
+int32_t hb_mem_get_heap_size(uint64_t flag, uint64_t *size);
+
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */

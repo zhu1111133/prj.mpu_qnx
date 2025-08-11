@@ -53,7 +53,7 @@ int32_t camera_reg_i2c_read16(int32_t bus, int32_t reg_width, int32_t sensor_add
 	}
 	return val;
 }
-
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t camera_reg_i2c_read_block(int32_t bus, int32_t reg_width, int32_t device_addr,  uint32_t reg_addr, char *buffer, uint32_t size)
 {
 	int32_t ret = RET_OK;
@@ -360,7 +360,7 @@ int32_t camera_reg_i2c_write_array(uint32_t bus, uint32_t i2c_addr, int32_t reg_
 	}
 	return ret;
 }
-
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t camera_reg_i2c_read_retry(uint32_t bus, uint8_t i2c_addr, int32_t reg_width, uint16_t reg_addr)
 {
 	int32_t ret = RET_OK;
@@ -405,7 +405,7 @@ int32_t camera_reg_i2c_read_retry(uint32_t bus, uint8_t i2c_addr, int32_t reg_wi
 			al, bus, i2c_addr, al / 4, reg_addr);
 	return ret;
 }
-
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t camera_reg_i2c_read_block_retry(uint32_t bus, uint8_t i2c_addr, int32_t reg_width,
 			uint16_t reg_addr, unsigned char *value, uint32_t count)
 {

@@ -72,7 +72,7 @@ static int32_t hobot_j6i2c_parse_devicetree(hobot_j6i2c_t *dev)
 	dev->dev.of_node = dev_node;
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
     dev->dev.init_name = (char *)dev_node->full_name;
-	dev_node->dev = &dev->dev;
+	// dev_node->dev = &dev->dev;
 	return 0;
 }
 

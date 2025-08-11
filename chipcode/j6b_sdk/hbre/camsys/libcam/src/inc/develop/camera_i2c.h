@@ -38,12 +38,14 @@ extern "C" {
  */
 #ifdef CAM_CONFIG_I2C_BUS_DEV_PATH
 #define CAMERA_I2C_BUS_DEV_PATH		CAM_CONFIG_I2C_BUS_DEV_PATH
+#define CAMERA_I2C_BUS_LOCK_PATH	"/dev/i2c%d_lock"
 #else
 
 #if defined __linux__
 #define CAMERA_I2C_BUS_DEV_PATH		"/dev/i2c-%d"
 #elif defined __QNX__
 #define CAMERA_I2C_BUS_DEV_PATH		"/dev/i2c%d"
+#define CAMERA_I2C_BUS_LOCK_PATH	"/dev/i2c%d_lock"
 #endif
 
 #endif
@@ -53,14 +55,25 @@ extern "C" {
  * i2c buslock ioctl cmd
  */
 #ifdef CAM_CONFIG_I2C_BUSLOCK_EN
+#if defined __linux__
 #define HB_I2C_BUSLOCK 0x0800
+#elif defined __QNX__
+#define I2C_BUSLOCK_MAGIC			'L'
+#define I2C_BUSLOCK_LOCK		_IOW(I2C_BUSLOCK_MAGIC, 0x11, struct i2c_client_info)
+#define I2C_BUSLOCK_UNLOCK		_IOW(I2C_BUSLOCK_MAGIC, 0x12, struct i2c_client_info)
+#define I2C_BUSLOCK_GET			_IOWR(I2C_BUSLOCK_MAGIC, 0x13, struct i2c_client_info)
+struct i2c_client_info {
+	int pid;
+	int tid;
+};
 #endif
+#endif /*end CAM_CONFIG_I2C_BUSLOCK_EN*/
 
 /**
  * @def CAMERA_I2C_DEV_PATH_LENGTH
  * i2c bus device path buffer length
  */
-#define CAMERA_I2C_DEV_PATH_LENGTH	(12)
+#define CAMERA_I2C_DEV_PATH_LENGTH	(20)
 
 /**
  * @def CAMERA_I2C_TRY_LOCK_TIMEOUT_STEP
