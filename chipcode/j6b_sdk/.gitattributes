@@ -21,3 +21,4 @@ build_tools/Compiler/qnx800/target/qnx/aarch64le/usr/lib/graphics/j6e-debug/libm
 build_tools/Compiler/qnx800/target/qnx/aarch64le/usr/lib/graphics/j6e-debug/libmali-gles_g.so.sym filter=lfs diff=lfs merge=lfs -text
 build_tools/Compiler/qnx800/target/qnx/aarch64le/usr/lib/graphics/j6e-debug/libmali-cl_g.so filter=lfs diff=lfs merge=lfs -text
 build_tools/Compiler/qnx800/target/qnx/aarch64le/usr/lib/graphics/j6e/libmali-cl.so.sym filter=lfs diff=lfs merge=lfs -text
+test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/lib/libhbtl.so filter=lfs diff=lfs merge=lfs -text
