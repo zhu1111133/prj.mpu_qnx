@@ -72,3 +72,4 @@ chipcode/j6e_sdk_qnx/hbre/otaupdate/src/ota_process/aarch64/le/ota_process
 chipcode/j6e_sdk_qnx/hbre/otaupdate/src/ota_tool/aarch64/le/ota_tool
 chipcode/j6e_sdk_qnx/hbre/secure_storage/src/fsencrypt_key/aarch64/le/fsencrypt_key
 chipcode/j6e_sdk_qnx/hbre/secure_storage/src/service/aarch64/le/hb_st_server
+chipcode/j6e_sdk_qnx/out

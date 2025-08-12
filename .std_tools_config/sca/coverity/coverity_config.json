@@ -5,7 +5,7 @@
     "--enable-callgraph-metrics",
     "--aggressiveness-level high"
      ],
-  "CODEOWNERS_FILE": "CODEOWNERS",
+  "CODEOWNERS_FILE": "CODEOWNERS.txt",
   "COVERITY_CLEANUP_ON_CREATE": "true",
   "ONLY_LAST_TEAM" : true,
   "COVERITY_EXPORT_FORMATS": "all",
