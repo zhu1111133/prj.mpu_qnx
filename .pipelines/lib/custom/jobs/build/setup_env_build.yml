@@ -5,6 +5,11 @@
 # authorization is prohibited. Offenders will be held liable for the
 # payment of damages. All rights reserved in the event of the grant of
 # a patent, utility model or design.
+parameters:
+- name: USE_ONPREM_AGENT
+  type: boolean
+  default: false
+
 steps:
 
   - script: |
@@ -14,6 +19,11 @@ steps:
       touch ~/.flexlmrc
       echo "QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-xc-cloud.bosch.tech" > ~/.flexlmrc
     displayName: 'Download QNX license'
+
+  - ${{ if eq(parameters.USE_ONPREM_AGENT, true) }}:
+    - script: |
+        echo "QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-cap.de.bosch.com" > ~/.flexlmrc
+      displayName: 'Setup QNX license server for onpremise machine'
 
   - bash: |
       set -exo pipefail

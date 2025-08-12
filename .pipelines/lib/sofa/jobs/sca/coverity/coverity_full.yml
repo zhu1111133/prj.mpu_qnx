@@ -36,6 +36,7 @@ steps:
   - template: ${{ parameters.VARIANT.coverity.setup_env }}
     parameters:
       VARIANT: ${{ parameters.VARIANT }}
+      USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
 
 - ${{ if eq(parameters.USE_BUILD_ARTIFACTS, 'true') }}:
   - template: ../../utils/download_and_prepare_build_artifacts.yml

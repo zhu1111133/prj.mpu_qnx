@@ -7,9 +7,16 @@
 parameters:
 - name: VARIANT
   type: object
+- name: USE_ONPREM_AGENT
+  type: boolean
+  default: false
 
 steps:
   - template: ../../build/setup_env_build.yml
+    parameters:
+    VARIANT: ${{ parameters.VARIANT }}
+    USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+
   - template: ../../utils/change_container_user.yml
   - bash: |
       set -eo pipefail
