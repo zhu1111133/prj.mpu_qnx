@@ -10,19 +10,24 @@
 # of a patent, utility model or design.
 # ==============================================================================
 
-from conans import tools
 from conan import ConanFile
+from conan.tools.files import copy
 import os
 
-class J6ESDKConanfile(ConanFile):
-    name = "J6ESDK"
-    version = "4.3.0"
+class J6BSDKConanfile(ConanFile):
+    name = "j6bsdk"
+    version = "0.1.0"
+    user = "horizon"
+    channel = "release"
     settings = "os", "compiler", "arch", "build_type"
 
     def package(self):
-        sdk_root_path = "../../chipcode/j6e_sdk_qnx/"
+        sdk_root_path = "../../chipcode/j6b_sdk/"
 
-        self.copy("*.h", dst="install/usr/include", src=os.path.join(sdk_root_path, "install/usr/include/"), excludes="stl_service.h")
+        copy(self, "*.h", 
+             dst=os.path.join(self.package_folder, "install/usr/include"), 
+             src=os.path.join(sdk_root_path, "install/usr/include"), 
+             excludes=("stl_service.h",))
         # Only debug build available. Exclude libs for other build_types
         libs_path = os.path.join(sdk_root_path, "out/debug-qnx-64/")
         # if (self.settings.build_type == "Debug"):
@@ -31,15 +36,25 @@ class J6ESDKConanfile(ConanFile):
         #     libs_path = os.path.join(sdk_root_path, "out/release-qnx-64/")
         # else:
         #     raise Exception("Unsupported build_type: {}".format(self.settings.build_type))
-        self.copy("*.so*", dst="target/deploy/rootfs/lib", src=os.path.join(libs_path, "target/deploy/rootfs/lib/"))
-        self.copy("*.so*", dst="basesystem/lib", src=os.path.join(libs_path, "target/deploy/basesystem/lib/"))
-        self.copy("conanfile_sdk.py", dst="conan", src=".")
-        self.copy("make_sdk_package.sh", dst="conan", src=".")
-        self.copy("*", dst="conan/conan_profiles", src="conan_profiles")
-
+        copy(self, "*.so*", 
+             dst=os.path.join(self.package_folder, "target/deploy/rootfs/lib"), 
+             src=os.path.join(libs_path, "target/deploy/rootfs/lib"))
+        copy(self, "*.so*", 
+             dst=os.path.join(self.package_folder, "basesystem/lib"), 
+             src=os.path.join(libs_path, "target/deploy/basesystem/lib"))
+        copy(self, "conanfile_sdk.py", 
+             dst=os.path.join(self.package_folder, "conan"), 
+             src=os.getcwd())
+        copy(self, "make_sdk_package.sh", 
+             dst=os.path.join(self.package_folder, "conan"), 
+             src=os.getcwd())
+        copy(self, "*", 
+             dst=os.path.join(self.package_folder, "conan/conan_profiles"), 
+             src=os.path.join(os.getcwd(), "conan_profiles"))
+             
     def package_info(self):
-        self.cpp_info.names["cmake_find_package"] = "j6e_sdk"
-        self.cpp_info.set_property("cmake_target_name", "j6e_sdk::j6e_sdk")
+        self.cpp_info.names["cmake_find_package"] = "j6b_sdk"
+        self.cpp_info.set_property("cmake_target_name", "j6b_sdk::j6b_sdk")
 
         self.cpp_info.includedirs = [
             "install/usr/include",

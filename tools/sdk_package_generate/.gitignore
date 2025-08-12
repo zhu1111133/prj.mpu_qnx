@@ -1,6 +1,6 @@
-package_sdk_debug/
-package_sdk_release/
-conan.lock
-conanbuildinfo.txt
-conaninfo.txt
-graph_info.json
+conanbuild.sh
+conanbuildenv-release-armv8.sh
+conanrun.sh
+conanrunenv-release-armv8.sh
+deactivate_conanbuild.sh
+deactivate_conanrun.sh
