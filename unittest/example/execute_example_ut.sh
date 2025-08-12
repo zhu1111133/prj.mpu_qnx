@@ -1,17 +1,20 @@
 #!/bin/bash
 
 # Project directory
-PRJ_DIR="$(dirname "$(realpath "$0")")"
+PRJ_DIR=$(git rev-parse --show-toplevel)
+
+variants=("variant_a" "variant_b")
+profiles=("ut_gcc_variant_a_Release" "ut_gcc_variant_b_Release")
 
 # Cleanup build folder
-if [ -d "$PRJ_DIR/build" ]; then
-  rm -rf $PRJ_DIR/build
-fi
-
-profiles=("ut_gcc_variant_a_Release", "ut_gcc_variant_b_Release")
+for variant in "${variants[@]}"; do
+  if [ -d "$PRJ_DIR/build/$variant" ]; then
+    rm -rf $PRJ_DIR/build/$variant  $PRJ_DIR/build/conan_install  $PRJ_DIR/build/test_output/
+  fi
+done
 
 for profile in "${profiles[@]}"; do
-    conan install $PRJ_DIR -if $PRJ_DIR/build -b missing -pr $PRJ_DIR/tools/conan/profiles/$profile -c tools.cmake.cmaketoolchain:user_toolchain="['$PRJ_DIR/unittest/example/gcc-linux-x86_64-toolchain-example.cmake']"
+    conan install $PRJ_DIR -if $PRJ_DIR/build/conan_install -b missing -pr $PRJ_DIR/tools/conan/profiles/$profile -c tools.cmake.cmaketoolchain:user_toolchain="['$PRJ_DIR/unittest/example/gcc-linux-x86_64-toolchain-example.cmake']"
 done
 
 status=$?
