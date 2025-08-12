@@ -29,4 +29,5 @@ steps:
     inputs:
       archiveFilePatterns: '$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter.zip'
       destinationFolder: '$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build'
+      cleanDestinationFolder: false
     displayName: Extract build artifacts of boschadpter
