@@ -52,12 +52,12 @@ platform_build()
     pushd $PF_SDK_ROOT > /dev/null
 
     if [ "$action" = "print" ]; then
-        bd print_mod all
+        build.sh print_mod all
 		ret=$?
     elif [ "$action" = "clean" ]; then
         if [ "$modulename" = "all" ]; then
-            bd cleanall
-            bd clean_out
+            build.sh cleanall
+            build.sh clean_out
             ret=$?
             if [ $ret -eq 0 ]; then
                 #bd clean_ccache
@@ -65,7 +65,7 @@ platform_build()
                 ret=$?
             fi
         else
-            bd clean $modulename
+            build.sh clean $modulename
             ret=$?
         fi
     elif [ "$action" = "build" ]; then
@@ -81,7 +81,7 @@ platform_build()
                 ret=$?
 
                 echo "Build recovery image"
-                bd img recovery
+                build.sh img recovery
                 ret=$?
 
                 if [ $ret -eq 0 ]; then

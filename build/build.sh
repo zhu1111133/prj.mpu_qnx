@@ -113,7 +113,9 @@ else
     echo "Build is completed successfully."
 fi
 
-post_build || { echo "ERROR: Failed to run post_build"; exit 1; }
+if [ "${CLEAN}" != "true" ]; then
+    post_build || { echo "ERROR: Failed to run post_build"; exit 1; }
+fi
 
 
 
