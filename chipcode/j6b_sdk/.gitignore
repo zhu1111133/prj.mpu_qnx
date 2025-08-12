@@ -114,6 +114,7 @@ test/samples/platform_samples/source/S83_Sample/S83E04_Module/pym_sample/aarch64
 test/samples/platform_samples/source/S83_Sample/S83E04_Module/secure_storage_sample/persistence_sample_src/aarch64/le/hb_st_client_sample
 test/samples/platform_samples/source/S83_Sample/S83E04_Module/secure_storage_sample/secure_storage_api_sample/aarch64/le/hb_st_api_sample
 test/samples/platform_samples/source/S83_Sample/S83E04_Module/vdsp_sample/aarch64/le/vdsp_sample
+test/samples/platform_samples/source/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample
 test/samples/platform_samples/source/S83_Sample/S83E04_Module/vio_scenario_sample/aarch64/le/vio_scenario_sample
 test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/aarch64/le/vio_full_link_sample
 test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_typical_sample/aarch64/le/vio_typical_sample
