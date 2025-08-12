@@ -5,4 +5,6 @@ target_link_libraries(component_b PRIVATE
     GTest::gtest
     GTest::gtest_main)
 
+set(test_component component_b)
+
 include(${SCRIPTS_ROOT_DIR}/gTest/google_test.cmake)

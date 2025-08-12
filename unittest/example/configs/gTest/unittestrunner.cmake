@@ -40,7 +40,7 @@ execute_process(
             # The output name of the cantata coverage file can be set via the
             # environment variable CPPCGFLAGS=export:name:<filename>.cov, see
             # https://inside-docupedia.bosch.com/confluence/x/0nuHOg
-            ${CMAKE_COMMAND} -E env ${executable} --gtest_output=xml:${gtestXmlDir}
+            ${CMAKE_COMMAND} -E env ${executable} --gtest_output=xml:${gtestXmlDir} --gtest_color=yes
         RESULT_VARIABLE
             exit_code
 
