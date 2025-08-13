@@ -65,7 +65,7 @@ stages:
     jobs:
       - job: sync_mcu
         displayName: 'Update develop branch with new MCU bins'
-        pool: "${{variables.small_pool}}"
+        pool: "${{variables.default_pool}}"
         steps:
           - checkout: self
             lfs: true
