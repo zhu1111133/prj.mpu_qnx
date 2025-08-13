@@ -79,7 +79,17 @@ services:
             - ${HOME}/.mpc4/pre-commit-cache:${HOME}/.cache/pre-commit
             - ${HOME}/.qnx:${HOME}/.qnx
             - ${HOME}/.flexlmrc:${HOME}/.flexlmrc
+            # netrc
             - ${HOME}/.netrc:${HOME}/.netrc
+            # ccache
+            - ${CCACHE_DIR:-/home/${USER}/.ccache}:${CCACHE_DIR:-/home/${USER}/.ccache}
+            # conan
+            - ${CONAN_USER_HOME:-/home/${USER}}/.conan:${CONAN_USER_HOME:-/home/${USER}/}.conan
+            - ${CONAN_HOME:-/home/${USER}/.conan2}:${CONAN_HOME:-/home/${USER}/.conan2}
+            - ${CONAN_USER_HOME:-/home/${USER}}/.conan_debugging:${CONAN_USER_HOME:-/home/${USER}/}.conan_debugging
+            # Bash
+            - ${HOME}/.bashrc:${HOME}/.bashrc
+            - ${HOME}/.bashrc_aliases:${HOME}/.bashrc_aliases
             - ${HOME}/.gitconfig:${HOME}/.gitconfig
             - ${HOME}/.gitconfig.d:${HOME}/.gitconfig.d
             - ${HOME}/coverity-auth-key.txt:${HOME}/coverity-auth-key.txt

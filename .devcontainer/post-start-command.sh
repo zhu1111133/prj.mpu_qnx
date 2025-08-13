@@ -21,6 +21,14 @@ if [ ! -d ~/.local/ ]; then
     mkdir ~/.local/
 fi
 rm -rf ~/.local/build-python3-env
-ln -sf /build-python3-env ~/.local/
+ln -sf /root/.local/build-python3-env ~/.local/
+
+source /root/.local/build-python3-env/bin/activate
+
+if [ "$CONAN_HOME" = "~/.conan2" ]; then
+    CONAN_HOME=${HOME}/.conan2 ${SCRIPTDIR}/setup_conan.sh
+else
+    ${SCRIPTDIR}/setup_conan.sh
+fi
 
 
