@@ -18,7 +18,9 @@ popd > /dev/null
 conan_version=$(conan --version | awk '{print $3}')
 conan_major_version=$(echo "$conan_version" | cut -d'.' -f1)
 
-if [ "$conan_major_version" -eq 2 ]; then
+if [ "$conan_major_version" -eq 1 ]; then
+    echo "[INFO] Detected conan version 1 ($conan_version)"
+elif [ "$conan_major_version" -eq 2 ]; then
     echo "[INFO] Detected conan version 2 ($conan_version)"
 else
     echo "[ERROR] Unsupported major version: $conan_major_version"
@@ -39,7 +41,11 @@ CONAN_CONF_VERSION=$(cat "${CONAN_CONF_FILE}")
 CONAN_CONF_INSTALL_ARGS="-b ${CONAN_CONF_VERSION}"
 
 
-CURRENT_VERSION_FILE="${CONAN_HOME}/mpc4_config_version.txt"
+if [ "$conan_major_version" -eq 1 ]; then
+    CURRENT_VERSION_FILE="${HOME}/.conan/mpc4_config_version.txt"
+elif [ "$conan_major_version" -eq 2 ]; then
+    CURRENT_VERSION_FILE="${HOME}/.conan2/mpc4_config_version.txt"
+fi
 
 if [[ -e "${CURRENT_VERSION_FILE}" ]]; then
     CURRENT_VERSION=$(cat ${CURRENT_VERSION_FILE})

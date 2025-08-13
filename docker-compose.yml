@@ -45,51 +45,44 @@ services:
         network_mode: host  # this parameter is used during run
         # Privileged mode and security options
         privileged: true
-        # security_opt:
-        # - apparmor:unconfined
+        security_opt:
+        - apparmor:unconfined
 
-        # # Capabilities
-        # cap_add:
-        # - SYS_ADMIN
-        # - MKNOD
-        # - SYS_PTRACE
+        # Capabilities
+        cap_add:
+        - SYS_ADMIN
+        - MKNOD
+        - SYS_PTRACE
 
-        # # Device access
-        # devices:
-        # - /dev/loop0:/dev/loop0
-        # - /dev/loop1:/dev/loop1
-        # - /dev/loop2:/dev/loop2
-        # - /dev/loop3:/dev/loop3
-        # - /dev/loop4:/dev/loop4
-        # - /dev/loop5:/dev/loop5
-        # - /dev/loop6:/dev/loop6
-        # - /dev/loop7:/dev/loop7
+        # Device access
+        devices:
+        - /dev/loop0:/dev/loop0
+        - /dev/loop1:/dev/loop1
+        - /dev/loop2:/dev/loop2
+        - /dev/loop3:/dev/loop3
+        - /dev/loop4:/dev/loop4
+        - /dev/loop5:/dev/loop5
+        - /dev/loop6:/dev/loop6
+        - /dev/loop7:/dev/loop7
 
-        # # Device cgroup rules
-        # device_cgroup_rules:
-        # - 'b 7:* rmw'
-        # - 'b 259:* rmw'
+        # Device cgroup rules
+        device_cgroup_rules:
+        - 'b 7:* rmw'
+        - 'b 259:* rmw'
 
         volumes:
         # IMPORTANT: Please make sure to add local volumes to be created in
         # .devcontainer/initialize-command.sh. This needs to be run before docker is started.
         # Otherwise docker will create missing folders/files as root user
             - ${HOME}/.vscode-server:${HOME}/.vscode-server
+            - ${HOME}/.mpc4/commandhistory.d/${REPO_NAME}:${HOME}/commandhistory
+            - ${HOME}/.mpc4/pre-commit-cache:${HOME}/.cache/pre-commit
             - ${HOME}/.qnx:${HOME}/.qnx
             - ${HOME}/.flexlmrc:${HOME}/.flexlmrc
-            # netrc
             - ${HOME}/.netrc:${HOME}/.netrc
-            # ccache
-            - ${CCACHE_DIR:-/home/${USER}/.ccache}:${CCACHE_DIR:-/home/${USER}/.ccache}
-            # conan
-            - ${CONAN_USER_HOME:-/home/${USER}}/.conan:${CONAN_USER_HOME:-/home/${USER}/}.conan
-            - ${CONAN_HOME:-/home/${USER}/.conan2}:${CONAN_HOME:-/home/${USER}/.conan2}
-            - ${CONAN_USER_HOME:-/home/${USER}}/.conan_debugging:${CONAN_USER_HOME:-/home/${USER}/}.conan_debugging
-            # Bash
-            - ${HOME}/.bashrc:${HOME}/.bashrc
-            - ${HOME}/.bashrc_aliases:${HOME}/.bashrc_aliases
             - ${HOME}/.gitconfig:${HOME}/.gitconfig
             - ${HOME}/.gitconfig.d:${HOME}/.gitconfig.d
+            - ${HOME}/coverity-auth-key.txt:${HOME}/coverity-auth-key.txt
             # Mount the local git repos to the container by setting the environment variable DEV_ENV_REPOS_MOUNT
             - /run/pcscd/pcscd.comm:/run/pcscd/pcscd.comm
             # mount volumes under /mnt this clarify that the files don't exist in the container

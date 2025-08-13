@@ -1,0 +1,91 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+#=================================================================================
+# Copyright (c) 2025 Robert Bosch GmbH and its subsidiaries.
+# This program and the accompanying materials are made available under
+# the terms of the Bosch Internal Open Source License v4
+# which accompanies this distribution, and is available at
+# http://bios.intranet.bosch.com/bioslv4.txt
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+parameters:
+- name: VARIANTS
+  type: object
+
+steps:
+
+  - bash: |
+      set -exo pipefail
+      echo "Install utac_tool for Splunk reports formatting..."
+      pip install -i https://$(technical-user-name-artifactory-02):$(technical-user-token-bdc-artifactory)@artifactory.boschdevcloud.com/artifactory/api/pypi/tcc-pypi-local/simple/ swq-utac-tools
+    displayName: Install utac_tool for Splunk unittest and coverage reports formatting
+
+  # - ${{ each variant in parameters.VARIANTS }}:
+  #   - ${{ each artifact in variant.coverage.coverage_variants }}:
+  #     - task: DownloadPipelineArtifact@2
+  #       inputs:
+  #         buildType: 'current'
+  #         artifactName: coverage_${{ artifact }}
+  #         targetPath: '$(Build.Repository.LocalPath)/build/${{ artifact }}'
+  #       displayName: "Download coverage ${{ artifact }} artifact from Azure Pipeline"
+
+  - task: DownloadPipelineArtifact@2
+    inputs:
+      buildType: 'current'
+      artifactName: unittest_ut_gcc_ppj_fvg4_Release_app
+      targetPath: '$(Build.Repository.LocalPath)/build/unittest_ut_gcc_ppj_fvg4_Release_app'
+    displayName: "Download unittest unittest_ut_gcc_ppj_fvg4_Release_app artifact from Azure Pipeline"
+
+  - task: DownloadPipelineArtifact@2
+    inputs:
+      buildType: 'current'
+      artifactName: unittest_ut_ghsarm_ppj_fvg4_Release_app
+      targetPath: '$(Build.Repository.LocalPath)/build/unittest_ut_ghsarm_ppj_fvg4_Release_app'
+    displayName: "Download unittest unittest_ut_ghsarm_ppj_fvg4_Release_app artifact from Azure Pipeline"
+
+  - task: DownloadPipelineArtifact@2
+    inputs:
+      buildType: 'current'
+      artifactName: coverage_summary_reports
+      targetPath: '$(Build.Repository.LocalPath)/build/coco_summary'
+    displayName: "Download coverage summary artifact from Azure Pipeline"
+
+  - bash: |
+      echo "Generating Splunk compliance report..."
+      $(Build.Repository.LocalPath)/built-in_quality/utac-tool/utac_script.sh
+    displayName: Generate Splunk compliance reports
+
+  - task: CopyFiles@2
+    displayName: Copy splunk artifacts
+    inputs:
+      SourceFolder: $(Build.Repository.LocalPath)/build/splunk_reports
+      Contents: |
+        unittest/**
+        coverage/**
+      TargetFolder: $(Build.ArtifactStagingDirectory)/splunk_reports
+      preserveTimestamp: true
+
+  - template: ../../../sofa/jobs/utils/publish_artifacts.yml
+    parameters:
+      artifact_name: splunk_reports
+      path: $(Build.ArtifactStagingDirectory)/splunk_reports
+      publish_on_fail: true

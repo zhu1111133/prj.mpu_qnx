@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 
 """
-   Copyright (C) 2025 Robert Bosch GmbH.
-   The reproduction, distribution and utilization of this file as well
-   as the communication of its contents to others without express
-   authorization is prohibited. Offenders will be held liable for the
-   payment of damages. All rights reserved in the event of the grant of
-   a patent, utility model or design.
+   Copyright (C) 2024 Robert Bosch GmbH.
+   The reproduction, distribution and utilization of this file
+   as well as the communication of its contents to others without
+   express authorization is prohibited. Offenders will be held
+   liable for the payment of damages. All rights reserved in the
+   event of the grant of a patent, utility model or design.
 """
 
 # Script to automatically setup all needed conan remotes
@@ -54,7 +54,11 @@ for remote in remotes:
         sys.exit(1)
 
     # Login to the Conan remote using the extracted credentials
-    conan_options = ["conan", "remote", "login", "-p", password, remote_name, username]
+    conan_options = []
+    if conan_major_version < 2:
+        conan_options = ["conan", "user", "-p", password, "-r", remote_name, username]
+    else:
+        conan_options = ["conan", "remote", "login", "-p", password, remote_name, username]
 
     # Check if dry run mode is enabled
     if os.getenv("DRY_RUN", "0") == "1":

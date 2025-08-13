@@ -39,9 +39,4 @@
 		"augustocdias.tasks-shell-input",
 		"${containerEnv:HelixQAC_ROOT}/../../ide_plugins/vs_code/p4savscodeextension.vsix"
 	]
-	"containerEnv": {
-		"CONAN_USER_HOME": "${localEnv:CONAN_USER_HOME:~/}",
-		"CONAN_HOME": "${localEnv:CONAN_HOME:~/.conan2}",
-		"CCACHE_DIR": "${localEnv:CCACHE_DIR:~/}"
-	}
 }

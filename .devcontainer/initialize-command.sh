@@ -23,21 +23,16 @@ touch "$ENV_FILE_PATH"
 mkdir -p ~/.ssh
 mkdir -p ~/.gnupg
 mkdir -p ~/.vscode-server
+mkdir -p ~/.$REPO_PROJECT/ccache
 mkdir -p ~/.$REPO_PROJECT/commandhistory.d
 mkdir -p ~/.$REPO_PROJECT/pre-commit-cache
 
 mkdir -p ~/.$REPO_PROJECT/commandhistory.d/$REPO_NAME
-mkdir -p ${CONAN_HOME:-/home/${USER}/.conan2}
-mkdir -p ${CONAN_USER_HOME:-/home/${USER}/}.conan_debugging
 touch ~/.$REPO_PROJECT/zsh-history
 touch ~/.gitconfig
 touch ~/.netrc
-touch ~/.bashrc
-touch ~/.bashrc_aliases
 
 chmod 600 ~/.netrc
-chmod 600 ~/.bashrc
-chmod 600 ~/.bashrc_aliases
 
 ## Get the docker image version from containers.yml
 DOCKER_BASE_IMAGE=$(echo $(cat .pipelines/vars/containers.yml) | grep -oP '(?<=name: buildContainer value: ")[^"]+')

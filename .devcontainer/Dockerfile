@@ -50,13 +50,14 @@ RUN echo "#### current env variables ####" && \
     env && \
     whoami && \
     id && \
-    SNIPPET=". /usr/lib/git-core/git-sh-prompt && export GIT_PS1_SHOWDIRTYSTATE=1 \
+    SNIPPET="export GIT_PS1_SHOWDIRTYSTATE=1 \
     GIT_PS1_SHOWCOLORHINTS=1 \
     GIT_PS1_SHOWSTASHSTATE=1 \
     PROMPT_COMMAND='history -a;__git_ps1 \"\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\" \"\n\\\\\\$ \"' \
     HISTFILE=/home/${DockerUSER}/commandhistory/.bash_history" && \
     # Create cache folder as user (otherwise it will be created as root when mounting ~/.cache/ccache)
     mkdir -p /home/${DockerUSER}/.cache && \
+    mkdir -p /home/${DockerUSER}/.conan && \
     mkdir -p /home/${DockerUSER}/.conan_download_cache && \
     mkdir -p /home/${DockerUSER}/commandhistory && \
     touch /home/${DockerUSER}/commandhistory/.bash_history && \

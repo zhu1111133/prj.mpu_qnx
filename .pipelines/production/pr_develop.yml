@@ -1,10 +1,9 @@
-# Copyright (C) 2024 Robert Bosch GmbH.
-# The reproduction, distribution and utilization of this file
-# as well as the communication of its contents to others without
-# express authorization is prohibited. Offenders will be held
-# liable for the payment of damages. All rights reserved in the
-# event of the grant of a patent, utility model or design.
-
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
 #=================================================================================
 #  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
 #  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
@@ -28,7 +27,7 @@ pr:
     include:
     - develop
     - release/*
-  drafts: false
+  drafts: true
   paths:
     exclude:
     # Non-code changes
@@ -45,84 +44,9 @@ pr:
 name: PR-$(System.PullRequest.PullRequestNumber)-$(Date:yyyyMMdd)$(Rev:.r)
 appendCommitMessageToRunName: true
 
-### Parameter declaration ###
-# Parameter structure and description can be refer at https://github.boschdevcloud.com/RA6/op.repo_scaffold/blob/main/sw-repo-template/%7B%7Bcookiecutter.project_slug%7D%7D/.pipelines/production/pr_develop.yml
-
-parameters:
-  - name: SYSTEM_VARIANTS
-    displayName: Stage and quality configuration of System Variants
-    type: object
-    default:
-      - name: DUMMY_VARIANT_A_GCC_x86_64
-        build:
-          name: DUMMY_VARIANT_A_GCC_x86_64
-          config_preset: x86_64-linux-release
-          conan_profile: tools/conan/profiles/DUMMY_VARIANT_A_GCC_x86_64
-          conanfile_path: .
-          helix_c:
-            enabled: false
-          helix_cpp:
-            enabled: false
-          coverity:
-            enabled: false
-          compiler_warnings:
-            enabled: false
-            datastore: gcc_mpc4
-          unittests:
-            enabled: false
-          sw_int_tests:
-            hard_gate:
-              enabled: false
-            soft_gate:
-              enabled: false
-          doxygen:
-            enabled: false
-          check_building_packages: false
-        # flashimage:
-        #   sample_layouts: b2_base|b2_fbl
-        # csmash:
-        #   mt_gen_enabled: false
-        #   hwst_enabled: false
-        #   sensor_type: RadarFL
-        #   vpx: none
-        #   hwst_sample_label: CSMASH@placeholder
-
-      - name: DUMMY_VARIANT_B_GHS_ifx
-        build:
-          name: DUMMY_VARIANT_B_GHS_ifx
-          config_preset: armv7-r5f-vfpv3_d16-baremetal-release
-          conan_profile: tools/conan/profiles/DUMMY_VARIANT_B_GHS_ifx
-          conanfile_path: .
-          helix_c:
-            enabled: false
-          helix_cpp:
-            enabled: false
-          coverity:
-            enabled: false
-          compiler_warnings:
-            enabled: false
-            datastore: ghs_mpc4
-          unittests:
-            enabled: false
-          sw_int_tests:
-            hard_gate:
-              enabled: false
-            soft_gate:
-              enabled: false
-          doxygen:
-            enabled: false
-          check_building_packages: false
-          # flashimage:
-          #   sample_layouts: b2_base|b2_fbl
-          # csmash:
-          #   mt_gen_enabled: false
-          #   hwst_enabled: false
-          #   sensor_type: RadarFL
-          #   vpx: none
-          #   hwst_sample_label: CSMASH@placeholder
-
 variables:
   - group: technical-user-credentials
+  - group: kafka-credentials
   - template: ../vars/global_variables.yml
   - template: ../vars/containers.yml
 
@@ -131,36 +55,63 @@ resources:
     - container: default_image
       image: "${{variables.buildContainer}}"
       endpoint: bdc-artifactory-02-docker-registry
-      volumes:
-        - ${{variables.hostCacheDirectory}}:${{variables.containerCacheDirectory}}
       env:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
         SQUISHCOCO_LICENSE_SERVER: rb-lic-coco-cloud.bosch.tech:49344
 
-    # Container for onprem
-    - container: onprem_container
-      image: "${{variables.buildContainer}}"
-      endpoint: bdc-artifactory-02-docker-registry
-      env:
-        USER: $(technical-user-name)
-        ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
-        SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
-        http_proxy: http://rb-proxy-sl.bosch.com:8080
-        https_proxy: http://rb-proxy-sl.bosch.com:8080
-        no_proxy: localhost,127.0.0.1,127.*,172.*,192.168.*,de.bosch.com,apac.bosch.com,emea.bosch.com,us.bosch.com,rb-artifactory.bosch.com,bosch.tech,sourcecode01.de.bosch.com,sourcecode06.dev.bosch.com,sourcecode.socialcoding.bosch.com,bcr-de01.inside.bosch.cloud,abts5340.de.bosch.com,abt-coverity1.de.bosch.com,rb-tracker.bosch.com
+parameters:
+    - name: VARIANTS
+      displayName: Stage Configuration of Variants
+      type: object
+      default:
+      - name: ppj_fvg4
+        build:
+          enabled: true
+          setup_env: ../../../custom/jobs/build/setup_env_build.yml
+          docker_image: default_image
+          pool: default_pool
+        qac:
+          enabled: false
+          setup_env: ../../../../custom/jobs/sca/qac/setup_env_qac.yml
+          docker_image: default_image
+          pool: default_pool
+          qac_variants: [""]
+        coverity:
+          enabled: false
+          setup_env: ../../../../custom/jobs/sca/coverity/setup_env_coverity.yml
+          docker_image: default_image
+          pool: onprem_pool
+        compiler_warnings:
+          enabled: false
+          setup_env: ../../../../custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
+          docker_image: default_image
+          pool: default_pool
+        doxygen:
+          enabled: false
+          setup_env: ../../../custom/jobs/unittest/setup_env_doxygen.yml
+          docker_image: default_image
+          pool: default_pool
+        unittests:
+          enabled: false
+          setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
+          docker_image: default_image
+          pool: default_pool
+          unittest_variants: [""]
 
 stages:
-  # - template: ../lib/sofa/stages/build_and_test/create_lockfiles_and_upload_missing_packages.yml
-  - ${{ each variant in parameters.SYSTEM_VARIANTS }}:
-      - template: ../lib/sofa/stages/build_and_test/build_and_test_single_uc_variant.yml
-        parameters:
-          VARIANT: ${{ variant.build }}
-      # - template: ../lib/sofa/stages/sca/sca_dual_uc_variant.yml
-      #   parameters:
-      #     DUAL_UC_VARIANT: ${{ variant }}
-      # - template: ../lib/custom/stages/csmash/csmash.yml
-      #   parameters:
-      #     output_name: ${{ variant.name }}
-      #     master: ${{ variant.arm.name }}
-      #     csmash: ${{ variant.csmash }}
+- ${{ each variant in parameters.VARIANTS }}:
+  - template: ../lib/custom/stages/build/build.yml
+    parameters:
+      VARIANT: ${{ variant }}
+  # - template: ../lib/sofa/stages/sca/sca_diff.yml
+  #   parameters:
+  #     VARIANT: ${{ variant }}
+  # - template: ../lib/custom/stages/unittest/unittest.yml
+  #   parameters:
+  #     VARIANT: ${{ variant }}
+
+# - template: ../lib/custom/stages/taco/taco.yml
+#   parameters:
+#     publish_needs: false
+#     gtest_check: true

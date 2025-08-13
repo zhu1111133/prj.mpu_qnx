@@ -23,12 +23,4 @@ fi
 rm -rf ~/.local/build-python3-env
 ln -sf /build-python3-env ~/.local/
 
-# Setup pre-commit hooks
-pre-commit install
-pre-commit install --hook-type commit-msg
 
-if [ "$CONAN_HOME" = "~/.conan2" ]; then
-    CONAN_HOME=${HOME}/.conan2 ${SCRIPTDIR}/setup_conan.sh
-else
-    ${SCRIPTDIR}/setup_conan.sh
-fi
