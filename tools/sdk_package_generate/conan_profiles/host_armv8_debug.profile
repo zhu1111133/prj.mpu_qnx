@@ -1,3 +1,3 @@
-include(neutrino_armv8_qcc122)
+include(host_armv8.profile)
 [settings]
 build_type=Debug

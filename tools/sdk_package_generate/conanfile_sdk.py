@@ -48,18 +48,9 @@ class J6BSDKConanfile(ConanFile):
         copy(self, "make_sdk_package.sh", 
              dst=os.path.join(self.package_folder, "conan"), 
              src=os.getcwd())
-        #copy used profiles
-        conan_package_dst_folder = os.path.join(self.package_folder, "conan/conan_profiles")
         copy(self, "*", 
-             dst=conan_package_dst_folder, 
+             dst=os.path.join(self.package_folder, "conan/conan_profiles"), 
              src=os.path.join(os.getcwd(), "conan_profiles"))
-        conan_cache_profiles = os.path.join(os.environ.get("CONAN_HOME"), "profiles")
-        copy(self, "gcc-8-linux-x86_64", 
-             dst=conan_package_dst_folder, 
-             src=conan_cache_profiles)
-        copy(self, "neutrino_armv8_qcc122", 
-             dst=conan_package_dst_folder, 
-             src=conan_cache_profiles)
              
     def package_info(self):
         self.cpp_info.names["cmake_find_package"] = "j6b_sdk"

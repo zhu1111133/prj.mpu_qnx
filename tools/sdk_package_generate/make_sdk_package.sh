@@ -28,7 +28,7 @@ pushd ${SCRIPT_PATH}
 # Release package
 package_folder="package_sdk_release"
 rm -rf ${package_folder}
-conan install conanfile_sdk.py -pr:h ./conan_profiles/host_armv8_release.profile -pr:b ./conan_profiles/build.profile
+conan install conanfile_sdk.py --output-folder=./build -pr:h ./conan_profiles/host_armv8_release.profile -pr:b ./conan_profiles/build.profile
 conan export-pkg conanfile_sdk.py --profile:host=./conan_profiles/host_armv8_release.profile
 
 echo "Package j6bsdk created"
