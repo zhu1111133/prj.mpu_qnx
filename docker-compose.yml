@@ -32,7 +32,7 @@
 
 version: "3.7"  # optional since v1.27.0
 services:
-    build-env:
+    cx-env:
         build:
             target: developer
             context: .devcontainer
@@ -43,68 +43,47 @@ services:
                 DockerGID: ${CONTAINER_GID}
             network: host  # be sure that in your host the proxy is running
         network_mode: host  # this parameter is used during run
-        # Privileged mode and security options
-        privileged: true
-        security_opt:
-        - apparmor:unconfined
-
-        # Capabilities
-        cap_add:
-        - SYS_ADMIN
-        - MKNOD
-        - SYS_PTRACE
-
-        # Device access
-        devices:
-        - /dev/loop0:/dev/loop0
-        - /dev/loop1:/dev/loop1
-        - /dev/loop2:/dev/loop2
-        - /dev/loop3:/dev/loop3
-        - /dev/loop4:/dev/loop4
-        - /dev/loop5:/dev/loop5
-        - /dev/loop6:/dev/loop6
-        - /dev/loop7:/dev/loop7
-
-        # Device cgroup rules
-        device_cgroup_rules:
-        - 'b 7:* rmw'
-        - 'b 259:* rmw'
-
-        volumes:
-        # IMPORTANT: Please make sure to add local volumes to be created in
-        # .devcontainer/initialize-command.sh. This needs to be run before docker is started.
-        # Otherwise docker will create missing folders/files as root user
-            - ${HOME}/.vscode-server:${HOME}/.vscode-server
-            - ${HOME}/.mpc4/commandhistory.d/${REPO_NAME}:${HOME}/commandhistory
-            - ${HOME}/.mpc4/pre-commit-cache:${HOME}/.cache/pre-commit
-            - ${HOME}/.qnx:${HOME}/.qnx
-            - ${HOME}/.flexlmrc:${HOME}/.flexlmrc
-            # netrc
-            - ${HOME}/.netrc:${HOME}/.netrc
-            # ccache
-            - ${CCACHE_DIR:-/home/${USER}/.ccache}:${CCACHE_DIR:-/home/${USER}/.ccache}
-            # conan
-            - ${CONAN_USER_HOME:-/home/${USER}}/.conan:${CONAN_USER_HOME:-/home/${USER}/}.conan
-            - ${CONAN_HOME:-/home/${USER}/.conan2}:${CONAN_HOME:-/home/${USER}/.conan2}
-            - ${CONAN_USER_HOME:-/home/${USER}}/.conan_debugging:${CONAN_USER_HOME:-/home/${USER}/}.conan_debugging
-            # Bash
-            - ${HOME}/.bashrc:${HOME}/.bashrc
-            - ${HOME}/.bashrc_aliases:${HOME}/.bashrc_aliases
-            - ${HOME}/.gitconfig:${HOME}/.gitconfig
-            - ${HOME}/.gitconfig.d:${HOME}/.gitconfig.d
-            - ${HOME}/coverity-auth-key.txt:${HOME}/coverity-auth-key.txt
-            # Mount the local git repos to the container by setting the environment variable DEV_ENV_REPOS_MOUNT
-            - /run/pcscd/pcscd.comm:/run/pcscd/pcscd.comm
-            # mount volumes under /mnt this clarify that the files don't exist in the container
-            - .:${HOME}/mnt/ws
-        working_dir: ${HOME}/mnt/ws
         environment:
             - ARTIFACTORY_TOKEN=${ARTIFACTORY_TOKEN:-}
             - ARTIFACTORY_BCN_TOKEN=${ARTIFACTORY_BCN_TOKEN:-}
             - ARTIFACTORY_BDC_TOKEN=${ARTIFACTORY_BDC_TOKEN:-}
             - ARTIFACTORY02_BDC_TOKEN=${ARTIFACTORY02_BDC_TOKEN:-}
+            - CONAN_PASSWORD=${CONAN_PASSWORD:-}
             - USER=${USER:-}
             - PASSWORD=${PASSWORD:-}
-            - TERM=xterm-256color
-            - QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm.de.bosch.com
+        volumes:
+            # mount volumes under /mnt this clarify that the files don't exist in the container
+            - .:${HOME}/mnt/ws
+        working_dir: ${HOME}/mnt/ws
 
+    # Locally users shall make use of dev-env to have a persistent bash and vscode including access git and ssh configs.
+    # Therefore dev-env is an extension of cx-env and automatically mounts the volumes.
+    dev-env:
+        extends: cx-env
+        environment:
+            - DISPLAY=${DISPLAY:-:102}
+            # The variable WSL_IF_IP will only be used for Windows WSL2 to enable GUIs in Docker.
+            - WSL_IF_IP=${WSL_IF_IP}
+            # Coverity Connect key location
+            - COVERITY_AUTH_KEY_FILEPATH=${HOME}/coverity-auth-key.txt
+        tty: true
+        volumes:
+        # IMPORTANT: Please make sure to add local volumes to be created in
+        # .devcontainer/initialize-command.sh. This needs to be run before docker is started.
+        # Otherwise docker will create missing folders/files as root user
+            - ${HOME}/.vscode-server:${HOME}/.vscode-server
+            - ${HOME}/.mpc4/conan:${HOME}/.conan
+            - ${HOME}/.mpc4/conan2:${HOME}/.conan2
+            - ${HOME}/.mpc4/conan_debugging:${HOME}/.conan_debugging
+            - ${HOME}/.mpc4/ccache:${HOME}/.cache/ccache
+            - ${HOME}/.mpc4/commandhistory.d/${REPO_NAME}:${HOME}/commandhistory
+            - ${HOME}/.mpc4/pre-commit-cache:${HOME}/.cache/pre-commit
+            # Hint for Windows users: issue with volumes in case the HOME = %USERPROFILE% -> recursive ENV Variables are not evaluated
+            # Soloution: delete system environment variable HOME and set it as user variable HOME = C:\Users\<username>
+            - ${HOME}/.ssh:${HOME}/.ssh
+            - ${HOME}/.gnupg:${HOME}/.gnupg
+            - ${HOME}/.netrc:${HOME}/.netrc
+            - ${HOME}/.gitconfig:${HOME}/.gitconfig
+            - ${HOME}/coverity-auth-key.txt:${HOME}/coverity-auth-key.txt
+            # Mount the local git repos to the container by setting the environment variable DEV_ENV_REPOS_MOUNT
+            - ${DEV_ENV_REPOS_MOUNT:-.}:${HOME}/mnt/repos

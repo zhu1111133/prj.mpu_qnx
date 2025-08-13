@@ -23,22 +23,31 @@ touch "$ENV_FILE_PATH"
 mkdir -p ~/.ssh
 mkdir -p ~/.gnupg
 mkdir -p ~/.vscode-server
+mkdir -p ~/.$REPO_PROJECT/conan
+mkdir -p ~/.$REPO_PROJECT/conan2
+mkdir -p ~/.$REPO_PROJECT/conan_debugging
 mkdir -p ~/.$REPO_PROJECT/ccache
 mkdir -p ~/.$REPO_PROJECT/commandhistory.d
 mkdir -p ~/.$REPO_PROJECT/pre-commit-cache
 
 mkdir -p ~/.$REPO_PROJECT/commandhistory.d/$REPO_NAME
-mkdir -p ${CONAN_HOME:-/home/${USER}/.conan2}
-mkdir -p ${CONAN_USER_HOME:-/home/${USER}/}.conan_debugging
 touch ~/.$REPO_PROJECT/zsh-history
-touch ~/.bashrc
-touch ~/.bashrc_aliases
 touch ~/.gitconfig
 touch ~/.netrc
 
 chmod 600 ~/.netrc
-chmod 600 ~/.bashrc
-chmod 600 ~/.bashrc_aliases
+
+# this part is that the Coverity Connect auth-key gets passed to the docker container
+if [ ! -f ~/coverity-auth-key.txt ]; then
+    echo "File ~/coverity-auth-key.txt not found, creating a fake one"
+    echo "Created by initialize-command.sh because no real Coverity Connect coverity-auth-key.txt was found." > ~/coverity-auth-key.txt
+    echo "Please go to https://abt-coverity1.de.bosch.com:8443/#/authentication-keys to create a real one." >> ~/coverity-auth-key.txt
+fi
+touch ~/coverity-auth-key.txt
+# user has read/write access right
+chmod u+rw ~/coverity-auth-key.txt
+# group and other do not have any access right.
+chmod go-rwx ~/coverity-auth-key.txt
 
 ## Get the docker image version from containers.yml
 DOCKER_BASE_IMAGE=$(echo $(cat .pipelines/vars/containers.yml) | grep -oP '(?<=name: buildContainer value: ")[^"]+')
