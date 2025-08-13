@@ -1,1 +1,1 @@
-feature/MPCGIV-3568-enable-j6b-sdk-package-generation
+mcu-mpu-v1
