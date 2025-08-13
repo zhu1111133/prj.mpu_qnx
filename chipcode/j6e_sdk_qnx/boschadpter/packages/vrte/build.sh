@@ -8,7 +8,7 @@ function install_package()
 {
     mkdir -p ${TARGET_DEPLOY_DIR}/opt/vrte/etc
     mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/secm
-    mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/diag_app
+   # mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/diag_app
     cp ${ROOT_PROJECT_PATH}/buildinfo.txt ${RB_INSTALL_PATH}/opt/
     mkdir -p ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/ara-timesync ${RB_INSTALL_PATH}/opt/vrte/.
