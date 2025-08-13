@@ -1,1 +1,1 @@
-v1.1-test
+feature/MPCGIV-3568-enable-j6b-sdk-package-generation
