@@ -23,8 +23,12 @@ fi
 rm -rf ~/.local/build-python3-env
 ln -sf /root/.local/build-python3-env ~/.local/
 
-source /root/.local/build-python3-env/bin/activate
+# Setup pre-commit hooks
+pre-commit install
+pre-commit install --hook-type commit-msg
 
+# Activate python environment for build and do conan login
+source /root/.local/build-python3-env/bin/activate
 if [ "$CONAN_HOME" = "~/.conan2" ]; then
     CONAN_HOME=${HOME}/.conan2 ${SCRIPTDIR}/setup_conan.sh
 else
