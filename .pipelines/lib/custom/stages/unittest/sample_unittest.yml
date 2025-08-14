@@ -1,0 +1,24 @@
+stages:
+
+- stage: unittests_sample_execution
+  displayName: Unittests sample
+  dependsOn: []
+  variables:
+    - template: ../../../../vars/global_variables.yml
+
+  jobs:
+
+  - job: unittest_sample
+    pool:
+      name: default_pool
+    workspace:
+      clean: all
+    container: default_image
+
+    steps:
+
+    - checkout: self
+      clean: true
+      path: $(code_repo_name)
+
+    - template: ../../jobs/unittest/sample_unittest.yml
