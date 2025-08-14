@@ -12,7 +12,9 @@ set -Eeuo pipefail
 SCRIPTDIR=$(dirname "$0")
 # Update the conan configuration (if necessary)
 
+echo "[INFO] Updating conan configs..."
 ${SCRIPTDIR}/update_conan_config.sh
+echo "[INFO] Setting up conan remotes..."
 ${SCRIPTDIR}/setup_conan_remotes.py
 
 echo "[INFO] Conan setup done"

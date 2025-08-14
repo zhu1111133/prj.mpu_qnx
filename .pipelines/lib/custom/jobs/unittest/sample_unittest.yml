@@ -1,11 +1,24 @@
 steps:
+  - bash: |
+      set -exo pipefail
+      echo Setup env
+
+      $(Build.Repository.LocalPath)/.devcontainer/setup_bdc_credential.sh
+      $(Build.Repository.LocalPath)/.devcontainer/setup_conan.sh
+    displayName: Setup env
+    env:
+      LOGIN_USER: $(technical-user-name)
+      GITHUB_TOKEN: $(technical-user-token-github)
+      ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+      SOCO06_TOKEN: $(technical-user-token-soco06)
 
   - bash: |
       set -exo pipefail
       echo Execute example unittest
+      source /opt/python/sofa-cli/bin/activate
 
       $(Build.Repository.LocalPath)/unittest/example/execute_example_ut.sh
-      displayName: Build and run example unittest
+    displayName: Build and run example unittest
 
   - task: PublishTestResults@2
     inputs:

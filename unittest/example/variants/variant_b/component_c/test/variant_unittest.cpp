@@ -31,55 +31,55 @@
 ////////////////////////////////////////////////
 namespace unittest
 {
-    TEST(test_variant_b, test_case_1)
+    TEST(test_component_c, test_case_1)
     {
         bool i = variant::func_mcdc(0, 0, 20, 0);
         ASSERT_EQ(false, i);
     }
 
-    TEST(test_variant_b, test_case_2)
+    TEST(test_component_c, test_case_2)
     {
         bool i = variant::func_mcdc(0, 0, 0, 10);
         ASSERT_EQ(false, i);
     }
 
-    TEST(test_variant_b, test_case_3)
+    TEST(test_component_c, test_case_3)
     {
         bool i = variant::func_mcdc(0, 0, 0, 5);
         ASSERT_EQ(false, i);
     }
 
-    TEST(test_variant_b, test_case_4)
+    TEST(test_component_c, test_case_4)
     {
         bool i = variant::func_mcdc(0, 20, 20, 0);
         ASSERT_EQ(false, i);
     }
 
-    TEST(test_variant_b, test_case_5)
+    TEST(test_component_c, test_case_5)
     {
         bool i = variant::func_mcdc(0, 20, 20, 10);
         ASSERT_EQ(true, i);
     }
 
-    TEST(test_variant_b, test_case_6)
+    TEST(test_component_c, test_case_6)
     {
         bool i = variant::func_mcdc(0, 20, 0, 5);
         ASSERT_EQ(true, i);
     }
 
-    TEST(test_variant_b, test_case_7)
+    TEST(test_component_c, test_case_7)
     {
         bool i = variant::func_mcdc(10, 5, 20, 0);
         ASSERT_EQ(false, i);
     }
 
-    TEST(test_variant_b, test_case_8)
+    TEST(test_component_c, test_case_8)
     {
         bool i = variant::func_mcdc(10, 5, 0, 10);
         ASSERT_EQ(true, i);
     }
 
-    TEST(test_variant_b, test_case_9)
+    TEST(test_component_c, test_case_9)
     {
         bool i = variant::func_mcdc(10, 5, 0, 5);
         ASSERT_EQ(true, i);

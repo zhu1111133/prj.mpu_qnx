@@ -10,7 +10,7 @@ stages:
 
   - job: unittest_sample
     pool:
-      name: default_pool
+      name: $(default_pool)
     workspace:
       clean: all
     container: default_image
