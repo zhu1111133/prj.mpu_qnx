@@ -18,6 +18,7 @@ enum MODE_TYPE {
 	MAX96717_B2Y,
 	MAX96717_B2Z,
 	MAX96717_B2U,
+	MAX96717_TUNNEL_STREAMY,
 	MODE_TYPE_MAX,
 	MODE_TYPE_NUM,
 };
@@ -93,6 +94,11 @@ uint8_t max96717_NOP_init_setting[] = {
 
 uint8_t max96717_TUNNEL_init_setting[] = {
 	0x04, 0x80, 0x03, 0x83, 0x80,  // ENABLE Tunnel mode
+};
+
+uint8_t max96717_TUNNEL_STREAMY_init_setting[] = {
+	0x04, 0x80, 0x03, 0x83, 0x80,  // ENABLE Tunnel mode
+	0x04, 0x80, 0x00, 0x5B, 0x01,	// StreamID=1
 };
 
 uint8_t max96717_B2X_init_setting[] = {

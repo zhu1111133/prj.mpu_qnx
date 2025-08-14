@@ -89,6 +89,15 @@ uint32_t max96714_video_pipe_config[] = {
 	0x0161, 0x01,     // CSI output disabled
 };
 
+uint32_t max96714_tunnel_mode_config[] = {
+	0x0473, 0x20,
+	0x0474, 0x09,
+};
+
+uint32_t max96714_tunnel_mode_disable[] = {
+	0x0474, 0x08,
+};
+
 uint32_t max96714_errchpwrup_en[] = {
 	0x1449, 0x75,  // Enable ErrChPwrUp, Enhance link stability
 	0x1549, 0x75,

@@ -13,3 +13,4 @@ fi
     echo "Starting IP config ..."
     ifconfig dwceqos0 inet 10.43.0.28 netmask 255.255.255.0
     route add default 10.43.0.1
+    ifconfig dwceqos1 inet 10.44.0.28 netmask 255.255.255.0

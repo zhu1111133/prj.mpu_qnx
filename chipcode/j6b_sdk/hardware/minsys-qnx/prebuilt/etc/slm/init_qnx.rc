@@ -77,12 +77,12 @@ service gpio /system/sbin/gpio
     type gpio_t
     id 1001 1001
 
-service spi /system/sbin/spi-dwc-hobotj6x
-    depend service pinctrl
-    depend service add_pdma
-    waitfor /dev/io-spi
-    type spi_dwc_hobotj6x_t
-    id 1001 1001
+#service spi /system/sbin/spi-dwc-hobotj6x
+#    depend service pinctrl
+#    depend service add_pdma
+#    waitfor /dev/io-spi
+#    type spi_dwc_hobotj6x_t
+#    id 1001 1001
 
 service hb_mem_mgr /system/sbin/hb_mem_mgr
     waitfor /dev/hbmem
@@ -178,11 +178,11 @@ service add_mdma /system/sbin/resource_seed dma=dwc-mdma,0,1
     type resource_seed_t
     id 1001 1001
 
-service videosys /system/sbin/videosys
-    depend service hb_mem_mgr
-    depend service reset
-    type videosys_t
-    id 1001 1001
+#service videosys /system/sbin/videosys
+#    depend service hb_mem_mgr
+#    depend service reset
+#    type videosys_t
+#    id 1001 1001
 
 service camsys /system/sbin/camsys
     depend service hb_mem_mgr

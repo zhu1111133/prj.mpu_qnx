@@ -33,7 +33,7 @@
     ##     i.e. These are the paths searched by setuid/setgid binaries.
     ##          (confstr(_CS_PATH...) and confstr(_CS_LIBPATH...))
     #######################################################################
-    PATH=/proc/boot:/bin:/usr/bin:/usr/photon/bin:/opt/bin:/sbin:/usr/sbin:/usr/lib:/tmp:/etc:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin:/app/bin
+    PATH=/proc/boot:/bin:/usr/bin:/usr/photon/bin:/opt/bin:/sbin:/usr/sbin:/usr/lib:/tmp:/etc:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin
     # [+raw]
     LD_LIBRARY_PATH=/usr/hobot/lib/sensor:/proc/boot:/lib:/usr/lib:/lib/dll:/opt/lib:/usr/photon/lib:/usr/lib:/tmp:/etc:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci
     [+keeplinked] procnto-smp-instr -v #-mr
@@ -84,6 +84,7 @@
 [type=link] /tmp=/userdata/tmp
 [type=link] /var/log=/tmp
 [type=link] /usr/tmp=/tmp
+[type=link] /data=/userdata
 
 # linux system tools in QNX
 [type=link] /bin/killall=/bin/slay
@@ -436,6 +437,7 @@ qnxdriver:x:1001
 [uid=0 gid=0 type=dir dperms=0755] /userdata
 [uid=0 gid=0 type=dir dperms=0755] /backhaul
 [uid=0 gid=0 type=dir dperms=0755] /nfs
+[uid=0 gid=0 type=dir dperms=0755] /opt
 
 ################################################################################################
 ## Shared libraries for logging and debugging
@@ -778,7 +780,7 @@ export SYSNAME=nto
 export TERM=qansi
 export HOME=/
 export LD_LIBRARY_PATH=/usr/hobot/lib/sensor:/proc/boot:/lib:/usr/lib:/lib/dll:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci
-export PATH=/proc/boot:/bin:/usr/bin:/sbin:/usr/sbin:/usr/local/bin:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin:/app/bin
+export PATH=/proc/boot:/bin:/usr/bin:/sbin:/usr/sbin:/usr/local/bin:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin:/opt/bin
 export SHELL=/bin/sh
 export DISPLAY=127.1:0
 export HOSTNAME=Neutrino

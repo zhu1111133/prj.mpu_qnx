@@ -715,6 +715,28 @@ static int32_t data_intf_init(deserial_info_t *deserial_if, pipe_info_t *pipe_in
 	return ret;
 }
 
+static int32_t max96714_tunnel_config(deserial_info_t *deserial_if, pipe_info_t *pipe_info)
+{
+	int32_t ret = RET_OK;
+	int32_t setting_size = 0;
+	uint32_t *pdata = NULL;
+	uint32_t bus = deserial_if->bus_num;
+	uint8_t slave_addr = (uint8_t)deserial_if->deserial_addr;
+
+
+	pdata = max96714_tunnel_mode_config;
+	setting_size = sizeof(max96714_tunnel_mode_config)/sizeof(uint32_t)/2;
+
+	ret = vin_write_array(bus, slave_addr, REG16_VAL8, setting_size, pdata);
+	if (ret < 0) {
+		vin_err("deserial%d %s tunnel mode %d pipe setting fail\n",
+			deserial_if->index, deserial_if->deserial_name, pipe_info->pipe_num);
+		return ret;
+	}
+
+	return ret;
+}
+
 static int32_t max96714_pipe_config(deserial_info_t *deserial_if, pipe_info_t *pipe_info)
 {
 	int32_t ret = RET_OK;
@@ -732,6 +754,16 @@ static int32_t max96714_pipe_config(deserial_info_t *deserial_if, pipe_info_t *p
 			deserial_if->index, deserial_if->deserial_name);
 		return ret;
 	}
+
+	pdata = max96714_tunnel_mode_disable;
+	setting_size = sizeof(max96714_tunnel_mode_disable) / sizeof(uint32_t) / 2;
+	ret = vin_write_array(bus, slave_addr, (int)REG16_VAL8, setting_size, pdata);
+	if (ret < 0) {
+		vin_err("deserial%d %s deserial init fail\n",
+			deserial_if->index, deserial_if->deserial_name);
+		return ret;
+	}
+
 	for (i = 0; i < (uint32_t)LINK_MAX; i++) {
 		if (((uint32_t)1 << i) & pipe_info->pipe_config_index) {
 			usetting_size = pipe_info->setting_size[i]/2U;
@@ -849,12 +881,18 @@ static int32_t max96714_init(deserial_info_t *deserial_if)
 			deserial_if->index, deserial_if->deserial_name);
 		return ret;
 	}
-	ret = max96714_pipe_config(deserial_if, &pipe_info);
+
+	if (deserial_if->deserial_attr & BIT(0)) {
+		ret = max96714_tunnel_config(deserial_if, &pipe_info);
+	} else {
+		ret = max96714_pipe_config(deserial_if, &pipe_info);
+	}
 	if (ret < 0) {
 		vin_err("deserial%d %s pipe config fail\n",
 			deserial_if->index, deserial_if->deserial_name);
 		return ret;
 	}
+
 	ret = max96714_phy_lane_mode_cfg(deserial_if);
 	if (ret < 0) {
 		vin_err("deserial%d %s phy lane_mode config fail\n",

@@ -13,11 +13,12 @@
 #include <net/if.h>
 #include <net/if_media.h>
 
-#include <devs/dev/mii/mii.h>
-#include <devs/dev/mii/miivar.h>
+#include <dev/mii/mii.h>
+#include <dev/mii/miivar.h>
 
 #include "if_dwceqosvar.h"
 #include "miibus_if.h"
+#include "miidevs.h"
 
 #ifndef BIT
 #define BIT(n) (1U << (n))
@@ -93,6 +94,10 @@ u64 rx_delay = DEFAULT_ID_PS;
 
 #define TJA1103
 
+#define	MII_OUI_xxNXP		0xe04c
+#define	MII_MODEL_xxNXP_1103	0x33
+#define	MII_STR_xxNXP_1103	  "NXP TJA1103 PHY"
+
 //mdio operation
 static int phy_read_mmd_poll_timeout(struct mii_softc *phy, int devad, int regnum, int cond,
                               uint32_t timeout_us, uint32_t delay_us);
@@ -118,7 +123,7 @@ static int tja11xxphy_c45_get_delays(struct mii_softc *phy);
 void tja11xxphy_c45_soft_reset(struct mii_softc *phy);
 
 //config_aneg
-static int tja11xxphy_c45_config_aneg(struct mii_softc *phy);
+//static int tja11xxphy_c45_config_aneg(struct mii_softc *phy);
 
 static int tja11xxphy_probe(device_t);
 static int tja11xxphy_attach(device_t);
@@ -150,6 +155,11 @@ static const struct mii_phy_funcs tja11xxphy_funcs = {
 	tja11xxphy_c45_soft_reset
 };
 
+// static const struct mii_phydesc tja11xxphyID[] = {
+// 	MII_PHY_DESC(xxNXP, 1103),
+// 	MII_PHY_END
+// };
+
 static int tja11xxphy_probe(device_t dev)
 {
 	device_set_desc(dev, "NXP TJA11XX c45 phy");
@@ -163,11 +173,19 @@ static int tja11xxphy_attach(device_t dev)
 
 	sc = device_get_softc(dev);
 
+	mii_phy_dev_attach(dev, MIIF_NOMANPAUSE, &tja11xxphy_funcs, 0);
+
+	tja11xxphy_c45_soft_reset(sc);
+
     tja11xxphy_c45_config_init(sc);
 
-	mii_phy_dev_attach(dev, MIIF_NOMANPAUSE, &tja11xxphy_funcs, 1);
+	device_printf(dev, "tja11xxphy init successfully\n");
 
-	mii_phy_setmedia(sc);
+#define ADD(m)          ifmedia_add(&sc->mii_pdata->mii_media, (m), 0, NULL)
+	ADD(IFM_MAKEWORD(IFM_ETHER, IFM_100_TX, IFM_FDX, sc->mii_inst));
+	device_printf(dev, "100baseT1-FDX\n");
+#undef ADD
+	MIIBUS_MEDIAINIT(sc->mii_dev);
 
 	return (0);
 }
@@ -176,29 +194,19 @@ int tja11xxphy_service(struct mii_softc *sc, struct mii_data *mii, int cmd)
 {
 
 	switch (cmd) {
-
-        case MII_POLLSTAT:
-            break;
-
-        case MII_MEDIACHG:
-            if ((mii->mii_ifp->if_flags & IFF_UP) == 0)
-        		break;
-
-    		// if user use autoselect 
-    		if ((mii->mii_media.ifm_media & IFM_AUTO) != 0){
-        		PHY_RESET(sc);
-				tja11xxphy_c45_config_aneg(sc);
-        		//mii_phy_auto(sc, 0);
-				//use mii_phy_auto or tja11xxphy_c45_config_aneg?
-			}else{
-        		mii_phy_setmedia(sc);
-			}
+	case MII_POLLSTAT:
+			device_printf(sc->mii_dev, "MII_POLLSTAT\n");
 			break;
 
-        case MII_TICK:
-            if (mii_phy_tick(sc) == EJUSTRETURN)
-                return (0);
-            break;
+	case MII_MEDIACHG:
+			device_printf(sc->mii_dev, "MII_MEDIACHG\n");
+			mii_phy_setmedia(sc);
+			break;
+
+	case MII_TICK:
+			if (mii_phy_tick(sc) == EJUSTRETURN)
+					return (0);
+			break;
 	}
 
 	/* Update the media status. */
@@ -238,11 +246,11 @@ void tja11xxphy_status(struct mii_softc *phy)
 
 	switch (val & CL45_PMA_CTRL1_SPEEDSELEXT) {
 		case CL45_PMA_CTRL1_100:
-			mii->mii_media_active |= IFM_100_T1;
+			mii->mii_media_active |= IFM_100_TX;
 			mii->mii_media_status |= IFM_ACTIVE;
 			break;
 		case CL45_PMA_CTRL1_1000:
-			mii->mii_media_active |= IFM_1000_T1;
+			mii->mii_media_active |= IFM_1000_T;
 			mii->mii_media_status |= IFM_ACTIVE;
 			break;
 		default://never to this case
@@ -599,42 +607,42 @@ void tja11xxphy_c45_soft_reset(struct mii_softc *phy)
 	config aneg
 */
 
-static int tja11xxphy_c45_config_aneg(struct mii_softc *phy)
-{
-	int ctrl1, ctrl2, ret;
-	struct mii_data *mii = phy->mii_pdata;
+// static int tja11xxphy_c45_config_aneg(struct mii_softc *phy)
+// {
+// 	int ctrl1, ctrl2, ret;
+// 	struct mii_data *mii = phy->mii_pdata;
 
-	ctrl1 = PHY_READEXT(phy, CL45_MMD_PMAPMD, CL45_CTRL1);
-	if (ctrl1 < 0)
-		return ctrl1;
+// 	ctrl1 = PHY_READEXT(phy, CL45_MMD_PMAPMD, CL45_CTRL1);
+// 	if (ctrl1 < 0)
+// 		return ctrl1;
 
-	ctrl2 = PHY_READEXT(phy, CL45_MMD_PMAPMD, CL45_CTRL2);
-	if (ctrl2 < 0)
-		return ctrl2;
+// 	ctrl2 = PHY_READEXT(phy, CL45_MMD_PMAPMD, CL45_CTRL2);
+// 	if (ctrl2 < 0)
+// 		return ctrl2;
 
-	ctrl1 &= ~(CL45_PMA_CTRL1_SPEEDSELEXT | 0x003c);
-	/*
-	 * PMA/PMD type selection is 1.7.5:0 not 1.7.3:0.  See 45.2.1.6.1
-	 * in 802.3-2012 and 802.3-2015.
-	 */
-	ctrl2 &= ~(CL45_PMA_CTRL2_TYPE | 0x30);
+// 	ctrl1 &= ~(CL45_PMA_CTRL1_SPEEDSELEXT | 0x003c);
+// 	/*
+// 	 * PMA/PMD type selection is 1.7.5:0 not 1.7.3:0.  See 45.2.1.6.1
+// 	 * in 802.3-2012 and 802.3-2015.
+// 	 */
+// 	ctrl2 &= ~(CL45_PMA_CTRL2_TYPE | 0x30);
 
-	if((mii->mii_media_active & IFM_100_T1) == IFM_100_T1){
-		ctrl1 |= 0x2000;
-		ctrl2 |= 0x000e;
-	}else if((mii->mii_media_active & IFM_1000_T1) == IFM_1000_T1){
-		ctrl1 |= 0x0040;
-		/* Assume 1000base-T */
-		ctrl2 |= 0x000c;
-	}
+// 	if((mii->mii_media_active & IFM_100_T1) == IFM_100_T1){
+// 		ctrl1 |= 0x2000;
+// 		ctrl2 |= 0x000e;
+// 	}else if((mii->mii_media_active & IFM_1000_T1) == IFM_1000_T1){
+// 		ctrl1 |= 0x0040;
+// 		/* Assume 1000base-T */
+// 		ctrl2 |= 0x000c;
+// 	}
 
-	ret = PHY_WRITEEXT(phy, CL45_MMD_PMAPMD, CL45_CTRL1, ctrl1);
-	if (ret < 0)
-		return ret;
+// 	ret = PHY_WRITEEXT(phy, CL45_MMD_PMAPMD, CL45_CTRL1, ctrl1);
+// 	if (ret < 0)
+// 		return ret;
 
-	ret = PHY_WRITEEXT(phy, CL45_MMD_PMAPMD, CL45_CTRL2, ctrl2);
-	if (ret < 0)
-		return ret;
+// 	ret = PHY_WRITEEXT(phy, CL45_MMD_PMAPMD, CL45_CTRL2, ctrl2);
+// 	if (ret < 0)
+// 		return ret;
 
-	return ret;
-}
+// 	return ret;
+// }
