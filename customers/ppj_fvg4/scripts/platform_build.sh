@@ -77,7 +77,7 @@ platform_build()
                 $HR_TOP_DIR/build.sh allmodules
                 ret=$?
             else
-                $HR_TOP_DIR/build.sh all
+                $HR_TOP_DIR/build.sh allwithvrte
                 ret=$?
 
                 echo "Build recovery image"
@@ -90,7 +90,7 @@ platform_build()
                 fi
             fi
         else
-            $HR_TOP_DIR/build.sh module $modulename
+            $HR_TOP_DIR/build.sh modulewithvrte $modulename
             ret=$?
         fi
     fi
