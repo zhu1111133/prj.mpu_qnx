@@ -9,5 +9,5 @@ No release build available<br>
 To generate and upload Conan packages use Conan installation in MPU DevContainer
 1. Set new version number in conanfile_sdk.py (shall match version used for upload of packages)
 2. Execute: `.tools/sdk_package_generate/make_sdk_package.sh`
-3. Upload packages: `conan upload -r mpc4-temp j6bsdk/0.1.0@horizon/release`
+3. Upload packages: `conan upload -r mpc4-conan-temp-local --all j6bsdk/0.1.0@horizon/release`
 
