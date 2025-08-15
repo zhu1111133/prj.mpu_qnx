@@ -57,7 +57,6 @@ platform_build()
     elif [ "$action" = "clean" ]; then
         if [ "$modulename" = "all" ]; then
             build.sh cleanall
-            build.sh clean_out
             ret=$?
             if [ $ret -eq 0 ]; then
                 #bd clean_ccache
