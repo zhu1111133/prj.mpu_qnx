@@ -32,7 +32,8 @@ function build_all() {
 	APPEND_CXX_OPTIONS+=" -DRB_CUSTOMER_NAME=${RB_CUSTOMER_NAME}"
 	
 	# build config
-	cmake -S ${COMP_SRC_DIR} -B ${OUT_DIR} ${APPEND_CXX_OPTIONS}
+	cmake -S ${COMP_SRC_DIR} -B ${OUT_DIR} ${APPEND_CXX_OPTIONS} --debug-output -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+
 
 	echo "COMP_SRC_DIR:-----$COMP_SRC_DIR---"
 	# make
@@ -42,7 +43,7 @@ function build_all() {
 	# }
 
 	# install
-	cmake --install ${OUT_DIR} || {
+	cmake --install ${OUT_DIR} --verbose || {
 		echo "make failed"
 		exit 1
 	}

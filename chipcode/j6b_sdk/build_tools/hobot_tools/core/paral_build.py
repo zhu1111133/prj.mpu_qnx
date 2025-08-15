@@ -537,13 +537,26 @@ class paral_bd(paral):
         if mod.path.startswith("remote_pkg"):
             build_dir = g_env.src_topdir
             cmd += f"install_deb_pkg.sh {mod.name}"
+            print("#####################################")
+            print("cmd(install_deb_pkg.sh): {}".format(cmd))
+            print("#####################################")
         elif os.path.exists("{}/build.sh".format(build_dir)):
             cmd += "./build.sh {}".format(operate)
+            print("#####################################")
+            print("build.sh in {}".format(build_dir))
+            print("cmd(build.sh): {}".format(cmd))
+            print("#####################################")
         elif os.path.exists("{}/Makefile".format(build_dir)):
             if operate == 'all' and os.environ.get('qnx', '').lower() == 'y':
                 cmd += "make install {}".format(operate)
+                print("#####################################")
+                print("cmd(make install): {}".format(cmd))
+                print("#####################################")
             else:
                 cmd += "make {}".format(operate)
+                print("#####################################")
+                print("cmd(make): {}".format(cmd))
+                print("#####################################")
         else:
             raise BaseException(
                     "compile scripts of {} is not exists !".format(mod.name))
@@ -567,6 +580,7 @@ if __name__ == '__main__':
     try:
         operate = sys.argv[1]
         modname = sys.argv[2]
+        print("operate: {}, modname: {}".format(operate, modname))
     except IndexError:
         print("input arg* error")
         print("{} build all".format(sys.argv[0]))

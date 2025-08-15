@@ -37,16 +37,20 @@ function build_all() {
 	APPEND_CXX_OPTIONS+=" -DPROJ_ROOT=${COMP_SRC_DIR}"
 
 	# build config
-	cmake -S ${COMP_SRC_DIR} -B ${OUT_DIR} ${APPEND_CXX_OPTIONS}
+	cmake -S ${COMP_SRC_DIR} -B ${OUT_DIR} ${APPEND_CXX_OPTIONS} -DCMAKE_EXPORT_COMPILE_COMMANDS=ON --debug-output || {
+		echo "cmake configure failed"
+		exit 1
+	}
+	echo "COMP_SRC_DIR:-----$COMP_SRC_DIR---"
 
 	# make
-	cmake --build ${OUT_DIR} || {
+	cmake --build ${OUT_DIR} --verbose || {
 		echo "make failed"
 		exit 1
 	}
 
 	# install
-	cmake --install ${OUT_DIR} || {
+	cmake --install ${OUT_DIR} --verbose || {
 		echo "make failed"
 		exit 1
 	}

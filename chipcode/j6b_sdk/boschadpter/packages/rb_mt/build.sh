@@ -27,10 +27,10 @@ function all()
     export RB_INSTALL_PATH=$TARGET_DEPLOY_DIR
     if [ "$TARGET_ARCHITECTURE" == "x86_64" ]; then
         echo "Generate makefile for target $TARGET_ARCHITECTURE"
-        cmake -S ${ROOT_PROJECT_PATH}/system/rb_mt -B $OUT_BUILD_DIR -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=$OUT_DIR
+        cmake -S ${ROOT_PROJECT_PATH}/system/rb_mt -B $OUT_BUILD_DIR -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=$OUT_DIR -DCMAKE_EXPORT_COMPILE_COMMANDS=ON --debug-output
     elif [ "$TARGET_ARCHITECTURE" == "aarch64" ]; then
         echo "Generate makefile for target $TARGET_ARCHITECTURE"
-        cmake -S ${ROOT_PROJECT_PATH}/system/rb_mt -B $OUT_BUILD_DIR -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=$OUT_DIR -DCMAKE_C_COMPILER="${QNX_HOST}/usr/bin/ntoaarch64-gcc" -DCMAKE_CXX_COMPILER="${QNX_HOST}/usr/bin/ntoaarch64-g++"
+        cmake -S ${ROOT_PROJECT_PATH}/system/rb_mt -B $OUT_BUILD_DIR -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=$OUT_DIR -DCMAKE_C_COMPILER="${QNX_HOST}/usr/bin/ntoaarch64-gcc" -DCMAKE_CXX_COMPILER="${QNX_HOST}/usr/bin/ntoaarch64-g++" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON --debug-output
     else
         echo "Target architecture \'$TARGET_ARCHITECTURE\' is not supported."
         exit 1
@@ -41,7 +41,7 @@ function all()
         echo "Directory:$OUT_BUILD_DIR is not exist."
         exit 1
     fi
-    make
+    make --debug=a
     if [ $? -ne 0 ]; then
         echo "Build rb_mt failed."
         exit 1

@@ -1,5 +1,5 @@
 #!/bin/bash
-set -e
+set -xe
 export ROOT_PATH=$(pwd)
 export ROOT_BUILD_PATH=${ROOT_PATH}/build
 

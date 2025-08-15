@@ -1,6 +1,7 @@
 #!/bin/bash
 #Copyright: Horizon Robotic
 #Function: This script is the build highlevel interface.
+set -x 
 
 # Does the capture script fail to execute
 err_handler() {

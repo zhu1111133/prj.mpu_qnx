@@ -28,14 +28,15 @@ function clean() {
 function build_all() {
 
 	# build config
-	cmake -S ${COMP_SRC_DIR} -B ${OUT_DIR}
+	cmake -S ${COMP_SRC_DIR} -B ${OUT_DIR} -DCMAKE_EXPORT_COMPILE_COMMANDS=ON --debug-output
+	echo "COMP_SRC_DIR:-----$COMP_SRC_DIR---"
 	# make
-    cmake --build ${OUT_DIR} || {
+    cmake --build ${OUT_DIR} --verbose || {
         echo "make failed"
         exit 1
     }
 	# install
-	cmake --install ${OUT_DIR} || {
+	cmake --install ${OUT_DIR} --verbose || {
 		echo "make failed"
 		exit 1
 	}

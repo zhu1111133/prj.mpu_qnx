@@ -19,6 +19,11 @@ message(STATUS ">>>>                                           ")
 
 set(DEBUG_SYMBOLS_POSTFIX "")
 set(STRIPPED_TARGET_POSTFIX "")
+# Force compile commands generation early
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON CACHE BOOL "" FORCE)
+
+# Add debug output to confirm setting
+message(STATUS ">>>> CMAKE_EXPORT_COMPILE_COMMANDS: ${CMAKE_EXPORT_COMPILE_COMMANDS}")
 
 add_compile_options(-Wl,-z,defs)
 add_compile_options(-D_FORTIFY_SOURCE=2 -O2)

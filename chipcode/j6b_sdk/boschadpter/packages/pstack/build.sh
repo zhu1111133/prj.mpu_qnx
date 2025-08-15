@@ -51,10 +51,12 @@ function all()
     export RB_INSTALL_PATH=$TARGET_DEPLOY_DIR
     if [ "$TARGET_ARCHITECTURE" == "x86_64" ]; then
         echo "Generate makefile for target $TARGET_ARCHITECTURE"
-        cmake -S ${ROOT_PROJECT_PATH}/debug/pstack -B $OUT_BUILD_DIR -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=$OUT_BIN_DIR
+        echo cmake -S ${ROOT_PROJECT_PATH}/debug/pstack -B $OUT_BUILD_DIR -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=$OUT_BIN_DIR -DCMAKE_EXPORT_COMPILE_COMMANDS=ON --debug-output
+        cmake -S ${ROOT_PROJECT_PATH}/debug/pstack -B $OUT_BUILD_DIR -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=$OUT_BIN_DIR -DCMAKE_EXPORT_COMPILE_COMMANDS=ON --verbose
     elif [ "$TARGET_ARCHITECTURE" == "aarch64" ]; then
         echo "Generate makefile for target $TARGET_ARCHITECTURE"
-        cmake -S ${ROOT_PROJECT_PATH}/debug/pstack -B $OUT_BUILD_DIR -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=$OUT_BIN_DIR -DCMAKE_C_COMPILER="${CROSS_COMPILE}gcc" -DCMAKE_CXX_COMPILER="${CROSS_COMPILE}g++"
+        echo cmake -S ${ROOT_PROJECT_PATH}/debug/pstack -B $OUT_BUILD_DIR -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=$OUT_BIN_DIR -DCMAKE_C_COMPILER="${CROSS_COMPILE}gcc" -DCMAKE_CXX_COMPILER="${CROSS_COMPILE}g++"
+        cmake -S ${ROOT_PROJECT_PATH}/debug/pstack -B $OUT_BUILD_DIR -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=$OUT_BIN_DIR -DCMAKE_C_COMPILER="${CROSS_COMPILE}gcc" -DCMAKE_CXX_COMPILER="${CROSS_COMPILE}g++" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON --debug-output
     else
         echo "Target architecture \'$TARGET_ARCHITECTURE\' is not supported."
         exit 1
@@ -65,12 +67,12 @@ function all()
         echo "Directory:$OUT_BUILD_DIR is not exist."
         exit 1
     fi
-    make
+    make --debug=a
     if [ $? -ne 0 ]; then
         echo "Build pstack failed."
         exit 1
     fi
-    make install
+    make --debug=a install
     if [ $? -ne 0 ]; then
         echo "Install pstack binary files failed."
         exit 1

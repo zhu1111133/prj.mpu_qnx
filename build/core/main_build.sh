@@ -1,3 +1,4 @@
+set -x
 main_build_variables_init()
 {
     #export ROOT_OUT_PATH=$ROOT_BUILD_PATH/out

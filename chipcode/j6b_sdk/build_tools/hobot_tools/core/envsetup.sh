@@ -1,5 +1,6 @@
 #!/bin/bash
 # This file contains public environment variables
+set -x
 
 export HR_TOP_DIR=`pwd`
 
