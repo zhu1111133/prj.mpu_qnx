@@ -1,14 +1,14 @@
-//=====================================================================================
+//==============================================================================================
 // C O P Y R I G H T
-//-------------------------------------------------------------------------------------
-// [2020-2023] Robert Bosch GmbH and DENSO CORPORATION. All rights reserved.
+//----------------------------------------------------------------------------------------------
+// (c) [2020-2025] Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
 // authorization is prohibited. Offenders will be held liable for the
 // payment of damages. All rights reserved in the event of the grant
 // of a patent, utility model or design.
-//=====================================================================================
+//==============================================================================================
 //
 /// @file logger.h
 /// @brief This file contains the DLT context abstraction for the logging API.
@@ -261,6 +261,18 @@ class Logger final : public bosch::vrte::log::ILogger {
      *
      */
     bool IsEnabled(LogLevel logLevel) const noexcept;
+
+    /**
+     * @brief Create a log stream with a specified log level.
+     *
+     * This function allows applications to create a log stream for a given log level.
+     * It is useful for generating log messages with varying levels of severity based on runtime conditions.
+     *
+     * @param[in] logLevel  The log level to be used for the log stream.
+     * @return              A LogStream object configured with the specified log level.
+     *
+     */
+    LogStream WithLevel(LogLevel logLevel) const noexcept;
 
     /**
      * @brief Return the current active backend context

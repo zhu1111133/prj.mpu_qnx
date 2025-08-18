@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -22,10 +22,10 @@ namespace qnx
 /** @brief Type-alias for the _msg_info struct from QNX. */
 using MsgInfo = struct _msg_info;
 /** @brief Type-alias for the _client_info struct from QNX. */
-// clang-format off
+
 // coverity[autosar_cpp14_m3_4_1_violation] This is a local using declaration, should be kept here for better readability and maintenance.
 using ClientInfo = struct _client_info;
-// clang-format on
+
 /** @brief Type-alias for the OS-specific channel ID. */
 using ChannelId = _Int32t;
 /** @brief Type-alias for the OS-specific connection ID. */

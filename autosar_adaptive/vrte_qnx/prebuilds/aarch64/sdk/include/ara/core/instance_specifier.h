@@ -1,7 +1,7 @@
 //==============================================================================================
 // C O P Y R I G H T
 //----------------------------------------------------------------------------------------------
-// (c) 2021-2024 Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION. All rights reserved.
+// (c) [2021-2025] Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as well as the communication of
 // its contents to others without express authorization is prohibited. Offenders will be held
@@ -37,30 +37,61 @@ inline namespace noncompliant {
 ///          identifier exceeds the string length for small string optimization (15 characters for GCC and 22 for LLVM)
 ///
 /// @note This type will be deprecated in future, please migrate to the non-owning ara::core::autosar::InstanceSpecifier type!
-/// 
+///
 class InstanceSpecifier final {
-
    private:
     ara::core::String mMetaModelIdentifier;
 
     static Result<void> Validate(StringView metaModelIdentifier) noexcept {
-        // set endOffset  = -1 this is used to identify whether the pattern "/" is
-        // not there in the meta model identifier string
-        // by comparing with StringView::npos
-        std::size_t endOffset {static_cast<std::size_t>(-1)};  // point this to a "virtual leading '/'"
-        do {
-            const size_t currentOffset {endOffset + 1u};  // skip the '/'
-            endOffset = metaModelIdentifier.find('/', currentOffset);
-            const size_t len {(endOffset == StringView::npos) ? StringView::npos : endOffset - currentOffset};
-            StringView const pathComponent {metaModelIdentifier.substr(currentOffset, len)};
+        // list is empty
+        if (metaModelIdentifier.empty()) {
+            return Result<void>::FromError(CoreErrc::kInvalidMetaModelPath);
+        }
 
-            if (pathComponent.empty()) {
+        // list has only one element
+        if (metaModelIdentifier.find('/') == StringView::npos) {
+            if (!IsValidMetamodelIdentifierPart(metaModelIdentifier)) {
+                return Result<void>::FromError(CoreErrc::kInvalidMetaModelShortname);
+            } else {
+                return Result<void>();
+            }
+        }
+
+        // list has more then one element
+        std::size_t delimeter{0U};
+        std::size_t next_delimeter{0U};
+        StringView path_component;
+        bool first{true};
+
+        while (next_delimeter != StringView::npos) {
+            if (first) {
+                next_delimeter = metaModelIdentifier.find('/', delimeter);
+            } else {
+                delimeter = next_delimeter;
+                next_delimeter = metaModelIdentifier.find('/', delimeter + 1U);
+            }
+
+            if (next_delimeter != StringView::npos) {
+                if (first) {  // first element
+                    path_component = metaModelIdentifier.substr(delimeter, next_delimeter);
+                    first = false;
+                } else {  // element between first and last
+                    path_component = metaModelIdentifier.substr(delimeter + 1U, next_delimeter - delimeter - 1U);
+                }
+            }
+
+            // last element
+            if (next_delimeter == StringView::npos) {
+                path_component = metaModelIdentifier.substr(delimeter + 1U, metaModelIdentifier.length() - delimeter);
+            }
+
+            if (path_component.empty()) {
                 return Result<void>::FromError(CoreErrc::kInvalidMetaModelPath);
             }
-            if (!IsValidMetamodelIdentifierPart(pathComponent)) {
+            if (!IsValidMetamodelIdentifierPart(path_component)) {
                 return Result<void>::FromError(CoreErrc::kInvalidMetaModelShortname);
             }
-        } while (endOffset != StringView::npos);
+        }
 
         return Result<void>();
     }
@@ -81,7 +112,7 @@ class InstanceSpecifier final {
     /// @brief Checks if a given character is a valid character for an identifier.
     ///
     /// uses the IsValidStartChar function to check if the character is a valid start character
-    /// (an alphabetical character), and additionally checks if the character is a digit (0 to 9) 
+    /// (an alphabetical character), and additionally checks if the character is a digit (0 to 9)
     /// or an underscore (_)
     ///
     /// @param func_ a character
@@ -90,7 +121,7 @@ class InstanceSpecifier final {
     constexpr static bool IsValidChar(char ch) noexcept {
         return IsValidStartChar(ch) || (ch >= '0' && ch <= '9') || (ch == '_');
     }
-    
+
     /// @brief Checks whether or not it is a valid metamodel identifier part.
     ///
     /// uses the IsValidStartChar to check if the character is a valid start character (an
@@ -110,13 +141,13 @@ class InstanceSpecifier final {
    public:
     /// @brief Create a new instance of this class
     /// @param metaModelIdentifier  StringView containing the metamodel path
-    /// 
+    ///
     /// @returns a Result object, containing either a syntactically valid InstanceSpecifier or an ErrorCode. The possible
     /// error codes may be @e CoreErrc::kInvalidMetaModelShortname if any of the path elements of @a metaModelIdentifier
     /// are missing/contain invalid characters (or) @e CoreErrc::kInvalidMetaModelPath if the @a metaModelIdentifier is
     /// not a valid path to a model element.
     static Result<InstanceSpecifier> Create(StringView metaModelIdentifier) {
-        Result<void> ret {Validate(metaModelIdentifier)};
+        Result<void> ret{Validate(metaModelIdentifier)};
         if (!ret) {
             return Result<InstanceSpecifier>::FromError(ret.Error());
         }
@@ -126,10 +157,10 @@ class InstanceSpecifier final {
 
     /// @brief Converting Constructor
     /// @param metaModelIdentifier  StringView metamodel identifier (short name path) where path separator is '/'
-    /// 
+    ///
     /// @note When compiled with @e __cpp_exceptions, this constructor will throw
     /// @throws An exception of type @e CoreException if the given metamodel identifier is not valid
-    /// 
+    ///
     explicit InstanceSpecifier(StringView metaModelIdentifier)
         : InstanceSpecifier(
 #if defined(__cpp_exceptions)
@@ -179,7 +210,7 @@ class InstanceSpecifier final {
     /// @brief Method that returns a static view i.e StringView form of the underlying metamodel string
     /// @return StringView over the contents of *this
     StringView ToString() const noexcept {
-    	return mMetaModelIdentifier;
+        return mMetaModelIdentifier;
     }
 
     /// @brief equality operator overload to compare with another InstanceSpecifier
@@ -195,7 +226,7 @@ class InstanceSpecifier final {
     /// @return true in case the contents of *this and @a other denote exactly
     ///         the same model element, else false
     bool operator==(StringView other) const noexcept {
-    	return (ToString() == other);
+        return (ToString() == other);
     }
 
     /// @brief inequality operator overload to compare with another InstanceSpecifier
@@ -214,7 +245,6 @@ class InstanceSpecifier final {
         return !(*this == other);
     }
 
-    
     /// @brief Less than comparison operator overload to compare with other InstanceSpecifier for
     ///        ordering purposes (f.i. when collecting identifiers in maps)
     /// @param other InstanceSpecifier instance to compare this one with
@@ -235,7 +265,6 @@ namespace autosar {
 ///
 /// @traceid{SWS_CORE_08001}
 class InstanceSpecifier final {
-
    private:
     ara::core::StringView mMetaModelIdentifier;
 
@@ -244,23 +273,55 @@ class InstanceSpecifier final {
      *  @traceid{SWS_CORE_10201}
      */
     static Result<void> Validate(StringView metaModelIdentifier) noexcept {
-        // set endOffset  = -1 this is used to identify whether the pattern "/" is
-        // not there in the meta model identifier string
-        // by comparing with StringView::npos
-        std::size_t endOffset {static_cast<std::size_t>(-1)};  // point this to a "virtual leading '/'"
-        do {
-            const size_t currentOffset {endOffset + 1u};  // skip the '/'
-            endOffset = metaModelIdentifier.find('/', currentOffset);
-            const size_t len {(endOffset == StringView::npos) ? StringView::npos : endOffset - currentOffset};
-            StringView const pathComponent {metaModelIdentifier.substr(currentOffset, len)};
+        // list is empty
+        if (metaModelIdentifier.empty()) {
+            return Result<void>::FromError(CoreErrc::kInvalidMetaModelPath);
+        }
 
-            if (pathComponent.empty()) {
+        // list has only one element
+        if (metaModelIdentifier.find('/') == StringView::npos) {
+            if (!IsValidMetamodelIdentifierPart(metaModelIdentifier)) {
+                return Result<void>::FromError(CoreErrc::kInvalidMetaModelShortname);
+            } else {
+                return Result<void>();
+            }
+        }
+
+        // list has more then one element
+        std::size_t delimeter{0U};
+        std::size_t next_delimeter{0U};
+        StringView path_component;
+        bool first{true};
+
+        while (next_delimeter != StringView::npos) {
+            if (first) {
+                next_delimeter = metaModelIdentifier.find('/', delimeter);
+            } else {
+                delimeter = next_delimeter;
+                next_delimeter = metaModelIdentifier.find('/', delimeter + 1U);
+            }
+
+            if (next_delimeter != StringView::npos) {
+                if (first) {  // first element
+                    path_component = metaModelIdentifier.substr(delimeter, next_delimeter);
+                    first = false;
+                } else {  // element between first and last
+                    path_component = metaModelIdentifier.substr(delimeter + 1U, next_delimeter - delimeter - 1U);
+                }
+            }
+
+            // last element
+            if (next_delimeter == StringView::npos) {
+                path_component = metaModelIdentifier.substr(delimeter + 1U, metaModelIdentifier.length() - delimeter);
+            }
+
+            if (path_component.empty()) {
                 return Result<void>::FromError(CoreErrc::kInvalidMetaModelPath);
             }
-            if (!IsValidMetamodelIdentifierPart(pathComponent)) {
+            if (!IsValidMetamodelIdentifierPart(path_component)) {
                 return Result<void>::FromError(CoreErrc::kInvalidMetaModelShortname);
             }
-        } while (endOffset != StringView::npos);
+        }
 
         return Result<void>();
     }
@@ -281,7 +342,7 @@ class InstanceSpecifier final {
     /// @brief Checks if a given character is a valid character for an identifier.
     ///
     /// uses the IsValidStartChar function to check if the character is a valid start character
-    /// (an alphabetical character), and additionally checks if the character is a digit (0 to 9) 
+    /// (an alphabetical character), and additionally checks if the character is a digit (0 to 9)
     /// or an underscore (_)
     ///
     /// @param func_ a character
@@ -290,7 +351,7 @@ class InstanceSpecifier final {
     constexpr static bool IsValidChar(char ch) noexcept {
         return IsValidStartChar(ch) || (ch >= '0' && ch <= '9') || (ch == '_');
     }
-    
+
     /// @brief Checks whether or not it is a valid metamodel identifier part.
     ///
     /// uses the IsValidStartChar to check if the character is a valid start character (an
@@ -308,15 +369,18 @@ class InstanceSpecifier final {
     }
 
    public:
-    /// @brief Create a new instance of this class
+    /// @brief Create a new InstanceSpecifier using the passed StringView.
+    ///
+    /// The possible error codes may be:
+    ///     - @e kInvalidMetaModelShortname if any of the path elements of @a metaModelIdentifier are missing/contain invalid characters, or
+    ///     - @e InvalidMetaModelPath if the @a metaModelIdentifier is not a valid path to a model element
+    ///
     /// @param metaModelIdentifier  StringView containing the metamodel path
-    /// 
-    /// @returns a Result object, containing either a syntactically valid InstanceSpecifier or an ErrorCode. The possible
-    /// error codes may be @e CoreErrc::kInvalidMetaModelShortname if any of the path elements of @a metaModelIdentifier
-    /// are missing/contain invalid characters (or) @e CoreErrc::kInvalidMetaModelPath if the @a metaModelIdentifier is
-    /// not a valid path to a model element.
+    /// @returns a Result object, containing either a syntactically valid InstanceSpecifier or an ErrorCode.
+    ///
+    /// @traceid{SWS_CORE_08032}
     static Result<InstanceSpecifier> Create(StringView metaModelIdentifier) {
-        Result<void> ret {Validate(metaModelIdentifier)};
+        Result<void> ret{Validate(metaModelIdentifier)};
         if (!ret) {
             return Result<InstanceSpecifier>::FromError(ret.Error());
         }
@@ -325,11 +389,11 @@ class InstanceSpecifier final {
     }
 
     /// @brief Converting Constructor
-    /// @param metaModelIdentifier  StringView metamodel identifier (short name path) where path separator is '/'
-    /// 
-    /// @note When compiled with @e __cpp_exceptions, this constructor will throw
+    /// @param metaModelIdentifier  StringView metamodel identifier (short name path) with path separator as '/'
+    ///
+    /// @note When compiled with exceptions enabled, this constructor will throw
     /// @throws An exception of type @e CoreException if the given metamodel identifier is not valid
-    /// 
+    ///
     /// @traceid{SWS_CORE_08021}
     /// @traceid{SWS_CORE_10202}
     explicit InstanceSpecifier(StringView metaModelIdentifier)
@@ -344,14 +408,14 @@ class InstanceSpecifier final {
 
     /// @brief Copy constructor.
     /// @param other  the other instance
-    /// 
-    /// @traceid{SWS_CORE_08022} 
+    ///
+    /// @traceid{SWS_CORE_08022}
     InstanceSpecifier(const InstanceSpecifier& other) : mMetaModelIdentifier(other.mMetaModelIdentifier) {
     }
 
     /// @brief Move constructor.
     /// @param other  the other instance
-    /// 
+    ///
     /// @traceid{SWS_CORE_08023}
     InstanceSpecifier(InstanceSpecifier&& other) noexcept
         : mMetaModelIdentifier(std::move(other.mMetaModelIdentifier)) {
@@ -360,7 +424,7 @@ class InstanceSpecifier final {
     /// @brief Copy assignment operator
     /// @param other  the other instance
     /// @return  a reference to *this
-    /// 
+    ///
     /// @traceid{SWS_CORE_08024}
     InstanceSpecifier& operator=(const InstanceSpecifier& other) {
         if (this != &other) {
@@ -374,7 +438,7 @@ class InstanceSpecifier final {
     /// @brief Move assignment operator
     /// @param other  the other instance
     /// @return  a reference to *this
-    /// 
+    ///
     /// @traceid{SWS_CORE_08025}
     InstanceSpecifier& operator=(InstanceSpecifier&& other) {
         if (this != &other) {
@@ -384,25 +448,25 @@ class InstanceSpecifier final {
     }
 
     /// @brief Destructor
-    /// 
+    ///
     /// @traceid{SWS_CORE_08029}
     ~InstanceSpecifier() noexcept = default;
 
     /// @brief Method that returns a static view i.e StringView form of the underlying metamodel string
     /// @return StringView over the contents of *this
-    /// @note Lifetime of the returned StringView is only guaranteed for the lifetime of the underlying metamodel string
-    ///       i.e the lifetime of *this
-    /// 
+    /// @note Lifetime of the returned StringView is only guaranteed for the lifetime of the underlying
+    ///       metamodel string passed to the constructor of *this.
+    ///
     /// @traceid{SWS_CORE_08041}
     StringView ToString() const noexcept {
-    	return mMetaModelIdentifier;
+        return mMetaModelIdentifier;
     }
 
     /// @brief equality operator overload to compare with another InstanceSpecifier
     /// @param other InstanceSpecifier instance to compare against *this
     /// @return true in case the contents of both *this and @a other denote exactly
     ///         the same model element, else false
-    /// 
+    ///
     /// @traceid{SWS_CORE_08042}
     bool operator==(InstanceSpecifier const& other) const noexcept {
         return (mMetaModelIdentifier == other.mMetaModelIdentifier);
@@ -412,17 +476,17 @@ class InstanceSpecifier final {
     /// @param other StringView instance to compare against contents of *this
     /// @return true in case the contents of *this and @a other denote exactly
     ///         the same model element, else false
-    /// 
-    /// @traceid{SWS_CORE_08043} 
+    ///
+    /// @traceid{SWS_CORE_08043}
     bool operator==(StringView other) const noexcept {
-    	return (ToString() == other);
+        return (ToString() == other);
     }
 
     /// @brief inequality operator overload to compare with another InstanceSpecifier
     /// @param other InstanceSpecifier instance to compare against *this
     /// @return true in case the contents of both *this and @a other do not denote exactly
     ///         the same model element, else true
-    /// 
+    ///
     /// @traceid{SWS_CORE_08044}
     bool operator!=(InstanceSpecifier const& other) const noexcept {
         return !(*this == other);
@@ -432,18 +496,17 @@ class InstanceSpecifier final {
     /// @param other StringView instance to compare against contents of *this
     /// @return true in case the contents of both *this and @a other do not denote exactly
     ///         the same model element, else true
-    /// 
+    ///
     /// @traceid{SWS_CORE_08045}
     bool operator!=(StringView other) const noexcept {
         return !(*this == other);
     }
 
-    
-    /// @brief Less than comparison operator overload to compare with other InstanceSpecifier for
-    ///        ordering purposes (f.i. when collecting identifiers in maps)
+    /// @brief Lesser than comparison operator overload to compare with other InstanceSpecifier for
+    ///        ordering purposes (e.g: when collecting identifiers in maps)
     /// @param other InstanceSpecifier instance to compare this one with
-    /// @return true in case this InstanceSpecifiers is lexically lower than other, else false
-    /// 
+    /// @return true in case the mMetaModelIdentifier of *this is lexically lesser than @a other, else false
+    ///
     /// @traceid{SWS_CORE_08046}
     bool operator<(InstanceSpecifier const& other) const noexcept {
         return mMetaModelIdentifier < other.mMetaModelIdentifier;
@@ -451,52 +514,45 @@ class InstanceSpecifier final {
 };
 
 /// @brief Non-member operator overload to compare a StringView and an InstanceSpecifier for equality
-/// 
-/// @tparam Alloc  the allocator type used to construct the InstanceSpecifier
+///
 /// @param lhs  stringified form of a InstanceSpecifier
 /// @param rhs  an InstanceSpecifier
 /// @returns true in case rhs string representation equals lhs
-/// 
-/// @traceid{SWS_CORE_08081} 
+///
+/// @traceid{SWS_CORE_08081}
 inline bool operator==(StringView lhs, InstanceSpecifier const& rhs) noexcept {
     return lhs == rhs.ToString();
 }
 
 /// @brief Non-member operator overload to compare a StringView and an InstanceSpecifier for inequality
-/// 
-/// @tparam Alloc  the allocator type used to construct the InstanceSpecifier
+///
 /// @param lhs  stringified form of a InstanceSpecifier
 /// @param rhs  an InstanceSpecifier
-/// @returns true in case rhs string representation not equals lhs
-/// 
-/// @traceid{SWS_CORE_08082} 
+/// @returns true in case rhs string representation is not equal to lhs
+///
+/// @traceid{SWS_CORE_08082}
 inline bool operator!=(StringView lhs, InstanceSpecifier const& rhs) noexcept {
     return lhs != rhs.ToString();
 }
 
 }  // namespace autosar
 
-
 /// @brief Non-member operator overload to compare a StringView and an InstanceSpecifier for equality
-/// 
+///
 /// @tparam Alloc  the allocator type used to construct the InstanceSpecifier
 /// @param lhs  stringified form of a InstanceSpecifier
 /// @param rhs  an InstanceSpecifier
 /// @returns true in case rhs string representation equals lhs
-/// 
-/// @traceid{SWS_CORE_08081} 
 inline bool operator==(StringView lhs, InstanceSpecifier const& rhs) noexcept {
     return lhs == rhs.ToString();
 }
 
 /// @brief Non-member operator overload to compare a StringView and an InstanceSpecifier for inequality
-/// 
+///
 /// @tparam Alloc  the allocator type used to construct the InstanceSpecifier
 /// @param lhs  stringified form of a InstanceSpecifier
 /// @param rhs  an InstanceSpecifier
 /// @returns true in case rhs string representation not equals lhs
-/// 
-/// @traceid{SWS_CORE_08082} 
 inline bool operator!=(StringView lhs, InstanceSpecifier const& rhs) noexcept {
     return lhs != rhs.ToString();
 }

@@ -1,18 +1,14 @@
-//=============================================================================
+//===============================================================================================
 // C O P Y R I G H T
-//-----------------------------------------------------------------------------
-// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
+//-----------------------------------------------------------------------------------------------
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
-// This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
-// distribution is an offensive act against international law and may be
-// prosecuted under federal law. Its content is company confidential.
-//=============================================================================
-//
-/// @file      SamplePtr.hpp
-/// @brief     Class for Sample Pointers
-/// @copyright Robert Bosch GmbH 2021
-/// @author    crg2fe
-//=============================================================================
+// The reproduction, distribution and utilization of this file as
+// well as the communication of its contents to others without express
+// authorization is prohibited. Offenders will be held liable for the
+// payment of damages. All rights reserved in the event of the grant
+// of a patent, utility model or design.
+//===============================================================================================
 
 #ifndef ARA_COM_SAMPLE_PTR_HPP
 #define ARA_COM_SAMPLE_PTR_HPP
@@ -84,34 +80,40 @@ public:
     }
 
     /// @brief Move assignment operator.
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false); */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false);
     SamplePtr& operator=(SamplePtr&& other) noexcept
     {
         if (this != &other)
         {
             Reset(nullptr);
             static_cast<void>(PipcLoanedPtr::operator=(std::move(other)));
-            checkStatus_           = other.checkStatus_;
-            deleteAction_          = std::move(other.deleteAction_);
+            checkStatus_  = other.checkStatus_;
+            deleteAction_ = std::move(other.deleteAction_);
         }
         return *this;
     }
 
     /// @brief Assignment of nullptr_t.
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false); */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false);
     SamplePtr& operator=(std::nullptr_t) noexcept
     {
         Reset(nullptr);
         return *this;
     }
 
-    /// @brief Dereference the stored pointer.
-    using PipcLoanedPtr::operator*;
-    using PipcLoanedPtr::operator->;
+    // RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false);
+    /// @brief Dereference Star operator.
+    SampleType& operator*() const noexcept
+    {
+        return *this->get();
+    }
+
+    // RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false);
+    /// @brief Arrow operator.
+    SampleType* operator->() const noexcept
+    {
+        return this->get();
+    }
 
     /// @brief Check if the stored pointer is null.
     using PipcLoanedPtr::operator bool;
@@ -137,7 +139,7 @@ public:
     }
 
     /// @brief Return the stored object.
-    constexpr SampleType* Get() const noexcept
+    SampleType* Get() const noexcept
     {
         return PipcLoanedPtr::get();
     }
@@ -148,7 +150,7 @@ public:
      * @remark
      * @ID{[SWS_CM_EXT_90420_1]}
      */
-    constexpr ProfileCheckStatus GetProfileCheckStatus() const noexcept
+    ProfileCheckStatus GetProfileCheckStatus() const noexcept
     {
         return checkStatus_;
     }

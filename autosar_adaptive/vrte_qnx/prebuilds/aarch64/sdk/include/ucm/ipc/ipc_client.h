@@ -1,16 +1,18 @@
-//==============================================================================
-// C O P Y R I G H T
-//------------------------------------------------------------------------------
-// Copyright (c) 2024 by Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+// =============================================================================
+//  C O P Y R I G H T
+// -----------------------------------------------------------------------------
+//  Copyright (c) 2025 by Robert Bosch GmbH and ETAS GmbH. All rights reserved.
 //
-// This file is property of Robert Bosch GmbH and ETAS GmbH. Any unauthorized copy, use or
-// distribution is an offensive act against international law and may be
-// prosecuted under federal law. Its content is company confidential.
-//==============================================================================
+//  The reproduction, distribution and utilization of this file as
+//  well as the communication of its contents to others without express
+//  authorization is prohibited. Offenders will be held liable for the
+//  payment of damages. All rights reserved in the event of the grant
+//  of a patent, utility model or design.
+// =============================================================================
 
 /// @file         ucm/ipc/ipc_client.h
 /// @brief
-/// @copyright    Robert Bosch GmbH and ETAS GmbH 2024
+/// @copyright    Robert Bosch GmbH and ETAS GmbH 2025
 /// @author       Vesselin Mladenov
 /// @version
 /// @remarks
@@ -74,10 +76,15 @@ public:
 
 protected:
     /// @brief Waiting time till rety of connect
+    // coverity[autosar_cpp14_a0_1_1_violation:FALSE] #49860: The value assigned to this variable is used.
     static constexpr unsigned int CONNECT_RETRY_TIME_MS{100U};
+
     /// @brief Timeout for receive
+    // coverity[autosar_cpp14_a0_1_1_violation:FALSE] #49860: The value assigned to this variable is used.
     static constexpr unsigned int TIMEOUT_MS{10000U};
+
     /// @brief Sleep time for waiting for response
+    // coverity[autosar_cpp14_a0_1_1_violation:FALSE] #49860: The value assigned to this variable is used.
     static constexpr unsigned int SLEEPTIME_MS{50U};
     PIPC_SOCKET pipc_{};
 };

@@ -1,0 +1,50 @@
+//=============================================================================
+// C O P Y R I G H T
+//-----------------------------------------------------------------------------
+// Copyright (c) 2024 DENSO CORPORATION. All rights reserved.
+//
+// The reproduction, distribution and utilization of this file as
+// well as the communication of its contents to others without express
+// authorization is prohibited. Offenders will be held liable for the
+// payment of damages. All rights reserved in the event of the grant
+// of a patent, utility model or design.
+//=============================================================================
+
+/**
+ * \file
+ */
+
+#ifndef LIBSOMEIP__VERSION_H_
+#define LIBSOMEIP__VERSION_H_
+
+// clang-format off
+#define COM_SOMEIP_VERSION_MAJOR 12
+#define COM_SOMEIP_VERSION_MINOR 2
+#define COM_SOMEIP_VERSION_PATCH 3
+#define COM_SOMEIP_VERSION_STRING "12.2.3"
+#define COM_SOMEIP_VERSION_CONTROL_ID "d3ca9675ceeeeb22c67e6def27db6ef6795b861c"
+// clang-format on
+
+#include <ara/core/extension/version_info.h>
+
+namespace apext
+{
+namespace com
+{
+namespace someip
+{
+
+ara::core::extension::VersionInfoView Version() noexcept
+{
+    return ara::core::extension::VersionInfoView(COM_SOMEIP_VERSION_MAJOR,
+                                                 COM_SOMEIP_VERSION_MINOR,
+                                                 COM_SOMEIP_VERSION_PATCH,
+                                                 COM_SOMEIP_VERSION_STRING,
+                                                 COM_SOMEIP_VERSION_CONTROL_ID);
+}
+
+} // namespace someip
+} // namespace com
+} // namespace apext
+
+#endif // LIBSOMEIP__VERSION_H_

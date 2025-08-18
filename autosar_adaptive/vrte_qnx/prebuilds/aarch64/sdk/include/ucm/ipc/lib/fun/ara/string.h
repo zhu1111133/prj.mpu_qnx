@@ -19,7 +19,11 @@
 #ifndef UCMS_IPC__UCM_IPC_LIB_FUN_ARA__STRING_H_
 #define UCMS_IPC__UCM_IPC_LIB_FUN_ARA__STRING_H_
 
+// RULECHECKER_comment(1, 4, check_pragma_usage, "suppressed warning as error from imported files", false);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #include <ara/core/string.h>
+#pragma GCC diagnostic pop
 
 #include "ucm/ipc/lib/fun/memory.h"
 

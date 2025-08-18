@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2023-2025 ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -15,6 +15,7 @@
 
 #include "ara/core/map.h"
 #include "ara/core/string.h"
+#include "config/dds/Service.hpp"
 #include "config/ipc/Service.hpp"
 #include "config/someip/Service.hpp"
 #include "utils/Logger.hpp"
@@ -103,6 +104,38 @@ public:
     }
 
     /**
+     * @brief Get the Dds Provided Instance object.
+     */
+    const aradds::ProvidedServiceInstance* getDdsProvidedInstance(const ara::com::InstanceIdentifier& identifier,
+                                                                  const char* interfaceName) const
+    {
+        if (comFb == nullptr)
+        {
+            return nullptr;
+        }
+
+        return getInstance<const aradds::ProvidedServiceInstance*>(identifier,
+                                                                   interfaceName,
+                                                                   comFb->providedDdsInstances());
+    }
+
+    /**
+     * @brief Get the Dds Required Instance object.
+     */
+    const aradds::RequiredServiceInstance* getDdsRequiredInstance(const ara::com::InstanceIdentifier& identifier,
+                                                                  const char* interfaceName) const
+    {
+        if (comFb == nullptr)
+        {
+            return nullptr;
+        }
+
+        return getInstance<const aradds::RequiredServiceInstance*>(identifier,
+                                                                   interfaceName,
+                                                                   comFb->requiredDdsInstances());
+    }
+
+    /**
      * @brief Check if the specifier is known and return all matching identifiers.
      */
     ara::core::Result<ara::com::InstanceIdentifierContainer> ResolveInstanceIDs(ara::core::InstanceSpecifier modelName);
@@ -156,7 +189,11 @@ private:
         for (const auto& instance : *instances)
         {
             auto instanceId{instance->instanceId()};
+            // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
+            // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
             auto serviceId{instance->deployment()->serviceId()};
+            // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
+            // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
             if ((identifier.getInstanceId() == instanceId)
                 && (instance->deployment()->serviceInterfaceName() != nullptr)
                 && (instance->deployment()->serviceInterfaceName()->str() == interfaceName))
@@ -204,16 +241,19 @@ private:
                   << " minor version: " << instance->deployment()->minorVersion() << std::endl;
 
         auto deployment{instance->deployment()};
+        // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
+        // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         if (deployment->events())
         {
             for (const auto& event : *deployment->events())
             {
                 // coverity[NULL_RETURNS] The return value of c_str() cannot be nullptr.
                 // coverity[cert_exp34_c_violation] The return value of c_str() cannot be nullptr.
-                std::cout << "Event name: " << event->name()->c_str() << " id: " << event->id()
+                std::cout << "Event name: " << event->name()->c_str() /*<< " id: " << event->id() //WI 82222
                           << " serialization size: " << event->maxSerializationSize()
                           << " maxslotsperpublisher: " << event->maxPublisherSlots()
-                          << " maxsubscriberslots: " << event->maxSubscriberSlots() << std::endl;
+                          << " maxsubscriberslots: " << event->maxSubscriberSlots() << std::endl*/
+                    ;
             }
         }
         if (deployment->methods())
@@ -241,8 +281,10 @@ private:
                     const auto& notifier = field->notifier();
                     // coverity[NULL_RETURNS] The return value of c_str() cannot be nullptr.
                     // coverity[cert_exp34_c_violation] The return value of c_str() cannot be nullptr.
-                    std::cout << "  >>> Notifier name: " << notifier->name()->c_str() << " id: " << notifier->id()
-                              << " serialization size: " << notifier->maxSerializationSize() << std::endl;
+                    std::cout << "  >>> Notifier name: "
+                              << notifier->name()->c_str() /*<< " id: " << notifier->id() //WI 82222
+                              << " serialization size: " << notifier->maxSerializationSize()*/
+                              << std::endl;
                 }
                 if (field->getter())
                 {

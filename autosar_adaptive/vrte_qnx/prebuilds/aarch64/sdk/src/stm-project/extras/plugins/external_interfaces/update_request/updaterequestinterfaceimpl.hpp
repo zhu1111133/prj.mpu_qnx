@@ -1,7 +1,7 @@
 //=============================================================================
 // C O P Y R I G H T
 //-----------------------------------------------------------------------------
-// Copyright (c) 2018-2024 by DENSO Corporation. All rights reserved.
+// Copyright (c) 2018-2025 by DENSO Corporation. All rights reserved.
 //
 // This file is property of DENSO Corporation. Any unauthorized copy, use or
 // distribution is an offensive act against international law and may be
@@ -10,7 +10,7 @@
 //
 /// @file      extras/plugins/external_interfaces/update_request/updaterequestinterfaceimpl.hpp
 /// @brief     UpdateRequest interface implementation header file
-/// @copyright DENSO Corporation 2018-2024
+/// @copyright DENSO Corporation 2018-2025
 /// @author    PiNTeam EM/STM Team
 //
 //=============================================================================
@@ -235,9 +235,6 @@ private:
     ara::core::Promise<ara::sm::update_request::OutputResetMachine>         m_resetMachinePromise{};
     ara::core::Promise<ara::sm::update_request::OutputPrepareRollback>      m_prepareRollbackPromise{};
 
-    // Flag to control the reloading of the EcuCfg
-    bool m_reloadEcuCfgRequired = false;
-
     // Flag to control whether alive tokens should sent.
     bool m_stopAliveResponse = false;
 
@@ -258,19 +255,19 @@ private:
 
     const String m_interfacePluginName{"PLUGIN_UPDATE_REQUEST"};
 
-    // We define a memory resource to be used for the allocator. Roughly, this is the memory location
-    // where the data will be stored. 
-    ara::core::pmr::safe_memory_resource promiseResource_{
-        ara::core::pmr::get_storage_requirement_of_promise<ara::sm::update_request::OutputVerifyUpdate, 80>()};
-
-    // We define an allocator used later to allocate the promise. 
-    ara::core::pmr::polymorphic_allocator<ara::sm::update_request::OutputVerifyUpdate> promiseAllocatorVerifyupdate_{&promiseResource_};
-    ara::core::pmr::polymorphic_allocator<ara::sm::update_request::OutputRequestUpdateSession> promiseAllocatorRequestUpdateSession_{&promiseResource_};
-    ara::core::pmr::polymorphic_allocator<ara::sm::update_request::OutputPrepareUpdate> promiseAllocatorPrepareUpdate_{&promiseResource_};
-    ara::core::pmr::polymorphic_allocator<ara::sm::update_request::OutputStopUpdateSession> promiseAllocatorStopUpdateSession_{&promiseResource_};
-    ara::core::pmr::polymorphic_allocator<ara::sm::update_request::OutputPrepareRollback> promiseAllocatorPrepareRollback_{&promiseResource_};
-    ara::core::pmr::polymorphic_allocator<ara::sm::update_request::OutputResetMachine> promiseAllocatorResetMachine_{&promiseResource_};
-    
+    // We define an allocator used later to allocate the promise.
+    ara::core::pmr::polymorphic_allocator<ara::sm::update_request::OutputVerifyUpdate> promiseAllocatorVerifyupdate_{
+        bosch::vrte::stm::StmMemoryPool::get().get_memory_resource()};
+    ara::core::pmr::polymorphic_allocator<ara::sm::update_request::OutputRequestUpdateSession>
+        promiseAllocatorRequestUpdateSession_{bosch::vrte::stm::StmMemoryPool::get().get_memory_resource()};
+    ara::core::pmr::polymorphic_allocator<ara::sm::update_request::OutputPrepareUpdate> promiseAllocatorPrepareUpdate_{
+        bosch::vrte::stm::StmMemoryPool::get().get_memory_resource()};
+    ara::core::pmr::polymorphic_allocator<ara::sm::update_request::OutputStopUpdateSession>
+        promiseAllocatorStopUpdateSession_{bosch::vrte::stm::StmMemoryPool::get().get_memory_resource()};
+    ara::core::pmr::polymorphic_allocator<ara::sm::update_request::OutputPrepareRollback>
+        promiseAllocatorPrepareRollback_{bosch::vrte::stm::StmMemoryPool::get().get_memory_resource()};
+    ara::core::pmr::polymorphic_allocator<ara::sm::update_request::OutputResetMachine> promiseAllocatorResetMachine_{
+        bosch::vrte::stm::StmMemoryPool::get().get_memory_resource()};
 
     // Return values of update methods.
     // coverity[autosar_cpp14_a0_1_1_violation:FALSE] #49860, variable is used in cpp file
@@ -288,10 +285,6 @@ private:
     // coverity[autosar_cpp14_a0_1_1_violation:FALSE] #49860, variable is used in cpp file
     static const stmStateManagementErrorType STATUS_RESET_MACHINE_FAILED{11U};
 
-    // Data for a MachineFG reset request.
-    /* RULECHECKER_comment(2, 1, check_c_style_array,
-    "False positive: static constexpr data member of a C-style array type are an exception and allowed", false);*/
-    const String MACHINE_FG_RESET_DATA{"MachineFG;RestartOS"};      // TODO remove this variable, since this plugin no longer has visibility about the Restart procedure
 };  // class CUpdateRequestSkeletonImpl
 
 }  // namespace eh

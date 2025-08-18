@@ -29,13 +29,13 @@ struct TimePrecisionMeasurement final {
     ///
     /// Range: 0..4294967295 (4 Byte)
     /// @traceid{SWS_TS_01401}
-    std::uint32_t glbSeconds;
+    std::uint32_t glbSeconds{};
 
     /// @brief Nanoseconds of the Local Time Base directly after synchronization with the Global Time Base
     ///
     /// Range: 0..999999999 (4 Byte)
     /// @traceid{SWS_TS_01402}
-    std::uint32_t glbNanoSeconds;
+    std::uint32_t glbNanoSeconds{};
 
     /// @brief TimeBaseStatus Time Base Status of the Local Time Base directly after synchronization with the Global
     /// Time Base TIMEOUT 0x01            Bit 0 (LSB): 0x00: No Timeout on receiving Synchronisation Messages 0x01:
@@ -52,33 +52,33 @@ struct TimePrecisionMeasurement final {
     /// possible, i.e. any of the bits TIMEOUT, TIMELEAP_FUTURE, TIMELEAP_PAST and SYNC_TO_GATEWAY can only be set if
     /// the GLOBAL_TIME_BASE bit is set.
     /// @traceid{SWS_TS_01403}
-    std::uint8_t timeBaseStatus;
+    std::uint8_t timeBaseStatus{};
     /// @brief Least significant 32 bit of the Virtual Local Time directly after synchronization with the Global Time
     /// Base
     ///
     /// Range: 0..4294967295 (4 Byte)
     /// @traceid{SWS_TS_01404}
-    std::uint32_t virtualLocalTimeLow;
+    std::uint32_t virtualLocalTimeLow{};
     /// @brief Calculated Rate Deviation directly after rate deviation measurement
     ///
     /// Range: 0..+-32000 (2 Byte)
     /// @traceid{SWS_TS_01405}
-    std::int16_t rateDeviation;
+    std::int16_t rateDeviation{};
     /// @brief Seconds of the Local Time Base directly before synchronization with the Global Time Base
     ///
     /// Range: 0..4294967295 (4 Byte)
     /// @traceid{SWS_TS_01406}
-    std::uint32_t locSeconds;
+    std::uint32_t locSeconds{};
     /// @brief Nanoseconds of the Local Time Base directly before synchronization with the Global Time Base
     ///
     /// Range: 0..999999999 (4 Byte)
     /// @traceid{SWS_TS_01407}
-    std::uint32_t locNanoSeconds;
+    std::uint32_t locNanoSeconds{};
     /// @brief Current propagation delay in nanoseconds
     ///
     /// Range: 0..4294967295 (4 Byte)
     /// @traceid{SWS_TS_01408}
-    std::uint32_t pathDelay;
+    std::uint32_t pathDelay{};
 };
 
 }  // namespace tsync

@@ -63,7 +63,7 @@ void TSync_CloseTimebase(TSync_TimeBaseHandleType timeBaseHandle);
  *                              E_NOT_OK:   failed
  */
 TSync_ReturnType TSync_BusSetGlobalTime(TSync_TimeBaseHandleType timeBaseHandle,
-                                        const TSync_TimeStampType* globalTimePtr, 
+                                        const TSync_TimeStampType* globalTimePtr,
                                         const TSync_UserDataType* userDataPtr,
                                         const TSync_MeasurementType* measureDataPtr,
                                         const TSync_VirtualLocalTimeType* localTimePtr);
@@ -95,16 +95,6 @@ TSync_ReturnType TSync_BusGetGlobalTime(TSync_TimeBaseHandleType timeBaseHandle,
 TSync_ReturnType TSync_GetCurrentVirtualLocalTime(TSync_TimeBaseHandleType timeBaseHandle,
                                                   TSync_VirtualLocalTimeType* localTimePtr);
 
-/**
- * @brief Triggers transmission of timestamp updates on the bus
- * @details
- * This function shall trigger the transmission of timestamp updates on the bus.
- * Function shall be only used for a valid timeBaseHandle.
- * @param[in] timeBaseHandle    Handle to Time Base
- * @return TSync_ReturnType         E_OK:   successful
- *                              E_NOT_OK:   failed
- */
-TSync_ReturnType TSync_TransmitGlobalTime(TSync_TimeBaseHandleType timeBaseHandle);
 
 /**
  * @brief Registers a function for triggering transmission of timestamp updates on the bus
@@ -138,11 +128,12 @@ TSync_ReturnType TSync_SetTimeoutStatus(TSync_TimeBaseHandleType timeBaseHandle)
  * The configuration for the given timebase is read and filled into the passed in configuration
  * structure.
  * @param[in]  timeBaseHandle                 Handle to Time Base
+ * @param[in]  role_requested                 Role of the Time Base
  * @param[out] TSync_TimeBaseConfiguration    timebase configuration
  * @return TSync_ReturnType                       E_OK:   successful
  *                                            E_NOT_OK:   failed
  */
-TSync_ReturnType TSync_GetTimebaseConfiguration(TSync_TimeBaseHandleType timeBaseHandle, TSync_TimeBaseConfiguration* config);
+TSync_ReturnType TSync_GetTimebaseConfiguration(TSync_TimeBaseHandleType timeBaseHandle, TSync_Role role_requested, TSync_TimeBaseConfiguration* config);
 
 #ifdef __cplusplus
 } /* extern "C" */

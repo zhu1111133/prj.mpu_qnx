@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// © 2021-2024, Robert Bosch GmbH and ETAS GmbH and DENSO Corporation. All rights reserved
+// © 2021-2025, Robert Bosch GmbH and ETAS GmbH and DENSO Corporation. All rights reserved
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -21,6 +21,7 @@
 #include "ServerMsg.hpp"
 #include "pipc/network/Listener.hpp"
 #include "pipc/proc_reg/Client.hpp"
+#include "pipc/queue/SpScQueue.hpp"
 #include "pipc/rte/IRuntime.hpp"
 #include "pipc/utils/ErrorHandler.hpp"
 #include "pipc/utils/FastSemaphore.hpp"
@@ -88,9 +89,9 @@ public:
      * Upon exiting this function, it is ensured that all threads have passed the synchronization point.
      *
      * @remark
-     * Note that the thread synchronization needs its own synchronization mutex and signal to not interfere
-     * with concurrent message reception. Otherwise a locked mutex due to a thread synchronization and
-     * an attempt to lock the same in the message reception would lead to a deadlock.
+     * Only the threads handled by process sockets are synced. The sd socket is not, and operations that
+     * might interfere with the sync (SocketOnlineNotification/ProviderOnlineNotification...) shall be done
+     * under the same mutex which is used in threadSync.
      */
     void threadSync();
 
@@ -138,17 +139,14 @@ public:
     /** @brief Set the connection thread pool size. */
     void setConnectionThreadPoolSize(const uint8_t threadPoolSize);
 
-
 protected:
     /** @brief Private constructor with RAII initialization. */
     Runtime(const char* name);
 
 private:
-     /** @brief Constructor used for testing. */
-     // clang-format off
-     /* RULECHECKER_comment(3, 1, check_incomplete_data_member_construction, "Constructor initialization will not work as the attributes of the class are dependent one of another, so attributes initialization is preferred in this case.", true_no_defect) */
-     // clang-format on
-     // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is used for testing.
+    /** @brief Constructor used for testing. */
+    // RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Constructor initialization will not work as the attributes of the class are dependent one of another, so attributes initialization is preferred in this case.", true_no_defect)
+    // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is used for testing.
     Runtime() : rte::IRuntime()
     {
     }
@@ -198,6 +196,9 @@ private:
     /** @brief Method that will be called in case of Connection Refused. */
     void receiveConnectionRefusedNotification();
 
+    /** @brief Function that will process notification msgs. */
+    void notificationWorker();
+
     /**
      * @brief Wrapper to send a message to the daemon.
      *
@@ -219,14 +220,12 @@ private:
     ProcConnectionRegistry procConnectionsRegistry_{};
     /** @brief Container with all Apps managed by the runtime. */
     AppContainer apps_{};
-    // clang-format off
-    /* RULECHECKER_comment(3, 1, check_incomplete_data_member_construction, "std::mutex cannot be initialized with the default initializer in C++14.", true_no_defect) */
-    // clang-format on
+
+    // RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "std::mutex cannot be initialized with the default initializer in C++14.", true_no_defect)
     /** @brief Mutex protecting the app registry. */
     std::mutex appsMutex_;
-    // clang-format off
-    /* RULECHECKER_comment(3, 1, check_incomplete_data_member_construction, "std::mutex cannot be initialized with the default initializer in C++14.", true_no_defect) */
-    // clang-format on
+
+    // RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "std::mutex cannot be initialized with the default initializer in C++14.", true_no_defect)
     /** @brief Mutex for doing an atomic transaction over multiple threads. */
     std::mutex transactionMutex_;
     /** @brief Signal for doing an atomic transaction over multiple threads. */
@@ -235,15 +234,20 @@ private:
     ReturnCode lastRegisterResponse_{};
     /** @brief Counter for the thread synchronization. */
     std::atomic<size_t> threadSyncCnt_{};
-    // clang-format off
-    /* RULECHECKER_comment(3, 1, check_incomplete_data_member_construction, "std::mutex cannot be initialized with the default initializer in C++14.", true_no_defect) */
-    // clang-format on
+
+    // RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "std::mutex cannot be initialized with the default initializer in C++14.", true_no_defect)
     /** @brief Mutex for the thread synchronization. */
     std::mutex threadSyncMutex_;
     /** @brief Signal for the thread synchronization. */
     utils::FastSemaphore threadSyncSignal_{0, false};
     /** @brief The client instance for proc registration. */
     proc_reg::Client client_{};
+    /** @brief Semaphore used for processing notification msgs. */
+    utils::FastSemaphore notificationSemaphore_{0, false};
+    /** @brief Queue containing the server notifications. */
+    pipc::queue::SpScQueue<ServerMsgs::Container, 255U> notificationMsgs_{};
+    /** @brief Thread executing notificationWorker(). */
+    std::thread notificationWorkerThread_{};
 };
 
 } // namespace sd

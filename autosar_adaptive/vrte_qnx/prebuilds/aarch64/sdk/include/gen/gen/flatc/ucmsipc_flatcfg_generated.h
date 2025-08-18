@@ -17,11 +17,11 @@ class UCMSIPC : public FcBase<UCMSIPC> {
 private:
 /* coverity[autosar_cpp14_a0_1_3_violation] The private method _versionMajor() is used by CRTP class FcBase<UCMSIPC> and intentionally not accessible through the user API. */
   static constexpr int32_t _versionMajor() noexcept {
-    return static_cast<int32_t>(1L);
+    return static_cast<int32_t>(2L);
   }
 /* coverity[autosar_cpp14_a0_1_3_violation] The private method _versionMinor() is used by CRTP class FcBase<UCMSIPC> and intentionally not accessible through the user API. */
   static constexpr int32_t _versionMinor() noexcept {
-    return static_cast<int32_t>(1L);
+    return static_cast<int32_t>(0L);
   }
 /* coverity[autosar_cpp14_a0_1_3_violation] The private method _name() is used by CRTP class FcBase<UCMSIPC> and intentionally not accessible through the user API. */
   static constexpr const char * _name() noexcept {

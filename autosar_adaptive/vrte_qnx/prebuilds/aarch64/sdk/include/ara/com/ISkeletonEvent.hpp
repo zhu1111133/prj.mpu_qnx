@@ -1,12 +1,13 @@
-//=============================================================================
+//==================================================================================================
 // C O P Y R I G H T
-//-----------------------------------------------------------------------------
-// Copyright (c) 2020 by Robert Bosch GmbH. All rights reserved.
+// -------------------------------------------------------------------------------------------------
+// Copyright (c) 2021-2024 by Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
-// This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
-// distribution is an offensive act against international law and may be
-// prosecuted under federal law. Its content is company confidential.
-//=============================================================================
+// The reproduction, distribution and utilization of this file as well as the communication of its
+// contents to others without express authorization is prohibited. Offenders will be held liable for
+// the payment of damages. All rights reserved in the event of the grant of a patent, utility model
+// or design.
+//==================================================================================================
 //
 /// @file      ISkeletonEvent.hpp
 /// @brief     Interface class for skeleton events
@@ -77,9 +78,7 @@ public:
      * \remark
      * @ID{[SWS_CM_EXT_00162_1]}
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     virtual ara::core::Result<void> Send(const SampleType& data) = 0;
 
     /**

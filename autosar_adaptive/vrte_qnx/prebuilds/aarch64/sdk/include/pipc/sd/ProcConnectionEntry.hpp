@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -13,8 +13,8 @@
 #ifndef PIPC_SD_PROCCONNECTIONENTRY_HPP
 #define PIPC_SD_PROCCONNECTIONENTRY_HPP
 
-#include "ProcConnectionListener.hpp"
 #include "ProcSocketId.hpp"
+#include "pipc/network/ConnectionListener.hpp"
 #include "pipc/transport/Runtime.hpp"
 
 namespace pipc
@@ -52,7 +52,7 @@ struct ProcConnectionEntry final
     /** @brief Socket that allows communication with other processes. */
     network::Socket socket{};
     /** @brief Listener on the socket. */
-    ProcConnectionListener<transport::MsgDispatcher> listener;
+    network::ConnectionListener<transport::MsgDispatcher> listener;
 };
 
 } // namespace sd

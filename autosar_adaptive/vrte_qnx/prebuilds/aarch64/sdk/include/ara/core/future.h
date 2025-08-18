@@ -52,8 +52,8 @@ class Promise;
 ///
 /// @traceid{SWS_CORE_00361}
 enum class future_status : uint8_t {
-    kReady = 1,  ///< the shared state is ready
-    kTimeout,    ///< the shared state did not become ready before the specified timeout has passed
+    ready = 1,  ///< the shared state is ready
+    timeout,    ///< the shared state did not become ready before the specified timeout has passed
 };
 
 /// @brief out streaming operator overloaded for future exception
@@ -271,9 +271,9 @@ class Future final {
     future_status wait_for(std::chrono::duration<Rep, Period> const& timeout_duration) const {
         check_shared_state();
         if (delegate_future_.wait_for(timeout_duration) == std::future_status::ready) {
-            return future_status::kReady;
+            return future_status::ready;
         } else {
-            return future_status::kTimeout;
+            return future_status::timeout;
         }
     }
 
@@ -291,9 +291,9 @@ class Future final {
     future_status wait_until(std::chrono::time_point<Clock, Duration> const& deadline) const {
         check_shared_state();
         if (delegate_future_.wait_until(deadline) == std::future_status::ready) {
-            return future_status::kReady;
+            return future_status::ready;
         } else {
-            return future_status::kTimeout;
+            return future_status::timeout;
         }
     }
 
@@ -1070,9 +1070,9 @@ class Future<void, E> final {
     future_status wait_for(std::chrono::duration<Rep, Period> const& timeout_duration) const {
         check_shared_state();
         if (delegate_future_.wait_for(timeout_duration) == std::future_status::ready) {
-            return future_status::kReady;
+            return future_status::ready;
         } else {
-            return future_status::kTimeout;
+            return future_status::timeout;
         }
     }
 
@@ -1090,9 +1090,9 @@ class Future<void, E> final {
     future_status wait_until(std::chrono::time_point<Clock, Duration> const& deadline) const {
         check_shared_state();
         if (delegate_future_.wait_until(deadline) == std::future_status::ready) {
-            return future_status::kReady;
+            return future_status::ready;
         } else {
-            return future_status::kTimeout;
+            return future_status::timeout;
         }
     }
 

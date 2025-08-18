@@ -58,10 +58,8 @@ private:
             // Pointer addition until the end is reached or an occupied entry is found
             do
             {
-                // clang-format off
                 // coverity[autosar_cpp14_m5_0_15_violation] The pointer arithmetic is used to get the next memory location of the allocated array with overflow checking.
                 value++;
-                // clang-format on
             } while (value != end && !value->occupied);
 
             return *this;
@@ -270,6 +268,7 @@ private:
     /** @brief Number of occupied entries. */
     size_t size_{0UL};
     /** @brief Iterator to the end of the array. */
+    // coverity[autosar_cpp14_a5_2_5_violation] The invalidIt_ iterator is intentionally set to an out-of-bounds state (entries_[MaxMembers]) to represent an invalid iterator, which aligns with its intended use as indicated by its name.
     Iterator invalidIt_{entries_[MaxMembers], entries_[MaxMembers]};
     /** @brief Entries array. */
     mutable std::array<EntryInfo, MaxMembers> entries_{};

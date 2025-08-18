@@ -1,12 +1,13 @@
-//=============================================================================
+//==================================================================================================
 // C O P Y R I G H T
-//-----------------------------------------------------------------------------
-// Copyright (c) 2021 by Robert Bosch GmbH. All rights reserved.
+// -------------------------------------------------------------------------------------------------
+// Copyright (c) 2020-2024 by Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
-// This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
-// distribution is an offensive act against international law and may be
-// prosecuted under federal law. Its content is company confidential.
-//=============================================================================
+// The reproduction, distribution and utilization of this file as well as the communication of its
+// contents to others without express authorization is prohibited. Offenders will be held liable for
+// the payment of damages. All rights reserved in the event of the grant of a patent, utility model
+// or design.
+//==================================================================================================
 //
 /// @file      com_error_domain.h.hpp
 /// @brief     Definition of COM Error Domain
@@ -129,7 +130,7 @@ public:
     const char* Name() const noexcept override
     {
         return "Com";
-    };
+    }
 
     /**
      * \brief Translate an error code value into a text message.
@@ -139,9 +140,7 @@ public:
      * \remark
      * @ID{[SWS_CM_EXT_11332_1]}
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_max_cyclomatic_complexity, "The logic within each case is simple and does not contribute to a high complexity.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_max_cyclomatic_complexity, "The logic within each case is simple and does not contribute to a high complexity.", true_no_defect)
     const char* Message(ara::core::ErrorDomain::CodeType errorCode) const noexcept override
     {
         Errc const code{static_cast<Errc>(errorCode)};
@@ -179,7 +178,8 @@ public:
             returnMessage = "Not Sufficient memory resources can be allocated.";
             break;
         case Errc::kIllegalUseOfAllocate:
-            returnMessage = "The allocation was illegally done via custom allocator (i.e. not via shared memory allocation).";
+            returnMessage
+                = "The allocation was illegally done via custom allocator (i.e. not via shared memory allocation).";
             break;
         case Errc::kServiceNotOffered:
             returnMessage = "Service not offered.";
@@ -188,10 +188,12 @@ public:
             returnMessage = "Communication link is broken.";
             break;
         case Errc::kCommunicationStackError:
-            returnMessage = "Communication Stack Error, e.g. network stack, network binding, or communication framework reports an error.";
+            returnMessage = "Communication Stack Error, e.g. network stack, network binding, or communication "
+                            "framework reports an error.";
             break;
         case Errc::kInstanceIDCouldNotBeResolved:
-            returnMessage = "ResolveInstanceIDs() failed to resolve InstanceID from InstanceSpecifier, i.e. is not mapped correctly.";
+            returnMessage = "ResolveInstanceIDs() failed to resolve InstanceID from InstanceSpecifier, i.e. is not "
+                            "mapped correctly.";
             break;
         case Errc::kMaxSampleCountNotRealizable:
             returnMessage = "Provided maxSampleCount not realizable.";
@@ -222,9 +224,7 @@ public:
      * \remark
      * @ID{[SWS_CM_EXT_11333_1]}
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "required parameters are passed by const reference, so it's cheap to copy and doesn't impact performance", false) */
-    // clang-format on
+    // RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "required parameters are passed by const reference, so it's cheap to copy and doesn't impact performance", false)
     [[noreturn]] void ThrowAsException(ara::core::ErrorCode const& errorCode) const noexcept(false) override
     {
         ara::core::ThrowOrTerminate<Exception>(errorCode);

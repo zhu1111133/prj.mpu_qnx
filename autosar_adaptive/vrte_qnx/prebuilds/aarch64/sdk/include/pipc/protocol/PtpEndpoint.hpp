@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -33,10 +33,9 @@ namespace protocol
 template<typename TNetworkLayer, typename TTransportLayer, typename TSessionLayer, typename TAppLayer>
 class PtpEndpoint : public EndpointBase<TNetworkLayer, TTransportLayer, TSessionLayer, TAppLayer>
 {
-    using BaseClass  = EndpointBase<TNetworkLayer, TTransportLayer, TSessionLayer, TAppLayer>;
+    using BaseClass = EndpointBase<TNetworkLayer, TTransportLayer, TSessionLayer, TAppLayer>;
 
 public:
-
     /** @brief Default constructor. */
     constexpr PtpEndpoint() = default;
 
@@ -58,10 +57,9 @@ public:
         stand in the way of a reinterpret cast. At the point where the 'using message' from this class should also be
         used to create the message that is handed over to the receive method, the art cue means.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "A message type is converted into a related message type. See rationale.", true) */
-        // clang-format on
-        auto& pdu       = *reinterpret_cast<TNewMsg*>(&msg);
+
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "A message type is converted into a related message type. See rationale.", true)
+        auto& pdu = *reinterpret_cast<TNewMsg*>(&msg);
         return nextLayer.template receive<static_cast<size_t>(LayerType::kNetwork)>(*this,
                                                                                     pdu,
                                                                                     std::forward<TArgs>(args)...);
@@ -86,10 +84,9 @@ public:
         stand in the way of a reinterpret cast. At the point where the 'using message' from this class should also be
         used to create the message that is handed over to the receive method, the art cue means.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "A message type is converted into a related message type. See rationale.", true) */
-        // clang-format on
-        auto& pdu       = *reinterpret_cast<TNewMsg*>(&msg);
+
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "A message type is converted into a related message type. See rationale.", true)
+        auto& pdu = *reinterpret_cast<TNewMsg*>(&msg);
         return nextLayer.template receive<static_cast<size_t>(LayerType::kNetwork)>(*this,
                                                                                     pdu,
                                                                                     std::forward<TArgs>(args)...);

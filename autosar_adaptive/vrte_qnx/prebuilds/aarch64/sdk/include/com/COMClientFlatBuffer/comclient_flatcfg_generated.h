@@ -21,7 +21,7 @@ private:
   }
 /* coverity[autosar_cpp14_a0_1_3_violation] The private method _versionMinor() is used by CRTP class FcBase<COMCLIENT> and intentionally not accessible through the user API. */
   static constexpr int32_t _versionMinor() noexcept {
-    return static_cast<int32_t>(0L);
+    return static_cast<int32_t>(4L);
   }
 /* coverity[autosar_cpp14_a0_1_3_violation] The private method _name() is used by CRTP class FcBase<COMCLIENT> and intentionally not accessible through the user API. */
   static constexpr const char * _name() noexcept {
@@ -45,11 +45,17 @@ class SomeipDeploymentBuilder;
 class IpcDeployment;
 class IpcDeploymentBuilder;
 
+class DdsDeployment;
+class DdsDeploymentBuilder;
+
 class ProvidedSomeipInstance;
 class ProvidedSomeipInstanceBuilder;
 
 class ProvidedIpcInstance;
 class ProvidedIpcInstanceBuilder;
+
+class ProvidedDdsInstance;
+class ProvidedDdsInstanceBuilder;
 
 class RequiredSomeipInstance;
 class RequiredSomeipInstanceBuilder;
@@ -57,11 +63,17 @@ class RequiredSomeipInstanceBuilder;
 class RequiredIpcInstance;
 class RequiredIpcInstanceBuilder;
 
+class RequiredDdsInstance;
+class RequiredDdsInstanceBuilder;
+
 class SomeipEvent;
 class SomeipEventBuilder;
 
 class IpcEvent;
 class IpcEventBuilder;
+
+class DdsEvent;
+class DdsEventBuilder;
 
 class SomeipMethod;
 class SomeipMethodBuilder;
@@ -69,11 +81,17 @@ class SomeipMethodBuilder;
 class IpcMethod;
 class IpcMethodBuilder;
 
+class DdsMethod;
+class DdsMethodBuilder;
+
 class SomeipField;
 class SomeipFieldBuilder;
 
 class IpcField;
 class IpcFieldBuilder;
+
+class DdsField;
+class DdsFieldBuilder;
 
 class BlacklistVersion;
 class BlacklistVersionBuilder;
@@ -107,6 +125,9 @@ class ISignalIPduMappingBuilder;
 
 class InstanceSpecifier;
 class InstanceSpecifierBuilder;
+
+class DdsTopicAccessRule;
+class DdsTopicAccessRuleBuilder;
 
 enum class ByteOrderEnum : int8_t {
   MostSignificantByteFirst = 0,
@@ -144,17 +165,72 @@ inline const DataIdModeEnum (&EnumValuesDataIdModeEnum())[4] {
   return values;
 }
 
+enum class DdsProtectionKindEnum : int8_t {
+  None = 0,
+  Sign = 1,
+  EncryptAndSign = 2,
+  SignWithOriginAuthentication = 3,
+  EncryptAndSignWithOriginAuthentication = 4,
+  MIN = None,
+  MAX = EncryptAndSignWithOriginAuthentication
+};
+
+inline const DdsProtectionKindEnum (&EnumValuesDdsProtectionKindEnum())[5] {
+  static constexpr DdsProtectionKindEnum values[]{
+    DdsProtectionKindEnum::None,
+    DdsProtectionKindEnum::Sign,
+    DdsProtectionKindEnum::EncryptAndSign,
+    DdsProtectionKindEnum::SignWithOriginAuthentication,
+    DdsProtectionKindEnum::EncryptAndSignWithOriginAuthentication
+  };
+  return values;
+}
+
+enum class DdsServiceInstanceDiscoveryTypeEnum : int8_t {
+  DomainParticipantUserDataQos = 0,
+  Topic = 1,
+  MIN = DomainParticipantUserDataQos,
+  MAX = Topic
+};
+
+inline const DdsServiceInstanceDiscoveryTypeEnum (&EnumValuesDdsServiceInstanceDiscoveryTypeEnum())[2] {
+  static constexpr DdsServiceInstanceDiscoveryTypeEnum values[]{
+    DdsServiceInstanceDiscoveryTypeEnum::DomainParticipantUserDataQos,
+    DdsServiceInstanceDiscoveryTypeEnum::Topic
+  };
+  return values;
+}
+
+enum class DdsServiceInstanceResourceIdentifierTypeEnum : int8_t {
+  Partition = 0,
+  TopicPrefix = 1,
+  InstanceId = 2,
+  MIN = Partition,
+  MAX = InstanceId
+};
+
+inline const DdsServiceInstanceResourceIdentifierTypeEnum (&EnumValuesDdsServiceInstanceResourceIdentifierTypeEnum())[3] {
+  static constexpr DdsServiceInstanceResourceIdentifierTypeEnum values[]{
+    DdsServiceInstanceResourceIdentifierTypeEnum::Partition,
+    DdsServiceInstanceResourceIdentifierTypeEnum::TopicPrefix,
+    DdsServiceInstanceResourceIdentifierTypeEnum::InstanceId
+  };
+  return values;
+}
+
 enum class DeploymentType : int8_t {
   IPC = 0,
   SOMEIP = 1,
+  DDS = 2,
   MIN = IPC,
-  MAX = SOMEIP
+  MAX = DDS
 };
 
-inline const DeploymentType (&EnumValuesDeploymentType())[2] {
+inline const DeploymentType (&EnumValuesDeploymentType())[3] {
   static constexpr DeploymentType values[]{
     DeploymentType::IPC,
-    DeploymentType::SOMEIP
+    DeploymentType::SOMEIP,
+    DeploymentType::DDS
   };
   return values;
 }
@@ -192,29 +268,35 @@ inline const TransportLayerProtocolEnum (&EnumValuesTransportLayerProtocolEnum()
 class COMCLIENTEcuCfg FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
  public:
   using Builder = COMCLIENTEcuCfgBuilder;
-/* RULECHECKER_comment(1, 22, check_unscoped_enum_in_class, "Intentionally not using scoped enum class in order to be compatible with upstream code.", true) */
+/* RULECHECKER_comment(1, 28, check_unscoped_enum_in_class, "Intentionally not using scoped enum class in order to be compatible with upstream code.", true) */
   enum FlatBuffersVTableOffset FLATBUFFERS_VTABLE_UNDERLYING_TYPE {
     VT_FUNCTIONCLUSTER = 4,
     VT_VERSIONMAJOR = 6,
     VT_VERSIONMINOR = 8,
     VT_SOMEIPDEPLOYMENTS = 10,
     VT_IPCDEPLOYMENTS = 12,
-    VT_PROVIDEDSOMEIPINSTANCES = 14,
-    VT_PROVIDEDIPCINSTANCES = 16,
-    VT_REQUIREDSOMEIPINSTANCES = 18,
-    VT_REQUIREDIPCINSTANCES = 20,
-    VT_FIELDSOMEIPNOTIFIERS = 22,
-    VT_FIELDIPCNOTIFIERS = 24,
-    VT_FIELDSOMEIPMETHODS = 26,
-    VT_FIELDIPCMETHODS = 28,
-    VT_E2EPROFILECONFIGS = 30,
-    VT_ISIGNALTRIGGERINGS = 32,
-    VT_ISIGNALS = 34,
-    VT_ISIGNALGROUPS = 36,
-    VT_ISIGNALIPDUS = 38,
-    VT_ISIGNALIPDUMAPPINGS = 40,
-    VT_INSTANCESPECIFIERS = 42,
-    VT_THREADPOOLSIZE = 44
+    VT_DDSDEPLOYMENTS = 14,
+    VT_PROVIDEDSOMEIPINSTANCES = 16,
+    VT_PROVIDEDIPCINSTANCES = 18,
+    VT_PROVIDEDDDSINSTANCES = 20,
+    VT_REQUIREDSOMEIPINSTANCES = 22,
+    VT_REQUIREDIPCINSTANCES = 24,
+    VT_REQUIREDDDSINSTANCES = 26,
+    VT_FIELDSOMEIPNOTIFIERS = 28,
+    VT_FIELDIPCNOTIFIERS = 30,
+    VT_FIELDDDSNOTIFIERS = 32,
+    VT_FIELDSOMEIPMETHODS = 34,
+    VT_FIELDIPCMETHODS = 36,
+    VT_FIELDDDSMETHODS = 38,
+    VT_E2EPROFILECONFIGS = 40,
+    VT_ISIGNALTRIGGERINGS = 42,
+    VT_ISIGNALS = 44,
+    VT_ISIGNALGROUPS = 46,
+    VT_ISIGNALIPDUS = 48,
+    VT_ISIGNALIPDUMAPPINGS = 50,
+    VT_INSTANCESPECIFIERS = 52,
+    VT_DDSTOPICACCESSRULE = 54,
+    VT_THREADPOOLSIZE = 56
   };
   const flatbuffers::String *functionCluster() const {
     return GetPointer<const flatbuffers::String *>(VT_FUNCTIONCLUSTER);
@@ -231,11 +313,17 @@ class COMCLIENTEcuCfg FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::IpcDeployment>> *ipcDeployments() const {
     return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::IpcDeployment>> *>(VT_IPCDEPLOYMENTS);
   }
+  const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsDeployment>> *ddsDeployments() const {
+    return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsDeployment>> *>(VT_DDSDEPLOYMENTS);
+  }
   const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ProvidedSomeipInstance>> *providedSomeipInstances() const {
     return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ProvidedSomeipInstance>> *>(VT_PROVIDEDSOMEIPINSTANCES);
   }
   const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ProvidedIpcInstance>> *providedIpcInstances() const {
     return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ProvidedIpcInstance>> *>(VT_PROVIDEDIPCINSTANCES);
+  }
+  const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ProvidedDdsInstance>> *providedDdsInstances() const {
+    return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ProvidedDdsInstance>> *>(VT_PROVIDEDDDSINSTANCES);
   }
   const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::RequiredSomeipInstance>> *requiredSomeipInstances() const {
     return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::RequiredSomeipInstance>> *>(VT_REQUIREDSOMEIPINSTANCES);
@@ -243,17 +331,26 @@ class COMCLIENTEcuCfg FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::RequiredIpcInstance>> *requiredIpcInstances() const {
     return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::RequiredIpcInstance>> *>(VT_REQUIREDIPCINSTANCES);
   }
+  const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::RequiredDdsInstance>> *requiredDdsInstances() const {
+    return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::RequiredDdsInstance>> *>(VT_REQUIREDDDSINSTANCES);
+  }
   const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::SomeipEvent>> *fieldSomeipNotifiers() const {
     return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::SomeipEvent>> *>(VT_FIELDSOMEIPNOTIFIERS);
   }
   const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::IpcEvent>> *fieldIpcNotifiers() const {
     return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::IpcEvent>> *>(VT_FIELDIPCNOTIFIERS);
   }
+  const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsEvent>> *fieldDdsNotifiers() const {
+    return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsEvent>> *>(VT_FIELDDDSNOTIFIERS);
+  }
   const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::SomeipMethod>> *fieldSomeipMethods() const {
     return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::SomeipMethod>> *>(VT_FIELDSOMEIPMETHODS);
   }
   const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::IpcMethod>> *fieldIpcMethods() const {
     return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::IpcMethod>> *>(VT_FIELDIPCMETHODS);
+  }
+  const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsMethod>> *fieldDdsMethods() const {
+    return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsMethod>> *>(VT_FIELDDDSMETHODS);
   }
   const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::E2EProfileConfig>> *e2eProfileConfigs() const {
     return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::E2EProfileConfig>> *>(VT_E2EPROFILECONFIGS);
@@ -276,6 +373,9 @@ class COMCLIENTEcuCfg FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::InstanceSpecifier>> *instanceSpecifiers() const {
     return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::InstanceSpecifier>> *>(VT_INSTANCESPECIFIERS);
   }
+  const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsTopicAccessRule>> *ddsTopicAccessRule() const {
+    return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsTopicAccessRule>> *>(VT_DDSTOPICACCESSRULE);
+  }
   uint8_t threadPoolSize() const {
     return GetField<uint8_t>(VT_THREADPOOLSIZE, 0U);
   }
@@ -292,30 +392,45 @@ class COMCLIENTEcuCfg FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
            VerifyOffset(verifier, VT_IPCDEPLOYMENTS) &&
            verifier.VerifyVector(ipcDeployments()) &&
            verifier.VerifyVectorOfTables(ipcDeployments()) &&
+           VerifyOffset(verifier, VT_DDSDEPLOYMENTS) &&
+           verifier.VerifyVector(ddsDeployments()) &&
+           verifier.VerifyVectorOfTables(ddsDeployments()) &&
            VerifyOffset(verifier, VT_PROVIDEDSOMEIPINSTANCES) &&
            verifier.VerifyVector(providedSomeipInstances()) &&
            verifier.VerifyVectorOfTables(providedSomeipInstances()) &&
            VerifyOffset(verifier, VT_PROVIDEDIPCINSTANCES) &&
            verifier.VerifyVector(providedIpcInstances()) &&
            verifier.VerifyVectorOfTables(providedIpcInstances()) &&
+           VerifyOffset(verifier, VT_PROVIDEDDDSINSTANCES) &&
+           verifier.VerifyVector(providedDdsInstances()) &&
+           verifier.VerifyVectorOfTables(providedDdsInstances()) &&
            VerifyOffset(verifier, VT_REQUIREDSOMEIPINSTANCES) &&
            verifier.VerifyVector(requiredSomeipInstances()) &&
            verifier.VerifyVectorOfTables(requiredSomeipInstances()) &&
            VerifyOffset(verifier, VT_REQUIREDIPCINSTANCES) &&
            verifier.VerifyVector(requiredIpcInstances()) &&
            verifier.VerifyVectorOfTables(requiredIpcInstances()) &&
+           VerifyOffset(verifier, VT_REQUIREDDDSINSTANCES) &&
+           verifier.VerifyVector(requiredDdsInstances()) &&
+           verifier.VerifyVectorOfTables(requiredDdsInstances()) &&
            VerifyOffset(verifier, VT_FIELDSOMEIPNOTIFIERS) &&
            verifier.VerifyVector(fieldSomeipNotifiers()) &&
            verifier.VerifyVectorOfTables(fieldSomeipNotifiers()) &&
            VerifyOffset(verifier, VT_FIELDIPCNOTIFIERS) &&
            verifier.VerifyVector(fieldIpcNotifiers()) &&
            verifier.VerifyVectorOfTables(fieldIpcNotifiers()) &&
+           VerifyOffset(verifier, VT_FIELDDDSNOTIFIERS) &&
+           verifier.VerifyVector(fieldDdsNotifiers()) &&
+           verifier.VerifyVectorOfTables(fieldDdsNotifiers()) &&
            VerifyOffset(verifier, VT_FIELDSOMEIPMETHODS) &&
            verifier.VerifyVector(fieldSomeipMethods()) &&
            verifier.VerifyVectorOfTables(fieldSomeipMethods()) &&
            VerifyOffset(verifier, VT_FIELDIPCMETHODS) &&
            verifier.VerifyVector(fieldIpcMethods()) &&
            verifier.VerifyVectorOfTables(fieldIpcMethods()) &&
+           VerifyOffset(verifier, VT_FIELDDDSMETHODS) &&
+           verifier.VerifyVector(fieldDdsMethods()) &&
+           verifier.VerifyVectorOfTables(fieldDdsMethods()) &&
            VerifyOffset(verifier, VT_E2EPROFILECONFIGS) &&
            verifier.VerifyVector(e2eProfileConfigs()) &&
            verifier.VerifyVectorOfTables(e2eProfileConfigs()) &&
@@ -337,6 +452,9 @@ class COMCLIENTEcuCfg FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
            VerifyOffset(verifier, VT_INSTANCESPECIFIERS) &&
            verifier.VerifyVector(instanceSpecifiers()) &&
            verifier.VerifyVectorOfTables(instanceSpecifiers()) &&
+           VerifyOffset(verifier, VT_DDSTOPICACCESSRULE) &&
+           verifier.VerifyVector(ddsTopicAccessRule()) &&
+           verifier.VerifyVectorOfTables(ddsTopicAccessRule()) &&
            VerifyField<uint8_t>(verifier, VT_THREADPOOLSIZE) &&
            verifier.EndTable();
   }
@@ -362,11 +480,17 @@ class COMCLIENTEcuCfgBuilder {
   void add_ipcDeployments(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::IpcDeployment>>> ipcDeployments) {
     fbb_.AddOffset(COMCLIENTEcuCfg::VT_IPCDEPLOYMENTS, ipcDeployments);
   }
+  void add_ddsDeployments(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsDeployment>>> ddsDeployments) {
+    fbb_.AddOffset(COMCLIENTEcuCfg::VT_DDSDEPLOYMENTS, ddsDeployments);
+  }
   void add_providedSomeipInstances(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ProvidedSomeipInstance>>> providedSomeipInstances) {
     fbb_.AddOffset(COMCLIENTEcuCfg::VT_PROVIDEDSOMEIPINSTANCES, providedSomeipInstances);
   }
   void add_providedIpcInstances(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ProvidedIpcInstance>>> providedIpcInstances) {
     fbb_.AddOffset(COMCLIENTEcuCfg::VT_PROVIDEDIPCINSTANCES, providedIpcInstances);
+  }
+  void add_providedDdsInstances(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ProvidedDdsInstance>>> providedDdsInstances) {
+    fbb_.AddOffset(COMCLIENTEcuCfg::VT_PROVIDEDDDSINSTANCES, providedDdsInstances);
   }
   void add_requiredSomeipInstances(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::RequiredSomeipInstance>>> requiredSomeipInstances) {
     fbb_.AddOffset(COMCLIENTEcuCfg::VT_REQUIREDSOMEIPINSTANCES, requiredSomeipInstances);
@@ -374,17 +498,26 @@ class COMCLIENTEcuCfgBuilder {
   void add_requiredIpcInstances(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::RequiredIpcInstance>>> requiredIpcInstances) {
     fbb_.AddOffset(COMCLIENTEcuCfg::VT_REQUIREDIPCINSTANCES, requiredIpcInstances);
   }
+  void add_requiredDdsInstances(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::RequiredDdsInstance>>> requiredDdsInstances) {
+    fbb_.AddOffset(COMCLIENTEcuCfg::VT_REQUIREDDDSINSTANCES, requiredDdsInstances);
+  }
   void add_fieldSomeipNotifiers(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::SomeipEvent>>> fieldSomeipNotifiers) {
     fbb_.AddOffset(COMCLIENTEcuCfg::VT_FIELDSOMEIPNOTIFIERS, fieldSomeipNotifiers);
   }
   void add_fieldIpcNotifiers(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::IpcEvent>>> fieldIpcNotifiers) {
     fbb_.AddOffset(COMCLIENTEcuCfg::VT_FIELDIPCNOTIFIERS, fieldIpcNotifiers);
   }
+  void add_fieldDdsNotifiers(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsEvent>>> fieldDdsNotifiers) {
+    fbb_.AddOffset(COMCLIENTEcuCfg::VT_FIELDDDSNOTIFIERS, fieldDdsNotifiers);
+  }
   void add_fieldSomeipMethods(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::SomeipMethod>>> fieldSomeipMethods) {
     fbb_.AddOffset(COMCLIENTEcuCfg::VT_FIELDSOMEIPMETHODS, fieldSomeipMethods);
   }
   void add_fieldIpcMethods(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::IpcMethod>>> fieldIpcMethods) {
     fbb_.AddOffset(COMCLIENTEcuCfg::VT_FIELDIPCMETHODS, fieldIpcMethods);
+  }
+  void add_fieldDdsMethods(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsMethod>>> fieldDdsMethods) {
+    fbb_.AddOffset(COMCLIENTEcuCfg::VT_FIELDDDSMETHODS, fieldDdsMethods);
   }
   void add_e2eProfileConfigs(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::E2EProfileConfig>>> e2eProfileConfigs) {
     fbb_.AddOffset(COMCLIENTEcuCfg::VT_E2EPROFILECONFIGS, e2eProfileConfigs);
@@ -406,6 +539,9 @@ class COMCLIENTEcuCfgBuilder {
   }
   void add_instanceSpecifiers(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::InstanceSpecifier>>> instanceSpecifiers) {
     fbb_.AddOffset(COMCLIENTEcuCfg::VT_INSTANCESPECIFIERS, instanceSpecifiers);
+  }
+  void add_ddsTopicAccessRule(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsTopicAccessRule>>> ddsTopicAccessRule) {
+    fbb_.AddOffset(COMCLIENTEcuCfg::VT_DDSTOPICACCESSRULE, ddsTopicAccessRule);
   }
   void add_threadPoolSize(uint8_t threadPoolSize) {
     fbb_.AddElement<uint8_t>(COMCLIENTEcuCfg::VT_THREADPOOLSIZE, threadPoolSize, 0U);
@@ -434,14 +570,19 @@ inline flatbuffers::Offset<COMCLIENTEcuCfg> CreateCOMCLIENTEcuCfg(
     int32_t versionMinor = 0,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::SomeipDeployment>>> someipDeployments = 0,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::IpcDeployment>>> ipcDeployments = 0,
+    flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsDeployment>>> ddsDeployments = 0,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ProvidedSomeipInstance>>> providedSomeipInstances = 0,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ProvidedIpcInstance>>> providedIpcInstances = 0,
+    flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ProvidedDdsInstance>>> providedDdsInstances = 0,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::RequiredSomeipInstance>>> requiredSomeipInstances = 0,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::RequiredIpcInstance>>> requiredIpcInstances = 0,
+    flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::RequiredDdsInstance>>> requiredDdsInstances = 0,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::SomeipEvent>>> fieldSomeipNotifiers = 0,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::IpcEvent>>> fieldIpcNotifiers = 0,
+    flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsEvent>>> fieldDdsNotifiers = 0,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::SomeipMethod>>> fieldSomeipMethods = 0,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::IpcMethod>>> fieldIpcMethods = 0,
+    flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsMethod>>> fieldDdsMethods = 0,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::E2EProfileConfig>>> e2eProfileConfigs = 0,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ISignalTriggering>>> iSignalTriggerings = 0,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ISignal>>> iSignals = 0,
@@ -449,8 +590,10 @@ inline flatbuffers::Offset<COMCLIENTEcuCfg> CreateCOMCLIENTEcuCfg(
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ISignalIPdu>>> iSignalIPdus = 0,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ISignalIPduMapping>>> iSignalIPduMappings = 0,
     flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::InstanceSpecifier>>> instanceSpecifiers = 0,
+    flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsTopicAccessRule>>> ddsTopicAccessRule = 0,
     uint8_t threadPoolSize = 0U) {
   COMCLIENTEcuCfgBuilder builder_{_fbb};
+  builder_.add_ddsTopicAccessRule(ddsTopicAccessRule);
   builder_.add_instanceSpecifiers(instanceSpecifiers);
   builder_.add_iSignalIPduMappings(iSignalIPduMappings);
   builder_.add_iSignalIPdus(iSignalIPdus);
@@ -458,14 +601,19 @@ inline flatbuffers::Offset<COMCLIENTEcuCfg> CreateCOMCLIENTEcuCfg(
   builder_.add_iSignals(iSignals);
   builder_.add_iSignalTriggerings(iSignalTriggerings);
   builder_.add_e2eProfileConfigs(e2eProfileConfigs);
+  builder_.add_fieldDdsMethods(fieldDdsMethods);
   builder_.add_fieldIpcMethods(fieldIpcMethods);
   builder_.add_fieldSomeipMethods(fieldSomeipMethods);
+  builder_.add_fieldDdsNotifiers(fieldDdsNotifiers);
   builder_.add_fieldIpcNotifiers(fieldIpcNotifiers);
   builder_.add_fieldSomeipNotifiers(fieldSomeipNotifiers);
+  builder_.add_requiredDdsInstances(requiredDdsInstances);
   builder_.add_requiredIpcInstances(requiredIpcInstances);
   builder_.add_requiredSomeipInstances(requiredSomeipInstances);
+  builder_.add_providedDdsInstances(providedDdsInstances);
   builder_.add_providedIpcInstances(providedIpcInstances);
   builder_.add_providedSomeipInstances(providedSomeipInstances);
+  builder_.add_ddsDeployments(ddsDeployments);
   builder_.add_ipcDeployments(ipcDeployments);
   builder_.add_someipDeployments(someipDeployments);
   builder_.add_versionMinor(versionMinor);
@@ -487,14 +635,19 @@ inline flatbuffers::Offset<COMCLIENTEcuCfg> CreateCOMCLIENTEcuCfgDirect(
     int32_t versionMinor = 0,
     const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::SomeipDeployment>> *someipDeployments = nullptr,
     const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::IpcDeployment>> *ipcDeployments = nullptr,
+    const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsDeployment>> *ddsDeployments = nullptr,
     const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ProvidedSomeipInstance>> *providedSomeipInstances = nullptr,
     const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ProvidedIpcInstance>> *providedIpcInstances = nullptr,
+    const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ProvidedDdsInstance>> *providedDdsInstances = nullptr,
     const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::RequiredSomeipInstance>> *requiredSomeipInstances = nullptr,
     const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::RequiredIpcInstance>> *requiredIpcInstances = nullptr,
+    const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::RequiredDdsInstance>> *requiredDdsInstances = nullptr,
     const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::SomeipEvent>> *fieldSomeipNotifiers = nullptr,
     const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::IpcEvent>> *fieldIpcNotifiers = nullptr,
+    const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsEvent>> *fieldDdsNotifiers = nullptr,
     const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::SomeipMethod>> *fieldSomeipMethods = nullptr,
     const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::IpcMethod>> *fieldIpcMethods = nullptr,
+    const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsMethod>> *fieldDdsMethods = nullptr,
     const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::E2EProfileConfig>> *e2eProfileConfigs = nullptr,
     const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ISignalTriggering>> *iSignalTriggerings = nullptr,
     const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ISignal>> *iSignals = nullptr,
@@ -502,6 +655,7 @@ inline flatbuffers::Offset<COMCLIENTEcuCfg> CreateCOMCLIENTEcuCfgDirect(
     const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ISignalIPdu>> *iSignalIPdus = nullptr,
     const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ISignalIPduMapping>> *iSignalIPduMappings = nullptr,
     const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::InstanceSpecifier>> *instanceSpecifiers = nullptr,
+    const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsTopicAccessRule>> *ddsTopicAccessRule = nullptr,
     uint8_t threadPoolSize = 0U) {
   flatbuffers::Offset<flatbuffers::String> functionCluster__ {};
   if (functionCluster != nullptr) {
@@ -517,6 +671,11 @@ inline flatbuffers::Offset<COMCLIENTEcuCfg> CreateCOMCLIENTEcuCfgDirect(
     ipcDeployments__ = _fbb.CreateVector<flatbuffers::Offset<COMCLIENTFlatBuffer::IpcDeployment>>(*ipcDeployments);
   }
 
+  flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsDeployment>>> ddsDeployments__ {};
+  if (ddsDeployments != nullptr) {
+    ddsDeployments__ = _fbb.CreateVector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsDeployment>>(*ddsDeployments);
+  }
+
   flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ProvidedSomeipInstance>>> providedSomeipInstances__ {};
   if (providedSomeipInstances != nullptr) {
     providedSomeipInstances__ = _fbb.CreateVector<flatbuffers::Offset<COMCLIENTFlatBuffer::ProvidedSomeipInstance>>(*providedSomeipInstances);
@@ -525,6 +684,11 @@ inline flatbuffers::Offset<COMCLIENTEcuCfg> CreateCOMCLIENTEcuCfgDirect(
   flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ProvidedIpcInstance>>> providedIpcInstances__ {};
   if (providedIpcInstances != nullptr) {
     providedIpcInstances__ = _fbb.CreateVector<flatbuffers::Offset<COMCLIENTFlatBuffer::ProvidedIpcInstance>>(*providedIpcInstances);
+  }
+
+  flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::ProvidedDdsInstance>>> providedDdsInstances__ {};
+  if (providedDdsInstances != nullptr) {
+    providedDdsInstances__ = _fbb.CreateVector<flatbuffers::Offset<COMCLIENTFlatBuffer::ProvidedDdsInstance>>(*providedDdsInstances);
   }
 
   flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::RequiredSomeipInstance>>> requiredSomeipInstances__ {};
@@ -537,6 +701,11 @@ inline flatbuffers::Offset<COMCLIENTEcuCfg> CreateCOMCLIENTEcuCfgDirect(
     requiredIpcInstances__ = _fbb.CreateVector<flatbuffers::Offset<COMCLIENTFlatBuffer::RequiredIpcInstance>>(*requiredIpcInstances);
   }
 
+  flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::RequiredDdsInstance>>> requiredDdsInstances__ {};
+  if (requiredDdsInstances != nullptr) {
+    requiredDdsInstances__ = _fbb.CreateVector<flatbuffers::Offset<COMCLIENTFlatBuffer::RequiredDdsInstance>>(*requiredDdsInstances);
+  }
+
   flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::SomeipEvent>>> fieldSomeipNotifiers__ {};
   if (fieldSomeipNotifiers != nullptr) {
     fieldSomeipNotifiers__ = _fbb.CreateVector<flatbuffers::Offset<COMCLIENTFlatBuffer::SomeipEvent>>(*fieldSomeipNotifiers);
@@ -547,6 +716,11 @@ inline flatbuffers::Offset<COMCLIENTEcuCfg> CreateCOMCLIENTEcuCfgDirect(
     fieldIpcNotifiers__ = _fbb.CreateVector<flatbuffers::Offset<COMCLIENTFlatBuffer::IpcEvent>>(*fieldIpcNotifiers);
   }
 
+  flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsEvent>>> fieldDdsNotifiers__ {};
+  if (fieldDdsNotifiers != nullptr) {
+    fieldDdsNotifiers__ = _fbb.CreateVector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsEvent>>(*fieldDdsNotifiers);
+  }
+
   flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::SomeipMethod>>> fieldSomeipMethods__ {};
   if (fieldSomeipMethods != nullptr) {
     fieldSomeipMethods__ = _fbb.CreateVector<flatbuffers::Offset<COMCLIENTFlatBuffer::SomeipMethod>>(*fieldSomeipMethods);
@@ -555,6 +729,11 @@ inline flatbuffers::Offset<COMCLIENTEcuCfg> CreateCOMCLIENTEcuCfgDirect(
   flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::IpcMethod>>> fieldIpcMethods__ {};
   if (fieldIpcMethods != nullptr) {
     fieldIpcMethods__ = _fbb.CreateVector<flatbuffers::Offset<COMCLIENTFlatBuffer::IpcMethod>>(*fieldIpcMethods);
+  }
+
+  flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsMethod>>> fieldDdsMethods__ {};
+  if (fieldDdsMethods != nullptr) {
+    fieldDdsMethods__ = _fbb.CreateVector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsMethod>>(*fieldDdsMethods);
   }
 
   flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::E2EProfileConfig>>> e2eProfileConfigs__ {};
@@ -592,6 +771,11 @@ inline flatbuffers::Offset<COMCLIENTEcuCfg> CreateCOMCLIENTEcuCfgDirect(
     instanceSpecifiers__ = _fbb.CreateVector<flatbuffers::Offset<COMCLIENTFlatBuffer::InstanceSpecifier>>(*instanceSpecifiers);
   }
 
+  flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsTopicAccessRule>>> ddsTopicAccessRule__ {};
+  if (ddsTopicAccessRule != nullptr) {
+    ddsTopicAccessRule__ = _fbb.CreateVector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsTopicAccessRule>>(*ddsTopicAccessRule);
+  }
+
   return COMCLIENTFlatBuffer::CreateCOMCLIENTEcuCfg(
       _fbb,
       functionCluster__,
@@ -599,14 +783,19 @@ inline flatbuffers::Offset<COMCLIENTEcuCfg> CreateCOMCLIENTEcuCfgDirect(
       versionMinor,
       someipDeployments__,
       ipcDeployments__,
+      ddsDeployments__,
       providedSomeipInstances__,
       providedIpcInstances__,
+      providedDdsInstances__,
       requiredSomeipInstances__,
       requiredIpcInstances__,
+      requiredDdsInstances__,
       fieldSomeipNotifiers__,
       fieldIpcNotifiers__,
+      fieldDdsNotifiers__,
       fieldSomeipMethods__,
       fieldIpcMethods__,
+      fieldDdsMethods__,
       e2eProfileConfigs__,
       iSignalTriggerings__,
       iSignals__,
@@ -614,6 +803,7 @@ inline flatbuffers::Offset<COMCLIENTEcuCfg> CreateCOMCLIENTEcuCfgDirect(
       iSignalIPdus__,
       iSignalIPduMappings__,
       instanceSpecifiers__,
+      ddsTopicAccessRule__,
       threadPoolSize);
 }
 
@@ -975,6 +1165,296 @@ inline flatbuffers::Offset<IpcDeployment> CreateIpcDeploymentDirect(
       fields__);
 }
 
+class DdsDeployment FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
+ public:
+  using Builder = DdsDeploymentBuilder;
+/* RULECHECKER_comment(1, 16, check_unscoped_enum_in_class, "Intentionally not using scoped enum class in order to be compatible with upstream code.", true) */
+  enum FlatBuffersVTableOffset FLATBUFFERS_VTABLE_UNDERLYING_TYPE {
+    VT_RULECONTEXTKEY = 4,
+    VT_SERVICEINTERFACENAME = 6,
+    VT_SERVICEID = 8,
+    VT_MAJORVERSION = 10,
+    VT_MINORVERSION = 12,
+    VT_FIELDREPLYTOPICNAME = 14,
+    VT_FIELDREQUESTTOPICNAME = 16,
+    VT_METHODREPLYTOPICNAME = 18,
+    VT_METHODREQUESTTOPICNAME = 20,
+    VT_EVENTS = 22,
+    VT_METHODS = 24,
+    VT_FIELDS = 26,
+    VT_TRANSPORTPROTOCOL = 28,
+    VT_FIELDTOPICSACCESSRULE = 30,
+    VT_METHODTOPICSACCESSRULE = 32
+  };
+  const flatbuffers::String *ruleContextKey() const {
+    return GetPointer<const flatbuffers::String *>(VT_RULECONTEXTKEY);
+  }
+  const flatbuffers::String *serviceInterfaceName() const {
+    return GetPointer<const flatbuffers::String *>(VT_SERVICEINTERFACENAME);
+  }
+  uint16_t serviceId() const {
+    return GetField<uint16_t>(VT_SERVICEID, 0U);
+  }
+  uint8_t majorVersion() const {
+    return GetField<uint8_t>(VT_MAJORVERSION, 0U);
+  }
+  uint32_t minorVersion() const {
+    return GetField<uint32_t>(VT_MINORVERSION, 0U);
+  }
+  const flatbuffers::String *fieldReplyTopicName() const {
+    return GetPointer<const flatbuffers::String *>(VT_FIELDREPLYTOPICNAME);
+  }
+  const flatbuffers::String *fieldRequestTopicName() const {
+    return GetPointer<const flatbuffers::String *>(VT_FIELDREQUESTTOPICNAME);
+  }
+  const flatbuffers::String *methodReplyTopicName() const {
+    return GetPointer<const flatbuffers::String *>(VT_METHODREPLYTOPICNAME);
+  }
+  const flatbuffers::String *methodRequestTopicName() const {
+    return GetPointer<const flatbuffers::String *>(VT_METHODREQUESTTOPICNAME);
+  }
+  const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsEvent>> *events() const {
+    return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsEvent>> *>(VT_EVENTS);
+  }
+  const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsMethod>> *methods() const {
+    return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsMethod>> *>(VT_METHODS);
+  }
+  const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsField>> *fields() const {
+    return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsField>> *>(VT_FIELDS);
+  }
+  const flatbuffers::String *transportProtocol() const {
+    return GetPointer<const flatbuffers::String *>(VT_TRANSPORTPROTOCOL);
+  }
+  const COMCLIENTFlatBuffer::DdsTopicAccessRule *fieldTopicsAccessRule() const {
+    return GetPointer<const COMCLIENTFlatBuffer::DdsTopicAccessRule *>(VT_FIELDTOPICSACCESSRULE);
+  }
+  const COMCLIENTFlatBuffer::DdsTopicAccessRule *methodTopicsAccessRule() const {
+    return GetPointer<const COMCLIENTFlatBuffer::DdsTopicAccessRule *>(VT_METHODTOPICSACCESSRULE);
+  }
+/* RULECHECKER_comment(1, 1, check_max_number_of_called_functions, "Machine-generated so complexity is not relevant", true) */
+  bool Verify(flatbuffers::Verifier &verifier) const {
+    return VerifyTableStart(verifier) &&
+           VerifyOffset(verifier, VT_RULECONTEXTKEY) &&
+           verifier.VerifyString(ruleContextKey()) &&
+           VerifyOffset(verifier, VT_SERVICEINTERFACENAME) &&
+           verifier.VerifyString(serviceInterfaceName()) &&
+           VerifyField<uint16_t>(verifier, VT_SERVICEID) &&
+           VerifyField<uint8_t>(verifier, VT_MAJORVERSION) &&
+           VerifyField<uint32_t>(verifier, VT_MINORVERSION) &&
+           VerifyOffset(verifier, VT_FIELDREPLYTOPICNAME) &&
+           verifier.VerifyString(fieldReplyTopicName()) &&
+           VerifyOffset(verifier, VT_FIELDREQUESTTOPICNAME) &&
+           verifier.VerifyString(fieldRequestTopicName()) &&
+           VerifyOffset(verifier, VT_METHODREPLYTOPICNAME) &&
+           verifier.VerifyString(methodReplyTopicName()) &&
+           VerifyOffset(verifier, VT_METHODREQUESTTOPICNAME) &&
+           verifier.VerifyString(methodRequestTopicName()) &&
+           VerifyOffset(verifier, VT_EVENTS) &&
+           verifier.VerifyVector(events()) &&
+           verifier.VerifyVectorOfTables(events()) &&
+           VerifyOffset(verifier, VT_METHODS) &&
+           verifier.VerifyVector(methods()) &&
+           verifier.VerifyVectorOfTables(methods()) &&
+           VerifyOffset(verifier, VT_FIELDS) &&
+           verifier.VerifyVector(fields()) &&
+           verifier.VerifyVectorOfTables(fields()) &&
+           VerifyOffset(verifier, VT_TRANSPORTPROTOCOL) &&
+           verifier.VerifyString(transportProtocol()) &&
+           VerifyOffset(verifier, VT_FIELDTOPICSACCESSRULE) &&
+           verifier.VerifyTable(fieldTopicsAccessRule()) &&
+           VerifyOffset(verifier, VT_METHODTOPICSACCESSRULE) &&
+           verifier.VerifyTable(methodTopicsAccessRule()) &&
+           verifier.EndTable();
+  }
+};
+
+class DdsDeploymentBuilder {
+ public:
+  using Table = DdsDeployment;
+  flatbuffers::FlatBufferBuilder &fbb_;
+  flatbuffers::uoffset_t start_;
+  void add_ruleContextKey(flatbuffers::Offset<flatbuffers::String> ruleContextKey) {
+    fbb_.AddOffset(DdsDeployment::VT_RULECONTEXTKEY, ruleContextKey);
+  }
+  void add_serviceInterfaceName(flatbuffers::Offset<flatbuffers::String> serviceInterfaceName) {
+    fbb_.AddOffset(DdsDeployment::VT_SERVICEINTERFACENAME, serviceInterfaceName);
+  }
+  void add_serviceId(uint16_t serviceId) {
+    fbb_.AddElement<uint16_t>(DdsDeployment::VT_SERVICEID, serviceId, 0U);
+  }
+  void add_majorVersion(uint8_t majorVersion) {
+    fbb_.AddElement<uint8_t>(DdsDeployment::VT_MAJORVERSION, majorVersion, 0U);
+  }
+  void add_minorVersion(uint32_t minorVersion) {
+    fbb_.AddElement<uint32_t>(DdsDeployment::VT_MINORVERSION, minorVersion, 0U);
+  }
+  void add_fieldReplyTopicName(flatbuffers::Offset<flatbuffers::String> fieldReplyTopicName) {
+    fbb_.AddOffset(DdsDeployment::VT_FIELDREPLYTOPICNAME, fieldReplyTopicName);
+  }
+  void add_fieldRequestTopicName(flatbuffers::Offset<flatbuffers::String> fieldRequestTopicName) {
+    fbb_.AddOffset(DdsDeployment::VT_FIELDREQUESTTOPICNAME, fieldRequestTopicName);
+  }
+  void add_methodReplyTopicName(flatbuffers::Offset<flatbuffers::String> methodReplyTopicName) {
+    fbb_.AddOffset(DdsDeployment::VT_METHODREPLYTOPICNAME, methodReplyTopicName);
+  }
+  void add_methodRequestTopicName(flatbuffers::Offset<flatbuffers::String> methodRequestTopicName) {
+    fbb_.AddOffset(DdsDeployment::VT_METHODREQUESTTOPICNAME, methodRequestTopicName);
+  }
+  void add_events(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsEvent>>> events) {
+    fbb_.AddOffset(DdsDeployment::VT_EVENTS, events);
+  }
+  void add_methods(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsMethod>>> methods) {
+    fbb_.AddOffset(DdsDeployment::VT_METHODS, methods);
+  }
+  void add_fields(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsField>>> fields) {
+    fbb_.AddOffset(DdsDeployment::VT_FIELDS, fields);
+  }
+  void add_transportProtocol(flatbuffers::Offset<flatbuffers::String> transportProtocol) {
+    fbb_.AddOffset(DdsDeployment::VT_TRANSPORTPROTOCOL, transportProtocol);
+  }
+  void add_fieldTopicsAccessRule(flatbuffers::Offset<COMCLIENTFlatBuffer::DdsTopicAccessRule> fieldTopicsAccessRule) {
+    fbb_.AddOffset(DdsDeployment::VT_FIELDTOPICSACCESSRULE, fieldTopicsAccessRule);
+  }
+  void add_methodTopicsAccessRule(flatbuffers::Offset<COMCLIENTFlatBuffer::DdsTopicAccessRule> methodTopicsAccessRule) {
+    fbb_.AddOffset(DdsDeployment::VT_METHODTOPICSACCESSRULE, methodTopicsAccessRule);
+  }
+  explicit DdsDeploymentBuilder(flatbuffers::FlatBufferBuilder &_fbb)
+        : fbb_(_fbb),
+
+          start_(fbb_.StartTable()) { }
+  DdsDeploymentBuilder &operator=(const DdsDeploymentBuilder &);
+  flatbuffers::Offset<DdsDeployment> Finish() {
+    const auto end { fbb_.EndTable(start_) };
+    auto o { flatbuffers::Offset<DdsDeployment>(end) };
+    return o;
+  }
+};
+
+/* RULECHECKER_comment(5, 1, check_max_number_of_called_functions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(4, 1, check_max_maintainable_code_lines, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(3, 1, check_max_instructions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(2, 1, check_max_parameters, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(1, 1, check_max_cyclomatic_complexity, "Machine-generated so complexity is not relevant", true) */
+inline flatbuffers::Offset<DdsDeployment> CreateDdsDeployment(
+    flatbuffers::FlatBufferBuilder &_fbb,
+    flatbuffers::Offset<flatbuffers::String> ruleContextKey = 0,
+    flatbuffers::Offset<flatbuffers::String> serviceInterfaceName = 0,
+    uint16_t serviceId = 0U,
+    uint8_t majorVersion = 0U,
+    uint32_t minorVersion = 0U,
+    flatbuffers::Offset<flatbuffers::String> fieldReplyTopicName = 0,
+    flatbuffers::Offset<flatbuffers::String> fieldRequestTopicName = 0,
+    flatbuffers::Offset<flatbuffers::String> methodReplyTopicName = 0,
+    flatbuffers::Offset<flatbuffers::String> methodRequestTopicName = 0,
+    flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsEvent>>> events = 0,
+    flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsMethod>>> methods = 0,
+    flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsField>>> fields = 0,
+    flatbuffers::Offset<flatbuffers::String> transportProtocol = 0,
+    flatbuffers::Offset<COMCLIENTFlatBuffer::DdsTopicAccessRule> fieldTopicsAccessRule = 0,
+    flatbuffers::Offset<COMCLIENTFlatBuffer::DdsTopicAccessRule> methodTopicsAccessRule = 0) {
+  DdsDeploymentBuilder builder_{_fbb};
+  builder_.add_methodTopicsAccessRule(methodTopicsAccessRule);
+  builder_.add_fieldTopicsAccessRule(fieldTopicsAccessRule);
+  builder_.add_transportProtocol(transportProtocol);
+  builder_.add_fields(fields);
+  builder_.add_methods(methods);
+  builder_.add_events(events);
+  builder_.add_methodRequestTopicName(methodRequestTopicName);
+  builder_.add_methodReplyTopicName(methodReplyTopicName);
+  builder_.add_fieldRequestTopicName(fieldRequestTopicName);
+  builder_.add_fieldReplyTopicName(fieldReplyTopicName);
+  builder_.add_minorVersion(minorVersion);
+  builder_.add_serviceInterfaceName(serviceInterfaceName);
+  builder_.add_ruleContextKey(ruleContextKey);
+  builder_.add_serviceId(serviceId);
+  builder_.add_majorVersion(majorVersion);
+  return builder_.Finish();
+}
+
+/* RULECHECKER_comment(5, 1, check_max_number_of_called_functions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(4, 1, check_max_maintainable_code_lines, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(3, 1, check_max_instructions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(2, 1, check_max_parameters, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(1, 1, check_max_cyclomatic_complexity, "Machine-generated so complexity is not relevant", true) */
+inline flatbuffers::Offset<DdsDeployment> CreateDdsDeploymentDirect(
+    flatbuffers::FlatBufferBuilder &_fbb,
+    const char *ruleContextKey = nullptr,
+    const char *serviceInterfaceName = nullptr,
+    uint16_t serviceId = 0U,
+    uint8_t majorVersion = 0U,
+    uint32_t minorVersion = 0U,
+    const char *fieldReplyTopicName = nullptr,
+    const char *fieldRequestTopicName = nullptr,
+    const char *methodReplyTopicName = nullptr,
+    const char *methodRequestTopicName = nullptr,
+    const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsEvent>> *events = nullptr,
+    const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsMethod>> *methods = nullptr,
+    const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsField>> *fields = nullptr,
+    const char *transportProtocol = nullptr,
+    flatbuffers::Offset<COMCLIENTFlatBuffer::DdsTopicAccessRule> fieldTopicsAccessRule = 0,
+    flatbuffers::Offset<COMCLIENTFlatBuffer::DdsTopicAccessRule> methodTopicsAccessRule = 0) {
+  flatbuffers::Offset<flatbuffers::String> ruleContextKey__ {};
+  if (ruleContextKey != nullptr) {
+    ruleContextKey__ = _fbb.CreateString(ruleContextKey);
+  }
+  flatbuffers::Offset<flatbuffers::String> serviceInterfaceName__ {};
+  if (serviceInterfaceName != nullptr) {
+    serviceInterfaceName__ = _fbb.CreateString(serviceInterfaceName);
+  }
+  flatbuffers::Offset<flatbuffers::String> fieldReplyTopicName__ {};
+  if (fieldReplyTopicName != nullptr) {
+    fieldReplyTopicName__ = _fbb.CreateString(fieldReplyTopicName);
+  }
+  flatbuffers::Offset<flatbuffers::String> fieldRequestTopicName__ {};
+  if (fieldRequestTopicName != nullptr) {
+    fieldRequestTopicName__ = _fbb.CreateString(fieldRequestTopicName);
+  }
+  flatbuffers::Offset<flatbuffers::String> methodReplyTopicName__ {};
+  if (methodReplyTopicName != nullptr) {
+    methodReplyTopicName__ = _fbb.CreateString(methodReplyTopicName);
+  }
+  flatbuffers::Offset<flatbuffers::String> methodRequestTopicName__ {};
+  if (methodRequestTopicName != nullptr) {
+    methodRequestTopicName__ = _fbb.CreateString(methodRequestTopicName);
+  }
+  flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsEvent>>> events__ {};
+  if (events != nullptr) {
+    events__ = _fbb.CreateVector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsEvent>>(*events);
+  }
+
+  flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsMethod>>> methods__ {};
+  if (methods != nullptr) {
+    methods__ = _fbb.CreateVector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsMethod>>(*methods);
+  }
+
+  flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsField>>> fields__ {};
+  if (fields != nullptr) {
+    fields__ = _fbb.CreateVector<flatbuffers::Offset<COMCLIENTFlatBuffer::DdsField>>(*fields);
+  }
+
+  flatbuffers::Offset<flatbuffers::String> transportProtocol__ {};
+  if (transportProtocol != nullptr) {
+    transportProtocol__ = _fbb.CreateString(transportProtocol);
+  }
+  return COMCLIENTFlatBuffer::CreateDdsDeployment(
+      _fbb,
+      ruleContextKey__,
+      serviceInterfaceName__,
+      serviceId,
+      majorVersion,
+      minorVersion,
+      fieldReplyTopicName__,
+      fieldRequestTopicName__,
+      methodReplyTopicName__,
+      methodRequestTopicName__,
+      events__,
+      methods__,
+      fields__,
+      transportProtocol__,
+      fieldTopicsAccessRule,
+      methodTopicsAccessRule);
+}
+
 class ProvidedSomeipInstance FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
  public:
   using Builder = ProvidedSomeipInstanceBuilder;
@@ -1254,6 +1734,170 @@ inline flatbuffers::Offset<ProvidedIpcInstance> CreateProvidedIpcInstanceDirect(
       deployment);
 }
 
+class ProvidedDdsInstance FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
+ public:
+  using Builder = ProvidedDdsInstanceBuilder;
+/* RULECHECKER_comment(1, 9, check_unscoped_enum_in_class, "Intentionally not using scoped enum class in order to be compatible with upstream code.", true) */
+  enum FlatBuffersVTableOffset FLATBUFFERS_VTABLE_UNDERLYING_TYPE {
+    VT_RULECONTEXTKEY = 4,
+    VT_NAME = 6,
+    VT_INSTANCEID = 8,
+    VT_DOMAINID = 10,
+    VT_DEPLOYMENT = 12,
+    VT_QOSPROFILE = 14,
+    VT_DISCOVERYTYPE = 16,
+    VT_RESOURCEIDENTIFIERTYPE = 18
+  };
+  const flatbuffers::String *ruleContextKey() const {
+    return GetPointer<const flatbuffers::String *>(VT_RULECONTEXTKEY);
+  }
+  const flatbuffers::String *name() const {
+    return GetPointer<const flatbuffers::String *>(VT_NAME);
+  }
+  uint32_t instanceId() const {
+    return GetField<uint32_t>(VT_INSTANCEID, 0U);
+  }
+  uint32_t domainId() const {
+    return GetField<uint32_t>(VT_DOMAINID, 0U);
+  }
+  const COMCLIENTFlatBuffer::DdsDeployment *deployment() const {
+    return GetPointer<const COMCLIENTFlatBuffer::DdsDeployment *>(VT_DEPLOYMENT);
+  }
+  const flatbuffers::String *qosProfile() const {
+    return GetPointer<const flatbuffers::String *>(VT_QOSPROFILE);
+  }
+  COMCLIENTFlatBuffer::DdsServiceInstanceDiscoveryTypeEnum discoveryType() const {
+    return static_cast<COMCLIENTFlatBuffer::DdsServiceInstanceDiscoveryTypeEnum>(GetField<int8_t>(VT_DISCOVERYTYPE, 0));
+  }
+  COMCLIENTFlatBuffer::DdsServiceInstanceResourceIdentifierTypeEnum resourceIdentifierType() const {
+    return static_cast<COMCLIENTFlatBuffer::DdsServiceInstanceResourceIdentifierTypeEnum>(GetField<int8_t>(VT_RESOURCEIDENTIFIERTYPE, 0));
+  }
+/* RULECHECKER_comment(1, 1, check_max_number_of_called_functions, "Machine-generated so complexity is not relevant", true) */
+  bool Verify(flatbuffers::Verifier &verifier) const {
+    return VerifyTableStart(verifier) &&
+           VerifyOffset(verifier, VT_RULECONTEXTKEY) &&
+           verifier.VerifyString(ruleContextKey()) &&
+           VerifyOffset(verifier, VT_NAME) &&
+           verifier.VerifyString(name()) &&
+           VerifyField<uint32_t>(verifier, VT_INSTANCEID) &&
+           VerifyField<uint32_t>(verifier, VT_DOMAINID) &&
+           VerifyOffset(verifier, VT_DEPLOYMENT) &&
+           verifier.VerifyTable(deployment()) &&
+           VerifyOffset(verifier, VT_QOSPROFILE) &&
+           verifier.VerifyString(qosProfile()) &&
+           VerifyField<int8_t>(verifier, VT_DISCOVERYTYPE) &&
+           VerifyField<int8_t>(verifier, VT_RESOURCEIDENTIFIERTYPE) &&
+           verifier.EndTable();
+  }
+};
+
+class ProvidedDdsInstanceBuilder {
+ public:
+  using Table = ProvidedDdsInstance;
+  flatbuffers::FlatBufferBuilder &fbb_;
+  flatbuffers::uoffset_t start_;
+  void add_ruleContextKey(flatbuffers::Offset<flatbuffers::String> ruleContextKey) {
+    fbb_.AddOffset(ProvidedDdsInstance::VT_RULECONTEXTKEY, ruleContextKey);
+  }
+  void add_name(flatbuffers::Offset<flatbuffers::String> name) {
+    fbb_.AddOffset(ProvidedDdsInstance::VT_NAME, name);
+  }
+  void add_instanceId(uint32_t instanceId) {
+    fbb_.AddElement<uint32_t>(ProvidedDdsInstance::VT_INSTANCEID, instanceId, 0U);
+  }
+  void add_domainId(uint32_t domainId) {
+    fbb_.AddElement<uint32_t>(ProvidedDdsInstance::VT_DOMAINID, domainId, 0U);
+  }
+  void add_deployment(flatbuffers::Offset<COMCLIENTFlatBuffer::DdsDeployment> deployment) {
+    fbb_.AddOffset(ProvidedDdsInstance::VT_DEPLOYMENT, deployment);
+  }
+  void add_qosProfile(flatbuffers::Offset<flatbuffers::String> qosProfile) {
+    fbb_.AddOffset(ProvidedDdsInstance::VT_QOSPROFILE, qosProfile);
+  }
+  void add_discoveryType(COMCLIENTFlatBuffer::DdsServiceInstanceDiscoveryTypeEnum discoveryType) {
+    fbb_.AddElement<int8_t>(ProvidedDdsInstance::VT_DISCOVERYTYPE, static_cast<int8_t>(discoveryType), 0);
+  }
+  void add_resourceIdentifierType(COMCLIENTFlatBuffer::DdsServiceInstanceResourceIdentifierTypeEnum resourceIdentifierType) {
+    fbb_.AddElement<int8_t>(ProvidedDdsInstance::VT_RESOURCEIDENTIFIERTYPE, static_cast<int8_t>(resourceIdentifierType), 0);
+  }
+  explicit ProvidedDdsInstanceBuilder(flatbuffers::FlatBufferBuilder &_fbb)
+        : fbb_(_fbb),
+
+          start_(fbb_.StartTable()) { }
+  ProvidedDdsInstanceBuilder &operator=(const ProvidedDdsInstanceBuilder &);
+  flatbuffers::Offset<ProvidedDdsInstance> Finish() {
+    const auto end { fbb_.EndTable(start_) };
+    auto o { flatbuffers::Offset<ProvidedDdsInstance>(end) };
+    return o;
+  }
+};
+
+/* RULECHECKER_comment(5, 1, check_max_number_of_called_functions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(4, 1, check_max_maintainable_code_lines, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(3, 1, check_max_instructions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(2, 1, check_max_parameters, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(1, 1, check_max_cyclomatic_complexity, "Machine-generated so complexity is not relevant", true) */
+inline flatbuffers::Offset<ProvidedDdsInstance> CreateProvidedDdsInstance(
+    flatbuffers::FlatBufferBuilder &_fbb,
+    flatbuffers::Offset<flatbuffers::String> ruleContextKey = 0,
+    flatbuffers::Offset<flatbuffers::String> name = 0,
+    uint32_t instanceId = 0U,
+    uint32_t domainId = 0U,
+    flatbuffers::Offset<COMCLIENTFlatBuffer::DdsDeployment> deployment = 0,
+    flatbuffers::Offset<flatbuffers::String> qosProfile = 0,
+    COMCLIENTFlatBuffer::DdsServiceInstanceDiscoveryTypeEnum discoveryType = COMCLIENTFlatBuffer::DdsServiceInstanceDiscoveryTypeEnum::DomainParticipantUserDataQos,
+    COMCLIENTFlatBuffer::DdsServiceInstanceResourceIdentifierTypeEnum resourceIdentifierType = COMCLIENTFlatBuffer::DdsServiceInstanceResourceIdentifierTypeEnum::Partition) {
+  ProvidedDdsInstanceBuilder builder_{_fbb};
+  builder_.add_qosProfile(qosProfile);
+  builder_.add_deployment(deployment);
+  builder_.add_domainId(domainId);
+  builder_.add_instanceId(instanceId);
+  builder_.add_name(name);
+  builder_.add_ruleContextKey(ruleContextKey);
+  builder_.add_resourceIdentifierType(resourceIdentifierType);
+  builder_.add_discoveryType(discoveryType);
+  return builder_.Finish();
+}
+
+/* RULECHECKER_comment(5, 1, check_max_number_of_called_functions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(4, 1, check_max_maintainable_code_lines, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(3, 1, check_max_instructions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(2, 1, check_max_parameters, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(1, 1, check_max_cyclomatic_complexity, "Machine-generated so complexity is not relevant", true) */
+inline flatbuffers::Offset<ProvidedDdsInstance> CreateProvidedDdsInstanceDirect(
+    flatbuffers::FlatBufferBuilder &_fbb,
+    const char *ruleContextKey = nullptr,
+    const char *name = nullptr,
+    uint32_t instanceId = 0U,
+    uint32_t domainId = 0U,
+    flatbuffers::Offset<COMCLIENTFlatBuffer::DdsDeployment> deployment = 0,
+    const char *qosProfile = nullptr,
+    COMCLIENTFlatBuffer::DdsServiceInstanceDiscoveryTypeEnum discoveryType = COMCLIENTFlatBuffer::DdsServiceInstanceDiscoveryTypeEnum::DomainParticipantUserDataQos,
+    COMCLIENTFlatBuffer::DdsServiceInstanceResourceIdentifierTypeEnum resourceIdentifierType = COMCLIENTFlatBuffer::DdsServiceInstanceResourceIdentifierTypeEnum::Partition) {
+  flatbuffers::Offset<flatbuffers::String> ruleContextKey__ {};
+  if (ruleContextKey != nullptr) {
+    ruleContextKey__ = _fbb.CreateString(ruleContextKey);
+  }
+  flatbuffers::Offset<flatbuffers::String> name__ {};
+  if (name != nullptr) {
+    name__ = _fbb.CreateString(name);
+  }
+  flatbuffers::Offset<flatbuffers::String> qosProfile__ {};
+  if (qosProfile != nullptr) {
+    qosProfile__ = _fbb.CreateString(qosProfile);
+  }
+  return COMCLIENTFlatBuffer::CreateProvidedDdsInstance(
+      _fbb,
+      ruleContextKey__,
+      name__,
+      instanceId,
+      domainId,
+      deployment,
+      qosProfile__,
+      discoveryType,
+      resourceIdentifierType);
+}
+
 class RequiredSomeipInstance FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
  public:
   using Builder = RequiredSomeipInstanceBuilder;
@@ -1468,15 +2112,14 @@ inline flatbuffers::Offset<RequiredSomeipInstance> CreateRequiredSomeipInstanceD
 class RequiredIpcInstance FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
  public:
   using Builder = RequiredIpcInstanceBuilder;
-/* RULECHECKER_comment(1, 8, check_unscoped_enum_in_class, "Intentionally not using scoped enum class in order to be compatible with upstream code.", true) */
+/* RULECHECKER_comment(1, 7, check_unscoped_enum_in_class, "Intentionally not using scoped enum class in order to be compatible with upstream code.", true) */
   enum FlatBuffersVTableOffset FLATBUFFERS_VTABLE_UNDERLYING_TYPE {
     VT_RULECONTEXTKEY = 4,
     VT_NAME = 6,
     VT_INSTANCEID = 8,
     VT_REQUIREDMINVERSION = 10,
     VT_MINIMUMMINORVERSIONFLAG = 12,
-    VT_DEPLOYMENT = 14,
-    VT_BLACKLISTVERSIONS = 16
+    VT_DEPLOYMENT = 14
   };
   const flatbuffers::String *ruleContextKey() const {
     return GetPointer<const flatbuffers::String *>(VT_RULECONTEXTKEY);
@@ -1496,9 +2139,6 @@ class RequiredIpcInstance FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   const COMCLIENTFlatBuffer::IpcDeployment *deployment() const {
     return GetPointer<const COMCLIENTFlatBuffer::IpcDeployment *>(VT_DEPLOYMENT);
   }
-  const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::BlacklistVersion>> *blacklistVersions() const {
-    return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::BlacklistVersion>> *>(VT_BLACKLISTVERSIONS);
-  }
 /* RULECHECKER_comment(1, 1, check_max_number_of_called_functions, "Machine-generated so complexity is not relevant", true) */
   bool Verify(flatbuffers::Verifier &verifier) const {
     return VerifyTableStart(verifier) &&
@@ -1511,9 +2151,6 @@ class RequiredIpcInstance FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
            VerifyField<uint8_t>(verifier, VT_MINIMUMMINORVERSIONFLAG) &&
            VerifyOffset(verifier, VT_DEPLOYMENT) &&
            verifier.VerifyTable(deployment()) &&
-           VerifyOffset(verifier, VT_BLACKLISTVERSIONS) &&
-           verifier.VerifyVector(blacklistVersions()) &&
-           verifier.VerifyVectorOfTables(blacklistVersions()) &&
            verifier.EndTable();
   }
 };
@@ -1541,9 +2178,6 @@ class RequiredIpcInstanceBuilder {
   void add_deployment(flatbuffers::Offset<COMCLIENTFlatBuffer::IpcDeployment> deployment) {
     fbb_.AddOffset(RequiredIpcInstance::VT_DEPLOYMENT, deployment);
   }
-  void add_blacklistVersions(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::BlacklistVersion>>> blacklistVersions) {
-    fbb_.AddOffset(RequiredIpcInstance::VT_BLACKLISTVERSIONS, blacklistVersions);
-  }
   explicit RequiredIpcInstanceBuilder(flatbuffers::FlatBufferBuilder &_fbb)
         : fbb_(_fbb),
 
@@ -1568,10 +2202,8 @@ inline flatbuffers::Offset<RequiredIpcInstance> CreateRequiredIpcInstance(
     uint32_t instanceId = 0U,
     uint32_t requiredMinVersion = 0U,
     bool minimumMinorVersionFlag = false,
-    flatbuffers::Offset<COMCLIENTFlatBuffer::IpcDeployment> deployment = 0,
-    flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::BlacklistVersion>>> blacklistVersions = 0) {
+    flatbuffers::Offset<COMCLIENTFlatBuffer::IpcDeployment> deployment = 0) {
   RequiredIpcInstanceBuilder builder_{_fbb};
-  builder_.add_blacklistVersions(blacklistVersions);
   builder_.add_deployment(deployment);
   builder_.add_requiredMinVersion(requiredMinVersion);
   builder_.add_instanceId(instanceId);
@@ -1593,8 +2225,7 @@ inline flatbuffers::Offset<RequiredIpcInstance> CreateRequiredIpcInstanceDirect(
     uint32_t instanceId = 0U,
     uint32_t requiredMinVersion = 0U,
     bool minimumMinorVersionFlag = false,
-    flatbuffers::Offset<COMCLIENTFlatBuffer::IpcDeployment> deployment = 0,
-    const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::BlacklistVersion>> *blacklistVersions = nullptr) {
+    flatbuffers::Offset<COMCLIENTFlatBuffer::IpcDeployment> deployment = 0) {
   flatbuffers::Offset<flatbuffers::String> ruleContextKey__ {};
   if (ruleContextKey != nullptr) {
     ruleContextKey__ = _fbb.CreateString(ruleContextKey);
@@ -1603,11 +2234,6 @@ inline flatbuffers::Offset<RequiredIpcInstance> CreateRequiredIpcInstanceDirect(
   if (name != nullptr) {
     name__ = _fbb.CreateString(name);
   }
-  flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::BlacklistVersion>>> blacklistVersions__ {};
-  if (blacklistVersions != nullptr) {
-    blacklistVersions__ = _fbb.CreateVector<flatbuffers::Offset<COMCLIENTFlatBuffer::BlacklistVersion>>(*blacklistVersions);
-  }
-
   return COMCLIENTFlatBuffer::CreateRequiredIpcInstance(
       _fbb,
       ruleContextKey__,
@@ -1615,8 +2241,202 @@ inline flatbuffers::Offset<RequiredIpcInstance> CreateRequiredIpcInstanceDirect(
       instanceId,
       requiredMinVersion,
       minimumMinorVersionFlag,
-      deployment,
-      blacklistVersions__);
+      deployment);
+}
+
+class RequiredDdsInstance FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
+ public:
+  using Builder = RequiredDdsInstanceBuilder;
+/* RULECHECKER_comment(1, 11, check_unscoped_enum_in_class, "Intentionally not using scoped enum class in order to be compatible with upstream code.", true) */
+  enum FlatBuffersVTableOffset FLATBUFFERS_VTABLE_UNDERLYING_TYPE {
+    VT_RULECONTEXTKEY = 4,
+    VT_NAME = 6,
+    VT_INSTANCEID = 8,
+    VT_REQUIREDMINVERSION = 10,
+    VT_MINIMUMMINORVERSIONFLAG = 12,
+    VT_DOMAINID = 14,
+    VT_QOSPROFILE = 16,
+    VT_DISCOVERYTYPE = 18,
+    VT_BLACKLISTVERSIONS = 20,
+    VT_DEPLOYMENT = 22
+  };
+  const flatbuffers::String *ruleContextKey() const {
+    return GetPointer<const flatbuffers::String *>(VT_RULECONTEXTKEY);
+  }
+  const flatbuffers::String *name() const {
+    return GetPointer<const flatbuffers::String *>(VT_NAME);
+  }
+  uint32_t instanceId() const {
+    return GetField<uint32_t>(VT_INSTANCEID, 0U);
+  }
+  uint32_t requiredMinVersion() const {
+    return GetField<uint32_t>(VT_REQUIREDMINVERSION, 0U);
+  }
+  bool minimumMinorVersionFlag() const {
+    return GetField<uint8_t>(VT_MINIMUMMINORVERSIONFLAG, 0U) != 0U;
+  }
+  uint32_t domainId() const {
+    return GetField<uint32_t>(VT_DOMAINID, 0U);
+  }
+  const flatbuffers::String *qosProfile() const {
+    return GetPointer<const flatbuffers::String *>(VT_QOSPROFILE);
+  }
+  COMCLIENTFlatBuffer::DdsServiceInstanceDiscoveryTypeEnum discoveryType() const {
+    return static_cast<COMCLIENTFlatBuffer::DdsServiceInstanceDiscoveryTypeEnum>(GetField<int8_t>(VT_DISCOVERYTYPE, 0));
+  }
+  const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::BlacklistVersion>> *blacklistVersions() const {
+    return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::BlacklistVersion>> *>(VT_BLACKLISTVERSIONS);
+  }
+  const COMCLIENTFlatBuffer::DdsDeployment *deployment() const {
+    return GetPointer<const COMCLIENTFlatBuffer::DdsDeployment *>(VT_DEPLOYMENT);
+  }
+/* RULECHECKER_comment(1, 1, check_max_number_of_called_functions, "Machine-generated so complexity is not relevant", true) */
+  bool Verify(flatbuffers::Verifier &verifier) const {
+    return VerifyTableStart(verifier) &&
+           VerifyOffset(verifier, VT_RULECONTEXTKEY) &&
+           verifier.VerifyString(ruleContextKey()) &&
+           VerifyOffset(verifier, VT_NAME) &&
+           verifier.VerifyString(name()) &&
+           VerifyField<uint32_t>(verifier, VT_INSTANCEID) &&
+           VerifyField<uint32_t>(verifier, VT_REQUIREDMINVERSION) &&
+           VerifyField<uint8_t>(verifier, VT_MINIMUMMINORVERSIONFLAG) &&
+           VerifyField<uint32_t>(verifier, VT_DOMAINID) &&
+           VerifyOffset(verifier, VT_QOSPROFILE) &&
+           verifier.VerifyString(qosProfile()) &&
+           VerifyField<int8_t>(verifier, VT_DISCOVERYTYPE) &&
+           VerifyOffset(verifier, VT_BLACKLISTVERSIONS) &&
+           verifier.VerifyVector(blacklistVersions()) &&
+           verifier.VerifyVectorOfTables(blacklistVersions()) &&
+           VerifyOffset(verifier, VT_DEPLOYMENT) &&
+           verifier.VerifyTable(deployment()) &&
+           verifier.EndTable();
+  }
+};
+
+class RequiredDdsInstanceBuilder {
+ public:
+  using Table = RequiredDdsInstance;
+  flatbuffers::FlatBufferBuilder &fbb_;
+  flatbuffers::uoffset_t start_;
+  void add_ruleContextKey(flatbuffers::Offset<flatbuffers::String> ruleContextKey) {
+    fbb_.AddOffset(RequiredDdsInstance::VT_RULECONTEXTKEY, ruleContextKey);
+  }
+  void add_name(flatbuffers::Offset<flatbuffers::String> name) {
+    fbb_.AddOffset(RequiredDdsInstance::VT_NAME, name);
+  }
+  void add_instanceId(uint32_t instanceId) {
+    fbb_.AddElement<uint32_t>(RequiredDdsInstance::VT_INSTANCEID, instanceId, 0U);
+  }
+  void add_requiredMinVersion(uint32_t requiredMinVersion) {
+    fbb_.AddElement<uint32_t>(RequiredDdsInstance::VT_REQUIREDMINVERSION, requiredMinVersion, 0U);
+  }
+  void add_minimumMinorVersionFlag(bool minimumMinorVersionFlag) {
+    fbb_.AddElement<uint8_t>(RequiredDdsInstance::VT_MINIMUMMINORVERSIONFLAG, static_cast<uint8_t>(minimumMinorVersionFlag), 0U);
+  }
+  void add_domainId(uint32_t domainId) {
+    fbb_.AddElement<uint32_t>(RequiredDdsInstance::VT_DOMAINID, domainId, 0U);
+  }
+  void add_qosProfile(flatbuffers::Offset<flatbuffers::String> qosProfile) {
+    fbb_.AddOffset(RequiredDdsInstance::VT_QOSPROFILE, qosProfile);
+  }
+  void add_discoveryType(COMCLIENTFlatBuffer::DdsServiceInstanceDiscoveryTypeEnum discoveryType) {
+    fbb_.AddElement<int8_t>(RequiredDdsInstance::VT_DISCOVERYTYPE, static_cast<int8_t>(discoveryType), 0);
+  }
+  void add_blacklistVersions(flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::BlacklistVersion>>> blacklistVersions) {
+    fbb_.AddOffset(RequiredDdsInstance::VT_BLACKLISTVERSIONS, blacklistVersions);
+  }
+  void add_deployment(flatbuffers::Offset<COMCLIENTFlatBuffer::DdsDeployment> deployment) {
+    fbb_.AddOffset(RequiredDdsInstance::VT_DEPLOYMENT, deployment);
+  }
+  explicit RequiredDdsInstanceBuilder(flatbuffers::FlatBufferBuilder &_fbb)
+        : fbb_(_fbb),
+
+          start_(fbb_.StartTable()) { }
+  RequiredDdsInstanceBuilder &operator=(const RequiredDdsInstanceBuilder &);
+  flatbuffers::Offset<RequiredDdsInstance> Finish() {
+    const auto end { fbb_.EndTable(start_) };
+    auto o { flatbuffers::Offset<RequiredDdsInstance>(end) };
+    return o;
+  }
+};
+
+/* RULECHECKER_comment(5, 1, check_max_number_of_called_functions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(4, 1, check_max_maintainable_code_lines, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(3, 1, check_max_instructions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(2, 1, check_max_parameters, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(1, 1, check_max_cyclomatic_complexity, "Machine-generated so complexity is not relevant", true) */
+inline flatbuffers::Offset<RequiredDdsInstance> CreateRequiredDdsInstance(
+    flatbuffers::FlatBufferBuilder &_fbb,
+    flatbuffers::Offset<flatbuffers::String> ruleContextKey = 0,
+    flatbuffers::Offset<flatbuffers::String> name = 0,
+    uint32_t instanceId = 0U,
+    uint32_t requiredMinVersion = 0U,
+    bool minimumMinorVersionFlag = false,
+    uint32_t domainId = 0U,
+    flatbuffers::Offset<flatbuffers::String> qosProfile = 0,
+    COMCLIENTFlatBuffer::DdsServiceInstanceDiscoveryTypeEnum discoveryType = COMCLIENTFlatBuffer::DdsServiceInstanceDiscoveryTypeEnum::DomainParticipantUserDataQos,
+    flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::BlacklistVersion>>> blacklistVersions = 0,
+    flatbuffers::Offset<COMCLIENTFlatBuffer::DdsDeployment> deployment = 0) {
+  RequiredDdsInstanceBuilder builder_{_fbb};
+  builder_.add_deployment(deployment);
+  builder_.add_blacklistVersions(blacklistVersions);
+  builder_.add_qosProfile(qosProfile);
+  builder_.add_domainId(domainId);
+  builder_.add_requiredMinVersion(requiredMinVersion);
+  builder_.add_instanceId(instanceId);
+  builder_.add_name(name);
+  builder_.add_ruleContextKey(ruleContextKey);
+  builder_.add_discoveryType(discoveryType);
+  builder_.add_minimumMinorVersionFlag(minimumMinorVersionFlag);
+  return builder_.Finish();
+}
+
+/* RULECHECKER_comment(5, 1, check_max_number_of_called_functions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(4, 1, check_max_maintainable_code_lines, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(3, 1, check_max_instructions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(2, 1, check_max_parameters, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(1, 1, check_max_cyclomatic_complexity, "Machine-generated so complexity is not relevant", true) */
+inline flatbuffers::Offset<RequiredDdsInstance> CreateRequiredDdsInstanceDirect(
+    flatbuffers::FlatBufferBuilder &_fbb,
+    const char *ruleContextKey = nullptr,
+    const char *name = nullptr,
+    uint32_t instanceId = 0U,
+    uint32_t requiredMinVersion = 0U,
+    bool minimumMinorVersionFlag = false,
+    uint32_t domainId = 0U,
+    const char *qosProfile = nullptr,
+    COMCLIENTFlatBuffer::DdsServiceInstanceDiscoveryTypeEnum discoveryType = COMCLIENTFlatBuffer::DdsServiceInstanceDiscoveryTypeEnum::DomainParticipantUserDataQos,
+    const std::vector<flatbuffers::Offset<COMCLIENTFlatBuffer::BlacklistVersion>> *blacklistVersions = nullptr,
+    flatbuffers::Offset<COMCLIENTFlatBuffer::DdsDeployment> deployment = 0) {
+  flatbuffers::Offset<flatbuffers::String> ruleContextKey__ {};
+  if (ruleContextKey != nullptr) {
+    ruleContextKey__ = _fbb.CreateString(ruleContextKey);
+  }
+  flatbuffers::Offset<flatbuffers::String> name__ {};
+  if (name != nullptr) {
+    name__ = _fbb.CreateString(name);
+  }
+  flatbuffers::Offset<flatbuffers::String> qosProfile__ {};
+  if (qosProfile != nullptr) {
+    qosProfile__ = _fbb.CreateString(qosProfile);
+  }
+  flatbuffers::Offset<flatbuffers::Vector<flatbuffers::Offset<COMCLIENTFlatBuffer::BlacklistVersion>>> blacklistVersions__ {};
+  if (blacklistVersions != nullptr) {
+    blacklistVersions__ = _fbb.CreateVector<flatbuffers::Offset<COMCLIENTFlatBuffer::BlacklistVersion>>(*blacklistVersions);
+  }
+
+  return COMCLIENTFlatBuffer::CreateRequiredDdsInstance(
+      _fbb,
+      ruleContextKey__,
+      name__,
+      instanceId,
+      requiredMinVersion,
+      minimumMinorVersionFlag,
+      domainId,
+      qosProfile__,
+      discoveryType,
+      blacklistVersions__,
+      deployment);
 }
 
 class SomeipEvent FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
@@ -1935,6 +2755,139 @@ inline flatbuffers::Offset<IpcEvent> CreateIpcEventDirect(
       maxSubscriberSlots);
 }
 
+class DdsEvent FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
+ public:
+  using Builder = DdsEventBuilder;
+/* RULECHECKER_comment(1, 6, check_unscoped_enum_in_class, "Intentionally not using scoped enum class in order to be compatible with upstream code.", true) */
+  enum FlatBuffersVTableOffset FLATBUFFERS_VTABLE_UNDERLYING_TYPE {
+    VT_RULECONTEXTKEY = 4,
+    VT_NAME = 6,
+    VT_TOPICNAME = 8,
+    VT_TRANSPORTPROTOCOL = 10,
+    VT_EVENTTOPICACCESSRULE = 12
+  };
+  const flatbuffers::String *ruleContextKey() const {
+    return GetPointer<const flatbuffers::String *>(VT_RULECONTEXTKEY);
+  }
+  const flatbuffers::String *name() const {
+    return GetPointer<const flatbuffers::String *>(VT_NAME);
+  }
+  const flatbuffers::String *topicName() const {
+    return GetPointer<const flatbuffers::String *>(VT_TOPICNAME);
+  }
+  const flatbuffers::String *transportProtocol() const {
+    return GetPointer<const flatbuffers::String *>(VT_TRANSPORTPROTOCOL);
+  }
+  const COMCLIENTFlatBuffer::DdsTopicAccessRule *eventTopicAccessRule() const {
+    return GetPointer<const COMCLIENTFlatBuffer::DdsTopicAccessRule *>(VT_EVENTTOPICACCESSRULE);
+  }
+/* RULECHECKER_comment(1, 1, check_max_number_of_called_functions, "Machine-generated so complexity is not relevant", true) */
+  bool Verify(flatbuffers::Verifier &verifier) const {
+    return VerifyTableStart(verifier) &&
+           VerifyOffset(verifier, VT_RULECONTEXTKEY) &&
+           verifier.VerifyString(ruleContextKey()) &&
+           VerifyOffset(verifier, VT_NAME) &&
+           verifier.VerifyString(name()) &&
+           VerifyOffset(verifier, VT_TOPICNAME) &&
+           verifier.VerifyString(topicName()) &&
+           VerifyOffset(verifier, VT_TRANSPORTPROTOCOL) &&
+           verifier.VerifyString(transportProtocol()) &&
+           VerifyOffset(verifier, VT_EVENTTOPICACCESSRULE) &&
+           verifier.VerifyTable(eventTopicAccessRule()) &&
+           verifier.EndTable();
+  }
+};
+
+class DdsEventBuilder {
+ public:
+  using Table = DdsEvent;
+  flatbuffers::FlatBufferBuilder &fbb_;
+  flatbuffers::uoffset_t start_;
+  void add_ruleContextKey(flatbuffers::Offset<flatbuffers::String> ruleContextKey) {
+    fbb_.AddOffset(DdsEvent::VT_RULECONTEXTKEY, ruleContextKey);
+  }
+  void add_name(flatbuffers::Offset<flatbuffers::String> name) {
+    fbb_.AddOffset(DdsEvent::VT_NAME, name);
+  }
+  void add_topicName(flatbuffers::Offset<flatbuffers::String> topicName) {
+    fbb_.AddOffset(DdsEvent::VT_TOPICNAME, topicName);
+  }
+  void add_transportProtocol(flatbuffers::Offset<flatbuffers::String> transportProtocol) {
+    fbb_.AddOffset(DdsEvent::VT_TRANSPORTPROTOCOL, transportProtocol);
+  }
+  void add_eventTopicAccessRule(flatbuffers::Offset<COMCLIENTFlatBuffer::DdsTopicAccessRule> eventTopicAccessRule) {
+    fbb_.AddOffset(DdsEvent::VT_EVENTTOPICACCESSRULE, eventTopicAccessRule);
+  }
+  explicit DdsEventBuilder(flatbuffers::FlatBufferBuilder &_fbb)
+        : fbb_(_fbb),
+
+          start_(fbb_.StartTable()) { }
+  DdsEventBuilder &operator=(const DdsEventBuilder &);
+  flatbuffers::Offset<DdsEvent> Finish() {
+    const auto end { fbb_.EndTable(start_) };
+    auto o { flatbuffers::Offset<DdsEvent>(end) };
+    return o;
+  }
+};
+
+/* RULECHECKER_comment(5, 1, check_max_number_of_called_functions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(4, 1, check_max_maintainable_code_lines, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(3, 1, check_max_instructions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(2, 1, check_max_parameters, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(1, 1, check_max_cyclomatic_complexity, "Machine-generated so complexity is not relevant", true) */
+inline flatbuffers::Offset<DdsEvent> CreateDdsEvent(
+    flatbuffers::FlatBufferBuilder &_fbb,
+    flatbuffers::Offset<flatbuffers::String> ruleContextKey = 0,
+    flatbuffers::Offset<flatbuffers::String> name = 0,
+    flatbuffers::Offset<flatbuffers::String> topicName = 0,
+    flatbuffers::Offset<flatbuffers::String> transportProtocol = 0,
+    flatbuffers::Offset<COMCLIENTFlatBuffer::DdsTopicAccessRule> eventTopicAccessRule = 0) {
+  DdsEventBuilder builder_{_fbb};
+  builder_.add_eventTopicAccessRule(eventTopicAccessRule);
+  builder_.add_transportProtocol(transportProtocol);
+  builder_.add_topicName(topicName);
+  builder_.add_name(name);
+  builder_.add_ruleContextKey(ruleContextKey);
+  return builder_.Finish();
+}
+
+/* RULECHECKER_comment(5, 1, check_max_number_of_called_functions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(4, 1, check_max_maintainable_code_lines, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(3, 1, check_max_instructions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(2, 1, check_max_parameters, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(1, 1, check_max_cyclomatic_complexity, "Machine-generated so complexity is not relevant", true) */
+inline flatbuffers::Offset<DdsEvent> CreateDdsEventDirect(
+    flatbuffers::FlatBufferBuilder &_fbb,
+    const char *ruleContextKey = nullptr,
+    const char *name = nullptr,
+    const char *topicName = nullptr,
+    const char *transportProtocol = nullptr,
+    flatbuffers::Offset<COMCLIENTFlatBuffer::DdsTopicAccessRule> eventTopicAccessRule = 0) {
+  flatbuffers::Offset<flatbuffers::String> ruleContextKey__ {};
+  if (ruleContextKey != nullptr) {
+    ruleContextKey__ = _fbb.CreateString(ruleContextKey);
+  }
+  flatbuffers::Offset<flatbuffers::String> name__ {};
+  if (name != nullptr) {
+    name__ = _fbb.CreateString(name);
+  }
+  flatbuffers::Offset<flatbuffers::String> topicName__ {};
+  if (topicName != nullptr) {
+    topicName__ = _fbb.CreateString(topicName);
+  }
+  flatbuffers::Offset<flatbuffers::String> transportProtocol__ {};
+  if (transportProtocol != nullptr) {
+    transportProtocol__ = _fbb.CreateString(transportProtocol);
+  }
+  return COMCLIENTFlatBuffer::CreateDdsEvent(
+      _fbb,
+      ruleContextKey__,
+      name__,
+      topicName__,
+      transportProtocol__,
+      eventTopicAccessRule);
+}
+
 class SomeipMethod FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
  public:
   using Builder = SomeipMethodBuilder;
@@ -2194,6 +3147,140 @@ inline flatbuffers::Offset<IpcMethod> CreateIpcMethodDirect(
     name__ = _fbb.CreateString(name);
   }
   return COMCLIENTFlatBuffer::CreateIpcMethod(
+      _fbb,
+      ruleContextKey__,
+      name__,
+      id,
+      requestMaxSerializationSize,
+      responseMaxSerializationSize,
+      maxSlots);
+}
+
+class DdsMethod FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
+ public:
+  using Builder = DdsMethodBuilder;
+/* RULECHECKER_comment(1, 7, check_unscoped_enum_in_class, "Intentionally not using scoped enum class in order to be compatible with upstream code.", true) */
+  enum FlatBuffersVTableOffset FLATBUFFERS_VTABLE_UNDERLYING_TYPE {
+    VT_RULECONTEXTKEY = 4,
+    VT_NAME = 6,
+    VT_ID = 8,
+    VT_REQUESTMAXSERIALIZATIONSIZE = 10,
+    VT_RESPONSEMAXSERIALIZATIONSIZE = 12,
+    VT_MAXSLOTS = 14
+  };
+  const flatbuffers::String *ruleContextKey() const {
+    return GetPointer<const flatbuffers::String *>(VT_RULECONTEXTKEY);
+  }
+  const flatbuffers::String *name() const {
+    return GetPointer<const flatbuffers::String *>(VT_NAME);
+  }
+  uint16_t id() const {
+    return GetField<uint16_t>(VT_ID, 0U);
+  }
+  uint32_t requestMaxSerializationSize() const {
+    return GetField<uint32_t>(VT_REQUESTMAXSERIALIZATIONSIZE, 0U);
+  }
+  uint32_t responseMaxSerializationSize() const {
+    return GetField<uint32_t>(VT_RESPONSEMAXSERIALIZATIONSIZE, 0U);
+  }
+  uint32_t maxSlots() const {
+    return GetField<uint32_t>(VT_MAXSLOTS, 0U);
+  }
+/* RULECHECKER_comment(1, 1, check_max_number_of_called_functions, "Machine-generated so complexity is not relevant", true) */
+  bool Verify(flatbuffers::Verifier &verifier) const {
+    return VerifyTableStart(verifier) &&
+           VerifyOffset(verifier, VT_RULECONTEXTKEY) &&
+           verifier.VerifyString(ruleContextKey()) &&
+           VerifyOffset(verifier, VT_NAME) &&
+           verifier.VerifyString(name()) &&
+           VerifyField<uint16_t>(verifier, VT_ID) &&
+           VerifyField<uint32_t>(verifier, VT_REQUESTMAXSERIALIZATIONSIZE) &&
+           VerifyField<uint32_t>(verifier, VT_RESPONSEMAXSERIALIZATIONSIZE) &&
+           VerifyField<uint32_t>(verifier, VT_MAXSLOTS) &&
+           verifier.EndTable();
+  }
+};
+
+class DdsMethodBuilder {
+ public:
+  using Table = DdsMethod;
+  flatbuffers::FlatBufferBuilder &fbb_;
+  flatbuffers::uoffset_t start_;
+  void add_ruleContextKey(flatbuffers::Offset<flatbuffers::String> ruleContextKey) {
+    fbb_.AddOffset(DdsMethod::VT_RULECONTEXTKEY, ruleContextKey);
+  }
+  void add_name(flatbuffers::Offset<flatbuffers::String> name) {
+    fbb_.AddOffset(DdsMethod::VT_NAME, name);
+  }
+  void add_id(uint16_t id) {
+    fbb_.AddElement<uint16_t>(DdsMethod::VT_ID, id, 0U);
+  }
+  void add_requestMaxSerializationSize(uint32_t requestMaxSerializationSize) {
+    fbb_.AddElement<uint32_t>(DdsMethod::VT_REQUESTMAXSERIALIZATIONSIZE, requestMaxSerializationSize, 0U);
+  }
+  void add_responseMaxSerializationSize(uint32_t responseMaxSerializationSize) {
+    fbb_.AddElement<uint32_t>(DdsMethod::VT_RESPONSEMAXSERIALIZATIONSIZE, responseMaxSerializationSize, 0U);
+  }
+  void add_maxSlots(uint32_t maxSlots) {
+    fbb_.AddElement<uint32_t>(DdsMethod::VT_MAXSLOTS, maxSlots, 0U);
+  }
+  explicit DdsMethodBuilder(flatbuffers::FlatBufferBuilder &_fbb)
+        : fbb_(_fbb),
+
+          start_(fbb_.StartTable()) { }
+  DdsMethodBuilder &operator=(const DdsMethodBuilder &);
+  flatbuffers::Offset<DdsMethod> Finish() {
+    const auto end { fbb_.EndTable(start_) };
+    auto o { flatbuffers::Offset<DdsMethod>(end) };
+    return o;
+  }
+};
+
+/* RULECHECKER_comment(5, 1, check_max_number_of_called_functions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(4, 1, check_max_maintainable_code_lines, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(3, 1, check_max_instructions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(2, 1, check_max_parameters, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(1, 1, check_max_cyclomatic_complexity, "Machine-generated so complexity is not relevant", true) */
+inline flatbuffers::Offset<DdsMethod> CreateDdsMethod(
+    flatbuffers::FlatBufferBuilder &_fbb,
+    flatbuffers::Offset<flatbuffers::String> ruleContextKey = 0,
+    flatbuffers::Offset<flatbuffers::String> name = 0,
+    uint16_t id = 0U,
+    uint32_t requestMaxSerializationSize = 0U,
+    uint32_t responseMaxSerializationSize = 0U,
+    uint32_t maxSlots = 0U) {
+  DdsMethodBuilder builder_{_fbb};
+  builder_.add_maxSlots(maxSlots);
+  builder_.add_responseMaxSerializationSize(responseMaxSerializationSize);
+  builder_.add_requestMaxSerializationSize(requestMaxSerializationSize);
+  builder_.add_name(name);
+  builder_.add_ruleContextKey(ruleContextKey);
+  builder_.add_id(id);
+  return builder_.Finish();
+}
+
+/* RULECHECKER_comment(5, 1, check_max_number_of_called_functions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(4, 1, check_max_maintainable_code_lines, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(3, 1, check_max_instructions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(2, 1, check_max_parameters, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(1, 1, check_max_cyclomatic_complexity, "Machine-generated so complexity is not relevant", true) */
+inline flatbuffers::Offset<DdsMethod> CreateDdsMethodDirect(
+    flatbuffers::FlatBufferBuilder &_fbb,
+    const char *ruleContextKey = nullptr,
+    const char *name = nullptr,
+    uint16_t id = 0U,
+    uint32_t requestMaxSerializationSize = 0U,
+    uint32_t responseMaxSerializationSize = 0U,
+    uint32_t maxSlots = 0U) {
+  flatbuffers::Offset<flatbuffers::String> ruleContextKey__ {};
+  if (ruleContextKey != nullptr) {
+    ruleContextKey__ = _fbb.CreateString(ruleContextKey);
+  }
+  flatbuffers::Offset<flatbuffers::String> name__ {};
+  if (name != nullptr) {
+    name__ = _fbb.CreateString(name);
+  }
+  return COMCLIENTFlatBuffer::CreateDdsMethod(
       _fbb,
       ruleContextKey__,
       name__,
@@ -2525,6 +3612,167 @@ inline flatbuffers::Offset<IpcField> CreateIpcFieldDirect(
       getter);
 }
 
+class DdsField FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
+ public:
+  using Builder = DdsFieldBuilder;
+/* RULECHECKER_comment(1, 9, check_unscoped_enum_in_class, "Intentionally not using scoped enum class in order to be compatible with upstream code.", true) */
+  enum FlatBuffersVTableOffset FLATBUFFERS_VTABLE_UNDERLYING_TYPE {
+    VT_RULECONTEXTKEY = 4,
+    VT_NAME = 6,
+    VT_HASNOTIFIER = 8,
+    VT_HASGETTER = 10,
+    VT_HASSETTER = 12,
+    VT_NOTIFIER = 14,
+    VT_SETTER = 16,
+    VT_GETTER = 18
+  };
+  const flatbuffers::String *ruleContextKey() const {
+    return GetPointer<const flatbuffers::String *>(VT_RULECONTEXTKEY);
+  }
+  const flatbuffers::String *name() const {
+    return GetPointer<const flatbuffers::String *>(VT_NAME);
+  }
+  bool hasNotifier() const {
+    return GetField<uint8_t>(VT_HASNOTIFIER, 0U) != 0U;
+  }
+  bool hasGetter() const {
+    return GetField<uint8_t>(VT_HASGETTER, 0U) != 0U;
+  }
+  bool hasSetter() const {
+    return GetField<uint8_t>(VT_HASSETTER, 0U) != 0U;
+  }
+  const COMCLIENTFlatBuffer::DdsEvent *notifier() const {
+    return GetPointer<const COMCLIENTFlatBuffer::DdsEvent *>(VT_NOTIFIER);
+  }
+  const COMCLIENTFlatBuffer::DdsMethod *setter() const {
+    return GetPointer<const COMCLIENTFlatBuffer::DdsMethod *>(VT_SETTER);
+  }
+  const COMCLIENTFlatBuffer::DdsMethod *getter() const {
+    return GetPointer<const COMCLIENTFlatBuffer::DdsMethod *>(VT_GETTER);
+  }
+/* RULECHECKER_comment(1, 1, check_max_number_of_called_functions, "Machine-generated so complexity is not relevant", true) */
+  bool Verify(flatbuffers::Verifier &verifier) const {
+    return VerifyTableStart(verifier) &&
+           VerifyOffset(verifier, VT_RULECONTEXTKEY) &&
+           verifier.VerifyString(ruleContextKey()) &&
+           VerifyOffset(verifier, VT_NAME) &&
+           verifier.VerifyString(name()) &&
+           VerifyField<uint8_t>(verifier, VT_HASNOTIFIER) &&
+           VerifyField<uint8_t>(verifier, VT_HASGETTER) &&
+           VerifyField<uint8_t>(verifier, VT_HASSETTER) &&
+           VerifyOffset(verifier, VT_NOTIFIER) &&
+           verifier.VerifyTable(notifier()) &&
+           VerifyOffset(verifier, VT_SETTER) &&
+           verifier.VerifyTable(setter()) &&
+           VerifyOffset(verifier, VT_GETTER) &&
+           verifier.VerifyTable(getter()) &&
+           verifier.EndTable();
+  }
+};
+
+class DdsFieldBuilder {
+ public:
+  using Table = DdsField;
+  flatbuffers::FlatBufferBuilder &fbb_;
+  flatbuffers::uoffset_t start_;
+  void add_ruleContextKey(flatbuffers::Offset<flatbuffers::String> ruleContextKey) {
+    fbb_.AddOffset(DdsField::VT_RULECONTEXTKEY, ruleContextKey);
+  }
+  void add_name(flatbuffers::Offset<flatbuffers::String> name) {
+    fbb_.AddOffset(DdsField::VT_NAME, name);
+  }
+  void add_hasNotifier(bool hasNotifier) {
+    fbb_.AddElement<uint8_t>(DdsField::VT_HASNOTIFIER, static_cast<uint8_t>(hasNotifier), 0U);
+  }
+  void add_hasGetter(bool hasGetter) {
+    fbb_.AddElement<uint8_t>(DdsField::VT_HASGETTER, static_cast<uint8_t>(hasGetter), 0U);
+  }
+  void add_hasSetter(bool hasSetter) {
+    fbb_.AddElement<uint8_t>(DdsField::VT_HASSETTER, static_cast<uint8_t>(hasSetter), 0U);
+  }
+  void add_notifier(flatbuffers::Offset<COMCLIENTFlatBuffer::DdsEvent> notifier) {
+    fbb_.AddOffset(DdsField::VT_NOTIFIER, notifier);
+  }
+  void add_setter(flatbuffers::Offset<COMCLIENTFlatBuffer::DdsMethod> setter) {
+    fbb_.AddOffset(DdsField::VT_SETTER, setter);
+  }
+  void add_getter(flatbuffers::Offset<COMCLIENTFlatBuffer::DdsMethod> getter) {
+    fbb_.AddOffset(DdsField::VT_GETTER, getter);
+  }
+  explicit DdsFieldBuilder(flatbuffers::FlatBufferBuilder &_fbb)
+        : fbb_(_fbb),
+
+          start_(fbb_.StartTable()) { }
+  DdsFieldBuilder &operator=(const DdsFieldBuilder &);
+  flatbuffers::Offset<DdsField> Finish() {
+    const auto end { fbb_.EndTable(start_) };
+    auto o { flatbuffers::Offset<DdsField>(end) };
+    return o;
+  }
+};
+
+/* RULECHECKER_comment(5, 1, check_max_number_of_called_functions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(4, 1, check_max_maintainable_code_lines, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(3, 1, check_max_instructions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(2, 1, check_max_parameters, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(1, 1, check_max_cyclomatic_complexity, "Machine-generated so complexity is not relevant", true) */
+inline flatbuffers::Offset<DdsField> CreateDdsField(
+    flatbuffers::FlatBufferBuilder &_fbb,
+    flatbuffers::Offset<flatbuffers::String> ruleContextKey = 0,
+    flatbuffers::Offset<flatbuffers::String> name = 0,
+    bool hasNotifier = false,
+    bool hasGetter = false,
+    bool hasSetter = false,
+    flatbuffers::Offset<COMCLIENTFlatBuffer::DdsEvent> notifier = 0,
+    flatbuffers::Offset<COMCLIENTFlatBuffer::DdsMethod> setter = 0,
+    flatbuffers::Offset<COMCLIENTFlatBuffer::DdsMethod> getter = 0) {
+  DdsFieldBuilder builder_{_fbb};
+  builder_.add_getter(getter);
+  builder_.add_setter(setter);
+  builder_.add_notifier(notifier);
+  builder_.add_name(name);
+  builder_.add_ruleContextKey(ruleContextKey);
+  builder_.add_hasSetter(hasSetter);
+  builder_.add_hasGetter(hasGetter);
+  builder_.add_hasNotifier(hasNotifier);
+  return builder_.Finish();
+}
+
+/* RULECHECKER_comment(5, 1, check_max_number_of_called_functions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(4, 1, check_max_maintainable_code_lines, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(3, 1, check_max_instructions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(2, 1, check_max_parameters, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(1, 1, check_max_cyclomatic_complexity, "Machine-generated so complexity is not relevant", true) */
+inline flatbuffers::Offset<DdsField> CreateDdsFieldDirect(
+    flatbuffers::FlatBufferBuilder &_fbb,
+    const char *ruleContextKey = nullptr,
+    const char *name = nullptr,
+    bool hasNotifier = false,
+    bool hasGetter = false,
+    bool hasSetter = false,
+    flatbuffers::Offset<COMCLIENTFlatBuffer::DdsEvent> notifier = 0,
+    flatbuffers::Offset<COMCLIENTFlatBuffer::DdsMethod> setter = 0,
+    flatbuffers::Offset<COMCLIENTFlatBuffer::DdsMethod> getter = 0) {
+  flatbuffers::Offset<flatbuffers::String> ruleContextKey__ {};
+  if (ruleContextKey != nullptr) {
+    ruleContextKey__ = _fbb.CreateString(ruleContextKey);
+  }
+  flatbuffers::Offset<flatbuffers::String> name__ {};
+  if (name != nullptr) {
+    name__ = _fbb.CreateString(name);
+  }
+  return COMCLIENTFlatBuffer::CreateDdsField(
+      _fbb,
+      ruleContextKey__,
+      name__,
+      hasNotifier,
+      hasGetter,
+      hasSetter,
+      notifier,
+      setter,
+      getter);
+}
+
 class BlacklistVersion FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
  public:
   using Builder = BlacklistVersionBuilder;
@@ -2612,7 +3860,7 @@ class E2EProtectionProps FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
 /* RULECHECKER_comment(1, 9, check_unscoped_enum_in_class, "Intentionally not using scoped enum class in order to be compatible with upstream code.", true) */
   enum FlatBuffersVTableOffset FLATBUFFERS_VTABLE_UNDERLYING_TYPE {
     VT_RULECONTEXTKEY = 4,
-    VT_DATAID = 6,
+    VT_DATAIDS = 6,
     VT_MINDATALENGTH = 8,
     VT_MAXDATALENGTH = 10,
     VT_DATALENGTH = 12,
@@ -2623,8 +3871,8 @@ class E2EProtectionProps FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
   const flatbuffers::String *ruleContextKey() const {
     return GetPointer<const flatbuffers::String *>(VT_RULECONTEXTKEY);
   }
-  uint32_t dataId() const {
-    return GetField<uint32_t>(VT_DATAID, 0U);
+  const flatbuffers::Vector<uint32_t> *dataIds() const {
+    return GetPointer<const flatbuffers::Vector<uint32_t> *>(VT_DATAIDS);
   }
   uint32_t minDataLength() const {
     return GetField<uint32_t>(VT_MINDATALENGTH, 0U);
@@ -2649,7 +3897,8 @@ class E2EProtectionProps FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
     return VerifyTableStart(verifier) &&
            VerifyOffset(verifier, VT_RULECONTEXTKEY) &&
            verifier.VerifyString(ruleContextKey()) &&
-           VerifyField<uint32_t>(verifier, VT_DATAID) &&
+           VerifyOffset(verifier, VT_DATAIDS) &&
+           verifier.VerifyVector(dataIds()) &&
            VerifyField<uint32_t>(verifier, VT_MINDATALENGTH) &&
            VerifyField<uint32_t>(verifier, VT_MAXDATALENGTH) &&
            VerifyField<uint32_t>(verifier, VT_DATALENGTH) &&
@@ -2669,8 +3918,8 @@ class E2EProtectionPropsBuilder {
   void add_ruleContextKey(flatbuffers::Offset<flatbuffers::String> ruleContextKey) {
     fbb_.AddOffset(E2EProtectionProps::VT_RULECONTEXTKEY, ruleContextKey);
   }
-  void add_dataId(uint32_t dataId) {
-    fbb_.AddElement<uint32_t>(E2EProtectionProps::VT_DATAID, dataId, 0U);
+  void add_dataIds(flatbuffers::Offset<flatbuffers::Vector<uint32_t>> dataIds) {
+    fbb_.AddOffset(E2EProtectionProps::VT_DATAIDS, dataIds);
   }
   void add_minDataLength(uint32_t minDataLength) {
     fbb_.AddElement<uint32_t>(E2EProtectionProps::VT_MINDATALENGTH, minDataLength, 0U);
@@ -2710,7 +3959,7 @@ class E2EProtectionPropsBuilder {
 inline flatbuffers::Offset<E2EProtectionProps> CreateE2EProtectionProps(
     flatbuffers::FlatBufferBuilder &_fbb,
     flatbuffers::Offset<flatbuffers::String> ruleContextKey = 0,
-    uint32_t dataId = 0U,
+    flatbuffers::Offset<flatbuffers::Vector<uint32_t>> dataIds = 0,
     uint32_t minDataLength = 0U,
     uint32_t maxDataLength = 0U,
     uint32_t dataLength = 0U,
@@ -2723,7 +3972,7 @@ inline flatbuffers::Offset<E2EProtectionProps> CreateE2EProtectionProps(
   builder_.add_dataLength(dataLength);
   builder_.add_maxDataLength(maxDataLength);
   builder_.add_minDataLength(minDataLength);
-  builder_.add_dataId(dataId);
+  builder_.add_dataIds(dataIds);
   builder_.add_ruleContextKey(ruleContextKey);
   builder_.add_componentId(componentId);
   return builder_.Finish();
@@ -2737,7 +3986,7 @@ inline flatbuffers::Offset<E2EProtectionProps> CreateE2EProtectionProps(
 inline flatbuffers::Offset<E2EProtectionProps> CreateE2EProtectionPropsDirect(
     flatbuffers::FlatBufferBuilder &_fbb,
     const char *ruleContextKey = nullptr,
-    uint32_t dataId = 0U,
+    const std::vector<uint32_t> *dataIds = nullptr,
     uint32_t minDataLength = 0U,
     uint32_t maxDataLength = 0U,
     uint32_t dataLength = 0U,
@@ -2748,10 +3997,15 @@ inline flatbuffers::Offset<E2EProtectionProps> CreateE2EProtectionPropsDirect(
   if (ruleContextKey != nullptr) {
     ruleContextKey__ = _fbb.CreateString(ruleContextKey);
   }
+  flatbuffers::Offset<flatbuffers::Vector<uint32_t>> dataIds__ {};
+  if (dataIds != nullptr) {
+    dataIds__ = _fbb.CreateVector<uint32_t>(*dataIds);
+  }
+
   return COMCLIENTFlatBuffer::CreateE2EProtectionProps(
       _fbb,
       ruleContextKey__,
-      dataId,
+      dataIds__,
       minDataLength,
       maxDataLength,
       dataLength,
@@ -3815,6 +5069,147 @@ inline flatbuffers::Offset<InstanceSpecifier> CreateInstanceSpecifierDirect(
       instanceId,
       serviceId,
       deploymentType);
+}
+
+class DdsTopicAccessRule FLATBUFFERS_FINAL_CLASS : private flatbuffers::Table {
+ public:
+  using Builder = DdsTopicAccessRuleBuilder;
+/* RULECHECKER_comment(1, 8, check_unscoped_enum_in_class, "Intentionally not using scoped enum class in order to be compatible with upstream code.", true) */
+  enum FlatBuffersVTableOffset FLATBUFFERS_VTABLE_UNDERLYING_TYPE {
+    VT_RULECONTEXTKEY = 4,
+    VT_ENABLEDISCOVERYPROTECTION = 6,
+    VT_ENABLELIVELINESSPROTECTION = 8,
+    VT_ENABLEREADACCESSCONTROL = 10,
+    VT_ENABLEWRITEACCESSCONTROL = 12,
+    VT_DATAPROTECTIONKIND = 14,
+    VT_METADATAPROTECTIONKIND = 16
+  };
+  const flatbuffers::String *ruleContextKey() const {
+    return GetPointer<const flatbuffers::String *>(VT_RULECONTEXTKEY);
+  }
+  bool enableDiscoveryProtection() const {
+    return GetField<uint8_t>(VT_ENABLEDISCOVERYPROTECTION, 0U) != 0U;
+  }
+  bool enableLivelinessProtection() const {
+    return GetField<uint8_t>(VT_ENABLELIVELINESSPROTECTION, 0U) != 0U;
+  }
+  bool enableReadAccessControl() const {
+    return GetField<uint8_t>(VT_ENABLEREADACCESSCONTROL, 0U) != 0U;
+  }
+  bool enableWriteAccessControl() const {
+    return GetField<uint8_t>(VT_ENABLEWRITEACCESSCONTROL, 0U) != 0U;
+  }
+  COMCLIENTFlatBuffer::DdsProtectionKindEnum dataProtectionKind() const {
+    return static_cast<COMCLIENTFlatBuffer::DdsProtectionKindEnum>(GetField<int8_t>(VT_DATAPROTECTIONKIND, 0));
+  }
+  COMCLIENTFlatBuffer::DdsProtectionKindEnum metadataProtectionKind() const {
+    return static_cast<COMCLIENTFlatBuffer::DdsProtectionKindEnum>(GetField<int8_t>(VT_METADATAPROTECTIONKIND, 0));
+  }
+/* RULECHECKER_comment(1, 1, check_max_number_of_called_functions, "Machine-generated so complexity is not relevant", true) */
+  bool Verify(flatbuffers::Verifier &verifier) const {
+    return VerifyTableStart(verifier) &&
+           VerifyOffset(verifier, VT_RULECONTEXTKEY) &&
+           verifier.VerifyString(ruleContextKey()) &&
+           VerifyField<uint8_t>(verifier, VT_ENABLEDISCOVERYPROTECTION) &&
+           VerifyField<uint8_t>(verifier, VT_ENABLELIVELINESSPROTECTION) &&
+           VerifyField<uint8_t>(verifier, VT_ENABLEREADACCESSCONTROL) &&
+           VerifyField<uint8_t>(verifier, VT_ENABLEWRITEACCESSCONTROL) &&
+           VerifyField<int8_t>(verifier, VT_DATAPROTECTIONKIND) &&
+           VerifyField<int8_t>(verifier, VT_METADATAPROTECTIONKIND) &&
+           verifier.EndTable();
+  }
+};
+
+class DdsTopicAccessRuleBuilder {
+ public:
+  using Table = DdsTopicAccessRule;
+  flatbuffers::FlatBufferBuilder &fbb_;
+  flatbuffers::uoffset_t start_;
+  void add_ruleContextKey(flatbuffers::Offset<flatbuffers::String> ruleContextKey) {
+    fbb_.AddOffset(DdsTopicAccessRule::VT_RULECONTEXTKEY, ruleContextKey);
+  }
+  void add_enableDiscoveryProtection(bool enableDiscoveryProtection) {
+    fbb_.AddElement<uint8_t>(DdsTopicAccessRule::VT_ENABLEDISCOVERYPROTECTION, static_cast<uint8_t>(enableDiscoveryProtection), 0U);
+  }
+  void add_enableLivelinessProtection(bool enableLivelinessProtection) {
+    fbb_.AddElement<uint8_t>(DdsTopicAccessRule::VT_ENABLELIVELINESSPROTECTION, static_cast<uint8_t>(enableLivelinessProtection), 0U);
+  }
+  void add_enableReadAccessControl(bool enableReadAccessControl) {
+    fbb_.AddElement<uint8_t>(DdsTopicAccessRule::VT_ENABLEREADACCESSCONTROL, static_cast<uint8_t>(enableReadAccessControl), 0U);
+  }
+  void add_enableWriteAccessControl(bool enableWriteAccessControl) {
+    fbb_.AddElement<uint8_t>(DdsTopicAccessRule::VT_ENABLEWRITEACCESSCONTROL, static_cast<uint8_t>(enableWriteAccessControl), 0U);
+  }
+  void add_dataProtectionKind(COMCLIENTFlatBuffer::DdsProtectionKindEnum dataProtectionKind) {
+    fbb_.AddElement<int8_t>(DdsTopicAccessRule::VT_DATAPROTECTIONKIND, static_cast<int8_t>(dataProtectionKind), 0);
+  }
+  void add_metadataProtectionKind(COMCLIENTFlatBuffer::DdsProtectionKindEnum metadataProtectionKind) {
+    fbb_.AddElement<int8_t>(DdsTopicAccessRule::VT_METADATAPROTECTIONKIND, static_cast<int8_t>(metadataProtectionKind), 0);
+  }
+  explicit DdsTopicAccessRuleBuilder(flatbuffers::FlatBufferBuilder &_fbb)
+        : fbb_(_fbb),
+
+          start_(fbb_.StartTable()) { }
+  DdsTopicAccessRuleBuilder &operator=(const DdsTopicAccessRuleBuilder &);
+  flatbuffers::Offset<DdsTopicAccessRule> Finish() {
+    const auto end { fbb_.EndTable(start_) };
+    auto o { flatbuffers::Offset<DdsTopicAccessRule>(end) };
+    return o;
+  }
+};
+
+/* RULECHECKER_comment(5, 1, check_max_number_of_called_functions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(4, 1, check_max_maintainable_code_lines, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(3, 1, check_max_instructions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(2, 1, check_max_parameters, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(1, 1, check_max_cyclomatic_complexity, "Machine-generated so complexity is not relevant", true) */
+inline flatbuffers::Offset<DdsTopicAccessRule> CreateDdsTopicAccessRule(
+    flatbuffers::FlatBufferBuilder &_fbb,
+    flatbuffers::Offset<flatbuffers::String> ruleContextKey = 0,
+    bool enableDiscoveryProtection = false,
+    bool enableLivelinessProtection = false,
+    bool enableReadAccessControl = false,
+    bool enableWriteAccessControl = false,
+    COMCLIENTFlatBuffer::DdsProtectionKindEnum dataProtectionKind = COMCLIENTFlatBuffer::DdsProtectionKindEnum::None,
+    COMCLIENTFlatBuffer::DdsProtectionKindEnum metadataProtectionKind = COMCLIENTFlatBuffer::DdsProtectionKindEnum::None) {
+  DdsTopicAccessRuleBuilder builder_{_fbb};
+  builder_.add_ruleContextKey(ruleContextKey);
+  builder_.add_metadataProtectionKind(metadataProtectionKind);
+  builder_.add_dataProtectionKind(dataProtectionKind);
+  builder_.add_enableWriteAccessControl(enableWriteAccessControl);
+  builder_.add_enableReadAccessControl(enableReadAccessControl);
+  builder_.add_enableLivelinessProtection(enableLivelinessProtection);
+  builder_.add_enableDiscoveryProtection(enableDiscoveryProtection);
+  return builder_.Finish();
+}
+
+/* RULECHECKER_comment(5, 1, check_max_number_of_called_functions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(4, 1, check_max_maintainable_code_lines, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(3, 1, check_max_instructions, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(2, 1, check_max_parameters, "Machine-generated so complexity is not relevant", true) */
+/* RULECHECKER_comment(1, 1, check_max_cyclomatic_complexity, "Machine-generated so complexity is not relevant", true) */
+inline flatbuffers::Offset<DdsTopicAccessRule> CreateDdsTopicAccessRuleDirect(
+    flatbuffers::FlatBufferBuilder &_fbb,
+    const char *ruleContextKey = nullptr,
+    bool enableDiscoveryProtection = false,
+    bool enableLivelinessProtection = false,
+    bool enableReadAccessControl = false,
+    bool enableWriteAccessControl = false,
+    COMCLIENTFlatBuffer::DdsProtectionKindEnum dataProtectionKind = COMCLIENTFlatBuffer::DdsProtectionKindEnum::None,
+    COMCLIENTFlatBuffer::DdsProtectionKindEnum metadataProtectionKind = COMCLIENTFlatBuffer::DdsProtectionKindEnum::None) {
+  flatbuffers::Offset<flatbuffers::String> ruleContextKey__ {};
+  if (ruleContextKey != nullptr) {
+    ruleContextKey__ = _fbb.CreateString(ruleContextKey);
+  }
+  return COMCLIENTFlatBuffer::CreateDdsTopicAccessRule(
+      _fbb,
+      ruleContextKey__,
+      enableDiscoveryProtection,
+      enableLivelinessProtection,
+      enableReadAccessControl,
+      enableWriteAccessControl,
+      dataProtectionKind,
+      metadataProtectionKind);
 }
 
 inline const COMCLIENTFlatBuffer::COMCLIENTEcuCfg *GetCOMCLIENTEcuCfg(const void *buf) {

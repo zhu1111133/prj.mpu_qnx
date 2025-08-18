@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// © 2021-2024, Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION
+// Copyright © 2021-2024, Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -161,18 +161,14 @@ class SkeletonFactory
 
 public:
     /** @brief Constructor, which takes the configuration object. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Size of ProvidedServiceInstance depends on template parameter", true) */
-    // clang-format on
+    // RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Size of ProvidedServiceInstance depends on template parameter", true)
     SkeletonFactory(const ProvidedServiceInstance& instance)
         : instance_(instance), context_{com::config::Service::GetDeploymentContext(instance)}
     {
     }
 
     /** @brief Creates the Event object - Ipc and implicit. */
-    // clang-format off
-    // RULECHECKER_comment(3, 4, check_max_parameters, "Procedure createObject() exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    // clang-format on 
+    // RULECHECKER_comment(2, 4, check_max_parameters, "Procedure createObject() exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
     template<typename Type, typename E = EventCfg, typename = com::config::EnableIfIpcEvent<E>>
     void createObject(Event<Type>& event,
                       const char* const name,
@@ -180,22 +176,18 @@ public:
                       std::function<UniquePtr<IS2SSerializer<Type>>(InstanceId)>)
     {
         // Create the event
-        // clang-format off
         // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         auto eventConfig{com::config::Service::GetEvent<EventCfg>(instance_.deployment()->events(), name)};
-        // clang-format on
         auto e2eProtector{com::e2e::getEventE2EProtector(instance_, *eventConfig)};
-        event.pImpl       = std::make_unique<EventSerializedImpl<Type>>(context_,
+        event.pImpl = std::make_unique<EventSerializedImpl<Type>>(context_,
                                                                   *eventConfig,
                                                                   std::move(serializer),
                                                                   std::move(e2eProtector));
     }
 
     /** @brief Creates the Event object - Someip. */
-    // clang-format off
-    // RULECHECKER_comment(3, 4, check_max_parameters, "Procedure createObject() exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    // clang-format on 
+    // RULECHECKER_comment(2, 4, check_max_parameters, "Procedure createObject() exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
     template<typename Type, typename E = EventCfg, typename = com::config::EnableIfNotIpcEvent<E>, typename = E>
     void createObject(Event<Type>& event,
                       const char* const name,
@@ -203,14 +195,12 @@ public:
                       std::function<UniquePtr<IS2SSerializer<Type>>(InstanceId)> getS2SEventSerializer)
     {
         // Create the event
-        // clang-format off
         // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         auto eventConfig{com::config::Service::GetEvent<EventCfg>(instance_.deployment()->events(), name)};
         // clang-forrmat on
         if (eventConfig->signalBased())
         {
-            // clang-format off
             // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
             // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
             auto s2sEventConfig{com::s2s::getAndValidateEventConfig(*instance_.signalTriggeringToEventMap(), name)};
@@ -218,7 +208,6 @@ public:
             // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
             std::vector<com::s2s::S2SE2EProtectorConfig> protectors = std::move(
                 com::s2s::getProtectors(*instance_.signalTriggeringToEventMap(), name));
-            // clang-format on
             event.pImpl = std::make_unique<S2SEventImpl<Type>>(context_,
                                                                *eventConfig,
                                                                std::move(s2sEventConfig),
@@ -228,7 +217,7 @@ public:
         else
         {
             auto e2eProtector{com::e2e::getEventE2EProtector(instance_, *eventConfig)};
-            event.pImpl       = std::make_unique<EventSerializedImpl<Type>>(context_,
+            event.pImpl = std::make_unique<EventSerializedImpl<Type>>(context_,
                                                                       *eventConfig,
                                                                       std::move(serializer),
                                                                       std::move(e2eProtector));
@@ -236,9 +225,7 @@ public:
     }
 
     /** @brief Creates the Method object - with input. */
-    // clang-format off
-    // RULECHECKER_comment(3, 6, check_max_parameters, "Procedure createObject() exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    // clang-format on 
+    // RULECHECKER_comment(2, 6, check_max_parameters, "Procedure createObject() exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
     template<typename TMethodQueue, typename TMethodOutput, typename... TMethodArgs, typename... TArgs>
     void createObject(Method<TMethodOutput, TMethodArgs...>& method,
                       const char* const name,
@@ -248,11 +235,9 @@ public:
                       std::function<void(ara::core::ErrorCode)> abortIfInvalidErrorCode)
     {
         // Create the method
-        // clang-format off
         // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         auto methodConfig{com::config::Service::GetMethod<MethodCfg>(instance_.deployment()->methods(), name)};
-        // clang-format on
         auto e2eProtector{com::e2e::getMethodE2EProtector(instance_, *methodConfig)};
         auto e2eChecker{com::e2e::getMethodE2EChecker(instance_, *methodConfig)};
         method.pImpl
@@ -267,9 +252,7 @@ public:
     }
 
     /** @brief Creates the Method object - without input. */
-    // clang-format off
-    // RULECHECKER_comment(3, 5, check_max_parameters, "Procedure createObject() exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    // clang-format on 
+    // RULECHECKER_comment(2, 5, check_max_parameters, "Procedure createObject() exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
     template<typename TMethodQueue, typename TMethodOutput>
     void createObject(Method<TMethodOutput>& method,
                       const char* const name,
@@ -278,14 +261,12 @@ public:
                       std::function<void(ara::core::ErrorCode)> abortIfInvalidErrorCode)
     {
         // Create the method
-        // clang-format off
         // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         auto methodConfig{com::config::Service::GetMethod<MethodCfg>(instance_.deployment()->methods(), name)};
-        // clang-format on
         auto e2eProtector{com::e2e::getMethodE2EProtector(instance_, *methodConfig)};
         auto e2eChecker{com::e2e::getMethodE2EChecker(instance_, *methodConfig)};
-        method.pImpl      = std::make_unique<MethodImpl<TMethodQueue, TMethodOutput>>(context_,
+        method.pImpl = std::make_unique<MethodImpl<TMethodQueue, TMethodOutput>>(context_,
                                                                                  *methodConfig,
                                                                                  methodQueue,
                                                                                  std::move(e2eChecker),
@@ -293,9 +274,7 @@ public:
                                                                                  std::move(e2eProtector),
                                                                                  abortIfInvalidErrorCode);
     }
-    // clang-format off
-    // RULECHECKER_comment(4, 7, check_max_parameters, "Function createObject() exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    // clang-format on  
+    // RULECHECKER_comment(3, 4, check_max_parameters, "Function createObject() exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
     /** @brief Creates the Method Fire & Forget object - with input. */
     template<typename TMethodQueue, typename... TMethodArgs>
     void createObject(MethodFireForget<TMethodArgs...>& method,
@@ -304,13 +283,11 @@ public:
                       UniquePtr<ADC<sizeof...(TMethodArgs), TMethodArgs...>>&& adc)
     {
         // Create the method
-        // clang-format off
         // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         auto methodConfig{com::config::Service::GetMethod<MethodCfg>(instance_.deployment()->methods(), name)};
-        // clang-format on
         auto e2eChecker{com::e2e::getMethodE2EChecker(instance_, *methodConfig)};
-        method.pImpl    = std::make_unique<MethodFireForgetImpl<TMethodQueue, TMethodArgs...>>(context_,
+        method.pImpl = std::make_unique<MethodFireForgetImpl<TMethodQueue, TMethodArgs...>>(context_,
                                                                                             *methodConfig,
                                                                                             methodQueue,
                                                                                             std::move(adc),
@@ -318,27 +295,21 @@ public:
     }
 
     /** @brief Creates the Method Fire & Forget object - without input. */
-    // clang-format off
-    // RULECHECKER_comment(3, 1, check_max_parameters, "Procedure createObject() exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    // clang-format on 
+    // RULECHECKER_comment(2, 1, check_max_parameters, "Procedure createObject() exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
     template<typename TMethodQueue, typename... TMethodArgs>
     void createObject(MethodFireForget<TMethodArgs...>& method, const char* const name, TMethodQueue& methodQueue)
     {
         // Create the method
-        // clang-format off
         // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         auto methodConfig{com::config::Service::GetMethod<MethodCfg>(instance_.deployment()->methods(), name)};
-        // clang-format on
         auto e2eChecker{com::e2e::getMethodE2EChecker(instance_, *methodConfig)};
-        method.pImpl    = std::make_unique<MethodFireForgetImpl<TMethodQueue>>(context_,
+        method.pImpl = std::make_unique<MethodFireForgetImpl<TMethodQueue>>(context_,
                                                                             *methodConfig,
                                                                             methodQueue,
                                                                             std::move(e2eChecker));
     }
-    // clang-format off
-    // RULECHECKER_comment(3, 7, check_max_parameters, "Procedure createObject() exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    // clang-format on 
+    // RULECHECKER_comment(2, 8, check_max_parameters, "Procedure createObject() exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
     /** @brief Creates the Field object - which has a getter or a setter. */
     template<typename TMethodQueue, typename T>
     void createObject(Field<T>& field,
@@ -350,11 +321,9 @@ public:
                       TMethodQueue& methodQueue)
     {
         // Create the field
-        // clang-format off
         // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         auto fieldConfig{com::config::Service::GetField<FieldCfg>(instance_.deployment()->fields(), name)};
-        // clang-format on
         UniquePtr<e2e::IE2EProtector> notifierProtector;
         UniquePtr<e2e::IE2EChecker> getterChecker;
         UniquePtr<e2e::IE2EProtector> getterProtector;
@@ -394,14 +363,12 @@ public:
     void createObject(Field<T>& field, const char* const name, UniquePtr<ISerializer<T>>&& eventSerializer)
     {
         // Create the field
-        // clang-format off
         // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         const auto fieldConfig{com::config::Service::GetField<FieldCfg>(instance_.deployment()->fields(), name)};
         // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         auto notifierProtector{com::e2e::getEventE2EProtector(instance_, *fieldConfig->notifier())};
-        // clang-format on
         field.pImpl = std::make_unique<FieldImpl<T>>(context_,
                                                      *fieldConfig,
                                                      std::move(eventSerializer),

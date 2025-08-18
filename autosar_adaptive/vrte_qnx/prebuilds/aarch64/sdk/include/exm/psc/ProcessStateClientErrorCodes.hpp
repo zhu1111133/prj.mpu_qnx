@@ -145,8 +145,9 @@ inline void ProcessStateClientErrDomain::ThrowAsException(ara::core::ErrorCode c
 
 namespace internal
 {
-/* RULECHECKER_comment(1, 1, check_static_object_dynamic_initialization, "This implementation is safe because it does not depend on the order in which constructors and initializers are called.", true); */
-static const ProcessStateClientErrDomain g_ProcessStateClientErrDomain;
+    /* RULECHECKER_comment(2, 1, check_static_object_dynamic_initialization, "This implementation is safe because it does not depend on the order in which constructors and initializers are called.", true); */
+    // coverity[autosar_cpp14_m3_4_1_violation:FALSE] Global, as per Specification of Adaptive Platform Core
+    static const ProcessStateClientErrDomain g_ProcessStateClientErrDomain;
 }
 
 /// @brief Returns a reference to the global ProcessStateClientErrDomain object.

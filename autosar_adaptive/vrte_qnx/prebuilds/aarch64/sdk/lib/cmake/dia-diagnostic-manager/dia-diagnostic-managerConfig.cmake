@@ -65,16 +65,8 @@ if(NOT DIA_DIAGNOSTIC_MANAGER_SOURCE_BUILD)
 endif()
 
 # Public old school CMake dependencies
-target_include_directories(dia-diagnostic-manager::rb-diag
-    INTERFACE
-        ${core-types_INCLUDE_DIRS}
-)
 target_link_libraries(dia-diagnostic-manager::rb-diag
     INTERFACE
-        "$<BUILD_INTERFACE:${core-types_LIBRARIES}>"
-        "$<BUILD_INTERFACE:${com-communication-manager_LIBRARIES}>"
-        "$<BUILD_INTERFACE:${EXM_EXECUTIONCLIENT_LIB_LIBRARIES}>"
-        "$<BUILD_INTERFACE:${flatcfg-lib_LIBRARIES}>"
         "$<BUILD_INTERFACE:${LOG_FRAMEWORK_IF_LIBRARIES}>"
 )
 
@@ -140,8 +132,6 @@ if(NOT DIA_DIAGNOSTIC_MANAGER_SOURCE_BUILD)
         "${DIA_DIAGNOSTIC_MANAGER_ARXML_DIR}/dia-diagnostic-manager-dia_vrteplugin_rbdiag_eventmanagement.arxml"
         "${DIA_DIAGNOSTIC_MANAGER_ARXML_DIR}/dia-diagnostic-manager-dia_vrteplugin_rbdiag_udsservices.arxml"
         "${DIA_DIAGNOSTIC_MANAGER_ARXML_DIR}/dia-diagnostic-manager-rb_dm-executable.arxml"
-        "${RB_DIAGNOSTIC_MANAGER_SOURCE_DIR}/arxml/${ARA_VERSION}/dia-diagnostic-manager-dia_vrteplugin_extended_udsservices.arxml"
-        "${RB_DIAGNOSTIC_MANAGER_SOURCE_DIR}/arxml/${ARA_VERSION}/dia-diagnostic-manager-dia_vrteplugin_extended_udsservices_interfaces.arxml"
     )
 endif()
 

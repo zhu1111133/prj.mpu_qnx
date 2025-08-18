@@ -22,8 +22,10 @@
 #include "ara/core/abort.h"
 #include "ara/core/extension/mutex.h"
 #include "ara/core/internal/MemoryOperations.h"
+#include "ara/core/pmr/internal/new_delete_memory_resource.h"
 #include "ara/core/pmr/internal/tlsf.h"
 #include "ara/core/pmr/memory_resource.h"
+#include "ara/core/vector.h"
 // ara::core::map is included since it is a wrapper around std::map, which defines the tree_node type used in map_node_size()
 #include "ara/core/map.h"
 
@@ -52,33 +54,31 @@ constexpr std::size_t get_size() {
     return ara::core::tlsf::internal::BLOCK_ALIGN;
 }
 
+/// @brief The constant ``promise_internal_overhead`` is determined by instantiating a ``Promise``
+///        using the ``safe_memory_resource`` as allocator for types of different sizes. The constant
+///        is then adjusted so that no unused memory remains in the ``safe_memory_resource`` instance.
+///        The constant results from allocations of ``std::promise``, an extra shared-state and the
+///        overhead that ``TLSF`` requires for each allocation and initial state.
 
-#if defined(__QNX__)
-/// @brief The constant is determined by instantiating a ``Promise`` using ``safe_memory_resource``
-///        as allocator for types of different sizes. The constant is adjusted so that no unused
-///        memory remains in the ``safe_memory_resource`` instance.
-///        The constant results from allocations of ``std::promise``, an extra shared state and the 
-///        overhead that ``tlsf`` requires for each allocation and initial state.
-constexpr std::size_t promise_internal_overhead{208U};
-/// @brief The constant is determined by calling ``then`` using ``safe_memory_resource``as allocator
-///        with callables of different sizes. The constant is adjusted so that no unused
-///        memory remains in the ``safe_memory_resource`` instance.
-///        The constant results from allocations of ``ara::core::Promise``, an additional shared state
-///        for storing the callable and overhead that ``tlsf`` requires for each allocation and initial state. 
-constexpr std::size_t callable_internal_overhead{344UL};
+/// @brief The constant ``callable_internal_overhead`` is determined by calling ``Future.then()`` API
+///        using ``safe_memory_resource``as allocator with callables of different sizes. The constant
+///        is adjusted so that no unused memory remains in the ``safe_memory_resource`` instance.
+///        The constant results from allocations of ``ara::core::Promise``, an additional shared-state for
+///        storing the callable and overhead that ``TLSF`` requires for each allocation and initial state.
+#if defined(__x86_64__) && !defined(__QNX__)
+constexpr std::size_t promise_internal_overhead{288UL};
+constexpr std::size_t callable_internal_overhead{176UL};
+#elif defined(__aarch64__) && !defined(__QNX__)
+constexpr std::size_t promise_internal_overhead{304UL};
+constexpr std::size_t callable_internal_overhead{184UL};
+#elif defined(__QNX__)
+// The constants are estimated to be the same for both x86 and aarch64 variants on QNX
+constexpr std::size_t promise_internal_overhead{208UL};
+constexpr std::size_t callable_internal_overhead{144UL};
 #else
-/// @brief The constant is determined by instantiating a ``Promise`` using ``safe_memory_resource``
-///        as allocator for types of different sizes. The constant is adjusted so that no unused
-///        memory remains in the ``safe_memory_resource`` instance.
-///        The constant results from allocations of ``std::promise``, an extra shared state and the 
-///        overhead that ``tlsf`` requires for each allocation and initial state.
-constexpr std::size_t promise_internal_overhead{288U};
-/// @brief The constant is determined by calling ``then`` using ``safe_memory_resource``as allocator
-///        with callables of different sizes. The constant is adjusted so that no unused
-///        memory remains in the ``safe_memory_resource`` instance.
-///        The constant results from allocations of ``ara::core::Promise``, an additional shared state
-///        for storing the callable and overhead that ``tlsf`` requires for each allocation and initial state. 
-constexpr std::size_t callable_internal_overhead{472UL};
+static_assert(
+    false,
+    "ara::core::pmr::promise_internal_overhead/callable_internal_overhead - constants being compiled for an unsupported target platform!");
 #endif
 
 }  // namespace
@@ -139,14 +139,27 @@ constexpr std::size_t get_storage_requirement_of_promise() {
 ///        there is enough free memory to allocate another callable instance. Returns the
 ///        storage required by one ``ara::core::Future::then(const Alloc& alloc, F&& func)`` instance if
 ///        ``ara::core::pmr::safe_memory_resource`` is being used as allocator
-/// 
+///
 /// @warning Only use this function in combination with ``ara::core::pmr::safe_memory_resource::probe_allocation``
 ///
 /// @tparam Type the type of the callable which will be passed to ``then``
 /// @return the memory required to allocate one ``ara::core::Future::then(const Alloc& alloc, F&& func)`` instance
 template <typename Type>
 constexpr std::size_t get_size_of_callable_instance() {
-    return std::max(sizeof(Type), 8UL) + callable_internal_overhead - ara::core::tlsf::internal::USED_BLOCK_HEADER_SIZE;
+    std::size_t sz = sizeof(Type);
+#ifdef __QNX__
+    if (sz == 1UL) {
+        sz = 0UL;
+    }
+#endif
+    std::size_t cap = sz + callable_internal_overhead - ara::core::tlsf::internal::USED_BLOCK_HEADER_SIZE;
+    cap = ara::core::tlsf::internal::round_up_size(cap);
+    std::size_t spacing = (1UL << ara::core::tlsf::internal::generic_fls(cap)) / ara::core::tlsf::internal::MAX_SLI;
+    if (cap % spacing != 0UL) {
+        cap += spacing - (cap % spacing);
+    }
+
+    return cap + promise_internal_overhead;
 }
 
 /// @brief Returns the storage required by ``ara::core::Future::then(const Alloc& alloc, F&& func)``
@@ -164,28 +177,14 @@ template <typename Type, std::size_t N = 1UL>
 constexpr std::size_t get_storage_requirement_of_callable() {
     // TODO Fix this function to take into account that when calling then(), multiple allocations
     // with separate rounding steps occur. See WI #71053
-    constexpr std::size_t element_size = std::max(8UL, sizeof(Type)) + callable_internal_overhead;
+    constexpr std::size_t element_size =
+        get_size_of_callable_instance<Type>() + ara::core::tlsf::internal::USED_BLOCK_HEADER_SIZE;
 
     static_assert(
         (element_size * N) < (std::numeric_limits<std::size_t>::max() - ara::core::tlsf::internal::BLOCK_ALIGN),
         "Size of the type is too large");
 
-    // round_up_size is required because tlsf::malloc returns pointers to memory areas
-    // whose sizes are integral multiples of ara::core::tlsf::internal::BLOCK_ALIGN.
-    std::size_t cap = ara::core::tlsf::internal::round_up_size(element_size);
-
-    // All possible ranges of memory block sizes are enumerated
-    // Block sizes on the boundary of a range need to be treated separately
-    // The ranges have the following spacing:
-    std::size_t spacing = (1UL << ara::core::tlsf::internal::generic_fls(cap)) / ara::core::tlsf::internal::MAX_SLI;
-
-    // spacing - (cap % spacing) is added to cap so that the next bigger range is used
-    if (cap % spacing != 0UL) {
-        // round up the capacity to next multiple of spacing
-        cap += spacing - (cap % spacing);
-    }
-
-    return cap * N + ara::core::tlsf::internal::USED_BLOCK_HEADER_SIZE;
+    return element_size * N + ara::core::tlsf::internal::USED_BLOCK_HEADER_SIZE;
 }
 
 /// @brief Returns the size of a map node
@@ -221,7 +220,7 @@ std::size_t calculate_map_capacity_in_bytes(const std::size_t elements) {
         ara::core::tlsf::internal::round_up_size(elements) + ara::core::tlsf::internal::USED_BLOCK_HEADER_SIZE) {
         return std::numeric_limits<std::size_t>::max();
     }
-    
+
     cap = elements * element_size;
 
     // an additional ara::core::tlsf::internal::USED_BLOCK_HEADER_SIZE needs to be considered to
@@ -247,6 +246,10 @@ std::size_t calculate_vector_capacity_in_bytes(const std::size_t elements) {
     // pointers to memory areas whose sizes are integral multiples of ara::core::tlsf::internal::BLOCK_ALIGN.
     std::size_t cap = ara::core::tlsf::internal::round_up_size(elements * element_size);
 
+    if (cap < ara::core::tlsf::internal::SMALLEST_BLOCK_SIZE) {
+        cap = ara::core::tlsf::internal::SMALLEST_BLOCK_SIZE;
+    }
+
     // All possible ranges of memory block sizes are enumerated.
     // Block sizes on the boundary of a range need to be treated separately.
     // The ranges have a spacing of:
@@ -263,6 +266,50 @@ std::size_t calculate_vector_capacity_in_bytes(const std::size_t elements) {
     // an additional ara::core::tlsf::internal::USED_BLOCK_HEADER_SIZE needs to be considered to
     // mark the end of the memory pool
     return cap + 2U * ara::core::tlsf::internal::USED_BLOCK_HEADER_SIZE;
+}
+
+/// @brief Calculates the number of bytes that will not be needed when using
+///        ``calculate_vector_capacity_in_bytes()`` to calculate the capacity needed
+///        for nested vectors
+/// @param elements Total number of vectors in the inner layer
+/// @return Amount of overhead that has to be subtracted from the total capacity
+constexpr std::size_t calculate_vector_surplus(const std::size_t elements) {
+    if (elements == 0UL) {
+        return 0UL;
+    }
+    return (elements - 1UL) * ara::core::tlsf::internal::USED_BLOCK_HEADER_SIZE;
+}
+
+/// @brief Calculates the number of bytes that will actually be allocated by the safe memory resource
+/// @warning Use only for single allocations!
+/// @param bytes number of bytes that will be requested for 1 allocation
+/// @return number of bytes that will be actually allocated
+constexpr std::size_t calculate_memory_for_allocation(std::size_t bytes) {
+    if (bytes < ara::core::tlsf::internal::SMALLEST_BLOCK_SIZE) {
+        return ara::core::tlsf::internal::SMALLEST_BLOCK_SIZE + ara::core::tlsf::internal::USED_BLOCK_HEADER_SIZE;
+    }
+    std::size_t cap = ara::core::tlsf::internal::round_up_size(bytes);
+
+    std::size_t spacing = (1UL << ara::core::tlsf::internal::generic_fls(cap)) / ara::core::tlsf::internal::MAX_SLI;
+
+    if (cap > ara::core::tlsf::internal::SMALL_BLOCK_SIZE && cap % spacing != 0UL) {
+        cap += spacing - (cap % spacing);
+    }
+
+    return cap + ara::core::tlsf::internal::USED_BLOCK_HEADER_SIZE;
+}
+
+/// @brief Calculates the required pool size for the safe memory resource given a list of sizes
+/// @note  Intended to be used for multiple allocations!
+/// @param sizes list of sizes in bytes of multiple allocations
+/// @return required pool size in bytes
+template <typename Container = std::initializer_list<std::size_t>>
+constexpr std::size_t get_required_pool_size(const Container& sizes) {
+    std::size_t required_size = 0UL;
+    for (const auto& size : sizes) {
+        required_size += calculate_memory_for_allocation(size);
+    }
+    return required_size + ara::core::tlsf::internal::USED_BLOCK_HEADER_SIZE;
 }
 
 /// @brief safe_memory_resource inherits from the base memory_resource class
@@ -615,7 +662,7 @@ class thread_safe_memory_resource final : public memory_resource {
     /// @brief Returns the amount of unused memory available for allocation in bytes
     /// @return unused memory in bytes
     std::size_t unused_memory() const {
-        // coverity[autosar_cpp14_a15_5_2_violation] Expected behavior. Program is terminated if a non-recoverable error condition occurs. 
+        // coverity[autosar_cpp14_a15_5_2_violation] Expected behavior. Program is terminated if a non-recoverable error condition occurs.
         const std::lock_guard<extension::Mutex> guard{mutex_};
         return encapsulated_resource_.unused_memory();
     }
@@ -623,7 +670,7 @@ class thread_safe_memory_resource final : public memory_resource {
     /// @brief Returns the amount of used memory in bytes
     /// @return used memory in bytes
     std::size_t memory_in_use() const {
-        // coverity[autosar_cpp14_a15_5_2_violation] Expected behavior. Program is terminated if a non-recoverable error condition occurs. 
+        // coverity[autosar_cpp14_a15_5_2_violation] Expected behavior. Program is terminated if a non-recoverable error condition occurs.
         const std::lock_guard<extension::Mutex> guard{mutex_};
         return encapsulated_resource_.memory_in_use();
     }
@@ -632,7 +679,7 @@ class thread_safe_memory_resource final : public memory_resource {
     /// @param size bytes to allocate
     /// @return true if the allocation will be successful, otherwise false
     bool probe_allocation(std::size_t size) const {
-        // coverity[autosar_cpp14_a15_5_2_violation] Expected behavior. Program is terminated if a non-recoverable error condition occurs. 
+        // coverity[autosar_cpp14_a15_5_2_violation] Expected behavior. Program is terminated if a non-recoverable error condition occurs.
         const std::lock_guard<extension::Mutex> guard{mutex_};
         return encapsulated_resource_.probe_allocation(size);
     }
@@ -640,20 +687,20 @@ class thread_safe_memory_resource final : public memory_resource {
     /// @brief checks if the managed memory has been corrupted
     /// @return false if the memory is corrupted, otherwise true
     bool check_integrity() const {
-        // coverity[autosar_cpp14_a15_5_2_violation] Expected behavior. Program is terminated if a non-recoverable error condition occurs. 
+        // coverity[autosar_cpp14_a15_5_2_violation] Expected behavior. Program is terminated if a non-recoverable error condition occurs.
         const std::lock_guard<extension::Mutex> guard{mutex_};
         return encapsulated_resource_.check_integrity();
     }
 
    private:
     void* do_allocate(std::size_t bytes, std::size_t alignment) noexcept override {
-        // coverity[autosar_cpp14_a15_5_2_violation] Expected behavior. Program is terminated if a non-recoverable error condition occurs. 
+        // coverity[autosar_cpp14_a15_5_2_violation] Expected behavior. Program is terminated if a non-recoverable error condition occurs.
         const std::lock_guard<extension::Mutex> guard{mutex_};
         return encapsulated_resource_.allocate(bytes, alignment);
     }
 
     void do_deallocate(void* p, std::size_t bytes, std::size_t alignment) noexcept override {
-        // coverity[autosar_cpp14_a15_5_2_violation] Expected behavior. Program is terminated if a non-recoverable error condition occurs. 
+        // coverity[autosar_cpp14_a15_5_2_violation] Expected behavior. Program is terminated if a non-recoverable error condition occurs.
         const std::lock_guard<extension::Mutex> guard{mutex_};
         encapsulated_resource_.deallocate(p, bytes, alignment);
     }

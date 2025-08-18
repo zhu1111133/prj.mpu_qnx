@@ -22,12 +22,28 @@ namespace ara {
 namespace iam {
 
 /*Making Iam class final to fix AUTOSAR.12.4.2A-advisory*/
+/// @brief IAM Class
 class Iam final {
 public:
   Iam();
 
   ~Iam() = default;
 
+  /// @brief Parse the grant manifest
+  ///
+  /// @returns Iam Initialisation Result of type ara::core::Result<bool>.
+  /// @retval IamErrorDomain::Errc::kEnvVarNull when config path is null
+  /// @retval IamErrorDomain::Errc::kSwClusterError when Getting SW Cluster
+  /// failed
+  /// @retval IamErrorDomain::Errc::kNoSwClusterFound when No SW Cluster found
+  /// @retval IamErrorDomain::Errc::kFlatcfgLoadError when LoadConfig failed
+  /// @retval IamErrorDomain::Errc::kGetIAMEcuCfgNull when GetIAMEcuCfg buffer
+  /// is null
+  /// @retval IamErrorDomain::Errc::kParseEcucfgPipcConfigError when Parsing
+  /// ECUCFG PIPC configurations fail
+  /// @retval IamErrorDomain::Errc::kParseEcucfgSomeipConfigError when Parsing
+  /// ECUCFG SomeIP configurations fail
+  /// @retval true when Parsing is success
   ara::core::Result<bool> Init(void);
 
   /// @brief Generates a PIPC grant request.

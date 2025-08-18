@@ -76,26 +76,20 @@ private:
     /** @brief Function for receiving a value. */
     void receiveValue(network::Socket& socket, const transport::Datagram<T>& msg)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on
         // Assert for the correct identity of the publisher
         if (EXPECT_UNLIKELY(this->endpoint_.getNetworkLayer().getSocket() != &socket))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_INFO() << "Subscriber: Got data message with invalid identity." ;
-            // clang-format on
+            PIPC_LOG_INFO() << "Subscriber: Got data message with invalid identity.";
             return;
         }
         // Assert that we expect a message at all
         if (EXPECT_UNLIKELY(getSubscriptionState(utils::NoLock{}) != SubscriberPublicState::kSubscribed))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_INFO() << "Subscriber: Unexpected data msg received." ;
-            // clang-format on
+            PIPC_LOG_INFO() << "Subscriber: Unexpected data msg received.";
             return;
         }
         // TODO: Handle mailbox full case

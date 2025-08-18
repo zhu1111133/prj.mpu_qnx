@@ -1,7 +1,7 @@
 //=============================================================================
 // C O P Y R I G H T
 //-----------------------------------------------------------------------------
-// Copyright (c) 2018-2024 by DENSO Corporation. All rights reserved.
+// Copyright (c) 2018-2025 by DENSO Corporation. All rights reserved.
 //
 // This file is property of DENSO Corporation. Any unauthorized copy, use or
 // distribution is an offensive act against international law and may be
@@ -10,7 +10,7 @@
 //
 /// @file      extras/plugins/external_interfaces/network_state/network_state_impl.hpp
 /// @brief     NetworkState interface implementation header file
-/// @copyright DENSO Corporation 2018-2024
+/// @copyright DENSO Corporation 2018-2025
 /// @author    VRTE StM Team
 //
 //=============================================================================
@@ -60,7 +60,7 @@ public:
 
     DELETE_COPY_MOVE_CONSTRUCTORS_AND_ASSIGNMENT_OPS(NetworkStateProxyImpl);
 
-    /// @brief      Method to accept events from internal Stm components e.g cm, fgm,etc via EH
+    /// @brief      Method to accept events from SMM via EH
     /// @details    The event message is 64 bit variable which format can be found in src/inc/bosch/vrte/stm/event.hpp
     /// @param[in] f_event: Received 64-bit event
     /// @param[in] f_data : Event payload
@@ -76,8 +76,8 @@ protected:
     Map<ara::com::InstanceIdentifier, String>                                             m_pipcMappings{};
     std::mutex                                                                            m_proxy_mutex{};
     std::mutex                                                                            m_event_mutex{};
-    /// Handle returned by StartFindService
-    ara::com::FindServiceHandle m_serviceHandle{};
+    /// Handle returned by StartFindService, heap only allocated before kRunning
+    ara::core::Vector<ara::com::FindServiceHandle> m_findServiceHandles{};
     /// Time to sleep between getNetworkState calls.
     std::chrono::milliseconds m_baseTimeout = std::chrono::milliseconds(500);
     /// Timeout for NM get request

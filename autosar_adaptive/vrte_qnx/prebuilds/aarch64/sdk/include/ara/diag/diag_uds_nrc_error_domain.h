@@ -228,9 +228,9 @@ public:
 
       auto elem { std::find_if( diagUdsNrcErrMessages.begin(), diagUdsNrcErrMessages.end(),
                                 [code] (const auto& element)->bool
-               {
-                  return element.first == code;
-               } ) };
+                                {
+                                   return element.first == code;
+                                } ) };
 
       if( elem != diagUdsNrcErrMessages.end() )
       {
@@ -250,11 +250,10 @@ public:
    /// @traceid{SWS_DM_00535}@tracestatus{draft}
    /// @uptrace{RS_AP_00119}
    /// @uptrace{RS_AP_00132}
-   // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
    void ThrowAsException( const ara::core::ErrorCode& errorCode ) const noexcept( false ) override
    {
       ara::core::ThrowOrTerminate<Exception>( errorCode );
-      NONCOVERED_BRANCH( UT cannot cover the closing bracket because of the exception thrown above )
+      NONCOVERED_BRANCH( UT cannot cover the closing bracket because of the exception thrown above );
    }
 };
 namespace internal {

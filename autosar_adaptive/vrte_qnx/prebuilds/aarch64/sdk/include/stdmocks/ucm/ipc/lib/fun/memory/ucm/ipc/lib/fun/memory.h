@@ -26,14 +26,14 @@
 #include <execinfo.h>
 #endif
 
-// RULECHECKER_comment(1, 5, check_pragma_usage, "suppressed warnings from imported files", false);
+// RULECHECKER_comment(1, 7, check_pragma_usage, "suppressed warning as error from imported files", false);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Weffc++"
 #pragma GCC diagnostic ignored "-Wmissing-braces"
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #include <ara/core/pmr/memory_resource.h>
-#pragma GCC diagnostic pop
-
 #include <ara/core/pmr/safe_memory_resource.h>
+#pragma GCC diagnostic pop
 
 #include "ucm/ipc/lib/fun/cpputils.h"
 #include "ucm/ucms-ipc-config.h"

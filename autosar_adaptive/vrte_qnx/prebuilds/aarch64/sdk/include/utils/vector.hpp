@@ -51,10 +51,10 @@ public:
     // Default stuff
 
     /// @brief Standard ctor
-    vector() : memory(), usedElements(0U){};
+    vector() : usedElements(0U), memory(){};
 
     /// @brief Copy ctor
-    vector(const vector& v) : memory(), usedElements(0U)
+    vector(const vector& v) : usedElements(0U), memory()
     {
         if (v.usedElements <= max_size())
         {
@@ -411,6 +411,8 @@ public:
     }
 
 private:
+
+    uint32_t usedElements; ///< Value indicating current vector size.
     // HINT:
     // We will suffer from memory leaks, if we use an array of objects and the default constructor of VALUE_T allocates memory.
     // Use a statically allocated chunk of memory instead, which has the required size and alignment.
@@ -425,7 +427,7 @@ private:
         /* RULECHECKER_comment(1, 1, check_reinterpret_cast, "The use of reinterpret_cast does not lead to a foreseeable safety risk.", true) */
         return reinterpret_cast<const VALUE_T*>(memory);
     }
-    uint32_t usedElements; ///< Value indicating current vector size.
+
 };
 } // namespace utils
 } // namespace exm

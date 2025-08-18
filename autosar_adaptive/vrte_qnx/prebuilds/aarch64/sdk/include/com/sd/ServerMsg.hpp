@@ -35,9 +35,7 @@ namespace ServerMsgs
 struct RegisterServiceReply
 {
     /** @brief Default constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect)
     RegisterServiceReply() = default;
 
     /** @brief Constructor needed for emplacement semantics. */
@@ -54,13 +52,11 @@ struct RegisterServiceReply
 struct FindServiceReply
 {
     /** @brief Default constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect)
     FindServiceReply() = default;
 
     /** @brief Constructor needed for emplacement semantics. */
-    // RULECHECKER_comment(1, 1, check_max_parameters, "Constructor for struct needed for emplace semantics.", true)
+    // RULECHECKER_comment(1, 5, check_max_parameters, "Constructor for struct needed for emplace semantics.", true)
     constexpr FindServiceReply(ServiceId serviceId,
                                ComErrc returnCode,
                                InstanceId instanceId,
@@ -87,23 +83,17 @@ struct FindServiceReply
 struct StartFindServiceReply
 {
     /** @brief Default constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect)
     StartFindServiceReply() = default;
 
     /** @brief Constructor needed for emplacement semantics. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_union_object, "Union is used for achieving desired behavior.", true); */
-    // clang-format on
+    // RULECHECKER_comment(1, 2, check_union_object, "Union is used for achieving desired behavior.", true);
     constexpr StartFindServiceReply(ComErrc returnCode, FindServiceId findServiceId)
         : returnCode(returnCode), findServiceId(findServiceId)
     {
     }
 
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_union_object, "Union is used for achieving desired behavior.", true); */
-    // clang-format on
+    // RULECHECKER_comment(2, 2, check_union_object, "Union is used for achieving desired behavior.", true);
     ComErrc returnCode;          /**< The return code. */
     FindServiceId findServiceId; /**< The findServiceId. */
 };
@@ -119,17 +109,13 @@ struct StartFindServiceReply
 struct FindServiceNotification
 {
     /** @brief Default constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect)
     FindServiceNotification() = default;
 
     /** @brief Constructor needed for emplacement semantics. */
-    // clang-format off
-    // RULECHECKER_comment(4, 5, check_max_parameters, "Constructor of the FindServiceNotification class exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    // RULECHECKER_comment(10, 2, check_max_parameters, "Constructor for struct needed for emplace semantics.", true)
-    // RULECHECKER_comment(2, 10, check_union_object, "Union is used for achieving desired behavior.", true)
-    // clang-format on
+    // RULECHECKER_comment(3, 5, check_max_parameters, "Constructor of the FindServiceNotification class exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
+    // RULECHECKER_comment(9, 2, check_max_parameters, "Constructor for struct needed for emplace semantics.", true)
+    // RULECHECKER_comment(1, 10, check_union_object, "Union is used for achieving desired behavior.", true)
     constexpr FindServiceNotification(ServiceId serviceId,
                                       InstanceId instanceId,
                                       MinorVersion minorVersion,
@@ -143,9 +129,7 @@ struct FindServiceNotification
     {
     }
 
-    // clang-format off
-    /* RULECHECKER_comment(5, 1, check_union_object, "Union is used for achieving desired behavior.", true); */
-    // clang-format on
+    // RULECHECKER_comment(4, 1, check_union_object, "Union is used for achieving desired behavior.", true);
     ServiceId serviceId;          /**< The serviceId. */
     MinorVersion minorVersion;    /**< The minor version. */
     InstanceId instanceId;        /**< The instanceId. */
@@ -159,9 +143,7 @@ struct FindServiceNotification
 struct VersionedInstanceIdList
 {
     /** @brief Default constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect)
     VersionedInstanceIdList() = default;
 
     MinorVersion minorVersions[3U]; /**< The minor versions. */
@@ -181,9 +163,7 @@ struct SyncAcknowledge
 struct CheckProxyGrantReply
 {
     /** @brief Default constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Must be default constructable (trivial) to be used with TrivialVariant.", true_no_defect)
     CheckProxyGrantReply() = default;
 
     /** @brief Constructor needed for emplacement semantics. */
@@ -218,9 +198,7 @@ using Container = pipc::utils::TrivialVariant<RegisterServiceReply,
 /**
  * @brief Create a datagram for a ServerMsg of type T and return it.
  */
-// clang-format off
-/* RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Cannot pass parameter by value with std::forward", true) */
-// clang-format on
+// RULECHECKER_comment(1, 2, check_cheap_to_copy_in_parameter, "Cannot pass parameter by value with std::forward", true)
 template<typename T, typename... Args>
 inline pipc::transport::Datagram<Container> CreateDatagram(pipc::transport::Port port, Args&&... args)
 {

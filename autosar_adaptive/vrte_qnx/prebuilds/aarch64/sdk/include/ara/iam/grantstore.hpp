@@ -3,6 +3,7 @@
 #ifndef GRANTSTORE_HPP
 #define GRANTSTORE_HPP
 
+#include "IamLogger.hpp"
 #include "grant.hpp"
 #include <map>
 #include <mutex>
@@ -28,26 +29,28 @@ public:
   /// @param[in] grantObj The GrantType object to inject.
   void InjectGrant(GrantType &grantObj) {
     std::lock_guard<std::mutex> lock{m_mutex};
-    auto grant {grantObj.getGrant()};
-    std::cout << "Injecting a Grant to the lookup buffer " << grant
-              << std::endl;
-    auto subject {grant.getSubject()};
+    auto grant{grantObj.getGrant()};
+    auto subject{grant.getSubject()};
+    LOG_INFO << "Injecting a Grant to the lookup buffer " << grant;
     lookUp[subject].push_back(grantObj);
-    (void)lock;//Added to solve coverity issue-variable "lock" was declared but never referenced
+    (void)lock; // Added to solve coverity issue-variable "lock" was declared
+                // but never referenced
   }
 
   /// @brief Clears the store by removing all grants.
   void ClearStore() {
     std::lock_guard<std::mutex> lock{m_mutex};
     lookUp.clear();
-    (void)lock;//Added to solve coverity issue-variable "lock" was declared but never referenced
+    (void)lock; // Added to solve coverity issue-variable "lock" was declared
+                // but never referenced
   }
 
   /// @brief Checks if a lookup map is empty
   /// @returns true if the lookup map is empty, otherwise false.
   bool IsEmpty() {
     std::lock_guard<std::mutex> lock(m_mutex);
-    (void)lock;//Added to solve coverity issue-variable "lock" was declared but never referenced
+    (void)lock; // Added to solve coverity issue-variable "lock" was declared
+                // but never referenced
     return lookUp.empty();
   }
 
@@ -57,29 +60,28 @@ public:
   ///
   /// @returns true if the grant exists, otherwise false.
   bool IsGrantExists(GrantType &grantObj) const {
-    std::cout << "<---------------------------------- New Request "
-                 "------------------------------------>"
-              << std::endl;
+    LOG_INFO << "<---------------------------------- New Request "
+                "------------------------------------>";
 
-    auto grant {grantObj.getGrant()};
-    std::cout << "Requested Grant: " << grant << std::endl;
+    auto grant{grantObj.getGrant()};
+    LOG_INFO << "Requested Grant: " << grant;
 
-    auto subject {grant.getSubject()};
-    auto object {grant.getObject()};
+    auto subject{grant.getSubject()};
+    auto object{grant.getObject()};
 
     std::lock_guard<std::mutex> lock{m_mutex};
-    auto it {lookUp.find(subject)};
+    auto it{lookUp.find(subject)};
     if (it != lookUp.end()) {
       for (auto &grantElement : it->second) {
-        auto reqInstanceid {object.getInstanceId()};
-        auto reqServiceId {object.getServiceId()};
-        auto reqOperationID {object.getOperationId()};
+        auto reqInstanceid{object.getInstanceId()};
+        auto reqServiceId{object.getServiceId()};
+        auto reqOperationID{object.getOperationId()};
 
         // Handle FindService with instance ID as ANY =0xFF
         if (reqInstanceid == static_cast<uint64_t>(0xFF)) {
-          const auto lookupObject {grantElement.getGrant().getObject()};
-          auto lookUpServiceID {lookupObject.getServiceId()};
-          auto lookUpOperationID {lookupObject.getOperationId()};
+          const auto lookupObject{grantElement.getGrant().getObject()};
+          auto lookUpServiceID{lookupObject.getServiceId()};
+          auto lookUpOperationID{lookupObject.getOperationId()};
 
           if ((reqServiceId == lookUpServiceID) &&
               (reqOperationID == lookUpOperationID)) {
@@ -88,16 +90,17 @@ public:
         } else {
 
           if (grantObj == grantElement) {
-            std::cout << "!!!!!!------ Grant Match ------!!!!!" << std::endl;
+            LOG_INFO << "!!!!!!------ Grant Match ------!!!!!";
             return (true);
           }
         }
       }
     } else {
       // The subject was not found in lookUp.
-      std::cout << "Subject not found in lookUp." << std::endl;
+      LOG_INFO << "Subject not found in lookUp.";
     }
-    (void)lock;//Added to solve coverity issue-variable "lock" was declared but never referenced
+    (void)lock; // Added to solve coverity issue-variable "lock" was declared
+                // but never referenced
     return (false);
   }
 

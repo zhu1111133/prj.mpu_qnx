@@ -1,3 +1,15 @@
+//=====================================================================================
+// C O P Y R I G H T
+//-------------------------------------------------------------------------------------
+// @copyright (c) 2021-2025 Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION. All rights reserved.
+//
+// The reproduction, distribution and utilization of this file as
+// well as the communication of its contents to others without express
+// authorization is prohibited. Offenders will be held liable for the
+// payment of damages. All rights reserved in the event of the grant
+// of a patent, utility model or design.
+//=====================================================================================
+
 #ifndef S2S_SERIALIZER_INTERFACE_HPP
 #define S2S_SERIALIZER_INTERFACE_HPP
 
@@ -44,13 +56,13 @@ public:
      * @brief Function used to get the signal data from a object
      * @param iSignalOutBuffer Vector where the signal data will be placed
      * @param objectp Object from where to extract the signal data
-     * @param iSignalName Used to determine which member of the Object should be used to extract the signal data
+     * @param iSignalHash Identifier used to determine which member of the Object should be used to extract the signal data
      * @param iSignalLength Length of signal data - used for validation purposes
      * @return TRUE if out vector can be used
      */
     virtual bool GetISignalData(std::vector<uint8_t>& iSignalOutBuffer,
                                 const SampleType_T* objectp,
-                                const std::string& iSignalName,
+                                const uint32_t iSignalHash,
                                 const uint32_t iSignalLength)
         = 0;
 };

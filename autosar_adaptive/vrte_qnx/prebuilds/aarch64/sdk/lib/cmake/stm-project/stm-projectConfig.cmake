@@ -58,10 +58,10 @@ get_filename_component(STM_PROJECT_LIB_DIR  "${STM_PROJECT_CONFIG_DIR}/../../../
 get_filename_component(STM_PROJECT_EXTRAS_DIR  "${STM_PROJECT_CONFIG_DIR}/../../../src/stm-project/extras" ABSOLUTE)
 
 # stm-generic include directory path
-get_filename_component(STM_GENERIC_INCLUDE_DIR  "${STM_PROJECT_CONFIG_DIR}/../../../src/stm-project/stm-generic/include" ABSOLUTE)
+get_filename_component(STM_GENERIC_INCLUDE_DIR  "${STM_PROJECT_CONFIG_DIR}/../../../stm-generic/include" ABSOLUTE)
 
 # stm-generic lib directory path
-get_filename_component(STM_GENERIC_LIBRARY_DIRS "${STM_PROJECT_CONFIG_DIR}/../../../src/stm-project/stm-generic/lib" ABSOLUTE)
+get_filename_component(STM_GENERIC_LIBRARY_DIRS "${STM_PROJECT_CONFIG_DIR}/../../../stm-generic/lib" ABSOLUTE)
 
 # build tools directory path
 get_filename_component(STM_GENERIC_TOOLS_DIR "${STM_PROJECT_CONFIG_DIR}/../../../src/stm-project/scripts" ABSOLUTE)

@@ -276,6 +276,7 @@ public:
 
     virtual ara::core::Result<void> Reset() noexcept = 0;
 
+    /// @traceid{SWS_CRYPT_EXT_00022}@tracestatus{draft}
     /// @brief Executes one-shot MAC verification: computes a MAC on the provided message (@c
     /// dataIn) using the SymmetricKey previously deployed by SetKey() and the optional
     /// initialization vector @c iv; then compares the first @c truncationLength bits of the
@@ -306,6 +307,7 @@ public:
                                            ReadOnlyMemRegion expectedMAC,
                                            ara::core::Optional<ReadOnlyMemRegion> iv) noexcept = 0;
 
+    /// @traceid{SWS_CRYPT_EXT_00023}@tracestatus{draft}
     /// @brief Executes one-shot MAC generation: computes a MAC on the provided message (@c dataIn)
     /// using the SymmetricKey previously deployed by SetKey() and the optional initialization
     /// vector @c iv; then writes the first @c truncationLength bits of the computed MAC to @c out
@@ -335,6 +337,29 @@ public:
              std::size_t truncationLength,
              ReadWriteMemRegion out,
              ara::core::Optional<ReadOnlyMemRegion> iv) noexcept = 0;
+
+    /// @traceid{SWS_CRYPT_EXT_00034}@tracestatus{draft}
+    /// @brief Finalize the MAC calculation and compare the calculated MAC with the parameter
+    /// expectedMAC provided by the user. If the parameter truncationLength is provided, only the
+    /// left-most truncationLength bits shall be compared.
+    ///
+    /// @param expectedMAC The expected MAC value
+    /// @param truncationLength Number of left-most bits to compare
+    /// @return true if the comparec MACs are identical, otherwise false
+    ///
+    /// @error CryptoErrorDomain::kProcessingNotStarted if MessageAuthnCodeCtx::Start() has not been
+    /// successfully called before
+    ///
+    /// @error CryptoErrorDomain::kUsageViolation  if the key deployed to this context does not have
+    /// the @c kAllowVerification permission or the context is configured for
+    /// CryptoTransform::kMacGenerate
+    ///
+    /// @error CryptoErrorDomain::kInvalidUsageOrder if no data has been provided since the last
+    /// successful call to MessageAuthnCodeCtx::Start() by successfully calling on the
+    /// MessageAuthnCodeCtx::Update() interfaces
+    virtual ara::core::Result<bool>
+    Finish(ReadOnlyMemRegion expectedMAC,
+           ara::core::Optional<std::size_t> truncationLength) noexcept = 0;
 };
 
 }  // namespace cryp

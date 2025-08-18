@@ -99,9 +99,7 @@ static ::com::config::implicit::Deployment& Get${name?cap_first}ServiceIntfCfg()
     *
     * *****************************/
     /** \brief Configuration Container */
-    // clang-format off
-    // RULECHECKER_comment(2, 1, check_static_object_dynamic_initialization, "This is part of the Scott Meyers singleton pattern which implies lazy initialization", true)
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_static_object_dynamic_initialization, "This is part of the Scott Meyers singleton pattern which implies lazy initialization", true)
     <#--- Tested in MappingFtl_CT.cpp: ImplicitServiceElements --->
     static struct ::com::config::implicit::Deployment ${name}_ServiceIntfCfg
     {

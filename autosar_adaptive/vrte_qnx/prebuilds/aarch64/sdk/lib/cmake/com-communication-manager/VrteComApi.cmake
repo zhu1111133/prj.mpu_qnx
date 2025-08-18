@@ -1,12 +1,13 @@
-#==============================================================================
+#===================================================================================================
 # C O P Y R I G H T
-#------------------------------------------------------------------------------
-# Copyright (c) 2017-18 by Robert Bosch GmbH. All rights reserved.
+#---------------------------------------------------------------------------------------------------
+# Copyright (c) 2017-2024 by Robert Bosch GmbH/ETAS GmbH and DENSO Corporation. All rights reserved.
 #
-# This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
-# distribution is an offensive act against international law and may be
-# prosecuted under federal law. Its content is company confidential.
-#==============================================================================
+#  The reproduction, distribution and utilization of this file as well as the communication of its
+#  contents to others without express authorization is prohibited. Offenders will be held liable for
+#  the payment of damages. All rights reserved in the event of the grant of a patent, utility model
+#  or design.
+#===================================================================================================
 
 #[[.rst:
 VrteComApi
@@ -30,7 +31,7 @@ cmake_minimum_required(VERSION 3.13)
 
 # Use find_module_dependency(VrteFsProcessorCli) from vrteb
 find_package(VrteFsProcessorCli REQUIRED)
-
+find_package(CycloneDDS-CXX REQUIRED)
 
 # Determine version
 if(VrteFsProcessorCli_FOUND AND VrteComApi_FIND_VERSION)
@@ -64,7 +65,7 @@ endif()
     Adds a target for the comapi to your project. It will generate the
     code and define a target including necessary dependencies::
 
-        add_vrte_comapi_library(<target_name> [VERBOSE]
+        add_vrte_comapi_library(<target_name> [VERBOSE] [DDS_APP]
             [SKELETONS <service_name>...]
             [PROXIES <service_name>...]
             ARXMLS <arxml_file>...
@@ -89,6 +90,10 @@ endif()
     ``LIB_TYPE``
         Type of the generated library (OBJECT|STATIC|SHARED).
         Defaults to "OBJECT" if not specified.
+    ``DDS_APP``
+        If set, the generated library supports a DDS-binding and links against the DDS library.
+        Defaults to "OFF" if not specified.
+        
 
     Example:
 
@@ -122,14 +127,14 @@ function(add_vrte_comapi_library target_name)
     # Process arguments
     set(usage [[
 Usage:
-    add_vrte_comapi_library(<target_name> [VERBOSE]
+    add_vrte_comapi_library(<target_name> [VERBOSE] [DDS_APP]
         [SKELETONS <service_name>...]
         [PROXIES <service_name>...]
         ARXMLS <arxml_file>...
         [GEN_SRC <gen-src_dir>]
     )
 ]])
-    set(options VERBOSE)
+    set(options VERBOSE DDS_APP)
     set(oneValueArgs GEN_SRC LIB_TYPE)
     set(multiValueArgs SKELETONS PROXIES ARXMLS)
     cmake_parse_arguments(PARSE_ARGV 1 ARGS
@@ -163,6 +168,13 @@ Usage:
         message(STATUS "Arxml files: ${ARGS_ARXMLS}")
     endif()
 
+    # If ARGS_DDS_APP is defined and true, output a message indicating that the DDS application is enabled.
+    # Linking against the DDS library removes the ASIL B qualification from the application.
+    if(ARGS_DDS_APP)
+        message(STATUS "ATTENTION: DDS application enabled for ${target_name}, linking against DDS library, this application is no longer ASIL-B qualified.")
+    endif()
+
+        
     # Check for required parameters
     if(NOT ARGS_SKELETONS AND NOT ARGS_PROXIES)
         message(FATAL_ERROR "At least one of the parameters SKELETONS or "
@@ -240,6 +252,15 @@ Usage:
         APPEND "_serializer.h"
         OUTPUT_VARIABLE serializer_hs
     )
+
+    set (idl_files "")
+    if (ARGS_DDS_APP)
+        list(TRANSFORM common_paths
+            APPEND ".idl"
+            OUTPUT_VARIABLE idl_files
+        )
+    endif()
+
     list(APPEND common_hs ${factory_hs} ${mapping_hs} ${serializer_hs})
     list(APPEND common_cpps ${factory_cpps})
 
@@ -252,7 +273,7 @@ Usage:
         message(STATUS "Common cpps: ${common_cpps}")
     endif()
 
-    set(output_files ${skeleton_cpps} ${skeleton_hs} ${proxy_cpps} ${proxy_hs} ${common_cpps} ${common_hs})
+    set(output_files ${skeleton_cpps} ${skeleton_hs} ${proxy_cpps} ${proxy_hs} ${common_cpps} ${common_hs} ${idl_files})
 
     # Need to limit the touch_nocreate to a certain amount of files because
     # otherwise the command line becomes too long
@@ -263,14 +284,42 @@ Usage:
         list(APPEND touch_output_files COMMAND "${CMAKE_COMMAND}" -E touch_nocreate ${output_files_chunk})
     endforeach()
 
+    # Initialize DDS_FTL_GEN and DDS_LIB as empty strings.
+    # If ARGS_DDS_APP is defined and true, set DDS_FTL_GEN to "-dds" and DDS_LIB to "ara_dds".
+    # This allows conditional configuration based on the ARGS_DDS_APP variable.
+    set (DDS_FTL_GEN "")
+    set (DDS_LIB "")
+    set (DDS_CXX_GEN "")
+    set (IDL_LIB "")
+    if (ARGS_DDS_APP)
+        set (DDS_FTL_GEN "-dds")
+        set (DDS_LIB "ara_dds")
+        set (DDS_CXX_GEN "$<BUILD_INTERFACE:CycloneDDS-CXX::ddscxx>")
+    endif()
+
     add_custom_command(VERBATIM
         OUTPUT ${output_files}
         COMMAND "${VRTE_FS_PROCESSOR_CLI_EXE}" ${arxml_inputs}
-                comapi -o "${ARGS_GEN_SRC}" ${COM_FTL_ARG}
+                comapi -o "${ARGS_GEN_SRC}" ${COM_FTL_ARG} ${DDS_FTL_GEN}
         ${touch_output_files}
         DEPENDS "${VRTE_FS_PROCESSOR_CLI_EXE}" ${ARGS_ARXMLS} ${COM_FTL_FILES}
         COMMENT "Generating comapi ${target_name}"
     )
+
+    if (ARGS_DDS_APP)
+        foreach(idl_file IN LISTS idl_files)
+            
+            message(STATUS "idl_file: ${idl_file}")
+            get_filename_component(file_base_name ${idl_file} NAME_WE)
+            idlcxx_generate(
+            TARGET    ${target_name}_${file_base_name}_idllib
+            FILES     ${idl_file}
+            WARNINGS  no-implicit-extensibility
+            )
+            list(APPEND idl_targets ${target_name}_${file_base_name}_idllib)
+        endforeach()
+        set (IDL_LIB "$<BUILD_INTERFACE:${idl_targets}>")
+    endif()
 
     add_library("${target_name}" ${ARGS_LIB_TYPE}
         EXCLUDE_FROM_ALL
@@ -281,8 +330,15 @@ Usage:
             $<BUILD_INTERFACE:${ARGS_GEN_SRC}>
     )
 
+    
+
     target_link_libraries("${target_name}"
+        PRIVATE
+            ${DDS_CXX_GEN}
+            ${IDL_LIB}
         PUBLIC
             COM::com-communication-manager
+            ${DDS_LIB}
     )
+    
 endfunction(add_vrte_comapi_library)

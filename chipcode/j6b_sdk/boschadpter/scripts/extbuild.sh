@@ -81,7 +81,7 @@ function build_installsymbols
 
 function configure_vrte_environment
 {
-    export VRTE_TOOL_ROOT="$ROOT_VRTE_PATH/../vrte_tool_r2408_qnx8"
+    export VRTE_TOOL_ROOT="$ROOT_VRTE_PATH/../vrte_tool_qnx8"
     export VRTE_ARCH_ROOT="$ROOT_VRTE_PATH/prebuilds/$RB_TARGET_ARCHITECTURE"
     export VRTE_SDK_ROOT="$VRTE_ARCH_ROOT/sdk"
     if [ -d "$VRTE_TOOL_ROOT/vrteb/bin" ]

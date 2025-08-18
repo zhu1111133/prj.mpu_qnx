@@ -38,21 +38,25 @@ namespace internal
  * Either use a SP queue with a writer lock or accept these situations
  * at the receiver side.
  */
-template<size_t MaxPayload, size_t N, bool HasNotifier>
-using Channel = pimp::Channel<Queue<MaxPayload, N, e2e::E2EProtection::kInverse>, HasNotifier>;
+template<size_t MaxPayload, size_t N, size_t SOCKET_CAPACITY_PERCENTAGE_WARNING_THRESHOLD, bool HasNotifier>
+using Channel
+    = pimp::Channel<Queue<MaxPayload, N, SOCKET_CAPACITY_PERCENTAGE_WARNING_THRESHOLD, e2e::E2EProtection::kInverse>,
+                    HasNotifier>;
 
 /**
  * @brief Internal overlay structure for a channel pair.
  *
  * The channel pair overlay is used as an aid to find the
  * addresses of tx and rx channels when creating a PIMP
- * socket in shared memory.
+ * socket in shared memory. Additionally, a dirty flag
+ * is kept in case a reset of channels is required.
  */
-template<size_t MaxPayload, size_t N, bool HasNotifier>
+template<size_t MaxPayload, size_t N, size_t SOCKET_CAPACITY_PERCENTAGE_WARNING_THRESHOLD, bool HasNotifier>
 struct ChannelPair
 {
-    internal::Channel<MaxPayload, N, HasNotifier> ch0{};
-    internal::Channel<MaxPayload, N, HasNotifier> ch1{};
+    internal::Channel<MaxPayload, N, SOCKET_CAPACITY_PERCENTAGE_WARNING_THRESHOLD, HasNotifier> ch0{};
+    internal::Channel<MaxPayload, N, SOCKET_CAPACITY_PERCENTAGE_WARNING_THRESHOLD, HasNotifier> ch1{};
+    std::atomic_bool dirty{false};
 };
 
 /**
@@ -69,14 +73,18 @@ struct ChannelPair
  * @tparam MaxPayload Maximum payload size per message.
  * @tparam N Maximum no. of pending messages the socket can hold.
  * @tparam HasNotifier Socket includes a notifier or not.
+ * @tparam SOCKET_CAPACITY_PERCENTAGE_WARNING_THRESHOLD the default threshold for PIMP sockets
  */
 
-template<size_t MaxPayload, size_t N, bool HasNotifier>
+template<size_t MaxPayload,
+         size_t N,
+         bool HasNotifier,
+         size_t SOCKET_CAPACITY_PERCENTAGE_WARNING_THRESHOLD = PIPC_DEFAULT_SOCKET_CAPACITY>
 class SocketBase
 {
 public:
-    using TChannel     = internal::Channel<MaxPayload, N, HasNotifier>;
-    using TChannelPair = internal::ChannelPair<MaxPayload, N, HasNotifier>;
+    using TChannel = internal::Channel<MaxPayload, N, SOCKET_CAPACITY_PERCENTAGE_WARNING_THRESHOLD, HasNotifier>;
+    using TChannelPair = internal::ChannelPair<MaxPayload, N, SOCKET_CAPACITY_PERCENTAGE_WARNING_THRESHOLD, HasNotifier>;
 
     /** @brief Storage for a slot with unknown content. */
     using SlotStorage = typename TChannel::Queue::SlotStorage;
@@ -140,6 +148,7 @@ public:
             TChannelPair* tmp = new (mapping_.get()) TChannelPair;
             tx_               = &tmp->ch0;
             rx_               = &tmp->ch1;
+            dirty_            = &tmp->dirty;
         }
         return ret;
     }
@@ -165,9 +174,8 @@ public:
             memory. The mmap function ensures a (page-aligned) in the memory. Therefore, the following reinterpret-cast
             is well defined.
             */
-            // clang-format off
-            /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "A mapping pointer(void*) is converted into a ChannelPair pointer. See rationale.", true) */
-            // clang-format on
+
+            // RULECHECKER_comment(1, 1, check_reinterpret_cast, "A mapping pointer(void*) is converted into a ChannelPair pointer. See rationale.", true)
             auto* tmp = reinterpret_cast<TChannelPair*>(mapping_.get());
             switch (connectionMode)
             {
@@ -195,6 +203,7 @@ public:
                 break;
             }
             }
+            dirty_ = &tmp->dirty;
             if (ret == ReturnCode::kOk)
             {
                 connectionMode_ = connectionMode;
@@ -244,6 +253,8 @@ protected:
     TChannel* tx_{};
     /** @brief Channel for receiving messages. */
     TChannel* rx_{};
+    /** @brief Dirty flag of the channel pair. */
+    std::atomic_bool* dirty_{};
     /** @brief Mode of the connection*/
     ConnectionMode connectionMode_{ConnectionMode::kStraight};
 };
@@ -256,9 +267,13 @@ protected:
  * @tparam MaxPayload Maximum payload size per message.
  * @tparam N Maximum no. of pending messages the socket can hold.
  * @tparam HasNotifier = false partial specialization: Socket does not include a notifier.
+ * @tparam SOCKET_CAPACITY_PERCENTAGE_WARNING_THRESHOLD the default threshold for PIMP sockets
  */
-template<size_t MaxPayload, size_t N, bool HasNotifier = false>
-class Socket : public internal::SocketBase<MaxPayload, N, false>
+template<size_t MaxPayload,
+         size_t N,
+         bool HasNotifier                                    = false,
+         size_t SOCKET_CAPACITY_PERCENTAGE_WARNING_THRESHOLD = PIPC_DEFAULT_SOCKET_CAPACITY>
+class Socket : public internal::SocketBase<MaxPayload, N, false, SOCKET_CAPACITY_PERCENTAGE_WARNING_THRESHOLD>
 {
 public:
     /** @brief Send a message over the socket. */
@@ -283,9 +298,11 @@ public:
  * @tparam MaxPayload Maximum payload size per message.
  * @tparam N Maximum no. of pending messages the socket can hold.
  * @tparam HasNotifier = true partial specialization: Socket does include a notifier.
+ * @tparam SOCKET_CAPACITY_PERCENTAGE_WARNING_THRESHOLD the default threshold for PIMP sockets
  */
-template<size_t MaxPayload, size_t N>
-class Socket<MaxPayload, N, true> : public internal::SocketBase<MaxPayload, N, true>
+template<size_t MaxPayload, size_t N, size_t SOCKET_CAPACITY_PERCENTAGE_WARNING_THRESHOLD>
+class Socket<MaxPayload, N, true, SOCKET_CAPACITY_PERCENTAGE_WARNING_THRESHOLD>
+    : public internal::SocketBase<MaxPayload, N, true, SOCKET_CAPACITY_PERCENTAGE_WARNING_THRESHOLD>
 {
 public:
     /** @brief Send a message over the socket. */
@@ -301,16 +318,16 @@ public:
     {
         // With this lock we avoid that another thread completes a follow-up send
         // and notifies the receiver while we have not finished the emplace.
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<std::mutex> lock(sendNotificationMutex_);
-        // clang-format on
         auto ret = this->tx_->queue.template try_emplace<T>(std::forward<Args>(args)...);
-        if (ret == ReturnCode::kOk)
+
+        if ((ret == ReturnCode::kOk) || (ret == ReturnCode::kQueueAlmostFull))
         {
             this->tx_->signal.post();
         }
+
         return ret;
     }
 

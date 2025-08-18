@@ -1,7 +1,7 @@
 //=============================================================================
 // C O P Y R I G H T
 //-----------------------------------------------------------------------------
-// Copyright (c) 2018-2024 by Robert Bosch GmbH. All rights reserved.
+// Copyright (c) 2018-2025 by Robert Bosch GmbH. All rights reserved.
 //
 // This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
 // distribution is an offensive act against international law and may be
@@ -10,7 +10,7 @@
 //
 /// @file      include/bosch/vrte/stm/persistency/persistencyhandler.hpp
 /// @brief     Implementation header of persistency handler
-/// @copyright Robert Bosch GmbH 2018-2024
+/// @copyright Robert Bosch GmbH 2018-2025
 /// @author    VRTE StM Team
 //
 //=============================================================================
@@ -40,7 +40,7 @@ class CPersistencyHandler : public CIPersistencyHandler
 public:
     /// @brief constructor
     /// @param[in] f_storagePortName : Required port configured in component description
-    explicit CPersistencyHandler(const String& f_storagePortName);
+    explicit CPersistencyHandler(const ara::core::StringView f_storagePortName);
 
     /// @brief default destructor
     ~CPersistencyHandler() override = default;
@@ -53,21 +53,22 @@ public:
     /// @param[in] f_key  :  Key
     /// @param[in] f_value :  Value
     /// @returns Result of operation (success/failure)
-    bool writeToFile(const String& f_key, const String& f_value) override;
+    bool writeToFile(const ara::core::StringView f_key, const ara::core::StringView f_value) override;
 
     /// @brief This function shall implement the logic to retrieve data from the file identified by a key
     /// @param[in] f_key   : Key
     /// @param[out] f_value : Value
     /// @returns Result of operation (success/failure)
-    bool readFromFile(const String& f_key, String& f_value) const override;
+    bool readFromFile(const ara::core::StringView f_key, String& f_value) const override;
 
     /// @brief This function shall implement the logic to reset a key
     /// @param[in] f_key : Key
     /// @returns Result of operation (success/failure)
-    bool resetValue(const String& f_key) override;
+    bool resetValue(const ara::core::StringView f_key) override;
 
     /// @brief This function triggers syncToStorage()
-    void flush() override;
+    /// @returns Result of operation (success/failure)
+    bool flush() override;
 
     /// @brief This function shall check the result of KVS initialization
     /// @return: True if initialization is successful, false for other

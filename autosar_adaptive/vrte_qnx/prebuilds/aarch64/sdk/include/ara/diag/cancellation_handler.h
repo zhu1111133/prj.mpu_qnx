@@ -74,8 +74,6 @@ public:
    /**
     * @brief Cancellation handler shall not be constructed from application code.
     */
-   // RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "PrivateApi is not copyable, see PWI #36646", false);
-   // RULECHECKER_comment(1, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
    CancellationHandler( ara::core::Future<void> f_future, const ara::diag::internal::PrivateApi& );
 
    /**
@@ -85,7 +83,7 @@ public:
     * @uptrace{RS_AP_00133}
     * @uptrace{RS_Diag_04169}
     */
-   CancellationHandler( CancellationHandler&& ) noexcept = default;
+   CancellationHandler( CancellationHandler&& ) noexcept;
 
    /**
     * @brief Copy constructor of CancellationHandler cannot be used
@@ -98,7 +96,7 @@ public:
    /**
     * @brief Destructor of CancellationHandler
     */
-   ~CancellationHandler() noexcept = default;
+   ~CancellationHandler() noexcept;
 
    /**
     * @brief Move assignment operator of CancellationHandler
@@ -128,10 +126,10 @@ public:
    /**
     * @brief Regisering a notifier function which is called if the diagnostic service execution is canceled in DM.
     *
+    * @dynmalloc
     * @traceid{SWS_DM_00615}@tracestatus{draft}
     * @uptrace{RS_Diag_04169}
     */
-   // RULECHECKER_comment(1, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
    void SetNotifier( std::function<void (void)> notifier );
 
 private:

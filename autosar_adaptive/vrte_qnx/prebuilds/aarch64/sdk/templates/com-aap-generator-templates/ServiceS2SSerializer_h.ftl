@@ -1,6 +1,13 @@
 <#include "HelperMacros.ftl" ignore_missing=true>
 ${licenseHeader}
-
+/**
+ * \\file  ${name?lower_case}_s2sserializer.h
+ *
+ * \\authors  This file was generated with VRTE Flexible Safety - Manifest to Adaptive Runtime API Generator 
+ * 
+ * \\brief  Function block model for ${name}
+ *
+ */ 
 <#function getInstanceIDs>
     <#assign allInstanceIds = []/>
     <#if (someipInstances)?has_content>
@@ -99,7 +106,7 @@ namespace ${namespace.symbol?lower_case} {
 <#macro ProcessVALUE type signalNames object associatedMember>
     <#local signalName=getSignalName(associatedMember, signalNames)>
     <#if signalName?has_content>
-        if(iSignalName == "${signalName}")
+        if(iSignalHash == ${util.fnv1a32(signalName)}UL)
         {
             if(iSignalLength > (sizeof(<@fulltype type/>) * 8U))
             {
@@ -110,15 +117,11 @@ namespace ${namespace.symbol?lower_case} {
             // This is necessary for serialization purposes, where we need to treat the entire object as a contiguous block of memory.
             // By casting to uint8_t*, we can access the raw bytes of the object and copy them into a byte buffer for transmission or storage.
             // This cast is well-defined in this context because we are simply reinterpreting the memory representation of the object, without modifying the actual data or violating any alignment requirements.
-            // clang-format off
-            /* RULECHECKER_comment(3, 1, check_reinterpret_cast, "The following reinterpret-cast is well defined for accessing raw bytes of the object for serialization.", true) */
-            /* RULECHECKER_comment(2, 1, check_reinterpret_cast_extended, "The following reinterpret-cast is well defined for accessing raw bytes of the object for serialization.", true) */
-            // clang-format on
+            /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "The following reinterpret-cast is well defined for accessing raw bytes of the object for serialization.", true) */
+            /* RULECHECKER_comment(1, 1, check_reinterpret_cast_extended, "The following reinterpret-cast is well defined for accessing raw bytes of the object for serialization.", true) */
             pdata = reinterpret_cast<const std::uint8_t*>(${object});
-            // clang-format off
             // coverity[autosar_cpp14_m5_0_15_violation] The pointer is arithmetic happens here in order to facilitate the usage of std::copy, which manages the source and the destination memory areas.
             std::copy(pdata, pdata + sizeof(<@fulltype type/>), std::back_inserter(iSignalOutBuffer));
-            // clang-format on
         <#else>
             *${object} = ::com::s2s::convert<<@fulltype type/>>(iSignalInBuffer, iSignalLength);
         </#if>
@@ -152,7 +155,7 @@ namespace ${namespace.symbol?lower_case} {
         <#local isEnum = true>
     </#if>
     <#if signalName?has_content>
-        if(iSignalName == "${signalName}")
+        if(iSignalHash == ${util.fnv1a32(signalName)}UL)
         {
             if(iSignalLength > (${object}->size() * 8U))
             {
@@ -219,7 +222,7 @@ public:
     //clang-format off
     /* RULECHECKER_comment(2, 1, check_max_parameters, "Generated code, the number of parameters complexity is not relevant.", true) */
     //clang-format on 
-    bool GetISignalData(std::vector<uint8_t>& iSignalOutBuffer, const <@fulltype eventInfo.type/>* objectp, const std::string& iSignalName, const uint32_t iSignalLength) override
+    bool GetISignalData(std::vector<uint8_t>& iSignalOutBuffer, const <@fulltype eventInfo.type/>* objectp, const uint32_t iSignalHash, const uint32_t iSignalLength) override
     {
         const std::uint8_t* pdata;
         static_cast<void>(pdata);
@@ -235,11 +238,9 @@ class S2S_Deserialize_${name}_${eventInfo.shortName}_${instance_id} : public ::c
 {
 public:
     <#--- Tested in S2S_Serialization_Deserialization_CT.cpp TestDummyDeserializers, DeserializeInvalidSignalsWrongSignalNames, DeserializeInvalidSignalsWrongSignalLength, DeserializeValidSignals, DeserializeMultipleServiceSameEventName   --->
-    // clang-format off
     /* RULECHECKER_comment(2, 1, check_max_parameters, "Generated code, the number of parameters complexity is not relevant.", true) */
     // coverity[autosar_cpp14_a8_4_10_violation] Changing this to reference gives compiler error Forming reference to void because for methods that have no return we use serializer with void sampleType, refactor in #72627
-    bool SetISignalData(const std::vector<uint8_t>& iSignalInBuffer, <@fulltype eventInfo.type/>* objectp, const std::string& iSignalName, const uint32_t iSignalLength) override 
-    // clang-format on
+    bool SetISignalData(const std::vector<uint8_t>& iSignalInBuffer, <@fulltype eventInfo.type/>* objectp, const uint32_t iSignalHash, const uint32_t iSignalLength) override 
     {
         <@AnalizeDataType eventInfo.type signalNames "objectp"/>
         return false;
@@ -261,11 +262,11 @@ public:
     //clang-format off
      /* RULECHECKER_comment(2, 1, check_max_parameters, "Generated code, the number of parameters complexity is not relevant.", true) */
     //clang-format on 
-    bool GetISignalData(std::vector<uint8_t>& iSignalOutBuffer, const <@fulltype eventInfo.type/>* objectp, const std::string& iSignalName, const uint32_t iSignalLength) override
+    bool GetISignalData(std::vector<uint8_t>& iSignalOutBuffer, const <@fulltype eventInfo.type/>* objectp, const uint32_t iSignalHash, const uint32_t iSignalLength) override
     {
         static_cast<void>(iSignalOutBuffer);
         static_cast<void>(objectp);
-        static_cast<void>(iSignalName);
+        static_cast<void>(iSignalHash);
         static_cast<void>(iSignalLength);
         // add print that dummy serializer is used
         return false;
@@ -279,11 +280,11 @@ public:
     //clang-format off
     /* RULECHECKER_comment(2, 1, check_max_parameters, "Generated code, the number of parameters complexity is not relevant.", true) */
     //clang-format on 
-    bool SetISignalData(const std::vector<uint8_t>& iSignalInBuffer, <@fulltype eventInfo.type/>* objectp, const std::string& iSignalName, const uint32_t iSignalLength) override 
+    bool SetISignalData(const std::vector<uint8_t>& iSignalInBuffer, <@fulltype eventInfo.type/>* objectp, const uint32_t iSignalHash, const uint32_t iSignalLength) override 
     {
         static_cast<void>(iSignalInBuffer);
         static_cast<void>(objectp);
-        static_cast<void>(iSignalName);
+        static_cast<void>(iSignalHash);
         static_cast<void>(iSignalLength);
         // add print that dummy deserializer is used
         return false;

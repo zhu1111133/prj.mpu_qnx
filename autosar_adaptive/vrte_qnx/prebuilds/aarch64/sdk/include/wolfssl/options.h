@@ -7,7 +7,9 @@
  *
  */
 
-#ifndef WOLFSSL_OPTIONS_H
+#ifdef WOLFSSL_NO_OPTIONS_H
+/* options.h inhibited by configuration */
+#elif !defined(WOLFSSL_OPTIONS_H)
 #define WOLFSSL_OPTIONS_H
 
 
@@ -33,6 +35,9 @@ extern "C" {
 #undef  WOLFSSL_NO_ASM
 #define WOLFSSL_NO_ASM
 
+#undef  WOLFSSL_ASN_TEMPLATE
+#define WOLFSSL_ASN_TEMPLATE
+
 #undef  ERROR_QUEUE_PER_THREAD
 #define ERROR_QUEUE_PER_THREAD
 
@@ -45,8 +50,17 @@ extern "C" {
 #undef  WC_RSA_BLINDING
 #define WC_RSA_BLINDING
 
+#undef  ATOMIC_USER
+#define ATOMIC_USER
+
+#undef  HAVE_PK_CALLBACKS
+#define HAVE_PK_CALLBACKS
+
 #undef  HAVE_AESCCM
 #define HAVE_AESCCM
+
+#undef  WOLFSSL_ARMASM_NO_HW_CRYPTO
+#define WOLFSSL_ARMASM_NO_HW_CRYPTO
 
 #undef  WOLFSSL_USE_ALIGN
 #define WOLFSSL_USE_ALIGN
@@ -75,6 +89,9 @@ extern "C" {
 #undef  ECC_SHAMIR
 #define ECC_SHAMIR
 
+#undef  ECC_MIN_KEY_SZ
+#define ECC_MIN_KEY_SZ 224
+
 #undef  HAVE_CURVE25519
 #define HAVE_CURVE25519
 
@@ -86,9 +103,6 @@ extern "C" {
 
 #undef  WOLFSSL_PSS_LONG_SALT
 #define WOLFSSL_PSS_LONG_SALT
-
-#undef  WOLFSSL_ASN_TEMPLATE
-#define WOLFSSL_ASN_TEMPLATE
 
 #undef  WOLFSSL_CMAC
 #define WOLFSSL_CMAC
@@ -116,6 +130,9 @@ extern "C" {
 
 #undef  HAVE_HASHDRBG
 #define HAVE_HASHDRBG
+
+#undef  HAVE_CRL
+#define HAVE_CRL
 
 #undef  HAVE_TLS_EXTENSIONS
 #define HAVE_TLS_EXTENSIONS
@@ -182,6 +199,9 @@ extern "C" {
 
 #undef  WOLFSSL_SP_521
 #define WOLFSSL_SP_521
+
+#undef  WOLF_CRYPTO_CB
+#define WOLF_CRYPTO_CB
 
 #undef  WC_NO_ASYNC_THREADING
 #define WC_NO_ASYNC_THREADING
@@ -269,6 +289,21 @@ extern "C" {
 
 #undef  HAVE_OID_DECODING
 #define HAVE_OID_DECODING
+
+#undef  HAVE_OID_ENCODING
+#define HAVE_OID_ENCODING
+
+#undef  WOLFSSL_CERT_REQ
+#define WOLFSSL_CERT_REQ
+
+#undef  WOLFSSL_STATIC_PSK
+#define WOLFSSL_STATIC_PSK
+
+#undef  HAVE_NULL_CIPHER
+#define HAVE_NULL_CIPHER
+
+#undef  HAVE_EX_DATA
+#define HAVE_EX_DATA
 
 
 #ifdef __cplusplus

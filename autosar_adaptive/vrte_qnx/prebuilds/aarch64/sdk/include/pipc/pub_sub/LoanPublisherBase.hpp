@@ -51,9 +51,8 @@ public:
     /**
      * @brief Do a registration at the runtime.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true);
     void doRegistration()
     {
         auto callbackReceiveRestitution
@@ -77,29 +76,25 @@ protected:
      */
     inline void receiveRestitution(Socket& socket, transport::Datagram<RestituteMsg>& msg)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on
         auto idx        = msg.payload().getDebitorId();
         auto subscriber = this->endpoint_.get(idx);
         // Assert that the sender exists
         if (EXPECT_UNLIKELY(!subscriber))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "LoanPublisherBase: Received restitution with invalid session id." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "LoanPublisherBase: Received restitution with invalid session id.";
+
             return;
         }
         // Assert for the correct identity of the sender
         if (EXPECT_UNLIKELY(subscriber->getNetworkLayer().getSocket() != &socket))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "LoanPublisherBase: Received restitution with invalid identity." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "LoanPublisherBase: Received restitution with invalid identity.";
+
             return;
         }
         // Assert the loan Id is correct
@@ -108,10 +103,9 @@ protected:
         // - Some app goes rogue and sends garbage to the publisher
         if (EXPECT_UNLIKELY(this->getAppLayer().restitute(msg.payload()) != ReturnCode::kOk))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "LoanPublisherBase: Received invalid loan id." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "LoanPublisherBase: Received invalid loan id.";
+
             return;
         }
         subscriber->template getLayer<static_cast<size_t>(protocol::LayerType::kApp)>().decrementCurrentSampleCount();

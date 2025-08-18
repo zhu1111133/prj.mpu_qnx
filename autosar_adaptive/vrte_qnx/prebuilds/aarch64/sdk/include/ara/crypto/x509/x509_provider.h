@@ -112,7 +112,7 @@ public:
     /// @param other  the other instance
     /// @returns *this, containing the contents of @a other
     // RULECHECKER_comment(2, 1, check_copyable_base_class, "Cannot change AR header", false)
-    // RULECHECKER_comment(1, 1, check_unused_parameter, "Paramter not used", true)
+    // RULECHECKER_comment(1, 1, check_unused_parameter, "other parameter is required to maintain the method signature", true)
     X509Provider& operator=(const X509Provider& other) = default;
 
     /// @traceid{SWS_CRYPT_30227}@tracestatus{draft}
@@ -121,7 +121,7 @@ public:
     /// @param other  the other instance
     /// @returns *this, containing the contents of @a other
     // RULECHECKER_comment(2, 1,  check_movable_base_class, "Cannot change AR header", false)
-    // RULECHECKER_comment(1, 1, check_unused_parameter, "Paramter not used", true)
+    // RULECHECKER_comment(1, 1, check_unused_parameter, "other parameter is necessary to align with the move assignment operator's standard interface", true)
     X509Provider& operator=(X509Provider&& other) = default;
 
     /// @traceid{SWS_CRYPT_40611}@tracestatus{draft}
@@ -264,14 +264,11 @@ public:
     virtual Certificate::Status VerifyCertChain(ara::core::Span<const Certificate::Uptr> chain, Certificate::Uptr myRoot=nullptr) const noexcept = 0;
 
     /// @traceid{SWS_CRYPT_40620}@tracestatus{draft}
+    /// @traceid{SWS_CRYPT_EXT_00053}@tracestatus{draft}
     /// @uptrace{RS_CRYPTO_02306}
-    /// @brief Import Certificate Revocation List (CRL) or Delta CRL from a memory BLOB.
-    ///       If the imported CRL lists some certificates kept in the persistent or volatile storages then their status
-    ///       must be automatically updated to @c Status::kInvalid. If some of these certificates were already openned during
-    ///       this operation, then this status change becomes available immediately (via method call
-    ///       @c Certificate::GetStatus())!
-    ///       All certificates with the status @c kInvalid should be automatically removed from correspondent storages
-    ///       (immediately if a certificate not in use now or just after its closing otherwise).
+    /// @brief Import Certificate Revocation List (CRL) or Delta CRL from a memory BLOB. The CRL has
+    /// to be signed by a persistently or volatile stored certificate. Subsequent calls to
+    /// VerifyCert() and VerifyCert Chain() shall consider the imported CRL.
     /// @param[in] crl  serialized CRL or Delta CRL (in form of a BLOB)
     /// @returns @c true if the CRL is valid and @c false if it is already expired
     /// @error CryptoErrorDomain::kUnexpectedValue  if the provided BLOB is not a CRL/DeltaCRL
@@ -279,7 +276,7 @@ public:
     /// @threadsafety{Thread-safe}
     virtual ara::core::Result<bool> ImportCrl(ReadOnlyMemRegion crl) noexcept = 0;
 
-    /// @traceid{SWS_CRYPT_40621}@tracestatus{draft}
+    /// @traceid{SWS_CRYPT_EXT_40621_00001}@tracestatus{draft}
     /// @uptrace{RS_CRYPTO_02306}
     /// @brief Import the certificate to volatile or persistent storage.
     ///       Only imported certificate may be found by a search and applied for automatic verifications!
@@ -294,10 +291,6 @@ public:
     ///                      for persistent storage of the certificate, otherwise the certificate shall be stored
     ///                      in volatile (session) storage
     /// @error CryptoErrorDomain::kInvalidArgument  if the provided certificate is invalid
-    /// @error CryptoErrorDomain::kIncompatibleObject  if provided certificate has partial collision with
-    ///                a matched CSR in the storage
-    /// @error CryptoErrorDomain::kContentDuplication  if the provided certificate already exists
-    ///                in the storage
     /// @error CryptoErrorDomain::kAccessViolation if the InstanceSpecifier points to a CertificateSlot,
     ///                                              which the application may only read
     /// @threadsafety{Thread-safe}
@@ -306,7 +299,7 @@ public:
     ) noexcept = 0;
 
 
-    /// @traceid{SWS_CRYPT_40621}@tracestatus{draft}
+    /// @traceid{SWS_CRYPT_EXT_00016}@tracestatus{draft}
     /// @uptrace{RS_CRYPTO_02306}
     /// @brief Import the certificate to volatile or persistent storage.
     ///       Only imported certificate may be found by a search and applied for automatic verifications!
@@ -322,10 +315,6 @@ public:
     ///                      in volatile (session) storage
     /// @param[in] fc  identifier for the calling function cluster
     /// @error CryptoErrorDomain::kInvalidArgument  if the provided certificate is invalid
-    /// @error CryptoErrorDomain::kIncompatibleObject  if provided certificate has partial collision with
-    ///                a matched CSR in the storage
-    /// @error CryptoErrorDomain::kContentDuplication  if the provided certificate already exists
-    ///                in the storage
     /// @error CryptoErrorDomain::kAccessViolation if the InstanceSpecifier points to a CertificateSlot,
     ///                                              which the application may only read
     /// @threadsafety{Thread-safe}

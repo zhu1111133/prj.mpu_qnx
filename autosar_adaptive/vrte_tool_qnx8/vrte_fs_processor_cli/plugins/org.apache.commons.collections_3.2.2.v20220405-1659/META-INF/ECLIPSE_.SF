@@ -1,0 +1,1531 @@
+Signature-Version: 1.0
+Created-By: 11.0.11 (AdoptOpenJDK)
+SHA-256-Digest-Manifest: 7QnKT8Axn6d8lIgAbLV24QkY5ajvkW5sJi+xiq5pvCE=
+SHA-256-Digest-Manifest-Main-Attributes: 1D/HTWrUdflV8yexxLzhJ3HfXnh8M5u
+ K9Oe2qKHHaEk=
+
+Name: org/apache/commons/collections/map/AbstractLinkedMap$LinkMapIterat
+ or.class
+SHA-256-Digest: /gc/LohxwyeN/7Vn3hm9ffFWoyI+DJSf821u31tDL/k=
+
+Name: org/apache/commons/collections/bidimap/TreeBidiMap$Node.class
+SHA-256-Digest: AzZ17NyjvIT2TxMQxS+p6vrQWo8X3oNM8voATyLk64o=
+
+Name: org/apache/commons/collections/comparators/TransformingComparator.
+ class
+SHA-256-Digest: K6RmvwuN/v5o4fQaAl2Y9uzrXbK5Q5cZ6Bot/sdy5uc=
+
+Name: org/apache/commons/collections/bag/AbstractMapBag$BagIterator.clas
+ s
+SHA-256-Digest: f/8DrjO9BEFW9enST3H/nDyJJ7NCBP1PS0q//Bm9xrY=
+
+Name: org/apache/commons/collections/iterators/AbstractListIteratorDecor
+ ator.class
+SHA-256-Digest: LMJ7Vj9x+mbf45Wslf2JjGTPVJcPZl+GiO0nkIyIS5E=
+
+Name: org/apache/commons/collections/map/AbstractReferenceMap$ReferenceK
+ eySetIterator.class
+SHA-256-Digest: LrinWHQX/kQ01tdWC0k++11X6VoHbrFZZaJVSRitFUQ=
+
+Name: org/apache/commons/collections/DoubleOrderedMap$3$1.class
+SHA-256-Digest: /jvd5Ke7waK3orSR/Rg6s1iaOfTrfgW5zuaRIAmbav0=
+
+Name: org/apache/commons/collections/StaticBucketMap.class
+SHA-256-Digest: orrSnqC948wZoEX9mlVqyDAgFwDmWKSy4esLEVn+Oqo=
+
+Name: org/apache/commons/collections/comparators/ComparatorChain.class
+SHA-256-Digest: to4du5P+5vzFprVLoDJwyDMEwT666z8th3xCBqklnCY=
+
+Name: org/apache/commons/collections/ReferenceMap$1.class
+SHA-256-Digest: eYcv0ROJZl7CdN+ke32yXUkSYT307kZQ+a/VfaFq24g=
+
+Name: org/apache/commons/collections/KeyValue.class
+SHA-256-Digest: 7xaHP1s9sNUSnk2QdmS09XpIwYF9wSGpGErsVoIwRlk=
+
+Name: org/apache/commons/collections/map/PredicatedSortedMap.class
+SHA-256-Digest: 7pVjbzgeG3BEX6lm67HWL3xz6+EkR50zgxltng1xQOY=
+
+Name: org/apache/commons/collections/ResettableIterator.class
+SHA-256-Digest: O89F8mceqbscG4nFfzxib2Xxg9JvAps1e7RKtrSHGC4=
+
+Name: org/apache/commons/collections/keyvalue/DefaultKeyValue.class
+SHA-256-Digest: bq5f3+ywYKJFLHVYw0ObyzWhfjvYuArGHi7OrBFi+Fw=
+
+Name: org/apache/commons/collections/BinaryHeap.class
+SHA-256-Digest: Wp2/LY22glp/PPTsFG0nWC8Duuo2nvR5Ea/FwyybuVw=
+
+Name: org/apache/commons/collections/DoubleOrderedMap$DoubleOrderedMapIt
+ erator.class
+SHA-256-Digest: B7yM42acUYbXOLClAJJEBRXcBOmX5hX8Mu2GZtA+vcs=
+
+Name: org/apache/commons/collections/iterators/LoopingListIterator.class
+SHA-256-Digest: I2AMl/jph+geUKI2h3EgZCuP1EZAtCgk0uW89MeVlnU=
+
+Name: org/apache/commons/collections/bidimap/AbstractDualBidiMap$ValuesI
+ terator.class
+SHA-256-Digest: 4u9C1UDt+6bEYcMUpEHPJQVyznziGW57jhuIvCCRslU=
+
+Name: org/apache/commons/collections/set/ListOrderedSet$1.class
+SHA-256-Digest: eAyHMBacKTCeP3tbEbsc/x2Uw7vAuByoRVS37uxOFYk=
+
+Name: org/apache/commons/collections/set/SynchronizedSet.class
+SHA-256-Digest: d7a2PJXceRy5N0ioRqlkl5DUEv+1oQBNkuViYDOIVp4=
+
+Name: org/apache/commons/collections/list/SynchronizedList.class
+SHA-256-Digest: UOKqQdUCkjWWq3CULI9K0GhHJ9gdcaFANxYDNkSAK3c=
+
+Name: org/apache/commons/collections/Transformer.class
+SHA-256-Digest: ZW4y3ZlkolYC/xMp2SEuwt7hYcVOHewnP0R+1MSKiz8=
+
+Name: org/apache/commons/collections/map/ListOrderedMap$KeySetView.class
+SHA-256-Digest: fyjTHjAitPS00AaZz8yLwVqKG0/wweQjHJrodnvMVnM=
+
+Name: org/apache/commons/collections/ExtendedProperties$PropertiesReader
+ .class
+SHA-256-Digest: 8MrRkR4ufwNwUZCE2GdCYcCljVsNOJdxGNhSOBNY24s=
+
+Name: org/apache/commons/collections/StaticBucketMap$Values.class
+SHA-256-Digest: jj0gs9Ho10LPYb66n7lv84qijXeAtWWbZO4ED4ZfUKQ=
+
+Name: org/apache/commons/collections/comparators/NullComparator.class
+SHA-256-Digest: Owm/rlpzY9/+bhY2hdorllEf9kbB+MYlXyJDrtNo8eI=
+
+Name: org/apache/commons/collections/set/ListOrderedSet$OrderedSetIterat
+ or.class
+SHA-256-Digest: lQq+j1RdeSrd+C72goMdp2N7YexxCFqWUmxJuuby//w=
+
+Name: org/apache/commons/collections/map/ReferenceIdentityMap.class
+SHA-256-Digest: opgJ/Jbxwzqz7rg78ZGGbCluITIQtF25xp776w/gIyQ=
+
+Name: org/apache/commons/collections/map/StaticBucketMap$EntryIterator.c
+ lass
+SHA-256-Digest: 7PgGpvTdKotohJ1npXmoKUmuGr/Ad1lynjKWwOzDP+Q=
+
+Name: org/apache/commons/collections/map/AbstractReferenceMap$ReferenceK
+ eySet.class
+SHA-256-Digest: a4zcUjfR9GX/Qq8ocbkvBTG4AeamSmzpbXJ/rPpOEes=
+
+Name: org/apache/commons/collections/Predicate.class
+SHA-256-Digest: 0hBA0ShD1mEj9cTzOHjQ2ZUFNKkUo/EE+ULt/6T10IU=
+
+Name: org/apache/commons/collections/functors/ExceptionTransformer.class
+SHA-256-Digest: G0g7/MgEhjNSKu5eEydeZZGxX/580keQVon36v0VUCE=
+
+Name: org/apache/commons/collections/map/TransformedMap.class
+SHA-256-Digest: ywgjKkHIN1TV5ptrLiH7Gj2BQ6zRvusVALUK9FydxGc=
+
+Name: org/apache/commons/collections/map/StaticBucketMap$ValueIterator.c
+ lass
+SHA-256-Digest: hAboF+v7X2BoCWDMFeRZGzJ6gtlN8I1YpQEB9WNopkE=
+
+Name: org/apache/commons/collections/list/AbstractLinkedList.class
+SHA-256-Digest: QswfNBTedn8VdrGj6qJmsnzzaJq8OWn3dl7NXllf8Jc=
+
+Name: org/apache/commons/collections/StaticBucketMap$EntrySet.class
+SHA-256-Digest: 14pd7l3Rl5leGz3wI7RpL3S2VYiSHxG1d4/cog5Be9k=
+
+Name: org/apache/commons/collections/list/CursorableLinkedList$Cursor.cl
+ ass
+SHA-256-Digest: vfqLFkxt5Y8Vp4RsP3MlFesmmOMxc+sirYdf/ngT53s=
+
+Name: org/apache/commons/collections/map/MultiValueMap$ValuesIterator.cl
+ ass
+SHA-256-Digest: Py9WggNbeIFpynn5x7RXSgEiWwuxJT/i4R5r+8N4w9w=
+
+Name: org/apache/commons/collections/map/DefaultedMap.class
+SHA-256-Digest: Se633tXoGd1YryaVB+IoIupVUevIdW3af/fDHpVxh4Q=
+
+Name: org/apache/commons/collections/bidimap/DualTreeBidiMap$ViewMap.cla
+ ss
+SHA-256-Digest: w95DD/rCHv/MQtZIsXklN4HgvrgkudVSvaSxCH9MZ7M=
+
+Name: org/apache/commons/collections/set/AbstractSerializableSetDecorato
+ r.class
+SHA-256-Digest: 56vByY1amcfZEgtvee9EqZP3VxZ00ALqXkIgTUfzisQ=
+
+Name: org/apache/commons/collections/map/FixedSizeSortedMap.class
+SHA-256-Digest: gRz7n8SLiFgDNhNVwDRkPmV+xECqXa9KoYaaFSI9dFg=
+
+Name: org/apache/commons/collections/StaticBucketMap$EntryIterator.class
+SHA-256-Digest: b84XZPpMskRrTeKmMpSwvkpZukfrLaXcSV9Dp0W3Kaw=
+
+Name: org/apache/commons/collections/iterators/ObjectArrayIterator.class
+SHA-256-Digest: TwPIR3RVeho5MHUXi+0QbIRVm9I3/c+8fpkEV/vRkZc=
+
+Name: org/apache/commons/collections/map/StaticBucketMap$KeyIterator.cla
+ ss
+SHA-256-Digest: +G5o4FNlTJcEZ7axU7Qrlu4T/MYmQwXJrZGmxi/cT60=
+
+Name: org/apache/commons/collections/map/AbstractHashedMap$KeySet.class
+SHA-256-Digest: 8bmSmT8t+jsodtZfU2Pzba1n01An64/hMnQesY+zOrM=
+
+Name: org/apache/commons/collections/map/LazyMap.class
+SHA-256-Digest: 9pCRo5CLTy4jHt6LiyOw1QRDAo16xtW7IzGaQVL52ZE=
+
+Name: org/apache/commons/collections/functors/NullIsTruePredicate.class
+SHA-256-Digest: YUHpgsdzcs8YssERXOwhJkz7SNELdL4mAvuIwX/X6Mw=
+
+Name: org/apache/commons/collections/functors/ExceptionFactory.class
+SHA-256-Digest: UYc0SyfPMGL+aUNMcmH4FufUmQRhBOUeLixlnyu8718=
+
+Name: org/apache/commons/collections/FastTreeMap$CollectionView.class
+SHA-256-Digest: z9QPBax3T/g4UCnm1T+V2bZhGtO4oCZNYABqD7tc040=
+
+Name: org/apache/commons/collections/bidimap/AbstractDualBidiMap$View.cl
+ ass
+SHA-256-Digest: C+h0xF7dV+y3o2M965iZH4Nn5xqAod+/vtD+4K38ntA=
+
+Name: org/apache/commons/collections/buffer/BoundedFifoBuffer.class
+SHA-256-Digest: 7Z2KUiALrGUTJdkbOUKqj4wkbotpEyvu3pdshwlm18w=
+
+Name: org/apache/commons/collections/map/Flat3Map$KeySetIterator.class
+SHA-256-Digest: iD5wDB+9cHObhWP4XviNeFsImmiI36jxrv8mbeumDvk=
+
+Name: org/apache/commons/collections/MultiHashMap$ValueIterator.class
+SHA-256-Digest: iVGSr2H3rBI7Ql8RwSuP6n1Zuv7G1pbGcPIWiDbT0u4=
+
+Name: org/apache/commons/collections/iterators/CollatingIterator.class
+SHA-256-Digest: 7C9nHPqJ596HOiIFiaU+T/r0CXN4OMAX1iUcJ4peh7Q=
+
+Name: org/apache/commons/collections/functors/AnyPredicate.class
+SHA-256-Digest: DHCLgltbbs03O/wKfcocr4ySqFVd7cBy3tIzKvZNLTI=
+
+Name: org/apache/commons/collections/CursorableLinkedList.class
+SHA-256-Digest: Tkc+ldNUjcsVdqZDdvcp/8Bi0Fpu+FiB5cX3JD2eryY=
+
+Name: org/apache/commons/collections/ArrayStack.class
+SHA-256-Digest: 05QF2eMMorsTbsmSrAz7ktKrUHjynLykyH1J4JJDg2o=
+
+Name: org/apache/commons/collections/MultiHashMap$Values.class
+SHA-256-Digest: rOL5bIl/QpuE52Hs9G//NRXg38aeKkVi8mNoFDi1GEw=
+
+Name: org/apache/commons/collections/bidimap/AbstractDualBidiMap$EntrySe
+ t.class
+SHA-256-Digest: J8CzKc5WRgSX7u+Jq3D3QpbRSUZKriZ6xuZOyYoFxWk=
+
+Name: org/apache/commons/collections/functors/PredicateDecorator.class
+SHA-256-Digest: 3ctTwzJdWSDyYyJPpLLAN5emYyv+iHNia98sB+7ZzI0=
+
+Name: org/apache/commons/collections/map/AbstractLinkedMap.class
+SHA-256-Digest: nDuF7/RZA0u7mxGb5soeI2xoD6kdhoGvmHc6lyHlzCM=
+
+Name: org/apache/commons/collections/FastTreeMap.class
+SHA-256-Digest: CVWURS/FztYZOOeSbCziVU+EvN2ZAa4w6A086pHLu9s=
+
+Name: org/apache/commons/collections/comparators/FixedOrderComparator.cl
+ ass
+SHA-256-Digest: +CANAFr0QdCk5UebYD5S13KPIE+45sAbbDSNwJWr4Bo=
+
+Name: org/apache/commons/collections/BeanMap$6.class
+SHA-256-Digest: Xn7kSBEMHRNl0MrvGaQNAGRcQEGcgxxhkZ+qkbTZS7w=
+
+Name: org/apache/commons/collections/EnumerationUtils.class
+SHA-256-Digest: i3ogqF1+v+AG7jCrpahujtNTqZaALDg8ErRThGEvu04=
+
+Name: org/apache/commons/collections/list/TypedList.class
+SHA-256-Digest: iqEbarbRWwYild60knhbKRNE8MWFi/tEub5VEwcmGjA=
+
+Name: org/apache/commons/collections/DoubleOrderedMap$2.class
+SHA-256-Digest: mGCw8R2U2vArJszr9ZlPFkygFsHe130dCwkpDr8slEY=
+
+Name: org/apache/commons/collections/set/TransformedSet.class
+SHA-256-Digest: DQkEOQlT330+ZZmdVPEj0e01AdBN2Tf5sYY6QgeP2Fk=
+
+Name: org/apache/commons/collections/buffer/PriorityBuffer.class
+SHA-256-Digest: R1RNHnzitLOh+OvQ3FoDOX0AGCTTVFK8cGP9jwOyfbE=
+
+Name: org/apache/commons/collections/functors/NullIsExceptionPredicate.c
+ lass
+SHA-256-Digest: +I+1oGx5NkqKssn5CLjyht4ES7uo8Q64rcBc72LVUVA=
+
+Name: org/apache/commons/collections/ReferenceMap.class
+SHA-256-Digest: 75aIxHBE0n6FRilVf0LonoqJERK8szKMP8QZ4ieEvKk=
+
+Name: org/apache/commons/collections/map/Flat3Map$EntrySetIterator.class
+SHA-256-Digest: poTNCDgpu3IIa9jb0aU7iKbEmEYlv177DXn/W9LVIsM=
+
+Name: org/apache/commons/collections/map/MultiValueMap$1.class
+SHA-256-Digest: Z8vae4aF+05OcjnUNCH3jKqCW7vBDobx9QuagBZYOnc=
+
+Name: org/apache/commons/collections/bidimap/AbstractDualBidiMap$BidiMap
+ Iterator.class
+SHA-256-Digest: DCrX9l95h44lvHxY8QnIeuZ7pVuACcIJAKqaLObjEXo=
+
+Name: org/apache/commons/collections/iterators/UnmodifiableIterator.clas
+ s
+SHA-256-Digest: B6oHZGweXOGUPu4Y2Vt0tiyDpXfLAWcgJmRypUcNyho=
+
+Name: org/apache/commons/collections/bidimap/TreeBidiMap$EntryView.class
+SHA-256-Digest: tpdVNb50zE+5o4OqWVO+iALMcPLxbFRTslYAQ5RyXjU=
+
+Name: org/apache/commons/collections/OrderedIterator.class
+SHA-256-Digest: 1wmFIQv1NlJigouoj2gg3ePZVHSyahQVsXg2BXGQ5A8=
+
+Name: org/apache/commons/collections/map/IdentityMap.class
+SHA-256-Digest: z5DL6RwU3ZfL/RbVIJ31Ixq5tGcCgltWmPPBhTyGyr4=
+
+Name: org/apache/commons/collections/functors/NOPClosure.class
+SHA-256-Digest: GRpoY2IIRdOTVtr52ujJmMlWKwEOQW5Zwe79+GfBD1M=
+
+Name: org/apache/commons/collections/map/AbstractHashedMap$HashEntry.cla
+ ss
+SHA-256-Digest: rdV08SgkwtkdrgNDeTt1BNmyT6JPTr3Spzo0Qpaj1p0=
+
+Name: org/apache/commons/collections/iterators/ArrayListIterator.class
+SHA-256-Digest: GqwayejY9YFh5mVg7YGMFxedb/EldxdOKhSOUhfHOkM=
+
+Name: org/apache/commons/collections/FastHashMap$EntrySet.class
+SHA-256-Digest: Ls9H3uEaQjLu77wQPtnKu5TbD7Wry3/ZL4Pb9rxb7KQ=
+
+Name: org/apache/commons/collections/bidimap/AbstractOrderedBidiMapDecor
+ ator.class
+SHA-256-Digest: lLCoFYuCOkxTr6pPM/oRyW209EooIwEDGnawiqH5NBg=
+
+Name: org/apache/commons/collections/functors/IfClosure.class
+SHA-256-Digest: Zlo/E4rXIyuQ9Hd9/jdxk6ArAR8ru3DMq6WOBfQvMow=
+
+Name: org/apache/commons/collections/map/UnmodifiableOrderedMap.class
+SHA-256-Digest: Q8LEPG3wGETHkORrAjbfrHfKoVNLf4km8PBfUcqCpeY=
+
+Name: org/apache/commons/collections/BeanMap$8.class
+SHA-256-Digest: aSU4fCaTESdc5uE0pDln/BRtagSi4oFjipZ9toYPfgM=
+
+Name: org/apache/commons/collections/map/TypedMap.class
+SHA-256-Digest: xUvsA99kxp1RWRhH/M/riguWWsqeyLU8NhSj0r98Hro=
+
+Name: org/apache/commons/collections/functors/FunctorUtils.class
+SHA-256-Digest: Co+4XXgvCeXtYTtYkxbnlFqcnu73Nwd0NdO37ZaeDOQ=
+
+Name: org/apache/commons/collections/map/Flat3Map$KeySet.class
+SHA-256-Digest: YOKcTPpE/gGyE74sKaa2EHQKSbNsFsMlnVVm0f38S+A=
+
+Name: META-INF/NOTICE.txt
+SHA-256-Digest: ciqYX1Wcw/GEUKQc96O6jElBcYHaOvM1vWYrYYDP8oo=
+
+Name: org/apache/commons/collections/list/AbstractListDecorator.class
+SHA-256-Digest: qQP3feUm+X/wIbfccG6U/2Jpsb8yMtcazBea9sXdhLY=
+
+Name: org/apache/commons/collections/iterators/ObjectArrayListIterator.c
+ lass
+SHA-256-Digest: YE9g32IhUQJ9LxG7jDlSFJKUBMMsBcsomWwSbdG6qNg=
+
+Name: org/apache/commons/collections/bag/SynchronizedBag$SynchronizedBag
+ Set.class
+SHA-256-Digest: JWAvNhF9ieKuWd8rSyFUaJhquPjjQKwP45POy9K6ztU=
+
+Name: org/apache/commons/collections/functors/PrototypeFactory.class
+SHA-256-Digest: kydU8IdXdLXrBrndsHVwdtTVFsUE3KzsSM+mdNwreYI=
+
+Name: org/apache/commons/collections/BufferUtils.class
+SHA-256-Digest: Bx2kjytoLifJFz01iQtVHVuQvI0yQ5/chkJ9/rk4z+s=
+
+Name: org/apache/commons/collections/bag/TypedBag.class
+SHA-256-Digest: dtpdDtezuJ2Pja5rRH8xa1Ja4AUqDsDMQj2THJqjmBU=
+
+Name: org/apache/commons/collections/collection/CompositeCollection.clas
+ s
+SHA-256-Digest: onyI7EWWkgACChbrtM/pl+MISpkPppfaU4zyFkP6kYQ=
+
+Name: org/apache/commons/collections/collection/TypedCollection.class
+SHA-256-Digest: KI1W9DkUE0jBklgl0IZmA3HCZZXgwLUCd56RuqfRpmo=
+
+Name: org/apache/commons/collections/iterators/AbstractEmptyIterator.cla
+ ss
+SHA-256-Digest: nf7mXXk+IGsqE7FsqG2nz6fpFFtVk0Wii8bBj+OE3yk=
+
+Name: org/apache/commons/collections/iterators/UnmodifiableMapIterator.c
+ lass
+SHA-256-Digest: COQcIHfCKcx9fGjsdAzhVZ3B5HC8XeG1uscRSPQ0aqg=
+
+Name: org/apache/commons/collections/set/UnmodifiableSortedSet.class
+SHA-256-Digest: hTPKNkrrHIZmpP5wgDaC3Q/Xj9TZ20XI7+/XtPC/llM=
+
+Name: org/apache/commons/collections/bidimap/DualTreeBidiMap.class
+SHA-256-Digest: ypFYfNtwN9v+q14ekrfWIisWOjZDlhCbX5C9Cn/dSag=
+
+Name: org/apache/commons/collections/bag/AbstractMapBag.class
+SHA-256-Digest: X7J/WnA2/PJA0pSUJKdwHJNT8swOpADyRV9jPxlvzcE=
+
+Name: org/apache/commons/collections/DoubleOrderedMap$4.class
+SHA-256-Digest: O86e55bs37VKCPg+9DlPA1Il/ZoSmW0poE9wvimnEgI=
+
+Name: org/apache/commons/collections/BeanMap$10.class
+SHA-256-Digest: NQF0km5DQtm/F3Qo6PHj4StpOOo06yn54/c0fykeGQM=
+
+Name: org/apache/commons/collections/DefaultMapBag$BagIterator.class
+SHA-256-Digest: zhD6eLP/ReVep3ZOLyLZYsNpBOW/pelb2e0P5CgSQrY=
+
+Name: org/apache/commons/collections/SequencedHashMap.class
+SHA-256-Digest: B/oVDYttACcGolktgJmdI9E6pO5OOYk6Kk9sATzTeFc=
+
+Name: org/apache/commons/collections/CollectionUtils.class
+SHA-256-Digest: f2H5Q1t+QUeUNCL3xkIiiCySMh0m7XRr23JowL7MiJw=
+
+Name: org/apache/commons/collections/bag/TypedSortedBag.class
+SHA-256-Digest: V7FsMYT3MRdE/7/q1AamK/fiXjwH7mmx68AFTptXWek=
+
+Name: org/apache/commons/collections/map/MultiValueMap$Values.class
+SHA-256-Digest: muLMvEsTHlnc4piVSx/buAZTOJj3YqBnoaoffQlXRG0=
+
+Name: org/apache/commons/collections/bag/TransformedBag.class
+SHA-256-Digest: C7ZzLt/8rNXoRMOEgudWWEeE0IzyuoiaGwlfHYO319I=
+
+Name: org/apache/commons/collections/buffer/PriorityBuffer$1.class
+SHA-256-Digest: Z9uTKlzXuMNfTYYHkV2EIeEEKRe1NWa6+gFr49O+UHw=
+
+Name: org/apache/commons/collections/DoubleOrderedMap$6$1.class
+SHA-256-Digest: NHYmV2QY6d3JAOSOGGrHJ5oo7Eu2+6MA4EY2HxQZhIY=
+
+Name: org/apache/commons/collections/map/UnmodifiableMap.class
+SHA-256-Digest: S8gc1wUJGVRnDzj2KX2Ff/tq5UKpHF1DUFuHuAUTEek=
+
+Name: org/apache/commons/collections/iterators/AbstractIteratorDecorator
+ .class
+SHA-256-Digest: mgcV/SXPqxzv01cTwsiaXkMsvbrmWJdRCoFAyJF54xs=
+
+Name: org/apache/commons/collections/DoubleOrderedMap$1.class
+SHA-256-Digest: vQzy+0NjFSNpjL49Il0GrDfktgGfcOkFOXTF3N6EUr0=
+
+Name: org/apache/commons/collections/ListUtils.class
+SHA-256-Digest: 0lcGnnlj8ttQ2ePfAzlQ2LM2Fki7nGbEiwAXuFegAXM=
+
+Name: org/apache/commons/collections/buffer/AbstractBufferDecorator.clas
+ s
+SHA-256-Digest: HWNoTJtR9O47j38kTt4QYGPuUac49/OSa5Nyi0wUJlQ=
+
+Name: org/apache/commons/collections/functors/WhileClosure.class
+SHA-256-Digest: IoWXOgnO488V4CJGgOdPfd0pzcLRHhx5sM/GgkYG54A=
+
+Name: org/apache/commons/collections/SequencedHashMap$2.class
+SHA-256-Digest: BBeQGiJB4e3VXGat2g6AUG5Lrsg7fCfMA9Z27r1rcDw=
+
+Name: org/apache/commons/collections/comparators/BooleanComparator.class
+SHA-256-Digest: tUMR46kSkTcaeYVYkDCpSZPLxPf0uy/GADyWodAmsMU=
+
+Name: org/apache/commons/collections/SortedBidiMap.class
+SHA-256-Digest: UmbZTk3yWU52da9O3e1erOdi4Y80CBE59dosF5sv/Ok=
+
+Name: org/apache/commons/collections/map/Flat3Map$FlatMapIterator.class
+SHA-256-Digest: 0m8NEvwG+tXCH6oUKvq5j1Ohw6O4h0VDldDykcyJqCc=
+
+Name: org/apache/commons/collections/bidimap/AbstractDualBidiMap$EntrySe
+ tIterator.class
+SHA-256-Digest: GobEELKYlN6lHhoFEivJeILcHJeHxHbGS2bzRp5/MyI=
+
+Name: org/apache/commons/collections/map/HashedMap.class
+SHA-256-Digest: PxCcoiu5TPp9CmYt5d+Q8+kHZ9oI5nwkj7Lr4AG7BR0=
+
+Name: org/apache/commons/collections/bidimap/AbstractSortedBidiMapDecora
+ tor.class
+SHA-256-Digest: MgNXF42ZBRinnDZKJ1O+HzXWz6nA2rYOB2BkPpQdbo4=
+
+Name: org/apache/commons/collections/HashBag.class
+SHA-256-Digest: LPTxL6UhqnO3aq8legjekJ4HkgJc6XU0ESUCDzKdb2w=
+
+Name: org/apache/commons/collections/functors/StringValueTransformer.cla
+ ss
+SHA-256-Digest: jSwQkVoW6r8rvjoUoZBI4hoG2G94s07Kq4xngnPQeNA=
+
+Name: org/apache/commons/collections/map/MultiKeyMap.class
+SHA-256-Digest: jYy+saNSycK4W8jLEhHwXiHy12bqzEMFDQgJBDsd0gQ=
+
+Name: org/apache/commons/collections/map/AbstractReferenceMap$ReferenceE
+ ntrySetIterator.class
+SHA-256-Digest: 5mj9WaCUDZ/Ogjeds6PpyuescneoFA3oNb1iMMbjXTM=
+
+Name: org/apache/commons/collections/functors/ChainedTransformer.class
+SHA-256-Digest: 1QTAE3o43OwT5Tkh0Y2cow6/OTdSV/kOpnQW/zTw9xs=
+
+Name: org/apache/commons/collections/bag/HashBag.class
+SHA-256-Digest: FbFXZdXnqJ77ojJt94aXWyTQFKhTskjWA4ILSgKd0xs=
+
+Name: org/apache/commons/collections/functors/NOPTransformer.class
+SHA-256-Digest: UbjTUtVUYXn5PDj+nvbosP1NIvPpmOdJeub7gzLQ9J0=
+
+Name: org/apache/commons/collections/map/UnmodifiableEntrySet.class
+SHA-256-Digest: h8sNA13fKW9bRHWQpNZ0WuE8t8rzaIPYGxGlURimhT0=
+
+Name: org/apache/commons/collections/list/FixedSizeList$FixedSizeListIte
+ rator.class
+SHA-256-Digest: +Sqm8o/V+Ms0pOijNCkbbovoB3uBobyONHe5XCanAlM=
+
+Name: org/apache/commons/collections/StaticBucketMap$1.class
+SHA-256-Digest: kePU7HOXmOBsTWcF/pGLeEdFXaWAqniTkzMnX+W17U4=
+
+Name: org/apache/commons/collections/map/AbstractHashedMap$HashIterator.
+ class
+SHA-256-Digest: bXjjouzxasNL8m3Sx7wXsN79etVgLOkpB1N2qFhJ1po=
+
+Name: org/apache/commons/collections/SynchronizedPriorityQueue.class
+SHA-256-Digest: pVoNXIXH9WtMSd3+LlwkDAAvH9ehJtet0DPYE117FcA=
+
+Name: org/apache/commons/collections/iterators/UniqueFilterIterator.clas
+ s
+SHA-256-Digest: ZXl+Mjjowv7rj8dLNXNpPI6B3EDx7RD+/tSZWLC/avk=
+
+Name: org/apache/commons/collections/DoubleOrderedMap$4$1.class
+SHA-256-Digest: k/fCqxnr1k71ri8AKMzoKHldyp+KG1vxf+EQeCRTJLc=
+
+Name: org/apache/commons/collections/functors/ConstantTransformer.class
+SHA-256-Digest: c6JMF1NeDi7gC6W32NbnV3EhM/P+/9VRmnQUd2de398=
+
+Name: org/apache/commons/collections/set/TransformedSortedSet.class
+SHA-256-Digest: Rt5JmMSQ0QR2sVViyS8beorq9TsbYlt3cHdMsiUHQoM=
+
+Name: org/apache/commons/collections/StaticBucketMap$ValueIterator.class
+SHA-256-Digest: xv/w0lfw60fbrXuCbXXZqq6LiOnx8A7559R0ClvlEXA=
+
+Name: org/apache/commons/collections/bag/AbstractMapBag$MutableInteger.c
+ lass
+SHA-256-Digest: xiZKXfSef4VkXUmtYBV+CW+Pdtb4GnavGMx9moPdmlY=
+
+Name: org/apache/commons/collections/map/AbstractReferenceMap$ReferenceE
+ ntrySet.class
+SHA-256-Digest: rYV5IcBmckVI0mtgUVdl4ub6UrXfsqMBXObgSvjPQrs=
+
+Name: org/apache/commons/collections/list/CursorableLinkedList$SubCursor
+ .class
+SHA-256-Digest: x7l/XB+MaLZglVqrcaiSFus/dK+uWGNXNp51BD27f0o=
+
+Name: org/apache/commons/collections/FunctorException.class
+SHA-256-Digest: oIbbW+Yhv9ptBploRUuW/c55jOmKYB3Uwfkel6Xm2DM=
+
+Name: org/apache/commons/collections/list/PredicatedList.class
+SHA-256-Digest: fIkEdDmwzkJ8mtc5ZlXebEdhSIDoQiOlFTvcjoIHusc=
+
+Name: org/apache/commons/collections/map/AbstractHashedMap.class
+SHA-256-Digest: iw2PVXV14l7LfDMoSFT00/LuTV8ps1YVOkIGJaoQfS0=
+
+Name: org/apache/commons/collections/map/PredicatedMap.class
+SHA-256-Digest: EArL6kTw0bWa5m9sz7bJ8s8pteUmfmsjYhQw2ORzz2Y=
+
+Name: org/apache/commons/collections/iterators/EntrySetMapIterator.class
+SHA-256-Digest: Mhmrkf80yzZeNsxjMonNjQEQwZvVXwcdUwQZ0y33EhU=
+
+Name: org/apache/commons/collections/ExtendedProperties$PropertiesTokeni
+ zer.class
+SHA-256-Digest: Z3uCnU/wuVQwC3TImCnHVNIXeVNOOsqf7PZMj//x0AM=
+
+Name: org/apache/commons/collections/map/AbstractHashedMap$Values.class
+SHA-256-Digest: I0wTUf2XMMzHpDqjwYvsgNvdFsvHiOTTUeVKakICGnE=
+
+Name: org/apache/commons/collections/IteratorUtils.class
+SHA-256-Digest: BmuiJAolFkxOr/C0Nx4dXJE2fFe8Pqd7A2eBIhNvn5Y=
+
+Name: org/apache/commons/collections/iterators/ObjectGraphIterator.class
+SHA-256-Digest: dgeqensZoOeraGd5iB78BVQQqlUd77W2SCS0LhEtFDk=
+
+Name: org/apache/commons/collections/set/UnmodifiableSet.class
+SHA-256-Digest: sV3Zr0sCOBN+ABgei0FSDjCrOKUaGSBdwhGn34vCzsI=
+
+Name: org/apache/commons/collections/iterators/ListIteratorWrapper.class
+SHA-256-Digest: m9VHGH94P8ThJVhYDMZ7XZIuvaW29cwHSMr9TAU/u5Y=
+
+Name: org/apache/commons/collections/keyvalue/AbstractMapEntryDecorator.
+ class
+SHA-256-Digest: Pct5oNWHVWC27/gPKQoXzo9+rdlu0IgbQsMfD8xOgFw=
+
+Name: org/apache/commons/collections/set/PredicatedSortedSet.class
+SHA-256-Digest: slAHWQff3/Wq1jYitoJwI6tgE5Cb2iG7iGMVFGfG8AE=
+
+Name: org/apache/commons/collections/list/LazyList.class
+SHA-256-Digest: n/TP7BzgDCGVxO1P0Klh4YZ40C2Aw3ZA+JRlm2tU0HE=
+
+Name: org/apache/commons/collections/SequencedHashMap$1.class
+SHA-256-Digest: gWaGOOVm0Ge9g7LGEHK/nq1QO78zy2QvhzsR/q2+g2U=
+
+Name: org/apache/commons/collections/DoubleOrderedMap$5$1.class
+SHA-256-Digest: mxl6upP5Q0RfFryKxLO+qa1ynA6Ei527nHnSLocfdr0=
+
+Name: org/apache/commons/collections/bidimap/DualHashBidiMap.class
+SHA-256-Digest: qPtQk8+FWWzVyp2PGZ185bieUcoVHlpnC7v7NzIlxkA=
+
+Name: org/apache/commons/collections/functors/ExceptionPredicate.class
+SHA-256-Digest: 4+BEbsQnYMGRZ44uhzp831ChxuShqkITKYkfmjnWMiE=
+
+Name: org/apache/commons/collections/functors/NotPredicate.class
+SHA-256-Digest: e0Upsznmk6ouwN743V02iFlSZbSx5N5SXWZHHkdOfpQ=
+
+Name: org/apache/commons/collections/BinaryHeap$1.class
+SHA-256-Digest: 6kZY4KWZOZcyovaahG/MKrRYzFt8bAqLJwD/UKWTO8Q=
+
+Name: org/apache/commons/collections/DoubleOrderedMap$Node.class
+SHA-256-Digest: NELCN8hhpY0OXCtd8xerY8A79l8e2IwDZbo/Yb7a6kE=
+
+Name: org/apache/commons/collections/functors/ForClosure.class
+SHA-256-Digest: SvlbYqjkxaBBAn8+RGiQNgA2zmCKQHH1hUcjPdLCDWc=
+
+Name: org/apache/commons/collections/buffer/UnboundedFifoBuffer$1.class
+SHA-256-Digest: zKu6gt4t7hbd+YqD1mMnjmdcDXwoo4i5Qqlwpk2oNLc=
+
+Name: org/apache/commons/collections/map/AbstractLinkedMap$ValuesIterato
+ r.class
+SHA-256-Digest: H4fFnQ1u1+JqBLPBI5m2qADi0JyaAbqV1k9/u16K+Iw=
+
+Name: org/apache/commons/collections/ReferenceMap$WeakRef.class
+SHA-256-Digest: N9+ZcrzyhQHYMV25iZ9ehbnPYi0UjM5TbFEgzeZnaIE=
+
+Name: org/apache/commons/collections/bag/SynchronizedSortedBag.class
+SHA-256-Digest: 1ZNI2ify4Ib3R3UpsOmOkp+DiDbVK7tMrDMmffOe/Sw=
+
+Name: org/apache/commons/collections/OrderedMap.class
+SHA-256-Digest: 1y+alROIEiwRDqCKzw1UBlnPNiML4FZHjUw8uUHNKXY=
+
+Name: org/apache/commons/collections/buffer/BoundedBuffer.class
+SHA-256-Digest: Asy/yN0xA5xNpGK5+bP2gT8RUcZbw8Dlpt1pLpb/eRg=
+
+Name: org/apache/commons/collections/keyvalue/AbstractMapEntry.class
+SHA-256-Digest: 86mqaJce9DEx142DmmBIZesrDvpJqwDNlJHKKRyn4T8=
+
+Name: org/apache/commons/collections/set/CompositeSet.class
+SHA-256-Digest: y7vD7enhG4HOx/6CeHuKxQSRz5flZNkuoF+lnRE4WxI=
+
+Name: org/apache/commons/collections/list/FixedSizeList.class
+SHA-256-Digest: dKT8tkm7UEQAMTGg2g0J9OZogZXVdC6HmQ7ZvZoEzTU=
+
+Name: org/apache/commons/collections/list/AbstractSerializableListDecora
+ tor.class
+SHA-256-Digest: 7p7aZItCntBrPpC+eCyTuI1j4H9CpVfhV3nO2mqoN7w=
+
+Name: org/apache/commons/collections/bidimap/TreeBidiMap.class
+SHA-256-Digest: 5+Yt9wU/lszDsSr61MR1KDFzw7PyPFcwTLt+n/hjmsk=
+
+Name: org/apache/commons/collections/collection/CompositeCollection$Coll
+ ectionMutator.class
+SHA-256-Digest: Qd3gaICcPEYrYtmYEJxPqMbNoH/CFzVBqI09LW0C4/o=
+
+Name: org/apache/commons/collections/functors/TransformerPredicate.class
+SHA-256-Digest: PdIxWCyw6tHYeihq6s99/JLSaJh6nl8IJJm7zX7q0G8=
+
+Name: org/apache/commons/collections/list/TreeList$1.class
+SHA-256-Digest: Yk2QuOAKjYNmu0IboDb3RsKW3IOR7ImOVeWEvd7/Udg=
+
+Name: org/apache/commons/collections/functors/InstanceofPredicate.class
+SHA-256-Digest: Y7iVe356p48J07jDJPAMrz6cyM+q2I2WfTXKzGi+DUA=
+
+Name: org/apache/commons/collections/FastHashMap$KeySet.class
+SHA-256-Digest: Ty360laaUw5c63hZf6/Ot2YROU+zEE77LIqlG/pJS5w=
+
+Name: org/apache/commons/collections/map/AbstractReferenceMap$ReferenceM
+ apIterator.class
+SHA-256-Digest: IFaatWobJ6WPSXb5Rp4S0Ck7t+zdUUXE9Xcmc13Amjo=
+
+Name: org/apache/commons/collections/LRUMap.class
+SHA-256-Digest: t2pqdO+Kf3cGQQlzodjO5eVtaH6ZOr5DfzuUx+KZMQ0=
+
+Name: org/apache/commons/collections/map/LinkedMap$LinkedMapList.class
+SHA-256-Digest: xW11XF3+DGE8sf/CU5JwVOBPEbbwlCufarDhQuewNnU=
+
+Name: org/apache/commons/collections/bag/UnmodifiableSortedBag.class
+SHA-256-Digest: 7juVrrpznw0sfUPqFzhPlDGvrDviHz3blnj2ajH/gac=
+
+Name: org/apache/commons/collections/bidimap/AbstractDualBidiMap$Values.
+ class
+SHA-256-Digest: JCP6C+NNVOMwJm7TqKbgQ8Y1LzdIDlKqJUYCSwENcnU=
+
+Name: org/apache/commons/collections/functors/FunctorUtils$1.class
+SHA-256-Digest: ScA+3X5hOMTc3Y4mHSkSYh15u+M4NZFL403WXZ1hQtM=
+
+Name: org/apache/commons/collections/functors/PredicateTransformer.class
+SHA-256-Digest: av34AYwuKjBaIFIoOU1URTZEY4SYuzWqqHcH0Z1HYx8=
+
+Name: org/apache/commons/collections/DefaultMapBag.class
+SHA-256-Digest: eq4NJyTnmehg01SKRooQrxkf/myiYpCx4bwaf56+bhw=
+
+Name: org/apache/commons/collections/set/AbstractSetDecorator.class
+SHA-256-Digest: NSfhZtXRZQdhwIfmVdY8iMJuMOkOj6XjTDipE1XCrtE=
+
+Name: org/apache/commons/collections/CursorableLinkedList$ListIter.class
+SHA-256-Digest: EPUCj7hLtDZcAfeWPQkIJN+igc6qfaw1jBFHba6avCs=
+
+Name: org/apache/commons/collections/list/SetUniqueList.class
+SHA-256-Digest: krWrYhHAeeXnF8hOdnTjP5y6niERGvRiKHoD+co6C/M=
+
+Name: org/apache/commons/collections/collection/PredicatedCollection.cla
+ ss
+SHA-256-Digest: I73skwGMCCYekwACf2PekYkPU7dgBzLInkxllWusyoA=
+
+Name: org/apache/commons/collections/collection/AbstractCollectionDecora
+ tor.class
+SHA-256-Digest: JTlPotQ0Yov9YTLidkgshdFoxR2E7+y4kc02I7m8Edk=
+
+Name: org/apache/commons/collections/set/ListOrderedSet.class
+SHA-256-Digest: tMVSLjBhx4Y63CVEV1j2ktLdDZkj7JEGD1QzfRmGc7k=
+
+Name: org/apache/commons/collections/functors/ExceptionClosure.class
+SHA-256-Digest: QmoK7YzvsTtKnO4oiV6UwGAuNLOBnVFPCa/za42+ifE=
+
+Name: org/apache/commons/collections/iterators/FilterIterator.class
+SHA-256-Digest: VwPFY5XGInMcEC35WxVgULpD4WytLRhu3kfn0I3KdFc=
+
+Name: org/apache/commons/collections/FastTreeMap$EntrySet.class
+SHA-256-Digest: 4D1wZd7i4g2wU4PzQ7SfuX8waWM6QEUB1DsNmUpcM/E=
+
+Name: org/apache/commons/collections/Unmodifiable.class
+SHA-256-Digest: fVnds1ooVDe3rQPP1wN9nzQSgo5fgzKvC8SkUzw5qrA=
+
+Name: org/apache/commons/collections/functors/FactoryTransformer.class
+SHA-256-Digest: NLUKyFD0AEXXoid2ZERu8aGX9g7rd8UnEg5qepUZxP4=
+
+Name: org/apache/commons/collections/BoundedMap.class
+SHA-256-Digest: 6rNbYK3BfdOjUstqAcw06g4qzWvZAZ1DUVD4wl7qQ+o=
+
+Name: org/apache/commons/collections/map/StaticBucketMap$Lock.class
+SHA-256-Digest: TY0vRE5qxvMK+kBYWaL6YkqWioXVaN1TeiC54n0HccU=
+
+Name: org/apache/commons/collections/functors/OnePredicate.class
+SHA-256-Digest: 8XEi323fuBiu9mvUZlqaBvMoIJhfANQ4englPCSXfic=
+
+Name: org/apache/commons/collections/Bag.class
+SHA-256-Digest: C7RHQfkx3+0NLXEmNv0E+uyioiizpnaFUAtpaoagkUY=
+
+Name: org/apache/commons/collections/keyvalue/DefaultMapEntry.class
+SHA-256-Digest: niybJaSpllhNWPxI6UfFnm9JAj9HuaayuAfV8SC1YXs=
+
+Name: org/apache/commons/collections/FastHashMap.class
+SHA-256-Digest: 9loerREKz+L9NYmB6lLNpRdN5tPvLVjCmsS6UqqmZIE=
+
+Name: org/apache/commons/collections/map/AbstractInputCheckedMapDecorato
+ r$EntrySet.class
+SHA-256-Digest: 2KGXqKt+tUHmdIxkI00rxshWXvYtJ9lMvG5GoPajAmg=
+
+Name: org/apache/commons/collections/bag/AbstractBagDecorator.class
+SHA-256-Digest: wthF00nfDNEK/qkdqIu0eFcB42PHssdXuKNqy1JFLBI=
+
+Name: org/apache/commons/collections/list/TransformedList.class
+SHA-256-Digest: 4D1v7LAsF16DxuiuUONeOokfLgcWIiVSF0pkMIozV8g=
+
+Name: org/apache/commons/collections/UnboundedFifoBuffer.class
+SHA-256-Digest: v64NLKjctzb1tNUqBPRJUjBDWTPer7mN0pz6p9D1c4U=
+
+Name: org/apache/commons/collections/functors/InstantiateTransformer.cla
+ ss
+SHA-256-Digest: pK5T2I+QofeA0hELG9O3VrYgMrm1bA+gdEYbyYDktDo=
+
+Name: org/apache/commons/collections/ResettableListIterator.class
+SHA-256-Digest: o1uB8fYqg8yPHtQ6X6/XXRvyEGRdjZcVIp6PkzO5MXI=
+
+Name: org/apache/commons/collections/map/AbstractHashedMap$HashMapIterat
+ or.class
+SHA-256-Digest: 6qf6P9VIYdM0cLoh1DC9axb+s6/eIzSbtarqninfszQ=
+
+Name: org/apache/commons/collections/list/TreeList$TreeListIterator.clas
+ s
+SHA-256-Digest: IEYWXcdF6rloOMpJUm8/yQXzHvH/eG5BC/HrQ4c0mAY=
+
+Name: org/apache/commons/collections/map/ListOrderedMap$ValuesView$1.cla
+ ss
+SHA-256-Digest: rSZw94t7q0WBOx2zlzvNoUxMewPa6vCZ8962JkLHKFw=
+
+Name: org/apache/commons/collections/FastHashMap$CollectionView$Collecti
+ onViewIterator.class
+SHA-256-Digest: YZGS3fYQ5v4+zKPORx4YEoViMrJ0MFb92npPxPOEOjw=
+
+Name: org/apache/commons/collections/map/AbstractReferenceMap$SoftRef.cl
+ ass
+SHA-256-Digest: PyRWF7d0cEgvuFwjJXiLQRvdG25Kdgb1curzrxlEE1o=
+
+Name: org/apache/commons/collections/ReferenceMap$EntryIterator.class
+SHA-256-Digest: VgJ0u+B9krPaH1/g8nwQXl/4LEXgx1R+X14REks9AJk=
+
+Name: org/apache/commons/collections/FastArrayList$SubList$SubListIter.c
+ lass
+SHA-256-Digest: B7ooNvNMPcWzcjvHasl6wTHXb8/KO76nTRc5JP+iGHY=
+
+Name: org/apache/commons/collections/ClosureUtils.class
+SHA-256-Digest: G0TMQitFOu/Pc+XtlZeDGk3wpTuwVibo4bSNTyD71f0=
+
+Name: org/apache/commons/collections/bag/TransformedSortedBag.class
+SHA-256-Digest: cuKCXJoElEY1QOlYva7d8ZZBAw2CCxhKcG8FPCJKRIU=
+
+Name: org/apache/commons/collections/list/SetUniqueList$SetListIterator.
+ class
+SHA-256-Digest: 0wrCk1tRb7+9+AWCH9EXp3xdAFHCwMyGq0sNddcaVR0=
+
+Name: org/apache/commons/collections/map/MultiValueMap$ReflectionFactory
+ .class
+SHA-256-Digest: NKlUHTIt6M2EZXpehxgvy01Jv4iLpMorXZnOwRRWP+Q=
+
+Name: org/apache/commons/collections/map/UnmodifiableEntrySet$Unmodifiab
+ leEntrySetIterator.class
+SHA-256-Digest: fNgQ0GCirsGv+a9169svp9jot09PyWaQySCC+R3nhAE=
+
+Name: org/apache/commons/collections/bidimap/TreeBidiMap$Inverse.class
+SHA-256-Digest: WUhaxBAKQUV23o9qUlWXh5pZEvXfoKLLFaw/bFJNcxw=
+
+Name: org/apache/commons/collections/iterators/LoopingIterator.class
+SHA-256-Digest: eY4vA/ZwO7J0TQ237YSly2XdWLS8nfg0VoC/u4jpKDY=
+
+Name: org/apache/commons/collections/buffer/SynchronizedBuffer.class
+SHA-256-Digest: 8KmECKGPQax3dLQMMLYBPq4iK0JGHlCMIud/EbkYwdM=
+
+Name: org/apache/commons/collections/functors/NonePredicate.class
+SHA-256-Digest: mu6y/9IR7BuIcPN89Ek2BCA8MTmqd5U2VeEiSFN5gFE=
+
+Name: org/apache/commons/collections/functors/NullIsFalsePredicate.class
+SHA-256-Digest: Fwusc3iIWBsv/CU/p0MmIsrKcGXe7ly1KHPb16A0rdM=
+
+Name: org/apache/commons/collections/set/MapBackedSet.class
+SHA-256-Digest: dtdqm9g7iuXwF7FDslXMqyt9/iYacVXf44CwcmncRgs=
+
+Name: org/apache/commons/collections/iterators/ReverseListIterator.class
+SHA-256-Digest: uSJQPUoPX1mVLIUznHTLYGW00qH7UgipRalMZ5nhLE4=
+
+Name: org/apache/commons/collections/map/AbstractReferenceMap$ReferenceE
+ ntry.class
+SHA-256-Digest: a22Z73qMU976zX7b8CFGAzdkIq+1azxSVr2eeYt9ziE=
+
+Name: org/apache/commons/collections/iterators/ProxyListIterator.class
+SHA-256-Digest: Xd8MJx2/BfnvZn4lWv5dxlctk5TmmLDVEDyXZLr/OGI=
+
+Name: org/apache/commons/collections/FastHashMap$1.class
+SHA-256-Digest: 989L7GO+te3ani/fVuwFyHWt1g9zGy2ETqGvnINJiHk=
+
+Name: org/apache/commons/collections/map/AbstractMapDecorator.class
+SHA-256-Digest: wq2Zq2lZ0ZiDnaGxK0JIdilevIwDjFGhE3aNxPkULDs=
+
+Name: org/apache/commons/collections/FastArrayList$SubList.class
+SHA-256-Digest: +j2H63eMHWFePFSljZS71OPDyiYCr/8/o2QSwxT/aE8=
+
+Name: org/apache/commons/collections/ReferenceMap$SoftRef.class
+SHA-256-Digest: xkpf4KxeFGFGLAzK6xxJfb9aiIzOWIl2h9Uh721m0X8=
+
+Name: org/apache/commons/collections/iterators/EmptyIterator.class
+SHA-256-Digest: mxnnphjUIavFtNZ0q4Ia383PJ0YRc1l/ax6arsAJ92A=
+
+Name: org/apache/commons/collections/list/AbstractLinkedList$LinkedSubLi
+ st.class
+SHA-256-Digest: F6xwEiRv78+gXht+iY33Nj3ri/jDQcki+urRno8c/qQ=
+
+Name: org/apache/commons/collections/iterators/UnmodifiableListIterator.
+ class
+SHA-256-Digest: zGQc1v5Nmo1ODXJ4jg6VgSpgQ34OE6iUJBXXibEr2g8=
+
+Name: org/apache/commons/collections/MultiHashMap.class
+SHA-256-Digest: VD+GitTc00+XcNVXimEQgUCTkDCRsXKch+fSoHaTEA4=
+
+Name: org/apache/commons/collections/UnboundedFifoBuffer$1.class
+SHA-256-Digest: U3bHADYXVfm6TTkfI/2mGuzlwz5GJ0PBAebtpy4aMnA=
+
+Name: org/apache/commons/collections/functors/CloneTransformer.class
+SHA-256-Digest: NxcpC3OsEvbmw2pgVbHitIXFTrDbzF4h+eaPNBrBgoc=
+
+Name: org/apache/commons/collections/bidimap/TreeBidiMap$ViewIterator.cl
+ ass
+SHA-256-Digest: 9Vb9+/op+qDH9yv9QYImpMk+XeTtbcTYvIvCwldQHcU=
+
+Name: org/apache/commons/collections/StaticBucketMap$Lock.class
+SHA-256-Digest: Zy99vv8hTKK7IdAc0NHCUFbBcnjbWdfNhTr9/Xul2B8=
+
+Name: org/apache/commons/collections/map/ListOrderedMap.class
+SHA-256-Digest: aX4KCmbvneOPhUF6u3Y8wnfCF+tPC3/WiDksHA8oZlY=
+
+Name: META-INF/maven/org.eclipse.orbit.bundles/org.apache.commons.collec
+ tions/pom.xml
+SHA-256-Digest: 6yK0H/FSAjZd0Llc5O+u0oIlKwuIrJu0qnj/DXbAQ3M=
+
+Name: org/apache/commons/collections/bidimap/DualTreeBidiMap$BidiOrdered
+ MapIterator.class
+SHA-256-Digest: Fj6YZqrqqhef71XZBIbx/sBj5VJspeEhw4GyWi7/X+k=
+
+Name: org/apache/commons/collections/functors/PrototypeFactory$Prototype
+ CloneFactory.class
+SHA-256-Digest: AR29kt4kYcPuW6jsKYATLFox7d4CRh+oj2kP35USw1A=
+
+Name: org/apache/commons/collections/CursorableSubList.class
+SHA-256-Digest: W7FzxfqsKEhkk/CJe0gIobrg0R7UcQ2zCMEyuaHnwyk=
+
+Name: org/apache/commons/collections/functors/AllPredicate.class
+SHA-256-Digest: tBssz/edXesudJddWrfcEKaXFT9I2H/2jkUp7C00t88=
+
+Name: org/apache/commons/collections/SequencedHashMap$Entry.class
+SHA-256-Digest: pPXiH3j3YFLAHr8JmfcKBVWZBll+MEFc/DXYQ85bD8U=
+
+Name: org/apache/commons/collections/list/NodeCachingLinkedList.class
+SHA-256-Digest: 3jUQjL/bxLSZ3Z/bw9XTIZUoQn5mvkDfSbUncU1T9EQ=
+
+Name: org/apache/commons/collections/keyvalue/MultiKey.class
+SHA-256-Digest: T/JYU4i6aAS8mh7bhr5ngDRMy+rIHOUXlEUw0yCoDbA=
+
+Name: org/apache/commons/collections/bidimap/UnmodifiableOrderedBidiMap.
+ class
+SHA-256-Digest: MkKpefmCjgc6faVMJira0xP2NF4ZYdzxlHOU6MlKCds=
+
+Name: org/apache/commons/collections/BeanMap$2.class
+SHA-256-Digest: CUCCT8IVcXqS5PyxhGNjMi2RI/vavYtAnlO5Qj2J6W8=
+
+Name: org/apache/commons/collections/buffer/BoundedFifoBuffer$1.class
+SHA-256-Digest: YRAZJGjoy3uamz7n4IZtsvvPnN8A62hfj9lLREz5lVE=
+
+Name: org/apache/commons/collections/map/AbstractInputCheckedMapDecorato
+ r$EntrySetIterator.class
+SHA-256-Digest: FLH26KOzeYKte6fwOhxfaB89Qs+YN5smXCvmn33+FgI=
+
+Name: org/apache/commons/collections/bidimap/UnmodifiableSortedBidiMap.c
+ lass
+SHA-256-Digest: 65/XC9hli6qWKMRym+Rkngm81yMkIBl2ML0/WwLj9mY=
+
+Name: org/apache/commons/collections/SequencedHashMap$OrderedIterator.cl
+ ass
+SHA-256-Digest: pDhgXmHdc47KVlT5VFypHwIn1YTaNkoj5EeoohHt6Ro=
+
+Name: org/apache/commons/collections/map/SingletonMap$SingletonMapIterat
+ or.class
+SHA-256-Digest: ch/QGcwes8HBJE9tIAT6KWSOhT1R/tAffmhy1GMijMk=
+
+Name: org/apache/commons/collections/map/UnmodifiableEntrySet$Unmodifiab
+ leEntry.class
+SHA-256-Digest: kgwbEYQiJfeO74rQSUapnRBJhP8rxacbe3UqddV+Va0=
+
+Name: org/apache/commons/collections/BoundedCollection.class
+SHA-256-Digest: 1cJWyd0Uwig33wqn36vxwIKWgbKXrgi1gu8bubZZXRM=
+
+Name: org/apache/commons/collections/bidimap/AbstractDualBidiMap.class
+SHA-256-Digest: Ji4V+6op2uByxbr5dcotd/F8KkhGKH1XpTBkANvCN40=
+
+Name: org/apache/commons/collections/bag/AbstractSortedBagDecorator.clas
+ s
+SHA-256-Digest: XRyMchYyZr2N2Ba6ITg8JX/bS47uxK9cDglN3osh+xk=
+
+Name: org/apache/commons/collections/functors/ConstantFactory.class
+SHA-256-Digest: ANEpoJBoqzSTlK3N8yiCnxrpJ0q/qLVVUBUktp3nSxE=
+
+Name: org/apache/commons/collections/map/AbstractLinkedMap$KeySetIterato
+ r.class
+SHA-256-Digest: 0T3LryXeUlNi9RGpP9UXHj1mazQ//a9P3JJvMuyitlg=
+
+Name: org/apache/commons/collections/map/StaticBucketMap$Values.class
+SHA-256-Digest: iABtRKumgjfXKIBUusvmfSU1wnsdxv3lepwtHSR2nB0=
+
+Name: org/apache/commons/collections/bidimap/UnmodifiableBidiMap.class
+SHA-256-Digest: XQnBizUuIeIKn5tH150oo0Jf8gkBG3R+PMyT8KIpvM4=
+
+Name: org/apache/commons/collections/MapUtils.class
+SHA-256-Digest: Z33NPvOLxOsoBysoRdJ1jYtWyR9Fi0JPlU6UBFP0Ojw=
+
+Name: org/apache/commons/collections/collection/UnmodifiableBoundedColle
+ ction.class
+SHA-256-Digest: d7VuiYebH3NdL53pPdeqBTTrB0FHf8pVkGEpiq7/s+g=
+
+Name: org/apache/commons/collections/list/TreeList.class
+SHA-256-Digest: Xq3MCkMjqu6hBNrJdBoxr35up3uc/Jjl6nQK0liGI4s=
+
+Name: org/apache/commons/collections/bag/PredicatedBag.class
+SHA-256-Digest: Hq5gce5up7wtABaSrvijiJ9S2G0Thwm8WrXAARwJw08=
+
+Name: org/apache/commons/collections/functors/TransformedPredicate.class
+SHA-256-Digest: buWd8PcuQ6eNF6OkQqucZj/x89+5fUnuKv6YgRfl3bU=
+
+Name: org/apache/commons/collections/FastTreeMap$CollectionView$Collecti
+ onViewIterator.class
+SHA-256-Digest: KbIUDnSwZCgOCTWR7WnObYsCxmk5UcbcIn2r2P8CQjE=
+
+Name: org/apache/commons/collections/BagUtils.class
+SHA-256-Digest: eKGTzkCqA5MmPdqCjHPY1aHEn7rp83ec2iNRufUvdT8=
+
+Name: org/apache/commons/collections/list/AbstractLinkedList$Node.class
+SHA-256-Digest: We1KTgT2T0xRMUBScYhhO2n+EzVaDMC4u55DtJxva4g=
+
+Name: org/apache/commons/collections/functors/TransformerClosure.class
+SHA-256-Digest: KitreVqSaS00TytehfEUPwrKiHbwgRhTJh18LLnysDE=
+
+Name: org/apache/commons/collections/iterators/UnmodifiableOrderedMapIte
+ rator.class
+SHA-256-Digest: cENM2FwIE8KdoooeZylMPiOtGGn04+bGdTTXYlAVHHg=
+
+Name: org/apache/commons/collections/buffer/BlockingBuffer.class
+SHA-256-Digest: GSgy8NqGWU5hLE5gFIv8cQDN4VVKcOm/c48PcpGd1ag=
+
+Name: org/apache/commons/collections/keyvalue/AbstractKeyValue.class
+SHA-256-Digest: 5vPBikxwjrPLI2vCy3QvvAjZE7uD/rJv0qJqO1OKc44=
+
+Name: org/apache/commons/collections/keyvalue/UnmodifiableMapEntry.class
+SHA-256-Digest: YZWb9r+9a4bUe/9gtaM71Fr1wBQL7V6aMT/crgd5Ma8=
+
+Name: org/apache/commons/collections/BeanMap$11.class
+SHA-256-Digest: 4rmekhbrWGWR2cmpe6qQfpHjcO9t00yWyFoWf14Pnhw=
+
+Name: about_files/APACHE_LICENSE__VERSION_2.0.txt
+SHA-256-Digest: oaPrh46uYttAUpMVo67wEcA1oDxY7sgW7YhEWK7us1I=
+
+Name: org/apache/commons/collections/buffer/UnboundedFifoBuffer.class
+SHA-256-Digest: XL9z5KXPDt//UlKnt1Y7cbCqv8BpNmGFkRq4TkciNmk=
+
+Name: org/apache/commons/collections/ReferenceMap$Entry.class
+SHA-256-Digest: nZvoy9phrd++/KYIKOiRXTyaYybKn/hTkKHHEc0wNXo=
+
+Name: org/apache/commons/collections/list/UnmodifiableList.class
+SHA-256-Digest: Q+oTwWLXhNAcmX/II+WRFN2ffEMB+zLQesBOtjlrjoY=
+
+Name: org/apache/commons/collections/functors/ClosureTransformer.class
+SHA-256-Digest: A0ed9UGux56V0z3Aa5T/8WX3H4ThyN45LomuO27oXxQ=
+
+Name: org/apache/commons/collections/map/StaticBucketMap$EntrySet.class
+SHA-256-Digest: eqPltHrDvhy7CmClDb0gbWHuCSX2dav/Vma6xAPRyiQ=
+
+Name: org/apache/commons/collections/ComparatorUtils.class
+SHA-256-Digest: 35GIvaZQ+NOn4n/XxPEiINRqgatyCorNIqNTDBGTgyM=
+
+Name: org/apache/commons/collections/map/SingletonMap$SingletonValues.cl
+ ass
+SHA-256-Digest: M5voilpy9Q0M0engHw1g3WmSbVV9Uhut00GajtSu0Qc=
+
+Name: org/apache/commons/collections/FastArrayList$ListIter.class
+SHA-256-Digest: yEz3Esa1stYB3atK4SHhxkF9+/P0CE8Re9XjYxx1kfk=
+
+Name: org/apache/commons/collections/iterators/ProxyIterator.class
+SHA-256-Digest: 4JRVNq5HlsNHlB0L9rO5nA9Ne5bNy2DmXG37swBsSL0=
+
+Name: org/apache/commons/collections/map/Flat3Map$EntrySet.class
+SHA-256-Digest: nygBczTiQVQWHohxDEW50lSRhw9Y05vZXWi9g5EItvI=
+
+Name: org/apache/commons/collections/DefaultMapEntry.class
+SHA-256-Digest: JireX3K7bQj7w3T5zL7YgF8rGLUJIX9vNA2oixLlT4w=
+
+Name: org/apache/commons/collections/DoubleOrderedMap$1$1.class
+SHA-256-Digest: SLtM0so2cvsCCiHyIoRmMBdcn6oeNK7kiNQLx86tfGw=
+
+Name: org/apache/commons/collections/ProxyMap.class
+SHA-256-Digest: fHmJF21u3y5Bd6HS/6g5Tm0oi06mF85IQGYsp80pKzc=
+
+Name: org/apache/commons/collections/buffer/TransformedBuffer.class
+SHA-256-Digest: 7g3z0dpVVhX2RAWGojdNJjh5y/YaUZAN4BtQ3ainwTg=
+
+Name: org/apache/commons/collections/buffer/BoundedBuffer$NotifyingItera
+ tor.class
+SHA-256-Digest: EIj7xKY2UItwq4dyiruiKKWvSyxurErZ2F+GgTL44MU=
+
+Name: org/apache/commons/collections/StaticBucketMap$Node.class
+SHA-256-Digest: G1BmEIKYF+Fa72ql5knunGQO4/U+ttD6RP8VSPX7McY=
+
+Name: org/apache/commons/collections/map/SingletonMap.class
+SHA-256-Digest: JUCjdtvt/8pHCQ05px+eDn+hX/fyVb4SAqmpQ4FCNpc=
+
+Name: org/apache/commons/collections/map/AbstractHashedMap$ValuesIterato
+ r.class
+SHA-256-Digest: W2ZuZYTuL0ifnoPIQ0NZjkJxd2FvL3RjKx8DHug1KsQ=
+
+Name: org/apache/commons/collections/list/PredicatedList$PredicatedListI
+ terator.class
+SHA-256-Digest: gohwZ2dDpGCxfgwAcnGufU58ZwyvRoq3HpKfiytPso0=
+
+Name: org/apache/commons/collections/set/CompositeSet$SetMutator.class
+SHA-256-Digest: UvH1LVbxpjmpWNPU+nqRbcvqFKk35s/iBxQ9TTWxtmo=
+
+Name: org/apache/commons/collections/map/AbstractHashedMap$EntrySetItera
+ tor.class
+SHA-256-Digest: HgZYkueiCgeGc93CM3UuPK7KhX6ZB0A/7KGt9eXEevQ=
+
+Name: org/apache/commons/collections/bidimap/TreeBidiMap$View.class
+SHA-256-Digest: NBMybcuR3MnDPUKrfczo63i6gzh3VV7kvemxxBDTSCs=
+
+Name: org/apache/commons/collections/functors/FalsePredicate.class
+SHA-256-Digest: 9mY2blFapwuK5fSyjfP8F9dSOiXb7c49kT9by94J7xU=
+
+Name: org/apache/commons/collections/SequencedHashMap$3.class
+SHA-256-Digest: T/G1B/BXecPFYvofUUWdhcquKgVL1huUQ0HcAgJJN3M=
+
+Name: org/apache/commons/collections/BeanMap$9.class
+SHA-256-Digest: BzXeMzshVcZS54xCpAVDIRSWK3ap6LzCVPQItpEwPDA=
+
+Name: org/apache/commons/collections/functors/SwitchTransformer.class
+SHA-256-Digest: 6OaxsVCY6IzgVPmFZnQgy6gwfprGbeH3RQEFtrw34og=
+
+Name: org/apache/commons/collections/DoubleOrderedMap$5.class
+SHA-256-Digest: HvKk19lsdpOvlHDsJidtjv+uiPIlmKy2b9KeHoE5RgA=
+
+Name: org/apache/commons/collections/functors/SwitchClosure.class
+SHA-256-Digest: +te/IkcCeczv0KqOzkBVpTtV0+Dr1gdA/wc1WF85tes=
+
+Name: org/apache/commons/collections/map/AbstractLinkedMap$EntrySetItera
+ tor.class
+SHA-256-Digest: 2INXed6iI3ry6TXJDQgP/WhhWZC+e1s/+bPW+CaLUGw=
+
+Name: org/apache/commons/collections/map/IdentityMap$IdentityEntry.class
+SHA-256-Digest: 0KpoS1cnquvDHveqQ0rQGkHQeEKZRoqVBBE4hiAZASg=
+
+Name: org/apache/commons/collections/list/CursorableLinkedList.class
+SHA-256-Digest: RwL0BChM/kX0X2uqgUFsMsQcHT1U+JYxpp70KPPtp4A=
+
+Name: org/apache/commons/collections/functors/OrPredicate.class
+SHA-256-Digest: iplkhCmdKgemMnUq6uo+m13QzE9iE4lZxSAlpDwLIlM=
+
+Name: org/apache/commons/collections/map/ListOrderedMap$ValuesView.class
+SHA-256-Digest: 1zeHa0e+GFTPPBlT3Ug/ZG5aD1tiWxqc4L9evI3X5EQ=
+
+Name: org/apache/commons/collections/TransformerUtils.class
+SHA-256-Digest: wrf0pvynUePN06nBcsWOHXK/61JGmc9wmhumgWLJHvc=
+
+Name: org/apache/commons/collections/DoubleOrderedMap$3.class
+SHA-256-Digest: AETAnY5gNZDFUH4+VZShgYXFvS74f7rR3CUywjLps5M=
+
+Name: org/apache/commons/collections/functors/IdentityPredicate.class
+SHA-256-Digest: xeKvyVty6OZnftNMKLSAGmPWDaKGghicHbu75ocIHf0=
+
+Name: org/apache/commons/collections/FastTreeMap$KeySet.class
+SHA-256-Digest: SGXIGGwz5lSTGbFX9c6sztD8BmD7MoMTlaTNJv9gVfM=
+
+Name: org/apache/commons/collections/iterators/EmptyListIterator.class
+SHA-256-Digest: YD3bmmVILTLu2UglR/R7V4uf4cAzD7ozVv7ZgWwuvK0=
+
+Name: org/apache/commons/collections/PredicateUtils.class
+SHA-256-Digest: UfmfWVgteVIlwmpiWQIiCxxq79YIIexJgHuSxKNZYqc=
+
+Name: org/apache/commons/collections/map/LRUMap.class
+SHA-256-Digest: HbJBnzb31sYabvCK/w7Z0wfEKhITjwU7bs5n9sPmS0Y=
+
+Name: org/apache/commons/collections/functors/AndPredicate.class
+SHA-256-Digest: Dm33nzhX76y3MsJyqAfqw9SVwflpPKk+tfKzgcjQ6cM=
+
+Name: org/apache/commons/collections/Factory.class
+SHA-256-Digest: VKKMK8mDuWL+Ovwp+6r1DTbXjWcqLtrp6mY+gFvL9BA=
+
+Name: org/apache/commons/collections/functors/UniquePredicate.class
+SHA-256-Digest: DsMXiBK3DUQq61itA8ew+toFU4VPMBzoTbPDi3WRYfI=
+
+Name: org/apache/commons/collections/ExtendedProperties$1.class
+SHA-256-Digest: 9n94M0WUKNf9LnicAiTkjdomKPze/AXZdGWBAt6UhJU=
+
+Name: org/apache/commons/collections/map/AbstractInputCheckedMapDecorato
+ r$MapEntry.class
+SHA-256-Digest: KCMDCoLpMb/As9xtHXz+9CzSR0BkH/0ZWIH/3Heuz84=
+
+Name: org/apache/commons/collections/map/AbstractReferenceMap$ReferenceV
+ aluesIterator.class
+SHA-256-Digest: MtNIT6KatPYgFTtwrEMG3WviEmHefldEVAaCPcJuCoA=
+
+Name: org/apache/commons/collections/functors/PrototypeFactory$Prototype
+ SerializationFactory.class
+SHA-256-Digest: /evo+1TNN4Fay8vi6LWU29KLGAuMInADvP2n+8eKDlQ=
+
+Name: org/apache/commons/collections/buffer/UnmodifiableBuffer.class
+SHA-256-Digest: EJL2UhtYyPdsc1lqseTft1D0ZJaDXq0/fjSprhy2mOQ=
+
+Name: org/apache/commons/collections/list/SetUniqueList$SetListListItera
+ tor.class
+SHA-256-Digest: fk5pTf1n4/4qrkT7UWuBQV+yrMg7icIzR+TXohI5A/E=
+
+Name: org/apache/commons/collections/functors/PrototypeFactory$1.class
+SHA-256-Digest: IE5kx3WRwc1+b50AHr/C1B8qmbefF/V24rTvPS+f9h4=
+
+Name: org/apache/commons/collections/BeanMap$7.class
+SHA-256-Digest: WJarNnWfG+KRJ4y3/IRABkvm/iCyk3TC3JQmr1r7nzk=
+
+Name: META-INF/LICENSE.txt
+SHA-256-Digest: MyjJKENGUfvz0V/q9cTAEGYQrfwhS1/ikbeqNSsR31g=
+
+Name: org/apache/commons/collections/map/StaticBucketMap$1.class
+SHA-256-Digest: kM8TOMEj23xGt5b0Ikkf0g/cSl8TfM5YyUY+HdOgpE4=
+
+Name: org/apache/commons/collections/OrderedBidiMap.class
+SHA-256-Digest: keRSApV3mtLmlr8H+VvJICXK1E1khe4V7PikHKi/CwE=
+
+Name: org/apache/commons/collections/list/TransformedList$TransformedLis
+ tIterator.class
+SHA-256-Digest: TQEJ32gFBb270bSGBGBGqlqdngeavBoxXTzjpsIv/U8=
+
+Name: org/apache/commons/collections/buffer/TypedBuffer.class
+SHA-256-Digest: UTdm92raweosMWYFXVSTcsyUVjUAZWasCJqWvMZLdOo=
+
+Name: org/apache/commons/collections/map/AbstractLinkedMap$LinkIterator.
+ class
+SHA-256-Digest: TQFIeHgVBjW8W2TnVer1O03NCBheuuoK4anCASce1NM=
+
+Name: org/apache/commons/collections/set/SynchronizedSortedSet.class
+SHA-256-Digest: b4Iitt3DjVVcoZ6OPTEqicsKWOn5x1wFbT5OhsTgKaU=
+
+Name: org/apache/commons/collections/map/ListOrderedMap$KeySetView$1.cla
+ ss
+SHA-256-Digest: +x5AEGF/QphXxY7JBAX/TMhSwCPcl3zOG70HUa1AfTs=
+
+Name: org/apache/commons/collections/map/CompositeMap$MapMutator.class
+SHA-256-Digest: HbLesnG8VNnrZx99NZfkqXZLFWNexJCFzW9Y3yTDkQc=
+
+Name: org/apache/commons/collections/BeanMap$MyMapEntry.class
+SHA-256-Digest: sx2TWjeo8atRAmt4KfK1dUa+mIXIp/b5mxOC8IaTO34=
+
+Name: org/apache/commons/collections/iterators/AbstractMapIteratorDecora
+ tor.class
+SHA-256-Digest: FqnWOIi2VKK5nYb+o8z+VBoyPdxNAx2hbxMyU8svXlk=
+
+Name: org/apache/commons/collections/TreeBag.class
+SHA-256-Digest: QnP1gpKfaBKpR7Onm3kQh/zJZWTRjKDI9D+1wp61nHc=
+
+Name: org/apache/commons/collections/map/StaticBucketMap$KeySet.class
+SHA-256-Digest: MlmT3s/QKRlmgqbDQrYR+2OdfZ0pme0Zntpus/+3Rc0=
+
+Name: org/apache/commons/collections/functors/EqualPredicate.class
+SHA-256-Digest: 48oNLNOIpqymJEKetlZDzhGpda+KgrXNvtkA3EcmOFw=
+
+Name: org/apache/commons/collections/map/FixedSizeMap.class
+SHA-256-Digest: ynXMtNVaxuURWxZW2/eUWrhYJQoaL7INNn64vdhybGk=
+
+Name: org/apache/commons/collections/bidimap/AbstractDualBidiMap$MapEntr
+ y.class
+SHA-256-Digest: 8NrnZhSa+vSU41IbqIXdelpqUJvBB5PwlrRaewbdpAI=
+
+Name: org/apache/commons/collections/map/AbstractInputCheckedMapDecorato
+ r.class
+SHA-256-Digest: lm1lT2iMSNAb5uSVy346J57yAZEJnVyHwKuYArd22Dg=
+
+Name: org/apache/commons/collections/FactoryUtils.class
+SHA-256-Digest: /DrY5j46d3ccIY+OpceHwJBYAwWsCpM9mKpKS9Y73m8=
+
+Name: org/apache/commons/collections/map/CaseInsensitiveMap.class
+SHA-256-Digest: k3xibv2Fb7ryOm4+LUJJx6PWeG9H+YJ5mAwPsLY/vWM=
+
+Name: org/apache/commons/collections/list/TreeList$AVLNode.class
+SHA-256-Digest: gFiiBRNheWhuBU9Zmn610Cr9BQdOyZBDZHlpDAJXTAU=
+
+Name: org/apache/commons/collections/set/TypedSet.class
+SHA-256-Digest: 4TfaS6pLkwZ476Kko6CSj2z5Dw394TKIejGp9k9fV0U=
+
+Name: org/apache/commons/collections/collection/AbstractSerializableColl
+ ectionDecorator.class
+SHA-256-Digest: r7d1Hx47FZAO7i2ulNzA7ApwIGKlTNB3D5wwSUjUUXc=
+
+Name: org/apache/commons/collections/map/ReferenceMap.class
+SHA-256-Digest: nrM+Y2eGrbHf2YnHvL5YkQvHOgLXHrAcQN6z4qHz+Is=
+
+Name: org/apache/commons/collections/ReferenceMap$KeyIterator.class
+SHA-256-Digest: TCDc+8IMT6eY9chcbssVQt+2QuGXAbu9M2n2+iwMRNE=
+
+Name: org/apache/commons/collections/set/TypedSortedSet.class
+SHA-256-Digest: XZXQoc5lENxJz/fiQxCAUk3EObunf7hUz+RWMyz1meQ=
+
+Name: org/apache/commons/collections/iterators/TransformIterator.class
+SHA-256-Digest: O+HdY0bIMd2AHGmiKydTpldMvYX6x+t+MHTWYptUfgM=
+
+Name: org/apache/commons/collections/BidiMap.class
+SHA-256-Digest: DVu4QaOoreSmo2C6YuwE46ND4z1do3ebeiaO72m+y0s=
+
+Name: org/apache/commons/collections/map/AbstractLinkedMap$LinkEntry.cla
+ ss
+SHA-256-Digest: 4XSEQU8HphXBkcfsxB9sXqKOo3MQRGhhPy5MAUuRvl0=
+
+Name: org/apache/commons/collections/BoundedFifoBuffer$1.class
+SHA-256-Digest: RaH2givuXZCYoHQJGnhtelgFXf1TXXuNF21kHaJj5r4=
+
+Name: org/apache/commons/collections/bag/UnmodifiableBag.class
+SHA-256-Digest: NnahxVsVxrk6n/cMcKa+enB4hiZizXCfRWF86fZmD0Y=
+
+Name: org/apache/commons/collections/MultiHashMap$1.class
+SHA-256-Digest: sSbbOBAiHDJzJcwcp2DmltY/SBLyOASXJZHArNECDZE=
+
+Name: org/apache/commons/collections/buffer/PredicatedBuffer.class
+SHA-256-Digest: PUcFWsWsLBDOXsYzuXjoAlC/1kiF0eI2Fc2fxcQSeI4=
+
+Name: org/apache/commons/collections/map/TransformedSortedMap.class
+SHA-256-Digest: hw0ZLRtwzu47QJhSlOD6x+VUMO/qADN6uJ/rt6LoyKQ=
+
+Name: org/apache/commons/collections/FastTreeMap$Values.class
+SHA-256-Digest: rjjU47ZZZSYw2kn/r3ewtEe3KHa8j5jL4dpUYX806qo=
+
+Name: org/apache/commons/collections/BeanMap$5.class
+SHA-256-Digest: 8Oo2/oDQx1RYKFBY8CRohiu4k3qoWX6AzPzixHbQIqU=
+
+Name: org/apache/commons/collections/functors/NullPredicate.class
+SHA-256-Digest: hshsaKDPuf8VTQ1IjrBXTJ1rYIKquF6PHPFgSZE4OmA=
+
+Name: org/apache/commons/collections/map/Flat3Map$Values.class
+SHA-256-Digest: ruJmtN9IJ0t2n7k/qf4N20HW7PAe3UjLKmRlHYfcxUU=
+
+Name: org/apache/commons/collections/Buffer.class
+SHA-256-Digest: pmexCUGDb2HjzL2ZMc2/vtDLnMdHYqaZv/6bXSAKG48=
+
+Name: org/apache/commons/collections/ReferenceMap$3.class
+SHA-256-Digest: utNJpkcm2E+uJ06WWqJ0SjFyVEiHnc8tpiChJCDv0+E=
+
+Name: OSGI-INF/l10n/bundle.properties
+SHA-256-Digest: bR/ty/CuJhNiYOB/ChfJ4y1Jsdx3ou5jDVyjOdxByX0=
+
+Name: org/apache/commons/collections/bag/TreeBag.class
+SHA-256-Digest: LldM8QBpsh6MaJxhJEdF4/WTK+4Rtf4JU2UMFRXjIuM=
+
+Name: org/apache/commons/collections/iterators/AbstractOrderedMapIterato
+ rDecorator.class
+SHA-256-Digest: oLWTgX8giZszMoQzJ+h39ao/njrv4nKBA2NMUw2ZlwU=
+
+Name: org/apache/commons/collections/functors/NotNullPredicate.class
+SHA-256-Digest: f0W2uQyQWDJxkzs/+AODNc4xn4B/xA/YzDivs+VOHqY=
+
+Name: org/apache/commons/collections/buffer/CircularFifoBuffer.class
+SHA-256-Digest: ueniyz6x1WJJl8AltElonJ7CMJoOTfBa2vccP89StoA=
+
+Name: org/apache/commons/collections/map/TypedSortedMap.class
+SHA-256-Digest: h9xb9CW2pc5qTAky936s6mQXW+EhGMoGERHukNa/D8c=
+
+Name: org/apache/commons/collections/collection/SynchronizedCollection.c
+ lass
+SHA-256-Digest: FlSz0pf7GtEtHqSWI5bJoAeKcUSGOxhLD8lCFApf7to=
+
+Name: org/apache/commons/collections/comparators/ComparableComparator.cl
+ ass
+SHA-256-Digest: iuPUeJ9wNCTRC6+jxl7msOg6XVlg2FIVYlRYwUgeddE=
+
+Name: org/apache/commons/collections/bidimap/AbstractBidiMapDecorator.cl
+ ass
+SHA-256-Digest: o8RlcLeZE3sfFuZThhkbJmOjg/X5Pw/kO+QytYXVUbA=
+
+Name: org/apache/commons/collections/collection/UnmodifiableCollection.c
+ lass
+SHA-256-Digest: iZO6xy22HZMaeMTJA1BjXqDeQcd6Dob4aApWHb+MfOE=
+
+Name: org/apache/commons/collections/IterableMap.class
+SHA-256-Digest: DX+WPZYJ2tVGIO39DBQq7Tgx94UTqoCiWddSdnPPF3o=
+
+Name: org/apache/commons/collections/BeanMap$4.class
+SHA-256-Digest: IsV0f+nyP/fNZ39roVycKLQncvKFgm50KdYC3GY0Rro=
+
+Name: org/apache/commons/collections/bag/PredicatedSortedBag.class
+SHA-256-Digest: 9F/IMCEL3bTu2AZd1rUKsprXHt4FhgpQq8R9mNlzEzI=
+
+Name: org/apache/commons/collections/functors/MapTransformer.class
+SHA-256-Digest: ewYbOh1lUeUwZvR3JStKJUHorVdv+KyOgVUZLebK8S4=
+
+Name: org/apache/commons/collections/map/AbstractHashedMap$KeySetIterato
+ r.class
+SHA-256-Digest: t3O5t+Qt8emHok0CrDqvk1Oyyz/SnG6jgi649cVA3LU=
+
+Name: org/apache/commons/collections/map/StaticBucketMap$Node.class
+SHA-256-Digest: AIPWte4xqp0WF+uug7noaC1fvIqIyE9jP15MHBfxT7Y=
+
+Name: org/apache/commons/collections/iterators/EmptyOrderedMapIterator.c
+ lass
+SHA-256-Digest: bQVdHW7vS8dylJg/E/pZkRwpSfvedAD/G7aMtV+WWGk=
+
+Name: org/apache/commons/collections/DoubleOrderedMap$6.class
+SHA-256-Digest: +6Xq+CntXtYHAVpBFVdfeSGaNamg2P7UKlG1DT25RpU=
+
+Name: org/apache/commons/collections/functors/InstantiateFactory.class
+SHA-256-Digest: rx3DKZmvCn9WC/DMvuZ4hDaQCdd+jMN/hwzwasiRElI=
+
+Name: org/apache/commons/collections/map/Flat3Map$ValuesIterator.class
+SHA-256-Digest: 5ABtDhZc+0aiPYtIcwuRKRGi1N0VPAhIYpnIzMNEn1M=
+
+Name: org/apache/commons/collections/functors/TruePredicate.class
+SHA-256-Digest: hDKqsNINnGXHrpuuwKUXmWdbugck+NLYbtjvOGbrEAs=
+
+Name: org/apache/commons/collections/collection/TransformedCollection.cl
+ ass
+SHA-256-Digest: yTdFYmB6VppseW2fGcU+7zoA/sU8/9FByIWGxxMp+ZQ=
+
+Name: org/apache/commons/collections/iterators/EmptyMapIterator.class
+SHA-256-Digest: TVOar1Vb+ry51tMEA7mw66qcpkIueWb4jRi8SSEX+Jo=
+
+Name: org/apache/commons/collections/map/AbstractReferenceMap$ReferenceV
+ alues.class
+SHA-256-Digest: dPvZnq/dAUwO4+DgrIlmauxaXPw5Rljpq6/Tg48M+NY=
+
+Name: org/apache/commons/collections/map/AbstractReferenceMap$WeakRef.cl
+ ass
+SHA-256-Digest: 3IxeOiU6ekR8uefputD0DDqnJ4KRGaHXaNnGO5Dx1NA=
+
+Name: org/apache/commons/collections/iterators/IteratorEnumeration.class
+SHA-256-Digest: Xo+jLfOPPGmvhRuICrJoPgllKZrJxyZ0BxzRRvKXTEo=
+
+Name: org/apache/commons/collections/set/PredicatedSet.class
+SHA-256-Digest: efExXg4H87r4ciDkROQPhjfS8iMv5oRJK8pEyaRFrsk=
+
+Name: org/apache/commons/collections/Closure.class
+SHA-256-Digest: 5St1tzs4XyW9fAKT5zWSUTzy7qt1KtKc0cboBQAq6GU=
+
+Name: org/apache/commons/collections/map/Flat3Map.class
+SHA-256-Digest: +KymYSmi2PDsZj1ur0W9FdFFr+Ey8B/YGAYvl/7Qsok=
+
+Name: org/apache/commons/collections/map/AbstractOrderedMapDecorator.cla
+ ss
+SHA-256-Digest: WC6n7eKgNKQusPtqPfVxSbTpST9mJJAcxctbqOTg4Nw=
+
+Name: org/apache/commons/collections/list/AbstractLinkedList$LinkedListI
+ terator.class
+SHA-256-Digest: dLjDwzkmu48NEbR0j/Xn8mDznnPb5txrgwKZPIPNXGk=
+
+Name: org/apache/commons/collections/functors/InvokerTransformer.class
+SHA-256-Digest: Oc8HDBvUB7KsBZ82xUItbEyOXaJolzcE5I+/QeYliH4=
+
+Name: org/apache/commons/collections/BufferOverflowException.class
+SHA-256-Digest: eVDnlMQ/rory6BY0LTlrRPl1a+TTELJRu8/mLYhQaac=
+
+Name: org/apache/commons/collections/map/UnmodifiableSortedMap.class
+SHA-256-Digest: bfpNL2+9pHN4zujj6lZoO4Sk1UHqTUcV//blxMCNJdE=
+
+Name: org/apache/commons/collections/iterators/IteratorChain.class
+SHA-256-Digest: FEzVWEutd2oHTOoA4X0wTvjFLDyUB6I5b4i057BJS+E=
+
+Name: org/apache/commons/collections/bidimap/AbstractDualBidiMap$KeySet.
+ class
+SHA-256-Digest: em7e33sHvQGIs1YwCaR/5ogOXDGB/XApdHN8gqrdbmg=
+
+Name: org/apache/commons/collections/ReferenceMap$2.class
+SHA-256-Digest: K1nu8691kBtgyQHHUANi34G9cGbWexAFCuXvIwO8uNc=
+
+Name: org/apache/commons/collections/BeanMap$3.class
+SHA-256-Digest: lmeqmiSxGEmS/Rj3OzCmviZVsUU54zQxDH3tho8/NAk=
+
+Name: org/apache/commons/collections/map/AbstractReferenceMap.class
+SHA-256-Digest: fP/ommjBLlmvZoAwfVBoVzvFBUJfaiuRhsVAj1v7qLA=
+
+Name: org/apache/commons/collections/iterators/EnumerationIterator.class
+SHA-256-Digest: OK+bBN+UFBLDo9LKIR5ohFcBCzzLXf4Le/JgCYxvkiA=
+
+Name: org/apache/commons/collections/StaticBucketMap$KeySet.class
+SHA-256-Digest: NdztTOMMzCmxSB4sT2Gv4n7uvPZq6tInKlGK6xLWdP0=
+
+Name: org/apache/commons/collections/list/AbstractLinkedList$LinkedSubLi
+ stIterator.class
+SHA-256-Digest: RwZ0MO58g/dOti9Ad0xwkZtGtmNhbrvokmeZArCOmeo=
+
+Name: org/apache/commons/collections/SetUtils.class
+SHA-256-Digest: FovJloRtQlwKJvd82A9sBlGz4YCvgvnbHuV7tJOLdS4=
+
+Name: org/apache/commons/collections/StaticBucketMap$KeyIterator.class
+SHA-256-Digest: QOIEnhPTYv6OkCU4BroYOjeew2svoSvMfATpDL0DUDc=
+
+Name: org/apache/commons/collections/ExtendedProperties.class
+SHA-256-Digest: Cn7wUK2bPjL/4UXatms5PxBNeTIKpHw4/7P4yfuKcPQ=
+
+Name: org/apache/commons/collections/DoubleOrderedMap.class
+SHA-256-Digest: yaaDTaFNy7cY1kb+nGKZ2hNtA+s7RRLi8rWlwVHJ6EE=
+
+Name: org/apache/commons/collections/CursorableLinkedList$Cursor.class
+SHA-256-Digest: cZAYDvO/M+5/O9I+IKWNn1QhJVU1299KF5nClZ6RvV8=
+
+Name: org/apache/commons/collections/FastArrayList.class
+SHA-256-Digest: omGlren99OlI21jRlefb2QxKQDljCiGk8bSR9EAWaQc=
+
+Name: org/apache/commons/collections/map/CompositeMap.class
+SHA-256-Digest: Szj4zQquHs361DLucjPqsUhlL72pCvue+zoXZiIDT8s=
+
+Name: org/apache/commons/collections/MultiMap.class
+SHA-256-Digest: fICN8O8MwrNBsV6W48PdiC9P8WEfsrtmzJTfGl66+VU=
+
+Name: org/apache/commons/collections/BoundedFifoBuffer.class
+SHA-256-Digest: R9U2r+KGgqFozpkw0RscaC9oQ9bXhBcVn8L6Fz0nMHY=
+
+Name: org/apache/commons/collections/FastHashMap$Values.class
+SHA-256-Digest: DJs4+ysiqY17ylhxsp39C+3r9SfKHS5HTgcw6qsjIL8=
+
+Name: org/apache/commons/collections/OrderedMapIterator.class
+SHA-256-Digest: ofS4U/stTY1KBToA2H/1DXxbQ22kCOTr7LTcuStDyk8=
+
+Name: org/apache/commons/collections/map/StaticBucketMap.class
+SHA-256-Digest: iUDt01OgvD0atw6EEpNeAXW9JhHkMwWcdMz0MQjKryo=
+
+Name: org/apache/commons/collections/map/LinkedMap.class
+SHA-256-Digest: /R7buCvf8WXwbIzM8yR8C/90APaZT1D0v4KkJgdWMqg=
+
+Name: org/apache/commons/collections/iterators/SingletonIterator.class
+SHA-256-Digest: GmZo4nX19J3kwSxo3WCMDVvZ2Xq1NPd9lHkxKT10i/U=
+
+Name: org/apache/commons/collections/functors/ChainedClosure.class
+SHA-256-Digest: jqUU+DYIen/IptTkqTZZnNa2db1t9XdfNfvHzBv0blU=
+
+Name: org/apache/commons/collections/bidimap/AbstractDualBidiMap$KeySetI
+ terator.class
+SHA-256-Digest: a4G4SJ+eAgRNkrkTXJiOBoS2cz+uyT+/KM/Yz9pErk8=
+
+Name: org/apache/commons/collections/map/AbstractSortedMapDecorator.clas
+ s
+SHA-256-Digest: Gd5V+lixZTG6OWZEYs74Br6zvYejpIx7jGVy2nzSVAg=
+
+Name: org/apache/commons/collections/FastHashMap$CollectionView.class
+SHA-256-Digest: innV9iLiD/ffKZ6wQlmpaDA69thPm1fTMxCeM5c8gfk=
+
+Name: org/apache/commons/collections/map/ListOrderedMap$ListOrderedMapIt
+ erator.class
+SHA-256-Digest: SbYM8LJlufF5K252ZI4ZVuTB7dqSsMgjp9ZUXxpZtc4=
+
+Name: META-INF/maven/org.eclipse.orbit.bundles/org.apache.commons.collec
+ tions/pom.properties
+SHA-256-Digest: keiTJ78fi+nr6l28BER4ZRDBawoVw0BLJMrthAalO2M=
+
+Name: org/apache/commons/collections/list/GrowthList.class
+SHA-256-Digest: KcLTGyj1+L22+PLZjR6g80754z3WBZ7xJnbfFsldoz8=
+
+Name: org/apache/commons/collections/map/AbstractHashedMap$EntrySet.clas
+ s
+SHA-256-Digest: Tf8e2U8DbbvomPG1Se+Qqj6FRHP1NdzCT1aDeZjaIJg=
+
+Name: org/apache/commons/collections/BeanMap$1.class
+SHA-256-Digest: FamaqJFZgZR4ImDrj808ZIWm0BTlaUuWnXc6E0nsaF0=
+
+Name: org/apache/commons/collections/bag/SynchronizedBag.class
+SHA-256-Digest: Njb7JSEscLSKql/0m3a/cMesWZ198jrXvWbNpXEgQtM=
+
+Name: org/apache/commons/collections/comparators/ReverseComparator.class
+SHA-256-Digest: 22Hd59tq/hhcq/fQp1ruVRkM2nGotR0iFCj7MyD42c0=
+
+Name: org/apache/commons/collections/map/MultiValueMap.class
+SHA-256-Digest: kynTFgWw1AqjCpTSO7RhP29sJzC53KMToP7xMw/33Xo=
+
+Name: org/apache/commons/collections/FastTreeMap$1.class
+SHA-256-Digest: eP15zuQOTLIWAzsY3YS4tcymGUTa4Bkvd76dIGtooGM=
+
+Name: org/apache/commons/collections/map/LazySortedMap.class
+SHA-256-Digest: ++MA0pGhYprJPtCt3scylkcBhxeX6Y1xI7oUhkQbtNw=
+
+Name: org/apache/commons/collections/DoubleOrderedMap$2$1.class
+SHA-256-Digest: UouZ6nonuAUnEWg2XYBDrPg7lro03J4t5a2hKEoBLew=
+
+Name: org/apache/commons/collections/bidimap/TreeBidiMap$ViewMapIterator
+ .class
+SHA-256-Digest: 5/A1gUAP+/RUPrWQF0JH+38gYSK8t3dy+Sry2ucAuH4=
+
+Name: org/apache/commons/collections/set/AbstractSortedSetDecorator.clas
+ s
+SHA-256-Digest: mSeKxYuOr2BQZAAht5IsAtYPI7s8hidfGd5QNgUDuTo=
+
+Name: org/apache/commons/collections/SortedBag.class
+SHA-256-Digest: F9HFsDG62XFM/D8hjv90oeuxuUmEfpH29I7GkPrEBgA=
+
+Name: org/apache/commons/collections/iterators/ArrayIterator.class
+SHA-256-Digest: oVrIANLbqUgqKQLbJ+LJ/7jm/n5L77WGytJTg0MQQf8=
+
+Name: org/apache/commons/collections/MapIterator.class
+SHA-256-Digest: auCrPN6uI6DRpeqxoMQWRKR/EaL/dJGISpyAqCu5ZUk=
+
+Name: org/apache/commons/collections/PriorityQueue.class
+SHA-256-Digest: 30nEy4P342powkcF+k4nQU/A7hOiRByQD94L/jfB5Us=
+
+Name: about.html
+SHA-256-Digest: PZhFS8y2bSg4bnXuNIDoluxwZaqgj/0ohFtVtEK3OaQ=
+
+Name: org/apache/commons/collections/map/ListOrderedMap$ListOrderedMapEn
+ try.class
+SHA-256-Digest: uZXOo7HYvA/kNFy+N0iLOTtxXpmr/YfrA9X8HgT7D/I=
+
+Name: org/apache/commons/collections/iterators/SingletonListIterator.cla
+ ss
+SHA-256-Digest: AFZrFy6tNDG+lwVGQsmKmGWlwoPvPZEDE+oZPcN1JpE=
+
+Name: org/apache/commons/collections/CursorableLinkedList$Listable.class
+SHA-256-Digest: fCMRXPU+nZMtPiEvyaQA7xpGnxSft8sVrJk7UCr1GXM=
+
+Name: org/apache/commons/collections/keyvalue/TiedMapEntry.class
+SHA-256-Digest: An++uVxpDAEFZd6E7QjJXTzhKw8m/N+o0DuNmWeZkRI=
+
+Name: org/apache/commons/collections/ReferenceMap$ValueIterator.class
+SHA-256-Digest: Ga8TAL6wRNx6+H9ACgyPPAKvyTa/mpYHM/3NlOeBptg=
+
+Name: org/apache/commons/collections/iterators/FilterListIterator.class
+SHA-256-Digest: +Vk3RGY7PugOgFlN7ztkX+KhmRTakb/SN2PRS4Q8Jpo=
+
+Name: org/apache/commons/collections/map/ListOrderedMap$ListOrderedItera
+ tor.class
+SHA-256-Digest: RAh2ymACD7l9DEL5zpyj1d0av241aTjdlWQ8bhfKPgw=
+
+Name: org/apache/commons/collections/map/ListOrderedMap$EntrySetView.cla
+ ss
+SHA-256-Digest: gSPQBb6x5LaeGDj1nlR+r4wWh0jecUY0ZSv5DGMhrQ8=
+
+Name: org/apache/commons/collections/BeanMap.class
+SHA-256-Digest: rjOSXKV36bIiH1Ysv+B9q4HHoJqqACNrkylb8O6Ubcs=
+
+Name: org/apache/commons/collections/iterators/EmptyOrderedIterator.clas
+ s
+SHA-256-Digest: v3kA4COrqzVbvTLomD0iY6IShCiG+zpxhKv+hug0n6A=
+
+Name: org/apache/commons/collections/BufferUnderflowException.class
+SHA-256-Digest: J/Wrmo7upSUhBZmGXU303DqC5OUOILEr+BtdhrIw4Kk=
+

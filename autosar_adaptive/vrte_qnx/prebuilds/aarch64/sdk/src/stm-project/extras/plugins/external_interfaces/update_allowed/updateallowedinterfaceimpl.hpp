@@ -79,7 +79,7 @@ private:
     // We define a memory resource to be used for the allocator. Roughly, this is the memory location
     // where the data will be stored. 
     ara::core::pmr::safe_memory_resource promiseResource_{
-        ara::core::pmr::get_storage_requirement_of_promise<ara::sm::UpdateAllowedType, 80>()};
+        ara::core::pmr::get_storage_requirement_of_promise<ara::sm::UpdateAllowedType, 2>()};
 
     // We define an allocator used later to allocate the promise. 
     ara::core::pmr::polymorphic_allocator<ara::sm::UpdateAllowedType> promiseAllocator_{&promiseResource_};

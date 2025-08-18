@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -132,10 +132,8 @@ public:
      * @return kOk.
      * @remark T must be nothrow copy constructible
      */
-    // clang-format off
-    /* RULECHECKER_comment(3, 1, check_member_function_missing_static, "function cannot be static.", false); */
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(2, 1, check_member_function_missing_static, "function cannot be static.", false);
+    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     inline ReturnCode try_push(const T& v) noexcept
     {
         static_assert(std::is_nothrow_copy_constructible<T>::value, "T must be nothrow copy constructible");
@@ -146,7 +144,7 @@ public:
      * @brief Move-push into the queue.
      * @return kOk.
      */
-    /* RULECHECKER_comment(1, 2, check_member_function_missing_static, "function cannot be static", false); */
+    // RULECHECKER_comment(1, 2, check_member_function_missing_static, "function cannot be static", false);
     template<typename P, typename = typename std::enable_if<std::is_nothrow_constructible<T, P&&>::value>::type>
     inline ReturnCode try_push(P&& v) noexcept
     {
@@ -195,7 +193,7 @@ private:
     }
 
     /** @brief The slots for the payloads. */
-    /* RULECHECKER_comment(1, 1, check_union_object, "SCA warning triggered by std::aligned_storage in internal::Slot.", true) */
+    // RULECHECKER_comment(1, 1, check_union_object, "SCA warning triggered by std::aligned_storage in internal::Slot.", true)
     internal::Slot<T, CacheAligned> slots_[N]{};
     /**
      * @brief Head and tail.

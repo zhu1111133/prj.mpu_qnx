@@ -31,15 +31,15 @@ namespace tsync {
 struct TimeMasterMeasurementType final {
     /// @brief egress timestamp of Sync frame in Global Time
     /// @traceid{SWS_TS_14140}
-    ara::tsync::Timestamp preciseOriginTimestamp;
+    ara::tsync::Timestamp preciseOriginTimestamp{};
 
     /// @brief egress timestamp of Sync frame
     /// @traceid{SWS_TS_14141}
-    std::uint64_t syncEgressTimestamp;
+    std::uint64_t syncEgressTimestamp{};
 
     /// @brief sequence Id of sent Ethernet frame
     /// @traceid{SWS_TS_14142}
-    std::uint16_t sequenceId;
+    std::uint16_t sequenceId{};
 };
 
 /// @brief Structure with detailed data for validation of the Time Slave
@@ -47,31 +47,31 @@ struct TimeMasterMeasurementType final {
 struct TimeSlaveMeasurementType final {
     /// @brief preciseOriginTimestamp taken from the received Follow_Up frame
     /// @traceid{SWS_TS_14150}
-    ara::tsync::Timestamp preciseOriginTimestamp;
+    ara::tsync::Timestamp preciseOriginTimestamp{};
 
     /// @brief SyncLocal Time Tuple (Global Time part)
     /// @traceid{SWS_TS_14151}
-    ara::tsync::Timestamp referenceGlobalTimestamp;
+    ara::tsync::Timestamp referenceGlobalTimestamp{};
 
     /// @brief ingress timestamp of Sync frame converted to Virtual Local Time
     /// @traceid{SWS_TS_14152}
-    std::uint64_t syncIngressTimestamp;
+    std::uint64_t syncIngressTimestamp{};
 
     /// @brief correctionField taken from the received Follow_Up frame
     /// @traceid{SWS_TS_14153}
-    std::int64_t correctionField;
+    std::int64_t correctionField{};
 
     /// @brief SyncLocal Time Tuple (Virtual Local Time part)
     /// @traceid{SWS_TS_14154}
-    std::uint64_t referenceLocalTimestamp;
+    std::uint64_t referenceLocalTimestamp{};
 
     /// @brief currently valid pDelay value
     /// @traceid{SWS_TS_14155}
-    std::uint32_t pDelay;
+    std::uint32_t pDelay{};
 
     /// @brief sequence Id of received Sync frame
     /// @traceid{SWS_TS_14156}
-    std::uint16_t sequenceId;
+    std::uint16_t sequenceId{};
 };
 
 /// @brief Structure with detailed timing data for the pDelay Initiator
@@ -79,35 +79,35 @@ struct TimeSlaveMeasurementType final {
 struct PdelayInitiatorMeasurementType final {
     /// @brief egress timestamp of Pdelay_Req in Virtual Local Time
     /// @traceid{SWS_TS_14160}
-    std::uint64_t requestOriginTimestamp;
+    std::uint64_t requestOriginTimestamp{};
 
     /// @brief ingress timestamp of Pdelay_Resp in Virtual Local Time
     /// @traceid{SWS_TS_14161}
-    std::uint64_t responseReceiptTimestamp;
+    std::uint64_t responseReceiptTimestamp{};
 
     /// @brief ingress timestamp of Pdelay_Req in Global Time taken from the received Pdelay_Resp
     /// @traceid{SWS_TS_14162}
-    ara::tsync::Timestamp requestReceiptTimestamp;
+    ara::tsync::Timestamp requestReceiptTimestamp{};
 
     /// @brief egress timestamp of Pdelay_Resp in Global Time taken from the received Pdelay_Resp_Follow_Up
     /// @traceid{SWS_TS_14163}
-    ara::tsync::Timestamp responseOriginTimestamp;
+    ara::tsync::Timestamp responseOriginTimestamp{};
 
     /// @brief value of the Virtual Local Time of the reference Global Time Tuple
     /// @traceid{SWS_TS_14164}
-    std::uint64_t referenceLocalTimestamp;
+    std::uint64_t referenceLocalTimestamp{};
 
     /// @brief value of the local instance of the Global Time of the reference Global Time Tuple
     /// @traceid{SWS_TS_14165}
-    ara::tsync::Timestamp referenceGlobalTimestamp;
+    ara::tsync::Timestamp referenceGlobalTimestamp{};
 
     /// @brief currently valid pDelay value
     /// @traceid{SWS_TS_14166}
-    std::uint32_t pDelay;
+    std::uint32_t pDelay{};
 
     /// @brief sequence Id of sent Pdelay_Req frame
     /// @traceid{SWS_TS_14167}
-    std::uint16_t sequenceId;
+    std::uint16_t sequenceId{};
 };
 
 /// @brief Structure with detailed timing data for the pDelay Responder
@@ -115,25 +115,25 @@ struct PdelayInitiatorMeasurementType final {
 struct PdelayResponderMeasurementType final {
     /// @brief ingress timestamp of Pdelay_Req converted to Virtual Local Time
     /// @traceid{SWS_TS_14170}
-    std::uint64_t requestReceiptTimestamp;
+    std::uint64_t requestReceiptTimestamp{};
 
     /// @brief egress timestamp of Pdelay_Resp converted to Virtual Local Time
     /// @traceid{SWS_TS_14171}
-    std::uint64_t responseOriginTimestamp;
+    std::uint64_t responseOriginTimestamp{};
 
     /// @brief value of the Virtual Local Time of the reference Global Time Tuple used to convert
     /// requestReceiptTimestamp and responseOriginTimestamp into Global Time
     /// @traceid{SWS_TS_14172}
-    std::uint64_t referenceLocalTimestamp;
+    std::uint64_t referenceLocalTimestamp{};
 
     /// @brief value of the local instance of the Global Time of the reference Global Time Tuple used to convert
     /// requestReceiptTimestamp and responseOriginTimestamp into Global Time
     /// @traceid{SWS_TS_14173}
-    ara::tsync::Timestamp referenceGlobalTimestamp;
+    ara::tsync::Timestamp referenceGlobalTimestamp{};
 
     /// @brief sequence Id of received Pdelay_Req frame
     /// @traceid{SWS_TS_14174}
-    std::uint16_t sequenceId;
+    std::uint16_t sequenceId{};
 };
 
 }  // namespace tsync

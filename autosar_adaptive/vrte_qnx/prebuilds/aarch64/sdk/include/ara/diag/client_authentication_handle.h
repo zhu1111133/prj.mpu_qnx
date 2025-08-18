@@ -70,7 +70,7 @@ public:
     * @traceid{SWS_DM_01147}@tracestatus{draft}
     * @uptrace{RS_Diag_04251}
     */
-   ~ClientAuthenticationHandle() noexcept = default;
+   ~ClientAuthenticationHandle() noexcept;
 
    /**
     * @brief Move constructor of ClientAuthenticationHandle
@@ -80,7 +80,7 @@ public:
     * @traceid{SWS_DM_01148}@tracestatus{draft}
     * @uptrace{RS_Diag_04251}
     */
-   ClientAuthenticationHandle( ClientAuthenticationHandle&& ) noexcept = default;
+   ClientAuthenticationHandle( ClientAuthenticationHandle&& ) noexcept;
 
    /**
     * @brief Move assignment operator of ClientAuthenticationHandle

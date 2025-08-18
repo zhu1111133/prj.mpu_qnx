@@ -1,12 +1,13 @@
-//=============================================================================
+//==================================================================================================
 // C O P Y R I G H T
-//-----------------------------------------------------------------------------
-// Copyright (c) 2020-2024 by Robert Bosch GmbH. All rights reserved.
+// -------------------------------------------------------------------------------------------------
+// Copyright (c) 2021-2024 by Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
-// This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
-// distribution is an offensive act against international law and may be
-// prosecuted under federal law. Its content is company confidential.
-//=============================================================================
+// The reproduction, distribution and utilization of this file as well as the communication of its
+// contents to others without express authorization is prohibited. Offenders will be held liable for
+// the payment of damages. All rights reserved in the event of the grant of a patent, utility model
+// or design.
+//==================================================================================================
 //
 /// @file      ProxyMethod.hpp
 /// @brief     Interface class for proxy method
@@ -49,7 +50,6 @@ class ProxyMethodFireForget
 {
     // Make the ProxyFactory & Proxy a friend class
 
-    // clang-format off
     //
     // extended rational for the check_friend_declaration rulechecker comments:
     // - there is the Bridge pattern implemented in order to decouple the functionalities from the base ones
@@ -59,16 +59,11 @@ class ProxyMethodFireForget
     // - proxy, as an object's type, is used as different instances in the proxy factory class, and in order
     //   for the current class to properly operate with the proxies, also the protected methods of the proxy
     //   need to be available in this case.
-    // clang-format on
-     
+
     template<NetworkBindingEnum Binding>
-    // clang-format off
-    // RULECHECKER_comment(2, 1, check_friend_declaration, "friend declaration is needed in order to access the protected methods of ProxyFactory.", true)
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_friend_declaration, "friend declaration is needed in order to access the protected methods of ProxyFactory.", true)
     friend class ::com::service_deployment::ProxyFactory;
-    // clang-format off
-    // RULECHECKER_comment(2, 1, check_friend_declaration, "friend declaration is needed in order to access the protected methods of Proxy.", true)
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_friend_declaration, "friend declaration is needed in order to access the protected methods of Proxy.", true)
     friend class ::com::service_deployment::Proxy;
 
 public:
@@ -98,7 +93,6 @@ class ProxyMethod
     // Make the ProxyFactory & Proxy a friend class
     template<NetworkBindingEnum Binding>
 
-    // clang-format off
     //
     // extended rational for the check_friend_declaration rulechecker comments:
     // - there is the Bridge pattern implemented in order to decouple the functionalities from the base ones
@@ -108,15 +102,10 @@ class ProxyMethod
     // - proxy, as an object's type, is used as different instances in the proxy factory class, and in order
     //   for the current class to properly operate with the proxies, also the protected methods of the proxy
     //   need to be available in this case.
-    // clang-format on
 
-    // clang-format off
-    // RULECHECKER_comment(2, 1, check_friend_declaration, "friend declaration is needed in order to access the protected methods of ProxyFactory.", true)
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_friend_declaration, "friend declaration is needed in order to access the protected methods of ProxyFactory.", true)
     friend class ::com::service_deployment::ProxyFactory;
-    // clang-format off
-    // RULECHECKER_comment(2, 1, check_friend_declaration, "friend declaration is needed in order to access the protected methods of Proxy.", true)
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_friend_declaration, "friend declaration is needed in order to access the protected methods of Proxy.", true)
     friend class ::com::service_deployment::Proxy;
 
 public:

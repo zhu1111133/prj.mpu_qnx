@@ -1,7 +1,7 @@
 //==============================================================================================
 // C O P Y R I G H T
 //----------------------------------------------------------------------------------------------
-// (c) 2021-2024 Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION. All rights reserved.
+// (c) [2021-2025] Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as well as the communication of
 // its contents to others without express authorization is prohibited. Offenders will be held
@@ -44,21 +44,6 @@ template <typename T, std::size_t Extent>
 class Span;
 
 namespace internal {
-
-// Re-implementation of std::remove_cvref from C++20.
-template <typename T>
-struct remove_cvref {
-    using type = std::remove_cv_t<std::remove_reference_t<T>>;
-};
-
-// Re-implementation of std::remove_cvref_t from C++20.
-template <typename T>
-using remove_cvref_t = typename remove_cvref<T>::type;
-
-// Re-implementation of std::void_t from C++20.
-// We assume that the compiler implements CWG defect 1558.
-template <typename...>
-using void_t = void;
 
 template <typename T>
 struct is_ara_core_span_checker : public std::false_type {};
@@ -203,7 +188,7 @@ class Span {
 
     /// @brief Default constructor
     ///
-    /// This constructor shall not participate in overload resolution unless Extent <= 0 is true.
+    /// This constructor shall participate in overload resolution if Extent == 0 or dynamic_extent.
     ///
     /// @traceid{SWS_CORE_01941}
     template <typename U = void, typename = typename std::enable_if<Extent == dynamic_extent || Extent == 0U, U>::type>
@@ -225,9 +210,9 @@ class Span {
         }
     }
 
-    /// @brief Construct a new Span from the open range between [firstElem, lastElem].
+    /// @brief Construct a new Span from the open range between [firstElem, lastElem]
     ///
-    /// [first, last] shall be a valid range.
+    /// [first, last) shall be a valid range.
     /// If @a Extent is not equal to @a dynamic_extent, then ( @a lastElem - @a firstElem ) shall be equal to @a Extent.
     ///
     /// @param firstElem  pointer to the first element
@@ -244,7 +229,7 @@ class Span {
     ///
     /// This constructor shall not participate in overload resolution unless:
     ///     - Extent == dynamic_extent || N == Extent is true, and
-    ///     - std::remove_pointer<decltype(ara::core::data(arr))>::type(*)[] is convertible to T(*)[].
+    ///     - std::remove_pointer<decltype(ara::core::data(arr))>::type(*)[] is convertible to T(*)[]
     ///
     /// @tparam N   the size of the raw array
     /// @param arr  the raw array
@@ -262,7 +247,7 @@ class Span {
     ///
     /// This constructor shall not participate in overload resolution unless:
     ///     - Extent == dynamic_extent || N == Extent is true, and
-    ///     - std::remove_pointer<decltype(ara::core::data(arr))>::type(*)[] is convertible to T(*)[].
+    ///     - std::remove_pointer<decltype(ara::core::data(arr))>::type(*)[] is convertible to T(*)[]
     ///
     /// @tparam N   the size of the Array
     /// @param arr  the array
@@ -282,7 +267,7 @@ class Span {
     ///
     /// This constructor shall not participate in overload resolution unless:
     ///     - Extent == dynamic_extent || N == Extent is true, and
-    ///     - std::remove_pointer<decltype(ara::core::data(arr))>::type(*)[] is convertible to T(*)[].
+    ///     - std::remove_pointer<decltype(ara::core::data(arr))>::type(*)[] is convertible to T(*)[]
     ///
     /// @tparam N   the size of the Array
     /// @param arr  the array
@@ -302,7 +287,7 @@ class Span {
     ///
     /// This constructor shall not participate in overload resolution unless:
     ///     - Extent == dynamic_extent || N == Extent is true, and
-    ///     - std::remove_pointer_t<decltype(std::data(arr))>(*)[] is convertible to T(*)[].
+    ///     - std::remove_pointer_t<decltype(std::data(arr))>(*)[] is convertible to T(*)[]
     ///
     /// @tparam N   the size of the std::array
     /// @param arr  the std::array
@@ -321,7 +306,7 @@ class Span {
     ///
     /// This constructor shall not participate in overload resolution unless:
     ///     - Extent == dynamic_extent || N == Extent is true, and
-    ///     - std::remove_pointer_t<decltype(std::data(arr))>(*)[] is convertible to T(*)[].
+    ///     - std::remove_pointer_t<decltype(std::data(arr))>(*)[] is convertible to T(*)[]
     ///
     /// @tparam N   the size of the std::array
     /// @param arr  the std::array
@@ -336,17 +321,15 @@ class Span {
     constexpr Span(const std::array<U, N>& arr) noexcept : Span(arr.data(), N) {
     }
 
-    /// @brief Construct a new Span from the given container.
+    /// @brief Construct a new Span from the given Container.
     ///
-    /// [ara::core::data(cont), ara::core::data(cont) + ara::core::size(cont)] shall be a valid range.
+    /// [ara::core::data(cont), ara::core::data(cont) + ara::core::size(cont)) shall be a valid range.
     /// If @a Extent is not equal to @a dynamic_extent, then ara::core::size(cont) shall be equal to @a Extent.
     ///
-    /// These constructors shall not participate in overload resolution unless:
-    ///     - Container is not a specialization of Span,
-    ///     - Container is not a specialization of Array,
-    ///     - std::is_array<Container>::value is false,
+    /// This constructor shall participate in overload resolution only if:
+    ///     - Container is not a specialization of Span, Array or std::array
     ///     - ara::core::data(cont) and ara::core::size(cont) are both well-formed, and
-    ///     - std::remove_pointer<decltype(ara::core::data(cont))>::type(*)[] is convertible to T(*)[].
+    ///     - std::remove_pointer<decltype(ara::core::data(cont))>::type(*)[] is convertible to T(*)[]
     ///
     /// @tparam Container  the type of container
     /// @param cont  the container
@@ -360,17 +343,15 @@ class Span {
         : Span(core::data(cont), core::size(cont)) {
     }
 
-    /// @brief Construct a new Span from the given const container.
+    /// @brief Construct a new Span from the given const Container.
     ///
-    /// [ara::core::data(cont), ara::core::data(cont) + ara::core::size(cont)] shall be a valid range.
+    /// [ara::core::data(cont), ara::core::data(cont) + ara::core::size(cont)) shall be a valid range.
     /// If @a Extent is not equal to @a dynamic_extent, then ara::core::size(cont) shall be equal to @a Extent.
     ///
-    /// These constructors shall not participate in overload resolution unless:
-    ///     - Container is not a specialization of Span,
-    ///     - Container is not a specialization of Array,
-    ///     - std::is_array<Container>::value is false,
+    /// This constructor shall participate in overload resolution only if:
+    ///     - Container is not a specialization of Span, Array or std::array
     ///     - ara::core::data(cont) and ara::core::size(cont) are both well-formed, and
-    ///     - std::remove_pointer<decltype(ara::core::data(cont))>::type(*)[] is convertible to T(*)[].
+    ///     - std::remove_pointer<decltype(ara::core::data(cont))>::type(*)[] is convertible to T(*)[]
     ///
     /// @tparam Container  the type of container
     /// @param cont  the container
@@ -393,8 +374,8 @@ class Span {
 
     /// @brief Converting constructor
     ///
-    /// This constructor allows assignment of a cv-Span<> from a normal Span<>,
-    /// and also of a dynamic_extent-Span<> from a static extent-one.
+    /// This constructor allows construction of a cv-qualified Span<> from a normal Span<>,
+    /// and also of a dynamic_extent-Span<> from a static-extent one.
     ///
     /// @tparam U  the type of elements within the other Span
     /// @tparam N  the Extent of the other Span
@@ -412,18 +393,18 @@ class Span {
     /// @traceid{SWS_CORE_01951}
     ~Span() noexcept = default;
 
-    // Not "constexpr" because that would make it also "const" on C++11 compilers.
     /// @brief Copy assignment operator
     /// @param other  the other instance
     /// @returns *this
+    /// @attention Not constexpr-qualified since that would make it also "const" on C++11 compilers.
     ///
     /// @traceid{SWS_CORE_01952}
     Span& operator=(Span const& /*other*/) noexcept = default;
 
     // 21.7.3.3, subviews
 
-    /// @brief Return a subspan containing only the first elements of this Span.
-    /// @tparam Count  the number of elements to take over
+    /// @brief Return a subspan containing only the first "Count" elements of this Span.
+    /// @tparam Count  the number of elements to consider
     /// @returns the subspan
     ///
     /// @traceid{SWS_CORE_01961}
@@ -438,8 +419,8 @@ class Span {
         return {mData, Count};
     }
 
-    /// @brief Return a subspan containing only the first elements of this Span.
-    /// @param count  the number of elements to take over
+    /// @brief Return a subspan containing only the first "count" elements of this Span.
+    /// @param count  the number of elements to consider
     /// @returns the subspan
     ///
     /// @traceid{SWS_CORE_01962}
@@ -450,15 +431,15 @@ class Span {
         return {mData, count};
     }
 
-    /// @brief Return a subspan containing only the last elements of this Span.
-    /// @tparam Count  the number of elements to take over
+    /// @brief Return a subspan containing only the last "Count" elements of this Span.
+    /// @tparam Count  the number of elements to consider
     /// @returns the subspan
     ///
     /// @traceid{SWS_CORE_01963}
     template <std::size_t Count>
     constexpr Span<element_type, Count> last() const {
         static_assert(0u <= Count, "subview size cannot be negative");
-        static_assert(Count <= Extent, "Span::first out of bounds");
+        static_assert(Count <= Extent, "Span::last out of bounds");
         if (Count > size()) {
             Abort("[core-types][Span<T>][FATAL] last() - Count is out of range");
         }
@@ -466,8 +447,8 @@ class Span {
         return {mData + (size() - Count), Count};
     }
 
-    /// @brief Return a subspan containing only the last elements of this Span.
-    /// @param count  the number of elements to take over
+    /// @brief Return a subspan containing only the last "count" elements of this Span.
+    /// @param count  the number of elements to consider
     /// @returns the subspan
     ///
     /// @traceid{SWS_CORE_01964}
@@ -478,13 +459,15 @@ class Span {
         return {mData + (size() - count), count};
     }
 
-    /// @brief Return a subspan of this Span.
+    /// @brief Return a subspan of this Span, starting from Offset and considering Count places.
     ///
-    /// The @a Extent of the returned Span type is:
-    /// [Count != dynamic_extent ? Count : (Extent != dynamic_extent ? Extent - Offset : dynamic_extent)]
+    /// The @a Extent of the returned Span is:
+    ///     - Count, if Count != dynamic_extent
+    ///     - (Extent - Offset), if Count == dynamic_extent and Extent != dynamic_extent
+    ///     - dynamic_extent, Count == dynamic_extent and Extent == dynamic_extent
     ///
     /// @tparam Offset  offset into this Span from which to start
-    /// @tparam Count  the number of elements to take over
+    /// @tparam Count  the number of elements to consider
     /// @returns the subspan
     ///
     /// @traceid{SWS_CORE_01965}
@@ -507,7 +490,8 @@ class Span {
         return Span<element_type, E>(mData + Offset, Count != dynamic_extent ? Count : size() - Offset);
     }
 
-    /// @brief Return a subspan of this Span.
+    /// @brief Return a subspan of this Span, starting from offset and considering count places.
+    ///
     /// @param offset  offset into this Span from which to start
     /// @param count  the number of elements to take over
     /// @returns the subspan
@@ -554,7 +538,7 @@ class Span {
 
     /// @brief Return a reference to the n-th element of this Span.
     /// @param idx  the index into this Span
-    /// @returns the reference
+    /// @returns reference to the Span element at position idx
     ///
     /// @traceid{SWS_CORE_01970}
     constexpr reference operator[](size_type idx) const {
@@ -563,9 +547,9 @@ class Span {
 
     /// @brief Return a reference to the first element of this Span.
     ///
-    /// If empty() is true, then terminate.
+    /// If the Span is empty, then ara::core::Abort is invoked instead of undefined behavior.
     ///
-    /// @returns the reference
+    /// @returns reference to the first element
     ///
     /// @traceid{SWS_CORE_01959}
     constexpr reference front() const {
@@ -577,9 +561,9 @@ class Span {
 
     /// @brief Return a reference to the last element of this Span.
     ///
-    /// If empty() is true, then terminate.
+    /// If the Span is empty, then ara::core::Abort is invoked instead of undefined behavior.
     ///
-    /// @returns the reference
+    /// @returns reference to the last element
     ///
     /// @traceid{SWS_CORE_01960}
     constexpr reference back() const {
@@ -622,7 +606,7 @@ class Span {
     ///
     /// @traceid{SWS_CORE_01974}
     constexpr const_iterator cbegin() const noexcept {
-        return &mData[0];
+        return &mData[0U];
     }
 
     /// @brief Return a const_iterator pointing past the last element of this Span.

@@ -2,7 +2,7 @@
 /**
  * \\file     ${name?lower_case}.cpp
  *
- * \\copyright 2021-2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+ * \\copyright 2021-2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
  *
  * \\authors  This file was generated with VRTE typed interface API Generator.
  *
@@ -68,13 +68,9 @@ ${name}::${name}(const ara::core::InstanceSpecifier& instanceSpecifier,ara::diag
     <@ProcessInArg didFn.arguments/>
 </#if>
 <#if FnName == "Read">
-// RULECHECKER_comment(3, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
-// RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
 // RULECHECKER_comment(1, 1, check_parameter_name_match, "see PWI #27098", false);
 <@TYPE_araCoreFuture/><${ReturnType}> ${name}::${FnName}( <@TYPE_stdUint16_t/>, <@TYPE_araDiagMetaInfo/> metaInfo, <@TYPE_araDiagCancellationHandler/> cancellationHandler )
 <#else>
-// RULECHECKER_comment(4, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
-// RULECHECKER_comment(3, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
 // RULECHECKER_comment(2, 1, check_max_parameters, "defined by AUTOSAR, analyzed with PWI #35605", true);
 // RULECHECKER_comment(1, 1, check_parameter_name_match, "see PWI #27098", false);
 <@TYPE_araCoreFuture/><${ReturnType}> ${name}::${FnName}( <@TYPE_stdUint16_t/>, <@TYPE_araCoreSpan/><const <@TYPE_stdUint8_t/>><#if hasInArg == "YES"> requestData</#if>, <@TYPE_araDiagMetaInfo/> metaInfo, <@TYPE_araDiagCancellationHandler/> cancellationHandler )
@@ -114,7 +110,6 @@ ${name}::${name}(const ara::core::InstanceSpecifier& instanceSpecifier,ara::diag
 
 </#macro>
 <#macro ProcessOnDataIdentifierOperationOutputFutureReady FnName didFn ReturnType FutureType>
-// RULECHECKER_comment(1, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
 <@TYPE_araCoreResult/><${ReturnType}> ${name}::onDataIdentifier${FnName}OperationOutputFutureReady(<@FutureParameter FnName FutureType/>)
 {
    <#if FnName == "Read">

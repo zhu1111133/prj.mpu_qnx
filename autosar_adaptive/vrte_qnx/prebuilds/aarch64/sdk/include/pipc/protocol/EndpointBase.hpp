@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -126,63 +126,63 @@ public:
     }
 
     /** @brief Shortcut to get the network layer. */
-    /* RULECHECKER_comment(1, 1, check_member_function_missing_static, "using class members in this function", false); */
+    // RULECHECKER_comment(1, 1, check_member_function_missing_static, "using class members in this function", false);
     constexpr TNetworkLayer& getNetworkLayer()
     {
         return getLayer<static_cast<size_t>(protocol::LayerType::kNetwork)>();
     }
 
     /** @brief Shortcut to get the network layer. */
-    /* RULECHECKER_comment(1, 1, check_member_function_missing_static, "using class members in this function", false); */
+    // RULECHECKER_comment(1, 1, check_member_function_missing_static, "using class members in this function", false);
     constexpr const TNetworkLayer& getNetworkLayer() const
     {
         return getLayer<static_cast<size_t>(protocol::LayerType::kNetwork)>();
     }
 
     /** @brief Shortcut to get the transport layer. */
-    /* RULECHECKER_comment(1, 1, check_member_function_missing_static, "using class members in this function", false); */
+    // RULECHECKER_comment(1, 1, check_member_function_missing_static, "using class members in this function", false);
     constexpr TTransportLayer& getTransportLayer()
     {
         return getLayer<static_cast<size_t>(protocol::LayerType::kTransport)>();
     }
 
     /** @brief Shortcut to get the transport layer. */
-    /* RULECHECKER_comment(1, 1, check_member_function_missing_static, "using class members in this function", false); */
+    // RULECHECKER_comment(1, 1, check_member_function_missing_static, "using class members in this function", false);
     constexpr const TTransportLayer& getTransportLayer() const
     {
         return getLayer<static_cast<size_t>(protocol::LayerType::kTransport)>();
     }
 
     /** @brief Shortcut to get the session layer. */
-    /* RULECHECKER_comment(1, 1, check_member_function_missing_static, "using class members in this function", false); */
+    // RULECHECKER_comment(1, 1, check_member_function_missing_static, "using class members in this function", false);
     constexpr TSessionLayer& getSessionLayer()
     {
         return getLayer<static_cast<size_t>(protocol::LayerType::kSession)>();
     }
 
     /** @brief Shortcut to get the session layer. */
-    /* RULECHECKER_comment(1, 1, check_member_function_missing_static, "using class members in this function", false); */
+    // RULECHECKER_comment(1, 1, check_member_function_missing_static, "using class members in this function", false);
     constexpr const TSessionLayer& getSessionLayer() const
     {
         return getLayer<static_cast<size_t>(protocol::LayerType::kSession)>();
     }
 
     /** @brief Shortcut to get the app layer. */
-    /* RULECHECKER_comment(1, 1, check_member_function_missing_static, "using class members in this function", false); */
+    // RULECHECKER_comment(1, 1, check_member_function_missing_static, "using class members in this function", false);
     constexpr TAppLayer& getAppLayer()
     {
         return getLayer<static_cast<size_t>(protocol::LayerType::kApp)>();
     }
 
     /** @brief Shortcut to get the app layer. */
-    /* RULECHECKER_comment(1, 1, check_member_function_missing_static, "using class members in this function", false); */
+    // RULECHECKER_comment(1, 1, check_member_function_missing_static, "using class members in this function", false);
     constexpr const TAppLayer& getAppLayer() const
     {
         return getLayer<static_cast<size_t>(protocol::LayerType::kApp)>();
     }
 
     /** @brief Check whether this endpoint is identical to another one up to NLayer. */
-    /* RULECHECKER_comment(1, 2, check_member_function_missing_static, "using class members in this function", false); */
+    // RULECHECKER_comment(1, 2, check_member_function_missing_static, "using class members in this function", false);
     template<size_t NLayer>
     bool isSame(const EndpointBase& other) const
     {
@@ -213,7 +213,7 @@ public:
     /**
      * @brief Send a pre-allocated message.
      */
-    /* RULECHECKER_comment(1, 2, check_member_function_missing_static, "using class members in this function", false); */
+    // RULECHECKER_comment(1, 2, check_member_function_missing_static, "using class members in this function", false);
     template<typename T, size_t NLayer>
     ReturnCode send(Message<T, NLayer>& pdu)
     {
@@ -247,7 +247,7 @@ public:
      *
      * @param NLayer : The headers to consider for sending (by default all).
      */
-    /* RULECHECKER_comment(1, 2, check_member_function_missing_static, "using class members in this function", false); */
+    // RULECHECKER_comment(1, 2, check_member_function_missing_static, "using class members in this function", false);
     template<typename T, size_t NLayer = static_cast<size_t>(LayerType::kApp)>
     ReturnCode send(const T& sdu)
     {
@@ -285,7 +285,7 @@ public:
      * A datagram is not part of a default protocol stack.
      * Clean this up with the protocol component refactoring.
      */
-    /* RULECHECKER_comment(1, 2, check_member_function_missing_static, "using class members in this function", false); */
+    // RULECHECKER_comment(1, 2, check_member_function_missing_static, "using class members in this function", false);
     template<typename T>
     ReturnCode sendDatagram(const T& msg)
     {

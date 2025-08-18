@@ -44,12 +44,13 @@ public:
   /// @param[in] path to flatcfg bin file-/opt/vrte/iam/etc/ecu-cfg
   /// @returns true if parsing is successful, else return false.
 
-  bool ReadEcuCfgConfig(void);
+  ara::core::Result<bool> ReadEcuCfgConfig(void);
   bool IslocalComAccessControlEnabled(void) const;
   bool IsRemoteComAccessControlEnabled(void) const;
 
 private:
-  bool WriteConfigToGrantStore(const std::shared_ptr<void> buffer_sptr);
+  ara::core::Result<bool>
+  WriteConfigToGrantStore(const std::shared_ptr<void> buffer_sptr);
   void GetAccessControlPermissions(const IAMFlatBuffer::IAMEcuCfg &buffer);
   bool m_isLocalAccessControlEnabled{false};
   bool m_isRemoteAccessControlEnabled{false};

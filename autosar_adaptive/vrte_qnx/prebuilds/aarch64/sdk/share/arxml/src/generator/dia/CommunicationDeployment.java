@@ -1,10 +1,10 @@
-// @copyright 2024 ETAS GmbH. All rights reserved.
+// @copyright 2024-2025 ETAS GmbH. All rights reserved.
 
 // Generates the communication deployments for the internal communication between librb-diag and the rb-dm based
 // on the diagnostic mappings configured in the project.
 //
 // Run with
-// $VRTEB_FS_PROCESSOR_CLI_HOME/vrte_fs -b _bt_configs/arxml -fp '**.arxml' --sortElementsDuringSave modelupdate -j src/generator/dia/CommunicationDeployment.java
+// $VRTEB_FS_PROCESSOR_CLI_HOME/vrte_fs -b _bt_configs/arxml -fp '**.arxml' --sortElementsDuringSave modelupdate -j ar-21-11/src/generator/dia/CommunicationDeployment.java
 
 package generator.dia;
 

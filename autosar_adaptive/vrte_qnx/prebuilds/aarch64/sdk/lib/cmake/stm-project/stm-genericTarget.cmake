@@ -56,7 +56,7 @@ if(_IMPORT_PREFIX STREQUAL "/")
 endif()
 
 # Create imported target stm-generic
-add_library(stm-generic STATIC IMPORTED)
+add_library(stm-generic SHARED IMPORTED)
 
 set_target_properties(stm-generic PROPERTIES
   INTERFACE_COMPILE_DEFINITIONS "\$<\$<BOOL:ON>:STM_USE_EXM_THREAD>"

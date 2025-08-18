@@ -1,8 +1,8 @@
 {
-    "name": "XC-ECO PRJ10 ARMv8 QNX_latest",
+    "name": "ETAS PRJ13 ARMV8 QNX8_latest",
     "version": "latest",
-    "build-timestamp": "2025-02-03T14:45:53 CET",
-    "build-hostname": "cloudia4-2-build-vmss0001E4",
+    "build-timestamp": "2025-08-12T14:28:57 CEST",
+    "build-hostname": "cloudia4-2-build-vmss0004UH",
     "build-container": false,
     "build-id": null
 }

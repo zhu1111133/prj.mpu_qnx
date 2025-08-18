@@ -26,14 +26,17 @@ namespace utils
 
 /// @brief Definition of the environment variable name of execution client
 // coverity[autosar_cpp14_a2_10_4_violation:FALSE] This variable name overlaps with a variable defined in the conan package.
+// coverity[autosar_cpp14_m3_4_1_violation:FALSE] Because of the global Config values used throughout the project.
 static constexpr const char* EXE_CLIENT_ENV_VAR = "EXE_CLIENT";
 
 /// @brief Definition of the environment variable name of the executable version
 // coverity[autosar_cpp14_a2_10_4_violation:FALSE] This variable name overlaps with a variable defined in the conan package.
+// coverity[autosar_cpp14_m3_4_1_violation:FALSE] Because of the global Config values used throughout the project.
 static constexpr const char* EXECUTABLE_VERSION_ENV_VAR = "EXECUTABLE_VERSION";
 
 /// @brief Definition of the environment variable name of the ProcessIdentifier
 // coverity[autosar_cpp14_a2_10_4_violation:FALSE] This variable name overlaps with a variable defined in the conan package.
+// coverity[autosar_cpp14_m3_4_1_violation:FALSE] Because of the global Config values used throughout the project.
 static constexpr const char* PROCESS_IDENTIFIER_ENV_VAR = "PROCESSIDENTIFIER";
 
 /// @brief Definition of the environment variable name of the LogTraceDefaultLogLevel
