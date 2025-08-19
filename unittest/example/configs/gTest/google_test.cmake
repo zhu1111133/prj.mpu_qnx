@@ -15,7 +15,7 @@ add_test(
             # Mandatory arguments
             -Dexecutable=$<TARGET_FILE:${test_component}>
             -Dtestname=${_testname}
-            -DgtestXmlDir=${CMAKE_BINARY_DIR}/test_output/TEST-${test_component}.xml
+            -DgtestXmlDir=${CMAKE_BINARY_DIR}/../test_output/TEST-${test_component}.xml
             # The testrunner to execute
             -P ${CMAKE_CURRENT_LIST_DIR}/unittestrunner.cmake
     WORKING_DIRECTORY
