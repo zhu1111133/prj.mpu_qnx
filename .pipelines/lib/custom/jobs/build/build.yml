@@ -31,8 +31,27 @@ steps:
 - ${{ if ne(parameters.VARIANT.build.setup_env, 'none') }}:
   - template: ${{ parameters.VARIANT.build.setup_env }}
 
+- task: Cache@2
+  inputs:
+    key: '"ccache" | "$(Agent.OS)" | "$(Build.SourceBranchName)" | "$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/.ccache/ccache.conf"'
+    restoreKeys: |
+      "ccache" | "$(Agent.OS)" | "$(Build.SourceBranchName)"
+      "ccache" | "$(Agent.OS)"
+      "ccache"
+    path: "$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/.ccache"
+    cacheHitVar: CACHE_RESTORED
+  displayName: 'Cache .ccache folder for branch $(Build.SourceBranchName)'
+
+- script: |
+    mkdir -p $(CCACHE_DIR)
+  condition: eq(variables.CACHE_RESTORED, 'false')
+  displayName: 'Create .ccache directory if cache miss'
+
 - bash: |
     set -exo pipefail
+    if [ "$(CACHE_RESTORED)" = "true" ]; then
+      echo "cache hit, build with ccache"
+    fi
     $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
   displayName: Build ${{ parameters.VARIANT.name }}
   env:
