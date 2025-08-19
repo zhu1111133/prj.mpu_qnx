@@ -1,1 +1,6 @@
-
+^(?!.*boschadpter/packages/hwmonitor).*
+^(?!.*boschadpter/packages/inc).*
+^(?!.*boschadpter/packages/esm).*
+^(?!.*system/esm).*
+^(?!.*system/inc).*
+^(?!.*system/hw_monitor).*
