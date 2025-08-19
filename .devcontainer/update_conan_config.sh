@@ -33,7 +33,7 @@ CONAN_CONF_URL_CONFIG=$SCRIPTDIR/config/conan-config-url.txt
 CONAN_CONF_URL=$(cat "$CONAN_CONF_URL_CONFIG")
 
 if [[ ! -e "${CONAN_CONF_FILE}" ]]; then
-    echo "[WARN] No conanconf_version.txt found, skipping installation if conan configuration"
+    echo "[WARN] No conanconf_version.txt found, skipping installation for conan configuration"
     exit 0
 fi
 
@@ -42,8 +42,22 @@ CONAN_CONF_INSTALL_ARGS="-b ${CONAN_CONF_VERSION}"
 
 
 if [ "$conan_major_version" -eq 1 ]; then
+    mkdir -p ${HOME}/.conan
+    mkdir -p ${CCACHE_DIR}
+    mkdir -p ${CONAN_DOWNLOAD_CACHE_DIR}
+    echo "[INFO] CCACHE_DIR: ${CCACHE_DIR}"
+    echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: ${CONAN_DOWNLOAD_CACHE_DIR}"
+    conan config set storage.download_cache=${CONAN_DOWNLOAD_CACHE_DIR}
+
     CURRENT_VERSION_FILE="${HOME}/.conan/mpc4_config_version.txt"
 elif [ "$conan_major_version" -eq 2 ]; then
+    mkdir -p ${HOME}/.conan2
+    mkdir -p ${CCACHE_DIR}
+    mkdir -p ${CONAN_DOWNLOAD_CACHE_DIR}
+    echo "[INFO] CCACHE_DIR: ${CCACHE_DIR}"
+    echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: ${CONAN_DOWNLOAD_CACHE_DIR}"
+    echo "core.download:download_cache=${CONAN_DOWNLOAD_CACHE_DIR}" >> ${HOME}/.conan2/global.conf
+    
     CURRENT_VERSION_FILE="${HOME}/.conan2/mpc4_config_version.txt"
 fi
 
