@@ -44,9 +44,7 @@ steps:
 
 - bash: |
     set -exo pipefail
-    if [ "$(CACHE_RESTORED)" = "true" ]; then
-      echo "cache hit, build with ccache"
-    fi
+    ls -la $(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/.ccache
     $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
   displayName: Build ${{ parameters.VARIANT.name }}
   env:
