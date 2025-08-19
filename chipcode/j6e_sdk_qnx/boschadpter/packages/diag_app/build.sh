@@ -26,10 +26,28 @@ function clean() {
     fi
 }
 
+#function install_package()
+#{
+#    mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/diag_app
+#    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/* ${RB_INSTALL_PATH}/opt/
+#}
+
 function install_package()
 {
     mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/diag_app
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/* ${RB_INSTALL_PATH}/opt/
+    mkdir -p ${RB_INSTALL_PATH}/opt   # make sure target exists
+
+    find $OUT_DIR/_bin_$VRTEB_ARCH/opt -mindepth 1 -maxdepth 1 -exec bash -c '
+        for item; do
+            if [ -L "$item" ] && [ -d "$item" ]; then
+                # symlinked directory → copy contents
+                cp -rfL "$item" "$0/"
+            else
+                # normal dirs, files, symlinked files → copy as-is
+                cp -rfP "$item" "$0/"
+            fi
+        done
+    ' ${RB_INSTALL_PATH}/opt _ {} +
 }
 
 function build_all() {
