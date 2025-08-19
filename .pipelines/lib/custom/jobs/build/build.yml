@@ -51,21 +51,22 @@ steps:
     TERM: xterm-256color
     TERMINFO: /etc/terminfo
 
-- bash: |
-    set -exo pipefail
-    # Search and replace in all compile_commands.json files in the chipcode directory
-    find $(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
-      echo "Processing: $file"
-      # sed -i '/\.dir\/$(Build.Repository.LocalPath)/!s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g' "$file"
-      sed -i "s|.dir/*$(Build.Repository.LocalPath)|###TEMP###|g; s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g; s|###TEMP###|.dir$(Build.Repository.LocalPath)|g" "$file"
-    done
-  displayName: Replace current agent directory in compile_commands.json boschadpter components with placeholder
-  continueOnError: true
+# - bash: |
+#     set -exo pipefail
+#     # Search and replace in all compile_commands.json files in the chipcode directory
+#     find $(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
+#       echo "Processing: $file"
+#       # sed -i '/\.dir\/$(Build.Repository.LocalPath)/!s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g' "$file"
+#       sed -i "s|.dir/*$(Build.Repository.LocalPath)|###TEMP###|g; s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g; s|###TEMP###|.dir$(Build.Repository.LocalPath)|g" "$file"
+#     done
+#   displayName: Replace current agent directory in compile_commands.json boschadpter components with placeholder
+#   continueOnError: true
 
 - bash: |
     set -exo pipefail
     # Combine all compile_commands.json files into one using the script
     $(COMPILE_COMMANDS_COMBINE_SCRIPT) "$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter/packages" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
+    $(COMPILE_COMMANDS_COMBINE_SCRIPT) "$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter/packages" "$(Build.Repository.LocalPath)/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
   displayName: Combine all compile_commands.json files inside boschadpter into one
   continueOnError: true
 
@@ -93,6 +94,24 @@ steps:
     fi
   displayName: Combine all latest boschadpter build log files
   continueOnError: true
+
+- bash: |
+    set -exo pipefail
+    # Activate qnx compiler
+    export FLEXLM_TIMEOUT=3000000 
+    source chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/qnxsdp-env.sh
+    source /opt/python/sofa-cli/bin/activate
+    $(cli_command) coverity full ${{ parameters.VARIANT.name }} --analyze-only --cli-config-path $(cli_config_path --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
+  workingDirectory: $(Build.Repository.LocalPath)
+  displayName: Run coverity analyze only for ${{ parameters.VARIANT.name }}
+
+- bash: |
+    set -exo pipefail
+    sed -i "s|.dir/*$(Build.Repository.LocalPath)|###TEMP###|g; s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g; s|###TEMP###|.dir$(Build.Repository.LocalPath)|g" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
+    done
+  displayName: Replace current agent directory in compile_commands_combined.json with placeholder
+  continueOnError: true
+
 
 - script: |
     if [ -f $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compiler_warning_boschadpter.log ]; then

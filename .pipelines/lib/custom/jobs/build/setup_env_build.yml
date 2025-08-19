@@ -22,6 +22,8 @@ steps:
 
   - ${{ if eq(parameters.USE_ONPREM_AGENT, true) }}:
     - script: |
+        rm -rf ~/.flexlmrc
+        touch ~/.flexlmrc
         echo "QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-cap.de.bosch.com" > ~/.flexlmrc
       displayName: 'Setup QNX license server for onpremise machine'
 
