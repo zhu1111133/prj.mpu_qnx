@@ -40,8 +40,8 @@ steps:
 
   - ${{ if eq(parameters.USE_ONPREM_AGENT, false) }}:
     - script: |
-        sudo sed -i "s|3059@rb-lic-covlicd.de.bosch.com,3059@rb-lic-covlicd-cloud.bosch.tech|3059@rb-lic-covlicd-cloud.bosch.tech|g" "$(COVERITY_BIN_PATH)/license.config"
-        cat $(COVERITY_BIN_PATH)/license.config
+        sudo sed -i "s|3059@rb-lic-covlicd.de.bosch.com,3059@rb-lic-covlicd-cloud.bosch.tech|3059@rb-lic-covlicd-cloud.bosch.tech|g" "/opt/Synopsys/Coverity-2025.06/bin/license.config"
+        cat /opt/Synopsys/Coverity-2025.06/bin/license.config
       displayName: 'Change coverity license to cloud'
 
   - task: Cache@2
