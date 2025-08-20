@@ -23,17 +23,46 @@ steps:
       echo "##vso[task.setvariable variable=COVERITY_PASSWORD]$(technical-user-password)"
     displayName: Set up Coverity Connect server credentials
 
-  - task: DownloadPipelineArtifact@2
-    inputs:
-      source: current
-      artifact: BUILD_${{ parameters.VARIANT.name }}
-      path: '$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build'
-      itemPattern: boschadpter.zip
-    displayName: Download build artifacts of boschadpter
+  # - task: DownloadPipelineArtifact@2
+  #   inputs:
+  #     source: current
+  #     artifact: BUILD_${{ parameters.VARIANT.name }}
+  #     path: '$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build'
+  #     itemPattern: boschadpter.zip
+  #   displayName: Download build artifacts of boschadpter
 
-  - task: ExtractFiles@1
+  # - task: ExtractFiles@1
+  #   inputs:
+  #     archiveFilePatterns: '$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter.zip'
+  #     destinationFolder: '$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build'
+  #     cleanDestinationFolder: false
+  #   displayName: Extract build artifacts of boschadpter
+
+
+  - task: Cache@2
     inputs:
-      archiveFilePatterns: '$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter.zip'
-      destinationFolder: '$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build'
-      cleanDestinationFolder: false
-    displayName: Extract build artifacts of boschadpter
+      key: '"ccache" | "$(Agent.OS)" | "$(Build.SourceBranchName)" | "$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/.ccache/ccache.conf"'
+      restoreKeys: |
+        "ccache" | "$(Agent.OS)" | "$(Build.SourceBranchName)"
+        "ccache" | "$(Agent.OS)"
+        "ccache"
+      path: "$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/.ccache"
+      cacheHitVar: CACHE_RESTORED
+    displayName: 'Cache .ccache folder for branch $(Build.SourceBranchName)'
+
+  - bash: |
+      set -exo pipefail
+      ls -la $(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/.ccache
+      $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
+    displayName: Build ${{ parameters.VARIANT.name }}
+    env:
+      TERM: xterm-256color
+      TERMINFO: /etc/terminfo
+    
+  - bash: |
+      set -exo pipefail
+      # Combine all compile_commands.json files into one using the script
+      $(COMPILE_COMMANDS_COMBINE_SCRIPT) "$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter/packages" "$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
+    displayName: Combine all compile_commands.json files inside boschadpter into one
+    continueOnError: true
+
