@@ -42,6 +42,11 @@ steps:
       echo "##vso[task.setvariable variable=COMPILE_COMMANDS_COMBINE_SCRIPT]$COMPILE_COMMANDS_COMBINE_SCRIPT"
     displayName: Setup combine script environment
 
+  - ${{ if eq(parameters.USE_ONPREM_AGENT, false) }}:
+    - script: |
+        sudo sed -i "s|3059@rb-lic-covlicd.de.bosch.com,3059@rb-lic-covlicd-cloud.bosch.tech|3059@rb-lic-covlicd-cloud.bosch.tech|g" "/opt/Synopsys/Coverity-2025.06/bin/license.config"
+        cat /opt/Synopsys/Coverity-2025.06/bin/license.config
+      displayName: 'Change coverity license to cloud'
 
   
 

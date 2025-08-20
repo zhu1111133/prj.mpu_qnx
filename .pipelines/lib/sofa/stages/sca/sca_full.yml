@@ -28,9 +28,9 @@ stages:
 
 - stage: sca_full_${{ parameters.VARIANT.name }}
   displayName: Full static code analysis for ${{ parameters.VARIANT.name }}
-  # dependsOn: build_${{ parameters.VARIANT.name }}
-  dependsOn: []
-  # condition: succeeded()
+  dependsOn: build_${{ parameters.VARIANT.name }}
+  # dependsOn: []
+  condition: succeeded()
   variables:
     - template: ../../../../vars/global_variables.yml
 
@@ -63,7 +63,7 @@ stages:
     displayName: Coverity analysis full report for ${{ parameters.VARIANT.name }}
     timeoutInMinutes: 120
     pool:
-      name: $(default_pool)
+      name: $(on_prem_pool)
     workspace:
       clean: all
     container: default_image
@@ -81,7 +81,7 @@ stages:
     - template: ../../jobs/sca/coverity/coverity_full.yml
       parameters:
         VARIANT: ${{ parameters.VARIANT }}
-        USE_ONPREM_AGENT: false  # Run Coverity analysis on an on-prem agent, when you need to upload the results to a coverity on-prem server abt-coverity1.de.bosch.com:9090
+        USE_ONPREM_AGENT: true  # Run Coverity analysis on an on-prem agent, when you need to upload the results to a coverity on-prem server abt-coverity1.de.bosch.com:9090
         USE_BUILD_ARTIFACTS: false
 
   - ${{ each qac_variant in parameters.VARIANT.qac.qac_variants }}:

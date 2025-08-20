@@ -1,3 +1,2 @@
-.*system/camera.*
-.*boschadpter/packages/camera.*
+
 
