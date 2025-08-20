@@ -72,12 +72,12 @@ steps:
       preserveTimestamp: true
     continueOnError: true
 
-  # - bash: |
-  #     set -exo pipefail
-  #     # Combine all compile_commands.json files into one using the script
-  #     $(COMPILE_COMMANDS_COMBINE_SCRIPT) "$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter/packages" "$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
-  #   displayName: Combine all compile_commands.json files inside boschadpter into one
-  #   continueOnError: true
+  - bash: |
+      set -exo pipefail
+      # Combine all compile_commands.json files into one using the script
+      $(COMPILE_COMMANDS_COMBINE_SCRIPT) "$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter/packages" "$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
+    displayName: Combine all compile_commands.json files inside boschadpter into one
+    continueOnError: true
 
 
   - template: ../../../../sofa/jobs/utils/publish_artifacts.yml
