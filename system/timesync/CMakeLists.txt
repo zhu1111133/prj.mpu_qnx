@@ -77,8 +77,8 @@ if (ENABLE_BUILD_IN_PROJ)
 
     set(VRTE_SDK_ROOT ${PROJ_ROOT}/../../autosar_adaptive/vrte_linux/${TARGET_ARCHITECTURE}/prebuilds/sdk/ CACHE STRING "vrte sdk root path")
     set(VRTE_TOOL_ROOT ${PROJ_ROOT}/../../autosar_adaptive/vrte_tool/ CACHE STRING "vrte tool path")
-    set(ARXML_INTERFACE_ROOT_PATH ${PROJ_ROOT}/../../customers/ppj_fvg4/vrte_cfg/j6e_single_machine/interfaces/)
-    set(ARXML_EXECUTABLE_ROOT_PATH ${PROJ_ROOT}/../../customers/ppj_fvg4/vrte_cfg/j6e_single_machine/executable/)
+    set(ARXML_INTERFACE_ROOT_PATH ${PROJ_ROOT}/../../customers/ppj_fvg4/vrte_cfg/j6b_single_machine/interfaces/)
+    set(ARXML_EXECUTABLE_ROOT_PATH ${PROJ_ROOT}/../../customers/ppj_fvg4/vrte_cfg/j6b_single_machine/executable/)
     set(ARXML_DEPLOY_ROOT_PATH ${PROJ_ROOT}/../../customers/ppj_fvg4/vrte_cfg/instances/)
     
     set(J6E_SDK_PATH ${PROJ_ROOT}/../../chipcode/j6e_sdk)
@@ -102,8 +102,8 @@ else(ENABLE_BUILD_IN_PROJ)
         set(DRIVE_UPDATE_DEV_LIB_DIRS ${PROJ_ROOT}/prebuild/lib/qnx_${TARGET_PLATFORMS_OS}/libHBre/)
     endif()
     #vrte_cfg
-    set(ARXML_INTERFACE_ROOT_PATH ${PROJ_ROOT}/../../customers/${CUSTOMER_PATH_PREFIX}/vrte_cfg/j6e_single_machine/interfaces/)
-    set(ARXML_EXECUTABLE_ROOT_PATH ${PROJ_ROOT}/../../customers/${CUSTOMER_PATH_PREFIX}/vrte_cfg/j6e_single_machine/executable/)
+    set(ARXML_INTERFACE_ROOT_PATH ${PROJ_ROOT}/../../customers/${CUSTOMER_PATH_PREFIX}/vrte_cfg/j6b_single_machine/interfaces/)
+    set(ARXML_EXECUTABLE_ROOT_PATH ${PROJ_ROOT}/../../customers/${CUSTOMER_PATH_PREFIX}/vrte_cfg/j6b_single_machine/executable/)
     set(ARXML_DEPLOY_ROOT_PATH ${PROJ_ROOT}/../../customers/${CUSTOMER_PATH_PREFIX}/vrte_cfg/instances/)
 endif(ENABLE_BUILD_IN_PROJ)
 

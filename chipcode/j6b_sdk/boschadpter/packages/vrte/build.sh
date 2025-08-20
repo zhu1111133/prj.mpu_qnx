@@ -16,6 +16,8 @@ function install_package()
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/ecu-cfg ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/dlt_message_filter.conf ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/dlt-qnx-system.conf ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/dlt.conf ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/dlt_gateway.conf ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/dlt-slog2ctxt.json ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dia-diagnostic-manager ${RB_INSTALL_PATH}/opt/vrte/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/etc ${RB_INSTALL_PATH}/opt/vrte/.
@@ -35,7 +37,10 @@ function install_package()
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/lib ${RB_INSTALL_PATH}/opt/vrte/stm-project/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/etc ${RB_INSTALL_PATH}/opt/vrte/stm-project/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/bin/rb-stm-shutdown-os ${RB_INSTALL_PATH}/opt/vrte/stm-project/bin/.
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/bin/rb-stm ${RB_INSTALL_PATH}/opt/vrte/stm-project/bin/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/usr ${RB_INSTALL_PATH}/opt/vrte/.
+    mkdir -p ${RB_INSTALL_PATH}/opt/vrte/stm-generic/lib
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-generic/lib/libstm-generic.so ${RB_INSTALL_PATH}/opt/vrte/stm-generic/lib/.
     # cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app ${RB_INSTALL_PATH}/opt/
 
     # copy ecu-cfg files ---> OTA component is not used now

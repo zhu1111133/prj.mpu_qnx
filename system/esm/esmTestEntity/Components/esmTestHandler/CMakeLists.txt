@@ -46,15 +46,15 @@ target_include_directories(${SOFTWARE_COMPONENT_NAME}
 if ("${TARGET}" STREQUAL "QNX")
 set(ARXML_FILES 
     # Component Specific
-    ${RB_CFG_PATH}/j6e_single_machine/executable/esmTest/Components/${SOFTWARE_COMPONENT_NAME}_Component.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/esmTest/Components/${SOFTWARE_COMPONENT_NAME}_Component.arxml
 
     # Interfaces
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/esm_Interface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/esm_Interface.arxml
 )
 else()
 set(ARXML_FILES 
     # Component Specific
-    ${RB_CFG_PATH}/j6e_single_machine/executable/esmTest/Components/${SOFTWARE_COMPONENT_NAME}_Component.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/esmTest/Components/${SOFTWARE_COMPONENT_NAME}_Component.arxml
 
     # Interfaces
     ${ROOT_PROJECT_PATH}/com/vrte/interfaces/esm_Interface.arxml

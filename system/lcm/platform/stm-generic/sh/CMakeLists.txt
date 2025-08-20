@@ -3,7 +3,7 @@ set(STM_SH_LIB stm-sh)
 
 file(GLOB_RECURSE ARXML_FILES "${ARXML_INTEGRATION_PATH}/*.arxml")
 file(GLOB_RECURSE LCM_COMPONENT "${ARXML_EXECUTABLE_PATH}/LCM/*.arxml")
-#file(GLOB_RECURSE LCM_BIN_COMPONENT "${VRTE_CFG_PATH}/j6e_single_machine/ExecutionManifest/*.arxml")
+#file(GLOB_RECURSE LCM_BIN_COMPONENT "${VRTE_CFG_PATH}/j6b_single_machine/ExecutionManifest/*.arxml")
 file(GLOB_RECURSE LCM_COM_COMPONENT "${COM_INTERFACE_PATH}/stm-aap-state-manager-triggerin_diag_active_request.arxml")
 message("----------BEGIN OF sh build CFG OUTPUT----------")
 message(STATUS "LCM_COMPONENT                 : ${LCM_COMPONENT}")

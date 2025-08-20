@@ -62,8 +62,8 @@ target_include_directories(${SOFTWARE_COMPONENT_NAME}
 set(ARXML_FILES
     # Component Specific
     # ${CMAKE_CURRENT_LIST_DIR}/arxml/${SOFTWARE_COMPONENT_NAME}_Component.arxml
-    ${RB_CFG_PATH}/j6e_single_machine/executable/EvM/Components/${SOFTWARE_COMPONENT_NAME}_Component.arxml
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/einc_interface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/EvM/Components/${SOFTWARE_COMPONENT_NAME}_Component.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/einc_interface.arxml
 )
 
 include(vrteb_fs_cli)

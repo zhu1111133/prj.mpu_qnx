@@ -40,7 +40,7 @@ if (DEFINED ENV{RB_CUSTOMER_NAME})
   endif()
 
   
-  set(Vrte_cfg_path ${ROOT_PROJECT_PATH}/customers/$ENV{RB_CUSTOMER_NAME}/vrte_cfg/j6e_single_machine)
+  set(Vrte_cfg_path ${ROOT_PROJECT_PATH}/customers/$ENV{RB_CUSTOMER_NAME}/vrte_cfg/j6b_single_machine)
   set(Com_interface_path ${ROOT_PROJECT_PATH}/com/vrte/interfaces/)
   
   if(DEFINED ENV{ROOT_CUSTOMER_PATH})

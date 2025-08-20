@@ -55,9 +55,9 @@ target_include_directories(${SOFTWARE_COMPONENT_NAME}
 
 set(ARXML_FILES
     # Component Specific
-    ${RB_CFG_PATH}/j6e_single_machine/executable/MDiag/Components/${SOFTWARE_COMPONENT_NAME}_Component.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/MDiag/Components/${SOFTWARE_COMPONENT_NAME}_Component.arxml
     # clear dtc
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/DiagClearDtcMethod.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/DiagClearDtcMethod.arxml
 )
 include(vrteb_fs_cli)
 set(skeleton_lib_name_${SOFTWARE_COMPONENT_NAME} svi_${SOFTWARE_COMPONENT_NAME}_skeleton_lib)

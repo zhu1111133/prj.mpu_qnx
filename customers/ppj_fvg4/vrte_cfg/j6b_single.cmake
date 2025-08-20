@@ -20,7 +20,7 @@ message(STATUS "-----------------------------------------------------------")
 message(STATUS "-- find vrte_fs_processor_cli")
 message(STATUS "-----------------------------------------------------------")
 
-set(EXECUTION_TARGET_PREFIX "${RB_CFG_PATH}/j6e_single_machine")
+set(EXECUTION_TARGET_PREFIX "${RB_CFG_PATH}/j6b_single_machine")
 
 message(STATUS "#########################################################################")
 message(STATUS  "#    generate phm com cfg ")

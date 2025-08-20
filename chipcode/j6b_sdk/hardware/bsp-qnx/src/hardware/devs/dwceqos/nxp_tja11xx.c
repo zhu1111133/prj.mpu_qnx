@@ -25,6 +25,13 @@
 #endif
 #define div_u64(x, y)           ((x) / (y))
 
+#define	MII_OUI_xxNXP				0x006037
+#define	MII_MODEL_xxNXP_1103	0x1
+#define	MII_STR_xxNXP_1103	"NXP 1103 100M PHY"
+#define	MII_MODEL_xxNXP_1120	0x3
+#define	MII_STR_xxNXP_1120	"NXP 1120 1000M PHY"
+
+
 #define VEND1_DEVICE_CONTROL		0x0040
 #define DEVICE_CONTROL_RESET		BIT(15)
 #define DEVICE_CONTROL_CONFIG_GLOBAL_EN	BIT(14)
@@ -92,12 +99,6 @@ typedef unsigned short u16;
 u64 tx_delay = DEFAULT_ID_PS;
 u64 rx_delay = DEFAULT_ID_PS;
 
-#define TJA1103
-
-#define	MII_OUI_xxNXP		0xe04c
-#define	MII_MODEL_xxNXP_1103	0x33
-#define	MII_STR_xxNXP_1103	  "NXP TJA1103 PHY"
-
 //mdio operation
 static int phy_read_mmd_poll_timeout(struct mii_softc *phy, int devad, int regnum, int cond,
                               uint32_t timeout_us, uint32_t delay_us);
@@ -155,16 +156,15 @@ static const struct mii_phy_funcs tja11xxphy_funcs = {
 	tja11xxphy_c45_soft_reset
 };
 
-// static const struct mii_phydesc tja11xxphyID[] = {
-// 	MII_PHY_DESC(xxNXP, 1103),
-// 	MII_PHY_END
-// };
+static const struct mii_phydesc tja11xxphy[] = {
+	MII_PHY_DESC(xxNXP, 1103),
+	MII_PHY_DESC(xxNXP, 1120),
+	MII_PHY_END
+};
 
 static int tja11xxphy_probe(device_t dev)
 {
-	device_set_desc(dev, "NXP TJA11XX c45 phy");
-
-	return (BUS_PROBE_GENERIC);
+	return mii_phy_dev_probe(dev, tja11xxphy, BUS_PROBE_DEFAULT);
 }
 
 static int tja11xxphy_attach(device_t dev)
@@ -182,8 +182,13 @@ static int tja11xxphy_attach(device_t dev)
 	device_printf(dev, "tja11xxphy init successfully\n");
 
 #define ADD(m)          ifmedia_add(&sc->mii_pdata->mii_media, (m), 0, NULL)
-	ADD(IFM_MAKEWORD(IFM_ETHER, IFM_100_TX, IFM_FDX, sc->mii_inst));
-	device_printf(dev, "100baseT1-FDX\n");
+	if(sc->mii_mpd_model == MII_MODEL_xxNXP_1120){
+		ADD(IFM_MAKEWORD(IFM_ETHER, IFM_1000_T, IFM_FDX, sc->mii_inst));
+		device_printf(dev, "1000baseT1-FDX\n");
+	}else{
+		ADD(IFM_MAKEWORD(IFM_ETHER, IFM_100_TX, IFM_FDX, sc->mii_inst));
+		device_printf(dev, "100baseT1-FDX\n");
+	}
 #undef ADD
 	MIIBUS_MEDIAINIT(sc->mii_dev);
 
@@ -460,23 +465,23 @@ static void tja11xxphy_c45_counters_enable(struct mii_softc *phy)
 	phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_LINK_DROP_COUNTER,
 			 COUNTER_EN);
 
-#ifdef TJA1103
-	phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_RX_PREAMBLE_COUNT,
-			 COUNTER_EN);
-	phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_TX_PREAMBLE_COUNT,
-			 COUNTER_EN);
-	phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_RX_IPG_LENGTH,
-			 COUNTER_EN);
-	phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_TX_IPG_LENGTH,
-			 COUNTER_EN);
-#elif TJA1120
-	phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_SYMBOL_ERROR_CNT_XTD,
+	if(phy->mii_mpd_model == MII_MODEL_xxNXP_1120){
+		phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_SYMBOL_ERROR_CNT_XTD,
 			 EXTENDED_CNT_EN);
-	phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_MONITOR_STATUS,
+		phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_MONITOR_STATUS,
 			 MONITOR_RESET);
-	phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_MONITOR_CONFIG,
+		phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_MONITOR_CONFIG,
 			 ALL_FRAMES_CNT_EN | LOST_FRAMES_CNT_EN);
-#endif
+	}else{
+		phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_RX_PREAMBLE_COUNT,
+			 COUNTER_EN);
+		phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_TX_PREAMBLE_COUNT,
+			 COUNTER_EN);
+		phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_RX_IPG_LENGTH,
+			 COUNTER_EN);
+		phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_TX_IPG_LENGTH,
+			 COUNTER_EN);
+	}
 
 }
 

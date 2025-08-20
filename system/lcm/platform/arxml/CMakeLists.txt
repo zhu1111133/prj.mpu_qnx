@@ -81,7 +81,7 @@ vrteb_generate_comapi(
 #     PROXY_LIB          triggerinout_diag_event-proxy
 #     MANUAL_DEP         TRUE
 #     ARXML              ${COM_INTERFACE_PATH}/Svi_EvM_Event.arxml
-#                        ${RB_CFG_PATH}/j6e_single_machine/specific_interfaces/evm_types.arxml
+#                        ${RB_CFG_PATH}/j6b_single_machine/specific_interfaces/evm_types.arxml
 #                        ${COM_INTERFACE_PATH}/stm-aap-state-manager-required-port-triggerinout_svi_soceventdata.arxml
 
 #     FTL_PATH           ${COM_FTL_DIR}

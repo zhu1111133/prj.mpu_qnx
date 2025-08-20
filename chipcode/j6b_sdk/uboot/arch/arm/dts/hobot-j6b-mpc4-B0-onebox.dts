@@ -29,6 +29,7 @@
 	phy-handle = <&phy1>; /* NXP TJA1103 */
 	phy-mode = "rgmii-id";
 	phy-reset-gpios = <&cam_port0 3 GPIO_ACTIVE_HIGH>; /* LPWM0_DOUT3 */
+	phy-clock = <100>;
 	#address-cells = <1>;
 	#size-cells = <0>;
 	phy1: phy@1 {

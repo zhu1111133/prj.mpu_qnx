@@ -63,21 +63,21 @@ if ("${TARGET}" STREQUAL "Linux")
 file(GLOB_RECURSE ARXML_FILES_TEST_INJECT
     "${CMAKE_CURRENT_SOURCE_DIR}/../../com/vrte/interfaces/SWTestInject.arxml"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../com/vrte/interfaces/SWTestInject_Deployment.arxml"
-    "${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6e_single_machine/executable/SWTestInject_Test/components/SWTestInject_TestComponent.arxml"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6b_single_machine/executable/SWTestInject_Test/components/SWTestInject_TestComponent.arxml"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/instances/SWTestInjct_ServiceInstanceManifest.arxml"
 )
 elseif("${TARGET}" STREQUAL "QNX")
 file(GLOB_RECURSE ARXML_FILES_TEST_INJECT
     "${CMAKE_CURRENT_SOURCE_DIR}/../../com/vrte_r2408/interfaces/SWTestInject.arxml"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../com/vrte_r2408/interfaces/SWTestInject_Deployment.arxml"
-    "${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6e_single_machine/executable/SWTestInject_Test/components/SWTestInject_TestComponent.arxml"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6b_single_machine/executable/SWTestInject_Test/components/SWTestInject_TestComponent.arxml"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/instances/SWTestInjct_ServiceInstanceManifest.arxml"
 )
 else()
 file(GLOB_RECURSE ARXML_FILES_TEST_INJECT
     "${CMAKE_CURRENT_SOURCE_DIR}/../../com/vrte/interfaces/SWTestInject.arxml"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../com/vrte/interfaces/SWTestInject_Deployment.arxml"
-    "${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6e_single_machine/executable/SWTestInject_Test/components/SWTestInject_TestComponent.arxml"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6b_single_machine/executable/SWTestInject_Test/components/SWTestInject_TestComponent.arxml"
     "${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/instances/SWTestInjct_ServiceInstanceManifest.arxml"
 )
 endif()
@@ -109,18 +109,18 @@ endif()
 
 if ("${TARGET}" STREQUAL "Linux")
 file(GLOB_RECURSE ARXML_FILES_HWMONITOR
-        "${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6e_single_machine/executable/hwmonitor/exe_hwmonitor_component.arxml")
+        "${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6b_single_machine/executable/hwmonitor/exe_hwmonitor_component.arxml")
 elseif("${TARGET}" STREQUAL "QNX")
 ADD_DEFINITIONS(-DQNX_VERSION)
 file(GLOB_RECURSE ARXML_FILES_HWMONITOR
-        "${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6e_single_machine/executable/hwmonitor/exe_hwmonitor_component.arxml")
+        "${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6b_single_machine/executable/hwmonitor/exe_hwmonitor_component.arxml")
 else()
 file(GLOB_RECURSE ARXML_FILES_HWMONITOR
-        "${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6e_single_machine/executable/hwmonitor/exe_hwmonitor_component.arxml")
+        "${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6b_single_machine/executable/hwmonitor/exe_hwmonitor_component.arxml")
 endif()
 
 if(NOT ARXML_FILES_HWMONITOR)
-    message(FATAL_ERROR "ARXML file not found: ${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6e_single_machine/executable/hwmonitor/exe_hwmonitor_component.arxml")
+    message(FATAL_ERROR "ARXML file not found: ${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6b_single_machine/executable/hwmonitor/exe_hwmonitor_component.arxml")
 else()
     message(STATUS "Found ARXML file: ${ARXML_FILES_HWMONITOR}")
 endif()
@@ -150,7 +150,7 @@ vrteb_generate_comapi(
     PROXY_LIB          hwmonitordiag-proxy
     MANUAL_DEP         TRUE
     ARXML              ${CMAKE_CURRENT_SOURCE_DIR}/../../com/vrte/interfaces/Svi_EvM_Event.arxml
-                       ${RB_CFG_PATH}/j6e_single_machine/specific_interfaces/evm_types.arxml
+                       ${RB_CFG_PATH}/j6b_single_machine/specific_interfaces/evm_types.arxml
 	                   ${CMAKE_CURRENT_SOURCE_DIR}/../../com/vrte/interfaces/HwmonitorToDiag_interface.arxml
     FTL_PATH           ${COM_FTL_DIR}
 )
@@ -162,7 +162,7 @@ vrteb_generate_comapi(
     PROXY_LIB          hwmonitordiag-proxy
     MANUAL_DEP         TRUE
     ARXML              ${CMAKE_CURRENT_SOURCE_DIR}/../../com/vrte_r2408/interfaces/Svi_EvM_Event.arxml
-                       ${RB_CFG_PATH}/j6e_single_machine/specific_interfaces/evm_types.arxml
+                       ${RB_CFG_PATH}/j6b_single_machine/specific_interfaces/evm_types.arxml
 	                   ${CMAKE_CURRENT_SOURCE_DIR}/../../com/vrte_r2408/interfaces/HwmonitorToDiag_interface.arxml
     FTL_PATH           ${COM_FTL_DIR}
 )
@@ -178,7 +178,7 @@ vrteb_generate_comapi(
     PROXY_LIB          hwmonitordiag-proxy
     MANUAL_DEP         TRUE
     ARXML              ${CMAKE_CURRENT_SOURCE_DIR}/../../com/vrte/interfaces/Svi_EvM_Event.arxml
-                       ${RB_CFG_PATH}/j6e_single_machine/specific_interfaces/evm_types.arxml
+                       ${RB_CFG_PATH}/j6b_single_machine/specific_interfaces/evm_types.arxml
 	                   ${CMAKE_CURRENT_SOURCE_DIR}/../../com/vrte/interfaces/HwmonitorToDiag_interface.arxml
     FTL_PATH           ${COM_FTL_DIR}
 )

@@ -25,17 +25,17 @@
 /******************************************************************************/
 /*-----------------------------------Macros-----------------------------------*/
 /******************************************************************************/
-#define SMP_1KB_LEN		(1024)/**< sample send and recv data length*/
+#define SMP_4KB_LEN			(4096)/**< sample send and recv data length*/
 #define SMP_TIMEOUT_VAL		(1000)/**< sample recv timeout value*/
 #define SMP_USLEEP_1MS		(1000u)/**< sample sleep 1ms*/
 #define SMP_USLEEP_10MS		(10000u)/**< sample sleep 10ms*/
 #define SMP_SLEEP_1S		(1u)/**< sample sleep 1s*/
 #define SMP_RUN_TIME		(10l)/**< sample run time, unit: s*/
-#define SMP_100CNT		(100u)/**< sample 100 counts*/
-#define SMP_CHAN_NUM		(4)/**< sample channel number*/
+#define SMP_100CNT			(100u)/**< sample 100 counts*/
+#define SMP_CHAN_NUM		(8)/**< sample channel number*/
 #define SMP_THREAD_NUM		(SMP_CHAN_NUM * 2)/**< sample thread number*/
 #define SMP_ROLL_POS		(4)/**< sample rolling count position*/
-#define SMP_CFG_FILE	"/app/sample/S83_Sample/S83E02_Communication/ipc_sample/testsuite/ipcfhal_sample_config.json"
+#define SMP_CFG_FILE		"ipcfhal_sample_config.json"
 
 /******************************************************************************/
 /*-------------------------Function Prototypes--------------------------------*/
@@ -59,7 +59,7 @@ static void *tx_pthread(void *argv)
 {
 	int32_t ret = 0;
 	struct th_arg_t *pth_arg = (struct th_arg_t *)argv;
-	uint8_t tx_data[SMP_1KB_LEN] = {0u};
+	uint8_t tx_data[SMP_4KB_LEN] = {0u};
 	uint32_t *tx_cnt = NULL, fail_cnt = 0u;
 
 	if (pth_arg == NULL) {
@@ -72,8 +72,8 @@ static void *tx_pthread(void *argv)
 		(*tx_cnt)++;/*rolling count*/
 		ret = hb_ipcfhal_send(tx_data, pth_arg->data_len, &pth_arg->ch);
 		if (ret != (int32_t)pth_arg->data_len) {/*return data_len*/
-			printf("Ins[%u]Ch[%u]TxCnt[%u] send failed\n",
-				pth_arg->ch.instance, pth_arg->ch.id, *tx_cnt);
+			printf("Ins[%u]Ch[%u]TxCnt[%u] send failed, ret %d\n",
+				pth_arg->ch.instance, pth_arg->ch.id, *tx_cnt, ret);
 			fail_cnt++;
 			pth_arg->result = false;
 		}
@@ -95,7 +95,7 @@ static void *rx_pthread(void *argv)
 {
 	int32_t ret = 0;
 	struct th_arg_t *pth_arg = (struct th_arg_t *)argv;
-	uint8_t data[SMP_1KB_LEN] = {0u};
+	uint8_t data[SMP_4KB_LEN] = {0u};
 	int32_t timeout = SMP_TIMEOUT_VAL;
 	uint32_t rx_cnt = 0u;
 	uint32_t roll_cnt = 0u;
@@ -107,7 +107,7 @@ static void *rx_pthread(void *argv)
 
 	while (pth_arg->Is_Enable) {
 		memset(data, 0u, pth_arg->data_len);
-		ret = hb_ipcfhal_recv(data, SMP_1KB_LEN, timeout, &pth_arg->ch);
+		ret = hb_ipcfhal_recv(data, SMP_4KB_LEN, timeout, &pth_arg->ch);
 		if (ret != -IPCF_HAL_E_TIMEOUT && ret < 0) {
 			printf("Ins[%u]Ch[%u] recv failed: %d\n",
 				pth_arg->ch.instance, pth_arg->ch.id, ret);
@@ -161,10 +161,14 @@ int main(int argc, char *argv[])
 	pthread_t thread_tid[SMP_THREAD_NUM];
 	struct th_arg_t thread_arg[SMP_CHAN_NUM];
 	const char *chan_name[SMP_CHAN_NUM] = {
-		"cpu2mcu_ins7ch0",
-		"cpu2mcu_ins7ch1",
-		"cpu2mcu_ins8ch0",
-		"cpu2mcu_ins8ch1",
+		"cpu2mcu_ins0ch0",
+		"cpu2mcu_ins0ch1",
+		"cpu2mcu_ins0ch2",
+		"cpu2mcu_ins0ch3",
+		"cpu2mcu_ins0ch4",
+		"cpu2mcu_ins0ch5",
+		"cpu2mcu_ins0ch6",
+		"cpu2mcu_ins0ch7",
 	};
 
 	for (int32_t i = 0; i < SMP_CHAN_NUM; i++) {
@@ -197,7 +201,7 @@ int main(int argc, char *argv[])
 
 		/*step4: set thread arg*/
 		thread_arg[i].sleep_time = SMP_USLEEP_10MS;
-		thread_arg[i].data_len = SMP_1KB_LEN;
+		thread_arg[i].data_len = SMP_4KB_LEN;
 		thread_arg[i].Is_Enable = true;
 		thread_arg[i].result = true;
 		(void)pthread_create(&thread_tid[i], NULL, tx_pthread, &thread_arg[i]);

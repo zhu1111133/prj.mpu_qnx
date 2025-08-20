@@ -32,7 +32,7 @@ find_package(ara-phm CONFIG REQUIRED)
 
 file(GLOB_RECURSE ARXML_FILES1
     # Component Specific
-    "${RB_CFG_PATH}/j6e_single_machine/executable/EvM/Components/Evm_Phm_Component.arxml")
+    "${RB_CFG_PATH}/j6b_single_machine/executable/EvM/Components/Evm_Phm_Component.arxml")
 # Generate PHM header for instance specifier
 vrteb_generate_phm(
     OUTDIR ${CMAKE_BINARY_DIR}/gen/EvM/

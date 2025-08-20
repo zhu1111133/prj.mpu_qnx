@@ -56,28 +56,28 @@ target_include_directories(${SOFTWARE_COMPONENT_NAME}
 
 set(ARXML_FILES
     # Component Specific
-    ${RB_CFG_PATH}/j6e_single_machine/executable/EvMTest/Components/${SOFTWARE_COMPONENT_NAME}_Component.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/EvMTest/Components/${SOFTWARE_COMPONENT_NAME}_Component.arxml
 
     # Interfaces
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/Svi_EvM_Fid.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/Svi_EvM_Fid.arxml
 
     # Interfaces
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/Svi_EvM_Event.arxml
-    ${RB_CFG_PATH}/j6e_single_machine/specific_interfaces/evm_types.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/Svi_EvM_Event.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/specific_interfaces/evm_types.arxml
 
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/mwgw_event_interface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/mwgw_event_interface.arxml
 
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/shadow_mode_data.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/shadow_mode_data.arxml
 
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/einc_interface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/einc_interface.arxml
 
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/gnss_diag_interface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/gnss_diag_interface.arxml
 
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/mwgw_interface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/mwgw_interface.arxml
 
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/camgw_diag_interface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/camgw_diag_interface.arxml
 
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/update_interface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/update_interface.arxml
 )
 
 include(vrteb_fs_cli)
