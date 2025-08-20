@@ -25,7 +25,7 @@ variables:
   - name: default_pool
     value: vmss-ubuntu-mpc4fw-large
   - name: on_prem_pool
-    value: onprem_testing_pool
+    value: onsite_ci_agents_linux
 
 # Variables for determining the type of branch or tag being built
   - name: isDevelopBranch
