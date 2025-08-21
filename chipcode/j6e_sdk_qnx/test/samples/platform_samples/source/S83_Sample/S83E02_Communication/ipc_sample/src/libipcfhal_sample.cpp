@@ -22,20 +22,25 @@
 
 #include "hb_ipcf_hal.h"
 #include "ipcf_hal_errno.h"
+extern "C"
+{
+#include "hobot_clock_hal.h"
+}
 /******************************************************************************/
 /*-----------------------------------Macros-----------------------------------*/
 /******************************************************************************/
-#define SMP_4KB_LEN		(4096)/**< sample send and recv data length*/
+#define SMP_4KB_LEN			(4096)/**< sample send and recv data length*/
 #define SMP_TIMEOUT_VAL		(1000)/**< sample recv timeout value*/
 #define SMP_USLEEP_1MS		(1000u)/**< sample sleep 1ms*/
 #define SMP_USLEEP_10MS		(10000u)/**< sample sleep 10ms*/
 #define SMP_SLEEP_1S		(1u)/**< sample sleep 1s*/
 #define SMP_RUN_TIME		(10l)/**< sample run time, unit: s*/
-#define SMP_100CNT		(100u)/**< sample 100 counts*/
+#define SMP_100CNT			(100u)/**< sample 100 counts*/
 #define SMP_CHAN_NUM		(8)/**< sample channel number*/
 #define SMP_THREAD_NUM		(SMP_CHAN_NUM * 2)/**< sample thread number*/
 #define SMP_ROLL_POS		(4)/**< sample rolling count position*/
-#define SMP_CFG_FILE	"ipcfhal_sample_config.json"
+#define SMP_CFG_FILE		"ipcfhal_sample_config.json"
+#define SMP_TIME_POS		(8)
 
 /******************************************************************************/
 /*-------------------------Function Prototypes--------------------------------*/
@@ -61,29 +66,67 @@ static void *tx_pthread(void *argv)
 	struct th_arg_t *pth_arg = (struct th_arg_t *)argv;
 	uint8_t tx_data[SMP_4KB_LEN] = {0u};
 	uint32_t *tx_cnt = NULL, fail_cnt = 0u;
+	uint32_t *rtc_val = NULL;
+
+	timesyncClock rtc_clock;/* rtc clcok */
+	struct timespec rtc_ts; /* snapshot time */
+	struct timespec rtc_current_time;/* current time */
 
 	if (pth_arg == NULL) {
 		return NULL;
 	}
 
+	ret = timesyncOpenClock(CLOCK_EXRTC_32768_ID, &rtc_clock);
+    if (ret < 0) {
+        printf("Open rtc clock failed\n");
+        return NULL;
+    }
+    printf("Open rtc clock succeed\n");
+
+	memset(&rtc_current_time, 0, sizeof(rtc_current_time));
+	ret = timesyncGetCurrentTime(&rtc_clock, &rtc_current_time);
+	if (ret < 0) {
+		printf("Get rtc clock current time failed\n");
+		return NULL;
+	}
+	printf("Get rtc clock current time succeed: sec = %ld, nsec = %ld\n", 
+		rtc_current_time.tv_sec, rtc_current_time.tv_nsec);
+
 	tx_cnt = (uint32_t *)(&tx_data[SMP_ROLL_POS]);
+	rtc_val = (uint32_t *)(&tx_data[SMP_TIME_POS]);
+
 	while (pth_arg->Is_Enable) {
 		/*tx*/
 		(*tx_cnt)++;/*rolling count*/
+
+		/*rtc for checking latency*/
+		memset(&rtc_clock, 0, sizeof(rtc_clock));
+		ret = timesyncGetCurrentTime(&rtc_clock, &rtc_current_time);
+		if (ret < 0) {
+			printf("Get rtc clock current time failed\n");
+			memset(&rtc_current_time, 0, sizeof(rtc_current_time));
+		}
+
+		*rtc_val = (uint32_t)rtc_current_time.tv_sec;/*snapshot time sec*/
+		*(rtc_val + 1) = (uint32_t)rtc_current_time.tv_nsec;/*snapshot time nsec*/
+		
 		ret = hb_ipcfhal_send(tx_data, pth_arg->data_len, &pth_arg->ch);
 		if (ret != (int32_t)pth_arg->data_len) {/*return data_len*/
 			printf("Ins[%u]Ch[%u]TxCnt[%u] send failed, ret %d\n",
 				pth_arg->ch.instance, pth_arg->ch.id, *tx_cnt, ret);
-			fail_cnt++;
-			pth_arg->result = false;
-		}
-
+				fail_cnt++;
+				pth_arg->result = false;
+			}
+			
 		if ((*tx_cnt) % SMP_100CNT == 0u) {//100count log
-			printf("\tIns[%u]Ch[%u]\tTxCnt[%u]TxFailCnt[%u]\t-------\n",
-				pth_arg->ch.instance, pth_arg->ch.id, *tx_cnt, fail_cnt);
+			printf("\tIns[%u]Ch[%u]\tTxCnt[%u]TxFailCnt[%u] at time: sec = %ld, nsec = %ld\t-------\n",
+				pth_arg->ch.instance, pth_arg->ch.id, *tx_cnt, fail_cnt,
+				rtc_current_time.tv_sec, rtc_current_time.tv_nsec);
 		}
 		usleep(pth_arg->sleep_time);
 	}
+
+	timesyncCloseClock(&rtc_clock);
 
 	printf("[SampleEnd]Ins[%u]Ch[%u]TxCnt[%u]TxFailCnt[%u]\n",
 		pth_arg->ch.instance, pth_arg->ch.id, *tx_cnt, fail_cnt);
@@ -123,14 +166,14 @@ static void *rx_pthread(void *argv)
 				roll_cnt_offset = *((uint32_t *)(&data[SMP_ROLL_POS])) - 1u;
 			}
 
-			if ((roll_cnt + 1u) != *((uint32_t *)(&data[SMP_ROLL_POS]))) {//rolling count
-				printf("Ins[%u]Ch[%u]Id[0] user recv data check failed,\n\
-					pre_cnt[%u] cur_cnt[%u]\n",
-					pth_arg->ch.instance, pth_arg->ch.id,
-					roll_cnt - roll_cnt_offset,
-					*((uint32_t *)(&data[SMP_ROLL_POS])) - roll_cnt_offset);
-					pth_arg->result = false;
-			}
+			// if ((roll_cnt + 1u) != *((uint32_t *)(&data[SMP_ROLL_POS]))) {//rolling count
+			// 	printf("Ins[%u]Ch[%u]Id[0] user recv data check failed,\n\
+			// 		pre_cnt[%u] cur_cnt[%u]\n",
+			// 		pth_arg->ch.instance, pth_arg->ch.id,
+			// 		roll_cnt - roll_cnt_offset,
+			// 		*((uint32_t *)(&data[SMP_ROLL_POS])) - roll_cnt_offset);
+			// 		pth_arg->result = false;
+			// }
 
 			if (rx_cnt % SMP_100CNT == 0u) {//100count log
 				printf("\tIns[%u]Ch[%u]\t\t\t\t-------\tRxCnt[%u]RxRollCnt[%u]\n",

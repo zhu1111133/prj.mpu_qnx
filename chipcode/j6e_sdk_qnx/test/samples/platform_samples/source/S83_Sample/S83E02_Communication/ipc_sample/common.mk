@@ -21,7 +21,7 @@ DEFINES += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}
 CFLAGS += -Wall -g $(DEFINES)
 CXXFLAGS += -Wall -g $(DEFINES)
 
-LIBS += jsoncpp hbipcfhal alog
+LIBS += jsoncpp hbipcfhal hbtimesynchal alog
 
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sample/S83_Sample/S83E02_Communication/ipc_sample/bin

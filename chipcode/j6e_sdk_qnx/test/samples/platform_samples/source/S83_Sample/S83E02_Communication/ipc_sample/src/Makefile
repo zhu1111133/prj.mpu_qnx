@@ -19,8 +19,8 @@ DEFINES += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}
 CFLAGS += -Wall $(DEFINES)
 CXXFLAGS += -Wall $(DEFINES)
 LDFLAGS := -L${OUTPUT_HBROOTFS_DIR}/usr/lib ${LDFLAGS}
-INCS := $(INCS)
-LIBS += -lhbipcfhal -lpthread -lalog
+INCS := -I${DEPLOY_ROOTFS_DEV_DIR}/usr/include -I${OUTPUT_HBROOTFS_DIR}/../../../hbre/timesync/include/ $(INCS)
+LIBS += -lhbipcfhal -lhbtimesynchal -lpthread -lalog 
 
 build: ${OBJECT}
 
