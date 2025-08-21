@@ -34,11 +34,12 @@ file(GLOB_RECURSE PHM_COM_ARXML
 
 file(GLOB_RECURSE PLATFORM "${EXECUTION_TARGET_PREFIX}/ExecutionManifest/*.arxml")
 
+file(GLOB_RECURSE PERSISTENCY_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/persistency_manager/*.arxml")
 file(GLOB_RECURSE M_BASE  "${EXECUTION_TARGET_PREFIX}/machine_manifest/*.arxml")
 
 #remove all arxml files from stm-aap-state-manager-project
 # This is VERY project specific!
-#set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON} ${INTERFACES_ALL} ${SAMPLEAPP} ${IT_UsrDocMethod} ${MDIAG} ${ESM} ${ESMTEST} ${EVM} ${EVMTest} ${EINC_SERVER} ${LCM} ${APP_MONITOR} ${Timesync} ${Thermal} ${LogServer} ${VARIANT} ${OTA_CLIENT} ${VEHICLE_DRIVER} ${VEHICLE_STATE_MANAGER} ${DSSAD} ${SECM} ${SOMEIP_ETS} ${PKG_MANAGER} ${VPKG_MANAGER} ${FLASH_ADAPTER} ${FDBUS} ${PESME} ${HWMONITOR} ${PESME_IF} ${DV_DIAG})
+#set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON} ${INTERFACES_ALL} ${SAMPLEAPP} ${IT_UsrDocMethod} ${MDIAG} ${ESM} ${ESMTEST} ${EVM} ${EVMTest} ${EINC_SERVER} ${LCM} ${APP_MONITOR} ${Timesync} ${Thermal} ${LogServer} ${VARIANT} ${OTA_CLIENT} ${VEHICLE_DRIVER} ${VEHICLE_STATE_MANAGER} ${DSSAD} ${SECM} ${SOMEIP_ETS} ${PKG_MANAGER} ${VPKG_MANAGER} ${FLASH_ADAPTER} ${FDBUS} ${PESME} ${HWMONITOR} ${PESME_IF} ${DV_DIAG}  ${PERSISTENCY_MANAGER})
 set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON})
 
 #list(REMOVE_ITEM APPS_ARXML "${ROOT_PROJECT_PATH}/com/vrte/interfaces/PHMContributions_W3_Master.arxml")
@@ -280,7 +281,20 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
         DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/ucm-vpkgmanager/etc/ecu-cfg"
         OPTIONAL
     )
+    # ================================
+    # persistency_manager
+    # ================================
+    # Install variantServer generated files to the correct location
+    # install(FILES ${CMAKE_CURRENT_BINARY_DIR}/flatc/
+    #    DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/persistency_manager/etc/ecu-cfg/"
+    #    FILES_MATCHING
+    #    PATTERN "str_proc_exe_persistencymanager__prp_class1_SWCL_flatcfg.bin")
 
+    install(FILES
+       ${FLATCFG_DIR}/str_proc_exe_persistency_manager__prp_class1_SWCL_flatcfg.bin
+       DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/persistency_manager/etc/ecu-cfg"
+       OPTIONAL
+    )
     # ================================
     # NM
     # ================================
