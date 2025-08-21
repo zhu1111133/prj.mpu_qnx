@@ -30,8 +30,10 @@ stages:
     dependsOn: []
     jobs:
       - job: build_${{ parameters.VARIANT.name }}
+        displayName: Build and coverity analyze for ${{ parameters.VARIANT.name }}
+        timeoutInMinutes: 240
         pool:
-          name: $[ variables.${{ parameters.VARIANT.build.pool }} ]
+          name: $(default_pool)
         workspace:
           clean: all
         container: default_image
