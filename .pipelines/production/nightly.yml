@@ -56,6 +56,7 @@ resources:
     - container: default_image
       image: "${{variables.buildContainer}}"
       endpoint: bdc-artifactory-02-docker-registry
+      options: --ipc=host
       env:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
@@ -69,7 +70,7 @@ parameters:
       default:
       - name: jetour_qnx
         build:
-          enabled: true
+          enabled: false
           setup_env: ../../../custom/jobs/build/setup_env_build.yml
           docker_image: default_image
           pool: default_pool

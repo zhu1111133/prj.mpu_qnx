@@ -23,20 +23,20 @@ steps:
       echo "##vso[task.setvariable variable=COVERITY_PASSWORD]$(technical-user-password)"
     displayName: Set up Coverity Connect server credentials
 
-  - task: DownloadPipelineArtifact@2
-    inputs:
-      source: current
-      artifact: BUILD_${{ parameters.VARIANT.name }}
-      path: '$(Build.Repository.LocalPath)/build'
-      itemPattern: coverity.zip
-    displayName: Download coverity project
+  # - task: DownloadPipelineArtifact@2
+  #   inputs:
+  #     source: current
+  #     artifact: BUILD_${{ parameters.VARIANT.name }}
+  #     path: '$(Build.Repository.LocalPath)/build'
+  #     itemPattern: coverity.zip
+  #   displayName: Download coverity project
 
-  - task: ExtractFiles@1
-    inputs:
-      archiveFilePatterns: '$(Build.Repository.LocalPath)/build/coverity.zip'
-      destinationFolder: '$(Build.Repository.LocalPath)/build'
-      cleanDestinationFolder: false
-    displayName: Extract build artifacts of coverity project
+  # - task: ExtractFiles@1
+  #   inputs:
+  #     archiveFilePatterns: '$(Build.Repository.LocalPath)/build/coverity.zip'
+  #     destinationFolder: '$(Build.Repository.LocalPath)/build'
+  #     cleanDestinationFolder: false
+  #   displayName: Extract build artifacts of coverity project
 
 
   # - task: DownloadPipelineArtifact@2
@@ -74,6 +74,16 @@ steps:
   #     TERM: xterm-256color
   #     TERMINFO: /etc/terminfo
   #   continueOnError: true
+
+  - bash: |
+      set -exo pipefail
+      # ls -la $(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/.ccache
+      $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
+    displayName: Build ${{ parameters.VARIANT.name }}
+    env:
+      TERM: xterm-256color
+      TERMINFO: /etc/terminfo
+    continueOnError: true
 
   # - task: CopyFiles@2
   #   displayName: Copy build artifacts
