@@ -46,8 +46,8 @@ pr:
     - .pipelines/lib/**
 
 variables:
-  - group: technical-user-credentials
-  - group: kafka-credentials
+  - group: technical-user-credentials-test
+  # - group: kafka-credentials
   - template: ../vars/global_variables.yml
   - template: ../vars/containers.yml
 
