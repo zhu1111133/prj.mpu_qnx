@@ -1,0 +1,44 @@
+In file included from /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libfusa/stl_service/unittest/run_stl_service_qnx.c:18:
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libfusa/stl_service/inc/stl_service.h:104:29: warning: 'struct user_stl_func' declared inside parameter list will not be visible outside of this definition or declaration
+  104 | void handle_fchm_err(struct user_stl_func* stl_info);
+      |                             ^~~~~~~~~~~~~
+In file included from /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libfusa/stl_service/../../../hardware/osal/qnx/../linux_compat/linux_compat.h:4,
+                 from /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libfusa/stl_service/../../../hardware/osal/qnx/osal.h:31,
+                 from /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libfusa/stl_service/src/stl_service_qnx.h:18,
+                 from /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libfusa/stl_service/unittest/run_stl_service_qnx.c:21:
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libfusa/stl_service/../../../hardware/osal/qnx/../linux_compat/types.h:53: warning: "HZ" redefined
+   53 | #define HZ 250
+      | 
+In file included from /home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/usr/include/io-sock/types_fbsd.h:24,
+                 from /home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/usr/include/sys/socket.h:46,
+                 from /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libfusa/stl_service/../diaglib/include/diag_lib_internal.h:20,
+                 from /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libfusa/stl_service/unittest/run_stl_service_qnx.c:20:
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/usr/include/sys/param.h:39: note: this is the location of the previous definition
+   39 | #define HZ                              _sysconf(3)         /* 3 == _SC_CLK_TCK */
+      | 
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libfusa/stl_service/unittest/run_stl_service_qnx.c: In function 'stl_service_ioctl':
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libfusa/stl_service/unittest/run_stl_service_qnx.c:70:29: warning: passing argument 1 of 'handle_fchm_err' from incompatible pointer type [-Wincompatible-pointer-types]
+   70 |             handle_fchm_err(&stl_info);
+      |                             ^~~~~~~~~
+      |                             |
+      |                             struct user_stl_func *
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libfusa/stl_service/inc/stl_service.h:104:44: note: expected 'struct user_stl_func *' but argument is of type 'struct user_stl_func *'
+  104 | void handle_fchm_err(struct user_stl_func* stl_info);
+      |                      ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+At top level:
+cc1: note: unrecognized command-line option '-Wno-unusedd-function' may have been intended to silence earlier diagnostics
+In file included from /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libfusa/stl_service/../../../hardware/osal/qnx/../linux_compat/linux_compat.h:4,
+                 from /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libfusa/stl_service/../../../hardware/osal/qnx/osal.h:31,
+                 from /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libfusa/stl_service/src/stl_service_qnx.h:18,
+                 from /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libfusa/stl_service/src/stl_service_qnx.c:14:
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libfusa/stl_service/../../../hardware/osal/qnx/../linux_compat/types.h:53: warning: "HZ" redefined
+   53 | #define HZ 250
+      | 
+In file included from /home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/usr/include/io-sock/types_fbsd.h:24,
+                 from /home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/usr/include/sys/socket.h:46,
+                 from /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libfusa/stl_service/../diaglib/include/diag_lib_internal.h:20,
+                 from /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libfusa/stl_service/src/stl_service_qnx.h:16:
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/usr/include/sys/param.h:39: note: this is the location of the previous definition
+   39 | #define HZ                              _sysconf(3)         /* 3 == _SC_CLK_TCK */
+      | 
+cc1: note: unrecognized command-line option '-Wno-unusedd-function' may have been intended to silence earlier diagnostics

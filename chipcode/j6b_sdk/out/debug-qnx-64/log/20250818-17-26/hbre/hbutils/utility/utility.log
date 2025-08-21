@@ -1,0 +1,3 @@
+cp hrut_boardid hrut_socuid irq_stat /home/khw1sh/mnt/ws/chipcode/j6b_sdk/install/aarch64le/bin/
+cp hrut_somstatus.qnx /home/khw1sh/mnt/ws/chipcode/j6b_sdk/install/aarch64le/bin/hrut_somstatus
+make: Nothing to be done for 'all'.

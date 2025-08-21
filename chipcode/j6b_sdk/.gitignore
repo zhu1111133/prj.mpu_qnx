@@ -8,7 +8,8 @@
 *.sym
 *.dnm
 install/
-out/
+chipcode/j6b_sdk/out/*/
+!chipcode/j6b_sdk/out/debug-qnx-64/log/20250818-17-26/
 .config
 .config.old
 build_tools/Compiler/qnx800/target/qnx/aarch64le/bin/ota_process

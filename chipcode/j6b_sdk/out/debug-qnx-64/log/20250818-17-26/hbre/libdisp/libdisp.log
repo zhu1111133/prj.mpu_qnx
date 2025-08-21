@@ -1,0 +1,22 @@
+make  -Caarch64 -fMakefile install
+make[1]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/aarch64'
+make -j 1 -Cso.le -fMakefile install
+make[2]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/aarch64/so.le'
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntoaarch64 -c -O2  -Wc,-Wall -DCONFIG_ARCH_HOBOT_SOC_SIGIB=y -g -O2 -DCONFIG_HOBOT_CHIP_J6X -Wno-format    -I. -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/aarch64/so.le -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/aarch64 -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/src -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/inc -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/../libhbmem/inc -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/../camsys/libvpf/include -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/../camsys/include -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/../camsys/libvpf/src/vpf/idu -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/../camsys/libvpf/src/vpf/ -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/../../external/liblog/include -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/../../install/usr/include -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/usr/include       -EL   -shared   -DVARIANT_so -DVARIANT_le -DBUILDENV_qss    -Wc,-MT,idu_interface.o -Wc,-MMD -Wc,-MP -Wc,-MF,idu_interface.dep /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/src/idu_interface.c 
+/bin/rm -f  /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/aarch64/so.le/libidu.so
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntoaarch64 -Wl,--no-keep-memory  -shared -Wl,-hlibidu.so.1     -o /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/aarch64/so.le/libidu.so    idu_interface.o  -L. -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/../../install/aarch64le/lib -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/../../install/aarch64le/usr/lib -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/lib -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/usr/lib -Wl,--rpath-link,. -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/../../install/aarch64le/lib -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/../../install/aarch64le/usr/lib -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/lib -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/usr/lib      -lcjson    -lvpf    -lhbmem    -lalog      -EL       
+/bin/rm -f  /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/aarch64/so.le/libiduS.a
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntoaarch64 -a  /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/aarch64/so.le/libiduS.a idu_interface.o     -EL  
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/qnx_cp -fpc  libidu.so /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/../../install/aarch64le/lib/libidu.so.1
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/qnx_cp -fpc  libiduS.a /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/../../install/aarch64le/lib/libiduS.a 
+/bin/ln -sf  libidu.so.1 /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/../../install/aarch64le/lib/libidu.so
+Copying libdisp header files to /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/../../install/usr/include/
+make[2]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/aarch64/so.le'
+make[1]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/aarch64'
+make  -Caarch64 -fMakefile all
+make[1]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/aarch64'
+make -j 1 -Cso.le -fMakefile all
+make[2]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/aarch64/so.le'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/aarch64/so.le'
+make[1]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/aarch64'

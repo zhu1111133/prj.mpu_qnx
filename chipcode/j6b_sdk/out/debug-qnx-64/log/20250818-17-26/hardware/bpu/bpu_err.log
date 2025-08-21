@@ -1,0 +1,6 @@
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/bpu/hw_io/bpu_hw_io_j6/bpu_hw_io.c: In function 'bpu_core_monitor_thread_disable':
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/bpu/hw_io/bpu_hw_io_j6/bpu_hw_io.c:1132:26: warning: variable 'host_core' set but not used [-Wunused-but-set-variable]
+ 1132 |         struct bpu_core *host_core;
+      |                          ^~~~~~~~~
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ar: creating /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/bpu/aarch64/so.le/libbpu_drvS.a
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ar: creating /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/bpu/stl/aarch64/so.le/libbpu_stlS.a

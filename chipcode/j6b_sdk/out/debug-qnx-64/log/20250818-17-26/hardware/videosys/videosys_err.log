@@ -1,0 +1,14 @@
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/videosys/videosys/hobot_videosys_dev_qnx.c: In function 'hobot_videosys_register_submodule':
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/videosys/videosys/hobot_videosys_dev_qnx.c:372:9: warning: 'jpu_tid' may be used uninitialized [-Wmaybe-uninitialized]
+  372 |         pthread_join(jpu_tid, NULL);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/videosys/videosys/hobot_videosys_dev_qnx.c:356:28: note: 'jpu_tid' was declared here
+  356 |         pthread_t vpu_tid, jpu_tid;
+      |                            ^~~~~~~
+error: checkout failed: License server machine is down or not responding.
+ See the system administrator about starting the license server system, or
+ make sure you're referring to the right host (see LM_LICENSE_FILE).
+Feature:       P10F2048
+Hostname:      rb-lic-qnxlm.de.bosch.com
+License path:  6287@rb-lic-qnxlm.de.bosch.com:
+FlexNet Licensing error:-96,7.  System Error: 2 "No such file or directory"

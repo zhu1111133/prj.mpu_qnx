@@ -1,0 +1,114 @@
++ cd /home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot
++ set_out_path
+++ pwd
++ current_path=/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot
++ export OUT_DIR=/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/build//uboot
++ OUT_DIR=/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/build//uboot
++ echo '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/build//uboot out of source build'
++ mkdir -p /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/build//uboot
++ selecte_config
++ export UBOOT_DEFCONFIG=hobot_j6b_defconfig
++ UBOOT_DEFCONFIG=hobot_j6b_defconfig
++ '[' mpc4 = mpc4 ']'
++ export UBOOT_DEFCONFIG=hobot_j6b_mpc4_defconfig
++ UBOOT_DEFCONFIG=hobot_j6b_mpc4_defconfig
++ '[' debug == release ']'
++ cmd=all
++ '[' all = clean ']'
++ echo 'start to compile uboot:'
++ all
++ echo 'uboot defconfig: hobot_j6b_mpc4_defconfig'
++ make ARCH=arm O=/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/build//uboot hobot_j6b_mpc4_defconfig
++ make O=/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/build//uboot -j17
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/crc8.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/crc8.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/boot/crc8.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/crc32.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/crc32.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/boot/crc32.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/lib/image-fit.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/image-fit.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/image-fit.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/lib/image-fit-sig.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/image-fit-sig.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/image-fit-sig.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/lib/image-cipher.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/image-cipher.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/image-cipher.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/lib/fdt_region.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/fdt_region.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/fdt_region.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/lib/bootm.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/bootm.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/bootm.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/fdtdec_common.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/fdtdec_common.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/boot/fdtdec_common.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/fdtdec.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/fdtdec.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/boot/fdtdec.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/lib/image.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/image.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/image.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/lib/image-host.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/image-host.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/image-host.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/md5.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/md5.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/boot/md5.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/rc4.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/rc4.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/boot/rc4.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/crc16.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/crc16.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/boot/crc16.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/hash-checksum.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/hash-checksum.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/boot/hash-checksum.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/sha1.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/sha1.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/boot/sha1.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/sha256.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/sha256.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/boot/sha256.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/sha512.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/sha512.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/boot/sha512.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/lib/hash.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/hash.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/boot/hash.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/fdt-libcrypto.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/fdt-libcrypto.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/boot/fdt-libcrypto.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/ecdsa/ecdsa-libcrypto.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/ecdsa/ecdsa-libcrypto.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/boot/ecdsa/ecdsa-libcrypto.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/rsa/rsa-sign.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/rsa/rsa-sign.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/boot/rsa/rsa-sign.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/rsa/rsa-verify.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/rsa/rsa-verify.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/boot/rsa/rsa-verify.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/rsa/rsa-mod-exp.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/rsa/rsa-mod-exp.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/boot/rsa/rsa-mod-exp.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/aes/aes-encrypt.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/aes/aes-encrypt.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/boot/aes/aes-encrypt.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/aes/aes-decrypt.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/aes/aes-decrypt.c'.
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/boot/aes/aes-decrypt.c'.
++ cpfiles /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/build//uboot/u-boot.bin /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/uboot/
++ '[' 2 -ne 2 ']'
++ mkdir -p /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/uboot/
++ for f in $1
++ '[' -a /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/build//uboot/u-boot.bin ']'
++ cp -af /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/build//uboot/u-boot.bin /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/uboot/
++ echo 'cpfiles /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/build//uboot/u-boot.bin /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/uboot/'
++ cpfiles /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/build//uboot/spl/u-boot-spl.bin /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/spl/
++ '[' 2 -ne 2 ']'
++ mkdir -p /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/spl/
++ for f in $1
++ '[' -a /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/build//uboot/spl/u-boot-spl.bin ']'
++ cp -af /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/build//uboot/spl/u-boot-spl.bin /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/spl/
++ echo 'cpfiles /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/build//uboot/spl/u-boot-spl.bin /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/spl/'

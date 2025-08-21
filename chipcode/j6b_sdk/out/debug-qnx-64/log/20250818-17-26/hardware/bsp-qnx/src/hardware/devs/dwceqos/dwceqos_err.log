@@ -1,0 +1,9 @@
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devs/dwceqos/dwceqos_pinctrl/src/dwceqos_pinctrl.c: In function 'dwceqos_gpio_rest_by_index':
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devs/dwceqos/dwceqos_pinctrl/src/dwceqos_pinctrl.c:99:30: warning: assignment to 'struct property *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+   99 |                         prop = of_property_read_u32(dev_node, "phy-reset", &gpio);
+      |                              ^
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devs/dwceqos/dwceqos_pinctrl/src/dwceqos_pinctrl.c: In function 'dwceqos_gpio_reset':
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devs/dwceqos/dwceqos_pinctrl/src/dwceqos_pinctrl.c:67:1: warning: control reaches end of non-void function [-Wreturn-type]
+   67 | }
+      | ^
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ar: creating /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devs/dwceqos/dwceqos_pinctrl/aarch64/so.le/libdwceqos_pinctrlS.a

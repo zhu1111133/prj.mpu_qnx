@@ -1,0 +1,91 @@
+
+make  -Caarch64 -fMakefile install 
+make[1]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/aarch64'
+make -j 1 -Cle -fMakefile install
+make[2]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/aarch64/le'
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntoaarch64 -c -O2  -Wc,-Wall -DCONFIG_ARCH_HOBOT_SOC_SIGIB=y -DNDEBUG   -I. -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/aarch64/le -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/aarch64 -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/../../../install/usr/include -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/usr/include    -EL    -DVARIANT_le -DBUILDENV_qss    -Wc,-MT,hrut_remoteproc_log.o -Wc,-MMD -Wc,-MP -Wc,-MF,hrut_remoteproc_log.dep /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_remoteproc_log.c 
+/bin/rm -f  /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/aarch64/le/hrut_remoteproc_log
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntoaarch64 -Wl,--no-keep-memory      -o /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/aarch64/le/hrut_remoteproc_log    hrut_remoteproc_log.o  -L. -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/../../../install/aarch64le/lib -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/../../../install/aarch64le/usr/lib -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/lib -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/usr/lib -Wl,--rpath-link,. -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/../../../install/aarch64le/lib -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/../../../install/aarch64le/usr/lib -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/lib -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/usr/lib      -EL     
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/usemsg -s __USAGENTO -s __USAGE -iVERSION -iTAGID  /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/aarch64/le/hrut_remoteproc_log /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_remoteproc_log.use 
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/qnx_cp -fpc  hrut_remoteproc_log /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/../../../install//aarch64le//bin//hrut_remoteproc_log
+make[2]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/aarch64/le'
+make[1]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/aarch64'
+make  -Chrut_log_utils -fMakefile install  
+make[1]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils'
+make  -Caarch64 -fMakefile install
+make[2]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/aarch64'
+make -j 1 -Cle -fMakefile install
+make[3]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/aarch64/le'
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntoaarch64 -c -O2  -Wc,-Wall -DCONFIG_ARCH_HOBOT_SOC_SIGIB=y -DNDEBUG   -I. -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/aarch64/le -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/aarch64 -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/../../../../external/optee_client/public/ -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/../../../../install/usr/include -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/usr/include    -EL    -DVARIANT_le -DBUILDENV_qss    -Wc,-MT,hrut_log_utils.o -Wc,-MMD -Wc,-MP -Wc,-MF,hrut_log_utils.dep /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/hrut_log_utils.c 
+/bin/rm -f  /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/aarch64/le/hrut_log_utils
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntoaarch64 -Wl,--no-keep-memory      -o /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/aarch64/le/hrut_log_utils    hrut_log_utils.o  -L. -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/../../../../install/aarch64le/lib -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/../../../../install/aarch64le/usr/lib -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/lib -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/usr/lib -Wl,--rpath-link,. -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/../../../../install/aarch64le/lib -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/../../../../install/aarch64le/usr/lib -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/lib -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/usr/lib      -lteec   -EL     
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/usemsg -s __USAGENTO -s __USAGE -iVERSION -iTAGID  /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/aarch64/le/hrut_log_utils /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/hrut_log_utils.use 
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/qnx_cp -fpc  hrut_log_utils /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/../../../../install//aarch64le//bin//hrut_log_utils
+make[3]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/aarch64/le'
+make[2]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/aarch64'
+make[1]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils'
+make  -Chsm_log -fMakefile install  
+make[1]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log'
+make  -Caarch64 -fMakefile install
+make[2]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/aarch64'
+make -j 1 -Cle -fMakefile install
+make[3]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/aarch64/le'
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntoaarch64 -c -O2  -Wc,-Wall -DCONFIG_ARCH_HOBOT_SOC_SIGIB=y -DNDEBUG   -I. -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/aarch64/le -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/aarch64 -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/../../../../external/optee_client/public/ -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/../../../../install/usr/include -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/usr/include    -EL    -DVARIANT_le -DBUILDENV_qss    -Wc,-MT,hsm_log.o -Wc,-MMD -Wc,-MP -Wc,-MF,hsm_log.dep /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/hsm_log.c 
+/bin/rm -f  /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/aarch64/le/hsm_log
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntoaarch64 -Wl,--no-keep-memory      -o /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/aarch64/le/hsm_log    hsm_log.o  -L. -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/../../../../install/aarch64le/lib -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/../../../../install/aarch64le/usr/lib -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/lib -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/usr/lib -Wl,--rpath-link,. -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/../../../../install/aarch64le/lib -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/../../../../install/aarch64le/usr/lib -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/lib -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/usr/lib      -lteec   -EL     
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/usemsg -s __USAGENTO -s __USAGE -iVERSION -iTAGID  /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/aarch64/le/hsm_log /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/hsm_log.use 
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/qnx_cp -fpc  hsm_log /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/../../../../install//aarch64le//bin//hsm_log
+make[3]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/aarch64/le'
+make[2]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/aarch64'
+make[1]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log'
+make  -Coptee_log -fMakefile install
+make[1]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log'
+make  -Caarch64 -fMakefile install
+make[2]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log/aarch64'
+make -j 1 -Cle -fMakefile install
+make[3]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log/aarch64/le'
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntoaarch64 -c -O2  -Wc,-Wall -DCONFIG_ARCH_HOBOT_SOC_SIGIB=y -DNDEBUG   -I. -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log/aarch64/le -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log/aarch64 -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log/../../../../external/optee_client/public/ -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log/../../../../install/usr/include -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/usr/include    -EL    -DVARIANT_le -DBUILDENV_qss    -Wc,-MT,optee_log.o -Wc,-MMD -Wc,-MP -Wc,-MF,optee_log.dep /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log/optee_log.c 
+/bin/rm -f  /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log/aarch64/le/optee_log
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntoaarch64 -Wl,--no-keep-memory      -o /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log/aarch64/le/optee_log    optee_log.o  -L. -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log/../../../../install/aarch64le/lib -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log/../../../../install/aarch64le/usr/lib -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/lib -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/usr/lib -Wl,--rpath-link,. -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log/../../../../install/aarch64le/lib -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log/../../../../install/aarch64le/usr/lib -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/lib -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/usr/lib      -lteec   -EL     
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/usemsg -s __USAGENTO -s __USAGE -iVERSION -iTAGID  /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log/aarch64/le/optee_log /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log/optee_log.use 
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/qnx_cp -fpc  optee_log /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log/../../../../install//aarch64le//bin//optee_log
+make[3]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log/aarch64/le'
+make[2]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log/aarch64'
+make[1]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log'
+make  -Caarch64 -fMakefile all 
+make[1]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/aarch64'
+make -j 1 -Cle -fMakefile all
+make[2]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/aarch64/le'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/aarch64/le'
+make[1]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/aarch64'
+make  -Chrut_log_utils -fMakefile all  
+make[1]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils'
+make  -Caarch64 -fMakefile all
+make[2]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/aarch64'
+make -j 1 -Cle -fMakefile all
+make[3]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/aarch64/le'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/aarch64/le'
+make[2]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils/aarch64'
+make[1]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hrut_log_utils'
+make  -Chsm_log -fMakefile all  
+make[1]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log'
+make  -Caarch64 -fMakefile all
+make[2]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/aarch64'
+make -j 1 -Cle -fMakefile all
+make[3]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/aarch64/le'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/aarch64/le'
+make[2]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/aarch64'
+make[1]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/hsm_log'
+make  -Coptee_log -fMakefile all
+make[1]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log'
+make  -Caarch64 -fMakefile all
+make[2]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log/aarch64'
+make -j 1 -Cle -fMakefile all
+make[3]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log/aarch64/le'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log/aarch64/le'
+make[2]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log/aarch64'
+make[1]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/log/optee_log'

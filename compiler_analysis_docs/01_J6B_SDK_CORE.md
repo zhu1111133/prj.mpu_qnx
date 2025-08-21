@@ -1,0 +1,107 @@
+# J6B SDK Core Module - Compiler Settings Analysis
+
+**Module Path:** `chipcode/j6b_sdk/`  
+**Build System:** Kbuild (Linux kernel-style Makefiles)  
+**Target:** ARM64 bare-metal and secure world  
+
+## Module Overview
+
+The J6B SDK Core provides low-level hardware abstraction and bootloader functionality for the Horizon J6B automotive SoC. This module includes:
+
+### Sub-modules
+1. **U-Boot** - Primary bootloader
+2. **OP-TEE** - Trusted Execution Environment (ARM TrustZone)
+3. **HBBIN** - Hardware-specific binaries and DDR initialization
+4. **HBRE** - Hardware Runtime Environment
+5. **Hardware Drivers** - Low-level device drivers
+6. **External Libraries** - Third-party components
+7. **VDSP Firmware** - Vector DSP firmware
+
+## Overall Compiler Settings
+
+**Primary Toolchain:** ARM GNU Toolchain 12.2  
+**Cross Compiler:** `aarch64-none-linux-gnu-gcc`  
+**Architecture:** ARMv8.2-A (Cortex-A78, Cortex-R52)  
+**Build Mode:** Debug with optimization level 0-1  
+
+### Common Flags Across Sub-modules
+```bash
+# Architecture flags
+-march=armv8.2-a
+-mcpu=cortex-r52 (for R52 components)
+-mcpu=cortex-a78 (for A78 components)
+-mlittle-endian
+
+# Optimization and debug
+-O1 -g (for DDR initialization)
+-O2 (for U-Boot)
+-fno-builtin
+-ffunction-sections -fdata-sections
+
+# Position independent code
+-fpie
+-fstrict-volatile-bitfields
+
+# ARM specific
+-mthumb (for Cortex-R52)
+-mfloat-abi=hard -mfpu=vfpv3-d16
+-mno-unaligned-access
+-mgeneral-regs-only (for DDR)
+
+# Linking
+-nostdlib -static
+```
+
+## Environment Variable System
+
+### Kbuild Variables
+**Available for user customization:**
+```bash
+export KCFLAGS="-additional-c-flags"      # Additional C flags
+export KAFLAGS="-additional-asm-flags"    # Additional assembly flags
+export LDFLAGS_FINAL="-additional-ld-flags" # Additional linker flags
+export CROSS_COMPILE="aarch64-none-linux-gnu-"
+```
+
+### Build Mode Control
+```bash
+export TARGET_MODE=debug    # -g -O0
+export TARGET_MODE=release  # -O3
+```
+
+## Differences Between Sub-modules
+
+### Same Compiler Flags
+- All sub-modules use ARM GNU Toolchain
+- All use little-endian ARM64 architecture
+- All use position-independent code (-fpie)
+- All disable standard library (-nostdlib)
+
+### Different Compiler Flags
+- **U-Boot:** Additional QNX-specific defines (`-D__QNX__`)
+- **OP-TEE:** Optimization level 0 (`CFG_CC_OPT_LEVEL=0`)
+- **HBBIN/DDR:** CPU-specific flags (A78 vs R52)
+
+
+## Detailed Sub-module Documentation
+
+For complete compiler flag analysis of each sub-module:
+
+- [01a_UBOOT_DETAILED.md](01a_UBOOT_DETAILED.md) - Complete U-Boot compiler analysis
+- [01b_OPTEE_DETAILED.md](01b_OPTEE_DETAILED.md) - Complete OP-TEE compiler analysis
+- [01c_HBBIN_DETAILED.md](01c_HBBIN_DETAILED.md) - HBBIN/DDR compiler analysis
+- [01d_EXTERNAL_DETAILED.md](01d_EXTERNAL_DETAILED.md) - External SDK components detailed analysis
+
+## Summary for J6B SDK Core
+
+**Consistent Across All Sub-modules:**
+- ARM64 architecture (ARMv8.2-A)
+- Little-endian byte order
+- Position-independent code where possible
+- Debug information enabled
+- No standard library linking
+
+**Module-Specific Differences:**
+- **U-Boot:** QNX integration, size optimization
+- **OP-TEE:** Security focus, crypto acceleration, debug optimization
+- **HBBIN:** CPU-specific targeting (A78 vs R52)

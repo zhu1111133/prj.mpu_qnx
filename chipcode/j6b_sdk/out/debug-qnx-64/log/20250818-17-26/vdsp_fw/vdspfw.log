@@ -1,0 +1,19 @@
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/build//vdsp_fw out of source build
+start to compile vdsp source:
+vdsp build env XTENSA_ROOT:'/opt/xtensa/XtDevTools/install/tools/RJ-2024.3-linux/XtensaTools' check failed will do fake build
+make -C bsp_project ln_lib
+make[1]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/vdsp_fw/bsp_project'
+ln -sfv vdsp0-debug/j6b/libvdsp0.a /home/khw1sh/mnt/ws/chipcode/j6b_sdk/vdsp_fw/library/vdsp0-debug/j6b/../../
+'/home/khw1sh/mnt/ws/chipcode/j6b_sdk/vdsp_fw/library/vdsp0-debug/j6b/../../libvdsp0.a' -> 'vdsp0-debug/j6b/libvdsp0.a'
+make[1]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/vdsp_fw/bsp_project'
+make -C samples/bsp-sample ln_bin
+make[1]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/vdsp_fw/samples/bsp-sample'
+ln -sfv vdsp0-debug/j6b/vdsp0 /home/khw1sh/mnt/ws/chipcode/j6b_sdk/vdsp_fw/samples/bsp-sample/vdsp0-debug/j6b/../../
+'/home/khw1sh/mnt/ws/chipcode/j6b_sdk/vdsp_fw/samples/bsp-sample/vdsp0-debug/j6b/../../vdsp0' -> 'vdsp0-debug/j6b/vdsp0'
+make[1]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/vdsp_fw/samples/bsp-sample'
+make -C samples/libxi-sample ln_bin
+make[1]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/vdsp_fw/samples/libxi-sample'
+ln -sfv vdsp0-debug/j6b/vdsp0_libxi /home/khw1sh/mnt/ws/chipcode/j6b_sdk/vdsp_fw/samples/libxi-sample/vdsp0-debug/j6b/../../
+'/home/khw1sh/mnt/ws/chipcode/j6b_sdk/vdsp_fw/samples/libxi-sample/vdsp0-debug/j6b/../../vdsp0_libxi' -> 'vdsp0-debug/j6b/vdsp0_libxi'
+make[1]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/vdsp_fw/samples/libxi-sample'
+'samples/libxi-sample/vdsp0_libxi' -> '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/test/samples/platform_samples/source/S83_Sample/S83E04_Module/vdsp_sample/res//q8sample'

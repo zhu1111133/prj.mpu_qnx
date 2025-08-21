@@ -1,0 +1,3 @@
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/basesys-qnx/boardinfo/boardinfo.c:34:20: warning: 'pcie_mode' defined but not used [-Wunused-variable]
+   34 | static const char* pcie_mode; // need transfer
+      |                    ^~~~~~~~~

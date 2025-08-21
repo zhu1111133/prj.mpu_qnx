@@ -1,0 +1,16 @@
+make  -Caarch64 -fMakefile install
+make[1]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/aarch64'
+make -j 1 -Cle -fMakefile install
+make[2]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/aarch64/le'
+cp /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/usr/bin/hobot-log-start /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/usr/bin/hobot-log-rename.py /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/usr/bin/hobot-qnx-kdump /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/usr/bin/hobot-qnx-log.sh /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/usr/bin/hobot-init-hb_hsm_log_server.sh /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/usr/bin/dumpstat /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/../../../install/aarch64le/bin/
+cp /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/usr/bin/hobot-log-j6b-qnx /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/../../../install/aarch64le/bin//hobot-log
+make[2]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/aarch64/le'
+make[1]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/aarch64'
+make  -Caarch64 -fMakefile all
+make[1]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/aarch64'
+make -j 1 -Cle -fMakefile all
+make[2]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/aarch64/le'
+cp /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/usr/bin/hobot-log-start /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/usr/bin/hobot-log-rename.py /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/usr/bin/hobot-qnx-kdump /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/usr/bin/hobot-qnx-log.sh /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/usr/bin/hobot-init-hb_hsm_log_server.sh /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/usr/bin/dumpstat /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/../../../install/aarch64le/bin/
+cp /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/usr/bin/hobot-log-j6b-qnx /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/../../../install/aarch64le/bin//hobot-log
+make[2]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/aarch64/le'
+make[1]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/boot-utils/hb-init-scripts/aarch64'
