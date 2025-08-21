@@ -32,8 +32,7 @@ stages:
       - job: build_${{ parameters.VARIANT.name }}
         displayName: Build and coverity analyze for ${{ parameters.VARIANT.name }}
         timeoutInMinutes: 240
-        pool:
-          name: $(default_pool)
+        pool: $(on_prem_pool)
         workspace:
           clean: all
         container: default_image
