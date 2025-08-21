@@ -34,7 +34,7 @@ steps:
   - task: ExtractFiles@1
     inputs:
       archiveFilePatterns: '$(Build.Repository.LocalPath)/build/coverity.zip'
-      destinationFolder: '$(Build.Repository.LocalPath)/build'
+      destinationFolder: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}'
       cleanDestinationFolder: false
     displayName: Extract build artifacts of coverity project
 
