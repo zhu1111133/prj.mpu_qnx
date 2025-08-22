@@ -1,0 +1,47 @@
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/camsys/../ide/idu/hb_idu_hw.c: In function 'dc_hw_init':
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/camsys/../ide/idu/hb_idu_hw.c:495:1: warning: label 'err_unprepare_dpi_clk' defined but not used [-Wunused-label]
+  495 | err_unprepare_dpi_clk:
+      | ^~~~~~~~~~~~~~~~~~~~~
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/camsys/../ide/idu/hb_idu_hw.c:493:1: warning: label 'err_unprepare_apb_clk' defined but not used [-Wunused-label]
+  493 | err_unprepare_apb_clk:
+      | ^~~~~~~~~~~~~~~~~~~~~
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/camsys/stitch/hobot_dev_stitch_qnx.c: In function 'stitch_thread':
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/camsys/stitch/hobot_dev_stitch_qnx.c:876:56: warning: excess elements in array initializer
+  876 |         static char sth_of_node[STITCH_MAX_NUM][32] = {"videostitch"};
+      |                                                        ^~~~~~~~~~~~~
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/camsys/stitch/hobot_dev_stitch_qnx.c:876:56: note: (near initialization for 'sth_of_node')
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/camsys/stitch/hobot_dev_stitch_qnx.c:886:57: warning: array subscript index is outside array bounds of 'char[0][32]' [-Warray-bounds]
+  886 |         pdev = qnx_drv_register_device_sysfs(sth_of_node[index], NULL,
+      |                                              ~~~~~~~~~~~^~~~~~~
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/camsys/stitch/hobot_dev_stitch_qnx.c:876:21: note: while referencing 'sth_of_node'
+  876 |         static char sth_of_node[STITCH_MAX_NUM][32] = {"videostitch"};
+      |                     ^~~~~~~~~~~
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/camsys/ynr/hobot_dev_ynr_qnx.c: In function 'ynr_thread':
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/camsys/ynr/hobot_dev_ynr_qnx.c:959:53: warning: excess elements in array initializer
+  959 |         static char ynr_of_node[YNR_MAX_NUM][32] = {"ynr1"};
+      |                                                     ^~~~~~
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/camsys/ynr/hobot_dev_ynr_qnx.c:959:53: note: (near initialization for 'ynr_of_node')
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/camsys/ynr/hobot_dev_ynr_qnx.c:969:57: warning: array subscript index is outside array bounds of 'char[0][32]' [-Warray-bounds]
+  969 |         pdev = qnx_drv_register_device_sysfs(ynr_of_node[index], NULL, hobot_ynr_probe, "/sys/class/vps/ynr1_src/");
+      |                                              ~~~~~~~~~~~^~~~~~~
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/camsys/ynr/hobot_dev_ynr_qnx.c:959:21: note: while referencing 'ynr_of_node'
+  959 |         static char ynr_of_node[YNR_MAX_NUM][32] = {"ynr1"};
+      |                     ^~~~~~~~~~~
+error: checkout failed: License server machine is down or not responding.
+ See the system administrator about starting the license server system, or
+ make sure you're referring to the right host (see LM_LICENSE_FILE).
+Feature:       P10F2048
+Hostname:      rb-lic-qnxlm.de.bosch.com
+License path:  6287@rb-lic-qnxlm.de.bosch.com:
+FlexNet Licensing error:-96,7.  System Error: 2 "No such file or directory"
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/camsys/sensor/src/hobot_sensor_dev.c:865:1: warning: data definition has no type or storage class
+  865 | late_initcall_sync(hobot_sensor_module_init); /* PRQA S 0605 */ /* late_initcall_sync macro */
+      | ^~~~~~~~~~~~~~~~~~
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/camsys/sensor/src/hobot_sensor_dev.c:865:1: warning: type defaults to 'int' in declaration of 'late_initcall_sync' [-Wimplicit-int]
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/camsys/sensor/src/hobot_sensor_dev.c:865:1: warning: parameter names (without types) in function declaration
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/camsys/isp/isp_base/isp/fsm/mcfe/module_mcfe/module_mcfe_service.c:61:88: warning: excess elements in array initializer
+   61 | static module_mcfe_sched_mode_t sched_mode[ISP_IP_MAX] = { MODULE_MCFE_SCHED_MODE_MAX, MODULE_MCFE_SCHED_MODE_MAX };
+      |                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/camsys/isp/isp_base/isp/fsm/mcfe/module_mcfe/module_mcfe_service.c:61:88: note: (near initialization for 'sched_mode')
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ar: creating /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/camsys/aarch64/so.le/libcamsysS.a
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ar: creating /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/camsys/stl/aarch64/so.le/libcamsys_stlS.a

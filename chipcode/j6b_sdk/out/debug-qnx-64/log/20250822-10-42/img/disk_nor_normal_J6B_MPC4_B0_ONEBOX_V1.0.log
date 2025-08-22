@@ -1,0 +1,4 @@
+2025-08-22 10:42:27,265 - paral_build.py - info -INFO - start make disk img -> disk_nor_normal_J6B_MPC4_B0_ONEBOX_V1.0
+2025-08-22 10:42:27,265 - paral_build.py - info -INFO - base img /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/disk/flash_disk.img
+2025-08-22 10:42:27,292 - paral_build.py - info -INFO - diff img MCU_a_J6B_MPC4_B0_ONEBOX_V1.0 /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/MCU_J6B_MPC4_B0_ONEBOX_V1.0.img
+2025-08-22 10:42:27,307 - paral_build.py - info -INFO - make disk img -> disk_nor_normal_J6B_MPC4_B0_ONEBOX_V1.0 success

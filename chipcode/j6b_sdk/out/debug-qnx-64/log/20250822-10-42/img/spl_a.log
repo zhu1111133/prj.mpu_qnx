@@ -1,0 +1,3 @@
+2025-08-22 10:42:44,495 - paral_build.py - info -INFO - start make img -> spl_a
+2025-08-22 10:42:44,507 - paral_build.py - info -INFO - CMD: "pack_flash_img.sh add_header_sign /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/img/spl_a.json /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/spl.img ota_signed_img"
+2025-08-22 10:42:44,668 - paral_build.py - info -INFO - make img -> spl_a success

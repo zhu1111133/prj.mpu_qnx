@@ -1,0 +1,7 @@
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/videosys/videosys/hobot_videosys_dev_qnx.c: In function 'hobot_videosys_register_submodule':
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/videosys/videosys/hobot_videosys_dev_qnx.c:372:9: warning: 'jpu_tid' may be used uninitialized [-Wmaybe-uninitialized]
+  372 |         pthread_join(jpu_tid, NULL);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/videosys/videosys/hobot_videosys_dev_qnx.c:356:28: note: 'jpu_tid' was declared here
+  356 |         pthread_t vpu_tid, jpu_tid;
+      |                            ^~~~~~~

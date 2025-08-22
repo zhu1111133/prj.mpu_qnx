@@ -1,0 +1,10 @@
+2025-08-22 10:42:26,774 - paral_build.py - info -INFO - start make img -> uboot_a
+2025-08-22 10:42:26,779 - paral_build.py - info -INFO - CMD: "mk_hb_img.py /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/uboot/u-boot.bin /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/uboot/u-boot.img.bin  /home/khw1sh/mnt/ws/chipcode/j6b_sdk/device/horizon/j6/secure_keys_files/spl_rsa_common_img_priv.pem 0xAB200000 1 /home/khw1sh/mnt/ws/chipcode/j6b_sdk/device/horizon/j6/secure_keys_files/spl_rsa_common_img_pub.der.sign 0 0 3 BL33"
+Index: 0 Character: B
+Index: 1 Character: L
+Index: 2 Character: 3
+Index: 3 Character: 3
+HBIMG_V3(load_addr= 0xab200000, antirollback_version=1)
+64
+512
+2025-08-22 10:42:27,166 - paral_build.py - info -INFO - make img -> uboot_a success

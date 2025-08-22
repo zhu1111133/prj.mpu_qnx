@@ -1,0 +1,19 @@
+2025-08-22 10:42:27,258 - paral_build.py - info -INFO - start make disk img -> disk_nor_normal
+2025-08-22 10:42:27,258 - paral_build.py - info -INFO - sub fpt img /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/fpt.img
+2025-08-22 10:42:27,259 - paral_build.py - info -INFO - sub IVF img empty
+2025-08-22 10:42:27,259 - paral_build.py - info -INFO - sub IVF img empty
+2025-08-22 10:42:27,259 - paral_build.py - info -INFO - sub HB_APDP img empty
+2025-08-22 10:42:27,259 - paral_build.py - info -INFO - sub keystorage img empty
+2025-08-22 10:42:27,259 - paral_build.py - info -INFO - sub HSM_FW_a img /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/HSM_FW.img
+2025-08-22 10:42:27,260 - paral_build.py - info -INFO - sub HSM_FW_a img /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/HSM_FW.img
+2025-08-22 10:42:27,261 - paral_build.py - info -INFO - sub keyimage_a img /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/keyimage.img
+2025-08-22 10:42:27,261 - paral_build.py - info -INFO - sub keyimage_a img /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/keyimage.img
+2025-08-22 10:42:27,261 - paral_build.py - info -INFO - sub SBL_a img /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/SBL.img
+2025-08-22 10:42:27,262 - paral_build.py - info -INFO - sub SBL_a img /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/SBL.img
+2025-08-22 10:42:27,262 - paral_build.py - info -INFO - sub spl_a img /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/spl.img
+2025-08-22 10:42:27,263 - paral_build.py - info -INFO - sub spl_a img /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/spl.img
+2025-08-22 10:42:27,263 - paral_build.py - info -INFO - sub MCU_a img /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/MCU.img
+2025-08-22 10:42:27,264 - paral_build.py - info -INFO - sub MCU_a img /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/MCU.img
+2025-08-22 10:42:27,265 - paral_build.py - info -INFO - sub noota img empty
+2025-08-22 10:42:27,265 - paral_build.py - info -INFO - sub recovery img empty
+2025-08-22 10:42:27,265 - paral_build.py - info -INFO - make disk img -> disk_nor_normal success

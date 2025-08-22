@@ -1,0 +1,18 @@
+make  -Caarch64 -fMakefile install
+make[1]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac/aarch64'
+make -j 1 -Cle -fMakefile install
+make[2]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac/aarch64/le'
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntoaarch64 -c -O2  -Wc,-Wall -DCONFIG_ARCH_HOBOT_SOC_SIGIB=y -DNDEBUG   -I. -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac/aarch64/le -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac/aarch64 -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac/../qveeprom/ -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac/../../../install/usr/include -I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/usr/include    -EL    -DVARIANT_le -DBUILDENV_qss    -Wc,-MT,hrut_mac.o -Wc,-MMD -Wc,-MP -Wc,-MF,hrut_mac.dep /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac/hrut_mac.c 
+/bin/rm -f  /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac/aarch64/le/hrut_mac
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/qcc -Vgcc_ntoaarch64 -Wl,--no-keep-memory      -o /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac/aarch64/le/hrut_mac    hrut_mac.o  -L. -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac/../../../install/aarch64le/lib -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac/../../../install/aarch64le/usr/lib -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/lib -L/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/usr/lib -Wl,--rpath-link,. -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac/../../../install/aarch64le/lib -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac/../../../install/aarch64le/usr/lib -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/lib -Wl,--rpath-link,/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/usr/lib      -lqveeprom   -EL     
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/usemsg -s __USAGENTO -s __USAGE -iVERSION -iTAGID  /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac/aarch64/le/hrut_mac /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac/hrut_mac.use 
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/qnx_cp -fpc  hrut_mac /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac/../../../install/aarch64le/bin/hrut_mac
+make[2]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac/aarch64/le'
+make[1]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac/aarch64'
+make  -Caarch64 -fMakefile all
+make[1]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac/aarch64'
+make -j 1 -Cle -fMakefile all
+make[2]: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac/aarch64/le'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac/aarch64/le'
+make[1]: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/hbutils/hrut_mac/aarch64'

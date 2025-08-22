@@ -1,0 +1,46 @@
+2025-08-22 10:42:26,775 - paral_build.py - info -INFO - start make img -> boot_a
+2025-08-22 10:42:26,780 - paral_build.py - info -INFO - CMD: "make -Chardware/minsys-qnx/images"
+make: Entering directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/minsys-qnx/images'
+/bin/rm -f  *.bin *.sym ssh_host_*_key*
+mkifs -vvvv -r../../../install  hobot_j6b.build ifs-hobot-j6b.bin
+make: Leaving directory '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/minsys-qnx/images'
+2025-08-22 10:42:37,011 - paral_build.py - info -INFO - CMD: "[ -d /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/boot ] || mkdir -p /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/boot"
+2025-08-22 10:42:37,013 - paral_build.py - info -INFO - CMD: "cp /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/minsys-qnx/images/ifs-hobot-j6b.bin /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/boot/"
+2025-08-22 10:42:37,021 - paral_build.py - info -INFO - CMD: "[ -d /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/boot/hobot ] || mkdir -p /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/boot/hobot"
+2025-08-22 10:42:37,023 - paral_build.py - info -INFO - CMD: "cp /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/build/hbbin/qnxdts/* /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/boot/hobot"
+2025-08-22 10:42:37,024 - paral_build.py - info -INFO - CMD: "cp -r /home/khw1sh/mnt/ws/chipcode/j6b_sdk/device/horizon/j6/extlinux/ /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/boot/"
+2025-08-22 10:42:37,027 - paral_build.py - info -INFO - CMD: "['mkfs.ext4 -O ^has_journal -b 4096 -t ext4 /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/boot.img                        -d /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/boot/ 60m']"
+mke2fs 1.46.5 (30-Dec-2021)
+Creating regular file /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/boot.img
+Creating filesystem with 15360 4k blocks and 15360 inodes
+
+Allocating group tables: 0/1   done                            
+Writing inode tables: 0/1   done                            
+Copying files into the device: done
+Writing superblocks and filesystem accounting information: 0/1   done
+
+2025-08-22 10:42:37,068 - paral_build.py - info -INFO - CMD: "['resize2fs -M /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/boot.img']"
+resize2fs 1.46.5 (30-Dec-2021)
+Resizing the filesystem on /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/boot.img to 4868 (4k) blocks.
+The filesystem on /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/boot.img is now 4868 (4k) blocks long.
+
+2025-08-22 10:42:37,080 - paral_build.py - info -INFO - CMD: "pack_avb_img.sh boot boot"
++ cmdline=
++ '[' -z /home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/hobot_tools/secure_tools//avb ']'
++ cd /home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/hobot_tools/secure_tools//avb/
++ part_type=boot
++ part_name=boot
++ '[' boot = boot ']'
++ pack_avb_boot boot
++ local part_name=boot
++ [[ boot == *_r ]]
++ local avb_out_dir=/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta
++ local part_basename=boot
++ local boot_img=/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/boot.img
+++ GPTParse.py -s boot_a:size
++ boot_size=62914560
++ mkdir -p /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta
++ echo 'avbtool add_hashtree_footer to boot.img'
+avbtool add_hashtree_footer to boot.img
++ python3 avbtool add_hash_footer --partition_name boot --partition_size 62914560 --image /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/boot.img --signing_helper_with_files /home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/hobot_tools/secure_tools//avb_pack.sh --output_vbmeta_image /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/vbmeta_boot.img --key /home/khw1sh/mnt/ws/chipcode/j6b_sdk/device/horizon/j6/secure_keys_files/avb/shared.priv.pem --algorithm SHA256_RSA4096
+2025-08-22 10:42:37,256 - paral_build.py - info -INFO - make img -> boot_a success

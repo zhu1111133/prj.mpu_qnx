@@ -1,0 +1,132 @@
+2025-08-22 10:42:43,174 - paral_build.py - info -INFO - start make img -> vbmeta_a
+2025-08-22 10:42:43,175 - paral_build.py - info -INFO - CMD: "pack_avb_img.sh vbmeta vbmeta"
++ cmdline=
++ '[' -z /home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/hobot_tools/secure_tools//avb ']'
++ cd /home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/hobot_tools/secure_tools//avb/
++ part_type=vbmeta
++ part_name=vbmeta
++ '[' vbmeta = boot ']'
++ '[' vbmeta = fs ']'
++ '[' vbmeta = system ']'
++ '[' vbmeta = verifysetup ']'
++ '[' vbmeta = vbmeta ']'
++ pack_avb_vbmeta vbmeta
++ [[ vbmeta == *_r ]]
++ local part_name=vbmeta
++ local vbmeta_img=/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/vbmeta.img
++ local avb_out_dir=/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta
++ local 'include_boot=--include_descriptors_from_image /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/vbmeta_boot.img'
++ '[' y '!=' y ']'
+++ gen_dm_verity_cmdline system '$(SYSTEM_PART)'
+++ local part_name=system
+++ local VERITY_SB_SIZE=32768
++++ GPTParse.py -s system_a:part_num
+++ local dev_part_num=15
++++ GPTParse.py -s system_verity_a:part_num
+--- Logging error ---
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/logging/__init__.py", line 1100, in emit
+    msg = self.format(record)
+  File "/usr/lib/python3.10/logging/__init__.py", line 943, in format
+    return fmt.format(record)
+  File "/usr/lib/python3.10/logging/__init__.py", line 678, in format
+    record.message = record.getMessage()
+  File "/usr/lib/python3.10/logging/__init__.py", line 368, in getMessage
+    msg = msg % self.args
+TypeError: not all arguments converted during string formatting
+Call stack:
+  File "/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/hobot_tools/partition_tools/GPTParse.py", line 384, in <module>
+    main(sys.argv)
+  File "/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/hobot_tools/partition_tools/GPTParse.py", line 369, in main
+    search_part(arg[0], arg[1])
+  File "/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/hobot_tools/partition_tools/GPTParse.py", line 325, in search_part
+    logging.error(part, "not in ", g_env["gpt_config"])
+Message: 'system_verity_a'
+Arguments: ('not in ', '/home/khw1sh/mnt/ws/chipcode/j6b_sdk/device/horizon/j6/partition_config_files/j6b-gpt.json')
+++ local hash_part_num=
+++ local part_img=/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/system.img
+++ local hash_img=/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/system_verity.img
+++ local hash_txt=/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt
++++ stat -c %s /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/system.img
+++ local image_size=314572800
+++ local hash_start_block=1
+++ local data_len=614400
+++ dd if=/dev/zero of=/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/system_verity.img bs=1M count=100
+100+0 records in
+100+0 records out
+104857600 bytes (105 MB, 100 MiB) copied, 0.0563973 s, 1.9 GB/s
+++ veritysetup -v --debug format /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/system.img /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/system_verity.img
++++ parse_value /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt Root
++++ local hash_txt=/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt
++++ local label=Root
++++ cat /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt
++++ grep Root
++++ awk -F: '{print $2}'
++++ sed 's/^[ \t]*//;s/[ \t]*$//'
+++ local roothash=90c66c3cef1c3e3dd08e6431b91617f95d87d526a3e1dc743e8d70b610e03301
++++ parse_value /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt 'Hash type'
++++ local hash_txt=/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt
++++ local 'label=Hash type'
++++ cat /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt
++++ grep 'Hash type'
++++ awk -F: '{print $2}'
++++ sed 's/^[ \t]*//;s/[ \t]*$//'
+++ local hashtype=1
++++ parse_value /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt UUID
++++ local hash_txt=/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt
++++ local label=UUID
++++ cat /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt
++++ grep UUID
++++ awk -F: '{print $2}'
++++ sed 's/^[ \t]*//;s/[ \t]*$//'
+++ local uuid=6199750e-ab72-4028-b8c5-6fdcd6be8273
++++ parse_value /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt 'Data blocks'
++++ local hash_txt=/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt
++++ local 'label=Data blocks'
++++ cat /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt
++++ grep 'Data blocks'
++++ awk -F: '{print $2}'
++++ sed 's/^[ \t]*//;s/[ \t]*$//'
+++ local data_blks=76800
++++ parse_value /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt 'Data block size'
++++ local hash_txt=/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt
++++ local 'label=Data block size'
++++ cat /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt
++++ grep 'Data block size'
++++ awk -F: '{print $2}'
++++ sed 's/^[ \t]*//;s/[ \t]*$//'
+++ local data_blk_size=4096
++++ parse_value /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt 'Hash block size'
++++ local hash_txt=/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt
++++ local 'label=Hash block size'
++++ cat /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt
++++ grep 'Hash block size'
++++ awk -F: '{print $2}'
++++ sed 's/^[ \t]*//;s/[ \t]*$//'
+++ local hash_blk_size=4096
++++ parse_value /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt 'Hash algorithm'
++++ local hash_txt=/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt
++++ local 'label=Hash algorithm'
++++ cat /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt
++++ grep 'Hash algorithm'
++++ awk -F: '{print $2}'
++++ sed 's/^[ \t]*//;s/[ \t]*$//'
+++ local algorithm=sha256
++++ parse_value /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt Salt
++++ local hash_txt=/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt
++++ local label=Salt
++++ cat /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/hash_system.txt
++++ grep Salt
++++ awk -F: '{print $2}'
++++ sed 's/^[ \t]*//;s/[ \t]*$//'
+++ local salt=6bb2ffda630a40c0e633dfb58ec3de2d967c55c9fd09def483b89b56aab83043
+++ '[' y = y ']'
+++ cmdline='dm-verity,,,ro,0 614400 verity 1 $(SYSTEM_PART) $(SYSTEM_VERITY_PART) 4096 4096 76800 1 sha256 90c66c3cef1c3e3dd08e6431b91617f95d87d526a3e1dc743e8d70b610e03301 6bb2ffda630a40c0e633dfb58ec3de2d967c55c9fd09def483b89b56aab83043'
++++ echo bootverify dm-verity open 'dm-mod.waitfor=$(SYSTEM_PART),$(SYSTEM_VERITY_PART)' 'dm-mod.create="dm-verity,,,ro,0' 614400 verity 1 '$(SYSTEM_PART)' '$(SYSTEM_VERITY_PART)' 4096 4096 76800 1 sha256 90c66c3cef1c3e3dd08e6431b91617f95d87d526a3e1dc743e8d70b610e03301 6bb2ffda630a40c0e633dfb58ec3de2d967c55c9fd09def483b89b56aab83043 1 '$(ANDROID_VERITY_MODE)"' root=/dev/dm-0
+++ cmdline='bootverify dm-verity open dm-mod.waitfor=$(SYSTEM_PART),$(SYSTEM_VERITY_PART) dm-mod.create="dm-verity,,,ro,0 614400 verity 1 $(SYSTEM_PART) $(SYSTEM_VERITY_PART) 4096 4096 76800 1 sha256 90c66c3cef1c3e3dd08e6431b91617f95d87d526a3e1dc743e8d70b610e03301 6bb2ffda630a40c0e633dfb58ec3de2d967c55c9fd09def483b89b56aab83043 1 $(ANDROID_VERITY_MODE)" root=/dev/dm-0'
+++ echo bootverify dm-verity open 'dm-mod.waitfor=$(SYSTEM_PART),$(SYSTEM_VERITY_PART)' 'dm-mod.create="dm-verity,,,ro,0' 614400 verity 1 '$(SYSTEM_PART)' '$(SYSTEM_VERITY_PART)' 4096 4096 76800 1 sha256 90c66c3cef1c3e3dd08e6431b91617f95d87d526a3e1dc743e8d70b610e03301 6bb2ffda630a40c0e633dfb58ec3de2d967c55c9fd09def483b89b56aab83043 1 '$(ANDROID_VERITY_MODE)"' root=/dev/dm-0
+++ echo bootverify dm-verity open 'dm-mod.waitfor=$(SYSTEM_PART),$(SYSTEM_VERITY_PART)' 'dm-mod.create="dm-verity,,,ro,0' 614400 verity 1 '$(SYSTEM_PART)' '$(SYSTEM_VERITY_PART)' 4096 4096 76800 1 sha256 90c66c3cef1c3e3dd08e6431b91617f95d87d526a3e1dc743e8d70b610e03301 6bb2ffda630a40c0e633dfb58ec3de2d967c55c9fd09def483b89b56aab83043 1 '$(ANDROID_VERITY_MODE)"' root=/dev/dm-0
++ cmdline='bootverify dm-verity open dm-mod.waitfor=$(SYSTEM_PART),$(SYSTEM_VERITY_PART) dm-mod.create="dm-verity,,,ro,0 614400 verity 1 $(SYSTEM_PART) $(SYSTEM_VERITY_PART) 4096 4096 76800 1 sha256 90c66c3cef1c3e3dd08e6431b91617f95d87d526a3e1dc743e8d70b610e03301 6bb2ffda630a40c0e633dfb58ec3de2d967c55c9fd09def483b89b56aab83043 1 $(ANDROID_VERITY_MODE)" root=/dev/dm-0'
++ '[' y '!=' y ']'
++ python3 avbtool make_vbmeta_image --output /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/vbmeta.img --signing_helper_with_files /home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/hobot_tools/secure_tools//avb_pack.sh --algorithm SHA256_RSA4096 --key /home/khw1sh/mnt/ws/chipcode/j6b_sdk/device/horizon/j6/secure_keys_files/avb/shared.priv.pem --kernel_cmdline 'bootverify dm-verity open dm-mod.waitfor=$(SYSTEM_PART),$(SYSTEM_VERITY_PART) dm-mod.create="dm-verity,,,ro,0 614400 verity 1 $(SYSTEM_PART) $(SYSTEM_VERITY_PART) 4096 4096 76800 1 sha256 90c66c3cef1c3e3dd08e6431b91617f95d87d526a3e1dc743e8d70b610e03301 6bb2ffda630a40c0e633dfb58ec3de2d967c55c9fd09def483b89b56aab83043 1 $(ANDROID_VERITY_MODE)" root=/dev/dm-0' --include_descriptors_from_image /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/vbmeta/vbmeta_boot.img
+2025-08-22 10:42:43,966 - paral_build.py - info -INFO - make img -> vbmeta_a success

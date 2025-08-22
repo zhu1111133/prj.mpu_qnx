@@ -1,0 +1,5 @@
+2025-08-22 10:42:27,265 - paral_build.py - info -INFO - start make disk img -> disk_nor_normal_nose
+2025-08-22 10:42:27,266 - paral_build.py - info -INFO - base img /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/disk/flash_disk.img
+2025-08-22 10:42:27,292 - paral_build.py - info -INFO - diff img fpt_nose /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/fpt_nose.img
+2025-08-22 10:42:27,295 - paral_build.py - info -INFO - diff img SBL_nose /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/SBL_nose.img
+2025-08-22 10:42:27,306 - paral_build.py - info -INFO - make disk img -> disk_nor_normal_nose success

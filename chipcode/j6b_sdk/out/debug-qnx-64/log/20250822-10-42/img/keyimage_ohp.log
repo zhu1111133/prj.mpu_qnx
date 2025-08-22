@@ -1,0 +1,6 @@
+2025-08-22 10:42:44,493 - paral_build.py - info -INFO - start make img -> keyimage_ohp
+2025-08-22 10:42:44,507 - paral_build.py - info -INFO - CMD: "pack_flash_img.sh add_header_sign /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/img/keyimage_ohp.json /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/keyimage_ohp.img ota_signed_img"
+2025-08-22 10:42:44,580 - hb_sec.py - encrypt - INFO - encrypt img exit
+2025-08-22 10:42:44,581 - pack_flash_img.py - to_img - INFO - encrpty code finish
+2025-08-22 10:42:44,581 - hb_sec.py - encrypt - INFO - encrypt img exit
+2025-08-22 10:42:44,664 - paral_build.py - info -INFO - make img -> keyimage_ohp success

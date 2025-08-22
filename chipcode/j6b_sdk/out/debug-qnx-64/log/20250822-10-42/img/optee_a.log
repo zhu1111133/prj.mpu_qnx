@@ -1,0 +1,10 @@
+2025-08-22 10:42:26,774 - paral_build.py - info -INFO - start make img -> optee_a
+2025-08-22 10:42:26,777 - paral_build.py - info -INFO - CMD: "mk_hb_img.py /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/optee/debug/tee-pager_v2.bin /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/optee/debug/tee-pager_v2.img.bin /home/khw1sh/mnt/ws/chipcode/j6b_sdk/device/horizon/j6/secure_keys_files/spl_rsa_common_img_priv.pem 0xA2000000 1 /home/khw1sh/mnt/ws/chipcode/j6b_sdk/device/horizon/j6/secure_keys_files/spl_rsa_common_img_pub.der.sign 0 0 3 BL32"
+Index: 0 Character: B
+Index: 1 Character: L
+Index: 2 Character: 3
+Index: 3 Character: 2
+HBIMG_V3(load_addr= 0xa2000000, antirollback_version=1)
+64
+512
+2025-08-22 10:42:27,197 - paral_build.py - info -INFO - make img -> optee_a success

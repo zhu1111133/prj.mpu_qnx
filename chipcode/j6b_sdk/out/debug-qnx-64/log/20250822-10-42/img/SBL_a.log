@@ -1,0 +1,6 @@
+2025-08-22 10:42:44,493 - paral_build.py - info -INFO - start make img -> SBL_a
+2025-08-22 10:42:44,507 - paral_build.py - info -INFO - CMD: "pack_flash_img.sh add_header_sign /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/img/SBL_a.json /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/SBL.img ota_signed_img"
+2025-08-22 10:42:44,577 - hb_sec.py - encrypt - INFO - encrypt img exit
+2025-08-22 10:42:44,577 - pack_flash_img.py - to_img - INFO - encrpty code finish
+2025-08-22 10:42:44,578 - hb_sec.py - encrypt - INFO - encrypt img exit
+2025-08-22 10:42:44,659 - paral_build.py - info -INFO - make img -> SBL_a success

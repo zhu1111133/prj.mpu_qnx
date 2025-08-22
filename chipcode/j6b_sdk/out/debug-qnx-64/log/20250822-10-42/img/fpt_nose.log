@@ -1,0 +1,3 @@
+2025-08-22 10:42:44,648 - paral_build.py - info -INFO - start make img -> fpt_nose
+2025-08-22 10:42:44,649 - paral_build.py - info -INFO - CMD: "pack_flash_img.sh add_header_sign /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/img/fpt_nose.json /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/fpt_nose.img ota_signed_img"
+2025-08-22 10:42:44,756 - paral_build.py - info -INFO - make img -> fpt_nose success

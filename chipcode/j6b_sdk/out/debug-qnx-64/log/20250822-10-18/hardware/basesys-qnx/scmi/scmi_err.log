@@ -1,0 +1,3 @@
+/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hardware/basesys-qnx/scmi/scmi_smc/scmi_smc_main.c:38:12: warning: 'smmu_power_on' defined but not used [-Wunused-function]
+   38 | static int smmu_power_on(struct hb_scmi_server *scmi_server)
+      |            ^~~~~~~~~~~~~

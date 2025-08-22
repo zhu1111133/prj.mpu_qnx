@@ -1,0 +1,71 @@
+2025-08-22 10:42:44,479 - partitions.py - parse_img_mod - INFO - start parse part fpt
+2025-08-22 10:42:44,480 - partitions.py - parse_img_mod - INFO - start parse part IVF
+2025-08-22 10:42:44,480 - partitions.py - parse_img_mod - INFO - start parse part HB_APDP
+2025-08-22 10:42:44,480 - partitions.py - parse_img_mod - INFO - start parse part keystorage
+2025-08-22 10:42:44,480 - partitions.py - parse_img_mod - INFO - start parse part HSM_FW_a
+2025-08-22 10:42:44,480 - partitions.py - parse_img_mod - INFO - start parse part keyimage_a
+2025-08-22 10:42:44,480 - partitions.py - parse_img_mod - INFO - start parse part SBL_a
+2025-08-22 10:42:44,480 - partitions.py - parse_img_mod - INFO - start parse part spl_a
+2025-08-22 10:42:44,480 - partitions.py - parse_img_mod - INFO - start parse part MCU_a
+2025-08-22 10:42:44,480 - partitions.py - parse_img_mod - INFO - start parse part noota
+2025-08-22 10:42:44,480 - partitions.py - parse_img_mod - INFO - start parse part recovery
+2025-08-22 10:42:44,489 - paral_build.py - info - INFO - start make gpt -> gpt_emmc_normal
+2025-08-22 10:42:44,489 - paral_build.py - info - INFO - start make img -> fpt
+2025-08-22 10:42:44,491 - paral_build.py - info - INFO - start make img -> IVF
+2025-08-22 10:42:44,491 - paral_build.py - info - INFO - start make img -> HB_APDP
+2025-08-22 10:42:44,492 - paral_build.py - info - INFO - start make img -> keyimage_a
+2025-08-22 10:42:44,491 - paral_build.py - info - INFO - start make img -> keystorage
+2025-08-22 10:42:44,492 - paral_build.py - info - INFO - start make img -> HSM_FW_a
+2025-08-22 10:42:44,493 - paral_build.py - info - INFO - IVF have not img or make by other
+2025-08-22 10:42:44,493 - paral_build.py - info - INFO - start make img -> keyimage_ohp
+2025-08-22 10:42:44,495 - paral_build.py - info - INFO - start make img -> spl_a
+2025-08-22 10:42:44,493 - paral_build.py - info - INFO - start make img -> SBL_a
+2025-08-22 10:42:44,495 - paral_build.py - info - INFO - start make img -> MCU_a
+2025-08-22 10:42:44,495 - paral_build.py - info - INFO - HB_APDP have not img or make by other
+2025-08-22 10:42:44,497 - paral_build.py - info - INFO - start make img -> recovery
+2025-08-22 10:42:44,496 - paral_build.py - info - INFO - start make img -> noota
+2025-08-22 10:42:44,496 - paral_build.py - info - INFO - start make img -> MCU_a_J6B_MPC4_B0_ONEBOX_V1.0
+2025-08-22 10:42:44,497 - paral_build.py - info - INFO - keystorage have not img or make by other
+2025-08-22 10:42:44,501 - paral_build.py - info - INFO - CMD: "pack_flash_img.sh add_header_sign /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/img/fpt.json /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/fpt.img ota_signed_img"
+2025-08-22 10:42:44,503 - paral_build.py - info - INFO - CMD: "pack_flash_img.sh add_header_sign /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/img/keyimage_a.json /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/keyimage.img ota_signed_img"
+2025-08-22 10:42:44,504 - gen_gpt.py - creat_gpt_img - INFO - /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/gpt_main.img make success
+2025-08-22 10:42:44,504 - paral_build.py - info - INFO - noota have not img or make by other
+2025-08-22 10:42:44,504 - paral_build.py - info - INFO - recovery have not img or make by other
+2025-08-22 10:42:44,505 - paral_build.py - info - INFO - CMD: "pack_flash_img.sh add_header_sign /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/img/HSM_FW_a.json /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/HSM_FW.img ota_signed_img"
+2025-08-22 10:42:44,506 - gen_gpt.py - creat_gpt_img - INFO - /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/gpt_backup.img make success
+2025-08-22 10:42:44,507 - paral_build.py - info - INFO - CMD: "pack_flash_img.sh add_header_sign /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/img/MCU_a.json /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/MCU.img ota_signed_img"
+2025-08-22 10:42:44,507 - paral_build.py - info - INFO - CMD: "pack_flash_img.sh add_header_sign /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/img/keyimage_ohp.json /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/keyimage_ohp.img ota_signed_img"
+2025-08-22 10:42:44,507 - paral_build.py - info - INFO - CMD: "pack_flash_img.sh add_header_sign /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/img/SBL_a.json /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/SBL.img ota_signed_img"
+2025-08-22 10:42:44,507 - paral_build.py - info - INFO - CMD: "pack_flash_img.sh add_header_sign /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/img/spl_a.json /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/spl.img ota_signed_img"
+2025-08-22 10:42:44,508 - paral_build.py - info - INFO - make gpt -> gpt_emmc_normal success
+2025-08-22 10:42:44,509 - paral_build.py - info - INFO - CMD: "pack_flash_img.sh add_header_sign /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/img/MCU_a_J6B_MPC4_B0_ONEBOX_V1.0.json /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/MCU_J6B_MPC4_B0_ONEBOX_V1.0.img ota_signed_img"
+2025-08-22 10:42:44,648 - paral_build.py - info - INFO - make img -> fpt success
+2025-08-22 10:42:44,648 - paral_build.py - info - INFO - start make img -> fpt_nose
+2025-08-22 10:42:44,649 - paral_build.py - info - INFO - CMD: "pack_flash_img.sh add_header_sign /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/img/fpt_nose.json /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/fpt_nose.img ota_signed_img"
+2025-08-22 10:42:44,649 - paral_build.py - info - INFO - make img -> HSM_FW_a success
+2025-08-22 10:42:44,659 - paral_build.py - info - INFO - make img -> keyimage_a success
+2025-08-22 10:42:44,659 - paral_build.py - info - INFO - make img -> SBL_a success
+2025-08-22 10:42:44,659 - paral_build.py - info - INFO - start make img -> SBL_nose
+2025-08-22 10:42:44,660 - paral_build.py - info - INFO - CMD: "pack_flash_img.sh add_header_sign /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/img/SBL_nose.json /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/SBL_nose.img ota_signed_img"
+2025-08-22 10:42:44,664 - paral_build.py - info - INFO - make img -> keyimage_ohp success
+2025-08-22 10:42:44,668 - paral_build.py - info - INFO - make img -> spl_a success
+2025-08-22 10:42:44,670 - paral_build.py - info - INFO - make img -> MCU_a_J6B_MPC4_B0_ONEBOX_V1.0 success
+2025-08-22 10:42:44,675 - paral_build.py - info - INFO - make img -> MCU_a success
+2025-08-22 10:42:44,756 - paral_build.py - info - INFO - make img -> fpt_nose success
+2025-08-22 10:42:44,770 - paral_build.py - info - INFO - make img -> SBL_nose success
+2025-08-22 10:42:45,001 - paral_build.py - debug - DEBUG - module recovery is over 
+2025-08-22 10:42:45,001 - paral_build.py - debug - DEBUG - module noota is over 
+2025-08-22 10:42:45,001 - paral_build.py - debug - DEBUG - module MCU_a_J6B_MPC4_B0_ONEBOX_V1.0 is over 
+2025-08-22 10:42:45,002 - paral_build.py - debug - DEBUG - module MCU_a is over 
+2025-08-22 10:42:45,002 - paral_build.py - debug - DEBUG - module spl_a is over 
+2025-08-22 10:42:45,002 - paral_build.py - debug - DEBUG - module SBL_nose is over 
+2025-08-22 10:42:45,002 - paral_build.py - debug - DEBUG - module SBL_a is over 
+2025-08-22 10:42:45,002 - paral_build.py - debug - DEBUG - module keyimage_ohp is over 
+2025-08-22 10:42:45,002 - paral_build.py - debug - DEBUG - module keyimage_a is over 
+2025-08-22 10:42:45,002 - paral_build.py - debug - DEBUG - module HSM_FW_a is over 
+2025-08-22 10:42:45,002 - paral_build.py - debug - DEBUG - module keystorage is over 
+2025-08-22 10:42:45,003 - paral_build.py - debug - DEBUG - module HB_APDP is over 
+2025-08-22 10:42:45,003 - paral_build.py - debug - DEBUG - module IVF is over 
+2025-08-22 10:42:45,003 - paral_build.py - debug - DEBUG - module fpt_nose is over 
+2025-08-22 10:42:45,003 - paral_build.py - debug - DEBUG - module fpt is over 
+2025-08-22 10:42:45,003 - paral_build.py - debug - DEBUG - module gpt_emmc_normal is over 

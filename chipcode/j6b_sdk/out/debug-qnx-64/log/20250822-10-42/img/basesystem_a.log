@@ -1,0 +1,5 @@
+2025-08-22 10:42:37,257 - paral_build.py - info -INFO - start make img -> basesystem_a
+2025-08-22 10:42:37,257 - paral_build.py - info -INFO - CMD: "[ -d /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/basesystem/ ] || mkdir -p /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/basesystem/"
+2025-08-22 10:42:37,258 - paral_build.py - info -INFO - CMD: "[ ! -d /home/khw1sh/mnt/ws/chipcode/j6b_sdk/install/aarch64le/hobot ] && exit 0 || cp -r /home/khw1sh/mnt/ws/chipcode/j6b_sdk/install/aarch64le/hobot/* /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/basesystem"
+2025-08-22 10:42:37,272 - paral_build.py - info -INFO - CMD: "/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/mkqnx6fsimg /home/khw1sh/mnt/ws/chipcode/j6b_sdk/device/horizon/j6/buildfile/basesystem.build /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy/basesystem /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/basesystem.img"
+2025-08-22 10:42:37,376 - paral_build.py - info -INFO - make img -> basesystem_a success
