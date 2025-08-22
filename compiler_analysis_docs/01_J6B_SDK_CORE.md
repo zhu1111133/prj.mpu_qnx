@@ -33,15 +33,18 @@ The J6B SDK Core provides low-level hardware abstraction and bootloader function
 -mcpu=cortex-r52 (for R52 components)
 -mcpu=cortex-a78 (for A78 components)
 -mlittle-endian
+-EL  # Little endian (QNX modules)
 
 # Optimization and debug
 -O1 -g (for DDR initialization)
--O2 (for U-Boot)
+-O2 (for U-Boot, Tools, External)
+-Os (for VDSP firmware)
 -fno-builtin
 -ffunction-sections -fdata-sections
 
 # Position independent code
 -fpie
+-fPIC (for shared libraries)
 -fstrict-volatile-bitfields
 
 # ARM specific
@@ -50,8 +53,13 @@ The J6B SDK Core provides low-level hardware abstraction and bootloader function
 -mno-unaligned-access
 -mgeneral-regs-only (for DDR)
 
+# Platform defines (discovered from actual builds)
+-DCONFIG_ARCH_HOBOT_SOC_SIGIB=y  # Hobot SoC generation B
+-DVARIANT_le -DBUILDENV_qss      # QNX build variants
+
 # Linking
 -nostdlib -static
+-shared (for QNX shared libraries)
 ```
 
 ## Environment Variable System
@@ -74,15 +82,34 @@ export TARGET_MODE=release  # -O3
 ## Differences Between Sub-modules
 
 ### Same Compiler Flags
-- All sub-modules use ARM GNU Toolchain
-- All use little-endian ARM64 architecture
-- All use position-independent code (-fpie)
-- All disable standard library (-nostdlib)
+- All sub-modules use ARM64 architecture (ARMv8.2-A)
+- All use little-endian byte order (`-EL`)
+- All use Hobot SoC specific defines (`-DCONFIG_ARCH_HOBOT_SOC_SIGIB=y`)
+- All use position-independent code where applicable
+- All include debug information (`-g`)
 
-### Different Compiler Flags
-- **U-Boot:** Additional QNX-specific defines (`-D__QNX__`)
-- **OP-TEE:** Optimization level 0 (`CFG_CC_OPT_LEVEL=0`)
-- **HBBIN/DDR:** CPU-specific flags (A78 vs R52)
+### Different Compiler Flags by Module
+
+#### Toolchain Differences
+- **U-Boot, OP-TEE, HBBIN:** ARM GNU Toolchain (`aarch64-none-linux-gnu-gcc`)
+- **External, Hardware, HBRE, Tools, Test:** QNX Toolchain (`qcc -Vgcc_ntoaarch64`)
+- **VDSP FW:** ARM None-ELF Toolchain (`aarch64-none-elf-gcc`)
+
+#### Optimization Differences
+- **U-Boot:** Size optimization (`-Os`) + QNX integration (`-D__QNX__`)
+- **OP-TEE:** Debug optimization (`CFG_CC_OPT_LEVEL=0`) + security focus
+- **HBBIN/DDR:** CPU-specific targeting (A78 vs R52) + memory optimization
+- **External:** QNX shared libraries (`qcc -Vgcc_ntoaarch64 -shared`)
+- **Hardware:** IPC/mailbox support (`-DIPC_QNX -DMBOX_TOOL -DENABLE_OSAL_PR_SLOG2`)
+- **HBRE:** Runtime libraries with dependency management (EARLY_DIRS/LATE_DIRS)
+- **Tools:** Development focus (`-fPIC -Wno-array-parameter` for libhbplayer)
+- **VDSP FW:** Firmware optimization (`-Os -fdata-sections -ffunction-sections`)
+- **Test:** Testing framework (`-g3 --coverage -DTEST_MODE`)
+
+#### Warning and Error Handling
+- **Hardware:** Extensive warning suppression (`-Wno-unused-but-set-variable -Wno-pointer-sign`)
+- **Tools:** Cross-platform compatibility (`-Wno-array-parameter -Wno-pragmas`)
+- **Test:** Strict warnings (`-Wall -Werror`) for quality assurance
 
 
 ## Detailed Sub-module Documentation

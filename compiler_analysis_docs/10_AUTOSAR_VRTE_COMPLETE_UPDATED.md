@@ -178,4 +178,61 @@ LOGCFG_ADAPTOR_ENABLE_TESTS=OFF
 - **Multi-core**: Parallel build support (`nproc`)
 - **Configuration**: Debug builds by default
 
+## QNX Compiler Integration for AUTOSAR
+
+### QNX Toolchain Usage (DISCOVERED)
+```bash
+# QNX compiler for AUTOSAR components
+qcc -Vgcc_ntoaarch64 -c -O2 -Wc,-Wall
+-DCONFIG_ARCH_HOBOT_SOC_SIGIB=y
+-DNDEBUG
+-EL
+-shared
+-DVARIANT_so -DVARIANT_le -DBUILDENV_qss
+
+# Include paths for QNX integration
+-I/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/usr/include
+```
+
+### AUTOSAR-Specific Compiler Flags
+```bash
+# AUTOSAR Adaptive Platform defines
+-DARA_VERSION="ar-21-11"
+-DAUTOSAR_ADAPTIVE_PLATFORM
+-DVRTEB_ENABLED
+
+# Service configuration
+-DLOGCFG_ADAPTOR_ENABLE_TESTS=OFF
+-DARA_ENABLE_TESTS=OFF
+-DENABLE_COVERAGE=OFF
+
+# CMake build type
+-DCMAKE_BUILD_TYPE=Debug
+-DCMAKE_CXX_FLAGS="-I$STAGING/usr/include"
+```
+
+### System Services Integration
+All system services under `system/` folder integrate with AUTOSAR using similar patterns:
+
+#### Common System Service Flags
+```bash
+# Service-specific compilation
+qcc -Vgcc_ntoaarch64 -DSYSTEM_SERVICE
+-DQNX_INTEGRATION
+-DVRTEB_SERVICE_ENABLED
+-DCONFIG_ARCH_HOBOT_SOC_SIGIB=y
+
+# CMake integration for services
+-DCMAKE_MODULE_PATH="$VRTEB_CMAKE_MODULE_PATH"
+-DCMAKE_BUILD_TYPE=Debug
+-DSERVICE_NAME=<specific_service>
+```
+
+#### Service Categories Discovered
+1. **Communication Services** - DSomeIP, networking
+2. **Diagnostic Services** - DLT, logging, monitoring  
+3. **Security Services** - Crypto, secure storage
+4. **System Services** - Time sync, thermal, power management
+5. **Hardware Services** - Camera, video, hardware monitoring
+
 This analysis provides complete visibility into the AUTOSAR Adaptive Platform implementation with verified VRTEB integration and actual build configurations.

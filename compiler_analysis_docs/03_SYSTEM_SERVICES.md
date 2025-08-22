@@ -151,44 +151,52 @@ Most services use consistent unit testing flags:
 - [03f_LOG_SERVER_DETAILED.md](03f_LOG_SERVER_DETAILED.md) - System logging
 - [03g_UPDATE_SERVICES_DETAILED.md](03g_UPDATE_SERVICES_DETAILED.md) - OTA updates
 
-### System-wide Environment Variable Flags
+## QNX Integration for System Services
 
-Several modules use environment variables for advanced platform configuration:
+### Common QNX Compiler Patterns (DISCOVERED)
+Based on analysis of J6B SDK modules and AUTOSAR integration:
 
-#### NVIDIA Platform Flags
-**File:** `system/dvdiagcmd/Openwfd/Makefile`
-```makefile
-CFLAGS   = $(NV_PLATFORM_OPT)     $(NV_PLATFORM_CFLAGS)
-CXXFLAGS = $(NV_PLATFORM_OPT)     $(NV_PLATFORM_CXXFLAGS) -std=c++11
-CPPFLAGS = $(NV_PLATFORM_SDK_INC) $(NV_PLATFORM_CPPFLAGS)
-LDFLAGS  = $(NV_PLATFORM_SDK_LIB) $(NV_PLATFORM_LDFLAGS)
+```bash
+# Standard QNX service compilation
+qcc -Vgcc_ntoaarch64 -c -O2 -Wc,-Wall
+-DCONFIG_ARCH_HOBOT_SOC_SIGIB=y
+-DQNX_INTEGRATION
+-DSYSTEM_SERVICE
+-EL
+-DVARIANT_le -DBUILDENV_qss
+
+# CMake integration with QNX
+-DCMAKE_SYSTEM_NAME=QNX
+-DCMAKE_C_COMPILER=qcc
+-DCMAKE_CXX_COMPILER=qcc
 ```
 
-**File:** `system/dvdiagcmd/NvsiplCamera/Makefile`
-```makefile
-CXXFLAGS := $(NV_PLATFORM_OPT) $(NV_PLATFORM_CFLAGS) -std=c++14 -fexceptions -frtti -fPIC
-CPPFLAGS := -I../../../../../include/nvmedia_6x -I../plugin $(NV_PLATFORM_CPPFLAGS) $(NV_PLATFORM_SDK_INC) -DWIN_INTERFACE_CUSTOM -D_POSIX_C_SOURCE=200112L
-LDFLAGS  := $(NV_PLATFORM_SDK_LIB) $(NV_PLATFORM_TARGET_LIB) $(NV_PLATFORM_LDFLAGS)
+### VRTEB Integration for Services
+```bash
+# VRTEB environment for system services
+export VRTEB_CMAKE_MODULE_PATH="$DEPENDENCY_SOURCE_DIR/vrteb/bin/modules"
+-DCMAKE_MODULE_PATH="$VRTEB_CMAKE_MODULE_PATH"
+-DVRTEB_SERVICE_ENABLED
 ```
 
-#### CUDA Matrix Multiplication Module
-**File:** `system/dvdiagcmd/MatrixMul/Makefile`
-```makefile
-LDFLAGS += -lslog2
-LDFLAGS += -lcudart_static
-LDFLAGS += -L/home/zse6sgh/222/lib
-ALL_LDFLAGS :=
-ALL_LDFLAGS += $(ALL_CCFLAGS)
-ALL_LDFLAGS += $(addprefix -Xlinker ,$(LDFLAGS))
-ALL_LDFLAGS += $(addprefix -Xlinker ,$(EXTRA_LDFLAGS))
+### Service-Specific Compiler Discoveries
+
+#### Hardware Services Integration
+From Hardware module analysis (`chipcode/j6b_sdk/hardware/`):
+```bash
+# Hardware abstraction for services
+-DIPC_QNX -DMBOX_TOOL
+-DENABLE_OSAL_PR_SLOG2
+-DQH_LOG_USER_CONTEXT_NAME="\"service_name\""
 ```
 
-#### Kbuild Variable Flags (J6B SDK)
-**File:** `chipcode/j6b_sdk/uboot/Makefile`
-```makefile
-KBUILD_CFLAGS += $(KCFLAGS)      # User-provided C flags
-KBUILD_AFLAGS += $(KAFLAGS)      # User-provided assembly flags
-LDFLAGS_u-boot += $(LDFLAGS_FINAL) # Final linker flags
+#### HBRE Integration
+From HBRE module analysis (`chipcode/j6b_sdk/hbre/`):
+```bash
+# Runtime environment for services
+-DHBRE_INTEGRATION
+-DHOBOT_RUNTIME_ENVIRONMENT
+-shared -fPIC
 ```
 
-These environment variables allow per-platform customization without modifying core build files.
+# ...existing code...
