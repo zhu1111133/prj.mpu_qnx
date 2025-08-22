@@ -12,10 +12,12 @@ The J6B SDK Core provides low-level hardware abstraction and bootloader function
 1. **U-Boot** - Primary bootloader
 2. **OP-TEE** - Trusted Execution Environment (ARM TrustZone)
 3. **HBBIN** - Hardware-specific binaries and DDR initialization
-4. **HBRE** - Hardware Runtime Environment
-5. **Hardware Drivers** - Low-level device drivers
-6. **External Libraries** - Third-party components
-7. **VDSP Firmware** - Vector DSP firmware
+4. **External Libraries** - Third-party components (QNX compiled)
+5. **Hardware** - Hardware abstraction layer and device drivers
+6. **HBRE** - Hobot Runtime Environment libraries
+7. **Tools** - Development and debugging tools
+8. **VDSP Firmware** - Vector DSP firmware
+9. **Test** - Testing framework and validation suites
 
 ## Overall Compiler Settings
 
@@ -87,10 +89,15 @@ export TARGET_MODE=release  # -O3
 
 For complete compiler flag analysis of each sub-module:
 
-- [01a_UBOOT_DETAILED.md](01a_UBOOT_DETAILED.md) - Complete U-Boot compiler analysis
+- [01a_UBOOT_COMPLETE_UPDATED.md](01a_UBOOT_COMPLETE_UPDATED.md) - Complete U-Boot compiler analysis
 - [01b_OPTEE_DETAILED.md](01b_OPTEE_DETAILED.md) - Complete OP-TEE compiler analysis
 - [01c_HBBIN_DETAILED.md](01c_HBBIN_DETAILED.md) - HBBIN/DDR compiler analysis
 - [01d_EXTERNAL_DETAILED.md](01d_EXTERNAL_DETAILED.md) - External SDK components detailed analysis
+- [01e_HARDWARE_DETAILED.md](01e_HARDWARE_DETAILED.md) - Hardware abstraction layer analysis
+- [01f_HBRE_DETAILED.md](01f_HBRE_DETAILED.md) - Hobot Runtime Environment analysis
+- [01g_TOOLS_DETAILED.md](01g_TOOLS_DETAILED.md) - Development tools analysis
+- [01h_VDSP_FW_DETAILED.md](01h_VDSP_FW_DETAILED.md) - VDSP firmware analysis
+- [01i_TEST_DETAILED.md](01i_TEST_DETAILED.md) - Test framework analysis
 
 ## Summary for J6B SDK Core
 
@@ -102,6 +109,12 @@ For complete compiler flag analysis of each sub-module:
 - No standard library linking
 
 **Module-Specific Differences:**
-- **U-Boot:** QNX integration, size optimization
-- **OP-TEE:** Security focus, crypto acceleration, debug optimization
+- **U-Boot:** QNX integration, size optimization (`-D__QNX__`)
+- **OP-TEE:** Security focus, crypto acceleration, debug optimization (`CFG_CC_OPT_LEVEL=0`)
 - **HBBIN:** CPU-specific targeting (A78 vs R52)
+- **External:** QNX toolchain (`qcc -Vgcc_ntoaarch64`)
+- **Hardware:** IPC and mailbox support (`-DIPC_QNX -DMBOX_TOOL`)
+- **HBRE:** Runtime libraries with shared library support
+- **Tools:** Development tools with video I/O focus (`libhbplayer`)
+- **VDSP FW:** Firmware size optimization (`-Os -fdata-sections`)
+- **Test:** Testing framework with QNX platform testing

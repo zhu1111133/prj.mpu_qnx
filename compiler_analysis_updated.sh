@@ -193,6 +193,94 @@ extract_build_flags() {
     echo ""
 }
 
+# Function to analyze missing J6B SDK modules
+analyze_missing_j6b_modules() {
+    log "Analyzing previously missing J6B SDK modules..."
+    
+    echo "=== Missing J6B SDK Modules Analysis ==="
+    
+    # Hardware module analysis
+    echo "Hardware Module (chipcode/j6b_sdk/hardware/):"
+    if [[ -d "$WORKSPACE_ROOT/chipcode/j6b_sdk/hardware" ]]; then
+        echo "  - Sub-modules found:"
+        find "$WORKSPACE_ROOT/chipcode/j6b_sdk/hardware" -maxdepth 1 -type d | sort | while read hw_dir; do
+            submodule=$(basename "$hw_dir")
+            [[ "$submodule" == "hardware" ]] && continue
+            echo "    * $submodule"
+        done
+        
+        # Check for common.mk files with QNX flags
+        COMMON_MK_FILES=$(find "$WORKSPACE_ROOT/chipcode/j6b_sdk/hardware" -name "common.mk" | head -2)
+        for mk_file in $COMMON_MK_FILES; do
+            if grep -q "gcc_qcc" "$mk_file" 2>/dev/null; then
+                echo "  - QNX flags found in: $(basename $(dirname "$mk_file"))"
+                grep "CCFLAGS_gcc_qcc\|LDFLAGS_gcc_qcc" "$mk_file" 2>/dev/null | head -2 | sed 's/^/    /'
+            fi
+        done
+    fi
+    echo ""
+    
+    # HBRE module analysis
+    echo "HBRE Module (chipcode/j6b_sdk/hbre/):"
+    if [[ -d "$WORKSPACE_ROOT/chipcode/j6b_sdk/hbre" ]]; then
+        echo "  - Build order from Makefile:"
+        if [[ -f "$WORKSPACE_ROOT/chipcode/j6b_sdk/hbre/Makefile" ]]; then
+            grep "EARLY_DIRS\|LATE_DIRS" "$WORKSPACE_ROOT/chipcode/j6b_sdk/hbre/Makefile" | sed 's/^/    /'
+        fi
+        echo "  - Library components:"
+        find "$WORKSPACE_ROOT/chipcode/j6b_sdk/hbre" -maxdepth 1 -type d -name "lib*" | sort | while read lib_dir; do
+            echo "    * $(basename "$lib_dir")"
+        done
+    fi
+    echo ""
+    
+    # VDSP firmware analysis
+    echo "VDSP Firmware (chipcode/j6b_sdk/vdsp_fw/):"
+    if [[ -d "$WORKSPACE_ROOT/chipcode/j6b_sdk/vdsp_fw" ]]; then
+        echo "  - Build system:"
+        if [[ -f "$WORKSPACE_ROOT/chipcode/j6b_sdk/vdsp_fw/makefile" ]]; then
+            echo "    * Top-level makefile present"
+        fi
+        if [[ -f "$WORKSPACE_ROOT/chipcode/j6b_sdk/vdsp_fw/make.sh" ]]; then
+            echo "    * Build script: make.sh"
+        fi
+        if [[ -f "$WORKSPACE_ROOT/chipcode/j6b_sdk/vdsp_fw/Kconfig" ]]; then
+            echo "    * Configuration: Kconfig"
+        fi
+    fi
+    echo ""
+    
+    # Tools module analysis  
+    echo "Tools Module (chipcode/j6b_sdk/tools/):"
+    if [[ -d "$WORKSPACE_ROOT/chipcode/j6b_sdk/tools" ]]; then
+        echo "  - Tool categories:"
+        find "$WORKSPACE_ROOT/chipcode/j6b_sdk/tools" -maxdepth 1 -type d | sort | while read tool_dir; do
+            tool_name=$(basename "$tool_dir")
+            [[ "$tool_name" == "tools" ]] && continue
+            echo "    * $tool_name"
+        done
+    fi
+    echo ""
+    
+    # Test module analysis
+    echo "Test Module (chipcode/j6b_sdk/test/):"
+    if [[ -d "$WORKSPACE_ROOT/chipcode/j6b_sdk/test" ]]; then
+        echo "  - Test structure:"
+        if [[ -f "$WORKSPACE_ROOT/chipcode/j6b_sdk/test/Makefile" ]]; then
+            echo "    * Main Makefile present"
+        fi
+        if [[ -d "$WORKSPACE_ROOT/chipcode/j6b_sdk/test/samples" ]]; then
+            echo "    * Test samples directory"
+            find "$WORKSPACE_ROOT/chipcode/j6b_sdk/test/samples" -maxdepth 1 -type d | while read sample_dir; do
+                sample_name=$(basename "$sample_dir")
+                [[ "$sample_name" == "samples" ]] && continue
+                echo "      - $sample_name"
+            done
+        fi
+    fi
+    echo ""
+}
+
 # Main analysis function
 main_analysis() {
     echo "=== COMPREHENSIVE COMPILER ANALYSIS - UPDATED ==="
@@ -220,6 +308,9 @@ main_analysis() {
     
     echo "5. Extracting build flags from logs..."
     extract_build_flags
+    
+    echo "6. Analyzing missing J6B SDK modules..."
+    analyze_missing_j6b_modules
     
     echo ""
     echo "Analysis complete. Check $OUTPUT_DIR for detailed documentation."

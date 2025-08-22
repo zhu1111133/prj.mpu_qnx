@@ -15,6 +15,11 @@ This directory contains comprehensive documentation of compiler settings, build 
   - **[01b_OPTEE_DETAILED.md](01b_OPTEE_DETAILED.md)** - OP-TEE trusted execution environment
   - **[01c_HBBIN_DETAILED.md](01c_HBBIN_DETAILED.md)** - HB binary components
   - **[01d_EXTERNAL_DETAILED.md](01d_EXTERNAL_DETAILED.md)** - External SDK components
+  - **[01e_HARDWARE_DETAILED.md](01e_HARDWARE_DETAILED.md)** - Hardware abstraction layer
+  - **[01f_HBRE_DETAILED.md](01f_HBRE_DETAILED.md)** - Hobot Runtime Environment
+  - **[01g_TOOLS_DETAILED.md](01g_TOOLS_DETAILED.md)** - Development tools
+  - **[01h_VDSP_FW_DETAILED.md](01h_VDSP_FW_DETAILED.md)** - VDSP firmware
+  - **[01i_TEST_DETAILED.md](01i_TEST_DETAILED.md)** - Test framework
 
 ### AUTOSAR Adaptive Platform
 - **[10_AUTOSAR_VRTE_COMPLETE_UPDATED.md](10_AUTOSAR_VRTE_COMPLETE_UPDATED.md)** - AUTOSAR Adaptive platform (CONSOLIDATED)
