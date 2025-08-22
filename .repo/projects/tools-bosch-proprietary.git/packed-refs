@@ -1,8 +1,0 @@
-# pack-refs with: peeled fully-peeled sorted 
-df9eb26dd7d16d16dca998288598faa94ddf64d0 refs/remotes/root/rb-platform-adcc-maindev
-9812ce7a7d38e9965b5a1a6043772a76397ad6e3 refs/tags/rb-bjev-adcc_test002
-^1a6ee8d1b288b92aaf73367fb1e66f17dcaa1af3
-817098354295816035034d13889dd7de102f53c7 refs/tags/rb-bjev-adcc_test003
-^1a6ee8d1b288b92aaf73367fb1e66f17dcaa1af3
-69e75230d7daddcef555c8ee822828a1b7f89a44 refs/tags/rb-bjev-adcc_test004
-^1a6ee8d1b288b92aaf73367fb1e66f17dcaa1af3
