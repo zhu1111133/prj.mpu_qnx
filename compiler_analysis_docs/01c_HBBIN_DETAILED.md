@@ -67,7 +67,7 @@ LDFLAGS := -static -nostdlib -N
 
 ## Real Build Evidence
 
-From build logs ([`chipcode/j6b_sdk/out/debug-qnx-64/log/20250818-17-26/hbbin/hbbin.log`])
+From build logs ([`chipcode/j6b_sdk/out/debug-qnx-64/log/20250822-10-18/hbbin/hbbin.log`])
 ```
 DTS_CPP_FLAGS = -nostdinc -Iinclude -undef -D__DTS__ -x assembler-with-cpp
 ```

@@ -20,8 +20,8 @@
 
 ### Real Build Commands (from logs)
 From build logs:
-(`chipcode/j6b_sdk/out/debug-qnx-64/log/20250818-17-26/hbbin/external.log`)
-(`chipcode/j6b_sdk/out/debug-qnx-64/log/20250818-17-26/hbbin/liblog/liblog.log`)
+(`chipcode/j6b_sdk/out/debug-qnx-64/log/20250822-10-18/hbbin/external.log`)
+(`chipcode/j6b_sdk/out/debug-qnx-64/log/20250822-10-18/hbbin/liblog/liblog.log`)
 
 #### CJSON Library Build
 ```bash
