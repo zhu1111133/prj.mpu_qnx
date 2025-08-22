@@ -1,5 +1,0 @@
-/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/camsys/txser-adapter/src/common/txser_adapter_common.c: In function 'txser_adapter_cfg_init':
-/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/camsys/txser-adapter/src/common/txser_adapter_common.c:264:9: warning: 'strncpy' output may be truncated copying 108 bytes from a string of length 127 [-Wstringop-truncation]
-  264 |         strncpy(txs_mod->so_name, so_name, sizeof(txs_mod->so_name));
-      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ar: creating /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/camsys/txser-adapter/aarch64/so.le/libtxser-adapterS.a

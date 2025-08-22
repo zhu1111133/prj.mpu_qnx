@@ -1,7 +1,0 @@
-/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/src/idu_interface.c:1038:16: warning: 'hb_disp_check_channel_par' defined but not used [-Wunused-function]
- 1038 | static int32_t hb_disp_check_channel_par(uint32_t chn, channel_base_cfg_t *cfg)
-      |                ^~~~~~~~~~~~~~~~~~~~~~~~~
-/home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/src/idu_interface.c:872:16: warning: 'hb_disp_check_upscaling_par' defined but not used [-Wunused-function]
-  872 | static int32_t hb_disp_check_upscaling_par(const upscaling_cfg_t *cfg)
-      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx8.0.0-ar: creating /home/khw1sh/mnt/ws/chipcode/j6b_sdk/hbre/libdisp/aarch64/so.le/libiduS.a

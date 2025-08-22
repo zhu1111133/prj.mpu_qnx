@@ -1,3 +1,0 @@
-/home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/build//tools/misc_tools out of source build
-start to make hbbin:
-cpfiles /home/khw1sh/mnt/ws/chipcode/j6b_sdk/tools/misc_tools/fastboot_tools/flash_all.sh /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/

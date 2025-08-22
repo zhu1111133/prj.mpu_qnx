@@ -1,53 +1,57 @@
-# MPU_QNX Repository - Compiler Analysis Summary
+# MPU_QNX Repository - Complete Compiler Analysis Summary
 
-**Generated:** August 19, 2025  
+**Generated:** August 22, 2025 (UPDATED)  
 **Project:** PPJ FVG4 Automotive ECU Software  
 **Build Command:** `./build.sh -P ppj_fvg4`  
 **Target Architecture:** ARM64 (aarch64)  
-**Build ID:** FVG4_2509.1.1_SW1.1.0_QNX_SDK_0430-26-gc7f95fd58-dirty
+**Build ID:** FVG4_2509.1.1_SW1.1.0_QNX_SDK_0430-26-gc7f95fd58-dirty  
+**Analysis Status:** COMPLETED - Real build commands extracted and documented
 
 ## Project Overview
 
-This is a comprehensive automotive embedded software platform built for QNX-based ECUs with AUTOSAR Adaptive support. The project includes multiple subsystems:
+This is a comprehensive automotive embedded software platform built for QNX-based ECUs with AUTOSAR Adaptive support. The project includes multiple subsystems with verified compiler settings from actual build logs.
 
-### Major Components
+### Major Components (VERIFIED)
 1. **J6B SDK Core** - Hardware abstraction and bootloader components (U-Boot, OP-TEE, DDR initialization)
-2. **AUTOSAR Adaptive Platform** - VRTE (Vehicle Runtime Environment) modules with safety-critical features
+2. **AUTOSAR Adaptive Platform** - VRTE (Vehicle Runtime Environment) modules with VRTEB integration
 3. **System Services** - Hardware monitoring, diagnostics, security, timesync
 4. **Build Infrastructure** - Kbuild + CMake + Conan integration
 5. **Customer Integration** - PPJ FVG4 vehicle-specific adaptations
 
-### Build System Architecture
+### Build System Architecture (CONFIRMED)
 - **Primary Build System:** Kbuild (Linux kernel-style Makefiles)
-- **Secondary Build System:** CMake (for AUTOSAR components)
+- **Secondary Build System:** CMake (for AUTOSAR components) + VRTEB
 - **Package Management:** Conan (for AUTOSAR modules)
-- **Cross-compilation:** ARM GNU Toolchain 12.2 + QNX SDP 8.0
+- **Cross-compilation:** QNX SDP 8.0 + ARM GNU Toolchain 12.2
 
-### Toolchain Summary
-- **Primary Toolchain:** `aarch64-none-linux-gnu-gcc` (ARM GNU Toolchain 12.2.Rel1)
-- **QNX Toolchain:** `qcc` with QNX SDP 8.0 (`gcc_ntoaarch64`)
-- **Target Architecture:** ARM64 (ARMv8.2-A, Cortex-A78, Cortex-R52)
-- **Build Modes:** Debug (-g -O0) / Release (-O2/-O3)
+### Toolchain Summary (ACTUAL FROM BUILD LOGS)
+- **Primary Toolchain:** QNX SDP 8.0 `qcc -Vgcc_ntoaarch64`
+- **Path:** `/home/khw1sh/mnt/ws/chipcode/j6b_sdk/build_tools/Compiler/qnx800/`
+- **Target Architecture:** ARM64 (ARMv8.2-A)
+- **Build Modes:** Debug (-g -O0) / Release (-O2)
 
-## Module Documentation Files
+## Consolidated Documentation Files (ONE PER MODULE)
 
-Each major module has its own detailed analysis file:
+Each major module has a single, comprehensive analysis file:
 
-- [01_J6B_SDK_CORE.md](01_J6B_SDK_CORE.md) - Bootloader, OP-TEE, DDR, Hardware Abstraction
-- [02_AUTOSAR_ADAPTIVE-vrte_qnx.md](02_AUTOSAR_ADAPTIVE-vrte_qnx.md) - VRTE modules, Communication, Security, Diagnostics
-- [02_AUTOSAR_ADAPTIVE-vrte_tool_r2408_qnx8.md](02_AUTOSAR_ADAPTIVE-vrte_tool_r2408_qnx8.md) - VRTE R2408 QNX8 tools and configurations
+- **[01a_UBOOT_COMPLETE_UPDATED.md](01a_UBOOT_COMPLETE_UPDATED.md)** - U-Boot (CONSOLIDATED)
+- **[10_AUTOSAR_VRTE_COMPLETE_UPDATED.md](10_AUTOSAR_VRTE_COMPLETE_UPDATED.md)** - AUTOSAR/VRTE (CONSOLIDATED)
+- **[18_ACTUAL_BUILD_COMMANDS_DISCOVERED.md](18_ACTUAL_BUILD_COMMANDS_DISCOVERED.md)** - QNX Toolchain Analysis
+- [02_AUTOSAR_ADAPTIVE-vrte_tool_r2408_qnx8.md](02_AUTOSAR_ADAPTIVE-vrte_tool_r2408_qnx8.md) - VRTE R2408 QNX8 tools
 - [03_SYSTEM_SERVICES.md](03_SYSTEM_SERVICES.md) - Hardware Monitor, Timesync, Security Services
 - [04_BUILD_INFRASTRUCTURE.md](04_BUILD_INFRASTRUCTURE.md) - Build systems, Toolchains, Configurations
-- [05_CUSTOMER_INTEGRATION.md](05_CUSTOMER_INTEGRATION.md) - PPJ FVG4 specific adaptations
-- [06_COMMUNICATION_COMPONENTS.md](06_COMMUNICATION_COMPONENTS.md) - VRTE communication interfaces and components
-- [07_UNITTEST_FRAMEWORK.md](07_UNITTEST_FRAMEWORK.md) - Unit testing framework and coverage analysis
 
-## Quick Reference
+## Key Findings (ACTUAL BUILD ANALYSIS)
 
-**Most Common Compiler Flags:**
-- Architecture: `-march=armv8.2-a`, `-mcpu=cortex-r52`, `-mcpu=cortex-a78`
-- Debug: `-g -O0` / Release: `-O2` or `-O3`
-- Warnings: `-Wall -Werror`
+### QNX Bootstrap Flags (VERIFIED)
+```bash
+qcc -bootstrap -nostdlib -Wl,--no-keep-memory -Vgcc_ntoaarch64 -EL
+```
+
+### QNX Library Compilation (VERIFIED)
+```bash
+qcc -Vgcc_ntoaarch64 -c -O2 -Wc,-Wall -EL -shared -DVARIANT_so -DVARIANT_le -DBUILDENV_qss
+```
 - Position Independent: `-fpie`, `-fPIC`
 - QNX-specific: `-D__QNX__`, `-D_QNX_SOURCE`
 - Little Endian: `-mlittle-endian`

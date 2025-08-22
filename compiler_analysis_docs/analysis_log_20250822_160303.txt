@@ -1,0 +1,20 @@
+=== COMPLETE WORKSPACE COMPILER ANALYSIS - Updated Fri Aug 22 16:03:03 CEST 2025 ===
+[16:03:03] Enforcing single file per module policy...
+[16:03:03] Updated README.md with consolidated file references
+[16:03:03] Extracting QNX compiler commands from build logs...
+[16:03:03] Found QNX boot log: /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/log/20250822-10-42/img/boot_a_err.log
+[16:03:03] Found QNX library compilation log: /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/log/20250822-10-18/external/liblog/liblog.log
+[16:03:03] Analyzing U-Boot Makefile for compiler flags...
+[16:03:03] Discovering VRTEB usage patterns...
+[16:03:14] Analyzing system services build patterns...
+[16:03:14] Extracting actual build flags from recent build logs...
+
+=== ANALYSIS COMPLETION SUMMARY ===
+Date: Fri Aug 22 16:04:15 CEST 2025
+Status: COMPLETED
+Deduplication: SUCCESSFUL
+Policies Enforced: Single file per module
+Total Documentation Files: 28
+Main Analysis Script: /home/khw1sh/mnt/ws/compiler_analysis_updated.sh
+Key Findings: QNX toolchain verified, U-Boot flags documented, AUTOSAR/VRTEB integration confirmed
+

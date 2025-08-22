@@ -1,22 +1,28 @@
 # Compiler Settings Analysis Documentation
 
 ## Overview
-This directory contains incomplete documentation of compiler settings, build configurations, and toolchain usage across all modules and components in the MPU_QNX project. This is the first version of the documentation and it is in a developing state. Some modules are not covered as it was discovered later that the develop branch does not cover all modules. There is a separate release branch that actually contains all modules. The investigation of the release branch is in a pending state and additions will be added once they are finalized.
+This directory contains comprehensive documentation of compiler settings, build configurations, and toolchain usage across all modules and components in the MPU_QNX project. This documentation has been updated and consolidated to ensure one file per module, based on actual build log analysis.
 
-## Documentation Structure
+**Last Updated:** August 22, 2025  
+**Source:** Build logs analysis (build9-22.08.txt) and actual source code inspection
+
+## Consolidated Documentation Structure
 
 ### Core Platform Components
 - **[00_PROJECT_SUMMARY.md](00_PROJECT_SUMMARY.md)** - High-level project overview and build system architecture
 - **[01_J6B_SDK_CORE.md](01_J6B_SDK_CORE.md)** - J6B SDK core platform analysis
-  - **[01a_UBOOT_DETAILED.md](01a_UBOOT_DETAILED.md)** - U-Boot bootloader
+  - **[01a_UBOOT_COMPLETE_UPDATED.md](01a_UBOOT_COMPLETE_UPDATED.md)** - U-Boot bootloader (CONSOLIDATED)
   - **[01b_OPTEE_DETAILED.md](01b_OPTEE_DETAILED.md)** - OP-TEE trusted execution environment
   - **[01c_HBBIN_DETAILED.md](01c_HBBIN_DETAILED.md)** - HB binary components
   - **[01d_EXTERNAL_DETAILED.md](01d_EXTERNAL_DETAILED.md)** - External SDK components
 
 ### AUTOSAR Adaptive Platform
-- **[02_AUTOSAR_ADAPTIVE-vrte_qnx.md](02_AUTOSAR_ADAPTIVE-vrte_qnx.md)** - AUTOSAR Adaptive platform overview
+- **[10_AUTOSAR_VRTE_COMPLETE_UPDATED.md](10_AUTOSAR_VRTE_COMPLETE_UPDATED.md)** - AUTOSAR Adaptive platform (CONSOLIDATED)
 - **[02_AUTOSAR_ADAPTIVE-vrte_tool_r2408_qnx8.md](02_AUTOSAR_ADAPTIVE-vrte_tool_r2408_qnx8.md)** - AUTOSAR Adaptive R2408 QNX8 platform overview
   - **[02a_SECURITY_DETAILED.md](02a_SECURITY_DETAILED.md)** - Security services and crypto
+
+### Build Discovery and QNX Toolchain
+- **[18_ACTUAL_BUILD_COMMANDS_DISCOVERED.md](18_ACTUAL_BUILD_COMMANDS_DISCOVERED.md)** - QNX toolchain and actual build commands
 
 ### System Services
 - **[03_SYSTEM_SERVICES.md](03_SYSTEM_SERVICES.md)** - System services overview

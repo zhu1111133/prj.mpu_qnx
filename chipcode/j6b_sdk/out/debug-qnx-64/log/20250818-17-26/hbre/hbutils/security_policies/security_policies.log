@@ -1,6 +1,0 @@
-mkdir -p /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/build/hbre/security_policies
-secpolcompile -o /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/build/hbre/security_policies/secpol.bin policy default
-mkdir -p /home/khw1sh/mnt/ws/chipcode/j6b_sdk/install/aarch64le/proc/boot/
-install -d /home/khw1sh/mnt/ws/chipcode/j6b_sdk/install/aarch64le/proc/boot/
-install /home/khw1sh/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/build/hbre/security_policies/* /home/khw1sh/mnt/ws/chipcode/j6b_sdk/install/aarch64le/proc/boot/
-make: Nothing to be done for 'all'.

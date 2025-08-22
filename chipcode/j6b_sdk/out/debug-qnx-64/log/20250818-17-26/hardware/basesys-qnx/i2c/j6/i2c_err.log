@@ -1,7 +1,0 @@
-error: checkout failed: License server machine is down or not responding.
- See the system administrator about starting the license server system, or
- make sure you're referring to the right host (see LM_LICENSE_FILE).
-Feature:       P10F2048
-Hostname:      rb-lic-qnxlm.de.bosch.com
-License path:  6287@rb-lic-qnxlm.de.bosch.com:
-FlexNet Licensing error:-96,7.  System Error: 2 "No such file or directory"
