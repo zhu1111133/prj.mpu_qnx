@@ -26,11 +26,11 @@ function clean() {
     fi
 }
 
-#function install_package()
-#{
- #   mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/diag_app
-  #  cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/* ${RB_INSTALL_PATH}/opt/
-#}
+function install_package()
+{
+   mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/diag_app
+   cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/* ${RB_INSTALL_PATH}/opt/
+}
 
 function build_all() {
     # options
@@ -43,9 +43,9 @@ function build_all() {
     
     vrteb.sh install -o "$OUT_DIR"  -s "$(pwd)" $BUILD_OPTIONS -a "$VRTEB_ARCH" 
 
-       #if [ $? -eq 0 ]; then
-     #   install_package
-    #fi
+    if [ $? -eq 0 ]; then
+       install_package
+    fi
 }
 
 function post_build() {
@@ -65,7 +65,7 @@ function post_build() {
         # Copy binaries
         cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/diag_app/bin/"* "${MODULE_RUNTIME_DIR}/opt/app/diag_app/bin"
         
-        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/diag_app/etc/"* "${MODULE_RUNTIME_DIR}/opt/app/diag_app/etc"
+        #cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/diag_app/etc/"* "${MODULE_RUNTIME_DIR}/opt/app/diag_app/etc"
 
         mk_deb_package.py --name "${MODULE_NAME}" \
                 --pkg_type runtime \
@@ -81,7 +81,7 @@ function post_build() {
         # Copy binaries
         cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/diag_app/bin/"* "${MODULE_DEV_DIR}/opt/app/diag_app/bin"
         
-        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/diag_app/etc/"* "${MODULE_DEV_DIR}/opt/app/diag_app/etc"
+        #cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/diag_app/etc/"* "${MODULE_DEV_DIR}/opt/app/diag_app/etc"
 
         mk_deb_package.py --name "${MODULE_NAME}" \
                 --pkg_type dev \
