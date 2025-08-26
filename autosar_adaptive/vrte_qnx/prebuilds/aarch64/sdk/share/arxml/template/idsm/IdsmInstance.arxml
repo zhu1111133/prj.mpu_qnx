@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="2971fa56-d427-4ca6-bdeb-23004d28d64b">
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <ELEMENTS>
+            <IDSM-INSTANCE>
+              <SHORT-NAME>IdsmInstance_nofilter</SHORT-NAME>
+              <IDSM-INSTANCE-ID>1</IDSM-INSTANCE-ID>
+              <IDSM-MODULE-INSTANTIATION-REF DEST="IDSM-MODULE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/IdsmModuleInstantiation</IDSM-MODULE-INSTANTIATION-REF>
+              <RATE-LIMITATION-FILTERS>
+                <IDSM-RATE-LIMITATION-REF-CONDITIONAL>
+                  <IDSM-RATE-LIMITATION-REF DEST="IDSM-RATE-LIMITATION">/RB/VRTE/IdsmProps/rate_limitation_filter</IDSM-RATE-LIMITATION-REF>
+                </IDSM-RATE-LIMITATION-REF-CONDITIONAL>
+              </RATE-LIMITATION-FILTERS>
+              <TIMESTAMP-FORMAT>abc</TIMESTAMP-FORMAT>
+              <TRAFFIC-LIMITATION-FILTERS>
+                <IDSM-TRAFFIC-LIMITATION-REF-CONDITIONAL>
+                  <IDSM-TRAFFIC-LIMITATION-REF DEST="IDSM-TRAFFIC-LIMITATION">/RB/VRTE/IdsmProps/traffic_limitation_filter</IDSM-TRAFFIC-LIMITATION-REF>
+                </IDSM-TRAFFIC-LIMITATION-REF-CONDITIONAL>
+              </TRAFFIC-LIMITATION-FILTERS>
+            </IDSM-INSTANCE>
+            <IDSM-PROPERTIES>
+              <SHORT-NAME>IdsmProps</SHORT-NAME>
+              <RATE-LIMITATION-FILTERS>
+                <IDSM-RATE-LIMITATION>
+                  <SHORT-NAME>rate_limitation_filter</SHORT-NAME>
+                  <MAX-EVENTS-IN-INTERVAL>1080</MAX-EVENTS-IN-INTERVAL>
+                  <TIME-INTERVAL>55.0</TIME-INTERVAL>
+                </IDSM-RATE-LIMITATION>
+              </RATE-LIMITATION-FILTERS>
+              <TRAFFIC-LIMITATION-FILTERS>
+                <IDSM-TRAFFIC-LIMITATION>
+                  <SHORT-NAME>traffic_limitation_filter</SHORT-NAME>
+                  <MAX-BYTES-IN-INTERVAL>10500</MAX-BYTES-IN-INTERVAL>
+                  <TIME-INTERVAL>55.0</TIME-INTERVAL>
+                </IDSM-TRAFFIC-LIMITATION>
+              </TRAFFIC-LIMITATION-FILTERS>
+            </IDSM-PROPERTIES>
+            <PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION>
+              <SHORT-NAME>PlatformModuleEthernetEndpoint</SHORT-NAME>
+              <IPV-4-MULTICAST-IP-ADDRESS>127.0.0.1</IPV-4-MULTICAST-IP-ADDRESS>
+              <TCP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/IdsrApplicationEndpoint</TCP-PORT-REF>
+            </PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

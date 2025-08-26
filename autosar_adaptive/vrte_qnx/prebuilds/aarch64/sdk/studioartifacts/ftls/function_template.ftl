@@ -17,7 +17,7 @@
    <#if swcomponententry.allPorts?has_content>
     <#list swcomponententry.allPorts as port>
      <#assign SwComponentsContent+="ara::core::InstanceSpecifier getInstanceSpecifier_${port.shortName?cap_first}() noexcept(false) {\n">
-     <#assign SwComponentsContent+="    const char* path{\"${entity.shortName}/${entity.rootSwComponent}/${swcomponententry.swComponentFullPath}${port.shortName}\"};\n">
+     <#assign SwComponentsContent+="    constexpr static const char* path{\"${entity.shortName}/${entity.rootSwComponent}/${swcomponententry.swComponentFullPath}${port.shortName}\"};\n">
      <#assign SwComponentsContent+="    const ara::core::StringView pathView{path};\n">
      <#assign SwComponentsContent+="    ara::core::Result<ara::core::InstanceSpecifier> specifier{ara::core::InstanceSpecifier::Create(pathView)};\n">
      <#assign SwComponentsContent+="    assert(specifier.HasValue());\n">

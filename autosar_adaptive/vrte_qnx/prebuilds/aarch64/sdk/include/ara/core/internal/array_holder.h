@@ -70,20 +70,6 @@ class ArrayHolder<T, 0> final {
     }
 };
 
-/// @brief This helper namespace basically re-implements C++17's std::is_nothrow_swappable.
-/// The key to this is that Argument Dependent Lookup (ADL) has to be used for the swap() call within noexcept.
-namespace adl {
-
-/// @brief allow ADL
-using std::swap;
-
-/// @brief type trait
-/// @tparam T type
-template <typename T>
-struct is_nothrow_swappable : std::integral_constant<bool, noexcept(swap(std::declval<T&>(), std::declval<T&>()))> {};
-
-}  // namespace adl
-
 }  // namespace internal
 }  // namespace core
 }  // namespace ara

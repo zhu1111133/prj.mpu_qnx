@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -44,7 +44,7 @@ public:
     /** @brief Set the timespec to the current time. */
     inline void setCurrentTime()
     {
-        static_cast<void>(clock_gettime(CLOCK_REALTIME, &time_));
+        static_cast<void>(clock_gettime(CLOCK_MONOTONIC, &time_));
     }
 
     /** @brief Get the posix timespec struct. */

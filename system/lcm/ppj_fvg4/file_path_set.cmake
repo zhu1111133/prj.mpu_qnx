@@ -16,7 +16,7 @@ endif()
 set(ARXML_INTEGRATION_PATH ${VRTE_SDK_ROOT}/share/arxml_integration/               CACHE STRING "integration arxml path")
 set(VRTE_CFG_PATH ${PROJECT_ROOT}/customers/${OEM}/vrte_cfg/                                CACHE STRING "vrte cfg path")
 set(COM_INTERFACE_PATH ${COM_ROOT}/interfaces/                                              CACHE STRING "com interface path")
-set(ARXML_EXECUTABLE_PATH ${VRTE_CFG_PATH}/j6e_single_machine/executable/)
+set(ARXML_EXECUTABLE_PATH ${VRTE_CFG_PATH}/j6b_single_machine/executable/)
 # fdbus library path
 include(fdbus_path.cmake)
 

@@ -1,0 +1,24 @@
+{
+    "container_format": "0x0306",
+    "artefacts": [
+        {
+            "value": "tests/VRTE_BT/v1/testdata/artefacts/xaap"
+        }
+    ],
+    "block_size": 6000,
+    "verification": "off",
+    "output": "_tmp/swpkg.bin",
+    "estimated_speed": 125,
+    "local_signature": "on",
+    "hash_type": "SHA256",
+    "signature_type": "RSA2048",
+    "swpkg_name": "auth_swp",
+    "arxml_dir": "tests/VRTE_BT/testdata/manifest/auth_swp",
+    "dsl_scope": "upd",
+    "dsl": [
+        {
+            "value": "tests/VRTE_BT/dsls/upd.ecucfgdsl"
+        }
+    ],
+    "pem": true
+}

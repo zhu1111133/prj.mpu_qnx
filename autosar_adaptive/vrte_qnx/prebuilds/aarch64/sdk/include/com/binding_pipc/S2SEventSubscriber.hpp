@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// © 2022-2024, Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION
+// Copyright © 2022-2025, Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -67,7 +67,9 @@ public:
                        UniquePtr<IDeserializer>&& deserializer,
                        S2SConfig&& s2sConfig,
                        std::vector<com::s2s::S2SE2ECheckerConfig>&& checkers)
-        : BaseClass(context, eventCfg, (eventCfg.maxSerializationSize() + binding::SerializedSample::GetHeaderSize())),
+        : BaseClass(context,
+                    eventCfg,
+                    (eventCfg.maxSerializationSize() + binding::SerializedSample::GetTotalReserved())),
           deserializer_(std::move(deserializer)),
           s2sConfig_(std::move(s2sConfig)),
           checkers_(std::move(checkers))
@@ -150,8 +152,9 @@ protected:
             return ara::core::Result<SamplePointer, GetSampleReturnCode>::FromError(
                 GetSampleReturnCode::kSerializerError);
         }
-        uint32_t length{static_cast<uint32_t>(sampleSize)};
-        auto data{sample->data()};
+        // coverity[autosar_cpp14_a4_7_1_violation] No data loss since sample size is checked to be less then max of uint32_t.
+        uint32_t length{static_cast<uint32_t>(sample->payloadSize())};
+        auto data{sample->payload()};
 
         if (length != s2sConfig_.pduLength)
         {
@@ -161,11 +164,9 @@ protected:
                 GetSampleReturnCode::kIpcTransportError);
         }
 
-        // clang-format off
         // coverity[cert_exp34_c_violation] data is coming from loanedPtr.get()->data(), loanedPtr is checked in the beginning, as such if loanedPtr is different than nullptr (we received something) data can not be nullptr
         // coverity[NULL_RETURNS] data is coming from loanedPtr.get()->data(), loanedPtr is checked in the beginning, as such if loanedPtr is different than nullptr (we received something) data can not be nullptr
         com::s2s::printS2SBuffer(data, static_cast<std::size_t>(length), "Received S2S event data ");
-        // clang-format on
 
         // E2E check for SignalGroup
         E2EResult checkResult{E2EProfileCheckStatus::kCheckDisabled, E2ESMState::kStateMDisabled};
@@ -173,7 +174,7 @@ protected:
 
         for (auto e2eChecker = checkers_.begin(); e2eChecker != checkers_.end(); e2eChecker++)
         {
-            checkResult = static_cast<E2EResult>(e2eChecker->checker->check(sample->data(e2eChecker->startPosition),
+            checkResult = static_cast<E2EResult>(e2eChecker->checker->check(sample->payload(e2eChecker->startPosition),
                                                                             static_cast<std::size_t>(e2eChecker->length),
                                                                             nullptr,
                                                                             0UL));
@@ -213,11 +214,9 @@ protected:
         {
             auto& iSignalConfig                   = s2sConfig_.iSignalConfigs[i];
             std::vector<uint8_t>& iSignalInBuffer = signalBuffers[i];
-            // clang-format off
             // coverity[cert_exp34_c_violation] data is coming from loanedPtr.get()->data(), loanedPtr is checked in the beginning, as such if loanedPtr is different than nullptr (we received something) data can not be nullptr
             // coverity[NULL_RETURNS] data is coming from loanedPtr.get()->data(), loanedPtr is checked in the beginning, as such if loanedPtr is different than nullptr (we received something) data can not be nullptr
             bool correct{getISignalDataFromPdu(data, iSignalInBuffer, iSignalConfig)};
-            // clang-format on
 
             com::s2s::printS2SBuffer(iSignalInBuffer.data(),
                                      static_cast<std::size_t>(iSignalInBuffer.size()),
@@ -227,7 +226,7 @@ protected:
             {
                 correct = deserializer_->SetISignalData(iSignalInBuffer,
                                                         storagePtr.get(),
-                                                        iSignalConfig.iSignalName,
+                                                        iSignalConfig.iSignalHash,
                                                         iSignalConfig.length);
             }
 

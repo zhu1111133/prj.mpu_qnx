@@ -37,7 +37,7 @@ endif()
 message("${RB_CFG_PATH} is: "${RB_CFG_PATH})
 set(ARXML_FILES 
 ${RB_CFG_PATH}/interfaces/einc_interface.arxml
-${RB_CFG_PATH}/j6e_single_machine/executable/sec_manager/SecManager_component.arxml
+${RB_CFG_PATH}/j6b_single_machine/executable/sec_manager/SecManager_component.arxml
 )
 
 list(APPEND ARXML_FILES  $ENV{HR_TOP_DIR}/../../com/vrte_r2408/interfaces/SecManager_interface.arxml)

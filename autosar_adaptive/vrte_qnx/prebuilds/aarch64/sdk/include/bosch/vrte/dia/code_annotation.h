@@ -16,8 +16,10 @@
 //! @name Annotations for code coverage tools
 //! @{
 #ifdef __CTC__
+
 #define NONCOVERED_BRANCH( annotation )   _Pragma( STRINGIFY( CTC ANNOTATION annotation ) )
 #define WRITE_COVERAGE_DATA()             _Pragma(STRINGIFY(CTC APPEND))
+
 #else // __CTC__
 
 //! @brief Mark a branch as not being coverable by UT.

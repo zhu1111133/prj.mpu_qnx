@@ -38,7 +38,7 @@ namespace core {
 class ErrorCode final {
     /// @brief Log all associated attributes of the ErrorCode to the standard output stream.
     ///
-    /// @param out  an instance of character/string output stream, allows chaining multiple ErrorCode instances 
+    /// @param out  an instance of character/string output stream, allows chaining multiple ErrorCode instances
     /// @param e  A const reference to an ErrorCode instance
     ///
     /// @traceid{SWS_AUTOSAR_CORETYPES_EXT_222463}
@@ -123,8 +123,8 @@ class ErrorCode final {
     /// @traceid{SWS_CORE_00519}
 #if defined(__CTC__) && defined(__CODE_COVERAGE_ANNOTATION__)
 /* RULECHECKER_comment(1:0,2:0, check_pragma_usage, "External tooling requires pragma", true_no_defect) */
-#    pragma CTC ANNOTATION The end of this function cannot not be reached by tests when Abort() is called instead of an exception.
-#    pragma CTC SKIP
+#pragma CTC ANNOTATION The end of this function cannot not be reached by tests when Abort() is called instead of an exception.
+#pragma CTC SKIP
 #endif
     [[noreturn]] void ThrowAsException() const noexcept(false) {
         Domain().ThrowAsException(*this);
@@ -132,7 +132,7 @@ class ErrorCode final {
     }
 #if defined(__CTC__) && defined(__CODE_COVERAGE_ANNOTATION__)
 /* RULECHECKER_comment(1:0,1:0, check_pragma_usage, "External tooling requires pragma", true_no_defect) */
-#    pragma CTC ENDSKIP
+#pragma CTC ENDSKIP
 #endif
 
    private:

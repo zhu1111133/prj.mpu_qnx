@@ -49,8 +49,7 @@ class ProxyField
 {
     // Make the ProxyFactory & Proxy a friend class
     template<NetworkBindingEnum Binding>
- 
-    // clang-format off
+
     //
     // extended rational for the check_friend_declaration rulechecker comments:
     // - there is the Bridge pattern implemented in order to decouple the functionalities from the base ones
@@ -60,15 +59,10 @@ class ProxyField
     // - proxy, as an object's type, is used as different instances in the proxy factory class, and in order
     //   for the current class to properly operate with the proxies, also the protected methods of the proxy
     //   need to be available in this case.
-    // clang-format on
 
-    // clang-format off
-    // RULECHECKER_comment(2, 1, check_friend_declaration, "friend declaration is needed  in order to access the protected methods of ProxyFactory.", true)
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_friend_declaration, "friend declaration is needed  in order to access the protected methods of ProxyFactory.", true)
     friend class ::com::service_deployment::ProxyFactory;
-    // clang-format off
-    // RULECHECKER_comment(2, 1, check_friend_declaration, "friend declaration is needed in order to access the protected methods of Proxy.", true)
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_friend_declaration, "friend declaration is needed in order to access the protected methods of Proxy.", true)
     friend class ::com::service_deployment::Proxy;
 
 private:
@@ -81,87 +75,63 @@ private:
      * \remark These functions need to come first in the class definition, because they need to be available
      * as default template arguments.
      */
-    // clang-format off
     // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is only used as part of an internal API to conditionally compile methods.
     static inline constexpr bool HasGetSubscriptionState()
-    // clang-format on
     {
         return HasNotifier;
     }
-    // clang-format off
     // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is only used as part of an internal API to conditionally compile methods.
     static inline constexpr bool HasSubscribe()
-    // clang-format on
     {
         return HasNotifier;
     }
-    // clang-format off
     // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is only used as part of an internal API to conditionally compile methods.
     static inline constexpr bool HasUnsubscribe()
-    // clang-format on
     {
         return HasNotifier;
     }
-    // clang-format off
     // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is only used as part of an internal API to conditionally compile methods.
     static inline constexpr bool HasSetSubscriptionStateChangeHandler()
-    // clang-format on
     {
         return HasNotifier;
     }
-    // clang-format off
     // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is only used as part of an internal API to conditionally compile methods.
     static inline constexpr bool HasUnsetSubscriptionStateChangeHandler()
-    // clang-format on
     {
         return HasNotifier;
     }
-    // clang-format off
     // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is only used as part of an internal API to conditionally compile methods.
     static inline constexpr bool HasSetReceiveHandler()
-    // clang-format on
     {
         return HasNotifier;
     }
-    // clang-format off
     // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is only used as part of an internal API to conditionally compile methods.
     static inline constexpr bool HasUnsetReceiveHandler()
-    // clang-format on
     {
         return HasNotifier;
     }
-    // clang-format off
     // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is only used as part of an internal API to conditionally compile methods.
     static inline constexpr bool HasGetFreeSampleCount()
-    // clang-format on
     {
         return HasNotifier;
     }
-    // clang-format off
     // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is only used as part of an internal API to conditionally compile methods.
     static inline constexpr bool HasGetE2EStateMachineState()
-    // clang-format on
     {
         return HasNotifier;
     }
-    // clang-format off
     // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is only used as part of an internal API to conditionally compile methods.
     static inline constexpr bool HasGetNewSamples()
-    // clang-format on
     {
         return HasNotifier;
     }
-    // clang-format off
     // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is only used as part of an internal API to conditionally compile methods.
     static inline constexpr bool HasGet()
-    // clang-format on
     {
         return HasGetter;
     }
-    // clang-format off
     // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is only used as part of an internal API to conditionally compile methods.
     static inline constexpr bool HasSet()
-    // clang-format on
     {
         return HasSetter;
     }

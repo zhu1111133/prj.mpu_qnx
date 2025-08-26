@@ -18,10 +18,11 @@
 #ifndef UCMS_IPC__UCM_IPC_H
 #define UCMS_IPC__UCM_IPC_H
 
-// RULECHECKER_comment(1, 5, check_pragma_usage, "suppressed warnings from imported files", false);
+// RULECHECKER_comment(1, 6, check_pragma_usage, "suppressed warning as error from imported files", false);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Weffc++"
 #pragma GCC diagnostic ignored "-Wmissing-braces"
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
 #include <ara/core/initialization.h>
 #pragma GCC diagnostic pop
 

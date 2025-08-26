@@ -22,45 +22,6 @@ namespace ara {
 namespace core {
 namespace internal {
 
-namespace swap_helpers {
-using std::swap;
-
-/// @brief Helper struct for the implementation of the is_swappable type trait.
-/// The test function will compile to return true type if a swap is possible for type T
-/// and to false type otherwise
-template <typename T>
-struct swap_helper {
-    template <typename TT = T>
-    static constexpr auto test(std::int32_t) -> decltype(swap(std::declval<TT&>(), std::declval<TT&>()), std::true_type{});
-
-    template <typename...>
-    static constexpr auto test(...) -> std::false_type;
-
-    static constexpr bool value() {
-        return decltype(test(0))::value;
-    }
-};
-
-/// @brief Helper struct for the implementation of the is_nothrow_swappable type trait.
-/// The test function will compile to true type if swapping two values of type T is noexcept
-/// and false otherwise. Should only be used for types for which are known to be swappable
-template <typename T>
-struct noexcept_helper {
-    static constexpr bool value() {
-        return noexcept(swap(std::declval<T&>(), std::declval<T&>()));
-    }
-};
-}  // namespace swap_helpers
-
-/// @brief Type trait to check whether a type is swappable
-template <typename T>
-using is_swappable = swap_helpers::swap_helper<T>;
-
-/// @brief Type trait to check whether a type is nothrow swappable
-template <typename T>
-using is_nothrow_swappable =
-    std::integral_constant<bool, is_swappable<T>::value() && swap_helpers::noexcept_helper<T>::value()>;
-
 /// @brief Type trait to check whether T is constructible or convertible from O
 template <class T, class O>
 using ConstructibleFrom =
@@ -304,7 +265,7 @@ class OptionalBase<T, false> final {
     OptionalBaseType initialized_type_;
 };
 
-/// @brief Base class implementing constructors and assignment operators.
+/// @brief Base class implementing constructors.
 /// Template specialization occurs depending on whether T is trivially copy constructible and
 /// whether T is trivially move constructible, in order for constructors to be constexpr if true.
 /// The default case for template specialization is that is_trivially_copy_constructible and
@@ -324,32 +285,9 @@ class OptionalConstructorsBase {
 
     OptionalConstructorsBase() = default;
 
-    OptionalConstructorsBase& operator=(const OptionalConstructorsBase& other) {
-        if (other.data_.is_initialized()) {
-            if (this->data_.is_initialized()) {
-                this->data_.get() = other.data_.get();
-            } else {
-                this->data_.construct(other.data_.get());
-            }
-        } else {
-            this->data_.internal_reset();
-        }
-        return *this;
-    }
+    OptionalConstructorsBase& operator=(const OptionalConstructorsBase&) = default;
 
-    OptionalConstructorsBase& operator=(OptionalConstructorsBase&& other) noexcept(
-        std::is_nothrow_move_constructible<T>::value&& std::is_nothrow_move_assignable<T>::value) {
-        if (other.data_.is_initialized()) {
-            if (this->data_.is_initialized()) {
-                this->data_.get() = std::move(other.data_.get());
-            } else {
-                this->data_.construct(std::move(other.data_.get()));
-            }
-        } else {
-            this->data_.internal_reset();
-        }
-        return *this;
-    };
+    OptionalConstructorsBase& operator=(OptionalConstructorsBase&&) = default;
 
     OptionalConstructorsBase(OptionalConstructorsBase&& other) noexcept(std::is_nothrow_move_constructible<T>::value) {
         if (other.data_.is_initialized()) {
@@ -384,32 +322,9 @@ class OptionalConstructorsBase<T, false, true> {
 
     OptionalConstructorsBase() = default;
 
-    OptionalConstructorsBase& operator=(const OptionalConstructorsBase& other) {
-        if (other.data_.is_initialized()) {
-            if (this->data_.is_initialized()) {
-                this->data_.get() = other.data_.get();
-            } else {
-                this->data_.construct(other.data_.get());
-            }
-        } else {
-            this->data_.internal_reset();
-        }
-        return *this;
-    }
+    OptionalConstructorsBase& operator=(const OptionalConstructorsBase&) = default;
 
-    OptionalConstructorsBase& operator=(OptionalConstructorsBase&& other) noexcept(
-        std::is_nothrow_move_constructible<T>::value&& std::is_nothrow_move_assignable<T>::value) {
-        if (other.data_.is_initialized()) {
-            if (this->data_.is_initialized()) {
-                this->data_.get() = std::move(other.data_.get());
-            } else {
-                this->data_.construct(std::move(other.data_.get()));
-            }
-        } else {
-            this->data_.internal_reset();
-        }
-        return *this;
-    };
+    OptionalConstructorsBase& operator=(OptionalConstructorsBase&&) = default;
 
     OptionalConstructorsBase(const OptionalConstructorsBase& other) noexcept(
         std::is_nothrow_copy_constructible<T>::value) {
@@ -439,32 +354,10 @@ class OptionalConstructorsBase<T, true, false> {
     }
 
     OptionalConstructorsBase() = default;
-    OptionalConstructorsBase& operator=(const OptionalConstructorsBase& other) {
-        if (other.data_.is_initialized()) {
-            if (this->data_.is_initialized()) {
-                this->data_.get() = other.data_.get();
-            } else {
-                this->data_.construct(other.data_.get());
-            }
-        } else {
-            this->data_.internal_reset();
-        }
-        return *this;
-    }
 
-    OptionalConstructorsBase& operator=(OptionalConstructorsBase&& other) noexcept(
-        std::is_nothrow_move_constructible<T>::value&& std::is_nothrow_move_assignable<T>::value) {
-        if (other.data_.is_initialized()) {
-            if (this->data_.is_initialized()) {
-                this->data_.get() = std::move(other.data_.get());
-            } else {
-                this->data_.construct(std::move(other.data_.get()));
-            }
-        } else {
-            this->data_.internal_reset();
-        }
-        return *this;
-    };
+    OptionalConstructorsBase& operator=(const OptionalConstructorsBase&) = default;
+
+    OptionalConstructorsBase& operator=(OptionalConstructorsBase&&) = default;
 
     OptionalConstructorsBase(OptionalConstructorsBase&& other) noexcept(std::is_nothrow_move_constructible<T>::value) {
         if (other.data_.is_initialized()) {
@@ -493,7 +386,40 @@ class OptionalConstructorsBase<T, true, true> {
 
     OptionalConstructorsBase() = default;
 
-    OptionalConstructorsBase& operator=(const OptionalConstructorsBase& other) {
+    OptionalConstructorsBase& operator=(const OptionalConstructorsBase&) = default;
+
+    OptionalConstructorsBase& operator=(OptionalConstructorsBase&&) = default;
+
+    OptionalConstructorsBase(OptionalConstructorsBase&&) = default;
+
+    OptionalConstructorsBase(const OptionalConstructorsBase&) = default;
+
+   protected:
+    OptionalBase<T> data_ = {};
+    ~OptionalConstructorsBase() = default;
+};
+
+/// @brief Base class implementing assignment operators.
+/// Template specialization occurs depending on whether T is trivially copy assignable and
+/// whether T is trivially move assignable.
+/// The default case for template specialization is that is_trivially_copy_assignable and
+/// is_trivially_move_assignable are both true.
+template <typename T,
+          bool = std::is_trivially_copy_constructible<T>::value&& std::is_trivially_copy_assignable<T>::value&&
+              std::is_trivially_destructible<T>::value,
+          bool = std::is_trivially_move_constructible<T>::value&& std::is_trivially_move_assignable<T>::value&&
+              std::is_trivially_destructible<T>::value>
+class OptionalAssignmentsBase : public OptionalConstructorsBase<T> {
+   public:
+    using OptionalConstructorsBase<T>::OptionalConstructorsBase;
+};
+
+template <typename T>
+class OptionalAssignmentsBase<T, false, true> : public OptionalConstructorsBase<T> {
+   public:
+    using OptionalConstructorsBase<T>::OptionalConstructorsBase;
+
+    OptionalAssignmentsBase& operator=(const OptionalAssignmentsBase& other) {
         if (other.data_.is_initialized()) {
             if (this->data_.is_initialized()) {
                 this->data_.get() = other.data_.get();
@@ -506,7 +432,18 @@ class OptionalConstructorsBase<T, true, true> {
         return *this;
     }
 
-    OptionalConstructorsBase& operator=(OptionalConstructorsBase&& other) noexcept(
+    OptionalAssignmentsBase() = default;
+    OptionalAssignmentsBase(const OptionalAssignmentsBase&) = default;
+    OptionalAssignmentsBase(OptionalAssignmentsBase&&) = default;
+    OptionalAssignmentsBase& operator=(OptionalAssignmentsBase&&) = default;
+};
+
+template <typename T>
+class OptionalAssignmentsBase<T, true, false> : public OptionalConstructorsBase<T> {
+   public:
+    using OptionalConstructorsBase<T>::OptionalConstructorsBase;
+
+    OptionalAssignmentsBase& operator=(OptionalAssignmentsBase&& other) noexcept(
         std::is_nothrow_move_constructible<T>::value&& std::is_nothrow_move_assignable<T>::value) {
         if (other.data_.is_initialized()) {
             if (this->data_.is_initialized()) {
@@ -518,15 +455,49 @@ class OptionalConstructorsBase<T, true, true> {
             this->data_.internal_reset();
         }
         return *this;
-    };
+    }
 
-    OptionalConstructorsBase(OptionalConstructorsBase&&) = default;
+    OptionalAssignmentsBase() = default;
+    OptionalAssignmentsBase(const OptionalAssignmentsBase&) = default;
+    OptionalAssignmentsBase(OptionalAssignmentsBase&&) = default;
+    OptionalAssignmentsBase& operator=(const OptionalAssignmentsBase&) = default;
+};
 
-    OptionalConstructorsBase(const OptionalConstructorsBase&) = default;
+template <typename T>
+class OptionalAssignmentsBase<T, false, false> : public OptionalConstructorsBase<T> {
+   public:
+    using OptionalConstructorsBase<T>::OptionalConstructorsBase;
 
-   protected:
-    OptionalBase<T> data_ = {};
-    ~OptionalConstructorsBase() = default;
+    OptionalAssignmentsBase& operator=(const OptionalAssignmentsBase& other) {
+        if (other.data_.is_initialized()) {
+            if (this->data_.is_initialized()) {
+                this->data_.get() = other.data_.get();
+            } else {
+                this->data_.construct(other.data_.get());
+            }
+        } else {
+            this->data_.internal_reset();
+        }
+        return *this;
+    }
+
+    OptionalAssignmentsBase& operator=(OptionalAssignmentsBase&& other) noexcept(
+        std::is_nothrow_move_constructible<T>::value&& std::is_nothrow_move_assignable<T>::value) {
+        if (other.data_.is_initialized()) {
+            if (this->data_.is_initialized()) {
+                this->data_.get() = std::move(other.data_.get());
+            } else {
+                this->data_.construct(std::move(other.data_.get()));
+            }
+        } else {
+            this->data_.internal_reset();
+        }
+        return *this;
+    }
+
+    OptionalAssignmentsBase() = default;
+    OptionalAssignmentsBase(const OptionalAssignmentsBase&) = default;
+    OptionalAssignmentsBase(OptionalAssignmentsBase&&) = default;
 };
 
 }  // namespace internal

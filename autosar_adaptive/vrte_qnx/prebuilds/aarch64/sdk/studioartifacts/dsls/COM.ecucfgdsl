@@ -1,6 +1,6 @@
-/// © 2022 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+/// Copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 
-structure(COM, 4.4, FBS) {
+structure(COM, 4.9, FBS) {
 	// HINT: Need to start with id 3 due to internal values
 	// string functionCluster(0)
 	// int versionMajor(1)
@@ -17,10 +17,8 @@ structure(COM, 4.4, FBS) {
 	container<ServiceInstanceToSignalMapping> ServiceInstanceToSignalMappings(12)
 	
 	node ServiceInterface(ARPATH, 30) {
-		uint majorVersion(1)
-		uint minorVersion(2)
-		container<ServiceInterfaceField> fields(3)
-		container<ServiceInterfaceEvent> events(4)
+		container<ServiceInterfaceField> fields(1)
+		container<ServiceInterfaceEvent> events(2)
 	}
 
 	node ServiceInterfaceField(SHORTNAME, 33) {
@@ -63,6 +61,7 @@ structure(COM, 4.4, FBS) {
 		uint responseSerializationSize(4)
 		bool isFireAndForget(5)
 		uint maxSlots(6)
+		enum <TransportLayerProtocolEnum> transportProtocol(7)
 	}
 
 	node SomeipFieldDeployment(SHORTNAME, 43) {
@@ -75,6 +74,10 @@ structure(COM, 4.4, FBS) {
 		uint publisherSlots(7)
 		uint subscriberSlots(8)
 		uint maxSlots(9)
+		enum <TransportLayerProtocolEnum> notifierProtocol(10)
+		enum <TransportLayerProtocolEnum> getterProtocol(11)
+		enum <TransportLayerProtocolEnum> setterProtocol(12)
+		uint notifierMaximumSegmentLength(13)
 	}
 	
 	node SomeipServiceInstance(ARPATH, 50) {
@@ -83,6 +86,7 @@ structure(COM, 4.4, FBS) {
 		uint requiredMinorVersion(3)
 		container<ServiceInterfaceElementSecureComConfig> elementSecOcConfigs(4)
 		reference<SomeipServiceInterfaceDeployment> serviceInterfaceDeployment(5, MANDATORY)
+		uint16 clientId(6)
 	}
 	
 	node ComSecOcToCryptoKeySlotMapping(ARPATH, 60) {
@@ -92,14 +96,14 @@ structure(COM, 4.4, FBS) {
 	node ServiceInterfaceElementSecureComConfig(ARPATH, 65) {
 		uint freshnessValueId(1)
 		uint dataId(2)
-		reference<SomeipEventDeployment> event(3)
-		// reference<SomeipFieldDeployment> fieldNotifier(4)
-		// reference<SomeipFieldDeployment> getterCall(5)
-		// reference<SomeipFieldDeployment> getterReturn(6)
-		// reference<SomeipMethodDeployment> methodCall(7)
-		// reference<SomeipMethodDeployment> methodReturn(8)
-		// reference<SomeipFieldDeployment> setterCall(9)
-		// reference<SomeipFieldDeployment> setterReturn(10)
+		uint16 eventId(3)
+		uint16 fieldNotifierId(4)
+		uint16 getterCallId(5)
+		uint16 getterReturnId(6)
+		uint16 setterCallId(7)
+		uint16 setterReturnId(8)
+		uint16 methodCallId(9)
+		uint16 methodReturnId(10)
 	}
 	
 	node SecOcSecureComProps(ARPATH, 70) {
@@ -156,7 +160,7 @@ structure(COM, 4.4, FBS) {
 	}
 }
 
-transform(COM, 4.4) {
+transform(COM, 4.9) {
 
 	file "com__SWCL_1" {
 		
@@ -164,17 +168,34 @@ transform(COM, 4.4) {
 			set isProvider = true
 			set serviceInstanceId
 			set serviceInterfaceDeployment
+			set clientId = 0
 			foreach secureComConfigs new elementSecOcConfigs {
 				set freshnessValueId
 				set dataId
-				set event
-				// set fieldNotifier
-				// set getterCall
-				// set getterReturn
-				// set methodCall
-				// set methodReturn
-				// set setterCall
-				// set setterReturn
+				on event is SomeipEventDeployment {
+					set eventId
+				}
+				on fieldNotifier is SomeipFieldDeployment on notifier {
+					set fieldNotifierId = it.eventId
+				}
+				on getterCall is SomeipFieldDeployment on get {
+					set getterCallId = it.methodId
+				}
+				on getterReturn is SomeipFieldDeployment on get {
+					set getterReturnId = it.methodId
+				}
+				on setterCall is SomeipFieldDeployment on set {
+					set setterCallId = it.methodId
+				}
+				on setterReturn is SomeipFieldDeployment on set {
+					set setterReturnId = it.methodId
+				}
+				on methodCall is SomeipMethodDeployment {
+					set methodCallId = it.methodId
+				}
+				on methodReturn is SomeipMethodDeployment {
+					set methodReturnId = it.methodId
+				}
 			}
 		}
 		entrypoint RequiredSomeipServiceInstance new SomeipServiceInstances {
@@ -199,15 +220,44 @@ transform(COM, 4.4) {
 			foreach secureComConfigs new elementSecOcConfigs {
 				set freshnessValueId
 				set dataId
-				set event
-				// set fieldNotifier
-				// set getterCall
-				// set getterReturn
-				// set methodCall
-				// set methodReturn
-				// set setterCall
-				// set setterReturn
+				on event is SomeipEventDeployment {
+					set eventId
+				}
+				on fieldNotifier is SomeipFieldDeployment on notifier {
+					set fieldNotifierId = it.eventId
+				}
+				on getterCall is SomeipFieldDeployment on get {
+					set getterCallId = it.methodId
+				}
+				on getterReturn is SomeipFieldDeployment on get {
+					set getterReturnId = it.methodId
+				}
+				on setterCall is SomeipFieldDeployment on set {
+					set setterCallId = it.methodId
+				}
+				on setterReturn is SomeipFieldDeployment on set {
+					set setterReturnId = it.methodId
+				}
+				on methodCall is SomeipMethodDeployment {
+					set methodCallId = it.methodId
+				}
+				on methodReturn is SomeipMethodDeployment {
+					set methodReturnId = it.methodId
+				}
 			}
+			
+			var clientIdFromIp = 0
+			referredby SomeipServiceInstanceToMachineMapping with serviceInstances on communicationConnector is EthernetCommunicationConnector {
+				on unicastNetworkEndpoint {
+					foreach networkEndpointAddress is Ipv4Configuration {
+						// IP 192.168.111.10
+						// client id = 0x6F0A = 28426
+						var adressSplit = it.ipv4Address.split("[.]")
+						clientIdFromIp = long(adressSplit[2]) * 256 + long(adressSplit[3])
+					}
+				}
+			}
+			set clientId = sdg(it, "client_id")?:clientIdFromIp
 		}
 		
 		entrypoint ComSecOcToCryptoKeySlotMapping new ComSecOcToCryptoKeySlotMappings {
@@ -240,8 +290,12 @@ transform(COM, 4.4) {
 			}
 			// set secureMulticast = null
 			
-			set secureTcp = secureComPropsForTcp
-			set secureUdp = secureComPropsForUdp
+			on secureComPropsForTcp is SecOcSecureComProps {
+				set secureTcp = it
+			}
+			on secureComPropsForUdp is SecOcSecureComProps {
+				set secureUdp = it
+			}
 		}
 		
 		entrypoint ISignalTriggering new ISignalTriggerings {
@@ -287,8 +341,6 @@ transform(COM, 4.4) {
 	} 
 	
 	ondemand ServiceInterface new ServiceInterfaces {
-		set majorVersion
-		set minorVersion
 		foreach fields new fields {
 			set hasGetter
 			set hasSetter
@@ -332,6 +384,7 @@ transform(COM, 4.4) {
 			set requestSerializationSize = getRequestSerializationSize(it.method)
 			set responseSerializationSize = getResponseSerializationSize(it.method)
 			set maxSlots          = sdg(it.method, "maxslots")?:20
+			set transportProtocol
 		}
 		
 		foreach fieldDeployments is SomeipFieldDeployment new fieldDeployments {
@@ -345,6 +398,16 @@ transform(COM, 4.4) {
 				set publisherSlots    = sdg(it, "maxslotsperpublisher")?:20
 				set subscriberSlots   = sdg(it, "maxslotspersubscriber")?:10
 				set maxSlots          = sdg(it, "maxslots")?:20
+			}
+			on notifier {
+				set notifierProtocol             = it.transportProtocol
+				set notifierMaximumSegmentLength = it.maximumSegmentLength ?:1404
+			}
+			on get {
+				set getterProtocol = it.transportProtocol
+			}
+			on set {
+				set setterProtocol = it.transportProtocol
 			}
 		}
 	}

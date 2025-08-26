@@ -24,6 +24,9 @@ get_filename_component(COM-SOMEIP_INCLUDE_DIR  "${COM-SOMEIP_CONFIG_DIR}/../../.
 # build lib directory path
 get_filename_component(COM-SOMEIP_LIBRARY_DIRS "${COM-SOMEIP_CONFIG_DIR}/../../" ABSOLUTE)
 
+# Provide DSL info
+set(COM-SOMEIP_DSLS "${COM-SOMEIP_CONFIG_DIR}/../../../studioartifacts/dsls/SOMEIP.ecucfgdsl")
+
 find_library(COM-SOMEIP_LIBRARY NAMES com-someip PATHS ${COM-SOMEIP_LIBRARY_DIRS})
 find_library(COM-SOMEIP_SD_LIBRARY NAMES com-someip-sd PATHS ${COM-SOMEIP_LIBRARY_DIRS})
 
@@ -43,8 +46,15 @@ ELSE(CORE_TYPES_FOUND)
     message(FATAL_ERROR "com-someip requires core-types but it was not found! Please provide it")
 ENDIF(CORE_TYPES_FOUND)
 
+find_package(tls REQUIRED)
+IF(TLS_FOUND)
+    include_directories(${TLS_INCLUDE_DIRS})
+ELSE(TLS_FOUND)
+    MESSAGE(FATAL_ERROR "lib-tls not found!")
+ENDIF(TLS_FOUND)
+
 # build list of all libraries, add socket library in case of QNX
-set(COM-SOMEIP_LIBRARIES ${COM-SOMEIP_LIBRARY} ${COM-SOMEIP_SD_LIBRARY} $<$<PLATFORM_ID:QNX>:socket>)
+set(COM-SOMEIP_LIBRARIES ${COM-SOMEIP_SD_LIBRARY} ${COM-SOMEIP_LIBRARY} ${TLS_LIBRARIES} $<$<PLATFORM_ID:QNX>:socket>)
 
 # build path of all include directories
 set(COM-SOMEIP_INCLUDE_DIRS ${COM-SOMEIP_INCLUDE_DIR} ${INCLUDE_DIRS})

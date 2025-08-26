@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// © 2020-2024, Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION
+// Copyright © 2020-2024, Robert Bosch GmbH and ETAS GmbH and DENSO CORPORATION
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -21,10 +21,8 @@ namespace someip
 {
 ///
 /// @brief Simple support class to get a logging instance
-// clang-format off
 // coverity[autosar_cpp14_m3_4_1_violation] Defined here for better readability and maintainability, simple support class to get logging instance
 class Logger
-// clang-format on
 {
 public:
     /// @brief Static call to get a single static logger instance, which is instantiated once.

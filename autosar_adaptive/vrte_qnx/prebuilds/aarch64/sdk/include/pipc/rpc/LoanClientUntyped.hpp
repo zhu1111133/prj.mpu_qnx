@@ -74,10 +74,9 @@ public:
      * @param sampleSize The size of one RPC sample (request & reply combined).
      * @param replyOffset The offset in the sample, where the reply starts.
      */
-    // clang-format off
-    // RULECHECKER_comment(3, 5, check_max_parameters, "Constructor of class LoanClientUntyped exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    /* RULECHECKER_comment(2, 5, check_cheap_to_copy_in_parameter, "Parameters would require more than 6 registers", true) */
-    // clang-format on
+
+    // RULECHECKER_comment(2, 5, check_max_parameters, "Constructor of class LoanClientUntyped exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
+    // RULECHECKER_comment(1, 5, check_cheap_to_copy_in_parameter, "Parameters would require more than 6 registers", true)
     LoanClientUntyped(const session::ProviderId& providerId,
                       const ReplyReceivedCbk& replyReceivedCbk,
                       rte::IRuntime& runtime,
@@ -97,10 +96,10 @@ public:
      * of sample slots.
      * @param replyOffset The offset in the sample, where the reply starts.
      */
-    // clang-format off
-    // RULECHECKER_comment(3, 5, check_max_parameters, "Constructor of class LoanClientUntyped exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    /* RULECHECKER_comment(2, 5, check_cheap_to_copy_in_parameter, "Parameters would require more than 6 registers", true) */
-    // clang-format on
+
+    // RULECHECKER_comment(2, 5, check_max_parameters, "Constructor of class LoanClientUntyped exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
+    // RULECHECKER_comment(1, 5, check_cheap_to_copy_in_parameter, "Parameters would require more than 6 registers", true)
+
     LoanClientUntyped(const session::ProviderId& providerId,
                       const ReplyReceivedCbk& replyReceivedCbk,
                       rte::IRuntime& runtime,
@@ -115,9 +114,8 @@ public:
     /**
      * @brief Do a registration at the runtime.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true);
     void doRegistration()
     {
         auto callbackReceiveReply
@@ -128,15 +126,12 @@ public:
     /**
      * @brief Send a request based on a given sample pointer.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false);
     inline ReturnCode sendRequest(SamplePtr&& sample, RequestId& requestId)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on
         return sendRequest(sample, requestId, utils::NoLock{});
     }
 
@@ -145,9 +140,8 @@ public:
      *
      * Variant without locking the mutex.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false);
     inline ReturnCode sendRequest(SamplePtr&& sample, RequestId& requestId, utils::NoLock)
     {
         return BaseClass::sendRequest(sample, requestId, utils::NoLock{});
@@ -168,43 +162,35 @@ private:
     template<bool B = VoidReply>
     typename std::enable_if<!B, void>::type receiveReply(network::Socket& socket, ReplyDatagram msg)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on
         if (EXPECT_UNLIKELY(!this->isConnected()))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Client: Got reply msg while not connected." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Client: Got reply msg while not connected.";
             return;
         }
         if (EXPECT_UNLIKELY(this->getNetworkLayer().getSocket() != &socket))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Client: Got reply msg with invalid identity." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Client: Got reply msg with invalid identity.";
             return;
         }
         if (EXPECT_UNLIKELY(!msg.payload().hasValidReply))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Client: Got reply msg with empty payload." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Client: Got reply msg with empty payload.";
+
             LoanId loanId      = msg.payload().data;
             Creditor& creditor = this->getAppLayer().getCreditor();
             auto ret           = creditor.restitute(loanId);
             if (EXPECT_UNLIKELY(ret != ReturnCode::kOk))
             {
                 // TODO: A loan might be stuck forever, crash?
-                // clang-format off
+
                 // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-                PIPC_LOG_ERROR() << "Rpc Client: Error restituting loan from reply msg: " << ToString(ret) ;
-                // clang-format on
+                PIPC_LOG_ERROR() << "Rpc Client: Error restituting loan from reply msg: " << ToString(ret);
             }
             SamplePtr emptyReplySample;
             replyReceivedCbk_(std::move(emptyReplySample), msg.payload().requestId, msg.payload().isApplicationError);
@@ -218,10 +204,10 @@ private:
         if (EXPECT_UNLIKELY(ret != ReturnCode::kOk))
         {
             // TODO: A loan might be stuck forever, crash?
-            // clang-format off
+
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Client: Error releasing loan from reply msg: " << ToString(ret) ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Client: Error releasing loan from reply msg: " << ToString(ret);
+
             SamplePtr emptyReplySample;
             replyReceivedCbk_(std::move(emptyReplySample), msg.payload().requestId, msg.payload().isApplicationError);
             return;
@@ -236,9 +222,8 @@ private:
         the response within the queue. Since the queue stores 'utils::Placeholder' pointers, the memory can also be
         interpreted as 'utils::Placeholder' pointers without problems at the calculated reply address.
         */
-        // clang-format off
-        /* RULECHECKER_comment(3, 2, check_reinterpret_cast, "The reply address is calculated and interpreted as a more generic placeholder address. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(2, 2, check_reinterpret_cast, "The reply address is calculated and interpreted as a more generic placeholder address. See rationale.", true)
         // coverity[autosar_cpp14_a4_7_1_violation:FALSE] This reinterpret_cast is well defined.
         auto replyAddress = reinterpret_cast<utils::Placeholder*>(this->samplePool_.getAddress(loanId.getSampleId())
                                                                   + replyOffset_);
@@ -255,42 +240,33 @@ private:
     template<bool B = VoidReply>
     typename std::enable_if<B, void>::type receiveReply(network::Socket& socket, ReplyDatagram msg)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on
         if (EXPECT_UNLIKELY(!this->isConnected()))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Client: Got reply msg while not connected." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Client: Got reply msg while not connected.";
             return;
         }
         if (EXPECT_UNLIKELY(this->getNetworkLayer().getSocket() != &socket))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Client: Got reply msg with invalid identity." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Client: Got reply msg with invalid identity.";
             return;
         }
         if (EXPECT_UNLIKELY(!msg.payload().hasValidReply))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Client: Got reply msg with empty payload." ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Client: Got reply msg with empty payload.";
             LoanId loanId      = msg.payload().data;
             Creditor& creditor = this->getAppLayer().getCreditor();
             auto ret           = creditor.restitute(loanId);
             if (EXPECT_UNLIKELY(ret != ReturnCode::kOk))
             {
                 // TODO: A loan might be stuck forever, crash?
-                // clang-format off
+
                 // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-                PIPC_LOG_ERROR() << "Rpc Client: Error restituting loan from reply msg: " << ToString(ret) ;
-                // clang-format on
+                PIPC_LOG_ERROR() << "Rpc Client: Error restituting loan from reply msg: " << ToString(ret);
             }
             replyReceivedCbk_(utils::Optional<void>{false}, msg.payload().requestId, msg.payload().isApplicationError);
             return;
@@ -302,10 +278,10 @@ private:
         if (EXPECT_UNLIKELY(ret != ReturnCode::kOk))
         {
             // TODO: A loan might be stuck forever, crash?
-            // clang-format off
+
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
-            PIPC_LOG_ERROR() << "Rpc Client: Error restituting loan from reply msg: " << ToString(ret) ;
-            // clang-format on
+            PIPC_LOG_ERROR() << "Rpc Client: Error restituting loan from reply msg: " << ToString(ret);
+
             replyReceivedCbk_(utils::Optional<void>{false}, msg.payload().requestId, msg.payload().isApplicationError);
             return;
         }

@@ -84,10 +84,8 @@ public:
      */
     ReturnCode sendRequest(const TRequest& request)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on
         return sendRequest(request, utils::NoLock{});
     }
 
@@ -126,10 +124,8 @@ public:
      */
     ReturnCode sendRequest(SamplePtrRequest&& request)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{this->mutex_};
-        // clang-format on
         return sendRequest(std::move(request), utils::NoLock{});
     }
 

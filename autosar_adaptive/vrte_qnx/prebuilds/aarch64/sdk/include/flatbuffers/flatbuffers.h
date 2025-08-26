@@ -99,8 +99,9 @@ template<typename T> FLATBUFFERS_CONSTEXPR size_t AlignOf() {
 // The typedef is for the convenience of callers of this function
 // (avoiding the need for a trailing return decltype)
 template<typename T> struct IndirectHelper {
-  typedef T return_type;
-  typedef T mutable_return_type;
+  using return_type = T;
+  using mutable_return_type = T;
+  // RULECHECKER_comment(1, 1, check_single_use_pod_variable, "This variable will be used multiple times later.", true);
   static const size_t element_stride = sizeof(T);
   static return_type Read(const uint8_t *p, uoffset_t i) {
     // RULECHECKER_comment(1, 1, check_reinterpret_cast, "Implementations that don't use cast affect memory usage and performance degradation.", true);
@@ -108,8 +109,9 @@ template<typename T> struct IndirectHelper {
   }
 };
 template<typename T> struct IndirectHelper<Offset<T>> {
-  typedef const T *return_type;
-  typedef T *mutable_return_type;
+  using return_type = const T*;
+  using mutable_return_type = T*;
+  // RULECHECKER_comment(1, 1, check_single_use_pod_variable, "This variable will be used multiple times later.", true);
   static const size_t element_stride = sizeof(uoffset_t);
   static return_type Read(const uint8_t *p, uoffset_t i) {
     p += i * sizeof(uoffset_t);
@@ -118,8 +120,9 @@ template<typename T> struct IndirectHelper<Offset<T>> {
   }
 };
 template<typename T> struct IndirectHelper<const T *> {
-  typedef const T *return_type;
-  typedef T *mutable_return_type;
+  using return_type = const T*;
+  using mutable_return_type = T*;
+  // RULECHECKER_comment(1, 1, check_single_use_pod_variable, "This variable will be used multiple times later.", true);
   static const size_t element_stride = sizeof(T);
   static return_type Read(const uint8_t *p, uoffset_t i) {
     // RULECHECKER_comment(1, 1, check_reinterpret_cast, "Implementations that don't use cast affect memory usage and performance degradation.", true);
@@ -130,11 +133,11 @@ template<typename T> struct IndirectHelper<const T *> {
 // An STL compatible iterator implementation for Vector below, effectively
 // calling Get() for every element.
 template<typename T, typename IT> struct VectorIterator {
-  typedef std::random_access_iterator_tag iterator_category;
-  typedef IT value_type;
-  typedef ptrdiff_t difference_type;
-  typedef IT *pointer;
-  typedef IT &reference;
+  using iterator_category = std::random_access_iterator_tag;
+  using value_type = IT;
+  using difference_type = ptrdiff_t;
+  using pointer = IT*;
+  using reference = IT&;
 
   VectorIterator(const uint8_t *data, uoffset_t i)
       : data_(data + IndirectHelper<T>::element_stride * i) {}
@@ -241,12 +244,10 @@ struct String;
 // Vector::data() assumes the vector elements start after the length field.
 template<typename T> class Vector {
  public:
-  typedef VectorIterator<T, typename IndirectHelper<T>::mutable_return_type>
-      iterator;
-  typedef VectorIterator<T, typename IndirectHelper<T>::return_type>
-      const_iterator;
-  typedef VectorReverseIterator<iterator> reverse_iterator;
-  typedef VectorReverseIterator<const_iterator> const_reverse_iterator;
+  using iterator = VectorIterator<T, typename IndirectHelper<T>::mutable_return_type>;
+  using const_iterator = VectorIterator<T, typename IndirectHelper<T>::return_type>;
+  using reverse_iterator = VectorReverseIterator<iterator>;
+  using const_reverse_iterator = VectorReverseIterator<const_iterator>;
 
   uoffset_t size() const { return EndianScalar(length_); }
 
@@ -256,8 +257,8 @@ template<typename T> class Vector {
 /// \endcond
   uoffset_t Length() const { return size(); }
 
-  typedef typename IndirectHelper<T>::return_type return_type;
-  typedef typename IndirectHelper<T>::mutable_return_type mutable_return_type;
+  using return_type = typename IndirectHelper<T>::return_type;
+  using mutable_return_type = typename IndirectHelper<T>::mutable_return_type;
 
   return_type Get(uoffset_t i) const {
     FLATBUFFERS_ASSERT(i < size());
@@ -452,18 +453,16 @@ template<typename T> static inline size_t VectorLength(const Vector<T> *v) {
 
 // This is used as a helper type for accessing arrays.
 template<typename T, uint16_t length> class Array {
-  typedef
+  using scalar_tag =
       typename flatbuffers::integral_constant<bool,
-                                              flatbuffers::is_scalar<T>::value>
-          scalar_tag;
-  typedef
-      typename flatbuffers::conditional<scalar_tag::value, T, const T *>::type
-          IndirectHelperType;
+                                              flatbuffers::is_scalar<T>::value>;
+  using IndirectHelperType =
+      typename flatbuffers::conditional<scalar_tag::value, T, const T *>::type;
 
  public:
-  typedef typename IndirectHelper<IndirectHelperType>::return_type return_type;
-  typedef VectorIterator<T, return_type> const_iterator;
-  typedef VectorReverseIterator<const_iterator> const_reverse_iterator;
+  using return_type = typename IndirectHelper<IndirectHelperType>::return_type;
+  using const_iterator = VectorIterator<T, return_type>;
+  using const_reverse_iterator = VectorReverseIterator<const_iterator>;
 
   FLATBUFFERS_CONSTEXPR uint16_t size() const { return length; }
 
@@ -563,7 +562,7 @@ template<typename T, uint16_t length> class Array<Offset<T>, length> {
   static_assert(flatbuffers::is_same<T, void>::value, "unexpected type T");
 
  public:
-  typedef const void *return_type;
+  using return_type = const void *;
 
   const uint8_t *Data() const { return data_; }
 
@@ -678,11 +677,14 @@ FLATBUFFERS_EXCLUDE_COVERAGE_START("Allocations and builders not safety critical
 class DefaultAllocator : public Allocator {
  public:
   uint8_t *allocate(size_t size) FLATBUFFERS_OVERRIDE {
+    // RULECHECKER_comment(1, 1, check_new_operator, "New is necessary here for memory allocation.", true);
     return new uint8_t[size];
   }
 
+  // RULECHECKER_comment(1, 1, check_delete_operator, "Delete is necessary here for deallocation.", true);
   void deallocate(uint8_t *p, size_t) FLATBUFFERS_OVERRIDE { delete[] p; }
 
+  // RULECHECKER_comment(1, 1, check_delete_operator, "Delete is necessary here for deallocation.", true);
   static void dealloc(void *p, size_t) { delete[] static_cast<uint8_t *>(p); }
 };
 /// \cond DONT_DOCUMENT
@@ -850,6 +852,7 @@ class DetachedBuffer {
 
   inline void destroy() {
     if (buf_) Deallocate(allocator_, buf_, reserved_);
+    // RULECHECKER_comment(1, 1, check_delete_operator, "Delete is necessary here for deallocation.", true);
     if (own_allocator_ && allocator_) { delete allocator_; }
     reset();
   }
@@ -951,6 +954,7 @@ class vector_downward {
   void clear_scratch() { scratch_ = buf_; }
 
   void clear_allocator() {
+    // RULECHECKER_comment(1, 1, check_delete_operator, "Delete is necessary here for deallocation.", true);
     if (own_allocator_ && allocator_) { delete allocator_; }
     allocator_ = nullptr;
     own_allocator_ = false;
@@ -1242,6 +1246,7 @@ class FlatBufferBuilder {
   }
 
   ~FlatBufferBuilder() {
+    // RULECHECKER_comment(1, 1, check_delete_operator, "Delete is necessary here for deallocation.", true);
     if (string_pool) delete string_pool;
   }
 
@@ -1638,6 +1643,7 @@ class FlatBufferBuilder {
   /// @return Returns the offset in the buffer where the string starts.
   Offset<String> CreateSharedString(const char *str, size_t len) {
     if (!string_pool)
+      // RULECHECKER_comment(1, 1, check_new_operator, "New is necessary here for allocation.", true);
       string_pool = new StringOffsetMap(StringOffsetCompare(buf_));
     auto size_before_string = buf_.size();
     // Must first serialize the string, since the set is all offsets into
@@ -1745,6 +1751,7 @@ class FlatBufferBuilder {
   template<typename T>
   Offset<Vector<Offset<T>>> CreateVector(const Offset<T> *v, size_t len) {
     StartVector(len, sizeof(Offset<T>));
+    // RULECHECKER_comment(1, 1, check_pointer_arithmetic_with_non_final, "Pointer arithmetic is necessary here for filling the vector with data.", true);
     for (auto i = len; i > 0U;) { PushElement(v[--i]); }
     return Offset<Vector<Offset<T>>>(EndVector(len));
   }
@@ -2147,8 +2154,8 @@ class FlatBufferBuilder {
   }
 
   struct FieldLoc {
-    uoffset_t off;
-    voffset_t id;
+    uoffset_t off {};
+    voffset_t id {};
   };
 
   vector_downward buf_;
@@ -2185,7 +2192,7 @@ class FlatBufferBuilder {
   };
 
   // For use with CreateSharedString. Instantiated on first use only.
-  typedef std::set<Offset<String>, StringOffsetCompare> StringOffsetMap;
+  using StringOffsetMap = std::set<Offset<String>, StringOffsetCompare>;
   StringOffsetMap *string_pool;
 
  private:
@@ -2220,6 +2227,7 @@ template<typename T> T *GetMutableRoot(void *buf) {
 }
 
 template<typename T> const T *GetRoot(const void *buf) {
+  // RULECHECKER_comment(1, 1, check_pointer_qualifier_cast_const, "Constness of the pointer here is good for safety reason.", true);
   return GetMutableRoot<T>(const_cast<void *>(buf));
 }
 
@@ -2455,7 +2463,7 @@ class Verifier FLATBUFFERS_FINAL_CLASS {
   uoffset_t VerifyOffset(size_t start) const {
     if (!Verify<uoffset_t>(start)) return 0U;
     //BOSCH Extension start
-    // RULECHECKER_comment(1, 1, check_underlying_signedness_conversion, "False positive, all variables are unsigned in this case", true);
+    // RULECHECKER_comment(1, 1, check_underlying_signedness_conversion, "False positive, all variables are unsigned in this case.", true);
     uoffset_t o = ReadScalar<soffset_t>(buf_ + start);
     // May not point to itself.
     if (!Check(o != 0U)) return 0U;
@@ -2527,6 +2535,7 @@ template<typename T> struct BufferRef : BufferRefBase {
       : buf(_buf), len(_len), must_free(false) {}
 
   ~BufferRef() {
+    // RULECHECKER_comment(1, 1, check_stdlib_use_alloc, "Free is necessary here for deallocating the previously allocated memory.", true);
     if (must_free) free(buf);
   }
 
@@ -2592,13 +2601,13 @@ class Table {
 
   template<typename T> T GetField(voffset_t field, T defaultval) const {
     auto field_offset = GetOptionalFieldOffset(field);
-    // RULECHECKER_comment(1, 1, check_underlying_signedness_conversion, "False positive, all variables are unsigned in this case", true);
+    // RULECHECKER_comment(1, 1, check_underlying_signedness_conversion, "False positive, all variables are unsigned in this case.", true);
     return field_offset ? ReadScalar<T>(data_ + field_offset) : defaultval;
   }
 
   template<typename P> P GetPointer(voffset_t field) {
     auto field_offset = GetOptionalFieldOffset(field);
-    // RULECHECKER_comment(1, 1, check_underlying_signedness_conversion, "False positive, all variables are unsigned in this case", true);
+    // RULECHECKER_comment(1, 1, check_underlying_signedness_conversion, "False positive, all variables are unsigned in this case.", true);
     auto p = data_ + field_offset;
     //BOSCH Extension start
     // RULECHECKER_comment(1, 1, check_reinterpret_cast, "Implementations that don't use cast affect memory usage and performance degradation.", true);
@@ -2607,12 +2616,14 @@ class Table {
     //BOSCH Extension end
   }
   template<typename P> P GetPointer(voffset_t field) const {
+    // RULECHECKER_comment(1, 1, check_pointer_qualifier_cast_const, "Constness of the pointer here is good for safety reason.", true);
     return const_cast<Table *>(this)->GetPointer<P>(field);
   }
 
   template<typename P> P GetStruct(voffset_t field) const {
     auto field_offset = GetOptionalFieldOffset(field);
-    // RULECHECKER_comment(1, 1, check_underlying_signedness_conversion, "False positive, all variables are unsigned in this case", true);
+    // RULECHECKER_comment(2, 1, check_pointer_qualifier_cast_const, "Constness of the pointer here is good for safety reason.", true);
+    // RULECHECKER_comment(1, 1, check_underlying_signedness_conversion, "False positive, all variables are unsigned in this case.", true);
     auto p = const_cast<uint8_t *>(data_ + field_offset);
     // RULECHECKER_comment(1, 1, check_reinterpret_cast, "Implementations that don't use cast affect memory usage and performance degradation.", true);
     return field_offset ? reinterpret_cast<P>(p) : nullptr;
@@ -2621,7 +2632,7 @@ class Table {
   template<typename T> bool SetField(voffset_t field, T val, T def) {
     auto field_offset = GetOptionalFieldOffset(field);
     if (!field_offset) return IsTheSameAs(val, def);
-    // RULECHECKER_comment(1, 1, check_underlying_signedness_conversion, "False positive, all variables are unsigned in this case", true);
+    // RULECHECKER_comment(1, 1, check_underlying_signedness_conversion, "False positive, all variables are unsigned in this case.", true);
     WriteScalar(data_ + field_offset, val);
     return true;
   }
@@ -2629,19 +2640,20 @@ class Table {
   bool SetPointer(voffset_t field, const uint8_t *val) {
     auto field_offset = GetOptionalFieldOffset(field);
     if (!field_offset) return false;
-    // RULECHECKER_comment(1, 1, check_underlying_signedness_conversion, "False positive, all variables are unsigned in this case", true);
+    // RULECHECKER_comment(1, 1, check_underlying_signedness_conversion, "False positive, all variables are unsigned in this case.", true);
     WriteScalar(data_ + field_offset,
-                // RULECHECKER_comment(1, 1, check_underlying_signedness_conversion, "False positive, all variables are unsigned in this case", true);
+                // RULECHECKER_comment(1, 1, check_underlying_signedness_conversion, "False positive, all variables are unsigned in this case.", true);
                 static_cast<uoffset_t>(val - (data_ + field_offset)));
     return true;
   }
 
   uint8_t *GetAddressOf(voffset_t field) {
     auto field_offset = GetOptionalFieldOffset(field);
-    // RULECHECKER_comment(1, 1, check_underlying_signedness_conversion, "False positive, all variables are unsigned in this case", true);
+    // RULECHECKER_comment(1, 1, check_underlying_signedness_conversion, "False positive, all variables are unsigned in this case.", true);
     return field_offset ? data_ + field_offset : nullptr;
   }
   const uint8_t *GetAddressOf(voffset_t field) const {
+    // RULECHECKER_comment(1, 1, check_pointer_qualifier_cast_const, "Constness of the pointer here is good for safety reason.", true);
     return const_cast<Table *>(this)->GetAddressOf(field);
   }
 
@@ -2772,15 +2784,14 @@ struct NativeTable {};
 /// may choose to implement a delayed binding lookup using this function
 /// if you wish. The resolver does the opposite lookup, for when the object
 /// is being serialized again.
-typedef uint64_t hash_value_t;
+using hash_value_t = uint64_t;
 // clang-format off
 #ifdef FLATBUFFERS_CPP98_STL
-  typedef void (*resolver_function_t)(void **pointer_adr, hash_value_t hash);
-  typedef hash_value_t (*rehasher_function_t)(void *pointer);
+  using resolver_function_t = void (*)(void **pointer_adr, hash_value_t hash);
+  using rehasher_function_t = hash_value_t (*)(void *pointer);
 #else
-  typedef std::function<void (void **pointer_adr, hash_value_t hash)>
-          resolver_function_t;
-  typedef std::function<hash_value_t (void *pointer)> rehasher_function_t;
+  using resolver_function_t = std::function<void (void **pointer_adr, hash_value_t hash)>;
+  using rehasher_function_t = std::function<hash_value_t (void *pointer)>;
 #endif
 // clang-format on
 
@@ -2848,7 +2859,7 @@ inline int LookupEnum(const char * const *names, const char *name) {
 // See minireflect.h for utilities using this functionality.
 
 // These types are organized slightly differently as the ones in idl.h.
-enum SequenceType { ST_TABLE, ST_STRUCT, ST_UNION, ST_ENUM };
+enum class SequenceType { ST_TABLE, ST_STRUCT, ST_UNION, ST_ENUM };
 
 // Scalars have the same order as in idl.h
 // clang-format off
@@ -2868,10 +2879,11 @@ enum SequenceType { ST_TABLE, ST_STRUCT, ST_UNION, ST_ENUM };
   ET(ET_STRING) \
   ET(ET_SEQUENCE)  // See SequenceType.
 
-enum ElementaryType {
+enum class ElementaryType {
 /// \cond DONT_DOCUMENT
   #define FLATBUFFERS_ET(E) E,
     FLATBUFFERS_GEN_ELEMENTARY_TYPES(FLATBUFFERS_ET)
+// RULECHECKER_comment(1, 1, check_undef, "This is required by design", true);
   #undef FLATBUFFERS_ET
 /// \endcond
 };
@@ -2881,6 +2893,7 @@ inline const char * const *ElementaryTypeNames() {
 /// \cond DONT_DOCUMENT
     #define FLATBUFFERS_ET(E) #E,
       FLATBUFFERS_GEN_ELEMENTARY_TYPES(FLATBUFFERS_ET)
+// RULECHECKER_comment(1, 1, check_undef, "This is required by design", true);
     #undef FLATBUFFERS_ET
 /// \endcond
   };
@@ -2889,6 +2902,7 @@ inline const char * const *ElementaryTypeNames() {
 // clang-format on
 
 // Basic type info cost just 16bits per field!
+// RULECHECKER_comment(1, 5, check_incomplete_data_member_construction, "Changing the below structure would be complicated.", true);
 struct TypeCode {
   uint16_t base_type : 4;  // ElementaryType
   uint16_t is_vector : 1;
@@ -2900,15 +2914,15 @@ static_assert(sizeof(TypeCode) == 2U, "TypeCode");
 struct TypeTable;
 
 // Signature of the static method present in each type.
-typedef const TypeTable *(*TypeFunction)();
+using TypeFunction = const TypeTable *(*)();
 
 struct TypeTable {
-  SequenceType st;
-  size_t num_elems;  // of type_codes, values, names (but not type_refs).
-  const TypeCode *type_codes;     // num_elems count
-  const TypeFunction *type_refs;  // less than num_elems entries (see TypeCode).
-  const int64_t *values;  // Only set for non-consecutive enum/union or structs.
-  const char *const *names;  // Only set if compiled with --reflect-names.
+  SequenceType st {};
+  size_t num_elems {};  // of type_codes, values, names (but not type_refs).
+  const TypeCode *type_codes {};     // num_elems count
+  const TypeFunction *type_refs {};  // less than num_elems entries (see TypeCode).
+  const int64_t *values {};  // Only set for non-consecutive enum/union or structs.
+  const char *const *names {};  // Only set if compiled with --reflect-names.
 };
 
 // String which identifies the current version of FlatBuffers.
@@ -2926,6 +2940,7 @@ struct TypeTable {
 
 /// \cond DONT_DOCUMENT
 extern volatile __attribute__((weak)) const char *flatbuffer_version_string;
+// RULECHECKER_comment(1, 10, check_single_use_pod_variable, "This single-use variable is necessary here.", true);
 volatile __attribute__((weak)) const char *flatbuffer_version_string =
   "FlatBuffers "
   FLATBUFFERS_STRING(FLATBUFFERS_VERSION_MAJOR) "."

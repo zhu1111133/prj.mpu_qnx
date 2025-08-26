@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// © 2022-2024, Robert Bosch GmbH ETAS GmbH and DENSO Corporation. All rights reserved.
+// Copyright © 2022-2024, Robert Bosch GmbH ETAS GmbH and DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -30,9 +30,7 @@ struct FindServiceDispatcherId
 {
 public:
     /** @brief Operator< so that this struct can be used as a key in binary tree maps. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 12, check_union_object, "Union is used for achieving desired behavior.", true); */
-    // clang-format on
+    // RULECHECKER_comment(1, 12, check_union_object, "Union is used for achieving desired behavior.", true);
     bool operator<(FindServiceDispatcherId other) const
     {
         if (binding_ < other.binding_)
@@ -47,9 +45,7 @@ public:
     }
 
     /** @brief Operator equals. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 4, check_union_object, "Union is used for achieving desired behavior.", true); */
-    // clang-format on
+    // RULECHECKER_comment(1, 4, check_union_object, "Union is used for achieving desired behavior.", true);
     bool operator==(FindServiceDispatcherId other) const
     {
         return (binding_ == other.binding_) && (handleId_ == other.handleId_);
@@ -57,9 +53,7 @@ public:
 
     /** @brief Binding. */
     NetworkBindingEnum binding_;
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_union_object, "Union is used for achieving desired behavior.", true); */
-    // clang-format on
+    // RULECHECKER_comment(2, 1, check_union_object, "Union is used for achieving desired behavior.", true);
     /** @brief Id. */
     FindServiceId handleId_;
 };
@@ -98,9 +92,7 @@ public:
     void stop();
 
     /** @brief Add a FindServiceHandler to the dispatcher. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_union_object, "Union is used for achieving desired behavior.", true); */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_union_object, "Union is used for achieving desired behavior.", true);
     void addFindServiceHandler(FindServiceDispatcherId dispatcherId, const FindServiceHandler& findServiceHandler);
 
     /**
@@ -108,15 +100,11 @@ public:
      *
      * This function consumes the given availableInstanceIds and resets the container.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_union_object, "Union is used for achieving desired behavior.", true); */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_union_object, "Union is used for achieving desired behavior.", true);
     void addFindServiceInvocation(ServiceHandleContainer& availableServiceHandles, FindServiceDispatcherId dispatcherId);
 
     /** @brief Remove a FindServiceHandle from the dispatcher. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_union_object, "Union is used for achieving desired behavior.", true); */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_union_object, "Union is used for achieving desired behavior.", true);
     bool removeFindServiceHandler(FindServiceDispatcherId dispatcherId);
 
 private:
@@ -127,9 +115,7 @@ private:
         HandlerInvocation() = default;
 
         /** @brief Constructor for emplace semantics. */
-        // clang-format off
-        /* RULECHECKER_comment(2, 2, check_union_object, "Union is used for achieving desired behavior.", true); */
-        // clang-format on
+        // RULECHECKER_comment(1, 2, check_union_object, "Union is used for achieving desired behavior.", true);
         HandlerInvocation(ServiceHandleContainer& availableServiceHandles, FindServiceDispatcherId dispatcherId)
             : availableServiceHandles(std::move(availableServiceHandles)), dispatcherId_(dispatcherId)
         {
@@ -140,9 +126,7 @@ private:
         /**
          * @brief The find service dispatcher id.
          */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_union_object, "Union is used for achieving desired behavior.", true); */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_union_object, "Union is used for achieving desired behavior.", true);
         FindServiceDispatcherId dispatcherId_{};
     };
 

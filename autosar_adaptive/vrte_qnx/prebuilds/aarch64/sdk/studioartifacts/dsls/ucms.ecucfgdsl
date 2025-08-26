@@ -1,6 +1,6 @@
-/* Â© 2024 ETAS GmbH. All rights reserved. */
+/* © 2025 ETAS GmbH. All rights reserved. */
 
-structure (UCMS, 2.3, "accepted", FBS) {
+structure (UCMS, 3.0, "accepted", FBS) {
     container<AutosarSettings> autosarSettings(3, MANDATORY)
     container<ExtendedSettings> extendedSettings(4, MANDATORY)
     container<CryptoProvider> cryptoProvider(5, MANDATORY)
@@ -17,6 +17,7 @@ structure (UCMS, 2.3, "accepted", FBS) {
         container<Pipeline> pipeline(1)
         container<Device> devices(2)
         container<Image> images(3)
+        container<Policy> swc_category_policies(4)
     }
 
     node CryptoProvider {
@@ -29,14 +30,15 @@ structure (UCMS, 2.3, "accepted", FBS) {
         string instanceSpecifier(1, MANDATORY)      //Instance specifier of the certificate
     }
 
-    enum WriteVerificationType {
+
+    enum WriteVerificationEnum {
         Never(0)
         ProcessingOnly(1)
         ActivationOnly(2)
         Always(3)
     }
 
-    enum ProcessingMode {
+    enum APIProcessingModeEnum {
         Event(0) matches "^Event$"
         EventSingleThread(1)
     }
@@ -45,27 +47,24 @@ structure (UCMS, 2.3, "accepted", FBS) {
     node General {
         string scratch_folder(0, MANDATORY)                                 //Location of UCMS scratch folder.
         string swc_db_folder(1, MANDATORY)                                  //Location of UCMS scratch folder.
-        bool swp_format(2, DEPRECATED)                                      //Support for TAR as container is deprecated
-        bool fc_stm_enable(3)                                               //Enable/disable interaction with STM
-        bool fc_exm_enable(4)                                               //Enable/disable interaction with EXM
-        bool fc_crypto_enable(5)                                            //Enable/disable interaction with CRYPTO
-        string initial_update_manifest_folder(6)                            //Path to the update manifest used to create initial SWC DB
-        int transfer_block_size(7, MANDATORY)                               //Block size used for transfer (Outgoing argument of TransferStart()))
-        enum<WriteVerificationType> write_verification(8, MANDATORY)        //Configure when the write verification shall be performed
-        ulong transfer_persist_frequency(9, MANDATORY)                      //For every transfer_block_count blocks, the transfer progress will be persisted (associated with TransferData).
-        int mem_maximum_number_of_artefacts(10, MANDATORY)                  //Max. number of artefacts. Required to pre-allocate memory during initialization. Recommended: 16
-        int mem_maximum_number_of_transactions(11, MANDATORY)               //Max. number of transactions. Each transaction represents an active or completed transfer of the SW Package. Required to pre-allocate memory during initialization. Recommended: 16
-        int mem_maximum_size_of_update_manifest(12, MANDATORY)              //Max. size of the update manifest. Required to pre-allocate memory during initialization. Unit: kB. Recommended: 64
-        int mem_pool_size(13, DEPRECATED)                                   //Deprecated, size of the memory pool is configured via UCMS command line argument
-        int tmo_prepare_update_maximum_number_of_retries(14, MANDATORY)     //Number of retries for method UpdateRequest.prepareUpdate() in case of timeout.
-        int tmo_prepare_update_retry_interval_time(15, MANDATORY)           //Delay between retries for method UpdateRequest.prepareUpdate(). Unit: Seconds
-        int tmo_verify_update_maximum_number_of_retries(16, MANDATORY)      //Number of retries for method UpdateRequest.verifyUpdate() in case of timeout.
-        int tmo_verify_update_retry_interval_time(17, MANDATORY)            //Delay between retries for method UpdateRequest.verifyUpdate(). Unit: Seconds
-        int tmo_prepare_rollback_maximum_number_of_retries(18, MANDATORY)   //Number of retries for method UpdateRequest.prepareRollback() in case of timeout.
-        int tmo_prepare_rollback_retry_interval_time(19, MANDATORY)         //Delay between retries for method UpdateRequest.prepareRollback(). Unit: Seconds
-        string dep_update_management(20, MANDATORY)                         //Deployment of UpdateManagement service interface.
-        string dep_update_request(21, MANDATORY)                            //Deployment of UpdateRequest service interface.
-        enum <ProcessingMode> api_processing_mode(22, MANDATORY)            //Processing mode for the ara::com skeleton of UpdateManagement service interface.
+        bool ipc_device_enable = true (2)                                   //Enable/disable interaction with UCMS child process via IPC. Required for Delta update or decompression.
+        bool fc_crypto_enable = true (3)                                    //Enable/disable interaction with CRYPTO
+        string initial_update_manifest_folder(4, MANDATORY)                 //Path to the update manifest used to create initial SWC DB
+        int transfer_block_size(5, MANDATORY)                               //Block size used for transfer (Outgoing argument of TransferStart()))
+        enum<WriteVerificationEnum> write_verification(6, MANDATORY)        //Configure when the write verification shall be performed
+        ulong transfer_persist_frequency(7, MANDATORY)                      //For every transfer_block_count blocks, the transfer progress will be persisted (associated with TransferData).
+        int mem_maximum_number_of_artefacts(8, MANDATORY)                  //Max. number of artefacts. Required to pre-allocate memory during initialization. Recommended: 16
+        int mem_maximum_number_of_transactions(9, MANDATORY)               //Max. number of transactions. Each transaction represents an active or completed transfer of the SW Package. Required to pre-allocate memory during initialization. Recommended: 16
+        int mem_maximum_size_of_update_manifest(10, MANDATORY)              //Max. size of the update manifest. Required to pre-allocate memory during initialization. Unit: kB. Recommended: 64
+        int tmo_prepare_update_maximum_number_of_retries(11, MANDATORY)     //Number of retries for method UpdateRequest.prepareUpdate() in case of timeout.
+        int tmo_prepare_update_retry_interval_time(12, MANDATORY)           //Delay between retries for method UpdateRequest.prepareUpdate(). Unit: Seconds
+        int tmo_verify_update_maximum_number_of_retries(13, MANDATORY)      //Number of retries for method UpdateRequest.verifyUpdate() in case of timeout.
+        int tmo_verify_update_retry_interval_time(14, MANDATORY)            //Delay between retries for method UpdateRequest.verifyUpdate(). Unit: Seconds
+        int tmo_prepare_rollback_maximum_number_of_retries(15, MANDATORY)   //Number of retries for method UpdateRequest.prepareRollback() in case of timeout.
+        int tmo_prepare_rollback_retry_interval_time(16, MANDATORY)         //Delay between retries for method UpdateRequest.prepareRollback(). Unit: Seconds
+        string dep_update_management(17, MANDATORY)                         //Deployment of UpdateManagement service interface.
+        string dep_update_request(18, MANDATORY)                            //Deployment of UpdateRequest service interface.
+        enum<APIProcessingModeEnum> api_processing_mode(19, MANDATORY)             //Processing mode for the ara::com skeleton of UpdateManagement service interface.
     }
 
     node Pipeline {                                 //Configuration of the processing pipeline
@@ -74,132 +73,155 @@ structure (UCMS, 2.3, "accepted", FBS) {
                                                     //when maxNumberOfParallelTransfers is already occupied
     }
 
-    node Device {                                   //Array with memory devices
-        int id(0)                                   //Unique ID of the device
-        string type(1)                              //Type of the device (posix, mttd, mem, ...) to assign reader/writer
-        string node(2)                              //The device OS node/name) (/dev/...)
-        bool exclusive_io(3)                        //Is the access to the device exclusive
-        bool sync_io(4)                             //Is it required to SYNC the writes to it
-        bool align_io(5)                            //How the I/O should be aligned (read/modify/write for not aligned io)
-        bool erase(6)                               //Is erasing prior to writing required
-        long size(7)                                //Size of the device in bytes
-        int block_size(8)                           //Size of the I/O block
-        int erase_size(9)                           //Size of the erase block
-        long address(10)                            //Starting address of the device
-        container<MemSlot> memslots(11)
+    node Image {                                    //Array with images
+        int id(0, MANDATORY)                        //Unique ID of the image
+        string associated_artefact (1, MANDATORY)    //Artefact which is associated with this image (via updatemanifest.artefact[].root_path)
+        ulong max_size(2, MANDATORY)                //Max. size of the image in bytes
+        container<MemSlot> memslots(3, MANDATORY)
     }
 
-    enum MemSlotType {
-        None(0)
-        Active(1)
-        Standby(2)
-        Factory(3)
+    enum PartitionEnum {
+        A(0)
+        B(1)
     }
 
     node MemSlot {                                  //Array of available memory slots (i.e. partitions) on the device
-        enum<MemSlotType> type(0)                   //Type of the memory slot: None, Active, Standby, Factory
-        int id(1)                                   //Unique ID of the slot
-        long max_size(2)                            //Size of the slot in bytes
-        long offset(3)                              //Relative slot address (within the device)
-        string swc_group(4)                         //Which SwCluster the slot can accomodate
+        enum<PartitionEnum> partition(0, MANDATORY)            //Indicates to which partition/bank/slot this memslot belongs to. Used for A/B partition layout to achieve power fail safe update.
+        long offset(1, MANDATORY)                   //Relative offset (within the device)
+        container<AssociatedDevices> associated_devices(2, MANDATORY)
     }
 
-    node Image {                                    //Array with images
-        int id(0)                                   //Unique ID of the image
-        bool mount_ro(1)                            //Is the image mounted RO
-        string swc_group(2)                         //SwCluster to which the image belongs (mapping with to devices[])
+    enum AccessModeEnum {
+        WR_ONLY(0)
+        RD_ONLY(1)
+        READ_WRITE(2)
+    }
+
+    node AssociatedDevices {
+        int device_id(0, MANDATORY)                    //Identifier of the associated device. Match via ucms_cfg.device[].id
+        enum <AccessModeEnum> access_mode(1, MANDATORY) //Access mode restriction. This atribute can be used to configure different devices for read and write operations (Eg. Required for delta update
+                                                    //where writing is done by separate process and reading (write verification) is done by UCMS process using Posix block device)
+           container<SupportedArtefacts> supported_artefacts(2, MANDATORY)
+    }
+
+    enum ArtefactTypeEnum {
+        Image(0) matches "^Image$"
+        Image_Xdelta(1) matches "^Image_Xdelta$"
+        Image_Edelta(2) matches "^Image_Edelta$"
+        Image_Zip(3) matches "^Image_Zip$"
+    }
+
+    node SupportedArtefacts{
+        enum<ArtefactTypeEnum> type(0, MANDATORY)
+    }
+
+    node Device {                                   //Array with memory devices
+        int id(0, MANDATORY)                        //Unique ID of the device
+        string type(1, MANDATORY)                   //Type of the device (posix, mttd, mem, ...) to assign reader/writer
+        string node(2, MANDATORY)                   //The device OS node/name (/dev/...)
+        ulong address (3, MANDATORY)                //Starting address of the device
+        ulong size(4, MANDATORY)                    //Size of the device in bytes
+        bool exclusive_io = false(5)                //Is the access to the device exclusive
+        bool sync_io = true(6)                      //Is it required to SYNC the writes to it
+        bool align_io = false(7)                    //How the I/O should be aligned (read/modify/write for not aligned io)
+        bool erase = false(8)                       //Is erasing prior to writing required
+        int block_size = 131072 (9)                 //Size of the I/O block
+        int erase_size= 131072 (10)                 //Size of the erase block
+    }
+
+    node Policy {                                   //Array with memory policies
+        string name(0, MANDATORY)
+        int  max_count(1, MANDATORY)
+        bool action_type_install(2,MANDATORY)
+        bool action_type_update(3, MANDATORY)
+        bool action_type_remove(4, MANDATORY)
+        bool update_type_application(5, MANDATORY)
+        bool update_type_image(6,MANDATORY)
     }
 }
 
-transform (UCMS, 2.3) {
+transform (UCMS, 3.0) {
 
+    //UCMS Process referenced by the reference: UCMSModuleInstantiation.ref_ucms_process
     Process ucms_process = null
-    int process_counter = 0
-    bool UCMSModuleInstantiationAvailable = false
-    int run_counter = 0
+
+    SoftwareCluster swc = null
+    UcmModuleInstantiation ucmModuleInstantiation = null
+
+
+    // Find and return reference to the UCMS Process
+    // [in] adminData AdminData which included in UCM module instantiation
+    // return        Process: Contains reference to UCMS process
+    //               nullptr: reference to the UCMS process is not available
+    function getUCMSProcess (AdminData adminData) : Process {
+        on adminData  foreach sdgs if(it.gid == "xAAP") {
+            on sdgContentsType foreach sdgs if(it.gid == "UCMS") {
+                on sdgContentsType foreach sdgs {
+                    if(it.gid == "General") {
+                        on sdgContentsType foreach sdgs if (it.gid == "ref_ucms_process") {
+                            on sdgContentsType {
+                                foreach ref in sdxs  {
+                                    ucms_process = ref
+                                    return ref
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return null
+    }
+
 
     rootentrypoint SoftwareCluster {
+        swc = it
 
-        //The Flatbuffer generator is throwing an error due to missing mandatory containers in the root, even if the UcmModueleInstantiation class is not present
-        //Therefore following workaround is implemented:
+        //Get the reference of the UCMS process from the UcmModuleInstantiation
+        foreach moduleInstantiations is UcmModuleInstantiation   {
+            ucms_process = getUCMSProcess(adminData)
+             ucmModuleInstantiation = it
+        }
 
-        //1. Reset the the variables for each SW Cluster
-        UCMSModuleInstantiationAvailable = false
-        process_counter = 0
-
-        //2. In the first "run" set the variable to UCMSModuleInstantiationAvailable to true, when UcmModuleInstantiation class is available
-        run_counter = 1
         foreach containedProcess {
-            referredby ProcessToMachineMapping with process on machine do ondemand
-        }
 
-        //3. In the second "run" when UcmModuleInstantiation is present in the model, create file and do the transformation
-        run_counter = 2
-        if (UCMSModuleInstantiationAvailable) {
-            file filename(it) {
-                foreach containedProcess {
-                    do entrypoint
-                    referredby CryptoCertificateToPortPrototypeMapping with process do ondemand
-                    referredby CryptoProviderToPortPrototypeMapping with process do ondemand
-                    referredby ProcessToMachineMapping with process on machine do ondemand
+            if (it.shortName == ucms_process.shortName)
+            {
+                file filename(swc) {
+                    //The "." is the trick how to do transformation on the variable
+                    do ucmModuleInstantiation . {
+                        do entrypoint
+                    }
+                    referredby CryptoCertificateToPortPrototypeMapping with process do entrypoint
+                    referredby CryptoProviderToPortPrototypeMapping with process do entrypoint
                 }
             }
         }
     }
 
-    ondemand Machine {
-        foreach moduleInstantiations {
-            is UcmModuleInstantiation  do ondemand
+    entrypoint CryptoCertificateToPortPrototypeMapping {
+        new cryptoCertificate {
+            set name = it.cryptoCertificate.shortName
+            set instanceSpecifier = it.process.executable.shortName + "/" + it.process.executable.rootSwComponentPrototype.shortName + "/" + it.portPrototype.targetPortPrototype.shortName
         }
     }
 
-    ondemand CryptoCertificateToPortPrototypeMapping {
-
-        //Check whether exactly one process is referenced
-        if (process_counter == 1) {
-            //For UCMS process:
-            if (it.process.shortName == ucms_process.shortName) {
-                new cryptoCertificate {
-                    set name = it.cryptoCertificate.shortName
-                    set instanceSpecifier = it.process.executable.shortName + "/" + it.process.executable.rootSwComponentPrototype.shortName + "/" + it.portPrototype.targetPortPrototype.shortName
-                }
-            }
-        }
-        else if (UCMSModuleInstantiationAvailable) {
-              //When UcmModuleInstantiation is available, there shall be exactly one UCMS process
-            error "Please establish exactly one reference to UCMS process (Machine -> UcmModuleInstantiation -> ref_ucms_process)."
+    entrypoint CryptoProviderToPortPrototypeMapping {
+        new cryptoProvider {
+            set name = it.cryptoProvider.shortName
+            set instanceSpecifier = it.process.executable.shortName + "/" + it.process.executable.rootSwComponentPrototype.shortName + "/" + it.portPrototype.targetPortPrototype.shortName
         }
     }
 
-    ondemand CryptoProviderToPortPrototypeMapping {
-
-        //Check whether exactly one process is referenced
-        if (process_counter == 1) {
-            //For UCMS process:
-            if (it.process.shortName == ucms_process.shortName) {
-                new cryptoProvider {
-                    set name = it.cryptoProvider.shortName
-                    set instanceSpecifier = it.process.executable.shortName + "/" + it.process.executable.rootSwComponentPrototype.shortName + "/" + it.portPrototype.targetPortPrototype.shortName
-                }
-            }
-        }
-        else if (UCMSModuleInstantiationAvailable) {
-            //When UcmModuleInstantiation is available, there shall be exactly one UCMS process
-            error "Please establish exactly one reference to UCMS process (Machine -> UcmModuleInstantiation -> ref_ucms_process)."
-        }
-    }
-
-    ondemand UcmModuleInstantiation new autosarSettings {
-        if (run_counter == 1) UCMSModuleInstantiationAvailable=true
-
+    entrypoint UcmModuleInstantiation new autosarSettings {
         set identifier
         set maxNumberOfParallelTransfers
         set ucmSoftwareVersion
 
-        on adminData do ondemand
+        on adminData do entrypoint
     }
 
-    ondemand AdminData new extendedSettings {
+    entrypoint AdminData new extendedSettings {
         foreach sdgs if(it.gid == "xAAP") {
             on sdgContentsType foreach sdgs if(it.gid == "UCMS") {
                 on sdgContentsType foreach sdgs {
@@ -208,33 +230,20 @@ transform (UCMS, 2.3) {
                     //print "GID: " + it.gid
 
                     if(it.gid == "General") {
-                        on sdgContentsType foreach sdgs if (it.gid == "ref_ucms_process") {
-                            on sdgContentsType {
-                                foreach ref in sdxs  {
-                                    if (run_counter == 1)
-                                    {
-                                        process_counter = process_counter + 1
-                                        ucms_process = ref
-                                    }
-                                }
-                            }
-                        }
                         on sdgContentsType {
                             new general {
                                 foreach sd in sds on sd if noempty(sd.value) {
-                                    if (sd.gid == "api_processing_mode") set api_processing_mode = enum(sd.value, "ProcessingMode")
+                                    if (sd.gid == "api_processing_mode") set api_processing_mode = enum(sd.value, "APIProcessingModeEnum")
 
                                     if (sd.gid == "dep_update_management") set dep_update_management = sd.value
                                     if (sd.gid == "dep_update_request") set dep_update_request = sd.value
 
                                     if (sd.gid == "fc_crypto_enable") set fc_crypto_enable = sd.value
-                                    if (sd.gid == "fc_exm_enable") set fc_exm_enable = sd.value
-                                    if (sd.gid == "fc_stm_enable") set fc_stm_enable = sd.value
+                                    if (sd.gid == "ipc_device_enable") set ipc_device_enable = sd.value
 
                                     if (sd.gid == "mem_maximum_number_of_artefacts") set mem_maximum_number_of_artefacts = sd.value
                                     if (sd.gid == "mem_maximum_number_of_transactions") set mem_maximum_number_of_transactions = sd.value
                                     if (sd.gid == "mem_maximum_size_of_update_manifest") set mem_maximum_size_of_update_manifest = sd.value
-                                    if (sd.gid == "mem_pool_size") set mem_pool_size = sd.value
 
                                     if (sd.gid == "path_initial_update_manifest") set initial_update_manifest_folder = sd.value
                                     if (sd.gid == "path_scratch_folder") set scratch_folder = sd.value
@@ -250,7 +259,7 @@ transform (UCMS, 2.3) {
                                     if (sd.gid == "transfer_block_size") set transfer_block_size = sd.value
                                     if (sd.gid == "transfer_persist_frequency") set transfer_persist_frequency = sd.value
 
-                                    if (sd.gid == "write_verification") set write_verification = enum(sd.value, "WriteVerificationType")
+                                    if (sd.gid == "write_verification") set write_verification = enum(sd.value, "WriteVerificationEnum")
                                 }
                             }
                         }
@@ -290,19 +299,60 @@ transform (UCMS, 2.3) {
                                         if (sd.gid == "address") set address = sd.value
                                     }
                                 }
+                            }
+                        }
+                    }
 
-                                //mem slot as sub element of device
+                    //----------------------------------------------------------------------------------------
+                    if(it.gid == "Images") {
+                        on sdgContentsType foreach sdgs if(it.gid == "Image") {
+                            new images {
+                                on sdgContentsType {
+                                    foreach sd in sds on sd if noempty(sd.value) {
+                                        var sn = sd.gid
+                                        if (sd.gid == "id") set id = sd.value
+                                        if (sd.gid == "associated_artefact") set associated_artefact = sd.value
+                                        if (sd.gid == "max_size") set max_size = sd.value
+                                    }
+                                }
+                                //----------------------------------------------------------------------------------------
+                                //MemSlots as sub element of Image
                                 on sdgContentsType foreach sdgs if(it.gid == "MemSlots") {
                                     on sdgContentsType foreach sdgs if(it.gid == "MemSlot") {
                                         new memslots {
                                             on sdgContentsType {
                                                 foreach sd in sds on sd if noempty(sd.value) {
                                                     var sn = sd.gid
-                                                    if (sd.gid == "type") set type = enum(sd.value, "MemSlotType")
-                                                    if (sd.gid == "id") set id = sd.value
-                                                    if (sd.gid == "max_size") set max_size = sd.value
+                                                    if (sd.gid == "partition") set partition = enum(sd.value, "PartitionEnum")
                                                     if (sd.gid == "offset") set offset = sd.value
-                                                    if (sd.gid == "swc_group") set swc_group = sd.value
+                                                }
+                                            }
+                                            //----------------------------------------------------------------------------------------
+                                            //AssociatedDevices as sub element of a MemSlot
+                                            on sdgContentsType foreach sdgs if(it.gid == "AssociatedDevices") {
+                                                 on sdgContentsType foreach sdgs if(it.gid == "AssociatedDevice") {
+                                                     new associated_devices {
+                                                         on sdgContentsType {
+                                                            foreach sd in sds on sd if noempty(sd.value) {
+                                                                var sn = sd.gid
+                                                                if (sd.gid == "access_mode") set access_mode = enum(sd.value, "AccessModeEnum")
+                                                                if (sd.gid == "device_id") set device_id = sd.value
+                                                            }
+                                                        }
+                                                        //----------------------------------------------------------------------------------------
+                                                        //SupportedArtefacts as sub element of a AssociatedDevice
+                                                        on sdgContentsType foreach sdgs if(it.gid == "SupportedArtefacts") {
+                                                            on sdgContentsType foreach sdgs if(it.gid == "SupportedArtefact") {
+                                                                 new supported_artefacts {
+                                                                     on sdgContentsType {
+                                                                        foreach sd in sds on sd if noempty(sd.value) {
+                                                                            if (sd.gid == "type") set type = enum(sd.value, "ArtefactTypeEnum")
+                                                                        }
+                                                                    }
+                                                                 }
+                                                            }
+                                                        }
+                                                     }
                                                 }
                                             }
                                         }
@@ -313,16 +363,20 @@ transform (UCMS, 2.3) {
                     }
 
                     //----------------------------------------------------------------------------------------
-                    if(it.gid == "Images") {
-                        on sdgContentsType foreach sdgs if(it.gid == "Image") {
+                    if(it.gid == "SWClusterPolicies") {
+                        on sdgContentsType foreach sdgs if(it.gid == "Policy") {
                             on sdgContentsType {
-                                new images {
+                                new swc_category_policies {
                                     foreach sd in sds on sd if noempty(sd.value)
                                     {
                                         var sn = sd.gid
-                                        if (sd.gid == "id") set id = sd.value
-                                        if (sd.gid == "mount_ro") set mount_ro = sd.value
-                                        if (sd.gid == "swc_group") set swc_group = sd.value
+                                        if (sd.gid == "name") set name = sd.value
+                                        if (sd.gid == "max_count") set max_count = sd.value
+                                        if (sd.gid == "action_type_install") set action_type_install = sd.value
+                                        if (sd.gid == "action_type_update") set action_type_update = sd.value
+                                        if (sd.gid == "action_type_remove") set action_type_remove = sd.value
+                                        if (sd.gid == "update_type_application") set update_type_application = sd.value
+                                        if (sd.gid == "update_type_image") set update_type_image = sd.value
                                     }
                                 }
                             }

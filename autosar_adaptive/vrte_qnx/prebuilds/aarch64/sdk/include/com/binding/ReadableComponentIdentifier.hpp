@@ -30,21 +30,17 @@ public:
      */
     ReadableComponentIdentifier(const config::DeploymentContext& context, const char* componentString)
     {
-        // clang-format off
         // coverity[cert_str51_cpp_violation] The Adaptive Studio will check for valid configuration so deployment cannot be nullptr in the code.
         static_cast<void>(readableName.append(context.serviceName));
-        // clang-format on
         static_cast<void>(readableName.append("|"));
         static_cast<void>(readableName.append(std::to_string(context.instanceId)));
         static_cast<void>(readableName.append("::"));
-        // clang-format off
         // coverity[cert_str51_cpp_violation] The Adaptive Studio will check for valid configuration so deployment cannot be nullptr in the code.
         static_cast<void>(readableName.append(componentString));
-        // clang-format on
     }
 
     /** @brief Get readableName */
-    std::string GetReadableName() const
+    const std::string& GetReadableName() const
     {
         return this->readableName;
     }

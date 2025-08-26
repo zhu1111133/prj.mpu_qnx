@@ -54,10 +54,8 @@ protected:
      * @param maxReplySize Max size of reply sample.
      */
     template<typename TContext, typename TMethodCfg>
-    // clang-format off
-    /* RULECHECKER_comment(3, 1, check_incomplete_data_member_construction, "wi 57333 - All data member are initialized in the initializer list.", false); */
-    // RULECHECKER_comment(2, 5, check_max_parameters, "Constructor of the ServiceHandle class exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    // clang-format on
+    // RULECHECKER_comment(2, 5, check_incomplete_data_member_construction, "wi 57333 - All data member are initialized in the initializer list.", false);
+    // RULECHECKER_comment(1, 5, check_max_parameters, "Constructor of the ServiceHandle class exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
     MethodServerBase(const TContext& context, const TMethodCfg& methodConfig, size_t maxRequestSize, size_t maxReplySize)
         : pipcServer_(ProviderIdGenerator::Generate(context, methodConfig),
                       pipc::sd::Runtime::GetInstance(),

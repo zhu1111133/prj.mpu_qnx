@@ -1,7 +1,7 @@
 // =============================================================================
 //  C O P Y R I G H T
 // -----------------------------------------------------------------------------
-// (c) [2021-2024] by Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+// (c) [2021-2025] by Robert Bosch GmbH and ETAS GmbH. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -18,10 +18,10 @@
 typedef uint8_t TSync_ReturnType;
 
 /** @brief return value indicating success */
-#define E_OK 0x00
+#define E_OK 0x00U
 
 /** @brief return value indicating failure */
-#define E_NOT_OK 0x01
+#define E_NOT_OK 0x01U
 
 /** @brief Timebase identifier */
 typedef uint16_t TSync_SynchronizedTimeBaseType;
@@ -40,7 +40,7 @@ typedef uint8_t TSync_TimeBaseStatusType;
 #endif
 
 /** @brief Reflects an invalid time base id */
-#define TSYNC_INVALID_TIME_BASE_ID 0u
+#define TSYNC_INVALID_TIME_BASE_ID 0xffffu
 
 /** @brief Timebase handle type as returned by TSync_OpenTimebase() */
 typedef void* TSync_TimeBaseHandleType;
@@ -73,6 +73,7 @@ typedef void* TSync_TimeBaseHandleType;
    TODO:  #pragma pack(push, 8) might be a better choice here. */
 #pragma pack(push, 1)
 
+// RULECHECKER_comment(2, 10, check_incomplete_data_member_construction, "This header offers a C API, so struct members cannot be initialized", true)
 /** @brief Type for expressing timestamps in relative in absolute time */
 typedef struct {
     /** @brief Status indicator bitfield of the timestamp */
@@ -135,15 +136,6 @@ typedef struct {
 } TSync_TimeBaseIdentifierMappingLayoutType;
 #pragma pack(pop)
 
-/* Name of the shared memory file that holds the timebase identifier
- * mappings */
-#define TSYNC_ID_MAPPING_SHMEM_FILENAME "/tsync_id_mappings"
-
-/* Size of the shared memory file that holds the timebase identifier
- * mappings */
-#define TSYNC_ID_MAPPING_SHMEM_SIZE 8192u
-#define TSYNC_TIMEBASE_SHMEM_SIZE 4096u
-
 /* Configuration data types */
 
 /** @brief This enum defines the different message compliance variants. */
@@ -171,10 +163,10 @@ typedef enum {
 
 /** @brief This enum defines the possible ptpd roles. */
 typedef enum {
-    TSYNC_ROLE_MASTER = 0,
+    TSYNC_ROLE_INVALID = 0,
+    TSYNC_ROLE_MASTER,
     TSYNC_ROLE_SLAVE
 } TSync_Role;
-
 
 /** @brief This enum defines the different SubTLV support options */
 typedef enum {
@@ -246,6 +238,8 @@ typedef struct {
     uint32_t role;
     /** @brief holds the SubTLV configuration */
     TSync_SubTlvConfig subTlvConfig;
+    /** @brief holds the sequence counter jump width */
+    uint32_t globalTimeSequenceCounterJumpWidth;
 } TSync_TimeBaseConfiguration;
 
 #endif  // TSYNC_PTP_LIB_TYPES_H_INCLUDED

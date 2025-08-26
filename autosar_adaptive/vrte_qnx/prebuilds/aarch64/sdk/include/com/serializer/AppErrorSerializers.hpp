@@ -1,7 +1,7 @@
-//=============================================================================
+//==================================================================================================
 // C O P Y R I G H T
-//-----------------------------------------------------------------------------
-// Copyright (c) 2023 by DENSO CORPORATION and Robert Bosch GmbH.
+// -------------------------------------------------------------------------------------------------
+// Copyright (c) 2023-2024 by DENSO CORPORATION and Robert Bosch GmbH.
 // All rights reserved.
 //
 // This file is property of DENSO CORPORATION and Robert Bosch GmbH. Any
@@ -20,9 +20,7 @@ namespace com
 {
 namespace serializer
 {
-// clang-format off
-/* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "After discussions, It was decided that a rule checker is sufficient for this rule when it applies to structs/unions.", true); */
-// clang-format on
+// RULECHECKER_comment(1, 4, check_incomplete_data_member_construction, "After discussions, It was decided that a rule checker is sufficient for this rule when it applies to structs/unions.", true);
 struct AppError
 {
     uint64_t domain;
@@ -30,9 +28,9 @@ struct AppError
 };
 
 // SWS_CM_EXT_10428_1
-static constexpr uint32_t sizeOfUnionLengthField{4U};
-static constexpr uint32_t sizeOfUnionTypeSelectorField{1U};
-static constexpr uint32_t sizeOfStructLengthField{2U};
+static constexpr uint8_t sizeOfUnionLengthField{4U};
+static constexpr uint8_t sizeOfUnionTypeSelectorField{1U};
+static constexpr uint8_t sizeOfStructLengthField{2U};
 
 static constexpr uint32_t domainSize{static_cast<uint32_t>(sizeof(uint64_t))};
 static constexpr uint32_t codeSize{static_cast<uint32_t>(sizeof(int32_t))};
@@ -79,9 +77,7 @@ inline bool appErrorSerialize(AppError appError, uint8_t buffer[], const uint32_
  *
  * Returns false in case the provided buffer is to small, or if the fields do not have the correct values.
  */
-// clang-format off
-// RULECHECKER_comment(2, 4, check_max_parameters, "Fucntion appErrorDeserialize() exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-// clang-format on
+// RULECHECKER_comment(1, 4, check_max_parameters, "Fucntion appErrorDeserialize() exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
 inline bool appErrorDeserialize(AppError& appError,
                                 const uint8_t buffer[],
                                 const uint32_t bufferSize,

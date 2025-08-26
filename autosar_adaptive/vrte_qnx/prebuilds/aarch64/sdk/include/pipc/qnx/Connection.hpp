@@ -21,10 +21,8 @@ namespace pipc
 namespace qnx
 {
 /** @brief Class for setting up a QNX connection. */
-// clang-format off
 // coverity[autosar_cpp14_m3_4_1_violation] This is used in Client.cpp from proc_reg qnx namespace
 class Connection
-// clang-format on
 {
 public:
     /** @brief Constructor via path name. */
@@ -70,10 +68,7 @@ public:
     template<typename T, typename U>
     bool send(const Message<T>& msg, U& reply)
     {
-        return send(&msg,
-                    sizeof(Message<T>),
-                    &reply,
-                    sizeof(reply));
+        return send(&msg, sizeof(Message<T>), &reply, sizeof(reply));
     }
 
 private:

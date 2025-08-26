@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -46,10 +46,8 @@ public:
      * @param sampleId The sample id.
      */
     template<typename U, typename V>
-    // clang-format off
-    /* RULECHECKER_comment(4, 1, check_reinterpret_cast, "The cast ensure C++ Standard conformity. See rationale.", true) */
-    /* RULECHECKER_comment(3, 1, check_function_pointer_cast, "The cast ensure C++ Standard conformity. See rationale.", true) */
-    // clang-format on
+    // RULECHECKER_comment(3, 1, check_reinterpret_cast, "The cast ensure C++ Standard conformity. See rationale.", true)
+    // RULECHECKER_comment(2, 1, check_function_pointer_cast, "The cast ensure C++ Standard conformity. See rationale.", true)
     LoanedSampleDeleterUntyped(void (*fnc)(U*, LoanId), V* obj, LoanId loanId)
         : fnc_(reinterpret_cast<void (*)(void*, LoanId)>(fnc)), obj_(obj), loanId_(loanId)
     {
@@ -90,10 +88,9 @@ public:
          operator is just allowed to be called via the LoanedSampleDeleter call operator or with the correct underlying
          type of U.
          */
-        // clang-format off
-        /* RULECHECKER_comment(3, 1, check_reinterpret_cast, "The cast ensure C++ Standard conformity. See rationale.", true) */
-        /* RULECHECKER_comment(2, 1, check_function_pointer_cast, "The cast ensure C++ Standard conformity. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(2, 1, check_reinterpret_cast, "The cast ensure C++ Standard conformity. See rationale.", true)
+        // RULECHECKER_comment(1, 1, check_function_pointer_cast, "The cast ensure C++ Standard conformity. See rationale.", true)
         static_cast<void>(reinterpret_cast<void (*)(U*, LoanId)>(fnc_)(reinterpret_cast<U*>(obj_), loanId_));
     }
 
@@ -127,9 +124,8 @@ public:
      * Since a sample pointer is used within shared memory and support only trivial types, the destructor call
      * of the underlying type is omitted.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false);
     void operator()(T*) const
     {
         BaseClass::operator()<T>();

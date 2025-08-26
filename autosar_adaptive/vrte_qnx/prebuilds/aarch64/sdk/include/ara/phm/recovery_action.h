@@ -56,6 +56,8 @@ template <typename T>
 using PmrFuture = ara::core::Future<T, ara::core::ErrorCode>;
 
 /// @brief RecoveryAction abstract class
+/// @note For each RecoveryAction instance a receiver thread will be created on default (by COM).
+/// It is recommended to use RecoveryHandlerAsync method to unblock the thread as quickly as possible.
 /// @par **Uptrace** [SWS_PHM_01140]
 class RecoveryAction
 {
@@ -169,6 +171,12 @@ protected:
     ara::core::pmr::polymorphic_allocator<bool> allocator;
 
 private:
+    /// @brief Init RecoveryActionImpl
+    void initRecoveryAction() noexcept(false);
+
+    /// @brief COM instance specifier string for RecoveryAction
+    ara::core::String comInstanceSpecifierString;
+
     /// @brief A unique pointer to the implementation class
     std::unique_ptr<RecoveryActionImpl> recoveryActionImplPtr;
 

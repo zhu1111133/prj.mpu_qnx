@@ -46,7 +46,7 @@ function mount_part
 		mount_part_name="/usr/hobot"
 	fi
 
-	if [ "$mount_part_name" == "app" ]; then
+	if [ "$mount_part_name" == "bsw" ]; then
 		mount_part_name="/opt"
 	fi
 
@@ -130,7 +130,8 @@ function mount_all
 	fi
 	mount_part log
 	record_timestamp mount
-	mount_part app"$slot_suffix"
+	mount_part asw"$slot_suffix"
+	mount_part bsw"$slot_suffix"
 	mount_part basesystem"$slot_suffix"
 	mount_part ota
 	mount_part userdata

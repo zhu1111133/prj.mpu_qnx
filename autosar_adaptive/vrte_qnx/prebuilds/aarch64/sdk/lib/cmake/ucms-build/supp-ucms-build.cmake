@@ -61,10 +61,10 @@ endmacro()
 ## Build modifying flags
 ################################################################################
 # Ref: https://docs.platform.ara.bosch-cloudia.com/develop-vrte/VRTE-Infrastructure/architecture_vrte_dev_infra/rst/08_crosscutting_concepts/fc_conan_packages.html
-option(VRTE_SW  "Build [SW Package]"                 ON )
-option(VRTE_UT  "Build [Unit Tests]"                 ON )
-option(VRTE_CT  "Build [Component Tests package]"    ON )
-option(VRTE_BT  "Build [Binary Tests package]"       ON )
+option(VRTE_SW  "Build [SW Package]"                 OFF )
+option(VRTE_UT  "Build [Unit Tests]"                 OFF )
+option(VRTE_CT  "Build [Component Tests package]"    OFF )
+option(VRTE_BT  "Build [Binary Tests package]"       OFF )
 
 if("x${CMAKE_BUILD_TYPE}" MATCHES "xDebug" OR "x${CMAKE_BUILD_TYPE}" MATCHES "xRelWithDebInfo")
   option(UCMS_STRIP_SW                "String SW binaries"                                OFF )
@@ -81,19 +81,19 @@ option(UCMS_PEDANTIC_CPP            "Add -pedantic to CC flags"                 
 option(UCMS_CTC_COVERAGE            "Use CTC for code coverage"                         OFF )
 option(UCMS_GNU_COVERAGE            "Use GCOV for code coverate"                        OFF )
 option(UCMS_CHECK_HEADERS           "Check sanity of the header files"                  OFF )
-option(UCMS_GTEST_SOURCES           "Enable Google Test for production sources"         OFF )
-option(UCMS_GTEST_TESTING           "Enable Google Test framework for UT,CT,BT"         OFF )
 option(UCMS_SYSLOG_ENABLE           "Enable use of OS system logger"                    ON  )
 option(UCMS_ENABLE_DOXYGEN          "Enable doxygen generation"                         OFF )
 option(UCMS_BUILD_EXAMPLES          "Build the examples under tests/"                   OFF )
 option(UCMS_MEMCHECK_FUNCTIONS      "Build with memory checking"                        OFF )
 option(UCMS_INSTRUMENT_FUNCTIONS    "Instrumented build for tests/"                     OFF )
 
-cmake_dependent_option(UCMS_GTEST_TESTING "" OFF
-  "NOT UCMS_GTEST_TESTING;NOT VRTE_UT;NOT VRTE_CT;NOT VRTE_BT" ON)
-
-cmake_dependent_option(UCMS_GTEST_SOURCES "" OFF
-  "NOT UCMS_GTEST_SOURCES;NOT UCMS_GTEST_TESTING;NOT VRTE_UT;NOT VRTE_CT;NOT VRTE_BT" ON)
+if(${VRTE_UT} OR ${VRTE_CT} OR ${VRTE_BT})
+  option(UCMS_GTEST_SOURCES "Enable Google Test for production sources" ON)
+  option(UCMS_GTEST_TESTING "Enable Google Test framework for UT,CT,BT" ON)
+else(${VRTE_UT} OR ${VRTE_CT} OR ${VRTE_BT})
+  option(UCMS_GTEST_SOURCES "Enable Google Test for production sources" OFF)
+  option(UCMS_GTEST_TESTING "Enable Google Test framework for UT,CT,BT" OFF)
+endif(${VRTE_UT} OR ${VRTE_CT} OR ${VRTE_BT})
 
 cmake_dependent_option(UCMS_ENABLE_SOURCES "" OFF
     "NOT VRTE_SW;NOT VRTE_BT" ON)

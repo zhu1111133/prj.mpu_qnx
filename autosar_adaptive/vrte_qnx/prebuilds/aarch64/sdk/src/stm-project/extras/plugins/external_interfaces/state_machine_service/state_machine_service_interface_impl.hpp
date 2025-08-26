@@ -85,7 +85,7 @@ public:
     void blockForSota(bool f_block = true);
 
 protected:
-    uint16_t              m_serviceInstanceId;
+    uint32_t              m_serviceInstanceId;
     String                m_stateMachineName;
     CallbackFunction      m_callback;
     List<PromiseListItem> m_promises;
@@ -97,7 +97,7 @@ protected:
     static const ara::sm::stmStateManagementErrorType STATUS_UPDATE_IN_PROGRESS;
 
     // Memory resource used by the allocator. It has to be made sure that it outlives both promise and future
-    ara::core::pmr::safe_memory_resource promiseResource_{8192};
+    ara::core::pmr::safe_memory_resource promiseResource_{ara::core::pmr::get_storage_requirement_of_promise<PromisePtr::element_type,5>()};
     // Allocator used to allocate promise. It has to be made sure that it outlives both promise and future
     ara::core::pmr::polymorphic_allocator<PromisePtr::element_type> promiseAllocator_{&promiseResource_};
 

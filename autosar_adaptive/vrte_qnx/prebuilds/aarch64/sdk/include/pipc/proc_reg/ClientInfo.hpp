@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2022 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -14,13 +14,13 @@
 #define PIPC_PROC_REG_CLIENTINFO_HPP
 
 #include "pipc/Config.hpp"
+
 #include <unistd.h>
 
 namespace pipc
 {
 namespace proc_reg
 {
-
 /** @brief All information related to a client. */
 struct ClientInfo
 {

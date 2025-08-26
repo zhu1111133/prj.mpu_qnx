@@ -108,17 +108,14 @@ public:
      */
     bool openSampleStorage()
     {
-        PIPC_LOG_VERBOSE() << "Opening sample storage at path" << sampleStorage_.getName()
-                           << ", size "
-                           // clang-format off
-        // coverity[autosar_cpp14_a4_7_1_violation] This calculation should not cause wrap around because there is no case the arg is over the max of size_t.
-                           << stride_ * sampleSlots_ ;
-        // clang-format on
+        PIPC_LOG_VERBOSE()
+            << "Opening sample storage at path" << sampleStorage_.getName()
+            << ", size "
+            // coverity[autosar_cpp14_a4_7_1_violation] This calculation should not cause wrap around because there is no case the arg is over the max of size_t.
+            << stride_ * sampleSlots_;
 
-        // clang-format off
         // coverity[autosar_cpp14_a4_7_1_violation] This calculation should not cause wrap around because there is no case the arg is over the max of size_t.
         auto ret = sampleStorage_.open(psx::GetOflag<T>(), stride_ * sampleSlots_);
-        // clang-format on
         if (ret == ReturnCode::kOk)
         {
             return true;
@@ -148,9 +145,7 @@ public:
     /** @brief Convert a Loan Id to a raw sample pointer. */
     T* getRawPtr(LoanId loanId) const
     {
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast_extended, "An address is interpreted as a size_t type in order to calculate a new address.", true) */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast_extended, "An address is interpreted as a size_t type in order to calculate a new address.", true)
         size_t address = reinterpret_cast<size_t>(sampleStorage_.get());
         size_t idx     = loanId.getSampleId();
         if (EXPECT_UNLIKELY(!address || (idx >= sampleSlots_)))
@@ -166,9 +161,8 @@ public:
         the sample to be accessed is stored. The variable stride_ contains the "aligned" size of the type T. The correct
         alignment is calculated in the method adjustStride(), whereby no errors occur.
         */
-        // clang-format off
-        /* RULECHECKER_comment(3, 1, check_reinterpret_cast, "A newly calculated sample address can be accessed as type T. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(2, 1, check_reinterpret_cast, "A newly calculated sample address can be accessed as type T. See rationale.", true)
         // coverity[autosar_cpp14_a4_7_1_violation] This address is designed as calculated correctly and data loss not happen.
         return reinterpret_cast<T*>(address);
     }

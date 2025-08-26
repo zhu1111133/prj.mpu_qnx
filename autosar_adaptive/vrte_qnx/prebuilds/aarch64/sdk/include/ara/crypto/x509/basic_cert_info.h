@@ -76,7 +76,7 @@ public:
     /// @name Constants of X.509 v3 Key Constraints
     /// @{
     // RULECHECKER_comment(6, 59, check_single_use_pod_variable, "Constants are required for testing", true) 
-    // RULECHECKER_comment(5, 59, check_underlying_signedness_conversion, "Cannot change AR header", false) 
+    // RULECHECKER_comment(5, 59, check_underlying_signedness_conversion, "Cannot change AR header", true) 
     /// @traceid{SWS_CRYPT_40150}@tracestatus{draft}
     /// @uptrace{RS_CRYPTO_02306}
     /// @brief No key constraints.

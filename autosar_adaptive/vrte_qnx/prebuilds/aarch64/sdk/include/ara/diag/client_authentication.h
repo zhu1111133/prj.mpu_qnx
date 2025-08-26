@@ -95,7 +95,7 @@ public:
     * @traceid{SWS_DM_01137}@tracestatus{draft}
     * @uptrace{RS_Diag_04251}
     */
-   ClientAuthentication( ClientAuthentication&& ) noexcept = default;
+   ClientAuthentication( ClientAuthentication&& ) noexcept;
 
    /**
     * @brief Move assignment operator of ClientAuthentication

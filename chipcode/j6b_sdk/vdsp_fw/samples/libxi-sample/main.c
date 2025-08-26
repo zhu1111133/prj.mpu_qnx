@@ -250,6 +250,12 @@ static int32_t sample_thread_func(void *arg, int32_t unused)
 	if (ret != 0) {
 		DSP_ERR("rpmsg start server fail: %d\n", ret);
 	}
+	else
+    {
+        DSP_INFO("=======================================================\n");
+        DSP_INFO("rpmsg start server success: %d\n", ret);
+        DSP_INFO("=======================================================\n");
+    }
 
 	ret = vdsp_server_ready(BOOT_COMPLETE_EVENT_MASK_BIT1 | BOOT_COMPLETE_EVENT_MASK_BIT2);
 

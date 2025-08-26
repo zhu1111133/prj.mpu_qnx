@@ -63,10 +63,10 @@ target_include_directories(${SOFTWARE_COMPONENT_NAME}
 
 set(ARXML_FILES
     # Component Specific
-    ${RB_CFG_PATH}/j6e_single_machine/executable/MDiag/Components/Dispacther_Component.arxml
-    ${RB_CFG_PATH}/j6e_single_machine/executable/MDiag/Interfaces/Svi_Diag_DID.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/MDiag/Components/Dispacther_Component.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/MDiag/Interfaces/Svi_Diag_DID.arxml
 
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/einc_interface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/einc_interface.arxml
 )
 
 include(vrteb_fs_cli)

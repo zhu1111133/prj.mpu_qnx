@@ -2,7 +2,7 @@
  *==============================================================================
  * C O P Y R I G H T
  *------------------------------------------------------------------------------
- * Copyright (c) 2022-2023 by Robert Bosch GmbH. All rights reserved.
+ * Copyright (c) 2022-2024 by Robert Bosch GmbH and ETAS GmbH and and DENSO CORPORATION. All rights reserved.
  *
  * This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
  * distribution is an offensive act against international law and may be
@@ -16,22 +16,25 @@
 // 2.0 - Migration to ar-21-11 schema
 // 2.1 - Take-over FUN team
 // 3.0 - Maintain swcl configuration separately
-structure(LOG, 3.0, "draft") {
-	container<DltSinkDaemon> dltSinksDaemon(1)
+// 4.0 - Adding Mempool SDG parameter
+// 4.1 - Remove ARPATH
+// 4.2 - Adding numContexts SDG parameter
+structure(LOG, 4.2, FBS) {
+	container<DltSinkDaemon> dltSinksDaemon(3) // avoid index 1 (major version) and 2 (minor version)
 
-    container<UserConfig> userConfig(2)
-    container<DltSinkUser> dltSinksUser(3)
+    container<UserConfig> userConfig(4)
+    container<DltSinkUser> dltSinksUser(5)
 
     // DLT Extract parts (referred to by the sinks)
-    container<DltApplication> dltApplication(4)
-    container<DltContext> dltContext(5)
+    container<DltApplication> dltApplication(6)
+    container<DltContext> dltContext(7)
 
     enum LogStorageOverwriteStrategy {
         DISCARD_OLD(0, "DISCARD_OLD")
         DISCARD_NEW(1, "DISCARD_NEW")
     }
 
-    node DltSinkDaemon(ARPATH, 11) {
+    node DltSinkDaemon {
         int category(0)
         bool nonVerboseMode(1)
 
@@ -50,48 +53,50 @@ structure(LOG, 3.0, "draft") {
     }
 
     // Library/User Types
-    node UserConfig(ARPATH, 20) {
-        int queueSize(1) // Unit here is Log Messages
-        bool sessionIdSupport(2)
-        bool disableLogging(3)
-        reference<DltApplication> application(4)
+    node UserConfig{
+        int queueSize(0) // Unit here is Log Messages
+        bool sessionIdSupport(1)
+        bool disableLogging(2)
+        reference<DltApplication> application(3)
+        int logMempoolSize(4)
+        int numContexts(5)
 
         // Internal
-        string defaultChannelContextId(10)
-        string defaultChannelContextDescription(11)
-        int defaultLibQueueSize(12)
-        string defaultApplicationId(13)
-        string defaultApplicationDescription(14)
+        string defaultChannelContextId(6) // The index number must be an unbroken chain of integers
+        string defaultChannelContextDescription(7)
+        int defaultLibQueueSize(8)
+        string defaultApplicationId(9)
+        string defaultApplicationDescription(10)
 
         // IPC
-        string receiverThreadName(20)
-        string ipcPath(21)
-        string ipcUserDirPath(22)
-        int fifoWaitMillisec(23)
-        int fifoAgainWait(24)
+        string receiverThreadName(11)
+        string ipcPath(12)
+        string ipcUserDirPath(13)
+        int fifoWaitMillisec(14)
+        int fifoAgainWait(15)
     }
 
-    node DltSinkUser(ARPATH, 21) {
+    node DltSinkUser{
         int category(0)
         bool nonVerboseMode(1)
 
-        reference<DltContext> context(3)
-        int defaultLogLevel(4)
+        reference<DltContext> context(2)
+        int defaultLogLevel(3)
     }
 
     // DLT Extract Types
-    node DltApplication(ARPATH, 30) {
+    node DltApplication {
         string id(0)
         string description(1)
     }
 
-    node DltContext(ARPATH, 31) {
+    node DltContext {
         string id(0)
         string description(1)
     }
 }
 
-transform(LOG, 3.0) {
+transform(LOG, 4.2) {
     // Enum transformation functions:
     function sink_category_to_enum(string cat) : int {
         // log_cfg_adaptor.h: defines
@@ -241,6 +246,8 @@ transform(LOG, 3.0) {
         set queueSize = it.process.sdg("libQueueSize")
         set sessionIdSupport = false
         set disableLogging = it.process.sdg("disableLogging")
+        set logMempoolSize = it.process.sdg("logMempoolSize")
+        set numContexts = it.process.sdg("numContexts")
 
         // Internal - previously in config.h
         set defaultChannelContextId = "XXXC"

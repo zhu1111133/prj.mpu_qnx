@@ -96,7 +96,7 @@ public:
     /// @param other  the other instance
     /// @returns *this, containing the contents of @a other
     // RULECHECKER_comment(2, 1, check_copyable_base_class, "Cannot change AR header", false)
-    // RULECHECKER_comment(1, 1, check_unused_parameter, "Paramter not used", true)
+    // RULECHECKER_comment(1, 1, check_unused_parameter, "other parameter is required to maintain the method signature", true)
     KeyStorageProvider& operator=(const KeyStorageProvider& other) = default;
 
     /// @traceid{SWS_CRYPT_30223}@tracestatus{draft}
@@ -105,13 +105,13 @@ public:
     /// @param other  the other instance
     /// @returns *this, containing the contents of @a other
     // RULECHECKER_comment(2, 1,  check_movable_base_class, "Cannot change AR header", false)
-    // RULECHECKER_comment(1, 1, check_unused_parameter, "Paramter not used", true)
+    // RULECHECKER_comment(1, 1, check_unused_parameter, "other parameter is necessary to align with the move assignment operator's standard interface", true)
     KeyStorageProvider& operator=(KeyStorageProvider&& other) = default;
     // RULECHECKER_comment(2, 1, check_copyable_base_class, "Cannot change AR header", false)
-    // RULECHECKER_comment(1, 1, check_unused_parameter, "Paramter not used", true)
+    // RULECHECKER_comment(1, 1, check_unused_parameter, "This constructor accepts other parameter for consistency with the copy constructor", true)
     KeyStorageProvider(const KeyStorageProvider& other) = default;
     // RULECHECKER_comment(2, 1,  check_movable_base_class, "Cannot change AR header", false)
-    // RULECHECKER_comment(1, 1, check_unused_parameter, "Paramter not used", true)
+    // RULECHECKER_comment(1, 1, check_unused_parameter, "This constructor retains other parameter to maintain a consistent interface", true)
     KeyStorageProvider(KeyStorageProvider&& other) = default;
     KeyStorageProvider() = default;
 

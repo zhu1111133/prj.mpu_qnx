@@ -54,13 +54,14 @@ using PmrVector = ara::core::Vector<T, ara::core::pmr::polymorphic_allocator<T>>
 template <class Key, class T, class Compare = std::less<Key>>
 using PmrMap = ara::core::Map<Key, T, Compare, ara::core::pmr::polymorphic_allocator<std::pair<const Key, T>>>;
 
-template <class T, class MemoryPool>
+template <class T, class Tag>
 class PoolAllocator
 {
 public:
     using value_type = T;
+    using NamedMemoryPool = ara::core::pmr::GlobalSafeMemoryPool<Tag>;
 
-    // Default constructor.
+    /// Default constructor.
     PoolAllocator() = default;
     /// Copy constructor.
     PoolAllocator(const PoolAllocator&) = default;
@@ -70,19 +71,19 @@ public:
     PoolAllocator& operator=(const PoolAllocator&) = delete;
     /// Move assignment.
     PoolAllocator& operator=(PoolAllocator&&) = delete;
-    // Default virtual destructor.
+    /// Default virtual destructor.
     virtual ~PoolAllocator() = default;
 
     template <class U>
     /* RULECHECKER_comment(2,1, check_cheap_to_copy_in_parameter, "required parameter is passed by const reference, so
        it's cheap to copy and doesn't impact performance", true_no_defect); */
-    constexpr PoolAllocator(const PoolAllocator<U, MemoryPool>&) noexcept
+    constexpr PoolAllocator(const PoolAllocator<U, Tag>&) noexcept
     {
     }
     static T* allocate(std::size_t n)
     {
         // coverity[autosar_cpp14_a4_7_1_violation] Cannot be violated in pratical context
-        void* p{MemoryPool::get().allocate(n * sizeof(T))};
+        void* p{NamedMemoryPool::get().allocate(n * sizeof(T))};
         /* RULECHECKER_comment(2, 1, check_cast_pointer_void, "underlying data is untyped (void*), casting is needed
            becasue the result is typed (T*)", true_no_defect); */
         return static_cast<T*>(p);
@@ -90,11 +91,11 @@ public:
     static void deallocate(T* p, std::size_t n) noexcept
     {
         (void)n;
-        MemoryPool::get().deallocate(p);
+        NamedMemoryPool::get().deallocate(p);
     }
 };
 
-template <class T, class MemoryPool>
+template <class T, class Tag>
 class PoolDeleter
 {
 public:
@@ -103,18 +104,18 @@ public:
     void operator()(T* b)
     {
         b->~T();
-        PoolAllocator<T, MemoryPool>().deallocate(b, 1U);
+        PoolAllocator<T, Tag>().deallocate(b, 1U);
     }
 };
 
-template <class _Tp, class MemoryPoolName>
-using PmrUniquePtr = std::unique_ptr<_Tp, PoolDeleter<_Tp, MemoryPoolName>>;
+template <class _Tp, class Tag>
+using PmrUniquePtr = std::unique_ptr<_Tp, PoolDeleter<_Tp, Tag>>;
 
-template <typename _Tp, typename MemoryPoolName, typename... _Args>
-std::unique_ptr<_Tp, PoolDeleter<_Tp, MemoryPoolName>> exm_make_unique(_Args&&... __args)
+template <typename _Tp, typename Tag, typename... _Args>
+std::unique_ptr<_Tp, PoolDeleter<_Tp, Tag>> exm_make_unique(_Args&&... __args)
 {
-    std::unique_ptr<_Tp, PoolDeleter<_Tp, MemoryPoolName>> result{
-            std::unique_ptr<_Tp, PoolDeleter<_Tp, MemoryPoolName>>(PoolAllocator<_Tp, MemoryPoolName>().allocate(1U))};
+    std::unique_ptr<_Tp, PoolDeleter<_Tp, Tag>> result{
+            std::unique_ptr<_Tp, PoolDeleter<_Tp, Tag>>(PoolAllocator<_Tp, Tag>().allocate(1U))};
     // pointer is always valid here. In case of allocation fails, an abort will be raised.
     static_cast<void>(new (result.get()) _Tp(std::forward<_Args>(__args)...));
     return result;

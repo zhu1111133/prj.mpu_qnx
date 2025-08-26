@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2022 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -46,26 +46,24 @@ public:
 
     ReturnCode registerUser(IApp& app) override;
 
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_parameter_name_match, "Argument name is omitted in derived class because it is not used. This is allowed according to the A0-1-5 example.", false) */
-    // clang-format on
+    // RULECHECKER_comment(2, 1, check_parameter_name_match, "Argument name is omitted in derived class because it is not used. This is allowed according to the A0-1-5 example.", false)
+
     void unregisterProvider(IApp&) override;
 
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_parameter_name_match, "Argument name is omitted in derived class because it is not used. This is allowed according to the A0-1-5 example.", false) */
-    // clang-format on
+    // RULECHECKER_comment(2, 1, check_parameter_name_match, "Argument name is omitted in derived class because it is not used. This is allowed according to the A0-1-5 example.", false)
+
     void unregisterUser(IApp&) override;
 
     /** @brief Notify the runtime that a provider is starting to offer. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_parameter_name_match, "Argument name is omitted in derived class because it is not used. This is allowed according to the A0-1-5 example.", false) */
-    // clang-format on
+
+    // RULECHECKER_comment(2, 1, check_parameter_name_match, "Argument name is omitted in derived class because it is not used. This is allowed according to the A0-1-5 example.", false)
+
     void startOffer(IApp&) override;
 
     /** @brief Notify the runtime that a provider is stopping to offer. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_parameter_name_match, "Argument name is omitted in derived class because it is not used. This is allowed according to the A0-1-5 example.", false) */
-    // clang-format on
+
+    // RULECHECKER_comment(2, 1, check_parameter_name_match, "Argument name is omitted in derived class because it is not used. This is allowed according to the A0-1-5 example.", false)
+
     void stopOffer(IApp&) override;
 
     /** @brief Returns the Id of this node. */

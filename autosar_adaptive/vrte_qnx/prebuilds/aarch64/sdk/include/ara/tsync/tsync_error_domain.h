@@ -37,6 +37,7 @@ class TsyncErrorDomain final : public ara::core::ErrorDomain {
     /// @brief Alias for the error code value enumeration
     ///
     /// @traceid{SWS_CORE_00231}
+    // coverity[autosar_cpp14_m3_4_1_violation] Public, as per Specification of Adaptive Platform Core
     using Errc = TsyncErrc;
 
     /// @brief Default constructor
@@ -81,6 +82,7 @@ class TsyncErrorDomain final : public ara::core::ErrorDomain {
 
 };
 
+// coverity[autosar_cpp14_m3_4_1_violation] Global, as per Specification of Adaptive Platform Core
 namespace internal {
 constexpr TsyncErrorDomain g_tsyncErrorDomain;
 }

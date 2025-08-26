@@ -1,6 +1,6 @@
-//============================================================================================
+//=====================================================================================
 // C O P Y R I G H T
-//--------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------
 // @copyright (c) 2022-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
@@ -8,7 +8,7 @@
 // authorization is prohibited. Offenders will be held liable for the
 // payment of damages. All rights reserved in the event of the grant
 // of a patent, utility model or design.
-//============================================================================================
+//=====================================================================================
 
 #ifndef COM_BINDING_PIPC_FIELDSUBSCRIBERSERIALIZED_HPP
 #define COM_BINDING_PIPC_FIELDSUBSCRIBERSERIALIZED_HPP
@@ -32,9 +32,9 @@ class FieldSubscriberSerialized : public binding::FieldSubscriber<TField>
     using UniquePtr       = ara::com::UniquePtr<T>;
     using IDeserializer   = serializer::IDeserializer<TField>;
     using EventSubscriber = EventSubscriberSerialized<N, TField>;
-    using Getter          = MethodClientSerialized<TField>;
+    using Getter          = MethodClientSerialized<false, TField>;
     using GetterAsc       = com::serializer::ArgumentSerializerCarrier<0>;
-    using Setter          = MethodClientSerialized<TField, TField>;
+    using Setter          = MethodClientSerialized<false, TField, TField>;
     using SetterAsc       = com::serializer::ArgumentSerializerCarrier<1, TField>;
     using PipcProviderId  = pipc::session::ProviderId;
     using BaseClass       = binding::FieldSubscriber<TField>;
@@ -57,9 +57,7 @@ public:
      * @param setterChecker
      */
 
-    // clang-format off
-    // RULECHECKER_comment(3, 13, check_max_parameters, "Constructor of the FieldSubscriberSerialized class exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    // clang-format on 
+    // RULECHECKER_comment(1, 13, check_max_parameters, "Constructor of the FieldSubscriberSerialized class exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
     template<typename TContext, typename TFieldCfg>
     FieldSubscriberSerialized(const TContext& context,
                               const TFieldCfg& fieldCfg,

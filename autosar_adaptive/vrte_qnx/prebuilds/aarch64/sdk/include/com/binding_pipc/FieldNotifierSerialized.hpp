@@ -1,4 +1,4 @@
-/// @copyright : 2022 Robert Bosch GmbH. All rights reserved.
+/// @copyright : 2023 Robert Bosch GmbH. All rights reserved.
 
 #ifndef COM_BINDING_PIPC_FIELD_NOTIFIER_SERIALIZED_HPP
 #define COM_BINDING_PIPC_FIELD_NOTIFIER_SERIALIZED_HPP

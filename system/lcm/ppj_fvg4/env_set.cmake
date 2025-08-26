@@ -4,7 +4,7 @@ set(VRTE_VERSION "VRTE_R2408"               CACHE STRING "Version of VRTE")
 set(TARGET_PLATFORMS_OS "qnx_aarch64"       CACHE STRING "target platform")
 set(TARGET_ARCH "aarch64"                   CACHE STRING "target arch")
 
-set(VARIANT "j6e_single_machine"                CACHE STRING "detail variant")
+set(VARIANT "j6b_single_machine"                CACHE STRING "detail variant")
 set(ECU "J6E"                                   CACHE STRING "Platform definition")
 
 #Internal env usage

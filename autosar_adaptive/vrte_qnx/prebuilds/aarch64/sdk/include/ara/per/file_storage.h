@@ -168,7 +168,7 @@ operator|(OpenMode left, OpenMode right)
 {
     return OpenMode(static_cast<typename std::underlying_type<OpenMode>::type>(left) |
                     static_cast<typename std::underlying_type<OpenMode>::type>(right));
-};
+}
 
 /// @brief Extracts the specified OpenMode modifiers from multiple OpenMode modifiers.
 ///

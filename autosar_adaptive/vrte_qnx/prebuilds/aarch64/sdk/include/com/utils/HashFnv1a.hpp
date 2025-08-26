@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2022-2024 Robert Bosch GmbH/ETAS GmbH. All rights reserved.
+// @copyright (c) 2022-2025 Robert Bosch GmbH/ETAS GmbH. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -28,15 +28,18 @@ namespace utils
 // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This function is used for testing.
 static inline uint32_t HashFnv1a32(const char str[])
 {
-    const uint32_t prime{0x01000193U};
     uint32_t hash{0x811c9dc5};
 
-    while ((str != nullptr) && (*str != static_cast<char>(0)))
+    if (str != nullptr)
     {
-        hash ^= static_cast<uint32_t>(*str);
-        str = &str[1U];
-        // coverity[autosar_cpp14_a4_7_1_violation] wrapping is intended
-        hash *= prime;
+        while (*str != static_cast<char>(0))
+        {
+            hash ^= static_cast<uint32_t>(*str);
+            str = &str[1U];
+            const uint32_t prime{0x01000193U};
+            // coverity[autosar_cpp14_a4_7_1_violation] wrapping is intended
+            hash *= prime;
+        }
     }
     return hash;
 }
@@ -49,15 +52,17 @@ static inline uint32_t HashFnv1a32(const char str[])
  */
 static inline uint64_t HashFnv1a64(const char str[])
 {
-    const uint64_t prime{0x00000100000001B3UL};
     uint64_t hash{0xcbf29ce484222325};
-
-    while ((str != nullptr) && (*str != static_cast<char>(0)))
+    if (str != nullptr)
     {
-        hash ^= static_cast<uint64_t>(*str);
-        str = &str[1U];
-        // coverity[autosar_cpp14_a4_7_1_violation] wrapping is intended
-        hash *= prime;
+        while (*str != static_cast<char>(0))
+        {
+            hash ^= static_cast<uint64_t>(*str);
+            str = &str[1U];
+            const uint64_t prime{0x00000100000001B3UL};
+            // coverity[autosar_cpp14_a4_7_1_violation] wrapping is intended
+            hash *= prime;
+        }
     }
     return hash;
 }

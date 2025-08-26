@@ -119,9 +119,8 @@ public:
      * @return kOk If the permission entry was added to the entry list
      * @return errorCode The id validation was performed( validateId == true ) and was not successful
      */
-    // clang-format off
-    // RULECHECKER_comment(2, 4, check_max_parameters, "Function addPermissionEntry exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    // clang-format on
+
+    // RULECHECKER_comment(1, 4, check_max_parameters, "Function addPermissionEntry exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
     ReturnCode addPermissionEntry(const acl_tag_t tag,
                                   const utils::Permission permission,
                                   const uid_t id        = StandardId,

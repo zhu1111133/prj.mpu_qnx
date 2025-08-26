@@ -18,11 +18,14 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <cstdio>
 #include <iterator>
+#include <limits>
 #include <tuple>
 #include <type_traits>
 #include <utility>
 
+#include "ara/core/utility.h"
 #include "internal/array_holder.h"
 
 namespace ara {
@@ -119,7 +122,7 @@ class Array final {
     /// @throws May throw, depending on properties of T.
     ///
     /// @traceid{SWS_CORE_01242}
-    void swap(Array<T, N>& other) noexcept(N == 0UL || internal::adl::is_nothrow_swappable<T>::value) {
+    void swap(Array<T, N>& other) noexcept(N == 0UL || is_nothrow_swappable<T>::value) {
         std::swap_ranges(begin(), end(), other.begin());
     }
 
@@ -131,7 +134,7 @@ class Array final {
     ///
     /// @traceid{SWS_CORE_01250}
     iterator begin() noexcept {
-        return AH::ptr(mData, 0);
+        return AH::ptr(mData, 0UL);
     }
 
     /// @brief Return a const_iterator pointing to the first element of this Array.
@@ -140,7 +143,7 @@ class Array final {
     ///
     /// @traceid{SWS_CORE_01251}
     const_iterator begin() const noexcept {
-        return AH::ptr(mData, 0);
+        return AH::ptr(mData, 0UL);
     }
 
     /// @brief Return an iterator pointing past the last element of this Array.
@@ -344,7 +347,7 @@ class Array final {
     ///
     /// @traceid{SWS_CORE_01271}
     pointer data() noexcept {
-        return AH::ptr(mData, 0);
+        return AH::ptr(mData, 0UL);
     }
 
     /// @brief Return a const_pointer to the first element of this Array.
@@ -532,6 +535,110 @@ constexpr T const& get(Array<T, N> const& a) noexcept {
     static_assert(I < N, "index out of bounds");
     return a[I];
 }
+
+namespace extension {
+// The decimal representation of an integral n-bit number has at most log10(2)*n digits.
+// Here we reserve space for 3/8 * n digits, which is 0,375*n, while log10(2)*n is 0.301*n
+// Just to be safe, one char is allocated for the null-terminator and one for a minus sign
+constexpr std::size_t max_int_length = sizeof(long long) * 3U + 2U;
+using IntCharArray = ara::core::Array<char, max_int_length>;
+
+// For calculation of the maximum length of a floating point number,
+// see: https://stackoverflow.com/a/69754112
+constexpr std::size_t max_float_length = 4UL + static_cast<std::size_t>(std::numeric_limits<double>::digits10) +
+                                         static_cast<std::size_t>(-std::numeric_limits<double>::min_exponent10);
+using FloatCharArray = ara::core::Array<char, max_float_length>;
+
+/// @brief Converts an integer value to a character array
+/// @param value the value to convert
+/// @return the character array representation of the value
+inline IntCharArray to_array(int value) {
+    IntCharArray buffer;
+
+    std::snprintf(buffer.begin(), max_int_length, "%d", value);
+
+    return buffer;
+}
+
+/// @brief Converts a long value to a character array
+/// @param value the value to convert
+/// @return the character array representation of the value
+inline IntCharArray to_array(long value) {
+    IntCharArray buffer;
+
+    std::snprintf(buffer.begin(), max_int_length, "%ld", value);
+
+    return buffer;
+}
+
+/// @brief Converts a long long value to a character array
+/// @param value the value to convert
+/// @return the character array representation of the value
+inline IntCharArray to_array(long long value) {
+    IntCharArray buffer;
+
+    std::snprintf(buffer.begin(), max_int_length, "%lld", value);
+
+    return buffer;
+}
+
+/// @brief Converts an unsigned value to a character array
+/// @param value the value to convert
+/// @return the character array representation of the value
+inline IntCharArray to_array(unsigned value) {
+    IntCharArray buffer;
+
+    std::snprintf(buffer.begin(), max_int_length, "%u", value);
+
+    return buffer;
+}
+
+/// @brief Converts an unsigned long value to a character array
+/// @param value the value to convert
+/// @return the character array representation of the value
+inline IntCharArray to_array(unsigned long value) {
+    IntCharArray buffer;
+
+    std::snprintf(buffer.begin(), max_int_length, "%lu", value);
+
+    return buffer;
+}
+
+/// @brief Converts an unsigned long long value to a character array
+/// @param value the value to convert
+/// @return the character array representation of the value
+inline IntCharArray to_array(unsigned long long value) {
+    IntCharArray buffer;
+
+    std::snprintf(buffer.begin(), max_int_length, "%llu", value);
+
+    return buffer;
+}
+
+/// @brief Converts a float value to a character array
+/// @param value the value to convert
+/// @note The returned character array is truncated to 6 decimal places
+/// @return the character array representation of the value
+inline FloatCharArray to_array(float value) {
+    FloatCharArray buffer;
+
+    std::snprintf(buffer.data(), max_float_length, "%f", value);
+
+    return buffer;
+}
+
+/// @brief Converts a double value to a character array
+/// @param value the value to convert
+/// @note The returned character array is truncated to 6 decimal places
+/// @return the character array representation of the value
+inline FloatCharArray to_array(double value) {
+    FloatCharArray buffer;
+
+    std::snprintf(buffer.data(), max_float_length, "%f", value);
+
+    return buffer;
+}
+}  // namespace extension
 
 }  // namespace core
 }  // namespace ara

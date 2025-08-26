@@ -94,7 +94,6 @@ public:
      * \brief message setter
      * \param[in] message value to set to
      */
-    /* RULECHECKER_comment(1, 1, check_expensive_to_copy_in_parameter, "since the move constructor is executed and it's not an expensive copy", false) */
     virtual void set_message(ara::core::Vector<uint8_t>&& message) = 0;
     /**
      * \brief msg_type setter

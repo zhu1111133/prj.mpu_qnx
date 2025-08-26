@@ -23,26 +23,20 @@ namespace sd
 /**
  * @brief The port used for ARA Service Discovery with Implicit IPC deployments.
  */
-// clang-format off
 // coverity[autosar_cpp14_m3_4_1_violation] This is a config variable, should be kept here for better readability and maintenance.
 static constexpr pipc::transport::Port SdPortImplicitIpc{1U};
-// clang-format on
 
 /**
  * @brief The port used for ARA Service Discovery with Explicit IPC deployments.
  */
-// clang-format off
 // coverity[autosar_cpp14_m3_4_1_violation] This is a config variable, should be kept here for better readability and maintenance.
 static constexpr pipc::transport::Port SdPortExplicitIpc{2U};
-// clang-format on
 
 /**
  * @brief The port used for ARA Service Discovery with Some/Ip deployments.
  */
-// clang-format off
 // coverity[autosar_cpp14_m3_4_1_violation] This is a config variable, should be kept here for better readability and maintenance.
 static constexpr pipc::transport::Port SdPortSomeIp{3U};
-// clang-format on
 class Config
 {
 public:

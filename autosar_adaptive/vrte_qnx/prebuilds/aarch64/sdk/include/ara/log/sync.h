@@ -34,11 +34,10 @@ namespace log {
 /// @addtogroup sync
 /// @{
 
-/// @brief Sync console log messages from buffers to stdout
+/// @brief Sync log messages from buffers to dlt-daemon
 ///
-/// This call will block until all messages inside the library ringbuffer are forwarded to the OS.
-/// If the process terminates directly after the call returned, then all messages should still
-/// appear on the console.
+/// This call will block until all messages inside the library ringbuffer are forwarded to
+/// DLT-Daemon. If the process is terminated after the call returns, all messages have been sent to the dlt daemon. 
 void Sync();
 
 /// @}

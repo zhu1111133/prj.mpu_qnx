@@ -153,8 +153,6 @@ public:
     * @uptrace{RS_Diag_04199}
     * @uptrace{RS_AP_00119}
     */
-   // RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
-   // RULECHECKER_comment(1, 1, check_member_function_missing_static, "default implementation to override, analyzed by PWI #34513", true);
    virtual ara::core::Future<void> Validate( ara::core::Span<const std::uint8_t> requestData, const MetaInfo& metaInfo );
 
    /**
@@ -169,7 +167,6 @@ public:
     * @uptrace{RS_Diag_04170}
     * @uptrace{RS_Diag_04199}
     */
-   // RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
    // RULECHECKER_comment(1, 1, check_member_function_missing_static, "default implementation to override, analyzed by PWI #34513", true);
    virtual ara::core::Future<void> Confirmation( ConfirmationStatusType status, const MetaInfo& metaInfo );
 
@@ -201,7 +198,7 @@ private:
 
    ServiceValidation( const ServiceValidation& ) = delete;            // non construction-copyable
 
-   ServiceValidation( ServiceValidation&& ) = default;
+   ServiceValidation( ServiceValidation&& );
 
    ServiceValidation& operator=( const ServiceValidation& ) = delete; // non copyable
    ServiceValidation& operator=( ServiceValidation&& )      = default;

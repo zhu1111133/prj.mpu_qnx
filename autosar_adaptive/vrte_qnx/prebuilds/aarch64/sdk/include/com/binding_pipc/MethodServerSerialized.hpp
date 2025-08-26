@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2022-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -40,9 +40,7 @@ public:
     using BaseClass = MethodServerSerializedBase<TMethodQueue, TOutput, TArgs...>;
 
     /** @brief Templated constructor for both deployment types. */
-    // clang-format off
-    // RULECHECKER_comment(3, 8, check_max_parameters, "Constructor of class  MethodServerSerialized exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    // clang-format on
+    // RULECHECKER_comment(2, 9, check_max_parameters, "Constructor of class  MethodServerSerialized exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
     template<typename TContext, typename TConfig>
     MethodServerSerialized(
         const TContext& context,
@@ -67,10 +65,8 @@ public:
     Future<TOutput> callExecutor(binding::SerializedSample* requestData) override
     {
         binding::CallerClassSerialized<TOutput, TArgs...> callerc;
-        // clang-format off
         // coverity[autosar_cpp14_a4_7_1_violation] The maximum value of the return getE2EHeaderLength() is 20, so it will never exceed the limit.
         uint32_t deserializeStart{static_cast<uint32_t>(this->argsChecker_->getE2EHeaderLength())};
-        // clang-format on
         return callerc.callerfunction(this->method_, deserializeStart, *requestData, argDeserializers_.get());
     }
 
@@ -97,10 +93,7 @@ public:
     using Logger                = com::utils::Logger;
     using BaseClass             = MethodServerSerializedBase<TMethodQueue, TOutput>;
 
-    /** @brief Templated constructor for both deployment types. */\
-    // clang-format off
-    // RULECHECKER_comment(3, 7, check_max_parameters, "Constructor of class  MethodServerSerialized exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    // clang-format on
+    /** @brief Templated constructor for both deployment types. */ // RULECHECKER_comment(2, 7, check_max_parameters, "Constructor of class  MethodServerSerialized exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
     template<typename TContext, typename TMethodCfg>
     MethodServerSerialized(const TContext& context,
                            const TMethodCfg& methodConfig,
@@ -120,10 +113,8 @@ public:
     }
 
 private:
-    // clang-format off
     // coverity[autosar_cpp14_a0_1_3_violation:FALSE] This needs to be defined because it's defined as a virtual function in the base class. And, it's unused within the class, but is used elsewhere.
     Future<TOutput> callExecutor(binding::SerializedSample*) override
-    // clang-format on
     {
         return this->method_();
     }

@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -136,7 +136,7 @@ private:
      * - sample ID
      * or a uint32_t id.
      */
-    /* RULECHECKER_comment(1, 1, check_union, "There is no misleading by developers in this union's usage.", true); */
+    // RULECHECKER_comment(1, 1, check_union, "There is no misleading by developers in this union's usage.", true);
     union Id
     {
         /** @brief Default constructor. */
@@ -155,9 +155,8 @@ private:
          * @todo
          * How portable is this? What about endianness?
          */
-        // clang-format off
-        /* RULECHECKER_comment(2, 6, check_incomplete_data_member_construction, "Bit fields cannot be initialized with the default initializer only from c++20.", true_no_defect) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 6, check_incomplete_data_member_construction, "Bit fields cannot be initialized with the default initializer only from c++20.", true_no_defect)
         struct Fields
         {
             uint32_t sampleId : 8;
@@ -170,9 +169,8 @@ private:
     };
 
     /** @brief The LoanId as a union representation. */
-    // clang-format off
-    // RULECHECKER_comment(2, 1, check_union_object, "Union is used as intended in order to achieve the desired behavior.", true_no_defect)
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_union_object, "Union is used as intended in order to achieve the desired behavior.", true_no_defect)
     Id id_{};
 };
 

@@ -2,7 +2,7 @@
 /**
  * \\file     ${name?lower_case}.cpp
  *
- * \\copyright 2021-2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+ * \\copyright 2021-2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
  *
  * \\authors  This file was generated with VRTE typed interface API Generator.
  *
@@ -55,8 +55,6 @@ ${name}::${name}( const ara::core::InstanceSpecifier& instanceSpecifier, ara::di
 <#macro ProcessFutureFnDefinition FnName didFn ReturnType>
 <#assign hasInArg = "NO">
 <#if FnName == "Read">
-// RULECHECKER_comment(3, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
-// RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
 <@TYPE_araCoreFuture/><${ReturnType}> ${name}::${FnName}GenericDataElement(
     <@TYPE_araDiagMetaInfo/> metaInfo, <@TYPE_araDiagCancellationHandler/> cancellationHandler )
 {
@@ -66,7 +64,6 @@ ${name}::${name}( const ara::core::InstanceSpecifier& instanceSpecifier, ara::di
 </#if>
 </#macro>
 <#macro ProcessOnDataElementOperationOutputFutureReady FnName didFn ReturnType FutureType>
-// RULECHECKER_comment(1, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
 <@TYPE_araCoreResult/><${ReturnType}> ${name}::onDataElement${FnName}OperationOutputFutureReady( <@FutureParameter FnName FutureType/> )
 {
    <#if FnName == "Read">

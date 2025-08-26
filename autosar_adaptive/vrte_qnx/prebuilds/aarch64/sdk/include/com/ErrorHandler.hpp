@@ -1,4 +1,4 @@
-/// © 2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+/// Copyright (c) 2022-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 
 #ifndef COM_ERRORHANDLER_HPP
 #define COM_ERRORHANDLER_HPP

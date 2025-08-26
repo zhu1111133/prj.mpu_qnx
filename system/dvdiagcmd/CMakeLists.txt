@@ -78,12 +78,12 @@ set(ARXML_FILES
     # ###################### #
     # Executable Specific    #
     # ###################### #
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6e_single_machine/executable/dv_service/Exe_DvDiagService_ExecutionManifest.arxml
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6b_single_machine/executable/dv_service/Exe_DvDiagService_ExecutionManifest.arxml
 
     # ###################### #
     # Component Specific     #
     # ###################### #
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6e_single_machine/executable/dv_service/DvDiagService_Component.arxml
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6b_single_machine/executable/dv_service/DvDiagService_Component.arxml
 
     # ###################### #
     # Workaarround for       #
@@ -102,12 +102,12 @@ set(ARXML_FILES
     # ###################### #
     # Executable Specific    #
     # ###################### #
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6e_single_machine/executable/dv_service/Exe_DvDiagService_ExecutionManifest.arxml
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6b_single_machine/executable/dv_service/Exe_DvDiagService_ExecutionManifest.arxml
 
     # ###################### #
     # Component Specific     #
     # ###################### #
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6e_single_machine/executable/dv_service/DvDiagService_Component.arxml
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6b_single_machine/executable/dv_service/DvDiagService_Component.arxml
 
     # ###################### #
     # Workaarround for       #
@@ -125,12 +125,12 @@ set(ARXML_FILES
     # ###################### #
     # Executable Specific    #
     # ###################### #
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6e_single_machine/executable/dv_service/Exe_DvDiagService_ExecutionManifest.arxml
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6b_single_machine/executable/dv_service/Exe_DvDiagService_ExecutionManifest.arxml
 
     # ###################### #
     # Component Specific     #
     # ###################### #
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6e_single_machine/executable/dv_service/DvDiagService_Component.arxml
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../customers/${CUSTOMER_NAME}/vrte_cfg/j6b_single_machine/executable/dv_service/DvDiagService_Component.arxml
 
     # ###################### #
     # Workaarround for       #

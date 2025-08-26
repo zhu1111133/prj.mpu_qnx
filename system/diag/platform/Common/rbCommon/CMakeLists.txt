@@ -60,54 +60,54 @@ target_include_directories(${SOFTWARE_COMPONENT_NAME}
 
 set(ARXML_FILE
     # Component Specific
-    ${RB_CFG_PATH}/j6e_single_machine/executable/MDiag/Components/${SOFTWARE_COMPONENT_NAME}_Component.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/MDiag/Components/${SOFTWARE_COMPONENT_NAME}_Component.arxml
 
     # vm state
     
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/stm-aap-state-manager-triggerinout-vm-state_datatypes.arxml
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/stm-aap-state-manager-triggerinout-vm-state.arxml
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/stm-aap-state-manager-triggerout_osmstate.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/stm-aap-state-manager-triggerinout-vm-state_datatypes.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/stm-aap-state-manager-triggerinout-vm-state.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/stm-aap-state-manager-triggerout_osmstate.arxml
     # system version interface
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/system_info_interface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/system_info_interface.arxml
     # esm interface
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/esm_Interface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/esm_Interface.arxml
 
     # lcm interface
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/stm-aap-state-manager-triggerinout_sysmoderequest.arxml
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/stm-aap-state-manager-triggerout_ecustatenotifier_datatypes.arxml
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/stm-aap-state-manager-triggerout_ecustatenotifier.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/stm-aap-state-manager-triggerinout_sysmoderequest.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/stm-aap-state-manager-triggerout_ecustatenotifier_datatypes.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/stm-aap-state-manager-triggerout_ecustatenotifier.arxml
 
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/stm-aap-state-manager-triggerinout_fastsleeprequest.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/stm-aap-state-manager-triggerinout_fastsleeprequest.arxml
     # keep awake
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/stm-aap-state-manager-triggerin_diag_active_request.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/stm-aap-state-manager-triggerin_diag_active_request.arxml
     # log interface
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/logServer_interface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/logServer_interface.arxml
     # sec
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/SecManager_interface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/SecManager_interface.arxml
     #camera gw interface
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/camgw_diag_interface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/camgw_diag_interface.arxml
     # thermal
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/ThermalInfoInterface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/ThermalInfoInterface.arxml
     #pd camera
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/PdCamera_Interface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/PdCamera_Interface.arxml
     #pd camera
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/CameraTest_Interface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/CameraTest_Interface.arxml
     #dv interface
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/DvDiagCmd.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/DvDiagCmd.arxml
     # add calibration interface
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/mwgw_interface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/mwgw_interface.arxml
     # read calibration info
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/calibration_data_interface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/calibration_data_interface.arxml
     # HD MAP
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/HdMapAccountError.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/HdMapAccountError.arxml
     # GNSS
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/gnss_diag_interface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/gnss_diag_interface.arxml
     # GNSS
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/persistency_interface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/persistency_interface.arxml
     # update
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/update_interface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/update_interface.arxml
     # power state
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/stm-aap-state-manager-triggerout-power-state.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/stm-aap-state-manager-triggerout-power-state.arxml
 )
 
 # tester present event 2408

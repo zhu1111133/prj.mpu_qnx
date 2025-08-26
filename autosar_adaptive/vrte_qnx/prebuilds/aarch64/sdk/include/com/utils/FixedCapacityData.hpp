@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2023-2024 ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -14,7 +14,7 @@
 #define COM_UTILS_FIXED_CAPACITY_DATA_HPP
 
 /** @brief The max. size of the E2E payload. */
-#define MAX_E2E_PAYLOAD_SIZE 16U
+#define MAX_E2E_PAYLOAD_SIZE 24U
 
 #include <cstddef>
 #include <cstdint>
@@ -57,18 +57,14 @@ public:
     /** @brief Return a pointer to the start of the data. */
     uint8_t* data()
     {
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "The memory is interpreted as an uint8 array. See rationale.", true) */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "The memory is interpreted as an uint8 array. See rationale.", true)
         return reinterpret_cast<uint8_t*>(&storage_);
     }
 
     /** @brief Return a const pointer to the start of the data. */
     const uint8_t* data() const
     {
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "The memory is interpreted as an uint8 array. See rationale.", true) */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "The memory is interpreted as an uint8 array. See rationale.", true)
         return reinterpret_cast<const uint8_t*>(&storage_);
     }
 
@@ -82,9 +78,7 @@ private:
     /** @brief Size of the data stored. */
     size_t size_;
     /** @brief The storage for the data. */
-    // clang-format off
-    // RULECHECKER_comment(2, 1, check_union_object, "No possible workaround for not using this type of struct.", true)
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_union_object, "No possible workaround for not using this type of struct.", true)
     std::aligned_storage_t<NCapacity, NAlign> storage_{};
 };
 

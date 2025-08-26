@@ -2,14 +2,14 @@
  *==============================================================================
  * C O P Y R I G H T
  *------------------------------------------------------------------------------
- * Copyright (c) 2022-2024 by Robert Bosch GmbH. All rights reserved.
+ * Copyright (c) 2022-2025 by Robert Bosch GmbH. All rights reserved.
  *
  * This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
  * distribution is an offensive act against international law and may be
  * prosecuted under federal law. Its content is company confidential.
  *==============================================================================
  */
-structure(STM, 4.4,"draft") {
+structure(STM, 4.4) {
 
 	container<Machine> Machine(5)
 
@@ -21,8 +21,6 @@ structure(STM, 4.4,"draft") {
 	container<DiagnosticAddress> DiagnosticAddress(4)
 
 	container<AliveSupervision> AliveSupervision(47)
-
-	container<ProvidedSomeipServiceInstance> ProvidedSomeipServiceInstance(1)
 
 	/* contextKey is the fully qualified AUTOSAR name (aka ARPath) of the FuntionGroup */
 	node FunctionGroup(ARPATH, 15) {
@@ -94,7 +92,6 @@ structure(STM, 4.4,"draft") {
 		string shutdownPreventionTimeout(38)
 		string afterRunTimer(39)
 		string fgmResponseTimeoutDuration(42)
-		string cmResponseTimeoutDuration(43)
 		string ecuresetResponseTimeoutDuration(44)
 		string prepareshutdownToShutdownTimeoutDuration(45)
 		string eventLoopTimeout(46)
@@ -105,6 +102,11 @@ structure(STM, 4.4,"draft") {
 		string startupTimeout(49)
 		string actionListTimeout(50)
 		string safeMemoryInMB(51)
+		bool loadDiagMonitorIf(52)
+		bool loadEcuResetIf(53)
+		bool loadNetworkStateIf(54)
+        bool loadUpdateAllowedIfAndUpdateRequestIf(55)
+        bool loadPhmRecoveryIf(56)
 	}
 
 	node StateMachineDefinitions(SHORTNAME, 38)
@@ -129,6 +131,7 @@ structure(STM, 4.4,"draft") {
 		string stmTriggerEventName(0)
 		string assumedCurrentState(1)
 		string nextState(2)
+		string itemType(3)
 	}
 
 	node ActionItemLists(SHORTNAME, 45)
@@ -207,12 +210,6 @@ structure(STM, 4.4,"draft") {
 		uint expectedAliveIndications(1)
 	}
 
-	node ProvidedSomeipServiceInstance(ARPATH, 21) {
-		string shortName(0)
-		uint serviceInstanceId(1)
-		string portName(2)
-	}
-
 	container<DltLogSink> DltLogSink(49)
 	node DltLogSink(ARPATH, 50){
 		string shortName(0)
@@ -228,6 +225,8 @@ structure(STM, 4.4,"draft") {
 
 transform(STM, 4.4) {
 
+	var<string> STM_FC_AFFILIATION = "STATE_MANAGEMENT"
+
 	rootentrypoint ServiceInstanceToPortPrototypeMapping {} // added for STUDIO validation
 
 	SoftwareCluster rootSWCL = null
@@ -242,9 +241,15 @@ transform(STM, 4.4) {
 					referredby ServiceInstanceToPortPrototypeMapping with process on serviceInstance do entrypoint
 					referredby ServiceInstanceToPortPrototypeMapping with process do entrypoint
 					referredby ProcessToMachineMapping with process on machine do ondemand
-					referredby SupervisionCheckpoint with process {
-						referredby PlatformHealthManagementContribution with checkpoints do entrypoint
+
+					if (it.functionClusterAffiliation == STM_FC_AFFILIATION) {
+						referredby SupervisionCheckpoint with process {
+							referredby AliveSupervision with checkpoint {
+								do addAliveSupervision(it)
+							}
+						}
 					}
+
 					referredby DltLogSinkToPortPrototypeMapping with process do entrypoint
 				}
 				on dependsOn {
@@ -292,8 +297,8 @@ transform(STM, 4.4) {
 			}
 		}
 
-		var<uint32> instanceId_ = ""
-		var<uint16> serviceId_ = ""
+		var<uint32> instanceId_ = null
+		var<uint16> serviceId_ = null
 
 		on serviceInstance is ProvidedUserDefinedServiceInstance {
 			instanceId_ = sdg(it, "Service-Instance-Id")
@@ -303,6 +308,7 @@ transform(STM, 4.4) {
 			instanceId_ = sdg(it, "Service-Instance-Id")
 			serviceId_ = sdg(it.serviceInterfaceDeployment, "Service-Id")
 		}
+
 		new instanceSpecifiers {
 			set name = specifierName
 			set instanceId = instanceId_
@@ -396,7 +402,7 @@ transform(STM, 4.4) {
     }
 
 	entrypoint DltLogSinkToPortPrototypeMapping {
-		if (it.process.functionClusterAffiliation == "STATE_MANAGEMENT"){
+		if (it.process.functionClusterAffiliation == STM_FC_AFFILIATION){
 			foreach dltLogSinks new DltLogSink {
 				set shortName = it.shortName
 				set defaultLogLevel = sink_log_level_to_enum(it.defaultLogThreshold)
@@ -441,7 +447,6 @@ transform(STM, 4.4) {
 			set shutdownPreventionTimeout = it.sdg("shutdownPreventionTimeout")
 			set afterRunTimer = it.sdg("afterRunTimer")
 			set fgmResponseTimeoutDuration = it.sdg("fgmResponseTimeoutDuration")
-			set cmResponseTimeoutDuration = it.sdg("cmResponseTimeoutDuration")
 			set ecuresetResponseTimeoutDuration = it.sdg("ecuresetResponseTimeoutDuration")
 			set prepareshutdownToShutdownTimeoutDuration = it.sdg("prepareshutdownToShutdownTimeoutDuration")
 			set eventLoopTimeout = it.sdg("eventLoopTimeout")
@@ -449,6 +454,76 @@ transform(STM, 4.4) {
 			set startupTimeout = it.sdg("startupTimeout")
 			set actionListTimeout = it.sdg("actionListTimeout")
 			set safeMemoryInMB = it.sdg("safeMemoryInMB")
+			if (it.sdg("loadDiagMonitorIf"))
+			{
+				if(it.sdg("loadDiagMonitorIf") == "false")
+					set loadDiagMonitorIf = false
+				else if(it.sdg("loadDiagMonitorIf") == "true")
+					set loadDiagMonitorIf = true
+				else {
+					set loadDiagMonitorIf = true
+					error("loadEcuResetIf should be a boolean")
+				}
+			}
+			else {
+				set loadDiagMonitorIf = true
+			}
+			if (it.sdg("loadEcuResetIf"))
+			{
+				if(it.sdg("loadEcuResetIf") == "false")
+					set loadEcuResetIf = false
+				else if(it.sdg("loadEcuResetIf") == "true")
+					set loadEcuResetIf = true
+				else {
+					set loadEcuResetIf = true
+					error("loadEcuResetIf should be a boolean")
+				}
+			}
+			else {
+				set loadEcuResetIf = true
+			}
+			if (it.sdg("loadNetworkStateIf"))
+			{
+				if(it.sdg("loadNetworkStateIf") == "false")
+					set loadNetworkStateIf = false
+				else if(it.sdg("loadNetworkStateIf") == "true")
+					set loadNetworkStateIf = true
+				else {
+					set loadNetworkStateIf = true
+					error("loadNetworkStateIf should be a boolean")
+				}
+			}
+			else {
+				set loadNetworkStateIf = true
+			}
+			if (it.sdg("loadUpdateAllowedIfAndUpdateRequestIf"))
+			{
+				if(it.sdg("loadUpdateAllowedIfAndUpdateRequestIf") == "false")
+					set loadUpdateAllowedIfAndUpdateRequestIf = false
+				else if(it.sdg("loadUpdateAllowedIfAndUpdateRequestIf") == "true")
+					set loadUpdateAllowedIfAndUpdateRequestIf = true
+				else {
+					set loadUpdateAllowedIfAndUpdateRequestIf = true
+					error("loadUpdateAllowedIfAndUpdateRequestIf should be a boolean")
+				}
+			}
+			else {
+				set loadUpdateAllowedIfAndUpdateRequestIf = true
+			}
+			if (it.sdg("loadPhmRecoveryIf"))
+			{
+				if(it.sdg("loadPhmRecoveryIf") == "false")
+					set loadPhmRecoveryIf = false
+				else if(it.sdg("loadPhmRecoveryIf") == "true")
+					set loadPhmRecoveryIf = true
+				else {
+					set loadPhmRecoveryIf = true
+					error("loadPhmRecoveryIf should be a boolean")
+				}
+			}
+			else {
+				set loadPhmRecoveryIf = true
+			}
 
 			on adminData foreach sdgs if (it.gid == "xAAP")
 			{
@@ -496,6 +571,7 @@ transform(STM, 4.4) {
 													set nextState = it.value
 												}
 											}
+											set itemType = it.gid
 										}
 										list<string> errorTriggers = []
 										on sdgContentsType foreach sdgs if (it.gid == "errorHandler") new lookUpTable {
@@ -512,7 +588,7 @@ transform(STM, 4.4) {
 													set nextState = it.value
 												}
 											}
-
+											set itemType = it.gid
 										}
 									}
 
@@ -690,12 +766,6 @@ transform(STM, 4.4) {
 		do check(it)
 	}
 
-	entrypoint PlatformHealthManagementContribution {
-		for alive in it.globalSupervisions.aliveSupervisions {
-			do addAliveSupervision(alive)
-		}
-	}
-
 	function addAliveSupervision(AliveSupervision alive) : any {
 		do alive. {
 			new AliveSupervision {
@@ -747,17 +817,4 @@ transform(STM, 4.4) {
 		return ""
 	}
 
-	entrypoint ProvidedSomeipServiceInstance{
-		
-		new ProvidedSomeipServiceInstance{
-			set shortName
-			set serviceInstanceId
-		
-			referredby ServiceInstanceToPortPrototypeMapping with serviceInstance{
-					on portPrototype on targetPortPrototype{ 
-					set portName =it
-				}
-			}
-		}
-	}
 }

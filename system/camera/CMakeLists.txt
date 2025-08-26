@@ -15,9 +15,9 @@ find_package(com-communication-manager CONFIG REQUIRED)
 if(VRTE_R2408_ENABLED)
 set(ARXML_FILES
     # Component Specific
-    ${RB_CFG_PATH}/j6e_single_machine/executable/CameraTest/CameraTest_Component.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/CameraTest/CameraTest_Component.arxml
     # Executable Specific
-    ${RB_CFG_PATH}/j6e_single_machine/executable/CameraTest/Exe_CameraTest_ExecutionManifest.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/CameraTest/Exe_CameraTest_ExecutionManifest.arxml
 
 
     ${ROOT_PROJECT_PATH}/com/vrte_r2408/interfaces/CameraTest_Interface.arxml
@@ -25,9 +25,9 @@ set(ARXML_FILES
 else()
 set(ARXML_FILES
     # Component Specific
-    ${RB_CFG_PATH}/j6e_single_machine/executable/CameraTest/CameraTest_Component.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/CameraTest/CameraTest_Component.arxml
     # Executable Specific
-    ${RB_CFG_PATH}/j6e_single_machine/executable/CameraTest/Exe_CameraTest_ExecutionManifest.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/CameraTest/Exe_CameraTest_ExecutionManifest.arxml
 
 
     ${ROOT_PROJECT_PATH}/com/vrte/interfaces/CameraTest_Interface.arxml

@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2020-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2023-2025 ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -17,6 +17,7 @@
 #include "com/Config.hpp"
 #include "com/ErrorHandler.hpp"
 #include "config/ClientFlatConfig.hpp"
+#include "dds/Service.hpp"
 #include "implicit/Service.hpp"
 #include "ipc/Service.hpp"
 #include "pipc/utils/ErrorHandler.hpp"
@@ -34,17 +35,20 @@ enum class VariantIndex
 {
     kImplicit,
     kIpc,
-    kSomeip
+    kSomeip,
+    kDds
 };
 
 /** @brief Variant of Provided Instance types. */
 using ProvidedInstance = ara::core::Variant<const implicit::ProvidedServiceInstance*,
                                             const ipc::ProvidedServiceInstance*,
-                                            const someip::ProvidedServiceInstance*>;
+                                            const someip::ProvidedServiceInstance*,
+                                            const aradds::ProvidedServiceInstance*>;
 /** @brief Variant of Required Instance types. */
 using RequiredInstance = ara::core::Variant<const implicit::RequiredServiceInstance*,
                                             const ipc::RequiredServiceInstance*,
-                                            const someip::RequiredServiceInstance*>;
+                                            const someip::RequiredServiceInstance*,
+                                            const aradds::RequiredServiceInstance*>;
 
 class Service
 {
@@ -59,6 +63,8 @@ public:
                                                        const implicit::ProvidedServiceInstance& implicitInstance)
     {
         ProvidedInstance providedInstance;
+        // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
+        // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         auto interfaceName{implicitInstance.deployment()->serviceInterfaceName()->c_str()};
         switch (identifier.getDeploymentType())
         {
@@ -72,6 +78,10 @@ public:
         case ara::com::DeploymentType::SOME_IP:
             providedInstance.emplace<const someip::ProvidedServiceInstance*>(
                 ClientFlatConfig::GetInstance().getSomeipProvidedInstance(identifier, interfaceName));
+            break;
+        case ara::com::DeploymentType::DDS:
+            providedInstance.emplace<const aradds::ProvidedServiceInstance*>(
+                ClientFlatConfig::GetInstance().getDdsProvidedInstance(identifier, interfaceName));
             break;
         case ara::com::DeploymentType::RESERVED:
         default:
@@ -91,6 +101,8 @@ public:
                                                        const implicit::RequiredServiceInstance& implicitInstance)
     {
         RequiredInstance requiredInstance;
+        // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
+        // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         auto interfaceName{implicitInstance.deployment()->serviceInterfaceName()->c_str()};
         switch (identifier.getDeploymentType())
         {
@@ -104,6 +116,10 @@ public:
         case ara::com::DeploymentType::SOME_IP:
             requiredInstance.emplace<const someip::RequiredServiceInstance*>(
                 ClientFlatConfig::GetInstance().getSomeipRequiredInstance(identifier, interfaceName));
+            break;
+        case ara::com::DeploymentType::DDS:
+            requiredInstance.emplace<const aradds::RequiredServiceInstance*>(
+                ClientFlatConfig::GetInstance().getDdsRequiredInstance(identifier, interfaceName));
             break;
         case ara::com::DeploymentType::RESERVED:
         default:
@@ -124,11 +140,13 @@ public:
         switch (static_cast<config::VariantIndex>(instance.index()))
         {
         case config::VariantIndex::kImplicit:
-            return checkNullPtr(instance.get<const ::com::config::implicit::ProvidedServiceInstance*>());
+            return checkNullPtr(ara::core::get<const ::com::config::implicit::ProvidedServiceInstance*>(instance));
         case config::VariantIndex::kIpc:
-            return checkNullPtr(instance.get<const ::com::config::ipc::ProvidedServiceInstance*>());
+            return checkNullPtr(ara::core::get<const ::com::config::ipc::ProvidedServiceInstance*>(instance));
         case config::VariantIndex::kSomeip:
-            return checkNullPtr(instance.get<const ::com::config::someip::ProvidedServiceInstance*>());
+            return checkNullPtr(ara::core::get<const ::com::config::someip::ProvidedServiceInstance*>(instance));
+        case config::VariantIndex::kDds:
+            return checkNullPtr(ara::core::get<const ::com::config::aradds::ProvidedServiceInstance*>(instance));
         default:
             // Should never happen.
             return false;
@@ -146,11 +164,13 @@ public:
         switch (static_cast<config::VariantIndex>(instance.index()))
         {
         case config::VariantIndex::kImplicit:
-            return checkNullPtr(instance.get<const ::com::config::implicit::RequiredServiceInstance*>());
+            return checkNullPtr(ara::core::get<const ::com::config::implicit::RequiredServiceInstance*>(instance));
         case config::VariantIndex::kIpc:
-            return checkNullPtr(instance.get<const ::com::config::ipc::RequiredServiceInstance*>());
+            return checkNullPtr(ara::core::get<const ::com::config::ipc::RequiredServiceInstance*>(instance));
         case config::VariantIndex::kSomeip:
-            return checkNullPtr(instance.get<const ::com::config::someip::RequiredServiceInstance*>());
+            return checkNullPtr(ara::core::get<const ::com::config::someip::RequiredServiceInstance*>(instance));
+        case config::VariantIndex::kDds:
+            return checkNullPtr(ara::core::get<const ::com::config::aradds::RequiredServiceInstance*>(instance));
         default:
             return false;
         }
@@ -231,13 +251,13 @@ public:
     /**
      * @brief Get the Versioned Instance Id object based on the instance information.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     template<typename ServiceInstanceT>
     static VersionedInstanceId GetVersionedInstanceId(const ServiceInstanceT& instance)
     {
         auto instanceId{instance.instanceId()};
+        // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
+        // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         auto minorVersion{instance.deployment()->minorVersion()};
         return VersionedInstanceId{instanceId, minorVersion};
     }
@@ -245,9 +265,7 @@ public:
     /**
      * @brief Get the Required Versioned Instance Id object based on the instance information.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     template<typename ServiceInstanceT>
     static RequiredVersionedInstanceId GetRequiredVersionedInstanceId(const ServiceInstanceT& instance)
     {
@@ -260,13 +278,15 @@ public:
     /**
      * @brief Get the Versioned Service Id object based on the instance information.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     template<typename ServiceInstanceT>
     static VersionedServiceId GetVersionedServiceId(const ServiceInstanceT& instance)
     {
+        // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
+        // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         auto serviceId{instance.deployment()->serviceId()};
+        // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
+        // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         auto majorVersion{instance.deployment()->majorVersion()};
         return VersionedServiceId{serviceId, majorVersion};
     }
@@ -274,15 +294,19 @@ public:
     /**
      * @brief Get the Deployment Context object based on the instance information.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     template<typename ServiceInstanceT>
     static DeploymentContext GetDeploymentContext(const ServiceInstanceT& instance)
     {
+        // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
+        // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         auto interfaceName{instance.deployment()->serviceInterfaceName()->c_str()};
         auto instanceId{instance.instanceId()};
+        // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
+        // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         auto serviceId{instance.deployment()->serviceId()};
+        // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
+        // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
         auto majorVersion{instance.deployment()->majorVersion()};
         return DeploymentContext{interfaceName, instanceId, serviceId, majorVersion};
     }
@@ -299,11 +323,7 @@ public:
         {
         case config::VariantIndex::kSomeip:
         {
-            // clang-format off
-            // coverity[NULL_RETURNS] instance.get() does not return nullptr because someip::ProvidedServiceInstance* exists in types of ProvidedInstance variant.
-            // coverity[cert_exp34_c_violation] instance.get() does not return nullptr because someip::ProvidedServiceInstance* exists in types of ProvidedInstance variant.
-            auto providedInstance{*(instance.get<const someip::ProvidedServiceInstance*>())};
-            // clang-format on
+            auto providedInstance{ara::core::get<const someip::ProvidedServiceInstance*>(instance)};
             if (!providedInstance->methodProtectionProps())
             {
                 return false;
@@ -312,6 +332,7 @@ public:
         }
         case config::VariantIndex::kImplicit:
         case config::VariantIndex::kIpc:
+        case config::VariantIndex::kDds:
         default:
             return false;
         }
@@ -329,29 +350,30 @@ public:
         {
         case config::VariantIndex::kSomeip:
         {
-            // clang-format off
-            // coverity[NULL_RETURNS] instance.get() does not return nullptr because someip::ProvidedServiceInstance* exists in types of ProvidedInstance variant.
-            // coverity[cert_exp34_c_violation] instance.get() does not return nullptr because someip::ProvidedServiceInstance* exists in types of ProvidedInstance variant.
-            auto providedInstance{*(instance.get<const someip::ProvidedServiceInstance*>())};
-            // clang-format on
+            auto providedInstance{ara::core::get<const someip::ProvidedServiceInstance*>(instance)};
+            // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
+            // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
             return providedInstance->deployment()->serviceId();
         }
         case config::VariantIndex::kImplicit:
         {
-            // clang-format off
-            // coverity[NULL_RETURNS] instance.get() does not return nullptr because implicit::ProvidedServiceInstance* exists in types of ProvidedInstance variant.
-            // coverity[cert_exp34_c_violation] instance.get() does not return nullptr because implicit::ProvidedServiceInstance* exists in types of ProvidedInstance variant.
-            auto providedInstance{*(instance.get<const implicit::ProvidedServiceInstance*>())};
-            // clang-format on
+            auto providedInstance{ara::core::get<const implicit::ProvidedServiceInstance*>(instance)};
+            // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
+            // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
             return providedInstance->deployment()->serviceId();
         }
         case config::VariantIndex::kIpc:
         {
-            // clang-format off
-            // coverity[NULL_RETURNS] instance.get() does not return nullptr because ipc::ProvidedServiceInstance* exists in types of ProvidedInstance variant.
-            // coverity[cert_exp34_c_violation] instance.get() does not return nullptr because ipc::ProvidedServiceInstance* exists in types of ProvidedInstance variant.
-            auto providedInstance{*(instance.get<const ipc::ProvidedServiceInstance*>())};
-            // clang-format on
+            auto providedInstance{ara::core::get<const ipc::ProvidedServiceInstance*>(instance)};
+            // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
+            // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
+            return providedInstance->deployment()->serviceId();
+        }
+        case config::VariantIndex::kDds:
+        {
+            auto providedInstance{ara::core::get<const aradds::ProvidedServiceInstance*>(instance)};
+            // coverity[NULL_RETURNS] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
+            // coverity[cert_exp34_c_violation] This is loaded using flatcfg and can not be nullptr, checked by vrte-fs to have valid configuration
             return providedInstance->deployment()->serviceId();
         }
         default:
@@ -361,17 +383,12 @@ public:
 
 private:
     /**
-     * @brief Check that the instance is not null and that the dereferenced object is also not null. If both conditions
-     * are true, true is returned, otherwise false.
+     * @brief Check that the instance is not null. If the condition is true, true is returned, otherwise false.
      */
     template<typename ServiceInstanceT>
     static inline bool checkNullPtr(ServiceInstanceT instance)
     {
         if (instance == nullptr)
-        {
-            return false;
-        }
-        if (*instance == nullptr)
         {
             return false;
         }

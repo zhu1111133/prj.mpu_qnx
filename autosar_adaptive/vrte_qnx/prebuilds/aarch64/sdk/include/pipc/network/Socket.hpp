@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2023 ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -46,9 +46,9 @@ namespace internal
  * @tparam HasNotifier Socket with or without notifier.
  */
 template<size_t MaxPayload, size_t N>
-class Socket : public pimp::Socket<MaxPayload, N, true>
+class Socket : public pimp::Socket<MaxPayload, N, true, COM_SOCKET_CAPACITY_THRESHOLD>
 {
-    using BaseClass = pimp::Socket<MaxPayload, N, true>;
+    using BaseClass = pimp::Socket<MaxPayload, N, true, COM_SOCKET_CAPACITY_THRESHOLD>;
 
 public:
     Socket() : BaseClass()
@@ -65,9 +65,8 @@ public:
         the generic socket template interface type, which reinterpreted_cast back to the original
         type before calling methods on it.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_reinterpret_cast, "The current socket object is represented by a generic template interface socket project. See rationale.", true) */
-        // clang-format on
+
+        // RULECHECKER_comment(1, 1, check_reinterpret_cast, "The current socket object is represented by a generic template interface socket project. See rationale.", true)
         return *reinterpret_cast<TISocket<Socket>*>(this);
     }
 
@@ -99,9 +98,8 @@ public:
      * @param mode The access permissions for the socket.
      * @param nodeId Id for the node on the other side of the socket.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true);
     ReturnCode create(const char* name, mode_t mode = 0600U, NodeId nodeId = 0U) noexcept
     {
         auto ret = BaseClass::create(name, mode);
@@ -126,9 +124,8 @@ public:
      * @param connectionMode Which mode to use for connection.
      * @param nodeId Id for the node on the other side of the socket.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true);
     ReturnCode connect(const char* name,
                        ConnectionMode connectionMode = ConnectionMode::kStraight,
                        NodeId nodeId                 = 0U) noexcept
@@ -145,10 +142,24 @@ public:
         return ret;
     }
 
+    /** @brief Send a message over the socket. */
+    template<typename T>
+    ReturnCode trySend(const T& val) noexcept
+    {
+        auto ret = BaseClass::trySend(val);
+
+        if (ret == ReturnCode::kQueueAlmostFull)
+        {
+            PIPC_LOG_WARN() << "The socket: " << this->getName() << "queue capacity is above "
+                            << COM_SOCKET_CAPACITY_THRESHOLD << "%!";
+            ret = ReturnCode::kOk;
+        }
+        return ret;
+    }
+
     /** @brief Close the mapped memory. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false);
     void close()
     {
         auto ret = BaseClass::close();
@@ -158,40 +169,23 @@ public:
         }
     }
 
-    /** @brief Resets the TX Channel. */
-    void resetTxChannel()
+    /** @brief Resets both receive and transport channels. */
+    void resetChannels()
     {
         this->tx_->reset();
-    }
-
-    /** @brief Sets the dirty flag of the TX Channel. */
-    void setTxDirtyFlag(bool dirty)
-    {
-        this->tx_->dirty.store(dirty, std::memory_order_relaxed);
-    }
-
-    /** @brief Returns the dirty flag of the TX Channel. */
-    bool isTxDirty() const
-    {
-        return this->tx_->dirty.load(std::memory_order_relaxed);
-    }
-
-    /** @brief Resets the RX Channel. */
-    void resetRxChannel()
-    {
         this->rx_->reset();
     }
 
-    /** @brief Sets the dirty flag of the RX Channel. */
-    void setRxDirtyFlag(bool dirty)
+    /** @brief Sets the dirty flag of the channel pair. */
+    void setDirtyFlag(bool dirty)
     {
-        this->rx_->dirty.store(dirty, std::memory_order_relaxed);
+        this->dirty_->store(dirty, std::memory_order_relaxed);
     }
 
-    /** @brief Returns the dirty flag of the RX Channel. */
-    bool isRxDirty() const
+    /** @brief Returns the dirty flag of the channel pair. */
+    bool isDirty() const
     {
-        return this->rx_->dirty.load(std::memory_order_relaxed);
+        return this->dirty_->load(std::memory_order_relaxed);
     }
 
 private:

@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2022-2024 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -44,9 +44,7 @@ public:
     using PipcServer       = pipc::rpc::LoanServerFireAndForgetUntyped<>;
     using PipcServerConfig = pipc::loan::ServerConfiguration;
     using Placeholder      = pipc::utils::Placeholder;
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Sizes of template parameters are variable", true)
     using Method                = std::function<void(const TArgs...)>;
     using E2EResult             = ara::com::e2e::Result;
     using E2EProfileCheckStatus = ara::com::e2e::ProfileCheckStatus;
@@ -56,15 +54,12 @@ public:
     // - Parameters are unrelated, so one cannot use a meaningful parameter-object.
     // - Parameters 'context' and 'methodCfg' are needed by constructor of 'pipcServer_'.
     // - Parameter 'methodQueue' is reference needed for instantiating the class, so builder-pattern or
-    //   named-parameter-pattern is not feasible.
+    //   named-parameter-pattern is not feaFsible.
     // - Parameters 'argDeserializers' and 'argsChecker' is not meant to be changed, so removing from constructor
     //   parameter list and adding a setter is not a viable option.
-    // RULECHECKER_comment(1, 1, check_max_parameters, "Parameters needed at instantiation time. See rationale.", true)
     template<typename MethodCfgT>
-    // clang-format off
-    /* RULECHECKER_comment(3, 1, check_incomplete_data_member_construction, "wi 57333 - All data member are initialized in the initializer list.", false); */
-    // RULECHECKER_comment(2, 15, check_max_parameters, "Constructor of class  MethodServerFireForgetSerialized exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
-    // clang-format on  
+    // RULECHECKER_comment(2, 16, check_incomplete_data_member_construction, "wi 57333 - All data member are initialized in the initializer list.", false);
+    // RULECHECKER_comment(1, 6, check_max_parameters, "Constructor of class  MethodServerFireForgetSerialized exceeds the maximum number of allowed parameters intentionally to accommodate specific AUTOSAR requirements.", true)
     MethodServerFireForgetSerialized(
         const config::DeploymentContext& context,
         const MethodCfgT& methodCfg,
@@ -79,24 +74,25 @@ public:
           pipcServer_(ProviderIdGenerator::Generate(context, methodCfg),
                       pipc::sd::Runtime::GetInstance(),
                       PipcServerConfig{methodCfg.requestMaxSerializationSize()
-                                           + binding::SerializedSample::GetHeaderSize(),
+                                           + binding::SerializedSample::GetTotalReserved(),
                                        methodCfg.maxSlots()})
     {
         /* pipcServer_ has just been instantiated, thus no executor can already be registered and the return value is
          * always kOk */
-        static_cast<void>(pipcServer_.registerExecutor({
-            pipc::utils::CreateWithLambda{},
-            [](MethodServerFireForgetSerialized&obj, const Placeholder& requestData) { obj.execute(requestData); }, *this}));
+        static_cast<void>(pipcServer_.registerExecutor(
+            {pipc::utils::CreateWithLambda{},
+             [](MethodServerFireForgetSerialized& obj, const Placeholder& requestData) { obj.execute(requestData); },
+             *this}));
         /* pipcServer_ has just been instantiated, thus no callback can already be registered and the return value is
          * always kOk */
-        static_cast<void>(pipcServer_.registerRequestReceivedCbk({
-                pipc::utils::CreateWithLambda{},
-                [](MethodServerFireForgetSerialized&obj) {
-                    auto processCmd{Command::create<decltype(&MethodServerFireForgetSerialized::processNextRequest), &MethodServerFireForgetSerialized::processNextRequest>(obj)};
-                    obj.methodQueue_.addMethodInvocation(processCmd);
-                },
-                *this
-            }));
+        static_cast<void>(pipcServer_.registerRequestReceivedCbk(
+            {pipc::utils::CreateWithLambda{},
+             [](MethodServerFireForgetSerialized& obj) {
+                 auto processCmd{Command::create<decltype(&MethodServerFireForgetSerialized::processNextRequest),
+                                                 &MethodServerFireForgetSerialized::processNextRequest>(obj)};
+                 obj.methodQueue_.addMethodInvocation(processCmd);
+             },
+             *this}));
     }
 
     void init() override
@@ -138,9 +134,7 @@ private:
         static_cast<void>(pipcServer_.processNextRequest());
     }
 
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Parameter points to variable sized data", true) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Parameter points to variable sized data", true)
     void execute(const Placeholder& requestData)
     {
         /*
@@ -150,9 +144,7 @@ private:
         which was also previously casted into the generic placeholder type. Therefore, the following reinterpret-cast is
         well defined.
         */
-        // clang-format off
-        /* RULECHECKER_comment(2, 2, check_reinterpret_cast, "A generic placeholder object is reinterpreted as a more specific SerialzedSample. See rationale.", true) */
-        // clang-format on
+        // RULECHECKER_comment(1, 2, check_reinterpret_cast, "A generic placeholder object is reinterpreted as a more specific SerialzedSample. See rationale.", true)
         const binding::SerializedSample& requestSample = *reinterpret_cast<const binding::SerializedSample*>(
             &requestData);
         uint32_t dataId{0U};
@@ -163,8 +155,8 @@ private:
                                                                      dataId,
                                                                      sourceId,
                                                                      message_counter,
-                                                                     requestSample.data(),
-                                                                     requestSample.size());
+                                                                     requestSample.payload(),
+                                                                     requestSample.payloadSize());
         if ((checkResult.checkStatus == ::com::e2e::InternalProfileCheckStatus::kOk)
             || (checkResult.checkStatus == ::com::e2e::InternalProfileCheckStatus::kCheckDisabled))
         {

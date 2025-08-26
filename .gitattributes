@@ -157,3 +157,5 @@ tools_linux/package_generate/delta_pkg_generate filter=lfs diff=lfs merge=lfs -t
 tools_linux/package_generate/horizon/mk_otapackage filter=lfs diff=lfs merge=lfs -text
 5ad28ebc6f6a761b8766585aa1d277ae671bf89d filter=lfs diff=lfs merge=lfs -text
 tools_linux/package_generate/horizon_mkfs/bin/mkuserimg_mke2fs filter=lfs diff=lfs merge=lfs -text
+autosar_adaptive/vrte_tool_qnx8/java_jre/lib/modules filter=lfs diff=lfs merge=lfs -text
+autosar_adaptive/vrte_qnx/prebuilds/aarch64/sdk/lib/libcom-someip.a filter=lfs diff=lfs merge=lfs -text

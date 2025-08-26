@@ -40,9 +40,8 @@ public:
     /**
      * @brief Subscribe to the publisher.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false);
     void subscribe(size_t maxSampleCount, utils::NoLock)
     {
         static_cast<void>(this->getAppLayer().maxSampleCount().set(maxSampleCount, maxSubscriberSlots_));
@@ -52,15 +51,12 @@ public:
     /**
      * @brief Subscribe to the publisher.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false);
     void subscribe(size_t maxSampleCount)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{mutex_};
-        // clang-format on
         subscribe(maxSampleCount, utils::NoLock{});
     }
 
@@ -91,9 +87,8 @@ public:
     /**
      * @brief Do a registration at the runtime.
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "Preserve this function signature for maintainability.", true);
     void doRegistration()
     {
         auto callbackReceiveLoan = transport::MsgDispatcher::CallbackType::create<decltype(&ReceiveLoan), &ReceiveLoan>(
@@ -102,19 +97,18 @@ public:
     }
 
     /** @brief Notify the subscriber that a provider is available. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false); */
-    // clang-format on
+
+    // RULECHECKER_comment(1, 1, check_inherited_member_function_hidden, "The function signature is different from the base class, so it's not hiding.", false);
     void onProviderOnline(network::Socket& socket, transport::Port port) override
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{mutex_};
-        // clang-format on
-        BaseClass::onProviderOnline(socket, port, utils::NoLock{});
 
         /* Error is already logged in openSampleStorage, so we do not handle the returned error again here */
-        static_cast<void>(this->getAppLayer().getDebitor().openSampleStorage());
+        if (this->getAppLayer().getDebitor().openSampleStorage())
+        {
+            BaseClass::onProviderOnline(socket, port, utils::NoLock{});
+        }
     }
 
     /**
@@ -128,35 +122,29 @@ public:
     /** @brief Function for receiving a value. */
     inline void receiveLoan(network::Socket& socket, transport::Datagram<LoanMsg> msg)
     {
-        // clang-format off
         // coverity[autosar_cpp14_m0_1_3_violation:FALSE] Do not need to use the variables defined by lock_guard.
         std::lock_guard<Mutex> lock{mutex_};
-        // clang-format on
-        // clang-format off
+
         // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
         PIPC_LOG_VERBOSE() << "LoanSubscriber " << getSessionLayer().getProviderId().toString()
-                           << ": Received loan message" ;
-        // clang-format on
+                           << ": Received loan message";
+
         loan::LoanId loanId = msg.payload();
         typename SamplePtr::deleter_type deleter{&SendRestitution, this, loanId};
         auto samplePtr = getAppLayer().getDebitor().getSamplePtr(deleter);
         if (EXPECT_UNLIKELY(!samplePtr))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
             PIPC_LOG_WARN() << "LoanSubscriber " << getSessionLayer().getProviderId().toString()
-                            << ": Got invalid loan msg." ;
-            // clang-format on
+                            << ": Got invalid loan msg.";
             return;
         }
         // Assert for the correct identity of the publisher
         if (EXPECT_UNLIKELY(this->endpoint_.getNetworkLayer().getSocket() != &socket))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
             PIPC_LOG_WARN() << "LoanSubscriber " << getSessionLayer().getProviderId().toString()
-                            << ": Got data message with invalid identity." ;
-            // clang-format on
+                            << ": Got data message with invalid identity.";
             return;
         }
         // Assert that we expect a message at all
@@ -164,23 +152,20 @@ public:
         {
             size_t publicState   = static_cast<size_t>(getAppLayer().getSubscriptionState());
             size_t internalState = static_cast<size_t>(getAppLayer().getState());
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
             PIPC_LOG_WARN() << "LoanSubscriber " << getSessionLayer().getProviderId().toString()
                             << ": Got loan msg while not subscribed (Public State " << publicState
-                            << ", Internal State " << internalState << ")" ;
-            // clang-format on
+                            << ", Internal State " << internalState << ")";
             return;
         }
 
         ReturnCode ret = getAppLayer().getMailbox().try_push(std::move(samplePtr));
         if (EXPECT_UNLIKELY(ret != ReturnCode::kOk))
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
             PIPC_LOG_ERROR() << "LoanSubscriber " << getSessionLayer().getProviderId().toString()
-                             << ": Mailbox is full, couldn't store message." ;
-            // clang-format on
+                             << ": Mailbox is full, couldn't store message.";
+
             // TODO: check if restitution is sent properly in this case
             return;
         }
@@ -208,11 +193,9 @@ public:
         auto resultSend = this->endpoint_.sendDatagram<LoanMsg>(msg);
         if (resultSend != ReturnCode::kOk)
         {
-            // clang-format off
             // coverity[autosar_cpp14_m0_1_9_violation:FALSE] There is the case doing nothing depending on Log Level, but this code is necessary.
             PIPC_LOG_ERROR() << "LoanSubscriber " << getSessionLayer().getProviderId().toString()
-                             << ": Could not send restitution message." ;
-            // clang-format on
+                             << ": Could not send restitution message.";
         }
     }
 

@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// @copyright (c) 2023 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
+// @copyright (c) 2021 Robert Bosch GmbH/ETAS GmbH & DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -46,10 +46,8 @@ namespace transport
  * @todo
  * Needs to be checked again for thread-safety, at best with some test.
  */
-// clang-format off
 // coverity[autosar_cpp14_m3_4_1_violation] This is a locally defined struct, should not be moved to a narrower scope for better readability and maintenance.
 class DispatchEntry
-// clang-format on
 {
 private:
     /** @brief Status for the entry regarding the setting or resetting of callbacks */

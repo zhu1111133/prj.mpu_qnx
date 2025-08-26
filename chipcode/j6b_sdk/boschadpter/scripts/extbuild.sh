@@ -43,6 +43,11 @@ function build_allmodules
 
 function build_modulewithvrte
 {
+    if [[ "$1" == "--help" ]];then
+        echo "refer to help in build_module"
+        return
+    fi
+
     configure_vrte_environment
 
     build_module $@
@@ -50,6 +55,11 @@ function build_modulewithvrte
 
 function build_allwithvrte
 {
+    if [[ "$1" == "--help" ]];then
+        echo "refer to help in build_all"
+        return
+    fi
+
     configure_vrte_environment
 
     build_all
@@ -59,6 +69,11 @@ function build_allwithvrte
 
 function build_installsymbols
 {
+    if [[ "$1" == "--help" ]];then
+        echo "Calls boschadpter/scripts/install_symbol_files.sh vrte"
+        return
+    fi
+
     echo "Start install symbol files."
 
     bash ${HR_TOP_DIR}/boschadpter/scripts/install_symbol_files.sh vrte
@@ -66,7 +81,7 @@ function build_installsymbols
 
 function configure_vrte_environment
 {
-    export VRTE_TOOL_ROOT="$ROOT_VRTE_PATH/../vrte_tool_r2408_qnx8"
+    export VRTE_TOOL_ROOT="$ROOT_VRTE_PATH/../vrte_tool_qnx8"
     export VRTE_ARCH_ROOT="$ROOT_VRTE_PATH/prebuilds/$RB_TARGET_ARCHITECTURE"
     export VRTE_SDK_ROOT="$VRTE_ARCH_ROOT/sdk"
     if [ -d "$VRTE_TOOL_ROOT/vrteb/bin" ]

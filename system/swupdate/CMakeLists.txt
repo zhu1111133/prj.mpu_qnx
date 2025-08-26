@@ -135,7 +135,7 @@ else(ENABLE_BUILD_IN_PROJ)
     set(VRTE_SDK_ROOT ${PROJ_ROOT}/../../autosar_adaptive/${VRTE_SDK_DIR_NAME}/prebuilds/${TARGET_ARCHITECTURE}/sdk/ CACHE STRING "vrte sdk root path")
     set(VRTE_TOOL_ROOT ${PROJ_ROOT}/../../autosar_adaptive/vrte_tool/ CACHE STRING "vrte tool path")
     set(ARXML_INTERFACE_ROOT_PATH ${PROJ_ROOT}/../../com/${COM_VRTE_DIR_NAME}/interfaces/)
-    set(ARXML_EXECUTABLE_ROOT_PATH ${PROJ_ROOT}/../../customers/ppj_fvg4/vrte_cfg/j6e_single_machine/executable/)
+    set(ARXML_EXECUTABLE_ROOT_PATH ${PROJ_ROOT}/../../customers/ppj_fvg4/vrte_cfg/j6b_single_machine/executable/)
     set(ARXML_DEPLOY_ROOT_PATH ${PROJ_ROOT}/../../customers/ppj_fvg4/vrte_cfg/instances/)
 
     set(J6E_SDK_PATH ${PROJ_ROOT}/../../chipcode/${J6E_SDK_NAME})

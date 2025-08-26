@@ -197,10 +197,17 @@ fastboot_flash_app() {
 	fastboot oem interface:blk
 
 	if [ x"${slot_a}" == x"true" ];then
-		fastboot flash -S 32M app_a "${img_dir}/app.img"
+		fastboot flash -S 32M asw_a "${img_dir}/asw.img"
 	fi
 	if [ x"${slot_b}" == x"true" ];then
-		fastboot flash -S 32M app_b "${img_dir}/app.img"
+		fastboot flash -S 32M asw_b "${img_dir}/asw.img"
+	fi
+
+	if [ x"${slot_a}" == x"true" ];then
+		fastboot flash -S 32M bsw_a "${img_dir}/bsw.img"
+	fi
+	if [ x"${slot_b}" == x"true" ];then
+		fastboot flash -S 32M bsw_b "${img_dir}/bsw.img"
 	fi
 }
 
@@ -286,7 +293,7 @@ case $flash_mode in
 		mode_disk="true"
 		mode_mtd="false"
 		mode_blk="true"
-		mode_app="false"
+		mode_app="true"
 		mode_recovery="true"
         ;;
 	*)

@@ -2,7 +2,7 @@
 /**
  * \\file     ${name?lower_case}.h
  *
- * \\copyright 2021-2023 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
+ * \\copyright 2021-2024 Robert Bosch GmbH and ETAS GmbH. All rights reserved.
  *
  * \\authors  This file was generated with VRTE typed interface API Generator.
  *
@@ -56,10 +56,8 @@ namespace ${namespace.symbol?lower_case} {
 class ${name} : public <@TYPE_araDiagGenericDataElement/> {
 public:
     <#if read?has_content>
-    // RULECHECKER_comment(1, 1, check_non_pod_struct, "defined by AUTOSAR, analyzed with PWI #35605", true);
     struct Output {
     <#if read.arguments?has_content>
-    // RULECHECKER_comment(1, 30, check_non_private_non_pod_field, "defined by AUTOSAR, analyzed with PWI #35605", true);
     <@ProcessStruct read.arguments/>
     </#if>
     };
@@ -82,8 +80,6 @@ public:
     ${name}& operator=( ${name}&& ) = delete;
 
     <#if read?has_content>
-    // RULECHECKER_comment(2, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
-    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
     virtual <@TYPE_araCoreFuture/><Output> Read( <@TYPE_araDiagMetaInfo/> metaInfo, <@TYPE_araDiagCancellationHandler/> cancellationHandler ) = 0;
     </#if>
 
@@ -104,7 +100,6 @@ private:
 </#macro>
 
 <#macro RoutineCtrlFutureVarDeclaration FnName ReturnType FutureType>
-    // RULECHECKER_comment(1, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
     static <@TYPE_araCoreResult/><${ReturnType}> onDataElement${FnName}OperationOutputFutureReady( <@FutureParameter FnName FutureType/> );
 </#macro>
 
@@ -112,8 +107,6 @@ private:
 
 <#macro ProcessVirtualPrivateFnDeclaration FnName ReturnType>
  <#if FnName == "Read">
-    // RULECHECKER_comment(2, 1, check_expensive_to_copy_in_parameter, "false positive, analyzed with PWI #25949", false);
-    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "defined by AUTOSAR, analyzed with PWI #35605", true);
     <@TYPE_araCoreFuture/><${ReturnType}> ${FnName}GenericDataElement( <@TYPE_araDiagMetaInfo/> metaInfo, <@TYPE_araDiagCancellationHandler/> cancellationHandler ) override;
  </#if>
 </#macro>

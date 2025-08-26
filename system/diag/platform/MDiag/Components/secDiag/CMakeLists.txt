@@ -50,11 +50,11 @@ target_include_directories(${SOFTWARE_COMPONENT_NAME}
 
 set(ARXML_FILES 
     # Component Specific
-    ${RB_CFG_PATH}/j6e_single_machine/executable/MDiag/Components/${SOFTWARE_COMPONENT_NAME}_Component.arxml
-    ${RB_CFG_PATH}/j6e_single_machine/executable/MDiag/Interfaces/Svi_Diag_Security.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/MDiag/Components/${SOFTWARE_COMPONENT_NAME}_Component.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/MDiag/Interfaces/Svi_Diag_Security.arxml
 
     # sec
-    ${RB_CFG_PATH}/j6e_single_machine/interfaces/SecManager_interface.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/interfaces/SecManager_interface.arxml
 )
 
 

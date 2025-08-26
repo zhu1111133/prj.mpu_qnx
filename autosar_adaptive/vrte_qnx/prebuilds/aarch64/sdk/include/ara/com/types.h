@@ -1,7 +1,7 @@
 //=====================================================================================
 // C O P Y R I G H T
 //-------------------------------------------------------------------------------------
-// © 2021-2024, Robert Bosch GmbH and ETAS GmbH and DENSO Corporation. All rights reserved.
+// Copyright © 2020-2024, Robert Bosch GmbH and ETAS GmbH and DENSO Corporation. All rights reserved.
 //
 // The reproduction, distribution and utilization of this file as
 // well as the communication of its contents to others without express
@@ -36,7 +36,8 @@ enum class NetworkBindingEnum : uint8_t
     RESERVED = 0,
     IMPLICIT,
     IPC,
-    SOME_IP
+    SOME_IP,
+    DDS
 };
 
 /**
@@ -79,15 +80,43 @@ public:
     /**
      * @brief User-side constructor with input string.
      *
+     * It is recommended to use InstanceSpecifiers instead of InstanceIdentifiers because it allows configuration
+     * without recompilation.
+     *
      * The format of the InstanceIdentifier must be the following:
      *      ara::com::InstanceIdentifier("<deployment type>:<instance id>:<service id>")
      *
      * - <deployment type> should be one of the following strings: "implicit", "ipc" or "someip". This parameter is
      * optional. If its not mentioned then "implicit" will be used by default.
-     * - <instance id> must be a valid uint16 number in case of "someip" and "ipc", a valid uint32 number in case of
-     * "implicit", or strings "any" or "all" can be used. This is a mandatory parameter.
+     * - <instance id> must be a valid uint16 number in case of "someip", a valid uint32 number in case of
+     * "implicit" or "ipc", or strings "any" or "all" can be used. This is a mandatory parameter.
      * - <service id> should be a valid uint16 number (it cannot be 0 because its reserved). This is optional
      * parameter. If its not provided, then any found service will be used.
+     *
+     * Examples of valid InstanceIdentifier:
+     *
+     * - ara::com::InstanceIdentifier("someip:1234:11"): Creates a InstanceIdentifier with instance id 1234 and service
+     * id 11 that will be used with SOMEIP binding.
+     * - ara::com::InstanceIdentifier("someip:any:11"): Creates a InstanceIdentifier with instance id 0xFFFFFFFF and
+     * service id 11 that will be used with SOMEIP binding.
+     * - ara::com::InstanceIdentifier("ipc:1234:99"): Creates a InstanceIdentifier with instance id 1234 and service id
+     * 99 that will be used with IPC binding.
+     *
+     * The <deployment type> and <instance id> strings are case insensitive. ara::com::InstanceIdentifier("someip:1234")
+     * is the same as ara::com::InstanceIdentifier("SOMEIP:1234"), and ara::com::InstanceIdentifier("someip:any:111") is
+     * the same as ara::com::InstanceIdentifier("SOMEIP:ANY:111")
+     *
+     * The difference between the implicit and ipc deployment is based on how the arxmls are configured. If the arxml
+     * files contain only the ServiceInterface configured, then ara::com::InstanceIdentifier("implicit:1234") should be
+     * used. If the arxml files have configured UserDefined elements (eg: UserDefinedProvidedInstance,
+     * UserDefinedRequiredInstance, UserDefinedDeployment ...), then ara::com::InstanceIdentifier("ipc:1234") should be
+     * used used.
+     *
+     * InstanceIdentifiers with words is no longer allowed(eg: ara::com::InstanceIdentifier("myIdentifier"))
+     *
+     * The optional <service id> is needed in case the same process has configured multiple Provided/Required Instances
+     * that have the same instance IDs and the same ServiceInterface, but with different service ID. This will help
+     * distinguish which Provided/Required Instance configuration shall be used.
      */
     InstanceIdentifier(ara::core::StringView serializedFormat)
         : instanceId_(INVALID_INSTANCE_ID), serviceId_(INVALID_SERVICE_ID), deploymentType_(DeploymentType::RESERVED)
@@ -108,17 +137,10 @@ public:
      *
      * @tparam N
      */
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Must be passed by reference to enable C array conversion", true) */
-    // clang-format on
+    // RULECHECKER_comment(2, 2, check_cheap_to_copy_in_parameter, "Must be passed by reference to enable C array conversion", true)
     template<size_t N>
-    InstanceIdentifier(const char (&serializedFormat)[N])
-        : instanceId_(INVALID_INSTANCE_ID), serviceId_(INVALID_SERVICE_ID), deploymentType_(DeploymentType::RESERVED)
+    InstanceIdentifier(const char (&serializedFormat)[N]) : InstanceIdentifier(ara::core::StringView(serializedFormat))
     {
-        if (!checkAndSetMembers(serializedFormat))
-        {
-            ComErrorDomain().ThrowAsException(MakeErrorCode(ComErrc::kInvalidInstanceIdentifierString));
-        }
     }
 
     /**
@@ -147,6 +169,10 @@ protected:
         {
             static_cast<void>(idString_.append("IPC:"));
         }
+        else if (deploymentType == DeploymentType::DDS)
+        {
+            static_cast<void>(idString_.append("DDS:"));
+        }
         else
         {
             serviceId_ = INVALID_SERVICE_ID;
@@ -160,24 +186,18 @@ protected:
 
 public:
     /** @brief Copy constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Members are default initialized.", false) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Members are default initialized.", false)
     InstanceIdentifier(const InstanceIdentifier&) = default;
 
     /** @brief Move constructor. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "Members are default initialized.", false) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "Members are default initialized.", false)
     InstanceIdentifier(InstanceIdentifier&&) = default;
 
     /** @brief Explicit destructor to comply to rule of five. */
     virtual ~InstanceIdentifier() = default;
 
     /** @brief Copy assignment operator. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 2, check_member_function_missing_const, "is called an explicitly-defaulted definition", false) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_member_function_missing_const, "is called an explicitly-defaulted definition", false)
     InstanceIdentifier& operator=(const InstanceIdentifier&) = default;
 
     /** @brief Move assignment operator. */
@@ -285,6 +305,9 @@ public:
         case NetworkBindingEnum::SOME_IP:
             setSomeIpBinding(id);
             break;
+        case NetworkBindingEnum::DDS:
+            // will be added later
+            break;
         case NetworkBindingEnum::RESERVED:
         default:
             // Should not happen.
@@ -293,18 +316,14 @@ public:
     }
 
     /** @brief Default const Copy Constructor.*/
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Cannot copy by value in copy constructor", false) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Cannot copy by value in copy constructor", false)
     FindServiceHandle(const FindServiceHandle&) = default;
     /** @brief Default Move Constructor. */
     FindServiceHandle(FindServiceHandle&&) = default;
     /** @brief Default Destructor. */
     ~FindServiceHandle() = default;
     /** @brief Default Copy Assignment Operator. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_cheap_to_copy_in_parameter, "Cannot copy by value in copy assignment operator", false) */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_cheap_to_copy_in_parameter, "Cannot copy by value in copy assignment operator", false)
     FindServiceHandle& operator=(const FindServiceHandle&) = default;
     /** @brief Default Move Assignment Operator. */
     FindServiceHandle& operator=(FindServiceHandle&&) = default;
@@ -349,6 +368,9 @@ public:
             break;
         case NetworkBindingEnum::SOME_IP:
             handleId = static_cast<uint16_t>(handle_.fields.someipHandleId);
+            break;
+        case NetworkBindingEnum::DDS:
+            // will be added later
             break;
         case NetworkBindingEnum::RESERVED:
         default:
@@ -415,16 +437,12 @@ public:
     }
 
 private:
-    // clang-format off
-    /* RULECHECKER_comment(3, 1, check_incomplete_data_member_construction, "After discussions, It was decided that a rule checker is sufficient for this rule when it applies to structs/unions.", true); */
-    /* RULECHECKER_comment(2, 1, check_union, "There is no misleading by developers in this union's usage.", true); */
-    // clang-format on
+    // RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "After discussions, It was decided that a rule checker is sufficient for this rule when it applies to structs/unions.", true);
+    // RULECHECKER_comment(1, 1, check_union, "There is no misleading by developers in this union's usage.", true);
     union Handle
     {
         // The ordering of this struct is important for the less than operator. someipFlag is the MSB.
-        // clang-format off
-        /* RULECHECKER_comment(2, 1, check_incomplete_data_member_construction, "After discussions, It was decided that a rule checker is sufficient for this rule when it applies to structs/unions.", true); */
-        // clang-format on
+        // RULECHECKER_comment(1, 1, check_incomplete_data_member_construction, "After discussions, It was decided that a rule checker is sufficient for this rule when it applies to structs/unions.", true);
         struct Fields
         {
             uint64_t implicitHandleId : 16;
@@ -438,9 +456,7 @@ private:
         uint64_t fullHandle_{0U};
     };
     /** @brief 64-bit variable combining all possible bindings with its IDs. */
-    // clang-format off
-    /* RULECHECKER_comment(2, 1, check_union_object, "There is no misleading by developers in this union's usage.", true); */
-    // clang-format on
+    // RULECHECKER_comment(1, 1, check_union_object, "There is no misleading by developers in this union's usage.", true);
     Handle handle_{};
 };
 
