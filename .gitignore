@@ -5,6 +5,7 @@
 *.a
 *.bin
 *.pyc
+.env
 chipcode/j6b_sdk/test/qualitytest/source/S09_VPS/intergrationtest/aarch64/le/vpm_gtest
 chipcode/j6b_sdk/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/canhal_sample/aarch64/le/canhal_get
 chipcode/j6b_sdk/test/samples/platform_samples/source/S83_Sample/S83E02_Communication/ipc_sample/aarch64/le/libipcf_hal_sample
