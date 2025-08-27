@@ -28,7 +28,7 @@ find_package(dia-diagnostic-manager CONFIG REQUIRED)
 include(vrteb_fs_cli)
 set(ARXML_FILES
     # Component Specific
-    ${RB_CFG_PATH}/j6e_single_machine/executable/diag_app/Components/DiagApp.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/Components/DiagApp.arxml
     #${RB_CFG_PATH}/j6e_single_machine/executable/DiagApp/Components/DEXT_DiagnosticDescription.arxml
     # someip interfaces
     #${ROOT_PROJECT_PATH}/com/vrte/interfaces/DiagApp_interface.arxml
