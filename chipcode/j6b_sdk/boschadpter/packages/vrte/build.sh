@@ -10,7 +10,6 @@ function install_package()
     mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/secm
     cp ${ROOT_PROJECT_PATH}/buildinfo.txt ${RB_INSTALL_PATH}/opt/
     mkdir -p ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/
-    mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/diag_app
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/ara-timesync ${RB_INSTALL_PATH}/opt/vrte/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/crypto_daemon ${RB_INSTALL_PATH}/opt/vrte/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/bin ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/.
