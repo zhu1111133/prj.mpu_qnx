@@ -36,6 +36,8 @@ source "boschadpter/packages/vrte/Kconfig"
 
 #source "boschadpter/packages/hbmdecrypt/Kconfig"
 
+source "boschadpter/packages/ota/Kconfig"
+
 endmenu
 
 menu "dbg"
