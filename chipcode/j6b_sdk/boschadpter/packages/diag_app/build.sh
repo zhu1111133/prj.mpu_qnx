@@ -64,8 +64,6 @@ function post_build() {
 
         # Copy binaries
         cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/diag_app/bin/"* "${MODULE_RUNTIME_DIR}/opt/app/diag_app/bin"
-        
-        #cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/diag_app/etc/"* "${MODULE_RUNTIME_DIR}/opt/app/diag_app/etc"
 
         mk_deb_package.py --name "${MODULE_NAME}" \
                 --pkg_type runtime \
@@ -81,8 +79,6 @@ function post_build() {
         # Copy binaries
         cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/diag_app/bin/"* "${MODULE_DEV_DIR}/opt/app/diag_app/bin"
         
-        #cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/diag_app/etc/"* "${MODULE_DEV_DIR}/opt/app/diag_app/etc"
-
         mk_deb_package.py --name "${MODULE_NAME}" \
                 --pkg_type dev \
                 --control "${OUT_DIR}/DEBIAN/control" \
