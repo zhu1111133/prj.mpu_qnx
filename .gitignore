@@ -73,3 +73,6 @@ chipcode/j6b_sdk/hbre/otaupdate/src/ota_process/aarch64/le/ota_process
 chipcode/j6b_sdk/hbre/otaupdate/src/ota_tool/aarch64/le/ota_tool
 chipcode/j6b_sdk/hbre/secure_storage/src/fsencrypt_key/aarch64/le/fsencrypt_key
 chipcode/j6b_sdk/hbre/secure_storage/src/service/aarch64/le/hb_st_server
+.env
+.build/
+tools/docs/build/

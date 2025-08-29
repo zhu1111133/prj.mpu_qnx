@@ -1,0 +1,17 @@
+name: 🔀 Pipeline (Push on main)
+
+on:
+  push:
+    branches:
+      - 'develop'
+    tags-ignore:
+      - '*'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    uses: ./.github/workflows/docs.yml
+    secrets: inherit
