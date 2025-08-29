@@ -39,8 +39,9 @@ stages:
         steps:
           - checkout: self
             clean: true
-            submodules: recursive
+            lfs: true
             path: $(code_repo_name)
+            displayName: "Checkout Repository with Git LFS"
 
           - ${{ if ne(parameters.VARIANT.build.setup_env, 'none') }}:
             - template: ${{ parameters.VARIANT.build.setup_env }}
