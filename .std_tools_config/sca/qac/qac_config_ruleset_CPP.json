@@ -1,0 +1,8 @@
+{
+    "RCF_FILE": "tools-bosch-proprietary/sca_tools/qac/qac_config/config/rcf/helix2024.2_CPP_2.7.1.rcf",
+    "ACF_FILE": "tools-bosch-proprietary/sca_tools/qac/qac_config/config/acf/helix2024.2_CPP_2.7.1.acf",
+    "USER_MESSAGES": "tools-bosch-proprietary/sca_tools/qac/qac_config/user_library/user_messages/helix2024.2_CPP_2.7.1_messages.xml",
+    "QAC_MODULES": "qacpp-6.6.0",
+    "SYNC_TYPE_JSON_PATH_PATTERN_WHITELIST": "\\.cpp$",
+    "C_FILES_ANALYZED_AS_C": "true"
+}

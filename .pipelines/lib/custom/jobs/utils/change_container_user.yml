@@ -1,0 +1,25 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+parameters:
+- name: USER
+  type: string
+  default: $(technical-user-name)
+
+steps:
+  - bash: |
+      set -eo pipefail
+      container_user=$(whoami)
+      echo "##vso[task.setvariable variable=container_user;]$container_user"
+      set -x
+    displayName: 'Get container information'
+
+  - script: |
+      set -eo pipefail
+      docker exec -u root "$AGENT_CONTAINERID" usermod -l ${{ parameters.USER }} $(container_user)
+    target: host
+    displayName: 'Change container user'

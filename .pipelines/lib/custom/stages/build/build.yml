@@ -1,0 +1,52 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+parameters:
+  - name: VARIANT
+    type: object
+
+stages:
+  - stage: build_${{ parameters.VARIANT.name }}
+    displayName: Build and run coverity analyze for software variant ${{ parameters.VARIANT.name }}
+    dependsOn: []
+    jobs:
+      - job: build_${{ parameters.VARIANT.name }}
+        displayName: Build and run coverity analyze for ${{ parameters.VARIANT.name }}
+        timeoutInMinutes: 240
+        pool:
+          name: $(default_pool)
+        workspace:
+          clean: all
+        container: default_image
+        condition: eq(${{ parameters.VARIANT.build.enabled }}, 'true')
+
+        steps:
+          - checkout: self
+            clean: true
+            lfs: true
+            path: $(code_repo_name)
+            displayName: "Checkout Repository with Git LFS"
+
+
+          - template: ../../jobs/build/build.yml
+            parameters:
+              VARIANT: ${{ parameters.VARIANT }}

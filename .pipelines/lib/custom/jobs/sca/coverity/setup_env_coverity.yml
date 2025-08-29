@@ -1,0 +1,102 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+parameters:
+- name: VARIANT
+  type: object
+- name: USE_ONPREM_AGENT
+  type: boolean
+  default: false
+
+steps:
+  - template: ../../build/setup_env_build.yml
+    parameters:
+      USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+
+  - template: ../../utils/change_container_user.yml
+  - bash: |
+      set -eo pipefail
+      echo "##vso[task.setvariable variable=COVERITY_USERNAME]$(technical-user-name)"
+      echo "##vso[task.setvariable variable=COVERITY_PASSWORD]$(technical-user-password)"
+    displayName: Set up Coverity Connect server credentials
+
+  - task: DownloadPipelineArtifact@2
+    inputs:
+      source: current
+      artifact: BUILD_${{ parameters.VARIANT.name }}
+      path: '$(Build.Repository.LocalPath)/build'
+      itemPattern: coverity.zip
+    displayName: Download coverity project
+
+  - task: ExtractFiles@1
+    inputs:
+      archiveFilePatterns: '$(Build.Repository.LocalPath)/build/coverity.zip'
+      destinationFolder: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}'
+      cleanDestinationFolder: false
+    displayName: Extract build artifacts of coverity project
+
+
+  # - task: DownloadPipelineArtifact@2
+  #   inputs:
+  #     source: current
+  #     artifact: BUILD_${{ parameters.VARIANT.name }}
+  #     path: '$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build'
+  #     itemPattern: boschadpter.zip
+  #   displayName: Download build artifacts of boschadpter
+
+  # - task: ExtractFiles@1
+  #   inputs:
+  #     archiveFilePatterns: '$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter.zip'
+  #     destinationFolder: '$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build'
+  #     cleanDestinationFolder: false
+  #   displayName: Extract build artifacts of boschadpter
+
+  # - task: Cache@2
+  #   inputs:
+  #     key: '"ccache" | "$(Agent.OS)" | "$(Build.SourceBranchName)" | "$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/.ccache/ccache.conf"'
+  #     restoreKeys: |
+  #       "ccache" | "$(Agent.OS)" | "$(Build.SourceBranchName)"
+  #       "ccache" | "$(Agent.OS)"
+  #       "ccache"
+  #     path: "$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/.ccache"
+  #     cacheHitVar: CACHE_RESTORED
+  #   displayName: 'Cache .ccache folder for branch $(Build.SourceBranchName)'
+
+  # - bash: |
+  #     set -exo pipefail
+  #     ls -la $(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/.ccache
+  #     $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
+  #   displayName: Build ${{ parameters.VARIANT.name }}
+  #   env:
+  #     TERM: xterm-256color
+  #     TERMINFO: /etc/terminfo
+  #   continueOnError: true
+
+  # - task: CopyFiles@2
+  #   displayName: Copy build artifacts
+  #   inputs:
+  #     SourceFolder: $(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64
+  #     Contents: |
+  #       log/**/*
+  #       build/boschadpter/packages/**/*.json
+  #       build/boschadpter/packages/**/*.log
+  #     TargetFolder: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
+  #     preserveTimestamp: true
+  #   continueOnError: true
+
+  # - bash: |
+  #     set -exo pipefail
+  #     # Combine all compile_commands.json files into one using the script
+  #     $(COMPILE_COMMANDS_COMBINE_SCRIPT) "$(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/boschadpter/packages" "$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
+  #   displayName: Combine all compile_commands.json files inside boschadpter into one
+  #   continueOnError: true
+
+
+  # - template: ../../../../sofa/jobs/utils/publish_artifacts.yml
+  #   parameters:
+  #     artifact_name: BUILD_${{ parameters.VARIANT.name }}
+  #     path: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
+  #     publish_on_fail: true

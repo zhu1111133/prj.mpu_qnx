@@ -1,0 +1,58 @@
+
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+parameters:
+- name: USE_ONPREM_AGENT
+  type: boolean
+  default: false
+
+steps:
+
+  - script: |
+      echo "Download license file"
+      curl -H "X-JFrog-Art-Api:$(technical-user-token-bdc-artifactory)" -O https://artifactory.boschdevcloud.com/artifactory/tcc-deb-local/tools/qnx-build-tools-arm/qnx_license_file/licenses
+      mkdir -p ~/.qnx/license && cp licenses ~/.qnx/license/
+      touch ~/.flexlmrc
+      echo "QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-xc-cloud.bosch.tech" > ~/.flexlmrc
+    displayName: 'Download QNX license'
+
+  - ${{ if eq(parameters.USE_ONPREM_AGENT, true) }}:
+    - script: |
+        rm -rf ~/.flexlmrc
+        touch ~/.flexlmrc
+        echo "QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-cap.de.bosch.com" > ~/.flexlmrc
+      displayName: 'Setup QNX license server for onpremise machine'
+
+  - bash: |
+      set -eo pipefail
+      echo "##vso[task.setvariable variable=COVERITY_USERNAME]$(technical-user-name)"
+      echo "##vso[task.setvariable variable=COVERITY_PASSWORD]$(technical-user-password)"
+    displayName: Set up Coverity Connect server credentials
+
+  - bash: |
+      set -exo pipefail
+      mkdir ~/.local/
+      rm -rf ~/.local/build-python3-env
+      ln -sf /build-python3-env ~/.local/
+    displayName: Setup python environment for QNX
+
+  - bash: |
+      set -exo pipefail
+      LOG_COMBINE_SCRIPT="$(Build.Repository.LocalPath)/.pipelines/lib/custom/jobs/build/combine_build_logs.sh"
+      COMPILE_COMMANDS_COMBINE_SCRIPT="$(Build.Repository.LocalPath)/.pipelines/lib/custom/jobs/build/combine_compile_commands.sh"
+      echo "##vso[task.setvariable variable=LOG_COMBINE_SCRIPT]$LOG_COMBINE_SCRIPT"
+      echo "##vso[task.setvariable variable=COMPILE_COMMANDS_COMBINE_SCRIPT]$COMPILE_COMMANDS_COMBINE_SCRIPT"
+    displayName: Setup combine script environment
+
+  - ${{ if eq(parameters.USE_ONPREM_AGENT, false) }}:
+    - script: |
+        sudo sed -i "s|3059@rb-lic-covlicd.de.bosch.com,3059@rb-lic-covlicd-cloud.bosch.tech|3059@rb-lic-covlicd-cloud.bosch.tech|g" "/opt/Synopsys/Coverity-2025.06/bin/license.config"
+        cat /opt/Synopsys/Coverity-2025.06/bin/license.config
+      displayName: 'Change coverity license to cloud'
+
+  
+

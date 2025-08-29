@@ -1,0 +1,62 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+#=================================================================================
+# Copyright (c) 2025 Robert Bosch GmbH and its subsidiaries.
+# This program and the accompanying materials are made available under
+# the terms of the Bosch Internal Open Source License v4
+# which accompanies this distribution, and is available at
+# http://bios.intranet.bosch.com/bioslv4.txt
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+parameters:
+- name: VARIANTS
+  type: object
+
+stages:
+
+- stage: generate_splunk_reports_ut_and_coverage
+  displayName: Generate Splunk compliance ut and coverage reports
+  dependsOn:
+  - ${{ each variant in parameters.VARIANTS }}:
+    - unittests_${{ variant.name }}
+  - generate_summary_coverage_reports
+  # condition: succeeded()
+  variables:
+    - template: ../../../../vars/global_variables.yml
+
+  jobs:
+    - job: generate_splunk_reports
+      pool:
+        name: $(default_pool)
+      workspace:
+        clean: all
+      container: default_image
+
+      steps:
+
+      - checkout: self
+        clean: true
+        path: $(code_repo_name)
+
+      - template: ../../jobs/utils/generate_splunk_reports.yml
+        parameters:
+          VARIANTS: ${{ parameters.VARIANTS }}
