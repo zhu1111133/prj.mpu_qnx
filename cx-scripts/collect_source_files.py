@@ -112,7 +112,7 @@ def main():
         help="Source directory containing C/C++ files"
     )
     parser.add_argument(
-        "-t", "--target-dir", 
+        "-t", "--target_dir", 
         default="oss", 
         help="Target directory name (default: oss)"
     )
