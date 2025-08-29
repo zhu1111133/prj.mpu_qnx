@@ -54,17 +54,9 @@ stages:
               TERM: xterm-256color
               TERMINFO: /etc/terminfo
 
-          - task: CopyFiles@2
-            displayName: "Copy files for oss scan"
-            inputs:
-              SourceFolder: $(Build.Repository.LocalPath)
-              Contents: |
-                */**/*.c
-                */**/*.cpp
-                */**/*.h
-                */**/*.hpp
-              flattenFolders: false
-              TargetFolder: "$(Build.ArtifactStagingDirectory)/oss_file_scan_${{ parameters.VARIANT.name }}"
+          - bash: |
+              python3 cx-scripts/collect_source_files.py --source $(Build.Repository.LocalPath) --target_dir $(Build.ArtifactStagingDirectory)/oss_file_scan_${{ parameters.VARIANT.name }}
+            displayName: Collect files from compile command json
 
           - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
             parameters:
