@@ -290,12 +290,6 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # ================================
     # persistency_manager
     # ================================
-    # Install variantServer generated files to the correct location
-    # install(FILES ${CMAKE_CURRENT_BINARY_DIR}/flatc/
-    #    DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/persistency_manager/etc/ecu-cfg/"
-    #    FILES_MATCHING
-    #    PATTERN "str_proc_exe_persistencymanager__prp_class1_SWCL_flatcfg.bin")
-
     install(FILES
        ${FLATCFG_DIR}/str_proc_exe_persistency_manager__prp_class1_SWCL_flatcfg.bin
        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/persistency_manager/etc/ecu-cfg"

@@ -10,9 +10,9 @@ TARGET_COMP_DIR="../../system/persistency_manager"
 function setup_env() {
 	echo "$HR_TOP_DIR/out/tmp_environment_variables.sh"
 
-	if [ -e $HR_TOP_DIR/out/tmp_environment_variables.sh ]; then
+	if [ -e "$HR_TOP_DIR/out/tmp_environment_variables.sh" ]; then
 		echo "source tmp environment variables ..."
-		source $HR_TOP_DIR/out/tmp_environment_variables.sh
+		source "$HR_TOP_DIR/out/tmp_environment_variables.sh"
 	fi
 
 	set_out_path
@@ -20,56 +20,69 @@ function setup_env() {
 
 function clean() {
 	echo "Clean the build directory..."
-    rm -rf ${OUT_DIR}
-    if [ -d ./_log ]; then
-        rm -rf ./_log
+    rm -rf "${OUT_DIR}"
+    if [ -d "./_log" ]; then
+        rm -rf "./_log"
     fi
 }
 
-function build_all() {
-	# options
-	echo "Start building all ..."
-    TARGET_ARCHITECTURE=$RB_TARGET_ARCHITECTURE
+function install_package()
+{
+   mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/diag_app
+   cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/* ${RB_INSTALL_PATH}/opt/
+}
 
-	export BUILD_OPTIONS="-experimental"
-	
-	set -e -o pipefail
-	
-	vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a linux_ubuntu_$RB_TARGET_ARCHITECTURE
+function build_all() {
+    # options
+    echo "Start building all ..."
+    #TARGET_ARCHITECTURE=$RB_TARGET_ARCHITECTURE
+
+    export BUILD_OPTIONS="-experimental"
+    
+    set -e -o pipefail
+    
+    vrteb.sh install -o "$OUT_DIR"  -s "$(pwd)" $BUILD_OPTIONS -a "$VRTEB_ARCH" 
+
+    if [ $? -eq 0 ]; then
+       install_package
+    fi
 }
 
 function post_build() {
 
 	echo "Install binary and configuration files ..."
 	SRC_DIR=`pwd`
-	cp -r $SRC_DIR/DEBIAN $OUT_DIR
+	cp -r "$SRC_DIR/DEBIAN" "$OUT_DIR"
 
 	export MODULE_NAME=persistency-manager
-    MODULE_RUNTIME_DIR=${OUT_DIR}/${MODULE_NAME}_runtime
-    MODULE_DEV_DIR=${OUT_DIR}/${MODULE_NAME}_dev
+    MODULE_RUNTIME_DIR="${OUT_DIR}/${MODULE_NAME}_runtime"
+    MODULE_DEV_DIR="${OUT_DIR}/${MODULE_NAME}_dev"
 
 	if [ "${HB_PKG_VRTE_RUNTIME_DEB}" == "y" ]; then
-        mkdir -p ${MODULE_RUNTIME_DIR}/opt/app/persistency_manager/bin
-        mkdir -p ${MODULE_RUNTIME_DIR}/opt/app/persistency_manager/etc
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/persistency_manager/bin"
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/persistency_manager/etc"
 
-    cp -rf ${OUT_DIR}/_bin_linux_ubuntu_$TARGET_ARCHITECTURE/opt/app/persistency_manager/bin/* ${MODULE_RUNTIME_DIR}/opt/app/persistency_manager/bin
-        mk_deb_package.py --name ${MODULE_NAME} \
+        # Copy binaries
+        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/persistency_manager/bin/"* "${MODULE_RUNTIME_DIR}/opt/app/persistency_manager/bin"
+        mk_deb_package.py --name "${MODULE_NAME}" \
                 --pkg_type runtime \
-                --control ${OUT_DIR}/DEBIAN/control \
-                --ori_dir ${MODULE_RUNTIME_DIR} \
-                --out_dir ${PRODUCT_DEB_DIR}
+                --control "${OUT_DIR}/DEBIAN/control" \
+                --ori_dir "${MODULE_RUNTIME_DIR}" \
+                --out_dir "${PRODUCT_DEB_DIR}"
     fi
 
     if [ "${HB_PKG_VRTE_DEV_DEB}" == "y" ]; then
-        mkdir -p ${MODULE_DEV_DIR}/opt/app/persistency_manager/bin
-        mkdir -p ${MODULE_DEV_DIR}/opt/app/persistency_manager/etc
+        mkdir -p "${MODULE_DEV_DIR}/opt/app/persistency_manager/bin"
+        mkdir -p "${MODULE_DEV_DIR}/opt/app/persistency_manager/etc"
 
-        cp -rf ${OUT_DIR}/_bin_linux_ubuntu_$TARGET_ARCHITECTURE/opt/app/persistency_manager/bin/* ${MODULE_DEV_DIR}/opt/app/persistency_manager/bin
-        mk_deb_package.py --name ${MODULE_NAME} \
+        # Copy binaries
+        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/persistency_manager/bin/"* "${MODULE_DEV_DIR}/opt/app/persistency_manager/bin"
+        
+        mk_deb_package.py --name "${MODULE_NAME}" \
                 --pkg_type dev \
-                --control ${OUT_DIR}/DEBIAN/control \
-                --ori_dir ${MODULE_DEV_DIR} \
-                --out_dir ${PRODUCT_DEB_DIR}
+                --control "${OUT_DIR}/DEBIAN/control" \
+                --ori_dir "${MODULE_DEV_DIR}" \
+                --out_dir "${PRODUCT_DEB_DIR}"
     fi
 }
 
