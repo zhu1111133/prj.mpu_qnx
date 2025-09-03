@@ -36,10 +36,12 @@ file(GLOB_RECURSE PLATFORM "${EXECUTION_TARGET_PREFIX}/ExecutionManifest/*.arxml
 
 file(GLOB_RECURSE M_BASE  "${EXECUTION_TARGET_PREFIX}/machine_manifest/*.arxml")
 
+file(GLOB_RECURSE DIAG_APP "${EXECUTION_TARGET_PREFIX}/executable/diag_app/Components/*.arxml")
+
 #remove all arxml files from stm-aap-state-manager-project
 # This is VERY project specific!
 #set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON} ${INTERFACES_ALL} ${SAMPLEAPP} ${IT_UsrDocMethod} ${MDIAG} ${ESM} ${ESMTEST} ${EVM} ${EVMTest} ${EINC_SERVER} ${LCM} ${APP_MONITOR} ${Timesync} ${Thermal} ${LogServer} ${VARIANT} ${OTA_CLIENT} ${VEHICLE_DRIVER} ${VEHICLE_STATE_MANAGER} ${DSSAD} ${SECM} ${SOMEIP_ETS} ${PKG_MANAGER} ${VPKG_MANAGER} ${FLASH_ADAPTER} ${FDBUS} ${PESME} ${HWMONITOR} ${PESME_IF} ${DV_DIAG})
-set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON})
+set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON} ${DIAG_APP})
 
 #list(REMOVE_ITEM APPS_ARXML "${ROOT_PROJECT_PATH}/com/vrte/interfaces/PHMContributions_W3_Master.arxml")
 #list(REMOVE_ITEM APPS_ARXML "${ROOT_PROJECT_PATH}/com/vrte/interfaces/PhmRecoveryNotificationMapping_W3_Master.arxml")
@@ -69,10 +71,14 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     set(arxml ${APPS_ARXML} ${PRP_ARXML})
 
     message("The total arxml:::: ${arxml}")
+    file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m)
+    file(COPY ${arxml} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m)
+
+    message( "Execution Model2Model transformation" )
 
     message( "******************VRTE_FS file path ${VRTE_FS_PROCESSOR_CLI_EXE} ")
 
-    execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${VRTE_SDK_ROOT}/share/arxml_integration -fp "**.arxml" modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/dia/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/dia)
+    execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m -fp "**.arxml" modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/dia/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/dia)
     execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${VRTE_SDK_ROOT}/share/arxml_integration -fp "**.arxml" modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/phm/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/phm)
 
     file(GLOB_RECURSE M2M_ARXML
@@ -291,6 +297,28 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
         DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/nm-network-manager/etc/ecu-cfg"
         OPTIONAL
     )
+    
+    # ================================
+    # diag_app
+    # ================================
+    install(FILES
+        ${FLATCFG_DIR}/libaradiag_proc_exe_diag_app__prp_class1_SWCL_flatcfg.bin
+        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/diag_app/etc/ecu-cfg"
+        OPTIONAL
+    )
+
+    install(FILES
+        ${FLATCFG_DIR}/comclient_proc_exe_diag_app__prp_class1_SWCL_flatcfg.bin
+        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/diag_app/etc/ecu-cfg"
+        OPTIONAL
+    )
+
+    install(FILES
+        ${FLATCFG_DIR}/log_proc_exe_diag_app__prp_class1_SWCL_flatcfg.bin
+        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/diag_app/etc/ecu-cfg"
+        OPTIONAL
+    )
+	
 else()
     message(SEND_ERROR "Missing VRTE SDK: ${VRTE_SDK_ROOT}/share/arxml_integration not available")
 endif()
