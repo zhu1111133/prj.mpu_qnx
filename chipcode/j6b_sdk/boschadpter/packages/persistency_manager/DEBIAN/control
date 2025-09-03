@@ -1,0 +1,6 @@
+Package: PKG_NAME
+Version: PKG_VERSION
+Depends: PKG_DEPEND
+Architecture: PKG_ARCH
+Maintainer: devarajan.vimalraj@in.bosch.com
+Description: Contains persistency storage manager. It manages the persistency storage and provides APIs to access the persistency storage.
