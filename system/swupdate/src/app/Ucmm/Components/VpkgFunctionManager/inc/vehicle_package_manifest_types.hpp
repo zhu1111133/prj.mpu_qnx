@@ -138,8 +138,7 @@ public:
 
     /// \brief Getter for m_software_package field.
     /* PRQA S 4024 EOF #RB_DEVIATION_PJ-W3_qacpp_4024 */
-    void get_software_package() && = delete;
-    Vector<SoftwarePackage>& get_software_package() &
+    Vector<SoftwarePackage>& get_software_package()
     {
         return m_software_package;
     }
@@ -176,14 +175,13 @@ public:
 
     /// \brief Getter for m_process field.
     /* PRQA S 4024 EOF #RB_DEVIATION_PJ-W3_qacpp_4024 */
-    void get_process() && = delete;
-    String& get_process() &
+    String& get_process()
     {
         return m_process;
     }
 
     /// \brief Getter for process field.
-    const String& get_process() const&
+    String get_process() const
     {
         return m_process;
     }
@@ -196,14 +194,13 @@ public:
 
     /// \brief Getter for m_transfer field.
     /* PRQA S 4024 EOF #RB_DEVIATION_PJ-W3_qacpp_4024 */
-    void get_transfer() && = delete;
-    Vector<SoftwarePackageStoring>& get_transfer() &
+    Vector<SoftwarePackageStoring>& get_transfer()
     {
         return m_transfer;
     }
 
     /// \brief Getter for transfer field.
-    const Vector<SoftwarePackageStoring>& get_transfer() const&
+    Vector<SoftwarePackageStoring> get_transfer() const
     {
         return m_transfer;
     }
@@ -243,14 +240,13 @@ public:
 
     /// \brief Getter for m_software_package_step field.
     /* PRQA S 4024 EOF #RB_DEVIATION_PJ-W3_qacpp_4024 */
-    void get_software_package_step() && = delete;
-    Vector<SoftwarePackageStep>& get_software_package_step() &
+    Vector<SoftwarePackageStep>& get_software_package_step()
     {
         return m_software_package_step;
     }
 
     /// \brief Getter for m_software_package_step field.
-    const Vector<SoftwarePackageStep>& get_software_package_step() const&
+    Vector<SoftwarePackageStep> get_software_package_step() const
     {
         return m_software_package_step;
     }
@@ -286,8 +282,7 @@ public:
 
     /// \brief Getter for m_ucm_processing field.
     /* PRQA S 4024 EOF #RB_DEVIATION_PJ-W3_qacpp_4024 */
-    void get_ucm_processing() && = delete;
-    Vector<UcmStep>& get_ucm_processing() &
+    Vector<UcmStep>& get_ucm_processing()
     {
         return m_ucm_processing;
     }

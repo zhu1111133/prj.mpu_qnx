@@ -1,0 +1,83 @@
+/*
+**********************************************************************************************************************
+*
+* COPYRIGHT RESERVED, Robert Bosch GmbH, 2020. All rights reserved. 
+* The reproduction, distribution and utilization of this document as well as the communication of its contents to 
+* others without explicit authorization is prohibited. Offenders will be held liable for the payment of damages. 
+* All rights reserved in the event of the grant of a patent, utility model or design. 
+* 
+**********************************************************************************************************************
+*/
+/**
+ * \\file  triggerin_custom_reset_request_e2econfig.h
+ *
+ * \\authors  This file was generated with VRTE Flexible Safety - Manifest to Adaptive Runtime API Generator 
+ * 
+ * \\brief  Function block model for TriggerIn_Custom_Reset_Request
+ *
+ */
+#ifndef ARA_SM_TRIGGERIN_CUSTOM_RESET_REQUEST_E2ECONFIG_HPP_INCLUDED
+#define ARA_SM_TRIGGERIN_CUSTOM_RESET_REQUEST_E2ECONFIG_HPP_INCLUDED
+
+#include "e2e/E2EFactory.hpp"
+#include "e2e/E2EProfiles.hpp"
+#include "ara/com/types.h"
+#include "ara/core/string.h"
+
+namespace ara {
+namespace sm {
+
+class TriggerIn_Custom_Reset_RequestE2EConfig
+{
+public:
+
+    static ::com::e2e::IE2EChecker* getChecker(uint16_t instanceId, const ara::core::String& eventName)
+    {
+        static_cast<void>(instanceId);
+        static_cast<void>(eventName);
+        
+        // If this point is reached, either there was no configuration or something went wrong
+        return ::com::e2e::getE2EChecker(::com::e2e::ProfileConfig_Disabled());
+    }
+    
+    static ::com::e2e::IE2EProtector* getProtector(uint16_t instanceId, const ara::core::String& eventName)
+    {
+        static_cast<void>(instanceId);
+        static_cast<void>(eventName);
+        
+        // If this point is reached, either there was no configuration or something went wrong
+        return ::com::e2e::getE2EProtector(::com::e2e::ProfileConfig_Disabled());
+    }
+
+    static ::com::e2e::IE2EChecker* getMethodChecker(uint16_t instanceId, const ara::core::String& methodName, const ara::core::String& processName)
+    {
+        static_cast<void>(instanceId);
+        static_cast<void>(methodName);
+        static_cast<void>(processName);
+        
+        // If this point is reached, either there was no configuration or something went wrong
+        return ::com::e2e::getE2EChecker(::com::e2e::ProfileConfig_Disabled());
+    }
+
+    static ::com::e2e::IE2EProtector* getMethodProtector(uint16_t instanceId, const ara::core::String& methodName, const ara::core::String& processName)
+    {
+        static_cast<void>(instanceId);
+        static_cast<void>(methodName);
+        static_cast<void>(processName);
+        
+        // If this point is reached, either there was no configuration or something went wrong
+        return ::com::e2e::getE2EProtector(::com::e2e::ProfileConfig_Disabled());
+    }
+
+    static bool hasE2EMethods(uint16_t instanceId, const ara::core::String& processName)
+    {
+        static_cast<void>(instanceId);
+        static_cast<void>(processName);
+        return false;
+    }
+};
+
+} // namespace sm
+} // namespace ara
+
+#endif

@@ -23,6 +23,7 @@
 #include "message_ucm.hpp"
 #include "message_fun.hpp"
 #include "otapersistence.hpp"
+#include "ucmpath.hpp"
 #include "fileUtility.hpp"
 #include "message_stm.hpp"
 #include <fstream>
@@ -36,7 +37,7 @@ namespace ucm
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseActivating::CampaignPhaseActivating(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-    : CampaignPhaseBase{paraRef, PhaseId::kActivating, event, pkgMgr}
+    : CampaignPhaseBase(paraRef, PhaseId::kActivating, event, pkgMgr)
 {
     // so ucmm can get the percent immediately after reboot
     m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, 100);
@@ -62,7 +63,7 @@ CampaignPhaseActivating::CampaignPhaseActivating(ComponentParameterRef& paraRef,
 }
 PhaseId CampaignPhaseActivating::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     auto funcMap = m_stsMap[m_stsId];
     Log_Debug(m_paraRef.log) << "CampaignPhaseActivating::proc : " << msgId << " " << m_stsId;
     if (funcMap.count(msgId) != 0UL) {
@@ -91,7 +92,7 @@ PhaseId CampaignPhaseActivating::changeSts(const CampaignPhaseActivating::StsId 
 }
 PhaseId CampaignPhaseActivating::ucmGetUpgradeResult(const Message& msg) const
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
     OtaPersistence::UCM_State state = OtaPersistence::getUcmState(m_paraRef.persistence, OtaPersistence::UCM_State::kActivating);
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
     m_event.sendEvent(msg.getSeqId(), EventId::EventUcmProvider, std::make_unique<UcmGetUpgradeResultRes>(state));
@@ -116,7 +117,7 @@ PhaseId CampaignPhaseActivating::ucmActivate(const Message& msg)
     if (!m_pkgMgr->parseAppManifest()) {
         resCode = swupdate::com::ErrorCode::InvalidPackageManifest;
         std::unique_ptr<FuncUpdateResultInd> updateResult = std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kActivateFailed, m_paraRef.dataMgr->getProgress(), "parse manifest failed", resCode);
-        m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::move(updateResult));
+        m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager_UCM, std::move(updateResult));
         stsId = StsId::kCancelling;
     }
     else {
@@ -130,23 +131,25 @@ PhaseId CampaignPhaseActivating::ucmActivate(const Message& msg)
             // notify ucm activating start
             Log_Debug(m_paraRef.log) << "activate soc";
             m_event.sendEvent(msg.getSeqId(), EventId::EventDriveUpdaterProvider, std::make_unique<FuncStartActivatingReq>(socArtifact));
-            constexpr ArtifactProcessResult ecu{ProcessResult::kProcessing, swupdate::com::ErrorCode::Ok};
+            ArtifactProcessResult ecu{ProcessResult::kProcessing, swupdate::com::ErrorCode::Ok};
             m_processEcus[socArtifact.artifactType] = ecu;
         }
         else {
             Log_Debug(m_paraRef.log) << "can't find soc firmware, ignore activate.";
         }
 
+        #if 0
         if (hasParameter) {
             // notify parameter activating start
             Log_Debug(m_paraRef.log) << "activate parameter";
             m_event.sendEvent(msg.getSeqId(), EventId::EventParameterUpdaterProvider, std::make_unique<FuncStartActivatingReq>(parameterArtifact));
-            constexpr ArtifactProcessResult ecu{ProcessResult::kProcessing, swupdate::com::ErrorCode::Ok};
+            ArtifactProcessResult ecu{ProcessResult::kProcessing, swupdate::com::ErrorCode::Ok};
             m_processEcus[parameterArtifact.artifactType] = ecu;
         }
         else {
             Log_Debug(m_paraRef.log) << "can't find parameter firmware, ignore activate.";
         }
+        #endif
     }
 
     return changeSts(stsId);
@@ -162,11 +165,11 @@ PhaseId CampaignPhaseActivating::ucmFinish(const Message& msg)
 
     Artifact socArtifact{};
     Artifact parameterArtifact{};
-    const Bool hasSoc = getSocArtifact(socArtifact);
-    const Bool hasParameter = getParameterArtifact(parameterArtifact);
+    Bool hasSoc = getSocArtifact(socArtifact);
+    Bool hasParameter = getParameterArtifact(parameterArtifact);
     if (hasSoc) {
         m_event.sendEvent(msg.getSeqId(), EventId::EventDriveUpdaterProvider, std::make_unique<FuncStartFinishingReq>(socArtifact));
-        constexpr ArtifactProcessResult ecu{ProcessResult::kProcessing, swupdate::com::ErrorCode::Ok};
+        ArtifactProcessResult ecu{ProcessResult::kProcessing, swupdate::com::ErrorCode::Ok};
         m_processEcus[socArtifact.artifactType] = ecu;
     }
     else {
@@ -174,14 +177,14 @@ PhaseId CampaignPhaseActivating::ucmFinish(const Message& msg)
     }
     if (hasParameter) {
         m_event.sendEvent(msg.getSeqId(), EventId::EventParameterUpdaterProvider, std::make_unique<FuncStartFinishingReq>(parameterArtifact));
-        constexpr ArtifactProcessResult ecu{ProcessResult::kProcessing, swupdate::com::ErrorCode::Ok};
+        ArtifactProcessResult ecu{ProcessResult::kProcessing, swupdate::com::ErrorCode::Ok};
         m_processEcus[parameterArtifact.artifactType] = ecu;
     }
     else {
         Log_Debug(m_paraRef.log) << "can't find parameter firmware, ignore finish.";
     }
 
-    constexpr StsId stsId{StsId::kFinishing};
+    StsId stsId{StsId::kFinishing};
     return changeSts(stsId);
 }
 
@@ -193,14 +196,14 @@ PhaseId CampaignPhaseActivating::rollback(Message& msg)
         stsId = StsId::kReverting;
         // make a copy and forward the message to reverting phase
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const UcmRollbackReq* const rmsg = dynamic_cast<UcmRollbackReq*>(&msg);
+        UcmRollbackReq* rmsg = dynamic_cast<UcmRollbackReq*>(&msg);
         if (nullptr == rmsg) {
             Log_Error(m_paraRef.log) << "not UcmRollbackReq message";
             return getPhaseId();
         }
         Log_Info(m_paraRef.log) << "forward rollback msg to CampaignPhaseReverting";
         std::unique_ptr<UcmRollbackReq> msgPtr = std::make_unique<UcmRollbackReq>(*rmsg);
-        m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::move(msgPtr));
+        m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager_UCM, std::move(msgPtr));
     }
     return changeSts(stsId);
 }
@@ -210,7 +213,7 @@ PhaseId CampaignPhaseActivating::fmStartActivatingRes(Message& msg)
     STUB;
     StsId stsId{StsId::kFinishing};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncStartActivatingRes* const rmsg = dynamic_cast<FuncStartActivatingRes*>(&msg);
+    FuncStartActivatingRes* rmsg = dynamic_cast<FuncStartActivatingRes*>(&msg);
     // if happen, ignore and stay in current phase
     if (nullptr == rmsg) {
         Log_Error(m_paraRef.log) << "not FuncStartActivatingRes message";
@@ -222,7 +225,7 @@ PhaseId CampaignPhaseActivating::fmStartActivatingRes(Message& msg)
     Log_Info(m_paraRef.log) << rmsg->getArtifactType() << " activated, result " << std::boolalpha << rmsg->getResult();
     if (areAllEcusProcessFinish()) {
         swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
-        const bool hasError = hasEcuProcessError(resCode);
+        bool hasError = hasEcuProcessError(resCode);
         m_event.sendEvent(msg.getSeqId(), EventId::EventUcmProvider, std::make_unique<UcmActivateRes>(!hasError));
         if (!hasError) {
             Log_Info(m_paraRef.log) << "all ecus activated succeed";
@@ -230,7 +233,7 @@ PhaseId CampaignPhaseActivating::fmStartActivatingRes(Message& msg)
         }
         else {
             Log_Error(m_paraRef.log) << "ecus activated failed";
-            m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kActivateFailed, static_cast<UInt8>(swupdate::com::InstallPercent::kAllDone), "activate failed", resCode));
+            m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager_UCM, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kActivateFailed, static_cast<UInt8>(swupdate::com::InstallPercent::kAllDone), "activate failed", resCode));
             m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kActivateFailed);
             if (m_pkgMgr->getEnableRollback()) {
                 stsId = StsId::kReverting;
@@ -250,7 +253,7 @@ PhaseId CampaignPhaseActivating::fmStartFinishingRes(Message& msg)
     STUB;
     StsId stsId{StsId::kDone};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncStartFinishingRes* const rmsg = dynamic_cast<FuncStartFinishingRes*>(&msg);
+    FuncStartFinishingRes* rmsg = dynamic_cast<FuncStartFinishingRes*>(&msg);
     // if happen, ignore and stay in current phase
     if (nullptr == rmsg) {
         Log_Error(m_paraRef.log) << "not FuncStartFinishingRes message";
@@ -266,7 +269,7 @@ PhaseId CampaignPhaseActivating::fmStartFinishingRes(Message& msg)
     logEcusProcess();
     if (areAllEcusProcessFinish()) {
         swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
-        const bool hasError = hasEcuProcessError(resCode);
+        bool hasError = hasEcuProcessError(resCode);
         m_event.sendEvent(msg.getSeqId(), EventId::EventUcmProvider, std::make_unique<UcmFinishRes>(!hasError));
         if (!hasError) {
             Log_Info(m_paraRef.log) << "all ecus finished succeed";
@@ -275,7 +278,7 @@ PhaseId CampaignPhaseActivating::fmStartFinishingRes(Message& msg)
         else {
             Log_Error(m_paraRef.log) << "ecus finished failed";
             // return swupdate::com::ErrorCode::CloneFailed when fmStartFinishingRes failed, not support rollback for clone failed case
-            m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kCloneFailed, static_cast<UInt8>(swupdate::com::InstallPercent::kAllDone), "clone failed", swupdate::com::ErrorCode::CloneFailed /*rmsg->getErrCode()*/));
+            m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager_UCM, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kCloneFailed, static_cast<UInt8>(swupdate::com::InstallPercent::kAllDone), "clone failed", swupdate::com::ErrorCode::CloneFailed /*rmsg->getErrCode()*/));
             m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kCloneFailed);
             // do nothing if we clone failed, still go to idle phase
             stsId = StsId::kCancelling;

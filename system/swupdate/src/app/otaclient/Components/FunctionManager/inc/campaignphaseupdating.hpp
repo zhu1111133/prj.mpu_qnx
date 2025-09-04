@@ -71,22 +71,22 @@ private:
     PhaseId cancelAsRevert(const Message& msg);
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "PhaseUpdating"; }
+    inline const Char* logComponentName() const { return "OTA_C PhaseUpdating"; }
 
 private:
-    PhaseIdMap<StsId> m_phaseIdMap{
+    PhaseIdMap<StsId> m_phaseIdMap = {
         {StsId::kIdle, PhaseId::kIdle},
         {StsId::kReverting, PhaseId::kReverting},
         {StsId::kCancelling, PhaseId::kCancelling},
         {StsId::kDone, PhaseId::kIdle},
     };
 
-    PhaseMap m_idleMap{
+    PhaseMap m_idleMap = {
         {MsgId::kError, std::bind(&CampaignPhaseUpdating::Error, this, std::placeholders::_1)},
         {MsgId::kFuncStartUpdating, std::bind(&CampaignPhaseUpdating::startUpdating, this, std::placeholders::_1)},
     };
 
-    PhaseMap m_updatingMap{
+    PhaseMap m_updatingMap = {
         {MsgId::kError, std::bind(&CampaignPhaseUpdating::Error, this, std::placeholders::_1)},
         {MsgId::kUcmmCancellingUpdate, std::bind(&CampaignPhaseUpdating::updateFailed, this, std::placeholders::_1)},
         {MsgId::kUcmmUpdateFinish, std::bind(&CampaignPhaseUpdating::updateFinish, this, std::placeholders::_1)},
@@ -94,7 +94,7 @@ private:
         {MsgId::kFuncGetCampaignHistory, std::bind(&CampaignPhaseUpdating::getCampaignHistoryRes, this, std::placeholders::_1)},
     };
 
-    Map<StsId, PhaseMap> m_stsMap{
+    Map<StsId, PhaseMap> m_stsMap = {
         {StsId::kIdle, m_idleMap},
         {StsId::kUpdating, m_updatingMap},
     };

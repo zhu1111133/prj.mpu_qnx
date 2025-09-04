@@ -1,0 +1,78 @@
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/crc8.c'.
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/crc8.c'.
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/boot/crc8.c'.
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/crc32.c'.
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/crc32.c'.
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/boot/crc32.c'.
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/lib/image-fit.c'.
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/image-fit.c'.
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/image-fit.c'.
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/lib/image-fit-sig.c'.
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/image-fit-sig.c'.
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/image-fit-sig.c'.
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/lib/image-cipher.c'.
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/image-cipher.c'.
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/image-cipher.c'.
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/lib/fdt_region.c'.
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/fdt_region.c'.
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/fdt_region.c'.
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/lib/bootm.c'.
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/bootm.c'.
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/bootm.c'.
+In file included from /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/imagetool.h:24,
+                 from /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/atmelimage.c:7:
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/include/image.h:1172:12: fatal error: openssl/evp.h: No such file or directory
+ 1172 | #  include <openssl/evp.h>
+      |            ^~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/imagetool.h:24,
+                 from /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/fit_common.c:20:
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/include/image.h:1172:12: fatal error: openssl/evp.h: No such file or directory
+ 1172 | #  include <openssl/evp.h>
+      |            ^~~~~~~~~~~~~~~
+compilation terminated.
+make[2]: *** [scripts/Makefile.host:112: tools/atmelimage.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+make[2]: *** [scripts/Makefile.host:112: tools/fit_common.o] Error 1
+In file included from /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/imagetool.h:24,
+                 from /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/fit_image.c:16:
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/include/image.h:1172:12: fatal error: openssl/evp.h: No such file or directory
+ 1172 | #  include <openssl/evp.h>
+      |            ^~~~~~~~~~~~~~~
+compilation terminated.
+In file included from /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/imagetool.h:24,
+                 from /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/mkimage.h:22,
+                 from /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/image-host.c:11:
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/include/image.h:1172:12: fatal error: openssl/evp.h: No such file or directory
+ 1172 | #  include <openssl/evp.h>
+      |            ^~~~~~~~~~~~~~~
+compilation terminated.
+make[2]: *** [scripts/Makefile.host:112: tools/fit_image.o] Error 1
+In file included from /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/imagetool.h:24,
+                 from /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/aisimage.c:7:
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/include/image.h:1172:12: fatal error: openssl/evp.h: No such file or directory
+ 1172 | #  include <openssl/evp.h>
+      |            ^~~~~~~~~~~~~~~
+compilation terminated.
+make[2]: *** [scripts/Makefile.host:112: tools/image-host.o] Error 1
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/env/fdtdec_common.c'.
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/common/fdtdec_common.c'.
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/Makefile:261: warning: pattern recipe did not update peer target 'tools/boot/fdtdec_common.c'.
+make[2]: *** [scripts/Makefile.host:112: tools/aisimage.o] Error 1
+In file included from /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/imagetool.h:24,
+                 from /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/mkimage.h:22,
+                 from /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/image-sig-host.c:6:
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/include/image.h:1172:12: fatal error: openssl/evp.h: No such file or directory
+ 1172 | #  include <openssl/evp.h>
+      |            ^~~~~~~~~~~~~~~
+compilation terminated.
+make[2]: *** [scripts/Makefile.host:112: tools/image-sig-host.o] Error 1
+In file included from /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/imagetool.h:24,
+                 from /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/tools/default_image.c:16:
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/include/image.h:1172:12: fatal error: openssl/evp.h: No such file or directory
+ 1172 | #  include <openssl/evp.h>
+      |            ^~~~~~~~~~~~~~~
+compilation terminated.
+make[2]: *** [scripts/Makefile.host:112: tools/default_image.o] Error 1
+make[1]: *** [/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/uboot/Makefile:1900: tools] Error 2
+make: *** [Makefile:177: sub-make] Error 2

@@ -43,48 +43,35 @@ CampaignStateType FunctionManager::m_curState{CampaignStateType::kIdle};
 TransferStateType FunctionManager::m_cur_transfer_state{TransferStateType::kIdle};
 
 FunctionManager::FunctionManager(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
-    : EventService{std::move(eventPtr), "FuncManager"}
+    : EventService(std::move(eventPtr), "UCMM_FuncManager")
     , m_funcId{FuncId::kinit}
     , m_currentFunction{nullptr}
     , m_paraRef{paraRef}
     , m_pkgMgr{std::make_shared<PkgMgr>(paraRef)}
 {
-    Log_Debug(m_paraRef.log) << "create FunctionManager";
+    Log_Debug(m_paraRef.log) << "create UCMM FunctionManager";
     m_curState = CampaignStateType::kIdle;
     m_cur_transfer_state = TransferStateType::kIdle;
 }
 
-FunctionManager::~FunctionManager()
-{
-    try {
-        Log_Debug(m_paraRef.log) << "destroy FunctionManager";
-    }
-    catch (const std::exception& e) {
-        //std::cerr << e.what() << '\n';
-    }
-    catch (...) {
-        //std::cerr << "Unknown exception caught in destructor.'\n'";
-    }
-}
-
 void FunctionManager::start()
 {
-    Log_Debug(m_paraRef.log) << "start";
+    Log_Debug(m_paraRef.log) << "UCMM FunctionManager start";
     std::ignore = changeFunc(FuncId::kIdle);
     EventService::start();
 }
 void FunctionManager::stop()
 {
     EventService::stop();
-    Log_Debug(m_paraRef.log) << "stop";
+    Log_Debug(m_paraRef.log) << "UCMM FunctionManager stop";
 }
 void FunctionManager::Recv()
 {
-    bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("FuncManager");
-    Log_Info(m_paraRef.log) << "Start Recv Thread";
+    bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("UCMM_FuncM");
+    Log_Info(m_paraRef.log) << "UCMM FunctionManager Start Recv Thread";
     while (!m_endflag) {
-        const auto msg = m_event.recv();
-        const auto p = msg.get();
+        auto msg = m_event.recv();
+        auto p = msg.get();
         if (p != nullptr) {
             //Log_Trace(m_paraRef.log) << "==> Recv" << *p;
             // dispatch message to sub function
@@ -96,30 +83,26 @@ void FunctionManager::Recv()
 FunctionBase::Ptr FunctionManager::buildFunc(const FuncId funcId)
 {
     switch (funcId) {
-    case FuncId::kCampaign: {
+    case FuncId::kCampaign:
         return std::make_unique<FuncCampaign>(m_paraRef, m_event, m_pkgMgr);
-    }
-    // case FuncId::kDelPkg: {
-    //     return std::make_unique<FuncDelPkg>(*m_port, m_pkgMng);
-    // }
-    case FuncId::kHistory: {
+        //    case FuncId::kDelPkg:
+        //            return std::make_unique<FuncDelPkg>(*m_port, m_pkgMng);
+    case FuncId::kHistory:
         return std::make_unique<FuncHistory>(m_paraRef, m_event);
-    }
     case FuncId::kSync:
     case FuncId::kIdle:
     case FuncId::kinit:
     case FuncId::kError:
-    default: {
+    default:
         return std::make_unique<FuncIdle>(m_paraRef, m_event, m_pkgMgr);
-    }
     }
 }
 
 bool FunctionManager::changeFunc(FuncId funcId)
 {
-    const bool changed = (funcId != FuncId::kError && m_funcId != funcId);
+    bool changed = (funcId != FuncId::kError && m_funcId != funcId);
     if (changed) {
-        Log_Trace(m_paraRef.log) << "changeFunc=>" << funcId;
+        Log_Trace(m_paraRef.log) << "UCMM changeFunc=>" << funcId;
         m_currentFunction.reset();
         m_currentFunction = buildFunc(funcId);
         m_funcId = funcId;
@@ -130,14 +113,14 @@ void FunctionManager::setCampaignState(CampaignStateType state, const Event& eve
 {
     if (m_curState != state) {
         m_curState = state;
-        event.sendEvent(kNewSeqId, EventId::EventVdaProvider, std::make_unique<VdaCampaignStateReq>(state));
+        //event.sendEvent(kNewSeqId, EventId::EventVdaProvider, std::make_unique<VdaCampaignStateReq>(std::move(state)));
     }
 }
 void FunctionManager::setTransferState(TransferStateType state, const Event& event)
 {
     if (m_cur_transfer_state != state) {
         m_cur_transfer_state = state;
-        event.sendEvent(kNewSeqId, EventId::EventUcmmProvider, std::make_unique<VpmTransferStateReq>(state));
+        event.sendEvent(kNewSeqId, EventId::EventUcmmProvider, std::make_unique<VpmTransferStateReq>(std::move(state)));
     }
 }
 }  // namespace ucmm

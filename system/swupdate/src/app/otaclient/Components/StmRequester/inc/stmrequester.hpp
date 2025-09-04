@@ -20,11 +20,13 @@
 #ifndef STMREQUESTER_HPP
 #define STMREQUESTER_HPP
 #include "typesdefine.hpp"
-#include "componentParameterRef.hpp"
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/otaclient/Common/componentParameterRef.hpp
+#include "otaclient/Common/componentParameterRef.hpp"
 #include "eventservice.hpp"
 #include "event.hpp"
 #include "ara/stm_inculdes.h" /*PRQA S 1012 ++*/
-#include "message_stm.hpp"
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/otaclient/Common/message_stm.hpp
+#include "otaclient/Common/message_stm.hpp"
 
 namespace bosch
 {
@@ -98,11 +100,11 @@ private:
 private:
     ComponentParameterRef& m_paraRef;
 
-    std::shared_ptr<ara::sm::sysmode_request::proxy::TriggerInOut_SysModeRequestProxy> m_sysModeRequestProxy{nullptr};
-    std::shared_ptr<ara::sm::proxy::TriggerOut_EcuStateNotifierProxy> m_ecuStateProxy{nullptr};
-    std::shared_ptr<ara::sm::proxy::TriggerIn_Custom_Reset_RequestProxy> m_ecu_resetProxy{nullptr};
+    std::shared_ptr<ara::sm::sysmode_request::proxy::TriggerInOut_SysModeRequestProxy> m_sysModeRequestProxy = nullptr;
+    std::shared_ptr<ara::sm::proxy::TriggerOut_EcuStateNotifierProxy> m_ecuStateProxy = nullptr;
+    std::shared_ptr<ara::sm::proxy::TriggerIn_Custom_Reset_RequestProxy> m_ecu_resetProxy = nullptr;
 
-    std::mutex m_mutex{};
+    std::mutex m_mutex;
     Vector<ModeType> m_modeType{};
     std::thread m_queryThread{};
 };

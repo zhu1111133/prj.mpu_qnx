@@ -134,7 +134,7 @@ private:
     virtual Bool parseAndLoad();
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    const Char* logComponentName() const { return "VehiclePkg"; }
+    const Char* logComponentName() const { return "UCMM VehiclePkg"; }
 
 private:
     ComponentParameterRef& m_paraRef;

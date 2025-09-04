@@ -111,7 +111,7 @@ function(generate_cpp_from_arxml_proxy)
     set(arxml_files ${ARGS_ARXML})
 
 
-    include(vrteb_fs_cli)
+    #include(vrteb_fs_cli)
     # Generate C++ proxy via vrteb module
     vrteb_generate_comapi(
             VERBOSE
@@ -120,7 +120,7 @@ function(generate_cpp_from_arxml_proxy)
             PROXY_LIB ${software_component_name}_proxy_lib
             ARXML ${arxml_files}
     )
-    target_compile_options(${software_component_name}_proxy_lib PRIVATE -Wno-interference-size)
+
     # Link libraries to the target
     target_link_libraries(${software_component_name}
             PRIVATE
@@ -164,7 +164,6 @@ function(generate_cpp_from_arxml_skeleton)
             SKELETON_LIB ${software_component_name}_skeleton_lib
             ARXML ${arxml_files}
     )
-    target_compile_options(${software_component_name}_skeleton_lib PRIVATE -Wno-interference-size)
 
     # Link libraries to the target
     target_link_libraries(${software_component_name}
@@ -206,7 +205,7 @@ function(generate_cpp_from_arxml)
             SKELETON_LIB ${software_component_name}_skeleton_lib
             ARXML ${arxml_files}
     )
-    target_compile_options(${software_component_name}_skeleton_lib PRIVATE -Wno-interference-size)
+
     # Link libraries to the target
     target_link_libraries(${software_component_name}
             PRIVATE

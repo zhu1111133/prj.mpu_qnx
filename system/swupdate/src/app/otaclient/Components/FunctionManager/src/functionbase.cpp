@@ -53,10 +53,10 @@ FunctionBase::FunctionBase(ComponentParameterRef& paraRef, FuncId funcId, Event&
 }
 FuncId FunctionBase::Error(const Message& msg) const
 {
-    const auto msgType = msg.getMsgType();
-    const auto seqId = msg.getSeqId();
-    const auto srcId = msg.getSrcId();
-    const auto msgId = msg.getMsgId();
+    auto msgType = msg.getMsgType();
+    auto seqId = msg.getSeqId();
+    auto srcId = msg.getSrcId();
+    auto msgId = msg.getMsgId();
 
     //    char* className;
     //
@@ -88,7 +88,7 @@ void FunctionBase::notifyProgress() const
 
     DiagGetResultInd::DiagGetResultDef diagResult = upgradeResultType2DiagResult(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false), OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false));
     Percent progress = m_paraRef.dataMgr->getProgress();
-    DaGetResultInd::DaGetResultDef daResult = upgradeResultType2DaResult(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false));
+    DaGetResultInd::DaGetResultDef daResult = upgradeResultType2DaResult(m_paraRef.dataMgr->getUpgradeResult());
     String detailInfo = m_paraRef.dataMgr->getUpgradeDetailInfo();
     ErrorCode errorCode = m_paraRef.dataMgr->getUpgradeErrorCode();
     Bool notify = OtaPersistence::getNeedNotifyResultFlag(m_paraRef.persistence, false);
@@ -97,7 +97,7 @@ void FunctionBase::notifyProgress() const
     ss << "[diag: " << DiagGetResultInd::str(diagResult) << "]";
     ss << " [da: " << DaGetResultInd::str(daResult) << "]";
     ss << " notify " << notify;
-    ss << " " << static_cast<UInt32>(progress) << "% ";
+    ss << static_cast<UInt32>(progress) << "% ";
     ss << " [" << detailInfo << "] ";
     ss << "code: " << static_cast<UInt32>(errorCode);
     Log_Info(m_paraRef.log) << ss.str();

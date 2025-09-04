@@ -1,0 +1,23 @@
+{
+  "CheckVehicleConditionIndependentlyField": "1",
+  "DoingCampaignFlagField": "0",
+  "EnableClone": "0",
+  "EnableOTAAutoReset": true,
+  "EnableRollback": "1",
+  "EnableRollbackFlagField": "1",
+  "NeedNotifyResult": "1",
+  "OtaErrorCodeField": "0",
+  "OtaStateField": "0",
+  "PackagePathField": "",
+  "RebootAfterActivateFlagField": "0",
+  "RebootIndependentlyAfterUpdateFlagField": "0",
+  "RequestedPackage": "",
+  "StartActivateFlagField": "0",
+  "StartRevertFlagField": "0",
+  "StartUpdateFlagField": "0",
+  "SystemModeFlagField": "",
+  "TransferStateFlagField": "0",
+  "UcmState": "0",
+  "UpgradedUcms": "",
+  "VerifySignIndependentlyFlagField": "0"
+}

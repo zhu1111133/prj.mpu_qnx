@@ -46,10 +46,10 @@ CampaignPhaseBase::CampaignPhaseBase(ComponentParameterRef& paraRef, PhaseId pha
 }
 PhaseId CampaignPhaseBase::Error(const Message& msg) const
 {
-    const auto msgType = msg.getMsgType();
-    const auto seqId = msg.getSeqId();
-    const auto srcId = msg.getSrcId();
-    const auto msgId = msg.getMsgId();
+    auto msgType = msg.getMsgType();
+    auto seqId = msg.getSeqId();
+    auto srcId = msg.getSrcId();
+    auto msgId = msg.getMsgId();
 
     if (msgType == MsgType::kPrcReq) {
         m_event.sendEvent(seqId,
@@ -70,7 +70,7 @@ void CampaignPhaseBase::notifyProgress() const
 
     DiagGetResultInd::DiagGetResultDef diagResult = upgradeResultType2DiagResult(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false), OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false));
     Percent progress = m_paraRef.dataMgr->getProgress();
-    DaGetResultInd::DaGetResultDef daResult = upgradeResultType2DaResult(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false));
+    DaGetResultInd::DaGetResultDef daResult = upgradeResultType2DaResult(m_paraRef.dataMgr->getUpgradeResult());
     String detailInfo = m_paraRef.dataMgr->getUpgradeDetailInfo();
     ErrorCode errorCode = m_paraRef.dataMgr->getUpgradeErrorCode();
     Bool notify = OtaPersistence::getNeedNotifyResultFlag(m_paraRef.persistence, false);
@@ -93,7 +93,7 @@ PhaseId CampaignPhaseBase::getCampaignHistoryRes(Message& msg) const
 {
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const FuncGetCampaignHistoryRes* const resMsg = dynamic_cast<FuncGetCampaignHistoryRes*>(&msg);
+        FuncGetCampaignHistoryRes* resMsg = dynamic_cast<FuncGetCampaignHistoryRes*>(&msg);
         if (nullptr == resMsg) {
             Log_Error(m_paraRef.log) << "not FuncGetCampaignHistoryRes message";
             return getPhaseId();
@@ -110,16 +110,6 @@ PhaseId CampaignPhaseBase::getCampaignHistoryRes(Message& msg) const
     }
     // this is the last message received for error case, always go to Idle
     return PhaseId::kIdle;
-}
-
-void CampaignPhaseBase::cleanCampaignFlags() const
-{
-    Log_Info(m_paraRef.log) << "clean campaign flags";
-    OtaPersistence::setStartUpdateFlag(m_paraRef.persistence, false);
-    OtaPersistence::setDoingCampaignFlag(m_paraRef.persistence, false);
-    OtaPersistence::setStartRevertFlag(m_paraRef.persistence, false);
-    OtaPersistence::setStartActivateFlag(m_paraRef.persistence, false);
-    OtaPersistence::setActivatingFlag(m_paraRef.persistence, false);
 }
 
 }  // namespace otaclient

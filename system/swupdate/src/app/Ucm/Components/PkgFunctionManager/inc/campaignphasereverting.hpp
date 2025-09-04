@@ -71,15 +71,15 @@ private:
     PhaseId rollbackRes(Message& msg);
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "PhaseReverting"; }
+    inline const Char* logComponentName() const { return "UCM PhaseReverting"; }
 
 private:
-    PhaseIdMap<StsId> m_phaseIdMap{
+    PhaseIdMap<StsId> m_phaseIdMap = {
         {StsId::kIdle, PhaseId::kIdle},
         {StsId::kDone, PhaseId::kIdle},
     };
 
-    PhaseMap m_idleMap{
+    PhaseMap m_idleMap = {
         {MsgId::kError, std::bind(&CampaignPhaseReverting::Error, this, std::placeholders::_1)},
         {MsgId::kPmRevertProcessedSwPackages, std::bind(&CampaignPhaseReverting::revert, this, std::placeholders::_1)},
         {MsgId::kPmRollback, std::bind(&CampaignPhaseReverting::rollback, this, std::placeholders::_1)},
@@ -87,7 +87,7 @@ private:
         {MsgId::kPmGetUpgradeResult, std::bind(&CampaignPhaseReverting::ucmGetUpgradeResult, this, std::placeholders::_1)},
     };
 
-    PhaseMap m_workingMap{
+    PhaseMap m_workingMap = {
         {MsgId::kError, std::bind(&CampaignPhaseReverting::Error, this, std::placeholders::_1)},
         {MsgId::kPmRevertProcessedSwPackages, std::bind(&CampaignPhaseReverting::revert, this, std::placeholders::_1)},
         {MsgId::kPmRollback, std::bind(&CampaignPhaseReverting::rollback, this, std::placeholders::_1)},
@@ -95,7 +95,7 @@ private:
         {MsgId::kFuncCancelAsRollback, std::bind(&CampaignPhaseReverting::rollbackRes, this, std::placeholders::_1)},
         {MsgId::kPmGetUpgradeResult, std::bind(&CampaignPhaseReverting::ucmGetUpgradeResult, this, std::placeholders::_1)},
     };
-    Map<StsId, PhaseMap> m_stsMap{
+    Map<StsId, PhaseMap> m_stsMap = {
         {StsId::kIdle, m_idleMap},
         {StsId::kWorking, m_workingMap},
     };

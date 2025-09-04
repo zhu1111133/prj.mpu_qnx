@@ -40,12 +40,11 @@ class FuncSync : public FunctionBase
 {
 public:
     using Ptr = std::shared_ptr<FuncSync>;
-    using SeqIdDidKeyMap = Map<swupdate::com::SeqId, UInt16>;
 
     /// Explicit parameterized constructor
     /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
     FuncSync(ComponentParameterRef& paraRef, Event& event)
-        : FunctionBase{paraRef, FuncId::kSync, event}
+        : FunctionBase(paraRef, FuncId::kSync, event)
     {
         Log_Debug(m_paraRef.log) << "create FuncSync";
     }
@@ -64,36 +63,28 @@ public:
 
 private:
     FuncId daGetInfo(Message& msg);
-    void getActiveBootChain(swupdate::com::SeqId seqId) const;
-    void getVariantInfo(swupdate::com::SeqId seqId, UInt16 didKey) const;
-    FuncId getActiveBootChainRes(Message& msg);
     FuncId getVariantInfoRes(Message& msg);
     FuncId ucmmReset(const Message& msg);
-    void setSeqIdDidKey(swupdate::com::SeqId seqId, UInt16 didKey);
-    UInt16 getSeqIdDidKey(swupdate::com::SeqId seqId);
 
     // FuncId getStmCheckModeRes(Message& msg) const;
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "FuncSync"; }
+    inline const Char* logComponentName() const { return "OTA_C FuncSync"; }
 
 private:
-    String m_softwareVersionNumber{"00.10.00"};         // DID: 0xF189 Variant service
-    String m_hardwareNumber{"0.0.1"};                   // DID: 0xF089 board id Mapping
-    String m_bootSoftwareIdentification{"FF"};          // DID: 0xF180 MCU
-    String m_serialNumber{"FF"};                        // DID: 0xF18C Persistency
-    String m_sparePartNumber{"702000045AA"};            // DID: 0xF187 persistency
-    String m_supplierIdentifier{"1ME"};                 // DID: 0xF18A Variant service
-    String m_logisticSoftwarePartNumber{"FF"};          // DID: 0xF013 logistic software part number
-    String m_vinDataIdentifier{"FF"};                   // DID: 0xF190 vin
-    String m_hash{"FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"};  // DID: 0xF162
-    SeqIdDidKeyMap m_seqIdDidKeyMap{};
+    String m_softwareVersionNumber{"00.10.00"};  // DID: 0xF189 Variant service
+    String m_hardwareNumber{"0.0.1"};            // DID: 0xF089 board id Mapping
+    String m_bootSoftwareIdentification{"FF"};   // DID: 0xF180 MCU
+    String m_serialNumber{"FF"};                 // DID: 0xF18C Persistency
+    String m_sparePartNumber{"702000045AA"};     // DID: 0xF187 persistency
+    String m_supplierIdentifier{"1ME"};          // DID: 0xF18A Variant service
+    String m_logisticSoftwarePartNumber{"FF"};   // DID: 0xF013 logistic software part number
+    String m_vinDataIdentifier{"FF"};            // DID: 0xF190 vin
 
-    Map<MsgId, std::function<FuncId(Message&)>> m_funcMap{
+    Map<MsgId, std::function<FuncId(Message&)>> m_funcMap = {
         {MsgId::kError, std::bind(&FuncSync::Error, this, std::placeholders::_1)},  /// function map kError: FuncIdle::Error
         {MsgId::kUcmmReset, std::bind(&FuncSync::ucmmReset, this, std::placeholders::_1)},
         {MsgId::kDaGetInfo, std::bind(&FuncSync::daGetInfo, this, std::placeholders::_1)},
-        {MsgId::kFuncGetActiveBootChain, std::bind(&FuncSync::getActiveBootChainRes, this, std::placeholders::_1)},
         {MsgId::kFuncGetVariantInfo, std::bind(&FuncSync::getVariantInfoRes, this, std::placeholders::_1)},
     };
 };

@@ -1,0 +1,24 @@
+source "device/horizon/j6/kconfigs/project_Kconfig"
+
+source "device/horizon/j6/kconfigs/src_dir_Kconfig"
+
+source "device/horizon/j6/kconfigs/board_Kconfig"
+
+source "device/horizon/j6/kconfigs/toolchain_Kconfig"
+
+source "device/horizon/j6/kconfigs/partition_Kconfig"
+
+source "device/horizon/j6/kconfigs/out_dir_Kconfig"
+
+source "device/horizon/j6/kconfigs/package_Kconfig.qnx"
+
+source "device/horizon/j6/kconfigs/sample_Kconfig.qnx"
+
+source "device/horizon/j6/kconfigs/hardware_Kconfig"
+
+source "device/horizon/j6/kconfigs/bosch_jetour_qnx_Kconfig"
+
+source "test/qualitytest/IntegrationTest_Kconfig.qnx"
+
+source "test/qualitytest/QualificationTest_Kconfig.qnx"
+

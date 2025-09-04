@@ -19,8 +19,8 @@
 /// @version
 /// @remarks
 
-#ifndef ARA_UCM_UCMM_INCLUDES_H
-#define ARA_UCM_UCMM_INCLUDES_H
+#ifndef ARA_UCM_UCMM_INCLUDES_H_UCM
+#define ARA_UCM_UCMM_INCLUDES_H_UCM
 /* PRQA S 1040 EOF #RB_DEVIATION_PJ-W3_qacpp_1040 */
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Weffc++"
@@ -38,10 +38,11 @@
 #pragma GCC diagnostic ignored "-Wnon-virtual-dtor"
 #pragma GCC diagnostic ignored "-Wctor-dtor-privacy"
 #pragma GCC diagnostic ignored "-Wpedantic"
-#pragma GCC diagnostic ignored "-Winterference-size"
-#include "ara/ucm/pkgmgr/packagemanagement_proxy.h"    /*PRQA S 1012 ++*/
-#include "ara/ucm/pkgmgr/packagemanagement_common.h"   /*PRQA S 1012 ++*/
-#include "ara/ucm/pkgmgr/packagemanagement_skeleton.h" /*PRQA S 1012 ++*/
+//#pragma GCC diagnostic ignored "-Winterference-size"
+///home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/system/swupdate/src/app/gen/ara/ucm/pkgmgr/packagemanagement_skeleton.h
+#include "system/swupdate/src/app/gen/ara/ucm/pkgmgr/packagemanagement_proxy.h"    /*PRQA S 1012 ++*/
+#include "system/swupdate/src/app/gen/ara/ucm/pkgmgr/packagemanagement_common.h"   /*PRQA S 1012 ++*/
+#include "system/swupdate/src/app/gen/ara/ucm/pkgmgr/packagemanagement_skeleton.h" /*PRQA S 1012 ++*/
 #include "impl_type_upgraderesulttype.h"
 #pragma GCC diagnostic pop
 #endif  //ARA_UCM_UCMM_INCLUDES_H

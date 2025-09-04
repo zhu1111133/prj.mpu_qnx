@@ -30,7 +30,7 @@ namespace bsw
 {
 namespace otaclient
 {
-inline DaGetResultInd::DaGetResultDef upgradeResultType2DaResult(swupdate::com::UpgradeResultType upgradeResult, bool enableRollback)
+inline DaGetResultInd::DaGetResultDef upgradeResultType2DaResult(swupdate::com::UpgradeResultType upgradeResult)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
     static const Map<swupdate::com::UpgradeResultType, DaGetResultInd::DaGetResultDef> daResultMap{
@@ -47,11 +47,11 @@ inline DaGetResultInd::DaGetResultDef upgradeResultType2DaResult(swupdate::com::
         {swupdate::com::UpgradeResultType::kVerifySucceed, DaGetResultInd::DaGetResultDef::kUpgrading},
         {swupdate::com::UpgradeResultType::kVerifyFailed, DaGetResultInd::DaGetResultDef::kFailed},
         {swupdate::com::UpgradeResultType::kActivating, DaGetResultInd::DaGetResultDef::kUpgrading},
-        {swupdate::com::UpgradeResultType::kActivateSucceed, DaGetResultInd::DaGetResultDef::kWriteDone},  // for OTAClient, kActivateSucceed is the last state, and wait for Lion to trigger reboot
+        {swupdate::com::UpgradeResultType::kActivateSucceed, DaGetResultInd::DaGetResultDef::kWriteDone},  // for OTAClient, kActivateSucceed is the last state
         {swupdate::com::UpgradeResultType::kActivateFailed, DaGetResultInd::DaGetResultDef::kFailed},
-        {swupdate::com::UpgradeResultType::kCloning, DaGetResultInd::DaGetResultDef::kWriteDone},
-        {swupdate::com::UpgradeResultType::kCloneSucceed, DaGetResultInd::DaGetResultDef::kWriteDone},
-        {swupdate::com::UpgradeResultType::kCloneFailed, DaGetResultInd::DaGetResultDef::kWriteDone},
+        {swupdate::com::UpgradeResultType::kCloning, DaGetResultInd::DaGetResultDef::kUpgrading},    // not use for otaclient now
+        {swupdate::com::UpgradeResultType::kCloneSucceed, DaGetResultInd::DaGetResultDef::kFailed},  // not use for otaclient now
+        {swupdate::com::UpgradeResultType::kCloneFailed, DaGetResultInd::DaGetResultDef::kFailed},   // not use for otaclient now
         {swupdate::com::UpgradeResultType::kReverting, DaGetResultInd::DaGetResultDef::kUpgrading},
         {swupdate::com::UpgradeResultType::kRevertSucceed, DaGetResultInd::DaGetResultDef::kFailed},
         {swupdate::com::UpgradeResultType::kRevertFailed, DaGetResultInd::DaGetResultDef::kFailed},
@@ -63,42 +63,7 @@ inline DaGetResultInd::DaGetResultDef upgradeResultType2DaResult(swupdate::com::
         {swupdate::com::UpgradeResultType::kIdle, DaGetResultInd::DaGetResultDef::kInit},
         {swupdate::com::UpgradeResultType::kFinalSucceed, DaGetResultInd::DaGetResultDef::kSucceed},
     };
-
-    static const Map<swupdate::com::UpgradeResultType, DaGetResultInd::DaGetResultDef> rollbackDaResultMap{
-        {swupdate::com::UpgradeResultType::kTransferring, DaGetResultInd::DaGetResultDef::kUpgrading},
-        {swupdate::com::UpgradeResultType::kTransferSucceed, DaGetResultInd::DaGetResultDef::kUpgrading},
-        {swupdate::com::UpgradeResultType::kTransferFailed, DaGetResultInd::DaGetResultDef::kFailed},
-        {swupdate::com::UpgradeResultType::kPreInstalling, DaGetResultInd::DaGetResultDef::kUpgrading},
-        {swupdate::com::UpgradeResultType::kPreInstallSucceed, DaGetResultInd::DaGetResultDef::kUpgrading},
-        {swupdate::com::UpgradeResultType::kPreInstallFailed, DaGetResultInd::DaGetResultDef::kFailed},
-        {swupdate::com::UpgradeResultType::kInstalling, DaGetResultInd::DaGetResultDef::kUpgrading},
-        {swupdate::com::UpgradeResultType::kInstallSucceed, DaGetResultInd::DaGetResultDef::kUpgrading},
-        {swupdate::com::UpgradeResultType::kInstallFailed, DaGetResultInd::DaGetResultDef::kUpgrading},  // going to revert
-
-        // following states are under system restarts
-        {swupdate::com::UpgradeResultType::kVerifying, DaGetResultInd::DaGetResultDef::kUpgrading},
-        {swupdate::com::UpgradeResultType::kVerifySucceed, DaGetResultInd::DaGetResultDef::kUpgrading},
-        {swupdate::com::UpgradeResultType::kVerifyFailed, DaGetResultInd::DaGetResultDef::kUpgrading},
-        {swupdate::com::UpgradeResultType::kActivating, DaGetResultInd::DaGetResultDef::kUpgrading},
-        {swupdate::com::UpgradeResultType::kActivateSucceed, DaGetResultInd::DaGetResultDef::kWriteDone},  // for OTAClient, kActivateSucceed is the last state, and wait for Lion to trigger reboot
-        {swupdate::com::UpgradeResultType::kActivateFailed, DaGetResultInd::DaGetResultDef::kUpgrading},
-        {swupdate::com::UpgradeResultType::kCloning, DaGetResultInd::DaGetResultDef::kWriteDone},
-        {swupdate::com::UpgradeResultType::kCloneSucceed, DaGetResultInd::DaGetResultDef::kWriteDone},
-        {swupdate::com::UpgradeResultType::kCloneFailed, DaGetResultInd::DaGetResultDef::kWriteDone},
-        {swupdate::com::UpgradeResultType::kReverting, DaGetResultInd::DaGetResultDef::kUpgrading},
-        {swupdate::com::UpgradeResultType::kRevertSucceed, DaGetResultInd::DaGetResultDef::kFailed},
-        {swupdate::com::UpgradeResultType::kRevertFailed, DaGetResultInd::DaGetResultDef::kFailed},
-        {swupdate::com::UpgradeResultType::kRollbacking, DaGetResultInd::DaGetResultDef::kUpgrading},
-        {swupdate::com::UpgradeResultType::kRollbackSucceed, DaGetResultInd::DaGetResultDef::kUpgrading},
-        {swupdate::com::UpgradeResultType::kRollbackFailed, DaGetResultInd::DaGetResultDef::kFailed},
-        {swupdate::com::UpgradeResultType::kOtherFailures, DaGetResultInd::DaGetResultDef::kFailed},
-        {swupdate::com::UpgradeResultType::kInvalid, DaGetResultInd::DaGetResultDef::kInvalid},
-        {swupdate::com::UpgradeResultType::kIdle, DaGetResultInd::DaGetResultDef::kInit},
-        {swupdate::com::UpgradeResultType::kFinalSucceed, DaGetResultInd::DaGetResultDef::kSucceed},
-    };
-
-    auto& resultMap = (enableRollback ? rollbackDaResultMap : daResultMap);
-    const auto& it = resultMap.find(upgradeResult);
+    const auto& it = daResultMap.find(upgradeResult);
     if (it != daResultMap.end()) {
         return it->second;
     }
@@ -294,31 +259,26 @@ inline DaGetResultInd::DaInstallErrorCode daResult2InstallErrorCode(DaGetResultI
     }
     else {
         switch (result) {
-        case DaGetResultInd::DaGetResultDef::kInit: {
+        case DaGetResultInd::DaGetResultDef::kInit:
             return DaGetResultInd::DaInstallErrorCode::kIdle;
-        }
-        case DaGetResultInd::DaGetResultDef::kUpgrading: {
+        case DaGetResultInd::DaGetResultDef::kUpgrading:
             return DaGetResultInd::DaInstallErrorCode::kUpgrading;
-        }
-        case DaGetResultInd::DaGetResultDef::kSucceed: {
+        case DaGetResultInd::DaGetResultDef::kSucceed:
             return DaGetResultInd::DaInstallErrorCode::kSucceed;
-        }
-        case DaGetResultInd::DaGetResultDef::kBackup: {
+            break;
+        case DaGetResultInd::DaGetResultDef::kBackup:
             return DaGetResultInd::DaInstallErrorCode::kBackup;
-        }
-        case DaGetResultInd::DaGetResultDef::kWriteDone: {
+        case DaGetResultInd::DaGetResultDef::kWriteDone:
             return DaGetResultInd::DaInstallErrorCode::kWriteDone;
-        }
         case DaGetResultInd::DaGetResultDef::kFailed:
         case DaGetResultInd::DaGetResultDef::kInvalid:
-        default: {
-            // if the result is failed/invalid, but the errorCode is not set(default is ErrorCode::Ok), we need to return DaInstallErrorCode::failed instead of DaInstallErrorCode::kSucceed
+        default:
+            // if the result is failed/invalid，but the errorCode is not set(default is ErrorCode::Ok), we need to return DaInstallErrorCode::failed instead of DaInstallErrorCode::kSucceed
             DaGetResultInd::DaInstallErrorCode installErrCode = errorCode2DaInstallErrorCode(errorCode);
             if (static_cast<Int8>(installErrCode) >= 0) {
                 installErrCode = DaGetResultInd::DaInstallErrorCode::kFailed;
             }
             return installErrCode;
-        }
         }
     }
 }

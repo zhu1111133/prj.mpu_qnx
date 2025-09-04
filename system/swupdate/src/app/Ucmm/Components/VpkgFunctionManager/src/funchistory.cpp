@@ -21,6 +21,7 @@
 #include "funchistory.hpp"
 #include "message_ucm.hpp"
 #include "message_vpm.hpp"
+#include "stringhelper.hpp"
 
 namespace bosch
 {
@@ -41,7 +42,7 @@ FuncId FuncHistory::changeSts(const StsId stsId)
 
 FuncId FuncHistory::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     auto funcMap = m_stsMap[m_stsId];
     if (funcMap.count(msgId) != 0UL) {
         return funcMap[msgId](msg);
@@ -55,7 +56,7 @@ FuncId FuncHistory::vpmGetCampaignHistory(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmGetCampaignHistoryReq* const rmsg = dynamic_cast<VpmGetCampaignHistoryReq*>(&msg);
+    VpmGetCampaignHistoryReq* rmsg = dynamic_cast<VpmGetCampaignHistoryReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmGetCampaignHistoryReq msg";
         return changeSts(StsId::kIdle);
@@ -70,7 +71,7 @@ FuncId FuncHistory::vpmGetCampaignHistory(Message& msg)
 FuncId FuncHistory::pmGetHistory(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmGetHistoryRes* const rmsg = dynamic_cast<UcmGetHistoryRes*>(&msg);
+    UcmGetHistoryRes* rmsg = dynamic_cast<UcmGetHistoryRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmGetCampaignHistoryReq msg";
         return changeSts(StsId::kIdle);

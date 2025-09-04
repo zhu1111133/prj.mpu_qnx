@@ -70,31 +70,31 @@ private:
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "PhaseVp"; } /* PRQA S 1724 EOF #RB_DEVIATION_PJ-W3_rcma_1724 */
+    inline const Char* logComponentName() const { return "OTA_C PhaseVp"; } /* PRQA S 1724 EOF #RB_DEVIATION_PJ-W3_rcma_1724 */
 
-    PhaseIdMap<StsId> m_phaseIdMap{
+    PhaseIdMap<StsId> m_phaseIdMap = {
         {StsId::kIdle, PhaseId::kIdle},
         {StsId::kCancelling, PhaseId::kCancelling},
         {StsId::kDone, PhaseId::kSwp},
     };
 
-    PhaseMap m_idleMap{
+    PhaseMap m_idleMap = {
         {MsgId::kError, std::bind(&CampaignPhaseVp::Error, this, std::placeholders::_1)},
         {MsgId::kFuncStartVehiclePackage, std::bind(&CampaignPhaseVp::startVehiclePackageReq, this, std::placeholders::_1)},
     };
 
-    PhaseMap m_checkingMap{
+    PhaseMap m_checkingMap = {
         {MsgId::kError, std::bind(&CampaignPhaseVp::Error, this, std::placeholders::_1)},
     };
 
-    PhaseMap m_workingMap{
+    PhaseMap m_workingMap = {
         {MsgId::kError, std::bind(&CampaignPhaseVp::Error, this, std::placeholders::_1)},
         {MsgId::kFuncTransferVehiclePackage, std::bind(&CampaignPhaseVp::transferVehiclePackageRes, this, std::placeholders::_1)},
         {MsgId::kUcmmVehiclePackageTransfer, std::bind(&CampaignPhaseVp::transferVehiclePackageDataReq, this, std::placeholders::_1)},
         {MsgId::kFuncTransferVehiclePackageData, std::bind(&CampaignPhaseVp::transferVehiclePackageDataRes, this, std::placeholders::_1)},
     };
 
-    Map<StsId, PhaseMap> m_stsMap{
+    Map<StsId, PhaseMap> m_stsMap = {
         {StsId::kIdle, m_idleMap},
         {StsId::kChecking, m_checkingMap},
         {StsId::kWorking, m_workingMap},

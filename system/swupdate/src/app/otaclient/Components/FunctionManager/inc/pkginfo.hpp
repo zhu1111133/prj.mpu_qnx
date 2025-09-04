@@ -23,7 +23,8 @@
 #define PKGINFO_HPP
 #include "typesdefine.hpp"
 #include "fileUtility.hpp"
-#include "componentParameterRef.hpp"
+#include "otaclient/Common/componentParameterRef.hpp"
+//#include "componentParameterRef.hpp"
 
 namespace bosch
 {

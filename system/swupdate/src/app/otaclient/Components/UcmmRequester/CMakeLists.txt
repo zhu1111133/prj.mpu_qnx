@@ -39,14 +39,14 @@ set(ARXML_FILES
         ${UCM_PKGMANAGER_ARA_INTERFACES_ARXML}
         )
 
-generate_cpp_from_arxml_proxy(
-        VERBOSE
-        SOFTWARE_COMPONENT_NAME ${SOFTWARE_COMPONENT_NAME}
-        SERVICE
-        ara.ucm.vpkgmgr.vehiclepackagemanagement
-
-        ARXML ${ARXML_FILES}
-)
+#generate_cpp_from_arxml_proxy(
+#        VERBOSE
+#        SOFTWARE_COMPONENT_NAME ${SOFTWARE_COMPONENT_NAME}
+#        SERVICE
+#        ara.ucm.vpkgmgr.vehiclepackagemanagement
+#
+#        ARXML ${ARXML_FILES}
+#)
 
 
 message(STATUS ">>>>>>>>>>>>>>>>>>>>>>> Component End ${SOFTWARE_COMPONENT_NAME} <<<<<<<<<<<<<<<<<<<<<<<<<<")

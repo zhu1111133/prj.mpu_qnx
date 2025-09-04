@@ -19,8 +19,8 @@
 /// @version
 /// @remarks
 
-#ifndef PKGMGR_HPP
-#define PKGMGR_HPP
+#ifndef PKGMGR_HPP_UCMM
+#define PKGMGR_HPP_UCMM
 
 #include <sstream>
 #include "componentParameterRef.hpp"
@@ -56,10 +56,10 @@ class Swp final
 public:
     /// Default constructor.
     Swp()
-        : m_ucmId{}
-        , m_version{}
-        , m_size{}
-        , m_transferId{}
+        : m_ucmId()
+        , m_version()
+        , m_size()
+        , m_transferId()
     {
     }
 
@@ -67,28 +67,34 @@ public:
     explicit Swp(const String& ucmid, const SwpVer& version, SwpSize size)
         : m_ucmId(ucmid)
         , m_version(version)
-        , m_size{size}
-        , m_transferId{}
+        , m_size(size)
+        , m_transferId()
     {
     }
     /// Copy constructor.
     Swp(const Swp& obj) = default;
     /// Move constructor.
-    Swp(Swp&& obj) = default;
+    Swp(Swp&& obj)
+        : m_ucmId(std::move(obj.m_ucmId))
+        , m_version(std::move(obj.m_version))
+        , m_size(std::move(obj.m_size))
+        , m_transferId(std::move(obj.m_transferId))
+    {
+    }
     /// Copy assignment.
     Swp& operator=(const Swp& obj) = default;
     /// Move assignment.
-    Swp& operator=(Swp&& obj) & = default;
-    // {
-    //     if (this == &obj) {
-    //         return *this;
-    //     }
-    //     m_ucmId = obj.m_ucmId;
-    //     m_version = obj.m_version;
-    //     m_size = obj.m_size;
-    //     m_transferId = obj.m_transferId;
-    //     return *this;
-    // }
+    Swp& operator=(Swp&& obj)
+    {
+        if (this == &obj) {
+            return *this;
+        }
+        m_ucmId = obj.m_ucmId;
+        m_version = obj.m_version;
+        m_size = obj.m_size;
+        m_transferId = obj.m_transferId;
+        return *this;
+    }
     /// Default destructor.
     ~Swp() = default;
 
@@ -287,7 +293,7 @@ private:
     bool isExistPkg(const ARATypes::TransferIdType& tid) const;
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    const Char* logComponentName() const { return "PkgMgr"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
+    const Char* logComponentName() const { return "UCMM PkgMgr"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
 
 private:
     ComponentParameterRef& m_paraRef;

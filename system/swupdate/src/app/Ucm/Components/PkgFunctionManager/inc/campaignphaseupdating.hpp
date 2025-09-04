@@ -71,29 +71,29 @@ private:
     PhaseId ucmGetUpgradeResult(const Message& msg) const;
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "PhaseUpdating"; }
+    inline const Char* logComponentName() const { return "UCM PhaseUpdating"; }
 
 private:
-    PhaseIdMap<StsId> m_phaseIdMap{
+    PhaseIdMap<StsId> m_phaseIdMap = {
         {StsId::kIdle, PhaseId::kIdle},
         {StsId::kCancelling, PhaseId::kCancelling},
         {StsId::kReverting, PhaseId::kReverting},
         {StsId::kDone, PhaseId::kIdle},
     };
 
-    PhaseMap m_idleMap{
+    PhaseMap m_idleMap = {
         {MsgId::kError, std::bind(&CampaignPhaseUpdating::Error, this, std::placeholders::_1)},
         {MsgId::kPmProcessSwPackage, std::bind(&CampaignPhaseUpdating::ucmProcessSwPackage, this, std::placeholders::_1)},
         {MsgId::kPmGetUpgradeResult, std::bind(&CampaignPhaseUpdating::ucmGetUpgradeResult, this, std::placeholders::_1)},
     };
 
-    PhaseMap m_updatingMap{
+    PhaseMap m_updatingMap = {
         {MsgId::kError, std::bind(&CampaignPhaseUpdating::Error, this, std::placeholders::_1)},
         {MsgId::kFuncStartUpdating, std::bind(&CampaignPhaseUpdating::dupProcessSwPackageRes, this, std::placeholders::_1)},
         {MsgId::kPmGetUpgradeResult, std::bind(&CampaignPhaseUpdating::ucmGetUpgradeResult, this, std::placeholders::_1)},
     };
 
-    Map<StsId, PhaseMap> m_stsMap{
+    Map<StsId, PhaseMap> m_stsMap = {
         {StsId::kIdle, m_idleMap},
         {StsId::kUpdating, m_updatingMap},
     };

@@ -19,14 +19,15 @@
 /// @version
 /// @remarks
 
-#ifndef UCMPROVIDER_HPP
-#define UCMPROVIDER_HPP
+#ifndef UCMPROVIDER_HPP_UCM
+#define UCMPROVIDER_HPP_UCM
 
 #include "typesdefine.hpp"
 #include "componentParameterRef.hpp"
 #include "eventservice.hpp"
 #include "event.hpp"
-#include "ara/ara_ucm_ucmm_includes.h" /*PRQA S 1012 ++*/
+///home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/system/swupdate/src/app/Ucm/Components/UcmProvider/inc/ara/ara_ucm_ucmm_includes.h
+#include "system/swupdate/src/app/Ucm/Components/UcmProvider/inc/ara/ara_ucm_ucmm_includes.h" /*PRQA S 1012 ++*/
 
 namespace bosch
 {
@@ -161,7 +162,7 @@ private:
 
 private:
     Map<SeqId, DoPromiseType> m_promiseMap{};  /// promise map of SeqId and DoPromiseType
-    std::mutex m_promiseMapMutex{};            /// protects m_promiseMap
+    std::mutex m_promiseMapMutex;            /// protects m_promiseMap
     ComponentParameterRef& m_paraRef;
     UInt8 m_progress{0};
     swupdate::com::ErrorCode m_errorCode{swupdate::com::ErrorCode::Ok};

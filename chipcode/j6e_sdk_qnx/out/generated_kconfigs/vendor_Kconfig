@@ -1,0 +1,6 @@
+menu "horizon"
+
+source "out/generated_kconfigs/horizon_Kconfig"
+
+endmenu
+

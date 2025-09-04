@@ -1,0 +1,1487 @@
+#
+# Automatically generated make config: don't edit
+# Horizon Build configuration
+#
+# export ADVANCE is not set
+
+#
+# Docker configurations
+#
+export DOCKER_IMG="artifactory-02.boschdevcloud.com/mpc4-docker-temp-local/prj-mpu_qnx:latest"
+
+#
+# horizon
+#
+
+#
+# j6
+#
+
+#
+# project information configuration
+#
+export HORIZION=y
+# export J6P is not set
+export J6E=y
+export HR_TARGET_VENDOR="horizon"
+export HR_TARGET_PROJECT="j6e"
+export HR_TARGET_VERSION="0.0.1"
+export HR_TARGET_ARCHITECTURE="all"
+export HR_CHIP_DIR="j6"
+
+#
+# src directory configuration
+#
+
+#
+# src code directory
+#
+export SRC_HARDWARE_DIR="${HR_TOP_DIR}/hardware"
+export SRC_INSTALL_DIR="${HR_TOP_DIR}/install/aarch64le"
+export SRC_BLD_DIR="${HR_TOP_DIR}/device/horizon/j6/buildfile"
+export SRC_HBBIN_DIR="${HR_TOP_DIR}/hbbin"
+export SRC_HBRE_DIR="${HR_TOP_DIR}/hbre"
+export SRC_UBOOT_DIR="${HR_TOP_DIR}/uboot"
+export SRC_OPTEE_DIR="${HR_TOP_DIR}/optee"
+export SRC_KERNEL_DIR="${HR_TOP_DIR}/kernel"
+export SRC_EXTERNAL_DIR="${HR_TOP_DIR}/external"
+export SRC_ROOTFS_DIR="${HR_TOP_DIR}/debian"
+export SRC_QEMU_DIR="${HR_TOP_DIR}/qemu"
+export SRC_BUILD_TOOLS_DIR="${HR_TOP_DIR}/build_tools"
+export SRC_PREBUILTS_DIR="${HR_TOP_DIR}/prebuilts"
+export SRC_HIJACK_ROOTFS_DIR="${SRC_PREBUILTS_DIR}/root_hijack"
+export HR_THIRD_PARTY_PATH="${SRC_HIJACK_ROOTFS_DIR}/third_party"
+export HR_UBUNTN_ROOTFS_PATH="${SRC_ROOTFS_DIR}/prerootfs"
+
+#
+# configuration file directory
+#
+export SRC_DEVICE_COMMON_DIR="${HR_TOP_DIR}/device/common"
+export SRC_DEVICE_CONFIG_DIR="${HR_TOP_DIR}/device/${HR_TARGET_VENDOR}/${HR_CHIP_DIR}"
+export SRC_DEFCONFIG_CONFIG_DIR="${SRC_DEVICE_CONFIG_DIR}/defconfig"
+export SRC_GPT_CONFIG_DIR="${SRC_DEVICE_CONFIG_DIR}/partition_config_files"
+export SRC_ROOTFS_CONFIG_DIR="${SRC_DEVICE_CONFIG_DIR}/rootfs_config_files"
+export SRC_SDK_CONFIG_DIR="${SRC_DEVICE_CONFIG_DIR}/SDK_config_files"
+
+#
+# build tools
+#
+export SRC_ANDROID_TOOLS_DIR="${SRC_BUILD_TOOLS_DIR}/android_tools"
+export SRC_AVBTOOLS_DIR="${SRC_ANDROID_TOOLS_DIR}/avb"
+export SRC_BUILD_IMAGE_DIR="${SRC_ANDROID_TOOLS_DIR}/build_image"
+export SRC_HOBOT_TOOLS_DIR="${SRC_BUILD_TOOLS_DIR}/hobot_tools"
+export SRC_KBUILD_TOOLS_DIR="${SRC_BUILD_TOOLS_DIR}/kbuild_tools"
+export SRC_CORE_SCRIPTS_DIR="${SRC_HOBOT_TOOLS_DIR}/core"
+export SRC_PARTITION_TOOLS_DIR="${SRC_HOBOT_TOOLS_DIR}/partition_tools"
+export SRC_SDK_TOOLS_DIR="${SRC_HOBOT_TOOLS_DIR}/sdk_tools"
+export SRC_OTA_TOOLS_DIR="${SRC_HOBOT_TOOLS_DIR}/ota_tools"
+export SRC_MISC_TOOLS_DIR="${SRC_HOBOT_TOOLS_DIR}/misc_tools"
+export SRC_BEAR_TOOLS_DIR="${SRC_HOBOT_TOOLS_DIR}/bear"
+
+#
+# tools and scripts path
+#
+export COREUTILS_FUNCS="${SRC_CORE_SCRIPTS_DIR}/core-utils.sh"
+
+#
+# board configuration
+#
+# export QEMU is not set
+# export FPGA is not set
+# export MATRIX is not set
+# export EVM is not set
+export MIDTRIM=y
+# export ZEEKR is not set
+export HR_BASE_BOARD_TYPE="midtrim"
+export HR_SUB_BOARD_TYPE=""
+export HR_SECURE_CHIP=y
+export HR_TARGET_BIT="64"
+export HR_TARGET_MODE="debug"
+
+#
+# toolchain
+#
+export HR_CCACHE_SUPPORT="true"
+export JLEVEL=16
+export ARCH="arm${HR_TARGET_BIT}"
+export ARCH_KERNEL="$ARCH"
+export ARCH_UBOOT="arm"
+# export gcc_9 is not set
+# export gcc_11 is not set
+# export gcc_12 is not set
+export qnx=y
+export CC_VER_STR="qnx"
+export N="$(( ($(cat /proc/cpuinfo |grep 'processor'|wc -l)  + 1 ) ))"
+export REMOTE_TOOLCHAIN_NAME="aarch64-linux-hb-gcc"
+export TOOLCHAIN_NAME="arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu"
+export OUT_TOOLCHAIN_DIR="${HR_TOP_DIR}/out/host/toolchain/"
+export TOOLCHAIN_PATH="${OUT_TOOLCHAIN_DIR}/${TOOLCHAIN_NAME}"
+export CROSS_COMPILE="${TOOLCHAIN_PATH}/bin/aarch64-none-linux-gnu-"
+export LD_LIBRARY_PATH=""
+
+#
+# partition configuration
+#
+
+#
+# partition infomation
+#
+export GPT_CONFIG="${SRC_GPT_CONFIG_DIR}/j6e-gpt-midtrim.json"
+export GPT_RECOVERY_CONFIG="${SRC_GPT_CONFIG_DIR}/j6e-gpt-midtrim-recovery.json"
+export HR_RUNTIME_CONFIG="${SRC_DEVICE_CONFIG_DIR}/runtime_config_files/j6e_evm_runtime_config"
+export HR_FSTAB_CONFIG="${SRC_DEVICE_CONFIG_DIR}/fstab_config_files/j6e-evm-hb-fstab"
+export DM_VERIFY_ENABLE=y
+export PART_RECOVERY_ENABLE=y
+export BLK_SZ=512
+export MMC_UFS_ERASE_SIZE=524288
+export NOR_ERASE_SIZE=262144
+export HYPER_ERASE_SIZE=262144
+export NOR_IMG_HEADER_SUPPORT="true"
+export NOR_IMG_SPLIT_SIZE=2097152
+export NOR_IMG_SIGN_SIZE=2048
+export HOST_ANTIROLLBACK_VER=0
+export PART_CRYPT_IA_MODE=0
+export PART_KEYIMAGE_ENCRYPT_TYPE="aes128"
+export PART_SBL_ENCRYPT_TYPE="aes256"
+export PART_BUILD_WITH_KMS_KEYS="n"
+export TA_RESIGN_WITH_KMS="n"
+export PART_MISC_ENC_MODE="fips"
+export QTD_KEY_PATH="${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/qtd_keys"
+export QTD_ENABLE="no"
+export FLASH_MODEL="gd25"
+export PART_CRYPT_IA_KEY="${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/ia_p256_private.pem"
+export PART_SIGN_KEY="${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/ota_p256_private.pem"
+export PART_KEYIMAGE_HEADER_SM4_KEY="${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/header_keyimage_sm4.key"
+export PART_KEYIMAGE_HEADER_AES_KEY="${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/header_keyimage_aes128.key"
+export PART_KEYIMAGE_R_HEADER_SM4_KEY="${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/header_keyimage_r_sm4.key"
+export PART_KEYIMAGE_R_HEADER_AES_KEY="${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/header_keyimage_r_aes128.key"
+export PART_KEYIMAGE_OHP_HEADER_AES_KEY="${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/header_keyimage_aes128_ohp.key"
+export PART_SBL_HEADER_SM4_KEY="${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/header_sbl_sm4.key"
+export PART_SBL_HEADER_AES_KEY="${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/header_sbl_aes256.key"
+export PART_SBL_R_HEADER_SM4_KEY="${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/header_sbl_r_sm4.key"
+export PART_SBL_R_HEADER_AES_KEY="${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/header_sbl_r_aes256.key"
+export PART_COMMON_HEADER_PRIV_KEY="${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/spl_rsa_common_img_priv.pem"
+export PART_COMMON_HEADER_PUB_KEY="${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/spl_rsa_common_img_pub.der.sign"
+
+#
+# uboot
+#
+
+#
+# optee configuration
+#
+
+#
+# ddr configuration
+#
+
+#
+# Bl31 configuration
+#
+
+#
+# vbmeata configuration
+#
+
+#
+# kernel configuration
+#
+export KERNEL_MODULE_SIG_KEYS_NAME="${SRC_BUILD_TOOLS_DIR}/hobot_tools/keys/module_signature"
+
+#
+# rootfs configuration
+#
+export ROOTFS_USERNAME="hobot"
+export ROOTFS_USERPWD="hobot"
+export ROOTFS_ROOTPWD="root"
+export ROOTFS_HOST="midtrim"
+export APT_MIRROR="https://mirrors.tuna.tsinghua.edu.cn/debian/"
+export ROOTFS_NAMESERVER="10.9.1.2"
+# export ROOTFS_FOCAL is not set
+# export ROOTFS_JAMMY is not set
+export ROOTFS_BOOKWORM=y
+export ROOTFS_VERSION="bookworm"
+# export ROOTFS_MINI is not set
+export ROOTFS_DEFAULT=y
+# export ROOTFS_FULL is not set
+export ROOTFS_NAME="debian"
+export ROOTFS_TYPE="default"
+export ROOTFS_TAR_PACKAGE="debian-rootfs-default-bookworm"
+export ROOTFS_TAR_PKG_VERSION="1.0.0"
+export ROOTFS_DEV_TAR_PACKAGE="debian-rootfs-dev-bookworm"
+export ROOTFS_DEV_TAR_PKG_VERSION="1.0.0"
+
+#
+# out directory configuration
+#
+export OUTPUT_DIR="${HR_TOP_DIR}/out/${HR_TARGET_MODE}-${CC_VER_STR}-${HR_TARGET_BIT}"
+export OUTPUT_HOST_TOOL_DIR="${HR_TOP_DIR}/out/host"
+export OUTPUT_BUILD_DIR="${OUTPUT_DIR}/build"
+export OUTPUT_HBROOTFS_DIR="${OUTPUT_DIR}/hbrootfs"
+export OUTPUT_HBUNITTEST_DIR="${OUTPUT_DIR}/hbunittest"
+export OUTPUT_LOG_DIR="${OUTPUT_DIR}/log"
+export OUTPUT_TARGET_DIR="${OUTPUT_DIR}/target"
+export TARGET_DEPLOY_DIR="${OUTPUT_TARGET_DIR}/deploy"
+export DEPLOY_OTAPACK_DIR="${TARGET_DEPLOY_DIR}/ota_packages"
+export DEPLOY_ROOTFS_DIR="${TARGET_DEPLOY_DIR}/rootfs"
+export DEPLOY_ROOTFS_DEV_DIR="${TARGET_DEPLOY_DIR}/rootfs-dev"
+export DEPLOY_BASESYS_DIR="${TARGET_DEPLOY_DIR}/basesystem"
+export DEPLOY_MIDDLEWARE_DIR="${TARGET_DEPLOY_DIR}/middleware"
+export DEPLOY_APP_DIR="${TARGET_DEPLOY_DIR}/app"
+export DEPLOY_INITRAMFS_DIR="${TARGET_DEPLOY_DIR}/initramfs"
+export DEPLOY_APPSDK_DIR="${TARGET_DEPLOY_DIR}/AppSDK"
+export DEPLOY_ASW_DIR="${TARGET_DEPLOY_DIR}/asw"
+export DEPLOY_BSW_DIR="${TARGET_DEPLOY_DIR}/opt"
+export DEPLOY_FIRMWARE_DIR="${TARGET_DEPLOY_DIR}/firmware"
+export DEPLOY_LOG_DIR="${TARGET_DEPLOY_DIR}/log"
+export DEPLOY_SYS_PARAM_DIR="${TARGET_DEPLOY_DIR}/sys_param"
+export TARGET_PRODUCT_DIR="${OUTPUT_TARGET_DIR}/product"
+export PRODUCT_IMAGE_DIR="${TARGET_PRODUCT_DIR}/img_packages"
+export PRODUCT_OTA_DIR="${TARGET_PRODUCT_DIR}/ota_packages"
+export PRODUCT_DEB_DIR="${TARGET_PRODUCT_DIR}/deb"
+export PRODUCT_APPSDK_DIR="${TARGET_PRODUCT_DIR}/AppSDK"
+export PRODUCT_PLATFORMSDK_DIR="${TARGET_PRODUCT_DIR}/PlatformSDK"
+
+#
+# Pakcage Configurations
+#
+
+#
+# hbbin
+#
+export HB_PKG_HBBIN=y
+export HB_PKG_HBBIN_PATH="hbbin"
+
+#
+# uboot
+#
+export HB_PKG_UBOOT=y
+export HB_PKG_UBOOT_PATH="uboot"
+
+#
+# optee
+#
+export HB_PKG_OPTEE=y
+export HB_PKG_OPTEE_PATH="optee"
+
+#
+# kernel
+#
+# export HB_PKG_KERNEL is not set
+# export HB_PKG_SUPPORT_KERNEL_DEB is not set
+
+#
+# hbre
+#
+export HB_COMP_HBRE=y
+
+#
+# libcam
+#
+export HB_PKG_LIBCAM=y
+export HB_PKG_LIBCAM_DIAG=y
+export HB_PKG_LIBCAM_RECOV=y
+# export HB_PKG_LIBCAM_USE_REMOTE is not set
+export HB_PKG_LIBCAM_VERSION="1.0.0"
+export HB_PKG_LIBCAM_DEV_DEB=y
+export HB_PKG_LIBCAM_RUNTIME_DEB=y
+# export HB_PKG_LIBCAM_SRC_TAR is not set
+export HB_PKG_LIBCAM_PATH="hbre/camsys/libcam"
+
+#
+# libvio
+#
+export HB_PKG_LIBVIO=y
+# export HB_PKG_LIBVIO_USE_REMOTE is not set
+export HB_PKG_LIBVIO_VERSION="1.0.0"
+export HB_PKG_LIBVIO_DEV_DEB=y
+export HB_PKG_LIBVIO_RUNTIME_DEB=y
+# export HB_PKG_LIBVIO_SRC_TAR is not set
+export HB_PKG_LIBVIO_PATH="hbre/camsys/libvio"
+
+#
+# libvpf
+#
+export HB_PKG_LIBVPF=y
+# export HB_PKG_LIBVPF_USE_REMOTE is not set
+export HB_PKG_LIBVPF_VERSION="1.0.0"
+export HB_PKG_LIBVPF_DEV_DEB=y
+export HB_PKG_LIBVPF_RUNTIME_DEB=y
+# export HB_PKG_LIBVPF_SRC_TAR is not set
+export HB_PKG_LIBVPF_PATH="hbre/camsys/libvpf"
+
+#
+# libvpfhl
+#
+export HB_PKG_LIBVPFHL=y
+# export HB_PKG_LIBVPFHL_USE_REMOTE is not set
+export HB_PKG_LIBVPFHL_VERSION="1.0.0"
+export HB_PKG_LIBVPFHL_DEV_DEB=y
+export HB_PKG_LIBVPFHL_RUNTIME_DEB=y
+# export HB_PKG_LIBVPFHL_SRC_TAR is not set
+export HB_PKG_LIBVPFHL_PATH="hbre/camsys/libvpfhl"
+
+#
+# hrut_remoteproc
+#
+export HB_PKG_HRUT_REMOTEPROC=y
+export HB_PKG_HRUT_REMOTEPROC_PATH="hbre/hbutils/hrut_remoteproc_timesync"
+
+#
+# mcu_shell
+#
+export HB_PKG_MCU_SHELL=y
+export HB_PKG_MCU_SHELL_PATH="hbre/hbutils/mcu_shell"
+
+#
+# bpu_group_ratio
+#
+export HB_PKG_BPU_GROUP_RATIO=y
+export HB_PKG_BPU_GROUP_RATIO_PATH="hbre/hbutils/bpu_group_ratio"
+
+#
+# hrut_ddr
+#
+export HB_PKG_HRUT_DDR=y
+export HB_PKG_HRUT_DDR_PATH="hbre/hbutils/hrut_ddr"
+
+#
+# libarmce
+#
+export HB_PKG_LIBARMCE=y
+export HB_PKG_LIBARMCE_PATH="hbre/libarmce"
+
+#
+# libautosense
+#
+export HB_PKG_LIBAUTOSENSE=y
+# export HB_PKG_LIBAUTOSENSE_USE_REMOTE is not set
+export HB_PKG_LIBAUTOSENSE_VERSION="1.0"
+export HB_PKG_LIBAUTOSENSE_DEV_DEB=y
+export HB_PKG_LIBAUTOSENSE_RUNTIME_DEB=y
+export HB_PKG_LIBAUTOSENSE_SRC_TAR=y
+export HB_PKG_LIBAUTOSENSE_PATH="hbre/libautosense"
+
+#
+# libdisp
+#
+export HB_PKG_LIBDISP=y
+# export HB_PKG_LIBDISP_USE_REMOTE is not set
+export HB_PKG_LIBDISP_VERSION="1.0.0"
+export HB_PKG_LIBDISP_DEV_DEB=y
+export HB_PKG_LIBDISP_RUNTIME_DEB=y
+# export HB_PKG_LIBDISP_SRC_TAR is not set
+export HB_PKG_LIBDISP_PATH="hbre/libdisp"
+
+#
+# libefuse
+#
+export HB_PKG_LIBEFUSE=y
+# export HB_PKG_LIBEFUSE_USE_REMOTE is not set
+export HB_PKG_LIBEFUSE_VERSION="1.0"
+export HB_PKG_LIBEFUSE_DEV_DEB=y
+export HB_PKG_LIBEFUSE_RUNTIME_DEB=y
+export HB_PKG_LIBEFUSE_SRC_TAR=y
+export HB_PKG_LIBEFUSE_PATH="hbre/libefuse"
+
+#
+# diaglib
+#
+export HB_PKG_DIAGLIB=y
+# export HB_PKG_DIAGLIB_USE_REMOTE is not set
+export HB_PKG_DIAGLIB_VERSION="1.0"
+export HB_PKG_DIAGLIB_DEV_DEB=y
+export HB_PKG_DIAGLIB_RUNTIME_DEB=y
+export HB_PKG_DIAGLIB_SRC_TAR=y
+export HB_PKG_DIAGLIB_PATH="hbre/libfusa/diaglib"
+
+#
+# stl_service
+#
+export HB_PKG_STL_SERVICE=y
+export HB_PKG_STL_SERVICE_PATH="hbre/libfusa/stl_service"
+
+#
+# test_tool
+#
+export HB_PKG_TEST_TOOL=y
+export HB_PKG_TEST_TOOL_PATH="hbre/libfusa/test_tool"
+
+#
+# libhbmem
+#
+export HB_PKG_LIBHBMEM=y
+export HB_PKG_LIBHBMEM_PATH="hbre/libhbmem"
+
+#
+# libmm
+#
+export HB_PKG_LIBMM=y
+# export HB_PKG_LIBMM_USE_REMOTE is not set
+export HB_PKG_LIBMM_VERSION="1.0.0"
+export HB_PKG_LIBMM_DEV_DEB=y
+export HB_PKG_LIBMM_RUNTIME_DEB=y
+# export HB_PKG_LIBMM_SRC_TAR is not set
+export HB_PKG_LIBMM_PATH="hbre/libmm"
+
+#
+# libhb-crypto
+#
+export HB_PKG_LIBHB_CRYPTO=y
+# export HB_PKG_LIBHB_CRYPTO_USE_REMOTE is not set
+export HB_PKG_LIBHB_CRYPTO_VERSION="1.0.0"
+export HB_PKG_LIBHB_CRYPTO_DEV_DEB=y
+export HB_PKG_LIBHB_CRYPTO_RUNTIME_DEB=y
+export HB_PKG_LIBHB_CRYPTO_SRC_TAR=y
+export HB_PKG_LIBHB_CRYPTO_PATH="hbre/libhb_crypto"
+
+#
+# librpmsg
+#
+export HB_PKG_LIBRPMSG=y
+# export HB_PKG_LIBRPMSG_USE_REMOTE is not set
+export HB_PKG_LIBRPMSG_VERSION="1.0.0"
+export HB_PKG_LIBRPMSG_DEV_DEB=y
+export HB_PKG_LIBRPMSG_RUNTIME_DEB=y
+# export HB_PKG_LIBRPMSG_SRC_TAR is not set
+export HB_PKG_LIBRPMSG_PATH="hbre/libipc/librpmsg"
+
+#
+# liblifecycle
+#
+export HB_PKG_LIBLIFECYCLE=y
+export HB_PKG_LIBLIFECYCLE_PATH="hbre/liblifecycle"
+
+#
+# libotfcrc
+#
+export HB_PKG_LIBOTFCRC=y
+# export HB_PKG_LIBOTFCRC_USE_REMOTE is not set
+export HB_PKG_LIBOTFCRC_VERSION="1.0"
+export HB_PKG_LIBOTFCRC_DEV_DEB=y
+export HB_PKG_LIBOTFCRC_RUNTIME_DEB=y
+export HB_PKG_LIBOTFCRC_SRC_TAR=y
+export HB_PKG_LIBOTFCRC_PATH="hbre/libotfcrc"
+
+#
+# libvdsp
+#
+export HB_PKG_LIBVDSP=y
+# export HB_PKG_LIBVDSP_USE_REMOTE is not set
+export HB_PKG_LIBVDSP_VERSION="1.0.0"
+export HB_PKG_LIBVDSP_DEV_DEB=y
+export HB_PKG_LIBVDSP_RUNTIME_DEB=y
+# export HB_PKG_LIBVDSP_SRC_TAR is not set
+export HB_PKG_LIBVDSP_PATH="hbre/libvdsp"
+
+#
+# libhbpowerctl
+#
+export HB_PKG_LIBHBPOWERCTL=y
+# export HB_PKG_LIBHBPOWERCTL_USE_REMOTE is not set
+export HB_PKG_LIBHBPOWERCTL_VERSION="1.0.0"
+export HB_PKG_LIBHBPOWERCTL_DEV_DEB=y
+export HB_PKG_LIBHBPOWERCTL_RUNTIME_DEB=y
+export HB_PKG_LIBHBPOWERCTL_SRC_TAR=y
+export HB_PKG_LIBHBPOWERCTL_PATH="hbre/power-ctl"
+
+#
+# libtimesynchal
+#
+export HB_PKG_LIBTIMESYNCHAL=y
+# export HB_PKG_LIBTIMESYNCHAL_USE_REMOTE is not set
+export HB_PKG_LIBTIMESYNCHAL_VERSION="1.0.0"
+export HB_PKG_LIBTIMESYNCHAL_DEV_DEB=y
+export HB_PKG_LIBTIMESYNCHAL_RUNTIME_DEB=y
+export HB_PKG_LIBTIMESYNCHAL_SRC_TAR=y
+export HB_PKG_LIBTIMESYNCHAL_PATH="hbre/timesync"
+
+#
+# libipcfhal
+#
+export HB_PKG_LIBIPCFHAL=y
+export HB_PKG_LIBIPCFHAL_PATH="hbre/libipc/libipcfhal"
+
+#
+# hsm_crypto
+#
+export HB_PKG_HSM_CRYPTO=y
+export HB_PKG_HSM_CRYPTO_PATH="hbre/openssl-engine/hsm_crypto/"
+
+#
+# hsm_engine
+#
+export HB_PKG_HSM_ENGINE=y
+export HB_PKG_HSM_ENGINE_PATH="hbre/openssl-engine/hsm_engine"
+
+#
+# fsencrypt_key
+#
+export HB_PKG_FSENCRYPT_KEY=y
+export HB_PKG_FSENCRYPT_KEY_PATH="hbre/secure_storage/src/fsencrypt_key"
+
+#
+# libpersistency
+#
+export HB_PKG_LIBPERSISTENCY=y
+export HB_PKG_LIBPERSISTENCY_PATH="hbre/secure_storage/src/libpersistency"
+
+#
+# libsecure_storage
+#
+export HB_PKG_LIBSECURE_STORAGE=y
+export HB_PKG_LIBSECURE_STORAGE_PATH="hbre/secure_storage/src/libsecure_storage"
+
+#
+# service
+#
+export HB_PKG_SERVICE=y
+export HB_PKG_SERVICE_PATH="hbre/secure_storage/src/service"
+
+#
+# security_policies
+#
+export HB_PKG_SECURITY_POLICIES=y
+export HB_PKG_SECURITY_POLICIES_PATH="hbre/hbutils/security_policies"
+
+#
+# log
+#
+export HB_PKG_LOG=y
+export HB_PKG_LOG_PATH="hbre/hbutils/log"
+
+#
+# otaupdate
+#
+export HB_PKG_OTAUPDATE=y
+export HB_PKG_OTAUPDATE_PATH="hbre/otaupdate"
+
+#
+# hb-init-scripts
+#
+export HB_PKG_HB_INIT_SCRIPTS=y
+# export HB_PKG_HB_INIT_SCRIPTS_USE_REMOTE is not set
+export HB_PKG_HB_INIT_SCRIPTS_VERSION="1.0"
+export HB_PKG_HB_INIT_SCRIPTS_RUNTIME_DEB=y
+export HB_PKG_HB_INIT_SCRIPTS_SRC_TAR=y
+export HB_PKG_HB_INIT_SCRIPTS_PATH="hbre/boot-utils/hb-init-scripts"
+
+#
+# libhbcanhal
+#
+export HB_PKG_LIBHBCANHAL=y
+# export HB_PKG_LIBHBCANHAL_USE_REMOTE is not set
+export HB_PKG_LIBHBCANHAL_VERSION="1.0.0"
+export HB_PKG_LIBHBCANHAL_DEV_DEB=y
+export HB_PKG_LIBHBCANHAL_RUNTIME_DEB=y
+# export HB_PKG_LIBHBCANHAL_SRC_TAR is not set
+export HB_PKG_LIBHBCANHAL_PATH="hbre/virt_can"
+
+#
+# libhsm-prov
+#
+export HB_PKG_LIBHSM_PROV=y
+export HB_PKG_LIBHSM_PROV_PATH="hbre/libhsm-prov"
+
+#
+# libhost-prov
+#
+export HB_PKG_LIBHOST_PROV=y
+export HB_PKG_LIBHOST_PROV_PATH="hbre/libhost-prov"
+
+#
+# libgpu
+#
+export HB_PKG_LIBGPU=y
+# export HB_PKG_LIBGPU_USE_REMOTE is not set
+export HB_PKG_LIBGPU_VERSION="1.0.0"
+export HB_PKG_LIBGPU_DEV_DEB=y
+export HB_PKG_LIBGPU_RUNTIME_DEB=y
+# export HB_PKG_LIBGPU_SRC_TAR is not set
+export HB_PKG_LIBGPU_PATH="hbre/gpu"
+
+#
+# prebuilts_third_party
+#
+
+#
+# external
+#
+export HB_PKG_EXTERNAL=y
+export HB_PKG_EXTERNAL_PATH="external"
+
+#
+# liblog
+#
+export HB_PKG_LIBLOG=y
+# export HB_PKG_LIBLOG_USE_REMOTE is not set
+export HB_PKG_LIBLOG_VERSION="1.0"
+export HB_PKG_LIBLOG_DEV_DEB=y
+export HB_PKG_LIBLOG_RUNTIME_DEB=y
+export HB_PKG_LIBLOG_SRC_TAR=y
+export HB_PKG_LIBLOG_PATH="external/liblog"
+
+#
+# tools
+#
+
+#
+# misc_tools
+#
+export HB_PKG_MISC_TOOLS=y
+export HB_PKG_MISC_TOOLS_PATH="tools/misc_tools"
+
+#
+# libhbplayer
+#
+export HB_PKG_LIBHBPLAYER=y
+# export HB_PKG_LIBHBPLAYER_USE_REMOTE is not set
+export HB_PKG_LIBHBPLAYER_VERSION="1.0.0"
+export HB_PKG_LIBHBPLAYER_DEV_DEB=y
+export HB_PKG_LIBHBPLAYER_RUNTIME_DEB=y
+# export HB_PKG_LIBHBPLAYER_SRC_TAR is not set
+export HB_PKG_LIBHBPLAYER_PATH="tools/viotool/libhbplayer"
+
+#
+# tuning_tool
+#
+export HB_PKG_TUNING_TOOL=y
+export HB_PKG_TUNING_TOOL_PATH="tools/viotool/tuning_tool/"
+
+#
+# provision_tool
+#
+export HB_PKG_PROVISION_TOOL=y
+export HB_PKG_PROVISION_TOOL_PATH="tools/misc_tools/provision_tool/provision_tool"
+
+#
+# prebuilt
+#
+
+#
+# libbpu
+#
+export HB_PKG_LIBBPU=y
+export HB_PKG_LIBBPU_PATH="hardware/minsys-qnx/prebuilt/kconfig/libbpu/"
+
+#
+# Samples Configurations
+#
+
+#
+# samples
+#
+export HB_COMP_SAMPLE=y
+
+#
+# libipcfhal-sample
+#
+export HB_PKG_LIBIPCFHAL_SAMPLE=y
+export HB_PKG_LIBIPCFHAL_SAMPLE_PATH="test/samples/platform_samples/source/S83_Sample/S83E02_Communication/ipc_sample/"
+
+#
+# display-sample
+#
+export HB_PKG_DISPLAY_SAMPLE=y
+export HB_PKG_DISPLAY_SAMPLE_PATH="test/samples/platform_samples/source/S83_Sample/S83E04_Module/display_sample/"
+
+#
+# camera-sample
+#
+export HB_PKG_CAMERA_SAMPLE=y
+export HB_PKG_CAMERA_SAMPLE_HBPLAYER=y
+export HB_PKG_CAMERA_SAMPLE_PATH="test/samples/platform_samples/source/S83_Sample/S83E04_Module/camera_sample/"
+
+#
+# libvio-gdc-sample
+#
+export HB_PKG_LIBVIO_GDC_SAMPLE=y
+export HB_PKG_LIBVIO_GDC_SAMPLE_PATH="test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_sample/"
+
+#
+# libvio-pym-sample
+#
+export HB_PKG_LIBVIO_PYM_SAMPLE=y
+export HB_PKG_LIBVIO_PYM_SAMPLE_PATH="test/samples/platform_samples/source/S83_Sample/S83E04_Module/pym_sample/"
+
+#
+# libvio-isp-sample
+#
+export HB_PKG_LIBVIO_ISP_SAMPLE=y
+export HB_PKG_LIBVIO_ISP_SAMPLE_PATH="test/samples/platform_samples/source/S83_Sample/S83E04_Module/isp_sample/"
+
+#
+# libvio-scenario-sample
+#
+export HB_PKG_LIBVIO_SCENARIO_SAMPLE=y
+export HB_PKG_LIBVIO_SCENARIO_SAMPLE_PATH="test/samples/platform_samples/source/S83_Sample/S83E04_Module/vio_scenario_sample/"
+
+#
+# libvio-stitch-sample
+#
+export HB_PKG_LIBVIO_STITCH_SAMPLE=y
+export HB_PKG_LIBVIO_STITCH_SAMPLE_PATH="test/samples/platform_samples/source/S83_Sample/S83E04_Module/stitch_sample/"
+
+#
+# libvio-gdc-stitch-sample
+#
+export HB_PKG_LIBVIO_GDC_STITCH_SAMPLE=y
+export HB_PKG_LIBVIO_GDC_STITCH_SAMPLE_PATH="test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_stitch_sample/"
+
+#
+# gdc-correctness-sample
+#
+export HB_PKG_GDC_CORRECTNESS_SAMPLE=y
+export HB_PKG_GDC_CORRECTNESS_SAMPLE_PATH="test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/"
+
+#
+# vdsp-sample
+#
+export HB_PKG_VDSP_SAMPLE=y
+export HB_PKG_VDSP_SAMPLE_PATH="test/samples/platform_samples/source/S83_Sample/S83E04_Module/vdsp_sample/"
+
+#
+# libmm-sample
+#
+export HB_PKG_LIBMM_SAMPLE=y
+export HB_PKG_LIBMM_SAMPLE_PATH="test/samples/platform_samples/source/S83_Sample/S83E04_Module/codec_sample"
+
+#
+# gnss-fw-sample
+#
+export HB_PKG_GNSS_FW_SAMPLE=y
+export HB_PKG_GNSS_FW_SAMPLE_PATH="test/samples/platform_samples/source/S83_Sample/S83E04_Module/gnss_sample"
+
+#
+# canhal_sample
+#
+export HB_PKG_CANHAL_SAMPLE=y
+export HB_PKG_CANHAL_SAMPLE_PATH="test/samples/platform_samples/source/S83_Sample/S83E02_Communication/canhal_sample/"
+
+#
+# timesync_sample
+#
+export HB_PKG_TIMESYNC_SAMPLE=y
+export HB_PKG_TIMESYNC_SAMPLE_PATH="test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample"
+
+#
+# libvio-full-link-sample
+#
+export HB_PKG_LIBVIO_FULL_LINK_SAMPLE=y
+export HB_PKG_LIBVIO_FULL_LINK_SAMPLE_PATH="test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/"
+
+#
+# libhbmem-sample
+#
+export HB_PKG_LIBHBMEM_SAMPLE=y
+export HB_PKG_LIBHBMEM_SAMPLE_PATH="test/samples/platform_samples/source/S83_Sample/S83E02_Communication/libhbmem_sample/"
+
+#
+# Hardware Configurations
+#
+
+#
+# hardware
+#
+export HB_COMP_HARDWARE=y
+
+#
+# boardinfo
+#
+export HB_PKG_BOARDINFO=y
+export HB_PKG_BOARDINFO_PATH="hardware/basesys-qnx/boardinfo"
+
+#
+# libof
+#
+export HB_PKG_LIBOF=y
+export HB_PKG_LIBOF_PATH="hardware/basesys-qnx/libof"
+
+#
+# ufs_health
+#
+export HB_PKG_UFS_HEALTH=y
+export HB_PKG_UFS_HEALTH_PATH="hardware/basesys-qnx/ufs"
+
+#
+# libmiscfs
+#
+export HB_PKG_LIBMISCFS=y
+export HB_PKG_LIBMISCFS_PATH="hardware/basesys-qnx/sysfs"
+
+#
+# cpustl
+#
+export HB_PKG_CPUSTL=y
+export HB_PKG_CPUSTL_PATH="hardware/basesys-qnx/cpu/"
+
+#
+# apbtimer
+#
+export HB_PKG_APBTIMER=y
+export HB_PKG_APBTIMER_PATH="hardware/basesys-qnx/apbtimer"
+
+#
+# libregmap
+#
+export HB_PKG_LIBREGMAP=y
+export HB_PKG_LIBREGMAP_PATH="hardware/basesys-qnx/libregmap"
+
+#
+# interrupt
+#
+export HB_PKG_INTERRUPT=y
+export HB_PKG_INTERRUPT_PATH="hardware/basesys-qnx/interrupt"
+
+#
+# libinterrupt
+#
+export HB_PKG_LIBINTERRUPT=y
+export HB_PKG_LIBINTERRUPT_PATH="hardware/basesys-qnx/libinterrupt"
+
+#
+# libfusa
+#
+export HB_PKG_LIBFUSA=y
+export HB_PKG_LIBFUSA_PATH="hardware/basesys-qnx/libfusa-driver"
+
+#
+# Hobot gpio Drivers
+#
+
+#
+# gpio
+#
+export HB_PKG_GPIO=y
+export HB_PKG_GPIO_PATH="hardware/basesys-qnx/gpio"
+
+#
+# Hobot uart_test driver
+#
+
+#
+# uart_test
+#
+export HB_PKG_UART_TEST=y
+export HB_PKG_UART_TEST_PATH="hardware/basesys-qnx/uart"
+
+#
+# Hobot printf Drivers
+#
+
+#
+# pinctrl
+#
+export HB_PKG_PINCTRL=y
+export HB_PKG_PINCTRL_PATH="hardware/basesys-qnx/pinctrl"
+
+#
+# ion
+#
+export HB_PKG_ION=y
+export HB_PKG_ION_PATH="hardware/basesys-qnx/ion"
+
+#
+# ion_client
+#
+export HB_PKG_ION_CLIENT=y
+export HB_PKG_ION_CLIENT_PATH="hardware/basesys-qnx/ion_client"
+
+#
+# Hobot bpu Drivers
+#
+
+#
+# bpu
+#
+export HB_PKG_BPU=y
+export HB_PKG_BPU_PATH="hardware/bpu"
+
+#
+# camsys
+#
+export HB_PKG_CAMSYS=y
+export HB_PKG_CAMSYS_PATH="hardware/camsys"
+
+#
+# videosys
+#
+export HB_PKG_VIDEOSYS=y
+export HB_PKG_VIDEOSYS_PATH="hardware/videosys"
+
+#
+# rtc
+#
+export HB_PKG_RTC=y
+export HB_PKG_RTC_PATH="hardware/basesys-qnx/rtc"
+
+#
+# pps
+#
+export HB_PKG_PPS=y
+export HB_PKG_PPS_PATH="hardware/basesys-qnx/pps"
+
+#
+# ptp
+#
+export HB_PKG_PTP=y
+export HB_PKG_PTP_PATH="hardware/basesys-qnx/ptp"
+
+#
+# libptpclock
+#
+export HB_PKG_LIBPTPCLOCK=y
+export HB_PKG_LIBPTPCLOCK_PATH="hardware/basesys-qnx/libptpclock"
+
+#
+# global_time
+#
+export HB_PKG_GLOBAL_TIME=y
+export HB_PKG_GLOBAL_TIME_PATH="hardware/basesys-qnx/global_time"
+
+#
+# libglobaltime
+#
+export HB_PKG_LIBGLOBALTIME=y
+export HB_PKG_LIBGLOBALTIME_PATH="hardware/basesys-qnx/libglobaltime"
+
+#
+# i2c
+#
+export HB_PKG_I2C=y
+export HB_PKG_I2C_PATH="hardware/basesys-qnx/i2c/j6"
+
+#
+# Hobot fusa_diag_test_1_stl
+#
+
+#
+# fusa_diag_test_1_stl
+#
+# export HB_PKG_FUSA_DIAG_TEST_1_STL is not set
+
+#
+# Hobot fusa_diag_test_2_stl
+#
+
+#
+# fusa_diag_test_2_stl
+#
+# export HB_PKG_FUSA_DIAG_TEST_2_STL is not set
+
+#
+# Hobot fusa_diag_test
+#
+
+#
+# fusa_diag_test
+#
+# export HB_PKG_FUSA_DIAG_TEST is not set
+
+#
+# Hobot fusa Drivers
+#
+
+#
+# fusa
+#
+export HB_PKG_FUSA=y
+export HB_PKG_FUSA_PATH="hardware/fusa"
+
+#
+# optee_service
+#
+export HB_PKG_OPTEE_SERVICE=y
+export HB_PKG_OPTEE_SERVICE_PATH="hardware/basesys-qnx/tee/optee_service"
+
+#
+# Hobot Reboot Drivers
+#
+
+#
+# hb_reboot
+#
+export HB_PKG_HB_REBOOT=y
+export HB_PKG_HB_REBOOT_PATH="hardware/basesys-qnx/hb_reboot"
+
+#
+# Hobot bootloader_log Drivers
+#
+
+#
+# bootloader_log
+#
+export HB_PKG_BOOTLOADER_LOG=y
+export HB_PKG_BOOTLOADER_LOG_PATH="hardware/basesys-qnx/bootloader_log"
+
+#
+# Hobot led driver
+#
+
+#
+# led
+#
+export HB_PKG_LED=y
+export HB_PKG_LED_PATH="hardware/basesys-qnx/leds"
+
+#
+# Hobot pinctrl_util
+#
+
+#
+# pinctrl_util
+#
+export HB_PKG_PINCTRL_UTIL=y
+export HB_PKG_PINCTRL_UTIL_PATH="hardware/basesys-qnx/pinctrl_util"
+
+#
+# Hobot commiucation driver
+#
+
+#
+# commiucation
+#
+export HB_PKG_COMMIUCATION=y
+export HB_PKG_COMMIUCATION_PATH="hardware/basesys-qnx/commiucation"
+
+#
+# watchdog
+#
+export HB_PKG_WATCHDOG=y
+export HB_PKG_WATCHDOG_PATH="hardware/basesys-qnx/watchdog"
+
+#
+# Hobot ddr_monitor Drivers
+#
+
+#
+# ddr_monitor
+#
+export HB_PKG_DDR_MONITOR=y
+export HB_PKG_DDR_MONITOR_PATH="hardware/basesys-qnx/ddr_monitor"
+
+#
+# ipc_instance
+#
+export HB_PKG_IPC_INSTANCE=y
+export HB_PKG_IPC_INSTANCE_PATH="hardware/basesys-common/ipc_instance"
+
+#
+# Hobot Mailbox Drivers
+#
+
+#
+# mailbox
+#
+export HB_PKG_MAILBOX=y
+export HB_PKG_MAILBOX_PATH="hardware/basesys-common/mailbox"
+
+#
+# regmap
+#
+export HB_PKG_REGMAP=y
+export HB_PKG_REGMAP_PATH="hardware/basesys-common/regmap"
+
+#
+# Hobot Remoteproc Drivers
+#
+
+#
+# remoteproc
+#
+export HB_PKG_REMOTEPROC=y
+export HB_PKG_REMOTEPROC_PATH="hardware/basesys-common/remoteproc"
+
+#
+# startup
+#
+export HB_PKG_STARTUP=y
+export HB_PKG_STARTUP_PATH="hardware/minsys-qnx/startup"
+
+#
+# vdspfw
+#
+export HB_PKG_VDSPFW=y
+# export HB_PKG_VDSPFW_USE_REMOTE is not set
+export HB_PKG_VDSPFW_VERSION="1.0.0"
+export HB_PKG_VDSPFW_DEV_DEB=y
+export HB_PKG_VDSPFW_RUNTIME_DEB=y
+export HB_PKG_VDSPFW_SRC_TAR=y
+export HB_PKG_VDSPFW_PATH="vdsp_fw"
+
+#
+# scmi
+#
+export HB_PKG_SCMI=y
+export HB_PKG_SCMI_PATH="hardware/basesys-qnx/scmi"
+
+#
+# reset
+#
+export HB_PKG_RESET=y
+export HB_PKG_RESET_PATH="hardware/basesys-qnx/reset"
+
+#
+# vspiflash
+#
+export HB_PKG_VSPIFLASH=y
+export HB_PKG_VSPIFLASH_PATH="hardware/basesys-qnx/vspiflash"
+
+#
+# bl31_log
+#
+export HB_PKG_BL31_LOG=y
+export HB_PKG_BL31_LOG_PATH="hardware/basesys-qnx/bl31_log"
+
+#
+# Bosch Pakcage Configurations
+#
+
+#
+# vrtes
+#
+export HB_COMP_VRTES=y
+
+#
+# vrte
+#
+export HB_PKG_VRTE=y
+# export HB_PKG_VRTE_USE_REMOTE is not set
+export HB_PKG_VRTE_VERSION="1.0.0"
+export HB_PKG_VRTE_DEV_DEB=y
+export HB_PKG_VRTE_RUNTIME_DEB=y
+# export HB_PKG_VRTE_SRC_TAR is not set
+export HB_PKG_VRTE_PATH="boschadpter/packages/vrte"
+
+#
+# dbg
+#
+export HB_COMP_DBG=y
+
+#
+# secm
+#
+
+#
+# rb_mt
+#
+
+#
+# rbmt
+#
+export HB_PKG_RBMT=y
+export HB_PKG_RBMT_VERSION="1.0.0"
+export HB_PKG_RBMT_DEV_DEB=y
+export HB_PKG_RBMT_RUNTIME_DEB=y
+export HB_PKG_RBMT_PATH="boschadpter/packages/rb_mt"
+
+#
+# Testcase Configurations
+#
+
+#
+# qualitytest
+#
+# export HB_COMP_QUALITYTEST is not set
+
+#
+# bl31-intergrationtest
+#
+
+#
+# S02E02_UBOOT-intergrationtest
+#
+
+#
+# S03E01_MMC-intergrationtest
+#
+
+#
+# ufs-test
+#
+
+#
+# bpu-api-test
+#
+
+#
+# bpu-intergration-test
+#
+
+#
+# timesync_sample_intergrationtest
+#
+
+#
+# vdsp-test
+#
+
+#
+# vdsp-api-test
+#
+
+#
+# hsm-engine-test
+#
+
+#
+# hb-crypto-test
+#
+
+#
+# keymaster-test
+#
+
+#
+# otfcrc-test
+#
+
+#
+# hb-hsm-test
+#
+
+#
+# armce-test
+#
+
+#
+# optee-test
+#
+
+#
+# libhbhsm-test
+#
+
+#
+# libhbcrypto-test
+#
+
+#
+# otfcrc-api-test
+#
+
+#
+# libmm-test
+#
+
+#
+# libmm-apitest
+#
+
+#
+# libvio-test
+#
+export HB_PKG_LIBVIO_TEST=y
+export HB_PKG_LIBVIO_TEST_PATH="test/qualitytest/source/S09_VPS/intergrationtest/"
+
+#
+# libvio-api-test
+#
+
+#
+# libcam-api-test
+#
+
+#
+# libcam-test
+#
+
+#
+# gpu-api-test
+#
+
+#
+# gpu-test
+#
+
+#
+# display-test
+#
+
+#
+# display-api-test
+#
+
+#
+# libhbpciehl-test
+#
+
+#
+# libhbpcie-test
+#
+
+#
+# eth-test
+#
+
+#
+# perflock-api-test
+#
+
+#
+# powerctl-api-test
+#
+
+#
+# PM-intergrationtest
+#
+
+#
+# spi-test
+#
+
+#
+# i2c-test
+#
+
+#
+# cpu-test
+#
+
+#
+# timer-test
+#
+
+#
+# watchdog-test
+#
+
+#
+# irq-router-test
+#
+
+#
+# smmu-test
+#
+
+#
+# libipcfhal-test
+#
+
+#
+# librpmsg-test
+#
+
+#
+# ipc-test
+#
+
+#
+# hwspinlock-test
+#
+
+#
+# libipcapi-test
+#
+
+#
+# rpmsg-test
+#
+
+#
+# regmap-intergrationtest
+#
+
+#
+# diagnose-test
+#
+
+#
+# os-test
+#
+
+#
+# libupdate-api-test
+#
+
+#
+# libhbmem-test
+#
+
+#
+# libhbmem-api-test
+#
+
+#
+# securestorage-test
+#
+
+#
+# securestorage-api-test
+#
+
+#
+# log-test
+#
+
+#
+# log-api-test
+#
+
+#
+# libtimesynchal-api-test
+#
+
+#
+# libhbcanhal-intergrationtest
+#
+
+#
+# vspiflash-test
+#
+
+#
+# debug-test
+#
+
+#
+# libhbcgroup-intergrationtest
+#
+
+#
+# performace-test
+#
+
+#
+# libhbcgroup-api-test
+#
+
+#
+# osal-test
+#
+
+#
+# stl-test
+#
+
+#
+# mdma-test
+#
+
+#
+# pdma-test
+#
+
+#
+# Qualification Configurations
+#
+
+#
+# qualification test
+#
+# export HB_COMP_QUALIFICATION_TEST is not set
+
+#
+# sdk
+#
+export HR_SDK_ENABLE="false"
+export SDK_CONFIG="${SRC_SDK_CONFIG_DIR}/SDK_config.json"
+
+#
+# ota
+#
+export ECC_P256_PRI_KEY="${SRC_OTA_TOOLS_DIR}/keys/p256.key"
+export BOARD_CONFIG="j6e_midtrim_debug_defconfig"
+export QNX_HOST=/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/host/linux/x86_64
+export QNX_TARGET=/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx
+export MAKEFLAGS=-I/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/usr/include

@@ -36,14 +36,14 @@ using bosch::bsw::swupdate::com::EventId;
 
 FuncId FuncIdle::ucmTransferStart(const Message& msg) const
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
     m_paraRef.dataMgr->reset();
     return FuncId::kCampaign;
 }
 
 FuncId FuncIdle::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     if (m_funcMap.count(msgId) != 0UL) {
         return m_funcMap[msgId](msg);
     }
@@ -63,26 +63,26 @@ FuncId FuncIdle::ucmGetUpgradeResult(const Message& msg) const
 /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
 FuncId FuncIdle::ucmActivate(const Message& msg)
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
 
     return FuncId::kCampaign;
 }
 
 FuncId FuncIdle::ucmRevert(const Message& msg)
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
     return FuncId::kCampaign;
 }
 
 FuncId FuncIdle::ucmRollback(const Message& msg)
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
     return FuncId::kCampaign;
 }
 
 FuncId FuncIdle::ucmFinish(const Message& msg)
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
     return FuncId::kCampaign;
 }
 

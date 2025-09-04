@@ -71,6 +71,8 @@ enum class EventId : UInt16
     EventParameterUpdaterProvider = 35U,
     EventParameterFunctionManager = 36U,
     EventBootChainProvider = 37U,
+    EventFunctionManager_UCMM = 38U,
+    EventFunctionManager_UCM = 39U,
 };
 
 using SrcEventId = EventId;
@@ -118,6 +120,8 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const EventId& ev
             {EventId::EventParameterUpdaterProvider, "EventParameterUpdaterProvider"},
             {EventId::EventParameterFunctionManager, "EventParameterFunctionManager"},
             {EventId::EventBootChainProvider, "EventBootChainProvider"},
+            {EventId::EventFunctionManager_UCMM, "FunctionManagerUCMM"},
+            {EventId::EventFunctionManager_UCM, "FunctionManagerUCM"},
         };
 
     if (eventmap.count(eventId) != 0) {

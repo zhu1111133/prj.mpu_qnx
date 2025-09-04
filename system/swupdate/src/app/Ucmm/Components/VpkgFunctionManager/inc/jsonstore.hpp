@@ -66,7 +66,7 @@ protected:
 public:
     /// Constructor.
     explicit JsonStorer(ComponentParameterRef& paraRef)
-        : JsonStorerInterface{}
+        : JsonStorerInterface()
         , m_paraRef{paraRef}
     {
     }

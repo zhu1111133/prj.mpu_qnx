@@ -68,7 +68,6 @@ private:
     PhaseId changeSts(const StsId stsId);
     PhaseId daUpgradeStart(const Message& msg);
     PhaseId diagUpgradeStart(const Message& msg);
-    //PhaseId daFinish(const Message& msg);
     PhaseId getVariantInfoRes(Message& msg);
     PhaseId vehicleStatusCheckReq(const Message& msg);
     PhaseId vehicleStatusCheckRes(Message& msg);
@@ -84,10 +83,10 @@ private:
     void setFingerInfo() const;
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "PhaseCheck"; }
+    inline const Char* logComponentName() const { return "OTA_C PhaseCheck"; }
 
 private:
-    PhaseIdMap<StsId> m_phaseIdMap{
+    PhaseIdMap<StsId> m_phaseIdMap = {
         {StsId::kIdle, PhaseId::kIdle},
         {StsId::kSecurityCheck, PhaseId::kIdle},
         {StsId::kModeRestore, PhaseId::kActivating},
@@ -96,17 +95,16 @@ private:
         {StsId::kReverting, PhaseId::kReverting},
     };
 
-    PhaseMap m_idleMap{
+    PhaseMap m_idleMap = {
         {MsgId::kError, std::bind(&CampaignPhaseCheck::Error, this, std::placeholders::_1)},
         {MsgId::kDaUpgradeStart, std::bind(&CampaignPhaseCheck::daUpgradeStart, this, std::placeholders::_1)},
         {MsgId::kDiagVerifyCheck, std::bind(&CampaignPhaseCheck::verifyCheckReq, this, std::placeholders::_1)},
         {MsgId::kDiagUpgradeStart, std::bind(&CampaignPhaseCheck::diagUpgradeStart, this, std::placeholders::_1)},
         {MsgId::kStmEnterUpdateMode, std::bind(&CampaignPhaseCheck::postStatusCheckReq, this, std::placeholders::_1)},
         {MsgId::kStmExitUpdateMode, std::bind(&CampaignPhaseCheck::restoreUpdateCampaign, this, std::placeholders::_1)},
-        //{MsgId::kDaFinishAndReboot, std::bind(&CampaignPhaseCheck::daFinish, this, std::placeholders::_1)},
     };
 
-    PhaseMap m_checkingMap{
+    PhaseMap m_checkingMap = {
         {MsgId::kError, std::bind(&CampaignPhaseCheck::Error, this, std::placeholders::_1)},
         {MsgId::kFuncGetVariantInfo, std::bind(&CampaignPhaseCheck::getVariantInfoRes, this, std::placeholders::_1)},
         {MsgId::kSecurityCheck, std::bind(&CampaignPhaseCheck::verifyCheckRes, this, std::placeholders::_1)},
@@ -114,12 +112,12 @@ private:
         {MsgId::kSecurityLifeCycle, std::bind(&CampaignPhaseCheck::securityLifeCycleRes, this, std::placeholders::_1)},
     };
 
-    PhaseMap m_ModeChangeMap{
+    PhaseMap m_ModeChangeMap = {
         {MsgId::kError, std::bind(&CampaignPhaseCheck::Error, this, std::placeholders::_1)},
         {MsgId::kFuncChangeSystemMode, std::bind(&CampaignPhaseCheck::systemModeChangeRes, this, std::placeholders::_1)},
     };
 
-    Map<StsId, PhaseMap> m_stsMap{
+    Map<StsId, PhaseMap> m_stsMap = {
         {StsId::kIdle, m_idleMap},
         {StsId::kChecking, m_checkingMap},
         {StsId::kModeChange, m_ModeChangeMap},

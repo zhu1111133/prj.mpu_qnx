@@ -35,6 +35,15 @@ namespace bsw
 {
 namespace otaclient
 {
+static constexpr UInt16 DID_BOOT_SOFTWARE_IDENTIFIER = 0xF180;
+static constexpr UInt16 DID_SPARE_PART_NUMBER = 0xF187;
+static constexpr UInt16 DID_ECU_SOFTWARE_VERION_NUMBER = 0xF189;
+static constexpr UInt16 DID_ECU_HARDWARE_VERSION_NUMBER = 0xF089;
+static constexpr UInt16 DID_LOGISTIC_SOFTWARE_PART_NUMBER = 0xF013;
+static constexpr UInt16 DID_SUPPLIER_IDENTIFIER = 0xF18A;
+static constexpr UInt16 DID_SERIAL_NUMBER = 0xF18C;
+static constexpr UInt16 DID_VIN_DATA_IDENTIFIER = 0xF190;
+
 using swupdate::com::ErrorCode;
 using swupdate::com::Message;
 using swupdate::com::MessageInfo;
@@ -73,7 +82,7 @@ using UpgradeStartOutput = MessageHttp;
 using NotifyFinishOutput = MessageHttp;
 using GetActiveBootChainOutput = MessageHttp;
 using ChangeBootChainOutput = MessageHttp;
-using FinishAndRebootOutput = MessageHttp;
+using RebootOutput = MessageHttp;
 using GetProgressOutput = MessageHttp;
 using NotifyResultOutput = MessageHttp;
 
@@ -88,7 +97,7 @@ class MessageSubDa : public Message
 {
 public:
     explicit MessageSubDa(const MessageInfo& msgInfo)
-        : Message{msgInfo}
+        : Message(msgInfo)
     {
     }
 };
@@ -97,7 +106,7 @@ class DaGetReadyReq : public MessageSubDa
 {
 public:
     DaGetReadyReq()
-        : MessageSubDa{MessageInfo(MsgType::kPrcReq, MsgId::kDaGetReady)}
+        : MessageSubDa(MessageInfo(MsgType::kPrcReq, MsgId::kDaGetReady))
     {
     }
 };
@@ -106,7 +115,7 @@ class DaGetReadyRes : public MessageSubDa
 {
 public:
     explicit DaGetReadyRes(Bool ready)
-        : MessageSubDa{MessageInfo(MsgType::kPrcRes, MsgId::kDaGetReady)}
+        : MessageSubDa(MessageInfo(MsgType::kPrcRes, MsgId::kDaGetReady))
         , m_ready{ready}
     {
     }
@@ -123,7 +132,7 @@ class DaGetResultReq : public MessageSubDa
 {
 public:
     DaGetResultReq()
-        : MessageSubDa{MessageInfo(MsgType::kPrcReq, MsgId::kDaGetResult)}
+        : MessageSubDa(MessageInfo(MsgType::kPrcReq, MsgId::kDaGetResult))
     {
     }
 };
@@ -141,10 +150,10 @@ public:
     };
     /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
     DaGetResultRes(DaGetResultDef upgradeResultType, String detailinfo, ErrorCode errorcode)
-        : MessageSubDa{MessageInfo(MsgType::kPrcRes, MsgId::kDaGetResult)}
-        , m_result{std::move(upgradeResultType)}
+        : MessageSubDa(MessageInfo(MsgType::kPrcRes, MsgId::kDaGetResult))
+        , m_result(std::move(upgradeResultType))
         , m_detailInfo(std::move(detailinfo))
-        , m_errorCode{std::move(errorcode)}
+        , m_errorCode(std::move(errorcode))
     {
     }
     DaGetResultDef getResult() const
@@ -152,7 +161,7 @@ public:
         return m_result;
     }
 
-    String getDetailInfo() const
+    const String& getDetailInfo() const
     {
         return m_detailInfo;
     }
@@ -211,13 +220,13 @@ public:
     };
 
     DaGetResultInd(DaGetResultDef upgradeResultType, String detailinfo, ErrorCode errorcode, UpgradeResultType detailResultType, Percent percent, Bool needNotifyResult)
-        : MessageSubDa{MessageInfo(MsgType::kEvtInd, MsgId::kDaGetResultInd)}
-        , m_daResult{upgradeResultType}
+        : MessageSubDa(MessageInfo(MsgType::kEvtInd, MsgId::kDaGetResultInd))
+        , m_daResult(upgradeResultType)
         , m_detailInfo(std::move(detailinfo))
-        , m_errorCode{std::move(errorcode)}
-        , m_detailResultType{std::move(detailResultType)}
-        , m_percent{std::move(percent)}
-        , m_needNotifyResult{needNotifyResult}
+        , m_errorCode(std::move(errorcode))
+        , m_detailResultType(std::move(detailResultType))
+        , m_percent(std::move(percent))
+        , m_needNotifyResult(needNotifyResult)
     {
     }
 
@@ -290,7 +299,7 @@ public:
         return m_daResult;
     }
 
-    String getDetailInfo() const
+    const String& getDetailInfo() const
     {
         return m_detailInfo;
     }
@@ -327,7 +336,7 @@ class DaGetProgressReq : public MessageSubDa
 {
 public:
     DaGetProgressReq()
-        : MessageSubDa{MessageInfo(MsgType::kPrcReq, MsgId::kDaGetProgress)}
+        : MessageSubDa(MessageInfo(MsgType::kPrcReq, MsgId::kDaGetProgress))
     {
     }
 };
@@ -335,9 +344,9 @@ public:
 class DaGetInfoReq : public MessageSubDa
 {
 public:
-    explicit DaGetInfoReq(UInt16 didKey)
-        : MessageSubDa{MessageInfo(MsgType::kPrcReq, MsgId::kDaGetInfo)}
-        , m_didKey{didKey}
+    DaGetInfoReq(UInt16 didKey)
+        : MessageSubDa(MessageInfo(MsgType::kPrcReq, MsgId::kDaGetInfo))
+        , m_didKey(didKey)
     {
     }
     UInt16 getDidKey() const
@@ -352,9 +361,9 @@ private:
 class DaGetInfoRes : public MessageSubDa
 {
 public:
-    DaGetInfoRes(UInt16 didKey, const String& softwareVersionNumber, const String& hardwareNumber, const String& bootSoftwareIdentification, const String& serialNumber, const String& sparePartNumber, const String& supplierIdentifier, const String& logisticSoftwarePartNumber, const String& vinDataIdentifier, const String& packageHash)
-        : MessageSubDa{MessageInfo(MsgType::kPrcRes, MsgId::kDaGetInfo)}
-        , m_didKey{didKey}
+    DaGetInfoRes(UInt16 didKey, const String& softwareVersionNumber, const String& hardwareNumber, const String& bootSoftwareIdentification, const String& serialNumber, const String& sparePartNumber, const String& supplierIdentifier, const String& logisticSoftwarePartNumber, const String& vinDataIdentifier)
+        : MessageSubDa(MessageInfo(MsgType::kPrcRes, MsgId::kDaGetInfo))
+        , m_didKey(didKey)
         , m_softwareVersionNumber{softwareVersionNumber}
         , m_hardwareNumber{hardwareNumber}
         , m_bootSoftwareIdentification{bootSoftwareIdentification}
@@ -363,82 +372,74 @@ public:
         , m_supplierIdentifier{supplierIdentifier}
         , m_logisticSoftwarePartNumber{logisticSoftwarePartNumber}
         , m_vinDataIdentifier{vinDataIdentifier}
-        , m_packageHash{packageHash}
     {
     }
     UInt16 getDidKey() const
     {
         return m_didKey;
     }
-    String getSoftwareVersionNumber() const
+    const String& getSoftwareVersionNumber() const
     {
         return m_softwareVersionNumber;
     }
-    String getHardwareNumber() const
+    const String& getHardwareNumber() const
     {
         return m_hardwareNumber;
     }
-    String getBootSoftwareIdentification() const
+    const String& getBootSoftwareIdentification() const
     {
         return m_bootSoftwareIdentification;
     }
-    String getSerialNumber() const
+    const String& getSerialNumber() const
     {
         return m_serialNumber;
     }
-    String getSparePartNumber() const
+    const String& getSparePartNumber() const
     {
         return m_sparePartNumber;
     }
-    String getSupplierIdentifier() const
+    const String& getSupplierIdentifier() const
     {
         return m_supplierIdentifier;
     }
-    String getLogisticSoftwarePartNumber() const
+    const String& getLogisticSoftwarePartNumber() const
     {
         return m_logisticSoftwarePartNumber;
     }
-    String getVinDataIdentifier() const
+    const String& getVinDataIdentifier() const
     {
         return m_vinDataIdentifier;
-    }
-    String getPackageHash() const
-    {
-        return m_packageHash;
     }
 
 private:
     UInt16 m_didKey;
-    String m_softwareVersionNumber{"00.10.00"};                // DID: 0xF189 Variant service
-    String m_hardwareNumber{"0.0.1"};                          // DID: 0xF089 board id Mapping
-    String m_bootSoftwareIdentification{"FF"};                 // DID:0xF180 MCU
-    String m_serialNumber{"FF"};                               // DID:0xF18C Persistency
-    String m_sparePartNumber{"702000045AA"};                   // DID:0xF187 persistency
-    String m_supplierIdentifier{"1ME"};                        // DID: 0xF18A Variant service
-    String m_logisticSoftwarePartNumber{"FF"};                 // DID: 0xF013 logistic software part number
-    String m_vinDataIdentifier{"FF"};                          // DID: 0xF190 vin
-    String m_packageHash{"FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"};  // DID: 0xF162 package hash
+    String m_softwareVersionNumber{"00.10.00"};  // DID: 0xF189 Variant service
+    String m_hardwareNumber{"0.0.1"};            // DID: 0xF089 board id Mapping
+    String m_bootSoftwareIdentification{"FF"};   // DID:0xF180 MCU
+    String m_serialNumber{"FF"};                 // DID:0xF18C Persistency
+    String m_sparePartNumber{"702000045AA"};     // DID:0xF187 persistency
+    String m_supplierIdentifier{"1ME"};          // DID: 0xF18A Variant service
+    String m_logisticSoftwarePartNumber{"FF"};   // DID: 0xF013 logistic software part number
+    String m_vinDataIdentifier{"FF"};            // DID: 0xF190 vin
 };
 
 class DaUpgradeStartReq : public MessageSubDa
 {
 public:
-    DaUpgradeStartReq(const String& jsonStr, Bool checkVehicleConditionIndependently, Bool verifySignIndependently, Bool rebootIndependently, Bool rebootAfterActivate, Bool autoFinish)
-        : MessageSubDa{MessageInfo(MsgType::kPrcReq, MsgId::kDaUpgradeStart)}
+    DaUpgradeStartReq(const String& jsonStr, Bool checkVehicleConditionIndependently, Bool verifySignIndependently, Bool rebootIndependently, Bool rebootAfterActivate)
+        : MessageSubDa(MessageInfo(MsgType::kPrcReq, MsgId::kDaUpgradeStart))
         , m_jsonStr{jsonStr}
         , m_checkVehicleConditionIndependentlyFlag{checkVehicleConditionIndependently}
         , m_verifySignIndependentlyFlag{verifySignIndependently}
         , m_rebootIndependentlyAfterUpdateFlag{rebootIndependently}
         , m_rebootAfterActivateFlag{rebootAfterActivate}
-        , m_autoFinishFlag{autoFinish}
     {
     }
-    String getJsonStr() const { return m_jsonStr; }
+    const String& getJsonStr() const { return m_jsonStr; }
     Bool getCheckVehicleConditionIndependentlyFlag() const { return m_checkVehicleConditionIndependentlyFlag; }  // DoIp case would call check vehicle condition independently, then call upgrade, while OTA case would do check vehicle condition and upgrade together.
     Bool getVerifySignIndependentlyFlag() const { return m_verifySignIndependentlyFlag; }                        // DoIp case would call verify signature independently, then call upgrade, while OTA case would do verification and upgrade together.
     Bool getRebootIndependentlyAfterUpdateFlag() const { return m_rebootIndependentlyAfterUpdateFlag; }          // DoIp case would reboot system after UPDATE finishes independently, for this case, OTAClient does not need to reboot system.
     Bool getRebootAfterActivateFlag() const { return m_rebootAfterActivateFlag; }                                // DoIp case: the vflash/tester does not reboot system after ACTIVATE finishes. WORKAROUND: reboot system in OTAClient. While OTA case, CarOTA would trigger clearDtc and we reboot system in that function.
-    Bool getAutoFinishFlag() const { return m_autoFinishFlag; }                                                  // DoIp case: OTAClient would finish after activate automatically, OTA case: finish is trigger by Lion
 
 private:
     String m_jsonStr;
@@ -446,14 +447,13 @@ private:
     Bool m_verifySignIndependentlyFlag;
     Bool m_rebootIndependentlyAfterUpdateFlag;
     Bool m_rebootAfterActivateFlag;
-    Bool m_autoFinishFlag;
 };
 
 class DaUpgradeStartRes : public MessageSubDa
 {
 public:
     DaUpgradeStartRes()
-        : MessageSubDa{MessageInfo(MsgType::kPrcRes, MsgId::kDaUpgradeStart)}
+        : MessageSubDa(MessageInfo(MsgType::kPrcRes, MsgId::kDaUpgradeStart))
     {
     }
 };
@@ -462,13 +462,11 @@ class DaNotifyFinishReq : public MessageSubDa
 {
 public:
     explicit DaNotifyFinishReq(ActionVectorType actionList)
-        : MessageSubDa{MessageInfo(MsgType::kPrcReq, MsgId::kDaNotifyFininsh)}
+        : MessageSubDa(MessageInfo(MsgType::kPrcReq, MsgId::kDaNotifyFininsh))
         , m_actionList(std::move(actionList))
     {
     }
-    // for fixing qacpp-6.2.0:4619
-    void getActionList() && = delete;
-    const ActionVectorType& getActionList() const&
+    const ActionVectorType& getActionList() const
     {
         return m_actionList;
     }
@@ -481,7 +479,7 @@ class DaNotifyFinishRes : public MessageSubDa
 {
 public:
     DaNotifyFinishRes()
-        : MessageSubDa{MessageInfo(MsgType::kPrcRes, MsgId::kDaNotifyFininsh)}
+        : MessageSubDa(MessageInfo(MsgType::kPrcRes, MsgId::kDaNotifyFininsh))
     {
     }
 };
@@ -490,7 +488,7 @@ class DaGetActiveBootChainReq : public MessageSubDa
 {
 public:
     explicit DaGetActiveBootChainReq()
-        : MessageSubDa{MessageInfo(MsgType::kPrcReq, MsgId::kDaGetActiveBootChain)}
+        : MessageSubDa(MessageInfo(MsgType::kPrcReq, MsgId::kDaGetActiveBootChain))
     {
     }
 };
@@ -499,14 +497,12 @@ class DaGetActiveBootChainRes : public MessageSubDa
 {
 public:
     explicit DaGetActiveBootChainRes(const String& activeBootChain)
-        : MessageSubDa{MessageInfo(MsgType::kPrcRes, MsgId::kDaGetActiveBootChain)}
+        : MessageSubDa(MessageInfo(MsgType::kPrcRes, MsgId::kDaGetActiveBootChain))
         , m_activeBootChain(activeBootChain)
     {
     }
 
-    // for fixing qacpp-6.2.0:4619
-    void getActiveBootChain() && = delete;
-    const String& getActiveBootChain() const&
+    const String& getActiveBootChain() const
     {
         return m_activeBootChain;
     }
@@ -519,7 +515,7 @@ class DaChangeBootChainReq : public MessageSubDa
 {
 public:
     explicit DaChangeBootChainReq()
-        : MessageSubDa{MessageInfo(MsgType::kPrcReq, MsgId::kDaChangeBootChain)}
+        : MessageSubDa(MessageInfo(MsgType::kPrcReq, MsgId::kDaChangeBootChain))
     {
     }
 };
@@ -528,8 +524,8 @@ class DaChangeBootChainRes : public MessageSubDa
 {
 public:
     explicit DaChangeBootChainRes(Bool result)
-        : MessageSubDa{MessageInfo(MsgType::kPrcRes, MsgId::kDaChangeBootChain)}
-        , m_result{result}
+        : MessageSubDa(MessageInfo(MsgType::kPrcRes, MsgId::kDaChangeBootChain))
+        , m_result(result)
     {
     }
 
@@ -542,20 +538,20 @@ private:
     Bool m_result;
 };
 
-class DaFinishAndRebootReq : public MessageSubDa
+class DaRebootReq : public MessageSubDa
 {
 public:
-    explicit DaFinishAndRebootReq()
-        : MessageSubDa{MessageInfo(MsgType::kPrcReq, MsgId::kDaFinishAndReboot)}
+    explicit DaRebootReq()
+        : MessageSubDa(MessageInfo(MsgType::kPrcReq, MsgId::kDaFinishAndReboot))
     {
     }
 };
 
-class DaFinishAndRebootRes : public MessageSubDa
+class DaRebootRes : public MessageSubDa
 {
 public:
-    explicit DaFinishAndRebootRes()
-        : MessageSubDa{MessageInfo(MsgType::kPrcRes, MsgId::kDaFinishAndReboot)}
+    explicit DaRebootRes()
+        : MessageSubDa(MessageInfo(MsgType::kPrcRes, MsgId::kDaFinishAndReboot))
     {
     }
 };
@@ -564,8 +560,8 @@ class DaNotifyResultReq : public MessageSubDa
 {
 public:
     explicit DaNotifyResultReq(DaGetResultInd::DaInstallErrorCode errorCode)
-        : MessageSubDa{MessageInfo(MsgType::kPrcReq, MsgId::kDaNotifyResult)}
-        , m_result{errorCode}
+        : MessageSubDa(MessageInfo(MsgType::kPrcReq, MsgId::kDaNotifyResult))
+        , m_result(errorCode)
     {
     }
 
@@ -582,7 +578,7 @@ class DaNotifyResultRes : public MessageSubDa
 {
 public:
     explicit DaNotifyResultRes()
-        : MessageSubDa{MessageInfo(MsgType::kPrcRes, MsgId::kDaNotifyResult)}
+        : MessageSubDa(MessageInfo(MsgType::kPrcRes, MsgId::kDaNotifyResult))
     {
     }
 };

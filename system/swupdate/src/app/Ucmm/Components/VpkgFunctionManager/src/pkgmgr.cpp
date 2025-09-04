@@ -91,7 +91,7 @@ bool PkgMgr::regSwp(const SwNameType& name, const String& ucmid, const SwpVer& v
 void PkgMgr::unregSwp(const ARATypes::TransferIdType& tid)
 {
     if (m_swpTidMap.count(tid) != 0U) {
-        const auto name = getSwName(tid);
+        auto name = getSwName(tid);
         std::ignore = m_swpTidMap.erase(tid);
         std::ignore = m_swpMap.erase(name);
     }

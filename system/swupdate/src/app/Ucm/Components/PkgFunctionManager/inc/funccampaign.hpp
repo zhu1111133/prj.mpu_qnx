@@ -44,7 +44,7 @@ public:
     /// Explicit parameterized constructor
     /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
     FuncCampaign(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-        : FunctionBase{paraRef, FuncId::kCampaign, event}
+        : FunctionBase(paraRef, FuncId::kCampaign, event)
         , m_pkgMgr{pkgMgr}
     {
         Log_Debug(m_paraRef.log) << "create FuncCampaign";
@@ -77,14 +77,14 @@ private:
     CampaignPhaseBase::Ptr buildPhase(const PhaseId phaseId);
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "FuncCampaign"; }
+    inline const Char* logComponentName() const { return "UCM FuncCampaign"; }
 
 private:
     PhaseId m_phaseId{PhaseId::kIdle};        /// phase ID
     PkgMgr::Ptr m_pkgMgr;                     /// package manager object
     CampaignPhaseBase::Ptr m_phase{nullptr};  /// unique pointer object for CampaignPhaseBase
 
-    Map<MsgId, std::function<FuncId(Message&)>> m_funcMap{};
+    Map<MsgId, std::function<FuncId(Message&)>> m_funcMap = {};
 };
 }  // namespace ucm
 }  // namespace bsw

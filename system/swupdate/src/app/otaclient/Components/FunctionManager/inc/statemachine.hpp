@@ -96,7 +96,8 @@ private:
 private:
     State currentState{State::kInvalid};                      /// state variable
     callback_tuple callback_array[input_size][state_size]{};  /// callback array
-    mutable std::mutex stateMutex{};                          /// mutex object
+//    mutable std::mutex stateMutex{};                          /// mutex object
+    mutable std::mutex stateMutex;                          /// mutex object
 };
 
 }  // namespace otaclient

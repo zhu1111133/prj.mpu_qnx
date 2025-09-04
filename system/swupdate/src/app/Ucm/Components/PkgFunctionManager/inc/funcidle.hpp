@@ -48,7 +48,7 @@ public:
     /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
     /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
     FuncIdle(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-        : FunctionBase{paraRef, FuncId::kIdle, event}
+        : FunctionBase(paraRef, FuncId::kIdle, event)
         , m_pkgMgr{pkgMgr}
     {
         Log_Debug(m_paraRef.log) << "create FuncIdle";
@@ -82,7 +82,7 @@ private:
     FuncId getVariantInfoRes(Message& msg) const;
 
 private:
-    Map<MsgId, std::function<FuncId(Message&)>> m_funcMap{
+    Map<MsgId, std::function<FuncId(Message&)>> m_funcMap = {
         {MsgId::kError, std::bind(&FuncIdle::Error, this, std::placeholders::_1)},  /// function map kError: FuncIdle::Error
         {MsgId::kPmTransferStart, std::bind(&FuncIdle::ucmTransferStart, this, std::placeholders::_1)},
         {MsgId::kPmGetUpgradeResult, std::bind(&FuncIdle::ucmGetUpgradeResult, this, std::placeholders::_1)},

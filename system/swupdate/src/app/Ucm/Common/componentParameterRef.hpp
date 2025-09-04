@@ -17,12 +17,13 @@
 /// @version
 /// @remarks
 
-#ifndef COMPONENT_PARAMETER_REF_HPP
-#define COMPONENT_PARAMETER_REF_HPP
+#ifndef COMPONENT_PARAMETER_REF_HPP_UCM
+#define COMPONENT_PARAMETER_REF_HPP_UCM
 #include "logcontextcapturer.hpp"
-#include "otapersistence.hpp"
-#include "datamgr.hpp"
-
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucm/Common/otapersistence.hpp
+#include "Ucm/Common/otapersistence.hpp"
+#include "Ucm/Components/PkgFunctionManager/inc/datamgr.hpp"
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucm/Components/PkgFunctionManager/inc/datamgr.hpp
 namespace bosch
 {
 namespace bsw
@@ -32,9 +33,9 @@ namespace ucm
 struct ComponentParameterRef
 {
     ComponentParameterRef(bosch::bsw::swupdate::log::Logger::Ptr& log, bosch::bsw::swupdate::per::Persistence::Ptr& per, DataMgr::Ptr& dataMgr)
-        : log{log}
-        , persistence{per}
-        , dataMgr{dataMgr}
+        : log(log)
+        , persistence(per)
+        , dataMgr(dataMgr)
     {
     }
     bosch::bsw::swupdate::log::Logger::Ptr& log;

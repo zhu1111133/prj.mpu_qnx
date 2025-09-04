@@ -17,6 +17,8 @@
 /// @version
 /// @remarks
 
+#include <cstring>
+
 #include "configstorer.hpp"
 
 namespace bosch
@@ -68,14 +70,14 @@ bool ConfigStorer::AddNotificationStateValue(const char* value)
 
 bool ConfigStorer::AddSafetyPolicyValue(const char* value)
 {
-    const String sfty_policy = value;
+    String sfty_policy = value;
     m_vehicle_rollout_step_obj.set_safety_policy(sfty_policy);
     return true;
 }
 
 bool ConfigStorer::AddUcmValue(const char* value)
 {
-    const String id = value;
+    String id = value;
     m_ucm_step_obj.set_ucm(id);
     return true;
 }
@@ -90,7 +92,7 @@ bool ConfigStorer::AddActivationSwitchValue(const bool value)
 /* RULECHECKER_comment(1,1, check_member_function_missing_const, "false positive, see PWI #35782", false); */
 bool ConfigStorer::AddProcessValue(const char* value)
 {
-    const String proc = value;
+    String proc = value;
     m_software_package_step_obj.set_process(proc);
     return true;
 }
@@ -122,7 +124,7 @@ bool ConfigStorer::AddStoringValue(const char* value)
 /* RULECHECKER_comment(1,1, check_member_function_missing_const, "false positive, see PWI #35782", false); */
 bool ConfigStorer::AddSoftwarePackageNameValue(const char* value)
 {
-    const String name = value;
+    String name = value;
     m_software_package_obj.set_name(name);
     return true;
 }
@@ -149,8 +151,8 @@ void ConfigStorer::PushBackSoftwarePackageObj(void)
 {
     m_software_package_storing_obj.set_software_package(m_software_package_obj);
     // reset object
-    const String name = "";
-    constexpr Double value = 0.0;
+    String name = "";
+    Double value = 0.0;
     m_software_package_obj.set_name(name);
     m_software_package_obj.set_size(value);
 }
@@ -167,7 +169,7 @@ void ConfigStorer::PushBackSoftwarePackageStepObj(void)
 {
     m_ucm_step_obj.set_software_package_step(m_software_package_step_obj);
     // reset object
-    const String proc = "";
+    String proc = "";
     m_software_package_step_obj.set_activation_switch(false);
     m_software_package_step_obj.set_process(proc);
     m_software_package_step_obj.get_transfer().clear();
@@ -178,7 +180,7 @@ void ConfigStorer::PushBackUcmStepObj(void)
 {
     m_vehicle_rollout_step_obj.set_ucm_processing(m_ucm_step_obj);
     // reset object
-    const String id = "";
+    String id = "";
     m_ucm_step_obj.set_ucm(id);
     m_ucm_step_obj.get_software_package_step().clear();
 }

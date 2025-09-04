@@ -24,7 +24,7 @@
 #include "typesdefine.hpp"
 #include "message.hpp"
 #include "event.hpp"
-#include "componentParameterRef.hpp"
+#include "otaclient/Common/componentParameterRef.hpp"
 
 namespace bosch
 {

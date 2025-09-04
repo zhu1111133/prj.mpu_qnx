@@ -28,7 +28,7 @@ namespace bsw
 {
 namespace ota_const
 {
-constexpr UInt64 EXTRA_SPACE = 50 * 1024 * 1024;  // bytes, 50M for log increase during extracting packages
+const UInt64 EXTRA_SPACE = 50 * 1024 * 1024;  // bytes, 50M for log increase during extracting packages
 const String VEHICLE_GEAR = "Gear";
 const String VEHICLE_SPEED = "Speed";
 const String UCM_PROCESS_NAME = "Exe_PkgManager";
@@ -51,14 +51,15 @@ const String INIT_COMPONENT_DRIVEUPDATE = "DriveUpdate";
 
 const String SWPKG_NAME_PREFIX = "app_";
 
-constexpr UInt64 INIT_BLOCK_COUNTER = 1;
+const UInt64 INIT_BLOCK_COUNTER = 1;
 
-constexpr UInt64 MAX_RECEIVED_DATA_BUFFER_SIZE = 2 * 1024 * 1024;  // 2M
+const UInt64 MAX_RECEIVED_DATA_BUFFER_SIZE = 2 * 1024 * 1024;  // 2M
 
-constexpr UInt32 REQUEST_ID = 0x0400;
-constexpr UInt32 RESPONSE_ID = 0;
-constexpr UInt32 FUNCTION_ID = 0;
-constexpr UInt32 SW_DID = 0xD001;
+// XXX
+const UInt32 REQUEST_ID = 0;
+const UInt32 RESPONSE_ID = 0;
+const UInt32 FUNCTION_ID = 0;
+const UInt32 SW_DID = 0;
 
 }  // namespace ota_const
 }  // namespace bsw

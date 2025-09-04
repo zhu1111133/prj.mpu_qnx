@@ -1,0 +1,18 @@
+*********************************************************
+You don't have a valid license for this product. QNX functionality will be disabled.
+See the license troubleshooting page for more information:
+https://www.qnx.com/account/license_support.html
+*********************************************************
+license check failed
+make[3]: *** [/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/usr/include/mk/qrules.mk:69: __main.o] Error 129
+make[3]: *** Waiting for unfinished jobs....
+*********************************************************
+You don't have a valid license for this product. QNX functionality will be disabled.
+See the license troubleshooting page for more information:
+https://www.qnx.com/account/license_support.html
+*********************************************************
+license check failed
+make[3]: *** [/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/build_tools/Compiler/qnx800/target/qnx/usr/include/mk/qrules.mk:69: _main.o] Error 129
+make[2]: *** [recurse.mk:128: install] Error 2
+make[1]: *** [recurse.mk:128: install] Error 2
+make: *** [recurse.mk:128: install] Error 2

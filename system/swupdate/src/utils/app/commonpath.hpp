@@ -26,11 +26,37 @@ namespace bsw
 {
 namespace ota_paths
 {
+
+    #if 0
+    std::string getOtaDataDir() {
+        // get from env
+        if (const char* dir = getenv("OTA_UT_DATA_DIR")) {
+            return dir;
+        }
+    }
+    #endif
+
+
+
 #ifdef UNIT_TEST
 const String OTA_PARTITION_DIR = String(UNIT_TEST_BASE_DIR) + "/tmp";
 const String BASE_DIR = OTA_PARTITION_DIR + "/update/bsw";  // base directory for otaclient, ucmm and ucm, don't delete it
 #else
-const String OTA_PARTITION_DIR = "/ota";
+///home/xbe3szh/Desktop/test/UT_SWupdate/SWUP_UT/dummy/ota
+//const String OTA_PARTITION_DIR = "/ota";
+
+//const String OTA_PARTITION_DIR = getenv("OTA_UT_DATA_DIR") + "/ota";
+
+inline const char* ota_base_path = getenv("OTA_UT_DATA_DIR");
+inline std::string ota_temp_path = []() -> std::string {
+    const char* env = getenv("OTA_UT_DATA_DIR");
+    return env ? (std::string(env) + "/ota") : "./dummy/ota";
+}();
+
+inline const std::string OTA_PARTITION_DIR = ota_temp_path;
+
+
+//const String OTA_PARTITION_DIR = "/home/xbe3szh/Desktop/test/UT_SWupdate/SWUP_UT/dummy/ota";
 const String BASE_DIR = OTA_PARTITION_DIR + "/bsw";  // base directory for otaclient, ucmm and ucm, don't delete it
 #endif
 const String UCM_SOC_UNZIP_DIR = OTA_PARTITION_DIR + "/unzip";  // /ota/unzip is hardcoded by horizon sdk, don't change it

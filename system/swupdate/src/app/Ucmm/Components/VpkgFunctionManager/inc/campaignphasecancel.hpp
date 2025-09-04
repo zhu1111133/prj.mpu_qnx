@@ -68,7 +68,7 @@ public:
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "PhaseCancel"; }
+    inline const Char* logComponentName() const { return "UCMM PhaseCancel"; }
 
 private:
     PhaseId changeSts(const StsId stsId);
@@ -95,13 +95,13 @@ private:
     SeqId m_seqid{kNewSeqId};
     swupdate::com::ErrorCode m_errorCode{swupdate::com::ErrorCode::Ok};
 
-    PhaseIdMap<StsId> m_phaseIdMap{
+    PhaseIdMap<StsId> m_phaseIdMap = {
         {StsId::kDone, PhaseId::kIdle},
         {StsId::kIdle, PhaseId::kFinishing},
     };
 
     // register the functions which handle corresponding messages no matter in which StsId
-    PhaseMap m_commonMap{
+    PhaseMap m_commonMap = {
         {MsgId::kError, std::bind(&CampaignPhaseCancel::Error, this, std::placeholders::_1)},
         {MsgId::kPmCurrentStatus, std::bind(&CampaignPhaseCancel::pmCurrentStatusIdle, this, std::placeholders::_1)},
         {MsgId::kVdaGetSwProcessProgress, std::bind(&CampaignPhaseCancel::vdaGetSwProcessProgress, this, std::placeholders::_1)},
@@ -111,20 +111,20 @@ private:
         {MsgId::kPmGetHistory, std::bind(&CampaignPhaseCancel::pmGetCampaignHistory, this, std::placeholders::_1)},
     };
 
-    PhaseMap m_idleMap{
+    PhaseMap m_idleMap = {
         {MsgId::kCancelAsRevert, std::bind(&CampaignPhaseCancel::cancelAsRevert, this, std::placeholders::_1)},
         {MsgId::kCancelAsRollback, std::bind(&CampaignPhaseCancel::cancelAsRollback, this, std::placeholders::_1)},
     };
-    PhaseMap m_revertMap{
+    PhaseMap m_revertMap = {
         {MsgId::kPmRevertProcessedSwPackages, std::bind(&CampaignPhaseCancel::pmRevertRes, this, std::placeholders::_1)},
     };
-    PhaseMap m_rollbackMap{
+    PhaseMap m_rollbackMap = {
         {MsgId::kPmRevertProcessedSwPackages, std::bind(&CampaignPhaseCancel::pmRevertRes, this, std::placeholders::_1)},
         {MsgId::kPmRollback, std::bind(&CampaignPhaseCancel::pmRollbackRes, this, std::placeholders::_1)},
         {MsgId::kPmFinish, std::bind(&CampaignPhaseCancel::pmFinishRes, this, std::placeholders::_1)},
     };
 
-    Map<StsId, PhaseMap> m_stsMap{
+    Map<StsId, PhaseMap> m_stsMap = {
         {StsId::kIdle, m_idleMap},
         {StsId::kRevert, m_revertMap},
         {StsId::kRollback, m_rollbackMap},

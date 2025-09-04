@@ -22,14 +22,22 @@
 #ifndef UCMREQUESTER_HPP
 #define UCMREQUESTER_HPP
 #include "typesdefine.hpp"
-#include "componentParameterRef.hpp"
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Common/componentParameterRef.hpp
+//#include "Ucmm/Common/componentParameterRef.hpp"
 #include "eventservice.hpp"
 #include "event.hpp"
 #include "ara/ara_ucm_includes.h" /*PRQA S 1012 ++*/
-#include "message_fun.hpp"
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Common/message_fun.hpp
+#include "Ucmm/Common/message_fun.hpp"
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Components/UcmRequester/inc/proxymanager.hpp
+//#include "Ucmm/Components/UcmRequester/inc/proxymanager.hpp"
 #include "proxymanager.hpp"
-#include "aratypes.hpp"
-#include "executable.hpp"
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Common/aratypes.hpp
+#include "Ucmm/Common/aratypes.hpp"
+namespace Executable
+{
+extern std::atomic<bool> stopMain;
+}
 
 namespace bosch
 {
@@ -103,8 +111,8 @@ private:
     }
     void sendError(swupdate::com::MsgId msgId, swupdate::com::SeqId seqId, swupdate::com::DstEventId dstId, swupdate::com::ErrorCode code);
 
-    std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> m_araproxy{nullptr};
-    std::mutex m_mutex{};
+    std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> m_araproxy = nullptr;
+    std::mutex m_mutex;
     ComponentParameterRef& m_paraRef;
     UcmId m_ucmId;
     InstanceId m_instanceId;

@@ -180,7 +180,6 @@ public:
     {
         /* RULECHECKER_comment(1,1, check_static_object_dynamic_initialization, "initialization time is well defined", true_no_defect); */
         /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-        /* PRQA S 4117 EOF #RB_DEVIATION_PJ-W3_qacpp_4117 */
         static std::shared_ptr<ConfigStorer> the_config_storer = std::make_shared<ConfigStorer>(); /*PRQA S 3516 EOF*/
         return the_config_storer;
     }
@@ -190,8 +189,7 @@ public:
     ///
     /// \return reference to VehicleDriverNotification vector.
     ///
-    void get_driver_notification() && = delete;
-    const Vector<VehicleDriverNotification>& get_driver_notification() const&
+    const Vector<VehicleDriverNotification>& get_driver_notification() const
     {
         return m_driver_notification;
     }
@@ -201,8 +199,7 @@ public:
     ///
     /// \return reference to VehicleRolloutStep vector.
     ///
-    void get_vehicle_rollout_step() && = delete;
-    const Vector<VehicleRolloutStep>& get_vehicle_rollout_step() const&
+    const Vector<VehicleRolloutStep>& get_vehicle_rollout_step() const
     {
         return m_vehicle_rollout_step;
     }

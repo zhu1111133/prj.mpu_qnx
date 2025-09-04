@@ -24,6 +24,12 @@ target_sources(${SOFTWARE_COMPONENT_NAME}
 
 ########   FINDING NEEDED PACKAGES BELOW  #######
 
+if (ENABLE_NO_UPDATE_MODE)
+    target_compile_definitions(${SOFTWARE_COMPONENT_NAME}  PRIVATE ENABLE_NO_UPDATE_MODE)
+    #message(STATUS "Start Target compile definition link")
+endif()
+
+
 link_and_include_autosar(${SOFTWARE_COMPONENT_NAME})
 link_and_include_poco(${SOFTWARE_COMPONENT_NAME})
 link_and_include_utility(${SOFTWARE_COMPONENT_NAME})

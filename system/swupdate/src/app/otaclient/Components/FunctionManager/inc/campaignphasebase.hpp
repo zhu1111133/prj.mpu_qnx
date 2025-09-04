@@ -46,8 +46,8 @@ enum class PhaseId : std::uint16_t
     kCancelling = 5U,
     kActivating = 6U,
     kReverting = 7U,
-    kFinishing = 8U,
-    kError = 9U
+    kError = 8U,
+    kFinishing = 9U
 };
 
 inline std::ostringstream& operator<<(std::ostringstream& out, const PhaseId& phaseId)
@@ -63,7 +63,6 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const PhaseId& ph
             {PhaseId::kCancelling, "kCancelling"},
             {PhaseId::kActivating, "kActivating"},
             {PhaseId::kReverting, "kReverting"},
-            {PhaseId::kFinishing, "kFinishing"},
             {PhaseId::kError, "kError"}};
     out << "PhaseId::" << phaseMapStr[phaseId];
 
@@ -110,11 +109,10 @@ public:
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    //inline const Char* logComponentName() const { return "PhaseBase"; }
+    //inline const Char* logComponentName() const { return "OTA_C PhaseBase"; }
 
 protected:
     PhaseId Error(const Message& msg) const;
-    void cleanCampaignFlags() const;
     ComponentParameterRef& m_paraRef;
     Event& m_event;
 

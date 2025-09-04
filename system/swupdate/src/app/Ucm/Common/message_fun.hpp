@@ -19,14 +19,16 @@
 /// @version
 /// @remarks
 
-#ifndef MESSAGEFUN_HPP
-#define MESSAGEFUN_HPP
+#ifndef UCM_MESSAGEFUN_HPP
+#define UCM_MESSAGEFUN_HPP
 
 #include "message.hpp"
 #include "messageinfo.hpp"
-#include "pkginfo.hpp"
+#include "Ucm/Components/PkgFunctionManager/inc/pkginfo.hpp"
 #include "upgradehistory.hpp"
-#include "common_types.hpp"
+#include "Ucm/Common/common_types.hpp"
+#include "Ucm/Common/otapersistence.hpp"
+
 
 namespace bosch
 {
@@ -45,12 +47,12 @@ class MessageFunc : public Message
 {
 public:
     explicit MessageFunc(const MessageInfo& msgInfo)
-        : Message{msgInfo}
+        : Message(msgInfo)
     {
     }
 
     explicit MessageFunc(const MessageInfo& msgInfo, SeqId seqId)
-        : Message{msgInfo, seqId, false}
+        : Message(msgInfo, seqId, false)
     {
     }
 
@@ -69,7 +71,7 @@ class FuncStartUpdatingReq : public MessageFunc
 {
 public:
     explicit FuncStartUpdatingReq(SeqId seqId, const Artifact& artifact, const String& paraZipFile = "", const String& paraManifestFile = "")
-        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncStartUpdating), seqId}
+        : MessageFunc(MessageInfo(MsgType::kPrcReq, MsgId::kFuncStartUpdating), seqId)
         , m_artifact{artifact}
         , m_paraZipPath{paraZipFile}
         , m_paraManifestPath{paraManifestFile}
@@ -101,7 +103,7 @@ class FuncStartUpdatingRes : public MessageFunc
 {
 public:
     explicit FuncStartUpdatingRes(SeqId seqId, ArtifactType artifactType, Bool result)
-        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncStartUpdating), seqId}
+        : MessageFunc(MessageInfo(MsgType::kPrcRes, MsgId::kFuncStartUpdating), seqId)
         , m_artifactType{artifactType}
         , m_result{result}
     {
@@ -126,7 +128,7 @@ class FuncGetUpdateInfoReq : public MessageFunc
 {
 public:
     FuncGetUpdateInfoReq()
-        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncGetVariantInfo)}
+        : MessageFunc(MessageInfo(MsgType::kPrcReq, MsgId::kFuncGetVariantInfo))
     {
     }
 };
@@ -151,13 +153,12 @@ class FuncGetUpdateInfoRes : public MessageFunc
 {
 public:
     explicit FuncGetUpdateInfoRes(const UpdateInfo& info)
-        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncGetVariantInfo)}
+        : MessageFunc(MessageInfo(MsgType::kPrcRes, MsgId::kFuncGetVariantInfo))
         , m_info{info}
     {
     }
 
-    void getUpdateInfo() && = delete;
-    const UpdateInfo& getUpdateInfo() const&
+    const UpdateInfo& getUpdateInfo() const
     {
         return m_info;
     }
@@ -170,8 +171,8 @@ class FuncStartActivatingReq : public MessageFunc
 {
 public:
     explicit FuncStartActivatingReq(const Artifact& artifact)
-        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncStartActivating)}
-        , m_artifact{artifact}
+        : MessageFunc(MessageInfo(MsgType::kPrcReq, MsgId::kFuncStartActivating))
+        , m_artifact(artifact)
     {
     }
 
@@ -188,7 +189,7 @@ class FuncStartActivatingRes : public MessageFunc
 {
 public:
     explicit FuncStartActivatingRes(ArtifactType artifactType, Bool result)
-        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncStartActivating)}
+        : MessageFunc(MessageInfo(MsgType::kPrcRes, MsgId::kFuncStartActivating))
         , m_artifactType{artifactType}
         , m_result{result}
     {
@@ -213,8 +214,8 @@ class FuncStartFinishingReq : public MessageFunc
 {
 public:
     explicit FuncStartFinishingReq(const Artifact& artifact)
-        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncStartFinishing)}
-        , m_artifact{artifact}
+        : MessageFunc(MessageInfo(MsgType::kPrcReq, MsgId::kFuncStartFinishing))
+        , m_artifact(artifact)
     {
     }
 
@@ -231,9 +232,9 @@ class FuncStartFinishingRes : public MessageFunc
 {
 public:
     explicit FuncStartFinishingRes(ArtifactType artifactType, Bool result)
-        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncStartFinishing)}
+        : MessageFunc(MessageInfo(MsgType::kPrcRes, MsgId::kFuncStartFinishing))
         , m_artifactType{artifactType}
-        , m_result{result}
+        , m_result(result)
     {
     }
 
@@ -256,7 +257,7 @@ class FuncUpdateResultInd : public MessageFunc
 {
 public:
     explicit FuncUpdateResultInd(swupdate::com::UpgradeResultType result = swupdate::com::UpgradeResultType::kIdle, UInt8 progress = 0u, const String& info = {""}, ErrorCode code = ErrorCode::Ok)
-        : MessageFunc{MessageInfo(MsgType::kEvtInd, MsgId::kFuncUpdateResult)}
+        : MessageFunc(MessageInfo(MsgType::kEvtInd, MsgId::kFuncUpdateResult))
         , m_result{result}
         , m_info{info}
         , m_code{code}
@@ -294,8 +295,8 @@ class FuncCancelAsRevertReq : public MessageFunc
 {
 public:
     explicit FuncCancelAsRevertReq(const Artifact& artifact)
-        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncCancelAsRevert)}
-        , m_artifact{artifact}
+        : MessageFunc(MessageInfo(MsgType::kPrcReq, MsgId::kFuncCancelAsRevert))
+        , m_artifact(artifact)
     {
     }
 
@@ -319,7 +320,7 @@ public:
         kInvalid = 0xFF,
     };
     explicit FuncCancelAsRevertRes(ArtifactType type, RevertResultType result)
-        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncCancelAsRevert)}
+        : MessageFunc(MessageInfo(MsgType::kPrcRes, MsgId::kFuncCancelAsRevert))
         , m_artifactType{type}
         , m_result{result}
     {
@@ -363,8 +364,8 @@ class FuncCancelAsRollbackReq : public MessageFunc
 {
 public:
     explicit FuncCancelAsRollbackReq(const Artifact& artifact, OtaPersistence::UCM_State lastUcmState)
-        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncCancelAsRollback)}
-        , m_artifact{artifact}
+        : MessageFunc(MessageInfo(MsgType::kPrcReq, MsgId::kFuncCancelAsRollback))
+        , m_artifact(artifact)
         , m_lastUcmState{lastUcmState}
     {
     }
@@ -390,12 +391,11 @@ public:
     enum class RollbackResultType : UInt8
     {
         kSucceed = 0x01,
-        kSetNextBootChainError = 0x02,  // set next boot chain error
-        kRollbackNorFlashError = 0x03,
+        kSetDefaultBootChainError = 0x02,  // set default boot chain error
         kInvalid = 0xFF,
     };
     explicit FuncCancelAsRollbackRes(ArtifactType type, RollbackResultType result)
-        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncCancelAsRollback)}
+        : MessageFunc(MessageInfo(MsgType::kPrcRes, MsgId::kFuncCancelAsRollback))
         , m_artifactType{type}
         , m_result{result}
     {

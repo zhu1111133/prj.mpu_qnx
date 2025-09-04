@@ -19,8 +19,8 @@
 /// @version
 /// @remarks
 
-#ifndef CAMPAIGNPHASESWP_HPP
-#define CAMPAIGNPHASESWP_HPP
+#ifndef CAMPAIGNPHASESWP_HPP_UCM
+#define CAMPAIGNPHASESWP_HPP_UCM
 
 #include <fstream>
 
@@ -66,7 +66,7 @@ public:
     CampaignPhaseSwp& operator=(CampaignPhaseSwp&&) = delete;
 
     /// Virtual destructor
-    ~CampaignPhaseSwp() override = default; /*PRQA S 0204 EOF*/
+    ~CampaignPhaseSwp() override; /*PRQA S 0204 EOF*/
 
     PhaseId proc(Message& msg) override;
 
@@ -88,28 +88,28 @@ private:
     BlockCounterCheckedResult judgeBlockCounter(UInt64 blockCounter) const;
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "PhaseSwp"; }
+    inline const Char* logComponentName() const { return "UCM PhaseSwp"; }
 
 private:
-    PhaseIdMap<StsId> m_phaseIdMap{
+    PhaseIdMap<StsId> m_phaseIdMap = {
         {StsId::kIdle, PhaseId::kIdle},
         {StsId::kDone, PhaseId::kUpdating},
         {StsId::kCancelling, PhaseId::kCancelling},
     };
 
-    PhaseMap m_idleMap{
+    PhaseMap m_idleMap = {
         {MsgId::kError, std::bind(&CampaignPhaseSwp::Error, this, std::placeholders::_1)},
         {MsgId::kPmTransferStart, std::bind(&CampaignPhaseSwp::ucmTransferStart, this, std::placeholders::_1)},
     };
 
-    PhaseMap m_workingMap{
+    PhaseMap m_workingMap = {
         {MsgId::kError, std::bind(&CampaignPhaseSwp::Error, this, std::placeholders::_1)},
         {MsgId::kPmTransferData, std::bind(&CampaignPhaseSwp::ucmTransferData, this, std::placeholders::_1)},
         {MsgId::kPmTransferExit, std::bind(&CampaignPhaseSwp::ucmTransferExit, this, std::placeholders::_1)},
         {MsgId::kPmGetUpgradeResult, std::bind(&CampaignPhaseSwp::ucmGetUpgradeResult, this, std::placeholders::_1)},
     };
 
-    Map<StsId, PhaseMap> m_stsMap{
+    Map<StsId, PhaseMap> m_stsMap = {
         {StsId::kIdle, m_idleMap},
         {StsId::kWorking, m_workingMap},
     };

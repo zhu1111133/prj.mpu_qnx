@@ -27,7 +27,6 @@
 #include "message_security.hpp"
 #include "message_da.hpp"
 #include "otaclientpath.hpp"
-#include "otaclient_const.hpp"
 #include "timehelper.hpp"
 
 namespace bosch
@@ -41,7 +40,7 @@ using bosch::bsw::swupdate::com::EventId;
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseCheck::CampaignPhaseCheck(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-    : CampaignPhaseBase{paraRef, PhaseId::kCheck, event}
+    : CampaignPhaseBase(paraRef, PhaseId::kCheck, event)
     , m_pkgMgr{pkgMgr}
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseCheck";
@@ -66,7 +65,7 @@ PhaseId CampaignPhaseCheck::changeSts(const CampaignPhaseCheck::StsId stsId)
 
 PhaseId CampaignPhaseCheck::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     auto funcMap = m_stsMap[m_stsId];
     Log_Debug(m_paraRef.log) << "CampaignPhaseCheck::proc : " << msgId << " " << m_stsId;
     if (funcMap.count(msgId) != 0UL) {
@@ -79,9 +78,9 @@ PhaseId CampaignPhaseCheck::proc(Message& msg)
 
 PhaseId CampaignPhaseCheck::daUpgradeStart(const Message& msg)
 {
-    constexpr StsId stsId{StsId::kChecking};
+    StsId stsId{StsId::kChecking};
     // check version for OTA: not check by default
-    const Bool needCheck = OtaPersistence::getVersionCheckSwitchFlag(m_paraRef.persistence, false);
+    Bool needCheck = OtaPersistence::getVersionCheckSwitchFlag(m_paraRef.persistence, false);
     if (needCheck) {
         Log_Trace(m_paraRef.log) << "version check";
         m_event.sendEvent(msg.getSeqId(), EventId::EventVariantRequester, std::make_unique<FuncGetVariantInfoReq>(DID_ECU_SOFTWARE_VERION_NUMBER));
@@ -100,17 +99,38 @@ PhaseId CampaignPhaseCheck::diagUpgradeStart(const Message& msg)
 
 PhaseId CampaignPhaseCheck::vehicleStatusCheckReq(const Message& msg)
 {
-    constexpr StsId stsId{StsId::kChecking};
+#if 1
+    StsId stsId{StsId::kChecking};
 
-    notifyProgress();
+    //notifyProgress();
 
-    Log_Trace(m_paraRef.log) << "conditionCheck";
-    m_event.sendEvent(msg.getSeqId(), EventId::EventVehicleDataRequester, std::make_unique<FuncStopQueryVehicleStatusReq>());
+    Log_Trace(m_paraRef.log) << "conditionCheck - xbxb - skip this step for FM testing";
+    //xbxb ignore vehicle data checking
+    //m_event.sendEvent(msg.getSeqId(), EventId::EventVehicleDataRequester, std::make_unique<FuncStopQueryVehicleStatusReq>());
     // wait for query thread has received vehicle data and stop thread
     std::this_thread::sleep_for(std::chrono::seconds(2));
     m_event.sendEvent(msg.getSeqId(), EventId::EventVehicleDataRequester, std::make_unique<FuncGetVehicleStatusReq>());
 
     return changeSts(stsId);
+
+#else
+
+    // xbxb test trigger update without ECU reset
+    StsId stsId{StsId::kIdle};
+
+    notifyProgress();
+
+    Log_Trace(m_paraRef.log) << "xbxb send FuncStartVehiclePackageReq";
+    m_event.sendEvent(msg.getSeqId(), EventId::EventVehicleDataRequester, std::make_unique<FuncStopQueryVehicleStatusReq>());
+    // wait for query thread has received vehicle data and stop thread
+    std::this_thread::sleep_for(std::chrono::seconds(2));
+    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncStartVehiclePackageReq>());
+
+    return changeSts(stsId);
+
+#endif
+
+
 }
 
 PhaseId CampaignPhaseCheck::getVariantInfoRes(Message& msg)
@@ -118,14 +138,14 @@ PhaseId CampaignPhaseCheck::getVariantInfoRes(Message& msg)
     StsId stsId{StsId::kChecking};
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const FuncGetVariantInfoRes* const rmsg = dynamic_cast<FuncGetVariantInfoRes*>(&msg);
+        FuncGetVariantInfoRes* rmsg = dynamic_cast<FuncGetVariantInfoRes*>(&msg);
         if (rmsg == nullptr) {
             Log_Warn(m_paraRef.log) << "not FuncGetVariantInfoRes msg";
             stsId = StsId::kCancelling;
             m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kPreInstallFailed, "Version Check error", ErrorCode::VersionCheckFailed));
         }
         else {
-            const String boardSoftwareVersion = rmsg->getSoftwareVersionNumber();
+            String boardSoftwareVersion = rmsg->getSoftwareVersionNumber();
             if (m_pkgMgr->checkEcuSoftwareVer(boardSoftwareVersion)) {
                 Log_Info(m_paraRef.log) << "version check passed";
                 // do vehicle status check after version check passed.
@@ -152,7 +172,7 @@ PhaseId CampaignPhaseCheck::securityLifeCycleRes(Message& msg)
     StsId stsId{StsId::kChecking};
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const SecurityLifeCycleRes* const rmsg = dynamic_cast<SecurityLifeCycleRes*>(&msg);
+        SecurityLifeCycleRes* rmsg = dynamic_cast<SecurityLifeCycleRes*>(&msg);
         if (rmsg == nullptr) {
             Log_Warn(m_paraRef.log) << "not SecurityLifeCycleRes msg";
             m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kPreInstallFailed, "not SecurityLifeCycleRes msg", ErrorCode::WrongMessageType));
@@ -200,7 +220,7 @@ PhaseId CampaignPhaseCheck::vehicleStatusCheckRes(Message& msg)
     StsId stsId{StsId::kChecking};
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const FuncGetVehicleStatusRes* const funcGetVehicleStatusRes = dynamic_cast<FuncGetVehicleStatusRes*>(&msg);
+        FuncGetVehicleStatusRes* funcGetVehicleStatusRes = dynamic_cast<FuncGetVehicleStatusRes*>(&msg);
         if (funcGetVehicleStatusRes == nullptr) {
             Log_Warn(m_paraRef.log) << "not FuncGetVehicleStatusRes msg";
             m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kPreInstallFailed, "not FuncGetVehicleStatusRes msg", ErrorCode::WrongMessageType));
@@ -215,11 +235,9 @@ PhaseId CampaignPhaseCheck::vehicleStatusCheckRes(Message& msg)
          * OTA case:
          * 1. Normal case(need check vehicle condition):
          * (1) already received the speed and gear from CAN network.
-         * AND
-         * (2) Satisfy: speed < 5km/s && gear == "P"
+         * (2) Satisfy: speed < 3km/s && gear == "P"
          * 2. not normal case(no need to check vehicle condition):
          * (1) received config mode = "rescue" from subda
-         * AND
          * (2) SOC in UPDATE mode
          */
         // skip vehicle condition Check for DOIP as it was done by diag independently before
@@ -230,7 +248,7 @@ PhaseId CampaignPhaseCheck::vehicleStatusCheckRes(Message& msg)
                 needCheckCondition = false;
             }
             // for test easily
-            const Bool forTest = OtaPersistence::getSkipCheckVehicleConditionForTestFlag(m_paraRef.persistence, false);
+            Bool forTest = OtaPersistence::getSkipCheckVehicleConditionForTestFlag(m_paraRef.persistence, false);
             if (forTest) {
                 Log_Info(m_paraRef.log) << "SkipCheckVehicleConditionForTestFlag is set to true, skip vehicle condition check if not isSeriesLifeCycle";
                 m_event.sendEvent(msg.getSeqId(), EventId::EventSecurityRequester, std::make_unique<SecurityLifeCycleReq>());
@@ -251,6 +269,7 @@ PhaseId CampaignPhaseCheck::vehicleStatusCheckRes(Message& msg)
             }
         }
 
+#if 0
         // Security Check for OTA
         if (!OtaPersistence::getVerifySignIndependentlyFlag(m_paraRef.persistence, false)) {
             // set fingerprint for OTA
@@ -266,6 +285,49 @@ PhaseId CampaignPhaseCheck::vehicleStatusCheckRes(Message& msg)
             // change system mode
             m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemModeChangeReq>(FuncSystemModeChangeReq::SystemModeType::kSWUpdate));
         }
+#else
+        // Security Check for OTA
+        //if (!OtaPersistence::getVerifySignIndependentlyFlag(m_paraRef.persistence, false)) {
+            // set fingerprint for OTA
+        //    setFingerInfo();
+        //    Log_Info(m_paraRef.log) << "Start Security Check for OTA..";
+        //    m_event.sendEvent(msg.getSeqId(), EventId::EventSecurityRequester, std::make_unique<SecurityCheckReq>(m_pkgMgr->getPackagePath(), m_pkgMgr->getSigVec(), SecurityUpdateType::kOTA));
+        //}
+        // skip Security Check for DOIP as it was done by calling DiagProvider::diagSecuritySignatureVerify
+        //else {
+
+
+    #ifdef ENABLE_NO_UPDATE_MODE
+
+        //go to phase check idle
+        stsId = StsId::kIdle;
+        // XXX update m_dataMgr vehicle status and compare the status with m_dataMgr condition
+        Log_Info(m_paraRef.log) << "xbxb skip system mode change and go to stm enter update mode";
+        // change system mode
+        //m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemModeChangeReq>(FuncSystemModeChangeReq::SystemModeType::kSWUpdate));
+        //}
+
+        //auto msgPtr = std::make_unique<StmEnterUpdateModeReq>();
+        //datester->getEvent().sendEvent(kNewSeqId, EventId::EventFunctionManager, std::move(msgPtr));
+        m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
+        //set update flag
+        OtaPersistence::setStartUpdateFlag(m_paraRef.persistence, true);
+    
+    #else
+            stsId = StsId::kModeChange;
+            // XXX update m_dataMgr vehicle status and compare the status with m_dataMgr condition
+            Log_Info(m_paraRef.log) << "CampaignPhaseCheck request system mode change!!!!!!!!";
+            // change system mode
+            m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemModeChangeReq>(FuncSystemModeChangeReq::SystemModeType::kSWUpdate));
+            //}
+    #endif
+
+
+
+
+#endif
+
+
     }
     else {
         Log_Error(m_paraRef.log) << "vehicleStatusCheckRes error: " << msg.getErrCode();
@@ -283,6 +345,9 @@ PhaseId CampaignPhaseCheck::systemModeChangeRes(const Message& msg)
     if (!msg.isError()) {
         // set ota flag to ota persistence
         OtaPersistence::setStartUpdateFlag(m_paraRef.persistence, true);
+        // set system mode to update mode
+        
+        
         Log_Info(m_paraRef.log) << "CampaignPhaseCheck request system reboot";
         m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
     }
@@ -299,14 +364,14 @@ PhaseId CampaignPhaseCheck::postStatusCheckReq(const Message& msg)
     // status already check finish, so pass any check after reboot.
     StsId stsId{StsId::kDone};
 
-    const Bool revertFlag = OtaPersistence::getStartRevertFlag(m_paraRef.persistence, false);
-    const Bool updateFlag = OtaPersistence::getStartUpdateFlag(m_paraRef.persistence, false);
-    const Bool activateFlag = OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false);
+    Bool revertFlag = OtaPersistence::getStartRevertFlag(m_paraRef.persistence, false);
+    Bool updateFlag = OtaPersistence::getStartUpdateFlag(m_paraRef.persistence, false);
+    Bool activateFlag = OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false);
     if (updateFlag) {
         m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncStartVehiclePackageReq>());
     }
     else if (revertFlag) {
-        m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncStartRevertingReq>());
+        m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncCancelAsRevertReq>());
         stsId = StsId::kReverting;
     }
     else if (activateFlag) {
@@ -317,49 +382,29 @@ PhaseId CampaignPhaseCheck::postStatusCheckReq(const Message& msg)
         // this is impossible case
         Log_Error(m_paraRef.log) << "revertFlag/updateFlag/activateFlag all false";
         stsId = StsId::kCancelling;
-        m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kPreInstallFailed, "otaclient state machine error", ErrorCode::WrongMessageType));
     }
     return changeSts(stsId);
 }
 
 PhaseId CampaignPhaseCheck::restoreUpdateCampaign(const Message& msg)
 {
-    std::ignore = msg;
     Log_Trace(m_paraRef.log) << "restoreUpdateCampaign";
     //m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncStartActivatingReq>());
     //StsId stsId{StsId::kModeRestore};
     //return changeSts(stsId);
-    constexpr StsId stsId{StsId::kDone};
+    StsId stsId{StsId::kDone};
     return changeSts(stsId);
 }
-
-/*PhaseId CampaignPhaseCheck::daFinish(const Message& msg)
-{
-    // finish triggered by Lion
-    StsId stsId{StsId::kDone};
-    const Bool activateFlag = OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false);
-    if (activateFlag) {
-        m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncStartActivatingReq>());
-        stsId = StsId::kModeRestore;
-    }
-    else {
-        // this is impossible case
-        Log_Error(m_paraRef.log) << "activateFlag false";
-        stsId = StsId::kCancelling;
-        m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kActivateFailed, "otaclient state machine error", ErrorCode::ActivationFailed));
-    }
-    return changeSts(stsId);
-}*/
 
 PhaseId CampaignPhaseCheck::verifyCheckReq(Message& msg)
 {
     STUB;
-    constexpr StsId stsId{StsId::kChecking};
+    StsId stsId{StsId::kChecking};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    DiagVerifyReq* const diagVerifyReq = dynamic_cast<DiagVerifyReq*>(&msg);
+    DiagVerifyReq* diagVerifyReq = dynamic_cast<DiagVerifyReq*>(&msg);
     if (nullptr != diagVerifyReq) {
         // ToDo use the securityRequester to verify the signature vaule
-        const String sigPath = ota_paths::SIGNATURE_PATH;
+        String sigPath = ota_paths::SIGNATURE_PATH;
 
         std::fstream fs{sigPath.c_str(), std::ofstream::binary | std::ofstream::out};
         /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
@@ -378,7 +423,7 @@ PhaseId CampaignPhaseCheck::verifyCheckReq(Message& msg)
     }
     /*
      * for doip this package should be set when security check
-     * FSM : funcidle -> funcdownload -> funcidle[delete package (package path is emtpy)] -> setPackagePath ->Security Check.
+     * FSM : funcidel -> funcdownload -> funcidel[delete package (package path is emtpy)] -> setPackagePath ->Security Check.
      */
     m_pkgMgr->setPackagePath(ota_paths::SW_PACKAGE_PATH);
     m_event.sendEvent(msg.getSeqId(), EventId::EventSecurityRequester, std::make_unique<SecurityCheckReq>(m_pkgMgr->getPackagePath(), m_pkgMgr->getSigVec(), SecurityUpdateType::kDOIP));
@@ -392,14 +437,13 @@ PhaseId CampaignPhaseCheck::verifyCheckRes(Message& msg)
 
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const SecurityCheckRes* const rmsg = dynamic_cast<SecurityCheckRes*>(&msg);
-        if (nullptr != rmsg) {
-            OtaPersistence::setPackageHashTemp(m_paraRef.persistence, rmsg->getHash());
-            if (rmsg->getType() == SecurityUpdateType::kDOIP) {
-                m_event.sendEvent(msg.getSeqId(), EventId::EventDiagProvider, std::make_unique<DiagVerifyRes>(rmsg->result()));
+        SecurityCheckRes* securityCheckRes = dynamic_cast<SecurityCheckRes*>(&msg);
+        if (nullptr != securityCheckRes) {
+            if (securityCheckRes->getType() == SecurityUpdateType::kDOIP) {
+                m_event.sendEvent(msg.getSeqId(), EventId::EventDiagProvider, std::make_unique<DiagVerifyRes>(securityCheckRes->result()));
             }
             else {
-                if (rmsg->result()) {
+                if (securityCheckRes->result()) {
                     stsId = StsId::kModeChange;
                     Log_Info(m_paraRef.log) << "CampaignPhaseCheck request system mode change";
                     // change system mode

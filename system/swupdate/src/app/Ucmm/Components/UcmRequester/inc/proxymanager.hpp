@@ -22,14 +22,25 @@
 #ifndef PROXYMANAGER_HPP
 #define PROXYMANAGER_HPP
 
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Common/componentParameterRef.hpp
+
 #include "typesdefine.hpp"
-#include "componentParameterRef.hpp"
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucm/Common/componentParameterRef.hpp
+//#include "Ucm/Common/componentParameterRef.hpp"
+#include "Ucmm/Common/componentParameterRef.hpp"
+//#include "/home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Common/componentParameterRef.hpp"
 #include "eventservice.hpp"
 #include "event.hpp"
-#include "ara/ara_ucm_includes.h" /*PRQA S 1012 ++*/
-#include "message_fun.hpp"
-#include "executable.hpp"
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Components/UcmRequester/inc/ara/ara_ucm_includes.h
+#include "Ucmm/Components/UcmRequester/inc/ara/ara_ucm_includes.h" /*PRQA S 1012 ++*/
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Common/message_fun.hpp
+#include "Ucmm/Common/message_fun.hpp"
 
+
+namespace Executable
+{
+extern std::atomic<bool> stopMain;
+}
 namespace bosch
 {
 namespace bsw
@@ -79,11 +90,11 @@ public:
         /* PRQA S 4235 EOF #RB_DEVIATION_PJ-W3_qacpp_4235 */
         /* PRQA S 4295 EOF #RB_DEVIATION_PJ-W3_qacpp_4295 */
         for (UInt32 id = 1U; id < num + 1; id++) {
-            const ara::com::InstanceIdentifier instance(std::to_string(id));
+            ara::com::InstanceIdentifier instance(std::to_string(id));
             while (Executable::stopMain.load() == false) {
-                const ara::core::Result<ara::com::ServiceHandleContainer<Handle>> result = Proxy::FindService(instance);
+                ara::core::Result<ara::com::ServiceHandleContainer<Handle>> result = Proxy::FindService(instance);
                 if (result.HasValue()) {
-                    const ara::com::ServiceHandleContainer<Handle> handleList = result.Value();
+                    ara::com::ServiceHandleContainer<Handle> handleList = result.Value();
                     if (handleList.size() != 1) {
                         std::ignore = sleep(1);
                         continue;
@@ -116,32 +127,22 @@ protected:
     void serviceAvailabilityCallback(ara::com::ServiceHandleContainer<Handle> const& handles)
     {
         for (Handle hndl : handles) {
-            const ara::com::InstanceIdentifier sid = hndl.GetInstanceId();
-#if defined(VRTE_VER2306)
+            ara::com::InstanceIdentifier sid = hndl.GetInstanceId();
             if (getInstance(static_cast<InstanceId>(sid)) == nullptr) {
                 std::ignore = available(static_cast<InstanceId>(sid), std::make_shared<Proxy>(hndl));
             }
-#elif defined(VRTE_VER2408)
-            if (getInstance(static_cast<InstanceId>(sid.getInstanceId())) == nullptr) {
-                std::ignore = available(static_cast<InstanceId>(sid.getInstanceId()), std::make_shared<Proxy>(hndl));
-            }
-#endif
         }
         /* unavailable */
         ara::core::Vector<InstanceId> ulist{};
         /*  Make list of unavailable */
-        const std::lock_guard<std::mutex> lock(m_proxyMutex);
+        std::lock_guard<std::mutex> lock(m_proxyMutex);
         for (auto& p : m_proxyMap) {
-            const auto service_id = p.first;
+            auto service_id = p.first;
             if (std::find_if(handles.begin(),
                              handles.end(),
                              // PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724
-                             [this, service_id](const Handle& h) -> bool {
-#if defined(VRTE_VER2306)
+                             [this, service_id](const Handle& h) -> std::uint32_t {
                                  return static_cast<std::uint32_t>(h.GetInstanceId()) == service_id;
-#elif defined(VRTE_VER2408)
-                                 return static_cast<std::uint32_t>(h.GetInstanceId().getInstanceId()) == service_id;
-#endif
                              }) == handles.end()) {
                 ulist.push_back(service_id);
             }
@@ -156,21 +157,21 @@ protected:
 
     virtual bool available(InstanceId sid, std::shared_ptr<Proxy> proxy) /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
     {
-        const std::lock_guard<std::mutex> lock(m_proxyMutex);
+        std::lock_guard<std::mutex> lock(m_proxyMutex);
         /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
-        const bool emplace_happened = m_proxyMap.emplace(sid, proxy).second;
+        bool emplace_happened = m_proxyMap.emplace(sid, proxy).second;
         return emplace_happened;
     };
 
     virtual bool unavailable(InstanceId sid)
     {
-        const std::lock_guard<std::mutex> lock(m_proxyMutex);
+        std::lock_guard<std::mutex> lock(m_proxyMutex);
         return (m_proxyMap.erase(sid) > 0UL);
     };
 
     std::shared_ptr<Proxy> getInstance(InstanceId sid)
     {
-        const std::lock_guard<std::mutex> lock(m_proxyMutex);
+        std::lock_guard<std::mutex> lock(m_proxyMutex);
         if (m_proxyMap.count(sid) != 0UL) {
             return m_proxyMap[sid];
         }
@@ -187,7 +188,7 @@ protected:
 private:
     ara::com::FindServiceHandle m_findSrvHandle{};
     ara::core::Map<InstanceId, std::shared_ptr<Proxy>> m_proxyMap{};
-    std::mutex m_proxyMutex{};  // protect proxy map
+    std::mutex m_proxyMutex;  // protect proxy map
     ara::com::ServiceHandleContainer<Handle> m_handles{};
     ComponentParameterRef& m_paraRef;
 };

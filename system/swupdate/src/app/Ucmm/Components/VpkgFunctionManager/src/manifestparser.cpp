@@ -50,8 +50,8 @@ Bool ManifestParser::parse()
     STUB;
     static constexpr std::size_t PARSER_MEM_SIZE = 100UL * 1024UL;
     static constexpr std::uint32_t PARSER_MAX_INPUT_LEVELS = 16U;
-    Array<char, PARSER_MEM_SIZE> parserMem{};
-    char* const parserMem_ptr = &parserMem[0UL];
+    Array<char, PARSER_MEM_SIZE> parserMem;
+    char* parserMem_ptr = &parserMem[0UL];
 
     if (!m_strm.is_open()) {
         Log_Error(m_paraRef.log) << "ManifestParser::Parse - stream is not open, call Open first.\n";
@@ -65,13 +65,14 @@ Bool ManifestParser::parse()
 
     swupdate::json::JsonInputIStream jsonStream(m_strm);
     JsonStorer jsonStore{m_paraRef};
-    const auto jsonParser = swupdate::json::JsonParserInterface::create_parser(PARSER_MEM_SIZE, parserMem_ptr, jsonStore);
-    const swupdate::json::JsonError err = jsonParser->parse(jsonStream, PARSER_MAX_INPUT_LEVELS);
+    auto jsonParser = swupdate::json::JsonParserInterface::create_parser(PARSER_MEM_SIZE, parserMem_ptr, jsonStore);
+    static_cast<void>(parserMem);  // Make astree happy AUTOSAR.0.1.4M
+    swupdate::json::JsonError err = jsonParser->parse(jsonStream, PARSER_MAX_INPUT_LEVELS);
     if (err != swupdate::json::JSON_NO_ERROR) {
         Log_Error(m_paraRef.log) << "ManifestParser::Open - Parser error " << static_cast<Int32>(err) << " encountered\n";
-        std::uint32_t pos{0};
-        std::uint32_t line{0};
-        std::uint32_t linepos{0};
+        std::uint32_t pos;
+        std::uint32_t line;
+        std::uint32_t linepos;
         std::ignore = jsonParser->get_error_position(pos, line, linepos);
         const char* serr = swupdate::json::JsonParserInterface::get_error_text(err);
         Log_Error(m_paraRef.log) << "Error '" << serr << "' parsing manifest at line "
@@ -92,6 +93,7 @@ void ManifestParser::saveConfig()
     auto driver_notification = ConfigStorer::get_instance()->get_driver_notification();
     for (auto& i : driver_notification) {
         m_stepMgr.setVehicleDriverNotification(i.get_notification_state(), i.get_approval_required());
+        static_cast<void>(i);
     }
 
     auto vehicle_rollout_step = ConfigStorer::get_instance()->get_vehicle_rollout_step();
@@ -123,7 +125,7 @@ Bool ManifestParser::loadConfigFile(String const& path)
     STUB;
     open(StringView(path));
 
-    const Bool result = parse();
+    Bool result = parse();
     if (!result) {
         Log_Error(m_paraRef.log) << "ManifestParser error";
         return false;

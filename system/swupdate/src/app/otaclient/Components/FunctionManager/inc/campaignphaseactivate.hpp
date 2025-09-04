@@ -61,46 +61,44 @@ public:
 
     PhaseId proc(Message& msg) override;
 
+    PhaseId updateFinish(Message& msg);
+
 private:
     PhaseId changeSts(const StsId stsId);
     PhaseId startActivating(const Message& msg);
-    PhaseId activateRes(Message& msg);
-    PhaseId getActiveBootChainRes(Message& msg);
-    PhaseId updateFinish(Message& msg);
-    StsId finishResult(Bool result, Bool needGetErrorCode, swupdate::com::SeqId seqId) const;
+    PhaseId cancelAsRollback(const Message& msg);
+    PhaseId cancelAsRevert(const Message& msg);
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "PhaseActivate"; }
+    inline const Char* logComponentName() const { return "OTA_C PhaseActivate"; }
 
 private:
-    PhaseIdMap<StsId> m_phaseIdMap{
+    PhaseIdMap<StsId> m_phaseIdMap = {
         {StsId::kIdle, PhaseId::kIdle},
-        {StsId::kDone, PhaseId::kFinishing},
+        {StsId::kDone, PhaseId::kIdle},
         {StsId::kReverting, PhaseId::kReverting},
         {StsId::kCancelling, PhaseId::kCancelling},
     };
 
-    PhaseMap m_idleMap{
+    PhaseMap m_idleMap = {
         {MsgId::kError, std::bind(&CampaignPhaseActivate::Error, this, std::placeholders::_1)},
         {MsgId::kFuncStartActivating, std::bind(&CampaignPhaseActivate::startActivating, this, std::placeholders::_1)},
     };
 
-    PhaseMap m_workingMap{
+    PhaseMap m_workingMap = {
         {MsgId::kError, std::bind(&CampaignPhaseActivate::Error, this, std::placeholders::_1)},
         {MsgId::kUcmmUpdateFinish, std::bind(&CampaignPhaseActivate::updateFinish, this, std::placeholders::_1)},
+        {MsgId::kUcmmCancelAsRollback, std::bind(&CampaignPhaseActivate::cancelAsRollback, this, std::placeholders::_1)},
         {MsgId::kFuncGetCampaignHistory, std::bind(&CampaignPhaseActivate::getCampaignHistoryRes, this, std::placeholders::_1)},
-        {MsgId::kFuncActivate, std::bind(&CampaignPhaseActivate::activateRes, this, std::placeholders::_1)},
-        {MsgId::kFuncGetActiveBootChain, std::bind(&CampaignPhaseActivate::getActiveBootChainRes, this, std::placeholders::_1)},
     };
 
-    Map<StsId, PhaseMap> m_stsMap{
+    Map<StsId, PhaseMap> m_stsMap = {
         {StsId::kIdle, m_idleMap},
         {StsId::kWorking, m_workingMap},
     };
 
     StsId m_stsId{StsId::kIdle};
     PkgMgr::Ptr m_pkgMgr;  /// package manager object
-    String m_activeBootChain{};
 };
 
 inline std::ostringstream& operator<<(std::ostringstream& out, const CampaignPhaseActivate::StsId& stsId)

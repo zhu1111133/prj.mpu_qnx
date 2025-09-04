@@ -22,15 +22,24 @@
 #ifndef UCMREQUESTERMANAGER_HPP
 #define UCMREQUESTERMANAGER_HPP
 #include "typesdefine.hpp"
-#include "componentParameterRef.hpp"
+//Ucmm/Common/componentParameterRef.hpp
+//#include "Ucmm/Common/componentParameterRef.hpp"
 #include "eventservice.hpp"
 #include "event.hpp"
-#include "ara/ara_ucm_includes.h" /*PRQA S 1012 ++*/
-#include "message_fun.hpp"
-#include "proxymanager.hpp"
-#include "aratypes.hpp"
-#include "ucmrequester.hpp"
-#include "executable.hpp"
+//src/app/Ucmm/Components/UcmRequester/inc/ara/ara_ucm_includes.h
+#include "Ucmm/Components/UcmRequester/inc/ara/ara_ucm_includes.h" /*PRQA S 1012 ++*/
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Common/message_fun.hpp
+#include "Ucmm/Common/message_fun.hpp"
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Components/UcmRequester/inc/proxymanager.hpp
+#include "Ucmm/Components/UcmRequester/inc/proxymanager.hpp"
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Common/aratypes.hpp
+#include "Ucmm/Common/aratypes.hpp"
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Components/UcmRequester/inc/ucmrequester.hpp
+#include "Ucmm/Components/UcmRequester/inc/ucmrequester.hpp"
+namespace Executable
+{
+extern std::atomic<bool> stopMain;
+}
 
 namespace bosch
 {
@@ -158,7 +167,7 @@ protected:
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     /* PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724 */
-    inline const Char* logComponentName() const { return "UCMRequesterMgr"; }
+    inline const Char* logComponentName() const { return "UCMM UCMRequesterMgr"; }
 
     template <typename T>
     static T& downcastMessage(Message* msg)
@@ -168,7 +177,7 @@ private:
     }
     void sendError(swupdate::com::MsgId msgId, swupdate::com::SeqId seqId, swupdate::com::DstEventId dstId, swupdate::com::ErrorCode code);
 
-    std::mutex m_ucmMutex{};  // protect several ucm maps
+    std::mutex m_ucmMutex;  // protect several ucm maps
     ComponentParameterRef& m_paraRef;
 
     UcmIdMap m_ucmIdMap{};    /// Map of UcmId and InstanceId

@@ -25,7 +25,6 @@
 #include "zipUtility.hpp"
 #include "jsonHelper.hpp"
 #include "commonpath.hpp"
-#include "hashHelper.hpp"
 #include <fstream>
 
 namespace bosch
@@ -42,8 +41,6 @@ PkgMgr::PkgMgr(ComponentParameterRef& paraRef)
 
 //
 //
-/* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287 */
-/* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678 */
 Bool PkgMgr::parsePackage(swupdate::com::ErrorCode& errorCode)
 {
     if (m_parsed) {
@@ -58,7 +55,6 @@ Bool PkgMgr::parsePackage(swupdate::com::ErrorCode& errorCode)
     }
 
     // parse App manifest
-    Log_Info(m_paraRef.log) << "parsing manifest ";
     std::ignore = parseAppManifest();
     logManifest();
     storeConfig();
@@ -117,7 +113,7 @@ UInt8 PkgMgr::getExtractPercent() const
     if (m_appConfig.needSpace == 0) {
         return 0;
     }
-    const std::size_t extractedSize = swupdate::utl::dirGetSize(getPackageWorkPath());
+    std::size_t extractedSize = swupdate::utl::dirGetSize(getPackageWorkPath());
     return static_cast<UInt8>((extractedSize * 100) / m_appConfig.needSpace);
 }
 
@@ -365,17 +361,11 @@ Bool PkgMgr::checkSpace() const
     }
     else {
         UInt64 diskSpace = bosch::bsw::swupdate::utl::getDiskSpace(getPackageWorkPath());  // bytes
-        const UInt64 needSpace = m_appConfig.needSpace + ota_const::EXTRA_SPACE;
-        UInt32 counter = 0;
-        // WORKAROUND: UCM might check space before OTAClient deletes app_1, app_2, app_3 and update.zip, try 3 times, OTAClient should have delete them
-        while (diskSpace <= needSpace && counter < 3) {
-            Log_Error(m_paraRef.log) << "try " << counter << ", not enough space, left " << diskSpace / (1024 * 1024) << " MB, need " << needSpace / (1024 * 1024) << " MB";
-            std::ignore = sleep(3);
+        if (diskSpace <= (m_appConfig.needSpace + ota_const::EXTRA_SPACE)) {
+            Log_Error(m_paraRef.log) << "not enough space, left " << diskSpace / (1024 * 1024) << " MB, need " << (m_appConfig.needSpace + ota_const::EXTRA_SPACE) / (1024 * 1024) << " MB";
+
             sync();
-            diskSpace = bosch::bsw::swupdate::utl::getDiskSpace(getPackageWorkPath());  // bytes
-            counter++;
-        }
-        if (diskSpace <= needSpace) {
+            Log_Error(m_paraRef.log) << "cal space again, left " << bosch::bsw::swupdate::utl::getDiskSpace(getPackageWorkPath()) << " MB";
             return false;
         }
     }

@@ -18,8 +18,8 @@
 /// @version
 /// @remarks
 
-#ifndef DATAMGR_HPP
-#define DATAMGR_HPP
+#ifndef DATAMGR_HPP_UCM
+#define DATAMGR_HPP_UCM
 
 #include "typesdefine.hpp"
 #include "logcontextcapturer.hpp"
@@ -72,13 +72,13 @@ public:
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "DataMgr"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
+    inline const Char* logComponentName() const { return "UCM DataMgr"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
 
 private:
     UInt8 getStepWeight(Step id);
 
 private:
-    Mutex m_gate{};
+    Mutex m_gate;
     Logger::Ptr m_logger;
     swupdate::per::Persistence::Ptr m_persist;
     std::atomic<swupdate::com::UpgradeResultType> m_upgradeResult{swupdate::com::UpgradeResultType::kIdle};

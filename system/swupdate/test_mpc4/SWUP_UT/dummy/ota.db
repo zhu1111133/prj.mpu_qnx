@@ -1,0 +1,23 @@
+{
+  "CheckVehicleConditionIndependentlyField": "1",
+  "DoingCampaignFlagField": "0",
+  "EnableClone": "0",
+  "EnableOTAAutoReset": true,
+  "EnableRollback": "1",
+  "EnableRollbackFlagField": "1",
+  "NeedNotifyResult": "1",
+  "OtaErrorCodeField": "0",
+  "OtaStateField": "26",
+  "PackagePathField": "/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/system/swupdate/test_mpc4/SWUP_UT/dummy/images/update.zip",
+  "RebootAfterActivateFlagField": "0",
+  "RebootIndependentlyAfterUpdateFlagField": "0",
+  "RequestedPackage": "app_1",
+  "StartActivateFlagField": "0",
+  "StartRevertFlagField": "0",
+  "StartUpdateFlagField": "0",
+  "SystemModeFlagField": "0",
+  "TransferStateFlagField": "0",
+  "UcmState": "0",
+  "UpgradedUcms": "",
+  "VerifySignIndependentlyFlagField": "0"
+}

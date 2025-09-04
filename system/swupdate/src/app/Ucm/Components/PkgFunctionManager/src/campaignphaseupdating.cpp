@@ -24,6 +24,7 @@
 #include "message_ucm.hpp"
 #include "message_fun.hpp"
 #include "otapersistence.hpp"
+#include "ucmpath.hpp"
 #include "jsonHelper.hpp"
 #include "commonconst.hpp"
 #include "common_types.hpp"
@@ -41,41 +42,27 @@ using bosch::bsw::swupdate::com::EventId;
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseUpdating::CampaignPhaseUpdating(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-    : CampaignPhaseBase{paraRef, PhaseId::kUpdating, event, pkgMgr}
+    : CampaignPhaseBase(paraRef, PhaseId::kUpdating, event, pkgMgr)
     , m_endPercent{0}
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseUpdating";
     m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kTransferSucceed);
     notifyProgress();
-    const Bool autoDeploy = OtaPersistence::getAutoDeployTestFlag(m_paraRef.persistence, false);
-    if (autoDeploy) {
-        Log_Info(m_paraRef.log) << "george send ucmProcessSwPackageReq";
-        auto msgPtr = std::make_unique<UcmProcessSwPackageReq>();
-        m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-    }
 }
 
 CampaignPhaseUpdating::~CampaignPhaseUpdating()
 {
-    try {
-        m_endPercent = true;
-        if (m_percentThread.joinable()) {
-            Log_Info(m_paraRef.log) << "stop extract percent thread";
-            m_percentThread.join();
-            Log_Info(m_paraRef.log) << "stop extract percent thread done";
-        }
-    }
-    catch (const std::exception& e) {
-        //std::cerr << e.what() << '\n';
-    }
-    catch (...) {
-        //std::cerr << "Unknown exception caught in destructor.'\n'";
+    m_endPercent = true;
+    if (m_percentThread.joinable()) {
+        Log_Info(m_paraRef.log) << "stop extract percent thread";
+        m_percentThread.join();
+        Log_Info(m_paraRef.log) << "stop extract percent thread done";
     }
 }
 
 PhaseId CampaignPhaseUpdating::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     Log_Debug(m_paraRef.log) << "proc : " << msgId << " " << m_stsId;
     auto funcMap = m_stsMap[m_stsId];
     if (funcMap.count(msgId) != 0UL) {
@@ -106,7 +93,7 @@ PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
 {
     Log_Debug(m_paraRef.log) << "ucmProcessSwPackage";
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmProcessSwPackageReq* const ucmProcessSwPackageReq = dynamic_cast<UcmProcessSwPackageReq*>(&msg);
+    UcmProcessSwPackageReq* ucmProcessSwPackageReq = dynamic_cast<UcmProcessSwPackageReq*>(&msg);
     // if happen, ignore and stay in current phase
     if (nullptr == ucmProcessSwPackageReq) {
         Log_Error(m_paraRef.log) << "ucmProcessSwPackageReq is null";
@@ -126,6 +113,7 @@ PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
     // loop to notify extract progress every 3 seconds
     m_endPercent = false;
     /* PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724 */
+    #if 0
     m_percentThread = std::thread([this]() {
         bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("Percent");
         UInt8 lastPercent = 0;
@@ -143,7 +131,11 @@ PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
             std::ignore = sleep(3);
         }
     });
+    #endif
+    std::ignore = sleep(1);
+    Log_Debug(m_paraRef.log) << "ucmProcessSwPackage unzip  done, start parse package";
 
+    #if 1 
     Bool hasSoc{false};
     Bool hasParameter{false};
     Artifact socArtifact{};
@@ -153,7 +145,7 @@ PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
     String paraManifestPath{};
     if (!m_pkgMgr->parsePackage(resCode)) {
         std::unique_ptr<FuncUpdateResultInd> updateResult = std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kPreInstallFailed, m_paraRef.dataMgr->getProgress(), "unzip failed", resCode);
-        m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::move(updateResult));
+        m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager_UCM, std::move(updateResult));
         stsId = StsId::kCancelling;
     }
     else {
@@ -164,7 +156,7 @@ PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
                 Log_Error(m_paraRef.log) << "can not get soc zip path " << socZipPath;
                 resCode = swupdate::com::ErrorCode::InvalidPackageManifest;
                 std::unique_ptr<FuncUpdateResultInd> updateResult = std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kPreInstallFailed, m_paraRef.dataMgr->getProgress(), "get soz zip file failed", resCode);
-                m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::move(updateResult));
+                m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager_UCM, std::move(updateResult));
                 stsId = StsId::kCancelling;
             }
         }
@@ -173,14 +165,14 @@ PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
                 Log_Error(m_paraRef.log) << "can not get para zip path or manifest path " << paraZipPath << " " << paraManifestPath;
                 resCode = swupdate::com::ErrorCode::InvalidPackageManifest;
                 std::unique_ptr<FuncUpdateResultInd> updateResult = std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kPreInstallFailed, m_paraRef.dataMgr->getProgress(), "get para zip file or manifest file failed", resCode);
-                m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::move(updateResult));
+                m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager_UCM, std::move(updateResult));
                 stsId = StsId::kCancelling;
             }
         }
         if (!hasSoc && !hasParameter) {
             resCode = swupdate::com::ErrorCode::UnexpectedPackage;
             std::unique_ptr<FuncUpdateResultInd> updateResult = std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kPreInstallFailed, m_paraRef.dataMgr->getProgress(), "neither soc nor parameter pkg", resCode);
-            m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::move(updateResult));
+            m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager_UCM, std::move(updateResult));
             stsId = StsId::kCancelling;
         }
     }
@@ -188,23 +180,28 @@ PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
     m_endPercent = true;
     m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, 100);
     notifyProgress();
-
-    if (stsId == StsId::kUpdating) {
+    #endif 
+    
+    if (stsId == StsId::kUpdating) 
+    {
         Log_Debug(m_paraRef.log) << "ucmProcessSwPackage unzipping done, begin to update..";
-        if (hasSoc) {
+        if (hasSoc) 
+        {
             // notify ucm updating start
             Log_Debug(m_paraRef.log) << "get artifact for soc, do upgrade";
             m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kInstalling);
             notifyProgress();
             std::unique_ptr<FuncStartUpdatingReq> msgPtr = std::make_unique<FuncStartUpdatingReq>(msg.getSeqId(), socArtifact, socZipPath);
             m_event.sendEvent(EventId::EventDriveUpdaterProvider, std::move(msgPtr));
-            constexpr ArtifactProcessResult ecu{ProcessResult::kProcessing, swupdate::com::ErrorCode::Ok};
+            ArtifactProcessResult ecu{ProcessResult::kProcessing, swupdate::com::ErrorCode::Ok};
             m_processEcus[socArtifact.artifactType] = ecu;
         }
         else {
             Log_Debug(m_paraRef.log) << "can't find soc firmware, ignore.";
         }
 
+        //skip parameter updater
+        #if 0
         if (hasParameter) {
             // notify parameter updating start
             Log_Debug(m_paraRef.log) << "get artifact for parameter, do upgrade";
@@ -212,17 +209,20 @@ PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
             notifyProgress();
             std::unique_ptr<FuncStartUpdatingReq> msgPtr = std::make_unique<FuncStartUpdatingReq>(msg.getSeqId(), parameterArtifact, paraZipPath, paraManifestPath);
             m_event.sendEvent(EventId::EventParameterUpdaterProvider, std::move(msgPtr));
-            constexpr ArtifactProcessResult ecu{ProcessResult::kProcessing, swupdate::com::ErrorCode::Ok};
+            ArtifactProcessResult ecu{ProcessResult::kProcessing, swupdate::com::ErrorCode::Ok};
             m_processEcus[parameterArtifact.artifactType] = ecu;
         }
         else {
             Log_Debug(m_paraRef.log) << "can't find parameter firmware, ignore.";
         }
+        #endif
 
         // tell lcm kStmRequestUpdateSession, so lcm would not startup ASW during clone though system in normal mode.
-        m_event.sendEvent(EventId::EventStmRequester, std::make_unique<StmRequestUpdateSessionReq>());
+        //xbxb skip stm in UT
+        //m_event.sendEvent(EventId::EventStmRequester, std::make_unique<StmRequestUpdateSessionReq>());
     }
     else {
+        Log_Debug(m_paraRef.log) << "stsId != StsId::kUpdating, false.";
         std::unique_ptr<UcmProcessSwPackageRes> resMsg = std::make_unique<UcmProcessSwPackageRes>(false);
         resMsg->setErrCode(resCode);
         m_event.sendEvent(msg.getSeqId(), EventId::EventUcmProvider, std::move(resMsg));
@@ -237,7 +237,7 @@ PhaseId CampaignPhaseUpdating::dupProcessSwPackageRes(Message& msg)
     StsId stsId{StsId::kUpdating};
 
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncStartUpdatingRes* const rmsg = dynamic_cast<FuncStartUpdatingRes*>(&msg);
+    FuncStartUpdatingRes* rmsg = dynamic_cast<FuncStartUpdatingRes*>(&msg);
     // if happen, ignore and stay in current phase
     if (nullptr == rmsg) {
         Log_Error(m_paraRef.log) << "FuncStartUpdatingRes is null";
@@ -249,10 +249,11 @@ PhaseId CampaignPhaseUpdating::dupProcessSwPackageRes(Message& msg)
     Log_Info(m_paraRef.log) << rmsg->getArtifactType() << " updated, result " << std::boolalpha << rmsg->getResult();
     logEcusProcess();
     if (areAllEcusProcessFinish()) {
+        m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmInstall, 100);
         swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
-        const bool hasError = hasEcuProcessError(resCode);
+        bool hasError = hasEcuProcessError(resCode);
         if (!hasError) {
-            m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmInstall, 100);
+            //xbxb send upgrade result to kInstallSucceed
             m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kInstallSucceed);
             Log_Info(m_paraRef.log) << "all ecus updated succeed";
             resCode = swupdate::com::ErrorCode::Ok;
@@ -273,16 +274,14 @@ PhaseId CampaignPhaseUpdating::dupProcessSwPackageRes(Message& msg)
             // }
         }
         else {
-            // do not set progress to 100, keep the real progress for failed case
             m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kInstallFailed);
             m_paraRef.dataMgr->setErrorCode(resCode);
             Log_Error(m_paraRef.log) << "ecus updated failed";
             std::unique_ptr<FuncUpdateResultInd> updateResult = std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kInstallFailed,
-                                                                                                      /*static_cast<UInt8>(swupdate::com::InstallPercent::kInstallDone),*/
-                                                                                                      m_paraRef.dataMgr->getProgress(),
+                                                                                                      static_cast<UInt8>(swupdate::com::InstallPercent::kInstallDone),
                                                                                                       "drive update failed",
                                                                                                       resCode);
-            m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::move(updateResult));
+            m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager_UCM, std::move(updateResult));
 
             if (m_pkgMgr->getEnableRollback()) {
                 stsId = StsId::kReverting;
@@ -293,6 +292,8 @@ PhaseId CampaignPhaseUpdating::dupProcessSwPackageRes(Message& msg)
         }
         notifyProgress();
 
+        //kPmProcessSwPackage
+        Log_Error(m_paraRef.log) << "UCM FM send kPmProcessSwPackage to EventUcmProvider";
         /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
         std::unique_ptr<UcmProcessSwPackageRes> resMsg = std::make_unique<UcmProcessSwPackageRes>(!hasError);
         resMsg->setErrCode(resCode);

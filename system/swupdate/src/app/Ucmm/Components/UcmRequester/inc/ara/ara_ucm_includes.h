@@ -38,7 +38,6 @@
 #pragma GCC diagnostic ignored "-Wnon-virtual-dtor"
 #pragma GCC diagnostic ignored "-Wctor-dtor-privacy"
 #pragma GCC diagnostic ignored "-Wpedantic"
-#pragma GCC diagnostic ignored "-Winterference-size"
 #include "ara/ucm/pkgmgr/packagemanagement_proxy.h"          /*PRQA S 1012 ++*/
 #include "ara/ucm/pkgmgr/packagemanagement_common.h"         /*PRQA S 1012 ++*/
 #include "ara/ucm/vpkgmgr/vehiclepackagemanagement_common.h" /*PRQA S 1012 ++*/

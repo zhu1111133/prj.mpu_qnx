@@ -57,7 +57,7 @@ public:
     ~ConsoleChannel() override = default;
 
 private:
-    std::mutex m_logMutex{};  /// logMutex
+    std::mutex m_logMutex;  /// logMutex
 };
 
 }  // namespace log

@@ -390,6 +390,9 @@ void UCMMRequester::activateReq(Message& msg) /*PRQA S 2755 EOF*/
 void UCMMRequester::finishReq(Message& msg) /*PRQA S 2755 EOF*/
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    #if 0
+
+
     const FuncFinishReq* const msgReq = dynamic_cast<FuncFinishReq*>(&msg);
     if (nullptr == msgReq) {
         Log_Error(m_paraRef.log) << "not FuncFinishReq message";
@@ -430,11 +433,13 @@ void UCMMRequester::finishReq(Message& msg) /*PRQA S 2755 EOF*/
     }
     if (resCode != swupdate::com::ErrorCode::Ok) {
         Log_Error(m_paraRef.log) << "Finish error: " << resCode;
-        getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncFinishRes>(FuncFinishRes::FinishResult::kFailed));
+       // getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncFinishRes>(FuncFinishRes::FinishResult::kFailed));
     }
     else {
-        getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncFinishRes>(FuncFinishRes::FinishResult::kSucceed));
+        //getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncFinishRes>(FuncFinishRes::FinishResult::kSucceed));
     }
+
+    #endif
 }
 
 //

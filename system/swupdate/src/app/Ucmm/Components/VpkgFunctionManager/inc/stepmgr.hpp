@@ -88,7 +88,7 @@ public:
     /// \brief Get the safety conditions of the current VehicleRolloutStep
     ///
     /// \return the safety conditions of the current VehicleRolloutStep
-    virtual ARATypes::SafetyConditions& getSafetyConditions() &;
+    virtual ARATypes::SafetyConditions& getSafetyConditions();
 
     /// \brief Get the list of the software packages to be transferred
     ///
@@ -127,7 +127,7 @@ public:
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "StepMgr"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
+    inline const Char* logComponentName() const { return "UCMM StepMgr"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
 
     /// \brief Judge whether the swp step is done or not
     ///

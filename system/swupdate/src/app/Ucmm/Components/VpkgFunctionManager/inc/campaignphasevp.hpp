@@ -83,7 +83,7 @@ private:
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "PhaseVp"; }
+    inline const Char* logComponentName() const { return "UCMM PhaseVp"; }
 
     VPkg::Ptr m_vpkg{nullptr};
     ARATypes::TransferIdType m_transferId;  // Id of Vpackage
@@ -92,14 +92,14 @@ private:
     std::uint64_t m_expectedBlock;
     Int32 m_fd;
 
-    PhaseIdMap<StsId> m_phaseIdMap{
+    PhaseIdMap<StsId> m_phaseIdMap = {
         {StsId::kIdle, PhaseId::kIdle},
         {StsId::kActivating, PhaseId::kActivating},
         {StsId::kDone, PhaseId::kSwp},
     };
 
     // register the functions which handle corresponding messages no matter in which StsId
-    PhaseMap m_commonMap{
+    PhaseMap m_commonMap = {
         {MsgId::kError, std::bind(&CampaignPhaseVp::Error, this, std::placeholders::_1)},
         {MsgId::kVdaGetSwProcessProgress, std::bind(&CampaignPhaseVp::vdaGetSwProcessProgress, this, std::placeholders::_1)},
         {MsgId::kVpmGetUpgradeResult, std::bind(&CampaignPhaseVp::vpmGetUpgradeResult, this, std::placeholders::_1)},
@@ -108,24 +108,24 @@ private:
         {MsgId::kPmGetHistory, std::bind(&CampaignPhaseVp::pmGetCampaignHistory, this, std::placeholders::_1)},
     };
 
-    PhaseMap m_idleMap{
+    PhaseMap m_idleMap = {
         {MsgId::kVpmTransferVehiclePackage, std::bind(&CampaignPhaseVp::transferVehiclePackage, this, std::placeholders::_1)},
         {MsgId::kVpmActivate, std::bind(&CampaignPhaseVp::vpmActivate, this, std::placeholders::_1)},  // forward the message to campaignphaseactivate
         {MsgId::kVpmCancel, std::bind(&CampaignPhaseVp::vpmCancel, this, std::placeholders::_1)},      // forward the message to campaignphaseactivate
         {MsgId::kVpmRevert, std::bind(&CampaignPhaseVp::vpmRevert, this, std::placeholders::_1)},      // forward the message to campaignphaseactivate
     };
 
-    PhaseMap m_workingMap{
+    PhaseMap m_workingMap = {
         {MsgId::kVpmTransferData, std::bind(&CampaignPhaseVp::transferData, this, std::placeholders::_1)},
         {MsgId::kVpmDeleteTransfer, std::bind(&CampaignPhaseVp::deleteTransfer, this, std::placeholders::_1)},
         {MsgId::kVpmTransferExit, std::bind(&CampaignPhaseVp::transferExit, this, std::placeholders::_1)},
     };
 
-    PhaseMap m_checkingMap{
+    PhaseMap m_checkingMap = {
         {MsgId::kCheckVPackage, std::bind(&CampaignPhaseVp::checkVPackage, this, std::placeholders::_1)},
     };
 
-    Map<StsId, PhaseMap> m_stsMap{
+    Map<StsId, PhaseMap> m_stsMap = {
         {StsId::kIdle, m_idleMap},
         {StsId::kWorking, m_workingMap},
         {StsId::kChecking, m_checkingMap},

@@ -44,7 +44,7 @@ class MessageStm : public Message
 {
 public:
     explicit MessageStm(const MessageInfo& msgInfo)
-        : Message{msgInfo}
+        : Message(msgInfo)
     {
     }
 
@@ -63,7 +63,7 @@ class StmRequestUpdateSessionReq : public MessageStm
 {
 public:
     StmRequestUpdateSessionReq()
-        : MessageStm{MessageInfo(MsgType::kPrcReq, MsgId::kStmRequestUpdateSession)}
+        : MessageStm(MessageInfo(MsgType::kPrcReq, MsgId::kStmRequestUpdateSession))
     {
     }
 };
@@ -72,7 +72,7 @@ class StmStopUpdateSessionReq : public MessageStm
 {
 public:
     StmStopUpdateSessionReq()
-        : MessageStm{MessageInfo(MsgType::kPrcReq, MsgId::kStmStopUpdateSession)}
+        : MessageStm(MessageInfo(MsgType::kPrcReq, MsgId::kStmStopUpdateSession))
     {
     }
 };

@@ -37,7 +37,7 @@ using bosch::bsw::swupdate::com::EventId;
 
 FuncId FuncCampaign::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
 #ifndef UNIT_TEST  // for ut report 100%
     if (m_funcMap.count(msgId) != 0UL) {
         return m_funcMap[msgId](msg);
@@ -57,7 +57,7 @@ void FuncCampaign::Init()
 
 FuncId FuncCampaign::changePhase(const PhaseId phaseId)
 {
-    const bool changed = (phaseId != PhaseId::kError && m_phaseId != phaseId);
+    bool changed = (phaseId != PhaseId::kError && m_phaseId != phaseId);
     if (changed) {
         Log_Info(m_paraRef.log) << "FuncCampaign::changePhase=>" << phaseId;
         m_phase.reset();
@@ -75,26 +75,20 @@ FuncId FuncCampaign::changePhase(const PhaseId phaseId)
 CampaignPhaseBase::Ptr FuncCampaign::buildPhase(const PhaseId phaseId)
 {
     switch (phaseId) {
-    case PhaseId::kVp: {
+    case PhaseId::kVp:
         return std::make_unique<CampaignPhaseVp>(m_paraRef, m_event, m_pkgMgr, m_stepMgr, m_subMgr);
-    }
-    case PhaseId::kSwp: {
+    case PhaseId::kSwp:
         return std::make_unique<CampaignPhaseSwp>(m_paraRef, m_event, m_pkgMgr, m_stepMgr, m_subMgr);
-    }
-    case PhaseId::kActivating: {
+    case PhaseId::kActivating:
         return std::make_unique<CampaignPhaseActivate>(m_paraRef, m_event, m_pkgMgr, m_stepMgr, m_subMgr);
-    }
-    case PhaseId::kFinishing: {
+    case PhaseId::kFinishing:
         return std::make_unique<CampaignPhaseFinish>(m_paraRef, m_event, m_pkgMgr, m_stepMgr, m_subMgr);
-    }
-    case PhaseId::kCancelling: {
+    case PhaseId::kCancelling:
         return std::make_unique<CampaignPhaseCancel>(m_paraRef, m_event, m_stepMgr, m_subMgr);
-    }
     case PhaseId::kIdle:
     case PhaseId::kError:
-    default: {
+    default:
         return nullptr;
-    }
     }
 }
 

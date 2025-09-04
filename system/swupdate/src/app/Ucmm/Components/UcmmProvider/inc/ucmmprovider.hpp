@@ -22,11 +22,19 @@
 #ifndef UCMMPROVIDER_HPP
 #define UCMMPROVIDER_HPP
 #include "typesdefine.hpp"
-#include "componentParameterRef.hpp"
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Components/UcmmProvider/inc/ara/ara_ucm_ucmm_includes.h
+#include "Ucmm/Common/componentParameterRef.hpp"
 #include "eventservice.hpp"
 #include "event.hpp"
-#include "ara/ara_ucm_ucmm_includes.h" /*PRQA S 1012 ++*/
-#include "message_fun.hpp"
+
+//#include "Ucmm/Components/UcmmProvider/inc/ara/ara_ucm_ucmm_includes.h" /*PRQA S 1012 ++*/
+
+#include "ara/ucm/pkgmgr/vdi/vehicledriverapplication_skeleton.h" /*PRQA S 1012 ++*/
+#include "ara/ucm/vpkgmgr/vehiclepackagemanagement_common.h"      /*PRQA S 1012 ++*/
+// #include "ara/ucm/vpkgmgr/vehiclepackagemanagement_proxy.h"
+#include "ara/ucm/vpkgmgr/vehiclepackagemanagement_skeleton.h" /*PRQA S 1012 ++*/
+
+#include "Ucmm/Common/message_fun.hpp"
 
 namespace bosch
 {
@@ -69,7 +77,6 @@ using VpmAllowCampaignOutput = ara::ucm::vpkgmgr::OutputAllowCampaign;
 using VpmCancelCampaignOutput = ara::ucm::vpkgmgr::OutputCancelCampaign;
 using VpmGetUpgradeResultOutput = ara::ucm::vpkgmgr::OutputGetUpgradeResult;
 using VpmActivateOutput = ara::ucm::vpkgmgr::OutputActivate;
-using VpmFinishOutput = ara::ucm::vpkgmgr::OutputFinish;
 using VpmRevertOutput = ara::ucm::vpkgmgr::OutputRevert;
 using VpmRollbackOutput = ara::ucm::vpkgmgr::OutputRollback;
 
@@ -89,8 +96,8 @@ public:
     using Ptr = std::unique_ptr<UCMMProvider>;
 
     /// Explicit parameterized constructor
-    UCMMProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr, const ara::com::InstanceIdentifier& instance, ara::com::MethodCallProcessingMode mode);
-
+    UCMMProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr, const ara::com::InstanceIdentifier& instance);
+    //UCMMProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr);
     /// Copy Semantics
     UCMMProvider(const UCMMProvider&) = delete;
     /// Move Semantics
@@ -115,7 +122,6 @@ public:
     Future<VpmCancelCampaignOutput> CancelCampaign(const bool input0) override;
     Future<VpmGetUpgradeResultOutput> GetUpgradeResult() override;
     Future<VpmActivateOutput> Activate() override;
-    Future<VpmFinishOutput> Finish() override;
     Future<VpmRevertOutput> Revert() override;
     Future<VpmRollbackOutput> Rollback() override;
     void start() override;
@@ -135,7 +141,6 @@ public:
                                              ara::core::Promise<VpmAllowCampaignOutput>,
                                              ara::core::Promise<VpmGetUpgradeResultOutput>,
                                              ara::core::Promise<VpmActivateOutput>,
-                                             ara::core::Promise<VpmFinishOutput>,
                                              ara::core::Promise<VpmRevertOutput>,
                                              ara::core::Promise<VpmRollbackOutput>>;  /// using ara::core::Variant
 
@@ -174,7 +179,6 @@ private:
     void reqSetSafetyConditions(Message& msg);
     void resGetUpgradeResult(Message& msg);
     void resActivate(const Message& msg);
-    void resFinish(const Message& msg);
     void resRevert(const Message& msg);
     void resRollback(const Message& msg);
 
@@ -185,11 +189,11 @@ private:
 
 private:
     Map<SeqId, DoPromiseType> m_promiseMap{};  /// promise map of SeqId and DoPromiseType
-    std::mutex m_promiseMapMutex{};            /// protects m_promiseMap
+    std::mutex m_promiseMapMutex;            /// protects m_promiseMap
     ComponentParameterRef& m_paraRef;
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "UCMMProvider"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
+    inline const Char* logComponentName() const { return "UCMM UCMMProvider"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
 
     // Internal copies of the interface fields
     TransferStateType m_transferState;              /// variable that holds the current transfer state

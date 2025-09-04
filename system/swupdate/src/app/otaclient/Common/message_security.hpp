@@ -40,7 +40,7 @@ class MessageSecurity : public Message
 {
 public:
     explicit MessageSecurity(const MessageInfo& msgInfo)
-        : Message{msgInfo}
+        : Message(msgInfo)
     {
     }
 
@@ -65,15 +65,15 @@ class SecurityCheckReq : public MessageSecurity
     /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
 public:
     SecurityCheckReq(String package_path, Vector<UInt8> sig_vec, SecurityUpdateType type)
-        : MessageSecurity{MessageInfo(MsgType::kPrcReq, MsgId::kSecurityCheck)}
+        : MessageSecurity(MessageInfo(MsgType::kPrcReq, MsgId::kSecurityCheck))
         , m_packagePath(std::move(package_path))
         , m_sigVec(std::move(sig_vec))
-        , m_type{type}
+        , m_type(std::move(type))
     {
     }
 
 public:
-    String packagePath() const
+    const String& packagePath() const
     {
         return m_packagePath;
     }
@@ -81,9 +81,7 @@ public:
     {
         m_packagePath = mPackagePath;
     }
-
-    void sigVec() && = delete;
-    const Vector<UInt8>& sigVec() const&
+    const Vector<UInt8>& sigVec() const
     {
         return m_sigVec;
     }
@@ -109,11 +107,10 @@ private:
 class SecurityCheckRes : public MessageSecurity
 {
 public:
-    SecurityCheckRes(Bool result, SecurityUpdateType type, const String& hash)
-        : MessageSecurity{MessageInfo(MsgType::kPrcRes, MsgId::kSecurityCheck)}
+    SecurityCheckRes(Bool result, SecurityUpdateType type)
+        : MessageSecurity(MessageInfo(MsgType::kPrcRes, MsgId::kSecurityCheck))
         , m_result{result}
         , m_type{type}
-        , m_hash{hash}
     {
     }
     Bool result() const
@@ -129,22 +126,17 @@ public:
     {
         m_type = type;
     }
-    String getHash() const
-    {
-        return m_hash;
-    }
 
 private:
     Bool m_result{false};
     SecurityUpdateType m_type{SecurityUpdateType::kOTA};
-    String m_hash;
 };
 
 class SecurityLifeCycleReq : public MessageSecurity
 {
 public:
     SecurityLifeCycleReq()
-        : MessageSecurity{MessageInfo(MsgType::kPrcReq, MsgId::kSecurityLifeCycle)}
+        : MessageSecurity(MessageInfo(MsgType::kPrcReq, MsgId::kSecurityLifeCycle))
     {
     }
 
@@ -154,7 +146,7 @@ class SecurityLifeCycleRes : public MessageSecurity
 {
 public:
     explicit SecurityLifeCycleRes(Bool isSeries)
-        : MessageSecurity{MessageInfo(MsgType::kPrcRes, MsgId::kSecurityLifeCycle)}
+        : MessageSecurity(MessageInfo(MsgType::kPrcRes, MsgId::kSecurityLifeCycle))
         , m_isSeriesLifeCycle{isSeries}
     {
     }

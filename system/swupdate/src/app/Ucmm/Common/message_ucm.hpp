@@ -48,7 +48,7 @@ class MessageUcm : public Message
 public:
     /// Parameterized constructor.
     explicit MessageUcm(const MessageInfo& msgInfo, const UcmId& ucmId)
-        : Message{msgInfo}
+        : Message(msgInfo)
         , m_ucmId(ucmId)
     {
     }
@@ -78,7 +78,7 @@ class UcmGetSwClusterInfoReq : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmGetSwClusterInfoReq(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmGetSwClusterInfo), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmGetSwClusterInfo), ucmId)
     {
     }
 };
@@ -89,7 +89,7 @@ class UcmGetSwClusterInfoRes : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmGetSwClusterInfoRes(const UcmId& ucmId, ARATypes::SwClusterInfoVectorType&& swInfo)
-        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmGetSwClusterInfo), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmGetSwClusterInfo), ucmId)
         , m_SwInfo(std::move(swInfo))
     {
     }
@@ -112,7 +112,7 @@ class UcmGetSwClusterChangeInfoReq : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmGetSwClusterChangeInfoReq(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmGetSwClusterChangeInfo), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmGetSwClusterChangeInfo), ucmId)
     {
     }
 };
@@ -121,12 +121,12 @@ class UcmGetSwClusterChangeInfoRes : public MessageUcm
 {
 public:
     explicit UcmGetSwClusterChangeInfoRes(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmGetSwClusterChangeInfo), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmGetSwClusterChangeInfo), ucmId)
     {
     }
     /// Parameterized constructor.
     UcmGetSwClusterChangeInfoRes(const UcmId& ucmId, ARATypes::SwClusterInfoVectorType&& SwInfo)
-        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmGetSwClusterChangeInfo), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmGetSwClusterChangeInfo), ucmId)
         , m_SwInfo(std::move(SwInfo))
     {
     }
@@ -149,7 +149,7 @@ class UcmGetSwPackagesReq : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmGetSwPackagesReq(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmGetSwPackages), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmGetSwPackages), ucmId)
     {
     }
 };
@@ -159,12 +159,12 @@ class UcmGetSwPackagesRes : public MessageUcm
 {
 public:
     explicit UcmGetSwPackagesRes(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmGetSwPackages), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmGetSwPackages), ucmId)
     {
     }
     /// Parameterized constructor.
     UcmGetSwPackagesRes(const UcmId& ucmId, ARATypes::SwPackageInfoVectorType&& Packages)
-        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmGetSwPackages), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmGetSwPackages), ucmId)
         , m_Packages(std::move(Packages))
     {
     }
@@ -181,14 +181,97 @@ private:
     ARATypes::SwPackageInfoVectorType m_Packages{};  /// variable that holds information about the transferred software packages
 };
 
+
+/// Ucm TransferStart req message
+class UcmTransferStartReqProxy : public MessageUcm
+{
+public:
+    /// Parameterized constructor.
+    explicit UcmTransferStartReqProxy(const UcmId& ucmId, std::uint64_t&& size)
+        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmTransferStartProxy), ucmId)
+        , m_size(std::move(size))
+    {
+    }
+
+    /// \brief Getter for the size of the software package to be transferred
+    ///
+    /// \return the size of the software package to be transferred
+    std::uint64_t getSize() const
+    {
+        return m_size;
+    }
+
+private:
+    std::uint64_t m_size;  /// the variable that holds the size of the software package to be transferred
+};
+
+
+
+/// Ucm TransferData req message
+class UcmTransferDataProxy : public MessageUcm
+{
+public:
+    /// Parameterized constructor.
+    explicit UcmTransferDataProxy(const UcmId& ucmId, std::uint64_t&& size)
+        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kFuncTransferSoftwarePackageDataProxy), ucmId)
+        , m_size(std::move(size))
+    {
+    }
+
+    /// \brief Getter for the size of the software package to be transferred
+    ///
+    /// \return the size of the software package to be transferred
+    std::uint64_t getSize() const
+    {
+        return m_size;
+    }
+
+private:
+    std::uint64_t m_size;  /// the variable that holds the size of the software package to be transferred
+};
+
+
+class UcmTransferExitReqProxy : public MessageUcm
+{
+public:
+    /// Default constructor.
+    explicit UcmTransferExitReqProxy(const UcmId& ucmId)
+        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmTransferExitProxy), ucmId)
+    {
+    }
+};
+
+
+class UcmProcessSwPackageReqProxy : public MessageUcm
+{
+public:
+    /// Default constructor.
+    explicit UcmProcessSwPackageReqProxy(const UcmId& ucmId)
+        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmProcessSwPackageProxy), ucmId)
+    {
+    }
+};
+
+
+class UcmActiveProxy : public MessageUcm
+{
+public:
+    /// Default constructor.
+    explicit UcmActiveProxy(const UcmId& ucmId)
+        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmAcitveProxy), ucmId)
+    {
+    }
+};
+
+
 /// Ucm TransferStart req message
 class UcmTransferStartReq : public MessageUcm
 {
 public:
     /// Parameterized constructor.
-    explicit UcmTransferStartReq(const UcmId& ucmId, std::uint64_t size)
-        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmTransferStart), ucmId}
-        , m_size{size}
+    explicit UcmTransferStartReq(const UcmId& ucmId, std::uint64_t&& size)
+        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmTransferStart), ucmId)
+        , m_size(std::move(size))
     {
     }
 
@@ -210,13 +293,13 @@ class UcmTransferStartRes : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmTransferStartRes(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmTransferStart), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmTransferStart), ucmId)
     {
     }
     /// Parameterized constructor.
     UcmTransferStartRes(const UcmId& ucmId, ARATypes::TransferIdType&& id)
-        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmTransferStart), ucmId}
-        , m_id{std::move(id)}
+        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmTransferStart), ucmId)
+        , m_id(std::move(id))
     {
     }
 
@@ -238,11 +321,11 @@ class UcmTransferDataReq : public MessageUcm
 public:
     /// Parameterized constructor.
     /* RULECHECKER_comment(1,1, check_max_parameters, "initial architectural decision", true_no_defect); */
-    explicit UcmTransferDataReq(const UcmId& ucmId, ARATypes::TransferIdType&& id, ARATypes::ByteVectorType&& data, std::uint64_t blockCounter)
-        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmTransferData), ucmId}
-        , m_id{std::move(id)}
-        , m_data{std::move(data)}
-        , m_blockCounter{blockCounter}
+    explicit UcmTransferDataReq(const UcmId& ucmId, ARATypes::TransferIdType&& id, ARATypes::ByteVectorType&& data, std::uint64_t&& blockCounter)
+        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmTransferData), ucmId)
+        , m_id(std::move(id))
+        , m_data(std::move(data))
+        , m_blockCounter(std::move(blockCounter))
     {
     }
 
@@ -258,8 +341,7 @@ public:
     ///
     /// \return the current data to be transmitted
     /* PRQA S 4024 EOF #RB_DEVIATION_PJ-W3_qacpp_4024 */
-    void getData() && = delete;
-    ARATypes::ByteVectorType& getData() &
+    ARATypes::ByteVectorType& getData()
     {
         return m_data;
     }
@@ -284,7 +366,7 @@ class UcmTransferDataRes : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmTransferDataRes(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmTransferData), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmTransferData), ucmId)
     {
     }
 };
@@ -295,8 +377,8 @@ class UcmTransferExitReq : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmTransferExitReq(const UcmId& ucmId, ARATypes::TransferIdType&& id)
-        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmTransferExit), ucmId}
-        , m_id{std::move(id)}
+        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmTransferExit), ucmId)
+        , m_id(std::move(id))
     {
     }
 
@@ -318,7 +400,7 @@ class UcmTransferExitRes : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmTransferExitRes(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmTransferExit), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmTransferExit), ucmId)
     {
     }
 };
@@ -329,8 +411,8 @@ class UcmDeleteTransferReq : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmDeleteTransferReq(const UcmId& ucmId, ARATypes::TransferIdType&& id)
-        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmDeleteTransfer), ucmId}
-        , m_id{std::move(id)}
+        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmDeleteTransfer), ucmId)
+        , m_id(std::move(id))
     {
     }
 
@@ -352,7 +434,7 @@ class UcmDeleteTransferRes : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmDeleteTransferRes(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmDeleteTransfer), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmDeleteTransfer), ucmId)
     {
     }
 };
@@ -363,8 +445,8 @@ class UcmProcessSwPackageReq : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmProcessSwPackageReq(const UcmId& ucmId, ARATypes::TransferIdType&& id)
-        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmProcessSwPackage), ucmId}
-        , m_id{std::move(id)}
+        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmProcessSwPackage), ucmId)
+        , m_id(std::move(id))
     {
     }
 
@@ -386,7 +468,7 @@ class UcmProcessSwPackageRes : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmProcessSwPackageRes(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmProcessSwPackage), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmProcessSwPackage), ucmId)
     {
     }
 };
@@ -397,7 +479,7 @@ class UcmRevertProcessedSwPackagesReq : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmRevertProcessedSwPackagesReq(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmRevertProcessedSwPackages), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmRevertProcessedSwPackages), ucmId)
     {
     }
 };
@@ -408,7 +490,7 @@ class UcmRevertProcessedSwPackagesRes : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmRevertProcessedSwPackagesRes(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmRevertProcessedSwPackages), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmRevertProcessedSwPackages), ucmId)
     {
     }
 };
@@ -419,8 +501,8 @@ class UcmGetSwProcessProgressReq : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmGetSwProcessProgressReq(const UcmId& ucmId, ARATypes::TransferIdType&& id)
-        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmGetSwProcessProgress), ucmId}
-        , m_id{std::move(id)}
+        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmGetSwProcessProgress), ucmId)
+        , m_id(std::move(id))
     {
     }
 
@@ -442,14 +524,14 @@ class UcmGetSwProcessProgressRes : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmGetSwProcessProgressRes(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmGetSwProcessProgress), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmGetSwProcessProgress), ucmId)
         , m_progress{0}
     {
     }
     /// Parameterized constructor.
-    UcmGetSwProcessProgressRes(const UcmId& ucmId, std::uint8_t progress)
-        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmGetSwProcessProgress), ucmId}
-        , m_progress{progress}
+    UcmGetSwProcessProgressRes(const UcmId& ucmId, std::uint8_t&& progress)
+        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmGetSwProcessProgress), ucmId)
+        , m_progress(std::move(progress))
     {
     }
 
@@ -471,8 +553,8 @@ class UcmCancelReq : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmCancelReq(const UcmId& ucmId, ARATypes::TransferIdType&& id)
-        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmCancel), ucmId}
-        , m_id{std::move(id)}
+        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmCancel), ucmId)
+        , m_id(std::move(id))
     {
     }
 
@@ -494,7 +576,7 @@ class UcmCancelRes : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmCancelRes(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmCancel), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmCancel), ucmId)
     {
     }
 };
@@ -505,7 +587,7 @@ class UcmRollbackReq : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmRollbackReq(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmRollback), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmRollback), ucmId)
     {
     }
 };
@@ -516,7 +598,7 @@ class UcmRollbackRes : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmRollbackRes(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmRollback), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmRollback), ucmId)
     {
     }
 };
@@ -528,7 +610,7 @@ public:
     // UcmActivateReq(const UcmId& ucmId, SwNameVectorType&& preActivate, SwNameVectorType&& verify)
     /// Parameterized constructor.
     explicit UcmActivateReq(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmActivate), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmActivate), ucmId)
     // , m_preActivate(std::move(preActivate))
     // , m_verify(std::move(verify))
     {
@@ -553,7 +635,7 @@ class UcmActivateRes : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmActivateRes(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmActivate), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmActivate), ucmId)
     {
     }
 };
@@ -564,7 +646,7 @@ class UcmFinishReq : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmFinishReq(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmFinish), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmFinish), ucmId)
     {
     }
 };
@@ -575,7 +657,7 @@ class UcmFinishRes : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmFinishRes(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmFinish), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmFinish), ucmId)
     {
     }
 };
@@ -585,9 +667,9 @@ class UcmSetLogLevelReq : public MessageUcm
 {
 public:
     /// Parameterized constructor.
-    explicit UcmSetLogLevelReq(const UcmId& ucmId, LogLevelTypeOutput logLevel)
-        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmSetLogLevel), ucmId}
-        , m_logLevel{logLevel}
+    explicit UcmSetLogLevelReq(const UcmId& ucmId, LogLevelTypeOutput&& logLevel)
+        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmSetLogLevel), ucmId)
+        , m_logLevel(std::move(logLevel))
     {
     }
 
@@ -609,7 +691,7 @@ class UcmSetLogLevelRes : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmSetLogLevelRes(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmSetLogLevel), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmSetLogLevel), ucmId)
     {
     }
 };
@@ -620,7 +702,7 @@ class UcmGetLogReq : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmGetLogReq(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmGetLog), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmGetLog), ucmId)
     {
     }
 };
@@ -631,7 +713,7 @@ class UcmGetLogRes : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmGetLogRes(const UcmId& ucmId, ARATypes::ByteVectorType&& log)
-        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmGetLog), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmGetLog), ucmId)
         , m_log(std::move(log))
     {
     }
@@ -654,9 +736,9 @@ class UcmGetHistoryReq : public Message
 public:
     /// Parameterized constructor.
     explicit UcmGetHistoryReq(const Vector<UcmId>& ucmIds, UInt64 timestampGE, UInt64 timestampLT)
-        : Message{MessageInfo(MsgType::kPrcReq, MsgId::kPmGetHistory)}
-        , m_timestampGE{timestampGE}
-        , m_timestampLT{timestampLT}
+        : Message(MessageInfo(MsgType::kPrcReq, MsgId::kPmGetHistory))
+        , m_timestampGE(std::move(timestampGE))
+        , m_timestampLT(std::move(timestampLT))
         , m_ucmIds{ucmIds}
     {
     }
@@ -677,8 +759,7 @@ public:
         return m_timestampLT;
     }
 
-    void getUcmIds() && = delete;
-    const Vector<UcmId>& getUcmIds() const& { return m_ucmIds; }
+    const Vector<UcmId>& getUcmIds() const { return m_ucmIds; }
 
 private:
     std::uint64_t m_timestampGE;  /// variable that holds the GE timestamp
@@ -692,9 +773,8 @@ class UcmGetHistoryRes : public Message
 public:
     /// Parameterized constructor.
     explicit UcmGetHistoryRes(ARATypes::CampaignHistoryType&& history)
-        : Message{MessageInfo(MsgType::kPrcRes, MsgId::kPmGetHistory)}
-        /* PRQA S 2966 EOF #RB_DEVIATION_PJ-W3_dataflow_2966 */
-        , m_history{std::move(history)}
+        : Message(MessageInfo(MsgType::kPrcRes, MsgId::kPmGetHistory))
+        , m_history(std::move(history))
     {
     }
 
@@ -716,7 +796,7 @@ class UcmGetIdReq : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmGetIdReq(const UcmId& ucmId)
-        : MessageUcm{MessageInfo(MsgType::kPrcReq, MsgId::kPmGetId), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcReq, MsgId::kPmGetId), ucmId)
     {
     }
 };
@@ -727,7 +807,7 @@ class UcmGetIdRes : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmGetIdRes(const UcmId& ucmId, UCMIdentifierType&& id)
-        : MessageUcm{MessageInfo(MsgType::kPrcRes, MsgId::kPmGetId), ucmId}
+        : MessageUcm(MessageInfo(MsgType::kPrcRes, MsgId::kPmGetId), ucmId)
         , m_id(std::move(id))
     {
     }
@@ -750,8 +830,8 @@ class UcmCurrentStatusInd : public MessageUcm
 public:
     /// Parameterized constructor.
     explicit UcmCurrentStatusInd(const UcmId& ucmId, ARATypes::PackageManagerStatusType&& CurrentStatus)
-        : MessageUcm{MessageInfo(MsgType::kEvtInd, MsgId::kPmCurrentStatus), ucmId}
-        , m_CurrentStatus{std::move(CurrentStatus)}
+        : MessageUcm(MessageInfo(MsgType::kEvtInd, MsgId::kPmCurrentStatus), ucmId)
+        , m_CurrentStatus(std::move(CurrentStatus))
     {
     }
 
@@ -773,13 +853,12 @@ class UcmGetUpgradeResultReq : public Message
 public:
     /// Parameterized constructor.
     explicit UcmGetUpgradeResultReq(const Vector<UcmId>& ucmIds)
-        : Message{MessageInfo(MsgType::kPrcReq, MsgId::kPmGetUpgradeResult)}
+        : Message(MessageInfo(MsgType::kPrcReq, MsgId::kPmGetUpgradeResult))
         , m_ucmIds{ucmIds}
     {
     }
 
-    void getUcmIds() && = delete;
-    const Vector<UcmId>& getUcmIds() const& { return m_ucmIds; }
+    const Vector<UcmId>& getUcmIds() const { return m_ucmIds; }
 
 private:
     Vector<UcmId> m_ucmIds;
@@ -791,7 +870,7 @@ class UcmGetUpgradeResultRes : public Message
 public:
     /// Parameterized constructor.
     explicit UcmGetUpgradeResultRes(ARATypes::UpgradeResultVectorType&& results)
-        : Message{MessageInfo(MsgType::kPrcRes, MsgId::kPmGetUpgradeResult)}
+        : Message(MessageInfo(MsgType::kPrcRes, MsgId::kPmGetUpgradeResult))
         , m_upgradeResultVector(std::move(results))
     {
     }

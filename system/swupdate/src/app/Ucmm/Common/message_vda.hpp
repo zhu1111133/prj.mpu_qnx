@@ -45,7 +45,7 @@ class MessageVda : public Message
 public:
     /// Parameterized constructor.
     explicit MessageVda(const MessageInfo& msgInfo)
-        : Message{msgInfo}
+        : Message(msgInfo)
     {
     }
 };
@@ -55,9 +55,9 @@ class VdaCancelCampaignReq : public MessageVda
 {
 public:
     /// Parameterized constructor.
-    explicit VdaCancelCampaignReq(bool DisableCampaign)
-        : MessageVda{MessageInfo(MsgType::kPrcReq, MsgId::kVdaCancelCampaign)}
-        , m_disable_campaign{DisableCampaign}
+    explicit VdaCancelCampaignReq(bool&& DisableCampaign)
+        : MessageVda(MessageInfo(MsgType::kPrcReq, MsgId::kVdaCancelCampaign))
+        , m_disable_campaign(std::move(DisableCampaign))
     {
     }
 
@@ -79,7 +79,7 @@ class VdaCancelCampaignRes : public MessageVda
 public:
     /// Parameterized constructor.
     VdaCancelCampaignRes()
-        : MessageVda{MessageInfo(MsgType::kPrcRes, MsgId::kVdaCancelCampaign)}
+        : MessageVda(MessageInfo(MsgType::kPrcRes, MsgId::kVdaCancelCampaign))
     {
     }
 };
@@ -90,7 +90,7 @@ class VdaAllowCampaignReq : public MessageVda
 public:
     /// Parameterized constructor.
     VdaAllowCampaignReq()
-        : MessageVda{MessageInfo(MsgType::kPrcReq, MsgId::kVdaAllowCampaign)}
+        : MessageVda(MessageInfo(MsgType::kPrcReq, MsgId::kVdaAllowCampaign))
     {
     }
 };
@@ -101,7 +101,7 @@ class VdaAllowCampaignRes : public MessageVda
 public:
     /// Parameterized constructor.
     VdaAllowCampaignRes()
-        : MessageVda{MessageInfo(MsgType::kPrcRes, MsgId::kVdaAllowCampaign)}
+        : MessageVda(MessageInfo(MsgType::kPrcRes, MsgId::kVdaAllowCampaign))
     {
     }
 };
@@ -111,9 +111,9 @@ class VdaDriverApprovalReq : public MessageVda /*PRQA S 0204 EOF*/
 {
 public:
     /// Parameterized constructor.
-    explicit VdaDriverApprovalReq(bool Approval, ARATypes::SafetyStatesVectorType&& SafetyStates)
-        : MessageVda{MessageInfo(MsgType::kPrcReq, MsgId::kVdaDriverApproval)}
-        , m_approval{Approval}
+    explicit VdaDriverApprovalReq(bool&& Approval, ARATypes::SafetyStatesVectorType&& SafetyStates)
+        : MessageVda(MessageInfo(MsgType::kPrcReq, MsgId::kVdaDriverApproval))
+        , m_approval(std::move(Approval))
         , m_safetyStates(std::move(SafetyStates))
     {
     }
@@ -145,7 +145,7 @@ class VdaDriverApprovalRes : public MessageVda
 public:
     /// Parameterized constructor.
     VdaDriverApprovalRes()
-        : MessageVda{MessageInfo(MsgType::kPrcRes, MsgId::kVdaDriverApproval)}
+        : MessageVda(MessageInfo(MsgType::kPrcRes, MsgId::kVdaDriverApproval))
     {
     }
 };
@@ -155,10 +155,10 @@ class VdaGetCampaignHistoryReq : public MessageVda
 {
 public:
     /// Parameterized constructor.
-    explicit VdaGetCampaignHistoryReq(std::uint64_t timestampGE, std::uint64_t timestampLT)
-        : MessageVda{MessageInfo(MsgType::kPrcReq, MsgId::kVdaGetCampaignHistory)}
-        , m_timestampGE{timestampGE}
-        , m_timestampLT{timestampLT}
+    explicit VdaGetCampaignHistoryReq(std::uint64_t&& timestampGE, std::uint64_t&& timestampLT)
+        : MessageVda(MessageInfo(MsgType::kPrcReq, MsgId::kVdaGetCampaignHistory))
+        , m_timestampGE(std::move(timestampGE))
+        , m_timestampLT(std::move(timestampLT))
     {
     }
 
@@ -189,9 +189,8 @@ class VdaGetCampaignHistoryRes : public MessageVda
 public:
     /// Parameterized constructor.
     explicit VdaGetCampaignHistoryRes(ARATypes::CampaignHistoryType&& history)
-        : MessageVda{MessageInfo(MsgType::kPrcRes, MsgId::kVdaGetCampaignHistory)}
-        /* PRQA S 2966 EOF #RB_DEVIATION_PJ-W3_dataflow_2966 */
-        , m_history{std::move(history)}
+        : MessageVda(MessageInfo(MsgType::kPrcRes, MsgId::kVdaGetCampaignHistory))
+        , m_history(std::move(history))
     {
     }
 
@@ -213,7 +212,7 @@ class VdaGetSwClusterDescriptionReq : public MessageVda
 public:
     /// Default constructor.
     VdaGetSwClusterDescriptionReq()
-        : MessageVda{MessageInfo(MsgType::kPrcReq, MsgId::kVdaGetSwClusterDescription)}
+        : MessageVda(MessageInfo(MsgType::kPrcReq, MsgId::kVdaGetSwClusterDescription))
     {
     }
 };
@@ -224,7 +223,7 @@ class VdaGetSwClusterDescriptionRes : public MessageVda
 public:
     /// Parameterized constructor.
     explicit VdaGetSwClusterDescriptionRes(ARATypes::SwDescVectorType&& Clusters)
-        : MessageVda{MessageInfo(MsgType::kPrcRes, MsgId::kVdaGetSwClusterDescription)}
+        : MessageVda(MessageInfo(MsgType::kPrcRes, MsgId::kVdaGetSwClusterDescription))
         , m_clusters(std::move(Clusters))
     {
     }
@@ -247,7 +246,7 @@ class VdaGetSwPackageDescriptionReq : public MessageVda
 public:
     /// Default constructor.
     VdaGetSwPackageDescriptionReq()
-        : MessageVda{MessageInfo(MsgType::kPrcReq, MsgId::kVdaGetSwPackageDescription)}
+        : MessageVda(MessageInfo(MsgType::kPrcReq, MsgId::kVdaGetSwPackageDescription))
     {
     }
 };
@@ -258,7 +257,7 @@ class VdaGetSwPackageDescriptionRes : public MessageVda
 public:
     /// Parameterized constructor.
     explicit VdaGetSwPackageDescriptionRes(ARATypes::SwDescVectorType&& Packages)
-        : MessageVda{MessageInfo(MsgType::kPrcRes, MsgId::kVdaGetSwPackageDescription)}
+        : MessageVda(MessageInfo(MsgType::kPrcRes, MsgId::kVdaGetSwPackageDescription))
         , m_packages(std::move(Packages))
     {
     }
@@ -281,7 +280,7 @@ class VdaGetSwTransferProgressReq : public MessageVda
 public:
     /// Default constructor.
     VdaGetSwTransferProgressReq()
-        : MessageVda{MessageInfo(MsgType::kPrcReq, MsgId::kVdaGetSwTransferProgress)}
+        : MessageVda(MessageInfo(MsgType::kPrcReq, MsgId::kVdaGetSwTransferProgress))
     {
     }
 };
@@ -291,9 +290,9 @@ class VdaGetSwTransferProgressRes : public MessageVda
 {
 public:
     /// Parameterized constructor.
-    explicit VdaGetSwTransferProgressRes(std::uint8_t progress)
-        : MessageVda{MessageInfo(MsgType::kPrcRes, MsgId::kVdaGetSwTransferProgress)}
-        , m_progress{progress}
+    explicit VdaGetSwTransferProgressRes(std::uint8_t&& progress)
+        : MessageVda(MessageInfo(MsgType::kPrcRes, MsgId::kVdaGetSwTransferProgress))
+        , m_progress(std::move(progress))
     {
     }
 
@@ -315,7 +314,7 @@ class VdaGetSwProcessProgressReq : public MessageVda
 public:
     /// Default constructor.
     VdaGetSwProcessProgressReq()
-        : MessageVda{MessageInfo(MsgType::kPrcReq, MsgId::kVdaGetSwProcessProgress)}
+        : MessageVda(MessageInfo(MsgType::kPrcReq, MsgId::kVdaGetSwProcessProgress))
     {
     }
 };
@@ -325,9 +324,9 @@ class VdaGetSwProcessProgressRes : public MessageVda
 {
 public:
     /// Parameterized constructor.
-    explicit VdaGetSwProcessProgressRes(std::uint8_t progress)
-        : MessageVda{MessageInfo(MsgType::kPrcRes, MsgId::kVdaGetSwProcessProgress)}
-        , m_progress{progress}
+    explicit VdaGetSwProcessProgressRes(std::uint8_t&& progress)
+        : MessageVda(MessageInfo(MsgType::kPrcRes, MsgId::kVdaGetSwProcessProgress))
+        , m_progress(std::move(progress))
     {
     }
 
@@ -349,9 +348,9 @@ class VdaApprovalRequiredReq : public MessageVda
 {
 public:
     /// Parameterized constructor.
-    explicit VdaApprovalRequiredReq(bool ApprovalRequiredFlag)
-        : MessageVda{MessageInfo(MsgType::kPrcReq, MsgId::kVdaApprovalRequired)}
-        , m_approvalRequiredFlag{ApprovalRequiredFlag}
+    explicit VdaApprovalRequiredReq(bool&& ApprovalRequiredFlag)
+        : MessageVda(MessageInfo(MsgType::kPrcReq, MsgId::kVdaApprovalRequired))
+        , m_approvalRequiredFlag(std::move(ApprovalRequiredFlag))
     {
     }
 
@@ -372,9 +371,9 @@ class VdaCampaignStateReq : public MessageVda
 {
 public:
     /// Parameterized constructor.
-    explicit VdaCampaignStateReq(ARATypes::CampaignStateType campaign_state)
-        : MessageVda{MessageInfo(MsgType::kPrcReq, MsgId::kVdaCampaignState)}
-        , m_campaignState{campaign_state}
+    explicit VdaCampaignStateReq(ARATypes::CampaignStateType&& campaign_state)
+        : MessageVda(MessageInfo(MsgType::kPrcReq, MsgId::kVdaCampaignState))
+        , m_campaignState(std::move(campaign_state))
     {
     }
 
@@ -396,7 +395,7 @@ class VdaSafetyConditionsReq : public MessageVda
 public:
     /// Parameterized constructor.
     explicit VdaSafetyConditionsReq(ARATypes::SafetyConditionsVectorType&& safety_conditions)
-        : MessageVda{MessageInfo(MsgType::kPrcReq, MsgId::kVdaSafetyConditions)}
+        : MessageVda(MessageInfo(MsgType::kPrcReq, MsgId::kVdaSafetyConditions))
         , m_safetyConditions(std::move(safety_conditions))
     {
     }

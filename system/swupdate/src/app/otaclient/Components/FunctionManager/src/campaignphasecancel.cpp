@@ -32,7 +32,7 @@ namespace otaclient
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseCancel::CampaignPhaseCancel(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-    : CampaignPhaseBase{paraRef, PhaseId::kCancelling, event}
+    : CampaignPhaseBase(paraRef, PhaseId::kCancelling, event)
     , m_pkgMgr{pkgMgr}
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseCancel";
@@ -42,7 +42,7 @@ CampaignPhaseCancel::CampaignPhaseCancel(ComponentParameterRef& paraRef, Event& 
 
 PhaseId CampaignPhaseCancel::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     Log_Debug(m_paraRef.log) << "CampaignPhaseCancel::proc : " << msgId << " " << m_stsId;
     auto funcMap = m_stsMap[m_stsId];
     if (funcMap.count(msgId) != 0UL) {
@@ -70,7 +70,7 @@ PhaseId CampaignPhaseCancel::changeSts(const CampaignPhaseCancel::StsId stsId)
 PhaseId CampaignPhaseCancel::updateFinish(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmmUpdateFinishReq* const rmsg = dynamic_cast<UcmmUpdateFinishReq*>(&msg);
+    UcmmUpdateFinishReq* rmsg = dynamic_cast<UcmmUpdateFinishReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Error(m_paraRef.log) << "not UcmmUpdateFinishReq message";
         return getPhaseId();
@@ -79,7 +79,7 @@ PhaseId CampaignPhaseCancel::updateFinish(Message& msg)
     m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kActivateFailed);
     notifyProgress();
 
-    constexpr StsId stsId{StsId::kDone};
+    StsId stsId{StsId::kDone};
     Log_Error(m_paraRef.log) << "[Error] updateFinish, result: " << rmsg->getResult();
     cleanup();
     return changeSts(stsId);
@@ -88,7 +88,7 @@ PhaseId CampaignPhaseCancel::updateFinish(Message& msg)
 PhaseId CampaignPhaseCancel::updateResult(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncUpdateResultInd* const rmsg = dynamic_cast<FuncUpdateResultInd*>(&msg);
+    FuncUpdateResultInd* rmsg = dynamic_cast<FuncUpdateResultInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Error(m_paraRef.log) << "not FuncUpdateResultInd message";
         return getPhaseId();
@@ -99,7 +99,7 @@ PhaseId CampaignPhaseCancel::updateResult(Message& msg)
     m_paraRef.dataMgr->setUpgradeDetailInfo(rmsg->getInfo());
     notifyProgress();
 
-    constexpr StsId stsId{StsId::kDone};
+    StsId stsId{StsId::kDone};
     Log_Error(m_paraRef.log) << "[Error] updateFinish, result: " << rmsg->getResult();
     cleanup();
     return changeSts(stsId);
@@ -107,7 +107,10 @@ PhaseId CampaignPhaseCancel::updateResult(Message& msg)
 
 void CampaignPhaseCancel::cleanup() const
 {
-    cleanCampaignFlags();
+    OtaPersistence::setStartUpdateFlag(m_paraRef.persistence, false);
+    OtaPersistence::setDoingCampaignFlag(m_paraRef.persistence, false);
+    OtaPersistence::setStartRevertFlag(m_paraRef.persistence, false);
+    OtaPersistence::setStartActivateFlag(m_paraRef.persistence, false);
     m_pkgMgr->cleanup();
 }
 

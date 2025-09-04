@@ -1,0 +1,4 @@
+#define U_BOOT_DATE "Aug 13 2025"
+#define U_BOOT_TIME "21:56:08"
+#define U_BOOT_TZ "+0800"
+#define U_BOOT_EPOCH 1755093368

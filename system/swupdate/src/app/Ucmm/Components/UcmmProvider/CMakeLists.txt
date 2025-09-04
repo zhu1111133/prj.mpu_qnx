@@ -23,6 +23,12 @@ target_sources(${SOFTWARE_COMPONENT_NAME}
         ${COMPONENT_SRC_LIST}
         )
 
+#/home/xbe3szh/Desktop/test_mpc4/UT_SWupdate/src/app/Ucmm/Components/UcmmProvider
+target_include_directories(${SOFTWARE_COMPONENT_NAME} PUBLIC
+        ${PROJ_ROOT}/src/app/Ucmm/Common/
+        ${PROJ_ROOT}/src/app/Ucmm/Components/UcmmProvider/inc/
+        ${PROJ_ROOT}/src/app/Ucmm/Components/UcmmProvider/inc/ara
+    )
 ########   FINDING NEEDED PACKAGES BELOW  #######
 
 link_and_include_autosar(${SOFTWARE_COMPONENT_NAME})
@@ -41,14 +47,14 @@ set(ARXML_FILES
         ${UCM_VSM_INTERFACES_ARXML}
         )
 
-generate_cpp_from_arxml_skeleton(
-        VERBOSE
-        SOFTWARE_COMPONENT_NAME ${SOFTWARE_COMPONENT_NAME}
-        SERVICE
-        ara.ucm.vpkgmgr.vehiclepackagemanagement
-        ara.ucm.pkgmgr.vehiclestatemanager
-
-        ARXML ${ARXML_FILES}
-)
+#generate_cpp_from_arxml_skeleton(
+#        VERBOSE
+#        SOFTWARE_COMPONENT_NAME ${SOFTWARE_COMPONENT_NAME}
+#        SERVICE
+#        ara.ucm.vpkgmgr.vehiclepackagemanagement
+#        ara.ucm.pkgmgr.vehiclestatemanager##
+#
+#        ARXML ${ARXML_FILES}
+#)
 
 message(STATUS ">>>>>>>>>>>>>>>>>>>>>>> Component End ${SOFTWARE_COMPONENT_NAME} <<<<<<<<<<<<<<<<<<<<<<<<<<")

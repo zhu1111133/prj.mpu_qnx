@@ -50,10 +50,10 @@ FunctionBase::FunctionBase(ComponentParameterRef& paraRef, FuncId funcId, Event&
 }
 FuncId FunctionBase::Error(const Message& msg) const
 {
-    const auto msgType = msg.getMsgType();
-    const auto seqId = msg.getSeqId();
-    const auto srcId = msg.getSrcId();
-    const auto msgId = msg.getMsgId();
+    auto msgType = msg.getMsgType();
+    auto seqId = msg.getSeqId();
+    auto srcId = msg.getSrcId();
+    auto msgId = msg.getMsgId();
 
     //    char* className;
     //
@@ -70,7 +70,7 @@ FuncId FunctionBase::Error(const Message& msg) const
 
     Log_Warn(m_paraRef.log) << out.str();
 
-    if (srcId != EventId::EventFunctionManager && msgType == MsgType::kPrcReq) {
+    if (srcId != EventId::EventFunctionManager_UCM && msgType == MsgType::kPrcReq) {
         m_event.sendEvent(seqId,
                           srcId,
                           std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, msg.getMsgId()),

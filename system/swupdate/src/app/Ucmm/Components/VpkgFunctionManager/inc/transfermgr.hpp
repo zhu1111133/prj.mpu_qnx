@@ -250,9 +250,9 @@ class TransferMgr
 public:
     /// Parameterized constructor.
     TransferMgr(ComponentParameterRef& paraRef, std::size_t totalnum, Double totalbytes)
-        : RsvXferMgr{}
-        , XferStsMgr{}
-        , ProcessStsMgr{}
+        : RsvXferMgr()
+        , XferStsMgr()
+        , ProcessStsMgr()
         , m_paraRef{paraRef}
         , m_processProgress{}
         , m_totalNum{totalnum}

@@ -51,7 +51,7 @@ PhaseId CampaignPhaseFinish::changeSts(const StsId stsId)
 
 PhaseId CampaignPhaseFinish::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     auto& funcMap = m_stsMap[m_stsId];
     if (funcMap.count(msgId) != 0UL) {
         return funcMap[msgId](msg);
@@ -71,7 +71,7 @@ void CampaignPhaseFinish::setSeqIdCnt(SeqId seqid)
 int16_t CampaignPhaseFinish::getSeqIdCnt(SeqId seqid)
 {
     m_seqIdCntMap[seqid] = static_cast<int16_t>(m_seqIdCntMap[seqid] - 1);
-    const auto size = m_seqIdCntMap[seqid];
+    auto size = m_seqIdCntMap[seqid];
     if (size <= 0) {
         std::ignore = m_seqIdCntMap.erase(seqid);
     }
@@ -85,7 +85,7 @@ void CampaignPhaseFinish::setNotIdle(const UCMIdentifierType& ucmid)
 UInt64 CampaignPhaseFinish::getNotIdle(const UCMIdentifierType& ucmid)
 {
     std::ignore = m_notIdleMap.erase(ucmid);
-    const std::size_t _size = m_notIdleMap.size();
+    std::size_t _size = m_notIdleMap.size();
     return _size;
 }
 
@@ -110,14 +110,14 @@ void CampaignPhaseFinish::cancelProc(SeqId seqId, bool req) const
 {
     STUB;
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
-    m_event.sendEvent(seqId, EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::make_unique<CancelAsRollbackInd>(req)));
+    m_event.sendEvent(seqId, EventId::EventFunctionManager_UCMM, static_cast<std::unique_ptr<Message>>(std::make_unique<CancelAsRollbackInd>(req)));
 }
 PhaseId CampaignPhaseFinish::vsmVehicleCheck(Message& msg)
 {
     STUB;
-    const StsId stsId{m_stsId};
+    StsId stsId{m_stsId};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VsmVehicleCheckReq* const rmsg = dynamic_cast<VsmVehicleCheckReq*>(&msg);
+    VsmVehicleCheckReq* rmsg = dynamic_cast<VsmVehicleCheckReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VsmVehicleCheckReq msg";
         return changeSts(stsId);
@@ -133,7 +133,7 @@ PhaseId CampaignPhaseFinish::vsmVehicleCheck(Message& msg)
 
     m_event.sendEvent(  // continue the campaign
         kNewSeqId,
-        EventId::EventFunctionManager,
+        EventId::EventFunctionManager_UCMM,
         /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
         static_cast<std::unique_ptr<Message>>(std::make_unique<VehicleCheckDoneInd>(resolution)));
 
@@ -158,7 +158,7 @@ PhaseId CampaignPhaseFinish::vehicleCheckDone(Message& msg)
     STUB;
     StsId stsId{m_stsId};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VehicleCheckDoneInd* const rmsg = dynamic_cast<VehicleCheckDoneInd*>(&msg);
+    VehicleCheckDoneInd* rmsg = dynamic_cast<VehicleCheckDoneInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VehicleCheckDoneInd msg";
         return changeSts(stsId);
@@ -182,7 +182,7 @@ PhaseId CampaignPhaseFinish::rollbackDone(Message& msg)
     STUB;
     StsId stsId{m_stsId};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const RollbackDoneInd* const rmsg = dynamic_cast<RollbackDoneInd*>(&msg);
+    RollbackDoneInd* rmsg = dynamic_cast<RollbackDoneInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not RollbackDoneInd msg";
         return changeSts(stsId);
@@ -200,7 +200,7 @@ PhaseId CampaignPhaseFinish::pmFinishRes(Message& msg)
     STUB;
     StsId stsId{m_stsId};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmFinishRes* const rmsg = dynamic_cast<UcmFinishRes*>(&msg);
+    UcmFinishRes* rmsg = dynamic_cast<UcmFinishRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmFinishRes msg";
         return changeSts(stsId);
@@ -213,12 +213,13 @@ PhaseId CampaignPhaseFinish::pmFinishRes(Message& msg)
         Log_Warn(m_paraRef.log) << "finish error: " << m_finishErrorCode;
     }
 
-    const UcmId ucmid = rmsg->getUcmId();
+    UcmId ucmid = rmsg->getUcmId();
     if (getNotIdle(ucmid) == 0UL) {
         m_pkgMgr->cleanup();
         stsId = StsId::kDone;
 
-        std::unique_ptr<VpmFinishRes> resmsg = std::make_unique<VpmFinishRes>();
+        // UCMM call UCM::Finish() during Activate() by sending ActivateDoneInd, OTAClient would be blocked by Activate() until finish returns
+        std::unique_ptr<VpmActivateRes> resmsg = std::make_unique<VpmActivateRes>();
         resmsg->setErrCode(m_finishErrorCode);
         m_event.sendEvent(m_activateSeqId, EventId::EventUcmmProvider, std::move(resmsg));
 
@@ -241,7 +242,7 @@ PhaseId CampaignPhaseFinish::pmCurrentStatusIdle(Message& msg)
     STUB;
 
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
+    UcmCurrentStatusInd* rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
         return changeSts(m_stsId);
@@ -259,7 +260,7 @@ PhaseId CampaignPhaseFinish::pmCurrentStatus(Message& msg)
     // note that UCM actually set UpgradeResultType to CurrentStatus, we need to convert PackageManagerStatusType to UpgradeResultType
     StsId stsId{m_stsId};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
+    UcmCurrentStatusInd* rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
         return changeSts(stsId);

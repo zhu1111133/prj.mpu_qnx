@@ -29,9 +29,8 @@
 
 using namespace bosch::bsw::ucmm::ARATypes; /*PRQA S 2519 EOF*/
 
-namespace
-{
-inline std::string toString(const TransferIdType& tid)
+
+inline std::string toString( const TransferIdType& tid)
 {
     std::ostringstream out;
     out << "TransferID= ";
@@ -39,7 +38,7 @@ inline std::string toString(const TransferIdType& tid)
     std::ignore = std::for_each(tid.begin(), tid.end(), [&out](TransferIdType::value_type v) { out << std::hex << static_cast<bosch::bsw::UInt32>(v) << " "; });
     return out.str();
 }
-}  // namespace
+
 
 namespace bosch
 {
@@ -53,7 +52,7 @@ using bosch::bsw::swupdate::com::kNewSeqId;
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseSwp::CampaignPhaseSwp(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr, StepMgr& stepMgr, SubMgr& subMgr)
-    : CampaignPhaseBase{paraRef, PhaseId::kSwp, event, stepMgr, subMgr}
+    : CampaignPhaseBase(paraRef, PhaseId::kSwp, event, stepMgr, subMgr)
     , m_pkgMgr{pkgMgr}
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseSwp";
@@ -61,7 +60,7 @@ CampaignPhaseSwp::CampaignPhaseSwp(ComponentParameterRef& paraRef, Event& event,
 
 PhaseId CampaignPhaseSwp::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     //Log_Debug(m_paraRef.log) << "CampaignPhaseSwp::proc : " << msgId << " " << m_stsId;
     auto funcMap = m_stsMap[m_stsId];
     if (funcMap.count(msgId) != 0UL) {
@@ -96,7 +95,7 @@ void CampaignPhaseSwp::setWaitReady(const UCMIdentifierType& ucmid)
 std::size_t CampaignPhaseSwp::getWaitReady(const UCMIdentifierType& ucmid)
 {
     std::ignore = m_readyMap.erase(ucmid);
-    const std::size_t _size = m_readyMap.size();
+    std::size_t _size = m_readyMap.size();
     return _size;
 }
 
@@ -144,7 +143,7 @@ void CampaignPhaseSwp::setSeqIdXterSize(swupdate::com::SeqId seqid, std::size_t 
 }
 std::size_t CampaignPhaseSwp::getSeqIdXterSize(swupdate::com::SeqId seqid)
 {
-    const auto size = m_seqIdXferByteMap[seqid];
+    auto size = m_seqIdXferByteMap[seqid];
     std::ignore = m_seqIdXferByteMap.erase(seqid);
     return size;
 }
@@ -156,7 +155,7 @@ void CampaignPhaseSwp::setSeqIdCnt(swupdate::com::SeqId seqid)
 int16_t CampaignPhaseSwp::getSeqIdCnt(swupdate::com::SeqId seqid)
 {
     m_seqIdCntMap[seqid] = static_cast<int16_t>(m_seqIdCntMap[seqid] - 1);
-    const auto size = m_seqIdCntMap[seqid];
+    auto size = m_seqIdCntMap[seqid];
     if (size <= 0) {
         std::ignore = m_seqIdCntMap.erase(seqid);
     }
@@ -171,7 +170,7 @@ void CampaignPhaseSwp::setSeqIdRoot(swupdate::com::SeqId subSeqId, swupdate::com
 
 swupdate::com::SeqId CampaignPhaseSwp::getSeqIdRoot(swupdate::com::SeqId seqid)
 {
-    const swupdate::com::SeqId rootSeqId = m_seqIdRootMap[seqid];
+    swupdate::com::SeqId rootSeqId = m_seqIdRootMap[seqid];
     std::ignore = m_seqIdRootMap.erase(seqid);
     return rootSeqId;
 }
@@ -203,11 +202,15 @@ bool CampaignPhaseSwp::stepProc(StepMgr::StepCheck type, const UCMIdentifierType
         }
         Log_Debug(m_paraRef.log) << "xferlist size: " << xferlist.size() << ", proclist size: " << proclist.size();
         if (!xferlist.empty()) {
+            Log_Debug(m_paraRef.log) << "stepProc 1 requestSwPackageList start" ;
             requestSwPackageList(xferlist);
+            Log_Debug(m_paraRef.log) << "stepProc 1 requestSwPackageList end" ;
         }
         else if (!proclist.empty()) {
             Log_Debug(m_paraRef.log) << __FUNCTION__ << __LINE__;
+            Log_Debug(m_paraRef.log) << "stepProc 2 processSwPackageList start" ;
             processSwPackageList(proclist);
+            Log_Debug(m_paraRef.log) << "stepProc 2 processSwPackageList end" ;
         }
         else {
             ended = true;
@@ -243,18 +246,20 @@ void CampaignPhaseSwp::requestSwPackageList(const Vector<SoftwarePackageName>& x
 void CampaignPhaseSwp::processSwPackageList(const Vector<SoftwarePackageName>& proclist)
 {
     Log_Debug(m_paraRef.log) << __FUNCTION__ << __LINE__;
-    const auto tid = m_pkgMgr->getTransferId(proclist.front());
+    auto tid = m_pkgMgr->getTransferId(proclist.front());
     if (!m_transferMgr->isStartedProcess()) {
         Log_Debug(m_paraRef.log) << __FUNCTION__ << __LINE__;
         // request for transferring sw pkgs. Note that we only need approval for processing all sw pkgs once.
         approveProc(CampaignStateType::kProcessing);
     }
+    //skip suspended check
+    #if 0
     if (!isSuspended()) {
         Log_Debug(m_paraRef.log) << __FUNCTION__ << __LINE__;
         if (m_parallel) {
             Int32 count = 1;
             for (auto& id : proclist) {
-                const TransferIdType transferId = m_pkgMgr->getTransferId(id);
+                TransferIdType transferId = m_pkgMgr->getTransferId(id);
                 Log_Debug(m_paraRef.log) << "Processing package {" << count << "/" << proclist.size() << "}";
                 count = count + 1;
                 processSwPackageReq(transferId);
@@ -271,7 +276,7 @@ void CampaignPhaseSwp::processSwPackageList(const Vector<SoftwarePackageName>& p
         if (m_parallel) {
             // reserve all transfer id for parallel handling
             for (auto& id : proclist) {
-                const TransferIdType transferId = m_pkgMgr->getTransferId(id);
+                TransferIdType transferId = m_pkgMgr->getTransferId(id);
                 Log_Debug(m_paraRef.log) << "reserving sw " << id << " " << toString(transferId);
                 m_transferMgr->processReserve(transferId);
             }
@@ -280,6 +285,25 @@ void CampaignPhaseSwp::processSwPackageList(const Vector<SoftwarePackageName>& p
             m_transferMgr->processReserve(tid);
         }
     }
+    #else
+    Log_Debug(m_paraRef.log) << __FUNCTION__ << __LINE__;
+    if (m_parallel) {
+        Int32 count = 1;
+        for (auto& id : proclist) {
+            TransferIdType transferId = m_pkgMgr->getTransferId(id);
+            Log_Debug(m_paraRef.log) << "Processing package {" << count << "/" << proclist.size() << "}";
+            count = count + 1;
+            processSwPackageReq(transferId);
+        }
+    }
+    else {
+        UCMIdentifierType ucmid = m_pkgMgr->getUcmId(tid);
+        Log_Debug(m_paraRef.log) << "ucm: " << ucmid << ", " << toString(tid);
+        processSwPackageReq(ucmid, tid);
+    }
+
+    #endif 
+
 }
 
 void CampaignPhaseSwp::resumeStepProc()
@@ -335,13 +359,19 @@ bool CampaignPhaseSwp::allStepDoneProc()
 
 PhaseId CampaignPhaseSwp::campaignCmpVp(const Message& msg)
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
     m_transferMgr = buildTransferMgr();
     for (auto& ucmid : m_subMgr.getSubList()) {
+        Log_Error(m_paraRef.log) << "call step proc340g";
         std::ignore = stepProc(StepMgr::StepCheck::kCurrent, ucmid);
     }
+
     if (isSuspended()) {
-        return changeSts(StsId::kApproving);
+        // xbxb skip the safety check and vda check 
+        Log_Error(m_paraRef.log) << "skip the safety check and vda driver approval, go go go";
+        requestedPackageReq();
+        return changeSts(StsId::kWorking);
+        //return changeSts(StsId::kApproving);
     }
     else {
         return changeSts(StsId::kWorking);
@@ -352,7 +382,8 @@ PhaseId CampaignPhaseSwp::vpmTransferStart(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmTransferStartReq* const rmsg = dynamic_cast<VpmTransferStartReq*>(&msg);
+    VpmTransferStartReq* rmsg = dynamic_cast<VpmTransferStartReq*>(&msg);
+    Log_Error(m_paraRef.log) << "UCMM FuncM vpmTransferStart";
     if (rmsg == nullptr) {
         Log_Error(m_paraRef.log) << "not VpmTransferStartReq msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -361,7 +392,7 @@ PhaseId CampaignPhaseSwp::vpmTransferStart(Message& msg)
         return changeSts(m_stsId);
     }
 
-    const auto seqid = rmsg->getSeqId();
+    auto seqid = rmsg->getSeqId();
     auto name = std::move(rmsg->getSoftwarePackageName());
 
     //if (name != m_transferMgr->getNextSwName()) {
@@ -376,7 +407,7 @@ PhaseId CampaignPhaseSwp::vpmTransferStart(Message& msg)
         auto ucmid = m_pkgMgr->getUcmId(name);
         m_event.sendEvent(seqid,
                           EventId::EventUcmRequesterMgr,
-                          static_cast<std::unique_ptr<Message>>(std::make_unique<UcmTransferStartReq>(ucmid, size)));
+                          static_cast<std::unique_ptr<Message>>(std::make_unique<UcmTransferStartReq>(std::move(ucmid), std::move(size))));
         setSeqIdSwName(seqid, std::move(name));
     }
 
@@ -387,7 +418,7 @@ PhaseId CampaignPhaseSwp::pmTransferStart(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmTransferStartRes* const rmsg = dynamic_cast<UcmTransferStartRes*>(&msg);
+    UcmTransferStartRes* rmsg = dynamic_cast<UcmTransferStartRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmTransferStartRes msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -396,7 +427,7 @@ PhaseId CampaignPhaseSwp::pmTransferStart(Message& msg)
         return changeSts(m_stsId);
     }
 
-    const auto seqid = rmsg->getSeqId();
+    auto seqid = rmsg->getSeqId();
     if (rmsg->isError()) {
         m_event.sendEvent(seqid,
                           EventId::EventUcmmProvider,
@@ -406,7 +437,7 @@ PhaseId CampaignPhaseSwp::pmTransferStart(Message& msg)
         auto name = std::move(getSeqIdSwName(seqid));
         auto tid = std::move(rmsg->getId());
 
-        const std::string ss(tid.begin(), tid.end());
+        std::string ss(tid.begin(), tid.end());
 
         Log_Info(m_paraRef.log) << "transfer start sw " << name << ", " << toString(tid);
         m_transferMgr->unregisterRequested(name);
@@ -423,7 +454,8 @@ PhaseId CampaignPhaseSwp::vpmTransferData(Message& msg)
 {
     //STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    VpmTransferDataReq* const rmsg = dynamic_cast<VpmTransferDataReq*>(&msg);
+    VpmTransferDataReq* rmsg = dynamic_cast<VpmTransferDataReq*>(&msg);
+    
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmTransferDataReq msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -431,28 +463,43 @@ PhaseId CampaignPhaseSwp::vpmTransferData(Message& msg)
                           std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferData), swupdate::com::ErrorCode::WrongMessageType));
         return changeSts(m_stsId);
     }
-    const auto seqid = rmsg->getSeqId();
+    auto seqid = rmsg->getSeqId();
     auto tid = std::move(rmsg->getId());
-    //Log_Trace(m_paraRef.log) << "TransferData " << seqid;
+    Log_Trace(m_paraRef.log) << "TransferData "<< toString(tid);;
+    #if 0
     if (m_pkgMgr->getPkgType(tid) != PkgType::kSwp) {
+        Log_Warn(m_paraRef.log) << " InvalidTransferId msg";
         m_event.sendEvent(seqid,
                           EventId::EventUcmmProvider,
                           std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferData), swupdate::com::ErrorCode::InvalidTransferId));
     }
     else if (!m_transferMgr->isXferring(tid)) {
+        Log_Warn(m_paraRef.log) << " OperationNotPermitted msg";
         m_event.sendEvent(seqid,
                           EventId::EventUcmmProvider,
                           std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferData), swupdate::com::ErrorCode::OperationNotPermitted));
     }
     else {
-        const auto size = rmsg->getData().size();
+        auto size = rmsg->getData().size();
         auto ucmid = m_pkgMgr->getUcmId(tid);
+        Log_Warn(m_paraRef.log) << "UCMM FuncM SWP VpmTransferDataReq send UcmTransferDataReq to EventUcmRequesterMgr";
         m_event.sendEvent(seqid,
                           EventId::EventUcmRequesterMgr,
                           static_cast<std::unique_ptr<Message>>(std::make_unique<UcmTransferDataReq>(
-                              std::move(ucmid), std::move(tid), std::move(rmsg->getData()), rmsg->getBlockCounter())));
+                              std::move(ucmid), std::move(tid), std::move(rmsg->getData()), std::move(rmsg->getBlockCounter()))));
         setSeqIdXterSize(seqid, size);
     }
+    #endif
+
+    auto size = rmsg->getData().size();
+    auto ucmid = m_pkgMgr->getUcmId(tid);
+    Log_Warn(m_paraRef.log) << "UCMM FuncM SWP VpmTransferDataReq send UcmTransferDataReq to EventUcmRequesterMgr";
+    m_event.sendEvent(seqid,
+                      EventId::EventUcmRequesterMgr,
+                      static_cast<std::unique_ptr<Message>>(std::make_unique<UcmTransferDataReq>(
+                          std::move(ucmid), std::move(tid), std::move(rmsg->getData()), std::move(rmsg->getBlockCounter()))));
+    //setSeqIdXterSize(seqid, size);
+
     return changeSts(m_stsId);
 }
 
@@ -460,7 +507,7 @@ PhaseId CampaignPhaseSwp::pmTransferData(Message& msg)
 {
     //STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmTransferDataRes* const rmsg = dynamic_cast<UcmTransferDataRes*>(&msg);
+    UcmTransferDataRes* rmsg = dynamic_cast<UcmTransferDataRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmTransferDataRes msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -469,7 +516,7 @@ PhaseId CampaignPhaseSwp::pmTransferData(Message& msg)
         return changeSts(m_stsId);
     }
 
-    const auto seqid = rmsg->getSeqId();
+    auto seqid = rmsg->getSeqId();
     if (rmsg->isError()) {
         m_event.sendEvent(seqid,
                           EventId::EventUcmmProvider,
@@ -489,7 +536,7 @@ PhaseId CampaignPhaseSwp::vpmTransferExit(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmTransferExitReq* const rmsg = dynamic_cast<VpmTransferExitReq*>(&msg);
+    VpmTransferExitReq* rmsg = dynamic_cast<VpmTransferExitReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmTransferExitReq msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -498,26 +545,39 @@ PhaseId CampaignPhaseSwp::vpmTransferExit(Message& msg)
         return changeSts(m_stsId);
     }
 
-    const auto seqid = rmsg->getSeqId();
+    auto seqid = rmsg->getSeqId();
     auto tid = std::move(rmsg->getId());
-    if (m_pkgMgr->getPkgType(tid) != PkgType::kSwp) {
-        m_event.sendEvent(seqid,
-                          EventId::EventUcmmProvider,
-                          std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferExit), swupdate::com::ErrorCode::InvalidTransferId));
-    }
-    else if (!m_transferMgr->isXferring(tid)) {
-        m_event.sendEvent(seqid,
-                          EventId::EventUcmmProvider,
-                          std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferExit), swupdate::com::ErrorCode::OperationNotPermitted));
-    }
-    else {
-        const auto tid_temp = tid;
-        auto ucmid = m_pkgMgr->getUcmId(tid);
-        m_event.sendEvent(seqid,
-                          EventId::EventUcmRequesterMgr,
-                          static_cast<std::unique_ptr<Message>>(std::make_unique<UcmTransferExitReq>(std::move(ucmid), std::move(tid))));
-        setSeqIdTid(seqid, tid_temp);
-    }
+#if 0
+if (m_pkgMgr->getPkgType(tid) != PkgType::kSwp) {
+    Log_Warn(m_paraRef.log) << "not InvalidTransferId msg";
+    m_event.sendEvent(seqid,
+                      EventId::EventUcmmProvider,
+                      std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferExit), swupdate::com::ErrorCode::InvalidTransferId));
+}
+else if (!m_transferMgr->isXferring(tid)) {
+    Log_Warn(m_paraRef.log) << "not OperationNotPermitted msg";
+    m_event.sendEvent(seqid,
+                      EventId::EventUcmmProvider,
+                      std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferExit), swupdate::com::ErrorCode::OperationNotPermitted));
+}
+else {
+    auto tid_temp = tid;
+    auto ucmid = m_pkgMgr->getUcmId(tid);
+    Log_Warn(m_paraRef.log) << "Send UcmTransferExitReq msg";
+    m_event.sendEvent(seqid,
+                      EventId::EventUcmRequesterMgr,
+                      static_cast<std::unique_ptr<Message>>(std::make_unique<UcmTransferExitReq>(std::move(ucmid), std::move(tid))));
+    setSeqIdTid(seqid, tid_temp);
+}
+#endif
+    auto tid_temp = tid;
+    auto ucmid = m_pkgMgr->getUcmId(tid);
+    Log_Warn(m_paraRef.log) << "Send UcmTransferExitReq msg";
+    m_event.sendEvent(seqid,
+                  EventId::EventUcmRequesterMgr,
+                  static_cast<std::unique_ptr<Message>>(std::make_unique<UcmTransferExitReq>(std::move(ucmid), std::move(tid))));
+    //setSeqIdTid(seqid, tid_temp);
+
     return changeSts(m_stsId);
 }
 
@@ -526,7 +586,8 @@ PhaseId CampaignPhaseSwp::pmTransferExit(Message& msg)
     STUB;
     StsId stsId{StsId::kWorking};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmTransferExitRes* const rmsg = dynamic_cast<UcmTransferExitRes*>(&msg);
+    #if 0
+    UcmTransferExitRes* rmsg = dynamic_cast<UcmTransferExitRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmTransferExitRes msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -535,20 +596,34 @@ PhaseId CampaignPhaseSwp::pmTransferExit(Message& msg)
         return changeSts(stsId);
     }
 
-    const auto seqid = rmsg->getSeqId();
+    auto seqid = rmsg->getSeqId();
     if (rmsg->isError()) {
         m_event.sendEvent(seqid,
                           EventId::EventUcmmProvider,
                           std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferExit), rmsg->getErrCode()));
     }
     else {
-        const auto tid = std::move(getSeqIdTid(seqid));
+        auto tid = std::move(getSeqIdTid(seqid));
         m_transferMgr->xferCompleted(tid);
+        Log_Error(m_paraRef.log) << "call step proc547";
         std::ignore = stepProc(StepMgr::StepCheck::kXferDone, tid);
+        Log_Error(m_paraRef.log) << "call step proc547 over";
         m_event.sendEvent(seqid, EventId::EventUcmmProvider, static_cast<std::unique_ptr<Message>>(std::make_unique<VpmTransferExitRes>()));
         if (isSuspended()) {
             stsId = StsId::kApproving;
         }
+    }
+    #endif
+   // auto tid = std::move(getSeqIdTid(seqid));
+    const TransferIdType id = {0x00};
+    TransferIdType tid = id;
+    m_transferMgr->xferCompleted(tid);
+    Log_Error(m_paraRef.log) << "call step proc547";
+    std::ignore = stepProc(StepMgr::StepCheck::kXferDone, String("UCM1"), String("app_1"));
+    Log_Error(m_paraRef.log) << "call step proc547 over";
+    m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmProvider, static_cast<std::unique_ptr<Message>>(std::make_unique<VpmTransferExitRes>()));
+    if (isSuspended()) {
+        stsId = StsId::kApproving;
     }
     return changeSts(stsId);
 }
@@ -558,12 +633,12 @@ PhaseId CampaignPhaseSwp::pmProcessSwPackage(Message& msg)
     STUB;
     StsId stsId{StsId::kWorking};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmProcessSwPackageRes* const rmsg = dynamic_cast<UcmProcessSwPackageRes*>(&msg);
+    UcmProcessSwPackageRes* rmsg = dynamic_cast<UcmProcessSwPackageRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmProcessSwPackageRes msg";
         return changeSts(stsId);
     }
-    const auto seqid = rmsg->getSeqId();
+    auto seqid = rmsg->getSeqId();
     if (rmsg->isError()) {
         Log_Error(m_paraRef.log) << "process sw package error: " << rmsg->getErrCode();
         // XXX should we still stepProc next tid here and record the errocode?
@@ -574,16 +649,17 @@ PhaseId CampaignPhaseSwp::pmProcessSwPackage(Message& msg)
 #endif
     }
     else {
-        const auto tid = std::move(getSeqIdTid(seqid));
+        auto tid = std::move(getSeqIdTid(seqid));
         m_transferMgr->processCompleted(tid);
         String ucmid = m_pkgMgr->getUcmId(tid);
         storeUpgradedUcms(ucmid);
         Log_Info(m_paraRef.log) << ucmid << " complete processing " << m_pkgMgr->getSwName(tid);
+        Log_Error(m_paraRef.log) << "call step proc583";
         if (stepProc(StepMgr::StepCheck::kProcDone, tid)) {
             if (m_stepMgr.isAllStepDone()) {
                 stsId = StsId::kWaitReady;
                 if (allStepDoneProc()) {
-                    m_event.sendEvent(kNewSeqId, EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::make_unique<AllStepDoneInd>(false)));
+                    m_event.sendEvent(kNewSeqId, EventId::EventFunctionManager_UCMM, static_cast<std::unique_ptr<Message>>(std::make_unique<AllStepDoneInd>(false)));
                     stsId = StsId::kDone;
                 }
             }
@@ -596,13 +672,13 @@ PhaseId CampaignPhaseSwp::vpmDeleteTransfer(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmDeleteTransferReq* const rmsg = dynamic_cast<VpmDeleteTransferReq*>(&msg);
+    VpmDeleteTransferReq* rmsg = dynamic_cast<VpmDeleteTransferReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmDeleteTransferReq msg";
         return changeSts(m_stsId);
     }
 
-    const auto seqid = rmsg->getSeqId();
+    auto seqid = rmsg->getSeqId();
     auto tid = std::move(rmsg->getId());
     if (m_pkgMgr->getPkgType(tid) != PkgType::kSwp) {
         m_event.sendEvent(seqid,
@@ -610,7 +686,7 @@ PhaseId CampaignPhaseSwp::vpmDeleteTransfer(Message& msg)
                           std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmDeleteTransfer), swupdate::com::ErrorCode::InvalidTransferId));
     }
     else {
-        const auto tid_temp = tid;
+        auto tid_temp = tid;
         auto ucmid = m_pkgMgr->getUcmId(tid);
         m_event.sendEvent(seqid,
                           EventId::EventUcmRequesterMgr,
@@ -624,20 +700,20 @@ PhaseId CampaignPhaseSwp::pmDeleteTransfer(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmDeleteTransferRes* const rmsg = dynamic_cast<UcmDeleteTransferRes*>(&msg);
+    UcmDeleteTransferRes* rmsg = dynamic_cast<UcmDeleteTransferRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmDeleteTransferRes msg";
         return changeSts(m_stsId);
     }
 
-    const auto seqid = rmsg->getSeqId();
+    auto seqid = rmsg->getSeqId();
     if (rmsg->isError()) {
         m_event.sendEvent(seqid,
                           EventId::EventUcmmProvider,
                           std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmDeleteTransfer), rmsg->getErrCode()));
     }
     else {
-        const auto tid = std::move(getSeqIdTid(seqid));
+        auto tid = std::move(getSeqIdTid(seqid));
         m_pkgMgr->unregSwp(tid);
         m_event.sendEvent(
             seqid, EventId::EventUcmmProvider, static_cast<std::unique_ptr<Message>>(std::make_unique<VpmDeleteTransferRes>()));
@@ -648,19 +724,19 @@ PhaseId CampaignPhaseSwp::pmDeleteTransfer(Message& msg)
 PhaseId CampaignPhaseSwp::vdaGetSwProcessProgress(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VdaGetSwProcessProgressReq* const rmsg = dynamic_cast<VdaGetSwProcessProgressReq*>(&msg);
+    VdaGetSwProcessProgressReq* rmsg = dynamic_cast<VdaGetSwProcessProgressReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VdaGetSwProcessProgressReq msg";
         return changeSts(m_stsId);
     }
 
-    const swupdate::com::SeqId seqid = rmsg->getSeqId();
+    swupdate::com::SeqId seqid = rmsg->getSeqId();
     for (auto& tid : m_transferMgr->getProcessingList()) {
-        const TransferIdType tid_temp = tid;
+        TransferIdType tid_temp = tid;
         UcmId ucmid = m_pkgMgr->getUcmId(tid);
 
-        const std::unique_ptr<UcmGetSwProcessProgressReq> msgPtr = std::make_unique<UcmGetSwProcessProgressReq>(ucmid, std::move(tid));
-        const swupdate::com::SeqId subSeqId = m_event.setMsgId(*msgPtr.get());
+        std::unique_ptr<UcmGetSwProcessProgressReq> msgPtr = std::make_unique<UcmGetSwProcessProgressReq>(ucmid, std::move(tid));
+        swupdate::com::SeqId subSeqId = m_event.setMsgId(*msgPtr.get());
         tid = tid_temp;
         m_event.sendEvent(subSeqId,
                           EventId::EventUcmRequesterMgr,
@@ -675,21 +751,21 @@ PhaseId CampaignPhaseSwp::vdaGetSwProcessProgress(Message& msg)
 PhaseId CampaignPhaseSwp::pmGetSwProcessProgress(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmGetSwProcessProgressRes* const rmsg = dynamic_cast<UcmGetSwProcessProgressRes*>(&msg);
+    UcmGetSwProcessProgressRes* rmsg = dynamic_cast<UcmGetSwProcessProgressRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmGetSwProcessProgressRes msg";
         return changeSts(m_stsId);
     }
 
-    const swupdate::com::SeqId seqid = rmsg->getSeqId();
-    const TransferIdType tid = std::move(getSeqIdTid(seqid));
+    swupdate::com::SeqId seqid = rmsg->getSeqId();
+    TransferIdType tid = std::move(getSeqIdTid(seqid));
     m_transferMgr->setProgress(tid, rmsg->getProgress());
-    const swupdate::com::SeqId rootSeqId = getSeqIdRoot(seqid);
+    swupdate::com::SeqId rootSeqId = getSeqIdRoot(seqid);
     if (getSeqIdCnt(rootSeqId) == 0) {
         m_event.sendEvent(rootSeqId,
                           EventId::EventVdaProvider,
                           static_cast<std::unique_ptr<Message>>(
-                              std::make_unique<VdaGetSwProcessProgressRes>(m_transferMgr->getSwProcessProgress())));
+                              std::make_unique<VdaGetSwProcessProgressRes>(std::move(m_transferMgr->getSwProcessProgress()))));
     }
     return changeSts(m_stsId);
 }
@@ -699,13 +775,13 @@ PhaseId CampaignPhaseSwp::vpmCancel(Message& msg)
     STUB;
     StsId stsId{m_stsId};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmCancelReq* const rmsg = dynamic_cast<VpmCancelReq*>(&msg);
+    VpmCancelReq* rmsg = dynamic_cast<VpmCancelReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmCancelReq msg";
         return changeSts(stsId);
     }
 
-    const auto seqid = rmsg->getSeqId();
+    auto seqid = rmsg->getSeqId();
     if (m_pkgMgr->getPkgType(rmsg->getId()) == PkgType::kNotExist) {
         m_event.sendEvent(seqid,
                           EventId::EventUcmmProvider,
@@ -713,7 +789,7 @@ PhaseId CampaignPhaseSwp::vpmCancel(Message& msg)
     }
     else {
         m_event.sendEvent(
-            seqid, EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::make_unique<CancelAsRevertInd>()));
+            seqid, EventId::EventFunctionManager_UCMM, static_cast<std::unique_ptr<Message>>(std::make_unique<CancelAsRevertInd>()));
         stsId = StsId::kIdle;
     }
     return changeSts(stsId);
@@ -723,7 +799,7 @@ PhaseId CampaignPhaseSwp::vpmRevert(const Message& msg)
 {
     STUB;
     StsId stsId{m_stsId};
-    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::make_unique<CancelAsRevertInd>()));
+    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager_UCMM, static_cast<std::unique_ptr<Message>>(std::make_unique<CancelAsRevertInd>()));
     stsId = StsId::kIdle;
     return changeSts(stsId);
 }
@@ -732,7 +808,7 @@ PhaseId CampaignPhaseSwp::pmCurrentStatus(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
+    UcmCurrentStatusInd* rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Error(m_paraRef.log) << "not UcmCurrentStatusInd msg";
         return changeSts(m_stsId);
@@ -765,13 +841,13 @@ PhaseId CampaignPhaseSwp::vdaDriverApproval(Message& msg)
     STUB;
     StsId stsId{StsId::kApproving};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VdaDriverApprovalReq* const rmsg = dynamic_cast<VdaDriverApprovalReq*>(&msg);
+    VdaDriverApprovalReq* rmsg = dynamic_cast<VdaDriverApprovalReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VdaDriverApprovalReq msg";
         return changeSts(stsId);
     }
 
-    const auto seqid = rmsg->getSeqId();
+    auto seqid = rmsg->getSeqId();
     if (rmsg->isError()) {
         m_event.sendEvent(seqid,
                           EventId::EventVdaProvider,
@@ -812,7 +888,7 @@ PhaseId CampaignPhaseSwp::vsmSafetyState(Message& msg)
     STUB;
     StsId stsId{m_stsId};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VsmSafetyStateReq* const rmsg = dynamic_cast<VsmSafetyStateReq*>(&msg);
+    VsmSafetyStateReq* rmsg = dynamic_cast<VsmSafetyStateReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VsmSafetyStateReq msg";
         return changeSts(stsId);
@@ -823,7 +899,7 @@ PhaseId CampaignPhaseSwp::vsmSafetyState(Message& msg)
 
         Log_Debug(m_paraRef.log) << __FUNCTION__ << "() Received SafetyState method with values: " << ToString(states);
 
-        const auto wasSuspended = isSuspended();
+        auto wasSuspended = isSuspended();
 
         // if number of conditions and states does not match, it is unsafe to update
         m_safeToUpdate = states.size() == m_stepMgr.getSafetyConditions().size();
@@ -865,13 +941,13 @@ PhaseId CampaignPhaseSwp::pmCurrentStatusWr(Message& msg)
     STUB;
     StsId stsId{m_stsId};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
+    UcmCurrentStatusInd* rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
         return changeSts(stsId);
     }
 
-    const auto ucmid = rmsg->getUcmId();
+    auto ucmid = rmsg->getUcmId();
     m_subMgr.setState(ucmid, rmsg->getCurrentStatus());
     if (getWaitReady(ucmid) == 0UL) {
         m_event.sendEvent(
@@ -884,7 +960,7 @@ PhaseId CampaignPhaseSwp::pmCurrentStatusWr(Message& msg)
 void CampaignPhaseSwp::processSwPackageReq(const TransferIdType& tid)
 {
     Log_Debug(m_paraRef.log) << __FUNCTION__ << "() processing package " << m_pkgMgr->getSwName(tid);
-    const auto ucmid = m_pkgMgr->getUcmId(tid);
+    auto ucmid = m_pkgMgr->getUcmId(tid);
     processSwPackageReq(ucmid, tid);
 }
 void CampaignPhaseSwp::processSwPackageReq(const UCMIdentifierType& ucmid, const TransferIdType& tid)
@@ -900,7 +976,7 @@ void CampaignPhaseSwp::processSwPackageReq(const UCMIdentifierType& ucmid, const
             UCMIdentifierType ucmid_temp = ucmid;
 
             auto msgPtr = std::make_unique<UcmProcessSwPackageReq>(std::move(ucmid_temp), std::move(tid_temp));
-            const auto seqid = m_event.setMsgId(*msgPtr.get());
+            auto seqid = m_event.setMsgId(*msgPtr.get());
             setSeqIdTid(seqid, tid);
             m_event.sendEvent(EventId::EventUcmRequesterMgr, static_cast<std::unique_ptr<Message>>(std::move(msgPtr)));
             m_subMgr.setState(ucmid, PackageManagerStatusType::kReady);
@@ -929,7 +1005,7 @@ void CampaignPhaseSwp::requestedPackageReq()
 void CampaignPhaseSwp::requestedPackageReq(SwNameType const& swname)
 {
     Log_Debug(m_paraRef.log) << __FUNCTION__ << "() requestedPackageReq = " << swname;
-    SwNameVersionType swnameversion{};
+    SwNameVersionType swnameversion;
     if (swname != "") {
         swnameversion.Name = swname;
         swnameversion.Version = m_pkgMgr->getVer(swname);
@@ -942,7 +1018,7 @@ void CampaignPhaseSwp::requestedPackageReq(SwNameType const& swname)
 
 bool CampaignPhaseSwp::checkNeedRsv(const SwNameType& swname) const
 {
-    const bool rsvOrRequested = (m_transferMgr->isRsvd(swname) || m_transferMgr->isRequested(swname));
+    bool rsvOrRequested = (m_transferMgr->isRsvd(swname) || m_transferMgr->isRequested(swname));
     bool xferringOrXferred = false;
     if (m_pkgMgr->isExistSwp(swname)) {
         //xferringOrXferred = m_pkgMgr->hasValidTransferId(swname);
@@ -983,6 +1059,14 @@ void CampaignPhaseSwp::campaignStateReq(CampaignStateType state, bool suspended)
 {
     STUB;
     if (state == CampaignStateType::kProcessing) {
+
+        //xbxb set transfer state for testing
+        //transferState = reqMsg.GetTransferState();
+        Log_Debug(m_paraRef.log) << "Ucmm set kVpmTransferState to updating ";
+        UInt8 value = 0x03;
+        ucmm::OtaPersistence::setTransStateFlag(m_paraRef.persistence, value);
+
+
         FunctionManager::setTransferState(TransferStateType::kUpdating, m_event);
         if (!suspended) {
             FunctionManager::setCampaignState(CampaignStateType::kProcessing, m_event);

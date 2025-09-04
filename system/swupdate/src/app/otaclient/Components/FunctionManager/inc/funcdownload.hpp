@@ -72,7 +72,7 @@ public:
     ~FuncDownload() override = default; /*PRQA S 0204 EOF*/
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "FuncDownload"; }
+    inline const Char* logComponentName() const { return "OTA_C FuncDownload"; }
 
     FuncId proc(Message& msg) override;
 
@@ -85,23 +85,23 @@ private:
     BlockSeqCheckedResult judgeDiagTransmittingDataSequence(UInt8 seq) const;
 
 private:
-    Map<MsgId, std::function<FuncId(Message&)>> m_idleMap{
+    Map<MsgId, std::function<FuncId(Message&)>> m_idleMap = {
         {MsgId::kError, std::bind(&FuncDownload::Error, this, std::placeholders::_1)},  /// function map kError: FuncIdle::Error
         {MsgId::kDiagRequestFile, std::bind(&FuncDownload::diagCreateFile, this, std::placeholders::_1)},
     };
 
-    Map<MsgId, std::function<FuncId(Message&)>> m_transferDataMap{
+    Map<MsgId, std::function<FuncId(Message&)>> m_transferDataMap = {
         {MsgId::kError, std::bind(&FuncDownload::Error, this, std::placeholders::_1)},  /// function map kError: FuncIdle::Error
         {MsgId::kDiagTransferData, std::bind(&FuncDownload::diagTransferData, this, std::placeholders::_1)},
         {MsgId::kDiagTransferExit, std::bind(&FuncDownload::diagTransferExit, this, std::placeholders::_1)},
         {MsgId::kDiagRequestFile, std::bind(&FuncDownload::diagCreateFile, this, std::placeholders::_1)},
     };
 
-    Map<MsgId, std::function<FuncId(Message&)>> m_transferExitMap{
+    Map<MsgId, std::function<FuncId(Message&)>> m_transferExitMap = {
         {MsgId::kError, std::bind(&FuncDownload::Error, this, std::placeholders::_1)},  /// function map kError: FuncIdle::Error
     };
 
-    Map<StsId, Map<MsgId, std::function<FuncId(Message&)>>> m_stsMap{
+    Map<StsId, Map<MsgId, std::function<FuncId(Message&)>>> m_stsMap = {
         {StsId::kIdle, m_idleMap},
         {StsId::kDataTransfer, m_transferDataMap},
         {StsId::kTransferExit, m_transferExitMap},

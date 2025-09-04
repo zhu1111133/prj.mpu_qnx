@@ -33,7 +33,6 @@
 #include <cstring>
 #include <errno.h>
 #include <thread>
-#include <fstream>
 
 namespace bosch
 {
@@ -124,15 +123,8 @@ Bool DriveUpdate::monitorUpdate() noexcept
     UInt32 progress = 0;
     Int32 result = 0;
     UInt32 cycle = 0;
-    Bool gotValidResult = false;
     Bool progressUpdated = false;
     Bool partNameUpdated = false;
-    UInt32 invalidResultCount = 0;
-    const UInt32 maxInvalidCount = 60;
-
-    // workaround for customer need updated progress within 1 minute, let's increase 5% if no update for 30 seconds
-    std::chrono::steady_clock::time_point previousUpdateTime = std::chrono::steady_clock::now();
-    const std::chrono::seconds updateThreshold(30);
 
     if (!checkInit()) {
         return false;
@@ -144,7 +136,6 @@ Bool DriveUpdate::monitorUpdate() noexcept
         result = otaGetResult();
         otaGetUpdatingImageName(part_name, sizeof(part_name));
         if (result > 0) {
-            gotValidResult = true;
             state = static_cast<ota_update_result_e>(result);
             switch (result) {
             case UPGRADE_NOT_START:
@@ -152,7 +143,7 @@ Bool DriveUpdate::monitorUpdate() noexcept
                                          << otaUpdateResult2Str(state);
                 break;
             case UPGRADE_IN_PROGRESS:
-                progressUpdated = (m_progress < progress);
+                progressUpdated = (m_progress != progress);
                 partNameUpdated = (strcmp(part_name, old_part_name) != 0);
                 if (progressUpdated || partNameUpdated) {
                     Log_Debug(m_paraRef.log) << "Current state: "
@@ -161,7 +152,6 @@ Bool DriveUpdate::monitorUpdate() noexcept
                                              << " updating " << part_name;
                     if (progressUpdated) {
                         m_progress = progress;
-                        previousUpdateTime = std::chrono::steady_clock::now();
                     }
                     if (partNameUpdated) {
                         strcpy(old_part_name, part_name);
@@ -191,27 +181,6 @@ Bool DriveUpdate::monitorUpdate() noexcept
             if (cycle != 1) {
                 Log_Error(m_paraRef.log) << "otaGetResult failed " << result;
             }
-            // we got valid result before, now we get invalid result, probably horizon ota_process crash
-            if (gotValidResult) {
-                Log_Error(m_paraRef.log) << "got valid result before, return" << result;
-                return false;
-            }
-            else {
-                // horizon ota_process might never run, let's break out
-                invalidResultCount++;
-                if (invalidResultCount >= maxInvalidCount) {
-                    Log_Error(m_paraRef.log) << "Never get valid result, exceeded maximum invalid result count, exiting.";
-                    return false;
-                }
-            }
-        }
-
-        // workaround for customer need updated progress within 1 minute, let's increase 5% if no update for 30 seconds
-        std::chrono::steady_clock::time_point now = std::chrono::steady_clock::now();
-        if (now - previousUpdateTime > updateThreshold) {
-            m_progress = std::min(m_progress + 5, 99U);
-            Log_Debug(m_paraRef.log) << "Progress updated to " << m_progress << "% due to no updates for 30 seconds.";
-            previousUpdateTime = now;
         }
 
         std::this_thread::sleep_for(std::chrono::seconds(sleepSec));
@@ -223,34 +192,78 @@ Bool DriveUpdate::monitorUpdate() noexcept
 
 void DriveUpdate::startRemoteLogThread()
 {
-    if (m_readingLog.load()) {
-        Log_Info(m_paraRef.log) << "reading log thread is running";
-        return;
-    }
-#ifdef LINUX_AARCH64
-    m_remoteLogThread = std::thread(&DriveUpdate::printRemoteLogThroughLogMain, this);
-#else
-    m_remoteLogThread = std::thread(&DriveUpdate::findRemoteLogFile, this);
-#endif
+    m_remoteLogThread = std::thread(&DriveUpdate::printRemoteLog, this);
 }
 
 void DriveUpdate::stopRemoteLogThread()
 {
-    Log_Info(m_paraRef.log) << "Stopping OTA LOG thread";
-    m_readingLog.store(false);
-    if (m_remoteLogThread.joinable()) {
-        m_remoteLogThread.join();
-    }
-    Log_Info(m_paraRef.log) << "Stop OTA LOG thread done";
+    m_endReadLog = true;
+    m_remoteLogThread.join();
 }
 
 void DriveUpdate::printRemoteLog()
 {
-#ifdef QNX_AARCH64
-    // For the Linux platform, we flash while printing the written log from /dev/log_main in another thread.
-    // For the QNX platform, after flashing, we read all the OTA logs from slogger2 for output
-    printRemoteLogThroughSlogger2();
-#endif
+    // Define the logger_entry structure inside the function
+    struct logger_entry
+    {
+        uint16_t len;    // Length of the payload
+        uint16_t __pad;  // 2 bytes of padding
+        int32_t pid;     // Process ID
+        int32_t tid;     // Thread ID
+        int32_t sec;     // Seconds since Epoch
+        int32_t nsec;    // Nanoseconds
+        char msg[0];     // Payload (log message)
+    };
+    bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("OTALog");
+
+    Log_Info(m_paraRef.log) << "------------- START OF OTA LOG -------------";
+
+    const char* log_device = "/dev/log_main";
+    int fd = open(log_device, O_RDONLY);
+
+    if (fd < 0) {
+        Log_Error(m_paraRef.log) << "Failed to open " << log_device << ": " << strerror(errno);
+        return;
+    }
+
+    while (!m_endReadLog) {
+        // Create a buffer large enough to hold the maximum possible log entry
+        char buffer[4096];
+        ssize_t bytesRead = read(fd, buffer, sizeof(buffer));
+
+        if (bytesRead < 0) {
+            Log_Error(m_paraRef.log) << "Error reading from " << log_device << ": " << strerror(errno);
+            break;
+        }
+
+        // Cast the buffer to a logger_entry structure
+        logger_entry* entry = reinterpret_cast<logger_entry*>(buffer);
+
+        // Ensure that we only print valid entries
+        if (bytesRead < sizeof(logger_entry) || bytesRead < entry->len + sizeof(logger_entry)) {
+            Log_Error(m_paraRef.log) << "Invalid log entry received!";
+            continue;
+        }
+
+        // Convert the message to a string for checking
+        std::string message(entry->msg, entry->len);
+
+        // Check if the message contains "[OTA_", for example "[OTA_INFO]" "[OTA_DEBUG]" etc.
+        if (message.find("[OTA_") != std::string::npos) {
+            // Remove all non-printable characters
+            message.erase(std::remove_if(message.begin(), message.end(), [](unsigned char c) { return !std::isprint(c); }),
+                          message.end());
+            // Remove trailing newline characters
+            if (!message.empty() && (message.back() == '\n' || message.back() == '\r')) {
+                message.erase(message.size() - 1);  // Remove '\n' or '\r'
+            }
+            Log_Info(m_paraRef.log) << message;
+        }
+    }
+
+    close(fd);
+
+    Log_Info(m_paraRef.log) << "------------- END OF OTA LOG -------------";
 }
 
 Bool DriveUpdate::deploy(const String& zipPath)
@@ -294,19 +307,13 @@ Bool DriveUpdate::updateNorFlashBak()
     if (!checkInit()) {
         return false;
     }
-    Log_Info(m_paraRef.log) << "start update nor flash back partitions";
-    // For QNX, flashing log is in /dev/shmem/slogger2/Exe_PkgManager.<pid>
-    m_remoteLogProcess = "Exe_PkgManager";
     startRemoteLogThread();
     if (otaCloneBackPart(HSM_M2B_CMD) < 0) {
         Log_Error(m_paraRef.log) << "failed to update nor flash bak partitions";
         stopRemoteLogThread();
-        printRemoteLog();
         return false;
     }
     stopRemoteLogThread();
-    printRemoteLog();
-    Log_Info(m_paraRef.log) << "end update nor flash back partitions";
     return true;
 }
 
@@ -315,19 +322,13 @@ Bool DriveUpdate::updateNorFlashMain()
     if (!checkInit()) {
         return false;
     }
-    Log_Info(m_paraRef.log) << "start update nor flash main partitions";
-    // For QNX, flashing log is in /dev/shmem/slogger2/Exe_PkgManager.<pid>
-    m_remoteLogProcess = "Exe_PkgManager";
     startRemoteLogThread();
     if (otaCloneBackPart(HSM_B2M_CMD) < 0) {
         Log_Error(m_paraRef.log) << "failed to update nor flash main partitions";
         stopRemoteLogThread();
-        printRemoteLog();
         return false;
     }
     stopRemoteLogThread();
-    printRemoteLog();
-    Log_Info(m_paraRef.log) << "end update nor flash main partitions";
     return true;
 }
 
@@ -341,30 +342,25 @@ Bool DriveUpdate::processUpdate(const Char* pPkgPath) noexcept
         return false;
     }
 
-    // For QNX, flashing log is in /dev/shmem/slogger2/ota_process.<pid>
-    m_remoteLogProcess = "ota_process";
     startRemoteLogThread();
     ret = otaRequestStart(pPkgPath, OTA_SERVICE);
     if (ret < 0) {
         stopRemoteLogThread();
-        printRemoteLog();
         Log_Error(m_paraRef.log) << "otaRequestStart failed";
         return false;
     }
 
     if (!monitorUpdate()) {
         stopRemoteLogThread();
-        printRemoteLog();
         return false;
     }
     stopRemoteLogThread();
-    printRemoteLog();
 
     Log_Info(m_paraRef.log) << "[Result]Deploy OK!";
     return true;
 }
 
-Bool DriveUpdate::setNextBootChain(BootChainType bootChain)
+Bool DriveUpdate::setNextBootChain(BootChain bootChain)
 {
     STUB;
     UInt8 active = 0;
@@ -382,10 +378,10 @@ Bool DriveUpdate::setNextBootChain(BootChainType bootChain)
         return false;
     }
 
-    if (bootChain == BootChainType::kSetActive) {
+    if (bootChain == BootChain::kSetActive) {
         toSetValue = (active == 0 ? BootChain_A : BootChain_B);
     }
-    else if (bootChain == BootChainType::kSetInactive) {
+    else if (bootChain == BootChain::kSetInactive) {
         toSetValue = (active == 0 ? BootChain_B : BootChain_A);
     }
     else {
@@ -469,7 +465,6 @@ Bool DriveUpdate::checkDeployImpl()
     if (!checkInit()) {
         return false;
     }
-    // return false when boot chain error, other cases only log warning
     ret = getActivateBootChain(active);
     if (ret) {
         UInt8 deployChain = static_cast<UInt8>(OtaPersistence::getDeployChain(m_paraRef.persistence, BootChain_INVALID_ID));
@@ -481,21 +476,29 @@ Bool DriveUpdate::checkDeployImpl()
         }
 
         ret_i = otaGetOwnerFlag(&owner);
-        if (ret_i != 0) {
-            Log_Warn(m_paraRef.log) << "Get owner flag failed! " << ret_i;
+        ret = (ret_i == 0);
+        if (!ret) {
+            Log_Error(m_paraRef.log) << "Get owner flag failed! " << ret_i;
+            return false;
         }
-        else if (owner != OTA_SERVICE) {
-            Log_Warn(m_paraRef.log) << "owner is not OTA_SERVICE";
+
+        if (owner != OTA_SERVICE) {
+            Log_Error(m_paraRef.log) << "owner is not NORMAL_SERVICE";
+            return false;
         }
 
         ret_i = otaCheckUpdate();
-        if (ret_i != 0) {
-            Log_Warn(m_paraRef.log) << "boot check failed " << ret_i;
+        ret = (ret_i == 0);
+        if (!ret) {
+            Log_Error(m_paraRef.log) << "boot check failed " << ret_i;
+            return false;
         }
 
         ret_i = otaMarkOTASuccessful();
-        if (ret_i != 0) {
-            Log_Warn(m_paraRef.log) << "mark boot success failed " << ret_i;
+        ret = (ret_i == 0);
+        if (!ret) {
+            Log_Error(m_paraRef.log) << "mark boot success failed " << ret_i;
+            return false;
         }
         return true;
     }

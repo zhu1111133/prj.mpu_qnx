@@ -1,0 +1,10 @@
+realpath: missing operand
+Try 'realpath --help' for more information.
+realpath: missing operand
+Try 'realpath --help' for more information.
+hb_bl31_clock_config.c:10:10: fatal error: libfdt.h: No such file or directory
+   10 | #include <libfdt.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+make[1]: *** [Makefile:35: /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/hbbin/boot/j6e/bl31-dts/src/./hb_bl31_clock_config.o] Error 1
+make: *** [Makefile:9: build] Error 2

@@ -19,12 +19,13 @@
 /// @version
 /// @remarks
 
-#ifndef FUNCTIONBASE_HPP
-#define FUNCTIONBASE_HPP
+#ifndef FUNCTIONBASE_HPP_UCM
+#define FUNCTIONBASE_HPP_UCM
 #include "typesdefine.hpp"
 #include "message.hpp"
 #include "event.hpp"
-#include "componentParameterRef.hpp"
+//#include "componentParameterRef.hpp"
+#include "Ucm/Common/componentParameterRef.hpp"
 
 namespace bosch
 {

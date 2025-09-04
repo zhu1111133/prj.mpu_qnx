@@ -39,7 +39,7 @@ void StepMgr::setRolloutStep(const Vector<mnf_parser::VehicleRolloutStep>& steps
 std::tuple<bool, bool> StepMgr::getVehicleDriverNotification(mnf_parser::VehicleDriverNotificationEnum phase)
 {
     STUB;
-    const auto it = m_vehicleDriverNotification.find(phase);
+    auto it = m_vehicleDriverNotification.find(phase);
     bool notificationReq = (it != m_vehicleDriverNotification.end());
     bool approvalReq = notificationReq ? it->second : false;
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
@@ -47,7 +47,7 @@ std::tuple<bool, bool> StepMgr::getVehicleDriverNotification(mnf_parser::Vehicle
 }
 
 /* PRQA S 4024 EOF #RB_DEVIATION_PJ-W3_qacpp_4024 */
-ARATypes::SafetyConditions& StepMgr::getSafetyConditions() &
+ARATypes::SafetyConditions& StepMgr::getSafetyConditions()
 {
     STUB;
     if (m_vehicleRolloutSteps.size() > 0U) {
@@ -255,7 +255,7 @@ bool StepMgr::isUcmStepCompletedForStepCheck(StepCheck type, const String& ucm_i
 
 bool StepMgr::isSoftwarePackageStepCompleted(const mnf_parser::SoftwarePackageStep& step)
 {
-    const auto result = (step.get_transfer().empty() && step.get_process().empty());
+    auto result = (step.get_transfer().empty() && step.get_process().empty());
     return result;
 }
 

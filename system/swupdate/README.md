@@ -133,9 +133,14 @@ ctrl+b, >
 ctrl+b, < 
 ```
 
-### Unit Test
+### Unit Test For MPC4
 
+Contain the Unit test for Function Managers of OTAClient & VpkgMangaer & PkgManager
+Simulate the Function State Change of Normal OTA Progerss by UT
 
+Usage:
+    1. Install gtest
+    2. ./build_ut_mpc4.sh
 
 
 

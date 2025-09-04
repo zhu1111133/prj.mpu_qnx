@@ -1,0 +1,10 @@
+export ROOT_PROJECT_PATH=/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx
+export ROOT_VRTE_PATH=/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/autosar_adaptive/vrte_qnx
+export ROOT_CUSTOMER_PATH=/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/customers/jetour_qnx
+export RB_BUILD_TYPE=debug
+export RB_CUSTOMER_NAME=jetour_qnx
+export RB_VEHICLE_TYPE=D01
+export RB_HARDWARE_TYPE=A0
+export RB_TARGET_ARCHITECTURE=aarch64
+export VRTEB_SDK_COMPILER_HOME1=/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/bin
+export PART_BUILD_WITH_KMS_KEYS="n"

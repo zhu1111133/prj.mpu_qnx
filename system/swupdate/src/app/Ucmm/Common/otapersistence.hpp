@@ -19,12 +19,13 @@
 /// @version
 /// @remarks
 
-#ifndef OTAPERSISTENCE_HPP
-#define OTAPERSISTENCE_HPP
+#ifndef UCMM_OTAPERSISTENCE_HPP
+#define UCMM_OTAPERSISTENCE_HPP
 
 #include "typesdefine.hpp"
 #include "persistence.hpp"
 #include <sstream>
+#include "Ucmm/Common/aratypes.hpp"
 
 namespace bosch
 {
@@ -33,7 +34,7 @@ namespace bsw
 namespace ucmm
 {
 using bosch::bsw::swupdate::per::Persistence;
-
+using bosch::bsw::ucmm::ARATypes::TransferStateType;
 static const String UCM_DELIM = " ";
 
 class OtaPersistence
@@ -73,13 +74,28 @@ public:
     static CancelType getCancelType(const Persistence::Ptr& per, CancelType defaultValue)
     {
         const String KEY{"CancelType"};
-        return static_cast<CancelType>(per->GetValue(KEY, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<CancelType>(per->GetValue(KEY, uInt16DefaultValue));
     }
     static void setCancelType(const Persistence::Ptr& per, const CancelType& value)
     {
         const String KEY{"CancelType"};
         std::ignore = per->StoreValue(KEY, static_cast<UInt16>(value));
     }
+
+    static UInt8 getTransStateFlag(const Persistence::Ptr& per, UInt8 defaultValue)
+    {
+        const String FLAG{"TransferStateFlagField"};
+        UInt8 uInt16DefaultValue = static_cast<UInt8>(defaultValue);
+        return static_cast<UInt8>(per->GetValue(FLAG, uInt16DefaultValue));
+    }
+    static void setTransStateFlag(const Persistence::Ptr& per, UInt8 defaultValue)
+    {
+        const String FLAG{"TransferStateFlagField"};
+        std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(defaultValue));
+    }
+
+
 };
 
 }  // namespace ucmm

@@ -26,7 +26,6 @@
 #include "otapersistence.hpp"
 #include "ucmpath.hpp"
 #include "commonconst.hpp"
-#include "hashHelper.hpp"
 
 namespace bosch
 {
@@ -39,7 +38,7 @@ using bosch::bsw::swupdate::com::EventId;
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseSwp::CampaignPhaseSwp(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-    : CampaignPhaseBase{paraRef, PhaseId::kSwp, event, pkgMgr}
+    : CampaignPhaseBase(paraRef, PhaseId::kSwp, event, pkgMgr)
     , m_expectedBlockCounter{ota_const::INIT_BLOCK_COUNTER}
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseSwp";
@@ -50,9 +49,13 @@ CampaignPhaseSwp::CampaignPhaseSwp(ComponentParameterRef& paraRef, Event& event,
     notifyProgress();
 }
 
+CampaignPhaseSwp::~CampaignPhaseSwp()
+{
+    Log_Trace(m_paraRef.log) << "cleaning up upgrading files ...";
+}
 PhaseId CampaignPhaseSwp::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     if (msgId == MsgId::kPmTransferData) {
     }
     else {
@@ -87,7 +90,7 @@ PhaseId CampaignPhaseSwp::changeSts(const CampaignPhaseSwp::StsId stsId)
 PhaseId CampaignPhaseSwp::ucmTransferStart(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmTransferStartReq* const ucmTransferStartReq = dynamic_cast<UcmTransferStartReq*>(&msg);
+    UcmTransferStartReq* ucmTransferStartReq = dynamic_cast<UcmTransferStartReq*>(&msg);
     // if happen, ignore and stay in current phase
     if (nullptr == ucmTransferStartReq) {
         Log_Error(m_paraRef.log) << "ucmTransferStartReq is null";
@@ -95,24 +98,32 @@ PhaseId CampaignPhaseSwp::ucmTransferStart(Message& msg)
     }
 
     StsId stsId{};
-
+    Log_Error(m_paraRef.log) << "prepareDir ----";
     // prepare dir
+    #if 0
     if (!prepareDir()) {
         Log_Error(m_paraRef.log) << "prepareDir failed";
         std::unique_ptr<FuncUpdateResultInd> updateResult = std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kTransferFailed,
                                                                                                   static_cast<UInt8>(swupdate::com::InstallPercent::kIdle),
                                                                                                   "create work dir failed",
                                                                                                   ErrorCode::CreateFolderFailed);
-        m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::move(updateResult));
+        m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager_UCM, std::move(updateResult));
         stsId = StsId::kCancelling;
     }
     else {
         stsId = StsId::kWorking;
     }
+    #endif
+
+    stsId = StsId::kWorking;
 
     bool result = false;
 
-    if (stsId == StsId::kWorking) {
+    if (stsId == StsId::kWorking) 
+    {
+        Log_Error(m_paraRef.log) << "open file ----";
+        
+        #if 0 
         m_stream.open(m_pkgMgr->getPackagePath().c_str(), std::ios::out | std::ios::trunc | std::ios::binary);
         if (m_stream.is_open()) {
             result = true;
@@ -125,9 +136,10 @@ PhaseId CampaignPhaseSwp::ucmTransferStart(Message& msg)
                                                                                                       static_cast<UInt8>(swupdate::com::InstallPercent::kIdle),
                                                                                                       "open file failed",
                                                                                                       ErrorCode::FilePathInvalid);
-            m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::move(updateResult));
+            m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager_UCM, std::move(updateResult));
             stsId = StsId::kCancelling;
         }
+        #endif 
     }
 
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
@@ -138,7 +150,7 @@ PhaseId CampaignPhaseSwp::ucmTransferStart(Message& msg)
 PhaseId CampaignPhaseSwp::ucmTransferData(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmTransferDataReq* const ucmTransferDataReq = dynamic_cast<UcmTransferDataReq*>(&msg);
+    UcmTransferDataReq* ucmTransferDataReq = dynamic_cast<UcmTransferDataReq*>(&msg);
     // if happen, ignore and stay in current phase
     if (nullptr == ucmTransferDataReq) {
         Log_Error(m_paraRef.log) << "ucmTransferDataReq is null";
@@ -150,8 +162,10 @@ PhaseId CampaignPhaseSwp::ucmTransferData(Message& msg)
 
     auto& vec = ucmTransferDataReq->getData();
     UInt64 blockCounter = ucmTransferDataReq->getBlockCounter();
+    Log_Info(m_paraRef.log) << "UCM FucM get blockCounter " << blockCounter;
+    #if 0
     // check the block counter
-    const BlockCounterCheckedResult counterResult = judgeBlockCounter(blockCounter);
+    BlockCounterCheckedResult counterResult = judgeBlockCounter(blockCounter);
     if (counterResult == BlockCounterCheckedResult::kExpected) {
         incExpectedBlockCounter();
         /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
@@ -177,8 +191,9 @@ PhaseId CampaignPhaseSwp::ucmTransferData(Message& msg)
                                                                                                   static_cast<UInt8>(swupdate::com::InstallPercent::kIdle),
                                                                                                   "stream write failed",
                                                                                                   resCode);
-        m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::move(updateResult));
+        m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager_UCM, std::move(updateResult));
     }
+    #endif
 
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
     std::unique_ptr<UcmTransferDataRes> resMsg = std::make_unique<UcmTransferDataRes>(stsId == StsId::kWorking);
@@ -191,20 +206,22 @@ PhaseId CampaignPhaseSwp::ucmTransferData(Message& msg)
 PhaseId CampaignPhaseSwp::ucmTransferExit(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmTransferExitReq* const ucmTransferExitReq = dynamic_cast<UcmTransferExitReq*>(&msg);
+    UcmTransferExitReq* ucmTransferExitReq = dynamic_cast<UcmTransferExitReq*>(&msg);
     // if happen, ignore and stay in current phase
     if (nullptr == ucmTransferExitReq) {
         Log_Error(m_paraRef.log) << "ucmTransferExitReq is null";
         return getPhaseId();
     }
+    Log_Error(m_paraRef.log) << "close file ----";
 
+    #if 0
     // INFO: always success
     m_stream.close();
-
+    #endif
     m_event.sendEvent(msg.getSeqId(), EventId::EventUcmProvider, std::make_unique<UcmTransferExitRes>());
 
     //notifyProgress(10u, swupdate::com::UpgradeResultType::kInstalling);
-    constexpr StsId stsId{StsId::kDone};
+    StsId stsId{StsId::kDone};
     return changeSts(stsId);
 }
 
@@ -257,7 +274,7 @@ CampaignPhaseSwp::BlockCounterCheckedResult CampaignPhaseSwp::judgeBlockCounter(
         return BlockCounterCheckedResult::kExpected;
     }
     else {
-        const UInt64 lastBlockCounter = m_expectedBlockCounter - 1;
+        UInt64 lastBlockCounter = m_expectedBlockCounter - 1;
         if (blockCounter == lastBlockCounter) {
             return BlockCounterCheckedResult::kDuplicated;
         }

@@ -22,7 +22,11 @@
 
 #include <unistd.h>
 #include "logcontextcapturer.hpp"
-#include "executable.hpp"
+
+namespace Executable
+{
+extern std::atomic<bool> stopMain;
+}
 
 namespace bosch
 {
@@ -57,7 +61,7 @@ protected:
     Bool waitForProxyReady(UInt16 count);
 
 protected:
-    std::shared_ptr<T> m_araproxy{nullptr};
+    std::shared_ptr<T> m_araproxy = nullptr;
 
 private:
     bosch::bsw::swupdate::log::Logger::Ptr& m_log;
@@ -66,7 +70,7 @@ private:
 
 template <typename T>
 RequesterBase<T>::RequesterBase(bosch::bsw::swupdate::log::Logger::Ptr& log, const String& name)
-    : m_log{log}
+    : m_log(log)
     , m_proxyName{name}
 {
 }

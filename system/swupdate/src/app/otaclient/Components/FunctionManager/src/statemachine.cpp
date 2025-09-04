@@ -47,12 +47,12 @@ constexpr static const StateMachine::state_tuple states_table[StateMachine::inpu
 
 StateMachine::state_tuple StateMachine::input(const StateMachine::Input& _signal)
 {
-    const std::lock_guard<std::mutex> lock(stateMutex);
+    std::lock_guard<std::mutex> lock(stateMutex);
     return switch_state(_signal);
 }
 bool StateMachine::input_exec(const StateMachine::Input& _input)
 {
-    const std::lock_guard<std::mutex> lock(stateMutex);
+    std::lock_guard<std::mutex> lock(stateMutex);
 
     auto next = switch_state(_input);
     const State& next_state = std::get<0>(next);
@@ -60,8 +60,8 @@ bool StateMachine::input_exec(const StateMachine::Input& _input)
         return false;
     }
 
-    const std::size_t x = static_cast<std::size_t>(_input);
-    const std::size_t y = static_cast<std::size_t>(currentState);
+    std::size_t x = static_cast<std::size_t>(_input);
+    std::size_t y = static_cast<std::size_t>(currentState);
 
     const auto& exec = std::get<1>(callback_array[x][y]);
     if (exec) {
@@ -73,15 +73,15 @@ bool StateMachine::input_exec(const StateMachine::Input& _input)
 
 void StateMachine::callback(const StateMachine::Input& _input, const StateMachine::State& _state, StateMachine::callback_tuple&& _callbacks)
 {
-    const std::size_t x = static_cast<std::size_t>(_input);
-    const std::size_t y = static_cast<std::size_t>(_state);
+    std::size_t x = static_cast<std::size_t>(_input);
+    std::size_t y = static_cast<std::size_t>(_state);
     callback_array[x][y] = std::move(_callbacks);
 }
 
 StateMachine::state_tuple StateMachine::switch_state(const StateMachine::Input& _signal)
 {
-    const std::size_t x = static_cast<std::size_t>(_signal);
-    const std::size_t y = static_cast<std::size_t>(currentState);
+    std::size_t x = static_cast<std::size_t>(_signal);
+    std::size_t y = static_cast<std::size_t>(currentState);
 
     const state_tuple& next = states_table[x][y];
     const State& next_state = std::get<0>(next);

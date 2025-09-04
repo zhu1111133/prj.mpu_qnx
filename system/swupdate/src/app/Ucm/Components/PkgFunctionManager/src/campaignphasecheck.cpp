@@ -36,7 +36,7 @@ using bosch::bsw::swupdate::com::EventId;
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseCheck::CampaignPhaseCheck(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-    : CampaignPhaseBase{paraRef, PhaseId::kCheck, event, pkgMgr}
+    : CampaignPhaseBase(paraRef, PhaseId::kCheck, event, pkgMgr)
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseCheck";
 }
@@ -61,7 +61,7 @@ PhaseId CampaignPhaseCheck::changeSts(const CampaignPhaseCheck::StsId stsId)
 
 PhaseId CampaignPhaseCheck::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     auto funcMap = m_stsMap[m_stsId];
     Log_Debug(m_paraRef.log) << "CampaignPhaseCheck::proc : " << msgId << " " << m_stsId;
     if (funcMap.count(msgId) != 0UL) {
@@ -75,36 +75,36 @@ PhaseId CampaignPhaseCheck::proc(Message& msg)
 PhaseId CampaignPhaseCheck::ucmTransferStart(const Message& msg)
 {
     STUB;
-    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<UcmTransferStartReq>());
+    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager_UCM, std::make_unique<UcmTransferStartReq>());
 
-    constexpr StsId stsId{StsId::kDone};
+    StsId stsId{StsId::kDone};
     return changeSts(stsId);
 }
 
 PhaseId CampaignPhaseCheck::ucmActivate(const Message& msg)
 {
     STUB;
-    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<UcmActivateReq>());
+    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager_UCM, std::make_unique<UcmActivateReq>());
 
-    constexpr StsId stsId{StsId::kActivating};
+    StsId stsId{StsId::kActivating};
     return changeSts(stsId);
 }
 
 PhaseId CampaignPhaseCheck::ucmRevert(const Message& msg)
 {
     STUB;
-    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<UcmRevertProcessedSwPackagesReq>());
+    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager_UCM, std::make_unique<UcmRevertProcessedSwPackagesReq>());
 
-    constexpr StsId stsId{StsId::kReverting};
+    StsId stsId{StsId::kReverting};
     return changeSts(stsId);
 }
 
 PhaseId CampaignPhaseCheck::ucmRollback(const Message& msg)
 {
     STUB;
-    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<UcmRollbackReq>());
+    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager_UCM, std::make_unique<UcmRollbackReq>());
 
-    constexpr StsId stsId{StsId::kRollback};
+    StsId stsId{StsId::kRollback};
     return changeSts(stsId);
 }
 

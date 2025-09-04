@@ -35,7 +35,7 @@ using bosch::bsw::swupdate::com::EventId;
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseUpdating::CampaignPhaseUpdating(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-    : CampaignPhaseBase{paraRef, PhaseId::kUpdating, event}
+    : CampaignPhaseBase(paraRef, PhaseId::kUpdating, event)
     , m_pkgMgr{pkgMgr}
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseUpdating";
@@ -43,7 +43,7 @@ CampaignPhaseUpdating::CampaignPhaseUpdating(ComponentParameterRef& paraRef, Eve
 }
 PhaseId CampaignPhaseUpdating::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     Log_Debug(m_paraRef.log) << "CampaignPhaseUpdating::proc : " << msgId << " " << m_stsId;
     auto funcMap = m_stsMap[m_stsId];
     if (funcMap.count(msgId) != 0UL) {
@@ -74,13 +74,13 @@ PhaseId CampaignPhaseUpdating::startUpdating(const Message& msg)
         OtaPersistence::setDoingCampaignFlag(m_paraRef.persistence, true);
     }
     m_event.sendEvent(msg.getSeqId(), EventId::EventVdaRequester, std::make_unique<FuncSwProcessProgressInd>());
-    constexpr StsId stsId{StsId::kUpdating};
+    StsId stsId{StsId::kUpdating};
     return changeSts(stsId);
 }
 
 PhaseId CampaignPhaseUpdating::updateFailed(const Message& msg)
 {
-    constexpr StsId stsId{StsId::kCancelling};
+    StsId stsId{StsId::kCancelling};
     m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kActivateFailed, "Updating failed", ErrorCode::DeployFailed));
 
     Log_Warn(m_paraRef.log) << "[Error] updateFailed";
@@ -90,7 +90,7 @@ PhaseId CampaignPhaseUpdating::updateFailed(const Message& msg)
 PhaseId CampaignPhaseUpdating::updateFinish(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmmUpdateFinishReq* const rmsg = dynamic_cast<UcmmUpdateFinishReq*>(&msg);
+    UcmmUpdateFinishReq* rmsg = dynamic_cast<UcmmUpdateFinishReq*>(&msg);
     if (nullptr == rmsg) {
         Log_Error(m_paraRef.log) << "not UcmmUpdateFinishReq message";
         return getPhaseId();
@@ -103,17 +103,20 @@ PhaseId CampaignPhaseUpdating::updateFinish(Message& msg)
         m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmRequester, std::make_unique<FuncGetCampaignHistoryReq>(0, 0));
         stsId = StsId::kUpdating;
     }
-    cleanCampaignFlags();
+    OtaPersistence::setStartUpdateFlag(m_paraRef.persistence, false);
+    OtaPersistence::setDoingCampaignFlag(m_paraRef.persistence, false);
+    OtaPersistence::setStartRevertFlag(m_paraRef.persistence, false);
+    OtaPersistence::setStartActivateFlag(m_paraRef.persistence, false);
     return changeSts(stsId);
 }
 
 PhaseId CampaignPhaseUpdating::cancelAsRevert(const Message& msg)
 {
-    constexpr StsId stsId{StsId::kReverting};
+    StsId stsId{StsId::kReverting};
     // cancel vda requester getSwProcessProgress thread
     m_event.sendEvent(msg.getSeqId(), swupdate::com::EventId::EventVdaRequester, std::make_unique<FuncResetInd>());
     // trigger revert
-    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncStartRevertingReq>());
+    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncCancelAsRevertReq>());
     return changeSts(stsId);
 }
 

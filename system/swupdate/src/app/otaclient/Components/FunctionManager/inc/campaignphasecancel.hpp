@@ -68,21 +68,21 @@ private:
     PhaseId changeSts(const StsId stsId);
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "PhaseCancel"; }
+    inline const Char* logComponentName() const { return "OTA_C PhaseCancel"; }
 
 private:
-    PhaseIdMap<StsId> m_phaseIdMap{
+    PhaseIdMap<StsId> m_phaseIdMap = {
         {StsId::kIdle, PhaseId::kIdle},
         {StsId::kDone, PhaseId::kIdle},
     };
 
-    PhaseMap m_idleMap{
+    PhaseMap m_idleMap = {
         {MsgId::kError, std::bind(&CampaignPhaseCancel::Error, this, std::placeholders::_1)},
         {MsgId::kUcmmUpdateFinish, std::bind(&CampaignPhaseCancel::updateFinish, this, std::placeholders::_1)},  // ucmm error
         {MsgId::kFuncUpdateResult, std::bind(&CampaignPhaseCancel::updateResult, this, std::placeholders::_1)},  // otaclient error
     };
 
-    Map<StsId, PhaseMap> m_stsMap{
+    Map<StsId, PhaseMap> m_stsMap = {
         {StsId::kIdle, m_idleMap},
     };
 

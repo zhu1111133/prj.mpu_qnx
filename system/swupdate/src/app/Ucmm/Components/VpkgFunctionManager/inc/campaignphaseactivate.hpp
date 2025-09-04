@@ -55,7 +55,7 @@ public:
     /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
     /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
     CampaignPhaseActivate(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr, StepMgr& stepMgr, SubMgr& subMgr)
-        : CampaignPhaseBase{paraRef, PhaseId::kActivating, event, stepMgr, subMgr}
+        : CampaignPhaseBase(paraRef, PhaseId::kActivating, event, stepMgr, subMgr)
         , m_pkgMgr{pkgMgr}
         , m_stsId{StsId::kIdle}
         , m_activateSeqId{0}
@@ -212,7 +212,7 @@ private:
     PhaseId vdaGetSwProcessProgress(Message& msg) override;
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "PhaseActivate"; }
+    inline const Char* logComponentName() const { return "UCMM PhaseActivate"; }
 
 private:
     VPkg::Ptr m_vpkg{nullptr};
@@ -226,14 +226,14 @@ private:
     SeqId m_activateSeqId;
     swupdate::com::ErrorCode m_activateErrorCode{swupdate::com::ErrorCode::Ok};
 
-    PhaseIdMap<StsId> m_phaseIdMap{
+    PhaseIdMap<StsId> m_phaseIdMap = {
         {StsId::kIdle, PhaseId::kIdle},
         {StsId::kCancelling, PhaseId::kCancelling},
         {StsId::kDone, PhaseId::kFinishing},
     };
 
     // register the functions which handle corresponding messages no matter in which StsId
-    PhaseMap m_commonMap{
+    PhaseMap m_commonMap = {
         {MsgId::kError, std::bind(&CampaignPhaseActivate::Error, this, std::placeholders::_1)},
         {MsgId::kPmCurrentStatus, std::bind(&CampaignPhaseActivate::pmCurrentStatusIdle, this, std::placeholders::_1)},
         {MsgId::kVpmRollback, std::bind(&CampaignPhaseActivate::vpmRollback, this, std::placeholders::_1)},
@@ -245,21 +245,21 @@ private:
         {MsgId::kPmGetHistory, std::bind(&CampaignPhaseActivate::pmGetCampaignHistory, this, std::placeholders::_1)},
     };
 
-    PhaseMap m_idleMap{
+    PhaseMap m_idleMap = {
         {MsgId::kVpmActivate, std::bind(&CampaignPhaseActivate::vpmActivate, this, std::placeholders::_1)},
         {MsgId::kAllStepDone, std::bind(&CampaignPhaseActivate::allStepDone, this, std::placeholders::_1)},
     };
-    PhaseMap m_approvingMap{
+    PhaseMap m_approvingMap = {
         {MsgId::kVpmCancel, std::bind(&CampaignPhaseActivate::vpmCancelAp, this, std::placeholders::_1)},
         {MsgId::kVsmSafetyState, std::bind(&CampaignPhaseActivate::vsmSafetyState, this, std::placeholders::_1)},
         {MsgId::kVdaDriverApproval, std::bind(&CampaignPhaseActivate::vdaDriverApproval, this, std::placeholders::_1)},
     };
-    PhaseMap m_workingMap{
+    PhaseMap m_workingMap = {
         {MsgId::kVpmCancel, std::bind(&CampaignPhaseActivate::vpmCancelWk, this, std::placeholders::_1)},
         {MsgId::kPmActivate, std::bind(&CampaignPhaseActivate::pmActivateRes, this, std::placeholders::_1)},
     };
 
-    Map<StsId, PhaseMap> m_stsMap{
+    Map<StsId, PhaseMap> m_stsMap = {
         {StsId::kIdle, m_idleMap},
         {StsId::kApproving, m_approvingMap},
         {StsId::kWorking, m_workingMap},

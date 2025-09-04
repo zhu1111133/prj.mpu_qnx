@@ -35,7 +35,7 @@ using bosch::bsw::swupdate::com::EventId;
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseVp::CampaignPhaseVp(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-    : CampaignPhaseBase{paraRef, PhaseId::kVp, event}
+    : CampaignPhaseBase(paraRef, PhaseId::kVp, event)
     , m_pkgMgr{pkgMgr}
     , m_endPercent{false}
 {
@@ -53,15 +53,14 @@ CampaignPhaseVp::~CampaignPhaseVp() noexcept
             m_percentThread.join();
             Log_Info(m_paraRef.log) << "stop extract percent thread done";
         }
-    }
-    catch (...) {
+    } catch (...) {
         return;
     }
 }
 
 PhaseId CampaignPhaseVp::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     Log_Debug(m_paraRef.log) << "CampaignPhaseVp::proc : " << msgId << " " << m_stsId;
     auto funcMap = m_stsMap[m_stsId];
     if (funcMap.count(msgId) != 0UL) {
@@ -97,7 +96,7 @@ PhaseId CampaignPhaseVp::startVehiclePackageReq(const Message& msg)
         bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("Percent");
         UInt8 lastPercent = 0;
         UInt8 currentPercent = 0;
-        while (!m_endPercent.load()) {
+        while (!m_endPercent) {
             currentPercent = m_pkgMgr->getExtractPercent();
             if (currentPercent != lastPercent) {
                 m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(currentPercent));
@@ -158,7 +157,7 @@ PhaseId CampaignPhaseVp::transferVehiclePackageRes(const Message& msg)
     }
     else {
         Log_Error(m_paraRef.log) << "transferVehiclePackageRes error: " << msg.getErrCode();
-        constexpr StsId stsId = StsId::kCancelling;
+        StsId stsId = StsId::kCancelling;
         m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kTransferFailed, "transfer Vehicle Package error", ErrorCode::TransferFailed));
         return changeSts(stsId);
     }
@@ -169,12 +168,12 @@ PhaseId CampaignPhaseVp::transferVehiclePackageDataRes(const Message& msg)
     // clean up vehicle package file for saving disk space, do we need to consider upgrade retrying?
     if (!msg.isError()) {
         m_pkgMgr->removeVehiclePackage();
-        constexpr StsId stsId{StsId::kDone};
+        StsId stsId{StsId::kDone};
         return changeSts(stsId);
     }
     else {
         Log_Error(m_paraRef.log) << "transferVehiclePackageDataRes error: " << msg.getErrCode();
-        constexpr StsId stsId = StsId::kCancelling;
+        StsId stsId = StsId::kCancelling;
         m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kTransferFailed, "transfer Vehicle Package data error", ErrorCode::TransferFailed));
         return changeSts(stsId);
     }

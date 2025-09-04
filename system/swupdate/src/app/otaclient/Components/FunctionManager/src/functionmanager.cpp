@@ -37,7 +37,7 @@ using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::SeqId;
 
 FunctionManager::FunctionManager(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
-    : EventService{std::move(eventPtr), "FuncManager"}
+    : EventService(std::move(eventPtr), "OTA_C_FuncManager")
     , m_funcId{FuncId::kinit}
     , m_currentFunction{nullptr}
     , m_paraRef{paraRef}
@@ -60,11 +60,11 @@ void FunctionManager::stop()
 }
 void FunctionManager::Recv() /*PRQA S 2755 EOF*/
 {
-    bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("FuncManager");
+    bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("OTA_C_FuncM");
     Log_Info(m_paraRef.log) << "Start Recv Thread";
     while (!m_endflag) {
-        const auto msg = m_event.recv();
-        const auto p = msg.get();
+        auto msg = m_event.recv();
+        auto p = msg.get();
         if (p != nullptr) {
             Log_Trace(m_paraRef.log) << "==> Recv" << *p;
             // dispatch message to sub function
@@ -76,33 +76,27 @@ void FunctionManager::Recv() /*PRQA S 2755 EOF*/
 FunctionBase::Ptr FunctionManager::buildFunc(const FuncId funcId)
 {
     switch (funcId) {
-    case FuncId::kSync: {
+    case FuncId::kSync:
         return std::make_unique<FuncSync>(m_paraRef, m_event);
-    }
-    case FuncId::kCampaign: {
+    case FuncId::kCampaign:
         return std::make_unique<FuncCampaign>(m_paraRef, m_event, m_pkgMgr);
-    }
-    // case FuncId::kDelPkg: {
-    //     return std::make_unique<FuncDelPkg>(*m_port, m_pkgMng);
-    // }
-    // case FuncId::kHistory: {
-    //     return std::make_unique<FuncHistory>(*m_port);
-    // }
-    case FuncId::kDownload: {
+        //    case FuncId::kDelPkg:
+        //            return std::make_unique<FuncDelPkg>(*m_port, m_pkgMng);
+        //    case FuncId::kHistory:
+        //            return std::make_unique<FuncHistory>(*m_port);
+    case FuncId::kDownload:
         return std::make_unique<FuncDownload>(m_paraRef, m_event, m_pkgMgr);
-    }
     case FuncId::kIdle:
     case FuncId::kinit:
     case FuncId::kError:
-    default: {
+    default:
         return std::make_unique<FuncIdle>(m_paraRef, m_event, m_pkgMgr);
-    }
     }
 }
 
 bool FunctionManager::changeFunc(FuncId funcId)
 {
-    const bool changed = (funcId != FuncId::kError && m_funcId != funcId);
+    bool changed = (funcId != FuncId::kError && m_funcId != funcId);
     if (changed) {
         Log_Trace(m_paraRef.log) << "changeFunc=>" << funcId;
         m_currentFunction.reset();

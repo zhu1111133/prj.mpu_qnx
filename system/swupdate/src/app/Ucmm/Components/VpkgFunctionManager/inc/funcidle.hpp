@@ -48,7 +48,7 @@ public:
     /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
     /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
     FuncIdle(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-        : FunctionBase{paraRef, FuncId::kIdle, event}
+        : FunctionBase(paraRef, FuncId::kIdle, event)
         , m_pkgMgr{pkgMgr}
     {
         Log_Debug(m_paraRef.log) << "create FuncIdle";
@@ -107,12 +107,12 @@ private:
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "FuncIdle"; }
+    inline const Char* logComponentName() const { return "UCMM FuncIdle"; }
 
 private:
     /// Function map
     /* RULECHECKER_comment(1,15, check_clean_global_namespace, "false positive, see PWI #27172", false); */
-    Map<MsgId, std::function<FuncId(Message&)>> m_funcMap{
+    Map<MsgId, std::function<FuncId(Message&)>> m_funcMap = {
         {MsgId::kError, std::bind(&FuncIdle::Error, this, std::placeholders::_1)},
         {MsgId::kVpmSwPackageInventory, std::bind(&FuncIdle::vpmSwPackageInventory, this, std::placeholders::_1)},
         {MsgId::kVpmGetSwClusterInfo, std::bind(&FuncIdle::vpmGetSwClusterInfo, this, std::placeholders::_1)},

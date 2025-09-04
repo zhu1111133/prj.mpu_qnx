@@ -46,7 +46,7 @@ constexpr UInt8 UDS_36CMD_MAX_SEQUENCE_ID = 0xFF;
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 FuncDownload::FuncDownload(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-    : FunctionBase{paraRef, FuncId::kDownload, event}
+    : FunctionBase(paraRef, FuncId::kDownload, event)
     , m_pkgMgr{pkgMgr}
     , m_fs{nullptr}
     , m_expectedTransferDataSeq{UDS_36CMD_INIT_SEQUENCE_ID}
@@ -56,7 +56,7 @@ FuncDownload::FuncDownload(ComponentParameterRef& paraRef, Event& event, PkgMgr:
 
 FuncId FuncDownload::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     auto funcMap = m_stsMap[m_stsId];
     if (funcMap.count(msgId) != 0UL) {
         return funcMap[msgId](msg);
@@ -71,7 +71,7 @@ FuncId FuncDownload::diagCreateFile(Message& msg)
     STUB;
     Bool bError{false};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DiagRequestFileReq* const diagRequestFileReq = dynamic_cast<DiagRequestFileReq*>(&msg);
+    DiagRequestFileReq* diagRequestFileReq = dynamic_cast<DiagRequestFileReq*>(&msg);
     if (diagRequestFileReq == nullptr) {
         Log_Error(m_paraRef.log) << "not DiagRequestFileReq message";
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFile), ErrorCode::WrongMessageType));
@@ -143,7 +143,7 @@ FuncDownload::BlockSeqCheckedResult FuncDownload::judgeDiagTransmittingDataSeque
         return BlockSeqCheckedResult::kExpected;
     }
     else {
-        const UInt8 lastSeq = (m_expectedTransferDataSeq > 0 ? static_cast<UInt8>(m_expectedTransferDataSeq - 1) : UDS_36CMD_MAX_SEQUENCE_ID);
+        UInt8 lastSeq = (m_expectedTransferDataSeq > 0 ? static_cast<UInt8>(m_expectedTransferDataSeq - 1) : UDS_36CMD_MAX_SEQUENCE_ID);
         if (seq == lastSeq) {
             return BlockSeqCheckedResult::kDuplicated;
         }
@@ -154,14 +154,14 @@ FuncDownload::BlockSeqCheckedResult FuncDownload::judgeDiagTransmittingDataSeque
 FuncId FuncDownload::diagTransferData(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DiagTransferDataReq* const diagTransferDataReq = dynamic_cast<DiagTransferDataReq*>(&msg);
+    DiagTransferDataReq* diagTransferDataReq = dynamic_cast<DiagTransferDataReq*>(&msg);
     if (diagTransferDataReq == nullptr) {
         Log_Error(m_paraRef.log) << "not DiagTransferDataReq message";
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagTransferData), ErrorCode::WrongMessageType));
         return changeSts(StsId::kIdle);
     }
     // check the block counter
-    const BlockSeqCheckedResult seqResult = judgeDiagTransmittingDataSequence(diagTransferDataReq->blockCounter());
+    BlockSeqCheckedResult seqResult = judgeDiagTransmittingDataSequence(diagTransferDataReq->blockCounter());
     if (seqResult == BlockSeqCheckedResult::kExpected) {
         if (m_fs != nullptr && m_fs->is_open()) {
             /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
@@ -193,7 +193,7 @@ FuncId FuncDownload::diagTransferExit(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DiagTransferExitReq* const diagTransferExitReq = dynamic_cast<DiagTransferExitReq*>(&msg);
+    DiagTransferExitReq* diagTransferExitReq = dynamic_cast<DiagTransferExitReq*>(&msg);
     if (diagTransferExitReq == nullptr) {
         Log_Error(m_paraRef.log) << "not DiagTransferExitReq message";
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDiagTransferExit), ErrorCode::WrongMessageType));

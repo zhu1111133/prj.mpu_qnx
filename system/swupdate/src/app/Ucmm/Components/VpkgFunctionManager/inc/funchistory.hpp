@@ -47,7 +47,7 @@ public:
     /// Parameterized constructor.
     /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
     FuncHistory(ComponentParameterRef& paraRef, Event& event)
-        : FunctionBase{paraRef, FuncId::kHistory, event}
+        : FunctionBase(paraRef, FuncId::kHistory, event)
     {
     }
 
@@ -73,7 +73,7 @@ public:
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "funchistory"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
+    inline const Char* logComponentName() const { return "UCMM funchistory"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
 
 private:
     /// \brief Method responsible for changing the status
@@ -100,21 +100,21 @@ private:
 
     /// Idle map
     /* RULECHECKER_comment(1,6, check_clean_global_namespace, "false positive, see PWI #27172", false); */
-    Map<MsgId, std::function<FuncId(Message&)>> m_idleMap{
+    Map<MsgId, std::function<FuncId(Message&)>> m_idleMap = {
         {MsgId::kError, std::bind(&FuncHistory::Error, this, std::placeholders::_1)},
         {MsgId::kVpmGetCampaignHistory, std::bind(&FuncHistory::vpmGetCampaignHistory, this, std::placeholders::_1)},
     };
 
     /// History map
     /* RULECHECKER_comment(1,6, check_clean_global_namespace, "false positive, see PWI #27172", false); */
-    Map<MsgId, std::function<FuncId(Message&)>> m_getHistoryMap{
+    Map<MsgId, std::function<FuncId(Message&)>> m_getHistoryMap = {
         {MsgId::kError, std::bind(&FuncHistory::Error, this, std::placeholders::_1)},
         {MsgId::kPmGetHistory, std::bind(&FuncHistory::pmGetHistory, this, std::placeholders::_1)},
     };
 
     /// Status map
     /* RULECHECKER_comment(1,4, check_clean_global_namespace, "false positive, see PWI #27172", false); */
-    Map<StsId, Map<MsgId, std::function<FuncId(Message&)>>> m_stsMap{
+    Map<StsId, Map<MsgId, std::function<FuncId(Message&)>>> m_stsMap = {
         {StsId::kIdle, m_idleMap},             /// status map kIdle: m_idleMap
         {StsId::kGetHistory, m_getHistoryMap}  /// status map kGetHistory: m_getHistoryMap
     };

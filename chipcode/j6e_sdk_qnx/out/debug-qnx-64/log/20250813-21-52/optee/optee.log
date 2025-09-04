@@ -1,0 +1,20 @@
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build//optee out of source build
+start to compile optee:
+optee platform: hobot-j6e
+  CHK     /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build//optee/conf.mk
+  CHK     /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build//optee/conf.cmake
+  CHK     /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build//optee/export-ta_arm64/mk/conf.mk
+  CHK     pkcs11-ta-verify-helpers
+  CHK     /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build//optee/include/generated/conf.h
+  GEN     /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build//optee/core/ldelf_hex.c
+
+***
+Can't find elftools module. Probably it is not installed on your system.
+You can install this module with
+
+$ apt install python3-pyelftools
+
+if you are using Ubuntu. Or try to search for "pyelftools" or "elftools" in
+your package manager if you are using some other distribution.
+***
+

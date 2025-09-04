@@ -23,9 +23,11 @@
 #define PKGMGR_HPP
 
 #include <sstream>
-#include "componentParameterRef.hpp"
+//#include "componentParameterRef.hpp"
+#include "otaclient/Common/componentParameterRef.hpp"
 #include "typesdefine.hpp"
-#include "pkgInfoTar.hpp"
+#include "otaclient/Components/FunctionManager/inc/pkgInfoTar.hpp"
+//#include "pkgInfoTar.hpp"
 #include "errorcode.hpp"
 
 namespace bosch
@@ -120,7 +122,7 @@ private:
     Int16 compareVersions(const String& ver1, const String& ver2) const;
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    const Char* logComponentName() const { return "PkgMgr"; } /* PRQA S 1724 EOF #RB_DEVIATION_PJ-W3_rcma_1724 */
+    const Char* logComponentName() const { return "OTA_C PkgMgr"; } /* PRQA S 1724 EOF #RB_DEVIATION_PJ-W3_rcma_1724 */
 
 private:
     ComponentParameterRef& m_paraRef;

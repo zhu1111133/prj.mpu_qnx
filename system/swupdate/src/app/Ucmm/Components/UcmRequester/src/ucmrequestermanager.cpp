@@ -20,7 +20,8 @@
 /// @remarks
 
 #include "ucmrequestermanager.hpp"
-#include "message_ucm.hpp"
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucmm/Common/message_ucm.hpp
+#include "Ucmm/Common/message_ucm.hpp"
 #include "event.hpp"
 #include "impl_type_applicationerrortype.h"
 #include "upgradehistory.hpp"
@@ -36,8 +37,8 @@ using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::SeqId;
 
 UCMRequesterMgr::UCMRequesterMgr(ComponentParameterRef& paraRef, Event::Ptr eventPtr, UInt32 num)
-    : EventService{std::move(eventPtr), "UCMReqMgr"}
-    , ProxyManager{paraRef}
+    : EventService(std::move(eventPtr), "UCMReqMgr")
+    , ProxyManager(paraRef)
     , m_paraRef{paraRef}
     , m_ucmNum{num}
 {
@@ -92,15 +93,7 @@ UCMRequesterMgr::UCMRequesterMgr(ComponentParameterRef& paraRef, Event::Ptr even
 
 UCMRequesterMgr::~UCMRequesterMgr()
 {
-    try {
-        logCnt();
-    }
-    catch (const std::exception& e) {
-        //std::cerr << e.what() << '\n';
-    }
-    catch (...) {
-        //std::cerr << "Unknown exception caught in destructor.'\n'";
-    }
+    logCnt();
 }
 
 void UCMRequesterMgr::logCnt()
@@ -163,7 +156,7 @@ bool UCMRequesterMgr::available(InstanceId sid, std::shared_ptr<Proxy> proxy)  /
         return false;
     }
 
-    const ara::core::Result<ara::ucm::pkgmgr::OutputGetId, ara::core::ErrorCode> result = future.GetResult();
+    ara::core::Result<ara::ucm::pkgmgr::OutputGetId, ara::core::ErrorCode> result = future.GetResult();
     if (result.HasValue()) {
         UCMIdentifierType id = result.Value().get_id;
         std::ignore = m_ucmStsMap.emplace(id, PackageManagerStatusType::kIdle);
@@ -196,7 +189,7 @@ bool UCMRequesterMgr::unavailable(InstanceId sid)
 bool UCMRequesterMgr::addUcm(const UcmId& uid, InstanceId sid, std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy)
 {
     Log_Info(m_paraRef.log) << "adding ucm " << uid << " " << sid;
-    const std::lock_guard<std::mutex> lock(m_ucmMutex);
+    std::lock_guard<std::mutex> lock(m_ucmMutex);
     if (ProxyManager::available(sid, proxy)) {
         if (!m_ucmAvailableEventIds.empty()) {
             EventId eventId = m_ucmAvailableEventIds[m_ucmAvailableEventIds.size() - 1];
@@ -216,8 +209,8 @@ bool UCMRequesterMgr::addUcm(const UcmId& uid, InstanceId sid, std::shared_ptr<a
 
 bool UCMRequesterMgr::deleteUcm(const UcmId& uid)
 {
-    const std::lock_guard<std::mutex> lock(m_ucmMutex);
-    const InstanceId sid = m_ucmIdMap[uid];
+    std::lock_guard<std::mutex> lock(m_ucmMutex);
+    InstanceId sid = m_ucmIdMap[uid];
     if (m_ucmIdMap.erase(uid) != 0UL) {
         m_ucmAvailableEventIds.push_back(m_ucmPtrMap[uid]->getEvent().getSrcId());
         std::ignore = m_ucmPtrMap.erase(uid);
@@ -242,13 +235,13 @@ void UCMRequesterMgr::currentStatusSubscription(const UcmId& uid, std::shared_pt
 void UCMRequesterMgr::CurrentStatusReceived(const UcmId& uid)
 {
     STUB;
-    const std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(uid);
+    std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(uid);
     if (proxy != nullptr) {
         std::ignore = proxy->CurrentStatus.GetNewSamples(
             /* RULECHECKER_comment(1,1, check_expensive_to_copy_in_parameter, "unique pointer is passed by value", true_no_defect); */
             [this, uid](ara::com::SamplePtr<PackageManagerStatusType const> samples) { m_ucmStsMap[uid] = (*samples); },  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
             1UL);
-        const PackageManagerStatusType status = m_ucmStsMap[uid];
+        PackageManagerStatusType status = m_ucmStsMap[uid];
         /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
         Log_Info(m_paraRef.log) << "receiving " << uid << " " << static_cast<swupdate::com::UpgradeResultType>(status);
         getEvent().sendEvent(static_cast<std::uint16_t>(0), EventId::EventFunctionManager, std::make_unique<UcmCurrentStatusInd>(uid, static_cast<ARATypes::PackageManagerStatusType>(status)));
@@ -258,15 +251,14 @@ void UCMRequesterMgr::CurrentStatusReceived(const UcmId& uid)
 void UCMRequesterMgr::reqGetSwClusterInfo(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmGetSwClusterInfoReq* const ucmreq = dynamic_cast<UcmGetSwClusterInfoReq*>(&msg);
+    UcmGetSwClusterInfoReq* ucmreq = dynamic_cast<UcmGetSwClusterInfoReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmGetSwClusterInfoReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
     }
-    /* PRQA S 4117 EOF #RB_DEVIATION_PJ-W3_qacpp_4117 */
     SwClusterInfoVectorType swcinfo;
-    const std::unique_ptr<UcmIdList> ucm_list = getUcmIdList();
+    std::unique_ptr<UcmIdList> ucm_list = getUcmIdList();
     for (const auto& id : *ucm_list) {
         std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(id);
         if (proxy != nullptr) {
@@ -279,10 +271,10 @@ void UCMRequesterMgr::reqGetSwClusterInfo(Message& msg)
                 return;
             }
 
-            const ara::core::Result<ara::ucm::pkgmgr::OutputGetSwClusterInfo, ara::core::ErrorCode> result = future.GetResult();
+            ara::core::Result<ara::ucm::pkgmgr::OutputGetSwClusterInfo, ara::core::ErrorCode> result = future.GetResult();
             if (result.HasValue()) {
                 SwClusterInfoVectorType ucmswinfo = result.Value().swcluster_info;
-                std::ignore = swcinfo.insert(swcinfo.cend(), ucmswinfo.cbegin(), ucmswinfo.cend());
+                std::ignore = swcinfo.insert(swcinfo.end(), ucmswinfo.begin(), ucmswinfo.end());
             }
         }
     }
@@ -293,13 +285,13 @@ void UCMRequesterMgr::reqGetSwClusterChangeInfo(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmGetSwClusterChangeInfoReq* const ucmreq = dynamic_cast<UcmGetSwClusterChangeInfoReq*>(&msg);
+    UcmGetSwClusterChangeInfoReq* ucmreq = dynamic_cast<UcmGetSwClusterChangeInfoReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmGetSwClusterChangeInfoReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
     }
-    const std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
+    std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
     if (nullptr == proxy) {
         Log_Error(m_paraRef.log) << "ucm proxy for " << ucmreq->getUcmId() << " not ready";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::ProxyNotReady);
@@ -313,7 +305,7 @@ void UCMRequesterMgr::reqGetSwClusterChangeInfo(Message& msg)
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
         return;
     }
-    const ara::core::Result<ara::ucm::pkgmgr::OutputGetSwClusterChangeInfo, ara::core::ErrorCode> result = future.GetResult();
+    ara::core::Result<ara::ucm::pkgmgr::OutputGetSwClusterChangeInfo, ara::core::ErrorCode> result = future.GetResult();
     if (result.HasValue()) {
         ARATypes::SwClusterInfoVectorType clusterinfo = swupdate::utl::vectorTypeConvert<SwClusterInfoVectorType, ARATypes::SwClusterInfoVectorType>(result.Value().swcluster_info, &swClusterInfoTypeConvert);
         getEvent().sendEvent(ucmreq->getSeqId(), EventId::EventFunctionManager, std::make_unique<UcmGetSwClusterChangeInfoRes>(ucmreq->getUcmId(), std::move(clusterinfo)));
@@ -334,7 +326,7 @@ void UCMRequesterMgr::reqGetSwClusterChangeInfo(Message& msg)
 
 /*void UCMRequesterMgr::reqGetSwClusterDescription(Message& msg)
 {
-     const  PmGetSwClusterDescriptionReq*   const ucmreq = dynamic_cast<PmGetSwClusterDescriptionReq*>(&msg);
+    PmGetSwClusterDescriptionReq* ucmreq = dynamic_cast<PmGetSwClusterDescriptionReq*>(&msg);
     if (!ucmreq) {
         Log_Error(m_paraRef.log) << "not PmGetSwClusterDescriptionReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
@@ -392,13 +384,13 @@ void UCMRequesterMgr::reqGetSwPackages(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmGetSwPackagesReq* const ucmreq = dynamic_cast<UcmGetSwPackagesReq*>(&msg);
+    UcmGetSwPackagesReq* ucmreq = dynamic_cast<UcmGetSwPackagesReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmGetSwPackagesReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
     }
-    const std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
+    std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
     if (nullptr == proxy) {
         Log_Error(m_paraRef.log) << "ucm proxy for " << ucmreq->getUcmId() << " not ready";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::ProxyNotReady);
@@ -412,7 +404,7 @@ void UCMRequesterMgr::reqGetSwPackages(Message& msg)
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
         return;
     }
-    const ara::core::Result<ara::ucm::pkgmgr::OutputGetSwPackages, ara::core::ErrorCode> result = future.GetResult();
+    ara::core::Result<ara::ucm::pkgmgr::OutputGetSwPackages, ara::core::ErrorCode> result = future.GetResult();
     if (result.HasValue()) {
         ARATypes::SwPackageInfoVectorType packages = swupdate::utl::vectorTypeConvert<SwPackageInfoVectorType, ARATypes::SwPackageInfoVectorType>(result.Value().swpackage_info, &swPackageInfoTypeConvert);
         getEvent().sendEvent(ucmreq->getSeqId(), EventId::EventFunctionManager, std::make_unique<UcmGetSwPackagesRes>(ucmreq->getUcmId(), std::move(packages)));
@@ -445,14 +437,14 @@ void UCMRequesterMgr::reqTransferStartSerial(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmTransferStartReq* const ucmreq = dynamic_cast<UcmTransferStartReq*>(&msg);
+    UcmTransferStartReq* ucmreq = dynamic_cast<UcmTransferStartReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmTransferStartReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
     }
     Log_Debug(m_paraRef.log) << "TransferStart, ucm id: " << ucmreq->getUcmId() << ", size: " << ucmreq->getSize();
-    const std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
+    std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
     if (nullptr == proxy) {
         Log_Error(m_paraRef.log) << "ucm proxy for " << ucmreq->getUcmId() << " not ready";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::ProxyNotReady);
@@ -466,7 +458,7 @@ void UCMRequesterMgr::reqTransferStartSerial(Message& msg)
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
         return;
     }
-    const ara::core::Result<ara::ucm::pkgmgr::OutputTransferStart, ara::core::ErrorCode> result = future.GetResult();
+    ara::core::Result<ara::ucm::pkgmgr::OutputTransferStart, ara::core::ErrorCode> result = future.GetResult();
     if (result.HasValue()) {
         Log_Info(m_paraRef.log) << "reqTransferStart ok";
         TransferIdType tid = result.Value().transfer_id;
@@ -491,13 +483,13 @@ void UCMRequesterMgr::reqTransferStartParallel(Message& msg)
     STUB;
     // forward this message to ucmrequester for parallel handling
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmTransferStartReq* const ucmreq = dynamic_cast<UcmTransferStartReq*>(&msg);
+    UcmTransferStartReq* ucmreq = dynamic_cast<UcmTransferStartReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmTransferStartReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
     }
-    const EventId eventId = getUcmEvent(ucmreq->getUcmId());
+    EventId eventId = getUcmEvent(ucmreq->getUcmId());
     if (eventId != EventId::EventError) {
         getEvent().sendEvent(ucmreq->getSeqId(), eventId, std::make_unique<UcmTransferStartReq>(ucmreq->getUcmId(), std::move(ucmreq->getSize())));
     }
@@ -516,7 +508,7 @@ void UCMRequesterMgr::reqTransferData(Message& msg)
 void UCMRequesterMgr::reqTransferDataSerial(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    UcmTransferDataReq* const ucmreq = dynamic_cast<UcmTransferDataReq*>(&msg);
+    UcmTransferDataReq* ucmreq = dynamic_cast<UcmTransferDataReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmTransferDataReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
@@ -526,7 +518,7 @@ void UCMRequesterMgr::reqTransferDataSerial(Message& msg)
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
     std::unique_ptr<UcmTransferDataRes> resMsg = std::make_unique<UcmTransferDataRes>(ucmreq->getUcmId());
     resMsg->setSeqId(ucmreq->getSeqId());
-    const std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
+    std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
     if (nullptr == proxy) {
         Log_Error(m_paraRef.log) << "no proxy for ucm id " << ucmreq->getUcmId();
         resMsg->setErrCode(swupdate::com::ErrorCode::ProxyNotReady);
@@ -543,7 +535,7 @@ void UCMRequesterMgr::reqTransferDataSerial(Message& msg)
         return;
     }
 
-    const ara::core::Result<ara::ucm::pkgmgr::OutputTransferData, ara::core::ErrorCode> result = future.GetResult();
+    ara::core::Result<ara::ucm::pkgmgr::OutputTransferData, ara::core::ErrorCode> result = future.GetResult();
     if (result.HasValue()) {
         const ara::ucm::pkgmgr::OutputTransferData& out = result.Value();
         if (out.error_code != ApplicationErrorsType::Ok) {
@@ -567,13 +559,13 @@ void UCMRequesterMgr::reqTransferDataParallel(Message& msg)
 {
     // forward this message to ucmrequester for parallel handling
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    UcmTransferDataReq* const ucmreq = dynamic_cast<UcmTransferDataReq*>(&msg);
+    UcmTransferDataReq* ucmreq = dynamic_cast<UcmTransferDataReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmTransferDataReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
     }
-    const EventId eventId = getUcmEvent(ucmreq->getUcmId());
+    EventId eventId = getUcmEvent(ucmreq->getUcmId());
     if (eventId != EventId::EventError) {
         getEvent().sendEvent(ucmreq->getSeqId(), eventId, std::make_unique<UcmTransferDataReq>(ucmreq->getUcmId(), std::move(ucmreq->getId()), std::move(ucmreq->getData()), std::move(ucmreq->getBlockCounter())));
     }
@@ -593,7 +585,7 @@ void UCMRequesterMgr::reqTransferExit(Message& msg)
 void UCMRequesterMgr::reqTransferExitSerial(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmTransferExitReq* const ucmreq = dynamic_cast<UcmTransferExitReq*>(&msg);
+    UcmTransferExitReq* ucmreq = dynamic_cast<UcmTransferExitReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmTransferExitReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
@@ -603,7 +595,7 @@ void UCMRequesterMgr::reqTransferExitSerial(Message& msg)
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
     std::unique_ptr<UcmTransferExitRes> resMsg = std::make_unique<UcmTransferExitRes>(ucmreq->getUcmId());
     resMsg->setSeqId(ucmreq->getSeqId());
-    const std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
+    std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
     if (nullptr == proxy) {
         Log_Error(m_paraRef.log) << "ucm proxy for " << ucmreq->getUcmId() << " not ready";
         resMsg->setErrCode(swupdate::com::ErrorCode::ProxyNotReady);
@@ -623,7 +615,7 @@ void UCMRequesterMgr::reqTransferExitSerial(Message& msg)
     //     getEvent().sendEvent(ucmreq->getSeqId(), EventId::EventFunctionManager, std::make_unique<UcmTransferExitRes>(ucmreq->getUcmId()));
     //     return;
     // }
-    const ara::core::Result<ara::ucm::pkgmgr::OutputTransferExit, ara::core::ErrorCode> result = future.GetResult();
+    ara::core::Result<ara::ucm::pkgmgr::OutputTransferExit, ara::core::ErrorCode> result = future.GetResult();
     if (result.HasValue()) {
         const ara::ucm::pkgmgr::OutputTransferExit& out = result.Value();
         if (out.error_code != ApplicationErrorsType::Ok) {
@@ -651,13 +643,13 @@ void UCMRequesterMgr::reqTransferExitParallel(Message& msg)
 {
     // forward this message to ucmrequester for parallel handling
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmTransferExitReq* const ucmreq = dynamic_cast<UcmTransferExitReq*>(&msg);
+    UcmTransferExitReq* ucmreq = dynamic_cast<UcmTransferExitReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmTransferExitReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
     }
-    const EventId eventId = getUcmEvent(ucmreq->getUcmId());
+    EventId eventId = getUcmEvent(ucmreq->getUcmId());
     if (eventId != EventId::EventError) {
         getEvent().sendEvent(ucmreq->getSeqId(), eventId, std::make_unique<UcmTransferExitReq>(ucmreq->getUcmId(), std::move(ucmreq->getId())));
     }
@@ -666,7 +658,7 @@ void UCMRequesterMgr::reqTransferExitParallel(Message& msg)
 void UCMRequesterMgr::reqDeleteTransfer(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmDeleteTransferReq* const ucmreq = dynamic_cast<UcmDeleteTransferReq*>(&msg);
+    UcmDeleteTransferReq* ucmreq = dynamic_cast<UcmDeleteTransferReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmDeleteTransferReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
@@ -676,7 +668,7 @@ void UCMRequesterMgr::reqDeleteTransfer(Message& msg)
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
     std::unique_ptr<UcmDeleteTransferRes> resMsg = std::make_unique<UcmDeleteTransferRes>(ucmreq->getUcmId());
     resMsg->setSeqId(ucmreq->getSeqId());
-    const std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
+    std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
     if (nullptr == proxy) {
         Log_Error(m_paraRef.log) << "ucm proxy for " << ucmreq->getUcmId() << " not ready";
         resMsg->setErrCode(swupdate::com::ErrorCode::ProxyNotReady);
@@ -696,7 +688,7 @@ void UCMRequesterMgr::reqDeleteTransfer(Message& msg)
     //     getEvent().sendEvent(ucmreq->getSeqId(), EventId::EventFunctionManager, std::make_unique<UcmDeleteTransferRes>(ucmreq->getUcmId()));
     //     return;
     // }
-    const ara::core::Result<ara::ucm::pkgmgr::OutputDeleteTransfer, ara::core::ErrorCode> result = future.GetResult();
+    ara::core::Result<ara::ucm::pkgmgr::OutputDeleteTransfer, ara::core::ErrorCode> result = future.GetResult();
     if (result.HasValue()) {
         const ara::ucm::pkgmgr::OutputDeleteTransfer& out = result.Value();
         if (out.error_code != ApplicationErrorsType::Ok) {
@@ -732,7 +724,7 @@ void UCMRequesterMgr::reqProcessSwPackageSerial(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmProcessSwPackageReq* const ucmreq = dynamic_cast<UcmProcessSwPackageReq*>(&msg);
+    UcmProcessSwPackageReq* ucmreq = dynamic_cast<UcmProcessSwPackageReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmProcessSwPackageReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
@@ -742,7 +734,7 @@ void UCMRequesterMgr::reqProcessSwPackageSerial(Message& msg)
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
     std::unique_ptr<UcmProcessSwPackageRes> resMsg = std::make_unique<UcmProcessSwPackageRes>(ucmreq->getUcmId());
     resMsg->setSeqId(ucmreq->getSeqId());
-    const std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
+    std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
     if (nullptr == proxy) {
         Log_Error(m_paraRef.log) << "ucm proxy for " << ucmreq->getUcmId() << " not ready";
         resMsg->setErrCode(swupdate::com::ErrorCode::ProxyNotReady);
@@ -759,7 +751,7 @@ void UCMRequesterMgr::reqProcessSwPackageSerial(Message& msg)
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
         return;
     }
-    const ara::core::Result<ara::ucm::pkgmgr::OutputProcessSwPackage, ara::core::ErrorCode> result = future.GetResult();
+    ara::core::Result<ara::ucm::pkgmgr::OutputProcessSwPackage, ara::core::ErrorCode> result = future.GetResult();
     if (result.HasValue()) {
         const ara::ucm::pkgmgr::OutputProcessSwPackage& out = result.Value();
         if (out.error_code != ApplicationErrorsType::Ok) {
@@ -786,13 +778,13 @@ void UCMRequesterMgr::reqProcessSwPackageParallel(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmProcessSwPackageReq* const ucmreq = dynamic_cast<UcmProcessSwPackageReq*>(&msg);
+    UcmProcessSwPackageReq* ucmreq = dynamic_cast<UcmProcessSwPackageReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmProcessSwPackageReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
     }
-    const EventId eventId = getUcmEvent(ucmreq->getUcmId());
+    EventId eventId = getUcmEvent(ucmreq->getUcmId());
     if (eventId != EventId::EventError) {
         getEvent().sendEvent(ucmreq->getSeqId(), eventId, std::make_unique<UcmProcessSwPackageReq>(ucmreq->getUcmId(), std::move(ucmreq->getId())));
     }
@@ -813,7 +805,7 @@ void UCMRequesterMgr::reqRevertProcessedSwPackagesSerial(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmRevertProcessedSwPackagesReq* const ucmreq = dynamic_cast<UcmRevertProcessedSwPackagesReq*>(&msg);
+    UcmRevertProcessedSwPackagesReq* ucmreq = dynamic_cast<UcmRevertProcessedSwPackagesReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmRevertProcessedSwPackagesReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
@@ -822,7 +814,7 @@ void UCMRequesterMgr::reqRevertProcessedSwPackagesSerial(Message& msg)
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
     std::unique_ptr<UcmRevertProcessedSwPackagesRes> resMsg = std::make_unique<UcmRevertProcessedSwPackagesRes>(ucmreq->getUcmId());
     resMsg->setSeqId(ucmreq->getSeqId());
-    const std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
+    std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
     if (nullptr == proxy) {
         resMsg->setErrCode(swupdate::com::ErrorCode::ProxyNotReady);
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
@@ -838,7 +830,7 @@ void UCMRequesterMgr::reqRevertProcessedSwPackagesSerial(Message& msg)
         return;
     }
 
-    const ara::core::Result<ara::ucm::pkgmgr::OutputRevertProcessedSwPackages, ara::core::ErrorCode> result = future.GetResult();
+    ara::core::Result<ara::ucm::pkgmgr::OutputRevertProcessedSwPackages, ara::core::ErrorCode> result = future.GetResult();
     if (result.HasValue()) {
         const ara::ucm::pkgmgr::OutputRevertProcessedSwPackages& out = result.Value();
         if (out.error_code != ApplicationErrorsType::Ok) {
@@ -866,13 +858,13 @@ void UCMRequesterMgr::reqRevertProcessedSwPackagesParallel(Message& msg)
     STUB;
     // forward this message to ucmrequester for parallel handling
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmRevertProcessedSwPackagesReq* const ucmreq = dynamic_cast<UcmRevertProcessedSwPackagesReq*>(&msg);
+    UcmRevertProcessedSwPackagesReq* ucmreq = dynamic_cast<UcmRevertProcessedSwPackagesReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmRevertProcessedSwPackagesReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
     }
-    const EventId eventId = getUcmEvent(ucmreq->getUcmId());
+    EventId eventId = getUcmEvent(ucmreq->getUcmId());
     if (eventId != EventId::EventError) {
         getEvent().sendEvent(ucmreq->getSeqId(), eventId, std::make_unique<UcmRevertProcessedSwPackagesReq>(ucmreq->getUcmId()));
     }
@@ -881,13 +873,13 @@ void UCMRequesterMgr::reqRevertProcessedSwPackagesParallel(Message& msg)
 void UCMRequesterMgr::reqGetSwProcessProgress(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmGetSwProcessProgressReq* const ucmreq = dynamic_cast<UcmGetSwProcessProgressReq*>(&msg);
+    UcmGetSwProcessProgressReq* ucmreq = dynamic_cast<UcmGetSwProcessProgressReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmGetSwProcessProgressReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
     }
-    const std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
+    std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
     if (nullptr == proxy) {
         Log_Error(m_paraRef.log) << "ucm proxy for " << ucmreq->getUcmId() << " not ready";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::ProxyNotReady);
@@ -902,10 +894,10 @@ void UCMRequesterMgr::reqGetSwProcessProgress(Message& msg)
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
         return;
     }
-    const ara::core::Result<ara::ucm::pkgmgr::OutputGetSwProcessProgress, ara::core::ErrorCode> result = future.GetResult();
+    ara::core::Result<ara::ucm::pkgmgr::OutputGetSwProcessProgress, ara::core::ErrorCode> result = future.GetResult();
     if (result.HasValue()) {
         std::uint8_t progress = result.Value().progress;
-        getEvent().sendEvent(ucmreq->getSeqId(), EventId::EventFunctionManager, std::make_unique<UcmGetSwProcessProgressRes>(ucmreq->getUcmId(), progress));
+        getEvent().sendEvent(ucmreq->getSeqId(), EventId::EventFunctionManager, std::make_unique<UcmGetSwProcessProgressRes>(ucmreq->getUcmId(), std::move(progress)));
         return;
     }
     else {
@@ -923,7 +915,7 @@ void UCMRequesterMgr::reqGetSwProcessProgress(Message& msg)
 void UCMRequesterMgr::reqCancel(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmCancelReq* const ucmreq = dynamic_cast<UcmCancelReq*>(&msg);
+    UcmCancelReq* ucmreq = dynamic_cast<UcmCancelReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmCancelReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
@@ -933,7 +925,7 @@ void UCMRequesterMgr::reqCancel(Message& msg)
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
     std::unique_ptr<UcmCancelRes> resMsg = std::make_unique<UcmCancelRes>(ucmreq->getUcmId());
     resMsg->setSeqId(ucmreq->getSeqId());
-    const std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
+    std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
     if (nullptr == proxy) {
         Log_Error(m_paraRef.log) << "ucm proxy for " << ucmreq->getUcmId() << " not ready";
         resMsg->setErrCode(swupdate::com::ErrorCode::ProxyNotReady);
@@ -953,7 +945,7 @@ void UCMRequesterMgr::reqCancel(Message& msg)
     //     getEvent().sendEvent(ucmreq->getSeqId(), EventId::EventFunctionManager, std::make_unique<UcmCancelRes>(ucmreq->getUcmId()));
     //     return;
     // }
-    const ara::core::Result<ara::ucm::pkgmgr::OutputCancel, ara::core::ErrorCode> result = future.GetResult();
+    ara::core::Result<ara::ucm::pkgmgr::OutputCancel, ara::core::ErrorCode> result = future.GetResult();
     if (result.HasValue()) {
         const ara::ucm::pkgmgr::OutputCancel& out = result.Value();
         if (out.error_code != ApplicationErrorsType::Ok) {
@@ -988,7 +980,7 @@ void UCMRequesterMgr::reqRollbackSerial(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmRollbackReq* const ucmreq = dynamic_cast<UcmRollbackReq*>(&msg);
+    UcmRollbackReq* ucmreq = dynamic_cast<UcmRollbackReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmRollbackReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
@@ -998,7 +990,7 @@ void UCMRequesterMgr::reqRollbackSerial(Message& msg)
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
     std::unique_ptr<UcmRollbackRes> resMsg = std::make_unique<UcmRollbackRes>(ucmreq->getUcmId());
     resMsg->setSeqId(ucmreq->getSeqId());
-    const std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
+    std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
     if (nullptr == proxy) {
         resMsg->setErrCode(swupdate::com::ErrorCode::ProxyNotReady);
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
@@ -1013,7 +1005,7 @@ void UCMRequesterMgr::reqRollbackSerial(Message& msg)
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
         return;
     }
-    const ara::core::Result<ara::ucm::pkgmgr::OutputRollback, ara::core::ErrorCode> result = future.GetResult();
+    ara::core::Result<ara::ucm::pkgmgr::OutputRollback, ara::core::ErrorCode> result = future.GetResult();
     if (result.HasValue()) {
         const ara::ucm::pkgmgr::OutputRollback& out = result.Value();
         if (out.error_code != ApplicationErrorsType::Ok) {
@@ -1041,13 +1033,13 @@ void UCMRequesterMgr::reqRollbackParallel(Message& msg)
     STUB;
     // forward this message to ucmrequester for parallel handling
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmRollbackReq* const ucmreq = dynamic_cast<UcmRollbackReq*>(&msg);
+    UcmRollbackReq* ucmreq = dynamic_cast<UcmRollbackReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmRollbackReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
     }
-    const EventId eventId = getUcmEvent(ucmreq->getUcmId());
+    EventId eventId = getUcmEvent(ucmreq->getUcmId());
     if (eventId != EventId::EventError) {
         getEvent().sendEvent(ucmreq->getSeqId(), eventId, std::make_unique<UcmRollbackReq>(ucmreq->getUcmId()));
     }
@@ -1068,7 +1060,7 @@ void UCMRequesterMgr::reqActivateSerial(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmActivateReq* const ucmreq = dynamic_cast<UcmActivateReq*>(&msg);
+    UcmActivateReq* ucmreq = dynamic_cast<UcmActivateReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmActivateReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
@@ -1077,7 +1069,7 @@ void UCMRequesterMgr::reqActivateSerial(Message& msg)
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
     std::unique_ptr<UcmActivateRes> resMsg = std::make_unique<UcmActivateRes>(ucmreq->getUcmId());
     resMsg->setSeqId(ucmreq->getSeqId());
-    const std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
+    std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
     if (nullptr == proxy) {
         resMsg->setErrCode(swupdate::com::ErrorCode::ProxyNotReady);
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
@@ -1092,7 +1084,7 @@ void UCMRequesterMgr::reqActivateSerial(Message& msg)
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
         return;
     }
-    const ara::core::Result<ara::ucm::pkgmgr::OutputActivate, ara::core::ErrorCode> result = future.GetResult();
+    ara::core::Result<ara::ucm::pkgmgr::OutputActivate, ara::core::ErrorCode> result = future.GetResult();
     if (result.HasValue()) {
         const ara::ucm::pkgmgr::OutputActivate& out = result.Value();
         if (out.error_code != ApplicationErrorsType::Ok) {
@@ -1120,13 +1112,13 @@ void UCMRequesterMgr::reqActivateParallel(Message& msg)
     STUB;
     // forward this message to ucmrequester for parallel handling
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmActivateReq* const ucmreq = dynamic_cast<UcmActivateReq*>(&msg);
+    UcmActivateReq* ucmreq = dynamic_cast<UcmActivateReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmActivateReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
     }
-    const EventId eventId = getUcmEvent(ucmreq->getUcmId());
+    EventId eventId = getUcmEvent(ucmreq->getUcmId());
     if (eventId != EventId::EventError) {
         getEvent().sendEvent(ucmreq->getSeqId(), eventId, std::make_unique<UcmActivateReq>(ucmreq->getUcmId()));
     }
@@ -1146,7 +1138,7 @@ void UCMRequesterMgr::reqFinish(Message& msg)
 void UCMRequesterMgr::reqFinishSerial(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmFinishReq* const ucmreq = dynamic_cast<UcmFinishReq*>(&msg);
+    UcmFinishReq* ucmreq = dynamic_cast<UcmFinishReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmFinishReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
@@ -1155,7 +1147,7 @@ void UCMRequesterMgr::reqFinishSerial(Message& msg)
     swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
     std::unique_ptr<UcmFinishRes> resMsg = std::make_unique<UcmFinishRes>(ucmreq->getUcmId());
     resMsg->setSeqId(ucmreq->getSeqId());
-    const std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
+    std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy = getUcm(ucmreq->getUcmId());
     if (nullptr == proxy) {
         resMsg->setErrCode(swupdate::com::ErrorCode::ProxyNotReady);
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
@@ -1172,7 +1164,7 @@ void UCMRequesterMgr::reqFinishSerial(Message& msg)
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(resMsg));
         return;
     }
-    const ara::core::Result<ara::ucm::pkgmgr::OutputFinish, ara::core::ErrorCode> result = future.GetResult();
+    ara::core::Result<ara::ucm::pkgmgr::OutputFinish, ara::core::ErrorCode> result = future.GetResult();
     if (result.HasValue()) {
         const ara::ucm::pkgmgr::OutputFinish& out = result.Value();
         if (out.error_code != ApplicationErrorsType::Ok) {
@@ -1200,13 +1192,13 @@ void UCMRequesterMgr::reqFinishParallel(Message& msg)
     STUB;
     // forward this message to ucmrequester for parallel handling
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmFinishReq* const ucmreq = dynamic_cast<UcmFinishReq*>(&msg);
+    UcmFinishReq* ucmreq = dynamic_cast<UcmFinishReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmFinishReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
         return;
     }
-    const EventId eventId = getUcmEvent(ucmreq->getUcmId());
+    EventId eventId = getUcmEvent(ucmreq->getUcmId());
     if (eventId != EventId::EventError) {
         getEvent().sendEvent(ucmreq->getSeqId(), eventId, std::make_unique<UcmFinishReq>(ucmreq->getUcmId()));
     }
@@ -1216,7 +1208,7 @@ void UCMRequesterMgr::reqGetHistory(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmGetHistoryReq* const ucmreq = dynamic_cast<UcmGetHistoryReq*>(&msg);
+    UcmGetHistoryReq* ucmreq = dynamic_cast<UcmGetHistoryReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmGetHistoryReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
@@ -1240,10 +1232,10 @@ void UCMRequesterMgr::reqGetHistory(Message& msg)
                 sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
                 return;
             }
-            const ara::core::Result<ara::ucm::pkgmgr::OutputGetHistory, ara::core::ErrorCode> result = future.GetResult();
+            ara::core::Result<ara::ucm::pkgmgr::OutputGetHistory, ara::core::ErrorCode> result = future.GetResult();
             if (result.HasValue()) {
                 GetHistoryVectorType ucmHistory = result.Value().history;
-                std::ignore = campaignHistory.HistoryVector.HistoryVector.insert(campaignHistory.HistoryVector.HistoryVector.cend(), ucmHistory.cbegin(), ucmHistory.cend());
+                std::ignore = campaignHistory.HistoryVector.HistoryVector.insert(campaignHistory.HistoryVector.HistoryVector.end(), ucmHistory.begin(), ucmHistory.end());
             }
             else {
                 // this would terminate the process if it is not an Error
@@ -1261,7 +1253,7 @@ void UCMRequesterMgr::reqGetUpgradeResult(Message& msg)
 {
     //STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmGetUpgradeResultReq* const ucmreq = dynamic_cast<UcmGetUpgradeResultReq*>(&msg);
+    UcmGetUpgradeResultReq* ucmreq = dynamic_cast<UcmGetUpgradeResultReq*>(&msg);
     if (nullptr == ucmreq) {
         Log_Error(m_paraRef.log) << "not UcmGetUpgradeResultReq message";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::WrongMessageType);
@@ -1286,7 +1278,7 @@ void UCMRequesterMgr::reqGetUpgradeResult(Message& msg)
                 results.push_back(CM_UpgradeResultType::kInvalid);
                 continue;
             }
-            const ara::core::Result<PackageManagerStatusType, ara::core::ErrorCode> result = future.GetResult();
+            ara::core::Result<PackageManagerStatusType, ara::core::ErrorCode> result = future.GetResult();
             //PackageManagerStatusType status = future.get(); /*PRQA S 0469 ++*/
             if (result.HasValue()) {
                 //  @brief FIXME
@@ -1311,9 +1303,9 @@ void UCMRequesterMgr::reqGetUpgradeResult(Message& msg)
 
 std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> UCMRequesterMgr::getUcm(const UcmId& uid)
 {
-    const std::lock_guard<std::mutex> lock(m_ucmMutex);
+    std::lock_guard<std::mutex> lock(m_ucmMutex);
     if (m_ucmIdMap.count(uid) != 0UL) {
-        const InstanceId sid = m_ucmIdMap[uid];
+        InstanceId sid = m_ucmIdMap[uid];
         return ProxyManager::getInstance(sid);
     }
     else {
@@ -1323,17 +1315,17 @@ std::shared_ptr<ara::ucm::pkgmgr::proxy::PackageManagementProxy> UCMRequesterMgr
 
 std::unique_ptr<UcmIdList> UCMRequesterMgr::getUcmIdList()
 {
-    const std::lock_guard<std::mutex> lock(m_ucmMutex);
+    std::lock_guard<std::mutex> lock(m_ucmMutex);
     std::unique_ptr<UcmIdList> list = std::make_unique<UcmIdList>();
-    UcmIdList* const p = list.get();
+    UcmIdList* p = list.get();
     std::ignore = std::for_each(m_ucmIdMap.begin(), m_ucmIdMap.end(), [p](const UcmIdMap::value_type& elm) { p->push_back(elm.first); });  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724                                                                                                           // AUTOSAR.0.1.2A
     return list;
 }
 
 EventId UCMRequesterMgr::getUcmEvent(const UcmId& uid)
 {
-    const std::lock_guard<std::mutex> lock(m_ucmMutex);
-    const auto it = m_ucmEventMap.find(uid);
+    std::lock_guard<std::mutex> lock(m_ucmMutex);
+    auto it = m_ucmEventMap.find(uid);
     if (it != m_ucmEventMap.end()) {
         return it->second;
     }

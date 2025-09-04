@@ -46,7 +46,7 @@ class MessageVpm : public Message
 public:
     /// Parameterized constructor.
     explicit MessageVpm(const MessageInfo& msgInfo)
-        : Message{msgInfo}
+        : Message(msgInfo)
     {
     }
 };
@@ -57,7 +57,7 @@ class VpmAllowCampaignReq : public MessageVpm
 public:
     /// Default constructor.
     VpmAllowCampaignReq()
-        : MessageVpm{MessageInfo(MsgType::kPrcReq, MsgId::kVpmAllowCampaign)}
+        : MessageVpm(MessageInfo(MsgType::kPrcReq, MsgId::kVpmAllowCampaign))
     {
     }
 };
@@ -68,7 +68,7 @@ class VpmAllowCampaignRes : public MessageVpm
 public:
     /// Default constructor.
     VpmAllowCampaignRes()
-        : MessageVpm{MessageInfo(MsgType::kPrcRes, MsgId::kVpmAllowCampaign)}
+        : MessageVpm(MessageInfo(MsgType::kPrcRes, MsgId::kVpmAllowCampaign))
     {
     }
 };
@@ -78,9 +78,9 @@ class VpmCancelCampaignReq : public MessageVpm
 {
 public:
     /// Parameterized constructor.
-    explicit VpmCancelCampaignReq(bool DisableCampaign)
-        : MessageVpm{MessageInfo(MsgType::kPrcReq, MsgId::kVpmCancelCampaign)}
-        , m_disableCampaign{DisableCampaign}
+    explicit VpmCancelCampaignReq(bool&& DisableCampaign)
+        : MessageVpm(MessageInfo(MsgType::kPrcReq, MsgId::kVpmCancelCampaign))
+        , m_disableCampaign(std::move(DisableCampaign))
     {
     }
 
@@ -102,7 +102,7 @@ class VpmCancelCampaignRes : public MessageVpm
 public:
     /// Default constructor.
     VpmCancelCampaignRes()
-        : MessageVpm{MessageInfo(MsgType::kPrcRes, MsgId::kVpmCancelCampaign)}
+        : MessageVpm(MessageInfo(MsgType::kPrcRes, MsgId::kVpmCancelCampaign))
     {
     }
 };
@@ -113,7 +113,7 @@ class VpmSwPackageInventoryReq : public MessageVpm /*PRQA S 0204 EOF*/
 public:
     /// Parameterized constructor.
     explicit VpmSwPackageInventoryReq(ARATypes::SwNameVersionVectorType&& availableSwps)
-        : MessageVpm{MessageInfo(MsgType::kPrcReq, MsgId::kVpmSwPackageInventory)}
+        : MessageVpm(MessageInfo(MsgType::kPrcReq, MsgId::kVpmSwPackageInventory))
         , m_availableSwps(std::move(availableSwps))
     {
     }
@@ -135,7 +135,7 @@ class VpmSwPackageInventoryRes : public MessageVpm
 public:
     /// Parameterized constructor.
     explicit VpmSwPackageInventoryRes(ARATypes::SwNameVersionVectorType&& requiredSwps)
-        : MessageVpm{MessageInfo(MsgType::kPrcRes, MsgId::kVpmSwPackageInventory)}
+        : MessageVpm(MessageInfo(MsgType::kPrcRes, MsgId::kVpmSwPackageInventory))
         , m_requiredSwps(std::move(requiredSwps))
     {
     }
@@ -158,7 +158,7 @@ class VpmSafetyConditionsReq : public MessageVpm
 public:
     /// Parameterized constructor.
     explicit VpmSafetyConditionsReq(ARATypes::SafetyConditionsVectorType&& safetyConditions)
-        : MessageVpm{MessageInfo(MsgType::kEvtReq, MsgId::kVpmSafetyConditions)}
+        : MessageVpm(MessageInfo(MsgType::kEvtReq, MsgId::kVpmSafetyConditions))
         , m_safetyConditions(std::move(safetyConditions))
     {
     }
@@ -181,7 +181,7 @@ class VpmGetSwClusterInfoReq : public MessageVpm
 public:
     /// Default constructor.
     VpmGetSwClusterInfoReq()
-        : MessageVpm{MessageInfo(MsgType::kPrcReq, MsgId::kVpmGetSwClusterInfo)}
+        : MessageVpm(MessageInfo(MsgType::kPrcReq, MsgId::kVpmGetSwClusterInfo))
     {
     }
 };
@@ -192,7 +192,7 @@ class VpmGetSwClusterInfoRes : public MessageVpm
 public:
     /// Parameterized constructor.
     explicit VpmGetSwClusterInfoRes(ARATypes::SwClusterInfoVectorType& SwInfo)
-        : MessageVpm{MessageInfo(MsgType::kPrcRes, MsgId::kVpmGetSwClusterInfo)}
+        : MessageVpm(MessageInfo(MsgType::kPrcRes, MsgId::kVpmGetSwClusterInfo))
         , m_SwInfo(std::move(SwInfo))
     {
     }
@@ -215,7 +215,7 @@ class VpmGetSwPackagesReq : public MessageVpm
 public:
     /// Default constructor.
     VpmGetSwPackagesReq()
-        : MessageVpm{MessageInfo(MsgType::kPrcReq, MsgId::kVpmGetSwPackages)}
+        : MessageVpm(MessageInfo(MsgType::kPrcReq, MsgId::kVpmGetSwPackages))
     {
     }
 };
@@ -226,7 +226,7 @@ class VpmGetSwPackagesRes : public MessageVpm
 public:
     /// Parameterized constructor.
     explicit VpmGetSwPackagesRes(ARATypes::SwPackageInfoVectorType& Packages)
-        : MessageVpm{MessageInfo(MsgType::kPrcRes, MsgId::kVpmGetSwPackages)}
+        : MessageVpm(MessageInfo(MsgType::kPrcRes, MsgId::kVpmGetSwPackages))
         , m_Packages(std::move(Packages))
     {
     }
@@ -249,7 +249,7 @@ class VpmTransferStartReq : public MessageVpm
 public:
     /// Parameterized constructor.
     explicit VpmTransferStartReq(SwNameType&& software_package_name)
-        : MessageVpm{MessageInfo(MsgType::kPrcReq, MsgId::kVpmTransferStart)}
+        : MessageVpm(MessageInfo(MsgType::kPrcReq, MsgId::kVpmTransferStart))
         , m_SoftwarePackageName(std::move(software_package_name))
     {
     }
@@ -272,8 +272,8 @@ class VpmTransferStartRes : public MessageVpm
 public:
     /// Parameterized constructor.
     explicit VpmTransferStartRes(ARATypes::TransferIdType&& id)
-        : MessageVpm{MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferStart)}
-        , m_id{std::move(id)}
+        : MessageVpm(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferStart))
+        , m_id(std::move(id))
     {
     }
 
@@ -294,9 +294,9 @@ class VpmTransferVehiclePackageReq : public MessageVpm
 {
 public:
     /// Parameterized constructor.
-    explicit VpmTransferVehiclePackageReq(std::uint64_t size)
-        : MessageVpm{MessageInfo(MsgType::kPrcReq, MsgId::kVpmTransferVehiclePackage)}
-        , m_size{size}
+    explicit VpmTransferVehiclePackageReq(std::uint64_t&& size)
+        : MessageVpm(MessageInfo(MsgType::kPrcReq, MsgId::kVpmTransferVehiclePackage))
+        , m_size(std::move(size))
     {
     }
 
@@ -318,8 +318,8 @@ class VpmTransferVehiclePackageRes : public MessageVpm
 public:
     /// Parameterized constructor.
     explicit VpmTransferVehiclePackageRes(ARATypes::TransferIdType&& id)
-        : MessageVpm{MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferVehiclePackage)}
-        , m_id{std::move(id)}
+        : MessageVpm(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferVehiclePackage))
+        , m_id(std::move(id))
     {
     }
 
@@ -340,11 +340,11 @@ class VpmTransferDataReq : public MessageVpm
 {
 public:
     /// Parameterized constructor.
-    explicit VpmTransferDataReq(ARATypes::TransferIdType&& id, ARATypes::ByteVectorType&& data, std::uint64_t blockCounter)
-        : MessageVpm{MessageInfo(MsgType::kPrcReq, MsgId::kVpmTransferData)}
-        , m_id{std::move(id)}
+    explicit VpmTransferDataReq(ARATypes::TransferIdType&& id, ARATypes::ByteVectorType&& data, std::uint64_t&& blockCounter)
+        : MessageVpm(MessageInfo(MsgType::kPrcReq, MsgId::kVpmTransferData))
+        , m_id(std::move(id))
         , m_data(std::move(data))
-        , m_blockCounter{blockCounter}
+        , m_blockCounter(std::move(blockCounter))
     {
     }
 
@@ -360,7 +360,7 @@ public:
     ///
     /// \return the current data to be transmitted
     /* PRQA S 4024 EOF #RB_DEVIATION_PJ-W3_qacpp_4024 */
-    ARATypes::ByteVectorType& getData() &
+    ARATypes::ByteVectorType& getData()
     {
         return m_data;
     }
@@ -385,7 +385,7 @@ class VpmTransferDataRes : public MessageVpm
 public:
     /// Default constructor.
     VpmTransferDataRes()
-        : MessageVpm{MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferData)}
+        : MessageVpm(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferData))
     {
     }
 };
@@ -396,8 +396,8 @@ class VpmTransferExitReq : public MessageVpm
 public:
     /// Parameterized constructor.
     explicit VpmTransferExitReq(ARATypes::TransferIdType&& id)
-        : MessageVpm{MessageInfo(MsgType::kPrcReq, MsgId::kVpmTransferExit)}
-        , m_id{std::move(id)}
+        : MessageVpm(MessageInfo(MsgType::kPrcReq, MsgId::kVpmTransferExit))
+        , m_id(std::move(id))
     {
     }
 
@@ -419,7 +419,7 @@ class VpmTransferExitRes : public MessageVpm
 public:
     /// Default constructor.
     VpmTransferExitRes()
-        : MessageVpm{MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferExit)}
+        : MessageVpm(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferExit))
     {
     }
 };
@@ -430,8 +430,8 @@ class VpmDeleteTransferReq : public MessageVpm
 public:
     /// Parameterized constructor.
     explicit VpmDeleteTransferReq(ARATypes::TransferIdType&& id)
-        : MessageVpm{MessageInfo(MsgType::kPrcReq, MsgId::kVpmDeleteTransfer)}
-        , m_id{std::move(id)}
+        : MessageVpm(MessageInfo(MsgType::kPrcReq, MsgId::kVpmDeleteTransfer))
+        , m_id(std::move(id))
     {
     }
 
@@ -453,7 +453,7 @@ class VpmDeleteTransferRes : public MessageVpm
 public:
     /// Default constructor.
     VpmDeleteTransferRes()
-        : MessageVpm{MessageInfo(MsgType::kPrcRes, MsgId::kVpmDeleteTransfer)}
+        : MessageVpm(MessageInfo(MsgType::kPrcRes, MsgId::kVpmDeleteTransfer))
     {
     }
 };
@@ -464,8 +464,8 @@ class VpmCancelReq : public MessageVpm
 public:
     /// Parameterized constructor.
     explicit VpmCancelReq(ARATypes::TransferIdType&& id)
-        : MessageVpm{MessageInfo(MsgType::kPrcReq, MsgId::kVpmCancel)}
-        , m_id{std::move(id)}
+        : MessageVpm(MessageInfo(MsgType::kPrcReq, MsgId::kVpmCancel))
+        , m_id(std::move(id))
     {
     }
 
@@ -487,7 +487,7 @@ class VpmCancelRes : public MessageVpm
 public:
     /// Default constructor.
     VpmCancelRes()
-        : MessageVpm{MessageInfo(MsgType::kPrcRes, MsgId::kVpmCancel)}
+        : MessageVpm(MessageInfo(MsgType::kPrcRes, MsgId::kVpmCancel))
     {
     }
 };
@@ -498,9 +498,9 @@ class VpmGetCampaignHistoryReq : public MessageVpm
 public:
     /// Parameterized constructor.
     explicit VpmGetCampaignHistoryReq(std::uint64_t timestampGE, std::uint64_t timestampLT)
-        : MessageVpm{MessageInfo(MsgType::kPrcReq, MsgId::kVpmGetCampaignHistory)}
-        , m_timestampGE{timestampGE}
-        , m_timestampLT{timestampLT}
+        : MessageVpm(MessageInfo(MsgType::kPrcReq, MsgId::kVpmGetCampaignHistory))
+        , m_timestampGE(std::move(timestampGE))
+        , m_timestampLT(std::move(timestampLT))
     {
     }
 
@@ -531,9 +531,8 @@ class VpmGetCampaignHistoryRes : public MessageVpm
 public:
     /// Parameterized constructor.
     explicit VpmGetCampaignHistoryRes(ARATypes::CampaignHistoryType&& history)
-        : MessageVpm{MessageInfo(MsgType::kPrcRes, MsgId::kVpmGetCampaignHistory)}
-        /* PRQA S 2966 EOF #RB_DEVIATION_PJ-W3_dataflow_2966 */
-        , m_history{std::move(history)}
+        : MessageVpm(MessageInfo(MsgType::kPrcRes, MsgId::kVpmGetCampaignHistory))
+        , m_history(std::move(history))
     {
     }
 
@@ -554,9 +553,9 @@ class VpmTransferStateReq : public MessageVpm
 {
 public:
     /// Parameterized constructor.
-    explicit VpmTransferStateReq(ARATypes::TransferStateType transfer_state)
-        : MessageVpm{MessageInfo(MsgType::kEvtReq, MsgId::kVpmTransferState)}
-        , m_transfer_state{transfer_state}
+    explicit VpmTransferStateReq(ARATypes::TransferStateType&& transfer_state)
+        : MessageVpm(MessageInfo(MsgType::kEvtReq, MsgId::kVpmTransferState))
+        , m_transfer_state(std::move(transfer_state))
     {
     }
 
@@ -578,8 +577,8 @@ class VpmRequestedPackageReq : public MessageVpm
 public:
     /// Parameterized constructor.
     explicit VpmRequestedPackageReq(ARATypes::SwNameVersionType&& requested_package)
-        : MessageVpm{MessageInfo(MsgType::kEvtReq, MsgId::kVpmRequestedPackage)}
-        , m_requested_package{std::move(requested_package)}
+        : MessageVpm(MessageInfo(MsgType::kEvtReq, MsgId::kVpmRequestedPackage))
+        , m_requested_package(std::move(requested_package))
     {
     }
 
@@ -601,7 +600,7 @@ class VpmGetUpgradeResultReq : public MessageVpm
 public:
     /// Parameterized constructor.
     explicit VpmGetUpgradeResultReq()
-        : MessageVpm{MessageInfo(MsgType::kPrcReq, MsgId::kVpmGetUpgradeResult)}
+        : MessageVpm(MessageInfo(MsgType::kPrcReq, MsgId::kVpmGetUpgradeResult))
     {
     }
 };
@@ -611,7 +610,7 @@ class VpmGetUpgradeResultRes : public MessageVpm
 {
 public:
     explicit VpmGetUpgradeResultRes(ARATypes::UpgradeResultVectorType&& result)
-        : MessageVpm{MessageInfo(MsgType::kPrcRes, MsgId::kVpmGetUpgradeResult)}
+        : MessageVpm(MessageInfo(MsgType::kPrcRes, MsgId::kVpmGetUpgradeResult))
         , m_upgradeResult{std::move(result)}
     {
     }
@@ -628,7 +627,7 @@ class VpmActivateReq : public MessageVpm
 public:
     /// Parameterized constructor.
     VpmActivateReq()
-        : MessageVpm{MessageInfo(MsgType::kPrcReq, MsgId::kVpmActivate)}
+        : MessageVpm(MessageInfo(MsgType::kPrcReq, MsgId::kVpmActivate))
     {
     }
 };
@@ -639,29 +638,7 @@ class VpmActivateRes : public MessageVpm
 public:
     /// Default constructor.
     VpmActivateRes()
-        : MessageVpm{MessageInfo(MsgType::kPrcRes, MsgId::kVpmActivate)}
-    {
-    }
-};
-
-///  Vpm Finish req MessageVpm
-class VpmFinishReq : public MessageVpm
-{
-public:
-    /// Parameterized constructor.
-    VpmFinishReq()
-        : MessageVpm{MessageInfo(MsgType::kPrcReq, MsgId::kVpmFinish)}
-    {
-    }
-};
-
-///  Vpm Finish res MessageVpm
-class VpmFinishRes : public MessageVpm
-{
-public:
-    /// Default constructor.
-    VpmFinishRes()
-        : MessageVpm{MessageInfo(MsgType::kPrcRes, MsgId::kVpmFinish)}
+        : MessageVpm(MessageInfo(MsgType::kPrcRes, MsgId::kVpmActivate))
     {
     }
 };
@@ -671,7 +648,7 @@ class VpmRevertReq : public MessageVpm
 {
 public:
     VpmRevertReq()
-        : MessageVpm{MessageInfo(MsgType::kPrcReq, MsgId::kVpmRevert)}
+        : MessageVpm(MessageInfo(MsgType::kPrcReq, MsgId::kVpmRevert))
     {
     }
 };
@@ -682,7 +659,7 @@ class VpmRevertRes : public MessageVpm
 public:
     /// Default constructor.
     VpmRevertRes()
-        : MessageVpm{MessageInfo(MsgType::kPrcRes, MsgId::kVpmRevert)}
+        : MessageVpm(MessageInfo(MsgType::kPrcRes, MsgId::kVpmRevert))
     {
     }
 };
@@ -692,7 +669,7 @@ class VpmRollbackReq : public MessageVpm
 {
 public:
     VpmRollbackReq()
-        : MessageVpm{MessageInfo(MsgType::kPrcReq, MsgId::kVpmRollback)}
+        : MessageVpm(MessageInfo(MsgType::kPrcReq, MsgId::kVpmRollback))
     {
     }
 };
@@ -703,7 +680,7 @@ class VpmRollbackRes : public MessageVpm
 public:
     /// Default constructor.
     VpmRollbackRes()
-        : MessageVpm{MessageInfo(MsgType::kPrcRes, MsgId::kVpmRollback)}
+        : MessageVpm(MessageInfo(MsgType::kPrcRes, MsgId::kVpmRollback))
     {
     }
 };

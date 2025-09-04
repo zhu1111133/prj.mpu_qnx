@@ -25,7 +25,8 @@
 #include "logcontextcapturer.hpp"
 #include "upgradehistory.hpp"
 #include "persistence.hpp"
-#include "message_stm.hpp"
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/otaclient/Common/message_stm.hpp
+#include "otaclient/Common/message_stm.hpp"
 
 namespace bosch
 {
@@ -99,7 +100,7 @@ public:
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "DataMgr"; } /* PRQA S 1724 EOF #RB_DEVIATION_PJ-W3_rcma_1724 */
+    inline const Char* logComponentName() const { return "OTA_C DataMgr"; } /* PRQA S 1724 EOF #RB_DEVIATION_PJ-W3_rcma_1724 */
 
 private:
     UInt8 getStepWeight(Step id);
@@ -109,7 +110,8 @@ private:
     Bool gt(const String& target, const String& con) const;
 
 private:
-    Mutex m_gate{};
+    //Mutex m_gate{};
+    Mutex m_gate;
     Logger::Ptr m_logger;
     Persistence::Ptr m_persist;
     std::atomic<swupdate::com::UpgradeResultType> m_upgradeResult{swupdate::com::UpgradeResultType::kIdle};

@@ -19,14 +19,17 @@
 /// @version
 /// @remarks
 
-#ifndef FUNCTIONMANAGER_HPP
-#define FUNCTIONMANAGER_HPP
+#ifndef FUNCTIONMANAGER_HPP_UCMM
+#define FUNCTIONMANAGER_HPP_UCMM
 
 #include "typesdefine.hpp"
 #include "eventservice.hpp"
-#include "functionbase.hpp"
-#include "datamgr.hpp"
-#include "pkgmgr.hpp"
+//#include "functionbase.hpp"
+#include "Ucmm/Components/VpkgFunctionManager/inc/functionbase.hpp"
+//#include "datamgr.hpp"
+#include "Ucmm/Components/VpkgFunctionManager/inc/datamgr.hpp"
+//#include "pkgmgr.hpp"
+#include "Ucmm/Components/VpkgFunctionManager/inc/pkgmgr.hpp"
 #include "aratypes.hpp"
 
 namespace bosch
@@ -60,7 +63,7 @@ public:
     FunctionManager& operator=(FunctionManager&&) = delete;
 
     /// Virtual destructor
-    ~FunctionManager() override;
+    ~FunctionManager() override = default;
 
     void start() override;
     void stop() override;
@@ -104,7 +107,7 @@ private:
     FunctionBase::Ptr buildFunc(const FuncId funcId);
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "FunManager"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
+    inline const Char* logComponentName() const { return "UCMM FunManager"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
 
 private:
     FuncId m_funcId;

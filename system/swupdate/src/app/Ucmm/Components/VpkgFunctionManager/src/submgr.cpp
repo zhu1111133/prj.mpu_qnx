@@ -74,7 +74,7 @@ UcmSubList SubMgr::getSubList()
 }
 
 /* PRQA S 4024 EOF #RB_DEVIATION_PJ-W3_qacpp_4024 */
-UcmSwpInfoList& SubMgr::getSwpsInfoList() &
+UcmSwpInfoList& SubMgr::getSwpsInfoList()
 {
     return m_swpsInfoList;
 }
@@ -90,7 +90,7 @@ void SubMgr::clearSwClustersInfo()
     m_swClustersList.clear();
 }
 
-UcmSwClusterList& SubMgr::getSwClusterInfoList() &
+UcmSwClusterList& SubMgr::getSwClusterInfoList()
 {
     return m_swClustersList;
 }

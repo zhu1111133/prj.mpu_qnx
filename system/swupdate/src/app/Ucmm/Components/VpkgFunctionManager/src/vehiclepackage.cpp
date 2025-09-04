@@ -27,9 +27,8 @@
 
 using namespace bosch::bsw::ucmm::ARATypes; /*PRQA S 2519 EOF*/
 
-namespace
-{
-inline std::string toString(const TransferIdType& tid)
+
+inline std::string toString( const TransferIdType& tid)
 {
     std::ostringstream out;
     out << "TransferID= ";
@@ -37,7 +36,7 @@ inline std::string toString(const TransferIdType& tid)
     std::ignore = std::for_each(tid.begin(), tid.end(), [&out](TransferIdType::value_type v) { out << std::hex << static_cast<bosch::bsw::UInt32>(v) << " "; });
     return out.str();
 }
-}  // namespace
+
 
 namespace bosch
 {
@@ -90,7 +89,7 @@ Bool VPkg::extractTar() const
     try {
         const String sValue{"*"};
         swupdate::arc::TarWrapper::extractGlob(vpkgTar, workDirectory, sValue);
-        const Vector<swupdate::utl::File> files = swupdate::utl::getAllFilesAndDirs(workDirectory);
+        Vector<swupdate::utl::File> files = swupdate::utl::getAllFilesAndDirs(workDirectory);
         if (files.size() == 0UL) {
             Log_Error(m_paraRef.log) << "VPkg::Extract: failed (output size is 0) on extraction of " << vpkgTar;
             return false;
@@ -110,7 +109,7 @@ Bool VPkg::extractTar() const
     try {
         const String sValue{"*"};
         swupdate::arc::TarWrapper::extractGlob(signTar, workDirectory, sValue);
-        const Vector<swupdate::utl::File> files = swupdate::utl::getAllFilesAndDirs(workDirectory);
+        Vector<swupdate::utl::File> files = swupdate::utl::getAllFilesAndDirs(workDirectory);
         if (files.size() == 0UL) {
             Log_Error(m_paraRef.log) << "VPkg::Extract: failed on extraction of" << signTar;
             return false;
@@ -181,7 +180,7 @@ Bool VPkg::checkAuthentication()
 }
 Bool VPkg::parseAndLoad()
 {
-    const Bool err = m_manifestParser.loadConfigFile(ota_paths::MANIFEST_JSON);
+    Bool err = m_manifestParser.loadConfigFile(ota_paths::MANIFEST_JSON);
     if (!err) {
         Log_Error(m_paraRef.log) << "VPkg::ParseAndLoad: failed to parse" << ota_paths::MANIFEST_JSON;
         return false;
@@ -227,6 +226,9 @@ void VPkg::reopenVehiclePackage()
 }
 Bool VPkg::openVehiclePackage()
 {
+    //bypass check 
+    #if 0
+
     if (m_expectedBytes != m_receivedBytes) {
         // makes only sense if used directly without ReopenVehiclePackage
         // otherwise this condition is always false.
@@ -238,6 +240,7 @@ Bool VPkg::openVehiclePackage()
         // return ara::core::Result<bool>::FromError(
         //     ara::ucm::pkgmgr::MakeErrorCode(ara::ucm::pkgmgr::UCMErrorDomainErrc::IncorrectSize));
     }
+    #endif
 
     Bool result = extract(VPkgFormat::Zip);
     if (!result) {

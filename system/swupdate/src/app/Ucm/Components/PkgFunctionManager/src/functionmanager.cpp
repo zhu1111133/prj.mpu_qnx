@@ -34,7 +34,7 @@ using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::SeqId;
 
 FunctionManager::FunctionManager(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
-    : EventService{std::move(eventPtr), "FuncManager"}
+    : EventService(std::move(eventPtr), "UCM_FuncManager")
     , m_funcId{FuncId::kinit}
     , m_currentFunction{nullptr}
     , m_paraRef{paraRef}
@@ -46,13 +46,7 @@ FunctionManager::FunctionManager(ComponentParameterRef& paraRef, Event::Ptr even
 void FunctionManager::start()
 {
     Log_Debug(m_paraRef.log) << "start";
-    const Bool autoDeploy = OtaPersistence::getAutoDeployTestFlag(m_paraRef.persistence, false);
-    if (autoDeploy) {
-        std::ignore = changeFunc(FuncId::kCampaign);
-    }
-    else {
-        std::ignore = changeFunc(FuncId::kIdle);
-    }
+    std::ignore = changeFunc(FuncId::kIdle);
     EventService::start();
 }
 void FunctionManager::stop()
@@ -65,8 +59,8 @@ void FunctionManager::Recv()
     bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("FuncManager");
     Log_Info(m_paraRef.log) << "Start Recv Thread";
     while (!m_endflag) {
-        const auto msg = m_event.recv();
-        const auto p = msg.get();
+        auto msg = m_event.recv();
+        auto p = msg.get();
         if (p != nullptr) {
             // Log_Trace(m_paraRef.log) << "==> Recv" << *p;
             // dispatch message to sub function
@@ -92,7 +86,7 @@ FunctionBase::Ptr FunctionManager::buildFunc(const FuncId funcId)
 
 bool FunctionManager::changeFunc(FuncId funcId)
 {
-    const bool changed = (funcId != FuncId::kError && m_funcId != funcId);
+    bool changed = (funcId != FuncId::kError && m_funcId != funcId);
     if (changed) {
         Log_Trace(m_paraRef.log) << "changeFunc=>" << funcId;
         m_currentFunction.reset();

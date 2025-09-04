@@ -7,9 +7,12 @@
 # *                                                                       *
 # *************************************************************************
 
+
+if(MODE STREQUAL "NORMAL")
 message(STATUS "########################################################################")
 message(STATUS "#          This project for swupdate                                   # ")
 message(STATUS "########################################################################")
+
 ################################################################################
 ## CMake minimum version
 ################################################################################
@@ -257,3 +260,85 @@ endif (ENABLE_DEBUG)
 ################################################################################
 ## Generate export targets
 ################################################################################
+
+elseif(MODE STREQUAL "UT")
+
+
+
+message(STATUS "########################################################################")
+message(STATUS "#          This project for swupdate UT                                # ")
+message(STATUS "########################################################################")
+
+
+# 设置最低 CMake 版本
+cmake_minimum_required(VERSION 3.10)
+
+# 定义项目名称和版本
+project(swupdate VERSION 1.0)
+
+# 设置项目根目录
+#set(PROJ_ROOT ${CMAKE_SOURCE_DIR} CACHE PATH "Project root")
+get_filename_component(CURRENT_DIR "${CMAKE_CURRENT_LIST_DIR}" ABSOLUTE)
+get_filename_component(PROJ_ROOT "${CURRENT_DIR}/../../" ABSOLUTE)
+
+# 可选：规范化路径（去除 ../ 等）
+get_filename_component(PROJ_ROOT "${PROJ_ROOT}" REALPATH)
+
+message(STATUS "PROJ_ROOT:${PROJ_ROOT}")
+
+# 查找并包含 GoogleTest
+find_package(GTest REQUIRED)
+
+set(CMAKE_PREFIX_PATH 
+
+    "/usr/local/include" 
+    "${PROJ_ROOT}/autosar_adaptive/vrte_tool/vrteb/bin/modules/"  
+    "${PROJ_ROOT}/autosar_adaptive/vrte_linux/prebuilds/x86_64/sdk/"  
+    "${PROJ_ROOT}/autosar_adaptive/vrte_linux/prebuilds/x86_64/sdk/include/com/"
+    "${PROJ_ROOT}/autosar_adaptive/vrte_linux/prebuilds/x86_64/sdk/include/"
+    "${PROJ_ROOT}/autosar_adaptive/vrte_linux/prebuilds/x86_64/sdk/include/ara/"
+    #/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/system/swupdate/3rdparty
+    #"${PROJ_ROOT}/system/swupdate/3rdparty/poco-1.12.4/"  
+    #/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/system/swupdate/3rdparty/poco-1.12.4/Foundation/include/Poco/MD5Engine.h
+    "${PROJ_ROOT}/system/swupdate/3rdparty/poco-1.12.4/Foundation/include/"  
+    # 如有其他路径，继续追加
+)
+message(STATUS "CMAKE_PREFIX_PATH:${CMAKE_PREFIX_PATH}")
+
+
+#set(MOCK_PATH ${PROJ_ROOT}/SWUP_UT/mocks)
+#include_directories(${MOCK_PATH})
+#message(STATUS "gmock swupdate dir: ${MOCK_PATH}")
+
+#set(MOCK_SRC_LIST "")
+#set(MOCK_SUB_DIR_LIST "com" "core" "log" "per")
+#foreach (SUB_DIR ${MOCK_SUB_DIR_LIST})
+#    aux_source_directory(${MOCK_PATH}/ara/${SUB_DIR} MOCK_SRC_LIST)
+#endforeach ()
+
+option(ENABLE_NO_UPDATE_MODE "Enable no update mode" ON)
+
+
+#include_directories(${GTEST_INCLUDE_DIRS})
+
+
+
+include(${PROJ_ROOT}/system/swupdate/cmake/AutoSar-Config.cmake)
+#/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/system/swupdate/cmake/Utility.cmake
+include(${PROJ_ROOT}/system/swupdate/cmake/Utility.cmake)
+include(${PROJ_ROOT}/system/swupdate/cmake/Poco-Config.cmake)
+#/home/xbe3szh/Desktop/test_mpc4/UT_SWupdate/cmake/Horizon-Config.cmake
+include(${PROJ_ROOT}/system/swupdate/cmake/Horizon-Config.cmake)
+message(STATUS "include End, start add src")
+
+message(STATUS "start add app")
+# 添加 src 和 tests 目录
+add_subdirectory(${PROJ_ROOT}/system/swupdate/src)
+message(STATUS "start add SWUP_UT")
+#/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/system/swupdate/test_mpc4
+add_subdirectory(${PROJ_ROOT}/system/swupdate/test_mpc4)
+
+#add_subdirectory(3rdparty)
+endif()
+
+

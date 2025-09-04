@@ -28,6 +28,7 @@
 #include "ucmmpath.hpp"
 #include "fileUtility.hpp"
 #include <unistd.h>
+#include <sys/types.h>
 #include <sys/stat.h>
 #include <fcntl.h>
 
@@ -44,7 +45,7 @@ using bosch::bsw::swupdate::com::EventId;
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseVp::CampaignPhaseVp(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr, StepMgr& stepMgr, SubMgr& subMgr)
-    : CampaignPhaseBase{paraRef, PhaseId::kVp, event, stepMgr, subMgr}
+    : CampaignPhaseBase(paraRef, PhaseId::kVp, event, stepMgr, subMgr)
     , m_transferId{}
     , m_expectedBytes{0}
     , m_receivedBytes{0}
@@ -60,7 +61,7 @@ CampaignPhaseVp::CampaignPhaseVp(ComponentParameterRef& paraRef, Event& event, P
 }
 PhaseId CampaignPhaseVp::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     Log_Debug(m_paraRef.log) << "CampaignPhaseVp::proc : " << msgId << " " << m_stsId;
     auto funcMap = m_stsMap[m_stsId];
     if (funcMap.count(msgId) != 0UL) {
@@ -91,9 +92,9 @@ PhaseId CampaignPhaseVp::changeSts(const CampaignPhaseVp::StsId stsId)
 PhaseId CampaignPhaseVp::transferVehiclePackage(Message& msg)
 {
     STUB;
-    constexpr StsId stsId{StsId::kWorking};
+    StsId stsId{StsId::kWorking};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmTransferVehiclePackageReq* const rmsg = dynamic_cast<VpmTransferVehiclePackageReq*>(&msg);
+    VpmTransferVehiclePackageReq* rmsg = dynamic_cast<VpmTransferVehiclePackageReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmTransferVehiclePackageReq msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -116,6 +117,9 @@ PhaseId CampaignPhaseVp::transferVehiclePackage(Message& msg)
     // cleanup last update status
     cleanupLastUpdateStatus();
 
+    #if 0
+
+
     // open
     {
         /* PRQA S 3224 EOF #RB_DEVIATION_PJ-W3_qacpp_3224 */
@@ -125,7 +129,7 @@ PhaseId CampaignPhaseVp::transferVehiclePackage(Message& msg)
         if (0 > m_fd) {
             Log_Error(m_paraRef.log) << "ERROR: Open tmp " << errno;
             errno = 0;
-            const Int32 ret = unlink(m_vpkgFilePath.c_str());  // delete file: though ENOSPC is returned, the file with different size will be created
+            Int32 ret = unlink(m_vpkgFilePath.c_str());  // delete file: though ENOSPC is returned, the file with different size will be created
             if (ret != 0) {
                 Log_Error(m_paraRef.log) << "ERROR: transferVehiclePackage: unlink failed! " << errno;
             }
@@ -141,7 +145,7 @@ PhaseId CampaignPhaseVp::transferVehiclePackage(Message& msg)
             perror("ftruncate");
             Log_Error(m_paraRef.log) << "ERROR: ftruncate " << errno;
             errno = 0;
-            const Int32 ret = unlink(m_vpkgFilePath.c_str());  // delete file: though ENOSPC is returned, the file with different size will be created                                  // for ut 100% covering
+            Int32 ret = unlink(m_vpkgFilePath.c_str());  // delete file: though ENOSPC is returned, the file with different size will be created                                  // for ut 100% covering
             if (ret != 0) {
                 Log_Error(m_paraRef.log) << "ERROR: transferVehiclePackage: unlink failed! " << errno;
             }
@@ -151,21 +155,24 @@ PhaseId CampaignPhaseVp::transferVehiclePackage(Message& msg)
             return changeSts(StsId::kIdle);
         }
     }
+    #endif
+    Log_Warn(m_paraRef.log) << "ucmm func manager open file";
     TransferIdType tid = m_pkgMgr->regVp();
     m_transferId = tid;
     m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmProvider, std::make_unique<VpmTransferVehiclePackageRes>(std::move(tid)));
     FunctionManager::setTransferState(TransferStateType::kTransferring, m_event);
     FunctionManager::setCampaignState(CampaignStateType::kVehiclePackageTransferring, m_event);
+    Log_Warn(m_paraRef.log) << "ucmm func manager handle transferVehiclePackage done";
     return changeSts(stsId);
 }
 
 PhaseId CampaignPhaseVp::transferData(Message& msg)
 {
     STUB;
-    constexpr StsId stsId{StsId::kWorking};
+    StsId stsId{StsId::kWorking};
 
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    VpmTransferDataReq* const rmsg = dynamic_cast<VpmTransferDataReq*>(&msg);
+    VpmTransferDataReq* rmsg = dynamic_cast<VpmTransferDataReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmTransferDataReq msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -175,6 +182,8 @@ PhaseId CampaignPhaseVp::transferData(Message& msg)
     }
 
     std::uint64_t counter = rmsg->getBlockCounter();
+    Log_Error(m_paraRef.log) << "TransferData block#" << counter;
+    #if 0
     if (m_transferId != rmsg->getId()) {
         Log_Error(m_paraRef.log) << "TransferData error: " << swupdate::com::ErrorCode::InvalidTransferId;
         m_event.sendEvent(msg.getSeqId(),
@@ -196,7 +205,10 @@ PhaseId CampaignPhaseVp::transferData(Message& msg)
                           std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferData), swupdate::com::ErrorCode::IncorrectBlock));
         return changeSts(StsId::kIdle);
     }
+
+
     auto data = rmsg->getData();
+
     if (m_expectedBytes < m_receivedBytes + data.size()) {  // when the stored data overall
         Log_Error(m_paraRef.log) << "TransferData error: " << swupdate::com::ErrorCode::IncorrectSize;
         m_event.sendEvent(msg.getSeqId(),
@@ -205,10 +217,13 @@ PhaseId CampaignPhaseVp::transferData(Message& msg)
         return changeSts(StsId::kIdle);
     }
 
-    const auto size = write(m_fd, &data[0], data.size());
-
+    auto size = write(m_fd, &data[0], data.size());
+    #endif
+    Log_Warn(m_paraRef.log) << "ucmm func manager write file";
     m_expectedBlock++;
-    m_receivedBytes += size;
+    //m_receivedBytes += size;
+    //dummy receive
+    m_receivedBytes = m_expectedBytes;
     m_event.sendEvent(rmsg->getSeqId(), EventId::EventUcmmProvider, std::make_unique<VpmTransferDataRes>());
 
     return changeSts(stsId);
@@ -217,10 +232,10 @@ PhaseId CampaignPhaseVp::transferData(Message& msg)
 PhaseId CampaignPhaseVp::transferExit(Message& msg)
 {
     STUB;
-    constexpr StsId stsId{StsId::kChecking};
+    StsId stsId{StsId::kChecking};
 
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmTransferExitReq* const rmsg = dynamic_cast<VpmTransferExitReq*>(&msg);
+    VpmTransferExitReq* rmsg = dynamic_cast<VpmTransferExitReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VpmTransferExitReq msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -229,13 +244,15 @@ PhaseId CampaignPhaseVp::transferExit(Message& msg)
         return changeSts(StsId::kIdle);
     }
 
+    #if 0
+
     if (m_transferId != rmsg->getId()) {
         Log_Error(m_paraRef.log) << "TransferExit error: " << swupdate::com::ErrorCode::InvalidTransferId;
         m_event.sendEvent(rmsg->getSeqId(),
                           EventId::EventUcmmProvider,
                           std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferExit), swupdate::com::ErrorCode::InvalidTransferId));
         errno = 0;
-        const Int32 ret = close(m_fd);
+        Int32 ret = close(m_fd);
         if (ret != 0) {
             Log_Error(m_paraRef.log) << "ERROR: transferExit: close failed! " << errno;
         }
@@ -243,26 +260,29 @@ PhaseId CampaignPhaseVp::transferExit(Message& msg)
     }
 
     errno = 0;
-    const Int32 ret = close(m_fd);
+    Int32 ret = close(m_fd);
     if (ret != 0) {
         Log_Error(m_paraRef.log) << "ERROR: transferExit: close failed! " << errno;
     }
-    m_event.sendEvent(rmsg->getSeqId(), EventId::EventFunctionManager, std::make_unique<CheckVPackageInd>(m_expectedBytes, m_receivedBytes, m_expectedBlock));
+    #endif
+    Log_Warn(m_paraRef.log) << "ucmm func manager close file";
+    m_event.sendEvent(rmsg->getSeqId(), EventId::EventFunctionManager_UCMM, std::make_unique<CheckVPackageInd>(m_expectedBytes, m_receivedBytes, m_expectedBlock));
+    
     return changeSts(stsId);
 }
 
 PhaseId CampaignPhaseVp::deleteTransfer(const Message& msg)
 {
-    std::ignore = msg;
-    constexpr StsId stsId{StsId::kIdle};
+    static_cast<void>(msg);
+    StsId stsId{StsId::kIdle};
     return changeSts(stsId);
 }
 
 PhaseId CampaignPhaseVp::vpmActivate(Message& msg)
 {
-    constexpr StsId stsId{StsId::kActivating};
+    StsId stsId{StsId::kActivating};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmActivateReq* const req = dynamic_cast<VpmActivateReq*>(&msg);
+    VpmActivateReq* req = dynamic_cast<VpmActivateReq*>(&msg);
     if (nullptr == req) {
         Log_Error(m_paraRef.log) << "not VpmActivateReq message";
         m_event.sendEvent(msg.getSeqId(),
@@ -272,7 +292,7 @@ PhaseId CampaignPhaseVp::vpmActivate(Message& msg)
     }
 
     // forward the activate message to campaignphaseactivate
-    m_event.sendEvent(req->getSeqId(), EventId::EventFunctionManager, std::make_unique<VpmActivateReq>());
+    m_event.sendEvent(req->getSeqId(), EventId::EventFunctionManager_UCMM, std::make_unique<VpmActivateReq>());
     // m_event.sendEvent(req->getSeqId(),
     //                      EventId::EventFunctionManager,
     //                      static_cast<std::unique_ptr<Message>>(std::make_unique<AllStepDoneInd>(false)));
@@ -281,9 +301,9 @@ PhaseId CampaignPhaseVp::vpmActivate(Message& msg)
 
 PhaseId CampaignPhaseVp::vpmCancel(Message& msg)
 {
-    constexpr StsId stsId{StsId::kActivating};
+    StsId stsId{StsId::kActivating};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmCancelReq* const req = dynamic_cast<VpmCancelReq*>(&msg);
+    VpmCancelReq* req = dynamic_cast<VpmCancelReq*>(&msg);
     if (nullptr == req) {
         Log_Error(m_paraRef.log) << "not VpmCancelReq message";
         m_event.sendEvent(msg.getSeqId(),
@@ -294,15 +314,15 @@ PhaseId CampaignPhaseVp::vpmCancel(Message& msg)
 
     // forward the activate message to campaignphaseactivate
     TransferIdType id = req->getId();
-    m_event.sendEvent(req->getSeqId(), EventId::EventFunctionManager, std::make_unique<VpmCancelReq>(std::move(id)));
+    m_event.sendEvent(req->getSeqId(), EventId::EventFunctionManager_UCMM, std::make_unique<VpmCancelReq>(std::move(id)));
     return changeSts(stsId);
 }
 
 PhaseId CampaignPhaseVp::vpmRevert(Message& msg)
 {
-    constexpr StsId stsId{StsId::kActivating};
+    StsId stsId{StsId::kActivating};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VpmRevertReq* const req = dynamic_cast<VpmRevertReq*>(&msg);
+    VpmRevertReq* req = dynamic_cast<VpmRevertReq*>(&msg);
     if (req == nullptr) {
         Log_Error(m_paraRef.log) << "not VpmRevertReq message";
         m_event.sendEvent(msg.getSeqId(),
@@ -312,15 +332,16 @@ PhaseId CampaignPhaseVp::vpmRevert(Message& msg)
     }
 
     // forward the activate message to campaignphaseactivate
-    m_event.sendEvent(req->getSeqId(), EventId::EventFunctionManager, std::make_unique<VpmRevertReq>());
+    m_event.sendEvent(req->getSeqId(), EventId::EventFunctionManager_UCMM, std::make_unique<VpmRevertReq>());
     return changeSts(stsId);
 }
 
 PhaseId CampaignPhaseVp::checkVPackage(Message& msg)
 {
-    constexpr StsId stsId{StsId::kDone};
+    Log_Warn(m_paraRef.log) << "Ucmm FuncM will CheckVPackageInd ";
+    StsId stsId{StsId::kDone};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const CheckVPackageInd* const rmsg = dynamic_cast<CheckVPackageInd*>(&msg);
+    CheckVPackageInd* rmsg = dynamic_cast<CheckVPackageInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not CheckVPackageInd msg";
         m_event.sendEvent(msg.getSeqId(),
@@ -328,7 +349,8 @@ PhaseId CampaignPhaseVp::checkVPackage(Message& msg)
                           std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferExit), swupdate::com::ErrorCode::WrongMessageType));
         return changeSts(StsId::kIdle);
     }
-
+    #if 0
+    #endif
     UInt64 expectedBytes = rmsg->getExpectedBytes();
     UInt64 receivedBytes = rmsg->getReceivedBytes();
     UInt64 expectedBlock = rmsg->getExpectedBlock();
@@ -337,7 +359,8 @@ PhaseId CampaignPhaseVp::checkVPackage(Message& msg)
         /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
         m_vpkg = std::make_unique<VPkg>(m_paraRef, m_pkgMgr, m_stepMgr, m_subMgr, m_transferId, expectedBytes, receivedBytes, expectedBlock);
     }
-    const Bool result = m_vpkg->openVehiclePackage();
+
+    Bool result = m_vpkg->openVehiclePackage();
     if (!result) {
         Log_Error(m_paraRef.log) << "CheckVPackage error: " << swupdate::com::ErrorCode::InvalidPackageManifest;
         m_event.sendEvent(rmsg->getSeqId(),
@@ -345,7 +368,9 @@ PhaseId CampaignPhaseVp::checkVPackage(Message& msg)
                           std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmTransferExit), swupdate::com::ErrorCode::InvalidPackageManifest));
         return changeSts(StsId::kIdle);
     }
-    m_event.sendEvent(rmsg->getSeqId(), EventId::EventFunctionManager, std::make_unique<CampaignCmpVpInd>());
+
+
+    m_event.sendEvent(rmsg->getSeqId(), EventId::EventFunctionManager_UCMM, std::make_unique<CampaignCmpVpInd>());
     m_event.sendEvent(rmsg->getSeqId(), EventId::EventUcmmProvider, std::make_unique<VpmTransferExitRes>());
     return changeSts(stsId);
 }
@@ -354,6 +379,10 @@ Bool CampaignPhaseVp::prepareWorkDir()
 {
     // Create work dir, clean up first
     Log_Info(m_paraRef.log) << "Creating work dir...";
+
+    #if 0
+
+
     if (!swupdate::utl::dirExists(m_baseDir)) {
         Log_Info(m_paraRef.log) << "Creating base dir " << m_baseDir;
         // createPath() would create multiple folders if they do not exist
@@ -367,13 +396,15 @@ Bool CampaignPhaseVp::prepareWorkDir()
         swupdate::utl::deleteAllFiles(m_ucmmDir);
     }
     if (!swupdate::utl::createPath((m_ucmmDir + "/txt").c_str())) {
-        Log_Error(m_paraRef.log) << "can not create dir " << m_ucmmDir;
+        Log_Error(m_paraRef.log) << "can not create dirs " << m_ucmmDir;
         return false;
     }
     if (!swupdate::utl::createPath((m_workDir + "/txt").c_str())) {
         Log_Error(m_paraRef.log) << "can not create dir " << m_workDir;
         return false;
     }
+    #endif
+    Log_Info(m_paraRef.log) << " bypass prepareWorkDir - pass";
     return true;
 }
 

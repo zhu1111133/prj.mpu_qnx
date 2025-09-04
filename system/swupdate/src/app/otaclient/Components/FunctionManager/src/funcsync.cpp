@@ -23,7 +23,7 @@
 #include "event.hpp"
 #include "message_fun.hpp"
 #include "message_da.hpp"
-#include "otaclient_const.hpp"
+#include "message_stm.hpp"
 
 namespace bosch
 {
@@ -37,7 +37,7 @@ using bosch::bsw::swupdate::com::SeqId;
 
 FuncId otaclient::FuncSync::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     if (m_funcMap.count(msgId) != 0UL) {
         return m_funcMap[msgId](msg);
     }
@@ -46,23 +46,12 @@ FuncId otaclient::FuncSync::proc(Message& msg)
     }
 }
 
-void FuncSync::getActiveBootChain(swupdate::com::SeqId seqId) const
-{
-    m_event.sendEvent(seqId, EventId::EventBootChainProvider, std::make_unique<FuncGetActiveBootChainReq>());
-}
-
-void FuncSync::getVariantInfo(swupdate::com::SeqId seqId, UInt16 didKey) const
-{
-    m_event.sendEvent(seqId, EventId::EventVariantRequester, std::make_unique<FuncGetVariantInfoReq>(didKey));
-}
-
 FuncId FuncSync::daGetInfo(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DaGetInfoReq* const rmsg = dynamic_cast<DaGetInfoReq*>(&msg);
+    DaGetInfoReq* rmsg = dynamic_cast<DaGetInfoReq*>(&msg);
     if (rmsg != nullptr) {
-        setSeqIdDidKey(msg.getSeqId(), rmsg->getDidKey());
-        getActiveBootChain(msg.getSeqId());
+        m_event.sendEvent(msg.getSeqId(), EventId::EventVariantRequester, std::make_unique<FuncGetVariantInfoReq>(rmsg->getDidKey()));
         return getFuncId();
     }
     else {
@@ -71,43 +60,11 @@ FuncId FuncSync::daGetInfo(Message& msg)
     return FuncId::kIdle;
 }
 
-FuncId FuncSync::getActiveBootChainRes(Message& msg)
-{
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncGetActiveBootChainRes* const rmsg = dynamic_cast<FuncGetActiveBootChainRes*>(&msg);
-    if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "not FuncGetActiveBootChainRes message";
-    }
-    else {
-        if (rmsg->getActiveBootChain() == "A") {
-            m_hash = OtaPersistence::getPackageHashA(m_paraRef.persistence, "");
-        }
-        else {
-            m_hash = OtaPersistence::getPackageHashB(m_paraRef.persistence, "");
-        }
-
-        if (m_hash.empty()) {
-            m_hash = "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF";
-        }
-        // fetch other info, such software version etc
-        const UInt16 didKey = getSeqIdDidKey(msg.getSeqId());
-        if (didKey != DID_INVALID_DID) {
-            getVariantInfo(msg.getSeqId(), didKey);
-        }
-        else {
-            m_event.sendEvent(msg.getSeqId(), EventId::EventDaProvider, std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kDaGetInfo), ErrorCode::RequestToVariantFailed));
-            return FuncId::kIdle;
-        }
-    }
-    return getFuncId();
-}
-
 FuncId FuncSync::getVariantInfoRes(Message& msg)
 {
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const FuncGetVariantInfoRes* const rmsg = dynamic_cast<FuncGetVariantInfoRes*>(&msg);
+        FuncGetVariantInfoRes* rmsg = dynamic_cast<FuncGetVariantInfoRes*>(&msg);
         if (rmsg != nullptr) {
             m_softwareVersionNumber = rmsg->getSoftwareVersionNumber();
             m_hardwareNumber = rmsg->getHardwareNumber();
@@ -127,8 +84,7 @@ FuncId FuncSync::getVariantInfoRes(Message& msg)
                 m_sparePartNumber,
                 m_supplierIdentifier,
                 m_logisticSoftwarePartNumber,
-                m_vinDataIdentifier,
-                m_hash);
+                m_vinDataIdentifier);
             m_event.sendEvent(msg.getSeqId(), EventId::EventDaProvider, std::move(msgPtr));
         }
         else {
@@ -145,25 +101,8 @@ FuncId FuncSync::getVariantInfoRes(Message& msg)
 /* PRQA S 4212 EOF #RB_DEVIATION_PJ-W3_qacpp_4212 */
 FuncId FuncSync::ucmmReset(const Message& msg)
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
     return FuncId::kIdle;
-}
-
-void FuncSync::setSeqIdDidKey(swupdate::com::SeqId seqId, UInt16 didKey)
-{
-    /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
-    std::ignore = m_seqIdDidKeyMap.emplace(seqId, didKey);
-}
-
-UInt16 FuncSync::getSeqIdDidKey(swupdate::com::SeqId seqId)
-{
-    const auto it = m_seqIdDidKeyMap.find(seqId);
-    if (it != m_seqIdDidKeyMap.end()) {
-        const UInt16 didKey = it->second;
-        std::ignore = m_seqIdDidKeyMap.erase(seqId);
-        return didKey;
-    }
-    return DID_INVALID_DID;
 }
 
 }  // namespace otaclient

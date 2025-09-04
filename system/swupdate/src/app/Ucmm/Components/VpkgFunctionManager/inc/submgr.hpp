@@ -83,7 +83,7 @@ public:
     ///
     /// \return UcmSwpInfoList&
     ///
-    UcmSwpInfoList& getSwpsInfoList() &;
+    UcmSwpInfoList& getSwpsInfoList();
     ///
     /// \brief Clear the general list of packages
     ///
@@ -101,7 +101,7 @@ public:
     ///
     /// \return UcmSwClusterList&
     ///
-    UcmSwClusterList& getSwClusterInfoList() &;
+    UcmSwClusterList& getSwClusterInfoList();
     ///
     /// \brief Clear the general list of clusters
     ///
@@ -110,7 +110,7 @@ public:
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "SubMgr"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
+    inline const Char* logComponentName() const { return "UCMM SubMgr"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
 
 private:
     ComponentParameterRef& m_paraRef;

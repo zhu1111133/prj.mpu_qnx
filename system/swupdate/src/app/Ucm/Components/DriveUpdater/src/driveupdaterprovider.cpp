@@ -88,7 +88,7 @@ void DriveUpdaterProvider::stopUpgradeThread()
 
 void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
 {
-    const FuncStartUpdatingReq* const rmsg = dynamic_cast<FuncStartUpdatingReq*>(&msg);
+    FuncStartUpdatingReq* rmsg = dynamic_cast<FuncStartUpdatingReq*>(&msg);
 
     if (rmsg) {
         ArtifactType artifactType = rmsg->getArtifact().artifactType;
@@ -135,7 +135,7 @@ void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
                         resCode = swupdate::com::ErrorCode::SetNextBootChainFailed;
                     }
                     else {
-                        ret = m_driveUpdate.setNextBootChain(DriveUpdate::BootChainType::kSetInactive);
+                        ret = m_driveUpdate.setNextBootChain(DriveUpdate::BootChain::kSetInactive);
                         if (ret) {
                             Log_Info(m_paraRef.log) << "set next boot chain succeed";
                             m_driveUpdate.storeDeployChain();
@@ -196,7 +196,7 @@ void DriveUpdaterProvider::notifyProgress()
 void DriveUpdaterProvider::fmStartActivating(Message& msg)
 {
     STUB;
-    const FuncStartActivatingReq* const rmsg = dynamic_cast<FuncStartActivatingReq*>(&msg);
+    FuncStartActivatingReq* rmsg = dynamic_cast<FuncStartActivatingReq*>(&msg);
     if (!rmsg) {
         Log_Error(m_paraRef.log) << "FuncStartActivatingReq is null";
         return;
@@ -221,7 +221,7 @@ void DriveUpdaterProvider::fmStartActivating(Message& msg)
             }
             else {
                 // only set default boot chain in activating process
-                // ret = m_driveUpdate.setDefaultBootChain(DriveUpdate::BootChainType::kSetActive);
+                // ret = m_driveUpdate.setDefaultBootChain(DriveUpdate::BootChain::kSetActive);
                 // if (!ret) {
                 //     resCode = swupdate::com::ErrorCode::SetDefaultBootChainFailed;
                 // }
@@ -240,7 +240,7 @@ void DriveUpdaterProvider::fmStartActivating(Message& msg)
 void DriveUpdaterProvider::fmStartFinishing(Message& msg)
 {
     STUB;
-    const FuncStartFinishingReq* const rmsg = dynamic_cast<FuncStartFinishingReq*>(&msg);
+    FuncStartFinishingReq* rmsg = dynamic_cast<FuncStartFinishingReq*>(&msg);
     if (!rmsg) {
         Log_Error(m_paraRef.log) << "FuncStartFinishingReq is null";
         return;
@@ -290,14 +290,14 @@ void DriveUpdaterProvider::fmStartFinishing(Message& msg)
 void DriveUpdaterProvider::fmRevert(Message& msg)
 {
     STUB;
-    const FuncCancelAsRevertReq* const rmsg = dynamic_cast<FuncCancelAsRevertReq*>(&msg);
+    FuncCancelAsRevertReq* rmsg = dynamic_cast<FuncCancelAsRevertReq*>(&msg);
     if (!rmsg) {
         Log_Error(m_paraRef.log) << "FuncCancelAsRevertReq is null";
         return;
     }
 
     Log_Info(m_paraRef.log) << "revert next boot chain to current active bootchain";
-    bool ret = m_driveUpdate.setNextBootChain(DriveUpdate::BootChainType::kSetActive);
+    bool ret = m_driveUpdate.setNextBootChain(DriveUpdate::BootChain::kSetActive);
 
     // for test easily
     if (OtaPersistence::getRevertFailedForTestFlag(m_paraRef.persistence, 0)) {
@@ -340,7 +340,7 @@ void DriveUpdaterProvider::fmRevert(Message& msg)
 void DriveUpdaterProvider::fmRollback(Message& msg)
 {
     STUB;
-    const FuncCancelAsRollbackReq* const rmsg = dynamic_cast<FuncCancelAsRollbackReq*>(&msg);
+    FuncCancelAsRollbackReq* rmsg = dynamic_cast<FuncCancelAsRollbackReq*>(&msg);
     if (!rmsg) {
         Log_Error(m_paraRef.log) << "FuncCancelAsRollbackReq is null";
         return;
@@ -350,33 +350,27 @@ void DriveUpdaterProvider::fmRollback(Message& msg)
     // for test easily
     if (OtaPersistence::getRollbackFailedForTestFlag(m_paraRef.persistence, 0)) {
         Log_Warn(m_paraRef.log) << "return rollback false for rollback test ...";
-        rollbackRs = FuncCancelAsRollbackRes::RollbackResultType::kSetNextBootChainError;
+        rollbackRs = FuncCancelAsRollbackRes::RollbackResultType::kSetDefaultBootChainError;
         getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncCancelAsRollbackRes>(artifactType, rollbackRs));
         return;
     }
 
     if (isRollbackEnable()) {
-        // (1) set next boot chain to non installed chain
-        // (2) copy back to main for nor flash partitions
-        // though m_driveUpdate.revert() also copy back to main, that is OK for copying twice, for the case that we activate succeed, but Lion triggers Rollback, we need to copy back to main before we starts up from old chain.
-        OtaPersistence::UCM_State state = rmsg->getLastUcmState();
-        DriveUpdate::BootChainType bootChainType = (state == OtaPersistence::UCM_State::kActivateSucceed) ? DriveUpdate::BootChainType::kSetInactive : DriveUpdate::BootChainType::kSetActive;
-        Bool ret = m_driveUpdate.setNextBootChain(bootChainType);
-        if (ret) {
-            Log_Info(m_paraRef.log) << "rollback boot chain succeed";
-            ret = m_driveUpdate.updateNorFlashMain();
-            if (ret) {
-                Log_Info(m_paraRef.log) << "rollback nor flash main partitions succeed";
-            }
-            else {
-                Log_Info(m_paraRef.log) << "rollback nor flash main partitions failed";
-                rollbackRs = FuncCancelAsRollbackRes::RollbackResultType::kRollbackNorFlashError;
-            }
-        }
-        else {
-            Log_Warn(m_paraRef.log) << "rollback boot chain failed";
-            rollbackRs = FuncCancelAsRollbackRes::RollbackResultType::kSetNextBootChainError;
-        }
+        // rollback what we did in fmStartActivating() before
+        //OtaPersistence::UCM_State state = rmsg->getLastUcmState();
+        // if (state == OtaPersistence::UCM_State::kActivateSucceed) {
+        //     bool ret = m_driveUpdate.setDefaultBootChain(DriveUpdate::BootChain::kSetInactive);
+        //     if (ret) {
+        //         Log_Info(m_paraRef.log) << "rollback succeed";
+        //     }
+        //     else {
+        //         rollbackRs = FuncCancelAsRollbackRes::RollbackResultType::kSetDefaultBootChainError;
+        //         Log_Info(m_paraRef.log) << "rollback failed";
+        //     }
+        // }
+        // else {
+        //     Log_Info(m_paraRef.log) << "we activated failed before, do nothing";
+        // }
     }
     getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncCancelAsRollbackRes>(artifactType, rollbackRs));
 }
@@ -384,7 +378,7 @@ void DriveUpdaterProvider::fmRollback(Message& msg)
 // void DriveUpdaterProvider::vmStateInit(Message& msg)
 // {
 //     STUB;
-//     const VmStateInitReq* const rmsg = dynamic_cast<VmStateInitReq*>(&msg);
+//     VmStateInitReq* rmsg = dynamic_cast<VmStateInitReq*>(&msg);
 //     if (!rmsg) {
 //         Log_Error(m_paraRef.log) << "not VmStateInitReq message";
 //         return;
@@ -397,7 +391,7 @@ void DriveUpdaterProvider::fmRollback(Message& msg)
 // void DriveUpdaterProvider::vmStateDeinit(Message& msg)
 // {
 //     STUB;
-//     const VmStateDeinitReq* const rmsg = dynamic_cast<VmStateDeinitReq*>(&msg);
+//     VmStateDeinitReq* rmsg = dynamic_cast<VmStateDeinitReq*>(&msg);
 //     if (!rmsg) {
 //         Log_Error(m_paraRef.log) << "not VmStateDeinitReq message";
 //         return;

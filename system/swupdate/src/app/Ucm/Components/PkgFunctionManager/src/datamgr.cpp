@@ -31,8 +31,8 @@ namespace ucm
 {
 /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
 DataMgr::DataMgr(swupdate::log::Logger::Ptr logger, swupdate::per::Persistence::Ptr persist) noexcept
-    : m_logger{std::move(logger)}
-    , m_persist{std::move(persist)}
+    : m_logger(std::move(logger))
+    , m_persist(std::move(persist))
 {
 }
 
@@ -61,7 +61,7 @@ void DataMgr::setErrorCode(swupdate::com::ErrorCode errorCode)
 
 Percent DataMgr::getProgress()
 {
-    const Lock lock(m_gate);
+    Lock lock(m_gate);
     Double progress = 0;
     for (auto& it : m_progressMap) {
         /* PRQA S 3010 EOF #RB_DEVIATION_PJ-W3_qacpp_3010 */
@@ -83,7 +83,7 @@ UInt8 DataMgr::getStepWeight(Step id)
             {Step::kExtract, 10},
             {Step::kUcmInstall, 90},
         };
-    const auto it = stepWeightMap.find(id);
+    auto it = stepWeightMap.find(id);
     if (it == stepWeightMap.end()) {
         return 0;
     }
@@ -94,7 +94,7 @@ void DataMgr::setProgress(Step step, Percent percent)
 {
     {
         // release lock after this block
-        const Lock lock(m_gate);
+        Lock lock(m_gate);
         m_progressMap[step] = static_cast<Percent>(percent > 100 ? 100 : percent);
     }
     {
@@ -104,7 +104,7 @@ void DataMgr::setProgress(Step step, Percent percent)
 
 void DataMgr::reset()
 {
-    const Lock lock(m_gate);
+    Lock lock(m_gate);
     // reset progress
     for (auto& it : m_progressMap) {
         it.second = 0;

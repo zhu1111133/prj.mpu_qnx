@@ -1,0 +1,19 @@
+{
+    "update_manifest": {
+        "action": "install",
+        "artifact_number": 1,
+        "artifacts": [
+            {
+                "artifact_package_size": 585879426,
+                "artifact_security": {},
+                "artifact_address": "artefact_0",
+                "artifact_type": "MasterSoc",
+                "enableclone": 0,
+                "enablerollback": 1
+            }
+        ],
+        "totalsize": 585879426,
+        "enableclone": 0,
+        "enablerollback": 1
+    }
+}

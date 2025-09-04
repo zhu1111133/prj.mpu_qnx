@@ -48,11 +48,11 @@ public:
     /// Parameterized constructor
     /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
     ManifestParser(ComponentParameterRef& paraRef, PkgMgr::Ptr& pkgMgr, StepMgr& stepMgr, SubMgr& subMgr)
-        : m_paraRef{paraRef}
+        : m_paraRef(paraRef)
         , m_pkgMgr{pkgMgr}
         , m_stepMgr{stepMgr}
         , m_subMgr{subMgr}
-        , m_strm{}
+        , m_strm()
     {
     }
 
@@ -89,7 +89,7 @@ private:
     void saveConfig();
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    const Char* logComponentName() const { return "ManifestParser"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
+    const Char* logComponentName() const { return "UCMM ManifestParser"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
 
 private:
     ComponentParameterRef& m_paraRef;

@@ -1,0 +1,6 @@
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build//vdsp_fw out of source build
+start to compile vdsp source:
+vdsp build env XTENSA_ROOT:'/opt/xtensa/XtDevTools/install/tools/RI-2023.11-linux/XtensaTools' check failed will exit
+'samples/bsp-sample/vdsp0' -> '/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/test/qualitytest/source/S05_VDSP/intergrationtest/src/res/q8sample'
+'samples/bsp-sample/vdsp0' -> '/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/test/qualitytest/source/S05_VDSP/api_test/src/res/q8sample'
+'samples/libxi-sample/vdsp0_libxi' -> '/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/test/samples/platform_samples/source/S83_Sample/S83E04_Module/vdsp_sample/res//q8sample'

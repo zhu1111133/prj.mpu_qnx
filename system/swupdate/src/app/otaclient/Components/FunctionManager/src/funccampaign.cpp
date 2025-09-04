@@ -27,7 +27,6 @@
 #include "campaignphasecancel.hpp"
 #include "campaignphaseactivate.hpp"
 #include "campaignphaserevert.hpp"
-#include "campaignphasefinish.hpp"
 #include "message_da.hpp"
 #include "eventinfo.hpp"
 #include "typeconvert.hpp"
@@ -42,7 +41,7 @@ using bosch::bsw::swupdate::com::EventId;
 
 FuncId FuncCampaign::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     if (m_funcMap.count(msgId) != 0UL) {
         return m_funcMap[msgId](msg);
     }
@@ -58,7 +57,7 @@ void FuncCampaign::Init()
 
 FuncId FuncCampaign::changePhase(const PhaseId phaseId)
 {
-    const bool changed = (phaseId != PhaseId::kError && m_phaseId != phaseId);
+    bool changed = (phaseId != PhaseId::kError && m_phaseId != phaseId);
     if (changed) {
         Log_Info(m_paraRef.log) << "FuncCampaign::changePhase " << m_phaseId << "=>" << phaseId;
         m_phase.reset();
@@ -76,58 +75,47 @@ FuncId FuncCampaign::changePhase(const PhaseId phaseId)
 CampaignPhaseBase::Ptr FuncCampaign::buildPhase(const PhaseId phaseId)
 {
     switch (phaseId) {
-    case PhaseId::kCheck: {
+    case PhaseId::kCheck:
         return std::make_unique<CampaignPhaseCheck>(m_paraRef, m_event, m_pkgMgr);
-    }
-    case PhaseId::kVp: {
+    case PhaseId::kVp:
         return std::make_unique<CampaignPhaseVp>(m_paraRef, m_event, m_pkgMgr);
-    }
-    case PhaseId::kSwp: {
+    case PhaseId::kSwp:
         return std::make_unique<CampaignPhaseSwp>(m_paraRef, m_event, m_pkgMgr);
-    }
-    case PhaseId::kUpdating: {
+    case PhaseId::kUpdating:
         return std::make_unique<CampaignPhaseUpdating>(m_paraRef, m_event, m_pkgMgr);
-    }
-    case PhaseId::kCancelling: {
+    case PhaseId::kCancelling:
         return std::make_unique<CampaignPhaseCancel>(m_paraRef, m_event, m_pkgMgr);
-    }
-    case PhaseId::kActivating: {
+    case PhaseId::kActivating:
         return std::make_unique<CampaignPhaseActivate>(m_paraRef, m_event, m_pkgMgr);
-    }
-    case PhaseId::kReverting: {
+    case PhaseId::kReverting:
         return std::make_unique<CampaignPhaseRevert>(m_paraRef, m_event, m_pkgMgr);
-    }
-    case PhaseId::kFinishing: {
-        return std::make_unique<CampaignPhaseFinish>(m_paraRef, m_event, m_pkgMgr);
-    }
     case PhaseId::kIdle:
     case PhaseId::kError:
-    default: {
+    default:
         return nullptr;
-    }
     }
 }
 
 /* PRQA S 4212 EOF #RB_DEVIATION_PJ-W3_qacpp_4212 */
 FuncId FuncCampaign::ucmmReset(const Message& msg)
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
     return FuncId::kIdle;
 }
 
 FuncId FuncCampaign::daNotifyResult(Message& msg) const
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DaNotifyResultReq* const rmsg = dynamic_cast<DaNotifyResultReq*>(&msg);
+    DaNotifyResultReq* rmsg = dynamic_cast<DaNotifyResultReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Error(m_paraRef.log) << "not DaNotifyResultReq message";
     }
     else {
         /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
-        const UInt16 otaState = OtaPersistence::getOTAState(m_paraRef.persistence, 0);
-        const UInt16 otaErrorCode = OtaPersistence::getOTAErrorCode(m_paraRef.persistence, 0);
-        const DaGetResultInd::DaGetResultDef daResult = upgradeResultType2DaResult(static_cast<swupdate::com::UpgradeResultType>(otaState), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false));
-        const DaGetResultInd::DaInstallErrorCode daInstallErrorCode = daResult2InstallErrorCode(daResult, static_cast<swupdate::com::ErrorCode>(otaErrorCode));
+        UInt16 otaState = OtaPersistence::getOTAState(m_paraRef.persistence, 0);
+        UInt16 otaErrorCode = OtaPersistence::getOTAErrorCode(m_paraRef.persistence, 0);
+        DaGetResultInd::DaGetResultDef daResult = upgradeResultType2DaResult(static_cast<swupdate::com::UpgradeResultType>(otaState));
+        DaGetResultInd::DaInstallErrorCode daInstallErrorCode = daResult2InstallErrorCode(daResult, static_cast<swupdate::com::ErrorCode>(otaErrorCode));
         if (rmsg->getResult() == daInstallErrorCode) {
             // this result has been notified to lite-app, clean notify flag
             Log_Info(m_paraRef.log) << "result " << static_cast<Int16>(rmsg->getResult()) << "(" << DaGetResultInd::str(rmsg->getResult()) << ") has been notified, clean notifyresult flag";
@@ -135,7 +123,7 @@ FuncId FuncCampaign::daNotifyResult(Message& msg) const
             notifyProgress();
         }
         else {
-            Log_Info(m_paraRef.log) << "notify state " << static_cast<Int16>(rmsg->getResult()) << " (" << DaGetResultInd::str(rmsg->getResult()) << "), current state " << static_cast<Int16>(daInstallErrorCode) << " (" << DaGetResultInd::str(daInstallErrorCode) << ") not equal, still need to notify to lite-app";
+            Log_Info(m_paraRef.log) << "notify state " << static_cast<Int16>(rmsg->getResult())  << " (" << DaGetResultInd::str(rmsg->getResult()) << "), current state "<< static_cast<Int16>(daInstallErrorCode) << " (" << DaGetResultInd::str(daInstallErrorCode) << ") not equal, still need to notify to lite-app";
         }
     }
 

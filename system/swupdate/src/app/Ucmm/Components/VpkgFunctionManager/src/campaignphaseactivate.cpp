@@ -54,7 +54,7 @@ PhaseId CampaignPhaseActivate::changeSts(const StsId stsId)
 
 PhaseId CampaignPhaseActivate::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     Log_Debug(m_paraRef.log) << "CampaignPhaseActivate::proc : " << msgId << " " << m_stsId;
     auto& funcMap = m_stsMap[m_stsId];
     if (funcMap.count(msgId) != 0UL) {
@@ -139,7 +139,7 @@ bool CampaignPhaseActivate::approveProc()
 
 PhaseId CampaignPhaseActivate::allStepDone(const Message& msg)
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
     // XXX do noting now, waiting for OTAclient to Active or revert/rollback
     //return changeSts(activateProc(approveProc()));
 
@@ -155,7 +155,7 @@ PhaseId CampaignPhaseActivate::vpmActivate(const Message& msg)
         TransferIdType transferId{};
         m_vpkg = std::make_unique<VPkg>(m_paraRef, m_pkgMgr, m_stepMgr, m_subMgr, transferId, 0, 0, 0);
     }
-    const Bool result = m_vpkg->openVehiclePackage();
+    Bool result = m_vpkg->openVehiclePackage();
     if (!result) {
         Log_Error(m_paraRef.log) << "vpmActivate error, can not open vpkg: " << swupdate::com::ErrorCode::ActivationFailed;
         m_event.sendEvent(msg.getSeqId(),
@@ -172,7 +172,7 @@ PhaseId CampaignPhaseActivate::pmActivateRes(Message& msg)
     STUB;
     StsId stsId{StsId::kWorking};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmActivateRes* const rmsg = dynamic_cast<UcmActivateRes*>(&msg);
+    UcmActivateRes* rmsg = dynamic_cast<UcmActivateRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmActivateRes msg";
         return changeSts(stsId);
@@ -185,19 +185,18 @@ PhaseId CampaignPhaseActivate::pmActivateRes(Message& msg)
         //OtaPersistence::setCancelType(m_paraRef.persistence, OtaPersistence::CancelType::kCancelAsRollback);
     }
 
-    const UcmId ucmid = rmsg->getUcmId();
+    UcmId ucmid = rmsg->getUcmId();
     if (getInactive(ucmid) == 0) {
-        std::unique_ptr<VpmActivateRes> resmsg = std::make_unique<VpmActivateRes>();
         if (m_activateErrorCode == swupdate::com::ErrorCode::Ok) {
-            // now finish is triggered by OTAClient, do not send ActivateDoneInd here
-            //m_event.sendEvent(m_activateSeqId, EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::make_unique<ActivateDoneInd>()));
+            m_event.sendEvent(m_activateSeqId, EventId::EventFunctionManager_UCMM, static_cast<std::unique_ptr<Message>>(std::make_unique<ActivateDoneInd>()));
             stsId = StsId::kDone;
         }
         else {
             Log_Error(m_paraRef.log) << __func__ << " activate error: " << m_activateErrorCode;
+            std::unique_ptr<VpmActivateRes> resmsg = std::make_unique<VpmActivateRes>();
             resmsg->setErrCode(m_activateErrorCode);
+            m_event.sendEvent(m_activateSeqId, EventId::EventUcmmProvider, std::move(resmsg));
         }
-        m_event.sendEvent(m_activateSeqId, EventId::EventUcmmProvider, std::move(resmsg));
     }
 
     return changeSts(stsId);
@@ -211,7 +210,7 @@ PhaseId CampaignPhaseActivate::vpmRevert(const Message& msg)
             TransferIdType transferId{};
             m_vpkg = std::make_unique<VPkg>(m_paraRef, m_pkgMgr, m_stepMgr, m_subMgr, transferId, 0, 0, 0);
         }
-        const Bool result = m_vpkg->openVehiclePackage();
+        Bool result = m_vpkg->openVehiclePackage();
         if (!result) {
             Log_Error(m_paraRef.log) << "vpmRevert error: " << swupdate::com::ErrorCode::NotAbleToRevertPackages;
             m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmProvider, std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmRevert), swupdate::com::ErrorCode::NotAbleToRevertPackages));
@@ -219,7 +218,7 @@ PhaseId CampaignPhaseActivate::vpmRevert(const Message& msg)
         }
     }
 
-    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::make_unique<CancelAsRevertInd>()));
+    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager_UCMM, static_cast<std::unique_ptr<Message>>(std::make_unique<CancelAsRevertInd>()));
     return changeSts(StsId::kCancelling);
 }
 
@@ -231,7 +230,7 @@ PhaseId CampaignPhaseActivate::vpmRollback(const Message& msg)
             TransferIdType transferId{};
             m_vpkg = std::make_unique<VPkg>(m_paraRef, m_pkgMgr, m_stepMgr, m_subMgr, transferId, 0, 0, 0);
         }
-        const Bool result = m_vpkg->openVehiclePackage();
+        Bool result = m_vpkg->openVehiclePackage();
         if (!result) {
             Log_Error(m_paraRef.log) << __func__ << " error: " << swupdate::com::ErrorCode::NotAbleToRollback;
             m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmProvider, std::make_unique<Message>(MessageInfo(MsgType::kPrcRes, MsgId::kVpmRollback), swupdate::com::ErrorCode::NotAbleToRollback));
@@ -239,26 +238,26 @@ PhaseId CampaignPhaseActivate::vpmRollback(const Message& msg)
         }
     }
 
-    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::make_unique<CancelAsRollbackInd>(true)));
+    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager_UCMM, static_cast<std::unique_ptr<Message>>(std::make_unique<CancelAsRollbackInd>(true)));
     return changeSts(StsId::kCancelling);
 }
 
 PhaseId CampaignPhaseActivate::vpmCancelAp(const Message& msg)
 {
-    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::make_unique<CancelAsRevertInd>()));
+    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager_UCMM, static_cast<std::unique_ptr<Message>>(std::make_unique<CancelAsRevertInd>()));
     return changeSts(StsId::kIdle);
 }
 
 PhaseId CampaignPhaseActivate::vpmCancelWk(const Message& msg)
 {
-    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, static_cast<std::unique_ptr<Message>>(std::make_unique<CancelAsRollbackInd>(true)));
+    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager_UCMM, static_cast<std::unique_ptr<Message>>(std::make_unique<CancelAsRollbackInd>(true)));
     return changeSts(StsId::kIdle);
 }
 
 PhaseId CampaignPhaseActivate::pmCurrentStatusIdle(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
+    UcmCurrentStatusInd* rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
         return changeSts(m_stsId);
@@ -277,7 +276,7 @@ PhaseId CampaignPhaseActivate::pmCurrentStatus(Message& msg)
     // note that UCM actually set UpgradeResultType to CurrentStatus, we need to convert PackageManagerStatusType to UpgradeResultType
     StsId stsId{m_stsId};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-   const    UcmCurrentStatusInd*  const  rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
+    UcmCurrentStatusInd* rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
         return changeSts(stsId);
@@ -322,12 +321,12 @@ PhaseId CampaignPhaseActivate::vdaDriverApproval(Message& msg)
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VdaDriverApprovalReq* const rmsg = dynamic_cast<VdaDriverApprovalReq*>(&msg);
+    VdaDriverApprovalReq* rmsg = dynamic_cast<VdaDriverApprovalReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VdaDriverApprovalReq msg";
         return changeSts(m_stsId);
     }
-    const auto seqid = rmsg->getSeqId();
+    auto seqid = rmsg->getSeqId();
     if (rmsg->isError()) {
         m_event.sendEvent(seqid,
                           EventId::EventVdaProvider,
@@ -353,10 +352,10 @@ PhaseId CampaignPhaseActivate::vdaDriverApproval(Message& msg)
 PhaseId CampaignPhaseActivate::vdaGetSwProcessProgress(Message& msg)
 {
     STUB;
-    const auto seqid = msg.getSeqId();
+    auto seqid = msg.getSeqId();
     m_event.sendEvent(seqid,
                       EventId::EventVdaProvider,
-                      static_cast<std::unique_ptr<Message>>(std::make_unique<VdaGetSwProcessProgressRes>(0x64)));
+                      static_cast<std::unique_ptr<Message>>(std::make_unique<VdaGetSwProcessProgressRes>(std::move(0x64))));
     return changeSts(m_stsId);
 }
 
@@ -365,7 +364,7 @@ PhaseId CampaignPhaseActivate::vsmSafetyState(Message& msg)
     STUB;
     StsId stsId{m_stsId};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const VsmSafetyStateReq* const rmsg = dynamic_cast<VsmSafetyStateReq*>(&msg);
+    VsmSafetyStateReq* rmsg = dynamic_cast<VsmSafetyStateReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not VsmSafetyStateReq msg";
         return changeSts(stsId);
@@ -374,7 +373,7 @@ PhaseId CampaignPhaseActivate::vsmSafetyState(Message& msg)
     if (!rmsg->isError()) {
         Log_Debug(m_paraRef.log) << "[VsmProvider] Received SafetyState method with values: " << ToString(rmsg->getSafetyStates());
 
-        const auto wasSuspended = isSuspended();
+        auto wasSuspended = isSuspended();
 
         // if number of conditions and states does not match, it is unsafe to update
         m_safeToUpdate = rmsg->getSafetyStates().size() == m_stepMgr.getSafetyConditions().size();

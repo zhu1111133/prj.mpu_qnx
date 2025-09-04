@@ -27,7 +27,7 @@
 #include "statemachine.hpp"
 #include "stringhelper.hpp"
 #include <sstream>
-
+//#include "Ucmm/Components/VpkgFunctionManager/inc/functionmanager.hpp"
 namespace bosch
 {
 namespace bsw
@@ -35,6 +35,7 @@ namespace bsw
 namespace otaclient
 {
 using bosch::bsw::swupdate::per::Persistence;
+//using bosch::bsw::ucmm::ARATypes::TransferStateType;
 static const String TRANSFERID_DELIM = " ";
 
 class OtaPersistence
@@ -63,8 +64,61 @@ public:
     static Bool getStartUpdateFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"StartUpdateFlagField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
     }
+    //xbxb add for STM, simulate system mode
+    static void setSystemModeFlag(const Persistence::Ptr& per, Bool value)
+    {
+        const String FLAG{"SystemModeFlagField"};
+        std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(value));
+    }
+    static Bool getSystemModeFlag(const Persistence::Ptr& per, Bool defaultValue)
+    {
+        const String FLAG{"SystemModeFlagField"};
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
+    }
+
+    //xbxb add for transfer state
+    /*
+    /// UCM Master is ready to start a software update campaign.
+    kIdle = 0x00,
+    /// Syncing state.
+    kSyncing = 0x01,
+    /// Vehicle or Software Packages are being transferred.
+    kTransferring = 0x02,
+    /// Software Clusters are being updated in the vehicle.
+    kUpdating = 0x03,
+    /// An error occurred, campaign is being cancelled, reverting changes.
+    kCancelling = 0x04,
+    */ 
+   static UInt8 getTransStateFlag(const Persistence::Ptr& per, UInt8 defaultValue)
+   {
+       const String FLAG{"TransferStateFlagField"};
+       UInt8 uInt16DefaultValue = static_cast<UInt8>(defaultValue);
+       return static_cast<UInt8>(per->GetValue(FLAG, uInt16DefaultValue));
+   }
+   static void setTransStateFlag(const Persistence::Ptr& per, UInt8 defaultValue)
+   {
+       const String FLAG{"TransferStateFlagField"};
+       std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(defaultValue));
+   }
+    
+   //xbxb add for RequestedPackage name
+   static String getRequestedPackage(const Persistence::Ptr& per, const String& defaultValue)
+   {
+       const String PACKAGEPATH{"RequestedPackage"};
+       return per->GetValue(PACKAGEPATH, defaultValue);
+   }
+   static void setRequestedPackage(const Persistence::Ptr& per, const String& value)
+   {
+       const String PACKAGEPATH{"RequestedPackage"};
+       std::ignore = per->StoreValue(PACKAGEPATH, value);
+   }
+
+
+
     static void setStartRevertFlag(const Persistence::Ptr& per, Bool value)
     {
         const String FLAG{"StartRevertFlagField"};
@@ -73,9 +127,9 @@ public:
     static Bool getStartRevertFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"StartRevertFlagField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
     }
-    // J6E this is simillar to StartUpdateFlag and StartRevertFlag, to tell otaclient what to do: update/revert/activate
     static void setStartActivateFlag(const Persistence::Ptr& per, Bool value)
     {
         const String FLAG{"StartActivateFlagField"};
@@ -84,19 +138,7 @@ public:
     static Bool getStartActivateFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"StartActivateFlagField"};
-        const UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
-        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
-    }
-    // J6E this is simillar to Wave3's StartActivateFlag, for scenario: SOC was reset during activate
-    static void setActivatingFlag(const Persistence::Ptr& per, Bool value)
-    {
-        const String FLAG{"ActivatingFlagField"};
-        std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(value));
-    }
-    static Bool getActivatingFlag(const Persistence::Ptr& per, Bool defaultValue)
-    {
-        const String FLAG{"ActivatingFlagField"};
-        const UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
         return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
     }
 
@@ -132,7 +174,8 @@ public:
     static Bool getDoingCampaignFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String CAMPAIGN{"DoingCampaignFlagField"};
-        return static_cast<Bool>(per->GetValue(CAMPAIGN, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(CAMPAIGN, uInt16DefaultValue));
     }
     static String getPackagePath(const Persistence::Ptr& per, const String& defaultValue)
     {
@@ -148,7 +191,8 @@ public:
     static Bool getSecurityCheckSwitchFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"SecurityCheckSwitchFlagField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
     }
 
     static void setSecurityCheckSwitchFlag(const Persistence::Ptr& per, Bool value)
@@ -160,7 +204,8 @@ public:
     static Bool getVersionCheckSwitchFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"VersionCheckSwitchFlagField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
     }
 
     static void setVersionCheckSwitchFlag(const Persistence::Ptr& per, Bool value)
@@ -173,21 +218,23 @@ public:
     static Bool getSkipCheckVehicleConditionForTestFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"SkipCheckVehicleConditionForTestField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
     }
 
     // for test easily
     static Bool getSkipUpdateModeCheckForTestFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"SkipUpdateModeCheckForTestField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
     }
 
-    // 'independently' means the action would be done by diag or vflash, not OTAClient
     static Bool getCheckVehicleConditionIndependentlyFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"CheckVehicleConditionIndependentlyField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
     }
     static void setCheckVehicleConditionIndependentlyFlag(const Persistence::Ptr& per, Bool value)
     {
@@ -198,7 +245,8 @@ public:
     static Bool getVerifySignIndependentlyFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"VerifySignIndependentlyFlagField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
     }
     static void setVerifySignIndependentlyFlag(const Persistence::Ptr& per, Bool value)
     {
@@ -206,11 +254,11 @@ public:
         std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(value));
     }
 
-    // 'independently' means the action would be done by diag or vflash, not OTAClient
     static Bool getRebootIndependentlyAfterUpdateFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"RebootIndependentlyAfterUpdateFlagField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
     }
     static void setRebootIndependentlyAfterUpdateFlag(const Persistence::Ptr& per, Bool value)
     {
@@ -221,7 +269,8 @@ public:
     static Bool getRebootAfterActivateFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"RebootAfterActivateFlagField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
     }
     static void setRebootAfterActivateFlag(const Persistence::Ptr& per, Bool value)
     {
@@ -229,23 +278,11 @@ public:
         std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(value));
     }
 
-    // For OTA, finish is triggered by Lion
-    // For DoIP, finish is triggered automatically by OTAClient after activate
-    static Bool getAutoFinishFlag(const Persistence::Ptr& per, Bool defaultValue)
-    {
-        const String FLAG{"AutoFinishFlagField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
-    }
-    static void setAutoFinishFlag(const Persistence::Ptr& per, Bool value)
-    {
-        const String FLAG{"AutoFinishFlagField"};
-        std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(value));
-    }
-
     static Bool getReportFinalSucceedFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"ReportFinalSucceedFlagField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
     }
     static void setReportFinalSucceedFlag(const Persistence::Ptr& per, Bool value)
     {
@@ -256,7 +293,8 @@ public:
     static Bool getEnableRollbackFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"EnableRollbackFlagField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
     }
     static void setEnableRollbackFlag(const Persistence::Ptr& per, Bool value)
     {
@@ -333,42 +371,6 @@ public:
         std::ignore = per->StoreValue(FINGERPRINT, value);
     }
 
-    static String getPackageHashTemp(const Persistence::Ptr& per, const String& defaultValue)
-    {
-        const String FLAG{"PackageHashTempField"};
-        return per->GetValue(FLAG, defaultValue);
-    }
-
-    static void setPackageHashTemp(const Persistence::Ptr& per, const String& value)
-    {
-        const String FLAG{"PackageHashTempField"};
-        std::ignore = per->StoreValue(FLAG, value);
-    }
-
-    static String getPackageHashA(const Persistence::Ptr& per, const String& defaultValue)
-    {
-        const String FLAG{"PackageHashAField"};
-        return per->GetValue(FLAG, defaultValue);
-    }
-
-    static void setPackageHashA(const Persistence::Ptr& per, const String& value)
-    {
-        const String FLAG{"PackageHashAField"};
-        std::ignore = per->StoreValue(FLAG, value);
-    }
-
-    static String getPackageHashB(const Persistence::Ptr& per, const String& defaultValue)
-    {
-        const String FLAG{"PackageHashBField"};
-        return per->GetValue(FLAG, defaultValue);
-    }
-
-    static void setPackageHashB(const Persistence::Ptr& per, const String& value)
-    {
-        const String FLAG{"PackageHashBField"};
-        std::ignore = per->StoreValue(FLAG, value);
-    }
-
     static Bool getEnableOTAAutoReset(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"EnableOTAAutoReset"};
@@ -394,7 +396,8 @@ public:
     static Bool getNeedNotifyResultFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"NeedNotifyResult"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
     }
 };
 

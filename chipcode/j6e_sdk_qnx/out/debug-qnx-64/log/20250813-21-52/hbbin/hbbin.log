@@ -1,0 +1,19 @@
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build//hbbin out of source build
+start to make hbbin:
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build//hbbin out of source build
+start to make hbbin:
+cpfiles /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/hbbin/mcubin/mcu/ /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/
+cpfiles /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/hbbin/mcubin/mcu_cfg/PMCfg.bin /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/mcu_cfg/
+cpfiles /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/hbbin/boot/j6e/debug/bl31.bin /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/out/debug-qnx-64/target/deploy/bl31/
+/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build//hbbin/boot/j6e/bl31-dts out of source build
+start to compile acore cfg:
+DTS_CPP_FLAGS = -nostdinc -Iinclude -undef -D__DTS__ -x assembler-with-cpp -I/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/hbbin/boot/j6e/bl31-dts/include
+DTS_FILE= /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/hbbin/boot/j6e/bl31-dts/hobot-j6e-fpga-bl31.dts
+DTS_RAW_NAME = /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/hbbin/boot/j6e/bl31-dts/hobot-j6e-fpga-bl31
+DTS_CPP_FLAGS = -nostdinc -Iinclude -undef -D__DTS__ -x assembler-with-cpp -I/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/hbbin/boot/j6e/bl31-dts/include
+DTS_FILE= /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/hbbin/boot/j6e/bl31-dts/hobot-j6e-bl31.dts
+DTS_RAW_NAME = /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/hbbin/boot/j6e/bl31-dts/hobot-j6e-bl31
+make[1]: Entering directory '/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/hbbin/boot/j6e/bl31-dts/src'
+CC /home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/out/debug-qnx-64/build/hbbin/boot/j6e/bl31-dts/src/./hb_bl31_clock_config.o
+make[1]: Leaving directory '/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/chipcode/j6e_sdk_qnx/hbbin/boot/j6e/bl31-dts/src'
+make failed

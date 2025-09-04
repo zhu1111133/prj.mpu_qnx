@@ -19,8 +19,8 @@
 /// @version
 /// @remarks
 
-#ifndef PKGMGR_HPP
-#define PKGMGR_HPP
+#ifndef PKGMGR_HPP_UCM
+#define PKGMGR_HPP_UCM
 
 #include "componentParameterRef.hpp"
 #include "typesdefine.hpp"
@@ -142,7 +142,7 @@ private:
     Bool parseSocManifest();
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    const Char* logComponentName() const { return "PkgMgr"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
+    const Char* logComponentName() const { return "UCM PkgMgr"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
 
 private:
     ComponentParameterRef& m_paraRef;

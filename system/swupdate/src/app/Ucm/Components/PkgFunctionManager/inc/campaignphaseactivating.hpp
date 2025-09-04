@@ -67,7 +67,7 @@ private:
     PhaseId changeSts(const StsId stsId);
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "PhaseActivating"; }
+    inline const Char* logComponentName() const { return "UCM PhaseActivating"; }
 
     PhaseId ucmGetUpgradeResult(const Message& msg) const;
     PhaseId ucmActivate(const Message& msg);
@@ -78,20 +78,20 @@ private:
     PhaseId fmStartFinishingRes(Message& msg);
 
 private:
-    PhaseIdMap<StsId> m_phaseIdMap{
+    PhaseIdMap<StsId> m_phaseIdMap = {
         {StsId::kIdle, PhaseId::kIdle},
         {StsId::kDone, PhaseId::kIdle},
         {StsId::kCancelling, PhaseId::kCancelling},
         {StsId::kReverting, PhaseId::kReverting},
     };
 
-    PhaseMap m_idleMap{
+    PhaseMap m_idleMap = {
         {MsgId::kError, std::bind(&CampaignPhaseActivating::Error, this, std::placeholders::_1)},
         {MsgId::kPmGetUpgradeResult, std::bind(&CampaignPhaseActivating::ucmGetUpgradeResult, this, std::placeholders::_1)},
         {MsgId::kPmActivate, std::bind(&CampaignPhaseActivating::ucmActivate, this, std::placeholders::_1)},
     };
 
-    PhaseMap m_activatingMap{
+    PhaseMap m_activatingMap = {
         {MsgId::kError, std::bind(&CampaignPhaseActivating::Error, this, std::placeholders::_1)},
         {MsgId::kFuncStartActivating, std::bind(&CampaignPhaseActivating::fmStartActivatingRes, this, std::placeholders::_1)},
         {MsgId::kFuncStartFinishing, std::bind(&CampaignPhaseActivating::fmStartFinishingRes, this, std::placeholders::_1)},
@@ -99,7 +99,7 @@ private:
         {MsgId::kPmRollback, std::bind(&CampaignPhaseActivating::rollback, this, std::placeholders::_1)},  // scenario: UCM1 activates succeed, UCM2 activates failed, UCM1 stays in activate phase, otaclient triggers rollback, UCM1 also needs rollback.
     };
 
-    Map<StsId, PhaseMap> m_stsMap{
+    Map<StsId, PhaseMap> m_stsMap = {
         {StsId::kIdle, m_idleMap},
         {StsId::kActivating, m_activatingMap},
         {StsId::kFinishing, m_activatingMap},

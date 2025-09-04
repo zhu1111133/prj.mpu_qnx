@@ -69,7 +69,7 @@ private:
     PhaseId startUpdating(const Message& msg);
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "PhaseSwp"; } /* PRQA S 1724 EOF #RB_DEVIATION_PJ-W3_rcma_1724 */
+    inline const Char* logComponentName() const { return "OTA_C PhaseSwp"; } /* PRQA S 1724 EOF #RB_DEVIATION_PJ-W3_rcma_1724 */
 
 #if 0
     // currently, this function not used by any event, but future maybe.
@@ -77,22 +77,22 @@ private:
 #endif
 
 private:
-    PhaseIdMap<StsId> m_phaseIdMap{
+    PhaseIdMap<StsId> m_phaseIdMap = {
         {StsId::kIdle, PhaseId::kIdle},
         {StsId::kDone, PhaseId::kUpdating},
         {StsId::kCancelling, PhaseId::kCancelling},
     };
 
-    PhaseMap m_idleMap{
+    PhaseMap m_idleMap = {
         {MsgId::kError, std::bind(&CampaignPhaseSwp::Error, this, std::placeholders::_1)},
         {MsgId::kUcmmSoftwarePackageTransfer, std::bind(&CampaignPhaseSwp::transferSoftwarePackageDataReq, this, std::placeholders::_1)},
     };
 
-    PhaseMap m_checkingMap{
+    PhaseMap m_checkingMap = {
         {MsgId::kError, std::bind(&CampaignPhaseSwp::Error, this, std::placeholders::_1)},
     };
 
-    PhaseMap m_workingMap{
+    PhaseMap m_workingMap = {
         {MsgId::kError, std::bind(&CampaignPhaseSwp::Error, this, std::placeholders::_1)},
         {MsgId::kUcmmSoftwarePackageTransfer, std::bind(&CampaignPhaseSwp::transferSoftwarePackageDataReq, this, std::placeholders::_1)},
         {MsgId::kFuncTransferSoftwarePackageData, std::bind(&CampaignPhaseSwp::transferSoftwarePackageDataRes, this, std::placeholders::_1)},
@@ -100,7 +100,7 @@ private:
 
     };
 
-    Map<StsId, PhaseMap> m_stsMap{
+    Map<StsId, PhaseMap> m_stsMap = {
         {StsId::kIdle, m_idleMap},
         {StsId::kChecking, m_checkingMap},
         {StsId::kWorking, m_workingMap},

@@ -181,6 +181,16 @@ enum class MsgId : UInt16
     kPmGetUpgradeResult = 0x2014,
     /// Field                    0x21--
     kPmCurrentStatus = 0x2101,
+
+    //xbxb add for testing
+    kPmTransferStartProxy = 0x2200,
+    kFuncTransferSoftwarePackageDataProxy = 0x2201,
+    kFuncTransferSoftwarePackageExitProxy = 0x2202,
+    kPmTransferExitProxy = 0x2203,
+    kPmProcessSwPackageProxy = 0x2204,
+    kFuncActiveProxy = 0x2205,
+    kPmAcitveProxy = 0x2206,
+
     /// VehicleDriverApplication0x3---
     /// Method                   0x30--
     kVdaCancelCampaign = 0x3001,
@@ -431,6 +441,23 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const MsgId& msgI
             {MsgId::kParameterFuncRollback, "kParameterFuncRollback"},
             {MsgId::kParameterFuncFinish, "kParameterFuncFinish"},
 
+            /*
+                //xbxb add for testing
+    kPmTransferStartProxy = 0x2200,
+    kFuncTransferSoftwarePackageDataProxy = 0x2201,
+    kFuncTransferSoftwarePackageExitProxy = 0x2202,
+    kPmTransferExitProxy = 0x2203,
+    kPmProcessSwPackageProxy
+            */
+            {MsgId::kPmTransferStartProxy, "kPmTransferStartProxy"},
+            {MsgId::kFuncTransferSoftwarePackageDataProxy, "kFuncTransferSoftwarePackageDataProxy"},
+            {MsgId::kFuncTransferSoftwarePackageExitProxy, "kFuncTransferSoftwarePackageExitProxy"},
+            {MsgId::kPmTransferExitProxy, "kPmTransferExitProxy"},
+            {MsgId::kPmProcessSwPackageProxy, "kPmProcessSwPackageProxy"},
+            //kFuncActiveProxy
+            {MsgId::kFuncActiveProxy, "kFuncActiveProxy"},
+            //kPmAcitveProxy
+            {MsgId::kPmAcitveProxy, "kPmAcitveProxy"},
         };
 
     if (msgidStr.count(msgId) != 0) {

@@ -1,0 +1,22 @@
+{
+    "packages": [
+        {
+            "filename": "all_in_one_full_signed.signature",
+            "type": "signature",
+            "full": 1,
+            "signed": 1
+        },
+        {
+            "filename": "all_in_one_full_signed.zip",
+            "type": "package",
+            "full": 1,
+            "signed": 1
+        },
+        {
+            "filename": "j6e-gpt-midtrim.json",
+            "type": "manifest",
+            "full": 0,
+            "signed": 0
+        }
+    ]
+}

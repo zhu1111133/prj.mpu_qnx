@@ -44,17 +44,17 @@ using bosch::bsw::swupdate::com::EventId;
 /* PRQA S 4212 EOF #RB_DEVIATION_PJ-W3_qacpp_4212 */
 FuncId FuncIdle::diagVerifyCheck(const Message& msg)
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
     return FuncId::kCampaign;
 }
 FuncId FuncIdle::daGetInfo(const Message& msg)
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
     return FuncId::kSync;
 }
 FuncId FuncIdle::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     if (m_funcMap.count(msgId) != 0UL) {
         return m_funcMap[msgId](msg);
     }
@@ -66,7 +66,7 @@ FuncId FuncIdle::daUpgradeStart(Message& msg) const
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DaUpgradeStartReq* const reqMsg = dynamic_cast<DaUpgradeStartReq*>(&msg);
+    DaUpgradeStartReq* reqMsg = dynamic_cast<DaUpgradeStartReq*>(&msg);
     if (nullptr != reqMsg) {
         // response da provider first, do not block http request
         m_event.sendEvent(msg.getSeqId(), reqMsg->getSrcId() /*EventId::EventDaProvider*/, std::make_unique<DaUpgradeStartRes>());
@@ -79,17 +79,15 @@ FuncId FuncIdle::daUpgradeStart(Message& msg) const
         OtaPersistence::setVerifySignIndependentlyFlag(m_paraRef.persistence, reqMsg->getVerifySignIndependentlyFlag());
         OtaPersistence::setRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, reqMsg->getRebootIndependentlyAfterUpdateFlag());
         OtaPersistence::setRebootAfterActivateFlag(m_paraRef.persistence, reqMsg->getRebootAfterActivateFlag());
-        OtaPersistence::setAutoFinishFlag(m_paraRef.persistence, reqMsg->getAutoFinishFlag());
 
-        const String jsonStr = reqMsg->getJsonStr();
+        String jsonStr = reqMsg->getJsonStr();
         Object::Ptr objectPtr = swupdate::util::json::extract(swupdate::util::json::parse(jsonStr.c_str()));
-        const String packagePath = swupdate::util::json::get(objectPtr, "image_path");
-        const String targetPkgPath = ota_paths::SW_PACKAGE_PATH;
+        String packagePath = swupdate::util::json::get(objectPtr, "image_path");
+        String targetPkgPath = ota_paths::SW_PACKAGE_PATH;
         Log_Info(m_paraRef.log) << "image_path: " << packagePath;
         // check package exists
         if (!swupdate::utl::fileExists(packagePath)) {
             Log_Error(m_paraRef.log) << "image_path " << packagePath << " not exist!";
-            m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kOtherFailures);
             m_paraRef.dataMgr->setUpgradeErrorCode(swupdate::com::ErrorCode::PackageNotExist);
             notifyProgress();
             // next function is still idle
@@ -99,13 +97,13 @@ FuncId FuncIdle::daUpgradeStart(Message& msg) const
         Log_Info(m_paraRef.log) << "move " << packagePath << " to " << targetPkgPath;
         m_pkgMgr->setPackagePath(targetPkgPath);
 
-        const String rsaPath = swupdate::util::json::get(objectPtr, "rsa_path");
-        const String targetRsaPath = ota_paths::RSA_PATH;
+        String rsaPath = swupdate::util::json::get(objectPtr, "rsa_path");
+        String targetRsaPath = ota_paths::RSA_PATH;
         Log_Info(m_paraRef.log) << "rsa: " << rsaPath;
         // do not check rsa exists as we might skip check rsa for test
         swupdate::utl::renameFile(rsaPath, targetRsaPath);
         Log_Info(m_paraRef.log) << "move " << rsaPath << " to " << targetRsaPath;
-        const String sigPath = ota_paths::SIGNATURE_PATH;
+        String sigPath = ota_paths::SIGNATURE_PATH;
 
         if (m_pkgMgr->parseSigFile(targetRsaPath, sigPath)) {
             m_pkgMgr->setSigFilePath(sigPath);
@@ -121,7 +119,6 @@ FuncId FuncIdle::daUpgradeStart(Message& msg) const
     else {
         // error message
         Log_Error(m_paraRef.log) << "not DaUpgradeStartReq message";
-        m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kOtherFailures);
         m_paraRef.dataMgr->setUpgradeErrorCode(swupdate::com::ErrorCode::WrongMessageType);
         notifyProgress();
         m_event.sendEvent(msg.getSeqId(), msg.getSrcId() /*EventId::EventDaProvider*/, std::make_unique<DaUpgradeStartRes>());
@@ -136,7 +133,7 @@ FuncId FuncIdle::diagUpgradeStart(Message& msg) const
 {
     STUB;
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DiagUpgradeStartReq* const reqMsg = dynamic_cast<DiagUpgradeStartReq*>(&msg);
+    DiagUpgradeStartReq* reqMsg = dynamic_cast<DiagUpgradeStartReq*>(&msg);
     if (nullptr != reqMsg) {
         // response diag provider first, do not block
         m_event.sendEvent(msg.getSeqId(), reqMsg->getSrcId() /*EventId::EventDiagProvider*/, std::make_unique<DiagUpgradeStartRes>());
@@ -148,7 +145,6 @@ FuncId FuncIdle::diagUpgradeStart(Message& msg) const
         OtaPersistence::setVerifySignIndependentlyFlag(m_paraRef.persistence, reqMsg->getVerifySignIndependentlyFlag());
         OtaPersistence::setRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, reqMsg->getRebootIndependentlyAfterUpdateFlag());
         OtaPersistence::setRebootAfterActivateFlag(m_paraRef.persistence, reqMsg->getRebootAfterActivateFlag());
-        OtaPersistence::setAutoFinishFlag(m_paraRef.persistence, reqMsg->getAutoFinishFlag());
 
         String packagePath = reqMsg->getPackagePath();
         Log_Info(m_paraRef.log) << "packagePath: " << packagePath;
@@ -172,31 +168,14 @@ FuncId FuncIdle::stmEnterUpdateMode(Message& msg) const
     m_paraRef.dataMgr->setReady(true);
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const StmEnterUpdateModeReq* const rmsg = dynamic_cast<StmEnterUpdateModeReq*>(&msg);
+        StmEnterUpdateModeReq* rmsg = dynamic_cast<StmEnterUpdateModeReq*>(&msg);
         if (rmsg != nullptr) {
-            Bool campaign = OtaPersistence::getDoingCampaignFlag(m_paraRef.persistence, false);
             Bool updateFlag = OtaPersistence::getStartUpdateFlag(m_paraRef.persistence, false);
             Bool revertFlag = OtaPersistence::getStartRevertFlag(m_paraRef.persistence, false);
             Bool activateFlag = OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false);
-            Log_Info(m_paraRef.log) << "doing campaign: " << campaign;
             Log_Info(m_paraRef.log) << "startUpdateFlag: " << updateFlag;
             Log_Info(m_paraRef.log) << "startRevertFlag: " << revertFlag;
             Log_Info(m_paraRef.log) << "startActivateFlag: " << activateFlag;
-            if (!campaign) {
-                // if we are not in a campaign, but activating flag is true, that means soc was reset during activating last time, should return failure to user
-                const Bool activate = OtaPersistence::getActivatingFlag(m_paraRef.persistence, false);
-                if (activate) {
-                    m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(100));
-                    m_paraRef.dataMgr->setProgress(DataMgr::Step::kTransfer, static_cast<Percent>(100));
-                    m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(90));
-                    m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kOtherFailures);
-                    m_paraRef.dataMgr->setUpgradeErrorCode(swupdate::com::ErrorCode::ActivationFailed);
-                    m_paraRef.dataMgr->setUpgradeDetailInfo("soc was reset during activation");
-                    notifyProgress();
-                    updateFinish();
-                    return FuncId::kIdle;
-                }
-            }
 
             if (!updateFlag && !revertFlag && !activateFlag) {
                 Log_Error(m_paraRef.log) << "neither Update/Activate/Revert Flag is set in persistence, do nothing";
@@ -246,48 +225,87 @@ FuncId FuncIdle::stmEnterUpdateMode(Message& msg) const
 FuncId FuncIdle::stmExitUpdateMode(Message& msg) const
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const StmExitUpdateModeReq* const rmsg = dynamic_cast<StmExitUpdateModeReq*>(&msg);
+    StmExitUpdateModeReq* rmsg = dynamic_cast<StmExitUpdateModeReq*>(&msg);
     if (rmsg != nullptr) {
         m_paraRef.dataMgr->setReady(true);
         Bool campaign = OtaPersistence::getDoingCampaignFlag(m_paraRef.persistence, false);
         Log_Info(m_paraRef.log) << "doing campaign: " << campaign;
-        if (!campaign) {
-            // report the kFinalSucceed for DoIP
-            const Bool report = OtaPersistence::getReportFinalSucceedFlag(m_paraRef.persistence, false);
-            if (report) {
+        if (!campaign) 
+        {
+            // if we are not in a campaign, but activate flag is true, that means soc was reset during activating last time, should return failure to user
+            // XXX this would not happen for OTA since we do activate in Update mode
+            Bool activate = OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false);
+            if (activate) {
                 m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(100));
                 m_paraRef.dataMgr->setProgress(DataMgr::Step::kTransfer, static_cast<Percent>(100));
-                m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(100));
-                m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kFinalSucceed);
+                m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(90));
+                m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kOtherFailures);
+                m_paraRef.dataMgr->setUpgradeErrorCode(swupdate::com::ErrorCode::ActivationFailed);
+                m_paraRef.dataMgr->setUpgradeDetailInfo("soc was reset during activation");
                 notifyProgress();
-                // clear the flag
-                OtaPersistence::setReportFinalSucceedFlag(m_paraRef.persistence, false);
+                updateFinish();
             }
             else {
-                // OTA normal case, report kFinalSucceed after customer requests reboot and exit update mode
-                const UInt16 otaState = OtaPersistence::getOTAState(m_paraRef.persistence, 0);
-                /* PRQA S 4899 EOF # RB_DEVIATION_PJ-W3_dataflow_4899 */
-                const DaGetResultInd::DaGetResultDef otaResult = upgradeResultType2DaResult(static_cast<swupdate::com::UpgradeResultType>(otaState), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false));
-                if (otaResult == DaGetResultInd::DaGetResultDef::kWriteDone) {
+                // report the kFinalSucceed for DoIP
+                Bool report = OtaPersistence::getReportFinalSucceedFlag(m_paraRef.persistence, false);
+                if (report) {
                     m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(100));
                     m_paraRef.dataMgr->setProgress(DataMgr::Step::kTransfer, static_cast<Percent>(100));
                     m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(100));
                     m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kFinalSucceed);
                     notifyProgress();
+                    // clear the flag
+                    OtaPersistence::setReportFinalSucceedFlag(m_paraRef.persistence, false);
                 }
+                else {
+                    // OTA normal case, report kFinalSucceed after customer requests reboot and exit update mode
+                    UInt16 otaState = OtaPersistence::getOTAState(m_paraRef.persistence, 0);
+                    DaGetResultInd::DaGetResultDef otaResult = upgradeResultType2DaResult(static_cast<swupdate::com::UpgradeResultType>(otaState));
+                    if (otaResult == DaGetResultInd::DaGetResultDef::kWriteDone) {
+                        m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(100));
+                        m_paraRef.dataMgr->setProgress(DataMgr::Step::kTransfer, static_cast<Percent>(100));
+                        m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(100));
+                        m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kFinalSucceed);
+                        notifyProgress();
+                    }
+                }
+            }
+            return FuncId::kIdle;
+        }
+        else 
+        {
+            // looks like should never come to here as we do activation in UPDATE mode now
+            if (rmsg->getSystemMode() == StmSystemMode::kNormal) {
+                return FuncId::kCampaign;
+            }
+            else {
+                Log_Error(m_paraRef.log) << "Exit Update Mode Failed";
+                if (OtaPersistence::getSkipUpdateModeCheckForTestFlag(m_paraRef.persistence, false)) {
+                    // FIXME it should go into error state when stm status error, currently only for debug, so return kCampaign
+                    Log_Warn(m_paraRef.log)
+                        << "still going to campaign for test...";
+                    return FuncId::kCampaign;
+                }
+                m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kOtherFailures);
+                m_paraRef.dataMgr->setUpgradeErrorCode(swupdate::com::ErrorCode::RequestToStmExitFailed);
+                m_paraRef.dataMgr->setUpgradeDetailInfo("exit update mode failed");
+                notifyProgress();
+                updateFinish();
+                resetResource();
+                return FuncId::kIdle;
             }
         }
     }
     else {
         Log_Warn(m_paraRef.log) << "not StmExitUpdateModeReq msg";
+        return FuncId::kIdle;
     }
-    return FuncId::kIdle;
 }
 
 FuncId FuncIdle::daNotifyFinish(Message& msg) const
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DaNotifyFinishReq* const daNotifyFinishReq = dynamic_cast<DaNotifyFinishReq*>(&msg);
+    DaNotifyFinishReq* daNotifyFinishReq = dynamic_cast<DaNotifyFinishReq*>(&msg);
     if (daNotifyFinishReq != nullptr) {
         for (auto const& action : daNotifyFinishReq->getActionList()) {
             if (action == FinishAction::kCleanDTC) {
@@ -304,9 +322,8 @@ FuncId FuncIdle::daNotifyFinish(Message& msg) const
 
 FuncId FuncIdle::clearDtcRes(const Message& msg) const
 {
-    // FixME workaround for ota reboot, only ota has clear Dtc
+    // FixME workaround for ota reboot ,only ota there is clear Dtc
     if (m_pkgMgr->getEnableOTAAutoReset()) {
-        Log_Info(m_paraRef.log) << "clear dtc and reboot system for OTA";
         m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
     }
     return FuncId::kIdle;
@@ -314,7 +331,7 @@ FuncId FuncIdle::clearDtcRes(const Message& msg) const
 
 FuncId FuncIdle::ucmmReset(const Message& msg) const
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
     resetResource();
     m_pkgMgr->cleanup();
     return FuncId::kIdle;
@@ -333,39 +350,93 @@ void FuncIdle::updateFinish() const
     OtaPersistence::setDoingCampaignFlag(m_paraRef.persistence, false);
     OtaPersistence::setStartRevertFlag(m_paraRef.persistence, false);
     OtaPersistence::setStartActivateFlag(m_paraRef.persistence, false);
-    OtaPersistence::setActivatingFlag(m_paraRef.persistence, false);
 }
 
 FuncId FuncIdle::diagRequestFile(const Message& msg) const
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
     return FuncId::kDownload;
+}
+
+FuncId FuncIdle::diagGetActiveBootChain(Message& msg) const
+{
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    DiagGetActiveBootChainReq* msgReq = dynamic_cast<DiagGetActiveBootChainReq*>(&msg);
+    if (nullptr == msgReq) {
+        Log_Error(m_paraRef.log) << "not DiagGetActiveBootChainReq message";
+    }
+    else {
+        m_event.sendEvent(msg.getSeqId(), EventId::EventBootChainProvider,
+                          std::make_unique<FuncGetActiveBootChainReq>(ModuleGetActiveBootChainType::kDiagProvider));
+    }
+    return FuncId::kIdle;
+}
+
+FuncId FuncIdle::daGetActiveBootChain(Message& msg) const
+{
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    DaGetActiveBootChainReq* msgReq = dynamic_cast<DaGetActiveBootChainReq*>(&msg);
+    if (nullptr == msgReq) {
+        Log_Error(m_paraRef.log) << "not DaGetActiveBootChainReq message";
+    }
+    else {
+        m_event.sendEvent(msg.getSeqId(), EventId::EventBootChainProvider,
+                          std::make_unique<FuncGetActiveBootChainReq>(ModuleGetActiveBootChainType::kDaProvider));
+    }
+    return FuncId::kIdle;
+}
+
+FuncId FuncIdle::daChangeBootChain(Message& msg) const
+{
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    DaChangeBootChainReq* msgReq = dynamic_cast<DaChangeBootChainReq*>(&msg);
+    if (nullptr == msgReq) {
+        Log_Error(m_paraRef.log) << "not DaChangeBootChainReq message";
+    }
+    else {
+        m_event.sendEvent(msg.getSeqId(), EventId::EventBootChainProvider, std::make_unique<FuncChangeBootChainReq>());
+    }
+    return FuncId::kIdle;
+}
+
+FuncId FuncIdle::daRebootSystem(Message& msg) const
+{
+    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    DaRebootReq* msgReq = dynamic_cast<DaRebootReq*>(&msg);
+    if (nullptr == msgReq) {
+        Log_Error(m_paraRef.log) << "not DaRebootReq message";
+    }
+    else {
+        Log_Info(m_paraRef.log) << "Da request reboot";
+        m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
+        m_event.sendEvent(msg.getSeqId(), EventId::EventDaProvider, std::make_unique<DaRebootRes>());
+    }
+    return FuncId::kIdle;
 }
 
 FuncId FuncIdle::daNotifyResult(Message& msg) const
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const DaNotifyResultReq* const rmsg = dynamic_cast<DaNotifyResultReq*>(&msg);
+    DaNotifyResultReq* rmsg = dynamic_cast<DaNotifyResultReq*>(&msg);
     if (rmsg == nullptr) {
         Log_Error(m_paraRef.log) << "not DaNotifyResultReq message";
     }
     else {
         /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
-        const UInt16 otaState = OtaPersistence::getOTAState(m_paraRef.persistence, 0);
-        const UInt16 otaErrorCode = OtaPersistence::getOTAErrorCode(m_paraRef.persistence, 0);
-        const DaGetResultInd::DaGetResultDef daResult = upgradeResultType2DaResult(static_cast<swupdate::com::UpgradeResultType>(otaState), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false));
-        const DaGetResultInd::DaInstallErrorCode daInstallErrorCode = daResult2InstallErrorCode(daResult, static_cast<swupdate::com::ErrorCode>(otaErrorCode));
+        UInt16 otaState = OtaPersistence::getOTAState(m_paraRef.persistence, 0);
+        UInt16 otaErrorCode = OtaPersistence::getOTAErrorCode(m_paraRef.persistence, 0);
+        DaGetResultInd::DaGetResultDef daResult = upgradeResultType2DaResult(static_cast<swupdate::com::UpgradeResultType>(otaState));
+        DaGetResultInd::DaInstallErrorCode daInstallErrorCode = daResult2InstallErrorCode(daResult, static_cast<swupdate::com::ErrorCode>(otaErrorCode));
         if (rmsg->getResult() == daInstallErrorCode) {
             // this result has been notified to lite-app, clean notify flag
             Log_Info(m_paraRef.log) << "result " << static_cast<Int16>(rmsg->getResult()) << "(" << DaGetResultInd::str(rmsg->getResult()) << ") has been notified, clean notifyresult flag";
             OtaPersistence::setNeedNotifyResultFlag(m_paraRef.persistence, false);
-            if (daResult == DaGetResultInd::DaGetResultDef::kSucceed || daResult == DaGetResultInd::DaGetResultDef::kFailed) {
+            if (daResult == DaGetResultInd::DaGetResultDef::kSucceed) {
                 // One round update end, reset the state to idle
                 m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(0));
                 m_paraRef.dataMgr->setProgress(DataMgr::Step::kTransfer, static_cast<Percent>(0));
                 m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(0));
                 m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kIdle);
-                m_paraRef.dataMgr->setUpgradeErrorCode(swupdate::com::ErrorCode::Ok);
             }
             notifyProgress();
         }

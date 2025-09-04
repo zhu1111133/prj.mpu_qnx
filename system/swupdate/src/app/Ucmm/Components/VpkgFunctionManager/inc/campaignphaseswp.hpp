@@ -135,16 +135,16 @@ private:
     PhaseId changeSts(const StsId stsId);
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "PhaseSwp"; }
+    inline const Char* logComponentName() const { return "UCMM PhaseSwp"; }
 
 private:
-    PhaseIdMap<StsId> m_phaseIdMap{
+    PhaseIdMap<StsId> m_phaseIdMap = {
         {StsId::kIdle, PhaseId::kCancelling},
         {StsId::kDone, PhaseId::kActivating},
     };
 
     // register the functions which handle corresponding messages no matter in which StsId
-    PhaseMap m_commonMap{
+    PhaseMap m_commonMap = {
         {MsgId::kError, std::bind(&CampaignPhaseSwp::Error, this, std::placeholders::_1)},
         {MsgId::kVpmCancel, std::bind(&CampaignPhaseSwp::vpmCancel, this, std::placeholders::_1)},
         {MsgId::kVpmRevert, std::bind(&CampaignPhaseSwp::vpmRevert, this, std::placeholders::_1)},
@@ -157,11 +157,11 @@ private:
         {MsgId::kPmGetHistory, std::bind(&CampaignPhaseSwp::pmGetCampaignHistory, this, std::placeholders::_1)},
     };
 
-    PhaseMap m_idleMap{
+    PhaseMap m_idleMap = {
         {MsgId::kCampaignCmpVp, std::bind(&CampaignPhaseSwp::campaignCmpVp, this, std::placeholders::_1)},
     };
 
-    PhaseMap m_approvingMap{
+    PhaseMap m_approvingMap = {
         {MsgId::kVpmDeleteTransfer, std::bind(&CampaignPhaseSwp::vpmDeleteTransfer, this, std::placeholders::_1)},
         {MsgId::kPmTransferStart, std::bind(&CampaignPhaseSwp::pmTransferStart, this, std::placeholders::_1)},
         {MsgId::kPmTransferData, std::bind(&CampaignPhaseSwp::pmTransferData, this, std::placeholders::_1)},
@@ -172,7 +172,7 @@ private:
         {MsgId::kVdaDriverApproval, std::bind(&CampaignPhaseSwp::vdaDriverApproval, this, std::placeholders::_1)},
     };
 
-    PhaseMap m_workingMap{
+    PhaseMap m_workingMap = {
         {MsgId::kVpmTransferStart, std::bind(&CampaignPhaseSwp::vpmTransferStart, this, std::placeholders::_1)},
         {MsgId::kVpmTransferData, std::bind(&CampaignPhaseSwp::vpmTransferData, this, std::placeholders::_1)},
         {MsgId::kVpmTransferExit, std::bind(&CampaignPhaseSwp::vpmTransferExit, this, std::placeholders::_1)},
@@ -185,9 +185,9 @@ private:
         {MsgId::kVsmSafetyState, std::bind(&CampaignPhaseSwp::vsmSafetyState, this, std::placeholders::_1)},
     };
 
-    PhaseMap m_waitreadyMap{};
+    PhaseMap m_waitreadyMap = {};
 
-    Map<StsId, PhaseMap> m_stsMap{
+    Map<StsId, PhaseMap> m_stsMap = {
         {StsId::kIdle, m_idleMap},
         {StsId::kApproving, m_approvingMap},
         {StsId::kWorking, m_workingMap},

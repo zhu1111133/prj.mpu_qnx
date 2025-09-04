@@ -1,0 +1,6 @@
+menu "j6"
+
+source "out/generated_kconfigs/j6_Kconfig"
+
+endmenu
+

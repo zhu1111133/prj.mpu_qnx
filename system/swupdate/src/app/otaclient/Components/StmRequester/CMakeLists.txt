@@ -25,6 +25,11 @@ target_sources(${SOFTWARE_COMPONENT_NAME}
 
 ########   FINDING NEEDED PACKAGES BELOW  #######
 
+if (ENABLE_NO_UPDATE_MODE)
+    target_compile_definitions(${SOFTWARE_COMPONENT_NAME}  PRIVATE ENABLE_NO_UPDATE_MODE)
+    #message(STATUS "Start Target compile definition link")
+endif()
+
 link_and_include_autosar(${SOFTWARE_COMPONENT_NAME})
 link_and_include_poco(${SOFTWARE_COMPONENT_NAME})
 link_and_include_utility(${SOFTWARE_COMPONENT_NAME})
@@ -44,15 +49,5 @@ list(APPEND ARXML_FILES ${ARXML_INTERFACE_ROOT_PATH}/stm-aap-state-manager-trigg
 
 ### generate C++ src files from ARXML files
 
-generate_cpp_from_arxml_proxy(
-        VERBOSE
-        SOFTWARE_COMPONENT_NAME ${SOFTWARE_COMPONENT_NAME}
-        SERVICE
-        ara.sm.sysmode_request.triggerinout_sysmoderequest
-        ara.sm.triggerin_custom_reset_request
-        ara.sm.triggerout_ecustatenotifier
-
-        ARXML ${ARXML_FILES}
-)
 
 message(STATUS ">>>>>>>>>>>>>>>>>>>>>>> Component End ${SOFTWARE_COMPONENT_NAME} <<<<<<<<<<<<<<<<<<<<<<<<<<")

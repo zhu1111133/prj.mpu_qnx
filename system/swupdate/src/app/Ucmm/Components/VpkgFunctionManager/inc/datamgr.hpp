@@ -18,8 +18,8 @@
 /// @version
 /// @remarks
 
-#ifndef DATAMGR_HPP
-#define DATAMGR_HPP
+#ifndef DATAMGR_HPP_UCMM
+#define DATAMGR_HPP_UCMM
 
 #include "typesdefine.hpp"
 #include "logcontextcapturer.hpp"
@@ -61,10 +61,10 @@ public:
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "DataMgr"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
+    inline const Char* logComponentName() const { return "UCMM DataMgr"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
 
 private:
-    Mutex m_gate{};
+    Mutex m_gate;
     Logger::Ptr m_logger;
 
     Map<String, String> m_vehicleStatusMap{};  // a map stores all current vehicle status data, all values are string, convert them if you need

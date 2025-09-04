@@ -49,7 +49,7 @@ public:
     /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
     /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
     FuncIdle(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-        : FunctionBase{paraRef, FuncId::kIdle, event}
+        : FunctionBase(paraRef, FuncId::kIdle, event)
         , m_pkgMgr{pkgMgr}
     {
         Log_Debug(m_paraRef.log) << "create FuncIdle";
@@ -75,6 +75,10 @@ private:
     FuncId daUpgradeStart(Message& msg) const;
     FuncId diagUpgradeStart(Message& msg) const;
     FuncId daNotifyFinish(Message& msg) const;
+    FuncId daGetActiveBootChain(Message& msg) const;
+    FuncId diagGetActiveBootChain(Message& msg) const;
+    FuncId daChangeBootChain(Message& msg) const;
+    FuncId daRebootSystem(Message& msg) const;
     FuncId stmEnterUpdateMode(Message& msg) const;
     FuncId stmExitUpdateMode(Message& msg) const;
     FuncId ucmmReset(const Message& msg) const;
@@ -86,10 +90,10 @@ private:
     void updateFinish() const;
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "FuncIdle"; }
+    inline const Char* logComponentName() const { return "OTA_C FuncIdle"; }
 
 private:
-    Map<MsgId, std::function<FuncId(Message&)>> m_funcMap{
+    Map<MsgId, std::function<FuncId(Message&)>> m_funcMap = {
         {MsgId::kError, std::bind(&FuncIdle::Error, this, std::placeholders::_1)},  /// function map kError: FuncIdle::Error
         {MsgId::kDiagVerifyCheck, std::bind(&FuncIdle::diagVerifyCheck, this, std::placeholders::_1)},
         {MsgId::kDaUpgradeStart, std::bind(&FuncIdle::daUpgradeStart, this, std::placeholders::_1)},
@@ -101,7 +105,11 @@ private:
         {MsgId::kDaGetInfo, std::bind(&FuncIdle::daGetInfo, this, std::placeholders::_1)},
         {MsgId::kUcmmReset, std::bind(&FuncIdle::ucmmReset, this, std::placeholders::_1)},
         {MsgId::kDiagRequestFile, std::bind(&FuncIdle::diagRequestFile, this, std::placeholders::_1)},
+        {MsgId::kDaGetActiveBootChain, std::bind(&FuncIdle::daGetActiveBootChain, this, std::placeholders::_1)},
+        {MsgId::kDiagGetActiveBootChain, std::bind(&FuncIdle::diagGetActiveBootChain, this, std::placeholders::_1)},
         {MsgId::kDaNotifyResult, std::bind(&FuncIdle::daNotifyResult, this, std::placeholders::_1)},
+        {MsgId::kDaChangeBootChain, std::bind(&FuncIdle::daChangeBootChain, this, std::placeholders::_1)},
+        {MsgId::kDaFinishAndReboot, std::bind(&FuncIdle::daRebootSystem, this, std::placeholders::_1)},
     };
 
     PkgMgr::Ptr m_pkgMgr;  /// package manager object

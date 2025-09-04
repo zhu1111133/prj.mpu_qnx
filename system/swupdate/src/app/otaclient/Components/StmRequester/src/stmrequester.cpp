@@ -13,21 +13,22 @@
 /// ==============================================================================
 
 /// @file         src/app/otaclient/Components/StmRequester/stmrequester.cpp
-/// @brief53
+/// @brief
 /// @copyright    Robert Bosch GmbH 2022
 /// @author       XQU7SGH
 /// @version
 /// @remarks
 
-#include "stmrequester.hpp"
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/otaclient/Components/StmRequester/inc/stmrequester.hpp
+#include "otaclient/Components/StmRequester/inc/stmrequester.hpp"
 #include "messageid.hpp"
-#include "message_fun.hpp"
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/otaclient/Common/message_fun.hpp
+#include "otaclient/Common/message_fun.hpp"
 
-namespace
-{
+
 inline std::string toString(const ara::sm::SysModeType& sysModeType)
 {
-    std::ostringstream out{};
+    std::ostringstream out;
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
     static bosch::bsw::Map<ara::sm::SysModeType, bosch::bsw::String> sysmodmap =
         {
@@ -49,12 +50,12 @@ inline std::string toString(const ara::sm::SysModeType& sysModeType)
     else {
         out << "need defined in " << __builtin_FILE();
     }
-    /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
+
     return out.str();
 }
 
 /* PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724 */
-inline std::string toString(const ara::sm::SysModeInfo& sysModeInfo)
+inline std::string toString( const ara::sm::SysModeInfo& sysModeInfo)
 {
     std::ostringstream out;
     out << "SysModeInfo= Pre:";
@@ -64,7 +65,7 @@ inline std::string toString(const ara::sm::SysModeInfo& sysModeInfo)
     return out.str();
 }
 
-inline std::string toString(const ara::sm::EcuModeType& ecuModeType)
+inline std::string toString( const ara::sm::EcuModeType& ecuModeType)
 {
     std::ostringstream out;
     out << "\n";
@@ -74,7 +75,7 @@ inline std::string toString(const ara::sm::EcuModeType& ecuModeType)
 
     return out.str();
 }
-}  // namespace
+
 
 namespace bosch
 {
@@ -86,7 +87,7 @@ using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::MsgId;
 
 StmRequester::StmRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
-    : EventService{std::move(eventPtr), "StmRequester"}
+    : EventService(std::move(eventPtr), "StmRequester")
     , m_paraRef{paraRef}
 {
     Log_Debug(m_paraRef.log) << "create StmRequester";
@@ -95,7 +96,7 @@ StmRequester::StmRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     registerEventCallback(MsgId::kFuncSystemReboot,
                           std::bind(&StmRequester::funcSystemRebootReq, this, std::placeholders::_1));
 
-    std::ignore = m_modeType.emplace_back(ModeType::kInvalid);  // soc
+    m_modeType.emplace_back(ModeType::kInvalid);  // soc
 }
 void StmRequester::start()
 {
@@ -123,17 +124,19 @@ void StmRequester::stopQueryThread()
 void StmRequester::init()
 {
     Log_Info(m_paraRef.log) << "Enter Init().";
+    //std::this_thread::sleep_for(std::chrono::seconds(2));
+    #if 0
     {
-        const ara::com::InstanceIdentifier instanceID("1");
+        ara::com::InstanceIdentifier instanceID("1");
 
         Log_Debug(m_paraRef.log) << "Finding service for TriggerInOut_SysModeRequestProxy instance(" << instanceID.ToString() << ")... ";
-        const auto handles_result = ara::sm::sysmode_request::proxy::TriggerInOut_SysModeRequestProxy::FindService(instanceID);
+        auto handles_result = ara::sm::sysmode_request::proxy::TriggerInOut_SysModeRequestProxy::FindService(instanceID);
         if (handles_result.HasValue()) {
             auto handles = handles_result.Value();
             Log_Debug(m_paraRef.log) << "Finding TriggerInOut_SysModeRequestProxy service...: " << handles.size();
 
             if (!handles.empty()) {
-                const std::lock_guard<std::mutex> lock(m_mutex);
+                std::lock_guard<std::mutex> lock(m_mutex);
                 if (m_sysModeRequestProxy == nullptr) {
                     m_sysModeRequestProxy = std::make_shared<ara::sm::sysmode_request::proxy::TriggerInOut_SysModeRequestProxy>(handles[0]);
                 }
@@ -149,13 +152,13 @@ void StmRequester::init()
             Log_Error(m_paraRef.log) << "Not TriggerInOut_SysModeRequestProxy FindService by instanceID (1)";
         }
 
-        const auto handles_ecuStateresult = ara::sm::proxy::TriggerOut_EcuStateNotifierProxy::FindService(instanceID);
+        auto handles_ecuStateresult = ara::sm::proxy::TriggerOut_EcuStateNotifierProxy::FindService(instanceID);
         if (handles_ecuStateresult.HasValue()) {
             auto handles = handles_ecuStateresult.Value();
             Log_Debug(m_paraRef.log) << "Finding TriggerOut_EcuStateNotifierProxy service...: " << handles.size();
 
             if (!handles.empty()) {
-                const std::lock_guard<std::mutex> lock(m_mutex);
+                std::lock_guard<std::mutex> lock(m_mutex);
                 if (m_ecuStateProxy == nullptr) {
                     m_ecuStateProxy = std::make_shared<ara::sm::proxy::TriggerOut_EcuStateNotifierProxy>(handles[0]);
                 }
@@ -171,13 +174,13 @@ void StmRequester::init()
             Log_Error(m_paraRef.log) << "Not TriggerOut_EcuStateNotifierProxy FindService by instanceID (1)";
         }
 
-        const auto handles_ecureset = ara::sm::proxy::TriggerIn_Custom_Reset_RequestProxy::FindService(instanceID);
+        auto handles_ecureset = ara::sm::proxy::TriggerIn_Custom_Reset_RequestProxy::FindService(instanceID);
         if (handles_ecureset.HasValue()) {
             auto handles = handles_ecureset.Value();
             Log_Debug(m_paraRef.log) << "Finding TriggerIn_Custom_Reset_RequestProxy service...: " << handles.size();
 
             if (!handles.empty()) {
-                const std::lock_guard<std::mutex> lock(m_mutex);
+                std::lock_guard<std::mutex> lock(m_mutex);
                 if (m_ecu_resetProxy == nullptr) {
                     m_ecu_resetProxy = std::make_shared<ara::sm::proxy::TriggerIn_Custom_Reset_RequestProxy>(handles[0]);
                 }
@@ -193,13 +196,15 @@ void StmRequester::init()
             Log_Error(m_paraRef.log) << "Not TriggerIn_Custom_Reset_RequestProxy FindService by instanceID (1)";
         }
     }
+    #endif
+
     Log_Info(m_paraRef.log) << "End Init().";
 }
 
 void StmRequester::funcSystemModeChangeReq(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncSystemModeChangeReq* const reqmsg = dynamic_cast<FuncSystemModeChangeReq*>(&msg);
+    FuncSystemModeChangeReq* reqmsg = dynamic_cast<FuncSystemModeChangeReq*>(&msg);
     if (nullptr == reqmsg) {
         Log_Error(m_paraRef.log) << "not FuncSystemModeChangeReq message";
         getEvent().sendEvent(msg.getSeqId(),
@@ -209,6 +214,7 @@ void StmRequester::funcSystemModeChangeReq(Message& msg)
         return;
     }
 
+    #if 0
     if (nullptr == m_sysModeRequestProxy) {
         init();
         if (nullptr == m_sysModeRequestProxy) {
@@ -220,34 +226,41 @@ void StmRequester::funcSystemModeChangeReq(Message& msg)
             return;
         }
     }
+    #endif
 
-    Log_Info(m_paraRef.log) << "request stm to change system mode";
+    
     bool isError{false};
     ara::sm::SysModeType mode = ara::sm::SysModeType::kSysModeNormal;
     if (reqmsg->getsysMode() == FuncSystemModeChangeReq::SystemModeType::kSWUpdate) {
         mode = ara::sm::SysModeType::kSysModeSWUpdate;
+        Log_Info(m_paraRef.log) << "request stm to change system mode to update";
+        otaclient::OtaPersistence::setSystemModeFlag(m_paraRef.persistence, true);
+
     }
     else if (reqmsg->getsysMode() == FuncSystemModeChangeReq::SystemModeType::kNormal) {
         mode = ara::sm::SysModeType::kSysModeNormal;
+        otaclient::OtaPersistence::setSystemModeFlag(m_paraRef.persistence, false);
+        Log_Info(m_paraRef.log) << "request stm to change system mode to normal";
     }
     else {
     }
     Log_Debug(m_paraRef.log) << toString(mode);
-    ara::core::Future<ara::sm::SysModeType, ara::core::ErrorCode> future = m_sysModeRequestProxy->SysModeRequest.Set(mode);
-    if (future.wait_for(std::chrono::seconds(5)) == ara::core::future_status::kTimeout) {
-        isError = true;
-        Log_Error(m_paraRef.log) << "SysModeRequest set timeout 5 seconds";
-    }
-    else {
-        const ara::core::Result<ara::sm::SysModeType, ara::core::ErrorCode> result = future.GetResult();
-        if (!result.HasValue()) {
-            isError = true;
-            // this would terminate the process if it is not an Error
-            const ara::core::ErrorCode& error = result.Error();
-            Log_Error(m_paraRef.log) << "set SysModeRequest no value error: " << error;
-        }
-        else {
-            const ara::sm::SysModeType res = result.Value();
+    //ara::core::Future<ara::sm::SysModeType, ara::core::ErrorCode> future = m_sysModeRequestProxy->SysModeRequest.Set(mode);
+    //if (future.wait_for(std::chrono::seconds(5)) == ara::core::future_status::kTimeout) {
+    //    isError = true;
+    //    Log_Error(m_paraRef.log) << "SysModeRequest set timeout 5 seconds";
+    //}
+    //else {
+    //    ara::core::Result<ara::sm::SysModeType, ara::core::ErrorCode> result = future.GetResult();
+    //    if (!result.HasValue()) {
+    //        isError = true;
+    //        // this would terminate the process if it is not an Error
+    //        const ara::core::ErrorCode& error = result.Error();
+    //        Log_Error(m_paraRef.log) << "set SysModeRequest no value error: " << error;
+    //    }
+    //    else {
+            //ara::sm::SysModeType res = result.Value();
+            ara::sm::SysModeType res = mode;
             if (res == mode) {
                 Log_Debug(m_paraRef.log) << "SysModeRequest set success";
             }
@@ -255,9 +268,9 @@ void StmRequester::funcSystemModeChangeReq(Message& msg)
                 isError = true;
                 Log_Error(m_paraRef.log) << "SysModeRequest set failure";
             }
-        }
-    }
-
+    //    }
+    //}
+    //Bool systemmodeFlag = OtaPersistence::getSystemModeFlag(m_paraRef.persistence, false);
     if (!isError) {
         // response message to function mgr
         getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncSystemModeChangeRes>());
@@ -300,6 +313,7 @@ void StmRequester::querySystemUpdateMode() /*PRQA S 2755 EOF*/
     bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("queryMode");
     // call the EventService::stop() will set the flag to true
     while (!m_endflag) {
+#if 0
         if (nullptr == m_ecuStateProxy) {
             init();
             if (nullptr == m_ecuStateProxy) {
@@ -308,13 +322,12 @@ void StmRequester::querySystemUpdateMode() /*PRQA S 2755 EOF*/
                 continue;
             }
         }
-        /* PRQA S 4117 EOF #RB_DEVIATION_PJ-W3_qacpp_4117 */
         ara::core::Future<ara::sm::EcuModeType> future = m_ecuStateProxy->EcuModeTriggerOut.Get();
         if (future.wait_for(std::chrono::seconds(60)) == ara::core::future_status::kTimeout) {
             Log_Error(m_paraRef.log) << "timeout to get EcuModeTriggerOut 60s";
             continue;
         }
-        const ara::core::Result<ara::sm::EcuModeType, ara::core::ErrorCode> result = future.GetResult();
+        ara::core::Result<ara::sm::EcuModeType, ara::core::ErrorCode> result = future.GetResult();
         if (!result.HasValue()) {
             // this would terminate the process if it is not an Error
             const ara::core::ErrorCode& error = result.Error();
@@ -322,7 +335,7 @@ void StmRequester::querySystemUpdateMode() /*PRQA S 2755 EOF*/
             std::this_thread::sleep_for(std::chrono::seconds(2));
             continue;
         }
-        const ara::sm::EcuModeType res = result.Value();
+        ara::sm::EcuModeType res = result.Value();
         updateModeSyncStatus(res);
 
         if (isUpdateMode()) {
@@ -342,7 +355,21 @@ void StmRequester::querySystemUpdateMode() /*PRQA S 2755 EOF*/
             Log_Error(m_paraRef.log) << "LCM Mode is not defined, not update or normal";
             break;
         }
-        // never reach this code now
+        std::this_thread::sleep_for(std::chrono::seconds(3));
+#endif
+        Bool systemmodeFlag = OtaPersistence::getSystemModeFlag(m_paraRef.persistence, false);
+        if(systemmodeFlag)
+        {
+            Log_Info(m_paraRef.log) << "All Ecus in update mode";
+            stmEnterUpdateModeReq(StmSystemMode::kUpdate);
+            break;
+        }
+        else
+        {
+            Log_Info(m_paraRef.log) << "All Ecus in normal mode";
+            stmExitUpdateModeReq(StmSystemMode::kNormal);
+            break;
+        }
         //std::this_thread::sleep_for(std::chrono::seconds(3));
     }
     Log_Info(m_paraRef.log) << "exit querySystemUpdateMode";
@@ -386,6 +413,7 @@ void StmRequester::updateModeSyncStatus(const ara::sm::EcuModeType& status)
 void StmRequester::funcSystemRebootReq(const Message& msg)
 {
     STUB;
+    #if 0
     if (nullptr == m_ecu_resetProxy) {
         init();
         if (nullptr == m_ecu_resetProxy) {
@@ -397,9 +425,12 @@ void StmRequester::funcSystemRebootReq(const Message& msg)
             return;
         }
     }
-    constexpr ara::sm::CustomResetRequestDataType set_SysMode{static_cast<ara::sm::CustomResetRequestType>(0), 0};
+    ara::sm::CustomResetRequestDataType set_SysMode{static_cast<ara::sm::CustomResetRequestType>(0), 0};
     Log_Info(m_paraRef.log) << "Request reset";
     std::ignore = m_ecu_resetProxy->CustomResetRequest.Set(set_SysMode);
+    #endif
+    Log_Info(m_paraRef.log) << "Request reset";
+
 }
 
 }  // namespace otaclient

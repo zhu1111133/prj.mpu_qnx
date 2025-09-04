@@ -37,14 +37,14 @@ using namespace bosch::bsw::ucmm::ARATypes; /*PRQA S 2519 EOF*/
 /*PRQA S 2017 EOF*/
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseCancel::CampaignPhaseCancel(ComponentParameterRef& paraRef, Event& event, StepMgr& stepMgr, SubMgr& subMgr)
-    : CampaignPhaseBase{paraRef, PhaseId::kCancelling, event, stepMgr, subMgr}
+    : CampaignPhaseBase(paraRef, PhaseId::kCancelling, event, stepMgr, subMgr)
     , m_stsId{StsId::kIdle}
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseCancel";
 }
 PhaseId CampaignPhaseCancel::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     //Log_Debug(m_paraRef.log) << "CampaignPhaseCancel::proc : " << msgId << " " << m_stsId;
     auto funcMap = m_stsMap[m_stsId];
     if (funcMap.count(msgId) != 0UL) {
@@ -80,7 +80,7 @@ void CampaignPhaseCancel::setNotIdle(const UCMIdentifierType& ucmid)
 UInt64 CampaignPhaseCancel::getNotIdle(const UCMIdentifierType& ucmid)
 {
     std::ignore = m_notIdleMap.erase(ucmid);
-    const std::size_t _size = m_notIdleMap.size();
+    std::size_t _size = m_notIdleMap.size();
     return _size;
 }
 
@@ -164,7 +164,7 @@ PhaseId CampaignPhaseCancel::cancelAsRevert(const Message& msg)
 PhaseId CampaignPhaseCancel::cancelAsRollback(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const CancelAsRollbackInd* const rmsg = dynamic_cast<CancelAsRollbackInd*>(&msg);
+    CancelAsRollbackInd* rmsg = dynamic_cast<CancelAsRollbackInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not CancelAsRollbackInd msg";
         return changeSts(StsId::kRollback);
@@ -201,7 +201,7 @@ PhaseId CampaignPhaseCancel::pmRevertRes(Message& msg)
 {
     StsId stsId{m_stsId};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmRevertProcessedSwPackagesRes* const rmsg = dynamic_cast<UcmRevertProcessedSwPackagesRes*>(&msg);
+    UcmRevertProcessedSwPackagesRes* rmsg = dynamic_cast<UcmRevertProcessedSwPackagesRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Error(m_paraRef.log) << "not UcmRevertProcessedSwPackagesRes msg";
         return changeSts(stsId);
@@ -211,7 +211,7 @@ PhaseId CampaignPhaseCancel::pmRevertRes(Message& msg)
         m_errorCode = rmsg->getErrCode();
     }
 
-    const UcmId ucmid = rmsg->getUcmId();
+    UcmId ucmid = rmsg->getUcmId();
     if (getNotIdle(ucmid) == 0) {
         std::unique_ptr<VpmRevertRes> resmsg = std::make_unique<VpmRevertRes>();
         resmsg->setErrCode(m_errorCode);
@@ -225,7 +225,7 @@ PhaseId CampaignPhaseCancel::pmRollbackRes(Message& msg)
 {
     StsId stsId{m_stsId};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmRollbackRes* const rmsg = dynamic_cast<UcmRollbackRes*>(&msg);
+    UcmRollbackRes* rmsg = dynamic_cast<UcmRollbackRes*>(&msg);
     if (rmsg == nullptr) {
         Log_Error(m_paraRef.log) << "not UcmRollbackRes msg";
         return changeSts(stsId);
@@ -234,7 +234,7 @@ PhaseId CampaignPhaseCancel::pmRollbackRes(Message& msg)
         m_errorCode = rmsg->getErrCode();
     }
 
-    const UcmId ucmid = rmsg->getUcmId();
+    UcmId ucmid = rmsg->getUcmId();
     if (getNotIdle(ucmid) == 0) {
         std::unique_ptr<VpmRollbackRes> resmsg = std::make_unique<VpmRollbackRes>();
         resmsg->setErrCode(m_errorCode);
@@ -246,14 +246,14 @@ PhaseId CampaignPhaseCancel::pmRollbackRes(Message& msg)
 
 PhaseId CampaignPhaseCancel::pmFinishRes(const Message& msg)
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
     return changeSts(m_stsId);
 }
 
 PhaseId CampaignPhaseCancel::pmCurrentStatusIdle(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
+    UcmCurrentStatusInd* rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
         return changeSts(m_stsId);
@@ -271,7 +271,7 @@ PhaseId CampaignPhaseCancel::pmCurrentStatusRv(Message& msg)
     // note that UCM actually set UpgradeResultType to CurrentStatus, we need to convert PackageManagerStatusType to UpgradeResultType
     StsId stsId{m_stsId};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmCurrentStatusInd* const rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
+    UcmCurrentStatusInd* rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
         return changeSts(stsId);
@@ -305,7 +305,7 @@ PhaseId CampaignPhaseCancel::pmCurrentStatusRb(Message& msg)
     // note that UCM actually set UpgradeResultType to CurrentStatus, we need to convert PackageManagerStatusType to UpgradeResultType
     StsId stsId{m_stsId};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const   UcmCurrentStatusInd*  const  rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
+    UcmCurrentStatusInd* rmsg = dynamic_cast<UcmCurrentStatusInd*>(&msg);
     if (rmsg == nullptr) {
         Log_Warn(m_paraRef.log) << "not UcmCurrentStatusInd msg";
         return changeSts(stsId);

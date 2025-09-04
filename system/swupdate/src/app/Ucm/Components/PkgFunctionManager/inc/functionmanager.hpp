@@ -19,15 +19,17 @@
 /// @version
 /// @remarks
 
-#ifndef FUNCTIONMANAGER_HPP
-#define FUNCTIONMANAGER_HPP
+#ifndef FUNCTIONMANAGER_HPP_UCM
+#define FUNCTIONMANAGER_HPP_UCM
 
 #include "typesdefine.hpp"
 #include "eventservice.hpp"
-#include "functionbase.hpp"
-#include "datamgr.hpp"
-#include "pkgmgr.hpp"
-
+//#include "functionbase.hpp"
+#include "Ucm/Components/PkgFunctionManager/inc/functionbase.hpp"
+//#include "datamgr.hpp"
+#include "Ucm/Components/PkgFunctionManager/inc/datamgr.hpp"
+//#include "pkgmgr.hpp"
+#include "Ucm/Components/PkgFunctionManager/inc/pkgmgr.hpp"
 namespace bosch
 {
 namespace bsw
@@ -74,7 +76,7 @@ private:
     FunctionBase::Ptr buildFunc(const FuncId funcId);
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "FunManager"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
+    inline const Char* logComponentName() const { return "UCM FunManager"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
 
 private:
     FuncId m_funcId;

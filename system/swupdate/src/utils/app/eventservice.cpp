@@ -58,8 +58,8 @@ void EventService::Recv()
 {
     bosch::bsw::swupdate::utl::ThreadHelper::setThreadName(m_threadName);
     while (!m_endflag) {
-        const auto msg = m_event.recv();
-        const auto p = msg.get();
+        auto msg = m_event.recv();
+        auto p = msg.get();
         if (p != nullptr) {
             // WarnL << "msg id: " << (UInt32)msg->getMsgId() << ", msg src id: " << (UInt32)msg->getSrcId()
             //       << ", msg type: " << (UInt32)msg->getMsgType() << ", seq id: " << (UInt32)msg->getSeqId();
@@ -68,21 +68,23 @@ void EventService::Recv()
             }
             else {
                 std::stringstream ss;
-                ss << std::setw(2) << std::setfill('0') << std::hex << static_cast<UInt32>(msg->getMsgId());
-                WarnL << "EventService: msg is not registered: 0x" << ss.str();
+                ss << std::setw(2) << std::setfill('0') << std::hex << (UInt32)msg->getMsgId();
+                WarnL << m_threadName  << " EventService: msg is not registered: 0x" << ss.str();
             }
+
         }
     }
 }
 void EventService::registerEventCallback(MsgId msgId, std::function<void(Message&)>&& func)
 {
-    const std::lock_guard<Mutex> lock{m_funcMapMutex};
+    std::lock_guard<Mutex> lock{m_funcMapMutex};
     if (m_funcMap.count(msgId) > 0) {
         std::ignore = m_funcMap.erase(msgId);
         InfoL << "msgid already in the map, and remove it";
     }
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
-    std::ignore = m_funcMap.emplace(msgId, func);
+    auto rs = m_funcMap.emplace(msgId, func);
+    std::ignore = rs;
 }
 
 }  // namespace app

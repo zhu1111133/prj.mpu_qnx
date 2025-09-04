@@ -34,7 +34,7 @@ using bosch::bsw::swupdate::com::EventId;
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseActivate::CampaignPhaseActivate(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-    : CampaignPhaseBase{paraRef, PhaseId::kActivating, event}
+    : CampaignPhaseBase(paraRef, PhaseId::kActivating, event)
     , m_pkgMgr{pkgMgr}
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseActivate";
@@ -42,7 +42,7 @@ CampaignPhaseActivate::CampaignPhaseActivate(ComponentParameterRef& paraRef, Eve
     m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kActivating);
     m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(100));
     m_paraRef.dataMgr->setProgress(DataMgr::Step::kTransfer, static_cast<Percent>(100));
-    m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(50));
+    m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(0));
     notifyProgress();
 }
 
@@ -75,100 +75,51 @@ PhaseId CampaignPhaseActivate::changeSts(const CampaignPhaseActivate::StsId stsI
 PhaseId CampaignPhaseActivate::updateFinish(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmmUpdateFinishReq* const rmsg = dynamic_cast<UcmmUpdateFinishReq*>(&msg);
+    UcmmUpdateFinishReq* rmsg = dynamic_cast<UcmmUpdateFinishReq*>(&msg);
     if (nullptr == rmsg) {
         Log_Error(m_paraRef.log) << "not UcmmUpdateFinishReq message";
         return getPhaseId();
     }
-    const StsId stsId = finishResult(rmsg->getResult(), rmsg->needGetErrorCode(), msg.getSeqId());
-    return changeSts(stsId);
-}
-
-CampaignPhaseActivate::StsId CampaignPhaseActivate::finishResult(Bool result, Bool needGetErrorCode, swupdate::com::SeqId seqId) const
-{
     StsId stsId{StsId::kDone};
+    Bool result = rmsg->getResult();
     Log_Info(m_paraRef.log) << "update finish, result: " << result;
-    if (!result && needGetErrorCode) {
+    if (!result && rmsg->needGetErrorCode()) {
         // get error code
-        m_event.sendEvent(seqId, EventId::EventUcmmRequester, std::make_unique<FuncGetCampaignHistoryReq>(0, 0));
-        // so we can receive the error code
+        m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmRequester, std::make_unique<FuncGetCampaignHistoryReq>(0, 0));
         stsId = StsId::kWorking;
     }
-    cleanCampaignFlags();
-    return stsId;
+
+    OtaPersistence::setStartUpdateFlag(m_paraRef.persistence, false);
+    OtaPersistence::setDoingCampaignFlag(m_paraRef.persistence, false);
+    OtaPersistence::setStartRevertFlag(m_paraRef.persistence, false);
+    OtaPersistence::setStartActivateFlag(m_paraRef.persistence, false);
+
+    return changeSts(stsId);
 }
 
 PhaseId CampaignPhaseActivate::startActivating(const Message& msg)
 {
-    constexpr StsId stsId{StsId::kWorking};
+    StsId stsId{StsId::kWorking};
     Log_Debug(m_paraRef.log) << "startActivating";
 
     if (OtaPersistence::getDoingCampaignFlag(m_paraRef.persistence, false)) {
-        OtaPersistence::setActivatingFlag(m_paraRef.persistence, true);
+        OtaPersistence::setStartActivateFlag(m_paraRef.persistence, true);
         // set DoingCampaignFlag to false, so we won't try activate again when soc is reset suddenly during activating.
         OtaPersistence::setDoingCampaignFlag(m_paraRef.persistence, false);
-        //OtaPersistence::setStartActivateFlag(m_paraRef.persistence, false);
         m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kActivating);
         notifyProgress();
-        // get active boot chain
-        m_activeBootChain.clear();
-        m_event.sendEvent(msg.getSeqId(), EventId::EventBootChainProvider, std::make_unique<FuncGetActiveBootChainReq>());
+        m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmRequester, std::make_unique<FuncStartActivatingReq>());
     }
 
     return changeSts(stsId);
 }
 
-PhaseId CampaignPhaseActivate::activateRes(Message& msg)
+PhaseId CampaignPhaseActivate::cancelAsRollback(const Message& msg)
 {
     STUB;
-    StsId stsId{StsId::kDone};
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncActivateRes* const rmsg = dynamic_cast<FuncActivateRes*>(&msg);
-    if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "not FuncActivateRes message";
-        return getPhaseId();
-    }
-    if (rmsg->getActivateResult() == FuncActivateRes::ActivateResult::kSucceed) {
-        // update hash value
-        const String tempHash = OtaPersistence::getPackageHashTemp(m_paraRef.persistence, "");
-        if (m_activeBootChain == "A") {
-            OtaPersistence::setPackageHashA(m_paraRef.persistence, tempHash);
-        }
-        else {
-            OtaPersistence::setPackageHashB(m_paraRef.persistence, tempHash);
-        }
-        m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kActivateSucceed);
-        m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(70));
-        m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncStartFinishingReq>());
-    }
-    else {
-        const Bool enableRollback = OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false);
-        if (enableRollback) {
-            Log_Warn(m_paraRef.log) << "Activate failed, rollback";
-            stsId = StsId::kReverting;
-            m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncStartRollbackingReq>());
-        }
-        else {
-            m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kActivateFailed);
-            stsId = finishResult(false, true, msg.getSeqId());
-        }
-    }
-    notifyProgress();
+    StsId stsId{StsId::kReverting};
+    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncCancelAsRollbackReq>());
     return changeSts(stsId);
-}
-
-PhaseId CampaignPhaseActivate::getActiveBootChainRes(Message& msg)
-{
-    /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncGetActiveBootChainRes* const rmsg = dynamic_cast<FuncGetActiveBootChainRes*>(&msg);
-    if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "not FuncGetActiveBootChainRes message";
-    }
-    else {
-        m_activeBootChain = rmsg->getActiveBootChain();
-        m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmRequester, std::make_unique<FuncActivateReq>());
-    }
-    return getPhaseId();
 }
 
 }  // namespace otaclient

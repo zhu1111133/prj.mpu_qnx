@@ -28,7 +28,6 @@
 #include "jsonHelper.hpp"
 #include "otaclientpath.hpp"
 #include "commonconst.hpp"
-#include "hashHelper.hpp"
 
 namespace bosch
 {
@@ -48,8 +47,6 @@ PkgMgr::PkgMgr(ComponentParameterRef& paraRef)
 
 //
 //
-/* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287 */
-/* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678 */
 Bool PkgMgr::parsePackage(swupdate::com::ErrorCode& errorCode)
 {
     if (m_parsed) {
@@ -57,7 +54,7 @@ Bool PkgMgr::parsePackage(swupdate::com::ErrorCode& errorCode)
     }
 
     if (m_packageRootDir.empty()) {
-        const String zipPath = OtaPersistence::getPackagePath(m_paraRef.persistence, "");
+        String zipPath = OtaPersistence::getPackagePath(m_paraRef.persistence, "");
         if (zipPath.empty()) {
             Log_Error(m_paraRef.log) << "Package path empty";
             errorCode = swupdate::com::ErrorCode::FilePathInvalid;
@@ -77,19 +74,23 @@ Bool PkgMgr::parsePackage(swupdate::com::ErrorCode& errorCode)
     }
 
     // prepare work dir
+    Log_Info(m_paraRef.log) << "xbxb Test prepare work dir...";
     if (!prepareDir()) {
         errorCode = swupdate::com::ErrorCode::CreateFolderFailed;
         return false;
     }
+    Log_Info(m_paraRef.log) << "xbxb Test m_pkgInfoMap.clear()...";
     m_pkgInfoMap.clear();
 
     // parse manifest
+    Log_Info(m_paraRef.log) << "xbxb Test parse manifest...";
     std::ignore = parseManifest();
     logManifest();
     logConfig();
     // check disk space
     if (!checkSpace()) {
         errorCode = swupdate::com::ErrorCode::InsufficientSpace;
+        Log_Info(m_paraRef.log) << "xbxb Test checkSpace failed...";
         return false;
     }
 
@@ -97,11 +98,13 @@ Bool PkgMgr::parsePackage(swupdate::com::ErrorCode& errorCode)
 
     // extract root package
     Log_Info(m_paraRef.log) << "Extracting package...";
+    //m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, 0);
     if (!extractPackage(PkgFormat::Zip)) {
         Log_Error(m_paraRef.log) << "can not extract package";
         errorCode = swupdate::com::ErrorCode::ExtractPackageFailed;
         return false;
     }
+    //m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, 100);
 
     Log_Info(m_paraRef.log) << "Checking vehicle package exists...";
     if (!vehiclePackageExists()) {
@@ -126,7 +129,7 @@ UInt8 PkgMgr::getExtractPercent() const
     if (m_swpkgTotalSize == 0) {
         return 0;
     }
-    const std::size_t extractedSize = swupdate::utl::dirGetSize(getPackageWorkPath());
+    std::size_t extractedSize = swupdate::utl::dirGetSize(getPackageWorkPath());
     return static_cast<UInt8>((extractedSize * 100) / m_swpkgTotalSize);
 }
 
@@ -232,7 +235,7 @@ Bool PkgMgr::extractManifest(PkgFormat format) const
     switch (format) {
     case PkgFormat::Zip: {
         swupdate::zip::DecompressHandler handler(getPackagePath(), getPackageWorkPath());
-        if (handler.decompress(ota_paths::OTACLIENT_MANIFEST_NAME)) {
+        if (handler.decompress(ota_paths::MANIFEST_NAME)) {
             Log_Info(m_paraRef.log) << "extracted manifest to " << handler.getInfo();
         }
         else {
@@ -261,6 +264,7 @@ Bool PkgMgr::parseManifest()
     m_config.reset();
     // extract manifest
     if (!extractManifest(PkgFormat::Zip)) {
+        Log_Info(m_paraRef.log) << "xbxb test manifest extract failed";
         return false;
     }
 
@@ -324,7 +328,7 @@ Bool PkgMgr::checkSpace() const
         Log_Info(m_paraRef.log) << "getting need space from manifest failed, skip checking space";
     }
     else {
-        const UInt64 diskSpace = bosch::bsw::swupdate::utl::getDiskSpace(getPackageWorkPath());  // bytes
+        UInt64 diskSpace = bosch::bsw::swupdate::utl::getDiskSpace(getPackageWorkPath());  // bytes
         if (diskSpace <= (m_config.needSpace + ota_const::EXTRA_SPACE)) {
             Log_Error(m_paraRef.log) << "not enough space, left " << diskSpace / (1024 * 1024) << " MB, need " << (m_config.needSpace + ota_const::EXTRA_SPACE) / (1024 * 1024) << " MB";
 
@@ -358,7 +362,7 @@ void PkgMgr::setSwpkgTotalSize()
 //
 String PkgMgr::getManifestPath() const
 {
-    return getPackageWorkPath() + "/" + ota_paths::OTACLIENT_MANIFEST_NAME;
+    return getPackageWorkPath() + "/" + ota_paths::MANIFEST_NAME;
 }
 
 //
@@ -386,7 +390,7 @@ Bool PkgMgr::manifestExists() const
 //
 Bool PkgMgr::parseVehiclePackage()
 {
-    const PkgInfo::Ptr pkgInfo = std::make_shared<PkgInfoTar>(m_paraRef, getVehiclePackagePath());
+    PkgInfo::Ptr pkgInfo = std::make_shared<PkgInfoTar>(m_paraRef, getVehiclePackagePath());
     if (!pkgInfo->open()) {
         Log_Error(m_paraRef.log) << getVehiclePackagePath() << " can not open";
     }
@@ -406,7 +410,7 @@ PkgInfo::Ptr PkgMgr::getVehiclePackageInfo()
 PkgInfo::Ptr PkgMgr::getSoftwarePackageInfo(const String& swName)
 {
     PkgInfo::Ptr pkgInfo;
-    const auto it = m_pkgInfoMap.find(swName);
+    auto it = m_pkgInfoMap.find(swName);
     if (it != m_pkgInfoMap.end()) {
         pkgInfo = it->second;
     }
@@ -439,7 +443,7 @@ void PkgMgr::removeSoftwarePackageInfo(const String& swName)
 void PkgMgr::removeSoftwarePackage(const String& swName)
 {
     Log_Info(m_paraRef.log) << "Clean up " << getSoftwarePackagePath(swName);
-    const PkgInfo::Ptr pkgInfo = getSoftwarePackageInfo(swName);
+    PkgInfo::Ptr pkgInfo = getSoftwarePackageInfo(swName);
     if (pkgInfo) {
         pkgInfo->close();
         pkgInfo->remove();
@@ -455,7 +459,7 @@ void PkgMgr::removeSoftwarePackage(const String& swName)
 void PkgMgr::removeVehiclePackage()
 {
     Log_Info(m_paraRef.log) << "Clean up " << getVehiclePackagePath();
-    const PkgInfo::Ptr pkgInfo = getVehiclePackageInfo();
+    PkgInfo::Ptr pkgInfo = getVehiclePackageInfo();
     if (pkgInfo) {
         pkgInfo->close();
         pkgInfo->remove();
@@ -502,6 +506,7 @@ Bool PkgMgr::prepareDir() const
     if (swupdate::utl::dirExists(otaclientDir)) {
         Log_Info(m_paraRef.log) << otaclientDir << " exists, remove it";
         swupdate::utl::deleteAllFiles(otaclientDir);
+        Log_Info(m_paraRef.log) << " xbxb test, remove done";
     }
     if (!swupdate::utl::createDir(otaclientDir)) {
         Log_Error(m_paraRef.log) << "can not create dir " << otaclientDir;
@@ -511,6 +516,7 @@ Bool PkgMgr::prepareDir() const
         Log_Error(m_paraRef.log) << "can not create dir " << getPackageWorkPath();
         return false;
     }
+    Log_Info(m_paraRef.log) << "xbxb test Creating work dir over...";
     return true;
 }
 
@@ -544,7 +550,7 @@ Vector<UInt8> PkgMgr::getSigVec() const
         std::fstream fs{m_sigFilePath.c_str(), std::ofstream::binary | std::ofstream::in};
         if (fs) {
             std::ignore = fs.seekg(0, fs.end);
-            const UInt64 length = fs.tellg();
+            UInt64 length = fs.tellg();
             std::ignore = fs.seekg(0, fs.beg);
 
             sigVec.resize(length);
@@ -568,18 +574,19 @@ bool PkgMgr::parseSigFile(const String& text_path, const String& dest_path) cons
 
     try {
         std::fstream fs(text_path.c_str(), std::ofstream::in);
+        std::stringstream ss;
         Vector<UInt8> sigVec{};
         while (!fs.eof()) {
             char buff[6] = {0};             /*PRQA S 3137 ++*/
             std::ignore = fs.read(buff, 6); /*PRQA S 3840 EOF*/
 
-            const std::string str_buff{buff};
+            std::string str_buff{buff};
 
             if (str_buff.substr(0, 2) == "0x" && str_buff.length() >= 4) {
-                const std::string str_hex = str_buff.substr(2, 2);
+                std::string str_hex = str_buff.substr(2, 2);
                 UInt8 ihex = static_cast<UInt8>(std::stoi(str_hex, nullptr, 16));
                 /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
-                std::ignore = sigVec.emplace_back(ihex);
+                sigVec.emplace_back(ihex);
             }
         }
         fs.close();
@@ -623,8 +630,8 @@ Bool PkgMgr::checkEcuSoftwareVer(const String& boardSoftwareVer)
         Log_Info(m_paraRef.log) << "board ecu software version is special, ignore check" << boardSoftwareVer;
         return true;
     }
-    const String boardVerTrimmed = boardSoftwareVer.substr(0, 8);
-    const String ecuVerTrimmed = m_config.ecuSoftwareVer.substr(0, 8);
+    String boardVerTrimmed = boardSoftwareVer.substr(0, 8);
+    String ecuVerTrimmed = m_config.ecuSoftwareVer.substr(0, 8);
     if (compareVersions(ecuVerTrimmed, boardVerTrimmed) < 0) {
         Log_Error(m_paraRef.log) << "version check failed, pkg software version" << m_config.ecuSoftwareVer << "is lower than board software version" << boardSoftwareVer;
         return false;
@@ -632,7 +639,6 @@ Bool PkgMgr::checkEcuSoftwareVer(const String& boardSoftwareVer)
     return true;
 }
 
-/* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
 Int16 PkgMgr::compareVersions(const String& ver1, const String& ver2) const
 {
     std::istringstream stream1(ver1.c_str());
@@ -640,27 +646,19 @@ Int16 PkgMgr::compareVersions(const String& ver1, const String& ver2) const
     UInt16 part1 = 0;
     UInt16 part2 = 0;
 
-    while (stream1.good() || stream2.good()) {
+    while (stream1 || stream2) {
         part1 = 0;
         part2 = 0;
 
-        if (stream1.good()) {
-            stream1 >> part1;
-        }
-        if (stream2.good()) {
-            stream2 >> part2;
-        }
+        if (stream1) stream1 >> part1;
+        if (stream2) stream2 >> part2;
 
         if (part1 != part2) {
             return part1 < part2 ? -1 : 1;  //  ver1 < ver2 return -1; ver1 > ver2 return 1
         }
 
-        if (stream1.peek() == '.') {
-            std::ignore = stream1.ignore();
-        }
-        if (stream2.peek() == '.') {
-            std::ignore = stream2.ignore();
-        }
+        if (stream1.peek() == '.') stream1.ignore();
+        if (stream2.peek() == '.') stream2.ignore();
     }
 
     return 0;  // equal

@@ -29,7 +29,7 @@ This module will set the following variables in your project:
 cmake_minimum_required(VERSION 3.13)
 
 # Use find_module_dependency(VrteFsProcessorCli) from vrteb
-find_package(VrteFsProcessorCli REQUIRED)
+#find_package(VrteFsProcessorCli REQUIRED)
 
 
 # Determine version

@@ -34,13 +34,13 @@ using bosch::bsw::swupdate::com::EventId;
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseCancel::CampaignPhaseCancel(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-    : CampaignPhaseBase{paraRef, PhaseId::kCancelling, event, pkgMgr}
+    : CampaignPhaseBase(paraRef, PhaseId::kCancelling, event, pkgMgr)
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseCancel";
 }
 PhaseId CampaignPhaseCancel::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     Log_Debug(m_paraRef.log) << "proc : " << msgId << " " << m_stsId;
     auto funcMap = m_stsMap[m_stsId];
     if (funcMap.count(msgId) != 0UL) {
@@ -70,11 +70,11 @@ PhaseId CampaignPhaseCancel::changeSts(const CampaignPhaseCancel::StsId stsId)
 PhaseId CampaignPhaseCancel::updateFinish(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const FuncUpdateResultInd* const rmsg = dynamic_cast<FuncUpdateResultInd*>(&msg);
+    FuncUpdateResultInd* rmsg = dynamic_cast<FuncUpdateResultInd*>(&msg);
     // if happen, ignore and stay in current phase
     if (nullptr == rmsg) {
         Log_Error(m_paraRef.log) << "funcUpdateResultInd is null";
-        constexpr StsId stsId{StsId::kDone};
+        StsId stsId{StsId::kDone};
         return changeSts(stsId);
     }
 
@@ -87,10 +87,9 @@ PhaseId CampaignPhaseCancel::updateFinish(Message& msg)
     // ignore the progress
     notifyProgress();
 
-    // This would break revert case
-    //std::ignore = cleanDir();
+    std::ignore = cleanDir();
 
-    constexpr StsId stsId{StsId::kDone};
+    StsId stsId{StsId::kDone};
     return changeSts(stsId);
 }
 

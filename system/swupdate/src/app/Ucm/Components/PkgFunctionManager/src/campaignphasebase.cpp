@@ -44,10 +44,10 @@ CampaignPhaseBase::CampaignPhaseBase(ComponentParameterRef& paraRef, PhaseId pha
 }
 PhaseId CampaignPhaseBase::Error(const Message& msg) const
 {
-    const auto msgType = msg.getMsgType();
-    const auto seqId = msg.getSeqId();
-    const auto srcId = msg.getSrcId();
-    const auto msgId = msg.getMsgId();
+    auto msgType = msg.getMsgType();
+    auto seqId = msg.getSeqId();
+    auto srcId = msg.getSrcId();
+    auto msgId = msg.getMsgId();
 
     std::ostringstream out;
     out << "(src:";
@@ -119,8 +119,6 @@ void CampaignPhaseBase::logEcusProcess() const
     }
 }
 
-/* PRQA S 4287 EOF #RB_DEVIATION_PJ-W3_qacpp_4287 */
-/* PRQA S 4678 EOF #RB_DEVIATION_PJ-W3_qacpp_4678 */
 Bool CampaignPhaseBase::hasEcuProcessError(swupdate::com::ErrorCode& errorCode) const
 {
     for (const auto& it : m_processEcus) {

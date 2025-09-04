@@ -16,7 +16,8 @@ function(link_and_include_utility target)
 
     set(SUB_DIR_LIST "log" "utl" "debug" "app" "per" "com" "fsm" "arc" "zip" "doip" "cmdline" "hexparser" "net" "json" "autosar")
 
-    set(TOP_DIR ${PROJ_ROOT}/src/utils/)
+    #/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/system/swupdate/src/utils
+    set(TOP_DIR ${PROJ_ROOT}/system/swupdate/src/utils/)
     
     foreach (SUB_DIR ${SUB_DIR_LIST})
         target_include_directories(${target} PUBLIC ${TOP_DIR}/${SUB_DIR})
@@ -33,7 +34,7 @@ function(link_and_include_utility_without_autosar target)
 
     set(SUB_DIR_LIST "log" "utl" "debug" "app" "per" "com" "fsm" "arc" "zip" "doip" "cmdline" "hexparser" "net" "json" "type" )
 
-    set(TOP_DIR ${PROJ_ROOT}/src/utils/)
+    set(TOP_DIR ${PROJ_ROOT}/system/swupdate/src/utils/)
     
     foreach (SUB_DIR ${SUB_DIR_LIST})
         target_include_directories(${target} PUBLIC ${TOP_DIR}/${SUB_DIR})
@@ -46,10 +47,11 @@ function(build_utility)
     set(SUB_DIR_LIST "log" "utl" "debug" "app" "per" "com" "fsm" "arc" "doip" "zip" "cmdline" "hexparser" "json" "autosar")
 
     foreach (SUB_DIR ${SUB_DIR_LIST})
-        aux_source_directory(${PROJ_ROOT}/src/utils/${SUB_DIR} LIB_SRC_LIST)
+    #/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/system/swupdate/src/utils
+        aux_source_directory(${PROJ_ROOT}/system/swupdate/src/utils/${SUB_DIR} LIB_SRC_LIST)
         target_include_directories(Utility_swupdate PRIVATE ${SUB_DIR})
     endforeach ()
-    target_include_directories(Utility_swupdate PRIVATE ${PROJ_ROOT}/src/utils/autosar/typedefine)
+    target_include_directories(Utility_swupdate PRIVATE ${PROJ_ROOT}/system/swupdate/src/utils/autosar/typedefine)
 
     target_sources(Utility_swupdate PRIVATE ${LIB_SRC_LIST})
     set_target_properties(Utility_swupdate PROPERTIES POSITION_INDEPENDENT_CODE ON)

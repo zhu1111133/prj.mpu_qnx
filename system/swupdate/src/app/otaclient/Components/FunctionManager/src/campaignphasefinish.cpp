@@ -96,7 +96,7 @@ CampaignPhaseFinish::StsId CampaignPhaseFinish::finishResult(Bool result, Bool n
         // so we can receive the error code
         stsId = StsId::kWorking;
     }
-    cleanCampaignFlags();
+    //cleanCampaignFlags();
     return stsId;
 }
 
@@ -105,10 +105,11 @@ PhaseId CampaignPhaseFinish::startFinishing(const Message& msg)
     constexpr StsId stsId{StsId::kWorking};
     // For DoIP: auto finish
     // For OTA: finish and reboot are triggered by Lion's lionOtaUpdateAndReboot interface, so stay in Finish state and wait for Lion's finishAndReboot request
-    const Bool autoFinish = OtaPersistence::getAutoFinishFlag(m_paraRef.persistence, false);
+    //const Bool autoFinish = OtaPersistence::getAutoFinishFlag(m_paraRef.persistence, false);
+    const Bool autoFinish = false;
     if (autoFinish) {
         Log_Debug(m_paraRef.log) << "startFinishing";
-        m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmRequester, std::make_unique<FuncFinishReq>());
+        //m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmRequester, std::make_unique<FuncFinishReq>());
     }
     return changeSts(stsId);
 }
@@ -117,7 +118,7 @@ PhaseId CampaignPhaseFinish::finishAndReboot(const Message& msg)
 {
     constexpr StsId stsId{StsId::kWorking};
     Log_Debug(m_paraRef.log) << "finishAndReboot";
-    m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmRequester, std::make_unique<FuncFinishReq>());
+    //m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmRequester, std::make_unique<FuncFinishReq>());
     m_rebootByDa = true;
     return changeSts(stsId);
 }
@@ -126,15 +127,18 @@ PhaseId CampaignPhaseFinish::changeBootChainAndRollback(const Message& msg)
 {
     Log_Debug(m_paraRef.log) << "changeBootChainAndRollback";
     constexpr StsId stsId{StsId::kReverting};
-    m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncStartRollbackingReq>());
+    //m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncStartRollbackingReq>());
     return changeSts(stsId);
 }
 
 PhaseId CampaignPhaseFinish::finishRes(Message& msg)
 {
     STUB;
+
+
     constexpr StsId stsId{StsId::kDone};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+    #if 0
     const FuncFinishRes* const rmsg = dynamic_cast<FuncFinishRes*>(&msg);
     if (nullptr == rmsg) {
         Log_Error(m_paraRef.log) << "not FuncFinishRes message";
@@ -179,6 +183,7 @@ PhaseId CampaignPhaseFinish::finishRes(Message& msg)
     }
     notifyProgress();
 
+    #endif 
     return changeSts(stsId);
 }
 

@@ -42,11 +42,11 @@ Bool PkgInfoTar::open()
     m_ifs.open(m_packageFullPath.c_str());
     if (m_ifs.is_open()) {
         std::ignore = m_ifs.seekg(0, std::ios::end);
-        const auto eofpos = m_ifs.tellg();
+        auto eofpos = m_ifs.tellg();
         m_ifs.clear();
 
         std::ignore = m_ifs.seekg(0, std::ios::beg);
-        const auto begpos = m_ifs.tellg();
+        auto begpos = m_ifs.tellg();
         m_packageSize = static_cast<UInt64>(eofpos - begpos);
         m_ifs.clear();
     }

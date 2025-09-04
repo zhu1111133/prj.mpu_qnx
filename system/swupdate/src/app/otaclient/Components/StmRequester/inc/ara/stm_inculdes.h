@@ -37,7 +37,6 @@
 #pragma GCC diagnostic ignored "-Wunused-parameter"
 #pragma GCC diagnostic ignored "-Wnon-virtual-dtor"
 #pragma GCC diagnostic ignored "-Wctor-dtor-privacy"
-#pragma GCC diagnostic ignored "-Winterference-size"
 #pragma GCC diagnostic ignored "-Wpedantic"
 #include "ara/sm/sysmode_request/triggerinout_sysmoderequest_proxy.h" /*PRQA S 1012 ++*/
 #include "ara/sm/triggerout_ecustatenotifier_proxy.h"                 /*PRQA S 1012 ++*/

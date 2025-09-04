@@ -51,10 +51,10 @@ CampaignPhaseBase::CampaignPhaseBase(ComponentParameterRef& paraRef, PhaseId pha
 
 PhaseId CampaignPhaseBase::Error(const Message& msg) const
 {
-    const auto msgType = msg.getMsgType();
-    const auto seqId = msg.getSeqId();
-    const auto srcId = msg.getSrcId();
-    const auto msgId = msg.getMsgId();
+    auto msgType = msg.getMsgType();
+    auto seqId = msg.getSeqId();
+    auto srcId = msg.getSrcId();
+    auto msgId = msg.getMsgId();
 
     if (msgType == MsgType::kPrcReq) {
         m_event.sendEvent(seqId,
@@ -71,7 +71,7 @@ PhaseId CampaignPhaseBase::getPhaseId() const
 
 void CampaignPhaseBase::approvalRequiredReq(bool approvalRequired) const
 {
-    m_event.sendEvent(kNewSeqId, EventId::EventVdaProvider, static_cast<std::unique_ptr<Message>>(std::make_unique<VdaApprovalRequiredReq>(approvalRequired)));
+    m_event.sendEvent(kNewSeqId, EventId::EventVdaProvider, static_cast<std::unique_ptr<Message>>(std::make_unique<VdaApprovalRequiredReq>(std::move(approvalRequired))));
 }
 
 void CampaignPhaseBase::safetyConditionsReq(SafetyConditionsVectorType&& safetyConditions) const
@@ -95,7 +95,7 @@ PhaseId CampaignPhaseBase::pmGetUpgradeResult(Message& msg)
 {
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const UcmGetUpgradeResultRes* const rmsg = dynamic_cast<UcmGetUpgradeResultRes*>(&msg);
+        UcmGetUpgradeResultRes* rmsg = dynamic_cast<UcmGetUpgradeResultRes*>(&msg);
         if (rmsg == nullptr) {
             Log_Warn(m_paraRef.log) << "not UcmGetUpgradeResultRes msg";
             return m_phaseId;
@@ -111,14 +111,14 @@ PhaseId CampaignPhaseBase::pmGetUpgradeResult(Message& msg)
 /* RULECHECKER_comment(1,1, check_member_function_missing_const, "inherited functions are not const", true_no_defect); */
 PhaseId CampaignPhaseBase::vdaGetSwProcessProgress(Message& msg)
 {
-    m_event.sendEvent(msg.getSeqId(), EventId::EventVdaProvider, std::make_unique<VdaGetSwProcessProgressRes>(0xFF));
+    m_event.sendEvent(msg.getSeqId(), EventId::EventVdaProvider, std::make_unique<VdaGetSwProcessProgressRes>(std::move(0xFF)));
     return m_phaseId;
 }
 
 PhaseId CampaignPhaseBase::vpmGetCampaignHistory(Message& msg)
 {
     STUB;
-    const VpmGetCampaignHistoryReq* const msgReq = dynamic_cast<VpmGetCampaignHistoryReq*>(&msg);
+    VpmGetCampaignHistoryReq* msgReq = dynamic_cast<VpmGetCampaignHistoryReq*>(&msg);
     if (msgReq != nullptr) {
         m_event.sendEvent(msg.getSeqId(),
                           EventId::EventUcmRequesterMgr,
@@ -132,7 +132,7 @@ PhaseId CampaignPhaseBase::pmGetCampaignHistory(Message& msg)
     STUB;
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const UcmGetHistoryRes* const rmsg = dynamic_cast<UcmGetHistoryRes*>(&msg);
+        UcmGetHistoryRes* rmsg = dynamic_cast<UcmGetHistoryRes*>(&msg);
         if (rmsg == nullptr) {
             Log_Warn(m_paraRef.log) << "not UcmGetHistoryRes msg";
             return m_phaseId;

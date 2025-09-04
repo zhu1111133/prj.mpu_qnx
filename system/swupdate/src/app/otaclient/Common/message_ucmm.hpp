@@ -39,7 +39,7 @@ class MessageUcmm : public Message
 {
 public:
     explicit MessageUcmm(const MessageInfo& msgInfo)
-        : Message{msgInfo}
+        : Message(msgInfo)
     {
     }
 };
@@ -48,7 +48,7 @@ class UcmmVehiclePackageTransferReq : public MessageUcmm
 {
 public:
     UcmmVehiclePackageTransferReq()
-        : MessageUcmm{MessageInfo(MsgType::kPrcReq, MsgId::kUcmmVehiclePackageTransfer)}
+        : MessageUcmm(MessageInfo(MsgType::kPrcReq, MsgId::kUcmmVehiclePackageTransfer))
     {
     }
 };
@@ -57,7 +57,7 @@ class UcmmVehiclePackageTransferRes : public MessageUcmm
 {
 public:
     UcmmVehiclePackageTransferRes()
-        : MessageUcmm{MessageInfo(MsgType::kPrcRes, MsgId::kUcmmVehiclePackageTransfer)}
+        : MessageUcmm(MessageInfo(MsgType::kPrcRes, MsgId::kUcmmVehiclePackageTransfer))
     {
     }
 };
@@ -66,11 +66,11 @@ class UcmmSoftwarePackageTransferReq : public MessageUcmm /*PRQA S 0204 EOF*/
 {
 public:
     explicit UcmmSoftwarePackageTransferReq(const String& name)
-        : MessageUcmm{MessageInfo(MsgType::kPrcReq, MsgId::kUcmmSoftwarePackageTransfer)}
+        : MessageUcmm(MessageInfo(MsgType::kPrcReq, MsgId::kUcmmSoftwarePackageTransfer))
         , m_SoftwarePackageName{name}
     {
     }
-    String getSoftwarePackageName() const
+    const String& getSoftwarePackageName() const
     {
         return m_SoftwarePackageName;
     }
@@ -83,7 +83,7 @@ class UcmmSoftwarePackageTransferRes : public MessageUcmm
 {
 public:
     UcmmSoftwarePackageTransferRes()
-        : MessageUcmm{MessageInfo(MsgType::kPrcRes, MsgId::kUcmmSoftwarePackageTransfer)}
+        : MessageUcmm(MessageInfo(MsgType::kPrcRes, MsgId::kUcmmSoftwarePackageTransfer))
     {
     }
 };
@@ -92,7 +92,7 @@ class UcmmStartUpdatingReq : public MessageUcmm
 {
 public:
     UcmmStartUpdatingReq()
-        : MessageUcmm{MessageInfo(MsgType::kPrcReq, MsgId::kUcmmStartUpdating)}
+        : MessageUcmm(MessageInfo(MsgType::kPrcReq, MsgId::kUcmmStartUpdating))
     {
     }
 };
@@ -101,7 +101,7 @@ class UcmmStartUpdatingRes : public MessageUcmm
 {
 public:
     UcmmStartUpdatingRes()
-        : MessageUcmm{MessageInfo(MsgType::kPrcRes, MsgId::kUcmmStartUpdating)}
+        : MessageUcmm(MessageInfo(MsgType::kPrcRes, MsgId::kUcmmStartUpdating))
     {
     }
 };
@@ -110,7 +110,7 @@ class UcmmUpdateFinishReq : public MessageUcmm
 {
 public:
     explicit UcmmUpdateFinishReq(Bool result, Bool needGetErrorCode = false)
-        : MessageUcmm{MessageInfo(MsgType::kPrcReq, MsgId::kUcmmUpdateFinish)}
+        : MessageUcmm(MessageInfo(MsgType::kPrcReq, MsgId::kUcmmUpdateFinish))
         , m_result{result}
         , m_needGetErrorCode{needGetErrorCode}
     {
@@ -135,7 +135,7 @@ class UcmmUpdateFinishRes : public MessageUcmm
 {
 public:
     UcmmUpdateFinishRes()
-        : MessageUcmm{MessageInfo(MsgType::kPrcRes, MsgId::kUcmmUpdateFinish)}
+        : MessageUcmm(MessageInfo(MsgType::kPrcRes, MsgId::kUcmmUpdateFinish))
     {
     }
 };
@@ -144,7 +144,7 @@ class UcmmCancellingUpdateReq : public MessageUcmm
 {
 public:
     UcmmCancellingUpdateReq()
-        : MessageUcmm{MessageInfo(MsgType::kPrcReq, MsgId::kUcmmCancellingUpdate)}
+        : MessageUcmm(MessageInfo(MsgType::kPrcReq, MsgId::kUcmmCancellingUpdate))
     {
     }
 };
@@ -153,7 +153,7 @@ class UcmmCancellingUpdateRes : public MessageUcmm
 {
 public:
     UcmmCancellingUpdateRes()
-        : MessageUcmm{MessageInfo(MsgType::kPrcRes, MsgId::kUcmmCancellingUpdate)}
+        : MessageUcmm(MessageInfo(MsgType::kPrcRes, MsgId::kUcmmCancellingUpdate))
     {
     }
 };
@@ -162,7 +162,7 @@ class UcmmCancelAsRevertInd : public MessageUcmm
 {
 public:
     UcmmCancelAsRevertInd()
-        : MessageUcmm{MessageInfo(MsgType::kEvtInd, MsgId::kUcmmCancelAsRevert)}
+        : MessageUcmm(MessageInfo(MsgType::kEvtInd, MsgId::kUcmmCancelAsRevert))
     {
     }
 };
@@ -171,7 +171,7 @@ class UcmmCancelAsRollbackInd : public MessageUcmm
 {
 public:
     UcmmCancelAsRollbackInd()
-        : MessageUcmm{MessageInfo(MsgType::kEvtInd, MsgId::kUcmmCancelAsRollback)}
+        : MessageUcmm(MessageInfo(MsgType::kEvtInd, MsgId::kUcmmCancelAsRollback))
     {
     }
 };

@@ -35,7 +35,7 @@ using bosch::bsw::swupdate::com::EventId;
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseSwp::CampaignPhaseSwp(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
-    : CampaignPhaseBase{paraRef, PhaseId::kSwp, event}
+    : CampaignPhaseBase(paraRef, PhaseId::kSwp, event)
     , m_pkgMgr{pkgMgr}
 {
     Log_Trace(m_paraRef.log) << "create CampaignPhaseSwp";
@@ -45,22 +45,17 @@ CampaignPhaseSwp::CampaignPhaseSwp(ComponentParameterRef& paraRef, Event& event,
 
 CampaignPhaseSwp::~CampaignPhaseSwp() noexcept
 {
-#ifndef UNIT_TEST
     try {
-#endif
         Log_Trace(m_paraRef.log) << "cleaning up upgrading files ...";
         m_pkgMgr->cleanup();
-#ifndef UNIT_TEST
-    }
-    catch (...) {
+    } catch (...) {
         return;
     }
-#endif
 }
 
 PhaseId CampaignPhaseSwp::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     Log_Debug(m_paraRef.log) << "CampaignPhaseSwp::proc : " << msgId << " " << m_stsId;
     auto funcMap = m_stsMap[m_stsId];
     if (funcMap.count(msgId) != 0UL) {
@@ -90,7 +85,7 @@ PhaseId CampaignPhaseSwp::transferSoftwarePackageDataReq(Message& msg)
     Log_Trace(m_paraRef.log) << "transferSoftwarePackageDataReq";
     StsId stsId{StsId::kWorking};
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-    const UcmmSoftwarePackageTransferReq* const ucmmSoftwarePackageTransferReq = dynamic_cast<UcmmSoftwarePackageTransferReq*>(&msg);
+    UcmmSoftwarePackageTransferReq* ucmmSoftwarePackageTransferReq = dynamic_cast<UcmmSoftwarePackageTransferReq*>(&msg);
     if (nullptr == ucmmSoftwarePackageTransferReq) {
         Log_Error(m_paraRef.log) << "not UcmmSoftwarePackageTransferReq message";
         stsId = StsId::kCancelling;
@@ -118,29 +113,29 @@ PhaseId CampaignPhaseSwp::transferSoftwarePackageDataRes(Message& msg)
     Log_Trace(m_paraRef.log) << "transferSoftwarePackageDataRes";
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const FuncTransferSoftwarePackageDataRes* const softwarePackageTransferRes = dynamic_cast<FuncTransferSoftwarePackageDataRes*>(&msg);
+        FuncTransferSoftwarePackageDataRes* softwarePackageTransferRes = dynamic_cast<FuncTransferSoftwarePackageDataRes*>(&msg);
         if (nullptr == softwarePackageTransferRes) {
             Log_Error(m_paraRef.log) << "not FuncTransferSoftwarePackageDataRes message";
-            constexpr StsId stsId = StsId::kCancelling;
+            StsId stsId = StsId::kCancelling;
             m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kTransferFailed, "Transfer Software Package data error", ErrorCode::WrongMessageType));
             return changeSts(stsId);
         }
-        const PkgInfo::Ptr pkgPtr = softwarePackageTransferRes->getPkgInfoPtr();
+        PkgInfo::Ptr pkgPtr = softwarePackageTransferRes->getPkgInfoPtr();
         if (nullptr == pkgPtr) {
             Log_Error(m_paraRef.log) << "software pkg info ptr is empty";
-            constexpr StsId stsId = StsId::kCancelling;
+            StsId stsId = StsId::kCancelling;
             m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kTransferFailed, "Software Package data error", ErrorCode::UnexpectedPackage));
 
             return changeSts(stsId);
         }
         // clean up software package file for saving disk space, do we need to consider upgrade retrying?
         m_pkgMgr->removeSoftwarePackage(pkgPtr->getPackageName());
-        constexpr StsId stsId{StsId::kWorking};
+        StsId stsId{StsId::kWorking};
         return changeSts(stsId);
     }
     else {
         Log_Error(m_paraRef.log) << "transferSoftwarePackageDataRes error: " << msg.getErrCode();
-        constexpr StsId stsId = StsId::kCancelling;
+        StsId stsId = StsId::kCancelling;
         m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kTransferFailed, "Transfer Software Package data error", ErrorCode::TransferFailed));
 
         return changeSts(stsId);
@@ -150,8 +145,8 @@ PhaseId CampaignPhaseSwp::transferSoftwarePackageDataRes(Message& msg)
 /* PRQA S 1724 EOF #RB_DEVIATION_PJ-W3_rcma_1724 */
 PhaseId CampaignPhaseSwp::startUpdating(const Message& msg)
 {
-    std::ignore = msg;
-    constexpr StsId stsId{StsId::kDone};
+    static_cast<void>(msg);
+    StsId stsId{StsId::kDone};
     m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncStartUpdatingReq>());
     return changeSts(stsId);
 }
@@ -159,8 +154,8 @@ PhaseId CampaignPhaseSwp::startUpdating(const Message& msg)
 #if 0
 PhaseId CampaignPhaseSwp::updateFailed(Message& msg)
 {
-    std::ignore = msg;
-    constexpr StsId stsId{StsId::kCancelling};
+    static_cast<void>(msg);
+    StsId stsId{StsId::kCancelling};
     Log_Warn(m_paraRef.log) << "[Error] updateFailed";
     return changeSts(stsId);
 }

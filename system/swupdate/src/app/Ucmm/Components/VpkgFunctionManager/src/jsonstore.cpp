@@ -34,6 +34,8 @@ namespace mnf_parser
 {
 String JsonStorer::toString(ParserState value)
 {
+    String temp_value;
+
     Map<ParserState, String> parserStateToStringMap = {
         {ParserState::STATE_PREFIX, "STATE_PREFIX"},
         {ParserState::STATE_UCM_ARRAY, "STATE_UCM_ARRAY"},
@@ -131,7 +133,7 @@ bool JsonStorer::CreateAndEnterSubnodeObjectToObject(const char* name) noexcept
 {
 #ifndef UNIT_TEST
     try {
-        std::ignore = name;
+        static_cast<void>(name);
 
         Map<ParserState, std::function<void(void)>> mapOfParserStateToFunction = {
             // yes, it is still empty

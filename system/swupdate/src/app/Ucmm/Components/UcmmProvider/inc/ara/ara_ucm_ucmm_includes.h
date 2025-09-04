@@ -38,9 +38,10 @@
 #pragma GCC diagnostic ignored "-Wnon-virtual-dtor"
 #pragma GCC diagnostic ignored "-Wctor-dtor-privacy"
 #pragma GCC diagnostic ignored "-Wpedantic"
-#pragma GCC diagnostic ignored "-Winterference-size"
 // #include "ara/ucm/vpkgmgr/vehiclepackagemanagement_proxy.h"
 // #include "ara/ucm/pkgmgr/vdi/vehicledriverapplication_proxy.h"
+//src/app/gen/ara/ucm/vpkgmgr/vehiclepackagemanagement_common.h
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/gen/ara/ucm/vpkgmgr/vehiclepackagemanagement_skeleton.h
 #include "ara/ucm/pkgmgr/vdi/vehicledriverapplication_skeleton.h" /*PRQA S 1012 ++*/
 #include "ara/ucm/vpkgmgr/vehiclepackagemanagement_common.h"      /*PRQA S 1012 ++*/
 // #include "ara/ucm/vpkgmgr/vehiclepackagemanagement_proxy.h"

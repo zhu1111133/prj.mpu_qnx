@@ -22,6 +22,14 @@ target_sources(${SOFTWARE_COMPONENT_NAME}
         ${COMPONENT_SRC_LIST}
         )
 
+#/home/xbe3szh/Desktop/test/UT_SWupdate/src/app/Ucm/Components/UcmProvider
+target_include_directories(${SOFTWARE_COMPONENT_NAME} PUBLIC
+#/home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/system/swupdate/src/app
+        ${PROJ_ROOT}/system/swupdate/src/app/Ucm/Common/
+        ${PROJ_ROOT}/system/swupdate/src/app/Ucm/Components/UcmProvider/inc/
+        ${PROJ_ROOT}/system/swupdate/src/app/Ucm/Components/UcmProvider/inc/ara
+    )
+
 ########   FINDING NEEDED PACKAGES BELOW  #######
 
 link_and_include_autosar(${SOFTWARE_COMPONENT_NAME})
@@ -59,14 +67,14 @@ set(ARXML_FILES
 
 
 
-generate_cpp_from_arxml_skeleton(
-        VERBOSE
-        SOFTWARE_COMPONENT_NAME ${SOFTWARE_COMPONENT_NAME}
-        SERVICE
-        ara.ucm.pkgmgr.packagemanagement
-        
-        ARXML ${ARXML_FILES}
-)
+#generate_cpp_from_arxml_skeleton(
+#        VERBOSE
+#        SOFTWARE_COMPONENT_NAME ${SOFTWARE_COMPONENT_NAME}
+#        SERVICE
+#        ara.ucm.pkgmgr.packagemanagement
+#        
+#        ARXML ${ARXML_FILES}
+#)
 
 
 

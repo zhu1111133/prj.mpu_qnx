@@ -21,6 +21,7 @@
 
 #include "funcidle.hpp"
 #include "event.hpp"
+#include "message_fun.hpp"
 
 namespace bosch
 {
@@ -33,7 +34,7 @@ using bosch::bsw::swupdate::com::EventId;
 
 FuncId FuncIdle::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     if (m_funcMap.count(msgId) != 0UL) {
         return m_funcMap[msgId](msg);
     }
@@ -45,45 +46,45 @@ FuncId FuncIdle::proc(Message& msg)
 /* PRQA S 4212 EOF #RB_DEVIATION_PJ-W3_qacpp_4212 */
 FuncId FuncIdle::vpmSwPackageInventory(const Message& msg)
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
     return FuncId::kSync;
 }
 FuncId FuncIdle::vpmGetSwClusterInfo(const Message& msg)
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
     return FuncId::kSync;
 }
 FuncId FuncIdle::vpmTransferVehiclePackage(const Message& msg)
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
     return FuncId::kCampaign;
 }
 FuncId FuncIdle::vpmDeleteTransfer(const Message& msg)
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
     return FuncId::kDelPkg;
 }
 FuncId FuncIdle::vpmGetCampaignHistory(const Message& msg)
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
     return FuncId::kHistory;
 }
 
 FuncId FuncIdle::vpmActivate(const Message& msg)
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
     return FuncId::kCampaign;
 }
 
 FuncId FuncIdle::vpmRevert(const Message& msg)
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
     return FuncId::kCampaign;
 }
 
 FuncId FuncIdle::vpmCancel(const Message& msg)
 {
-    std::ignore = msg;
+    static_cast<void>(msg);
     return FuncId::kCampaign;
 }
 

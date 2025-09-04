@@ -21,8 +21,8 @@
 
 #ifndef PKGINFOTAR_HPP
 #define PKGINFOTAR_HPP
-
-#include "pkginfo.hpp"
+#include "otaclient/Components/FunctionManager/inc/pkginfo.hpp"
+//#include "pkginfo.hpp"
 #include <fstream>
 
 namespace bosch
@@ -44,18 +44,7 @@ public:
     /// Move Semantics
     PkgInfoTar& operator=(PkgInfoTar&&) = delete;
     /// Virtual destructor
-    ~PkgInfoTar() override
-    {
-        try {
-            m_ifs.close();
-        }
-        catch (const std::exception& e) {
-            //std::cerr << e.what() << '\n';
-        }
-        catch (...) {
-            //std::cerr << "Unknown exception caught in destructor.'\n'";
-        }
-    }
+    ~PkgInfoTar() override { m_ifs.close(); }
 
     Bool open() override;
     size_t read(Vector<uint8_t>& dataBlock, UInt32 blockSize) override;

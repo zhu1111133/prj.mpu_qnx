@@ -20,8 +20,10 @@
 #ifndef COMPONENT_PARAMETER_REF_HPP
 #define COMPONENT_PARAMETER_REF_HPP
 #include "logcontextcapturer.hpp"
-#include "otapersistence.hpp"
-#include "datamgr.hpp"
+//otaclient/Common/otapersistence.hpp
+#include "otaclient/Common/otapersistence.hpp"
+//src/app/otaclient/Components/FunctionManager/inc/datamgr.hpp
+#include "otaclient/Components/FunctionManager/inc/datamgr.hpp"
 
 namespace bosch
 {
@@ -32,9 +34,9 @@ namespace otaclient
 struct ComponentParameterRef
 {
     ComponentParameterRef(bosch::bsw::swupdate::log::Logger::Ptr& log, bosch::bsw::swupdate::per::Persistence::Ptr& per, DataMgr::Ptr& dataMgr)
-        : log{log}
-        , persistence{per}
-        , dataMgr{dataMgr}
+        : log(log)
+        , persistence(per)
+        , dataMgr(dataMgr)
     {
     }
     bosch::bsw::swupdate::log::Logger::Ptr& log;

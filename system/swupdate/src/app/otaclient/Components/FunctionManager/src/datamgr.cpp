@@ -34,11 +34,11 @@ namespace otaclient
 {
 /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
 DataMgr::DataMgr(swupdate::log::Logger::Ptr logger, swupdate::per::Persistence::Ptr persist)  // noexcept
-    : m_logger{std::move(logger)}
-    , m_persist{std::move(persist)}
-    , m_isReady{false}
-    , m_isRescue{false}
-    , m_errorCode{ErrorCode::Ok}
+    : m_logger(std::move(logger))
+    , m_persist(std::move(persist))
+    , m_isReady(false)
+    , m_isRescue(false)
+    , m_errorCode(ErrorCode::Ok)
     , m_upgradeDetailInfo{}
     , m_progressMap{{Step::kExtract, 0}, {Step::kTransfer, 0}, {Step::kUcmmProcess, 0}}
 {
@@ -53,7 +53,7 @@ DataMgr::DataMgr(swupdate::log::Logger::Ptr logger, swupdate::per::Persistence::
 //
 void DataMgr::updateVehicleStatus(const String& key, const String& value)
 {
-    const Lock lock(m_gate);
+    Lock lock(m_gate);
     m_vehicleStatusMap[key] = value;
 }
 
@@ -61,7 +61,7 @@ void DataMgr::updateVehicleStatus(const String& key, const String& value)
 //
 void DataMgr::setVehicleSafeCondition(const String& key, const String& value, const String& oper)
 {
-    const Lock lock(m_gate);
+    Lock lock(m_gate);
     // default operation ">"
     checkFunction func = std::bind(&DataMgr::gt, this, std::placeholders::_1, std::placeholders::_2);
     if (oper == "=") {
@@ -76,16 +76,16 @@ void DataMgr::setVehicleSafeCondition(const String& key, const String& value, co
     else {
         Log_Warn(m_logger) << "unkown operator! " << oper;
     }
-    const VehicleCondition con{key, value, oper, func};
+    VehicleCondition con{key, value, oper, func};
     Log_Info(m_logger) << "condition: " << key << " " << oper << value;
     m_vehicleConditionVec.push_back(con);
 }
 
 Bool DataMgr::checkVehicleConditions()
 {
-    const Lock lock(m_gate);
+    Lock lock(m_gate);
     for (auto& con : m_vehicleConditionVec) {
-        const auto it = m_vehicleStatusMap.find(con.key);
+        auto it = m_vehicleStatusMap.find(con.key);
         if (it == m_vehicleStatusMap.end()) {
             Log_Warn(m_logger) << "no vehicle data for " << con.key;
             return false;
@@ -112,19 +112,15 @@ Bool DataMgr::lt(const String& target, const String& con) const
 {
     FLoat targetF = 0;
     FLoat conF = 0;
-#ifndef UNIT_TEST
     try {
-#endif
         // ara::core::stof(0.000000) would throw out_of_range while std::stof() works
         targetF = std::stof(std::string(target.c_str()));
         conF = std::stof(std::string(con.c_str()));
-#ifndef UNIT_TEST
     }
     catch (const std::exception& ex) {
         Log_Warn(m_logger) << "lt exception: " << ex.what();
         return false;
     }
-#endif
     return targetF < conF;
 }
 
@@ -167,8 +163,8 @@ swupdate::com::UpgradeResultType DataMgr::getUpgradeResult() const
 
 void DataMgr::setUpgradeResult(swupdate::com::UpgradeResultType result)
 {
-    const DaGetResultInd::DaGetResultDef daResult = upgradeResultType2DaResult(result, OtaPersistence::getEnableRollbackFlag(m_persist, false));
-    const DaGetResultInd::DaGetResultDef oldDaResult = upgradeResultType2DaResult(m_upgradeResult, OtaPersistence::getEnableRollbackFlag(m_persist, false));
+    DaGetResultInd::DaGetResultDef daResult = upgradeResultType2DaResult(result);
+    DaGetResultInd::DaGetResultDef oldDaResult = upgradeResultType2DaResult(m_upgradeResult);
     if (daResult != oldDaResult) {
         Log_Debug(m_logger) << "upgrade result change from " << m_upgradeResult << "(da result: " << DaGetResultInd::str(oldDaResult) << " ) to " << result << "(da result: " << DaGetResultInd::str(daResult) << "), need notify";
         OtaPersistence::setNeedNotifyResultFlag(m_persist, true);
@@ -212,7 +208,7 @@ ErrorCode DataMgr::getUpgradeErrorCode() const
 
 Percent DataMgr::getProgress()
 {
-    const Lock lock(m_gate);
+    Lock lock(m_gate);
     Double progress = 0;
     Bool alldone = true;
     for (auto& it : m_progressMap) {
@@ -237,7 +233,7 @@ UInt8 DataMgr::getStepWeight(Step id)
             {Step::kTransfer, 5},
             {Step::kUcmmProcess, 90},
         };
-    const auto it = stepWeightMap.find(id);
+    auto it = stepWeightMap.find(id);
     if (it == stepWeightMap.end()) {
         return 0;
     }
@@ -248,7 +244,7 @@ void DataMgr::setProgress(Step step, Percent percent)
 {
     {
         // release lock after this block
-        const Lock lock(m_gate);
+        Lock lock(m_gate);
         m_progressMap[step] = static_cast<Percent>((percent > 100 ? 100 : percent));
     }
     {
@@ -260,7 +256,7 @@ void DataMgr::incProgress(Step step, Percent percent)
 {
     {
         // release lock after this block
-        const Lock lock(m_gate);
+        Lock lock(m_gate);
         if (percent > m_progressMap[step]) {
             m_progressMap[step] = static_cast<Percent>(percent > 100 ? 100 : percent);
         }
@@ -294,7 +290,7 @@ void DataMgr::reset()
 {
     // don't reset m_isReady or m_isMcuInUpdateMode!!! As they are set when process starts up, if we set them we will lost them.
     {
-        const Lock lock(m_gate);
+        Lock lock(m_gate);
         // reset progress
         for (auto& it : m_progressMap) {
             it.second = 0;

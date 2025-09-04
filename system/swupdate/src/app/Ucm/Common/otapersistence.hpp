@@ -19,8 +19,8 @@
 /// @version
 /// @remarks
 
-#ifndef OTAPERSISTENCE_HPP
-#define OTAPERSISTENCE_HPP
+#ifndef UCM_OTAPERSISTENCE_HPP
+#define UCM_OTAPERSISTENCE_HPP
 
 #include "typesdefine.hpp"
 #include "persistence.hpp"
@@ -50,7 +50,8 @@ public:
     static UCM_State getUcmState(const Persistence::Ptr& per, UCM_State defaultValue)
     {
         const String FLAG{"UcmState"};
-        return static_cast<UCM_State>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<UCM_State>(per->GetValue(FLAG, uInt16DefaultValue));
     }
     static void setUcmState(const Persistence::Ptr& per, const UCM_State& value)
     {
@@ -89,64 +90,60 @@ public:
         std::ignore = per->StoreValue(FLAG, value);
     }
     // for test easily
-    static Bool getAutoDeployTestFlag(const Persistence::Ptr& per, Bool defaultValue)
-    {
-        const String FLAG{"AutoDeployTestField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
-    }
-    // for test easily
-    static Bool getUseExistPkgTestFlag(const Persistence::Ptr& per, Bool defaultValue)
-    {
-        const String FLAG{"UseExistPkgTestField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
-    }
-    // for test easily
     static Bool getNotResponseInitDoneForTestFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"NotResponseInitDoneForTestField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
     }
     // for test easily
     static Bool getDeployFailedForTestFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"DeployFailedForTestField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
     }
     // for test easily
     static Bool getSetNextBootChainFailedForTestFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"SetNextBootChainFailedForTestField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
     }
     // for test easily
     static Bool getSetDefaultBootChainFailedForTestFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"SetDefaultBootChainFailedForTestField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
     }
     // for test easily
     static Bool getActivateFailedForTestFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"ActivateFailedForTestField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
     }
     // for test easily
     static Bool getCloneFailedForTestFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"CloneFailedForTestField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
     }
     // for test easily
     static Bool getRevertFailedForTestFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"RevertFailedForTestField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
     }
     // for test easily
     static Bool getRollbackFailedForTestFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"RollbackFailedForTestField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+        UInt16 uInt16DefaultValue = static_cast<UInt16>(defaultValue);
+        return static_cast<Bool>(per->GetValue(FLAG, uInt16DefaultValue));
     }
 };
 

@@ -27,7 +27,8 @@
 #include "eventservice.hpp"
 #include "event.hpp"
 #include "ara/ara_ucm_ucmm_includes.h" /*PRQA S 1012 ++*/
-#include "message_fun.hpp"
+///home/xbe3szh/Desktop/MPC4_QNX/apu/prj.mpu_qnx/system/swupdate/src/app/otaclient/Common/message_fun.hpp
+#include "system/swupdate/src/app/otaclient/Common/message_fun.hpp"
 #include "requesterbase.hpp"
 
 namespace bosch
@@ -116,7 +117,7 @@ private:
 
 private:
     using Lock = std::lock_guard<std::mutex>;
-    std::mutex m_mutex{};
+    std::mutex m_mutex;
     ComponentParameterRef& m_paraRef;
     TransferStateType m_transferStatus;
     TransferIdType m_vpkgTransferId{};

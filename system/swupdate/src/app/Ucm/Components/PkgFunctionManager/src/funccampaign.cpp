@@ -38,7 +38,7 @@ using bosch::bsw::swupdate::com::EventId;
 
 FuncId FuncCampaign::proc(Message& msg)
 {
-    const auto msgId = msg.getMsgId();
+    auto msgId = msg.getMsgId();
     if (m_funcMap.count(msgId) != 0UL) {
         return m_funcMap[msgId](msg);
     }
@@ -49,18 +49,12 @@ FuncId FuncCampaign::proc(Message& msg)
 }
 void FuncCampaign::Init()
 {
-    const Bool autoDeploy = OtaPersistence::getAutoDeployTestFlag(m_paraRef.persistence, false);
-    if (autoDeploy) {
-        std::ignore = changePhase(PhaseId::kUpdating);
-    }
-    else {
-        std::ignore = changePhase(PhaseId::kCheck);
-    }
+    std::ignore = changePhase(PhaseId::kCheck);
 }
 
 FuncId FuncCampaign::changePhase(const PhaseId phaseId)
 {
-    const bool changed = (phaseId != PhaseId::kError && m_phaseId != phaseId);
+    bool changed = (phaseId != PhaseId::kError && m_phaseId != phaseId);
     if (changed) {
         Log_Info(m_paraRef.log) << "FuncCampaign::changePhase=>" << phaseId;
         m_phase.reset();
@@ -78,29 +72,22 @@ FuncId FuncCampaign::changePhase(const PhaseId phaseId)
 CampaignPhaseBase::Ptr FuncCampaign::buildPhase(const PhaseId phaseId)
 {
     switch (phaseId) {
-    case PhaseId::kCheck: {
+    case PhaseId::kCheck:
         return std::make_unique<CampaignPhaseCheck>(m_paraRef, m_event, m_pkgMgr);
-    }
-    case PhaseId::kSwp: {
+    case PhaseId::kSwp:
         return std::make_unique<CampaignPhaseSwp>(m_paraRef, m_event, m_pkgMgr);
-    }
-    case PhaseId::kUpdating: {
+    case PhaseId::kUpdating:
         return std::make_unique<CampaignPhaseUpdating>(m_paraRef, m_event, m_pkgMgr);
-    }
-    case PhaseId::kCancelling: {
+    case PhaseId::kCancelling:
         return std::make_unique<CampaignPhaseCancel>(m_paraRef, m_event, m_pkgMgr);
-    }
-    case PhaseId::kActivating: {
+    case PhaseId::kActivating:
         return std::make_unique<CampaignPhaseActivating>(m_paraRef, m_event, m_pkgMgr);
-    }
-    case PhaseId::kReverting: {
+    case PhaseId::kReverting:
         return std::make_unique<CampaignPhaseReverting>(m_paraRef, m_event, m_pkgMgr);
-    }
     case PhaseId::kIdle:
     case PhaseId::kError:
-    default: {
+    default:
         return nullptr;
-    }
     }
 }
 

@@ -23,12 +23,16 @@
 #define FUNCTIONMANAGER_HPP
 
 #include "typesdefine.hpp"
-#include "message_da.hpp"
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/otaclient/Common/message_da.hpp
+#include "otaclient/Common/message_da.hpp"
 #include "eventservice.hpp"
-#include "functionbase.hpp"
-#include "datamgr.hpp"
-#include "pkgmgr.hpp"
-
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/otaclient/Components/FunctionManager/inc/functionbase.hpp
+#include "otaclient/Components/FunctionManager/inc/functionbase.hpp"
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/otaclient/Components/FunctionManager/inc/datamgr.hpp
+#include "otaclient/Components/FunctionManager/inc/datamgr.hpp"
+///home/xbe3szh/Desktop/test/UT_SWupdate/src/app/otaclient/Components/FunctionManager/inc/pkgmgr.hpp
+#include "otaclient/Components/FunctionManager/inc/pkgmgr.hpp"
+#include "logger.hpp"
 namespace bosch
 {
 namespace bsw
@@ -75,7 +79,7 @@ private:
     FunctionBase::Ptr buildFunc(const FuncId funcId);
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "FunManager"; } /* PRQA S 1724 EOF #RB_DEVIATION_PJ-W3_rcma_1724 */
+    inline const Char* logComponentName() const { return "OTA_C FunManager"; } /* PRQA S 1724 EOF #RB_DEVIATION_PJ-W3_rcma_1724 */
 
 private:
     FuncId m_funcId;

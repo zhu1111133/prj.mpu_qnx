@@ -71,10 +71,10 @@ private:
     PhaseId ucmRollback(const Message& msg);
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
-    inline const Char* logComponentName() const { return "PhaseCheck"; }
+    inline const Char* logComponentName() const { return "UCM PhaseCheck"; }
 
 private:
-    PhaseIdMap<StsId> m_phaseIdMap{
+    PhaseIdMap<StsId> m_phaseIdMap = {
         {StsId::kIdle, PhaseId::kIdle},
         {StsId::kDone, PhaseId::kSwp},
         {StsId::kActivating, PhaseId::kActivating},
@@ -82,7 +82,7 @@ private:
         {StsId::kRollback, PhaseId::kReverting},
     };
 
-    PhaseMap m_idleMap{
+    PhaseMap m_idleMap = {
         {MsgId::kError, std::bind(&CampaignPhaseCheck::Error, this, std::placeholders::_1)},
         {MsgId::kPmTransferStart, std::bind(&CampaignPhaseCheck::ucmTransferStart, this, std::placeholders::_1)},
         {MsgId::kPmActivate, std::bind(&CampaignPhaseCheck::ucmActivate, this, std::placeholders::_1)},
@@ -90,7 +90,7 @@ private:
         {MsgId::kPmRollback, std::bind(&CampaignPhaseCheck::ucmRollback, this, std::placeholders::_1)},
     };
 
-    Map<StsId, PhaseMap> m_stsMap{
+    Map<StsId, PhaseMap> m_stsMap = {
         {StsId::kIdle, m_idleMap},
     };
 
