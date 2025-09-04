@@ -1,4 +1,4 @@
-menu "persistency-manager"
+menu "persistency_manager"
 
 config HB_PKG_PERSISTENCY_MANAGER
     depends on HB_COMP_VRTES
