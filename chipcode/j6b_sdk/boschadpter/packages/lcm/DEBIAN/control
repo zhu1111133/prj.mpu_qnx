@@ -1,6 +1,0 @@
-Package: PKG_NAME
-Version: PKG_VERSION
-Depends: PKG_DEPEND
-Architecture: PKG_ARCH
-Maintainer: haibo.zhan@cn.bosch.com
-Description: Contains LCM Server. It is used to constorl system start up and shutdown
