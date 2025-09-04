@@ -115,7 +115,10 @@
 
 
     #enable firewall 
-    /etc/init.d/firewall.sh &
+    #/etc/init.d/firewall.sh &
+    waitfor /dev/pf
+	pfctl -f /etc/pf.conf
+	pfctl -e
 
     # leds
     on -w /dev/gpio -w /system/sbin/leds leds &
