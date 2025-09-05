@@ -90,7 +90,7 @@ int main(int argc, char **argv)
     while (Executable::stopMain == false)
     {
         app.Run();
-        std::this_thread::sleep_for(std::chrono::seconds(200)); // Using 1 second interval for simplicity
+        std::this_thread::sleep_for(std::chrono::seconds(1)); // Using 1 second interval for simplicity
     }
 
     // Cleanup

@@ -1,8 +1,32 @@
 #include "diag_app_read.h"
 #include <iostream>
 #include <cstdint>
-
+#include <sys/ioctl.h>
+#include <sys/socket.h>
+#include <net/if.h>
+#include <unistd.h>
+#include <string.h>
+#include <errno.h>
+#include <sys/socket.h>
 namespace diagapp {
+
+// Define the ioctl commands for dwceqos driver
+constexpr int DWCEQOS_CMD_TESTMODE1 = 1000;
+constexpr int DWCEQOS_CMD_TESTMODE2 = 1001;
+constexpr int DWCEQOS_CMD_TESTMODE3 = 1002;
+constexpr int DWCEQOS_CMD_TESTMODE4 = 1003;
+constexpr int DWCEQOS_CMD_TESTMODE5 = 1004;
+constexpr int DWCEQOS_CMD_EXITTESTMODE = 1005;
+constexpr int DWCEQOS_CMD_LINKSTATUS = 1006;
+constexpr int DWCEQOS_CMD_SQI = 1007;
+
+// Structure for driver-specific ioctl
+struct ifdrv {
+    char    ifd_name[IFNAMSIZ];
+    unsigned long   ifd_cmd;
+    size_t  ifd_len;
+    void    *ifd_data;
+};
 
 MyReadWrite::MyReadWrite(const ara::core::StringView& root_ctx) :
     DataIdentifier_MyPort(
@@ -22,14 +46,42 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
     std::ignore = meta_info;
     std::ignore = cancellation_handler;
 
-    std::cout << "[INFO] Read operation called" << std::endl;
+    std::cout << "[INFO] Read operation called - reading ifd_cmd from dwceqos driver" << std::endl;
 
     DataIdentifier_MyPort::Output output;
-    output.value = 0x04;
+    
+    // Create socket for ioctl operations
+    int fd = socket(AF_INET, SOCK_DGRAM, 0);
+    if (fd < 0) {
+        std::cerr << "[ERROR] Failed to create socket: " << strerror(errno) << std::endl;
+        output.value = 0xFF; // Error value
+    } else {
+        struct ifdrv ifd;
+        memset(&ifd, 0, sizeof(ifd));
+        strncpy(ifd.ifd_name, "dwceqos1", IFNAMSIZ);
+        
+        //  read the current driver state
+        ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE1;
+        ifd.ifd_len = 0;
+        ifd.ifd_data = NULL;
+
+        if (ioctl(fd, SIOCSDRVSPEC, &ifd) < 0) 
+        {
+            std::cout << "[ERROR] SIOCGDRVSPEC failed: " << strerror(errno) << std::endl; 
+            output.value = 0xFE;
+        } 
+        else 
+        {
+            std::cout << "[INFO] Successfully read ifd_cmd: " << ifd.ifd_cmd << std::endl;
+            output.value = static_cast<uint8_t>(ifd.ifd_cmd & 0xFF);
+        }
+        close(fd);
+    }
     ara::core::Promise<DataIdentifier_MyPort::Output> promise;
     promise.set_value(output);
 
-    std::cout << "[INFO] Returning value: " << static_cast<int>(output.value) << std::endl;
+    std::cout << "[INFO] Returning diagnostic value: 0x" << std::hex 
+              << static_cast<int>(output.value) << std::dec << std::endl;
     
     return promise.get_future();
 }

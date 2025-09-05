@@ -40,9 +40,7 @@ file(COPY ${ARXML_FILES} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/arxml)
 message("${Green}-- pMyPort ReadDataByIdentifier  Generation -- ")
 message("Command: ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml diagen  -o ${CMAKE_BINARY_DIR}/gen ${ColourReset}")
 
-
 execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml diagen -ftl ${VRTE_SDK_ROOT}/studioartifacts/ftls -o ${CMAKE_BINARY_DIR}/gen)
-
 
 add_custom_target(generate_sources ALL
 	COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml diagen -ftl ${VRTE_SDK_ROOT}/studioartifacts/ftls -o ${CMAKE_BINARY_DIR}/gen
@@ -50,16 +48,14 @@ add_custom_target(generate_sources ALL
     COMMENT "Generating source files from ARXML"
 )
 
-
+# Main application
 add_executable(${PROJECT_NAME} 
     ${EXE_APP_NAME}.cpp
     diag_app_read.cpp
     ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_myport.cpp
 )
 
-
 add_dependencies(${PROJECT_NAME} generate_sources)
-
 
 target_include_directories(${PROJECT_NAME}
     PRIVATE
@@ -74,9 +70,13 @@ target_link_libraries(acl
     $ENV{DEPLOY_ROOTFS_DEV_DIR}/usr/lib/aarch64-linux-gnu/libacl.so.1
 )
 
+# Socket and network libraries required for ioctl functionality
+find_library(SOCKET_LIB socket)
+
 target_link_libraries(${PROJECT_NAME}
     PRIVATE
         dia-diagnostic-manager::rb-diag
+        ${SOCKET_LIB}
 )
 
 # install the binary
