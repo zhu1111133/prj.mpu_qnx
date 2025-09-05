@@ -1,4 +1,4 @@
-menu "persistency_manager"
+menu "persistency-manager"
 
 config HB_PKG_PERSISTENCY_MANAGER
     depends on HB_COMP_VRTES
@@ -25,11 +25,7 @@ config HB_PKG_PERSISTENCY_MANAGER_RUNTIME_DEB
     bool "runtime-deb"
     default y
 
-config HB_PKG_DIAG_APP_SRC_TAR
-    depends on HB_PKG_PERSISTENCY_MANAGER && !HB_PKG_PERSISTENCY_MANAGER_USE_REMOTE
-    bool "src-tar"
-
-config HB_PKG_DIAG_APP_PATH
+config HB_PKG_PERSISTENCY_MANAGER_PATH
     depends on HB_PKG_PERSISTENCY_MANAGER && !HB_PKG_PERSISTENCY_MANAGER_USE_REMOTE
     string "Path to package persistency manager"
     default "boschadpter/packages/persistency_manager"
