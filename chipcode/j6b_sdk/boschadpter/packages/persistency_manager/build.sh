@@ -28,7 +28,7 @@ function clean() {
 
 function install_package()
 {
-   mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/diag_app
+   mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/persistency_manager
    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/* ${RB_INSTALL_PATH}/opt/
 }
 

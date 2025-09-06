@@ -10,12 +10,18 @@ add_executable(${PROJECT_NAME}
     ${CMAKE_CURRENT_SOURCE_DIR}/server/src/persistency.cpp
 )
 
+add_library(acl INTERFACE)
+target_link_libraries(acl
+    INTERFACE
+    $ENV{DEPLOY_ROOTFS_DEV_DIR}/usr/lib/aarch64-linux-gnu/libacl.so.1
+)
+
 target_link_libraries(${PROJECT_NAME} PRIVATE
     ara::per
     ${EXM_EXECUTIONCLIENT_LIB_LIBRARIES}
     $<$<PLATFORM_ID:Linux>:rt> 
      $<$<PLATFORM_ID:Linux>:pthread>
-   $ENV{DEPLOY_ROOTFS_DEV_DIR}/usr/lib/aarch64-linux-gnu/libacl.so.1
+  #$ENV{DEPLOY_ROOTFS_DEV_DIR}/usr/lib/aarch64-linux-gnu/libacl.so.1
 )
 
 
