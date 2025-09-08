@@ -1,3 +1,12 @@
+"""
+   Copyright (C) 2025 Robert Bosch GmbH.
+   The reproduction, distribution and utilization of this file as well
+   as the communication of its contents to others without express
+   authorization is prohibited. Offenders will be held liable for the
+   payment of damages. All rights reserved in the event of the grant of
+   a patent, utility model or design.
+"""
+
 # //=============================================================================
 # //  C O P Y R I G H T
 # //-----------------------------------------------------------------------------
@@ -11,7 +20,7 @@
 # //=============================================================================
 # //  P R O J E C T   I N F O R M A T I O N
 # //-----------------------------------------------------------------------------
-# //     Project name: FVG4
+# //     Projectname: FVG4
 # //  Target systems:
 # //       Compilers: Python3
 # //=============================================================================
@@ -64,9 +73,7 @@ def post_comment(pr_id, gh_token, repo_name, result, status):
             'Accept': 'application/vnd.github.v3+json'
         }
 
-        if result == 'Requirement is not linked':
-            comment = f'🚦 **PROCESS PIPELINE CHECKER STATUS** 🚦\n ⚠️⚠️⚠️ **WARNING:** ⚠️⚠️⚠️ {status}'
-        elif result == 'No release note field':
+        if result in ['No release note field','No system test label','Requirement is not linked']:
             comment = f'🚦 **PROCESS PIPELINE CHECKER STATUS** 🚦\n ⛔⛔⛔ **FAILURE:** ⛔⛔⛔ {status}'
         elif result == 'T&R is linked to a valid requirement':
             comment = f'🚦 **PROCESS PIPELINE CHECKER STATUS** 🚦\n ✅ **SUCCESS** {status}'
@@ -85,12 +92,12 @@ def post_comment(pr_id, gh_token, repo_name, result, status):
             logging.info("Failed to post comment. Status code: %s", response.status_code)
             logging.info(response.json())
             sys.exit('Exit')
-        if result == 'No release note field':
+        if result in ['No release note field','No system test label','Requirement is not linked']:
             logging.error(status)
             sys.exit('Exit')
     except requests.HTTPError as e:
-            logging.error(f"HTTP Request error while fetching builds: {e}")
-            raise
+        logging.error(f"HTTP Request error while fetching builds: {e}")
+        raise
     except json.JSONDecodeError as e:
         logging.error(f"JSON decode error while parsing builds response: {e}")
         raise
@@ -179,8 +186,22 @@ def requirement_link_check(jira_user, jira_password, branch):
             except (KeyError, IndexError, TypeError) as e:
                 logging.info("An error occurred: %s",e)
                 result = "No release note field"
-                status = f"Release Note is empty for {issue_id}, please add the field to pass the stage"
+                status = f"Release notes is empty for {issue_id}, please add the field to pass the stage"
                 return result,status
+            #Section to check labels set to systemtest_required or systemtest_NOT_Required
+            try:
+                issue_label = json_data['fields']['labels']
+                logging.info('Labels field is %s', issue_label)
+                if "systemtest_NOT_Required" not in issue_label and "systemtest_required" not in issue_label:
+                    result = "No system test label"
+                    status = f"Labels field is missing in {issue_id}, please add either systemtest_required or systemtest_NOT_Required to pass the stage"
+                    return result,status
+            except (KeyError, IndexError, TypeError) as e:
+                logging.info("An error occurred: %s",e)
+                result = "No system test label"
+                status = f"Labels field is empty for {issue_id}, please add either systemtest_required or systemtest_NOT_Required to pass the stage"
+                return result,status
+
         else:
             logging.error('T&R json details is empty/not valid for %s', issue_id)
             result = "Requirement is not linked"
@@ -202,16 +223,17 @@ def requirement_link_check(jira_user, jira_password, branch):
             else:
                 status = f'The requirement linked to {issue_id} is '
                 for item in json_req_data:
-                    logging.info('The requirement linked to %s is', issue_id)
-                    logging.info(item['object']['url'])
-                    logging.info(item['object']['title'])
-                    result = "T&R is linked to a valid requirement"
-                    status += f"\n {item['object']['title']} :: {item['object']['url']}"
-                    req_check = 'True'
+                    if "https://codey.playbook.bosch.tech/mpc4-mcu-bsw" in item['object']['url']:
+                        logging.info('The requirement linked to %s is', issue_id)
+                        logging.info(item['object']['url'])
+                        logging.info(item['object']['title'])
+                        result = "T&R is linked to a valid requirement"
+                        status += f"\n {item['object']['title']} :: {item['object']['url']}"
+                        req_check = 'True'
                 if req_check != 'True':
-                    logging.error('Doors Requirement is not linked to T&R %s', issue_id)
+                    logging.error('Requirement is not linked to T&R %s', issue_id)
                     result = "Requirement is not linked"
-                    status = f"Doors Requirement is not linked to T&R {issue_id}"
+                    status = f"Release Notes field is {release_note_field},Requirement is not linked to T&R {issue_id}"
         else:
             logging.info('Stage is skipped,Release note field of ' + issue_id + ' is ' + release_note_field)
             result = "This stage is skipped"
@@ -219,8 +241,8 @@ def requirement_link_check(jira_user, jira_password, branch):
 
         return result, status
     except requests.HTTPError as e:
-            logging.error(f"HTTP Request error while fetching builds: {e}")
-            raise
+        logging.error(f"HTTP Request error while fetching builds: {e}")
+        raise
     except json.JSONDecodeError as e:
         logging.error(f"JSON decode error while parsing builds response: {e}")
         raise
