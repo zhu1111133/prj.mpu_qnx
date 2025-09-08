@@ -44,7 +44,9 @@ steps:
 
 - bash: |
     set -exo pipefail
-    ls -la $(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/.ccache
+    if [ "$CACHE_RESTORED" = "true" ]; then
+      ls -la $(Build.Repository.LocalPath)/chipcode/j6e_sdk_qnx/out/.ccache
+    fi
     $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
   displayName: Build ${{ parameters.VARIANT.name }}
   env:
