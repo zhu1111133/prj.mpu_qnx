@@ -1,0 +1,65 @@
+#=================================================================================
+# Copyright (c) 2009, 2025 Robert Bosch GmbH and its subsidiaries.
+# This program and the accompanying materials are made available under
+# the terms of the Bosch Internal Open Source License v4
+# which accompanies this distribution, and is available at
+# http://bios.intranet.bosch.com/bioslv4.txt
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+parameters:
+- name: VARIANT
+  type: object
+
+stages:
+  - stage: collect_file_scan_for_${{ parameters.VARIANT.name }}
+    displayName: Collect file scan for ${{ parameters.VARIANT.name }}
+    dependsOn: []
+    jobs:
+      - job: collect_file_scan_for_${{ parameters.VARIANT.name }}
+        pool:
+          name: $[ variables.${{ parameters.VARIANT.build.pool }} ]
+        workspace:
+          clean: all
+        container: default_image
+        condition: eq(${{ parameters.VARIANT.build.enabled }}, 'true')
+        steps:
+          - checkout: self
+            clean: true
+            lfs: true
+            path: $(code_repo_name)
+            displayName: "Checkout Repository with Git LFS"
+
+          - ${{ if ne(parameters.VARIANT.build.setup_env, 'none') }}:
+            - template: ${{ parameters.VARIANT.build.setup_env }}
+
+          - bash: |
+              set -exo pipefail
+              $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
+            displayName: Build ${{ parameters.VARIANT.name }}
+            env:
+              TERM: xterm-256color
+              TERMINFO: /etc/terminfo
+
+          - bash: |
+              python3 cx-scripts/collect_source_files.py --source $(Build.Repository.LocalPath) --target_dir $(Build.ArtifactStagingDirectory)/oss_file_scan_${{ parameters.VARIANT.name }}
+            displayName: Collect files from compile command json
+
+          - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
+            parameters:
+              artifact_name: OSS_FILE_SCAN_${{ parameters.VARIANT.name }}
+              path: $(Build.ArtifactStagingDirectory)/oss_file_scan_${{ parameters.VARIANT.name }}
+              publish_on_fail: true
