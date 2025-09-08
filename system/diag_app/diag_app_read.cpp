@@ -61,7 +61,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
         strncpy(ifd.ifd_name, "dwceqos1", IFNAMSIZ);
         
         //  read the current driver state
-        ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE1;
+        ifd.ifd_cmd = DWCEQOS_CMD_LINKSTATUS;
         ifd.ifd_len = 0;
         ifd.ifd_data = NULL;
 
