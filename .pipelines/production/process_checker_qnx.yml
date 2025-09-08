@@ -1,0 +1,83 @@
+# Copyright (C) 2024 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file
+# as well as the communication of its contents to others without
+# express authorization is prohibited. Offenders will be held
+# liable for the payment of damages. All rights reserved in the
+# event of the grant of a patent, utility model or design.
+
+
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+trigger: none
+pr:
+  autoCancel: true # cancel running builds when a new commit is pushed
+  branches:
+    include:
+      - develop
+      - release/*
+
+  drafts: true
+  paths:
+    exclude:
+    # Non-code changes
+      - "docs/**"
+      - "arch/doc/**"
+      - ".github/**"
+      - ".vscode/*"
+      - ".dockerignore"
+      - ".gitignore"
+      - "CODEOWNERS"
+      - "**/*.md"
+      - "*.md"
+      - "**/*.rst"
+
+name: PR-$(System.PullRequest.PullRequestNumber)-$(Date:yyyyMMdd)$(Rev:.r)
+appendCommitMessageToRunName: true
+
+variables:
+  - group: technical-user-credentials
+  - template: ../vars/global_variables.yml
+  - template: ../vars/containers.yml
+
+resources:
+  containers:
+    - container: default_image
+      image: "${{variables.buildContainer}}"
+      endpoint: bdc-artifactory-02-docker-registry
+      env:
+        ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
+        SQUISHCOCO_LICENSE_SERVER: rb-lic-coco-cloud.bosch.tech:49344
+
+stages:
+  - stage: process_check
+    displayName: 'Check Requirement link'
+    jobs:
+      - job: check_requirement_link
+        displayName: 'Check Requirement link'
+        pool: onsite_ci_agents_linux
+        container: default_image
+        steps:
+          - script: |
+              python tools/cx-scripts/pr_requirement_check.py \
+              --user $(technical-user-name) \
+              --password $(technical-user-password-jira) \
+              --branch $(System.PullRequest.SourceBranch) \
+              --pr_id $(System.PullRequest.PullRequestNumber) \
+              --token $(technical-user-token-github) \
+              --repo $(Build.Repository.Name)
+            displayName: 'Requirement check'
