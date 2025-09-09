@@ -30,7 +30,7 @@ set(VRTE_SDK_ROOT "$ENV{VRTE_SDK_ROOT}")
 set(RB_CFG_PATH "$ENV{RB_CFG_PATH}")
 set(RB_INSTALL_PATH "$ENV{RB_INSTALL_PATH}")
 set(CUSTOMER_VARIANT "$ENV{RB_CUSTOMER_NAME}")
-set(VRTE_TYPE "VRTE_QNX")
+#set(VRTE_TYPE "VRTE_QNX")
 
 include(${VRTE_ARCH_ROOT}/prebuild.cmake)
 include(${VRTE_SDK_ROOT}/lib/cmake/com-communication-manager/VrteComApi.cmake)
