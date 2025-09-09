@@ -13,6 +13,8 @@ set(EXE_APP_NAME "Exe_Diag_App")
 set(PROJECT_NAME ${EXE_APP_NAME})
 project(${PROJECT_NAME} LANGUAGES CXX)
 
+set(HB_IPCFHAL_JSON_CONFIG ${CMAKE_CURRENT_SOURCE_DIR}/EvM_ipcfhal_config.json)
+
 ###### Find needed packages ######
 # ARA::EXEC
 find_package(exm-executionclient-lib CONFIG REQUIRED)
@@ -130,3 +132,5 @@ endfunction()
 # Avoid build warning as we will change macro __FILE__
 add_definitions(-Wno-builtin-macro-redefined)
 redefine_file_macro(${PROJECT_NAME})
+include(GNUInstallDirs)
+install(FILES ${HB_IPCFHAL_JSON_CONFIG} DESTINATION /${INSTALL_PATH}/opt/app/diag_app/etc)
