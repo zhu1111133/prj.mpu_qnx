@@ -58,11 +58,23 @@ add_executable(${PROJECT_NAME}
 add_dependencies(${PROJECT_NAME} generate_sources)
 
 target_include_directories(${PROJECT_NAME}
+    PUBLIC
+    $ENV{HR_TOP_DIR}/hbre/libipc/libipcfhal/include/
+    $ENV{HR_TOP_DIR}/external/liblog/include/
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}
         ${CMAKE_BINARY_DIR}/gen
         ${dia_diagnostic_manager_INCLUDE_DIRS}
 )
+
+TARGET_LINK_DIRECTORIES(
+        ${PROJECT_NAME}
+        PUBLIC
+        $ENV{OUTPUT_HBROOTFS_DIR}/usr/lib
+        $ENV{SRC_INSTALL_DIR}/lib
+        $ENV{QNX_TARGET}/aarch64le/lib
+        $ENV{QNX_TARGET}/aarch64le/usr/lib
+    )
 
 add_library(acl INTERFACE)
 target_link_libraries(acl
@@ -74,6 +86,11 @@ target_link_libraries(acl
 find_library(SOCKET_LIB socket)
 
 target_link_libraries(${PROJECT_NAME}
+     PUBLIC
+        jsoncpp
+        hbipcfhal
+        alog
+        socket
     PRIVATE
         dia-diagnostic-manager::rb-diag
         ${SOCKET_LIB}
