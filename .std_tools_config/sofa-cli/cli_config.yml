@@ -55,5 +55,3 @@ variants:
       datastore_target_full: jetour_qnx_CPP_full
       datastore_target_diff: jetour_qnx_CPP_diff
       input_folder: build/jetour_qnx/
-
-
