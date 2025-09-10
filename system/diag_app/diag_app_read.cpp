@@ -65,10 +65,54 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
         ifd.ifd_len = 0;
         ifd.ifd_data = NULL;
 
-        if (ioctl(fd, SIOCSDRVSPEC, &ifd) < 0) 
+        if (ioctl(fd, SIOCGDRVSPEC, &ifd) < 0) 
         {
             std::cout << "[ERROR] SIOCGDRVSPEC failed: " << strerror(errno) << std::endl; 
-            output.value = 0xFE;
+
+            if(errno == EBADF)
+            {
+                output.value = EBADF;
+            }
+            else if(errno == EFAULT)
+            {
+                output.value = EFAULT;
+            }
+            else if(errno == EINVAL)
+            {
+                output.value = EINVAL;
+            }
+            else if(error == ENOTTY)
+            {
+                output.value = ENOTTY;
+            }
+            else if(error == EPERM)
+            {
+                output.value = EPERM;
+            }
+            else if(error == EINTR)
+            {
+                output.value = EINTR;
+            }
+            else if(error == EIO)
+            {
+                output.value = EIO;
+            }
+            else if(error == ENOLINK)
+            {
+                output.value = ENOLINK;
+            }
+            else if(error == ENXIO)
+            {
+                output.value = ENXIO;
+            }
+            else if(error == ENODEV)
+            {
+                output.value = ENODEV;
+            }
+            else
+            {
+                output.value = 0xFE;
+            }
         } 
         else 
         {
