@@ -7,6 +7,7 @@
 #include <unistd.h>
 #include <string.h>
 #include <errno.h>
+#include <stdio.h>
 #include <sys/socket.h>
 namespace diagapp {
 
@@ -81,34 +82,34 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
             {
                 output.value = EINVAL;
             }
-            else if(error == ENOTTY)
-            {
-                output.value = ENOTTY;
-            }
-            else if(error == EPERM)
-            {
-                output.value = EPERM;
-            }
-            else if(error == EINTR)
-            {
-                output.value = EINTR;
-            }
-            else if(error == EIO)
-            {
-                output.value = EIO;
-            }
-            else if(error == ENOLINK)
-            {
-                output.value = ENOLINK;
-            }
-            else if(error == ENXIO)
-            {
-                output.value = ENXIO;
-            }
-            else if(error == ENODEV)
-            {
-                output.value = ENODEV;
-            }
+            // //else if(error == ENOTTY)
+            // {
+            //     output.value = ENOTTY;
+            // }
+            // else if(error == EPERM)
+            // {
+            //     output.value = EPERM;
+            // }
+            // else if(error == EINTR)
+            // {
+            //     output.value = EINTR;
+            // }
+            // else if(error == EIO)
+            // {
+            //     output.value = EIO;
+            // }
+            // else if(error == ENOLINK)
+            // {
+            //     output.value = ENOLINK;
+            // }
+            // else if(error == ENXIO)
+            // {
+            //     output.value = ENXIO;
+            // }
+            // else if(error == ENODEV)
+            // {
+            //     output.value = ENODEV;
+            // }
             else
             {
                 output.value = 0xFE;
