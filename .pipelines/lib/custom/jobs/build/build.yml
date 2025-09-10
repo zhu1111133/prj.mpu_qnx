@@ -93,13 +93,14 @@ steps:
     set -exo pipefail
     # Combine all build log files using the script
     
-    # Find the latest datetime folder in log directory
+    # Find the oldest datetime folder in log directory, in a build it usually have 2 logs folder, the build log and packing image log.
+    # The build log has older timestamp than the packing image log folder, that why we find the oldest one.
     LOG_BASE_DIR="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/log"
-    LATEST_LOG_DIR=$(find "$LOG_BASE_DIR" -maxdepth 1 -type d -name "[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]" | sort | tail -1)
+    BUILD_LOG_DIR=$(find "$LOG_BASE_DIR" -maxdepth 1 -type d -name "[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]" | sort | head -1)
     
-    if [ -n "$LATEST_LOG_DIR" ]; then
-      echo "Found latest log directory: $LATEST_LOG_DIR"
-      INPUT_DIR="$LATEST_LOG_DIR/boschadpter/packages"
+    if [ -n "$BUILD_LOG_DIR" ]; then
+      echo "Found build log directory: $BUILD_LOG_DIR"
+      INPUT_DIR="$BUILD_LOG_DIR/boschadpter/packages"
       if [ -d "$INPUT_DIR" ]; then
         echo "Using input directory: $INPUT_DIR"
         $(LOG_COMBINE_SCRIPT) "$INPUT_DIR" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compiler_warning_boschadpter.log"
@@ -111,7 +112,7 @@ steps:
       echo "Warning: No datetime folders found in $LOG_BASE_DIR"
       exit 1
     fi
-  displayName: Combine all latest boschadpter build log files
+  displayName: Combine all boschadpter build log files
   continueOnError: true
 
 - script: |

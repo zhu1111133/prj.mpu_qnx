@@ -12,46 +12,46 @@
 #    artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory/lab000019-dasy2-generic-local
 #    artifactory_baseline_folder: baseline/warnings/sofa_test/
 variants:
-  jetour_qnx:
+  ppj_fvg4:
     compiler_warnings:
       datastore_path: .std_tools_config/sca/warnings/warnings_config.json
-      datastore_target_full: jetour_qnx_full
-      datastore_target_diff: jetour_qnx_diff
+      datastore_target_full: ppj_fvg4_full
+      datastore_target_diff: ppj_fvg4_diff
       artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory
-      artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/jetour_qnx/compiler_warning/baseline/
+      artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/ppj_fvg4/compiler_warning/baseline/
       local_baseline_folder: baseline
       threshold_file: THRESHOLDS
-      output_folder: build/jetour_qnx/warnings
+      output_folder: build/ppj_fvg4/warnings
     coverity:
       config_path: .std_tools_config/sca/coverity/coverity_config.json
       target_branch: origin/develop
       enable_filter_result: true
 
-  jetour_qnx_C:
+  ppj_fvg4_C:
     helix:
       datastore_path: ".std_tools_config/sca/qac/qac_config_common.json,
-                       .std_tools_config/sca/qac/qac_config_jetour_qnx.json,
+                       .std_tools_config/sca/qac/qac_config_ppj_fvg4.json,
                        .std_tools_config/sca/qac/qac_config_cct_QNX_C.json,
                        .std_tools_config/sca/qac/qac_config_ruleset_C.json"
       merge_base: origin/develop
       artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory
-      artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/jetour_qnx_C/helix/baseline/
-      local_baseline_folder: build/baselines/qac/jetour_qnx_C
-      datastore_target_full: jetour_qnx_C_full
-      datastore_target_diff: jetour_qnx_C_diff
-      input_folder: build/jetour_qnx/
+      artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/ppj_fvg4_C/helix/baseline/
+      local_baseline_folder: build/baselines/qac/ppj_fvg4_C
+      datastore_target_full: ppj_fvg4_C_full
+      datastore_target_diff: ppj_fvg4_C_diff
+      input_folder: build/ppj_fvg4/
 
 
-  jetour_qnx_CPP: 
+  ppj_fvg4_CPP: 
     helix:
       datastore_path: ".std_tools_config/sca/qac/qac_config_common.json,
-                       .std_tools_config/sca/qac/qac_config_jetour_qnx.json,
+                       .std_tools_config/sca/qac/qac_config_ppj_fvg4.json,
                        .std_tools_config/sca/qac/qac_config_cct_QNX_CPP.json,
                        .std_tools_config/sca/qac/qac_config_ruleset_CPP.json"
       merge_base: origin/develop
       artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory
-      artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/jetour_qnx_CPP/helix/baseline/
-      local_baseline_folder: build/baselines/qac/jetour_qnx_CPP
-      datastore_target_full: jetour_qnx_CPP_full
-      datastore_target_diff: jetour_qnx_CPP_diff
-      input_folder: build/jetour_qnx/
+      artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/ppj_fvg4_CPP/helix/baseline/
+      local_baseline_folder: build/baselines/qac/ppj_fvg4_CPP
+      datastore_target_full: ppj_fvg4_CPP_full
+      datastore_target_diff: ppj_fvg4_CPP_diff
+      input_folder: build/ppj_fvg4/
