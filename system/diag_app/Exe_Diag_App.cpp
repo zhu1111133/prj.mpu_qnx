@@ -141,7 +141,7 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
     return 0;
 }
 
-// Function to set test mode (WRITE operation)
+// Function to set test mode
 static int set_test_mode(int fd, uint32_t test_mode_value)
 {
     struct ifdrv ifd;
@@ -155,7 +155,7 @@ static int set_test_mode(int fd, uint32_t test_mode_value)
     return ioctl(fd, SIOCSDRVSPEC, &ifd);
 }
 
-// Function to read link status (READ operation)
+// Function to read link status
 static int read_link_status(int fd, uint32_t* link_status)
 {
     struct ifdrv ifd;
@@ -449,7 +449,7 @@ int main(int argc, char **argv)
     while (Executable::stopMain == false)
     {
         app.Run();
-        std::this_thread::sleep_for(std::chrono::seconds(200));
+        std::this_thread::sleep_for(std::chrono::seconds(5));
     }
 
     for (int32_t i = 0; i < SMP_THREAD_NUM_IPC; i++)
