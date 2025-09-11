@@ -1,0 +1,16 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+---
+test_plan_id: TEST_PLAN_SW___FAST
+test_suites:
+  - id: TEST_SUITE_SW___FAST
+
+taco_parameters:
+  hw_sample: "MPC3_CP3_B2_V3H2.1"
+  sw_iteration: "FVE0090_v19.0_evomono_eb2_release"
+  rbs_commit_id: "4c26540aca4"

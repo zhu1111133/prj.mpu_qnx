@@ -123,7 +123,7 @@ master_doc = "index"
 needs_id_regex = "^[A-Za-z0-9_]{5,}"  # Allow variants to be lowercase
 include_patterns = [
     "index.rst",
-    "tools/taco_mpc4/examples/rst/**",
+    "tools/taco_mpu/examples/rst/**",
     "fv_if/doc/**",
     "ppj_fvg4/doc/**",
     "fv_if/fv_evm/doc/**",
