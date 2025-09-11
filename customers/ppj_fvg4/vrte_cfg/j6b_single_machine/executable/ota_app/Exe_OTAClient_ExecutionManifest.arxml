@@ -11,11 +11,11 @@
               <SHORT-NAME>Executables</SHORT-NAME>
               <ELEMENTS>
                 <EXECUTABLE>
-                  <SHORT-NAME>Exe_ota_app</SHORT-NAME>
+                  <SHORT-NAME>Exe_OTAClient</SHORT-NAME>
                   <ADMIN-DATA>
                     <SDGS>
                       <SDG GID="VRTE">
-                        <SD GID="path">/opt/app/Exe_ota_app</SD>
+                        <SD GID="path">/opt/app/ota_app/bin/Exe_OTAClient</SD>
                       </SDG>
                     </SDGS>
                   </ADMIN-DATA>
@@ -27,7 +27,7 @@
               <SHORT-NAME>ProcessDesigns</SHORT-NAME>
               <ELEMENTS>
                 <PROCESS-DESIGN>
-                  <SHORT-NAME>Proc_Exe_ota_app_PD</SHORT-NAME>
+                  <SHORT-NAME>Proc_Exe_OTAClient</SHORT-NAME>
                 </PROCESS-DESIGN>
               </ELEMENTS>
             </AR-PACKAGE>
@@ -44,7 +44,7 @@
                       </SDG>
                     </SDGS>
                   </ADMIN-DATA>
-                  <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/Executables/Exe_ota_app</EXECUTABLE-REF>
+                  <EXECUTABLE-REF DEST="EXECUTABLE">/RB/VRTE/Executables/Exe_OTAClient</EXECUTABLE-REF>
                   <STATE-DEPENDENT-STARTUP-CONFIGS>
                     <STATE-DEPENDENT-STARTUP-CONFIG>
                       <FUNCTION-GROUP-STATE-IREFS>
@@ -53,7 +53,7 @@
                           <TARGET-MODE-DECLARATION-REF DEST="MODE-DECLARATION">/RB/VRTE/Mode_Declaration_Groups/PlatformFG/On</TARGET-MODE-DECLARATION-REF>
                         </FUNCTION-GROUP-STATE-IREF>
                       </FUNCTION-GROUP-STATE-IREFS>
-                      <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/VRTE/StartupConfigs/Proc_Exe_ota_app_StartupConfig</STARTUP-CONFIG-REF>
+                      <STARTUP-CONFIG-REF DEST="STARTUP-CONFIG">/RB/VRTE/StartupConfigs/Proc_Exe_OTAClient_StartupConfig</STARTUP-CONFIG-REF>
                     </STATE-DEPENDENT-STARTUP-CONFIG>
                   </STATE-DEPENDENT-STARTUP-CONFIGS>
                 </PROCESS>
@@ -63,7 +63,7 @@
               <SHORT-NAME>StartupConfigs</SHORT-NAME>
               <ELEMENTS>
                 <STARTUP-CONFIG>
-                  <SHORT-NAME>Proc_Exe_ota_app_StartupConfig</SHORT-NAME>
+                  <SHORT-NAME>Proc_Exe_OTAClient_StartupConfig</SHORT-NAME>
                   <ENVIRONMENT-VARIABLES>
                     <TAG-WITH-OPTIONAL-VALUE>
                       <KEY>LD_LIBRARY_PATH</KEY>
@@ -71,7 +71,7 @@
                     </TAG-WITH-OPTIONAL-VALUE>
                     <TAG-WITH-OPTIONAL-VALUE>
                       <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
-                      <VALUE>/opt/app/otaclient/etc/ecu-cfg</VALUE>
+                      <VALUE>/opt/app/ota_app/etc/ecu-cfg</VALUE>
                     </TAG-WITH-OPTIONAL-VALUE>
                   </ENVIRONMENT-VARIABLES>
                   <TIMEOUT>

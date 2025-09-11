@@ -3,21 +3,13 @@ import AUTOSAR.StdTypes.uint16_t
 //import ara_ucm.vpkgmgr.VehiclePackageManagement
 //import RB.VRTE.StateManagement.TriggerIn_SetFunctionGroupState
 
-package ota_app {
+package ota_app{
+	interface if1 namespace otaClient_if{
+		event ev1 of uint16_t
+	}
 
-    interface<PerKeyValueStorage> otaclient_if {
-    minimumSustainedSize = 1024
-    redundancy = REDUNDANT
-    updateStrategy = KEEP_EXISTING
-    dataElement ServerHostField of string = {
-        updateStrategy = KEEP_EXISTING
-    } 
-}
 
-	component OTAClient {
-
-		require dbOTAClient for otaclient_if
-		//require RPortPrototype id single for VehiclePackageManagement
-//		require RPort_SM id single for TriggerIn_SetFunctionGroupState
+component OTAClient{
+	require R1 for if1
 	}
 }
