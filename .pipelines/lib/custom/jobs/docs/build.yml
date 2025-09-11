@@ -28,7 +28,7 @@ steps:
   # Build the documentation
   - bash: |
       set -eo pipefail
-      ./docs/generate_sphinx_doc.sh
+      ./tools/docs/generate_sphinx_doc.sh
     displayName: Build documentation
 
   - ${{ if eq(parameters.publish_needs, true) }}:
@@ -44,7 +44,7 @@ steps:
           export KAFKA_FILE=$(codey_kafka_file)
 
           # Publish needs
-          tools/taco_mpc4/src/taco_mpc4/scripts/taco.sh publish
+          tools/taco_mpu/src/taco_mpu/scripts/taco.sh publish
         displayName: Publish Needs
         env:
           TACO_GIT_BRANCH: $(source_branch)
