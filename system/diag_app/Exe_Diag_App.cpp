@@ -6,6 +6,7 @@
 #include <csignal>
 #include <thread>
 #include <atomic>
+#include <cstdint>
 #include <iostream>
 #include "diag_app_read.h"
 
@@ -56,10 +57,11 @@
 #define SMP_RUN_TIME        (600u)/**< sample run time, unit: s*/
 
 // Define the custom ioctl commands
-#define DWCEQOS_CMD_TESTMODE   1005  // Write command
+#define DWCEQOS_CMD_TESTMODE   1000  // Write command
 #define DWCEQOS_CMD_LINKSTATUS 1006  // Read command
 
 static bool g_thread_running = false;
+static std::atomic<std::uint8_t> g_send_requested{0};
 
 /*thread arg*/
 struct th_arg_t {
@@ -177,7 +179,8 @@ static void *ipc_rx_pthread(void *argv)
     th_arg_t* arg = (th_arg_t*)argv;
     int32_t timeout = SMP_TIMEOUT_VAL;
     uint32_t rx_cnt = 0u;
-    const size_t RX_STRING_LEN = 100;
+    //const size_t RX_STRING_LEN = 100;
+    uint8_t mcu_flag; //flag from MCU
     printf("[%s:%d] diag_start_ipc_send successfully!\n", __func__, __LINE__);
     printf("Thread[%d] started\n", arg->num);
 
@@ -204,7 +207,7 @@ static void *ipc_rx_pthread(void *argv)
         return NULL;
     }
 
-    uint8_t data[RX_STRING_LEN] = {0};
+    //uint8_t data[RX_STRING_LEN] = {0};
 
     if (ipcfhal_send(&ipcf_ch, (const uint8_t*)CONTROL_MSG_START, strlen(CONTROL_MSG_START)) != 0)
     {
@@ -216,8 +219,10 @@ static void *ipc_rx_pthread(void *argv)
     pr_info_with_tag(MODULE_NAME,"Thread[%d] Ins[%u]Ch[%u] recv start!\n",arg->num, ipcf_ch.instance, ipcf_ch.id);
 
     while (g_thread_running) {
-        memset(data, 0, RX_STRING_LEN);
-        ret = hb_ipcfhal_recv(data, RX_STRING_LEN, timeout, &ipcf_ch);
+
+        //memset(data, 0, RX_STRING_LEN);
+        //ret = hb_ipcfhal_recv(data, RX_STRING_LEN, timeout, &ipcf_ch);
+        ret = hb_ipcfhal_recv(&mcu_flag, sizeof(mcu_flag), timeout, &ipcf_ch);
         
         if (ret != -IPCF_HAL_E_TIMEOUT && ret < 0) {
             printf("Thread[%d] Ins[%u]Ch[%u] recv failed: %d\n", arg->num, ipcf_ch.instance, ipcf_ch.id, ret);
@@ -231,10 +236,25 @@ static void *ipc_rx_pthread(void *argv)
             continue;
         }
 
+        if (ret == sizeof(mcu_flag)) 
+        {
+            printf("Thread[%d] Received flag from MCU: 0x%02X\n", arg->num, mcu_flag);
+            
+            // set the global flag to trigger TX thread to send data to MPU
+            if (mcu_flag == 0x01) { 
+                g_send_requested = 0x01;
+                printf("Thread[%d] Send request triggered to read link status\n", arg->num);
+            }
+            else if (mcu_flag == 0x02){
+                g_send_requested = 2u;
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
+            }
+        }
+
         if (rx_cnt <= 100)
         {
             printf("Thread[%d] receving payload length:%d\n", arg->num, ret);
-            printf("Thread[%d] received: %s\n", arg->num, reinterpret_cast<char*>(data));
+            //printf("Thread[%d] received: %s\n", arg->num, reinterpret_cast<char*>(data));
         }
         if (rx_cnt % SMP_100CNT == 1u)
         {
@@ -242,7 +262,7 @@ static void *ipc_rx_pthread(void *argv)
         }
         rx_cnt++;
 
-        memset(data, 0u, RX_STRING_LEN); 
+        //memset(data, 0u, RX_STRING_LEN); 
     }
 
     if (ipcfhal_send(&ipcf_ch, (const uint8_t*)CONTROL_MSG_STOP, strlen(CONTROL_MSG_START)) != 0)
@@ -399,27 +419,31 @@ static void *ipc_tx_pthread(void *argv)
 
     // setting test mode value
     int set_ret = set_test_mode(fd, test_mode_value);
-    if (set_ret < 0) 
-    {
-        printf("Thread[%d] Failed to set test mode: %d\n", arg->num, set_ret);
-        snprintf((char*)tx_data, sizeof(tx_data), "TestModeSetError:%d", set_ret);
-    } 
-    else
-    {
-        printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, test_mode_value);
-        
+    if (g_send_requested == 0x01){
+        if (set_ret < 0){
+            printf("Thread[%d] Failed to set test mode: %d\n", arg->num, set_ret);
+            snprintf((char*)tx_data, sizeof(tx_data), "TestModeSetError:%d", set_ret);
+        } 
+        else{
+            printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, test_mode_value);
+        }
+    }
+    else if (g_send_requested == 0x02){
         // reading link status information after setting test mode
         uint32_t link_status = 0;
         int link_status_ret = read_link_status(fd, &link_status);
-
         if (link_status_ret < 0) {
             snprintf((char*)tx_data, sizeof(tx_data), "TestMode:%u, LinkStatusError:%d", 
-                     test_mode_value, link_status_ret);
-        } else {
+                 test_mode_value, link_status_ret);
+        } 
+        else {
             snprintf((char*)tx_data, sizeof(tx_data), "TestMode:%u, LinkStatus:%u", 
                      test_mode_value, link_status);
             printf("Thread[%d] Link status read successfully: %u\n", arg->num, link_status);
         }
+    }
+    else{
+        // do nothing
     }
 
     // send the both the message on the TX channel
