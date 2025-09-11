@@ -38,8 +38,8 @@
 #include <ara/core/instance_specifier.h>
 #include <ara/exec/execution_client.h>
 #include <ara/log/logger.h>
-#include <ara/per/file_storage.h>
-#include <ara/per/key_value_storage.h>
+//#include <ara/per/file_storage.h>
+//#include <ara/per/key_value_storage.h>
 
 #include <chrono>
 #include <thread>
@@ -48,7 +48,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-using namespace ara::per;
+//using namespace ara::per;
 
 int main(int argc, char *argv[])
 {

@@ -35,7 +35,7 @@
               <SHORT-NAME>Processes</SHORT-NAME>
               <ELEMENTS>
                 <PROCESS>
-                  <SHORT-NAME>Proc_Exe_ota_app</SHORT-NAME>
+                  <SHORT-NAME>Proc_Exe_OTAClient</SHORT-NAME>
                   <ADMIN-DATA>
                     <SDGS>
                       <SDG GID="VRTE">

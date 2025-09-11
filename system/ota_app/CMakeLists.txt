@@ -3,7 +3,7 @@ set(EXE_APP_NAME "Exe_OTAClient")
 set(PROJECT_NAME ${EXE_APP_NAME})
 project(${PROJECT_NAME} LANGUAGES CXX)
 
-find_package(per-lib REQUIRED)
+#find_package(per-lib REQUIRED)
 find_package(exm-executionclient-lib REQUIRED)
 
 add_executable(${PROJECT_NAME} 
@@ -11,7 +11,7 @@ add_executable(${PROJECT_NAME}
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
-    ara::per
+    #ara::per
     ${EXM_EXECUTIONCLIENT_LIB_LIBRARIES}
     $<$<PLATFORM_ID:Linux>:rt> 
      $<$<PLATFORM_ID:Linux>:pthread>

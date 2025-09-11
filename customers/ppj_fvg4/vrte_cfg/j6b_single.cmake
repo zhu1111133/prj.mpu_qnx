@@ -336,13 +336,13 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # ota_app
     # ================================
     install(FILES
-        ${FLATCFG_DIR}/log_proc_exe_ota_app__prp_class1_SWCL_flatcfg.bin
+        ${FLATCFG_DIR}/log_proc_exe_otaclient__prp_class1_SWCL_flatcfg.bin
         DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/ota_app/etc/ecu-cfg"
         OPTIONAL
     )
 
     install(FILES
-        ${FLATCFG_DIR}/str_proc_exe_ota_app__prp_class1_SWCL_flatcfg.bin
+        ${FLATCFG_DIR}/str_proc_exe_otaclient__prp_class1_SWCL_flatcfg.bin
         DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/ota_app/etc/ecu-cfg"
         OPTIONAL
     )
