@@ -46,6 +46,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
 {
     std::ignore = meta_info;
     std::ignore = cancellation_handler;
+    uint8_t value = 0x0;
 
     std::cout << "[INFO] Read operation called - reading ifd_cmd from dwceqos driver" << std::endl;
 
@@ -63,62 +64,18 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
         
         //  read the current driver state
         ifd.ifd_cmd = DWCEQOS_CMD_LINKSTATUS;
-        ifd.ifd_len = 0;
-        ifd.ifd_data = NULL;
+        ifd.ifd_len = sizeof(uint8_t);
+        ifd.ifd_data = &value;
 
         if (ioctl(fd, SIOCGDRVSPEC, &ifd) < 0) 
         {
             std::cout << "[ERROR] SIOCGDRVSPEC failed: " << strerror(errno) << std::endl; 
-
-            if(errno == EBADF)
-            {
-                output.value = EBADF;
-            }
-            else if(errno == EFAULT)
-            {
-                output.value = EFAULT;
-            }
-            else if(errno == EINVAL)
-            {
-                output.value = EINVAL;
-            }
-            // //else if(error == ENOTTY)
-            // {
-            //     output.value = ENOTTY;
-            // }
-            // else if(error == EPERM)
-            // {
-            //     output.value = EPERM;
-            // }
-            // else if(error == EINTR)
-            // {
-            //     output.value = EINTR;
-            // }
-            // else if(error == EIO)
-            // {
-            //     output.value = EIO;
-            // }
-            // else if(error == ENOLINK)
-            // {
-            //     output.value = ENOLINK;
-            // }
-            // else if(error == ENXIO)
-            // {
-            //     output.value = ENXIO;
-            // }
-            // else if(error == ENODEV)
-            // {
-            //     output.value = ENODEV;
-            // }
-            else
-            {
-                output.value = 0xFE;
-            }
+            output.value = 0xFE;
         } 
         else 
         {
             std::cout << "[INFO] Successfully read ifd_cmd: " << ifd.ifd_cmd << std::endl;
-            output.value = static_cast<uint8_t>(ifd.ifd_cmd & 0xFF);
+            output.value = value;
         }
         close(fd);
     }
