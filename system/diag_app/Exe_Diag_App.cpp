@@ -355,10 +355,10 @@ static void *ipc_tx_pthread(void *argv)
     ipcfhal_chan_t ipcf_ch;
     const char *json_path = g_ctx.ipcfhal_config;
     th_arg_t* arg = (th_arg_t*)argv;
-    uint8_t tx_data[100] = {0};
+    uint8_t tx_data[30] = {0};
     uint32_t fail_cnt = 0u;
-    uint32_t test_mode_value = 1; // Example test mode value to set
-    bool status_sent = false; // Flag to track if status has been sent
+    uint32_t test_mode_value = 1; // test mode value
+    bool status_sent = false; // MPU To MCU status flag check
 
     printf("Thread[%d] started on channel: %s\n", arg->num, arg->device);
 
