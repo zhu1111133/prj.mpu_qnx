@@ -31,16 +31,16 @@ steps:
 - ${{ if ne(parameters.VARIANT.build.setup_env, 'none') }}:
   - template: ${{ parameters.VARIANT.build.setup_env }}
 
-# - task: Cache@2
-#   inputs:
-#     key: '"ccache" | "$(Agent.OS)" | "$(Build.SourceBranchName)" | "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/.ccache/ccache.conf"'
-#     restoreKeys: |
-#       "ccache" | "$(Agent.OS)" | "$(Build.SourceBranchName)"
-#       "ccache" | "$(Agent.OS)"
-#       "ccache"
-#     path: "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/.ccache"
-#     cacheHitVar: CACHE_RESTORED
-#   displayName: 'Cache .ccache folder for branch $(Build.SourceBranchName)'
+- task: Cache@2
+  inputs:
+    key: '"ccache" | "$(Agent.OS)" | "$(Build.SourceBranchName)" | "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/.ccache/ccache.conf"'
+    restoreKeys: |
+      "ccache" | "$(Agent.OS)" | "$(Build.SourceBranchName)"
+      "ccache" | "$(Agent.OS)"
+      "ccache"
+    path: "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/.ccache"
+    cacheHitVar: CACHE_RESTORED
+  displayName: 'Cache .ccache folder for branch $(Build.SourceBranchName)'
 
 - bash: |
     set -exo pipefail
@@ -71,23 +71,23 @@ steps:
   displayName: Coverity full check ${{ parameters.VARIANT.name }}
   continueOnError: true
 
-# - bash: |
-#     set -exo pipefail
-#     # Search and replace in all compile_commands.json files in the chipcode directory
-#     find $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
-#       echo "Processing: $file"
-#       # sed -i '/\.dir\/$(Build.Repository.LocalPath)/!s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g' "$file"
-#       sed -i "s|.dir/*$(Build.Repository.LocalPath)|###TEMP###|g; s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g; s|###TEMP###|.dir$(Build.Repository.LocalPath)|g" "$file"
-#     done
-#   displayName: Replace current agent directory in compile_commands.json boschadpter components with placeholder
-#   continueOnError: true
+- bash: |
+    set -exo pipefail
+    # Search and replace in all compile_commands.json files in the chipcode directory
+    find $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
+      echo "Processing: $file"
+      # sed -i '/\.dir\/$(Build.Repository.LocalPath)/!s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g' "$file"
+      sed -i "s|.dir/*$(Build.Repository.LocalPath)|###TEMP###|g; s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g; s|###TEMP###|.dir$(Build.Repository.LocalPath)|g" "$file"
+    done
+  displayName: Replace current agent directory in compile_commands.json boschadpter components with placeholder
+  continueOnError: true
 
-# - bash: |
-#     set -exo pipefail
-#     # Combine all compile_commands.json files into one using the script
-#     $(COMPILE_COMMANDS_COMBINE_SCRIPT) "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
-#   displayName: Combine all compile_commands.json files inside boschadpter into one
-#   continueOnError: true
+- bash: |
+    set -exo pipefail
+    # Combine all compile_commands.json files into one using the script
+    $(COMPILE_COMMANDS_COMBINE_SCRIPT) "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
+  displayName: Combine all compile_commands.json files inside boschadpter into one for archiving
+  continueOnError: true
 
 - bash: |
     set -exo pipefail
