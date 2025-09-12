@@ -1,5 +1,5 @@
 {
-  "COVERITY_COMMIT_URL": "commit://abt-coverity1.de.bosch.com:8443",
+  "COVERITY_COMMIT_URL": "commit://abt-coverity1.de.bosch.com:9091",
   "COV_ANALYZE_OPTION_LIST": [
     "--all",
     "--enable-callgraph-metrics",
