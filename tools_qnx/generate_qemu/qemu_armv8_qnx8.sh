@@ -17,24 +17,6 @@ function CREATE-TAP-IF {
 function ADD-IF-TO-BRIDGE {
     TAP_NAME="$1"
     BR_NAME="$2"
-    # Check if the bridge br_qemu already exists
-if ip link show $BR_NAME &> /dev/null; then
-    echo "Bridge $BR_NAME already exists. Skipping creation and configuration."
-else
-    echo "Bridge $BR_NAME does not exist. Creating and configuring it..."
-
-    # Create the bridge interface
-    sudo ip link add $BR_NAME type bridge
-    echo "Bridge $BR_NAME created."
-
-    # Assign IP address to the bridge
-    sudo ip addr add 10.43.0.1/24 dev $BR_NAME
-    echo "IP address 10.43.0.1/24 assigned to $BR_NAME."
-
-    # Bring the bridge interface up
-    sudo ip link set $BR_NAME up
-    echo "$BR_NAME brought up."
-fi    
     sudo brctl addif $BR_NAME $TAP_NAME
 }
 
@@ -78,13 +60,13 @@ QNX_IFS=output/rb_arm64qemu.ifs
  
 # ------------------------------------------
 # QEMU user network settings
-NETWORK=10.43.0    # This subnet must match the subnet of "--ip=..." value of mkqnximage!
+NETWORK=192.168.115   # This subnet must match the subnet of "--ip=..." value of mkqnximage!
 HOST_SSH_PORT=2210
 HOST_QCONN_PORT=8010
 HOST_DLT_PORT=3500
 HOST_DOIP_PORT=13410
-VM_IP=$NETWORK.28
- 
+VM_IP=$NETWORK.15
+TAP0_INET="172.168.0.3/16"
 }
 # ------------------------------------------
 # Launch QEMU
@@ -118,11 +100,10 @@ function MAIN-FUNCTION {
     # create tap interface : tap0
     # tap0 (Linux) : used uC-uP communication (vEth), visible as vt1 in QNX
     TAP0="tap0"
-    TAP0_INET="10.43.0.1/24"
     CREATE-TAP-IF $TAP0 $TAP0_INET
 
     # add tap0 interface to docker0 bridge
-    DOCKER0="br_qemu"
+    DOCKER0="docker0"
     ADD-IF-TO-BRIDGE $TAP0 $DOCKER0
 
     # create shm file only to set access right
