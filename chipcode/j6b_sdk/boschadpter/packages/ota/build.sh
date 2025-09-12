@@ -1,75 +1,106 @@
 #!/bin/bash
 
-echo "Build OTA package..."
+echo "Build ota_app package..."
 
 . core-utils.sh
 
-TARGET_COMP_NAME="ota"
-TARGET_COMP_DIR="/opt"
+TARGET_COMP_DIR="../../system/ota_app"
+
 
 function setup_env() {
-	echo "$HR_TOP_DIR/out/tmp_environment_variables.sh"
+    echo "$HR_TOP_DIR/out/tmp_environment_variables.sh"
 
-	if [ -e $HR_TOP_DIR/out/tmp_environment_variables.sh ]; then
-		echo "source tmp environment variables ..."
-		source $HR_TOP_DIR/out/tmp_environment_variables.sh
-	fi
+    if [ -e "$HR_TOP_DIR/out/tmp_environment_variables.sh" ]; then 
+        echo "source tmp environment variables ..."
+        source "$HR_TOP_DIR/out/tmp_environment_variables.sh" 
+    fi
 
-	set_out_path
+    set_out_path
 }
 
 function clean() {
-	echo "Clean the build directory..."
-    rm -rf ${OUT_DIR}
-
-    if [ -d ./_log ];then
-        rm -rf ./_log
+    echo "Clean the build directory..."
+    rm -rf "${OUT_DIR}" 
+    if [ -d "./_log" ]; then
+        rm -rf "./_log"
     fi
 }
 
+function install_package()
+{
+   mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/ota_app
+   cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/* ${RB_INSTALL_PATH}/opt/
+}
+
 function build_all() {
-	# options
-	echo "Start building all ..."
+    # options
+    echo "Start building all ..."
+    #TARGET_ARCHITECTURE=$RB_TARGET_ARCHITECTURE
 
-	export BUILD_OPTIONS="-experimental"
+    export BUILD_OPTIONS="-experimental"
+    
+    set -e -o pipefail
+    
+    vrteb.sh install -o "$OUT_DIR"  -s "$(pwd)" $BUILD_OPTIONS -a "$VRTEB_ARCH" 
 
-	echo "ROOT_PROJECT_PATH: ${ROOT_PROJECT_PATH}"
-	
-	set -e -o pipefail
-	
-	vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a $VRTEB_ARCH --cb
+    if [ $? -eq 0 ]; then
+       install_package
+    fi
 }
 
 function post_build() {
-	echo "Install binary and configuration files ..."
-    #TODO: update me
-	mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/otaclient/bin/
-	mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/vpkgmanager/bin/
-	mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/pkgmanager/bin/
-	mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/flashadapter/bin/
-	mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/swupdate/
-	mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/liteapp/
-    mkdir -p ${TARGET_DEPLOY_DIR}/recoverytool
 
-	cp -rf ${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/otaclient/bin/*  ${RB_INSTALL_PATH}/opt/app/otaclient/bin/
-	cp -rf ${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/vpkgmanager/bin/*  ${RB_INSTALL_PATH}/opt/app/vpkgmanager/bin/
-	cp -rf ${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/pkgmanager/bin/*  ${RB_INSTALL_PATH}/opt/app/pkgmanager/bin/
-	cp -rf ${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/flashadapter/bin/*  ${RB_INSTALL_PATH}/opt/app/flashadapter/bin/
-	cp -rf ${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/swupdate/*  ${RB_INSTALL_PATH}/opt/app/swupdate/
-	cp -rf ${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/liteapp/*  ${RB_INSTALL_PATH}/opt/app/liteapp/
-    cp -rf ${OUT_DIR}/_bin_$VRTEB_ARCH/recoverytool/*  ${RB_INSTALL_PATH}/recoverytool/
+    echo "Install binary and configuration files ..."
+    SRC_DIR=`pwd`
+    cp -r "$SRC_DIR/DEBIAN" "$OUT_DIR" 
+
+    export MODULE_NAME=ota
+    MODULE_RUNTIME_DIR="${OUT_DIR}/${MODULE_NAME}_runtime"
+    MODULE_DEV_DIR="${OUT_DIR}/${MODULE_NAME}_dev"
+
+    if [ "${HB_PKG_VRTE_RUNTIME_DEB}" == "y" ]; then
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/ota_app/bin"
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/ota_app/etc"
+
+        # Copy binaries
+        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/ota_app/bin/"* "${MODULE_RUNTIME_DIR}/opt/app/ota_app/bin"
+        
+        #cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/ota_app/etc/"* "${MODULE_RUNTIME_DIR}/opt/app/ota_app/etc"
+
+        mk_deb_package.py --name "${MODULE_NAME}" \
+                --pkg_type runtime \
+                --control "${OUT_DIR}/DEBIAN/control" \
+                --ori_dir "${MODULE_RUNTIME_DIR}" \
+                --out_dir "${PRODUCT_DEB_DIR}"
+    fi
+
+    if [ "${HB_PKG_VRTE_DEV_DEB}" == "y" ]; then
+        mkdir -p "${MODULE_DEV_DIR}/opt/app/ota_app/bin"
+        mkdir -p "${MODULE_DEV_DIR}/opt/app/ota_app/etc"
+
+        # Copy binaries
+        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/ota_app/bin/"* "${MODULE_DEV_DIR}/opt/app/ota_app/bin"
+        
+        #cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/ota_app/etc/"* "${MODULE_DEV_DIR}/opt/app/ota_app/etc"
+
+        mk_deb_package.py --name "${MODULE_NAME}" \
+                --pkg_type dev \
+                --control "${OUT_DIR}/DEBIAN/control" \
+                --ori_dir "${MODULE_DEV_DIR}" \
+                --out_dir "${PRODUCT_DEB_DIR}"
+    fi
 }
 
 setup_env
 
 cmd=$1
 if [ "$cmd" = "clean" ]; then
-	echo "Start to clean"
-	clean
+    echo "Start to clean"
+    clean
 elif [ "$cmd" = "all" ]; then
-	echo "Start to build"
-	build_all
-	post_build
+    echo "Start to build"
+    build_all
+    post_build
 else
-	echo "Nothing happended"
+    echo "Nothing happended"
 fi

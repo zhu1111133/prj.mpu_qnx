@@ -40,10 +40,12 @@ file(GLOB_RECURSE DIAG_APP "${EXECUTION_TARGET_PREFIX}/executable/diag_app/Compo
 
 file(GLOB_RECURSE ARACOM_GW "${EXECUTION_TARGET_PREFIX}/executable/aracom_gw/Components/*.arxml")
 
+file(GLOB_RECURSE OTA_APP "${EXECUTION_TARGET_PREFIX}/executable/ota_app/*.arxml")
+
 #remove all arxml files from stm-aap-state-manager-project
 # This is VERY project specific!
 #set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON} ${INTERFACES_ALL} ${SAMPLEAPP} ${IT_UsrDocMethod} ${MDIAG} ${ESM} ${ESMTEST} ${EVM} ${EVMTest} ${EINC_SERVER} ${LCM} ${APP_MONITOR} ${Timesync} ${Thermal} ${LogServer} ${VARIANT} ${OTA_CLIENT} ${VEHICLE_DRIVER} ${VEHICLE_STATE_MANAGER} ${DSSAD} ${SECM} ${SOMEIP_ETS} ${PKG_MANAGER} ${VPKG_MANAGER} ${FLASH_ADAPTER} ${FDBUS} ${PESME} ${HWMONITOR} ${PESME_IF} ${DV_DIAG})
-set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON} ${DIAG_APP} ${ARACOM_GW})
+set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON} ${DIAG_APP} ${ARACOM_GW} ${OTA_APP})
 
 #list(REMOVE_ITEM APPS_ARXML "${ROOT_PROJECT_PATH}/com/vrte/interfaces/PHMContributions_W3_Master.arxml")
 #list(REMOVE_ITEM APPS_ARXML "${ROOT_PROJECT_PATH}/com/vrte/interfaces/PhmRecoveryNotificationMapping_W3_Master.arxml")
@@ -327,6 +329,21 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     install(FILES
         ${FLATCFG_DIR}/log_proc_exe_diag_app__prp_class1_SWCL_flatcfg.bin
         DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/diag_app/etc/ecu-cfg"
+        OPTIONAL
+    )
+
+    # ================================
+    # ota_app
+    # ================================
+    install(FILES
+        ${FLATCFG_DIR}/log_proc_exe_otaclient__prp_class1_SWCL_flatcfg.bin
+        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/ota_app/etc/ecu-cfg"
+        OPTIONAL
+    )
+
+    install(FILES
+        ${FLATCFG_DIR}/str_proc_exe_otaclient__prp_class1_SWCL_flatcfg.bin
+        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/ota_app/etc/ecu-cfg"
         OPTIONAL
     )
 	
