@@ -246,7 +246,7 @@ static void *ipc_rx_pthread(void *argv)
                 printf("Thread[%d] Send request triggered to read link status\n", arg->num);
             }
             else if (mcu_flag == 0x02){
-                g_send_requested = 2u;
+                g_send_requested = 0x02;
                 printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
             }
         }
@@ -456,8 +456,8 @@ static void *ipc_tx_pthread(void *argv)
         status_sent = true;
     }
 
-    // waiting for the main thread to close
-    while (g_thread_running) {
+    // waiting flag from Rx thread 
+    while (g_thread_running && g_send_requested == 0) {
         usleep(100000); // sleep for 0.1seconds 
     }
 
