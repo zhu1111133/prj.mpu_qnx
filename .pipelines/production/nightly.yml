@@ -83,7 +83,7 @@ parameters:
           pool: default_pool
           qac_variants: ["ppj_fvg4_CPP"]
         coverity:
-          enabled: false
+          enabled: true
           setup_env: ../../../../custom/jobs/sca/coverity/setup_env_coverity.yml
           docker_image: default_image
           pool: onprem_pool
@@ -110,9 +110,9 @@ stages:
   - template: ../lib/custom/stages/build/build.yml
     parameters:
       VARIANT: ${{ variant }}
-  # - template: ../lib/sofa/stages/sca/sca_full.yml
-  #   parameters:
-  #     VARIANT: ${{ variant }}
+  - template: ../lib/sofa/stages/sca/sca_full.yml
+    parameters:
+      VARIANT: ${{ variant }}
   # - template: ../lib/sofa/stages/sca/sca_baseline.yml
   #   parameters:
   #     VARIANT: ${{ variant }}

@@ -1,11 +1,11 @@
 {
-  "COVERITY_COMMIT_URL": "commit://abt-coverity1.de.bosch.com:9090",
+  "COVERITY_COMMIT_URL": "https://abt-coverity1.de.bosch.com",
   "COV_ANALYZE_OPTION_LIST": [
     "--all",
     "--enable-callgraph-metrics",
     "--aggressiveness-level high"
      ],
-  "CODEOWNERS_FILE": "CODEOWNERS",
+  "CODEOWNERS_FILE": "CODEOWNERS.txt",
   "COVERITY_CLEANUP_ON_CREATE": "true",
   "ONLY_LAST_TEAM" : true,
   "COVERITY_EXPORT_FORMATS": "all",
@@ -21,13 +21,13 @@
   "TRIAGE_STORE": "Default Triage Store",
   "WEBAPI_PROJECT_NAME": "MPC4.prj.mpu_qnx",
   "WEBAPI_URL": "https://abt-coverity1.de.bosch.com:8443/",
-  "jetour_qnx": {
-      "COMPILE_COMMANDS_JSON": "./build/jetour_qnx/compile_commands_combined.json",
+  "ppj_fvg4": {
+      "COMPILE_COMMANDS_JSON": "./build/ppj_fvg4/compile_commands_combined.json",
       "USE_COMPILE_COMMANDS_JSON": "true",
       "COMPILER_LIST": [
         "--compiler qcc --comptype qnxcc --template"
       ],
-      "COVERITY_COMMIT_STREAM": "jetour_qnx",
-      "COVERITY_PROJECT_PATH": "./build/jetour_qnx/coverity"
+      "COVERITY_COMMIT_STREAM": "ppj_fvg4",
+      "COVERITY_PROJECT_PATH": "./build/ppj_fvg4/coverity"
     }
    }

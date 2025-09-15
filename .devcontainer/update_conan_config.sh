@@ -18,12 +18,12 @@ popd > /dev/null
 conan_version=$(conan --version | awk '{print $3}')
 conan_major_version=$(echo "$conan_version" | cut -d'.' -f1)
 
-if [ "$conan_major_version" -eq 2 ]; then
-    echo "[INFO] Detected conan version 2 ($conan_version)"
-else
-    echo "[ERROR] Unsupported major version: $conan_major_version"
-    exit 1
-fi
+# if [ "$conan_major_version" -eq 2 ]; then
+#     echo "[INFO] Detected conan version 2 ($conan_version)"
+# else
+#     echo "[ERROR] Unsupported major version: $conan_major_version"
+#     exit 1
+# fi
 CONAN_CONF_FILE="${GIT_ROOT_DIR}/conanconf_version.txt"
 # project config file containing conan config url of the project
 CONAN_CONF_URL_CONFIG=$SCRIPTDIR/config/conan-config-url.txt
