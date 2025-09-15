@@ -109,10 +109,10 @@ BEGIN noncached_v130
 END noncached_v130
 
 BEGIN ipcfnoncached
-0xB4000000: sysram : ipcfnoncached : 0x800000 : writable, uncached ;
- ipcfnoncached_0 : C : 0xB4000000 - 0xB47FFFFF : .ipcfhalmem;
+0xB4000000: sysram : ipcfnoncached : 0x400000 : writable, uncached ;
+ ipcfnoncached_0 : C : 0xB4000000 - 0xB43FFFFF : .ipcfhalmem;
 END ipcfnoncached
 
 BEGIN sysram2
-0xb4800000: sysram : sysram2 : 0x4B800000 : writable ;
+0xb4400000: sysram : sysram2 : 0x4BC00000 : writable ;
 END sysram2

@@ -50,7 +50,7 @@ int32_t hobot_uio_init()
     struct platform_device *pdev;
     pdev = qnx_drv_register_device(NULL, "hobot-uio", hobot_uio_probe);
 	if (pdev == NULL) {
-		pr_info("hobot uio probe failed\n");
+		pr_warn("hobot uio probe Empty! Check DTS!\n");
         return -1;
 	}
     return 0;

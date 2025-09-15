@@ -20,6 +20,9 @@
 #define IMX623_VMAX_OFFSET	0x8a70
 #define IMX623_DEF_VMAX		0x06d6
 
+#define IMX623_MODE_SEL		0x8a00
+#define IMX623_DEFAULT_MODE	0x1d
+
 #define IMX623_SP1          (0x9C08)    /* SP1 exposure time [31:0] */
 #define IMX623_SP2          (0x9C10)    /* SP2 exposure time [31:0] */
 #define FME_SENSAGAIN       (0x9C18)    /* SP1_HCG again [9:0] */
@@ -178,11 +181,13 @@ static uint32_t imx623_fme_shtval_unit[] = {
 static uint32_t imx623_stream_on_setting[] = {
 	0xBEF0, 0x53, /* MODE_SET_F_LOCK unlock */
 	0x8A01, 0x80, /* MODE_SET_F [15] streaming state */
+	IMX623_DELAY_FLAG, 0x14,
 };
 
 static uint32_t imx623_stream_off_setting[] = {
 	0xBEF0, 0x53, /* MODE_SET_F_LOCK unlock */
 	0x8A01, 0x00, /* MODE_SET_F [15] start-up state */
+	IMX623_DELAY_FLAG, 0x28,
 };
 
 static uint32_t imx623_crop_setting[] = {
@@ -680,6 +685,11 @@ static uint32_t unlock_flash_write_setting[] = {
     IMX623_DELAY_FLAG, 0x0A,
     0x8A12, 0x0A,
     IMX623_DELAY_FLAG, 0x0A,
+};
+
+uint32_t imx623_vc_setting[] = {
+	0xBDFA, 0x02,
+	0xBE01, 0x00,
 };
 
 #endif  // UTILITY_SENSOR_INC_IMX623STD_SETTING_H_

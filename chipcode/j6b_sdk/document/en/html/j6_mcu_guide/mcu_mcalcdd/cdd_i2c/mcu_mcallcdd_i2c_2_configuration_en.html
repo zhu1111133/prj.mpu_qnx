@@ -49,7 +49,7 @@
     <title>3.21.3. Configuration Descriptions</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -337,7 +337,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
       
     
     </li>
@@ -534,7 +534,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -613,7 +634,7 @@
             
   <section id="configuration-descriptions">
 <h1 id="j6-mcu-guide-mcu-mcalcdd-cdd-i2c-mcu-mcallcdd-i2c-2-configuration-en--page-root"><span class="section-number">3.21.3. </span>Configuration Descriptions<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-cdd-i2c-mcu-mcallcdd-i2c-2-configuration-en--page-root" title="Link to this heading">¶</a></h1>
-<p>This chapter describes all configuration parameters related to the I2C module, including those required by I2C module standard and additional configuration options provided by the J6X chip features.
+<p>This chapter describes all configuration parameters related to the I2c module, including those required by I2c module standard and additional configuration options provided by the J6X chip features.
 <cite>I2c_cfg.h</cite> primarily includes macro switches for all functions and the definition of symbolic names.</p>
 <section id="configuration-concept">
 <h2 id="configuration-concept"><span class="section-number">3.21.3.1. </span>Configuration Concept<a class="headerlink" href="#configuration-concept" title="Link to this heading">¶</a></h2>
@@ -861,7 +882,7 @@ Parameters</strong></p></td>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td><p>Activating this parameter allows the I2C module to operate in User Mode, implementing the
+<td><p>Activating this parameter allows the I2c module to operate in User Mode, implementing the
 following adjustments: a) Modification of REG_PROT settings to enable access to protected
 registers from user mode by changing the UAA bit in REG_PROT_GCR to 1, when applicable.
 b) Employment of ‘trusted calls’ stubs for any internal functions that necessitate supervisor
@@ -953,8 +974,8 @@ Name</strong></p></th>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td><p>By mapping the I2C driver to zero or more ECUC partitions, making the module API available in these
-partitions, the I2C driver will run independently in each partition.</p></td>
+<td><p>By mapping the I2c driver to zero or more ECUC partitions, making the module API available in these
+partitions, the I2c driver will run independently in each partition.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Configuration
 Parameters</strong></p></td>
@@ -1085,8 +1106,8 @@ Parameters</strong></p></td>
 <tbody>
 <tr class="row-even"><td><p><strong>Description</strong>
 <strong>Description</strong></p></td>
-<td><p>Parameter configuration maps a single I2C channel to zero or one ECUC partition. The referenced
-ECUC partition is a subset of the ECUC partition mapped by the I2C driver.</p></td>
+<td><p>Parameter configuration maps a single I2c channel to zero or one ECUC partition. The referenced
+ECUC partition is a subset of the ECUC partition mapped by the I2c driver.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
 <td><p>Horizon Robotics specification</p></td>
@@ -1217,7 +1238,7 @@ ECUC partition is a subset of the ECUC partition mapped by the I2C driver.</p></
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

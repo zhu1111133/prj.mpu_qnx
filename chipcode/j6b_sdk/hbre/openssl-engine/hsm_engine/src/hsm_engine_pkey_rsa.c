@@ -1083,7 +1083,7 @@ static int hsm_engine_pkey_rsa_ctrl_str(EVP_PKEY_CTX *ctx, const char *type, con
     return -2;
 }
 
-static int hsm_engine_pkey_rsa_copy(EVP_PKEY_CTX *dst, const EVP_PKEY_CTX *src)
+static int hsm_engine_pkey_rsa_copy(EVP_PKEY_CTX *dst, EVP_PKEY_CTX *src)
 {
 	EVP_PKEY_free(dst->pkey);
 	dst->pkey = NULL;

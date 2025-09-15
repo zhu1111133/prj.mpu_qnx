@@ -73,18 +73,20 @@ static int hsm_provider_pkey_ec_derive_init(hsm_asym_ec *hsm_ecdh, hb_kpp_config
 
 	keyid = hsm_ecdh->keyid;
 
-	memset(config, 0, sizeof(hb_kpp_config));
-	config->own_key = (uint8_t *)&keyid;
-	config->own_keylen = (uint32_t)sizeof(keyid);
-	config->algo = algo;
+    if ((hsm_ecdh->flag & HSM_CRYPTO_CTX_FLAG_INIT_DONE) == 0U) {
+        memset(config, 0, sizeof(hb_kpp_config));
+        config->own_key = (uint8_t *)&keyid;
+        config->own_keylen = (uint32_t)sizeof(keyid);
+        config->algo = algo;
 
-	ret = (int)hb_kpp_init(&hsm_ecdh->context, config);
-	if (ret) {
-		Log_Error("[%s:%d] init ec derive fail with error code 0x%x\n", __func__, __LINE__, ret);
-		return -1;
-	}
+        ret = (int)hb_kpp_init(&hsm_ecdh->context, config);
+        if (ret) {
+            Log_Error("[%s:%d] init ec derive fail with error code 0x%x\n", __func__, __LINE__, ret);
+            return -1;
+        }
 
-	hsm_ecdh->flag = HSM_CRYPTO_CTX_FLAG_INIT_DONE;
+        hsm_ecdh->flag = HSM_CRYPTO_CTX_FLAG_INIT_DONE;
+    }
 
 	return 1;
 }
@@ -92,9 +94,9 @@ static int hsm_provider_pkey_ec_derive_init(hsm_asym_ec *hsm_ecdh, hb_kpp_config
 /**
  * @NO{S06EXXCXXU}
  * @ASIL{QM}
- * @brief Get the algo from mdname object
+ * @brief Get the algo from gpname object
  *
- * @param[in] mdname: The mdname object
+ * @param[in] gpname: The gpname object
  * @param[out] algo: The algo of ecdh
  *
  * @retval 1: success* @retval others: fail
@@ -107,25 +109,94 @@ static int hsm_provider_pkey_ec_derive_init(hsm_asym_ec *hsm_ecdh, hb_kpp_config
  * @callergraph
  * @design
  */
-static int get_algo_from_mdname(const char *mdname, uint32_t *algo)
+static int get_algo_from_gpname(const char *gpname, uint32_t *algo)
 {
     int ret;
 
-    if (strcmp(mdname, HSM_PROVIDER_ECC_ECDH_P256) == 0) {
+    if (strcmp(gpname, HSM_PROVIDER_ECC_ECDH_P256) == 0) {
 		*algo = TA_ALGO_ECDH_P256;
         ret = 1;
-    } else if (strcmp(mdname, HSM_PROVIDER_ECC_ECDH_P384) == 0) {
+    } else if (strcmp(gpname, HSM_PROVIDER_ECC_ECDH_P384) == 0) {
 		*algo = TA_ALGO_ECDH_P384;
         ret = 1;
-    } else if (strcmp(mdname, HSM_PROVIDER_ECC_ECDH_P521) == 0) {
+    } else if (strcmp(gpname, HSM_PROVIDER_ECC_ECDH_P521) == 0) {
 		*algo = TA_ALGO_ECDH_P521;
         ret = 1;
     } else {
-        Log_Error("[%s,%d] Not support %s\n", __func__, __LINE__, mdname);
+        Log_Error("[%s,%d] Not support %s\n", __func__, __LINE__, gpname);
         ret = 0;
     }
 
     return ret;
+}
+
+/**
+ * @NO{S06EXXCXXU}
+ * @ASIL{QM}
+ * @brief Ecdh deal params
+ *
+ * @param[in] pecdhctx: The context of new ecdh
+ * @param[in] params: The input params
+ *
+ * @retval 1: success* @retval others: fail
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static int ecdh_deal_params(PROV_ECDH_CTX *pecdhctx, const OSSL_PARAM params[])
+{
+    size_t max_len = INT_MAX;
+    size_t sz = 0;
+    void *vp = NULL;
+    const OSSL_PARAM *p;
+	hsm_asym_ec *hsm_ecdh;
+
+    hsm_ecdh = &pecdhctx->hsm_ecdh;
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_PRIV_KEY);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(&hsm_ecdh->keyid, vp, sz);
+        free_vp(&vp);
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_GROUP_NAME);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        memset(pecdhctx->group_name, 0, sizeof(pecdhctx->group_name));
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(pecdhctx->group_name, vp, sz);
+        free_vp(&vp);
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_PUB_KEY);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(&hsm_ecdh->peer_keyid, vp, sz);
+        free_vp(&vp);
+    }
+
+    return 1;
 }
 
 /**
@@ -151,71 +222,36 @@ static int get_algo_from_mdname(const char *mdname, uint32_t *algo)
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int ecdh_init(void *vpecdhctx, void *vecdh, const OSSL_PARAM params[])
 {
-    size_t max_len = INT_MAX;
-    size_t sz = 0;
-    void *vp = NULL;
+	int ret;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     PROV_ECDH_CTX *pecdhctx = (PROV_ECDH_CTX *)vpecdhctx;
-    const OSSL_PARAM *p;
-	hsm_asym_ec *hsm_ecdh;
 	uint32_t ecc_algo;
-	hb_kpp_config kpp_config;
-	int ret;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    HSM_ECC_KEY *ecdh_key = (HSM_ECC_KEY *)vecdh;
 
     if (vpecdhctx == NULL || vecdh == NULL) {
 		Log_Error("[%s:%d] null parameter %p %p\n", __func__, __LINE__, vpecdhctx, vecdh);
 		return 0;
 	}
 
-    hsm_ecdh = &pecdhctx->hsm_ecdh;
-    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_PRIV_KEY);
-    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-    if (p != NULL && p->data != NULL && p->data_size != 0) {
-        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
-            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
-            return 0;
-        }
-        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
-	    memcpy(&hsm_ecdh->keyid, vp, sz);
-        free_vp(&vp);
-    }
-    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_GROUP_NAME);
-    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-    if (p != NULL && p->data != NULL && p->data_size != 0) {
-        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
-            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
-            return 0;
-        }
-        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
-	    memcpy(pecdhctx->group_name, vp, sz);
-        free_vp(&vp);
-    }
-    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_PUB_KEY);
-    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-    if (p != NULL && p->data != NULL && p->data_size != 0) {
-        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
-            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
-            return 0;
-        }
-        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
-	    memcpy(&hsm_ecdh->peer_keyid, vp, sz);
-        free_vp(&vp);
+    pecdhctx->hsm_ecdh.keyid = ecdh_key->hsm_ec.keyid;
+    pecdhctx->hsm_ecdh.peer_keyid = ecdh_key->hsm_ec.peer_keyid;
+    if (ecdh_key->gname_set == 1) {
+        memcpy(pecdhctx->group_name, ecdh_key->group_name, sizeof(pecdhctx->group_name));
     }
 
-    ret = get_algo_from_mdname((const char *)pecdhctx->group_name, &ecc_algo);
+    ret = ecdh_deal_params(pecdhctx, params);
+    if (1 != ret) {
+        Log_Error("[%s:%d] ecdh deal params failed\n", __func__, __LINE__);
+        return 0;
+    }
+
+    ret = get_algo_from_gpname((const char *)pecdhctx->group_name, &ecc_algo);
     if (ret <= 0) {
         Log_Error("[%s,%d] get type md failed\n", __func__, __LINE__);
         return 0;
     }
-
-    ret = (int)hsm_provider_pkey_ec_derive_init(hsm_ecdh, &kpp_config, ecc_algo);
-	if (ret != 1) {
-		Log_Error("[%s:%d] init ec derive fail with error code 0x%x\n", __func__, __LINE__, ret);
-		return 0;
-	}
+    pecdhctx->ecc_algo = ecc_algo;
 
     return 1;
 }
@@ -246,13 +282,6 @@ static void ecdh_freectx(void *vpecdhctx)
 {
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     PROV_ECDH_CTX *pecdhctx = (PROV_ECDH_CTX *)vpecdhctx;
-	hsm_asym_ec *hsm_ecdh;
-
-    hsm_ecdh = &pecdhctx->hsm_ecdh;
-    if (hsm_ecdh->flag & HSM_CRYPTO_CTX_FLAG_INIT_DONE) {
-        hb_kpp_destroy(&hsm_ecdh->context);
-        hsm_ecdh->flag = 0;
-	}
 
     OPENSSL_free(pecdhctx);
 }
@@ -283,10 +312,10 @@ static void *ecdh_dupctx(void *vpecdhctx)
     //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     dstctx = OPENSSL_zalloc(sizeof(*srcctx));
-    if (dstctx == NULL)
+    if (dstctx == NULL) {
         return NULL;
-
-    *dstctx = *srcctx;
+    }
+    memcpy(dstctx, srcctx, sizeof(*srcctx));
 
     return dstctx;
 }
@@ -311,25 +340,24 @@ static void *ecdh_dupctx(void *vpecdhctx)
  */
 static int ecdh_set_ctx_params(void *vpecdhctx, const OSSL_PARAM params[])
 {
+    int ret;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-    PROV_ECDH_CTX *pectx = (PROV_ECDH_CTX *)vpecdhctx;
+    PROV_ECDH_CTX *pecdhctx = (PROV_ECDH_CTX *)vpecdhctx;
 
-    if (pectx == NULL)
+    ret = ecdh_deal_params(pecdhctx, params);
+    if (1 != ret) {
+        Log_Error("[%s:%d] ecdh deal params failed\n", __func__, __LINE__);
         return 0;
-    if (params == NULL)
-        return 1;
+    }
 
     return 1;
 }
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static const OSSL_PARAM known_settable_ctx_params[] = {
-    OSSL_PARAM_int(OSSL_EXCHANGE_PARAM_EC_ECDH_COFACTOR_MODE, NULL),
-    OSSL_PARAM_utf8_string(OSSL_EXCHANGE_PARAM_KDF_TYPE, NULL, 0),
-    OSSL_PARAM_utf8_string(OSSL_EXCHANGE_PARAM_KDF_DIGEST, NULL, 0),
-    OSSL_PARAM_utf8_string(OSSL_EXCHANGE_PARAM_KDF_DIGEST_PROPS, NULL, 0),
-    OSSL_PARAM_size_t(OSSL_EXCHANGE_PARAM_KDF_OUTLEN, NULL),
-    OSSL_PARAM_octet_string(OSSL_EXCHANGE_PARAM_KDF_UKM, NULL, 0),
+    OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_PRIV_KEY, NULL, 0),
+    OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_GROUP_NAME, NULL, 0),
+    OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_PUB_KEY, NULL, 0),
     OSSL_PARAM_END
 };
 
@@ -431,14 +459,32 @@ static int ecdh_derive(void *vpecdhctx, unsigned char *secret,
     PROV_ECDH_CTX *pecdhctx = (PROV_ECDH_CTX *)vpecdhctx;
 	key_serial_t peer_keyid;
 	hsm_asym_ec *hsm_ecdh;
+	hb_kpp_config kpp_config;
+
+    if (secret == NULL && psecretlen != NULL) {
+        *psecretlen = HSM_ECDH_EXCH_OUT_LENGTH;
+        return 1;
+    }
 
     hsm_ecdh = &pecdhctx->hsm_ecdh;
     peer_keyid = hsm_ecdh->peer_keyid;
+
+    ret = (int)hsm_provider_pkey_ec_derive_init(hsm_ecdh, &kpp_config, pecdhctx->ecc_algo);
+	if (ret != 1) {
+		Log_Error("[%s:%d] init ec derive fail with error code 0x%x\n", __func__, __LINE__, ret);
+		return 0;
+	}
+
 	ret = (int)hb_kpp_derive_key(&hsm_ecdh->context, (uint8_t *)&peer_keyid, (uint32_t)sizeof(peer_keyid),
                                  secret, (uint32_t *)psecretlen);
 	if (ret) {
 		Log_Error("[%s:%d] ec derive fail with error code 0x%x\n", __func__, __LINE__, ret);
 		return -1;
+	}
+
+    if (hsm_ecdh->flag & HSM_CRYPTO_CTX_FLAG_INIT_DONE) {
+        hb_kpp_destroy(&hsm_ecdh->context);
+        hsm_ecdh->flag = 0;
 	}
 
     return 1;

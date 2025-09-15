@@ -994,7 +994,7 @@ s32 vin_node_device_node_init(u8 hw_id)
 	vin_node_dev->vps_device[SRC_INDEX].iommu_dev = &vin_node_dev->cim_dev->pdev->dev;
 	#endif
 	#ifdef __QNX__
-	vin_node_dev->vps_device[0].osdev.cdev.pool_attr.hi_water = 1U;
+	vin_node_dev->vps_device[0].osdev.cdev.pool_attr.hi_water = 6U;
 	#endif
 
 	snprintf(name, sizeof(name), "vin%d_src", vin_node_dev->hw_id);
@@ -1010,7 +1010,7 @@ s32 vin_node_device_node_init(u8 hw_id)
 	vin_node_dev->vps_device[CAP_INDEX].iommu_dev = &vin_node_dev->cim_dev->pdev->dev;
 	#endif
 	#ifdef __QNX__
-	vin_node_dev->vps_device[1].osdev.cdev.pool_attr.hi_water = 1U;
+	vin_node_dev->vps_device[1].osdev.cdev.pool_attr.hi_water = 6U;
 	#endif
 
 	snprintf(name, sizeof(name), "vin%d_cap", vin_node_dev->hw_id);
@@ -1026,7 +1026,7 @@ s32 vin_node_device_node_init(u8 hw_id)
 	vin_node_dev->vps_device[EMB_INDEX].iommu_dev = &vin_node_dev->cim_dev->pdev->dev;
 	#endif
 	#ifdef __QNX__
-	vin_node_dev->vps_device[3].osdev.cdev.pool_attr.hi_water = 1U;
+	vin_node_dev->vps_device[3].osdev.cdev.pool_attr.hi_water = 6U;
 	#endif
 	snprintf(name, sizeof(name), "vin%d_emb", vin_node_dev->hw_id);
 	vio_register_device_node(name, &vin_node_dev->vps_device[3]);
@@ -1041,7 +1041,7 @@ s32 vin_node_device_node_init(u8 hw_id)
 	vin_node_dev->vps_device[ROI_INDEX].iommu_dev = &vin_node_dev->cim_dev->pdev->dev;
 	#endif
 	#ifdef __QNX__
-	vin_node_dev->vps_device[4].osdev.cdev.pool_attr.hi_water = 1U;
+	vin_node_dev->vps_device[4].osdev.cdev.pool_attr.hi_water = 6U;
 	#endif
 	snprintf(name, sizeof(name), "vin%d_roi", vin_node_dev->hw_id);
 	vio_register_device_node(name, &vin_node_dev->vps_device[4]);

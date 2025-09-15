@@ -23,7 +23,7 @@ Abbreviations
 +----------------+-----------------------------------------------------+
 |  Term/Acronym  |           Definition & Abbreviated Terms            |
 +================+=====================================================+
-| AP             | Application processor                               |
+| AP             | Application Processor                               |
 +----------------+-----------------------------------------------------+
 | SCMI           | System Control and Management Interface             |
 +----------------+-----------------------------------------------------+
@@ -31,9 +31,9 @@ Abbreviations
 +----------------+-----------------------------------------------------+
 | SCP            | System Control Processor                            |
 +----------------+-----------------------------------------------------+
-| PSCI           | Power State Coordination Interface.                 |
+| PSCI           | Power State Coordination Interface                  |
 +----------------+-----------------------------------------------------+
-| OSPM           | Operating System-directed Power Management.         |
+| OSPM           | Operating System-directed Power Management          |
 +----------------+-----------------------------------------------------+
 | CDD            | Complex Device Drivers                              |
 +----------------+-----------------------------------------------------+

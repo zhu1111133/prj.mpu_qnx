@@ -218,6 +218,7 @@ struct j6_cim_dev {
 #endif
 	void __iomem *base_reg;
 	u32 stl_drop_flag;
+	u32 stl_selfcheck;
 	/**
 	 * @var j6_cim_dev:regs_start
 	 * The starting address of the cimdma register.
@@ -306,7 +307,7 @@ struct j6_cim_dev {
 	osal_sem_t sem;
 	struct cim_capacity cim_cap;
 	osal_complete_t stop_complete[CIM_IPI_MAX_NUM];
-	u8 frame_done_checker[CIM_IPI_MAX_NUM];
+	u8 frame_done_checker[CIM_IPI_MAX_NUM];//check last frame done when stop;
 	u64 hw_timestamps[CIM_IPI_MAX_NUM];
 	u32 hw_frame_id[CIM_IPI_MAX_NUM];
 	struct frame_id_desc last_sw_frameid[CIM_IPI_MAX_NUM];
@@ -315,6 +316,8 @@ struct j6_cim_dev {
 	u64 timestamps_checker[CIM_IPI_MAX_NUM];
 	u32 slave_flow_id;
 	u32 master_flow_id;
+	u8 dma_en_record[CIM_IPI_MAX_NUM];// record which dma ch enable for next frame;
+	u8 dma_en_checker[CIM_IPI_MAX_NUM]; //Add flag to handle frame done or frame drop once in one frame time
 };
 struct j6_cim_dev *cim_get_dev(u32 hw_id);
 u32 cim_get_clk_freq(void);

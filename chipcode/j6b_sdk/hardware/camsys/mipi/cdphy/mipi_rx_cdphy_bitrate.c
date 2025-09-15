@@ -294,7 +294,6 @@ static inline uint32_t cal_post_received_reset_thresh(uint32_t bitrate)
 }
 
 
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 /*
  * Refer to A.1.4 Formula to be Programmed in POST_RECEIVED_RESET_THRESH / POST_DET_DELAY_THRESH
  * T_3_post(UI) = 224
@@ -308,22 +307,7 @@ static inline uint32_t cal_post_det_delay_thresh(uint32_t bitrate)
 {
 	return MAX((uint32_t)(32200u / bitrate) - (uint32_t)7, (uint32_t)1);
 }
-#else //J6E
-/*
- * Refer to A.1.4 Formula to be Programmed in POST_RECEIVED_RESET_THRESH / POST_DET_DELAY_THRESH
- * TARGET(UI) = 189
- * T_DCO(ns) = 5
- * T_RXWORDCLKHZ(UI) = 1000 / bitrate
- * T_RXWORDCLKHZ(ns) = 7 * T_RXWORDCLKHZ(UI) = 7000 / bitrate
- * POST_DET_DELAY_THRESH = (TARGET * T_RXWORDCLKHZ(UI) - 9 * T_RXWORDCLKHZ(ns)) / T_DCO(ns) - 7
- * = (126 * 1000 / bitrate) / 5 - 7
- * = (25200 / bitrate) - 7
- */
-static inline uint32_t cal_post_det_delay_thresh(uint32_t bitrate)
-{
-	return MAX(((uint32_t)25200 / bitrate) - (uint32_t)7, (uint32_t)1);
-}
-#endif
+
 /*
  * User config for CORE_DIG_CLANE_0_RW_LP_0.LP_0_ITMINRX_REG
  */

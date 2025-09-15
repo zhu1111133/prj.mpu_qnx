@@ -33,9 +33,10 @@ typedef struct sensor_version_info_s {
 
 /* ---- sensor driver ---- */
 #define SENSOR_VER_MAJOR	(1u)
-#define SENSOR_VER_MINOR	(2u)
+#define SENSOR_VER_MINOR	(3u)
 
 #define CAMERA_SENSOR_NAME	(20u)
+#define MAX_SENSOR_EMB_FCNT_LENGTH	(8u)
 
 /**
  * @enum sensor_mode_e
@@ -240,6 +241,27 @@ typedef struct sensor_priv {
 } sensor_priv_t;
 
 /**
+ * @struct emb_pos
+ * sensor common emb pos struct
+ * @NO{S10E02C08}
+ */
+typedef struct emb_pos_s {
+	uint16_t src_offset;
+	uint8_t dst_offset;
+	uint8_t mask;
+} emb_pos_t;
+
+/**
+ * @struct emb_pos_attr
+ * sensor common emb pos attr struct
+ * @NO{S10E02C08}
+ */
+typedef struct emb_pos_attr_s {
+	emb_pos_t fcnt_pos[MAX_SENSOR_EMB_FCNT_LENGTH];
+	//add exposure here
+} emb_pos_attr_t;
+
+/**
  * @struct sensor_data
  * sensor common info data struct
  * @NO{S10E02C08}
@@ -273,6 +295,7 @@ typedef struct sensor_data_s {
 	uint32_t  bayer_start;		// RGGB pattern start (R/Gr/Gb/B).
 	uint32_t  bayer_pattern;	// CFA pattern type (RGGB/RCCC/RIrGB/RGIrB).
 	uint32_t  exposure_max_bit_width; // pwl mode bits
+	emb_pos_attr_t emb_pos_attr;
 }sensor_data_t;
 
 /**

@@ -129,12 +129,12 @@ Multicore Restrictions
 Multicore Usage Instructions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Configure multiple GPT channels using EB:
+Configure multiple GPT channels using EB (Channel subject to actual conditions):
 
 .. image:: media_en/image9.png
     :align: center
 
-Configure the OS to assign Channel interrupts to the required core. Users can decide whether the GPT Channel calls and interrupt responses occur on the same core:
+Configure the OS to assign Channel interrupts to the required core (The interruption number is subject to actual conditions). Users can decide whether the GPT Channel calls and interrupt responses occur on the same core:
 
 .. image:: media_en/image11.png
     :align: center

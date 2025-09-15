@@ -16,6 +16,13 @@
 #define SHELL_PREFIX "$"
 #define SHELL_STR(cmd) (SHELL_PREFIX cmd)
 #define VDSP_SYS_RPMSG_RECV_TIMEOUT_DEFAULT (3000)  // unit:ms
+#define TRACE_VER ("1.0.0")
+#ifdef __QNX__
+#ifdef PAGE_SIZE
+#undef PAGE_SIZE
+#endif
+#define PAGE_SIZE (VDSP_SYSFS_BUF_SIZE)
+#endif
 
 static struct hobot_vdsp_dev_data *dev_to_hobot_vdsp_dev_data(struct device *dev)
 {
@@ -561,6 +568,188 @@ static ssize_t vdsp_unmap_delay_store(
 	return (ssize_t)count;
 }
 
+// trace switch
+void vdsp_send_trace_shm(struct hobot_vdsp_dev_data *pdata)
+{
+	int32_t ret = 0;;
+	char send_msg[TRACE_CMD_SZIE] = {0};
+	char recv_msg[TRACE_CMD_SZIE] = {};
+	trace_cxt_t *trace_cxt = &pdata->vdsp_trace_cxt;
+	frame_manager_t *mngr = trace_cxt->mngr;
+
+	if (0u == trace_cxt->trace_enable) {
+		return;
+	}
+
+	snprintf(send_msg, sizeof(send_msg), SHELL_STR("trace_enable_set %u %u"),
+		(uint32_t)trace_cxt->ion_dma.dma_addr, TRACE_SHM_SIZE);
+	ret = vdsp_send_wait_reply_msg_byrpmsg(pdata, send_msg, sizeof(send_msg), recv_msg, sizeof(recv_msg));
+	if (ret < 0) {
+		dev_err(pdata->dev, "trace send shm failed\n");
+		return;
+	}
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+	ret  = strcmp((const char *)mngr->version, TRACE_VER);//trace version check
+	if (ret != 0) {
+		dev_err(pdata->dev, "trace versin nomatch, dsp fw[%s] != dsp drv[%s]\n", mngr->version, TRACE_VER);
+		trace_cxt->is_ver_match = false;
+	} else {
+		trace_cxt->is_ver_match = true;
+	}
+
+}
+
+static ssize_t vdsp_ctrl_trace_switch_show(
+	struct device *dev, struct device_attribute *attr, char *buf)
+{
+	struct hobot_vdsp_dev_data *pdata = dev_to_hobot_vdsp_dev_data(dev);
+	uint32_t trace_enable = pdata->vdsp_trace_cxt.trace_enable;
+
+	return (ssize_t)snprintf(buf, PAGE_SIZE, "dsp%d trace status: %s\n",
+		pdata->dsp_id, trace_enable == 0u ? "disabled" : "enabled");
+}
+
+static int32_t ion_malloc_shm(struct device *dev)
+{
+	int32_t iommu_prot = IOMMU_READ | IOMMU_WRITE;
+	void *va = NULL;
+	int32_t ret = 0;
+	struct hobot_vdsp_dev_data *pdata = dev_to_hobot_vdsp_dev_data(dev);
+	trace_cxt_t *trace_cxt = &pdata->vdsp_trace_cxt;
+
+	trace_cxt->ion_hd = ion_alloc(pdata->vdsp_ion_client, TRACE_SHM_SIZE, 0, 0, ION_FLAG_INITIALIZED);
+	if (IS_ERR_OR_NULL(trace_cxt->ion_hd)) {
+		dev_err(dev, "ion_alloc failed\n");
+		return (int32_t)PTR_ERR(trace_cxt->ion_hd);
+	}
+	ret = ion_iommu_map_ion_handle(pdata->dev, &trace_cxt->ion_dma,
+		pdata->vdsp_ion_client, trace_cxt->ion_hd, iommu_prot);
+	if (ret != 0) {
+		ion_free(pdata->vdsp_ion_client, trace_cxt->ion_hd);
+		dev_err(dev, "ion_iommu_map_ion_handle failed\n");
+		return ret;
+	}
+	va = ion_map_kernel(pdata->vdsp_ion_client, trace_cxt->ion_hd);
+	if (IS_ERR_OR_NULL(va)) {
+		ion_iommu_unmap_ion_handle(pdata->dev, &trace_cxt->ion_dma);
+		ion_free(pdata->vdsp_ion_client, trace_cxt->ion_hd);
+		dev_err(dev, "ion_map_kernel failed\n");
+		return (int32_t)PTR_ERR(va);
+	}
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	trace_cxt->mngr = (frame_manager_t *)va;
+	trace_cxt->elem = ((frame_elem_t *)&trace_cxt->mngr[1]);
+
+	return 0;
+}
+
+static int32_t ion_free_shm(struct device *dev)
+{
+	struct hobot_vdsp_dev_data *pdata = dev_to_hobot_vdsp_dev_data(dev);
+	trace_cxt_t *trace_cxt = &pdata->vdsp_trace_cxt;
+
+	ion_unmap_kernel(pdata->vdsp_ion_client, trace_cxt->ion_hd);
+	ion_iommu_unmap_ion_handle(pdata->dev, &trace_cxt->ion_dma);
+	ion_free(pdata->vdsp_ion_client, trace_cxt->ion_hd);
+	trace_cxt->elem = NULL;
+	trace_cxt->mngr = NULL;
+	trace_cxt->ion_hd = NULL;
+
+	return 0;
+}
+
+static ssize_t vdsp_ctrl_trace_switch_store(
+	struct device *dev, struct device_attribute *attr, const char *buf, size_t count)
+{
+	int32_t ret = 0;
+	uint32_t dsp_status = 0u;
+	struct hobot_vdsp_dev_data *pdata = dev_to_hobot_vdsp_dev_data(dev);
+	trace_cxt_t *trace_cxt = &pdata->vdsp_trace_cxt;
+
+	ret = hobot_remoteproc_get_vdsp_status(pdata->dsp_id, &dsp_status);
+	if (ret < 0) {
+		dev_err(dev, "trace get dsp%d status failed\n", pdata->dsp_id);
+		return ret;
+	}
+
+	if ((uint32_t)RPROC_RUNNING == dsp_status) {
+		dev_warn(dev, "dsp%d is running, don't operate trace status\n", pdata->dsp_id);
+		return -EACCES;
+	}
+
+	if (strcmp(buf, "1") == 0 || strcmp(buf, "1\n") == 0) {
+		if (trace_cxt->trace_enable == 1u) {
+			dev_warn(dev, "trace has been enabled, don't again\n");
+			return -EINVAL;
+		}
+
+		ret = ion_malloc_shm(dev);
+		if (ret < 0) {
+			dev_err(dev, "ion_malloc_shm failed\n");
+			return ret;
+		}
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		trace_cxt->elem_num = (TRACE_SHM_SIZE - sizeof(frame_manager_t)) / sizeof(frame_elem_t);
+		trace_cxt->trace_enable = 1u;
+		dev_info(dev, "enable trace ok\n");
+	} else if (strcmp(buf, "0") == 0 || strcmp(buf, "0\n") == 0) {
+		if (trace_cxt->trace_enable == 0u) {
+			dev_warn(dev, "trace has been disabled, don't again\n");
+			return -EINVAL;
+		}
+		trace_cxt->trace_enable = 0u;
+		ion_free_shm(dev);
+		dev_info(dev, "disable trace ok\n");
+	} else {
+		dev_err(dev, "invalid cmd: %s\n", buf);
+		return -EINVAL;
+	}
+
+	return (ssize_t)count;
+}
+
+// trace
+static ssize_t vdsp_ctrl_trace_show(
+	struct device *dev, struct device_attribute *attr, char *buf)
+{
+	uint32_t total_len = 0u;
+	uint32_t w_idx = 0u, r_idx = 0u;
+	struct hobot_vdsp_dev_data *pdata = dev_to_hobot_vdsp_dev_data(dev);
+	trace_cxt_t *trace_cxt = &pdata->vdsp_trace_cxt;
+	frame_manager_t *mngr = trace_cxt->mngr;
+	frame_elem_t *elem  = NULL;
+
+	if (0u == trace_cxt->trace_enable) {
+		dev_err(dev, "dsp trace has been disabled, please enable it\n");
+		return -EPERM;
+	}
+
+	if (false == trace_cxt->is_ver_match) {
+		dev_err(dev, "trace versin nomatch, dsp fw[%s] != dsp drv[%s]\n", mngr->version, TRACE_VER);
+		return -ENOEXEC;
+	}
+
+	w_idx = mngr->w_index;
+	r_idx = mngr->r_index;
+	while (r_idx != w_idx && total_len < PAGE_SIZE - TRACE_ELEM_SIZE) {//Avoid buffer overflow
+		elem = &trace_cxt->elem[r_idx];
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		total_len += snprintf(&buf[total_len], TRACE_ELEM_SIZE, "%c %llu %u %u %llu %u %llu %llu %u %s\n",
+			elem->frame_name, elem->timestamp, elem->core_id, elem->type, elem->u_id, elem->p_id, elem->model_id, elem->graph_id,
+			elem->prio, elem->custom);
+		mngr->r_index = (r_idx + 1u) % trace_cxt->elem_num;
+		r_idx = mngr->r_index;
+		if (mngr->r_num != elem->frame_id) {//frame id check
+			dev_warn(dev, "the frame id jumped from %llu to %llu", mngr->r_num, elem->frame_id);
+			mngr->r_num = elem->frame_id;
+		}
+		mngr->r_num++;
+	}
+
+	return (ssize_t)total_len;
+}
+
 /* sysfs for sensor devices' param */
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(correctecc_inject, (S_IWUSR | S_IRUGO), NULL, vdsp_ctrl_correctecc_inject_store);
@@ -602,6 +791,10 @@ static DEVICE_ATTR(state, S_IRUGO | S_IWUSR, vdsp_state_show, NULL);
 static DEVICE_ATTR(rpmsg_recv_timeout, S_IRUGO | S_IWUSR, vdsp_rpmsg_recv_timeout_show, vdsp_rpmsg_recv_timeout_store);
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 static DEVICE_ATTR(unmap_delay, S_IRUGO | S_IWUSR, vdsp_unmap_delay_show, vdsp_unmap_delay_store);
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+static DEVICE_ATTR(trace_switch, (S_IWUSR | S_IRUGO), vdsp_ctrl_trace_switch_show, vdsp_ctrl_trace_switch_store);
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+static DEVICE_ATTR(trace, (S_IWUSR | S_IRUGO), vdsp_ctrl_trace_show, NULL);
 
 static struct attribute *vdsp_ctrl_attr[] = {
 	&dev_attr_correctecc_inject.attr,
@@ -624,6 +817,8 @@ static struct attribute *vdsp_ctrl_attr[] = {
 	&dev_attr_state.attr,
 	&dev_attr_rpmsg_recv_timeout.attr,
 	&dev_attr_unmap_delay.attr,
+	&dev_attr_trace_switch.attr,
+	&dev_attr_trace.attr,
 	NULL,
 };
 

@@ -553,7 +553,7 @@ int of_property_match_string(const struct device_node *np, const char *propname,
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 		if (p + l > end)
 			return -EILSEQ;
-		osal_pr_debug("comparing %s with %s\n", string, p);
+		// osal_pr_debug("comparing %s with %s\n", string, p);
 		if (strcmp(string, p) == 0)
 			return i; /* Found it; return index */
 	}
@@ -1952,7 +1952,7 @@ void of_core_init(void)
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	for_each_of_allnodes(np) {
 		if ((np->name != NULL) && (np->full_name != NULL)) {
-			fdt_dbg("device_node:%p, name:%s, fullname:%s\n", 
+			fdt_dbg("device_node:%p, name:%s, fullname:%s\n",
 						np, np->name, np->full_name);
 		}
 

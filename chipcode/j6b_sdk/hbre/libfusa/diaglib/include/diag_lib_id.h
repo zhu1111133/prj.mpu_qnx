@@ -43,7 +43,7 @@ typedef enum {
     FchmId_Mcu_Peri         =   24, /*Don't change this enum!!!*/
     FchmId_Hsm              =   25, /*Don't change this enum!!!*/
 }Hobot_FchmId_J6E;
-#else
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
 typedef enum {
     FchmId_Gicd             =    1, /*Don't change this enum!!!*/
     FchmId_L2sram3          =    2, /*Don't change this enum!!!*/
@@ -121,6 +121,23 @@ typedef enum {
     FchmId_Mcu_Peri         =   74, /*Don't change this enum!!!*/
     FchmId_Hsm              =   75, /*Don't change this enum!!!*/
 }Hobot_FchmId_J6P;
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+typedef enum {
+    FchmId_Noc              =    1, /*Don't change this enum!!!*/
+    FchmId_Rsved2           =    2, /*Don't change this enum!!!*/
+    FchmId_Rsved3           =    3, /*Don't change this enum!!!*/
+    FchmId_Bpu_Sys          =    4, /*Don't change this enum!!!*/
+    FchmId_Bpu_Top          =    5, /*Don't change this enum!!!*/
+    FchmId_Cpe              =    6, /*Don't change this enum!!!*/
+    FchmId_Cam              =    7, /*Don't change this enum!!!*/
+    FchmId_Ddr              =    8, /*Don't change this enum!!!*/
+    FchmId_Peri             =    9, /*Don't change this enum!!!*/
+    FchmId_Vdsp             =   10, /*Don't change this enum!!!*/
+    FchmId_Cpu_Mp4          =   11, /*Don't change this enum!!!*/
+    FchmId_Mcu              =   12, /*Don't change this enum!!!*/
+    FchmId_Mcu_Peri         =   13, /*Don't change this enum!!!*/
+    FchmId_Hsm              =   14, /*Don't change this enum!!!*/
+}Hobot_FchmId;
 #endif
 
 /** @brief Autogen:typedef_ModuleId */
@@ -1043,7 +1060,16 @@ typedef enum {
     ModuleId_Pmic13,            /*914 Don't change this enum!!!*/
     ModuleId_Pmic14,            /*915 Don't change this enum!!!*/
     ModuleId_Pmic15,            /*916 Don't change this enum!!!*/
-    ModuleId_Max      = 917,    /*917 Don't change this enum!!!*/
+    ModuleId_Litemmu1,          /*917 Don't change this enum!!!*/
+    ModuleId_Litemmu2,          /*918 Don't change this enum!!!*/
+    ModuleId_Litemmu3,          /*919 Don't change this enum!!!*/
+    ModuleId_Litemmu4,          /*920 Don't change this enum!!!*/
+    ModuleId_Litemmu5,          /*921 Don't change this enum!!!*/
+    ModuleId_Bdisolation4,      /*922 Don't change this enum!!!*/
+    ModuleId_Bdisolation5,      /*923 Don't change this enum!!!*/
+    ModuleId_Bdisolation6,      /*924 Don't change this enum!!!*/
+    ModuleId_Bdisolation7,      /*925 Don't change this enum!!!*/
+    ModuleId_Max      = 926,    /*926 Don't change this enum!!!*/
     ModuleDiag_KernelMax = 0x0FFF,
     ALL_ModuleIdMax = 0xFFFF,
 }Hobot_ModuleId;

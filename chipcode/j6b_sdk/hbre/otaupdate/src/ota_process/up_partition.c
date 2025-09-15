@@ -397,8 +397,8 @@ static int32_t ota_update_image(partition_info_t *partition_info, int32_t nor_si
 					    partition_info->md5_scope[0],
 					    dest_file.path, offset)) {
 	#else
-	if (NULL == strstr(partition_info->part_name, "HSM") && strcmp(partition_info->part_name, "keyimage") != 0
-		&& strcmp(partition_info->part_name, "keyimage_ohp") != 0
+	/* check md5, skip those re-encrypted partitions */
+	if(partition_info->medium != OTA_NOR
 	    && 0 != verify_image_checksum_with_part(partition_info->md5[0],
 					    partition_info->md5_scope[0],
 					    dest_file.path, offset)) {

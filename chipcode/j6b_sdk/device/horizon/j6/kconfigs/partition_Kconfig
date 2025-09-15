@@ -82,6 +82,20 @@ config PART_COMMON_HEADER_PUB_KEY
     string "Partition of uboot header priv Key"
     default "${PART_CRYPT_KEY_PATH}/spl_rsa_common_img_pub.der.sign"
 
+config KEYMGT_V2
+    bool "enable new provision scheme"
+    default n
+
+config LIFE_LEVEL
+    string "flash disk main img suffix when open provision scheme"
+    depends on KEYMGT_V2
+    default "L0"
+
+config SBL_LIFE_KEY
+    string "open sbl life key"
+    depends on KEYMGT_V2
+    default "ohp"
+
 endmenu
 
 menu "uboot"

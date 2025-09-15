@@ -810,7 +810,11 @@ static int32_t formate_keyimage_imgname(const char *formate_src, char *dst, int3
 static int32_t formate_hsm_rca_imgname(const char *formate_src, char *dst, int32_t buflen) {
 	int ret = 0;
 
+	#ifdef __linux__
 	ret = system("/usr/hobot/bin/provision_tool --get-lifecycle | grep ATE > /dev/null 2>&1");
+	#else
+	ret = system("/sbin/provision_tool --get-lifecycle | grep ATE > /dev/null 2>&1");
+	#endif
 	int use_ate = 0;
 
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01

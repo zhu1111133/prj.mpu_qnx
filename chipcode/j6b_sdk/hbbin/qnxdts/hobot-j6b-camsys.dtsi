@@ -54,11 +54,11 @@
 			compatible = "hobot,j6-cim";
 			reg = <0 0x24120000 0 0x10000>;
 			interrupt-parent = <&gic>;
-			interrupts = <0 78 4>;
+			interrupts = <GIC_SPI CAMERASYS_CPE_AD_CIM_INTR CAMERASYS_CPE_AD_CIM_INTR_TRIG_TYPE>;
 			interrupts-name = "cim0";
 			id = <0>;
 			max-frequency = <667000000>;
-			max-width = <5696 4096 0 0>;
+			max-width = <5696 2592 5696 0>;
 			rdma-support = <0 0 0 0>;
 			cpd-support = <0 0 0 0>;
 			dec-support = <0 0 0 0>;
@@ -76,11 +76,11 @@
 				compatible = "hobot,j6-cim";
 				reg = <0 0x24230000 0 0x10000>;
 				interrupt-parent = <&gic>;
-				interrupts = <0 87 4>;
+				interrupts = <GIC_SPI CAMERASYS_CPE_LITE_CIM_INTR CAMERASYS_CPE_LITE_CIM_INTR_TRIG_TYPE>;
 				interrupts-name = "cim4";
 				id = <4>;
 				max-frequency = <667000000>;
-				max-width = <4096 4096 4096 4096>;
+				max-width = <4096 2592 2592 2592>;
 				cpd-support = <1 0 0 0>;
 				dec-support = <1 0 0 0>;
 				//iommus = <&cam_smmu 0x08>;
@@ -128,7 +128,7 @@
 			compatible = "hobot,mipi-host";
 			reg = <0 0x24110000 0 0x800>;
 			interrupt-parent = <&gic>;
-			interrupts = <0 77 4>;
+			interrupts = <GIC_SPI CAMERASYS_CPE_AD_MIPI_RX_INTR CAMERASYS_CPE_AD_MIPI_RX_INTR_TRIG_TYPE>;
 			interrupts-name = "mipi-rx0";
 			hw-mode=<1>;
 			status = "okay";
@@ -138,7 +138,7 @@
 			compatible = "hobot,mipi-host";
 			reg = <0 0x24220000 0 0x800>;
 			interrupt-parent = <&gic>;
-			interrupts = <0 82 4>;
+			interrupts = <GIC_SPI CAMERASYS_CPE_LITE_MIPI_RX_INTR CAMERASYS_CPE_LITE_MIPI_RX_INTR_TRIG_TYPE>;
 			interrupts-name = "mipi-rx4";
 			hw-mode=<1>;
 			status = "okay";
@@ -147,14 +147,15 @@
 		lpwm0: lpwm0@24062000 {
 			compatible = "hobot,hobot-lpwm";
 			reg = <0 0x24062000 0 0x1000>;
-			pinctrl-names = "default";
-			pinctrl-0 = <&cam_lpwm0_mpc4>;
-			// clocks = <&peri_cmm0 4>;
-			// clock-names = "lpwm_clk";
+			// pinctrl-names = "default";
+			// pinctrl-0 = <&cam_lpwm0>;
+			clocks = <&scmi_smc_clk CLK_IDX_ISP_D2_CLK>;
+			clock-names = "lpwm_clk";
+			clock-frequency = <400000000>;
 			// resets = <&rst_peri 0x8 8>;
 			// reset-names = "rst_lpwm0";
 			interrupt-parent = <&gic>;
-			interrupts = <0 90 1>;
+			interrupts = <GIC_SPI CAMERASYS_LPWM_INTR CAMERASYS_LPWM_INTR_TRIG_TYPE>;
 			offset = <1 1 1 1>;
 			trigger-source = <4>;
 			channel = <1 1 1 1>;
@@ -166,8 +167,8 @@
 		pym0: pym0 {
 			compatible = "hobot,j6-pym";
 			reg = <0 0x24160000 0 0x10000>;
-			interrupts = <0 76 4>,
-					<0 80 4>;
+			interrupts = <GIC_SPI CAMERASYS_CPE_AD_PYM_INTR CAMERASYS_CPE_AD_PYM_INTR_TRIG_TYPE>,
+					<GIC_SPI CAMERASYS_CPE_AD_PYM_Y_INTR CAMERASYS_CPE_AD_PYM_Y_INTR_TRIG_TYPE>;
 			id = <0>;
 			iommus = <&litemmu_cpe0 0x03>;
 			iommu_same_sid = <1>;
@@ -186,8 +187,8 @@
 		pym4: pym4 {
 			compatible = "hobot,j6-pym";
 			reg = <0 0x24260000 0 0x10000>;
-			interrupts = <0 85 4>,
-					<0 83 4>;
+			interrupts = <GIC_SPI CAMERASYS_CPE_LITE_PYM_INTR CAMERASYS_CPE_LITE_PYM_INTR_TRIG_TYPE>,
+					<GIC_SPI CAMERASYS_CPE_LITE_PYM_Y_INTR CAMERASYS_CPE_LITE_PYM_Y_INTR_TRIG_TYPE>;
 			id = <4>;
 			iommus = <&litemmu_cpe0 0x09>;
 			iommu_same_sid = <1>;
@@ -207,7 +208,7 @@
 			status = "okay";
 			compatible = "hobot,gdc";
 			reg = <0 0x24250000 0 0x10000>;
-			interrupts = <GIC_SPI 86 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI CAMERASYS_CPE_LITE_GDC_INTR CAMERASYS_CPE_LITE_GDC_INTR_TRIG_TYPE>;
 			id = <0>;
 			iommus = <&litemmu_cpe0 0x0B>;
 			sid-reg-base = <0x24200000 0x10000>;
@@ -275,7 +276,7 @@
 				compatible = "hobot,hobot-drm-idu";
 				status = "okay";
 				reg = <0 0x24320000 0 0x1000>;
-				interrupts = <0 89 4>;
+				interrupts = <GIC_SPI CAMERASYS_IDE_IDU_INTR CAMERASYS_IDE_IDU_INTR_TRIG_TYPE>;
 				interrupts-name = "idu_int0";
 				// power-domains = <&scmi_smc_pd PD_IDX_CAM_TOP>;
 				resets = <&smc_reset RST_IDX_CAM_IDE_IDU0>;
@@ -298,7 +299,7 @@
 			idu_vnode0: idu_vnode0 {
 				compatible = "hobot,hobot-vnode-idu";
 				status = "okay";
-				interrupts = <0 89 4>;
+				interrupts = <GIC_SPI CAMERASYS_IDE_IDU_INTR CAMERASYS_IDE_IDU_INTR_TRIG_TYPE>;
 				interrupts-name = "idu_int0";
 			};
 		};
@@ -321,7 +322,7 @@
 			compatible = "hobot,mipi-csi-tx";
 			status = "okay";
 			reg = <0 0x24310000 0 0x1000>;
-			interrupts = <0 88 4>;
+			interrupts = <GIC_SPI CAMERASYS_IDE_MIPI_INTR CAMERASYS_IDE_MIPI_INTR_TRIG_TYPE>;
 			interrupt-names = "MIPI_DEVICE0";
 			// power-domains = <&scmi_smc_pd PD_IDX_CAM_TOP>;
 			resets = <&smc_reset RST_IDX_CAM_IDE_MIPI_TX0_CSI>;

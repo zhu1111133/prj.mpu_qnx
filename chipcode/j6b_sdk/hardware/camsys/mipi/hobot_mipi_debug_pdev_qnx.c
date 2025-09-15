@@ -45,7 +45,7 @@ int32_t hobot_mipi_phy_probe_cdev(struct mipi_dpdev_s *dpdev)
 
 	osdev->devno = MKDEV(g_mp_major, 0U);
 	//cdev_init(p_cdev, &hobot_mipi_phy_regs_fops);
-	p_cdev->pool_attr.hi_water = 1U;
+	p_cdev->pool_attr.hi_water = 6U;
 	ret = qnx_drv_register_ops_unlocked(p_cdev, MIPI_PHY_DNAME, osdev->devno, &hobot_mipi_phy_regs_fops);
 	if (ret != 0) {
 		mipi_err(NULL, "[%s] qnx cdev add error %d\n", __func__, ret);

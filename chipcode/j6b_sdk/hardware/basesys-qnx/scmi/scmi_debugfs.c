@@ -289,6 +289,10 @@ static ssize_t scmi_test_store(struct file *filp, const char __user *buf, size_t
 	int32_t ret = 0;
 	static void *dl_handle = NULL;
 
+	if (scmi_mb_server == NULL && scmi_smc_server == NULL) {
+		osal_pr_err("scmi server is not initialized\n");
+		return -ENODEV;
+	}
 	osal_pr_err("%s", buf);
 
 	if (strncmp(buf, "test", strlen("test")) != 0) {
@@ -307,9 +311,13 @@ static ssize_t scmi_test_store(struct file *filp, const char __user *buf, size_t
 	if (scmi_test == NULL) {
 		osal_pr_err("dlsym: Cannot find j6x_scmi_test_init function!\n");
 		dlclose(dl_handle);
+		return  -ENODEV;
 	}
-
-	ret = scmi_test(scmi_mb_server);
+	if (scmi_mb_server != NULL) {
+		ret = scmi_test(scmi_mb_server);
+	} else {
+		ret = scmi_test(scmi_smc_server);
+	}
 	if (ret != 0) {
 		osal_pr_err("j6x_scmi_test_init error! ret:%d\n", ret);
 		return  -EFAULT;

@@ -138,6 +138,7 @@ static void max96724_get_pipe_vc(deserial_info_t *deserial_if, pipe_info_t *pipe
 		tmp_val = pipe_arr[i];
 		if ((deserial_if->sensor_info[tmp_val] != NULL)) {
 			link_vc_arry[i][0] = vc++;
+			deserial_if->sensor_vc[i] = link_vc_arry[i][0];
 			if (SENSOR_INFO(tmp_val)->config_index & BIT(B_DUAL_ROI)){
 				link_vc_arry[i][1] = vc++;
 			}
@@ -147,6 +148,7 @@ static void max96724_get_pipe_vc(deserial_info_t *deserial_if, pipe_info_t *pipe
 		}
 		if (deserial_if->port_desp[tmp_val] != NULL) {
 			link_vc_arry[i][0] = vc++;
+			deserial_if->sensor_vc[i] = link_vc_arry[i][0];
 			ret = vin_string_parse(deserial_if->port_desp[tmp_val], PDESP_F_SEN_CONFIG_INDEX);
 			if ((ret > 0) && (ret & BIT(B_DUAL_ROI))) {
 				link_vc_arry[i][1] = vc++;
@@ -157,6 +159,7 @@ static void max96724_get_pipe_vc(deserial_info_t *deserial_if, pipe_info_t *pipe
 		}
 		link_vc_arry[i][0] = -1;
 		link_vc_arry[i][1] = -1;
+		deserial_if->sensor_vc[i] = -1;
 	}
 	(void)memcpy(pipe_info->pipe_vc_arry, link_vc_arry, sizeof(link_vc_arry));
 	return;
@@ -941,7 +944,7 @@ static int32_t deserial_init_rec_check(deserial_info_t *deserial_if)
 {
 	int32_t ret = RET_OK;
 
-	if (deserial_if->deserial_attr & BIT(1)) {
+	if (deserial_if->deserial_attr & DES_ATTR_SKIP_INIT) {
 		ret = -NOT_INIT_FLAG;
 		return ret;
 	}
@@ -964,11 +967,11 @@ static int32_t deserializer_stream_on(deserial_info_t *max96724_info, uint32_t p
 	}
 
 	phy_type = DES_LANE_MODE_CPHY(max96724_info->lane_mode);
-	if ((max96724_info->deserial_attr & BIT(3)) || (phy_type != 0)) {
+	if ((max96724_info->deserial_attr & DES_ATTR_FORCEON_DISABLE) || (phy_type != 0)) {
 		setting_size = sizeof(max96724_stream_on_setting) / sizeof(uint32_t) / 3;
 		pdata = max96724_stream_on_setting;
 	} else {
-		if (max96724_info->deserial_attr & BIT(5)) {
+		if (max96724_info->deserial_attr & DES_ATTR_MCU_INIT_ENABLE) {
 			stream_ctrl_data = max96724_force_stream_off_on_setting;
 			ret = camera_i2c_write_reg16_data8(max96724_info->bus_num, max96724_info->deserial_addr,
 						stream_ctrl_data[0], stream_ctrl_data[1]);
@@ -1018,10 +1021,10 @@ static int32_t deserializer_stream_off(deserial_info_t *max96724_info, uint32_t 
 	}
 
 	phy_type = DES_LANE_MODE_CPHY(max96724_info->lane_mode);
-	if ((max96724_info->deserial_attr & BIT(3)) || (phy_type != 0)) {
+	if ((max96724_info->deserial_attr & DES_ATTR_FORCEON_DISABLE) || (phy_type != 0)) {
 		setting_size = sizeof(max96724_stream_off_setting) / sizeof(uint32_t) / 2;
 		pdata = max96724_stream_off_setting;
-	} else if (max96724_info->deserial_attr & BIT(4)) {
+	} else if (max96724_info->deserial_attr & DES_ATTR_FORCEOFF_ENABLE) {
 		setting_size = sizeof(max96724_force_stream_off_setting) / sizeof(uint32_t) / 2;
 		pdata = max96724_force_stream_off_setting;
 	}
@@ -1037,9 +1040,13 @@ static int32_t max96724_tunnel_config(deserial_info_t *deserial_if, pipe_info_t 
 {
 	int32_t ret = RET_OK;
 	int32_t setting_size = 0;
+	int32_t pipe_config_index = 0;
 	uint32_t *pdata = NULL;
 	uint32_t bus = deserial_if->bus_num;
 	uint8_t slave_addr = (uint8_t)deserial_if->deserial_addr;
+
+	pipe_config_index = pipe_info->pipe_config_index;
+	max96724_get_pipe_vc(deserial_if, pipe_info, max96724_pipe_map[pipe_config_index]);
 
 
 	pdata = max96724_tunnel_mode_config;
@@ -1121,7 +1128,7 @@ static int32_t  max96724_init(deserial_info_t *deserial_if)
 		return ret;
 	}
 
-	if (deserial_if->deserial_attr & BIT(0)) {
+	if (deserial_if->deserial_attr & DES_ATTR_TUNNEL_ENABLE) {
 		ret = max96724_tunnel_config(deserial_if, &pipe_info);
 	} else {
 		ret = max96724_pipe_config(deserial_if, &pipe_info);
@@ -1183,6 +1190,23 @@ static int32_t deserializer_init(deserial_info_t *max96724_info)
 			return ret;
 		}
 	}
+
+	// swap data lane
+	setting_size = sizeof(max96724_swap_data_lane) / sizeof(uint32_t) / 2;
+	ret = vin_write_array(max96724_info->bus_num, max96724_info->deserial_addr,
+			      REG16_VAL8, setting_size, max96724_swap_data_lane);
+	if(ret < 0){
+		vin_err("max96724 swap data lane fail!!!\n");
+	}
+
+	// change to gmsl2
+	setting_size = sizeof(max96724_change_to_gmsl_mode2) / sizeof(uint32_t) / 2;
+	ret = vin_write_array(max96724_info->bus_num, max96724_info->deserial_addr,
+			      REG16_VAL8, setting_size, max96724_change_to_gmsl_mode2);
+	if(ret < 0){
+		vin_err("max96724 change to gmsl2 fail!!!\n");
+	}
+
 	return ret;
 }
 

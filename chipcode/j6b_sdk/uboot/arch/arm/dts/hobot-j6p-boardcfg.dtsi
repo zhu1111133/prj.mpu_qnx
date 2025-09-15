@@ -32,6 +32,17 @@
 			pxe_label = "j6p-matrix-kernel";
 			bootsrc = "strappin";
 		};
+		j6p_matirx_2_0 {
+			u-boot,dm-spl;
+			boardid = <0x0020000>;
+			soc_name = "J6P";
+			hw_name = "Matrix";
+			version = "V2.0";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6p-matrix";
+			pxe_label = "j6p-matrix-kernel";
+			bootsrc = "strappin";
+		};
 		j6p_hdc366_A_0_0_0 {
 			u-boot,dm-spl;
 			boardid = <0x2000000>;

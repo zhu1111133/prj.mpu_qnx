@@ -49,7 +49,7 @@
     <title>3.6.3. 配置说明</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -399,7 +399,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource及EcuC用户手册</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
       
     
     </li>
@@ -501,7 +501,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -611,10 +632,10 @@ time, Link time and Post-build time.</p></td>
 <h2 id="id5"><span class="section-number">3.6.3.2. </span>发版参数<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <table>
 <thead>
-<tr class="row-odd"><th class="head"><p>条目</p></th>
-<th class="head"><p>文件</p></th>
-<th class="head"><p>数值</p></th>
-<th class="head"><p>描述</p></th>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>File</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
 </tr>
 </thead>
 <tbody>
@@ -641,7 +662,7 @@ time, Link time and Post-build time.</p></td>
 <tr class="row-even"><td><p>PWM_AR_RELEASE_REVISION_VERSION_C</p></td>
 <td><p>Pwm.c</p></td>
 <td><p>0</p></td>
-<td><p>Minor version number of AUTOSAR specification</p></td>
+<td><p>Revision version number of AUTOSAR specification</p></td>
 </tr>
 <tr class="row-odd"><td><p>PWM_SW_MAJOR_VERSION_C</p></td>
 <td><p>Pwm.c</p></td>
@@ -769,7 +790,7 @@ this parameter)</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>0 .. 11</p></td>
+<td><p>0 .. 1</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -899,8 +920,7 @@ Value</strong></p></td>
 </tbody>
 </table>
 <p>1.2 <strong>容器： PwmModule</strong></p>
-<p>1.2.1 <strong>参数： McuCoreType</strong></p>
-<p>1.2.2 <strong>参数： PwmModuleId</strong></p>
+<p>1.2.1 <strong>参数： PwmModuleId</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -931,7 +951,7 @@ different PWM channels.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>0 .. 11</p></td>
+<td><p>0</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -953,7 +973,7 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.3 <strong>参数： PwmCoreId</strong></p>
+<p>1.2.2 <strong>参数： PwmCoreId</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -981,7 +1001,7 @@ Container</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td colspan="3"><p>PWM_MCU_CORE_0, PWM_MCU_CORE_1, PWM_MCU_CORE_2</p></td>
+<td colspan="3"><p>PWM_MCU_CORE_0, PWM_MCU_CORE_1</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Default
 value</strong></p></td>
@@ -1001,7 +1021,7 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.4 <strong>参数： PwmHwInitMode</strong></p>
+<p>1.2.3 <strong>参数： PwmHwInitMode</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1051,8 +1071,8 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.5 <strong>容器： PwmHwChannels</strong></p>
-<p>1.2.5.1 <strong>参数： PwmHwChId</strong></p>
+<p>1.2.4 <strong>容器： PwmHwChannels</strong></p>
+<p>1.2.4.1 <strong>参数： PwmHwChId</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1081,7 +1101,7 @@ of the required configuration parameters.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>[0 .. 11]</p></td>
+<td><p>[0 .. 1]</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1103,7 +1123,7 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.5.2 <strong>参数： PwmHwChClockDivRatio</strong></p>
+<p>1.2.4.2 <strong>参数： PwmHwChClockDivRatio</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1153,7 +1173,7 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.5.3 <strong>参数： PwmHwChDebugMode</strong></p>
+<p>1.2.4.3 <strong>参数： PwmHwChDebugMode</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1203,7 +1223,7 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.5.4 <strong>参数： PwmHwChPolarity</strong></p>
+<p>1.2.4.4 <strong>参数： PwmHwChPolarity</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1253,7 +1273,7 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.5.5 <strong>参数： PwmHwChEdgeMode</strong></p>
+<p>1.2.4.5 <strong>参数： PwmHwChEdgeMode</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1301,7 +1321,7 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.5.6 <strong>参数： PwmHwChDutyCycle</strong></p>
+<p>1.2.4.6 <strong>参数： PwmHwChDutyCycle</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1352,7 +1372,7 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.5.7 <strong>参数： PwmHwChTrigerMask</strong></p>
+<p>1.2.4.7 <strong>参数： PwmHwChTrigerMask</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1402,7 +1422,7 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.5.8 <strong>参数： PwmHwChAlignMode</strong></p>
+<p>1.2.4.8 <strong>参数： PwmHwChAlignMode</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1450,7 +1470,7 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.5.9 <strong>参数： PwmHwClearMode</strong></p>
+<p>1.2.4.9 <strong>参数： PwmHwClearMode</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1501,7 +1521,7 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.5.10 <strong>参数： PwmHwChTrigerWidth</strong></p>
+<p>1.2.4.10 <strong>参数： PwmHwChTrigerWidth</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1552,12 +1572,11 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.5.11 <strong>参数： PwmHwChIntNotificationEnable</strong></p>
+<p>1.2.4.11 <strong>参数： PwmHwChIntNotificationEnable</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
-<td><p>Pw
-mHwChIntNotificationEnable</p></td>
+<td><p>PwmHwChIntNotificationEnable</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1605,12 +1624,11 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.5.12 <strong>参数： PwmHwChInterruptFunctionCallback</strong></p>
+<p>1.2.4.12 <strong>参数： PwmHwChInterruptFunctionCallback</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
-<td><p>PwmHwC
-hInterruptFunctionCallback</p></td>
+<td><p>PwmHwChInterruptFunctionCallback</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1657,12 +1675,11 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.5.13 <strong>参数： PwmHwChDmaCmpltNotifictionEnable</strong></p>
+<p>1.2.4.13 <strong>参数： PwmHwChDmaCmpltNotifictionEnable</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
-<td><p>PwmHwC
-hDmaCmpltNotifictionEnable</p></td>
+<td><p>PwmHwChDmaCmpltNotifictionEnable</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1708,12 +1725,11 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.5.14 <strong>参数： PwmHwChDmaCmpltFunctionCallback</strong></p>
+<p>1.2.4.14 <strong>参数： PwmHwChDmaCmpltFunctionCallback</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
-<td><p>PwmHw
-ChDmaCmpltFunctionCallback</p></td>
+<td><p>PwmHwChDmaCmpltFunctionCallback</p></td>
 <td></td>
 <td></td>
 </tr>

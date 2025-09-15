@@ -56,7 +56,7 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
-		scmi_smc {
+		scmi {
 			compatible = "arm,scmi-smc";
 			shmem = <&cpu_smc_lpri &cpu_smc_hpri>;
 			arm,smc-id = <0x82000010>;
@@ -66,6 +66,30 @@
 				reg = <0x14>;
 				#clock-cells = <1>;
 			};
+
+			scmi_smc_pd: protocol@11 {
+				reg = <0x11>;
+				#power-domain-cells = <1>;
+			};
 		};
+	};
+
+	j6x_scmi_test {
+		compatible = "hobot,j6x-scmi-test";
+
+		fake_power_id = <0>;
+		fake_syspower_id = <0>;
+		fake_perf_id = <0>;
+		fake_clock_id = <0>;
+		fake_sensor_id = <0>;
+		fake_reset_id = <0>;
+		fake_volt_id = <0>;
+	};
+	clk_test {
+		compatible = "hobot,j6x-clk-pm-test";
+		resets = <&smc_reset 0>;
+		clocks = <&scmi_smc_clk CLK_IDX_I2C_CLK>;
+		clock-names = "testclk";
+		power-domains = <&scmi_smc_pd 0>;
 	};
 };

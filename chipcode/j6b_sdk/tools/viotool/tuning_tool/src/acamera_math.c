@@ -57,7 +57,6 @@ static uint8_t leading_one_position( const uint32_t in )
 //    output: Fixed point x.y
 //  y: out_precision
 //
-// coverity[misra_c_2012_rule_8_7_violation], Used internally but also is part of math lib API
 uint32_t acamera_log2_int_to_fixed( const uint32_t val, const uint8_t out_precision, const uint8_t shift_out )
 {
     uint32_t in = val;

@@ -9,8 +9,8 @@ partition_uuid_list=""
 
 function get_info
 {
-	partition_name_list=$(pted -a 1 /dev/$blk_dev show -vv | awk '/Name/{print $2}')
-	partition_uuid_list=$(pted -a 1 /dev/$blk_dev show -vv | awk '/Type GUID/{print $3}')
+	partition_name_list=$(pted -a 1 /dev/$blk_dev show -vv 2>/dev/null | awk '/Name/{print $2}')
+	partition_uuid_list=$(pted -a 1 /dev/$blk_dev show -vv 2>/dev/null | awk '/Type GUID/{print $3}')
 }
 
 function mount_part
@@ -72,7 +72,7 @@ function mount_part
 			fi
 		else
 			echo "qtd mount $mount_part_name dev_name=$dev_name"
-			mount -t qtd -o key=/etc/init.d/ec_public_key.pem,stats,verbose=3 /dev/$dev_name /dev/qtd-$mount_part_name
+			mount -t qtd -o key=/etc/init.d/ec_public_key.pem,stats,verbose=1 /dev/$dev_name /dev/qtd-$mount_part_name
 			mount -t qnx6 /dev/qtd-$mount_part_name /$mount_part_name
 		fi
 	fi

@@ -49,7 +49,7 @@
     <title>3.17.5. Integration Guide</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -337,7 +337,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
       
     
     </li>
@@ -508,7 +508,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -566,23 +587,23 @@
 <section id="example-general">
 <h3 id="example-general"><span class="section-number">3.17.5.1.1. </span>Example: General<a class="headerlink" href="#example-general" title="Link to this heading">¶</a></h3>
 <p>By enabling the <strong>PvtDevErrorDetect</strong> option, you can determine whether to enable error detection.</p>
-<img alt="../../../_images/image38.png" class="align-center" src="../../../_images/image38.png"/>
+<img alt="../../../_images/image35.png" class="align-center" src="../../../_images/image35.png"/>
 </section>
 <section id="example-tsmapconfig">
 <h3 id="example-tsmapconfig"><span class="section-number">3.17.5.1.2. </span>Example: TsMapConfig<a class="headerlink" href="#example-tsmapconfig" title="Link to this heading">¶</a></h3>
 <p>All temperature sensors need to be integrated, with individual sensor monitoring controlled via the Enable option for each line.
 Temperature threshold values can be manually configured based on specific application requirements.</p>
-<img alt="../../../_images/image49.png" class="align-center" src="../../../_images/image49.png"/>
+<img alt="../../../_images/image46.png" class="align-center" src="../../../_images/image46.png"/>
 </section>
 <section id="example-vmmapconfig">
 <h3 id="example-vmmapconfig"><span class="section-number">3.17.5.1.3. </span>Example: VmMapConfig<a class="headerlink" href="#example-vmmapconfig" title="Link to this heading">¶</a></h3>
 <p>All voltage sensors need to be integrated, with individual sensor monitoring controlled via the Enable option for each line.
 Due to the stability and functional safety requirements of the chip operation, the base values and threshold values for voltage monitoring nodes are fixed and cannot be manually configured.</p>
-<img alt="../../../_images/image59.png" class="align-center" src="../../../_images/image59.png"/>
+<img alt="../../../_images/image56.png" class="align-center" src="../../../_images/image56.png"/>
 </section>
 <section id="example-over-temperature-protection-otp">
 <span id="id1"></span><h3 id="example-over-temperature-protection-otp"><span class="section-number">3.17.5.1.4. </span>Example: Over Temperature Protection (OTP)<a class="headerlink" href="#example-over-temperature-protection-otp" title="Link to this heading">¶</a></h3>
-<p>If the MCU has added and enabled <strong>SafetyLib</strong>, temperature monitoring and protection can be implemented by calling the <cite>Task_SoftAlarm()</cite> function in <cite>./Service/PvtMonitor/src/PvtM.c</cite>.</p>
+<p>Temperature monitoring and protection can be implemented by Software Monitoring Solution, calling the <cite>Task_SoftAlarm()</cite> function in <cite>./Service/PvtMonitor/src/PvtM.c</cite>.</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">Os_Entry_Core0_Task_50ms</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="c1">//...</span>
@@ -596,20 +617,8 @@ Due to the stability and functional safety requirements of the chip operation, t
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>If the MCU does not enable <strong>SafetyLib</strong>, over-temperature protection can be achieved by adding the <cite>Pvt_CheckTs()</cite> function.</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">Os_Entry_Core0_Task_50ms</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="c1">//...</span>
-<span class="cp">#if (SOC_ENABLE_SAFETYLIB == STD_OFF)</span>
-<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">BOOTSUC</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">BootStage</span><span class="p">)</span>
-<span class="w">        </span><span class="p">{</span>
-<span class="w">                </span><span class="n">Pvt_CheckTs</span><span class="p">();</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="cp">#endif</span>
-<span class="c1">//...</span>
-<span class="p">}</span>
-</pre></div>
-</div>
+<p>When the PVT subsystem is used, the Task_SoftAlarm() over temperature protection must be integrated into the system.</p>
+<p>When MCU starts SafetyLib, the hardware monitoring scheme itself will also carry out over temperature protection to achieve double safety.</p>
 </section>
 </section>
 <section id="initialization">
@@ -619,7 +628,7 @@ Due to the stability and functional safety requirements of the chip operation, t
 <li><p>Pvt_ReportPowerOnEventCallback() executes after “Power On Done”</p></li>
 <li><p>Pvt_ReportPowerOffEventCallback() executes before “Power Off Start”</p></li>
 </ul>
-<img alt="../../../_images/image07.png" class="align-center" src="../../../_images/image07.png"/>
+<img alt="../../../_images/image03.png" class="align-center" src="../../../_images/image03.png"/>
 </section>
 <section id="hardware-monitoring-solution">
 <h2 id="hardware-monitoring-solution"><span class="section-number">3.17.5.3. </span>Hardware Monitoring Solution<a class="headerlink" href="#hardware-monitoring-solution" title="Link to this heading">¶</a></h2>
@@ -688,7 +697,7 @@ Due to the stability and functional safety requirements of the chip operation, t
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

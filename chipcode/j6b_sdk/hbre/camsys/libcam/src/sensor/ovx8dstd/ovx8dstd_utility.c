@@ -27,7 +27,7 @@
 #define DEFAULT_SERIAL_ADDR     (0x40)
 #define DEFAULT_DESERIAL_ADDR   (0x48)
 #define ALIGN_4(num)	(((uint32_t)(num) + 0x03U) & (0xFFFFFFFcU))
-#define BYTE(n, i)	(3*n + i)
+#define BYTE(n, i)     (3*n + i)
 
 #define BUF_LEN                 128
 /* #define FPS_HTS */
@@ -77,7 +77,7 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
 	},
 	[OFILM_M24F30D12_S1R0T8E5] = {
-		.serial_addr = 0x42,		// serial i2c addr
+		.serial_addr = 0x40,		// serial i2c addr
 		.sensor_addr = 0x36,		// sensor i2c addr
 		.eeprom_addr = 0x50,		// eeprom i2c addr
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
@@ -99,6 +99,58 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 	},
 };
 
+static emb_pos_attr_t ovx8d_emb_pos_fcnt_mode = {
+	.fcnt_pos = {
+		{
+				.mask = 0xff,
+				.src_offset = 1,
+				.dst_offset = 24
+		   },
+		{
+				.mask = 0xff,
+				.src_offset = 4,
+				.dst_offset = 16
+		   },
+		{
+				.mask = 0xff,
+				.src_offset = 7,
+				.dst_offset = 8
+		},
+		{
+				.mask = 0xff,
+				.src_offset = 10,
+				.dst_offset = 0
+		},
+		{0}, {0}, {0}, {0}
+	}
+};
+
+static emb_pos_attr_t ovx8d_emb_pos_fcnt_data = {
+	.fcnt_pos = {
+		{
+				.mask = 0xff,
+				.src_offset = 2,
+				.dst_offset = 24
+		},
+		{
+				.mask = 0xff,
+				.src_offset = 5,
+				.dst_offset = 16
+		},
+		{
+				.mask = 0xff,
+				.src_offset = 8,
+				.dst_offset = 8
+		},
+		{
+				.mask = 0xff,
+				.src_offset = 11,
+				.dst_offset = 0
+		},
+		{0}, {0}, {0}, {0}
+	}
+};
+
 static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
 	SENSOR_EMADD(OMNIVISION_M24F120D12_S1R0T8E5, "0.0.1", "lib_CW-OX8DGB-AST1+065-L.so", "0.24.01.24", &emode_data[OMNIVISION_M24F120D12_S1R0T8E5]),
 	SENSOR_EMADD(SUNNY_M24F120D12_S1R0T4E6, "0.0.1", "lib_CW-OX8DGB-AST1+065-L.so", "0.24.01.24", &emode_data[SUNNY_M24F120D12_S1R0T4E6]),
@@ -116,6 +168,7 @@ static int32_t sensor_config_index_awb_disable(sensor_info_t *sensor_info);
 static int32_t sensor_config_index_test_pattern(sensor_info_t *sensor_info);
 static int32_t sensor_config_index_filp_setting(sensor_info_t *sensor_info);
 static int32_t sensor_config_index_mirror_setting(sensor_info_t *sensor_info);
+static int32_t sensor_config_index_trig_mode(sensor_info_t *sensor_info);
 static int32_t sensor_config_index_trig_shutter_mode(sensor_info_t *sensor_info);
 static int32_t sensor_config_index_bit_valid(sensor_info_t *sensor_info);
 static int32_t sensor_config_index_odd_even_frame(sensor_info_t *sensor_info);
@@ -127,6 +180,7 @@ static SENSOR_CONFIG_FUNC sensor_config_index_funcs[B_CONFIG_INDEX_MAX] = {
 	[B_TEST_PATTERN] = sensor_config_index_test_pattern,
 	[B_FLIP] = sensor_config_index_filp_setting,
 	[B_MIRROR] = sensor_config_index_mirror_setting,
+	[B_TRIG_STANDARD] = sensor_config_index_trig_mode,
 	[B_TRIG_SHUTTER_SYNC] = sensor_config_index_trig_shutter_mode,
 	[B_EMBEDDED_MODE] = sensor_config_index_embedded_data,
 	[B_EMBEDDED_DATA] = sensor_config_index_embedded_data,
@@ -136,6 +190,7 @@ static SENSOR_CONFIG_FUNC sensor_config_index_funcs[B_CONFIG_INDEX_MAX] = {
 
 static sensor_info_ex_t sensor_info_exs[CAM_MAX_NUM];
 
+uint32_t ae_vs_line_disable = 0;
 static uint32_t ae_enable = HAL_AE_LINE_GAIN_CONTROL;
 static uint32_t awb_enable = HAL_AWB_CCT_CONTROL;   // HAL_AWB_CCT_CONTROL;
 static uint32_t ae_reg_array[CAM_MAX_NUM][BUF_LEN];
@@ -311,9 +366,171 @@ static int32_t sensor_config_index_odd_even_frame(sensor_info_t *sensor_info)
 	ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, 2,
 			      setting_size, ovx8d_odd_even_frame_setting);
 	if (ret < 0) {
-		vin_err("sensor %s write ovx8b_odd_even_frame_setting error\n",
+		vin_err("sensor %s write ovx8d_odd_even_frame_setting error\n",
 			sensor_info->sensor_name);
 	}
+	return ret;
+}
+
+static int32_t sensor_adjust_exposure_point(sensor_info_t *sensor_info)
+{
+	int32_t ret = RET_OK;
+	int32_t vts_v, init_row_cnt, sync_row_cnt;
+
+	vts_v = hb_vin_i2c_read_reg16_data16(sensor_info->bus_num,
+		sensor_info->sensor_addr, OV_VTS);
+	if (vts_v < 0) {
+		vin_err("port_%d read vts error\n", sensor_info->port);
+		return vts_v;
+	}
+	init_row_cnt = hb_vin_i2c_read_reg16_data16(sensor_info->bus_num,
+		sensor_info->sensor_addr, OV_TC_R_INIT_MAIN);
+	if (init_row_cnt < 0) {
+		vin_err("port_%d read init_row_cnt error\n", sensor_info->port);
+		return init_row_cnt;
+	}
+
+	sync_row_cnt = vts_v - init_row_cnt;
+	vin_dbg("port:%d %s adjust exp point write 0x3882 val: 0x%x\n",
+		sensor_info->port, sensor_info->sensor_name, sync_row_cnt);
+	ret = hb_vin_i2c_write_reg16_data16(sensor_info->bus_num,
+		sensor_info->sensor_addr, OV_SYNC_ROW_CNT_ADJ, sync_row_cnt);
+	if (ret < 0)
+		vin_err("port_%d write sync_row_cnt error\n", sensor_info->port);
+	return ret;
+}
+
+/* Enable ovx8d frame sync mode */
+static int32_t sensor_config_index_trig_mode(sensor_info_t *sensor_info)
+{
+	int32_t ret = RET_OK;
+	deserial_info_t *deserial_if = sensor_info->deserial_info;
+	uint32_t trig_pin_num = 0;
+	int32_t setting_size = 0;
+	int32_t ser_trig_mfp;
+	uint8_t gpio_id;
+	maxdes_ops_t *maxops;
+	uint8_t sensor_addr = sensor_info->sensor_addr & SHIFT_8BIT;
+	uint8_t serial_addr = sensor_info->serial_addr & SHIFT_8BIT;
+	if (deserial_if != NULL) {
+		maxops = DESERIAL_MAXOPS(deserial_if);
+		ser_trig_mfp = vin_sensor_emode_parse(sensor_info, 'T');
+		if (ser_trig_mfp < 0) {
+			vin_err("sensor_mode_parse trig pin fail\n");
+			return ret;
+		}
+		for (int32_t i = 0; i < DES_LINK_NUM_MAX; i++)
+			if (TRIG_PIN(deserial_if, i) >= 0)
+				trig_pin_num++;
+
+		if (trig_pin_num == 1)
+			gpio_id = 1;
+		else
+			gpio_id = sensor_info->deserial_port;
+
+		ret = maxops->mfp_cfg(deserial_if, GPIO_TX_GMSL, gpio_id, sensor_info->deserial_port);
+		if (ret < 0) {
+			vin_err("%s mfp trig config fail!!!\n", deserial_if->deserial_name);
+			return ret;
+		}
+		ret = max_serial_mfp_config(sensor_info->bus_num, serial_addr,
+					ser_trig_mfp, GPIO_RX_GMSL, gpio_id);
+		if (ret < 0) {
+			vin_err("serial mfp config fail\n");
+			return ret;
+		}
+	} else {
+		   vin_dbg("deserial_if is NULL, must be direct connect\n");
+	}
+
+	setting_size = sizeof(ovx8d_trigger_arbitrary_mode_setting)/sizeof(uint16_t)/2;
+	for(int32_t i = 0; i < setting_size; i++) {
+		ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, sensor_addr,
+						   ovx8d_trigger_arbitrary_mode_setting[i*2],
+						   ovx8d_trigger_arbitrary_mode_setting[i*2 + 1]);
+		if (ret < 0) {
+			vin_err("%d : standard trigger %s fail\n", __LINE__,
+				sensor_info->sensor_name);
+			return ret;
+		}
+	}
+
+	ret = sensor_adjust_exposure_point(sensor_info);
+	if (ret < 0) {
+		vin_err("%d : sensor_adjust_exposure_point %s err\n",
+			sensor_info->port, sensor_info->sensor_name);
+		return ret;
+	}
+
+	return ret;
+}
+
+/* Enable ovx8d line shutter sync mode */
+static int32_t sensor_config_index_trig_shutter_mode(sensor_info_t *sensor_info)
+{
+	int32_t ret = RET_OK;
+	deserial_info_t *deserial_if = sensor_info->deserial_info;
+	uint32_t trig_pin_num = 0;
+	int32_t setting_size = 0;
+	int32_t ser_trig_mfp;
+	uint8_t gpio_id;
+	maxdes_ops_t *maxops;
+	uint8_t sensor_addr = sensor_info->sensor_addr & SHIFT_8BIT;
+	uint8_t serial_addr = sensor_info->serial_addr & SHIFT_8BIT;
+	if (deserial_if != NULL) {
+		maxops = DESERIAL_MAXOPS(deserial_if);
+		ser_trig_mfp = vin_sensor_emode_parse(sensor_info, 'T');
+		if (ser_trig_mfp < 0) {
+			vin_err("sensor_mode_parse trig pin fail\n");
+			return ret;
+		}
+		for (int32_t i = 0; i < DES_LINK_NUM_MAX; i++)
+			if (TRIG_PIN(deserial_if, i) >= 0)
+				trig_pin_num++;
+
+		if (trig_pin_num == 1)
+			gpio_id = 1;
+		else
+			gpio_id = sensor_info->deserial_port;
+
+		ret = maxops->mfp_cfg(deserial_if, GPIO_TX_GMSL, gpio_id, sensor_info->deserial_port);
+		if (ret < 0) {
+			vin_err("%s mfp trig config fail!!!\n", deserial_if->deserial_name);
+			return ret;
+		}
+		ret = max_serial_mfp_config(sensor_info->bus_num, serial_addr,
+					ser_trig_mfp, GPIO_RX_GMSL, gpio_id);
+		if (ret < 0) {
+			vin_err("serial mfp config fail\n");
+			return ret;
+		}
+	} else {
+		   vin_dbg("deserial_if is NULL, must be direct connect\n");
+	   }
+
+
+	setting_size = sizeof(ovx8d_trigger_arbitrary_mode_setting)/sizeof(uint16_t)/2;
+	for(int32_t i = 0; i < setting_size; i++) {
+		ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, sensor_addr,
+						   ovx8d_trigger_arbitrary_mode_setting[i*2],
+						   ovx8d_trigger_arbitrary_mode_setting[i*2 + 1]);
+		if (ret < 0) {
+			vin_err("%d : standard trigger %s fail\n", __LINE__,
+				sensor_info->sensor_name);
+			return ret;
+		}
+	}
+
+	vin_info("%s disable ae vs_line\n", sensor_info->sensor_name);
+	ae_vs_line_disable = 1;
+
+	ret = sensor_adjust_exposure_point(sensor_info);
+	if (ret < 0) {
+		vin_err("%d : sensor_adjust_exposure_point %s err\n",
+			sensor_info->port, sensor_info->sensor_name);
+		return ret;
+	}
+
 	return ret;
 }
 
@@ -437,10 +654,10 @@ static void sensor_config_debug_mask(sensor_info_t *sensor_info)
 	ret = sensor_param_parse(sensor_info, "sensor_debug/group_hold_disable", ISINT,
 			&sensor_group_hold_disable);
 	if (ret < 0) {
-		vin_info("sensor_group_hold_disable set defaulut\n");
+		sensor_info_ex->diag_mask.sensor_group_hold_off = 1;
+	} else {
+		sensor_info_ex->diag_mask.sensor_group_hold_off = sensor_group_hold_disable;
 	}
-	sensor_info_ex->diag_mask.sensor_group_hold_off = sensor_group_hold_disable;
-
 	/* Sccb crc check config parse */
 	ret = sensor_param_parse(sensor_info, "sensor_debug/sccb_crc", ISINT,
 			&sccb_i2c_en);
@@ -552,17 +769,19 @@ static int32_t ovx8d_config_crop_feature(sensor_info_t *sensor_info)
 		vin_err("config rectangle error\n");
 		return ret;
 	}
-	vin_info("prot:%d ovx8b image size %d x %d crop config success\n", sensor_info->port, width, height);
+	vin_info("prot:%d ovx8d image size %d x %d crop config success\n", sensor_info->port, width, height);
 	return ret;
 }
 
 static int32_t ovx8d_init(sensor_info_t *sensor_info)
 {
-	int32_t ret = RET_OK;
+	int32_t ret = RET_OK, vc;
 	int32_t setting_size = 0;
 	uint32_t serial_addr = sensor_info->serial_addr;
 	uint32_t sensor_addr = sensor_info->sensor_addr;
 	uint32_t bus = sensor_info->bus_num;
+	deserial_info_t *deserial_if = sensor_info->deserial_info;
+	uint32_t val = 0;
 
 	ret = vin_sensor_emode_parse(sensor_info, 'R');
 	if (ret == -FLAG_NOT_FIND) {
@@ -640,6 +859,22 @@ static int32_t ovx8d_init(sensor_info_t *sensor_info)
 	} else {
 		vin_err("sensor mode %d is err\n", sensor_info->sensor_mode);
 		return -RET_ERROR;
+	}
+
+	if (deserial_if != NULL) {
+		if (deserial_if->deserial_attr & DES_ATTR_TUNNEL_ENABLE) {
+			vc = deserial_if->sensor_vc[sensor_info->deserial_port];
+			val = hb_vin_i2c_read_reg16_data8(sensor_info->bus_num, sensor_info->sensor_addr, OVX8D_MIPI_CTRL13_VC);
+			if (vc != -1 && ((val & 0x3) != vc)) {
+				ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, sensor_info->sensor_addr, OVX8D_MIPI_CTRL13_VC, vc);
+				if (ret < 0) {
+					vin_err("sensor %s write vc setting failed\n",
+							sensor_info->sensor_name);
+					return ret;
+				}
+				vin_info("sensor%d %s link%d set vc %d\n", sensor_info->port, sensor_info->sensor_name, sensor_info->deserial_port, vc);
+			}
+		}
 	}
 
 	// fps modify
@@ -742,6 +977,7 @@ static void sensor_common_data_init(sensor_info_t *sensor_info,
 		sizeof(turning_data->sensor_name) - 1);
 	return;
 }
+
 static int32_t sensor_param_init(sensor_info_t *sensor_info,
 			sensor_turning_data_t *turning_data)
 {
@@ -756,6 +992,7 @@ static int32_t sensor_param_init(sensor_info_t *sensor_info,
 	float pll2_pre_div_array[] = {1, 1.5, 2, 2.5, 3, 4, 6, 8};
 	float pll2_tc_divider_array[] = {1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5};
 	int32_t bayer_pattern;
+	uint32_t emb_flag;
 
 	vts = hb_vin_i2c_read_reg16_data16(sensor_info->bus_num, sensor_addr, OV_VTS);
 	turning_data->sensor_data.VMAX  = vts;
@@ -828,6 +1065,11 @@ static int32_t sensor_param_init(sensor_info_t *sensor_info,
 		sensor_data_bits_fill(&turning_data->sensor_data, 24);
 	}
 
+	emb_flag = (sensor_info->config_index & BIT(B_EMBEDDED_MODE)) ? 1 : 0;
+	if (emb_flag == 1)
+		memcpy(&(turning_data->sensor_data.emb_pos_attr) , &ovx8d_emb_pos_fcnt_mode, sizeof(emb_pos_attr_t));
+	else
+		memcpy(&(turning_data->sensor_data.emb_pos_attr) , &ovx8d_emb_pos_fcnt_data, sizeof(emb_pos_attr_t));
 	return ret;
 }
 static int32_t sensor_stream_control_set(sensor_turning_data_t *turning_data)
@@ -1078,9 +1320,240 @@ static int32_t get_sensor_info(sensor_info_t *si, sensor_parameter_t *sp)
 	return ret;
 }
 
+static int32_t hb_e2prom_read_array(int32_t i2c_num, int32_t byte_num, int32_t base_addr, uint8_t eeprom_i2c_addr,
+		uint8_t *data)
+{
+	int32_t i, val, ret = 0;
+	for (i = 0; i < byte_num; i ++) {
+		val = vin_i2c_read_retry(i2c_num, eeprom_i2c_addr, REG16_VAL8,
+				base_addr + i);
+		if (val < 0) {
+			vin_err("i2c read fail i2c%d addr:0x%x ret:%d.\n", i2c_num,
+					base_addr + i, val);
+			return -RET_ERROR;
+		}
+		data[i] = val;
+	}
+	return RET_OK;
+}
+
+static int32_t hb_e2prom_read_double(int32_t i2c_num, int32_t base_addr, uint8_t eeprom_i2c_addr, double *data)
+{
+	int32_t i, val, temp;
+	uint64_t ret = 0;
+
+	if (base_addr == FOV_ADDR_2) {
+		temp = 3;
+	} else {
+		temp = 7;
+	}
+	for (i = temp; i >= 0; i --) {
+		val = vin_i2c_read_retry(i2c_num, eeprom_i2c_addr, REG16_VAL8,
+				base_addr + i);
+		if (val < 0) {
+			vin_err("i2c read fail i2c%d addr:0x%x ret:%d.\n", i2c_num,
+					base_addr + i, val);
+			return -RET_ERROR;
+		}
+		val &= 0xff;
+		ret <<= 8;
+		ret |= val;
+	}
+	if (base_addr == FOV_ADDR_2) {
+		*data = *((float*)&ret);
+	} else {
+		*data = *((double*)&ret);
+	}
+	return RET_OK;
+}
+
+static int32_t hb_e2prom_read_img_info(int32_t i2c_num, int32_t base_addr, uint8_t eeprom_i2c_addr,
+                    uint64_t *data)
+{
+	int32_t val, ret = 0;
+
+	val = vin_i2c_read_retry(i2c_num, eeprom_i2c_addr, REG16_VAL8,
+			base_addr);
+	if (val < 0) {
+		vin_warn("e2prom read img info i2c_num %d addr 0x%x ret %d\n",
+				i2c_num, base_addr, val);
+		return -RET_ERROR;
+	}
+	val &= 0xff;
+	ret = val;
+
+	val = vin_i2c_read_retry(i2c_num, eeprom_i2c_addr, REG16_VAL8,
+			base_addr + 1);
+	if (val < 0) {
+		vin_warn("e2prom read img info i2c_num %d addr 0x%x ret %d\n",
+				i2c_num, base_addr + 1, val);
+		return -RET_ERROR;
+	}
+	ret *= 100;
+	ret += val;
+
+	*data = ret;
+
+	return RET_OK;
+}
+
 static int32_t get_intrinsic_params(sensor_info_t *si,
 	sensor_intrinsic_parameter_t *sip)
 {
+	int32_t i2c_num;
+	uint64_t data;
+	uint8_t serial_num[40] = {0};
+	int32_t ret = RET_OK;
+	uint8_t e2prom_i2c_addr = DEFAULT_EEPROM_I2C_ADDR;
+	if (!sip || !si) {
+		vin_err("input intrinsic or sensor info is null!\n");
+		return -RET_ERROR;
+	}
+	i2c_num = si->bus_num;
+	if (si->eeprom_addr) {
+		e2prom_i2c_addr = si->eeprom_addr;
+	} else {
+		vin_info("%s not config eeprom map addr", si->sensor_name);
+		return -1;
+	}
+	vin_info("%s e2prom_i2c_addr = 0x%x i2c:%d\n", si->sensor_name, e2prom_i2c_addr, i2c_num);
+	memset(sip, 0, sizeof(sensor_intrinsic_parameter_t));
+	if ((si->extra_mode == LCE_M24F121D12_S1R0T8E6) ||
+		(si->extra_mode == BRANDY_M24F120D12_S1R0T8E5) ||
+		(si->extra_mode == BRANDY_M24F30D12_S1R0T8E5)) {
+		if ((ret = hb_e2prom_read_img_info(i2c_num, IMG_WIDTH_ADDR_2, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->image_width = (uint16_t)data;
+
+		if ((ret = hb_e2prom_read_img_info(i2c_num, IMG_HEIGHT_ADDR_2, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->image_height = (uint16_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 1, MAJOR_VERSION_ADDR_2, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->major_version = (uint8_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 1, MINOR_VERSION_ADDR_2, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->minor_version = (uint8_t)data;
+
+		if ((ret = hb_e2prom_read_array(i2c_num, 32, MODULE_SERIAL_ADDR_2, e2prom_i2c_addr, sip->serial_num)) < 0)
+			return ret;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 1, VENDOR_ID_ADDR_2, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->vendor_id = (uint8_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 1, CAM_TYPE_ADDR_2, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		if (data == 2) {
+			sip->cam_type = 0;
+		} else {
+			sip->cam_type = (uint8_t)data;
+		}
+
+		if ((ret = hb_e2prom_read_double(i2c_num, COD_X_ADDR_2, e2prom_i2c_addr, &sip->center_u)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, COD_Y_ADDR_2, e2prom_i2c_addr, &sip->center_v)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, EFL_X_ADDR_2, e2prom_i2c_addr, &sip->focal_u)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, EFL_Y_ADDR_2, e2prom_i2c_addr, &sip->focal_v)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, FOV_ADDR_2, e2prom_i2c_addr, &sip->hfov)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K1_ADDR_2, e2prom_i2c_addr, &sip->k1)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K2_ADDR_2, e2prom_i2c_addr, &sip->k2)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, P1_ADDR_2, e2prom_i2c_addr, &sip->p1)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, P2_ADDR_2, e2prom_i2c_addr, &sip->p2)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K3_ADDR_2, e2prom_i2c_addr, &sip->k3)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K4_ADDR_2, e2prom_i2c_addr, &sip->k4)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K5_ADDR_2, e2prom_i2c_addr, &sip->k5)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K6_ADDR_2, e2prom_i2c_addr, &sip->k6)) < 0)
+			return ret;
+	} else {
+		if ((ret = hb_e2prom_read_img_info(i2c_num, IMG_WIDTH_ADDR, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->image_width = (uint16_t)data;
+
+		if ((ret = hb_e2prom_read_img_info(i2c_num, IMG_HEIGHT_ADDR, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->image_height = (uint16_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 1, MAJOR_VERSION_ADDR, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->major_version = (uint8_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 1, MINOR_VERSION_ADDR, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->minor_version = (uint8_t)data;
+		if ((ret = hb_e2prom_read_data(i2c_num, 2, VENDOR_ID_ADDR, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->vendor_id = (uint16_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 4, MODULE_SERIAL_ADDR, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->module_serial = (uint32_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 1, CAM_TYPE_ADDR, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->cam_type = (uint8_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 1, DISTORTION_FLAG_ADDR, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->distortion_flag = (uint8_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 4, CRC32_1_ADDR, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->crc32_1 = (uint32_t)data;
+
+		if ((ret = hb_e2prom_read_double(i2c_num, COD_X_ADDR, e2prom_i2c_addr, &sip->center_u)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, COD_Y_ADDR, e2prom_i2c_addr, &sip->center_v)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, EFL_X_ADDR, e2prom_i2c_addr, &sip->focal_u)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, EFL_Y_ADDR, e2prom_i2c_addr, &sip->focal_v)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, FOV_ADDR, e2prom_i2c_addr, &sip->hfov)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K1_ADDR, e2prom_i2c_addr, &sip->k1)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K2_ADDR, e2prom_i2c_addr, &sip->k2)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, P1_ADDR, e2prom_i2c_addr, &sip->p1)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, P2_ADDR, e2prom_i2c_addr, &sip->p2)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K3_ADDR, e2prom_i2c_addr, &sip->k3)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K4_ADDR, e2prom_i2c_addr, &sip->k4)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K5_ADDR, e2prom_i2c_addr, &sip->k5)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K6_ADDR, e2prom_i2c_addr, &sip->k6)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_data(i2c_num, 4, SD_CRC32_GROUP1_ADDR, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->crc_group1 = (uint8_t)data;
+	}
+
+	vin_info("img_h:%d img_w:%d type:0x%x vendor:0x%x module_serial:0x%x\n",
+			sip->image_height, sip->image_width, sip->cam_type, sip->vendor_id, sip->module_serial);
+	vin_info("focal_u:%0.12lf focal_v:%0.12lf center_u:%0.12lf center_v:%0.12lf\n",
+			sip->focal_u, sip->focal_v, sip->center_u, sip->center_v);
+	vin_info("fov:%0.12lf k1:%0.12lf k2:%0.12lf p1:%0.12lf p2:%0.12lf\n",
+			sip->hfov, sip->k1, sip->k2, sip->p1, sip->p2);
+	vin_info("k3:%0.12lf k4:%0.12lf k5:%0.12lf k6:%0.12lf, crc_group1:%d\n",
+			sip->k3, sip->k4, sip->k5, sip->k6, sip->crc_group1);
+
 	return RET_OK;
 }
 
@@ -1618,7 +2091,7 @@ static int32_t set_line_reg(hal_control_info_t *info, uint32_t (*array)[BUF_LEN]
  *
  * @return ret
  */
-static int32_t set_again_reg(hal_control_info_t *info, uint32_t (*array)[BUF_LEN], 
+static int32_t set_again_reg(hal_control_info_t *info, uint32_t (*array)[BUF_LEN],
 		float hcg_again, float lcg_again,
 		float lofic_again, float vs_again, int32_t *ae_index)
 {
@@ -1885,112 +2358,370 @@ static int32_t sensor_end_control(hal_control_info_t *info)
 	return ret;
 }
 
-static int32_t sensor_adjust_exposure_point(sensor_info_t *sensor_info)
+#ifdef CAM_DIAG
+static int32_t camera_ov_diag_temperature(diag_node_info_t *node)
 {
-	int32_t ret = RET_OK;
-	int32_t vts_v, init_row_cnt, sync_row_cnt;
+	int32_t ret = 0;
+	int32_t fault = 0;
+	uint32_t bus = node->diag_info.t.reg.reg_bus;
+	uint8_t dev_addr = node->diag_info.t.reg.reg_dev;
+	uint16_t reg_addr = node->diag_info.t.reg.reg_addr;
+	uint32_t port = DIAG_SNR_PORT(node->diag_id);
+	int32_t value = 0;
+	float temp = 0.0;
 
-	vts_v = hb_vin_i2c_read_reg16_data16(sensor_info->bus_num,
-		sensor_info->sensor_addr, OV_VTS);
-	if (vts_v < 0) {
-		vin_err("port_%d read vts error\n", sensor_info->port);
-		return vts_v;
+	ret = hb_vin_i2c_read_reg16_data16(bus, dev_addr, reg_addr);
+	if (ret < 0) {
+		vin_err("ov sensor read temperature reg error\n");
+		return ret;
 	}
-	init_row_cnt = hb_vin_i2c_read_reg16_data16(sensor_info->bus_num,
-		sensor_info->sensor_addr, OV_TC_R_INIT_MAIN);
-	if (init_row_cnt < 0) {
-		vin_err("port_%d read init_row_cnt error\n", sensor_info->port);
-		return init_row_cnt;
+	value = (ret <= 0xC000) ? ret : (-1) * (ret - 0xC000);
+	value = (value * OV_TEMP_RATIO) >> 8;
+	temp = value / 1000.0;
+	vin_dbg("Temp monitor port:%d temp = %f \n", port, temp);
+	if (temp > node->diag_info.t.reg.reg_max ||
+		temp < node->diag_info.t.reg.reg_min) {
+		fault = 1;
+		vin_warn("ov sensor port: %d temp: %f out of range(%d,%d)\n",
+			port, temp, node->diag_info.t.reg.reg_min, node->diag_info.t.reg.reg_max);
+	} else {
+		fault = 0;
 	}
 
-	sync_row_cnt = vts_v - init_row_cnt;
-	vin_dbg("port:%d %s adjust exp point write 0x3882 val: 0x%x\n",
-		sensor_info->port, sensor_info->sensor_name, sync_row_cnt);
-	ret = hb_vin_i2c_write_reg16_data16(sensor_info->bus_num,
-		sensor_info->sensor_addr, OV_SYNC_ROW_CNT_ADJ, sync_row_cnt);
-	if (ret < 0)
-		vin_err("port_%d write sync_row_cnt error\n", sensor_info->port);
-	return ret;
+	return fault;
 }
 
-/* Enable ovx8d line shutter sync mode */
-static int32_t sensor_config_index_trig_shutter_mode(sensor_info_t *sensor_info)
+static int32_t ov_sensor_diag_fault_inject(diag_node_info_t *node, int32_t inject)
 {
-	int32_t ret = RET_OK;
-	deserial_info_t *deserial_if = sensor_info->deserial_info;
-	uint32_t trig_pin_num = 0;
-	int32_t setting_size = 0;
-	int32_t ser_trig_mfp;
-	uint8_t gpio_id;
-	maxdes_ops_t *maxops;
-	uint8_t sensor_addr = sensor_info->sensor_addr & SHIFT_8BIT;
-	uint8_t serial_addr = sensor_info->serial_addr & SHIFT_8BIT;
-	if (deserial_if == NULL) {
-		vin_err("deserial_if is NULL\n");
+	int32_t ret = 0;
+	uint8_t val = 0;
+	uint32_t bus = node->diag_info.t.reg.reg_bus;
+	uint8_t dev_addr = node->diag_info.t.reg.reg_dev;
+	uint16_t diag_type = DIAG_SUB_ID(node->diag_id);
+
+	vin_info("bus:%d dev_addr:0x%02x diag_id:0x%x diag_type:0x%02x fault inject:%d\n",
+			bus, dev_addr, node->diag_id, diag_type, inject);
+
+	switch (diag_type) {
+	case CAMERA_OV_ERRB_ERROR:
+	case CAMERA_OV_COLUMN_ID_ERROR:
+		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, COLUMN_ROW_FAULT_REG);
+		val = inject ? val & (~BIT(0)) : val | BIT(0);
+		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, COLUMN_ROW_FAULT_REG, val);
+		vin_info("column id fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
+				inject, COLUMN_ROW_FAULT_REG, val);
+		break;
+	case CAMERA_OV_ROW_ID_ERROR:
+		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, COLUMN_ROW_FAULT_REG);
+		val = inject ? val | BIT(1) : val & (~BIT(1));
+		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, COLUMN_ROW_FAULT_REG, val);
+		vin_info("row id fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
+				inject, COLUMN_ROW_FAULT_REG, val);
+		break;
+	case CAMERA_OV_ONLINE_PIXEL_ERROR:
+		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, ONLINE_PIXEL_ALLOW_INJECT);
+		val &= (~BIT(3));
+		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, ONLINE_PIXEL_ALLOW_INJECT, val);
+		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, ONLINE_PIXEL_FAULT_REG);
+		val = inject ? val | BIT(2) : val & (~BIT(2));
+		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, ONLINE_PIXEL_FAULT_REG, val);
+		vin_info("online pixel fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
+				inject, ONLINE_PIXEL_FAULT_REG, val);
+		break;
+	case CAMERA_OV_PLL_CLOCK_ERROR:
+		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, PLL_CLOCK_ALLOW_INJECT);
+		val &= (~BIT(1));
+		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, PLL_CLOCK_ALLOW_INJECT, val);
+		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, PLL_CLOCK_FAULT_REG);
+		val = inject ? val & (~BIT(6)) : val | BIT(6);
+		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, PLL_CLOCK_FAULT_REG, val);
+		vin_info("pll clock fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
+				inject, PLL_CLOCK_FAULT_REG, val);
+		break;
+	case CAMERA_OV_RAM_CRC_ERROR:
+		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, RAM_CRC_ALLOW_INJECT);
+		val &= (~BIT(3));
+		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, RAM_CRC_ALLOW_INJECT, val);
+		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, RAM_CRC_FAULT_REG);
+		val = inject ? val | BIT(0) : val & (~BIT(0));
+		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, RAM_CRC_FAULT_REG, val);
+		vin_info("ram crc fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
+				inject, RAM_CRC_FAULT_REG, val);
+		break;
+	case CAMERA_OV_ROM_CRC_ERROR:
+		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, ROM_CRC_ALLOW_INJECT);
+		val &= (~BIT(2));
+		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, ROM_CRC_ALLOW_INJECT, val);
+		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, ROM_CRC_FAULT_REG);
+		val = inject ? val | BIT(0) : val & (~BIT(0));
+		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, ROM_CRC_FAULT_REG, val);
+		vin_info("rom crc fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
+				inject, ROM_CRC_FAULT_REG, val);
+		break;
+	case CAMERA_OV_FCNT_ERROR:
+		val = hb_vin_i2c_read_reg16_data8(bus, dev_addr, OV_FCNT_FAULT_REG);
+		node->diag_info.t.reg.reg_min = node->diag_info.t.reg.reg_max ? val - 5 : val;
+		val = inject ? node->diag_info.t.reg.reg_min + 5 : node->diag_info.t.reg.reg_min;
+		ret = hb_vin_i2c_write_reg16_data8(bus, dev_addr, OV_FCNT_FAULT_REG, val);
+		vin_info("fcnt fault inject:%d, reg_addr:0x%04x, val:0x%02x\n",
+				inject, OV_FCNT_FAULT_REG, val);
+		node->diag_info.t.reg.reg_max = inject;
+		break;
+	case CAMERA_OV_AVDD_ERROR:
+	case CAMERA_OV_DOVDD_ERROR:
+	case CAMERA_OV_DVDD_ERROR:
+	case CAMERA_OV_TEMP_ERROR:
+		node->diag_info.t.reg.reg_max = inject ? 0 : node->diag_info.t.reg.reg_test;
+		vin_info("vol or temp fault inject:%d, reg_max:0x%04x\n",
+				inject, node->diag_info.t.reg.reg_max);
+		break;
+	default:
+		vin_err("fault inject diag type is not mismatch\n");
 		return -1;
 	}
-	maxops = DESERIAL_MAXOPS(deserial_if);
-	ser_trig_mfp = vin_sensor_emode_parse(sensor_info, 'T');
-	if (ser_trig_mfp < 0) {
-		vin_err("sensor_mode_parse trig pin fail\n");
-		return ret;
-	}
-	for (int32_t i = 0; i < DES_LINK_NUM_MAX; i++)
-		if (TRIG_PIN(deserial_if, i) >= 0)
-			trig_pin_num++;
-
-	if (trig_pin_num == 1)
-		gpio_id = 1;
-	else
-		gpio_id = sensor_info->deserial_port;
-
-	ret = maxops->mfp_cfg(deserial_if, GPIO_TX_GMSL, gpio_id, sensor_info->deserial_port);
 	if (ret < 0) {
-		vin_err("%s mfp trig config fail!!!\n", deserial_if->deserial_name);
-		return ret;
-	}
-	ret = max_serial_mfp_config(sensor_info->bus_num, serial_addr,
-				ser_trig_mfp, GPIO_RX_GMSL, gpio_id);
-	if (ret < 0) {
-		vin_err("serial mfp config fail\n");
-		return ret;
-	}
-	setting_size = sizeof(ovx8d_trigger_arbitrary_mode_setting)/sizeof(uint16_t)/2;
-	for(int32_t i = 0; i < setting_size; i++) {
-		ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, sensor_addr,
-						   ovx8d_trigger_arbitrary_mode_setting[i*2],
-						   ovx8d_trigger_arbitrary_mode_setting[i*2 + 1]);
-		if (ret < 0) {
-			vin_err("%d : standard trigger %s fail\n", __LINE__,
-				sensor_info->sensor_name);
-			return ret;
-		}
-	}
-
-	ret = sensor_adjust_exposure_point(sensor_info);
-	if (ret < 0) {
-		vin_err("%d : sensor_adjust_exposure_point %s err\n",
-			sensor_info->port, sensor_info->sensor_name);
+		vin_err("bus:%d dev_addr:0x%02x fault inject: %d fail\n",
+				bus, dev_addr, inject);
 		return ret;
 	}
 
-	return ret;
+	return 0;
 }
 
 static int32_t sensor_diag_nodes_init(sensor_info_t *sensor_info)
 {
+	int32_t ret = 0;
+	uint32_t port_id = 0;
+	diag_node_info_t *diag_node = NULL;
+	diag_node_info_t *sub_node = NULL;
+
+	if (sensor_info->extra_mode != BRANDY_M24F120D12_S1R0T8E5
+		&& sensor_info->extra_mode != BRANDY_M24F30D12_S1R0T8E5) {	//brandy camera do not initialize vdd diag, default vdd out of range [1.05V, 1.16V]
+		diag_node = cam_diag_get_nodes(6);
+	} else {
+		diag_node = cam_diag_get_nodes(3);
+	}
+
+	if (sensor_info->deserial_info != NULL)
+		sub_node = cam_diag_get_nodes(6);
+	else
+		sub_node = cam_diag_get_nodes(5);
+
+	if (diag_node == NULL || sub_node == NULL) {
+		vin_err("cam_diag_get_nodes failed\n");
+		return -RET_ERROR;
+	}
+
+	vin_info("diag_nodes info port: %d, name: %s, bus: %d, addr: 0x%x, errb: %d, gpio_type: %d\n",
+			sensor_info->dev_port, sensor_info->sensor_name, sensor_info->bus_num,
+			sensor_info->sensor_addr, sensor_info->sensor_errb, CAM_GPIO_TYPE(sensor_info->sensor_errb));
+
+
+	port_id = sensor_info->dev_port + 1;
+	diag_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_ERRB_CHECK, CAMERA_OV_ERRB_ERROR);
+	diag_node->diag_type = CAM_GPIO_TYPE(sensor_info->sensor_errb);
+	diag_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
+	diag_node->diag_status = 0;
+	diag_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	diag_node->diag_info.t.gpio.gpio_type = CAM_GPIO_TYPE(sensor_info->sensor_errb);
+	diag_node->diag_info.t.gpio.gpio_index = sensor_info->sensor_errb;
+
+	diag_node->diag_info.t.gpio.gpio_active = CAM_DIAG_GPIO_HIGH;
+	diag_node->diag_info.t.gpio.gpio_count = 2;
+	diag_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	diag_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	diag_node->test_fault_inject  = ov_sensor_diag_fault_inject;
+	cam_diag_node_register(diag_node);
+
+	if (sensor_info->deserial_info != NULL) {
+		sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_ROW_COLUMN_ID, CAMERA_OV_COLUMN_ID_ERROR);
+		sub_node->diag_type = CAM_DIAG_REG;
+		sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
+		sub_node->diag_status = 0;
+		sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
+		sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
+		sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+		sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+		sub_node->diag_info.t.reg.reg_addr = OV_FAULT_2_REG;
+		sub_node->diag_info.t.reg.reg_mask = 0x01;
+		sub_node->diag_info.t.reg.reg_active = 0x01;
+		sub_node->test_fault_inject  = ov_sensor_diag_fault_inject;
+		cam_diag_add_subnode(diag_node, sub_node);
+		sub_node = sub_node + 1;
+	}
+	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_ROW_COLUMN_ID, CAMERA_OV_ROW_ID_ERROR);
+	sub_node->diag_type = CAM_DIAG_REG;
+	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
+	sub_node->diag_status = 0;
+	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
+	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	sub_node->diag_info.t.reg.reg_addr = OV_FAULT_2_REG;
+	sub_node->diag_info.t.reg.reg_mask = 0x02;
+	sub_node->diag_info.t.reg.reg_active = 0x02;
+	sub_node->test_fault_inject  = ov_sensor_diag_fault_inject;
+	cam_diag_add_subnode(diag_node, sub_node);
+
+	sub_node = sub_node + 1;
+	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_PLL_CLOCK, CAMERA_OV_PLL_CLOCK_ERROR);
+	sub_node->diag_type = CAM_DIAG_REG;
+	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
+	sub_node->diag_status = 0;
+	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
+	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	sub_node->diag_info.t.reg.reg_addr = OV_FAULT_0_REG;
+	sub_node->diag_info.t.reg.reg_mask = 0x10;
+	sub_node->diag_info.t.reg.reg_active = 0x10;
+	sub_node->test_fault_inject  = ov_sensor_diag_fault_inject;
+	cam_diag_add_subnode(diag_node, sub_node);
+
+	sub_node = sub_node + 1;
+	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_RAM_CRC, CAMERA_OV_RAM_CRC_ERROR);
+	sub_node->diag_type = CAM_DIAG_REG;
+	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
+	sub_node->diag_status = 0;
+	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
+	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	sub_node->diag_info.t.reg.reg_addr = OV_FAULT_2_REG;
+	sub_node->diag_info.t.reg.reg_mask = 0x04;
+	sub_node->diag_info.t.reg.reg_active = 0x04;
+	sub_node->test_fault_inject  = ov_sensor_diag_fault_inject;
+	cam_diag_add_subnode(diag_node, sub_node);
+
+	sub_node = sub_node + 1;
+	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_ROM_CRC, CAMERA_OV_ROM_CRC_ERROR);
+	sub_node->diag_type = CAM_DIAG_REG;
+	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
+	sub_node->diag_status = 0;
+	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
+	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	sub_node->diag_info.t.reg.reg_addr = OV_FAULT_0_REG;
+	sub_node->diag_info.t.reg.reg_mask = 0x20;
+	sub_node->diag_info.t.reg.reg_active = 0x20;
+	sub_node->test_fault_inject  = ov_sensor_diag_fault_inject;
+	cam_diag_add_subnode(diag_node, sub_node);
+
+	sub_node = sub_node + 1;
+	sub_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_ONLINE_PIXEL, CAMERA_OV_ONLINE_PIXEL_ERROR);
+	sub_node->diag_type = CAM_DIAG_REG;
+	sub_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
+	sub_node->diag_status = 0;
+	sub_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	sub_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
+	sub_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	sub_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	sub_node->diag_info.t.reg.reg_addr = OV_FAULT_0_REG;
+	sub_node->diag_info.t.reg.reg_mask = 0x02;
+	sub_node->diag_info.t.reg.reg_active = 0x02;
+	sub_node->test_fault_inject  = ov_sensor_diag_fault_inject;
+	cam_diag_add_subnode(diag_node, sub_node);
+
+	if (sensor_info->extra_mode != BRANDY_M24F120D12_S1R0T8E5
+		&& sensor_info->extra_mode != BRANDY_M24F30D12_S1R0T8E5) {	//brandy camera do not initialize vdd diag
+		diag_node = diag_node + 1;
+		diag_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_VOLTAGE, CAMERA_OV_AVDD_ERROR);
+		diag_node->diag_type = CAM_DIAG_REG;
+		diag_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
+		diag_node->diag_status = 0;
+		diag_node->port_mask = vin_port_mask_of_snr(sensor_info);
+		diag_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(VALUE_TYPE, REG16_VAL16);
+		diag_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+		diag_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+		diag_node->diag_info.t.reg.reg_addr = OV_AVDD_VOLTAGE_REG;
+		diag_node->diag_info.t.reg.reg_test = AVDD_MAX_VOL_VALUE;
+		diag_node->diag_info.t.reg.reg_max = AVDD_MAX_VOL_VALUE;
+		diag_node->diag_info.t.reg.reg_min = AVDD_MIN_VOL_VALUE;
+		diag_node->test_fault_inject  = ov_sensor_diag_fault_inject;
+		cam_diag_node_register(diag_node);
+
+		diag_node = diag_node + 1;
+		diag_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_VOLTAGE, CAMERA_OV_DOVDD_ERROR);
+		diag_node->diag_type = CAM_DIAG_REG;
+		diag_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
+		diag_node->diag_status = 0;
+		diag_node->port_mask = vin_port_mask_of_snr(sensor_info);
+		diag_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(VALUE_TYPE, REG16_VAL16);
+		diag_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+		diag_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+		diag_node->diag_info.t.reg.reg_addr = OV_DOVDD_VOLTAGE_REG;
+		diag_node->diag_info.t.reg.reg_test = DOVDD_MAX_VOL_VALUE;
+		diag_node->diag_info.t.reg.reg_max = DOVDD_MAX_VOL_VALUE;
+		diag_node->diag_info.t.reg.reg_min = DOVDD_MIN_VOL_VALUE;
+		diag_node->test_fault_inject  = ov_sensor_diag_fault_inject;
+		cam_diag_node_register(diag_node);
+
+		diag_node = diag_node + 1;
+		diag_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_VOLTAGE, CAMERA_OV_DVDD_ERROR);
+		diag_node->diag_type = CAM_DIAG_REG;
+		diag_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
+		diag_node->diag_status = 0;
+		diag_node->port_mask = vin_port_mask_of_snr(sensor_info);
+		diag_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(VALUE_TYPE, REG16_VAL16);
+		diag_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+		diag_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+		diag_node->diag_info.t.reg.reg_addr = OV_DVDD_VOLTAGE_REG;
+		diag_node->diag_info.t.reg.reg_test = DVDD_MAX_VOL_VALUE;
+		diag_node->diag_info.t.reg.reg_max = DVDD_MAX_VOL_VALUE;
+		diag_node->diag_info.t.reg.reg_min = DVDD_MIN_VOL_VALUE;
+		diag_node->test_fault_inject  = ov_sensor_diag_fault_inject;
+		cam_diag_node_register(diag_node);
+	}
+
+	diag_node = diag_node + 1;
+	diag_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_FCNT_TEST, CAMERA_OV_FCNT_ERROR);
+	diag_node->diag_type = CAM_DIAG_REG;
+	diag_node->diag_flag = DIAG_MON_START;
+	diag_node->diag_status = 0;
+	diag_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	diag_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(VALUE_TYPE, REG16_VAL16);
+	diag_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	diag_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	diag_node->diag_info.t.reg.reg_addr = OV_FCNT_REG_ADDR;
+	diag_node->diag_info.t.reg.reg_test = sensor_info->fps;
+	diag_node->diag_info.t.reg.reg_max = 0;
+	diag_node->diag_info.t.reg.reg_min = 0;
+	diag_node->fault_judging = cam_fps_check;
+	diag_node->test_fault_inject = ov_sensor_diag_fault_inject;
+	cam_diag_node_register(diag_node);
+
+	diag_node = diag_node + 1;
+	diag_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_TEMP, CAMERA_OV_TEMP_ERROR);
+	diag_node->diag_type = CAM_DIAG_REG;
+	diag_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
+	diag_node->diag_status = 0;
+	diag_node->port_mask = vin_port_mask_of_snr(sensor_info);
+	diag_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(VALUE_TYPE, REG16_VAL16);
+	diag_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+	diag_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+	diag_node->diag_info.t.reg.reg_addr = OV_AVER_TEMP_REG;
+	diag_node->diag_info.t.reg.reg_test = OV_MAX_TEMP_VALUE;
+	diag_node->diag_info.t.reg.reg_max = OV_MAX_TEMP_VALUE;
+	diag_node->diag_info.t.reg.reg_min = OV_MIN_TEMP_VALUE;
+	diag_node->fault_judging = camera_ov_diag_temperature;
+	diag_node->test_fault_inject = ov_sensor_diag_fault_inject;
+	cam_diag_node_register(diag_node);
+
 	if (sensor_info->deserial_info != NULL) {
 		//add camera serial diag
 		max_serial_diag_nodes_init(sensor_info);
 	}
 	return 0;
 }
+#endif
 
 static int32_t sensor_parse_embed_data(sensor_info_t *sensor_info, char* raw_data,
 	struct embed_data_info_s* embed_data)
 {
 	int32_t i = 1;
 	uint32_t emb_flag = 0;
+	uint32_t exposures[MAX_COMBINE_FRAME];
 	// int32_t lines_per_second = 40663;
 	if (sensor_info == NULL || raw_data == NULL || embed_data == NULL) {
 		vin_err("%s input para is null\n", __func__);
@@ -2010,6 +2741,12 @@ static int32_t sensor_parse_embed_data(sensor_info_t *sensor_info, char* raw_dat
 
 	embed_data->width = (raw_data[BYTE(6,i)] << 8) | (raw_data[BYTE(7,i)]);
 	embed_data->height = (raw_data[BYTE(8,i)] << 8) | (raw_data[BYTE(9,i)]);
+
+	// AE
+	exposures[0] = (raw_data[BYTE(18,i)] << 8) | (raw_data[BYTE(19,i)]);  // Exposure-HCG
+	exposures[1] = (raw_data[BYTE(20,i)] << 8) | (raw_data[BYTE(21,i)]);  // Exposure-LCG
+	exposures[2] = (raw_data[BYTE(22,i)] << 8) | (raw_data[BYTE(23,i)]);  // Exposure-LOFIC
+	exposures[3] = (raw_data[BYTE(24,i)] << 8) | (raw_data[BYTE(25,i)]);  // Exposure-VS
 
 #if 0
 	embed_data->vts = (raw_data[BYTE(10,i)] << 8) | (raw_data[BYTE(11,i)]);  // VTS
@@ -2070,6 +2807,8 @@ static int32_t sensor_parse_embed_data(sensor_info_t *sensor_info, char* raw_dat
 		embed_data->rgain[0], embed_data->rgain[1], embed_data->rgain[2], embed_data->rgain[3], embed_data->bgain[0], embed_data->bgain[1], embed_data->bgain[2], embed_data->bgain[3],
 		embed_data->grgain[0], embed_data->grgain[1], embed_data->grgain[2], embed_data->grgain[3], embed_data->gbgain[0], embed_data->gbgain[1], embed_data->gbgain[2], embed_data->gbgain[3]);
 #endif
+
+	vin_info("emb_info: AE Exposure: [  %d,   %d,  %d,   %d ] \n", exposures[0], exposures[1], exposures[2], exposures[3]);
 	vin_info("emb_info: check_state: 0x%x 0x%x 0x%x 0x%x 0x%x 0x%x 0x%x 0x%x -> %d\n", raw_data[BYTE(78,i)], raw_data[BYTE(79,i)], raw_data[BYTE(80,i)], raw_data[BYTE(81,i)],
 		raw_data[BYTE(82,i)], raw_data[BYTE(83,i)], raw_data[BYTE(84,i)], raw_data[BYTE(85,i)], embed_data->check_state);
 

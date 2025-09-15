@@ -10,6 +10,16 @@
 #include "include/hb_regmap.h"
 
 / {
+	scmi_atf@405FC400 {
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+
+		compatible = "hobot,sigi-scmi-atf";
+		reg = <0x00 0x405FC400 0x00 0x1000>;
+		ipc_base = <0x0 0xffffffff>;
+		ipc_idx = <0xffffffff>;
+		timeout = <15000000>;
+	};
 	reboot_mode {
 		compatible = "j6x,syscon-reboot-mode";
 		fid = <HB_SIP_REBOOT_MODE_CONTROL>;
@@ -35,7 +45,7 @@
 			<0x00 0xa0500200 0x00 0x200>;
 	};
 
-	/* reboot-reason {
+	reboot-reason {
 		compatible = "j6x,syscon-reboot-reason";
 		version = <REBOOT_REASON_VER_MAJOR REBOOT_REASON_VER_MINOR REBOOT_REASON_VER_PATCH>;
 		fid = <HB_SIP_REBOOT_REASON_CONTROL>;
@@ -46,7 +56,6 @@
 		reboot_magic = <REBOOT_REASON_NORMAL>;
 		panic_magic = <REBOOT_REASON_PANIC>;
 	};
-	*/
 
 	suspend-mode {
 		compatible = "j6x,suspend-mode";

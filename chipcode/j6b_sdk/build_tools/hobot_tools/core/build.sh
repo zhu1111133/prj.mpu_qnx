@@ -159,7 +159,10 @@ function build_check()
 function docker_cleanup()
 {
 	if docker ps -a --filter "name=^${container_name}$" | grep "${container_name}" > /dev/null 2>&1 ;then
-
+		if [ -f "${SRC_ROOTFS_DIR}/source/scripts/make_rootfs.sh" ]; then
+			(set -x; docker exec -t "${container_name}" /bin/bash -c "chown -R ${uid} ${HR_TOP_DIR}/out/")
+			(set -x; docker exec -t "${container_name}" /bin/bash -c "chown -R ${uid} ${HB_PREBUILT_PKG_LOCAL_PATH}/debian_rootfs/")
+		fi
 		# Must remove created container, docker exec will result in error
 		(set -x; docker rm -f "${container_name}")
 	fi
@@ -178,6 +181,8 @@ function update_system_version()
 			touch "${HR_TOP_DIR}/install/etc/version"
 		fi
 		echo "${version}" > "${HR_TOP_DIR}"/install/etc/version
+		mkdir -p "${DEPLOY_ROOTFS_DIR}"/etc
+		cp "${HR_TOP_DIR}"/install/etc/version "${DEPLOY_ROOTFS_DIR}"/etc/version
 	else
 		if [ -d "${DEPLOY_ROOTFS_DIR}/etc" ]; then
 			echo "${version}" > "${DEPLOY_ROOTFS_DIR}"/etc/version

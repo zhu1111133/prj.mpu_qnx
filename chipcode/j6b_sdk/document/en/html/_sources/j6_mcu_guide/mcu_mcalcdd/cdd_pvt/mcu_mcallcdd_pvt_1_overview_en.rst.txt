@@ -8,7 +8,7 @@ None
 Denpendencies
 ---------------------------------------------------------------------
 - BDISO: Used for cross-domain access. 
-- DET: The DET module enables development error detection using the API function `Det_ReportError()`. Activation or deactivation of development error detection can be configured through `Det_ReportError()` parameters. 
+- DET: The DET module enables development error detection using the API function `Det_ReportError()`. Activation or deactivation of development error detection can be configured through `PVT_DEV_ERROR_DETECT` macro.
 - RESOURCE: The RESOURCE module is used to select microcontroller derivatives.
 - RTE: The RTE module manages private regions within the PVT driver.
 - Operating System: The operating system module is responsible for system configuration. RTD modules require the OS to retrieve application information.
@@ -36,9 +36,10 @@ File List
 
 Descriptions
 ---------------------------------------------------------------------
-The S01E27 PVT subsystem is classified as a CDD module. It provides the following features:  
-- Temperature and voltage sensor data acquisition  
-- Threshold configuration  
+The PVT subsystem is classified as a CDD module. It provides the following features:
+
+- Temperature and voltage sensor data acquisition
+- Threshold configuration
 - Software and hardware alarms
 
 .. image:: ./media_en/image0.png
@@ -47,129 +48,29 @@ The S01E27 PVT subsystem is classified as a CDD module. It provides the followin
 
 Sensor
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Number of temperature channels: 5
 
 Temperature unit: Millidegree Celsius
 
 Temperature range: -40°C to 125°C
 
-+------------+----------------------------------+-----------------------------+
-|     ID     |            Name                  | Monitoring Region           |
-+============+==================================+=============================+
-| 0x31000001 | PVT_CMN_PVTC1_T1_SENSOR          | MP4                         |
-+------------+----------------------------------+-----------------------------+
-| 0x31000002 | PVT_CMN_PVTC1_T2_SENSOR          | MP2                         |
-+------------+----------------------------------+-----------------------------+
-| 0x41000001 | PVT_MCU_PVTC1_T1_SENSOR          | The junction of MCU and BPU |
-+------------+----------------------------------+-----------------------------+
-| 0x41000002 | PVT_MCU_PVTC1_T2_SENSOR          | The junction of MCU and BPU |
-+------------+----------------------------------+-----------------------------+
-| 0x51000001 | PVT_BPU_PVTC1_T1_SENSOR          | The junction of MP2 and BPU |
-+------------+----------------------------------+-----------------------------+
 
-Number of voltage channels: 31
+
+Number of temperature channels: 3
+
++------------+-------------------------+----------+
+| ID         | Name                    | 监测区域 |
++============+=========================+==========+
+| 0x31000001 | PVT_CMN_PVTC1_T1_SENSOR | CMN SYS  |
++------------+-------------------------+----------+
+| 0x41000001 | PVT_MCU_PVTC1_T1_SENSOR | MCU SYS  |
++------------+-------------------------+----------+
+| 0x41000002 | PVT_MCU_PVTC1_T2_SENSOR | MCU SYS  |
++------------+-------------------------+----------+
+
+
 
 Voltage unit: Millivolts
 
-+------------+----------------------------------+---------------------------+
-|     ID     |            Name                  | Monitoring Region         |
-+============+==================================+===========================+
-| 0x31000100 | PVT_CMN_PVTC1_V1_SENSOR          | VDDQ_DDR2                 |
-+------------+----------------------------------+---------------------------+
-| 0x31000200 | PVT_CMN_PVTC1_V2_SENSOR          | VDD_MCU                   |
-+------------+----------------------------------+---------------------------+
-| 0x31000300 | PVT_CMN_PVTC1_V3_SENSOR          | VDDIO_PVT_MCU             |
-+------------+----------------------------------+---------------------------+
-| 0x31000400 | PVT_CMN_PVTC1_V4_SENSOR          | VDDIO_TOP4_1V8            |
-+------------+----------------------------------+---------------------------+
-| 0x31000500 | PVT_CMN_PVTC1_V5_SENSOR          | VDDQ_DDR0                 |
-+------------+----------------------------------+---------------------------+
-| 0x31000600 | PVT_CMN_PVTC1_V6_SENSOR          | VDD2H_DDR0                |
-+------------+----------------------------------+---------------------------+
-| 0x31000700 | PVT_CMN_PVTC1_V7_SENSOR          | VAA_DDR0                  |
-+------------+----------------------------------+---------------------------+
-| 0x31000800 | PVT_CMN_PVTC1_V8_SENSOR          | VDD_DDR0                  |
-+------------+----------------------------------+---------------------------+
-| 0x31000900 | PVT_CMN_PVTC1_V9_SENSOR          | VDDQ_DDR1                 |
-+------------+----------------------------------+---------------------------+
-| 0x31000a00 | PVT_CMN_PVTC1_V10_SENSOR         | VDD2H_DDR1                |
-+------------+----------------------------------+---------------------------+
-| 0x31000b00 | PVT_CMN_PVTC1_V11_SENSOR         | VAA_DDR1                  |
-+------------+----------------------------------+---------------------------+
-| 0x31000c00 | PVT_CMN_PVTC1_V12_SENSOR         | VDD_DDR1                  |
-+------------+----------------------------------+---------------------------+
-| 0x31000d00 | PVT_CMN_PVTC1_V13_SENSOR         | NONE                      |
-+------------+----------------------------------+---------------------------+
-| 0x31000e00 | PVT_CMN_PVTC1_V14_SENSOR         | NONE                      |
-+------------+----------------------------------+---------------------------+
-| 0x31000f00 | PVT_CMN_PVTC1_V15_SENSOR         | NONE                      |
-+------------+----------------------------------+---------------------------+
-| 0x31001000 | PVT_CMN_PVTC1_V16_SENSOR         | NONE                      |
-+------------+----------------------------------+---------------------------+
-| 0x31001100 | PVT_CMN_PVTC1_V17_SENSOR         | VDDIO_SD_SDIO_TOP0        |
-+------------+----------------------------------+---------------------------+
-| 0x31001200 | PVT_CMN_PVTC1_V18_SENSOR         | VDD_CPU                   |
-+------------+----------------------------------+---------------------------+
-| 0x31001300 | PVT_CMN_PVTC1_V19_SENSOR         | NONE                      |
-+------------+----------------------------------+---------------------------+
-| 0x31001400 | PVT_CMN_PVTC1_V20_SENSOR         | VAA_DDR2                  |
-+------------+----------------------------------+---------------------------+
-| 0x31001500 | PVT_CMN_PVTC1_V21_SENSOR         | VDD2H_DDR2                |
-+------------+----------------------------------+---------------------------+
-| 0x31001600 | PVT_CMN_PVTC1_V22_SENSOR         | VDD_DDR2                  |
-+------------+----------------------------------+---------------------------+
-| 0x31001700 | PVT_CMN_PVTC1_V23_SENSOR         | VDDIO_TOP2_1V8            |
-+------------+----------------------------------+---------------------------+
-| 0x31001800 | PVT_CMN_PVTC1_V24_SENSOR         | VDD_BPU                   |
-+------------+----------------------------------+---------------------------+
-| 0x31001900 | PVT_CMN_PVTC1_V25_SENSOR         | VDDIO_TOP0_1V8            |
-+------------+----------------------------------+---------------------------+
-| 0x31001a00 | PVT_CMN_PVTC1_V26_SENSOR         | PLL_TOP0_VDDHV            |
-+------------+----------------------------------+---------------------------+
-| 0x31001b00 | PVT_CMN_PVTC1_V27_SENSOR         | NONE                      |
-+------------+----------------------------------+---------------------------+
-| 0x31001c00 | PVT_CMN_PVTC1_V28_SENSOR         | NONE                      |
-+------------+----------------------------------+---------------------------+
-| 0x31001d00 | PVT_CMN_PVTC1_V29_SENSOR         | NONE                      |
-+------------+----------------------------------+---------------------------+
-| 0x31001e00 | PVT_CMN_PVTC1_V30_SENSOR         | NONE                      |
-+------------+----------------------------------+---------------------------+
-| 0x31001f00 | PVT_CMN_PVTC1_V31_SENSOR         | NONE                      |
-+------------+----------------------------------+---------------------------+
-| 0x31002000 | PVT_CMN_PVTC1_V32_SENSOR         | NONE                      |
-+------------+----------------------------------+---------------------------+
-| 0x41000100 | PVT_MCU_PVTC1_V1_SENSOR          | VDDIO_SD_33_MCU1          |
-+------------+----------------------------------+---------------------------+
-| 0x41000200 | PVT_MCU_PVTC1_V2_SENSOR          | VDDIO_ADC_MCU             |
-+------------+----------------------------------+---------------------------+
-| 0x41000300 | PVT_MCU_PVTC1_V3_SENSOR          | VDDIO_MCU_1V8             |
-+------------+----------------------------------+---------------------------+
-| 0x41000400 | PVT_MCU_PVTC1_V4_SENSOR          | PLL_MCU_VDDHV             |
-+------------+----------------------------------+---------------------------+
-| 0x41000500 | PVT_MCU_PVTC1_V5_SENSOR          | PLL_MCU_VDDPOST           |
-+------------+----------------------------------+---------------------------+
-| 0x41000600 | PVT_MCU_PVTC1_V6_SENSOR          | PLL_MCU_VDDREF            |
-+------------+----------------------------------+---------------------------+
-| 0x41000700 | PVT_MCU_PVTC1_V7_SENSOR          | VDD_TOP                   |
-+------------+----------------------------------+---------------------------+
-| 0x41000800 | PVT_MCU_PVTC1_V8_SENSOR          | VDD_AON                   |
-+------------+----------------------------------+---------------------------+
-| 0x41000900 | PVT_MCU_PVTC1_V9_SENSOR          | VDDIO_SD_AON_CAP0         |
-+------------+----------------------------------+---------------------------+
-| 0x41000a00 | PVT_MCU_PVTC1_V10_SENSOR         | VDDIO_PVT_1V8             |
-+------------+----------------------------------+---------------------------+
-| 0x41000b00 | PVT_MCU_PVTC1_V11_SENSOR         | NONE                      |
-+------------+----------------------------------+---------------------------+
-| 0x41000c00 | PVT_MCU_PVTC1_V12_SENSOR         | NONE                      |
-+------------+----------------------------------+---------------------------+
-| 0x41000d00 | PVT_MCU_PVTC1_V13_SENSOR         | NONE                      |
-+------------+----------------------------------+---------------------------+
-| 0x41000e00 | PVT_MCU_PVTC1_V14_SENSOR         | NONE                      |
-+------------+----------------------------------+---------------------------+
-| 0x41000f00 | PVT_MCU_PVTC1_V15_SENSOR         | NONE                      |
-+------------+----------------------------------+---------------------------+
-| 0x41001000 | PVT_MCU_PVTC1_V16_SENSOR         | NONE                      |
-+------------+----------------------------------+---------------------------+
 
 Sensor Reading
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -181,43 +82,48 @@ MCU-Side Example
 
     pvtread 0x41000100 // Read the voltage
 
-Acore-Side Example
-The Acore side retrieves the latest data from the MCU via SCMI. If not explicitly triggered by a command, the data is updated every 10 minutes. 
-
-.. code:: shell
-
-    hrut_somstatus // Get all sensor information
 
 Hardware Alarm
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Purpose: Hardware alarms are designed to detect when the actual temperature or voltage exceeds the theoretical operating range of the chip, allowing the software to identify the issue as quickly as possible and initiate power down or restart.
+Hardware alarm means that when the hardware automatically detects that the actual temperature or voltage changes beyond the theoretical working range of the chip,
 
-Configuration:  
-- Set `HighAlarm > HighHyst` to enable **Rising Alarm** mode (high temperature/voltage).  
-- Set `LowAlarm < LowHyst` to enable **Falling Alarm** mode (low temperature/voltage).  
+it will immediately trigger an interrupt and report it to the FCHM module for subsequent processing.
 
-Note: Example values for `HighHyst` and `LowHyst` are provided in the EB tool. During actual monitoring (e.g., Rising Alarm), make sure that the temperature value transitions from lower than `HighHyst` to higher than `HighAlarm` to trigger the hardware alarm. 
+Configuration:
+
+- Set `HighAlarm > HighHyst` to enable **Rising Alarm** mode (high temperature/voltage).
+- Set `LowAlarm < LowHyst` to enable **Falling Alarm** mode (low temperature/voltage).
+
+Note: 
+
+- Example values for `HighHyst` and `LowHyst` are provided in the EB project.
+- The actual monitoring mechanism (such as Rising Alarm) can trigger the hardware alarm only when the temperature value changes from less than **HighHyst** to more than HighAlarm.
 
 .. image:: ./media_en/image1.png
     :align: center
 
 Software Alarm
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Purpose: Software alarms act as an early warning mechanism based on hardware alarms to detect temperature or voltage anomalies earlier.
+Software alarms act as an early warning mechanism based on hardware alarms to detect temperature or voltage anomalies earlier.
 
-Implementation: The MCU side will start a periodic task to check temperature and voltage. 
-
-.. For a basic software alarm demo, refer to the documentation: :doc:`PVT高温Sample <../../../sample_doc/platform_samples/sample_doc_platform_samples_high_temperature_sample>`.
-
+The MCU side will check the temperature and voltage in a cycle Task. See the integration guidance chapter for details.
 
 .. image:: ./media_en/image2.png
     :align: center
 
 Voltage Threshold Configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-The voltage Base represents the monitored voltage, while the other thresholds are expressed as percentages. **HighAlarm** represents the maximum threshold percentage for chip operation, and **HighHyst** represents the maximum threshold debounce line. **LowAlarm** and **LowHyst** follow the same principle. **HighSoft** and **LowSoft** are the software alarm thresholds. 
+Base represents the theoretical voltage value of the monitoring node, and the voltage threshold is the offset percentage. Including:
 
-It is generally recommended that **HighHyst** be 3%-4% lower than **HighAlarm** to achieve debounce. Similarly, for high-voltage scenarios, **HighSoft** should be 3%-4% lower than **HighAlarm**, and for low-voltage scenarios, **LowSoft** should be 3%-4% higher than **LowAlarm** to enable early detection.
+1. **HighAlarm** is generally the maximum voltage up deflection that the chip can withstand under normal operation. **HighHyst** represents the maximum up deflection anti shake wire;
+
+    The lower bias corresponding to **LowAlarm** and **LowHyst** is the same.
+
+    Generally, **HighHyst** is 3%~4% lower than **HighAlarm** , and **LowHyst** is 3%~4% higher than **LowAlarm** to achieve hardware anti-shake.
+
+2.  **HighSoft** and **LowSoft** are the up and down deviation of software alarm, and only print alarm is actually triggered.
+
+    Generally, **HighSoft** is 3%~4% lower than **HighAlarm** , and **LowSoft** is 3%~4% higher than **LowAlarm** to realize early warning (close to anti-shake line).
 
 - Base
 - HighAlarm
@@ -229,16 +135,19 @@ It is generally recommended that **HighHyst** be 3%-4% lower than **HighAlarm** 
 
 Temperature Threshold Configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-The **HighAlarm** represents the maximum operating threshold of the chip, and **HighHyst** represents the debounce line for the maximum threshold. **LowAlarm** and **LowHyst** follow the same principle. **HighSoft** and **LowSoft** are the software alarm thresholds. 
+1. **HighAlarm** is generally the upper temperature limit that the chip can withstand under normal operation. **HighHyst** represents the upper temperature limit alarm anti shake line.
 
-It is generally recommended that **HighHyst** be 5–10°C lower than **HighAlarm** to implement debounce. Similarly, in high-temperature scenarios, **HighSoft** should be 5–10°C lower than **HighAlarm**, and in low-temperature scenarios, **LowSoft** should be 5–10°C higher than **LowAlarm** to enable early detection. 
+    The low temperature corresponding to **LowAlarm** and **LowHyst** is the same.
 
-When a software alarm detects a high-temperature condition, it is recommended that the upper-layer software take measures such as reducing voltage and frequency or shutting down redundant applications.
+    Generally, **HighHyst** is 5~10 ℃ lower than **HighAlarm** and **LowHyst** is 5~10 ℃ higher than **LowAlarm** to achieve hardware anti-shake.
 
+2. **HighSoft**  and **LowSoft** are the upper and lower limits of software alarm, and only print alarm is actually triggered.
+
+    Generally, **HighSoft**  is 5~10 ℃ lower than **HighAlarm** and **LowSoft** is 5~10 ℃ higher than **LowAlarm** to realize early warning (close to anti-shake line).
 
 - HighAlarm
 - HighHyst
 - LowAlarm
 - LowHyst
-- HighSoft
+- HighSoft 
 - LowSoft

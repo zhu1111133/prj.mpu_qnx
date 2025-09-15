@@ -7,4 +7,3 @@ SoC
    :caption: Contents:
 
    ./gpio/index.rst
-   ./watchdog/index.rst

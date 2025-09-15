@@ -1,3 +1,6 @@
+ifeq ($(KEYMGT_V2), y)
+	CCFLAGS += -DKEYMGT_V2
+endif
 LIST=CPU
 ifndef QRECURSE
 QRECURSE=recurse.mk

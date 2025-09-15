@@ -897,6 +897,9 @@ static int32_t vdsp_poll_notifier(int32_t dsp_id, struct hb_vdsp_notification *n
 #endif
 	}
 
+	if (notification->type == HB_VDSP_NOTIFICATION_RUNNING) {
+		vdsp_send_trace_shm(vdev);
+	}
 	mutex_unlock(&vdev->vdsp_smmu_lock);
 
 	return 0;

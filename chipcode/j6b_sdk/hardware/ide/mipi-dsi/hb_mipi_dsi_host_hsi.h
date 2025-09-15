@@ -193,4 +193,5 @@ uint32_t mipi_dsi_read_reg(uint32_t id, void *regbase, enum mipi_dsi_host_reg_na
 void mipi_dsi_write_reg(uint32_t id, void *regbase, enum mipi_dsi_host_reg_name reg, uint32_t value);
 uint32_t mipi_dsi_read_field(uint32_t id, void *regbase, enum mipi_dsi_host_field_name field);
 void mipi_dsi_write_field(uint32_t id, void *regbase, enum mipi_dsi_host_field_name field, uint32_t field_value);
+void dsi_io_lock_init(void);
 #endif

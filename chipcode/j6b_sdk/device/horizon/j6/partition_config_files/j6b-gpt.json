@@ -14,9 +14,9 @@
 	"keystorage": "keystorage_common",
 	"HSM_FW": "HSM_FW_common",
 	"keyimage": "keyimage_common",
-	"SBL": "SBL_mpc4",
+	"SBL": "SBL_common",
 	"spl": "spl_common",
-	"MCU": "MCU_mpc4",
+	"MCU": "MCU_common",
 	"noota": "noota_common",
 	"recovery": "recovery_common",
 

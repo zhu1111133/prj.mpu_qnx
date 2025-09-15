@@ -103,7 +103,7 @@ For example:
 .. image:: media_en/image11.png
     :align: center
 
-A maximum of 128 filters can be configured for standard frames, and a maximum of 64 filters can be configured for extended frames. The selectable filter types are as follows:
+Each controller can configure up to 128 filters for standard frames and 64 filters for extended frames. If the Rx of the same controller uses both Mailbox and Enhanced Fifo, then for filters that meet both requirements, Enhanced Fifo takes priority over Mailbox.The selectable filter types are as follows:
 
 MASK_FILTER_SCHEME: Specifies an ID and configures a MASK to ignore specific bits.
 

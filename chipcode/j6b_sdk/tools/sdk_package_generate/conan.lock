@@ -1,0 +1,16 @@
+{
+ "graph_lock": {
+  "nodes": {
+   "0": {
+    "ref": "J6BSDK/j6b_2B_b1_HW_1.0.0",
+    "options": "",
+    "path": "conanfile_sdk.py",
+    "context": "host"
+   }
+  },
+  "revisions_enabled": false
+ },
+ "version": "0.4",
+ "profile_host": "[settings]\narch=armv8\narch_build=x86_64\nbuild_type=Debug\ncompiler=qcc\ncompiler.libcxx=cxx\ncompiler.version=12.2\nos=Neutrino\nos.version=8.0\nos_build=Linux\n[options]\n[build_requires]\n[env]\nCC=qcc\nCMAKE_PROCESSOR=aarch64\nCMAKE_SYSTEM_NAME=QNX\nCXX=q++\nQNX_COMPILER_VERSION=12.2.0\nQNX_SYSTEM_VERSION=8.0.0",
+ "profile_build": "[settings]\narch=x86_64\narch_build=x86_64\nbuild_type=Release\ncompiler=gcc\ncompiler.libcxx=libstdc++\ncompiler.version=8\nos=Linux\nos_build=Linux\n[options]\n[build_requires]\n[env]\n"
+}

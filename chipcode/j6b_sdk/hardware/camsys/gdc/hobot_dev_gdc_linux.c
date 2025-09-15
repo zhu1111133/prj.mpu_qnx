@@ -213,6 +213,7 @@ static s32 hobot_gdc_probe(struct platform_device *pdev)
 		dev_err(dev, "request_irq(IRQ_GDC %d) is fail(%d)", gdc->irq, ret);
 		return ret;
 	}
+	osal_disable_irq((u32)gdc->irq);
 
 	ret = of_property_read_u32(dnode, "id", &gdc->hw_id);
 	if (ret != 0) {

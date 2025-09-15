@@ -97,11 +97,7 @@ int32_t stl_service_exec(void)
         return -1;
     }
 
-    (void)user_stl_init();
-    (void)user_stl_selfcheck();
-    usleep(330000);
-    (void)diag_inform_check_stl_result();
-    stl_set_stl_status(STL_OFF_SELFCHECK);
+    (void)user_stl_init(STL_INIT_STAGE);
     pr_info("stl_service_exec successfully\n");
     return 0;
 }

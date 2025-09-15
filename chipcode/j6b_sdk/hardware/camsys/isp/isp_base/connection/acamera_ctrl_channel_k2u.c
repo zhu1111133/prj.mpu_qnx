@@ -280,7 +280,7 @@ int32_t ctrl_channel_init(uint32_t hw_id, uint32_t slot_id)
 #elif defined(__QNX__)
         devno = MKDEV(g_ctrl_channel_major, (slot_id + (hw_id * FIRMWARE_SENSOR_NUMBER)));
         ctrl_channel_ctx[hw_id][slot_id].devno = devno;
-        ctrl_channel_ctx[hw_id][slot_id].ctrl_dev.pool_attr.hi_water = 2U;
+        ctrl_channel_ctx[hw_id][slot_id].ctrl_dev.pool_attr.hi_water = 6U;
         rc = qnx_drv_register_ops_unlocked(&ctrl_channel_ctx[hw_id][slot_id].ctrl_dev, ctrl_channel_ctx[hw_id][slot_id].dev_name, devno, &isp_fops);
         if (rc) {
                 LOG(LOG_ERR, "Error: [hw%d][slot%d] register ISP ctrl channel device failed, ret: %d.", hw_id, slot_id, rc);

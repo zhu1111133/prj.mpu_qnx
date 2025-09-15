@@ -1711,7 +1711,7 @@ hobot_status hbn_vnode_set_ctrl(hbn_vnode_handle_t vnode_fd, vpf_ext_ctrl_t *ext
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
 		goto err;
 	}
-	vpf_log("%s ctx%d vnode done.\n", vnode->name, vnode->ctx_id);
+	vpf_dbg("%s ctx%d vnode done.\n", vnode->name, vnode->ctx_id);
 err:
 	return ret;
 }
@@ -2193,6 +2193,37 @@ err:
 	return ret;
 }
 
+
+static void handle_expand_layer(vnode_entity_t *vnode, hbn_vnode_image_group_t *out_img, int32_t ion_id)
+{
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	uint32_t i;
+	hbn_vnode_image_t *img = NULL;
+	vnode_buffer_mgr_t *buf_mgr;
+
+	if (vnode->expand_layer_en == 0u || vnode->prev_buf_mgr == NULL) {
+		vpf_dbg("expand_layer_en  = %d, vnode->prev_buf_mgr = %p\n", vnode->expand_layer_en, vnode->prev_buf_mgr);
+		return;
+	}
+
+	buf_mgr = vnode->prev_buf_mgr;
+	for(i = 0; i< buf_mgr->num_buffers; i++) {
+		vpf_dbg("ion_id  %d %d\n", buf_mgr->image[i].buffer.share_id[0], ion_id);
+		if (buf_mgr->image[i].buffer.share_id[0] == ion_id) {
+			img = &buf_mgr->image[i];
+			break;
+		}
+	}
+
+	if (img != NULL) {
+		memcpy(&out_img->buf_group.graph_group[HBN_LAYER_MAXIMUM - 1u], &img->buffer, sizeof(hb_mem_graphic_buf_t));
+		out_img->buf_group.bit_map |= (1u << (HBN_LAYER_MAXIMUM - 1u));
+		vpf_dbg("%s ctx%d  ion_id = %d, phys_addr = %llx done\n", vnode->name, vnode->ctx_id, ion_id, img->buffer.phys_addr[0]);
+	}
+#endif
+}
+
+
 /**
  * @NO{S09E05C02U}
  * @ASIL{B}
@@ -2280,12 +2311,15 @@ hobot_status hbn_vnode_getframe_group(hbn_vnode_handle_t vnode_fd, uint32_t ochn
 	frame_desc_cov_info(&image_group->info, &frame_desc);
 	memcpy(out_img, image_group, sizeof(hbn_vnode_image_group_t));
 	memcpy(&buf_mgr->frame_desc[frame_desc.bufferindex], &frame_desc, sizeof(frame_desc_t));
+	handle_expand_layer(vnode,out_img, frame_desc.ion_id[HBN_LAYER_MAXIMUM - 1u][0]);
 
 	vpf_dbg("%s ctx%d frame_id %d bufferindex %d done\n", vnode->name, vnode->ctx_id,
 		frame_desc.frameid.frame_id, frame_desc.bufferindex);
 err:
 	return ret;
 }
+
+
 
 /**
  * @NO{S09E05C02U}
@@ -4146,7 +4180,7 @@ hobot_status hbn_vflow_bind_vnode(hbn_vflow_handle_t vflow_fd, hbn_vnode_handle_
 			vpf_err_type(ret), vpf_err_info(ret));
 		return ret;
 	}
-
+	dst_vnode->prev_buf_mgr = src_vnode->out_buf_mgr[out_chn];
 	src_vnode_id = vnode_type_cov_module_id(src_vnode->vnode_type);
 	dts_vnode_id = vnode_type_cov_module_id(dst_vnode->vnode_type);
 

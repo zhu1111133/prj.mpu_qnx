@@ -490,7 +490,7 @@ static int calib_dev_s_init(struct calib_dev_s *p_ctx)
 	p_ctx->calib_dev.fops = &calib_fops;
 #ifdef __QNX__
 	p_ctx->calib_dev.cdev.io_size = 512*1024;
-	p_ctx->calib_dev.cdev.pool_attr.hi_water = 2U;
+	p_ctx->calib_dev.cdev.pool_attr.hi_water = 6U;
 #endif
 
 	ret = misc_register(&p_ctx->calib_dev);

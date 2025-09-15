@@ -431,7 +431,7 @@ static int32_t sensor_config_mirror_flip_dual_setting(sensor_info_t *sensor_info
 			setting_size = sizeof(max9296a_mirror_flip_dual_setting)/sizeof(uint32_t)/2;
 		} else if ((strcmp(deserial_if->deserial_name, "max96718") == 0) ||
 				(strcmp(deserial_if->deserial_name, "max96792") == 0)) {
-			if (deserial_if->deserial_attr & BIT(0)) {
+			if (deserial_if->deserial_attr & DES_ATTR_TUNNEL_ENABLE) {
 				pdata = max96718_mirror_flip_tunnel_pipe_setting;
 				setting_size = sizeof(max96718_mirror_flip_tunnel_pipe_setting)/sizeof(uint32_t)/2;
 				cam_info("mirror flip setting as tunnel with PipeYZ\n");
@@ -627,6 +627,24 @@ static int32_t sensor_param_init(sensor_info_t *sensor_info,
 	int32_t param_index = (sensor_info->format >> 16) & 0xFF;
 
 	switch(param_index) {
+	case 5:
+		// ovx8d Nframe
+		turning_data->sensor_data.HMAX = 3856;
+		turning_data->sensor_data.VMAX = 2400;
+
+		turning_data->sensor_data.active_width = 3840;
+		turning_data->sensor_data.active_height = 2160;
+		turning_data->sensor_data.lines_per_second = 36339;
+		turning_data->sensor_data.gain_max = 8388608;
+		turning_data->sensor_data.analog_gain_max = 8388608;
+		turning_data->sensor_data.digital_gain_max = 8388608;
+		turning_data->sensor_data.exposure_time_min = 1;
+		turning_data->sensor_data.exposure_time_max = 2392;
+		turning_data->sensor_data.exposure_time_long_max = 2392;
+		turning_data->sensor_data.turning_type = 6;
+		turning_data->sensor_data.conversion = 1;
+		turning_data->sensor_data.exposure_max_bit_width = 24;
+		break;
 	case 4:
 		// imx623
 		turning_data->sensor_data.HMAX = 2400;

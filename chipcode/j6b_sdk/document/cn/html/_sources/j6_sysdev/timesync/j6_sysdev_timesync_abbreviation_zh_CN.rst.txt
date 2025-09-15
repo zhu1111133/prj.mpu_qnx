@@ -8,11 +8,11 @@
 +----------+----------------------------------------------------+
 | RTC      | Real\_Time Clock                                   |
 +----------+----------------------------------------------------+
-| PHC      | PTP hardware clock                                 |
+| PHC      | PTP Hardware Clock                                 |
 +----------+----------------------------------------------------+
-| PTP      | precision time protocol                            |
+| PTP      | Precision Time Protocol                            |
 +----------+----------------------------------------------------+
-| gPTP     | precision time protocol, extension of PTP Protocol |
+| gPTP     | generalized Precision Time Protocol                |
 +----------+----------------------------------------------------+
 | MCU      | Microcontroller Unit                               |
 +----------+----------------------------------------------------+

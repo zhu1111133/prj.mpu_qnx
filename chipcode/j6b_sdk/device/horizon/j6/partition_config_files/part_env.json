@@ -29,7 +29,7 @@
 	"enc_mode": "${PART_MISC_ENC_MODE}",
 	"part_key_path": "${PART_CRYPT_KEY_PATH}",
 	"nor_img_header_support": "${NOR_IMG_HEADER_SUPPORT}",
-	"nor_header_blacklist": ["fpt", "HSM_FW", "HSM_RCA", "misc"],
+	"nor_header_blacklist": ["fpt", "IVF", "HSM_FW", "HSM_RCA", "misc"],
 	"life_suffix": {"L0": "_L0", "L1": "_L1"},
 	"life_level": "${LIFE_LEVEL}",
 	"crypt_ia_mode": "0"

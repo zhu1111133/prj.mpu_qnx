@@ -61,6 +61,7 @@ AUTOSARExt
 * Adc Enable Calibration API：是否打开Adc的Calibration的功能
 * Adc Enable Self Test API：是否打开Adc的Self Test的功能
 * Adc Channel Indexes Symbolic Names：Adc 组名字独立设置（暂不支持，后续可以优化删除）
+* Adc Multicore Support：J6X ADC模块仅一个IP，不支持多核同时运行ADC
 * Adc Set Channel API：设置adc channel API 暂时不会使用，后续删除
 * Adc Sar Dev Error Detect：不会使用，后续优化删除
 
@@ -89,6 +90,7 @@ General
 
 * Adc Hardware Unit：Adc硬件单元
 * Adc Logical Unit ID：Adc逻辑id
+* Adc Core operating Id：Adc运行所在的MCU Core Id
 * Adc Transfer Type：Adc传输类型：中断 or DMA（目前仅支持中断）
 * Adc Source Clock：Adc所用clock
 * Adc Result Overwrite Enable：Adc采样结果overwrite功能是否打开
@@ -111,7 +113,7 @@ General
 * Adc Group Hardware Trigger Source ：硬件触发时选择硬件触发源（PWM0-11、Timer0-Timer5）
 * Adc Group Access Mode：Adc采样结果存放方式：single or streaming （目前仅支持single）
 * Adc Group Streaming Buffer Mode：使用streaming模式时，buffer的类型：LINEAR（线性）、CIRCULAR（循环）
-* Adc Group Without Interrupts：Adc不使用中断（目前仅支持中断）
+* Adc Group Without Interrupts：Adc不使用中断
 * Adc Group Without Dma：Adc不使用dma（目前不支持dma）
 * Adc Group Streaming Number Samples：Adc streaming采样数
 * Adc Group Streaming Results Reorder：Adc streaming 结果记录

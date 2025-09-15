@@ -4,7 +4,9 @@
 EB 配置
 ---------------------------------------------------------------------
 
-J6X spi 包括acore和mcu的spi，eb配置只包含mcu spi配置（例如对于J6x，spi0和spi1为acore spi，spi2-spi7为mcu spi，eb配置只包含mcu spi，即eb spi0 –> J6x spi2，以此类推）
+
+
+J6X spi 包括acore和mcu的spi，eb配置只包含mcu spi配置（对于J6B，spi0和spi1为acore spi，spi2-spi3为mcu spi，eb配置只包含mcu spi，即eb spi0 –> J6x spi2，以此类推）。
 
 Spi 页面
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -278,7 +280,7 @@ Memmap
 
 * 异步模式多核使用，需要把spi中断和spi pdma中断绑定到对应的核上去。
 
-* 其余限制性说明请参考：:ref:`限制性说明 <spilimit>`
+* 其余限制性说明请参考：:ref:`假设和限制 <spilimit>`
 
 
 SPI相关中断绑核说明

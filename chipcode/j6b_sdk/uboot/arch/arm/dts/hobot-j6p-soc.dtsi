@@ -106,6 +106,7 @@
 			pinctrl-names = "default";
 			pinctrl-0 = <&hsi_ufs>;
 			ufstrim_reg_pa = <0xCDF701C>;
+			tx_eq_main_pre_post_default = <29 0 6>;
 			u-boot,dm-spl;
 		};
 

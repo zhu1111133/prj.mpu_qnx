@@ -19,17 +19,24 @@ File Structure
 File List
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- /McalCdd/Icu/src/Icu.c
-- /McalCdd/Icu/src/Icu_Lld.c
-- /McalCdd/Icu/src/Icu_Lld_Pwm.c
-- /McalCdd/Icu/src/Icu_Lld_Gpio.c
-- /McalCdd/Icu/inc/Icu.h
-- /McalCdd/Icu/inc/Icu_Types.h
-- /McalCdd/Icu/inc/Icu_Lld.h
-- /McalCdd/Icu/inc/Icu_Lld_Pwm.h
-- /McalCdd/Icu/inc/Icu_Lld_Gpio.h
-- Config/McalCdd/gen/src/Icu_PBCfg.c
-- Config/McalCdd/gen/inc/Icu_PBCfg.h
+* Icu Files
+
+ * /McalCdd/Icu/src/Icu.c
+ * /McalCdd/Icu/src/Icu_Lld.c
+ * /McalCdd/Icu/src/Icu_Lld_Pwm.c
+ * /McalCdd/Icu/src/Icu_Lld_Gpio.c
+ * /McalCdd/Icu/inc/Icu.h
+ * /McalCdd/Icu/inc/Icu_Types.h
+ * /McalCdd/Icu/inc/Icu_Lld.h
+ * /McalCdd/Icu/inc/Icu_Lld_Pwm.h
+ * /McalCdd/Icu/inc/Icu_Lld_Gpio.h
+
+
+* Icu Generated Files (Taking j6b_onebox_evm as an example, determine the directory based on the specific module type.)
+
+ * Config/McalCdd/gen_onebox_evm_6b/Icu/inc/Icu_PBCfg.h
+ * Config/McalCdd/gen_onebox_evm_6b/Icu/src/Icu_PBCfg.c
+
 
 File Relationship Diagram
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -38,7 +45,7 @@ File Relationship Diagram
 
 Description
 ---------------------------------------------------------------------
-The ICU module described in this document is a software submodule based on the J6X chip solution, which belongs to the basic service software in the entire system. In the overall design of J6X, the ICU software mainly abstracts and manages the hardware with input capture properties in the system, and the hardware layer IP involves PWM, GPIO, and PPS hardware. So the entire ICU software is divided into six components: ICU SWS driver, ICU Lowlevel driver, PWM icu driver, GPIO icu driver, PPS icu driver, and ICU STL driver.
+The ICU module described in this document is a software submodule based on the J6X chip solution, which belongs to the basic service software in the entire system. In the overall design of J6X, the ICU software mainly abstracts and manages the hardware with input capture properties in the system, and the hardware layer IP involves PWM and GPIO hardware. So the entire ICU software is divided into four components: ICU SWS driver, ICU Lowlevel driver, PWM icu driver and GPIO icu driver.
 
 - ICU SWS driver: AUTOSAR ICU MCAL layer code, providing ICU API to business layer
 - ICU Lowlevel driver: ICU intermediate layer code, unified management of PWM GPIO PPS hardware code

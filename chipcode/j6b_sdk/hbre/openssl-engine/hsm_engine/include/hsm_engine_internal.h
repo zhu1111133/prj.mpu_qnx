@@ -26,8 +26,6 @@
 	extern "C" {
 #endif
 
-#define EVP_PKEY_set_alias_type EVP_PKEY_set_type
-
 #define	DEBUG 1
 
 #ifdef LOG_TAG

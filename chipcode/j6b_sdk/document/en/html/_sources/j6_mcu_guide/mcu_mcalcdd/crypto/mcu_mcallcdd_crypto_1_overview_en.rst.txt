@@ -6,7 +6,7 @@ Assumptions and Limitations
 - The software is designed based on basic scenarios and is extensible but does not fully cover all product requirements.
 - Complies with AUTOSAR 4.4.0 specifications.
 - The address provided by the user to the crypto API must be located in non-cacheable memory and not reside on the stack, to avoid potential errors.
-- AES/SM4/GCM/CCM: Input and output addresses must be 4-byte aligned.
+- AES/SM4/GCM/CCM: Input and output addresses must be 4-byte aligned, and the AAD input address for GCM/CCM is also 4-byte aligned.
 - HASH/HMAC/CMAC/GMAC: Input addresses must be 4-byte aligned.
 - Structures within the Crypto module must be compiled using the default packing method.
 - It is not allowed for multiple tasks to perform Crypto operations simultaneously using the same Job with the same JobId.

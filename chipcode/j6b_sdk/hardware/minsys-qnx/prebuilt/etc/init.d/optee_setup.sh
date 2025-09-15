@@ -29,8 +29,8 @@ else
     fi
     # ham&
     hb_st_server &
-    pid=$!
-    echo "$pid" > /tmp/initrc.pid
+    [ -d /tmp/initrc ] || mkdir -p /tmp/initrc
+    echo "$!" > /tmp/initrc/$$.pid
     echo "Optee setup end"
 fi
 

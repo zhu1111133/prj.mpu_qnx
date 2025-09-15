@@ -232,6 +232,16 @@ export HB_PKG_STL_SERVICE_SRC_TAR=y
 export HB_PKG_STL_SERVICE_PATH="hbre/libfusa/stl_service"
 
 #
+# stl
+#
+export HB_PKG_STL=y
+export HB_PKG_STL_VERSION="1.0"
+export HB_PKG_STL_DEV_DEB=y
+export HB_PKG_STL_RUNTIME_DEB=y
+export HB_PKG_STL_SRC_TAR=y
+export HB_PKG_STL_PATH="hbre/stl"
+
+#
 # otaupdate
 #
 export HB_PKG_OTAUPDATE=y
@@ -446,6 +456,7 @@ export SDK_CONFIG="${SRC_SDK_CONFIG_DIR}/SDK_config.json"
 #
 export ECC_P256_PRI_KEY="${PART_CRYPT_KEY_PATH}/p256.key"
 export BOARD_CONFIG="j6b_debug_defconfig"
+export KEYMGT_V2=y
 
 
 export HB_PKG_CPUSTL=n
@@ -453,5 +464,5 @@ export HB_PKG_LIBVIO_TEST=y
 export HB_PKG_GPU_API_TEST=n
 export HB_PKG_GPU_TEST=n
 export HB_PKG_LIBMM_TEST=y
-export HB_PKG_LIBCAM_TEST=n
+export HB_PKG_LIBCAM_TEST=y
 export HB_PKG_BENCHMARK_TEST=n

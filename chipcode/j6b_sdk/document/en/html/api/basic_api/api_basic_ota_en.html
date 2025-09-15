@@ -46,10 +46,10 @@
   
   
   
-    <title>1.5. J6X OTA API Introduction</title>
+    <title>1.6. J6X OTA API Introduction</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -64,8 +64,8 @@
     <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="1.6. Security API" href="api_basic_Security_API_en.html" />
-    <link rel="prev" title="1.4. Hbmem API" href="api_basic_hbmem_en.html" />
+    <link rel="next" title="1.7. Powerctl Introduction" href="api_basic_powerctl_en.html" />
+    <link rel="prev" title="1.5. Hbmem API" href="api_basic_hbmem_en.html" />
   
    
 
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 1.5. J6X OTA API Introduction </span>
+          <span class="md-header-nav__topic"> 1.6. J6X OTA API Introduction </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -252,7 +252,14 @@
     <li class="md-nav__item">
     
     
-      <a href="api_basic_hbmem_en.html" class="md-nav__link">1.4. Hbmem API</a>
+      <a href="api_basic_Security_API_en.html" class="md-nav__link">1.4. Security API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_hbmem_en.html" class="md-nav__link">1.5. Hbmem API</a>
       
     
     </li>
@@ -260,75 +267,49 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.5. J6X OTA API Introduction </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.6. J6X OTA API Introduction </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">1.5. J6X OTA API Introduction</a>
+      <a href="#" class="md-nav__link md-nav__link--active">1.6. J6X OTA API Introduction</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#api-basic-api-api-basic-ota-en--page-root" class="md-nav__link">1.5. J6X OTA API Introduction</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#api-basic-api-api-basic-ota-en--page-root" class="md-nav__link">1.6. J6X OTA API Introduction</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#introduction-to-low-level-api" class="md-nav__link">1.5.1. Introduction to Low Level API</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#dynamic-library-interface-error-code-list" class="md-nav__link">1.6.1. Dynamic Library Interface Error Code List</a>
+        </li>
+        <li class="md-nav__item"><a href="#interface-list" class="md-nav__link">1.6.2. Interface List</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#dynamic-library-interface-error-types" class="md-nav__link">1.5.1.1. Dynamic Library Interface Error Types</a>
+        <li class="md-nav__item"><a href="#interface-otainitlib" class="md-nav__link">1.6.2.1. Interface: otaInitLib</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-ota-update-lib-init" class="md-nav__link">1.5.1.2. Interface: ota_update_lib_init</a>
+        <li class="md-nav__item"><a href="#interface-otadeinitlib" class="md-nav__link">1.6.2.2. Interface: otaDeinitLib</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-ota-update-lib-deinit" class="md-nav__link">1.5.1.3. Interface: ota_update_lib_deinit</a>
+        <li class="md-nav__item"><a href="#interface-otagetlibversion" class="md-nav__link">1.6.2.3. Interface: otaGetLibVersion</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-ota-update-request-start" class="md-nav__link">1.5.1.4. Interface: ota_update_request_start</a>
+        <li class="md-nav__item"><a href="#interface-otarequeststart" class="md-nav__link">1.6.2.4. Interface: otaRequestStart</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-ota-update-get-result" class="md-nav__link">1.5.1.5. Interface: ota_update_get_result</a>
+        <li class="md-nav__item"><a href="#interface-otagetresult" class="md-nav__link">1.6.2.5. Interface: otaGetResult</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-ota-update-get-process" class="md-nav__link">1.5.1.6. Interface: ota_update_get_process</a>
+        <li class="md-nav__item"><a href="#interface-otagetprogress" class="md-nav__link">1.6.2.6. Interface: otaGetProgress</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-ota-update-get-version" class="md-nav__link">1.5.1.7. Interface: ota_update_get_version</a>
+        <li class="md-nav__item"><a href="#interface-otagetupdatingimagename" class="md-nav__link">1.6.2.7. Interface: otaGetUpdatingImageName</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-ota-update-get-partition" class="md-nav__link">1.5.1.8. Interface: ota_update_get_partition</a>
+        <li class="md-nav__item"><a href="#interface-otagetsysversion" class="md-nav__link">1.6.2.8. Interface: otaGetSysVersion</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-ota-update-set-partition" class="md-nav__link">1.5.1.9. Interface: ota_update_set_partition</a>
+        <li class="md-nav__item"><a href="#interface-otagetpartition" class="md-nav__link">1.6.2.9. Interface: otaGetPartition</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-ota-update-get-image-name" class="md-nav__link">1.5.1.10. Interface: ota_update_get_image_name</a>
-        </li></ul>
-            </nav>
+        <li class="md-nav__item"><a href="#interface-otasetpartition" class="md-nav__link">1.6.2.10. Interface: otaSetPartition</a>
         </li>
-        <li class="md-nav__item"><a href="#introduction-to-high-level-api" class="md-nav__link">1.5.2. Introduction to High Level API</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.5.2.1. Dynamic Library Interface Error Types</a>
+        <li class="md-nav__item"><a href="#interface-otagetownerflag" class="md-nav__link">1.6.2.11. Interface: otaGetOwnerFlag</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-list" class="md-nav__link">1.5.2.2. Interface List</a>
+        <li class="md-nav__item"><a href="#interface-otamarkotasuccessful" class="md-nav__link">1.6.2.12. Interface: otaMarkOTASuccessful</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otainitlib" class="md-nav__link">1.5.2.3. Interface: otaInitLib</a>
+        <li class="md-nav__item"><a href="#interface-otacheckupdate" class="md-nav__link">1.6.2.13. Interface: otaCheckUpdate</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otadeinitlib" class="md-nav__link">1.5.2.4. Interface: otaDeinitLib</a>
+        <li class="md-nav__item"><a href="#interface-otaclearflags" class="md-nav__link">1.6.2.14. Interface: otaClearFlags</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otagetlibversion" class="md-nav__link">1.5.2.5. Interface: otaGetLibVersion</a>
-        </li>
-        <li class="md-nav__item"><a href="#interface-otarequeststart" class="md-nav__link">1.5.2.6. Interface: otaRequestStart</a>
-        </li>
-        <li class="md-nav__item"><a href="#interface-otagetresult" class="md-nav__link">1.5.2.7. Interface: otaGetResult</a>
-        </li>
-        <li class="md-nav__item"><a href="#interface-otagetprogress" class="md-nav__link">1.5.2.8. Interface: otaGetProgress</a>
-        </li>
-        <li class="md-nav__item"><a href="#interface-otagetupdatingimagename" class="md-nav__link">1.5.2.9. Interface: otaGetUpdatingImageName</a>
-        </li>
-        <li class="md-nav__item"><a href="#interface-otagetsysversion" class="md-nav__link">1.5.2.10. Interface: otaGetSysVersion</a>
-        </li>
-        <li class="md-nav__item"><a href="#interface-otagetpartition" class="md-nav__link">1.5.2.11. Interface: otaGetPartition</a>
-        </li>
-        <li class="md-nav__item"><a href="#interface-otasetpartition" class="md-nav__link">1.5.2.12. Interface: otaSetPartition</a>
-        </li>
-        <li class="md-nav__item"><a href="#interface-otagetownerflag" class="md-nav__link">1.5.2.13. Interface: otaGetOwnerFlag</a>
-        </li>
-        <li class="md-nav__item"><a href="#interface-otamarkotasuccessful" class="md-nav__link">1.5.2.14. Interface: otaMarkOTASuccessful</a>
-        </li>
-        <li class="md-nav__item"><a href="#interface-otacheckupdate" class="md-nav__link">1.5.2.15. Interface: otaCheckUpdate</a>
-        </li>
-        <li class="md-nav__item"><a href="#interface-otaclearflags" class="md-nav__link">1.5.2.16. Interface: otaClearFlags</a>
-        </li>
-        <li class="md-nav__item"><a href="#interfaces-not-supported-on-j6x" class="md-nav__link">1.5.2.17. Interfaces not supported on J6X</a>
+        <li class="md-nav__item"><a href="#interface-otapartitionsync" class="md-nav__link">1.6.2.15. Interface: otaPartitionSync</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -340,24 +321,17 @@
     <li class="md-nav__item">
     
     
-      <a href="#introduction-to-low-level-api" class="md-nav__link">1.5.1. Introduction to Low Level API</a>
+      <a href="#dynamic-library-interface-error-code-list" class="md-nav__link">1.6.1. Dynamic Library Interface Error Code List</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#introduction-to-high-level-api" class="md-nav__link">1.5.2. Introduction to High Level API</a>
+      <a href="#interface-list" class="md-nav__link">1.6.2. Interface List</a>
       
     
     </li></ul>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="api_basic_Security_API_en.html" class="md-nav__link">1.6. Security API</a>
-      
     
     </li>
     <li class="md-nav__item">
@@ -380,13 +354,6 @@
       <a href="api_basic_ipcf/index.html" class="md-nav__link">1.9. IPC API Introduction</a>
       
     
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="api_basic_dma_en.html" class="md-nav__link">1.10. DMA Module Description (MDMA & PDMA)</a>
-      
-    
     </li></ul>
     
     </li>
@@ -402,7 +369,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -420,67 +408,41 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#api-basic-api-api-basic-ota-en--page-root" class="md-nav__link">1.5. J6X OTA API Introduction</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#api-basic-api-api-basic-ota-en--page-root" class="md-nav__link">1.6. J6X OTA API Introduction</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#introduction-to-low-level-api" class="md-nav__link">1.5.1. Introduction to Low Level API</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#dynamic-library-interface-error-code-list" class="md-nav__link">1.6.1. Dynamic Library Interface Error Code List</a>
+        </li>
+        <li class="md-nav__item"><a href="#interface-list" class="md-nav__link">1.6.2. Interface List</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#dynamic-library-interface-error-types" class="md-nav__link">1.5.1.1. Dynamic Library Interface Error Types</a>
+        <li class="md-nav__item"><a href="#interface-otainitlib" class="md-nav__link">1.6.2.1. Interface: otaInitLib</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-ota-update-lib-init" class="md-nav__link">1.5.1.2. Interface: ota_update_lib_init</a>
+        <li class="md-nav__item"><a href="#interface-otadeinitlib" class="md-nav__link">1.6.2.2. Interface: otaDeinitLib</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-ota-update-lib-deinit" class="md-nav__link">1.5.1.3. Interface: ota_update_lib_deinit</a>
+        <li class="md-nav__item"><a href="#interface-otagetlibversion" class="md-nav__link">1.6.2.3. Interface: otaGetLibVersion</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-ota-update-request-start" class="md-nav__link">1.5.1.4. Interface: ota_update_request_start</a>
+        <li class="md-nav__item"><a href="#interface-otarequeststart" class="md-nav__link">1.6.2.4. Interface: otaRequestStart</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-ota-update-get-result" class="md-nav__link">1.5.1.5. Interface: ota_update_get_result</a>
+        <li class="md-nav__item"><a href="#interface-otagetresult" class="md-nav__link">1.6.2.5. Interface: otaGetResult</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-ota-update-get-process" class="md-nav__link">1.5.1.6. Interface: ota_update_get_process</a>
+        <li class="md-nav__item"><a href="#interface-otagetprogress" class="md-nav__link">1.6.2.6. Interface: otaGetProgress</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-ota-update-get-version" class="md-nav__link">1.5.1.7. Interface: ota_update_get_version</a>
+        <li class="md-nav__item"><a href="#interface-otagetupdatingimagename" class="md-nav__link">1.6.2.7. Interface: otaGetUpdatingImageName</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-ota-update-get-partition" class="md-nav__link">1.5.1.8. Interface: ota_update_get_partition</a>
+        <li class="md-nav__item"><a href="#interface-otagetsysversion" class="md-nav__link">1.6.2.8. Interface: otaGetSysVersion</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-ota-update-set-partition" class="md-nav__link">1.5.1.9. Interface: ota_update_set_partition</a>
+        <li class="md-nav__item"><a href="#interface-otagetpartition" class="md-nav__link">1.6.2.9. Interface: otaGetPartition</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-ota-update-get-image-name" class="md-nav__link">1.5.1.10. Interface: ota_update_get_image_name</a>
-        </li></ul>
-            </nav>
+        <li class="md-nav__item"><a href="#interface-otasetpartition" class="md-nav__link">1.6.2.10. Interface: otaSetPartition</a>
         </li>
-        <li class="md-nav__item"><a href="#introduction-to-high-level-api" class="md-nav__link">1.5.2. Introduction to High Level API</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.5.2.1. Dynamic Library Interface Error Types</a>
+        <li class="md-nav__item"><a href="#interface-otagetownerflag" class="md-nav__link">1.6.2.11. Interface: otaGetOwnerFlag</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-list" class="md-nav__link">1.5.2.2. Interface List</a>
+        <li class="md-nav__item"><a href="#interface-otamarkotasuccessful" class="md-nav__link">1.6.2.12. Interface: otaMarkOTASuccessful</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otainitlib" class="md-nav__link">1.5.2.3. Interface: otaInitLib</a>
+        <li class="md-nav__item"><a href="#interface-otacheckupdate" class="md-nav__link">1.6.2.13. Interface: otaCheckUpdate</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otadeinitlib" class="md-nav__link">1.5.2.4. Interface: otaDeinitLib</a>
+        <li class="md-nav__item"><a href="#interface-otaclearflags" class="md-nav__link">1.6.2.14. Interface: otaClearFlags</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otagetlibversion" class="md-nav__link">1.5.2.5. Interface: otaGetLibVersion</a>
-        </li>
-        <li class="md-nav__item"><a href="#interface-otarequeststart" class="md-nav__link">1.5.2.6. Interface: otaRequestStart</a>
-        </li>
-        <li class="md-nav__item"><a href="#interface-otagetresult" class="md-nav__link">1.5.2.7. Interface: otaGetResult</a>
-        </li>
-        <li class="md-nav__item"><a href="#interface-otagetprogress" class="md-nav__link">1.5.2.8. Interface: otaGetProgress</a>
-        </li>
-        <li class="md-nav__item"><a href="#interface-otagetupdatingimagename" class="md-nav__link">1.5.2.9. Interface: otaGetUpdatingImageName</a>
-        </li>
-        <li class="md-nav__item"><a href="#interface-otagetsysversion" class="md-nav__link">1.5.2.10. Interface: otaGetSysVersion</a>
-        </li>
-        <li class="md-nav__item"><a href="#interface-otagetpartition" class="md-nav__link">1.5.2.11. Interface: otaGetPartition</a>
-        </li>
-        <li class="md-nav__item"><a href="#interface-otasetpartition" class="md-nav__link">1.5.2.12. Interface: otaSetPartition</a>
-        </li>
-        <li class="md-nav__item"><a href="#interface-otagetownerflag" class="md-nav__link">1.5.2.13. Interface: otaGetOwnerFlag</a>
-        </li>
-        <li class="md-nav__item"><a href="#interface-otamarkotasuccessful" class="md-nav__link">1.5.2.14. Interface: otaMarkOTASuccessful</a>
-        </li>
-        <li class="md-nav__item"><a href="#interface-otacheckupdate" class="md-nav__link">1.5.2.15. Interface: otaCheckUpdate</a>
-        </li>
-        <li class="md-nav__item"><a href="#interface-otaclearflags" class="md-nav__link">1.5.2.16. Interface: otaClearFlags</a>
-        </li>
-        <li class="md-nav__item"><a href="#interfaces-not-supported-on-j6x" class="md-nav__link">1.5.2.17. Interfaces not supported on J6X</a>
+        <li class="md-nav__item"><a href="#interface-otapartitionsync" class="md-nav__link">1.6.2.15. Interface: otaPartitionSync</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -496,387 +458,13 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="j6x-ota-api-introduction">
-<h1 id="api-basic-api-api-basic-ota-en--page-root"><span class="section-number">1.5. </span>J6X OTA API Introduction<a class="headerlink" href="#api-basic-api-api-basic-ota-en--page-root" title="Link to this heading">¶</a></h1>
-<p>J6X provides two sets of ota interfaces, Low Level API and High Level API. The High Level API is compatible with both J6X and J6X, and it is recommended to use the High Level API.</p>
-<section id="introduction-to-low-level-api">
-<h2 id="introduction-to-low-level-api"><span class="section-number">1.5.1. </span>Introduction to Low Level API<a class="headerlink" href="#introduction-to-low-level-api" title="Link to this heading">¶</a></h2>
-<p>J6X OTA provides OTA upgrade functionality in the form of APIs. The dynamic library <cite>libupdate.so</cite> on J6X provides several upgrade interfaces that users can use to easily implement OTA upgrade features, such as initiating upgrades, querying upgrade status, upgrade progress, and more.</p>
-<p>Header File: update.h</p>
-<p>Linking Library: libupdate.so</p>
-<section id="dynamic-library-interface-error-types">
-<h3 id="dynamic-library-interface-error-types"><span class="section-number">1.5.1.1. </span>Dynamic Library Interface Error Types<a class="headerlink" href="#dynamic-library-interface-error-types" title="Link to this heading">¶</a></h3>
-<p>When calling dynamic library interfaces, if the call fails, it may return the following error values. If it returns 0, the call is successful.</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">enum</span><span class="w"> </span><span class="n">ota_update_error_type</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">REPEAT_INIT_ERR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xef00</span><span class="p">,</span>
-<span class="w">        </span><span class="n">INIT_FAILED_ERR</span><span class="p">,</span>
-<span class="w">        </span><span class="n">DEINIT_FAILED_ERR</span><span class="p">,</span>
-<span class="w">        </span><span class="n">GET_LIB_VERSION_ERR</span><span class="p">,</span>
-<span class="w">        </span><span class="n">UPDATE_START_ERR</span><span class="p">,</span>
-<span class="w">        </span><span class="n">GET_RESULT_ERR</span><span class="p">,</span>
-<span class="w">        </span><span class="n">GET_PROCESS_ERR</span><span class="p">,</span>
-<span class="w">        </span><span class="n">GET_VERSION_ERR</span><span class="p">,</span>
-<span class="w">        </span><span class="n">GET_PARTITION_ERR</span><span class="p">,</span>
-<span class="w">        </span><span class="n">SET_PARTITION_ERR</span><span class="p">,</span>
-<span class="w">        </span><span class="n">GET_IMAGE_NAME_ERR</span><span class="p">,</span>
-<span class="w">        </span><span class="n">UPDATE_STOP_ERR</span>
-<span class="p">};</span>
-</pre></div>
-</div>
-</section>
-<section id="interface-ota-update-lib-init">
-<h3 id="interface-ota-update-lib-init"><span class="section-number">1.5.1.2. </span>Interface: ota_update_lib_init<a class="headerlink" href="#interface-ota-update-lib-init" title="Link to this heading">¶</a></h3>
-<table>
-<tbody>
-<tr class="row-odd"><td><p><strong>Interface</strong></p></td>
-<td><p>int ota_update_lib_init(void)</p></td>
-</tr>
-<tr class="row-even"><td><p>Format</p></td>
-<td><p>C function interface</p></td>
-</tr>
-<tr class="row-odd"><td><p>Input</p></td>
-<td><p>N/A</p></td>
-</tr>
-<tr class="row-even"><td><p>Output</p></td>
-<td><p>N/A</p></td>
-</tr>
-<tr class="row-odd"><td><p>Return Value</p></td>
-<td><p>0: Initialization successful</p>
-<p>REPEAT_INIT_ERR: Repeated initialization</p>
-<p>INIT_FAILED_ERR: Initialization execution failed</p>
-</td>
-</tr>
-<tr class="row-even"><td><p>Description</p></td>
-<td><p>Initialize the dynamic library for the board’s OTA interface.</p>
-<p>This function primarily performs the initialization of the
-global thread lock mutex_info and the global structure
-g_upgrade_info.</p>
-</td>
-</tr>
-</tbody>
-</table>
-<p id="ota-update-lib-init">【Example Code】</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;update.h&gt;</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ota_update_lib_init</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"error:init failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ota_update_lib_deinit</span><span class="p">();</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-</section>
-<section id="interface-ota-update-lib-deinit">
-<h3 id="interface-ota-update-lib-deinit"><span class="section-number">1.5.1.3. </span>Interface: ota_update_lib_deinit<a class="headerlink" href="#interface-ota-update-lib-deinit" title="Link to this heading">¶</a></h3>
-<table>
-<tbody>
-<tr class="row-odd"><td><p>Interface</p></td>
-<td><p>int ota_update_lib_deinit(void)</p></td>
-</tr>
-<tr class="row-even"><td><p>Format</p></td>
-<td><p>C function interface</p></td>
-</tr>
-<tr class="row-odd"><td><p>Input</p></td>
-<td><p>None</p></td>
-</tr>
-<tr class="row-even"><td><p>Output</p></td>
-<td><p>None</p></td>
-</tr>
-<tr class="row-odd"><td><p>Return Value</p></td>
-<td><p>0: Interface call successful</p>
-<p>DEINIT_FAILED_ERR: Interface call failed</p>
-</td>
-</tr>
-<tr class="row-even"><td><p>Description</p></td>
-<td><p>Deinitialize the dynamic library for the board’s write interface.</p>
-<p>This function is executed after the dynamic library is no longer
-needed. It primarily destroys the global thread lock mutex_info.</p>
-</td>
-</tr>
-</tbody>
-</table>
-<p>【Example Code】</p>
-<p>Refer to <a class="reference internal" href="#ota-update-lib-init"><span class="std std-ref">ota_update_lib_init</span></a></p>
-</section>
-<section id="interface-ota-update-request-start">
-<h3 id="interface-ota-update-request-start"><span class="section-number">1.5.1.4. </span>Interface: ota_update_request_start<a class="headerlink" href="#interface-ota-update-request-start" title="Link to this heading">¶</a></h3>
-<table>
-<tbody>
-<tr class="row-odd"><td><p><strong>Interface</strong></p></td>
-<td><p>int ota_update_request_start(char *image_name)</p></td>
-</tr>
-<tr class="row-even"><td><p>Format</p></td>
-<td><p>C function interface</p></td>
-</tr>
-<tr class="row-odd"><td><p>Input</p></td>
-<td><p>image_name: Absolute path to the OTA upgrade package</p>
-<blockquote>
-<div><dl class="simple">
-<dt>Support: all_in_one_full, system software,</dt><dd><p>application, parameter, middleware</p>
-</dd>
-<dt>Except for all_in_one_full, all packages can be</dt><dd><p>upgraded simultaneously. Use ; to separate</p>
-</dd>
-</dl>
-</div></blockquote>
-</td>
-</tr>
-<tr class="row-even"><td><p>Output</p></td>
-<td><p>None</p></td>
-</tr>
-<tr class="row-odd"><td><p>Return Value</p></td>
-<td><p>0: OTA upgrade started successfully</p>
-<p>-1: Failed to start OTA upgrade</p>
-</td>
-</tr>
-<tr class="row-even"><td><p>Description</p></td>
-<td><p>Start OTA upgrade process. The function mainly creates an upgrade
-thread upgrade_thread_fn.
-Within the same power cycle, the api can be called multiple times
-but the subsequent upgrade will overwrite the previous ones,
-which means that only the last upgrade package works.</p></td>
-</tr>
-</tbody>
-</table>
-<p id="ota-update-request-start">【Example Code】</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;unistd.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;update.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;ota_update.h&gt;</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">partition</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">image_name</span><span class="p">[</span><span class="mi">1024</span><span class="p">];</span>
-<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">version</span><span class="p">[</span><span class="mi">128</span><span class="p">];</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ota_update_lib_init</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"error:init failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ota_update_get_partition</span><span class="p">(</span><span class="o">&amp;</span><span class="n">partition</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: get partition failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">ota_update_get_version</span><span class="p">(</span><span class="n">version</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">version</span><span class="p">));</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"old version: %s, old slot: %c</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">,</span><span class="w"> </span><span class="n">partition</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sc">'B'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="sc">'A'</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ota_update_request_start</span><span class="p">(</span><span class="s">"/home/user/all_in_one-secure_signed.zip;/home/user/app.zip;/home/user/param.zip"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: start ota update failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">progress</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">progress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ota_update_get_process</span><span class="p">();</span>
-<span class="w">        </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ota_update_get_result</span><span class="p">();</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">UPGRADE_FAILED</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">          </span><span class="n">printf</span><span class="p">(</span><span class="s">"error: ota update failed!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">          </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">        </span><span class="n">ota_update_get_image_name</span><span class="p">(</span><span class="n">image_name</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">image_name</span><span class="p">));</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"updating %s: %d%%</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">image_name</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="p">);</span>
-<span class="w">        </span><span class="n">sleep</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">progress</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ota_update_set_partition</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">partition</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ota_update_lib_deinit</span><span class="p">();</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-</section>
-<section id="interface-ota-update-get-result">
-<h3 id="interface-ota-update-get-result"><span class="section-number">1.5.1.5. </span>Interface: ota_update_get_result<a class="headerlink" href="#interface-ota-update-get-result" title="Link to this heading">¶</a></h3>
-<table>
-<tbody>
-<tr class="row-odd"><td><p><strong>Interface</strong></p></td>
-<td><p>int ota_update_get_result(void)</p></td>
-</tr>
-<tr class="row-even"><td><p>Format</p></td>
-<td><p>C function interface</p></td>
-</tr>
-<tr class="row-odd"><td><p>Input</p></td>
-<td><p>N/A</p></td>
-</tr>
-<tr class="row-even"><td><p>Output</p></td>
-<td><p>N/A</p></td>
-</tr>
-<tr class="row-odd"><td><p>Return Value</p></td>
-<td><p>0: Upgrade successful</p>
-<p>1: Upgrade in progress (set after calling the start
-interface)</p>
-<p>2: Upgrade not started</p>
-<p>3: Upgrade failed</p>
-<p>GET_RESULT_ERR: Failed to get upgrade result</p>
-</td>
-</tr>
-<tr class="row-even"><td><p>Description</p></td>
-<td><p>This function is used to query the result of the OTA
-upgrade. It retrieves the upgrade result from
-g_upgrade_info.</p></td>
-</tr>
-</tbody>
-</table>
-<p>【Example Code】</p>
-<p>Refer to <a class="reference internal" href="#ota-update-request-start"><span class="std std-ref">ota_update_request_start</span></a></p>
-</section>
-<section id="interface-ota-update-get-process">
-<h3 id="interface-ota-update-get-process"><span class="section-number">1.5.1.6. </span>Interface: ota_update_get_process<a class="headerlink" href="#interface-ota-update-get-process" title="Link to this heading">¶</a></h3>
-<table>
-<tbody>
-<tr class="row-odd"><td><p><strong>Interface</strong></p></td>
-<td><p>int ota_update_get_process(void)</p></td>
-</tr>
-<tr class="row-even"><td><p>Form</p></td>
-<td><p>C function interface</p></td>
-</tr>
-<tr class="row-odd"><td><p>Input</p></td>
-<td><p>N/A</p></td>
-</tr>
-<tr class="row-even"><td><p>Output</p></td>
-<td><p>N/A</p></td>
-</tr>
-<tr class="row-odd"><td><p>Return Value</p></td>
-<td><p>0 ~ 100: Upgrade progress percentage</p>
-<p>GET_PROCESS_ERR: Query failed</p>
-</td>
-</tr>
-<tr class="row-even"><td><p>Description</p></td>
-<td><p>Query the board-side upgrade progress, mainly obtained from g_upgrade_info</p></td>
-</tr>
-</tbody>
-</table>
-<p>【Example Code】</p>
-<p>Refer to <a class="reference internal" href="#ota-update-request-start"><span class="std std-ref">ota_update_request_start</span></a></p>
-</section>
-<section id="interface-ota-update-get-version">
-<h3 id="interface-ota-update-get-version"><span class="section-number">1.5.1.7. </span>Interface: ota_update_get_version<a class="headerlink" href="#interface-ota-update-get-version" title="Link to this heading">¶</a></h3>
-<table>
-<tbody>
-<tr class="row-odd"><td><p><strong>Interface</strong></p></td>
-<td><p>int ota_update_get_version(char *version, int len)</p></td>
-</tr>
-<tr class="row-even"><td><p>Form</p></td>
-<td><p>C function interface</p></td>
-</tr>
-<tr class="row-odd"><td><p>Input</p></td>
-<td><p>len: Maximum length of the buffer space</p></td>
-</tr>
-<tr class="row-even"><td><p>Output</p></td>
-<td><p>version: Points to a buffer space, storing the software version number of the board end</p></td>
-</tr>
-<tr class="row-odd"><td><p>Return Value</p></td>
-<td><p>Version number length: Query successful, the return value is the actual length of the queried version number</p>
-<p>GET_VERSION_ERR: Query failed</p>
-</td>
-</tr>
-<tr class="row-even"><td><p>Description</p></td>
-<td><p>Query the system version number of the current version running</p></td>
-</tr>
-</tbody>
-</table>
-<p>【Example Code】</p>
-<p>Refer to <a class="reference internal" href="#ota-update-request-start"><span class="std std-ref">ota_update_request_start</span></a></p>
-</section>
-<section id="interface-ota-update-get-partition">
-<h3 id="interface-ota-update-get-partition"><span class="section-number">1.5.1.8. </span>Interface: ota_update_get_partition<a class="headerlink" href="#interface-ota-update-get-partition" title="Link to this heading">¶</a></h3>
-<table>
-<tbody>
-<tr class="row-odd"><td><p><strong>Interface</strong></p></td>
-<td><p>int ota_update_get_partition(char *partition)</p></td>
-</tr>
-<tr class="row-even"><td><p>Form</p></td>
-<td><p>C function interface</p></td>
-</tr>
-<tr class="row-odd"><td><p>Input</p></td>
-<td><p>N/A</p></td>
-</tr>
-<tr class="row-even"><td><p>Output</p></td>
-<td><p>partition: Save the obtained partition information, 0: A partition, 1: B partition</p></td>
-</tr>
-<tr class="row-odd"><td><p>Return Value</p></td>
-<td><p>Equal to 0: Successfully obtained partition information</p>
-<p>GET_PARTITION_ERR: Failed to obtain</p>
-</td>
-</tr>
-<tr class="row-even"><td><p>Description</p></td>
-<td><p>Get the information of the currently used AB partition</p></td>
-</tr>
-</tbody>
-</table>
-<p>【Example Code】</p>
-<p>Refer to <a class="reference internal" href="#ota-update-request-start"><span class="std std-ref">ota_update_request_start</span></a></p>
-</section>
-<section id="interface-ota-update-set-partition">
-<h3 id="interface-ota-update-set-partition"><span class="section-number">1.5.1.9. </span>Interface: ota_update_set_partition<a class="headerlink" href="#interface-ota-update-set-partition" title="Link to this heading">¶</a></h3>
-<table>
-<tbody>
-<tr class="row-odd"><td><p><strong>Interface</strong></p></td>
-<td><p>int ota_update_set_partition(char partition)</p></td>
-</tr>
-<tr class="row-even"><td><p>Type</p></td>
-<td><p>C function interface</p></td>
-</tr>
-<tr class="row-odd"><td><p>Input</p></td>
-<td><p>partition: The partition information to be set, 0: Partition A, 1: Partition B</p></td>
-</tr>
-<tr class="row-even"><td><p>Output</p></td>
-<td><p>N/A</p></td>
-</tr>
-<tr class="row-odd"><td><p>Return Value</p></td>
-<td><p>Equal to 0: Partition information set successfully</p>
-<p>SET_PARTITION_ERR: Setting failed</p>
-</td>
-</tr>
-<tr class="row-even"><td><p>Description</p></td>
-<td><p>Set AB partition information</p>
-<p>First, check whether the parameters are valid, then check whether it is in a switchable state, and finally set the partition</p>
-</td>
-</tr>
-</tbody>
-</table>
-<p>【Example Code】</p>
-<p>Refer to <a class="reference internal" href="#ota-update-request-start"><span class="std std-ref">ota_update_request_start</span></a></p>
-</section>
-<section id="interface-ota-update-get-image-name">
-<h3 id="interface-ota-update-get-image-name"><span class="section-number">1.5.1.10. </span>Interface: ota_update_get_image_name<a class="headerlink" href="#interface-ota-update-get-image-name" title="Link to this heading">¶</a></h3>
-<table>
-<tbody>
-<tr class="row-odd"><td><p><strong>Interface</strong></p></td>
-<td><p>int ota_update_get_image_name(char *image_name, int len);</p></td>
-</tr>
-<tr class="row-even"><td><p>Type</p></td>
-<td><p>C function interface</p></td>
-</tr>
-<tr class="row-odd"><td><p>Input</p></td>
-<td><p>len: Maximum length of the image name storage space</p></td>
-</tr>
-<tr class="row-even"><td><p>Output</p></td>
-<td><p>image_name: Stores the obtained image name</p></td>
-</tr>
-<tr class="row-odd"><td><p>Return Value</p></td>
-<td><p>Equal to 0: Image name obtained successfully</p>
-<p>GET_IMAGE_NAME_ERR: Failed to obtain</p>
-</td>
-</tr>
-<tr class="row-even"><td><p>Description</p></td>
-<td><p>Get the name of the image currently being flashed, mainly obtained from g_upgrade_info’s upgrade_img</p></td>
-</tr>
-</tbody>
-</table>
-<p>【Example Code】</p>
-<p>Refer to <a class="reference internal" href="#ota-update-request-start"><span class="std std-ref">ota_update_request_start</span></a></p>
-</section>
-</section>
-<section id="introduction-to-high-level-api">
-<h2 id="introduction-to-high-level-api"><span class="section-number">1.5.2. </span>Introduction to High Level API<a class="headerlink" href="#introduction-to-high-level-api" title="Link to this heading">¶</a></h2>
-<p>OTA HighLevel API is used to flash upgrade packages to the board end.
-Compared to the old version(update.h), it has more features and is more user-friendly.
-At the same time, this set of APIs is crossplatform, such as J6X and J6X,
-reducing customer development adaptation costs.</p>
-<p>We developed ota_tool based on this set of API, which can be used
-as a reference for ota service design.</p>
-<p>Header File: hobot_ota_hl.h</p>
-<p>Linking Library: libupdate.so</p>
-<section id="id1">
-<h3 id="id1"><span class="section-number">1.5.2.1. </span>Dynamic Library Interface Error Types<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<h1 id="api-basic-api-api-basic-ota-en--page-root"><span class="section-number">1.6. </span>J6X OTA API Introduction<a class="headerlink" href="#api-basic-api-api-basic-ota-en--page-root" title="Link to this heading">¶</a></h1>
+<p>J6X provides a low-level flashing library, libupdate.so, which implements a set of cross-platform APIs for writing OTA packages.</p>
+<p>The base software has developed the ota_tool utility based on the OTA HighLevel API. Customers can refer to the tool’s source code (hbre/otaupdate/src/ota_tool) when designing their OTA services.</p>
+<p>Header file: hobot_ota_hl.h</p>
+<p>Library: libupdate.so</p>
+<section id="dynamic-library-interface-error-code-list">
+<h2 id="dynamic-library-interface-error-code-list"><span class="section-number">1.6.1. </span>Dynamic Library Interface Error Code List<a class="headerlink" href="#dynamic-library-interface-error-code-list" title="Link to this heading">¶</a></h2>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">enum</span><span class="w"> </span><span class="n">ota_err_e</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">OTA_SUCCESS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
 <span class="w">    </span><span class="n">OTAERR_IO</span><span class="p">,</span>
@@ -904,106 +492,96 @@ as a reference for ota service design.</p>
 </div>
 </section>
 <section id="interface-list">
-<h3 id="interface-list"><span class="section-number">1.5.2.2. </span>Interface List<a class="headerlink" href="#interface-list" title="Link to this heading">¶</a></h3>
+<h2 id="interface-list"><span class="section-number">1.6.2. </span>Interface List<a class="headerlink" href="#interface-list" title="Link to this heading">¶</a></h2>
 <table>
 <tbody>
-<tr class="row-odd"><td><p>function prototype</p></td>
-<td><p>comment</p></td>
+<tr class="row-odd"><td><p>Interface Prototype</p></td>
+<td><p>Description</p></td>
 </tr>
 <tr class="row-even"><td><p>int32_t otaInitLib(void);</p></td>
-<td><p>Library initialization</p></td>
+<td><p>Initializes the dynamic library</p></td>
 </tr>
 <tr class="row-odd"><td><p>int32_t otaDeinitLib(void);</p></td>
-<td><p>Library deinitialization</p></td>
+<td><p>Deinitializes the dynamic library</p></td>
 </tr>
 <tr class="row-even"><td><p>int32_t otaGetLibVersion(char *version, int32_t len);</p></td>
-<td><p>Get the version of the library</p></td>
+<td><p>Gets the dynamic library version</p></td>
 </tr>
 <tr class="row-odd"><td><dl class="simple">
 <dt>int32_t otaRequestStart(const char *image_name,</dt><dd><p>enum ota_update_owner owner);</p>
 </dd>
 </dl>
 </td>
-<td><p>launch the upgrade thread</p></td>
+<td><p>Starts the upgrade thread</p></td>
 </tr>
 <tr class="row-even"><td><p>int32_t otaGetResult(void);</p></td>
-<td><p>Get the result of upgrade</p></td>
+<td><p>Gets upgrade status and result</p></td>
 </tr>
 <tr class="row-odd"><td><p>int32_t otaGetProgress(void);</p></td>
-<td><p>Get the progress of upgrade</p></td>
+<td><p>Gets upgrade progress</p></td>
 </tr>
 <tr class="row-even"><td><dl class="simple">
 <dt>int32_t otaGetUpdatingImageName(char *image_name ,</dt><dd><p>int32_t len);</p>
 </dd>
 </dl>
 </td>
-<td><p>Get the image being upgraded</p></td>
+<td><p>Gets the package currently being upgraded</p></td>
 </tr>
 <tr class="row-odd"><td><p>int32_t otaGetSysVersion(char *version, int32_t len);</p></td>
-<td><p>Get the version of current system software</p></td>
+<td><p>Gets the current system version</p></td>
 </tr>
 <tr class="row-even"><td><p>int32_t otaGetPartition(uint8_t *partition);</p></td>
-<td><p>Get the currently booted AB partition</p></td>
+<td><p>Gets the currently booted A/B partition</p></td>
 </tr>
 <tr class="row-odd"><td><p>int32_t otaSetPartition(uint8_t partition);</p></td>
-<td><p>Set the next booted AB partition</p></td>
+<td><p>Sets the A/B partition for the next boot</p></td>
 </tr>
 <tr class="row-even"><td><p>int32_t otaGetOwnerFlag(enum ota_update_owner *owner);</p></td>
-<td><p>Get current OTA owner (use after restarting)</p></td>
+<td><p>Gets OTA owner (after reboot)</p></td>
 </tr>
 <tr class="row-odd"><td><p>int32_t otaMarkOTASuccessful();</p></td>
-<td><p>Mark ota upgrade successful (use after restarting)</p></td>
+<td><p>Marks OTA upgrade as successful (after reboot)</p></td>
 </tr>
 <tr class="row-even"><td><p>int32_t otaCheckUpdate();</p></td>
-<td><p>Check if the upgrade was successful (use after restarting)</p></td>
+<td><p>Checks if the upgrade succeeded (after reboot)</p></td>
 </tr>
-<tr class="row-odd"><td><p>int32_t otaPartitionSync();</p></td>
-<td><p>Not supported on J6X</p></td>
+<tr class="row-odd"><td><p>int32_t otaPartitionSync(void);</p></td>
+<td><p>Synchronizes A/B and backup partitions</p></td>
 </tr>
-<tr class="row-even"><td><dl class="simple">
-<dt>int32_t otaInitSecImg(const char *zip_path,</dt><dd><p>ota_sec_info_t *sec_info);</p>
-</dd>
-</dl>
-</td>
-<td><p>Not supported on J6X</p></td>
-</tr>
-<tr class="row-odd"><td><p>int32_t otaVerifySecImg(ota_sec_info_t *sec_info);</p></td>
-<td><p>Not supported on J6X</p></td>
+<tr class="row-even"><td><p>void otaClearFlags(void);</p></td>
+<td><p>Ends the upgrade and clears OTA flags</p></td>
 </tr>
 </tbody>
 </table>
-</section>
 <section id="interface-otainitlib">
-<h3 id="interface-otainitlib"><span class="section-number">1.5.2.3. </span>Interface: otaInitLib<a class="headerlink" href="#interface-otainitlib" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otainitlib"><span class="section-number">1.6.2.1. </span>Interface: otaInitLib<a class="headerlink" href="#interface-otainitlib" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
-<tr class="row-odd"><td><p><strong>interface</strong></p></td>
+<tr class="row-odd"><td><p><strong>Interface</strong></p></td>
 <td><p>int32_t otaInitLib(void);</p></td>
 </tr>
-<tr class="row-even"><td><p>Form</p></td>
-<td><p>c function interface</p></td>
+<tr class="row-even"><td><p>Type</p></td>
+<td><p>C function interface</p></td>
 </tr>
-<tr class="row-odd"><td><p>Input</p></td>
+<tr class="row-odd"><td><p>Input Parameters</p></td>
 <td><p>N/A</p></td>
 </tr>
-<tr class="row-even"><td><p>Output</p></td>
+<tr class="row-even"><td><p>Output Parameters</p></td>
 <td><p>N/A</p></td>
 </tr>
 <tr class="row-odd"><td><p>Return Value</p></td>
-<td><p>0:success</p>
+<td><p>0: Success</p>
 <p>-OTAERR_REPEAT: Repeated initialization</p>
-<p>-OTAERR_MUTEX_INIT_LOCK_ERR: mutex initialization failed</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Description</p></td>
-<td><p>Initialize this set of API</p>
-<p>Mainly responsible for global thread locking mutex_info and
-global structure g_upgrade_info initialization</p>
+<td><p>Initializes the board-side flashing interface dynamic library</p>
+<p>Primarily initializes the global structure g_upgrade_info</p>
 </td>
 </tr>
 </tbody>
 </table>
-<p id="otainitlib">[Example code]</p>
+<p id="otainitlib">[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;hobot_ota_hl.h&gt;</span>
 <span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -1024,64 +602,64 @@ global structure g_upgrade_info initialization</p>
 </div>
 </section>
 <section id="interface-otadeinitlib">
-<h3 id="interface-otadeinitlib"><span class="section-number">1.5.2.4. </span>Interface: otaDeinitLib<a class="headerlink" href="#interface-otadeinitlib" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otadeinitlib"><span class="section-number">1.6.2.2. </span>Interface: otaDeinitLib<a class="headerlink" href="#interface-otadeinitlib" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Interface</strong></p></td>
 <td><p>int32_t otaDeinitLib(void);</p></td>
 </tr>
-<tr class="row-even"><td><p>Form</p></td>
-<td><p>c function interface</p></td>
+<tr class="row-even"><td><p>Type</p></td>
+<td><p>C function interface</p></td>
 </tr>
-<tr class="row-odd"><td><p>Input</p></td>
+<tr class="row-odd"><td><p>Input Parameters</p></td>
 <td><p>N/A</p></td>
 </tr>
-<tr class="row-even"><td><p>Output</p></td>
+<tr class="row-even"><td><p>Output Parameters</p></td>
 <td><p>N/A</p></td>
 </tr>
 <tr class="row-odd"><td><p>Return Value</p></td>
-<td><p>0: success</p>
-<p>-OTAERR_NOTINIT: The library has not been initialized</p>
+<td><p>0: Success</p>
+<p>-OTAERR_NOTINIT: Cannot deinitialize because the library has not been initialized</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Description</p></td>
-<td><p>Deinitialize the library</p></td>
+<td><p>Deinitialization interface</p></td>
 </tr>
 </tbody>
 </table>
-<p>[Example code]</p>
-<p>Refer to <a class="reference internal" href="#otainitlib"><span class="std std-ref">otaInitLib</span></a></p>
+<p>[Sample Code]</p>
+<p>Refer to <a class="reference internal" href="#otainitlib"><span class="std std-ref">otaInitLib</span></a>.</p>
 </section>
 <section id="interface-otagetlibversion">
-<h3 id="interface-otagetlibversion"><span class="section-number">1.5.2.5. </span>Interface: otaGetLibVersion<a class="headerlink" href="#interface-otagetlibversion" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otagetlibversion"><span class="section-number">1.6.2.3. </span>Interface: otaGetLibVersion<a class="headerlink" href="#interface-otagetlibversion" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Interface</strong></p></td>
 <td><p>int32_t otaGetLibVersion(char *version, int32_t len);</p></td>
 </tr>
-<tr class="row-even"><td><p>Form</p></td>
-<td><p>c function interface</p></td>
+<tr class="row-even"><td><p>Type</p></td>
+<td><p>C function interface</p></td>
 </tr>
-<tr class="row-odd"><td><p>Input</p></td>
-<td><p>len: the length of buffer</p></td>
+<tr class="row-odd"><td><p>Input Parameters</p></td>
+<td><p>len: Length of the input buffer</p></td>
 </tr>
-<tr class="row-even"><td><p>Output</p></td>
-<td><p>version: buffer to store version</p>
-<p>Version is returned as a three part string (e.g. 1.0.0)</p>
+<tr class="row-even"><td><p>Output Parameters</p></td>
+<td><p>version: Stores the version information</p>
+<p>Returned as a three-part string (e.g., 1.0.0)</p>
 </td>
 </tr>
-<tr class="row-odd"><td><p>Return value</p></td>
-<td><p>0: success</p>
-<p>-OTAERR_NULLPOINTER: version null pointer</p>
-<p>-OTAERR_SHORTBUF: The buffer is too short</p>
+<tr class="row-odd"><td><p>Return Value</p></td>
+<td><p>0: Success</p>
+<p>-OTAERR_NULLPOINTER: version a null pointer</p>
+<p>-OTAERR_SHORTBUF: Input buffer is too small</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Description</p></td>
-<td><p>Get the version of the library</p></td>
+<td><p>Gets the version of the dynamic library</p></td>
 </tr>
 </tbody>
 </table>
-<p>[Example code]</p>
+<p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;hobot_ota_hl.h&gt;</span>
 <span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -1096,7 +674,7 @@ global structure g_upgrade_info initialization</p>
 </div>
 </section>
 <section id="interface-otarequeststart">
-<h3 id="interface-otarequeststart"><span class="section-number">1.5.2.6. </span>Interface: otaRequestStart<a class="headerlink" href="#interface-otarequeststart" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otarequeststart"><span class="section-number">1.6.2.4. </span>Interface: otaRequestStart<a class="headerlink" href="#interface-otarequeststart" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Interface</strong></p></td>
@@ -1106,34 +684,35 @@ global structure g_upgrade_info initialization</p>
 </dl>
 </td>
 </tr>
-<tr class="row-even"><td><p>Form</p></td>
-<td><p>c function interface</p></td>
+<tr class="row-even"><td><p>Type</p></td>
+<td><p>C function interface</p></td>
 </tr>
-<tr class="row-odd"><td><p>Input</p></td>
-<td><p>image_name: Absolute path of upgrade packages. Different type of
-packages can be passed in the same time, separated by semicolons</p>
-<p>owner: The owner who launched this upgrade.
-owner is defined in enum ota_update_owner.</p>
+<tr class="row-odd"><td><p>Input Parameters</p></td>
+<td><p>image_name: Absolute path of the upgrade package. Multiple types of packages can be passed simultaneously,
+separated by semicolons.</p>
+<p>owner: The process initiating this upgrade.
+Defined by enum ota_update_owner.</p>
 </td>
 </tr>
-<tr class="row-even"><td><p>Output</p></td>
+<tr class="row-even"><td><p>Output Parameters</p></td>
 <td><p>N/A</p></td>
 </tr>
 <tr class="row-odd"><td><p>Return Value</p></td>
-<td><p>0: success</p>
-<p>-OTAERR_NULLPOINTER: image_name null pointer</p>
-<p>-OTAERR_RANGE: owner is out of range</p>
-<p>-OTAERR_NOTINIT: The library has not been initialized</p>
-<p>-OTAERR_THREAD_CREATE: Failed to create upgrade thread</p>
+<td><p>0: Success</p>
+<p>-OTAERR_NULLPOINTER: image_name is a null pointer</p>
+<p>-OTAERR_RANGE: Invalid owner value (out of defined range)</p>
+<p>-OTAERR_NOTINIT: The dynamic library has not been initialized</p>
+<p>-OTAERR_REPEAT: Another process is currently upgrading</p>
+<p>-OTAERR_IO: IO failure</p>
+<p>-OTAERR_THREAD_CREATE: Thread creation failed</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Description</p></td>
-<td><p>Launch the upgrade thread to upgrade the packages passed by
-image_name and set the owner of this upgrade.</p></td>
+<td><p>Starts the upgrade process for the specified image_name and sets the current upgrade owner</p></td>
 </tr>
 </tbody>
 </table>
-<p id="request-start">[Example code]</p>
+<p id="request-start">[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;hobot_ota_hl.h&gt;</span>
 <span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -1146,7 +725,7 @@ image_name and set the owner of this upgrade.</p></td>
 <span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"otaInitLib return: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">ret</span><span class="p">);</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaRequestStart</span><span class="p">(</span><span class="s">"/ota/all_in_one-secure_signed.zip;/ota/middleware.zip;/ota/param.zip"</span><span class="p">,</span><span class="w"> </span><span class="n">OTA_TOOL</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaRequestStart</span><span class="p">(</span><span class="s">"/ota/all_in_one_signed.zip;/ota/middleware.zip"</span><span class="p">,</span><span class="w"> </span><span class="n">OTA_TOOL</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"otaRequestStart return: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">ret</span><span class="p">);</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
@@ -1158,7 +737,7 @@ image_name and set the owner of this upgrade.</p></td>
 <span class="w">        </span><span class="n">progress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaGetProgress</span><span class="p">();</span>
 <span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"current image: %s, progress: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">imgname</span><span class="p">,</span><span class="w"> </span><span class="n">progress</span><span class="p">);</span>
 <span class="w">        </span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OTA_UPGRADE_SUCCESS</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">OTA_UPGRADE_FAILED</span><span class="p">);</span>
 
 <span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaGetPartition</span><span class="p">(</span><span class="o">&amp;</span><span class="n">cur_part</span><span class="p">);</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -1175,68 +754,68 @@ image_name and set the owner of this upgrade.</p></td>
 </div>
 </section>
 <section id="interface-otagetresult">
-<h3 id="interface-otagetresult"><span class="section-number">1.5.2.7. </span>Interface: otaGetResult<a class="headerlink" href="#interface-otagetresult" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otagetresult"><span class="section-number">1.6.2.5. </span>Interface: otaGetResult<a class="headerlink" href="#interface-otagetresult" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Interface</strong></p></td>
 <td><p>int32_t otaGetResult(void);</p></td>
 </tr>
-<tr class="row-even"><td><p>Form</p></td>
-<td><p>c function interface</p></td>
+<tr class="row-even"><td><p>Type</p></td>
+<td><p>C function interface</p></td>
 </tr>
-<tr class="row-odd"><td><p>Input</p></td>
+<tr class="row-odd"><td><p>Input Parameters</p></td>
 <td><p>N/A</p></td>
 </tr>
-<tr class="row-even"><td><p>Output</p></td>
+<tr class="row-even"><td><p>Output Parameters</p></td>
 <td><p>N/A</p></td>
 </tr>
-<tr class="row-odd"><td><p>Return value</p></td>
-<td><p>-OTAERR_NOTINIT: The library has not been initialized</p>
-<p>OTA_UPGRADE_NOT_START: Upgrade not started</p>
-<p>OTA_UPGRADE_IN_PROGRESS: Upgrading</p>
-<p>OTA_UPGRADE_SUCCESS: Upgrade completed, successful</p>
-<p>OTA_UPGRADE_FAILED: Upgrade completed, failed</p>
+<tr class="row-odd"><td><p>Return Value</p></td>
+<td><p>-OTAERR_NOTINIT: The dynamic library has not been initialized</p>
+<p>-OTA_UPGRADE_NOT_START: Upgrade has not started</p>
+<p>-OTA_UPGRADE_IN_PROGRESS: Upgrade in progress</p>
+<p>-OTA_UPGRADE_SUCCESS: Upgrade completed successfully</p>
+<p>-OTA_UPGRADE_FAILED: Upgrade completed with failure</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Description</p></td>
-<td><p>Get the result of upgrade</p></td>
+<td><p>Gets the result of the upgrade</p></td>
 </tr>
 </tbody>
 </table>
-<p>[Example code]</p>
-<p>Refer to <a class="reference internal" href="#request-start"><span class="std std-ref">otaRequestStart</span></a></p>
+<p>[Sample Code]</p>
+<p>Refer to <a class="reference internal" href="#request-start"><span class="std std-ref">otaRequestStart</span></a>.</p>
 </section>
 <section id="interface-otagetprogress">
-<h3 id="interface-otagetprogress"><span class="section-number">1.5.2.8. </span>Interface: otaGetProgress<a class="headerlink" href="#interface-otagetprogress" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otagetprogress"><span class="section-number">1.6.2.6. </span>Interface: otaGetProgress<a class="headerlink" href="#interface-otagetprogress" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Interface</strong></p></td>
 <td><p>int32_t otaGetProgress(void);</p></td>
 </tr>
-<tr class="row-even"><td><p>Form</p></td>
-<td><p>c function interface</p></td>
+<tr class="row-even"><td><p>Type</p></td>
+<td><p>C function interface</p></td>
 </tr>
-<tr class="row-odd"><td><p>Input</p></td>
+<tr class="row-odd"><td><p>Input Parameters</p></td>
 <td><p>N/A</p></td>
 </tr>
-<tr class="row-even"><td><p>Output</p></td>
+<tr class="row-even"><td><p>Output Parameters</p></td>
 <td><p>N/A</p></td>
 </tr>
-<tr class="row-odd"><td><p>Return value</p></td>
-<td><p>0 ~ 100: Current upgrade progress(%)</p>
-<p>-OTAERR_NOTINIT: The library has not been initialized</p>
+<tr class="row-odd"><td><p>Return Value</p></td>
+<td><p>0 - 100: Current upgrade progress (%)</p>
+<p>-OTAERR_NOTINIT: The dynamic library has not been initialized</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Description</p></td>
-<td><p>Get the current upgrade progress</p></td>
+<td><p>Gets the current upgrade progress</p></td>
 </tr>
 </tbody>
 </table>
-<p>[Example code]</p>
-<p>Refer to <a class="reference internal" href="#request-start"><span class="std std-ref">otaRequestStart</span></a></p>
+<p>[Sample Code]</p>
+<p>Refer to <a class="reference internal" href="#request-start"><span class="std std-ref">otaRequestStart</span></a>.</p>
 </section>
 <section id="interface-otagetupdatingimagename">
-<h3 id="interface-otagetupdatingimagename"><span class="section-number">1.5.2.9. </span>Interface: otaGetUpdatingImageName<a class="headerlink" href="#interface-otagetupdatingimagename" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otagetupdatingimagename"><span class="section-number">1.6.2.7. </span>Interface: otaGetUpdatingImageName<a class="headerlink" href="#interface-otagetupdatingimagename" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Interface</strong></p></td>
@@ -1246,67 +825,67 @@ image_name and set the owner of this upgrade.</p></td>
 </dl>
 </td>
 </tr>
-<tr class="row-even"><td><p>Form</p></td>
-<td><p>c function interface</p></td>
+<tr class="row-even"><td><p>Type</p></td>
+<td><p>C function interface</p></td>
 </tr>
-<tr class="row-odd"><td><p>Input</p></td>
-<td><p>len: Length of buffer</p></td>
+<tr class="row-odd"><td><p>Input Parameters</p></td>
+<td><p>len: Buffer length</p></td>
 </tr>
-<tr class="row-even"><td><p>Output</p></td>
+<tr class="row-even"><td><p>Output Parameters</p></td>
 <td><p>image_name: Buffer to store the result</p>
 <dl class="simple">
-<dt>Possible value of image_name<span class="classifier">idle_state–not start,</span></dt><dd><p>all_img_finish–upgrade completed, app_param–app param,
-other package names ending in “. img”.</p>
+<dt>Possible values: idle_state–Upgrade not started</dt><dd><p>all_img_finish–Upgrade completed; app_param–Application parameters
+Any other package name ending with”.img”</p>
 </dd>
 </dl>
 </td>
 </tr>
-<tr class="row-odd"><td><p>Return value</p></td>
-<td><p>0: success</p>
-<p>-OTAERR_NULLPOINTER: image_name null pointer</p>
-<p>-OTAERR_NOTINIT: The library has not been initialized</p>
-<p>-OTAERR_SHORTBUF: buffer is too short</p>
+<tr class="row-odd"><td><p>Return Value</p></td>
+<td><p>0: Success</p>
+<p>-OTAERR_NULLPOINTER: image_name is a null pointer</p>
+<p>-OTAERR_NOTINIT: The dynamic library has not been initialized</p>
+<p>-OTAERR_SHORTBUF: Buffer length is too short</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Description</p></td>
-<td><p>Get the image in upgrading</p></td>
+<td><p>Gets the image currently being upgrade</p></td>
 </tr>
 </tbody>
 </table>
-<p>[Example code]</p>
-<p>Refer to <a class="reference internal" href="#request-start"><span class="std std-ref">otaRequestStart</span></a></p>
+<p>[Sample Code]</p>
+<p>Refer to <a class="reference internal" href="#request-start"><span class="std std-ref">otaRequestStart</span></a>.</p>
 </section>
 <section id="interface-otagetsysversion">
-<h3 id="interface-otagetsysversion"><span class="section-number">1.5.2.10. </span>Interface: otaGetSysVersion<a class="headerlink" href="#interface-otagetsysversion" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otagetsysversion"><span class="section-number">1.6.2.8. </span>Interface: otaGetSysVersion<a class="headerlink" href="#interface-otagetsysversion" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Interface</strong></p></td>
 <td><p>int32_t otaGetSysVersion(char *version, int32_t len);</p></td>
 </tr>
-<tr class="row-even"><td><p>Form</p></td>
-<td><p>c function interface</p></td>
+<tr class="row-even"><td><p>Type</p></td>
+<td><p>C function interface</p></td>
 </tr>
-<tr class="row-odd"><td><p>Input</p></td>
-<td><p>len: Length of the buffer</p></td>
+<tr class="row-odd"><td><p>Input Parameters</p></td>
+<td><p>len: Length of the input buffer</p></td>
 </tr>
-<tr class="row-even"><td><p>Output</p></td>
-<td><p>version: Buffer to store the system version</p>
-<p>version stores the system version, start with date(yyyymmdd)</p>
+<tr class="row-even"><td><p>Output Parameters</p></td>
+<td><p>version: Buffer to store the version information.</p>
+<p>The system software version is stored in version, beginning with the version date in the format yyyymmdd</p>
 </td>
 </tr>
-<tr class="row-odd"><td><p>Return value</p></td>
-<td><p>0: success</p>
-<p>-OTAERR_NULLPOINTER: version null pointer</p>
-<p>-OTAERR_SHORTBUF: buffer is too short</p>
-<p>-OTAERR_IO: IO error, please try again</p>
+<tr class="row-odd"><td><p>Return Value</p></td>
+<td><p>0: Success</p>
+<p>-OTAERR_NULLPOINTER: version is a null pointer</p>
+<p>-OTAERR_SHORTBUF: Input buffer is too small</p>
+<p>-OTAERR_IO: I/O error, please retry</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Description</p></td>
-<td><p>Get the version of system software in board end.</p></td>
+<td><p>Gets the current system software version</p></td>
 </tr>
 </tbody>
 </table>
-<p>[Example code]</p>
+<p>[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;hobot_ota_hl.h&gt;</span>
 <span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -1323,99 +902,96 @@ other package names ending in “. img”.</p>
 </div>
 </section>
 <section id="interface-otagetpartition">
-<h3 id="interface-otagetpartition"><span class="section-number">1.5.2.11. </span>Interface: otaGetPartition<a class="headerlink" href="#interface-otagetpartition" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otagetpartition"><span class="section-number">1.6.2.9. </span>Interface: otaGetPartition<a class="headerlink" href="#interface-otagetpartition" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Interface</strong></p></td>
 <td><p>int32_t otaGetPartition(uint8_t *partition);</p></td>
 </tr>
-<tr class="row-even"><td><p>Form</p></td>
-<td><p>c function interface</p></td>
+<tr class="row-even"><td><p>Type</p></td>
+<td><p>C function interface</p></td>
 </tr>
-<tr class="row-odd"><td><p>Input</p></td>
+<tr class="row-odd"><td><p>Input Parameters</p></td>
 <td><p>N/A</p></td>
 </tr>
-<tr class="row-even"><td><p>Output</p></td>
-<td><p>partition: pointer to store the result.
-*partition=0: currently in A slot.
-*partition=1: currently in B slot.</p></td>
+<tr class="row-even"><td><p>Output Parameters</p></td>
+<td><p>partition: Address of the variable to store the current partition
+*partition=0: Current partition is A; *partition=1: Current partition is B</p></td>
 </tr>
-<tr class="row-odd"><td><p>Return value</p></td>
-<td><p>0: success</p>
-<p>-OTAERR_NULLPOINTER: partition null pointer</p>
-<p>-OTAERR_IO: IO error, please try again</p>
+<tr class="row-odd"><td><p>Return Value</p></td>
+<td><p>0: Success</p>
+<p>-OTAERR_NULLPOINTER: partition is a null pointer</p>
+<p>-OTAERR_IO: I/O error, please retr</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Description</p></td>
-<td><p>Get the currently booted AB partition</p></td>
+<td><p>Gets the currently booted A/B partition</p></td>
 </tr>
 </tbody>
 </table>
-<p>[Example code]</p>
-<p>Refer to <a class="reference internal" href="#request-start"><span class="std std-ref">otaRequestStart</span></a></p>
+<p>[Sample Code]</p>
+<p>Refer to <a class="reference internal" href="#request-start"><span class="std std-ref">otaRequestStart</span></a>.</p>
 </section>
 <section id="interface-otasetpartition">
-<h3 id="interface-otasetpartition"><span class="section-number">1.5.2.12. </span>Interface: otaSetPartition<a class="headerlink" href="#interface-otasetpartition" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otasetpartition"><span class="section-number">1.6.2.10. </span>Interface: otaSetPartition<a class="headerlink" href="#interface-otasetpartition" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Interface</strong></p></td>
 <td><p>int32_t otaSetPartition(uint8_t partition);</p></td>
 </tr>
-<tr class="row-even"><td><p>Form</p></td>
-<td><p>c function interface</p></td>
+<tr class="row-even"><td><p>Type</p></td>
+<td><p>C function interface</p></td>
 </tr>
-<tr class="row-odd"><td><p>Input</p></td>
-<td><p>partition: slot of next boot, 0 boot from A, while 1 from B</p></td>
+<tr class="row-odd"><td><p>Input Parameters</p></td>
+<td><p>partition: Partition to boot on the next startup. 0: Partition A; 1: Partition B</p></td>
 </tr>
-<tr class="row-even"><td><p>Output</p></td>
+<tr class="row-even"><td><p>Output Parameters</p></td>
 <td><p>N/A</p></td>
 </tr>
-<tr class="row-odd"><td><p>Return value</p></td>
-<td><p>0: success</p>
-<p>-OTAERR_NOTINIT: The library has not been initialized</p>
-<p>-OTAERR_RANGE: partition out of range</p>
-<p>-OTAERR_IO: IO error, please try again</p>
-<p>-OTAERR_STAGE: Unsupported upgrade stage. This interface is
-unsupported during upgrading or after a failed upgrade.</p>
+<tr class="row-odd"><td><p>Return Value</p></td>
+<td><p>0: Success</p>
+<p>-OTAERR_NOTINIT: The dynamic library has not been initialized</p>
+<p>-OTAERR_RANGE: Partition value out of range (valid range: 0 or 1)</p>
+<p>-OTAERR_IO: I/O error, please retry</p>
+<p>-OTAERR_STAGE: Operation not supported in the current upgrade stage. Not supported during upgrade or when upgrade fails</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Description</p></td>
-<td><p>Set the next booted AB partition</p></td>
+<td><p>Sets the A/B partition for the next boot</p></td>
 </tr>
 </tbody>
 </table>
-<p>[Example code]</p>
-<p>Refer to <a class="reference internal" href="#request-start"><span class="std std-ref">otaRequestStart</span></a></p>
+<p>[Sample Code]</p>
+<p>Refer to <a class="reference internal" href="#request-start"><span class="std std-ref">otaRequestStart</span></a>.</p>
 </section>
 <section id="interface-otagetownerflag">
-<h3 id="interface-otagetownerflag"><span class="section-number">1.5.2.13. </span>Interface: otaGetOwnerFlag<a class="headerlink" href="#interface-otagetownerflag" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otagetownerflag"><span class="section-number">1.6.2.11. </span>Interface: otaGetOwnerFlag<a class="headerlink" href="#interface-otagetownerflag" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Interface</strong></p></td>
 <td><p>int32_t otaGetOwnerFlag(enum ota_update_owner *owner);</p></td>
 </tr>
-<tr class="row-even"><td><p>Form</p></td>
-<td><p>c function interface</p></td>
+<tr class="row-even"><td><p>Type</p></td>
+<td><p>C function interface</p></td>
 </tr>
-<tr class="row-odd"><td><p>Input</p></td>
+<tr class="row-odd"><td><p>Input Parameters</p></td>
 <td><p>N/A</p></td>
 </tr>
-<tr class="row-even"><td><p>Output</p></td>
-<td><p>owner: pointer of the variable to store the result,
-refer to enum ota_update_owner</p></td>
+<tr class="row-even"><td><p>Output Parameters</p></td>
+<td><p>owner: Variable to receive the current upgrade owner. Please refer to enum ota_update_owner</p></td>
 </tr>
-<tr class="row-odd"><td><p>Return value</p></td>
-<td><p>0: success</p>
-<p>-OTAERR_NULLPOINTER: partition null pointer</p>
-<p>-OTAERR_IO: IO error, please try again</p>
+<tr class="row-odd"><td><p>Return Value</p></td>
+<td><p>0: Success</p>
+<p>-OTAERR_NULLPOINTER: owner is a null pointer</p>
+<p>-OTAERR_IO: I/O error, please retry</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Description</p></td>
-<td><p>Get current OTA owner (use after restarting)</p></td>
+<td><p>Gets the current upgrade owner</p></td>
 </tr>
 </tbody>
 </table>
-<p id="check-and-mark">[Example code]</p>
+<p id="check-and-mark">[Sample Code]</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">check_and_mark</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">enum</span><span class="w"> </span><span class="n">ota_update_owner</span><span class="w"> </span><span class="n">owner</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
@@ -1446,6 +1022,11 @@ refer to enum ota_update_owner</p></td>
 <span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"otaMarkOTASuccessful returned with %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">ret</span><span class="p">);</span>
 <span class="w">            </span><span class="k">goto</span><span class="w"> </span><span class="n">clearFlags</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">otaPartitionSync</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"otaPartitionSync returned with %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">ret</span><span class="p">);</span>
+<span class="w">            </span><span class="k">goto</span><span class="w"> </span><span class="n">clearFlags</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="nl">clearFlags</span><span class="p">:</span>
 <span class="w">    </span><span class="n">otaClearFlags</span><span class="p">();</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
@@ -1454,98 +1035,124 @@ refer to enum ota_update_owner</p></td>
 </div>
 </section>
 <section id="interface-otamarkotasuccessful">
-<h3 id="interface-otamarkotasuccessful"><span class="section-number">1.5.2.14. </span>Interface: otaMarkOTASuccessful<a class="headerlink" href="#interface-otamarkotasuccessful" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otamarkotasuccessful"><span class="section-number">1.6.2.12. </span>Interface: otaMarkOTASuccessful<a class="headerlink" href="#interface-otamarkotasuccessful" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Interface</strong></p></td>
 <td><p>int32_t otaMarkOTASuccessful();</p></td>
 </tr>
-<tr class="row-even"><td><p>Form</p></td>
-<td><p>c function interface</p></td>
+<tr class="row-even"><td><p>Type</p></td>
+<td><p>C function interface</p></td>
 </tr>
-<tr class="row-odd"><td><p>Input</p></td>
+<tr class="row-odd"><td><p>Input Parameters</p></td>
 <td><p>N/A</p></td>
 </tr>
-<tr class="row-even"><td><p>Output</p></td>
+<tr class="row-even"><td><p>Output Parameters</p></td>
 <td><p>N/A</p></td>
 </tr>
-<tr class="row-odd"><td><p>Return value</p></td>
-<td><p>0:success</p>
-<p>-OTAERR_IO: IO error, please try again</p>
+<tr class="row-odd"><td><p>Return Value</p></td>
+<td><p>0: Success</p>
+<p>-OTAERR_NOTINIT: Not initialized</p>
+<p>-OTAERR_IO: I/O error, please retry</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Description</p></td>
-<td><p>Mark ota upgrade successful (use after restarting)</p></td>
+<td><p>Marks the current OTA upgrade as successful</p></td>
 </tr>
 </tbody>
 </table>
-<p>[Example code]</p>
-<p>Refer to <a class="reference internal" href="#check-and-mark"><span class="std std-ref">otaGetOwnerFlag</span></a></p>
+<p>[Sample Code]</p>
+<p>Refer to <a class="reference internal" href="#check-and-mark"><span class="std std-ref">otaGetOwnerFlag</span></a>.</p>
 </section>
 <section id="interface-otacheckupdate">
-<h3 id="interface-otacheckupdate"><span class="section-number">1.5.2.15. </span>Interface: otaCheckUpdate<a class="headerlink" href="#interface-otacheckupdate" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otacheckupdate"><span class="section-number">1.6.2.13. </span>Interface: otaCheckUpdate<a class="headerlink" href="#interface-otacheckupdate" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Interface</strong></p></td>
 <td><p>int32_t otaCheckUpdate();</p></td>
 </tr>
-<tr class="row-even"><td><p>Form</p></td>
-<td><p>c function interface</p></td>
+<tr class="row-even"><td><p>Type</p></td>
+<td><p>C function interface</p></td>
 </tr>
-<tr class="row-odd"><td><p>Input</p></td>
+<tr class="row-odd"><td><p>Input Parameters</p></td>
 <td><p>N/A</p></td>
 </tr>
-<tr class="row-even"><td><p>Output</p></td>
+<tr class="row-even"><td><p>Output Parameters</p></td>
 <td><p>N/A</p></td>
 </tr>
-<tr class="row-odd"><td><p>Return value</p></td>
-<td><p>0: success</p>
-<p>-OTAERR_IO: IO error, please try again</p>
-<p>-OTAERR_STAGE: Upgrade not start</p>
-<p>-OTAERR_IMAGE_WRITE: Image write failed</p>
-<p>-OTAERR_BOOT_FAILED: Boot from new version failed</p>
-<p>-OTAERR_RANGE: veeprom error</p>
+<tr class="row-odd"><td><p>Return Value</p></td>
+<td><p>0: Success</p>
+<p>-OTAERR_IO: I/O error, please retry</p>
+<p>-OTAERR_STAGE: Upgrade has not been performed</p>
+<p>-OTAERR_IMAGE_WRITE: Failed to write image</p>
+<p>-OTAERR_BOOT_FAILED New image failed to boot or partition not switched</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>Description</p></td>
-<td><p>Check if the upgrade is successful</p></td>
+<td><p>Checks whether the current upgrade was successful</p></td>
 </tr>
 </tbody>
 </table>
-<p>[Example code]</p>
-<p>Refer to <a class="reference internal" href="#check-and-mark"><span class="std std-ref">otaGetOwnerFlag</span></a></p>
+<p>[Sample Code]</p>
+<p>Refer to <a class="reference internal" href="#check-and-mark"><span class="std std-ref">otaGetOwnerFlag</span></a>.</p>
 </section>
 <section id="interface-otaclearflags">
-<h3 id="interface-otaclearflags"><span class="section-number">1.5.2.16. </span>Interface: otaClearFlags<a class="headerlink" href="#interface-otaclearflags" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otaclearflags"><span class="section-number">1.6.2.14. </span>Interface: otaClearFlags<a class="headerlink" href="#interface-otaclearflags" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Interface</strong></p></td>
 <td><p>void otaClearFlags(void);</p></td>
 </tr>
-<tr class="row-even"><td><p>Form</p></td>
-<td><p>c function interface</p></td>
+<tr class="row-even"><td><p>Type</p></td>
+<td><p>C function interface</p></td>
 </tr>
-<tr class="row-odd"><td><p>Input</p></td>
+<tr class="row-odd"><td><p>Input Parameters</p></td>
 <td><p>N/A</p></td>
 </tr>
-<tr class="row-even"><td><p>Output</p></td>
+<tr class="row-even"><td><p>Output Parameters</p></td>
 <td><p>N/A</p></td>
 </tr>
-<tr class="row-odd"><td><p>Return value</p></td>
+<tr class="row-odd"><td><p>Return Value</p></td>
 <td><p>N/A</p></td>
 </tr>
 <tr class="row-even"><td><p>Description</p></td>
-<td><p>Clear OTA flags</p></td>
+<td><p>Clears the OTA flags</p></td>
 </tr>
 </tbody>
 </table>
-<p>[Sample code]</p>
-<p>Refer to <a class="reference internal" href="#check-and-mark"><span class="std std-ref">otaGetOwnerFlag</span></a></p>
+<p>[Sample Code]</p>
+<p>Refer to <a class="reference internal" href="#check-and-mark"><span class="std std-ref">otaGetOwnerFlag</span></a>.</p>
 </section>
-<section id="interfaces-not-supported-on-j6x">
-<h3 id="interfaces-not-supported-on-j6x"><span class="section-number">1.5.2.17. </span>Interfaces not supported on J6X<a class="headerlink" href="#interfaces-not-supported-on-j6x" title="Link to this heading">¶</a></h3>
-<p>otaPartitionSync, otaInitSecImg, otaVerifySecImg is not supported on J6X,
-which would return -OTAERR_PLAT_UNSUPPORT</p>
+<section id="interface-otapartitionsync">
+<h3 id="interface-otapartitionsync"><span class="section-number">1.6.2.15. </span>Interface: otaPartitionSync<a class="headerlink" href="#interface-otapartitionsync" title="Link to this heading">¶</a></h3>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Interface</strong></p></td>
+<td><p>int32_t otaPartitionSync(void)</p></td>
+</tr>
+<tr class="row-even"><td><p>Type</p></td>
+<td><p>C function interface</p></td>
+</tr>
+<tr class="row-odd"><td><p>Input Parameters</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>Output Parameters</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>Return Value</p></td>
+<td><p>-OTAERR_NOTINIT: Not initialized</p>
+<p>-OTAERR_IO: I/O error</p>
+<p>-OTAERR_REPEAT: Conflicts with another upgrade process</p>
+<p>0: Success</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>Description</p></td>
+<td><p>Synchronizes the A/B and backup partitions</p></td>
+</tr>
+</tbody>
+</table>
+<p>[Sample Code]</p>
+<p>Refer to <a class="reference internal" href="#check-and-mark"><span class="std std-ref">otaGetOwnerFlag</span></a>.</p>
 </section>
 </section>
 </section>
@@ -1560,7 +1167,7 @@ which would return -OTAERR_PLAT_UNSUPPORT</p>
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="api_basic_hbmem_en.html" title="1.4. Hbmem API"
+            <a href="api_basic_hbmem_en.html" title="1.5. Hbmem API"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -1569,17 +1176,17 @@ which would return -OTAERR_PLAT_UNSUPPORT</p>
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.4. </span>Hbmem API </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.5. </span>Hbmem API </span>
               </div>
             </a>
           
           
-            <a href="api_basic_Security_API_en.html" title="1.6. Security API"
+            <a href="api_basic_powerctl_en.html" title="1.7. Powerctl Introduction"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.6. </span>Security API </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.7. </span>Powerctl Introduction </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -1597,7 +1204,7 @@ which would return -OTAERR_PLAT_UNSUPPORT</p>
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

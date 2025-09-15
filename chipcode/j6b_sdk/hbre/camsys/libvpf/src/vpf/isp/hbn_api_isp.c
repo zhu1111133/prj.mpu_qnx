@@ -30,7 +30,7 @@ static pthread_mutex_t isp_hbmems_lock = PTHREAD_MUTEX_INITIALIZER;
 * Attention: NA
 */
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],
-static const char LIB_VERSION[] = "hobot_j6e_isp_bsp_v0.1.01";
+static const char LIB_VERSION[] = "hobot_j6x_isp_bsp_v0.1.01";
 
 #if 0
 /**

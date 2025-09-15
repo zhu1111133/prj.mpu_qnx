@@ -49,7 +49,7 @@
     <title>4. FAQ</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -65,6 +65,7 @@
     <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="J6X平台PC工具使用手册" href="../pc_tools/index.html" />
     <link rel="prev" title="3. 调试指南" href="j6_media_debug_vdsp_debug_zh_CN.html" />
   
    
@@ -227,6 +228,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -293,6 +301,8 @@
         <li class="md-nav__item"><a href="#vdsp-log" class="md-nav__link">4.14. VDSP log使用场景限制</a>
         </li>
         <li class="md-nav__item"><a href="#id5" class="md-nav__link">4.15. VDSP编译注意事项</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">4.16. 安全下电和休眠流程</a>
         </li></ul>
             </nav>
         </li>
@@ -403,9 +413,30 @@
       <a href="#id5" class="md-nav__link">4.15. VDSP编译注意事项</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id6" class="md-nav__link">4.16. 安全下电和休眠流程</a>
+      
+    
     </li></ul>
     
     </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
     
     </li>
   </ul>
@@ -453,6 +484,8 @@
         <li class="md-nav__item"><a href="#vdsp-log" class="md-nav__link">4.14. VDSP log使用场景限制</a>
         </li>
         <li class="md-nav__item"><a href="#id5" class="md-nav__link">4.15. VDSP编译注意事项</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">4.16. 安全下电和休眠流程</a>
         </li></ul>
             </nav>
         </li>
@@ -565,6 +598,10 @@
 <p>（1）需要定义平台宏，不同平台对应的宏包括：CONFIG_ARCH_HOBOT_SOC_SIGIE、CONFIG_ARCH_HOBOT_SOC_SIGIP、CONFIG_ARCH_HOBOT_SOC_SIGIB</p>
 <p>（2）默认支持不同的VDSP CORE可加载同一个FW，同时就不需要定义CONFIG_VDSP宏（CONFIG_VDSP0/CONFIG_VDSP1不再被使用）</p>
 </section>
+<section id="id6">
+<h2 id="id6"><span class="section-number">4.16. </span>安全下电和休眠流程<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<p>（1）在安全下电和休眠流程的处理流程中，驱动会检查VDSP Firmware状态并确保已经进入停止状态后才继续相应的动作；同时建议在APP中实现VDSP退出流程</p>
+</section>
 </section>
 
 
@@ -590,6 +627,17 @@
               </div>
             </a>
           
+          
+            <a href="../pc_tools/index.html" title="J6X平台PC工具使用手册"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> J6X平台PC工具使用手册 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
           
         </a>
         

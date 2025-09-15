@@ -303,4 +303,208 @@ static test_fault_inject_t poc_get_fault_inject_func(enum cam_diag_poc_subtype e
   return NULL;
 }
 
+static int32_t mpq_poc_diag_node_init(poc_diag_info_t *info)
+{
+	int32_t n = 0;
+	int32_t gpio_index = info->poc_int_gpio;
+	diag_node_info_t *parent_node = NULL;
+
+	if (gpio_index > 0) {
+		parent_node = cam_diag_get_nodes(1);
+		if (parent_node) {
+			parent_node->diag_id = CAM_POC_DIAG_ID(info[n].rx, 0xF, POC_INT_ERR, info[n].poc_id);
+			parent_node->port_mask = info[n].port_mask;
+			parent_node->diag_type = CAM_GPIO_TYPE(gpio_index);
+			parent_node->diag_flag = DIAG_MON_START;
+			parent_node->diag_info.t.gpio.gpio_type = CAM_GPIO_TYPE(gpio_index);
+			parent_node->diag_info.t.gpio.gpio_index = (uint32_t)gpio_index;
+			parent_node->diag_info.t.gpio.gpio_active = 0;
+			parent_node->diag_info.t.gpio.gpio_count = 3;
+			cam_diag_node_register(parent_node);
+			vin_dbg("POC%d INT: %d, gpio_type %d, gpio_active %d\n",
+				info[n].poc_id,
+				parent_node->diag_info.t.gpio.gpio_index,
+				parent_node->diag_info.t.gpio.gpio_type,
+				parent_node->diag_info.t.gpio.gpio_active);
+		}
+	}
+
+	// Register input node
+	for (int32_t ch = 0; ch < POC_CHANNEL_NUM; ch++) {
+		if (info[n].pchn_mask[ch] == 0) continue;
+		for (int32_t err = POC_UVIN_ERR; err <= POC_OVIN_ERR; err++) {
+			diag_node_info_t *reg_node = cam_diag_get_nodes(1);
+			if (NULL == reg_node) {
+				vin_err("Failed get diag nodes\n");
+				return -1;
+			}
+			reg_node->diag_id = CAM_POC_DIAG_ID(info[n].rx, ch + 1, err, info[n].poc_id);
+			reg_node->diag_status = 0;
+			reg_node->port_mask = info[n].pchn_mask[ch];
+			reg_node->diag_type = CAM_DIAG_REG;
+			reg_node->diag_flag = DIAG_REPORT_EN | DIAG_MON_START;
+			reg_node->cb_inject = NULL;
+			reg_node->test_fault_inject = poc_get_fault_inject_func(err);
+			reg_node->fault_clear = NULL;
+			reg_node->fault_judging = NULL;
+			reg_node->diag_info.t.reg.reg_bus = info[n].bus_num;
+			reg_node->diag_info.t.reg.reg_dev = info[n].dev_addr;
+
+			reg_node->diag_info.t.reg.reg_addr = MPQ_REG_GLOBAL_STATE_REPORT;
+			reg_node->diag_info.t.reg.reg_mask = BIT(6 + err - POC_UVIN_ERR - ch * 2);
+			reg_node->diag_info.t.reg.reg_active = BIT(6 + err - POC_UVIN_ERR - ch * 2);
+
+			reg_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG8_VAL8);
+			vin_dbg("POC%d ID:[%02X] CH:[%d] ERR:[%d] I2C%d:[0x%02X - 0x%02X]\n",
+			info[n].poc_id, reg_node->diag_id, ch + 1, err, reg_node->diag_info.t.reg.reg_bus,
+			reg_node->diag_info.t.reg.reg_addr, reg_node->diag_info.t.reg.reg_mask);
+			if (parent_node)
+				cam_diag_add_subnode(parent_node, reg_node);
+			else
+				cam_diag_node_register(reg_node);
+		}
+	}
+
+	// Register ov node
+	for (int32_t ch = 0; ch < POC_CHANNEL_NUM; ch++) {
+		if (info[n].pchn_mask[ch] == 0) continue;
+		diag_node_info_t *reg_node = cam_diag_get_nodes(1);
+		if (NULL == reg_node) {
+			vin_err("Failed get diag nodes\n");
+			return -1;
+		}
+		reg_node->diag_id = CAM_POC_DIAG_ID(info[n].rx, ch + 1, POC_OV_ERR, info[n].poc_id);
+		reg_node->diag_status = 0;
+		reg_node->port_mask = info[n].pchn_mask[ch];
+		reg_node->diag_type = CAM_DIAG_REG;
+		reg_node->diag_flag = DIAG_REPORT_EN | DIAG_MON_START;
+		reg_node->cb_inject = NULL;
+		reg_node->test_fault_inject = poc_get_fault_inject_func(POC_OV_ERR);
+		reg_node->fault_clear = NULL;
+		reg_node->fault_judging = NULL;
+		reg_node->diag_info.t.reg.reg_bus = info[n].bus_num;
+		reg_node->diag_info.t.reg.reg_dev = info[n].dev_addr;
+
+		reg_node->diag_info.t.reg.reg_addr = MPQ_REG_CHN_STATE_REPORT_II;
+		reg_node->diag_info.t.reg.reg_mask = (BIT(7) | BIT(6)) >> (ch * 2);
+		reg_node->diag_info.t.reg.reg_active = (BIT(7) | BIT(6)) >> (ch * 2);
+
+		reg_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG8_VAL8);
+		vin_dbg("POC%d ID:[%02X] CH:[%d] ERR:[%d] I2C%d:[0x%02X - 0x%02X]\n",
+		info[n].poc_id, reg_node->diag_id, ch + 1, POC_OV_ERR, reg_node->diag_info.t.reg.reg_bus,
+		reg_node->diag_info.t.reg.reg_addr, reg_node->diag_info.t.reg.reg_mask);
+
+		if (parent_node)
+			cam_diag_add_subnode(parent_node, reg_node);
+		else
+			cam_diag_node_register(reg_node);
+	}
+
+	// Register oc node
+	for (int32_t ch = 0; ch < POC_CHANNEL_NUM; ch++) {
+		if (info[n].pchn_mask[ch] == 0) continue;
+		diag_node_info_t *reg_node = cam_diag_get_nodes(1);
+		if (NULL == reg_node) {
+			vin_err("Failed get diag nodes\n");
+			return -1;
+		}
+		reg_node->diag_id = CAM_POC_DIAG_ID(info[n].rx, ch + 1, POC_OC_ERR, info[n].poc_id);
+		reg_node->diag_status = 0;
+		reg_node->port_mask = info[n].pchn_mask[ch];
+		reg_node->diag_type = CAM_DIAG_REG;
+		reg_node->diag_flag = DIAG_REPORT_EN | DIAG_MON_START;
+		reg_node->cb_inject = NULL;
+		reg_node->test_fault_inject = poc_get_fault_inject_func(POC_OC_ERR);
+		reg_node->fault_clear = NULL;
+		reg_node->fault_judging = NULL;
+		reg_node->diag_info.t.reg.reg_bus = info[n].bus_num;
+		reg_node->diag_info.t.reg.reg_dev = info[n].dev_addr;
+
+		reg_node->diag_info.t.reg.reg_addr = MPQ_REG_CHN_STATE_REPORT_I;
+		reg_node->diag_info.t.reg.reg_mask = (BIT(7) | BIT(6)) >> (ch * 2);
+		reg_node->diag_info.t.reg.reg_active = (BIT(7) | BIT(6)) >> (ch * 2);
+
+		reg_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG8_VAL8);
+		vin_dbg("POC%d ID:[%02X] CH:[%d] ERR:[%d] I2C%d:[0x%02X - 0x%02X]\n",
+		info[n].poc_id, reg_node->diag_id, ch + 1, POC_OC_ERR, reg_node->diag_info.t.reg.reg_bus,
+		reg_node->diag_info.t.reg.reg_addr, reg_node->diag_info.t.reg.reg_mask);
+
+		if (parent_node)
+			cam_diag_add_subnode(parent_node, reg_node);
+		else
+			cam_diag_node_register(reg_node);
+	}
+
+	// Register ts node
+	for (int32_t ch = 0; ch < POC_CHANNEL_NUM; ch++) {
+		if (info[n].pchn_mask[ch] == 0) continue;
+		diag_node_info_t *reg_node = cam_diag_get_nodes(1);
+		if (NULL == reg_node) {
+			vin_err("Failed get diag nodes\n");
+			return -1;
+		}
+		reg_node->diag_id = CAM_POC_DIAG_ID(info[n].rx, ch + 1, POC_TS_ERR, info[n].poc_id);
+		reg_node->diag_status = 0;
+		reg_node->port_mask = info[n].pchn_mask[ch];
+		reg_node->diag_type = CAM_DIAG_REG;
+		reg_node->diag_flag = DIAG_REPORT_EN | DIAG_MON_START;
+		reg_node->cb_inject = NULL;
+		reg_node->test_fault_inject = poc_get_fault_inject_func(POC_TS_ERR);
+		reg_node->fault_clear = NULL;
+		reg_node->fault_judging = NULL;
+		reg_node->diag_info.t.reg.reg_bus = info[n].bus_num;
+		reg_node->diag_info.t.reg.reg_dev = info[n].dev_addr;
+
+		reg_node->diag_info.t.reg.reg_addr = MPQ_REG_CHN_STATE_REPORT_I;
+		reg_node->diag_info.t.reg.reg_mask = (BIT(3) | BIT(2)) >> (ch * 2);
+		reg_node->diag_info.t.reg.reg_active = (BIT(3) | BIT(2)) >> (ch * 2);
+
+		reg_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG8_VAL8);
+		vin_dbg("POC%d ID:[%02X] CH:[%d] ERR:[%d] I2C%d:[0x%02X - 0x%02X]\n",
+		info[n].poc_id, reg_node->diag_id, ch + 1, POC_TS_ERR, reg_node->diag_info.t.reg.reg_bus,
+		reg_node->diag_info.t.reg.reg_addr, reg_node->diag_info.t.reg.reg_mask);
+
+		if (parent_node)
+			cam_diag_add_subnode(parent_node, reg_node);
+		else
+			cam_diag_node_register(reg_node);
+	}
+
+
+  return 0;
+}
+
+int32_t mpq_poc_diag_init(deserial_info_t *deserial_info)
+{
+	poc_diag_info_t poc_info = { 0 };
+	int32_t poc_addr, poc_bus, rx, link, ch, mask, l = 0;
+
+    	if (deserial_info == NULL)  return -1;
+
+	poc_addr = deserial_info->poc_addr;
+	poc_bus = deserial_info->bus_num;
+	rx = deserial_info->index;
+
+	poc_info.enabled = true;
+	poc_info.poc_id = rx;
+	poc_info.poc_int_gpio = PINT_PIN(deserial_info);
+	poc_info.rx = rx;
+	poc_info.dev_addr = poc_addr;
+	poc_info.bus_num = poc_bus;
+	for (int32_t link = 0; link < POC_CHANNEL_NUM; link++) {
+		mask = vin_port_mask_of_des(deserial_info, BIT(link));
+		if (mask == 0)
+			continue;
+		ch = POC_LINK_TO_PORT(deserial_info->poc_map, link);
+		poc_info.pchn_mask[ch] = mask;
+		poc_info.port_mask |= mask;
+		l++;
+	}
+
+	vin_info("poc%d %d@0x%02x diag %d port: 0x%x[%x %x]\n",
+		rx, poc_bus, poc_addr, l, poc_info.port_mask,
+		poc_info.pchn_mask[0], poc_info.pchn_mask[1]);
+	return mpq_poc_diag_node_init(&poc_info);
+}
+
 #endif // CAMERA_FRAMEWORK_HBN && CAM_DIAG

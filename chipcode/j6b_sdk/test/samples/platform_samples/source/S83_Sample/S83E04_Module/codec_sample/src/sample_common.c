@@ -223,7 +223,7 @@ int check_and_release_test(MediaCodecTestContext *ctx)
 	}
 
 	if (ctx->ionFd)
-		hb_mem_module_close();
+		(void)hb_mem_module_close();
 
 	if (ctx->outFile)
 		fclose(ctx->outFile);

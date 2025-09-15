@@ -1,5 +1,4 @@
 #!/bin/bash -e
-exec 2>&1
 
 function extlinux_conf()
 {
@@ -34,9 +33,16 @@ mkdir -p ${DEPLOY_ROOTFS_DIR}/boot/extlinux/
 
 if [ x"${HB_PKG_LANTINHV}" == x"y" ]; then
 	cp -a ${SRC_DEVICE_CONFIG_DIR}/extlinux/${HR_TARGET_PROJECT}_extlinux_lantin ${DEPLOY_ROOTFS_DIR}/boot/extlinux/extlinux.conf
+	pass_irq_py=${HR_TOP_DIR}/lantinhv/tools/seL4/resource-config-tool/check_all_pass_irq.py
+	target_dtb=${OUTPUT_BUILD_DIR}/kernel/arch/arm64/boot/dts/hobot/hobot-j6p-matrix.dtb
+	already_pass_yml=${HR_TOP_DIR}/lantinhv/buildenv/sys_config/j6p-matrix/vms/vm_group_single_linux/irq_pass_check.yml
+	python3 ${pass_irq_py} ${target_dtb} ${already_pass_yml} ${OUTPUT_BUILD_DIR}/lantinhv
 else
 	cp -a ${SRC_DEVICE_CONFIG_DIR}/extlinux/${HR_TARGET_PROJECT}_extlinux ${DEPLOY_ROOTFS_DIR}/boot/extlinux/extlinux.conf
 fi
+
+exec 2>&1
+
 extlinux_conf ${DEPLOY_ROOTFS_DIR}/boot/extlinux/extlinux.conf
 
 prepare_initramfs

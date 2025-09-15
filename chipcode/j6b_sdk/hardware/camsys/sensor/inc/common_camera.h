@@ -101,7 +101,8 @@ struct sensor_cim_ops_s {
 	int32_t (* sensor_get_para)(uint32_t chn, struct _setting_param_t *user_para);
 	void (*sensor_frame_event)(int32_t flow_id, enum _sensor_frame_event_e event);
 	int32_t (*sensor_get_ts_compensate)(int32_t flow_id);
-	void *reserved_func[4];
+	uint32_t (*sensor_get_emb_info)(int32_t flow_id, char *emb_data);
+	void *reserved_func[3];
 	uint32_t end_magic;
 };
 

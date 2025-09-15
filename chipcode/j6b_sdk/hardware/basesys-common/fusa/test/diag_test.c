@@ -96,7 +96,7 @@ int32_t l2_fchm_cf_debug_port(uint16_t fchm_id)
         osal_pr_err("[%s, %d]l2_fchm(%d) hw dosn't init ok\n", __func__, __LINE__, fchm_id);
         return -2;
     }
-#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined(CONFIG_ARCH_HOBOT_SOC_SIGIB) 
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
     __raw_writel(UNLOCK_PASSWORD, l2_fchm_ctrl[fchm_id].fchm_reg_passwd);
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
@@ -141,7 +141,7 @@ int32_t l2_fchm_ncf_debug_port(uint16_t fchm_id)
         osal_pr_err("[%s, %d]l2_fchm(%d) hw dosn't init ok\n", __func__, __LINE__, fchm_id);
         return -2;
     }
-#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
     __raw_writel(UNLOCK_PASSWORD, l2_fchm_ctrl[fchm_id].fchm_reg_passwd);
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
@@ -185,7 +185,7 @@ int32_t l2_fchm_clear_cf_debug_port(uint16_t fchm_id)
         osal_pr_err("[%s, %d]l2_fchm(%d) hw dosn't init ok\n", __func__, __LINE__, fchm_id);
         return -2;
     }
-#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined(CONFIG_ARCH_HOBOT_SOC_SIGIB) 
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
     __raw_writel(UNLOCK_PASSWORD, l2_fchm_ctrl[fchm_id].fchm_reg_passwd);
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
@@ -229,7 +229,7 @@ int32_t l2_fchm_clear_ncf_debug_port(uint16_t fchm_id)
         osal_pr_err("[%s, %d]l2_fchm(%d) hw dosn't init ok\n", __func__, __LINE__, fchm_id);
         return -2;
     }
-#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined(CONFIG_ARCH_HOBOT_SOC_SIGIB) 
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
     __raw_writel(UNLOCK_PASSWORD, l2_fchm_ctrl[fchm_id].fchm_reg_passwd);
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01

@@ -283,7 +283,10 @@ MCU镜像layout
 +---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+
 | MCU_BSS             | 0x3FEB_4000   | 720K            | MCU BSS数据区域。实际版本中可能会变动                                                    |
 +---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+
-| MCU_DATA            | 0x3FF6_8000   | 512K            | MCU DATA数据区域，有初始化值                                                             |
+| MCU_DATA            | 0x3FF6_8000   | 504K            | MCU DATA数据区域，有初始化值。                                                           |
+|                     |               |                 | 修改请特别注意，参考：:ref:`链接脚本与yaml特殊地址说明 <链接脚本与yaml特殊地址说明>`     |
++---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+
+| LOG_SHARE_Reserved  | 0x3FFE_6000   | 8K              | MCU log存放的空间，log会循环覆盖                                                         |
 +---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+
 | CRYPTO_Reserved     | 0x3FFE_8000   | 32K             | HSM、MCU crypto和fusa需要空间                                                            |
 +---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+
@@ -310,7 +313,7 @@ MCU镜像layout
 | APP_HEAP_Reserved   | 0x405F_2400   | 32K             | 地平线发布的版本上层应用动态分配buffer需要的空间，                                       |
 |                     |               |                 | 如果没有使用地平线给的上层应用，用户可以随意使用                                         |
 +---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+
-| LOG_SHARE_Reserved  | 0x405F_A400   | 8K              | MCU log存放的空间，log会循环覆盖                                                         |
+| LOG_LEGACY_Reserved | 0x405F_A400   | 8K              | 为兼容预留的区域，暂无实际用途                                                           |
 +---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+
 | SCMI_IPC_Reserved   | 0x405F_C400   | 12K             | SCMI IPC通信需要的空间，用于buffer及关键数据                                             |
 +---------------------+---------------+-----------------+------------------------------------------------------------------------------------------+
@@ -333,7 +336,11 @@ MCU镜像layout
 
 .. attention::
 	
-	0x0C800000是MCU SRAM的起始地址，MCU镜像启动代码第一条指令(startup.s文件中)会放在该地址。请保证该位置为MCU启动第一条指令位置，否则从SBL跳转到MCU镜像运行时会有异常。如果想修改MCU镜像的启动第一条指令所在位置，需要同时修改SBL代码中跳转MCU运行的地址，编译出新的SBL镜像，再配合自己修改过MCU启动地址的镜像运行。
+	0x4000A000是代码起始地址，MCU镜像启动代码第一条指令(startup.s文件中)会放在该地址。请保证该位置为MCU启动第一条指令位置，否则从SBL跳转到MCU镜像运行时会有异常。如果想修改MCU镜像的启动第一条指令所在位置，需要同时修改SBL代码中跳转MCU运行的地址，编译出新的SBL镜像，再配合自己修改过MCU启动地址的镜像运行。
+
+.. attention::
+
+	如果需要改动MCU_DATA请特别注意，参考说明：:ref:`链接脚本与yaml特殊地址说明 <链接脚本与yaml特殊地址说明>`
 
 下面是地平线版本中的链接文件，解释了链接脚本中提供的一些变量作用：
 
@@ -342,7 +349,8 @@ MCU镜像layout
 	MEMORY {
 		MCU_STACK           : org = 0x3FEAC000, len = 32K    # mcu stack
 		MCU_BSS             : org = 0x3FEB4000, len = 720K   # mcu bss
-		MCU_DATA            : org = 0x3FF68000, len = 512K   # mcu data
+		MCU_DATA            : org = 0x3FF68000, len = 504K   # mcu data
+		LOG_SHARE_Reserved  : org = 0x3FFE6000, len = 8K     # for log
 		CRYPTO_Reserved     : org = 0x3FFE8000, len = 32K    # hsm crypto
 		HSM_Reserved        : org = 0x3FFF0000, len = 20K    # for hsm
 		LOG_HSM_Reserved    : org = 0x3FFF5000, len = 8K     # for hsm log
@@ -352,7 +360,7 @@ MCU镜像layout
 		FIXVARADDR_Reserved : org = 0x40004000, len = 24K    # for debug
 		FLASH               : org = 0x4000A000, len = 6049K  # OS/APP etc.
 		APP_HEAP_Reserved   : org = 0x405F2400, len = 32K    # for app malloc
-		LOG_SHARE_Reserved  : org = 0x405FA400, len = 8K     # for log
+		LOG_LEGACY_Reserved : org = 0x405FA400, len = 8K     # for compatibility
 		SCMI_IPC_Reserved   : org = 0x405FC400, len = 12K    # for scmi
 		PMCFG_Reserved      : org = 0x405FF400, len = 2K     # for partionmanagement
 		REGMAP_Reserved     : org = 0x405FFC00, len = 1K     # for regmap
@@ -532,6 +540,10 @@ MCU镜像layout
 		.LOG_SHARE CLEAR NOLOAD: {
 			*(.log_share)
 		} > LOG_SHARE_Reserved
+
+		.LOG_LEGACY CLEAR NOLOAD: {
+			*(.log_legacy)
+		} > LOG_LEGACY_Reserved
 
 		.SCMI_IPC CLEAR NOLOAD ALIGN(4096): {
 			*(.scmi_ipc)
@@ -861,6 +873,7 @@ TCM使用说明
 如果这三个寄存器没配，那么J6X上的TCM要访问就只能通过物理地址访问。如果配置了这三个寄存器，那么Core访问自身的TCM就以寄存器配置的地址为准，可以和上面提到的TCM空间物理地址不同的，相当于Core能通过这种私有的地址访问自己的TCM。
 
 比如对于Cluster0 Core0，假设配置了IMP_CTCMREGIONR寄存器设置CTCM是0x09018000，那么Core0访问0x09018000地址就是访问自己的ATCM。此时Cluster1 Core1还是可以通过访问0x09200000这个Core0的CTCM物理地址，访问的是Cluster0 Core0的CTCM区域。
+
 
 .. _TCM典型场景1:
 

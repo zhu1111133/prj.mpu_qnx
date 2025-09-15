@@ -25,27 +25,36 @@ function gen_xmodem_tools
     cp ${TARGET_DEPLOY_DIR}/acore_cfg/hobot-j6x-bl31.dtb      ${evm_xmodem_dir}
     cp ${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/*.bin              ${evm_xmodem_dir}
     cp ${TARGET_DEPLOY_DIR}/sbl/cmd_load_sbl                  ${evm_xmodem_dir}
-    cp ${TARGET_DEPLOY_DIR}/sbl/sbl.pkg                       ${evm_xmodem_dir}
+    cp ${TARGET_DEPLOY_DIR}/sbl/sbl*                          ${evm_xmodem_dir}
     cp ${TARGET_DEPLOY_DIR}/sbl/cmd_exit                      ${evm_xmodem_dir}
-    cp ${TARGET_DEPLOY_DIR}/hsm/cmd_load_hsmfw                ${evm_xmodem_dir}
-    cp ${TARGET_DEPLOY_DIR}/hsm/hsmfw_se.pkg                  ${evm_xmodem_dir}
-    cp ${TARGET_DEPLOY_DIR}/hsm/cmd_exit_hsmfw                ${evm_xmodem_dir}
-    cp ${TARGET_DEPLOY_DIR}/hsm/hsmrca.pkg                    ${evm_xmodem_dir}
+    cp ${TARGET_DEPLOY_DIR}/hsm/*                             ${evm_xmodem_dir}
+    cp ${PRODUCT_IMAGE_DIR}/fpt*                              ${evm_xmodem_dir}
+    cp ${PRODUCT_IMAGE_DIR}/keyimage*                         ${evm_xmodem_dir}
+    cp ${PRODUCT_IMAGE_DIR}/SBL.img                              ${evm_xmodem_dir}
+    cp ${PRODUCT_IMAGE_DIR}/spl.img                           ${evm_xmodem_dir}
+    cp ${PRODUCT_IMAGE_DIR}/MCU_J6B*                          ${evm_xmodem_dir}
+    cp ${PRODUCT_IMAGE_DIR}/acore_cfg.img                     ${evm_xmodem_dir}
+    cp ${PRODUCT_IMAGE_DIR}/bl31.img                          ${evm_xmodem_dir}
+    cp ${PRODUCT_IMAGE_DIR}/optee.img                         ${evm_xmodem_dir}
+    cp ${PRODUCT_IMAGE_DIR}/uboot.img                         ${evm_xmodem_dir}
+	if [ x"${J6B}" != x"y" ];then
+		cp ${TARGET_DEPLOY_DIR}/hsm/hsmrca.pkg                    ${evm_xmodem_dir}
+		cp ${TARGET_DEPLOY_DIR}/hsm_ohp/hsmrca.pkg                ${evm_xmodem_dir}/hsmrca_ohp.pkg
+	fi
     cp ${TARGET_DEPLOY_DIR}/hsm_ohp/cmd_load_hsmfw            ${evm_xmodem_dir}/cmd_load_hsmfw_ohp
     cp ${TARGET_DEPLOY_DIR}/hsm_ohp/hsmfw_se.pkg              ${evm_xmodem_dir}/hsmfw_se_ohp.pkg
     cp ${TARGET_DEPLOY_DIR}/hsm_ohp/cmd_exit_hsmfw            ${evm_xmodem_dir}/cmd_exit_hsmfw_ohp
-    cp ${TARGET_DEPLOY_DIR}/hsm_ohp/hsmrca.pkg                ${evm_xmodem_dir}/hsmrca_ohp.pkg
 
     # cp hsmfw bin to product image dir for secure dfu boot
     mkdir -p ${PRODUCT_IMAGE_DIR}
-    cp ${TARGET_DEPLOY_DIR}/hsm/cmd_load_hsmfw                ${PRODUCT_IMAGE_DIR}
-    cp ${TARGET_DEPLOY_DIR}/hsm/hsmfw_se.pkg                  ${PRODUCT_IMAGE_DIR}
-    cp ${TARGET_DEPLOY_DIR}/hsm/cmd_exit_hsmfw                ${PRODUCT_IMAGE_DIR}
-    cp ${TARGET_DEPLOY_DIR}/hsm/hsmrca.pkg                    ${PRODUCT_IMAGE_DIR}
+    cp ${TARGET_DEPLOY_DIR}/hsm/*                             ${PRODUCT_IMAGE_DIR}
+	if [ x"${J6B}" != x"y" ];then
+		cp ${TARGET_DEPLOY_DIR}/hsm/hsmrca.pkg                    ${PRODUCT_IMAGE_DIR}
+		cp ${TARGET_DEPLOY_DIR}/hsm_ohp/hsmrca.pkg                ${PRODUCT_IMAGE_DIR}/hsmrca_ohp.pkg
+	fi
     cp ${TARGET_DEPLOY_DIR}/hsm_ohp/cmd_load_hsmfw            ${PRODUCT_IMAGE_DIR}/cmd_load_hsmfw_ohp
     cp ${TARGET_DEPLOY_DIR}/hsm_ohp/hsmfw_se.pkg              ${PRODUCT_IMAGE_DIR}/hsmfw_se_ohp.pkg
     cp ${TARGET_DEPLOY_DIR}/hsm_ohp/cmd_exit_hsmfw            ${PRODUCT_IMAGE_DIR}/cmd_exit_hsmfw_ohp
-    cp ${TARGET_DEPLOY_DIR}/hsm_ohp/hsmrca.pkg                ${PRODUCT_IMAGE_DIR}/hsmrca_ohp.pkg
 }
 
 function all

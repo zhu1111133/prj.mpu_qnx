@@ -13,6 +13,30 @@ SRAM区域调整
 
     该文档中只列出地平线认为可以调整的区域，未在此文档中体现的区域请不要调整，可能会因为地址变更导致系统异常。
 
+.. _链接脚本与yaml特殊地址说明:
+
+链接脚本与yaml特殊地址说明
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+在J6B上，mcu/Build/Autosar/build_config/J6B下的yaml文件中有个重要的数据Bin_StartAddr。
+
+它表示镜像layout中有实际数据的开始地址。
+
+这个地址和mcu/Build/Autosar/Linker/ghs/J6B/link.ld中的MCU_DATA这个memory block地址必现一致，如下图所示：
+
+.. image:: media/j6b_bin_addr.png
+
+这个地址在编译流程的最后用于注入mcu版本号。地址不匹配会导致mcu镜像无法正确运行。
+
+.. attention::
+
+    如果需要调整MCU_DATA这个memory block，请确保该block的地址始终在前。
+    
+    也就是说在MCU_DATA memory block地址之前的其他memory block只能用于bss类型的数据。其他非bss类型数据所在的memory block地址都必须在MCU_DATA memory block地址范围之后。
+
+    这个涉及到SBL在加载MCU镜像时的行为，如果不满足条件，SBL在加载MCU镜像运行时会有问题。
+
+
 .. _SBL区域调整:
 
 SBL区域调整

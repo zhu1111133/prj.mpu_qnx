@@ -22,6 +22,7 @@
 #include "mbox_common.h"
 #include "hb_vdsp_common.h"
 #include "platform.h"
+#include "hb_hardware_cfg.h"
 
 /*timeout parameter*/
 #define DEFAULT_TIMEOUT			(1)/**< default timeout value*/
@@ -193,8 +194,16 @@ static void hb_mbox_handler(void *arg)
 			return;
 		}
 
-		/* schedule deferred interrupt handler */
-		xos_sem_put_max(&chan->softirq_sem, MBOX_SEM_MAX);
+		if (MBOX_BOOT_IRQ == (int32_t)chan->irq) {
+			(void)mbox_chan_received_data(chan);
+			if (chan->trans_flags & (uint32_t)MBOX_SYNC_TRANS) {
+				(void)com_ack_notify(ipcmbase, chan->recv_mbox_id);
+			}
+			(void)xos_interrupt_enable(chan->irq);
+		} else {
+			/* schedule deferred interrupt handler */
+			xos_sem_put_max(&chan->softirq_sem, MBOX_SEM_MAX);
+		}
 	}
 }
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01

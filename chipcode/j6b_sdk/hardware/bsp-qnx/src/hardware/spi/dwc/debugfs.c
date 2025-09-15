@@ -11,7 +11,7 @@
  * @ASIL{B}
  * @brief  dump SPI register information.
  *
- * @param[in] file: the data point of file
+ * @param[in] pfile: the data point of file
  * @param[in] count: the size of user_buf
  * @param[in] ppos: the offset of buf
  * @param[out] user_buf: the buf for userspace to save registers info
@@ -28,10 +28,10 @@
  * @design
  */
  //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-static ssize_t dw_spi_show_regs(struct file *file, char __user *user_buf, size_t count, loff_t *ppos)/* PRQA S 3673 */
+static ssize_t dw_spi_show_regs(struct file *pfile, char __user *user_buf, size_t count, loff_t *ppos)/* PRQA S 3673 */
 {
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
-    dw_spi_t *dws = (dw_spi_t *)file->private_data;
+    dw_spi_t *dws = (dw_spi_t *)pfile->private_data;
     char *buf;
     size_t len = 0;
     ssize_t ret;
@@ -73,7 +73,7 @@ static ssize_t dw_spi_show_regs(struct file *file, char __user *user_buf, size_t
  * @ASIL{B}
  * @brief  SPI injection test interface.
  *
- * @param[in] file: the data point of file
+ * @param[in] pfile: the data point of file
  * @param[in] buf: Test commands sent from user space
  * @param[in] buf: the size of user_buf
  * @param[in] ppos: the offset of buf
@@ -89,7 +89,7 @@ static ssize_t dw_spi_show_regs(struct file *file, char __user *user_buf, size_t
  * @callergraph
  * @design
  */
-static ssize_t dw_spi_test(struct file *file, const char __user *buf, size_t len, loff_t *ppos)/* PRQA S 3206, 3673 */
+static ssize_t dw_spi_test(struct file *pfile, const char __user *buf, size_t len, loff_t *ppos)/* PRQA S 3206, 3673 */
 {
     return (ssize_t)len;
 }
@@ -124,11 +124,12 @@ static const struct file_operations dw_spi_regs_ops = {
  * @callergraph
  * @design
  */
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 int32_t dw_spi_debugfs_init(dw_spi_t *dws)
 {
 #define NAME_LEN    (32u)
     char name[NAME_LEN];
-    struct dentry *file;
+    struct dentry *pfile;
     int32_t ret = 0;
 
     (void)snprintf(name, NAME_LEN, "dw_spi%d", dws->bus->busno);
@@ -139,13 +140,15 @@ int32_t dw_spi_debugfs_init(dw_spi_t *dws)
         return ret;
     }
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-    file = debugfs_create_file("registers", S_IFREG | S_IRUGO,    /* PRQA S 4542 */
+    pfile = debugfs_create_file("registers", S_IFREG | S_IRUGO,    /* PRQA S 4542 */
             dws->debugfs, (void *)dws, &dw_spi_regs_ops);
-    if (IS_ERR((const void *)file)) {
+    if (IS_ERR((const void *)pfile)) {
         osal_pr_err("create file[registers] failed\n");
-        ret = (int32_t)PTR_ERR((const void *)file);
+        ret = (int32_t)PTR_ERR((const void *)pfile);
+        //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
         goto err;    /* PRQA S 3408, 2001 */
     }
+    //coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
     goto exit;
 
 err:

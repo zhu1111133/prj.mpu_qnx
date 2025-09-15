@@ -3444,11 +3444,8 @@ s32 vpf_device_close(struct vio_video_ctx *vctx)
 	vpf_vctx_unbind_vdev(vctx);
 	vpf_free_ctx_id(vctx);
 
-	ret = vio_hw_resource_put(vdevice->vresource);
-	if (ret < 0) {
-		vio_err("[%s] %s: vpf_hw_resource_put failed(%d)\n", vctx->name, __func__, ret);
-		return ret;
-	}
+	(void)vio_hw_resource_put(vdevice->vresource);
+
 	vio_info("[%s] %s: done\n", vctx->name, __func__);
 
     return ret;

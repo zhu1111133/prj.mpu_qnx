@@ -980,7 +980,7 @@ int main(int argc, char **argv)
 #ifdef __linux__
     // resume stl
     case 200:
-        user_stl_init();
+        user_stl_init(STL_RESUME_STAGE);
         break;
 #endif
 

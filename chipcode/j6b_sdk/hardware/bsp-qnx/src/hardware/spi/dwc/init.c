@@ -52,7 +52,7 @@ static uint32_t dw_spi_get_fifo_len(const dw_spi_t *const spi)
 
     thr_lev_hold = dw_read32(spi, DW_SPI_TXFTLR);
 
-    if (thr_lev_hold != 0) {
+    if (thr_lev_hold != 0U) {
         left = thr_lev_hold;
     } else {
         left = DW_SPI_MIN_FIFO_LENGTH;
@@ -82,7 +82,7 @@ static int dw_attach_intr(dw_spi_t *spi) {
     /*
      * Attach SPI interrupt
      */
-    spi->iid = InterruptAttachEvent(bus->irq, &bus->evt,
+    spi->iid = InterruptAttachEvent((int)(bus->irq), &bus->evt,
             _NTO_INTR_FLAGS_TRK_MSK);
     if (spi->iid == -1) {
         spi_slogf(_SLOG_ERROR, "%s: InterruptAttachEvent failed: %s", __func__,
@@ -108,6 +108,7 @@ static int dw_process_args(dw_spi_t *spi, char *options)
     char       *value;
     int         opt = 0;
     const char *c;
+    //coverity[misra_c_2012_rule_9_5_violation:SUPPRESS], ## violation reason SYSSW_V_9.5_01
     char       *dw_opts[] = {
         [OPTION_CS_MAX]             = "cs_max",             /* Chip select max */
         [OPTION_SSTE]               = "sste",               /* Slave select Toggle enable */
@@ -134,10 +135,13 @@ static int dw_process_args(dw_spi_t *spi, char *options)
 
         switch (opt) {
             case OPTION_CS_MAX:
-                if (value) {
+                if (value != NULL) {
+                    //coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+                    //coverity[misra_c_2012_rule_22_9_violation:SUPPRESS], ## violation reason SYSSW_V_22.9_01
+                    //coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
                     spi->cs_max = (uint32_t) strtoul(value, NULL, 0);
 
-                    if ((spi->cs_max < 1) || (spi->cs_max > 32)) {
+                    if ((spi->cs_max < 1U) || (spi->cs_max > 32U)) {
                         spi_slogf(_SLOG_ERROR, "%s: Invalid cs_max value: %u", __func__,
                                 spi->cs_max);
                         return EINVAL;
@@ -182,12 +186,14 @@ static int dw_process_args(dw_spi_t *spi, char *options)
  */
 static int map_in_device_registers(dw_spi_t *spi)
 {
-    const void *const hw_addr = mmap_device_memory(NULL, spi->map_size, PROT_READ|PROT_WRITE|PROT_NOCACHE, MAP_SHARED, spi->pbase);
+    const void *const hw_addr = mmap_device_memory(NULL, spi->map_size, (int32_t)((uint32_t)PROT_READ|(uint32_t)PROT_WRITE|(uint32_t)PROT_NOCACHE), MAP_SHARED, spi->pbase);
+    //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
     if (hw_addr == MAP_FAILED) {
         spi_slogf(_SLOG_ERROR, "%s: mmap_device_memory failed pbase:%x, map size: %d", __func__, spi->pbase, spi->map_size);
         return ENOMEM;
     }
 
+    //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
     spi->vbase    = (uintptr_t)hw_addr;
 
     return EOK;
@@ -251,12 +257,13 @@ static int dw_init_device(dw_spi_t *const spi)
     return status;
 }
 
-int
+static int
 hobot_spi_parse_devicetree(dw_spi_t *spi)
 {
     int ret = 0;
     struct device_node *dev_node = NULL;
     struct resource res;
+    struct property *prop = NULL;
     ret = libfdt_init_once();
     if (ret) {
         spi_slogf(_SLOG_ERROR, "libfdt_init_once error: %d", ret);
@@ -276,12 +283,16 @@ hobot_spi_parse_devicetree(dw_spi_t *spi)
                 spi_slogf(_SLOG_ERROR, "of_property_read_u32 error: %d", ret);
                 return -1;
             }
-            ret = devm_pinctrl_set(dev_node->index, "default");
-            if (ret < 0) {
-                spi_slogf(_SLOG_ERROR, "devm_pinctrl_set error: %d", ret);
-                return -1;
+            /* if need, spi set pinctrl */
+            prop = of_find_property(dev_node, "pinctrl-names", NULL);
+            if (prop != NULL) {
+                ret = devm_pinctrl_set(dev_node->index, "default");
+                if (ret < 0) {
+                    spi_slogf(_SLOG_ERROR, "devm_pinctrl_set error: %d", ret);
+                    return -1;
+                }
+                spi_slogf(_SLOG_DEBUG1, "set spi-0x%x pinctrl successed", res.start);
             }
-            spi_slogf(_SLOG_DEBUG1, "set spi-0x%x pinctrl successed", res.start);
             return 0;
         }
     }
@@ -295,6 +306,8 @@ hobot_spi_parse_devicetree(dw_spi_t *spi)
  *
  *  @return            EOK --success otherwise fail.
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int spi_init(spi_bus_t *bus)
 {
     dw_spi_t *spi = NULL;
@@ -305,7 +318,9 @@ int spi_init(spi_bus_t *bus)
         return EINVAL;
     }
 
-    spi = calloc(1, sizeof(dw_spi_t));
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+    //coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
+    spi = (dw_spi_t *)calloc(1, sizeof(dw_spi_t));
     if (spi == NULL) {
         spi_slogf(_SLOG_ERROR, "%s: failed to allocate memory !", __func__);
         return ENOMEM;
@@ -327,6 +342,8 @@ int spi_init(spi_bus_t *bus)
 
     /* Set default value */
     spi->iid          = -1;
+    //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+    //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
     spi->vbase        = (uintptr_t)MAP_FAILED;
 
     /* Set the default value of the SPI device */
@@ -359,8 +376,9 @@ int spi_init(spi_bus_t *bus)
 #endif
 
     /* Check the device interrupt number */
-    if (spi->bus->irq <= 0) {
+    if (spi->bus->irq <= 0U) {
         spi_slogf(_SLOG_ERROR, "%s: Invalid IRQ: %x", __func__, spi->bus->irq);
+        dw_fini(spi);
         return EINVAL;
     }
 

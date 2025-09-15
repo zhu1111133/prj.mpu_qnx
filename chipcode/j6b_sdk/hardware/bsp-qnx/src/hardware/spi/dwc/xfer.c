@@ -50,7 +50,8 @@ int32_t dw_spi_select_slave(const dw_spi_t *const spi, const int slv)
         return -1;
     }
 
-    dw_write32(spi, DW_SPI_SER, (1UL << slv));
+    //coverity[misra_c_2012_rule_10_6_violation:SUPPRESS] ## violation reason SYSSW_V_10.6_01
+    dw_write32(spi, DW_SPI_SER, (1U << (const uint32_t)slv));
     return 0;
 }
 
@@ -68,7 +69,7 @@ int dw_prepare_for_transfer(dw_spi_t *spi, const spi_cfg_t *const cfg, const uin
     static const uint32_t dscales[] = {0, 0, 1, 2, 2};
 
     /* Data bits per word */
-    const uint32_t nbits = cfg->mode & SPI_MODE_WORD_WIDTH_MASK;
+    const uint32_t nbits = cfg->mode & (uint32_t)SPI_MODE_WORD_WIDTH_MASK;
     if ((nbits <= SPI_MIN_WORD_WIDTH) || (nbits > SPI_MAX_WORD_WIDTH)) {
         return EINVAL;
     }
@@ -77,21 +78,21 @@ int dw_prepare_for_transfer(dw_spi_t *spi, const spi_cfg_t *const cfg, const uin
     dw_spi_enable(spi, DW_SPI_DISABLE);
 
     /* Data bytes per word */
-    spi->dlen = (nbits + DW_NBIT_ROUNDER) / 8;
+    spi->dlen = (nbits + DW_NBIT_ROUNDER) / 8U;
     spi->dscale = dscales[spi->dlen];
-    if (spi->dlen == 3) {
+    if (spi->dlen == 3U) {
         spi->dlen = 4;
     }
 
     /* Transation data length - word */
     const uint32_t nbytes = max(tnbytes, rnbytes);
     spi->xlen =  nbytes >> spi->dscale;
-    if ((spi->xlen <= 0) || (nbytes != (spi->xlen << spi->dscale))) {
+    if ((spi->xlen <= 0U) || (nbytes != (spi->xlen << spi->dscale))) {
         return EINVAL;
     }
 
     /* Check clock rate */
-    if (cfg->clock_rate == 0) {
+    if (cfg->clock_rate == 0U) {
         spi_slogf(_SLOG_ERROR, "%s: invalid clock rate %u", __func__, cfg->clock_rate);
         return EINVAL;
     }
@@ -102,11 +103,15 @@ int dw_prepare_for_transfer(dw_spi_t *spi, const spi_cfg_t *const cfg, const uin
     spi->cr0 |= DW_PSSI_CTRLR0_DFS_CONFIG(spi->dlen);
 
     /* Update cr0 value */
-    if ((cfg->mode & SPI_MODE_CPOL_1) != 0) {
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if ((cfg->mode & SPI_MODE_CPOL_1) != 0U) {
         spi->cr0 |= DW_SPI_CTRLR0_SCPOL;    /* Clock Polarity */
     }
 
-    if ((cfg->mode & SPI_MODE_CPHA_1) != 0) {
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if ((cfg->mode & SPI_MODE_CPHA_1) != 0U) {
         spi->cr0 |= DW_SPI_CTRLR0_SCPHA;    /* Clock Phase */
     }
 
@@ -120,7 +125,7 @@ int dw_prepare_for_transfer(dw_spi_t *spi, const spi_cfg_t *const cfg, const uin
 
     const uint32_t version = dw_read32(spi, DW_SPI_VERSION);
     if (version >= DW_HSSI_102A) {
-        spi->cr0 |= (1 << DW_SPI_CTRLR0_IS_MST_OFFSET); /* enable as master */
+        spi->cr0 |= (1U << DW_SPI_CTRLR0_IS_MST_OFFSET); /* enable as master */
     }
 
     dw_write32(spi, DW_SPI_BAUDR, (uint32_t)(spi->bus->input_clk / cfg->clock_rate));
@@ -128,7 +133,8 @@ int dw_prepare_for_transfer(dw_spi_t *spi, const spi_cfg_t *const cfg, const uin
     dw_write32(spi, DW_SPI_CTRLR1, 0);
 
     /* Calculate the transaction time, minimal 1 us */
-    spi->xtime_us = max(1, (uint64_t)nbits * 1000 * 1000 * spi->xlen / cfg->clock_rate);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    spi->xtime_us = max(1, (uint64_t)nbits * 1000UL * 1000UL * (uint64_t)spi->xlen / (uint64_t)cfg->clock_rate);
 
     /* Reset RX and TX length */
     spi->rlen = 0;
@@ -149,7 +155,8 @@ int dw_prepare_for_transfer(dw_spi_t *spi, const spi_cfg_t *const cfg, const uin
  */
 int  dw_xfer(void *const hdl, spi_dev_t *const spi_dev, uint8_t *const buf, const uint32_t tnbytes, const uint32_t rnbytes)
 {
-    dw_spi_t             *spi = hdl;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+    dw_spi_t             *spi = (dw_spi_t *)hdl;
     const spi_cfg_t *const  cfg = &spi_dev->devinfo.cfg;
     int                     status = EOK;
 
@@ -173,13 +180,13 @@ int  dw_xfer(void *const hdl, spi_dev_t *const spi_dev, uint8_t *const buf, cons
     }
 
     /* Disable DMA transaction on SPI when non-DMA and DMA co-exits */
-    dw_write32(spi, DW_SPI_DMACR, 0);
+    dw_write32(spi, DW_SPI_DMACR, 0U);
 
     /* Enable FIFO Interrupts and SPI */
     dw_device_reset(spi);
 
     /* Cancel SPI select slave */
-    dw_write32(spi, DW_SPI_SER, 0UL);
+    dw_write32(spi, DW_SPI_SER, 0U);
 
     /* Prefill transmit FIFO */
     spi_slogf(_SLOG_DEBUG1, "%s: Starting prefill transmit FIFO", __func__);

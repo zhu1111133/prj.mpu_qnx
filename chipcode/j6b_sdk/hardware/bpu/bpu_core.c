@@ -2099,11 +2099,19 @@ static int32_t bpu_core_trigger_task_debug(struct bpu_core *core, struct bpu_tas
  */
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS] ## violation reason SYSSW_V_8.4_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS] ## violation reason SYSSW_V_8.7_02
+#ifdef __linux__
 struct bpu_user *bpu_core_create_user(struct bpu_core *core)
+#else
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS] ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS] ## violation reason SYSSW_V_8.7_02
+struct bpu_user *bpu_core_create_user(struct bpu_core *core, resmgr_context_t *ctp)
+#endif
 {
 	struct bpu_user *buser;
 	uint64_t flags;
 	int32_t ret;
+	uint32_t user_pid;
+
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	buser = (struct bpu_user *)osal_kzalloc(sizeof(struct bpu_user), OSAL_KMALLOC_KERNEL);
 	if (buser == NULL) {
@@ -2111,7 +2119,14 @@ struct bpu_user *bpu_core_create_user(struct bpu_core *core)
 		return NULL;
 	}
 
-	buser->id = (uint64_t)(osal_get_pid()
+#ifdef __linux__
+	user_pid = osal_get_pid();
+#else
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	user_pid = ctp->info.pid;
+#endif
+
+	buser->id = (uint64_t)(user_pid
 				| ((uint64_t)osal_get_random_u32() << USER_RANDOM_SHIFT));
 
 	/* init fifo which report to userspace */
@@ -2124,6 +2139,15 @@ struct bpu_user *bpu_core_create_user(struct bpu_core *core)
 		return NULL;
 	}
 
+	buser->host = (void *)core;
+	osal_list_head_init(&buser->mem_maps);
+#if __linux__
+	osal_list_head_init(&buser->free_maps);
+#endif
+	osal_spin_init(&buser->spin_lock);
+	osal_mutex_init(&buser->m_lock);
+	osal_complete_init(&buser->no_task_comp);
+
 #if __linux__
 	osal_waitqueue_init(&buser->poll_wait);
 #elif __QNX__
@@ -2134,14 +2158,6 @@ struct bpu_user *bpu_core_create_user(struct bpu_core *core)
 	osal_list_add((osal_list_head_t *)buser, &core->user_list);
 	osal_spin_unlock(&core->host->user_spin_lock);
 	osal_spin_unlock_irqrestore(&core->spin_lock, &flags);
-	buser->host = (void *)core;
-	osal_list_head_init(&buser->mem_maps);
-#if __linux__
-	osal_list_head_init(&buser->free_maps);
-#endif
-	osal_spin_init(&buser->spin_lock);
-	osal_mutex_init(&buser->m_lock);
-	osal_complete_init(&buser->no_task_comp);
 
 	return buser;
 }
@@ -4275,7 +4291,7 @@ static int32_t bpu_core_open(resmgr_context_t *ctp, io_open_t *msg,
 		return ret;
 	}
 
-	buser = bpu_core_create_user(core);
+	buser = bpu_core_create_user(core, ctp);
 	if (buser == NULL) {
 		osal_mutex_unlock(&core->m_lock);
 		return -ENOMEM;
@@ -4314,6 +4330,7 @@ static int32_t bpu_core_release(resmgr_context_t *ctp, void *reserved, RESMGR_OC
 	struct bpu_user *buser = (struct bpu_user *)ocb->reserved;
 	struct bpu_core *core;
 	uint64_t flags;
+	int32_t i;
 
 	if (buser == NULL) {
 		return 0;
@@ -4323,6 +4340,13 @@ static int32_t bpu_core_release(resmgr_context_t *ctp, void *reserved, RESMGR_OC
 	osal_pr_debug("bpu_core_release \n");
 	osal_mutex_lock(&core->m_lock);
 	bpu_core_wait_user_tasks(core, buser);
+
+	for (i = 0; i < (int32_t)BUFCNT_NUM; i++) {
+		if (core->bufcnt_infos[i].user_id == buser->id) {
+			core->bufcnt_infos[i].user_id = 0;
+		}
+	}
+
 	osal_mutex_unlock(&core->m_lock);
 
 	osal_mutex_lock(&core->m_lock);

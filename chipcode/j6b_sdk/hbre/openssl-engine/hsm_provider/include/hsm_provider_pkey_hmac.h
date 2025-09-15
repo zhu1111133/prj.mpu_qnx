@@ -47,6 +47,10 @@ typedef struct {
     OSSL_LIB_CTX *libctx;   /**< provider lib context */
     unsigned long flags;    /**< the flag of flags */
     hb_hsm_mac_ctx mctx;    /**< mac context */
+    char cipher[64];        /**< the name of cipher */
+    size_t cipher_set;      /**< cipher name is set */
+    char digest[64];        /**< the name of digest */
+    size_t digest_set;      /**< digest name is set */
 } PROV_MAC_CTX;
 
 /**

@@ -70,7 +70,9 @@ uint64_t hb_regmap_read_u64(uint32_t offset)
 
 uint64_t hb_board_get_usable_ram_top(void)
 {
-	return CONFIG_SYS_J6P_LOW_DDR_BASE + SZ_2G - SZ_256M - 1;
+	uint64_t ram_top_t = hb_get_low_bank_top();
+
+	return ram_top_t;
 }
 
 ulong board_get_usable_ram_top(ulong total_size)
@@ -362,6 +364,8 @@ int board_early_init_r(void)
 	/* mask sdhci cap for mmc */
 	writel(0x546E0000, 0x250070bc);
 	writel(0x70, 0x250070c0);
+	/* config as 128 block and 128 entry */
+	blkcache_configure(128, 128);
 
 	return 0;
 }

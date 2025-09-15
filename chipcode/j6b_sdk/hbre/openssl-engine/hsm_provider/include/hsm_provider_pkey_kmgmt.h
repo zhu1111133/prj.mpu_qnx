@@ -46,6 +46,10 @@ struct mac_gen_ctx {
     int selection;          /**< mac selection */
 	key_serial_t keyid;     /**< mac key id */
     size_t keylen;          /**< the length of key id */
+    char cipher[64];        /**< the length of key id */
+    size_t cipher_set;      /**< cipher name is set */
+    char digest[64];        /**< the name of digest */
+    size_t digest_set;      /**< digest name is set */
 };
 
 /**
@@ -58,6 +62,10 @@ struct mac_key_st {
     OSSL_LIB_CTX *libctx;   /**< provider lib context */
 	key_serial_t keyid;     /**< mac key id */
     size_t keylen;          /**< the length of key id */
+    char cipher[64];        /**< the length of key id */
+    size_t cipher_set;      /**< cipher name is set */
+    char digest[64];        /**< the name of digest */
+    size_t digest_set;      /**< digest name is set */
 };
 
 typedef struct mac_key_st HSM_MAC_KEY;
@@ -82,9 +90,11 @@ extern const OSSL_DISPATCH ossl_mac_legacy_keymgmt_functions[];
 struct ecc_gen_ctx {
     OSSL_LIB_CTX *libctx;           /**< provider lib context */
     key_serial_t 	keyid;          /**< ecc key id */
+    key_serial_t peer_keyid;		/**< the peer key id */
     unsigned char dgst[64];         /**< ecc digest name */
     int dgst_set;                   /**< is digest set */
     unsigned char group_name[64];   /**< provider ecc name */
+    int gname_set;                   /**< is group name set */
     int selection;
 };
 
@@ -100,6 +110,7 @@ struct ecc_key_st {
     unsigned char dgst[64];         /**< ecc digest name */
     int dgst_set;                   /**< is digest set */
     unsigned char group_name[64];   /**< provider ecc name */
+    int gname_set;                   /**< is group name set */
 };
 typedef struct ecc_key_st HSM_ECC_KEY;
 
@@ -117,9 +128,11 @@ extern const OSSL_DISPATCH ossl_ecc_legacy_keymgmt_functions[];
 struct hsm_ecx_gen_ctx {
     OSSL_LIB_CTX *libctx;           /**< provider lib context */
     key_serial_t 	keyid;          /**< ecx key id */
+    key_serial_t peer_keyid;		/**< the peer key id */
     unsigned char dgst[64];         /**< ecx digest name */
     int dgst_set;                   /**< is digest set */
     unsigned char group_name[64];   /**< provider ecx name */
+    int gname_set;                   /**< is group name set */
     int selection;                  /**< ecx selection*/
     struct hb_asym_eddsa_ctx eddsa_ctx; /**< eddsa context*/
 };
@@ -136,6 +149,7 @@ struct hsm_ecx_key_st {
     unsigned char dgst[64];         /**< ecx digest name */
     int dgst_set;                   /**< is digest set */
     unsigned char group_name[64];   /**< provider ecx name */
+    int gname_set;                   /**< is group name set */
 };
 typedef struct hsm_ecx_key_st HSM_ECX_KEY;
 
@@ -188,6 +202,7 @@ extern const OSSL_DISPATCH ossl_rsa_legacy_keymgmt_functions[];
 typedef struct {
     hsm_asym_ecx hsm_local_ecx;      /**< ecx context */
     unsigned char group_name[64];    /**< provider rsa name */
+    int evp_type;                    /**< provider ecx type */
 } PROV_ECX_CTX;
 
 /**
@@ -220,6 +235,7 @@ typedef struct {
     OSSL_LIB_CTX *libctx;            /**< provider lib context */
 	hsm_asym_ec hsm_ecdh;            /**< ecdh context */
     unsigned char group_name[64];    /**< provider ecdh name */
+	uint32_t ecc_algo;               /**< ecc algo */
 } PROV_ECDH_CTX;
 
 /**

@@ -295,6 +295,7 @@ static s32 pym_bind_online_ynr(struct vio_subdev *vdev, struct vio_subdev *remot
  * @callergraph
  * @design
  */
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 pym_bind_online_isp(struct vio_subdev *vdev, struct vio_subdev *remote_vdev)
 {
 	s32 ret = 0;
@@ -578,6 +579,135 @@ static u8 pym_set_src_subdev_config(struct vio_subdev *vdev)
 
 	return dma_input;
 }
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+static void pym_free_prev_frame(struct pym_subdev *subdev, struct vio_frame *prev_frame)
+{
+	struct vio_framemgr *framemgr;
+	u64 flags = 0;
+	s32 ret;
+
+	framemgr = &subdev->vdev.framemgr;
+
+	vio_e_barrier_irqs(framemgr, flags);
+	trans_frame(framemgr, prev_frame, FS_USED);
+	vio_x_barrier_irqr(framemgr, flags);
+	ret = vio_subdev_qbuf(subdev->vdev.prev, &prev_frame->frameinfo);	//free remote frame
+	if (ret < 0)
+		vio_err("[%d]%s: fail, index = %d frameid = %d\n",
+				prev_frame->flow_id, __func__, prev_frame->index, prev_frame->frameinfo.frameid.frame_id);
+	vio_dbg("[%d]%s, index = %d frameid = %d\n",
+			prev_frame->flow_id, __func__, prev_frame->index, prev_frame->frameinfo.frameid.frame_id);
+}
+#endif
+
+static void pym_src_frame_ndone(struct vio_subdev *vdev) {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	struct vio_framemgr *framemgr;
+	struct vio_frame *frame;
+	struct pym_subdev *subdev;
+	u64 flags = 0;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	subdev = container_of(vdev, struct pym_subdev, vdev);
+	framemgr = &subdev->vdev.framemgr;
+	if (subdev->pym_cfg.expand_layer_en == 0u || vdev->prev == NULL)
+		return;
+
+	vio_e_barrier_irqs(framemgr, flags);
+	frame = peek_frame(framemgr, FS_PROCESS);
+	vio_x_barrier_irqr(framemgr, flags);
+	if (frame != NULL) {
+		pym_free_prev_frame(subdev, frame);
+	}
+#endif
+}
+
+
+static void pym_record_prev_frame(struct vio_node *vnode, struct vio_frame *dst_frame) {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	u64 flags = 0;
+	struct vio_framemgr *framemgr;
+	struct vio_frame *src_frame;
+	struct vio_subdev *vdev;
+	struct pym_subdev *subdev;
+
+	vdev = vnode->ich_subdev[0];
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	subdev = container_of(vdev, struct pym_subdev, vdev);
+	if (subdev->pym_cfg.expand_layer_en == 0u || vdev->prev == NULL)
+		return;
+
+	if (subdev->prev_frames[dst_frame->index] != NULL) {
+		pym_free_prev_frame(subdev, subdev->prev_frames[dst_frame->index]);
+		subdev->prev_frames[dst_frame->index] = NULL;
+	}
+	framemgr = &vnode->ich_subdev[0]->framemgr;
+	vio_e_barrier_irqs(framemgr, flags);
+	src_frame = peek_frame(framemgr, FS_PROCESS);
+	if (src_frame != NULL) {
+		subdev->prev_frames[dst_frame->index] = src_frame;
+		trans_frame(framemgr, src_frame, FS_COMPLETE);
+		memcpy(dst_frame->frameinfo.ion_id[HBN_LAYER_MAXIMUM - 1u],
+		src_frame->frameinfo.ion_id[0], sizeof(s32)*VIO_BUFFER_MAX_PLANES);
+		vio_dbg("[S%d]%s record src index = %d frameid = %d\n",
+			src_frame->flow_id, __func__, src_frame->index, src_frame->frameinfo.frameid.frame_id);
+	}
+	vio_x_barrier_irqr(framemgr, flags);
+#endif
+}
+
+
+static void pym_check_and_free_prev_frame(struct vio_node *vnode)
+{
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	struct pym_subdev *subdev;
+	struct vio_frame *prev_frame, *temp;
+	struct vio_frame *dst_frame;
+	struct vio_subdev *src_vdev;
+	struct vio_framemgr *dst_framemgr;
+	u64 flags = 0;
+	u32 req_queued_count;
+	u32 index;
+	u32 prev_free_flag = 0;
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	src_vdev = vnode->ich_subdev[0];
+	subdev = container_of(src_vdev, struct pym_subdev, vdev);
+	if (subdev->pym_cfg.expand_layer_en == 0u || src_vdev->prev == NULL)
+		return;
+
+	dst_framemgr = &vnode->och_subdev[0]->framemgr;
+
+	vio_e_barrier_irqs(dst_framemgr, flags);
+	req_queued_count = dst_framemgr->queued_count[FS_REQUEST];
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_02
+	osal_list_for_each_entry_safe(dst_frame, temp, &dst_framemgr->queued_list[FS_REQUEST], list) {
+		req_queued_count -= 1u;
+		if (req_queued_count == 0u)
+			break;
+		prev_free_flag |= ((u32)1u << dst_frame->index);
+	}
+	vio_x_barrier_irqr(dst_framemgr, flags);
+
+	for (index = 0; index < VIO_MAX_FRAMES; index++) {
+		if ((prev_free_flag & ((u32)1u << index)) == 0u)
+			continue;
+		prev_frame = subdev->prev_frames[index];
+		if (prev_frame != NULL && prev_frame->state == FS_COMPLETE) {
+			subdev->prev_frames[index] = NULL;
+			pym_free_prev_frame(subdev, prev_frame);
+		}
+	}
+
+#endif
+}
 
 /**
  * @NO{S09E02C01}
@@ -620,11 +750,12 @@ static u8 pym_set_cap_subdev_config(struct vio_subdev *vdev)
 		pym_set_shadow_cfg(subdev);
 
 	framemgr = vdev->cur_fmgr;
+	pym_check_and_free_prev_frame(vnode);
 	vio_e_barrier_irqs(framemgr, flags);
 	frame = peek_frame(framemgr, FS_REQUEST);
 	if (frame != NULL) {
+		pym_record_prev_frame(vnode, frame);
 		trans_frame(framemgr, frame, FS_PROCESS);
-
 		if (framemgr->queued_count[FS_PROCESS] > PROCESS_LIMIT_COUNT)
 			vio_warn("[S%d][C%d] %s process queue count beyond %d, please check it\n",
 				vnode->flow_id, vnode->ctx_id, __func__, PROCESS_LIMIT_COUNT);
@@ -641,6 +772,7 @@ static u8 pym_set_cap_subdev_config(struct vio_subdev *vdev)
 		vio_x_barrier_irqr(framemgr, flags);
 		vio_warn("[%s][S%d][C%d] %s: has no output frame\n", vdev->name,
 			vnode->flow_id, vnode->ctx_id, __func__);
+		pym_src_frame_ndone(vnode->ich_subdev[0]);
 		framemgr_print_queues(framemgr);
 		dma_output = 0u;
 	}
@@ -664,6 +796,7 @@ static u8 pym_set_cap_subdev_config(struct vio_subdev *vdev)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void pym_frame_work(struct vio_node *vnode)
 {
 	struct j6_pym_dev *pym;
@@ -696,8 +829,9 @@ void pym_frame_work(struct vio_node *vnode)
 		if (src_dma_input == 1u && cap_dma_output == 1u) {
 			pym_set_rdma_start(pym->base_reg);
 		} else {
-			if (src_dma_input == 1u)
-				vio_frame_done(vnode->ich_subdev[0]); //src frame invalid run;
+			if (src_dma_input == 1u  && subdev->pym_cfg.expand_layer_en == 0u) {
+				vio_frame_done(vnode->ich_subdev[0]); //src frame invalid run
+			}
 			vio_set_hw_free(vnode);
 		}
 	}
@@ -744,7 +878,7 @@ static void pym_hw_enable(const struct pym_subdev *subdev, u32 enable)
 /**
  * @NO{S09E02C01}
  * @ASIL{B}
- * @brief Set downscaler layer configuration; 
+ * @brief Set downscaler layer configuration;
  * @param[in] *pym: point to struct j6_pym_dev instance;
  * @param[in] shadow_index:  0~7 means shadow group number of pym hardware;
  * @param[in] *chn_ctrl: point to chn_ctrl_t instance;
@@ -998,6 +1132,21 @@ static s32 pym_check_cfg_id(struct j6_pym_dev *pym, u32 id)
 	return ret;
 }
 
+static u32 pym_max_shadow_num(u32 hw_id)
+{
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if(hw_id == 0u)
+		return SHADOW_MAX_NUM_HW1;
+	else
+	 	return SHADOW_MAX_NUM_HW4;
+#else
+	return SHADOW_MAX_NUM;
+#endif
+}
+
+
+
+
 /**
  * @NO{S09E02C01}
  * @ASIL{B}
@@ -1012,6 +1161,7 @@ static s32 pym_check_cfg_id(struct j6_pym_dev *pym, u32 id)
  * @callergraph
  * @design
  */
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static s32 pym_alloc_cfg_id(struct pym_subdev *subdev)
 {
 	s32 ret = 0;
@@ -1025,7 +1175,7 @@ static s32 pym_alloc_cfg_id(struct pym_subdev *subdev)
 	vnode = vdev->vnode;
 	pym = subdev->pym;
 
-	shadow_maximum = SHADOW_MAX_NUM;
+	shadow_maximum = pym_max_shadow_num(pym->hw_id);
 	if (pym->work_mode != PYM_AUTO_MODE) {
 		for (i = 0; i < shadow_maximum; i++) {
 			ret = pym_check_cfg_id(pym, i);
@@ -1420,6 +1570,7 @@ s32 pym_subdev_stop(struct vio_subdev *vdev)
 			pym->vstl->stl_ops.stl_disable(pym);
 		vio_info("[%s][S%d][C%d] %s hw disable\n", vdev->name, vnode->flow_id, vnode->ctx_id, __func__);
 	}
+	memset(subdev->prev_frames, 0, sizeof(subdev->prev_frames));
 	osal_mutex_unlock(&pym->mlock);
 
 	vio_info("[%s][S%d][C%d] %s cnt %d\n", vdev->name, vnode->flow_id, vnode->ctx_id,
@@ -1718,10 +1869,14 @@ static void pym_fe_status_check(struct j6_pym_dev *pym, u32 frame_drop)
 {
 	u32 ctx_id;
 	struct vio_node *vnode;
+	struct pym_subdev *subdev;
 
 	ctx_id = (u32)osal_atomic_read(&pym->ctx_id);
 	vnode = &pym->vnode[ctx_id];
-
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	subdev = container_of(vnode->ich_subdev[0], struct pym_subdev, vdev);
 	if (pym->work_mode == PYM_AUTO_MODE) {
 //		vio_get_head_frame_id(vnode);
 #ifdef CONFIG_HOBOT_PYM_QEMU
@@ -1731,7 +1886,7 @@ static void pym_fe_status_check(struct j6_pym_dev *pym, u32 frame_drop)
 #endif
 	}
 
-	if (osal_test_bit((s32)PYM_DMA_INPUT, &pym->state))
+	if (osal_test_bit((s32)PYM_DMA_INPUT, &pym->state) && subdev->pym_cfg.expand_layer_en == 0u)
 		vio_frame_done(vnode->ich_subdev[0]);
 
 	if (pym->cur_output_flag == 1u) {
