@@ -73,10 +73,10 @@ cmake -DENABLE_NO_UPDATE_MODE=OFF "$SCRIPT_DIR" || {
 }
 
 # check cmake file
-if [ ! -f "CMakeCache.txt" ]; then
-    echo "need config CMake..."
-    cmake .. || { echo "CMake configuration Err"; exit 1; }
-fi
+#if [ ! -f "CMakeCache.txt" ]; then
+echo "Config CMake to UT Mode..."
+cmake -DMODE=UT .. || { echo "CMake configuration Err"; exit 1; }
+#fi
 
 
 # compile

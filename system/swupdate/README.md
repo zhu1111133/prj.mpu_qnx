@@ -140,6 +140,15 @@ Simulate the Function State Change of Normal OTA Progerss by UT
 
 Usage:
     1. Install gtest
+        
+        ### download form git and compile it with defaule path
+            git clone https://github.com/google/googletest.git
+            cd googletest
+            mkdir build && cd build
+            cmake .. -DBUILD_GMOCK=ON
+            make
+            sudo make install
+        ###
     2. ./build_ut_mpc4.sh
 
 
