@@ -191,21 +191,21 @@ static void *ipc_rx_pthread(void *argv)
         return NULL;
     }
 
-    // ret = hb_ipcfhal_init(&ipcf_ch);
-    // if (ret < 0) {
-    //     printf("Thread[%d] Channel[%s] failed with hb_ipcfhal_init!\n", arg->num, arg->device);
-    //     hb_ipcfhal_deinit(&ipcf_ch);
-    //     arg->is_running = false;
-    //     return NULL;
-    // }
+    ret = hb_ipcfhal_init(&ipcf_ch);
+    if (ret < 0) {
+        printf("Thread[%d] Channel[%s] failed with hb_ipcfhal_init!\n", arg->num, arg->device);
+        hb_ipcfhal_deinit(&ipcf_ch);
+        arg->is_running = false;
+        return NULL;
+    }
 
-    // ret = hb_ipcfhal_config(&ipcf_ch);
-    // if (ret < 0) {
-    //     printf("Thread[%d] Channel[%s] failed with hb_ipcfhal_config!\n", arg->num, arg->device);
-    //     hb_ipcfhal_deinit(&ipcf_ch);
-    //     arg->is_running = false;
-    //     return NULL;
-    // }
+    ret = hb_ipcfhal_config(&ipcf_ch);
+    if (ret < 0) {
+        printf("Thread[%d] Channel[%s] failed with hb_ipcfhal_config!\n", arg->num, arg->device);
+        hb_ipcfhal_deinit(&ipcf_ch);
+        arg->is_running = false;
+        return NULL;
+    }
 
     //uint8_t data[RX_STRING_LEN] = {0};
 
