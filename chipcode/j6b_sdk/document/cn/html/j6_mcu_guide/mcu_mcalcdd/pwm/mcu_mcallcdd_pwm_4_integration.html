@@ -49,7 +49,7 @@
     <title>3.6.5. 集成指导</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -399,7 +399,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource及EcuC用户手册</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
       
     
     </li>
@@ -501,7 +501,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -549,7 +570,7 @@
 <section id="id2">
 <h2 id="id2"><span class="section-number">3.6.5.1. </span>配置<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <p><strong>概要</strong></p>
-<p>EB可以给J6X最多配置12个独立通道pwm，每个通道可以设置周期，占空比，极性，波形对齐方式，中断边沿，中断通知，dma输出，dma完成中断通知。</p>
+<p>EB可以给J6X最多配置2个独立通道pwm，每个通道可以设置周期，占空比，极性，波形对齐方式，中断边沿，中断通知，dma输出，dma完成中断通知。</p>
 <p><strong>容器</strong></p>
 <p>主要有以下几个大容器</p>
 <blockquote>
@@ -558,7 +579,7 @@
 <p>PwmConfigurationOfOptApiServices</p>
 <p>PwmChannelConfigSet</p>
 </div></blockquote>
-<p><img alt="image1" src="../../../_images/image110.png"/></p>
+<p><img alt="image1" src="../../../_images/image119.png"/></p>
 <p><strong>容器 CommonPublishedInformation</strong></p>
 <p>主要显示一些Pwm模块公共的信息:</p>
 <ul class="simple">
@@ -571,12 +592,12 @@
 <li><p>SwPatchVersion</p></li>
 <li><p>VendorId</p></li>
 </ul>
-<p><img alt="image2" src="../../../_images/image23.png"/></p>
-<p><img alt="image3" src="../../../_images/image36.png"/></p>
+<p><img alt="image2" src="../../../_images/image28.png"/></p>
+<p><img alt="image3" src="../../../_images/image38.png"/></p>
 <p><strong>容器 PwmGeneral</strong></p>
 <p>Pwm一些特性的支持</p>
-<p><img alt="image4" src="../../../_images/image44.png"/></p>
-<p><img alt="image5" src="../../../_images/image54.png"/></p>
+<p><img alt="image4" src="../../../_images/image49.png"/></p>
+<p><img alt="image5" src="../../../_images/image59.png"/></p>
 <p><strong>容器 PwmConfigurationOfOptApiServices</strong></p>
 <p>Pwm模块API的一些开关</p>
 <blockquote>
@@ -588,8 +609,8 @@
 <p>PwmVersionInfoApi</p>
 <p>PwmDeInitApi</p>
 </div></blockquote>
-<p><img alt="image6" src="../../../_images/image62.png"/></p>
-<p><img alt="image7" src="../../../_images/image73.png"/></p>
+<p><img alt="image6" src="../../../_images/image66.png"/></p>
+<p><img alt="image7" src="../../../_images/image78.png"/></p>
 <p><strong>容器 PwmChannelConfigSet</strong></p>
 <p>包含Pwm 所有驱动通道配置</p>
 <p>包含2个子容器</p>
@@ -601,20 +622,20 @@
 <blockquote>
 <div><p>Pwm硬件层相关的配置</p>
 </div></blockquote>
-<p><img alt="image8" src="../../../_images/image83.png"/></p>
+<p><img alt="image8" src="../../../_images/image88.png"/></p>
 <p><strong>容器 PwmChannel</strong></p>
 <p>独立配置每个Pwm通道的列表</p>
 <p>包含多个参数:</p>
 <blockquote>
-<div><p>Channel ID (0 -&gt; 11)</p>
+<div><p>Channel ID (0 -&gt; 1)</p>
 </div></blockquote>
-<p>Pwm的逻辑通道(0 -&gt; 11)</p>
+<p>Pwm的逻辑通道(0 -&gt; 1)</p>
 <p>PwmHwChannels</p>
 <blockquote>
 <div><p>Pwm逻辑通道对应的底层硬件通道配置，这是个引用节点</p>
 </div></blockquote>
-<p><img alt="image9" src="../../../_images/image94.png"/></p>
-<p><img alt="image10" src="../../../_images/image102.png"/></p>
+<p><img alt="image9" src="../../../_images/image99.png"/></p>
+<p><img alt="image10" src="../../../_images/image106.png"/></p>
 <p><strong>容器 PwmModule</strong></p>
 <p>配置Pwm 硬件Ip的列表</p>
 <blockquote>
@@ -635,7 +656,7 @@
 <blockquote>
 <div><p>硬件pwm通道列表</p>
 </div></blockquote>
-<p><img alt="image11" src="../../../_images/image113.png"/></p>
+<p><img alt="image11" src="../../../_images/image1110.png"/></p>
 <p><strong>容器 PwmHwChannels</strong></p>
 <p>主要包含下列参数配置</p>
 <p>Pwm Hardware Channel Id</p>
@@ -653,6 +674,7 @@
 <p>Channel Period</p>
 <blockquote>
 <div><p>Pwm 周期</p>
+<p>此配置项的值等于200M(PWM硬件的时钟频率)除以期望的pwm频率。假设需要设置的pwm频率为500Hz，则此配置项的值为200000000/500=400000</p>
 </div></blockquote>
 <p>Channel Edge Mode</p>
 <blockquote>
@@ -662,6 +684,7 @@
 <blockquote>
 <div><p>pwm占空比</p>
 <p>此配置项的值等于Channel Period的值乘以期望的占空比。假设需要设置的pwm占空比为50%，则此配置项的值为Channel Period的值乘以50%</p>
+<p>因此，假设想要得到频率为500Hz、占空比为50%的PWM，此配置项的值等于200000000/500 * 50% = 200000</p>
 </div></blockquote>
 <p>Channel Align Mode</p>
 <blockquote>
@@ -691,8 +714,8 @@
 <blockquote>
 <div><p>dma传输完成通知函数名称</p>
 </div></blockquote>
-<p><img alt="image13" src="../../../_images/image132.png"/></p>
-<p><img alt="image14" src="../../../_images/image141.png"/></p>
+<p><img alt="image13" src="../../../_images/image133.png"/></p>
+<p><img alt="image14" src="../../../_images/image143.png"/></p>
 </section>
 <section id="id3">
 <h2 id="id3"><span class="section-number">3.6.5.2. </span>初始化和调度<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
@@ -708,9 +731,9 @@
 <p><strong>Setting the duty cycle</strong></p>
 <p><img alt="image19" src="../../../_images/image191.png"/></p>
 <p><strong>Setting the period and the duty</strong></p>
-<p><img alt="image20" src="../../../_images/image202.png"/></p>
+<p><img alt="image20" src="../../../_images/image203.png"/></p>
 <p><strong>Setting the PWM output to idle</strong></p>
-<p><img alt="image21" src="../../../_images/image213.png"/></p>
+<p><img alt="image21" src="../../../_images/image214.png"/></p>
 <p><strong>Getting the PWM Output state</strong></p>
 <p><img alt="image22" src="../../../_images/image222.png"/></p>
 <p><strong>Using the PWM notifications</strong></p>
@@ -787,6 +810,7 @@ every reset.</p></td>
 </section>
 <section id="id5">
 <h2 id="id5"><span class="section-number">3.6.5.5. </span>多核支持<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<p>PWM仅有一个IP，因此不支持同时使用多核，但可实现单核换核运行，在EB配置时，“Pwm Core operating Id”参数选择指定运行的核心，并需要在对应的核上调用初始化等驱动接口。在非指定核上调用驱动接口时，接口不生效。</p>
 </section>
 <section id="id6">
 <h2 id="id6"><span class="section-number">3.6.5.6. </span>其它<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>

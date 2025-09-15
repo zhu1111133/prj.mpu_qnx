@@ -1,1338 +1,1139 @@
 Security API
-===============
+===========================================================================
 
-Hbkm API Interface
----------------------
+.. _hb_crypto_api:
 
-Header file: hb_keymaster.h
+libhb_crypto API
+------------------------------------------------------------------------
 
-Linked libraries: libhbkm.so libkeyutils.so
+Header File: hb_crypto.h
 
-.. _hbkm_error_code:
+Library: libhb_crypto.so.1
 
-hbkm error code
-~~~~~~~~~~~~~~~~~~
+Description:
 
-.. code:: c
+libhb_crypto.so.1 provides interfaces to call the following J6X hardware encryption engine algorithms: GMAC, ECIES, SM9, and TRNG.
 
-        #define HBKM_OK 0 /* No error */
-        #define HBKM_ERR_GENERIC -1 /* General error */
-        #define HBKM_ERR_ACCES -2 /* Permission denied */
-        #define HBKM_ERR_BADMSG -3 /* Not a data message */
-        #define HBKM_ERR_DQUOT -4 /* Quota exceeded */
-        #define HBKM_ERR_FAULT -5 /* Operation failed ,please check input param*/
-        #define HBKM_ERR_INVAL -6 /* Invalid argument */
-        #define HBKM_ERR_KEYEXPIRED -7 /* Key has expired */
-        #define HBKM_ERR_KEYREJECTED -8 /* Key was rejected by service */
-        #define HBKM_ERR_KEYREVOKED -9 /* Key has been revoked */
-        #define HBKM_ERR_NOKEY -10 /* Required key or keying not available */
-        #define HBKM_ERR_NOMEM -11 /* Out of memory */
-        #define HBKM_ERR_NOFACILITY -12 /* Some facility needed to complete the requested operation is not available. */
-        #define HBKM_ERR_NOTKEYRING -13 /* One of the keyrings is a valid key that isn't a keyring */
-        #define HBKM_ERR_OPNOTSUPP -14 /* The key type does not support the operation */
-        #define HBKM_ERR_OVERFLOW -15 /* Value too large for defined data type */
-        #define HBKM_ERR_PERIOD -16 /* Type started with period(.) or type was keyring and description started with period.*/
-        #define HBKM_ERR_BUFSHORT -17 /* Input buffer was too short */
-        #define HBKM_ERR_KEYTYPE -18 /* Key type was error when add key */
-        #define HBKM_ERR_KEYNOLINK -19 /* Key was not link to the keyring*/
-        #define HBKM_ERR_SECSAVSUC 0 /* Secure save operation success*/
+GMAC supports AES and SM4.
 
-Hbkm API Interface Limitations
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ECIES (Elliptic Curve Integrated Encryption Scheme) follows the ANSI X9.63 standard and supports the following curve types: NIST-P-256, NIST-P-384, and NIST-P-521.
 
-- It is not recommended to frequently create asymmetric keys in a short period of time using the hbkm_add_key interface. The creation of asymmetric keys takes a long time and may cause creation anomalies.
+The SM9 algorithm is an elliptic curve public-key cryptographic algorithm based on bilinear pairing, issued by the State Cryptography Administration of China. As an IBC (Identity-Based Cryptography) algorithm, it supports encryption/decryption, digital signature/verification, and key agreement.
 
-- It is not recommended to frequently cycle through the operations of creating and deleting keys in a short period of time. Since deleting a key is an asynchronous operation, it may lead to the failure of key creation.
+.. _libhb_crypto error code:
 
-hbkm_add_key
-~~~~~~~~~~~~~~~
+**Error Codes**
 
-【Function Declaration】
-
-key_serial_t hbkm_add_key(const char \*type, const char
-\*description, const void \*payload, size_t plen, key_serial_t
-ringid);
-
-【Function Description】
-
-Create or update a key of a given key type, and return the key id of that key.
-
-(1) If the option is of the new type, a key of the given key type is created on the given keyring, and the name of the key is specified by the description.
-
-(2) If the option is of the load type, a new key is imported on the given keyring, and the data of the key is specified by the payload. The currently supported imported key payload must be a key exported from TEE, and this payload will be encrypted by KEK before being exported from TEE.
-
-【Parameter Description】
-
-- [IN] const char \*type: Key type, currently only supports the fixed value "secure-key".
-
-- [IN] const char \*description: Description of the key, the value can be a custom string.
-
-- [IN] const void \*payload: Option for the "secure key add" interface.
-
-..
-
-The option value is:
-
-(1)new [keylen] keytype=[type]
-
-Example: new 1024 keytype= A1000030
-
-1024 specifies the key length, keytype specifies the type of the key, see below for the definition of the key type.
-
-(2)load [data]
-
-Example: load [data]
-
-Where data is the actual key payload, the payload must be a TEE key previously read through the read interface.
-
-Key type definition:
-
-.. code:: text
-
-   ES A0000010
-   ES A0000011
-   ES3 A0000013
-   M4 A0000014
-   MAC_SHA1 A0000002
-   MAC_SHA256 A0000004
-   MAC_SHA512 A0000006
-   MAC_SM3 A0000007
-   SA KEYPAIR A1000030
-   CDSA KEYPAIR A1000041
-   D25519 KEYPAIR A1000043
-   25519 KEYPAIR A1000044
-   M2 DSA KEYPAIR A1000045
-   M2 PKE KEYPAIR A1000047
-
-- [IN] size_t plen: The length of the option input when creating a key. When importing a key, it is the length of the payload to be imported.
-
-- [IN] key_serial_t ringid: The id of the keyring, currently supports user keyring, this value is -4.
-
-【Return Value】
-
-- Success: The key id of the key.
-
-- Failure: Returns an error code, refer to :ref:`hbkm error code <hbkm_error_code>`.
-
-【Example Code】
 
 .. code:: c
 
-   #include <hb_keymaster.h>
-   #include <keyutil.h>
-   key_serial_t key_id;
-   const char * pload = "new 1024 keytype=0xA1000030";
-   int plen = strlen(pload);
-   key_id = hbkm_add_key("secure-key", "RSA KEYPAIR", pload, plen,
-      KEY_SPEC_USER_KEYRING);
-   if (key_id <= 0) {
-      printf("hbkm add key fail\n");
-   }
-   return key_id;
+   #define TEEC_SUCCESS                       0x00000000
+   #define TEEC_ERROR_STORAGE_NOT_AVAILABLE   0xF0100003
+   #define TEEC_ERROR_GENERIC                 0xFFFF0000
+   #define TEEC_ERROR_ACCESS_DENIED           0xFFFF0001
+   #define TEEC_ERROR_CANCEL                  0xFFFF0002
+   #define TEEC_ERROR_ACCESS_CONFLICT         0xFFFF0003
+   #define TEEC_ERROR_EXCESS_DATA             0xFFFF0004
+   #define TEEC_ERROR_BAD_FORMAT              0xFFFF0005
+   #define TEEC_ERROR_BAD_PARAMETERS          0xFFFF0006
+   #define TEEC_ERROR_BAD_STATE               0xFFFF0007
+   #define TEEC_ERROR_ITEM_NOT_FOUND          0xFFFF0008
+   #define TEEC_ERROR_NOT_IMPLEMENTED         0xFFFF0009
+   #define TEEC_ERROR_NOT_SUPPORTED           0xFFFF000A
+   #define TEEC_ERROR_NO_DATA                 0xFFFF000B
+   #define TEEC_ERROR_OUT_OF_MEMORY           0xFFFF000C
+   #define TEEC_ERROR_BUSY                    0xFFFF000D
+   #define TEEC_ERROR_COMMUNICATION           0xFFFF000E
+   #define TEEC_ERROR_SECURITY                0xFFFF000F
+   #define TEEC_ERROR_SHORT_BUFFER            0xFFFF0010
+   #define TEEC_ERROR_EXTERNAL_CANCEL         0xFFFF0011
+   #define TEEC_ERROR_TARGET_DEAD             0xFFFF3024
+   #define TEEC_ERROR_STORAGE_NO_SPACE        0xFFFF3041
 
-hbkm_invalidate
-~~~~~~~~~~~~~~~~~~
 
-【Function Declaration】
+.. _libhb_crypto data structure definition:
 
-long hbkm_invalidate(key_serial_t id);
+**Data Structure Definitions**
 
-【Function Description】
-
-Invalidate a key. Once this interface is called, the key will be immediately removed from all keyrings, and it will be deleted after calling hbkm_reap.
-
-.. attention::
-
-   The caller needs to have search permissions for the key.
-
-【Parameter Description】
-
-- [IN] key_serial_t id: key id.
-
-【Return Value】
-
-- Success: HBKM_OK.
-
-- Failure: Returns an error code, refer to :ref:`hbkm error code <hbkm_error_code>`.
-
-【Example Code】
 
 .. code:: c
 
-   #include <hb_keymaster.h>
-   #include <keyutil.h>
+   #define TA_ALGO_AES_GMAC                0x100
+   #define TA_ALGO_SM4_GMAC                0x101
 
-   key_serial_t key_id;  /* Set key_id to the id of the key to be operated on */
-   long ret;
-   ret = hbkm_invalidate(key_id);
-   if (ret != HBKM_OK) {
-      printf("hbkm invalidate fail\n");
-   }
-   return ret;
+   #define TA_ALGO_ECIES_P256              0x100
+   #define TA_ALGO_ECIES_P384              0x101
+   #define TA_ALGO_ECIES_P521              0x102
 
-hbkm_update_key
-~~~~~~~~~~~~~~~~~~
+   #define TA_ALGO_SM9_PKE                 0x100
+   #define TA_ALGO_SM9_DSA                 0x101
+   #define TA_ALGO_SM9_KEP                 0x102
 
-【Function Declaration】
+   struct hb_crypto_st {
+      TEEC_Context ctx;              /**< represents a connection between CA and TEE */
+      TEEC_Session sess;             /**< represents a connection between CA and TA */
+   };
 
-long hbkm_update_key(key_serial_t id, const void \*payload, size_t
-plen);
+   enum op_mode {
 
-【Function Description】
+      EN_MODE_ENCRYPT = 0,        /**< encrypt */
+      EN_MODE_DECRYPT = 1,        /**< decrypt */
+      EN_MODE_SIGN = 2,           /**< sign */
+      EN_MODE_VERIFY = 3,         /**< verify */
+      EN_MODE_MAC = 4,            /**< hmac、gmac、cmac */
+      EN_MODE_DIGEST = 5,         /**< hash */
+      EN_MODE_DERIVE = 6          /**< key exchange */
+   };
 
-Update the content of a key, the content of the key is specified by the payload.
+   enum hash_algo {
+      TA_ALGO_SHA224 = 0,
+      TA_ALGO_SHA256,
+      TA_ALGO_SHA384,
+      TA_ALGO_SHA512,
+      TA_ALGO_SHA3_224,
+      TA_ALGO_SHA3_256,
+      TA_ALGO_SHA3_384,
+      TA_ALGO_SHA3_512,
+      TA_ALGO_SM3,
+   };
 
-(1) This operation requires the caller to have write permissions for the key.
+   typedef struct hb_gmac_config {
+      uint32_t             algo;            /**< gmac algo, TA_ALGO_AES_GMAC/TA_ALGO_SM4_GMAC */
+      uint8_t              *key;            /**< key id, provided by key management module */
+      uint8_t              *iv;             /**< IV data */
+      uint32_t             keylen;          /**< key length, keylen = sizeof(key_id) */
+      uint32_t             ivlen;           /**< iv length, only support 12 */
+      uint8_t              reserve[4];      /**< reserved */
+   } hb_gmac_config;
 
-(2) For keys that do not allow content changes, you need to clear their write permissions when initializing the key. Different from the load operation in hbkm_add_key:
+   struct ecies_param_t {
+      enum hash_algo       kdf_hash_mode;         /**< ecies kdf hash mode */
+      enum hash_algo       hmac_hash_mode;        /**< ecies mac hash mode */
+      uint8_t              *kdf_share_info_data;  /**< share info data used by kdf */
+      uint8_t              *hmac_share_info_data; /**< share info data used by hmac */
+      size_t               kdf_share_info_len;    /**< kdf share info data length, range: [0, 1024] */
+      size_t               hmac_share_info_len;   /**< hmac share info data length, range: [0, 1024] */
+      size_t               hmac_key_len;          /**< hmac key length, range: [10, 128] */
+   };
 
-    #. This interface will update the content of an existing key.
+   typedef struct hb_ecies_config {
+      uint32_t             algo;               /**< ecies algo, include TA_ALGO_ECIES_P256/TA_ALGO_ECIES_P384/TA_ALGO_ECIES_P521 */
+      enum op_mode         mode;               /**< operation mode, encrypt or decrypt */
+      uint8_t              *key;               /**< key id, provided by key management module */
+      uint32_t             keylen;             /**< key length, keylen = sizeof(key_id) */
+      struct ecies_param_t ecies_param;        /**< ecies encrypt/decrypt params, follow ANSI X9.63 standard */
+      uint8_t              reserve[4];         /**< reserved */
+   } hb_ecies_config;
 
-    #. The load operation of hbkm_add_key will create a new key and use the given payload as the content of the key.
+   #define SM9_INITIATOR        0             /**< initiator role of SM9 key exchange */
+   #define SM9_RESPONDER        1             /**< responder role of SM9 key exchange */
 
-【Parameter Description】
+   typedef struct hb_sm9_config {
+      uint32_t             algo;              /**< sm9 algo */
+      enum op_mode         mode;              /**< operation mode, encrypt or decrypt, sign or verify, derive */
+      uint8_t              *master_key;       /**< master key id, provided by key management module */
+      uint8_t              *id;               /**< id buffer, for sm9 encrypt/sign/derive */
+      uint32_t             master_keylen;     /**< master key length, keylen = sizeof(key_id) */
+      size_t               id_len;            /**< id length, range: [1, 8192) */
+      uint8_t              reserve[4];        /**< reserved */
+   } hb_sm9_config;
 
-- [IN] key_serial_t id: key id.
+   typedef struct sm9_kep_param_t {
+      int                 role;              /**< api user role, SM9_INITIATOR/SM9_RESPONDER */
+      uint8_t             *own_eph_key;      /**< own ephemeral key id, provided by key management module */
+      uint8_t             *peer_eph_key;     /**< peer ephemeral key id, provided by key management module */
+      uint32_t            own_eph_keylen;    /**< own ephemeral key length, keylen = sizeof(key_id) */
+      uint32_t            peer_eph_keylen;   /**< peer ephemeral key length, keylen = sizeof(key_id) */
+      uint8_t             *peer_id;          /**< peer id buffer */
+      size_t              peer_idlen;        /**< peer id length, range: [1, 8192) */
+   } sm9_kep_param;
 
-- [IN] const void \*payload: The payload data of the key.
 
-- [IN] size_t plen: The total length of the payload.
 
-【Return Value】
+hb_crypto_gmac_generate
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-- Success: HBKM_OK.
+[Function Declaration]
 
-- Failure: Returns an error code, refer to :ref:`hbkm error code <hbkm_error_code>`.
+TEEC_Result hb_crypto_gmac_generate(hb_gmac_config \*gmac_config,
 
-【Example Code】
+uint8_t \*message, size_t msg_len, uint8_t \*mac, size_t \*mac_len);
 
-.. code:: c
+[Parameter Description]
 
-   #include <hb_keymaster.h>
-   #include <keyutil.h>
+[IN]
+gmac_config: Parameters for the GMAC algorithm, including algorithm type, IV, key, etc. Refer to :ref:`Data Structure Definitions <libhb_crypto data structure definition>`.
 
-   key_serial_t key_id;  /* Set key_id to the id of the key to be operated on */
-   long ret;
-   long paystrlen;
-   char data[1024];
-   size_t buflen = 1024;
-   char ascbuf[2048] = {0};
+[IN] message: Address of the data.
 
-   ret = hbkm_read(key_id, data, buflen);
-   if (ret < 0) {
-      printf("hbkm read key fail\n");
-   }
-   bin2hex(ascbuf, data, ret);
-   paystrlen = snprintf(payload, 1024*2, "%s%s","update ", ascbuf);
-   ret = hbkm_update_key(key_id, payload, paystrlen);
-   if (ret != HBKM_OK) {
-      printf("hbkm update key fail\n");
-   }
-   return ret;
+[IN] msg_len: Length of the data in bytes. Maximum length is 16,384 bytes.
 
-hbkm_revoke_key
-~~~~~~~~~~~~~~~~~~
+[OUT] mac: Output address for the GMAC value.
 
-【Function Declaration】
+[INOUT]
+mac_len: On input, specifies the allocated memory length for the MAC. On output, indicates the actual length of the GMAC value, in bytes.
 
-long hbkm_revoke_key(key_serial_t id);
+[Return Value]
 
-【Function Description】
+TEEC_SUCCESS: Success.
 
-Revoke a key. After this operation, the revoked key cannot be accessed anymore, and the key will be actually deleted after the hbkm_reap operation.
+Others: Refer to :ref:`Error Codes <libhb_crypto error code>`.
 
-.. attention::
+[Feature Description]
 
-   The caller needs to have write or setattr permissions for this key.
+Generates a GMAC. This interface supports both AES and SM4 algorithms.
 
-【Parameter Description】
+[Sample Code]
 
-- [IN] key_serial_t id: key id.
-
-【Return Value】
-
-- Success: HBKM_OK.
-
-- Failure: Returns an error code, refer to :ref:`hbkm error code <hbkm_error_code>`.
-
-【Example Code】
-
-.. code:: c
-
-   #include <hb_keymaster.h>
-   #include <keyutil.h>
-
-   key_serial_t key_id; /* Set key_id to the id of the key to be operated on */
-   long ret;
-   ret = hbkm_revoke_key (key_id);
-   if (ret != HBKM_OK) {
-      printf("hbkm revoke key fail\n");
-   }
-   return ret;
-
-hbkm_chown
-~~~~~~~~~~~~~
-
-【Function Declaration】
-
-long hbkm_chown(key_serial_t id, uid_t uid, gid_t gid);
-
-【Function Description】
-
-Change the owner of a key. This function will modify the owner user and owner group of the key specified by key id to the user and user group specified by uid and gid.
-
-(1) Processes without CAP_SYS_ADMIN permissions cannot change the UID/GID of the key to a UID that is not their own or a group outside their own group list.
-
-(2) This operation requires the caller to have setattr permissions to change the owner of a secure key in TEE.
-
-【Parameter Description】
-
-- [IN] key_serial_t id: key id.
-
-- [IN] uid_t uid: The new user id for this key.
-
-- [IN] gid_t gid: The new group id for this key.
-
-.. attention::
-
-   If either uid or gid in the parameters is -1, this operation will not take effect.
-
-【Return Value】
-
-- Success: HBKM_OK
-
-- Failure: Returns an error code, refer to :ref:`hbkm error code <hbkm_error_code>`
-
-【Example Code】
 
 .. code:: c
 
-   #include <hb_keymaster.h>
-   #include <keyutil.h>
+   TEEC_Result ret;
+   uint8_t gmac[16];
+   hb_gmac_config gmac_config;
+   key_serial_t keyid;
+   uint8_t iv[12];
+   uint8_t *message;
+   size_t msg_len;
 
-   key_serial_t key_id; /* Set key_id to the id of the key to be operated on */
-   long ret;
-   uid_t uid = 1;
-   gid_t gid = 1;
-   ret = hbkm_chown(key_id, uid, gid);
-   if (ret != HBKM_OK) {
-      printf("hbkm chown fail\n");
+   /* Initialize parameters */
+
+   gmac_config.algo = TA_ALGO_AES_GMAC;
+   gmac_config.key = (uint8_t *)&keyid;
+   gmac_config.keylen = sizeof(keyid);
+   gmac_config.iv = iv;
+   gmac_config.ivlen= sizeof(iv);
+   size_t gmac_len = sizeof(gmac);
+
+   ret = hb_crypto_gmac_generate(&gmac_config, message, msg_len, gmac, &gmac_len);
+   if (ret != TEEC_SUCCESS) {
+       printf("%s %d: gmac generate fail\n", __func__, __LINE__);
    }
-   return ret;
 
-hbkm_setperm
-~~~~~~~~~~~~~~~
-
-【Function Declaration】
-
-long hbkm_setperm(key_serial_t id, key_perm_t perm);
-
-【Function Description】
-
-Modify the permissions of a key. The permissions of a key are defined by a 32-bit value, which is divided into four groups, each containing 8 bits.
-
-(1) The four groups are defined as follows:
-
-bit0 - bit7: other permissions
-
-bit8 - bit15: group permissions
-
-bit16 - bit23: user permissions
-
-bit24 - bit31: process permissions
-
-(2) There are 6 bits in each group that are actually used. From low to high, they represent the following permission values:
-
-view: Can view the attributes of the key, including description information, key type, access permissions.
-
-read: Can read the content of the key.
-
-write: Can update the content of the key, can revoke the key.
-
-search: The key can be found through the search operation.
-
-link: Can establish a link between the key and the keyring.
-
-setattr: Can modify the owner and security label of the key.
-
-(3) The caller needs to have the setattr permission of the key.
-
-【Parameter Description】
-
-- [IN] key_serial_t id: key id.
-
-- [IN] key_perm_t perm: Setting the permissions of a key.
-
-【Return Value】
-
-- Success: HBKM_OK.
-
-- Failure: Returns an error code, refer to :ref:`hbkm error code <hbkm_error_code>`.
-
-【Example Code】
-
-.. code:: c
-
-   #include <hb_keymaster.h>
-   #include <keyutil.h>
-
-   key_serial_t key_id; /* Set key_id to the id of the key to be operated on */
-   long ret;
-   key_perm_t perm = 0x1f3f0000;
-   ret = hbkm_setperm(key_id, perm);
-   if (ret != HBKM_OK) {
-      printf("hbkm setperm fail\n");
-   }
-   return ret;
-
-hbkm_describe
-~~~~~~~~~~~~~~~~
-
-【Function Declaration】
-
-long hbkm_describe(key_serial_t id, char \*buffer, size_t buflen);
-
-【Function Description】
-
-This function is used to get the description information of a secure key. The description information includes:
-
-(1) Key type
-
-(2) Key permissions
-
-(3) The uid and gid of the key owner
-
-(4) The key type to which the key belongs
-
-(5) Key description information
-
-This operation requires the view permission of the key.
-
-【Parameter Description】
-
-- [IN] key_serial_t id: key id.
-
-- [OUT] char \*buffer: Used to return the read key description information.
-
-- [IN] size_t buflen: Length of the buffer.
-
-【Return Value】
-
-- Success: Returns the length of the data put into the buffer. If the buffer is NULL, it returns the required buffer size, but does not transfer data to the buffer.
-
-- Failure: Returns an error code, refer to :ref:`hbkm error code <hbkm_error_code>`.
-
-【Example Code】
-
-.. code:: c
-
-   #include <hb_keymaster.h>
-   #include <keyutil.h>
-
-   key_serial_t key_id; /* Set key_id to the id of the key to be operated on */
-   long ret;
-   char buffer[1024];
-   size_t buflen = 1024;
-   ret = hbkm_describe(key_id, buffer, buflen);
-   if (ret <= 0) {
-      printf("hbkm describe fail\n");
-   }
-   return ret;
-
-hbkm_clear
-~~~~~~~~~~~~~
-
-【Function Declaration】
-
-long hbkm_clear(key_serial_t ringid);
-
-【Function Description】
-
-Clear all keys contained in a keyring.
-
-This operation requires write permission for the keyring.
-
-【Parameter Description】
-
-- [IN] key_serial_t ringid: keyring id.
-
-【Return Value】
-
-- Success: HBKM_OK.
-
-- Failure: Returns an error code, refer to :ref:`hbkm error code <hbkm_error_code>`.
-
-【Example Code】
-
-.. code:: c
-
-   #include <hb_keymaster.h>
-   #include <keyutil.h>
-
-   long ret;
-   ret = hbkm_clear(KEY_SPEC_USER_KEYRING);
-   if (ret != HBKM_OK) {
-      printf("hbkm clear fail\n");
-   }
-   return ret;
-
-hbkm_search
-~~~~~~~~~~~~~~
-
-【Function Declaration】
-
-long hbkm_search(key_serial_t ringid, const char \*type, const char
-\*description, key_serial_t destringid);
-
-【Function Description】
-
-Recursively search the keyring specified by ringid, looking for a key that matches the type and description. If found, link it to the keyring specified by destringid.
-
-(1) The search operation requires both the search permission of the source keyring and the key being searched.
-
-(2) The link operation requires the link permission of the key and the write permission of the destination keyring.
-
-【Parameter Description】
-
-- [IN] key_serial_t ringid: keyring id.
-
-- [IN] const char \*type: key type.
-
-- [IN] const char \*description: Key description information.
-
-- [IN] key_serial_t destringid: Destination keyring id, this parameter is optional, if you do not want to specify this parameter, you can set it to 0.
-
-【Return Value】
-
-- Success: Returns the keyid of the found key.
-
-- Failure: Returns an error code, refer to :ref:`hbkm error code <hbkm_error_code>`.
-
-【Example Code】
-
-.. code:: c
-
-   #include <hb_keymaster.h>
-   #include <keyutil.h>
-
-   key_serial_t key_id;
-   long ret;
-   const char * pload = "new 1024 keytype=0xA1000030";
-   int plen = strlen(pload);
-   key_id = hbkm_add_key("secure-key", "RSA KEYPAIR", pload, plen, KEY_SPEC_USER_KEYRING);
-   if (key_id <= 0) {
-      printf("hbkm add key fail\n");
-   }
-   ret = hbkm_search(KEY_SPEC_USER_KEYRING, "secure-key", "RSA KEYPAIR", KEYRING_ATTACHED);
-   if (ret <= 0) {
-      printf("hbkm search fail\n");
-   }
-   return ret;
-
-hbkm_read
-~~~~~~~~~~~~
-
-【Function Declaration】
-
-long hbkm_read(key_serial_t id, char \*buffer, size_t buflen);
-
-【Function Description】
-
-This function is used to read the payload of a secure key. The secure key payload read from TEE is encrypted and can only be imported into the secure key of the same chip through the load or update interface.
-
-The caller needs to have the read or search permission of the key.
-
-【Parameter Description】
-
-- [IN] key_serial_t id: key id.
-
-- [OUT] char \*buffer: Used to return the read key content, this content can be imported into the secure key of the same chip through the load interface of hbkm_add_key or hbkm_update_key.
-
-- [IN] size_t buflen: Length of the buffer.
-
-【Return Value】
-
-- Success: Returns the length of the data put into the buffer. If the buffer is NULL, it will return the required buffer size.
-
-- Failure: Returns an error code, refer to :ref:`hbkm error code <hbkm_error_code>`.
-
-【Example Code】
-
-.. code:: c
-
-   #include <hb_keymaster.h>
-   #include <keyutil.h>
-
-   key_serial_t key_id;  /* Set key_id to the id of the key to be operated on */
-   long ret;
-   char data[1024];
-   size_t buflen = 1024;
-   long ret = hbkm_read(key_id, data, buflen);
-   if (ret <= 0) {
-      printf("hbkm read key fail\n");
-   }
-   return ret;
-
-hbkm_pubkey_read
-~~~~~~~~~~~~~~~~~~~
-
-【Function Declaration】
-
-long hbkm_pubkey_read(key_serial_t id, char \*buffer, size_t buflen);
-
-【Function Description】
-
-This function is used to read the public key payload of the secure key in TEE. The exported payload format is in PEM format.
-
-.. attention::
-
-   The caller needs to have the read or search permission of the key, and the key must be an asymmetric key.
-
-【Parameter Description】
-
-- [IN] key_serial_t id: key id.
-
-- [OUT] char \*buffer: Used to return the read key content.
-
-- [IN] size_t buflen: Length of the buffer.
-
-【Return Value】
-
-- Success: Returns the length of the data put into the buffer. If the buffer is NULL, it will return the required buffer size.
-
-- Failure: Returns an error code, refer to :ref:`hbkm error code <hbkm_error_code>`.
-
-【Example Code】
-
-.. code:: c
-
-   #include <hb_keymaster.h>
-   #include <keyutil.h>
-
-   key_serial_t key_id;  /* Set key_id to the id of the key to be operated on */
-   long ret;
-   char data[1024];
-   size_t buflen = 1024;
-   long ret = hbkm_pubkey_read(key_id, data, buflen);
-   if (ret <= 0) {
-      printf("hbkm pubkey read key fail\n");
-   }
-   return ret;
-
-hbkm_reap
-~~~~~~~~~~~~
-
-【Function Declaration】
-
-long hbkm_reap(void);
-
-【Function Description】
-
-This function is used to clear the currently invalid keys. After this operation is completed, the keys will be actually deleted from the keyring.
-
-【Parameter Description】
-
-- [IN] void.
-
-【Return Value】
-
-- Success: HBKM_OK.
-
-- Failure: Returns an error code, refer to :ref:`hbkm error code <hbkm_error_code>`.
-
-【Example Code】
-
-.. code:: c
-
-   #include <hb_keymaster.h>
-   #include <keyutil.h>
-
-   long ret;
-   long ret = hbkm_reap();
-   if (ret != HBKM_OK) {
-      printf("hbkm reap fail\n");
-   }
-   return ret;
-
-hbkm_set_timeout
-~~~~~~~~~~~~~~~~~~~
-
-【Function Declaration】
-
-long hbkm_set_timeout(key_serial_t id, unsigned timeout);
-
-【Function Description】
-
-This function is used to set the timeout of the secure key, where timeout is the number of seconds elapsed from the current time.
-
-.. attention::
-
-   The caller needs to have the setattr permission of the key.
-
-【Parameter Description】
-
-- [IN] key_serial_t id: key id.
-
-- [IN] unsigned timeout: The timeout of the key, in seconds.
-
-【Return Value】
-
-- Success: HBKM_OK
-
-- Failure: Returns an error code, refer to :ref:`hbkm error code <hbkm_error_code>`.
-
-【Example Code】
-
-.. code:: c
-
-   #include <hb_keymaster.h>
-   #include <keyutil.h>
-
-   key_serial_t key_id;  /* Set key_id to the id of the key to be operated on */
-   long ret;
-   ret = hbkm_set_timeout(key_id, 3);
-   if (ret != HBKM_OK) {
-      printf("hbkm set timeout fail\n");
-   }
-   return ret;
-
-hbkm_key_unlink
-~~~~~~~~~~~~~~~~~~
-
-【Function Declaration】
-
-long hbkm_key_unlink(key_serial_t id, key_serial_t ringid);
-
-【Function Description】
-
-This function is used to remove the link from the key to the keyring.
-
-.. attention::
-
-   The caller needs to have write permission for the keyring.
-
-【Parameter Description】
-
-- [IN] key_serial_t id: key id.
-
-- [IN] key_serial_t ringid: The id of the keyring where the key is located.
-
-【Return Value】
-
-- Success: HBKM_OK
-
-- Failure: Returns an error code, refer to :ref:`hbkm error code <hbkm_error_code>`.
-
-【Example Code】
-
-.. code:: c
-
-   #include <hb_keymaster.h>
-   #include <keyutil.h>
-   key_serial_t key_id;  /* Set key_id to the id of the key to be operated on */
-   long ret;
-   ret = hbkm_key_unlink(key_id, KEY_SPEC_USER_KEYRING);
-   if (ret != HBKM_OK) {
-      printf("hbkm unlink key fail\n");
-   }
    return ret;
 
 
-hbkm_get_security
-~~~~~~~~~~~~~~~~~~~~
+hb_crypto_ecies_encrypt
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-【Function Declaration】
+[Function Declaration]
 
-long hbkm_get_security(key_serial_t id, char \*buffer, size_t
-buflen);
+TEEC_Result hb_crypto_ecies_encrypt(hb_ecies_config \*ecies_config,
 
-【Function Description】
+uint8_t \*in, size_t inlen, uint8_t \*out, size_t \*outlen);
 
-This function is used to get the security context of a secure key, i.e., the security permission related information of the kernel LSM.
+[Parameter Description]
 
-.. attention::
+[IN]
+ecies_config: ECIES algorithm parameters, including curve type, operation mode, key, etc. Refer to :ref:`Data Structure Definitions <libhb_crypto data structure definition>`.
 
-   The caller needs to have the view permission of the key.
+[IN] in: Address of the plaintext.
 
-【Parameter Description】
+[IN] inlen: Length of the plaintext, ranging from 1 to 16,384 bytes.
 
-- [IN] key_serial_t id: key id.
+[OUT] out: Address of the ciphertext.
 
-- [OUT] char \*buffer: Used to return LSM information.
+[INOUT]
+outlen: On input, specifies the allocated memory length for out. On output, indicates the actual length of the ciphertext in out, in bytes. The output length may vary depending on the curve type or HMAC type.
 
-- [IN] size_t buflen: Length of the buffer.
+[Return Value]
 
-【Return Value】
+TEEC_SUCCESS: Success.
 
-- Success: Returns the length of the data put into the buffer.
+Others: Refer to :ref:`Error Codes <libhb_crypto error code>`.
 
-- Failure: Returns an error code, refer to :ref:`hbkm error code <hbkm_error_code>`.
+[Feature Description]
 
-【Example Code】
+ECIES encryption interface.
+
+[Sample Code]
+
 
 .. code:: c
 
-   #include <hb_keymaster.h>
-   #include <keyutil.h>
+   TEEC_Result ret;
+   hb_ecies_config ecies_config;
+   key_serial_t keyid;
+   uint8_t *plain;
+   size_t plain_len;
+   uint8_t *cipher;
+   size_t cipher_len;
+   uint8_t *kdf_share_info_data;
+   size_t kdf_share_info_len;
+   uint8_t *hmac_share_info_data;
+   size_t hmac_share_info_len;
+   size_t hmac_key_len;
 
-   key_serial_t key_id;  /* Set key_id to the id of the key to be operated on */
-   long ret;
-   char data[1024];
-   size_t buflen = 1024;
-   long ret = hbkm_get_security(key_id, data, buflen);
-   if (ret <= 0) {
-      printf("hbkm get security fail\n");
+   /* Initialize parameters */
+
+   ecies_config.algo = TA_ALGO_ECIES_P256;
+   ecies_config.mode = EN_MODE_ENCRYPT;
+   ecies_config.key = (uint8_t *)&keyid;
+   ecies_config.keylen = sizeof(keyid);
+   ecies_config.ecies_param.kdf_hash_mode = TA_ALGO_SHA224;
+   ecies_config.ecies_param.hmac_hash_mode = TA_ALGO_SHA224;
+   ecies_config.ecies_param.kdf_share_info_data = kdf_share_info_data;
+   ecies_config.ecies_param.hmac_share_info_data = hmac_share_info_data;
+   ecies_config.ecies_param.kdf_share_info_len = kdf_share_info_len;
+   ecies_config.ecies_param.hmac_share_info_len = hmac_share_info_len;
+   ecies_config.ecies_param.hmac_key_len = hmac_key_len;
+
+   ret = hb_crypto_ecies_encrypt(&ecies_config, plain, plain_len, cipher, &cipher_len);
+   if (ret != TEEC_SUCCESS) {
+       printf("%s %d: ecies encrypt fail\n", __func__, __LINE__);
    }
+
    return ret;
 
 
-hbkm_pkey_query
-~~~~~~~~~~~~~~~~~~
+hb_crypto_ecies_decrypt
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-【Function Declaration】
+[Function Declaration]
 
-long hbkm_pkey_query(key_serial_t key_id, const char \*info, struct
-keyctl_pkey_query \*result);
+TEEC_Result hb_crypto_ecies_decrypt(hb_ecies_config \*ecies_config,
 
-【Function Description】
+uint8_t \*in, size_t inlen, uint8_t \*out, size_t \*outlen);
 
-This function is used to query the attribute information of a secure key asymmetric key.
+[Parameter Description]
 
-.. attention::
+[IN]
+ecies_config: ECIES algorithm parameters, including curve type, operation mode, key, etc. Refer to :ref:`Data Structure Definitions <libhb_crypto data structure definition>`.
 
-   This interface can only be used to operate asymmetric keys.
+[IN] in: Address of the ciphertext.
 
-【Parameter Description】
+[IN] inlen: Length of the plaintext. The maximum length is 16,581 bytes, which may vary depending on the curve type and HMAC type.
 
-- [IN] key_serial_t key_id: key id.
+[OUT] out: Address of the plaintext.
 
-- [IN] const char \*info: Specifies the option to query the key, this option is in the format of key=value.
+[INOUT]
+outlen: On input, specifies the allocated memory length for out. On output, indicates the actual length of the plaintext in out, in bytes.
 
-  The supported options are in the format of enc=algo, used to specify the algorithm type, the currently supported algo definitions are as follows:
+[Return Value]
 
-  rsa-v1_5-es-tee    
+TEEC_SUCCESS: Success.
 
-  rsa-v1_5-sha1-tee    
+Others: Refer to :ref:`Error Codes <libhb_crypto error code>`.
 
-  rsa-v1_5-sha256-tee    
+[Feature Description]
 
-  rsa-v1_5-sha512-tee    
+ECIES decryption interface.
 
-  rsa-oaep-sha1-tee    
+[Sample Code]
 
-  rsa-oaep-sha256-tee    
-
-  rsa-oaep-sha512-tee    
-
-  rsa-pss-sha1-tee    
-
-  rsa-pss-sha256-tee    
-
-  rsa-pss-sha512-tee    
-
-  ecdsa-p192-tee    
-
-  ecdsa-p256-tee    
-
-  ecdsa-p521-tee    
-
-  ed25519-tee    
-
-  sm2-pke-tee    
-
-  sm2-dsa-sm3-tee
-
-- [OUT] struct keyctl_pkey_query \*result: The queried attribute information.
-
-  The attribute information includes the following content:
-
-  (1) Key size of the key
-  
-  (2) Maximum input data length supported
-  
-  (3) Maximum signature data length supported
-  
-  (4) Maximum encryption data length supported
-  
-  (5) Maximum decryption data length supported
-  
-  (6) The pkey operations supported by this key, used to indicate one or several of the operations such as encryption, decryption, signature, and verification.
-
-【Return Value】
-
-- Success: HBKM_OK.
-
-- Failure: Returns an error code, refer to :ref:`hbkm error code <hbkm_error_code>`.
-
-【Example Code】
-
-Refer to :ref:`hbkm_pkey_encrypt <hbkm_pkey_encrypt>` and :ref:`hbkm_pkey_sign <hbkm_pkey_sign>`.
-
-hbkm_pkey_encrypt
-~~~~~~~~~~~~~~~~~~~~
-
-【Function Declaration】
-
-long hbkm_pkey_encrypt(key_serial_t key_id, const char \*info, const
-void \*data, size_t data_len, void \*enc, size_t enc_len);
-
-【Function Description】
-
-This function is used for asymmetric encryption operations based on secure key.
-
-.. attention::
-
-   This interface only supports asymmetric keys.
-
-【Parameter Description】
-
-- [IN] key_serial_t key_id: key id.
-
-- [IN] const char \*info: Specifies the encryption options, this option is in the format of key=value.
-
-The supported options are enc=algo, used to specify the algorithm type, the currently supported algo definitions are as follows:
-
-rsa-v1_5-es-tee
-
-rsa-oaep-sha1-tee
-
-rsa-oaep-sha256-tee
-
-rsa-oaep-sha512-tee
-
-sm2-pke-tee
-
-- [IN] const void \*data: The plaintext input.
-
-- [IN] size_t data_len: Length of the plaintext data.
-
-- [OUT] void \*enc: Output buffer for the ciphertext.
-
-- [IN] size_t enc_len: Length of the ciphertext buffer.
-
-【Return Value】
-
-- Success: Returns the length of the data written to the output buffer.
-
-- Failure: Returns an error code, refer to :ref:`hbkm error code <hbkm_error_code>`.
-
-.. _hbkm_pkey_encrypt:
-
-【Example Code】
 
 .. code:: c
 
-   #include <hb_keymaster.h>
-   #include <keyutil.h>
+   TEEC_Result ret;
+   hb_ecies_config ecies_config;
+   key_serial_t keyid;
+   uint8_t *plain;
+   size_t plain_len;
+   uint8_t *cipher;
+   size_t cipher_len;
+   uint8_t *kdf_share_info_data;
+   size_t kdf_share_info_len;
+   uint8_t *hmac_share_info_data;
+   size_t hmac_share_info_len;
+   size_t hmac_key_len;
 
-   key_serial_t key_id;
-   long ret;
-   struct hbkm_pkey_query result;
-   const char * pload = "new 1024 keytype=0xA1000030";
-   int plen = strlen(pload);
-   key_id = hbkm_add_key("secure-key", "RSA KEYPAIR",  pload, plen, KEY_SPEC_USER_KEYRING);
-   EXPECT_GT(key_id, 0);
-   EXPECT_EQ(hbkm_pkey_query(key_id, "enc=rsa-v1_5-es-tee", &result),  HBKM_OK);
-   char data[] = "123456789sss987654321";
-   size_t datalen = strlen(data);
-   char *buffer = new char[result.max_dec_size];
-   size_t buflen = result.max_dec_size;
-   char *data_decrypt = new char[result.max_enc_size];
-   size_t data_decrypt_len = result.max_enc_size;
-   int enc_len;
+   /* Initialize parameters */
+
+   ecies_config.algo = TA_ALGO_ECIES_P256;
+   ecies_config.mode = EN_MODE_DECRYPT;
+   ecies_config.key = (uint8_t *)&keyid;
+   ecies_config.keylen = sizeof(keyid);
+   ecies_config.ecies_param.kdf_hash_mode = TA_ALGO_SHA224;
+   ecies_config.ecies_param.hmac_hash_mode = TA_ALGO_SHA224;
+   ecies_config.ecies_param.kdf_share_info_data = kdf_share_info_data;
+   ecies_config.ecies_param.hmac_share_info_data = hmac_share_info_data;
+   ecies_config.ecies_param.kdf_share_info_len = kdf_share_info_len;
+   ecies_config.ecies_param.hmac_share_info_len = hmac_share_info_len;
+   ecies_config.ecies_param.hmac_key_len = hmac_key_len;
+
+   ret = hb_crypto_ecies_decrypt(&ecies_config, cipher, cipher_len, plain, &plain_len);
+   if (ret != TEEC_SUCCESS) {
+       printf("%s %d: ecies decrypt fail\n", __func__, __LINE__);
+   }
+
+   return ret;
+
+
+
+hb_crypto_sm9_init
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+TEEC_Result hb_crypto_sm9_init(struct hb_crypto_st \*context,
+hb_sm9_config \*sm9_config);
+
+[Parameter Description]
+
+[IN] context: Context for communication with the TEE.
+
+[IN]
+sm9_config: SM9 algorithm parameters, including algorithm type, operation mode, key, ID, etc. The ID length must be less than 8192 bytes. Refer to :ref:`Data Structure Definitions <libhb_crypto data structure definition>`.
+
+[Return Value]
+
+TEEC_SUCCESS: Success.
+
+Others: Refer to :ref:`Error Codes <libhb_crypto error code>`.
+
+[Feature Description]
+
+SM9 algorithm initialization interface.
+
+[Sample Code]
+
+
+.. code:: c
+
+   TEEC_Result ret;
+   hb_sm9_config sm9_config;
+   key_serial_t masterkeyid;
+   struct hb_crypto_st ctx;
+   hb_sm9_config sm9_config;
+   uint8_t *id;
+   size_t id_len;
+
+   /* Initialize parameters */
+
+   sm9_config.algo = TA_ALGO_SM9_PKE;
+   sm9_config.mode = EN_MODE_ENCRYPT;
+   sm9_config.master_key = (uint8_t *)&masterkeyid;
+   sm9_config.master_keylen = sizeof(masterkeyid);
+   sm9_config.id = id;
+   sm9_config.id_len = id_len;
+
+   ret = hb_crypto_sm9_init(&ctx, &sm9_config);
+   if (ret != TEEC_SUCCESS) {
+       printf("%s %d: sm9 encrypt init fail\n", __func__, __LINE__);
+   }
+
+   return ret;
+
+
+hb_crypto_sm9_destroy
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+void hb_crypto_sm9_destroy(struct hb_crypto_st \*context);
+
+[Parameter Description]
+
+[IN] context: Context for communication with the TEE.
+
+[Return Value]
+
+None.
+
+[Feature Description]
+
+SM9 algorithm resource release interface.
+
+[Sample Code]
+
+
+.. code:: c
+
+   struct hb_crypto_st ctx;
+
+   hb_crypto_sm9_destroy(&ctx);
+
+   return;
+
+
+hb_crypto_sm9_encrypt
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+TEEC_Result hb_crypto_sm9_encrypt(struct hb_crypto_st \*context,
+uint8_t \*in, size_t inlen,
+
+uint8_t \*out, size_t \*outlen);
+
+[Parameter Description]
+
+[IN] context: Context for communication with the TEE.
+
+[IN] in: Address of the plaintext.
+
+[IN] inlen: Length of the plaintext, ranging from 1 to 16,384 bytes.
+
+[OUT] out: Address of the ciphertext.
+
+[INOUT]
+outlen: On input, specifies the allocated memory length for out. On output, indicates the actual length of the ciphertext in out, which must be at least inlen+96 bytes.
+
+[Return Value]
+
+TEEC_SUCCESS: Success.
+
+Others: Refer to :ref:`Error Codes <libhb_crypto error code>`.
+
+[Feature Description]
+
+SM9 encryption interface.
+
+[Sample Code]
+
+
+.. code:: c
+
+   TEEC_Result ret;
+   struct hb_crypto_st ctx;
+   uint8_t *plain;
+   size_t plain_len;
+   uint8_t *cipher;
+   size_t cipher_len;
+
+   /* Initialize parameters */
+
+   ret = hb_crypto_sm9_encrypt(&ctx, plain, plain_len, cipher, &cipher_len);
+   if (ret != TEEC_SUCCESS) {
+       printf("%s %d: sm9 encrypt fail\n", __func__, __LINE__);
+   }
+
+   return ret;
+
+
+hb_crypto_sm9_decrypt
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+TEEC_Result hb_crypto_sm9_decrypt(struct hb_crypto_st \*context,
+uint8_t \*in, size_t inlen,
+
+uint8_t \*out, size_t \*outlen);
+
+[Parameter Description]
+
+[IN] context: Context for communication with the TEE.
+
+[IN] in: Address of the ciphertext.
+
+[IN] inlen: Length of the ciphertext, ranging from 97 to 16,480 bytes.
+
+[OUT] out: Address of the plaintext.
+
+[INOUT]
+outlen: On input, specifies the allocated memory length for out. On output, indicates the actual length of the plaintext in out. The length must be at least inlen-96 bytes.
+
+[Return Value]
+
+TEEC_SUCCESS: Success.
+
+Others: Refer to :ref:`Error Codes <libhb_crypto error code>`.
+
+[Feature Description]
+
+SM9 decryption interface.
+
+[Sample Code]
+
+
+.. code:: c
+
+   TEEC_Result ret;
+   struct hb_crypto_st ctx;
+   uint8_t *plain;
+   size_t plain_len;
+   uint8_t *cipher;
+   size_t cipher_len;
+
+   /* Initialize parameters */
+
+   ret = hb_crypto_sm9_decrypt(&ctx, cipher, cipher_len, plain, &plain_len);
+   if (ret != TEEC_SUCCESS) {
+       printf("%s %d: sm9 decrypt fail\n", __func__, __LINE__);
+   }
+
+   return ret;
+
+
+hb_crypto_sm9_sign
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+TEEC_Result hb_crypto_sm9_sign(struct hb_crypto_st \*context,
+uint8_t \*data, size_t data_len,
+
+uint8_t \*sig, size_t \*sig_len);
+
+[Parameter Description]
+
+[IN] context: Context for communication with the TEE.
+
+[IN] data: Address of the data.
+
+[IN] inlen: Length of the data, ranging from 1 to 1,024 bytes.
+
+[OUT] sig: Address to store the signature.
+
+[INOUT]
+sig_len: On input, specifies the allocated memory length for sig. On output, indicates the actual length of the signature in sig. The length must be at least 97 bytes.
+
+[Return Value]
+
+TEEC_SUCCESS: Success.
+
+Others: Refer to :ref:`Error Codes <libhb_crypto error code>`.
+
+[Feature Description]
+
+SM9 signature interface.
+
+[Sample Code]
+
+
+.. code:: c
+
+   TEEC_Result ret;
+   struct hb_crypto_st ctx;
+   uint8_t *message;
+   size_t message_len;
+   uint8_t signature[97];
+   size_t signature_len = sizeof(signature);
+
+   /* Initialize parameters */
+
+   ret = hb_crypto_sm9_sign(&ctx, message, message_len, signature, &signature_len);
+   if (ret != TEEC_SUCCESS) {
+       printf("%s %d: sm9 sign fail\n", __func__, __LINE__);
+   }
+
+   return ret;
+
+
+hb_crypto_sm9_verify
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+TEEC_Result hb_crypto_sm9_verify(struct hb_crypto_st \*context,
+uint8_t \*data, size_t data_len,
+
+uint8_t \*sig, size_t sig_len, uint8_t \*result);
+
+[Parameter Description]
+
+[IN] context: Context for communication with the TEE.
+
+[IN] data: Address of the data.
+
+[IN] inlen: Length of the data, ranging from 1 to 1,024 bytes.
+
+[IN] sig: Address to store the signature.
+
+[IN] sig_len: Length of the signature, in bytes.
+
+[OUT] result: Signature verification result (0: success, 1: failure).
+
+[Return Value]
+
+TEEC_SUCCESS: Success.
+
+Others: Refer to :ref:`Error Codes <libhb_crypto error code>`.
+
+[Feature Description]
+
+SM9 signature verification interface.
+
+[Sample Code]
+
+
+.. code:: c
+
+   TEEC_Result ret;
+   struct hb_crypto_st ctx;
+   uint8_t *message;
+   size_t message_len;
+   uint8_t signature[97];
+   size_t signature_len = sizeof(signature);
+   uint8_t uint8_t *result;
+
+   /* Initialize parameters */
+
+   ret = hb_crypto_sm9_verify(&ctx, message, message_len, signature, signature_len, &result);
+   if (ret != TEEC_SUCCESS || result != 0) {
+       printf("%s %d: sm9 verify fail\n", __func__, __LINE__);
+   }
+
+   return ret;
+
+
+hb_crypto_sm9_keyexchange
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+TEEC_Result hb_crypto_sm9_keyexchange(struct hb_crypto_st \*context,
+sm9_kep_param \*params,
+
+uint8_t \*out_keyid_data, uint32_t \*out_keyid_len);
+
+[Parameter Description]
+
+[IN] context: Context for communication with the TEE.
+
+[IN]
+params: Key agreement parameters, including the caller's role, temporary keys, peer ID, etc. Refer to :ref:`Data Structure Definitions <libhb_crypto data structure definition>`.
+
+[OUT] out_keyid_data: Address of the agreement key.
+
+[INOUT]
+out_keyid_len: On input, specifies the length of the agreement key. On output, indicates the length of the negotiated key ID, in bytes.
+
+[Return Value]
+
+TEEC_SUCCESS: Success.
+
+Others: Refer to :ref:`Error Codes <libhb_crypto error code>`.
+
+[Feature Description]
+
+SM9 key agreement interface, outputs the key ID of the negotiated key.
+
+[Sample Code]
+
+
+.. code:: c
+
+   TEEC_Result ret;
+   struct hb_crypto_st ctx;
+   sm9_kep_param kep_params;
+   key_serial_t derivekeyid;
+   uint32_t derivekeylen;
+   key_serial_t own_ephkeyid;
+   key_serial_t peer_ephkeyid;
+   uint8_t *peerid;
+   size_t  peeridlen;
+
+   /* Initialize parameters */
+
+   kep_params.role = SM9_INITIATOR;
+   kep_params.own_eph_key = (uint8_t *)&own_ephkeyid;
+   kep_params.own_eph_keylen = siezof(own_ephkeyid);
+   kep_params.peer_eph_key = (uint8_t *)&peer_ephkeyid;
+   kep_params.peer_eph_keylen = siezof(peer_ephkeyid);
+   kep_params.peer_id = peerid;
+   kep_params.peer_idlen = peeridlen;
+
+   ret = hb_crypto_sm9_keyexchange(&ctx, &kep_params, (uint8_t *)&derivekeyid, &derivekeylen);
+   if (ret != TEEC_SUCCESS) {
+       printf("%s %d: sm9 key exchange fail\n", __func__, __LINE__);
+   }
+
+   return ret;
+
+
+hb_get_hwrng
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+int hb_get_hwrng(void \*buf, size_t len);
+
+[Parameter Description]
+
+[OUT] buf: Address of the output random number.
+
+[IN] len: Length of the random number, in bytes.
+
+[Return Value]
+
+TEEC_SUCCESS: Success.
+
+Others: Refer to :ref:`Error Codes <libhb_crypto error code>`.
+
+[Feature Description]
+
+Interface to obtain true random numbers. The caller must ensure that the allocated memory for buf is larger than the requested random number length len.
+
+[Sample Code]
+
+
+.. code:: c
+
    int ret;
+   uint8_t *trng_buf;
+   size_t trng_len;
 
-   enc_len = hbkm_pkey_encrypt(key_id, "enc=rsa-v1_5-es-tee", data, datalen, buffer, buflen);
-   EXPECT_GE(enc_len,  0);
-   ret = hbkm_pkey_decrypt(key_id, "enc=rsa-v1_5-es-tee", buffer, enc_len, data_decrypt, data_decrypt_len);
-   EXPECT_EQ(ret,  datalen);
+   trng_buf = malloc(trng_len);
+   if (trng_buf == NULL) {
+      return -1;
+   }
 
+   ret = hb_get_hwrng(trng_buf, trng_len);
+   if (ret != TEEC_SUCCESS) {
+       printf("%s %d: get trng fail\n", __func__, __LINE__);
+   }
 
-hbkm_pkey_decrypt
-~~~~~~~~~~~~~~~~~~~~
+   return ret;
 
-【Function Declaration】
 
-long hbkm_pkey_decrypt(key_serial_t key_id, const char \*info, const
-void \*enc, size_t enc_len, void \*data, size_t data_len);
 
-【Function Description】
 
-This function is used for asymmetric decryption operations based on secure key.
-
-.. attention::
-
-   This interface only supports asymmetric keys.
-
-【Parameter Description】
-
-- [IN] key_serial_t key_id: key id.
-
-- [IN] const char \*info: Specifies the decryption options, this option is in the format of key=value.
-
-The supported options are enc=algo, used to specify the algorithm type, the currently supported algo definitions are as follows:
-
-rsa-v1_5-es-tee
-
-rsa-oaep-sha1-tee
-
-rsa-oaep-sha256-tee
-
-rsa-oaep-sha512-tee
-
-sm2-pke-tee
-
-- [IN] const void \*enc: The ciphertext input.
-
-- [IN] size_t enc_len: Length of the ciphertext.
-
-- [OUT] void \*data: Output buffer for the decrypted data.
-
-- [IN] size_t data_len: Length of the decryption buffer.
-
-【Return Value】
-
-- Success: Returns the length of the data written to the output buffer.
-
-- Failure: Returns an error code, refer to :ref:`hbkm error code <hbkm_error_code>`.
-
-【Example Code】
-
-Refer to :ref:`hbkm_pkey_encrypt <hbkm_pkey_encrypt>`.
-
-hbkm_pkey_sign
-~~~~~~~~~~~~~~~~~
-
-【Function Declaration】
-
-long hbkm_pkey_sign(key_serial_t key_id, const char \*info, const
-void \*data, size_t data_len, void \*sig, size_t sig_len);
-
-【Function Description】
-
-This function is used for asymmetric signature operations with a secure key.
-
-.. attention::
-
-   This interface only supports asymmetric keys.
-
-【Parameter Description】
-
-- [IN] key_serial_t key_id: key id.
-
-- [IN] const char \*info: Specifies the signature options, this option is in the format of key=value.
-
-The supported options are enc=algo, used to specify the algorithm type, the currently supported algo definitions are as follows:
-
-rsa-v1_5-sha1-tee
-
-rsa-v1_5-sha256-tee
-
-rsa-v1_5-sha512-tee
-
-rsa-pss-sha1-tee
-
-rsa-pss-sha256-tee
-
-rsa-pss-sha512-tee
-
-ecdsa-p192-tee
-
-ecdsa-p256-tee
-
-ecdsa-p521-tee
-
-ed25519-tee
-
-sm2-dsa-sm3-tee
-
-- [IN] const void \*data: The plaintext input.
-
-- [IN] size_t data_len: Length of the plaintext.
-
-- [OUT] void \*sig: Output buffer for the signature data.
-
-- [IN] size_t sig_len: Length of the signature buffer.
-
-【Return Value】
-
-- Success: Returns the length of the data written to the signature output buffer.
-
-- Failure: Returns an error code, refer to :ref:`hbkm error code <hbkm_error_code>`.
-
-.. _hbkm_pkey_sign:
-
-【Example Code】
-
-.. code:: c
-
-   #include <hb_keymaster.h>
-   #include <keyutil.h>
-
-   key_serial_t key_id;
-   long ret;
-   struct hbkm_pkey_query result;
-   const char * pload = "new 1024 keytype=0xA1000030";
-   int plen = strlen(pload);
-   key_id = hbkm_add_key("secure-key", "RSA KEYPAIR",  pload, plen, KEY_SPEC_USER_KEYRING);
-   EXPECT_GT(key_id, 0);
-   EXPECT_EQ(hbkm_pkey_query(key_id, "enc= rsa-v1_5-sha1-tee", &result),  HBKM_OK);
-   char data[] = "123456789ss987654321";
-   size_t datalen = strlen(data);
-   char *buffer = new char[result.max_sig_size];
-   size_t buflen = result.max_sig_size;
-   int ret;
-   int sig_len;
-   sig_len = hbkm_pkey_sign(key_id, "enc=rsa-v1_5-sha1-tee", data, datalen, buffer, buflen);
-   EXPECT_GE(sig_len, HBKM_OK);
-   ret = hbkm_pkey_verify(key_id, "enc=rsa-v1_5-sha1-tee", data, datalen, buffer, sig_len);
-   EXPECT_EQ(ret,  HBKM_OK);
-
-
-hbkm_pkey_verify
-~~~~~~~~~~~~~~~~~~~
-
-【Function Declaration】
-
-long hbkm_pkey_verify(key_serial_t key_id, const char \*info,const
-void \*data, size_t data_len, const void \*sig, size_t sig_len);
-
-【Function Description】
-
-This function is used for asymmetric signature verification operations based on secure keys.
-
-.. attention::
-
-   This interface only supports asymmetric keys.
-
-【Parameter Description】
-
-- [IN] key_serial_t key_id: key id.
-
-- [IN] const char \*info: Specifies the options for signature verification, this option is in the format of key=value.
-
-The supported option is enc=algo, which is used to specify the algorithm type. The currently supported algo definitions are as follows:
-
-rsa-v1_5-sha1-tee
-
-rsa-v1_5-sha256-tee
-
-rsa-v1_5-sha512-tee
-
-rsa-pss-sha1-tee
-
-rsa-pss-sha256-tee
-
-rsa-pss-sha512-tee
-
-ecdsa-p192-tee
-
-ecdsa-p256-tee
-
-ecdsa-p521-tee
-
-ed25519-tee
-
-sm2-dsa-sm3-tee
-
-- [IN] const void \*data: The plaintext input.
-
-- [IN] size_t data_len: Length of the plaintext.
-
-- [IN] const void \*sig: buffer for the signature data.
-
-- [IN] size_t sig_len: Length of the signature buffer.
-
-【Return Value】
-
-- Success: HBKM_OK
-
-- Failure: Returns an error code, refer to :ref:`hbkm error code <hbkm_error_code>`.
-
-【Example Code】
-
-Refer to :ref:`hbkm_pkey_sign <hbkm_pkey_sign>`.
-
-kcapi Interface
-------------------
-
-Linked library: libkcapi.so.1
-
-The libkcapi is an open-source library tool that supports the use of the AF_ALG type encryption and decryption interface exported by the Linux kernel. This allows user space to use the kernel encryption API, sending user requests to the kernel for processing. The results of kernel encryption are returned to the user through the library API. The system software of this version supports hardware encryption and decryption operations using the libkcapi interface.
+.. _securestorage_api:
 
 SecureStorage API
---------------------
+--------------------------------------------------------------------------------
 
-Header file: hb_st_key_manager.h
+Header File: hb_st_key_manager.h
 
-Linked library: libsecure_storage.so
+Library: libsecure_storage.so
 
-Interface description: libsecure_storage is the upper interface library for the J6 secure storage function, providing secure add, delete, modify, and query functions for keys to users through a set of common APIs and data structures. At the same time, this library also calls libhbkm.so downwards, falling into the secure-key driver through keyctl.
-
-Limitations: The secure storage function interface only supports single-process scenarios.
+Description: libsecure_storage is the external interface library for J6's secure storage functionality. It provides users with secure key management, including adding, deleting, modifying, and querying keys through a set of public APIs and data structures. Note that some APIs can operate on files within secure storage. When performing operations on files with the same name, proper mutual exclusion must be ensured to avoid incorrect results.
 
 .. _secure_error_code:
 
-SecureStorage error code
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+**SecureStorage error code**
 
 .. code:: c
 
-   #define  HBST_OK						0	/* No error */
+   #define HBST_OK                        0   /**< success return */
 
-   #define HBST_ERR_PARAM -1 /* Parameter error /
-   #define HBST_ERR_KEYPATH -2 / Invalid file path /
-   #define HBST_ERR_MALLOC -3 / Memory allocation failed */
+   #define HBST_ERR_PARAM                 -1   /**< error input parameter */
+   #define HBST_ERR_KEYNAME               -2   /**< illegal file path */
+   #define HBST_ERR_MALLOC                -3   /**< malloc fail */
 
-   #define HBST_ERR_FILEOPEN -4 /* File opening or creation failed /
-   #define HBST_ERR_DELFILE -5 / File deletion failed /
-   #define HBST_ERR_FILEWR -6 / File writing failed /
-   #define HBST_ERR_FILERD -7 / File reading failed /
-   #define HBST_ERR_FILENULL -8 / Empty file */
+   #define HBST_ERR_OPEN                  -4   /**< open file or object fail */
+   #define HBST_ERR_FILEOPEN              HBST_ERR_OPEN
+   #define HBST_ERR_DELETE                -5   /**< delete file or object fail */
+   #define HBST_ERR_WR                    -6   /**< write file or object fail */
+   #define HBST_ERR_RD                    -7   /**< read file or object fail */
+   #define HBST_ERR_FILERD                HBST_ERR_RD
+   #define HBST_ERR_NULLOBJ               -8   /**< null object */
 
-   #define HBST_ERR_OLDFILE -9 /* When storing a file, if storage fails, the file in the medium is restored to the previous file /
-   #define HBST_ERR_BADFILE -10 / When storing a file, if storage fails, the file in the medium is not available /
-   #define HBST_ERR_ENCRYPT -11 / Data encryption failed /
-   #define HBST_ERR_VERIFY -12 / Integrity verification failed */
+   #define HBST_ERR_OLDFILE               -9   /**< store fail and recover to old file */
+   #define HBST_ERR_BADFILE               -10   /**< store fail and file is corrupt */
+   #define HBST_ERR_ENCRYPT               -11   /**< data encrypt fail */
+   #define HBST_ERR_VERIFY                -12   /**< data verify fail */
 
-   #define HBST_ERR_CREATDIR -13 /* Directory creation failed /
-   #define HBST_ERR_MOUNT -14 / mount failed /
-   #define HBST_ERR_UMOUNT -15 / umount failed */
-   #define  HBST_ERR_FILELCK				-16
-   #define  HBST_ERR_FILEUNLCK				-17
+   #define HBST_OPENSSL_ERR_CIPHER        -18   /**< openssl cipher fail */
+   #define HBST_OPENSSL_ERR_HASH          -19   /**< openssl get or check hash fail */
 
-
-   #define  HBST_STORE_ERR_BASE				-10000
-   #define  HBST_LOAD_ERR_BASE				-10100
-   #define  HBST_IMPORT_ERR_BASE			-10200
-   #define  HBST_DELETE_ERR_BASE			-10300
-   #define  HBST_INIT_ERR_BASE				-10400
-   #define  HBST_DEINIT_ERR_BASE			-10500
-
-   /*
-   The following functions directly call the libhbkm.so interface, and the error codes refer to hb_keymaster.h.
-   hb_st_key_add
-   hb_st_skey_read
-   hb_st_pubkey_read
-   hb_st_key_invalidate
-   */
+   #define HBST_STORE_ERR_BASE            -10000   /**< store base fail */
+   #define HBST_LOAD_ERR_BASE             -10100   /**< load base fail */
+   #define HBST_IMPORT_ERR_BASE           -10200   /**< import base fail */
+   #define HBST_DELETE_ERR_BASE           -10300   /**< delete base fail */
+   #define HBST_INIT_ERR_BASE             -10400   /**< init base fail */
+   #define HBST_DEINIT_ERR_BASE           -10500   /**< deinit base fail */
+   #define HBST_UPDATE_ERR_BASE           -10600   /**< update base fail */
 
    /*hb_st_key_store*/
-   #define  HBST_STORE_ERR_GENERIC			HBST_STORE_ERR_BASE	/* General error */
-   #define  HBST_STORE_ERR_PARAM			HBST_STORE_ERR_BASE + HBST_ERR_PARAM
-   #define  HBST_STORE_ERR_KEYPATH			HBST_STORE_ERR_BASE + HBST_ERR_KEYPATH
-   #define  HBST_STORE_ERR_MALLOC			HBST_STORE_ERR_BASE + HBST_ERR_MALLOC
-   #define  HBST_STORE_ERR_FILEOPEN 			HBST_STORE_ERR_BASE + HBST_ERR_FILEOPEN
-   #define  HBST_STORE_ERR_DELFILE			HBST_STORE_ERR_BASE + HBST_ERR_DELFILE
-   #define  HBST_STORE_ERR_FILEWR			HBST_STORE_ERR_BASE + HBST_ERR_FILEWR
-   #define  HBST_STORE_ERR_FILERD			HBST_STORE_ERR_BASE + HBST_ERR_FILERD
-   #define  HBST_STORE_ERR_FILENULL			HBST_STORE_ERR_BASE + HBST_ERR_FILENULL
-   #define  HBST_STORE_ERR_OLDFILE			HBST_STORE_ERR_BASE + HBST_ERR_OLDFILE
-   #define  HBST_STORE_ERR_BADFILE			HBST_STORE_ERR_BASE + HBST_ERR_BADFILE
-   #define  HBST_STORE_ERR_VERIFY			HBST_STORE_ERR_BASE + HBST_ERR_VERIFY
-   #define  HBST_STORE_ERR_ENCRYPT			HBST_STORE_ERR_BASE + HBST_ERR_ENCRYPT
-   #define  HBST_STORE_ERR_FILELCK			HBST_STORE_ERR_BASE + HBST_ERR_FILELCK
-   #define  HBST_STORE_ERR_FILEUNLCK			HBST_STORE_ERR_BASE + HBST_ERR_FILEUNLCK
-   /*hb_st_key_info_read*/
-   #define  HBST_LOAD_ERR_GENERIC			HBST_LOAD_ERR_BASE	/* General error */
-   #define  HBST_LOAD_ERR_PARAM			HBST_LOAD_ERR_BASE + HBST_ERR_PARAM
-   #define  HBST_LOAD_ERR_KEYPATH			HBST_LOAD_ERR_BASE + HBST_ERR_KEYPATH
-   #define  HBST_LOAD_ERR_MALLOC			HBST_LOAD_ERR_BASE + HBST_ERR_MALLOC
-   #define  HBST_LOAD_ERR_FILEOPEN 			HBST_LOAD_ERR_BASE + HBST_ERR_FILEOPEN
-   #define  HBST_LOAD_ERR_DELFILE			HBST_LOAD_ERR_BASE + HBST_ERR_DELFILE
-   #define  HBST_LOAD_ERR_FILEWR			HBST_LOAD_ERR_BASE + HBST_ERR_FILEWR
-   #define  HBST_LOAD_ERR_FILERD			HBST_LOAD_ERR_BASE + HBST_ERR_FILERD
-   #define  HBST_LOAD_ERR_FILENULL			HBST_LOAD_ERR_BASE + HBST_ERR_FILENULL
-   #define  HBST_LOAD_ERR_OLDFILE			HBST_LOAD_ERR_BASE + HBST_ERR_OLDFILE
-   #define  HBST_LOAD_ERR_BADFILE			HBST_LOAD_ERR_BASE + HBST_ERR_BADFILE
-   #define  HBST_LOAD_ERR_VERIFY			HBST_LOAD_ERR_BASE + HBST_ERR_VERIFY
-   #define  HBST_LOAD_ERR_ENCRYPT			HBST_LOAD_ERR_BASE + HBST_ERR_ENCRYPT
-   #define  HBST_LOAD_ERR_FILELCK			HBST_LOAD_ERR_BASE + HBST_ERR_FILELCK
-   #define  HBST_LOAD_ERR_FILEUNLCK			HBST_LOAD_ERR_BASE + HBST_ERR_FILEUNLCK
+   #define  HBST_STORE_ERR_GENERIC        HBST_STORE_ERR_BASE            /**< store general error */
+   #define  HBST_STORE_ERR_PARAM          (HBST_STORE_ERR_BASE + HBST_ERR_PARAM)      /**< store param error */
+   #define  HBST_STORE_ERR_KEYPATH        (HBST_STORE_ERR_BASE + HBST_ERR_KEYNAME)   /**< store path error */
+   #define  HBST_STORE_ERR_MALLOC         (HBST_STORE_ERR_BASE + HBST_ERR_MALLOC)      /**< store malloc error */
+   #define  HBST_STORE_ERR_FILEOPEN       (HBST_STORE_ERR_BASE + HBST_ERR_OPEN)      /**< store open error */
+   #define  HBST_STORE_ERR_DELFILE        (HBST_STORE_ERR_BASE + HBST_ERR_DELETE)   /**< store delete error */
+   #define  HBST_STORE_ERR_FILEWR         (HBST_STORE_ERR_BASE + HBST_ERR_WR)      /**< store write error */
+   #define  HBST_STORE_ERR_FILERD         (HBST_STORE_ERR_BASE + HBST_ERR_RD)      /**< store read error */
+   #define  HBST_STORE_ERR_FILENULL       (HBST_STORE_ERR_BASE + HBST_ERR_NULLOBJ)   /**< store null object error */
+
+   #define  HBST_STORE_ERR_OLDFILE        (HBST_STORE_ERR_BASE + HBST_ERR_OLDFILE)   /**< store back to old error */
+   #define  HBST_STORE_ERR_BADFILE        (HBST_STORE_ERR_BASE + HBST_ERR_BADFILE)   /**< store file corrupt error */
+   #define  HBST_STORE_ERR_VERIFY         (HBST_STORE_ERR_BASE + HBST_ERR_VERIFY)      /**< store verify error */
+   #define  HBST_STORE_ERR_ENCRYPT        (HBST_STORE_ERR_BASE + HBST_ERR_ENCRYPT)   /**< store encrypt error */
+   #define  HBST_STORE_ERR_FILELCK        (HBST_STORE_ERR_BASE + HBST_ERR_FILELCK)
+   #define  HBST_STORE_ERR_FILEUNLCK      (HBST_STORE_ERR_BASE + HBST_ERR_FILEUNLCK)
+
+   #define  HBST_STORE_ERR_CIPHER         (HBST_STORE_ERR_BASE + HBST_OPENSSL_ERR_CIPHER)   /**< store openssl cipher error */
+   #define  HBST_STORE_ERR_HASH           (HBST_STORE_ERR_BASE + HBST_OPENSSL_ERR_HASH)   /**< store openssl hash error */
+
+   /*hb_st_key_info_read/hb_st_skey_read/hb_st_pubkey_read*/
+   #define  HBST_LOAD_ERR_GENERIC         HBST_LOAD_ERR_BASE            /**< load general error */
+   #define  HBST_LOAD_ERR_PARAM           (HBST_LOAD_ERR_BASE + HBST_ERR_PARAM)      /**< load param error */
+   #define  HBST_LOAD_ERR_KEYPATH         (HBST_LOAD_ERR_BASE + HBST_ERR_KEYNAME)      /**< load path error */
+   #define  HBST_LOAD_ERR_MALLOC          (HBST_LOAD_ERR_BASE + HBST_ERR_MALLOC)      /**< load malloc error */
+   #define  HBST_LOAD_ERR_FILEOPEN        (HBST_LOAD_ERR_BASE + HBST_ERR_OPEN)      /**< load open error */
+   #define  HBST_LOAD_ERR_DELFILE         (HBST_LOAD_ERR_BASE + HBST_ERR_DELETE)      /**< load delete error */
+   #define  HBST_LOAD_ERR_FILEWR          (HBST_LOAD_ERR_BASE + HBST_ERR_WR)      /**< load write error */
+   #define  HBST_LOAD_ERR_FILERD          (HBST_LOAD_ERR_BASE + HBST_ERR_RD)      /**< load read error */
+   #define  HBST_LOAD_ERR_FILENULL        (HBST_LOAD_ERR_BASE + HBST_ERR_NULLOBJ)      /**< load obj error */
+
+   #define  HBST_LOAD_ERR_OLDFILE         (HBST_LOAD_ERR_BASE + HBST_ERR_OLDFILE)      /**< load back to old error */
+   #define  HBST_LOAD_ERR_BADFILE         (HBST_LOAD_ERR_BASE + HBST_ERR_BADFILE)      /**< load file corrupt error */
+   #define  HBST_LOAD_ERR_VERIFY          (HBST_LOAD_ERR_BASE + HBST_ERR_VERIFY)      /**< load verify error */
+   #define  HBST_LOAD_ERR_ENCRYPT         (HBST_LOAD_ERR_BASE + HBST_ERR_ENCRYPT)      /**< load encrypt error */
+   #define  HBST_LOAD_ERR_FILELCK         (HBST_LOAD_ERR_BASE + HBST_ERR_FILELCK)
+   #define  HBST_LOAD_ERR_FILEUNLCK       (HBST_LOAD_ERR_BASE + HBST_ERR_FILEUNLCK)
+
+   #define  HBST_LOAD_ERR_CIPHER          (HBST_LOAD_ERR_BASE + HBST_OPENSSL_ERR_CIPHER)   /**< load openssl cipher error */
+   #define  HBST_LOAD_ERR_HASH            (HBST_LOAD_ERR_BASE + HBST_OPENSSL_ERR_HASH)   /**< load openssl hash error */
+
    /* hb_st_key_import */
-   #define  HBST_IMPORT_ERR_GENERIC			HBST_IMPORT_ERR_BASE	/* General error */
-   #define  HBST_IMPORT_ERR_PARAM			HBST_IMPORT_ERR_BASE + HBST_ERR_PARAM
-   #define  HBST_IMPORT_ERR_KEYPATH			HBST_IMPORT_ERR_BASE + HBST_ERR_KEYPATH
-   #define  HBST_IMPORT_ERR_MALLOC			HBST_IMPORT_ERR_BASE + HBST_ERR_MALLOC
-   #define  HBST_IMPORT_ERR_FILEOPEN		HBST_IMPORT_ERR_BASE + HBST_ERR_FILEOPEN
-   #define  HBST_IMPORT_ERR_DELFILE			HBST_IMPORT_ERR_BASE + HBST_ERR_DELFILE
-   #define  HBST_IMPORT_ERR_FILEWR			HBST_IMPORT_ERR_BASE + HBST_ERR_FILEWR
-   #define  HBST_IMPORT_ERR_FILERD			HBST_IMPORT_ERR_BASE + HBST_ERR_FILERD
-   #define  HBST_IMPORT_ERR_FILENULL			HBST_IMPORT_ERR_BASE + HBST_ERR_FILENULL
-   #define  HBST_IMPORT_ERR_OLDFILE			HBST_IMPORT_ERR_BASE + HBST_ERR_OLDFILE
-   #define  HBST_IMPORT_ERR_BADFILE			HBST_IMPORT_ERR_BASE + HBST_ERR_BADFILE
-   #define  HBST_IMPORT_ERR_VERIFY			HBST_IMPORT_ERR_BASE + HBST_ERR_VERIFY
-   #define  HBST_IMPORT_ERR_ENCRYPT			HBST_IMPORT_ERR_BASE + HBST_ERR_ENCRYPT
-   #define  HBST_IMPORT_ERR_FILELCK			HBST_IMPORT_ERR_BASE + HBST_ERR_FILELCK
-   #define  HBST_IMPORT_ERR_FILEUNLCK		HBST_IMPORT_ERR_BASE + HBST_ERR_FILEUNLCK
+   #define  HBST_IMPORT_ERR_GENERIC       HBST_IMPORT_ERR_BASE            /**< import general error */
+   #define  HBST_IMPORT_ERR_PARAM         (HBST_IMPORT_ERR_BASE + HBST_ERR_PARAM)      /**< import param error */
+   #define  HBST_IMPORT_ERR_KEYPATH       (HBST_IMPORT_ERR_BASE + HBST_ERR_KEYNAME)   /**< import path error */
+   #define  HBST_IMPORT_ERR_MALLOC        (HBST_IMPORT_ERR_BASE + HBST_ERR_MALLOC)   /**< import malloc error */
+   #define  HBST_IMPORT_ERR_FILEOPEN      (HBST_IMPORT_ERR_BASE + HBST_ERR_OPEN)      /**< import open error */
+   #define  HBST_IMPORT_ERR_DELFILE       (HBST_IMPORT_ERR_BASE + HBST_ERR_DELETE)   /**< import delete error */
+   #define  HBST_IMPORT_ERR_FILEWR        (HBST_IMPORT_ERR_BASE + HBST_ERR_WR)      /**< import write error */
+   #define  HBST_IMPORT_ERR_FILERD        (HBST_IMPORT_ERR_BASE + HBST_ERR_RD)      /**< import read error */
+   #define  HBST_IMPORT_ERR_FILENULL      (HBST_IMPORT_ERR_BASE + HBST_ERR_NULLOBJ)   /**< import null object error */
+
+   #define  HBST_IMPORT_ERR_OLDFILE       (HBST_IMPORT_ERR_BASE + HBST_ERR_OLDFILE)   /**< import back to old error */
+   #define  HBST_IMPORT_ERR_BADFILE       (HBST_IMPORT_ERR_BASE + HBST_ERR_BADFILE)   /**< import file corrupt error */
+   #define  HBST_IMPORT_ERR_VERIFY        (HBST_IMPORT_ERR_BASE + HBST_ERR_VERIFY)   /**< import verify error */
+   #define  HBST_IMPORT_ERR_ENCRYPT       (HBST_IMPORT_ERR_BASE + HBST_ERR_ENCRYPT)   /**< import encrypt error */
+   #define  HBST_IMPORT_ERR_FILELCK       (HBST_IMPORT_ERR_BASE + HBST_ERR_FILELCK)
+   #define  HBST_IMPORT_ERR_FILEUNLCK     (HBST_IMPORT_ERR_BASE + HBST_ERR_FILEUNLCK)
+
    /*hb_st_key_delete*/
-   #define  HBST_DELETE_ERR_GENERIC			HBST_DELETE_ERR_BASE	/* General error */
-   #define  HBST_DELETE_ERR_PARAM			HBST_DELETE_ERR_BASE + HBST_ERR_PARAM
-   #define  HBST_DELETE_ERR_KEYPATH			HBST_DELETE_ERR_BASE + HBST_ERR_KEYPATH
-   #define  HBST_DELETE_ERR_MALLOC			HBST_DELETE_ERR_BASE + HBST_ERR_MALLOC
-   #define  HBST_DELETE_ERR_FILEOPEN			HBST_DELETE_ERR_BASE + HBST_ERR_FILEOPEN
-   #define  HBST_DELETE_ERR_DELFILE		     HBST_DELETE_ERR_BASE + HBST_ERR_DELFILE
-   #define  HBST_DELETE_ERR_FILEWR			HBST_DELETE_ERR_BASE + HBST_ERR_FILEWR
-   #define  HBST_DELETE_ERR_FILERD			HBST_DELETE_ERR_BASE + HBST_ERR_FILERD
-   #define  HBST_DELETE_ERR_OLDFILE			HBST_DELETE_ERR_BASE + HBST_ERR_OLDFILE
-   #define  HBST_DELETE_ERR_BADFILE			HBST_DELETE_ERR_BASE + HBST_ERR_BADFILE
-   #define  HBST_DELETE_ERR_VERIFY			HBST_DELETE_ERR_BASE + HBST_ERR_VERIFY
-   #define  HBST_DELETE_ERR_ENCRYPT		     HBST_DELETE_ERR_BASE + HBST_ERR_ENCRYPT
+   #define  HBST_DELETE_ERR_GENERIC       HBST_DELETE_ERR_BASE            /**< delete general error */
+   #define  HBST_DELETE_ERR_PARAM         (HBST_DELETE_ERR_BASE + HBST_ERR_PARAM)      /**< delete param error */
+   #define  HBST_DELETE_ERR_KEYPATH       (HBST_DELETE_ERR_BASE + HBST_ERR_KEYNAME)   /**< delete path error */
+   #define  HBST_DELETE_ERR_MALLOC        (HBST_DELETE_ERR_BASE + HBST_ERR_MALLOC)   /**< delete malloc error */
+   #define  HBST_DELETE_ERR_FILEOPEN      (HBST_DELETE_ERR_BASE + HBST_ERR_OPEN)      /**< delete open error */
+   #define  HBST_DELETE_ERR_DELFILE       (HBST_DELETE_ERR_BASE + HBST_ERR_DELETE)   /**< delete error */
+   #define  HBST_DELETE_ERR_FILEWR        (HBST_DELETE_ERR_BASE + HBST_ERR_WR)      /**< delete write error */
+   #define  HBST_DELETE_ERR_FILERD        (HBST_DELETE_ERR_BASE + HBST_ERR_RD)      /**< delete read error */
+   #define  HBST_DELETE_ERR_OLDFILE       (HBST_DELETE_ERR_BASE + HBST_ERR_OLDFILE)   /**< delete back to old error */
+   #define  HBST_DELETE_ERR_BADFILE       (HBST_DELETE_ERR_BASE + HBST_ERR_BADFILE)   /**< delete file corrupt error */
+   #define  HBST_DELETE_ERR_VERIFY        (HBST_DELETE_ERR_BASE + HBST_ERR_VERIFY)   /**< delete verify error */
+   #define  HBST_DELETE_ERR_ENCRYPT       (HBST_DELETE_ERR_BASE + HBST_ERR_ENCRYPT)   /**< delete encrypt error */
    /*hb_st_key_init*/
-   #define HBST_INIT_ERR_GENERIC				HBST_INIT_ERR_BASE
-   #define HBST_INIT_ERR_PARAM				HBST_INIT_ERR_BASE + HBST_ERR_PARAM
-   #define HBST_INIT_ERR_CREATDIR			HBST_INIT_ERR_BASE + HBST_ERR_CREATDIR
-   #define HBST_INIT_ERR_MOUNT				HBST_INIT_ERR_BASE + HBST_ERR_MOUNT
+   #define HBST_INIT_ERR_GENERIC          HBST_INIT_ERR_BASE            /**< init general error */
+   #define HBST_INIT_ERR_PARAM            (HBST_INIT_ERR_BASE + HBST_ERR_PARAM)      /**< init param error */
+   #define HBST_INIT_ERR_CREATDIR         (HBST_INIT_ERR_BASE + HBST_ERR_CREATDIR)
+   #define HBST_INIT_ERR_OPEN             (HBST_INIT_ERR_BASE + HBST_ERR_OPEN)      /**< init open error */
+   #define HBST_INIT_ERR_FILERD           (HBST_INIT_ERR_BASE + HBST_ERR_RD)      /**< init read error */
    /*hb_st_key_deinit*/
-   #define HBST_DEINIT_ERR_GENERIC			HBST_DEINIT_ERR_BASE
-   #define HBST_DEINIT_ERR_CREATDIR			HBST_DEINIT_ERR_BASE + HBST_ERR_CREATDIR
-   #define HBST_DEINIT_ERR_UMOUNT			HBST_DEINIT_ERR_BASE + HBST_ERR_UMOUNT
+   #define HBST_DEINIT_ERR_GENERIC        HBST_DEINIT_ERR_BASE            /**< deinit general error */
+   #define HBST_DEINIT_ERR_CREATDIR       (HBST_DEINIT_ERR_BASE + HBST_ERR_CREATDIR)
+
+   /*hb_st_key_update*/
+   #define HBST_UPDATE_ERR_GENERIC        HBST_UPDATE_ERR_BASE            /**< update general error */
+   #define HBST_UPDATE_ERR_PARAM          (HBST_ERR_PARAM + HBST_UPDATE_ERR_BASE)      /**< update param error */
+   #define HBST_UPDATE_ERR_MALLOC         (HBST_UPDATE_ERR_BASE + HBST_ERR_MALLOC)   /**< update malloc error */
+
+**Data Structure Definitions**
+
+.. code:: c
+
+   typedef struct {
+      uint32_t	version;	/**< key version */
+      /* Currently unused */
+      //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
+      uint32_t	index;		/**< key index */
+      hb_user_id	usergroup;	/**< user and group information */
+
+      /*
+      Indicates the source of the key:
+      key_src=0 indicates the original customer key (not newly generated on the device).
+      key_src=1 indicates the newly generated customer key (generated on the device).
+      This field is not used by the interface.
+      */
+      uint32_t	key_src;	/**< key source if is create in the device
+                  * range:[0,1]; default:0
+                  */
+      /*
+      Relevant only for the import interface; ignored by others.
+      bit0=1: Use cloud_pub_key for export encryption
+      bit0=0: Do not use cloud_pub_key for export encryption
+      Example: Only Reset_AES_key sets this to 1.
+      */
+      uint32_t	export_type;	/**< key export type
+                  * range:[0,1]; default:0
+                  */
+      /* Key storage type:
+      bit0=1: Key encrypted with the device KEK, used for TEE-generated private keys
+      bit0=0: Key not encrypted with the device KEK, used for TEE-generated public keys
+      bit1=1: Key encrypted with the primary key (RSA), used for secondary keys (AES). Decrypt with security_pri_key (RSA2048 private key)
+      bit1=0: Key not encrypted with the primary key, used for TEE-generated key pairs or original customer keys (non-secondary)
+      bit2=1: Key encrypted with the secondary key (AES), used for customer original keys. Decrypt with secondary KEK (AesKey)
+      bit2=0: Key not encrypted with the secondary key, used for TEE-generated key pairs
+      bit3=1: Use the customer public key servicePub to verify the signature
+      bit3=0: Do not use the customer public key servicePub to verify the signature
+      bit4=1: Use the customer root public key root_pub_key to verify the signature
+      bit4=0: Do not use the customer root public key root_pub_key to verify the signature
+
+
+      Examples:
+      1. After reading from RPMB, inject the secondary public key plaintext (servicePub) and its signature (servicePubSign) into TEE: key_st_type=0x10=0b10000. It requires using the root public key to verify the plaintext signature.
+      2. After reading from RPMB, inject the secondary KEK ciphertext (encryptedAesKey) and the plaintext signature of the secondary KEK (aesKeySign) into TEE: key_st_type= 0xa = 0b1010. It requires using the security_pri_key (RSA2048 private key) for decryption, and using the customer public key to verify the plaintext signature.
+      3. After reading from RPMB, inject CMAC_AES_Key: key_st_type=0xc=0b1100. It requires TEE to use the secondary KEK for decryption, and to use the customer public key to verify the plaintext signature.
+      4. After reading from RPMB, inject IOT key: key_st_type=0xc=0b1100. It requires TEE to use the secondary KEK for decryption, and to use the customer public key to verify the plaintext signature.
+      5. After reading from RPMB, inject TEE-generated key Encrypt_AES_Key: key_st_type==0x1=0b0001. It requires TEE to use the J5 KEK for decryption.
+      6. After reading from RPMB, inject TEE-generated key Reset_AES_Key: key_st_type==0x1=0b0001. It requires TEE to use the J5 KEK for decryption.
+      */
+      uint32_t	key_st_type;	/**< key store type, need to decrypt by which key
+                  * range:[0,31]; default:0
+                  */
+
+      /* Key type: see hb_key_type  */
+      uint32_t	key_type;	/**< key type */
+
+      union {
+         struct {
+            uint32_t	data_type;	/**< Data type of the key, data_type=1: data is sensitive data, data_type=0: data is key
+                        * range:[0,1]; default: 0
+                        */
+
+            uint32_t	keyid;		/**< this key or data decrypt need keyid
+                        * range:[0,); default: 0
+                        */
+
+            /* Selected encryption/decryption type, see hb_persist_cipher_type */
+            uint32_t	cipher;		/**< data encrypt used cipher
+                        * range:[0,8]; default: 0
+                        */
+
+            /* Selected hash type, see hb_persist_hash_type */
+            uint32_t	hash;		/**< data degist used hash
+                        * range:[1,2]; default: 1
+                        */
+         };
+         uint32_t reserved[4];	/* reserved[0]: 0 indicates key storage, 1 indicates file storage. When using file storage: reserved[1] is keyid, reserved[2] is file cipher type, and reserved[3] is file digest type */
+      };
+
+      /*
+      Storage mode
+      0: RPMB storage
+      1: REE FS storage
+      */
+      uint8_t		store_mode;	/**< store mode, RPMB or REE FS
+                  * range:[0,1]; default: 0
+                  */
+      uint8_t		key_workspace;	/**< key work in OPTEE or HSM, 0 is HSM, 1 is OPTEE. Only supports importing 25519 and symmetric keys into Optee.
+                  * range:[0,1]; default: 0 */
+      uint8_t		reservedchar[2];/**< reserved bits */
+      uint32_t	reserved2[3];	/**< reserved bits */
+
+      /* Key size in bits, e.g., RSA2048: keysize=2048 */
+      uint32_t	keysize;	/**< key size
+                  * range:[0:); default: 4096
+                  */
+
+      /* Metadata length */
+      uint32_t	keydata_len;	/**< data length in payload
+                  * range:[0,); default: 0
+                  */
+
+      /* Digest length: 0 if no digest data is present */
+      uint64_t	digest_len;	/**< digest length
+                  * range:[0,); default: 0
+                  */
+
+      /* Key content + digest content: on RPMB, data format is like: --hb_key_meta_data | keydata | digest; pass as binary data
+      Asymmetric key format: actual implementation determines whether it uses NED, PEM, or DER */
+      unsigned char payload[0];	/**< data head */
+   } hb_key_meta_data;
+
+.. _secure_storage key type:
+
+**Key Types**
+
+.. code:: c
+
+   typedef enum {
+   TEE_TYPE_HMAC_SHA224            =   0xA0000003,
+   TEE_TYPE_HMAC_SHA256            =   0xA0000004,
+   TEE_TYPE_HMAC_SHA384            =   0xA0000005,
+   TEE_TYPE_HMAC_SHA512            =   0xA0000006,
+   TEE_TYPE_HMAC_SM3               =   0xA0000007,
+   TEE_TYPE_AES			= 0xA0000010,	/**< AES key	 */
+   TEE_TYPE_SM4			= 0xA0000014,
+   TEE_TYPE_RSA_PUBLIC_KEY		= 0xA0000030,	/**< RSA public key, used in RSA2048  pkcs1.5 */
+   TEE_TYPE_RSA_KEYPAIR		= 0xA1000030,	/**< RSA key pair */
+   TEE_TYPE_ECDSA_PUBLIC_KEY	= 0xA0000041,	/**< ECDSA public key */
+   TEE_TYPE_ECDSA_KEYPAIR		= 0xA1000041,	/**< ECDSA key pair */
+   TEE_TYPE_ED25519_PUBLIC_KEY	= 0xA0000043,	/**< ED25519 public key */
+   TEE_TYPE_ED25519_KEYPAIR	= 0xA1000043,	/**< ED25519 key pair */
+   TEE_TYPE_X25519_PUBLIC_KEY	= 0xA0000044,	/**< X25519 public key */
+   TEE_TYPE_X25519_KEYPAIR 	= 0xA1000044,	/**< X25519 key pair */
+   TEE_TYPE_STDATA			= 0xA00000C0,	/**< store data */
+   TEE_TYPE_SM2_DSA_PUBLIC_KEY	= 0xA0000045,
+   TEE_TYPE_SM2_DSA_KEYPAIR	= 0xA1000045,
+   TEE_TYPE_SM2_KEP_PUBLIC_KEY	= 0xA0000046,
+   TEE_TYPE_SM2_KEP_KEYPAIR	= 0xA1000046,
+   TEE_TYPE_SM2_PKE_PUBLIC_KEY        = 0xA0000047,
+   TEE_TYPE_SM2_PKE_KEYPAIR      = 0xA1000047,
+   TEE_TYPE_SM9_DSA_PUBLIC_KEY   = 0xA000004a,
+   TEE_TYPE_SM9_DSA_KEYPAIR      = 0xA100004a,
+   TEE_TYPE_SM9_KEP_PUBLIC_KEY   = 0xA000004b,
+   TEE_TYPE_SM9_KEP_KEYPAIR      = 0xA100004b,
+   TEE_TYPE_SM9_PKE_PUBLIC_KEY   = 0xA000004c,
+   TEE_TYPE_SM9_PKE_KEYPAIR      = 0xA100004c,
+   TEE_TYPE_SM9_TEM_KEP_PUBLIC_KEY    = 0xA000004d,
+   TEE_TYPE_SM9_TEM_KEP_KEYPAIR       = 0xA100004d,
+
+   TEE_TYPE_GENERIC_SECRET       = 0xA0000000,
+   TEE_TYPE_ED448_PUBLIC_KEY     = 0xA0000048,
+   TEE_TYPE_ED448_KEYPAIR        = 0xA1000048,
+   TEE_TYPE_X448_PUBLIC_KEY      = 0xA0000049,
+   TEE_TYPE_X448_KEYPAIR         = 0xA1000049,
+   TEE_TYPE_FDE_DERIVE_KEY       = 0xA00000EE,	/**< keytype for fde derive */
+
+   TEE_TYPE_HMAC_SHA3_224             = 0xA0000008,
+   TEE_TYPE_HMAC_SHA3_256             = 0xA0000009,
+   TEE_TYPE_HMAC_SHA3_384             = 0xA000000A,
+   TEE_TYPE_HMAC_SHA3_512             = 0xA000000B,
+   } hb_key_type;
 
 
 hb_st_key_add
-~~~~~~~~~~~~~~~~
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-【Function Declaration】
+[Function Declaration]
 
-key_serial_t hb_st_key_add(const char \*type, const char
+int64_t hb_st_key_add(const char \*type, const char
 \*description, const void \*payload, size_t plen, key_serial_t
 ringid);
 
-【Function Description】
+[Feature Description]
 
-Create or update a key of a given key type using J6 keymaster, and return the key id of that key.
+Use the J6 keymaster to create a key of the specified key type and return its key ID.
 
-If the option is of the 'new' type, a key of the given key type is created on the given keyring, and the name of the key is specified by the description.
+When the option type is new, a key of the specified key type is created in the given keyring, with the key name set to the value specified by description.
 
-【Parameter Description】
+[Parameter Description]
 
-- [IN] const char \*type: Key type, currently only supports the fixed value 'secure-key'.
+- [IN] const char \*type: Key type. Currently, only the fixed value secure-key is supported.
 
-- [IN] const char \*description: Description information of the key, the value can be a custom string.
+- [IN] const char \*description: Key description, which can be a custom string.
 
-- [IN] const void \*payload: secure key add interface option.
+- [IN] const void \*payload: Option for the secure key add interface.
 
-   The option value is:
+..
 
-   new [keylen] keytype=[type]
+The value of option can be:
 
-   Example: new 1024 keytype= A1000030
+new [keylen] keytype=[type]
 
-   1024 specifies the key length, keytype specifies the type of the key, see below for the definition of the key type.
+Example: new 1024 keytype= A1000030
 
-   Key type definition: hobot_key_type
+1024 specifies the key length, and keytype specifies the key type. For key type definitions, refer to :ref:`Key Types <secure_storage key type>`.
 
-- [IN] size_t plen: The length of the option input when creating a key.
+- [IN] size_t plen: option length when creating the key.
 
-- [IN] key_serial_t ringid: The id of the keyring, currently supports user keyring, this value is -4.
+- [IN] key_serial_t ringid: ID of the keyring, currently supports the user keyring, with this value set to -4.
 
-【Return Value】
+..
 
-- Success: The key id of the key.
+[Return Value]
 
-- Failure: Returns an error code, refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Success: key ID of the key.
 
-【Example Code】
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+
+..
+
+
+
+
+
+
+
+[Sample Code]
 
 .. code:: c
 
@@ -1341,10 +1142,12 @@ If the option is of the 'new' type, a key of the given key type is created on th
         char des[64];
         char read_buf[PAY_LOAD];
         size_t buflen = PAY_LOAD;
+        int32_t data;
         char *pload = key_info_map[key_type_test].newkey;
         int pload_len = strlen(pload);
-        /* generate key */
-        hb_st_get_rand(des,sizeof(des));
+        /* Generate key */
+        data = rand();
+        snprintf(des, 64, "%08x", data);
         key_ser = hb_st_key_add("secure-key", des, pload, pload_len, -4);
         if(key_ser < 0) {
                 return (long)key_ser;
@@ -1353,271 +1156,652 @@ If the option is of the 'new' type, a key of the given key type is created on th
 
 
 hb_st_skey_read
-~~~~~~~~~~~~~~~~~~
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-【Function Declaration】
+[Function Declaration]
 
-long hb_st_skey_read(key_serial_t id, char \*buffer, size_t buflen);
+int64_t hb_st_skey_read(key_serial_t id, char \*buffer, size_t buflen);
 
-【Function Description】
+[Feature Description]
 
-This function is used to read the payload of a secure key. The secure key payload read from TEE is encrypted by J6 KEK and can only be imported into the secure key of the same chip through the load or update interface. The caller needs to have read or search permissions for this key.
+Read the payload of a secure key. The secure key payload read from the TEE is encrypted with the J6 KEK and can only be imported into a secure key on the same chip via the import or update interfaces. The caller must have read or search permissions for the key.
 
-【Parameter Description】
+[Parameter Description]
 
-- [IN] key_serial_t id: key id.
+- [IN] key_serial_t id: Key id.
 
-- [IN] char \*buffer: Used to return the read key content, this content can be imported into the secure key of the same chip through the hbkm_add_key load or hbkm_update_key interface.
+- [OUT] char \*buffer: Used to return the key content read. The content can be imported into a secure key on the same chip using hb_st_key_import or hb_st_key_update interfaces.
 
-- [IN] size_t buflen: The length of the buffer.
+- [IN] size_t buflen: Length of the buffer, including space up to the terminating \\0.
 
-【Return Value】
+..
 
-- Success: Returns the length of the data put into the buffer. If the buffer is too small, it will return the size of the required buffer, and the content of the buffer is invalid.
+[Return Value]
 
-- Failure: Returns an error code, refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Success: Returns the length of the data placed into the buffer. If the buffer is too small, returns the required buffer size, and the buffer contents are invalid.
 
-【Example Code】
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+
+..
+
+
+
+
+
+
+
+[Sample Code]
 
 .. code:: c
 
-   /* export key */
+   int64_t key_ser;
+   long ret;
+   char des[HB_MAX_PATH_LEN];
+   char read_buf[PAY_LOAD];
+   size_t buflen = PAY_LOAD;
+   char *pload = "new 128 keytype=0xA0000010";
+   int32_t data;
+   int pload_len = strlen(pload);
+   /* Generate key */
+   data = rand();
+   snprintf(des, HB_MAX_PATH_LEN, "%08x", data);
+   key_ser = hb_st_key_add("secure-key", des, pload, pload_len, -4);
+   EXPECT_GE(key_ser, 0);
+
+   /* Export key */
    ret = hb_st_skey_read(key_ser, read_buf, buflen);
-   if(ret < 0 || ret > buflen) {
-      ALOGE("%s:%d readkey failed!\n", __func__, __LINE__);
-      return ret;
-   }
+   EXPECT_GE(ret, 0);
 
 
 hb_st_pubkey_read
-~~~~~~~~~~~~~~~~~~~~~
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-【Function Declaration】
+[Function Declaration]
 
-long hb_st_pubkey_read (key_serial_t id, char \*buffer, size_t
+int64_t hb_st_pubkey_read (key_serial_t id, char \*buffer, size_t
 buflen);
 
-【Function Description】
+[Feature Description]
 
-This function is used to read the public key payload of the secure key in TEE, and the exported payload format is in PEM format.
+Read the public key payload of a secure key from the TEE. The exported payload is in PEM format.
 
-.. attention::
+Note: The caller must have read or search permission for the key. The key must be an asymmetric key.
 
-   The caller needs to have read or search permissions for this key. The key must be an asymmetric key.
+[Parameter Description]
 
-【Parameter Description】
+- [IN] key_serial_t id: Key ID.
 
-- [IN] key_serial_t id: key id.
+- [OUT] char \*buffer: Used to return the key content read.
 
-- [OUT] char \*buffer: Used to return the read key content.
+- [IN] size_t buflen: Length of the buffer.
 
-- [IN] size_t buflen: The length of the buffer.
+..
 
-【Return Value】
+[Return Value]
 
-- Success: Returns the length of the data put into the buffer. If the buffer is too small, it will return the size of the required buffer, and the content of the buffer is invalid.
+- Success: Returns the length of the data written into the buffer. If the buffer is too small, returns the required buffer size, and the buffer contents are invalid.
 
-- Failure: Returns an error code, refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
 
-【Example Code】
+..
+
+
+
+
+
+
+
+[Sample Code]
 
 .. code:: c
 
-   /* export key */
+   int64_t key_ser;
+   long ret;
+   char des[HB_MAX_PATH_LEN];
+   char read_buf[PAY_LOAD];
+   size_t buflen = PAY_LOAD;
+   char *pload = "new 2048 keytype=0xA1000030";
+   int pload_len = strlen(pload);
+   int32_t data;
+   /* Generate key */
+   data = rand();
+   snprintf(des, HB_MAX_PATH_LEN, "%08x", data);
+   key_ser = hb_st_key_add("secure-key", des, pload, pload_len, -4);
+   EXPECT_GE(key_ser, 0);
+
+   /* Export key */
    ret = hb_st_pubkey_read(key_ser, read_buf, buflen);
-   if(ret < 0 || ret > buflen)
-      ALOGE("%s:%d readkey failed!\n", __func__, __LINE__);
+   EXPECT_GE(ret, 0);
+
+
+hb_st_key_update
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+int64_t hb_st_key_update(key_serial_t id, const void \*payload, size_t plen);
+
+[Feature Description]
+
+Update the information of a secure key in the TEE. The key must be the encrypted key exported using skey_read.
+
+Note: The caller must have write permission for the key.
+
+[Parameter Description]
+
+- [IN] key_serial_t id: Key ID.
+
+- [OUT] const void \*payload: Option for the hb_st_key_update interface.
+
+..
+
+The option can take the following value:
+
+update [keydata]
+
+Example: update 4A8ECD0C6A5B
+
+keydata is the hexadecimal representation of the encrypted key read using hb_st_skey_read.
+
+- [IN] size_t plen: Length of the payload.
+
+..
+
+[Return Value]
+
+- Success: Returns HBST_OK.
+
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+
+..
+
+
+
+
+
+
+
+[Sample Code]
+
+.. code:: c
+
+   int64_t ret;
+   int64_t key_ser1, key_ser2;
+   uint8_t read_buf[4096], read_buf2[4096];
+   size_t buflen = 4096, buflen2 = 4096;
+   char *pload = "new 4096 keytype=0xA1000030";
+   int pload_len = strlen(pload);
+   char update_pload[8192] = "";
+
+   ret = hb_st_key_init(NULL, NULL);
+   EXPECT_EQ(0, ret);
+
+   /* Generate key */
+   key_ser1 = hb_st_key_add("secure-key", "Update_test_first_key", pload, pload_len, -4);
+   EXPECT_GE(key_ser1, 0);
+
+   /* Export key */
+   ret = hb_st_skey_read(key_ser1, (char *)read_buf, buflen);
+   buflen = ret;
+
+   key_ser2 = hb_st_key_add("secure-key", "Update_test_second_key", pload, pload_len, -4);
+   EXPECT_GE(key_ser2, 0);
+
+   memcpy(update_pload, "update ", strlen("update "));
+   for (size_t i = 0; i < buflen; ++i) {
+      *(update_pload + strlen("update ") + 2 * i) = bin2hex(read_buf[i] / 16);
+      *(update_pload + strlen("update ") + 2 * i + 1) = bin2hex(read_buf[i] % 16);
+   }
+   ret = hb_st_key_update(key_ser2, update_pload, strlen(update_pload));
+   EXPECT_EQ(ret, 0);
+
+hb_st_key_spec_read
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+int64_t hb_st_key_spec_read(key_serial_t id, char \*buffer, size_t buflen, unsigned char cmd);
+
+[Feature Description]
+
+Read a secure key from the TEE. The retrieved key content is encrypted using a customer-specific key.
+
+Note: The caller must have read and search permissions for the key, and the key must be a symmetric key. The customer key must have been preloaded into the TA in OPTEE.
+
+[Parameter Description]
+
+- [IN] key_serial_t id: Key ID.
+
+- [OUT] char \*buffer: Used to return the retrieved key content.
+
+- [IN] size_t buflen: Length of the buffer.
+
+- [IN] unsigned char cmd: Special read command, currently only supports 0.
+
+..
+
+[Return Value]
+
+- Success: Returns the length of the data placed into the buffer. If buffer is NULL, returns the required buffer size.
+
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+
+..
+
+
+
+
+
+
+
+[Sample Code]
+
+.. code:: c
+
+   key_serial_t key_id;  /* key_id is set to the ID of the key to be operated on */
+   long ret;
+   char data[1024];
+   size_t buflen = 1024;
+   long ret = hb_st_key_spec_read(key_id, data, buflen, 0);
+   if (ret <= 0) {
+      printf("hb_st_key_spec_read key fail\n");
+   }
    return ret;
 
 
 hb_st_key_invalidate
-~~~~~~~~~~~~~~~~~~~~~~~~
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-【Function Declaration】
+[Function Declaration]
 
-long hb_st_key_invalidate(key_serial_t id);
+int64_t hb_st_key_invalidate(key_serial_t id);
 
-【Function Description】
+[Feature Description]
 
-Revoke a key in TEE.
+Revoke a key in the TEE.
 
-【Parameter Description】
+[Parameter Description]
 
-- [IN] key_serial_t id: key id.
+- [IN] key_serial_t id: Key id.
 
-【Return Value】
+..
+
+[Return Value]
 
 - Success: HBST_OK.
 
-- Failure: Returns an error code, refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
 
-【Example Code】
+..
+
+
+
+
+
+
+
+[Sample Code]
 
 .. code:: c
 
    long ret;
+   int64_t id;
    ret = hb_st_key_invalidate(id);
 
 
-hb_st_key_store
-~~~~~~~~~~~~~~~~~~~
+hb_st_key_clear_all
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-【Function Declaration】
+[Function Declaration]
 
-long hb_st_key_store(const char \*key_path, hb_key_meta_data
-\*key_data);
+int64_t hb_st_key_clear_all(void);
 
-【Function Description】
+[Feature Description]
 
-The user service program saves the key_data data to the file specified by key_path.
+Clear all keys managed in OPTEE.
 
-【Parameter Description】
+[Parameter Description]
 
-- [IN] char \*key_path: Key save address, currently specifically refers to the absolute path where the key is saved.
+..
 
-- [IN] key_data: The data information of key, hb_key_meta_data.
+[Return Value]
 
-【Return Value】
+- Success: Returns HBST_OK.
 
-- Success: HBST_OK.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
 
-- Failure: Returns an error code, refer to :ref:`SecureStorage error code <secure_error_code>`.
+..
 
-【Example Code】
+
+
+
+
+
+
+[Sample Code]
 
 .. code:: c
 
-   key_meta_data = malloc(sizeof(hb_key_meta_data) + keylen + siglen);
-   memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + siglen);
+   long ret = hb_st_key_clear_all();
+   if (ret <= 0) {
+      printf("hb_st_key_clear_all key fail\n");
+   }
+   return ret;
 
-   key_meta_data->version	   = 0xbadbeef;
-   key_meta_data->key_src	   = 0;
-   key_meta_data->export_type = 0;
-   key_meta_data->key_st_type = 0b0;/*明文*/
-   key_meta_data->key_type    = key_info_map[key_type_test].keytype;
-   key_meta_data->keysize	   = key_info_map[key_type_test].keysize;
-   key_meta_data->keydata_len = keylen;
-   memcpy(key_meta_data->payload, custom_cipher_data, keylen);
-   if(use_sign == 1) {	
-      key_meta_data->digest_len  = siglen;
-      memcpy(key_meta_data->payload + keylen, custom_sig_data, siglen);
+
+hb_st_key_show
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+int64_t hb_st_key_show(struct hobot_km_base_info \*key_list, uint32_t \*key_list_size);
+
+[Feature Description]
+
+Read information about all secure keys in the TEE.
+
+[Parameter Description]
+
+- [OUT] struct hobot_km_base_info \*key_list: Returns the key information.
+
+- [INOUT] uint32_t \*key_list_size: On input, specifies the maximum size of key_list; on output, returns the length of the key information.
+
+..
+
+[Return Value]
+
+- Success: Returns HBST_OK.
+
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+
+..
+
+
+
+
+
+
+
+[Sample Code]
+
+.. code:: c
+
+   struct hobot_km_base_info key_list[100];
+   uint32_t key_list_size = sizeof(key_list);
+   uint32_t max_index;
+   int64_t ret;
+
+
+   printf("key_list_size %d\n", key_list_size);
+
+   ret = hb_st_key_show(key_list, &key_list_size);
+   if (ret != 0) {
+      printf("key_list_size %d\n", key_list_size);
+   }
+   ASSERT_EQ(ret, 0);
+   max_index = key_list_size / sizeof(struct hobot_km_base_info);
+
+   for (int i = 0; i < max_index; ++i) {
+      printf("key_id %d\n", key_list[i].key_id);
+      printf("desc_str %s\n", key_list[i].desc_str);
+      printf("key_size %d\n", key_list[i].key_size);
+      printf("key_type %x\n", key_list[i].key_type);
+      printf("curve_type %x\n", key_list[i].curve_type);
+      printf("---------------------\n");
    }
 
+.. _hb_st_key_store:
+
+hb_st_key_store
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+int64_t hb_st_key_store(const char \*key_name, hb_key_meta_data
+\*key_data);
+
+[Feature Description]
+
+The user service program saves the key_data into the file specified by key_name.
+
+[Parameter Description]
+
+- [IN] char \*key_name: Name of the file to save the key.
+
+- [IN] key_data: Key data. The plaintext content of the payload in key_data supports only raw (unformatted) keys for symmetric and SM9 keys, and only PEM-formatted keys for other types of asymmetric keys.
+
+..
+
+[Return Value]
+
+- Success: HBST_OK.
+
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+
+..
+
+
+
+
+
+
+
+[Sample Code]
+
+.. code:: c
+
+   hb_key_meta_data *key_meta_data;
+   int keylen = serpublen;
+   int64_t ret;
+   key_meta_data = malloc(sizeof(hb_key_meta_data) + keylen);
+   memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen);
+
+   key_meta_data->version      = 0xbadbeef;
+   key_meta_data->key_src      = 0;
+   key_meta_data->export_type = 0;
+   key_meta_data->key_st_type = 0b0;/*Plaintext*/
+   key_meta_data->key_type    = TEE_TYPE_RSA_PUBLIC_KEY;
+   key_meta_data->keysize      = 2048;
+   key_meta_data->keydata_len = keylen;
+   memcpy(key_meta_data->payload, custom_cipher_data, keylen);
+
       
-   /* storage hb_st_key_store */
-   ret = hb_st_key_store(key_info_map[key_type_test].rkpath, key_meta_data);	
+   /* Store using hb_st_key_store */
+   ret = hb_st_key_store("/storage/secure/servicepubsig", key_meta_data);   
    if (ret != HBST_OK) {
       free(key_meta_data);
       return -1;
    }
 
 hb_st_key_info_read
-~~~~~~~~~~~~~~~~~~~~~~~
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-【Function Declaration】
+[Function Declaration]
 
-long hb_st_key_info_read (const char \*key_path, hb_key_meta_data
+int64_t hb_st_key_info_read (const char \*key_name, hb_key_meta_data
 \*key_data);
 
-【Function Description】
+[Feature Description]
 
-The user service program reads the header information from the data at the key_path.
+The user service program reads the header information from key_name.
 
-【Parameter Description】
+[Parameter Description]
 
-- [IN] char \*key_path: Key save address, currently specifically refers to the absolute path where the key is saved.
+- [IN] char \*key_name: Name under which the key is stored.
 
-- [OUT] key_data: The data information of key, hb_key_meta_data.
+- [OUT] key_data: Key information, of type hb_key_meta_data.
 
-【Return Value】
+..
+
+[Return Value]
 
 - Success: HBST_OK.
 
-- Failure: Returns an error code, refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
 
-【Example Code】
+..
+
+
+
+
+
+
+
+[Sample Code]
 
 .. code:: c
 
-   /* read HEAD hb_st_key_info_read */
+   /* Read HEAD using HEAD hb_st_key_info_read */
    hb_key_meta_data meta_data;
-   ret = hb_st_key_info_read(key_info_map[key_type_test].rkpath, &meta_data);
+   int64_t ret;
+   ret = hb_st_key_info_read("/storage/secure/servicepubsig", &meta_data);
    if (ret != HBST_OK) {
       free(key_meta_data);
       return -1;
    }
 
-hb_st_key_delete
-~~~~~~~~~~~~~~~~~~~~
 
-【Function Declaration】
+hb_st_data_delete
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-long hb_st_key_delete(const char \*key_path, hb_key_meta_data
+[Function Declaration]
+
+int64_t hb_st_data_delete(const char \*data_name, hb_key_meta_data
 \*key_data);
 
-【Function Description】
+[Feature Description]
 
-The user service program deletes the file specified by the key_path. The second parameter is not currently used and can be filled with NULL.
+The user service program deletes the file specified by data_name.
 
-【Parameter Description】
+[Parameter Description]
 
-- [IN] char \*key_path: Key save address, currently specifically refers to the absolute path where the key is saved.
+- [IN] char \*data_name: Name of the key file to be deleted.
 
-- [IN] key_data: The data information of key, hb_key_meta_data.
+- [IN] key_data: Key data information.
 
-【Return Value】
+..
+
+[Return Value]
 
 - Success: HBST_OK.
 
-- Failure: Returns an error code, refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
 
-【Example Code】
+..
+
+
+
+
+
+
+
+[Sample Code]
 
 .. code:: c
 
    long ret = 0;
-   ret = hb_st_key_delete(key_info_map[key_type_test].nkpath, NULL);
+   uint8_t data_name[] = "/storage/secure/servicepubsig";
+   hb_key_meta_data meta_data;
+   ret = hb_st_data_delete(data_name, &meta_data);
 
-hb_st_key_import
-~~~~~~~~~~~~~~~~~~~~
 
-【Function Declaration】
+hb_st_key_delete
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-key_serial_t hb_st_key_import(const char \*key_path,hb_key_meta_data
+[Function Declaration]
+
+int64_t hb_st_key_delete(const char \*key_name, hb_key_meta_data
 \*key_data);
 
-【Function Description】
+[Feature Description]
 
-The key read from the secure storage area is imported into TEE.
+The user service deletes the file specified by key_name.
 
-【Parameter Description】
+[Parameter Description]
 
-- [IN] char \*key_path: When key_path!=NULL, it is the key save address, currently specifically refers to the absolute path where the key is saved, no need to fill in key_data; if key_path==NULL, you need to fill in key_data.
+- [IN] char \*key_name: Name of the key file to be deleted.
 
-- [IN] key_data: The data information of key, hb_key_meta_data.
+- [IN] key_data: Key data information.
 
-【Return Value】
+..
 
-- Success: Key id.
+[Return Value]
 
-- Failure: Returns an error code, refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Success: HBST_OK.
 
-【Example Code】
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+
+..
+
+
+
+
+
+
+
+[Sample Code]
 
 .. code:: c
 
+   long ret = 0;
+   uint8_t data_name[] = "/storage/secure/servicepubsig";
+   hb_key_meta_data meta_data;
+   ret = hb_st_key_delete(data_name, &meta_data);
+
+.. _hb_st_key_import:
+
+hb_st_key_import
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+int64_t hb_st_key_import(const char \*key_name, hb_key_meta_data \*key_data);
+
+[Feature Description]
+
+Import a key read from the secure storage area into the TEE.
+
+[Parameter Description]
+
+- [IN] char \*key_name: Key storage path when key_name!=NULL. If key_name==NULL, key_data must be fully populated.
+
+- [IN] key_data: Key information. In the payload of key_data, the plaintext content supports only raw (unformatted) keys for symmetric keys and SM9 keys, and only PEM-formatted keys for other types of asymmetric keys.
+
+..
+
+[Return Value]
+
+- Success: key ID of the key.
+
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+
+..
+
+
+
+
+
+
+
+[Sample Code]
+
+.. code:: c
+
+   int64_t key_ser;
+   hb_key_meta_data *key_meta_data;
+   int keydata_len = serpublen;
    key_meta_data = malloc(sizeof(hb_key_meta_data) + keylen + siglen);
    memset(key_meta_data, 0, sizeof(hb_key_meta_data) + keylen + siglen);
 
-   key_meta_data->version	   = 0xbadbeef;
-   key_meta_data->key_src	   = 0;
+   key_meta_data->version     = 0xbadbeef;
+   key_meta_data->key_src     = 0;
    key_meta_data->export_type = 0;
-   key_meta_data->key_st_type = 0b00100;/*customer key encryption, bit2 = 1*/
+   key_meta_data->key_st_type = 0b00100;/*Encrypted with customer KEK, bit2 = 1*/
    key_meta_data->key_type    = key_info_map[key_type_test].keytype;
-   key_meta_data->keysize	   = key_info_map[key_type_test].keysize;
+   key_meta_data->keysize     = key_info_map[key_type_test].keysize;
    key_meta_data->keydata_len = keylen;
    memcpy(key_meta_data->payload, custom_cipher_data, keylen);
-   if(use_sign == 1) {	
+   if(use_sign == 1) {   
       key_meta_data->digest_len  = siglen;
       memcpy(key_meta_data->payload + keylen, custom_sig_data, siglen);
    }
@@ -1628,130 +1812,90 @@ The key read from the secure storage area is imported into TEE.
       return key_ser;
    }
 
-hb_st_import_cus_secondary_key
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-【Function Declaration】
+hb_st_keydesc_import
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-key_serial_t hb_st_import_cus_secondary_key(hb_key_meta_data \*key_data, const char \*description);
+[Function Declaration]
 
-【Function Description】
+int64_t hb_st_keydesc_import(const char \*key_name, hb_key_meta_data \*key_data, const char \*description);
 
-Import the customer's root key into the TEE (Trusted Execution Environment).
+[Feature Description]
 
-【Parameter Description】
+Import a key read from the secure storage area into the TEE.
 
-- [IN] char \*description: A string used to describe the customer's secondary key.
+[Parameter Description]
 
-- [IN] key_data：data information of key，hb_key_meta_data.
+- [IN] char \*key_name: Key storage path when key_name!=NULL. If key_name==NULL, key_data must be fully populated.
 
-..
+- [IN] key_data: Key information. In the payload of key_data, the plaintext content supports only raw (unformatted) keys for symmetric keys and SM9 keys, and only PEM-formatted keys for other types of asymmetric keys.
 
-【Return Value】
-
-- Success: key id.
-
-- Failure: Returns an error code, refer to :ref:`SecureStorage error code <secure_error_code>`.
+- [IN] const char \*description: Descriptor of the key.
 
 ..
 
+[Return Value]
+
+- Success: key ID of the key.
+
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+
+..
 
 
 
 
 
 
-【Example Code】
+
+[Sample Code]
 
 .. code:: c
 
-   ret = kcapi_md_digest(handle, secondary_key, secondary_key_len, digest, dig_len);
-   if (ret < 0) {
-   	printf("kcapi_md_digest failed\n");
-   	return ret;
-   }
-   kcapi_md_destroy(handle);
-
-
-   // add padding for secondary key
-   secondary_key_padded = add_pkcs_padding(secondary_key, secondary_key_len, &secondary_key_paded_len);
-   if (secondary_key_padded == NULL) {
-   	printf("add_pkcs_padding failed\n");
-   	return -1;
-   }
-
-   // encrypt secondary key with cusrootkey and cusrootiv
-   ret = kcapi_cipher_init(&handle, "cbc-aes-neonbs", 0);
-   if (ret < 0) {
-   	printf("kcapi_cipher_init %d failed\n", __LINE__);
-   	return ret;
-   }
-   ret = kcapi_cipher_setkey(handle, cusrootkey, cusrootkey_len);
-   if (ret < 0) {
-   	printf("kcapi_cipher_setkey %d failed\n", __LINE__);
-   	return ret;
-   }
-   ret = kcapi_cipher_encrypt(handle, secondary_key_padded, secondary_key_paded_len,
-   				cusrootiv, secondary_key_padded, secondary_key_paded_len, 0);
-   if (ret < 0) {
-   	printf("kcapi_cipher_encrypt %d failed\n", __LINE__);
-   	return ret;
-   }
-   kcapi_cipher_destroy(handle);
-
-   key_meta_data = (hb_key_meta_data *)malloc(sizeof(hb_key_meta_data) +
-   			cusrootiv_len + secondary_key_paded_len + dig_len);
-   if (key_meta_data == NULL) {
-   	printf("malloc key_meta_data failed\n");
-   	return -1;
-   }
-   memset(key_meta_data, 0, sizeof(hb_key_meta_data) + cusrootiv_len +
-   			secondary_key_paded_len + dig_len);
-
-   key_meta_data->key_type    = TEE_TYPE_AES;
-   key_meta_data->keysize>-   = 128;
-   key_meta_data->keydata_len = secondary_key_paded_len;
-   key_meta_data->digest_len  = dig_len;
-   memcpy(key_meta_data->payload, cusrootiv, cusrootiv_len);
-   memcpy(key_meta_data->payload + cusrootiv_len, secondary_key_padded, secondary_key_paded_len);
-   memcpy(key_meta_data->payload + cusrootiv_len + secondary_key_paded_len, digest, dig_len);
-
-   key_ser = hb_st_import_cus_secondary_key(key_meta_data, NULL);
-   if (key_ser < 0) {
-   	printf("hb_st_import_cus_secondary_key failed\n");
-   	goto exit2;
-   }
+   int64_t key_ser;
+   key_ser = hb_st_keydesc_import("/storage/secure/servicepubsig", NULL, "TestKey");
+   EXPECT_GT(key_ser, 0);
 
 
 hb_st_key_init
-~~~~~~~~~~~~~~~~~~
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-【Function Declaration】
+[Function Declaration]
 
-long hb_st_key_init(const char \*dir, const char \*dir_bak); 
+int64_t hb_st_key_init(const char \*main_prefix, const char \*backup_prefix);
 
-【Function Description】
+[Feature Description]
 
-During initialization, mount the secure partition: `mount /dev/mmcblk0boot0 dir; mount /dev/mmcblk0boot1 dir_bak`. 
+Use main_prefix and backup_prefix as prefixes for the names used during storage.
+If both main_prefix and backup_prefix are set to NULL, the default name prefixes will be used for storage.
 
-If dir and dir_bak are set to NULL, the default directories `/storage/secure and /storage/secure_bak` will be used for mounting.
+[Parameter Description]
 
-【Parameter Description】
+- [IN] main_prefix: File prefix for the primary secure storage file.
 
-- [IN] dir: The directory where the secure storage partition is mounted.
+- [IN] backup_prefix: File prefix for the backup secure storage file.
 
-- [IN] dir_bak: The directory where the backup partition of the secure storage partition is mounted.
+..
 
-【Return Value】
+[Return Value]
 
 - Success: HBST_OK.
 
-- Failure: Returns an error code, refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
 
-【Example Code】
+..
+
+
+
+
+
+
+
+[Sample Code]
 
 .. code:: c
 
+   int64_t ret;
    ret = hb_st_key_init(NULL,NULL);
    if (ret < 0) {
       ALOGE("hb_st_key_init failed\n");
@@ -1760,35 +1904,543 @@ If dir and dir_bak are set to NULL, the default directories `/storage/secure and
 
 
 hb_st_key_deinit
-~~~~~~~~~~~~~~~~~~~~
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-【Function Declaration】
+[Function Declaration]
 
-long hb_st_key_deinit(void);
+int64_t hb_st_key_deinit(void);
 
-【Function Description】
+[Feature Description]
 
-During deinitialization, unmount the secure partition: umount dir, umount dir_bak.
+De-initialization.
 
-【Parameter Description】
+[Parameter Description]
 
-- None
+- None.
 
-【Return Value】
+..
+
+[Return Value]
 
 - Success: HBST_OK.
 
-- Failure: Returns an error code, refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
 
-【Example Code】
+..
+
+
+
+
+
+
+
+[Sample Code]
 
 .. code:: c
 
+   int64_t ret;
    ret = hb_st_key_deinit();
    if (ret < 0) {
          ALOGE("hb_st_key_deinit failed\n");
          return -1;
    }
+
+
+hb_st_key_search
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+int64_t hb_st_key_search(key_serial_t ringid, const char \*type, const char \*description, key_serial_t destringid);
+
+[Feature Description]
+
+Search for a specified key.
+
+[Parameter Description]
+
+- [IN] key_serial_t ringid: ID of the keyring. Currently only the user keyring is supported. Set this value to -4.
+
+- [IN] const char \*type: Key type. Currently, only the fixed value secure-key is supported.
+
+- [IN] const char \*description: Descriptor of the key.
+
+- [IN] key_serial_t destringid: Target keyring ID.
+
+..
+
+[Return Value]
+
+- Success: Returns keyid.
+
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+
+..
+
+
+
+
+
+
+
+[Sample Code]
+
+.. code:: c
+
+   int64_t key_ser, key_ser2;
+   key_ser = hb_st_keydesc_import("/storage/secure/servicepubsig", NULL, "TestKey");
+   printf("key_ser %d\n", key_ser);
+   EXPECT_GE(key_ser, 0);
+   key_ser2 = hb_st_key_search(-4, "secure-key", "TestKey", 0);
+   EXPECT_EQ(key_ser2, key_ser);
+
+
+hb_st_file_store
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+int64_t hb_st_file_store(const char \*data_name, hb_key_meta_data \*file_data, unsigned char \*\*outbuf);
+
+[Feature Description]
+
+Store sensitive data.Certificate files can be stored as sensitive data.
+
+[Parameter Description]
+
+- [IN] const char \*data_name: Name of the file.
+
+- [IN] hb_key_meta_data \*file_data: File information description.
+
+- [OUT] unsigned char \*\*outbuf: Output data when performing encryption only.
+
+..
+
+[Return Value]
+
+- Success: If outbuf!=NULL, returns the length of the encrypted data. If outbuf==NULL, returns HBST_OK.
+
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+
+..
+
+
+
+
+
+
+
+[Sample Code]
+
+.. code:: c
+
+   int64_t ret;
+   unsigned char encryptedkey[10];
+   key_meta_data = (hb_key_meta_data *)malloc(sizeof(hb_key_meta_data) + sizeof(encryptedkey));
+   memset(key_meta_data, 0, sizeof(hb_key_meta_data) + sizeof(encryptedkey));
+   key_meta_data->keydata_len = sizeof(encryptedkey);
+   key_meta_data->keyid = key_ser;
+   key_meta_data->digest_len = 32;
+   key_meta_data->hash = 1;
+   key_meta_data->cipher = 1;
+   memcpy(key_meta_data->payload, encryptedkey, sizeof(encryptedkey));
+   ret = hb_st_file_store("/storage/secure/test", key_meta_data, NULL);
+   EXPECT_EQ(0, ret);
+
+
+hb_st_file_load
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+int64_t hb_st_file_load(const char \*data_name, hb_key_meta_data \*file_data, unsigned char \*\*outbuf);
+
+[Feature Description]
+
+Read stored sensitive data. The returned outbuf is a pointer to hb_key_meta_data \*. The plaintext length of the sensitive data is in keydata_len of outbuf and the sensitive plaintext data is in the payload of outbuf.
+
+[Parameter Description]
+
+- [IN] const char \*data_name: File name.
+
+- [IN] hb_key_meta_data \*file_data: File information description.
+
+- [OUT] unsigned char \*\*outbuf: Decrypted output data.
+
+..
+
+[Return Value]
+
+- Success: Returns HBST_OK.
+
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+
+..
+
+
+
+
+
+
+
+[Sample Code]
+
+.. code:: c
+
+   int64_t ret;
+   unsigned char encryptedkey[10];
+   key_meta_data = (hb_key_meta_data *)malloc(sizeof(hb_key_meta_data) + sizeof(encryptedkey));
+   memset(key_meta_data, 0, sizeof(hb_key_meta_data) + sizeof(encryptedkey));
+   key_meta_data->keydata_len = sizeof(encryptedkey);
+   key_meta_data->keyid = key_ser;
+   key_meta_data->digest_len = 32;
+   key_meta_data->hash = 1;
+   key_meta_data->cipher = 1;
+   memcpy(key_meta_data->payload, encryptedkey, sizeof(encryptedkey));
+   ret = hb_st_file_store("/storage/secure/test", key_meta_data, NULL);
+   EXPECT_EQ(0, ret);
+   ret = hb_st_file_load("/storage/secure/test", key_meta_data, &decrypt_data);
+   EXPECT_EQ(0, ret);
+
+
+SecureStorage Persist API
+---------------------------------------------------------------------------
+
+Header File: hb_st_persistency.h
+
+Library: libpersist.so
+
+Description: libpersist is the external interface of the J6 secure storage service. It provides a set of data encryption and decryption APIs that allow users to perform data encryption and decryption without managing keys. Note that some APIs can operate on files within secure storage. When performing operations on files with the same name, proper mutual exclusion must be ensured to avoid incorrect results.
+
+.. _persist_error_code:
+
+**Persist error code**
+
+.. code:: c
+
+   #define HB_PERSIST_OK                        0      /**< persist no error */
+   #define HB_PERSIST_ERROR_NORMAL              (-20000)   /**< persist base error */
+   #define HB_PERSIST_ERROR_PARAM               (-20001)   /**< persist param error */
+   #define HB_PERSIST_ERROR_NOACCESS            (-20002)   /**< persist no access error */
+
+   #define HB_PERSIST_ERROR_MALLOC              (-20003)   /**< persist malloc error */
+   #define HB_PERSIST_ERROR_SOCKET              (-20004)   /**< persist socket errop */
+   #define HB_PERSIST_ERROR_CONNECT             (-20005)   /**< persist connect error */
+   #define HB_PERSIST_ERROR_BIND                (-20006)   /**< persist bind error */
+   #define HB_PERSIST_ERROR_LISTEN              (-20007)   /**< persist listen error */
+   #define HB_PERSIST_ERROR_SEND                (-20008)   /**< persist send error */
+   #define HB_PERSIST_ERROR_RECV                (-20009)   /**< persist recv error */
+
+   #define HB_PERSIST_ERROR_AUTH                (-20010)   /**< persist auth error */
+   #define HB_PERSIST_ERROR_UNSUPPORTALG        (-20011)   /**< persist unsupoort alg */
+
+   #define HB_PERSIST_ERROR_STORE               (-20012)   /**< persist store error */
+   #define HB_PERSIST_ERROR_LOAD                (-20013)   /**< persist load error */
+   #define HB_PERSIST_ERROR_DELETE              (-20014)   /**< persist delete error */
+
+   #define HB_PERSIST_ERROR_IMPORTKEY           (-20015)   /**< persist import key error */
+   #define HB_PERSIST_ERROR_CHECKPATH           (-20016)   /**< persist check path error */
+   #define HB_PERSIST_ERROR_UID                 (-20017)
+   #define HB_PERSIST_WAIT_PAYLOAD              (-20018)
+
+
+hb_persist_register
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+int32_t hb_persist_register(void);
+
+[Feature Description]
+
+Register with the secure storage service.
+
+[Parameter Description]
+
+..
+
+[Return Value]
+
+- Success: Returns the file descriptor (fd) upon successful registration.
+
+- Failure: Returns an error code. Refer to :ref:`Persist error code <persist_error_code>`.
+
+..
+
+
+
+
+
+
+
+[Sample Code]
+
+.. code:: c
+
+   int32_t fd;
+   fd = hb_persist_register();
+   EXPECT_GE(fd, 0);
+
+
+hb_persist_register_with_key
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+int32_t hb_persist_register_with_key(hb_persist_meta_data \*persistdata);
+
+[Feature Description]
+
+Register with the secure storage service using a customer key.
+
+[Parameter Description]
+
+- [IN] persistdata: Information of the customer key to be registered.
+
+..
+
+[Return Value]
+
+- Success: Returns the file descriptor (fd) upon successful registration.
+
+- Failure: Returns an error code. Refer to :ref:`Persist error code <persist_error_code>`.
+
+..
+
+
+
+
+
+
+
+[Sample Code]
+
+.. code:: c
+
+   int32_t fd;
+   hb_persist_meta_data *persistdata;
+   fd = hb_persist_register_with_key(persistdata);
+   EXPECT_GE(fd, 0);
+
+
+hb_persist_encrypt_data
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+int64_t hb_persist_encrypt_data(int32_t fd, hb_persist_meta_data \*persistdata);
+
+[Feature Description]
+
+Request encryption information from the secure storage service.
+
+[Parameter Description]
+
+- [IN] fd: Connection established with the secure storage service.
+
+- [INOUT] persistdata: File information to be encrypted, and the encryption result when performing encryption only.
+
+..
+
+[Return Value]
+
+- Success: Returns HB_PERSIST_OK.
+
+- Failure: Returns an error code. Refer to :ref:`Persist error code <persist_error_code>`.
+
+..
+
+
+
+
+
+
+
+[Sample Code]
+
+.. code:: c
+
+   int32_t fd;
+   int64_t ret;
+   hb_persist_meta_data *pdata;
+   ret = hb_persist_encrypt_data(fd, pdata);
+   EXPECT_GE(ret, 0);
+
+
+hb_persist_decrypt_data
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+int64_t hb_persist_decrypt_data(int32_t fd, hb_persist_meta_data \*persistdata);
+
+[Feature Description]
+
+Request decryption information from the secure storage service.
+
+[Parameter Description]
+
+- [IN] fd: Connection established with the secure storage service.
+
+- [INOUT] persistdata: File information to be decrypted, and the decryption result.
+
+..
+
+[Return Value]
+
+- Success: Returns HB_PERSIST_OK.
+
+- Failure: Returns an error code. Refer to :ref:`Persist error code <persist_error_code>`.
+
+..
+
+
+
+
+
+
+
+[Sample Code]
+
+.. code:: c
+
+   int32_t fd;
+   int64_t ret;
+   hb_persist_meta_data *pdata;
+   ret = hb_persist_decrypt_data(fd, pdata);
+   EXPECT_GE(ret, 0);
+
+
+hb_persist_delete_data
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+int64_t hb_persist_delete_data(int32_t fd, const char \*file_name);
+
+[Feature Description]
+
+Request deletion of information from the secure storage service. The information is deleted from RPMB.
+
+[Parameter Description]
+
+- [IN] fd: Connection established with the secure storage service.
+
+- [INOUT] file_name: Name of the file to be deleted.
+
+..
+
+[Return Value]
+
+- Success: Returns HB_PERSIST_OK.
+
+- Failure: Returns an error code. Refer to :ref:`Persist error code <persist_error_code>`.
+
+..
+
+
+
+
+
+
+
+[Sample Code]
+
+.. code:: c
+
+   int32_t fd;
+   int64_t ret;
+   char filepath[FILE_NAME_MAX_LEN];
+   ret = hb_persist_delete_data(fd,filepath);
+   EXPECT_EQ(ret, 0);
+
+
+hb_persist_delete_data_full
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+int64_t hb_persist_delete_data_full(int32_t fd, const char \*file_name, hb_persist_meta_data \*persistdata);
+
+[Feature Description]
+
+Request deletion of information from the secure storage service.
+
+[Parameter Description]
+
+- [IN] fd: Connection established with the secure storage service.
+
+- [INOUT] file_name: Name of the file to be deleted.
+
+- [IN] persistdata: Information of the file to be deleted.
+
+..
+
+[Return Value]
+
+- Success: Returns HB_PERSIST_OK.
+
+- Failure: Returns an error code. Refer to :ref:`Persist error code <persist_error_code>`.
+
+..
+
+
+
+
+
+
+
+[Sample Code]
+
+.. code:: c
+
+   int32_t fd;
+   int64_t ret;
+   char filepath[FILE_NAME_MAX_LEN];
+   hb_persist_meta_data *pdata;
+   ret = hb_persist_delete_data_full(fd, filepath, pdata);
+   EXPECT_EQ(ret, 0);
+
+
+hb_persist_unregister
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+[Function Declaration]
+
+int64_t hb_persist_unregister(int32_t fd);
+
+[Feature Description]
+
+Request to deregister the connection from the secure storage service.
+
+[Parameter Description]
+
+- [IN] fd: Connection established with the secure storage service.
+
+..
+
+[Return Value]
+
+- Success: Returns HB_PERSIST_OK.
+
+- Failure: Returns an error code. Refer to :ref:`Persist error code <persist_error_code>`.
+
+..
+
+
+
+
+
+
+
+[Sample Code]
+
+.. code:: c
+
+   int32_t fd;
+   int64_t ret;
+   ret = hb_persist_unregister(fd);
+   EXPECT_EQ(ret, HB_PERSIST_OK);
 
 
 .. |image3| image:: ./media_en/image4.png

@@ -119,6 +119,7 @@ struct isp_interface_ops {
 	void (*cim_trans_raw_frameid)(struct vio_node *vnode);
 	s32 (*isp_trans_frameid)(uint32_t flow_id, struct frame_id_desc *frameid);
 	int32_t (*get_isp_hw_fault_status)(struct vio_node *vnode);
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 	int32_t (*isp_switch_crossbar)(struct vio_node *vnode, uint32_t switch_slot);
 };
 

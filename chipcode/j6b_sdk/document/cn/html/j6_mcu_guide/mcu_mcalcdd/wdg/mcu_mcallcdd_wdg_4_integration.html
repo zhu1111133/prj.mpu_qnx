@@ -49,7 +49,7 @@
     <title>3.13.5. 集成指导</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -423,7 +423,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource及EcuC用户手册</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
       
     
     </li>
@@ -525,7 +525,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -611,10 +632,10 @@
 <p>3.Published Information:</p>
 <img alt="../../../_images/Wdg_PublishInfo.png" class="align-center" src="../../../_images/Wdg_PublishInfo.png"/>
 <ul class="simple">
-<li><p>多核场景下，用户将需要用到的WDG instance模块添加到工程中，对每个instance的配置开启绑核选项，并选择具体核心绑定。</p></li>
-<li><p>绑核选项需要工程中的所有instance保持一致，全部开启或者全部关闭；开启的状态下，不同instance可自由配置要绑定的核心。</p></li>
+<li><p>多核场景下，用户将需要用到的WDG instance模块添加到工程中，对每个instance的配置开启绑核选项。</p></li>
+<li><p>绑核开启之后，不同instance配置CoreId需要参考： <a class="reference internal" href="../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration.html"><span class="doc">外设多核配置</span></a>。</p></li>
 </ul>
-<img alt="../../../_images/Wdg_MultiCoreChoose.png" class="align-center" src="../../../_images/Wdg_MultiCoreChoose.png"/>
+<img alt="../../../_images/Wdg_Multicore.png" class="align-center" src="../../../_images/Wdg_Multicore.png"/>
 </section>
 </section>
 <section id="id4">
@@ -622,14 +643,14 @@
 <p>WDG使用初始化函数进行初始化，不涉及调度。
 Wdgx_Init函数即为Wdg_Init标准接口在不同instance上的表现形式。</p>
 <p>如下序列图来自AUTOSAR_SWS_WatchdogDriver.pdf。</p>
-<img alt="../../../_images/image411.png" class="align-center" src="../../../_images/image411.png"/>
+<img alt="../../../_images/image410.png" class="align-center" src="../../../_images/image410.png"/>
 </section>
 <section id="id5">
 <h2 id="id5"><span class="section-number">3.13.5.3. </span>时序图<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <p>如下序列图来自AUTOSAR_SWS_WatchdogDriver.pdf。</p>
 <section id="id6">
 <h3 id="id6"><span class="section-number">3.13.5.3.1. </span>看门狗刷新触发条件和切换模式<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image511.png" class="align-center" src="../../../_images/image511.png"/>
+<img alt="../../../_images/image510.png" class="align-center" src="../../../_images/image510.png"/>
 </section>
 <section id="id7">
 <h3 id="id7"><span class="section-number">3.13.5.3.2. </span>看门狗驱动和硬件的交互<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>

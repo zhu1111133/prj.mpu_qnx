@@ -22,6 +22,7 @@
 #include "hb_mipi_tx_dphy_drv.h"
 #include "hb_mipi_tx_dphy_ops.h"
 #include "hb_mipi_tx_dphy_debug.h"
+#include "hobot_camsys_ops.h"
 
 #define MIPI_DPHY_NAME		"mipi_tx_wrap_dphy"
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
@@ -649,6 +650,20 @@ int32_t hobot_mipi_tx_dphy_wait_srcal(int32_t type, int32_t port)
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
 //coverity[misra_c_2012_rule_5_1_violation:SUPPRESS], ## violation reason SYSSW_V_5.1_01
 EXPORT_SYMBOL(hobot_mipi_tx_dphy_wait_srcal);
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+void hobot_mipi_tx_dphy_pll_fusa_ctrl(int32_t port, uint32_t enable)
+{
+	camsys_get_cmm_txpll_mission2_stats(1U);
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	camsys_set_cmm_txpll_mission2_mask(port, enable);
+}
+//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_8.5_01
+//coverity[misra_c_2012_rule_5_1_violation:SUPPRESS], ## violation reason SYSSW_V_5.1_01
+EXPORT_SYMBOL(hobot_mipi_tx_dphy_pll_fusa_ctrl);
+
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
 uint8_t hobot_mipi_tx_dphy_testdata_read(int32_t type, int32_t port, uint16_t testcode)
 {

@@ -132,7 +132,11 @@ void default_encode_task(void *arg)
 	get_rc_params(context, &params->rc_params);
 
 	params->gop_params.decoding_refresh_type = 2;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	params->gop_params.gop_preset_idx = 9;
+#else
 	params->gop_params.gop_preset_idx = 2;
+#endif
 	params->rot_degree = MC_CCW_0;
 	params->mir_direction = MC_DIRECTION_NONE;
 	params->frame_cropping_flag = FALSE;
@@ -188,7 +192,11 @@ void non_align_input_encode_task(void *arg)
 	get_rc_params(context, &params->rc_params);
 
 	params->gop_params.decoding_refresh_type = 2;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	params->gop_params.gop_preset_idx = 9;
+#else
 	params->gop_params.gop_preset_idx = 2;
+#endif
 	params->rot_degree = MC_CCW_0;
 	params->mir_direction = MC_DIRECTION_NONE;
 	params->frame_cropping_flag = FALSE;
@@ -335,6 +343,12 @@ int sample_multi_dec()
 
 int main(int argc, char *argv[])
 {
+
+	if (argc < 2) {
+		print_usage(argv[0]);
+		return -1;
+	}
+
 	if (parse_opts(argc, argv) < 0)
 		return 0;
 

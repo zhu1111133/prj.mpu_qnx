@@ -2,12 +2,7 @@
 #include "hobot_ptp.h"
 
 #define MAX_INDEX 2
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
-#define ACCURACY_CONFIG	8ULL
-#endif
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
-#define ACCURACY_CONFIG	5ULL
-#endif
+#define ACCURACY_CONFIG	2ULL
 #define ADDEND_MAX_VAL	0x100000000ULL
 
 static struct hobot_priv *g_priv[MAX_INDEX];

@@ -139,8 +139,7 @@ int main(void)
 
     ret = hobot_uio_init();
     if (0 != ret) {
-        pr_err("hobot_uio_init error\n");
-        return -1;
+        pr_warn("hobot-uio dts probe Empty!\n");
     }
 
 	memcpy(os_stl_service.name, "stl_service", 12);

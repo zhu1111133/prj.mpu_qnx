@@ -31,7 +31,6 @@
 //#include <err.h>
 #include <debugfs.h>
 
-#include "bug.h"
 #include "osal.h"
 #include "osal_log_ctx.h"
 #include "hobot_iommu.h"
@@ -65,14 +64,6 @@
 #define HOBOT_IOMMU_PGSIZE_BITMAP (0x1ffffffeU)
 
 /**
- * Purpose: Store all devices with LiteMMU
- * Value: sturct list
- * Range: List
- * Attention: NA
- */
-static struct hobot_iommu_owner *sysmmu_owner_list = NULL;
-
-/**
  * Purpose: LiteMMU debug fs dirctory entry of IOMMU
  * Value: struct dentry
  * Range: NA
@@ -89,7 +80,7 @@ static inline u32 hobot_iommu_read_cfg(const struct hobot_iommu *iommu,
 	int ret = 0;
 	u32 value = 0;
 
-	if (iommu->map) {
+	if (iommu->map != NULL) {
 		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS]
 		// ret = regmap_read(iommu->map, (uint32_t)(base + offset - iommu->reg),/*PRQA S 0497*//*pointer manipulation*/
 		// 		  &value);
@@ -97,14 +88,18 @@ static inline u32 hobot_iommu_read_cfg(const struct hobot_iommu *iommu,
 		return value;
 	}
 
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	return readl(base + offset);/*PRQA S 0497*//*pointer manipulation*/
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 struct hobot_iommu_domain *hobot_iommu_to_hobot_domain(const struct iommu_domain *dom)
 {
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS]
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	return container_of(dom, struct hobot_iommu_domain, domain);/*PRQA S 0497, 0311*//*kernel function*//*pointer manipulation*/
 }
 
@@ -118,22 +113,26 @@ static void hobot_iommu_write_cfg(const struct hobot_iommu *iommu,
 	if (iommu == NULL) {
 		return;
 	}
-	if (iommu->map) {
+	if (iommu->map != NULL) {
 		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS]
 		// ret = regmap_write(iommu->map, (uint32_t)(base + offset - iommu->reg),/*PRQA S 0497*//*pointer manipulation*/
 		// 		   value);
 		BUG_ON(ret);
 	} else {
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 		writel(value, base + offset);/*PRQA S 0497*//*pointer manipulation*/
 	}
 }
 
 /* code review E1: No need to return value */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 void hobot_iommu_dump_reg(struct seq_file *s, struct hobot_iommu *iommu)
 {
 	unsigned long flags;
 	uint32_t value, i;
+#ifndef __QNX__
 	int32_t ret;
+#endif
 
 #ifndef __QNX__
 	if (iommu->rpm_on == HOBOT_LITEMMU_RPM_ON) {
@@ -173,21 +172,25 @@ void hobot_iommu_dump_reg(struct seq_file *s, struct hobot_iommu *iommu)
 
 static int32_t hobot_iommu_debug_show(struct seq_file *s, void *unused)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct hobot_iommu *iommu = (struct hobot_iommu *)s->private;
 
 	seq_printf(s, "%.10s: %s\n", "IOMMU", dev_name(iommu->dev));
-	seq_printf(s, "%.10s: %s\n", "Master", (iommu->master != NULL) ?
-		dev_name(iommu->master) : NULL);
+	/* seq_printf(s, "%.10s: %s\n", "Master", (iommu->master != NULL) ?
+		dev_name(iommu->master) : NULL); */
 	seq_printf(s, "%.10s: %pS, size: %lld\n", "Cfg Reg",
 		iommu->reg, iommu->reg_size);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
 	seq_printf(s, "%.10s: %pS, size: %d\n", "En Reg", iommu->reg_en,
-		iommu->reg_en ? HOBOT_REG_EN_SIZE : 0);
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		iommu->reg_en != NULL ? HOBOT_REG_EN_SIZE : 0);
 	hobot_iommu_dump_reg(s, iommu);
 
 	return 0;
 }
 
+//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 static int32_t hobot_iommu_debug_open(struct inode *inode, struct file *file)
 {
 	return single_open(file, hobot_iommu_debug_show, inode->i_private);
@@ -204,7 +207,9 @@ struct hobot_iommu *hobot_iommu_get_drvdata(uint32_t hw_id)
 	if (hw_id >= LITEMMU_MAX_HW_ID) {
 		osal_pr_err("%s(%d) invalid hw id:%d, should be in range [0:%d)\n", __func__, __LINE__, hw_id, LITEMMU_MAX_HW_ID);
 
-		return ERR_PTR(-EINVAL);
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+		return (struct hobot_iommu*)ERR_PTR(-EINVAL);
 	}
 
 	return g_hb_iommu_dev[hw_id];
@@ -215,16 +220,36 @@ uint32_t hobot_iommu_stl_get_module_id(uint32_t hw_id)
 	if (hw_id >= LITEMMU_MAX_HW_ID) {
 		osal_pr_err("%s(%d) invalid hw id:%d, should be in range [0:%d)\n", __func__, __LINE__, hw_id, LITEMMU_MAX_HW_ID);
 
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		return -EINVAL;
 	}
 
 	return g_hb_iommu_dev[hw_id]->module_id;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+int32_t hobot_iommu_reset_mapping(const struct iommu_domain *domain)
+{
+	return 0;
+}
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+int32_t hobot_iommu_save_mapping(const struct iommu_domain *domain)
+{
+	return 0;
+}
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+int32_t hobot_iommu_restore_mapping(const struct iommu_domain *domain)
+{
+	return 0;
+}
+
 void hobot_iommu_set_clk_enable(struct hobot_iommu *iommu, uint32_t enable)
 {
 }
 
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static const struct file_operations hobot_iommu_debug_fops = {
 	.open = hobot_iommu_debug_open,
 	.read = seq_read,
@@ -244,8 +269,9 @@ static int32_t hobot_iommu_init_resource(struct platform_device *pdev,
 	iommu->dev = dev;
 
 	iommu->map = NULL;
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-	if (!res) {
+	if (res == NULL) {
 		ret = -EINVAL;
 		return ret;
 	}
@@ -259,8 +285,10 @@ static int32_t hobot_iommu_init_resource(struct platform_device *pdev,
 	dev_dbg(&pdev->dev, "%s reg_size = %lu\n", __func__, iommu->reg_size);/*PRQA S 0685, 1294*//*kernel function*/
 
 	for (i = 0; i < iommu->reg_num; i++) {
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 		iommu->reg_cfg[i] = iommu->reg + (i * HOBOT_CFG_REG_SIZE);/*PRQA S 0497*//*pointer manipulation*/
 	}
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
 	iommu->reg_en = iommu->reg + HOBOT_REG_EN_OFFSET;
 
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS]
@@ -299,21 +327,22 @@ static int32_t hobot_iommu_reg_init(struct platform_device *pdev,
 
 	np = dev->of_node;
 	index = 0;
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	of_property_for_each_u32(np, "reg_cfg", prop, cur_ptr, reg_value) {
 		iommu->reg_val[index] = reg_value;
 		index++;
-		if (index >= HOBOT_MAX_CFG_REG_NUM) {
+		if ((uint32_t)index >= HOBOT_MAX_CFG_REG_NUM) {
 			dev_warn(dev, "Get %d register value done, others data will be drop\n", HOBOT_MAX_CFG_REG_NUM);
 			break;
 		}
 	}
 
-	if (index < HOBOT_MAX_CFG_REG_NUM) {
+	if ((uint32_t)index < HOBOT_MAX_CFG_REG_NUM) {
 		dev_err(dev, "register value is less than %d, register initail failed\n", HOBOT_MAX_CFG_REG_NUM);
 		return -EINVAL;
 	}
 
-	for (i = 0; i < HOBOT_MAX_CFG_REG_NUM; i++) {
+	for (i = 0; (uint32_t)i < HOBOT_MAX_CFG_REG_NUM; i++) {
 		//unlock cfg register
 		hobot_iommu_write_cfg(iommu, iommu->reg, HOBOT_LITEMMU_CFG_LOCK_OFFSET,
 					HOBOT_LITEMMU_CFG_LOCK_VALUE);
@@ -327,6 +356,7 @@ static int32_t hobot_iommu_reg_init(struct platform_device *pdev,
 	return 0;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t hobot_iommu_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -334,6 +364,7 @@ static int32_t hobot_iommu_probe(struct platform_device *pdev)
 	int32_t ret;
 
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS]
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	iommu = (struct hobot_iommu *)osal_kzalloc(sizeof(*iommu), OSAL_KMALLOC_KERNEL);
 	if (iommu == NULL)
 		return -ENOMEM;
@@ -425,6 +456,7 @@ static int32_t hobot_iommu_probe(struct platform_device *pdev)
 }
 static int32_t hobot_iommu_remove(struct platform_device *pdev)
 {
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	struct hobot_iommu *iommu = (struct hobot_iommu *)platform_get_drvdata(pdev);
 
 	if (iommu != NULL) {
@@ -456,7 +488,7 @@ static void *litemmu_probe_thread(void *arg)
 	return NULL;
 }
 
-int32_t hobot_litemmu_module_init(void)
+static int32_t hobot_litemmu_module_init(void)
 {
 	int32_t ret = 0;
 	pthread_t tmp_tid;
@@ -487,6 +519,7 @@ int main(int argc, char *argv[])
     int ret = 0;
 
 	osal_pr_info("----------- init litemmu ------------\n");
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 	ThreadCtl( _NTO_TCTL_IO_LEVEL, (void*)_NTO_IO_LEVEL_1 );
 
 	ret = hobot_litemmu_module_init();
@@ -500,5 +533,6 @@ int main(int argc, char *argv[])
 		osal_msleep(1000);
 	}
 
+	//coverity[misra_c_2012_rule_2_1_violation:SUPPRESS], ## violation reason SYSSW_V_2.1_01
 	return ret;
 }

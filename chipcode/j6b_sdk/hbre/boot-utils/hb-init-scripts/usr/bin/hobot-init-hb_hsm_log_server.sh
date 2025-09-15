@@ -10,7 +10,7 @@ if [ "${UNAME}" = "Linux" ]; then
 elif [ "${UNAME}" = "QNX" ]; then
         if cat /sys/class/boardinfo/cmdline | grep -q "hobotboot.secureboot=1"; then
                 /system/bin/hobot-log-start hsm &
-                pid=$!
-                echo "$pid" > /tmp/initrc.pid
+                [ -d /tmp/initrc ] || mkdir -p /tmp/initrc
+                echo "$!" > /tmp/initrc/$$.pid
         fi
 fi

@@ -25,10 +25,11 @@ Reference Configuration
     :align: center
 
 
-- In a multi-core scenario, users add the WDG instance module they need to use to the project, enable the binding option for each instance's configuration, and select the specific core binding.
-- The binding option requires all instances in the project to be consistent, either fully enabled or fully disabled; In the enabled state, different instances can freely configure the cores to be bound.
+- In a multi-core scenario, users add the WDG instance module they need to use to the project, enable the binding option for each instance's configuration.
 
-.. image:: media_en/Wdg_MultiCoreChoose.png
+- The binding option requires all instances in the project to be consistent, either fully enabled or fully disabled; In the enabled state, different instances can configure the cores by: :doc:`multicore configuration <../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration_en>`.
+
+.. image:: media_en/Wdg_Multicore.png
     :align: center
 
 

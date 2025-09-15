@@ -209,6 +209,32 @@ static int32_t lpwm_get_pinctrl(struct device *dev, struct hobot_lpwm_ins *lpwm)
 	return ret;
 }
 
+static int32_t lpwm_set_ratio(struct device *dev, struct hobot_lpwm_ins *lpwm)
+{
+	int32_t ret = LPWM_RET_OK;
+	uint64_t clk_freq = 0u;
+	uint32_t ratio;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
+	struct device_node *node = NULL;
+	node = dev->of_node;
+	lpwm->lpwm_clk = devm_clk_get(dev, "lpwm_clk");
+	//coverity[misra_c_2012_rule_11_2_violation:SUPPRESS], ## violation reason SYSSW_V_11.2_02
+	if (IS_ERR_OR_NULL(lpwm->lpwm_clk)) {
+		ret = of_property_read_u32(node, "clock-frequency", (uint32_t *)&clk_freq);
+		if (ret != 0) {
+			vio_info("Skip! lpwm %d use default ratio\n", lpwm->dev_idx);
+			ret = LPWM_RET_OK;
+		}
+	} else {
+		clk_freq = clk_get_rate(lpwm->lpwm_clk);
+	}
+	if (clk_freq) {
+		ratio = (uint32_t)clk_freq / LPWM_MHZ_DIV;
+		lpwm_div_ratio_config(lpwm->base, ratio);
+	}
+	return ret;
+}
+
 /**
  * @NO{S10E05C01}
  * @ASIL{B}
@@ -230,6 +256,9 @@ static irqreturn_t lpwm_irq_handler(int32_t irq, void *data)
 	struct hobot_lpwm_ins *lpwm = (struct hobot_lpwm_ins *)data;
 
 	vio_info("[lpwm%d]%s Irq handled\n", lpwm->dev_idx, __func__);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	lpwm_interrupt_state_clear(lpwm->base);
+#endif
 	return IRQ_HANDLED;
 }
 
@@ -287,6 +316,10 @@ static int32_t lpwm_platform_init(struct platform_device *pdev, struct hobot_lpw
 	snprintf(lpwm->name, sizeof(lpwm->name), "%s%d", LPWM_NAME, lpwm->dev_idx);
 
 	ret = lpwm_get_pinctrl(&pdev->dev, lpwm);
+	if (ret != LPWM_RET_OK)
+		return ret;
+
+	ret = lpwm_set_ratio(&pdev->dev, lpwm);
 	if (ret != LPWM_RET_OK)
 		return ret;
 

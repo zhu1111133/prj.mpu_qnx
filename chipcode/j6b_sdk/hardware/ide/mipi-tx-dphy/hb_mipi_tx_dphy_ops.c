@@ -17,6 +17,7 @@
 #include "hb_mipi_csi_device_reg.h"
 #elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 #include "hb_mipi_csi_device_reg_v4_j6b.h"
+#include "hobot_camsys_ops.h"
 #endif
 #include "hb_mipi_tx_dphy_reg.h"
 #include "hb_mipi_tx_dphy_ops.h"
@@ -1624,6 +1625,7 @@ static int32_t mipi_tx_dphy_initialize(void *ctrl_data, struct hobot_mipi_tx_dph
 	}
 
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	camsys_mutex_lock();
 	for (i= 0; i < 10; i++) {
 		mipi_tx_phy_wrap_write_reg(phy_base, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0, DPHY_TEST_RESETN);
 		mipi_tx_phy_wrap_write_reg(phy_base, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0, 0x2);
@@ -1632,10 +1634,11 @@ static int32_t mipi_tx_dphy_initialize(void *ctrl_data, struct hobot_mipi_tx_dph
 	mipi_tx_phy_wrap_write_reg(phy_base, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0, DPHY_TEST_CLEAR);
 	mipi_tx_phy_wrap_write_reg(phy_base, MIPI_PHY_WRAP_R_TX0_TEST_CTRL0, DPHY_TEST_RESETN);
 #endif
+
 	ret = mipi_tx_dphy_initialize_ops(ctrl, cfg, phy_base);
-	if (ret != 0) {
-		return ret;
-	}
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	camsys_mutex_unlock();
+#endif
 
 	return ret;
 }

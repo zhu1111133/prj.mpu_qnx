@@ -46,10 +46,10 @@
   
   
   
-    <title>3.15. Resource及EcuC用户手册</title>
+    <title>3.15. Resource/EcuC/Os用户手册</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 3.15. Resource及EcuC用户手册 </span>
+          <span class="md-header-nav__topic"> 3.15. Resource/EcuC/Os用户手册 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -338,9 +338,9 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.15. Resource及EcuC用户手册 </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.15. Resource/EcuC/Os用户手册 </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">3.15. Resource及EcuC用户手册</a>
+      <a href="#" class="md-nav__link md-nav__link--active">3.15. Resource/EcuC/Os用户手册</a>
       
         
 <nav class="md-nav md-nav--secondary">
@@ -483,7 +483,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -509,8 +530,8 @@
         <div class="md-content">
           <article class="md-content__inner md-typeset" role="main">
             
-  <section id="resourceecuc">
-<h1 id="j6-mcu-guide-mcu-mcalcdd-resource-ecuc-index--page-root"><span class="section-number">3.15. </span>Resource及EcuC用户手册<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-resource-ecuc-index--page-root" title="Link to this heading">¶</a></h1>
+  <section id="resource-ecuc-os">
+<h1 id="j6-mcu-guide-mcu-mcalcdd-resource-ecuc-index--page-root"><span class="section-number">3.15. </span>Resource/EcuC/Os用户手册<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-resource-ecuc-index--page-root" title="Link to this heading">¶</a></h1>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
@@ -527,6 +548,7 @@
 <li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_resource_ecuc_1_overview.html#id5">3.15.2.4. 描述</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_resource_ecuc_1_overview.html#resource">3.15.2.4.1. Resource</a></li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_resource_ecuc_1_overview.html#ecuc">3.15.2.4.2. EcuC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_resource_ecuc_1_overview.html#os">3.15.2.4.3. Os</a></li>
 </ul>
 </li>
 </ul>
@@ -582,6 +604,14 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_resource_ecuc_2_configuration.html#os">3.15.3.3.3. Os</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_resource_ecuc_2_configuration.html#osgeneral">3.15.3.3.3.1. 容器: OsGeneral</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcallcdd_resource_ecuc_2_configuration.html#osappecucpartitionref">3.15.3.3.3.1.1. 参数: OsAppEcucPartitionRef</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu_mcallcdd_resource_ecuc_2_configuration.html#osapplicationcoreref">3.15.3.3.3.1.2. 参数: OsApplicationCoreRef</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -590,6 +620,7 @@
 <li class="toctree-l1"><a class="reference internal" href="mcu_mcallcdd_resource_ecuc_4_integration.html">3.15.5. 集成指导</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_resource_ecuc_4_integration.html#resource">3.15.5.1. Resource 配置</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_resource_ecuc_4_integration.html#ecuc">3.15.5.2. EcuC 配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_resource_ecuc_4_integration.html#os">3.15.5.3. Os 配置</a></li>
 </ul>
 </li>
 </ul>

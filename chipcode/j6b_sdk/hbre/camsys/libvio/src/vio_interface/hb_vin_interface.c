@@ -106,7 +106,7 @@ int32_t hb_vin_i2c_read(uint32_t port, uint32_t reg_addr)
 	int32_t ret;
 	camera_handle_t cam_fd;
 	cam_fd = hb_vin_get_camera_handle((int32_t)port);
-	if (cam_fd < 0) {
+	if (cam_fd <= 0) {
 		vio_err("hbn_camera_get_handle failed!\n");
 		return -HB_VIO_GET_CAMERA_HANDLE_FAIL;
 	}
@@ -124,7 +124,7 @@ int32_t hb_vin_i2c_write(uint32_t port, uint32_t reg_addr, uint16_t value)
 	int32_t ret;
 	camera_handle_t cam_fd;
 	cam_fd = hb_vin_get_camera_handle((int32_t)port);
-	if (cam_fd < 0) {
+	if (cam_fd <= 0) {
 		vio_err("hbn_camera_get_handle failed!\n");
 		return -HB_VIO_GET_CAMERA_HANDLE_FAIL;
 	}
@@ -142,7 +142,7 @@ int32_t hb_vin_i2c_block_read(uint32_t port, uint32_t subdev, uint32_t reg_addr,
 	int32_t ret;
 	camera_handle_t cam_fd;
 	cam_fd = hb_vin_get_camera_handle((int32_t)port);
-	if (cam_fd < 0) {
+	if (cam_fd <= 0) {
 		vio_err("hbn_camera_get_handle failed!\n");
 		return -HB_VIO_GET_CAMERA_HANDLE_FAIL;
 	}
@@ -164,7 +164,7 @@ int32_t hb_vin_i2c_block_write(uint32_t port, uint32_t subdev, uint32_t reg_addr
 	int32_t ret;
 	camera_handle_t cam_fd;
 	cam_fd = hb_vin_get_camera_handle((int32_t)port);
-	if (cam_fd < 0) {
+	if (cam_fd <= 0) {
 		vio_err("hbn_camera_get_handle failed!\n");
 		return -HB_VIO_GET_CAMERA_HANDLE_FAIL;
 	}
@@ -254,19 +254,8 @@ int32_t hb_vin_get_stat_info(uint32_t port, struct vio_statinfo *info)
 
 int32_t hb_vin_dynamic_switch_fps(uint32_t port, uint32_t fps)
 {
-	int32_t ret;
-	camera_handle_t cam_fd;
-	cam_fd = hb_vin_get_camera_handle((int32_t)port);
-	if (cam_fd <= 0) {
-		vio_err("hbn_camera_get_handle failed!\n");
-		return -HB_VIO_GET_CAMERA_HANDLE_FAIL;
-	}
-	ret = hbn_camera_change_fps(cam_fd, (int32_t)fps);
-	if (ret < 0) {
-		vio_err("hbn_camera_change_fps failed!\n");
-		return -HB_VIO_CAM_CHANGE_FPS_FAIL;
-	}
-	return ret;
+	vio_err("not support api function");
+	return -HB_VIO_NOT_SUPPORT_FUNC;
 }
 
 int32_t hb_vin_reset(uint32_t port)

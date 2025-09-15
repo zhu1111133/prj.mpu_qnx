@@ -25,11 +25,27 @@
 #define AES_MAX_TAG_SIZE	16U         /**< max tag size */
 #define HSM_GCM_DEFAULT_IV_LEN		12  /**< gcm default iv length */
 
-#define KEY_SIZE_128BIT		16U		/**< key size 128 bits */
-#define KEY_SIZE_192BIT		24U		/**< key size 192 bits */
-#define KEY_SIZE_256BIT		32U		/**< key size 256 bits */
+#define HSM_CRYPTO_CTX_FLAG_AEAD_SET_AAD        0x4U  /**< set aad  */
 
-#define HSM_CRYPTO_CTX_FLAG_AEAD_SET_AAD        0x4U  /* set aad  */
+#define HSM_AES_GCM_FLAGS   				  \
+				((uint32_t)EVP_CIPH_FLAG_DEFAULT_ASN1   | \
+				(uint32_t)EVP_CIPH_CUSTOM_IV 			| \
+				(uint32_t)EVP_CIPH_FLAG_CUSTOM_CIPHER   | \
+				(uint32_t)EVP_CIPH_ALWAYS_CALL_INIT 	| \
+				(uint32_t)EVP_CIPH_CTRL_INIT 			| \
+				(uint32_t)EVP_CIPH_CUSTOM_COPY 		    | \
+				(uint32_t)EVP_CIPH_FLAG_AEAD_CIPHER 	| \
+				(uint32_t)EVP_CIPH_GCM_MODE)        /**< Flags for AES-GCM method. */
+
+#define HSM_AES_CCM_FLAGS   				  \
+				((uint32_t)EVP_CIPH_FLAG_DEFAULT_ASN1   | \
+				(uint32_t)EVP_CIPH_CUSTOM_IV 			| \
+				(uint32_t)EVP_CIPH_FLAG_CUSTOM_CIPHER   | \
+				(uint32_t)EVP_CIPH_ALWAYS_CALL_INIT 	| \
+				(uint32_t)EVP_CIPH_CTRL_INIT 			| \
+				(uint32_t)EVP_CIPH_CUSTOM_COPY 		    | \
+				(uint32_t)EVP_CIPH_FLAG_AEAD_CIPHER 	| \
+				(uint32_t)EVP_CIPH_CCM_MODE)        /**< Flags for AES-GCM method. */
 
 /**
  * @struct hb_hsm_aead_ctx

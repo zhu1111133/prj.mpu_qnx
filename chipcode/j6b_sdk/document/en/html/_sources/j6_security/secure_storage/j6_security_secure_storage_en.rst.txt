@@ -1,0 +1,410 @@
+**J6X Secure Storage Solution User Manual**
+
+Introduction
+----------------------------------------------------
+
+Overview
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+This document mainly introduces the usage of the J6X secure storage solution, focusing on an overall overview of the RPMB-based solution on the Acore side and the keyimage-based solution on the MCU side. It emphasizes how this solution can be adapted to fit the customer's requirements, including the use of interface libraries, key update and replacement, etc.
+
+Terminology
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+========================= ==============================================
+ Term/Acronym              Definition & Abbreviated Terms
+========================= ==============================================
+ TEE                       Trust Execution Environment
+ REE                       Rich Execution Environment
+ HSM                       Hardware Security Module
+ EL0                       Exception Level 0
+ SMC                       Secure Monitor Call
+ CA                        Client Application
+ TA                        Trusted Application
+ PTA                       Pseudo Trusted Application
+ AES                       Advanced Encryption Standard
+ TRNG                      True Random Number Generator
+ ECB                       Electronic Codebook Book
+ CBC                       Cipher Block Chaining
+ CTR                       Counter
+ CFB                       Cipher Feedback
+ OFB                       Output Feedback
+ GCM                       Galois/Counter Mode
+ PKCS                      The Public-Key Cryptography Standards
+ AEAD                      Authenticated Encryption with Associated Data
+ ECC                       Elliptic Curve Cryptography
+========================= ==============================================
+
+Solution Description
+--------------------------------------------------------------------------------
+
+J6X Information Security Architecture
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media_en/image1.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+Acore provides a secure storage external library in REE. Customers can directly use information security-related interfaces such as secure storage, encryption and decryption.
+
+Acore provides secure storage TAs in SEL0. Customers can use them without secondary development or customize their own TAs to achieve customized functionalities.
+
+The MCU side supports the standardized AUTOSAR interface.
+
+On the MCU side, secure storage is performed through keyimage, which can currently only be updated via OTA and does not support dynamic storage or key update during MCU operation.
+
+Acore Secure Storage Solution
+----------------------------------------------------
+
+Overall Solution
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+J6X Acore secure storage solution provides APIs through the libsecure_storage library, enabling functions such as key injection, export, and generation. The plaintext keys are stored in the HSM or OPTEE. Users can utilize the OpenSSL interface to perform cryptographic operations using the keys via key IDs.
+
+.. image:: media_en/image2.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+Details:
+
+========================= ========================================================================= ======================================================== ===========================================================================
+ Module                   Function                                                                  Description                                              Instruction
+========================= ========================================================================= ======================================================== ===========================================================================
+ libsecure_storage        Secure storage external interface                                         Key generation, destruction, import, export, etc.        Users can refer to :ref:`SecureStorage API <securestorage_api>`
+ openssl                  Cryptographic algorithm external interface                                AES, SM4, RSA, ECC, etc.                                 Users can refer to the official OpenSSL documentation
+ libhb_crypto             Cryptographic algorithm external interface (not supported by OpenSSL)     SM9/ECIES/GMAC.                                          Users can refer to :ref:`hb_crypto API <hb_crypto_api>`
+ hb_secure_save TA        Secure storage TA, including customized functionalities                   Customized TA for user business.                         Users can use it directly, or add their own customized services based on it
+ hb_secure_storage TA     Secure storage TA, providing basic file read and write operations         Basic operations for secure storage file systems.        Users can use it directly, usually without modification
+ Keymanager pta                                                                                     Key management PTA, not open to the public.              Users do not need to modify
+ Keymanager driver                                                                                  OPTEE kernel code, not open to the public.               Users do not need to modify
+ Crypto driver                                                                                      OPTEE kernel code, not open to the public.               Users do not need to modify
+========================= ========================================================================= ======================================================== ===========================================================================
+
+Example:
+
+Key Storage Process: Perform decryption and signature verification on the key through hb_secure_save TA. Once verified, the key is stored in RPMB via the hb_secure_storage TA. This process is for informational purposes only and is already implemented within the secure storage API.
+
+Key Import Process: Upon startup, J6X retrieves keys from RPMB using hb_secure_storage TA, then injects them into HSM using hb_secure_save TA, and returns a keyid. This process is for informational purposes only and is already implemented within the secure storage API.
+
+Key Storage and Import Solution
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+J6X supports secure storage of keys, allowing keys to be stored in RPMB or REEFS used by OPTEE. Additionally, keys stored in RPMB or REEFS used by OPTEE can be imported into HSM. The following details describe the implementation of the interfaces. This part is for understanding only and does not require secondary development.
+
+The hb_st_key_store interface supports saving keys to RPMB or REEFS used by OPTEE. For interface details, refer to :ref:`hb_st_key_store <hb_st_key_store>`. When saving keys to RPMB or REEFS used by OPTEE, the key content can be either plaintext or ciphertext and may include signature data. This content is encrypted using KEK before being stored in RPMB or REEFS used by OPTEE. The header information during storage must indicate the encryption and signature status, which is used when importing the key into the HSM.
+
+The hb_st_key_import interface supports importing keys stored in RPMB or REEFS used by OPTEE into the HSM. For interface details, refer to :ref:`hb_st_key_import <hb_st_key_import>`. During the HSM import process, the KEK is first used to decrypt the entire content, then the key data is processed according to the encryption and signature status indicated in the header information, and finally it is imported into the HSM.
+
+The workflow is showed as follows:
+
+.. image:: media_en/image14.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+hb_secure_save TA
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Users can flexibly customize the hb_secure_save TA according to their business needs. The current key import methods supported by hb_secure_save TA are as follows.
+
+Plaintext Direct Import
+************************************************************
+
+The hb_secure_save TA supports importing key content in plaintext. For plaintext keys imported from user space, they will be directly imported into the HSM. For plaintext content saved to RPMB or REEFS used by OPTEE via the key storage interface and then imported, the plaintext will be imported into the HSM after KEK decryption, which is performed after reading from RPMB or REEFS used by OPTEE.
+
+
+HSM Key Export and Import
+************************************************************************
+
+The following describes the process implemented in hb_secure_save TA for exporting keys used in the HSM from the HSM and then importing them back into the HSM.
+
+.. image:: media_en/image12.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+Details:
+
+===================== ================ ====================================================================================== ================
+ Key                  Type             Function                                                                               Source
+===================== ================ ====================================================================================== ================
+ Kek                  AES              Encrypts keys exported internally by OPTEE                                             Derived from HSM
+===================== ================ ====================================================================================== ================
+
+OPTEE Secure Storage Solution
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Usage Instruction: J6X directly uses the open-source OPTEE secure storage solution. It is for informational purposes only without the need for secondary development.
+
+.. image:: media_en/image4.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+Encrypted Key and One-Device-One-Key
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Usage Instruction: If users adopt the Horizon solution, this section is for understanding only and does not require secondary development.
+
+To ensure the uniqueness and security of keys, keys in plaintext are typically not used in products due to the risk of leakage. During mass production, a key is typically derived using an HSM module combined with unique chip ID and other information, and then burned into the eMMC RPMB partition on the production line. The key generated in this mode has the following features:
+
+1. One-device-one-key: The key itself is derived by the HSM from HUK (Hardware Unique Key) in combination with the unique ID and other information, ensuring that each chip has a different key.
+2. Confidentiality: The derived key is not stored on the chip's host side. Instead, it is derived again by the HSM during usage. This ensures that external attackers cannot directly obtain the key information.
+
+.. image:: media_en/image5.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+Key Update
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Users can replace the following keys:
+
+==================== ============ ========================================================================================================================================================================= ===================
+ Key                 Type         Function                                                                                                                                                                  Source
+==================== ============ ========================================================================================================================================================================= ===================
+ root_pub_key        RSA2048      Root public key: Verifies the signature of the secondary public key servicePub                                                                                            Defined in TA code
+ security_pri_key    RSA4096      The key used to decrypt the secondary kek (encryptedAeskey), and the secondary public key verifies the SHA-256 signature of the plaintext of the secondary KEK (AesKey)   Defined in keyimage
+ Cloud_Rsa_Pub       RSA2048      Encrypts AesKey                                                                                                                                                           Defined in TA code
+ servicePub&sig      RSA          Secondary public key: Verifies the signature of externally injected keys                                                                                                  Externally injected
+ encryptedAeskek     AES          Secondary kek: Decrypts externally injected keys                                                                                                                          Externally injected
+ encryptedkey        AES          Externally injected key, encrypted by the secondary KEK                                                                                                                   Externally injected
+==================== ============ ========================================================================================================================================================================= ===================
+
+The above keys can be generated in the following ways:
+
+.. code:: shell
+
+   # Generate RSA private key
+   openssl genpkey -algorithm RSA -out security_pri_key.pem -pkeyopt rsa_keygen_bits:4096
+   # Generate RSA public key
+   openssl rsa -pubout -in security_pri_key.pem -out security_pub_key.pem
+   # Generate symmetric key
+   openssl rand -out encryptedAeskek.bin 32
+
+Secure Storage API
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+libsecure_storage Library Interface
+******************************************************************************************************
+
+For details, refer to the J6X Platform Low-Level Software Interface Manual: :ref:`SecureStorage API <securestorage_api>`.
+
+
+Common Key Import Methods
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The following provides common methods for saving keys to RPMB and then importing them into HSM.
+
+Solution 1
+******************************************************************************************************
+
+1. The user provides the plaintext key as an input parameter and calls the key storage interface provided by Horizon to store the key in the RPMB partition. After a device restart, the key will not be lost.
+
+Note: This step can be implemented during the provision process, meaning that the plaintext key is only exposed in the REE during provision. In subsequent processes, only the encrypted key is used, and the REE will not be able to read the plaintext key.
+
+2. Each time the device restarts, the user calls the interface provided by Horizon to import the key from RPMB into the HSM and obtains the keyid.
+3. The user performs operations using the keyid.
+
+This solution is relatively simple to maintain. It only requires ensuring the security of the REE during the provision process. In subsequent operations, the key will not appear in plaintext in the REE.
+
+Solution 2
+**********************************
+
+1. The user provides the encrypted key as an input parameter and calls the key storage interface provided by Horizon to save the key to the RPMB partition. After a device restart, the key will not be lost. Additionally, the key used to encrypt this key must also be saved to the RPMB partition by storing its ciphertext (encrypted with security_pri_key) via the key storage interface. This key is referred to as the AesKey.
+2. After each device restart, the user calls the interface provided by Horizon to first import the AesKey into HSM, and then import the key encrypted by the AesKey into HSM.
+3. The user performs operations using the keyid.
+
+This solution also requires maintaining keys such as security_pri_key in the keyimage, making it more complex to maintain, but it ensures that only encrypted keys exist in the REE throughout the entire process.
+
+.. _keyimage:
+
+keyimage
+--------------------------------------------------------------------
+
+Definition
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In the J6X flash partition, a dedicated keyimage partition is allocated for storing user keys. The current keyimage contains the following keys.
+
+
+The keys in the above keyimage are stored in the build_tools directory of the SDK package.
+
+.. image:: media_en/image6.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+Packaging
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The SDK released by Horizon contains a demo for packaging the keyimage. 
+
+.. image:: media_en/image7.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+Software Package Introduction
+************************************************************************************
+
+keyimage.bin.header
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+The keyimage.bin header information can be configured through the JSON file in the build_tools. In most cases, customers can use the default configuration directly. 
+
+The keyimage_tool automatically generates the keyimage.bin header information during the compilation process.
+
+============== ================== ========================= ==========
+Address offset Size(bytes)        Name                      value
+============== ================== ========================= ==========
+C0h            4                  Magic                     0x51525354
+C4h            4                  Key Count                 8
+C8h            4                  KeyMaterial Header Offset E0h
+CCh            4                  KeyMaterial Header Len    32
+D0h            16                 Reserve                   0
+Total          32
+E0h            KeyMaterial Header
+============== ================== ========================= ==========
+
+keymaterial.header
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+The keyimage.bin header information can be configured through the JSON file in the build_tools. In most cases, customers can use the default configuration directly. 
+
+The keyimage_tool automatically generates it during the compilation process.
+
+============== =========== ============ =======================
+Address offset Size(bytes) Name         value
+============== =========== ============ =======================
+E0h            4           KeyNo        1,2,3
+E4h            4           KeyVersion   0
+E8h            1           KeyType      Hsm_KeyType
+E9h            1           CurveType    Hsm_EccCurveType
+Eah            2           KeyBitLen    KeyBitLen
+Ech            2           KeyElmLen[0] RSA_N/ECC_PUB/Symmetric
+EEh            2           KeyElmLen[1] RSA_E/ECC_PRIV
+F0h            2           KeyElmLen[2] RSA_P/Q/DP/DQ/QINV
+F2h            2           KeyUsage     Hsm_KeyUsageType
+F4h            2           KeyFlags     Hsm_KeyFlagType
+F6h            2           KeyOwner     Hsm_CoreTypeType
+F8h            8           Reserve      0
+Total          32
+100h           KeyMaterial
+============== =========== ============ =======================
+
+keyimage.img.header
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+It can be generated directly using the Horizon SDK compilation system without any modifications.
+
+keyimage.img Encryption
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+The keyimage.img output image is an encrypted ciphertext using KTK (AES-GCM algorithm). For more information about KTK, refer to :ref:`KTK Management <ktkmanage>`.
+
+Note: The encryption of keyimage is automatically completed during the packaging process and does not require modification by the customer. However, customers need to manage the KTK key.
+
+Customers must replace the KTK key in the SDK package with their own key.
+
+Customers need to burn the KTK key into the corresponding customer efuse bank.
+
+Note: There is also a keyimage image in the recovery partition, which must be encrypted using the 0 key. To ensure the security of the keys in the official keyimage, the key content in the recovery keyimage must be different from that in the official keyimage.
+
+Key Update
+************************************************************
+
+.. _keychange:
+
+Key Replacement
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+Replacement method: During the build package process, users can directly replace the key files described in the keyimage_tools as follows.
+
+
+Key Addition
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+If the user needs to add a new key, it can be done by modifying the key_image.json file.
+
+1. Modify the following field: "KeyCount": "0xa", where 0xa indicates that the current keyimage contains 10 keys.
+
+.. image:: media_en/image13.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+2. In the key_image.json file, for configurations such as "key_material_header_element_1", you can refer to the Key Attributes section in :doc:`key_manager <../key_manager/index>`.
+
+.. image:: media_en/image9.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+.. _ktkmanage:
+
+KTK Management
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+KTK Definition: Customer keyimage transport key.
+
+KTK Function: Since the keyimage.img package stores user keys, it needs to be protected for confidentiality.
+The J6X keyimage solution uses KTK to protect the confidentiality of the keyimage.img in the software package.
+
+
+KTK Key Replacement in SDK Package
+
+
+Packaging Command
+****************************************************************************************************
+
+After the key replacement is complete, you can follow the steps in the following directory to repackage:
+
+.. image:: media_en/image6.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+Compile keyimage.bin.
+Two sets of JSON configurations are provided by default: key_image.json corresponds to FIPS and key_image_oscca.json corresponds to OSCCA
+
+Compilation command: ./key_image.sh debug key_image_oscca.json
+
+Generate the image: keyimage.bin
+
+Replace the existing keyimage.bin in hbbin/keyimage with the newly generated keyimage.bin.
+For FIPS, replace hbbin/keyimage/fips/keyimage.bin
+For OSCCA, replace hbbin/keyimage/oscca/keyimage.bin
+
+Repackage the J6X image to generate the keyimage.img.
+
+Upgrade
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Introduction to keyimage upgrade, this section is for understanding only. Users can directly reuse Horizon's solution without modifying the software. Simply replace the keys involved in :ref:`Key Replacement <keychange>`.
+
+It is important to note that for the first bare-board upgrade on the production line, the Horizon-provided ProvisionTool must be used to upgrade the keyimage and KTK. After that, OTA upgrades can be used.
+
+.. image:: media_en/image11.png
+   :class: img-zoomable
+   :align: center
+   :alt:
+
+Secure Storage and Lifecycle
+--------------------------------------------------------------------------------------------
+
+When upgrading Lifecycle from below OHP to OHP, the HUK will be burned simultaneously. Most of the keys used internally during OPTEE runtime are derived from the HUK, so upgrading Lifecycle will affect the functionality of secure storage.
+
+RPMB and Lifecycle
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Since the key used to access RPMB is derived from the HUK and can only be written to RPMB once, to avoid writing incorrect keys to RPMB, a virtual RPMB is used when the lifecycle is less than OHP and during provision autosense testing. After a reboot, the information stored in the virtual RPMB will be lost.
+
+REE FS Used by OPTEE and Lifecycle
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The keys used to read data from REE FS used by OPTEE are derived from the HUK. Therefore, after the provision is completed and the HUK changes, the data in OPTEE's REE FS cannot be read. As a result, data that needs to be persistently stored in OPTEE's REE FS should only be saved after the lifecycle reaches OHP.

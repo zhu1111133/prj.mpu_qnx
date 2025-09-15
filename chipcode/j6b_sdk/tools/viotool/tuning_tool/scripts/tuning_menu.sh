@@ -17,6 +17,8 @@ elif [ $boardid == "0xDB" ]; then
 	folder='brandy'
 elif [ $soc_name == "J6P" ]; then
 	folder='j6p'
+elif [ $soc_name == "J6B" ]; then
+	folder='j6b'
 else
 	folder='j6e'
 fi
@@ -484,7 +486,7 @@ OV2311_RGGB_Linear10_ZH_Fov54_YNR()
 	YNR=1
 	setup_case ${folder}/tuning_ov2311lhFov54_ynr
 }
-ITEM_OVX8D_RGGB="module:Pwl12_SY_Fov121,Pwl12_SY_Fov121_DUAL,Pwl12_LCE_Fov121,Pwl12_BR_Fov121,Pwl12_BR_Fov121_DUAL,Pwl12_BR_Fov30"
+ITEM_OVX8D_RGGB="module:Pwl12_SY_Fov121,Pwl12_SY_Fov121_DUAL,Pwl12_LCE_Fov121,Pwl12_BR_Fov121,Pwl12_BR_Fov121_DUAL,Pwl12_BR_Fov30,Pwl12_OF_Fov121,Pwl12_OF_Fov121_ODD"
 OVX8D_RGGB_Pwl12_SY_Fov121()
 {
 	IDESC="ovx8d rggb SY pwl raw12 Fov121"
@@ -516,6 +518,17 @@ OVX8D_RGGB_Pwl12_BR_Fov30()
 {
 	IDESC="ovx8d rggb BRANDY pwl raw12 Fov30"
 	setup_case ${folder}/tuning_ovx8dbrFov30_cim_isp_4k
+}
+OVX8D_RGGB_Pwl12_OF_Fov121()
+{
+	IDESC="ovx8d rggb OF pwl raw12 Fov121"
+	setup_case ${folder}/tuning_ovx8dofFov121_cim_isp_4k
+}
+OVX8D_RGGB_Pwl12_OF_Fov121_ODD()
+{
+	IDESC="ovx8d rggb OF pwl raw12 Fov121 odd"
+	DUAL_SENSOR=1
+	setup_case ${folder}/tuning_ovx8dofFov121_cim_isp_4k_odd
 }
 ITEM_IMX728_RCCG="module:Pwl12_SY_Fov120,Pwl12_LCE_Fov120"
 IMX728_RCCG_Pwl12_SY_Fov120()

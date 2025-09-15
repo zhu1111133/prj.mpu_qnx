@@ -56,6 +56,8 @@
 
 #include <sys/sysctl.h>
 
+#include "nxp_tja11xx.h"
+
 #define	MAC_RESET_TIMEOUT			100
 #define	WATCHDOG_TIMEOUT_SECS			15
 #define DWCEQOS_DEFAULT_TX_REAP_INTERVAL	8
@@ -1138,6 +1140,8 @@ dwceqos_ioctl(struct ifnet *ifp, u_long cmd, caddr_t data)
 		error = dwceqos_ioctl_ifcap(ifp, ifr);
 		break;
 	case SIOCSDRVSPEC:
+		if(phytool_ioctl(ifp, data) == 0)
+			return 0;
 	case SIOCGDRVSPEC:
 		ifd = (struct ifdrv *)data;
 		error = dwceqos_ptp_ioctl(sc, ifd);

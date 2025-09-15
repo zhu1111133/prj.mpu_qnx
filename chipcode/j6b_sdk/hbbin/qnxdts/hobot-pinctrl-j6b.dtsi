@@ -26,7 +26,7 @@
 				gpio-ranges = <&pinctrl_peri 0 0 32>;
 				interrupt-controller;
 				#interrupt-cells = <2>;
-				interrupts = <GIC_SPI 104 IRQ_TYPE_LEVEL_HIGH>;
+				interrupts = <GIC_SPI PERISYS_DEC0_GPIO_G0_0_INTR_FLAG PERISYS_DEC0_GPIO_G0_0_INTR_FLAG_TRIG_TYPE>;
 			};
 		};
 
@@ -46,7 +46,7 @@
 				gpio-ranges = <&pinctrl_peri 0 32 23>;
 				interrupt-controller;
 				#interrupt-cells = <2>;
-				interrupts = <GIC_SPI 105 IRQ_TYPE_LEVEL_HIGH>;
+				interrupts = <GIC_SPI PERISYS_DEC0_GPIO_G0_1_INTR_FLAG PERISYS_DEC0_GPIO_G0_1_INTR_FLAG_TRIG_TYPE>;
 			};
 		};
 
@@ -119,41 +119,6 @@
 					drive-strength = <2>;
 				};
 			};
-			// MPC4 VCON0
-			peri_gpio_vcon0_mpc4: peri_gpio_vcon0_mpc4_func {
-				pinmux {
-					function = "peri_gpio";
-					pins = "peri_cam_pint", "peri_gnss_int";
-				};
-				pinconf {
-					pins = "peri_cam_pint", "peri_gnss_int";
-					drive-strength = <2>;
-					bias-disable;
-					low-power-enable;
-				};
-			};
-			// MPC4 VCON1
-			peri_gpio_vcon1_mpc4: peri_gpio_vcon1_mpc4_func {
-				pinmux_a {
-					function = "peri_gpio";
-					pins = "peri_spi0_miso";
-				};
-				pinconf_a {
-					pins = "peri_spi0_miso";
-					drive-strength = <2>;
-					bias-disable;
-					low-power-enable;
-				};
-				pinmux_b {
-					function = "peri_gpio";
-					pins = "peri_spi0_sclk";
-				};
-				pinconf_b {
-					pins = "peri_spi0_sclk";
-					drive-strength = <2>;
-					bias-pull-up;
-				};
-			};
 			peri_sensor4_err: peri_sensor4_err_func {
 				pinmux {
 					function = "peri_sensor4_err";
@@ -172,18 +137,6 @@
 				pinconf {
 					pins = "peri_sensor4_err","peri_sensor5_err";
 					drive-strength = <2>;
-				};
-			};
-			// MPC4 I2C
-			peri_i2c2_mpc4: peri_i2c2_mpc4_func {
-				pinmux {
-					function = "peri_i2c2";
-					pins = "peri_sensor4_err","peri_sensor5_err";
-				};
-				pinconf {
-					pins = "peri_sensor4_err","peri_sensor5_err";
-					drive-strength = <4>;
-					bias-disable;
 				};
 			};
 			peri_i2c2_gpio: peri_i2c2_gpio_func {
@@ -216,18 +169,6 @@
 					drive-strength = <2>;
 				};
 			};
-			// MPC4 I2C
-			peri_i2c0_mpc4: peri_i2c0_mpc4_func {
-				pinmux {
-					function = "peri_i2c0";
-					pins = "peri_i2c0_scl", "peri_i2c0_sda";
-				};
-				pinconf {
-					pins = "peri_i2c0_scl", "peri_i2c0_sda";
-					drive-strength = <4>;
-					bias-disable;
-				};
-			};
 			peri_i2c0_gpio: peri_i2c0_gpio_func {
 				pinmux {
 					function = "peri_gpio";
@@ -246,18 +187,6 @@
 				pinconf {
 					pins = "peri_i2c1_scl", "peri_i2c1_sda";
 					drive-strength = <2>;
-				};
-			};
-			// MPC4 I2C
-			peri_i2c1_mpc4: peri_i2c1_mpc4_func {
-				pinmux {
-					function = "peri_i2c1";
-					pins = "peri_i2c1_scl", "peri_i2c1_sda";
-				};
-				pinconf {
-					pins = "peri_i2c1_scl", "peri_i2c1_sda";
-					drive-strength = <4>;
-					bias-disable;
 				};
 			};
 			peri_i2c1_gpio: peri_i2c1_gpio_func {
@@ -290,18 +219,6 @@
 				pinconf {
 					pins = "peri_spi0_csn1";
 					drive-strength = <2>;
-				};
-			};
-			// MPC4 25M
-			peri_xtalo2_25m_mpc4: peri_xtalo2_25m_mpc4_func {
-				pinmux {
-					function = "peri_xtalo2_25m";
-					pins = "peri_spi0_csn1";
-				};
-				pinconf {
-					pins = "peri_spi0_csn1";
-					drive-strength = <4>;
-					bias-disable;
 				};
 			};
 			peri_i2c3: peri_i2c3_func {
@@ -353,40 +270,6 @@
 					       "peri_xtalo1_25m";
 					drive-strength = <4>;
 					low-power-enable;
-					bias-disable;
-				};
-			};
-			// MPC4 ETH
-			peri_emac1_mpc4: peri_emac1_mpc4_func {
-				pinmux_a {
-					function = "peri_emac1";
-					pins = "peri_xtalo1_25m", "peri_qspi_sck", "peri_qspi_csn",
-					       "peri_qspi_si_io0", "peri_qspi_so_io1", "peri_qspi_wp_io2";
-				};
-				pinconf_a {
-					pins = "peri_xtalo1_25m", "peri_qspi_sck", "peri_qspi_csn",
-					       "peri_qspi_si_io0", "peri_qspi_so_io1", "peri_qspi_wp_io2";
-					drive-strength = <8>;
-					bias-disable;
-				};
-				pinmux_b {
-					function = "peri_emac1";
-					pins = "peri_qspi_hold_io3";
-				};
-				pinconf_b {
-					pins = "peri_qspi_hold_io3";
-					drive-strength = <8>;
-					bias-pull-down;
-				};
-				pinmux_c {
-					function = "peri_emac1";
-					pins = "peri_spi1_csn0", "peri_spi1_csn1", "peri_spi1_mosi",
-					       "peri_spi1_miso", "peri_spi1_sclk", "peri_i2c3_scl", "peri_i2c3_sda";
-				};
-				pinconf_c {
-					pins = "peri_spi1_csn0", "peri_spi1_csn1", "peri_spi1_mosi",
-					       "peri_spi1_miso", "peri_spi1_sclk", "peri_i2c3_scl", "peri_i2c3_sda";
-					drive-strength = <2>;
 					bias-disable;
 				};
 			};
@@ -525,62 +408,6 @@
 					       "peri_emac0_mdc", "peri_emac0_mdio";
 					drive-strength = <4>;
 					bias-disable;
-				};
-			};
-			// MPC4 ETH
-			peri_emac0_mpc4: peri_emac0_mpc4_func {
-				pinmux_a {
-					function = "peri_emac0";
-					pins = "peri_emac0_tx_en", "peri_emac0_tx_d3", "peri_emac0_tx_d2",
-					       "peri_emac0_tx_clk", "peri_emac0_tx_d1", "peri_emac0_tx_d0";
-				};
-				pinconf_a {
-					pins = "peri_emac0_tx_en", "peri_emac0_tx_d3", "peri_emac0_tx_d2",
-					       "peri_emac0_tx_clk", "peri_emac0_tx_d1", "peri_emac0_tx_d0";
-					drive-strength = <8>;
-					bias-disable;
-				};
-				pinmux_b {
-					function = "peri_emac0";
-					pins = "peri_emac0_mdc", "peri_emac0_rx_dv", "peri_emac0_rx_d3",
-					       "peri_emac0_rx_d2", "peri_emac0_rx_d1", "peri_emac0_rx_d0";
-				};
-				pinconf_b {
-					pins = "peri_emac0_mdc", "peri_emac0_rx_dv", "peri_emac0_rx_d3",
-					       "peri_emac0_rx_d2", "peri_emac0_rx_d1", "peri_emac0_rx_d0";
-					drive-strength = <2>;
-					bias-disable;
-				};
-				pinmux_c {
-					function = "peri_emac0";
-					pins = "peri_emac0_mdio";
-				};
-				pinconf_c {
-					pins = "peri_emac0_mdio";
-					drive-strength = <2>;
-					bias-pull-up;
-				};
-				pinmux_d {
-					function = "peri_emac0";
-					pins = "peri_emac0_rx_clk";
-				};
-				pinconf_d {
-					pins = "peri_emac0_rx_clk";
-					drive-strength = <1>;
-					bias-pull-down;
-				};
-			};
-			// MPC4 ETH
-			emac0_reset_mpc4: emac0_reset_mpc4_func {
-				pinmux {
-					function = "peri_gpio";
-					pins = "peri_spi0_mosi";
-				};
-				pinconf {
-					pins = "peri_spi0_mosi";
-					drive-strength = <2>;
-					bias-disable;
-					low-power-enable;
 				};
 			};
 			peri_emac1_tx_en: peri_emac1_tx_en_func {
@@ -733,27 +560,6 @@
 					drive-strength = <2>;
 				};
 			};
-			// MPC4 UART
-			peri_uart0_mpc4: peri_uart0_mpc4_func {
-				pinmux_a {
-					function = "peri_uart0";
-					pins = "peri_uart0_txd";
-				};
-				pinconf_a {
-					pins = "peri_uart0_txd";
-					drive-strength = <2>;
-					bias-disable;
-				};
-				pinmux_b {
-					function = "peri_uart0";
-					pins = "peri_uart0_rxd";
-				};
-				pinconf_b {
-					pins = "peri_uart0_rxd";
-					drive-strength = <2>;
-					bias-pull-down;
-				};
-			};
 			peri_peri_rsto: peri_peri_rsto_func {
 				pinmux {
 					function = "peri_peri_rsto";
@@ -791,7 +597,7 @@
 				gpio-ranges = <&pinctrl_cam 0 0 8>;
 				interrupt-controller;
 				#interrupt-cells = <2>;
-				interrupts = <GIC_SPI 91 IRQ_TYPE_LEVEL_HIGH>;
+				interrupts = <GIC_SPI CAMERASYS_GPIO_INTR CAMERASYS_GPIO_INTR_TRIG_TYPE>;
 			};
 		};
 
@@ -814,18 +620,6 @@
 					drive-strength = <2>;
 				};
 			};
-			// MPC4 LPWM
-			cam_lpwm0_mpc4: cam_lpwm0_mpc4_func {
-				pinmux {
-					function = "cam_lpwm0";
-					pins = "cam_lpwm0_dout0";
-				};
-				pinconf {
-					pins = "cam_lpwm0_dout0";
-					drive-strength = <2>;
-					bias-disable;
-				};
-			};
 			cam_gpio: cam_gpio_func {
 				pinmux {
 					function = "cam_gpio";
@@ -840,49 +634,6 @@
 					       "cam_sensor1_err", "cam_sensor2_err",
 					       "cam_sensor3_err";
 					drive-strength = <2>;
-				};
-			};
-			// MPC4 VCON2
-			cam_gpio_vcon2_mpc4: cam_gpio_vcon2_mpc4_func {
-				pinmux_a {
-					function = "cam_gpio";
-					pins = "cam_lpwm0_dout1";
-				};
-				pinconf_a {
-					pins = "cam_lpwm0_dout1";
-					drive-strength = <2>;
-					bias-pull-up;
-				};
-				pinmux_b {
-					function = "cam_gpio";
-					pins = "cam_lpwm0_dout2";
-				};
-				pinconf_b {
-					pins = "cam_lpwm0_dout2";
-					drive-strength = <2>;
-					bias-disable;
-					low-power-enable;
-				};
-			};
-			// MPC4 VCON3
-			cam_gpio_vcon3_mpc4: cam_gpio_vcon3_mpc4_func {
-				pinmux_a {
-					function = "cam_gpio";
-					pins = "cam_sensor0_err", "cam_sensor3_err";
-				};
-				pinconf_a {
-					pins = "cam_sensor0_err", "cam_sensor3_err";
-					drive-strength = <2>;
-					bias-pull-down;
-				};
-				pinmux_b {
-					function = "cam_gpio";
-					pins = "cam_sensor1_err", "cam_sensor2_err";
-				};
-				pinconf_b {
-					pins = "cam_sensor1_err", "cam_sensor2_err";
-					drive-strength = <2>;
-					bias-disable;
 				};
 			};
 			cam_sensor0_err: cam_sensor0_err_func {
@@ -923,19 +674,6 @@
 				pinconf {
 					pins = "cam_sensor3_err";
 					drive-strength = <2>;
-				};
-			};
-			// MPC4 ETH
-			emac1_reset_mpc4: emac1_reset_mpc4_func {
-				pinmux {
-					function = "cam_gpio";
-					pins = "cam_lpwm0_dout3";
-				};
-				pinconf {
-					pins = "cam_lpwm0_dout3";
-					drive-strength = <2>;
-					bias-disable;
-					low-power-enable;
 				};
 			};
 		};

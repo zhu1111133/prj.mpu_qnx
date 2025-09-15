@@ -187,7 +187,7 @@ int hsm_engine_mac_ctrl_setkey(hb_hsm_mac_ctx *mctx, int num, void *ptr)
 	return 1;
 }
 
-int hsm_engine_mac_copy(EVP_PKEY_CTX *dst, const EVP_PKEY_CTX *src)
+int hsm_engine_mac_copy(EVP_PKEY_CTX *dst, EVP_PKEY_CTX *src)
 {
 	hb_hsm_mac_ctx *ctx_s, *ctx_d;
 

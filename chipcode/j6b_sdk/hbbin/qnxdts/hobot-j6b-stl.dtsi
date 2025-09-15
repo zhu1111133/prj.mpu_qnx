@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Horizon Robotics J6B stl source tree
+ *
+ * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
+ */
+#include "include/uio_diag_id.h"
+#include "include/stl_whitelist_config.h"
+
+/ {
+    soc {
+        emmc0_stl: emmc0_stl@safety {
+             compatible = "hobot,stl-common-driver";
+             module-id = <ModuleId_Emmc0>;
+             status = EMMC_STL_STATUS;
+        };
+	};
+};

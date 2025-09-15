@@ -802,8 +802,12 @@ static void cim_stl_irq_enable(struct j6_cim_dev *cim, u32 enable)
 	else
 		mask = 0xffffffffu;
 
-	vio_hw_set_reg(cim_get_stl_base(cim, CIM_DOMAIN, 0),
-		&cim_stl_regs[CIM_MISSION_INT_MASK_0], mask | CIM_REG_MISSION_MASK);
+	if (cim->stl_selfcheck == 1u)
+		vio_hw_set_reg(cim_get_stl_base(cim, CIM_DOMAIN, 0),
+			&cim_stl_regs[CIM_MISSION_INT_MASK_0], mask | CIM_REG_MISSION_MASK | CIM_TIMESTAMP_PARITY_MASK);
+	else
+		vio_hw_set_reg(cim_get_stl_base(cim, CIM_DOMAIN, 0),
+			&cim_stl_regs[CIM_MISSION_INT_MASK_0], mask | CIM_REG_MISSION_MASK);
 	for (i = 0; i < FIFO_DMA_NUM; i++) {
 		vio_hw_set_reg(cim_get_stl_base(cim, FIFO_DMA_DOMAIN, i), &cim_stl_regs[FIFO_MISSION_INT_MASK_0], mask);
 		vio_hw_set_reg(cim_get_stl_base(cim, FIFO_DMA_DOMAIN, i), &cim_stl_regs[FIFO_MISSION_INT_MASK_1], mask);
@@ -1312,6 +1316,7 @@ static s32 cim_stl_selfcheck_cb(void *dev, struct diag_cb_info* cb_info)
 	cim_cap = &cim->cim_cap;
 
 	vio_info("%s: start\n", __func__);
+	cim->stl_selfcheck = 1u;
 	cim_stl_enable(cim);
 	cim_ipi_stl_enable_all(cim, 1u);
 	for (i = CIM_MISSION_INT; i <= CIM_FIFO_DMA_1_MISSION_INT; i++) {
@@ -1328,6 +1333,7 @@ static s32 cim_stl_selfcheck_cb(void *dev, struct diag_cb_info* cb_info)
 	msleep(5);
 	cim_ipi_stl_enable_all(cim, 0u);
 	cim_stl_disable(cim);
+	cim->stl_selfcheck = 0u;
 	vio_info("%s: done\n", __func__);
 
 	return ret;

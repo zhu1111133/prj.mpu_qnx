@@ -51,7 +51,7 @@ uint16_t default_fchm_id = ISP_HW1_FCHM_ID;
 uint16_t default_fchm_id = ISP_HW0_FCHM_ID;
 #endif
 
-	switch (hw_id) {
+	switch (vio_get_hw_id(hw_id)) {
 		case ISP_HW0:
 			return ISP_HW0_FCHM_ID;
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIE)

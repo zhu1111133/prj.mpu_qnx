@@ -23,6 +23,7 @@
 extern "C" {
 #endif
 #include <linux/types.h>
+#include <stdbool.h>
 
 typedef int64_t ion_user_handle_t;
 typedef int32_t ion_share_handle_t;
@@ -271,6 +272,20 @@ struct ion_heap_info_data {
 	int32_t num;
 };
 
+#define ION_MAX_SG_NUM	2U
+
+struct ion_scatter_allocation_data {
+	char label[ION_LABEL_LEN];			/**< buffer label*/
+	size_t len[ION_MAX_SG_NUM];			/**< size of the allocation */
+	size_t align;						/**< required alignment of the allocation */
+	uint32_t heap_mask[ION_MAX_SG_NUM];	/**< mask of heap ids to allocate from */
+	uint32_t flags;						/**< flags passed to heap */
+	ion_user_handle_t handle;			/**< pointer that will be populated with a cookie to use to refer to this allocation */
+	ion_share_handle_t sh_handle;		/**< pointer that will be populated with a cookie to use to refer to share buffer */
+	uint32_t num;						/**< scatter list num*/
+	bool shared;						/**< alloc buffer used for sharing*/
+};
+
 #define ION_IOC_MAGIC 0x49U
 /**
  * DOC: ION_IOC_ALLOC - allocate memory
@@ -396,6 +411,8 @@ struct ion_heap_info_data {
 #define ION_IOC_BUF_SG_INFO_GET		_IOWR(ION_IOC_MAGIC, 41U, struct ion_sg_info_data)
 
 #define ION_IOC_HEAP_INFO_GET		_IOWR(ION_IOC_MAGIC, 44U, struct ion_heap_info_data)
+
+#define ION_IOC_SCATTER_ALLOC		_IOWR(ION_IOC_MAGIC, 45U, struct ion_scatter_allocation_data)
 
 #ifdef __cplusplus
 }

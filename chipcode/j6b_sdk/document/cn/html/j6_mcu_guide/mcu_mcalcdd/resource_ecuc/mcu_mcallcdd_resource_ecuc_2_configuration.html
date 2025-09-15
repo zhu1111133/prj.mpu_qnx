@@ -49,7 +49,7 @@
     <title>3.15.3. 配置说明</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -163,7 +163,7 @@
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU指导手册</a></li>
           <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE开发手册</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.15. </span>Resource及EcuC用户手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.15. </span>Resource/EcuC/Os用户手册</a></li>
       </ul>
     </div>
   </nav>
@@ -338,7 +338,7 @@
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">3.15. Resource及EcuC用户手册</a>
+      <a href="index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -443,6 +443,18 @@
         <li class="md-nav__item"><a href="#id6" class="md-nav__link">3.15.3.3.2.3.1.4. 参数: EcucCoreDefinition</a>
         </li></ul>
             </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#os" class="md-nav__link">3.15.3.3.3. Os</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#osgeneral" class="md-nav__link">3.15.3.3.3.1. 容器: OsGeneral</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#osappecucpartitionref" class="md-nav__link">3.15.3.3.3.1.1. 参数: OsAppEcucPartitionRef</a>
+        </li>
+        <li class="md-nav__item"><a href="#osapplicationcoreref" class="md-nav__link">3.15.3.3.3.1.2. 参数: OsApplicationCoreRef</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -571,7 +583,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -666,6 +699,18 @@
         <li class="md-nav__item"><a href="#id6" class="md-nav__link">3.15.3.3.2.3.1.4. 参数: EcucCoreDefinition</a>
         </li></ul>
             </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#os" class="md-nav__link">3.15.3.3.3. Os</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#osgeneral" class="md-nav__link">3.15.3.3.3.1. 容器: OsGeneral</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#osappecucpartitionref" class="md-nav__link">3.15.3.3.3.1.1. 参数: OsAppEcucPartitionRef</a>
+        </li>
+        <li class="md-nav__item"><a href="#osapplicationcoreref" class="md-nav__link">3.15.3.3.3.1.2. 参数: OsApplicationCoreRef</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -1268,7 +1313,7 @@ EcucPostBuildVariant ]</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1369,7 +1414,7 @@ EcucPostBuildVariant ]</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1676,7 +1721,7 @@ can not be restarted.</p>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1759,7 +1804,7 @@ runs none QM BSW.</p>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1846,7 +1891,7 @@ within the partition.</p>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1926,7 +1971,7 @@ EcucCoreDefinition ]</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1990,6 +2035,284 @@ Class</strong></p></td>
 </tbody>
 </table>
 </section>
+</section>
+</section>
+</section>
+<section id="os">
+<h3 id="os"><span class="section-number">3.15.3.3.3. </span>Os<a class="headerlink" href="#os" title="Link to this heading">¶</a></h3>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Module Name</strong></p></th>
+<th class="head"><p>Os</p></th>
+<th class="head"></th>
+<th class="head"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Module
+Description</strong></p></td>
+<td><p>Configuration of the
+Os module.</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Included
+Containers</strong></p></th>
+<th class="head"></th>
+<th class="head"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Container Name</strong></p></td>
+<td><p><strong>Multiplicity</strong></p></td>
+<td><p><strong>Scope / Dependency</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>OsGeneral</p></td>
+<td><p>1</p></td>
+<td><p>General configuration parameters</p></td>
+</tr>
+<tr class="row-even"><td><p>OsApplication</p></td>
+<td><p>1</p></td>
+<td><p>This container contains the sub
+containers of OsApplication.</p></td>
+</tr>
+<tr class="row-odd"><td><p>OsAppEcucPartitionRef</p></td>
+<td><p>1..n</p></td>
+<td><p>This container contains the sub
+containers of EcucPartition.</p></td>
+</tr>
+<tr class="row-even"><td><p>OsApplicationCoreRef</p></td>
+<td><p>1..n</p></td>
+<td><p>This container contains the
+parameters of PostBuild.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="osgeneral">
+<h4 id="osgeneral"><span class="section-number">3.15.3.3.3.1. </span>容器: OsGeneral<a class="headerlink" href="#osgeneral" title="Link to this heading">¶</a></h4>
+<p>此容器包含所有常规 Os 模块配置参数。</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Container
+Name</strong></p></th>
+<th class="head"><p>OsGeneral</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>General Os module configuration parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration
+Parameters</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="osappecucpartitionref">
+<h5 id="osappecucpartitionref"><span class="section-number">3.15.3.3.3.1.1. </span>参数: OsAppEcucPartitionRef<a class="headerlink" href="#osappecucpartitionref" title="Link to this heading">¶</a></h5>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>OsAppEcucPartitionRef</p></th>
+<th class="head"></th>
+<th class="head"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Reference to the
+Loadable variant.</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>Horizon Robotics
+specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1..n</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>Reference to [
+PostBuildVariant ]</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>TRUE or FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Post-Build
+Variant
+Multiplicity</strong></p></td>
+<td><p>true</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>true</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Multiplicity
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>X</p></td>
+<td><p>VARI
+ANT-POST-BUILD</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>X</p></td>
+<td><p>VARI
+ANT-POST-BUILD</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>ECU</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="osapplicationcoreref">
+<h5 id="osapplicationcoreref"><span class="section-number">3.15.3.3.3.1.2. </span>参数: OsApplicationCoreRef<a class="headerlink" href="#osapplicationcoreref" title="Link to this heading">¶</a></h5>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>OsApplicationCoreRef</p></th>
+<th class="head"></th>
+<th class="head"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Reference to the
+Selectable variant.</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>Horizon Robotics
+specification</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>0..n</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>Reference to [
+PostBuildVariant ]</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>TRUE or FALSE</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Post-Build
+Variant
+Multiplicity</strong></p></td>
+<td><p>true</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Post-Build
+Variant Value</strong></p></td>
+<td><p>true</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Multiplicity
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>X</p></td>
+<td><p>VARI
+ANT-POST-BUILD</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Value
+Configuration
+Class</strong></p></td>
+<td><p>Pre-compile time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Link time</p></td>
+<td><p>–</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Post-build time</p></td>
+<td><p>X</p></td>
+<td><p>VARI
+ANT-POST-BUILD</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Scope</strong></p></td>
+<td><p>ECU</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 </section>
 </section>
 </section>

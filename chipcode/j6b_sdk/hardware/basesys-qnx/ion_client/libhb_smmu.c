@@ -224,6 +224,7 @@ static void hobot_smmu_close(void)
 	close(g_smmu_ctx->fd);
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hobot_smmu_attach_dev(uint32_t reg_base, int32_t *sid)
 {
 	int32_t ret = 0, fd = -1;
@@ -262,6 +263,7 @@ int32_t hobot_smmu_attach_dev(uint32_t reg_base, int32_t *sid)
 	return ret;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hobot_smmu_detach_dev(int32_t sid)
 {
 	int32_t ret = 0;
@@ -421,6 +423,7 @@ struct device_node* hobot_smmu_get_device_by_base(uint32_t reg_base)
 	return dev_node;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hobot_smmu_init(void)
 {
 	int32_t ret = 0;

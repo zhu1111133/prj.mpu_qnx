@@ -49,7 +49,7 @@
     <title>3.15.5. Integration Guide</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -162,7 +162,7 @@
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
           <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.15. </span>Resource and EcuC User Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.15. </span>Resource/EcuC/Os User Manual</a></li>
       </ul>
     </div>
   </nav>
@@ -337,7 +337,7 @@
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      <a href="index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -384,6 +384,8 @@
         <li class="md-nav__item"><a href="#resource-configurations" class="md-nav__link">3.15.5.1. Resource Configurations</a>
         </li>
         <li class="md-nav__item"><a href="#ecuc-configurations" class="md-nav__link">3.15.5.2. EcuC Configurations</a>
+        </li>
+        <li class="md-nav__item"><a href="#os-configurations" class="md-nav__link">3.15.5.3. Os Configurations</a>
         </li></ul>
             </nav>
         </li>
@@ -492,7 +494,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -515,6 +538,8 @@
         <li class="md-nav__item"><a href="#resource-configurations" class="md-nav__link">3.15.5.1. Resource Configurations</a>
         </li>
         <li class="md-nav__item"><a href="#ecuc-configurations" class="md-nav__link">3.15.5.2. EcuC Configurations</a>
+        </li>
+        <li class="md-nav__item"><a href="#os-configurations" class="md-nav__link">3.15.5.3. Os Configurations</a>
         </li></ul>
             </nav>
         </li>
@@ -531,22 +556,33 @@
 <h1 id="j6-mcu-guide-mcu-mcalcdd-resource-ecuc-mcu-mcallcdd-resource-ecuc-4-integration-en--page-root"><span class="section-number">3.15.5. </span>Integration Guide<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-resource-ecuc-mcu-mcallcdd-resource-ecuc-4-integration-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="resource-configurations">
 <h2 id="resource-configurations"><span class="section-number">3.15.5.1. </span>Resource Configurations<a class="headerlink" href="#resource-configurations" title="Link to this heading">¶</a></h2>
-<p>（1）Select Target for creating a new project in EB tool based on the J6X chip type:</p>
-<img alt="../../../_images/image03.png" class="align-center" src="../../../_images/image03.png"/>
+<ol class="arabic simple">
+<li><p>Select Target for creating a new project in EB tool based on the J6X chip type:</p></li>
+</ol>
+<img alt="../../../_images/image0.png" class="align-center" src="../../../_images/image0.png"/>
 <p>ResourceSubdrivative information will be obtained by some modules, and any mismatch will result in an error</p>
-<img alt="../../../_images/image34.png" class="align-center" src="../../../_images/image34.png"/>
+<img alt="../../../_images/image33.png" class="align-center" src="../../../_images/image33.png"/>
 </section>
 <section id="ecuc-configurations">
 <h2 id="ecuc-configurations"><span class="section-number">3.15.5.2. </span>EcuC Configurations<a class="headerlink" href="#ecuc-configurations" title="Link to this heading">¶</a></h2>
-<p>onfigure a PartitionCollection, for example:</p>
-<img alt="../../../_images/image42.png" class="align-center" src="../../../_images/image42.png"/>
-<p>Configure the specific partition allocation definition under this Collection, where each partition needs to be associated with a Core Definition. For example:</p>
-<img alt="../../../_images/image52.png" class="align-center" src="../../../_images/image52.png"/>
-<p>Core Defination needs to be associated with a specific hardware Core Id, for example:</p>
+<p>Configure a EcucHardware, for example:</p>
+<img alt="../../../_images/image43.png" class="align-center" src="../../../_images/image43.png"/>
+<p>Configure a PartitionCollection and the specific partition allocation definition under this Collection, for example:</p>
+<img alt="../../../_images/image53.png" class="align-center" src="../../../_images/image53.png"/>
 <img alt="../../../_images/image61.png" class="align-center" src="../../../_images/image61.png"/>
-<p>The specific peripheral module determines which core the hardware unit should work on by associating EcucPartition with the reference configuration item. For example:</p>
-<img alt="../../../_images/image72.png" class="align-center" src="../../../_images/image72.png"/>
+<p>The specific peripheral module associated to EcucPartition with the reference configuration item. For example:</p>
+<img alt="../../../_images/image73.png" class="align-center" src="../../../_images/image73.png"/>
 <img alt="../../../_images/image82.png" class="align-center" src="../../../_images/image82.png"/>
+</section>
+<section id="os-configurations">
+<h2 id="os-configurations"><span class="section-number">3.15.5.3. </span>Os Configurations<a class="headerlink" href="#os-configurations" title="Link to this heading">¶</a></h2>
+<p>Configure a OsApplication, for example:</p>
+<img alt="../../../_images/image93.png" class="align-center" src="../../../_images/image93.png"/>
+<p>After the specific peripheral module associated to EcucPartition,</p>
+<p>peripheral associating EcucPartition and EcucCoreDefinition by OsAppEcucPartitionRef and OsApplicationCoreRef, for example:</p>
+<img alt="../../../_images/image101.png" class="align-center" src="../../../_images/image101.png"/>
+<img alt="../../../_images/image113.png" class="align-center" src="../../../_images/image113.png"/>
+<p>This determines which core will the specific peripheral hardware working on.</p>
 </section>
 </section>
 
@@ -597,7 +633,7 @@
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

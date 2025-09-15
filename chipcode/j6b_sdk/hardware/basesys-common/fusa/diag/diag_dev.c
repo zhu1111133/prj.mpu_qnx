@@ -481,7 +481,13 @@ static long diag_dev_ioctl(struct file *file_t, uint32_t cmd, unsigned long arg)
         break;
 
     case IOCS_INFORM_CHECK_STL_RESULT:
-        (void)diag_userspace_selfcheck_result();
+        //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+        if (osal_copy_from_app(&module_id, (void __user *)arg, sizeof(uint16_t))) {
+            osal_pr_err("diag dev: IOCS_INFORM_CHECK_STL_RESULT copy from user error\n");
+            ret = -EINVAL;
+            break;
+        }
+        (void)diag_check_selfcheck_result(module_id);
         break;
 
     case IOCS_UIO_LOCK:

@@ -204,7 +204,7 @@ Build 命令支持
 
 .. note::
 
-    1. 建议在整编后的环境上作为调试功能使用。
+    1. 建议在整编后的环境上调试功能。
 
     2. 分区需要使用真实分区名并使用该分区的第一个分区名，例如AB分区需要增加_a后缀。
 
@@ -243,15 +243,6 @@ Build 命令支持
     ./build.sh disk
     ./build.sh img disk_emmc_normal
 
-打包ufs_disk镜像，需要先编译并打包所有分区镜像。
-
-.. code:: shell
-
-    bddisk
-    bd img disk_ufs_normal
-    或者
-    ./build.sh disk
-    ./build.sh img disk_ufs_normal
 
 **5. 打包map与app_param镜像至disk**
 
@@ -293,13 +284,6 @@ OTA 包可以制作全量包、系统包以及app包等。
     或者
     ./build.sh otapackage app
 
-制作middleware包：
-
-.. code:: shell
-
-    bd otapackage middleware
-    或者
-    ./build.sh otapackage middleware
 
 .. note::
 

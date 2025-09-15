@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<File_Info>
+	<Info_Slot_A comment="Slot A">
+		<HSMFW comment="Firmware HSMFW">
+			<in_path>images/in/hsmfw</in_path>
+			<out_path>images/out/hsmfw_se.pkg</out_path>
+		</HSMFW>
+
+		<HSMCRA comment="Firmware HSMCRA">
+			<in_path>images/in/hsmrca</in_path>
+			<out_path>images/out/hsmrca.pkg</out_path>
+		</HSMCRA>
+	</Info_Slot_A>
+
+	<Info_KEYS comment="Keys info">
+		<in_path>../../../../device/horizon/j6/secure_keys_files/hpack/keys/</in_path>
+	</Info_KEYS>
+</File_Info>

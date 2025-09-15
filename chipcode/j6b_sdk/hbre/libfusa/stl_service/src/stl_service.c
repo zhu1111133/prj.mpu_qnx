@@ -299,7 +299,7 @@ void handle_fchm_err(struct user_stl_func* stl_info)
     int32_t stl_status;
     int32_t ret = 0;
 
-    stl_status = stl_get_stl_status();
+    stl_status = stl_get_stl_status(stl_info->module_id);
     if (STL_ON_SELFCHECK == stl_status) {
         ret = user_stl_clear(stl_info);
         if (ret) {
@@ -469,25 +469,25 @@ int32_t stl_service_sta_set(uint8_t ioctrlsta)
 //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
-int32_t diag_inform_check_stl_result(void)
+int32_t diag_inform_check_stl_result(uint16_t module_id)
 {
     int32_t fd;
     int32_t ret;
+    uint16_t moduleid = module_id;
     if ((fd = open("/dev/diag_dev", (int32_t)O_RDWR, 0666)) < 0) {
         return -1;
     }
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-    ret = osal_ioctl(fd, IOCS_INFORM_CHECK_STL_RESULT, NULL, 0);
+    ret = osal_ioctl(fd, IOCS_INFORM_CHECK_STL_RESULT, &moduleid, sizeof(moduleid));
     if (ret < 0) {
-        pr_err("osal_ioctl IOCS_SET_ACORE_PWM diag dev error\n");
+        pr_err("osal_ioctl IOCS_INFORM_CHECK_STL_RESULT diag dev error\n");
         close(fd);
         return -2;
     }
     close(fd);
     return 0;
 }
-
 /**
  * @NO{S20E02C01I}
  * @brief Init stl_service
@@ -606,11 +606,7 @@ int32_t stl_service_exec(void)
         pthread_join(kernel_diag_id, &p);
         return -1;
     }
-    (void)user_stl_init();
-    (void)user_stl_selfcheck();
-    usleep(330000);
-    (void)diag_inform_check_stl_result();
-    stl_set_stl_status(STL_OFF_SELFCHECK);
+    (void)user_stl_init(STL_INIT_STAGE);
     pr_info("stl_service_exec successfully\n");
     return 0;
 }

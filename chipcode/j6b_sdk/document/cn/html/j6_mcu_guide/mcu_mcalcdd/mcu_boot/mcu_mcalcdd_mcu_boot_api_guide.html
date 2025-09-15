@@ -49,7 +49,7 @@
     <title>3.24.6. 应用程序接口</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -338,7 +338,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource及EcuC用户手册</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
       
     
     </li>
@@ -479,6 +479,8 @@
         <li class="md-nav__item"><a href="#loadimage-bootgetslot" class="md-nav__link">3.24.6.2.1. LoadImage_BootGetSlot</a>
         </li>
         <li class="md-nav__item"><a href="#loadimage-bootsetslot" class="md-nav__link">3.24.6.2.2. LoadImage_BootSetSlot</a>
+        </li>
+        <li class="md-nav__item"><a href="#common-getuid" class="md-nav__link">3.24.6.2.3. Common_GetUID</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -493,6 +495,13 @@
     
     
       <a href="mcu_mcalcdd_mcu_boot_recovery.html" class="md-nav__link">3.24.7. MCU Boot Recovery分区说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcalcdd_mcu_boot_gpio.html" class="md-nav__link">3.24.8. MCU Boot 操作GPIO说明</a>
       
     
     </li></ul>
@@ -533,7 +542,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -580,6 +610,8 @@
         <li class="md-nav__item"><a href="#loadimage-bootgetslot" class="md-nav__link">3.24.6.2.1. LoadImage_BootGetSlot</a>
         </li>
         <li class="md-nav__item"><a href="#loadimage-bootsetslot" class="md-nav__link">3.24.6.2.2. LoadImage_BootSetSlot</a>
+        </li>
+        <li class="md-nav__item"><a href="#common-getuid" class="md-nav__link">3.24.6.2.3. Common_GetUID</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -892,6 +924,58 @@ next reset</p></td>
 <tr class="row-even"><td><p><strong>Available
 via</strong></p></td>
 <td><p>LoadImage.h</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="common-getuid">
+<h3 id="common-getuid"><span class="section-number">3.24.6.2.3. </span>Common_GetUID<a class="headerlink" href="#common-getuid" title="Link to this heading">¶</a></h3>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Service
+Name</strong></p></td>
+<td><p>Common_GetUID</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Syntax</strong></p></td>
+<td><p>Std_ReturnType
+Common_GetUID
+(uint32* UIDData);</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Parameters
+(in)</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parameters
+(inout)</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Parameters
+(out)</strong></p></td>
+<td><p>UIDData</p></td>
+<td><p>Pointer to a uint32
+array of length 4</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Return
+value</strong></p></td>
+<td><p>Std_ReturnType</p></td>
+<td><p>E_OK: getuid OK</p>
+<p>E_NOT_OK: getuid failed</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td><p>Get UID api, the parameter
+<cite>UIDData</cite> must point to a
+uint32 array of 4 elements</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Available
+via</strong></p></td>
+<td><p>CommonApi.h</p></td>
 <td></td>
 </tr>
 </tbody>

@@ -123,6 +123,7 @@ static struct auto_test_st auto_test_items[] = {
 	{"VdspHwlocktest", .fptr.test_cb_wp = hb_hwlock_test_func},
 
 	{"fpMatrixMultiply128x128_F32_Q8_test", .fptr.test_cb_wp = fpMatrixMultiply128x128_F32_Q8_test},
+	{"Vdsptracetest", .fptr.test_cb_wp = hb_trace_test_func},
 };
 
 int32_t exec_auto_test(rpmsg_handle *handle_test, int8_t *buffer, int32_t *param)

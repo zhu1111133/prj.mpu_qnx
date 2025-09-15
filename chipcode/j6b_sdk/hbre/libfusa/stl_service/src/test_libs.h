@@ -25,14 +25,20 @@
 #define IOCS_GET_STL_RUN                                _IOWR(FUSA_DEV_MAGIC, 0x58, int)
 
 #ifdef __QNX__
-#define USER_STL_MAX 19
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#define USER_STL_MAX 11
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
+#define USER_STL_MAX 15
+#endif
 #endif
 
 #ifdef __linux__
-#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
-#define USER_STL_MAX 24
-#else
-#define USER_STL_MAX 33
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#define USER_STL_MAX 11
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
+#define USER_STL_MAX 16
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
+#define USER_STL_MAX 25
 #endif
 #endif
 
@@ -72,14 +78,15 @@ struct get_stl_restart_status {
 #define Permit_Ok    1
 #define Permit_No_Ok 0
 
-void user_stl_init(void);
+void user_stl_init(int32_t run_stage);
 void user_stl_deinit(void);
 int32_t user_stl_handle(struct user_stl_func *stl_info);
 int32_t user_stl_clear(struct user_stl_func *stl_info);
 int32_t user_stl_inject(struct user_stl_func *stl_info);
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 void user_stl_selfcheck(void);
 void user_stl_periodic_check(void);
 uint8_t stl_location_module_id(uint16_t module_id);
-int32_t stl_get_stl_status(void);
-void stl_set_stl_status(int32_t stl_status);
+int32_t stl_get_stl_status(uint16_t module_id);
+void stl_set_stl_status(uint16_t module_id, int32_t stl_status);
 #endif

@@ -1160,5 +1160,6 @@ late_initcall_sync(hobot_mipi_csi_debug_init); /* PRQA S 0605 */ /* late_initcal
 module_exit(hobot_mipi_csi_debug_exit); /* PRQA S 0605 */ /* module_exit macro */
 MODULE_LICENSE("GPL"); /* PRQA S ALL */ /* linux macro */
 MODULE_AUTHOR("Lan Mingang <mingang.lan@horizon.ai>"); /* PRQA S ALL */ /* linux macro */
+MODULE_SOFTDEP("pre: hobot_cim");
 MODULE_DESCRIPTION("HOBOT MIPI DEBUG Driver"); /* PRQA S ALL */ /* linux macro */
 #endif

@@ -46,10 +46,10 @@
   
   
   
-    <title>13.1. BPU sysfs接口说明</title>
+    <title>14.1. BPU sysfs接口说明</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -65,8 +65,8 @@
     <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="14. 存储" href="../storage/index.html" />
-    <link rel="prev" title="13. BPU" href="index.html" />
+    <link rel="next" title="14.2. BPU 使用注意事项" href="j6_bpu_notes.html" />
+    <link rel="prev" title="14. BPU" href="index.html" />
   
    
 
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 13.1. BPU sysfs接口说明 </span>
+          <span class="md-header-nav__topic"> 14.1. BPU sysfs接口说明 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -162,7 +162,7 @@
             
             <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
           <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X系统软件开发手册</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">13. </span>BPU</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">14. </span>BPU</a></li>
       </ul>
     </div>
   </nav>
@@ -241,76 +241,83 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">6. SoC</a>
+      <a href="../ota/index.html" class="md-nav__link">6. OTA</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../lbus/index.html" class="md-nav__link">7. 低速总线</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../eth/index.html" class="md-nav__link">8. ETH</a>
+      <a href="../lbus/index.html" class="md-nav__link">8. 低速总线</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../hbmem/index.html" class="md-nav__link">9. HBMEM</a>
+      <a href="../eth/index.html" class="md-nav__link">9. ETH</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ipc/index.html" class="md-nav__link">10. IPC</a>
+      <a href="../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../timesync/index.html" class="md-nav__link">11. 时间同步方案</a>
+      <a href="../ipc/index.html" class="md-nav__link">11. IPC</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../exposure_sync/index.html" class="md-nav__link">12. 曝光同步</a>
+      <a href="../timesync/index.html" class="md-nav__link">12. 时间同步方案</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">13. BPU</a>
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. 曝光同步</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">14. BPU</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 13.1. BPU sysfs接口说明 </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 14.1. BPU sysfs接口说明 </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">13.1. BPU sysfs接口说明</a>
+      <a href="#" class="md-nav__link md-nav__link--active">14.1. BPU sysfs接口说明</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-bpu-j6-sysdev-bpu-sysfs--page-root" class="md-nav__link">13.1. BPU sysfs接口说明</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-bpu-j6-sysdev-bpu-sysfs--page-root" class="md-nav__link">14.1. BPU sysfs接口说明</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#sysfs" class="md-nav__link">13.1.1. sysfs节点说明</a>
+        <li class="md-nav__item"><a href="#sysfs" class="md-nav__link">14.1.1. sysfs节点说明</a>
         </li>
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">13.1.2. 使用示例</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">14.1.2. 使用示例</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#bpu-core" class="md-nav__link">13.1.2.1. bpu core 操作说明</a>
+        <li class="md-nav__item"><a href="#bpu-core" class="md-nav__link">14.1.2.1. bpu core 操作说明</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -322,46 +329,53 @@
     <li class="md-nav__item">
     
     
-      <a href="#sysfs" class="md-nav__link">13.1.1. sysfs节点说明</a>
+      <a href="#sysfs" class="md-nav__link">14.1.1. sysfs节点说明</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#id1" class="md-nav__link">13.1.2. 使用示例</a>
+      <a href="#id1" class="md-nav__link">14.1.2. 使用示例</a>
       
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_bpu_notes.html" class="md-nav__link">14.2. BPU 使用注意事项</a>
+      
+    
     </li></ul>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../storage/index.html" class="md-nav__link">14. 存储</a>
+      <a href="../storage/index.html" class="md-nav__link">15. 存储</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../log/index.html" class="md-nav__link">15. Log系统介绍</a>
+      <a href="../log/index.html" class="md-nav__link">16. Log系统介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../initrc/index.html" class="md-nav__link">16. Initrc介绍</a>
+      <a href="../initrc/index.html" class="md-nav__link">17. Initrc介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">17. Board Id</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
       
     
     </li></ul>
@@ -391,7 +405,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -409,13 +444,13 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-bpu-j6-sysdev-bpu-sysfs--page-root" class="md-nav__link">13.1. BPU sysfs接口说明</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-bpu-j6-sysdev-bpu-sysfs--page-root" class="md-nav__link">14.1. BPU sysfs接口说明</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#sysfs" class="md-nav__link">13.1.1. sysfs节点说明</a>
+        <li class="md-nav__item"><a href="#sysfs" class="md-nav__link">14.1.1. sysfs节点说明</a>
         </li>
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">13.1.2. 使用示例</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">14.1.2. 使用示例</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#bpu-core" class="md-nav__link">13.1.2.1. bpu core 操作说明</a>
+        <li class="md-nav__item"><a href="#bpu-core" class="md-nav__link">14.1.2.1. bpu core 操作说明</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -431,13 +466,13 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="bpu-sysfs">
-<h1 id="j6-sysdev-bpu-j6-sysdev-bpu-sysfs--page-root"><span class="section-number">13.1. </span>BPU sysfs接口说明<a class="headerlink" href="#j6-sysdev-bpu-j6-sysdev-bpu-sysfs--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-sysdev-bpu-j6-sysdev-bpu-sysfs--page-root"><span class="section-number">14.1. </span>BPU sysfs接口说明<a class="headerlink" href="#j6-sysdev-bpu-j6-sysdev-bpu-sysfs--page-root" title="Link to this heading">¶</a></h1>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
 <p>对于J6X芯片请结合实际存在的bpu节点来进行相应的操作。</p>
 </div>
 <section id="sysfs">
-<h2 id="sysfs"><span class="section-number">13.1.1. </span>sysfs节点说明<a class="headerlink" href="#sysfs" title="Link to this heading">¶</a></h2>
+<h2 id="sysfs"><span class="section-number">14.1.1. </span>sysfs节点说明<a class="headerlink" href="#sysfs" title="Link to this heading">¶</a></h2>
 <p>BPU sysfs节点地址：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/devices/system/bpu
 /sys/devices/system/bpu/
@@ -566,10 +601,10 @@ user<span class="w">            </span>ratio
 </div>
 </section>
 <section id="id1">
-<h2 id="id1"><span class="section-number">13.1.2. </span>使用示例<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<h2 id="id1"><span class="section-number">14.1.2. </span>使用示例<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <p>下文所有案例均以BPU0为目标，所有命令可以在运行模型应用后执行。</p>
 <section id="bpu-core">
-<h3 id="bpu-core"><span class="section-number">13.1.2.1. </span>bpu core 操作说明<a class="headerlink" href="#bpu-core" title="Link to this heading">¶</a></h3>
+<h3 id="bpu-core"><span class="section-number">14.1.2.1. </span>bpu core 操作说明<a class="headerlink" href="#bpu-core" title="Link to this heading">¶</a></h3>
 <p>执行以下命令：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>//打开<span class="w"> </span>BPU<span class="w"> </span>Core<span class="w"> </span><span class="m">0</span>
 <span class="nb">echo</span><span class="w"> </span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/devices/system/bpu/bpu0/power_enable
@@ -591,7 +626,7 @@ user<span class="w">            </span>ratio
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="index.html" title="13. BPU"
+            <a href="index.html" title="14. BPU"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -600,17 +635,17 @@ user<span class="w">            </span>ratio
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">13. </span>BPU </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">14. </span>BPU </span>
               </div>
             </a>
           
           
-            <a href="../storage/index.html" title="14. 存储"
+            <a href="j6_bpu_notes.html" title="14.2. BPU 使用注意事项"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">14. </span>存储 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">14.2. </span>BPU 使用注意事项 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

@@ -10,7 +10,7 @@
  *
  * @NO{S12E01C07}
  * @ASIL{B}
- * @Requirement ID { SYSSW-SSR-S12E01C07-00056 , SYSSW-SSR-S12E01C07-00057 }
+ * @Requirement ID { SYSSW-SSR-S12E01C07-00056 , SYSSW-SSR-S12E01C07-00057, SYSSW-SSR-S12E01C07-00058 }
  */
 #ifdef __linux__
 #include <linux/platform_device.h>

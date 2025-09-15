@@ -453,6 +453,9 @@ int32_t camera_deserial_config_parse(deserial_handle_st *hdes, deserial_info_t *
 	}
 	des_if->reset_delay = (int32_t)cfg->reset_delay;
 	des_if->deserial_attr = cfg->flags;
+	if (des_if->opt_mode & EMODE_OPT_TUNNEL_MODE) {
+		des_if->deserial_attr |= DES_ATTR_TUNNEL_ENABLE;
+	}
 	for (i = 0; i < (int32_t)CAMERA_DES_GPIO_MAX; i++) {
 		if (cfg->gpio_mfp[i] < (uint8_t)CAMERA_DES_MFPMAX)
 			des_if->deserial_gpio[i] = (int32_t)cfg->gpio_mfp[i];
@@ -1101,7 +1104,7 @@ int32_t camera_deserial_init(deserial_info_t *des_if)
 			gpio_done = 1;
 		}
 #endif
-		if (des_if->deserial_attr & BIT(5)) {
+		if (des_if->deserial_attr & DES_ATTR_MCU_INIT_ENABLE) {
 			is_mcu_init = camera_deserial_dev_get_mcu_init_flag(des_if);
 			cam_info("deserial%d %s: get_mcu_init_flag %d\n", dindex, dname, is_mcu_init);
 			if (0 == is_mcu_init) {

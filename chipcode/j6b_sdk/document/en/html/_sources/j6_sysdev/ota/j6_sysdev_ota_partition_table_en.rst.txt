@@ -1,0 +1,17 @@
+System Partitions
+=================
+In J6X, Flash uses FPT, and eMMC/UFS uses GPT to organize partitions and manage data.
+During OTA, the target partition is updated on a per-partition basis. J6X categorizes these partitions into the following types:
+
++----------------+---------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------+--------------------+
+| Partition Type | Attributes                                                                                                    | Upgrade Method                                                                | Example            |
++================+===============================================================================================================+===============================================================================+====================+
+| Single         | Persistent partitions: Generally store configuration files and parameters required for system runtime.        | Single partitions usually do not have images.                                 | ubootenv, veeprom, |
+| Partition      | Examples include partitions such as ubootenv and veeprom in the partition table.                              | Partition data must be preserved long-term and does not support OTA upgrade.  | misc, userdata,    |
+|                | User partitions: Partitions unrelated to system startup, typically mounted after system boot, e.g., userdata. |                                                                               | backhaul, map      |
++----------------+---------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------+--------------------+
+| AB Partition   | Partitions with the same prefix and suffixes _a and _b.                                                       | AB partitions are upgraded alternately.                                       | boot_a, boot_b     |
++----------------+---------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------+--------------------+
+| BACK           | Partitions with the same prefix and a _bak suffix, mainly referring to HSM partitions in the J6X system.      | Only the primary partition is upgraded. After successful verification,        | HSM_FW, HSM_FW_bak |
+| Partition      | They consist of one primary partition and several backup partitions.                                          | the primary partition's content is synchronized to the backup partition.      |                    |
++----------------+---------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------+--------------------+

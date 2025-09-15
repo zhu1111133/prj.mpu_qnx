@@ -52,11 +52,17 @@ function build
 
 function TA
 {
-	mkdir -p ${DEPLOY_BASESYS_DIR}/lib/optee_armtz
+	if [[ "$CC_VER_STR" != "qnx" ]]; then
+		mkdir -p ${DEPLOY_BASESYS_DIR}/lib/optee_armtz
+	fi
 	mkdir -p ${TARGET_DEPLOY_DIR}/optee/${HR_TARGET_MODE}/ta
 	for ta_folder in "${all_ta[@]}"; do
 		if [ -d "${OUT_DIR}/ta/$ta_folder" ]; then
-			cpfiles "${OUT_DIR}/ta/$ta_folder"/*.ta ${DEPLOY_BASESYS_DIR}/lib/optee_armtz/
+			if [[ "$CC_VER_STR" != "qnx" ]]; then
+				cpfiles "${OUT_DIR}/ta/$ta_folder"/*.ta ${DEPLOY_BASESYS_DIR}/lib/optee_armtz/
+			else
+				cpfiles "${OUT_DIR}/ta/$ta_folder"/*.ta ${HR_TOP_DIR}/install/aarch64le/lib/optee_armtz/
+			fi
 			echo "${OUT_DIR}/ta/$ta_folder"
 			cpfiles "${OUT_DIR}/ta/$ta_folder"/ ${TARGET_DEPLOY_DIR}/optee/${HR_TARGET_MODE}/ta/
 		else
@@ -114,14 +120,14 @@ set_out_path
 cmd=$1
 
 if [ -f "${PART_CRYPT_KEY_PATH}/optee/default_ta.pem" ];then
-    cp ${PART_CRYPT_KEY_PATH}/optee/default_ta.pem $PWD/keys/default_ta.pem
+	cp ${PART_CRYPT_KEY_PATH}/optee/default_ta.pem $PWD/keys/default_ta.pem
 fi
 
 if [ "$cmd" = "clean" ]
 then
-    clean
+	clean
 else
-    # start to build
-    echo "start to compile optee:"
-    all
+	# start to build
+	echo "start to compile optee:"
+	all
 fi

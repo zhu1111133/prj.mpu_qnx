@@ -781,7 +781,12 @@ static void exposure_set_store_current(cmos_fsm_ptr_t p_fsm, exposure_set_t *p_s
 		if (locked_exp_info->locked_exp_ratio_flag) {
 			p_set->data.exposure_ratio = 64 * locked_exp_info->locked_exp_ratio_val;
 		} else {
-			p_set->data.exposure_ratio = 64 * (uint32_t)p_fsm->integration_time_long / p_fsm->integration_time_short;
+			// Aviod divided by zero, detected by ubsan
+			if (0 == p_fsm->integration_time_short) {
+				p_set->data.exposure_ratio = 0;
+			} else {
+				p_set->data.exposure_ratio = 64 * (uint32_t)p_fsm->integration_time_long / p_fsm->integration_time_short;
+			}
 		}
 	}
 

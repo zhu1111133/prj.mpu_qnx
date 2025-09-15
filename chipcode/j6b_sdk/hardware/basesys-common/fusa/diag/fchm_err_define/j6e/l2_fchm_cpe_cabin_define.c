@@ -169,5 +169,6 @@ struct errcode_struct l2_fchm_errcode_info_cpe_cabin[] = {
      {  148,  148,    (uint16_t)ModuleId_AcoreDiag0, (uint8_t)NCF, (uint8_t)N, (uint8_t)Acore, (uint8_t)ACORE_VM0,  Disable,    4},//SW Fchm Error
 };
 
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 uint16_t l2_fchm_cpe_cabin_index = 148;
-

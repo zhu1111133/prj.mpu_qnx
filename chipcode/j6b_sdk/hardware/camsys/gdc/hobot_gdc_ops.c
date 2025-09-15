@@ -412,14 +412,23 @@ static void gdc_config_output(struct gdc_subdev *subdev)
 static void gdc_init(struct gdc_subdev *subdev)
 {
 	struct hobot_gdc_dev *gdc;
+	u32 ch1_value = ((u32)gdc_get_default_color() >> SHIFT_16) & MASK_8;
+	u32 ch2_value = ((u32)gdc_get_default_color() >> SHIFT_8) & MASK_8;
+	u32 ch3_value = (u32)gdc_get_default_color() & MASK_8;
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	ch1_value <<= SHIFT_4;
+	ch2_value <<= SHIFT_4;
+	ch3_value <<= SHIFT_4;
+#endif
 
 	gdc = subdev->gdc;
 	gdc_process_enable(gdc->base_reg, 0);
 	gdc_process_reset(gdc->base_reg, 1);
 	gdc_process_reset(gdc->base_reg, 0);
-	gdc_set_default_ch1(gdc->base_reg, ((u32)gdc_get_default_color() >> SHIFT_16) & MASK_8);
-	gdc_set_default_ch2(gdc->base_reg, ((u32)gdc_get_default_color() >> SHIFT_8) & MASK_8);
-	gdc_set_default_ch3(gdc->base_reg, (u32)gdc_get_default_color() & MASK_8);
+	gdc_set_default_ch1(gdc->base_reg, ch1_value);
+	gdc_set_default_ch2(gdc->base_reg, ch2_value);
+	gdc_set_default_ch3(gdc->base_reg, ch3_value);
 }
 
 /**
@@ -876,6 +885,7 @@ s32 gdc_subdev_open(struct vio_video_ctx *vctx)
 	if (osal_atomic_inc_return(&gdc->open_cnt) == 1) {
 		gdc_fusa_set_pwd(gdc->base_reg, PASSWD_KEY);
 		gdc_set_irq_mask(gdc->base_reg, 0);
+		osal_enable_irq((u32)gdc->irq);
 		if (gdc->vstl != NULL && gdc->vstl->stl_ops.stl_enable != NULL)
 			gdc->vstl->stl_ops.stl_enable(gdc);
 	}
@@ -906,6 +916,7 @@ static void gdc_device_close(struct hobot_gdc_dev *gdc, s32 rst_en)
 {
 	osal_mutex_lock(&gdc->mlock);
 	if (osal_atomic_dec_return(&gdc->open_cnt) == 0) {
+		osal_disable_irq((u32)gdc->irq);
 		gdc_force_stop(gdc);
 
 		if (gdc->vstl != NULL && gdc->vstl->stl_ops.stl_disable != NULL)

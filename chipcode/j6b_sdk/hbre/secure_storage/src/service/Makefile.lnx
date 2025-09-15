@@ -18,7 +18,7 @@ CFLAGS += ${CFLAGS_EXEC}
 CXXFLAGS += -Wall
 CFLAGS_DYNAMIC += -fPIC -shared
 CFLAGS_STATIC := -rcs
-LDFLAGS := -L$(OUT_DIR) -L${SRC_HIJACK_ROOTFS_DIR}/tmp-files/usr/lib/aarch64-linux-gnu -L../../lib ${LDFLAGS} #本项目编译输出目录放前面，防止去找out/hbrootfs下旧的库文件，注意前面是“等号”
+LDFLAGS := -L${DEPLOY_ROOTFS_DEV_DIR}/usr/lib/aarch64-linux-gnu -L$(OUT_DIR) -L${SRC_HIJACK_ROOTFS_DIR}/tmp-files/usr/lib/aarch64-linux-gnu -L../../lib ${LDFLAGS} #本项目编译输出目录放前面，防止去找out/hbrootfs下旧的库文件，注意前面是“等号”
 #INCS := -I${SRC_PATH}/include/openssl -I${SRC_PATH}/include -I${SRC_PATH}/include/optee $(INCS) #本地目录放前面，先找本地目录的头文件，防止本地修改了而out下没修改而到最后的编译问题，注意前面是“等号”
 INCS := -I${SRC_PATH}/include -I${SRC_PATH}/include/optee -I${SRC_HIJACK_ROOTFS_DIR}/host_dev/usr/include $(INCS) #本地目录放前面，先找本地目录的头文件，防止本地修改了而out下没修改而到最后的编译问题，注意前面是“等号”
 

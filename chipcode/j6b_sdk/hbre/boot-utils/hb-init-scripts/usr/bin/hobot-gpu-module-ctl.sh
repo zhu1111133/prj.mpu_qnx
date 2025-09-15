@@ -1,7 +1,25 @@
 #!/bin/bash
 
+gpu_rmmod_insmod_lock="/tmp/$(basename "$0").lock"
+if [ ! -f "$gpu_rmmod_insmod_lock" ]; then
+	install -m 666 /dev/null $gpu_rmmod_insmod_lock
+fi
+
+no_lock=0
+
 insmod_gpu_modules()
 {
+	if [ $(nproc) -eq 1 ]; then
+		echo "The available cpu core number is 1, \
+which is judged to be in low power mode, and insmod gpu modules operation is prohibited." >> /var/log/hobot-gpu-module-ctl.log
+		return 0
+	fi
+
+	if [ -e "/dev/mali0" ]; then
+		echo "gpu driver already exists, no need to insmod." >> /var/log/hobot-gpu-module-ctl.log
+		return 0
+	fi
+
 	modprobe mali_gpu_power
 	modprobe mali_gpu_system
 	modprobe mali_gpu_assign ptm_config='A:S0:P0:W0'
@@ -24,6 +42,11 @@ insmod_gpu_modules()
 
 rmmod_gpu_modules()
 {
+	if [ ! -e "/dev/mali0" ]; then
+		echo "gpu driver does not exists, no need to rmmod." >> /var/log/hobot-gpu-module-ctl.log
+		return 0
+	fi
+
 	rmmod mali_kbase
 	if [ $? -ne 0 ]
 	then
@@ -99,11 +122,15 @@ main()
 {
 	control_type=0
 
-	while getopts "c:" arg
+	# "-n" means to execute this shell script without lock.
+	while getopts "c:n" arg
 	do
 		case $arg in
 		c)
 			control_type=$OPTARG
+			;;
+		n)
+			no_lock=1
 			;;
 		?)
 			echo "unkonw argument $arg"
@@ -112,6 +139,11 @@ main()
 		;;
 		esac
 	done
+
+	if [ $no_lock -ne 1 ]; then
+		flock $gpu_rmmod_insmod_lock -c "$0 -c $control_type -n"
+		return 0
+	fi
 
 	case $control_type in
 	1)

@@ -384,9 +384,6 @@ int hb_get_bootmode(void)
 
 int hb_check_secure_flags(void)
 {
-	/* just use non secure mode */
-	return 0;
-
 	int32_t bootmode = hb_get_bootmode();
 
 	if ((bootmode == PIN_BOOTMODE_IS_1X) || (bootmode == PIN_BOOTMODE_IS_2X))
@@ -432,4 +429,51 @@ int hb_get_boot_mode(void)
 int hb_get_bootcount(void)
 {
 	return boot_flags.bootcount;
+}
+
+uint64_t hb_get_low_bank_top(void)
+{
+	struct sci_boot_flags *boot_flags_tmp = (struct sci_boot_flags *)BOOT_FLAGS_ADDR;
+
+	return boot_flags_tmp->ddr_bank[0].start + boot_flags_tmp->ddr_bank[0].size - 1;
+}
+
+int hb_get_boot_trylimit(void)
+{
+	uint32_t trylimit = (U32_VAL(BOOTROM_COUNT_REG) >> 14) & 0x7; //bit[16-14]
+
+	return trylimit;
+}
+
+int hb_get_boot_trycnt(void)
+{
+	uint32_t trycnt = (U32_VAL(BOOTROM_COUNT_REG) >> 11) & 0x7; //bit[13-11]
+
+	return trycnt;
+}
+
+void hb_check_load_retry(void)
+{
+	uint32_t trylimit, trycnt;
+
+	trylimit = hb_get_boot_trylimit();
+	trycnt = hb_get_boot_trycnt();
+	printf("hb_get_boot_trylimit=[%d], trycnt=[%d]\n", trylimit, trycnt);
+	if (trycnt > trylimit)
+		panic("error load image after retry %d\n", trycnt);
+}
+
+void hb_increase_boot_trycnt(void)
+{
+	uint32_t bootinfo_reg2 = U32_VAL(BOOTROM_COUNT_REG);
+	uint32_t trycnt = hb_get_boot_trycnt();	//bit[13-11]
+
+	printf("%s\n", __func__);
+	trycnt += 1;
+	if (trycnt >= 7) {
+		trycnt = 7;	// avoid large than 3 bit
+	}
+	bootinfo_reg2 = bootinfo_reg2 & ~(BIT(11) | BIT(12) | BIT(13)); /* mask old cnt */
+	bootinfo_reg2 = bootinfo_reg2 | (trycnt << 11);	/* load new cnt */
+	WRITE_U32_VAL(bootinfo_reg2, BOOTROM_COUNT_REG);
 }

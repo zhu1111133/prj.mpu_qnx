@@ -889,7 +889,7 @@ int32_t isp_update_frameid_via_frame_start(uint32_t hw_id, isp_ctx_t *p_isp_ctx,
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
 	frameid_vnode.flow_id = p_isp_ctx->flow_id;
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
-	if (p_hw_ctx->sched_mode == SCHED_MODE_PASS_THRU  && acamera_isp_ctx_ptr->slot_id != 0) {
+	if (p_hw_ctx->sched_mode == SCHED_MODE_PASS_THRU  && acamera_isp_ctx_ptr->slot_id != 0u) {
 		frameid_vnode.flow_id = p_hw_ctx->passthru_main_flow;
 	}
 #endif

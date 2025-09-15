@@ -54,6 +54,7 @@ typedef struct prov_hsm_cipher_ctx_st PROV_HSM_CIPHER_CTX;
  * @NO{S06EXXCXXI}
  */
 struct prov_hsm_cipher_ctx_st {
+    unsigned char key[KEY_SIZE_256BIT];   /**< The key */
     size_t keylen;             /**< key size (in bytes) */
     size_t ivlen;              /**< in size */
     size_t blocksize;          /**< block  size */
@@ -67,6 +68,7 @@ struct prov_hsm_cipher_ctx_st {
     unsigned char remain[2 * GENERIC_BLOCK_SIZE];   /**< update remain data */
     size_t remain_len;      /**< update remain data */
     size_t stream;          /**< is stream */
+    hb_skcipher_config init_config; /**< init config */
     hb_hsm_ctx actx;        /**< cipher context */
 };
 

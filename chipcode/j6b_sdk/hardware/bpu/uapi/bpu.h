@@ -213,7 +213,7 @@ struct bpu_task_run_time {
 #define BPU_TASK_CANCEL _IOW(BPU_IOC_MAGIC, 24u, struct user_bpu_task)
 #define BPU_ERR_REPORT _IOW(BPU_IOC_MAGIC, 25u, uint32_t)
 #define BPU_TASK_DEBUG _IOW(BPU_IOC_MAGIC, 26u, struct user_bpu_task)
-#define BPU_BUFCNT_ALLOC _IOR(BPU_IOC_MAGIC, 27u, uint64_t)
+#define BPU_BUFCNT_ALLOC _IOWR(BPU_IOC_MAGIC, 27u, uint64_t)
 #define BPU_BUFCNT_FREE _IOW(BPU_IOC_MAGIC, 28u, uint64_t)
 #define BPU_IOMEM_BASE	_IOR(BPU_IOC_MAGIC, 29u, uint64_t)
 #define BPU_CORE_LOCK _IOWR(BPU_IOC_MAGIC, 30u, uint64_t)

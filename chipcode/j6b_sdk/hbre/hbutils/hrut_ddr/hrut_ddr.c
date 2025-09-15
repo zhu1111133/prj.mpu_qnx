@@ -16,7 +16,7 @@
 #include <sys/stat.h>
 #include <sys/time.h>
 #include <sys/mman.h>
-#ifndef __QNX__
+#ifdef __linux__
 #include <asm/types.h>
 #endif
 #include <signal.h>
@@ -106,6 +106,9 @@ static void usage()
     printf("                  J6P Note: cam contains cpe, cpelite, idu. "
 				"bpu id range: bpu_p0, bpu_p1(only in vm), bpu_p2(only in vm)\n");
     #endif
+    #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+    printf("                  J6B Note: cam and bpu are measured by default\n");
+    #endif
     printf("                  rr_all     RoundRobin between all range types\n");
     printf("   -p, --period   The sample period for monitored range. (unit: us, default: 1000, range:[1000, 2000000])\n");
     printf("   -d, --device   The char device of DDR Perf Monitor.\n");
@@ -115,7 +118,10 @@ static void usage()
     #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
     printf("                  J6P: [0~15]\n");
     #endif
-    printf("                    all (default). DDR sys is in interleaving mode by default,");
+    #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+    printf("                  J6B: [0~1]\n");
+    #endif
+    printf("                    all (default). DDR sys is in interleaving mode by default,\n");
     printf("                    the DDR bandwidth is evenly distributed across each DDR performance device.\n");
     printf("   -n, --number   The sampling period times for monitored range before copying to userspace. (0~%d] default: 100\n",
            MAX_RECORD_CNT);
@@ -134,17 +140,24 @@ static void usage()
     printf("hrut_ddr -t all -p 1000 -d 0\n");
     printf("hrut_ddr -t all -p 1000 -r\n");
     printf("hrut_ddr -t cpu -p 1000\n");
-    printf("hrut_ddr -t \"cpu mcu\" -p 1000 -f \"mon0.csv\"\n");
+    printf("hrut_ddr -t \"cpu mcu\" -p 1000 -c -f \"mon0.csv\"\n");
     printf("hrut_ddr -d \"0 1\" -p 1000\n");
     #endif
     #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
     printf("hrut_ddr -t cpu -p 1000 -d 0\n");
     printf("hrut_ddr -t cpu -p 1000 -r\n");
     printf("hrut_ddr -t cpu -p 1000\n");
-    printf("hrut_ddr -t \"cpu mcu\" -p 1000 -f \"mon0.csv\"\n");
+    printf("hrut_ddr -t \"cpu mcu\" -p 1000 -c -f \"mon0.csv\"\n");
     printf("hrut_ddr -d \"0 1\" -p 1000\n");
     printf("SLC: A portion of the CPU's bandwidth is routed through the SLC cache; therefore, the CPU and SLC must be tested together.\n");
     printf("Measurement error margins: BPU <9%% (via subtraction), VDO ~0.97%%, CAM ~4%%.\n");
+    #endif
+    #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+    printf("hrut_ddr -t cpu -p 1000 -d 0\n");
+    printf("hrut_ddr -t cpu -p 1000 -r\n");
+    printf("hrut_ddr -t cpu -p 1000\n");
+    printf("hrut_ddr -t bpu -p 1000 -c -f \"mon0.csv\"\n");
+    printf("hrut_ddr -d \"0\" -p 1000\n");
     #endif
 }
 
@@ -345,8 +358,13 @@ static void cmd_show_monitor_data_raw(uint64_t elapsed_us, port_data_t *port,
 	char(*row_name[3])[NAME_WIDTH] = { read_row_name, write_row_name,
 					   statics_row_name };
 	const int cols_bf_aft = 3;
+	#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	char read_col_name[TYPE_CNT + cols_bf_aft + PORTS_FIXED_CNT][NAME_WIDTH];
+	char write_col_name[TYPE_CNT + cols_bf_aft + PORTS_FIXED_CNT][NAME_WIDTH];
+	#else
 	char read_col_name[TYPE_CNT + cols_bf_aft][NAME_WIDTH];
 	char write_col_name[TYPE_CNT + cols_bf_aft][NAME_WIDTH];
+	#endif
 	char stat_col_name[][NAME_WIDTH] = { "Entry", "Perf" };
 	char(*col_name[3])[NAME_WIDTH] = { read_col_name, write_col_name,
 					   stat_col_name };
@@ -377,10 +395,17 @@ static void cmd_show_monitor_data_raw(uint64_t elapsed_us, port_data_t *port,
 	}
 
 	/* construct data */
+	#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	uint64_t r_data[(TYPE_CNT + PORTS_FIXED_CNT) * sizeof(read_row_name) /
+			sizeof(read_row_name[0])];
+	uint64_t w_data[(TYPE_CNT + PORTS_FIXED_CNT) * sizeof(write_row_name) /
+			sizeof(write_row_name[0])];
+	#else
 	uint64_t r_data[TYPE_CNT * sizeof(read_row_name) /
 			sizeof(read_row_name[0])];
 	uint64_t w_data[TYPE_CNT * sizeof(write_row_name) /
 			sizeof(write_row_name[0])];
+	#endif
 	uint64_t stat_data[sizeof(statics_row_name) /
 			   sizeof(statics_row_name[0])];
 	uint64_t *data[] = { r_data, w_data, stat_data };
@@ -449,7 +474,7 @@ static void cmd_show_monitor_data_raw(uint64_t elapsed_us, port_data_t *port,
  * @callergraph
  * @design
  */
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)  || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 uint64_t raw_to_MB_s(const uint64_t num, const int use_bl2,
 							const uint32_t usecs)
 {
@@ -463,7 +488,8 @@ uint64_t raw_to_MB_s(const uint64_t num, const int use_bl2,
 	}
 	return (uint64_t)ret;
 }
-#else
+#endif
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 /**
  * Converts raw data rate to megabytes per second (MB/s).
  *
@@ -558,12 +584,14 @@ int get_enabled_devices_cnt(void){
 int is_type_mcu(const uint32_t rd_cfg)
 {
 	int ret = 0;
+	#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	if (rd_cfg == g_port_id_range[TYPE_MCU])
 		ret = 1;
+	#endif
 	return ret;
 }
 
-void print_datetime(const struct timeval *g_tv, const long microseconds) {
+static void print_datetime(const struct timeval *g_tv, const long microseconds) {
     struct timeval new_tv;
     new_tv.tv_sec = g_tv->tv_sec;
     new_tv.tv_usec = g_tv->tv_usec + microseconds;
@@ -619,9 +647,10 @@ static void cmd_show_monitor_data(uint64_t elapsed_us, port_data_t *ports,
 	int idx_col = 0;
 	int idx_row = 0;
 	int idx_port = 0;
-	#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+	#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)  || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	int use_bl2 = 1; /* 1 addr 2 blusrt ddr io*/
-	#else
+	#endif
+	#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	float rd_bl = 2;
 	float wr_bl = 2;
 	int devices_enabled = 0;
@@ -635,8 +664,13 @@ static void cmd_show_monitor_data(uint64_t elapsed_us, port_data_t *ports,
 	uint64_t sum = 0;
 	int need_sum_col = 0;
 	const int cols_bef_aft = 3;
+	#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	uint64_t cell[2 * (TYPE_CNT + cols_bef_aft + PORTS_FIXED_CNT)];
+	char read_col_name[TYPE_CNT + cols_bef_aft + PORTS_FIXED_CNT][NAME_WIDTH];
+	#else
 	uint64_t cell[2 * (TYPE_CNT + cols_bef_aft)];
 	char read_col_name[TYPE_CNT + cols_bef_aft][NAME_WIDTH];
+	#endif
 
 	banner_prop_t bpt = {
 		.row_name_width = NAME_WIDTH,
@@ -667,7 +701,7 @@ static void cmd_show_monitor_data(uint64_t elapsed_us, port_data_t *ports,
 
 	/* construct data */
 	/* read and write row*/
-	#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+	#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)  || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	for (idx_port = 0, idx_col = 0;
 		 idx_port < ports_cnt; idx_port++, idx_col++) {
 		if(is_type_mcu(ports[idx_port].master_rid_cfg / get_enabled_devices_cnt()))
@@ -678,7 +712,8 @@ static void cmd_show_monitor_data(uint64_t elapsed_us, port_data_t *ports,
 		cell[1 * cell_cols + idx_col] =
 			raw_to_MB_s(ports[idx_port].waddr_tx_num, use_bl2, g_in_cfg.sample.period);
 	}
-	#else
+	#endif
+	#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	for (idx_port = 0, idx_col = 0;
 		idx_port < ports_cnt; idx_port++, idx_col++) {
 		devices_enabled = get_enabled_devices_cnt();
@@ -699,16 +734,31 @@ static void cmd_show_monitor_data(uint64_t elapsed_us, port_data_t *ports,
 	}
 
 	/* Monitor Bandwidth use rdata, wdata */
+	#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	for (idx_port = 0; idx_port < ports_cnt - PORTS_FIXED_CNT; idx_port++) {
+		r_bandwidth += ports[idx_port].rdata_tx_num;
+		w_bandwidth += ports[idx_port].wdata_tx_num;
+	}
+	r_bandwidth /= (ports_cnt - PORTS_FIXED_CNT);
+	w_bandwidth /= (ports_cnt - PORTS_FIXED_CNT);
+	/* add fixed ports bandwidth */
+	for (idx_port = ports_cnt - PORTS_FIXED_CNT; idx_port < ports_cnt; idx_port++) {
+		r_bandwidth += ports[idx_port].rdata_tx_num;
+		w_bandwidth += ports[idx_port].wdata_tx_num;
+	}
+	#else
 	for (idx_port = 0; idx_port < ports_cnt; idx_port++) {
 		r_bandwidth += ports[idx_port].rdata_tx_num;
 		w_bandwidth += ports[idx_port].wdata_tx_num;
 	}
 	r_bandwidth /= ports_cnt;
 	w_bandwidth /= ports_cnt;
-	#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+	#endif
+	#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)  || defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	cell[cell_cols - 1] = raw_to_MB_s(r_bandwidth, 0, g_in_cfg.sample.period);
 	cell[2 * cell_cols - 1] = raw_to_MB_s(w_bandwidth, 0, g_in_cfg.sample.period);
-	#else
+	#endif
+	#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	cell[cell_cols - 1] = raw_to_MB_s(r_bandwidth, J6P_RW_DATA_BL, g_in_cfg.sample.period);
 	cell[2 * cell_cols - 1] = raw_to_MB_s(w_bandwidth, J6P_RW_DATA_BL, g_in_cfg.sample.period);
 	#endif
@@ -759,7 +809,7 @@ static void fprintf_monitor_data_fd(FILE *fd, uint64_t elapsed_us,
 	int i = 0, j = 0;
 	int port_idx = 0;
 	uint64_t num_u64 = 0;
-	#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIE
+	#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	float burst_len = 2;
 	float rd_bl = 2;
 	float wr_bl = 2;
@@ -778,7 +828,7 @@ static void fprintf_monitor_data_fd(FILE *fd, uint64_t elapsed_us,
 	for (i = 0; i < ports_cnt; i++) {
 		p_u32 = &ports[port_idx].master_rid_cfg;
 		fprintf(fd, ",%s", ports_name[i]);
-		#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+		#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)  || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 		for (j = 0; j < port_mem_cnt; j++, p_u32++) {
 			if (1 == j || 6 == j) {
 				num_u64 = raw_to_MB_s(*p_u32, 1, g_in_cfg.sample.period);
@@ -790,7 +840,8 @@ static void fprintf_monitor_data_fd(FILE *fd, uint64_t elapsed_us,
 			else
 				fprintf(fd, ",%u", *p_u32);
 		}
-		#else
+		#endif
+		#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		rd_cfg = p_u32[0];
 		devices_enabled = get_enabled_devices_cnt();
 		rd_bl = get_busrt_len(rd_cfg/devices_enabled, BL_READ);
@@ -844,7 +895,11 @@ static int show_single_ddr_monitor_perf(thread_data_t *data) /* TODO: change int
 	int idx = 0, real_ports_cnt = 0;
 	int idx_port = 0;
 	const char *names_port[TYPE_CNT] = {NULL};
+	#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	const int max_port_idx = PORTS_READ_CNT_J6B;
+	# else
 	const int max_port_idx = PORTS_PER_SYS;
+	#endif
 	int len = data->records_cnt;
 	monitor_data_t *monitor_data = data->ddr_info;
 
@@ -856,6 +911,12 @@ static int show_single_ddr_monitor_perf(thread_data_t *data) /* TODO: change int
 		}
 	if(real_ports_cnt > PORTS_PER_SYS)
 		return -EINVAL;
+	/* add fixed ports */
+	#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	for (idx = 0; idx < PORTS_FIXED_CNT; idx ++, idx_port++) {
+		names_port[idx_port] = g_fixed_ports_name[idx];
+	}
+	#endif
 
 	for (idx_record = 0; idx_record < len; idx_record++, monitor_data++) {
 		/* 1. cmd output */
@@ -1009,7 +1070,7 @@ static void *show_thread(void *arg)
  */
 static void *read_thread(void *arg)
 {
-	int ret = 0;
+	size_t ret = 0;
 	thread_data_t *data = arg;
 	monitor_data_t *ddr_info = data->ddr_info;
 	int fd = data->ddrmonitor_fd;
@@ -1249,6 +1310,14 @@ static void print_header_fd(FILE *fd)
 			fprintf(fd, "%s,", port_mem_name[j]);
 		}
 	}
+	#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	for (i = 0; i < PORTS_FIXED_CNT; i++) {
+		fprintf(fd, "type,");
+		for (j = 0; j < port_mem_cnt; j++) {
+			fprintf(fd, "%s,", port_mem_name[j]);
+		}
+	}
+	#endif
 	fprintf(fd, "\n");
 }
 
@@ -1625,9 +1694,10 @@ static int option_parse(int argc, char *argv[])
 	int period, num;
 	int max_opts_left = 100;
 	int is_opt_t_empty = 1; /* whether -t is used */
-	#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+	#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
 	char str_all_array[10] = {"all"};
-	#else
+	#endif
+	#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	char str_all_array[10] = {"cpu"};
 	#endif
 	ddr_monitor_sample_t sample = { 1000, 100 };
@@ -1731,10 +1801,11 @@ static int option_parse(int argc, char *argv[])
 	if (g_in_cfg.port_type == TYPE_CNT)
 		memset(&g_in_cfg.virtual_ports_enable, true, TYPE_CNT);
 	else if (g_in_cfg.port_type == TYPE_NONE) {
-		#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+		#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
 		g_in_cfg.port_type = TYPE_ALL;
 		g_in_cfg.virtual_ports_enable[TYPE_ALL] = true;
-		#else
+		#endif
+		#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 		g_in_cfg.port_type = TYPE_CPU;
 		g_in_cfg.virtual_ports_enable[TYPE_CPU] = true;
 		#endif
@@ -1849,8 +1920,13 @@ int get_single_mondata(monitor_data_t mondata[DDR_MONITOR_CNT], port_t idx_type)
  * @callergraph
  * @design
  */
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+static void rr_show_monitor_data(uint64_t elapsed_us, port_data_t *ports,
+	const int ports_cnt, monitor_attr_t *monitor_attr, const char * port_names[TYPE_CNT + PORTS_FIXED_CNT])
+#else
 static void rr_show_monitor_data(uint64_t elapsed_us, port_data_t *ports,
 	const int ports_cnt, monitor_attr_t *monitor_attr, const char * port_names[TYPE_CNT])
+#endif
 {
 	if (g_in_cfg.cmd_output) {
 		if (g_in_cfg.flag_raw)
@@ -1896,11 +1972,16 @@ int rr_show_all_types_mondata(monitor_data_t rr_mon_data[TYPE_CNT][DDR_MONITOR_C
 
 	int i_type, i_mon, i_port;
 	uint32_t *p_u32 = NULL, *p_u32_end = NULL, *p_u32_dst = NULL;
-	port_data_t ports[TYPE_CNT];
 	monitor_attr_t monitor_attr;
 	monitor_data_t *monitor_data = NULL;
 	int ports_cnt = g_in_cfg.virt_ports_cnt;
+	#if  defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	const char *port_names[TYPE_CNT + PORTS_FIXED_CNT] = {NULL};
+	port_data_t ports[TYPE_CNT + PORTS_FIXED_CNT];
+	#else
 	const char *port_names[TYPE_CNT] = {NULL};
+	port_data_t ports[TYPE_CNT];
+	#endif
 
 	if (rr_mon_data == NULL) {
 		ret = -1;
@@ -1925,11 +2006,17 @@ int rr_show_all_types_mondata(monitor_data_t rr_mon_data[TYPE_CNT][DDR_MONITOR_C
 				goto err;
 			}
 
-			/* sum ports */
+			/* copy ports info */
 			p_u32 = (uint32_t *)monitor_data->port_data;
+			#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 			p_u32_end = (uint32_t *)(monitor_data->port_data +
 						 PORTS_PER_SYS);
 			p_u32_dst = (uint32_t *)(ports + i_port);
+			#else
+			p_u32_end = (uint32_t *)(monitor_data->port_data +
+						 PORTS_PER_SYS);
+			p_u32_dst = (uint32_t *)(ports + i_port);
+			#endif
 			if (p_u32 == NULL || p_u32_end == NULL || p_u32_dst == NULL) {
 				ret = -1;
 				goto err;
@@ -1949,6 +2036,18 @@ int rr_show_all_types_mondata(monitor_data_t rr_mon_data[TYPE_CNT][DDR_MONITOR_C
 				p_u32++;
 				p_u32_dst++;
 			} while (p_u32 < p_u32_end);
+
+			#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+			/* sum fixed port data */
+			p_u32 = (uint32_t *)(&monitor_data->port_data[PORTS_PER_SYS]);
+			p_u32_end = (uint32_t *)(&monitor_data->port_data[PORTS_READ_CNT_J6B]);
+			p_u32_dst = (uint32_t *)(ports + ports_cnt);
+			do {
+				*p_u32_dst += *p_u32;
+				p_u32++;
+				p_u32_dst++;
+			} while (p_u32 < p_u32_end);
+			#endif
 		} /* i_mon */
 		i_port++;
 	} /* i_type */
@@ -1967,6 +2066,24 @@ int rr_show_all_types_mondata(monitor_data_t rr_mon_data[TYPE_CNT][DDR_MONITOR_C
 		*p_u32 /= ports_cnt;
 		p_u32++;
 	} while (p_u32 < p_u32_end);
+	#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	/* get average for j6b extra read_ports*/
+	p_u32 = (uint32_t *)(ports + ports_cnt);
+	p_u32_end =
+		(uint32_t *)(ports + ports_cnt + PORTS_FIXED_CNT);
+	p_u32_dst = (uint32_t *)&monitor_attr;
+	do {
+		*p_u32 /= ports_cnt;
+		p_u32++;
+	} while (p_u32 < p_u32_end);
+
+	/* set fixed ports */
+	for (int i = ports_cnt; i < PORTS_FIXED_CNT + ports_cnt; i++) {
+		port_names[i] = g_fixed_ports_name[i - ports_cnt];
+	}
+	ports_cnt += PORTS_FIXED_CNT;
+	#endif
+
 
 	rr_show_monitor_data(elapsed_us, ports, ports_cnt, &monitor_attr, port_names);
 
@@ -2045,7 +2162,7 @@ int main(int argc, char *argv[])
 		return 0;
 	} else if (ret < 0) {
 		printf("Error: Invalid arguments.\n");
-		#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIE
+		#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 		usage();
 		#endif
 		return -1;

@@ -24,6 +24,10 @@ static struct vio_reg_def lpwm_regs[]={
 	{"LPWM_3_CFG1", 0x0038, RW, 0x108235},
 	{"LPWM_3_CFG2", 0x003C, RW, 0x0},
 	{"LPWM_PPS_FAIL_CNT", 0x0040, W1C, 0x0},
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	{"LPWM_PPS_INT_STATUS", 0x0044, W1C, 0x0},
+	{"LPWM_PPS_INT_MASK", 0x0048, RW, 0x1},
+#endif
 };
 
 static struct vio_field_def lpwm_fields[] = {
@@ -31,7 +35,9 @@ static struct vio_field_def lpwm_fields[] = {
 	{(u32)LPWM_GLB_CFG, (u32)LPWMF_1_EN, 1, 1, 0x0},
 	{(u32)LPWM_GLB_CFG, (u32)LPWMF_2_EN, 2, 1, 0x0},
 	{(u32)LPWM_GLB_CFG, (u32)LPWMF_3_EN, 3, 1, 0x0},
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	{(u32)LPWM_GLB_CFG, (u32)LPWMF_INT_EN, 4, 1 , 0x0},
+#endif
 	{(u32)LPWM_GLB_CFG, (u32)LPWMF_MODE_SEL, 5, 1, 0x0},
 	{(u32)LPWM_GLB_CFG, (u32)LPWMF_TRIGGER_SRC_SEL, 8, 4, 0x0},
 	{(u32)LPWM_GLB_CFG, (u32)LPWMF_DIV_RATIO, 12, 10 , 0x257},
@@ -53,6 +59,10 @@ static struct vio_field_def lpwm_fields[] = {
 	{(u32)LPWM_PPS_FAIL_CNT, (u32)LPWMF_1_PPS_FAIL_CNT, 8, 8, 0x0},
 	{(u32)LPWM_PPS_FAIL_CNT, (u32)LPWMF_2_PPS_FAIL_CNT, 16, 8, 0x0},
 	{(u32)LPWM_PPS_FAIL_CNT, (u32)LPWMF_3_PPS_FAIL_CNT, 24, 8, 0x0},
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	{(u32)LPWM_INT_STATUS, (u32)LPWMF_INT_STATUS, 0, 1, 0x0},
+	{(u32)LPWM_INT_MASK, (u32)LPWMF_INT_MASK, 0, 1, 0x1},
+#endif
 };
 
 /**
@@ -104,9 +114,15 @@ void lpwm_interrupt_config(void __iomem *base_reg, uint32_t enable)
 	uint32_t field_offset;
 	uint32_t val;
 
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	offset = (uint32_t)LPWM_GLB_CFG;
 	field_offset = (uint32_t)LPWMF_INT_EN;
 	val = enable > 0u ? 1u : 0u;
+#else
+	offset = (uint32_t)LPWM_INT_MASK;
+	field_offset = (uint32_t)LPWMF_INT_MASK;
+	val = enable > 0u ? 0u : 1u;
+#endif
 
 	vio_hw_set_field(base_reg, &lpwm_regs[offset], &lpwm_fields[field_offset], val);
 }
@@ -131,15 +147,48 @@ void lpwm_interrupt_read(void __iomem *base_reg, uint32_t *enable)
 	uint32_t field_offset;
 	uint32_t val;
 
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	offset = (uint32_t)LPWM_GLB_CFG;
 	field_offset = (uint32_t)LPWMF_INT_EN;
+#else
+	offset = (uint32_t)LPWM_INT_MASK;
+	field_offset = (uint32_t)LPWMF_INT_MASK;
+#endif
 	val = vio_hw_get_field(base_reg, &lpwm_regs[offset],
 			       &lpwm_fields[field_offset]);
 	if (enable != NULL) {
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 		*enable = val;
+#else
+		*enable = (val == 0u) ? 1u : 0u;
+#endif
 	}
 }
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+/**
+ * @NO{S10E05C01}
+ * @ASIL{B}
+ * @brief Clear interrupt state of lpwm
+ * @param[in] *base_reg: The base addr of lpwm
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ * @compatibility SW: 1.0.0
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+void lpwm_interrupt_state_clear(void __iomem *base_reg)
+{
+
+	uint32_t offset;
+	uint32_t field_offset;
+	offset = (uint32_t)LPWM_INT_STATUS;
+	field_offset = (uint32_t)LPWMF_INT_STATUS;
+	vio_hw_set_field(base_reg, &lpwm_regs[offset], &lpwm_fields[field_offset], 1u);
+}
+#endif
 /**
  * @NO{S10E05C01}
  * @ASIL{B}

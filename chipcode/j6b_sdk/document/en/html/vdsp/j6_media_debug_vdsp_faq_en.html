@@ -49,7 +49,7 @@
     <title>4. FAQ</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -64,6 +64,7 @@
     <script src="../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="J6X Platform PC Tools User Manual" href="../pc_tools/index.html" />
     <link rel="prev" title="3. Debugging Guide" href="j6_media_debug_vdsp_debug_en.html" />
   
    
@@ -226,6 +227,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -292,6 +300,8 @@
         <li class="md-nav__item"><a href="#vdsp-log-usage-restrictions" class="md-nav__link">4.14. VDSP Log Usage Restrictions</a>
         </li>
         <li class="md-nav__item"><a href="#vdsp-compilation-notes" class="md-nav__link">4.15. VDSP Compilation Notes</a>
+        </li>
+        <li class="md-nav__item"><a href="#safe-power-off-and-suspend" class="md-nav__link">4.16. Safe power-off and suspend</a>
         </li></ul>
             </nav>
         </li>
@@ -402,9 +412,30 @@
       <a href="#vdsp-compilation-notes" class="md-nav__link">4.15. VDSP Compilation Notes</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#safe-power-off-and-suspend" class="md-nav__link">4.16. Safe power-off and suspend</a>
+      
+    
     </li></ul>
     
     </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
     
     </li>
   </ul>
@@ -452,6 +483,8 @@
         <li class="md-nav__item"><a href="#vdsp-log-usage-restrictions" class="md-nav__link">4.14. VDSP Log Usage Restrictions</a>
         </li>
         <li class="md-nav__item"><a href="#vdsp-compilation-notes" class="md-nav__link">4.15. VDSP Compilation Notes</a>
+        </li>
+        <li class="md-nav__item"><a href="#safe-power-off-and-suspend" class="md-nav__link">4.16. Safe power-off and suspend</a>
         </li></ul>
             </nav>
         </li>
@@ -571,6 +604,12 @@ To support viewing the status of more than 32 threads, you can increase the size
 <li><p>By default, different VDSP cores support loading the same firmware, so there is no need to define the CONFIG_VDSP macro (CONFIG_VDSP0/CONFIG_VDSP1 are no longer used).</p></li>
 </ol>
 </section>
+<section id="safe-power-off-and-suspend">
+<h2 id="safe-power-off-and-suspend"><span class="section-number">4.16. </span>Safe power-off and suspend<a class="headerlink" href="#safe-power-off-and-suspend" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>During the safe power-off and sleep process, the driver will check the VDSP Firmware status and ensure that it has entered the stopped state before continuing the corresponding action; it is also recommended to implement the VDSP exit process in the APP</p></li>
+</ol>
+</section>
 </section>
 
 
@@ -597,6 +636,17 @@ To support viewing the status of more than 32 threads, you can increase the size
             </a>
           
           
+            <a href="../pc_tools/index.html" title="J6X Platform PC Tools User Manual"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> J6X Platform PC Tools User Manual </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
         </a>
         
       </nav>
@@ -609,7 +659,7 @@ To support viewing the status of more than 32 threads, you can increase the size
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

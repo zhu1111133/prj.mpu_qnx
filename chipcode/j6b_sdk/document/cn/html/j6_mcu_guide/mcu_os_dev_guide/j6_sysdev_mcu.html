@@ -49,7 +49,7 @@
     <title>1.5. MCU最小系统开发</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -433,7 +433,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -812,41 +833,47 @@ bx  lr
 </tr>
 <tr class="row-even"><td><p>MCU_DATA</p></td>
 <td><p>0x3FF6_8000</p></td>
-<td><p>512K</p></td>
-<td><p>MCU DATA数据区域，有初始化值</p></td>
+<td><p>504K</p></td>
+<td><p>MCU DATA数据区域，有初始化值。
+修改请特别注意，参考：<a class="reference internal" href="j6_sysdev_mcu_7_sram_partition.html#yaml"><span class="std std-ref">链接脚本与yaml特殊地址说明</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>CRYPTO_Reserved</p></td>
+<tr class="row-odd"><td><p>LOG_SHARE_Reserved</p></td>
+<td><p>0x3FFE_6000</p></td>
+<td><p>8K</p></td>
+<td><p>MCU log存放的空间，log会循环覆盖</p></td>
+</tr>
+<tr class="row-even"><td><p>CRYPTO_Reserved</p></td>
 <td><p>0x3FFE_8000</p></td>
 <td><p>32K</p></td>
 <td><p>HSM、MCU crypto和fusa需要空间</p></td>
 </tr>
-<tr class="row-even"><td><p>HSM_Reserved</p></td>
+<tr class="row-odd"><td><p>HSM_Reserved</p></td>
 <td><p>0x3FFF_0000</p></td>
 <td><p>20K</p></td>
 <td><p>HSM和opentee镜像需要空间，给HSM核专用</p></td>
 </tr>
-<tr class="row-odd"><td><p>LOG_HSM_Reserved</p></td>
+<tr class="row-even"><td><p>LOG_HSM_Reserved</p></td>
 <td><p>0x3FFF_5000</p></td>
 <td><p>8K</p></td>
 <td><p>HSM log需要空间，log会循环覆盖</p></td>
 </tr>
-<tr class="row-even"><td><p>AON_SRAM_Reserved</p></td>
+<tr class="row-odd"><td><p>AON_SRAM_Reserved</p></td>
 <td><p>0x3FFF_7000</p></td>
 <td><p>32K</p></td>
 <td><p>软件AON保留区域</p></td>
 </tr>
-<tr class="row-odd"><td><p>CUSTOMER_Reserved</p></td>
+<tr class="row-even"><td><p>CUSTOMER_Reserved</p></td>
 <td><p>0x3FFF_F000</p></td>
 <td><p>4K</p></td>
 <td><p>用户预留</p></td>
 </tr>
-<tr class="row-even"><td><p>FLASH_STARTUP</p></td>
+<tr class="row-odd"><td><p>FLASH_STARTUP</p></td>
 <td><p>0x4000_0000</p></td>
 <td><p>16K</p></td>
 <td><p>启动代码位置，第一条指令一定要放在0x40000000.
 ，否则从SBL跳转到MCU镜像执行会异常</p></td>
 </tr>
-<tr class="row-odd"><td><p>FIXVARADDR_Reserved</p></td>
+<tr class="row-even"><td><p>FIXVARADDR_Reserved</p></td>
 <td><p>0x4000_4000</p></td>
 <td><p>24K</p></td>
 <td><p>地平线发布的版本中用于debug的区域，
@@ -856,33 +883,33 @@ bx  lr
 具体请参考：
 <a class="reference internal" href="../../j6_dvb_user/boot_checking/mcu_working_status_check.html#mcu-firmware"><span class="std std-ref">检查MCU firmware的版本</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p>FLASH</p></td>
+<tr class="row-odd"><td><p>FLASH</p></td>
 <td><p>0x4000_A000</p></td>
 <td><p>6049K</p></td>
 <td><p>代码使用的区域</p></td>
 </tr>
-<tr class="row-odd"><td><p>APP_HEAP_Reserved</p></td>
+<tr class="row-even"><td><p>APP_HEAP_Reserved</p></td>
 <td><p>0x405F_2400</p></td>
 <td><p>32K</p></td>
 <td><p>地平线发布的版本上层应用动态分配buffer需要的空间，
 如果没有使用地平线给的上层应用，用户可以随意使用</p></td>
 </tr>
-<tr class="row-even"><td><p>LOG_SHARE_Reserved</p></td>
+<tr class="row-odd"><td><p>LOG_LEGACY_Reserved</p></td>
 <td><p>0x405F_A400</p></td>
 <td><p>8K</p></td>
-<td><p>MCU log存放的空间，log会循环覆盖</p></td>
+<td><p>为兼容预留的区域，暂无实际用途</p></td>
 </tr>
-<tr class="row-odd"><td><p>SCMI_IPC_Reserved</p></td>
+<tr class="row-even"><td><p>SCMI_IPC_Reserved</p></td>
 <td><p>0x405F_C400</p></td>
 <td><p>12K</p></td>
 <td><p>SCMI IPC通信需要的空间，用于buffer及关键数据</p></td>
 </tr>
-<tr class="row-even"><td><p>PMCFG_Reserved</p></td>
+<tr class="row-odd"><td><p>PMCFG_Reserved</p></td>
 <td><p>0x405F_F400</p></td>
 <td><p>2K</p></td>
 <td><p>partitionManagement预留数据区域，目前暂未使用</p></td>
 </tr>
-<tr class="row-odd"><td><p>REGMAP_Reserved</p></td>
+<tr class="row-even"><td><p>REGMAP_Reserved</p></td>
 <td><p>0x405F_FC00</p></td>
 <td><p>1K</p></td>
 <td><p>和Acore握手数据，如果该区域被覆写，
@@ -890,22 +917,22 @@ bx  lr
 ，但是由于开启firewall后acore无读写相关寄存器权限，
 将导致Acore出现SError</p></td>
 </tr>
-<tr class="row-even"><td><p>IPC_Reserved</p></td>
+<tr class="row-odd"><td><p>IPC_Reserved</p></td>
 <td><p>0x4060_0000</p></td>
 <td><p>21504K</p></td>
 <td><p>IPC buffer及关键数据存储区域</p></td>
 </tr>
-<tr class="row-odd"><td><p>XDOMAIN_A_Rserved</p></td>
+<tr class="row-even"><td><p>XDOMAIN_A_Rserved</p></td>
 <td><p>0x41B0_0000</p></td>
 <td><p>5120K</p></td>
 <td><p>跨域空间A</p></td>
 </tr>
-<tr class="row-even"><td><p>XDOMAIN_B_Rserved</p></td>
+<tr class="row-odd"><td><p>XDOMAIN_B_Rserved</p></td>
 <td><p>0x4200_0000</p></td>
 <td><p>5120K</p></td>
 <td><p>跨域空间B</p></td>
 </tr>
-<tr class="row-odd"><td><p>OTAFLASH_Reserved</p></td>
+<tr class="row-even"><td><p>OTAFLASH_Reserved</p></td>
 <td><p>0x4250_0000</p></td>
 <td><p>5120K</p></td>
 <td><p>OTA临时使用空间</p></td>
@@ -914,13 +941,18 @@ bx  lr
 </table>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
-<p>0x0C800000是MCU SRAM的起始地址，MCU镜像启动代码第一条指令(startup.s文件中)会放在该地址。请保证该位置为MCU启动第一条指令位置，否则从SBL跳转到MCU镜像运行时会有异常。如果想修改MCU镜像的启动第一条指令所在位置，需要同时修改SBL代码中跳转MCU运行的地址，编译出新的SBL镜像，再配合自己修改过MCU启动地址的镜像运行。</p>
+<p>0x4000A000是代码起始地址，MCU镜像启动代码第一条指令(startup.s文件中)会放在该地址。请保证该位置为MCU启动第一条指令位置，否则从SBL跳转到MCU镜像运行时会有异常。如果想修改MCU镜像的启动第一条指令所在位置，需要同时修改SBL代码中跳转MCU运行的地址，编译出新的SBL镜像，再配合自己修改过MCU启动地址的镜像运行。</p>
+</div>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>如果需要改动MCU_DATA请特别注意，参考说明：<a class="reference internal" href="j6_sysdev_mcu_7_sram_partition.html#yaml"><span class="std std-ref">链接脚本与yaml特殊地址说明</span></a></p>
 </div>
 <p>下面是地平线版本中的链接文件，解释了链接脚本中提供的一些变量作用：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>MEMORY<span class="w"> </span><span class="o">{</span>
 <span class="w">        </span>MCU_STACK<span class="w">           </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x3FEAC000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>32K<span class="w">    </span><span class="c1"># mcu stack</span>
 <span class="w">        </span>MCU_BSS<span class="w">             </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x3FEB4000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>720K<span class="w">   </span><span class="c1"># mcu bss</span>
-<span class="w">        </span>MCU_DATA<span class="w">            </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x3FF68000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>512K<span class="w">   </span><span class="c1"># mcu data</span>
+<span class="w">        </span>MCU_DATA<span class="w">            </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x3FF68000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>504K<span class="w">   </span><span class="c1"># mcu data</span>
+<span class="w">        </span>LOG_SHARE_Reserved<span class="w">  </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x3FFE6000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>8K<span class="w">     </span><span class="c1"># for log</span>
 <span class="w">        </span>CRYPTO_Reserved<span class="w">     </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x3FFE8000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>32K<span class="w">    </span><span class="c1"># hsm crypto</span>
 <span class="w">        </span>HSM_Reserved<span class="w">        </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x3FFF0000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>20K<span class="w">    </span><span class="c1"># for hsm</span>
 <span class="w">        </span>LOG_HSM_Reserved<span class="w">    </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x3FFF5000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>8K<span class="w">     </span><span class="c1"># for hsm log</span>
@@ -930,7 +962,7 @@ bx  lr
 <span class="w">        </span>FIXVARADDR_Reserved<span class="w"> </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x40004000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>24K<span class="w">    </span><span class="c1"># for debug</span>
 <span class="w">        </span>FLASH<span class="w">               </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x4000A000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>6049K<span class="w">  </span><span class="c1"># OS/APP etc.</span>
 <span class="w">        </span>APP_HEAP_Reserved<span class="w">   </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405F2400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>32K<span class="w">    </span><span class="c1"># for app malloc</span>
-<span class="w">        </span>LOG_SHARE_Reserved<span class="w">  </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405FA400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>8K<span class="w">     </span><span class="c1"># for log</span>
+<span class="w">        </span>LOG_LEGACY_Reserved<span class="w"> </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405FA400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>8K<span class="w">     </span><span class="c1"># for compatibility</span>
 <span class="w">        </span>SCMI_IPC_Reserved<span class="w">   </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405FC400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>12K<span class="w">    </span><span class="c1"># for scmi</span>
 <span class="w">        </span>PMCFG_Reserved<span class="w">      </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405FF400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>2K<span class="w">     </span><span class="c1"># for partionmanagement</span>
 <span class="w">        </span>REGMAP_Reserved<span class="w">     </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405FFC00,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>1K<span class="w">     </span><span class="c1"># for regmap</span>
@@ -1110,6 +1142,10 @@ SECTIONS<span class="w"> </span><span class="o">{</span>
 <span class="w">        </span>.LOG_SHARE<span class="w"> </span>CLEAR<span class="w"> </span>NOLOAD:<span class="w"> </span><span class="o">{</span>
 <span class="w">                </span>*<span class="o">(</span>.log_share<span class="o">)</span>
 <span class="w">        </span><span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span>LOG_SHARE_Reserved
+
+<span class="w">        </span>.LOG_LEGACY<span class="w"> </span>CLEAR<span class="w"> </span>NOLOAD:<span class="w"> </span><span class="o">{</span>
+<span class="w">                </span>*<span class="o">(</span>.log_legacy<span class="o">)</span>
+<span class="w">        </span><span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span>LOG_LEGACY_Reserved
 
 <span class="w">        </span>.SCMI_IPC<span class="w"> </span>CLEAR<span class="w"> </span>NOLOAD<span class="w"> </span>ALIGN<span class="o">(</span><span class="m">4096</span><span class="o">)</span>:<span class="w"> </span><span class="o">{</span>
 <span class="w">                </span>*<span class="o">(</span>.scmi_ipc<span class="o">)</span>

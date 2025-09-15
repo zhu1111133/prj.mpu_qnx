@@ -184,7 +184,7 @@ static void vdsp_mgr_dec_ref(vdsp_mgr_ctx_t * ctx)
  * @ASIL{B}
  * @brief get the vdsp manager struct
  *
- * @param[in] dsp_id: dsp id, range:[0,1]
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
  *
  * @retval ctx: the vdsp manager structure
  *
@@ -238,7 +238,7 @@ int32_t hb_vdsp_get_version(uint32_t *major, uint32_t *minor, uint32_t *patch)
  * @ASIL{B}
  * @brief check version between libvdsp and vdsp.ko
  *
- * @param[in] dsp_id: dsp id, range:[0,1]
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
  *
  * @retval HB_VDSP_OK: successful
  * @retval HB_VDSP_ERR_NOT_INITED: get vdsp mgr error
@@ -621,7 +621,7 @@ int32_t hb_vdsp_close_fd(int32_t vdspfd)
  * @ASIL{B}
  * @brief smmu map
  *
- * @param[in] dsp_id: dsp id, range:[0,1]
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
  * @param[in] fdmem: file descriptor of allocated mem
  * @param[in] buf_share_id: buf share id of allocated mem
  * @param[in] va: virtual address of allocated mem
@@ -694,7 +694,7 @@ static int32_t vdsp_mmu_map(int32_t dsp_id,
  * @ASIL{B}
  * @brief smmu unmap
  *
- * @param[in] dsp_id: dsp id, range:[0,1]
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
  * @param[in] fdmem: file descriptor of allocated mem
  * @param[in] va: virtual address of allocated mem
  * @param[in] size: map size
@@ -1023,7 +1023,7 @@ static uint64_t get_hbmem_offset_by_va(
 				dsp_id, va, com_buf->virt_addr, &com_buf->virt_addr[com_buf->size]);
 		}
 		break;
-	case (int32_t)HB_MEM_BUFFER_TYPE_GRAPHIC:
+	case (int32_t)HB_MEM_BUFFER_TYPE_GRAPHIC: {
 		int i = 0;
 		for (; i < graph_buf->plane_cnt; i++) {
 			if (check_va_in_range(va, p_2_uint64_t(graph_buf->virt_addr[i]), graph_buf->size[i])) {
@@ -1035,6 +1035,7 @@ static uint64_t get_hbmem_offset_by_va(
 			VDSP_ALOGE("vdsp%d va(0x%lx) cannot find from graph_buf\n", dsp_id, va);
 		}
 		break;
+	}
 	default:
 		VDSP_ALOGW("vdsp%d get hbmem offset cannot handle type:%d\n", dsp_id, type);
 		break;
@@ -1063,7 +1064,7 @@ static int32_t get_hbmem_base_info_by_va(
 				dsp_id, va, com_buf->virt_addr, &com_buf->virt_addr[com_buf->size]);
 		}
 		break;
-	case (int32_t)HB_MEM_BUFFER_TYPE_GRAPHIC:
+	case (int32_t)HB_MEM_BUFFER_TYPE_GRAPHIC: {
 		int32_t i = 0;
 		if (0 != graph_buf->is_contig) {  // map the whole buf once
 			uint8_t *va0 = graph_buf->virt_addr[0];
@@ -1090,6 +1091,7 @@ static int32_t get_hbmem_base_info_by_va(
 			VDSP_ALOGE("vdsp%d va(0x%lx) cannot find from graph_buf\n", dsp_id, va);
 		}
 		break;
+	}
 	default:
 		VDSP_ALOGW("vdsp%d get hbmem offset cannot handle type:%d\n", dsp_id, type);
 		break;
@@ -1437,7 +1439,7 @@ int32_t hb_vdsp_init(int32_t dsp_id)
  * @ASIL{B}
  * @brief clean buffer from rbtree
  *
- * @param[in] dsp_id: dsp id, range:[0,1]
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
  *
  * @retval HB_VDSP_OK: successful
  * @retval HB_VDSP_PARAM_INVALID: invalid params

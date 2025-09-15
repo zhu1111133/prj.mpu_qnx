@@ -18,7 +18,7 @@ fi
 # $SCRIPT_DIR/monitor/monitor.sh -s
 
 cd ${SCRIPT_DIR}/bpu && bash run.sh -r 80 &
-cd ${SCRIPT_DIR}/codec && bash run.sh 10000000 10000000
+cd ${SCRIPT_DIR}/codec && bash run.sh 10000000
 cd ${SCRIPT_DIR}/cpu && bash run.sh 6 70 28800
 cd ${SCRIPT_DIR}/gpu && bash run.sh
 cd ${SCRIPT_DIR}/vdsp && bash run.sh 28800 60

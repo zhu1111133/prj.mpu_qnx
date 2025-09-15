@@ -3,7 +3,7 @@
 
 假设和限制
 ---------------------------------------------------------------------
-- 一个PWM驱动模块拥有12路独立的PWM通道。
+- 一个PWM驱动模块拥有2路独立的PWM通道。
 - 支持配置两种工作模式，通用工作模式（PWM脉冲输出），输入捕获模式。
 - 每个PWM通道的对齐方式可选配，支持选配：中心对齐模式或边沿对齐模式。
 - 支持针对每个PWM通道配置其周期和占空比，需要满足如下限制：
@@ -35,16 +35,17 @@
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 * PWM Files:
 
-  - /McalCdd/Pwm/src/Pwm_Lld.c
-  - /McalCdd/Pwm/src/Pwm.c
-  - /McalCdd/Pwm/inc/Pwm_Lld.h
-  - /McalCdd/Pwm/inc/Pwm_Types.h
-  - /McalCdd/Pwm/inc/Pwm.h
+ * /McalCdd/Pwm/src/Pwm_Lld.c
+ * /McalCdd/Pwm/src/Pwm.c
+ * /McalCdd/Pwm/inc/Pwm_Lld.h
+ * /McalCdd/Pwm/inc/Pwm_Types.h
+ * /McalCdd/Pwm/inc/Pwm.h
 
-* PWM Generated Files:
 
-  - Config/McalCdd/gen/src/Pwm_PBCfg.c
-  - Config/McalCdd/gen/src/Pwm_PBCfg.h
+* PWM Generated Files （以j6b_onebox_evm为例，根据具体板块类型确定目录）
+
+ * Config/McalCdd/project_onebox_evm_6b/j6b_onebox_evm/output/include/Pwm_PBCfg.h
+ * Config/McalCdd/project_onebox_evm_6b/j6b_onebox_evm/output/src/Pwm_PBCfg.c
 
 
 文件关系图
@@ -64,6 +65,7 @@ PWM模块产生可变脉冲宽度的脉冲，它允许选择占空比和信号�
 
 PWM 通道通过软件配置为PWM generation mode时，具有以下的主要feature：
 
+J6X 有1个PWM，每个PWM IP 有2个通道。
 
 
 - 每个通道都是独立的，支持irq requset和dma requset

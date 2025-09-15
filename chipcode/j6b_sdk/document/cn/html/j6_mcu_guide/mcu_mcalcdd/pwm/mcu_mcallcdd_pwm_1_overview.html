@@ -49,7 +49,7 @@
     <title>3.6.2. 概览</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -401,7 +401,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource及EcuC用户手册</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
       
     
     </li>
@@ -503,7 +503,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -553,7 +574,7 @@
 <section id="id2">
 <h2 id="id2"><span class="section-number">3.6.2.1. </span>假设和限制<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>一个PWM驱动模块拥有12路独立的PWM通道。</p></li>
+<li><p>一个PWM驱动模块拥有2路独立的PWM通道。</p></li>
 <li><p>支持配置两种工作模式，通用工作模式（PWM脉冲输出），输入捕获模式。</p></li>
 <li><p>每个PWM通道的对齐方式可选配，支持选配：中心对齐模式或边沿对齐模式。</p></li>
 <li><dl class="simple">
@@ -605,35 +626,40 @@
 <section id="id5">
 <h3 id="id5"><span class="section-number">3.6.2.3.1. </span>文件列表<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>PWM Files:</p>
-<ul>
+<li><p>PWM Files:</p></li>
+</ul>
+<blockquote>
+<div><ul class="simple">
 <li><p>/McalCdd/Pwm/src/Pwm_Lld.c</p></li>
 <li><p>/McalCdd/Pwm/src/Pwm.c</p></li>
 <li><p>/McalCdd/Pwm/inc/Pwm_Lld.h</p></li>
 <li><p>/McalCdd/Pwm/inc/Pwm_Types.h</p></li>
 <li><p>/McalCdd/Pwm/inc/Pwm.h</p></li>
 </ul>
-</li>
-<li><p>PWM Generated Files:</p>
-<ul>
-<li><p>Config/McalCdd/gen/src/Pwm_PBCfg.c</p></li>
-<li><p>Config/McalCdd/gen/src/Pwm_PBCfg.h</p></li>
+</div></blockquote>
+<ul class="simple">
+<li><p>PWM Generated Files （以j6b_onebox_evm为例，根据具体板块类型确定目录）</p></li>
 </ul>
-</li>
+<blockquote>
+<div><ul class="simple">
+<li><p>Config/McalCdd/project_onebox_evm_6b/j6b_onebox_evm/output/include/Pwm_PBCfg.h</p></li>
+<li><p>Config/McalCdd/project_onebox_evm_6b/j6b_onebox_evm/output/src/Pwm_PBCfg.c</p></li>
 </ul>
+</div></blockquote>
 </section>
 <section id="id6">
 <h3 id="id6"><span class="section-number">3.6.2.3.2. </span>文件关系图<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/File.png" class="align-center" src="../../../_images/File.png"/>
+<img alt="../../../_images/File1.png" class="align-center" src="../../../_images/File1.png"/>
 </section>
 </section>
 <section id="id7">
 <h2 id="id7"><span class="section-number">3.6.2.4. </span>描述<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
 <p>为PWM用户提供通用API接口定义，底层实现硬件操作API，驱动程序提供了初始化和控制微控制器内部PWM(脉宽调制)的功能。
 PWM模块产生可变脉冲宽度的脉冲，它允许选择占空比和信号周期时间。</p>
-<img alt="../../../_images/overview7.png" class="align-center" src="../../../_images/overview7.png"/>
+<img alt="../../../_images/overview6.png" class="align-center" src="../../../_images/overview6.png"/>
 <p><strong>硬件</strong></p>
 <p>PWM 通道通过软件配置为PWM generation mode时，具有以下的主要feature：</p>
+<p>J6X 有1个PWM，每个PWM IP 有2个通道。</p>
 <ul class="simple">
 <li><p>每个通道都是独立的，支持irq requset和dma requset</p></li>
 <li><p>可以支持硬件触发脉冲输出</p></li>

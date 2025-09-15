@@ -352,7 +352,7 @@ s32 vio_hw_resource_put(struct vio_hw_resource *vresource)
 	if (vresource == NULL)
 		return 0;
 
-	ret = vio_hw_resource_put_os(vresource);
+	(void)vio_hw_resource_put_os(vresource);
 
     return ret;
 }

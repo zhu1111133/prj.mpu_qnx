@@ -5,32 +5,32 @@
   <default remote="gerrit" revision="dev-j6" sync-j="4" sync-c="true"/>
   
   <project name="mcu/Apps" revision="3880e61a39bd338bf8f754247ed5c011008142af" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Autosar" revision="1b9c820ade3666a9e331882662054d9690b1bb59" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/BootLoader" revision="3b8808c98cf94d286bbeed1d5ae7e65ff5a78b0d" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Build" revision="ee866a7d1cc99e649dc1f958a9df8ad17a04a823" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Common" revision="d3888ce716fc2cdf000d0d280d780ce9acf1d79b" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/Autosar" revision="53c18e9e307d7081365d994859add3a4c9f2b457" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/BootLoader" revision="1675cf66f36eb8ed2e312380ef98c0f24d49e510" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/Build" revision="5e22504602ed969c27cb70c7e1bbc6f020c99869" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/Common" revision="b2831d92f4229014a9800b8beea49a6dea4e2ba1" upstream="dev-j6" dest-branch="dev-j6"/>
   <project name="mcu/Component" revision="49a96a49a5757de8b24541dacb9bb9c000d59c3d" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Config" revision="9d4cc2111f7a5762520797f81b02c66c56facafc" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Config_Alpha" revision="a7ccce751b5b77b1ff8b175076276834aee7a7e0" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Config_Galaxy" revision="331429ac50cb5c2fa92ccf18db5e59736013a7c3" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Config_Saturn" revision="646e1f514e2be0f211b47443450352271f4e66e8" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Config_Starfish" revision="ff0ff52d79881426ee923741e4690310f4130055" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/Config" revision="59db8166f87c835aa408c610ee6a1765e31313d0" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/Config_Alpha" revision="72d6214f279efc321a25884cf801370beeb63ad2" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/Config_Galaxy" revision="de13540704b24c8157ac3a28571b566793b5c150" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/Config_Saturn" revision="0b0b5d3b159a25cccbe303f1b0e310d8765a4f57" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/Config_Starfish" revision="f8e00fa645136455673caaeaf750b2ad79469104" upstream="dev-j6" dest-branch="dev-j6"/>
   <project name="mcu/Library" revision="1fd06b05efcc003bb928ee0505e7b0a8de5dc58d" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Manifest" revision="ed60e6d65b02854dda5db033382205258aab283b" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/McalCdd" revision="fab329d278cc45b08376faf777eee58f19c31e7b" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/OpenSource" revision="7a3304b373e015aebc24ecac1deb2b91bf2ca61e" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Os" revision="7d911c42b03b08b1782442bcedc79e58097cc422" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Platform" revision="74ac7792ba8968e3445a26c3ff3b3a72a3d1f82a" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/PowerLib" path="mcu/Power" revision="009f5388a4d5c70fd04911e1f7cd716e37820acc" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/SafetyLib" revision="1da7a2c6213c6c98f011ec49c313b2c5ca162e4c" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Service" revision="a0696187b7556896fde68390c493c261d58dfb17" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Target" revision="f4ee0de9cc7b7f208bf6817f73440a307990a253" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Target_Alpha" revision="2b5559502de84fed0e6396dd3e3de5d101fae635" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Target_Galaxy" revision="e40f827383bc6f3b7e73a0ce7d3df9db35b74c72" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Target_Saturn" revision="2fa3ecb794423d366c579b5ca638e61961f6d352" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Target_Starfish" revision="9ad2c18f0ed0ed50a564320818efd0d09fb627fa" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/Tools" revision="ce664a3831d6cd29f6a84271c090635aaca08c09" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/fusa_config" revision="655793b31c3ad3be49201b588dd2f7894da75bc2" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/qualitytest" revision="88b9ff6699f17e57bed87fcbc759ead2216a4bf5" upstream="dev-j6" dest-branch="dev-j6"/>
-  <project name="mcu/samples" revision="fb3d96405b2e32945eb4ca6f8edd9db8d8e0637c" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/Manifest" revision="ed81038ffe6bb71782e848155122383a0992d4d9" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/McalCdd" revision="f060e8892242de4b2a10ff87fbebaf986e3c80ea" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/OpenSource" revision="f0e47287258f27aea7449a11a30dbbdf9f4e6b3d" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/Os" revision="f33b7a2406481b69d5170e5c4966aba97b20c927" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/Platform" revision="eb461c52222de4186b52d0ed96ef93776c05b3d5" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/PowerLib" path="mcu/Power" revision="49ae4c91e87ab3d547e4170a10dcc474065b3230" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/SafetyLib" revision="c97cc8b5cf5e7e7c052b0e2fb27bcce2a0f00375" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/Service" revision="2cf8bddaaccf118867c8adcd1aa16bb7d11e5445" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/Target" revision="1d2bf716c6a4360c98cd707b14040cc5c45d9cd9" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/Target_Alpha" revision="e3e519487449909ab49905b232e14765ea0ff9d4" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/Target_Galaxy" revision="493cf7861c4118755bbcdae5692e690a33a6e6b2" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/Target_Saturn" revision="d69e76e43ed8149dd1ddcb2b296f7e5607e52602" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/Target_Starfish" revision="d1d9ec03dabdec72207c58e4881b0a38dab6a365" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/Tools" revision="0dd27f984a5b85872806c56f1b9262cfe999093c" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/fusa_config" revision="4fa457c4442b45f290c1de57844e3f707fcc5b8f" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/qualitytest" revision="d556de0f5b3a88a5761e45d00ee44fdbbba426c7" upstream="dev-j6" dest-branch="dev-j6"/>
+  <project name="mcu/samples" revision="e7264ef70b228cfd45392b347226645d58ef4c7e" upstream="dev-j6" dest-branch="dev-j6"/>
 </manifest>

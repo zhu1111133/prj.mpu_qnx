@@ -1,0 +1,39 @@
+J6X OTA Introduction
+====================
+
+Overview
+---------
+
+**OTA**: (Over-the-Air Technology) refers to remote upgrade technology. OTA essentially enables remote upgrades, originally introduced by Android for mobile devices. Through OTA, users can avoid the complex traditional upgrade process of connecting devices to computers, downloading software, and then performing software updates. In automotive applications, OTA primarily enables remote upgrades of in-vehicle systems and application software.
+- OTA generally consists of two main components in a broad sense: the cloud side and the device side. The cloud side handles device upgrade requests, performs upgrade verification, distributes upgrade packages, and collects upgrade results. The device side is responsible for completing upgrades to device system software (FOTA) or application software (SOTA) using upgrade packages distributed by the cloud.
+- J6X OTA delivers a set of APIs and their implementation (libupdate.so), which implements functions such as low-level burning and verification.
+- The upper-layer ota service is implemented by the customer to integrate with the customer's cloud service. After downloading the upgrade package from the cloud, the ota service calls upgrade and verification interfaces in libupdate.so to perform version upgrades.
+
+.. image:: media_en/framework.png
+   :align: center
+   :alt: Framework
+
+Abbreviations
+-------------
+
++-------------+---------------------------------+--------------------------------+
+| Abbreviation | English Full Name              | Explanation                    |
++=============+=================================+================================+
+| SoC         | System on Chip                  | System on Chip                 |
++-------------+---------------------------------+--------------------------------+
+| BL[x]       | Boot Loader Stage [x]           | Boot stage x                   |
++-------------+---------------------------------+--------------------------------+
+| SPL         | Secondary Program Loader        | Secondary program loader       |
++-------------+---------------------------------+--------------------------------+
+| GPT         | GUID Partition Table            | GUID disk partition table      |
++-------------+---------------------------------+--------------------------------+
+| GUID        | Globally Unique IDentifier      | Globally unique identifier     |
++-------------+---------------------------------+--------------------------------+
+| RSA         | RSA Algorithm                   | RSA public-key cryptosystem    |
++-------------+---------------------------------+--------------------------------+
+| eMMC        | embedded MultiMedia Card        | embedded non-volatile memory   |
++-------------+---------------------------------+--------------------------------+
+
+.. MCU Side OTA Description
+.. ------------------------
+.. For detailed documentation on MCU side OTA, please refer to :doc:`MCU Side OTA Description <../../../j6_mcu_guide/mcu_mcalcdd/ota/mcu_service_ota_0_overview>`

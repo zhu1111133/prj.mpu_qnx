@@ -15,9 +15,11 @@ static OSSL_FUNC_signature_sign_fn rsa_sign;
 static OSSL_FUNC_signature_verify_fn rsa_verify;
 static OSSL_FUNC_signature_verify_recover_fn rsa_verify_recover;
 static OSSL_FUNC_signature_digest_sign_init_fn rsa_digest_sign_init;
+static OSSL_FUNC_signature_digest_sign_fn rsa_digest_sign;
 static OSSL_FUNC_signature_digest_sign_update_fn rsa_digest_signverify_update;
 static OSSL_FUNC_signature_digest_sign_final_fn rsa_digest_sign_final;
 static OSSL_FUNC_signature_digest_verify_init_fn rsa_digest_verify_init;
+static OSSL_FUNC_signature_digest_verify_fn rsa_digest_verify;
 static OSSL_FUNC_signature_digest_verify_update_fn rsa_digest_signverify_update;
 static OSSL_FUNC_signature_digest_verify_final_fn rsa_digest_verify_final;
 static OSSL_FUNC_signature_freectx_fn rsa_freectx;
@@ -30,6 +32,9 @@ static OSSL_FUNC_signature_get_ctx_md_params_fn rsa_get_ctx_md_params;
 static OSSL_FUNC_signature_gettable_ctx_md_params_fn rsa_gettable_ctx_md_params;
 static OSSL_FUNC_signature_set_ctx_md_params_fn rsa_set_ctx_md_params;
 static OSSL_FUNC_signature_settable_ctx_md_params_fn rsa_settable_ctx_md_params;
+
+static int hsm_provider_rsa_finish(void *vprsactx, unsigned char *sig,
+                                 size_t *siglen);
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
@@ -183,9 +188,87 @@ int pkey_rsa_prepare(int operation, hsm_asym_rsa *hsm_rsa, uint32_t *rsa_algo)
 /**
  * @NO{S06EXXCXXU}
  * @ASIL{QM}
+ * @brief Rsa deal params
+ *
+ * @param[in] ctx: The context of new rsa
+ * @param[in] params: The input params
+ *
+ * @retval 1: success* @retval others: fail
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static int rsa_deal_params(PROV_RSA_CTX *ctx, const OSSL_PARAM params[])
+{
+    const OSSL_PARAM *p;
+    size_t max_len = 1024;
+    size_t sz = 0;
+    void *vp = NULL;
+
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_PRIV_KEY);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(&ctx->hsm_rsa.keyid, vp, sz);
+        free_vp(&vp);
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_RSA_DIGEST);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(ctx->dgst, vp, sz);
+        ctx->dgst_set = 1;
+        free_vp(&vp);
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_PAD_MODE);
+    if (p != NULL) {
+        int padmode;
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_int(p, &padmode)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0    ;
+        }
+        ctx->hsm_rsa.pad_mode = padmode;
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_RSA_PSS_SALTLEN);
+    if (p != NULL) {
+        int saltlen;
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_int(p, &saltlen)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0    ;
+        }
+        ctx->hsm_rsa.saltlen = saltlen;
+    }
+
+    return 1;
+}
+
+
+
+/**
+ * @NO{S06EXXCXXU}
+ * @ASIL{QM}
  * @brief Rsa sign/verify init
  *
  * @param[in] vprsactx: The context of new rsa
+ * @param[in] mdname: hash name
  * @param[in] vrsa: The context of new rsa key
  * @param[in] params: The input params
  * @param[in] mode: sign/verfy mode
@@ -200,12 +283,10 @@ int pkey_rsa_prepare(int operation, hsm_asym_rsa *hsm_rsa, uint32_t *rsa_algo)
  * @callergraph
  * @design
  */
-static int hsm_rsa_signverify_init(void *vprsactx, void *vrsa, const OSSL_PARAM params[], int mode)
+static int hsm_rsa_signverify_init(void *vprsactx, const char *mdname, void *vrsa, const OSSL_PARAM params[], int mode)
 {
 	uint32_t rsa_algo;
     int operation;
-	hb_akcipher_config akcipher_config;
-    key_serial_t keyid;
 	int ret;
 	hsm_asym_rsa *hsm_rsa;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -213,9 +294,6 @@ static int hsm_rsa_signverify_init(void *vprsactx, void *vrsa, const OSSL_PARAM 
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     HSM_RSA_KEY *hsm_rsa_key = (HSM_RSA_KEY *)vrsa;
     const char *dgname = "SHA256";
-    if (1 == hsm_rsa_key->dgst_set) {
-        dgname = (const char *)hsm_rsa_key->dgst;
-    }
 
     if (NULL == actx) {
         Log_Error("[%s:%d] rsa sign init failed\n", __func__, __LINE__);
@@ -223,43 +301,40 @@ static int hsm_rsa_signverify_init(void *vprsactx, void *vrsa, const OSSL_PARAM 
     }
 
     hsm_rsa = &actx->hsm_rsa;
-	/* default config */
     hsm_rsa->label = NULL;
     hsm_rsa->label_len = 0;
-
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     operation = EVP_PKEY_OP_TYPE_SIG;
-    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
-    hsm_rsa->md = EVP_MD_fetch(NULL, dgname, NULL);
-    assert(hsm_rsa->md != NULL);
 	hsm_rsa->pad_mode = hsm_rsa_key->rsa_key.pad_mode;
 	hsm_rsa->saltlen = hsm_rsa_key->rsa_key.saltlen;
     hsm_rsa->keyid = hsm_rsa_key->rsa_key.keyid;
+
+    ret = rsa_deal_params(actx, params);
+    if (1 != ret) {
+        Log_Error("[%s:%d] cmac deal params failed\n", __func__, __LINE__);
+        return 0;
+    }
+
+    if (1 == hsm_rsa_key->dgst_set) {
+        dgname = (const char *)hsm_rsa_key->dgst;
+    } else if (1 == actx->dgst_set) {
+        dgname = (const char *)actx->dgst;
+    } else {
+        if (mdname != NULL) {
+            dgname = mdname;
+        }
+    }
+
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+    hsm_rsa->md = EVP_MD_fetch(NULL, dgname, NULL);
+    assert(hsm_rsa->md != NULL);
 
     if (pkey_rsa_prepare(operation, hsm_rsa, &rsa_algo) != 1) {
 		Log_Error("[%s:%d] pkey rsa check fail\n", __func__, __LINE__);
 		return 0;
 	}
-
-	memset(&akcipher_config, 0, sizeof(hb_akcipher_config));
-
-	keyid = hsm_rsa->keyid;
-	akcipher_config.key = (uint8_t *)&keyid;
-	akcipher_config.keylen = (uint32_t)sizeof(keyid);
-    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	akcipher_config.mode = mode;
-	akcipher_config.algo = rsa_algo;
-	actx->rsa_algo = rsa_algo;
-
-    if ((hsm_rsa->flag & HSM_CRYPTO_CTX_FLAG_INIT_DONE) == 0U) {
-		ret = (int)hb_akcipher_init(&hsm_rsa->context, &akcipher_config);
-		if (ret) {
-			Log_Error("[%s:%d] init rsa pss fail with error code 0x%x\n", __func__, __LINE__, ret);
-			return 0;
-		}
-
-		hsm_rsa->flag = HSM_CRYPTO_CTX_FLAG_INIT_DONE;
-	}
+    actx->rsa_algo = rsa_algo;
+    actx->mode = mode;
 
     return 1;
 }
@@ -286,7 +361,7 @@ static int hsm_rsa_signverify_init(void *vprsactx, void *vrsa, const OSSL_PARAM 
 static int rsa_sign_init(void *vprsactx, void *vrsa, const OSSL_PARAM params[])
 {
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-    int ret = hsm_rsa_signverify_init(vprsactx, vrsa, params, EN_MODE_SIGN);
+    int ret = hsm_rsa_signverify_init(vprsactx, NULL, vrsa, params, EN_MODE_SIGN);
     if (1 != ret) {
         Log_Error("[%s:%d] rsa sign init failed\n", __func__, __LINE__);
         return 0;
@@ -393,6 +468,49 @@ static int hsm_provider_pkey_rsa_pss_sign(hsm_asym_rsa *hsm_rsa, struct hb_akcip
 /**
  * @NO{S06EXXCXXU}
  * @ASIL{QM}
+ * @brief Rsa signverify pre init
+ *
+ * @param[in] actx: The context of new rsa
+ *
+ * @retval 1: success* @retval others: fail
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static int hsm_rsa_signverify_pre_init(PROV_RSA_CTX *actx)
+{
+    int ret = 0;
+	hb_akcipher_config akcipher_config;
+	hsm_asym_rsa *hsm_rsa = &actx->hsm_rsa;
+    if ((hsm_rsa->flag & HSM_CRYPTO_CTX_FLAG_INIT_DONE) == 0U) {
+        memset(&akcipher_config, 0, sizeof(hb_akcipher_config));
+
+        akcipher_config.key = (uint8_t *)&hsm_rsa->keyid;
+        akcipher_config.keylen = (uint32_t)sizeof(hsm_rsa->keyid);
+        //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+        akcipher_config.mode = actx->mode;
+        akcipher_config.algo = actx->rsa_algo;
+
+		ret = (int)hb_akcipher_init(&hsm_rsa->context, &akcipher_config);
+		if (ret) {
+			Log_Error("[%s:%d] init rsa pss fail with error code 0x%x\n", __func__, __LINE__, ret);
+			return 0;
+		}
+
+		hsm_rsa->flag |= HSM_CRYPTO_CTX_FLAG_INIT_DONE;
+	}
+
+    return 1;
+}
+
+/**
+ * @NO{S06EXXCXXU}
+ * @ASIL{QM}
  * @brief Rsa sign
  *
  * @param[in] vprsactx: The context of new rsa
@@ -421,10 +539,15 @@ static int hsm_rsa_sign(void *vprsactx, unsigned char *sig, size_t *siglen,
     PROV_RSA_CTX *actx = (PROV_RSA_CTX *)vprsactx;
 	struct hb_akcipher_params akcipher_param;
 
+    ret = hsm_rsa_signverify_pre_init(actx);
+    if (1 != ret) {
+        Log_Error("[%s:%d] sign pre init failed\n", __func__, __LINE__);
+        return 0;
+    }
+
     hsm_rsa = &actx->hsm_rsa;
     memset(&akcipher_param, 0, sizeof(struct hb_akcipher_params));
     akcipher_param.algo = actx->rsa_algo;
-
     switch (hsm_rsa->pad_mode) {
 		case RSA_NO_PADDING:
 			Log_Error("[%s:%d] hsm provider rsa do not support no padding\n", __func__, __LINE__);
@@ -468,7 +591,31 @@ static int hsm_rsa_sign(void *vprsactx, unsigned char *sig, size_t *siglen,
 static int rsa_sign(void *vprsactx, unsigned char *sig, size_t *siglen,
                     size_t sigsize, const unsigned char *tbs, size_t tbslen)
 {
-	return hsm_rsa_sign(vprsactx, sig, siglen, sigsize, tbs, tbslen);
+    int ret = 0;
+
+    if (vprsactx == NULL || siglen == NULL || tbslen == 0U) {
+		Log_Error("null parameter %p %p %ld\n", vprsactx, siglen, tbslen);
+		return -1;
+	}
+
+    if (sig == NULL && siglen != NULL) {
+        *siglen = HSM_RSA_MAX_SIGNATURE_LENGTH;
+        return 1;
+    }
+
+	ret = hsm_rsa_sign(vprsactx, sig, siglen, sigsize, tbs, tbslen);
+    if (1 != ret) {
+        Log_Error("[%s:%d] rsa sign failed\n", __func__, __LINE__);
+        return 0;
+    }
+
+    ret = hsm_provider_rsa_finish(vprsactx, NULL, NULL);
+    if (1 != ret) {
+        Log_Error("[%s:%d] rsa sign final failed\n", __func__, __LINE__);
+        return 0;
+    }
+
+    return ret;
 }
 
 /**
@@ -504,6 +651,17 @@ static int rsa_digest_sign(void *vprsactx, unsigned char *sig,
 	hsm_asym_rsa *hsm_rsa;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     PROV_RSA_CTX *actx = (PROV_RSA_CTX *)vprsactx;
+
+    if (vprsactx == NULL || siglen == NULL || tbslen == 0U) {
+		Log_Error("null parameter %p %p %ld\n", vprsactx, siglen, tbslen);
+		return -1;
+	}
+
+    if (sig == NULL && siglen != NULL) {
+        *siglen = HSM_RSA_MAX_SIGNATURE_LENGTH;
+        return 1;
+    }
+
     hsm_rsa = &actx->hsm_rsa;
     ret = EVP_Digest(tbs, tbslen, digest, &dLen, hsm_rsa->md, NULL);
     if (ret != 1) {
@@ -511,7 +669,19 @@ static int rsa_digest_sign(void *vprsactx, unsigned char *sig,
         return 0;
     }
 
-	return hsm_rsa_sign(vprsactx, sig, siglen, sigsize, digest, dLen);
+	ret = hsm_rsa_sign(vprsactx, sig, siglen, sigsize, digest, dLen);
+    if (1 != ret) {
+        Log_Error("[%s:%d] rsa digest sign failed\n", __func__, __LINE__);
+        return 0;
+    }
+
+    ret = hsm_provider_rsa_finish(vprsactx, NULL, NULL);
+    if (1 != ret) {
+        Log_Error("[%s:%d] rsa digest sign final failed\n", __func__, __LINE__);
+        return 0;
+    }
+
+    return ret;
 }
 
 static int rsa_verify_recover_init(void *vprsactx, void *vrsa,
@@ -553,7 +723,7 @@ static int rsa_verify_init(void *vprsactx, void *vrsa,
                            const OSSL_PARAM params[])
 {
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-    int ret = hsm_rsa_signverify_init(vprsactx, vrsa, params, EN_MODE_VERIFY);
+    int ret = hsm_rsa_signverify_init(vprsactx, NULL, vrsa, params, EN_MODE_VERIFY);
     if (1 != ret) {
         Log_Error("[%s:%d] rsa verify init failed\n", __func__, __LINE__);
         return 0;
@@ -683,6 +853,12 @@ static int hsm_rsa_verify(void *vprsactx, const unsigned char *sig, size_t sigle
     PROV_RSA_CTX *actx = (PROV_RSA_CTX *)vprsactx;
 	struct hb_akcipher_params akcipher_param;
 
+    ret = hsm_rsa_signverify_pre_init(actx);
+    if (1 != ret) {
+        Log_Error("[%s:%d] verify pre init failed\n", __func__, __LINE__);
+        return 0;
+    }
+
     hsm_rsa = &actx->hsm_rsa;
     memset(&akcipher_param, 0, sizeof(struct hb_akcipher_params));
     akcipher_param.algo = actx->rsa_algo;
@@ -729,7 +905,26 @@ static int hsm_rsa_verify(void *vprsactx, const unsigned char *sig, size_t sigle
 static int rsa_verify(void *vprsactx, const unsigned char *sig, size_t siglen,
                       const unsigned char *tbs, size_t tbslen)
 {
-    return hsm_rsa_verify(vprsactx, sig, siglen, tbs, tbslen);
+    int ret = 0;
+
+    if (vprsactx == NULL || sig == NULL || tbs == NULL) {
+		Log_Error("null parameter %p %p %ld %p %ld\n", vprsactx, sig, siglen, tbs, tbslen);
+		return 0;
+	}
+
+    ret = hsm_rsa_verify(vprsactx, sig, siglen, tbs, tbslen);
+    if (1 != ret) {
+        Log_Error("[%s:%d] rsa verify failed\n", __func__, __LINE__);
+        return 0;
+    }
+
+    ret = hsm_provider_rsa_finish(vprsactx, NULL, NULL);
+    if (1 != ret) {
+        Log_Error("[%s:%d] rsa verify final failed\n", __func__, __LINE__);
+        return 0;
+    }
+
+    return ret;
 }
 
 /**
@@ -763,6 +958,12 @@ static int rsa_digest_verify(void *vprsactx, const unsigned char *sig, size_t si
 	hsm_asym_rsa *hsm_rsa;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     PROV_RSA_CTX *actx = (PROV_RSA_CTX *)vprsactx;
+
+    if (vprsactx == NULL || sig == NULL || tbs == NULL) {
+		Log_Error("null parameter %p %p %ld %p %ld\n", vprsactx, sig, siglen, tbs, tbslen);
+		return 0;
+	}
+
     hsm_rsa = &actx->hsm_rsa;
     ret = EVP_Digest(tbs, tbslen, digest, &dLen, hsm_rsa->md, NULL);
     if (ret != 1) {
@@ -770,13 +971,64 @@ static int rsa_digest_verify(void *vprsactx, const unsigned char *sig, size_t si
         return 0;
     }
 
-    return hsm_rsa_verify(vprsactx, sig, siglen, digest, dLen);
+    ret = hsm_rsa_verify(vprsactx, sig, siglen, digest, dLen);
+    if (1 != ret) {
+        Log_Error("[%s:%d] rsa digest verify failed\n", __func__, __LINE__);
+        return 0;
+    }
+
+    ret = hsm_provider_rsa_finish(vprsactx, NULL, NULL);
+    if (1 != ret) {
+        Log_Error("[%s:%d] rsa digest verify final failed\n", __func__, __LINE__);
+        return 0;
+    }
+
+    return ret;
 }
 
+/**
+ * @NO{S06EXXCXXU}
+ * @ASIL{QM}
+ * @brief Rsa digest sign/verify update
+ *
+ * @param[in] vprsactx: The context of new ecdsa
+ * @param[in] data: The update data
+ * @param[in] datalen: The Update length
+ *
+ * @retval 1: success* @retval others: fail
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int rsa_digest_signverify_update(void *vprsactx,
                                         const unsigned char *data,
                                         size_t datalen)
 {
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    PROV_RSA_CTX *ctx = (PROV_RSA_CTX *)vprsactx;
+
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (data == NULL || datalen == 0) {
+		Log_Error("[%s:%d] null parameter %p %p %ld\n", __func__, __LINE__, vprsactx, data, datalen);
+        return 0;
+    }
+
+    //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    ctx->data = OPENSSL_malloc(datalen);
+    if (NULL == ctx->data) {
+		Log_Error("[%s:%d] malloc ctx data failed\n", __func__, __LINE__);
+        return 0;
+    }
+    //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+    memcpy(ctx->data, data, datalen);
+    ctx->data_len = datalen;
+
     return 1;
 }
 
@@ -804,7 +1056,7 @@ static int rsa_digest_sign_init(void *vprsactx, const char *mdname,
                                 void *vrsa, const OSSL_PARAM params[])
 {
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-    int ret = hsm_rsa_signverify_init(vprsactx, vrsa, params, EN_MODE_SIGN);
+    int ret = hsm_rsa_signverify_init(vprsactx, mdname, vrsa, params, EN_MODE_SIGN);
     if (1 != ret) {
         Log_Error("[%s:%d] rsa sign init failed\n", __func__, __LINE__);
         return 0;
@@ -883,15 +1135,23 @@ static int hsm_provider_rsa_finish(void *vprsactx, unsigned char *sig,
 static int rsa_digest_sign_final(void *vprsactx, unsigned char *sig,
                                  size_t *siglen, size_t sigsize)
 {
-    int ret = 1;
+    int ret = 0;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    PROV_RSA_CTX *ctx = (PROV_RSA_CTX *)vprsactx;
 
-    ret = hsm_provider_rsa_finish(vprsactx, sig, siglen);
-    if (1 != ret) {
-        Log_Error("[%s:%d] rsa sign final failed\n", __func__, __LINE__);
-        return 0;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    ret = rsa_digest_sign(ctx, sig, siglen, sigsize, ctx->data, ctx->data_len);
+    if (ret == 1 && sig == NULL) {
+        return ret;
     }
 
-    return 1;
+    if (ctx->data != NULL) {
+        OPENSSL_free(ctx->data);
+        ctx->data = NULL;
+        ctx->data_len = 0;
+    }
+
+    return ret;
 }
 
 /**
@@ -918,7 +1178,7 @@ static int rsa_digest_verify_init(void *vprsactx, const char *mdname,
                                   void *vrsa, const OSSL_PARAM params[])
 {
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-    int ret = hsm_rsa_signverify_init(vprsactx, vrsa, params, EN_MODE_VERIFY);
+    int ret = hsm_rsa_signverify_init(vprsactx, mdname, vrsa, params, EN_MODE_VERIFY);
     if (1 != ret) {
         Log_Error("[%s:%d] rsa sign init failed\n", __func__, __LINE__);
         return 0;
@@ -949,16 +1209,20 @@ static int rsa_digest_verify_init(void *vprsactx, const char *mdname,
 static int rsa_digest_verify_final(void *vprsactx, const unsigned char *sig,
                             size_t siglen)
 {
-    int ret = 1;
+    int ret = 0;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    PROV_RSA_CTX *ctx = (PROV_RSA_CTX *)vprsactx;
 
-    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
-    ret = hsm_provider_rsa_finish(vprsactx, (unsigned char *)sig, &siglen);
-    if (1 != ret) {
-        Log_Error("[%s:%d] rsa verify final failed\n", __func__, __LINE__);
-        return 0;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    ret = rsa_digest_verify(ctx, sig, siglen, ctx->data, ctx->data_len);
+
+    if (ctx->data != NULL) {
+        OPENSSL_free(ctx->data);
+        ctx->data = NULL;
+        ctx->data_len = 0;
     }
 
-    return 1;
+    return ret;
 }
 
 /**
@@ -981,12 +1245,6 @@ static void rsa_freectx(void *vprsactx)
 {
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     PROV_RSA_CTX *actx = (PROV_RSA_CTX *)vprsactx;
-    int ret = 1;
-
-    ret = hsm_provider_rsa_finish(vprsactx, NULL, NULL);
-    if (1 != ret) {
-        Log_Error("[%s:%d] rsa sign final failed\n", __func__, __LINE__);
-    }
 
     OPENSSL_free(actx);
 }
@@ -1017,8 +1275,10 @@ static void *rsa_dupctx(void *vprsactx)
     //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     dstctx = OPENSSL_zalloc(sizeof(*srcctx));
-    if (dstctx == NULL)
+    if (dstctx == NULL) {
         return NULL;
+    }
+    memcpy(dstctx, srcctx, sizeof(*srcctx));
 
     return dstctx;
 }
@@ -1064,17 +1324,25 @@ static const OSSL_PARAM *rsa_gettable_ctx_params(ossl_unused void *vprsactx,
 
 static int rsa_set_ctx_params(void *vprsactx, const OSSL_PARAM params[])
 {
+    int ret;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    PROV_RSA_CTX *actx = (PROV_RSA_CTX *)vprsactx;
+
+    ret = rsa_deal_params(actx, params);
+    if (1 != ret) {
+        Log_Error("[%s:%d] cmac deal params failed\n", __func__, __LINE__);
+        return 0;
+    }
+
     return 1;
 }
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static const OSSL_PARAM settable_ctx_params[] = {
-    OSSL_PARAM_utf8_string(OSSL_SIGNATURE_PARAM_DIGEST, NULL, 0),
-    OSSL_PARAM_utf8_string(OSSL_SIGNATURE_PARAM_PROPERTIES, NULL, 0),
-    OSSL_PARAM_utf8_string(OSSL_SIGNATURE_PARAM_PAD_MODE, NULL, 0),
-    OSSL_PARAM_utf8_string(OSSL_SIGNATURE_PARAM_MGF1_DIGEST, NULL, 0),
-    OSSL_PARAM_utf8_string(OSSL_SIGNATURE_PARAM_MGF1_PROPERTIES, NULL, 0),
-    OSSL_PARAM_utf8_string(OSSL_SIGNATURE_PARAM_PSS_SALTLEN, NULL, 0),
+    OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_PRIV_KEY, NULL, 0),
+    OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_RSA_DIGEST, NULL, 0),
+    OSSL_PARAM_int(OSSL_PKEY_PARAM_PAD_MODE, 0),
+    OSSL_PARAM_int(OSSL_PKEY_PARAM_RSA_PSS_SALTLEN, 0),
     OSSL_PARAM_END
 };
 

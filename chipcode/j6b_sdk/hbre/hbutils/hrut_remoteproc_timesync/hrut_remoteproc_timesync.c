@@ -23,7 +23,7 @@
  * this is a simple timesync service for vdsp mcu and other core
  */
 
-static int32_t timesync_interval = 10; // unit: sec
+static int32_t timesync_interval = 1; // unit: sec
 
 #ifndef TS_TAG
 #define TS_TAG "rproc-timesync"
@@ -238,6 +238,7 @@ static void timesync_getopt(int argc, char **argv)
 	}
 }
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 int32_t main(int argc, char **argv)
 {
 	int32_t ret = 0;

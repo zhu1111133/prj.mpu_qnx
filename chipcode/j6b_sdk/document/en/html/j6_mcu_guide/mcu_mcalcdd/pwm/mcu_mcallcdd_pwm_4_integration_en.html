@@ -49,7 +49,7 @@
     <title>3.6.5. Integration Guide</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -398,7 +398,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
       
     
     </li>
@@ -500,7 +500,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -548,7 +569,7 @@
 <section id="configurations">
 <h2 id="configurations"><span class="section-number">3.6.5.1. </span>Configurations<a class="headerlink" href="#configurations" title="Link to this heading">¶</a></h2>
 <p><strong>Overview</strong></p>
-<p>EB can configure up to 12 independent PWM channels for J6E, with each channel supporting configuration of period, duty cycle, polarity, waveform alignment, interrupt edge, interrupt notification, DMA output, DMA completion interrupt notification.</p>
+<p>EB can configure up to 2 independent PWM channels, with each channel supporting configuration of period, duty cycle, polarity, waveform alignment, interrupt edge, interrupt notification, DMA output, DMA completion interrupt notification.</p>
 <p><strong>Container</strong></p>
 <p>There are mainly the following large containers</p>
 <blockquote>
@@ -557,7 +578,7 @@
 <p>PwmConfigurationOfOptApiServices</p>
 <p>PwmChannelConfigSet</p>
 </div></blockquote>
-<p><img alt="image1" src="../../../_images/image128.png"/></p>
+<p><img alt="image1" src="../../../_images/image127.png"/></p>
 <p><strong>Container CommonPublishedInformation</strong></p>
 <p>Mainly display some common information of PWM modules</p>
 <ul class="simple">
@@ -570,12 +591,12 @@
 <li><p>SwPatchVersion</p></li>
 <li><p>VendorId</p></li>
 </ul>
-<p><img alt="image2" src="../../../_images/image217.png"/></p>
-<p><img alt="image3" src="../../../_images/image312.png"/></p>
+<p><img alt="image2" src="../../../_images/image220.png"/></p>
+<p><img alt="image3" src="../../../_images/image315.png"/></p>
 <p><strong>Container PwmGeneral</strong></p>
 <p>Support for some features of PWM</p>
-<p><img alt="image4" src="../../../_images/image412.png"/></p>
-<p><img alt="image5" src="../../../_images/image512.png"/></p>
+<p><img alt="image4" src="../../../_images/image414.png"/></p>
+<p><img alt="image5" src="../../../_images/image513.png"/></p>
 <p><strong>Container PwmConfigurationOfOptApiServices</strong></p>
 <p>Some switches of the PWM module API</p>
 <blockquote>
@@ -587,8 +608,8 @@
 <p>PwmVersionInfoApi</p>
 <p>PwmDeInitApi</p>
 </div></blockquote>
-<p><img alt="image6" src="../../../_images/image68.png"/></p>
-<p><img alt="image7" src="../../../_images/image78.png"/></p>
+<p><img alt="image6" src="../../../_images/image610.png"/></p>
+<p><img alt="image7" src="../../../_images/image711.png"/></p>
 <p><strong>Container PwmChannelConfigSet</strong></p>
 <p>Includes all PWM driver channel configurations</p>
 <p>Contains 2 sub containers</p>
@@ -600,20 +621,20 @@
 <blockquote>
 <div><p>Configuration related to the PWM hardware layer.</p>
 </div></blockquote>
-<p><img alt="image8" src="../../../_images/image89.png"/></p>
+<p><img alt="image8" src="../../../_images/image810.png"/></p>
 <p><strong>Container PwmChannel</strong></p>
 <p>Independently configure a list of each PWM channel</p>
 <p>Contains multiple parameters:</p>
 <blockquote>
-<div><p>Channel ID (0 -&gt; 11)</p>
+<div><p>Channel ID (0 -&gt; 1)</p>
 </div></blockquote>
-<p>The logical channel of PWM (0 -&gt; 11)</p>
+<p>Pwm的逻辑通道(0 -&gt; 1)</p>
 <p>PwmHwChannels</p>
 <blockquote>
 <div><p>The underlying hardware channel configuration corresponding to the PWM logic channel, which is a reference node</p>
 </div></blockquote>
-<p><img alt="image9" src="../../../_images/image98.png"/></p>
-<p><img alt="image10" src="../../../_images/image106.png"/></p>
+<p><img alt="image9" src="../../../_images/image911.png"/></p>
+<p><img alt="image10" src="../../../_images/image108.png"/></p>
 <p><strong>Container PwmModule</strong></p>
 <p>List of configuring PWM hardware IP</p>
 <blockquote>
@@ -634,7 +655,7 @@
 <blockquote>
 <div><p>Hardware PWM channel list</p>
 </div></blockquote>
-<p><img alt="image11" src="../../../_images/image1111.png"/></p>
+<p><img alt="image11" src="../../../_images/image1113.png"/></p>
 <p><strong>Container PwmHwChannels</strong></p>
 <p>Mainly includes the following parameter configurations</p>
 <p>Pwm Hardware Channel Id</p>
@@ -690,8 +711,8 @@
 <blockquote>
 <div><p>DMA transmission completion notification function name</p>
 </div></blockquote>
-<p><img alt="image13" src="../../../_images/image133.png"/></p>
-<p><img alt="image14" src="../../../_images/image142.png"/></p>
+<p><img alt="image13" src="../../../_images/image135.png"/></p>
+<p><img alt="image14" src="../../../_images/image143.png"/></p>
 </section>
 <section id="initialization-and-scheduling">
 <h2 id="initialization-and-scheduling"><span class="section-number">3.6.5.2. </span>Initialization and Scheduling<a class="headerlink" href="#initialization-and-scheduling" title="Link to this heading">¶</a></h2>
@@ -703,17 +724,17 @@ When the initialization is completed, call Pwm_SetDutyCycle and other interfaces
 <p><strong>Initialization</strong></p>
 <p><img alt="image17" src="../../../_images/image172.png"/></p>
 <p><strong>De-initialization</strong></p>
-<p><img alt="image18" src="../../../_images/image182.png"/></p>
+<p><img alt="image18" src="../../../_images/image183.png"/></p>
 <p><strong>Setting the duty cycle</strong></p>
 <p><img alt="image19" src="../../../_images/image192.png"/></p>
 <p><strong>Setting the period and the duty</strong></p>
 <p><img alt="image20" src="../../../_images/image203.png"/></p>
 <p><strong>Setting the PWM output to idle</strong></p>
-<p><img alt="image21" src="../../../_images/image218.png"/></p>
+<p><img alt="image21" src="../../../_images/image2110.png"/></p>
 <p><strong>Getting the PWM Output state</strong></p>
-<p><img alt="image22" src="../../../_images/image222.png"/></p>
+<p><img alt="image22" src="../../../_images/image223.png"/></p>
 <p><strong>Using the PWM notifications</strong></p>
-<p><img alt="image23" src="../../../_images/image232.png"/></p>
+<p><img alt="image23" src="../../../_images/image233.png"/></p>
 </section>
 <section id="memmap">
 <h2 id="memmap"><span class="section-number">3.6.5.4. </span>Memmap<a class="headerlink" href="#memmap" title="Link to this heading">¶</a></h2>
@@ -786,7 +807,7 @@ every reset.</p></td>
 </section>
 <section id="multicore">
 <h2 id="multicore"><span class="section-number">3.6.5.5. </span>Multicore<a class="headerlink" href="#multicore" title="Link to this heading">¶</a></h2>
-<p>None</p>
+<p>PWM has only one IP, thus concurrent multi-core usage is not supported. However, single-core operation with core migration is possible. In the EB configuration, after selecting the desired operating core via the “Pwm Core Operating Id” parameter, initialization and other driver interfaces must be called on the specified core. Calling these driver interfaces from any non-designated core will have no effect.</p>
 </section>
 <section id="other">
 <h2 id="other"><span class="section-number">3.6.5.6. </span>Other<a class="headerlink" href="#other" title="Link to this heading">¶</a></h2>
@@ -841,7 +862,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

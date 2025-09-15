@@ -79,8 +79,7 @@ int32_t hb_regmap_qnx_init(void) {
 
     pdev = qnx_drv_register_device(NULL, "hobot-regmap", hobot_regmap_probe);
 	if (pdev == NULL) {
-		osal_pr_err("hobot_regmap_probe failed\n");
-        return -1;
+        osal_pr_warn("hobot_regmap_probe return NULL!\n");
 	}
 
     pdev = qnx_drv_register_device(NULL, "hobot,hobot_fusa_regmap", hobot_fusa_regmap_probe);

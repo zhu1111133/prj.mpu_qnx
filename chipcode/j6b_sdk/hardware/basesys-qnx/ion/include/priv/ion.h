@@ -139,6 +139,7 @@ struct ion_platform_heap {
 	size_t size;	/**< size of the heap in bytes if applicable */
 	phys_addr_t align;	/**< Physical address alignment */
 	void *priv;		/**< private info passed from the board file */
+	const char *alias_name;
 };
 
 /**

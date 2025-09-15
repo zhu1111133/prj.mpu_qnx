@@ -7,3 +7,4 @@ BPU
    :caption: Contents:
 
    ./j6_sysdev_bpu_sysfs_en.rst
+   ./j6_bpu_notes_en.rst

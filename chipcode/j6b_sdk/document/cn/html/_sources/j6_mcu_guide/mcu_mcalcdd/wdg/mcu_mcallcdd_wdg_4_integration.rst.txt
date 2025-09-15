@@ -25,10 +25,11 @@
 .. image:: media/Wdg_PublishInfo.png
     :align: center
 
-- 多核场景下，用户将需要用到的WDG instance模块添加到工程中，对每个instance的配置开启绑核选项，并选择具体核心绑定。
-- 绑核选项需要工程中的所有instance保持一致，全部开启或者全部关闭；开启的状态下，不同instance可自由配置要绑定的核心。
+- 多核场景下，用户将需要用到的WDG instance模块添加到工程中，对每个instance的配置开启绑核选项。
 
-.. image:: media/Wdg_MultiCoreChoose.png
+- 绑核开启之后，不同instance配置CoreId需要参考： :doc:`外设多核配置 <../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration>`。
+
+.. image:: media/Wdg_Multicore.png
     :align: center
 
 

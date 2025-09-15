@@ -11,7 +11,7 @@
 #define BOOTSTRAP_REG              (AON_APB_REG + 0x68)
 
 #define AON_BASE_ADDR2             (0x20144000)
-#define AON_APB_REG2               (AON_BASE_ADDR + 0x0)
+#define AON_APB_REG2               (AON_BASE_ADDR2 + 0x0)
 #define BOOTROM_COUNT_REG          (AON_APB_REG2 + 0x8)
 #define BOOTROM_BOOTINFO_REG       (AON_APB_REG2 + 0xc)
 
@@ -53,5 +53,6 @@
 
 //#define U32_VAL(x) 	(*((uint32_t*)x))
 #define U32_VAL(x) 	readl(x)
+#define WRITE_U32_VAL(val, adr) 	writel(val, adr)
 
 #endif

@@ -57,6 +57,8 @@
 #define IPCFHAL_BPU_VDSP_TIME_TEST		15
 #define IPCFHAL_BPU_VDSP_BANDWIDTH_TEST		16
 #define IPCFHAL_REQUESTCHAN_LOOPBACK_TEST	17
+#define IPCFHAL_TIMESYNC_TEST			18
+#define IPCFHAL_TIMESTAMP_TEST			19
 #define IPCFHAL_THREAD_PRIO    			8
 #define CHAN_NAME_LEN    			32
 #define TX_ID_IDX				(0u)
@@ -73,6 +75,7 @@
 #define APP_START_TASK_STK_SIZE (XOS_STACK_MIN_SIZE + 0x2000)
 #define REQUEST_CHAN_TOVDSP_NUM			(16)
 #define test_info(fmt, ...)	DSP_INFO("vdsp-ipcfhal-test: %s()[%d] info: "fmt, __func__, __LINE__, ##__VA_ARGS__)
+#define test_err(fmt, ...)	DSP_ERR("vdsp-ipcfhal-test: %s()[%d] err: "fmt, __func__, __LINE__, ##__VA_ARGS__)
 
 struct th_arg_t {
 	ipcfhal_chan_t ch;
@@ -1454,6 +1457,150 @@ static int32_t hb_libipchal_request_channel_loopback(rpmsg_handle *handle_test, 
 	return 0;
 }
 
+static uint32_t g_rx_cnt[2][8] = {0,}, g_err_cnt[2][8] = {0,};
+static void test_ipcfhal_callback_timesync(uint8_t *userdata, int32_t instance, int32_t chan_id,
+			  uint8_t *buf, uint64_t size)
+{
+	int32_t ret = 0;
+	struct th_arg_t *parg = (struct th_arg_t *)userdata;
+	uint32_t time_s = 0u, time_us = 0u;
+	static uint32_t time_diff_min = 100u;
+	uint8_t tx_data[TEST_DATA_LEN]={0,};
+	struct dsp_time {
+		uint32_t ts_sec;
+		uint32_t ts_usec;
+	} vdsp_ts, rx_ts;
+
+	(void)hb_get_timestamp_us(&time_s, &time_us, (uint32_t)TIMESTAMP_REMOTE_BOOTTIME);
+	if (strncmp("stop", (char *)buf, sizeof("stop")) == 0) {
+		ret = hb_ipcfhal_send(buf, size, &parg->ch);
+		if (ret < 0) parg->result = -1;
+		parg->Is_Enable = false;
+		test_info("timesync result: err_cnt[%u]/all_cnt[%u]\n", g_err_cnt[instance][chan_id], g_rx_cnt[instance][chan_id]);
+	} else {
+		memcpy((void *)&rx_ts, buf, sizeof(struct dsp_time));
+		if (rx_ts.ts_sec > time_s) {
+			g_err_cnt[instance][chan_id]++;
+			test_err("rx_ts.ts_sec[%6u] > vdsp_ts.ts_sec[%6u]\n", rx_ts.ts_sec, time_s);
+			parg->result = -1;
+		} else if (time_s == rx_ts.ts_sec && rx_ts.ts_usec > time_us) {
+			g_err_cnt[instance][chan_id]++;
+			test_err("rx_ts.ts_usec[%6u] > vdsp_ts.ts_usec[%6u]\n", rx_ts.ts_usec, time_us);
+			parg->result = -1;
+		} else if (time_s == rx_ts.ts_sec && rx_ts.ts_usec <= time_us) {
+			time_diff_min = (time_diff_min <= time_us - rx_ts.ts_usec) ? time_diff_min : (time_us - rx_ts.ts_usec);
+			if (g_rx_cnt[instance][chan_id] % 1000u == 5u) {
+				test_info("vdsp-acore_diff[%2u] time_diff_min[%2u] err_cnt[%u]/all_cnt[%u]\n",
+					time_us - rx_ts.ts_usec, time_diff_min, g_err_cnt[instance][chan_id], g_rx_cnt[instance][chan_id]);
+			}
+		}
+
+		g_rx_cnt[instance][chan_id]++;
+		(void)hb_get_timestamp_us(&time_s, &time_us, (uint32_t)TIMESTAMP_REMOTE_BOOTTIME);
+		vdsp_ts.ts_sec = time_s;
+		vdsp_ts.ts_usec = time_us;
+		memcpy((void *)tx_data, (void *)&vdsp_ts, sizeof(struct dsp_time));
+		ret = hb_ipcfhal_send(tx_data, sizeof(struct dsp_time), &parg->ch);
+		if (ret < 0) {
+			parg->result = -1;
+			parg->Is_Enable = false;
+		}
+	}
+}
+
+static int32_t hb_libipchal_timesync(rpmsg_handle *handle_test, int32_t *param)
+{
+	int32_t ret = 0;
+	uint32_t cnt = 100u;
+	int32_t ins_id, ch_id;
+	char ch_name[64];
+
+	test_info("start\n");
+	for (int32_t i = 0; i < REQUEST_CHAN_TOVDSP_NUM; i++) {
+		ins_id = i / 8;
+		ch_id = i % 8;
+		(void)snprintf(ch_name, sizeof(ch_name), "cpu-vdsp-ins%dch%d", ins_id, ch_id);
+		ASSERT_EQ(__FUNCTION__, ch_id,
+			hb_ipcfhal_getchan_byjson(ch_name, &qc_userdata[i].ch, TEST_CFG_FILE));
+		ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_init(&qc_userdata[i].ch));
+		ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_config(&qc_userdata[i].ch));
+		qc_userdata[i].Is_Enable = true;
+		qc_userdata[i].result = 0;
+		ASSERT_EQ(__FUNCTION__, 0,
+			hb_ipcfhal_register_callback((uint8_t *)&qc_userdata[i], test_ipcfhal_callback_timesync, &qc_userdata[i].ch));
+	}
+	while (is_all_enable()) {
+		xos_thread_sleep_msec(100);
+	}
+
+	for (int32_t i = 0; i < REQUEST_CHAN_TOVDSP_NUM; i++) {
+		ASSERT_EQ(__FUNCTION__, 0,
+			hb_ipcfhal_register_callback(NULL, NULL, &qc_userdata[i].ch));
+		ASSERT_EQ(__FUNCTION__, 0, hb_ipcfhal_deinit(&qc_userdata[i].ch));
+		ASSERT_EQ(__FUNCTION__, 0, qc_userdata[i].result);
+	}
+	test_info("end\n");
+
+	return 0;
+}
+
+static int32_t hb_libipchal_timestamp(rpmsg_handle *handle_test, int32_t *param)
+{
+	int32_t ret = 0;
+	int32_t runtime = param[1];
+	uint32_t time_s = 0u, time_us = 0u;
+	uint32_t rtc_cur_s = 0u, rtc_cur_us = 0U;
+	uint64_t rtc_ts = 0llu, mon_ts = 0llu, diff_ts = 0llu, offset_ts = 0llu;
+	bool offset_flag = true, diff_flag = true;
+
+	test_info("start\n");
+
+	for (int i = 0; i < runtime; i++) {
+		(void)hb_get_timestamp_us(&rtc_cur_s, &rtc_cur_us, (uint32_t)TIMESTAMP_RTC);
+		(void)hb_get_timestamp_us(&time_s, &time_us, (uint32_t)TIMESTAMP_REMOTE_BOOTTIME);
+		rtc_ts = rtc_cur_s * 1000000llu + rtc_cur_us;
+		mon_ts = time_s * 1000000llu + time_us;
+		if ( i == 0) {
+			offset_ts = mon_ts >= rtc_ts? mon_ts - rtc_ts:rtc_ts - mon_ts;
+			offset_flag = mon_ts >= rtc_ts?true:false;
+			test_info("[%6u.%06u] offset_ts[%c%llu us]\n",
+				time_s, time_us,
+				offset_flag?' ':'-',
+				offset_ts
+			);
+		} else {
+			if (offset_flag == true) {
+				if (mon_ts >= rtc_ts + offset_ts) {
+					diff_flag = true;
+					diff_ts = mon_ts - offset_ts - rtc_ts;
+				} else {
+					diff_flag = false;
+					diff_ts = rtc_ts + offset_ts - mon_ts;
+				}
+			} else {
+				if (mon_ts + offset_ts >= rtc_ts) {
+					diff_flag = true;
+					diff_ts = mon_ts + offset_ts - rtc_ts;
+				} else {
+					diff_flag = false;
+					diff_ts = rtc_ts - offset_ts - mon_ts;
+				}
+			}
+
+			test_info("[%6u.%06u] mon-rtc_diff[%c%llu us]\n",
+				time_s, time_us,
+				diff_flag?' ':'-',
+				diff_ts
+			);
+		}
+		xos_thread_sleep_msec(1000);
+	}
+
+	test_info("end\n");
+
+	return 0;
+}
+
 int32_t hb_libipcfhal_multi_thread_test_func(rpmsg_handle *handle_test, int32_t *param)
 {
 	int32_t ret = 0;
@@ -1509,6 +1656,12 @@ int32_t hb_libipcfhal_multi_thread_test_func(rpmsg_handle *handle_test, int32_t 
 			break;
 		case IPCFHAL_REQUESTCHAN_LOOPBACK_TEST:
 			ret = hb_libipchal_request_channel_loopback(handle_test, param);
+			break;
+		case IPCFHAL_TIMESYNC_TEST:
+			ret = hb_libipchal_timesync(handle_test, param);
+			break;
+		case IPCFHAL_TIMESTAMP_TEST:
+			ret = hb_libipchal_timestamp(handle_test, param);
 			break;
 		default:
 			fprintf(stderr, "%s:%d invalid parameter: %d\n", __FUNCTION__, __LINE__, param[0]);

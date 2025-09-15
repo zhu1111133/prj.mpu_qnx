@@ -32,6 +32,7 @@ enum MODE_TYPE {
 	LONGHORN_M24F200D4P0A1_S2R0T8E6,
 	BRANDY_M24F210D4P1A1_S2T8E5,
 	LONGHORN_M24F201D4P2A2_S2R0T8E6,
+	HIKVISION_M24F217D4P0A2_S2R0T8E5O2,
     	MODE_TYPE_MAX,
 	MODE_TYPE_NUM,
 };
@@ -185,6 +186,11 @@ static uint32_t isx031_pattern_mode_setting[] = {
 
 uint32_t isx031_mode_sel_setting[] = {
 	0x8A00, 0x17,  // MODE_SEL: ISX031
+};
+
+uint32_t isx031_vc_setting[] = {
+	0xBDFA, 0x02,
+	0xBE01, 0x00,
 };
 
 #endif  // UTILITY_SENSOR_INC_ISX031STD_SETTING_H_

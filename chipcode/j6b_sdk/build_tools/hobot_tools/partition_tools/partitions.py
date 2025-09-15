@@ -524,7 +524,8 @@ class package:
             if ikey.endswith(("_b", "_bak")):  # for bak diff part
                 tmp["config"]["components"] = img["components_bak"]
                 comp += "_bak"
-            if img["nose_support"]:
+            # handle nose_support with components_nose
+            if img["nose_support"] and len(img["components_nose"]):
                 tmp1 = copy.deepcopy(tmp)
                 # unified components for pack
                 tmp1["config"]["components"] = img[comp + "_nose"]
@@ -552,6 +553,17 @@ class package:
                 if not tmp["config"]["life_img"] and \
                    not tmp["config"]["multi_img"]:
                     continue
+                # handle nose_support without components_nose
+                if img["nose_support"] and not len(img["components_nose"]):
+                    img_nose_list = []
+                    for raw_img in img["raw_img_list"]:
+                        if raw_img.endswith(("_a", "_b")):
+                            img_tmp = raw_img[:-len("_b")]
+                            img_tmp += "_nose" + raw_img[-len("_b"):]
+                        else:
+                            img_tmp = raw_img + "_nose"
+                        img_nose_list.append(img_tmp)
+                    img["raw_img_list"] += img_nose_list
                 for raw_img in img["raw_img_list"]:
                     tmp1 = copy.deepcopy(tmp)
                     raw = raw_img.split(':')
@@ -569,6 +581,9 @@ class package:
                     tmp1["name"] += "_" + suffix
                     tmp1["out"] = part["out"] + base_name +\
                         "_" + suffix + ".img"
+                    if img["nose_support"] and "_nose" in tmp1["name"]:
+                        tmp1["secure"] = False
+                        tmp1["config"]["secure"] = False
                     part_set.append(tmp1["name"])
                     self.mod_set[tmp1["name"]] = tmp1
                 if len(tmp["config"]["components"]) == 0:
@@ -619,18 +634,25 @@ class package:
     def parse_mul_disk(self, base_mod, suffix=""):
         raw_img_list = None
         diff_key = None
+        diff_img = None
         for key, img in base_mod["config"].items():
             if not img["multi_img"]:
                 continue
             if img["raw_img_list"] and not raw_img_list:
                 raw_img_list = img["raw_img_list"]
                 diff_key = key
+                diff_img = img
                 break
 
         if not diff_key:
             return
         suffix += ".img"
         for raw_img in raw_img_list:
+            if diff_img["nose_support"]:
+                if base_mod["secure"] and "_nose" in raw_img:
+                    continue
+                if not base_mod["secure"] and "_nose" not in raw_img:
+                    continue
             raw = raw_img.split(':')
             suffix1 = raw[2]
             if suffix1.endswith("_b"):
@@ -648,7 +670,8 @@ class package:
                     raise BaseException("ab diff img not have b img mod")
 
                 mod["base_diff"].append(b_mod)
-            mod["out"] = mod["out"][:-len(suffix)] + "_" + suffix1 + suffix
+            mod["out"] = mod["out"][:-len(suffix)]
+            mod["out"] += "_" + suffix1.replace("_nose", "") + suffix
             mod["depends"] = [base_mod["name"]]
             self.mod_set[mod["name"]] = mod
 
@@ -675,7 +698,8 @@ class package:
                     mod1["depends"] = [mod["name"]]
                     mod1["base_diff"] = []
                     for key, img in mod["config"].items():
-                        if img["nose_support"]:
+                        # handle nose_support with components_nose
+                        if img["nose_support"] and len(img["components_nose"]):
                             nose_key = img["base_name"] + "_nose"
                             if nose_key in list(self.mod_set.keys()) and\
                                nose_key not in mod1["base_diff"]:

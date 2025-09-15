@@ -15,7 +15,7 @@ The main startup code for the MCU is located in startup.s. This code handles the
 
 Hardware Precautions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-1. The MCU core on J6E is an ARM R52+ core, which defaults to ARM state upon power-on.
+1. The MCU core on J6X is an ARM R52+ core, which defaults to ARM state upon power-on.
 2. The MCU's address space, including the GIC and other register regions, differs from the ARM default MPU background region attributes and requires reconfiguration. Otherwise, accessing these register spaces may lead to exceptions.
 3. Single-precision hardware floating-point operations are supported, but SIMD is not.
 
@@ -276,7 +276,11 @@ MCU Image Layout
 +---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
 | MCU_BSS             | 0x3FEB_4000   | 720K            | The area used for bss data                                                                                    |
 +---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| MCU_DATA            | 0x3FF6_8000   | 512K            | Space for MCU data, which has initialized value                                                               |
+| MCU_DATA            | 0x3FF6_8000   | 508K            | Space for MCU data, which has initialized value                                                               |
+|                     |               |                 | extra caution when change, refer to:                                                                          |
+|                     |               |                 | :ref:`Linker script and YAML special address <Linker script and YAML special address>`                        |
++---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
+| LOG_SHARE_Reserved  | 0x3FFE_6000   | 8K              | Space for storing MCU logs, where the logs will be overwritten in a circular manner.                          |
 +---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
 | CRYPTO_Reserved     | 0x3FFE_8000   | 32K             | Space required for HSM, MCU crypto, and fusa.                                                                 |
 +---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
@@ -300,7 +304,7 @@ MCU Image Layout
 | APP_HEAP_Reserved   | 0x405F_2400   | 32K             | Space required for dynamic buffer allocation of upper-layer applications in the Horizon release version.      |
 |                     |               |                 | If the customer does not use the upper-layer applications provided by Horizon, this space can be freely used. |
 +---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
-| LOG_SHARE_Reserved  | 0x405F_A400   | 8K              | Space for storing MCU logs, where the logs will be overwritten in a circular manner.                          |
+| LOG_SHARE_Reserved  | 0x405F_A400   | 8K              | Space for compatibility only, no actual use.                                                                  |
 +---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
 | SCMI_IPC_Reserved   | 0x405F_C400   | 12K             | Space required for SCMI IPC communication, used for buffers and critical data.                                |
 +---------------------+---------------+-----------------+---------------------------------------------------------------------------------------------------------------+
@@ -323,6 +327,8 @@ MCU Image Layout
 
 .. attention:: 0x40000000 is the starting address of the MCU DRAM. The first instruction of the MCU image startup code (in the startup.s file) will be placed at this address. Please ensure that this location is where the MCU's first instruction is located. Otherwise, there will be an issue when jumping from SBL to the MCU image for execution. If you want to modify the location of the MCU image's first instruction, you need to simultaneously modify the SBL code's address for jumping to the MCU execution, compile a new SBL image, and then run the modified MCU startup address image.
 
+.. attention:: extra caution when change, refer to: :ref:`Linker script and YAML special address <Linker script and YAML special address>`.
+
 Below is the link file explaining the roles of some variables provided in the linker script:
 
 .. code:: bash
@@ -330,7 +336,8 @@ Below is the link file explaining the roles of some variables provided in the li
 	MEMORY {
 		MCU_STACK           : org = 0x3FEAC000, len = 32K    # mcu stack
 		MCU_BSS             : org = 0x3FEB4000, len = 720K   # mcu bss
-		MCU_DATA            : org = 0x3FF68000, len = 512K   # mcu data
+		MCU_DATA            : org = 0x3FF68000, len = 504K   # mcu data
+		LOG_SHARE_Reserved  : org = 0x3FFE6000, len = 8K     # for log
 		CRYPTO_Reserved     : org = 0x3FFE8000, len = 32K    # hsm crypto
 		HSM_Reserved        : org = 0x3FFF0000, len = 20K    # for hsm
 		LOG_HSM_Reserved    : org = 0x3FFF5000, len = 8K     # for hsm log
@@ -340,7 +347,7 @@ Below is the link file explaining the roles of some variables provided in the li
 		FIXVARADDR_Reserved : org = 0x40004000, len = 24K    # for debug
 		FLASH               : org = 0x4000A000, len = 6049K  # OS/APP etc.
 		APP_HEAP_Reserved   : org = 0x405F2400, len = 32K    # for app malloc
-		LOG_SHARE_Reserved  : org = 0x405FA400, len = 8K     # for log
+		LOG_LEGACY_Reserved : org = 0x405FA400, len = 8K     # for compatibility
 		SCMI_IPC_Reserved   : org = 0x405FC400, len = 12K    # for scmi
 		PMCFG_Reserved      : org = 0x405FF400, len = 2K     # for partionmanagement
 		REGMAP_Reserved     : org = 0x405FFC00, len = 1K     # for regmap
@@ -519,6 +526,10 @@ Below is the link file explaining the roles of some variables provided in the li
 		.LOG_SHARE CLEAR NOLOAD: {
 			*(.log_share)
 		} > LOG_SHARE_Reserved
+
+		.LOG_LEGACY CLEAR NOLOAD: {
+			*(.log_legacy)
+		} > LOG_LEGACY_Reserved
 
 		.SCMI_IPC CLEAR NOLOAD ALIGN(4096): {
 			*(.scmi_ipc)
@@ -838,6 +849,7 @@ Typically, users employ TCM in various ways. Here, we'll illustrate with two typ
 On an ARM R52+ processor, the TCM accessible by a core is determined by these three registers: IMP_ATCMREGIONR, IMP_BTCMREGIONR, and IMP_CTCMREGIONR.
 
 For example, for cluster0 core0, if it is configured with a register to map the TCM starting from address 0x08000000, then when core0 accesses address 0, it is accessing its own ATCM. In this case, if cluster1 core0 accesses the external access address 0x09000000, it will also be accessing cluster0 core0's ATCM area.
+
 
 .. _TCM typical scenario 1:
 

@@ -61,7 +61,7 @@ int hsm_pkey_create_cmac_ans1_meth(void);
 hb_hsm_mac_ctx *hsm_engine_get_mac(EVP_MD_CTX *ctx);
 int hsm_engine_mac_ctrl_setkey(hb_hsm_mac_ctx *mctx, int num, void *ptr);
 int hsm_engine_mac_update_block_data(hb_hsm_mac_ctx *mctx, const void *data, size_t update_len, size_t *actual_len);
-int hsm_engine_mac_copy(EVP_PKEY_CTX *dst, const EVP_PKEY_CTX *src);
+int hsm_engine_mac_copy(EVP_PKEY_CTX *dst, EVP_PKEY_CTX *src);
 
 /* rsa */
 extern int rsa_ex_index;
@@ -89,7 +89,7 @@ extern void hsm_alloc_ec_ex_index(void);
 
 extern hsm_asym_ec *hsm_engine_pkey_ec_get_data(EVP_PKEY_CTX *ctx, EVP_PKEY **pkey, EC_KEY **ec);
 extern int hsm_engine_pkey_ec_init(EVP_PKEY_CTX *ctx);
-extern int hsm_engine_pkey_ec_copy(EVP_PKEY_CTX *dst, const EVP_PKEY_CTX *src);
+extern int hsm_engine_pkey_ec_copy(EVP_PKEY_CTX *dst, EVP_PKEY_CTX *src);
 extern int hsm_engine_pkey_ec_sign(EVP_PKEY_CTX *ctx,
                                          unsigned char *sig, size_t *siglen,
                                          const unsigned char *tbs,

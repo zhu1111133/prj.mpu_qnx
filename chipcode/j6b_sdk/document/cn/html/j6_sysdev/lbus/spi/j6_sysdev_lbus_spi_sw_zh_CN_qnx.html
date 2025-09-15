@@ -46,10 +46,10 @@
   
   
   
-    <title>7.2.3. SPI 软件说明</title>
+    <title>8.2.3. SPI 软件说明</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -65,8 +65,8 @@
     <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
-    <link rel="next" title="7.2.4. SPI 验证及调试" href="j6_sysdev_lbus_spi_debug_zh_CN.html" />
-    <link rel="prev" title="7.2.2. SPI 硬件说明" href="j6_sysdev_lbus_spi_hw_zh_CN.html" />
+    <link rel="next" title="8.2.4. SPI 验证及调试" href="j6_sysdev_lbus_spi_debug_zh_CN.html" />
+    <link rel="prev" title="8.2.2. SPI 硬件说明" href="j6_sysdev_lbus_spi_hw_zh_CN.html" />
   
    
 
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 7.2.3. SPI 软件说明 </span>
+          <span class="md-header-nav__topic"> 8.2.3. SPI 软件说明 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -162,8 +162,8 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X系统软件开发手册</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">7. </span>低速总线</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">7.2. </span>SPI</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">8. </span>低速总线</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">8.2. </span>SPI</a></li>
       </ul>
     </div>
   </nav>
@@ -242,38 +242,45 @@
     <li class="md-nav__item">
     
     
-      <a href="../../soc/index.html" class="md-nav__link">6. SoC</a>
+      <a href="../../ota/index.html" class="md-nav__link">6. OTA</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">7. 低速总线</a>
+      <a href="../../soc/index.html" class="md-nav__link">7. SoC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">8. 低速总线</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
-      <a href="../i2c/index.html" class="md-nav__link">7.1. I2C</a>
+      <a href="../i2c/index.html" class="md-nav__link">8.1. I2C</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">7.2. SPI</a>
+      <a href="index.html" class="md-nav__link">8.2. SPI</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_lbus_spi_introduce_zh_CN.html" class="md-nav__link">7.2.1. 介绍</a>
+      <a href="j6_sysdev_lbus_spi_introduce_zh_CN.html" class="md-nav__link">8.2.1. 介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_lbus_spi_hw_zh_CN.html" class="md-nav__link">7.2.2. SPI 硬件说明</a>
+      <a href="j6_sysdev_lbus_spi_hw_zh_CN.html" class="md-nav__link">8.2.2. SPI 硬件说明</a>
       
     
     </li>
@@ -281,21 +288,21 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 7.2.3. SPI 软件说明 </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 8.2.3. SPI 软件说明 </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">7.2.3. SPI 软件说明</a>
+      <a href="#" class="md-nav__link md-nav__link--active">8.2.3. SPI 软件说明</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-lbus-spi-j6-sysdev-lbus-spi-sw-zh-cn-qnx--page-root" class="md-nav__link">7.2.3. SPI 软件说明</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-lbus-spi-j6-sysdev-lbus-spi-sw-zh-cn-qnx--page-root" class="md-nav__link">8.2.3. SPI 软件说明</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">7.2.3.1. 软件构架图</a>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">8.2.3.1. 软件构架图</a>
         </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">7.2.3.2. SPI 相关代码位置</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">8.2.3.2. SPI 相关代码位置</a>
         </li>
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">7.2.3.3. SPI 设备配置说明</a>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">8.2.3.3. SPI 设备配置说明</a>
         </li></ul>
             </nav>
         </li>
@@ -307,7 +314,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_lbus_spi_debug_zh_CN.html" class="md-nav__link">7.2.4. SPI 验证及调试</a>
+      <a href="j6_sysdev_lbus_spi_debug_zh_CN.html" class="md-nav__link">8.2.4. SPI 验证及调试</a>
       
     
     </li></ul>
@@ -316,7 +323,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../uart/index.html" class="md-nav__link">7.3. UART</a>
+      <a href="../uart/index.html" class="md-nav__link">8.3. UART</a>
       
     
     </li></ul>
@@ -325,70 +332,70 @@
     <li class="md-nav__item">
     
     
-      <a href="../../eth/index.html" class="md-nav__link">8. ETH</a>
+      <a href="../../eth/index.html" class="md-nav__link">9. ETH</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../hbmem/index.html" class="md-nav__link">9. HBMEM</a>
+      <a href="../../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../ipc/index.html" class="md-nav__link">10. IPC</a>
+      <a href="../../ipc/index.html" class="md-nav__link">11. IPC</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../timesync/index.html" class="md-nav__link">11. 时间同步方案</a>
+      <a href="../../timesync/index.html" class="md-nav__link">12. 时间同步方案</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../exposure_sync/index.html" class="md-nav__link">12. 曝光同步</a>
+      <a href="../../exposure_sync/index.html" class="md-nav__link">13. 曝光同步</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../bpu/index.html" class="md-nav__link">13. BPU</a>
+      <a href="../../bpu/index.html" class="md-nav__link">14. BPU</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../storage/index.html" class="md-nav__link">14. 存储</a>
+      <a href="../../storage/index.html" class="md-nav__link">15. 存储</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../log/index.html" class="md-nav__link">15. Log系统介绍</a>
+      <a href="../../log/index.html" class="md-nav__link">16. Log系统介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../initrc/index.html" class="md-nav__link">16. Initrc介绍</a>
+      <a href="../../initrc/index.html" class="md-nav__link">17. Initrc介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../board_id/index.html" class="md-nav__link">17. Board Id</a>
+      <a href="../../board_id/index.html" class="md-nav__link">18. Board Id</a>
       
     
     </li></ul>
@@ -418,7 +425,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -436,13 +464,13 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-lbus-spi-j6-sysdev-lbus-spi-sw-zh-cn-qnx--page-root" class="md-nav__link">7.2.3. SPI 软件说明</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-lbus-spi-j6-sysdev-lbus-spi-sw-zh-cn-qnx--page-root" class="md-nav__link">8.2.3. SPI 软件说明</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">7.2.3.1. 软件构架图</a>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">8.2.3.1. 软件构架图</a>
         </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">7.2.3.2. SPI 相关代码位置</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">8.2.3.2. SPI 相关代码位置</a>
         </li>
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">7.2.3.3. SPI 设备配置说明</a>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">8.2.3.3. SPI 设备配置说明</a>
         </li></ul>
             </nav>
         </li>
@@ -456,9 +484,9 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="spi">
-<h1 id="j6-sysdev-lbus-spi-j6-sysdev-lbus-spi-sw-zh-cn-qnx--page-root"><span class="section-number">7.2.3. </span>SPI 软件说明<a class="headerlink" href="#j6-sysdev-lbus-spi-j6-sysdev-lbus-spi-sw-zh-cn-qnx--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-sysdev-lbus-spi-j6-sysdev-lbus-spi-sw-zh-cn-qnx--page-root"><span class="section-number">8.2.3. </span>SPI 软件说明<a class="headerlink" href="#j6-sysdev-lbus-spi-j6-sysdev-lbus-spi-sw-zh-cn-qnx--page-root" title="Link to this heading">¶</a></h1>
 <section id="id1">
-<h2 id="id1"><span class="section-number">7.2.3.1. </span>软件构架图<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<h2 id="id1"><span class="section-number">8.2.3.1. </span>软件构架图<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <img alt="../../../_images/image03_01_zh_CN_qnx.png" class="align-center" src="../../../_images/image03_01_zh_CN_qnx.png"/>
 <html xmlns="http://www.w3.org/1999/xhtml"><head></head><body><center>
 <p>图3-1 SPI软件架构图</p>
@@ -477,7 +505,7 @@ driver的适配层，对下层定义了一组driver层需要实现的接口，�
 </ul>
 </section>
 <section id="id2">
-<h2 id="id2"><span class="section-number">7.2.3.2. </span>SPI 相关代码位置<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<h2 id="id2"><span class="section-number">8.2.3.2. </span>SPI 相关代码位置<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <p>spi驱动相关代码放在<strong>$project/hardware/bsp-qnx/src/hardware/spi/dwc</strong>目录下</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>hardware/bsp-qnx/src/hardware/spi/dwc/
 ├── aarch64
@@ -502,7 +530,7 @@ driver的适配层，对下层定义了一组driver层需要实现的接口，�
 </div>
 </section>
 <section id="id3">
-<h2 id="id3"><span class="section-number">7.2.3.3. </span>SPI 设备配置说明<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<h2 id="id3"><span class="section-number">8.2.3.3. </span>SPI 设备配置说明<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/etc/system/config/spi/spi.conf = {
 # See spi-template.conf or SDP docs for a full description of the configuration fields.
 
@@ -565,7 +593,7 @@ word_width=8
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="j6_sysdev_lbus_spi_hw_zh_CN.html" title="7.2.2. SPI 硬件说明"
+            <a href="j6_sysdev_lbus_spi_hw_zh_CN.html" title="8.2.2. SPI 硬件说明"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -574,17 +602,17 @@ word_width=8
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">7.2.2. </span>SPI 硬件说明 </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">8.2.2. </span>SPI 硬件说明 </span>
               </div>
             </a>
           
           
-            <a href="j6_sysdev_lbus_spi_debug_zh_CN.html" title="7.2.4. SPI 验证及调试"
+            <a href="j6_sysdev_lbus_spi_debug_zh_CN.html" title="8.2.4. SPI 验证及调试"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">7.2.4. </span>SPI 验证及调试 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">8.2.4. </span>SPI 验证及调试 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

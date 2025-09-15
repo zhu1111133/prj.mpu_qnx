@@ -11,6 +11,7 @@
 
 #define SHIFT_16 16u
 #define SHIFT_8 8u
+#define SHIFT_4 4u
 #define MASK_8 0xffu
 
 #define PASSWD_KEY		(0x95F2D303u)
