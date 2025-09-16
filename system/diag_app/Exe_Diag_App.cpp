@@ -376,8 +376,15 @@ static void *ipc_tx_pthread(void *argv)
     const char *json_path = g_ctx.ipcfhal_config;
     th_arg_t* arg = (th_arg_t*)argv;
     uint8_t tx_data[30] = {0};
-    uint32_t fail_cnt = 0u;
     uint32_t test_mode_value = 1; // test mode value
+    uint32_t fail_cnt = 0u;
+    
+    // Timeout configuration
+    const uint32_t timeout_ms = 5000; //5 second timeout
+    const uint32_t sleep_interval_ms = 100; //Check every 100ms
+    uint32_t elapsed_time_ms = 0;
+    uint8_t current_request;
+    printf("Thread[%d] Processing request: 0x%02X\n", arg->num, current_request);
 
     printf("Thread[%d] TX thread started on channel: %s\n", arg->num, arg->device);
 
@@ -416,18 +423,32 @@ static void *ipc_tx_pthread(void *argv)
         return NULL;
     }
 
-    printf("Thread[%d] TX thread initialized and waiting for requests...\n", arg->num);
+    printf("Thread[%d] TX thread initialized. Waiting for requests (timeout: %ums)...\n", 
+           arg->num, timeout_ms);
 
     while (g_thread_running) {
-        // Wait for send request from RX thread
-        while (g_thread_running && g_send_requested == 0) {
-            usleep(100000); // sleep for 0.1 seconds
-            printf("g_send_requested[%d] g_send_requested[%d] TX thread in while loop\n", g_send_requested.load(), g_thread_running);
+        elapsed_time_ms = 0; //reset timeout for each requested cycle
+        
+        // waiting for send request from RX thread with timeout instead of continuous while loop
+        while (g_thread_running && g_send_requested == 0 && elapsed_time_ms < timeout_ms) {
+            usleep(sleep_interval_ms * 1000); //converting  ms to microseconds
+            elapsed_time_ms += sleep_interval_ms;
+            
+            if (elapsed_time_ms % 1000 == 0) { //Printing every second
+                printf("Thread[%d] Waiting for request... (%ums/%ums elapsed)\n", 
+                       arg->num, elapsed_time_ms, timeout_ms);
+            }
+        }
+
+        // Check if timeout occurred
+        if (elapsed_time_ms >= timeout_ms && g_send_requested == 0) {
+            printf("Thread[%d] Timeout waiting for request after %ums\n", 
+                   arg->num, timeout_ms);
+            continue; //waiting for next request from MCU
         }
 
         if (!g_thread_running) {
             break;
-            printf("TX thread not running/exit from while loop\n");
         }
 
         uint8_t current_request = g_send_requested.load();
@@ -468,14 +489,13 @@ static void *ipc_tx_pthread(void *argv)
                 fail_cnt++;
             } else {
                 printf("Thread[%d] Sent: %s\n", arg->num, tx_data);
-                printf("sent successfully\n");
             }
         }
 
-        //reset the flag for next request
+        //resetting the flag to 0 for next request
         g_send_requested = 0;
         
-        //added small delay 
+        //small delay to prevent busy waiting
         usleep(10000);
     }
 
