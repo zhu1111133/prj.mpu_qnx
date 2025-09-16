@@ -378,9 +378,8 @@ static void *ipc_tx_pthread(void *argv)
     uint8_t tx_data[30] = {0};
     uint32_t fail_cnt = 0u;
     uint32_t test_mode_value = 1; // test mode value
-    bool status_sent = false; // MPU To MCU status flag check
 
-    printf("Thread[%d] started on channel: %s\n", arg->num, arg->device);
+    printf("Thread[%d] TX thread started on channel: %s\n", arg->num, arg->device);
 
     // Initialize socket for ioctl
     int fd = socket(AF_INET, SOCK_DGRAM, 0);
@@ -417,55 +416,75 @@ static void *ipc_tx_pthread(void *argv)
         return NULL;
     }
 
-    // setting test mode value
-    int set_ret = set_test_mode(fd, test_mode_value);
-    if (g_send_requested == 0x01){
-        if (set_ret < 0){
-            printf("Thread[%d] Failed to set test mode: %d\n", arg->num, set_ret);
-            snprintf((char*)tx_data, sizeof(tx_data), "TestModeSetError:%d", set_ret);
-        } 
-        else{
-            printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, test_mode_value);
+    printf("Thread[%d] TX thread initialized and waiting for requests...\n", arg->num);
+
+    while (g_thread_running) {
+        // Wait for send request from RX thread
+        while (g_thread_running && g_send_requested == 0) {
+            usleep(100000); // sleep for 0.1 seconds
+            printf("g_send_requested[%d] g_send_requested[%d] TX thread in while loop\n", g_send_requested.load(), g_thread_running);
         }
-    }
-    else if (g_send_requested == 0x02){
-        // reading link status information after setting test mode
-        uint32_t link_status = 0;
-        int link_status_ret = read_link_status(fd, &link_status);
-        if (link_status_ret < 0) {
-            snprintf((char*)tx_data, sizeof(tx_data), "TestMode:%u, LinkStatusError:%d", 
-                 test_mode_value, link_status_ret);
-        } 
-        else {
-            snprintf((char*)tx_data, sizeof(tx_data), "TestMode:%u, LinkStatus:%u", 
-                     test_mode_value, link_status);
-            printf("Thread[%d] Link status read successfully: %u\n", arg->num, link_status);
+
+        if (!g_thread_running) {
+            break;
+            printf("TX thread not running/exit from while loop\n");
         }
-    }
-    else{
-        // do nothing
+
+        uint8_t current_request = g_send_requested.load();
+        printf("Thread[%d] Processing request: 0x%02X\n", arg->num, current_request);
+
+        memset(tx_data, 0, sizeof(tx_data));
+
+        if (current_request == 0x01) {
+            //link status
+            uint32_t link_status = 0;
+            int link_status_ret = read_link_status(fd, &link_status);
+            
+            if (link_status_ret < 0) {
+                snprintf((char*)tx_data, sizeof(tx_data), "LinkStatusError:%d", link_status_ret);
+                printf("Thread[%d] Link status read failed: %d\n", arg->num, link_status_ret);
+            } else {
+                snprintf((char*)tx_data, sizeof(tx_data), "LinkStatus:%u", link_status);
+                printf("Thread[%d] Link status read successfully: %u\n", arg->num, link_status);
+            }
+            
+        } else if (current_request == 0x02) {
+            //test mode
+            int set_ret = set_test_mode(fd, test_mode_value);
+            if (set_ret < 0) {
+                snprintf((char*)tx_data, sizeof(tx_data), "TestModeSetError:%d", set_ret);
+                printf("Thread[%d] Failed to set test mode: %d\n", arg->num, set_ret);
+            } else {
+                snprintf((char*)tx_data, sizeof(tx_data), "TestModeSetSuccess:%u", test_mode_value);
+                printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, test_mode_value);
+            }
+        }
+
+        // Send the response
+        if (strlen((char*)tx_data) > 0) {
+            ret = hb_ipcfhal_send(tx_data, strlen((char*)tx_data), &ipcf_ch);
+            if (ret < 0) {
+                printf("Thread[%d] TX send failed, ret = %d\n", arg->num, ret);
+                fail_cnt++;
+            } else {
+                printf("Thread[%d] Sent: %s\n", arg->num, tx_data);
+                printf("sent successfully\n");
+            }
+        }
+
+        //reset the flag for next request
+        g_send_requested = 0;
+        
+        //added small delay 
+        usleep(10000);
     }
 
-    // send the both the message on the TX channel
-    ret = hb_ipcfhal_send(tx_data, strlen((char*)tx_data), &ipcf_ch);
-    if (ret < 0) {
-        printf("Thread[%d] TX send failed, ret = %d\n", arg->num, ret);
-        fail_cnt++;
-    } else {
-        printf("Thread[%d] Sent on channel %s: %s\n", arg->num, arg->device, tx_data);
-        status_sent = true;
-    }
-
-    // waiting flag from Rx thread 
-    while (g_thread_running && g_send_requested == 0) {
-        usleep(100000); // sleep for 0.1seconds 
-    }
-
+    printf("Thread[%d] TX thread shutting down\n", arg->num);
     close(fd);
     hb_ipcfhal_deinit(&ipcf_ch);
     arg->is_running = false;
-    printf("Thread[%d] TX finished on channel %s, fail_cnt=%u\n", 
-           arg->num, arg->device, fail_cnt);
+    
+    printf("Thread[%d] TX thread finished, total fail_cnt=%u\n", arg->num, fail_cnt);
     return NULL;
 }
 
@@ -482,13 +501,25 @@ static void start_rx()
     g_thread_arg[0].num = 0;
     g_thread_arg[0].is_running = true;
     g_thread_arg[0].device = chan_name[0];
-    pthread_create(&g_thread_tid[0], NULL, ipc_rx_pthread, &g_thread_arg[0]);
+    int ret1 = pthread_create(&g_thread_tid[0], NULL, ipc_rx_pthread, &g_thread_arg[0]);
+
+    if (ret1 != 0) {
+        printf("RX thread creation failed! Error: %d\n", ret1);
+    } else {
+        printf("RX thread created successfully with ID: %lu\n", g_thread_tid[0]);
+    }
 
     // TX thread for "cpu2mcu_ins4ch3"
     g_thread_arg[1].num = 1;
     g_thread_arg[1].is_running = true;
     g_thread_arg[1].device = chan_name[1];
-    pthread_create(&g_thread_tid[1], NULL, ipc_tx_pthread, &g_thread_arg[1]);
+    int ret2 = pthread_create(&g_thread_tid[1], NULL, ipc_tx_pthread, &g_thread_arg[1]);
+
+    if (ret2 != 0) {
+        printf("TX thread creation failed! Error: %d\n", ret2);
+    } else {
+        printf("TX thread created successfully with ID: %lu\n", g_thread_tid[1]);
+    }
 }
 
 namespace Executable
