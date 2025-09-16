@@ -17,7 +17,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
 
 
 install(TARGETS ${PROJECT_NAME} 
-    DESTINATION /${INSTALL_PATH}/opt/app/pkgmanager/bin
+    DESTINATION /${INSTALL_PATH}/opt/app/ota_app/pkg_manager/bin
     COMPONENT ${PROJECT_NAME}  
     PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE
 )
