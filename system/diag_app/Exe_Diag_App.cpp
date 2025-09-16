@@ -158,17 +158,17 @@ static int set_test_mode(int fd, uint32_t test_mode_value)
 }
 
 // Function to read link status
-static int read_link_status(int fd, uint8_t* link_status)
+static int read_link_status(int fd, char link_status)
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
     strncpy(ifd.ifd_name, "dwceqos1", IFNAMSIZ);
     ifd.ifd_cmd = DWCEQOS_CMD_LINKSTATUS;
-    ifd.ifd_len = sizeof(uint8_t);
-    ifd.ifd_data = link_status;
+    ifd.ifd_len = sizeof(char);
+    ifd.ifd_data = &link_status;
 
-    // Use SIOCGDRVSPEC for GET operations (read)
-    return ioctl(fd, SIOCGDRVSPEC, &ifd);
+    // Use SIOCGDRVSPEC for SET operations
+    return ioctl(fd, SIOCSDRVSPEC, &ifd);
 }
 
 static void *ipc_rx_pthread(void *argv)
@@ -458,8 +458,8 @@ static void *ipc_tx_pthread(void *argv)
 
         if (current_request == 0x01) {
             //link status
-            uint8_t link_status = 0;
-            uint8_t link_status_ret = read_link_status(fd, &link_status);
+            char link_status = 0;
+            uint8_t link_status_ret = read_link_status(fd, link_status);
             
             if (link_status_ret < 0) {
                 snprintf((char*)tx_data, sizeof(tx_data), "LinkStatusError:%d", link_status_ret);
