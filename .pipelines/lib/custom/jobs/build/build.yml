@@ -135,6 +135,15 @@ steps:
     replaceExistingArchive: true
 
 - task: ArchiveFiles@2
+  displayName: Archive xmodem_tools
+  inputs:
+    rootFolderOrFile: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product/xmodem_tools'
+    archiveType: 'tar'
+    tarCompression: 'gz'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/xmodem_tools.tar.gz'
+    replaceExistingArchive: true
+
+- task: ArchiveFiles@2
   displayName: Archive boschadpter build folder
   inputs:
     rootFolderOrFile: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter'
