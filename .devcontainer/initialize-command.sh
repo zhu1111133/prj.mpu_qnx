@@ -28,6 +28,7 @@ mkdir -p ~/.$REPO_PROJECT/commandhistory.d
 mkdir -p ~/.$REPO_PROJECT/pre-commit-cache
 
 mkdir -p ~/.$REPO_PROJECT/commandhistory.d/$REPO_NAME
+mkdir -p ${CONAN_USER_HOME:-/home/${USER}/}.conan
 mkdir -p ${CONAN_HOME:-/home/${USER}/.conan2}
 mkdir -p ${CONAN_USER_HOME:-/home/${USER}/}.conan_debugging
 touch ~/.$REPO_PROJECT/zsh-history
