@@ -31,8 +31,22 @@ steps:
 - ${{ if ne(parameters.VARIANT.build.setup_env, 'none') }}:
   - template: ${{ parameters.VARIANT.build.setup_env }}
 
+- task: Cache@2
+  inputs:
+    key: '"ccache" | "$(Agent.OS)" | "$(Build.SourceBranchName)" | "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/.ccache/ccache.conf"'
+    restoreKeys: |
+      "ccache" | "$(Agent.OS)" | "$(Build.SourceBranchName)"
+      "ccache" | "$(Agent.OS)"
+      "ccache"
+    path: "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/.ccache"
+    cacheHitVar: CACHE_RESTORED
+  displayName: 'Cache .ccache folder for branch $(Build.SourceBranchName)'
+
 - bash: |
     set -exo pipefail
+    if [ "$CACHE_RESTORED" = "true" ]; then
+      ls -la $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/.ccache
+    fi
     $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
   displayName: Build ${{ parameters.VARIANT.name }}
   env:
@@ -41,10 +55,29 @@ steps:
 
 - bash: |
     set -exo pipefail
+    # Combine all compile_commands.json files into one using the script
+    $(COMPILE_COMMANDS_COMBINE_SCRIPT) "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages" "$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
+  displayName: Combine all compile_commands.json files inside boschadpter into one for coverity
+  continueOnError: true
+
+- bash: |
+    set -eo pipefail
+    echo Coverity analysis for variant_${{ parameters.VARIANT.name }}
+    # Activate qnx compiler
+    export FLEXLM_TIMEOUT=3000000 
+    source chipcode/j6b_sdk/build_tools/Compiler/qnx800/qnxsdp-env.sh
+    source /opt/python/sofa-cli/bin/activate
+    $(cli_command) coverity full ${{ parameters.VARIANT.name }} --analyze-only --cli-config-path $(cli_config_path) --server-checks --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
+  displayName: Coverity full check ${{ parameters.VARIANT.name }}
+  continueOnError: true
+
+- bash: |
+    set -exo pipefail
     # Search and replace in all compile_commands.json files in the chipcode directory
     find $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
       echo "Processing: $file"
-      sed -i 's|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g' "$file"
+      # sed -i '/\.dir\/$(Build.Repository.LocalPath)/!s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g' "$file"
+      sed -i "s|.dir/*$(Build.Repository.LocalPath)|###TEMP###|g; s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g; s|###TEMP###|.dir$(Build.Repository.LocalPath)|g" "$file"
     done
   displayName: Replace current agent directory in compile_commands.json boschadpter components with placeholder
   continueOnError: true
@@ -53,20 +86,21 @@ steps:
     set -exo pipefail
     # Combine all compile_commands.json files into one using the script
     $(COMPILE_COMMANDS_COMBINE_SCRIPT) "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
-  displayName: Combine all compile_commands.json files inside boschadpter into one
+  displayName: Combine all compile_commands.json files inside boschadpter into one for archiving
   continueOnError: true
 
 - bash: |
     set -exo pipefail
     # Combine all build log files using the script
     
-    # Find the latest datetime folder in log directory
+    # Find the oldest datetime folder in log directory, in a build it usually have 2 logs folder, the build log and packing image log.
+    # The build log has older timestamp than the packing image log folder, that why we find the oldest one.
     LOG_BASE_DIR="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/log"
-    LATEST_LOG_DIR=$(find "$LOG_BASE_DIR" -maxdepth 1 -type d -name "[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]" | sort | tail -1)
+    BUILD_LOG_DIR=$(find "$LOG_BASE_DIR" -maxdepth 1 -type d -name "[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]" | sort | head -1)
     
-    if [ -n "$LATEST_LOG_DIR" ]; then
-      echo "Found latest log directory: $LATEST_LOG_DIR"
-      INPUT_DIR="$LATEST_LOG_DIR/boschadpter/packages"
+    if [ -n "$BUILD_LOG_DIR" ]; then
+      echo "Found build log directory: $BUILD_LOG_DIR"
+      INPUT_DIR="$BUILD_LOG_DIR/boschadpter/packages"
       if [ -d "$INPUT_DIR" ]; then
         echo "Using input directory: $INPUT_DIR"
         $(LOG_COMBINE_SCRIPT) "$INPUT_DIR" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compiler_warning_boschadpter.log"
@@ -78,7 +112,7 @@ steps:
       echo "Warning: No datetime folders found in $LOG_BASE_DIR"
       exit 1
     fi
-  displayName: Combine all latest boschadpter build log files
+  displayName: Combine all boschadpter build log files
   continueOnError: true
 
 - script: |
@@ -101,14 +135,20 @@ steps:
     replaceExistingArchive: true
 
 - task: ArchiveFiles@2
-  displayName: Archive xmodem_tools
+  displayName: Archive boschadpter build folder
   inputs:
-    rootFolderOrFile: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product/xmodem_tools'
-    archiveType: 'tar'
-    tarCompression: 'gz'
-    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/xmodem_tools.tar.gz'
+    rootFolderOrFile: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter'
+    archiveType: 'zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/boschadpter.zip'
     replaceExistingArchive: true
 
+- task: ArchiveFiles@2
+  displayName: Archive coverity project
+  inputs:
+    rootFolderOrFile: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/coverity'
+    archiveType: 'zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/coverity.zip'
+    replaceExistingArchive: true
 
 - task: CopyFiles@2
   displayName: Copy build artifacts
@@ -116,6 +156,8 @@ steps:
     SourceFolder: $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64
     Contents: |
       log/**/*
+      build/boschadpter/packages/**/*.json
+      build/boschadpter/packages/**/*.log
     TargetFolder: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
     preserveTimestamp: true
   condition: eq(variables.BUILD_LOG_EXISTS, 'true')
