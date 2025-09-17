@@ -1,0 +1,109 @@
+{
+    "name": "AllTests",
+    "tests": 10,
+    "failures": 1,
+    "errors": 1,
+    "skipped": 0,
+    "time": 1.506,
+    "testsuite": [
+        {
+            "name": "LongEmergencyAdas_Request",
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0,
+            "timestamp": "2025-02-03T18:31:03.009",
+            "time": 1.019,
+            "tests": 4,
+            "testcase": [
+                {
+                    "classname": "LongEmergencyAdas_Request",
+                    "name": "TEST_CASE_SW___LongEmergencyAdas_Request_1",
+                    "timestamp": "2025-02-03T18:31:03.009",
+                    "time": 0.01
+                },
+                {
+                    "classname": "LongEmergencyAdas_Request",
+                    "name": "TEST_CASE_SW___LongEmergencyAdas_Request_2",
+                    "timestamp": "2025-02-03T18:31:03.009",
+                    "time": 0.01
+                },
+                {
+                    "classname": "LongEmergencyAdas_Request",
+                    "name": "TEST_CASE_SW___LongEmergencyAdas_Request_3",
+                    "timestamp": "2025-02-03T18:31:03.009",
+                    "time": 0.01
+                },
+                {
+                    "classname": "LongEmergencyAdas_Request",
+                    "name": "TEST_CASE_SW___LongEmergencyAdas_Request_4",
+                    "timestamp": "2025-02-03T18:31:03.009",
+                    "time": 0.01
+                }
+            ]
+        },
+        {
+            "name": "LongEmergencyAdas_NegativeDistanceToBorder",
+            "errors": 1,
+            "failures": 0,
+            "skipped": 0,
+            "timestamp": "2025-02-03T18:31:05.309",
+            "time": 1.019,
+            "tests": 4,
+            "testcase": [
+                {
+                    "classname": "LongEmergencyAdas_NegativeDistanceToBorder",
+                    "name": "TEST_CASE_SW___LongEmergencyAdas_NegativeDistanceToBorder_1",
+                    "timestamp": "2025-02-03T18:31:05.309",
+                    "time": 0.01,
+                    "error": [
+                        "ArithmeticError: Division by zero."
+                    ]
+                },
+                {
+                    "classname": "LongEmergencyAdas_NegativeDistanceToBorder",
+                    "name": "TEST_CASE_SW___LongEmergencyAdas_NegativeDistanceToBorder_2",
+                    "timestamp": "2025-02-03T18:31:05.309",
+                    "time": 0.01
+                },
+                {
+                    "classname": "LongEmergencyAdas_NegativeDistanceToBorder",
+                    "name": "TEST_CASE_SW___LongEmergencyAdas_NegativeDistanceToBorder_3",
+                    "timestamp": "2025-02-03T18:31:05.309",
+                    "time": 0.01
+                },
+                {
+                    "classname": "LongEmergencyAdas_NegativeDistanceToBorder",
+                    "name": "TEST_CASE_SW___LongEmergencyAdas_NegativeDistanceToBorder_4",
+                    "timestamp": "2025-02-03T18:31:05.309",
+                    "time": 0.01
+                }
+            ]
+        },
+        {
+            "name": "LongEmergencyAdas_AvoidViolationWithBorder",
+            "errors": 0,
+            "failures": 1,
+            "skipped": 0,
+            "timestamp": "2025-02-03T18:31:07.144",
+            "time": 1.105,
+            "tests": 2,
+            "testcase": [
+                {
+                    "classname": "LongEmergencyAdas_AvoidViolationWithBorder",
+                    "name": "TEST_CASE_SW___LongEmergencyAdas_AvoidViolationWithBorder_2",
+                    "timestamp": "2025-02-03T18:31:07.144",
+                    "time": 0.013,
+                    "failure": [
+                        "Error: Something wrong."
+                    ]
+                },
+                {
+                    "classname": "LongEmergencyAdas_AvoidViolationWithBorder",
+                    "name": "TEST_CASE_SW___LongEmergencyAdas_AvoidViolationWithBorder_3",
+                    "timestamp": "2025-02-03T18:31:07.144",
+                    "time": 0.013
+                }
+            ]
+        }
+    ]
+}
