@@ -265,6 +265,14 @@ static void *ipc_rx_pthread(void *argv)
                 g_send_requested = 0x02;
                 printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
             }
+            else if (mcu_flag == 0x03){
+                g_send_requested = 0x03;
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
+            }
+            else
+            {
+                //nothing
+            }
         }
 
         if (rx_cnt <= 100)
