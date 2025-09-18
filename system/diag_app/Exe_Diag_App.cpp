@@ -57,8 +57,9 @@
 #define SMP_RUN_TIME        (600u)/**< sample run time, unit: s*/
 
 // Define the custom ioctl commands
-#define DWCEQOS_CMD_TESTMODE   1000  // Write command
-#define DWCEQOS_CMD_LINKSTATUS 1006  // Read command
+#define DWCEQOS_CMD_TESTMODE   1000  // write command
+#define DWCEQOS_CMD_LINKSTATUS 1006  // write command
+#define DWCEQOS_CMD_SQI 1007 // write command
 
 static bool g_thread_running = false;
 static std::atomic<std::uint8_t> g_send_requested{0};
@@ -167,9 +168,24 @@ static int read_link_status(int fd, char link_status)
     ifd.ifd_len = sizeof(char);
     ifd.ifd_data = &link_status;
 
-    // Use SIOCGDRVSPEC for SET operations
+    // Use SIOCSDRVSPEC for SET operations
     return ioctl(fd, SIOCSDRVSPEC, &ifd);
 }
+
+// Function to read SQI status
+static int read_SQI_status(int fd, char SQI_status)
+{
+    struct ifdrv ifd;
+    memset(&ifd, 0, sizeof(ifd));
+    strncpy(ifd.ifd_name, "dwceqos1", IFNAMSIZ);
+    ifd.ifd_cmd = DWCEQOS_CMD_SQI;
+    ifd.ifd_len = sizeof(char);
+    ifd.ifd_data = &SQI_status;
+
+    // Use SIOCSDRVSPEC for SET operations
+    return ioctl(fd, SIOCSDRVSPEC, &ifd);
+}
+
 
 static void *ipc_rx_pthread(void *argv)
 {
@@ -377,6 +393,8 @@ static void *ipc_tx_pthread(void *argv)
     th_arg_t* arg = (th_arg_t*)argv;
     uint8_t tx_data[30] = {0};
     uint32_t test_mode_value = 1; // test mode value
+    char link_status;
+    char SQI_status;
     uint32_t fail_cnt = 0u;
     
     // Timeout configuration
@@ -458,14 +476,12 @@ static void *ipc_tx_pthread(void *argv)
 
         if (current_request == 0x01) {
             //link status
-            char link_status = 0;
             uint8_t link_status_ret = read_link_status(fd, link_status);
-            
             if (link_status_ret < 0) {
-                snprintf((char*)tx_data, sizeof(tx_data), "LinkStatusError:%d", link_status_ret);
+                snprintf((char*)tx_data, sizeof(tx_data), "LF:%d", link_status_ret);
                 printf("Thread[%d] Link status read failed: %d\n", arg->num, link_status_ret);
             } else {
-                snprintf((char*)tx_data, sizeof(tx_data), "LinkStatus:%u", link_status);
+                snprintf((char*)tx_data, sizeof(tx_data), "LP:%u", link_status);
                 printf("Thread[%d] Link status read successfully: %u\n", arg->num, link_status);
             }
             
@@ -473,12 +489,25 @@ static void *ipc_tx_pthread(void *argv)
             //test mode
             int set_ret = set_test_mode(fd, test_mode_value);
             if (set_ret < 0) {
-                snprintf((char*)tx_data, sizeof(tx_data), "TestModeSetError:%d", set_ret);
+                snprintf((char*)tx_data, sizeof(tx_data), "TF:%d", set_ret);
                 printf("Thread[%d] Failed to set test mode: %d\n", arg->num, set_ret);
             } else {
-                snprintf((char*)tx_data, sizeof(tx_data), "TestModeSetSuccess:%u", test_mode_value);
+                snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", test_mode_value);
                 printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, test_mode_value);
             }
+        }else if (current_request == 0x03) {
+            //SQI mode
+            uint8_t set_ret = read_SQI_status(fd, SQI_status);
+            if (set_ret < 0) {
+                snprintf((char*)tx_data, sizeof(tx_data), "SF:%d", set_ret);
+                printf("Thread[%d] Failed to set SQI_status mode: %d\n", arg->num, set_ret);
+            } else {
+                snprintf((char*)tx_data, sizeof(tx_data), "SP:%u", SQI_status);
+                printf("Thread[%d] SQI_status mode set successfully to: %u\n", arg->num, SQI_status);
+            }
+        }
+        else{
+            //nothing
         }
 
         // Send the response
