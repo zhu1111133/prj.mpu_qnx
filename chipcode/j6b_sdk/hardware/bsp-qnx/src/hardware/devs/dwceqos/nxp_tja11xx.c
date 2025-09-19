@@ -521,7 +521,7 @@ void tja11xxphy_c45_soft_reset(struct mii_softc *phy)
 
 // 	return ret;
 // }
-
+#ifdef DV_TEST 
 int phytool_ioctl(struct ifnet *ifp, caddr_t data){
 
 	struct ifdrv *ifd = (struct ifdrv *)data;
@@ -651,3 +651,4 @@ int tja11xx_get_sqi(struct dwceqos_softc *sc, struct ifdrv *ifd){
 
 	return 0;
 }
+#endif

@@ -143,6 +143,7 @@ int tja11xxphy_service(struct mii_softc *, struct mii_data *, int);
 
 void tja11xxphy_status(struct mii_softc *);
 
+#ifdef DV_TEST 
 //phytool_ioctl
 int phytool_ioctl(struct ifnet *ifp, caddr_t data);
 
@@ -155,3 +156,4 @@ int tja11xx_get_link_status(struct dwceqos_softc *sc, struct ifdrv *ifd);
 
 //SQI
 int tja11xx_get_sqi(struct dwceqos_softc *sc, struct ifdrv *ifd);
+#endif

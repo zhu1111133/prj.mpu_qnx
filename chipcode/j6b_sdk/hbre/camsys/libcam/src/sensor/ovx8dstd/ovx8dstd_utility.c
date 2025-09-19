@@ -35,6 +35,8 @@
 #define CONFIG_INDEX_ALL ( \
 		AE_DISABLE | \
 		AWB_DISABLE | \
+		FLIP | \
+		MIRROR | \
 		EMBEDDED_MODE | \
 		EMBEDDED_DATA | \
 		TRIG_SHUTTER_SYNC | \
@@ -302,8 +304,22 @@ static int32_t sensor_config_index_test_pattern(sensor_info_t *sensor_info)
 static int32_t sensor_config_index_filp_setting(sensor_info_t *sensor_info)
 {
 	int32_t ret = RET_OK;
-	int32_t flip;
+	int32_t flip, val;
 	uint8_t sensor_addr = sensor_info->sensor_addr & SHIFT_8BIT;
+
+	val = hb_vin_i2c_read_reg16_data8(sensor_info->bus_num,
+					   sensor_addr, 0x4640U);
+	if (val < 0) {
+		vin_err("sensor %s read flip pattern setting error\n",
+			sensor_info->sensor_name);
+		return flip;
+	}
+	val |= BIT(1);
+	ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, sensor_addr,
+					   0x4640U, val);
+	if (ret < 0)
+		vin_err("sensor %s write flip pattern setting error\n",
+			sensor_info->sensor_name);
 
 	flip = hb_vin_i2c_read_reg16_data8(sensor_info->bus_num,
 					   sensor_addr, OV_MIRROR_FLIP);
@@ -725,8 +741,13 @@ static int32_t ovx8d_config_crop_feature(sensor_info_t *sensor_info)
 		start = (2176u / 2u) - (height / 2u);
 		ovx8d_crop_setting[15] = height >> 8u;  // height_h;
 		ovx8d_crop_setting[17] = height & 0xffu;  // height_l;
-		ovx8d_crop_setting[7] = start >> 8u;
-		ovx8d_crop_setting[9] = start & 0xffu;
+		if (sensor_info->config_index & FLIP) {
+			ovx8d_crop_setting[7] = 0;
+			ovx8d_crop_setting[9] = 4;
+		} else {
+			ovx8d_crop_setting[7] = start >> 8u;
+			ovx8d_crop_setting[9] = start & 0xffu;
+		}
 	} else if (crop_offset_x > 0 && crop_offset_y > 0) {
 		if (ALIGN_4(crop_offset_x) + width > 3856u - 8u) {
 			// (0x3810~1) <= (0x3804~5) - (0x3800~1) + 1 - 24 - (0x3808~9)
@@ -1060,7 +1081,10 @@ static int32_t sensor_param_init(sensor_info_t *sensor_info,
 		vin_dbg("sensor_emode_parse bayer_pattern get null,use default RGGB !\n");
 		bayer_pattern = BAYER_PATTERN_RGGB;
 	}
-	sensor_data_bayer_fill(&turning_data->sensor_data, 12, BAYER_START_B, bayer_pattern);
+	if (sensor_info->config_index & FLIP)
+		sensor_data_bayer_fill(&turning_data->sensor_data, 12, BAYER_START_GR, bayer_pattern);
+	else
+		sensor_data_bayer_fill(&turning_data->sensor_data, 12, BAYER_START_B, bayer_pattern);
 	if(sensor_info->sensor_mode == PWL_M) {
 		sensor_data_bits_fill(&turning_data->sensor_data, 24);
 	}
