@@ -9,11 +9,11 @@ else
     SCRIPT_PATH=$(dirname $(realpath $0))
 fi
 
-remote_name="mpc4-temp"
+remote_name="mpc4-develop"
 echo "Try adding remote for *upload* (proceed if failed intended)"
 if !(conan remote list | grep -q ${remote_name}) ; then
     echo "Adding remote"
-    conan remote add ${remote_name} https://artifactory-02.boschdevcloud.com/artifactory/api/conan/mpc4-conan-temp-local/
+    conan remote add ${remote_name} https://artifactory-02.boschdevcloud.com/artifactory/api/conan/mpc4-conan-development-local
     conan user -r ${remote_name} ${USER}@bosch.com
 fi
 
