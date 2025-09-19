@@ -55,9 +55,9 @@
 #define static_assert _Static_assert
 
 #include <sys/sysctl.h>
-
+#ifdef DV_TEST 
 #include "nxp_tja11xx.h"
-
+#endif
 #define	MAC_RESET_TIMEOUT			100
 #define	WATCHDOG_TIMEOUT_SECS			15
 #define DWCEQOS_DEFAULT_TX_REAP_INTERVAL	8
@@ -1140,8 +1140,10 @@ dwceqos_ioctl(struct ifnet *ifp, u_long cmd, caddr_t data)
 		error = dwceqos_ioctl_ifcap(ifp, ifr);
 		break;
 	case SIOCSDRVSPEC:
+#ifdef DV_TEST 
 		if(phytool_ioctl(ifp, data) == 0)
 			return 0;
+#endif
 	case SIOCGDRVSPEC:
 		ifd = (struct ifdrv *)data;
 		error = dwceqos_ptp_ioctl(sc, ifd);

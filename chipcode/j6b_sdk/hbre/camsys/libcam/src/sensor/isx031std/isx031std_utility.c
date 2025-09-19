@@ -152,6 +152,13 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 0,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
 	},
+	[HIRIGE_M24F190D4P0A2_S2R0T8E7] = {
+		.serial_addr = 0x40,		// serial i2c addr
+		.sensor_addr = 0x1a,		// sensor i2c addr
+		.eeprom_addr = 0x50,		// eeprom i2c addr
+		.serial_rclk_out = 1,		// 0: serial rclk disabl, 1: serial_rclk enable
+		.rclk_mfp = 4,
+	},
 };
 
 static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
@@ -167,6 +174,7 @@ static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
 	SENSOR_EMADD(BRANDY_M24F210D4P1A1_S2T8E5, "0.0.1", "NULL", "NULL", &emode_data[BRANDY_M24F210D4P1A1_S2T8E5]),
 	SENSOR_EMADD(LONGHORN_M24F201D4P2A2_S2R0T8E6, "0.0.1", "NULL", "NULL", &emode_data[LONGHORN_M24F201D4P2A2_S2R0T8E6]),
 	SENSOR_EMADD(HIKVISION_M24F217D4P0A2_S2R0T8E5O2, "0.0.1", "NULL", "NULL", &emode_data[HIKVISION_M24F217D4P0A2_S2R0T8E5O2]),
+	SENSOR_EMADD(HIRIGE_M24F190D4P0A2_S2R0T8E7, "0.0.1", "NULL", "NULL", &emode_data[HIRIGE_M24F190D4P0A2_S2R0T8E7]),	
 	SENSOR_EMEND(),
 };
 
