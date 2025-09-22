@@ -35,8 +35,8 @@ uv pip install --no-deps --no-build-isolation --offline \
 source /root/.local/build-python3-env/bin/activate
 if [ "$CONAN_HOME" = "~/.conan2" ]; then
     CONAN_HOME=${HOME}/.conan2 ${SCRIPTDIR}/setup_conan.sh
+elif [ "$CONAN_USER_HOME" = "~" ]; then
+    CONAN_USER_HOME=${HOME}/ ${SCRIPTDIR}/setup_conan.sh
 else
     ${SCRIPTDIR}/setup_conan.sh
 fi
-
-

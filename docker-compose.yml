@@ -84,7 +84,7 @@ services:
             # ccache
             - ${CCACHE_DIR:-/home/${USER}/.ccache}:${CCACHE_DIR:-/home/${USER}/.ccache}
             # conan
-            - ${CONAN_USER_HOME:-/home/${USER}}/.conan:${CONAN_USER_HOME:-/home/${USER}/}.conan
+            - ${CONAN_USER_HOME:-/home/${USER}}/.conan:${CONAN_USER_HOME:-/home/${USER}}/.conan
             - ${CONAN_HOME:-/home/${USER}/.conan2}:${CONAN_HOME:-/home/${USER}/.conan2}
             - ${CONAN_USER_HOME:-/home/${USER}}/.conan_debugging:${CONAN_USER_HOME:-/home/${USER}/}.conan_debugging
             # Bash
