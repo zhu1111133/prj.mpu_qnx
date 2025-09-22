@@ -136,7 +136,7 @@
                           <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/string</VALUE-DATA-TYPE-REF>
                         </PERSISTENCY-KEY-VALUE-PAIR>
                       </KEY-VALUE-PAIRS>
-                      <URI>/persist/VAR/updateInfo</URI>
+                      <URI>/data/vrte_dlt/data/vrte_dlt/persist/dv/dvDiagData</URI>
                     </PERSISTENCY-KEY-VALUE-STORAGE>
                     <PERSISTENCY-KEY-VALUE-STORAGE>
                       <SHORT-NAME>VariantSWC_vehicleInfo_PKVS</SHORT-NAME>
@@ -225,7 +225,7 @@
                           <VALUE-DATA-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/string</VALUE-DATA-TYPE-REF>
                         </PERSISTENCY-KEY-VALUE-PAIR>
                       </KEY-VALUE-PAIRS>
-                      <URI>/persist/VAR/vehicleInfo</URI>
+                      <URI>/data/vrte_dlt/persist/dv/dvDiagData</URI>
                     </PERSISTENCY-KEY-VALUE-STORAGE>
                     <PERSISTENCY-KEY-VALUE-STORAGE>
                       <SHORT-NAME>VariantSWC_aswInfo_PKVS</SHORT-NAME>

@@ -336,7 +336,7 @@
                           <N>3</N>
                         </PERSISTENCY-REDUNDANCY-M-OUT-OF-N>
                       </REDUNDANCY-HANDLINGS>
-                      <UPDATE-STRATEGY>DELETE</UPDATE-STRATEGY>
+                      <UPDATE-STRATEGY>KEEP-EXISTING</UPDATE-STRATEGY>
                       <VERSION>1.0.0-0</VERSION>
                       <FILES>
                         <PERSISTENCY-FILE>
@@ -352,7 +352,7 @@
                           <FILE-NAME>File_02</FILE-NAME>
                         </PERSISTENCY-FILE>
                       </FILES>
-                      <URI>/persist/FS/FileStorage1_R_Port</URI>
+                      <URI>/data/vrte_dlt/persist/FS/FileStorage1_R_Port</URI>
                     </PERSISTENCY-FILE-STORAGE>
                     <PERSISTENCY-FILE-STORAGE>
                       <SHORT-NAME>PsisServerSWC_FileStorage2_R_Port_PFS</SHORT-NAME>
@@ -383,7 +383,7 @@
                           <FILE-NAME>File_04</FILE-NAME>
                         </PERSISTENCY-FILE>
                       </FILES>
-                      <URI>/persist/FS/FileStorage2_R_Port</URI>
+                      <URI>/data/vrte_dlt/persist/FS/FileStorage2_R_Port</URI>
                     </PERSISTENCY-FILE-STORAGE>
                   </ELEMENTS>
                 </AR-PACKAGE>
