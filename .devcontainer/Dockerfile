@@ -57,6 +57,7 @@ RUN echo "#### current env variables ####" && \
     HISTFILE=/home/${DockerUSER}/commandhistory/.bash_history" && \
     # Create cache folder as user (otherwise it will be created as root when mounting ~/.cache/ccache)
     mkdir -p /home/${DockerUSER}/.cache && \
+    mkdir -p /home/${DockerUSER}/.conan && \
     mkdir -p /home/${DockerUSER}/.conan_download_cache && \
     mkdir -p /home/${DockerUSER}/commandhistory && \
     touch /home/${DockerUSER}/commandhistory/.bash_history && \

@@ -54,8 +54,11 @@ for remote in remotes:
         sys.exit(1)
 
     # Login to the Conan remote using the extracted credentials
-    # conan_options = ["conan", "remote", "login", "-p", password, remote_name, username]
-    conan_options = ["conan", "user", username, "-p", password, "-r", remote_name]
+    conan_options = []
+    if conan_major_version < 2:
+        conan_options = ["conan", "user", "-p", password, "-r", remote_name, username]
+    else:
+        conan_options = ["conan", "remote", "login", "-p", password, remote_name, username]
 
     # Check if dry run mode is enabled
     if os.getenv("DRY_RUN", "0") == "1":
