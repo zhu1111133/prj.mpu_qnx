@@ -1,0 +1,137 @@
+name: 📝 PR Template Orchestrator
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize]
+    branches:
+      - develop
+      - feature/*
+
+jobs:
+  set-pr-template:
+    runs-on: cx-mpc4
+    env:
+      DOCS_PATTERN: '\.(md|rst|adoc|txt)$|(^|/)docs?/|(^|/)(README|CONTRIBUTING|CHANGELOG|CODE_OF_CONDUCT)\.md$'
+      DOCS_HEADING: "## 👀 Review Protocol for Requirement and Implementation PRs"
+
+    steps:
+      - name: 📂 Get list of changed files (API way)
+        id: files
+        run: |
+          echo "🔎 Fetching changed files for PR #${{ github.event.pull_request.number }} ..."
+
+          API="https://github.boschdevcloud.com/api/v3"
+          REPO="${{ github.repository }}"
+          PR_NUM="${{ github.event.pull_request.number }}"
+
+          response=$(curl -s \
+            -H "Authorization: Bearer ${{ secrets.TECHNICAL_USER_TOKEN_GITHUB }}" \
+            -H "Accept: application/vnd.github.v3+json" \
+            "$API/repos/$REPO/pulls/$PR_NUM/files?per_page=100")
+
+          echo "$response" | jq . > api_debug.json
+
+          files=$(echo "$response" | jq -r '.[].filename')
+
+          if [ -z "$files" ]; then
+            echo "⚠️ No files changed in this PR (or API returned empty)!"
+            cat api_debug.json
+            exit 1
+          fi
+
+          echo "✅ Files changed in this PR:"
+          echo "---------------------------------"
+          echo "$files"
+          echo "---------------------------------"
+
+          # Preserve newlines
+          echo "CHANGED_FILES<<EOF" >> $GITHUB_ENV
+          echo "$files" >> $GITHUB_ENV
+          echo "EOF" >> $GITHUB_ENV
+
+      - name: 📥 Checkout only .github folder (sparse)
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github
+          fetch-depth: 1
+
+      - name: ✏️ Update PR description
+        run: |
+          set -e
+          echo "📝 Updating PR body for #${{ github.event.pull_request.number }}..."
+
+          API="https://github.boschdevcloud.com/api/v3"
+          REPO="${{ github.repository }}"
+          PR_NUM="${{ github.event.pull_request.number }}"
+
+          echo "📡 Fetching current PR body..."
+          current_body=$(curl -s \
+            -H "Authorization: Bearer ${{ secrets.TECHNICAL_USER_TOKEN_GITHUB }}" \
+            -H "Accept: application/vnd.github.v3+json" \
+            "$API/repos/$REPO/pulls/$PR_NUM" | jq -r '.body')
+
+          echo "🔎 Existing PR body fetched."
+
+          # Load docs template
+          docs_template=$(cat ".github/PULL_REQUEST_TEMPLATE/docs_changes.md")
+
+          # Prepare new body
+          new_body="$current_body"
+
+          if echo "$CHANGED_FILES" | grep -Eiq "$DOCS_PATTERN"; then
+            echo "📌 Docs-related changes detected."
+
+            # Check if heading already exists
+            if echo "$current_body" | grep -Fq "$DOCS_HEADING"; then
+              echo "ℹ️ Docs template already present in PR body, skipping insertion."
+            else
+              echo "🧩 Injecting docs template into PR body..."
+              marker="## 🚀 Additional Notes (Optional)"
+
+              if echo "$current_body" | grep -q "$marker"; then
+                echo "📍 Marker found, inserting before it."
+                # Use awk for multi-line safe insertion
+                new_body=$(awk -v tmpl="$docs_template" -v mark="$marker" '
+                BEGIN { inserted=0 }
+                {
+                  if (!inserted && index($0, mark)) {
+                    print tmpl "\n"
+                    inserted=1
+                  }
+                  print
+                }' <<< "$current_body")
+              else
+                echo "⚠️ Marker not found, appending docs template at the end."
+                new_body="$current_body\n\n$docs_template"
+              fi
+            fi
+          else
+            echo "ℹ️ No docs changes detected, leaving PR body unchanged."
+          fi
+
+          # Escape JSON
+          final_json=$(jq -Rs . <<< "$new_body")
+
+          # Patch PR body only if changed
+          if [ "$new_body" != "$current_body" ]; then
+            echo "📤 Sending PATCH request to update PR body..."
+            response=$(curl -s -w "%{http_code}" -o response.json \
+              -X PATCH \
+              -H "Authorization: Bearer ${{ secrets.TECHNICAL_USER_TOKEN_GITHUB }}" \
+              -H "Accept: application/vnd.github.v3+json" \
+              -d "{\"body\": $final_json}" \
+              "$API/repos/$REPO/pulls/$PR_NUM")
+
+            status=${response: -3}
+
+            if [ "$status" -eq 200 ]; then
+              echo "✅ PR body successfully updated 🎉"
+            else
+              echo "❌ Failed to update PR body (HTTP $status)"
+              cat response.json || true
+              exit 1
+            fi
+          else
+            echo "✅ No PR body update required. Skipping PATCH."
+          fi
