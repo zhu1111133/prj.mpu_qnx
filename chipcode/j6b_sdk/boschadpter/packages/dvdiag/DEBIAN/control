@@ -1,6 +1,0 @@
-Package: PKG_NAME
-Version: PKG_VERSION
-Depends: PKG_DEPEND
-Architecture: PKG_ARCH
-Maintainer: Jiajia.WEI@cn.bosch.com
-Description: Contains dvdiagservice. It is used to manager and run dvdiag

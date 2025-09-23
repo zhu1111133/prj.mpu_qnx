@@ -1,9 +1,0 @@
-import ara_ucm.vpkgmgr.VehiclePackageManagement
-import RB.VRTE.StateManagement.TriggerIn_SetFunctionGroupState
-
-package ota_app {
-	component ota_client_app {
-		require RPortPrototype id single for VehiclePackageManagement
-		require RPort_SM id single for TriggerIn_SetFunctionGroupState
-	}
-}

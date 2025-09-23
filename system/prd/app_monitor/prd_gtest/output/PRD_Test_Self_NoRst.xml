@@ -1,8 +1,0 @@
-<component name="test_self_norst">
-	<command>/usr/bin/cameradiag</command>
-	<depend type="terminated">slm_normal_ready</depend>
-	<oneshot>false</oneshot>
-	<launched_by>Others</launched_by>
-	<user>cameradiag:cameradiag</user>
-	<type>cameradiag_t</type>
-</component>

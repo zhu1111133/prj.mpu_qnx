@@ -1,8 +1,0 @@
-{
- "estimatedDurationOfCampaign": 13493.0,
- "minimumSupportedUcmMasterVersion": "4.0.0.1234565",
- "maximumSupportedUcmMasterVersion": "4.0.0_vendor specific;13",
- "ucm": [
-  "HouseKeeping"
- ],
- 
