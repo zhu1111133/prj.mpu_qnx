@@ -7,6 +7,12 @@
 *.so
 .build/
 .env
+.env
+build/
+tools/docs/build/
+sofa_quality/
+conan_imports_manifest.txt
+CMakeUserPresets.json
 chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/bin/hrut_ddr
 chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/bin/ota_process
 chipcode/j6b_sdk/build_tools/Compiler/qnx800/target/qnx/aarch64le/bin/ota_tool

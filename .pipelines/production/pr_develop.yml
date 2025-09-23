@@ -110,6 +110,8 @@ stages:
   # - template: ../lib/custom/stages/unittest/unittest.yml
   #   parameters:
   #     VARIANT: ${{ variant }}
+  
+- template: ../lib/custom/stages/unittest/sample_unittest.yml
 
 # - template: ../lib/custom/stages/taco/taco.yml
 #   parameters:
