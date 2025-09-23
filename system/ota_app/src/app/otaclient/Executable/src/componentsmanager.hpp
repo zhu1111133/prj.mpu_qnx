@@ -38,7 +38,6 @@
 //#include "securityrequester.hpp"
 //#include "bootchainprovider.hpp"
 
-#include "ara/exec/execution_client.h"
 
 namespace bosch
 {

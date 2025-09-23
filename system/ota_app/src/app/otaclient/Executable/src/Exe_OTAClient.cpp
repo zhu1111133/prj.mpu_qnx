@@ -34,9 +34,6 @@
 // THE USE OF THIS PREVIEW SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY
 // OF SUCH DAMAGE, EXCEPT AS EXPRESSLY REQUIRED BY MANDATORY LAW.
 
-#include <ara/core/initialization.h>
-#include <ara/core/instance_specifier.h>
-#include <ara/exec/execution_client.h>
 #include <ara/log/logger.h>
 //#include <ara/per/file_storage.h>
 //#include <ara/per/key_value_storage.h>
@@ -173,8 +170,8 @@ int main(int argc, char* argv[])
 
             // use error log for printing out these info in mpfileChannel
             Log_Error(logger) << "***********************************************************************";
-            //Log_Error(logger) << bosch::bsw::otaclient::project_buildid();
-            //Log_Error(logger) << "CommitID :" << bosch::bsw::otaclient::commitid_string();
+            Log_Error(logger) << bosch::bsw::otaclient::project_buildid();
+            Log_Error(logger) << "CommitID :" << bosch::bsw::otaclient::commitid_string();
             Log_Error(logger) << "Level :" << static_cast<UInt32>(level);
             Log_Error(logger) << "Cycle: " << LifeCycleCounter::Instance().readLifeCycleCounter();
             Log_Error(logger) << "***********************************************************************";

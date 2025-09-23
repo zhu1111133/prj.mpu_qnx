@@ -14,7 +14,7 @@ function(link_and_include_utility target)
     target_link_libraries(${target} PUBLIC Utility_swupdate)
     add_dependencies(${target}  Utility_swupdate)
 
-    set(SUB_DIR_LIST "log" "utl" "debug" "app" "per" "com" "fsm" "arc" "zip" "doip" "cmdline" "hexparser" "net" "json" "autosar" "type")
+    set(SUB_DIR_LIST "log" "utl" "debug" "app" "per" "com" "fsm" "arc" "zip" "doip" "cmdline" "hexparser" "net" "json" "autosar")
 
     set(TOP_DIR ${PROJ_ROOT}/src/utils/)
     
@@ -43,14 +43,13 @@ endfunction()
 
 function(build_utility)
     add_library(Utility_swupdate STATIC)
-    set(SUB_DIR_LIST "log" "utl" "debug" "app" "per" "com" "fsm" "arc" "doip" "zip" "cmdline" "hexparser" "json" "autosar" "type" )
+    set(SUB_DIR_LIST "log" "utl" "debug" "app" "per" "com" "fsm" "arc" "doip" "zip" "cmdline" "hexparser" "json" "autosar")
 
     foreach (SUB_DIR ${SUB_DIR_LIST})
         aux_source_directory(${PROJ_ROOT}/src/utils/${SUB_DIR} LIB_SRC_LIST)
         target_include_directories(Utility_swupdate PRIVATE ${SUB_DIR})
     endforeach ()
     target_include_directories(Utility_swupdate PRIVATE ${PROJ_ROOT}/src/utils/autosar/typedefine)
-    target_include_directories(Utility_swupdate PRIVATE ${PROJ_ROOT}/src/utils/type)
 
     target_sources(Utility_swupdate PRIVATE ${LIB_SRC_LIST})
     set_target_properties(Utility_swupdate PROPERTIES POSITION_INDEPENDENT_CODE ON)

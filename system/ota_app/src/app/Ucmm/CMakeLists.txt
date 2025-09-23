@@ -10,17 +10,18 @@
 project(VpkgMgr)
 set(PROJECT_VERSION 0.0.1)
 
-#include_directories(${CMAKE_CURRENT_SOURCE_DIR}/Common/)
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/Common/)
 
 #set(COMPONENT_LIST VpkgFunctionManager UcmmProvider VdaProvider VsmProvider UcmRequester)
+set(COMPONENT_LIST VpkgFunctionManager)
 
-#foreach (COMPONENT ${COMPONENT_LIST})
-#    include_directories(Components/${COMPONENT}/inc/)
-#endforeach ()
+foreach (COMPONENT ${COMPONENT_LIST})
+    include_directories(Components/${COMPONENT}/inc/)
+endforeach ()
 
-#foreach (COMPONENT ${COMPONENT_LIST})
-#    message(STATUS Components/${COMPONENT})
-#    add_subdirectory(Components/${COMPONENT})
-#endforeach ()
+foreach (COMPONENT ${COMPONENT_LIST})
+    message(STATUS Components/${COMPONENT})
+    add_subdirectory(Components/${COMPONENT})
+endforeach ()
 
 add_subdirectory(Executable)
