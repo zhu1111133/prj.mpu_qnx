@@ -79,7 +79,8 @@ typedef struct {
 	uint32_t fb_buf_num;
 	uint8_t indata_type;
 	uint8_t outdata_type;
-	uint8_t reserved_u8[2];
+	uint8_t expand_layer_en;
+	uint8_t reserved_u8[1];
 	uint32_t reserved[5];
 	uint32_t magicNumber;
 } pym_cfg_t;

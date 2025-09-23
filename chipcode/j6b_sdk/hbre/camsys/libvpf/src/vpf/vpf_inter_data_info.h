@@ -82,7 +82,9 @@ typedef struct vnode_entity_s {
 	uint8_t ochn_active;
 	uint8_t ichn_init_state;
 	uint8_t ochn_init_state;
+	uint8_t expand_layer_en;
 	vnode_buffer_mgr_t *out_buf_mgr[MAX_CHN];
+	vnode_buffer_mgr_t *prev_buf_mgr;
 	hbn_vnode_handle_t magic_id;
 	uint32_t mode;
 	int8_t config_id;

@@ -6,7 +6,7 @@
 		],
 		"keys": ["${PART_MISC_ENC_MODE}", "ohp"],
 		"medium": "nor",
-		"load_addr": "0x0c800000",
+		"load_addr": "0x3FE00000",
 		"ota_is_update": true,
 		"ota_update_mode": "image",
 		"part_type": "AB",

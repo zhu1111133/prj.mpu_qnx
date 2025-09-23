@@ -38,6 +38,7 @@ extern int32_t hobot_mipi_tx_dphy_set_lanemode(int32_t type, int32_t port, int32
 extern int32_t hobot_mipi_tx_dphy_get_lanemode(int32_t type, int32_t port);
 extern int32_t hobot_mipi_tx_dphy_wait_srcal(int32_t type, int32_t port);
 extern void hobot_mipi_tx_dphy_reg_init(struct platform_device *pdev, struct hobot_mipi_tx_wrap_phy_s *dphy);
+extern void hobot_mipi_tx_dphy_pll_fusa_ctrl(int32_t port, uint32_t enable);
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern uint8_t hobot_mipi_tx_dphy_testdata_read(int32_t type, int32_t port, uint16_t testcode);

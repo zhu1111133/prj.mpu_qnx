@@ -129,6 +129,14 @@ int32_t l2_fchm_load_or_not(uint16_t fchm_id)
     return 0;
 }
 
+/**
+ * @file: l2_fchm_driver.c
+ * @
+ * @NO{S20E01C02}
+ * @ASIL{B}
+ * @Copyright (c) 2023 by horizon, All Rights Reserved.
+ * @Requirement ID {SYSSW-S20E01C02-00009}
+ */
 void l2_fchm_ctrl_enable(uint16_t fchm_id)
 {
     void __iomem *fchm_ncf_en;

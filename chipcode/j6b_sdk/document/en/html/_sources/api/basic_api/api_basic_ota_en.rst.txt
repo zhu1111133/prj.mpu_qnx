@@ -1,353 +1,16 @@
-J6X OTA API Introduction
-==========================
+J6X OTA API Introduction    
+======================================================================================================
 
-J6X provides two sets of ota interfaces, Low Level API and High Level API. The High Level API is compatible with both J6X and J6X, and it is recommended to use the High Level API.
+J6X provides a low-level flashing library, libupdate.so, which implements a set of cross-platform APIs for writing OTA packages.
 
-Introduction to Low Level API
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The base software has developed the ota_tool utility based on the OTA HighLevel API. Customers can refer to the tool's source code (hbre/otaupdate/src/ota_tool) when designing their OTA services.
 
-J6X OTA provides OTA upgrade functionality in the form of APIs. The dynamic library `libupdate.so` on J6X provides several upgrade interfaces that users can use to easily implement OTA upgrade features, such as initiating upgrades, querying upgrade status, upgrade progress, and more.
+Header file: hobot_ota_hl.h
 
-Header File: update.h
+Library: libupdate.so
 
-Linking Library: libupdate.so
-
-Dynamic Library Interface Error Types
-----------------------------------------
-
-When calling dynamic library interfaces, if the call fails, it may return the following error values. If it returns 0, the call is successful.
-
-.. code:: c
-
-     enum ota_update_error_type {
-             REPEAT_INIT_ERR = 0xef00,
-             INIT_FAILED_ERR,
-             DEINIT_FAILED_ERR,
-             GET_LIB_VERSION_ERR,
-             UPDATE_START_ERR,
-             GET_RESULT_ERR,
-             GET_PROCESS_ERR,
-             GET_VERSION_ERR,
-             GET_PARTITION_ERR,
-             SET_PARTITION_ERR,
-             GET_IMAGE_NAME_ERR,
-             UPDATE_STOP_ERR
-     };
-
-Interface: ota_update_lib_init
----------------------------------
-
-+---------------+-----------------------------------------------------------------+
-| **Interface** | int ota_update_lib_init(void)                                   |
-+---------------+-----------------------------------------------------------------+
-| Format        | C function interface                                            |
-+---------------+-----------------------------------------------------------------+
-| Input         | N/A                                                             |
-+---------------+-----------------------------------------------------------------+
-| Output        | N/A                                                             |
-+---------------+-----------------------------------------------------------------+
-| Return Value  | 0: Initialization successful                                    |
-|               |                                                                 |
-|               | REPEAT_INIT_ERR: Repeated initialization                        |
-|               |                                                                 |
-|               | INIT_FAILED_ERR: Initialization execution failed                |
-+---------------+-----------------------------------------------------------------+
-| Description   | Initialize the dynamic library for the board's OTA interface.   |
-|               |                                                                 |
-|               | This function primarily performs the initialization of the      |
-|               | global thread lock mutex_info and the global structure          |
-|               | g_upgrade_info.                                                 |
-+---------------+-----------------------------------------------------------------+
-
-.. _ota_update_lib_init:
-
-【Example Code】
-
-.. code:: c
-
-   #include <stdio.h>
-   #include <update.h>
-   int main(void) {
-       if (ota_update_lib_init()) {
-           printf("error:init failed!\n");
-           return -1;
-       }
-       return ota_update_lib_deinit();
-   }
-
-Interface: ota_update_lib_deinit
------------------------------------
-
-+--------------+-------------------------------------------------------------------+
-| Interface    | int ota_update_lib_deinit(void)                                   |
-+--------------+-------------------------------------------------------------------+
-| Format       | C function interface                                              |
-+--------------+-------------------------------------------------------------------+
-| Input        | None                                                              |
-+--------------+-------------------------------------------------------------------+
-| Output       | None                                                              |
-+--------------+-------------------------------------------------------------------+
-| Return Value | 0: Interface call successful                                      |
-|              |                                                                   |
-|              | DEINIT_FAILED_ERR: Interface call failed                          |
-+--------------+-------------------------------------------------------------------+
-| Description  | Deinitialize the dynamic library for the board's write interface. |
-|              |                                                                   |
-|              | This function is executed after the dynamic library is no longer  |
-|              | needed. It primarily destroys the global thread lock mutex_info.  |
-+--------------+-------------------------------------------------------------------+
-
-【Example Code】
-
-Refer to :ref:`ota_update_lib_init <ota_update_lib_init>`
-
-Interface: ota_update_request_start
---------------------------------------
-
-+---------------+-------------------------------------------------------------------+
-| **Interface** | int ota_update_request_start(char \*image_name)                   |
-+---------------+-------------------------------------------------------------------+
-| Format        | C function interface                                              |
-+---------------+-------------------------------------------------------------------+
-| Input         | image_name: Absolute path to the OTA upgrade package              |
-|               |                                                                   |
-|               |             Support: all_in_one_full, system software,            |
-|               |                      application, parameter, middleware           |
-|               |                                                                   |
-|               |             Except for all_in_one_full, all packages can be       |
-|               |                      upgraded simultaneously. Use ; to separate   |
-+---------------+-------------------------------------------------------------------+
-| Output        | None                                                              |
-+---------------+-------------------------------------------------------------------+
-| Return Value  | 0: OTA upgrade started successfully                               |
-|               |                                                                   |
-|               | -1: Failed to start OTA upgrade                                   |
-+---------------+-------------------------------------------------------------------+
-| Description   | Start OTA upgrade process. The function mainly creates an upgrade |
-|               | thread upgrade_thread_fn.                                         |
-|               | Within the same power cycle, the api can be called multiple times |
-|               | but the subsequent upgrade will overwrite the previous ones,      |
-|               | which means that only the last upgrade package works.             |
-+---------------+-------------------------------------------------------------------+
-
-.. _ota_update_request_start:
-
-【Example Code】
-
-.. code:: c
-
-   #include <stdio.h>
-   #include <unistd.h>
-   #include <update.h>
-   #include <ota_update.h>
-   int main(void) {
-       int result, progress = 0;
-       char partition;
-       char image_name[1024];
-       char version[128];
-       if (ota_update_lib_init()) {
-           printf("error:init failed!\n");
-           return -1;
-       }
-       if (ota_update_get_partition(&partition)) {
-           printf("error: get partition failed!\n");
-           return -1;
-       }
-       ota_update_get_version(version, sizeof(version));
-       printf("old version: %s, old slot: %c\n", version, partition ? 'B' : 'A');
-       if (ota_update_request_start("/home/user/all_in_one-secure_signed.zip;/home/user/app.zip;/home/user/param.zip")) {
-           printf("error: start ota update failed!\n");
-       }
-       while (progress < 100) {
-           progress = ota_update_get_process();
-           result = ota_update_get_result();
-           if (result == UPGRADE_FAILED) {
-             printf("error: ota update failed!\n");
-             return -1;
-           }
-           ota_update_get_image_name(image_name, sizeof(image_name));
-           printf("updating %s: %d%%\n", image_name, progress);
-           sleep(3);
-       }
-       if (progress >= 100) {
-           if (ota_update_set_partition(1 - partition)) {
-               return -1;
-           }
-       }
-       return ota_update_lib_deinit();
-   }
-
-Interface: ota_update_get_result
------------------------------------
-
-+---------------+------------------------------------------------------+
-| **Interface** | int ota_update_get_result(void)                      |
-+---------------+------------------------------------------------------+
-| Format        | C function interface                                 |
-+---------------+------------------------------------------------------+
-| Input         | N/A                                                  |
-+---------------+------------------------------------------------------+
-| Output        | N/A                                                  |
-+---------------+------------------------------------------------------+
-| Return Value  | 0: Upgrade successful                                |
-|               |                                                      |
-|               | 1: Upgrade in progress (set after calling the start  |
-|               | interface)                                           |
-|               |                                                      |
-|               | 2: Upgrade not started                               |
-|               |                                                      |
-|               | 3: Upgrade failed                                    |
-|               |                                                      |
-|               | GET_RESULT_ERR: Failed to get upgrade result         |
-+---------------+------------------------------------------------------+
-| Description   | This function is used to query the result of the OTA |
-|               | upgrade. It retrieves the upgrade result from        |
-|               | g_upgrade_info.                                      |
-+---------------+------------------------------------------------------+
-
-【Example Code】
-
-Refer to :ref:`ota_update_request_start <ota_update_request_start>`
-
-Interface: ota_update_get_process
-------------------------------------
-
-+---------------+---------------------------------------------------------------------------------------+
-| **Interface** | int ota_update_get_process(void)                                                      |
-+---------------+---------------------------------------------------------------------------------------+
-| Form          | C function interface                                                                  |
-+---------------+---------------------------------------------------------------------------------------+
-| Input         | N/A                                                                                   |
-+---------------+---------------------------------------------------------------------------------------+
-| Output        | N/A                                                                                   |
-+---------------+---------------------------------------------------------------------------------------+
-| Return Value  | 0 ~ 100: Upgrade progress percentage                                                  |
-|               |                                                                                       |
-|               | GET_PROCESS_ERR: Query failed                                                         |
-+---------------+---------------------------------------------------------------------------------------+
-| Description   | Query the board-side upgrade progress, mainly obtained from g_upgrade_info            |
-+---------------+---------------------------------------------------------------------------------------+
-
-【Example Code】
-
-Refer to :ref:`ota_update_request_start <ota_update_request_start>`
-
-Interface: ota_update_get_version
-------------------------------------
-
-+---------------+--------------------------------------------------------------------------------------------------------------+
-| **Interface** | int ota_update_get_version(char \*version, int len)                                                          |
-+---------------+--------------------------------------------------------------------------------------------------------------+
-| Form          | C function interface                                                                                         |
-+---------------+--------------------------------------------------------------------------------------------------------------+
-| Input         | len: Maximum length of the buffer space                                                                      |
-|               |                                                                                                              |
-|               |                                                                                                              |
-+---------------+--------------------------------------------------------------------------------------------------------------+
-| Output        | version: Points to a buffer space, storing the software version number of the board end                      |
-+---------------+--------------------------------------------------------------------------------------------------------------+
-| Return Value  | Version number length: Query successful, the return value is the actual length of the queried version number |
-|               |                                                                                                              |
-|               | GET_VERSION_ERR: Query failed                                                                                |
-+---------------+--------------------------------------------------------------------------------------------------------------+
-| Description   | Query the system version number of the current version running                                               |
-+---------------+--------------------------------------------------------------------------------------------------------------+
-
-【Example Code】
-
-Refer to :ref:`ota_update_request_start <ota_update_request_start>`
-
-Interface: ota_update_get_partition
---------------------------------------
-
-+---------------+-------------------------------------------------------------------------------------+
-| **Interface** | int ota_update_get_partition(char \*partition)                                      |
-+---------------+-------------------------------------------------------------------------------------+
-| Form          | C function interface                                                                |
-+---------------+-------------------------------------------------------------------------------------+
-| Input         | N/A                                                                                 |
-+---------------+-------------------------------------------------------------------------------------+
-| Output        | partition: Save the obtained partition information, 0: A partition, 1: B partition  |
-+---------------+-------------------------------------------------------------------------------------+
-| Return Value  | Equal to 0: Successfully obtained partition information                             |
-|               |                                                                                     |
-|               | GET_PARTITION_ERR: Failed to obtain                                                 |
-+---------------+-------------------------------------------------------------------------------------+
-| Description   | Get the information of the currently used AB partition                              |
-+---------------+-------------------------------------------------------------------------------------+
-
-【Example Code】
-
-Refer to :ref:`ota_update_request_start <ota_update_request_start>`
-
-Interface: ota_update_set_partition
---------------------------------------
-
-+---------------+------------------------------------------------------------------------------------------------------------------------------+
-| **Interface** | int ota_update_set_partition(char partition)                                                                                 |
-+---------------+------------------------------------------------------------------------------------------------------------------------------+
-| Type          | C function interface                                                                                                         |
-+---------------+------------------------------------------------------------------------------------------------------------------------------+
-| Input         | partition: The partition information to be set, 0: Partition A, 1: Partition B                                               |
-+---------------+------------------------------------------------------------------------------------------------------------------------------+
-| Output        | N/A                                                                                                                          |
-+---------------+------------------------------------------------------------------------------------------------------------------------------+
-| Return Value  | Equal to 0: Partition information set successfully                                                                           |
-|               |                                                                                                                              |
-|               | SET_PARTITION_ERR: Setting failed                                                                                            |
-+---------------+------------------------------------------------------------------------------------------------------------------------------+
-| Description   | Set AB partition information                                                                                                 |
-|               |                                                                                                                              |
-|               | First, check whether the parameters are valid, then check whether it is in a switchable state, and finally set the partition |
-+---------------+------------------------------------------------------------------------------------------------------------------------------+
-
-【Example Code】
-
-Refer to :ref:`ota_update_request_start <ota_update_request_start>`
-
-Interface: ota_update_get_image_name
----------------------------------------
-
-+---------------+------------------------------------------------------------------------------------------------------+
-| **Interface** | int ota_update_get_image_name(char \*image_name, int len);                                           |
-+---------------+------------------------------------------------------------------------------------------------------+
-| Type          | C function interface                                                                                 |
-+---------------+------------------------------------------------------------------------------------------------------+
-| Input         | len: Maximum length of the image name storage space                                                  |
-|               |                                                                                                      |
-|               |                                                                                                      |
-+---------------+------------------------------------------------------------------------------------------------------+
-| Output        | image_name: Stores the obtained image name                                                           |
-+---------------+------------------------------------------------------------------------------------------------------+
-| Return Value  | Equal to 0: Image name obtained successfully                                                         |
-|               |                                                                                                      |
-|               | GET_IMAGE_NAME_ERR: Failed to obtain                                                                 |
-+---------------+------------------------------------------------------------------------------------------------------+
-| Description   | Get the name of the image currently being flashed, mainly obtained from g_upgrade_info's upgrade_img |
-+---------------+------------------------------------------------------------------------------------------------------+
-
-【Example Code】
-
-Refer to :ref:`ota_update_request_start <ota_update_request_start>`
-
-
-Introduction to High Level API
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-OTA HighLevel API is used to flash upgrade packages to the board end.
-Compared to the old version(update.h), it has more features and is more user-friendly.
-At the same time, this set of APIs is crossplatform, such as J6X and J6X,
-reducing customer development adaptation costs.
-
-We developed ota_tool based on this set of API, which can be used
-as a reference for ota service design.
-
-Header File: hobot_ota_hl.h
-
-Linking Library: libupdate.so
-
-Dynamic Library Interface Error Types
-----------------------------------------
+Dynamic Library Interface Error Code List
+-------------------------------------------------------------------------------------------------------------------
 
 .. code:: c
 
@@ -376,74 +39,68 @@ Dynamic Library Interface Error Types
     };
 
 Interface List
------------------
+--------------------------------------------------------------------
 
-+---------------------------------------------------------+------------------------------------------------------------+
-| function prototype                                      | comment                                                    |
-+---------------------------------------------------------+------------------------------------------------------------+
-| int32_t otaInitLib(void);                               | Library initialization                                     |
-+---------------------------------------------------------+------------------------------------------------------------+
-| int32_t otaDeinitLib(void);                             | Library deinitialization                                   |
-+---------------------------------------------------------+------------------------------------------------------------+
-| int32_t otaGetLibVersion(char \*version, int32_t len);  | Get the version of the library                             |
-+---------------------------------------------------------+------------------------------------------------------------+
-| int32_t otaRequestStart(const char \*image_name,        | launch the upgrade thread                                  |
-|                         enum ota_update_owner owner);   |                                                            |
-+---------------------------------------------------------+------------------------------------------------------------+
-| int32_t otaGetResult(void);                             | Get the result of upgrade                                  |
-+---------------------------------------------------------+------------------------------------------------------------+
-| int32_t otaGetProgress(void);                           | Get the progress of upgrade                                |
-+---------------------------------------------------------+------------------------------------------------------------+
-| int32_t otaGetUpdatingImageName(char \*image_name ,     | Get the image being upgraded                               |
-|                                 int32_t len);           |                                                            |
-+---------------------------------------------------------+------------------------------------------------------------+
-| int32_t otaGetSysVersion(char \*version, int32_t len);  | Get the version of current system software                 |
-+---------------------------------------------------------+------------------------------------------------------------+
-| int32_t otaGetPartition(uint8_t \*partition);           | Get the currently booted AB partition                      |
-+---------------------------------------------------------+------------------------------------------------------------+
-| int32_t otaSetPartition(uint8_t partition);             | Set the next booted AB partition                           |
-+---------------------------------------------------------+------------------------------------------------------------+
-| int32_t otaGetOwnerFlag(enum ota_update_owner \*owner); | Get current OTA owner (use after restarting)               |
-+---------------------------------------------------------+------------------------------------------------------------+
-| int32_t otaMarkOTASuccessful();                         | Mark ota upgrade successful (use after restarting)         |
-+---------------------------------------------------------+------------------------------------------------------------+
-| int32_t otaCheckUpdate();                               | Check if the upgrade was successful (use after restarting) |
-+---------------------------------------------------------+------------------------------------------------------------+
-| int32_t otaPartitionSync();                             | Not supported on J6X                                       |
-+---------------------------------------------------------+------------------------------------------------------------+
-| int32_t otaInitSecImg(const char \*zip_path,            | Not supported on J6X                                       |
-|                       ota_sec_info_t \*sec_info);       |                                                            |
-+---------------------------------------------------------+------------------------------------------------------------+
-| int32_t otaVerifySecImg(ota_sec_info_t \*sec_info);     | Not supported on J6X                                       |
-+---------------------------------------------------------+------------------------------------------------------------+
++---------------------------------------------------------+------------------------------------------------+
+| Interface Prototype                                     | Description                                    |
++---------------------------------------------------------+------------------------------------------------+
+| int32_t otaInitLib(void);                               | Initializes the dynamic library                |
++---------------------------------------------------------+------------------------------------------------+
+| int32_t otaDeinitLib(void);                             | Deinitializes the dynamic library              |
++---------------------------------------------------------+------------------------------------------------+
+| int32_t otaGetLibVersion(char \*version, int32_t len);  | Gets the dynamic library version               |
++---------------------------------------------------------+------------------------------------------------+
+| int32_t otaRequestStart(const char \*image_name,        | Starts the upgrade thread                      |
+|                         enum ota_update_owner owner);   |                                                |
++---------------------------------------------------------+------------------------------------------------+
+| int32_t otaGetResult(void);                             | Gets upgrade status and result                 |
++---------------------------------------------------------+------------------------------------------------+
+| int32_t otaGetProgress(void);                           | Gets upgrade progress                          |
++---------------------------------------------------------+------------------------------------------------+
+| int32_t otaGetUpdatingImageName(char \*image_name ,     | Gets the package currently being upgraded      |
+|                                 int32_t len);           |                                                |
++---------------------------------------------------------+------------------------------------------------+
+| int32_t otaGetSysVersion(char \*version, int32_t len);  | Gets the current system version                |
++---------------------------------------------------------+------------------------------------------------+
+| int32_t otaGetPartition(uint8_t \*partition);           | Gets the currently booted A/B partition        |
++---------------------------------------------------------+------------------------------------------------+
+| int32_t otaSetPartition(uint8_t partition);             | Sets the A/B partition for the next boot       |
++---------------------------------------------------------+------------------------------------------------+
+| int32_t otaGetOwnerFlag(enum ota_update_owner \*owner); | Gets OTA owner (after reboot)                  |
++---------------------------------------------------------+------------------------------------------------+
+| int32_t otaMarkOTASuccessful();                         | Marks OTA upgrade as successful (after reboot) |
++---------------------------------------------------------+------------------------------------------------+
+| int32_t otaCheckUpdate();                               | Checks if the upgrade succeeded (after reboot) |
++---------------------------------------------------------+------------------------------------------------+
+| int32_t otaPartitionSync(void);                         | Synchronizes A/B and backup partitions         |
++---------------------------------------------------------+------------------------------------------------+
+| void otaClearFlags(void);                               | Ends the upgrade and clears OTA flags          |
++---------------------------------------------------------+------------------------------------------------+
 
 Interface: otaInitLib
-------------------------
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-+---------------+-------------------------------------------------------------+
-| **interface** | int32_t otaInitLib(void);                                   |
-+---------------+-------------------------------------------------------------+
-| Form          | c function interface                                        |
-+---------------+-------------------------------------------------------------+
-| Input         | N/A                                                         |
-+---------------+-------------------------------------------------------------+
-| Output        | N/A                                                         |
-+---------------+-------------------------------------------------------------+
-| Return Value  | 0:success                                                   |
-|               |                                                             |
-|               | -OTAERR_REPEAT: Repeated initialization                     |
-|               |                                                             |
-|               | -OTAERR_MUTEX_INIT_LOCK_ERR: mutex initialization failed    |
-+---------------+-------------------------------------------------------------+
-| Description   | Initialize this set of API                                  |
-|               |                                                             |
-|               | Mainly responsible for global thread locking mutex_info and |
-|               | global structure g_upgrade_info initialization              |
-+---------------+-------------------------------------------------------------+
++-------------------+----------------------------------------------------------------+
+| **Interface**     | int32_t otaInitLib(void);                                      |
++-------------------+----------------------------------------------------------------+
+| Type              | C function interface                                           |
++-------------------+----------------------------------------------------------------+
+| Input Parameters  | N/A                                                            |
++-------------------+----------------------------------------------------------------+
+| Output Parameters | N/A                                                            |
++-------------------+----------------------------------------------------------------+
+| Return Value      | 0: Success                                                     |
+|                   |                                                                |
+|                   | -OTAERR_REPEAT: Repeated initialization                        |
++-------------------+----------------------------------------------------------------+
+| Description       | Initializes the board-side flashing interface dynamic library  |
+|                   |                                                                |
+|                   | Primarily initializes the global structure g_upgrade_info      |
++-------------------+----------------------------------------------------------------+
 
 .. _otaInitLib:
 
-[Example code]
+[Sample Code]
 
 .. code:: c
 
@@ -465,52 +122,52 @@ Interface: otaInitLib
     }
 
 Interface: otaDeinitLib
---------------------------
++++++++++++++++++++++++++++++++++++++++++++++++++
 
-+---------------+-------------------------------------------------------+
-| **Interface** | int32_t otaDeinitLib(void);                           |
-+---------------+-------------------------------------------------------+
-| Form          | c function interface                                  |
-+---------------+-------------------------------------------------------+
-| Input         | N/A                                                   |
-+---------------+-------------------------------------------------------+
-| Output        | N/A                                                   |
-+---------------+-------------------------------------------------------+
-| Return Value  | 0: success                                            |
-|               |                                                       |
-|               | -OTAERR_NOTINIT: The library has not been initialized |
-+---------------+-------------------------------------------------------+
-| Description   | Deinitialize the library                              |
-+---------------+-------------------------------------------------------+
++-------------------+-----------------------------------------------------------------------------------+
+| **Interface**     | int32_t otaDeinitLib(void);                                                       |
++-------------------+-----------------------------------------------------------------------------------+
+| Type              | C function interface                                                              |
++-------------------+-----------------------------------------------------------------------------------+
+| Input Parameters  | N/A                                                                               |
++-------------------+-----------------------------------------------------------------------------------+
+| Output Parameters | N/A                                                                               |
++-------------------+-----------------------------------------------------------------------------------+
+| Return Value      | 0: Success                                                                        |
+|                   |                                                                                   |
+|                   | -OTAERR_NOTINIT: Cannot deinitialize because the library has not been initialized |
++-------------------+-----------------------------------------------------------------------------------+
+| Description       | Deinitialization interface                                                        |
++-------------------+-----------------------------------------------------------------------------------+
 
-[Example code]
+[Sample Code]
 
-Refer to :ref:`otaInitLib<otaInitLib>`
+Refer to :ref:`otaInitLib<otaInitLib>`.
 
 Interface: otaGetLibVersion
-------------------------------
+++++++++++++++++++++++++++++++++++++++++++++++++
 
-+---------------+---------------------------------------------------------+
-| **Interface** | int32_t otaGetLibVersion(char \*version, int32_t len);  |
-+---------------+---------------------------------------------------------+
-| Form          | c function interface                                    |
-+---------------+---------------------------------------------------------+
-| Input         | len: the length of buffer                               |
-+---------------+---------------------------------------------------------+
-| Output        | version: buffer to store version                        |
-|               |                                                         |
-|               | Version is returned as a three part string (e.g. 1.0.0) |
-+---------------+---------------------------------------------------------+
-| Return value  | 0: success                                              |
-|               |                                                         |
-|               | -OTAERR_NULLPOINTER: version null pointer               |
-|               |                                                         |
-|               | -OTAERR_SHORTBUF: The buffer is too short               |
-+---------------+---------------------------------------------------------+
-| Description   | Get the version of the library                          |
-+---------------+---------------------------------------------------------+
++-------------------+----------------------------------------------------------------+
+| **Interface**     | int32_t otaGetLibVersion(char \*version, int32_t len);         |
++-------------------+----------------------------------------------------------------+
+| Type              | C function interface                                           |
++-------------------+----------------------------------------------------------------+
+| Input Parameters  | len: Length of the input buffer                                |
++-------------------+----------------------------------------------------------------+
+| Output Parameters | version: Stores the version information                        |
+|                   |                                                                |
+|                   | Returned as a three-part string (e.g., 1.0.0)                  |
++-------------------+----------------------------------------------------------------+
+| Return Value      | 0: Success                                                     |
+|                   |                                                                |
+|                   | -OTAERR_NULLPOINTER: version a null pointer                    |
+|                   |                                                                |
+|                   | -OTAERR_SHORTBUF: Input buffer is too small                    |
++-------------------+----------------------------------------------------------------+
+| Description       | Gets the version of the dynamic library                        |
++-------------------+----------------------------------------------------------------+
 
-[Example code]
+[Sample Code]
 
 .. code:: c
 
@@ -526,39 +183,42 @@ Interface: otaGetLibVersion
     }
 
 Interface: otaRequestStart
------------------------------
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-+---------------+------------------------------------------------------------------+
-| **Interface** |  int32_t otaRequestStart(const char \*image_name,                |
-|               |                          enum ota_update_owner owner);           |
-+---------------+------------------------------------------------------------------+
-| Form          | c function interface                                             |
-+---------------+------------------------------------------------------------------+
-| Input         | image_name: Absolute path of upgrade packages. Different type of |
-|               | packages can be passed in the same time, separated by semicolons |
-|               |                                                                  |
-|               | owner: The owner who launched this upgrade.                      |
-|               | owner is defined in enum ota_update_owner.                       |
-+---------------+------------------------------------------------------------------+
-| Output        | N/A                                                              |
-+---------------+------------------------------------------------------------------+
-| Return Value  | 0: success                                                       |
-|               |                                                                  |
-|               | -OTAERR_NULLPOINTER: image_name null pointer                     |
-|               |                                                                  |
-|               | -OTAERR_RANGE: owner is out of range                             |
-|               |                                                                  |
-|               | -OTAERR_NOTINIT: The library has not been initialized            |
-|               |                                                                  |
-|               | -OTAERR_THREAD_CREATE: Failed to create upgrade thread           |
-+---------------+------------------------------------------------------------------+
-| Description   | Launch the upgrade thread to upgrade the packages passed by      |
-|               | image_name and set the owner of this upgrade.                    |
-+---------------+------------------------------------------------------------------+
++-------------------+------------------------------------------------------------------------------------------------------------+
+| **Interface**     |  int32_t otaRequestStart(const char \*image_name,                                                          |
+|                   |                          enum ota_update_owner owner);                                                     |
++-------------------+------------------------------------------------------------------------------------------------------------+
+| Type              | C function interface                                                                                       |
++-------------------+------------------------------------------------------------------------------------------------------------+
+| Input Parameters  | image_name: Absolute path of the upgrade package. Multiple types of packages can be passed simultaneously, |
+|                   | separated by semicolons.                                                                                   |
+|                   |                                                                                                            |
+|                   | owner: The process initiating this upgrade.                                                                |
+|                   | Defined by enum ota_update_owner.                                                                          |
++-------------------+------------------------------------------------------------------------------------------------------------+
+| Output Parameters | N/A                                                                                                        |
++-------------------+------------------------------------------------------------------------------------------------------------+
+| Return Value      | 0: Success                                                                                                 |
+|                   |                                                                                                            |
+|                   | -OTAERR_NULLPOINTER: image_name is a null pointer                                                          |
+|                   |                                                                                                            | 
+|                   | -OTAERR_RANGE: Invalid owner value (out of defined range)                                                  |
+|                   |                                                                                                            |
+|                   | -OTAERR_NOTINIT: The dynamic library has not been initialized                                              |
+|                   |                                                                                                            |
+|                   | -OTAERR_REPEAT: Another process is currently upgrading                                                     |
+|                   |                                                                                                            |
+|                   | -OTAERR_IO: IO failure                                                                                     |
+|                   |                                                                                                            |
+|                   | -OTAERR_THREAD_CREATE: Thread creation failed                                                              |
++-------------------+------------------------------------------------------------------------------------------------------------+
+| Description       | Starts the upgrade process for the specified image_name and sets the current upgrade owner                 |
++-------------------+------------------------------------------------------------------------------------------------------------+
 
 .. _request_start:
 
-[Example code]
+[Sample Code]
 
 .. code:: c
 
@@ -574,7 +234,7 @@ Interface: otaRequestStart
             printf("otaInitLib return: %d\n", ret);
             return ret;
         }
-        if (ret = otaRequestStart("/ota/all_in_one-secure_signed.zip;/ota/middleware.zip;/ota/param.zip", OTA_TOOL)) {
+        if (ret = otaRequestStart("/ota/all_in_one_signed.zip;/ota/middleware.zip", OTA_TOOL)) {
             printf("otaRequestStart return: %d\n", ret);
             return ret;
         }
@@ -586,7 +246,7 @@ Interface: otaRequestStart
             progress = otaGetProgress();
             printf("current image: %s, progress: %d\n", imgname, progress);
             sleep(1);
-        } while(result != 0 && result != 3);
+        } while(result != OTA_UPGRADE_SUCCESS && result != OTA_UPGRADE_FAILED);
 
         ret = otaGetPartition(&cur_part);
         if (ret != 0) {
@@ -601,115 +261,115 @@ Interface: otaRequestStart
     }
 
 Interface: otaGetResult
---------------------------
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-+---------------+-------------------------------------------------------+
-| **Interface** | int32_t otaGetResult(void);                           |
-+---------------+-------------------------------------------------------+
-| Form          | c function interface                                  |
-+---------------+-------------------------------------------------------+
-| Input         | N/A                                                   |
-+---------------+-------------------------------------------------------+
-| Output        | N/A                                                   |
-+---------------+-------------------------------------------------------+
-| Return value  | -OTAERR_NOTINIT: The library has not been initialized |
-|               |                                                       |
-|               | OTA_UPGRADE_NOT_START: Upgrade not started            |
-|               |                                                       |
-|               | OTA_UPGRADE_IN_PROGRESS: Upgrading                    |
-|               |                                                       |
-|               | OTA_UPGRADE_SUCCESS: Upgrade completed, successful    |
-|               |                                                       |
-|               | OTA_UPGRADE_FAILED: Upgrade completed, failed         |
-+---------------+-------------------------------------------------------+
-| Description   | Get the result of upgrade                             |
-+---------------+-------------------------------------------------------+
++-------------------+---------------------------------------------------------------+
+| **Interface**     | int32_t otaGetResult(void);                                   |
++-------------------+---------------------------------------------------------------+
+| Type              | C function interface                                          |
++-------------------+---------------------------------------------------------------+
+| Input Parameters  | N/A                                                           |
++-------------------+---------------------------------------------------------------+
+| Output Parameters | N/A                                                           |
++-------------------+---------------------------------------------------------------+
+| Return Value      | -OTAERR_NOTINIT: The dynamic library has not been initialized |
+|                   |                                                               |
+|                   | -OTA_UPGRADE_NOT_START: Upgrade has not started               |
+|                   |                                                               |
+|                   | -OTA_UPGRADE_IN_PROGRESS: Upgrade in progress                 |
+|                   |                                                               |
+|                   | -OTA_UPGRADE_SUCCESS: Upgrade completed successfully          |
+|                   |                                                               |
+|                   | -OTA_UPGRADE_FAILED: Upgrade completed with failure           |
++-------------------+---------------------------------------------------------------+ 
+| Description       | Gets the result of the upgrade                                |
++-------------------+---------------------------------------------------------------+
 
-[Example code]
+[Sample Code]
 
-Refer to :ref:`otaRequestStart<request_start>`
+Refer to :ref:`otaRequestStart<request_start>`.
 
 Interface: otaGetProgress
-----------------------------
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-+---------------+-------------------------------------------------------+
-| **Interface** | int32_t otaGetProgress(void);                         |
-+---------------+-------------------------------------------------------+
-| Form          | c function interface                                  |
-+---------------+-------------------------------------------------------+
-| Input         | N/A                                                   |
-+---------------+-------------------------------------------------------+
-| Output        | N/A                                                   |
-+---------------+-------------------------------------------------------+
-| Return value  | 0 ~ 100: Current upgrade progress(%)                  |
-|               |                                                       |
-|               | -OTAERR_NOTINIT: The library has not been initialized |
-+---------------+-------------------------------------------------------+
-| Description   | Get the current upgrade progress                      |
-+---------------+-------------------------------------------------------+
++-------------------+----------------------------------------------------------------+
+| **Interface**     | int32_t otaGetProgress(void);                                  |
++-------------------+----------------------------------------------------------------+
+| Type              | C function interface                                           |
++-------------------+----------------------------------------------------------------+
+| Input Parameters  | N/A                                                            |
++-------------------+----------------------------------------------------------------+
+| Output Parameters | N/A                                                            |
++-------------------+----------------------------------------------------------------+
+| Return Value      | 0 - 100: Current upgrade progress (%)                          |
+|                   |                                                                |
+|                   | -OTAERR_NOTINIT: The dynamic library has not been initialized  |
++-------------------+----------------------------------------------------------------+
+| Description       | Gets the current upgrade progress                              |
++-------------------+----------------------------------------------------------------+
 
-[Example code]
+[Sample Code]
 
-Refer to :ref:`otaRequestStart<request_start>`
+Refer to :ref:`otaRequestStart<request_start>`.
 
 Interface: otaGetUpdatingImageName
--------------------------------------
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-+---------------+-------------------------------------------------------------+
-| **Interface** | int32_t otaGetUpdatingImageName(char \*image_name,          |
-|               |                                 int32_t len);               |
-+---------------+-------------------------------------------------------------+
-| Form          | c function interface                                        |
-+---------------+-------------------------------------------------------------+
-| Input         | len: Length of buffer                                       |
-+---------------+-------------------------------------------------------------+
-| Output        | image_name: Buffer to store the result                      |
-|               |                                                             |
-|               | Possible value of image_name : idle_state--not start,       |
-|               |    all_img_finish--upgrade completed, app_param--app param, |
-|               |    other package names ending in ". img".                   |
-+---------------+-------------------------------------------------------------+
-| Return value  | 0: success                                                  |
-|               |                                                             |
-|               | -OTAERR_NULLPOINTER: image_name null pointer                |
-|               |                                                             |
-|               | -OTAERR_NOTINIT: The library has not been initialized       |
-|               |                                                             |
-|               | -OTAERR_SHORTBUF: buffer is too short                       |
-+---------------+-------------------------------------------------------------+
-| Description   | Get the image in upgrading                                  |
-+---------------+-------------------------------------------------------------+
++-------------------+-------------------------------------------------------------------------+
+| **Interface**     | int32_t otaGetUpdatingImageName(char \*image_name,                      |
+|                   |                                 int32_t len);                           |
++-------------------+-------------------------------------------------------------------------+
+| Type              | C function interface                                                    |
++-------------------+-------------------------------------------------------------------------+
+| Input Parameters  | len: Buffer length                                                      |
++-------------------+-------------------------------------------------------------------------+
+| Output Parameters | image_name: Buffer to store the result                                  |
+|                   |                                                                         |
+|                   | Possible values: idle_state--Upgrade not started                        |
+|                   |    all_img_finish--Upgrade completed; app_param--Application parameters |
+|                   |    Any other package name ending with".img"                             |
++-------------------+-------------------------------------------------------------------------+
+| Return Value      | 0: Success                                                              |
+|                   |                                                                         |
+|                   | -OTAERR_NULLPOINTER: image_name is a null pointer                       |
+|                   |                                                                         |
+|                   | -OTAERR_NOTINIT: The dynamic library has not been initialized           |
+|                   |                                                                         |
+|                   | -OTAERR_SHORTBUF: Buffer length is too short                            |
++-------------------+-------------------------------------------------------------------------+
+| Description       | Gets the image currently being upgrade                                  |
++-------------------+-------------------------------------------------------------------------+
 
-[Example code]
+[Sample Code]
 
-Refer to :ref:`otaRequestStart<request_start>`
+Refer to :ref:`otaRequestStart<request_start>`.
 
 Interface: otaGetSysVersion
-------------------------------
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-+---------------+--------------------------------------------------------------+
-| **Interface** | int32_t otaGetSysVersion(char \*version, int32_t len);       |
-+---------------+--------------------------------------------------------------+
-| Form          | c function interface                                         |
-+---------------+--------------------------------------------------------------+
-| Input         | len: Length of the buffer                                    |
-+---------------+--------------------------------------------------------------+
-| Output        | version: Buffer to store the system version                  |
-|               |                                                              |
-|               | version stores the system version, start with date(yyyymmdd) |
-+---------------+--------------------------------------------------------------+
-| Return value  | 0: success                                                   |
-|               |                                                              |
-|               | -OTAERR_NULLPOINTER: version null pointer                    |
-|               |                                                              |
-|               | -OTAERR_SHORTBUF: buffer is too short                        |
-|               |                                                              |
-|               | -OTAERR_IO: IO error, please try again                       |
-+---------------+--------------------------------------------------------------+
-| Description   | Get the version of system software in board end.             |
-+---------------+--------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------------------------------+
+| **Interface**     | int32_t otaGetSysVersion(char \*version, int32_t len);                                                   |
++-------------------+----------------------------------------------------------------------------------------------------------+
+| Type              | C function interface                                                                                     |
++-------------------+----------------------------------------------------------------------------------------------------------+
+| Input Parameters  | len: Length of the input buffer                                                                          |
++-------------------+----------------------------------------------------------------------------------------------------------+
+| Output Parameters | version: Buffer to store the version information.                                                        |
+|                   |                                                                                                          |
+|                   | The system software version is stored in version, beginning with the version date in the format yyyymmdd |
++-------------------+----------------------------------------------------------------------------------------------------------+
+| Return Value      | 0: Success                                                                                               |
+|                   |                                                                                                          |
+|                   | -OTAERR_NULLPOINTER: version is a null pointer                                                           |
+|                   |                                                                                                          |
+|                   | -OTAERR_SHORTBUF: Input buffer is too small                                                              |
+|                   |                                                                                                          |
+|                   | -OTAERR_IO: I/O error, please retry                                                                      |
++-------------------+----------------------------------------------------------------------------------------------------------+
+| Description       | Gets the current system software version                                                                 |
++-------------------+----------------------------------------------------------------------------------------------------------+
 
-[Example code]
+[Sample Code]
 
 .. code:: c
 
@@ -727,87 +387,84 @@ Interface: otaGetSysVersion
     }
 
 Interface: otaGetPartition
------------------------------
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-+---------------+-----------------------------------------------+
-| **Interface** | int32_t otaGetPartition(uint8_t \*partition); |
-+---------------+-----------------------------------------------+
-| Form          | c function interface                          |
-+---------------+-----------------------------------------------+
-| Input         | N/A                                           |
-+---------------+-----------------------------------------------+
-| Output        | partition: pointer to store the result.       |
-|               | \*partition=0: currently in A slot.           |
-|               | \*partition=1: currently in B slot.           |
-+---------------+-----------------------------------------------+
-| Return value  | 0: success                                    |
-|               |                                               |
-|               | -OTAERR_NULLPOINTER: partition null pointer   |
-|               |                                               |
-|               | -OTAERR_IO: IO error, please try again        |
-+---------------+-----------------------------------------------+
-| Description   | Get the currently booted AB partition         |
-+---------------+-----------------------------------------------+
++-------------------+------------------------------------------------------------------------------+
+| **Interface**     | int32_t otaGetPartition(uint8_t \*partition);                                |
++-------------------+------------------------------------------------------------------------------+
+| Type              | C function interface                                                         |
++-------------------+------------------------------------------------------------------------------+
+| Input Parameters  | N/A                                                                          |
++-------------------+------------------------------------------------------------------------------+
+| Output Parameters | partition: Address of the variable to store the current partition            |
+|                   | \*partition=0: Current partition is A; \*partition=1: Current partition is B |
++-------------------+------------------------------------------------------------------------------+
+| Return Value      | 0: Success                                                                   |
+|                   |                                                                              |
+|                   | -OTAERR_NULLPOINTER: partition is a null pointer                             |
+|                   |                                                                              |
+|                   | -OTAERR_IO: I/O error, please retr                                           |
++-------------------+------------------------------------------------------------------------------+
+| Description       | Gets the currently booted A/B partition                                      |
++-------------------+------------------------------------------------------------------------------+
 
-[Example code]
+[Sample Code]
 
-Refer to :ref:`otaRequestStart<request_start>`
+Refer to :ref:`otaRequestStart<request_start>`.
 
 Interface: otaSetPartition
------------------------------
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-+---------------+-------------------------------------------------------------+
-| **Interface** | int32_t otaSetPartition(uint8_t partition);                 |
-+---------------+-------------------------------------------------------------+
-| Form          | c function interface                                        |
-+---------------+-------------------------------------------------------------+
-| Input         | partition: slot of next boot, 0 boot from A, while 1 from B |
-+---------------+-------------------------------------------------------------+
-| Output        | N/A                                                         |
-+---------------+-------------------------------------------------------------+
-| Return value  | 0: success                                                  |
-|               |                                                             |
-|               | -OTAERR_NOTINIT: The library has not been initialized       |
-|               |                                                             |
-|               | -OTAERR_RANGE: partition out of range                       |
-|               |                                                             |
-|               | -OTAERR_IO: IO error, please try again                      |
-|               |                                                             |
-|               | -OTAERR_STAGE: Unsupported upgrade stage. This interface is |
-|               | unsupported during upgrading or after a failed upgrade.     |
-+---------------+-------------------------------------------------------------+
-| Description   | Set the next booted AB partition                            |
-+---------------+-------------------------------------------------------------+
++-------------------+--------------------------------------------------------------------------------------------------------------------------+
+| **Interface**     | int32_t otaSetPartition(uint8_t partition);                                                                              |
++-------------------+--------------------------------------------------------------------------------------------------------------------------+
+| Type              | C function interface                                                                                                     |
++-------------------+--------------------------------------------------------------------------------------------------------------------------+
+| Input Parameters  | partition: Partition to boot on the next startup. 0: Partition A; 1: Partition B                                         |
++-------------------+--------------------------------------------------------------------------------------------------------------------------+
+| Output Parameters | N/A                                                                                                                      |
++-------------------+--------------------------------------------------------------------------------------------------------------------------+
+| Return Value      | 0: Success                                                                                                               |
+|                   |                                                                                                                          |
+|                   | -OTAERR_NOTINIT: The dynamic library has not been initialized                                                            |
+|                   |                                                                                                                          |
+|                   | -OTAERR_RANGE: Partition value out of range (valid range: 0 or 1)                                                        |
+|                   |                                                                                                                          |
+|                   | -OTAERR_IO: I/O error, please retry                                                                                      |
+|                   |                                                                                                                          |
+|                   | -OTAERR_STAGE: Operation not supported in the current upgrade stage. Not supported during upgrade or when upgrade fails  |
++-------------------+--------------------------------------------------------------------------------------------------------------------------+
+| Description       | Sets the A/B partition for the next boot                                                                                 |
++-------------------+--------------------------------------------------------------------------------------------------------------------------+
 
-[Example code]
+[Sample Code]
 
-Refer to :ref:`otaRequestStart<request_start>`
+Refer to :ref:`otaRequestStart<request_start>`.
 
 Interface: otaGetOwnerFlag
------------------------------
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-+---------------+---------------------------------------------------------+
-| **Interface** | int32_t otaGetOwnerFlag(enum ota_update_owner \*owner); |
-+---------------+---------------------------------------------------------+
-| Form          | c function interface                                    |
-+---------------+---------------------------------------------------------+
-| Input         | N/A                                                     |
-+---------------+---------------------------------------------------------+
-| Output        | owner: pointer of the variable to store the result,     |
-|               | refer to enum ota_update_owner                          |
-+---------------+---------------------------------------------------------+
-| Return value  | 0: success                                              |
-|               |                                                         |
-|               | -OTAERR_NULLPOINTER: partition null pointer             |
-|               |                                                         |
-|               | -OTAERR_IO: IO error, please try again                  |
-+---------------+---------------------------------------------------------+
-| Description   | Get current OTA owner (use after restarting)            |
-+---------------+---------------------------------------------------------+
++-------------------+---------------------------------------------------------------------------------------------+
+| **Interface**     | int32_t otaGetOwnerFlag(enum ota_update_owner \*owner);                                     |
++-------------------+---------------------------------------------------------------------------------------------+
+| Type              | C function interface                                                                        |
++-------------------+---------------------------------------------------------------------------------------------+
+| Input Parameters  | N/A                                                                                         |
++-------------------+---------------------------------------------------------------------------------------------+
+| Output Parameters | owner: Variable to receive the current upgrade owner. Please refer to enum ota_update_owner |
++-------------------+---------------------------------------------------------------------------------------------+
+| Return Value      | 0: Success                                                                                  |
+|                   |                                                                                             |
+|                   | -OTAERR_NULLPOINTER: owner is a null pointer                                                |
+|                   |                                                                                             |
+|                   | -OTAERR_IO: I/O error, please retry                                                         |
++-------------------+---------------------------------------------------------------------------------------------+
+| Description       | Gets the current upgrade owner                                                              |
++-------------------+---------------------------------------------------------------------------------------------+
 
 .. _check_and_mark:
 
-[Example code]
+[Sample Code]
 
 .. code:: c
 
@@ -841,89 +498,114 @@ Interface: otaGetOwnerFlag
         	printf("otaMarkOTASuccessful returned with %d\n", ret);
         	goto clearFlags;
         }
+        ret = otaPartitionSync();
+        if (ret != 0) {
+                printf("otaPartitionSync returned with %d\n", ret);
+                goto clearFlags;
+        }
     clearFlags:
         otaClearFlags();
         return ret;
     }
 
 Interface: otaMarkOTASuccessful
-----------------------------------
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-+---------------+----------------------------------------------------+
-| **Interface** | int32_t otaMarkOTASuccessful();                    |
-+---------------+----------------------------------------------------+
-| Form          | c function interface                               |
-+---------------+----------------------------------------------------+
-| Input         | N/A                                                |
-+---------------+----------------------------------------------------+
-| Output        | N/A                                                |
-+---------------+----------------------------------------------------+
-| Return value  | 0:success                                          |
-|               |                                                    |
-|               | -OTAERR_IO: IO error, please try again             |
-+---------------+----------------------------------------------------+
-| Description   | Mark ota upgrade successful (use after restarting) |
-+---------------+----------------------------------------------------+
++-------------------+----------------------------------------------+
+| **Interface**     | int32_t otaMarkOTASuccessful();              |
++-------------------+----------------------------------------------+
+| Type              | C function interface                         |
++-------------------+----------------------------------------------+
+| Input Parameters  | N/A                                          |
++-------------------+----------------------------------------------+
+| Output Parameters | N/A                                          |
++-------------------+----------------------------------------------+
+| Return Value      | 0: Success                                   |
+|                   |                                              |
+|                   | -OTAERR_NOTINIT: Not initialized             |
+|                   |                                              |
+|                   | -OTAERR_IO: I/O error, please retry          |
++-------------------+----------------------------------------------+
+| Description       | Marks the current OTA upgrade as successful  |
++-------------------+----------------------------------------------+
 
-[Example code]
+[Sample Code]
 
-Refer to :ref:`otaGetOwnerFlag<check_and_mark>`
+Refer to :ref:`otaGetOwnerFlag<check_and_mark>`.
 
 Interface: otaCheckUpdate
-----------------------------
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-+---------------+---------------------------------------------------+
-| **Interface** | int32_t otaCheckUpdate();                         |
-+---------------+---------------------------------------------------+
-| Form          | c function interface                              |
-+---------------+---------------------------------------------------+
-| Input         | N/A                                               |
-+---------------+---------------------------------------------------+
-| Output        | N/A                                               |
-+---------------+---------------------------------------------------+
-| Return value  | 0: success                                        |
-|               |                                                   |
-|               | -OTAERR_IO: IO error, please try again            |
-|               |                                                   |
-|               | -OTAERR_STAGE: Upgrade not start                  |
-|               |                                                   |
-|               | -OTAERR_IMAGE_WRITE: Image write failed           |
-|               |                                                   |
-|               | -OTAERR_BOOT_FAILED: Boot from new version failed |
-|               |                                                   |
-|               | -OTAERR_RANGE: veeprom error                      |
-+---------------+---------------------------------------------------+
-| Description   | Check if the upgrade is successful                |
-+---------------+---------------------------------------------------+
++-------------------+------------------------------------------------------------------------+
+| **Interface**     | int32_t otaCheckUpdate();                                              |
++-------------------+------------------------------------------------------------------------+
+| Type              | C function interface                                                   |
++-------------------+------------------------------------------------------------------------+
+| Input Parameters  | N/A                                                                    |
++-------------------+------------------------------------------------------------------------+
+| Output Parameters | N/A                                                                    |
++-------------------+------------------------------------------------------------------------+
+| Return Value      | 0: Success                                                             |
+|                   |                                                                        |
+|                   | -OTAERR_IO: I/O error, please retry                                    |
+|                   |                                                                        |
+|                   | -OTAERR_STAGE: Upgrade has not been performed                          |
+|                   |                                                                        |
+|                   | -OTAERR_IMAGE_WRITE: Failed to write image                             |
+|                   |                                                                        |
+|                   | -OTAERR_BOOT_FAILED New image failed to boot or partition not switched |
++-------------------+------------------------------------------------------------------------+
+| Description       | Checks whether the current upgrade was successful                      |
++-------------------+------------------------------------------------------------------------+
 
-[Example code]
+[Sample Code]
 
-Refer to :ref:`otaGetOwnerFlag<check_and_mark>`
+Refer to :ref:`otaGetOwnerFlag<check_and_mark>`.
 
 Interface: otaClearFlags
----------------------------
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-+---------------+---------------------------+
-| **Interface** | void otaClearFlags(void); |
-+---------------+---------------------------+
-| Form          | c function interface      |
-+---------------+---------------------------+
-| Input         | N/A                       |
-+---------------+---------------------------+
-| Output        | N/A                       |
-+---------------+---------------------------+
-| Return value  | N/A                       |
-+---------------+---------------------------+
-| Description   | Clear OTA flags           |
-+---------------+---------------------------+
++-------------------+---------------------------+
+| **Interface**     | void otaClearFlags(void); |
++-------------------+---------------------------+
+| Type              | C function interface      |
++-------------------+---------------------------+
+| Input Parameters  | N/A                       |
++-------------------+---------------------------+
+| Output Parameters | N/A                       |
++-------------------+---------------------------+
+| Return Value      | N/A                       |
++-------------------+---------------------------+
+| Description       | Clears the OTA flags      |
++-------------------+---------------------------+
 
-[Sample code]
+[Sample Code]
 
-Refer to :ref:`otaGetOwnerFlag<check_and_mark>`
+Refer to :ref:`otaGetOwnerFlag<check_and_mark>`.
 
+Interface: otaPartitionSync
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-Interfaces not supported on J6X
----------------------------------
++-------------------+--------------------------------------------------------+
+| **Interface**     | int32_t otaPartitionSync(void)                         |
++-------------------+--------------------------------------------------------+
+| Type              | C function interface                                   |
++-------------------+--------------------------------------------------------+
+| Input Parameters  | N/A                                                    |
++-------------------+--------------------------------------------------------+
+| Output Parameters | N/A                                                    |
++-------------------+--------------------------------------------------------+
+| Return Value      | -OTAERR_NOTINIT: Not initialized                       |
+|                   |                                                        |
+|                   | -OTAERR_IO: I/O error                                  |
+|                   |                                                        |
+|                   | -OTAERR_REPEAT: Conflicts with another upgrade process |
+|                   |                                                        |
+|                   | 0: Success                                             |
++-------------------+--------------------------------------------------------+
+| Description       | Synchronizes the A/B and backup partitions             |
++-------------------+--------------------------------------------------------+
 
-otaPartitionSync, otaInitSecImg, otaVerifySecImg is not supported on J6X,
-which would return -OTAERR_PLAT_UNSUPPORT
+[Sample Code]
+
+Refer to :ref:`otaGetOwnerFlag<check_and_mark>`.

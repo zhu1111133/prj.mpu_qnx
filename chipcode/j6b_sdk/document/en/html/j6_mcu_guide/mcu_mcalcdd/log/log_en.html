@@ -49,7 +49,7 @@
     <title>3.27. MCU Log System</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -337,7 +337,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
       
     
     </li>
@@ -479,7 +479,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -524,14 +545,21 @@
             
   <section id="mcu-log-system">
 <h1 id="j6-mcu-guide-mcu-mcalcdd-log-log-en--page-root"><span class="section-number">3.27. </span>MCU Log System<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-log-log-en--page-root" title="Link to this heading">¶</a></h1>
-<p>The Horizon MCU provides two print functions: LogSync and LogNotice. LogSync is a wrapper for the Log_FunSync interface, used for printing logs with lower priority.
-It outputs normally in the debug image but stops outputting in the release image and can only be indirectly obtained through the transfer function to Acore introduced later in this chapter.
-LogNotice is a wrapper for the Log_FunSyncCritical interface, used for printing logs with higher priority. It outputs normally to the serial port in both debug and release images.</p>
-<p>By adding the header file ./Service/Log/inc/Log.h, you can call the LogSync and LogNotice interfaces for printing. The functionality for outputting logs to the serial port and transferring logs to Acore is controlled by two macros in ./Service/Log/inc/Log_Cfg.h:
-LOG_SEND_TO_UART and LOG_SEND_TO_ACORE. If logging is not required in a specific scenario, you can disable it by defining these macros as STD_OFF.</p>
+<p>LogSync is an encapsulation of the Log_FunSync interface, used for printing logs with lower priority.</p>
+<blockquote>
+<div><p>LogSync will output normally to the serial port in the debug image, but will stop serial port output in the release image, retaining only the function of transferring Acore.</p>
+</div></blockquote>
+<p>LogNotice is an encapsulation of the Log_FunSyncCritical interface, used for printing logs with higher priority.</p>
+<blockquote>
+<div><p>LogNotice will be output to the serial port and transferred to Acore normally for both debug and release images.</p>
+</div></blockquote>
+<p>Add the header Log.h (under Service/Log/inc/) to call the LogSync and LogNotice interfaces.</p>
+<blockquote>
+<div><p>The functions of serial port printing and Acore transfer are controlled by two macros, LOG_SEND_TO_UART and LOG_SEND_TO_ACORE, in Service/Log/inc/Log_Cfg.h:</p>
+</div></blockquote>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define LOG_SEND_TO_ACORE  (STD_ON)</span>
 <span class="cp">#ifdef MCU_RELEASE</span>
-<span class="w">        </span><span class="cp">#define LOG_SEND_TO_UART   (STD_OFF)</span>
+<span class="w">        </span><span class="cp">#define LOG_SEND_TO_UART   (STD_ON)</span>
 <span class="cp">#else</span>
 <span class="w">        </span><span class="cp">#define LOG_SEND_TO_UART   (STD_ON)</span>
 <span class="cp">#endif</span>
@@ -540,29 +568,32 @@ LOG_SEND_TO_UART and LOG_SEND_TO_ACORE. If logging is not required in a specific
 <section id="log-acore-transfer">
 <h2 id="log-acore-transfer"><span class="section-number">3.27.1. </span>Log Acore Transfer<a class="headerlink" href="#log-acore-transfer" title="Link to this heading">¶</a></h2>
 <img alt="../../../_images/Log_Acore.png" class="align-center" src="../../../_images/Log_Acore.png"/>
-<p>The MCU’s log transfer function is implemented by using a contiguous section of the MCU’s SRAM as shared memory.</p>
-<p>In the figure, MCU_LOG_ADDR is a macro for the starting address of this shared SRAM segment, and MCU_LOG_SIZE is a macro for the size of the writable memory, which is currently set to 6k Bytes for Horizon’s MCU log SRAM.</p>
-<p>MCU_LOG_WRITE_INDEX_REG is an address macro that stores the total number of writes. This number increases with each write, and the address offset is determined by taking the modulus of the memory size. It is also read by the Acore side to determine the write position index write_index.</p>
-<p>On the Acore side, a read position index read_index is maintained internally, which follows the changes of write_index to read the memory.</p>
+<p>In the above figure,</p>
+<ol class="arabic simple">
+<li><p>MCU_LOG_ADDR is the starting address macro for the shared SRAM segment.</p></li>
+<li><p>MCU_LOG_SIZE is a macro representing the size of writable memory. Currently, the MCU log SRAM of Horizon is set to 6k Bytes.</p></li>
+<li><p>MCU_LOG_WRITE_INDEX_REG is an address macro that stores the total number of writes. Each time a write is added, the total number is determined by taking the remainder of the shared memory size to determine the address offset. It is also read by the Acore side to determine the write position index, write_index.</p></li>
+<li><p>The Acore side node maintains a read position index, read_index, internally, and reads memory following the changes in the write_index.</p></li>
+</ol>
 <section id="mcu-side-log-writing">
 <h3 id="mcu-side-log-writing"><span class="section-number">3.27.1.1. </span>MCU-side Log Writing<a class="headerlink" href="#mcu-side-log-writing" title="Link to this heading">¶</a></h3>
-<p>The MCU-side logic is located in ./Service/Log/src/Log_Acore.c.</p>
+<p>The MCU-side logic is located in Service/Log/src/Log_Acore.c.</p>
 <p>Log_Send_To_Acore continuously updates MCU_Log_WRITE_INDEX_REG to record the current offset position of the log in the MCU SRAM. After filling 6K, it resets to position 0 and starts over:</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// Some codes are omitted and only the main logic is listed</span>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp"># Pseudo-code describes the main logic</span>
 <span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">Log_Send_To_Acore</span><span class="p">(</span><span class="n">uint8</span><span class="w"> </span><span class="o">*</span><span class="n">Data</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">Num</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">        </span><span class="c1">// Initialize data pointer</span>
+<span class="w">        </span><span class="cp"># Initialize data pointer</span>
 <span class="w">        </span><span class="n">uint8</span><span class="w"> </span><span class="o">*</span><span class="n">Ptr</span><span class="p">;</span>
-<span class="w">        </span><span class="c1">// Determine the remaining bytes to write</span>
+<span class="w">        </span><span class="cp"># Determine the remaining bytes to write</span>
 <span class="w">        </span><span class="n">uint32</span><span class="w"> </span><span class="n">Remaining</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Num</span><span class="p">;</span>
-<span class="w">        </span><span class="c1">// Initialize writable data size</span>
+<span class="w">        </span><span class="cp"># Initialize writable data size</span>
 <span class="w">        </span><span class="n">uint32</span><span class="w"> </span><span class="n">WriteSize</span><span class="p">;</span>
-<span class="w">        </span><span class="c1">// Determine the starting write position</span>
+<span class="w">        </span><span class="cp"># Determine the starting write position</span>
 <span class="w">        </span><span class="n">uint32</span><span class="w"> </span><span class="n">Pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="k">volatile</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="n">MCU_LOG_WRITE_INDEX_REG</span><span class="p">))</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">MCU_LOG_SIZE</span><span class="p">;</span>
 
 <span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">Remaining</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0U</span><span class="p">)</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">                </span><span class="c1">// Compare remaining buffer space with remaining write size, confirm writable data size</span>
+<span class="w">                </span><span class="cp"># Compare remaining buffer space with remaining write size, confirm writable data size</span>
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">MCU_LOG_SIZE</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Pos</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">Remaining</span><span class="p">)</span>
 <span class="w">                </span><span class="p">{</span>
 <span class="w">                        </span><span class="n">WriteSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Remaining</span><span class="p">;</span>
@@ -571,17 +602,17 @@ LOG_SEND_TO_UART and LOG_SEND_TO_ACORE. If logging is not required in a specific
 <span class="w">                </span><span class="p">{</span>
 <span class="w">                        </span><span class="n">WriteSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MCU_LOG_SIZE</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Pos</span><span class="p">;</span>
 <span class="w">                </span><span class="p">}</span>
-<span class="w">                </span><span class="c1">// Calculate the write address</span>
+<span class="w">                </span><span class="cp"># Calculate the write address</span>
 <span class="w">                </span><span class="n">Ptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">uint8</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="n">MCU_LOG_ADDR</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Pos</span><span class="p">);</span>
-<span class="w">                </span><span class="c1">// Copy data to the ring buffer</span>
+<span class="w">                </span><span class="cp"># Copy data to the ring buffer</span>
 <span class="w">                </span><span class="n">Log_Memcpy</span><span class="p">(</span><span class="n">Ptr</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p">,</span><span class="w"> </span><span class="n">WriteSize</span><span class="p">);</span>
-<span class="w">                </span><span class="c1">// Update the remaining write size</span>
+<span class="w">                </span><span class="cp"># Update the remaining write size</span>
 <span class="w">                </span><span class="n">Remaining</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">WriteSize</span><span class="p">;</span>
-<span class="w">                </span><span class="c1">// Update data pointer</span>
+<span class="w">                </span><span class="cp"># Update data pointer</span>
 <span class="w">                </span><span class="n">Data</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">WriteSize</span><span class="p">;</span>
-<span class="w">                </span><span class="c1">// Update write index</span>
+<span class="w">                </span><span class="cp"># Update write index</span>
 <span class="w">                </span><span class="n">Pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Pos</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">WriteSize</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">MCU_LOG_SIZE</span><span class="p">;</span>
-<span class="w">                </span><span class="c1">// Update write index register data</span>
+<span class="w">                </span><span class="cp"># Update write index register data</span>
 <span class="w">                </span><span class="o">*</span><span class="p">(</span><span class="k">volatile</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="n">MCU_LOG_WRITE_INDEX_REG</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">(</span><span class="k">volatile</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="n">MCU_LOG_WRITE_INDEX_REG</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">WriteSize</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="p">}</span>
@@ -667,111 +698,85 @@ via</strong></p></td>
 <p>2.This API does not provide atomicity protection internally.</p>
 <p>Providing atomicity protection would degrade the performance of this interface, affecting system real-time performance, which would be counterproductive. Therefore, Horizon does not provide atomic protection for log transfer to Acore by default.</p>
 <p>Therefore, when multiple tasks on the MCU call this API simultaneously, there may be issues such as disorder and truncation. If necessary, please implement locking outside the API (as shown in the Lock/Unlock example for illustration).</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">//...</span>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp"># ...</span>
 <span class="n">Lock</span><span class="p">();</span>
 <span class="w">        </span><span class="n">LogSync</span><span class="p">(</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">);</span>
 <span class="n">Unlock</span><span class="p">();</span>
-<span class="c1">//...</span>
+<span class="cp"># ...</span>
 <span class="n">Lock</span><span class="p">();</span>
 <span class="w">        </span><span class="n">Log_Send_To_Acore</span><span class="p">(</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">);</span>
 <span class="n">Unlock</span><span class="p">();</span>
-<span class="c1">//...</span>
+<span class="cp"># ...</span>
 </pre></div>
 </div>
 </section>
 <section id="acore-side-log-reading">
 <h3 id="acore-side-log-reading"><span class="section-number">3.27.1.3. </span>Acore Side Log Reading<a class="headerlink" href="#acore-side-log-reading" title="Link to this heading">¶</a></h3>
-<p>The logic on the Acore side is located in the Acore Linux kernel under hobot-drivers/remoteproc/hobot_mcu_remoteproc.c and is represented on the board side through the sysfs node /sys/class/remoteproc/remoteproc0/log.</p>
+<p>The logic on the Acore side is located in the Acore Linux kernel under hardware/basesys-common/remoteproc/hobot_mcu_remoteproc.c and is represented on the board side through the sysfs node /sys/class/remoteproc/remoteproc0/log.</p>
 <p>Acore refreshes the MCU-side logs to the sysfs node by calling the hobot_log_show function:</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// Some codes are omitted and only the main logic is listed</span>
-<span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">hobot_log_show</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">device_attribute</span><span class="w"> </span><span class="o">*</span><span class="n">attr</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="c1">// Initialize variables</span>
-<span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">write_index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">read_index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">need_read</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">log_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">        </span><span class="kt">void</span><span class="w"> </span><span class="n">__iomem</span><span class="w"> </span><span class="o">*</span><span class="n">log_write_index_reg_va</span><span class="p">;</span>
-<span class="w">        </span><span class="kt">void</span><span class="w"> </span><span class="n">__iomem</span><span class="w"> </span><span class="o">*</span><span class="n">log_addr_va</span><span class="p">;</span>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp"># Pseudo-code describes the main logic</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">hobot_log_show</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">device_attribute</span><span class="w"> </span><span class="o">*</span><span class="n">attr</span><span class="p">,</span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="p">...</span>
 
-<span class="w">        </span><span class="c1">// Obtain device and platform data</span>
-<span class="w">        </span><span class="k">struct</span><span class="w"> </span><span class="nc">rproc</span><span class="w"> </span><span class="o">*</span><span class="n">rproc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">container_of</span><span class="p">(</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">rproc</span><span class="p">,</span><span class="w"> </span><span class="n">dev</span><span class="p">);</span>
-<span class="w">        </span><span class="k">struct</span><span class="w"> </span><span class="nc">hobot_rproc_pdata</span><span class="w"> </span><span class="o">*</span><span class="n">pdata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rproc</span><span class="o">-&gt;</span><span class="n">priv</span><span class="p">;</span>
-<span class="w">        </span><span class="n">log_write_index_reg_va</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pdata</span><span class="o">-&gt;</span><span class="n">log_write_index_reg_va</span><span class="p">;</span>
-<span class="w">        </span><span class="n">log_addr_va</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pdata</span><span class="o">-&gt;</span><span class="n">log_addr_va</span><span class="p">;</span>
-<span class="w">        </span><span class="n">log_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pdata</span><span class="o">-&gt;</span><span class="n">log_size</span><span class="p">;</span>
+<span class="w">        </span><span class="n">write_index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">read_register</span><span class="p">(</span><span class="n">log_write_index_reg</span><span class="p">)</span>
 
-<span class="w">        </span><span class="c1">// Read the write index</span>
-<span class="w">        </span><span class="n">write_index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">readl</span><span class="p">(</span><span class="n">log_write_index_reg_va</span><span class="p">);</span>
-<span class="w">        </span><span class="n">get_read_index_by_pid</span><span class="p">(</span><span class="n">pdata</span><span class="p">,</span><span class="w"> </span><span class="n">current</span><span class="o">-&gt;</span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">read_index</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">write_index</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">log_size</span><span class="o">:</span>
+<span class="w">                </span><span class="cp"># Scenario 1: The index writes do not exceed the buffer size</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="n">read_index</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">write_index</span><span class="o">:</span>
+<span class="w">                        </span><span class="n">read_index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="n">Reset</span><span class="w"> </span><span class="n">reading</span><span class="w"> </span><span class="n">position</span>
+<span class="w">                </span><span class="n">copy_data</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">log_addr</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">read_index</span><span class="p">,</span><span class="w"> </span><span class="n">write_index</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">read_index</span><span class="p">)</span>
+<span class="w">                </span><span class="n">len</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">write_index</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">read_index</span><span class="p">)</span>
 
-<span class="w">        </span><span class="c1">// Wait for log writing</span>
-<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">write_index</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">read_index</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">signal_pending</span><span class="p">(</span><span class="n">current</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                        </span><span class="n">clr_read_index_by_pid</span><span class="p">(</span><span class="n">pdata</span><span class="p">,</span><span class="w"> </span><span class="n">current</span><span class="o">-&gt;</span><span class="n">pid</span><span class="p">);</span>
-<span class="w">                        </span><span class="k">return</span><span class="w"> </span><span class="o">-</span><span class="n">EINTR</span><span class="p">;</span>
-<span class="w">                </span><span class="p">}</span>
-<span class="w">                </span><span class="n">msleep</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
-<span class="w">                </span><span class="n">write_index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">readl</span><span class="p">(</span><span class="n">log_write_index_reg_va</span><span class="p">);</span>
-<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="nl">else</span><span class="p">:</span>
+<span class="w">                </span><span class="cp"># Situation 2: The write index has been cycled</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">write_index</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">read_index</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">log_size</span><span class="o">:</span>
 
-<span class="w">        </span><span class="c1">// Obtain the mutex lock</span>
-<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mutex_lock_interruptible</span><span class="p">(</span><span class="o">&amp;</span><span class="p">(</span><span class="n">pdata</span><span class="o">-&gt;</span><span class="n">log_read_mutex</span><span class="p">));</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">clr_read_index_by_pid</span><span class="p">(</span><span class="n">pdata</span><span class="p">,</span><span class="w"> </span><span class="n">current</span><span class="o">-&gt;</span><span class="n">pid</span><span class="p">);</span>
-<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="o">-</span><span class="n">EINVAL</span><span class="p">;</span>
-<span class="w">        </span><span class="p">}</span>
+<span class="w">                        </span><span class="cp"># Scenario 2.1: Valid data does not cross rings</span>
+<span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">write_index</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">log_size</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">(</span><span class="n">read_index</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">log_size</span><span class="p">)</span><span class="o">:</span>
+<span class="w">                                </span><span class="n">copy_data</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">log_addr</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">read_index</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">log_size</span><span class="p">),</span><span class="w"> </span><span class="n">write_index</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">read_index</span><span class="p">)</span>
+<span class="w">                                </span><span class="n">len</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">write_index</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">read_index</span><span class="p">)</span>
 
-<span class="w">        </span><span class="c1">// Re-obtain write index</span>
-<span class="w">        </span><span class="n">write_index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">readl</span><span class="p">(</span><span class="n">log_write_index_reg_va</span><span class="p">);</span>
+<span class="w">                        </span><span class="nl">else</span><span class="p">:</span>
+<span class="w">                                </span><span class="cp"># Scenario 2.2: Data needs to be copied twice across the ring</span>
+<span class="w">                                </span><span class="n">first_chunk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">log_size</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">read_index</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">log_size</span><span class="p">)</span>
+<span class="w">                                </span><span class="n">copy_data</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">log_addr</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">read_index</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">log_size</span><span class="p">),</span><span class="w"> </span><span class="n">first_chunk</span><span class="p">)</span>
+<span class="w">                                </span><span class="n">len</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">first_chunk</span>
 
-<span class="w">        </span><span class="c1">// Calculate the read amount</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">write_index</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">log_size</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">need_read</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">write_index</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">read_index</span><span class="p">;</span>
-<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">need_read</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">write_index</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">read_index</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">log_size</span><span class="p">;</span>
-<span class="w">        </span><span class="p">}</span>
+<span class="w">                                </span><span class="n">second_chunk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">write_index</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">log_size</span>
+<span class="w">                                </span><span class="k">if</span><span class="w"> </span><span class="n">second_chunk</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="o">:</span>
+<span class="w">                                        </span><span class="n">copy_data</span><span class="p">(</span><span class="n">buf</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">first_chunk</span><span class="p">,</span><span class="w"> </span><span class="n">log_addr</span><span class="p">,</span><span class="w"> </span><span class="n">second_chunk</span><span class="p">)</span>
+<span class="w">                                        </span><span class="n">len</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">second_chunk</span>
 
-<span class="w">        </span><span class="c1">// Read the log</span>
-<span class="w">        </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="n">log_addr_va</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">read_index</span><span class="p">);</span>
-<span class="w">        </span><span class="n">log_memcpy</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">need_read</span><span class="p">);</span>
+<span class="w">                </span><span class="nl">else</span><span class="p">:</span>
+<span class="w">                        </span><span class="cp"># Scenario 3: The buffer is full and requires special handling</span>
+<span class="w">                        </span><span class="n">first_chunk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">log_size</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">write_index</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">log_size</span><span class="p">)</span>
+<span class="w">                        </span><span class="n">copy_data</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">log_addr</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">write_index</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">log_size</span><span class="p">),</span><span class="w"> </span><span class="n">first_chunk</span><span class="p">)</span>
+<span class="w">                        </span><span class="n">len</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">first_chunk</span>
 
-<span class="w">        </span><span class="c1">// Release the mutex lock</span>
-<span class="w">        </span><span class="n">mutex_unlock</span><span class="p">(</span><span class="o">&amp;</span><span class="p">(</span><span class="n">pdata</span><span class="o">-&gt;</span><span class="n">log_read_mutex</span><span class="p">));</span>
+<span class="w">                        </span><span class="n">second_chunk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">write_index</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">log_size</span>
+<span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="n">second_chunk</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="o">:</span>
+<span class="w">                                </span><span class="n">copy_data</span><span class="p">(</span><span class="n">buf</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">first_chunk</span><span class="p">,</span><span class="w"> </span><span class="n">log_addr</span><span class="p">,</span><span class="w"> </span><span class="n">second_chunk</span><span class="p">)</span>
+<span class="w">                                </span><span class="n">len</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">second_chunk</span>
 
-<span class="w">        </span><span class="c1">// Update the read index</span>
 <span class="w">        </span><span class="n">set_read_index_by_pid</span><span class="p">(</span><span class="n">pdata</span><span class="p">,</span><span class="w"> </span><span class="n">current</span><span class="o">-&gt;</span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">write_index</span><span class="p">);</span>
 
-<span class="w">        </span><span class="c1">// Check for signal interruption</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">signal_pending</span><span class="p">(</span><span class="n">current</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">clr_read_index_by_pid</span><span class="p">(</span><span class="n">pdata</span><span class="p">,</span><span class="w"> </span><span class="n">current</span><span class="o">-&gt;</span><span class="n">pid</span><span class="p">);</span>
-<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="p">...</span>
 
-<span class="w">        </span><span class="c1">// Return the number of bytes read</span>
+<span class="w">        </span><span class="cp"># Return the number of bytes read</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">len</span><span class="p">;</span>
-
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>The Acore side runs hobot-log-mcu.service periodically to obtain the MCU logs from the /sys/class/remoteproc/remoteproc0/log node and writes them into /log/mcu/message. For details, see <span class="xref std std-doc">Log System Partition Planning</span>.</p>
-<p>The hobot-log-mcu.service code is located in hbre/boot-utils/hb-init-scripts/lib/systemd/system/hobot-log-mcu.service.</p>
-<p>To adjust the cycle for reading the log node, you can modify the usleep duration in the hbre/hbutils/log/hrut_remoteproc_log.c. However, changing this parameter will impact the CPU usage and also affect the retrieval cycle for other inter-core communication log services (such as bl31/vdsp/bpu).</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// Some codes are omitted and only the main logic is listed</span>
+<p>To adjust the cycle for reading the log node, you can modify the usleep duration in the hbre/hbutils/log/hrut_remoteproc_log.c.</p>
+<p>However, changing this parameter will impact the CPU usage and also affect the retrieval cycle for other inter-core communication log services (such as bl31/vdsp/bpu):</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp"># Pseudo-code describes the main logic</span>
 <span class="kt">int32_t</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int32_t</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="c1">// Initialize variables</span>
-<span class="w">        </span><span class="kt">char</span><span class="w"> </span><span class="n">read_log</span><span class="p">[</span><span class="n">READ_LOG_LEN</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-<span class="w">        </span><span class="kt">char</span><span class="w"> </span><span class="n">write_log</span><span class="p">[</span><span class="n">READ_LOG_LEN</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-<span class="w">        </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">read_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">        </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">write_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 
-<span class="w">        </span><span class="c1">// Parse command-line arguments</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">parse_args</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
-<span class="w">        </span><span class="p">}</span>
-
-<span class="w">        </span><span class="c1">// Initialize signal handling</span>
+<span class="w">        </span><span class="cp"># Initialize signal handling</span>
 <span class="w">        </span><span class="n">init_signal</span><span class="p">();</span>
 
-<span class="w">        </span><span class="c1">// Open log input file</span>
+<span class="w">        </span><span class="cp"># Open log input file</span>
 <span class="w">        </span><span class="n">g_in_fd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">open</span><span class="p">(</span><span class="n">g_nodename</span><span class="p">,</span><span class="w"> </span><span class="n">O_RDONLY</span><span class="p">);</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">g_in_fd</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"ERR: open %s error %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">g_nodename</span><span class="p">,</span><span class="w"> </span><span class="n">g_in_fd</span><span class="p">);</span>
@@ -780,15 +785,15 @@ via</strong></p></td>
 
 <span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 
-<span class="w">                </span><span class="n">usleep</span><span class="p">(</span><span class="mi">40000</span><span class="p">);</span><span class="w">          </span><span class="c1">// Sleep time, control the log node reading cycle</span>
+<span class="w">                </span><span class="n">usleep</span><span class="p">(</span><span class="mi">40000</span><span class="p">);</span><span class="w">          </span><span class="err">#</span><span class="w"> </span><span class="n">Sleep</span><span class="w"> </span><span class="n">time</span><span class="p">,</span><span class="w"> </span><span class="n">control</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">log</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="n">reading</span><span class="w"> </span><span class="n">cycle</span>
 
-<span class="w">                </span><span class="c1">// Reset the count</span>
+<span class="w">                </span><span class="cp"># Reset the count</span>
 <span class="w">                </span><span class="n">write_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 
-<span class="w">                </span><span class="c1">// Reset the file pointer</span>
+<span class="w">                </span><span class="cp"># Reset the file pointer</span>
 <span class="w">                </span><span class="n">lseek</span><span class="p">(</span><span class="n">g_in_fd</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
 
-<span class="w">                </span><span class="c1">// Obtain log information</span>
+<span class="w">                </span><span class="cp"># Obtain log information</span>
 <span class="w">                </span><span class="n">read_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">read</span><span class="p">(</span><span class="n">g_in_fd</span><span class="p">,</span><span class="w"> </span><span class="n">read_log</span><span class="p">,</span><span class="w"> </span><span class="n">READ_LOG_LEN</span><span class="p">);</span>
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">read_count</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                        </span><span class="n">printf</span><span class="p">(</span><span class="s">"ERR: read log %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">read_count</span><span class="p">);</span>
@@ -796,14 +801,14 @@ via</strong></p></td>
 <span class="w">                        </span><span class="k">return</span><span class="w"> </span><span class="n">read_count</span><span class="p">;</span>
 <span class="w">                </span><span class="p">}</span>
 
-<span class="w">                </span><span class="c1">// Process log information</span>
+<span class="w">                </span><span class="cp"># Process log information</span>
 <span class="w">                </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">read_count</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">read_log</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="sc">'\0'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                                </span><span class="n">write_log</span><span class="p">[</span><span class="n">write_count</span><span class="o">++</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">read_log</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
 <span class="w">                        </span><span class="p">}</span>
 <span class="w">                </span><span class="p">}</span>
 
-<span class="w">                </span><span class="c1">// Transfer log data</span>
+<span class="w">                </span><span class="cp"># Transfer log data</span>
 <span class="w">                </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="n">write</span><span class="p">(</span><span class="n">g_out_fd</span><span class="p">,</span><span class="w"> </span><span class="n">write_log</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">uint64_t</span><span class="p">)</span><span class="n">write_count</span><span class="p">);</span>
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                        </span><span class="n">printf</span><span class="p">(</span><span class="s">"ERR: output to %s %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">g_output_filename</span><span class="p">,</span><span class="w"> </span><span class="n">ret</span><span class="p">);</span>
@@ -816,19 +821,19 @@ via</strong></p></td>
 </section>
 <section id="log-serial-port-printing">
 <h2 id="log-serial-port-printing"><span class="section-number">3.27.2. </span>Log Serial Port Printing<a class="headerlink" href="#log-serial-port-printing" title="Link to this heading">¶</a></h2>
-<p>In the aforementioned printchar function, Horizon MCU keeps the LOG_SEND_TO_UART enabled by default. The put_char function will call the UART serial port logic to implement shell printing.</p>
-<p>The implementation of put_char can be found in the initial macro definition section of ./Service/Log/src/Printf_Stdarg.c.</p>
+<p>By default, the Horizon MCU keeps the LOG_SEND_TO_UART macro enabled in the Log interface.</p>
+<p>The printing of the Log serial port terminal is implemented by internally calling the UART interface through the put_char function.</p>
+<p>The implementation of <cite>put_char</cite> is in the <cite>printf_stdarg.c</cite> located in <cite>Service/Log/src/</cite>:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define put_char(c) do {\</span>
 
-<span class="w">        </span><span class="c1">//...</span>
-<span class="w">        </span><span class="n">Uart_SyncDataTrans</span><span class="p">();</span><span class="w"> </span>\
-<span class="w">        </span><span class="c1">//...</span>
+<span class="w">        </span><span class="cp"># ...</span>
+<span class="w">        </span><span class="n">Uart_Putc</span><span class="p">();</span><span class="w"> </span>\
+<span class="w">        </span><span class="cp"># ...</span>
 
 <span class="w">        </span><span class="p">}</span><span class="w"> </span>\
 <span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>For details about UART logic, see <a class="reference internal" href="../cdd_uart/mcu_mcallcdd_uart_3_api_en.html"><span class="doc">UART Application Programming Interface (API)</span></a> for the Uart_SyncDataTrans interface.</p>
 </section>
 </section>
 
@@ -879,7 +884,7 @@ via</strong></p></td>
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

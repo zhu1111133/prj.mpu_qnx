@@ -5,12 +5,12 @@ include $(QCONFIG)
 
 include $(MKFILES_ROOT)/qmacros.mk
 
-LIBS+=diaglib of mmc_stl vdsp_stl hwspinlock_stl alog gpio_stl mailbox_stl mdma_stl sample_stl apbtimer_stl hbre_spi_stl
+LIBS+=diaglib of mmc_stl vdsp_stl hwspinlock_stl alog gpio_stl mailbox_stl mdma_stl eth_stl xpcs_stl
 
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
 WARNING_SET = -Wno-unused-but-set-variable -Wno-unusedd-function -Wno-unused-variable -Wno-pointer-sign
-CCFLAGS = -g -DIPC_QNX $(WARNING_SET)
+CCFLAGS += -g -DIPC_QNX $(WARNING_SET)
 
 #include $(PROJECT_ROOT)/pinfo.mk
 

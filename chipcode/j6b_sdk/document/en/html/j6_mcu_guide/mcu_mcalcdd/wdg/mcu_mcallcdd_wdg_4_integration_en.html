@@ -49,7 +49,7 @@
     <title>3.13.5. Integration Guide</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -420,7 +420,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
       
     
     </li>
@@ -522,7 +522,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -606,10 +627,10 @@
 <p>3.Published Information:</p>
 <img alt="../../../_images/Wdg_PublishInfo.png" class="align-center" src="../../../_images/Wdg_PublishInfo.png"/>
 <ul class="simple">
-<li><p>In a multi-core scenario, users add the WDG instance module they need to use to the project, enable the binding option for each instance’s configuration, and select the specific core binding.</p></li>
-<li><p>The binding option requires all instances in the project to be consistent, either fully enabled or fully disabled; In the enabled state, different instances can freely configure the cores to be bound.</p></li>
+<li><p>In a multi-core scenario, users add the WDG instance module they need to use to the project, enable the binding option for each instance’s configuration.</p></li>
+<li><p>The binding option requires all instances in the project to be consistent, either fully enabled or fully disabled; In the enabled state, different instances can configure the cores by: <a class="reference internal" href="../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration_en.html"><span class="doc">multicore configuration</span></a>.</p></li>
 </ul>
-<img alt="../../../_images/Wdg_MultiCoreChoose.png" class="align-center" src="../../../_images/Wdg_MultiCoreChoose.png"/>
+<img alt="../../../_images/Wdg_Multicore.png" class="align-center" src="../../../_images/Wdg_Multicore.png"/>
 </section>
 </section>
 <section id="initialization-and-scheduling">
@@ -617,14 +638,14 @@
 <p>WDG uses initialization functions for initialization and does not involve scheduling.
 The Wdgx_Init function is the representation of the Wdg_init standard interface on different instances.</p>
 <p>The following sequence diagram is from the AUTOSAR_SWS_WatchdogDriver.pdf.</p>
-<img alt="../../../_images/image43.png" class="align-center" src="../../../_images/image43.png"/>
+<img alt="../../../_images/image44.png" class="align-center" src="../../../_images/image44.png"/>
 </section>
 <section id="sequence">
 <h2 id="sequence"><span class="section-number">3.13.5.3. </span>Sequence<a class="headerlink" href="#sequence" title="Link to this heading">¶</a></h2>
 <p>The following sequence diagram is from AUTOSAR_SWS_WatchdogDriver.pdf.</p>
 <section id="watchdog-refresh-trigger-conditions-and-mode-switching">
 <h3 id="watchdog-refresh-trigger-conditions-and-mode-switching"><span class="section-number">3.13.5.3.1. </span>Watchdog Refresh Trigger Conditions and Mode Switching<a class="headerlink" href="#watchdog-refresh-trigger-conditions-and-mode-switching" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image53.png" class="align-center" src="../../../_images/image53.png"/>
+<img alt="../../../_images/image54.png" class="align-center" src="../../../_images/image54.png"/>
 </section>
 <section id="watchdog-driver-and-hardware-interaction">
 <h3 id="watchdog-driver-and-hardware-interaction"><span class="section-number">3.13.5.3.2. </span>Watchdog Driver and Hardware Interaction<a class="headerlink" href="#watchdog-driver-and-hardware-interaction" title="Link to this heading">¶</a></h3>
@@ -787,7 +808,7 @@ For example, if Wdgx_SetTriggerCondition(50) is used, the actual timeout will be
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

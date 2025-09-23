@@ -28,6 +28,7 @@
  *
  *  @return            EOK --success otherwise fail.
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int dw_spi_setup_dma(dw_spi_t *spi, dma_addr_t *addr)
 {
     dma_transfer_t      tx_tinfo = {0};
@@ -44,10 +45,12 @@ static int dw_spi_setup_dma(dw_spi_t *spi, dma_addr_t *addr)
     tx_tinfo.dst_addrs = &dma_addr_tmp;
     tx_tinfo.xfer_unit_size = spi->dlen;
     tx_tinfo.xfer_bytes = spi->tlen;
+    //coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
     tx_tinfo.mode_flags = (dma_mode_flags)0;
     tx_tinfo.src_fragments = 1;
     tx_tinfo.dst_fragments = 1;
     tx_tinfo.src_flags = DMA_ADDR_FLAG_MEMORY;
+    //coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
     tx_tinfo.dst_flags =(dma_xfer_flags)((uint32_t)DMA_ADDR_FLAG_DEVICE | (uint32_t)DMA_ADDR_FLAG_NO_INCREMENT);
     tx_tinfo.req_id = 0;
 
@@ -64,9 +67,11 @@ static int dw_spi_setup_dma(dw_spi_t *spi, dma_addr_t *addr)
     rx_tinfo.dst_addrs = addr;
     rx_tinfo.xfer_unit_size = spi->dlen;
     rx_tinfo.xfer_bytes = spi->rlen;
+    //coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
     rx_tinfo.mode_flags = (dma_mode_flags)0;
     rx_tinfo.src_fragments = 1;
     rx_tinfo.dst_fragments = 1;
+    //coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01
     rx_tinfo.src_flags = (dma_xfer_flags)((uint32_t)DMA_ADDR_FLAG_DEVICE | (uint32_t)DMA_ADDR_FLAG_NO_INCREMENT);
     rx_tinfo.dst_flags = DMA_ADDR_FLAG_MEMORY;
     rx_tinfo.req_id = 0;
@@ -109,6 +114,7 @@ void dw_spi_fini_dma(dw_spi_t *spi)
  *
  *  @return            EOK --success otherwise fail.
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int dw_spi_init_dma(dw_spi_t *spi)
 {
     spi_bus_t   *const bus = spi->bus;
@@ -167,7 +173,8 @@ int dw_spi_init_dma(dw_spi_t *spi)
 int dw_spi_dma_allocbuf(void *const hdl, dma_addr_t *addr, const uint32_t len)
 {
     int          status;
-    dw_spi_t     *spi = hdl;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+    dw_spi_t     *spi = (dw_spi_t *)hdl;
     dw_dma_t     *const dma = &spi->dma;
 
     /* Allocate DMA buffer */
@@ -189,7 +196,8 @@ int dw_spi_dma_allocbuf(void *const hdl, dma_addr_t *addr, const uint32_t len)
  */
 int dw_spi_dma_freebuf(void *const hdl, dma_addr_t *addr)
 {
-    dw_spi_t    *spi = hdl;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+    dw_spi_t    *spi = (dw_spi_t *)hdl;
     dw_dma_t    *const dma = &spi->dma;
     int         ret = -1;
 
@@ -225,7 +233,8 @@ int dw_spi_dma_freebuf(void *const hdl, dma_addr_t *addr)
  */
 int dw_spi_dmaxfer(void *const hdl, spi_dev_t *spi_dev, dma_addr_t *addr, const uint32_t tnbytes, const uint32_t rnbytes)
 {
-    dw_spi_t                *spi = hdl;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+    dw_spi_t                *spi = (dw_spi_t *)hdl;
     const spi_cfg_t         *const cfg = &spi_dev->devinfo.cfg;
     const dw_dma_t          *const dma = &spi->dma;
     int                     status;

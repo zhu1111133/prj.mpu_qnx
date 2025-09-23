@@ -49,7 +49,7 @@
     <title>3.3.4. Application Programming Interface (API)</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -486,7 +486,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
       
     
     </li>
@@ -588,7 +588,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -990,7 +1011,7 @@
 <td colspan="3"><p>Structure</p></td>
 </tr>
 <tr class="row-odd"><td><p>Element:</p></td>
-<td><p>Crypto_QueueJobNodeType</p></td>
+<td><p>Crypto_QueueJobNodeType*</p></td>
 <td><p>JobQueue</p></td>
 <td><p>Job Queue Array</p></td>
 </tr>
@@ -1342,7 +1363,7 @@ Name</strong></p></td>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>Std_ReturnType
 Crypto_CancelJob (
-uint32 InstanceId, Crypto_JobInfoType* job )</p></td>
+uint32 objectId, Crypto_JobInfoType* job )</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service Id[hex]</strong></p></td>
 <td><p>0x0e</p></td>
@@ -2532,7 +2553,7 @@ Name</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>Std_ReturnType
-Crypto_KeyExchangeCalcSecret(
+Crypto_KeyExchangeCalcSecret(uint32 cryptoKeyId,
 const uint8* partnerPublicValuePtr,
 uint32 partnerPublicValueLength)</p></td>
 </tr>
@@ -3415,7 +3436,7 @@ process queued jobs.</p></td>
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

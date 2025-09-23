@@ -20,7 +20,7 @@ __xt_mpu_init_table[] __attribute__((section(".ResetHandler.text"))) = {
   XTHAL_MPU_ENTRY(0xb2400000, 1, XTHAL_AR_RWXrwx, XTHAL_MEM_WRITEBACK), // sram
   XTHAL_MPU_ENTRY(0xb3fde000, 1, XTHAL_AR_RWXrwx, XTHAL_MEM_NON_CACHEABLE), // noncached_v130
   XTHAL_MPU_ENTRY(0xb4000000, 1, XTHAL_AR_RWrw, XTHAL_MEM_NON_CACHEABLE), // ipcfnoncached
-  XTHAL_MPU_ENTRY(0xb4800000, 1, XTHAL_AR_RWrw, XTHAL_MEM_WRITEBACK), // sysram2
+  XTHAL_MPU_ENTRY(0xb4400000, 1, XTHAL_AR_RWrw, XTHAL_MEM_WRITEBACK), // sysram2
 };
 
 #if defined (__cplusplus)

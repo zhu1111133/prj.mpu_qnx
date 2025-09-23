@@ -30,6 +30,7 @@
 #include "devcontrol.h"
 #include "dsp_log.h"
 #include "platform.h"
+#include "trace.h"
 
 #define EXIT_CODE					(0x0a0a0505)
 #define INVALID_PARAM				(-1)
@@ -657,6 +658,27 @@ static int32_t dsp_shell_status_get(struct devcontrol_cxt *cxt, const char *cmd)
 	return hb_rpmsg_send(cxt->handle, buf, sizeof(buf));
 }
 
+static int32_t dsp_shell_trace_enable_set(struct devcontrol_cxt *cxt, const char *cmd)
+{
+	int32_t ret = 0;
+	uint32_t shm_addr = 0u;
+	uint32_t shm_size = 0u;
+	char *p, *p2;
+
+	DSP_INFO("trace cmd: %s\n", cmd);
+	/*cmd = "trace_enable_set shm_addr shm_size*/
+	p = strstr(cmd, " ");
+	if (NULL == p) return -1;
+	p2 = strstr(&p[1], " ");
+	if (NULL == p2) return -1;
+	shm_addr = (uint32_t)dsp_stoi(p);
+	shm_size = (uint32_t)dsp_stoi(p2);
+	DSP_INFO("trace shm_addr: 0x%x, shm_size: 0x%x\n", shm_addr, shm_size);
+	hb_trace_enable(shm_addr, shm_size);
+
+	return hb_rpmsg_send(cxt->handle, (char*)&ret, sizeof(ret));
+}
+
 #define DSP_SHELL_PROMPT "$"
 static int32_t dsp_shell(struct devcontrol_cxt *cxt)
 {
@@ -675,6 +697,7 @@ static int32_t dsp_shell(struct devcontrol_cxt *cxt)
 		{"heartbeat_inject", dsp_shell_heartbeat_inject},
 		{"wwdt_inject", dsp_shell_wwdt_inject},
 		{"wdt_off", dsp_shell_wwdt_off},
+		{"trace_enable_set", dsp_shell_trace_enable_set},
 	};
 
 	const char *cmd = &cxt->recvbuf[strlen(DSP_SHELL_PROMPT)];
@@ -908,3 +931,10 @@ static void boottime_setup(char *str)
 	}
 }
 __setup("boottime=", boottime_setup)
+
+static void clk_setup(char *str)
+{
+	uint32_t freq = (uint32_t)dsp_stoi(str);
+	xos_set_clock_freq(freq);
+}
+__setup("clk=", clk_setup)

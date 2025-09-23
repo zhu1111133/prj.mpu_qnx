@@ -210,7 +210,7 @@ static int ota_system_exe(const char *cmd)
 	return -1;
 }
 
-#ifdef __linux__
+#ifdef CONFIG_OPENSSL_VERSION_1
 /**
  * @NO{S21E03C01U}
  * @ASIL{B}

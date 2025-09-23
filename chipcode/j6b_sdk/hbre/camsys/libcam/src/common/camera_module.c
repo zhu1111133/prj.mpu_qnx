@@ -79,7 +79,7 @@ static int32_t camera_module_full_check(const camera_module_t *module_ptr, camer
 		break;
 	case CAM_MODULE_DESERIAL:
 		module_size = (uint16_t)sizeof(deserial_module_t);
-		info_size = (uint16_t)sizeof(sensor_info_t);
+		info_size = (uint16_t)sizeof(deserial_info_t);
 //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 		check = CAMERA_MODULE_CHECK(module_ptr, type, deserial_module_t, deserial_info_t);
 		break;
@@ -165,7 +165,7 @@ static void camera_module_lib_pre_show(const char *so_name, camera_module_type_t
 		sep = strchr(s_path, (int32_t)':');
 		if (sep == s_path) {
 			/* empty :: */
-			sep++;
+			s_path++;
 		} else {
 			if (sep != NULL) {
 				/* valid path string */

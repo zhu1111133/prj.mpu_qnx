@@ -507,7 +507,7 @@ s32 hobot_gdc_device_node_init(struct hobot_gdc_dev *gdc)
 	gdc->vps_device[0].base_reg = (u64)gdc->base_reg;
 	gdc_init_vps_osdev(&gdc->vps_device[0], gdc);
 #ifdef __QNX__
-	gdc->vps_device[0].osdev.cdev.pool_attr.hi_water = 1U;
+	gdc->vps_device[0].osdev.cdev.pool_attr.hi_water = 6U;
 #endif
 	snprintf(name, sizeof(name), "gdc%d_src", gdc->hw_id);
 	ret = vio_register_device_node(name, &gdc->vps_device[0]);
@@ -522,7 +522,7 @@ s32 hobot_gdc_device_node_init(struct hobot_gdc_dev *gdc)
 	gdc->vps_device[1].max_ctx = GDC_CTX_MAXIMUM;
 	gdc_init_vps_osdev(&gdc->vps_device[1], gdc);
 #ifdef __QNX__
-	gdc->vps_device[1].osdev.cdev.pool_attr.hi_water = 1U;
+	gdc->vps_device[1].osdev.cdev.pool_attr.hi_water = 6U;
 #endif
 	snprintf(name, sizeof(name), "gdc%d_cap", gdc->hw_id);
 	ret = vio_register_device_node(name, &gdc->vps_device[1]);

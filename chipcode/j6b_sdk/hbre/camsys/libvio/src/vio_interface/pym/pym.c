@@ -103,7 +103,10 @@ osal_static int32_t vnode_group_image_to_pym_buffer(pym_buffer_v3_t *pym_img_inf
 		pym_img_info->pym_img_info.pipeline_id, pym_img_info->ds_out[4].paddr[0],
 		pym_img_info->ds_out[4].addr[0], pym_img_info->ds_out[4].width, pym_img_info->ds_out[4].height,
 		pym_img_info->ds_out[4].stride_size);
-
+	vio_dbg("pipe%d,image5,paddr0=0x%llx,vaddr0=%p,widthxheight=%dx%d,stride=%d\n",
+		pym_img_info->pym_img_info.pipeline_id, pym_img_info->ds_out[5].paddr[0],
+		pym_img_info->ds_out[5].addr[0], pym_img_info->ds_out[5].width, pym_img_info->ds_out[5].height,
+		pym_img_info->ds_out[5].stride_size);
 	return 0;
 }
 

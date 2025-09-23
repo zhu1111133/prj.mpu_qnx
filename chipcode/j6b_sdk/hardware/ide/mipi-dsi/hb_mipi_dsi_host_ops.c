@@ -68,6 +68,10 @@ static int32_t mipi_dsi_host_stop(uint8_t id, void *regbase)
 	if (dsi_priv[id].fusa_ops.fusa_stop != NULL)
 		dsi_priv[id].fusa_ops.fusa_stop(id);
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	hobot_mipi_tx_dphy_pll_fusa_ctrl(id, 0U);
+#endif
 	mipi_dsi_host_irq_enable(id, regbase, DISABLE);
 	mipi_dsi_host_hsclk_ctrl(id, regbase, DISABLE);
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -467,6 +471,12 @@ static int32_t mipi_dsi_host_start(uint8_t id, void *regbase, struct mipi_dsi_ho
 		MIPI_ERR("[P%d]mipi dsi host dphy initialize error\n", id);
 		return ret;
 	}
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	hobot_mipi_tx_dphy_pll_fusa_ctrl(id, 1U);
+#endif
+
 	if (0U == config->cntmode)
 		mipi_dsi_host_set_non_cnt_mode(id, regbase);
 	mipi_dsi_host_hsclk_ctrl(id, regbase, ENABLE);

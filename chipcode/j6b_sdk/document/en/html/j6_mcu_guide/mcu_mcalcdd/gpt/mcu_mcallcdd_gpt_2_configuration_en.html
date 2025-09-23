@@ -49,7 +49,7 @@
     <title>3.8.3. Configuration Description</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -374,11 +374,9 @@
         </li>
         <li class="md-nav__item"><a href="#parameter-gptpredeftimer100us32bitenable" class="md-nav__link">3.8.3.3.3.2. Parameter: GptPredefTimer100us32bitEnable</a>
         </li>
-        <li class="md-nav__item"><a href="#parameter-gptmulticoresupport" class="md-nav__link">3.8.3.3.3.3. Parameter: GptMulticoreSupport</a>
+        <li class="md-nav__item"><a href="#parameter-gptpredeftimer1usenablinggrade" class="md-nav__link">3.8.3.3.3.3. Parameter: GptPredefTimer1usEnablingGrade</a>
         </li>
-        <li class="md-nav__item"><a href="#parameter-gptpredeftimer1usenablinggrade" class="md-nav__link">3.8.3.3.3.4. Parameter: GptPredefTimer1usEnablingGrade</a>
-        </li>
-        <li class="md-nav__item"><a href="#reference-gptecucpartitionref" class="md-nav__link">3.8.3.3.3.5. Reference: GptEcucPartitionRef</a>
+        <li class="md-nav__item"><a href="#reference-gptecucpartitionref" class="md-nav__link">3.8.3.3.3.4. Reference: GptEcucPartitionRef</a>
         </li></ul>
             </nav>
         </li>
@@ -472,7 +470,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
       
     
     </li>
@@ -574,7 +572,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -650,11 +669,9 @@
         </li>
         <li class="md-nav__item"><a href="#parameter-gptpredeftimer100us32bitenable" class="md-nav__link">3.8.3.3.3.2. Parameter: GptPredefTimer100us32bitEnable</a>
         </li>
-        <li class="md-nav__item"><a href="#parameter-gptmulticoresupport" class="md-nav__link">3.8.3.3.3.3. Parameter: GptMulticoreSupport</a>
+        <li class="md-nav__item"><a href="#parameter-gptpredeftimer1usenablinggrade" class="md-nav__link">3.8.3.3.3.3. Parameter: GptPredefTimer1usEnablingGrade</a>
         </li>
-        <li class="md-nav__item"><a href="#parameter-gptpredeftimer1usenablinggrade" class="md-nav__link">3.8.3.3.3.4. Parameter: GptPredefTimer1usEnablingGrade</a>
-        </li>
-        <li class="md-nav__item"><a href="#reference-gptecucpartitionref" class="md-nav__link">3.8.3.3.3.5. Reference: GptEcucPartitionRef</a>
+        <li class="md-nav__item"><a href="#reference-gptecucpartitionref" class="md-nav__link">3.8.3.3.3.4. Reference: GptEcucPartitionRef</a>
         </li></ul>
             </nav>
         </li>
@@ -786,7 +803,7 @@ AUTOSAR specification</p></td>
 <tr class="row-even"><td><p>GPT_C_AR_RELEASE_REVISION_VERSION</p></td>
 <td><p>Gpt.c</p></td>
 <td><p>0</p></td>
-<td><p>Minor version number of
+<td><p>Revision version number of
 AUTOSAR specification</p></td>
 </tr>
 <tr class="row-odd"><td><p>GPT_C_SW_MAJOR_VERSION</p></td>
@@ -1032,7 +1049,7 @@ Class</strong></p></td>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
-<td><p>Gpt Channel Name</p></td>
+<td><p>GptChannelMode</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1055,7 +1072,8 @@ Class</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>GPT_CH_MODE_CONTINUOUS/GPT_CH_MODE_ONESHOT</p></td>
+<td><p>GPT_CHANNEL_MODE_CONTINUOUS
+GPT_CHANNEL_MODE_ONESHOT</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1546,7 +1564,7 @@ Parameters</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>Adds / removes the
+<td colspan="3"><p>Adds or removes the
 service Gpt_DeInit()
 from the code.</p></td>
 </tr>
@@ -1566,7 +1584,7 @@ from the code.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1622,7 +1640,7 @@ Class</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>Adds / removes the
+<td colspan="3"><p>Adds or removes the
 services
 Gpt_EnableNotification()
 and
@@ -1645,7 +1663,7 @@ from the code.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1701,7 +1719,7 @@ Class</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>Adds / removes the
+<td colspan="3"><p>Adds or removes the
 service
 Gpt_GetTimeElapsed()
 from the code.</p></td>
@@ -1722,7 +1740,7 @@ from the code.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1778,7 +1796,7 @@ Class</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>Adds / removes the
+<td colspan="3"><p>Adds or removes the
 service
 Gpt_GetTimeRemaining()
 from the code.</p></td>
@@ -1799,7 +1817,7 @@ from the code.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1855,7 +1873,7 @@ Class</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>Adds / removes the
+<td colspan="3"><p>Adds or removes the
 service
 Gpt_GetVersionInfo()
 from the code.</p></td>
@@ -1876,7 +1894,7 @@ from the code.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1932,7 +1950,7 @@ Class</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>Adds / removes the
+<td colspan="3"><p>Adds or removes the
 services
 Gpt_GetPredefTimerValue()
 from the code.</p></td>
@@ -1953,7 +1971,7 @@ from the code.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2048,7 +2066,7 @@ McuClockReferencePoint.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>Enables/Disables
+<td colspan="3"><p>Enables or Disables
 development error
 detection.</p></td>
 </tr>
@@ -2068,7 +2086,7 @@ detection.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2124,8 +2142,7 @@ Class</strong></p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>Enables/Disables the
-feature 100us/ tick.</p></td>
+<td colspan="3"><p>The feature 100us/tick is enabled</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Source</strong></p></td>
 <td><p>AUTOSAR specification</p></td>
@@ -2143,82 +2160,7 @@ feature 100us/ tick.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Default
-Value</strong></p></td>
-<td><p>FALSE</p></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Post-Build
-Variant Value</strong></p></td>
-<td><p>FALSE</p></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Value
-Configuration
-Class</strong></p></td>
-<td><p>Pre-compile time</p></td>
-<td><p>X</p></td>
-<td><p>All Variants</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p>Link time</p></td>
-<td><p>–</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p>Post-build time</p></td>
-<td><p>–</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Scope</strong></p></td>
-<td><p>Local</p></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
-<td><p>None</p></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="parameter-gptmulticoresupport">
-<h4 id="parameter-gptmulticoresupport"><span class="section-number">3.8.3.3.3.3. </span>Parameter: GptMulticoreSupport<a class="headerlink" href="#parameter-gptmulticoresupport" title="Link to this heading">¶</a></h4>
-<table>
-<tbody>
-<tr class="row-odd"><td><p><strong>Name</strong></p></td>
-<td><p>GptMulticoreSupport</p></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="3"><p>Enables/Disables
-Multicore Support.</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Source</strong></p></td>
-<td><p>Horizon Robotics specification</p></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
-<td><p>1</p></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Type</strong></p></td>
-<td><p>EcucBooleanParamDef</p></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2265,7 +2207,7 @@ Class</strong></p></td>
 </table>
 </section>
 <section id="parameter-gptpredeftimer1usenablinggrade">
-<h4 id="parameter-gptpredeftimer1usenablinggrade"><span class="section-number">3.8.3.3.3.4. </span>Parameter: GptPredefTimer1usEnablingGrade<a class="headerlink" href="#parameter-gptpredeftimer1usenablinggrade" title="Link to this heading">¶</a></h4>
+<h4 id="parameter-gptpredeftimer1usenablinggrade"><span class="section-number">3.8.3.3.3.3. </span>Parameter: GptPredefTimer1usEnablingGrade<a class="headerlink" href="#parameter-gptpredeftimer1usenablinggrade" title="Link to this heading">¶</a></h4>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -2345,7 +2287,7 @@ Class</strong></p></td>
 </table>
 </section>
 <section id="reference-gptecucpartitionref">
-<h4 id="reference-gptecucpartitionref"><span class="section-number">3.8.3.3.3.5. </span>Reference: GptEcucPartitionRef<a class="headerlink" href="#reference-gptecucpartitionref" title="Link to this heading">¶</a></h4>
+<h4 id="reference-gptecucpartitionref"><span class="section-number">3.8.3.3.3.4. </span>Reference: GptEcucPartitionRef<a class="headerlink" href="#reference-gptecucpartitionref" title="Link to this heading">¶</a></h4>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -2740,7 +2682,7 @@ list</p></td>
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

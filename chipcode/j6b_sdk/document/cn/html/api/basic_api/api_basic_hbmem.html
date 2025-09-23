@@ -46,10 +46,10 @@
   
   
   
-    <title>1.4. Hbmem API</title>
+    <title>1.5. Hbmem API</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -65,8 +65,8 @@
     <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="1.5. J6X OTA API介绍" href="api_basic_ota.html" />
-    <link rel="prev" title="1.3. VDSP" href="api_basic_VDSP.html" />
+    <link rel="next" title="1.6. J6X OTA API介绍" href="api_basic_ota.html" />
+    <link rel="prev" title="1.4. Security API" href="api_basic_Security_API.html" />
   
    
 
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 1.4. Hbmem API </span>
+          <span class="md-header-nav__topic"> 1.5. Hbmem API </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -253,212 +253,221 @@
     <li class="md-nav__item">
     
     
-    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.4. Hbmem API </label>
+      <a href="api_basic_Security_API.html" class="md-nav__link">1.4. Security API</a>
+      
     
-      <a href="#" class="md-nav__link md-nav__link--active">1.4. Hbmem API</a>
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.5. Hbmem API </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.5. Hbmem API</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#api-basic-api-api-basic-hbmem--page-root" class="md-nav__link">1.4. Hbmem API</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#api-basic-api-api-basic-hbmem--page-root" class="md-nav__link">1.5. Hbmem API</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#hbmem" class="md-nav__link">1.4.1. Hbmem接口说明</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#hbmem" class="md-nav__link">1.5.1. Hbmem接口说明</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.4.1.1. Hbmem限制</a>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.5.1.1. Hbmem限制</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.4.2. Hbmem结构体</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.5.2. Hbmem结构体</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#hb-mem-common-buf-t" class="md-nav__link">1.4.2.1. hb_mem_common_buf_t</a>
+        <li class="md-nav__item"><a href="#hb-mem-common-buf-t" class="md-nav__link">1.5.2.1. hb_mem_common_buf_t</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-graphic-buf-t" class="md-nav__link">1.4.2.2. hb_mem_graphic_buf_t</a>
+        <li class="md-nav__item"><a href="#hb-mem-graphic-buf-t" class="md-nav__link">1.5.2.2. hb_mem_graphic_buf_t</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-graphic-buf-group-t" class="md-nav__link">1.4.2.3. hb_mem_graphic_buf_group_t</a>
+        <li class="md-nav__item"><a href="#hb-mem-graphic-buf-group-t" class="md-nav__link">1.5.2.3. hb_mem_graphic_buf_group_t</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-buf-queue-t" class="md-nav__link">1.4.2.4. hb_mem_buf_queue_t</a>
+        <li class="md-nav__item"><a href="#hb-mem-buf-queue-t" class="md-nav__link">1.5.2.4. hb_mem_buf_queue_t</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-pool-t" class="md-nav__link">1.4.2.5. hb_mem_pool_t</a>
+        <li class="md-nav__item"><a href="#hb-mem-pool-t" class="md-nav__link">1.5.2.5. hb_mem_pool_t</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-share-pool-t" class="md-nav__link">1.4.2.6. hb_mem_share_pool_t</a>
+        <li class="md-nav__item"><a href="#hb-mem-share-pool-t" class="md-nav__link">1.5.2.6. hb_mem_share_pool_t</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.4.3. Hbmem API</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.5.3. Hbmem API</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#hb-mem-get-version" class="md-nav__link">1.4.3.1. hb_mem_get_version</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-version" class="md-nav__link">1.5.3.1. hb_mem_get_version</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-module-open" class="md-nav__link">1.4.3.2. hb_mem_module_open</a>
+        <li class="md-nav__item"><a href="#hb-mem-module-open" class="md-nav__link">1.5.3.2. hb_mem_module_open</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-module-close" class="md-nav__link">1.4.3.3. hb_mem_module_close</a>
+        <li class="md-nav__item"><a href="#hb-mem-module-close" class="md-nav__link">1.5.3.3. hb_mem_module_close</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-alloc-com-buf" class="md-nav__link">1.4.3.4. hb_mem_alloc_com_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-alloc-com-buf" class="md-nav__link">1.5.3.4. hb_mem_alloc_com_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-com-buf" class="md-nav__link">1.4.3.5. hb_mem_get_com_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-com-buf" class="md-nav__link">1.5.3.5. hb_mem_get_com_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-alloc-graph-buf" class="md-nav__link">1.4.3.6. hb_mem_alloc_graph_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-alloc-graph-buf" class="md-nav__link">1.5.3.6. hb_mem_alloc_graph_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-graph-buf" class="md-nav__link">1.4.3.7. hb_mem_get_graph_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-graph-buf" class="md-nav__link">1.5.3.7. hb_mem_get_graph_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-free-buf" class="md-nav__link">1.4.3.8. hb_mem_free_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-free-buf" class="md-nav__link">1.5.3.8. hb_mem_free_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-invalidate-buf" class="md-nav__link">1.4.3.9. hb_mem_invalidate_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-invalidate-buf" class="md-nav__link">1.5.3.9. hb_mem_invalidate_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-flush-buf" class="md-nav__link">1.4.3.10. hb_mem_flush_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-flush-buf" class="md-nav__link">1.5.3.10. hb_mem_flush_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-is-valid-buf" class="md-nav__link">1.4.3.11. hb_mem_is_valid_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-is-valid-buf" class="md-nav__link">1.5.3.11. hb_mem_is_valid_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-phys-addr" class="md-nav__link">1.4.3.12. hb_mem_get_phys_addr</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-phys-addr" class="md-nav__link">1.5.3.12. hb_mem_get_phys_addr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-buf-info" class="md-nav__link">1.4.3.13. hb_mem_get_buf_info</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-buf-info" class="md-nav__link">1.5.3.13. hb_mem_get_buf_info</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-invalidate-buf-with-vaddr" class="md-nav__link">1.4.3.14. hb_mem_invalidate_buf_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-invalidate-buf-with-vaddr" class="md-nav__link">1.5.3.14. hb_mem_invalidate_buf_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-flush-buf-with-vaddr" class="md-nav__link">1.4.3.15. hb_mem_flush_buf_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-flush-buf-with-vaddr" class="md-nav__link">1.5.3.15. hb_mem_flush_buf_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-com-buf-with-vaddr" class="md-nav__link">1.4.3.16. hb_mem_get_com_buf_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-com-buf-with-vaddr" class="md-nav__link">1.5.3.16. hb_mem_get_com_buf_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-graph-buf-with-vaddr" class="md-nav__link">1.4.3.17. hb_mem_get_graph_buf_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-graph-buf-with-vaddr" class="md-nav__link">1.5.3.17. hb_mem_get_graph_buf_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-free-buf-with-vaddr" class="md-nav__link">1.4.3.18. hb_mem_free_buf_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-free-buf-with-vaddr" class="md-nav__link">1.5.3.18. hb_mem_free_buf_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-import-com-buf" class="md-nav__link">1.4.3.19. hb_mem_import_com_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-import-com-buf" class="md-nav__link">1.5.3.19. hb_mem_import_com_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-import-graph-buf" class="md-nav__link">1.4.3.20. hb_mem_import_graph_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-import-graph-buf" class="md-nav__link">1.5.3.20. hb_mem_import_graph_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-share-info" class="md-nav__link">1.4.3.21. hb_mem_get_share_info</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-share-info" class="md-nav__link">1.5.3.21. hb_mem_get_share_info</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-share-info-with-vaddr" class="md-nav__link">1.4.3.22. hb_mem_get_share_info_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-share-info-with-vaddr" class="md-nav__link">1.5.3.22. hb_mem_get_share_info_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-wait-share-status" class="md-nav__link">1.4.3.23. hb_mem_wait_share_status</a>
+        <li class="md-nav__item"><a href="#hb-mem-wait-share-status" class="md-nav__link">1.5.3.23. hb_mem_wait_share_status</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-wait-share-status-with-vaddr" class="md-nav__link">1.4.3.24. hb_mem_wait_share_status_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-wait-share-status-with-vaddr" class="md-nav__link">1.5.3.24. hb_mem_wait_share_status_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-create-buf-queue" class="md-nav__link">1.4.3.25. hb_mem_create_buf_queue</a>
+        <li class="md-nav__item"><a href="#hb-mem-create-buf-queue" class="md-nav__link">1.5.3.25. hb_mem_create_buf_queue</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-destroy-buf-queue" class="md-nav__link">1.4.3.26. hb_mem_destroy_buf_queue</a>
+        <li class="md-nav__item"><a href="#hb-mem-destroy-buf-queue" class="md-nav__link">1.5.3.26. hb_mem_destroy_buf_queue</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-dequeue-buf" class="md-nav__link">1.4.3.27. hb_mem_dequeue_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-dequeue-buf" class="md-nav__link">1.5.3.27. hb_mem_dequeue_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-queue-buf" class="md-nav__link">1.4.3.28. hb_mem_queue_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-queue-buf" class="md-nav__link">1.5.3.28. hb_mem_queue_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-request-buf" class="md-nav__link">1.4.3.29. hb_mem_request_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-request-buf" class="md-nav__link">1.5.3.29. hb_mem_request_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-release-buf" class="md-nav__link">1.4.3.30. hb_mem_release_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-release-buf" class="md-nav__link">1.5.3.30. hb_mem_release_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-cancel-buf" class="md-nav__link">1.4.3.31. hb_mem_cancel_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-cancel-buf" class="md-nav__link">1.5.3.31. hb_mem_cancel_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-pool-create" class="md-nav__link">1.4.3.32. hb_mem_pool_create</a>
+        <li class="md-nav__item"><a href="#hb-mem-pool-create" class="md-nav__link">1.5.3.32. hb_mem_pool_create</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-pool-destroy" class="md-nav__link">1.4.3.33. hb_mem_pool_destroy</a>
+        <li class="md-nav__item"><a href="#hb-mem-pool-destroy" class="md-nav__link">1.5.3.33. hb_mem_pool_destroy</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-pool-alloc-buf" class="md-nav__link">1.4.3.34. hb_mem_pool_alloc_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-pool-alloc-buf" class="md-nav__link">1.5.3.34. hb_mem_pool_alloc_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-pool-free-buf" class="md-nav__link">1.4.3.35. hb_mem_pool_free_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-pool-free-buf" class="md-nav__link">1.5.3.35. hb_mem_pool_free_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-pool-get-info" class="md-nav__link">1.4.3.36. hb_mem_pool_get_info</a>
+        <li class="md-nav__item"><a href="#hb-mem-pool-get-info" class="md-nav__link">1.5.3.36. hb_mem_pool_get_info</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-share-pool-create" class="md-nav__link">1.4.3.37. hb_mem_share_pool_create</a>
+        <li class="md-nav__item"><a href="#hb-mem-share-pool-create" class="md-nav__link">1.5.3.37. hb_mem_share_pool_create</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-share-pool-destroy" class="md-nav__link">1.4.3.38. hb_mem_share_pool_destroy</a>
+        <li class="md-nav__item"><a href="#hb-mem-share-pool-destroy" class="md-nav__link">1.5.3.38. hb_mem_share_pool_destroy</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-share-pool-alloc-buf" class="md-nav__link">1.4.3.39. hb_mem_share_pool_alloc_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-share-pool-alloc-buf" class="md-nav__link">1.5.3.39. hb_mem_share_pool_alloc_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-share-pool-free-buf" class="md-nav__link">1.4.3.40. hb_mem_share_pool_free_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-share-pool-free-buf" class="md-nav__link">1.5.3.40. hb_mem_share_pool_free_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-share-pool-get-info" class="md-nav__link">1.4.3.41. hb_mem_share_pool_get_info</a>
+        <li class="md-nav__item"><a href="#hb-mem-share-pool-get-info" class="md-nav__link">1.5.3.41. hb_mem_share_pool_get_info</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-buf-type-with-vaddr" class="md-nav__link">1.4.3.42. hb_mem_get_buf_type_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-buf-type-with-vaddr" class="md-nav__link">1.5.3.42. hb_mem_get_buf_type_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-buf-type-and-buf-with-vaddr" class="md-nav__link">1.4.3.43. hb_mem_get_buf_type_and_buf_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-buf-type-and-buf-with-vaddr" class="md-nav__link">1.5.3.43. hb_mem_get_buf_type_and_buf_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-buffer-process-info" class="md-nav__link">1.4.3.44. hb_mem_get_buffer_process_info</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-buffer-process-info" class="md-nav__link">1.5.3.44. hb_mem_get_buffer_process_info</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-buffer-process-info-with-share-id" class="md-nav__link">1.4.3.45. hb_mem_get_buffer_process_info_with_share_id</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-buffer-process-info-with-share-id" class="md-nav__link">1.5.3.45. hb_mem_get_buffer_process_info_with_share_id</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-consume-info" class="md-nav__link">1.4.3.46. hb_mem_get_consume_info</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-consume-info" class="md-nav__link">1.5.3.46. hb_mem_get_consume_info</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-consume-info-with-vaddr" class="md-nav__link">1.4.3.47. hb_mem_get_consume_info_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-consume-info-with-vaddr" class="md-nav__link">1.5.3.47. hb_mem_get_consume_info_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-wait-consume-status" class="md-nav__link">1.4.3.48. hb_mem_wait_consume_status</a>
+        <li class="md-nav__item"><a href="#hb-mem-wait-consume-status" class="md-nav__link">1.5.3.48. hb_mem_wait_consume_status</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-wait-consume-status-with-vaddr" class="md-nav__link">1.4.3.49. hb_mem_wait_consume_status_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-wait-consume-status-with-vaddr" class="md-nav__link">1.5.3.49. hb_mem_wait_consume_status_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-inc-com-buf-consume-cnt" class="md-nav__link">1.4.3.50. hb_mem_inc_com_buf_consume_cnt</a>
+        <li class="md-nav__item"><a href="#hb-mem-inc-com-buf-consume-cnt" class="md-nav__link">1.5.3.50. hb_mem_inc_com_buf_consume_cnt</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-inc-graph-buf-consume-cnt" class="md-nav__link">1.4.3.51. hb_mem_inc_graph_buf_consume_cnt</a>
+        <li class="md-nav__item"><a href="#hb-mem-inc-graph-buf-consume-cnt" class="md-nav__link">1.5.3.51. hb_mem_inc_graph_buf_consume_cnt</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-dec-consume-cnt" class="md-nav__link">1.4.3.52. hb_mem_dec_consume_cnt</a>
+        <li class="md-nav__item"><a href="#hb-mem-dec-consume-cnt" class="md-nav__link">1.5.3.52. hb_mem_dec_consume_cnt</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-dec-consume-cnt-with-vaddr" class="md-nav__link">1.4.3.53. hb_mem_dec_consume_cnt_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-dec-consume-cnt-with-vaddr" class="md-nav__link">1.5.3.53. hb_mem_dec_consume_cnt_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-import-com-buf-with-paddr" class="md-nav__link">1.4.3.54. hb_mem_import_com_buf_with_paddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-import-com-buf-with-paddr" class="md-nav__link">1.5.3.54. hb_mem_import_com_buf_with_paddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-dma-copy" class="md-nav__link">1.4.3.55. hb_mem_dma_copy</a>
+        <li class="md-nav__item"><a href="#hb-mem-dma-copy" class="md-nav__link">1.5.3.55. hb_mem_dma_copy</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-alloc-graph-buf-group" class="md-nav__link">1.4.3.56. hb_mem_alloc_graph_buf_group</a>
+        <li class="md-nav__item"><a href="#hb-mem-alloc-graph-buf-group" class="md-nav__link">1.5.3.56. hb_mem_alloc_graph_buf_group</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-import-graph-buf-group" class="md-nav__link">1.4.3.57. hb_mem_import_graph_buf_group</a>
+        <li class="md-nav__item"><a href="#hb-mem-import-graph-buf-group" class="md-nav__link">1.5.3.57. hb_mem_import_graph_buf_group</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-graph-buf-group" class="md-nav__link">1.4.3.58. hb_mem_get_graph_buf_group</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-graph-buf-group" class="md-nav__link">1.5.3.58. hb_mem_get_graph_buf_group</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-graph-buf-group-with-vaddr" class="md-nav__link">1.4.3.59. hb_mem_get_graph_buf_group_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-graph-buf-group-with-vaddr" class="md-nav__link">1.5.3.59. hb_mem_get_graph_buf_group_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-inc-graph-buf-group-consume-cnt" class="md-nav__link">1.4.3.60. hb_mem_inc_graph_buf_group_consume_cnt</a>
+        <li class="md-nav__item"><a href="#hb-mem-inc-graph-buf-group-consume-cnt" class="md-nav__link">1.5.3.60. hb_mem_inc_graph_buf_group_consume_cnt</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-buf-and-type-with-vaddr" class="md-nav__link">1.4.3.61. hb_mem_get_buf_and_type_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-buf-and-type-with-vaddr" class="md-nav__link">1.5.3.61. hb_mem_get_buf_and_type_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-alloc" class="md-nav__link">1.4.3.62. hbmem_alloc</a>
+        <li class="md-nav__item"><a href="#hbmem-alloc" class="md-nav__link">1.5.3.62. hbmem_alloc</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-free" class="md-nav__link">1.4.3.63. hbmem_free</a>
+        <li class="md-nav__item"><a href="#hbmem-free" class="md-nav__link">1.5.3.63. hbmem_free</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-mmap" class="md-nav__link">1.4.3.64. hbmem_mmap</a>
+        <li class="md-nav__item"><a href="#hbmem-mmap" class="md-nav__link">1.5.3.64. hbmem_mmap</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-munmap" class="md-nav__link">1.4.3.65. hbmem_munmap</a>
+        <li class="md-nav__item"><a href="#hbmem-munmap" class="md-nav__link">1.5.3.65. hbmem_munmap</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-phyaddr" class="md-nav__link">1.4.3.66. hbmem_phyaddr</a>
+        <li class="md-nav__item"><a href="#hbmem-phyaddr" class="md-nav__link">1.5.3.66. hbmem_phyaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-dmacpy" class="md-nav__link">1.4.3.67. hbmem_dmacpy</a>
+        <li class="md-nav__item"><a href="#hbmem-dmacpy" class="md-nav__link">1.5.3.67. hbmem_dmacpy</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-virtaddr" class="md-nav__link">1.4.3.68. hbmem_virtaddr</a>
+        <li class="md-nav__item"><a href="#hbmem-virtaddr" class="md-nav__link">1.5.3.68. hbmem_virtaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-info" class="md-nav__link">1.4.3.69. hbmem_info</a>
+        <li class="md-nav__item"><a href="#hbmem-info" class="md-nav__link">1.5.3.69. hbmem_info</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-version" class="md-nav__link">1.4.3.70. hbmem_version</a>
+        <li class="md-nav__item"><a href="#hbmem-version" class="md-nav__link">1.5.3.70. hbmem_version</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-is-cacheable" class="md-nav__link">1.4.3.71. hbmem_is_cacheable</a>
+        <li class="md-nav__item"><a href="#hbmem-is-cacheable" class="md-nav__link">1.5.3.71. hbmem_is_cacheable</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-cache-invalid" class="md-nav__link">1.4.3.72. hbmem_cache_invalid</a>
+        <li class="md-nav__item"><a href="#hbmem-cache-invalid" class="md-nav__link">1.5.3.72. hbmem_cache_invalid</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-cache-clean" class="md-nav__link">1.4.3.73. hbmem_cache_clean</a>
+        <li class="md-nav__item"><a href="#hbmem-cache-clean" class="md-nav__link">1.5.3.73. hbmem_cache_clean</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-mmap-with-share-id" class="md-nav__link">1.4.3.74. hbmem_mmap_with_share_id</a>
+        <li class="md-nav__item"><a href="#hbmem-mmap-with-share-id" class="md-nav__link">1.5.3.74. hbmem_mmap_with_share_id</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-get-share-id" class="md-nav__link">1.4.3.75. hbmem_get_share_id</a>
+        <li class="md-nav__item"><a href="#hbmem-get-share-id" class="md-nav__link">1.5.3.75. hbmem_get_share_id</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-inc-user-consume-cnt" class="md-nav__link">1.4.3.76. hb_mem_inc_user_consume_cnt</a>
+        <li class="md-nav__item"><a href="#hb-mem-inc-user-consume-cnt" class="md-nav__link">1.5.3.76. hb_mem_inc_user_consume_cnt</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-dec-user-consume-cnt" class="md-nav__link">1.4.3.77. hb_mem_dec_user_consume_cnt</a>
+        <li class="md-nav__item"><a href="#hb-mem-dec-user-consume-cnt" class="md-nav__link">1.5.3.77. hb_mem_dec_user_consume_cnt</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-inc-user-consume-cnt-with-vaddr" class="md-nav__link">1.4.3.78. hb_mem_inc_user_consume_cnt_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-inc-user-consume-cnt-with-vaddr" class="md-nav__link">1.5.3.78. hb_mem_inc_user_consume_cnt_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-dec-user-consume-cnt-with-vaddr" class="md-nav__link">1.4.3.79. hb_mem_dec_user_consume_cnt_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-dec-user-consume-cnt-with-vaddr" class="md-nav__link">1.5.3.79. hb_mem_dec_user_consume_cnt_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-set-buf-rw-permission" class="md-nav__link">1.4.3.80. hb_mem_set_buf_rw_permission</a>
+        <li class="md-nav__item"><a href="#hb-mem-set-buf-rw-permission" class="md-nav__link">1.5.3.80. hb_mem_set_buf_rw_permission</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-set-buf-gid" class="md-nav__link">1.4.3.81. hb_mem_set_buf_gid</a>
+        <li class="md-nav__item"><a href="#hb-mem-set-buf-gid" class="md-nav__link">1.5.3.81. hb_mem_set_buf_gid</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-heap-size" class="md-nav__link">1.4.3.82. hb_mem_get_heap_size</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-heap-size" class="md-nav__link">1.5.3.82. hb_mem_get_heap_size</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-mem-scatter-alloc-com-buf-with-label" class="md-nav__link">1.5.3.83. hb_mem_scatter_alloc_com_buf_with_label</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id22" class="md-nav__link">1.4.4. Hbmem返回值</a>
+        <li class="md-nav__item"><a href="#id23" class="md-nav__link">1.5.4. Hbmem返回值</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-alloc-att" class="md-nav__link">1.4.5. Hbmem内存分配属性</a>
+        <li class="md-nav__item"><a href="#hbmem-alloc-att" class="md-nav__link">1.5.5. Hbmem内存分配属性</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-graphic-buffer-format" class="md-nav__link">1.4.6. Hbmem graphic buffer format</a>
+        <li class="md-nav__item"><a href="#hbmem-graphic-buffer-format" class="md-nav__link">1.5.6. Hbmem graphic buffer format</a>
         </li></ul>
             </nav>
         </li>
@@ -468,42 +477,42 @@
     <li class="md-nav__item">
     
     
-      <a href="#hbmem" class="md-nav__link">1.4.1. Hbmem接口说明</a>
+      <a href="#hbmem" class="md-nav__link">1.5.1. Hbmem接口说明</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#id2" class="md-nav__link">1.4.2. Hbmem结构体</a>
+      <a href="#id2" class="md-nav__link">1.5.2. Hbmem结构体</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#id3" class="md-nav__link">1.4.3. Hbmem API</a>
+      <a href="#id3" class="md-nav__link">1.5.3. Hbmem API</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#id22" class="md-nav__link">1.4.4. Hbmem返回值</a>
+      <a href="#id23" class="md-nav__link">1.5.4. Hbmem返回值</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#hbmem-alloc-att" class="md-nav__link">1.4.5. Hbmem内存分配属性</a>
+      <a href="#hbmem-alloc-att" class="md-nav__link">1.5.5. Hbmem内存分配属性</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#hbmem-graphic-buffer-format" class="md-nav__link">1.4.6. Hbmem graphic buffer format</a>
+      <a href="#hbmem-graphic-buffer-format" class="md-nav__link">1.5.6. Hbmem graphic buffer format</a>
       
     
     </li></ul>
@@ -512,21 +521,14 @@
     <li class="md-nav__item">
     
     
-      <a href="api_basic_ota.html" class="md-nav__link">1.5. J6X OTA API介绍</a>
+      <a href="api_basic_ota.html" class="md-nav__link">1.6. J6X OTA API介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="api_basic_boardinfo.html" class="md-nav__link">1.6. Boardinfo API 介绍</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="api_basic_Security_API_qnx.html" class="md-nav__link">1.7. Security API</a>
+      <a href="api_basic_boardinfo.html" class="md-nav__link">1.7. Boardinfo API 介绍</a>
       
     
     </li>
@@ -557,13 +559,6 @@
       <a href="api_basic_diagnosis_qnx.html" class="md-nav__link">1.11. 诊断API</a>
       
     
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="api_basic_dma.html" class="md-nav__link">1.12. DMA模块说明（MDMA & PDMA）</a>
-      
-    
     </li></ul>
     
     </li>
@@ -579,7 +574,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -597,203 +613,205 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#api-basic-api-api-basic-hbmem--page-root" class="md-nav__link">1.4. Hbmem API</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#api-basic-api-api-basic-hbmem--page-root" class="md-nav__link">1.5. Hbmem API</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#hbmem" class="md-nav__link">1.4.1. Hbmem接口说明</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#hbmem" class="md-nav__link">1.5.1. Hbmem接口说明</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.4.1.1. Hbmem限制</a>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.5.1.1. Hbmem限制</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.4.2. Hbmem结构体</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.5.2. Hbmem结构体</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#hb-mem-common-buf-t" class="md-nav__link">1.4.2.1. hb_mem_common_buf_t</a>
+        <li class="md-nav__item"><a href="#hb-mem-common-buf-t" class="md-nav__link">1.5.2.1. hb_mem_common_buf_t</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-graphic-buf-t" class="md-nav__link">1.4.2.2. hb_mem_graphic_buf_t</a>
+        <li class="md-nav__item"><a href="#hb-mem-graphic-buf-t" class="md-nav__link">1.5.2.2. hb_mem_graphic_buf_t</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-graphic-buf-group-t" class="md-nav__link">1.4.2.3. hb_mem_graphic_buf_group_t</a>
+        <li class="md-nav__item"><a href="#hb-mem-graphic-buf-group-t" class="md-nav__link">1.5.2.3. hb_mem_graphic_buf_group_t</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-buf-queue-t" class="md-nav__link">1.4.2.4. hb_mem_buf_queue_t</a>
+        <li class="md-nav__item"><a href="#hb-mem-buf-queue-t" class="md-nav__link">1.5.2.4. hb_mem_buf_queue_t</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-pool-t" class="md-nav__link">1.4.2.5. hb_mem_pool_t</a>
+        <li class="md-nav__item"><a href="#hb-mem-pool-t" class="md-nav__link">1.5.2.5. hb_mem_pool_t</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-share-pool-t" class="md-nav__link">1.4.2.6. hb_mem_share_pool_t</a>
+        <li class="md-nav__item"><a href="#hb-mem-share-pool-t" class="md-nav__link">1.5.2.6. hb_mem_share_pool_t</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.4.3. Hbmem API</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.5.3. Hbmem API</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#hb-mem-get-version" class="md-nav__link">1.4.3.1. hb_mem_get_version</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-version" class="md-nav__link">1.5.3.1. hb_mem_get_version</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-module-open" class="md-nav__link">1.4.3.2. hb_mem_module_open</a>
+        <li class="md-nav__item"><a href="#hb-mem-module-open" class="md-nav__link">1.5.3.2. hb_mem_module_open</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-module-close" class="md-nav__link">1.4.3.3. hb_mem_module_close</a>
+        <li class="md-nav__item"><a href="#hb-mem-module-close" class="md-nav__link">1.5.3.3. hb_mem_module_close</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-alloc-com-buf" class="md-nav__link">1.4.3.4. hb_mem_alloc_com_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-alloc-com-buf" class="md-nav__link">1.5.3.4. hb_mem_alloc_com_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-com-buf" class="md-nav__link">1.4.3.5. hb_mem_get_com_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-com-buf" class="md-nav__link">1.5.3.5. hb_mem_get_com_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-alloc-graph-buf" class="md-nav__link">1.4.3.6. hb_mem_alloc_graph_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-alloc-graph-buf" class="md-nav__link">1.5.3.6. hb_mem_alloc_graph_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-graph-buf" class="md-nav__link">1.4.3.7. hb_mem_get_graph_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-graph-buf" class="md-nav__link">1.5.3.7. hb_mem_get_graph_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-free-buf" class="md-nav__link">1.4.3.8. hb_mem_free_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-free-buf" class="md-nav__link">1.5.3.8. hb_mem_free_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-invalidate-buf" class="md-nav__link">1.4.3.9. hb_mem_invalidate_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-invalidate-buf" class="md-nav__link">1.5.3.9. hb_mem_invalidate_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-flush-buf" class="md-nav__link">1.4.3.10. hb_mem_flush_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-flush-buf" class="md-nav__link">1.5.3.10. hb_mem_flush_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-is-valid-buf" class="md-nav__link">1.4.3.11. hb_mem_is_valid_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-is-valid-buf" class="md-nav__link">1.5.3.11. hb_mem_is_valid_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-phys-addr" class="md-nav__link">1.4.3.12. hb_mem_get_phys_addr</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-phys-addr" class="md-nav__link">1.5.3.12. hb_mem_get_phys_addr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-buf-info" class="md-nav__link">1.4.3.13. hb_mem_get_buf_info</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-buf-info" class="md-nav__link">1.5.3.13. hb_mem_get_buf_info</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-invalidate-buf-with-vaddr" class="md-nav__link">1.4.3.14. hb_mem_invalidate_buf_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-invalidate-buf-with-vaddr" class="md-nav__link">1.5.3.14. hb_mem_invalidate_buf_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-flush-buf-with-vaddr" class="md-nav__link">1.4.3.15. hb_mem_flush_buf_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-flush-buf-with-vaddr" class="md-nav__link">1.5.3.15. hb_mem_flush_buf_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-com-buf-with-vaddr" class="md-nav__link">1.4.3.16. hb_mem_get_com_buf_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-com-buf-with-vaddr" class="md-nav__link">1.5.3.16. hb_mem_get_com_buf_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-graph-buf-with-vaddr" class="md-nav__link">1.4.3.17. hb_mem_get_graph_buf_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-graph-buf-with-vaddr" class="md-nav__link">1.5.3.17. hb_mem_get_graph_buf_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-free-buf-with-vaddr" class="md-nav__link">1.4.3.18. hb_mem_free_buf_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-free-buf-with-vaddr" class="md-nav__link">1.5.3.18. hb_mem_free_buf_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-import-com-buf" class="md-nav__link">1.4.3.19. hb_mem_import_com_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-import-com-buf" class="md-nav__link">1.5.3.19. hb_mem_import_com_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-import-graph-buf" class="md-nav__link">1.4.3.20. hb_mem_import_graph_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-import-graph-buf" class="md-nav__link">1.5.3.20. hb_mem_import_graph_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-share-info" class="md-nav__link">1.4.3.21. hb_mem_get_share_info</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-share-info" class="md-nav__link">1.5.3.21. hb_mem_get_share_info</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-share-info-with-vaddr" class="md-nav__link">1.4.3.22. hb_mem_get_share_info_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-share-info-with-vaddr" class="md-nav__link">1.5.3.22. hb_mem_get_share_info_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-wait-share-status" class="md-nav__link">1.4.3.23. hb_mem_wait_share_status</a>
+        <li class="md-nav__item"><a href="#hb-mem-wait-share-status" class="md-nav__link">1.5.3.23. hb_mem_wait_share_status</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-wait-share-status-with-vaddr" class="md-nav__link">1.4.3.24. hb_mem_wait_share_status_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-wait-share-status-with-vaddr" class="md-nav__link">1.5.3.24. hb_mem_wait_share_status_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-create-buf-queue" class="md-nav__link">1.4.3.25. hb_mem_create_buf_queue</a>
+        <li class="md-nav__item"><a href="#hb-mem-create-buf-queue" class="md-nav__link">1.5.3.25. hb_mem_create_buf_queue</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-destroy-buf-queue" class="md-nav__link">1.4.3.26. hb_mem_destroy_buf_queue</a>
+        <li class="md-nav__item"><a href="#hb-mem-destroy-buf-queue" class="md-nav__link">1.5.3.26. hb_mem_destroy_buf_queue</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-dequeue-buf" class="md-nav__link">1.4.3.27. hb_mem_dequeue_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-dequeue-buf" class="md-nav__link">1.5.3.27. hb_mem_dequeue_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-queue-buf" class="md-nav__link">1.4.3.28. hb_mem_queue_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-queue-buf" class="md-nav__link">1.5.3.28. hb_mem_queue_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-request-buf" class="md-nav__link">1.4.3.29. hb_mem_request_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-request-buf" class="md-nav__link">1.5.3.29. hb_mem_request_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-release-buf" class="md-nav__link">1.4.3.30. hb_mem_release_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-release-buf" class="md-nav__link">1.5.3.30. hb_mem_release_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-cancel-buf" class="md-nav__link">1.4.3.31. hb_mem_cancel_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-cancel-buf" class="md-nav__link">1.5.3.31. hb_mem_cancel_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-pool-create" class="md-nav__link">1.4.3.32. hb_mem_pool_create</a>
+        <li class="md-nav__item"><a href="#hb-mem-pool-create" class="md-nav__link">1.5.3.32. hb_mem_pool_create</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-pool-destroy" class="md-nav__link">1.4.3.33. hb_mem_pool_destroy</a>
+        <li class="md-nav__item"><a href="#hb-mem-pool-destroy" class="md-nav__link">1.5.3.33. hb_mem_pool_destroy</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-pool-alloc-buf" class="md-nav__link">1.4.3.34. hb_mem_pool_alloc_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-pool-alloc-buf" class="md-nav__link">1.5.3.34. hb_mem_pool_alloc_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-pool-free-buf" class="md-nav__link">1.4.3.35. hb_mem_pool_free_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-pool-free-buf" class="md-nav__link">1.5.3.35. hb_mem_pool_free_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-pool-get-info" class="md-nav__link">1.4.3.36. hb_mem_pool_get_info</a>
+        <li class="md-nav__item"><a href="#hb-mem-pool-get-info" class="md-nav__link">1.5.3.36. hb_mem_pool_get_info</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-share-pool-create" class="md-nav__link">1.4.3.37. hb_mem_share_pool_create</a>
+        <li class="md-nav__item"><a href="#hb-mem-share-pool-create" class="md-nav__link">1.5.3.37. hb_mem_share_pool_create</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-share-pool-destroy" class="md-nav__link">1.4.3.38. hb_mem_share_pool_destroy</a>
+        <li class="md-nav__item"><a href="#hb-mem-share-pool-destroy" class="md-nav__link">1.5.3.38. hb_mem_share_pool_destroy</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-share-pool-alloc-buf" class="md-nav__link">1.4.3.39. hb_mem_share_pool_alloc_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-share-pool-alloc-buf" class="md-nav__link">1.5.3.39. hb_mem_share_pool_alloc_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-share-pool-free-buf" class="md-nav__link">1.4.3.40. hb_mem_share_pool_free_buf</a>
+        <li class="md-nav__item"><a href="#hb-mem-share-pool-free-buf" class="md-nav__link">1.5.3.40. hb_mem_share_pool_free_buf</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-share-pool-get-info" class="md-nav__link">1.4.3.41. hb_mem_share_pool_get_info</a>
+        <li class="md-nav__item"><a href="#hb-mem-share-pool-get-info" class="md-nav__link">1.5.3.41. hb_mem_share_pool_get_info</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-buf-type-with-vaddr" class="md-nav__link">1.4.3.42. hb_mem_get_buf_type_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-buf-type-with-vaddr" class="md-nav__link">1.5.3.42. hb_mem_get_buf_type_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-buf-type-and-buf-with-vaddr" class="md-nav__link">1.4.3.43. hb_mem_get_buf_type_and_buf_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-buf-type-and-buf-with-vaddr" class="md-nav__link">1.5.3.43. hb_mem_get_buf_type_and_buf_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-buffer-process-info" class="md-nav__link">1.4.3.44. hb_mem_get_buffer_process_info</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-buffer-process-info" class="md-nav__link">1.5.3.44. hb_mem_get_buffer_process_info</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-buffer-process-info-with-share-id" class="md-nav__link">1.4.3.45. hb_mem_get_buffer_process_info_with_share_id</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-buffer-process-info-with-share-id" class="md-nav__link">1.5.3.45. hb_mem_get_buffer_process_info_with_share_id</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-consume-info" class="md-nav__link">1.4.3.46. hb_mem_get_consume_info</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-consume-info" class="md-nav__link">1.5.3.46. hb_mem_get_consume_info</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-consume-info-with-vaddr" class="md-nav__link">1.4.3.47. hb_mem_get_consume_info_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-consume-info-with-vaddr" class="md-nav__link">1.5.3.47. hb_mem_get_consume_info_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-wait-consume-status" class="md-nav__link">1.4.3.48. hb_mem_wait_consume_status</a>
+        <li class="md-nav__item"><a href="#hb-mem-wait-consume-status" class="md-nav__link">1.5.3.48. hb_mem_wait_consume_status</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-wait-consume-status-with-vaddr" class="md-nav__link">1.4.3.49. hb_mem_wait_consume_status_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-wait-consume-status-with-vaddr" class="md-nav__link">1.5.3.49. hb_mem_wait_consume_status_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-inc-com-buf-consume-cnt" class="md-nav__link">1.4.3.50. hb_mem_inc_com_buf_consume_cnt</a>
+        <li class="md-nav__item"><a href="#hb-mem-inc-com-buf-consume-cnt" class="md-nav__link">1.5.3.50. hb_mem_inc_com_buf_consume_cnt</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-inc-graph-buf-consume-cnt" class="md-nav__link">1.4.3.51. hb_mem_inc_graph_buf_consume_cnt</a>
+        <li class="md-nav__item"><a href="#hb-mem-inc-graph-buf-consume-cnt" class="md-nav__link">1.5.3.51. hb_mem_inc_graph_buf_consume_cnt</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-dec-consume-cnt" class="md-nav__link">1.4.3.52. hb_mem_dec_consume_cnt</a>
+        <li class="md-nav__item"><a href="#hb-mem-dec-consume-cnt" class="md-nav__link">1.5.3.52. hb_mem_dec_consume_cnt</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-dec-consume-cnt-with-vaddr" class="md-nav__link">1.4.3.53. hb_mem_dec_consume_cnt_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-dec-consume-cnt-with-vaddr" class="md-nav__link">1.5.3.53. hb_mem_dec_consume_cnt_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-import-com-buf-with-paddr" class="md-nav__link">1.4.3.54. hb_mem_import_com_buf_with_paddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-import-com-buf-with-paddr" class="md-nav__link">1.5.3.54. hb_mem_import_com_buf_with_paddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-dma-copy" class="md-nav__link">1.4.3.55. hb_mem_dma_copy</a>
+        <li class="md-nav__item"><a href="#hb-mem-dma-copy" class="md-nav__link">1.5.3.55. hb_mem_dma_copy</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-alloc-graph-buf-group" class="md-nav__link">1.4.3.56. hb_mem_alloc_graph_buf_group</a>
+        <li class="md-nav__item"><a href="#hb-mem-alloc-graph-buf-group" class="md-nav__link">1.5.3.56. hb_mem_alloc_graph_buf_group</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-import-graph-buf-group" class="md-nav__link">1.4.3.57. hb_mem_import_graph_buf_group</a>
+        <li class="md-nav__item"><a href="#hb-mem-import-graph-buf-group" class="md-nav__link">1.5.3.57. hb_mem_import_graph_buf_group</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-graph-buf-group" class="md-nav__link">1.4.3.58. hb_mem_get_graph_buf_group</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-graph-buf-group" class="md-nav__link">1.5.3.58. hb_mem_get_graph_buf_group</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-graph-buf-group-with-vaddr" class="md-nav__link">1.4.3.59. hb_mem_get_graph_buf_group_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-graph-buf-group-with-vaddr" class="md-nav__link">1.5.3.59. hb_mem_get_graph_buf_group_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-inc-graph-buf-group-consume-cnt" class="md-nav__link">1.4.3.60. hb_mem_inc_graph_buf_group_consume_cnt</a>
+        <li class="md-nav__item"><a href="#hb-mem-inc-graph-buf-group-consume-cnt" class="md-nav__link">1.5.3.60. hb_mem_inc_graph_buf_group_consume_cnt</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-buf-and-type-with-vaddr" class="md-nav__link">1.4.3.61. hb_mem_get_buf_and_type_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-buf-and-type-with-vaddr" class="md-nav__link">1.5.3.61. hb_mem_get_buf_and_type_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-alloc" class="md-nav__link">1.4.3.62. hbmem_alloc</a>
+        <li class="md-nav__item"><a href="#hbmem-alloc" class="md-nav__link">1.5.3.62. hbmem_alloc</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-free" class="md-nav__link">1.4.3.63. hbmem_free</a>
+        <li class="md-nav__item"><a href="#hbmem-free" class="md-nav__link">1.5.3.63. hbmem_free</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-mmap" class="md-nav__link">1.4.3.64. hbmem_mmap</a>
+        <li class="md-nav__item"><a href="#hbmem-mmap" class="md-nav__link">1.5.3.64. hbmem_mmap</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-munmap" class="md-nav__link">1.4.3.65. hbmem_munmap</a>
+        <li class="md-nav__item"><a href="#hbmem-munmap" class="md-nav__link">1.5.3.65. hbmem_munmap</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-phyaddr" class="md-nav__link">1.4.3.66. hbmem_phyaddr</a>
+        <li class="md-nav__item"><a href="#hbmem-phyaddr" class="md-nav__link">1.5.3.66. hbmem_phyaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-dmacpy" class="md-nav__link">1.4.3.67. hbmem_dmacpy</a>
+        <li class="md-nav__item"><a href="#hbmem-dmacpy" class="md-nav__link">1.5.3.67. hbmem_dmacpy</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-virtaddr" class="md-nav__link">1.4.3.68. hbmem_virtaddr</a>
+        <li class="md-nav__item"><a href="#hbmem-virtaddr" class="md-nav__link">1.5.3.68. hbmem_virtaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-info" class="md-nav__link">1.4.3.69. hbmem_info</a>
+        <li class="md-nav__item"><a href="#hbmem-info" class="md-nav__link">1.5.3.69. hbmem_info</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-version" class="md-nav__link">1.4.3.70. hbmem_version</a>
+        <li class="md-nav__item"><a href="#hbmem-version" class="md-nav__link">1.5.3.70. hbmem_version</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-is-cacheable" class="md-nav__link">1.4.3.71. hbmem_is_cacheable</a>
+        <li class="md-nav__item"><a href="#hbmem-is-cacheable" class="md-nav__link">1.5.3.71. hbmem_is_cacheable</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-cache-invalid" class="md-nav__link">1.4.3.72. hbmem_cache_invalid</a>
+        <li class="md-nav__item"><a href="#hbmem-cache-invalid" class="md-nav__link">1.5.3.72. hbmem_cache_invalid</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-cache-clean" class="md-nav__link">1.4.3.73. hbmem_cache_clean</a>
+        <li class="md-nav__item"><a href="#hbmem-cache-clean" class="md-nav__link">1.5.3.73. hbmem_cache_clean</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-mmap-with-share-id" class="md-nav__link">1.4.3.74. hbmem_mmap_with_share_id</a>
+        <li class="md-nav__item"><a href="#hbmem-mmap-with-share-id" class="md-nav__link">1.5.3.74. hbmem_mmap_with_share_id</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-get-share-id" class="md-nav__link">1.4.3.75. hbmem_get_share_id</a>
+        <li class="md-nav__item"><a href="#hbmem-get-share-id" class="md-nav__link">1.5.3.75. hbmem_get_share_id</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-inc-user-consume-cnt" class="md-nav__link">1.4.3.76. hb_mem_inc_user_consume_cnt</a>
+        <li class="md-nav__item"><a href="#hb-mem-inc-user-consume-cnt" class="md-nav__link">1.5.3.76. hb_mem_inc_user_consume_cnt</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-dec-user-consume-cnt" class="md-nav__link">1.4.3.77. hb_mem_dec_user_consume_cnt</a>
+        <li class="md-nav__item"><a href="#hb-mem-dec-user-consume-cnt" class="md-nav__link">1.5.3.77. hb_mem_dec_user_consume_cnt</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-inc-user-consume-cnt-with-vaddr" class="md-nav__link">1.4.3.78. hb_mem_inc_user_consume_cnt_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-inc-user-consume-cnt-with-vaddr" class="md-nav__link">1.5.3.78. hb_mem_inc_user_consume_cnt_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-dec-user-consume-cnt-with-vaddr" class="md-nav__link">1.4.3.79. hb_mem_dec_user_consume_cnt_with_vaddr</a>
+        <li class="md-nav__item"><a href="#hb-mem-dec-user-consume-cnt-with-vaddr" class="md-nav__link">1.5.3.79. hb_mem_dec_user_consume_cnt_with_vaddr</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-set-buf-rw-permission" class="md-nav__link">1.4.3.80. hb_mem_set_buf_rw_permission</a>
+        <li class="md-nav__item"><a href="#hb-mem-set-buf-rw-permission" class="md-nav__link">1.5.3.80. hb_mem_set_buf_rw_permission</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-set-buf-gid" class="md-nav__link">1.4.3.81. hb_mem_set_buf_gid</a>
+        <li class="md-nav__item"><a href="#hb-mem-set-buf-gid" class="md-nav__link">1.5.3.81. hb_mem_set_buf_gid</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-mem-get-heap-size" class="md-nav__link">1.4.3.82. hb_mem_get_heap_size</a>
+        <li class="md-nav__item"><a href="#hb-mem-get-heap-size" class="md-nav__link">1.5.3.82. hb_mem_get_heap_size</a>
+        </li>
+        <li class="md-nav__item"><a href="#hb-mem-scatter-alloc-com-buf-with-label" class="md-nav__link">1.5.3.83. hb_mem_scatter_alloc_com_buf_with_label</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id22" class="md-nav__link">1.4.4. Hbmem返回值</a>
+        <li class="md-nav__item"><a href="#id23" class="md-nav__link">1.5.4. Hbmem返回值</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-alloc-att" class="md-nav__link">1.4.5. Hbmem内存分配属性</a>
+        <li class="md-nav__item"><a href="#hbmem-alloc-att" class="md-nav__link">1.5.5. Hbmem内存分配属性</a>
         </li>
-        <li class="md-nav__item"><a href="#hbmem-graphic-buffer-format" class="md-nav__link">1.4.6. Hbmem graphic buffer format</a>
+        <li class="md-nav__item"><a href="#hbmem-graphic-buffer-format" class="md-nav__link">1.5.6. Hbmem graphic buffer format</a>
         </li></ul>
             </nav>
         </li>
@@ -807,24 +825,24 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="hbmem-api">
-<h1 id="api-basic-api-api-basic-hbmem--page-root"><span class="section-number">1.4. </span>Hbmem API<a class="headerlink" href="#api-basic-api-api-basic-hbmem--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="api-basic-api-api-basic-hbmem--page-root"><span class="section-number">1.5. </span>Hbmem API<a class="headerlink" href="#api-basic-api-api-basic-hbmem--page-root" title="Link to this heading">¶</a></h1>
 <section id="hbmem">
-<h2 id="hbmem"><span class="section-number">1.4.1. </span>Hbmem接口说明<a class="headerlink" href="#hbmem" title="Link to this heading">¶</a></h2>
+<h2 id="hbmem"><span class="section-number">1.5.1. </span>Hbmem接口说明<a class="headerlink" href="#hbmem" title="Link to this heading">¶</a></h2>
 <p>Hbmem主要用于实现系统内存分配、内存共享、内存队列管理、内存池、共享内存池与共享内存权限控制等功能，便于用户操作系统物理内存。</p>
 <p>内存分配功能为用户提供接口从内置的Heap上分配连续物理内存；内存共享功能支持用户使用内存handle在不同的线程或进程间共享内存空间，且自动管理内存引用计数，保证使用中的内存不被意外释放；内存队列管理功能提供输入输出队列管理，内存分配端将内存送入输入队列供内存消费端使用，内存消费端将不再使用的内存送入输出队列由分配端释放；内存池功能支持用户通过内存分配功能创建本地内存池，再从该内存池中分配和释放小块的内存。</p>
 <p>共享内存权限控制支持用户可以利用buffer的owner进程控制其他使用该buffer进程针对该buffer内存的访问权限。</p>
 <p>该模块生成的链接库是libhbmem.so，需要的头文件是：hb_mem_mgr.h、hbmem.h和hb_mem_err.h。</p>
 <section id="id1">
-<h3 id="id1"><span class="section-number">1.4.1.1. </span>Hbmem限制<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<h3 id="id1"><span class="section-number">1.5.1.1. </span>Hbmem限制<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>内存队列的管理只支持单进程。</p></li>
 </ul>
 </section>
 </section>
 <section id="id2">
-<h2 id="id2"><span class="section-number">1.4.2. </span>Hbmem结构体<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<h2 id="id2"><span class="section-number">1.5.2. </span>Hbmem结构体<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <section id="hb-mem-common-buf-t">
-<h3 id="hb-mem-common-buf-t"><span class="section-number">1.4.2.1. </span>hb_mem_common_buf_t<a class="headerlink" href="#hb-mem-common-buf-t" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-common-buf-t"><span class="section-number">1.5.2.1. </span>hb_mem_common_buf_t<a class="headerlink" href="#hb-mem-common-buf-t" title="Link to this heading">¶</a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
 <span class="cm">* @struct hb_mem_common_buf_t</span>
 <span class="cm">* Define the descriptor of common buffer.</span>
@@ -846,7 +864,7 @@
 </div>
 </section>
 <section id="hb-mem-graphic-buf-t">
-<h3 id="hb-mem-graphic-buf-t"><span class="section-number">1.4.2.2. </span>hb_mem_graphic_buf_t<a class="headerlink" href="#hb-mem-graphic-buf-t" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-graphic-buf-t"><span class="section-number">1.5.2.2. </span>hb_mem_graphic_buf_t<a class="headerlink" href="#hb-mem-graphic-buf-t" title="Link to this heading">¶</a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
 <span class="cm">* @struct hb_mem_graphic_buf_t</span>
 <span class="cm">* Define the descriptor of graphic buffer.</span>
@@ -879,7 +897,7 @@
 </div>
 </section>
 <section id="hb-mem-graphic-buf-group-t">
-<h3 id="hb-mem-graphic-buf-group-t"><span class="section-number">1.4.2.3. </span>hb_mem_graphic_buf_group_t<a class="headerlink" href="#hb-mem-graphic-buf-group-t" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-graphic-buf-group-t"><span class="section-number">1.5.2.3. </span>hb_mem_graphic_buf_group_t<a class="headerlink" href="#hb-mem-graphic-buf-group-t" title="Link to this heading">¶</a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
 <span class="cm">* @struct hb_mem_graphic_buf_group_t</span>
 <span class="cm">* Define the descriptor of graphic buffer group</span>
@@ -894,7 +912,7 @@
 </div>
 </section>
 <section id="hb-mem-buf-queue-t">
-<h3 id="hb-mem-buf-queue-t"><span class="section-number">1.4.2.4. </span>hb_mem_buf_queue_t<a class="headerlink" href="#hb-mem-buf-queue-t" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-buf-queue-t"><span class="section-number">1.5.2.4. </span>hb_mem_buf_queue_t<a class="headerlink" href="#hb-mem-buf-queue-t" title="Link to this heading">¶</a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
 <span class="cm">* @struct hb_mem_buf_queue_t</span>
 <span class="cm">* Define the descriptor of buffer queue.</span>
@@ -908,7 +926,7 @@
 </div>
 </section>
 <section id="hb-mem-pool-t">
-<h3 id="hb-mem-pool-t"><span class="section-number">1.4.2.5. </span>hb_mem_pool_t<a class="headerlink" href="#hb-mem-pool-t" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-pool-t"><span class="section-number">1.5.2.5. </span>hb_mem_pool_t<a class="headerlink" href="#hb-mem-pool-t" title="Link to this heading">¶</a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
 <span class="cm">* @struct hb_mem_pool_t</span>
 <span class="cm">* Define the descriptor of memory pool.</span>
@@ -928,7 +946,7 @@
 </div>
 </section>
 <section id="hb-mem-share-pool-t">
-<h3 id="hb-mem-share-pool-t"><span class="section-number">1.4.2.6. </span>hb_mem_share_pool_t<a class="headerlink" href="#hb-mem-share-pool-t" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-share-pool-t"><span class="section-number">1.5.2.6. </span>hb_mem_share_pool_t<a class="headerlink" href="#hb-mem-share-pool-t" title="Link to this heading">¶</a></h3>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
 <span class="cm">* @struct hb_mem_share_pool_t</span>
 <span class="cm">* Define the descriptor of share memory pool.</span>
@@ -947,9 +965,9 @@
 </section>
 </section>
 <section id="id3">
-<h2 id="id3"><span class="section-number">1.4.3. </span>Hbmem API<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<h2 id="id3"><span class="section-number">1.5.3. </span>Hbmem API<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <section id="hb-mem-get-version">
-<h3 id="hb-mem-get-version"><span class="section-number">1.4.3.1. </span>hb_mem_get_version<a class="headerlink" href="#hb-mem-get-version" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-get-version"><span class="section-number">1.5.3.1. </span>hb_mem_get_version<a class="headerlink" href="#hb-mem-get-version" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_get_version(uint32_t *major, uint32_t *minor,
 uint32_t *patch);</p>
@@ -977,7 +995,7 @@ uint32_t *patch);</p>
 </div>
 </section>
 <section id="hb-mem-module-open">
-<h3 id="hb-mem-module-open"><span class="section-number">1.4.3.2. </span>hb_mem_module_open<a class="headerlink" href="#hb-mem-module-open" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-module-open"><span class="section-number">1.5.3.2. </span>hb_mem_module_open<a class="headerlink" href="#hb-mem-module-open" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_module_open();</p>
 <p>【参数描述】</p>
@@ -1003,7 +1021,7 @@ uint32_t *patch);</p>
 </div>
 </section>
 <section id="hb-mem-module-close">
-<h3 id="hb-mem-module-close"><span class="section-number">1.4.3.3. </span>hb_mem_module_close<a class="headerlink" href="#hb-mem-module-close" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-module-close"><span class="section-number">1.5.3.3. </span>hb_mem_module_close<a class="headerlink" href="#hb-mem-module-close" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_module_close();</p>
 <p>【参数描述】</p>
@@ -1021,7 +1039,7 @@ uint32_t *patch);</p>
 <p>参考 <a class="reference internal" href="#id4"><span class="std std-ref">hb_mem_module_open</span></a></p>
 </section>
 <section id="hb-mem-alloc-com-buf">
-<h3 id="hb-mem-alloc-com-buf"><span class="section-number">1.4.3.4. </span>hb_mem_alloc_com_buf<a class="headerlink" href="#hb-mem-alloc-com-buf" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-alloc-com-buf"><span class="section-number">1.5.3.4. </span>hb_mem_alloc_com_buf<a class="headerlink" href="#hb-mem-alloc-com-buf" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_alloc_com_buf(uint64_t size, int64_t flags,
 hb_mem_common_buf_t * buf);</p>
@@ -1075,7 +1093,7 @@ hb_mem_common_buf_t * buf);</p>
 </div>
 </section>
 <section id="hb-mem-get-com-buf">
-<h3 id="hb-mem-get-com-buf"><span class="section-number">1.4.3.5. </span>hb_mem_get_com_buf<a class="headerlink" href="#hb-mem-get-com-buf" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-get-com-buf"><span class="section-number">1.5.3.5. </span>hb_mem_get_com_buf<a class="headerlink" href="#hb-mem-get-com-buf" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_get_com_buf(int32_t fd, hb_mem_common_buf_t *buf);</p>
 <p>【参数描述】</p>
@@ -1096,7 +1114,7 @@ hb_mem_common_buf_t * buf);</p>
 <p>参考 <a class="reference internal" href="#id5"><span class="std std-ref">hb_mem_alloc_com_buf</span></a></p>
 </section>
 <section id="hb-mem-alloc-graph-buf">
-<h3 id="hb-mem-alloc-graph-buf"><span class="section-number">1.4.3.6. </span>hb_mem_alloc_graph_buf<a class="headerlink" href="#hb-mem-alloc-graph-buf" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-alloc-graph-buf"><span class="section-number">1.5.3.6. </span>hb_mem_alloc_graph_buf<a class="headerlink" href="#hb-mem-alloc-graph-buf" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_alloc_graph_buf(int32_t w, int32_t h, int32_t format,
 int64_t flags, int32_t stride, int32_t vstride, hb_mem_graphic_buf_t
@@ -1141,7 +1159,7 @@ int64_t flags, int32_t stride, int32_t vstride, hb_mem_graphic_buf_t
 </div>
 </section>
 <section id="hb-mem-get-graph-buf">
-<h3 id="hb-mem-get-graph-buf"><span class="section-number">1.4.3.7. </span>hb_mem_get_graph_buf<a class="headerlink" href="#hb-mem-get-graph-buf" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-get-graph-buf"><span class="section-number">1.5.3.7. </span>hb_mem_get_graph_buf<a class="headerlink" href="#hb-mem-get-graph-buf" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_get_graph_buf(int32_t fd, hb_mem_graphic_buf_t *buf);</p>
 <p>【参数描述】</p>
@@ -1162,7 +1180,7 @@ int64_t flags, int32_t stride, int32_t vstride, hb_mem_graphic_buf_t
 <p>参考 <a class="reference internal" href="#id6"><span class="std std-ref">hb_mem_alloc_graph_buf</span></a></p>
 </section>
 <section id="hb-mem-free-buf">
-<h3 id="hb-mem-free-buf"><span class="section-number">1.4.3.8. </span>hb_mem_free_buf<a class="headerlink" href="#hb-mem-free-buf" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-free-buf"><span class="section-number">1.5.3.8. </span>hb_mem_free_buf<a class="headerlink" href="#hb-mem-free-buf" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_free_buf(int32_t fd);</p>
 <p>【参数描述】</p>
@@ -1182,7 +1200,7 @@ int64_t flags, int32_t stride, int32_t vstride, hb_mem_graphic_buf_t
 <p>参考 <a class="reference internal" href="#id6"><span class="std std-ref">hb_mem_alloc_graph_buf</span></a></p>
 </section>
 <section id="hb-mem-invalidate-buf">
-<h3 id="hb-mem-invalidate-buf"><span class="section-number">1.4.3.9. </span>hb_mem_invalidate_buf<a class="headerlink" href="#hb-mem-invalidate-buf" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-invalidate-buf"><span class="section-number">1.5.3.9. </span>hb_mem_invalidate_buf<a class="headerlink" href="#hb-mem-invalidate-buf" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_invalidate_buf(int32_t fd, uint64_t offset, uint64_t
 size);</p>
@@ -1207,7 +1225,7 @@ size);</p>
 <p>参考 <a class="reference internal" href="#id5"><span class="std std-ref">hb_mem_alloc_com_buf</span></a></p>
 </section>
 <section id="hb-mem-flush-buf">
-<h3 id="hb-mem-flush-buf"><span class="section-number">1.4.3.10. </span>hb_mem_flush_buf<a class="headerlink" href="#hb-mem-flush-buf" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-flush-buf"><span class="section-number">1.5.3.10. </span>hb_mem_flush_buf<a class="headerlink" href="#hb-mem-flush-buf" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_flush_buf(int32_t fd, uint64_t offset, uint64_t size);</p>
 <p>【参数描述】</p>
@@ -1254,7 +1272,7 @@ size);</p>
 </div>
 </section>
 <section id="hb-mem-is-valid-buf">
-<h3 id="hb-mem-is-valid-buf"><span class="section-number">1.4.3.11. </span>hb_mem_is_valid_buf<a class="headerlink" href="#hb-mem-is-valid-buf" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-is-valid-buf"><span class="section-number">1.5.3.11. </span>hb_mem_is_valid_buf<a class="headerlink" href="#hb-mem-is-valid-buf" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_is_valid_buf(uint64_t virt_addr, uint64_t size,
 int32_t *valid);</p>
@@ -1276,7 +1294,7 @@ int32_t *valid);</p>
 <p>参考 <a class="reference internal" href="#id7"><span class="std std-ref">hb_mem_flush_buf</span></a></p>
 </section>
 <section id="hb-mem-get-phys-addr">
-<h3 id="hb-mem-get-phys-addr"><span class="section-number">1.4.3.12. </span>hb_mem_get_phys_addr<a class="headerlink" href="#hb-mem-get-phys-addr" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-get-phys-addr"><span class="section-number">1.5.3.12. </span>hb_mem_get_phys_addr<a class="headerlink" href="#hb-mem-get-phys-addr" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_get_phys_addr(uint64_t virt_addr, uint64_t *
 phys_addr);</p>
@@ -1298,7 +1316,7 @@ phys_addr);</p>
 <p>参考 <a class="reference internal" href="#id7"><span class="std std-ref">hb_mem_flush_buf</span></a></p>
 </section>
 <section id="hb-mem-get-buf-info">
-<h3 id="hb-mem-get-buf-info"><span class="section-number">1.4.3.13. </span>hb_mem_get_buf_info<a class="headerlink" href="#hb-mem-get-buf-info" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-get-buf-info"><span class="section-number">1.5.3.13. </span>hb_mem_get_buf_info<a class="headerlink" href="#hb-mem-get-buf-info" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_get_buf_info(uint64_t virt_addr, uint64_t *start,
 uint64_t *size, int64_t *flags);</p>
@@ -1322,7 +1340,7 @@ uint64_t *size, int64_t *flags);</p>
 <p>参考 <a class="reference internal" href="#id7"><span class="std std-ref">hb_mem_flush_buf</span></a></p>
 </section>
 <section id="hb-mem-invalidate-buf-with-vaddr">
-<h3 id="hb-mem-invalidate-buf-with-vaddr"><span class="section-number">1.4.3.14. </span>hb_mem_invalidate_buf_with_vaddr<a class="headerlink" href="#hb-mem-invalidate-buf-with-vaddr" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-invalidate-buf-with-vaddr"><span class="section-number">1.5.3.14. </span>hb_mem_invalidate_buf_with_vaddr<a class="headerlink" href="#hb-mem-invalidate-buf-with-vaddr" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_invalidate_buf_with_vaddr(uint64_t virt_addr, uint64_t
 size);</p>
@@ -1360,7 +1378,7 @@ size);</p>
 </div>
 </section>
 <section id="hb-mem-flush-buf-with-vaddr">
-<h3 id="hb-mem-flush-buf-with-vaddr"><span class="section-number">1.4.3.15. </span>hb_mem_flush_buf_with_vaddr<a class="headerlink" href="#hb-mem-flush-buf-with-vaddr" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-flush-buf-with-vaddr"><span class="section-number">1.5.3.15. </span>hb_mem_flush_buf_with_vaddr<a class="headerlink" href="#hb-mem-flush-buf-with-vaddr" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_flush_buf_with_vaddr(uint64_t virt_addr, uint64_t
 size);</p>
@@ -1399,7 +1417,7 @@ size);</p>
 </div>
 </section>
 <section id="hb-mem-get-com-buf-with-vaddr">
-<h3 id="hb-mem-get-com-buf-with-vaddr"><span class="section-number">1.4.3.16. </span>hb_mem_get_com_buf_with_vaddr<a class="headerlink" href="#hb-mem-get-com-buf-with-vaddr" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-get-com-buf-with-vaddr"><span class="section-number">1.5.3.16. </span>hb_mem_get_com_buf_with_vaddr<a class="headerlink" href="#hb-mem-get-com-buf-with-vaddr" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_get_com_buf_with_vaddr(uint64_t virt_addr,
 hb_mem_common_buf_t *buf);</p>
@@ -1421,7 +1439,7 @@ hb_mem_common_buf_t *buf);</p>
 <p>参考 <a class="reference internal" href="#id8"><span class="std std-ref">hb_mem_flush_buf_with_vaddr</span></a></p>
 </section>
 <section id="hb-mem-get-graph-buf-with-vaddr">
-<span id="id9"></span><h3 id="hb-mem-get-graph-buf-with-vaddr"><span class="section-number">1.4.3.17. </span>hb_mem_get_graph_buf_with_vaddr<a class="headerlink" href="#hb-mem-get-graph-buf-with-vaddr" title="Link to this heading">¶</a></h3>
+<span id="id9"></span><h3 id="hb-mem-get-graph-buf-with-vaddr"><span class="section-number">1.5.3.17. </span>hb_mem_get_graph_buf_with_vaddr<a class="headerlink" href="#hb-mem-get-graph-buf-with-vaddr" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_get_graph_buf_with_vaddr(uint64_t virt_addr,
 hb_mem_graphic_buf_t *buf);</p>
@@ -1463,7 +1481,7 @@ hb_mem_graphic_buf_t *buf);</p>
 </div>
 </section>
 <section id="hb-mem-free-buf-with-vaddr">
-<h3 id="hb-mem-free-buf-with-vaddr"><span class="section-number">1.4.3.18. </span>hb_mem_free_buf_with_vaddr<a class="headerlink" href="#hb-mem-free-buf-with-vaddr" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-free-buf-with-vaddr"><span class="section-number">1.5.3.18. </span>hb_mem_free_buf_with_vaddr<a class="headerlink" href="#hb-mem-free-buf-with-vaddr" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_free_buf_with_vaddr(uint64_t virt_addr);</p>
 <p>【参数描述】</p>
@@ -1483,7 +1501,7 @@ hb_mem_graphic_buf_t *buf);</p>
 <p>参考 <a class="reference internal" href="#hb-mem-get-graph-buf-with-vaddr"><span class="std std-ref">hb_mem_get_graph_buf_with_vaddr</span></a></p>
 </section>
 <section id="hb-mem-import-com-buf">
-<h3 id="hb-mem-import-com-buf"><span class="section-number">1.4.3.19. </span>hb_mem_import_com_buf<a class="headerlink" href="#hb-mem-import-com-buf" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-import-com-buf"><span class="section-number">1.5.3.19. </span>hb_mem_import_com_buf<a class="headerlink" href="#hb-mem-import-com-buf" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_import_com_buf(hb_mem_common_buf_t * buf,
 hb_mem_common_buf_t * out_buf);</p>
@@ -1522,7 +1540,7 @@ hb_mem_common_buf_t * out_buf);</p>
 <span class="w">        </span><span class="k">struct</span><span class="w"> </span><span class="nc">msghdr</span><span class="w"> </span><span class="n">msg</span><span class="p">;</span>
 <span class="w">        </span><span class="k">struct</span><span class="w"> </span><span class="nc">iovec</span><span class="w"> </span><span class="n">io</span><span class="p">;</span>
 <span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s In child process %d(parent %d).</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
-<span class="w">            </span><span class="n">getpid</span><span class="p">(),</span><span class="w"> </span><span class="n">getppid</span><span class="p">());</span>
+<span class="w">            </span><span class="n">__func__</span><span class="p">,</span><span class="w"> </span><span class="n">getpid</span><span class="p">(),</span><span class="w"> </span><span class="n">getppid</span><span class="p">());</span>
 <span class="w">        </span><span class="n">close</span><span class="p">(</span><span class="n">sd</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span>
 <span class="w">        </span><span class="n">memset</span><span class="p">(</span><span class="o">&amp;</span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">msg</span><span class="p">));</span>
 <span class="w">        </span><span class="n">msg</span><span class="p">.</span><span class="n">msg_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
@@ -1583,7 +1601,7 @@ hb_mem_common_buf_t * out_buf);</p>
 </div>
 </section>
 <section id="hb-mem-import-graph-buf">
-<h3 id="hb-mem-import-graph-buf"><span class="section-number">1.4.3.20. </span>hb_mem_import_graph_buf<a class="headerlink" href="#hb-mem-import-graph-buf" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-import-graph-buf"><span class="section-number">1.5.3.20. </span>hb_mem_import_graph_buf<a class="headerlink" href="#hb-mem-import-graph-buf" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_import_graph_buf(hb_mem_graphic_buf_t * buf,
 hb_mem_graphic_buf_t * out_buf);</p>
@@ -1649,18 +1667,14 @@ hb_mem_graphic_buf_t * out_buf);</p>
 <span class="w">            </span><span class="n">recv_buf</span><span class="p">.</span><span class="n">offset</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">recv_buf</span><span class="p">.</span><span class="n">size</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">/</span><span class="mi">2</span><span class="p">;</span>
 <span class="w">            </span><span class="n">recv_buf</span><span class="p">.</span><span class="n">offset</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">recv_buf</span><span class="p">.</span><span class="n">size</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">/</span><span class="mi">2</span><span class="p">;</span>
 <span class="w">            </span><span class="n">ASSERT_EQ</span><span class="p">(</span><span class="n">hb_mem_import_graph_buf</span><span class="p">(</span><span class="o">&amp;</span><span class="n">recv_buf</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">out_buf</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="mi">0</span><span class="p">);</span>
-<span class="w">            </span><span class="c1">//compare_import_graphic_buf(&amp;recv_buf, &amp;out_buf, out_buf.plane_cnt);</span>
 <span class="w">            </span><span class="n">ASSERT_EQ</span><span class="p">(</span><span class="n">out_buf</span><span class="p">.</span><span class="n">offset</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">recv_buf</span><span class="p">.</span><span class="n">offset</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
 <span class="w">            </span><span class="n">ASSERT_EQ</span><span class="p">(</span><span class="n">out_buf</span><span class="p">.</span><span class="n">offset</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">recv_buf</span><span class="p">.</span><span class="n">offset</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span>
 <span class="w">            </span><span class="n">ASSERT_EQ</span><span class="p">(</span><span class="n">out_buf</span><span class="p">.</span><span class="n">offset</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="n">recv_buf</span><span class="p">.</span><span class="n">offset</span><span class="p">[</span><span class="mi">2</span><span class="p">]);</span>
-<span class="w">            </span><span class="n">ASSERT_EQ</span><span class="p">(</span><span class="n">do_sys_command</span><span class="p">(</span><span class="n">flags</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">HB_MEM_USAGE_PRIV_MASK</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
 <span class="w">            </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sendmsg</span><span class="p">(</span><span class="n">sd</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
 <span class="w">            </span><span class="n">ASSERT_NE</span><span class="p">(</span><span class="n">ret</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
 <span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s [%d:%d] child send msg 2</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">TAG</span><span class="p">,</span><span class="w"> </span><span class="n">getpid</span><span class="p">(),</span><span class="w"> </span><span class="n">getppid</span><span class="p">());</span>
 <span class="w">            </span><span class="n">ASSERT_EQ</span><span class="p">(</span><span class="n">hb_mem_free_buf</span><span class="p">(</span><span class="n">out_buf</span><span class="p">.</span><span class="n">fd</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
-<span class="w">            </span><span class="n">ASSERT_NE</span><span class="p">(</span><span class="n">do_sys_command</span><span class="p">(</span><span class="n">flags</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">HB_MEM_USAGE_PRIV_MASK</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
 <span class="w">            </span><span class="n">ASSERT_EQ</span><span class="p">(</span><span class="n">hb_mem_module_close</span><span class="p">(),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
-<span class="w">            </span><span class="n">ASSERT_NE</span><span class="p">(</span><span class="n">do_sys_command</span><span class="p">(</span><span class="n">HB_MEM_USAGE_PRIV_MASK</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
 <span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s [%d:%d] child quit</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">TAG</span><span class="p">,</span><span class="w"> </span><span class="n">getpid</span><span class="p">(),</span><span class="w"> </span><span class="n">getppid</span><span class="p">());</span>
 <span class="w">            </span><span class="n">close</span><span class="p">(</span><span class="n">sd</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
 <span class="w">            </span><span class="n">exit</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
@@ -1677,7 +1691,6 @@ hb_mem_graphic_buf_t * out_buf);</p>
 <span class="w">            </span><span class="n">vstride</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">in_buf</span><span class="p">),</span>
 <span class="w">            </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="mi">0</span><span class="p">);</span>
 <span class="w">        </span><span class="n">ASSERT_EQ</span><span class="p">(</span><span class="n">hb_mem_get_graph_buf</span><span class="p">(</span><span class="n">in_buf</span><span class="p">.</span><span class="n">fd</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">in_info</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="mi">0</span><span class="p">);</span>
-<span class="w">        </span><span class="n">ASSERT_EQ</span><span class="p">(</span><span class="n">do_sys_command</span><span class="p">(</span><span class="n">flags</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">HB_MEM_USAGE_PRIV_MASK</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
 <span class="w">        </span><span class="n">memset</span><span class="p">(</span><span class="o">&amp;</span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">msg</span><span class="p">));</span>
 <span class="w">        </span><span class="n">msg</span><span class="p">.</span><span class="n">msg_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
 <span class="w">        </span><span class="n">msg</span><span class="p">.</span><span class="n">msg_namelen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
@@ -1705,7 +1718,7 @@ hb_mem_graphic_buf_t * out_buf);</p>
 </div>
 </section>
 <section id="hb-mem-get-share-info">
-<h3 id="hb-mem-get-share-info"><span class="section-number">1.4.3.21. </span>hb_mem_get_share_info<a class="headerlink" href="#hb-mem-get-share-info" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-get-share-info"><span class="section-number">1.5.3.21. </span>hb_mem_get_share_info<a class="headerlink" href="#hb-mem-get-share-info" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_get_share_info(int32_t fd, int32_t *
 share_client_cnt);</p>
@@ -1765,7 +1778,7 @@ share_client_cnt);</p>
 </div>
 </section>
 <section id="hb-mem-get-share-info-with-vaddr">
-<h3 id="hb-mem-get-share-info-with-vaddr"><span class="section-number">1.4.3.22. </span>hb_mem_get_share_info_with_vaddr<a class="headerlink" href="#hb-mem-get-share-info-with-vaddr" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-get-share-info-with-vaddr"><span class="section-number">1.5.3.22. </span>hb_mem_get_share_info_with_vaddr<a class="headerlink" href="#hb-mem-get-share-info-with-vaddr" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_get_share_info_with_vaddr(uint64_t virt_addr, int32_t
 * share_client_cnt);</p>
@@ -1804,7 +1817,7 @@ share_client_cnt);</p>
 </div>
 </section>
 <section id="hb-mem-wait-share-status">
-<h3 id="hb-mem-wait-share-status"><span class="section-number">1.4.3.23. </span>hb_mem_wait_share_status<a class="headerlink" href="#hb-mem-wait-share-status" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-wait-share-status"><span class="section-number">1.5.3.23. </span>hb_mem_wait_share_status<a class="headerlink" href="#hb-mem-wait-share-status" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_wait_share_status(int32_t fd, int32_t
 share_client_cnt, int64_t timeout);</p>
@@ -1829,7 +1842,7 @@ share_client_cnt, int64_t timeout);</p>
 <p>参考 <a class="reference internal" href="#id10"><span class="std std-ref">hb_mem_import_graph_buf</span></a></p>
 </section>
 <section id="hb-mem-wait-share-status-with-vaddr">
-<h3 id="hb-mem-wait-share-status-with-vaddr"><span class="section-number">1.4.3.24. </span>hb_mem_wait_share_status_with_vaddr<a class="headerlink" href="#hb-mem-wait-share-status-with-vaddr" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-wait-share-status-with-vaddr"><span class="section-number">1.5.3.24. </span>hb_mem_wait_share_status_with_vaddr<a class="headerlink" href="#hb-mem-wait-share-status-with-vaddr" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_wait_share_status_with_vaddr(uint64_t virt_addr,
 int32_t share_client_cnt, int64_t timeout);</p>
@@ -1854,7 +1867,7 @@ int32_t share_client_cnt, int64_t timeout);</p>
 <p>参考 <a class="reference internal" href="#id11"><span class="std std-ref">hb_mem_get_share_info</span></a></p>
 </section>
 <section id="hb-mem-create-buf-queue">
-<h3 id="hb-mem-create-buf-queue"><span class="section-number">1.4.3.25. </span>hb_mem_create_buf_queue<a class="headerlink" href="#hb-mem-create-buf-queue" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-create-buf-queue"><span class="section-number">1.5.3.25. </span>hb_mem_create_buf_queue<a class="headerlink" href="#hb-mem-create-buf-queue" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_create_buf_queue(hb_mem_buf_queue_t *queue);</p>
 <p>【参数描述】</p>
@@ -1918,7 +1931,7 @@ int32_t share_client_cnt, int64_t timeout);</p>
 </div>
 </section>
 <section id="hb-mem-destroy-buf-queue">
-<h3 id="hb-mem-destroy-buf-queue"><span class="section-number">1.4.3.26. </span>hb_mem_destroy_buf_queue<a class="headerlink" href="#hb-mem-destroy-buf-queue" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-destroy-buf-queue"><span class="section-number">1.5.3.26. </span>hb_mem_destroy_buf_queue<a class="headerlink" href="#hb-mem-destroy-buf-queue" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_destroy_buf_queue(hb_mem_buf_queue_t *queue);</p>
 <p>【参数描述】</p>
@@ -1938,7 +1951,7 @@ int32_t share_client_cnt, int64_t timeout);</p>
 <p>参考 <a class="reference internal" href="#id12"><span class="std std-ref">hb_mem_create_buf_queue</span></a></p>
 </section>
 <section id="hb-mem-dequeue-buf">
-<h3 id="hb-mem-dequeue-buf"><span class="section-number">1.4.3.27. </span>hb_mem_dequeue_buf<a class="headerlink" href="#hb-mem-dequeue-buf" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-dequeue-buf"><span class="section-number">1.5.3.27. </span>hb_mem_dequeue_buf<a class="headerlink" href="#hb-mem-dequeue-buf" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_dequeue_buf(hb_mem_buf_queue_t * queue, int32_t
 *slot, void * buf, int64_t timeout);</p>
@@ -1965,7 +1978,7 @@ int32_t share_client_cnt, int64_t timeout);</p>
 <p>参考 <a class="reference internal" href="#id12"><span class="std std-ref">hb_mem_create_buf_queue</span></a></p>
 </section>
 <section id="hb-mem-queue-buf">
-<h3 id="hb-mem-queue-buf"><span class="section-number">1.4.3.28. </span>hb_mem_queue_buf<a class="headerlink" href="#hb-mem-queue-buf" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-queue-buf"><span class="section-number">1.5.3.28. </span>hb_mem_queue_buf<a class="headerlink" href="#hb-mem-queue-buf" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_queue_buf(hb_mem_buf_queue_t * queue, int32_t slot,
 const void * buf);</p>
@@ -1990,7 +2003,7 @@ const void * buf);</p>
 <p>参考 <a class="reference internal" href="#id12"><span class="std std-ref">hb_mem_create_buf_queue</span></a></p>
 </section>
 <section id="hb-mem-request-buf">
-<h3 id="hb-mem-request-buf"><span class="section-number">1.4.3.29. </span>hb_mem_request_buf<a class="headerlink" href="#hb-mem-request-buf" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-request-buf"><span class="section-number">1.5.3.29. </span>hb_mem_request_buf<a class="headerlink" href="#hb-mem-request-buf" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_request_buf(hb_mem_buf_queue_t * queue, int32_t
 *slot, void * buf, int64_t timeout);</p>
@@ -2017,7 +2030,7 @@ const void * buf);</p>
 <p>参考 <a class="reference internal" href="#id12"><span class="std std-ref">hb_mem_create_buf_queue</span></a></p>
 </section>
 <section id="hb-mem-release-buf">
-<h3 id="hb-mem-release-buf"><span class="section-number">1.4.3.30. </span>hb_mem_release_buf<a class="headerlink" href="#hb-mem-release-buf" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-release-buf"><span class="section-number">1.5.3.30. </span>hb_mem_release_buf<a class="headerlink" href="#hb-mem-release-buf" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_release_buf(hb_mem_buf_queue_t * queue, int32_t
 slot);</p>
@@ -2041,7 +2054,7 @@ slot);</p>
 <p>参考 <a class="reference internal" href="#id12"><span class="std std-ref">hb_mem_create_buf_queue</span></a></p>
 </section>
 <section id="hb-mem-cancel-buf">
-<h3 id="hb-mem-cancel-buf"><span class="section-number">1.4.3.31. </span>hb_mem_cancel_buf<a class="headerlink" href="#hb-mem-cancel-buf" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-cancel-buf"><span class="section-number">1.5.3.31. </span>hb_mem_cancel_buf<a class="headerlink" href="#hb-mem-cancel-buf" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_cancel_buf(hb_mem_buf_queue_t * queue, int32_t slot);</p>
 <p>【参数描述】</p>
@@ -2061,13 +2074,13 @@ slot);</p>
 <p>参考 <a class="reference internal" href="#id12"><span class="std std-ref">hb_mem_create_buf_queue</span></a></p>
 </section>
 <section id="hb-mem-pool-create">
-<h3 id="hb-mem-pool-create"><span class="section-number">1.4.3.32. </span>hb_mem_pool_create<a class="headerlink" href="#hb-mem-pool-create" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-pool-create"><span class="section-number">1.5.3.32. </span>hb_mem_pool_create<a class="headerlink" href="#hb-mem-pool-create" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_pool_create(uint64_t size, int64_t flags,
 hb_mem_pool_t * pool);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] size：Memory pool的大小，取值范围(0，]</p></li>
+<li><p>[IN] size：Memory pool的大小，取值范围(0, ]</p></li>
 <li><p>[IN] flags：Memory pool的buffer属性，见 <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem内存分配属性</span></a></p></li>
 <li><p>[OUT] pool：导出的memory pool</p></li>
 </ul>
@@ -2116,12 +2129,12 @@ hb_mem_pool_t * pool);</p>
 </div>
 </section>
 <section id="hb-mem-pool-destroy">
-<h3 id="hb-mem-pool-destroy"><span class="section-number">1.4.3.33. </span>hb_mem_pool_destroy<a class="headerlink" href="#hb-mem-pool-destroy" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-pool-destroy"><span class="section-number">1.5.3.33. </span>hb_mem_pool_destroy<a class="headerlink" href="#hb-mem-pool-destroy" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_pool_destroy(int32_t fd);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：Memory pool的文件描述符，取值范围[0,)</p></li>
+<li><p>[IN] fd：Memory pool的文件描述符，取值范围[0, )</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -2138,14 +2151,14 @@ hb_mem_pool_t * pool);</p>
 <p>参考 <a class="reference internal" href="#id13"><span class="std std-ref">hb_mem_pool_create</span></a></p>
 </section>
 <section id="hb-mem-pool-alloc-buf">
-<h3 id="hb-mem-pool-alloc-buf"><span class="section-number">1.4.3.34. </span>hb_mem_pool_alloc_buf<a class="headerlink" href="#hb-mem-pool-alloc-buf" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-pool-alloc-buf"><span class="section-number">1.5.3.34. </span>hb_mem_pool_alloc_buf<a class="headerlink" href="#hb-mem-pool-alloc-buf" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_pool_alloc_buf(int32_t fd, uint64_t size,
 hb_mem_common_buf_t * buf);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：Memory pool的文件描述符，取值范围[0,)</p></li>
-<li><p>[IN] size：Buffer的大小，取值范围[0,)</p></li>
+<li><p>[IN] fd：Memory pool的文件描述符，取值范围[0, )</p></li>
+<li><p>[IN] size：Buffer的大小，取值范围[0, )</p></li>
 <li><p>[OUT] buf：common buffer</p></li>
 </ul>
 <p>【返回值】</p>
@@ -2163,12 +2176,12 @@ hb_mem_common_buf_t * buf);</p>
 <p>参考 <a class="reference internal" href="#id13"><span class="std std-ref">hb_mem_pool_create</span></a></p>
 </section>
 <section id="hb-mem-pool-free-buf">
-<h3 id="hb-mem-pool-free-buf"><span class="section-number">1.4.3.35. </span>hb_mem_pool_free_buf<a class="headerlink" href="#hb-mem-pool-free-buf" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-pool-free-buf"><span class="section-number">1.5.3.35. </span>hb_mem_pool_free_buf<a class="headerlink" href="#hb-mem-pool-free-buf" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_pool_free_buf(uint64_t virt_addr);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，取值范围(0,]</p></li>
+<li><p>[IN] virt_addr：虚拟地址，取值范围(0, ]</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -2185,12 +2198,12 @@ hb_mem_common_buf_t * buf);</p>
 <p>参考 <a class="reference internal" href="#id13"><span class="std std-ref">hb_mem_pool_create</span></a></p>
 </section>
 <section id="hb-mem-pool-get-info">
-<h3 id="hb-mem-pool-get-info"><span class="section-number">1.4.3.36. </span>hb_mem_pool_get_info<a class="headerlink" href="#hb-mem-pool-get-info" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-pool-get-info"><span class="section-number">1.5.3.36. </span>hb_mem_pool_get_info<a class="headerlink" href="#hb-mem-pool-get-info" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_pool_get_info(int32_t fd, hb_mem_pool_t * pool);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：Memory pool的文件描述符，取值范围[0,)</p></li>
+<li><p>[IN] fd：Memory pool的文件描述符，取值范围[0, )</p></li>
 <li><p>[OUT] pool：memory pool信息</p></li>
 </ul>
 <p>【返回值】</p>
@@ -2207,14 +2220,14 @@ hb_mem_common_buf_t * buf);</p>
 <p>参考 <a class="reference internal" href="#id13"><span class="std std-ref">hb_mem_pool_create</span></a></p>
 </section>
 <section id="hb-mem-share-pool-create">
-<h3 id="hb-mem-share-pool-create"><span class="section-number">1.4.3.37. </span>hb_mem_share_pool_create<a class="headerlink" href="#hb-mem-share-pool-create" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-share-pool-create"><span class="section-number">1.5.3.37. </span>hb_mem_share_pool_create<a class="headerlink" href="#hb-mem-share-pool-create" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_share_pool_create(uint32_t num, uint64_t size, int64_t flags,
 hb_mem_share_pool_t * pool);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] num：Memory share pool分配的buffer个数，取值范围(0，]</p></li>
-<li><p>[IN] size：Memory share pool分配的Buffer大小，取值范围(0，]</p></li>
+<li><p>[IN] num：Memory share pool分配的buffer个数，取值范围(0, ]</p></li>
+<li><p>[IN] size：Memory share pool分配的Buffer大小，取值范围(0, ]</p></li>
 <li><p>[IN] flags：Memory share pool的buffer属性，见 <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem内存分配属性</span></a></p></li>
 <li><p>[OUT] pool：导出的memory share pool</p></li>
 </ul>
@@ -2256,12 +2269,12 @@ hb_mem_share_pool_t * pool);</p>
 </div>
 </section>
 <section id="hb-mem-share-pool-destroy">
-<h3 id="hb-mem-share-pool-destroy"><span class="section-number">1.4.3.38. </span>hb_mem_share_pool_destroy<a class="headerlink" href="#hb-mem-share-pool-destroy" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-share-pool-destroy"><span class="section-number">1.5.3.38. </span>hb_mem_share_pool_destroy<a class="headerlink" href="#hb-mem-share-pool-destroy" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_share_pool_destroy(int32_t fd);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：Memory share pool的文件描述符，取值范围[0,)</p></li>
+<li><p>[IN] fd：Memory share pool的文件描述符，取值范围[0, )</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -2278,13 +2291,13 @@ hb_mem_share_pool_t * pool);</p>
 <p>参考 <a class="reference internal" href="#id14"><span class="std std-ref">hb_mem_share_pool_create</span></a></p>
 </section>
 <section id="hb-mem-share-pool-alloc-buf">
-<h3 id="hb-mem-share-pool-alloc-buf"><span class="section-number">1.4.3.39. </span>hb_mem_share_pool_alloc_buf<a class="headerlink" href="#hb-mem-share-pool-alloc-buf" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-share-pool-alloc-buf"><span class="section-number">1.5.3.39. </span>hb_mem_share_pool_alloc_buf<a class="headerlink" href="#hb-mem-share-pool-alloc-buf" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_share_pool_alloc_buf(int32_t fd,
 hb_mem_common_buf_t * buf);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：Memory share pool的文件描述符，取值范围[0,)</p></li>
+<li><p>[IN] fd：Memory share pool的文件描述符，取值范围[0, )</p></li>
 <li><p>[OUT] buf：common buffer</p></li>
 </ul>
 <p>【返回值】</p>
@@ -2302,12 +2315,12 @@ hb_mem_common_buf_t * buf);</p>
 <p>参考 <a class="reference internal" href="#id14"><span class="std std-ref">hb_mem_share_pool_create</span></a></p>
 </section>
 <section id="hb-mem-share-pool-free-buf">
-<h3 id="hb-mem-share-pool-free-buf"><span class="section-number">1.4.3.40. </span>hb_mem_share_pool_free_buf<a class="headerlink" href="#hb-mem-share-pool-free-buf" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-share-pool-free-buf"><span class="section-number">1.5.3.40. </span>hb_mem_share_pool_free_buf<a class="headerlink" href="#hb-mem-share-pool-free-buf" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_share_pool_free_buf(uint64_t virt_addr);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] virt_addr：虚拟地址，取值范围(0,]</p></li>
+<li><p>[IN] virt_addr：虚拟地址，取值范围(0, ]</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -2324,12 +2337,12 @@ hb_mem_common_buf_t * buf);</p>
 <p>参考 <a class="reference internal" href="#id14"><span class="std std-ref">hb_mem_share_pool_create</span></a></p>
 </section>
 <section id="hb-mem-share-pool-get-info">
-<h3 id="hb-mem-share-pool-get-info"><span class="section-number">1.4.3.41. </span>hb_mem_share_pool_get_info<a class="headerlink" href="#hb-mem-share-pool-get-info" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-share-pool-get-info"><span class="section-number">1.5.3.41. </span>hb_mem_share_pool_get_info<a class="headerlink" href="#hb-mem-share-pool-get-info" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_share_pool_get_info(int32_t fd, hb_mem_share_pool_t * pool);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：Memory share pool的文件描述符，取值范围[0,)</p></li>
+<li><p>[IN] fd：Memory share pool的文件描述符，取值范围[0, )</p></li>
 <li><p>[OUT] pool：memory share pool信息</p></li>
 </ul>
 <p>【返回值】</p>
@@ -2346,7 +2359,7 @@ hb_mem_common_buf_t * buf);</p>
 <p>参考 <a class="reference internal" href="#id14"><span class="std std-ref">hb_mem_share_pool_create</span></a></p>
 </section>
 <section id="hb-mem-get-buf-type-with-vaddr">
-<h3 id="hb-mem-get-buf-type-with-vaddr"><span class="section-number">1.4.3.42. </span>hb_mem_get_buf_type_with_vaddr<a class="headerlink" href="#hb-mem-get-buf-type-with-vaddr" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-get-buf-type-with-vaddr"><span class="section-number">1.5.3.42. </span>hb_mem_get_buf_type_with_vaddr<a class="headerlink" href="#hb-mem-get-buf-type-with-vaddr" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_get_buf_type_with_vaddr(uint64_t virt_addr, hb_mem_buffer_type_t * type);</p>
 <p>【参数描述】</p>
@@ -2384,7 +2397,7 @@ hb_mem_common_buf_t * buf);</p>
 </div>
 </section>
 <section id="hb-mem-get-buf-type-and-buf-with-vaddr">
-<h3 id="hb-mem-get-buf-type-and-buf-with-vaddr"><span class="section-number">1.4.3.43. </span>hb_mem_get_buf_type_and_buf_with_vaddr<a class="headerlink" href="#hb-mem-get-buf-type-and-buf-with-vaddr" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-get-buf-type-and-buf-with-vaddr"><span class="section-number">1.5.3.43. </span>hb_mem_get_buf_type_and_buf_with_vaddr<a class="headerlink" href="#hb-mem-get-buf-type-and-buf-with-vaddr" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_get_buf_type_and_buf_with_vaddr(uint64_t virt_addr, hb_mem_buffer_type_t * type, hb_mem_common_buf_t * com_buf, hb_mem_graphic_buf_t * graph_buf);</p>
 <p>【参数描述】</p>
@@ -2426,7 +2439,7 @@ hb_mem_common_buf_t * buf);</p>
 </div>
 </section>
 <section id="hb-mem-get-buffer-process-info">
-<h3 id="hb-mem-get-buffer-process-info"><span class="section-number">1.4.3.44. </span>hb_mem_get_buffer_process_info<a class="headerlink" href="#hb-mem-get-buffer-process-info" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-get-buffer-process-info"><span class="section-number">1.5.3.44. </span>hb_mem_get_buffer_process_info<a class="headerlink" href="#hb-mem-get-buffer-process-info" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_get_buffer_process_info(uint64_t virt_addr, int32_t * pid, int32_t num, int32_t * ret_num);</p>
 <p>【参数描述】</p>
@@ -2467,7 +2480,7 @@ hb_mem_common_buf_t * buf);</p>
 </div>
 </section>
 <section id="hb-mem-get-buffer-process-info-with-share-id">
-<h3 id="hb-mem-get-buffer-process-info-with-share-id"><span class="section-number">1.4.3.45. </span>hb_mem_get_buffer_process_info_with_share_id<a class="headerlink" href="#hb-mem-get-buffer-process-info-with-share-id" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-get-buffer-process-info-with-share-id"><span class="section-number">1.5.3.45. </span>hb_mem_get_buffer_process_info_with_share_id<a class="headerlink" href="#hb-mem-get-buffer-process-info-with-share-id" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_get_buffer_process_info_with_share_id(int32_t share_id, int32_t * pid, int32_t num, int32_t * ret_num);</p>
 <p>【参数描述】</p>
@@ -2507,7 +2520,7 @@ hb_mem_common_buf_t * buf);</p>
 </div>
 </section>
 <section id="hb-mem-get-consume-info">
-<h3 id="hb-mem-get-consume-info"><span class="section-number">1.4.3.46. </span>hb_mem_get_consume_info<a class="headerlink" href="#hb-mem-get-consume-info" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-get-consume-info"><span class="section-number">1.5.3.46. </span>hb_mem_get_consume_info<a class="headerlink" href="#hb-mem-get-consume-info" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_get_consume_info(int32_t fd, int32_t * share_consume_cnt);</p>
 <p>【参数描述】</p>
@@ -2545,7 +2558,7 @@ hb_mem_common_buf_t * buf);</p>
 </div>
 </section>
 <section id="hb-mem-get-consume-info-with-vaddr">
-<h3 id="hb-mem-get-consume-info-with-vaddr"><span class="section-number">1.4.3.47. </span>hb_mem_get_consume_info_with_vaddr<a class="headerlink" href="#hb-mem-get-consume-info-with-vaddr" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-get-consume-info-with-vaddr"><span class="section-number">1.5.3.47. </span>hb_mem_get_consume_info_with_vaddr<a class="headerlink" href="#hb-mem-get-consume-info-with-vaddr" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_get_consume_info_with_vaddr(uint64_t virt_addr, int32_t * share_consume_cnt);</p>
 <p>【参数描述】</p>
@@ -2583,7 +2596,7 @@ hb_mem_common_buf_t * buf);</p>
 </div>
 </section>
 <section id="hb-mem-wait-consume-status">
-<h3 id="hb-mem-wait-consume-status"><span class="section-number">1.4.3.48. </span>hb_mem_wait_consume_status<a class="headerlink" href="#hb-mem-wait-consume-status" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-wait-consume-status"><span class="section-number">1.5.3.48. </span>hb_mem_wait_consume_status<a class="headerlink" href="#hb-mem-wait-consume-status" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_wait_consume_status(int32_t fd, int32_t share_consume_cnt, int64_t timeout);</p>
 <p>【参数描述】</p>
@@ -2601,7 +2614,7 @@ hb_mem_common_buf_t * buf);</p>
 <li><p>HB_MEM_ERR_WAIT_SHARE_FAILURE：等待share client状态失败</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>等待fd对应buffer的consume cnt变成share_consume_cnt，超时时间为timeout。</p>
+<p>等待fd对应buffer的consume cnt小于等于share_consume_cnt，超时时间为timeout。</p>
 <p>【示例代码】</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
 <span class="p">{</span>
@@ -2624,7 +2637,7 @@ hb_mem_common_buf_t * buf);</p>
 </div>
 </section>
 <section id="hb-mem-wait-consume-status-with-vaddr">
-<h3 id="hb-mem-wait-consume-status-with-vaddr"><span class="section-number">1.4.3.49. </span>hb_mem_wait_consume_status_with_vaddr<a class="headerlink" href="#hb-mem-wait-consume-status-with-vaddr" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-wait-consume-status-with-vaddr"><span class="section-number">1.5.3.49. </span>hb_mem_wait_consume_status_with_vaddr<a class="headerlink" href="#hb-mem-wait-consume-status-with-vaddr" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_wait_consume_status_with_vaddr(uint64_t virt_addr, int32_t share_consume_cnt, int64_t timeout);</p>
 <p>【参数描述】</p>
@@ -2642,7 +2655,7 @@ hb_mem_common_buf_t * buf);</p>
 <li><p>HB_MEM_ERR_WAIT_SHARE_FAILURE：等待share client状态失败</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>等待virt_addr对应buffer的consume cnt变成share_consume_cnt，超时时间为timeout。</p>
+<p>等待virt_addr对应buffer的consume cnt小于等于share_consume_cnt，超时时间为timeout。</p>
 <p>【示例代码】</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
 <span class="p">{</span>
@@ -2665,7 +2678,7 @@ hb_mem_common_buf_t * buf);</p>
 </div>
 </section>
 <section id="hb-mem-inc-com-buf-consume-cnt">
-<h3 id="hb-mem-inc-com-buf-consume-cnt"><span class="section-number">1.4.3.50. </span>hb_mem_inc_com_buf_consume_cnt<a class="headerlink" href="#hb-mem-inc-com-buf-consume-cnt" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-inc-com-buf-consume-cnt"><span class="section-number">1.5.3.50. </span>hb_mem_inc_com_buf_consume_cnt<a class="headerlink" href="#hb-mem-inc-com-buf-consume-cnt" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_inc_com_buf_consume_cnt(hb_mem_common_buf_t * buf);</p>
 <p>【参数描述】</p>
@@ -2702,7 +2715,7 @@ hb_mem_common_buf_t * buf);</p>
 </div>
 </section>
 <section id="hb-mem-inc-graph-buf-consume-cnt">
-<h3 id="hb-mem-inc-graph-buf-consume-cnt"><span class="section-number">1.4.3.51. </span>hb_mem_inc_graph_buf_consume_cnt<a class="headerlink" href="#hb-mem-inc-graph-buf-consume-cnt" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-inc-graph-buf-consume-cnt"><span class="section-number">1.5.3.51. </span>hb_mem_inc_graph_buf_consume_cnt<a class="headerlink" href="#hb-mem-inc-graph-buf-consume-cnt" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_inc_graph_buf_consume_cnt(hb_mem_graphic_buf_t * buf);</p>
 <p>【参数描述】</p>
@@ -2739,7 +2752,7 @@ hb_mem_common_buf_t * buf);</p>
 </div>
 </section>
 <section id="hb-mem-dec-consume-cnt">
-<h3 id="hb-mem-dec-consume-cnt"><span class="section-number">1.4.3.52. </span>hb_mem_dec_consume_cnt<a class="headerlink" href="#hb-mem-dec-consume-cnt" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-dec-consume-cnt"><span class="section-number">1.5.3.52. </span>hb_mem_dec_consume_cnt<a class="headerlink" href="#hb-mem-dec-consume-cnt" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_dec_consume_cnt(int32_t fd);</p>
 <p>【参数描述】</p>
@@ -2759,7 +2772,7 @@ hb_mem_common_buf_t * buf);</p>
 <p>参考 <a class="reference internal" href="#id15"><span class="std std-ref">hb_mem_inc_com_buf_consume_cnt</span></a></p>
 </section>
 <section id="hb-mem-dec-consume-cnt-with-vaddr">
-<h3 id="hb-mem-dec-consume-cnt-with-vaddr"><span class="section-number">1.4.3.53. </span>hb_mem_dec_consume_cnt_with_vaddr<a class="headerlink" href="#hb-mem-dec-consume-cnt-with-vaddr" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-dec-consume-cnt-with-vaddr"><span class="section-number">1.5.3.53. </span>hb_mem_dec_consume_cnt_with_vaddr<a class="headerlink" href="#hb-mem-dec-consume-cnt-with-vaddr" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_dec_consume_cnt_with_vaddr(uint64_t virt_addr);</p>
 <p>【参数描述】</p>
@@ -2797,7 +2810,7 @@ hb_mem_common_buf_t * buf);</p>
 </div>
 </section>
 <section id="hb-mem-import-com-buf-with-paddr">
-<h3 id="hb-mem-import-com-buf-with-paddr"><span class="section-number">1.4.3.54. </span>hb_mem_import_com_buf_with_paddr<a class="headerlink" href="#hb-mem-import-com-buf-with-paddr" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-import-com-buf-with-paddr"><span class="section-number">1.5.3.54. </span>hb_mem_import_com_buf_with_paddr<a class="headerlink" href="#hb-mem-import-com-buf-with-paddr" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <dl class="simple">
 <dt>int32_t hb_mem_import_com_buf_with_paddr(uint64_t phys_addr,</dt><dd><p>uint64_t size, int64_t flags, hb_mem_common_buf_t * buf);</p>
@@ -2847,7 +2860,7 @@ hb_mem_common_buf_t * buf);</p>
 </div>
 </section>
 <section id="hb-mem-dma-copy">
-<h3 id="hb-mem-dma-copy"><span class="section-number">1.4.3.55. </span>hb_mem_dma_copy<a class="headerlink" href="#hb-mem-dma-copy" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-dma-copy"><span class="section-number">1.5.3.55. </span>hb_mem_dma_copy<a class="headerlink" href="#hb-mem-dma-copy" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_dma_copy(uint64_t dst_vaddr, uint64_t src_vaddr, uint64_t size);</p>
 <p>【参数描述】</p>
@@ -2888,7 +2901,7 @@ hb_mem_common_buf_t * buf);</p>
 </div>
 </section>
 <section id="hb-mem-alloc-graph-buf-group">
-<h3 id="hb-mem-alloc-graph-buf-group"><span class="section-number">1.4.3.56. </span>hb_mem_alloc_graph_buf_group<a class="headerlink" href="#hb-mem-alloc-graph-buf-group" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-alloc-graph-buf-group"><span class="section-number">1.5.3.56. </span>hb_mem_alloc_graph_buf_group<a class="headerlink" href="#hb-mem-alloc-graph-buf-group" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <dl class="simple">
 <dt>int32_t hb_mem_alloc_graph_buf_group(int32_t * w, int32_t * h, int32_t * format, int64_t * flags, int32_t * stride,</dt><dd><p>int32_t * vstride, hb_mem_graphic_buf_group_t * buf_group, uint32_t bitmap);</p>
@@ -2937,13 +2950,12 @@ hb_mem_common_buf_t * buf);</p>
 <span class="w">    </span><span class="c1">// open module</span>
 <span class="w">    </span><span class="n">hb_mem_module_open</span><span class="p">();</span>
 
-<span class="w">    </span><span class="c1">// test DMA heap type</span>
 <span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">HB_MEM_MAXIMUM_GRAPH_BUF</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">bitmap</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="mi">1u</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">i</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="n">w</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1280</span><span class="p">;</span>
 <span class="w">            </span><span class="n">h</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">720</span><span class="p">;</span>
 <span class="w">            </span><span class="n">format</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MEM_PIX_FMT_NV12</span><span class="p">;</span>
-<span class="w">            </span><span class="n">flags</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HB_MEM_USAGE_PRIV_HEAP_DMA</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">HB_MEM_USAGE_CPU_READ_OFTEN</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">HB_MEM_USAGE_CPU_WRITE_OFTEN</span><span class="p">;</span>
+<span class="w">            </span><span class="n">flags</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HB_MEM_USAGE_CPU_READ_OFTEN</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">HB_MEM_USAGE_CPU_WRITE_OFTEN</span><span class="p">;</span>
 <span class="w">            </span><span class="n">stride</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">            </span><span class="n">vstride</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
@@ -2966,7 +2978,7 @@ hb_mem_common_buf_t * buf);</p>
 </div>
 </section>
 <section id="hb-mem-import-graph-buf-group">
-<h3 id="hb-mem-import-graph-buf-group"><span class="section-number">1.4.3.57. </span>hb_mem_import_graph_buf_group<a class="headerlink" href="#hb-mem-import-graph-buf-group" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-import-graph-buf-group"><span class="section-number">1.5.3.57. </span>hb_mem_import_graph_buf_group<a class="headerlink" href="#hb-mem-import-graph-buf-group" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_import_graph_buf_group(hb_mem_graphic_buf_group_t * in_group, hb_mem_graphic_buf_group_t * out_group);</p>
 <p>【参数描述】</p>
@@ -3110,7 +3122,7 @@ hb_mem_common_buf_t * buf);</p>
 </div>
 </section>
 <section id="hb-mem-get-graph-buf-group">
-<h3 id="hb-mem-get-graph-buf-group"><span class="section-number">1.4.3.58. </span>hb_mem_get_graph_buf_group<a class="headerlink" href="#hb-mem-get-graph-buf-group" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-get-graph-buf-group"><span class="section-number">1.5.3.58. </span>hb_mem_get_graph_buf_group<a class="headerlink" href="#hb-mem-get-graph-buf-group" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_get_graph_buf_group(int32_t fd, hb_mem_graphic_buf_group_t * buf_group);</p>
 <p>【参数描述】</p>
@@ -3131,7 +3143,7 @@ hb_mem_common_buf_t * buf);</p>
 <p>参考 <a class="reference internal" href="#id16"><span class="std std-ref">hb_mem_alloc_graph_buf_group</span></a></p>
 </section>
 <section id="hb-mem-get-graph-buf-group-with-vaddr">
-<h3 id="hb-mem-get-graph-buf-group-with-vaddr"><span class="section-number">1.4.3.59. </span>hb_mem_get_graph_buf_group_with_vaddr<a class="headerlink" href="#hb-mem-get-graph-buf-group-with-vaddr" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-get-graph-buf-group-with-vaddr"><span class="section-number">1.5.3.59. </span>hb_mem_get_graph_buf_group_with_vaddr<a class="headerlink" href="#hb-mem-get-graph-buf-group-with-vaddr" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_get_graph_buf_group_with_vaddr(uint64_t virt_addr, hb_mem_graphic_buf_group_t * buf_group);</p>
 <p>【参数描述】</p>
@@ -3152,7 +3164,7 @@ hb_mem_common_buf_t * buf);</p>
 <p>参考 <a class="reference internal" href="#id16"><span class="std std-ref">hb_mem_alloc_graph_buf_group</span></a></p>
 </section>
 <section id="hb-mem-inc-graph-buf-group-consume-cnt">
-<h3 id="hb-mem-inc-graph-buf-group-consume-cnt"><span class="section-number">1.4.3.60. </span>hb_mem_inc_graph_buf_group_consume_cnt<a class="headerlink" href="#hb-mem-inc-graph-buf-group-consume-cnt" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-inc-graph-buf-group-consume-cnt"><span class="section-number">1.5.3.60. </span>hb_mem_inc_graph_buf_group_consume_cnt<a class="headerlink" href="#hb-mem-inc-graph-buf-group-consume-cnt" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_inc_graph_buf_group_consume_cnt(hb_mem_graphic_buf_group_t * buf_group);</p>
 <p>【参数描述】</p>
@@ -3167,9 +3179,11 @@ hb_mem_common_buf_t * buf);</p>
 </ul>
 <p>【功能描述】</p>
 <p>增加graphic buffer group中所有buffer的consume cnt。</p>
+<p>【示例代码】</p>
+<p>参考 <a class="reference internal" href="#id16"><span class="std std-ref">hb_mem_alloc_graph_buf_group</span></a></p>
 </section>
 <section id="hb-mem-get-buf-and-type-with-vaddr">
-<h3 id="hb-mem-get-buf-and-type-with-vaddr"><span class="section-number">1.4.3.61. </span>hb_mem_get_buf_and_type_with_vaddr<a class="headerlink" href="#hb-mem-get-buf-and-type-with-vaddr" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-get-buf-and-type-with-vaddr"><span class="section-number">1.5.3.61. </span>hb_mem_get_buf_and_type_with_vaddr<a class="headerlink" href="#hb-mem-get-buf-and-type-with-vaddr" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_get_buf_and_type_with_vaddr(uint64_t virt_addr, hb_mem_buffer_type_t * type, hb_mem_common_buf_t * com_buf,
 hb_mem_graphic_buf_t * graph_buf, hb_mem_graphic_buf_group_t * graph_group);</p>
@@ -3194,7 +3208,7 @@ hb_mem_graphic_buf_t * graph_buf, hb_mem_graphic_buf_group_t * graph_group);</p>
 <p>参考 <a class="reference internal" href="#id16"><span class="std std-ref">hb_mem_alloc_graph_buf_group</span></a></p>
 </section>
 <section id="hbmem-alloc">
-<h3 id="hbmem-alloc"><span class="section-number">1.4.3.62. </span>hbmem_alloc<a class="headerlink" href="#hbmem-alloc" title="Link to this heading">¶</a></h3>
+<h3 id="hbmem-alloc"><span class="section-number">1.5.3.62. </span>hbmem_alloc<a class="headerlink" href="#hbmem-alloc" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>hbmem_addr_t hbmem_alloc(uint32_t size, uint64_t flag, const char*
 label);</p>
@@ -3259,7 +3273,7 @@ label);</p>
 </div>
 </section>
 <section id="hbmem-free">
-<h3 id="hbmem-free"><span class="section-number">1.4.3.63. </span>hbmem_free<a class="headerlink" href="#hbmem-free" title="Link to this heading">¶</a></h3>
+<h3 id="hbmem-free"><span class="section-number">1.5.3.63. </span>hbmem_free<a class="headerlink" href="#hbmem-free" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>void hbmem_free(hbmem_addr_t addr);</p>
 <p>【参数描述】</p>
@@ -3276,7 +3290,7 @@ label);</p>
 <p>参考 <a class="reference internal" href="#id17"><span class="std std-ref">hbmem_alloc</span></a></p>
 </section>
 <section id="hbmem-mmap">
-<h3 id="hbmem-mmap"><span class="section-number">1.4.3.64. </span>hbmem_mmap<a class="headerlink" href="#hbmem-mmap" title="Link to this heading">¶</a></h3>
+<h3 id="hbmem-mmap"><span class="section-number">1.5.3.64. </span>hbmem_mmap<a class="headerlink" href="#hbmem-mmap" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>hbmem_addr_t hbmem_mmap(uint64_t phyaddr, uint32_t size, uint64_t
 flag);</p>
@@ -3297,7 +3311,7 @@ flag);</p>
 <p>参考 <a class="reference internal" href="#id17"><span class="std std-ref">hbmem_alloc</span></a></p>
 </section>
 <section id="hbmem-munmap">
-<h3 id="hbmem-munmap"><span class="section-number">1.4.3.65. </span>hbmem_munmap<a class="headerlink" href="#hbmem-munmap" title="Link to this heading">¶</a></h3>
+<h3 id="hbmem-munmap"><span class="section-number">1.5.3.65. </span>hbmem_munmap<a class="headerlink" href="#hbmem-munmap" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>void hbmem_munmap(hbmem_addr_t addr);</p>
 <p>【参数描述】</p>
@@ -3314,7 +3328,7 @@ flag);</p>
 <p>参考 <a class="reference internal" href="#id17"><span class="std std-ref">hbmem_alloc</span></a></p>
 </section>
 <section id="hbmem-phyaddr">
-<h3 id="hbmem-phyaddr"><span class="section-number">1.4.3.66. </span>hbmem_phyaddr<a class="headerlink" href="#hbmem-phyaddr" title="Link to this heading">¶</a></h3>
+<h3 id="hbmem-phyaddr"><span class="section-number">1.5.3.66. </span>hbmem_phyaddr<a class="headerlink" href="#hbmem-phyaddr" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>uint64_t hbmem_phyaddr(hbmem_addr_t addr);</p>
 <p>【参数描述】</p>
@@ -3332,7 +3346,7 @@ flag);</p>
 <p>参考 <a class="reference internal" href="#id17"><span class="std std-ref">hbmem_alloc</span></a></p>
 </section>
 <section id="hbmem-dmacpy">
-<h3 id="hbmem-dmacpy"><span class="section-number">1.4.3.67. </span>hbmem_dmacpy<a class="headerlink" href="#hbmem-dmacpy" title="Link to this heading">¶</a></h3>
+<h3 id="hbmem-dmacpy"><span class="section-number">1.5.3.67. </span>hbmem_dmacpy<a class="headerlink" href="#hbmem-dmacpy" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hbmem_dmacpy(hbmem_addr_t dst, hbmem_addr_t src, uint32_t
 size);</p>
@@ -3353,7 +3367,7 @@ size);</p>
 <p>参考 <a class="reference internal" href="#id17"><span class="std std-ref">hbmem_alloc</span></a></p>
 </section>
 <section id="hbmem-virtaddr">
-<h3 id="hbmem-virtaddr"><span class="section-number">1.4.3.68. </span>hbmem_virtaddr<a class="headerlink" href="#hbmem-virtaddr" title="Link to this heading">¶</a></h3>
+<h3 id="hbmem-virtaddr"><span class="section-number">1.5.3.68. </span>hbmem_virtaddr<a class="headerlink" href="#hbmem-virtaddr" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>uint64_t hbmem_virtaddr(hbmem_addr_t addr);</p>
 <p>【参数描述】</p>
@@ -3371,7 +3385,7 @@ size);</p>
 <p>参考 <a class="reference internal" href="#id17"><span class="std std-ref">hbmem_alloc</span></a></p>
 </section>
 <section id="hbmem-info">
-<h3 id="hbmem-info"><span class="section-number">1.4.3.69. </span>hbmem_info<a class="headerlink" href="#hbmem-info" title="Link to this heading">¶</a></h3>
+<h3 id="hbmem-info"><span class="section-number">1.5.3.69. </span>hbmem_info<a class="headerlink" href="#hbmem-info" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hbmem_info(hbmem_addr_t addr, hbmem_addr_t *start, uint32_t
 *size);</p>
@@ -3392,7 +3406,7 @@ size);</p>
 <p>参考 <a class="reference internal" href="#id17"><span class="std std-ref">hbmem_alloc</span></a></p>
 </section>
 <section id="hbmem-version">
-<h3 id="hbmem-version"><span class="section-number">1.4.3.70. </span>hbmem_version<a class="headerlink" href="#hbmem-version" title="Link to this heading">¶</a></h3>
+<h3 id="hbmem-version"><span class="section-number">1.5.3.70. </span>hbmem_version<a class="headerlink" href="#hbmem-version" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hbmem_version(uint32_t *major, uint32_t *minor, uint32_t
 *patch);</p>
@@ -3413,7 +3427,7 @@ size);</p>
 <p>参考 <a class="reference internal" href="#id17"><span class="std std-ref">hbmem_alloc</span></a></p>
 </section>
 <section id="hbmem-is-cacheable">
-<h3 id="hbmem-is-cacheable"><span class="section-number">1.4.3.71. </span>hbmem_is_cacheable<a class="headerlink" href="#hbmem-is-cacheable" title="Link to this heading">¶</a></h3>
+<h3 id="hbmem-is-cacheable"><span class="section-number">1.5.3.71. </span>hbmem_is_cacheable<a class="headerlink" href="#hbmem-is-cacheable" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hbmem_is_cacheable(hbmem_addr_t addr);</p>
 <p>【参数描述】</p>
@@ -3432,7 +3446,7 @@ size);</p>
 <p>参考 <a class="reference internal" href="#id17"><span class="std std-ref">hbmem_alloc</span></a></p>
 </section>
 <section id="hbmem-cache-invalid">
-<h3 id="hbmem-cache-invalid"><span class="section-number">1.4.3.72. </span>hbmem_cache_invalid<a class="headerlink" href="#hbmem-cache-invalid" title="Link to this heading">¶</a></h3>
+<h3 id="hbmem-cache-invalid"><span class="section-number">1.5.3.72. </span>hbmem_cache_invalid<a class="headerlink" href="#hbmem-cache-invalid" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>void hbmem_cache_invalid(hbmem_addr_t addr, uint32_t size);</p>
 <p>【参数描述】</p>
@@ -3448,7 +3462,7 @@ size);</p>
 <p>参考 <a class="reference internal" href="#id17"><span class="std std-ref">hbmem_alloc</span></a></p>
 </section>
 <section id="hbmem-cache-clean">
-<h3 id="hbmem-cache-clean"><span class="section-number">1.4.3.73. </span>hbmem_cache_clean<a class="headerlink" href="#hbmem-cache-clean" title="Link to this heading">¶</a></h3>
+<h3 id="hbmem-cache-clean"><span class="section-number">1.5.3.73. </span>hbmem_cache_clean<a class="headerlink" href="#hbmem-cache-clean" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>void hbmem_cache_clean(hbmem_addr_t addr, uint32_t size);</p>
 <p>【参数描述】</p>
@@ -3464,7 +3478,7 @@ size);</p>
 <p>参考 <a class="reference internal" href="#id17"><span class="std std-ref">hbmem_alloc</span></a></p>
 </section>
 <section id="hbmem-mmap-with-share-id">
-<h3 id="hbmem-mmap-with-share-id"><span class="section-number">1.4.3.74. </span>hbmem_mmap_with_share_id<a class="headerlink" href="#hbmem-mmap-with-share-id" title="Link to this heading">¶</a></h3>
+<h3 id="hbmem-mmap-with-share-id"><span class="section-number">1.5.3.74. </span>hbmem_mmap_with_share_id<a class="headerlink" href="#hbmem-mmap-with-share-id" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>hbmem_addr_t hbmem_mmap_with_share_id(uint64_t phyaddr, uint32_t
 size,</p>
@@ -3487,7 +3501,7 @@ size,</p>
 <p>参考 <a class="reference internal" href="#id17"><span class="std std-ref">hbmem_alloc</span></a></p>
 </section>
 <section id="hbmem-get-share-id">
-<h3 id="hbmem-get-share-id"><span class="section-number">1.4.3.75. </span>hbmem_get_share_id<a class="headerlink" href="#hbmem-get-share-id" title="Link to this heading">¶</a></h3>
+<h3 id="hbmem-get-share-id"><span class="section-number">1.5.3.75. </span>hbmem_get_share_id<a class="headerlink" href="#hbmem-get-share-id" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hbmem_get_share_id(hbmem_addr_t addr, int32_t *share_id);</p>
 <p>【参数描述】</p>
@@ -3506,7 +3520,7 @@ size,</p>
 <p>参考 <a class="reference internal" href="#id17"><span class="std std-ref">hbmem_alloc</span></a></p>
 </section>
 <section id="hb-mem-inc-user-consume-cnt">
-<h3 id="hb-mem-inc-user-consume-cnt"><span class="section-number">1.4.3.76. </span>hb_mem_inc_user_consume_cnt<a class="headerlink" href="#hb-mem-inc-user-consume-cnt" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-inc-user-consume-cnt"><span class="section-number">1.5.3.76. </span>hb_mem_inc_user_consume_cnt<a class="headerlink" href="#hb-mem-inc-user-consume-cnt" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_inc_user_consume_cnt(int32_t hb_fd);</p>
 <p>【参数描述】</p>
@@ -3521,7 +3535,7 @@ size,</p>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>通过fd增加指定buffer的用户态引用计数，不支持graphic buffer group，pool buffer与share pool buffer。</p>
+<p>通过fd增加指定buffer的用户态引用计数，不支持graphic buffer group、pool buffer与share pool buffer。</p>
 <p id="id18">【示例代码】</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
 <span class="p">{</span>
@@ -3543,7 +3557,6 @@ size,</p>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"alloc com buf, share_id: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">com_buf</span><span class="p">.</span><span class="n">share_id</span><span class="p">);</span>
-<span class="w">    </span><span class="n">do_sys_command</span><span class="p">(</span><span class="n">flags</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">HB_MEM_USAGE_PRIV_MASK</span><span class="p">);</span>
 
 <span class="w">    </span><span class="c1">//inc/dec user consume with fd</span>
 <span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_inc_user_consume_cnt</span><span class="p">(</span><span class="n">com_buf</span><span class="p">.</span><span class="n">fd</span><span class="p">);</span>
@@ -3582,7 +3595,6 @@ size,</p>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"free com buf</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">do_sys_command</span><span class="p">(</span><span class="n">flags</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">HB_MEM_USAGE_PRIV_MASK</span><span class="p">);</span>
 <span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_module_close failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
@@ -3595,7 +3607,7 @@ size,</p>
 </div>
 </section>
 <section id="hb-mem-dec-user-consume-cnt">
-<h3 id="hb-mem-dec-user-consume-cnt"><span class="section-number">1.4.3.77. </span>hb_mem_dec_user_consume_cnt<a class="headerlink" href="#hb-mem-dec-user-consume-cnt" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-dec-user-consume-cnt"><span class="section-number">1.5.3.77. </span>hb_mem_dec_user_consume_cnt<a class="headerlink" href="#hb-mem-dec-user-consume-cnt" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_dec_user_consume_cnt(int32_t hb_fd);</p>
 <p>【参数描述】</p>
@@ -3610,12 +3622,12 @@ size,</p>
 <li><p>HB_MEM_ERR_INVALID_FD：文件句柄异常，存在异常的文件句柄，无法找到对应的buffer信息，可查看日志获取具体信息</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>通过fd减少指定buffer的用户态引用计数，不支持graphic buffer group，pool buffer与share pool buffer。</p>
+<p>通过fd减少指定buffer的用户态引用计数，不支持graphic buffer group、pool buffer与share pool buffer。</p>
 <p>【示例代码】</p>
 <p>参考 <a class="reference internal" href="#id18"><span class="std std-ref">hb_mem_inc_user_consume_cnt</span></a></p>
 </section>
 <section id="hb-mem-inc-user-consume-cnt-with-vaddr">
-<h3 id="hb-mem-inc-user-consume-cnt-with-vaddr"><span class="section-number">1.4.3.78. </span>hb_mem_inc_user_consume_cnt_with_vaddr<a class="headerlink" href="#hb-mem-inc-user-consume-cnt-with-vaddr" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-inc-user-consume-cnt-with-vaddr"><span class="section-number">1.5.3.78. </span>hb_mem_inc_user_consume_cnt_with_vaddr<a class="headerlink" href="#hb-mem-inc-user-consume-cnt-with-vaddr" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_inc_user_consume_cnt_with_vaddr(uint64_t virt_addr);</p>
 <p>【参数描述】</p>
@@ -3630,12 +3642,12 @@ size,</p>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>通过虚拟地址增加指定buffer的用户态引用计数，不支持graphic buffer group，pool buffer与share pool buffer。</p>
+<p>通过虚拟地址增加指定buffer的用户态引用计数，不支持graphic buffer group、pool buffer与share pool buffer。</p>
 <p>【示例代码】</p>
 <p>参考 <a class="reference internal" href="#id18"><span class="std std-ref">hb_mem_inc_user_consume_cnt</span></a></p>
 </section>
 <section id="hb-mem-dec-user-consume-cnt-with-vaddr">
-<h3 id="hb-mem-dec-user-consume-cnt-with-vaddr"><span class="section-number">1.4.3.79. </span>hb_mem_dec_user_consume_cnt_with_vaddr<a class="headerlink" href="#hb-mem-dec-user-consume-cnt-with-vaddr" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-dec-user-consume-cnt-with-vaddr"><span class="section-number">1.5.3.79. </span>hb_mem_dec_user_consume_cnt_with_vaddr<a class="headerlink" href="#hb-mem-dec-user-consume-cnt-with-vaddr" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_dec_user_consume_cnt_with_vaddr(uint64_t virt_addr);</p>
 <p>【参数描述】</p>
@@ -3650,12 +3662,12 @@ size,</p>
 <li><p>HB_MEM_ERR_INVALID_VADDR：虚拟地址异常，存在异常的虚拟地址，无法找到对应的buffer信息，可查看日志获取具体信息（调高日志等级）</p></li>
 </ul>
 <p>【功能描述】</p>
-<p>通过虚拟地址减少指定buffer的用户态引用计数，不支持graphic buffer group，pool buffer与share pool buffer。</p>
+<p>通过虚拟地址减少指定buffer的用户态引用计数，不支持graphic buffer group、pool buffer与share pool buffer。</p>
 <p>【示例代码】</p>
 <p>参考 <a class="reference internal" href="#id18"><span class="std std-ref">hb_mem_inc_user_consume_cnt</span></a></p>
 </section>
 <section id="hb-mem-set-buf-rw-permission">
-<h3 id="hb-mem-set-buf-rw-permission"><span class="section-number">1.4.3.80. </span>hb_mem_set_buf_rw_permission<a class="headerlink" href="#hb-mem-set-buf-rw-permission" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-set-buf-rw-permission"><span class="section-number">1.5.3.80. </span>hb_mem_set_buf_rw_permission<a class="headerlink" href="#hb-mem-set-buf-rw-permission" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_set_buf_rw_permission(int32_t fd, int64_t owner_flags, int64_t group_flags, int64_t other_flags);</p>
 <p>【参数描述】</p>
@@ -3724,7 +3736,7 @@ size,</p>
 </div>
 </section>
 <section id="hb-mem-set-buf-gid">
-<h3 id="hb-mem-set-buf-gid"><span class="section-number">1.4.3.81. </span>hb_mem_set_buf_gid<a class="headerlink" href="#hb-mem-set-buf-gid" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-set-buf-gid"><span class="section-number">1.5.3.81. </span>hb_mem_set_buf_gid<a class="headerlink" href="#hb-mem-set-buf-gid" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_set_buf_gid(int32_t fd, gid_t hb_gid);</p>
 <p>【参数描述】</p>
@@ -3789,13 +3801,13 @@ size,</p>
 </div>
 </section>
 <section id="hb-mem-get-heap-size">
-<h3 id="hb-mem-get-heap-size"><span class="section-number">1.4.3.82. </span>hb_mem_get_heap_size<a class="headerlink" href="#hb-mem-get-heap-size" title="Link to this heading">¶</a></h3>
+<h3 id="hb-mem-get-heap-size"><span class="section-number">1.5.3.82. </span>hb_mem_get_heap_size<a class="headerlink" href="#hb-mem-get-heap-size" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>int32_t hb_mem_get_heap_size(uint64_t flag, uint64_t *size);</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] flag: heap flag</p></li>
-<li><p>[OUT] size: the heap total size</p></li>
+<li><p>[IN] flag: buffer属性，见 <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem内存分配属性</span></a></p></li>
+<li><p>[OUT] size: heap的总大小</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -3817,7 +3829,6 @@ size,</p>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 
-<span class="w">    </span><span class="n">flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HB_MEM_USAGE_PRIV_HEAP_DMA</span><span class="p">;</span>
 <span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_get_heap_size</span><span class="p">(</span><span class="n">flag</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">size</span><span class="p">);</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_get_heap_size failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
@@ -3834,9 +3845,77 @@ size,</p>
 </pre></div>
 </div>
 </section>
+<section id="hb-mem-scatter-alloc-com-buf-with-label">
+<h3 id="hb-mem-scatter-alloc-com-buf-with-label"><span class="section-number">1.5.3.83. </span>hb_mem_scatter_alloc_com_buf_with_label<a class="headerlink" href="#hb-mem-scatter-alloc-com-buf-with-label" title="Link to this heading">¶</a></h3>
+<p>【函数声明】</p>
+<p>int32_t hb_mem_scatter_alloc_com_buf_with_label(uint64_t* sizes, int64_t* flags, uint32_t num, const char* label, bool shared, hb_mem_common_buf_t * buf);</p>
+<p>【参数描述】</p>
+<ul class="simple">
+<li><p>[IN] sizes: buffer大小数组</p></li>
+<li><p>[IN] flags: buffer属性数组，见 <a class="reference internal" href="#hbmem-alloc-att"><span class="std std-ref">Hbmem内存分配属性</span></a></p></li>
+<li><p>[IN] num: scatter buffer数量，取值范围 [1,2]</p></li>
+<li><p>[IN] label: 字符串以标识该内存空间</p></li>
+<li><p>[IN] shared: 是否共享</p></li>
+<li><p>[OUT] buf: 分配得到的common buffer</p></li>
+</ul>
+<p>【返回值】</p>
+<ul class="simple">
+<li><p>0：成功</p></li>
+<li><p>HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块</p></li>
+<li><p>HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性</p></li>
+<li><p>HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况</p></li>
+<li><p>HB_MEM_ERR_TOO_MANY_FD：文件句柄个数超过上限，无法分配更多文件句柄，建议使用ulimit增加用户可打开的文件句柄上限</p></li>
+</ul>
+<p>【功能描述】</p>
+<p>申请指定大小内存，或者import对应buffer。在shared为false时，只申请内存；在shared为true时，如果对应label已经存在buffer与之关联则执行内存共享，否则执行内存申请</p>
+<p id="id22">【示例代码】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">sizes</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
+<span class="w">    </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">flags</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">num</span><span class="p">;</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">test_label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"horizon"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">hb_mem_common_buf_t</span><span class="w"> </span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">shared</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_module_open</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_module_open failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">shared</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="n">num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">sizes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">;</span>
+<span class="w">    </span><span class="n">flags</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HB_MEM_USAGE_CPU_READ_OFTEN</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">HB_MEM_USAGE_CPU_WRITE_OFTEN</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_scatter_alloc_com_buf_with_label</span><span class="p">(</span><span class="n">sizes</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span><span class="n">num</span><span class="p">,</span><span class="w"> </span><span class="n">test_label</span><span class="p">,</span><span class="w"> </span><span class="n">shared</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">buf</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_scatter_alloc_com_buf_with_label failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_free_buf</span><span class="p">(</span><span class="n">buf</span><span class="p">.</span><span class="n">fd</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_free_buf failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_mem_module_close</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_mem_module_close failed</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
 </section>
-<section id="id22">
-<h2 id="id22"><span class="section-number">1.4.4. </span>Hbmem返回值<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h2>
+</section>
+<section id="id23">
+<h2 id="id23"><span class="section-number">1.5.4. </span>Hbmem返回值<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h2>
 <p>错误码信息参考。</p>
 <table>
 <tbody>
@@ -3940,7 +4019,7 @@ size,</p>
 </table>
 </section>
 <section id="hbmem-alloc-att">
-<span id="id23"></span><h2 id="hbmem-alloc-att"><span class="section-number">1.4.5. </span>Hbmem内存分配属性<a class="headerlink" href="#hbmem-alloc-att" title="Link to this heading">¶</a></h2>
+<span id="id24"></span><h2 id="hbmem-alloc-att"><span class="section-number">1.5.5. </span>Hbmem内存分配属性<a class="headerlink" href="#hbmem-alloc-att" title="Link to this heading">¶</a></h2>
 <p>内存分配属性参考。</p>
 <table>
 <tbody>
@@ -4090,7 +4169,7 @@ size,</p>
 </table>
 </section>
 <section id="hbmem-graphic-buffer-format">
-<span id="hbmem-alloc-format"></span><h2 id="hbmem-graphic-buffer-format"><span class="section-number">1.4.6. </span>Hbmem graphic buffer format<a class="headerlink" href="#hbmem-graphic-buffer-format" title="Link to this heading">¶</a></h2>
+<span id="hbmem-alloc-format"></span><h2 id="hbmem-graphic-buffer-format"><span class="section-number">1.5.6. </span>Hbmem graphic buffer format<a class="headerlink" href="#hbmem-graphic-buffer-format" title="Link to this heading">¶</a></h2>
 <p>Hbmem graphic buffer支持format列表。</p>
 <table>
 <tbody>
@@ -4265,7 +4344,7 @@ size,</p>
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="api_basic_VDSP.html" title="1.3. VDSP"
+            <a href="api_basic_Security_API.html" title="1.4. Security API"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -4274,17 +4353,17 @@ size,</p>
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.3. </span>VDSP </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.4. </span>Security API </span>
               </div>
             </a>
           
           
-            <a href="api_basic_ota.html" title="1.5. J6X OTA API介绍"
+            <a href="api_basic_ota.html" title="1.6. J6X OTA API介绍"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.5. </span>J6X OTA API介绍 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.6. </span>J6X OTA API介绍 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

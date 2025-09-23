@@ -49,7 +49,7 @@
     <title>3.2. I2C Verification</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -337,7 +337,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -598,29 +619,21 @@ Config/McalCdd/gen_matrix_A/I2c/inc/I2c_PBcfg.h<span class="w">  </span><span cl
 </thead>
 <tbody>
 <tr class="row-even"><td><div class="line-block">
-<div class="line">i2c6</div>
-<div class="line">i2c7</div>
-<div class="line">i2c8</div>
-<div class="line">i2c9</div>
+<div class="line">i2c4</div>
+<div class="line">i2c5</div>
 </div>
 </td>
 <td><div class="line-block">
-<div class="line">0x2344_0000</div>
-<div class="line">0x2345_0000</div>
-<div class="line">0x2346_0000</div>
-<div class="line">0x2347_0000</div>
+<div class="line">0x2043_0000</div>
+<div class="line">0x2044_0000</div>
 </div>
 </td>
 <td><div class="line-block">
-<div class="line">0x2344_FFFF</div>
-<div class="line">0x2345_FFFF</div>
-<div class="line">0x2346_FFFF</div>
-<div class="line">0x2347_FFFF</div>
+<div class="line">0x2043_FFFF</div>
+<div class="line">0x2044_FFFF</div>
 </div>
 </td>
 <td><div class="line-block">
-<div class="line">64K</div>
-<div class="line">64K</div>
 <div class="line">64K</div>
 <div class="line">64K</div>
 </div>
@@ -665,34 +678,34 @@ i2cset<span class="w">                </span>CMD<span class="w">   </span>------
 </pre></div>
 </div>
 <div class="line-block">
-<div class="line">Test command: i2cdetect + channel name (0-3)</div>
+<div class="line">Test command: i2cdetect + channel name (4-5)</div>
 <div class="line">Test example as follows:</div>
 </div>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>horizon:/$<span class="w"> </span>i2cdetect<span class="w"> </span><span class="m">0</span>
-<span class="w">   </span><span class="m">0</span><span class="w">  </span><span class="m">1</span><span class="w">  </span><span class="m">2</span><span class="w">  </span><span class="m">3</span><span class="w">  </span><span class="m">4</span><span class="w">  </span><span class="m">5</span><span class="w">  </span><span class="m">6</span><span class="w">  </span><span class="m">7</span><span class="w">  </span><span class="m">8</span><span class="w">  </span><span class="m">9</span><span class="w">  </span>a<span class="w">  </span>b<span class="w">  </span>c<span class="w">  </span>d<span class="w">  </span>e<span class="w">  </span>f
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>horizon:/$<span class="w"> </span>i2cdetect<span class="w"> </span><span class="m">5</span>
+<span class="w">     </span><span class="m">0</span><span class="w">  </span><span class="m">1</span><span class="w">  </span><span class="m">2</span><span class="w">  </span><span class="m">3</span><span class="w">  </span><span class="m">4</span><span class="w">  </span><span class="m">5</span><span class="w">  </span><span class="m">6</span><span class="w">  </span><span class="m">7</span><span class="w">  </span><span class="m">8</span><span class="w">  </span><span class="m">9</span><span class="w">  </span>a<span class="w">  </span>b<span class="w">  </span>c<span class="w">  </span>d<span class="w">  </span>e<span class="w">  </span>f
 <span class="m">00</span>:<span class="w">    </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--
 <span class="m">10</span>:<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--
 <span class="m">20</span>:<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--
 <span class="m">30</span>:<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--
-<span class="m">40</span>:<span class="w"> </span><span class="m">40</span><span class="w"> </span><span class="m">41</span><span class="w"> </span><span class="m">42</span><span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--
+<span class="m">40</span>:<span class="w"> </span><span class="m">40</span><span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--
 <span class="m">50</span>:<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--
-<span class="m">60</span>:<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span><span class="m">62</span><span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--
+<span class="m">60</span>:<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--
 <span class="m">70</span>:<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--<span class="w"> </span>--
 </pre></div>
 </div>
 <div class="line-block">
-<div class="line">Test command: i2cset + channel name (0-3) + slave address + register address + value to set</div>
+<div class="line">Test command: i2cset + channel name (4-5) + slave address + register address + value to set</div>
 <div class="line">Test example as follows:</div>
 </div>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>horizon:/$<span class="w"> </span>i2cset<span class="w"> </span><span class="m">0</span><span class="w"> </span>0x40<span class="w"> </span>0x00<span class="w"> </span>0xde
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>horizon:/$<span class="w"> </span>i2cset<span class="w"> </span><span class="m">5</span><span class="w"> </span>0x40<span class="w"> </span>0x00<span class="w"> </span>0xff
 </pre></div>
 </div>
 <div class="line-block">
-<div class="line">Test command: i2cget + channel name (0-3) + slave address + register address</div>
+<div class="line">Test command: i2cget + channel name (4-5) + slave address + register address</div>
 <div class="line">Test example as follows:</div>
 </div>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>horizon:/$<span class="w"> </span>i2cget<span class="w"> </span><span class="m">0</span><span class="w"> </span>0x40<span class="w"> </span>0x00
-de
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>horizon:/$<span class="w"> </span>i2cget<span class="w"> </span><span class="m">5</span><span class="w"> </span>0x40<span class="w"> </span>0x00
+ff
 </pre></div>
 </div>
 </section>
@@ -746,7 +759,7 @@ de
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

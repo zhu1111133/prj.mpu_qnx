@@ -48,6 +48,8 @@ PHY
 ASF功能安全
 --------------
 
+控制器内置ASF功能安全模块，可以捕获控制器内部发生的部分硬件错误。
+
 ::
 
    * Transaction Timeout Monitoring

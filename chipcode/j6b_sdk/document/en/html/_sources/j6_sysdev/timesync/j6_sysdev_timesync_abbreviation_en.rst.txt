@@ -12,7 +12,7 @@ Abbreviations and Terminology
 +-----------+----------------------------------------------------+
 | PTP       | precision time protocol                            |
 +-----------+----------------------------------------------------+
-| gPTP      | precision time protocol, extension of PTP Protocol |
+| gPTP      | generalized Precision Time Protocol                |
 +-----------+----------------------------------------------------+
 | MCU       | Microcontroller Unit                               |
 +-----------+----------------------------------------------------+

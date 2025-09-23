@@ -22,6 +22,9 @@ SHELL_SRCS = $(wildcard dyndbg_shell.cpp)
 SHELL_OBJS = $(addprefix ${MODULE_OUT_DIR}/, $(patsubst %.cpp, %.o, ${SHELL_SRCS}))
 SHELL_OBJECT = ${MODULE_OUT_DIR}/dyndbg_shell
 
+CFLAGS += ${CFLAGS_EXEC}
+CXXFLAGS += ${CFLAGS_EXEC}
+
 .PHONY: all clean install deb logcat
 all: logcat $(LIB_OBJECT) $(LIB_OBJECT_STC) $(SHELL_OBJECT) install deb
 

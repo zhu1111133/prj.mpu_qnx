@@ -1,5 +1,39 @@
 Integration Guide
 =====================================================================
+* GPIO mode supports the following scenarios:
+
+    * Rising edge detection
+
+    * Falling edge detection
+
+    * Dual-edge detection
+
+    * Edge counting (requires interrupts, counts from 0 to 4294967295 in a loop)
+
+* PWM mode supports the following scenarios:
+
+    * Edge timestamp measurement (DMA mode requires 64-byte alignment of the buffer's first address)
+
+    * Duty cycle and period measurement
+
+    * Edge counting (requires no interrupts, counts from 0 to 65535 in a loop)
+
+* Measuring PWM duty cycle requires reading the level status in an interrupt to determine the edge type. Therefore, the ICU interrupt must respond promptly; otherwise, the edge type may be incorrectly determined, resulting in an inverted duty cycle measurement.
+
+* PWM measurement period, duty cycle, and timestamp units are all tick counts.
+
+
+
+.. code:: c
+
+    Tick frequency = clock source frequency / division factor
+    j6b: clock source frequency = 200M
+
+
+The division factor is configured in EB. The division factor = the configured division factor + 1:
+
+.. image:: media_en/clock_div.png 
+    :align: center
 
 Sequence
 ---------------------------------------------------------------------

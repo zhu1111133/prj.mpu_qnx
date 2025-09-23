@@ -32,12 +32,15 @@
 #define VPU_VCPU_BPU_CLK_NAME "vpu_bclk"
 #define VPU_VCE_CLK_NAME "vpu_cclk"
 
-#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#define VPU_MAX_VENC_CAPACITY (3840UL*2160UL*80UL)
+#define VPU_MAX_VDEC_CAPACITY (3840UL*2160UL*100UL)
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#define VPU_MAX_VENC_CAPACITY (3840UL*2160UL*60UL)
+#define VPU_MAX_VDEC_CAPACITY (3840UL*2160UL*75UL)
+#else
 #define VPU_MAX_VENC_CAPACITY (3840UL*2160UL*100UL)	// Fix me, max venc fps test on j6x
 #define VPU_MAX_VDEC_CAPACITY (3840UL*2160UL*120UL)	// Fix me, max vdec fps test on j6x
-#else
-#define VPU_MAX_VENC_CAPACITY (3840UL*2160UL*80UL)	// Fix me, max venc fps test on j6x
-#define VPU_MAX_VDEC_CAPACITY (3840UL*2160UL*100UL)	// Fix me, max vdec fps test on j6x
 #endif
 #define VPU_MAX_RADIO (1000UL)
 

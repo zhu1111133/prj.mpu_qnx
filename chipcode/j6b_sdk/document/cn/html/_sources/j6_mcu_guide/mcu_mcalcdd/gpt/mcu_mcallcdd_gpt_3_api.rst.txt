@@ -86,19 +86,12 @@ Gpt_ValueType
 +------------------+---------------+-----+-----+
 | **Type:**        | uint          |     |     |
 +------------------+---------------+-----+-----+
-| **Range:**       | The range     |     |     |
-|                  | of this       |     |     |
-|                  | type is µC    |     |     |
-|                  | dependent     |     |     |
-|                  | (width of     |     |     |
-|                  | the timer     |     |     |
-|                  |               |     |     |
-|                  | register)     |     |     |
-|                  | and has to    |     |     |
-|                  | be            |     |     |
-|                  | described     |     |     |
-|                  | by the        |     |     |
-|                  | supplier.     |     |     |
+| **Range:**       | MCAL type,    |     |     |
+|                  | 32-bit width  |     |     |
+|                  | for           |     |     |
+|                  | MCU-specific  |     |     |
+|                  | and Gpt       |     |     |
+|                  | register.     |     |     |
 +------------------+---------------+-----+-----+
 |                  | Type for                  |
 | **Description:** | reading                   |
@@ -180,8 +173,8 @@ Gpt_GetVersionInfo
 | **Syntax**      | void                  |                            |
 |                 | Gpt_GetVersionInfo(   |                            |
 |                 | Std_VersionInfoType\* |                            |
-|                 | VersionInfoPtr        |                            |
-|                 | )                     |                            |
+|                 | VersionInfoPtr)       |                            |
+|                 |                       |                            |
 +-----------------+-----------------------+----------------------------+
 | **Service       | 0x00                  |                            |
 | Id[hex]**       |                       |                            |
@@ -223,8 +216,7 @@ Gpt_Init
 +-----------------+------------------------+-------------------------+
 | **Syntax**      | void Gpt_Init(         |                         |
 |                 | const Gpt_ConfigType\* |                         |
-|                 | ConfigPtr              |                         |
-|                 | )                      |                         |
+|                 | ConfigPtr)             |                         |
 +-----------------+------------------------+-------------------------+
 | **Service       | 0x01                   |                         |
 | Id[hex]**       |                        |                         |
@@ -263,9 +255,8 @@ Gpt_DeInit
 | **Service       | Gpt_DeInit            |     |
 | Name**          |                       |     |
 +-----------------+-----------------------+-----+
-| **Syntax**      | void Gpt_DeInit(      |     |
-|                 | void                  |     |
-|                 | )                     |     |
+| **Syntax**      | void Gpt_DeInit(void) |     |
+|                 |                       |     |
 +-----------------+-----------------------+-----+
 | **Service       | 0x02                  |     |
 | Id[hex]**       |                       |     |
@@ -306,8 +297,7 @@ Gpt_GetTimeElapsed
 | **Syntax**      | Gpt_ValueType         |                           |
 |                 | Gpt_GetTimeElapsed(   |                           |
 |                 | Gpt_ChannelType       |                           |
-|                 | Channel               |                           |
-|                 | )                     |                           |
+|                 | Channel)              |                           |
 +-----------------+-----------------------+---------------------------+
 | **Service       | 0x03                  |                           |
 | Id[hex]**       |                       |                           |
@@ -348,8 +338,7 @@ Gpt_GetTimeRemaining
 | **Syntax**      | Gpt_ValueType         |                           |
 |                 | Gpt_GetTimeRemaining( |                           |
 |                 | Gpt_ChannelType       |                           |
-|                 | Channel               |                           |
-|                 | )                     |                           |
+|                 | Channel)              |                           |
 +-----------------+-----------------------+---------------------------+
 | **Service       | 0x04                  |                           |
 | Id[hex]**       |                       |                           |
@@ -392,8 +381,7 @@ Gpt_StartTimer
 | **Syntax**      | void Gpt_StartTimer(   |                           |
 |                 | Gpt_ChannelType        |                           |
 |                 | Channel,               |                           |
-|                 | Gpt_ValueType Value    |                           |
-|                 | )                      |                           |
+|                 | Gpt_ValueType Value)   |                           |
 +-----------------+------------------------+---------------------------+
 | **Service       | 0x05                   |                           |
 | Id[hex]**       |                        |                           |
@@ -437,8 +425,7 @@ Gpt_StopTimer
 +-----------------+------------------------+---------------------------+
 | **Syntax**      | void Gpt_StopTimer(    |                           |
 |                 | Gpt_ChannelType        |                           |
-|                 | Channel                |                           |
-|                 | )                      |                           |
+|                 | Channel)               |                           |
 +-----------------+------------------------+---------------------------+
 | **Service       | 0x06                   |                           |
 | Id[hex]**       |                        |                           |
@@ -480,8 +467,7 @@ Gpt_EnableNotification
 | **Syntax**      | void                    |                           |
 |                 | Gpt_EnableNotification( |                           |
 |                 | Gpt_ChannelType         |                           |
-|                 | Channel                 |                           |
-|                 | )                       |                           |
+|                 | Channel)                |                           |
 +-----------------+-------------------------+---------------------------+
 | **Service       | 0x07                    |                           |
 | Id[hex]**       |                         |                           |
@@ -523,11 +509,9 @@ Gpt_DisableNotification
 | Name**          | Gpt_DisableNotification  |                           |
 +-----------------+--------------------------+---------------------------+
 | **Syntax**      | void                     |                           |
-|                 |                          |                           |
 |                 | Gpt_DisableNotification( |                           |
 |                 | Gpt_ChannelType          |                           |
-|                 | Channel                  |                           |
-|                 | )                        |                           |
+|                 | Channel)                 |                           |
 +-----------------+--------------------------+---------------------------+
 | **Service       | 0x08                     |                           |
 | Id[hex]**       |                          |                           |
@@ -572,8 +556,7 @@ Gpt_GetPredefTimerValue
 |                 | Gpt_GetPredefTimerValue( |                          |
 |                 | Gpt_PredefTimerType      |                          |
 |                 | PredefTimer,             |                          |
-|                 | uint32\* TimeValuePtr    |                          |
-|                 | )                        |                          |
+|                 | uint32\* TimeValuePtr)   |                          |
 +-----------------+--------------------------+--------------------------+
 | **Service       | 0x0d                     |                          |
 | Id[hex]**       |                          |                          |

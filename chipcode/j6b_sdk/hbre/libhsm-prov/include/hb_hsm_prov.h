@@ -103,23 +103,4 @@ int32_t hb_hsm_prov_fw_finish(void);
  */
 int32_t hb_hsm_prov_fw_set_mode(uint32_t mode);
 
-/**
- * @NO{S06E11C08}
- * @ASIL{B}
- * @brief prov disable fake mode
- *
- * @retval =0: success
- * @retval !=0: failure
- *
- * @data_read None
- * @data_updated None
- * @compatibility HW: J6
- * @compatibility SW: 1.0.0
- *
- * @callgraph
- * @callergraph
- * @design
- */
-int32_t hb_hsm_prov_disable_fakemode(void);
-
 #endif

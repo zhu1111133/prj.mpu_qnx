@@ -46,10 +46,10 @@
   
   
   
-    <title>13.1. BPU Sysfs Interface</title>
+    <title>14.1. BPU Sysfs Interface</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -64,8 +64,8 @@
     <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="14. Storage" href="../storage/index.html" />
-    <link rel="prev" title="13. BPU" href="index.html" />
+    <link rel="next" title="14.2. BPU Usage Notes" href="j6_bpu_notes_en.html" />
+    <link rel="prev" title="14. BPU" href="index.html" />
   
    
 
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 13.1. BPU Sysfs Interface </span>
+          <span class="md-header-nav__topic"> 14.1. BPU Sysfs Interface </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X System Software Development Manual</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">13. </span>BPU</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">14. </span>BPU</a></li>
       </ul>
     </div>
   </nav>
@@ -240,76 +240,83 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">6. SoC</a>
+      <a href="../ota/index.html" class="md-nav__link">6. OTA</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../lbus/index.html" class="md-nav__link">7. Low-speed Bus</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../eth/index.html" class="md-nav__link">8. ETH</a>
+      <a href="../lbus/index.html" class="md-nav__link">8. Low-speed Bus</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../hbmem/index.html" class="md-nav__link">9. HBMEM</a>
+      <a href="../eth/index.html" class="md-nav__link">9. ETH</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ipc/index.html" class="md-nav__link">10. IPC</a>
+      <a href="../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../timesync/index.html" class="md-nav__link">11. Time Sync Solutions</a>
+      <a href="../ipc/index.html" class="md-nav__link">11. IPC</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../exposure_sync/index.html" class="md-nav__link">12. exposure_sync</a>
+      <a href="../timesync/index.html" class="md-nav__link">12. Time Sync Solutions</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">13. BPU</a>
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">14. BPU</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 13.1. BPU Sysfs Interface </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 14.1. BPU Sysfs Interface </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">13.1. BPU Sysfs Interface</a>
+      <a href="#" class="md-nav__link md-nav__link--active">14.1. BPU Sysfs Interface</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-bpu-j6-sysdev-bpu-sysfs-en--page-root" class="md-nav__link">13.1. BPU Sysfs Interface</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-bpu-j6-sysdev-bpu-sysfs-en--page-root" class="md-nav__link">14.1. BPU Sysfs Interface</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#sysfs-node" class="md-nav__link">13.1.1. Sysfs Node</a>
+        <li class="md-nav__item"><a href="#sysfs-node" class="md-nav__link">14.1.1. Sysfs Node</a>
         </li>
-        <li class="md-nav__item"><a href="#usage-examples" class="md-nav__link">13.1.2. Usage Examples</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#usage-examples" class="md-nav__link">14.1.2. Usage Examples</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#bpu-core-operation-instructions" class="md-nav__link">13.1.2.1. BPU Core Operation Instructions</a>
+        <li class="md-nav__item"><a href="#bpu-core-operation-instructions" class="md-nav__link">14.1.2.1. BPU Core Operation Instructions</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -321,46 +328,53 @@
     <li class="md-nav__item">
     
     
-      <a href="#sysfs-node" class="md-nav__link">13.1.1. Sysfs Node</a>
+      <a href="#sysfs-node" class="md-nav__link">14.1.1. Sysfs Node</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#usage-examples" class="md-nav__link">13.1.2. Usage Examples</a>
+      <a href="#usage-examples" class="md-nav__link">14.1.2. Usage Examples</a>
       
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_bpu_notes_en.html" class="md-nav__link">14.2. BPU Usage Notes</a>
+      
+    
     </li></ul>
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../storage/index.html" class="md-nav__link">14. Storage</a>
+      <a href="../storage/index.html" class="md-nav__link">15. Storage</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../log/index.html" class="md-nav__link">15. Log System Introduction</a>
+      <a href="../log/index.html" class="md-nav__link">16. Log System Introduction</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../initrc/index.html" class="md-nav__link">16. Initrc introduce</a>
+      <a href="../initrc/index.html" class="md-nav__link">17. Initrc introduce</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">17. Board ID</a>
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li></ul>
@@ -390,7 +404,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -408,13 +443,13 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-bpu-j6-sysdev-bpu-sysfs-en--page-root" class="md-nav__link">13.1. BPU Sysfs Interface</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-bpu-j6-sysdev-bpu-sysfs-en--page-root" class="md-nav__link">14.1. BPU Sysfs Interface</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#sysfs-node" class="md-nav__link">13.1.1. Sysfs Node</a>
+        <li class="md-nav__item"><a href="#sysfs-node" class="md-nav__link">14.1.1. Sysfs Node</a>
         </li>
-        <li class="md-nav__item"><a href="#usage-examples" class="md-nav__link">13.1.2. Usage Examples</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#usage-examples" class="md-nav__link">14.1.2. Usage Examples</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#bpu-core-operation-instructions" class="md-nav__link">13.1.2.1. BPU Core Operation Instructions</a>
+        <li class="md-nav__item"><a href="#bpu-core-operation-instructions" class="md-nav__link">14.1.2.1. BPU Core Operation Instructions</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -430,13 +465,13 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="bpu-sysfs-interface">
-<h1 id="j6-sysdev-bpu-j6-sysdev-bpu-sysfs-en--page-root"><span class="section-number">13.1. </span>BPU Sysfs Interface<a class="headerlink" href="#j6-sysdev-bpu-j6-sysdev-bpu-sysfs-en--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-sysdev-bpu-j6-sysdev-bpu-sysfs-en--page-root"><span class="section-number">14.1. </span>BPU Sysfs Interface<a class="headerlink" href="#j6-sysdev-bpu-j6-sysdev-bpu-sysfs-en--page-root" title="Link to this heading">¶</a></h1>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
 <p>For J6X chips, please perform corresponding operations based on the actual existing BPU nodes.</p>
 </div>
 <section id="sysfs-node">
-<h2 id="sysfs-node"><span class="section-number">13.1.1. </span>Sysfs Node<a class="headerlink" href="#sysfs-node" title="Link to this heading">¶</a></h2>
+<h2 id="sysfs-node"><span class="section-number">14.1.1. </span>Sysfs Node<a class="headerlink" href="#sysfs-node" title="Link to this heading">¶</a></h2>
 <p>BPU sysfs node address:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/devices/system/bpu
 /sys/devices/system/bpu/
@@ -564,10 +599,10 @@ user<span class="w">            </span>ratio
 </div>
 </section>
 <section id="usage-examples">
-<h2 id="usage-examples"><span class="section-number">13.1.2. </span>Usage Examples<a class="headerlink" href="#usage-examples" title="Link to this heading">¶</a></h2>
+<h2 id="usage-examples"><span class="section-number">14.1.2. </span>Usage Examples<a class="headerlink" href="#usage-examples" title="Link to this heading">¶</a></h2>
 <p>All the following examples use BPU0 as the target. All commands can be executed after the model application is running.</p>
 <section id="bpu-core-operation-instructions">
-<h3 id="bpu-core-operation-instructions"><span class="section-number">13.1.2.1. </span>BPU Core Operation Instructions<a class="headerlink" href="#bpu-core-operation-instructions" title="Link to this heading">¶</a></h3>
+<h3 id="bpu-core-operation-instructions"><span class="section-number">14.1.2.1. </span>BPU Core Operation Instructions<a class="headerlink" href="#bpu-core-operation-instructions" title="Link to this heading">¶</a></h3>
 <p>Execute the following commands:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>//Turn<span class="w"> </span>on<span class="w"> </span>BPU<span class="w"> </span>Core<span class="w"> </span><span class="m">0</span>
 <span class="nb">echo</span><span class="w"> </span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/devices/system/bpu/bpu0/power_enable
@@ -589,7 +624,7 @@ user<span class="w">            </span>ratio
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="index.html" title="13. BPU"
+            <a href="index.html" title="14. BPU"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -598,17 +633,17 @@ user<span class="w">            </span>ratio
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">13. </span>BPU </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">14. </span>BPU </span>
               </div>
             </a>
           
           
-            <a href="../storage/index.html" title="14. Storage"
+            <a href="j6_bpu_notes_en.html" title="14.2. BPU Usage Notes"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">14. </span>Storage </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">14.2. </span>BPU Usage Notes </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -626,7 +661,7 @@ user<span class="w">            </span>ratio
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

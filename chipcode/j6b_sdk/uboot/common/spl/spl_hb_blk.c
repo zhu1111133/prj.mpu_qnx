@@ -117,6 +117,108 @@ static int hb_blk_load_image_raw_sector(struct blk_desc *block_dev,
 	return -EFAULT;
 }
 
+#ifdef CONFIG_HOBOT_J6B
+int hb_blk_load_image(struct spl_image_info *spl_image, struct spl_boot_device *bootdev)
+{
+	static struct blk_desc *block_dev = NULL;
+	struct hb_io_info *io_info;
+	int ret = 0;
+	io_info = spl_image->arg;
+	int slot = 0;
+	uint32_t hb_if_type = IF_TYPE_UNKNOWN;
+
+	/* called from uboot common code, it's booting os */
+	if (NULL == block_dev) {
+		switch (hb_get_boot_device()) {
+			case PIN_KERNEL_IN_UFS:
+				printf("load img from ufs\n");
+				hb_if_type = IF_TYPE_SCSI;
+				ret = get_ufs_blk_desc(&block_dev, bootdev);
+				break;
+			case PIN_KERNEL_IN_EMMC:
+				hb_if_type = IF_TYPE_MMC;
+				printf("load img from emmc\n");
+				ret = get_mmc_blk_desc(&block_dev, bootdev);
+				break;
+			default:
+				hb_if_type = IF_TYPE_UNKNOWN;
+				printf("load img from unknown\n");
+				return -EIO;
+				break;
+		}
+		if (ret || block_dev == NULL) {
+			printf("get block desc [%d] failed ret = %d\n", block_dev->if_type, ret);
+			return ret;
+		}
+
+	}
+	bootstage_mark_name(BOOTSTAGE_ID_ALLOC, "blk_dev_init");
+
+	if (!io_info) {
+		slot = hb_get_slot();
+		if(slot == 2) {
+			printf("now is recovery");
+			if (hb_if_type == IF_TYPE_MMC)
+				blk_select_hwpart_devnum(hb_if_type, block_dev->devnum, 1);
+			else if (hb_if_type == IF_TYPE_SCSI)
+				block_dev = blk_get_devnum_by_type(IF_TYPE_SCSI, 1);
+//				block_dev->devnum = 1;
+			else return -EIO;
+		}
+
+		if (block_dev == NULL)
+			return -EIO;
+
+		debug("block_dev num %d \n", block_dev->devnum);
+err_load_acore_cfg:
+		hb_check_load_retry();
+		debug("hb_load_image bl31_CONF\n");
+		ret = hb_load_image(IMG_TYPE_BL31_CONF, bootdev, block_dev, slot);
+		if (ret) {
+			printf("load image type bl31 failed ");
+			hb_increase_boot_trycnt();
+			goto err_load_acore_cfg;
+		}
+err_load_bl31:
+		hb_check_load_retry();
+		debug("hb_load_image bl31\n");
+		ret = hb_load_image(IMG_TYPE_BL31, bootdev, block_dev, slot);
+		if (ret) {
+			printf("load image type bl31 failed ");
+			hb_increase_boot_trycnt();
+			goto err_load_bl31;
+		}
+err_load_optee:
+		hb_check_load_retry();
+		debug("hb_load_image optee\n");
+		ret = hb_load_image(IMG_TYPE_OPTEE, bootdev, block_dev, slot);
+		if (ret) {
+			printf("load image type optee failed ");
+			hb_increase_boot_trycnt();
+			goto err_load_optee;
+		}
+err_load_uboot:
+		hb_check_load_retry();
+		debug("hb_load_image uboot\n");
+		ret = hb_load_image(IMG_TYPE_UBOOT, bootdev, block_dev, slot);
+		if (ret) {
+			printf("load image type uboot failed ");
+			hb_increase_boot_trycnt();
+			goto err_load_uboot;
+		}
+		HB_CHECK_ISR_REGISTER();
+		return ret;
+	}
+
+	ret = hb_blk_load_image_raw_sector(
+		block_dev, spl_image, io_info->address, io_info->size,
+		io_info->buffer, io_info->write);
+	if (ret) {
+		printf("load image raw failed ret = %d\n", ret);
+	}
+	return ret;
+}
+#else
 int hb_blk_load_image(struct spl_image_info *spl_image,
 		struct spl_boot_device *bootdev)
 {
@@ -213,6 +315,7 @@ int hb_blk_load_image(struct spl_image_info *spl_image,
 	}
 	return ret;
 }
+#endif
 
 SPL_LOAD_IMAGE_METHOD("HB_BLK", 0, BOOT_DEVICE_HB_BLK, hb_blk_load_image);
 SPL_LOAD_IMAGE_METHOD("HB_BLK1", 0, BOOT_DEVICE_HB_BLK1, hb_blk_load_image);

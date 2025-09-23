@@ -111,9 +111,9 @@ static int hobot_phy_init(const sdio_hc_t * const hc)
         { .reg = SDHCI_HOBOT_PHY_DLY_SD_DEFAULT, .val = 0 },
         { .reg = SDHCI_HOBOT_PHY_DLY_EMMC_SDR,   .val = 3 },
         { .reg = SDHCI_HOBOT_PHY_DLY_EMMC_DDR,   .val = 1 },
-        { .reg = SDHCI_HOBOT_PHY_DLY_STROBE,     .val = 22 },
+        { .reg = SDHCI_HOBOT_PHY_DLY_STROBE,     .val = 32 },
         { .reg = SDHCI_HOBOT_PHY_DLY_SDCLK,      .val = 0 },
-        { .reg = SDHCI_HOBOT_PHY_DLY_HSMMC,      .val = 28 },
+        { .reg = SDHCI_HOBOT_PHY_DLY_HSMMC,      .val = 25 },
     };
 
     sdhci_hc_t  const *sdhc;
@@ -260,7 +260,7 @@ static int hobot_init(sdio_hc_t *hc)
 
     hc->bs_hdl = ext;
 
-    hc->flags |= SF_ICE_PERSIST;
+    hc->caps |= HC_CAP_HS200 | HC_CAP_HS400 | HC_CAP_HS400ES;
 
     status = sdhci_init(hc);
     if (status != EOK) {
@@ -271,8 +271,6 @@ static int hobot_init(sdio_hc_t *hc)
     hc->clk_max = 200000000;
     hc->clk_min = hc->clk_max / SDHCI_CLK_MAX_DIV_SPEC_VER_3;
 
-//    hc->caps |= HC_CAP_HS200 | HC_CAP_HS400 | HC_CAP_HS400ES;
-    hc->caps &= ~HC_CAP_DDR50; /* use HS for stable */
     hc->caps &= ~HC_CAP_CD_INTR;
 
     hobot_phy_init(hc);

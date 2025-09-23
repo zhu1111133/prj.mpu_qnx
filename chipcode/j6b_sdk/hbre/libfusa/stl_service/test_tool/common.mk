@@ -10,7 +10,7 @@ LIBS+=diaglib alog
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
 WARNING_SET = -Wno-unused-but-set-variable -Wno-unusedd-function -Wno-unused-variable -Wno-pointer-sign
-CCFLAGS = -g -DIPC_QNX $(WARNING_SET)
+CCFLAGS += -g -DIPC_QNX $(WARNING_SET)
 
 #include $(PROJECT_ROOT)/pinfo.mk
 

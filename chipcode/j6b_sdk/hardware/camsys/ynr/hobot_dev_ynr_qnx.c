@@ -724,7 +724,7 @@ static int32_t hobot_ynr_device_node_init(struct hobot_ynr_dev *ynr)
 #ifdef __linux__
 	ynr->vps_device[0].osdev.owner = THIS_MODULE;
 #elif defined(__QNX__)
-	ynr->vps_device[0].osdev.cdev.pool_attr.hi_water = 1U;
+	ynr->vps_device[0].osdev.cdev.pool_attr.hi_water = 6U;
 #endif
 	ynr->vps_device[0].iommu_dev = &ynr->pdev->dev;
 
@@ -746,7 +746,7 @@ static int32_t hobot_ynr_device_node_init(struct hobot_ynr_dev *ynr)
 #ifdef __linux__
 	ynr->vps_device[1].osdev.owner = THIS_MODULE;
 #elif defined(__QNX__)
-	ynr->vps_device[1].osdev.cdev.pool_attr.hi_water = 1U;
+	ynr->vps_device[1].osdev.cdev.pool_attr.hi_water = 6U;
 #endif
 
 	ynr->vps_device[1].iommu_dev = &ynr->pdev->dev;
@@ -770,7 +770,7 @@ static int32_t hobot_ynr_device_node_init(struct hobot_ynr_dev *ynr)
 #ifdef __linux__
 	ynr->vps_device[2].osdev.owner = THIS_MODULE;
 #elif defined(__QNX__)
-	ynr->vps_device[2].osdev.cdev.pool_attr.hi_water = 1U;
+	ynr->vps_device[2].osdev.cdev.pool_attr.hi_water = 6U;
 #endif
 	ynr->vps_device[2].iommu_dev = &ynr->pdev->dev;
 

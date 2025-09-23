@@ -4,7 +4,7 @@ FAQ
 FAQ001: 内存概念
 --------------------
 
-**问：三种ion预留的内存，其他两种内存（cma_reserved和carveout）的用途是什么？**
+**问：ion预留的内存中的两种内存（cma_reserved和carveout）的用途是什么？**
 
 **答：这两种内存本质上都属于carveout，区分开来的原因是：一个carveout主要用于系统中bpu、codec内存分配，vio中的模块从另外一个carveout分配内存。**
 
@@ -45,7 +45,7 @@ FAQ003: 操作注意点
 
 **问：fd的数量限制可以使用ulimit进行修改扩充吗？**
 
-**答：可以通过ulimit的方式去提高fd的数量。有些场景中，fd并不是真正不够用，而是一些接口的错误操作，导致fd出现泄漏。**
+**答：可以通过ulimit -n的方式去提高fd的数量。有些场景中，fd并不是真正不够用，而是一些接口的错误操作，导致fd出现泄漏。**
 
 FAQ004: 函数接口
 --------------------
@@ -108,7 +108,7 @@ FAQ005: 内存分配
 
 **答：该警告表示针对uncacheable的内存不需要使用invalid和flush等操作。可以通过flags查看对应的内存属性确认该内存是否是cacheable的。**
 
-**问：如果想用hbmem_dmacpy 对内存申请有要求么 比如 hb_mem_alloc_com_buf 还是 hbmem_alloc 上？**
+**问：如果想用hbmem_dmacpy 对内存申请有要求么？比如 hb_mem_alloc_com_buf 还是 hbmem_alloc 上？**
 
 **答：针对从Hbmem分配的内存可以直接使用相应的虚拟地址；对于非Hbmem分配的内存，通过接口memcopy实现内存拷贝。**
 
@@ -149,7 +149,7 @@ FAQ006: 内存共享
 
 **问：为什么dma copy中小于PAGE_SIZE的内存使用memcopy而不用dmacopy？**
 
-**答：由于之前dma copy对于内存的大小有限制，所以在拷贝内存小于4K的时候使用memcopy。现在dma copy对于内存大小没有限制，最小支持1B**
+**答：由于之前dma copy对于内存的大小有限制，所以在拷贝内存小于PAGE_SIZE的时候使用memcopy。现在dma copy对于内存大小没有限制，最小支持1B**
 
 **问：import之后buffer不再使用为什么需要释放？**
 
@@ -157,7 +157,7 @@ FAQ006: 内存共享
 
 **问：一个线程或者一个进程获得一个com_buf如何确认buffer的有效性？**
 
-**答：用户使用时，存在一种情况当前线程或者进程需要检查获取的buffer是否有效，如果无效则自己去申请buffer。
+**答：用户使用时，存在一种情况，当前线程或者进程需要检查获取的buffer是否有效，如果无效则自己去申请buffer。
 针对同一个进程中的同步线程的场景下，可以通过hb_mem_get_com_buf/hb_mem_get_graph_buf接口获取libhbmem中保存的该buffer的信息，并通过匹配相应的信息判断buffer是否是申请得到的。
 针对不同进程之间的共享的场景，由于不同进程libhbmem的信息是独立的，所以无法通过libhbmem的接口进行信息确认。**
 

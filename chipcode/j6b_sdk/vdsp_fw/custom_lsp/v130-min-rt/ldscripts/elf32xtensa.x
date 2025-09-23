@@ -30,7 +30,7 @@ MEMORY
   noncached_0_seg :                   	org = 0xB3FDE000, len = 0x10000
   noncached_1_seg :                   	org = 0xB3FEE000, len = 0x2000
   noncached_2_seg :                   	org = 0xB3FF0000, len = 0x10000
-  ipcfnoncached_0_seg :               	org = 0xB4000000, len = 0x800000
+  ipcfnoncached_0_seg :               	org = 0xB4000000, len = 0x400000
 }
 
 PHDRS
@@ -88,8 +88,8 @@ _memmap_mem_sram_end   = 0xb3fde000;
 _memmap_mem_noncached_v130_start = 0xb3fde000;
 _memmap_mem_noncached_v130_end   = 0xb4000000;
 _memmap_mem_ipcfnoncached_start = 0xb4000000;
-_memmap_mem_ipcfnoncached_end   = 0xb4800000;
-_memmap_mem_sysram2_start = 0xb4800000;
+_memmap_mem_ipcfnoncached_end   = 0xb4400000;
+_memmap_mem_sysram2_start = 0xb4400000;
 _memmap_mem_sysram2_end   = 0xffffffff;
 
 /*  Memory segment boundary addresses:  */
@@ -150,7 +150,7 @@ _memmap_seg_noncached_1_max   = 0xb3ff0000;
 _memmap_seg_noncached_2_start = 0xb3ff0000;
 _memmap_seg_noncached_2_max   = 0xb4000000;
 _memmap_seg_ipcfnoncached_0_start = 0xb4000000;
-_memmap_seg_ipcfnoncached_0_max   = 0xb4800000;
+_memmap_seg_ipcfnoncached_0_max   = 0xb4400000;
 
 _rom_store_table = 0;
 PROVIDE(_memmap_reset_vector = 0xb2400000);

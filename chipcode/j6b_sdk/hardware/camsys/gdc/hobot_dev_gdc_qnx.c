@@ -199,7 +199,7 @@ static s32 hobot_gdc_probe(struct platform_device *pdev)
 		vio_err("request_irq(IRQ_GDC %d) is fail(%d)", gdc->irq, ret);
 		return ret;
 	}
-
+	osal_disable_irq((u32)gdc->irq);
 
 	ret = sysfs_create_group(&dev->kobj, &gdc_attr_group);
 	if (ret < 0) {

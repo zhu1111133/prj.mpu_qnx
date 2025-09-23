@@ -382,6 +382,7 @@ int32_t cam_diag_fault_inject_by_dtype(uint32_t dev_type, int32_t inject)
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 int32_t cam_diag_info_dump(char *fname)
 {
@@ -419,7 +420,8 @@ int32_t cam_diag_info_dump(char *fname)
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3.01
 			!!dnodes[i].stype_head,
 			cam_dev_name[DIAG_DEVTYPE(dnodes[i].diag_id)],
-			diag_subtype_name[DIAG_DEVTYPE(dnodes[i].diag_id)][DIAG_SUBTYPE(dnodes[i].diag_id)],
+			(diag_subtype_name[DIAG_DEVTYPE(dnodes[i].diag_id)][DIAG_SUBTYPE(dnodes[i].diag_id)] != NULL) ?
+				diag_subtype_name[DIAG_DEVTYPE(dnodes[i].diag_id)][DIAG_SUBTYPE(dnodes[i].diag_id)] : "NULL",
 			DIAG_SUB_ID(dnodes[i].diag_id), " ",
 			map.module_id, map.event_id,
 			dnodes[i].diag_count, dnodes[i].diag_tv.tv_sec, dnodes[i].diag_tv.tv_nsec);

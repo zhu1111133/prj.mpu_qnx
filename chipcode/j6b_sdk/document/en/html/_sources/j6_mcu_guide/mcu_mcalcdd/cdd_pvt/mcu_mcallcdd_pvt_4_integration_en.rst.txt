@@ -31,7 +31,7 @@ Due to the stability and functional safety requirements of the chip operation, t
 
 Example: Over Temperature Protection (OTP)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-If the MCU has added and enabled **SafetyLib**, temperature monitoring and protection can be implemented by calling the `Task_SoftAlarm()` function in `./Service/PvtMonitor/src/PvtM.c`.  
+Temperature monitoring and protection can be implemented by Software Monitoring Solution, calling the `Task_SoftAlarm()` function in `./Service/PvtMonitor/src/PvtM.c`.
 
 .. code:: c
 	
@@ -47,25 +47,14 @@ If the MCU has added and enabled **SafetyLib**, temperature monitoring and prote
 	//...
 	}
 	
-        
-If the MCU does not enable **SafetyLib**, over-temperature protection can be achieved by adding the `Pvt_CheckTs()` function. 
+When the PVT subsystem is used, the Task_SoftAlarm() over temperature protection must be integrated into the system.
 
-.. For reference, see the document: :doc:`PVT高温Sample <../../../sample_doc/platform_samples/sample_doc_platform_samples_high_temperature_sample>`.
 
-.. code:: c
-	
-	void Os_Entry_Core0_Task_50ms (void)
-	{
-	//...
-	#if (SOC_ENABLE_SAFETYLIB == STD_OFF)
-		if(BOOTSUC == BootStage)
-		{
-			Pvt_CheckTs();
-		}
-	#endif
-	//...
-	}
-	
+.. Details in: :doc:`PVT高温Sample <../../../sample_doc/platform_samples/sample_doc_platform_samples_high_temperature_sample>`
+
+
+When MCU starts SafetyLib, the hardware monitoring scheme itself will also carry out over temperature protection to achieve double safety.
+
 
 
 Initialization

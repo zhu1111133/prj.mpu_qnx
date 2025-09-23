@@ -14,6 +14,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <stdbool.h>
 #ifdef __QNX__
 #include <sys/neutrino.h>
 #endif
@@ -273,6 +274,10 @@ typedef struct hb_mem_graphic_buf_t {
 } hb_mem_graphic_buf_t;
 
 #define HB_MEM_MAXIMUM_GRAPH_BUF 8		/**< max graphic buffer number in graphic buffer group*/
+
+#define HB_MEM_MAX_LABEL_LEN	16U		/**< max label str len*/
+
+#define MAX_SG_NUM	2U					/**< max alloc sg num*/
 
 /**
  * @struct hb_mem_graphic_buf_group_t
@@ -2058,6 +2063,8 @@ int32_t hb_mem_import_dma_buf_with_shareid(int32_t share_id, hb_mem_common_buf_t
 #endif
 
 int32_t hb_mem_get_heap_size(uint64_t flag, uint64_t *size);
+int32_t hb_mem_scatter_alloc_com_buf_with_label(uint64_t* sizes, int64_t* flags,
+		uint32_t num, const char* label, bool shared, hb_mem_common_buf_t * buf);
 
 #ifdef __cplusplus
 }

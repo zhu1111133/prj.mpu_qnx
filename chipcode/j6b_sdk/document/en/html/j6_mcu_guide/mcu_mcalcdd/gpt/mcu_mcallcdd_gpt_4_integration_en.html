@@ -49,7 +49,7 @@
     <title>3.8.5. Integration Guide</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -418,7 +418,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
       
     
     </li>
@@ -520,7 +520,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -596,14 +617,14 @@
 <h3 id="example-gptgeneral"><span class="section-number">3.8.5.1.1. </span>Example: GptGeneral<a class="headerlink" href="#example-gptgeneral" title="Link to this heading">¶</a></h3>
 <p>The GptGeneral configuration set is a general configuration of the GPT module that is not specific to the hardware Channel, and the following is a reference configuration:</p>
 <p>GptGeneral Reference Configuration</p>
-<img alt="../../../_images/image210.png" class="align-center" src="../../../_images/image210.png"/>
-<img alt="../../../_images/image37.png" class="align-center" src="../../../_images/image37.png"/>
+<img alt="../../../_images/image214.png" class="align-center" src="../../../_images/image214.png"/>
+<img alt="../../../_images/image39.png" class="align-center" src="../../../_images/image39.png"/>
 </section>
 <section id="example-gptchannelconfiguration">
 <h3 id="example-gptchannelconfiguration"><span class="section-number">3.8.5.1.2. </span>Example: GptChannelConfiguration<a class="headerlink" href="#example-gptchannelconfiguration" title="Link to this heading">¶</a></h3>
 <p>The GptChannelConfiguration configuration set is the related configuration of the Gpt Channel. The following is a reference configuration:</p>
 <p>(The hardware Channel mapped by logical Channel0 is Instance2 Channel0, with the mode set to One-Shot, and the notification callback is set to NULL_PTR by default.)</p>
-<img alt="../../../_images/image48.png" class="align-center" src="../../../_images/image48.png"/>
+<img alt="../../../_images/image49.png" class="align-center" src="../../../_images/image49.png"/>
 </section>
 </section>
 <section id="initialization-and-scheduling">
@@ -616,19 +637,19 @@
 <p>The following sequence diagram is from AUTOSAR_SWS_GPTDriver.pdf.</p>
 <section id="gpt-init">
 <h3 id="gpt-init"><span class="section-number">3.8.5.3.1. </span>GPT Init<a class="headerlink" href="#gpt-init" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image86.png" class="align-center" src="../../../_images/image86.png"/>
+<img alt="../../../_images/image87.png" class="align-center" src="../../../_images/image87.png"/>
 </section>
 <section id="gpt-continuous-mode">
 <h3 id="gpt-continuous-mode"><span class="section-number">3.8.5.3.2. </span>GPT Continuous Mode<a class="headerlink" href="#gpt-continuous-mode" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image58.png" class="align-center" src="../../../_images/image58.png"/>
+<img alt="../../../_images/image59.png" class="align-center" src="../../../_images/image59.png"/>
 </section>
 <section id="gpt-one-shot-mode">
 <h3 id="gpt-one-shot-mode"><span class="section-number">3.8.5.3.3. </span>GPT One-shot Mode<a class="headerlink" href="#gpt-one-shot-mode" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image65.png" class="align-center" src="../../../_images/image65.png"/>
+<img alt="../../../_images/image66.png" class="align-center" src="../../../_images/image66.png"/>
 </section>
 <section id="disable-enable-notifications">
 <h3 id="disable-enable-notifications"><span class="section-number">3.8.5.3.4. </span>Disable/Enable Notifications<a class="headerlink" href="#disable-enable-notifications" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image75.png" class="align-center" src="../../../_images/image75.png"/>
+<img alt="../../../_images/image77.png" class="align-center" src="../../../_images/image77.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -715,10 +736,10 @@ every reset.</p></td>
 </section>
 <section id="multicore-usage-instructions">
 <h3 id="multicore-usage-instructions"><span class="section-number">3.8.5.5.2. </span>Multicore Usage Instructions<a class="headerlink" href="#multicore-usage-instructions" title="Link to this heading">¶</a></h3>
-<p>Configure multiple GPT channels using EB:</p>
-<img alt="../../../_images/image95.png" class="align-center" src="../../../_images/image95.png"/>
-<p>Configure the OS to assign Channel interrupts to the required core. Users can decide whether the GPT Channel calls and interrupt responses occur on the same core:</p>
-<img alt="../../../_images/image119.png" class="align-center" src="../../../_images/image119.png"/>
+<p>Configure multiple GPT channels using EB (Channel subject to actual conditions):</p>
+<img alt="../../../_images/image97.png" class="align-center" src="../../../_images/image97.png"/>
+<p>Configure the OS to assign Channel interrupts to the required core (The interruption number is subject to actual conditions). Users can decide whether the GPT Channel calls and interrupt responses occur on the same core:</p>
+<img alt="../../../_images/image118.png" class="align-center" src="../../../_images/image118.png"/>
 <img alt="../../../_images/image124.png" class="align-center" src="../../../_images/image124.png"/>
 <p>Based on requirements, users can configure different channels for different instances. After a unified initialization, tasks bound to specific cores call the Gpt_StartTimer interface:</p>
 <img alt="../../../_images/image104.png" class="align-center" src="../../../_images/image104.png"/>
@@ -773,7 +794,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

@@ -1,6 +1,10 @@
+J6X_PROJECT=j6e
+ifdef J6B
+J6X_PROJECT=j6b
+endif
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/diag/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/diag/fchm_err_define
-EXTRA_SRCVPATH += $(PROJECT_ROOT)/diag/fchm_err_define/j6e
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/diag/fchm_err_define/${J6X_PROJECT}
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/fchm/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/acore_heart/
 EXTRA_SRCVPATH += $(PROJECT_ROOT)/stl/

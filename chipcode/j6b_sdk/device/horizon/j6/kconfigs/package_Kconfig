@@ -66,7 +66,8 @@ source "hbre/libautosense/Kconfig.qnx"
 source "hbre/libdisp/Kconfig.qnx"
 source "hbre/libefuse/Kconfig.qnx"
 source "hbre/libfusa/diaglib/Kconfig"
-source "hbre/libfusa/stl_service/Kconfig.qnx"
+source "hbre/libfusa/stl_service/Kconfig"
+source "hbre/stl/Kconfig"
 source "hbre/libhbmem/Kconfig.qnx"
 source "hbre/libmm/Kconfig.qnx"
 source "hbre/libhb_crypto/Kconfig.qnx"
@@ -116,7 +117,6 @@ endmenu
 menu "prebuilt"
 
 source "prebuilt/kconfig/libbpu/Kconfig"
-source "prebuilt/deb_package/hbre_hijack/stl/Kconfig.qnx"
 
 endmenu
 
@@ -174,7 +174,7 @@ source "hardware/basesys-qnx/reset/Kconfig"
 source "hardware/basesys-qnx/vspiflash/Kconfig.qnx"
 source "hardware/basesys-qnx/bl31_log/Kconfig.qnx"
 source "hardware/basesys-qnx/ddr_monitor/Kconfig.qnx"
-source "hardware/basesys-qnx/testinitrc/Kconfig"
+source "hardware/basesys-qnx/hbinitrc/Kconfig"
 source "hardware/basesys-qnx/watchdog/Kconfig.qnx"
 source "hardware/basesys-qnx/watchdog_test/Kconfig.qnx"
 source "hardware/bsp-qnx/src/hardware/spi/Kconfig"
@@ -182,6 +182,7 @@ source "hardware/bsp-qnx/src/hardware/devc/Kconfig"
 source "hardware/bsp-qnx/src/hardware/lib/dma/j6e-mdma/Kconfig"
 source "hardware/bsp-qnx/src/hardware/lib/dma/j6e-pdma/Kconfig"
 source "hardware/bsp-qnx/src/hardware/devs/dwceqos/Kconfig"
+source "hardware/bsp-qnx/src/hardware/devb/Kconfig"
 
 endmenu
 

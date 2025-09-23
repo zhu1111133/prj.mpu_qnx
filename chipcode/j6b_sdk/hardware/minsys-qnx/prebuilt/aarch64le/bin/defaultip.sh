@@ -39,8 +39,16 @@ set_default_ip(){
 	fi
 }
 
+BOARD_NAME_FILE="/sys/class/boardinfo/board_name"
+TARGET_BOARD="J6B_EVM_PLUS_V1.0"
+current_board=$(cat "$BOARD_NAME_FILE" | tr -d ' \n')
 
-netlist="eth0 eth1"
+if [ "$current_board" = "J6B_EVM_PLUS_V1.0" ]; then
+    netlist="eth0"
+else
+    netlist="eth0 eth1"
+fi
+
 for net in $netlist; do
 	macaddr=`hrut_mac g $net`
 	if [ "$macaddr" == "ff:ff:ff:ff:ff:ff" ];then

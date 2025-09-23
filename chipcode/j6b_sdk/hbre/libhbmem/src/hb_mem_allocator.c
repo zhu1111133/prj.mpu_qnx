@@ -6837,3 +6837,238 @@ int32_t hb_mem_get_heap_size(uint64_t flag, uint64_t *size)
 
 	return ret;
 }
+
+/**
+ * @NO{S21E04C02U}
+ * @ASIL{B}
+ * @brief alloc com buffer with label
+ *
+ * @param[in] ctx: Including handle, fd red-black tree node, virtual address red-black tree node and other information
+ * @param[in] sizes: the alloc size array ptr
+ * @param[in] flag: the heap flag array ptr
+ * @param[in] num: the scatter buffer num, range [1,2]
+ * @param[in] label: the buffer label
+ * @param[in] shared: the shared flag
+ * @param[out] buf: the out buffer structure
+ * @param[out] handle: Can be empty, and store the allocated handle when it is not empty
+ *
+ * @retval "0": succeed
+ * @retval "HB_MEM_ERR_INVALID_PARAMS": invalid parameter
+ * @retval "HB_MEM_ERR_INSUFFICIENT_MEM": out of memory
+ * @retval "HB_MEM_ERR_TOO_MANY_FD": The number of file handles exceeds the maximum
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+*/
+static int32_t mem_try_scatter_alloc_com_buf_with_label(mem_manager_ctx_t *ctx, uint64_t* sizes,
+		int64_t* flags, uint32_t num, const char* label, bool shared, hb_mem_common_buf_t * buf,
+		mem_osal_alloc_handle_t * handle)
+{
+	int32_t ret;
+	mem_tree_mem_node_t *fd_node = NULL, *vaddr_node = NULL, *mmap_node = NULL;
+	mem_osal_alloc_handle_t priv_handle;
+	hb_mem_common_buf_t out_buf = { 0, };
+	char mem_err_str[HB_MEM_ERR_MAX_STR_SIZE];
+	hbmem_tree_root_t *fd_tree = NULL, *vaddr_tree = NULL;
+	int32_t alloc_fd = 0;
+	pthread_mutex_t *alloc_mutex;
+	uint64_t out_buf_flags;
+
+	alloc_fd = ctx->mem_alloc_fd;
+	ret = mem_osal_scatter_alloc_com_buf_with_label(alloc_fd, sizes, flags, num,
+			label, shared, &out_buf, &priv_handle);
+	if (ret != 0) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to allocate memory(%s).\n",
+			MEM_TAG, __FUNCTION__, __LINE__,
+			hb_mem_make_error_string(ret, mem_err_str,
+			(size_t)HB_MEM_ERR_MAX_STR_SIZE));
+		return ret;
+	}
+
+	alloc_mutex = &ctx->mem_alloc_mutex;
+	(void)pthread_mutex_lock(alloc_mutex);
+	ret = mem_insert_com_buf_fd_tree(ctx, &out_buf, priv_handle, &fd_node);
+	if (ret != 0) {
+		(void)mem_osal_free_com_buf(alloc_fd, &out_buf, &priv_handle);
+		(void)pthread_mutex_unlock(alloc_mutex);
+		MEMLOG(ERR, "%s <%s:%d> Fail to update memory node(%s).\n",
+			MEM_TAG, __FUNCTION__, __LINE__,
+			hb_mem_make_error_string(ret, mem_err_str,
+			(size_t)HB_MEM_ERR_MAX_STR_SIZE));
+		return HB_MEM_ERR_INSUFFICIENT_MEM;
+	}
+
+	fd_tree = &ctx->mem_node_fd_tree;
+	vaddr_tree = &ctx->mem_node_vaddr_tree;
+	out_buf_flags = (uint64_t)out_buf.flags;
+	// when the buffer is used as pool memory, don't insert its vaddr to tree
+	if ((out_buf_flags & (uint64_t)HB_MEM_USAGE_MEM_POOL) == 0UL) {
+		ret = mem_insert_com_buf_vaddr_tree(ctx, &out_buf, priv_handle, &vaddr_node);
+		if (ret != 0) {
+			(void)mem_erase_tree_node(fd_tree, fd_node);
+			(void)mem_osal_free_com_buf(alloc_fd, &out_buf, &priv_handle);
+			(void)pthread_mutex_unlock(alloc_mutex);
+			MEMLOG(ERR, "%s <%s:%d> Fail to update memory node(%s).\n",
+				MEM_TAG, __FUNCTION__, __LINE__,
+				hb_mem_make_error_string(ret, mem_err_str,
+				(size_t)HB_MEM_ERR_MAX_STR_SIZE));
+			return HB_MEM_ERR_INSUFFICIENT_MEM;
+		}
+	}
+
+	if ((out_buf_flags & (uint64_t)HB_MEM_USAGE_MEM_POOL) == 0UL) {
+		ret = mem_insert_com_buf_mmap_tree(ctx, &out_buf, priv_handle, &mmap_node);
+		if (ret != 0) {
+			(void)mem_erase_tree_node(fd_tree, fd_node);
+			(void)mem_erase_tree_node(vaddr_tree, vaddr_node);
+			(void)mem_osal_free_com_buf(alloc_fd, &out_buf, &priv_handle);
+			(void)pthread_mutex_unlock(alloc_mutex);
+			MEMLOG(ERR, "%s <%s:%d> Fail to update memory node(%s).\n",
+				MEM_TAG, __FUNCTION__, __LINE__,
+				hb_mem_make_error_string(ret, mem_err_str,
+				(size_t)HB_MEM_ERR_MAX_STR_SIZE));
+			return HB_MEM_ERR_INSUFFICIENT_MEM;
+		}
+	}
+
+	mem_modify_node_label(label, fd_node, vaddr_node);
+
+	(void)memcpy(buf, &out_buf, sizeof(hb_mem_common_buf_t));
+	(void)pthread_mutex_unlock(alloc_mutex);
+	if (handle != NULL) {
+		*handle = priv_handle;
+	}
+
+#ifdef CONFIG_HBMEM_DEBUG
+	if (ctx->debug != 0) {
+		MEMLOG(TRACE, "%s <%s:%d> Success to allocate common buffer"
+			"(vaddr=%p, paddr=0x%llx, fd=%d, share_id=%d, size=%llu, flags=0x%llx).\n",
+			MEM_TAG, __FUNCTION__, __LINE__,
+			out_buf.virt_addr, out_buf.phys_addr, out_buf.fd,
+			out_buf.share_id, out_buf.size, out_buf.flags);
+	}
+#endif
+
+	return ret;
+}
+
+/**
+ * @NO{S21E04C02I}
+ * @ASIL{B}
+ * @brief alloc com buffer with label
+ *
+ * @param[in] sizes: the alloc size array ptr
+ * @param[in] flag: the heap flag array ptr
+ * @param[in] num: the scatter buffer num, range [1,2]
+ * @param[in] label: the buffer label
+ * @param[in] shared: the shared flag
+ * @param[out] buf: the out buffer structure
+ *
+ * @retval "0": succeed
+ * @retval "HB_MEM_ERR_MODULE_NOT_FOUND": The memory module is not open
+ * @retval "HB_MEM_ERR_INVALID_PARAMS": invalid parameter
+ * @retval "HB_MEM_ERR_INSUFFICIENT_MEM": out of memory
+ * @retval "HB_MEM_ERR_TOO_MANY_FD": The number of file handles exceeds the maximum
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility HW: J6
+ * @compatibility SW: 1.0.0
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+*/
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+int32_t hb_mem_scatter_alloc_com_buf_with_label(uint64_t* sizes, int64_t* flags,
+		uint32_t num, const char* label, bool shared, hb_mem_common_buf_t * buf)
+{
+	int32_t ret, i;
+	int64_t new_flags[MAX_SG_NUM] = {0, };
+#ifdef __linux__
+	uint64_t check_flags;
+#endif
+	mem_manager_ctx_t * ctx;
+
+	if ((sizes == NULL) || (flags == NULL)) {
+		MEMLOG(ERR, "%s <%s:%d> Invalid sizes ptr or flags ptr.\n", MEM_TAG, __FUNCTION__, __LINE__);
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+
+	if (label == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> Invalid label ptr.\n", MEM_TAG, __FUNCTION__, __LINE__);
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+
+	if (buf == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> Invalid buf ptr.\n", MEM_TAG, __FUNCTION__, __LINE__);
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+
+	if ((num > MAX_SG_NUM) || (num == 0U)) {
+		MEMLOG(ERR, "%s <%s:%d> Invalid num:%d, should be in [1, %d].\n", MEM_TAG, __FUNCTION__, __LINE__,
+				num, MAX_SG_NUM);
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+
+	for (i = 0; (uint32_t)i < num; i++) {
+		if (sizes[i] == 0ULL) {
+			MEMLOG(ERR, "%s <%s:%d> Invalid size:0x%lx, index:%d.\n", MEM_TAG, __FUNCTION__, __LINE__,
+					sizes[i], i);
+			return HB_MEM_ERR_INVALID_PARAMS;
+		}
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		new_flags[i] = (uint64_t)flags[i] &
+			(~((uint64_t)HB_MEM_USAGE_MEM_POOL | (uint64_t)HB_MEM_USAGE_MEM_SHARE_POOL));
+	}
+
+	if (strlen(label) >= HB_MEM_MAX_LABEL_LEN) {
+		MEMLOG(ERR, "%s <%s:%d> label strlen(%ld) is over, should be [1, %d].\n", MEM_TAG, __FUNCTION__, __LINE__,
+					strlen(label), HB_MEM_MAX_LABEL_LEN - 1U);
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+
+	if (num > 1U) {
+#ifdef __linux__
+		if (((uint64_t)flags[0] & (uint64_t)HB_MEM_USAGE_SG) == 0UL) {
+			MEMLOG(ERR, "%s <%s:%d> invalid flags0:0x%lx witch should has HB_MEM_USAGE_SG.\n",
+				MEM_TAG, __FUNCTION__, __LINE__, flags[0]);
+				return HB_MEM_ERR_INVALID_PARAMS;
+		}
+		check_flags = (uint64_t)flags[0] & (~((uint64_t)HB_MEM_USAGE_PRIV_MASK));
+		for (i = 1; (uint32_t)i < num; i++) {
+			if (check_flags != ((uint64_t)flags[i] & (~((uint64_t)HB_MEM_USAGE_PRIV_MASK)))) {
+				MEMLOG(ERR, "%s <%s:%d> invalid flags0:0x%lx and flags%d:0x%lx.\n", MEM_TAG, __FUNCTION__, __LINE__,
+					check_flags, i, flags[i]);
+				return HB_MEM_ERR_INVALID_PARAMS;
+			}
+		}
+#else
+		MEMLOG(ERR, "%s <%s:%d> QNX not support for num:%d.\n",
+			MEM_TAG, __FUNCTION__, __LINE__, num);
+			return HB_MEM_ERR_INVALID_PARAMS;
+#endif
+	}
+
+	ctx = mem_manager_get_ctx();
+	if (ctx == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> Memory module is not found.\n",
+			MEM_TAG, __FUNCTION__, __LINE__);
+		return HB_MEM_ERR_MODULE_NOT_FOUND;
+	}
+	ret = mem_try_scatter_alloc_com_buf_with_label(ctx, sizes, new_flags, num, label, shared, buf, NULL);
+	if (ret != 0) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to alloc com buffer with label(ret=%d).\n",
+			MEM_TAG, __FUNCTION__, __LINE__, ret);
+	}
+	mem_manager_dec_ref(ctx);
+
+	return ret;
+}

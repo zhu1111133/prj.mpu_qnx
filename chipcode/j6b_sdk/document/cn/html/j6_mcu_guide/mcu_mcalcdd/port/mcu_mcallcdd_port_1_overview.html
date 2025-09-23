@@ -49,7 +49,7 @@
     <title>3.11.2. 概览</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -401,7 +401,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource及EcuC用户手册</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
       
     
     </li>
@@ -503,7 +503,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -553,8 +574,8 @@
 <section id="id2">
 <h2 id="id2"><span class="section-number">3.11.2.1. </span>假设和限制<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>MCU每个引脚最多复用为四种功能，具体内容参考Other一节。</p></li>
-<li><p>PORT仅对部分引脚可配置工作电压、驱动强度、施密特使能、Slew rate等功能。</p></li>
+<li><p>MCU每个引脚最多复用为四种功能，集成指导章节有详细描述。</p></li>
+<li><p>PORT仅对部分引脚可配置工作电压、驱动强度、施密特使能、回转率(slew rate)等功能。</p></li>
 </ul>
 </section>
 <section id="id3">
@@ -572,23 +593,20 @@
 <ul class="simple">
 <li><p>McalCdd\Port\inc\Port.h</p></li>
 <li><p>McalCdd\Port\inc\Port_Lld.h</p></li>
+<li><p>McalCdd\Port\inc\Port_Private.h</p></li>
 <li><p>McalCdd\Port\src\Port.c</p></li>
 <li><p>McalCdd\Port\src\Port_Lld.c</p></li>
+<li><p>McalCdd\Port\src\Port_Private.c</p></li>
 <li><p>McalCdd\Common\Register\Port_Register.h</p></li>
 <li><p>Config\McalCdd\gen\inc\Port_Cfg.h</p></li>
 <li><p>Config\McalCdd\gen\inc\Port_PBcfg.h</p></li>
 <li><p>Config\McalCdd\gen\inc\Port_PBcfg.c</p></li>
-<li><p>Platform\Schm\SchM_Port.h</p></li>
-<li><p>Platform\Compiler\Platform_Types.h</p></li>
-<li><p>Common\Stubs\Det\inc\Det.h</p></li>
-<li><p>McalCdd\Common\Register\Gpio_Register.h</p></li>
-<li><p>McalCdd\Common\Register\Port_Register.h</p></li>
-<li><p>McalCdd\Common\ModuleDef\ModuleDef.h</p></li>
 </ul>
+<p>gen目录名称会根据实际调整</p>
 </section>
 <section id="id6">
 <h3 id="id6"><span class="section-number">3.11.2.3.2. </span>文件关系图<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image06.png" class="align-center" src="../../../_images/image06.png"/>
+<img alt="../../../_images/image08.png" class="align-center" src="../../../_images/image08.png"/>
 </section>
 </section>
 <section id="id7">
@@ -602,7 +620,7 @@
 <p>该端口驱动模块应完成DIO驱动模块中使用的端口结构的总体配置和初始化。因此，DIO驱动程序在由PORT驱动程序配置的引脚和端口上工作。</p>
 <p>下图说明了MCAL软件层中的PORT驱动程序功能以及PORT驱动和DIO驱动程序的结构。</p>
 <p>如下结构图来自 AUTOSAR_SWS_PortDriver.pdf。</p>
-<img alt="../../../_images/image130.png" class="align-center" src="../../../_images/image130.png"/>
+<img alt="../../../_images/image129.png" class="align-center" src="../../../_images/image129.png"/>
 </section>
 </section>
 

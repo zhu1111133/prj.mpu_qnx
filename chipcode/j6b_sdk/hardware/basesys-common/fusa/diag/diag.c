@@ -902,8 +902,8 @@ int32_t diag_set_stl_location(uint16_t module_id, int8_t location)
     diag_stl->stl_status[module_id].stl_location = location;
     osal_raw_spin_unlock_irqrestore(&diag_stl->stl_info_spinlock, &flags);
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-    osal_pr_info("[%s:%d]set module_id:%d stl location %s\n", __func__, __LINE__, module_id,
-        ((location == (int8_t)KERNEL_SPACE_STL) ? "KERNEL_SPACE" : "USER_SPACE"));
+//    osal_pr_info("[%s:%d]set module_id:%d stl location %s\n", __func__, __LINE__, module_id,
+//        ((location == (int8_t)KERNEL_SPACE_STL) ? "KERNEL_SPACE" : "USER_SPACE"));
     return 0;
 }
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
@@ -1589,6 +1589,7 @@ static void diag_register_record_stl(uint16_t module_id)
     }
     osal_raw_spin_lock_irqsave(&diag_stl->stl_info_spinlock, &flags);
     diag_stl->stl_status[module_id].stl_register = (uint8_t)Rigstered;
+    diag_stl->stl_status[module_id].stl_register_cnt++;
     osal_raw_spin_unlock_irqrestore(&diag_stl->stl_info_spinlock, &flags);
     return;
 }
@@ -1717,44 +1718,20 @@ static void diag_traverse_module_error_result(uint16_t module_id, uint32_t *self
     }
 }
 
-void diag_userspace_selfcheck_result(void)
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+uint32_t diag_is_stl_selfcheck_done(uint16_t module_id)
 {
-    uint32_t selfcheck_error_cnt;
-    //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
-    uint64_t flags;
-    uint16_t module_id;
-    uint32_t clear_fail_cnt = 0;
+    if (module_id >= (uint16_t)ModuleDiag_KernelMax || module_id == (uint16_t)0) {
+        osal_pr_err("[%s,%d]module_id is wrong, module_id = %d\n", __func__, __LINE__, module_id);
+        return 0;
+        }
+    return diag_stl->stl_status[module_id].stl_selfcheck_state;
+        }
+EXPORT_SYMBOL(diag_is_stl_selfcheck_done);
 
-    osal_pr_info("[%s, %d]Begin to check the result of userspace\n", __func__, __LINE__);
-    for (module_id = 1; module_id < (uint16_t)ModuleDiag_KernelMax; module_id++) {
-        if (diag_stl->stl_status[module_id].stl_location == (int8_t)KERNEL_SPACE_STL ||
-            diag_stl->stl_status[module_id].stl_location == (int8_t)UNKNOWN_SPACE_STL) {
-            continue;
-        }
-        osal_raw_spin_lock_irqsave(&diag_stl->stl_info_spinlock, &flags);
-        if (g_stl_run[module_id] == (uint16_t)0 || module_probe[module_id] == (uint8_t)0) {
-            osal_raw_spin_unlock_irqrestore(&diag_stl->stl_info_spinlock, &flags);
-            continue;
-        }
-        if (osal_list_empty(&diag_stl->stl_status[module_id].errcode_list)) {
-            osal_raw_spin_unlock_irqrestore(&diag_stl->stl_info_spinlock, &flags);
-            osal_pr_info("[%s, %d]module_id: %d stl doesn't config fchm code define\n", __func__, __LINE__, module_id);
-            continue;
-        }
-        selfcheck_error_cnt = (uint32_t)0;
-        diag_traverse_module_error_result(module_id, &selfcheck_error_cnt, &clear_fail_cnt);
-        osal_raw_spin_unlock_irqrestore(&diag_stl->stl_info_spinlock, &flags);
-        /* Show stl selfcheck result */
-        diag_selfcheck_result_show(module_id, selfcheck_error_cnt, clear_fail_cnt);
-        /* Reconfig errcode level */
-        diag_reconfig_errcode_level(module_id);
-        /* Set STL run phase */
-        diag_set_stl_phase(module_id, (uint8_t)NO_SELFCHECK_PHASE);
-        clear_fail_cnt = (uint32_t)0;
-    }
-}
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-static void diag_kernelsapce_selfcheck_result(uint16_t module_id)
+void diag_check_selfcheck_result(uint16_t module_id)
 {
     uint32_t selfcheck_error_cnt = 0;
     uint32_t clear_fail_cnt = 0;
@@ -1765,18 +1742,7 @@ static void diag_kernelsapce_selfcheck_result(uint16_t module_id)
         osal_pr_err("[%s,%d]module_id is wrong, module_id = %d\n", __func__, __LINE__, module_id);
         return;
     }
-
     osal_raw_spin_lock_irqsave(&diag_stl->stl_info_spinlock, &flags);
-    if (diag_stl->stl_status[module_id].stl_location == (int8_t)USER_SPACE_STL) {
-        osal_raw_spin_unlock_irqrestore(&diag_stl->stl_info_spinlock, &flags);
-        osal_pr_err("[%s, %d]stl(%d) location is wrong\n", __func__, __LINE__, module_id);
-        return;
-    }
-    if (diag_stl->stl_status[module_id].stl_register == (uint8_t)NoRegistered) {
-        osal_raw_spin_unlock_irqrestore(&diag_stl->stl_info_spinlock, &flags);
-        osal_pr_err("[%s, %d]module_id: %d stl isn't registered\n", __func__, __LINE__, module_id);
-        return;
-    }
     if (osal_list_empty(&diag_stl->stl_status[module_id].errcode_list)) {
         osal_raw_spin_unlock_irqrestore(&diag_stl->stl_info_spinlock, &flags);
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
@@ -1785,6 +1751,7 @@ static void diag_kernelsapce_selfcheck_result(uint16_t module_id)
     }
     /* Traverse all error codes in this module */
     diag_traverse_module_error_result(module_id, &selfcheck_error_cnt, &clear_fail_cnt);
+    diag_stl->stl_status[module_id].stl_selfcheck_state = 1U;
     osal_raw_spin_unlock_irqrestore(&diag_stl->stl_info_spinlock, &flags);
     /* Show stl selfcheck result */
     diag_selfcheck_result_show(module_id, selfcheck_error_cnt, clear_fail_cnt);
@@ -1794,6 +1761,7 @@ static void diag_kernelsapce_selfcheck_result(uint16_t module_id)
     diag_set_stl_phase(module_id, (uint8_t)NO_SELFCHECK_PHASE);
     return;
 }
+
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void diag_fusa_run_selfcheck(const struct diag_fusa_register *register_info)
 {
@@ -1847,19 +1815,13 @@ int32_t diag_fusa_func_register(const struct diag_fusa_register *register_info)
         return ret;
     }
 
-#if defined __QNX__
-    /* The process that has been restarted will no longer perform self-check */
-    if (register_info->module_id != (uint16_t)ModuleId_Bpu0 &&
-                register_info->module_id != (uint16_t)ModuleId_Bpu1 &&
-                register_info->module_id != (uint16_t)ModuleId_Bpu2) {
-        if (diag_stl->stl_status[register_info->module_id].stl_register == (uint8_t)NoRegistered) {
-            /* Record the registered module */
-            diag_register_record_stl(register_info->module_id);
-            diag_set_stl_phase(register_info->module_id, (uint8_t)NO_SELFCHECK_PHASE);
-            return DIAG_SUCC;
-        }
+    /* The process(module) that has been restarted will no longer perform self-check */
+    if (diag_stl->stl_status[register_info->module_id].stl_register_cnt >= 1U) {
+        /* Record the registered module */
+        diag_register_record_stl(register_info->module_id);
+        diag_set_stl_phase(register_info->module_id, (uint8_t)NO_SELFCHECK_PHASE);
+        return DIAG_SUCC;
     }
-#endif
     /* Record the registered module */
     diag_register_record_stl(register_info->module_id);
     osal_pr_info("[%s, %d]###module: %d registered succ! ###\n", __func__, __LINE__, register_info->module_id);
@@ -1870,7 +1832,7 @@ int32_t diag_fusa_func_register(const struct diag_fusa_register *register_info)
     /* Wait time, J6E = 10ms, J6P = 0ms */
     osal_msleep(g_stl_selfcheck_time);
     /* Check self inspection results */
-    diag_kernelsapce_selfcheck_result(register_info->module_id);
+    diag_check_selfcheck_result(register_info->module_id);
     return DIAG_SUCC;
 }
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
@@ -1973,6 +1935,14 @@ static void diag_lock_init(void)
 }
 
 #ifdef __linux__
+/**
+ * @file: diag.c
+ * @
+ * @NO{S20E01C01}
+ * @ASIL{B}
+ * @Copyright (c) 2023 by horizon, All Rights Reserved.
+ * @Requirement ID {SYSSW-S20E01C01-00064}
+ */
 static int32_t diag_polling_case_thread(void *arg)
 {
     while(!kthread_should_stop()) {
@@ -2213,6 +2183,9 @@ static void diag_stl_info_stat_init(uint16_t module_id)
     /* By default, stl is in the selfcheck phase */
     diag_stl->stl_status[module_id].module_run_phase = (uint8_t)SELFCHECK_PHASE;
     diag_stl->stl_status[module_id].stl_location = (int8_t)UNKNOWN_SPACE_STL;
+    diag_stl->stl_status[module_id].stl_selfcheck_state = 0U;
+    diag_stl->stl_status[module_id].stl_register = 0;
+    diag_stl->stl_status[module_id].stl_register_cnt = 0;
     diag_stl->stl_status[module_id].error_cnt = 0;
     for (fchm_id = 1; fchm_id < (uint16_t)g_acore_fchmid_max; fchm_id++) {
         max_err = diag_get_max_errorcod(fchm_id);

@@ -749,17 +749,15 @@ static int hobot_xpcs_phy_boot(struct hobot_hsis_priv *hb_hsis_priv, void *pcie_
 {
 	int ret;
 
-	if ((hb_hsis_priv->hsi_mode == PCIE0_2LANE_GMAC01) || (hb_hsis_priv->hsi_mode == PCIE0_PCIE1_GMAC01)) {
-		/*serdes phy load firmware*/
-		ret = wait_for_bit_le32(pcie_phy_apb_base + PHY0_SRAM_CTRL_REG,
-								PHY0_SRAM_INIT_DONE, true,
-								100, false);
-		if (ret < 0) {
-			pr_err("%p: serdes phy boot timeout\n", pcie_phy_apb_base);
-			return ret;
-		}
-		iosetbits(pcie_phy_apb_base, PHY0_SRAM_CTRL_REG, PHY0_SRAM_EXT_LD_DONE);
+	/*serdes phy load firmware*/
+	ret = wait_for_bit_le32(pcie_phy_apb_base + PHY0_SRAM_CTRL_REG,
+							PHY0_SRAM_INIT_DONE, true,
+							100, false);
+	if (ret < 0) {
+		pr_err("%p: serdes phy boot timeout\n", pcie_phy_apb_base);
+		return ret;
 	}
+	iosetbits(pcie_phy_apb_base, PHY0_SRAM_CTRL_REG, PHY0_SRAM_EXT_LD_DONE);
 	/*clock enable*/
 	iosetbits(eth_phy_apb_base, PCS_CLK_CTRL, PCS_CLK_CTRL_EN_ALL);
 	return 0;

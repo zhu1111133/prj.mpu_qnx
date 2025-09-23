@@ -567,6 +567,10 @@ static int32_t mipi_csi_dev_start(uint32_t id, void *regbase, struct mipi_csi_de
 		MIPI_ERR("[P%d]mipi dev phy stop state error!(ret = %d)\n", id, ret);
 		return ret;
 	}
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	hobot_mipi_tx_dphy_pll_fusa_ctrl(id, 1U);
+#endif
 
 	if (config->mipiclk / config->lanes <= SRCAL_LANE_RATE_THR) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -621,6 +625,11 @@ static int32_t mipi_csi_dev_connector_start(uint32_t id, void *regbase, struct m
 		return ret;
 	}
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	hobot_mipi_tx_dphy_pll_fusa_ctrl(id, 1U);
+#endif
+
 	if (config->mipiclk / config->lanes <= SRCAL_LANE_RATE_THR) {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		ret = hobot_mipi_tx_dphy_wait_srcal(MIPI_CSI_TX_TYPE, id);
@@ -666,6 +675,11 @@ static int32_t mipi_csi_dev_stop(uint32_t id, void *regbase)
 
 	if (csi_priv[id].fusa_ops.fusa_stop != NULL)
 		csi_priv[id].fusa_ops.fusa_stop(id);
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	hobot_mipi_tx_dphy_pll_fusa_ctrl(id, 0U);
+#endif
 
 	mipi_csi_dev_irq_disable(id, regbase);
 	mipi_csi_dev_write_field(id, regbase, MIPI_CSI_DEV_R_VPG_CTRL_F_VPG_EN, DISABLE);

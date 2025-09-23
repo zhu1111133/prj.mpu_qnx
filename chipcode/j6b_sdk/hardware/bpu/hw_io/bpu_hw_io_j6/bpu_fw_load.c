@@ -316,6 +316,7 @@ static int32_t load_fw_to_core(bpu_core_hw_inst_t *core_inst, struct bpu_core *c
 #endif
 		return -ENOMEM;
 	}
+	memset_io(fw_mem_addr, 0, fw_mem->size);
 	bc_rst_assert(core_hp);
 
 #ifdef __linux__
@@ -325,7 +326,7 @@ static int32_t load_fw_to_core(bpu_core_hw_inst_t *core_inst, struct bpu_core *c
 	//coverity[misra_c_2012_rule_21_15_violation:SUPPRESS] ## violation reason SYSSW_V_21.15_01
 	memcpy(fw_mem_addr + split_pos, fw_spu->data, fw_spu->size);
 #else
-	apm_size = load_file_to_addr("/usr/lib/firmware/bpu_apm.bin", fw_mem_addr);
+	apm_size = load_file_to_addr("/system/lib/firmware/bpu_apm.bin", fw_mem_addr);
 	if (apm_size < 0) {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
 		bpu_dev_err(core, "Unable open bpu apm fw(%d)\n", apm_size);
@@ -338,7 +339,7 @@ static int32_t load_fw_to_core(bpu_core_hw_inst_t *core_inst, struct bpu_core *c
 	}
 #ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS] ## violation reason SYSSW_V_18.4_01
-	spu_size = load_file_to_addr("/usr/lib/firmware/bpu_spu.bin", fw_mem_addr + split_pos);
+	spu_size = load_file_to_addr("/system/lib/firmware/bpu_spu.bin", fw_mem_addr + split_pos);
 	if (spu_size < 0) {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
 		bpu_dev_err(core, "Unable open bpu spu fw(%d)\n", spu_size);

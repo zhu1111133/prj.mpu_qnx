@@ -1815,7 +1815,7 @@ static uint32_t hsm_km_key_export_raw(struct hsm_km_param *param)
 		return res;
 	}
 
-#ifdef DDR_CACHE_COHERENCY
+#if defined(PLATFORM_FLAVOR_j6b)
 	cache_operation(TEE_CACHECLEAN,
 		param->key_obj->attr.exenc_key.com_key_buf.data,
 		param->key_obj->attr.exenc_key.com_key_buf.length);
@@ -1872,7 +1872,7 @@ static uint32_t hsm_km_key_export_raw(struct hsm_km_param *param)
 	}
 
 	if(req_msg.Result == HSM_RSP_OK) {
-#ifdef DDR_CACHE_COHERENCY
+#if defined(PLATFORM_FLAVOR_j6b)
 		cache_operation(TEE_CACHEINVALIDATE, va_addr, hsm_req->KeyContainer.KeyContainerLen);
 #endif
 		memcpy((void *)param->data_addr, va_addr, hsm_req->KeyContainer.KeyContainerLen);

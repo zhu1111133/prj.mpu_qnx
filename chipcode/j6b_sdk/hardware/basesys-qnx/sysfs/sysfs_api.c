@@ -3,6 +3,8 @@
 #include "sysfs_api.h"
 #include "osal.h"
 
+#define SYSFS_THREAD_STACK_SIZE (32 * 1024)
+
 #define ROUNDUP(s,n) (((n) & ((s)-1U)) ? ((n) | ((s)-1U)) + 1U : (n))
 
 //coverity[HIS_CYCLE:SUPPRESS],  ## violation reason SYSSW_V_HIS_CYCLE_01
@@ -859,6 +861,7 @@ void* os_sysfs_handle(void* arg)
 int32_t os_sysfs_init(struct sysfs *sys)
 {
 	int32_t ret;
+	pthread_attr_t pattr;
 
 	if (sys == NULL) {
 		return -EINVAL;
@@ -868,8 +871,17 @@ int32_t os_sysfs_init(struct sysfs *sys)
 	osal_list_head_init(&sys->head);
 	sys->done = NULL;
 
-	ret = pthread_create(&sys->thd, NULL, os_sysfs_handle, sys);
+	ret = pthread_attr_init(&pattr);
+	if (ret != 0) {
+		osal_pr_err("failed to init pthread attr, ret %d\n", ret);
+		return ret;
+	}
+
+	pthread_attr_setstacksize(&pattr, SYSFS_THREAD_STACK_SIZE);
+
+	ret = pthread_create(&sys->thd, &pattr, os_sysfs_handle, sys);
 	if (ret < 0) {
+		osal_pr_err("Sysfs %s create thread failed, ret %d\n", sys->path, ret);
 		return ret;
 	}
 

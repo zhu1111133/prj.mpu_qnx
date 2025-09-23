@@ -5,6 +5,9 @@ OUT_DIR = ${MODULE_OUT_DIR}/src/ota_tool
 OBJ = ota_tool
 OBJ_OUT = ${OUT_DIR}/${OBJ}
 
+ifeq ($(HB_PKG_LIBSSL_VERSION), 1.1.1)
+CFLAGS += -DCONFIG_OPENSSL_VERSION_1
+endif
 CFLAGS += -Wall
 CFLAGS += -DSIGN_PUBKEY_FILE="\"/usr/hobot/share/ota/public_key.pem\""
 CXXFLAGS += -Wall

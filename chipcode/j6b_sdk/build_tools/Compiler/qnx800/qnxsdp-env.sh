@@ -31,7 +31,7 @@ PATH=$QNX_HOST/usr/bin:$QNX_CONFIGURATION/bin:$QNX_BASE/jre/bin:$QNX_BASE/host/c
 #If you using python for something else and need it, comment out this line
 PYTHONDONTWRITEBYTECODE=1
 #This is unset to prevent using python distribution which is not shipped with sdp
-# unset PYTHONPATH
+#unset PYTHONPATH
 
 export QNX_TARGET QNX_HOST QNX_CONFIGURATION QNX_CONFIGURATION_EXCLUSIVE MAKEFLAGS PATH PYTHONDONTWRITEBYTECODE
 

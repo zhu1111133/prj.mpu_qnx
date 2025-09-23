@@ -49,7 +49,7 @@
     <title>3.12.2. 概览</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -401,7 +401,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource及EcuC用户手册</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
       
     
     </li>
@@ -503,7 +503,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -572,7 +593,7 @@
 </li>
 <li><p>SPI外设只支持MSB;</p></li>
 <li><p>SPI SpiCsPolarity和spitimeclk2c都不支持配置，SpiCsPolarity默认为低电平有效。</p></li>
-<li><p>SPI SpiCsToggleEnable配置使能后，Spi传输完一个frame后，会拉高CS引脚，仅支持TRAILING模式，LEADING模式不支持。</p></li>
+<li><p>SPI SpiCsToggleEnable配置使能后，SPI传输完一个frame后，会拉高CS引脚，仅支持TRAILING模式，LEADING模式不支持。</p></li>
 <li><p>SPI DMA模式相对于非DMA模式，消耗CPU负载更低。</p></li>
 <li><p>当SPI采用非DMA方式发送数据时，若系统负载比较大，会因为SPI中断响应不及时导致SPI FIFO未能及时写入，从而导致CS引脚短暂拉高，此时推荐采用DMA模式。</p></li>
 <li><p>如果使用场景是多个Sequence使用同一个SPI IP进行异步传输，且Sequence之间并没有传输完成先后顺序，则会存在Sequence传输排队的现象，此时需要在SchM_Spi.c文件中实现关中断临界区保护。</p></li>
@@ -601,28 +622,28 @@
 <li><p>McalCdd/Spi/src/Spi_Lld.h</p></li>
 <li><p>McalCdd/Spi/src/Spi.c</p></li>
 <li><p>McalCdd/Spi/src/Spi_Lld.c</p></li>
-<li><p>McalCdd/Common/Register/Spi_Register.h</p></li>
+<li><p>McalCdd/Common/Register/inc/Spi_Register.h</p></li>
 <li><p>Platform/Schm/SchM_Spi.h</p></li>
 </ul>
 </li>
 <li><p>SPI Generated Files:</p>
 <ul>
-<li><p>Config/McalCdd/gen/inc/Spi_Cfg.h</p></li>
-<li><p>Config/McalCdd/gen/inc/Spi_PBcfg.h</p></li>
-<li><p>Config/McalCdd/gen/src/Spi_PBcfg.c</p></li>
+<li><p>Config/McalCdd/gen/Spi/inc/Spi_Cfg.h</p></li>
+<li><p>Config/McalCdd/gen/Spi/inc/Spi_PBcfg.h</p></li>
+<li><p>Config/McalCdd/gen/Spi/src/Spi_PBcfg.c</p></li>
 </ul>
 </li>
 </ul>
 </section>
 <section id="id6">
 <h3 id="id6"><span class="section-number">3.12.2.3.2. </span>文件关系图<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/FileDiagram4.png" class="align-center" src="../../../_images/FileDiagram4.png"/>
+<img alt="../../../_images/FileDiagram1.png" class="align-center" src="../../../_images/FileDiagram1.png"/>
 </section>
 </section>
 <section id="id7">
 <h2 id="id7"><span class="section-number">3.12.2.4. </span>描述<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
 <p>SPI子系统即SPI Driver，SPI子系统它抽象了SPI硬件的差异，向上层提供统一的SPI API。</p>
-<img alt="../../../_images/overview6.png" class="align-center" src="../../../_images/overview6.png"/>
+<img alt="../../../_images/overview1.png" class="align-center" src="../../../_images/overview1.png"/>
 </section>
 </section>
 

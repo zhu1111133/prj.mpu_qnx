@@ -49,7 +49,7 @@
     <title>3.21.5. Integration Guide</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -337,7 +337,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
       
     
     </li>
@@ -425,15 +425,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#eb-configurations" class="md-nav__link">3.21.5.1. EB Configurations</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#general-page" class="md-nav__link">3.21.5.1.1. General Page</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#config-variant-post-build-variant-used" class="md-nav__link">3.21.5.1.1.1. Config Variant & Post Build Variant Used</a>
-        </li>
-        <li class="md-nav__item"><a href="#generalconfiguration" class="md-nav__link">3.21.5.1.1.2. GeneralConfiguration</a>
-        </li>
-        <li class="md-nav__item"><a href="#i2cglobalconfig" class="md-nav__link">3.21.5.1.1.3. I2cGlobalConfig</a>
-        </li></ul>
-            </nav>
+        <li class="md-nav__item"><a href="#general-page" class="md-nav__link">3.21.5.1.1. General Page</a>
         </li>
         <li class="md-nav__item"><a href="#i2cecucpartitionref-page" class="md-nav__link">3.21.5.1.2. I2cEcucPartitionRef Page</a>
         </li>
@@ -526,7 +518,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -548,15 +561,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#eb-configurations" class="md-nav__link">3.21.5.1. EB Configurations</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#general-page" class="md-nav__link">3.21.5.1.1. General Page</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#config-variant-post-build-variant-used" class="md-nav__link">3.21.5.1.1.1. Config Variant & Post Build Variant Used</a>
-        </li>
-        <li class="md-nav__item"><a href="#generalconfiguration" class="md-nav__link">3.21.5.1.1.2. GeneralConfiguration</a>
-        </li>
-        <li class="md-nav__item"><a href="#i2cglobalconfig" class="md-nav__link">3.21.5.1.1.3. I2cGlobalConfig</a>
-        </li></ul>
-            </nav>
+        <li class="md-nav__item"><a href="#general-page" class="md-nav__link">3.21.5.1.1. General Page</a>
         </li>
         <li class="md-nav__item"><a href="#i2cecucpartitionref-page" class="md-nav__link">3.21.5.1.2. I2cEcucPartitionRef Page</a>
         </li>
@@ -601,8 +606,9 @@
 <h2 id="eb-configurations"><span class="section-number">3.21.5.1. </span>EB Configurations<a class="headerlink" href="#eb-configurations" title="Link to this heading">¶</a></h2>
 <section id="general-page">
 <h3 id="general-page"><span class="section-number">3.21.5.1.1. </span>General Page<a class="headerlink" href="#general-page" title="Link to this heading">¶</a></h3>
-<section id="config-variant-post-build-variant-used">
-<h4 id="config-variant-post-build-variant-used"><span class="section-number">3.21.5.1.1.1. </span>Config Variant &amp; Post Build Variant Used<a class="headerlink" href="#config-variant-post-build-variant-used" title="Link to this heading">¶</a></h4>
+<ol class="arabic simple">
+<li><p>Config Variant &amp; Post Build Variant Used</p></li>
+</ol>
 <ul class="simple">
 <li><p>It specifies the stage of generating configuration files: pre-compilation, link-time, or post-compilation. Valid configuration items:</p></li>
 </ul>
@@ -614,30 +620,31 @@
 <li><p>The following figure shows an example:</p></li>
 </ul>
 <img alt="../../../_images/EB_011.png" class="align-center" src="../../../_images/EB_011.png"/>
-</section>
-<section id="generalconfiguration">
-<h4 id="generalconfiguration"><span class="section-number">3.21.5.1.1.2. </span>GeneralConfiguration<a class="headerlink" href="#generalconfiguration" title="Link to this heading">¶</a></h4>
+<ol class="arabic simple" start="2">
+<li><p>GeneralConfiguration</p></li>
+</ol>
 <img alt="../../../_images/EB_021.png" class="align-center" src="../../../_images/EB_021.png"/>
 <ul class="simple">
-<li><p>Provide I2c VersionInfo Api: Specifies whether to provide the I2C version API.</p></li>
+<li><p>Provide I2c VersionInfo Api: Specifies whether to provide the I2c version API.</p></li>
 <li><p>I2c Development Error Detection: Error detection support.</p></li>
 <li><p>I2c Enable User Mode Suppor: Enables user mode (reserved macro).</p></li>
-<li><p>I2cMulticoreSupport: Support for multicore environments.</p></li>
+<li><p>I2c Multicore Support: Support for multicore environments.</p></li>
+<li><p>I2c Dma Support：Support for DMA.</p></li>
+<li><p>I2c Deadlock Inside Recovery Support：Automatic recovery support in case of bus deadlock.</p></li>
 </ul>
-</section>
-<section id="i2cglobalconfig">
-<h4 id="i2cglobalconfig"><span class="section-number">3.21.5.1.1.3. </span>I2cGlobalConfig<a class="headerlink" href="#i2cglobalconfig" title="Link to this heading">¶</a></h4>
+<ol class="arabic simple" start="3">
+<li><p>I2cGlobalConfig</p></li>
+</ol>
 <ul class="simple">
 <li><p>Use the default configurations. The following figure shows an example:</p></li>
 </ul>
 <img alt="../../../_images/EB_031.png" class="align-center" src="../../../_images/EB_031.png"/>
 </section>
-</section>
 <section id="i2cecucpartitionref-page">
 <h3 id="i2cecucpartitionref-page"><span class="section-number">3.21.5.1.2. </span>I2cEcucPartitionRef Page<a class="headerlink" href="#i2cecucpartitionref-page" title="Link to this heading">¶</a></h3>
 <img alt="../../../_images/EB_041.png" class="align-center" src="../../../_images/EB_041.png"/>
 <ul class="simple">
-<li><p>I2cEcucPartitionRef: Partition-related, currently not a focus.</p></li>
+<li><p>I2cEcucPartitionRef: Related to multi-core configuration, refer to <a class="reference internal" href="#section-i2c-multicore"><span class="std std-ref">I2c Multicore set</span></a>.</p></li>
 </ul>
 </section>
 <section id="i2cchannel-page">
@@ -645,9 +652,9 @@
 <img alt="../../../_images/EB_051.png" class="align-center" src="../../../_images/EB_051.png"/>
 <ul class="simple">
 <li><p>I2c Channel ID: Identification ID.</p></li>
-<li><p>I2c Hardware channel: Physical channel corresponding to each specific I2C instance.</p></li>
+<li><p>I2c Hardware channel: Physical channel corresponding to each specific I2c instance.</p></li>
 <li><p>I2c Master/Slave configuration: Selection between Master or Slave mode.</p></li>
-<li><p>I2c Address Mode: Selection of I2C address mode, either 7-bit or 10-bit addressing.</p></li>
+<li><p>I2c Address Mode: Selection of I2c address mode, either 7-bit or 10-bit addressing.</p></li>
 <li><p>I2c Speed Mode: Selection among four speed modes.</p></li>
 <li><p>I2c Slave Address: In Slave mode, a Slave address must be configured for communication with other Masters.</p></li>
 </ul>
@@ -656,17 +663,17 @@
 <h3 id="publishedinformation-page"><span class="section-number">3.21.5.1.4. </span>PublishedInformation Page<a class="headerlink" href="#publishedinformation-page" title="Link to this heading">¶</a></h3>
 <img alt="../../../_images/EB_061.png" class="align-center" src="../../../_images/EB_061.png"/>
 <ul class="simple">
-<li><p>I2C version information descriptions.</p></li>
+<li><p>I2c version information descriptions.</p></li>
 </ul>
 </section>
 </section>
 <section id="initialization-and-scheduling">
 <h2 id="initialization-and-scheduling"><span class="section-number">3.21.5.2. </span>Initialization and Scheduling<a class="headerlink" href="#initialization-and-scheduling" title="Link to this heading">¶</a></h2>
-<p>The initialization of general I/O pins is outside the scope of the I2C driver and should be performed first by the PORT driver. Once the I/O initialization is complete, the I2C driver can be used. The I2C driver initialization function is <cite>I2c_Init(…)</cite>.</p>
+<p>The initialization of general I/O pins is outside the scope of the I2c driver and should be performed first by the PORT driver. Once the I/O initialization is complete, the I2c driver can be used. The I2c driver initialization function is <cite>I2c_Init(…)</cite>.</p>
 </section>
 <section id="timing-diagrams">
 <h2 id="timing-diagrams"><span class="section-number">3.21.5.3. </span>Timing Diagrams<a class="headerlink" href="#timing-diagrams" title="Link to this heading">¶</a></h2>
-<p>The figures below illustrate the timing for I2C tasks, synchronous transfers, and asynchronous transfers.</p>
+<p>The figures below illustrate the timing for I2c tasks, synchronous transfers, and asynchronous transfers.</p>
 <section id="task-timing">
 <h3 id="task-timing"><span class="section-number">3.21.5.3.1. </span>Task Timing<a class="headerlink" href="#task-timing" title="Link to this heading">¶</a></h3>
 <img alt="../../../_images/EB_071.png" class="align-center" src="../../../_images/EB_071.png"/>
@@ -677,7 +684,7 @@
 </section>
 <section id="asynchronous-transfer-task-timing">
 <h3 id="asynchronous-transfer-task-timing"><span class="section-number">3.21.5.3.3. </span>Asynchronous Transfer Task Timing<a class="headerlink" href="#asynchronous-transfer-task-timing" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_091.png" class="align-center" src="../../../_images/EB_091.png"/>
+<img alt="../../../_images/EB_09.png" class="align-center" src="../../../_images/EB_09.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -750,8 +757,9 @@ every reset.</p></td>
 </table>
 </section>
 <section id="multicore-support">
-<h2 id="multicore-support"><span class="section-number">3.21.5.5. </span>Multicore Support<a class="headerlink" href="#multicore-support" title="Link to this heading">¶</a></h2>
-<p>The I2C module supports multi-core configuration and allows pin mapping to an Ecuc partition through the <cite>I2cEcucPartionRef</cite> configuration. When multi-core is enabled:</p>
+<span id="section-i2c-multicore"></span><h2 id="multicore-support"><span class="section-number">3.21.5.5. </span>Multicore Support<a class="headerlink" href="#multicore-support" title="Link to this heading">¶</a></h2>
+<p>This feature relies on the EcuC module, please refer to <a class="reference internal" href="../resource_ecuc/mcu_mcallcdd_resource_ecuc_0_introduction_en.html#section-resource-ecuc"><span class="std std-ref">Resource and EcuC User Manual</span></a> to configure the module first.</p>
+<p>The I2c module supports multi-core configuration and allows pin mapping to an Ecuc partition through the <cite>I2cEcucPartionRef</cite> configuration. When multi-core is enabled:</p>
 <ul class="simple">
 <li><p>Internally, the module will use the CoreId returned by API <cite>I2c_GetCoreID()</cite> to return the running core ID.</p></li>
 <li><p>If DET error reporting is enabled, the module will check whether the current resource is available on the core.</p></li>
@@ -761,15 +769,15 @@ every reset.</p></td>
 - Reference at least one Ecuc partition in the <cite>I2cEcucPartitionRef</cite> list.</p>
 <p>To configure the Ecuc partition:
 1. Add a Partition in the Ecuc module.
-2. Add the corresponding Partition in the <cite>I2cEcucPartionRef</cite> of the I2C module. The example below includes Partition 0 and Partition 1, meaning that the I2C initialization function can be executed on either Core 0 or Core 1.</p>
+2. Add the corresponding Partition in the <cite>I2cEcucPartionRef</cite> of the I2c module. The example below includes Partition 0 and Partition 1, meaning that the I2c initialization function can be executed on either Core 0 or Core 1.</p>
 <img alt="../../../_images/i2c_multicore_0.png" class="align-center" src="../../../_images/i2c_multicore_0.png"/>
 <ol class="arabic simple" start="3">
-<li><p>Add the corresponding Partition in the <cite>I2cChannelEcucPartionRef</cite> of the I2C module. The example below adds Partition 0, meaning that the communication interface of this I2C bus can only be called on Core 0.</p></li>
+<li><p>Add the corresponding Partition in the <cite>I2cChannelEcucPartionRef</cite> of the I2c module. The example below adds Partition 0, meaning that the communication interface of this I2c bus can only be called on Core 0.</p></li>
 </ol>
 <img alt="../../../_images/i2c_multicore_1.png" class="align-center" src="../../../_images/i2c_multicore_1.png"/>
 <p>If an asynchronous interface of a certain bus needs to be assigned to another core, its interrupt must also be assigned to the core using it.</p>
-<p>The MCU has four I2C channels, each with a dedicated interrupt. The interrupt numbers are 64, 65, 66, and 67. For example, if I2C 7 needs to be used on Core 1, interrupt number 65 must be assigned to Core 1 in the OS tool.</p>
-<p>Additionally, the I2C asynchronous interface is recommended to be used on only one core.</p>
+<p>The MCU has four I2c channels, each with a dedicated interrupt. The interrupt numbers are 64, 65, 66, and 67. For example, if I2c 7 needs to be used on Core 1, interrupt number 65 must be assigned to Core 1 in the OS tool.</p>
+<p>Additionally, the I2c asynchronous interface is recommended to be used on only one core.</p>
 </section>
 <section id="others">
 <h2 id="others"><span class="section-number">3.21.5.6. </span>Others<a class="headerlink" href="#others" title="Link to this heading">¶</a></h2>
@@ -824,7 +832,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

@@ -461,12 +461,6 @@ Int32 vdi_release(Int32 core_idx)
 		return 0;
 	}
 
-#ifdef USE_ION
-	if (vdi->ion_fd >= 0) {
-		(void)hb_mem_module_close();
-	}
-#endif
-
 	if (vdi->vdb_register.virt_addr) {
 #ifdef __linux__
 		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
@@ -527,6 +521,12 @@ Int32 vdi_release(Int32 core_idx)
 		vdi_munmap_instance_pool((uint64_t)vdi->pvip, tmp_size, vdi->shm_fd_instance_pool);
 #endif	/* end of __linux__ */
 	}
+
+#ifdef USE_ION
+	if (vdi->ion_fd >= 0) {
+		(void)hb_mem_module_close();
+	}
+#endif
 	(void)close(vdi->vpu_fd);
 	osal_memset(vdi, 0x00, sizeof(vdi_info_t));
 	vdi->vpu_fd = -1;

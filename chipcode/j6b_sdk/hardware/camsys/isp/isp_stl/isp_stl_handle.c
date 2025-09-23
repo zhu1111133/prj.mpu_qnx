@@ -103,8 +103,9 @@ static HB_BOOL isp_hw_fault_reg_check(uint32_t hw_id, uint32_t slot_id, isp_hw_c
 				}
 
 				if ((HB_FALSE == p_isp_ctx->slot_start ) || (p_isp_ctx->isp_cim_stop_state == HB_TRUE)){
-					LOG_PR_INFO("[hw%d][slot%d] %s : status(slot_start= %d, lost_fe_end=%d), donot report fusa, fchm_err_code = %d,name:%-64s", hw_id, slot_id,
-						module_id_name[module_id], p_isp_ctx->slot_start, p_isp_ctx->isp_cim_stop_state, p_hw_ctx->fchm_err_code, fault_status_to_str(status ));
+					LOG_PR_INFO("[hw%d][slot%d]%s: status(%d, %d, %d), no need report diag",
+						    hw_id, slot_id, module_id_name[module_id], p_isp_ctx->slot_start,
+						    p_isp_ctx->isp_cim_stop_state, status);
 					return HB_FALSE;
 				}
 

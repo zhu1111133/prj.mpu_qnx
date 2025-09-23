@@ -824,6 +824,7 @@ allow videosys_t self:ability {
     smmu/attach
     smmu/target
     channel_connect:regmap_t
+    signal:9,15
 };
 
 # === Rules for type watchdog_t ============

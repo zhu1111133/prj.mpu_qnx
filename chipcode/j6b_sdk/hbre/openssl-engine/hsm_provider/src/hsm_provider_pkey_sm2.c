@@ -15,9 +15,11 @@ static OSSL_FUNC_signature_sign_fn sm2_sign;
 static OSSL_FUNC_signature_verify_fn sm2_verify;
 static OSSL_FUNC_signature_verify_recover_fn sm2_verify_recover;
 static OSSL_FUNC_signature_digest_sign_init_fn sm2_digest_sign_init;
+static OSSL_FUNC_signature_digest_sign_fn sm2_digest_sign;
 static OSSL_FUNC_signature_digest_sign_update_fn sm2_digest_signverify_update;
 static OSSL_FUNC_signature_digest_sign_final_fn sm2_digest_sign_final;
 static OSSL_FUNC_signature_digest_verify_init_fn sm2_digest_verify_init;
+static OSSL_FUNC_signature_digest_verify_fn sm2_digest_verify;
 static OSSL_FUNC_signature_digest_verify_update_fn sm2_digest_signverify_update;
 static OSSL_FUNC_signature_digest_verify_final_fn sm2_digest_verify_final;
 static OSSL_FUNC_signature_freectx_fn sm2_freectx;
@@ -30,6 +32,8 @@ static OSSL_FUNC_signature_get_ctx_md_params_fn sm2_get_ctx_md_params;
 static OSSL_FUNC_signature_gettable_ctx_md_params_fn sm2_gettable_ctx_md_params;
 static OSSL_FUNC_signature_set_ctx_md_params_fn sm2_set_ctx_md_params;
 static OSSL_FUNC_signature_settable_ctx_md_params_fn sm2_settable_ctx_md_params;
+
+static void hsm_provider_pkey_sm2_cleanup(void *vpsm2ctx);
 
 /**
  * @NO{S06EXXCXXU}
@@ -70,9 +74,97 @@ static void *sm2_newctx(void *provctx, const char *propq)
 /**
  * @NO{S06EXXCXXU}
  * @ASIL{QM}
+ * @brief Sm2 deal params
+ *
+ * @param[in] actx: The context of new sm2
+ * @param[in] params: The input params
+ *
+ * @retval 1: success* @retval others: fail
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static int sm2_deal_params(PROV_SM2_CTX *actx, const OSSL_PARAM params[])
+{
+    const OSSL_PARAM *p;
+    size_t max_len = INT_MAX;
+    size_t sz = 0;
+    void *vp = NULL;
+
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_PRIV_KEY);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(&actx->hsm_sm2.keyid, vp, sz);
+        free_vp(&vp);
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_HSM_ECC_SM2_UID);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+        if (sz > 0) {
+            if (actx->hsm_sm2.sm2_ctx.id != NULL) {
+                OPENSSL_free(actx->hsm_sm2.sm2_ctx.id);
+                actx->hsm_sm2.sm2_ctx.id = NULL;
+                actx->hsm_sm2.sm2_ctx.id_len = 0;
+                actx->hsm_sm2.sm2_ctx.id_set = 0;
+            }
+            //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+            //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+            actx->hsm_sm2.sm2_ctx.id = OPENSSL_malloc(sz);
+            if (actx->hsm_sm2.sm2_ctx.id == NULL) {
+                Log_Error("[%s:%d] malloc sm2 id failed\n", __func__, __LINE__);
+                return 0;
+            }
+            //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+            memcpy(actx->hsm_sm2.sm2_ctx.id, vp, sz);
+            //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+            actx->hsm_sm2.sm2_ctx.id_len = sz;
+            actx->hsm_sm2.sm2_ctx.id_set = 1;
+            free_vp(&vp);
+        }
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_DIGEST);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(actx->dgst, vp, sz);
+        actx->dgst_set = 1;
+        free_vp(&vp);
+    }
+
+    return 1;
+}
+
+/**
+ * @NO{S06EXXCXXU}
+ * @ASIL{QM}
  * @brief Sm2 signverify init
  *
  * @param[in] vpsm2ctx: The context of new sm2
+ * @param[in] mdname: The dgname object
  * @param[in] vsm2: The key of new sm2
  * @param[in] params: The input params
  * @param[in] mode: sign/verfy mode
@@ -87,20 +179,20 @@ static void *sm2_newctx(void *provctx, const char *propq)
  * @callergraph
  * @design
  */
-static int hsm_provider_pkey_ec_signverify_init(void *vpsm2ctx, void *vsm2, const OSSL_PARAM params[], uint32_t mode)
+static int hsm_provider_pkey_ec_signverify_init(void *vpsm2ctx, const char *mdname, void *vsm2,
+                                                const OSSL_PARAM params[], uint32_t mode)
 {
 	hsm_asym_sm2 *hsm_sm2;
-	uint32_t ecc_algo;
-	hb_akcipher_config akcipher_config;
-    key_serial_t keyid;
 	int ret;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     PROV_SM2_CTX *actx = (PROV_SM2_CTX *)vpsm2ctx;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     HSM_SM2_KEY *hsm_sm2_key = (HSM_SM2_KEY *)vsm2;
     const char *dgname = "SM3";
-    if (1 == hsm_sm2_key->dgst_set) {
-        dgname = (const char *)hsm_sm2_key->dgst;
+
+    if (NULL == actx) {
+        Log_Error("[%s:%d] rsa sign init failed\n", __func__, __LINE__);
+        return 0;
     }
 
     hsm_sm2 = &actx->hsm_sm2;
@@ -118,26 +210,28 @@ static int hsm_provider_pkey_ec_signverify_init(void *vpsm2ctx, void *vsm2, cons
         hsm_sm2->sm2_ctx.id_len = hsm_sm2_key->sm2_key.sm2_ctx.id_len;
         hsm_sm2->sm2_ctx.id_set = 1;
     }
-    ecc_algo = TA_ALG_SM2_DSA_SM3;
+	hsm_sm2->algo = TA_ALG_SM2_DSA_SM3;
     hsm_sm2->nid = NID_sm2;
-	keyid = hsm_sm2->keyid;
-	hsm_sm2->algo = ecc_algo;
+    actx->mode = mode;
+
+    ret = sm2_deal_params(actx, params);
+    if (1 != ret) {
+        Log_Error("[%s:%d] cmac deal params failed\n", __func__, __LINE__);
+        return 0;
+    }
+
+    if (1 == hsm_sm2_key->dgst_set) {
+        dgname = (const char *)hsm_sm2_key->dgst;
+    } else if (1 == actx->dgst_set) {
+        dgname = (const char *)actx->dgst;
+    } else {
+        if (mdname != NULL) {
+            dgname = mdname;
+        }
+    }
+
     hsm_sm2->md = EVP_MD_fetch(NULL, dgname, NULL);
 	assert(hsm_sm2->md != NULL);
-
-	memset(&akcipher_config, 0, sizeof(akcipher_config));
-	akcipher_config.key = (uint8_t *)&keyid;
-	akcipher_config.keylen = (uint32_t)sizeof(keyid);
-	akcipher_config.mode = mode;
-	akcipher_config.algo = ecc_algo;
-
-	ret = (int)hb_akcipher_init(&hsm_sm2->context, &akcipher_config);
-	if (ret) {
-		Log_Error("init ec sign fail with error code 0x%x\n", ret);
-		return 0;
-	}
-
-	hsm_sm2->flag = HSM_CRYPTO_CTX_FLAG_INIT_DONE;
 
 	return 1;
 }
@@ -165,7 +259,7 @@ static int sm2_sign_init(void *vpsm2ctx, void *vsm2, const OSSL_PARAM params[])
 {
     int ret = 0;
 
-    ret = hsm_provider_pkey_ec_signverify_init(vpsm2ctx, vsm2, params, EN_MODE_SIGN);
+    ret = hsm_provider_pkey_ec_signverify_init(vpsm2ctx, NULL, vsm2, params, EN_MODE_SIGN);
     if (0 == ret) {
         Log_Error("[%s:%d] sm2 sign init fail\n", __func__, __LINE__);
         return 0;
@@ -318,6 +412,49 @@ static void hsm_provider_pkey_ec_set_params(struct hb_akcipher_params *param, hs
 /**
  * @NO{S06EXXCXXU}
  * @ASIL{QM}
+ * @brief Sm2 sign verify pre init
+ *
+ * @param[in] actx: The context of new sm2
+ *
+ * @retval 1: success* @retval others: fail
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static int hsm_sm2_signverify_pre_init(PROV_SM2_CTX *actx)
+{
+    int ret;
+	hsm_asym_sm2 *hsm_sm2 = &actx->hsm_sm2;
+	hb_akcipher_config akcipher_config;
+
+    if ((hsm_sm2->flag & HSM_CRYPTO_CTX_FLAG_INIT_DONE) == 0U) {
+        memset(&akcipher_config, 0, sizeof(akcipher_config));
+        akcipher_config.key = (uint8_t *)&hsm_sm2->keyid;
+        akcipher_config.keylen = (uint32_t)sizeof(hsm_sm2->keyid);
+        akcipher_config.mode = actx->mode;
+        akcipher_config.algo = hsm_sm2->algo;
+
+        ret = (int)hb_akcipher_init(&hsm_sm2->context, &akcipher_config);
+        if (ret) {
+            Log_Error("init ec sign fail with error code 0x%x\n", ret);
+            return 0;
+        }
+
+        hsm_sm2->flag |= HSM_CRYPTO_CTX_FLAG_INIT_DONE;
+    }
+
+    return 1;
+
+}
+
+/**
+ * @NO{S06EXXCXXU}
+ * @ASIL{QM}
  * @brief Sm2 sign
  *
  * @param[in] vpsm2ctx: The context of new sm2
@@ -348,15 +485,14 @@ static int hsm_provider_pkey_ec_sign(void *vpsm2ctx,
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     PROV_SM2_CTX *actx = (PROV_SM2_CTX *)vpsm2ctx;
 
-	if (vpsm2ctx == NULL || siglen == NULL || tbslen == 0U) {
-		Log_Error("null parameter %p %p %ld\n", vpsm2ctx, siglen, tbslen);
-		return -1;
-	}
+    ret = hsm_sm2_signverify_pre_init(actx);
+    if (1 != ret) {
+        Log_Error("[%s:%d] sm2 sign pre init failed\n", __func__, __LINE__);
+        return 0;
+    }
 
     hsm_sm2 = &actx->hsm_sm2;
-
 	hsm_provider_pkey_ec_set_params(&akcipher_param, hsm_sm2);
-
 	ret = (int)hb_akcipher_sign(&hsm_sm2->context, &akcipher_param, tbs, tbslen, signature_bin, &signature_bin_length);
 	if (ret != (int)TEEC_SUCCESS && ret != (int)TEEC_ERROR_SHORT_BUFFER) {
 		Log_Error("ecc sign fail with error code 0x%x\n", ret);
@@ -371,7 +507,6 @@ static int hsm_provider_pkey_ec_sign(void *vpsm2ctx,
 
 	return 1;
 }
-
 
 /**
  * @NO{S06EXXCXXU}
@@ -400,11 +535,22 @@ static int sm2_sign(void *vpsm2ctx, unsigned char *sig, size_t *siglen,
 {
     int ret = 0;
 
+    if (vpsm2ctx == NULL || siglen == NULL || tbslen == 0U) {
+		Log_Error("null parameter %p %p %ld\n", vpsm2ctx, siglen, tbslen);
+		return -1;
+	}
+
+    if (sig == NULL && siglen != NULL) {
+        *siglen = HSM_SM2_MAX_SIGNATURE_LENGTH;
+        return 1;
+    }
+
     ret = hsm_provider_pkey_ec_sign(vpsm2ctx, sig, siglen, tbs, tbslen);
     if (0 == ret) {
         Log_Error("[%s:%d] sm2 sign  fail\n", __func__, __LINE__);
         return 0;
     }
+    hsm_provider_pkey_sm2_cleanup(vpsm2ctx);
 	return 1;
 }
 
@@ -434,6 +580,9 @@ static int sm2_digest_sign(void *vpsm2ctx, unsigned char *sig,
                         size_t *siglen, size_t sigsize,
                         const unsigned char *tbs, size_t tbslen)
 {
+#if 0
+    return sm2_sign(vpsm2ctx, sig, siglen, sigsize, tbs, tbslen);
+#else
     int ret;
     unsigned char digest[64] = {0};
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
@@ -441,6 +590,17 @@ static int sm2_digest_sign(void *vpsm2ctx, unsigned char *sig,
 	hsm_asym_sm2 *hsm_sm2;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     PROV_SM2_CTX *actx = (PROV_SM2_CTX *)vpsm2ctx;
+
+    if (vpsm2ctx == NULL || siglen == NULL || tbslen == 0U) {
+		Log_Error("null parameter %p %p %ld\n", vpsm2ctx, siglen, tbslen);
+		return 0;
+	}
+
+    if (sig == NULL && siglen != NULL) {
+        *siglen = HSM_SM2_MAX_SIGNATURE_LENGTH;
+        return 1;
+    }
+
     hsm_sm2 = &actx->hsm_sm2;
     ret = EVP_Digest(tbs, tbslen, digest, &dLen, hsm_sm2->md, NULL);
     if (ret != 1) {
@@ -454,7 +614,10 @@ static int sm2_digest_sign(void *vpsm2ctx, unsigned char *sig,
         return 0;
     }
 
+    hsm_provider_pkey_sm2_cleanup(vpsm2ctx);
+
     return 1;
+#endif
 }
 
 static int sm2_verify_recover_init(void *vpsm2ctx, void *vsm2,
@@ -497,7 +660,7 @@ static int sm2_verify_init(void *vpsm2ctx, void *vsm2,
 {
     int ret = 0;
 
-    ret = hsm_provider_pkey_ec_signverify_init(vpsm2ctx, vsm2, params, EN_MODE_VERIFY);
+    ret = hsm_provider_pkey_ec_signverify_init(vpsm2ctx, NULL, vsm2, params, EN_MODE_VERIFY);
     if (0 == ret) {
         Log_Error("[%s:%d] sm2 sign init fail\n", __func__, __LINE__);
         return 0;
@@ -853,15 +1016,14 @@ static int hsm_provider_pkey_ec_verify(void *vpsm2ctx,
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     PROV_SM2_CTX *actx = (PROV_SM2_CTX *)vpsm2ctx;
 
-	if (vpsm2ctx == NULL || sig == NULL || siglen == 0U || tbs == NULL || tbslen == 0U) {
-		Log_Error("null parameter %p %p %ld %p %ld\n", vpsm2ctx, sig, siglen, tbs, tbslen);
-		return 0;
-	}
+    ret = hsm_sm2_signverify_pre_init(actx);
+    if (1 != ret) {
+        Log_Error("[%s:%d] sm2 verify pre init failed\n", __func__, __LINE__);
+        return 0;
+    }
 
     hsm_sm2 = &actx->hsm_sm2;
-
 	hsm_provider_pkey_ec_set_params(&akcipher_param, hsm_sm2);
-
 	ret = hsm_provider_pkey_ec_decode_signature(hsm_sm2->nid, sig, siglen, signature_bin, &signature_bin_length);
 	if (ret != 1) {
 		Log_Error("convert ecc signature to raw fail\n");
@@ -904,11 +1066,17 @@ static int sm2_verify(void *vpsm2ctx, const unsigned char *sig, size_t siglen,
 {
     int ret = 0;
 
+    if (vpsm2ctx == NULL || sig == NULL || siglen == 0U || tbs == NULL || tbslen == 0U) {
+		Log_Error("null parameter %p %p %ld %p %ld\n", vpsm2ctx, sig, siglen, tbs, tbslen);
+		return 0;
+	}
+
     ret = hsm_provider_pkey_ec_verify(vpsm2ctx, sig, siglen, tbs, tbslen);
     if (0 == ret) {
         Log_Error("[%s:%d] sm2 verify fail\n", __func__, __LINE__);
         return 0;
     }
+    hsm_provider_pkey_sm2_cleanup(vpsm2ctx);
 
     return 1;
 }
@@ -937,6 +1105,9 @@ static int sm2_verify(void *vpsm2ctx, const unsigned char *sig, size_t siglen,
 static int sm2_digest_verify(void *vpsm2ctx, const unsigned char *sig, size_t siglen,
                       const unsigned char *tbs, size_t tbslen)
 {
+#if 0
+    return sm2_verify(vpsm2ctx, sig, siglen, tbs, tbslen);
+#else
     int ret;
     unsigned char digest[64] = {0};
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
@@ -944,6 +1115,12 @@ static int sm2_digest_verify(void *vpsm2ctx, const unsigned char *sig, size_t si
 	hsm_asym_sm2 *hsm_sm2;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     PROV_SM2_CTX *actx = (PROV_SM2_CTX *)vpsm2ctx;
+
+    if (vpsm2ctx == NULL || sig == NULL || siglen == 0U || tbs == NULL || tbslen == 0U) {
+		Log_Error("null parameter %p %p %ld %p %ld\n", vpsm2ctx, sig, siglen, tbs, tbslen);
+		return 0;
+	}
+
     hsm_sm2 = &actx->hsm_sm2;
     ret = EVP_Digest(tbs, tbslen, digest, &dLen, hsm_sm2->md, NULL);
     if (ret != 1) {
@@ -957,13 +1134,55 @@ static int sm2_digest_verify(void *vpsm2ctx, const unsigned char *sig, size_t si
         return 0;
     }
 
+    hsm_provider_pkey_sm2_cleanup(vpsm2ctx);
+
     return 1;
+#endif
 }
 
+/**
+ * @NO{S06EXXCXXU}
+ * @ASIL{QM}
+ * @brief Sm2 digest sign/verify update
+ *
+ * @param[in] vpsm2ctx: The context of new ecdsa
+ * @param[in] data: The update data
+ * @param[in] datalen: The Update length
+ *
+ * @retval 1: success* @retval others: fail
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int sm2_digest_signverify_update(void *vpsm2ctx,
                                         const unsigned char *data,
                                         size_t datalen)
 {
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    PROV_SM2_CTX *ctx = (PROV_SM2_CTX *)vpsm2ctx;
+
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (data == NULL || datalen == 0) {
+		Log_Error("[%s:%d] null parameter %p %p %ld\n", __func__, __LINE__, vpsm2ctx, data, datalen);
+        return 0;
+    }
+
+    //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    ctx->data = OPENSSL_malloc(datalen);
+    if (NULL == ctx->data) {
+		Log_Error("[%s:%d] malloc ctx data failed\n", __func__, __LINE__);
+        return 0;
+    }
+    //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+    memcpy(ctx->data, data, datalen);
+    ctx->data_len = datalen;
+
     return 1;
 }
 
@@ -992,7 +1211,7 @@ static int sm2_digest_sign_init(void *vpsm2ctx, const char *mdname,
 {
     int ret = 0;
 
-    ret = hsm_provider_pkey_ec_signverify_init(vpsm2ctx, vsm2, params, EN_MODE_SIGN);
+    ret = hsm_provider_pkey_ec_signverify_init(vpsm2ctx, mdname, vsm2, params, EN_MODE_SIGN);
     if (0 == ret) {
         Log_Error("[%s:%d] sm2 sign init fail\n" ,__func__, __LINE__);
         return 0;
@@ -1000,6 +1219,22 @@ static int sm2_digest_sign_init(void *vpsm2ctx, const char *mdname,
    	return 1;
 }
 
+/**
+ * @NO{S06EXXCXXU}
+ * @ASIL{QM}
+ * @brief Sm2 cleanup
+ *
+ * @param[in] vpsm2ctx: The context of new sm2
+ *
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static void hsm_provider_pkey_sm2_cleanup(void *vpsm2ctx)
 {
 	hsm_asym_sm2 *hsm_sm2;
@@ -1052,8 +1287,23 @@ static void hsm_provider_pkey_sm2_cleanup(void *vpsm2ctx)
 static int sm2_digest_sign_final(void *vpsm2ctx, unsigned char *sig,
                                  size_t *siglen, size_t sigsize)
 {
-    hsm_provider_pkey_sm2_cleanup(vpsm2ctx);
-    return 1;
+    int ret = 0;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    PROV_SM2_CTX *ctx = (PROV_SM2_CTX *)vpsm2ctx;
+
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    ret = sm2_digest_sign(ctx, sig, siglen, sigsize, ctx->data, ctx->data_len);
+    if (ret == 1 && sig == NULL) {
+        return ret;
+    }
+
+    if (ctx->data != NULL) {
+        OPENSSL_free(ctx->data);
+        ctx->data = NULL;
+        ctx->data_len = 0;
+    }
+
+    return ret;
 }
 
 /**
@@ -1081,7 +1331,7 @@ static int sm2_digest_verify_init(void *vpsm2ctx, const char *mdname,
 {
     int ret = 0;
 
-    ret = hsm_provider_pkey_ec_signverify_init(vpsm2ctx, vsm2, params, EN_MODE_VERIFY);
+    ret = hsm_provider_pkey_ec_signverify_init(vpsm2ctx, mdname, vsm2, params, EN_MODE_VERIFY);
     if (0 == ret) {
         Log_Error("[%s:%d] sm2 sign init fail\n" ,__func__, __LINE__);
         return 0;
@@ -1111,8 +1361,20 @@ static int sm2_digest_verify_init(void *vpsm2ctx, const char *mdname,
 static int sm2_digest_verify_final(void *vpsm2ctx, const unsigned char *sig,
                             size_t siglen)
 {
-    hsm_provider_pkey_sm2_cleanup(vpsm2ctx);
-    return 1;
+    int ret = 0;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    PROV_SM2_CTX *ctx = (PROV_SM2_CTX *)vpsm2ctx;
+
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    ret = sm2_digest_verify(ctx, sig, siglen, ctx->data, ctx->data_len);
+
+    if (ctx->data != NULL) {
+        OPENSSL_free(ctx->data);
+        ctx->data = NULL;
+        ctx->data_len = 0;
+    }
+
+    return ret;
 }
 
 /**
@@ -1135,7 +1397,6 @@ static void sm2_freectx(void *vpsm2ctx)
 {
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     PROV_SM2_CTX *actx = (PROV_SM2_CTX *)vpsm2ctx;
-    hsm_provider_pkey_sm2_cleanup(vpsm2ctx);
     OPENSSL_free(actx);
 }
 
@@ -1165,8 +1426,25 @@ static void *sm2_dupctx(void *vpsm2ctx)
     //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     dstctx = OPENSSL_zalloc(sizeof(*srcctx));
-    if (dstctx == NULL)
+    if (dstctx == NULL) {
         return NULL;
+    }
+    memcpy(dstctx, srcctx, sizeof(*srcctx));
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (srcctx->hsm_sm2.sm2_ctx.id_len > 0) {
+        //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+        //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        dstctx->hsm_sm2.sm2_ctx.id = OPENSSL_malloc(srcctx->hsm_sm2.sm2_ctx.id_len);
+        if (dstctx->hsm_sm2.sm2_ctx.id == NULL) {
+            OPENSSL_free(dstctx);
+            Log_Error("[%s:%d] malloc sm2 id failed\n", __func__, __LINE__);
+            //coverity[misra_c_2012_rule_22_1_violation:SUPPRESS], ## violation reason SYSSW_V_22.1_01
+            return NULL;
+        }
+        memcpy(dstctx->hsm_sm2.sm2_ctx.id, srcctx->hsm_sm2.sm2_ctx.id, srcctx->hsm_sm2.sm2_ctx.id_len);
+        dstctx->hsm_sm2.sm2_ctx.id_len = srcctx->hsm_sm2.sm2_ctx.id_len;
+    }
+
 
     return dstctx;
 }
@@ -1209,13 +1487,24 @@ static const OSSL_PARAM *sm2_gettable_ctx_params(ossl_unused void *vpsm2ctx,
 
 static int sm2_set_ctx_params(void *vpsm2ctx, const OSSL_PARAM params[])
 {
+    int ret;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    PROV_SM2_CTX *actx = (PROV_SM2_CTX *)vpsm2ctx;
+
+    ret = sm2_deal_params(actx, params);
+    if (1 != ret) {
+        Log_Error("[%s:%d] cmac deal params failed\n", __func__, __LINE__);
+        return 0;
+    }
+
     return 1;
 }
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static const OSSL_PARAM settable_ctx_params[] = {
-    OSSL_PARAM_utf8_string(OSSL_SIGNATURE_PARAM_DIGEST, NULL, 0),
-    OSSL_PARAM_utf8_string(OSSL_SIGNATURE_PARAM_PROPERTIES, NULL, 0),
+    OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_PRIV_KEY, NULL, 0),
+    OSSL_PARAM_octet_string(OSSL_HSM_ECC_SM2_UID, NULL, 0),
+    OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_DIGEST, NULL, 0),
     OSSL_PARAM_END
 };
 

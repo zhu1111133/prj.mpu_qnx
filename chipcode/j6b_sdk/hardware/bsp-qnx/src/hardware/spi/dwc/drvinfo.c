@@ -31,12 +31,13 @@
  */
 void dw_drvinfo(const void *const hdl, spi_drvinfo_t *info)
 {
-    const dw_spi_t  *const spi = hdl;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+    const dw_spi_t  *const spi = (const dw_spi_t  *const)hdl;
     const spi_ctrl_t *const spi_ctrl = spi->spi_ctrl;
 
-    info->version = (SPI_VERSION_MAJOR << SPI_VERMAJOR_SHIFT) |
-        (SPI_VERSION_MINOR << SPI_VERMINOR_SHIFT) |
-        (SPI_REVISION << SPI_VERREV_SHIFT);
+    info->version = ((uint32_t)SPI_VERSION_MAJOR << (uint32_t)SPI_VERMAJOR_SHIFT) |
+        ((uint32_t)SPI_VERSION_MINOR << (uint32_t)SPI_VERMINOR_SHIFT) |
+        ((uint32_t)SPI_REVISION << (uint32_t)SPI_VERREV_SHIFT);
 
     strlcpy(info->name, "Designware SPI", SPI_DRVR_NAME_LEN);
     info->verbosity = spi_ctrl->global.verbosity;

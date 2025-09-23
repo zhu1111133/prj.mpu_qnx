@@ -2,29 +2,35 @@
 #include "spi-dw-stl.h"
 #include "hobot_diag.h"
 #define DW_IC_COMP_VERSION	0x5c
-#define SPI_VERSION_ID 0x3230302A
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+#define SPI_VERSION_ID 0x3230302AU
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define SPI_VERSION_ID 0x3230312AU
+#endif
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 void hobot_spi_readback_check(dw_spi_t  *dws, unsigned int reg, unsigned int value)
 {
-    uint8_t ret = 0;
+    int32_t ret = 0;
     uint8_t index = 0;
     unsigned int rb_value;
 
     rb_value = dw_read32(dws, reg);
 
-    if ((rb_value & 0x1f) == (value & 0x1f)) {/*compare bit0~bit4.note that some bit cannot be write.*/
+    if ((rb_value & 0x1fU) == (value & 0x1fU)) {/*compare bit0~bit4.note that some bit cannot be write.*/
         return;
     }
 
     for (index = 0; index < SPI_READBACK_CHECK_TWICE; index++) {
         dw_write32(dws, reg, value);
         rb_value = dw_read32(dws, reg);
-        if ((rb_value & 0x1f) == (value & 0x1f)) {
+        if ((rb_value & 0x1fU) == (value & 0x1fU)) {
             return;
         }
     }
     osal_pr_err("spi readback check :[0x%x] wish[0x%x] but[0x%x].\n",
-            reg, (value & 0x1f), (rb_value & 0x1f));
+            reg, (value & 0x1fU), (rb_value & 0x1fU));
 
     ret = diag_send_event_software((uint16_t)(dws->module_id), (uint16_t)EventId_RBackErr,
             (uint8_t)CF_LEVEL, (uint8_t)EventStaFail);
@@ -36,6 +42,7 @@ void hobot_spi_readback_check(dw_spi_t  *dws, unsigned int reg, unsigned int val
 static int32_t hobot_spi_periodic_check_cb(void *spi_dev, struct diag_cb_info* cb_info)
 {
     uint32_t rb_value;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
     dw_spi_t  *dws = (dw_spi_t *)spi_dev;
     unsigned long flags;
 
@@ -59,6 +66,7 @@ static int32_t hobot_spi_periodic_check_cb(void *spi_dev, struct diag_cb_info* c
     return 0;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 void hobot_spi_stl_toggle(dw_spi_t *dws, bool is_enable)
 {
     unsigned long flags;
@@ -71,7 +79,7 @@ int32_t hobot_spi_stl_init(dw_spi_t  *dws)
 {
     int32_t ret;
     struct diag_fusa_register register_info;
-    register_info.module_id = dws->module_id;
+    register_info.module_id = (uint16_t)dws->module_id;
     register_info.fusa_handler_cb = NULL;
     register_info.inject_cb = NULL;
     register_info.selfcheck_cb = NULL;
@@ -85,8 +93,9 @@ int32_t hobot_spi_stl_init(dw_spi_t  *dws)
     return ret;
 }
 
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 void hobot_spi_stl_deinit(dw_spi_t  *dws)
 {
     osal_pr_info("hobot spi stl exit\n");
-    (void)diag_fusa_func_unregister(dws->module_id);
+    (void)diag_fusa_func_unregister((uint16_t)dws->module_id);
 }

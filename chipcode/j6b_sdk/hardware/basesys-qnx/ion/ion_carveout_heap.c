@@ -291,7 +291,7 @@ static struct ion_heap_ops carveout_heap_ops = {
 	//.unmap_kernel = ion_heap_unmap_kernel,
 };
 
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 struct ion_heap *ion_carveout_heap_create(struct ion_platform_heap *heap_data)
 {
 	struct ion_carveout_heap *carveout_heap;
@@ -310,12 +310,15 @@ struct ion_heap *ion_carveout_heap_create(struct ion_platform_heap *heap_data)
 
 	carveout_heap->heap.fd = posix_typed_mem_open(heap_data->name, O_RDWR, POSIX_TYPED_MEM_ALLOCATE_CONTIG);
 	if (carveout_heap->heap.fd < 0) {
-		MEMLOG(ERR, "%s <%s:%d> Fail to open heap %s(%s).\n",
-			TAG, __FUNCTION__, __LINE__, heap_data->name, strerror(errno));
-		osal_kfree(carveout_heap);
-		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
-		return (struct ion_heap *)ERR_PTR(-EFAULT);
+		carveout_heap->heap.fd = posix_typed_mem_open(heap_data->alias_name, O_RDWR, POSIX_TYPED_MEM_ALLOCATE_CONTIG);
+		if (carveout_heap->heap.fd < 0) {
+			MEMLOG(ERR, "%s <%s:%d> Fail to open heap %s(%s).\n",
+				TAG, __FUNCTION__, __LINE__, heap_data->name, strerror(errno));
+			osal_kfree(carveout_heap);
+			//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+			return (struct ion_heap *)ERR_PTR(-EFAULT);
+		}
 	}
 
 #ifdef GEN_ALLOCTOR
@@ -382,7 +385,7 @@ struct ion_heap *ion_carveout_heap_create(struct ion_platform_heap *heap_data)
 
 	return &carveout_heap->heap;
 }
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 struct ion_heap *ion_custom_heap_create(struct ion_platform_heap *heap_data)
 {
 	struct ion_carveout_heap *carveout_heap;
@@ -401,12 +404,15 @@ struct ion_heap *ion_custom_heap_create(struct ion_platform_heap *heap_data)
 
 	carveout_heap->heap.fd = posix_typed_mem_open(heap_data->name, O_RDWR, POSIX_TYPED_MEM_ALLOCATE_CONTIG);
 	if (carveout_heap->heap.fd < 0) {
-		MEMLOG(ERR, "%s <%s:%d> Fail to open heap %s(%s).\n",
-			TAG, __FUNCTION__, __LINE__, heap_data->name, strerror(errno));
-		osal_kfree(carveout_heap);
-		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
-		return (struct ion_heap *)ERR_PTR(-EFAULT);
+		carveout_heap->heap.fd = posix_typed_mem_open(heap_data->alias_name, O_RDWR, POSIX_TYPED_MEM_ALLOCATE_CONTIG);
+		if (carveout_heap->heap.fd < 0) {
+			MEMLOG(ERR, "%s <%s:%d> Fail to open heap %s(%s).\n",
+				TAG, __FUNCTION__, __LINE__, heap_data->name, strerror(errno));
+			osal_kfree(carveout_heap);
+			//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+			return (struct ion_heap *)ERR_PTR(-EFAULT);
+		}
 	}
 
 #ifdef GEN_ALLOCTOR

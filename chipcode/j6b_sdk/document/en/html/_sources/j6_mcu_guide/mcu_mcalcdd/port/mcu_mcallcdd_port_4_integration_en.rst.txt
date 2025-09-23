@@ -31,14 +31,26 @@ Each PortContainer can contain multiple PortPins. Each PortPin can be set on thi
 
 The most important item in the interface below is the PortPin Id setting, which is a software-defined ID. The reusable functions of this ID can be found in the table at the end of this chapter.
 
-One of the main functions of the PORT module is configuring the parameters of pins. This function is configured in the PortPin container. You can enable options such as Schmitt trigger, input, and voltage for pins by checking the corresponding boxes, or you can set the PortPin Id through strings. Parameters like Drive Strength and PullType can be selected from a list. ConfigType0 represents disabling Slew rate control, resulting in a shorter level transition time. ConfigType1 represents enabling Slew rate control, which results in a relatively longer level transition time, depending on the specific hardware design. The Drive Strength includes up to 16 levels, with higher numbers indicating better drive performance.
+.. image:: media_en/image10.png
+    :align: center
+
+One of the main functions of the PORT module is to configure the parameters of pins, which is configured in the PortPin container:
+
+1. The name corresponding to the PortPin Id can be customized in the container, and this name is only for description and does not play a role in the code;
+
+2. In the detailed configuration, you can check and set whether Schmitt enable, input enable, GPIO enable, input/output direction, and MUX mode are variable;
+
+3. In the detailed configuration, you can select the IO type(SDIO or GPIO), slew rate, drive strength, pull type, level direction, and default value through a list.
+
+Addendum:
+
+* Slew Rate: Selecting ConfigType0 indicates non-enablement, with normal high and low level switching rates, meeting most scenarios; ConfigType1 indicates enablement, with faster high and low level switching, generally applicable to high-speed communication scenarios. Users can configure according to their own hardware solutions.
+
+* The larger the number configured for Drive Strength, the stronger the driving capability. The difference in Drive Strength is primarily determined by the IO type. SDIO generally includes 16 levels, while GPIO generally includes 8 levels.
 
 .. attention::
     For all pins, setting direction and level is only meaningful and effective in Gpio mode.
     When the pin is multiplexed for other functions, such as CAN TX, CAN RX, or I2C SDA, the direction and level are determined by the corresponding functional module and do not need to be configured.
-
-.. image:: media_en/image10.png
-    :align: center
 
 Initialization and Scheduling
 ---------------------------------------------------------------------
@@ -521,3 +533,7 @@ SDIO and GPIO represent two types of IO, with the primary difference being the c
 | 65     | 2#7              | FUSA_ERR1          | FUSA_ERR1     | Reserved      | PIN_KEEP      | GPIO_AON      | SDIO    |
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
 
+
+.. attention::
+
+    In the PIN_KEEP mode, the pin maintains its voltage level state before switching to the PIN_KEEP mode, and does not change with external factors. Currently, it is mainly used for power-related control of AON

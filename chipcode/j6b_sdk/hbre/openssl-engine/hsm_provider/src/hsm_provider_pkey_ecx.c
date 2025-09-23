@@ -33,6 +33,8 @@ static OSSL_FUNC_signature_gettable_ctx_md_params_fn eddsa_gettable_ctx_md_param
 static OSSL_FUNC_signature_set_ctx_md_params_fn eddsa_set_ctx_md_params;
 static OSSL_FUNC_signature_settable_ctx_md_params_fn eddsa_settable_ctx_md_params;
 
+static void eddsa_digest_signverify_final(void *vctx);
+
 /**
  * @NO{S06EXXCXXU}
  * @ASIL{QM}
@@ -137,20 +139,22 @@ static int hsm_provider_pkey_ecx_digestsignverify_init(hsm_asym_ecx *hsm_ecx, ui
 	int ret;
     uint32_t algo;
 
-	keyid = hsm_ecx->keyid;
-    algo = hsm_ecx->algo;
+    if ((hsm_ecx->flag & HSM_CRYPTO_CTX_FLAG_INIT_DONE) == 0U) {
+        keyid = hsm_ecx->keyid;
+        algo = hsm_ecx->algo;
 
-	memset(&akcipher_config, 0, sizeof(akcipher_config));
-	akcipher_config.key = (uint8_t *)&keyid;
-	akcipher_config.keylen = (uint32_t)sizeof(keyid);
-	akcipher_config.mode = mode;
-	akcipher_config.algo = algo;
+        memset(&akcipher_config, 0, sizeof(akcipher_config));
+        akcipher_config.key = (uint8_t *)&keyid;
+        akcipher_config.keylen = (uint32_t)sizeof(keyid);
+        akcipher_config.mode = mode;
+        akcipher_config.algo = algo;
 
-	ret = (int)hb_akcipher_init(&hsm_ecx->context, &akcipher_config);
-	if (ret) {
-		Log_Error("[%s:%d] init ecx sign fail with error code 0x%x\n", __func__, __LINE__, ret);
-		return -1;
-	}
+        ret = (int)hb_akcipher_init(&hsm_ecx->context, &akcipher_config);
+        if (ret) {
+            Log_Error("[%s:%d] init ecx sign fail with error code 0x%x\n", __func__, __LINE__, ret);
+            return -1;
+        }
+    }
 
 	hsm_ecx->flag = HSM_CRYPTO_CTX_FLAG_INIT_DONE;
 
@@ -230,6 +234,7 @@ static int eddsa_digest_sign(void *vctx, unsigned char *sigret,
                         size_t *siglen, size_t sigsize,
                         const unsigned char *tbs, size_t tbslen)
 {
+    int ret = 0;
     hsm_asym_ecx *hsm_ecx;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     PROV_EDDSA_CTX *actx = (PROV_EDDSA_CTX *)vctx;
@@ -239,9 +244,26 @@ static int eddsa_digest_sign(void *vctx, unsigned char *sigret,
 		return -1;
 	}
 
-    hsm_ecx = &actx->hsm_ecx;
+    if (sigret == NULL && siglen != NULL) {
+        *siglen = actx->sigmax;
+        return 1;
+    }
 
-	return hsm_provider_pkey_ecx_digestsign_r(hsm_ecx, sigret, siglen, tbs, tbslen);
+    hsm_ecx = &actx->hsm_ecx;
+    ret = hsm_provider_pkey_ecx_digestsignverify_init(hsm_ecx, actx->mode);
+	if (ret != 1) {
+		Log_Error("[%s:%d] init ecx sign fail with error code 0x%x\n", __func__, __LINE__, ret);
+		return 0;
+	}
+
+	ret = hsm_provider_pkey_ecx_digestsign_r(hsm_ecx, sigret, siglen, tbs, tbslen);
+    if (1 != ret) {
+        Log_Error("[%s:%d] eddsa digest sign final failed\n", __func__, __LINE__);
+        return 0;
+    }
+    eddsa_digest_signverify_final(vctx);
+
+    return ret;
 }
 
 static int eddsa_digest_sign_update(void *vctx,
@@ -324,6 +346,7 @@ static int eddsa_digest_verify(void *vctx, const unsigned char *sig,
                           size_t siglen, const unsigned char *tbs,
                           size_t tbslen)
 {
+    int ret = 0;
     hsm_asym_ecx *hsm_ecx;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     PROV_EDDSA_CTX *actx = (PROV_EDDSA_CTX *)vctx;
@@ -335,8 +358,21 @@ static int eddsa_digest_verify(void *vctx, const unsigned char *sig,
 	}
 
     hsm_ecx = &actx->hsm_ecx;
+    ret = hsm_provider_pkey_ecx_digestsignverify_init(hsm_ecx, actx->mode);
+	if (ret != 1) {
+		Log_Error("[%s:%d] init ecx sign fail with error code 0x%x\n", __func__, __LINE__, ret);
+		return 0;
+	}
 
-	return hsm_provider_pkey_ecx_digestverify_r(hsm_ecx, sig, siglen, tbs, tbslen);
+	ret = hsm_provider_pkey_ecx_digestverify_r(hsm_ecx, sig, siglen, tbs, tbslen);
+    if (1 != ret) {
+        Log_Error("[%s:%d] eddsa digest sign final failed\n", __func__, __LINE__);
+        return 0;
+    }
+    eddsa_digest_signverify_final(vctx);
+
+    return ret;
+
 }
 
 static int eddsa_digest_verify_update(void *vctx,
@@ -350,9 +386,9 @@ static int eddsa_digest_verify_update(void *vctx,
 /**
  * @NO{S06EXXCXXU}
  * @ASIL{QM}
- * @brief Get the algo from mdname object
+ * @brief Get the algo from gpname object
  *
- * @param[in] mdname: The mdname object
+ * @param[in] gpname: The gpname object
  * @param[in] algo: The algo of eddsa
  *
  * @retval 1: success* @retval others: fail
@@ -365,18 +401,20 @@ static int eddsa_digest_verify_update(void *vctx,
  * @callergraph
  * @design
  */
-static int get_algo_from_mdname(const char *mdname, uint32_t *algo)
+static int get_algo_from_gpname(const char *gpname, uint32_t *algo, size_t *sigmax)
 {
     int ret;
 
-    if (strcmp(mdname, HSM_PROVIDER_EDDSA_ED25519) == 0) {
+    if (strcmp(gpname, HSM_PROVIDER_EDDSA_ED25519) == 0) {
         *algo = TA_ALGO_ED25519;
+        *sigmax = HSM_ED25519_MAX_SIGNATURE_LENGTH;
         ret = 1;
-    } else if (strcmp(mdname, HSM_PROVIDER_EDDSA_ED448) == 0) {
+    } else if (strcmp(gpname, HSM_PROVIDER_EDDSA_ED448) == 0) {
         *algo = TA_ALGO_ED448;
+        *sigmax = HSM_ED448_MAX_SIGNATURE_LENGTH;
         ret = 1;
     } else {
-        Log_Error("[%s:%d] Not support %s\n", __func__, __LINE__, mdname);
+        Log_Error("[%s:%d] Not support %s\n", __func__, __LINE__, gpname);
         ret = 0;
     }
 
@@ -390,7 +428,6 @@ static int get_algo_from_mdname(const char *mdname, uint32_t *algo)
  *
  * @param[in] hsm_ecx: The context of new eddsa
  * @param[in] key: The eddsa key
- * @param[in] algo: The algo of eddsa
  *
  * @retval 1: success* @retval others: fail
  *
@@ -402,9 +439,8 @@ static int get_algo_from_mdname(const char *mdname, uint32_t *algo)
  * @callergraph
  * @design
  */
-static int hsm_ecx_context_init(hsm_asym_ecx *hsm_ecx, HSM_ECX_KEY *key, uint32_t algo)
+static int hsm_ecx_context_init(hsm_asym_ecx *hsm_ecx, HSM_ECX_KEY *key)
 {
-    hsm_ecx->algo = algo;
     hsm_ecx->keyid = key->hsm_ecx.keyid;
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
     if (key->hsm_ecx.eddsa_ctx.eddsa_context_len > 0) {
@@ -423,6 +459,180 @@ static int hsm_ecx_context_init(hsm_asym_ecx *hsm_ecx, HSM_ECX_KEY *key, uint32_
     hsm_ecx->eddsa_ctx.ph_flag = key->hsm_ecx.eddsa_ctx.ph_flag;
     return 1;
 }
+
+/**
+ * @NO{S06EXXCXXU}
+ * @ASIL{QM}
+ * @brief Ecx deal params
+ *
+ * @param[in] actx: The context of new eddsa
+ * @param[in] params: The input params
+ *
+ * @retval 1: success* @retval others: fail
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static int ecx_deal_params(PROV_EDDSA_CTX *actx, const OSSL_PARAM params[])
+{
+    const OSSL_PARAM *p;
+    size_t max_len = 1024;
+    size_t sz = 0;
+    void *vp = NULL;
+
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_PRIV_KEY);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(&actx->hsm_ecx.keyid, vp, sz);
+        free_vp(&vp);
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_GROUP_NAME);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        memset(actx->group_name, 0, sizeof(actx->group_name));
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(actx->group_name, vp, sz);
+        free_vp(&vp);
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_DIGEST);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(actx->dgst, vp, sz);
+        actx->dgst_set = 1;
+        free_vp(&vp);
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_HSM_EDDSA_CONTEXT);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+        if (sz > 0) {
+            if (actx->hsm_ecx.eddsa_ctx.eddsa_context != NULL) {
+                OPENSSL_free(actx->hsm_ecx.eddsa_ctx.eddsa_context);
+                actx->hsm_ecx.eddsa_ctx.eddsa_context = NULL;
+                actx->hsm_ecx.eddsa_ctx.eddsa_context_len = 0;
+	        }
+            //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+            //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+            actx->hsm_ecx.eddsa_ctx.eddsa_context = OPENSSL_malloc(sz);
+            if (actx->hsm_ecx.eddsa_ctx.eddsa_context == NULL) {
+                Log_Error("[%s:%d] malloc sm2 initiator_id failed\n", __func__, __LINE__);
+                return 0;
+            }
+            //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+            memcpy(actx->hsm_ecx.eddsa_ctx.eddsa_context, vp, sz);
+            //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+            actx->hsm_ecx.eddsa_ctx.eddsa_context_len = sz;
+            free_vp(&vp);
+        }
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_HSM_EDDSA_PHFLAG);
+    if (p != NULL) {
+        size_t ph_flag;
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_size_t(p, &ph_flag)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0    ;
+        }
+        //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+        actx->hsm_ecx.eddsa_ctx.ph_flag = ph_flag;
+    }
+
+    return 1;
+}
+
+/**
+ * @NO{S06EXXCXXU}
+ * @ASIL{QM}
+ * @brief Eddsa digest sign pre init
+ *
+ * @param[in] vctx: The context of new eddsa
+ * @param[in] mdname: The dgname object
+ * @param[in] vedkey: the eddsa key
+ * @param[in] params: The input params
+ * @param[in] mode: eddsa digest sign mode
+ *
+ * @retval 1: success* @retval others: fail
+ * @retval 1: success* @retval others: fail
+ *
+ * @data_read None
+ * @data_read sample_data_read1: desc for sample_data_read1
+ * @data_updated sample_data_updated1: desc for sample_data_updated1
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static int eddsa_digest_sign_pre_init(void *vctx, const char *mdname,
+                                void *vedkey, const OSSL_PARAM params[],
+                                uint32_t mode)
+{
+    int ret;
+	uint32_t algo;
+    hsm_asym_ecx *hsm_ecx;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    PROV_EDDSA_CTX *actx = (PROV_EDDSA_CTX *)vctx;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    HSM_ECX_KEY *hsm_ecx_key = (HSM_ECX_KEY *)vedkey;
+
+    if (1 == hsm_ecx_key->gname_set) {
+        memcpy(actx->group_name, hsm_ecx_key->group_name, sizeof(actx->group_name));
+    }
+
+    hsm_ecx = &actx->hsm_ecx;
+    ret = hsm_ecx_context_init(hsm_ecx, hsm_ecx_key);
+	if (ret != 1) {
+		Log_Error("[%s:%d] init hsm ecx init fail with error code 0x%x\n", __func__, __LINE__, ret);
+		return 0;
+	}
+
+    ret = ecx_deal_params(actx, params);
+    if (1 != ret) {
+        Log_Error("[%s:%d] ecx deal params failed\n", __func__, __LINE__);
+        return 0;
+    }
+
+    ret = get_algo_from_gpname((const char *)actx->group_name, &algo, &actx->sigmax);
+    if (ret <= 0) {
+        Log_Error("[%s,%d] get algo failed\n", __func__, __LINE__);
+        return 0;
+    }
+    hsm_ecx->algo = algo;
+    actx->mode = mode;
+
+    return 1;
+}
+
 
 /**
  * @NO{S06EXXCXXU}
@@ -447,34 +657,7 @@ static int hsm_ecx_context_init(hsm_asym_ecx *hsm_ecx, HSM_ECX_KEY *key, uint32_
 static int eddsa_digest_sign_init(void *vctx, const char *mdname,
                                 void *vedkey, const OSSL_PARAM params[])
 {
-    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-    PROV_EDDSA_CTX *actx = (PROV_EDDSA_CTX *)vctx;
-    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-    HSM_ECX_KEY *hsm_ecx_key = (HSM_ECX_KEY *)vedkey;
-    hsm_asym_ecx *hsm_ecx;
-	uint32_t algo;
-    int ret;
-
-    ret = get_algo_from_mdname(mdname, &algo);
-    if (ret <= 0) {
-        Log_Error("[%s,%d] get algo failed\n", __func__, __LINE__);
-        return 0;
-    }
-
-    hsm_ecx = &actx->hsm_ecx;
-    ret = hsm_ecx_context_init(hsm_ecx, hsm_ecx_key, algo);
-	if (ret != 1) {
-		Log_Error("[%s:%d] init hsm ecx init fail with error code 0x%x\n", __func__, __LINE__, ret);
-		return 0;
-	}
-
-    ret = hsm_provider_pkey_ecx_digestsignverify_init(hsm_ecx, EN_MODE_SIGN);
-	if (ret != 1) {
-		Log_Error("[%s:%d] init ecx sign fail with error code 0x%x\n", __func__, __LINE__, ret);
-		return 0;
-	}
-
-    return 1;
+    return eddsa_digest_sign_pre_init(vctx, mdname, vedkey, params, EN_MODE_SIGN);
 }
 
 /**
@@ -559,33 +742,7 @@ static int eddsa_digest_sign_final(void *vctx, unsigned char *sig,
 static int eddsa_digest_verify_init(void *vctx, const char *mdname,
                                   void *vedkey, const OSSL_PARAM params[])
 {
-    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-    PROV_EDDSA_CTX *actx = (PROV_EDDSA_CTX *)vctx;
-    HSM_ECX_KEY *hsm_ecx_key = (HSM_ECX_KEY *)vedkey;
-    hsm_asym_ecx *hsm_ecx;
-	uint32_t algo;
-    int ret;
-
-    ret = get_algo_from_mdname(mdname, &algo);
-    if (ret <= 0) {
-        Log_Error("[%s,%d] get algo failed\n", __func__, __LINE__);
-        return 0;
-    }
-
-    hsm_ecx = &actx->hsm_ecx;
-    ret = hsm_ecx_context_init(hsm_ecx, hsm_ecx_key, algo);
-	if (ret != 1) {
-		Log_Error("[%s:%d] init hsm ecx init fail with error code 0x%x\n", __func__, __LINE__, ret);
-		return 0;
-	}
-
-    ret = hsm_provider_pkey_ecx_digestsignverify_init(hsm_ecx, EN_MODE_VERIFY);
-	if (ret != 1) {
-		Log_Error("[%s:%d] init ecx sign fail with error code 0x%x\n", __func__, __LINE__, ret);
-		return 0;
-	}
-
-    return 1;
+    return eddsa_digest_sign_pre_init(vctx, mdname, vedkey, params, EN_MODE_VERIFY);
 }
 
 /**
@@ -635,8 +792,6 @@ static void eddsa_freectx(void *vctx)
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     PROV_EDDSA_CTX *actx = (PROV_EDDSA_CTX *)vctx;
 
-    eddsa_digest_signverify_final(vctx);
-
     if (NULL != actx->hsm_ecx.eddsa_ctx.eddsa_context) {
         OPENSSL_free(actx->hsm_ecx.eddsa_ctx.eddsa_context);
         actx->hsm_ecx.eddsa_ctx.eddsa_context = NULL;
@@ -671,8 +826,27 @@ static void *eddsa_dupctx(void *vctx)
     //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     dstctx = OPENSSL_zalloc(sizeof(*srcctx));
-    if (dstctx == NULL)
+    if (dstctx == NULL) {
         return NULL;
+    }
+    memcpy(dstctx, srcctx, sizeof(*srcctx));
+
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (srcctx->hsm_ecx.eddsa_ctx.eddsa_context_len > 0) {
+        //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+        //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        dstctx->hsm_ecx.eddsa_ctx.eddsa_context = OPENSSL_malloc((size_t)srcctx->hsm_ecx.eddsa_ctx.eddsa_context_len);
+        if (dstctx->hsm_ecx.eddsa_ctx.eddsa_context == NULL) {
+            OPENSSL_free(dstctx);
+            Log_Error("[%s:%d] malloc len %d context buffer fail\n",
+                    __func__, __LINE__, srcctx->hsm_ecx.eddsa_ctx.eddsa_context_len);
+            //coverity[misra_c_2012_rule_22_1_violation:SUPPRESS], ## violation reason SYSSW_V_22.1_01
+            return NULL;
+        }
+        memcpy(dstctx->hsm_ecx.eddsa_ctx.eddsa_context, srcctx->hsm_ecx.eddsa_ctx.eddsa_context,
+            srcctx->hsm_ecx.eddsa_ctx.eddsa_context_len);
+        dstctx->hsm_ecx.eddsa_ctx.eddsa_context_len = srcctx->hsm_ecx.eddsa_ctx.eddsa_context_len;
+    }
 
     return dstctx;
 }
@@ -696,12 +870,26 @@ static const OSSL_PARAM *eddsa_gettable_ctx_params(ossl_unused void *vctx,
 
 static int eddsa_set_ctx_params(void *vctx, const OSSL_PARAM params[])
 {
-    /* do nothing*/
+    int ret;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    PROV_EDDSA_CTX *actx = (PROV_EDDSA_CTX *)vctx;
+
+    ret = ecx_deal_params(actx, params);
+    if (1 != ret) {
+        Log_Error("[%s:%d] ecx deal params failed\n", __func__, __LINE__);
+        return 0;
+    }
+
     return 1;
 }
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static const OSSL_PARAM settable_ctx_params[] = {
+    OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_PRIV_KEY, NULL, 0),
+    OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_GROUP_NAME, NULL, 0),
+    OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_DIGEST, NULL, 0),
+    OSSL_PARAM_octet_string(OSSL_HSM_EDDSA_CONTEXT, NULL, 0),
+    OSSL_PARAM_size_t(OSSL_HSM_EDDSA_PHFLAG, NULL),
     OSSL_PARAM_END
 };
 

@@ -662,7 +662,7 @@ static s32 stitch_device_node_init(struct hobot_stitch_dev *sth)
 #ifdef __linux__
 		sth->vps_device[j].osdev.owner = THIS_MODULE;
 #elif defined(__QNX__)
-		sth->vps_device[j].osdev.cdev.pool_attr.hi_water = 2U;
+		sth->vps_device[j].osdev.cdev.pool_attr.hi_water = 6U;
 #endif
 		ret = vio_register_device_node(name, &sth->vps_device[j]);
 		if (ret < 0) {
@@ -686,7 +686,7 @@ static s32 stitch_device_node_init(struct hobot_stitch_dev *sth)
 #ifdef __linux__
 	sth->vps_device[STH_MAX_DEVICE - 1u].osdev.owner = THIS_MODULE;
 #elif defined(__QNX__)
-	sth->vps_device[STH_MAX_DEVICE - 1u].osdev.cdev.pool_attr.hi_water = 2U;
+	sth->vps_device[STH_MAX_DEVICE - 1u].osdev.cdev.pool_attr.hi_water = 6U;
 #endif
 	sprintf(name, "stitch%d_och", vnode->hw_id);
 	ret = vio_register_device_node(name, &sth->vps_device[STH_MAX_DEVICE - 1u]);

@@ -46,10 +46,10 @@
   
   
   
-    <title>11.2. PTP timesync</title>
+    <title>12.2. PTP timesync</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -64,8 +64,8 @@
     <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="11.3. Global Time Source Configurations" href="j6_sysdev_global_time_en.html" />
-    <link rel="prev" title="11.1. Abbreviations and Terminology" href="j6_sysdev_timesync_abbreviation_en.html" />
+    <link rel="next" title="12.3. Global Time Source Configurations" href="j6_sysdev_global_time_en.html" />
+    <link rel="prev" title="12.1. Abbreviations and Terminology" href="j6_sysdev_timesync_abbreviation_en.html" />
   
    
 
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 11.2. PTP timesync </span>
+          <span class="md-header-nav__topic"> 12.2. PTP timesync </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X System Software Development Manual</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">11. </span>Time Sync Solutions</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">12. </span>Time Sync Solutions</a></li>
       </ul>
     </div>
   </nav>
@@ -240,47 +240,54 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">6. SoC</a>
+      <a href="../ota/index.html" class="md-nav__link">6. OTA</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../lbus/index.html" class="md-nav__link">7. Low-speed Bus</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../eth/index.html" class="md-nav__link">8. ETH</a>
+      <a href="../lbus/index.html" class="md-nav__link">8. Low-speed Bus</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../hbmem/index.html" class="md-nav__link">9. HBMEM</a>
+      <a href="../eth/index.html" class="md-nav__link">9. ETH</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ipc/index.html" class="md-nav__link">10. IPC</a>
+      <a href="../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">11. Time Sync Solutions</a>
+      <a href="../ipc/index.html" class="md-nav__link">11. IPC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">12. Time Sync Solutions</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_timesync_abbreviation_en.html" class="md-nav__link">11.1. Abbreviations and Terminology</a>
+      <a href="j6_sysdev_timesync_abbreviation_en.html" class="md-nav__link">12.1. Abbreviations and Terminology</a>
       
     
     </li>
@@ -288,29 +295,29 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 11.2. PTP timesync </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 12.2. PTP timesync </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">11.2. PTP timesync</a>
+      <a href="#" class="md-nav__link md-nav__link--active">12.2. PTP timesync</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-timesync-j6-sysdev-ptp-timesync-qnx-en--page-root" class="md-nav__link">11.2. PTP timesync</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-timesync-j6-sysdev-ptp-timesync-qnx-en--page-root" class="md-nav__link">12.2. PTP timesync</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#functions" class="md-nav__link">11.2.1. Functions</a>
+        <li class="md-nav__item"><a href="#functions" class="md-nav__link">12.2.1. Functions</a>
         </li>
-        <li class="md-nav__item"><a href="#using-ptpd2" class="md-nav__link">11.2.2. Using ptpd2</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#using-ptpd2" class="md-nav__link">12.2.2. Using ptpd2</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#command-line-parameters" class="md-nav__link">11.2.2.1. Command Line Parameters</a>
+        <li class="md-nav__item"><a href="#command-line-parameters" class="md-nav__link">12.2.2.1. Command Line Parameters</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#comprehensive-examples" class="md-nav__link">11.2.3. Comprehensive examples</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#comprehensive-examples" class="md-nav__link">12.2.3. Comprehensive examples</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">11.2.3.1. Command Line Parameters</a>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">12.2.3.1. Command Line Parameters</a>
         </li>
-        <li class="md-nav__item"><a href="#log-example" class="md-nav__link">11.2.3.2. Log example</a>
+        <li class="md-nav__item"><a href="#log-example" class="md-nav__link">12.2.3.2. Log example</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -322,51 +329,21 @@
     <li class="md-nav__item">
     
     
-      <a href="#functions" class="md-nav__link">11.2.1. Functions</a>
+      <a href="#functions" class="md-nav__link">12.2.1. Functions</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#using-ptpd2" class="md-nav__link">11.2.2. Using ptpd2</a>
+      <a href="#using-ptpd2" class="md-nav__link">12.2.2. Using ptpd2</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#comprehensive-examples" class="md-nav__link">11.2.3. Comprehensive examples</a>
-      
-    
-    </li></ul>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="j6_sysdev_global_time_en.html" class="md-nav__link">11.3. Global Time Source Configurations</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="j6_mcu_timesync_en.html" class="md-nav__link">11.4. MCU Time Synchronization</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="j6_pps_en.html" class="md-nav__link">11.5. PPS Descriptions</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="j6_sysdev_timesync_solution_en.html" class="md-nav__link">11.6. Overall Time Synchronization Solution</a>
+      <a href="#comprehensive-examples" class="md-nav__link">12.2.3. Comprehensive examples</a>
       
     
     </li></ul>
@@ -375,42 +352,72 @@
     <li class="md-nav__item">
     
     
-      <a href="../exposure_sync/index.html" class="md-nav__link">12. exposure_sync</a>
+      <a href="j6_sysdev_global_time_en.html" class="md-nav__link">12.3. Global Time Source Configurations</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../bpu/index.html" class="md-nav__link">13. BPU</a>
+      <a href="j6_mcu_timesync_en.html" class="md-nav__link">12.4. MCU Time Synchronization</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../storage/index.html" class="md-nav__link">14. Storage</a>
+      <a href="j6_pps_en.html" class="md-nav__link">12.5. PPS Descriptions</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../log/index.html" class="md-nav__link">15. Log System Introduction</a>
+      <a href="j6_sysdev_timesync_solution_en.html" class="md-nav__link">12.6. Overall Time Synchronization Solution</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../initrc/index.html" class="md-nav__link">16. Initrc introduce</a>
+      <a href="../bpu/index.html" class="md-nav__link">14. BPU</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">17. Board ID</a>
+      <a href="../storage/index.html" class="md-nav__link">15. Storage</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">16. Log System Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../initrc/index.html" class="md-nav__link">17. Initrc introduce</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li></ul>
@@ -440,7 +447,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -458,21 +486,21 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-timesync-j6-sysdev-ptp-timesync-qnx-en--page-root" class="md-nav__link">11.2. PTP timesync</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-timesync-j6-sysdev-ptp-timesync-qnx-en--page-root" class="md-nav__link">12.2. PTP timesync</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#functions" class="md-nav__link">11.2.1. Functions</a>
+        <li class="md-nav__item"><a href="#functions" class="md-nav__link">12.2.1. Functions</a>
         </li>
-        <li class="md-nav__item"><a href="#using-ptpd2" class="md-nav__link">11.2.2. Using ptpd2</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#using-ptpd2" class="md-nav__link">12.2.2. Using ptpd2</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#command-line-parameters" class="md-nav__link">11.2.2.1. Command Line Parameters</a>
+        <li class="md-nav__item"><a href="#command-line-parameters" class="md-nav__link">12.2.2.1. Command Line Parameters</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#comprehensive-examples" class="md-nav__link">11.2.3. Comprehensive examples</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#comprehensive-examples" class="md-nav__link">12.2.3. Comprehensive examples</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">11.2.3.1. Command Line Parameters</a>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">12.2.3.1. Command Line Parameters</a>
         </li>
-        <li class="md-nav__item"><a href="#log-example" class="md-nav__link">11.2.3.2. Log example</a>
+        <li class="md-nav__item"><a href="#log-example" class="md-nav__link">12.2.3.2. Log example</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -488,16 +516,16 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="ptp-timesync">
-<h1 id="j6-sysdev-timesync-j6-sysdev-ptp-timesync-qnx-en--page-root"><span class="section-number">11.2. </span>PTP timesync<a class="headerlink" href="#j6-sysdev-timesync-j6-sysdev-ptp-timesync-qnx-en--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-sysdev-timesync-j6-sysdev-ptp-timesync-qnx-en--page-root"><span class="section-number">12.2. </span>PTP timesync<a class="headerlink" href="#j6-sysdev-timesync-j6-sysdev-ptp-timesync-qnx-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="functions">
-<h2 id="functions"><span class="section-number">11.2.1. </span>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+<h2 id="functions"><span class="section-number">12.2.1. </span>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
 <p>The software has one programs: <em>ptpd2</em>. Use these programs to
 get the time from the master and sync the PHC time and QNX system time of J6X.</p>
 </section>
 <section id="using-ptpd2">
-<h2 id="using-ptpd2"><span class="section-number">11.2.2. </span>Using ptpd2<a class="headerlink" href="#using-ptpd2" title="Link to this heading">¶</a></h2>
+<h2 id="using-ptpd2"><span class="section-number">12.2.2. </span>Using ptpd2<a class="headerlink" href="#using-ptpd2" title="Link to this heading">¶</a></h2>
 <section id="command-line-parameters">
-<h3 id="command-line-parameters"><span class="section-number">11.2.2.1. </span>Command Line Parameters<a class="headerlink" href="#command-line-parameters" title="Link to this heading">¶</a></h3>
+<h3 id="command-line-parameters"><span class="section-number">12.2.2.1. </span>Command Line Parameters<a class="headerlink" href="#command-line-parameters" title="Link to this heading">¶</a></h3>
 <p><em>Ptpd2</em> supports PTP function and can be used as either master or slave. If used as
 slave, it can get time from the master and sync the PHC time and QNX system time of J6X.</p>
 <p>You can view the help information by using <code class="docutils literal notranslate"><span class="pre">use</span> <span class="pre">ptpd2</span></code>.</p>
@@ -834,9 +862,9 @@ version<span class="w"> </span><span class="m">2</span>.3.1
 </section>
 </section>
 <section id="comprehensive-examples">
-<h2 id="comprehensive-examples"><span class="section-number">11.2.3. </span>Comprehensive examples<a class="headerlink" href="#comprehensive-examples" title="Link to this heading">¶</a></h2>
+<h2 id="comprehensive-examples"><span class="section-number">12.2.3. </span>Comprehensive examples<a class="headerlink" href="#comprehensive-examples" title="Link to this heading">¶</a></h2>
 <section id="id1">
-<h3 id="id1"><span class="section-number">11.2.3.1. </span>Command Line Parameters<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<h3 id="id1"><span class="section-number">12.2.3.1. </span>Command Line Parameters<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
 <p>The following demonstrates how to use ptpd2 to synchronize the master’s PHC time to
 the slave’s PHC time and system time. Users need to ensure that the master device and
 slave device are connected to the network. Here, we use a Linux environment for the master.</p>
@@ -850,7 +878,7 @@ slave device are connected to the network. Here, we use a Linux environment for 
 </div>
 </section>
 <section id="log-example">
-<h3 id="log-example"><span class="section-number">11.2.3.2. </span>Log example<a class="headerlink" href="#log-example" title="Link to this heading">¶</a></h3>
+<h3 id="log-example"><span class="section-number">12.2.3.2. </span>Log example<a class="headerlink" href="#log-example" title="Link to this heading">¶</a></h3>
 <p>Slave log:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="m">1970</span>-01-01<span class="w"> </span><span class="m">00</span>:06:15.833521<span class="w"> </span>ptpd2<span class="o">[</span><span class="m">339983</span><span class="o">]</span>.startup<span class="w"> </span><span class="o">(</span>info<span class="o">)</span><span class="w">      </span><span class="o">(</span>___<span class="o">)</span><span class="w"> </span>Configuration<span class="w"> </span>OK
 <span class="m">1970</span>-01-01<span class="w"> </span><span class="m">00</span>:06:15.834214<span class="w"> </span>ptpd2<span class="o">[</span><span class="m">339983</span><span class="o">]</span>.startup<span class="w"> </span><span class="o">(</span>info<span class="o">)</span><span class="w">      </span><span class="o">(</span>___<span class="o">)</span><span class="w"> </span>Successfully<span class="w"> </span>acquired<span class="w"> </span>lock<span class="w"> </span>on<span class="w"> </span>/dev/shmem/ptpd2.pid
@@ -907,7 +935,7 @@ ptp4l<span class="o">[</span><span class="m">3469</span>.886<span class="o">]</s
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="j6_sysdev_timesync_abbreviation_en.html" title="11.1. Abbreviations and Terminology"
+            <a href="j6_sysdev_timesync_abbreviation_en.html" title="12.1. Abbreviations and Terminology"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -916,17 +944,17 @@ ptp4l<span class="o">[</span><span class="m">3469</span>.886<span class="o">]</s
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">11.1. </span>Abbreviations and Terminology </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">12.1. </span>Abbreviations and Terminology </span>
               </div>
             </a>
           
           
-            <a href="j6_sysdev_global_time_en.html" title="11.3. Global Time Source Configurations"
+            <a href="j6_sysdev_global_time_en.html" title="12.3. Global Time Source Configurations"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">11.3. </span>Global Time Source Configurations </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">12.3. </span>Global Time Source Configurations </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -944,7 +972,7 @@ ptp4l<span class="o">[</span><span class="m">3469</span>.886<span class="o">]</s
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

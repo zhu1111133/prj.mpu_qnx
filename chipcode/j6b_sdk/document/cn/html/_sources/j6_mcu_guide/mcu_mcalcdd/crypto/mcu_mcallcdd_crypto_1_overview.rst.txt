@@ -6,7 +6,7 @@
 - 该软件目前是根据基本场景设计的，可扩展，但不能完全覆盖所有产品需求。
 - 符合AUTOSAR4.4.0规范。
 - 用户传入crypto接口的地址需要保证是非cache属性、非栈空间的地址，否则可能发生错误。
-- aes/sm4/gcm/ccm: 输入输出地址按4字节对齐。
+- aes/sm4/gcm/ccm: 输入输出地址按4字节对齐，gcm/ccm的aad输入地址按4字节对齐。
 - hash/hmac/cmac/gmac: 输入地址按4字节对齐。
 - Crypto模块内结构体需要按默认pack方式进行编译。
 - 不允许多个task同时使用同一个JobId的Job进行Crypto运算。

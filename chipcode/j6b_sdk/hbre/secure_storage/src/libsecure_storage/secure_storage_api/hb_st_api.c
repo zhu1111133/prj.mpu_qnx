@@ -30,7 +30,9 @@ static const EVP_CIPHER *(*s_cipherlist[])(void) = {EVP_aes_128_ecb, EVP_aes_192
 						  EVP_aes_128_ctr, EVP_aes_192_ctr, EVP_aes_256_ctr};
 
 static const EVP_MD *(*s_hashlist[])(void) = {EVP_sha1, EVP_sha256, EVP_sha512};
+#endif
 
+#if defined(CONFIG_OPENSSL_VERSION_1) && defined(__linux__)
 static ENGINE *s_HsmEngine = NULL;
 #endif
 
@@ -180,7 +182,7 @@ static inline int32_t hb_st_mutex_unlock(hb_st_mutex *file_lock)
 	return 0;
 }
 
-#ifdef __linux__
+#if defined(CONFIG_OPENSSL_VERSION_1) && defined(__linux__)
 static int load_hsm_engine(ENGINE **e)
 {
 	int ret = 0;
@@ -219,7 +221,9 @@ static void free_hsm_engine(ENGINE *e)
 	ENGINE_finish(e);
 	ENGINE_free(e);
 }
+#endif
 
+#ifdef __linux__
 static int64_t get_seed(int32_t *seed)
 {
 	int32_t fd;
@@ -260,8 +264,10 @@ static int64_t get_seed(int32_t *seed)
 	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 	goto err_exit;
 err_freeEngine:
+#ifdef CONFIG_OPENSSL_VERSION_1
 	free_hsm_engine(s_HsmEngine);
 	s_HsmEngine = NULL;
+#endif
 err_exit:
 	return retVal;
 }
@@ -295,7 +301,10 @@ err_exit:
  */
 int64_t hb_st_key_init(const char *main_prefix, const char *backup_prefix)
 {
-	int64_t ret = HBST_OK, retVal = HBST_OK;
+#ifdef CONFIG_OPENSSL_VERSION_1
+	int64_t ret = HBST_OK;
+#endif
+    int64_t retVal = HBST_OK;
 	static long init_srand = 0;
 	int32_t seed;
 
@@ -341,6 +350,7 @@ int64_t hb_st_key_init(const char *main_prefix, const char *backup_prefix)
 		}
 	}
 
+#ifdef CONFIG_OPENSSL_VERSION_1
 	ret = load_hsm_engine(&s_HsmEngine);
 	if (ret != 0) {
 		ALOGE("%s:%d load_hsm_engine failed %ld!\n", __func__, __LINE__, ret);
@@ -348,6 +358,7 @@ int64_t hb_st_key_init(const char *main_prefix, const char *backup_prefix)
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit;
 	}
+#endif
 
 	hb_st_mutex_init(&s_file_lock);
 	if(init_srand == 0) {
@@ -365,9 +376,7 @@ err_exit:
 	pthread_mutex_unlock(&init_lock);
 	return retVal;
 }
-#endif
 
-#ifdef __linux__
 /**
  * @NO{S21E05C02I}
  * @brief deinit secure storage and deinit global variable 反初始化secure storage所用的TA并且反初始化全局变量
@@ -398,8 +407,10 @@ int64_t hb_st_key_deinit(void)
 		s_completeinit_flag = false;
 		hb_st_mutex_destroy(&s_file_lock);
 
+#ifdef CONFIG_OPENSSL_VERSION_1
 		free_hsm_engine(s_HsmEngine);
 		s_HsmEngine = NULL;
+#endif
 		memset(s_sercuremainprefix, 0, PREFIX_MAX_LEN);
 		memset(s_sercurebackupprefix, 0, PREFIX_MAX_LEN);
 		s_backupfile_flag = true;
@@ -1172,7 +1183,7 @@ static int64_t hb_st_data_verify(unsigned char *buffer, size_t buflen, hb_key_me
 	return HBST_OK;
 }
 
-#ifdef __linux__
+#if defined(CONFIG_OPENSSL_VERSION_1) && defined(__linux__)
 /* 对称加密 数据长度加密前后相同
 INOUT buffer 入参也是出参 ,将解密后的数据放到该buffer中 */
 /**
@@ -1270,6 +1281,203 @@ int64_t hb_st_file_decrypt(unsigned char *buffer, size_t buflen, const hb_key_me
 	}
 
 err_exit:
+	return retVal;
+}
+#endif
+
+#if defined(CONFIG_OPENSSL_VERSION_3) && defined(__linux__)
+/* 对称加密 数据长度加密前后相同
+INOUT buffer 入参也是出参 ,将解密后的数据放到该buffer中 */
+/**
+ * @NO{S21E05C02U}
+ * @brief decrypt data
+ *
+ * @param[inout] buffer: data need decrypt and save data decrypted
+ * @param[out] buflen: data length
+ * @param[in] file_data: data decrypt information
+ *
+ * @data_read s_cipherlist: get cipher
+ * @data_read s_hashlist: get hash
+ *
+ * @retval HBST_OK: decrypt data success
+ * @retval !=HBST_OK: decrypt data fail
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
+int64_t hb_st_file_decrypt(unsigned char *buffer, size_t buflen, const hb_key_meta_data *file_data)
+{
+	hb_key_meta_data *temp_data;
+	unsigned char digest[512] = {0};
+	key_serial_t keyid;
+	EVP_CIPHER_CTX *evp_ctx = NULL;
+	size_t outlen;
+	int64_t ret;
+	int64_t retVal = HBST_OK;
+	size_t before_decrypt_len = buflen;
+	// char key[:2] = "";
+	EVP_CIPHER *cipher = NULL;
+	const EVP_MD *dgst = NULL;
+	EVP_MD_CTX *ctx = NULL;
+	const char *algorithm_name = NULL;
+	const char *pro_name = "provider=libhsm_provider";
+	OSSL_LIB_CTX *libctx = NULL;
+	int pad = 0;
+
+	keyid = (key_serial_t)file_data->keyid;
+	temp_data = (hb_key_meta_data *)buffer;
+	if (buflen == 0u) {
+		retVal = HBST_ERR_NULLOBJ;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	// memcpy(key, &keyid, sizeof(key_serial_t));
+
+
+	if (file_data->cipher >= SUPPORT_CIPHER_NUM || file_data->hash >= SUPPORT_HASH_NUM) {
+		ALOGE("bad cipher and hash\n");
+		retVal = HBST_ERR_PARAM;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	libctx = OSSL_LIB_CTX_new();
+	if (libctx == NULL) {
+		ALOGE("Failed to create OSSL_LIB_CTX");
+		retVal = HBST_ERR_PARAM;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	if (!OSSL_LIB_CTX_load_config(libctx, "/etc/ssl/openssl.cnf")) {
+		ALOGE("Failed to load config");
+		retVal = HBST_ERR_PARAM;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	algorithm_name = EVP_CIPHER_get0_name(s_cipherlist[file_data->cipher]());
+	cipher = EVP_CIPHER_fetch(libctx, algorithm_name, pro_name);
+	if (NULL == cipher) {
+		ALOGE("%s:%d cipher fetch failed!\n", __func__, __LINE__);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+		retVal = HBST_ERR_VERIFY;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	evp_ctx = EVP_CIPHER_CTX_new();
+	if (NULL == evp_ctx) {
+		ALOGE("%s:%d ctx create failed!\n", __func__, __LINE__);
+		EVP_CIPHER_free(cipher);
+		retVal = HBST_ERR_VERIFY;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+	pad = (buflen % 16) == 0 ? 0 : 1;
+	if ((EVP_DecryptInit_ex2(evp_ctx, cipher, (unsigned char *)&keyid,
+		    (const uint8_t *)"1234567890123456", NULL) != 1) ||
+		(EVP_CIPHER_CTX_set_padding(evp_ctx, pad) != 1) ||
+		(EVP_DecryptUpdate(evp_ctx, buffer, (int *)&buflen, buffer, (int)buflen) != 1) ||
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		(EVP_DecryptFinal_ex(evp_ctx, buffer + buflen, (int *)&outlen) != 1)) {
+		ALOGE("%s:%d cipher failed!\n", __func__, __LINE__);
+		EVP_CIPHER_CTX_free(evp_ctx);
+		EVP_CIPHER_free(cipher);
+		retVal = HBST_ERR_VERIFY;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+	buflen += outlen;
+
+	EVP_CIPHER_CTX_free(evp_ctx);
+	EVP_CIPHER_free(cipher);
+
+	if (sizeof(hb_key_meta_data) + temp_data->keydata_len > before_decrypt_len) {
+		ALOGE("%s:%d cipher failed!\n", __func__, __LINE__);
+		retVal = HBST_ERR_VERIFY;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	algorithm_name = EVP_MD_name(s_hashlist[file_data->hash]());
+	dgst = EVP_MD_fetch(libctx, algorithm_name, pro_name);
+	if (NULL == dgst) {
+		ALOGE("%s:%d hash fetch failed!\n", __func__, __LINE__);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+		retVal = HBST_ERR_VERIFY;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	ctx = EVP_MD_CTX_new();
+	if (NULL == ctx) {
+		ALOGE("%s:%d hash new ctx failed!\n", __func__, __LINE__);
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
+		EVP_MD_free((EVP_MD *)dgst);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+		retVal = HBST_ERR_VERIFY;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	ret = EVP_DigestInit_ex2(ctx, dgst, NULL);
+	if (1 != ret) {
+		ALOGE("%s:%d hash init failed! ret = %ld\n", __func__, __LINE__, ret);
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
+		EVP_MD_free((EVP_MD *)dgst);
+		EVP_MD_CTX_free(ctx);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+		retVal = HBST_ERR_VERIFY;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	ret = EVP_DigestUpdate(ctx, buffer, sizeof(hb_key_meta_data) + temp_data->keydata_len);
+	if (1 != ret) {
+		ALOGE("%s:%d hash update failed! ret = %ld\n", __func__, __LINE__, ret);
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
+		EVP_MD_free((EVP_MD *)dgst);
+		EVP_MD_CTX_free(ctx);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+		retVal = HBST_ERR_VERIFY;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	ret = EVP_DigestFinal_ex(ctx, digest, (unsigned int *)&temp_data->digest_len);
+	if (1 != ret) {
+		ALOGE("%s:%d hash failed! ret = %ld\n", __func__, __LINE__, ret);
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
+		EVP_MD_free((EVP_MD *)dgst);
+		EVP_MD_CTX_free(ctx);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+		retVal = HBST_ERR_VERIFY;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	/* 验证完整性和一致性 */
+	if (memcmp(digest, &temp_data->payload[temp_data->keydata_len], temp_data->digest_len) != 0) {
+		ALOGE("%s:%d data verify failed!\n", __func__, __LINE__);
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
+		EVP_MD_free((EVP_MD *)dgst);
+		EVP_MD_CTX_free(ctx);
+		retVal = HBST_ERR_VERIFY;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
+	EVP_MD_free((EVP_MD *)dgst);
+	EVP_MD_CTX_free(ctx);
+err_exit:
+	if (NULL != libctx) {
+		OSSL_LIB_CTX_free(libctx);
+	}
 	return retVal;
 }
 #endif
@@ -2402,7 +2610,7 @@ int64_t hb_st_key_delete(const char *data_name, hb_key_meta_data *key_data)
 	return hb_st_data_delete(data_name, key_data);
 }
 
-#ifdef __linux__
+#if defined(CONFIG_OPENSSL_VERSION_1) && defined(__linux__)
 /* 会申请内存 */
 /**
  * @NO{S21E05C02U}
@@ -2500,7 +2708,7 @@ int64_t hb_st_file_encrypt(hb_key_meta_data *file_data, unsigned char **buffer, 
 	}
 
 	if ((EVP_EncryptInit_ex(evp_ctx, s_cipherlist[file_data->cipher](), s_HsmEngine,
-			        (unsigned char *)&keyid, (const uint8_t *)"1234567890123456") == 0) ||
+				(unsigned char *)&keyid, (const uint8_t *)"1234567890123456") == 0) ||
 		(EVP_EncryptUpdate(evp_ctx, encrypt_buf, &encrypt_len, encrypt_buf, (int)sizeof(hb_key_meta_data) + (int)data_len + (int)digest_len) == 0) ||
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		(EVP_EncryptFinal_ex(evp_ctx, encrypt_buf + encrypt_len, &outlen) == 0)) {
@@ -2519,6 +2727,224 @@ int64_t hb_st_file_encrypt(hb_key_meta_data *file_data, unsigned char **buffer, 
 	*buffer = encrypt_buf;
 	*buflen = (size_t)encrypt_len;
 err_exit:
+	return retVal;
+}
+#endif
+
+#if defined(CONFIG_OPENSSL_VERSION_3) && defined(__linux__)
+/* 会申请内存 */
+/**
+ * @NO{S21E05C02U}
+ * @brief encrypt data and output result
+ *
+ * @param[in] file_data: data information
+ * @param[out] buffer: encrypted data
+ * @param[out] buflen: encrypted data len
+ *
+ * @data_read s_cipherlist: get cipher
+ * @data_read s_hashlist: get hash
+ *
+ * @retval HBST_OK: encrypt data success
+ * @retval !=HBST_OK: encrypt data fail
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
+int64_t hb_st_file_encrypt(hb_key_meta_data *file_data, unsigned char **buffer, size_t *buflen)
+{
+	hb_key_meta_data *filehead;
+	size_t data_len;
+	int32_t encrypt_len;
+	int32_t outlen;
+	unsigned char *encrypt_buf = NULL;
+	key_serial_t keyid;
+	EVP_CIPHER_CTX *evp_ctx;
+	int64_t ret;
+	// char key[32] = "";
+	int64_t retVal = HBST_OK;
+	unsigned int digest_len;
+	EVP_CIPHER *cipher = NULL;
+	const EVP_MD *dgst = NULL;
+	EVP_MD_CTX *ctx = NULL;
+	const char *algorithm_name = NULL;
+	const char *pro_name = "provider=libhsm_provider";
+	OSSL_LIB_CTX *libctx = NULL;
+	int pad = 0;
+
+	keyid = (key_serial_t)file_data->keyid;
+	/* 填充数据结构 */
+	// memcpy(key, &keyid, sizeof(key_serial_t));
+
+	if (file_data->cipher >= SUPPORT_CIPHER_NUM || file_data->hash >= SUPPORT_HASH_NUM) {
+		ALOGE("bad cipher and hash\n");
+		retVal = HBST_ERR_PARAM;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	libctx = OSSL_LIB_CTX_new();
+	if (libctx == NULL) {
+		ALOGE("Failed to create OSSL_LIB_CTX");
+		retVal = HBST_ERR_PARAM;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	if (!OSSL_LIB_CTX_load_config(libctx, "/etc/ssl/openssl.cnf")) {
+		ALOGE("Failed to load config");
+		retVal = HBST_ERR_PARAM;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	data_len = file_data->keydata_len;
+
+	switch(file_data->hash) {
+		case 1:
+			digest_len = 32;
+			break;
+		case 2:
+			digest_len = 64;
+			break;
+		default:
+			digest_len = 0;
+	}
+
+	encrypt_len = (int32_t)sizeof(hb_key_meta_data) + (int32_t)data_len + (int32_t)digest_len + 16;/* head + data + digest */
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+	encrypt_buf = malloc((size_t)encrypt_len);
+	if (NULL == encrypt_buf) {
+		retVal = HBST_ERR_MALLOC;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+	filehead = (hb_key_meta_data *)encrypt_buf;
+	memcpy(filehead, file_data, sizeof(hb_key_meta_data) + data_len);
+
+	/* 以上buffer 填充了head和data */
+	/* 先计算hash值，用作完整性校验 */
+	algorithm_name = EVP_MD_name(s_hashlist[file_data->hash]());
+	dgst = EVP_MD_fetch(libctx, algorithm_name, pro_name);
+	if (NULL == dgst) {
+		ALOGE("%s:%d hash fetch failed!\n", __func__, __LINE__);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+		free(encrypt_buf);
+		retVal = HBST_ERR_ENCRYPT;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	ctx = EVP_MD_CTX_new();
+	if (NULL == ctx) {
+		ALOGE("%s:%d hash new ctx failed!\n", __func__, __LINE__);
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
+		EVP_MD_free((EVP_MD *)dgst);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+		free(encrypt_buf);
+		retVal = HBST_ERR_ENCRYPT;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	ret = EVP_DigestInit_ex2(ctx, dgst, NULL);
+	if (1 != ret) {
+		ALOGE("%s:%d hash init failed! ret = %ld\n", __func__, __LINE__, ret);
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
+		EVP_MD_free((EVP_MD *)dgst);
+		EVP_MD_CTX_free(ctx);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+		free(encrypt_buf);
+		retVal = HBST_ERR_ENCRYPT;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	ret = EVP_DigestUpdate(ctx, encrypt_buf, sizeof(hb_key_meta_data) + data_len);
+	if (1 != ret) {
+		ALOGE("%s:%d hash update failed! ret = %ld\n", __func__, __LINE__, ret);
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
+		EVP_MD_free((EVP_MD *)dgst);
+		EVP_MD_CTX_free(ctx);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+		free(encrypt_buf);
+		retVal = HBST_ERR_ENCRYPT;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	ret = EVP_DigestFinal_ex(ctx, &filehead->payload[data_len], (unsigned int *)&file_data->digest_len);
+	if (1 != ret) {
+		ALOGE("%s:%d hash failed! ret = %ld\n", __func__, __LINE__, ret);
+		//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
+		EVP_MD_free((EVP_MD *)dgst);
+		EVP_MD_CTX_free(ctx);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+		free(encrypt_buf);
+		retVal = HBST_ERR_ENCRYPT;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_02
+	EVP_MD_free((EVP_MD *)dgst);
+	EVP_MD_CTX_free(ctx);
+
+	/* 加密 */
+	algorithm_name = EVP_CIPHER_get0_name(s_cipherlist[file_data->cipher]());
+	cipher = EVP_CIPHER_fetch(libctx, algorithm_name, pro_name);
+	if (NULL == cipher) {
+		ALOGE("%s:%d cipher fetch failed!\n", __func__, __LINE__);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+		free(encrypt_buf);
+		retVal = HBST_ERR_ENCRYPT;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	evp_ctx = EVP_CIPHER_CTX_new();
+	if (NULL == evp_ctx) {
+		ALOGE("%s:%d ctx create failed!\n", __func__, __LINE__);
+		EVP_CIPHER_free(cipher);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+		free(encrypt_buf);
+		retVal = HBST_ERR_ENCRYPT;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+	pad = (((int)sizeof(hb_key_meta_data) + (int)data_len + (int)digest_len) % 16) == 0 ? 0 : 1;
+	if ((EVP_EncryptInit_ex2(evp_ctx, cipher, (unsigned char *)&keyid,
+		    (const uint8_t *)"1234567890123456", NULL) != 1) ||
+		(EVP_CIPHER_CTX_set_padding(evp_ctx, pad) != 1) ||
+		(EVP_EncryptUpdate(evp_ctx, encrypt_buf, &encrypt_len, encrypt_buf,
+			   (int)sizeof(hb_key_meta_data) + (int)data_len + (int)digest_len) != 1) ||
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		(EVP_EncryptFinal_ex(evp_ctx, encrypt_buf + encrypt_len, &outlen) != 1)) {
+		ALOGE("%s:%d cipher failed!\n", __func__, __LINE__);
+		EVP_CIPHER_CTX_free(evp_ctx);
+		EVP_CIPHER_free(cipher);
+		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+		free(encrypt_buf);
+		retVal = HBST_ERR_ENCRYPT;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto err_exit;
+	}
+
+	encrypt_len += outlen;
+
+	EVP_CIPHER_CTX_free(evp_ctx);
+	EVP_CIPHER_free(cipher);
+
+	*buffer = encrypt_buf;
+	*buflen = (size_t)encrypt_len;
+
+err_exit:
+	if (NULL != libctx) {
+		OSSL_LIB_CTX_free(libctx);
+	}
 	return retVal;
 }
 #endif

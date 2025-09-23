@@ -4805,3 +4805,219 @@ int32_t osal_mem_get_heap_size(int32_t fd, uint64_t *heap_size, int32_t num)
 
 	return ret;
 }
+
+static int32_t mem_ion_scatter_alloc_internal(int32_t fd, struct ion_scatter_allocation_data *data,
+				ion_user_handle_t *handle, ion_share_handle_t *share_hd)
+{
+	int32_t ret;
+
+	if (handle == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> Invalid handle!\n", MEM_TAG, __FUNCTION__, __LINE__);
+		return -EINVAL;
+	}
+
+	if (share_hd == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> Invalid share_hd!\n", MEM_TAG, __FUNCTION__, __LINE__);
+		return -EINVAL;
+	}
+
+	ret = ioctl(fd, ION_IOC_SCATTER_ALLOC, (void *)data);/* PRQA S 4513 */
+	if (ret < 0) {
+		ret = errno;
+		if (ret == EINVAL) {
+			MEMLOG(ERR, "%s <%s:%d> Fail to do ION_IOC_SCATTER_ALLOC(ret=%s)!\n",
+				MEM_TAG, __FUNCTION__, __LINE__, strerror(ret));
+			ret = HB_MEM_ERR_INVALID_PARAMS;
+		} else {
+			MEMLOG(ERR, "%s <%s:%d> Fail to do ION_IOC_SCATTER_ALLOC(ret=%s)!\n",
+				MEM_TAG, __FUNCTION__, __LINE__, strerror(ret));
+			ret = HB_MEM_ERR_INSUFFICIENT_MEM;
+		}
+
+		return ret;
+	}
+
+	*handle = data->handle;
+	*share_hd = data->sh_handle;
+
+	return ret;
+}
+
+static void mem_ion_scatter_data_prepare(uint64_t* sizes, uint32_t flags, uint32_t num, uint32_t *heap_mask,
+			const char* label, bool shared, size_t align, struct ion_scatter_allocation_data *data)
+{
+	int32_t i = 0;
+
+	data->num = num;
+	data->shared = shared;
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+	(void)strlcpy(data->label, label, strlen(label) + 1);
+	data->flags = flags;
+	data->align = align;
+	for (i = 0; (uint32_t)i < num; i++) {
+		data->len[i] = sizes[i];
+		data->heap_mask[i] = heap_mask[i];
+	}
+}
+
+static int32_t mem_scatter_alloc_handle_and_buf(int32_t fd, uint64_t* sizes,
+			int64_t* flags, uint32_t num, const char* label, bool shared,
+			mem_ion_handle_t ** handle)
+{
+	int32_t ret, map_prot, i;
+	uint32_t alloc_flags;
+	uint32_t *heap_mask;
+	mem_ion_handle_t * new_handle;
+	size_t size_phy;
+	struct ion_scatter_allocation_data data = {0, };
+#ifdef CONFIG_HOBOT_HBMEM_PAC
+	if (((uint64_t)flags & HB_MEM_USAGE_CACHED) == 0) {
+		MEMLOG(ERR, "%s <%s:%d> Can only alloc cacheable memory!!.\n",
+			MEM_TAG, __FUNCTION__, __LINE__);
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+#endif
+
+	//coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	new_handle = (mem_ion_handle_t *)malloc(sizeof(mem_ion_handle_t));/* PRQA S 5118,2707 */
+	if (new_handle == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to allocate ion handle.\n",
+			MEM_TAG, __FUNCTION__, __LINE__);
+		return HB_MEM_ERR_INSUFFICIENT_MEM;
+	}
+	(void)memset(new_handle, 0x00, sizeof(*new_handle));
+
+	//coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	heap_mask = (uint32_t *)malloc(sizeof(uint32_t) * (size_t)num);
+	if (heap_mask == NULL) {
+		(void)mem_free_handle_and_buf(fd, new_handle);
+		MEMLOG(ERR, "%s <%s:%d> Fail to allocate heap_mask.\n",
+			MEM_TAG, __FUNCTION__, __LINE__);
+		return HB_MEM_ERR_INSUFFICIENT_MEM;
+	}
+	(void)memset(heap_mask, 0x00, sizeof(uint32_t) * num);
+
+	for (i = 0; (uint32_t)i < num; i++) {
+		heap_mask[i] = mem_get_ion_heap_mask(flags[i]);
+	}
+
+	alloc_flags = mem_get_ion_flag(flags[0]);
+
+	map_prot = mem_get_map_flag(flags[0]);
+
+	new_handle->flag = (int64_t)alloc_flags;
+	if ((alloc_flags & (uint32_t)ION_FLAG_CACHED) != 0U) {
+		new_handle->cached = 1;
+	}
+
+	mem_ion_scatter_data_prepare(sizes, alloc_flags, num, heap_mask, label, shared, DEFAULT_ION_ALIGNMENT, &data);
+
+	ret = mem_ion_scatter_alloc_internal(fd, &data, &new_handle->hb_ion_handle, &new_handle->share_hd);
+	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
+	free(heap_mask);
+	if (ret != 0) {
+		(void)mem_free_handle_and_buf(fd, new_handle);
+		MEMLOG(ERR, "%s <%s:%d> Fail to allocate ion memory(ret=%d).\n",
+			MEM_TAG, __FUNCTION__, __LINE__, ret);
+		return ret;
+	}
+	new_handle->size = 0;
+	for (i = 0; (uint32_t)i < num; i++) {
+		new_handle->size += sizes[i];
+	}
+
+	ret = ion_share_and_phys(fd, new_handle->hb_ion_handle, &new_handle->share_fd, (void **)&new_handle->paddr, &size_phy);
+	if (ret != 0) {
+		ret = errno;
+		(void)mem_free_handle_and_buf(fd, new_handle);
+		MEMLOG(ERR, "%s <%s:%d> Fail to share ion memory or get ion memory physical(%s).\n",
+			MEM_TAG, __FUNCTION__, __LINE__, strerror(ret));
+		if (ret == EMFILE) {
+			return HB_MEM_ERR_TOO_MANY_FD;
+		}
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+
+#ifndef CONFIG_HOBOT_HBMEM_PAC
+	//coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+	new_handle->vaddr = (uint64_t)mmap(NULL, new_handle->size, map_prot,
+						MAP_SHARED, new_handle->share_fd, 0);
+	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+	if ((void *)new_handle->vaddr == MAP_FAILED) {
+		ret = errno;
+		(void)mem_free_handle_and_buf(fd, new_handle);
+		MEMLOG(ERR, "%s <%s:%d> Fail to mmap ion memory(%s).\n",
+			MEM_TAG, __FUNCTION__, __LINE__, strerror(ret));
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+#endif
+
+#ifdef CONFIG_HOBOT_HBMEM_PAC
+	ret = mem_alloc_from_pc(new_handle->size, new_handle, map_prot, MAP_SHARED, 0);
+	if (ret != 0) {
+		(void)mem_free_handle_and_buf(fd, new_handle);
+		MEMLOG(ERR, "%s <%s:%d> Fail to allocate memory from pc(ret=%d).\n",
+			MEM_TAG, __FUNCTION__, __LINE__, ret);
+		return HB_MEM_ERR_INSUFFICIENT_MEM;
+	}
+#endif
+
+	__sync_fetch_and_add(&new_handle->ref_cnt, 1);
+	*handle = new_handle;
+
+	return ret;
+}
+
+int32_t mem_osal_scatter_alloc_com_buf_with_label(int32_t fd, uint64_t* sizes,
+			int64_t* flags, uint32_t num, const char* label, bool shared,
+			hb_mem_common_buf_t *buf, mem_osal_alloc_handle_t *handle)
+{
+	int32_t ret = 0, i;
+	mem_ion_handle_t * new_handle = NULL;
+
+	if (sizes == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> Invalid NULL size ptr.\n", MEM_TAG, __FUNCTION__, __LINE__);
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+
+	if (flags == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> Invalid NULL flags ptr.\n", MEM_TAG, __FUNCTION__, __LINE__);
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+
+	if (buf == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> Invalid NULL buf ptr.\n", MEM_TAG, __FUNCTION__, __LINE__);
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+	if (handle == NULL) {
+		MEMLOG(ERR, "%s <%s:%d> Invalid NULL handle ptr.\n", MEM_TAG, __FUNCTION__, __LINE__);
+		return HB_MEM_ERR_INVALID_PARAMS;
+	}
+
+	ret = mem_scatter_alloc_handle_and_buf(fd, sizes, flags, num, label, shared, &new_handle);
+	if ((ret != 0) || (new_handle == NULL)) {
+		MEMLOG(ERR, "%s <%s:%d> Fail to allocate handle and buf(ret=%d).\n",
+			MEM_TAG, __FUNCTION__, __LINE__, ret);
+		return ret;
+	}
+
+	buf->size = 0;
+	for (i = 0; (uint32_t)i < num; i++) {
+		buf->size += sizes[i];
+	}
+	buf->fd = new_handle->share_fd;
+	buf->share_id = new_handle->share_hd;
+	buf->flags = flags[0];
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	buf->virt_addr = (uint8_t *)new_handle->vaddr;
+	buf->phys_addr = new_handle->paddr;
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	*handle = (mem_osal_alloc_handle_t)new_handle;
+
+	return ret;
+}

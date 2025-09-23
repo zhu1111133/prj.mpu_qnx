@@ -40,7 +40,7 @@
 #define K5_ADDR_031        (0xF0)
 #define K6_ADDR_031        (0xF8)
 
-#define INTRIN_DATA_SIZE    58
+#define INTRIN_DATA_SIZE    65
 #define INTRIN_DATA_SIZE_LONGHORN    256
 #define STR_LEN		128
 #define E2PROM_READ 1
@@ -145,6 +145,20 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 0,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
 	},
+	[HIKVISION_M24F217D4P0A2_S2R0T8E5O2] = {
+		.serial_addr = 0x42,		// serial i2c addr
+		.sensor_addr = 0x1a,		// sensor i2c addr
+		.eeprom_addr = 0x50,		// eeprom i2c addr
+		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
+		.rclk_mfp = 0,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
+	},
+	[HIRIGE_M24F190D4P0A2_S2R0T8E7] = {
+		.serial_addr = 0x40,		// serial i2c addr
+		.sensor_addr = 0x1a,		// sensor i2c addr
+		.eeprom_addr = 0x50,		// eeprom i2c addr
+		.serial_rclk_out = 1,		// 0: serial rclk disabl, 1: serial_rclk enable
+		.rclk_mfp = 4,
+	},
 };
 
 static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
@@ -159,6 +173,8 @@ static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
 	SENSOR_EMADD(LONGHORN_M24F200D4P0A1_S2R0T8E6, "0.0.1", "NULL", "NULL", &emode_data[LONGHORN_M24F200D4P0A1_S2R0T8E6]),
 	SENSOR_EMADD(BRANDY_M24F210D4P1A1_S2T8E5, "0.0.1", "NULL", "NULL", &emode_data[BRANDY_M24F210D4P1A1_S2T8E5]),
 	SENSOR_EMADD(LONGHORN_M24F201D4P2A2_S2R0T8E6, "0.0.1", "NULL", "NULL", &emode_data[LONGHORN_M24F201D4P2A2_S2R0T8E6]),
+	SENSOR_EMADD(HIKVISION_M24F217D4P0A2_S2R0T8E5O2, "0.0.1", "NULL", "NULL", &emode_data[HIKVISION_M24F217D4P0A2_S2R0T8E5O2]),
+	SENSOR_EMADD(HIRIGE_M24F190D4P0A2_S2R0T8E7, "0.0.1", "NULL", "NULL", &emode_data[HIRIGE_M24F190D4P0A2_S2R0T8E7]),	
 	SENSOR_EMEND(),
 };
 
@@ -627,10 +643,11 @@ static int32_t sensor_read_fcnt(sensor_info_t *sensor_info)
 
 static int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 {
-	int32_t ret = RET_OK, i;
+	int32_t ret = RET_OK, i, vc;
 	int32_t setting_size = 0;
 	uint32_t val = 0;
 	deserial_info_t *deserial_if = sensor_info->deserial_info;
+	uint32_t isx031_vc_data[ARRAY_SIZE(isx031_vc_setting)];
 
 	if (deserial_if == NULL) {
 		vin_err("deserial info is null!\n");
@@ -663,6 +680,40 @@ static int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 				return ret;
 			}
 			usleep(100 * 1000);
+		}
+	}
+
+	if ( deserial_if->deserial_attr & DES_ATTR_TUNNEL_ENABLE) {
+		vc = deserial_if->sensor_vc[sensor_info->deserial_port];
+		val = hb_vin_i2c_read_reg16_data8(sensor_info->bus_num, sensor_info->sensor_addr, isx031_vc_setting[2]);
+		if (vc != -1 && val != vc) {
+			memcpy(isx031_vc_data, isx031_vc_setting, sizeof(isx031_vc_data));
+			isx031_vc_data[3] = vc;
+			setting_size = sizeof(isx031_stream_off_setting) / sizeof(uint32_t) / 2;
+			ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+				SERDES_REG_WIDTH, setting_size, isx031_stream_off_setting);
+			if (ret < 0) {
+				vin_err("%s set stream off failed\n", sensor_info->sensor_name);
+				return ret;
+			}
+			usleep(40 * 1000);
+			setting_size = sizeof(isx031_vc_data) / sizeof(uint32_t) / 2;
+			ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+					SERDES_REG_WIDTH, setting_size, isx031_vc_data);
+			if (ret < 0) {
+				vin_err("sensor %s write isx031_vc_setting\n",
+						sensor_info->sensor_name);
+				return ret;
+			}
+			setting_size = sizeof(isx031_stream_on_setting) / sizeof(uint32_t) / 2;
+			ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+				SERDES_REG_WIDTH, setting_size, isx031_stream_on_setting);
+			if (ret < 0) {
+				vin_err("%s set stream on failed\n", sensor_info->sensor_name);
+				return ret;
+			}
+			usleep(100 * 1000);
+			vin_info("sensor%d %s link%d set vc %d\n", sensor_info->port, sensor_info->sensor_name, sensor_info->deserial_port, vc);
 		}
 	}
 
@@ -802,7 +853,7 @@ static int32_t sensor_start(sensor_info_t *sensor_info)
 	int32_t ret = RET_OK, fcnt;
 	int32_t entry_num = sensor_info->entry_num;
 
-	if ((deserial_if != NULL) && ((deserial_if->deserial_attr & BIT(5)) != 0U)) {
+	if ((deserial_if != NULL) && ((deserial_if->deserial_attr & DES_ATTR_MCU_INIT_ENABLE) != 0U)) {
 		fcnt = sensor_read_fcnt(sensor_info);
 		if (fcnt > 0) {
 			vin_info("[port%d] %s get frame count cnt = %d  under mcu quick launch\n",
@@ -1513,7 +1564,7 @@ int32_t sensor_intrinsic_params_from_flash_addr1(sensor_info_t *si,
 	int ret = RET_OK;
 	uint8_t intrin_raw_data[INTRIN_DATA_SIZE] = {0};
 
-	ret = flash_read_offset_len(si, 0x0C0000, 0, intrin_raw_data, 64);
+	ret = flash_read_offset_len(si, 0x0C0000, 0, intrin_raw_data, INTRIN_DATA_SIZE-1);
 	if (ret < 0) {
 		vin_err("%s : flash_read failed\n", si->sensor_name);
 		goto ret_clear;
@@ -1524,7 +1575,7 @@ int32_t sensor_intrinsic_params_from_flash_addr1(sensor_info_t *si,
 	memset(intrin_raw_data, 0, sizeof(intrin_raw_data));
 
 	/* block 0 */
-	ret = flash_read_offset_len(si, 0x0C0000, 0, intrin_raw_data, 64);
+	ret = flash_read_offset_len(si, 0x0C0000, 0, intrin_raw_data, INTRIN_DATA_SIZE-1);
 	if (ret < 0) {
 		vin_err("%s : flash_read failed\n", si->sensor_name);
 		goto ret_clear;
@@ -1545,7 +1596,7 @@ int32_t sensor_intrinsic_params_from_flash_addr1(sensor_info_t *si,
 
 	memset(intrin_raw_data, 0, sizeof(intrin_raw_data));
 	/* block 1 */
-	ret = flash_read_offset_len(si, 0x0C0040, 0, intrin_raw_data, 64);
+	ret = flash_read_offset_len(si, 0x0C0040, 0, intrin_raw_data, INTRIN_DATA_SIZE-1);
 	if (ret < 0) {
 		vin_err("%s : flash_read failed\n", si->sensor_name);
 		goto ret_clear;
@@ -1557,7 +1608,7 @@ int32_t sensor_intrinsic_params_from_flash_addr1(sensor_info_t *si,
 
 	memset(intrin_raw_data, 0, sizeof(intrin_raw_data));
 	/* block 1 */
-	ret = flash_read_offset_len(si, 0x0C00C0, 0, intrin_raw_data, 64);
+	ret = flash_read_offset_len(si, 0x0C00C0, 0, intrin_raw_data, INTRIN_DATA_SIZE-1);
 	if (ret < 0) {
 		vin_err("%s : flash_read failed\n", si->sensor_name);
 		goto ret_clear;
@@ -1608,7 +1659,7 @@ int32_t sensor_intrinsic_params_from_flash_addr3(sensor_info_t *si,
 
 	/* block 1 */
 	memset(intrin_raw_data, 0, sizeof(intrin_raw_data));
-	ret = flash_read_offset_len(si, 0x0C9000, 0, intrin_raw_data, 64);
+	ret = flash_read_offset_len(si, 0x0C9000, 0, intrin_raw_data, INTRIN_DATA_SIZE-1);
 	if (ret < 0) {
 		vin_err("%s : flash_read failed\n", si->sensor_name);
 		goto ret_clear;
@@ -1630,7 +1681,7 @@ int32_t sensor_intrinsic_params_from_flash_addr3(sensor_info_t *si,
 
 	/* block 2 */
 	memset(intrin_raw_data, 0, sizeof(intrin_raw_data));
-	ret = flash_read_offset_len(si, 0x0CA000, 0, intrin_raw_data, 64);
+	ret = flash_read_offset_len(si, 0x0CA000, 0, intrin_raw_data, INTRIN_DATA_SIZE-1);
 	if (ret < 0) {
 		vin_err("%s : flash_read failed\n", si->sensor_name);
 		goto ret_clear;
@@ -1645,7 +1696,7 @@ int32_t sensor_intrinsic_params_from_flash_addr3(sensor_info_t *si,
 	sip->k1 = double_trans_from_char(&intrin_raw_data[0 + 8 * 7], 0);
 
 	memset(intrin_raw_data, 0, sizeof(intrin_raw_data));
-	ret = flash_read_offset_len(si, 0x0CA040, 0, intrin_raw_data, 64);
+	ret = flash_read_offset_len(si, 0x0CA040, 0, intrin_raw_data, INTRIN_DATA_SIZE-1);
 	if (ret < 0) {
 		vin_err("%s : flash_read failed\n", si->sensor_name);
 		goto ret_clear;

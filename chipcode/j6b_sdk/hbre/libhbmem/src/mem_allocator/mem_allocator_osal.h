@@ -133,6 +133,9 @@ extern "C" {
 #endif
 	int32_t mem_get_ion_heap_mask_id(uint64_t flags);
 	int32_t osal_mem_get_heap_size(int32_t fd, uint64_t *heap_size, int32_t num);
+	int32_t mem_osal_scatter_alloc_com_buf_with_label(int32_t fd, uint64_t* sizes,
+			int64_t* flags, uint32_t num, const char* label, bool shared,
+			hb_mem_common_buf_t *buf, mem_osal_alloc_handle_t *handle);
 
 #ifdef __cplusplus
 }

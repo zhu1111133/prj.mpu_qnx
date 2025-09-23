@@ -36,6 +36,7 @@
 #undef IP_NAME
 #endif
 #define IP_NAME "LPWM"
+#define LPWM_MHZ_DIV	1000000U
 
 /**
  * @struct lpwm_chip_cdev

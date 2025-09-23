@@ -63,7 +63,8 @@ Example: How to Change the Configuration of the xspi Controller
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Changing Controller Output clk Frequency
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-At present, there are four frequency points that the controller can set: 200M/150M/125M/40M. Each frequency point can be divided independently, with 4 frequency division coefficients available: 0 for no division, 1 for half-division, 2 for one-third division, and 3 for one-fourth division. Select the corresponding option from the dropdown list.
+
+At present, there are four frequency points that the controller can set: 200M/150M/125M/40M. Each frequency point can be divided independently, with 2 frequency division coefficients available: 0 for no division, 1 for half-division. Select the corresponding option from the dropdown list.
 
 .. image:: media_en/image10.png
     :align: center

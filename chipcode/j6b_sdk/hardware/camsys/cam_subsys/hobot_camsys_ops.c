@@ -37,6 +37,9 @@ void camsys_set_fusa_passwd(u32 hw_id, u32 cfg)
 		case CPEL_1_TOP_REG:
 			cpel_set_passwd(map, cfg);
 			break;
+		case CAM_CMM_REG:
+			cam_cmm_set_passwd(map, cfg);
+			break;
 		default:
 			vio_err("%s: hw_id %d is invalid\n", __func__, hw_id);
 			break;
@@ -365,3 +368,85 @@ void camsys_mutex_unlock()
 	return;
 }
 #endif
+
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+void camsys_set_cmm_txpll_mission2_mask(u32 tx_index, uint32_t enable)
+{
+	struct regmap *map;
+	struct j6_camsys_dev *camsys_dev;
+	u32 mask = 0;
+
+	if (tx_index >= MAX_TX_NUM) {
+		vio_err("%s: tx_index %d is beyond [0, %d)\n", __func__, tx_index, MAX_TX_NUM);
+		return;
+	}
+
+	camsys_dev = camsys_get_drvdata(CAM_HW_ID);
+	if (camsys_dev == NULL) {
+		vio_err("%s: camsys_dev is NULL\n", __func__);
+		return;
+	}
+
+	map = camsys_get_regmap(CAM_CMM_REG);
+	if (map == NULL) {
+		vio_err("%s: cam cmm regmap is NULL\n", __func__);
+		return;
+	}
+
+	cam_cmm_set_passwd(map, CAM_CMM_PASSWD);
+
+	osal_spin_lock(&camsys_dev->slock);
+	mask = cam_cmm_get_mission2_mask(map);
+	if (enable) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason  SYSSW_V_10.3_01
+		mask &= ~BIT(tx_index);
+	} else {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason  SYSSW_V_10.3_01
+		mask |= BIT(tx_index);
+	}
+	cam_cmm_set_mission2_mask(map, mask);
+	osal_spin_unlock(&camsys_dev->slock);
+}
+EXPORT_SYMBOL(camsys_set_cmm_txpll_mission2_mask);
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+void camsys_set_cmm_txpll_mission2_set(u32 tx_index)
+{
+	struct regmap *map;
+
+	if (tx_index >= MAX_TX_NUM) {
+		vio_err("%s: tx_index %d is beyond [0, %d)\n", __func__, tx_index, MAX_TX_NUM);
+		return;
+	}
+
+	map = camsys_get_regmap(CAM_CMM_REG);
+	if (map == NULL) {
+		vio_err("%s: cam cmm regmap is NULL\n", __func__);
+		return;
+	}
+
+	cam_cmm_set_passwd(map, CAM_CMM_PASSWD);
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason  SYSSW_V_10.3_01
+	cam_cmm_set_mission2_set(map, BIT(tx_index));
+}
+EXPORT_SYMBOL(camsys_set_cmm_txpll_mission2_set);
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason  SYSSW_V_8.7_02
+u32 camsys_get_cmm_txpll_mission2_stats(u8 clear)
+{
+	u32 status = 0;
+	struct regmap *map;
+
+	map = camsys_get_regmap(CAM_CMM_REG);
+	if (map == NULL) {
+		vio_err("%s: cam cmm regmap is NULL\n", __func__);
+		return status;
+	}
+
+	cam_cmm_set_passwd(map, CAM_CMM_PASSWD);
+	status = cam_cmm_get_mission2_status(map, clear);
+
+	return status;
+}
+EXPORT_SYMBOL(camsys_get_cmm_txpll_mission2_stats);

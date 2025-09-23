@@ -7,14 +7,14 @@
 
 
 
-- MCU最大可用UART数量: 2个
+- MCU最大可用UART数量：2个
+- UART FIFO 深度：16 * 8bit，水位：half full
 
-- UART FIFO 深度：8 bits x 16
-- 支持4800、9600、38400 115200、921600等常用波特率
+- 支持4800、9600、38400、115200、921600等常用波特率
 - 支持5-8位数据位配置
 - 支持奇偶校验配置
 - 支持1、1.5、2位停止位配置
-- 支持DMA模式，DMA模式下应用层提供的发送和接收buffer地址必须是64字节对齐的
+- 支持DMA模式（DMA模式下数据发送和接收buffer需要64字节对齐，且数据长度表示8字节倍数）
 
 多核使用有一些限制，详细内容请参考相关章节：:ref:`uart多核支持`。
 
@@ -29,7 +29,7 @@
 
 文件结构
 ---------------------------------------------------------------------
-- Mcalcdd/Common/Register/Uart_Register.h # 寄存器相关内容
+- McalCdd/Common/Register/inc/Uart_Register.h # 寄存器相关内容
 - McalCdd/Uart/src/Uart.c   # 驱动代码
 - McalCdd/Uart/src/Uart_Lld.c # 底层驱动代码
 - McalCdd/Uart/inc/Uart.h  # 驱动头文件
@@ -44,7 +44,7 @@
 
 描述
 ---------------------------------------------------------------------
-UART驱动程序是标准AUTOSAR CDD中的CDD驱动程序之一, 它抽象了UART硬件的差异，向上层提供统一的UART API。
+UART驱动程序是标准AUTOSAR CDD中的CDD驱动程序之一，它抽象了UART硬件的差异，向上层提供统一的UART API。
 
 如下图所示，UART为上层提供接口，并隐藏底层硬件:
 

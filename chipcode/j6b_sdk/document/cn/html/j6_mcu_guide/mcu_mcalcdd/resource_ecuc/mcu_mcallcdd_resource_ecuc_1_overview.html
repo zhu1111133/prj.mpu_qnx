@@ -49,7 +49,7 @@
     <title>3.15.2. 概览</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -163,7 +163,7 @@
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU指导手册</a></li>
           <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE开发手册</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.15. </span>Resource及EcuC用户手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.15. </span>Resource/EcuC/Os用户手册</a></li>
       </ul>
     </div>
   </nav>
@@ -338,7 +338,7 @@
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">3.15. Resource及EcuC用户手册</a>
+      <a href="index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -372,6 +372,8 @@
         <li class="md-nav__item"><a href="#resource" class="md-nav__link">3.15.2.4.1. Resource</a>
         </li>
         <li class="md-nav__item"><a href="#ecuc" class="md-nav__link">3.15.2.4.2. EcuC</a>
+        </li>
+        <li class="md-nav__item"><a href="#os" class="md-nav__link">3.15.2.4.3. Os</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -503,7 +505,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -534,6 +557,8 @@
         <li class="md-nav__item"><a href="#resource" class="md-nav__link">3.15.2.4.1. Resource</a>
         </li>
         <li class="md-nav__item"><a href="#ecuc" class="md-nav__link">3.15.2.4.2. EcuC</a>
+        </li>
+        <li class="md-nav__item"><a href="#os" class="md-nav__link">3.15.2.4.3. Os</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -572,10 +597,16 @@
 </section>
 <section id="ecuc">
 <h3 id="ecuc"><span class="section-number">3.15.2.4.2. </span>EcuC<a class="headerlink" href="#ecuc" title="Link to this heading">¶</a></h3>
-<p>为了支持memory-partitioning和multi-core，EcuC模块中引入了EcucPartition的概念。
-当前主要使用其多核分配。场景举例：</p>
-<p>1）总共有20路controller资源，项目设计将5路用于core0，3路用于core2，则此时需要EcuC的配置。</p>
-<p>2）项目设计将Eth不分配在默认的core0，需要将其分配在core1使用，则此时也需要配置EcuC。</p>
+<p>为了支持memory-partitioning和multi-core，EcuC模块中引入了EcucPartition的概念。</p>
+<p>当前主要使用其多核分配。场景举例：</p>
+<ol class="arabic simple">
+<li><p>假设总共有20路controller资源，项目设计将5路用于core0，3路用于core2，则此时需要EcuC的配置。</p></li>
+<li><p>假设项目设计上不将Eth分配在默认的core0，而是分配在core1使用，则此时也需要配置EcuC。</p></li>
+</ol>
+</section>
+<section id="os">
+<h3 id="os"><span class="section-number">3.15.2.4.3. </span>Os<a class="headerlink" href="#os" title="Link to this heading">¶</a></h3>
+<p>针对多核分配使用，外设模块如：DIO I2C UART WDG SPI CAN ETH等，除了EcuC模块需要配置，还必须在Os模块中将CoreId与EcuC配置项关联起来。</p>
 </section>
 </section>
 </section>

@@ -13,7 +13,9 @@
 #define POC_REG_ADDR			0x01
 #define POC_RESET_ALL			0x1F
 #define POC_MAP_DEFT			0x3210    // Link A~D POC chanel, Bit[0~3]:A, [4~7]:B, [8~11]:C, [12~15]:D
+#define MPQ5864_POC_MAP_DEFT	0x0123    // Link A~D POC chanel, Bit[0~3]:A, [4~7]:B, [8~11]:C, [12~15]:D
 #define POC_MASK(m, i)			((uint8_t)(1 << (((m) >> ((i) * 4)) & 0xf)))    // m:poc_map, i:Link_index
+#define MPQ5864_POC_MASK(m, i)	((uint8_t)(1 << (((m) >> ((i) * 4)) & 0xf)))    // m:poc_map, i:Link_index
 #define MPQ_POC_MASK(m, i)		((uint8_t)(1 << (1 + (2 * (((m) >> ((i) * 4)) & 0xf)))))    // m:poc_map, i:Link_index
 
 // deserial remote channel mask

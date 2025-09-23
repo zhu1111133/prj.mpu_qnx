@@ -111,10 +111,9 @@ static int hsm_provider_pkey_sm2_derive_setparam(hsm_asym_sm2 *hsm_sm2)
 /**
  * @NO{S06EXXCXXU}
  * @ASIL{QM}
- * @brief Sm2 init
+ * @brief Sm2 deal params
  *
- * @param[in] vpsm2ctx: The context of new sm2
- * @param[in] vsm2: The context of new sm2
+ * @param[in] actx: The context of new sm2
  * @param[in] params: The input params
  *
  * @retval 1: success* @retval others: fail
@@ -129,21 +128,13 @@ static int hsm_provider_pkey_sm2_derive_setparam(hsm_asym_sm2 *hsm_sm2)
  */
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
-static int sm2_init(void *vpsm2ctx, void *vsm2, const OSSL_PARAM params[])
+static int sm2_deal_params(PROV_SM2_CTX *actx, const OSSL_PARAM params[])
 {
     size_t max_len = INT_MAX;
     size_t sz = 0;
     void *vp = NULL;
     hsm_asym_sm2 *hsm_sm2;
-	int ret;
-    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-    PROV_SM2_CTX *actx = (PROV_SM2_CTX *)vpsm2ctx;
     const OSSL_PARAM *p;
-
-	if (vpsm2ctx == NULL) {
-		Log_Error("null parameter %p\n", vpsm2ctx);
-		return 0;
-	}
 
     hsm_sm2 = &actx->hsm_sm2;
     p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_PRIV_KEY);
@@ -204,11 +195,16 @@ static int sm2_init(void *vpsm2ctx, void *vsm2, const OSSL_PARAM params[])
         }
         //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
         if (sz > 0) {
+            if (hsm_sm2->sm2_ctx.initiator_id != NULL) {
+                OPENSSL_free(hsm_sm2->sm2_ctx.initiator_id);
+                hsm_sm2->sm2_ctx.initiator_id = NULL;
+                hsm_sm2->sm2_ctx.initiator_id_len = 0;
+	        }
             //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
             //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
             hsm_sm2->sm2_ctx.initiator_id = OPENSSL_malloc(sz);
             if (hsm_sm2->sm2_ctx.initiator_id == NULL) {
-                Log_Error("[%s:%d] malloc sm2 id failed\n", __func__, __LINE__);
+                Log_Error("[%s:%d] malloc sm2 initiator_id failed\n", __func__, __LINE__);
                 return 0;
             }
             //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
@@ -228,11 +224,16 @@ static int sm2_init(void *vpsm2ctx, void *vsm2, const OSSL_PARAM params[])
         }
         //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
         if (sz > 0) {
+            if (hsm_sm2->sm2_ctx.responder_id != NULL) {
+                OPENSSL_free(hsm_sm2->sm2_ctx.responder_id);
+                hsm_sm2->sm2_ctx.responder_id = NULL;
+                hsm_sm2->sm2_ctx.responder_id_len = 0;
+            }
             //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
             //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
             hsm_sm2->sm2_ctx.responder_id = OPENSSL_malloc(sz);
             if (hsm_sm2->sm2_ctx.responder_id == NULL) {
-                Log_Error("[%s:%d] malloc sm2 id failed\n", __func__, __LINE__);
+                Log_Error("[%s:%d] malloc sm2 responder_id failed\n", __func__, __LINE__);
                 return 0;
             }
             //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
@@ -253,19 +254,85 @@ static int sm2_init(void *vpsm2ctx, void *vsm2, const OSSL_PARAM params[])
         hsm_sm2->sm2_ctx.role = role;
     }
 
-    ret = hsm_provider_pkey_sm2_derive_init(hsm_sm2);
-	if (ret != 1) {
-		Log_Error("init sm2 derive fail with error code 0x%x\n", ret);
-		return -1;
+    return 1;
+}
+
+
+/**
+ * @NO{S06EXXCXXU}
+ * @ASIL{QM}
+ * @brief Sm2 init
+ *
+ * @param[in] vpsm2ctx: The context of new sm2
+ * @param[in] vsm2: The context of new sm2
+ * @param[in] params: The input params
+ *
+ * @retval 1: success* @retval others: fail
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static int sm2_init(void *vpsm2ctx, void *vsm2, const OSSL_PARAM params[])
+{
+	int ret;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    PROV_SM2_CTX *actx = (PROV_SM2_CTX *)vpsm2ctx;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    HSM_SM2_KEY *skey = (HSM_SM2_KEY *)vsm2;
+
+	if (vpsm2ctx == NULL) {
+		Log_Error("null parameter %p\n", vpsm2ctx);
+		return 0;
 	}
 
-	ret = hsm_provider_pkey_sm2_derive_setparam(hsm_sm2);
-	if (ret != 1) {
-		Log_Error("sm2 derive set params fail with error code 0x%x\n", ret);
-		return -1;
-	}
 
-	hsm_sm2->flag = HSM_CRYPTO_CTX_FLAG_INIT_DONE;
+    actx->hsm_sm2.keyid = skey->sm2_key.keyid;
+    actx->hsm_sm2.peer_keyid = skey->sm2_key.peer_keyid;
+    actx->hsm_sm2.sm2_ctx.local_eph_keyid = skey->sm2_key.sm2_ctx.local_eph_keyid;
+    actx->hsm_sm2.sm2_ctx.peer_eph_keyid = skey->sm2_key.sm2_ctx.peer_eph_keyid;
+
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (skey->sm2_key.sm2_ctx.initiator_id_len > 0) {
+        //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+        //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        actx->hsm_sm2.sm2_ctx.initiator_id = OPENSSL_malloc(skey->sm2_key.sm2_ctx.initiator_id_len);
+        if (actx->hsm_sm2.sm2_ctx.initiator_id == NULL) {
+            Log_Error("[%s:%d] malloc sm2 id failed\n", __func__, __LINE__);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(actx->hsm_sm2.sm2_ctx.initiator_id, skey->sm2_key.sm2_ctx.initiator_id,
+                skey->sm2_key.sm2_ctx.initiator_id_len);
+        actx->hsm_sm2.sm2_ctx.initiator_id_len = skey->sm2_key.sm2_ctx.initiator_id_len;
+    }
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (skey->sm2_key.sm2_ctx.responder_id_len > 0) {
+        //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+        //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        actx->hsm_sm2.sm2_ctx.responder_id = OPENSSL_malloc(skey->sm2_key.sm2_ctx.responder_id_len);
+        if (actx->hsm_sm2.sm2_ctx.responder_id == NULL) {
+            Log_Error("[%s:%d] malloc sm2 id failed\n", __func__, __LINE__);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(actx->hsm_sm2.sm2_ctx.responder_id, skey->sm2_key.sm2_ctx.responder_id,
+                skey->sm2_key.sm2_ctx.responder_id_len);
+        actx->hsm_sm2.sm2_ctx.responder_id_len = skey->sm2_key.sm2_ctx.responder_id_len;
+    }
+    actx->hsm_sm2.sm2_ctx.role =skey->sm2_key.sm2_ctx.role;
+
+    ret = sm2_deal_params(actx, params);
+    if (1 != ret) {
+        Log_Error("[%s:%d] sm2 deal params failed\n", __func__, __LINE__);
+        return 0;
+    }
 
     return 1;
 }
@@ -298,10 +365,6 @@ static void sm2_freectx(void *vpsm2ctx)
 	hsm_asym_sm2 *hsm_sm2;
     hsm_sm2 = &actx->hsm_sm2;
 
-	if (hsm_sm2->flag & HSM_CRYPTO_CTX_FLAG_INIT_DONE) {
-		hb_kpp_destroy(&hsm_sm2->context);
-		hsm_sm2->flag = 0;
-	}
 	hsm_sm2->keyid = -1;
 
     if (hsm_sm2->sm2_ctx.initiator_id != NULL) {
@@ -336,6 +399,7 @@ static void sm2_freectx(void *vpsm2ctx)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void *sm2_dupctx(void *vpsm2ctx)
 {
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -345,10 +409,48 @@ static void *sm2_dupctx(void *vpsm2ctx)
     //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     dstctx = OPENSSL_zalloc(sizeof(*srcctx));
-    if (dstctx == NULL)
+    if (dstctx == NULL) {
         return NULL;
+    }
+    memcpy(dstctx, srcctx, sizeof(*srcctx));
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (srcctx->hsm_sm2.sm2_ctx.initiator_id_len > 0) {
+        //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+        //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        dstctx->hsm_sm2.sm2_ctx.initiator_id = OPENSSL_malloc(srcctx->hsm_sm2.sm2_ctx.initiator_id_len);
+        if (dstctx->hsm_sm2.sm2_ctx.initiator_id == NULL) {
+            OPENSSL_free(dstctx);
+            Log_Error("[%s:%d] malloc sm2 initiator_id failed\n", __func__, __LINE__);
+            //coverity[misra_c_2012_rule_22_1_violation:SUPPRESS], ## violation reason SYSSW_V_22.1_01
+            return NULL;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+        memcpy(dstctx->hsm_sm2.sm2_ctx.initiator_id, srcctx->hsm_sm2.sm2_ctx.initiator_id,
+                srcctx->hsm_sm2.sm2_ctx.initiator_id_len);
+        //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+        dstctx->hsm_sm2.sm2_ctx.initiator_id_len = srcctx->hsm_sm2.sm2_ctx.initiator_id_len;
+    }
 
-    *dstctx = *srcctx;
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (srcctx->hsm_sm2.sm2_ctx.responder_id_len > 0) {
+        //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+        dstctx->hsm_sm2.sm2_ctx.responder_id = OPENSSL_malloc(srcctx->hsm_sm2.sm2_ctx.responder_id_len);
+        if (dstctx->hsm_sm2.sm2_ctx.responder_id == NULL) {
+            if (dstctx->hsm_sm2.sm2_ctx.initiator_id != NULL) {
+                OPENSSL_free(dstctx->hsm_sm2.sm2_ctx.initiator_id);
+            }
+            OPENSSL_free(dstctx);
+            Log_Error("[%s:%d] malloc sm2 responder_id failed\n", __func__, __LINE__);
+            //coverity[misra_c_2012_rule_22_1_violation:SUPPRESS], ## violation reason SYSSW_V_22.1_01
+            return NULL;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+        memcpy(dstctx->hsm_sm2.sm2_ctx.responder_id, srcctx->hsm_sm2.sm2_ctx.responder_id,
+                srcctx->hsm_sm2.sm2_ctx.responder_id_len);
+        //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+        dstctx->hsm_sm2.sm2_ctx.responder_id_len = srcctx->hsm_sm2.sm2_ctx.responder_id_len;
+    }
 
     return dstctx;
 }
@@ -373,19 +475,29 @@ static void *sm2_dupctx(void *vpsm2ctx)
  */
 static int sm2_set_ctx_params(void *vpsm2ctx, const OSSL_PARAM params[])
 {
+    int ret;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     PROV_SM2_CTX *pectx = (PROV_SM2_CTX *)vpsm2ctx;
 
-    if (pectx == NULL)
+    ret = sm2_deal_params(pectx, params);
+    if (1 != ret) {
+        Log_Error("[%s:%d] sm2 deal params failed\n", __func__, __LINE__);
         return 0;
-    if (params == NULL)
-        return 1;
+    }
 
     return 1;
 }
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static const OSSL_PARAM known_settable_ctx_params[] = {
+
+    OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_PRIV_KEY, NULL, 0),
+    OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_PUB_KEY, NULL, 0),
+    OSSL_PARAM_octet_string(OSSL_HSM_ECC_SM2_LOCAL_EPH_KEY, NULL, 0),
+    OSSL_PARAM_octet_string(OSSL_HSM_ECC_SM2_PEER_EPH_KEY, NULL, 0),
+    OSSL_PARAM_octet_string(OSSL_HSM_ECC_SM2_INITIATOR_ID, NULL, 0),
+    OSSL_PARAM_octet_string(OSSL_HSM_ECC_SM2_RESPONDER_ID, NULL, 0),
+    OSSL_PARAM_int(OSSL_HSM_ECC_SM2_ROLE, NULL),
     OSSL_PARAM_END
 };
 
@@ -482,14 +594,40 @@ static int sm2_derive(void *vpsm2ctx, unsigned char *secret,
     hsm_asym_sm2 *hsm_sm2;
 	key_serial_t peer_keyid;
 
+    if (secret == NULL && psecretlen != NULL) {
+        *psecretlen = HSM_SM2_EXCH_MAX_OUTLENGTH;
+        return 1;
+    }
+
     hsm_sm2 = &actx->hsm_sm2;
     peer_keyid = hsm_sm2->peer_keyid;
+
+    if ((hsm_sm2->flag & HSM_CRYPTO_CTX_FLAG_INIT_DONE) == 0U) {
+        ret = hsm_provider_pkey_sm2_derive_init(hsm_sm2);
+        if (ret != 1) {
+            Log_Error("init sm2 derive fail with error code 0x%x\n", ret);
+            return -1;
+        }
+
+        ret = hsm_provider_pkey_sm2_derive_setparam(hsm_sm2);
+        if (ret != 1) {
+            Log_Error("sm2 derive set params fail with error code 0x%x\n", ret);
+            return -1;
+        }
+
+        hsm_sm2->flag |= HSM_CRYPTO_CTX_FLAG_INIT_DONE;
+    }
 
 	ret = (int)hb_kpp_derive_key(&hsm_sm2->context, (uint8_t *)&peer_keyid, (uint32_t)sizeof(peer_keyid),
                                  secret, (uint32_t *)psecretlen);
 	if (ret) {
 		Log_Error("ec derive fail with error code 0x%x\n", ret);
 		return -1;
+	}
+
+	if (hsm_sm2->flag & HSM_CRYPTO_CTX_FLAG_INIT_DONE) {
+		hb_kpp_destroy(&hsm_sm2->context);
+		hsm_sm2->flag = 0;
 	}
 
     return 1;

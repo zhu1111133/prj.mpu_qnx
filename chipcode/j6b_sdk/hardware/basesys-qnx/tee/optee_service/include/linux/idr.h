@@ -58,7 +58,7 @@ struct idr_r {
 	struct idr_layer *id_free;
 	int				layers;
 	int				id_free_cnt;
-	spinlock_t		lock;
+	osal_spinlock_t		lock;
 };
 #define IDR_INIT(name)						\
 {								\

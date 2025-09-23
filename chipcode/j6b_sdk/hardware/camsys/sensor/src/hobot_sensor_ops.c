@@ -469,6 +469,7 @@ int32_t sensor_device_status_cfg_show(struct sensor_device_s *sen, char *buf)
 	struct sensor_param_s *pa;
 	char *s = buf;
 	int32_t l = 0;
+	uint32_t i = 0u;
 
 	if ((sen == NULL) || (s == NULL))
 		return -EFAULT;
@@ -555,6 +556,16 @@ int32_t sensor_device_status_cfg_show(struct sensor_device_s *sen, char *buf)
 		break;
 	default:
 		l += sprintf(&s[l], "%-15s: %d - UNKOWN\n", "mode", cam_p->mode);
+	}
+
+	for (i = 0; i < MAX_SENSOR_EMB_FCNT_LENGTH; i++)
+	{
+		if (sen->camera_param.sensor_data.emb_pos_attr.fcnt_pos[i].mask != 0u){
+			l += sprintf(&s[l], "%-15s: %d\n", "fcnt_pos attr", i);
+			l += sprintf(&s[l], "%-15s: %d\n", "src_offset", cam_p->sensor_data.emb_pos_attr.fcnt_pos[i].src_offset);
+			l += sprintf(&s[l], "%-15s: %d\n", "dst_offset", cam_p->sensor_data.emb_pos_attr.fcnt_pos[i].dst_offset);
+			l += sprintf(&s[l], "%-15s: %#x\n", "mask", cam_p->sensor_data.emb_pos_attr.fcnt_pos[i].mask);
+		}
 	}
 
 	return l;
