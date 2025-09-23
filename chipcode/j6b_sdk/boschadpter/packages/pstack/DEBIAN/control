@@ -1,6 +1,0 @@
-Package: PKG_NAME
-Version: PKG_VERSION
-Depends: PKG_DEPEND
-Architecture: PKG_ARCH
-Maintainer: rongyong.chen@cn.bosch.com
-Description: Contains pstack. It is used to print callstack for pid or core
