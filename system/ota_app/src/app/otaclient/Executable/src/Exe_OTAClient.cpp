@@ -64,7 +64,7 @@ int main(int argc, char *argv[])
 
 		while (1)
 		{
-			printf("OTA: Process is running...\n");
+			printf("[Exe_OTACient]: Process is running...\n");
 			sleep(5); // Prints status every 5 seconds
 		}
 
