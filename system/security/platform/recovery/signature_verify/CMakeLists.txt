@@ -1,2 +1,0 @@
-add_subdirectory(recovery_tool_signature_verify recovery_tool_verify)
-add_subdirectory(ota_package_signature_verify ota_package_verify)

@@ -1,4 +1,0 @@
-@startuml
-    TemperatureMonitoring -> SafetyHandler: Temperature Exceeded Maximum Value!
-    SafetyHandler -> SafetyHandler: Reset Device
-@enduml

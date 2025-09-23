@@ -1,9 +1,0 @@
-import com.bosch.wave3.dvdiag.DvDiagCmd
-
-
-package rb.vrte {
-
-    component DvDiagCom {
-        provide R_DvDiag_API for DvDiagCmd
-	}
-}

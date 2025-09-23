@@ -1,9 +1,0 @@
-import RB.VRTE.StateManagement.TriggerOut_OsmState
-
-package RB.VRTE.StateManagementProvidedPorts namespace ara.sm
-{	
-    component STM_OSM_cmp
-    {
-        require RP_TriggerInOut_OsmState for TriggerOut_OsmState
-	}	
-}

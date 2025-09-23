@@ -1,3 +1,0 @@
-add_subdirectory(xml_parser)
-add_subdirectory(slm_xml_parser)
-add_subdirectory(prd_xml_parser)

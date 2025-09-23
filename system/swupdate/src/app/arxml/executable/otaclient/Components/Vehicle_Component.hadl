@@ -1,7 +1,0 @@
-import RB.EincInterfacePackage.EincInterface
-
-package ota_app {
-	component Vehicle_SWC {
-		require RP_EincInterfaceDeploy for EincInterface
-		}
-}

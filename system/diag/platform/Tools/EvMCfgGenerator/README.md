@@ -1,1 +1,0 @@
-For introduction, please refer to link: https://inside-docupedia.bosch.com/confluence/display/wave3/EvM+config+generation

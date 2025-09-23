@@ -1,1 +1,0 @@
-# Application only support build target for qnx_x86 and qnx_aarch64
