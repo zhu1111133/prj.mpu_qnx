@@ -7,7 +7,6 @@ echo "Build VRTE package..."
 function install_package()
 {
     mkdir -p ${TARGET_DEPLOY_DIR}/opt/vrte/etc
-    mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/secm
     cp ${ROOT_PROJECT_PATH}/buildinfo.txt ${RB_INSTALL_PATH}/opt/
     mkdir -p ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/ara-timesync ${RB_INSTALL_PATH}/opt/vrte/.
@@ -41,20 +40,7 @@ function install_package()
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/usr ${RB_INSTALL_PATH}/opt/vrte/.
     mkdir -p ${RB_INSTALL_PATH}/opt/vrte/stm-generic/lib
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-generic/lib/libstm-generic.so ${RB_INSTALL_PATH}/opt/vrte/stm-generic/lib/.
-    # cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app ${RB_INSTALL_PATH}/opt/
 
-    # copy ecu-cfg files ---> OTA component is not used now
-    # mkdir -p ${RB_INSTALL_PATH}/opt/app/otaclient/etc/ecu-cfg/
-    # cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/otaclient/etc/ecu-cfg/* ${RB_INSTALL_PATH}/opt/app/otaclient/etc/ecu-cfg/
-    # mkdir -p ${RB_INSTALL_PATH}/opt/app/pkgmanager/etc/ecu-cfg/
-    # cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/pkgmanager/etc/ecu-cfg/* ${RB_INSTALL_PATH}/opt/app/pkgmanager/etc/ecu-cfg/
-    # mkdir -p ${RB_INSTALL_PATH}/opt/app/vpkgmanager/etc/ecu-cfg/
-    # cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/vpkgmanager/etc/ecu-cfg/* ${RB_INSTALL_PATH}/opt/app/vpkgmanager/etc/ecu-cfg/
-    # mkdir -p ${RB_INSTALL_PATH}/opt/app/flashadapter/etc/ecu-cfg/
-    # cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/flashadapter/etc/ecu-cfg/* ${RB_INSTALL_PATH}/opt/app/flashadapter/etc/ecu-cfg/
-    # mkdir -p ${RB_INSTALL_PATH}/opt/app/rb-stm-shutdown-driveos/etc/ecu-cfg/
-    # cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/rb-stm-shutdown-driveos/etc/ecu-cfg/* ${RB_INSTALL_PATH}/opt/app/rb-stm-shutdown-driveos/etc/ecu-cfg/
-    # replace /opt/vrte/etc/startup.sh
     cp -f arch/$TARGET_ARCHITECTURE/startup.sh ${RB_INSTALL_PATH}/opt/vrte/etc/startup.sh
 }
 
