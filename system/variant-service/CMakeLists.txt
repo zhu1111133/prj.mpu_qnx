@@ -29,10 +29,10 @@ else()
 endif()
 ################################################################################
 # Set the VariantServer
-set(VariantServer "Exe_VariantServer")
-set(PROJECT_NAME ${VariantServer})
-set(VariantClient "Exe_VariantClient")
-set(SOFTWARE_COMPONENT_NAME "variant")
+#set(VariantServer "Exe_VariantServer")
+#set(PROJECT_NAME ${VariantServer})
+#set(VariantClient "Exe_VariantClient")
+#set(SOFTWARE_COMPONENT_NAME "variant")
 
 
 if(${PLATFORM_VAR} STREQUAL "J6E")
@@ -56,34 +56,34 @@ message("joe: ROOT_PROJECT_PATH is ${ROOT_PROJECT_PATH}")
 # Change the name of the project and the executable name (project name = executable name)
 project(${PROJECT_NAME} LANGUAGES CXX)
 
-set(JSONCPP_SOURCE
-    ${CMAKE_CURRENT_LIST_DIR}/3rd/jsoncpp/src/lib_json/json_tool.h
-    ${CMAKE_CURRENT_LIST_DIR}/3rd/jsoncpp/src/lib_json/json_reader.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/3rd/jsoncpp/src/lib_json/json_valueiterator.inl
-    ${CMAKE_CURRENT_LIST_DIR}/3rd/jsoncpp/src/lib_json/json_value.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/3rd/jsoncpp/src/lib_json/json_writer.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/3rd/jsoncpp/src/lib_json/version.h.in
-)
+# set(JSONCPP_SOURCE
+#     ${CMAKE_CURRENT_LIST_DIR}/3rd/jsoncpp/src/lib_json/json_tool.h
+#     ${CMAKE_CURRENT_LIST_DIR}/3rd/jsoncpp/src/lib_json/json_reader.cpp
+#     ${CMAKE_CURRENT_LIST_DIR}/3rd/jsoncpp/src/lib_json/json_valueiterator.inl
+#     ${CMAKE_CURRENT_LIST_DIR}/3rd/jsoncpp/src/lib_json/json_value.cpp
+#     ${CMAKE_CURRENT_LIST_DIR}/3rd/jsoncpp/src/lib_json/json_writer.cpp
+#     ${CMAKE_CURRENT_LIST_DIR}/3rd/jsoncpp/src/lib_json/version.h.in
+# )
 
-set(CALIBRATION_SOURCE
-    ${CMAKE_CURRENT_LIST_DIR}/server/calibration/CalibrationServer.cpp
-)
+# set(CALIBRATION_SOURCE
+#     ${CMAKE_CURRENT_LIST_DIR}/server/calibration/CalibrationServer.cpp
+# )
 
-set(PERSISTENCY_SOURCE
-    ${CMAKE_CURRENT_LIST_DIR}/server/persist/PersistencyServer.cpp
-)
+# set(PERSISTENCY_SOURCE
+#     ${CMAKE_CURRENT_LIST_DIR}/server/persist/PersistencyServer.cpp
+# )
 
 set(HEAD_UNIT_SOURCE
     ${CMAKE_CURRENT_LIST_DIR}/hu/HeadUnit.cpp
 )
 
-set(COM_SOURCE
-    ${CMAKE_CURRENT_LIST_DIR}/server/ara_com/ComVariantServer.cpp
-)
+# set(COM_SOURCE
+#     ${CMAKE_CURRENT_LIST_DIR}/server/ara_com/ComVariantServer.cpp
+# )
 
-set(MSG_SOURCE
-    ${CMAKE_CURRENT_LIST_DIR}/msgHandler/variantIncHandler.cpp
-)
+# set(MSG_SOURCE
+#     ${CMAKE_CURRENT_LIST_DIR}/msgHandler/variantIncHandler.cpp
+# )
 
 
 FILE(GLOB_RECURSE MSG_SRC
@@ -104,16 +104,16 @@ PRIVATE
 target_link_libraries(test_fileStorage fileStorage)
 
 # Define the "executable-part" of the application (everything that is in the Executables folder).
-add_executable(${PROJECT_NAME}
-    server/${VariantServer}.cpp
-    ${HEAD_UNIT_SOURCE}
-    ${COM_SOURCE}
-    ${CALIBRATION_SOURCE}
-    ${PERSISTENCY_SOURCE}
-    # ${JSONCPP_SOURCE}
-    #${MSG_SOURCE}
-)
-add_executable(${VariantClient} client/${VariantClient}.cpp)
+# add_executable(${PROJECT_NAME}
+#     #server/${VariantServer}.cpp
+#     ${HEAD_UNIT_SOURCE}
+#     ${COM_SOURCE}
+#     ${CALIBRATION_SOURCE}
+#     ${PERSISTENCY_SOURCE}
+#     # ${JSONCPP_SOURCE}
+#     #${MSG_SOURCE}
+# )
+#add_executable(${VariantClient} client/${VariantClient}.cpp)
 
 ### ARA::COM
 find_package(com-communication-manager CONFIG REQUIRED)

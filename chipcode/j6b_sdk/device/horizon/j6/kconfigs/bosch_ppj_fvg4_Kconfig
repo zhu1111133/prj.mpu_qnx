@@ -16,13 +16,9 @@ source "boschadpter/packages/vrte/Kconfig"
 
 #source "boschadpter/packages/ota/Kconfig"
 
-#source "boschadpter/packages/variant/Kconfig"
-
 #source "boschadpter/packages/logServer/Kconfig"
 
 #source "boschadpter/packages/timesync/Kconfig"
-
-#source "boschadpter/packages/lcm/Kconfig"
 
 #source "boschadpter/packages/prd/Kconfig"
 

@@ -1,7 +1,0 @@
-import RB.EincInterfacePackage.EincInterface
-
-package RB.VRTE.StateMangement {
-    component Stm_EInc {
-        require RP_EincInterfaceDeploy for EincInterface
-    }
-}
