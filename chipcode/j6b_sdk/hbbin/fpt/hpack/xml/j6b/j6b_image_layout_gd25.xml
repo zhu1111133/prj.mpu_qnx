@@ -7,9 +7,9 @@
 			<version>0x0001</version>
 			<ivf_pos_a>0x00008000</ivf_pos_a>
 			<ivf_pos_b>0x00010000</ivf_pos_b>
-			<xspicp_pos_a>0x000E4800</xspicp_pos_a>
-			<xspicp_pos_b>0x000E5000</xspicp_pos_b>
-			<xspicp_pos_r>0x00000000</xspicp_pos_r>
+			<hscp_pos_a>0x00E48000</hscp_pos_a>
+			<hscp_pos_b>0x00E50000</hscp_pos_b>
+			<hscp_pos_r>0x00000000</hscp_pos_r>
 			<hsmfw_pos_a>0x00028000</hsmfw_pos_a>
 			<hsmfw_pos_b>0x00088000</hsmfw_pos_b>
 			<hsmfw_pos_r>0x00000000</hsmfw_pos_r>
@@ -25,16 +25,35 @@
 			<misc_pos>0x00008000</misc_pos>
 			<hsmlog_pos_a>0x00E60000</hsmlog_pos_a>
 			<hsmlog_pos_b>0x00E80000</hsmlog_pos_b>
-			<rsvd2>0000000000000000000000000000000000000000</rsvd2>
+			<rsvd2>000000000000000000000000</rsvd2>
 			<boot_cfg>0x00000000</boot_cfg>
+			<fpt_magic>0x1fab</fpt_magic>
+			<fpt_version>0x0001</fpt_version>
+			<lifecycle_cfg>0x000000000</lifecycle_cfg>
 		</IVT_A>
 	</Format_IVT>
 
+	<Format_IVF comment="Image Validate Flag Format">
+		<IVF_A comment="IVF_A">
+			<tag>0xd8</tag>
+			<rsvd1>0x00</rsvd1>
+			<version>0x0001</version>
+			<jump_flag>0xcd319aa6</jump_flag>
+			<slot_a_validity>0xcd319aa6</slot_a_validity>
+			<slot_b_validity>0xcd319aa6</slot_b_validity>
+			<slot_r_validity>0xcd319aa6</slot_r_validity>
+			<retry_limit>0x04</retry_limit>
+		</IVF_A>
+	</Format_IVF>
+
 	<SLOT_A comment="Slot A">
-		<XSPI_CP comment="Xspi Configuration Parameter">
+		<HS_CP comment="Xspi Configuration Parameter">
 			<tag>0xd1</tag>
 			<rsvd1>0x00</rsvd1>
 			<version>0x0001</version>
+			<trn_data_ofst>0x000000c0</trn_data_ofst>
+			<trn_data_len>0x00000100</trn_data_len>
+			<trn_data_crc>0x00000000</trn_data_crc>
 			<cfg_param comment="flash xspi configuration info">
 				<flash_info comment="Flash info">
 						<type>0x00</type>
@@ -42,19 +61,25 @@
 						<rst_pin>0x00</rst_pin>
 						<freq_sel>0x03</freq_sel>
 						<freq_div>0x00</freq_div>
-						<xspi_ds_en>0x00</xspi_ds_en>
-						<xspi_ds_val>0x00</xspi_ds_val>
+						<dll_mode>0x00</dll_mode>
 						<rd_del_sel>0x00</rd_del_sel>
 						<dqs_drop_en>0x01</dqs_drop_en>
 						<cs_delay_en>0x00</cs_delay_en>
 						<csda_delay>0x00</csda_delay>
 						<cseot_delay>0x00</cseot_delay>
 						<cssot_delay>0x00</cssot_delay>
+						<edge_active>0x00</edge_active>
 						<reserved>0x00</reserved>
 				</flash_info>
+				<flash_info_ext_1 comment="Flash info extra 1">
+						<xspi_ds_en>0x00</xspi_ds_en>
+						<xspi_io_ds_val>0x00</xspi_io_ds_val>
+						<xspi_cs_ds_val>0x00</xspi_cs_ds_val>
+						<xspi_clk_ds_val>0x00</xspi_clk_ds_val>
+				</flash_info_ext_1>
 				<inst0_des>0x00101c09</inst0_des>
 				<inst0_addr>0x00000001</inst0_addr>
-				<inst0_wdata>0x00000010</inst0_wdata>
+				<inst0_wdata>0x00000014</inst0_wdata>
 				<inst1_des>0x00101c09</inst1_des>
 				<inst1_addr>0x00000005</inst1_addr>
 				<inst1_wdata>0x000000fe</inst1_wdata>
@@ -83,22 +108,43 @@
 				<inst9_addr>0x00000000</inst9_addr>
 				<inst9_wdata>0x00000000</inst9_wdata>
 				<global_seq_cfg>0x0000208f</global_seq_cfg>
-				<read_seq_cfg0>0x10bb4bcc</read_seq_cfg0>
+				<read_seq_cfg0>0x14bb4bcc</read_seq_cfg0>
 				<read_seq_cfg1>0x0000cc01</read_seq_cfg1>
 				<read_seq_cfg2>0x00000000</read_seq_cfg2>
-				<trn_data_pos>0x000001c0</trn_data_pos>
-				<trn_data_len>0x00000100</trn_data_len>
-				<trn_data_crc>0x00000000</trn_data_crc>
 				<trn_mode>0x00</trn_mode>
 				<trn_flag>0x00</trn_flag>
-				<trn_step>0x04</trn_step>
+				<trn_step>0x4</trn_step>
 				<trn_start>0x00</trn_start>
-				<trn_end>0x80</trn_end>
+				<trn_end>0x7f</trn_end>
 				<best_txdly>0x40</best_txdly>
 				<best_rxdly>0x40</best_rxdly>
 			</cfg_param>
 			<training_data>ffff00ffffff0000ffffcccccc33cccccc3333ccccccffffffeeffffffeeeeffffffddffffffddddffffffbbffffffbbbbffffff77ffffff7777ff77bbddeeffffffff00ffffff0000ffffcccccc33cccccc3333ccccccffffffeeffffffeeeeffffffddffffffddddffffffbbffffffbbbbffffff77ffffff7777ff77bbddeeffff00ffffff0000ffffcccccc33cccccc3333ccccccffffffeeffffffeeeeffffffddffffffddddffffffbbffffffbbbbffffff77ffffff7777ff77bbddeeffffffff00ffffff0000ffffcccccc33cccccc3333ccccccffffffeeffffffeeeeffffffddffffffddddffffffbbffffffbbbbffffff77ffffff7777ff77bbddee</training_data>
-		</XSPI_CP>
+		</HS_CP>
+
+		<HSMFW comment="Firmware HSMFW">
+			<tag>0xd2</tag>
+			<rsvd1>0x00</rsvd1>
+			<version>0x0001</version>
+			<image_exec_addr>0x01008400</image_exec_addr>
+			<code_entry_addr>0x00000000</code_entry_addr>
+			<code_key></code_key>
+			<code_iv></code_iv>
+			<rsvd2>00000000000000000000000000000000</rsvd2>
+			<header_iv></header_iv>
+		</HSMFW>
+
+		<HSMRCA comment="Firmware HSMRCA">
+			<tag>0xd3</tag>
+			<rsvd1>0x00</rsvd1>
+			<version>0x0001</version>
+			<image_exec_addr>0x00000000</image_exec_addr>
+			<code_entry_addr>0x00000000</code_entry_addr>
+			<code_key></code_key>
+			<code_iv></code_iv>
+			<rsvd2>00000000000000000000000000000000</rsvd2>
+			<header_iv></header_iv>
+		</HSMRCA>
 	</SLOT_A>
 
 	<SLOT_B comment="Slot B">

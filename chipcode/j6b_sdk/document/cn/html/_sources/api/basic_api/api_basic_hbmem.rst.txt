@@ -1086,7 +1086,7 @@ hb_mem_common_buf_t \* out_buf);
             struct msghdr msg;
             struct iovec io;
             printf("%s In child process %d(parent %d).\n",
-                getpid(), getppid());
+                __func__, getpid(), getppid());
             close(sd[1]);
             memset(&msg, 0x00, sizeof(msg));
             msg.msg_name = NULL;
@@ -1230,18 +1230,14 @@ hb_mem_graphic_buf_t \* out_buf);
                 recv_buf.offset[1] = recv_buf.size[1]/2;
                 recv_buf.offset[2] = recv_buf.size[2]/2;
                 ASSERT_EQ(hb_mem_import_graph_buf(&recv_buf, &out_buf), (int32_t)0);
-                //compare_import_graphic_buf(&recv_buf, &out_buf, out_buf.plane_cnt);
                 ASSERT_EQ(out_buf.offset[0], recv_buf.offset[0]);
                 ASSERT_EQ(out_buf.offset[1], recv_buf.offset[1]);
                 ASSERT_EQ(out_buf.offset[2], recv_buf.offset[2]);
-                ASSERT_EQ(do_sys_command(flags & HB_MEM_USAGE_PRIV_MASK), 0);
                 ret = sendmsg(sd[0], &msg, 0);
                 ASSERT_NE(ret, 0);
                 printf("%s [%d:%d] child send msg 2\n", TAG, getpid(), getppid());
                 ASSERT_EQ(hb_mem_free_buf(out_buf.fd[0]), 0);
-                ASSERT_NE(do_sys_command(flags & HB_MEM_USAGE_PRIV_MASK), 0);
                 ASSERT_EQ(hb_mem_module_close(), 0);
-                ASSERT_NE(do_sys_command(HB_MEM_USAGE_PRIV_MASK), 0);
                 printf("%s [%d:%d] child quit\n", TAG, getpid(), getppid());
                 close(sd[0]);
                 exit(0);
@@ -1258,7 +1254,6 @@ hb_mem_graphic_buf_t \* out_buf);
                 vstride, &in_buf),
                 (int32_t)0);
             ASSERT_EQ(hb_mem_get_graph_buf(in_buf.fd[0], &in_info), (int32_t)0);
-            ASSERT_EQ(do_sys_command(flags & HB_MEM_USAGE_PRIV_MASK), 0);
             memset(&msg, 0x00, sizeof(msg));
             msg.msg_name = NULL;
             msg.msg_namelen = 0;
@@ -1872,7 +1867,7 @@ hb_mem_pool_t \* pool);
 
 【参数描述】
 
-- [IN] size：Memory pool的大小，取值范围(0，]
+- [IN] size：Memory pool的大小，取值范围(0, ]
 
 - [IN] flags：Memory pool的buffer属性，见 :ref:`Hbmem内存分配属性 <hbmem_alloc_att>`
 
@@ -1949,7 +1944,7 @@ int32_t hb_mem_pool_destroy(int32_t fd);
 
 【参数描述】
 
-- [IN] fd：Memory pool的文件描述符，取值范围[0,)
+- [IN] fd：Memory pool的文件描述符，取值范围[0, )
 
 ..
 
@@ -1991,9 +1986,9 @@ hb_mem_common_buf_t \* buf);
 
 【参数描述】
 
-- [IN] fd：Memory pool的文件描述符，取值范围[0,)
+- [IN] fd：Memory pool的文件描述符，取值范围[0, )
 
-- [IN] size：Buffer的大小，取值范围[0,)
+- [IN] size：Buffer的大小，取值范围[0, )
 
 - [OUT] buf：common buffer
 
@@ -2036,7 +2031,7 @@ int32_t hb_mem_pool_free_buf(uint64_t virt_addr);
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，取值范围(0,]
+- [IN] virt_addr：虚拟地址，取值范围(0, ]
 
 ..
 
@@ -2077,7 +2072,7 @@ int32_t hb_mem_pool_get_info(int32_t fd, hb_mem_pool_t \* pool);
 
 【参数描述】
 
-- [IN] fd：Memory pool的文件描述符，取值范围[0,)
+- [IN] fd：Memory pool的文件描述符，取值范围[0, )
 
 - [OUT] pool：memory pool信息
 
@@ -2119,9 +2114,9 @@ hb_mem_share_pool_t \* pool);
 
 【参数描述】
 
-- [IN] num：Memory share pool分配的buffer个数，取值范围(0，]
+- [IN] num：Memory share pool分配的buffer个数，取值范围(0, ]
 
-- [IN] size：Memory share pool分配的Buffer大小，取值范围(0，]
+- [IN] size：Memory share pool分配的Buffer大小，取值范围(0, ]
 
 - [IN] flags：Memory share pool的buffer属性，见 :ref:`Hbmem内存分配属性 <hbmem_alloc_att>`
 
@@ -2191,7 +2186,7 @@ int32_t hb_mem_share_pool_destroy(int32_t fd);
 
 【参数描述】
 
-- [IN] fd：Memory share pool的文件描述符，取值范围[0,)
+- [IN] fd：Memory share pool的文件描述符，取值范围[0, )
 
 ..
 
@@ -2233,7 +2228,7 @@ hb_mem_common_buf_t \* buf);
 
 【参数描述】
 
-- [IN] fd：Memory share pool的文件描述符，取值范围[0,)
+- [IN] fd：Memory share pool的文件描述符，取值范围[0, )
 
 - [OUT] buf：common buffer
 
@@ -2276,7 +2271,7 @@ int32_t hb_mem_share_pool_free_buf(uint64_t virt_addr);
 
 【参数描述】
 
-- [IN] virt_addr：虚拟地址，取值范围(0,]
+- [IN] virt_addr：虚拟地址，取值范围(0, ]
 
 ..
 
@@ -2317,7 +2312,7 @@ int32_t hb_mem_share_pool_get_info(int32_t fd, hb_mem_share_pool_t * pool);
 
 【参数描述】
 
-- [IN] fd：Memory share pool的文件描述符，取值范围[0,)
+- [IN] fd：Memory share pool的文件描述符，取值范围[0, )
 
 - [OUT] pool：memory share pool信息
 
@@ -2719,7 +2714,7 @@ int32_t hb_mem_wait_consume_status(int32_t fd, int32_t share_consume_cnt, int64_
 
 【功能描述】
 
-等待fd对应buffer的consume cnt变成share_consume_cnt，超时时间为timeout。
+等待fd对应buffer的consume cnt小于等于share_consume_cnt，超时时间为timeout。
 
 【示例代码】
 
@@ -2778,7 +2773,7 @@ int32_t hb_mem_wait_consume_status_with_vaddr(uint64_t virt_addr, int32_t share_
 
 【功能描述】
 
-等待virt_addr对应buffer的consume cnt变成share_consume_cnt，超时时间为timeout。
+等待virt_addr对应buffer的consume cnt小于等于share_consume_cnt，超时时间为timeout。
 
 【示例代码】
 
@@ -3196,13 +3191,12 @@ int32_t hb_mem_alloc_graph_buf_group(int32_t * w, int32_t * h, int32_t * format,
         // open module
         hb_mem_module_open();
 
-        // test DMA heap type
         for (i = 0; i < HB_MEM_MAXIMUM_GRAPH_BUF; i++) {
             if (bitmap & (1u << i)) {
                 w[i] = 1280;
                 h[i] = 720;
                 format[i] = MEM_PIX_FMT_NV12;
-                flags[i] = HB_MEM_USAGE_PRIV_HEAP_DMA | HB_MEM_USAGE_CPU_READ_OFTEN | HB_MEM_USAGE_CPU_WRITE_OFTEN;
+                flags[i] = HB_MEM_USAGE_CPU_READ_OFTEN | HB_MEM_USAGE_CPU_WRITE_OFTEN;
                 stride[i] = 0;
                 vstride[i] = 0;
             }
@@ -3484,6 +3478,10 @@ int32_t hb_mem_inc_graph_buf_group_consume_cnt(hb_mem_graphic_buf_group_t * buf_
 【功能描述】
 
 增加graphic buffer group中所有buffer的consume cnt。
+
+【示例代码】
+
+参考 :ref:`hb_mem_alloc_graph_buf_group <hb_mem_alloc_graph_buf_group>`
 
 
 
@@ -4095,7 +4093,7 @@ int32_t hb_mem_inc_user_consume_cnt(int32_t hb_fd);
 
 【功能描述】
 
-通过fd增加指定buffer的用户态引用计数，不支持graphic buffer group，pool buffer与share pool buffer。
+通过fd增加指定buffer的用户态引用计数，不支持graphic buffer group、pool buffer与share pool buffer。
 
 
 .. _hb_mem_inc_user_consume_cnt:
@@ -4124,7 +4122,6 @@ int32_t hb_mem_inc_user_consume_cnt(int32_t hb_fd);
             return ret;
         }
         printf("alloc com buf, share_id: %d\n", com_buf.share_id);
-        do_sys_command(flags & HB_MEM_USAGE_PRIV_MASK);
 
         //inc/dec user consume with fd
         ret = hb_mem_inc_user_consume_cnt(com_buf.fd);
@@ -4163,7 +4160,6 @@ int32_t hb_mem_inc_user_consume_cnt(int32_t hb_fd);
             return ret;
         }
         printf("free com buf\n");
-        do_sys_command(flags & HB_MEM_USAGE_PRIV_MASK);
         ret = hb_mem_module_close();
         if (ret != 0) {
             printf("hb_mem_module_close failed\n");
@@ -4201,7 +4197,7 @@ int32_t hb_mem_dec_user_consume_cnt(int32_t hb_fd);
 
 【功能描述】
 
-通过fd减少指定buffer的用户态引用计数，不支持graphic buffer group，pool buffer与share pool buffer。
+通过fd减少指定buffer的用户态引用计数，不支持graphic buffer group、pool buffer与share pool buffer。
 
 
 【示例代码】
@@ -4236,7 +4232,7 @@ int32_t hb_mem_inc_user_consume_cnt_with_vaddr(uint64_t virt_addr);
 
 【功能描述】
 
-通过虚拟地址增加指定buffer的用户态引用计数，不支持graphic buffer group，pool buffer与share pool buffer。
+通过虚拟地址增加指定buffer的用户态引用计数，不支持graphic buffer group、pool buffer与share pool buffer。
 
 
 【示例代码】
@@ -4271,7 +4267,7 @@ int32_t hb_mem_dec_user_consume_cnt_with_vaddr(uint64_t virt_addr);
 
 【功能描述】
 
-通过虚拟地址减少指定buffer的用户态引用计数，不支持graphic buffer group，pool buffer与share pool buffer。
+通过虚拟地址减少指定buffer的用户态引用计数，不支持graphic buffer group、pool buffer与share pool buffer。
 
 
 【示例代码】
@@ -4459,9 +4455,9 @@ int32_t hb_mem_get_heap_size(uint64_t flag, uint64_t \*size);
 
 【参数描述】
 
-- [IN] flag: heap flag
+- [IN] flag: buffer属性，见 :ref:`Hbmem内存分配属性 <hbmem_alloc_att>`
 
-- [OUT] size: the heap total size
+- [OUT] size: heap的总大小
 
 ..
 
@@ -4497,13 +4493,103 @@ int32_t hb_mem_get_heap_size(uint64_t flag, uint64_t \*size);
             return ret;
         }
 
-        flag = HB_MEM_USAGE_PRIV_HEAP_DMA;
         ret = hb_mem_get_heap_size(flag, &size);
         if (ret != 0) {
             printf("hb_mem_get_heap_size failed\n");
             hb_mem_module_close();
             return ret;
         }
+
+        ret = hb_mem_module_close();
+        if (ret != 0) {
+            printf("hb_mem_module_close failed\n");
+            return ret;
+        }
+    }
+
+
+hb_mem_scatter_alloc_com_buf_with_label
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+【函数声明】
+
+int32_t hb_mem_scatter_alloc_com_buf_with_label(uint64_t* sizes, int64_t* flags, uint32_t num, const char* label, bool shared, hb_mem_common_buf_t * buf);
+
+【参数描述】
+
+- [IN] sizes: buffer大小数组
+
+- [IN] flags: buffer属性数组，见 :ref:`Hbmem内存分配属性 <hbmem_alloc_att>`
+
+- [IN] num: scatter buffer数量，取值范围 [1,2]
+
+- [IN] label: 字符串以标识该内存空间
+
+- [IN] shared: 是否共享
+
+- [OUT] buf: 分配得到的common buffer
+
+..
+
+【返回值】
+
+- 0：成功
+
+- HB_MEM_ERR_MODULE_NOT_FOUND：内存模块并未打开，建议先打开内存模块
+
+- HB_MEM_ERR_INVALID_PARAMS：无效参数，建议按照日志提醒检查输入参数的有效性
+
+- HB_MEM_ERR_INSUFFICIENT_MEM：内存不足，建议检查ion预留内存空间和系统内存使用情况
+
+- HB_MEM_ERR_TOO_MANY_FD：文件句柄个数超过上限，无法分配更多文件句柄，建议使用ulimit增加用户可打开的文件句柄上限
+
+..
+
+【功能描述】
+
+申请指定大小内存，或者import对应buffer。在shared为false时，只申请内存；在shared为true时，如果对应label已经存在buffer与之关联则执行内存共享，否则执行内存申请
+
+
+.. _hb_mem_scatter_alloc_com_buf_with_label:
+
+【示例代码】
+
+.. code:: c
+
+    int main(int argc, char *argv[])
+    {
+        uint64_t sizes[2];
+        int64_t flags[2];
+        uint32_t num;
+        const char *test_label = "horizon";
+        hb_mem_common_buf_t buf = {0, };
+        bool shared;
+
+        ret = hb_mem_module_open();
+        if (ret != 0) {
+            printf("hb_mem_module_open failed\n");
+            return ret;
+        }
+
+        shared = false;
+        num = 1;
+        sizes[0] = 64 * 1024;
+        flags[0] = HB_MEM_USAGE_CPU_READ_OFTEN | HB_MEM_USAGE_CPU_WRITE_OFTEN;
+
+        ret = hb_mem_scatter_alloc_com_buf_with_label(sizes, flags, num, test_label, shared, &buf);
+        if (ret != 0) {
+            printf("hb_mem_scatter_alloc_com_buf_with_label failed\n");
+            hb_mem_module_close();
+            return ret;
+        }
+
+        ret = hb_mem_free_buf(buf.fd);
+        if (ret != 0) {
+            printf("hb_mem_free_buf failed\n");
+            hb_mem_module_close();
+            return ret;
+        }
+
 
         ret = hb_mem_module_close();
         if (ret != 0) {

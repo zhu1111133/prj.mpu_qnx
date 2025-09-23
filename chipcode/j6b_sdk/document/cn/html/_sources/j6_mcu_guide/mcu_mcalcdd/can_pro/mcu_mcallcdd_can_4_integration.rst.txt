@@ -113,7 +113,7 @@ Controller 若使用 fifo，须使用 enhenced fifo。
 .. image:: media/image11.png
     :align: center
 
-标准帧的filter最多可配置128个，扩展帧的filter最多可配置64个，可选择的filter类型如下：
+每个Controller标准帧的filter最多可配置128个，扩展帧的filter最多可配置64个，如果同一个controller的Rx既使用了Mailbox又使用了Enhanced Fifo，此时对于同时满足的filter，Enhanced fifo 优先级高于 Mailbox，可选择的filter类型如下：
 
 MASK_FILTER_SCHEME：指定ID并可配置MASK来忽略ID中的哪些bit进行过滤，
 

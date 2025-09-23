@@ -1415,6 +1415,7 @@ static int eqos_probe(struct udevice *dev)
 
 	debug("%s(dev=%p):\n", __func__, dev);
 
+
 	eqos->dev = dev;
 	eqos->config = (void *)dev_get_driver_data(dev);
 
@@ -1441,6 +1442,7 @@ static int eqos_probe(struct udevice *dev)
 	if(val == 100){
 		writel(0x109, (void *)ETH1_CLK_CTRL); // ETH1 100M
 	}
+
 
 	ret = eqos_probe_resources_core(dev);
 	if (ret < 0) {

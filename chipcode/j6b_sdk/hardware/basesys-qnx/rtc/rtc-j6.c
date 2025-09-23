@@ -54,9 +54,7 @@ int32_t j6_rtc_snapshot_time_read(struct j6_rtc_dev *dev, struct rtc_binary_time
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
     bin_tm->gesecond_value = (bin_tm->gesecond_value << 16u) | (bin_tm->ltsecond_value >> 16u);
 #endif
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
     bin_tm->ltsecond_value = bin_tm->ltsecond_value & 0xffffu;
-#endif
 
     return 0;
 }
@@ -135,9 +133,7 @@ uint32_t j6_rtc_binary_time_read(struct j6_rtc_dev *dev, struct rtc_binary_time 
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
             bin_tm->gesecond_value = (bin_tm->gesecond_value << 16u) | (bin_tm->ltsecond_value >> 16u);
 #endif
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
             bin_tm->ltsecond_value = bin_tm->ltsecond_value & 0xffffu;
-#endif
             break;
         }
         retry_count--;

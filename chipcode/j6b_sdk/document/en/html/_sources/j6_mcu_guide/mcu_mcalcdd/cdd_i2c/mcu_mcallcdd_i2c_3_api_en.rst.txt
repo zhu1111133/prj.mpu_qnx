@@ -146,9 +146,9 @@ I2c_SyncDataTrans
 +-----------------------+----------------------+-----------------------------+
 | **Reentrancy**        | Non Reentrant                                      |
 +-----------------------+----------------------+-----------------------------+
-| **Parameters(in)**    | Channel              | I2C Channel.                |
+| **Parameters(in)**    | Channel              | I2c Channel.                |
 +-----------------------+----------------------+-----------------------------+
-|                       | RequestPtr           | I2C transmit request type   |
+|                       | RequestPtr           | I2c transmit request type   |
 +-----------------------+----------------------+-----------------------------+
 | **Parameters(inout)** | None                 |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -161,7 +161,7 @@ I2c_SyncDataTrans
 |                       |                      | command has not been        |
 |                       |                      | accepted                    |
 +-----------------------+----------------------+-----------------------------+
-| **Description**       | Sends or receives an I2C message blocking.         |
+| **Description**       | Sends or receives an I2c message blocking.         |
 +-----------------------+----------------------+-----------------------------+
 | **Available via**     | I2c.h                |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -175,7 +175,7 @@ I2c_SyncMultiDataTrans
 | **Syntax**            | Std_ReturnType                                     |
 |                       | I2c_SyncMultiDataTrans (                           |
 |                       | uint8 Channel,                                     |
-|                       | const I2c_RequestType* RequestPtr                  |
+|                       | const I2c_RequestType* RequestPtr,                 |
 |                       | uint8 I2cRequestCnt)                               |
 +-----------------------+----------------------+-----------------------------+
 | **Service Id[hex]**   | 0x03                 |                             |
@@ -186,11 +186,11 @@ I2c_SyncMultiDataTrans
 +-----------------------+----------------------+-----------------------------+
 | **Reentrancy**        | Non Reentrant                                      |
 +-----------------------+----------------------+-----------------------------+
-| **Parameters(in)**    | Channel              | I2C Channel.                |
+| **Parameters(in)**    | Channel              | I2c Channel.                |
 +-----------------------+----------------------+-----------------------------+
-|                       | RequestPtr           | I2C transmit request type   |
+|                       | RequestPtr           | I2c transmit request type   |
 +-----------------------+----------------------+-----------------------------+
-|                       | I2cRequestCnt        | I2C transmit num            |
+|                       | I2cRequestCnt        | I2c transmit num            |
 +-----------------------+----------------------+-----------------------------+
 | **Parameters(inout)** | None                 |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -203,7 +203,7 @@ I2c_SyncMultiDataTrans
 |                       |                      | command has not been        |
 |                       |                      | accepted                    |
 +-----------------------+----------------------+-----------------------------+
-| **Description**       | Sends or receives an I2C message blocking.         |
+| **Description**       | Sends or receives an I2c message blocking.         |
 +-----------------------+----------------------+-----------------------------+
 | **Available via**     | I2c.h                |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -228,9 +228,9 @@ I2c_AsyncDataTrans
 +-----------------------+----------------------+-----------------------------+
 | **Reentrancy**        | Non Reentrant                                      |
 +-----------------------+----------------------+-----------------------------+
-| **Parameters(in)**    | Channel              | I2C Channel.                |
+| **Parameters(in)**    | Channel              | I2c Channel.                |
 +-----------------------+----------------------+-----------------------------+
-|                       | RequestPtr           | I2C transmit request type   |
+|                       | RequestPtr           | I2c transmit request type   |
 +-----------------------+----------------------+-----------------------------+
 | **Parameters(inout)** | None                 |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -243,7 +243,7 @@ I2c_AsyncDataTrans
 |                       |                      | command has not been        |
 |                       |                      | accepted                    |
 +-----------------------+----------------------+-----------------------------+
-| **Description**       | This function performs Sends or receives an I2C    |
+| **Description**       | This function performs Sends or receives an I2c    |
 |                       | message non-blocking                               |
 +-----------------------+----------------------+-----------------------------+
 | **Available via**     | I2c.h                |                             |
@@ -267,15 +267,15 @@ I2c_StatusGet
 +-----------------------+----------------------+-----------------------------+
 | **Reentrancy**        | Non Reentrant                                      |
 +-----------------------+----------------------+-----------------------------+
-| **Parameters(in)**    | Channel              | I2C Channel                 |
+| **Parameters(in)**    | Channel              | I2c Channel                 |
 +-----------------------+----------------------+-----------------------------+
 | **Parameters(inout)** | None                 |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Parameters(out)**   | None                 |                             |
 +-----------------------+----------------------+-----------------------------+
-| **Return value**      | I2c_StatusType       | status of an I2C channel    |
+| **Return value**      | I2c_StatusType       | status of an I2c channel    |
 +-----------------------+----------------------+-----------------------------+
-| **Description**       | Gets the status of an I2C channel.                 |
+| **Description**       | Gets the status of an I2c channel.                 |
 +-----------------------+----------------------+-----------------------------+
 | **Available via**     | I2c.h                |                             |
 +-----------------------+----------------------+-----------------------------+

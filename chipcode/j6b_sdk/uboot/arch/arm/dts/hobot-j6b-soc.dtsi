@@ -10,7 +10,7 @@
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/hobot/hobot_j6b_ipc.h>
 #include "hobot-j6b-boardcfg.dtsi"
-
+#include "hobot-j6b-pm.dtsi"
 
 / {
 	#address-cells = <2>;
@@ -109,8 +109,10 @@
 			sdhci-caps = <0x00000070 0x546e0000>;
 			bus-width = <8>;
 			cap-mmc-highspeed;
+			mmc-ddr-1_8v;
 			non-removable;
-//			mmc-hs200-1_8v;
+			mmc-hs200-1_8v;
+			mmc-hs400-1_8v;
 			u-boot,dm-spl;
 			reg = <0x0 0x2500e000 0x0 0x2000>;
 			//interrupts = <0 88 4>;
@@ -122,12 +124,13 @@
 			cdns,phy-input-delay-legacy = <0>;
 			cdns,phy-input-delay-mmc-highspeed = <3>;
 			cdns,phy-input-delay-mmc-ddr = <1>;
+			cdns,phy-dll-delay-strobe = <32>;
 			cdns,phy-dll-delay-sdclk = <0>;
-			cdns,phy-dll-delay-sdclk-hsmmc = <28>;
+			cdns,phy-dll-delay-sdclk-hsmmc = <25>;
 			vmmc-supply = <&vmmcsd_fixed>;
 			vqmmc-supply = <&vmmcsd1_fixed>;
-//			hs200-fast-tuning;
-//			hs200-tuning-point= <23>;
+			hs200-fast-tuning;
+			hs200-tuning-point= <24>;
 		};
 
 
@@ -140,7 +143,7 @@
 			#size-cells = <0x0>;
 			reg = <0x0 0x25012000 0x0 0x2000>;
 			pinctrl-names = "default";
-			pinctrl-0 = <&peri_emac0 &emac0_reset>;
+			pinctrl-0 = <&peri_emac0>;
 		};
 
 		eth1: gmac1 {
@@ -152,7 +155,7 @@
 			#size-cells = <0x0>;
 			reg = <0x0 0x25014000 0x0 0x2000>;
 			pinctrl-names = "default";
-			pinctrl-0 = <&peri_emac1 &emac1_reset>;
+			pinctrl-0 = <&peri_emac1>;
 		};
 
 		ipc_mcu_ddr_reserved: ipc_mcu_ddr_reserved@B4000000 {

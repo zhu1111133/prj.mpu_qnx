@@ -49,7 +49,7 @@
     <title>3.27.1. MCU Log系统</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -338,7 +338,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource及EcuC用户手册</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
       
     
     </li>
@@ -473,7 +473,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -518,11 +539,21 @@
             
   <section id="mcu-log">
 <h1 id="j6-mcu-guide-mcu-mcalcdd-log-log--page-root"><span class="section-number">3.27.1. </span>MCU Log系统<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-log-log--page-root" title="Link to this heading">¶</a></h1>
-<p>地平线MCU的打印函数包括LogSync与LogNotice。其中LogSync是对Log_FunSync接口的封装，用于打印优先级较低的log，该打印在debug镜像中会正常输出，但在release镜像中会停止输出，只可以通过本章后续介绍的转存到Acore的功能间接获取。LogNotice是Log_FunSyncCritical接口的封装，用于打印优先级较高的log，该打印无论是debug还是release镜像都会正常输出到串口。</p>
-<p>添加头文件./Service/Log/inc/Log.h即可调用LogSync与LogNotice接口进行打印，串口输出log和转存到Acore的功能由./Service/Log/inc/Log_Cfg.h中的2个宏LOG_SEND_TO_UART和LOG_SEND_TO_ACORE决定，若在某种场景下不需要log，可以将其定义为STD_OFF：</p>
+<p>LogSync是对Log_FunSync接口的封装，用于打印优先级较低的log。</p>
+<blockquote>
+<div><p>LogSync在debug镜像中会正常输出到串口，但在release镜像中会停止串口输出，只保留转存Acore的功能。</p>
+</div></blockquote>
+<p>LogNotice是Log_FunSyncCritical接口的封装，用于打印优先级较高的log。</p>
+<blockquote>
+<div><p>LogNotice无论是debug还是release镜像都会正常输出到串口、转存Acore。</p>
+</div></blockquote>
+<p>添加Service/Log/inc/下的头文件Log.h即可调用LogSync与LogNotice接口。</p>
+<blockquote>
+<div><p>串口打印和转存Acore的功能由Service/Log/inc/Log_Cfg.h中的2个宏LOG_SEND_TO_UART和LOG_SEND_TO_ACORE控制：</p>
+</div></blockquote>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define LOG_SEND_TO_ACORE  (STD_ON)</span>
 <span class="cp">#ifdef MCU_RELEASE</span>
-<span class="w">        </span><span class="cp">#define LOG_SEND_TO_UART   (STD_OFF)</span>
+<span class="w">        </span><span class="cp">#define LOG_SEND_TO_UART   (STD_ON)</span>
 <span class="cp">#else</span>
 <span class="w">        </span><span class="cp">#define LOG_SEND_TO_UART   (STD_ON)</span>
 <span class="cp">#endif</span>
@@ -532,28 +563,28 @@
 <h2 id="log-acore"><span class="section-number">3.27.1.1. </span>Log Acore转存<a class="headerlink" href="#log-acore" title="Link to this heading">¶</a></h2>
 <img alt="../../../_images/Log_Acore.png" class="align-center" src="../../../_images/Log_Acore.png"/>
 <p>MCU的Log转存功能通过将MCU sram的部分连续区域作为共享内存实现。</p>
-<p>图中，MCU_LOG_ADDR为该段共享sram的起始地址宏，MCU_LOG_SIZE为可写内存大小宏，目前地平线的MCU日志sram设置为6k Bytes；</p>
-<p>MCU_LOG_WRITE_INDEX_REG为一个地址宏，存放写入总数，每次写入增加，总数通过对内存大小取余来确定地址偏移量，同时也被Acore侧读取来确定写位置索引write_index；</p>
-<p>Acore侧节点内部会维护一个读位置索引read_index，跟随write_index的变动读取内存。</p>
+<p>上图中，</p>
+<ol class="arabic simple">
+<li><p>MCU_LOG_ADDR为该段共享sram的起始地址宏。</p></li>
+<li><p>MCU_LOG_SIZE为可写内存大小宏。目前地平线的MCU日志sram设置为6k Bytes。</p></li>
+<li><p>MCU_LOG_WRITE_INDEX_REG为一个地址宏，存放写入总数，每次写入增加，总数通过对共享内存的大小取余，来确定地址偏移量，同时也被Acore侧读取来确定写位置索引write_index。</p></li>
+<li><p>Acore侧节点内部会维护一个读位置索引read_index，跟随write_index的变动读取内存。</p></li>
+</ol>
 <section id="mculog">
 <h3 id="mculog"><span class="section-number">3.27.1.1.1. </span>MCU侧Log写入<a class="headerlink" href="#mculog" title="Link to this heading">¶</a></h3>
-<p>MCU侧逻辑位于./Service/Log/src/Log_Acore.c中。</p>
+<p>MCU侧逻辑位于Service/Log/src/Log_Acore.c中。</p>
 <p>Log_Send_To_Acore会持续更新MCU_Log_WRITE_INDEX_REG，记录当前在MCU sram中Log的偏移位置，写满6K后回到偏移为0的位置重新开始：</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// 省略部分代码，只列出主要逻辑</span>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp"># 伪代码描述主要逻辑</span>
 <span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">Log_Send_To_Acore</span><span class="p">(</span><span class="n">uint8</span><span class="w"> </span><span class="o">*</span><span class="n">Data</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">Num</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">        </span><span class="c1">// 初始化数据指针</span>
-<span class="w">        </span><span class="n">uint8</span><span class="w"> </span><span class="o">*</span><span class="n">Ptr</span><span class="p">;</span>
-<span class="w">        </span><span class="c1">// 确定起始写余量</span>
-<span class="w">        </span><span class="n">uint32</span><span class="w"> </span><span class="n">Remaining</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Num</span><span class="p">;</span>
-<span class="w">        </span><span class="c1">// 初始化可写数据量</span>
-<span class="w">        </span><span class="n">uint32</span><span class="w"> </span><span class="n">WriteSize</span><span class="p">;</span>
-<span class="w">        </span><span class="c1">// 确定起始写位置</span>
+<span class="w">        </span><span class="p">...</span>
+
+<span class="w">        </span><span class="cp"># 确定起始写位置</span>
 <span class="w">        </span><span class="n">uint32</span><span class="w"> </span><span class="n">Pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="k">volatile</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="n">MCU_LOG_WRITE_INDEX_REG</span><span class="p">))</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">MCU_LOG_SIZE</span><span class="p">;</span>
 
 <span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">Remaining</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0U</span><span class="p">)</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">                </span><span class="c1">// 比较缓冲区剩余空间与写余量，确认可写数据量</span>
+<span class="w">                </span><span class="cp"># 比较缓冲区剩余空间与写余量，确认可写数据量</span>
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">MCU_LOG_SIZE</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Pos</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">Remaining</span><span class="p">)</span>
 <span class="w">                </span><span class="p">{</span>
 <span class="w">                        </span><span class="n">WriteSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Remaining</span><span class="p">;</span>
@@ -562,23 +593,27 @@
 <span class="w">                </span><span class="p">{</span>
 <span class="w">                        </span><span class="n">WriteSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MCU_LOG_SIZE</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Pos</span><span class="p">;</span>
 <span class="w">                </span><span class="p">}</span>
-<span class="w">                </span><span class="c1">// 计算写入地址</span>
+<span class="w">                </span><span class="cp"># 计算写入地址</span>
 <span class="w">                </span><span class="n">Ptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">uint8</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="n">MCU_LOG_ADDR</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Pos</span><span class="p">);</span>
-<span class="w">                </span><span class="c1">// 将数据复制到环形缓冲区</span>
+<span class="w">                </span><span class="cp"># 将数据复制到环形缓冲区</span>
 <span class="w">                </span><span class="n">Log_Memcpy</span><span class="p">(</span><span class="n">Ptr</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p">,</span><span class="w"> </span><span class="n">WriteSize</span><span class="p">);</span>
-<span class="w">                </span><span class="c1">// 写余量更新</span>
+<span class="w">                </span><span class="cp"># 写余量更新</span>
 <span class="w">                </span><span class="n">Remaining</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">WriteSize</span><span class="p">;</span>
-<span class="w">                </span><span class="c1">// 数据指针更新</span>
+<span class="w">                </span><span class="cp"># 数据指针更新</span>
 <span class="w">                </span><span class="n">Data</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">WriteSize</span><span class="p">;</span>
-<span class="w">                </span><span class="c1">// 写索引更新</span>
+<span class="w">                </span><span class="cp"># 写索引更新</span>
 <span class="w">                </span><span class="n">Pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Pos</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">WriteSize</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">MCU_LOG_SIZE</span><span class="p">;</span>
-<span class="w">                </span><span class="c1">// 写索引寄存器数据更新</span>
+<span class="w">                </span><span class="cp"># 写索引寄存器数据更新</span>
 <span class="w">                </span><span class="o">*</span><span class="p">(</span><span class="k">volatile</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="n">MCU_LOG_WRITE_INDEX_REG</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">(</span><span class="k">volatile</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="n">MCU_LOG_WRITE_INDEX_REG</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">WriteSize</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="p">...</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">E_OK</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>作为MCU Log转存Acore的API，使用时只需要引入头文件”Log_Acore.h”，API信息如下表：</p>
+<p>作为MCU Log转存Acore的API，使用时只需要引入头文件 “Log_Acore.h” ，API信息如下表：</p>
 </section>
 <section id="log-send-to-acore">
 <h3 id="log-send-to-acore"><span class="section-number">3.27.1.1.2. </span>Log_Send_To_Acore<a class="headerlink" href="#log-send-to-acore" title="Link to this heading">¶</a></h3>
@@ -658,111 +693,85 @@ via</strong></p></td>
 <p>2.该API内部不提供原子性保护。</p>
 <p>提供原子性保护会导致该接口性能下降，从而拖累系统实时性，得不偿失，因此地平线默认不提供Log转存到Acore的原子保护。</p>
 <p>因此MCU上多个任务同时调用该API时，可能会存在乱序、截断等情况。如有需要，请在API外部加锁。（如下Lock/Unlock做示意性说明）</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">//...</span>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp"># ...</span>
 <span class="n">Lock</span><span class="p">();</span>
 <span class="w">        </span><span class="n">LogSync</span><span class="p">(</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">);</span>
 <span class="n">Unlock</span><span class="p">();</span>
-<span class="c1">//...</span>
+<span class="cp"># ...</span>
 <span class="n">Lock</span><span class="p">();</span>
 <span class="w">        </span><span class="n">Log_Send_To_Acore</span><span class="p">(</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">);</span>
 <span class="n">Unlock</span><span class="p">();</span>
-<span class="c1">//...</span>
+<span class="cp"># ...</span>
 </pre></div>
 </div>
 </section>
 <section id="acorelog">
 <h3 id="acorelog"><span class="section-number">3.27.1.1.3. </span>Acore侧Log读取<a class="headerlink" href="#acorelog" title="Link to this heading">¶</a></h3>
-<p>Acore侧逻辑位于Acore linux内核中的hobot-drivers/remoteproc/hobot_mcu_remoteproc.c中，在板端通过/sys/class/remoteproc/remoteproc0/log这个sysfs节点体现。</p>
+<p>Acore侧逻辑位于Acore驱动代码的hardware/basesys-common/remoteproc/hobot_mcu_remoteproc.c中，在板端通过/sys/class/remoteproc/remoteproc0/log这个sysfs节点体现。</p>
 <p>Acore通过调用hobot_log_show函数刷新MCU侧的Log到sysfs节点：</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// 省略部分代码，只列出主要逻辑</span>
-<span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">hobot_log_show</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">device_attribute</span><span class="w"> </span><span class="o">*</span><span class="n">attr</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="c1">// 初始化变量</span>
-<span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">write_index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">read_index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">need_read</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">log_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">        </span><span class="kt">void</span><span class="w"> </span><span class="n">__iomem</span><span class="w"> </span><span class="o">*</span><span class="n">log_write_index_reg_va</span><span class="p">;</span>
-<span class="w">        </span><span class="kt">void</span><span class="w"> </span><span class="n">__iomem</span><span class="w"> </span><span class="o">*</span><span class="n">log_addr_va</span><span class="p">;</span>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp"># 伪代码描述主要逻辑</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">hobot_log_show</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">device_attribute</span><span class="w"> </span><span class="o">*</span><span class="n">attr</span><span class="p">,</span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="p">...</span>
 
-<span class="w">        </span><span class="c1">// 获取设备和平台数据</span>
-<span class="w">        </span><span class="k">struct</span><span class="w"> </span><span class="nc">rproc</span><span class="w"> </span><span class="o">*</span><span class="n">rproc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">container_of</span><span class="p">(</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">rproc</span><span class="p">,</span><span class="w"> </span><span class="n">dev</span><span class="p">);</span>
-<span class="w">        </span><span class="k">struct</span><span class="w"> </span><span class="nc">hobot_rproc_pdata</span><span class="w"> </span><span class="o">*</span><span class="n">pdata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rproc</span><span class="o">-&gt;</span><span class="n">priv</span><span class="p">;</span>
-<span class="w">        </span><span class="n">log_write_index_reg_va</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pdata</span><span class="o">-&gt;</span><span class="n">log_write_index_reg_va</span><span class="p">;</span>
-<span class="w">        </span><span class="n">log_addr_va</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pdata</span><span class="o">-&gt;</span><span class="n">log_addr_va</span><span class="p">;</span>
-<span class="w">        </span><span class="n">log_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pdata</span><span class="o">-&gt;</span><span class="n">log_size</span><span class="p">;</span>
+<span class="w">        </span><span class="n">write_index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">read_register</span><span class="p">(</span><span class="n">log_write_index_reg</span><span class="p">)</span>
 
-<span class="w">        </span><span class="c1">// 读取写索引</span>
-<span class="w">        </span><span class="n">write_index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">readl</span><span class="p">(</span><span class="n">log_write_index_reg_va</span><span class="p">);</span>
-<span class="w">        </span><span class="n">get_read_index_by_pid</span><span class="p">(</span><span class="n">pdata</span><span class="p">,</span><span class="w"> </span><span class="n">current</span><span class="o">-&gt;</span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">read_index</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">write_index</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">log_size</span><span class="o">:</span>
+<span class="w">                </span><span class="cp"># 情况1：写入索引未超过缓冲区大小</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="n">read_index</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">write_index</span><span class="o">:</span>
+<span class="w">                        </span><span class="n">read_index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="n">重置读取位置</span>
+<span class="w">                </span><span class="n">copy_data</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">log_addr</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">read_index</span><span class="p">,</span><span class="w"> </span><span class="n">write_index</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">read_index</span><span class="p">)</span>
+<span class="w">                </span><span class="n">len</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">write_index</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">read_index</span><span class="p">)</span>
 
-<span class="w">        </span><span class="c1">// 等待日志写入</span>
-<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">write_index</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">read_index</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">signal_pending</span><span class="p">(</span><span class="n">current</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                        </span><span class="n">clr_read_index_by_pid</span><span class="p">(</span><span class="n">pdata</span><span class="p">,</span><span class="w"> </span><span class="n">current</span><span class="o">-&gt;</span><span class="n">pid</span><span class="p">);</span>
-<span class="w">                        </span><span class="k">return</span><span class="w"> </span><span class="o">-</span><span class="n">EINTR</span><span class="p">;</span>
-<span class="w">                </span><span class="p">}</span>
-<span class="w">                </span><span class="n">msleep</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
-<span class="w">                </span><span class="n">write_index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">readl</span><span class="p">(</span><span class="n">log_write_index_reg_va</span><span class="p">);</span>
-<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="nl">else</span><span class="p">:</span>
+<span class="w">                </span><span class="cp"># 情况2：写入索引已循环</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">write_index</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">read_index</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">log_size</span><span class="o">:</span>
 
-<span class="w">        </span><span class="c1">// 获取互斥锁</span>
-<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mutex_lock_interruptible</span><span class="p">(</span><span class="o">&amp;</span><span class="p">(</span><span class="n">pdata</span><span class="o">-&gt;</span><span class="n">log_read_mutex</span><span class="p">));</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">clr_read_index_by_pid</span><span class="p">(</span><span class="n">pdata</span><span class="p">,</span><span class="w"> </span><span class="n">current</span><span class="o">-&gt;</span><span class="n">pid</span><span class="p">);</span>
-<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="o">-</span><span class="n">EINVAL</span><span class="p">;</span>
-<span class="w">        </span><span class="p">}</span>
+<span class="w">                        </span><span class="cp"># 情况2.1：有效数据未跨环</span>
+<span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">write_index</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">log_size</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">(</span><span class="n">read_index</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">log_size</span><span class="p">)</span><span class="o">:</span>
+<span class="w">                                </span><span class="n">copy_data</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">log_addr</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">read_index</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">log_size</span><span class="p">),</span><span class="w"> </span><span class="n">write_index</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">read_index</span><span class="p">)</span>
+<span class="w">                                </span><span class="n">len</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">write_index</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">read_index</span><span class="p">)</span>
 
-<span class="w">        </span><span class="c1">// 再次获取写索引</span>
-<span class="w">        </span><span class="n">write_index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">readl</span><span class="p">(</span><span class="n">log_write_index_reg_va</span><span class="p">);</span>
+<span class="w">                        </span><span class="nl">else</span><span class="p">:</span>
+<span class="w">                                </span><span class="cp"># 情况2.2：数据跨环需要分两次拷贝</span>
+<span class="w">                                </span><span class="n">first_chunk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">log_size</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">read_index</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">log_size</span><span class="p">)</span>
+<span class="w">                                </span><span class="n">copy_data</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">log_addr</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">read_index</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">log_size</span><span class="p">),</span><span class="w"> </span><span class="n">first_chunk</span><span class="p">)</span>
+<span class="w">                                </span><span class="n">len</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">first_chunk</span>
 
-<span class="w">        </span><span class="c1">// 计算读取量</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">write_index</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">log_size</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">need_read</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">write_index</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">read_index</span><span class="p">;</span>
-<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">need_read</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">write_index</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">read_index</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">log_size</span><span class="p">;</span>
-<span class="w">        </span><span class="p">}</span>
+<span class="w">                                </span><span class="n">second_chunk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">write_index</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">log_size</span>
+<span class="w">                                </span><span class="k">if</span><span class="w"> </span><span class="n">second_chunk</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="o">:</span>
+<span class="w">                                        </span><span class="n">copy_data</span><span class="p">(</span><span class="n">buf</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">first_chunk</span><span class="p">,</span><span class="w"> </span><span class="n">log_addr</span><span class="p">,</span><span class="w"> </span><span class="n">second_chunk</span><span class="p">)</span>
+<span class="w">                                        </span><span class="n">len</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">second_chunk</span>
 
-<span class="w">        </span><span class="c1">// 读取日志</span>
-<span class="w">        </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="n">log_addr_va</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">read_index</span><span class="p">);</span>
-<span class="w">        </span><span class="n">log_memcpy</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">need_read</span><span class="p">);</span>
+<span class="w">                </span><span class="nl">else</span><span class="p">:</span>
+<span class="w">                        </span><span class="cp"># 情况3：缓冲区已满，需要特殊处理</span>
+<span class="w">                        </span><span class="n">first_chunk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">log_size</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">write_index</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">log_size</span><span class="p">)</span>
+<span class="w">                        </span><span class="n">copy_data</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">log_addr</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">write_index</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">log_size</span><span class="p">),</span><span class="w"> </span><span class="n">first_chunk</span><span class="p">)</span>
+<span class="w">                        </span><span class="n">len</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">first_chunk</span>
 
-<span class="w">        </span><span class="c1">// 释放互斥锁</span>
-<span class="w">        </span><span class="n">mutex_unlock</span><span class="p">(</span><span class="o">&amp;</span><span class="p">(</span><span class="n">pdata</span><span class="o">-&gt;</span><span class="n">log_read_mutex</span><span class="p">));</span>
+<span class="w">                        </span><span class="n">second_chunk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">write_index</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">log_size</span>
+<span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="n">second_chunk</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="o">:</span>
+<span class="w">                                </span><span class="n">copy_data</span><span class="p">(</span><span class="n">buf</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">first_chunk</span><span class="p">,</span><span class="w"> </span><span class="n">log_addr</span><span class="p">,</span><span class="w"> </span><span class="n">second_chunk</span><span class="p">)</span>
+<span class="w">                                </span><span class="n">len</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">second_chunk</span>
 
-<span class="w">        </span><span class="c1">// 更新读索引</span>
 <span class="w">        </span><span class="n">set_read_index_by_pid</span><span class="p">(</span><span class="n">pdata</span><span class="p">,</span><span class="w"> </span><span class="n">current</span><span class="o">-&gt;</span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">write_index</span><span class="p">);</span>
 
-<span class="w">        </span><span class="c1">// 检查是否有信号中断</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">signal_pending</span><span class="p">(</span><span class="n">current</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">clr_read_index_by_pid</span><span class="p">(</span><span class="n">pdata</span><span class="p">,</span><span class="w"> </span><span class="n">current</span><span class="o">-&gt;</span><span class="n">pid</span><span class="p">);</span>
-<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="p">...</span>
 
-<span class="w">        </span><span class="c1">// 返回读取的字节数</span>
+<span class="w">        </span><span class="cp"># 返回读取的字节数</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">len</span><span class="p">;</span>
-
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>Acore侧会运行hobot-log-mcu.service周期性地从/sys/class/remoteproc/remoteproc0/log节点中获取MCU的Log内容，并写入/log/mcu/message，详见 <a class="reference internal" href="../../../j6_sysdev/log/index.html"><span class="doc">Log系统介绍</span></a>；</p>
-<p>hobot-log-mcu.service代码位于hbre/boot-utils/hb-init-scripts/lib/systemd/system/hobot-log-mcu.service。</p>
-<p>若想调整该服务读取Log节点的周期，可通过调整hbre/hbutils/log/hrut_remoteproc_log.c下的usleep时长实现，但是调整该参数会影响CPU占用率，同时会影响其他核间通信日志服务（bl31/vdsp/bpu）的获取周期：</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// 省略部分代码，只列出主要逻辑</span>
+<p>若想调整该服务读取Log节点的周期，可通过调整hbre/hbutils/log/hrut_remoteproc_log.c下的usleep时长实现。</p>
+<p>但是调整该参数会影响CPU占用率，同时会影响其他核间通信日志服务（bl31/vdsp/bpu）的获取周期，主要逻辑如下：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp"># 伪代码描述主要逻辑</span>
 <span class="kt">int32_t</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int32_t</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="c1">// 初始化变量</span>
-<span class="w">        </span><span class="kt">char</span><span class="w"> </span><span class="n">read_log</span><span class="p">[</span><span class="n">READ_LOG_LEN</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-<span class="w">        </span><span class="kt">char</span><span class="w"> </span><span class="n">write_log</span><span class="p">[</span><span class="n">READ_LOG_LEN</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-<span class="w">        </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">read_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">        </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">write_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 
-<span class="w">        </span><span class="c1">// 解析命令行参数</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">parse_args</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
-<span class="w">        </span><span class="p">}</span>
-
-<span class="w">        </span><span class="c1">// 初始化信号处理</span>
+<span class="w">        </span><span class="cp"># 初始化信号处理</span>
 <span class="w">        </span><span class="n">init_signal</span><span class="p">();</span>
 
-<span class="w">        </span><span class="c1">// 打开日志输入文件</span>
+<span class="w">        </span><span class="cp"># 打开日志输入文件</span>
 <span class="w">        </span><span class="n">g_in_fd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">open</span><span class="p">(</span><span class="n">g_nodename</span><span class="p">,</span><span class="w"> </span><span class="n">O_RDONLY</span><span class="p">);</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">g_in_fd</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"ERR: open %s error %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">g_nodename</span><span class="p">,</span><span class="w"> </span><span class="n">g_in_fd</span><span class="p">);</span>
@@ -770,16 +779,16 @@ via</strong></p></td>
 <span class="w">        </span><span class="p">}</span>
 
 <span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="cp"># 休眠时间，控制Log节点的读取周期</span>
+<span class="w">                </span><span class="n">usleep</span><span class="p">(</span><span class="mi">40000</span><span class="p">);</span>
 
-<span class="w">                </span><span class="n">usleep</span><span class="p">(</span><span class="mi">40000</span><span class="p">);</span><span class="w">          </span><span class="c1">// 休眠时间，控制Log节点的读取周期</span>
-
-<span class="w">                </span><span class="c1">// 重置计数</span>
+<span class="w">                </span><span class="cp"># 重置计数</span>
 <span class="w">                </span><span class="n">write_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 
-<span class="w">                </span><span class="c1">// 文件指针复位</span>
+<span class="w">                </span><span class="cp"># 文件指针复位</span>
 <span class="w">                </span><span class="n">lseek</span><span class="p">(</span><span class="n">g_in_fd</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_SET</span><span class="p">);</span>
 
-<span class="w">                </span><span class="c1">// 获取日志信息</span>
+<span class="w">                </span><span class="cp"># 获取日志信息</span>
 <span class="w">                </span><span class="n">read_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">read</span><span class="p">(</span><span class="n">g_in_fd</span><span class="p">,</span><span class="w"> </span><span class="n">read_log</span><span class="p">,</span><span class="w"> </span><span class="n">READ_LOG_LEN</span><span class="p">);</span>
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">read_count</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                        </span><span class="n">printf</span><span class="p">(</span><span class="s">"ERR: read log %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">read_count</span><span class="p">);</span>
@@ -787,14 +796,14 @@ via</strong></p></td>
 <span class="w">                        </span><span class="k">return</span><span class="w"> </span><span class="n">read_count</span><span class="p">;</span>
 <span class="w">                </span><span class="p">}</span>
 
-<span class="w">                </span><span class="c1">// 处理日志信息</span>
+<span class="w">                </span><span class="cp"># 处理日志信息</span>
 <span class="w">                </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">read_count</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">read_log</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="sc">'\0'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                                </span><span class="n">write_log</span><span class="p">[</span><span class="n">write_count</span><span class="o">++</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">read_log</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
 <span class="w">                        </span><span class="p">}</span>
 <span class="w">                </span><span class="p">}</span>
 
-<span class="w">                </span><span class="c1">// 转存日志数据</span>
+<span class="w">                </span><span class="cp"># 转存日志数据</span>
 <span class="w">                </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="n">write</span><span class="p">(</span><span class="n">g_out_fd</span><span class="p">,</span><span class="w"> </span><span class="n">write_log</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">uint64_t</span><span class="p">)</span><span class="n">write_count</span><span class="p">);</span>
 <span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                        </span><span class="n">printf</span><span class="p">(</span><span class="s">"ERR: output to %s %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">g_output_filename</span><span class="p">,</span><span class="w"> </span><span class="n">ret</span><span class="p">);</span>
@@ -807,19 +816,18 @@ via</strong></p></td>
 </section>
 <section id="log">
 <h2 id="log"><span class="section-number">3.27.1.2. </span>Log 串口打印<a class="headerlink" href="#log" title="Link to this heading">¶</a></h2>
-<p>上述printchar函数中，地平线MCU默认将LOG_SEND_TO_UART保持开启，put_char函数会调用UART串口的相关逻辑实现shell打印；</p>
-<p>put_char实现在./Service/Log/src/Printf_Stdarg.c的起始宏定义部分：</p>
+<p>地平线MCU默认在Log接口中将LOG_SEND_TO_UART宏保持开启。</p>
+<p>Log串口终端的打印通过put_char函数内部调用UART接口实现。put_char实现在Service/Log/src中：</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define put_char(c) do {\</span>
 
 <span class="w">        </span><span class="c1">//...</span>
-<span class="w">        </span><span class="n">Uart_SyncDataTrans</span><span class="p">();</span><span class="w"> </span>\
+<span class="w">        </span><span class="n">Uart_Putc</span><span class="p">();</span><span class="w"> </span>\
 <span class="w">        </span><span class="c1">//...</span>
 
 <span class="w">        </span><span class="p">}</span><span class="w"> </span>\
 <span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>UART的逻辑详见文档 <a class="reference internal" href="../cdd_uart/mcu_mcallcdd_uart_3_api.html"><span class="doc">UART应用程序接口</span></a> 中Uart_SyncDataTrans接口。</p>
 </section>
 </section>
 

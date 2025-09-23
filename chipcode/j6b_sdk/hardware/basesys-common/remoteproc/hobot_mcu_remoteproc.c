@@ -203,7 +203,12 @@ struct hobot_rproc_pdata {
 	u32 mem_reserved_size[4];
 	struct mutex log_read_mutex;
 	struct hwspinlock *shm_log_lock;
+#ifdef __linux__
 	spinlock_t r_index_lock;
+#else
+	osal_spinlock_t r_index_lock;
+#endif
+
 	struct log_readindex_addr_pid r_index_array[MAX_R_INDEX_NUM];
 	uint32_t shm_log_lock_id;
 	struct workqueue_struct *work_queue;
@@ -312,7 +317,6 @@ static void *hobot_mcu_rproc_da_to_va(struct rproc *rproc, u64 da, size_t len, b
 		break;
 	}
 
-	pr_info("convert: 0x%llx --> 0x%pK\n", da, va);
 	return va;
 }
 
@@ -404,9 +408,12 @@ static void get_read_index_by_pid(struct hobot_rproc_pdata *pdata, int32_t pid, 
 		/* if read index is not found, find a space in the array to
 		* assign a read index to the pid
 		*/
+#ifdef __linux__
 		spin_lock(&(pdata->r_index_lock));
+#else
+		osal_spin_lock(&(pdata->r_index_lock));
+#endif
 		for (i = 0; i < (uint32_t)MAX_R_INDEX_NUM; i++) {
-			pr_info("new: %d, %d   %d\n", pid, i, r_index_p[i].pid);
 			if (r_index_p[i].pid == 0) {
 				r_index_p[i].pid = pid;
 				*r_i = r_index_p[i].read_index;
@@ -415,7 +422,11 @@ static void get_read_index_by_pid(struct hobot_rproc_pdata *pdata, int32_t pid, 
 				break;
 			}
 		}
+#ifdef __linux__
 		spin_unlock(&(pdata->r_index_lock));
+#else
+		osal_spin_unlock(&(pdata->r_index_lock));
+#endif
 	}
 	/*coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01*/
 	if (read_index_got == (bool)false) {
@@ -448,11 +459,9 @@ static void clr_read_index_by_pid(struct hobot_rproc_pdata *pdata, int32_t pid)
 	uint32_t i;
 	struct log_readindex_addr_pid *r_index_p;
 	r_index_p = pdata->r_index_array;
-	pr_info("clr: %d\n",pid);
 
 	for(i = 0; i < (uint32_t)MAX_R_INDEX_NUM; i++){
 		if (r_index_p[i].pid == pid) {
-			pr_info("clr: %d, %d   %d\n", pid, i, r_index_p[i].pid);
 			r_index_p[i].pid = 0;
 			r_index_p[i].read_index = 0;
 			break;
@@ -1467,9 +1476,9 @@ void mcu_rproc_version(struct rproc *rproc)
 	iounmap(sbl_version);
 	iounmap(mcu_version);
 
-	pr_info("version = %s\nbuild_time = %s\ncommoit_info = %s\n",
+	pr_info("sbl version = %s\nsbl build_time = %s\nsbl commoit_info = %s\n",
 		rproc->sbl_version.version, rproc->sbl_version.build_time, rproc->sbl_version.commoit_info);
-	pr_info("version = %s\nbuild_time = %s\ncommoit_info = %s\n",
+	pr_info("mcu version = %s\nmcu build_time = %s\nmcu commoit_info = %s\n",
 		rproc->mcu_version.version, rproc->mcu_version.build_time, rproc->mcu_version.commoit_info);
 }
 //coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
@@ -1588,15 +1597,12 @@ static int hobot_remoteproc_probe(struct platform_device *pdev)
 	struct hobot_rproc_pdata *pdata = NULL;
 	int ret = 0;
 
-	pr_info("hobot_remoteproc_probe start\n");
-
 	device_id = of_match_device(hobot_remoteproc_dt_ids, &pdev->dev);
 	if (NULL == device_id) {
 		pr_err("invalid match device\n");
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_no_revoke;
 	}
-	pr_info("compatible = %s\n", device_id->compatible);
 
 	if (0 == strcmp(device_id->compatible, "hobot,remoteproc-mcu")) {
 		pr_info("mcu hobot_remoteproc_probe start\n");
@@ -1660,8 +1666,6 @@ static int hobot_remoteproc_probe(struct platform_device *pdev)
 	ret = mcu_miscs_init(pdata);
 	if(ret < 0)
 		pr_err("mcu_miscs_init failed: %d\n", ret);
-
-	pr_info("hobot_remoteproc_probe end\n");
 
 	return 0;
 err_deinit_proc_out:

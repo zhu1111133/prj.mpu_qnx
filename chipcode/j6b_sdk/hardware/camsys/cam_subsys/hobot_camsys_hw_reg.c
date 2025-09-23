@@ -106,6 +106,32 @@ static struct vio_reg_def cpe_lite_regs[NUM_OF_CPEL_REG] = {
 
 };
 
+/**
+ * Purpose: camsys register attribute
+ * Value: fixed register name, address offset and WR/RD type
+ * Range: hobot_camsys_hw_reg.c
+ * Attention: NA
+ */
+static struct vio_reg_def cam_cmm_regs[NUM_OF_CAM_CMM_REG] = {
+	{"CAM_CMM_PASSWD", 0x0300, RW, 0xBADBEEF},
+	{"CAM_CMM_MISSION_0_MASK", 0x0308, RW, 0xC00000FF},
+	{"CAM_CMM_MISSION_0_SET", 0x030C, RW, 0x0},
+	{"CAM_CMM_MISSION_0_ST", 0x0310, RW, 0x0},
+	{"CAM_CMM_MISSION_1_MASK", 0x0314, RW, 0x400000FF},
+	{"CAM_CMM_MISSION_1_SET", 0x0318, RW, 0x0},
+	{"CAM_CMM_MISSION_1_ST", 0x031C, RW, 0x0},
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	{"CAM_CMM_MISSION_2_MASK", 0x0320, RW, 0x1},
+#else
+	{"CAM_CMM_MISSION_2_MASK", 0x0320, RW, 0x3},
+#endif
+	{"CAM_CMM_MISSION_2_SET", 0x0324, RW, 0x0},
+	{"CAM_CMM_MISSION_2_ST", 0x0328, RW, 0x0},
+	{"CAM_CMM_MISSION_2_MASK", 0x032C, RW, 0x1},
+	{"CAM_CMM_MISSION_2_SET", 0x0330, RW, 0x0},
+	{"CAM_CMM_MISSION_2_ST", 0x0334, RW, 0x0},
+};
+
 static u32 vio_hw_set_field_value(u32 reg_value, const struct vio_field_def *field,
 		u32 val)
 {
@@ -317,4 +343,39 @@ void cpe_set_wt_rst(struct regmap *map, u32 cfg)
 {
 	vio_regmap_set_field(map, &cpe_top_regs[MNR_ISP_WT_CTRL],
 		&cpe_top_reg_fields[MNR_ISP_SW_RST], cfg);
+}
+
+void cam_cmm_set_passwd(struct regmap *map, u32 cfg)
+{
+	vio_regmap_write(map, &cam_cmm_regs[CAM_CMM_PASSWD], cfg);
+}
+
+void cam_cmm_set_mission2_mask(struct regmap *map, u32 cfg)
+{
+	vio_regmap_write(map, &cam_cmm_regs[CAM_CMM_MISSION_2_MASK], cfg);
+}
+
+u32 cam_cmm_get_mission2_mask(struct regmap *map)
+{
+	u32 mask = 0;
+
+	mask = vio_regmap_read(map, &cam_cmm_regs[CAM_CMM_MISSION_2_MASK]);
+
+	return mask;
+}
+
+void cam_cmm_set_mission2_set(struct regmap *map, u32 cfg)
+{
+	vio_regmap_write(map, &cam_cmm_regs[CAM_CMM_MISSION_2_SET], cfg);
+}
+
+u32 cam_cmm_get_mission2_status(struct regmap *map, u8 clear)
+{
+	u32 status = 0;
+
+	status = vio_regmap_read(map, &cam_cmm_regs[CAM_CMM_MISSION_2_ST]);
+	if (clear == 1u)
+		vio_regmap_write(map, &cam_cmm_regs[CAM_CMM_MISSION_2_ST], status);
+
+	return status;
 }

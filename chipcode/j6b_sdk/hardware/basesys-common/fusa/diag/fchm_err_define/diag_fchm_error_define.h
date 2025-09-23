@@ -199,5 +199,22 @@ extern uint16_t l2_fchm_vdsp0_pwr_index;
 extern uint16_t l2_fchm_vdsp1_index;
 extern uint16_t l2_fchm_vdsp1_pwr_index;
 extern uint16_t l2_fchm_video_index;
+#elif defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+extern struct errcode_struct l2_fchm_errcode_info_bpu_sys[];
+extern struct errcode_struct l2_fchm_errcode_info_cam[];
+extern struct errcode_struct l2_fchm_errcode_info_cpu_mp4[];
+extern struct errcode_struct l2_fchm_errcode_info_peri[];
+extern struct errcode_struct l2_fchm_errcode_info_bpu_top[];
+extern struct errcode_struct l2_fchm_errcode_info_cpe[];
+extern struct errcode_struct l2_fchm_errcode_info_noc[];
+extern struct errcode_struct l2_fchm_errcode_info_vdsp[];
+extern uint16_t l2_fchm_bpu_sys_index;
+extern uint16_t l2_fchm_cam_index;
+extern uint16_t l2_fchm_cpu_mp4_index;
+extern uint16_t l2_fchm_peri_index;
+extern uint16_t l2_fchm_bpu_top_index;
+extern uint16_t l2_fchm_cpe_index;
+extern uint16_t l2_fchm_noc_index;
+extern uint16_t l2_fchm_vdsp_index;
 #endif
 #endif

@@ -41,7 +41,11 @@ void tx1_set_fun_sel(struct regmap *map, u32 cfg);
 void cpe_set_wt_ctrl(struct regmap *map, u32 cfg);
 void cpe_set_wt_thres(struct regmap *map, u32 cfg);
 void cpe_set_wt_rst(struct regmap *map, u32 cfg);
-
+void cam_cmm_set_passwd(struct regmap *map, u32 cfg);
+void cam_cmm_set_mission2_mask(struct regmap *map, u32 cfg);
+u32 cam_cmm_get_mission2_mask(struct regmap *map);
+void cam_cmm_set_mission2_set(struct regmap *map, u32 cfg);
+u32 cam_cmm_get_mission2_status(struct regmap *map, u8 clear);
 #ifdef __QNX__
 u32 cpe_get_mission_mask(struct regmap *map);
 u32 cpel_get_mission1_mask(struct regmap *map);

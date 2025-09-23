@@ -1,133 +1,7 @@
-#include <sys/cdefs.h>
-#include <sys/param.h>
-#include <sys/systm.h>
-#include <sys/kernel.h>
-#include <sys/socket.h>
-#include <sys/errno.h>
-#include <sys/module.h>
-#include <sys/bus.h>
+#include "nxp_tja11xx.h"
 
-#include <stdlib.h>
-#include <unistd.h>
-
-#include <net/if.h>
-#include <net/if_media.h>
-
-#include <dev/mii/mii.h>
-#include <dev/mii/miivar.h>
-
-#include "if_dwceqosvar.h"
-#include "miibus_if.h"
-#include "miidevs.h"
-
-#ifndef BIT
-#define BIT(n) (1U << (n))
-#endif
-#define div_u64(x, y)           ((x) / (y))
-
-#define	MII_OUI_xxNXP				0x006037
-#define	MII_MODEL_xxNXP_1103	0x1
-#define	MII_STR_xxNXP_1103	"NXP 1103 100M PHY"
-#define	MII_MODEL_xxNXP_1120	0x3
-#define	MII_STR_xxNXP_1120	"NXP 1120 1000M PHY"
-
-
-#define VEND1_DEVICE_CONTROL		0x0040
-#define DEVICE_CONTROL_RESET		BIT(15)
-#define DEVICE_CONTROL_CONFIG_GLOBAL_EN	BIT(14)
-#define DEVICE_CONTROL_CONFIG_ALL_EN	BIT(13)
-
-#define VEND1_ABILITIES			0xAFC4
-#define RGMII_ID_ABILITY		BIT(15)
-#define RGMII_ABILITY			BIT(14)
-#define RMII_ABILITY			BIT(10)
-#define REVMII_ABILITY			BIT(9)
-#define MII_ABILITY			BIT(8)
-#define SGMII_ABILITY			BIT(0)
-
-#define VEND1_MII_BASIC_CONFIG		0xAFC6
-#define MII_BASIC_CONFIG_REV		BIT(4)
-#define MII_BASIC_CONFIG_SGMII		0x9
-#define MII_BASIC_CONFIG_RGMII		0x7
-#define MII_BASIC_CONFIG_RMII		0x5
-#define MII_BASIC_CONFIG_MII		0x4
-
-#define VEND1_RXID			0xAFCC
-#define VEND1_TXID			0xAFCD
-#define ID_ENABLE			BIT(15)
-
-#define VEND1_PORT_CONTROL		0x8040
-#define PORT_CONTROL_EN			BIT(14)
-
-#define VEND1_PHY_CONTROL		0x8100
-#define PHY_CONFIG_EN			BIT(14)
-#define PHY_START_OP			BIT(0)
-
-#define VEND1_PORT_INFRA_CONTROL	0xAC00
-#define PORT_INFRA_CONTROL_EN		BIT(14)
-
-#define VEND1_PHY_CONFIG		0x8108
-#define PHY_CONFIG_AUTO			BIT(0)
-
-#define VEND1_SYMBOL_ERROR_COUNTER	0x8350
-#define VEND1_LINK_DROP_COUNTER		0x8352
-#define VEND1_LINK_LOSSES_AND_FAILURES	0x8353
-#define VEND1_RX_PREAMBLE_COUNT		0xAFCE
-#define VEND1_TX_PREAMBLE_COUNT		0xAFCF
-#define VEND1_RX_IPG_LENGTH		0xAFD0
-#define VEND1_TX_IPG_LENGTH		0xAFD1
-#define COUNTER_EN			BIT(15)
-
-#define VEND1_SYMBOL_ERROR_CNT_XTD	0x8351
-#define EXTENDED_CNT_EN			BIT(15)
-#define VEND1_MONITOR_STATUS		0xAC80
-#define MONITOR_RESET			BIT(15)
-#define VEND1_MONITOR_CONFIG		0xAC86
-#define LOST_FRAMES_CNT_EN		BIT(9)
-#define ALL_FRAMES_CNT_EN		BIT(8)
-
-#define RGMII_PERIOD_PS			8000U
-#define PS_PER_DEGREE			div_u64(RGMII_PERIOD_PS, 360)
-#define MIN_ID_PS			1644U
-#define MAX_ID_PS			2260U
-#define DEFAULT_ID_PS			2000U
-
-#define u64 uint64_t
-#define u32 uint32_t
-typedef unsigned short u16;
-
-u64 tx_delay = DEFAULT_ID_PS;
-u64 rx_delay = DEFAULT_ID_PS;
-
-//mdio operation
-static int phy_read_mmd_poll_timeout(struct mii_softc *phy, int devad, int regnum, int cond,
-                              uint32_t timeout_us, uint32_t delay_us);
-static int phy_set_bits_mmd(struct mii_softc *phy, int devad, u32 regnum, u16 set);
-static int phy_clear_bits_mmd(struct mii_softc *phy, int devad,
-				     u32 regnum, u16 val);
-
-//config init
-static int tja11xxphy_c45_config_init(struct mii_softc *phy);
-static int tja11xxphy_c45_config_enable(struct mii_softc *phy);
-static int tja11xxphy_c45_set_phy_mode(struct mii_softc *phy);
-static void tja11xxphy_c45_counters_enable(struct mii_softc *phy);
-static int tja11xxphy_c45_start_op(struct mii_softc *phy);
-
-//time delay
-static int tja11xxphy_c45_check_delay(struct mii_softc *phy, u32 delay);
-static u64 tja11xxphy_c45_get_phase_shift(u64 phase_offset_raw);
-static void tja11xxphy_c45_disable_delays(struct mii_softc *phy);
-static void tja11xxphy_c45_set_delays(struct mii_softc *phy);
-static int tja11xxphy_c45_get_delays(struct mii_softc *phy);
-
-//soft reset
-void tja11xxphy_c45_soft_reset(struct mii_softc *phy);
-
-//config_aneg
-//static int tja11xxphy_c45_config_aneg(struct mii_softc *phy);
-
-static int tja11xxphy_probe(device_t);
-static int tja11xxphy_attach(device_t);
+uint64_t tx_delay = DEFAULT_ID_PS;
+uint64_t rx_delay = DEFAULT_ID_PS;
 
 static device_method_t tja11xxphy_methods[] = {
 	/* device interface */
@@ -146,10 +20,6 @@ static driver_t tja11xxphy_driver = {
 
 DRIVER_MODULE(tja11xxphy, miibus, tja11xxphy_driver, 0, 0);
 
-int tja11xxphy_service(struct mii_softc *, struct mii_data *, int);
-
-void tja11xxphy_status(struct mii_softc *);
-
 static const struct mii_phy_funcs tja11xxphy_funcs = {
 	tja11xxphy_service,
 	tja11xxphy_status,
@@ -162,12 +32,12 @@ static const struct mii_phydesc tja11xxphy[] = {
 	MII_PHY_END
 };
 
-static int tja11xxphy_probe(device_t dev)
+int tja11xxphy_probe(device_t dev)
 {
 	return mii_phy_dev_probe(dev, tja11xxphy, BUS_PROBE_DEFAULT);
 }
 
-static int tja11xxphy_attach(device_t dev)
+int tja11xxphy_attach(device_t dev)
 {
 	struct mii_softc *sc;
 
@@ -272,7 +142,7 @@ void tja11xxphy_status(struct mii_softc *phy)
 	mdio operation
 */
 
-static int phy_read_mmd_poll_timeout(struct mii_softc *phy, int devad, int regnum, int cond,
+int phy_read_mmd_poll_timeout(struct mii_softc *phy, int devad, int regnum, int cond,
                               uint32_t timeout_us, uint32_t delay_us)
 {
     struct timeval start, now;
@@ -300,7 +170,7 @@ static int phy_read_mmd_poll_timeout(struct mii_softc *phy, int devad, int regnu
     }
 }
 
-static int phy_set_bits_mmd(struct mii_softc *phy, int devad, u32 regnum, u16 set)
+int phy_set_bits_mmd(struct mii_softc *phy, int devad, uint32_t regnum, uint16_t set)
 {
 	int new, ret;
 
@@ -317,8 +187,8 @@ static int phy_set_bits_mmd(struct mii_softc *phy, int devad, u32 regnum, u16 se
 	return ret < 0 ? ret : 1;
 }
 
-static int phy_clear_bits_mmd(struct mii_softc *phy, int devad,
-				     u32 regnum, u16 val)
+int phy_clear_bits_mmd(struct mii_softc *phy, int devad,
+				     uint32_t regnum, uint16_t val)
 {
 	int value, ret;
 
@@ -339,16 +209,11 @@ static int phy_clear_bits_mmd(struct mii_softc *phy, int devad,
 	config_init
 */
 
-static int tja11xxphy_c45_config_init(struct mii_softc *phy)
+int tja11xxphy_c45_config_init(struct mii_softc *phy)
 {
 	int ret;
 
-	ret = tja11xxphy_c45_config_enable(phy);
-
-	if (ret) {
-		device_printf(phy->mii_dev, "Failed to enable config\n");
-		return ret;
-	}
+	tja11xxphy_c45_config_enable(phy);
 
 	/* Bug workaround for SJA1110 rev B: enable write access
 	 * to MDIO_MMD_PMAPMD
@@ -369,7 +234,7 @@ static int tja11xxphy_c45_config_init(struct mii_softc *phy)
 	return tja11xxphy_c45_start_op(phy);
 }
 
-static int tja11xxphy_c45_config_enable(struct mii_softc *phy)
+void tja11xxphy_c45_config_enable(struct mii_softc *phy)
 {
 	PHY_WRITEEXT(phy, CL45_MMD_VEND1, VEND1_DEVICE_CONTROL,
 		      DEVICE_CONTROL_CONFIG_GLOBAL_EN |
@@ -382,11 +247,9 @@ static int tja11xxphy_c45_config_enable(struct mii_softc *phy)
 		      PHY_CONFIG_EN);
 	PHY_WRITEEXT(phy, CL45_MMD_VEND1, VEND1_PORT_INFRA_CONTROL,
 		      PORT_INFRA_CONTROL_EN);
-
-	return 0;
 }
 
-static int tja11xxphy_c45_set_phy_mode(struct mii_softc *phy)
+int tja11xxphy_c45_set_phy_mode(struct mii_softc *phy)
 {
 	struct dwceqos_softc *sc = device_get_softc(device_get_parent(phy->mii_dev));
 	int ret;
@@ -459,7 +322,7 @@ static int tja11xxphy_c45_set_phy_mode(struct mii_softc *phy)
 	return 0;
 }
 
-static void tja11xxphy_c45_counters_enable(struct mii_softc *phy)
+void tja11xxphy_c45_counters_enable(struct mii_softc *phy)
 {
 
 	phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_LINK_DROP_COUNTER,
@@ -485,7 +348,7 @@ static void tja11xxphy_c45_counters_enable(struct mii_softc *phy)
 
 }
 
-static int tja11xxphy_c45_start_op(struct mii_softc *phy)
+int tja11xxphy_c45_start_op(struct mii_softc *phy)
 {
     return phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_PHY_CONTROL, PHY_START_OP); 
 }
@@ -494,7 +357,7 @@ static int tja11xxphy_c45_start_op(struct mii_softc *phy)
 	time delay
 */
 
-static int tja11xxphy_c45_check_delay(struct mii_softc *phy, u32 delay)
+int tja11xxphy_c45_check_delay(struct mii_softc *phy, uint32_t delay)
 {
 	if (delay < MIN_ID_PS) {
 		device_printf(phy->mii_dev, "delay value smaller than %u\n", MIN_ID_PS);
@@ -509,24 +372,24 @@ static int tja11xxphy_c45_check_delay(struct mii_softc *phy, u32 delay)
 	return 0;
 }
 
-static u64 tja11xxphy_c45_get_phase_shift(u64 phase_offset_raw)
+uint64_t tja11xxphy_c45_get_phase_shift(uint64_t phase_offset_raw)
 {
 	phase_offset_raw *= 10;
 	phase_offset_raw -= 738;
 	return div_u64(phase_offset_raw, 9);
 }
 
-static void tja11xxphy_c45_disable_delays(struct mii_softc *phy)
+void tja11xxphy_c45_disable_delays(struct mii_softc *phy)
 {
 	phy_clear_bits_mmd(phy, CL45_MMD_VEND1, VEND1_TXID, ID_ENABLE);
 	phy_clear_bits_mmd(phy, CL45_MMD_VEND1, VEND1_RXID, ID_ENABLE);
 }
 
-static void tja11xxphy_c45_set_delays(struct mii_softc *phy)
+void tja11xxphy_c45_set_delays(struct mii_softc *phy)
 {
 	struct dwceqos_softc *sc = device_get_softc(device_get_parent(phy->mii_dev));
 
-	u64 degree;
+	uint64_t degree;
 
 	if (sc->phy_mode == MII_CONTYPE_RGMII_ID ||
 	    sc->phy_mode == MII_CONTYPE_RGMII_TXID) {
@@ -549,21 +412,25 @@ static void tja11xxphy_c45_set_delays(struct mii_softc *phy)
 	}
 }
 
-static int tja11xxphy_c45_get_delays(struct mii_softc *phy)
+int tja11xxphy_c45_get_delays(struct mii_softc *phy)
 {
 	struct dwceqos_softc *sc = device_get_softc(device_get_parent(phy->mii_dev));
 	int ret;
 	phandle_t node;
+	pcell_t xref;
 
 	node = ofw_bus_get_node(device_get_parent(phy->mii_dev));
 
 
 	if (sc->phy_mode == MII_CONTYPE_RGMII_ID ||
 	    sc->phy_mode == MII_CONTYPE_RGMII_TXID) {
-		// ret = OF_getencprop(node, "tx-internal-delay-ps", &tx_delay, sizeof(u64));
-		// if (ret<0)
-		//use the default value
+		ret = OF_getencprop(node, "tx-internal-delay-ps", &xref, sizeof(uint32_t));
+		if (ret <= 0)
 			tx_delay = DEFAULT_ID_PS;
+		else
+			tx_delay = xref;
+
+		//device_printf(phy->mii_dev,"tx_delay is %ld\n",tx_delay);
 
 		ret = tja11xxphy_c45_check_delay(phy, tx_delay);
 		if (ret<0) {
@@ -575,10 +442,13 @@ static int tja11xxphy_c45_get_delays(struct mii_softc *phy)
 
 	if (sc->phy_mode == MII_CONTYPE_RGMII_ID ||
 	    sc->phy_mode == MII_CONTYPE_RGMII_RXID) {
-		// ret = OF_getencprop(node, "rx-internal-delay-ps", &rx_delay, sizeof(u64));
-		// if (ret<0)
-		//use the default value
+		ret = OF_getencprop(node, "rx-internal-delay-ps", &xref, sizeof(uint32_t));
+		if (ret <= 0)
 			rx_delay = DEFAULT_ID_PS;
+		else
+			rx_delay = xref;
+		
+		//device_printf(phy->mii_dev,"rx_delay is %ld\n",rx_delay);
 
 		ret = tja11xxphy_c45_check_delay(phy, rx_delay);
 		if (ret<0) {
@@ -612,7 +482,7 @@ void tja11xxphy_c45_soft_reset(struct mii_softc *phy)
 	config aneg
 */
 
-// static int tja11xxphy_c45_config_aneg(struct mii_softc *phy)
+// int tja11xxphy_c45_config_aneg(struct mii_softc *phy)
 // {
 // 	int ctrl1, ctrl2, ret;
 // 	struct mii_data *mii = phy->mii_pdata;
@@ -651,3 +521,134 @@ void tja11xxphy_c45_soft_reset(struct mii_softc *phy)
 
 // 	return ret;
 // }
+#ifdef DV_TEST 
+int phytool_ioctl(struct ifnet *ifp, caddr_t data){
+
+	struct ifdrv *ifd = (struct ifdrv *)data;
+	struct dwceqos_softc *sc;
+	sc = if_getsoftc(ifp);
+
+	if (!ifd)
+		return EFAULT;
+
+	if (strcmp(ifd->ifd_name, ifp->if_xname) != 0)
+		return EINVAL;
+
+	int ret;
+
+	switch (ifd->ifd_cmd) {
+		case DWCEQOS_CMD_TESTMODE1:
+		case DWCEQOS_CMD_TESTMODE2:
+		case DWCEQOS_CMD_TESTMODE4:
+		case DWCEQOS_CMD_TESTMODE5:
+			ret = tja11xx_enable_test_mode(sc, ifd->ifd_cmd - DWCEQOS_CMD_TESTMODE1 + 1);
+			break;
+		case DWCEQOS_CMD_EXITTESTMODE:
+			ret = tja11xx_disable_test_mode(sc);
+			break;
+		case DWCEQOS_CMD_LINKSTATUS:
+			ret = tja11xx_get_link_status(sc, ifd);
+			break;
+		case DWCEQOS_CMD_SQI:
+			ret = tja11xx_get_sqi(sc, ifd);
+			break;
+		default:
+			ret = EOPNOTSUPP;
+			break;
+	}
+
+	return ret;
+}
+
+int tja11xx_enable_test_mode(struct dwceqos_softc *sc, unsigned long cmd){
+
+	printf("enter phy testmode%lu\n", cmd);
+
+	// get first phy
+	struct mii_softc *phy = LIST_FIRST(&sc->mii_softc->mii_phys);
+
+	if (!phy) {
+		return ENODEV;
+	}
+
+	int val = PHY_READEXT(phy, CL45_MMD_PMAPMD, PMA_TEST_CONTROL_REG);
+
+	val &= ~(0x7 << 13); 
+
+	val |= (cmd << 13);
+
+	phy_set_bits_mmd(phy, CL45_MMD_VEND1, VEND1_PHY_CONFIG, 1<<1);//0x8108, enable test mode
+
+	PHY_WRITEEXT(phy, CL45_MMD_PMAPMD, PMA_TEST_CONTROL_REG, val);
+
+	return 0;
+}
+
+int tja11xx_disable_test_mode(struct dwceqos_softc *sc){
+
+	printf("exit phy testmode\n");
+
+	// get first phy
+	struct mii_softc *phy = LIST_FIRST(&sc->mii_softc->mii_phys);
+	
+	if (!phy) {
+		return ENODEV;
+	}
+
+	phy_clear_bits_mmd(phy, CL45_MMD_VEND1, VEND1_PHY_CONFIG, 1<<1);//0x8108, diable test mode
+
+	return 0;
+}
+
+int tja11xx_get_link_status(struct dwceqos_softc *sc, struct ifdrv *ifd){
+
+	printf("get link status\n");
+
+	// get first phy
+	struct mii_softc *phy = LIST_FIRST(&sc->mii_softc->mii_phys);
+	
+	if (!phy) {
+		return ENODEV;
+	}
+
+	if(ifd->ifd_len != sizeof(char)){
+		return ENOBUFS;
+	}
+
+	int value = PHY_READEXT(phy, CL45_MMD_VEND1, PHY_STATUS_REG);
+
+	char retval = (value & (1<<6)) >> 6;
+
+	if (copyout(&retval, ifd->ifd_data, sizeof(char))){
+		return EFAULT;
+	}
+
+	return 0;
+}
+
+int tja11xx_get_sqi(struct dwceqos_softc *sc, struct ifdrv *ifd){
+
+	printf("get sqi\n");
+
+	// get first phy
+	struct mii_softc *phy = LIST_FIRST(&sc->mii_softc->mii_phys);
+	
+	if (!phy) {
+		return ENODEV;
+	}
+
+	if(ifd->ifd_len != sizeof(char)){
+		return ENOBUFS;
+	}
+
+	int value = PHY_READEXT(phy, CL45_MMD_VEND1, IGNAL_QUALITY_REG);
+
+	char retval = value & (1<<2 | 1<<1 | 1<<0);
+
+	if (copyout(&retval, ifd->ifd_data, sizeof(char))){
+		return EFAULT;
+	}
+
+	return 0;
+}
+#endif

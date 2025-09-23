@@ -49,7 +49,7 @@
     <title>5.2. U-Boot Development Manual</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -64,7 +64,7 @@
     <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="6. SoC" href="../soc/index.html" />
+    <link rel="next" title="6. OTA" href="../ota/index.html" />
     <link rel="prev" title="5.1. J6X Boot Mode" href="j6_sysdev_boot_bootmode_en.html" />
   
    
@@ -270,19 +270,13 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#u-boot-build-and-packaging" class="md-nav__link">5.2.3.1. U-Boot Build and Packaging</a>
         </li>
-        <li class="md-nav__item"><a href="#compatibility-with-different-boards" class="md-nav__link">5.2.3.2. Compatibility with Different Boards</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#network-debugging" class="md-nav__link">5.2.3.2. Network Debugging</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#obtain-board-id" class="md-nav__link">5.2.3.2.1. Obtain Board ID</a>
-        </li></ul>
-            </nav>
+        <li class="md-nav__item"><a href="#phy-configuration" class="md-nav__link">5.2.3.2.1. PHY Configuration</a>
         </li>
-        <li class="md-nav__item"><a href="#network-debugging" class="md-nav__link">5.2.3.3. Network Debugging</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#phy-configuration" class="md-nav__link">5.2.3.3.1. PHY Configuration</a>
+        <li class="md-nav__item"><a href="#j6x-pin-configuration" class="md-nav__link">5.2.3.2.2. J6X Pin Configuration</a>
         </li>
-        <li class="md-nav__item"><a href="#j6x-pin-configuration" class="md-nav__link">5.2.3.3.2. J6X Pin Configuration</a>
-        </li>
-        <li class="md-nav__item"><a href="#fix-link-configuration" class="md-nav__link">5.2.3.3.3. Fix-link Configuration</a>
+        <li class="md-nav__item"><a href="#fix-link-configuration" class="md-nav__link">5.2.3.2.3. Fix-link Configuration</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -336,84 +330,91 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">6. SoC</a>
+      <a href="../ota/index.html" class="md-nav__link">6. OTA</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../lbus/index.html" class="md-nav__link">7. Low-speed Bus</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../eth/index.html" class="md-nav__link">8. ETH</a>
+      <a href="../lbus/index.html" class="md-nav__link">8. Low-speed Bus</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../hbmem/index.html" class="md-nav__link">9. HBMEM</a>
+      <a href="../eth/index.html" class="md-nav__link">9. ETH</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ipc/index.html" class="md-nav__link">10. IPC</a>
+      <a href="../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../timesync/index.html" class="md-nav__link">11. Time Sync Solutions</a>
+      <a href="../ipc/index.html" class="md-nav__link">11. IPC</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../exposure_sync/index.html" class="md-nav__link">12. exposure_sync</a>
+      <a href="../timesync/index.html" class="md-nav__link">12. Time Sync Solutions</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../bpu/index.html" class="md-nav__link">13. BPU</a>
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../storage/index.html" class="md-nav__link">14. Storage</a>
+      <a href="../bpu/index.html" class="md-nav__link">14. BPU</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../log/index.html" class="md-nav__link">15. Log System Introduction</a>
+      <a href="../storage/index.html" class="md-nav__link">15. Storage</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../initrc/index.html" class="md-nav__link">16. Initrc introduce</a>
+      <a href="../log/index.html" class="md-nav__link">16. Log System Introduction</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">17. Board ID</a>
+      <a href="../initrc/index.html" class="md-nav__link">17. Initrc introduce</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li></ul>
@@ -443,7 +444,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -477,19 +499,13 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#u-boot-build-and-packaging" class="md-nav__link">5.2.3.1. U-Boot Build and Packaging</a>
         </li>
-        <li class="md-nav__item"><a href="#compatibility-with-different-boards" class="md-nav__link">5.2.3.2. Compatibility with Different Boards</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#network-debugging" class="md-nav__link">5.2.3.2. Network Debugging</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#obtain-board-id" class="md-nav__link">5.2.3.2.1. Obtain Board ID</a>
-        </li></ul>
-            </nav>
+        <li class="md-nav__item"><a href="#phy-configuration" class="md-nav__link">5.2.3.2.1. PHY Configuration</a>
         </li>
-        <li class="md-nav__item"><a href="#network-debugging" class="md-nav__link">5.2.3.3. Network Debugging</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#phy-configuration" class="md-nav__link">5.2.3.3.1. PHY Configuration</a>
+        <li class="md-nav__item"><a href="#j6x-pin-configuration" class="md-nav__link">5.2.3.2.2. J6X Pin Configuration</a>
         </li>
-        <li class="md-nav__item"><a href="#j6x-pin-configuration" class="md-nav__link">5.2.3.3.2. J6X Pin Configuration</a>
-        </li>
-        <li class="md-nav__item"><a href="#fix-link-configuration" class="md-nav__link">5.2.3.3.3. Fix-link Configuration</a>
+        <li class="md-nav__item"><a href="#fix-link-configuration" class="md-nav__link">5.2.3.2.3. Fix-link Configuration</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -599,43 +615,11 @@ bd img uboot_b
 </pre></div>
 </div>
 </section>
-<section id="compatibility-with-different-boards">
-<h3 id="compatibility-with-different-boards"><span class="section-number">5.2.3.2. </span>Compatibility with Different Boards<a class="headerlink" href="#compatibility-with-different-boards" title="Link to this heading">¶</a></h3>
-<section id="obtain-board-id">
-<h4 id="obtain-board-id"><span class="section-number">5.2.3.2.1. </span>Obtain Board ID<a class="headerlink" href="#obtain-board-id" title="Link to this heading">¶</a></h4>
-<p>Currently, the J6X chip uses ADC0 and ADC1 to identify the board ID. The MCU passes the boot parameter information to the designated ddr acore_cfg location, and U-Boot retrieves the two ADC channel values from it. Example:</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
-<span class="kt">uint32_t</span><span class="w"> </span><span class="n">btype_lsb</span><span class="p">,</span><span class="w"> </span><span class="n">btype_msb</span><span class="p">;</span>
-<span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">bdinfo_addr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)(((</span><span class="kt">uint64_t</span><span class="p">)</span><span class="n">config_dtb_addr</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mh">0xb000000</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0xFFE00000</span><span class="p">);</span>
-<span class="k">struct</span><span class="w"> </span><span class="nc">sci_boot_flags</span><span class="w"> </span><span class="o">*</span><span class="n">hb_sci_boot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">sci_boot_flags</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">bdinfo_addr</span><span class="p">;</span>
-
-<span class="n">btype_lsb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_sci_boot</span><span class="o">-&gt;</span><span class="n">boardid_adc_ch0</span><span class="p">;</span>
-<span class="n">btype_msb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_sci_boot</span><span class="o">-&gt;</span><span class="n">boardid_adc_ch1</span><span class="p">;</span>
-
-<span class="k">for</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">hb_j6x_btype_list</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">hb_j6x_btype_node</span><span class="p">));</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">btype_lsb</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">hb_j6x_btype_list</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">boardid_lsb</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">btype_msb</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">hb_j6x_btype_list</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">boardid_msb</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">btype_select_node</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_j6x_btype_list</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
-<span class="w">        </span><span class="k">break</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<p>Use the following array to select the corresponding configuration based on board ID:</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">hb_j6x_btype_node</span><span class="w"> </span><span class="n">hb_j6x_btype_list</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="p">{</span><span class="mh">0x3</span><span class="p">,</span><span class="w"> </span><span class="mh">0x9</span><span class="p">,</span><span class="w"> </span><span class="s">"hobot-j6e-evm"</span><span class="p">,</span><span class="w"> </span><span class="s">"j6e-evm-kernel"</span><span class="p">},</span>
-<span class="w">    </span><span class="p">{</span><span class="mh">0x4</span><span class="p">,</span><span class="w"> </span><span class="mh">0x8</span><span class="p">,</span><span class="w"> </span><span class="s">"hobot-j6e-matrix"</span><span class="p">,</span><span class="w"> </span><span class="s">"j6e-matrix-kernel"</span><span class="p">},</span>
-<span class="w">    </span><span class="p">{</span><span class="mh">0x6</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0</span><span class="p">,</span><span class="w"> </span><span class="s">"hobot-j6e-matrix-sip"</span><span class="p">,</span><span class="w"> </span><span class="s">"j6e-matrix-sip-kernel"</span><span class="p">},</span>
-<span class="w">    </span><span class="c1">// ...</span>
-<span class="p">};</span>
-</pre></div>
-</div>
-</section>
-</section>
 <section id="network-debugging">
-<h3 id="network-debugging"><span class="section-number">5.2.3.3. </span>Network Debugging<a class="headerlink" href="#network-debugging" title="Link to this heading">¶</a></h3>
+<h3 id="network-debugging"><span class="section-number">5.2.3.2. </span>Network Debugging<a class="headerlink" href="#network-debugging" title="Link to this heading">¶</a></h3>
 <p>In the J6X system software, one of U-Boot’s primary functions is to flash images, which depends on the network. Therefore, network adaptation and debugging are key focuses during U-Boot development.</p>
 <section id="phy-configuration">
-<h4 id="phy-configuration"><span class="section-number">5.2.3.3.1. </span>PHY Configuration<a class="headerlink" href="#phy-configuration" title="Link to this heading">¶</a></h4>
+<h4 id="phy-configuration"><span class="section-number">5.2.3.2.1. </span>PHY Configuration<a class="headerlink" href="#phy-configuration" title="Link to this heading">¶</a></h4>
 <p>In PHY adaptation, aside from the PHY chip driver itself, the focus is placed on the PHY address and pin configuration under the GMAC node in the DTS, as shown below:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>eth0:<span class="w"> </span>eth0<span class="w"> </span><span class="o">{</span>
 <span class="w">    </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"disabled"</span><span class="p">;</span>
@@ -681,14 +665,14 @@ peri_emac:<span class="w"> </span>peri_emac_func<span class="w"> </span><span cl
 </div>
 </section>
 <section id="j6x-pin-configuration">
-<h4 id="j6x-pin-configuration"><span class="section-number">5.2.3.3.2. </span>J6X Pin Configuration<a class="headerlink" href="#j6x-pin-configuration" title="Link to this heading">¶</a></h4>
+<h4 id="j6x-pin-configuration"><span class="section-number">5.2.3.2.2. </span>J6X Pin Configuration<a class="headerlink" href="#j6x-pin-configuration" title="Link to this heading">¶</a></h4>
 <p>During eMMC debugging, check whether the power supply voltage of the eMMC matches that of the J6X SDIO interface. Verify whether the PAD configuration voltage is consistent. If waveforms do not match expectations, you can adjust the drive strength of the corresponding J6X pins. Configuration file: $HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6x-pinctrl.dtsi.</p>
 <p><img alt="image5" src="../../_images/pin.jpg"/></p>
 <p>Where the <cite>low-power-enable</cite> configures the pin group to 1.8V and the <cite>low-power-disable</cite> configures it to 3.3V. The <cite>drive-strength</cite> sets the drive capability to level 8.</p>
 </section>
 <section id="fix-link-configuration">
-<h4 id="fix-link-configuration"><span class="section-number">5.2.3.3.3. </span>Fix-link Configuration<a class="headerlink" href="#fix-link-configuration" title="Link to this heading">¶</a></h4>
-<p>When J6X connects directly to the switch without going through a PHY chip, it is called fix-link mode. You can refer to the eth1 node configuration in the device tree at: $HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6e-soc.dts. Example:</p>
+<h4 id="fix-link-configuration"><span class="section-number">5.2.3.2.3. </span>Fix-link Configuration<a class="headerlink" href="#fix-link-configuration" title="Link to this heading">¶</a></h4>
+<p>When J6X connects directly to the switch without going through a PHY chip, it is called fix-link mode. You can refer to the eth1 node configuration in the device tree at: $HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6x-soc.dts. Example:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>eth1:<span class="w"> </span>eth1<span class="w"> </span><span class="o">{</span>
 <span class="w">    </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"disabled"</span><span class="p">;</span>
 <span class="w">    </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,j6-gmac"</span><span class="p">;</span>
@@ -715,11 +699,11 @@ peri_emac:<span class="w"> </span>peri_emac_func<span class="w"> </span><span cl
 <h3 id="debug-log"><span class="section-number">5.2.4.1. </span>Debug Log<a class="headerlink" href="#debug-log" title="Link to this heading">¶</a></h3>
 <p>The boot console can output errors and trace logs. However, by default, macros like <cite>debug()</cite>, <cite>pr_debug()</cite> used by U-Boot do not output anything.</p>
 <p>To enable these debug outputs in a specific <cite>.c</cite> file, define the <cite>DEBUG</cite> macro and change the <cite>CONFIG_LOGLEVEL</cite> macro. Add the following three macro definitions before <cite>#include</cite>, or modify the Makefile of that <cite>.c</cite> file. Example:</p>
-<p><img alt="image7" src="../../_images/image83.png"/></p>
-<p><img alt="image8" src="../../_images/image92.png"/></p>
+<p><img alt="image7" src="../../_images/image81.png"/></p>
+<p><img alt="image8" src="../../_images/image91.png"/></p>
 <p>To enable debug output across all U-Boot source code files, add <cite>CONFIG_LOGLEVEL=8</cite> to the $HR_TOP_DIR/uboot/configs/*defconfig, and then add <cite>KBUILD_CFLAGS += -DDEBUG=1</cite> to the top Makefile. Example:</p>
-<p><img alt="image9" src="../../_images/image101.png"/></p>
-<p><img alt="image10" src="../../_images/image114.png"/></p>
+<p><img alt="image9" src="../../_images/image10.png"/></p>
+<p><img alt="image10" src="../../_images/image111.png"/></p>
 </section>
 <section id="common-commands">
 <h3 id="common-commands"><span class="section-number">5.2.4.2. </span>Common Commands<a class="headerlink" href="#common-commands" title="Link to this heading">¶</a></h3>
@@ -773,12 +757,12 @@ fastboot<span class="w"> </span><span class="m">0</span><span class="w">   </spa
             </a>
           
           
-            <a href="../soc/index.html" title="6. SoC"
+            <a href="../ota/index.html" title="6. OTA"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">6. </span>SoC </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">6. </span>OTA </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -796,7 +780,7 @@ fastboot<span class="w"> </span><span class="m">0</span><span class="w">   </spa
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

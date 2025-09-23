@@ -27,12 +27,14 @@ static OSSL_FUNC_signature_gettable_ctx_md_params_fn ecdsa_gettable_ctx_md_param
 static OSSL_FUNC_signature_set_ctx_md_params_fn ecdsa_set_ctx_md_params;
 static OSSL_FUNC_signature_settable_ctx_md_params_fn ecdsa_settable_ctx_md_params;
 
+static void ecdsa_signverify_final(void* vctx);
+
 /**
  * @NO{S06EXXCXXU}
  * @ASIL{QM}
- * @brief Get the nid from mdname object
+ * @brief Get the nid from gpname object
  *
- * @param[in] mdname: The dgname object
+ * @param[in] gpname: The gpname
  * @param[in] nid: The nid of ecc
  *
  * @retval 1: success* @retval others: fail
@@ -45,21 +47,21 @@ static OSSL_FUNC_signature_settable_ctx_md_params_fn ecdsa_settable_ctx_md_param
  * @callergraph
  * @design
  */
-static int get_nid_from_mdname(const char *mdname, int *nid)
+static int get_nid_from_gpname(const char *gpname, int *nid)
 {
     int ret;
 
-    if (strcmp(mdname, HSM_PROVIDER_ECC_ECDSA_P256) == 0) {
+    if (strcmp(gpname, HSM_PROVIDER_ECC_ECDSA_P256) == 0) {
         *nid = NID_X9_62_prime256v1;
         ret = 1;
-    } else if (strcmp(mdname, HSM_PROVIDER_ECC_ECDSA_P384) == 0) {
+    } else if (strcmp(gpname, HSM_PROVIDER_ECC_ECDSA_P384) == 0) {
         *nid = NID_secp384r1;
         ret = 1;
-    } else if (strcmp(mdname, HSM_PROVIDER_ECC_ECDSA_P521) == 0) {
+    } else if (strcmp(gpname, HSM_PROVIDER_ECC_ECDSA_P521) == 0) {
         *nid = NID_secp521r1;
         ret = 1;
     } else {
-        Log_Error("[%s,%d] Not support %s\n", __func__, __LINE__, mdname);
+        Log_Error("[%s,%d] Not support %s\n", __func__, __LINE__, gpname);
         ret = 0;
     }
 
@@ -157,7 +159,7 @@ static int hsm_provider_pkey_ec_sign_get_hsm_algo(int nid, uint32_t *algo)
  * @callergraph
  * @design
  */
-static int hsm_provider_pkey_ec_signverify_init(hsm_asym_ec *hsm_ec, uint32_t mode)
+static int hsm_provider_pkey_ec_signverify_init(hsm_asym_ec *hsm_ec)
 {
 	uint32_t ecc_algo;
 	hb_akcipher_config akcipher_config;
@@ -165,31 +167,102 @@ static int hsm_provider_pkey_ec_signverify_init(hsm_asym_ec *hsm_ec, uint32_t mo
 	int ret;
     int nid = hsm_ec->nid;
 
-	ret = hsm_provider_pkey_ec_sign_get_hsm_algo(nid, &ecc_algo);
-	if (ret == 0) {
-		Log_Error("[%s:%d] get hsm sign algo fail, curve %d\n", __func__, __LINE__, nid);
-		return -1;
-	}
+	if ((hsm_ec->flag & HSM_CRYPTO_CTX_FLAG_INIT_DONE) == 0U) {
+        ret = hsm_provider_pkey_ec_sign_get_hsm_algo(nid, &ecc_algo);
+        if (ret == 0) {
+            Log_Error("[%s:%d] get hsm sign algo fail, curve %d\n", __func__, __LINE__, nid);
+            return -1;
+        }
 
-	keyid = hsm_ec->keyid;
-	hsm_ec->algo = ecc_algo;
-    hsm_ec->nid = nid;
+        keyid = hsm_ec->keyid;
+        hsm_ec->algo = ecc_algo;
+        hsm_ec->nid = nid;
 
-	memset(&akcipher_config, 0, sizeof(akcipher_config));
-	akcipher_config.key = (uint8_t *)&keyid;
-	akcipher_config.keylen = (uint32_t)sizeof(keyid);
-	akcipher_config.mode = mode;
-	akcipher_config.algo = ecc_algo;
+        memset(&akcipher_config, 0, sizeof(akcipher_config));
+        akcipher_config.key = (uint8_t *)&keyid;
+        akcipher_config.keylen = (uint32_t)sizeof(keyid);
+        akcipher_config.mode = hsm_ec->mode;
+        akcipher_config.algo = ecc_algo;
 
-	ret = (int)hb_akcipher_init(&hsm_ec->context, &akcipher_config);
-	if (ret) {
-		Log_Error("[%s:%d] init ec sign fail with error code 0x%x\n", __func__, __LINE__, ret);
-		return -1;
-	}
+        ret = (int)hb_akcipher_init(&hsm_ec->context, &akcipher_config);
+        if (ret) {
+            Log_Error("[%s:%d] init ec sign fail with error code 0x%x\n", __func__, __LINE__, ret);
+            return -1;
+        }
 
-	hsm_ec->flag = HSM_CRYPTO_CTX_FLAG_INIT_DONE;
+        hsm_ec->flag |= HSM_CRYPTO_CTX_FLAG_INIT_DONE;
+    }
 
 	return 1;
+}
+
+/**
+ * @NO{S06EXXCXXU}
+ * @ASIL{QM}
+ * @brief Ecdsa deal params
+ *
+ * @param[in] ctx: The context of new ecc
+ * @param[in] params: The input params
+ *
+ * @retval 1: success* @retval others: fail
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static int ecdsa_deal_params(PROV_ECDSA_CTX *ctx, const OSSL_PARAM params[])
+{
+    const OSSL_PARAM *p;
+    size_t max_len = 1024;
+    size_t sz = 0;
+    void *vp = NULL;
+
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_PRIV_KEY);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(&ctx->hsm_ec.keyid, vp, sz);
+        free_vp(&vp);
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_GROUP_NAME);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        memset(ctx->group_name, 0, sizeof(ctx->group_name));
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(ctx->group_name, vp, sz);
+        ctx->gname_set = 1;
+        free_vp(&vp);
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_DIGEST);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(ctx->dgst, vp, sz);
+        ctx->dgst_set = 1;
+        free_vp(&vp);
+    }
+
+    return 1;
 }
 
 /**
@@ -214,30 +287,73 @@ static int hsm_provider_pkey_ec_signverify_init(hsm_asym_ec *hsm_ec, uint32_t mo
  * @design
  */
 static int ecdsa_signverify_init(void *vctx, void *ec,
-                                 const OSSL_PARAM params[], int operation)
+                                 const OSSL_PARAM params[], uint32_t operation)
 {
     int ret;
+    int nid;
 	hsm_asym_ec *hsm_ec;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     PROV_ECDSA_CTX *ctx = (PROV_ECDSA_CTX *)vctx;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     HSM_ECC_KEY *hsm_ec_key = (HSM_ECC_KEY *)ec;
 
-    if (ctx == NULL) {
+    if (hsm_ec_key->gname_set) {
+        memcpy(ctx->group_name, hsm_ec_key->group_name, sizeof(ctx->group_name));
+        ctx->gname_set = 1;
+    }
+
+    ret = ecdsa_deal_params(ctx, params);
+    if (1 != ret) {
+        Log_Error("[%s:%d] cmac deal params failed\n", __func__, __LINE__);
+        return 0;
+    }
+
+    ret = get_nid_from_gpname((const char *)ctx->group_name, &nid);
+    if (ret <= 0) {
+        Log_Error("[%s,%d] get nid md failed\n", __func__, __LINE__);
         return 0;
     }
 
     hsm_ec = &ctx->hsm_ec;
+    hsm_ec->nid = nid;
     hsm_ec->keyid = hsm_ec_key->hsm_ec.keyid;
-
-    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-    ret = hsm_provider_pkey_ec_signverify_init(hsm_ec, operation);
-    if (ret != 1) {
-        Log_Error("[%s:%d] ecdsa sogn init failed\n", __func__, __LINE__);
-        return 0;
-    }
+    hsm_ec->mode = operation;
 
     return 1;
+}
+
+/**
+ * @NO{S06EXXCXXU}
+ * @ASIL{QM}
+ * @brief Ecdsa signverify pre init
+ *
+ * @param[in] vctx: The context of new ecc
+ * @param[in] ec: The context of new ecc key
+ * @param[in] params: The input params
+ * @param[in] operation: Ecdsa signverify mode
+ *
+ * @retval 1: success* @retval others: fail
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static int ecdsa_signverify_pre_init(void *vctx, void *ec, const OSSL_PARAM params[], uint32_t operation)
+{
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    PROV_ECDSA_CTX *ctx = (PROV_ECDSA_CTX *)vctx;
+
+    if (ctx == NULL) {
+        return 0;
+    }
+    ctx->hsm_ec.md = NULL;
+
+    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+    return ecdsa_signverify_init(vctx, ec, params, operation);
 }
 
 /**
@@ -261,25 +377,8 @@ static int ecdsa_signverify_init(void *vctx, void *ec,
  */
 static int ecdsa_sign_init(void *vctx, void *ec, const OSSL_PARAM params[])
 {
-    int nid;
-    int ret;
-    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-    PROV_ECDSA_CTX *ctx = (PROV_ECDSA_CTX *)vctx;
-    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-    HSM_ECC_KEY *hsm_ec_key = (HSM_ECC_KEY *)ec;
-    const char *mdname = (const char *)hsm_ec_key->group_name;
-
-    ret = get_nid_from_mdname(mdname, &nid);
-    if (ret <= 0) {
-        Log_Error("[%s,%d] get nid md failed\n", __func__, __LINE__);
-        return 0;
-    }
-
-    ctx->hsm_ec.nid = nid;
-    ctx->hsm_ec.md = NULL;
-
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-    return ecdsa_signverify_init(vctx, ec, params, EN_MODE_SIGN);
+    return ecdsa_signverify_pre_init(vctx, ec, params, EN_MODE_SIGN);
 }
 
 /**
@@ -303,25 +402,8 @@ static int ecdsa_sign_init(void *vctx, void *ec, const OSSL_PARAM params[])
  */
 static int ecdsa_verify_init(void *vctx, void *ec, const OSSL_PARAM params[])
 {
-    int nid;
-    int ret;
-    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-    PROV_ECDSA_CTX *ctx = (PROV_ECDSA_CTX *)vctx;
-    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-    HSM_ECC_KEY *hsm_ec_key = (HSM_ECC_KEY *)ec;
-    const char *mdname = (const char *)hsm_ec_key->group_name;
-
-    ret = get_nid_from_mdname(mdname, &nid);
-    if (ret <= 0) {
-        Log_Error("[%s,%d] get nid md failed\n", __func__, __LINE__);
-        return 0;
-    }
-
-    ctx->hsm_ec.nid = nid;
-    ctx->hsm_ec.md = NULL;
-
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-    return ecdsa_signverify_init(vctx, ec, params, EN_MODE_VERIFY);
+    return ecdsa_signverify_pre_init(vctx, ec, params, EN_MODE_VERIFY);
 }
 
 /**
@@ -828,12 +910,23 @@ static int ecdsa_sign(void *vctx, unsigned char *sig, size_t *siglen,
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
     unsigned int dLen = sizeof(digest);
 
-	if (ctx == NULL || siglen == NULL || tbslen == 0U) {
-		Log_Error("[%s:%d] null parameter %p %p %ld\n", __func__, __LINE__, ctx, siglen, tbslen);
+	if (ctx == NULL || siglen == NULL) {
+		Log_Error("[%s:%d] null parameter %p %p\n", __func__, __LINE__, ctx, siglen);
 		return -1;
 	}
 
+    if (sig == NULL && siglen != NULL) {
+        *siglen = HSM_ECDSA_MAX_SIGNATURE_LENGTH;
+        return 1;
+    }
+
 	hsm_ec = &ctx->hsm_ec;
+        //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+    ret = hsm_provider_pkey_ec_signverify_init(hsm_ec);
+    if (ret != 1) {
+        Log_Error("[%s:%d] ecdsa sogn init failed\n", __func__, __LINE__);
+        return 0;
+    }
 
     if (NULL != hsm_ec->md) {
         ret = EVP_Digest(tbs, tbslen, digest, &dLen, hsm_ec->md, NULL);
@@ -860,6 +953,8 @@ static int ecdsa_sign(void *vctx, unsigned char *sig, size_t *siglen,
 		Log_Error("[%s:%d] convert ecc signature to der fail\n", __func__, __LINE__);
 		return -1;
 	}
+
+    ecdsa_signverify_final(vctx);
 
     return 1;
 }
@@ -899,12 +994,18 @@ static int ecdsa_verify(void *vctx, const unsigned char *sig, size_t siglen,
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
     unsigned int dLen = sizeof(digest);
 
-	if (ctx == NULL || sig == NULL || siglen == 0U || tbs == NULL || tbslen == 0U) {
-		Log_Error("[%s:%d] null parameter %p %p %ld %p %ld\n", __func__, __LINE__, ctx, sig, siglen, tbs, tbslen);
+	if (ctx == NULL || sig == NULL || siglen == 0U) {
+		Log_Error("[%s:%d] null parameter %p %p %ld\n", __func__, __LINE__, ctx, sig, siglen);
 		return -1;
 	}
 
 	hsm_ec = &ctx->hsm_ec;
+    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+    ret = hsm_provider_pkey_ec_signverify_init(hsm_ec);
+    if (ret != 1) {
+        Log_Error("[%s:%d] ecdsa sogn init failed\n", __func__, __LINE__);
+        return 0;
+    }
 
     if (NULL != hsm_ec->md) {
         ret = EVP_Digest(tbs, tbslen, digest, &dLen, hsm_ec->md, NULL);
@@ -932,7 +1033,66 @@ static int ecdsa_verify(void *vctx, const unsigned char *sig, size_t siglen,
 		return -1;
 	}
 
+    ecdsa_signverify_final(vctx);
+
     return 1;
+}
+
+/**
+ * @NO{S06EXXCXXU}
+ * @ASIL{QM}
+ * @brief Ecdsa digest signverify pre init
+ *
+ * @param[in] vctx: The context of new ecdsa
+ * @param[in] mdname: the mdname
+ * @param[in] ec: the ecdsa key data
+ * @param[in] params: The input params
+ * @param[in] operation: Ecdsa digest signverify mode
+ *
+ * @retval 1: success* @retval others: fail
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static int ecdsa_digest_signverify_pre_init(void *vctx, const char *mdname, void *ec,
+                                  const OSSL_PARAM params[], uint32_t operation)
+{
+    int ret;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    PROV_ECDSA_CTX *ctx = (PROV_ECDSA_CTX *)vctx;
+    HSM_ECC_KEY *hsm_ec_key = (HSM_ECC_KEY *)ec;
+    const char *dgname = "SHA224";
+
+    if (ctx == NULL) {
+        return 0;
+    }
+
+    ret = ecdsa_deal_params(ctx, params);
+    if (1 != ret) {
+        Log_Error("[%s:%d] cmac deal params failed\n", __func__, __LINE__);
+        return 0;
+    }
+
+    if (1 == hsm_ec_key->dgst_set) {
+        dgname = (const char *)hsm_ec_key->dgst;
+    } else if (1 == ctx->dgst_set) {
+        dgname = (const char *)ctx->dgst;
+    } else {
+        if (mdname != NULL) {
+            dgname = mdname;
+        }
+    }
+
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+    ctx->hsm_ec.md = EVP_MD_fetch(NULL, dgname, NULL);
+	assert(ctx->hsm_ec.md != NULL);
+    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+    return ecdsa_signverify_init(vctx, ec, params, operation);
 }
 
 /**
@@ -958,28 +1118,7 @@ static int ecdsa_verify(void *vctx, const unsigned char *sig, size_t siglen,
 static int ecdsa_digest_sign_init(void *vctx, const char *mdname, void *ec,
                                   const OSSL_PARAM params[])
 {
-    int nid;
-    int ret;
-    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-    PROV_ECDSA_CTX *ctx = (PROV_ECDSA_CTX *)vctx;
-    HSM_ECC_KEY *hsm_ec_key = (HSM_ECC_KEY *)ec;
-    const char *dgname = "SHA224";
-    if (1 == hsm_ec_key->dgst_set) {
-        dgname = (const char *)hsm_ec_key->dgst;
-    }
-
-    ret = get_nid_from_mdname(mdname, &nid);
-    if (ret <= 0) {
-        Log_Error("[%s,%d] get nid md failed\n", __func__, __LINE__);
-        return 0;
-    }
-
-    ctx->hsm_ec.nid = nid;
-    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
-    ctx->hsm_ec.md = EVP_MD_fetch(NULL, dgname, NULL);
-	assert(ctx->hsm_ec.md != NULL);
-    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-    return ecdsa_signverify_init(vctx, ec, params, EN_MODE_SIGN);
+    return ecdsa_digest_signverify_pre_init(vctx, mdname, ec, params, EN_MODE_SIGN);
 }
 
 /**
@@ -1005,31 +1144,59 @@ static int ecdsa_digest_sign_init(void *vctx, const char *mdname, void *ec,
 static int ecdsa_digest_verify_init(void *vctx, const char *mdname, void *ec,
                                     const OSSL_PARAM params[])
 {
-    int nid;
-    int ret;
-    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-    PROV_ECDSA_CTX *ctx = (PROV_ECDSA_CTX *)vctx;
-    HSM_ECC_KEY *hsm_ec_key = (HSM_ECC_KEY *)ec;
-    const char *dgname = (const char *)hsm_ec_key->dgst;
-
-    ret = get_nid_from_mdname(mdname, &nid);
-    if (ret <= 0) {
-        Log_Error("[%s,%d] get nid md failed\n", __func__, __LINE__);
-        return 0;
-    }
-
-    ctx->hsm_ec.nid = nid;
-    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
-    ctx->hsm_ec.md = EVP_MD_fetch(NULL, dgname, NULL);
-	assert(ctx->hsm_ec.md != NULL);
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-    return ecdsa_signverify_init(vctx, ec, params, EN_MODE_VERIFY);
+    return ecdsa_digest_signverify_pre_init(vctx, mdname, ec, params, EN_MODE_VERIFY);
 }
 
+/**
+ * @NO{S06EXXCXXU}
+ * @ASIL{QM}
+ * @brief Ecdsa digest sign/verify update
+ *
+ * @param[in] vctx: The context of new ecdsa
+ * @param[in] data: The update data
+ * @param[in] datalen: The Update length
+ *
+ * @retval 1: success* @retval others: fail
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
 static int ecdsa_digest_signverify_update(void *vctx, const unsigned char *data,
                                    size_t datalen)
 {
-    /* do nothing*/
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    PROV_ECDSA_CTX *ctx = (PROV_ECDSA_CTX *)vctx;
+
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (data == NULL) {
+		Log_Error("[%s:%d] null parameter %p %p\n", __func__, __LINE__, vctx, data);
+        return 0;
+    }
+
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (datalen > 0) {
+        //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+        //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        ctx->data = OPENSSL_malloc(datalen);
+        if (NULL == ctx->data) {
+            Log_Error("[%s:%d] malloc ctx data failed\n", __func__, __LINE__);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+        memcpy(ctx->data, data, datalen);
+        ctx->data_len = datalen;
+    } else {
+        //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+        ctx->data = (void *)data;
+        ctx->data_len = datalen;
+    }
+
     return 1;
 }
 
@@ -1094,9 +1261,24 @@ static void ecdsa_signverify_final(void* vctx)
 static int ecdsa_digest_sign_final(void *vctx, unsigned char *sig, size_t *siglen,
                             size_t sigsize)
 {
+    int ret = 0;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    PROV_ECDSA_CTX *ctx = (PROV_ECDSA_CTX *)vctx;
 
-    ecdsa_signverify_final(vctx);
-    return 1;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    ret = ecdsa_sign(ctx, sig, siglen, sigsize, ctx->data, ctx->data_len);
+    if (ret == 1 && sig == NULL) {
+        return ret;
+    }
+
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (ctx->data != NULL && ctx->data_len > 0) {
+        OPENSSL_free(ctx->data);
+        ctx->data = NULL;
+        ctx->data_len = 0;
+    }
+
+    return ret;
 }
 
 /**
@@ -1121,8 +1303,21 @@ static int ecdsa_digest_sign_final(void *vctx, unsigned char *sig, size_t *sigle
 static int ecdsa_digest_verify_final(void *vctx, const unsigned char *sig,
                               size_t siglen)
 {
-    ecdsa_signverify_final(vctx);
-    return 1;
+    int ret = 0;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    PROV_ECDSA_CTX *ctx = (PROV_ECDSA_CTX *)vctx;
+
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    ret = ecdsa_verify(ctx, sig, siglen, ctx->data, ctx->data_len);
+
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (ctx->data != NULL && ctx->data_len > 0) {
+        OPENSSL_free(ctx->data);
+        ctx->data = NULL;
+        ctx->data_len = 0;
+    }
+
+    return ret;
 }
 
 /**
@@ -1145,7 +1340,6 @@ static void ecdsa_freectx(void *vctx)
 {
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     PROV_ECDSA_CTX *ctx = (PROV_ECDSA_CTX *)vctx;
-    ecdsa_signverify_final(vctx);
     OPENSSL_free(ctx);
 }
 
@@ -1175,8 +1369,10 @@ static void *ecdsa_dupctx(void *vctx)
     //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     dstctx = OPENSSL_zalloc(sizeof(*srcctx));
-    if (dstctx == NULL)
+    if (dstctx == NULL) {
         return NULL;
+    }
+    memcpy(dstctx, srcctx, sizeof(*srcctx));
 
     return dstctx;
 }
@@ -1218,12 +1414,24 @@ static const OSSL_PARAM *ecdsa_gettable_ctx_params(ossl_unused void *vctx,
 
 static int ecdsa_set_ctx_params(void *vctx, const OSSL_PARAM params[])
 {
-    /* do nothing*/
+    int ret;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    PROV_ECDSA_CTX *ctx = (PROV_ECDSA_CTX *)vctx;
+
+    ret = ecdsa_deal_params(ctx, params);
+    if (1 != ret) {
+        Log_Error("[%s:%d] cmac deal params failed\n", __func__, __LINE__);
+        return 0;
+    }
+
     return 1;
 }
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static const OSSL_PARAM settable_ctx_params[] = {
+    OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_PRIV_KEY, NULL, 0),
+    OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_GROUP_NAME, NULL, 0),
+    OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_DIGEST, NULL, 0),
     OSSL_PARAM_END
 };
 

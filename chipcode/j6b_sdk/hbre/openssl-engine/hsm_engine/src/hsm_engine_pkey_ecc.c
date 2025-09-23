@@ -129,7 +129,7 @@ int hsm_engine_pkey_ec_init(EVP_PKEY_CTX *ctx)
 	return 1;
 }
 
-int hsm_engine_pkey_ec_copy(EVP_PKEY_CTX *dst, const EVP_PKEY_CTX *src)
+int hsm_engine_pkey_ec_copy(EVP_PKEY_CTX *dst, EVP_PKEY_CTX *src)
 {
 	/* set dst->pkey = NULL to avoid free pkey when EVP_PKEY_CTX_free(dst), since we still need to use in src->pkey */
 	EVP_PKEY_free(dst->pkey);

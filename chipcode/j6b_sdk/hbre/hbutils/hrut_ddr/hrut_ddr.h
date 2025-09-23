@@ -2,7 +2,14 @@
 #include <pthread.h>
 #include <stdio.h>
 #include <stdbool.h>
+
 #define PORTS_PER_SYS 1
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define PORTS_READ_CNT_J6B (3)
+/* 3 ports: 1st can specify master, 2nd only or cam, * 3rd only for mcu */
+#define PORTS_FIXED_CNT (2)
+#endif
 
 typedef struct ddr_monitor_sample {
 	unsigned int period;
@@ -82,71 +89,33 @@ typedef struct ddr_monitor_sample {
 #endif
 
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
-	#define DDR_MONITOR_CNT (16)
-	#define J6P_RW_DATA_BL (1U)
+	#define DDR_MONITOR_CNT (2)
 	typedef enum port {
-		TYPE_SLC,
 		TYPE_VDO,
-		TYPE_CAM,
-		TYPE_CPE0,
-		TYPE_CPE1,
-		TYPE_CPE2,
-		TYPE_CPE3,
-		TYPE_CPELITE,
-		TYPE_IDU,
-		TYPE_GPU,
 		TYPE_VDSP,
 		TYPE_PERI,
-		TYPE_HIS,
-		TYPE_SRAM,
-		TYPE_BPU_PART0,
-		TYPE_BPU_PART1,
-		TYPE_BPU_PART2,
-		TYPE_MCU,
+		TYPE_NOC,
+		TYPE_BPU,
 		TYPE_CPU,
-		TYPE_SECLAND,
+		TYPE_HSM,
 		TYPE_CNT,
 		TYPE_NONE,
 		TYPE_NOT_SINGLE
 	} port_t;
-	const unsigned int g_port_id_range[] = {
-	0x0000, 0x1510, 0x5B20, 0x2620, 0x2E28, 0x3630, 0x3E38, 0x4840, 0x5B5A,0x6160, 0x6F68,
-	0x7C71, 0x9F90, 0xABA0, 0xCDB0,  0x7574, 0x8F78, 0xDFD0,  0xFFEA, 0x0401,
+
+	const unsigned int g_port_id_range[TYPE_CNT] = {
+		0x1310, 0x6D68, 0x7571, 0xA1A0,
+		0xB1B0, 0xFFF0, 0x0304
 	};
 
-	const char g_ports_name[TYPE_CNT + 1][TYPE_NAME] = {
-		"slc", "vdo",  "cam",  "cpe0",	  "cpe1",
-		"cpe2", "cpe3", "cpelite", "idu", "gpu", "vdsp",
-		"peri", "his", "sram", "bpu_p0", "bpu_p1", "bpu_p2",  "mcu",
-		"cpu",  "secland", "rr_all"
+	const char g_ports_name[TYPE_CNT+1][TYPE_NAME] = {
+		"vdo", "vdsp", "peri", "noc",
+		"bpu", "cpu",  "hsm", "rr_all"
 	};
-	// read and write
-	const float g_bl[TYPE_CNT][2] = {
-		{2,2},
-		{2,2},
-		{6.28, 3.19},
-		{6.28, 3.19},
-		{6.28, 3.19},
-		{6.28, 3.19},
-		{6.28, 3.19},
-		{6.28, 3.19},
-		{6.28, 3.19},
-		{2, 2},
-		{4,4},
-		{2,2},
-		{2,2},
-		{8,8},
-		{8,8},
-		{8,8},
-		{8,8},
-		{2,2},
-		{2,2},
-		{2,2},
+
+	const char g_fixed_ports_name[PORTS_FIXED_CNT][TYPE_NAME] = {
+		"cam", "mcu"
 	};
-	typedef enum bl_type{
-		BL_READ,
-		BL_WRITE,
-	} bl_type_t;
 #endif
 
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
@@ -268,7 +237,12 @@ typedef struct monitor_attr {
 typedef struct monitor_data {
 	uint64_t		elapsed_us;
 	/**< Pass time to start measure (us) */
+	#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	port_data_t		port_data[PORTS_PER_SYS];
+	#endif
+	#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	port_data_t		port_data[PORTS_READ_CNT_J6B];
+	#endif
 	monitor_attr_t 	monitor_attr;
 } monitor_data_t;
 
@@ -453,7 +427,6 @@ typedef struct input_config {
 	int		rr_times;
 	int		over_all_times;
 	bool	real_ports_enabled[TYPE_CNT];
-	port_t	physical_ports[PORTS_PER_SYS];
 	ddr_monitor_sample_t	sample;
 	FILE	*csv_fd;
 	char	csv_name[50];

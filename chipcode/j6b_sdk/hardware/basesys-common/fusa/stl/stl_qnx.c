@@ -65,8 +65,7 @@ int32_t stl_qnx_init(void) {
 
     pdev = qnx_drv_register_device(NULL, "hobot,stl-common-driver", stl_common_probe);
 	if (pdev == NULL) {
-		osal_pr_err("load_fchm_thread hobot,fchm_resourcen failed\n");
-        return -1;
+        osal_pr_warn("hobot,stl-common-driver DTS empty\n");
 	}
 
     if (pthread_create(&pth_handle_stl_service, NULL, handle_stl_service, NULL) != 0) {

@@ -49,7 +49,7 @@
     <title>3.15.2. Overview</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -162,7 +162,7 @@
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
           <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD Development Manual</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.15. </span>Resource and EcuC User Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.15. </span>Resource/EcuC/Os User Manual</a></li>
       </ul>
     </div>
   </nav>
@@ -337,7 +337,7 @@
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      <a href="index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
@@ -371,6 +371,8 @@
         <li class="md-nav__item"><a href="#resource" class="md-nav__link">3.15.2.4.1. Resource</a>
         </li>
         <li class="md-nav__item"><a href="#ecuc" class="md-nav__link">3.15.2.4.2. EcuC</a>
+        </li>
+        <li class="md-nav__item"><a href="#os" class="md-nav__link">3.15.2.4.3. Os</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -502,7 +504,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -533,6 +556,8 @@
         <li class="md-nav__item"><a href="#resource" class="md-nav__link">3.15.2.4.1. Resource</a>
         </li>
         <li class="md-nav__item"><a href="#ecuc" class="md-nav__link">3.15.2.4.2. EcuC</a>
+        </li>
+        <li class="md-nav__item"><a href="#os" class="md-nav__link">3.15.2.4.3. Os</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -567,17 +592,25 @@
 <h2 id="description"><span class="section-number">3.15.2.4. </span>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <section id="resource">
 <h3 id="resource"><span class="section-number">3.15.2.4.1. </span>Resource<a class="headerlink" href="#resource" title="Link to this heading">¶</a></h3>
-<p>There are different models of chips in the same series, such as Horizon’s J6E, J6H, J6B etc. However, although the peripheral IP of different models of chips is unique, their peripheral resources may be different, such as the number of channels.
-Due to the unique IP, the EB tool framework and driver code for each peripheral module are the same set. However, in order to adapt to the differences in the number of resources of different models, a Resource module is created. All peripheral modules can reference different resource definition files through the definition of targets.</p>
+<p>There are different models of chips in the same series, such as Horizon’s J6E, J6H, J6B etc.</p>
+<p>However, although the peripheral IP of different models of chips is unique, their peripheral resources may be different, such as the number of channels.</p>
+<p>Due to the unique IP, the EB tool framework and driver code for each peripheral module are the same set.</p>
+<p>In order to adapt to the differences in the number of resources of different models, a Resource module is created.</p>
+<p>All peripheral modules can reference different resource definition files through the definition of targets.</p>
 </section>
 <section id="ecuc">
 <h3 id="ecuc"><span class="section-number">3.15.2.4.2. </span>EcuC<a class="headerlink" href="#ecuc" title="Link to this heading">¶</a></h3>
-<p>In order to support memory-partitioning and multi-core, the EcuC module introduces the concept of EcucPartition.
-Currently, its multi-core allocation is mainly used. Scenario example:</p>
+<p>In order to support memory-partitioning and multi-core, the EcuC module introduces the concept of EcucPartition.</p>
+<p>Currently, its multi-core allocation is mainly used. Scenario example:</p>
 <ol class="arabic simple">
-<li><p>There are a total of 20 controller resources, and the project design will use 5 for core 0 and 3 for core 2. Therefore, EcuC configuration is required at this time.</p></li>
-<li><p>The project design will not assign Eth to the default core0, and it needs to be assigned to core1 for use. At this time, EcuC also needs to be configured.</p></li>
+<li><p>Given totally 20 controller resources, and the project design will use 5 for core 0 and 3 for core 2. Therefore, EcuC configuration is required at this time.</p></li>
+<li><p>If the project design will not assign Eth to the default core0, and it needs to be assigned to core1. At this time, EcuC also needs to be configured.</p></li>
 </ol>
+</section>
+<section id="os">
+<h3 id="os"><span class="section-number">3.15.2.4.3. </span>Os<a class="headerlink" href="#os" title="Link to this heading">¶</a></h3>
+<p>peripheral module such as: DIO, I2C, UART, WDG, SPI, CAN, ETH and so on.</p>
+<p>If multi-core used, in addition to configuring the EcuC module, it is also necessary to associate the CoreId with the EcuC configuration item in the Os module.</p>
 </section>
 </section>
 </section>
@@ -629,7 +662,7 @@ Currently, its multi-core allocation is mainly used. Scenario example:</p>
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

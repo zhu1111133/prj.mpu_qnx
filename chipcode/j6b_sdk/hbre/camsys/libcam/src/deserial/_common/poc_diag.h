@@ -27,6 +27,10 @@
 #define REG_ADC3_ADDR     0x08
 #define REG_ADC4_ADDR     0x09
 
+#define MPQ_REG_GLOBAL_STATE_REPORT 0x05
+#define MPQ_REG_CHN_STATE_REPORT_I  0x06
+#define MPQ_REG_CHN_STATE_REPORT_II 0x07
+
 typedef struct {
     bool enabled;
     int32_t rx;
@@ -50,6 +54,8 @@ extern "C" {
  */
 /* int32_t poc_diag_init(board_info_t *board_info); */
 int32_t max_poc_diag_init(deserial_info_t *deserial_info);
+
+int32_t mpq_poc_diag_init(deserial_info_t *deserial_info);
 
 #ifdef __cplusplus
 }

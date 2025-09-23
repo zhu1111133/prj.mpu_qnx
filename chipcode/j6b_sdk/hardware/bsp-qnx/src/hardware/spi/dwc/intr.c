@@ -32,7 +32,8 @@
 static inline void dw_read_fifo_uint8(const dw_spi_t *const spi, uint8_t *const buffer, const uint32_t len)
 {
     register uint32_t i;
-    volatile const uint32_t *const addr = (uint32_t*)(spi->vbase + DW_SPI_DR);
+    //coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+    volatile const uint32_t *const addr = (uint32_t*)(spi->vbase + (uintptr_t)DW_SPI_DR);
     for (i = 0; i < len; i++) {
         buffer[i] = (uint8_t) *addr;
     }
@@ -49,7 +50,8 @@ static inline void dw_read_fifo_uint8(const dw_spi_t *const spi, uint8_t *const 
 static inline void dw_write_fifo_uint8(const dw_spi_t *const spi, const uint8_t *const buffer, const uint32_t len)
 {
     register size_t i;
-    volatile uint32_t *const addr = (uint32_t*)(spi->vbase + DW_SPI_DR);
+    //coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+    volatile uint32_t *const addr = (uint32_t*)(spi->vbase + (uintptr_t)DW_SPI_DR);
     for (i = 0; i < len; i++) {
         *addr = buffer[i];
     }
@@ -66,7 +68,8 @@ static inline void dw_write_fifo_uint8(const dw_spi_t *const spi, const uint8_t 
 static inline void dw_read_fifo_uint16(const dw_spi_t *const spi, uint16_t *const buffer, const uint32_t len)
 {
     register size_t i;
-    volatile const uint32_t *const addr = (uint32_t*)(spi->vbase + DW_SPI_DR);
+    //coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+    volatile const uint32_t *const addr = (uint32_t*)(spi->vbase + (uintptr_t)DW_SPI_DR);
     for (i = 0; i < len; i++) {
         buffer[i] = (uint16_t) *addr;
     }
@@ -83,7 +86,8 @@ static inline void dw_read_fifo_uint16(const dw_spi_t *const spi, uint16_t *cons
 static inline void dw_write_fifo_uint16(const dw_spi_t *const spi, const uint16_t *const buffer, const uint32_t len)
 {
     register size_t i;
-    volatile uint32_t *const addr = (uint32_t*)(spi->vbase + DW_SPI_DR);
+    //coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+    volatile uint32_t *const addr = (uint32_t*)(spi->vbase + (uintptr_t)DW_SPI_DR);
     for (i = 0; i < len; i++) {
         *addr = buffer[i];
     }
@@ -100,7 +104,8 @@ static inline void dw_write_fifo_uint16(const dw_spi_t *const spi, const uint16_
 static inline void dw_read_fifo_uint32(const dw_spi_t *const spi, uint32_t *const buffer, const uint32_t len)
 {
     register size_t i;
-    volatile const uint32_t *const addr = (uint32_t*)(spi->vbase + DW_SPI_DR);
+    //coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+    volatile const uint32_t *const addr = (uint32_t*)(spi->vbase + (uintptr_t)DW_SPI_DR);
     for (i = 0; i < len; i++) {
         buffer[i] = *addr;
     }
@@ -117,7 +122,8 @@ static inline void dw_read_fifo_uint32(const dw_spi_t *const spi, uint32_t *cons
 static inline void dw_write_fifo_uint32(const dw_spi_t *const spi, const uint32_t *const buffer, const uint32_t len)
 {
     register size_t i;
-    volatile uint32_t *const addr = (uint32_t*)(spi->vbase + DW_SPI_DR);
+    //coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+    volatile uint32_t *const addr = (uint32_t*)(spi->vbase + (uintptr_t)DW_SPI_DR);
     for (i = 0; i < len; i++) {
         *addr = buffer[i];
     }
@@ -133,14 +139,20 @@ static inline void dw_write_fifo_uint32(const dw_spi_t *const spi, const uint32_
 void dw_write_fifo(const dw_spi_t *const spi, const uint32_t len) {
     switch (spi->dscale) {
         case 0:
+            //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+            //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
             dw_write_fifo_uint8(spi, ((uint8_t*) spi->pbuf) + spi->tlen, len);
             spi_slogf(_SLOG_DEBUG3, "%s: 8 bit %u", __func__, spi->dscale);
             break;
         case 1:
+            //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+            //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
             dw_write_fifo_uint16(spi, ((uint16_t*) spi->pbuf) + spi->tlen, len);
             spi_slogf(_SLOG_DEBUG3, "%s: 16 bit %u", __func__, spi->dscale);
             break;
         case 2:
+            //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+            //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
             dw_write_fifo_uint32(spi, ((uint32_t*) spi->pbuf) + spi->tlen, len);
             spi_slogf(_SLOG_DEBUG3, "%s: 32 bit %u", __func__, spi->dscale);
             break;
@@ -160,12 +172,18 @@ void dw_write_fifo(const dw_spi_t *const spi, const uint32_t len) {
 static void dw_read_fifo(const dw_spi_t *const spi, const uint32_t len) {
     switch (spi->dscale) {
         case 0:
+            //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+            //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
             dw_read_fifo_uint8(spi, ((uint8_t*) spi->pbuf) + spi->rlen, len);
             break;
         case 1:
+            //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+            //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
             dw_read_fifo_uint16(spi, ((uint16_t*) spi->pbuf) + spi->rlen, len);
             break;
         case 2:
+            //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+            //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
             dw_read_fifo_uint32(spi, ((uint32_t*) spi->pbuf) + spi->rlen, len);
             break;
         default:
@@ -194,7 +212,7 @@ static int dw_process_interrupts(dw_spi_t *spi) {
 #endif
 
     // Check Interrupt valid
-    if ((value & DW_SPI_SR_TX_ERR) != 0) {
+    if ((value & DW_SPI_SR_TX_ERR) != 0U) {
         /* Disable SPI and mask interrupts */
         dw_spi_enable(spi, DW_SPI_DISABLE);
         dw_write32(spi, DW_SPI_IMR, 0);
@@ -202,7 +220,7 @@ static int dw_process_interrupts(dw_spi_t *spi) {
         spi_slogf(_SLOG_ERROR, "%s: Transmit error", __func__);
         return SPI_INTR_ERR;
     }
-    if ((value & DW_SPI_SR_DCOL) != 0) {
+    if ((value & DW_SPI_SR_DCOL) != 0U) {
         /* Disable SPI and mask interrupts */
         dw_spi_enable(spi, DW_SPI_DISABLE);
         dw_write32(spi, DW_SPI_IMR, 0);
@@ -259,10 +277,11 @@ static int dw_process_interrupts(dw_spi_t *spi) {
  *
  *  @return            EOK --success otherwise fail.
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int dw_wait(dw_spi_t *const spi)
 {
     struct timespec     timeout;
-    const uint64_t      ns_timeout = spi->xtime_us * 1000 * 1000UL;    /* timeout in ns. 1000 times for transation time */
+    const uint64_t      ns_timeout = spi->xtime_us * 1000UL * 1000UL;    /* timeout in ns. 1000 times for transation time */
     spi_bus_t *const    bus = spi->bus;
     int                 status;
 #ifdef DW_DMA
@@ -317,7 +336,7 @@ int dw_wait(dw_spi_t *const spi)
                 spi_slogf(_SLOG_DEBUG3, "%s: Processing interrupts", __func__);
                 /* Received SPI interrupt event */
                 status = dw_process_interrupts(spi);
-                InterruptUnmask(spi->bus->irq, spi->iid);
+                InterruptUnmask((int)(spi->bus->irq), spi->iid);
 
                 if (status == SPI_INTR_CONTINUE) {
                     spi_slogf(_SLOG_DEBUG3, "%s: SPI transfer continue ...", __func__);

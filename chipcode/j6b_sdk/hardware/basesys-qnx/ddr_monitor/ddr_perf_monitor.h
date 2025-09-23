@@ -465,7 +465,13 @@ enum ddr_perf_monitor_num {
  * @def PORT_NUM_PER_MONITOR
  * port num the monitor can use the same time
 */
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define PORT_NUM_PER_MONITOR (3U)
+#else
 #define PORT_NUM_PER_MONITOR (1U)
+#endif
+
+
 
 /**
  * @enum port_type

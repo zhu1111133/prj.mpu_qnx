@@ -1,6 +1,6 @@
 Configuration Descriptions
 =====================================================================
-This chapter describes all configuration parameters related to the ADC module, including those required by the AUTOSAR ADC module standard and additional configuration options provided by J6X chip features.  
+This chapter describes all configuration parameters related to the ADC module, including those required by the AUTOSAR ADC module standard and additional configuration options provided by J6X chip features.
 `Adc_Cfg.h` primarily includes macro switches for all functionalities and defined symbolic names.
 
 Configuration Concepts
@@ -166,30 +166,6 @@ Parameters: AdcEnableLimitCheck
 | **Dependency**    | None                                                                                             |
 +-------------------+--------------------------------------------------------------------------------------------------+
 
-Parameters: AdcEnableQueuing
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+-------------------+--------------------------------------------------------------------------------------------------+
-| **Name**          | AdcEnableQueuing                                                                                 |
-+-------------------+--------------------------------------------------------------------------------------------------+
-| **Description**   | Determines, if the queuing mechanism is active in case of priority mechanism disabled.           |
-|                   |                                                                                                  |
-|                   | Note: If priority mechanism is enabled, queuing mechanism is always active and the parameter     |
-|                   | ADC_ENABLE_QUEUING is not evaluated. true: Enabled.                                              |
-|                   |                                                                                                  |
-|                   | false: Disabled.                                                                                 |
-+-------------------+--------------------------------------------------------------------------------------------------+
-| **Source**        | AUTOSAR specification                                                                            |
-+-------------------+--------------------------------------------------------------------------------------------------+
-| **Range**         | 1                                                                                                |
-+-------------------+--------------------------------------------------------------------------------------------------+
-| **Default Value** | false                                                                                            |
-+-------------------+--------------------------------------------------------------------------------------------------+
-| **Scope**         | Local                                                                                            |
-+-------------------+--------------------------------------------------------------------------------------------------+
-| **Dependency**    | AdcPriorityImplementation: parameter is only evaluated for priority implementation               |
-|                   | ADC_PRIORITY_NONE.                                                                               |
-+-------------------+--------------------------------------------------------------------------------------------------+
-
 
 Parameters: AdcEnableStartStopGroupApi
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -277,24 +253,6 @@ Parameters: AdcLowPowerStatesSupport
 | **Scope**         | Local                                                                                            |
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Dependency**    | None                                                                                             |
-+-------------------+--------------------------------------------------------------------------------------------------+
-
-Parameters: AdcPowerStateAsynchTransitionMode
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+-------------------+--------------------------------------------------------------------------------------------------+
-| **Name**          | AdcPowerStateAsynchTransitionMode                                                                |
-+-------------------+--------------------------------------------------------------------------------------------------+
-| **Description**   | Enables / disables support of the ADCDriver to the asynchronous power state transition.          |
-+-------------------+--------------------------------------------------------------------------------------------------+
-| **Source**        | AUTOSAR specification                                                                            |
-+-------------------+--------------------------------------------------------------------------------------------------+
-| **Range**         | 0..1                                                                                             |
-+-------------------+--------------------------------------------------------------------------------------------------+
-| **Default Value** | false                                                                                            |
-+-------------------+--------------------------------------------------------------------------------------------------+
-| **Scope**         | Local                                                                                            |
-+-------------------+--------------------------------------------------------------------------------------------------+
-| **Dependency**    | This parameter shall only be configured if the parameter AdcLowPowerStatesSupport is set to true.|
 +-------------------+--------------------------------------------------------------------------------------------------+
 
 Parameters: AdcPriorityImplementation

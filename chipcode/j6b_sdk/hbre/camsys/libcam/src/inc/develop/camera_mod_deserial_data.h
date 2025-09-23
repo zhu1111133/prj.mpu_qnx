@@ -81,6 +81,15 @@ extern "C" {
 #define GPIO_NUMBER 6
 #endif
 
+#define DES_ATTR_TUNNEL_ENABLE		(0x1U << 0U)
+#define DES_ATTR_SKIP_INIT		(0x1U << 1U)
+#define DES_ATTR_LDO_ENABLE		(0x1U << 2U)
+#define DES_ATTR_FORCEON_DISABLE	(0x1U << 3U)
+#define DES_ATTR_FORCEOFF_ENABLE	(0x1U << 4U)
+#define DES_ATTR_MCU_INIT_ENABLE	(0x1U << 5U)
+#define DES_ATTR_I2C1_ENABLE		(0x1U << 6U)
+#define DES_ATTR_I2C2_ENABLE		(0x1U << 7U)
+
 /**
  * @struct deserial_info_s
  * deserial runtime info struct
@@ -137,7 +146,8 @@ typedef struct deserial_info_s {
 	int32_t gpio_levels;
 	int32_t reset_delay;
 	void *poc_info;
-	uint32_t reserved[8];
+	int8_t sensor_vc[DES_LINK_NUM_MAX];
+	uint32_t reserved[7];
 	void *deserial_param_root;
 } deserial_info_t;
 

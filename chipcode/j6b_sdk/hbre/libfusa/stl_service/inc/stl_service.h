@@ -99,8 +99,8 @@ struct stl_service_info {
     uint32_t event_fd;
 };
 #ifdef __QNX__
-int32_t diag_inform_check_stl_result(void);
 int32_t stl_service_sta_set(uint8_t ioctrlsta);
 void handle_fchm_err(struct user_stl_func* stl_info);
 #endif
+int32_t diag_inform_check_stl_result(uint16_t module_id);
 #endif

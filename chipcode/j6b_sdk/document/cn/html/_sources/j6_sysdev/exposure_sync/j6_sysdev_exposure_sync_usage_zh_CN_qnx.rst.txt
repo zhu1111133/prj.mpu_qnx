@@ -6,7 +6,7 @@ LPWM使用
 硬件架构
 ---------
 
-.. image:: media/lpwmarch.png
+.. image:: media/lpwmarch_j6b.png
 
 软件说明
 ---------
@@ -45,6 +45,8 @@ LPWM dts路径
 
     hbbin/qnx-dts/hobot-j6b-camsys.dtsi
     
+该设备树应用于不同类型板端，板端实际配置由hobot-j6b-evm-onebox-camsys.dtsi等子设备树区分。
+
 LPWM dts配置
 ^^^^^^^^^^^^^
 
@@ -76,19 +78,10 @@ channel：表明该LPWM的channel连接情况，默认4个channel属性都为1�
 
 .. code-block:: bash
 
-    J6E-MATRIX
+    J6B-EVM-ONEBOX
     &lpwm0 {
-            channel = <1 1 1 1>;
-    };
-
-    &lpwm1 {
             channel = <1 1 0 0>;
     };
-
-    &lpwm2 {
-            channel = <1 0 0 0>;
-    };
-
 
 .. _LPWM_JSON配置:
 
@@ -142,19 +135,19 @@ JSON参数说明
 ^^^^^^^^^^^^^^^^^
 
 - trigger_mode [0, 1]：LPWM触发方式，0为内部触发，1为外部触发。
-- trigger_source [0, 10]：LPWM触发源，使用外部触发源需将trigger_mode设置为1。目前主要使用0和10，trigger周期分别为1s以及400ms。
+- trigger_source [0, 10]：LPWM触发源，使用外部触发源需将trigger_mode设置为1。目前主要使用0和10（取决于硬件设计），trigger周期分别为1s以及400ms。
 
 ============================== =======================================
-trigger_source的值              对应的触发源                                        
+trigger_source的值              对应的触发源
 ============================== =======================================
- 0                              aon_rtc_pps           
- 1                              reserve     
- 2                              pps0                     
- 3                              pps1
- 4                              pps2       
- 5                              reserve
- 6                              pcie0_ptm_pps
- 7                              pcie1_ptm_pps
+ 0                              aon_rtc_pps
+ 1                              reserved
+ 2                              pps0
+ 3                              reserved
+ 4                              pps1
+ 5                              reserved
+ 6                              reserved
+ 7                              reserved
  8                              acore_eth0_pps
  9                              acore_eth1_pps
  10                             mcu_eth_pps
@@ -259,14 +252,11 @@ LPWM sys节点如图所示，debug信息包括lpwm_config_info、lpwm_interrupt�
 
 .. code-block:: text
 
-    root@hobot:/# cat /sys/devices/platform/soc/lpwm0
-    /sys/devices/platform/soc/lpwm0/
-      frw   lpwm_interrupt
-      frw   lpwm_config_info
-      frw   trigger_source
+    root@hobot:/# ls /sys/devices/platform/soc/lpwm0/
+    lpwm_config_info    lpwm_interrupt      trigger_source
 
 
-- lpwm_config_info：通过cat lpwm_config_info可查看当前所用LPWM的4个channel的基本信息。(暂不支持)
+- lpwm_config_info：通过cat lpwm_config_info可查看当前所用LPWM的4个channel的基本信息。
 
 .. image:: media/info_qnx.png
 

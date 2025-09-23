@@ -41,6 +41,7 @@ static const char *g_np_name[] = {
 	"cam_cpe_lite",
 	NULL,
 	"cam_top",
+	NULL,
 };
 #elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
@@ -52,8 +53,10 @@ static const char *g_np_name[] = {
 	"cam_cpe_lite",
 	"cam_cpe_lite",
 	"cam_subsys",
+	"cam_cmm",
 };
 #else
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static const char *g_np_name[] = {
 	"cam_cpe0",
 	NULL,
@@ -62,6 +65,7 @@ static const char *g_np_name[] = {
 	"cam_cpe_lite",
 	NULL,
 	"cam_top",
+	NULL,
 };
 #endif
 

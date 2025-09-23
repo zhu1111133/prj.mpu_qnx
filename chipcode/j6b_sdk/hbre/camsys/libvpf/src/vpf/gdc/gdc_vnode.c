@@ -143,11 +143,11 @@ osal_static int32_t gdc_config_trans_setting(gdc_cfg_t *gdc_cfg, gdc_settings_t 
 	memset(gdc_setting, 0, sizeof(gdc_settings_t));
 	gdc_setting->gdc_config.input_height = gdc_cfg->input_height;
 	gdc_setting->gdc_config.input_width = gdc_cfg->input_width;
-	gdc_setting->gdc_config.input_stride = ALIGN_UP(gdc_cfg->input_width * multiplier, 16u);
+	gdc_setting->gdc_config.input_stride = ALIGN_UP(gdc_cfg->input_width, 16u) * multiplier;
 	gdc_setting->gdc_config.total_planes = 2;
 	gdc_setting->gdc_config.output_height = gdc_cfg->output_height;
 	gdc_setting->gdc_config.output_width = gdc_cfg->output_width;
-	gdc_setting->gdc_config.output_stride = ALIGN_UP(gdc_cfg->output_width * multiplier, 16u);
+	gdc_setting->gdc_config.output_stride = ALIGN_UP(gdc_cfg->output_width, 16u) * multiplier;
 	gdc_setting->gdc_config.div_width = divisor;
 	gdc_setting->gdc_config.sequential_mode = (uint8_t)gdc_cfg->format;
 	gdc_setting->magicNumber = MAGIC_NUMBER;

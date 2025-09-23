@@ -24,7 +24,14 @@ static int g_rst_en = 1;
  * Purpose: gdc default color bar
  * Value: bit0~7: v, bit 8~15 u, bit 16~23 y.
  * Range: hobot_gdc_ops.c
- * Attention: NA
+ * Attention: On j6b,
+ *            the bit width of ch1 is related to the format.
+ *            In 8-8-8, bit width of ch1 is 8;
+ *            in 10-8-8, bit width of ch1 is 10;
+ *            in 12-8-8, bit width of ch1 is 12.
+ *            The bitwidths of ch2 and ch3 are always 8.
+ *            The align rule for ch1, ch2, ch3 is msb.
+ *            We currently represent y with 8-bit data
  */
 static int g_default_color = 0x008080;
 

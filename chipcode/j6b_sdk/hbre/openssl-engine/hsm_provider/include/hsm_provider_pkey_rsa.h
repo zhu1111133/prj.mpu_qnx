@@ -23,7 +23,8 @@
 
 #define ARRAY_SIZE(a) (sizeof (a) / sizeof ((a)[0]))
 /* Set salt length to maximum possible */
-#define HSM_RSA_PSS_SALTLEN_MAX    -1
+#define HSM_RSA_PSS_SALTLEN_MAX    -1       /**<  max salt length */
+#define HSM_RSA_MAX_SIGNATURE_LENGTH    512	/**<  max signature length */
 
 /**
  * @struct hsm_rsa_algo_st
@@ -67,6 +68,11 @@ typedef struct {
     OSSL_LIB_CTX *libctx;   /**< provider lib context */
     hsm_asym_rsa hsm_rsa;   /**< rsa context */
     uint32_t rsa_algo;      /**< the algo of rsa */
+    void *data;             /**< update data */
+    size_t data_len;        /**< update data length */
+    unsigned char dgst[64];         /**< rsa digest name */
+    int dgst_set;                   /**< is digest set */
+    int mode;                /**< rsa mode */
 } PROV_RSA_CTX;
 
 /**

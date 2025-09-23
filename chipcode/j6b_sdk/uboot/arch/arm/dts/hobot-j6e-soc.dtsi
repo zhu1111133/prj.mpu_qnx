@@ -238,6 +238,7 @@
 			pinctrl-0 = <&peri_ufs>;
 			ufstrim_flag_reg_pa = <0xCDF704C>;
 			ufstrim_reg_pa = <0xCDF7014>;
+			tx_eq_main_pre_post_default = <29 0 6>;
 			u-boot,dm-spl;
 		};
 

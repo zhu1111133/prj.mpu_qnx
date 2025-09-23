@@ -112,9 +112,10 @@ Image Version Retrieval
 
 To retrieve a specific image version, run the following command in the kernel command line:
 
+.. @TODO：add bl31 version cmd by lianghong01.liu.
+
 ::
 
-.. @TODO：add bl31 and vdsp version cmd by lianghong01.liu.
-
    Release version: cat /etc/version
-   BPU version: cat /sys/devices/system/bpu/bpu0/fw_version
+   BPU version, check after BPU boots using: cat /sys/devices/system/bpu/bpu0/fw_version
+   VDSP version, check after VDSP boots using: cat /sys/class/remoteproc/remoteproc1/version

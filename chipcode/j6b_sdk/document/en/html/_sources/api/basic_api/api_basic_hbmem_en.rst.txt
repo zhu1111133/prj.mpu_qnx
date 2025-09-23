@@ -1082,7 +1082,7 @@ Import shared memory of common buffer and obtain new information about the commo
             struct msghdr msg;
             struct iovec io;
             printf("%s In child process %d(parent %d).\n",
-                getpid(), getppid());
+                __func__, getpid(), getppid());
             close(sd[1]);
             memset(&msg, 0x00, sizeof(msg));
             msg.msg_name = NULL;
@@ -1226,18 +1226,14 @@ Import shared memory of graphic buffer and obtain information of the new graphic
                 recv_buf.offset[1] = recv_buf.size[1]/2;
                 recv_buf.offset[2] = recv_buf.size[2]/2;
                 ASSERT_EQ(hb_mem_import_graph_buf(&recv_buf, &out_buf), (int32_t)0);
-                //compare_import_graphic_buf(&recv_buf, &out_buf, out_buf.plane_cnt);
                 ASSERT_EQ(out_buf.offset[0], recv_buf.offset[0]);
                 ASSERT_EQ(out_buf.offset[1], recv_buf.offset[1]);
                 ASSERT_EQ(out_buf.offset[2], recv_buf.offset[2]);
-                ASSERT_EQ(do_sys_command(flags & HB_MEM_USAGE_PRIV_MASK), 0);
                 ret = sendmsg(sd[0], &msg, 0);
                 ASSERT_NE(ret, 0);
                 printf("%s [%d:%d] child send msg 2\n", TAG, getpid(), getppid());
                 ASSERT_EQ(hb_mem_free_buf(out_buf.fd[0]), 0);
-                ASSERT_NE(do_sys_command(flags & HB_MEM_USAGE_PRIV_MASK), 0);
                 ASSERT_EQ(hb_mem_module_close(), 0);
-                ASSERT_NE(do_sys_command(HB_MEM_USAGE_PRIV_MASK), 0);
                 printf("%s [%d:%d] child quit\n", TAG, getpid(), getppid());
                 close(sd[0]);
                 exit(0);
@@ -1254,7 +1250,6 @@ Import shared memory of graphic buffer and obtain information of the new graphic
                 vstride, &in_buf),
                 (int32_t)0);
             ASSERT_EQ(hb_mem_get_graph_buf(in_buf.fd[0], &in_info), (int32_t)0);
-            ASSERT_EQ(do_sys_command(flags & HB_MEM_USAGE_PRIV_MASK), 0);
             memset(&msg, 0x00, sizeof(msg));
             msg.msg_name = NULL;
             msg.msg_namelen = 0;
@@ -1945,7 +1940,7 @@ int32_t hb_mem_pool_destroy(int32_t fd);
 
 [Parameter Description]
 
-- [IN] fd: File descriptor of the memory pool, with a value range of [0,).
+- [IN] fd: File descriptor of the memory pool, with a value range of [0, ).
 
 ..
 
@@ -1987,9 +1982,9 @@ hb_mem_common_buf_t \* buf);
 
 [Parameter Description]
 
-- [IN] fd: File descriptor of the memory pool, with a value range of [0,).
+- [IN] fd: File descriptor of the memory pool, with a value range of [0, ).
 
-- [IN] size: Buffer size, with a value range of [0,).
+- [IN] size: Buffer size, with a value range of [0, ).
 
 - [OUT] buf: Common buffer.
 
@@ -2032,7 +2027,7 @@ int32_t hb_mem_pool_free_buf(uint64_t virt_addr);
 
 [Parameter Description]
 
-- [IN] virt_addr: Vitural address, with a value range of (0,].
+- [IN] virt_addr: Vitural address, with a value range of (0, ].
 
 ..
 
@@ -2073,7 +2068,7 @@ int32_t hb_mem_pool_get_info(int32_t fd, hb_mem_pool_t \* pool);
 
 [Parameter Description]
 
-- [IN] fd: File descriptor of the memory pool, with a value range of [0,).
+- [IN] fd: File descriptor of the memory pool, with a value range of [0, ).
 
 - [OUT] pool: Memory pool information.
 
@@ -2187,7 +2182,7 @@ int32_t hb_mem_share_pool_destroy(int32_t fd);
 
 [Parameter Description]
 
-- [IN] fd: File descriptor of the memory share pool, with a value range of [0,).
+- [IN] fd: File descriptor of the memory share pool, with a value range of [0, ).
 
 ..
 
@@ -2229,7 +2224,7 @@ hb_mem_common_buf_t \* buf);
 
 [Parameter Description]
 
-- [IN] fd: File descriptor of the memory share pool, with a value range of [0,).
+- [IN] fd: File descriptor of the memory share pool, with a value range of [0, ).
 
 - [OUT] buf: Common buffer.
 
@@ -2272,7 +2267,7 @@ int32_t hb_mem_share_pool_free_buf(uint64_t virt_addr);
 
 [Parameter Description]
 
-- [IN] virt_addr: Vitural address, with a value range of (0,].
+- [IN] virt_addr: Vitural address, with a value range of (0, ].
 
 ..
 
@@ -2313,7 +2308,7 @@ int32_t hb_mem_share_pool_get_info(int32_t fd, hb_mem_share_pool_t * pool);
 
 [Parameter Description]
 
-- [IN] fd: File descriptor of the memory share pool, with a value range of [0,).
+- [IN] fd: File descriptor of the memory share pool, with a value range of [0, ).
 
 - [OUT] pool: Memory share pool information.
 
@@ -2715,7 +2710,7 @@ int32_t hb_mem_wait_consume_status(int32_t fd, int32_t share_consume_cnt, int64_
 
 [Feature Description]
 
-Wait for the consume count of the buffer corresponding to the fd to reach share_consume_cnt, with a timeout period specified by timeout.
+Wait for the consume count of the buffer corresponding to the fd to less than or equal to share_consume_cnt, with a timeout period specified by timeout.
 
 [Sample Code]
 
@@ -2774,7 +2769,7 @@ int32_t hb_mem_wait_consume_status_with_vaddr(uint64_t virt_addr, int32_t share_
 
 [Feature Description]
 
-Wait for the consume count of the buffer corresponding to virt_addr to reach share_consume_cnt, with a timeout specified by timeout.
+Wait for the consume count of the buffer corresponding to virt_addr to less than or equal to share_consume_cnt, with a timeout specified by timeout.
 
 [Sample Code]
 
@@ -3192,13 +3187,12 @@ Request a group of graphic buffers.
         // open module
         hb_mem_module_open();
 
-        // test DMA heap type
         for (i = 0; i < HB_MEM_MAXIMUM_GRAPH_BUF; i++) {
             if (bitmap & (1u << i)) {
                 w[i] = 1280;
                 h[i] = 720;
                 format[i] = MEM_PIX_FMT_NV12;
-                flags[i] = HB_MEM_USAGE_PRIV_HEAP_DMA | HB_MEM_USAGE_CPU_READ_OFTEN | HB_MEM_USAGE_CPU_WRITE_OFTEN;
+                flags[i] = HB_MEM_USAGE_CPU_READ_OFTEN | HB_MEM_USAGE_CPU_WRITE_OFTEN;
                 stride[i] = 0;
                 vstride[i] = 0;
             }
@@ -3480,6 +3474,10 @@ int32_t hb_mem_inc_graph_buf_group_consume_cnt(hb_mem_graphic_buf_group_t * buf_
 [Feature Description]
 
 Increase the consume count of all buffers in the graphic buffer group.
+
+[Sample Code]
+
+Refer to :ref:`hb_mem_alloc_graph_buf_group <hb_mem_alloc_graph_buf_group>`.
 
 
 
@@ -4120,7 +4118,6 @@ Increase the user-space reference count of the specified buffer via fd. This doe
             return ret;
         }
         printf("alloc com buf, share_id: %d\n", com_buf.share_id);
-        do_sys_command(flags & HB_MEM_USAGE_PRIV_MASK);
 
         //inc/dec user consume with fd
         ret = hb_mem_inc_user_consume_cnt(com_buf.fd);
@@ -4159,7 +4156,6 @@ Increase the user-space reference count of the specified buffer via fd. This doe
             return ret;
         }
         printf("free com buf\n");
-        do_sys_command(flags & HB_MEM_USAGE_PRIV_MASK);
         ret = hb_mem_module_close();
         if (ret != 0) {
             printf("hb_mem_module_close failed\n");
@@ -4491,13 +4487,102 @@ Get heap total size by heap flag.
             return ret;
         }
 
-        flag = HB_MEM_USAGE_PRIV_HEAP_DMA;
         ret = hb_mem_get_heap_size(flag, &size);
         if (ret != 0) {
             printf("hb_mem_get_heap_size failed\n");
             hb_mem_module_close();
             return ret;
         }
+
+        ret = hb_mem_module_close();
+        if (ret != 0) {
+            printf("hb_mem_module_close failed\n");
+            return ret;
+        }
+    }
+
+
+hb_mem_scatter_alloc_com_buf_with_label
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[Function Declaration]
+
+int32_t hb_mem_scatter_alloc_com_buf_with_label(uint64_t* sizes, int64_t* flags, uint32_t num, const char* label, bool shared, hb_mem_common_buf_t * buf);
+
+[Parameter Description]
+
+- [IN] sizes: the alloc size array ptr
+
+- [IN] flags: the heap flag array ptr. Refer to :ref:`Hbmem Memory Allocation Attributes <hbmem_alloc_att>`.
+
+- [IN] num: the scatter buffer num, range [1,2]
+
+- [IN] label: Label to identify the memory space
+
+- [IN] shared: Whether shared
+
+- [OUT] buf: the output common buffer
+
+..
+
+[Return Value]
+
+- 0: Success.
+
+- HB_MEM_ERR_MODULE_NOT_FOUND: Memory module is not enabled. It is recommended to enable the memory module first.
+
+- HB_MEM_ERR_INVALID_PARAMS: Invalid parameters. It is recommended to check the validity of the input parameters according to the log reminder.
+
+- HB_MEM_ERR_INSUFFICIENT_MEM: Insufficient memory. It is recommended to check the reserved ION memory space and the system memory usage.
+
+- HB_MEM_ERR_TOO_MANY_FD: The file descriptor limit has been exceeded. No additional descriptors can be allocated. It is recommended to increase the maximum number of open file descriptors for the user by using ulimit.
+
+..
+
+[Feature Description]
+
+Alloc for memory of a specified size, or import the corresponding buffer. When shared is false, only memory is applied; when shared is true, if a buffer associated with the corresponding label already exists, memory sharing is performed, otherwise memory application is performed.
+
+.. _hb_mem_scatter_alloc_com_buf_with_label:
+
+[Sample Code]
+
+.. code:: c
+
+    int main(int argc, char *argv[])
+    {
+        uint64_t sizes[2];
+        int64_t flags[2];
+        uint32_t num;
+        const char *test_label = "horizon";
+        hb_mem_common_buf_t buf = {0, };
+        bool shared;
+
+        ret = hb_mem_module_open();
+        if (ret != 0) {
+            printf("hb_mem_module_open failed\n");
+            return ret;
+        }
+
+        shared = false;
+        num = 1;
+        sizes[0] = 64 * 1024;
+        flags[0] = HB_MEM_USAGE_CPU_READ_OFTEN | HB_MEM_USAGE_CPU_WRITE_OFTEN;
+
+        ret = hb_mem_scatter_alloc_com_buf_with_label(sizes, flags, num, test_label, shared, &buf);
+        if (ret != 0) {
+            printf("hb_mem_scatter_alloc_com_buf_with_label failed\n");
+            hb_mem_module_close();
+            return ret;
+        }
+
+        ret = hb_mem_free_buf(buf.fd);
+        if (ret != 0) {
+            printf("hb_mem_free_buf failed\n");
+            hb_mem_module_close();
+            return ret;
+        }
+
 
         ret = hb_mem_module_close();
         if (ret != 0) {

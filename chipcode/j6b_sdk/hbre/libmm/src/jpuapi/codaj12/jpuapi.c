@@ -1899,6 +1899,44 @@ JpgRet JPU_EncStartOneFrame(Uint32 coreIdx, JpgEncHandle handle, JpgEncParam * p
     return JPG_RET_SUCCESS;
 }
 
+static JpgRet JPU_EncClearIntFull(Uint32 coreIdx, Int32 instRegIndex,
+        JpgEncHandle handle, Uint32 *new_intReason)
+{
+    JpgRet ret;
+    Int32 intReason = (1U << INT_JPU_BIT_BUF_FULL);
+    Uint32 waitIntCnt = 0U;
+#ifndef JPU_CLEAR_INT_STATUS_BY_DRIVER
+    JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_PIC_STATUS_REG, intReason);
+#endif
+    while (waitIntCnt++ < 100U) {
+        intReason = JPU_WaitInterrupt(coreIdx, handle, JPU_INTERRUPT_TIMEOUT_MS);
+        if (intReason == -1) {
+            continue;
+        }
+
+        if ((intReason & (1<<INT_JPU_SLICE_DONE)) || (intReason & (1<<INT_JPU_DONE))) {
+            JLOG(TRACE, "%s[core%02d]%02d Encode Pic Done(0x%x).\n", FILE_TAG, coreIdx, handle->instIndex, intReason);
+            break;
+        } else if (intReason & (1U << INT_JPU_BIT_BUF_FULL)) {
+            JLOG(TRACE, "%s[core%02d]%02d Encode Not Finish, interrupt(0x%x).\n", FILE_TAG, coreIdx, handle->instIndex, intReason);
+            JPU_EncUpdateBitstreamBuffer(coreIdx, handle, 0);
+        } else {
+            JLOG(WARN, "%s[core%02d]%02d Not expected interrupt(0x%x).\n", FILE_TAG, coreIdx, handle->instIndex, intReason);
+        }
+#ifndef JPU_CLEAR_INT_STATUS_BY_DRIVER
+        JpuWriteInstReg(coreIdx, instRegIndex, MJPEG_PIC_STATUS_REG, intReason);
+#endif
+    }
+
+    if (waitIntCnt++ >= 100U) {
+        ret = JPG_RET_WRONG_CALL_SEQUENCE;
+        JLOG(ERR, "%s[core%02d]%02d Wait Pic Done timeout.\n", FILE_TAG, coreIdx, handle->instIndex);
+    } else {
+        ret = JPG_RET_BIT_FULL;
+        *new_intReason = (Uint32)intReason;
+    }
+    return ret;
+}
 
 JpgRet JPU_EncGetOutputInfo(
     Uint32 coreIdx,
@@ -1910,7 +1948,7 @@ JpgRet JPU_EncGetOutputInfo(
     JpgEncInfo * pEncInfo;
     Uint32 val;
     Uint32 intReason;
-    JpgRet ret;
+    JpgRet ret = JPG_RET_SUCCESS;
     Int32 instRegIndex;
 
     ret = CheckJpgInstValidity(coreIdx, handle);
@@ -1948,6 +1986,9 @@ JpgRet JPU_EncGetOutputInfo(
 #else
     intReason = pJpgInst->intReason;
 #endif
+    if ((intReason & (1U << INT_JPU_BIT_BUF_FULL)) != 0U) {
+        ret = JPU_EncClearIntFull(coreIdx, instRegIndex, handle, &intReason);
+    }
 
     if ((intReason & 0x4) >> 2) {
         SetJpgPendingInstEx(coreIdx, pJpgInst->instIndex, 0);
@@ -1994,7 +2035,7 @@ JpgRet JPU_EncGetOutputInfo(
         info->encodeState != ENCODE_STATE_SLICE_DONE) {
         JpgLeaveLock(coreIdx);
     }
-    return JPG_RET_SUCCESS;
+    return ret;
 }
 
 

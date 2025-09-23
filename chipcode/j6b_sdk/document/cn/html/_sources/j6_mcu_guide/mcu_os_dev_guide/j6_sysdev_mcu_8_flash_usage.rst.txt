@@ -119,13 +119,3 @@ ota_tool
     ota_tool -s 0
 
 
-查询设备板子类型的操作
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-在查询设备的国际、国密、secure以及nonsecure的类型时，常用以下命令来，会有读Flash中HSM_FW分区的操作。
-
-.. code-block:: C
-
-    [ -n "$(cat /proc/version_hsm)" ] && echo "secure" || echo "non-secure"; [ -n "$(hexdump -C /dev/block/platform/by-name/HSM_FW -n 1 | grep ad)" ] && echo "国密oscca" || ([ -n "$(hexdump -C /dev/block/platform/by-name/HSM_FW -n 4 | grep 'ed 44 47 14')" ] && echo "国际fips") || ([ -n "$(provision_tool --get-lifecycle | grep LIFECYCLE_OHP)" ] && echo "国际fips ohp")
-
-

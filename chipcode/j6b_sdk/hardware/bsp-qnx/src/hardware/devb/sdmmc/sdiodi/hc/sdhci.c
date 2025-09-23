@@ -36,7 +36,6 @@
 #include <sdhci.h>
 
 //#ifdef SDHCI_DEBUG
-#if 1
 static int sdhci_reg_dump( sdio_hc_t *hc, const char *func, int line )
 {
 	sdhci_hc_t		*sdhc;
@@ -80,7 +79,7 @@ static int sdhci_reg_dump( sdio_hc_t *hc, const char *func, int line )
 
 	return( EOK );
 }
-#endif
+//#endif
 
 static int sdhci_waitmask( sdio_hc_t * const hc, const uint32_t reg, const uint32_t mask, const uint32_t val, const uint32_t usec )
 {
@@ -164,7 +163,7 @@ int sdhci_reset( sdio_hc_t * const hc, const uint32_t rst )
 	tegra_reset_all(hc, rst);
 #endif
 
-	if( hc->flags & SF_ICE_PERSIST ) {
+	if( ( sdhc->flags & SF_ICE_PERSIST ) != 0 ) {
 		if( rst & SDHCI_SYSCTL_SRA ) {
 			/* For SDHCI cadence ip that need a 1ms delay, to ensure SD Card has been reset properly */
 			delay( 1 );
@@ -269,6 +268,8 @@ static int sdhci_intr_event( sdio_hc_t * const hc )
 	}
 
 	if( ( sts & SDHCI_INTR_ERRI ) ) {			// Check of errors
+//		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: error! interrupt status 0x%x", __FUNCTION__, sts );
+	sdhci_reg_dump( hc, __FUNCTION__, __LINE__ );
 		if( sts & SDHCI_INTR_DTO ) {
 			cs = CS_DATA_TO_ERR;
 		}
@@ -291,7 +292,24 @@ static int sdhci_intr_event( sdio_hc_t * const hc )
 			cs = CS_CMD_IDX_ERR;
 		}
 		if( sts & SDHCI_INTR_ADMAE ) {
+			sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s:  ADMA ES 0x%x", __FUNCTION__, sdhci_in32( base + SDHCI_ADMA_ES ) );
 			cs = CS_DATA_TO_ERR;
+{
+	sdhci_adma64_t		*adma = sdhc->adma;
+	while (adma != NULL) {
+		if( ( sdhc->flags & SF_V4_MODE ) ) {
+			sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: ADMA64_V4 attr x%x, len %x, addrlo %x addrhi %x, reserved %x", __FUNCTION__,
+				adma->attr, adma->len, adma->addr_lo, adma->addr_hi, ((sdhci_v4_adma64_t *)adma)->reserved );
+			if( ( adma->attr & SDHCI_ADMA2_END ) != 0 ) break;
+			adma = (sdhci_adma64_t *)( (uintptr_t)adma + sizeof( sdhci_v4_adma64_t ) );
+		} else {
+			sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: ADAM64 attr x%x, len %x, addrlo %x addrhi %x", __FUNCTION__,
+				adma->attr, adma->len, adma->addr_lo, adma->addr_hi );
+			if( ( adma->attr & SDHCI_ADMA2_END ) != 0 ) break;
+			adma++;
+		}
+	}
+}
 		}
 		if( sts & SDHCI_INTR_ACE ) {
 //			sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s:  is 0x%x, ac12 0x%x", __FUNCTION__, sdhci_in32( base + SDHCI_IS ), sdhci_in32( base + SDHCI_AC12 ) );
@@ -431,6 +449,7 @@ static int sdhci_adma_setup( sdio_hc_t *hc, sdio_cmd_t * const cmd )
 			}
 			sg_count	-= alen;
 			paddr		+= alen;
+
 			adma = (sdhci_adma64_t *)( (uintptr_t)adma + desc_sz );
 			if( ++acnt > ADMA_DESC_MAX ) {
 				return( ENOTSUP );
@@ -439,8 +458,17 @@ static int sdhci_adma_setup( sdio_hc_t *hc, sdio_cmd_t * const cmd )
 		sgp++;
 	}
 
+#if 1
 	adma = (sdhci_adma64_t *)( (uintptr_t)adma - desc_sz );
 	adma->attr |= SDHCI_ADMA2_END;
+#else
+	adma->attr = SDHCI_ADMA2_END | SDHCI_ADMA2_VALID | SDHCI_ADMA2_NOP;
+	adma->addr_lo	= 0;
+	adma->addr_hi	= 0;
+	adma->len		= 0;
+#endif
+
+	__cpu_membarrier();
 
 	sdhci_out32( sdhc->base + SDHCI_ADMA_ADDRL, (uint32_t)(sdhc->admap + cfg->bmstr_xlat) );
 	if( ( sdhc->flags & SF_USE_ADMA64 ) ) {
@@ -544,12 +572,19 @@ static int sdhci_xfer_setup( sdio_hc_t * const hc, sdio_cmd_t * const cmd,
 
 	sdhci_out32( base + SDHCI_HCTL, hctl );
 
-	if( ( sdhc->flags & SF_V4_MODE ) ) {
+	if( ( ( sdhc->flags & SF_V4_MODE ) != 0 ) && ( ( sdhc->flags & SF_USE_SDMA ) == 0 ) ) {
 		sdhci_out16( base + SDHCI_HCTL2, hctl2 );
-		sdhci_out32( base + SDHCI_BLK, cmd->blksz );
 		sdhci_out32( base + SDHCI_32BIT_BLK_CNT, cmd->blks );
+		if( ( sdhc->flags & SF_USE_BLKCNT16 ) == 0 ) {
+			sdhci_out32( base + SDHCI_BLK, cmd->blksz );
+		}
+		else {
+			sdhci_out32( base + SDHCI_BLK, cmd->blksz | SDHCI_BLK_SDMA_BOUNDARY_512K |
+				( cmd->blks << SDHCI_BLK_BLKCNT_SHIFT ) );
+		}
 	}
-	else {
+    else {
+		*imask |= SDHCI_INTR_DMA;
 		sdhci_out32( base + SDHCI_BLK, cmd->blksz | SDHCI_BLK_SDMA_BOUNDARY_512K |
 				( cmd->blks << SDHCI_BLK_BLKCNT_SHIFT ) );
 	}
@@ -760,7 +795,7 @@ static int sdhci_clk( sdio_hc_t *hc, const uint32_t clk )
 	clkd	= 0;
 	sctl	= sdhci_in32( base + SDHCI_SYSCTL );
 
-	if ( hc->flags & SF_ICE_PERSIST ) {
+	if ( ( sdhc->flags & SF_ICE_PERSIST ) != 0 ) {
 		// stop clock except for ICE
 		sctl &= ~(SDHCI_SYSCTL_CEN | SDHCI_SYSCTL_DTO_MSK |
 			SDHCI_SYSCTL_CGS_PROG | SDHCI_SYSCTL_SDCLKFS_MSK);
@@ -770,14 +805,14 @@ static int sdhci_clk( sdio_hc_t *hc, const uint32_t clk )
 			SDHCI_SYSCTL_CGS_PROG | SDHCI_SYSCTL_SDCLKFS_MSK);
 	}
 
-	sctl |= SDHCI_SYSCTL_DTO_MAX | SDHCI_SYSCTL_SRC | SDHCI_SYSCTL_SRD;
-	sdhci_out32( base + SDHCI_SYSCTL, sctl );
+	sctl |= SDHCI_SYSCTL_DTO_MAX;
+	sdhci_out32( base + SDHCI_SYSCTL, sctl | SDHCI_SYSCTL_SRC | SDHCI_SYSCTL_SRD );
 
 	if( hc->version >= SDHCI_SPEC_VER_3 ) {
 		if( sdhc->clk_mul ) {
 			if( !( sdhci_in16( base + SDHCI_HCTL2 ) & SDHCI_HCTL2_PRESET_VAL ) ) {
 				for( clkd = 1; clkd < 1024; clkd++ ) {
-					if( ( ( hc->clk_max * sdhc->clk_mul ) / clkd ) <= clk ) {
+					if( ( hc->clk_max / clkd ) <= clk ) {
 						break;
 					}
 				}
@@ -933,6 +968,15 @@ static int sdhci_signal_voltage( sdio_hc_t *hc, const uint32_t signal_voltage )
 	}
 
 	if( hc->signal_voltage == signal_voltage ) {
+		if( signal_voltage == SIGNAL_VOLTAGE_3_3 ) {
+			sdio_slogf( _SLOGC_SDIODI, _SLOG_INFO, 1, 1, "%s: voltage already 3.3V", __FUNCTION__ );
+		}
+		else if( signal_voltage == SIGNAL_VOLTAGE_1_8 ) {
+			sdio_slogf( _SLOGC_SDIODI, _SLOG_INFO, 1, 1, "%s: voltage already 1.8V", __FUNCTION__ );
+		}
+		else {
+		    sdio_slogf( _SLOGC_SDIODI, _SLOG_INFO, 1, 1, "%s: voltage already: %u, return EOK", __FUNCTION__, signal_voltage );
+		}
 		return( EOK );
 	}
 
@@ -943,6 +987,7 @@ static int sdhci_signal_voltage( sdio_hc_t *hc, const uint32_t signal_voltage )
 			sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, 1, 1, "%s: switch 3.3V failure", __FUNCTION__ );
 			return( EIO );
 		}
+		sdio_slogf( _SLOGC_SDIODI, _SLOG_INFO, 1, 1, "%s: switch 3.3V OK", __FUNCTION__ );
 	}
 	else if( signal_voltage == SIGNAL_VOLTAGE_1_8 ) {
 			// disable clock
@@ -968,6 +1013,7 @@ static int sdhci_signal_voltage( sdio_hc_t *hc, const uint32_t signal_voltage )
 					// If DAT[3:0] level is 1111b, then the switch succeeded
 				if( ( ( sdhci_in32( base + SDHCI_PSTATE ) & SDHCI_PSTATE_DLSL_MSK ) == SDHCI_PSTATE_DLSL_MSK ) || (hc->flags & HC_FLAG_DEV_MMC) ) {
 					hc->signal_voltage = signal_voltage;
+					sdio_slogf( _SLOGC_SDIODI, _SLOG_INFO, 1, 1, "%s: switch 1.8V OK", __FUNCTION__ );
 					return( EOK );
 				}
 			}
@@ -1098,6 +1144,7 @@ static int sdhci_tune( sdio_hc_t *hc, const uint32_t op )
 	if( status || ( hctl2 & SDHCI_HCTL2_EXEC_TUNING ) ) {
 		hctl2 &= ~( SDHCI_HCTL2_TUNED_CLK | SDHCI_HCTL2_EXEC_TUNING );
 		sdhci_out16( base + SDHCI_HCTL2, hctl2 );
+		sdio_slogf( _SLOGC_SDIODI, _SLOG_ERROR, hc->cfg.verbosity, 0, "%s: tuning failure (%d 0x%x)", __FUNCTION__, status, hctl2 );
 		status = EIO;
 	}
 
@@ -1202,16 +1249,22 @@ static int sdhci_hs_args( sdio_hc_t *hc )
 	char			*value;
 	char			*options;
 	static char		*opts[] = {
-#define DIS_64BIT	0
-        "noadma64",
-#define HS400ES		1
-        "hs400es",
-#define HS400		2
-        "hs400",
-#define HS200		3
-        "hs200",
-#define V4_MODE		4
-        "v4",
+#define SDHCI_OPT_DIS_64BIT		0
+		"noadma64",
+#define SDHCI_OPT_HS400ES		1
+		"hs400es",
+#define SDHCI_OPT_HS400			2
+		"hs400",
+#define SDHCI_OPT_HS200			3
+		"hs200",
+#define SDHCI_OPT_V4_MODE		4
+		"v4",
+#define SDHCI_OPT_ICE_PERSIST	5
+		"ice_preserve",
+#define SDHCI_OPT_BLKCNT16		6
+		"blkcnt16",
+#define SDHCI_OPT_SDMA			7
+		"sdma",
 		NULL
 	};
 
@@ -1229,24 +1282,36 @@ static int sdhci_hs_args( sdio_hc_t *hc )
 		}
 
 		switch( opt ) {
-			case DIS_64BIT:
+			case SDHCI_OPT_DIS_64BIT:
 				sdhc->flags |= SF_DIS_64BIT;
 				break;
-			case HS400ES:
+			case SDHCI_OPT_HS400ES:
 				hc->caps	|= HC_CAP_HS400ES;
 				break;
-			case HS400:
+			case SDHCI_OPT_HS400:
 				hc->caps	|= HC_CAP_HS400;
 				break;
-			case HS200:
+			case SDHCI_OPT_HS200:
 				hc->caps	|= HC_CAP_HS200;
 				break;
-			case V4_MODE:
+			case SDHCI_OPT_V4_MODE:
 				sdhc->flags	|= SF_V4_MODE;
+				break;
+			case SDHCI_OPT_ICE_PERSIST:
+				sdhc->flags	|= SF_ICE_PERSIST;
+				break;
+			case SDHCI_OPT_BLKCNT16:
+				sdhc->flags	|= SF_USE_BLKCNT16;
+				break;
+			case SDHCI_OPT_SDMA:
+				sdhc->flags	|= SF_USE_SDMA;
 				break;
 			default:
 				break;
 		}
+#if 1
+		sdhc->flags	|= SF_USE_BLKCNT16;
+#endif
 	}
 
 	return ( status );
@@ -1444,7 +1509,7 @@ int sdhci_init( sdio_hc_t *hc )
 	}
 
 	if( ( cap & SDHCI_CAP_DMA ) ) {
-		if( hc->version >= SDHCI_SPEC_VER_2 ) {
+		if( ( hc->version >= SDHCI_SPEC_VER_2 ) && ( ( sdhc->flags & SF_USE_SDMA ) ) == 0 ) {
 			desc_sz		= sizeof( sdhci_adma32_t );
 			if( hc->version >= SDHCI_SPEC_VER_3 ) {
 				if( ( cap & SDHCI_CAP_64BIT_ADDR ) && !( sdhc->flags & SF_DIS_64BIT ) ) {
@@ -1452,7 +1517,7 @@ int sdhci_init( sdio_hc_t *hc )
 					hc->caps	|= HC_CAP_DMA64;
 					desc_sz		= SDHCI_ADMA2_64_DESC_SZ( sdhc );
 				}
-//				hc->caps	|= HC_CAP_ACMD23;
+				hc->caps	|= HC_CAP_ACMD23;
 			}
 			hc->cfg.sg_max	= ADMA_DESC_MAX;
 
@@ -1465,7 +1530,7 @@ int sdhci_init( sdio_hc_t *hc )
 			sdhc->flags		|= SF_USE_ADMA;
 			sdhc->admap		= sdio_vtop( sdhc->adma );
 			if( hc->version >= SDHCI_SPEC_VER_3 ) {
-//				hc->caps	|= HC_CAP_ACMD23;
+				hc->caps	|= HC_CAP_ACMD23;
 			}
 		}
 		else {

@@ -4,6 +4,7 @@
  * @NO{S09E02C04}
  * @ASIL{B}
  * @Copyright (c) 2023 by horizon, All Rights Reserved.
+ * @Requirement ID {SYSSW-SSR-S09E02C04-00015, SYSSW-SSR-S09E02C04-00017, SYSSW-SSR-S09E02C04-00019}
  */
 #ifdef __linux__
 #include <linux/platform_device.h>

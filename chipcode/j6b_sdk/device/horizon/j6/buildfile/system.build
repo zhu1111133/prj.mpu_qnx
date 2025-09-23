@@ -52,7 +52,7 @@
 [uid=0 gid=0 perms=755] /bin/valgrind-listener=${DEPLOY_ROOTFS_DIR}/bin/valgrind-listener
 [uid=0 gid=0 perms=755] /bin/valgrind=${DEPLOY_ROOTFS_DIR}/bin/valgrind
 [uid=0 gid=0 perms=755] /bin/hsm_log=${DEPLOY_ROOTFS_DIR}/bin/hsm_log
-#[uid=0 gid=0 perms=755] /bin/optee_log=${DEPLOY_ROOTFS_DIR}/bin/optee_log
+[uid=0 gid=0 perms=755] /bin/optee_log=${DEPLOY_ROOTFS_DIR}/bin/optee_log
 [uid=0 gid=0 perms=755] /bin/phc_ctl=${DEPLOY_ROOTFS_DIR}/bin/phc_ctl
 [uid=0 gid=0 perms=755] /bin/hrut_somstatus=${DEPLOY_ROOTFS_DIR}/bin/hrut_somstatus
 [uid=0 gid=0 perms=755] /bin/hobot-qnx-kdump=${DEPLOY_ROOTFS_DIR}/bin/hobot-qnx-kdump
@@ -84,7 +84,6 @@
 [uid=0 gid=0 perms=644] /lib/libgpio_stl.so=${DEPLOY_ROOTFS_DIR}/lib/libgpio_stl.so
 [type=link] /lib/libbpu_drv.so=libbpu_drv.so.1
 [uid=0 gid=0 perms=644] /lib/libgpio_client.so.1=${DEPLOY_ROOTFS_DIR}/lib/libgpio_client.so.1
-[uid=0 gid=0 perms=644] /lib/libhsm_engine.so.1=${DEPLOY_ROOTFS_DIR}/lib/libhsm_engine.so.1
 [type=link] /lib/libotfcrc.so=libotfcrc.so.1
 [uid=0 gid=0 perms=644] /lib/libavcodec.so.59=${DEPLOY_ROOTFS_DIR}/lib/libavcodec.so.59
 [uid=0 gid=0 perms=644] /lib/libffmedia.so.1=${DEPLOY_ROOTFS_DIR}/lib/libffmedia.so.1
@@ -94,7 +93,7 @@
 #[uid=0 gid=0 perms=644] /lib/devb-ufs-hobot-j6x.so=${DEPLOY_ROOTFS_DIR}/lib/devb-ufs-hobot-j6x.so
 [uid=0 gid=0 perms=644] /lib/libota_common.so.1=${DEPLOY_ROOTFS_DIR}/lib/libota_common.so.1
 [uid=0 gid=0 perms=644] /lib/libgdcbin.so.1=${DEPLOY_ROOTFS_DIR}/lib/libgdcbin.so.1
-[type=link] /lib/libbpu.so=libbpu.so.2
+[uid=0 gid=0 perms=644] /lib/libbpu.so=${DEPLOY_ROOTFS_DIR}/lib/libbpu.so.2
 [type=link] /lib/libhpatchz.so=libhpatchz.so.1
 [uid=0 gid=0 perms=644] /lib/chagall.bin=${DEPLOY_ROOTFS_DIR}/lib/chagall.bin
 [type=link] /lib/libsecure_storage.so=libsecure_storage.so.1
@@ -141,7 +140,6 @@
 [uid=0 gid=0 perms=644] /lib/libinterrupt.so.1=${DEPLOY_ROOTFS_DIR}/lib/libinterrupt.so.1
 [uid=0 gid=0 perms=644] /lib/libavformat.so.59=${DEPLOY_ROOTFS_DIR}/lib/libavformat.so.59
 [type=link] /lib/libvpfhl.so=libvpfhl.so.1
-[type=link] /lib/libhsm_engine.so=libhsm_engine.so.1
 [uid=0 gid=0 perms=644] /lib/libhost-prov.so.1=${DEPLOY_ROOTFS_DIR}/lib/libhost-prov.so.1
 [uid=0 gid=0 perms=644] /lib/libhbplayer.so.1=${DEPLOY_ROOTFS_DIR}/lib/libhbplayer.so.1
 [uid=0 gid=0 perms=644] /lib/libmiscfs.so.1=${DEPLOY_ROOTFS_DIR}/lib/libmiscfs.so.1
@@ -153,7 +151,6 @@
 [type=link] /lib/libhbtimesynchal.so=libhbtimesynchal.so.1
 [uid=0 gid=0 perms=644] /lib/libavutil.so.57=${DEPLOY_ROOTFS_DIR}/lib/libavutil.so.57
 [type=link] /lib/libof.so=libof.so.1
-[type=link] /lib/libsample_stl.so.1=libsample_stl.so
 [uid=0 gid=0 perms=644] /lib/libnewgtest.so=${DEPLOY_ROOTFS_DIR}/lib/libnewgtest.so
 [type=link] /lib/libpowerctl.so=libpowerctl.so.1
 [type=link] /lib/libbpu_stl.so=libbpu_stl.so.1
@@ -232,7 +229,6 @@
 [uid=0 gid=0 perms=644] /lib/libion-client.so=${DEPLOY_ROOTFS_DIR}/lib/libion-client.so
 [type=link] /lib/libmiscfs.so=libmiscfs.so.1
 [type=link] /lib/libavutil.so=libavutil.so.57
-[uid=0 gid=0 perms=644] /lib/libsample_stl.so=${DEPLOY_ROOTFS_DIR}/lib/libsample_stl.so
 [uid=0 gid=0 perms=755] /lib/mods-realtek.so=${DEPLOY_ROOTFS_DIR}/lib/mods-realtek.so
 [uid=0 gid=0 perms=644] /lib/libbpu_stl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libbpu_stl.so.1
 [type=link] /lib/libi2c.so=libi2c.so.0
@@ -244,11 +240,10 @@
 #[uid=0 gid=0 perms=644] /lib/libhiddi.so=${DEPLOY_ROOTFS_DIR}/lib/libhiddi.so
 #[uid=0 gid=0 perms=644] /lib/libcamsys_stl.so=${DEPLOY_ROOTFS_DIR}/lib/libcamsys_stl.so
 #[uid=0 gid=0 perms=644] /lib/libscrmem.so=${DEPLOY_ROOTFS_DIR}/lib/libscrmem.so
-[type=link] /lib/libspi_stl.so=libspi_stl.so.1
-[uid=0 gid=0 perms=644] /lib/libhbre_spi_stl.so=${DEPLOY_ROOTFS_DIR}/lib/libhbre_spi_stl.so
-[uid=0 gid=0 perms=644] /lib/libhbre_spi_stl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libhbre_spi_stl.so.1
-[uid=0 gid=0 perms=644] /lib/libapbtimer_stl.so=${DEPLOY_ROOTFS_DIR}/lib/libapbtimer_stl.so
-[uid=0 gid=0 perms=644] /lib/libapbtimer_stl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libapbtimer_stl.so.1
+[uid=0 gid=0 perms=644] /lib/libeth_stl.so=${DEPLOY_ROOTFS_DIR}/lib/libeth_stl.so
+[uid=0 gid=0 perms=644] /lib/libeth_stl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libeth_stl.so.1
+[uid=0 gid=0 perms=644] /lib/libxpcs_stl.so=${DEPLOY_ROOTFS_DIR}/lib/libxpcs_stl.so
+[uid=0 gid=0 perms=644] /lib/libxpcs_stl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libxpcs_stl.so.1
 [type=link] /lib/libqveeprom.so=libqveeprom.so.1
 [type=link] /lib/libj6e-pdma.so=libj6e-pdma.so.1
 [uid=0 gid=0 perms=644] /lib/libj6e-pdma.so.1=${DEPLOY_ROOTFS_DIR}/lib/libj6e-pdma.so.1
@@ -405,6 +400,7 @@
 [uid=0 gid=0 perms=755] /sbin/watchdog=${DEPLOY_ROOTFS_DIR}/sbin/watchdog
 [uid=0 gid=0 perms=755] /sbin/watchdog_test=${DEPLOY_ROOTFS_DIR}/sbin/watchdog_test
 [uid=0 gid=0 perms=755] /sbin/bpu=${DEPLOY_ROOTFS_DIR}/sbin/bpu
+[uid=0 gid=0 perms=644] /lib/firmware/bpu_apm.bin=${DEPLOY_ROOTFS_DIR}/lib/firmware/bpu_apm.bin
 [uid=0 gid=0 perms=755] /sbin/spi-dwc-hobotj6x=${DEPLOY_ROOTFS_DIR}/sbin/spi-dwc-hobotj6x
 [uid=0 gid=0 perms=755] /sbin/io-usb-otg=${DEPLOY_ROOTFS_DIR}/sbin/io-usb-otg
 [uid=0 gid=0 perms=755] /sbin/route=${DEPLOY_ROOTFS_DIR}/sbin/route
@@ -412,13 +408,14 @@
 #[uid=0 gid=0 perms=755] /sbin/spixchng=${DEPLOY_ROOTFS_DIR}/sbin/spixchng
 [uid=0 gid=0 perms=755] /sbin/pfctl=${DEPLOY_ROOTFS_DIR}/sbin/pfctl
 [uid=0 gid=0 perms=755] /sbin/fusa=${DEPLOY_ROOTFS_DIR}/sbin/fusa
+[uid=0 gid=0 perms=755] /bin/fusa_period_open.sh=${DEPLOY_ROOTFS_DIR}/bin/fusa_period_open.sh
 [uid=0 gid=0 perms=755] /sbin/i2c-j6=${DEPLOY_ROOTFS_DIR}/sbin/i2c-j6
 [uid=0 gid=0 perms=755] /sbin/global_time=${DEPLOY_ROOTFS_DIR}/sbin/global_time
 [uid=0 gid=0 perms=755] /sbin/provision_tool=${DEPLOY_ROOTFS_DIR}/sbin/provision_tool
 [uid=0 gid=0 perms=755] /sbin/pci-server=${DEPLOY_ROOTFS_DIR}/sbin/pci-server
 [uid=0 gid=0 perms=755] /sbin/hb_st_server=${DEPLOY_ROOTFS_DIR}/sbin/hb_st_server
 [uid=0 gid=0 perms=755] /sbin/hb_mem_mgr=${DEPLOY_ROOTFS_DIR}/sbin/hb_mem_mgr
-[uid=0 gid=0 perms=755] /sbin/hobot_smmu=${DEPLOY_ROOTFS_DIR}/sbin/hobot_smmu
+[uid=0 gid=0 perms=755] /sbin/hobot_litemmu=${DEPLOY_ROOTFS_DIR}/sbin/hobot_litemmu
 [uid=0 gid=0 perms=755] /sbin/fsencrypt_key=${DEPLOY_ROOTFS_DIR}/sbin/fsencrypt_key
 [uid=0 gid=0 perms=755] /sbin/tee-supplicant-qnx.sh=${DEPLOY_ROOTFS_DIR}/sbin/tee-supplicant-qnx.sh
 [uid=0 gid=0 perms=755] /sbin/tee-supplicant-emu-rpmb=${DEPLOY_ROOTFS_DIR}/sbin/tee-supplicant-emu-rpmb
@@ -428,7 +425,7 @@
 [uid=0 gid=0 perms=755] /sbin/boardinfo=${DEPLOY_ROOTFS_DIR}/sbin/boardinfo
 [uid=0 gid=0 perms=755] /sbin/scmi=${DEPLOY_ROOTFS_DIR}/sbin/scmi
 [uid=0 gid=0 perms=755] /sbin/resource_seed=${QNX_TARGET}/aarch64le/bin/resource_seed
-[uid=0 gid=0 perms=755] /sbin/testinitrc=${DEPLOY_ROOTFS_DIR}/sbin/testinitrc
+[uid=0 gid=0 perms=755] /sbin/hbinitrc=${DEPLOY_ROOTFS_DIR}/sbin/hbinitrc
 [uid=0 gid=0 perms=755] /sbin/io-sock-diag=${DEPLOY_ROOTFS_DIR}/sbin/io-sock-diag
 [uid=0 gid=0 perms=755] /sbin/pinctrl=${DEPLOY_ROOTFS_DIR}/sbin/pinctrl
 [uid=0 gid=0 perms=755] /sbin/mailbox=${DEPLOY_ROOTFS_DIR}/sbin/mailbox
@@ -1472,5 +1469,4 @@
 [uid=0 gid=0 perms=755] /usr/lib/python3.11/profile.py=${DEPLOY_ROOTFS_DIR}/usr/lib/python3.11/profile.py
 [uid=0 gid=0 perms=644] /usr/lib/python3.11/fractions.py=${DEPLOY_ROOTFS_DIR}/usr/lib/python3.11/fractions.py
 [uid=0 gid=0 perms=644] /lib/libdevc_stl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libdevc_stl.so.1
-[uid=0 gid=0 perms=644] /lib/libspi_stl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libspi_stl.so.1
 [uid=0 gid=0 perms=644] /lib/libtxser-adapter.so.1=${DEPLOY_ROOTFS_DIR}/lib/libtxser-adapter.so.1

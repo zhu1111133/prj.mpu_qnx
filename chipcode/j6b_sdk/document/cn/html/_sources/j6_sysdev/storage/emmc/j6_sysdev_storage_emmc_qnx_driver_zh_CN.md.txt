@@ -1,6 +1,6 @@
-# QNX使用emmc
+# QNX使用eMMC
 
-J6X qnx 系统原生支持emmc驱动，通过以下命令可以初始化emmc并加载emmc的分区：
+J6X qnx 系统原生支持eMMC驱动，通过以下命令可以初始化eMMC并加载eMMC的分区：
 
 ```
 devb-sdmmc-hobotj6x sdio addr=0x2500e200,irq=132,emmc blk naming=0#@ &

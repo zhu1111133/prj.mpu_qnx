@@ -9,7 +9,5 @@
 
    ./j6_dvb_user_quick_start_en.rst
    ./j6_dvb_user_image_burning/index.rst
-
    ./boot_checking/index.rst
-
    ./j6_dvb_user_multi_console_en.rst

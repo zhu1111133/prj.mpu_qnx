@@ -34,7 +34,9 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 	EMDATA_ADD("B2Y", max96717_B2Y_init_setting),
 	EMDATA_ADD("B2Z", max96717_B2Z_init_setting),
 	EMDATA_ADD("B2U", max96717_B2U_init_setting),
-	EMDATA_ADD("TUNNEL STREAMY", max96717_TUNNEL_STREAMY_init_setting),
+	EMDATA_ADD("TUNNEL B2X", max96717_TUNNEL_B2X_init_setting),
+	EMDATA_ADD("TUNNEL B2Y", max96717_TUNNEL_B2Y_init_setting),
+	EMDATA_ADD("TUNNEL B2U", max96717_TUNNEL_B2U_init_setting),
 };
 
 /**
@@ -48,7 +50,9 @@ static const txser_emode_type_t txser_emode[MODE_TYPE_NUM] = {
 	TXSER_EMADD(MAX96717_B2Y, "0.0.1", &emode_data[MAX96717_B2Y]),
 	TXSER_EMADD(MAX96717_B2Z, "0.0.1", &emode_data[MAX96717_B2Z]),
 	TXSER_EMADD(MAX96717_B2U, "0.0.1", &emode_data[MAX96717_B2U]),
-	TXSER_EMADD(MAX96717_TUNNEL_STREAMY, "0.0.1", &emode_data[MAX96717_TUNNEL_STREAMY]),
+	TXSER_EMADD(MAX96717_TUNNEL_B2X, "0.0.1", &emode_data[MAX96717_TUNNEL_B2X]),
+	TXSER_EMADD(MAX96717_TUNNEL_B2Y, "0.0.1", &emode_data[MAX96717_TUNNEL_B2Y]),
+	TXSER_EMADD(MAX96717_TUNNEL_B2U, "0.0.1", &emode_data[MAX96717_TUNNEL_B2U]),
 	TXSER_EMEND(),
 };
 

@@ -49,7 +49,7 @@
     <title>4.1. J6X Supported Storage Media</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -317,84 +317,91 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">6. SoC</a>
+      <a href="../ota/index.html" class="md-nav__link">6. OTA</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../lbus/index.html" class="md-nav__link">7. Low-speed Bus</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../eth/index.html" class="md-nav__link">8. ETH</a>
+      <a href="../lbus/index.html" class="md-nav__link">8. Low-speed Bus</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../hbmem/index.html" class="md-nav__link">9. HBMEM</a>
+      <a href="../eth/index.html" class="md-nav__link">9. ETH</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ipc/index.html" class="md-nav__link">10. IPC</a>
+      <a href="../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../timesync/index.html" class="md-nav__link">11. Time Sync Solutions</a>
+      <a href="../ipc/index.html" class="md-nav__link">11. IPC</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../exposure_sync/index.html" class="md-nav__link">12. exposure_sync</a>
+      <a href="../timesync/index.html" class="md-nav__link">12. Time Sync Solutions</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../bpu/index.html" class="md-nav__link">13. BPU</a>
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../storage/index.html" class="md-nav__link">14. Storage</a>
+      <a href="../bpu/index.html" class="md-nav__link">14. BPU</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../log/index.html" class="md-nav__link">15. Log System Introduction</a>
+      <a href="../storage/index.html" class="md-nav__link">15. Storage</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../initrc/index.html" class="md-nav__link">16. Initrc introduce</a>
+      <a href="../log/index.html" class="md-nav__link">16. Log System Introduction</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">17. Board ID</a>
+      <a href="../initrc/index.html" class="md-nav__link">17. Initrc introduce</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li></ul>
@@ -424,7 +431,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -559,13 +587,11 @@ fastboot<span class="w"> </span>oem<span class="w"> </span>interface:mtd
 <section id="image-version-retrieval">
 <h1 id="image-version-retrieval"><span class="section-number">4.3. </span>Image Version Retrieval<a class="headerlink" href="#image-version-retrieval" title="Link to this heading">¶</a></h1>
 <p>To retrieve a specific image version, run the following command in the kernel command line:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>.. @TODO：add bl31 and vdsp version cmd by lianghong01.liu.
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Release</span> <span class="n">version</span><span class="p">:</span> <span class="n">cat</span> <span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">version</span>
+<span class="n">BPU</span> <span class="n">version</span><span class="p">,</span> <span class="n">check</span> <span class="n">after</span> <span class="n">BPU</span> <span class="n">boots</span> <span class="n">using</span><span class="p">:</span> <span class="n">cat</span> <span class="o">/</span><span class="n">sys</span><span class="o">/</span><span class="n">devices</span><span class="o">/</span><span class="n">system</span><span class="o">/</span><span class="n">bpu</span><span class="o">/</span><span class="n">bpu0</span><span class="o">/</span><span class="n">fw_version</span>
+<span class="n">VDSP</span> <span class="n">version</span><span class="p">,</span> <span class="n">check</span> <span class="n">after</span> <span class="n">VDSP</span> <span class="n">boots</span> <span class="n">using</span><span class="p">:</span> <span class="n">cat</span> <span class="o">/</span><span class="n">sys</span><span class="o">/</span><span class="n">class</span><span class="o">/</span><span class="n">remoteproc</span><span class="o">/</span><span class="n">remoteproc1</span><span class="o">/</span><span class="n">version</span>
 </pre></div>
 </div>
-<blockquote>
-<div><p>Release version: cat /etc/version
-BPU version: cat /sys/devices/system/bpu/bpu0/fw_version</p>
-</div></blockquote>
 </section>
 
 
@@ -615,7 +641,7 @@ BPU version: cat /sys/devices/system/bpu/bpu0/fw_version</p>
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

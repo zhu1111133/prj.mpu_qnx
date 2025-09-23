@@ -180,3 +180,9 @@ VDSP Compilation Notes
 
 (2) By default, different VDSP cores support loading the same firmware, so there is no need to define the CONFIG_VDSP macro (CONFIG_VDSP0/CONFIG_VDSP1 are no longer used).
 
+
+Safe power-off and suspend
+-----------------------------------------------
+
+
+(1) During the safe power-off and sleep process, the driver will check the VDSP Firmware status and ensure that it has entered the stopped state before continuing the corresponding action; it is also recommended to implement the VDSP exit process in the APP

@@ -49,7 +49,7 @@
     <title>3.1.2. overview</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -398,7 +398,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
       
     
     </li>
@@ -500,7 +500,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -553,7 +574,6 @@
 <li><p>ADC testable voltage range: 100 mV - 1700 mV.</p></li>
 <li><p>Only one group is allowed under hardware-triggered or inject mode.</p></li>
 <li><p>Calibration is required when temperature changes exceed 20°C.</p></li>
-<li><p>Software-triggered continuous conversion mode should be used with DMA functionality. Other usage is not recommended.</p></li>
 <li><p>The ADC user interface should only be used after the power-on self-test is completed.</p></li>
 <li><p>ADC one-shot mode supports either interrupt-triggered acquisition or software polling acquisition. In specific usage scenarios, only one of the two can be selected, which can be configured using the EB tool.</p></li>
 </ul>
@@ -580,29 +600,29 @@
 <li><p>McalCdd/Adc/src/Adc.c</p></li>
 <li><p>McalCdd/Adc/src/Adc_Lld.c</p></li>
 <li><p>McalCdd/Adc/src/Adc_Private.c</p></li>
-<li><p>McalCdd/Common/Register/Adc_Register.h</p></li>
+<li><p>McalCdd/Common/Register/inc/Adc_Register.h</p></li>
 <li><p>Platform/Schm/SchM_Adc.h</p></li>
 </ul>
 </li>
 <li><p>Adc Generated Files:</p>
 <ul>
-<li><p>Config/McalCdd/gen/inc/Adc_PBcfg.h</p></li>
-<li><p>Config/McalCdd/gen/inc/Adc_Cfg.h</p></li>
-<li><p>Config/McalCdd/gen/src/Adc_PBcfg.c</p></li>
+<li><p>Config/McalCdd/gen_xxx/inc/Adc_PBcfg.h</p></li>
+<li><p>Config/McalCdd/gen_xxx/inc/Adc_Cfg.h</p></li>
+<li><p>Config/McalCdd/gen_xxx/src/Adc_PBcfg.c</p></li>
 </ul>
 </li>
 </ul>
 <section id="file-diagram">
 <h3 id="file-diagram"><span class="section-number">3.1.2.3.1. </span>File Diagram<a class="headerlink" href="#file-diagram" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/FileDiagram2.png" class="align-center" src="../../../_images/FileDiagram2.png"/>
+<img alt="../../../_images/FileDiagram3.png" class="align-center" src="../../../_images/FileDiagram3.png"/>
 </section>
 </section>
 <section id="descriptions">
 <h2 id="descriptions"><span class="section-number">3.1.2.4. </span>Descriptions<a class="headerlink" href="#descriptions" title="Link to this heading">¶</a></h2>
-<p>The ADC module is one of the I/O drivers in the standard AUTOSAR MCAL, abstracting the differences in ADC hardware and providing a unified ADC API interface to the upper layers.</p>
-<p>The ADC module initializes and manages the internal analog-to-digital conversion unit of the controller. It provides services to start and stop conversions separately, enabling and disabling trigger sources for conversions. Additionally, it offers services to enable/disable notification mechanisms and routines for querying the status and results of conversions.</p>
-<p>The ADC module operates on ADC channel groups, which are composed of ADC channels. An ADC channel group combines analog input pins (ADC channels), the required ADC circuitry, and conversion result registers into a single entity, which can be individually controlled and accessed through the ADC module.</p>
-<p>As shown in the figure below, the ADC provides interfaces to the upper layer while hiding the underlying hardware.</p>
+<p>The Adc module is one of the I/O drivers in the standard AUTOSAR MCAL, abstracting the differences in Adc hardware and providing a unified Adc API interface to the upper layers.</p>
+<p>The ADC module refers to the analog-to-digital converter unit within the controller. It provides services to start and stop conversions separately, enabling and disabling trigger sources for conversions. Additionally, it offers services to enable/disable notification mechanisms and routines for querying the status and results of conversions.</p>
+<p>The Adc module operates on Adc channel groups, which are composed of Adc channels. An Adc channel group combines analog input pins (Adc channels), the required Adc circuitry, and conversion result registers into a single entity, which can be individually controlled and accessed through the Adc module.</p>
+<p>As shown in the figure below, the Adc provides interfaces to the upper layer while hiding the underlying hardware.</p>
 <img alt="../../../_images/overview5.png" class="align-center" src="../../../_images/overview5.png"/>
 </section>
 </section>
@@ -654,7 +674,7 @@
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

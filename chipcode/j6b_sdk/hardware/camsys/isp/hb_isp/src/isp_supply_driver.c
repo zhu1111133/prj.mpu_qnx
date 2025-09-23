@@ -3616,6 +3616,11 @@ void switch_crossbar(uint32_t hw_id, uint32_t switch_slot)
 {
 	isp_hw_ctx_t * p_hw_ctx = HB_NULL;
 	p_hw_ctx = isp_drv_get_hw_ctx(hw_id);
+	if(p_hw_ctx == (isp_hw_ctx_t *)HB_NULL) {
+		LOG(LOG_WARNING, "[hw%d]switch_crossbar p_hw_ctx is null", hw_id);
+		return;
+	}
+
 	switch (switch_slot) {
 		case 0:
 			acamera_frontend_stream_crossbar_stream1_select_write(phy_addr_isp(hw_id), 1u);
@@ -3637,8 +3642,10 @@ void switch_crossbar(uint32_t hw_id, uint32_t switch_slot)
 			LOG(LOG_WARNING, "[hw%d]Invalid switch_slot, only suport 0,1", hw_id);
 			break;
 	}
+	return;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t isp_switch_crossbar(struct vio_node *vnode, uint32_t switch_slot)
 {
 	int32_t ret = 0;
@@ -3662,12 +3669,12 @@ int32_t isp_switch_crossbar(struct vio_node *vnode, uint32_t switch_slot)
 		return HB_FAILURE;
 	}
 
-	if (p_hw_ctx->dual_passthru_flag == 0) {
+	if (p_hw_ctx->dual_passthru_flag == 0u) {
 		LOG(LOG_WARNING, "[hw%d]Only dual passthru support switch crossbar", hw_id);
 		return HB_FAILURE;
 	}
 
-	if (passthru_delay != 0) {
+	if (passthru_delay != 0u) {
 		LOG_PR_INFO("switch_slot delay %dms+++", passthru_delay);
 		while (passthru_delay) {
 			osal_mdelay(1);

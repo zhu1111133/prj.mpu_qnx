@@ -49,7 +49,7 @@
     <title>1.6. MCU Lite Image Description</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -266,10 +266,57 @@
       
         
 <nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-4-lite-integration-en--page-root" class="md-nav__link">1.6. MCU Lite Image Description</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#compilation-description" class="md-nav__link">1.6.1. Compilation Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#existing-function-description" class="md-nav__link">1.6.2. Existing Function Description</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#basic-peripheral-related-functions" class="md-nav__link">1.6.2.1. Basic Peripheral Related Functions:</a>
+        </li>
+        <li class="md-nav__item"><a href="#firewall-related-functions" class="md-nav__link">1.6.2.2. Firewall Related Functions:</a>
+        </li>
+        <li class="md-nav__item"><a href="#crypto-related-functions" class="md-nav__link">1.6.2.3. Crypto Related Functions:</a>
+        </li>
+        <li class="md-nav__item"><a href="#ipc-related-functions-used-by-ota" class="md-nav__link">1.6.2.4. IPC-related Functions Used by OTA:</a>
+        </li>
+        <li class="md-nav__item"><a href="#ota-related-functions" class="md-nav__link">1.6.2.5. OTA Related Functions:</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcu-initialization-related-functions" class="md-nav__link">1.6.2.6. MCU Initialization Related Functions:</a>
+        </li>
+        <li class="md-nav__item"><a href="#shell-related-functions" class="md-nav__link">1.6.2.7. Shell Related Functions:</a>
+        </li>
+        <li class="md-nav__item"><a href="#acoreboot-related-functions" class="md-nav__link">1.6.2.8. Acoreboot Related Functions:</a>
+        </li>
+        <li class="md-nav__item"><a href="#housekeeping" class="md-nav__link">1.6.2.9. HouseKeeping服务：</a>
+        </li>
+        <li class="md-nav__item"><a href="#add-files-to-the-compilation-path" class="md-nav__link">1.6.2.10. Add files to the compilation path</a>
+        </li>
+        <li class="md-nav__item"><a href="#add-other-functions" class="md-nav__link">1.6.2.11. Add other functions</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
   </ul>
 </nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#compilation-description" class="md-nav__link">1.6.1. Compilation Description</a>
       
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#existing-function-description" class="md-nav__link">1.6.2. Existing Function Description</a>
+      
+    
+    </li></ul>
     
     </li>
     <li class="md-nav__item">
@@ -335,7 +382,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -351,7 +419,40 @@
               <div class="md-sidebar__inner">
                 
 <nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-4-lite-integration-en--page-root" class="md-nav__link">1.6. MCU Lite Image Description</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#compilation-description" class="md-nav__link">1.6.1. Compilation Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#existing-function-description" class="md-nav__link">1.6.2. Existing Function Description</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#basic-peripheral-related-functions" class="md-nav__link">1.6.2.1. Basic Peripheral Related Functions:</a>
+        </li>
+        <li class="md-nav__item"><a href="#firewall-related-functions" class="md-nav__link">1.6.2.2. Firewall Related Functions:</a>
+        </li>
+        <li class="md-nav__item"><a href="#crypto-related-functions" class="md-nav__link">1.6.2.3. Crypto Related Functions:</a>
+        </li>
+        <li class="md-nav__item"><a href="#ipc-related-functions-used-by-ota" class="md-nav__link">1.6.2.4. IPC-related Functions Used by OTA:</a>
+        </li>
+        <li class="md-nav__item"><a href="#ota-related-functions" class="md-nav__link">1.6.2.5. OTA Related Functions:</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcu-initialization-related-functions" class="md-nav__link">1.6.2.6. MCU Initialization Related Functions:</a>
+        </li>
+        <li class="md-nav__item"><a href="#shell-related-functions" class="md-nav__link">1.6.2.7. Shell Related Functions:</a>
+        </li>
+        <li class="md-nav__item"><a href="#acoreboot-related-functions" class="md-nav__link">1.6.2.8. Acoreboot Related Functions:</a>
+        </li>
+        <li class="md-nav__item"><a href="#housekeeping" class="md-nav__link">1.6.2.9. HouseKeeping服务：</a>
+        </li>
+        <li class="md-nav__item"><a href="#add-files-to-the-compilation-path" class="md-nav__link">1.6.2.10. Add files to the compilation path</a>
+        </li>
+        <li class="md-nav__item"><a href="#add-other-functions" class="md-nav__link">1.6.2.11. Add other functions</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
   </ul>
 </nav>
               </div>
@@ -363,9 +464,150 @@
             
   <section id="mcu-lite-image-description">
 <span id="section-lite-introduction"></span><h1 id="j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-4-lite-integration-en--page-root"><span class="section-number">1.6. </span>MCU Lite Image Description<a class="headerlink" href="#j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-4-lite-integration-en--page-root" title="Link to this heading">¶</a></h1>
-<p>J6B MCU Lite image based on ETAS RTA-OS, which runs on J6X MCU soc as lightweight as possible.</p>
-<p>The Lite image is a reference example project provided by Horizon, which offers a most basic project (only ensuring normal power-up and startup of the MCU and Main domain) to accelerate customer development speed.</p>
-<p>The Lite image compliles with J6B_LITE_IMAGE macro, and this will disable all other BSW code related macros, only compile necessary code.</p>
+<p>There are two types of MCU Lite images: one based on the ETAS RTA-OS compilation method and the other based on the FreeRTOS compilation method. Both images have the same features, and are built on the Horizon J6X MCU platform, striving to be lightweight while ensuring basic features.</p>
+<p>The Lite image is a reference compilation project provided by Horizon. Its purpose is to provide the most basic project (ensuring the MCU and the Main domain can power up and boot correctly), helping to accelerate customer development.</p>
+<p>Customers can enhance the Lite image based on their own project management and image compilation methods by adding the required features to the basic features already available in the Lite version, thereby improving development efficiency.</p>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p><strong>The Lite image has limited features and does not support mass production. It serves only as a project construction demo, allowing customers to familiarize themselves with the basic operation of the MCU and the process of booting the Acore.</strong></p>
+</div>
+<section id="compilation-description">
+<h2 id="compilation-description"><span class="section-number">1.6.1. </span>Compilation Description<a class="headerlink" href="#compilation-description" title="Link to this heading">¶</a></h2>
+<p>Refer to <a class="reference internal" href="j6_sysdev_mcu_0_build_en.html#section-build"><span class="std std-ref">MCU complile environment installation illustratation</span></a>.</p>
+</section>
+<section id="existing-function-description">
+<h2 id="existing-function-description"><span class="section-number">1.6.2. </span>Existing Function Description<a class="headerlink" href="#existing-function-description" title="Link to this heading">¶</a></h2>
+<p>The Lite version code includes the startup and operation of the MCU, as well as the feature for starting Acore on the MCU, covering:</p>
+<ol class="arabic simple">
+<li><p>Basic peripheral initialization, such as UART/GPT, etc.</p></li>
+<li><p>System basic features, such as Shell, boot Acore, OTA service, etc.</p></li>
+</ol>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>By default, CAN, ETH communication, and other features are not included. Customers can refer to the corresponding module development documentation.</p>
+</div>
+<section id="basic-peripheral-related-functions">
+<h3 id="basic-peripheral-related-functions"><span class="section-number">1.6.2.1. </span>Basic Peripheral Related Functions:<a class="headerlink" href="#basic-peripheral-related-functions" title="Link to this heading">¶</a></h3>
+<p>some initialization need to be done before OS run, these will be in main.c, such as firewall configure and uart init.</p>
+<p>others will be in the first task after OS run.</p>
+<p>check HorizonBswTask when based ETAS RTA-OS Lite version, HorizonTask.c for FreeRTOS version.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Mcu_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
+<span class="n">Fls_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
+
+<span class="n">I2c_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
+<span class="c1">// If there is an expanded I/O chip that needs to be controlled via I2C, it must be initialized after the I2C initialization.</span>
+
+<span class="n">OtaFlashIpc_Init</span><span class="p">();</span>
+
+<span class="n">Eth_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
+<span class="n">EthTrcv_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
+<span class="n">Pmic_Init</span><span class="p">(</span><span class="nb">NULL</span><span class="p">);</span>
+<span class="n">Pvt_Init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Pvt_Config</span><span class="p">);</span>
+<span class="n">PvtM_Init</span><span class="p">();</span>
+<span class="n">Gpt_Init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Gpt_Config</span><span class="p">);</span>
+
+<span class="n">Ipc_Init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Ipc_PrivShmCfgInstance0</span><span class="p">,</span><span class="w"> </span><span class="n">IpcConf_Priv_IpcInstance_IpcInstance_0</span><span class="p">);</span>
+<span class="n">Crypto_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>This is the module initialization example for FreeRTOS. Because some module initializations may have dependencies, it is recommended not to change the order.</p>
+</section>
+<section id="firewall-related-functions">
+<h3 id="firewall-related-functions"><span class="section-number">1.6.2.2. </span>Firewall Related Functions:<a class="headerlink" href="#firewall-related-functions" title="Link to this heading">¶</a></h3>
+<p>In main.c:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// This function cannot be missing. Otherwise, there will be an exception when Acore starts.</span>
+<span class="n">PreOS_Firewall_Config</span><span class="p">();</span>
+</pre></div>
+</div>
+</section>
+<section id="crypto-related-functions">
+<h3 id="crypto-related-functions"><span class="section-number">1.6.2.3. </span>Crypto Related Functions:<a class="headerlink" href="#crypto-related-functions" title="Link to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// Crypto-related features, depend on IPC communication with HSM</span>
+<span class="c1">// There is a sequence requirement between the two.</span>
+<span class="n">Ipc_Init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Ipc_PrivShmCfgInstance0</span><span class="p">,</span><span class="w"> </span><span class="n">IpcConf_Priv_IpcInstance_IpcInstance_0</span><span class="p">);</span>
+<span class="n">Crypto_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>In HorizonISR.c:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ISR</span><span class="p">(</span><span class="n">Ipc_HsmIpc1Ch4Isr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Ipc_Driver_HSMIpc1Ch4Isr</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="n">ISR</span><span class="p">(</span><span class="n">Ipc_HsmIpc1Ch5Isr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Ipc_Driver_HSMIpc1Ch5Isr</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="ipc-related-functions-used-by-ota">
+<h3 id="ipc-related-functions-used-by-ota"><span class="section-number">1.6.2.4. </span>IPC-related Functions Used by OTA:<a class="headerlink" href="#ipc-related-functions-used-by-ota" title="Link to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="w">    </span><span class="c1">// OTA ipc init, run only once</span>
+<span class="w">    </span><span class="n">OtaFlashIpc_Init</span><span class="p">();</span>
+
+<span class="c1">// OTA service, periodic run</span>
+<span class="w">    </span><span class="n">OtaFlash_MainFunction</span><span class="p">();</span>
+</pre></div>
+</div>
+</section>
+<section id="ota-related-functions">
+<h3 id="ota-related-functions"><span class="section-number">1.6.2.5. </span>OTA Related Functions:<a class="headerlink" href="#ota-related-functions" title="Link to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">OtaFlash_MainFunction</span><span class="p">();</span>
+<span class="k">while</span><span class="p">(</span><span class="n">MEMIF_IDLE</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">Fls_GetStatus</span><span class="p">())</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Fls_MainFunction</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="mcu-initialization-related-functions">
+<h3 id="mcu-initialization-related-functions"><span class="section-number">1.6.2.6. </span>MCU Initialization Related Functions:<a class="headerlink" href="#mcu-initialization-related-functions" title="Link to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Mcu_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="shell-related-functions">
+<h3 id="shell-related-functions"><span class="section-number">1.6.2.7. </span>Shell Related Functions:<a class="headerlink" href="#shell-related-functions" title="Link to this heading">¶</a></h3>
+<p>In main.c:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Uart_Init</span><span class="p">();</span>
+<span class="n">Log_Init</span><span class="p">();</span>
+<span class="n">Shell_Init</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>Call in a periodic task:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">//Functional function, placed in the loop task</span>
+<span class="n">Shell_Handler</span><span class="p">();</span>
+</pre></div>
+</div>
+</section>
+<section id="acoreboot-related-functions">
+<h3 id="acoreboot-related-functions"><span class="section-number">1.6.2.8. </span>Acoreboot Related Functions:<a class="headerlink" href="#acoreboot-related-functions" title="Link to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// acoreboot process, run once</span>
+<span class="n">RunAcoreBoot</span><span class="p">();</span>
+</pre></div>
+</div>
+</section>
+<section id="housekeeping">
+<h3 id="housekeeping"><span class="section-number">1.6.2.9. </span>HouseKeeping服务：<a class="headerlink" href="#housekeeping" title="Link to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// run once</span>
+<span class="n">Housekeeping_WriteMagicNum</span><span class="p">();</span>
+
+<span class="c1">// isr handle</span>
+<span class="n">ISR</span><span class="p">(</span><span class="n">Ipc_CpuIpc1Ch0Isr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Housekeeping_IrqHandler</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>This service is critical; its absence will cause issues with Acore’s startup.</p>
+</section>
+<section id="add-files-to-the-compilation-path">
+<h3 id="add-files-to-the-compilation-path"><span class="section-number">1.6.2.10. </span>Add files to the compilation path<a class="headerlink" href="#add-files-to-the-compilation-path" title="Link to this heading">¶</a></h3>
+<p>You need to add the required compilation paths to the corresponding YAML file. Please refer to the following for guidance: <a class="reference internal" href="j6_sysdev_mcu_0_build_en.html#section-change-build"><span class="std std-ref">Adding/Modifying MCU Image Compilation</span></a> chapter.</p>
+</section>
+<section id="add-other-functions">
+<h3 id="add-other-functions"><span class="section-number">1.6.2.11. </span>Add other functions<a class="headerlink" href="#add-other-functions" title="Link to this heading">¶</a></h3>
+<p>After the required code path has been added to the compilation path, you can call the corresponding functions—including both Horizon-provided driver functions and your own custom functions—by simply declaring or including the appropriate .h file.</p>
+</section>
+</section>
 </section>
 
 
@@ -415,7 +657,7 @@
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

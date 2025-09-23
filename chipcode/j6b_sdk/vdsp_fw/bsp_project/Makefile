@@ -29,6 +29,7 @@ INCS += -I$(SRC_PATH)/stllib
 INCS += -I$(SRC_PATH)/coredump
 INCS += -I$(SRC_PATH)/hardware
 INCS += -I$(SRC_PATH)/osal
+INCS += -I$(SRC_PATH)/driver/trace
 
 CFLAGS += -DCONFIG_HEAP_CLEAR_MEMORY_ON_FREE=0
 CFLAGS += -DIPC_XOS=1

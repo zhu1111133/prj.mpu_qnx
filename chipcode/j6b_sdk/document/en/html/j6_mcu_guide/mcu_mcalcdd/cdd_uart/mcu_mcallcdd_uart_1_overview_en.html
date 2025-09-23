@@ -49,7 +49,7 @@
     <title>3.19.2. Overview</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -337,7 +337,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
       
     
     </li>
@@ -498,7 +498,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -546,12 +567,12 @@
 <ul class="simple">
 <li><p>The software is currently designed for basic scenarios. It is extendable but may not fully cover all product requirements.</p></li>
 <li><p>Maximum available UARTs on MCU: 2.</p></li>
-<li><p>UART FIFO depth: 8 bits × 16.</p></li>
+<li><p>UART FIFO depth: 16 * 8bit, level: half full.</p></li>
 <li><p>Supported baud rates: 4800, 9600, 38400, 115200, 921600, and other common rates.</p></li>
 <li><p>Supported data bit configurations: 5–8 bits.</p></li>
 <li><p>Parity check support: Supported.</p></li>
 <li><p>Supported stop bit configurations: 1, 1.5, 2 stop bits.</p></li>
-<li><p>DMA mode support: In DMA mode, the send and receive buffer addresses provided by the application layer must be 64-byte aligned.</p></li>
+<li><p>DMA mode support (In DMA mode, the data sending and receiving buffers need to be aligned to 64 bytes, and the data length means a multiple of 8 bytes).</p></li>
 </ul>
 <p>Restrictions exist for multi-core usage. For detailed information, refer to the relevant section: <a class="reference internal" href="mcu_mcallcdd_uart_4_integration_en.html#uart-multicore-support"><span class="std std-ref">Multicore Support</span></a>.</p>
 </section>
@@ -580,13 +601,13 @@
 </section>
 <section id="file-diagram">
 <h2 id="file-diagram"><span class="section-number">3.19.2.4. </span>File Diagram<a class="headerlink" href="#file-diagram" title="Link to this heading">¶</a></h2>
-<img alt="../../../_images/FileDiagram3.png" class="align-center" src="../../../_images/FileDiagram3.png"/>
+<img alt="../../../_images/FileDiagram2.png" class="align-center" src="../../../_images/FileDiagram2.png"/>
 </section>
 <section id="descriptions">
 <h2 id="descriptions"><span class="section-number">3.19.2.5. </span>Descriptions<a class="headerlink" href="#descriptions" title="Link to this heading">¶</a></h2>
 <p>The UART driver is one of the CDD drivers in the standard AUTOSAR CDD framework. It abstracts the differences in UART hardware and provides a unified UART API to the upper layers.</p>
 <p>As shown in the figure below, UART provides interfaces to the upper layers while hiding the underlying hardware:</p>
-<img alt="../../../_images/overview6.png" class="align-center" src="../../../_images/overview6.png"/>
+<img alt="../../../_images/overview3.png" class="align-center" src="../../../_images/overview3.png"/>
 </section>
 </section>
 
@@ -637,7 +658,7 @@
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

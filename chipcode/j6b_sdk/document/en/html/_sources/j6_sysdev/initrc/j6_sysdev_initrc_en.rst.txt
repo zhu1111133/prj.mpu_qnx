@@ -22,7 +22,7 @@ The -m command turns on the typeid configuration of secpol or not, 0 does not tu
 
 .. code:: text
 
-    testinitrc -f /etc/slm/init_qnx.rc -m 0 -s 0 &
+    hbinitrc -f /etc/slm/init_qnx.rc -m 0 -s 0 &
 
 configuration script
 ========================
@@ -88,11 +88,11 @@ Currently after specifying uid/gid by adding id in init_qnc.rc. initrc will star
 
 3. Add: If customers want to add some additional processes as non-root, they can add uid and gid for their own processes in init_qnx.rc. Note that with secpol turned on, root and non-root are different privilege domains. So you need to add additional nonroot identifiers to your process in policy.
 
-Notes 
+Notes
 ===============
 
 Some of the services started in init_qnx.rc are basic driver services, active kill will affect the basic operation of the system, it is not recommended to do active kill for keep-alive testing.
 Like regmap, interrupt and other basic functions, Kill will affect the normal operation of the system.
 For example, it is not recommended to kill the process that integrates diagnostics, otherwise it will re-test the system.
-Specifically, the following services can be killed for testing: 
+Specifically, the following services can be killed for testing:
 wdtkick, hb_a78_sbist, dumper, videosys, bpu, log related, ddr_monitor, screen_service, rtc, pps, global_time.

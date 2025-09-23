@@ -794,7 +794,7 @@ static int32_t deserializer_stream_on(deserial_info_t *max9296_info, uint32_t po
 		return 0;
 	}
 	phy_type = DES_LANE_MODE_CPHY(max9296_info->lane_mode);
-	if ((max9296_info->deserial_attr & BIT(3)) || (phy_type != 0)) {
+	if ((max9296_info->deserial_attr & DES_ATTR_FORCEON_DISABLE) || (phy_type != 0)) {
 		setting_size = sizeof(max9296_stream_on_setting) / sizeof(uint32_t) / 3;
 		pdata = max9296_stream_on_setting;
 	} else {
@@ -827,10 +827,10 @@ static int32_t deserializer_stream_off(deserial_info_t *max9296_info, uint32_t p
 	}
 
 	phy_type = DES_LANE_MODE_CPHY(max9296_info->lane_mode);
-	if ((max9296_info->deserial_attr & BIT(3)) || (phy_type != 0)) {
+	if ((max9296_info->deserial_attr & DES_ATTR_FORCEON_DISABLE) || (phy_type != 0)) {
 		setting_size = sizeof(max9296_stream_off_setting) / sizeof(uint32_t) / 2;
 		pdata = max9296_stream_off_setting;
-	} else if (max9296_info->deserial_attr & BIT(4)) {
+	} else if (max9296_info->deserial_attr & DES_ATTR_FORCEOFF_ENABLE) {
 		setting_size = sizeof(max9296_force_stream_off_setting) / sizeof(uint32_t) / 2;
 		pdata = max9296_force_stream_off_setting;
 	}
@@ -857,7 +857,7 @@ static int32_t deserializer_stream_off_init(deserial_info_t *max9296_info, uint3
 	}
 
 	phy_type = DES_LANE_MODE_CPHY(max9296_info->lane_mode);
-	if ((max9296_info->deserial_attr & BIT(3)) || (phy_type != 0)) {
+	if ((max9296_info->deserial_attr & DES_ATTR_FORCEON_DISABLE) || (phy_type != 0)) {
 		setting_size = sizeof(max9296_stream_off_setting) / sizeof(uint32_t) / 2;
 		pdata = max9296_stream_off_setting;
 	} else {
@@ -899,12 +899,20 @@ static int32_t max9296_init(deserial_info_t *deserial_if)
 			deserial_if->index, deserial_if->deserial_name);
 		return ret;
 	}
-	ret = max9296_pipe_config(deserial_if, &pipe_info);
-	if (ret < 0) {
-		vin_err("deserial%d %s pipe config fail\n",
+
+	if (deserial_if->deserial_attr & DES_ATTR_TUNNEL_ENABLE) {
+		vin_err("deserial%d %s unsupport tunnel mode\n",
 			deserial_if->index, deserial_if->deserial_name);
-		return ret;
+		return -1;
+	} else {
+		ret = max9296_pipe_config(deserial_if, &pipe_info);
+		if (ret < 0) {
+			vin_err("deserial%d %s pipe config fail\n",
+				deserial_if->index, deserial_if->deserial_name);
+			return ret;
+		}
 	}
+
 	ret = max9296_phy_lane_mode_cfg(deserial_if);
 	if (ret < 0) {
 		vin_err("deserial%d %s phy lane_mode config fail\n",

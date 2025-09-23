@@ -65,7 +65,13 @@ static void	config_sub_second_increment(
 static int	dwceqos_ptp_wait_on_ctrl(struct dwceqos_softc *sc,
 		    int cmd, int delay_ms);
 
-#define	CLOCK_PTP_RATE		200000000	/* 200 MHz */
+#define ACCURACY_CONFIG     2ULL
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+#define	CLOCK_PTP_RATE		400000000	/* 400 MHz */
+#endif
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define	CLOCK_PTP_RATE		250000000	/* 250 MHz */
+#endif
 
 int
 dwceqos_ptp_start(struct dwceqos_softc *sc)
@@ -122,15 +128,16 @@ dwceqos_ptp_init_hw(struct dwceqos_softc *sc)
 	WRITE4(sc, MAC_TIMESTAMP_CTRL, tsctrl);
 
 	/*
-	 * addend = 2^32/PTP_CLOCK_RATE.
-	 * our real clock rate could be 200MHz, but we can't work with this rate.
+	 * addend = 2^32 / freq_div_ratio.
+	 * freq_div_ratio = ptp_clock_rate / require_ptp_clock_rate.
+	 * our real clock rate could be 400MHz, but we can't work with this rate.
 	 * Otherwize the addend would be 0xffffffff and we won't be able to increase the rate.
 	 * So I'm tweaking the registers differently:
-	 * we set the registers as if the clock is 50Mhz, which is 4 times slower:
-	 * So the addend is 2^32 / (ptp_clock_rate / 50Mhz)
+	 * we set the registers as if the clock is 200MHz, which is 2 times slower:
+	 * So the addend is 2^32 / (400MHz / 200MHz)
 	 */
 
-	temp = ((1ULL<<32) / (sc->ptp_clk_rate / 50000000.0));
+	temp = (1ULL<<32) / ACCURACY_CONFIG;
 
 	sc->addend = (uint32_t)temp;
 
@@ -249,16 +256,16 @@ configure_ptp_clock_params(struct dwceqos_softc *sc)
 			sc->ptp_clk_rate = CLOCK_PTP_RATE;
 		}
 	}
-	sc->ssync = 1000000000ULL/sc->ptp_clk_rate;
+	sc->ssync = ACCURACY_CONFIG * 1000000000ULL / sc->ptp_clk_rate;
 }
 
 static void
 config_sub_second_increment(struct dwceqos_softc const *const sc)
 {
-	/* I'm counting SSINC as if the clock was 50MHz. */
+	/* I'm counting SSINC as if the clock was DWCEQOS_MAC_PTP_CLK / ACCURACY_CONFIG. */
 	uint32_t ssinc;
 
-	ssinc = 20; /* (int)(1000000000.0/50000000.0) */
+	ssinc = sc->ssync;
 
 	ssinc = (ssinc << SSINC_SHIFT) & SSINC_MASK;
 	WRITE4(sc, MAC_SUB_SECOND_INC, ssinc);
@@ -298,10 +305,33 @@ dwceqos_ptp_wait_on_ctrl(struct dwceqos_softc *sc, int cmd, int delay_ms)
 int
 dwceqos_ptp_get_time(device_t dev, struct ptp_time *ptp_time)
 {
+	uint8_t idx = 0;
+	uint64_t ns = 0;
+	uint64_t sec0 = 0, sec1 = 0;
 	struct dwceqos_softc *sc = device_get_softc(dev);
-	
-	ptp_time->sec = READ4(sc, MAC_SYSTEM_TIME_SEC);
-	ptp_time->nsec = READ4(sc, MAC_SYSTEM_TIME_NANO);
+
+	/*The purpose of reading the time in this way is to prevent the time reading
+	 * error caused by the carry of the nanosecond.
+	 * E.g:
+	 * First read the nanosecond value: 999999999 (the time at this moment is 10s + 999999999ns);
+	 * Then read the second value: 11 (the time at this moment is 11s + 10ns);
+	 * The time returned by the function is: 11s + 999999999ns;
+	 */
+	sec1 = READ4(sc, MAC_SYSTEM_TIME_SEC);
+	do {
+		sec0 = sec1;
+		ns = READ4(sc, MAC_SYSTEM_TIME_NANO);
+		sec1 = READ4(sc, MAC_SYSTEM_TIME_SEC);
+		idx++;
+	} while((sec0 != sec1) && (idx < 3));
+
+	if (sec0 != sec1) {
+		device_printf(sc->dev, "%s: error:sec0 = %lu, sec1 = %lu, ns = %lu\n",
+				__func__, sec0, sec1, ns);
+	}
+
+	ptp_time->sec = sec1;
+	ptp_time->nsec = ns;
 
 	return (EOK);
 }

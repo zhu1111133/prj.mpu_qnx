@@ -6,7 +6,8 @@ Configurations
 
 **Overview**
 
-EB can configure up to 12 independent PWM channels for J6E, with each channel supporting configuration of period, duty cycle, polarity, waveform alignment, interrupt edge, interrupt notification, DMA output, DMA completion interrupt notification.
+
+EB can configure up to 2 independent PWM channels, with each channel supporting configuration of period, duty cycle, polarity, waveform alignment, interrupt edge, interrupt notification, DMA output, DMA completion interrupt notification.
 
 
 **Container**
@@ -92,9 +93,11 @@ Independently configure a list of each PWM channel
 
 Contains multiple parameters:
 
-   Channel ID (0 -> 11)
 
-The logical channel of PWM (0 -> 11)
+   Channel ID (0 -> 1)
+
+Pwm的逻辑通道(0 -> 1)
+
 
 PwmHwChannels
 
@@ -275,7 +278,8 @@ Memmap
 
 Multicore
 ---------------------------------------------------------------------
-None
+
+PWM has only one IP, thus concurrent multi-core usage is not supported. However, single-core operation with core migration is possible. In the EB configuration, after selecting the desired operating core via the "Pwm Core Operating Id" parameter, initialization and other driver interfaces must be called on the specified core. Calling these driver interfaces from any non-designated core will have no effect.
 
 Other
 ---------------------------------------------------------------------

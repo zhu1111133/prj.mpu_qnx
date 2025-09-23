@@ -948,14 +948,6 @@ static int32_t mem_try_dma_copy_locked(mem_manager_ctx_t * ctx,
 			(size_t)HB_MEM_ERR_MAX_STR_SIZE));
 		return HB_MEM_ERR_INVALID_VADDR;
 	}
-#ifdef __linux__
-	if (((uint64_t)flags & (uint64_t)HB_MEM_USAGE_SG) != 0UL) {
-		(void)pthread_mutex_unlock(alloc_mutex);
-		MEMLOG(ERR, "%s <%s:%d> HB_MEM_USAGE_SG buffer don't support dma.\n",
-			TAG, __FUNCTION__, __LINE__);
-		return HB_MEM_ERR_INVALID_PARAMS;
-	}
-#endif
 
 	ret = mem_get_vaddr_info(ctx, src_vaddr, &src_buf_size, &src_buf_handle, &src_start_virt_addr,
 			&src_start_phys_addr, &flags);
@@ -967,14 +959,7 @@ static int32_t mem_try_dma_copy_locked(mem_manager_ctx_t * ctx,
 			(size_t)HB_MEM_ERR_MAX_STR_SIZE));
 		return HB_MEM_ERR_INVALID_VADDR;
 	}
-#ifdef __linux__
-	if (((uint64_t)flags & (uint64_t)HB_MEM_USAGE_SG) != 0UL) {
-		(void)pthread_mutex_unlock(alloc_mutex);
-		MEMLOG(ERR, "%s <%s:%d> HB_MEM_USAGE_SG buffer don't support dma.\n",
-			TAG, __FUNCTION__, __LINE__);
-		return HB_MEM_ERR_INVALID_PARAMS;
-	}
-#endif
+
 	alloc_fd = ctx->mem_alloc_fd;
 	mem_osal_allocator_inc_ref(alloc_fd, &dst_buf_handle);
 	mem_osal_allocator_inc_ref(alloc_fd, &src_buf_handle);
@@ -1680,7 +1665,7 @@ static void mem_set_graphic_buf_group_offset(hb_mem_graphic_buf_group_t *in_grou
 static int32_t mem_try_import_graph_buf_group_locked(mem_manager_ctx_t * ctx, hb_mem_graphic_buf_group_t *in_group,
 							hb_mem_graphic_buf_group_t *out_group)
 {
-	int32_t ret = 0, group_id, hb_fd = -1;
+	int32_t ret = 0, group_id;
 	hb_mem_graphic_buf_group_t tmp_group = {0};
 	mem_tree_mem_node_t *group_node = NULL;
 	pthread_mutex_t *alloc_mutex;
@@ -1708,7 +1693,7 @@ static int32_t mem_try_import_graph_buf_group_locked(mem_manager_ctx_t * ctx, hb
 		ret = mem_get_graph_buf_group_nolock(ctx, group_node, &tmp_group);
 		if (ret != 0) {
 			MEMLOG(ERR, "%s <%s:%d> Get graph buf group failed.\n",
-				TAG, __FUNCTION__, __LINE__, hb_fd);
+				TAG, __FUNCTION__, __LINE__);
 			(void)pthread_mutex_unlock(alloc_mutex);
 			(void)pthread_mutex_unlock(&ctx->mem_group_mutex);
 			return ret;

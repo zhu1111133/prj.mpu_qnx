@@ -17,7 +17,6 @@
 ###########################################################################
 
 # [+keeplinked]
-[+compress]
 [image=0x89000000]
 [virtual=aarch64le,raw] .bootstrap = {
     # Options specific to this BSP:
@@ -36,7 +35,7 @@
     PATH=/proc/boot:/bin:/usr/bin:/usr/photon/bin:/opt/bin:/sbin:/usr/sbin:/usr/lib:/tmp:/etc:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin
     # [+raw]
     LD_LIBRARY_PATH=/usr/hobot/lib/sensor:/proc/boot:/lib:/usr/lib:/lib/dll:/opt/lib:/usr/photon/lib:/usr/lib:/tmp:/etc:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci
-    [+keeplinked] procnto-smp-instr -v #-mr
+    [+keeplinked] procnto-smp-instr -v -mr
 }
 
 [+script] .script = {
@@ -48,7 +47,7 @@
 	# Setup Environment variables
 	ENV=/etc/profile
 
-	LOGLEVEL=8
+	LOGLEVEL=3
 	QH_LOG_CONFIG_CTX=all:slog2=info
 	QH_LOG_CONFIG_SLOG2="high:min_sev=warning;low:pages=32;flags:discard_newline"
 	QH_LOG_CONFIG_SLOG2__camsys="high:pages=8,min_sev=warning;low:pages=128;flags:discard_newline"
@@ -56,7 +55,7 @@
 
 	secpolgenerate -u -t 50
 
-	testinitrc -f /etc/slm/init_qnx.rc -m 1 -s 0 &
+	hbinitrc -f /etc/slm/init_qnx.rc -m 1 -s 0 &
 
 	reopen /dev/ser1
 
@@ -73,7 +72,9 @@
 
 	/etc/init.d/hobot-appinit.sh &
 
-    start_sshd
+	waitfor /dev/io-sock/devs-dwceqos.so/dwceqos0
+
+	start_sshd
 
 	qconn port=8133
 }
@@ -93,23 +94,7 @@
 ################################################################################################
 ## Serial drivers
 ################################################################################################
-/sbin/devc-ser8250-dw=../../../install/aarch64le/sbin/devc-ser8250-dw
-
-
-# SPI driver
-/sbin/spi-dwc-hobotj6x=../../../install/aarch64le/sbin/spi-dwc-hobotj6x
-
-# RTC driver
-/sbin/rtc=../../../install/aarch64le/sbin/rtc
-
-# PPS driver
-/sbin/pps=../../../install/aarch64le/sbin/pps
-
-################################################################################################
-## I2C drivers
-################################################################################################
-##i2c test bin##
-##i2c libraries##
+[uid=0 gid=0 perms=0755] /sbin/devc-ser8250-dw=../../../install/aarch64le/sbin/devc-ser8250-dw
 
 ################################################################################################
 ## NOR flash driver files
@@ -120,8 +105,7 @@
 ################################################################################################
 ## Block drivers
 ################################################################################################
-/sbin/devb-sdmmc-hobotj6x=../../../install/aarch64le/sbin/devb-sdmmc-hobotj6x
-/sbin/hobot_vspi=../../../install/aarch64le/sbin/hobot_vspi
+[uid=0 gid=0 perms=0755] /sbin/devb-sdmmc-hobotj6x=../../../install/aarch64le/sbin/devb-sdmmc-hobotj6x
 
 ################################################################################################
 ## Block driver support libraries
@@ -295,6 +279,7 @@ fi
 [uid=0 gid=0 perms=755] /sbin/prepare_dhcpcd=../../../install/etc/eth/prepare_dhcpcd.sh
 [uid=0 gid=0 perms=755] /sbin/eth_ip_cfg=../../../install/etc/eth/eth_ip_cfg.sh
 [uid=0 gid=0 perms=755] /sbin/start_sshd=../../../install/etc/eth/ssh-server.sh
+[uid=0 gid=0 perms=755] /sbin/eth_ready=../../../install/etc/eth/eth_ready.sh
 
 [uid=0 gid=0 perms=755] /usr/sbin/ptpd2=ptpd2
 
@@ -424,7 +409,7 @@ qnxdriver:x:1001
 [uid=0 gid=0 perms=0744] /etc/init.d/ec_public_key.pem = ${QTD_KEY_PATH}/ec_public_key.pem
 [uid=0 gid=0 perms=0744] /etc/init.d/pre_shutdown.sh=../../../install/etc/init.d/pre_shutdown.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/post_shutdown.sh=../../../install/etc/init.d/post_shutdown.sh
-
+[uid=0 gid=0 perms=0755] /sbin/regmap=../../../install/aarch64le/sbin/regmap
 
 # for emmc booting and root fs mount
 [uid=0 gid=0 type=dir dperms=0755] /boot
@@ -504,21 +489,6 @@ libiconv.so.1
 [uid=0 gid=0 perms=644] /lib/libdiaglib.so=libdiaglib.so
 
 ###########################################################################
-## bpu driver
-###########################################################################
-[uid=0 gid=0 perms=755] /usr/bin/bpu=bpu
-[uid=0 gid=0 perms=644] /lib/libbpu_drv.so=libbpu_drv.so
-###########################################################################
-## bpu firmware
-###########################################################################
-[uid=0 gid=0 perms=755] /usr/lib/firmware/bpu_apm.bin=../../bpu/aarch64/j6b/bpu_apm.bin
-###########################################################################
-## bpu lib
-###########################################################################
-[uid=0 gid=0 perms=644] /lib/libbpu.so.1=libbpu.so
-[uid=0 gid=0 perms=644] /lib/libbpu.so.2=libbpu.so
-
-###########################################################################
 ## gpio test files
 ###########################################################################
 [uid=0 gid=0 perms=644] /lib/libgpio_stl.so=libgpio_stl.so
@@ -551,7 +521,7 @@ libiconv.so.1
 [uid=0 gid=0 perms=644] /lib/libhpatchz.so=../../../install/aarch64le/lib/libhpatchz.so.1
 
 [uid=0 gid=0 perms=755] /sbin/boardinfo=../../../install/aarch64le/sbin/boardinfo
-[uid=0 gid=0 perms=755] /sbin/testinitrc=../../../install/aarch64le/sbin/testinitrc
+[uid=0 gid=0 perms=755] /sbin/hbinitrc=../../../install/aarch64le/sbin/hbinitrc
 [uid=0 gid=0 perms=755] /bin/bash=../../../install/aarch64le/bin/bash
 
 
@@ -569,21 +539,21 @@ libiconv.so.1
 ###########################################################################
 ## OPTEE
 ###########################################################################
-#[uid=0 gid=0 perms=755] /sbin/hb_st_server=../../../install/aarch64le/sbin/hb_st_server
-#[uid=0 gid=0 perms=755] /etc/init.d/optee_setup.sh = ../../../install/etc/init.d/optee_setup.sh
-#[uid=0 gid=0 perms=644] /usr/lib/engines-3/hsm_engine.so=libhsm_engine.so
-#[uid=0 gid=0 perms=644] /usr/lib/libfscrypto.so=libfscrypto.so
-#[uid=0 gid=0 perms=644] /lib/libhsm-prov.so=libhsm-prov.so
-#[uid=0 gid=0 perms=644] /lib/libhost-prov.so=libhost-prov.so
+[uid=0 gid=0 perms=755] /sbin/hb_st_server=../../../install/aarch64le/sbin/hb_st_server
+[uid=0 gid=0 perms=755] /etc/init.d/optee_setup.sh = ../../../install/etc/init.d/optee_setup.sh
+[uid=0 gid=0 perms=644] /usr/lib/libfscrypto.so=libfscrypto.so
+[uid=0 gid=0 perms=644] /lib/libhsm-prov.so=libhsm-prov.so
+[uid=0 gid=0 perms=644] /lib/libhost-prov.so=libhost-prov.so
+[uid=0 gid=0 perms=0744] /usr/bin/openssl=openssl
+[uid=0 gid=0 perms=0744] /etc/init.d/openssl.cnf = ../../../install/etc/init.d/openssl.cnf
 
 
 ###########################################################################
 ## FUSA
 ###########################################################################
-#[uid=0 gid=0 perms=0744] /etc/init.d/fusa_period_open.sh = ../../../install/etc/init.d/fusa_period_open.sh
 [uid=0 gid=0 perms=0644] /lib/libfusa-driver.so = ../../../install/aarch64le/lib/libfusa-driver.so
-#[uid=0 gid=0 perms=0644] /lib/libfusa-driverS.a = ../../../install/aarch64le/lib/libfusa-driverS.a
-#[uid=0 gid=0 perms=0644] /lib/libfusa-driver.so.1 = ../../../install/aarch64le/lib/libfusa-driver.so.1
+[uid=0 gid=0 perms=0755] /sbin/fusa=../../../install/aarch64le/sbin/fusa
+
 ###########################################################################
 ## ham support files
 ###########################################################################
@@ -787,7 +757,9 @@ export HOSTNAME=Neutrino
 export TMPDIR=/tmp
 export LOGNAME=root
 export BMEM_CACHEABLE=true
-export PS1='$(whoami)@hobot:$(pwd)# '
+export BOARDID=`on -W 3 -w /sys/class/boardinfo cat /sys/class/boardinfo/adc_boardid`
+export BOARDNAME=`on -W 3 -w /sys/class/boardinfo cat /sys/class/boardinfo/hw_name`
+export PS1='$(whoami)@$BOARDNAME:$(pwd)# '
 export LOGLEVEL=3
 export QH_LOG_CONFIG_CTX=all:slog2=info
 export QH_LOG_CONFIG_SLOG2="high:min_sev=warning;low:pages=32;flags:discard_newline"
@@ -795,6 +767,7 @@ export QH_LOG_CONFIG_SLOG2__camsys="high:pages=8,min_sev=warning;low:pages=128;f
 export BOARD_SHUTDOWN_DLL=/lib/libhb_shutdown.so
 export VALGRIND_LIB=/system/lib/valgrind
 export LIBC_STRINGS=aarch64_neon
+export OPENSSL_CONF=/etc/init.d/openssl.cnf
 }
 
 

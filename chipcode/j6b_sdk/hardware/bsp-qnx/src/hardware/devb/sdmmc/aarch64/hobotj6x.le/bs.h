@@ -62,7 +62,7 @@ hobot_out8(uintptr_t const __addr, const uint8_t __data) {
 }
 
 static inline void __attribute__((__unused__))
-hobot_out16(uintptr_t const __addr, const uint8_t __data) {
+hobot_out16(uintptr_t const __addr, const uint16_t __data) {
     const uint32_t    __oldval = *(volatile uint32_t *)(__addr & ~3ul);
     const uint32_t    __word_shift = (uint32_t)REG_OFFSET_IN_BITS(__addr);
     const uint32_t    __mask = 0xffffu << __word_shift;

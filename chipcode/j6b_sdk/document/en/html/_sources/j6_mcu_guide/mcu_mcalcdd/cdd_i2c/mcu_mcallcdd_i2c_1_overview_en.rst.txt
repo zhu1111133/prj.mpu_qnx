@@ -13,7 +13,7 @@ File Structure
 File List
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- Mcalcdd/Common/Register/I2c_Register.h # Register related content
+- McalCdd/Common/Register/inc/I2c_Register.h # Register related content
 - McalCdd/I2c/src/I2c.c   # Driver code
 - McalCdd/I2c/src/I2c_Lld.c # Low-level driver code
 - McalCdd/I2c/inc/I2c.h  # Driver header file

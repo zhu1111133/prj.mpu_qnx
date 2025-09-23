@@ -49,7 +49,7 @@
     <title>1.5. MCU Minimum System Development</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -432,7 +432,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -803,74 +824,81 @@ which affects the MCU’s access to registers on the Acore side.</p></td>
 </tr>
 <tr class="row-even"><td><p>MCU_DATA</p></td>
 <td><p>0x3FF6_8000</p></td>
-<td><p>512K</p></td>
-<td><p>Space for MCU data, which has initialized value</p></td>
+<td><p>508K</p></td>
+<td><p>Space for MCU data, which has initialized value
+extra caution when change, refer to:
+<a class="reference internal" href="j6_sysdev_mcu_7_sram_partition_en.html#linker-script-and-yaml-special-address"><span class="std std-ref">Linker script and YAML special address</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>CRYPTO_Reserved</p></td>
+<tr class="row-odd"><td><p>LOG_SHARE_Reserved</p></td>
+<td><p>0x3FFE_6000</p></td>
+<td><p>8K</p></td>
+<td><p>Space for storing MCU logs, where the logs will be overwritten in a circular manner.</p></td>
+</tr>
+<tr class="row-even"><td><p>CRYPTO_Reserved</p></td>
 <td><p>0x3FFE_8000</p></td>
 <td><p>32K</p></td>
 <td><p>Space required for HSM, MCU crypto, and fusa.</p></td>
 </tr>
-<tr class="row-even"><td><p>HSM_Reserved</p></td>
+<tr class="row-odd"><td><p>HSM_Reserved</p></td>
 <td><p>0x3FFF_0000</p></td>
 <td><p>20K</p></td>
 <td><p>Space required for HSM and Open-TEE images, dedicated to the HSM core.</p></td>
 </tr>
-<tr class="row-odd"><td><p>LOG_HSM_Reserved</p></td>
+<tr class="row-even"><td><p>LOG_HSM_Reserved</p></td>
 <td><p>0x3FFF_5000</p></td>
 <td><p>8K</p></td>
 <td><p>Space required for HSM logs, which will be overwritten in a circular manner.</p></td>
 </tr>
-<tr class="row-even"><td><p>AON_SRAM_Reserved</p></td>
+<tr class="row-odd"><td><p>AON_SRAM_Reserved</p></td>
 <td><p>0x3FFF_7000</p></td>
 <td><p>32K</p></td>
 <td><p>for software aon data use</p></td>
 </tr>
-<tr class="row-odd"><td><p>CUSTOMER_Reserved</p></td>
+<tr class="row-even"><td><p>CUSTOMER_Reserved</p></td>
 <td><p>0x3FFF_F000</p></td>
 <td><p>4K</p></td>
 <td><p>Reserved for customer use</p></td>
 </tr>
-<tr class="row-even"><td><p>FLASH_STARTUP</p></td>
+<tr class="row-odd"><td><p>FLASH_STARTUP</p></td>
 <td><p>0x4000_0000</p></td>
 <td><p>16K</p></td>
 <td><p>Startup code location, the first instruction must be placed at 0x40000000.
 Otherwise, an exception will occur when jumping from SBL to MCU image execution.</p></td>
 </tr>
-<tr class="row-odd"><td><p>FIXVARADDR_Reserved</p></td>
+<tr class="row-even"><td><p>FIXVARADDR_Reserved</p></td>
 <td><p>0x4000_4000</p></td>
 <td><p>24K</p></td>
 <td><p>The area used for debugging in the Horizon release version,
 used for fixed address variables. If customers use
 their own version, this space can be used freely.</p></td>
 </tr>
-<tr class="row-even"><td><p>FLASH</p></td>
+<tr class="row-odd"><td><p>FLASH</p></td>
 <td><p>0x4000_A000</p></td>
 <td><p>6049K</p></td>
 <td><p>Area for code etc.</p></td>
 </tr>
-<tr class="row-odd"><td><p>APP_HEAP_Reserved</p></td>
+<tr class="row-even"><td><p>APP_HEAP_Reserved</p></td>
 <td><p>0x405F_2400</p></td>
 <td><p>32K</p></td>
 <td><p>Space required for dynamic buffer allocation of upper-layer applications in the Horizon release version.
 If the customer does not use the upper-layer applications provided by Horizon, this space can be freely used.</p></td>
 </tr>
-<tr class="row-even"><td><p>LOG_SHARE_Reserved</p></td>
+<tr class="row-odd"><td><p>LOG_SHARE_Reserved</p></td>
 <td><p>0x405F_A400</p></td>
 <td><p>8K</p></td>
-<td><p>Space for storing MCU logs, where the logs will be overwritten in a circular manner.</p></td>
+<td><p>Space for compatibility only, no actual use.</p></td>
 </tr>
-<tr class="row-odd"><td><p>SCMI_IPC_Reserved</p></td>
+<tr class="row-even"><td><p>SCMI_IPC_Reserved</p></td>
 <td><p>0x405F_C400</p></td>
 <td><p>12K</p></td>
 <td><p>Space required for SCMI IPC communication, used for buffers and critical data.</p></td>
 </tr>
-<tr class="row-even"><td><p>PMCFG_Reserved</p></td>
+<tr class="row-odd"><td><p>PMCFG_Reserved</p></td>
 <td><p>0x405F_F400</p></td>
 <td><p>2K</p></td>
 <td><p>The reserved data area for partitionManagement, currently not in use.</p></td>
 </tr>
-<tr class="row-odd"><td><p>REGMAP_Reserved</p></td>
+<tr class="row-even"><td><p>REGMAP_Reserved</p></td>
 <td><p>0x405F_FC00</p></td>
 <td><p>1K</p></td>
 <td><p>The handshake data with Acore. If this area is overwritten,
@@ -878,22 +906,22 @@ it will cause Acore’s regmap read/write to bypass the MCU proxy and use local 
 However, since the firewall is enabled, Acore does not have read/write permissions for related registers,
 which will lead to an SError on Acore.</p></td>
 </tr>
-<tr class="row-even"><td><p>IPC_Reserved</p></td>
+<tr class="row-odd"><td><p>IPC_Reserved</p></td>
 <td><p>0x4060_0000</p></td>
 <td><p>21504K</p></td>
 <td><p>Space required for IPC, where the IPC buffer and critical data are stored.</p></td>
 </tr>
-<tr class="row-odd"><td><p>XDOMAIN_A_Rserved</p></td>
+<tr class="row-even"><td><p>XDOMAIN_A_Rserved</p></td>
 <td><p>0x41B0_0000</p></td>
 <td><p>5120K</p></td>
 <td><p>Space for cross domain use.</p></td>
 </tr>
-<tr class="row-even"><td><p>XDOMAIN_B_Rserved</p></td>
+<tr class="row-odd"><td><p>XDOMAIN_B_Rserved</p></td>
 <td><p>0x4200_0000</p></td>
 <td><p>5120K</p></td>
 <td><p>Space for cross domain use.</p></td>
 </tr>
-<tr class="row-odd"><td><p>OTAFLASH_Reserved</p></td>
+<tr class="row-even"><td><p>OTAFLASH_Reserved</p></td>
 <td><p>0x4250_0000</p></td>
 <td><p>5120K</p></td>
 <td><p>Space OTA temp use.</p></td>
@@ -904,11 +932,16 @@ which will lead to an SError on Acore.</p></td>
 <p class="admonition-title">Attention</p>
 <p>0x40000000 is the starting address of the MCU DRAM. The first instruction of the MCU image startup code (in the startup.s file) will be placed at this address. Please ensure that this location is where the MCU’s first instruction is located. Otherwise, there will be an issue when jumping from SBL to the MCU image for execution. If you want to modify the location of the MCU image’s first instruction, you need to simultaneously modify the SBL code’s address for jumping to the MCU execution, compile a new SBL image, and then run the modified MCU startup address image.</p>
 </div>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>extra caution when change, refer to: <a class="reference internal" href="j6_sysdev_mcu_7_sram_partition_en.html#linker-script-and-yaml-special-address"><span class="std std-ref">Linker script and YAML special address</span></a>.</p>
+</div>
 <p>Below is the link file explaining the roles of some variables provided in the linker script:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>MEMORY<span class="w"> </span><span class="o">{</span>
 <span class="w">        </span>MCU_STACK<span class="w">           </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x3FEAC000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>32K<span class="w">    </span><span class="c1"># mcu stack</span>
 <span class="w">        </span>MCU_BSS<span class="w">             </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x3FEB4000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>720K<span class="w">   </span><span class="c1"># mcu bss</span>
-<span class="w">        </span>MCU_DATA<span class="w">            </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x3FF68000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>512K<span class="w">   </span><span class="c1"># mcu data</span>
+<span class="w">        </span>MCU_DATA<span class="w">            </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x3FF68000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>504K<span class="w">   </span><span class="c1"># mcu data</span>
+<span class="w">        </span>LOG_SHARE_Reserved<span class="w">  </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x3FFE6000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>8K<span class="w">     </span><span class="c1"># for log</span>
 <span class="w">        </span>CRYPTO_Reserved<span class="w">     </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x3FFE8000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>32K<span class="w">    </span><span class="c1"># hsm crypto</span>
 <span class="w">        </span>HSM_Reserved<span class="w">        </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x3FFF0000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>20K<span class="w">    </span><span class="c1"># for hsm</span>
 <span class="w">        </span>LOG_HSM_Reserved<span class="w">    </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x3FFF5000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>8K<span class="w">     </span><span class="c1"># for hsm log</span>
@@ -918,7 +951,7 @@ which will lead to an SError on Acore.</p></td>
 <span class="w">        </span>FIXVARADDR_Reserved<span class="w"> </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x40004000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>24K<span class="w">    </span><span class="c1"># for debug</span>
 <span class="w">        </span>FLASH<span class="w">               </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x4000A000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>6049K<span class="w">  </span><span class="c1"># OS/APP etc.</span>
 <span class="w">        </span>APP_HEAP_Reserved<span class="w">   </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405F2400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>32K<span class="w">    </span><span class="c1"># for app malloc</span>
-<span class="w">        </span>LOG_SHARE_Reserved<span class="w">  </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405FA400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>8K<span class="w">     </span><span class="c1"># for log</span>
+<span class="w">        </span>LOG_LEGACY_Reserved<span class="w"> </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405FA400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>8K<span class="w">     </span><span class="c1"># for compatibility</span>
 <span class="w">        </span>SCMI_IPC_Reserved<span class="w">   </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405FC400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>12K<span class="w">    </span><span class="c1"># for scmi</span>
 <span class="w">        </span>PMCFG_Reserved<span class="w">      </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405FF400,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>2K<span class="w">     </span><span class="c1"># for partionmanagement</span>
 <span class="w">        </span>REGMAP_Reserved<span class="w">     </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x405FFC00,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>1K<span class="w">     </span><span class="c1"># for regmap</span>
@@ -1097,6 +1130,10 @@ SECTIONS<span class="w"> </span><span class="o">{</span>
 <span class="w">        </span>.LOG_SHARE<span class="w"> </span>CLEAR<span class="w"> </span>NOLOAD:<span class="w"> </span><span class="o">{</span>
 <span class="w">                </span>*<span class="o">(</span>.log_share<span class="o">)</span>
 <span class="w">        </span><span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span>LOG_SHARE_Reserved
+
+<span class="w">        </span>.LOG_LEGACY<span class="w"> </span>CLEAR<span class="w"> </span>NOLOAD:<span class="w"> </span><span class="o">{</span>
+<span class="w">                </span>*<span class="o">(</span>.log_legacy<span class="o">)</span>
+<span class="w">        </span><span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span>LOG_LEGACY_Reserved
 
 <span class="w">        </span>.SCMI_IPC<span class="w"> </span>CLEAR<span class="w"> </span>NOLOAD<span class="w"> </span>ALIGN<span class="o">(</span><span class="m">4096</span><span class="o">)</span>:<span class="w"> </span><span class="o">{</span>
 <span class="w">                </span>*<span class="o">(</span>.scmi_ipc<span class="o">)</span>
@@ -1764,7 +1801,7 @@ provide<span class="o">(</span><span class="nv">eth_code_and_data_len</span><spa
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

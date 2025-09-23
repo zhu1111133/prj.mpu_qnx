@@ -23,45 +23,36 @@ CXXFLAGS += -Wall
 CFLAGS_DYNAMIC += -fPIC -shared
 CFLAGS_STATIC += -rcs
 LDFLAGS := -L${MODULE_OUT_DIR}/lib  -L${MODULE_OUT_DIR}/../diaglib/src -L${OUTPUT_HBROOTFS_DIR}/usr/lib ${LDFLAGS} \
-			-L${MODULE_OUT_DIR}/../../stl/sample_stl/ \
 			-L${MODULE_OUT_DIR}/../../stl/vdsp_stl/ \
-			-L${MODULE_OUT_DIR}/../../stl/apbtimer_stl/ \
 			-L${MODULE_OUT_DIR}/../../stl/mmc_stl/ \
 			-L${MODULE_OUT_DIR}/../../stl/hwspinlock_stl/ \
 			-L${MODULE_OUT_DIR}/../../stl/mailbox_stl/ \
 			-L${MODULE_OUT_DIR}/../../stl/mdma_stl/ \
 			-L${MODULE_OUT_DIR}/../../stl/eth_stl/ \
-			-L${MODULE_OUT_DIR}/../../stl/spi_stl/ \
 			-L${MODULE_OUT_DIR}/../../stl/xpcs_stl/ \
 			-L${MODULE_OUT_DIR}/../../stl/gpio_stl/
 
 INCS := -I${OUTPUT_HBROOTFS_DIR}/include \
 		-I${SRC_PATH}/diaglib/include ${INCS} -I$(MODULE_OUT_DIR)/inc/ -I$(shell pwd)/../inc/ \
-		-I$(MODULE_OUT_DIR)/../../stl/sample_stl/ \
 		-I$(MODULE_OUT_DIR)/../../stl/vdsp_stl/ \
-		-I$(MODULE_OUT_DIR)/../../stl/apbtimer_stl/ \
 		-I$(MODULE_OUT_DIR)/../../stl/mmc_stl/ \
 		-I$(MODULE_OUT_DIR)/../../stl/hwspinlock_stl/ \
 		-I$(MODULE_OUT_DIR)/../../stl/mailbox_stl/ \
 		-I${MODULE_OUT_DIR}/../../stl/mdma_stl/ \
 		-I${MODULE_OUT_DIR}/../../stl/eth_stl/ \
-		-I${MODULE_OUT_DIR}/../../stl/spi_stl/ \
 		-I${MODULE_OUT_DIR}/../../stl/xpcs_stl/ \
 		-I${MODULE_OUT_DIR}/../../stl/gpio_stl/
 
-LIBS := -lsample_stl \
- 		-lvdsp_stl \
- 		-lapbtimer_stl \
+LIBS := -lvdsp_stl \
  		-lmmc_stl \
  		-lhwspinlock_stl \
  		-lmailbox_stl \
 		-lmdma_stl \
 		-leth_stl \
-		-lspi_stl \
 		-lxpcs_stl \
 		-lgpio_stl \
 
-LIBS += -ldiaglib -lpthread -lalog -lrt -pthread
+LIBS += -ldiaglib -lpthread -lalog -lrt
 
 build:	$(OBJECT)
 $(LIB_SO): $(OBJS)

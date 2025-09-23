@@ -16,6 +16,7 @@
 #include <dm/device-internal.h>
 #include <linux/compiler_attributes.h>
 #include <linux/delay.h>
+#include <hb_info.h>
 
 #include "ufs-hobot-hsi.h"
 #include "ufs-hobot.h"
@@ -512,6 +513,62 @@ static int32_t ufs_hobot_sigip_get_mphy_calibration(struct ufs_hobot_host *host)
 	mphy_calibration->att1 = (ufstrim >> 8) & 0xff;
 	mphy_calibration->ctle0 = (ufstrim >> 16) & 0xff;
 	mphy_calibration->ctle1 = (ufstrim >> 24) & 0xff;
+	host->hsi.caps |= UFS_HOBOT_CAPS_RATEB;
+
+	return 0;
+}
+
+__weak uint32_t hb_get_boardidinfo(void)
+{
+	return 0;
+}
+
+static int32_t ufs_hobot_get_mphy_tx_equalization(struct ufs_hobot_host *host)
+{
+	struct ufs_mphy_tx_equalization *mphy_tx_eq = &host->hsi.mphy_tx_eq;
+	struct udevice *dev = host->hba->dev;
+	int32_t ret = 0;
+	uint32_t eq[3] = {0};
+	uint32_t boardid = 0;
+	int32_t len, count, i;
+	uint32_t id, main, pre, post;
+	const uint32_t *prop = NULL;
+
+	pr_debug("%s start ...\n", __func__);
+
+	/* set default value */
+	mphy_tx_eq->flag = 0;
+
+	/* get mphy tx eq from dts */
+	boardid = hb_get_boardidinfo();
+	prop = ofnode_get_property(dev->node_, "tx_eq_main_pre_post_array", &len);
+	if (prop && len > 0 && (len % 4 == 0)) {
+		count = len / (4 * sizeof(uint32_t));
+		for (i = 0; i < count; i++) {
+			id   = fdt32_to_cpu(prop[i * 4 + 0]);
+			main = fdt32_to_cpu(prop[i * 4 + 1]);
+			pre  = fdt32_to_cpu(prop[i * 4 + 2]);
+			post = fdt32_to_cpu(prop[i * 4 + 3]);
+
+			if (id == boardid) {
+				mphy_tx_eq->flag = 1;
+				mphy_tx_eq->main = main;
+				mphy_tx_eq->pre  = pre;
+				mphy_tx_eq->post = post;
+				printf("ufs eq: id:0x%x main:%d pre:%d post:%d\n", id, mphy_tx_eq->main, mphy_tx_eq->pre, mphy_tx_eq->post);
+				return 0;
+			}
+		}
+	}
+
+	ret = ofnode_read_u32_array(dev->node_, "tx_eq_main_pre_post_default", eq, ARRAY_SIZE(eq));
+	if (ret == 0) {
+		mphy_tx_eq->flag = 1;
+		mphy_tx_eq->main = eq[0];
+		mphy_tx_eq->pre  = eq[1];
+		mphy_tx_eq->post = eq[2];
+		printf("ufs eq: main:%d pre:%d post:%d\n", mphy_tx_eq->main, mphy_tx_eq->pre, mphy_tx_eq->post);
+	}
 
 	return 0;
 }
@@ -689,7 +746,6 @@ static int ufs_hobot_get_max_pwr_mode(struct ufs_hba *hba, struct ufs_pwr_mode_i
 static int32_t ufs_hobot_dme_set(struct ufs_hobot_hsi *hsi, uint32_t attr_sel, uint32_t mib_val)
 {
 	struct ufs_hobot_host *host = hsi->host;
-	pr_debug("dme set: attr_sel: 0x%x, mib_val: 0x%x\n", UIC_GET_ATTR_ID(attr_sel), mib_val);
 	return ufshcd_dme_set(host->hba, attr_sel, mib_val);
 }
 
@@ -712,7 +768,6 @@ static int32_t ufs_hobot_dme_set(struct ufs_hobot_hsi *hsi, uint32_t attr_sel, u
 static int32_t ufs_hobot_dme_get(struct ufs_hobot_hsi *hsi, uint32_t attr_sel, uint32_t *mib_val)
 {
 	struct ufs_hobot_host *host = hsi->host;
-	pr_debug("dme get: attr_sel: 0x%x\n", UIC_GET_ATTR_ID(attr_sel));
 	return ufshcd_dme_get(host->hba, attr_sel, mib_val);
 }
 
@@ -801,6 +856,11 @@ static int32_t ufs_hobot_init(struct ufs_hba *hba)
 		dev_info(dev, "mphy calibration use default value\n");
 	}
 
+	ret = ufs_hobot_get_mphy_tx_equalization(host);
+	if (ret != 0) {
+		dev_info(dev, "mphy tx equalization use default value\n");
+	}
+
 #ifdef BRING_UP
 	host->sys_base = (void *)devfdt_get_addr_index(dev, 1);
 	host->sys_clk_base = (void *)devfdt_get_addr_index(dev, 2);
@@ -845,7 +905,6 @@ static int32_t ufs_hobot_sigip_init(struct ufs_hba *hba)
 	host->hba = hba;
 	dev_set_priv(dev, host);
 	host->hsi.host = host;
-	host->hsi.caps |= UFS_HOBOT_CAPS_RATEB;
 	host->hsi.osops = &ufs_hobot_hostos_ops;
 	host->hsi.osops->mphy_deassert = ufs_hobot_sigip_mphy_deassert;
 	host->hsi.host_base = hba->mmio_base;
@@ -859,6 +918,11 @@ static int32_t ufs_hobot_sigip_init(struct ufs_hba *hba)
 	ret = ufs_hobot_sigip_get_mphy_calibration(host);
 	if (ret != 0) {
 		dev_info(dev, "mphy calibration use default value\n");
+	}
+
+	ret = ufs_hobot_get_mphy_tx_equalization(host);
+	if (ret != 0) {
+		dev_info(dev, "mphy tx equalization use default value\n");
 	}
 
 #ifdef BRING_UP

@@ -213,6 +213,7 @@ static s32 pym_video_get_attr(struct vio_video_ctx *vctx, unsigned long arg)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static void pym_update_plane_size(struct pym_subdev *subdev)
 {
 	u32 i;
@@ -223,14 +224,16 @@ static void pym_update_plane_size(struct pym_subdev *subdev)
 	chn_ctrl = &subdev->pym_cfg.chn_ctrl;
 	if (vdev->id == VNODE_ID_SRC) {
 		vdev->dynamic_plane_size[0][0] = (u64)chn_ctrl->src_in_stride_y * (u64)chn_ctrl->src_in_height;
-		vdev->dynamic_plane_size[0][1] = vdev->dynamic_plane_size[0][0] / NV12_PLANE_CNT;
+		vdev->dynamic_plane_size[0][1] = (u64)chn_ctrl->src_in_stride_uv * (u64)chn_ctrl->src_in_height / NV12_PLANE_CNT;
+		vio_dbg("%s: src plane0 0x%llx plane1 0x%llx\n", __func__, vdev->dynamic_plane_size[0][0], vdev->dynamic_plane_size[0][1]);
 	} else {
 		for (i = 0u; i < MAX_DS_NUM; i++) {
 			if ((subdev->pym_cfg.chn_ctrl.ds_roi_en & (u32)1u << i) != 0u) {
 				vdev->dynamic_plane_size[i][0] = (u64)chn_ctrl->ds_roi_info[i].wstride_y *
 					(u64)chn_ctrl->ds_roi_info[i].out_height;
-				vdev->dynamic_plane_size[i][1] =  vdev->dynamic_plane_size[i][0] / NV12_PLANE_CNT;
-				vio_info("%s: plane0 0x%llx\n", __func__, vdev->dynamic_plane_size[i][0]);
+				vdev->dynamic_plane_size[i][1] =  (u64)chn_ctrl->ds_roi_info[i].wstride_uv *
+												(u64)chn_ctrl->ds_roi_info[i].out_height / NV12_PLANE_CNT;
+				vio_info("%s: ds[%d] plane0 0x%llx plane1 0x%llx\n", __func__, i, vdev->dynamic_plane_size[i][0], vdev->dynamic_plane_size[i][1]);
 			}
 		}
 	}
@@ -499,7 +502,7 @@ s32 j6_pym_device_node_init(struct j6_pym_dev *pym)
 #ifdef __linux__
 	pym->vps_device[0].osdev.owner = THIS_MODULE;
 #elif defined(__QNX__)
-	pym->vps_device[0].osdev.cdev.pool_attr.hi_water = 1U;
+	pym->vps_device[0].osdev.cdev.pool_attr.hi_water = 6U;
 #endif
 	snprintf(name, sizeof(name), "pym%d_src", pym->hw_id);
 	ret = vio_register_device_node(name, &pym->vps_device[0]);
@@ -509,7 +512,7 @@ s32 j6_pym_device_node_init(struct j6_pym_dev *pym)
 #ifdef __linux__
 	pym->vps_device[1].osdev.owner = THIS_MODULE;
 #elif defined(__QNX__)
-	pym->vps_device[1].osdev.cdev.pool_attr.hi_water = 1U;
+	pym->vps_device[1].osdev.cdev.pool_attr.hi_water = 6U;
 #endif
 	snprintf(name, sizeof(name), "pym%d_cap", pym->hw_id);
 	ret = vio_register_device_node(name, &pym->vps_device[1]);

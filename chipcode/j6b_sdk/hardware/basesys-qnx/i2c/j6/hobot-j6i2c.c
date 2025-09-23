@@ -698,10 +698,12 @@ static bool hobot_j6i2c_init_check(hobot_j6i2c_t  *dev){
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 void * hobot_j6i2c_init(int argc, char *argv[])
 {
 	hobot_j6i2c_t  *dev = NULL;
 	int ret;
+	bool avail;
 	uint64_t flags;
 	uint32_t clock_freq;
 
@@ -722,11 +724,16 @@ void * hobot_j6i2c_init(int argc, char *argv[])
 	dev->verbose = _SLOG_DEBUG1;
 	if (-1 == hobot_j6i2c_parse_options(dev, argc, argv)) {
 		fprintf(stderr, "Incorrect arguments. Check the use message.");
-		dev_err(dev, "%s: fail j5_i2c_parse_options", __func__);
+		dev_err(dev, "%s: fail i2c_parse_options", __func__);
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto fail;
 	}
 
+	avail = of_device_is_available(dev->dev.of_node);
+	if (avail == false) {
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto disable;
+	}
 	ret = of_property_read_u32(dev->dev.of_node, "clock-frequency", &clock_freq);
 	if (ret) {
         dev_warn(dev, "fail to get dts clock-frequecey, use default 100KHz");
@@ -744,7 +751,7 @@ void * hobot_j6i2c_init(int argc, char *argv[])
 
 	ret = hobot_j6i2c_early_init(dev);
 	if (ret != 0) {
-		dev_err(dev, "i2c early init failed\n");
+		dev_err(dev, "i2c early init failed");
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto fail;
 	}
@@ -765,7 +772,7 @@ void * hobot_j6i2c_init(int argc, char *argv[])
 #ifdef CONFIG_I2C_DEBUG
 	ret = hobot_j6i2c_debugfs_init(dev);
 	if (ret != 0) {
-        dev_err(dev, "i2c debugfs init failed\n");
+        dev_err(dev, "i2c debugfs init failed");
     }
 #endif
 #ifdef CONFIG_I2C_STL
@@ -788,10 +795,14 @@ void * hobot_j6i2c_init(int argc, char *argv[])
 		goto fail;
 	}
 #endif
-	dev_info(dev,"%s done\n", __func__);
+	dev_info(dev,"%s done", __func__);
 	return dev;
 	fail:
-		dev_err(dev,"%s faild\n", __func__);
+		dev_err(dev,"%s faild", __func__);
+		hobot_j6i2c_init_dev_free(dev);
+		return NULL;
+	disable:
+		dev_warn(dev,"i2c%d status not okay,exit!!", dev->bus_num);
 		hobot_j6i2c_init_dev_free(dev);
 		return NULL;
 }

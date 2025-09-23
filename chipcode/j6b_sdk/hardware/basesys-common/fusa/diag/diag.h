@@ -82,7 +82,7 @@
 #define DIAG_DRIVER_INIT_NOT_OK 0
 
 #define NCF_MAX_ALLOW_CNT     100
-#define DIAG_CHECK_MODULE_MAX_ID 917
+#define DIAG_CHECK_MODULE_MAX_ID 926
 
 #define DIAG_SUCC                 0 /* no error */
 #define DIAG_EINVAL              -1 /* invalid parameter */
@@ -303,6 +303,8 @@ struct diag_whitelist {
 struct diag_stl_record {
     uint8_t module_run_phase;
     uint8_t stl_register;
+    uint8_t stl_register_cnt;
+    uint8_t stl_selfcheck_state;   // 1: stl selfcheck end; 0: stl selfcheck no end
     int8_t stl_location;
     uint8_t error_cnt;             // Module_id contain the count of error;
     osal_list_head_t errcode_list;
@@ -334,7 +336,7 @@ int32_t diag_driver_inject_cb(uint16_t module_id, uint16_t fchm_id, uint16_t fch
 void diag_set_stl_phase(uint16_t module_id, uint8_t stl_run_phase);
 enum stl_run_permit_u diag_get_stl_permit(uint16_t module_id);
 int32_t diag_begin_fchm_callback(uint16_t fchm_id, uint16_t fchm_err_code, uint32_t fchm_fault_index);
-void diag_userspace_selfcheck_result(void);
+void diag_check_selfcheck_result(uint16_t module_id);
 struct diag_record_stl *diag_get_record_stl(void);
 int8_t diag_get_stl_location(uint16_t module_id);
 void diag_set_stl_period(struct diaglib_period_permit *pinfo);
@@ -344,3 +346,4 @@ void diag_log_close_switch(void);
 void diag_send_open_switch(void);
 void diag_send_close_switch(void);
 #endif  /* end of __DIAGNOSE_DRIVER_HOBOT_H__ */
+

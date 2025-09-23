@@ -13,8 +13,8 @@ LIBS += ffmedia multimedia
 LIBS += avcodec avformat avutil swresample
 # LIBS += camera vio vpf vpfhl alog
 
-CCFLAGS = -g -DIPC_QNX $(DEFINES) -Wno-deprecated-declarations
-CXXFLAGS = -g -DIPC_QNX $(DEFINES) -Wno-deprecated-declarations
+CCFLAGS += -g -DIPC_QNX $(DEFINES) -Wno-deprecated-declarations
+CXXFLAGS += -g -DIPC_QNX $(DEFINES) -Wno-deprecated-declarations
 # CFLAGS += -w -O0
 # CXXFLAGS += -w -O0
 
@@ -24,10 +24,16 @@ CXXFLAGS = -g -DIPC_QNX $(DEFINES) -Wno-deprecated-declarations
 ##############################################################
 
 SRC_FILE = $(PROJECT_ROOT)/codec_sample.sh
+SRC_FILE += $(PROJECT_ROOT)/decoder_resoure_prepare.sh
+SRC_FILE += $(PROJECT_ROOT)/encoder_resoure_prepare.sh
+RE_FILE = $(PROJECT_ROOT)/res/
+
 DEST_DIR = $(PROJECT_ROOT)/../../../../../../../install/aarch64le/sample/S83_Sample/S83E04_Module/codec_sample/bin
+DEST_RE_DIR = $(PROJECT_ROOT)/../../../../../../../install/aarch64le/sample/S83_Sample/S83E04_Module/codec_sample/
 
 POST_INSTALL = \
     @echo "Copying codec sample script to $(DEST_DIR)"; \
     cp -r $(SRC_FILE) $(DEST_DIR); \
+	cp -r $(RE_FILE) $(DEST_RE_DIR); \
 
 include $(MKFILES_ROOT)/qtargets.mk

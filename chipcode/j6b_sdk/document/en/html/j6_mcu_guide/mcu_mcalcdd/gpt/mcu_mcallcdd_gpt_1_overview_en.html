@@ -49,7 +49,7 @@
     <title>3.8.2. Overview</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -400,7 +400,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
       
     
     </li>
@@ -502,7 +502,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -575,21 +596,27 @@
 <li><p>McalCdd\Gpt\inc\Gpt_Types.h</p></li>
 <li><p>McalCdd\Gpt\inc\Gpt.h</p></li>
 <li><p>McalCdd\Gpt\src\Gpt.c</p></li>
-<li><p>Config\McalCdd\gen\inc\Gpt_Cfg.h</p></li>
-<li><p>Config\McalCdd\gen\inc\Gpt_PBcfg.h</p></li>
-<li><p>Config\McalCdd\gen\src\Gpt_PBcfg.c</p></li>
+<li><p>Config\McalCdd\gen\Gpt\inc\Gpt_Cfg.h</p></li>
+<li><p>Config\McalCdd\gen\Gpt\inc\Gpt_PBcfg.h</p></li>
+<li><p>Config\McalCdd\gen\Gpt\src\Gpt_PBcfg.c</p></li>
 </ul>
+<p>The name of the “gen” directory will be adjusted according to the actual situation</p>
 </section>
 <section id="file-relationship-diagram">
 <h3 id="file-relationship-diagram"><span class="section-number">3.8.2.3.2. </span>File Relationship Diagram<a class="headerlink" href="#file-relationship-diagram" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image06.png" class="align-center" src="../../../_images/image06.png"/>
+<img alt="../../../_images/image07.png" class="align-center" src="../../../_images/image07.png"/>
 </section>
 </section>
 <section id="description">
 <h2 id="description"><span class="section-number">3.8.2.4. </span>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
-<p>The S01E10 GPT subsystem is used to provide timer counting function to other driver modules and the BSW layer.
-Some GPT hardware resources are occupied by system modules and cannot be configured by the user.</p>
-<img alt="../../../_images/image118.png" class="align-center" src="../../../_images/image118.png"/>
+<p>GPT subsystem is used to provide timer counting function to other driver modules and the BSW layer.</p>
+<p>Some GPT hardware resources are occupied by system modules and cannot be configured by the user:</p>
+<ol class="arabic simple">
+<li><p>The Channel0-1 of Instance0 are used for PredefTimer, Channel2 is used for PMIC WDG, and Channel3 is used for STBM.</p></li>
+<li><p>The Channel0-1 of Instance1 are used for internal WDGs.</p></li>
+<li><p>If ADC toggle needs, user should apply for a fixed channel in GPT EB and call the GPT ADC toggle interface.</p></li>
+</ol>
+<img alt="../../../_images/image117.png" class="align-center" src="../../../_images/image117.png"/>
 </section>
 </section>
 
@@ -640,7 +667,7 @@ Some GPT hardware resources are occupied by system modules and cannot be configu
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

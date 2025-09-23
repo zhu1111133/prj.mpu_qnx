@@ -1,6 +1,6 @@
 /*************************************************************************
  *                     COPYRIGHT NOTICE
- *            Copyright (C) 2020-2023, Horizon Robotics Co., Ltd.
+ *            Copyright (C) 2020-2025, Horizon Robotics Co., Ltd.
  *                    All rights reserved.
  *************************************************************************/
 /**
@@ -15,9 +15,11 @@
 #if defined __QNX__
 #include <hobot_vdsp_qnx.h>
 #include <hobot_remoteproc.h>
+#include <remoteproc/remoteproc.h>
 #include <linux/kref.h>
 #include <rbtree.h>
 #include <ion_client.h>
+#include <ion.h>
 #if defined CONFIG_HOBOT_VDSP_STL
 #include <hobot_diag.h>
 #include <hobot_diag_id.h>
@@ -36,6 +38,7 @@
 #include <ion.h>
 #include <hobot_ion_iommu.h>
 #include <hobot_remoteproc.h>
+#include <linux/remoteproc.h>
 #include <linux/hobot_diag.h>
 #include <linux/hobot_diag_id.h>
 #endif
@@ -93,6 +96,11 @@
 #define DSP_STATUS_OFFLINE (0u)
 #define DSP_STATUS_RUNNING (2u)
 
+#define TRACE_SHM_SIZE (0x1000000)
+#define TRACE_ELEM_SIZE (128u)
+#define TRACE_CMD_SZIE (64)
+#define VDSP_SYSFS_BUF_SIZE (0x10000)
+
 /**
  * @struct hobot_vdsp_state
  * Define the descriptor of vdsp state.
@@ -105,6 +113,53 @@ struct hobot_vdsp_state
 	uint32_t is_trace_on;				/* thread trace state*/
 	uint32_t uart_switch;				/* switch uart*/
 };
+
+/**
+ * @struct trace_frame_manager
+ * @brief Define the descriptor of trace frame manager.
+ * @NO{S05E05C01I}
+ */
+typedef struct trace_frame_manager {
+	volatile uint32_t w_index;/**< frame write index*/
+	volatile uint32_t r_index;/**< frame readindex*/
+	volatile uint64_t w_num;/**< frame write number*/
+	volatile uint64_t r_num;/**< frame read number*/
+	volatile char	version[8];/**< trace version*/
+} frame_manager_t;
+
+/**
+ * @struct trace_frame_elem
+ * @brief Define the descriptor of trace frame element.
+ * @NO{S05E05C01I}
+ */
+typedef struct trace_frame_elem {
+	volatile uint64_t timestamp;/**< frame timestamp*/
+	volatile uint64_t u_id;/**< unique task id*/
+	volatile uint64_t model_id;/**< module id*/
+	volatile uint64_t graph_id;/**< grapg id */
+	volatile uint64_t frame_id;/**< frame index*/
+	volatile char custom[32];/**< private info*/
+	volatile uint32_t p_id;/**< pid*/
+	volatile uint8_t prio;/**< priority*/
+	volatile uint8_t type;/**< type*/
+	volatile uint8_t core_id;/**< core id*/
+	volatile char frame_name;/**< frame name*/
+} frame_elem_t;
+
+/**
+ * @struct trace_context
+ * @brief Define the descriptor of trace context.
+ * @NO{S05E05C01I}
+ */
+typedef struct trace_context {
+	uint32_t trace_enable;/**< trace enable status*/
+	uint32_t elem_num;/**< shm element number*/
+	bool is_ver_match;/**< trace version match status*/
+	frame_manager_t *mngr;/**< shm frame manager*/
+	frame_elem_t *elem;/**< shm frame element*/
+	struct ion_handle *ion_hd;/**< ion handle*/
+	struct ion_dma_buf_data ion_dma;/**< ion dma*/
+} trace_cxt_t;
 
 /**
  * @struct hobot_vdsp_dev_data
@@ -130,6 +185,7 @@ struct hobot_vdsp_dev_data
 	struct delayed_work dwork;			/**< delay work struct*/
 	uint32_t unmap_delay;				/**< unmap mapped buffer delay time(unit:ms) */
 	struct list_head unmap_delay_list;		/**< list to save vdsp_filp_info need to delay unmap */
+	trace_cxt_t vdsp_trace_cxt;			/**< vdsp trace context*/
 };
 
 /**
@@ -161,5 +217,6 @@ struct vdsp_smmu_info {
 };
 
 int32_t vdsp_get_status_from_core(struct hobot_vdsp_dev_data *pdata, uint32_t *status);
+void vdsp_send_trace_shm(struct hobot_vdsp_dev_data *pdata);
 
 #endif /*HOBOT_VDSP_H*/

@@ -993,7 +993,7 @@ static int32_t rom_set_fw_version(sensor_info_t *si)
 
 int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 {
-	int32_t ret = RET_OK;
+	int32_t ret = RET_OK, vc;
 	int32_t setting_size = 0;
 	int32_t flash_use;
 	int32_t ser_trig_mfp = 0;
@@ -1001,6 +1001,9 @@ int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 	int32_t ser_rst_mfp = 0;
 	int32_t xwrn_poll = 0;
 	uint8_t serial_addr = sensor_info->serial_addr & SHIFT_8BIT;
+	deserial_info_t *deserial_if = sensor_info->deserial_info;
+	uint32_t imx623_vc_data[ARRAY_SIZE(imx623_vc_setting)];
+	uint32_t val = 0;
 
 	flash_use = vin_sensor_emode_parse(sensor_info, 'X');
 	if (flash_use >= 0) {
@@ -1090,6 +1093,24 @@ int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 	if (ret < 0) {
 		vin_err("%s set dcrop failed, ret = %d\n", sensor_info->sensor_name, ret);
 		return ret;
+	}
+
+	if (deserial_if->deserial_attr & DES_ATTR_TUNNEL_ENABLE) {
+		vc = deserial_if->sensor_vc[sensor_info->deserial_port];
+		val = hb_vin_i2c_read_reg16_data8(sensor_info->bus_num, sensor_info->sensor_addr, imx623_vc_setting[2]);
+		if (vc != -1 && val != vc) {
+			memcpy(imx623_vc_data, imx623_vc_setting, sizeof(imx623_vc_data));
+			imx623_vc_data[3] = vc;
+			setting_size = sizeof(imx623_vc_data) / sizeof(uint32_t) / 2;
+			ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
+					SERDES_REG_WIDTH, setting_size, imx623_vc_data);
+			if (ret < 0) {
+				vin_err("sensor %s write imx623_vc_setting\n",
+						sensor_info->sensor_name);
+				return ret;
+			}
+			vin_info("sensor%d %s link%d set vc %d\n", sensor_info->port, sensor_info->sensor_name, sensor_info->deserial_port, vc);
+		}
 	}
 
 	// sensor fps set
@@ -1219,6 +1240,15 @@ static int32_t sensor_start(sensor_info_t *sensor_info)
 	int32_t ret = RET_OK, tmp = 0;
 	int32_t entry_num = sensor_info->entry_num;
 
+	if (sensor_info->extra_mode == LCE_GM24F100D12_S1T8E6R0X23 ||
+		sensor_info->extra_mode == LCE_GM24F60D12_S1T8E6R0X23) {
+		ret = hb_vin_i2c_write_reg16_data8(bus, sensor_addr, IMX623_MODE_SEL, IMX623_DEFAULT_MODE);
+		if (ret < 0) {
+			vin_err("%s set default drive mode fail\n", sensor_info->sensor_name);
+			return ret;
+		}
+		camera_sys_msleep(1);
+	}
 	ret = sensor_stream_on(sensor_info);
 	if (ret) {
 		vin_err("%s set sensor start failed\n", sensor_info->sensor_name);
@@ -1277,6 +1307,11 @@ static int32_t sensor_stream_off(sensor_info_t *sensor_info)
 	uint8_t sensor_addr = sensor_info->sensor_addr & SHIFT_8BIT;
 
 	setting_size = sizeof(imx623_stream_off_setting) / sizeof(uint32_t) / 2;
+	ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, sensor_addr, 0xFFFF, 0x05);
+	if (ret < 0) {
+		return ret;
+	}
+	usleep(1*1000);
 	ret = imx623_vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
 			SERDES_REG_WIDTH, setting_size, imx623_stream_off_setting);
 	if (ret < 0) {
@@ -1284,7 +1319,11 @@ static int32_t sensor_stream_off(sensor_info_t *sensor_info)
 				sensor_info->sensor_name);
 		return ret;
 	}
-	usleep(10*1000);
+	ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, sensor_addr, 0xFFFF, 0x00);
+	if (ret < 0) {
+		return ret;
+	}
+	usleep(1*1000);
 
 	return ret;
 }
@@ -1296,6 +1335,12 @@ static int32_t sensor_stream_on(sensor_info_t *sensor_info)
 	uint8_t sensor_addr = sensor_info->sensor_addr & SHIFT_8BIT;
 
 	setting_size = sizeof(imx623_stream_on_setting) / sizeof(uint32_t) / 2;
+
+	ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, sensor_addr, 0xFFFF, 0x00);
+	if (ret < 0) {
+		return ret;
+	}
+	usleep(1*1000);
 	ret = imx623_vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr,
 			SERDES_REG_WIDTH, setting_size, imx623_stream_on_setting);
 	if (ret < 0) {
@@ -1303,7 +1348,11 @@ static int32_t sensor_stream_on(sensor_info_t *sensor_info)
 				sensor_info->sensor_name);
 		return ret;
 	}
-	usleep(10*1000);
+	ret = hb_vin_i2c_write_reg16_data8(sensor_info->bus_num, sensor_addr, 0xFFFF, 0x05);
+	if (ret < 0) {
+		return ret;
+	}
+	usleep(1*1000);
 
 	return ret;
 }

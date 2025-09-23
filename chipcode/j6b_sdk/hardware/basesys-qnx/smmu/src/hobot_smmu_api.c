@@ -993,7 +993,7 @@ static dma_addr_t hobot_iovmm_map_page_internal(struct arm_smmu_master *master,
 	dma_addr_t mapped_phys;
 	int32_t ret = 0;
 	struct hobot_iovmm *vmm;
-	spinlock_t *sp_vmlist_lock;
+	osal_spinlock_t *sp_vmlist_lock;
 	unsigned long flags;
 	struct iommu_domain *domain = NULL;
 	struct arm_smmu_domain *smmu_domain = NULL;
@@ -1101,7 +1101,7 @@ static int32_t hobot_iovmm_unmap_page(struct arm_smmu_master *master,
 	dma_addr_t dma_addr = hb_iova;
 	size_t iova_off;
 	size_t iova_map_size = size;
-	spinlock_t *sp_vmlist_lock;
+	osal_spinlock_t *sp_vmlist_lock;
 	int32_t ret = 0;
 
 	if (size <= 0U) {

@@ -96,43 +96,6 @@ Reference build and packaging commands:
     bd img uboot_a
     bd img uboot_b
 
-Compatibility with Different Boards
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Obtain Board ID
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Currently, the J6X chip uses ADC0 and ADC1 to identify the board ID. The MCU passes the boot parameter information to the designated ddr acore_cfg location, and U-Boot retrieves the two ADC channel values from it. Example:
-
-.. code:: c
-
-    int32_t i;
-    uint32_t btype_lsb, btype_msb;
-    void *bdinfo_addr = (void *)(((uint64_t)config_dtb_addr - 0xb000000) & 0xFFE00000);
-    struct sci_boot_flags *hb_sci_boot = (struct sci_boot_flags *)bdinfo_addr;
-
-    btype_lsb = hb_sci_boot->boardid_adc_ch0;
-    btype_msb = hb_sci_boot->boardid_adc_ch1;
-
-    for(i = 0; i < (sizeof(hb_j6x_btype_list) / sizeof(struct hb_j6x_btype_node)); i++) {
-        if ((btype_lsb == hb_j6x_btype_list[i].boardid_lsb) && (btype_msb == hb_j6x_btype_list[i].boardid_msb)) {
-            btype_select_node = hb_j6x_btype_list[i];
-            break;
-        }
-    }
-
-.. @TODO: update board id.
-
-Use the following array to select the corresponding configuration based on board ID:
-
-.. code:: c
-
-    const static struct hb_j6x_btype_node hb_j6x_btype_list[] = {
-        {0x3, 0x9, "hobot-j6e-evm", "j6e-evm-kernel"},
-        {0x4, 0x8, "hobot-j6e-matrix", "j6e-matrix-kernel"},
-        {0x6, 0x0, "hobot-j6e-matrix-sip", "j6e-matrix-sip-kernel"},
-        // ...
-    };
 
 Network Debugging
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -203,7 +166,7 @@ Where the `low-power-enable` configures the pin group to 1.8V and the `low-power
 Fix-link Configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-When J6X connects directly to the switch without going through a PHY chip, it is called fix-link mode. You can refer to the eth1 node configuration in the device tree at: $HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6e-soc.dts. Example: 
+When J6X connects directly to the switch without going through a PHY chip, it is called fix-link mode. You can refer to the eth1 node configuration in the device tree at: $HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6x-soc.dts. Example: 
 
 .. code:: bash
 

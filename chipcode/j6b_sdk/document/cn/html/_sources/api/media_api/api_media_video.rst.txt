@@ -3181,14 +3181,9 @@ int32_t hb_cam_dynamic_switch_fps(uint32_t port, uint32_t fps);
 
 【功能描述】
 
-帧率切换接口，需sensor库对应支持。
+ 此功能移除，暂不支持，只有接口。
 
-注意：
-1.动态切换为低帧率时，帧间隔超过CIM断流监听时间时（150ms），CIM上报断流诊断属于预期内，可忽略。
-2.运行期动态调整帧率，有些模组无法保证调整的过程中数据帧的完整性，因此会引入mipi或者cim的fusa报错，属于预期内，可忽略，同时不建议运行期动态调整帧率。
-3.如果开启了lpwm，动态调整的帧率必须是lpwm波形的向下整数倍，不然会达不到预期的。
-
-【示例代码】请参见hb_cam_i2c_read的 :ref:`示例代码 <hb_cam_i2c_read>` 。
+【示例代码】无 。
 
 hb_cam_dynamic_switch_mode
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -3359,13 +3354,6 @@ int32_t hb_cam_i2c_read(uint32_t port, uint32_t reg_addr);
 		hb_cam_deinit(cam_index);
 		return -1;
 	}
-	ret = hb_cam_dynamic_switch_fps(port, 10);
-	if(ret < 0){
-		printf("hb_cam_dynamic_switch_fps fail, do cam deinit\n");
-		hb_cam_stop(port);
-		hb_cam_deinit(cam_index);
-		return -1;
-	}
 	hb_cam_stop(port);
 	hb_vio_stop_pipeline(port);
 	hb_cam_deinit(cam_index);
@@ -3419,13 +3407,52 @@ value);
 
 - 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
 
+
+
 【功能描述】
 
- 此功能暂时未开发，只有接口。
+通过I2C写单字节数据到sensor寄存器。
 
 
 
-【示例代码】无。
+
+【示例代码】
+
+.. code:: shell
+
+	#include "hb_vio_interface.h"
+	#include "hb_vpm_data_info.h"
+	#include "hb_camera_interface.h"
+
+	int32_t main() {
+		int32_t ret;
+		int32_t pipe_id = 0;
+		char reg_buffer;
+		uint32_t reg_addr;
+
+		ret = hb_vio_init(vio_cfg_file);
+		if (ret < 0) {
+			return ret;
+		}
+		ret = hb_cam_init(0, cam_cfg_file);
+		if (ret < 0) {
+			return ret;
+		}
+		ret = hb_vio_start_pipeline(pipe_id);
+		if (ret < 0) {
+			return ret;
+		}
+		reg_addr = 0x3501;
+		ret = hb_cam_i2c_write(0, reg_addr，reg_buffer);
+		if (ret < 0) {
+			return ret;
+		}
+		printf("read sensor addr %x: %d\n", reg_addr, reg_buffer)；
+		(void)hb_vio_stop_pipeline(pipe_id);
+		(void)hb_cam_deinit(0);
+		(void)hb_vio_deinit();
+	}
+
 
 hb_cam_i2c_write_byte
 ^^^^^^^^^^^^^^^^^^^^^^^^
@@ -3465,15 +3492,15 @@ reg_addr, char \*buffer, uint32_t size);
 
 【参数描述】
 
-- [IN] uint32_t port：表示要访问的sensor，port和对应配置文件port_*对应。
+- [IN] uint32_t port：表示要访问的sensor，port和对应配置文件port_*对应，取值范围0到23。
 
-- [IN] uint32_t subdev：指访问设备类型，目前支持sensor、外置isp、sensor内部eeprom或IMU。
+- [IN] uint32_t subdev：指访问设备类型，目前支持sensor、外置isp、sensor内部eeprom或IMU，取值范围0到1。
 
-- [IN] uint32_t reg_addr：表示需要操作的寄存器地址。
+- [IN] uint32_t reg_addr：表示需要操作的寄存器地址，取值范围0到4294967295
 
 - [IN] char \*buffer：写入的值。
 
-- [IN] uint32_t size：写入的数据长度。
+- [IN] uint32_t size：写入的数据长度，取值范围1到4294967295。
 
 【返回值】
 
@@ -3483,10 +3510,49 @@ reg_addr, char \*buffer, uint32_t size);
 
 【功能描述】
 
- 此功能暂时未开发，只有接口。
 
 
-【示例代码】无。
+对指定的port的sensor的寄存器或者eeprom设备的寄存器进行连续写操作。
+
+
+
+【示例代码】
+
+.. code:: shell
+
+	#include "hb_vio_interface.h"
+	#include "hb_vpm_data_info.h"
+	#include "hb_camera_interface.h"
+	int32_t main() {
+		int32_t ret;
+		int32_t pipe_id = 0;
+		uint32_t reg_addr;
+		char reg_buffer[2];
+
+		reg_addr = 0x3501;
+		reg_buffer[0] = 0x01;
+		reg_buffer[1] = 0x23;
+		ret = hb_vio_init(vio_cfg_file);
+		if (ret < 0) {
+			return ret;
+		}
+		ret = hb_cam_init(0, cam_cfg_file);
+		if (ret < 0) {
+			return ret;
+		}
+		ret = hb_vio_start_pipeline(pipe_id);
+		if (ret < 0) {
+			return ret;
+		}
+		ret = hb_cam_i2c_block_write(0, 0, reg_addr, reg_buffer, 2);
+		if (ret < 0) {
+			return ret;
+		}
+		(void)hb_vio_stop_pipeline(pipe_id);
+		(void)hb_cam_deinit(0);
+		(void)hb_vio_deinit();
+	}
+
 
 hb_cam_i2c_block_read
 ^^^^^^^^^^^^^^^^^^^^^^^^
@@ -3498,15 +3564,15 @@ reg_addr, char \*buffer, uint32_t size);
 
 【参数描述】
 
-- [IN] uint32_t port：表要访问的sensor，port和对应配置文件port_*对应。
+- [IN] uint32_t port：表要访问的sensor，port和对应配置文件port_*对应，取值范围0到23。
 
-- [IN] uint32_t subdev：指访问设备类型，目前支持sensor、外置isp、sensor内部eeprom或IMU。
+- [IN] uint32_t subdev：指访问设备类型，目前支持sensor、外置isp、sensor内部eeprom或IMU，取值范围0到1。
 
-- [IN] uint32_t reg_addr：表示需要读取的寄存器地址。
+- [IN] uint32_t reg_addr：表示需要读取的寄存器地址，取值范围0到4294967295
 
 - [OUT] char \*buffer：读取的值。
 
-- [IN] uint32_t size：读取的数据长度。
+- [IN] uint32_t size：读取的数据长度，取值范围1到4294967295。
 
 【返回值】
 
@@ -3516,10 +3582,56 @@ reg_addr, char \*buffer, uint32_t size);
 
 【功能描述】
 
- 此功能暂时未开发，只有接口。
+
+对指定port的sensor的寄存器或者eeprom的寄存器进行连续读操作。
 
 
-【示例代码】无。
+
+【示例代码】
+
+.. code:: shell
+
+	#include "hb_vio_interface.h"
+	#include "hb_vpm_data_info.h"
+	#include "hb_camera_interface.h"
+
+	int32_t main() {
+		int32_t ret;
+		int32_t pipe_id = 0;
+		char reg_buffer[2];
+		uint32_t reg_addr;
+
+		ret = hb_vio_init(vio_cfg_file);
+		if (ret < 0) {
+			return ret;
+		}
+		ret = hb_cam_init(0, cam_cfg_file);
+		if (ret < 0) {
+			return ret;
+		}
+		ret = hb_vio_start_pipeline(pipe_id);
+		if (ret < 0) {
+			return ret;
+		}
+		//sensor
+		reg_addr = 0x3501;
+		ret = hb_cam_i2c_block_read(0, 0, reg_addr, reg_buffer, 2);
+		if (ret < 0) {
+			return ret;
+		}
+		printf("block read sensor addr %x: %d %d\n", reg_addr, reg_buffer[0], reg_buffer[1]);
+		//e2prom
+		reg_addr = 0x0018;
+		ret = hb_cam_i2c_block_read(0, 1, reg_addr, reg_buffer, 2);
+		if (ret < 0) {
+			return ret;
+		}
+		printf("block read e2prom addr %x: %d %d\n", reg_addr, reg_buffer[0], reg_buffer[1]);
+		(void)hb_vio_stop_pipeline(pipe_id);
+		(void)hb_cam_deinit(0);
+		(void)hb_vio_deinit();
+	}
+
 
 hb_cam_ipi_reset
 ^^^^^^^^^^^^^^^^^^^
@@ -5526,6 +5638,9 @@ VIO 数据结构及说明
       image_info_t img_info//图像信息;
       address_info_t img_addr//图像地址相关;
    } hb_vio_buffer_t;
+
+
+**pym_buffer_v3_t**
 
 .. code:: c
 

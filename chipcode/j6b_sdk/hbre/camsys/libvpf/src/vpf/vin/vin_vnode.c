@@ -223,6 +223,7 @@ hbn_vnode_handle_t vin_vnode_init(void *vin)
 	}
 
 	vin_ochn_attr = &vin_attr->vin_ochn_attr[VIN_EMB];
+	alloc_attr.flags = (int64_t)((uint64_t)HB_MEM_USAGE_CPU_READ_OFTEN | (uint64_t)HB_MEM_USAGE_CPU_WRITE_OFTEN);
 	vin_ochn_attr->magicNumber = MAGIC_NUMBER;
 	if (vin_ochn_attr->emb_en) {
 		ret = hbn_vnode_set_ochn_attr(vnode_magic_id, (uint32_t)VIN_EMB, vin_ochn_attr);

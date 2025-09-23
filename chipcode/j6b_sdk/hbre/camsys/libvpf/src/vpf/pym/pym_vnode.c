@@ -154,6 +154,10 @@ hbn_vnode_handle_t pym_vnode_init(void *pym)
 	pym_cfg_t *pym_cfg;
 	hbn_vnode_handle_t vnode_magic_id;
 	hbn_buf_alloc_attr_t alloc_attr;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	vnode_entity_t *vnode;
+#endif
+
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5.04
 	pym_cfg = (pym_cfg_t *) pym;
 	ret = hbn_vnode_open(HB_PYM, pym_cfg->hw_id, AUTO_ALLOC_ID, &vnode_magic_id);
@@ -161,6 +165,14 @@ hbn_vnode_handle_t pym_vnode_init(void *pym)
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
 		goto err;
 	}
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	vnode = magic_fd_trans_vnode(vnode_magic_id);
+	if (vnode == NULL) {
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1.01
+		goto err1;
+	}
+	vnode->expand_layer_en = pym_cfg->expand_layer_en;
+#endif
 
 	ret = hbn_vnode_set_attr(vnode_magic_id, pym_cfg);
 	if (ret < 0) {

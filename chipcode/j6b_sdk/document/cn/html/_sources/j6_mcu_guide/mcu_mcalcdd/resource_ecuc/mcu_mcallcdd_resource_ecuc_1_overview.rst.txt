@@ -26,8 +26,13 @@ Resource
 EcuC
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 为了支持memory-partitioning和multi-core，EcuC模块中引入了EcucPartition的概念。
+
 当前主要使用其多核分配。场景举例：
 
-1）总共有20路controller资源，项目设计将5路用于core0，3路用于core2，则此时需要EcuC的配置。
+1. 假设总共有20路controller资源，项目设计将5路用于core0，3路用于core2，则此时需要EcuC的配置。
 
-2）项目设计将Eth不分配在默认的core0，需要将其分配在core1使用，则此时也需要配置EcuC。
+2. 假设项目设计上不将Eth分配在默认的core0，而是分配在core1使用，则此时也需要配置EcuC。
+
+Os
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+针对多核分配使用，外设模块如：DIO I2C UART WDG SPI CAN ETH等，除了EcuC模块需要配置，还必须在Os模块中将CoreId与EcuC配置项关联起来。

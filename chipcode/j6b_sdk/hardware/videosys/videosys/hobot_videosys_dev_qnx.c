@@ -353,10 +353,11 @@ static void *vpu_probe_thread(void *arg)
 int32_t hobot_videosys_register_submodule(void)
 {
 	int32_t ret;
-	pthread_t vpu_tid, jpu_tid;
+	pthread_t vpu_tid;
 
 	// 1. execute submodule probe
 #ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	pthread_t jpu_tid;
 	ret = pthread_create(&jpu_tid, NULL, (void*(*)(void*))jpu_probe_thread, NULL);
 	if (ret != 0) {
 		osal_pr_err("Can not probe jpu.\n");
@@ -368,8 +369,9 @@ int32_t hobot_videosys_register_submodule(void)
 		osal_pr_err("Can not probe vpu.\n");
 		return -1;
 	}
-
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	pthread_join(jpu_tid, NULL);
+#endif
 	pthread_join(vpu_tid, NULL);
 
 	// 2. register submodule cleanup

@@ -278,7 +278,7 @@ Restrictive Description
 
 * In asynchronous mode with multicore usage. SPI interrupts and SPI PDMA interrupts must be bound to the corresponding core.
 
-* For other restrictive description, see: :ref:`spilimit <spilimit>`.
+* For other restrictive description, see: :ref:`Assumptions and Limitations <spilimit>`.
 
 
 SPI-Related Interrupt Core Binding Description

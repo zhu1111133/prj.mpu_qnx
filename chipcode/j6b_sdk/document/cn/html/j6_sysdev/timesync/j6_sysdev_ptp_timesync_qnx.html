@@ -46,10 +46,10 @@
   
   
   
-    <title>11.2. ptp时间同步</title>
+    <title>12.2. ptp时间同步</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -65,8 +65,8 @@
     <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="11.3. 全局时间源配置" href="j6_sysdev_global_time.html" />
-    <link rel="prev" title="11.1. 名词缩写及解释" href="j6_sysdev_timesync_abbreviation_zh_CN.html" />
+    <link rel="next" title="12.3. 全局时间源配置" href="j6_sysdev_global_time.html" />
+    <link rel="prev" title="12.1. 名词缩写及解释" href="j6_sysdev_timesync_abbreviation_zh_CN.html" />
   
    
 
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 11.2. ptp时间同步 </span>
+          <span class="md-header-nav__topic"> 12.2. ptp时间同步 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -162,7 +162,7 @@
             
             <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
           <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X系统软件开发手册</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">11. </span>时间同步方案</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">12. </span>时间同步方案</a></li>
       </ul>
     </div>
   </nav>
@@ -241,47 +241,54 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">6. SoC</a>
+      <a href="../ota/index.html" class="md-nav__link">6. OTA</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../lbus/index.html" class="md-nav__link">7. 低速总线</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../eth/index.html" class="md-nav__link">8. ETH</a>
+      <a href="../lbus/index.html" class="md-nav__link">8. 低速总线</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../hbmem/index.html" class="md-nav__link">9. HBMEM</a>
+      <a href="../eth/index.html" class="md-nav__link">9. ETH</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ipc/index.html" class="md-nav__link">10. IPC</a>
+      <a href="../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">11. 时间同步方案</a>
+      <a href="../ipc/index.html" class="md-nav__link">11. IPC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">12. 时间同步方案</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_timesync_abbreviation_zh_CN.html" class="md-nav__link">11.1. 名词缩写及解释</a>
+      <a href="j6_sysdev_timesync_abbreviation_zh_CN.html" class="md-nav__link">12.1. 名词缩写及解释</a>
       
     
     </li>
@@ -289,29 +296,29 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 11.2. ptp时间同步 </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 12.2. ptp时间同步 </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">11.2. ptp时间同步</a>
+      <a href="#" class="md-nav__link md-nav__link--active">12.2. ptp时间同步</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-timesync-j6-sysdev-ptp-timesync-qnx--page-root" class="md-nav__link">11.2. ptp时间同步</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-timesync-j6-sysdev-ptp-timesync-qnx--page-root" class="md-nav__link">12.2. ptp时间同步</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">11.2.1. 功能</a>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">12.2.1. 功能</a>
         </li>
-        <li class="md-nav__item"><a href="#ptpd2" class="md-nav__link">11.2.2. ptpd2使用方法</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#ptpd2" class="md-nav__link">12.2.2. ptpd2使用方法</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">11.2.2.1. 命令行参数</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">12.2.2.1. 命令行参数</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">11.2.3. 综合示例</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">12.2.3. 综合示例</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id4" class="md-nav__link">11.2.3.1. 命令行参数</a>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">12.2.3.1. 命令行参数</a>
         </li>
-        <li class="md-nav__item"><a href="#log" class="md-nav__link">11.2.3.2. Log示例</a>
+        <li class="md-nav__item"><a href="#log" class="md-nav__link">12.2.3.2. Log示例</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -323,51 +330,21 @@
     <li class="md-nav__item">
     
     
-      <a href="#id1" class="md-nav__link">11.2.1. 功能</a>
+      <a href="#id1" class="md-nav__link">12.2.1. 功能</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#ptpd2" class="md-nav__link">11.2.2. ptpd2使用方法</a>
+      <a href="#ptpd2" class="md-nav__link">12.2.2. ptpd2使用方法</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#id3" class="md-nav__link">11.2.3. 综合示例</a>
-      
-    
-    </li></ul>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="j6_sysdev_global_time.html" class="md-nav__link">11.3. 全局时间源配置</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="j6_mcu_timesync.html" class="md-nav__link">11.4. MCU时间同步说明</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="j6_pps.html" class="md-nav__link">11.5. PPS说明</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="j6_sysdev_timesync_solution.html" class="md-nav__link">11.6. 时间同步整体方案</a>
+      <a href="#id3" class="md-nav__link">12.2.3. 综合示例</a>
       
     
     </li></ul>
@@ -376,42 +353,72 @@
     <li class="md-nav__item">
     
     
-      <a href="../exposure_sync/index.html" class="md-nav__link">12. 曝光同步</a>
+      <a href="j6_sysdev_global_time.html" class="md-nav__link">12.3. 全局时间源配置</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../bpu/index.html" class="md-nav__link">13. BPU</a>
+      <a href="j6_mcu_timesync.html" class="md-nav__link">12.4. MCU时间同步说明</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../storage/index.html" class="md-nav__link">14. 存储</a>
+      <a href="j6_pps.html" class="md-nav__link">12.5. PPS说明</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../log/index.html" class="md-nav__link">15. Log系统介绍</a>
+      <a href="j6_sysdev_timesync_solution.html" class="md-nav__link">12.6. 时间同步整体方案</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. 曝光同步</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../initrc/index.html" class="md-nav__link">16. Initrc介绍</a>
+      <a href="../bpu/index.html" class="md-nav__link">14. BPU</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">17. Board Id</a>
+      <a href="../storage/index.html" class="md-nav__link">15. 存储</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">16. Log系统介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../initrc/index.html" class="md-nav__link">17. Initrc介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../board_id/index.html" class="md-nav__link">18. Board Id</a>
       
     
     </li></ul>
@@ -441,7 +448,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -459,21 +487,21 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-timesync-j6-sysdev-ptp-timesync-qnx--page-root" class="md-nav__link">11.2. ptp时间同步</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-timesync-j6-sysdev-ptp-timesync-qnx--page-root" class="md-nav__link">12.2. ptp时间同步</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">11.2.1. 功能</a>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">12.2.1. 功能</a>
         </li>
-        <li class="md-nav__item"><a href="#ptpd2" class="md-nav__link">11.2.2. ptpd2使用方法</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#ptpd2" class="md-nav__link">12.2.2. ptpd2使用方法</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">11.2.2.1. 命令行参数</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">12.2.2.1. 命令行参数</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">11.2.3. 综合示例</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">12.2.3. 综合示例</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id4" class="md-nav__link">11.2.3.1. 命令行参数</a>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">12.2.3.1. 命令行参数</a>
         </li>
-        <li class="md-nav__item"><a href="#log" class="md-nav__link">11.2.3.2. Log示例</a>
+        <li class="md-nav__item"><a href="#log" class="md-nav__link">12.2.3.2. Log示例</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -489,15 +517,15 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="ptp">
-<h1 id="j6-sysdev-timesync-j6-sysdev-ptp-timesync-qnx--page-root"><span class="section-number">11.2. </span>ptp时间同步<a class="headerlink" href="#j6-sysdev-timesync-j6-sysdev-ptp-timesync-qnx--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-sysdev-timesync-j6-sysdev-ptp-timesync-qnx--page-root"><span class="section-number">12.2. </span>ptp时间同步<a class="headerlink" href="#j6-sysdev-timesync-j6-sysdev-ptp-timesync-qnx--page-root" title="Link to this heading">¶</a></h1>
 <section id="id1">
-<h2 id="id1"><span class="section-number">11.2.1. </span>功能<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<h2 id="id1"><span class="section-number">12.2.1. </span>功能<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <p>该软件包含一个程序：ptpd2。该软件可以实现从master获取时间，同步J6X的PHC时间和QNX系统时间。</p>
 </section>
 <section id="ptpd2">
-<h2 id="ptpd2"><span class="section-number">11.2.2. </span>ptpd2使用方法<a class="headerlink" href="#ptpd2" title="Link to this heading">¶</a></h2>
+<h2 id="ptpd2"><span class="section-number">12.2.2. </span>ptpd2使用方法<a class="headerlink" href="#ptpd2" title="Link to this heading">¶</a></h2>
 <section id="id2">
-<h3 id="id2"><span class="section-number">11.2.2.1. </span>命令行参数<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<h3 id="id2"><span class="section-number">12.2.2.1. </span>命令行参数<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
 <p>ptpd2支持ptp功能，可以作为master，也可以作为slave；如果作为slave，可以从master获取时间，同步J6X的PHC时间和系统时间。</p>
 <p>可以通过use ptpd2查看帮助信息：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/#<span class="w"> </span>use<span class="w"> </span>ptpd2
@@ -833,9 +861,9 @@ version<span class="w"> </span><span class="m">2</span>.3.1
 </section>
 </section>
 <section id="id3">
-<h2 id="id3"><span class="section-number">11.2.3. </span>综合示例<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<h2 id="id3"><span class="section-number">12.2.3. </span>综合示例<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <section id="id4">
-<h3 id="id4"><span class="section-number">11.2.3.1. </span>命令行参数<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<h3 id="id4"><span class="section-number">12.2.3.1. </span>命令行参数<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <p>下面示范如何通过ptpd2，将master的网卡时间同步到slave的网卡时间和系统时间。用户需要保证master设备和slave设备之间网络联通，这里我们Master借助Linux环境。</p>
 <p>Master端执行如下命令:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ptp4l<span class="w"> </span>-i<span class="w"> </span>eth1<span class="w"> </span>-m<span class="w"> </span>-l<span class="w"> </span><span class="m">7</span>
@@ -847,7 +875,7 @@ version<span class="w"> </span><span class="m">2</span>.3.1
 </div>
 </section>
 <section id="log">
-<h3 id="log"><span class="section-number">11.2.3.2. </span>Log示例<a class="headerlink" href="#log" title="Link to this heading">¶</a></h3>
+<h3 id="log"><span class="section-number">12.2.3.2. </span>Log示例<a class="headerlink" href="#log" title="Link to this heading">¶</a></h3>
 <p>Slave端log:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="m">1970</span>-01-01<span class="w"> </span><span class="m">00</span>:06:15.833521<span class="w"> </span>ptpd2<span class="o">[</span><span class="m">339983</span><span class="o">]</span>.startup<span class="w"> </span><span class="o">(</span>info<span class="o">)</span><span class="w">      </span><span class="o">(</span>___<span class="o">)</span><span class="w"> </span>Configuration<span class="w"> </span>OK
 <span class="m">1970</span>-01-01<span class="w"> </span><span class="m">00</span>:06:15.834214<span class="w"> </span>ptpd2<span class="o">[</span><span class="m">339983</span><span class="o">]</span>.startup<span class="w"> </span><span class="o">(</span>info<span class="o">)</span><span class="w">      </span><span class="o">(</span>___<span class="o">)</span><span class="w"> </span>Successfully<span class="w"> </span>acquired<span class="w"> </span>lock<span class="w"> </span>on<span class="w"> </span>/dev/shmem/ptpd2.pid
@@ -904,7 +932,7 @@ ptp4l<span class="o">[</span><span class="m">3469</span>.886<span class="o">]</s
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="j6_sysdev_timesync_abbreviation_zh_CN.html" title="11.1. 名词缩写及解释"
+            <a href="j6_sysdev_timesync_abbreviation_zh_CN.html" title="12.1. 名词缩写及解释"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -913,17 +941,17 @@ ptp4l<span class="o">[</span><span class="m">3469</span>.886<span class="o">]</s
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">11.1. </span>名词缩写及解释 </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">12.1. </span>名词缩写及解释 </span>
               </div>
             </a>
           
           
-            <a href="j6_sysdev_global_time.html" title="11.3. 全局时间源配置"
+            <a href="j6_sysdev_global_time.html" title="12.3. 全局时间源配置"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">11.3. </span>全局时间源配置 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">12.3. </span>全局时间源配置 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

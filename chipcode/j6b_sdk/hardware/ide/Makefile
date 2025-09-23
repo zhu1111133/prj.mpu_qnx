@@ -23,7 +23,7 @@ ccflags-y += -I $(srctree)/../hobot-drivers/ide/ide
 ccflags-y += -I $(srctree)/../hobot-drivers/ide/ide/hardware
 endif
 ccflags-y += -I $(srctree)/../hobot-drivers/osal/linux/inc
-
+ccflags-y += -I${srctree}/../hobot-drivers/kernel-dts/include/
 endif
 
 ifneq ($(CONFIG_HOBOT_CHIP_J5),)
