@@ -5,7 +5,7 @@
       <SDG GID="xAAP">
         <SD GID="GENERATED">TRUE</SD>
         <SD GID="GENERATOR">Hadl2Arxml</SD>
-        <SD GID="SOURCE">otaClient.hadl</SD>
+        <SD GID="SOURCE">ota_client_component.hadl</SD>
       </SDG>
     </SDGS>
   </FILE-INFO-COMMENT>

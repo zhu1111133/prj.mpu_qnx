@@ -59,11 +59,17 @@ function post_build() {
     MODULE_DEV_DIR="${OUT_DIR}/${MODULE_NAME}_dev"
 
     if [ "${HB_PKG_VRTE_RUNTIME_DEB}" == "y" ]; then
-        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/ota_app/bin"
-        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/ota_app/etc"
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/ota_app/ota_client/bin"
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/ota_app/ota_client/etc"
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/ota_app/vpkg_manager/bin"
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/ota_app/vpkg_manager/etc"
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/ota_app/pkg_manager/bin"
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/ota_app/pkg_manager/etc"
 
         # Copy binaries
-        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/ota_app/bin/"* "${MODULE_RUNTIME_DIR}/opt/app/ota_app/bin"
+        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/ota_app/ota_client/bin/"* "${MODULE_RUNTIME_DIR}/opt/app/ota_app/ota_client/bin"
+        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/ota_app/vpkg_manager/bin/"* "${MODULE_RUNTIME_DIR}/opt/app/ota_app/vpkg_manager/bin"
+        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/ota_app/pkg_manager/bin/"* "${MODULE_RUNTIME_DIR}/opt/app/ota_app/pkg_manager/bin"
         
         #cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/ota_app/etc/"* "${MODULE_RUNTIME_DIR}/opt/app/ota_app/etc"
 
@@ -75,11 +81,17 @@ function post_build() {
     fi
 
     if [ "${HB_PKG_VRTE_DEV_DEB}" == "y" ]; then
-        mkdir -p "${MODULE_DEV_DIR}/opt/app/ota_app/bin"
-        mkdir -p "${MODULE_DEV_DIR}/opt/app/ota_app/etc"
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/ota_app/ota_client/bin"
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/ota_app/ota_client/etc"
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/ota_app/vpkg_manager/bin"
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/ota_app/vpkg_manager/etc"
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/ota_app/pkg_manager/bin"
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/ota_app/pkg_manager/etc"
 
         # Copy binaries
-        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/ota_app/bin/"* "${MODULE_DEV_DIR}/opt/app/ota_app/bin"
+        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/ota_app/ota_client/bin/"* "${MODULE_RUNTIME_DIR}/opt/app/ota_app/ota_client/bin"
+        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/ota_app/vpkg_manager/bin/"* "${MODULE_RUNTIME_DIR}/opt/app/ota_app/vpkg_manager/bin"
+        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/ota_app/pkg_manager/bin/"* "${MODULE_RUNTIME_DIR}/opt/app/ota_app/pkg_manager/bin"
         
         #cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/ota_app/etc/"* "${MODULE_DEV_DIR}/opt/app/ota_app/etc"
 
