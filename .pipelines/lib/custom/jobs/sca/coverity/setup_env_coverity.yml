@@ -7,12 +7,34 @@
 parameters:
 - name: VARIANT
   type: object
+- name: USE_ONPREM_AGENT
+  type: boolean
+  default: false
 
 steps:
   - template: ../../build/setup_env_build.yml
+    parameters:
+      USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+
   - template: ../../utils/change_container_user.yml
   - bash: |
       set -eo pipefail
       echo "##vso[task.setvariable variable=COVERITY_USERNAME]$(technical-user-name)"
       echo "##vso[task.setvariable variable=COVERITY_PASSWORD]$(technical-user-password)"
     displayName: Set up Coverity Connect server credentials
+
+  - task: DownloadPipelineArtifact@2
+    inputs:
+      source: current
+      artifact: BUILD_${{ parameters.VARIANT.name }}
+      path: '$(Build.Repository.LocalPath)/build'
+      itemPattern: coverity.zip
+    displayName: Download coverity project
+
+  - task: ExtractFiles@1
+    inputs:
+      archiveFilePatterns: '$(Build.Repository.LocalPath)/build/coverity.zip'
+      destinationFolder: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}'
+      cleanDestinationFolder: false
+    displayName: Extract build artifacts of coverity project
+

@@ -6,9 +6,17 @@
 # a patent, utility model or design.
 
 parameters:
+  # @param pool_name - Name of the pool to use for the job
+  - name: pool_name
+    type: string
   # @param variant - Name of the variant to test
   - name: variant
     type: string
+  # @param publish_needs - Boolean if the needs should be published to kafka
+  - name: publish_needs
+    type: boolean
+    default: false
+  # =============================================================
   # @param test_plan - Path of the test plan to use
   - name: test_plan
     type: string
@@ -17,30 +25,34 @@ parameters:
   - name: test_suite
     type: string
     default: "None"
-  # @param gtest_check - Boolean if gTest should be executed
-  - name: gtest_check
-    type: boolean
-    default: false
-  # @param fast_check - Boolean if FAST should be executed
-  - name: fast_check
-    type: boolean
-    default: false
-  # @param fast_node - Node to use for the FAST test
-  - name: fast_node
-    type: string
-    default: "None"
   # @param: filter - Filter to use for the test plan
   - name: filter
     type: object
     default: {}
-  # @param publish_needs - Boolean if the needs should be published to kafka
-  - name: publish_needs
+  # =============================================================
+  # @param gtest_check - Boolean if gTest should be executed
+  - name: gtest_check
     type: boolean
     default: false
-  # @param pool_name - Name of the pool to use for the job
-  - name: pool_name
+  # =============================================================
+  # @param fast_check - Boolean if FAST should be executed
+  - name: fast_check
+    type: boolean
+    default: false
+  # @param ctConfPaths - String to pass to FAST
+  - name: ctConfPaths
     type: string
-
+    default: https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:686fcefbd7b77e89e3553eef:local:latest
+  # @param ciParams - Object to pass to FAST
+  - name: ciParams
+    type: object
+    default:
+      COMPONENT: TOL
+      STATUS: nightly
+      HW_VERSION: EV5.0
+      SW_VERSION: nightly_develop
+      ARTIFACTORY_PATH: "https://artprodweu2.artifacts.visualstudio.com/Aa065c68a-8a54-4bef-bc50-f0449f4c54d1/b8964c44-ff27-4e05-94b9-fe6c4267bddc/_apis/artifact/cGlwZWxpbmVhcnRpZmFjdDovL2ZvcmQtZGF0My9wcm9qZWN0SWQvYjg5NjRjNDQtZmYyNy00ZTA1LTk0YjktZmU2YzQyNjdiZGRjL2J1aWxkSWQvOTE0ODUvYXJ0aWZhY3ROYW1lL19hbGw1/content?format=zip&sub=123"  # gitleaks:allow
+      COMMIT_HASH: 1234
 
 steps:
   # Setup environment for Kafka
@@ -70,7 +82,7 @@ steps:
 
       - bash: |
           set -eo pipefail
-          ./tools/taco_mpc4/examples/variant_example/build.sh example
+          ./tools/taco_mpu/examples/variant_example/build.sh example
         displayName: Build example variant
 
       - bash: |
@@ -81,7 +93,7 @@ steps:
           export KAFKA_FILE=$(codey_kafka_file)
 
           # Run taco
-          tools/taco_mpc4/src/taco_mpc4/scripts/taco.sh gtest \
+          tools/taco_mpu/src/taco_mpu/scripts/taco.sh gtest \
             --variant ${{ parameters.variant }} \
             --test-plan ${{ coalesce(replace(parameters.test_plan, '\', '/'), '""') }} \
             --test-suite ${{ coalesce(replace(parameters.test_suite, '\', '/'), '""') }} \
@@ -102,17 +114,24 @@ steps:
           # Export needed variables
           export KAFKA_FILE=$(codey_kafka_file)
 
+          echo "$(System.AccessToken)" | az devops login --organization https://dev.azure.com/bosch-sofa-mpc4/
+
+          # In case of testing a new taco release, adapt this part accordingly
+          # sudo chmod 777 -R /opt/python/py312/lib/python3.12/site-packages
+          # uv pip install taco==2.36.2 --extra-index-url https://${LOGIN_USER}@bosch.com:${ARTIFACTORY02_BDC_TOKEN}@artifactory-02.boschdevcloud.com/artifactory/api/pypi/docs-as-code-pypi-remote/simple
+
           # Run taco
-          tools/taco_mpc4/src/taco_mpc4/scripts/taco.sh fast \
+          tools/taco_mpu/src/taco_mpu/scripts/taco.sh fast \
             --variant ${{ parameters.variant }} \
             --test-plan ${{ coalesce(replace(parameters.test_plan, '\', '/'), '""') }} \
             --test-suite ${{ coalesce(replace(parameters.test_suite, '\', '/'), '""') }} \
             --filter-values "$(echo '${{ convertToJson(parameters.filter) }}' | jq '.' -c)" \
-            --node ${{ parameters.fast_node }}
+            --ct-conf-paths "${{ parameters.ctConfPaths }}" \
+            --ci-params "$(echo '${{ convertToJson(parameters.ciParams) }}' | jq '.' -c)"
         displayName: Run Taco FAST for ${{ parameters.variant }}
         env:
-          JENKINS_USERNAME: $(technical-user-name)
-          JENKINS_PASSWORD: $(technical-user-token-jenkins)
           TACO_GIT_BRANCH: $(source_branch)
           TACO_GIT_COMMIT: $(source_commit)
           TACO_RELEASE_CONTEXT: $(source_branch)
+          LOGIN_USER: $(technical-user-name)
+          ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)

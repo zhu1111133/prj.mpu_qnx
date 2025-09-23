@@ -30,7 +30,7 @@ set(VRTE_SDK_ROOT "$ENV{VRTE_SDK_ROOT}")
 set(RB_CFG_PATH "$ENV{RB_CFG_PATH}")
 set(RB_INSTALL_PATH "$ENV{RB_INSTALL_PATH}")
 set(CUSTOMER_VARIANT "$ENV{RB_CUSTOMER_NAME}")
-set(VRTE_TYPE "VRTE_QNX")
+#set(VRTE_TYPE "VRTE_QNX")
 
 include(${VRTE_ARCH_ROOT}/prebuild.cmake)
 include(${VRTE_SDK_ROOT}/lib/cmake/com-communication-manager/VrteComApi.cmake)
@@ -46,5 +46,14 @@ set(INSTALL_PATH ".")
 message(STATUS ">>>> INSTALL_PATH:                     ${INSTALL_PATH}")
 message(STATUS ">>>> CUSTOMER_VARIANT:                 ${CUSTOMER_VARIANT}")
 
-message(STATUS ">>>> enter subdirectory ${ROOT_PROJECT_PATH}/system/swupdate")
-add_subdirectory(${ROOT_PROJECT_PATH}/system/swupdate swupdate)
+add_subdirectory(${ROOT_PROJECT_PATH}/system/ota_app ota_app_prj)
+
+# if(${CUSTOMER_VARIANT} STREQUAL "jetour")
+
+# add_subdirectory(${ROOT_PROJECT_PATH}/system/swupdate swupdate)
+
+# elseif(${CUSTOMER_VARIANT} STREQUAL "bjev")
+
+# add_subdirectory(${ROOT_PROJECT_PATH}/system/swupdate swupdate)
+
+# endif()
