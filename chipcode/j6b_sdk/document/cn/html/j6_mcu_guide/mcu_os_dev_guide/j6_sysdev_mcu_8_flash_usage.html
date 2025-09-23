@@ -49,7 +49,7 @@
     <title>1.10. J6X Flash 使用汇总说明</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -320,8 +320,6 @@
         <li class="md-nav__item"><a href="#hb-version" class="md-nav__link">1.10.5.1. hb_version</a>
         </li>
         <li class="md-nav__item"><a href="#ota-tool" class="md-nav__link">1.10.5.2. ota_tool</a>
-        </li>
-        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.10.5.3. 查询设备板子类型的操作</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -402,7 +400,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -443,8 +462,6 @@
         <li class="md-nav__item"><a href="#hb-version" class="md-nav__link">1.10.5.1. hb_version</a>
         </li>
         <li class="md-nav__item"><a href="#ota-tool" class="md-nav__link">1.10.5.2. ota_tool</a>
-        </li>
-        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.10.5.3. 查询设备板子类型的操作</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -549,13 +566,6 @@ HSM_Fw_a、HSM_FW_b、keyimage_a、keyimag_b、SBL_a、SBL_b、spl_a、spl_b、M
 <h3 id="ota-tool"><span class="section-number">1.10.5.2. </span>ota_tool<a class="headerlink" href="#ota-tool" title="Link to this heading">¶</a></h3>
 <p>在上述章节的ota操作中会调用此命令，也会在主动切换分区时调用，会写Flash中的misc分区的操作。</p>
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="n">ota_tool</span><span class="w"> </span><span class="o">-</span><span class="n">s</span><span class="w"> </span><span class="mi">0</span>
-</pre></div>
-</div>
-</section>
-<section id="id5">
-<h3 id="id5"><span class="section-number">1.10.5.3. </span>查询设备板子类型的操作<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
-<p>在查询设备的国际、国密、secure以及nonsecure的类型时，常用以下命令来，会有读Flash中HSM_FW分区的操作。</p>
-<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="w"> </span><span class="o">-</span><span class="n">n</span><span class="w"> </span><span class="s">"$(cat /proc/version_hsm)"</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">echo</span><span class="w"> </span><span class="s">"secure"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">echo</span><span class="w"> </span><span class="s">"non-secure"</span><span class="p">;</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="o">-</span><span class="n">n</span><span class="w"> </span><span class="s">"$(hexdump -C /dev/block/platform/by-name/HSM_FW -n 1 | grep ad)"</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">echo</span><span class="w"> </span><span class="s">"国密oscca"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">([</span><span class="w"> </span><span class="o">-</span><span class="n">n</span><span class="w"> </span><span class="s">"$(hexdump -C /dev/block/platform/by-name/HSM_FW -n 4 | grep 'ed 44 47 14')"</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">echo</span><span class="w"> </span><span class="s">"国际fips"</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">([</span><span class="w"> </span><span class="o">-</span><span class="n">n</span><span class="w"> </span><span class="s">"$(provision_tool --get-lifecycle | grep LIFECYCLE_OHP)"</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">echo</span><span class="w"> </span><span class="s">"国际fips ohp"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>

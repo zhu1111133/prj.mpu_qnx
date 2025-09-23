@@ -493,7 +493,7 @@ int32_t max96712_remote_control(deserial_info_t *deserial_if,
 			deserial_if->index, deserial_if->deserial_name, deserial_if->deserial_addr);
 		return 0;
 	}
-	if (deserial_if->deserial_attr & BIT(7)) {
+	if (deserial_if->deserial_attr & DES_ATTR_I2C2_ENABLE) {
 		val = 0xF;
 		for (i = 0; i < 4; i++) {
 			if (link_mask & BIT(i*2)) {
@@ -505,7 +505,7 @@ int32_t max96712_remote_control(deserial_info_t *deserial_if,
 			vin_err("write %d@0x%x reg 0x%x val 0x%x fail\n", bus, slave_addr,
 				REMTCH_REG, val);
 	} else {
-		if (deserial_if->deserial_attr & BIT(6)) {
+		if (deserial_if->deserial_attr & DES_ATTR_I2C1_ENABLE) {
 			val = 0x55;
 			val |= (~(link_mask << 1));
 		} else {
@@ -1171,7 +1171,7 @@ static int32_t deserial_init_rec_check(deserial_info_t *deserial_if)
 {
 	int32_t ret = RET_OK;
 
-	if (deserial_if->deserial_attr & BIT(1)) {
+	if (deserial_if->deserial_attr & DES_ATTR_SKIP_INIT) {
 		ret = -NOT_INIT_FLAG;
 		return ret;
 	}
@@ -1193,7 +1193,7 @@ static int32_t deserializer_stream_on(deserial_info_t *max96712_info, uint32_t p
 	}
 
 	phy_type = DES_LANE_MODE_CPHY(max96712_info->lane_mode);
-	if ((max96712_info->deserial_attr & BIT(3)) || (phy_type != 0)) {
+	if ((max96712_info->deserial_attr & DES_ATTR_FORCEON_DISABLE) || (phy_type != 0)) {
 		setting_size = sizeof(max96712_stream_on_setting) / sizeof(uint32_t) / 3;
 		pdata = max96712_stream_on_setting;
 	} else {
@@ -1226,10 +1226,10 @@ static int32_t deserializer_stream_off(deserial_info_t *max96712_info, uint32_t 
 	}
 
 	phy_type = DES_LANE_MODE_CPHY(max96712_info->lane_mode);
-	if ((max96712_info->deserial_attr & BIT(3)) || (phy_type != 0)) {
+	if ((max96712_info->deserial_attr & DES_ATTR_FORCEON_DISABLE) || (phy_type != 0)) {
 		setting_size = sizeof(max96712_stream_off_setting) / sizeof(uint32_t) / 2;
 		pdata = max96712_stream_off_setting;
-	} else if (max96712_info->deserial_attr & BIT(4)) {
+	} else if (max96712_info->deserial_attr & DES_ATTR_FORCEOFF_ENABLE) {
 		setting_size = sizeof(max96712_force_stream_off_setting) / sizeof(uint32_t) / 2;
 		pdata = max96712_force_stream_off_setting;
 	}
@@ -1257,13 +1257,13 @@ static int32_t max96712_iic_port_init(deserial_info_t *deserial_if)
 	bus = deserial_if->bus_num;
 	deserial_addr = deserial_if->deserial_addr;
 
-	if ((deserial_if->deserial_attr & BIT(6)) && (deserial_if->deserial_attr & BIT(7))) {
+	if ((deserial_if->deserial_attr & DES_ATTR_I2C1_ENABLE) && (deserial_if->deserial_attr & DES_ATTR_I2C2_ENABLE)) {
 		vin_err("deserial%d %s enable both iic1 and iic2!\n",
 				deserial_if->index, deserial_if->deserial_name);
 		return -1;
 	}
 
-	if (deserial_if->deserial_attr & BIT(7)) {
+	if (deserial_if->deserial_attr & DES_ATTR_I2C2_ENABLE) {
 		pdata = max96712_iic2_en;
 		setting_size = sizeof(max96712_iic2_en)/sizeof(uint32_t)/2;
 		ret = vin_write_array(bus, deserial_addr, REG16_VAL8, setting_size, pdata);
@@ -1272,7 +1272,7 @@ static int32_t max96712_iic_port_init(deserial_info_t *deserial_if)
 					deserial_if->index, deserial_if->deserial_name);
 			return ret;
 		}
-	} else if (deserial_if->deserial_attr & BIT(6)) {
+	} else if (deserial_if->deserial_attr & DES_ATTR_I2C1_ENABLE) {
 		pdata = max96712_iic1_en;
 		setting_size = sizeof(max96712_iic1_en)/sizeof(uint32_t)/2;
 		ret = vin_write_array(bus, deserial_addr, REG16_VAL8, setting_size, pdata);
@@ -1338,7 +1338,7 @@ int32_t  max96712_init(deserial_info_t *deserial_if)
 		return ret;
 	}
 
-	if (deserial_if->deserial_attr & BIT(2)) {
+	if (deserial_if->deserial_attr & DES_ATTR_LDO_ENABLE) {
 		pdata = max96712_ldo_enable_config;
 		setting_size = sizeof(max96712_ldo_enable_config)/sizeof(uint32_t)/2;
 		ret = vin_write_array(bus, deserial_addr, REG16_VAL8, setting_size, pdata);
@@ -1360,11 +1360,18 @@ int32_t  max96712_init(deserial_info_t *deserial_if)
 			deserial_if->index, deserial_if->deserial_name);
 		return ret;
 	}
-	ret = max96712_pipe_config(deserial_if, &pipe_info);
-	if (ret < 0) {
-		vin_err("deserial%d %s pipe config fail\n",
+
+	if (deserial_if->deserial_attr & DES_ATTR_TUNNEL_ENABLE) {
+		vin_err("deserial%d %s unsupport tunnel mode\n",
 			deserial_if->index, deserial_if->deserial_name);
-		return ret;
+		return -1;
+	} else {
+		ret = max96712_pipe_config(deserial_if, &pipe_info);
+		if (ret < 0) {
+			vin_err("deserial%d %s pipe config fail\n",
+				deserial_if->index, deserial_if->deserial_name);
+			return ret;
+		}
 	}
 
 	ret = max96712_iic_port_init(deserial_if);

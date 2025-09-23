@@ -644,7 +644,7 @@ static int32_t sensor_miscdev_init(struct sensor_device_s *sen)
 	dev->miscdev.fops = &sensor_fops;
 	dev->miscdev.groups = attr_groups;
 #ifdef __QNX__
-	dev->miscdev.cdev.pool_attr.hi_water = 2U;
+	dev->miscdev.cdev.pool_attr.hi_water = 6U;
 #endif
 	ret = misc_register(&dev->miscdev);
 	if (ret < 0) {

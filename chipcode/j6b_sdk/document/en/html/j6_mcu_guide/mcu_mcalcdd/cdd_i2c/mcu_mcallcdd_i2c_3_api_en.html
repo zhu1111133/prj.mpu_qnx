@@ -49,7 +49,7 @@
     <title>3.21.4. Application Programming Interface (API)</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -337,7 +337,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
       
     
     </li>
@@ -508,7 +508,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -816,11 +837,11 @@ const I2c_RequestType* RequestPtr )</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters(in)</strong></p></td>
 <td><p>Channel</p></td>
-<td><p>I2C Channel.</p></td>
+<td><p>I2c Channel.</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>RequestPtr</p></td>
-<td><p>I2C transmit request type</p></td>
+<td><p>I2c transmit request type</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters(inout)</strong></p></td>
 <td><p>None</p></td>
@@ -842,7 +863,7 @@ command has not been
 accepted</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>Sends or receives an I2C message blocking.</p></td>
+<td colspan="2"><p>Sends or receives an I2c message blocking.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available via</strong></p></td>
 <td><p>I2c.h</p></td>
@@ -865,7 +886,7 @@ Name</strong></p></th>
 <td colspan="2"><p>Std_ReturnType
 I2c_SyncMultiDataTrans (
 uint8 Channel,
-const I2c_RequestType* RequestPtr
+const I2c_RequestType* RequestPtr,
 uint8 I2cRequestCnt)</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service Id[hex]</strong></p></td>
@@ -884,15 +905,15 @@ uint8 I2cRequestCnt)</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters(in)</strong></p></td>
 <td><p>Channel</p></td>
-<td><p>I2C Channel.</p></td>
+<td><p>I2c Channel.</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>RequestPtr</p></td>
-<td><p>I2C transmit request type</p></td>
+<td><p>I2c transmit request type</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td><p>I2cRequestCnt</p></td>
-<td><p>I2C transmit num</p></td>
+<td><p>I2c transmit num</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters(inout)</strong></p></td>
 <td><p>None</p></td>
@@ -914,7 +935,7 @@ command has not been
 accepted</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>Sends or receives an I2C message blocking.</p></td>
+<td colspan="2"><p>Sends or receives an I2c message blocking.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available via</strong></p></td>
 <td><p>I2c.h</p></td>
@@ -955,11 +976,11 @@ const I2c_RequestType* RequestPtr )</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters(in)</strong></p></td>
 <td><p>Channel</p></td>
-<td><p>I2C Channel.</p></td>
+<td><p>I2c Channel.</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td><p>RequestPtr</p></td>
-<td><p>I2C transmit request type</p></td>
+<td><p>I2c transmit request type</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters(inout)</strong></p></td>
 <td><p>None</p></td>
@@ -981,7 +1002,7 @@ command has not been
 accepted</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>This function performs Sends or receives an I2C
+<td colspan="2"><p>This function performs Sends or receives an I2c
 message non-blocking</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available via</strong></p></td>
@@ -1022,7 +1043,7 @@ uint8 Channel )</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Parameters(in)</strong></p></td>
 <td><p>Channel</p></td>
-<td><p>I2C Channel</p></td>
+<td><p>I2c Channel</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters(inout)</strong></p></td>
 <td><p>None</p></td>
@@ -1034,10 +1055,10 @@ uint8 Channel )</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Return value</strong></p></td>
 <td><p>I2c_StatusType</p></td>
-<td><p>status of an I2C channel</p></td>
+<td><p>status of an I2c channel</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
-<td colspan="2"><p>Gets the status of an I2C channel.</p></td>
+<td colspan="2"><p>Gets the status of an I2c channel.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Available via</strong></p></td>
 <td><p>I2c.h</p></td>
@@ -1152,7 +1173,7 @@ this module</p></td>
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

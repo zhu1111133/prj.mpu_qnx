@@ -49,7 +49,7 @@
     <title>3. J6X MCU MCAL/CDD/SERVICE开发手册</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -345,7 +345,7 @@
     <li class="md-nav__item">
     
     
-      <a href="resource_ecuc/index.html" class="md-nav__link">3.15. Resource及EcuC用户手册</a>
+      <a href="resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
       
     
     </li>
@@ -447,7 +447,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -507,13 +528,11 @@
 <li class="toctree-l5"><a class="reference internal" href="adc/mcu_mcallcdd_adc_2_configuration.html#adcdeinitapi">3.1.3.3.1.1. 参数: AdcDeInitApi</a></li>
 <li class="toctree-l5"><a class="reference internal" href="adc/mcu_mcallcdd_adc_2_configuration.html#adcdeverrordetect">3.1.3.3.1.2. 参数: AdcDevErrorDetect</a></li>
 <li class="toctree-l5"><a class="reference internal" href="adc/mcu_mcallcdd_adc_2_configuration.html#adcenablelimitcheck">3.1.3.3.1.3. 参数: AdcEnableLimitCheck</a></li>
-<li class="toctree-l5"><a class="reference internal" href="adc/mcu_mcallcdd_adc_2_configuration.html#adcenablequeuing">3.1.3.3.1.4. 参数: AdcEnableQueuing</a></li>
-<li class="toctree-l5"><a class="reference internal" href="adc/mcu_mcallcdd_adc_2_configuration.html#adcenablestartstopgroupapi">3.1.3.3.1.5. 参数: AdcEnableStartStopGroupApi</a></li>
-<li class="toctree-l5"><a class="reference internal" href="adc/mcu_mcallcdd_adc_2_configuration.html#adcgrpnotifcapability">3.1.3.3.1.6. 参数: AdcGrpNotifCapability</a></li>
-<li class="toctree-l5"><a class="reference internal" href="adc/mcu_mcallcdd_adc_2_configuration.html#adchwtriggerapi">3.1.3.3.1.7. 参数: AdcHwTriggerApi</a></li>
-<li class="toctree-l5"><a class="reference internal" href="adc/mcu_mcallcdd_adc_2_configuration.html#adclowpowerstatessupport">3.1.3.3.1.8. 参数: AdcLowPowerStatesSupport</a></li>
-<li class="toctree-l5"><a class="reference internal" href="adc/mcu_mcallcdd_adc_2_configuration.html#adcpowerstateasynchtransitionmode">3.1.3.3.1.9. 参数: AdcPowerStateAsynchTransitionMode</a></li>
-<li class="toctree-l5"><a class="reference internal" href="adc/mcu_mcallcdd_adc_2_configuration.html#adcpriorityimplementation">3.1.3.3.1.10. 参数: AdcPriorityImplementation</a></li>
+<li class="toctree-l5"><a class="reference internal" href="adc/mcu_mcallcdd_adc_2_configuration.html#adcenablestartstopgroupapi">3.1.3.3.1.4. 参数: AdcEnableStartStopGroupApi</a></li>
+<li class="toctree-l5"><a class="reference internal" href="adc/mcu_mcallcdd_adc_2_configuration.html#adcgrpnotifcapability">3.1.3.3.1.5. 参数: AdcGrpNotifCapability</a></li>
+<li class="toctree-l5"><a class="reference internal" href="adc/mcu_mcallcdd_adc_2_configuration.html#adchwtriggerapi">3.1.3.3.1.6. 参数: AdcHwTriggerApi</a></li>
+<li class="toctree-l5"><a class="reference internal" href="adc/mcu_mcallcdd_adc_2_configuration.html#adclowpowerstatessupport">3.1.3.3.1.7. 参数: AdcLowPowerStatesSupport</a></li>
+<li class="toctree-l5"><a class="reference internal" href="adc/mcu_mcallcdd_adc_2_configuration.html#adcpriorityimplementation">3.1.3.3.1.8. 参数: AdcPriorityImplementation</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="adc/mcu_mcallcdd_adc_2_configuration.html#adcpowerstate">3.1.3.3.2. 容器: AdcPowerState</a></li>
@@ -661,7 +680,7 @@
 </ul>
 </li>
 <li class="toctree-l5"><a class="reference internal" href="can_pro/mcu_mcallcdd_can_2_configuration.html#canmainfunctionrwperiods">3.2.3.3.1.14. 子容器: CanMainFunctionRWPeriods</a><ul>
-<li class="toctree-l6"><a class="reference internal" href="can_pro/mcu_mcallcdd_can_2_configuration.html#parameter-canmainfunctionperiod">3.2.3.3.1.14.1. Parameter：CanMainFunctionPeriod</a></li>
+<li class="toctree-l6"><a class="reference internal" href="can_pro/mcu_mcallcdd_can_2_configuration.html#canmainfunctionperiod">3.2.3.3.1.14.1. 参数：CanMainFunctionPeriod</a></li>
 </ul>
 </li>
 </ul>
@@ -685,7 +704,7 @@
 <li class="toctree-l6"><a class="reference internal" href="can_pro/mcu_mcallcdd_can_2_configuration.html#cancontrollerecucpartitionref">3.2.3.3.2.1.15. 参数: CanControllerEcucPartitionRef</a></li>
 <li class="toctree-l6"><a class="reference internal" href="can_pro/mcu_mcallcdd_can_2_configuration.html#cancpuclockref">3.2.3.3.2.1.16. 参数: CanCpuClockRef</a></li>
 <li class="toctree-l6"><a class="reference internal" href="can_pro/mcu_mcallcdd_can_2_configuration.html#canwakeupsourceref">3.2.3.3.2.1.17. 参数: CanWakeupSourceRef</a></li>
-<li class="toctree-l6"><a class="reference internal" href="can_pro/mcu_mcallcdd_can_2_configuration.html#can-canfderrornotification">3.2.3.3.2.1.18. 参数: Can/CanFDErrorNotiﬁcation</a></li>
+<li class="toctree-l6"><a class="reference internal" href="can_pro/mcu_mcallcdd_can_2_configuration.html#canerrornotification">3.2.3.3.2.1.18. 参数: CanErrorNotiﬁcation</a></li>
 <li class="toctree-l6"><a class="reference internal" href="can_pro/mcu_mcallcdd_can_2_configuration.html#cancontrollerbaudrateconfig">3.2.3.3.2.1.19. 子容器:CanControllerBaudrateConﬁg</a><ul>
 <li class="toctree-l7"><a class="reference internal" href="can_pro/mcu_mcallcdd_can_2_configuration.html#canbaudratetypesuport">3.2.3.3.2.1.19.1. 参数: CanBaudrateTypeSuport</a></li>
 <li class="toctree-l7"><a class="reference internal" href="can_pro/mcu_mcallcdd_can_2_configuration.html#cantxarbitrationstartdelay">3.2.3.3.2.1.19.2. 参数: CanTxArbitrationStartDelay</a></li>
@@ -1751,11 +1770,11 @@
 <li class="toctree-l5"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#gptchannelmode">3.8.3.3.2.2. 参数: GptChannelMode</a></li>
 <li class="toctree-l5"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#gptchanneltickvaluemax">3.8.3.3.2.3. 参数: GptChannelTickValueMax</a></li>
 <li class="toctree-l5"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#gptnotification">3.8.3.3.2.4. 参数: GptNotiﬁcation</a></li>
-<li class="toctree-l5"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#reference-gptchannelecucpartitionref">3.8.3.3.2.5. Reference: GptChannelEcucPartitionRef</a></li>
-<li class="toctree-l5"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#container-gpthwinstances">3.8.3.3.2.6. Container: GptHwInstances</a></li>
+<li class="toctree-l5"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#gptchannelecucpartitionref">3.8.3.3.2.5. 引用: GptChannelEcucPartitionRef</a></li>
+<li class="toctree-l5"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#gpthwinstances">3.8.3.3.2.6. 容器: GptHwInstances</a></li>
 <li class="toctree-l5"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#gpthwinstance">3.8.3.3.2.7. 参数: GptHwInstance</a></li>
-<li class="toctree-l5"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#container-gpthwchannels">3.8.3.3.2.8. Container: GptHwChannels</a></li>
-<li class="toctree-l5"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#gpthwchannels">3.8.3.3.2.9. 参数: GptHwChannels</a></li>
+<li class="toctree-l5"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#gpthwchannels">3.8.3.3.2.8. 容器: GptHwChannels</a></li>
+<li class="toctree-l5"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#id6">3.8.3.3.2.9. 参数: GptHwChannels</a></li>
 <li class="toctree-l5"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#gptconfigurationofoptapiservices">3.8.3.3.2.10. 容器： GptConﬁgurationOfOptApiServices</a></li>
 <li class="toctree-l5"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#gptdeinitapi">3.8.3.3.2.11. 参数: GptDeinitApi</a></li>
 <li class="toctree-l5"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#gptenabledisablenotificationapi">3.8.3.3.2.12. 参数: GptEnableDisableNotiﬁcationApi</a></li>
@@ -1768,9 +1787,8 @@
 <li class="toctree-l4"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#gptdriverconfiguration">3.8.3.3.3. 容器： GptDriverConﬁguration</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#gptdeverrordetect">3.8.3.3.3.1. 参数: GptDevErrorDetect</a></li>
 <li class="toctree-l5"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#gptpredeftimer100us32bitenable">3.8.3.3.3.2. 参数: GptPredefTimer100us32bitEnable</a></li>
-<li class="toctree-l5"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#gptmulticoresupport">3.8.3.3.3.3. 参数: GptMulticoreSupport</a></li>
-<li class="toctree-l5"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#gptpredeftimer1usenablinggrade">3.8.3.3.3.4. 参数: GptPredefTimer1usEnablingGrade</a></li>
-<li class="toctree-l5"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#reference-gptecucpartitionref">3.8.3.3.3.5. Reference: GptEcucPartitionRef</a></li>
+<li class="toctree-l5"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#gptpredeftimer1usenablinggrade">3.8.3.3.3.3. 参数: GptPredefTimer1usEnablingGrade</a></li>
+<li class="toctree-l5"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#gptecucpartitionref">3.8.3.3.3.4. 引用: GptEcucPartitionRef</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="gpt/mcu_mcallcdd_gpt_2_configuration.html#commonpublishedinfomation">3.8.3.3.4. 容器： CommonPublishedInfomation</a><ul>
@@ -1956,29 +1974,27 @@
 <li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#mcuperformresetapi">3.10.3.3.3.2. 参数: McuPerformResetApi</a></li>
 </ul>
 </li>
-<li class="toctree-l4"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#mcumoduleconfiguration">3.10.3.3.4. 容器: McuModuleConfiguration</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#mcuclocksettingconfig">3.10.3.3.4.1. 容器: McuClockSettingConfig</a><ul>
-<li class="toctree-l6"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#mcuclocksettingid">3.10.3.3.4.1.1. 参数: McuClockSettingId</a></li>
-<li class="toctree-l6"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#mcurfclksettingconf">3.10.3.3.4.1.2. 容器: McuRfclkSettingConf</a><ul>
-<li class="toctree-l7"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#clockid">3.10.3.3.4.1.2.1. 参数: ClockId</a></li>
-<li class="toctree-l7"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#clocksourcemux">3.10.3.3.4.1.2.2. 参数: ClockSourceMux</a></li>
-<li class="toctree-l7"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#clockdivisor">3.10.3.3.4.1.2.3. 参数: ClockDivisor</a></li>
-<li class="toctree-l7"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#clockrate">3.10.3.3.4.1.2.4. 参数: ClockRate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#mcumoduleconfiguration">3.10.3.3.4. 容器: McuModuleConfiguration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#mcuclocksettingconfig">3.10.3.3.5. 容器: McuClockSettingConfig</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#mcuclocksettingid">3.10.3.3.5.1. 参数: McuClockSettingId</a></li>
 </ul>
 </li>
+<li class="toctree-l4"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#mcurfclksettingconf">3.10.3.3.6. 容器: McuRfclkSettingConf</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#clockid">3.10.3.3.6.1. 参数: ClockId</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#clocksourcemux">3.10.3.3.6.2. 参数: ClockSourceMux</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#clockdivisor">3.10.3.3.6.3. 参数: ClockDivisor</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#clockrate">3.10.3.3.6.4. 参数: ClockRate</a></li>
 </ul>
 </li>
-</ul>
-</li>
-<li class="toctree-l4"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#commonpublishedinfomation">3.10.3.3.5. 容器: CommonPublishedInfomation</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#ar-release-major-version">3.10.3.3.5.1. 参数:Ar Release Major Version</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#ar-release-minor-version">3.10.3.3.5.2. 参数:Ar Release Minor Version</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#ar-release-revision-version">3.10.3.3.5.3. 参数:Ar Release Revision Version</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#vendor-id">3.10.3.3.5.4. 参数:Vendor Id</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#module-id">3.10.3.3.5.5. 参数:Module Id</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#sw-major-version">3.10.3.3.5.6. 参数:Sw Major Version</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#sw-minor-version">3.10.3.3.5.7. 参数:Sw Minor Version</a></li>
-<li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#sw-patch-version">3.10.3.3.5.8. 参数:Sw Patch Version</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#commonpublishedinfomation">3.10.3.3.7. 容器: CommonPublishedInfomation</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#ar-release-major-version">3.10.3.3.7.1. 参数:Ar Release Major Version</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#ar-release-minor-version">3.10.3.3.7.2. 参数:Ar Release Minor Version</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#ar-release-revision-version">3.10.3.3.7.3. 参数:Ar Release Revision Version</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#vendor-id">3.10.3.3.7.4. 参数:Vendor Id</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#module-id">3.10.3.3.7.5. 参数:Module Id</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#sw-major-version">3.10.3.3.7.6. 参数:Sw Major Version</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#sw-minor-version">3.10.3.3.7.7. 参数:Sw Minor Version</a></li>
+<li class="toctree-l5"><a class="reference internal" href="mcu/mcu_mcallcdd_mcu_2_configuration.html#sw-patch-version">3.10.3.3.7.8. 参数:Sw Patch Version</a></li>
 </ul>
 </li>
 </ul>
@@ -2075,23 +2091,21 @@
 </li>
 <li class="toctree-l4"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portconfigset">3.11.3.3.2. 容器: PortConfigSet</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portcontainer">3.11.3.3.2.1. 容器: PortContainer</a><ul>
-<li class="toctree-l6"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpin">3.11.3.3.2.1.1. 容器: PortPin</a><ul>
-<li class="toctree-l7"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpinschmittenable">3.11.3.3.2.1.1.1. 参数: PortPinSchmittEnable</a></li>
-<li class="toctree-l7"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpininputenable">3.11.3.3.2.1.1.2. 参数: PortPinInputEnable</a></li>
-<li class="toctree-l7"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpingpioenable">3.11.3.3.2.1.1.3. 参数: PortPinGpioEnable</a></li>
-<li class="toctree-l7"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpindirectionchangeable">3.11.3.3.2.1.1.4. 参数: PortPinDirectionChangeable</a></li>
-<li class="toctree-l7"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpinmodechangeable">3.11.3.3.2.1.1.5. 参数: PortPinModeChangeable</a></li>
-<li class="toctree-l7"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpinid">3.11.3.3.2.1.1.6. 参数: PortPinId</a></li>
-<li class="toctree-l7"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpinslewrate">3.11.3.3.2.1.1.7. 参数: PortPinSlewRate</a></li>
-<li class="toctree-l7"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpindrivestrengthtype">3.11.3.3.2.1.1.8. 参数: PortPinDriveStrengthType</a></li>
-<li class="toctree-l7"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpinpulltype">3.11.3.3.2.1.1.9. 参数: PortPinPullType</a></li>
-<li class="toctree-l7"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpindirection">3.11.3.3.2.1.1.10. 参数: PortPinDirection</a></li>
-<li class="toctree-l7"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpinlevelvalue">3.11.3.3.2.1.1.11. 参数: PortPinLevelValue</a></li>
-<li class="toctree-l7"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpinmode">3.11.3.3.2.1.1.12. 参数: PortPinMode</a></li>
-</ul>
-</li>
-<li class="toctree-l6"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpinecucpartitionref">3.11.3.3.2.1.2. 参数: PortPinEcucPartitionRef</a></li>
-<li class="toctree-l6"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portnumberofportpins">3.11.3.3.2.1.3. 参数: PortNumberOfPortPins</a></li>
+<li class="toctree-l6"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpin">3.11.3.3.2.1.1. 容器: PortPin</a></li>
+<li class="toctree-l6"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpinschmittenable">3.11.3.3.2.1.2. 参数: PortPinSchmittEnable</a></li>
+<li class="toctree-l6"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpininputenable">3.11.3.3.2.1.3. 参数: PortPinInputEnable</a></li>
+<li class="toctree-l6"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpingpioenable">3.11.3.3.2.1.4. 参数: PortPinGpioEnable</a></li>
+<li class="toctree-l6"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpindirectionchangeable">3.11.3.3.2.1.5. 参数: PortPinDirectionChangeable</a></li>
+<li class="toctree-l6"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpinmodechangeable">3.11.3.3.2.1.6. 参数: PortPinModeChangeable</a></li>
+<li class="toctree-l6"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpinid">3.11.3.3.2.1.7. 参数: PortPinId</a></li>
+<li class="toctree-l6"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpinslewrate">3.11.3.3.2.1.8. 参数: PortPinSlewRate</a></li>
+<li class="toctree-l6"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpindrivestrengthtype">3.11.3.3.2.1.9. 参数: PortPinDriveStrengthType</a></li>
+<li class="toctree-l6"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpinpulltype">3.11.3.3.2.1.10. 参数: PortPinPullType</a></li>
+<li class="toctree-l6"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpindirection">3.11.3.3.2.1.11. 参数: PortPinDirection</a></li>
+<li class="toctree-l6"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpinlevelvalue">3.11.3.3.2.1.12. 参数: PortPinLevelValue</a></li>
+<li class="toctree-l6"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpinmode">3.11.3.3.2.1.13. 参数: PortPinMode</a></li>
+<li class="toctree-l6"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portpinecucpartitionref">3.11.3.3.2.1.14. 参数: PortPinEcucPartitionRef</a></li>
+<li class="toctree-l6"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portnumberofportpins">3.11.3.3.2.1.15. 参数: PortNumberOfPortPins</a></li>
 </ul>
 </li>
 <li class="toctree-l5"><a class="reference internal" href="port/mcu_mcallcdd_port_2_configuration.html#portnotusedportpin">3.11.3.3.2.2. 容器: PortNotUsedPortPin</a><ul>
@@ -2600,7 +2614,7 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="resource_ecuc/index.html">3.15. Resource及EcuC用户手册</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="resource_ecuc/index.html">3.15. Resource/EcuC/Os用户手册</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="resource_ecuc/mcu_mcallcdd_resource_ecuc_0_introduction.html">3.15.1. 简介</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="resource_ecuc/mcu_mcallcdd_resource_ecuc_0_introduction.html#id2">3.15.1.1. 范围</a></li>
 <li class="toctree-l3"><a class="reference internal" href="resource_ecuc/mcu_mcallcdd_resource_ecuc_0_introduction.html#id3">3.15.1.2. 缩略词</a></li>
@@ -2614,6 +2628,7 @@
 <li class="toctree-l3"><a class="reference internal" href="resource_ecuc/mcu_mcallcdd_resource_ecuc_1_overview.html#id5">3.15.2.4. 描述</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="resource_ecuc/mcu_mcallcdd_resource_ecuc_1_overview.html#resource">3.15.2.4.1. Resource</a></li>
 <li class="toctree-l4"><a class="reference internal" href="resource_ecuc/mcu_mcallcdd_resource_ecuc_1_overview.html#ecuc">3.15.2.4.2. EcuC</a></li>
+<li class="toctree-l4"><a class="reference internal" href="resource_ecuc/mcu_mcallcdd_resource_ecuc_1_overview.html#os">3.15.2.4.3. Os</a></li>
 </ul>
 </li>
 </ul>
@@ -2669,6 +2684,14 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l4"><a class="reference internal" href="resource_ecuc/mcu_mcallcdd_resource_ecuc_2_configuration.html#os">3.15.3.3.3. Os</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="resource_ecuc/mcu_mcallcdd_resource_ecuc_2_configuration.html#osgeneral">3.15.3.3.3.1. 容器: OsGeneral</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="resource_ecuc/mcu_mcallcdd_resource_ecuc_2_configuration.html#osappecucpartitionref">3.15.3.3.3.1.1. 参数: OsAppEcucPartitionRef</a></li>
+<li class="toctree-l6"><a class="reference internal" href="resource_ecuc/mcu_mcallcdd_resource_ecuc_2_configuration.html#osapplicationcoreref">3.15.3.3.3.1.2. 参数: OsApplicationCoreRef</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -2677,6 +2700,7 @@
 <li class="toctree-l2"><a class="reference internal" href="resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration.html">3.15.5. 集成指导</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration.html#resource">3.15.5.1. Resource 配置</a></li>
 <li class="toctree-l3"><a class="reference internal" href="resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration.html#ecuc">3.15.5.2. EcuC 配置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration.html#os">3.15.5.3. Os 配置</a></li>
 </ul>
 </li>
 </ul>
@@ -3210,12 +3234,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="cdd_i2c/mcu_mcallcdd_i2c_4_integration.html">3.21.5. 集成指导</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="cdd_i2c/mcu_mcallcdd_i2c_4_integration.html#eb">3.21.5.1. EB 配置</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="cdd_i2c/mcu_mcallcdd_i2c_4_integration.html#general">3.21.5.1.1. General 页面</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="cdd_i2c/mcu_mcallcdd_i2c_4_integration.html#config-variant-post-build-variant-used">3.21.5.1.1.1. Config Variant &amp; Post Build Variant Used</a></li>
-<li class="toctree-l5"><a class="reference internal" href="cdd_i2c/mcu_mcallcdd_i2c_4_integration.html#generalconfiguration">3.21.5.1.1.2. GeneralConfiguration</a></li>
-<li class="toctree-l5"><a class="reference internal" href="cdd_i2c/mcu_mcallcdd_i2c_4_integration.html#i2cglobalconfig">3.21.5.1.1.3. I2cGlobalConfig</a></li>
-</ul>
-</li>
+<li class="toctree-l4"><a class="reference internal" href="cdd_i2c/mcu_mcallcdd_i2c_4_integration.html#general">3.21.5.1.1. General 页面</a></li>
 <li class="toctree-l4"><a class="reference internal" href="cdd_i2c/mcu_mcallcdd_i2c_4_integration.html#i2cecucpartitionref">3.21.5.1.2. I2cEcucPartitionRef 页面</a></li>
 <li class="toctree-l4"><a class="reference internal" href="cdd_i2c/mcu_mcallcdd_i2c_4_integration.html#i2cchannel">3.21.5.1.3. I2cChannel 页面</a></li>
 <li class="toctree-l4"><a class="reference internal" href="cdd_i2c/mcu_mcallcdd_i2c_4_integration.html#publishedinformation">3.21.5.1.4. PublishedInformation 页面</a></li>
@@ -3229,7 +3248,7 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="cdd_i2c/mcu_mcallcdd_i2c_4_integration.html#memmap">3.21.5.4. Memmap</a></li>
-<li class="toctree-l3"><a class="reference internal" href="cdd_i2c/mcu_mcallcdd_i2c_4_integration.html#id7">3.21.5.5. 多核支持</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cdd_i2c/mcu_mcallcdd_i2c_4_integration.html#section-i2c-multicore">3.21.5.5. 多核支持</a></li>
 <li class="toctree-l3"><a class="reference internal" href="cdd_i2c/mcu_mcallcdd_i2c_4_integration.html#id8">3.21.5.6. 其它</a></li>
 </ul>
 </li>
@@ -3347,7 +3366,7 @@
 <li class="toctree-l3"><a class="reference internal" href="eb_installation/mcu_mcallcdd_eb_installation.html#windows">3.23.5.1. windows个人账户：</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="eb_installation/mcu_mcallcdd_eb_installation.html#id5">3.23.6. 件使用验证是否安装成功</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="eb_installation/mcu_mcallcdd_eb_installation.html#id5">3.23.6. 使用插件包验证是否安装成功</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="eb_installation/mcu_mcallcdd_eb_installation.html#id6">3.23.6.1. （1）打开软件</a></li>
 <li class="toctree-l3"><a class="reference internal" href="eb_installation/mcu_mcallcdd_eb_installation.html#id7">3.23.6.2. （2）导入工程</a></li>
 </ul>
@@ -3414,6 +3433,7 @@
 <li class="toctree-l3"><a class="reference internal" href="mcu_boot/mcu_mcalcdd_mcu_boot_api_guide.html#id3">3.24.6.2. 函数定义</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="mcu_boot/mcu_mcalcdd_mcu_boot_api_guide.html#loadimage-bootgetslot">3.24.6.2.1. LoadImage_BootGetSlot</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_boot/mcu_mcalcdd_mcu_boot_api_guide.html#loadimage-bootsetslot">3.24.6.2.2. LoadImage_BootSetSlot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_boot/mcu_mcalcdd_mcu_boot_api_guide.html#common-getuid">3.24.6.2.3. Common_GetUID</a></li>
 </ul>
 </li>
 </ul>
@@ -3425,6 +3445,7 @@
 <li class="toctree-l3"><a class="reference internal" href="mcu_boot/mcu_mcalcdd_mcu_boot_recovery.html#id4">3.24.7.4. 如何判断是否烧写以及如何进入到Recovery分区</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_boot/mcu_mcalcdd_mcu_boot_gpio.html">3.24.8. MCU Boot 操作GPIO说明</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="power_management/index.html">3.25. 电源管理用户手册</a><ul>

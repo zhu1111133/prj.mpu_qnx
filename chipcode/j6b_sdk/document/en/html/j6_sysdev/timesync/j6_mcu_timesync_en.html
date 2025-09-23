@@ -46,10 +46,10 @@
   
   
   
-    <title>11.4. MCU Time Synchronization</title>
+    <title>12.4. MCU Time Synchronization</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -64,8 +64,8 @@
     <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="11.5. PPS Descriptions" href="j6_pps_en.html" />
-    <link rel="prev" title="11.3. Global Time Source Configurations" href="j6_sysdev_global_time_en.html" />
+    <link rel="next" title="12.5. PPS Descriptions" href="j6_pps_en.html" />
+    <link rel="prev" title="12.3. Global Time Source Configurations" href="j6_sysdev_global_time_en.html" />
   
    
 
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 11.4. MCU Time Synchronization </span>
+          <span class="md-header-nav__topic"> 12.4. MCU Time Synchronization </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X System Software Development Manual</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">11. </span>Time Sync Solutions</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">12. </span>Time Sync Solutions</a></li>
       </ul>
     </div>
   </nav>
@@ -240,61 +240,68 @@
     <li class="md-nav__item">
     
     
-      <a href="../soc/index.html" class="md-nav__link">6. SoC</a>
+      <a href="../ota/index.html" class="md-nav__link">6. OTA</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../lbus/index.html" class="md-nav__link">7. Low-speed Bus</a>
+      <a href="../soc/index.html" class="md-nav__link">7. SoC</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../eth/index.html" class="md-nav__link">8. ETH</a>
+      <a href="../lbus/index.html" class="md-nav__link">8. Low-speed Bus</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../hbmem/index.html" class="md-nav__link">9. HBMEM</a>
+      <a href="../eth/index.html" class="md-nav__link">9. ETH</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ipc/index.html" class="md-nav__link">10. IPC</a>
+      <a href="../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">11. Time Sync Solutions</a>
+      <a href="../ipc/index.html" class="md-nav__link">11. IPC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">12. Time Sync Solutions</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_timesync_abbreviation_en.html" class="md-nav__link">11.1. Abbreviations and Terminology</a>
+      <a href="j6_sysdev_timesync_abbreviation_en.html" class="md-nav__link">12.1. Abbreviations and Terminology</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_ptp_timesync_qnx_en.html" class="md-nav__link">11.2. PTP timesync</a>
+      <a href="j6_sysdev_ptp_timesync_qnx_en.html" class="md-nav__link">12.2. PTP timesync</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_global_time_en.html" class="md-nav__link">11.3. Global Time Source Configurations</a>
+      <a href="j6_sysdev_global_time_en.html" class="md-nav__link">12.3. Global Time Source Configurations</a>
       
     
     </li>
@@ -302,27 +309,27 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 11.4. MCU Time Synchronization </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 12.4. MCU Time Synchronization </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">11.4. MCU Time Synchronization</a>
+      <a href="#" class="md-nav__link md-nav__link--active">12.4. MCU Time Synchronization</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-timesync-j6-mcu-timesync-en--page-root" class="md-nav__link">11.4. MCU Time Synchronization</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-timesync-j6-mcu-timesync-en--page-root" class="md-nav__link">12.4. MCU Time Synchronization</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#time-types-supported-by-mcu" class="md-nav__link">11.4.1. Time Types Supported by MCU</a>
+        <li class="md-nav__item"><a href="#time-types-supported-by-mcu" class="md-nav__link">12.4.1. Time Types Supported by MCU</a>
         </li>
-        <li class="md-nav__item"><a href="#time-synchronization-methods-supported-by-mcu" class="md-nav__link">11.4.2. Time Synchronization Methods Supported by MCU</a>
+        <li class="md-nav__item"><a href="#time-synchronization-methods-supported-by-mcu" class="md-nav__link">12.4.2. Time Synchronization Methods Supported by MCU</a>
         </li>
-        <li class="md-nav__item"><a href="#pps-based-timesync" class="md-nav__link">11.4.3. PPS-based Timesync</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#pps-based-timesync" class="md-nav__link">12.4.3. PPS-based Timesync</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#supported-time" class="md-nav__link">11.4.3.1. Supported Time</a>
+        <li class="md-nav__item"><a href="#supported-time" class="md-nav__link">12.4.3.1. Supported Time</a>
         </li>
-        <li class="md-nav__item"><a href="#configuration-method" class="md-nav__link">11.4.3.2. Configuration Method</a>
+        <li class="md-nav__item"><a href="#configuration-method" class="md-nav__link">12.4.3.2. Configuration Method</a>
         </li>
-        <li class="md-nav__item"><a href="#example-configuration" class="md-nav__link">11.4.3.3. Example Configuration</a>
+        <li class="md-nav__item"><a href="#example-configuration" class="md-nav__link">12.4.3.3. Example Configuration</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -334,37 +341,21 @@
     <li class="md-nav__item">
     
     
-      <a href="#time-types-supported-by-mcu" class="md-nav__link">11.4.1. Time Types Supported by MCU</a>
+      <a href="#time-types-supported-by-mcu" class="md-nav__link">12.4.1. Time Types Supported by MCU</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#time-synchronization-methods-supported-by-mcu" class="md-nav__link">11.4.2. Time Synchronization Methods Supported by MCU</a>
+      <a href="#time-synchronization-methods-supported-by-mcu" class="md-nav__link">12.4.2. Time Synchronization Methods Supported by MCU</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#pps-based-timesync" class="md-nav__link">11.4.3. PPS-based Timesync</a>
-      
-    
-    </li></ul>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="j6_pps_en.html" class="md-nav__link">11.5. PPS Descriptions</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="j6_sysdev_timesync_solution_en.html" class="md-nav__link">11.6. Overall Time Synchronization Solution</a>
+      <a href="#pps-based-timesync" class="md-nav__link">12.4.3. PPS-based Timesync</a>
       
     
     </li></ul>
@@ -373,42 +364,58 @@
     <li class="md-nav__item">
     
     
-      <a href="../exposure_sync/index.html" class="md-nav__link">12. exposure_sync</a>
+      <a href="j6_pps_en.html" class="md-nav__link">12.5. PPS Descriptions</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../bpu/index.html" class="md-nav__link">13. BPU</a>
+      <a href="j6_sysdev_timesync_solution_en.html" class="md-nav__link">12.6. Overall Time Synchronization Solution</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../storage/index.html" class="md-nav__link">14. Storage</a>
+      <a href="../bpu/index.html" class="md-nav__link">14. BPU</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../log/index.html" class="md-nav__link">15. Log System Introduction</a>
+      <a href="../storage/index.html" class="md-nav__link">15. Storage</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../initrc/index.html" class="md-nav__link">16. Initrc introduce</a>
+      <a href="../log/index.html" class="md-nav__link">16. Log System Introduction</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../board_id/index.html" class="md-nav__link">17. Board ID</a>
+      <a href="../initrc/index.html" class="md-nav__link">17. Initrc introduce</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li></ul>
@@ -438,7 +445,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -456,19 +484,19 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-timesync-j6-mcu-timesync-en--page-root" class="md-nav__link">11.4. MCU Time Synchronization</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-timesync-j6-mcu-timesync-en--page-root" class="md-nav__link">12.4. MCU Time Synchronization</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#time-types-supported-by-mcu" class="md-nav__link">11.4.1. Time Types Supported by MCU</a>
+        <li class="md-nav__item"><a href="#time-types-supported-by-mcu" class="md-nav__link">12.4.1. Time Types Supported by MCU</a>
         </li>
-        <li class="md-nav__item"><a href="#time-synchronization-methods-supported-by-mcu" class="md-nav__link">11.4.2. Time Synchronization Methods Supported by MCU</a>
+        <li class="md-nav__item"><a href="#time-synchronization-methods-supported-by-mcu" class="md-nav__link">12.4.2. Time Synchronization Methods Supported by MCU</a>
         </li>
-        <li class="md-nav__item"><a href="#pps-based-timesync" class="md-nav__link">11.4.3. PPS-based Timesync</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#pps-based-timesync" class="md-nav__link">12.4.3. PPS-based Timesync</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#supported-time" class="md-nav__link">11.4.3.1. Supported Time</a>
+        <li class="md-nav__item"><a href="#supported-time" class="md-nav__link">12.4.3.1. Supported Time</a>
         </li>
-        <li class="md-nav__item"><a href="#configuration-method" class="md-nav__link">11.4.3.2. Configuration Method</a>
+        <li class="md-nav__item"><a href="#configuration-method" class="md-nav__link">12.4.3.2. Configuration Method</a>
         </li>
-        <li class="md-nav__item"><a href="#example-configuration" class="md-nav__link">11.4.3.3. Example Configuration</a>
+        <li class="md-nav__item"><a href="#example-configuration" class="md-nav__link">12.4.3.3. Example Configuration</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -484,9 +512,9 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="mcu-time-synchronization">
-<h1 id="j6-sysdev-timesync-j6-mcu-timesync-en--page-root"><span class="section-number">11.4. </span>MCU Time Synchronization<a class="headerlink" href="#j6-sysdev-timesync-j6-mcu-timesync-en--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-sysdev-timesync-j6-mcu-timesync-en--page-root"><span class="section-number">12.4. </span>MCU Time Synchronization<a class="headerlink" href="#j6-sysdev-timesync-j6-mcu-timesync-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="time-types-supported-by-mcu">
-<h2 id="time-types-supported-by-mcu"><span class="section-number">11.4.1. </span>Time Types Supported by MCU<a class="headerlink" href="#time-types-supported-by-mcu" title="Link to this heading">¶</a></h2>
+<h2 id="time-types-supported-by-mcu"><span class="section-number">12.4.1. </span>Time Types Supported by MCU<a class="headerlink" href="#time-types-supported-by-mcu" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>PHC Time: A timer within the network card.</p></li>
 <li><p>RTC Time: A real-time clock on the J6X MCU side, not powered by a button battery.</p></li>
@@ -494,7 +522,7 @@
 </ul>
 </section>
 <section id="time-synchronization-methods-supported-by-mcu">
-<h2 id="time-synchronization-methods-supported-by-mcu"><span class="section-number">11.4.2. </span>Time Synchronization Methods Supported by MCU<a class="headerlink" href="#time-synchronization-methods-supported-by-mcu" title="Link to this heading">¶</a></h2>
+<h2 id="time-synchronization-methods-supported-by-mcu"><span class="section-number">12.4.2. </span>Time Synchronization Methods Supported by MCU<a class="headerlink" href="#time-synchronization-methods-supported-by-mcu" title="Link to this heading">¶</a></h2>
 <p>The MCU supports the following three time synchronization methods:</p>
 <ul class="simple">
 <li><p>AUTOSAR CANTsync: The synchronization protocol uses Stbm time.</p></li>
@@ -503,10 +531,10 @@
 </ul>
 </section>
 <section id="pps-based-timesync">
-<h2 id="pps-based-timesync"><span class="section-number">11.4.3. </span>PPS-based Timesync<a class="headerlink" href="#pps-based-timesync" title="Link to this heading">¶</a></h2>
+<h2 id="pps-based-timesync"><span class="section-number">12.4.3. </span>PPS-based Timesync<a class="headerlink" href="#pps-based-timesync" title="Link to this heading">¶</a></h2>
 <p>Code Directory: mcu/Service/TimeSync/src/.</p>
 <section id="supported-time">
-<h3 id="supported-time"><span class="section-number">11.4.3.1. </span>Supported Time<a class="headerlink" href="#supported-time" title="Link to this heading">¶</a></h3>
+<h3 id="supported-time"><span class="section-number">12.4.3.1. </span>Supported Time<a class="headerlink" href="#supported-time" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>RTC</p></li>
 <li><p>Stbm(PHC)</p></li>
@@ -515,7 +543,7 @@
 </ul>
 </section>
 <section id="configuration-method">
-<h3 id="configuration-method"><span class="section-number">11.4.3.2. </span>Configuration Method<a class="headerlink" href="#configuration-method" title="Link to this heading">¶</a></h3>
+<h3 id="configuration-method"><span class="section-number">12.4.3.2. </span>Configuration Method<a class="headerlink" href="#configuration-method" title="Link to this heading">¶</a></h3>
 <p>The synchronization method is determined by modifying the configuration. Configuration code is located in <cite>./Service/TimeSync/src/Hobot_TimeSync.c</cite>. Currently, only the following two synchronization methods are supported:</p>
 <ul class="simple">
 <li><p>Stbm(PHC) synchronizing RTC.</p></li>
@@ -583,7 +611,7 @@
 </div>
 </section>
 <section id="example-configuration">
-<h3 id="example-configuration"><span class="section-number">11.4.3.3. </span>Example Configuration<a class="headerlink" href="#example-configuration" title="Link to this heading">¶</a></h3>
+<h3 id="example-configuration"><span class="section-number">12.4.3.3. </span>Example Configuration<a class="headerlink" href="#example-configuration" title="Link to this heading">¶</a></h3>
 <p>If you want to synchronize RTC and GPS time:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/*TimeSync Config Begin*/</span>
 <span class="n">uint8</span><span class="w"> </span><span class="n">ConfigSource</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
@@ -626,7 +654,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="j6_sysdev_global_time_en.html" title="11.3. Global Time Source Configurations"
+            <a href="j6_sysdev_global_time_en.html" title="12.3. Global Time Source Configurations"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -635,17 +663,17 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">11.3. </span>Global Time Source Configurations </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">12.3. </span>Global Time Source Configurations </span>
               </div>
             </a>
           
           
-            <a href="j6_pps_en.html" title="11.5. PPS Descriptions"
+            <a href="j6_pps_en.html" title="12.5. PPS Descriptions"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">11.5. </span>PPS Descriptions </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">12.5. </span>PPS Descriptions </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -663,7 +691,7 @@
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

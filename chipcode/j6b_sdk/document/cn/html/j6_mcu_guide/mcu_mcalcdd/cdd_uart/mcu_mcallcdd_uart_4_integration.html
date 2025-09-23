@@ -49,7 +49,7 @@
     <title>3.19.5. 集成指导</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -338,7 +338,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource及EcuC用户手册</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
       
     
     </li>
@@ -537,7 +537,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -640,16 +661,16 @@
 <h4 id="generalconfiguration"><span class="section-number">3.19.5.1.1.2. </span>GeneralConfiguration<a class="headerlink" href="#generalconfiguration" title="Link to this heading">¶</a></h4>
 <img alt="../../../_images/EB_021.png" class="align-center" src="../../../_images/EB_021.png"/>
 <ul class="simple">
-<li><p>Uart Timeout Duration (0 -&gt; 4294967295): 代表UartTimeout的范围</p></li>
-<li><p>Uart System Clk (0 -&gt; 4294967295): 代表传给uart的时钟，用于计算波特率</p></li>
-<li><p>Uart DMA Enable: 是否使能dma计算，关系到DMA的函数是否编译</p></li>
-<li><p>Uart Enable User Mode Support: 使能用户模式（预留宏）</p></li>
-<li><p>Uart Multicore Support: 多核支持</p></li>
-<li><p>Uart Development Error Detection: 错误检测支持</p></li>
-<li><p>Disable Uart Runtime Error Detection: 关闭实时错误检测</p></li>
-<li><p>Provide Uart Versionlnfo Api: 是否提供Uart version Api</p></li>
-<li><p>Uart Callback Capability: 是否使能回调函数</p></li>
-<li><p>UartCallback: 设置回调函数名</p></li>
+<li><p>Uart Timeout Duration (0 -&gt; 4294967295)：代表UartTimeout的范围</p></li>
+<li><p>Uart System Clk (0 -&gt; 4294967295)：代表传给uart的时钟，用于计算波特率</p></li>
+<li><p>Uart DMA Enable：是否使能dma计算，关系到DMA的函数是否编译</p></li>
+<li><p>Uart Enable User Mode Support：使能用户模式（预留宏）</p></li>
+<li><p>Uart Multicore Support：多核支持</p></li>
+<li><p>Uart Development Error Detection：错误检测支持</p></li>
+<li><p>Disable Uart Runtime Error Detection：关闭实时错误检测</p></li>
+<li><p>Provide Uart Versionlnfo Api：是否提供Uart version Api</p></li>
+<li><p>Uart Callback Capability：是否使能回调函数</p></li>
+<li><p>UartCallback：设置回调函数名</p></li>
 </ul>
 <p>值得注意的是，UartCallback设置的回调函数是在中断上下文中调用的，因此在回调函数不建议有耗时长的用户操作。此外，Uart模块的内部状态依赖于中断进行更新，因此在回调函数中反复使用 Uart_StatusGet 接口是无法正确获取Uart的内部状态的，并且会造成Uart内部异常，是一种典型的集成错误。</p>
 </section>
@@ -665,7 +686,7 @@
 <h3 id="uartecucpartitionref"><span class="section-number">3.19.5.1.2. </span>UartEcucPartitionRef 页面<a class="headerlink" href="#uartecucpartitionref" title="Link to this heading">¶</a></h3>
 <img alt="../../../_images/EB_041.png" class="align-center" src="../../../_images/EB_041.png"/>
 <ul class="simple">
-<li><p>UartEcucPartitionRef：Partition相关，暂时不关注</p></li>
+<li><p>UartEcucPartitionRef：Partition相关，多核配置需要，具体操作参照： <a class="reference internal" href="../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration.html"><span class="doc">Resource/EcuC/Os用户手册</span></a></p></li>
 </ul>
 </section>
 <section id="uartchannel">
@@ -673,13 +694,13 @@
 <img alt="../../../_images/EB_051.png" class="align-center" src="../../../_images/EB_051.png"/>
 <ul class="simple">
 <li><p>Name : 名称</p></li>
-<li><p>Uart Channel ID: 标识ID</p></li>
-<li><p>Uart Hardware channel: 物理通道，对应每一个具体的Uart</p></li>
-<li><p>Uart Stop Bit Number： 停止位配置</p></li>
+<li><p>Uart Channel ID：标识ID</p></li>
+<li><p>Uart Hardware channel：物理通道，对应每一个具体的Uart</p></li>
+<li><p>Uart Stop Bit Number：停止位配置</p></li>
 <li><p>Uart World Length：数据位配置</p></li>
-<li><p>DesireBaudrate: 波特率配置</p></li>
-<li><p>UartParity Type： 奇偶校验配置</p></li>
-<li><p>Uart Asynchronous Method : 中断模式和DMA模式选择</p></li>
+<li><p>DesireBaudrate：波特率配置</p></li>
+<li><p>UartParity Type：奇偶校验配置</p></li>
+<li><p>Uart Asynchronous Method：中断模式和DMA模式选择</p></li>
 </ul>
 </section>
 <section id="publishedinformation">
@@ -785,7 +806,7 @@ every reset.</p></td>
 <li><p>Uart模块同一个Channel只能在一个核上使用，不能在跨核使用。</p></li>
 <li><p>Uart模块不同的Channel可以在不同的核上单独使用。</p></li>
 <li><p>使用Uart异步接口，需要将对应通道的Uart中断或DMA中断绑核，详细说明参考“Uart相关中断绑核说明”。</p></li>
-<li><p>Uart模块目前不需要EB进行多核配置。</p></li>
+<li><p>Uart支持通过EB工具的EcuC和Os模块实现AUTOSAR规范下的多核配置。</p></li>
 </ul>
 </section>
 <section id="id8">

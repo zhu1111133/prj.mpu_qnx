@@ -1,7 +1,0 @@
-import RB.VRTE.UCM.PackageManagement
-
-package Test {
-	component Test_ucm_package {
-		require pp_PackageManagement for PackageManagement
-		}
-}

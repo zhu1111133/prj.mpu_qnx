@@ -106,7 +106,11 @@ int32_t camera_i2c_open(struct sensor_device_s *sen, uint32_t bus_num, char *sen
 		goto i2c_open_err_unlock;
 	}
 	client = i2c_new_client_device(adap, &dev->board_info);
+#ifdef __QNX__
 	if (client == NULL) {
+#else
+	if (IS_ERR_OR_NULL(client)) {
+#endif
 		sen_err(dev, "%s open i2c%d@0x%02x new client error\n",
 			sensor_name, bus, sensor_addr);
 		ret = -ENOMEM;

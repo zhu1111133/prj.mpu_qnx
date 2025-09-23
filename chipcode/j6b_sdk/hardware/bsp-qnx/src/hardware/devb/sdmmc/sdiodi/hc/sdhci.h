@@ -208,8 +208,8 @@ sdhci_out32s(const void * const __buff, unsigned __len, _Uintptrt const __addr) 
 	#define	SDHCI_SYSCTL_CEN		(1 << 2)	// Clock Enable
 	#define	SDHCI_SYSCTL_PLLEN		(1 << 3)	// PLL Enable
 	#define	SDHCI_SYSCTL_CGS_PROG	(1 << 5)	// Clock Generator Select (programmable)
-	#define SDHCI_SYSCTL_CLK( _c )	( ( (_c) << 8 ) | ( ( (_c) >> 2 ) & 0xe0 ) )
-	#define SDHCI_SYSCTL_SDCLKFS_MSK	0xffe0
+	#define SDHCI_SYSCTL_CLK( _c )	( ( ( (_c) << 8 ) & 0xff00 ) | ( ( (_c) >> 2 ) & 0xc0 ) )
+	#define SDHCI_SYSCTL_SDCLKFS_MSK	0xffc0
 	#define	SDHCI_SYSCTL_DTO_MSK	(0xF << 16)	// Data timeout counter value and busy timeout
 	#define	SDHCI_SYSCTL_DTO_MAX	(0xE << 16)	// Timeout = TCF x 2^27
 	#define	SDHCI_SYSCTL_SRA		(1 << 24)	// Software reset for all
@@ -375,13 +375,14 @@ typedef struct _sdhci_v4_adma64_t {
 typedef	struct _sdhci_hc {
 	void			*bshdl;
 	uintptr_t		base;
-#define SF_USE_SDMA		0x01
-#define SF_USE_ADMA		0x02
-#define SF_TUNE_SDR50	0x04
-#define SF_USE_ADMA64	0x08
-#define SF_DIS_64BIT	0x10
-#define SF_V4_MODE		0x20
-#define SF_ICE_PERSIST	0x40
+#define SF_USE_SDMA		0x001u
+#define SF_USE_ADMA		0x002u
+#define SF_TUNE_SDR50	0x004u
+#define SF_USE_ADMA64	0x008u
+#define SF_DIS_64BIT	0x010u
+#define SF_V4_MODE		0x020u
+#define SF_ICE_PERSIST	0x040u
+#define SF_USE_BLKCNT16	0x080u
 	uint32_t		flags;
 	uint32_t		clk_mul;
 

@@ -6,7 +6,7 @@ LPWM usage
 hardware architecture
 ---------------------------
 
-.. image:: media_en/lpwmarch.png
+.. image:: media_en/lpwmarch_j6b.png
 
 Software Description
 ---------------------------
@@ -46,6 +46,8 @@ LPWM dts location
 
     hbbin/qnx-dts/hobot-j6b-camsys.dtsi
     
+This device tree is applied to different types of board ends, and the actual configuration of the board ends is distinguished by sub-device trees such as hobot-j6b-evm-onebox.dtsi and so on.
+
 LPWM dts configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -77,19 +79,10 @@ channel: indicates the channel connection of the LPWM, the default 4 channel att
 
 .. code-block:: bash
 
-    J6E-MATRIX
+    J6B-EVM-ONEBOX
     &lpwm0 {
-            channel = <1 1 1 1>;
-    };
-
-    &lpwm1 {
             channel = <1 1 0 0>;
     };
-
-    &lpwm2 {
-            channel = <1 0 0 0>;
-    };
-
 
 .. _LPWM_JSON_conf:
 
@@ -143,19 +136,19 @@ JSON parameter description
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 - trigger_mode [0, 1]: LPWM trigger mode, 0 is internal trigger, 1 is external trigger.
-- trigger_source [0, 10]: LPWM trigger source, the use of external trigger source need to set trigger_mode to 1. Currently mainly use 0 and 10, trigger period for 1s and 400ms respectively.
+- trigger_source [0, 10]: LPWM trigger source, the use of external trigger source need to set trigger_mode to 1. Currently mainly use 0 and 10(Depends on the hardware design), trigger period for 1s and 400ms respectively.
 
 ============================== =======================================
-trigger_source                  Corresponding trigger source                             
+trigger_source                  Corresponding trigger source
 ============================== =======================================
- 0                              aon_rtc_pps           
- 1                              reserve     
- 2                              pps0                     
- 3                              pps1
- 4                              pps2       
- 5                              reserve
- 6                              pcie0_ptm_pps
- 7                              pcie1_ptm_pps
+ 0                              aon_rtc_pps
+ 1                              reserved
+ 2                              pps0
+ 3                              reserved
+ 4                              pps1
+ 5                              reserved
+ 6                              reserved
+ 7                              reserved
  8                              acore_eth0_pps
  9                              acore_eth1_pps
  10                             mcu_eth_pps
@@ -258,14 +251,11 @@ The LPWM sys node is shown in the figure, and the debug information includes lpw
 
 .. code-block:: text
 
-    root@hobot:/# cat /sys/devices/platform/soc/lpwm0
-    /sys/devices/platform/soc/lpwm0/
-      frw   lpwm_interrupt
-      frw   lpwm_config_info
-      frw   trigger_source
+    root@hobot:/# ls /sys/devices/platform/soc/lpwm0/
+    lpwm_config_info    lpwm_interrupt      trigger_source
 
 
-- lpwm_config_info：The basic information of the 4 channels of LPWM currently used can be viewed by cat lpwm_config_info. (Not supported yet)
+- lpwm_config_info：The basic information of the 4 channels of LPWM currently used can be viewed by cat lpwm_config_info.
 
 .. image:: media_en/info_qnx.png
 

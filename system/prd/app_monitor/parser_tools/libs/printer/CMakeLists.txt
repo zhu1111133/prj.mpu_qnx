@@ -1,5 +1,0 @@
-add_subdirectory(base_printer)
-add_subdirectory(xml_printer)
-add_subdirectory(slm_xml_printer)
-add_subdirectory(prd_xml_printer)
-add_subdirectory(prd_json_printer)

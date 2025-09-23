@@ -201,6 +201,16 @@ static void diag_errcode_table_init(void)
         case 70: errcode_info = l2_fchm_errcode_info_mp4_sys0_pwr;errcode_index = l2_fchm_mp4_sys0_pwr_index; break;
         case 71: errcode_info = l2_fchm_errcode_info_mp2_sys;     errcode_index = l2_fchm_mp2_sys_index; break;
         case 72: errcode_info = l2_fchm_errcode_info_mp2_sys_pwr; errcode_index = l2_fchm_mp2_sys_pwr_index; break;
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+        case 1: errcode_info = l2_fchm_errcode_info_noc;       errcode_index = l2_fchm_noc_index; break;
+        case 4: errcode_info = l2_fchm_errcode_info_bpu_sys;   errcode_index = l2_fchm_bpu_sys_index; break;
+        case 5: errcode_info = l2_fchm_errcode_info_bpu_top;   errcode_index = l2_fchm_bpu_top_index; break;
+        case 6: errcode_info = l2_fchm_errcode_info_cpe;       errcode_index = l2_fchm_cpe_index; break;
+        case 7: errcode_info = l2_fchm_errcode_info_cam;       errcode_index = l2_fchm_cam_index; break;
+        case 9: errcode_info = l2_fchm_errcode_info_peri;      errcode_index = l2_fchm_peri_index; break;
+        case 10: errcode_info = l2_fchm_errcode_info_vdsp;     errcode_index = l2_fchm_vdsp_index; break;
+        case 11: errcode_info = l2_fchm_errcode_info_cpu_mp4;  errcode_index = l2_fchm_cpu_mp4_index; break;
+        default: errcode_index = 0;
 #endif
         }
         //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03

@@ -20,10 +20,22 @@ function mk_clean_mcubin
 function mk_fpt
 {
 	mkdir -p ${TARGET_DEPLOY_DIR}/fpt
-	cp -r ${SRC_HBBIN_DIR}/fpt/${PART_MISC_ENC_MODE}/* ${TARGET_DEPLOY_DIR}/fpt/
 	cp ${SRC_HBBIN_DIR}/fpt/flash_key.pkg ${TARGET_DEPLOY_DIR}/fpt/
-	cp ${TARGET_DEPLOY_DIR}/fpt/${FLASH_MODEL}/xspicp_nose_a.pkg ${TARGET_DEPLOY_DIR}/fpt/xspicp_nose.pkg
-	cp ${TARGET_DEPLOY_DIR}/fpt/${FLASH_MODEL}/xspicp_se_a.pkg ${TARGET_DEPLOY_DIR}/fpt/xspicp_se.pkg
+	cd fpt/hpack
+	./mk_pkg.sh ${FLASH_MODEL}
+	cd -
+	cp -r ${SRC_HBBIN_DIR}/fpt/${PART_MISC_ENC_MODE}/* ${TARGET_DEPLOY_DIR}/fpt/
+	cp ${TARGET_DEPLOY_DIR}/fpt/${FLASH_MODEL}/hscp_nose_a.pkg ${TARGET_DEPLOY_DIR}/fpt/hscp_nose.pkg
+	cp ${TARGET_DEPLOY_DIR}/fpt/${FLASH_MODEL}/hscp_se_a.pkg ${TARGET_DEPLOY_DIR}/fpt/hscp_se.pkg
+	mkdir -p ${TARGET_DEPLOY_DIR}/ivf
+	cp ${TARGET_DEPLOY_DIR}/fpt/ivf_se.pkg  ${TARGET_DEPLOY_DIR}/ivf/
+	cp ${TARGET_DEPLOY_DIR}/fpt/ivf_nose.pkg ${TARGET_DEPLOY_DIR}/ivf/
+
+	cd fpt
+	./gen_fpt.py -f ./fips/fpt_nose.json
+	./gen_fpt.py -f ./fips/fpt.json
+	./gen_fpt.py -f ./fips/fpt_L0.json
+	cd -
 }
 
 function mk_bl31
@@ -53,10 +65,32 @@ function mk_acore_cfg
 
 function mk_hsm
 {
+	KEY_PATH=${PART_CRYPT_KEY_PATH}/hpack/keys/
 	mkdir -p ${TARGET_DEPLOY_DIR}/hsm/
-	cp -r ${SRC_HBBIN_DIR}/hsm/${HR_TARGET_MODE}/${PART_MISC_ENC_MODE}/flash/* ${TARGET_DEPLOY_DIR}/hsm/
+	# zero key
+	cd ${SRC_HBBIN_DIR}/hsm/j6b/hsm_j6b_keymgt_v2/
+	cp ${KEY_PATH}/efusekey/efuse_hck.key ${KEY_PATH}/efusekey/efuse_hck.key.tmp
+	dd if=/dev/zero of=${KEY_PATH}/efusekey/efuse_hck.key bs=1 count=16 2>&1
+	cp ./images/in/${HR_TARGET_MODE}/* ./images/in/
+	./mk_pkg_input_key.sh
+	cp -r ./output/secure/efusekey/fips_lc_less_hip/hsmfw_se.pkg ${TARGET_DEPLOY_DIR}/hsm/hsmfw_se_L0.pkg
+	cp -r ./output/secure/efusekey/fips_lc_less_hip/cmd_load_hsmfw ${TARGET_DEPLOY_DIR}/hsm/cmd_load_hsmfw_L0
+	cp -r ./output/secure/efusekey/fips_lc_less_hip/cmd_exit_hsmfw ${TARGET_DEPLOY_DIR}/hsm/cmd_exit_hsmfw_L0
+	rm -rf ./output
+	mv ${KEY_PATH}/efusekey/efuse_hck.key.tmp ${KEY_PATH}/efusekey/efuse_hck.key
+	cd -
+
+	# hck or hrk images
 	mkdir -p ${TARGET_DEPLOY_DIR}/hsm_ohp/
-	cp -r ${SRC_HBBIN_DIR}/hsm/ohp/* ${TARGET_DEPLOY_DIR}/hsm_ohp/
+	mkdir -p ${TARGET_DEPLOY_DIR}/hsm_testkey/
+	cd ${SRC_HBBIN_DIR}/hsm/j6b/hsm_j6b_keymgt_v2/
+	./mk_pkg_input_key.sh
+	cp -r ./output/secure/efusekey/fips_lc_less_hip/* ${TARGET_DEPLOY_DIR}/hsm/
+	cp -r ./output/secure/efusekey/fips_lc_more_hip/* ${TARGET_DEPLOY_DIR}/hsm_ohp/
+	cp -r ./output/secure/testkey/oscca_lc_less_hip/* ${TARGET_DEPLOY_DIR}/hsm_testkey/
+	rm -rf ./output
+	rm ./images/in/hsmfw
+	cd -
 }
 
 function mk_keyimage

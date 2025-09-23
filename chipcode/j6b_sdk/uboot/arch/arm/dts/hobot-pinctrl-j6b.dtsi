@@ -218,37 +218,25 @@
 				};
 			};
 			peri_emac1: peri_emac1_func {
-				pinmux_a {
+				pinmux {
 					function = "peri_emac1";
-					groups = "peri_xtalo1_25m", "peri_qspi_sck", "peri_qspi_csn",
-					       "peri_qspi_si_io0", "peri_qspi_so_io1", "peri_qspi_wp_io2";
+					groups = "peri_i2c3_scl", "peri_i2c3_sda", "peri_spi1_csn0",
+					       "peri_spi1_csn1", "peri_spi1_sclk",
+					       "peri_spi1_mosi", "peri_spi1_miso", "peri_qspi_hold_io3",
+					       "peri_qspi_sck", "peri_qspi_so_io1",
+					       "peri_qspi_si_io0", "peri_qspi_csn", "peri_qspi_wp_io2",
+					       "peri_xtalo1_25m";
 				};
-				pinconf_a {
-					groups = "peri_xtalo1_25m", "peri_qspi_sck", "peri_qspi_csn",
-					       "peri_qspi_si_io0", "peri_qspi_so_io1", "peri_qspi_wp_io2";
-					drive-strength = <8>;
+				pinconf {
+					groups = "peri_i2c3_scl", "peri_i2c3_sda", "peri_spi1_csn0",
+					       "peri_spi1_csn1", "peri_spi1_sclk",
+					       "peri_spi1_mosi", "peri_spi1_miso", "peri_qspi_hold_io3",
+					       "peri_qspi_sck", "peri_qspi_so_io1",
+					       "peri_qspi_si_io0", "peri_qspi_csn", "peri_qspi_wp_io2",
+					       "peri_xtalo1_25m";
+					drive-strength = <7>;
 					bias-disable;
-					low-power-enable;//3.3v ->1.8
-				};
-				pinmux_b {
-					function = "peri_emac1";
-					groups = "peri_qspi_hold_io3";
-				};
-				pinconf_b {
-					groups = "peri_qspi_hold_io3";
-					drive-strength = <8>;
-					bias-pull-down;
-				};
-				pinmux_c {
-					function = "peri_emac1";
-					groups = "peri_spi1_csn0", "peri_spi1_csn1", "peri_spi1_mosi",
-					       "peri_spi1_miso", "peri_spi1_sclk", "peri_i2c3_scl", "peri_i2c3_sda";
-				};
-				pinconf_c {
-					groups = "peri_spi1_csn0", "peri_spi1_csn1", "peri_spi1_mosi",
-					       "peri_spi1_miso", "peri_spi1_sclk", "peri_i2c3_scl", "peri_i2c3_sda";
-					drive-strength = <2>;
-					bias-disable;
+					low-power-enable;
 				};
 			};
 			peri_xtalo0_25m: peri_xtalo0_25m_func {
@@ -367,55 +355,23 @@
 				};
 			};
 			peri_emac0: peri_emac0_func {
-				pinmux_a {
-					function = "peri_emac0";
-					groups = "peri_emac0_tx_en", "peri_emac0_tx_d3", "peri_emac0_tx_d2",
-					       "peri_emac0_tx_clk", "peri_emac0_tx_d1", "peri_emac0_tx_d0";
-				};
-				pinconf_a {
-					groups = "peri_emac0_tx_en", "peri_emac0_tx_d3", "peri_emac0_tx_d2",
-					       "peri_emac0_tx_clk", "peri_emac0_tx_d1", "peri_emac0_tx_d0";
-					drive-strength = <8>;
-					bias-disable;
-				};
-				pinmux_b {
-					function = "peri_emac0";
-					groups = "peri_emac0_mdc", "peri_emac0_rx_dv", "peri_emac0_rx_d3",
-					       "peri_emac0_rx_d2", "peri_emac0_rx_d1", "peri_emac0_rx_d0";
-				};
-				pinconf_b {
-					groups = "peri_emac0_mdc", "peri_emac0_rx_dv", "peri_emac0_rx_d3",
-					       "peri_emac0_rx_d2", "peri_emac0_rx_d1", "peri_emac0_rx_d0";
-					drive-strength = <2>;
-					bias-disable;
-				};
-				pinmux_c {
-					function = "peri_emac0";
-					groups = "peri_emac0_mdio";
-				};
-				pinconf_c {
-					groups = "peri_emac0_mdio";
-					drive-strength = <2>;
-					bias-pull-up;
-				};
-				pinmux_d {
-					function = "peri_emac0";
-					groups = "peri_emac0_rx_clk";
-				};
-				pinconf_d {
-					groups = "peri_emac0_rx_clk";
-					drive-strength = <1>;
-					bias-pull-down;
-				};
-			};
-			emac0_reset: emac0_reset_func {
 				pinmux {
-					function = "peri_gpio";
-					groups = "peri_spi0_mosi";
+					function = "peri_emac0";
+					groups = "peri_emac0_tx_en", "peri_emac0_tx_d3",
+					       "peri_emac0_tx_d2", "peri_emac0_tx_clk", "peri_emac0_tx_d1",
+					       "peri_emac0_tx_d0", "peri_emac0_rx_clk",
+					       "peri_emac0_rx_dv", "peri_emac0_rx_d3",
+					       "peri_emac0_rx_d2", "peri_emac0_rx_d1", "peri_emac0_rx_d0",
+					       "peri_emac0_mdc", "peri_emac0_mdio";
 				};
 				pinconf {
-					groups = "peri_spi0_mosi";
-					drive-strength = <2>;
+					groups = "peri_emac0_tx_en", "peri_emac0_tx_d3",
+					       "peri_emac0_tx_d2", "peri_emac0_tx_clk", "peri_emac0_tx_d1",
+					       "peri_emac0_tx_d0", "peri_emac0_rx_clk",
+					       "peri_emac0_rx_dv", "peri_emac0_rx_d3",
+					       "peri_emac0_rx_d2", "peri_emac0_rx_d1", "peri_emac0_rx_d0",
+					       "peri_emac0_mdc", "peri_emac0_mdio";
+					drive-strength = <7>;
 					bias-disable;
 				};
 			};
@@ -620,21 +576,11 @@
 				pinmux {
 					function = "cam_lpwm0";
 					groups = "cam_lpwm0_dout0", "cam_lpwm0_dout1",
-					       "cam_lpwm0_dout2";
+					       "cam_lpwm0_dout2", "cam_lpwm0_dout3";
 				};
 				pinconf {
 					groups = "cam_lpwm0_dout0", "cam_lpwm0_dout1",
-					       "cam_lpwm0_dout2";
-					drive-strength = <2>;
-				};
-			};
-			cam_lpwm0_3: cam_lpwm0_3_func {
-				pinmux {
-					function = "cam_lpwm0";
-					groups = "cam_lpwm0_dout3";
-				};
-				pinconf {
-					groups = "cam_lpwm0_dout3";
+					       "cam_lpwm0_dout2", "cam_lpwm0_dout3";
 					drive-strength = <2>;
 				};
 			};
@@ -652,17 +598,6 @@
 					       "cam_sensor1_err", "cam_sensor2_err",
 					       "cam_sensor3_err";
 					drive-strength = <2>;
-				};
-			};
-			emac1_reset: emac1_reset_func {
-				pinmux {
-					function = "cam_gpio";
-					groups = "cam_lpwm0_dout3";
-				};
-				pinconf {
-					groups = "cam_lpwm0_dout3";
-					drive-strength = <2>;
-					bias-disable;
 				};
 			};
 			cam_sensor0_err: cam_sensor0_err_func {

@@ -1,7 +1,0 @@
-import RB.EsmInterfacePackage.EsmInterface
-
-package Test {
-	component Test_eth_upgrade {
-		require RP_EsmInterfaceDeploy for EsmInterface
-		}
-}

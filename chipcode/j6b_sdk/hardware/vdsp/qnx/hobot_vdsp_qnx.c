@@ -24,7 +24,6 @@
 #include "hobot_vdsp.h"
 #include "hobot_vdsp_qnx.h"
 
-#define VDSP_SYSFS_BUF_SIZE (4096)
 #define VDSP_RM_ATTR_MAX_MSG_SIZE  (2048)
 
 #if defined pr_fmt

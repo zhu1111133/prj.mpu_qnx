@@ -49,7 +49,7 @@
     <title>3.6.3. Configuration Description</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -398,7 +398,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
       
     
     </li>
@@ -500,7 +500,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -640,7 +661,7 @@ time, Link time and Post-build time.</p></td>
 <tr class="row-even"><td><p>PWM_AR_RELEASE_REVISION_VERSION_C</p></td>
 <td><p>Pwm.c</p></td>
 <td><p>0</p></td>
-<td><p>Minor version number of AUTOSAR specification</p></td>
+<td><p>Revision version number of AUTOSAR specification</p></td>
 </tr>
 <tr class="row-odd"><td><p>PWM_SW_MAJOR_VERSION_C</p></td>
 <td><p>Pwm.c</p></td>
@@ -768,7 +789,7 @@ this parameter)</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>0 .. 11</p></td>
+<td><p>0 .. 1</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -929,7 +950,7 @@ different PWM channels.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>0 .. 11</p></td>
+<td><p>0</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -951,7 +972,55 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.2 <strong>Parameter: PwmHwInitMode</strong></p>
+<p>1.2.2 <strong>参数： PwmCoreId</strong></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name</strong></p></td>
+<td><p>PwmCoreId</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parent
+Container</strong></p></td>
+<td><p>PwmModule</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Description</strong></p></td>
+<td colspan="3"><p>Specifies the chip core on which the PWM IP runs</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multiplicity</strong></p></td>
+<td><p>1</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Type</strong></p></td>
+<td><p>EcucEnumerationParamDef</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td colspan="3"><p>PWM_MCU_CORE_0, PWM_MCU_CORE_1</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default
+value</strong></p></td>
+<td><p>–</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>local</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>1.2.3 <strong>Parameter: PwmHwInitMode</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1001,8 +1070,8 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.3 <strong>Container: PwmHwChannels</strong></p>
-<p>1.2.3.1 <strong>Parameter: PwmHwChId</strong></p>
+<p>1.2.4 <strong>Container: PwmHwChannels</strong></p>
+<p>1.2.4.1 <strong>Parameter: PwmHwChId</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1031,7 +1100,7 @@ of the required configuration parameters.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>[0 .. 11]</p></td>
+<td><p>[0 .. 1]</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1053,7 +1122,7 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.3.2 <strong>Parameter: PwmHwChClockDivRatio</strong></p>
+<p>1.2.4.2 <strong>Parameter: PwmHwChClockDivRatio</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1103,7 +1172,7 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.3.3 <strong>Parameter: PwmHwChDebugMode</strong></p>
+<p>1.2.4.3 <strong>Parameter: PwmHwChDebugMode</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1153,7 +1222,7 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.3.4 <strong>Parameter: PwmHwChPolarity</strong></p>
+<p>1.2.4.4 <strong>Parameter: PwmHwChPolarity</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1203,7 +1272,7 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.3.5 <strong>Parameter: PwmHwChEdgeMode</strong></p>
+<p>1.2.4.5 <strong>Parameter: PwmHwChEdgeMode</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1251,7 +1320,7 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.3.6 <strong>Parameter: PwmHwChDutyCycle</strong></p>
+<p>1.2.4.6 <strong>Parameter: PwmHwChDutyCycle</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1302,7 +1371,7 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.3.7 <strong>Parameter: PwmHwChTrigerMask</strong></p>
+<p>1.2.4.7 <strong>Parameter: PwmHwChTrigerMask</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1352,7 +1421,7 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.3.8 <strong>Parameter: PwmHwChAlignMode</strong></p>
+<p>1.2.4.8 <strong>Parameter: PwmHwChAlignMode</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1400,7 +1469,7 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.3.9 <strong>Parameter: PwmHwClearMode</strong></p>
+<p>1.2.4.9 <strong>Parameter: PwmHwClearMode</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1451,7 +1520,7 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.3.10 <strong>Parameter: PwmHwChTrigerWidth</strong></p>
+<p>1.2.4.10 <strong>Parameter: PwmHwChTrigerWidth</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
@@ -1502,12 +1571,11 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.3.11 <strong>Parameter: PwmHwChIntNotificationEnable</strong></p>
+<p>1.2.4.11 <strong>Parameter: PwmHwChIntNotificationEnable</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
-<td><p>Pw
-mHwChIntNotificationEnable</p></td>
+<td><p>PwmHwChIntNotificationEnable</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1555,12 +1623,11 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.3.12 <strong>Parameter: PwmHwChInterruptFunctionCallback</strong></p>
+<p>1.2.4.12 <strong>Parameter: PwmHwChInterruptFunctionCallback</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
-<td><p>PwmHwC
-hInterruptFunctionCallback</p></td>
+<td><p>PwmHwChInterruptFunctionCallback</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1607,12 +1674,11 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.3.13 <strong>Parameter: PwmHwChDmaCmpltNotifictionEnable</strong></p>
+<p>1.2.4.13 <strong>Parameter: PwmHwChDmaCmpltNotifictionEnable</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
-<td><p>PwmHwC
-hDmaCmpltNotifictionEnable</p></td>
+<td><p>PwmHwChDmaCmpltNotifictionEnable</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1658,12 +1724,11 @@ value</strong></p></td>
 </tr>
 </tbody>
 </table>
-<p>1.2.3.14 <strong>Parameter: PwmHwChDmaCmpltFunctionCallback</strong></p>
+<p>1.2.4.14 <strong>Parameter: PwmHwChDmaCmpltFunctionCallback</strong></p>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name</strong></p></td>
-<td><p>PwmHw
-ChDmaCmpltFunctionCallback</p></td>
+<td><p>PwmHwChDmaCmpltFunctionCallback</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2931,7 +2996,7 @@ value</strong></p></td>
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

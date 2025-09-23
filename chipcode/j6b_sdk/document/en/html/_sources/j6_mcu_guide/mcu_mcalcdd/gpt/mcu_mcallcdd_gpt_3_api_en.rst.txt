@@ -86,19 +86,12 @@ Gpt_ValueType
 +------------------+---------------+-----+-----+
 | **Type:**        | uint          |     |     |
 +------------------+---------------+-----+-----+
-| **Range:**       | The range     |     |     |
-|                  | of this       |     |     |
-|                  | type is µC    |     |     |
-|                  | dependent     |     |     |
-|                  | (width of     |     |     |
-|                  | the timer     |     |     |
-|                  |               |     |     |
-|                  | register)     |     |     |
-|                  | and has to    |     |     |
-|                  | be            |     |     |
-|                  | described     |     |     |
-|                  | by the        |     |     |
-|                  | supplier.     |     |     |
+| **Range:**       | MCAL type,    |     |     |
+|                  | 32-bit width  |     |     |
+|                  | for           |     |     |
+|                  | MCU-specific  |     |     |
+|                  | and Gpt       |     |     |
+|                  | register.     |     |     |
 +------------------+---------------+-----+-----+
 |                  | Type for                  |
 | **Description:** | reading                   |

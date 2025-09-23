@@ -2676,6 +2676,12 @@ int32_t camera_detach_from_vin(camera_handle_st *hcam)
 		cam_err("camera%d %s get sensor_info error %d\n",
 			camera_index, name, ret);
 	} else {
+#ifdef CAM_DIAG
+		ret = cam_diag_camnode_unregister_with_busnum(camera_index, 0, sen_if->bus_num);
+		if (ret < 0) {
+			cam_err("camera%d in diag node unregister fail\n", camera_index);
+		}
+#endif
 		ret = camera_sensor_deinit(sen_if);
 		if (ret < 0)
 			cam_err("camera%d %s deinit error %d\n",

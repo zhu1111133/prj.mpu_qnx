@@ -83,11 +83,10 @@ static const char *_parse_integer_fixup_radix(const char *s, uint *basep)
 			*basep = 16;
 			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_01
 			s += 2;
-		} else if (*basep == 0U) {
-			/* Only select octal if we don't have a base */
-			*basep = 8;
-		}else{
-			osal_pr_err("[%s] block sysfs exit\n", __func__);
+		} else {
+			if (*basep == 0U)
+				/* Only select octal if we don't have a base */
+				*basep = 8;
 		}
 	}
 

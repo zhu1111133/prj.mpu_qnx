@@ -49,7 +49,7 @@
     <title>1.9. MCU SRAM调整指导</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -296,19 +296,21 @@
         </li>
         <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.9.2. SRAM区域调整</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#sbl" class="md-nav__link">1.9.2.1. SBL区域调整</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#sbllinker" class="md-nav__link">1.9.2.1.1. SBL的linker文件修改</a>
+        <li class="md-nav__item"><a href="#yaml" class="md-nav__link">1.9.2.1. 链接脚本与yaml特殊地址说明</a>
         </li>
-        <li class="md-nav__item"><a href="#sbl-build" class="md-nav__link">1.9.2.1.2. SBL Build相关文件修改</a>
+        <li class="md-nav__item"><a href="#sbl" class="md-nav__link">1.9.2.2. SBL区域调整</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#sbllinker" class="md-nav__link">1.9.2.2.1. SBL的linker文件修改</a>
+        </li>
+        <li class="md-nav__item"><a href="#sbl-build" class="md-nav__link">1.9.2.2.2. SBL Build相关文件修改</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#log" class="md-nav__link">1.9.2.2. LOG区域调整</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#log" class="md-nav__link">1.9.2.3. LOG区域调整</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.9.2.2.1. Log代码修改</a>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.9.2.3.1. Log代码修改</a>
         </li>
-        <li class="md-nav__item"><a href="#shell" class="md-nav__link">1.9.2.2.2. Shell代码修改</a>
+        <li class="md-nav__item"><a href="#shell" class="md-nav__link">1.9.2.3.2. Shell代码修改</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -377,7 +379,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -401,19 +424,21 @@
         </li>
         <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.9.2. SRAM区域调整</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#sbl" class="md-nav__link">1.9.2.1. SBL区域调整</a><nav class="md-nav">
-              <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#sbllinker" class="md-nav__link">1.9.2.1.1. SBL的linker文件修改</a>
+        <li class="md-nav__item"><a href="#yaml" class="md-nav__link">1.9.2.1. 链接脚本与yaml特殊地址说明</a>
         </li>
-        <li class="md-nav__item"><a href="#sbl-build" class="md-nav__link">1.9.2.1.2. SBL Build相关文件修改</a>
+        <li class="md-nav__item"><a href="#sbl" class="md-nav__link">1.9.2.2. SBL区域调整</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#sbllinker" class="md-nav__link">1.9.2.2.1. SBL的linker文件修改</a>
+        </li>
+        <li class="md-nav__item"><a href="#sbl-build" class="md-nav__link">1.9.2.2.2. SBL Build相关文件修改</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#log" class="md-nav__link">1.9.2.2. LOG区域调整</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#log" class="md-nav__link">1.9.2.3. LOG区域调整</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.9.2.2.1. Log代码修改</a>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.9.2.3.1. Log代码修改</a>
         </li>
-        <li class="md-nav__item"><a href="#shell" class="md-nav__link">1.9.2.2.2. Shell代码修改</a>
+        <li class="md-nav__item"><a href="#shell" class="md-nav__link">1.9.2.3.2. Shell代码修改</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -442,11 +467,25 @@
 <p class="admonition-title">注意</p>
 <p>该文档中只列出地平线认为可以调整的区域，未在此文档中体现的区域请不要调整，可能会因为地址变更导致系统异常。</p>
 </div>
+<section id="yaml">
+<span id="id2"></span><h3 id="yaml"><span class="section-number">1.9.2.1. </span>链接脚本与yaml特殊地址说明<a class="headerlink" href="#yaml" title="Link to this heading">¶</a></h3>
+<p>在J6B上，mcu/Build/Autosar/build_config/J6B下的yaml文件中有个重要的数据Bin_StartAddr。</p>
+<p>它表示镜像layout中有实际数据的开始地址。</p>
+<p>这个地址和mcu/Build/Autosar/Linker/ghs/J6B/link.ld中的MCU_DATA这个memory block地址必现一致，如下图所示：</p>
+<img alt="../../_images/j6b_bin_addr.png" src="../../_images/j6b_bin_addr.png"/>
+<p>这个地址在编译流程的最后用于注入mcu版本号。地址不匹配会导致mcu镜像无法正确运行。</p>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>如果需要调整MCU_DATA这个memory block，请确保该block的地址始终在前。</p>
+<p>也就是说在MCU_DATA memory block地址之前的其他memory block只能用于bss类型的数据。其他非bss类型数据所在的memory block地址都必须在MCU_DATA memory block地址范围之后。</p>
+<p>这个涉及到SBL在加载MCU镜像时的行为，如果不满足条件，SBL在加载MCU镜像运行时会有问题。</p>
+</div>
+</section>
 <section id="sbl">
-<span id="id2"></span><h3 id="sbl"><span class="section-number">1.9.2.1. </span>SBL区域调整<a class="headerlink" href="#sbl" title="Link to this heading">¶</a></h3>
+<span id="id3"></span><h3 id="sbl"><span class="section-number">1.9.2.2. </span>SBL区域调整<a class="headerlink" href="#sbl" title="Link to this heading">¶</a></h3>
 <p>SBL区域预留了256K，一般来说是足够使用的。如果客户因为在SBL上增加功能，或者有特别的要求要调整SBL的位置，则可以根据本章节说明进行修改。</p>
 <section id="sbllinker">
-<h4 id="sbllinker"><span class="section-number">1.9.2.1.1. </span>SBL的linker文件修改<a class="headerlink" href="#sbllinker" title="Link to this heading">¶</a></h4>
+<h4 id="sbllinker"><span class="section-number">1.9.2.2.1. </span>SBL的linker文件修改<a class="headerlink" href="#sbllinker" title="Link to this heading">¶</a></h4>
 <p>修改mcu/Build/Autosar/Linker/ghs/J6B/link_boot.ld的如下三个位置：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>FLASH<span class="w">   </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x3FE00000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>728K<span class="w"> </span><span class="c1"># 改成新的地址</span>
 RAM<span class="w">     </span>:<span class="w"> </span><span class="nv">org</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x3FEB6000,<span class="w"> </span><span class="nv">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>24K<span class="w">  </span><span class="c1"># 这个地址根据FLASH org和 flash len算出来的</span>
@@ -455,7 +494,7 @@ int_sram_heap_c0<span class="w">    </span>:<span class="w"> </span><span class=
 </div>
 </section>
 <section id="sbl-build">
-<h4 id="sbl-build"><span class="section-number">1.9.2.1.2. </span>SBL Build相关文件修改<a class="headerlink" href="#sbl-build" title="Link to this heading">¶</a></h4>
+<h4 id="sbl-build"><span class="section-number">1.9.2.2.2. </span>SBL Build相关文件修改<a class="headerlink" href="#sbl-build" title="Link to this heading">¶</a></h4>
 <p>修改mcu/Build/Autosar/build_config/J6B/boot.yaml中的Bin_StartAddr为新地址：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Bin_StartAddr:<span class="w"> </span>0x0CD97400
 </pre></div>
@@ -474,21 +513,21 @@ int_sram_heap_c0<span class="w">    </span>:<span class="w"> </span><span class=
 </section>
 </section>
 <section id="log">
-<span id="id3"></span><h3 id="log"><span class="section-number">1.9.2.2. </span>LOG区域调整<a class="headerlink" href="#log" title="Link to this heading">¶</a></h3>
+<span id="id4"></span><h3 id="log"><span class="section-number">1.9.2.3. </span>LOG区域调整<a class="headerlink" href="#log" title="Link to this heading">¶</a></h3>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
 <p>LOG区域要扩充，那么SBL区域也要同时变动，SBL的修改请参考 <a class="reference internal" href="#sbl"><span class="std std-ref">SBL区域调整</span></a>。</p>
 </div>
 <p>LOG区域的8K，按照规划，前6K用来存放Log，1K用来存Index，1K给Shell输入命令使用。所以涉及到Log和Shell相关的代码文件修改。</p>
-<section id="id4">
-<h4 id="id4"><span class="section-number">1.9.2.2.1. </span>Log代码修改<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h4>
+<section id="id5">
+<h4 id="id5"><span class="section-number">1.9.2.3.1. </span>Log代码修改<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h4>
 <p>修改mcu/Service/Log/src/Prinf_Stdarg.c中的MCU_LOG_ADDR宏定义地址为新地址：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#define MCU_LOG_ADDR (0x0CDD7400)</span>
 </pre></div>
 </div>
 </section>
 <section id="shell">
-<h4 id="shell"><span class="section-number">1.9.2.2.2. </span>Shell代码修改<a class="headerlink" href="#shell" title="Link to this heading">¶</a></h4>
+<h4 id="shell"><span class="section-number">1.9.2.3.2. </span>Shell代码修改<a class="headerlink" href="#shell" title="Link to this heading">¶</a></h4>
 <p>修改mcu/Service/Shell/src/Shell_Por.c中的如下两个宏定义地址：</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>//<span class="w"> </span>ACORE_COMMAND_WRITE_INDEX_REG是因为LOG空间是0x1800
 //<span class="w"> </span>选取了MCU_LOG_ADDR+0x04作为该宏的数据

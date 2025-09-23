@@ -97,18 +97,17 @@
 		ENV_DOMU1_FDT_ADDR_R "=0x87000000\0"	\
 		ENV_HB_DUMU1_FDT_CMD "=fdt addr $domu1_fdt_addr_r; fdt resize 32768; fdt chosen $domu1_ramdisk_addr_r $domu1_ramdisk_end_addr_r; fdt boa\0" \
 		"tftp_path=cicd/j6b\0"   \
-		"serverip=10.43.0.28\0" \
-		"gatewayip=10.43.0.1\0"  \
-		"netmask=255.255.255.0\0"  \
+		"serverip=10.106.32.51\0" \
+		"gatewayip=10.106.32.1\0"  \
+		"netmask=255.255.252.0\0"  \
 		"img_kernel=Image\0" \
 		"img_ramfs=rootfs.cpio.gz\0" \
-		"img_dtb=hobot-j6b-mpc4-B0-onebox.dtb\0"	\
+		"img_dtb=hobot-j6b-evm.dtb\0"	\
 		"fastboot.interface=blk\0" \
 		"fastboot.bootintf=mmc\0" \
 		"fastboot_bootcmd=run hb_tftpboot\0"	\
 		"bootintf=mmc\0" \
 		"bootdev=0\0" \
-		"ethact=gmac0\0" \
 		ENV_KEYMGT_VER "=2\0" \
 		"hb_fdt_cmd=fdt addr $fdt_addr_r; fdt boa\0" \
 		"hb_tftpboot=booti $kernel_addr_r $ramdisk_addr_r:$ramdisk_max_size $fdt_addr_r\0" \
@@ -196,7 +195,7 @@
 #define BOOT_FLAGS_ADDR IMAGE_BASE
 #define BL31_IMAGE_ADDR IMAGE_BASE + 0x100000
 #define UBOOT_IMAGE_ADDR IMAGE_BASE + 0xb200000
-#define OPTEE_IMAGE_ADDR IMAGE_BASE + 0x2000000
+#define OPTEE_IMAGE_ADDR 0x43400000
 #define BL31_DTB_ADDR IMAGE_BASE + 0xb000000
 
 #endif

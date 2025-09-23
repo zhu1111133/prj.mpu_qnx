@@ -482,3 +482,16 @@ int hb_get_bootcount(void)
 {
 	return boot_flags.bootcount;
 }
+
+uint32_t hb_get_boardidinfo(void)
+{
+	uint32_t boardid_t = 0;
+
+#ifndef CONFIG_SPL_BUILD
+	struct sci_boot_flags *boot_flags_p = (struct sci_boot_flags *)SCI_BOOT_FLAGS_BASE;
+	boardid_t = boot_flags_p->boardid_adc_ch0;
+#else
+	boardid_t = U32_VAL(ADC_CH0);
+#endif
+	return boardid_t;
+}

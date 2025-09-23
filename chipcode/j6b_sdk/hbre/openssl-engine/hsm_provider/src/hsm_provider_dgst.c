@@ -322,6 +322,12 @@ static int hsm_dgst_final(void *vctx, unsigned char *out, size_t *outl,
 	}
 
 	actx->buflen = 0;
+    *outl = out_len;
+
+	if (actx->tee_ctx.flag & HSM_CRYPTO_CTX_FLAG_INIT_DONE) {
+		hb_md_destroy(&actx->tee_ctx.context);
+		actx->tee_ctx.flag = 0;
+	}
 
     return 1;
 }
@@ -351,16 +357,9 @@ static int hsm_dgst_digest(void *provctx, const unsigned char *in, size_t inl,
  */
 static void hsm_dgst_freectx(void *vctx)
 {
-    hb_hsm_dgst_ctx *actx;
-
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     PROV_HSM_DGST_CTX *ctx = (PROV_HSM_DGST_CTX *)vctx;
-	actx = &ctx->actx;
-	if (actx->tee_ctx.flag & HSM_CRYPTO_CTX_FLAG_INIT_DONE) {
-		hb_md_destroy(&actx->tee_ctx.context);
-		actx->tee_ctx.flag = 0;
-	}
-    OPENSSL_free(vctx);
+    OPENSSL_free(ctx);
 }
 
 /**
@@ -389,10 +388,11 @@ static void *hsm_dgst_dupctx(void *ctx)
     //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     dstctx = OPENSSL_zalloc(sizeof(*srcctx));
-    if (dstctx == NULL)
+    if (dstctx == NULL) {
         return NULL;
+    }
 
-    *dstctx = *srcctx;
+    memcpy(dstctx, srcctx, sizeof(*srcctx));
 
     return dstctx;
 }

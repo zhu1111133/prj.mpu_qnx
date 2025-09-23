@@ -167,10 +167,75 @@ static int mac_match(const void *keydata1, const void *keydata2, int selection)
     return 1;
 }
 
+/**
+ * @NO{S06EXXCXXU}
+ * @ASIL{QM}
+ * @brief Mac import key
+ *
+ * @param[in] keydata: The data of ley
+ * @param[in] selection: The key selection
+ * @param[in] params: The input params
+ *
+ * @retval 1: success* @retval others: fail
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int mac_import(void *keydata, int selection, const OSSL_PARAM params[])
 {
+    const OSSL_PARAM *p;
+    size_t max_len = 1024;
+    size_t sz = 0;
+    void *vp = NULL;
+    char *vpname = NULL;
+
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    HSM_MAC_KEY *key = (HSM_MAC_KEY *)keydata;
     if (keydata == NULL)
         return 0;
+
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_PRIV_KEY);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(&key->keyid, vp, sz);
+        key->keylen = sz;
+        free_vp(&vp);
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_MAC_PARAM_CIPHER);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        vpname = key->cipher;
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_utf8_string(p, &vpname, max_len)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        key->cipher_set = 1;
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_MAC_PARAM_DIGEST);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        vpname = key->digest;
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_utf8_string(p, &vpname, max_len)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        key->digest_set = 1;
+    }
+
     return 1;
 }
 
@@ -195,6 +260,9 @@ static const OSSL_PARAM *mac_imexport_types(int selection)
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static const OSSL_PARAM cmac_key_types[] = {
+    OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_PRIV_KEY, NULL, 0),
+    OSSL_PARAM_utf8_string(OSSL_MAC_PARAM_CIPHER, NULL, 0),
+    OSSL_PARAM_utf8_string(OSSL_MAC_PARAM_DIGEST, NULL, 0),
     OSSL_PARAM_END
 };
 
@@ -329,6 +397,7 @@ static void *cmac_gen_init(void *provctx, int selection,
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int mac_gen_set_params(void *genctx, const OSSL_PARAM params[])
 {
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -337,6 +406,7 @@ static int mac_gen_set_params(void *genctx, const OSSL_PARAM params[])
     size_t max_len = 1024;
     size_t sz = 0;
     void *vp = NULL;
+    char *vpname = NULL;
 
     p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_PRIV_KEY);
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
@@ -351,6 +421,29 @@ static int mac_gen_set_params(void *genctx, const OSSL_PARAM params[])
         gctx->keylen = sz;
         free_vp(&vp);
     }
+    p = OSSL_PARAM_locate_const(params, OSSL_MAC_PARAM_CIPHER);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        vpname = gctx->cipher;
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_utf8_string(p, &vpname, max_len)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        gctx->cipher_set = 1;
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_MAC_PARAM_DIGEST);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        vpname = gctx->digest;
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_utf8_string(p, &vpname, max_len)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        gctx->digest_set = 1;
+    }
+
 
     return 1;
 }
@@ -388,6 +481,8 @@ static const OSSL_PARAM *mac_gen_settable_params(ossl_unused void *genctx,
 {
     static OSSL_PARAM settable[] = {
         OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_PRIV_KEY, NULL, 0),
+        OSSL_PARAM_utf8_string(OSSL_MAC_PARAM_CIPHER, NULL, 0),
+        OSSL_PARAM_utf8_string(OSSL_MAC_PARAM_DIGEST, NULL, 0),
         OSSL_PARAM_END
     };
     return settable;
@@ -398,6 +493,8 @@ static const OSSL_PARAM *cmac_gen_settable_params(ossl_unused void *genctx,
 {
     static OSSL_PARAM settable[] = {
         OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_PRIV_KEY, NULL, 0),
+        OSSL_PARAM_utf8_string(OSSL_MAC_PARAM_CIPHER, NULL, 0),
+        OSSL_PARAM_utf8_string(OSSL_MAC_PARAM_DIGEST, NULL, 0),
         OSSL_PARAM_END
     };
     return settable;
@@ -436,6 +533,16 @@ static void *mac_gen(void *genctx, OSSL_CALLBACK *cb, void *cbarg)
 
     key->keyid = gctx->keyid;
     key->keylen = gctx->keylen;
+    if (gctx->cipher_set) {
+        key->cipher_set = 1;
+	    memcpy(key->cipher, gctx->cipher, sizeof(gctx->cipher));
+    }
+
+    if (gctx->digest_set) {
+        key->digest_set = 1;
+	    memcpy(key->digest, gctx->digest, sizeof(gctx->digest));
+    }
+
 
     return key;
 }

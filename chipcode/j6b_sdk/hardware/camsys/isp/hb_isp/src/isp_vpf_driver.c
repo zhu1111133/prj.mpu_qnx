@@ -2266,6 +2266,77 @@ static int32_t isp_streamon_fsm_cfg_start_stl_init(uint32_t hw_id, uint32_t slot
 /**
 * @NO{S08E01C02U}
 * @ASIL{B}
+* @brief Description for isp_streamon_crossbar_cfg
+*
+* @param[in] TmpIn: vctx
+* @param[in] TmpIn: p_hw_ctx
+* @param[in] TmpIn: p_isp_ctx
+* @param[in] TmpIn: slot_id
+*
+* @retval HB_SUCCESS: success
+* @retval HB_FAILURE: fail
+*
+* @data_read None
+* @data_updated None
+* @compatibility None
+*
+* @callgraph
+* @callergraph
+* @design
+*/
+static int32_t isp_streamon_crossbar_cfg(struct vio_video_ctx *vctx, isp_hw_ctx_t *p_hw_ctx, isp_ctx_t *p_isp_ctx, uint32_t slot_id)
+{
+	if (SCHED_MODE_PASS_THRU == p_hw_ctx->sched_mode) {
+		if (p_isp_ctx->isp_attr.channel.slot_id != p_isp_ctx->cim_channel) {
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason 10_4_violation
+			//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS],	## violation reason 10_7_violation
+			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason 20_7_violation
+			camsys_set_wt_ctrl(p_hw_ctx->hw_id, WT_CFG(slot_id, p_isp_ctx->cim_channel));
+
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+			acamera_frontend_stream_crossbar_stream1_source_write(phy_addr_isp(p_hw_ctx->hw_id),
+									      p_isp_ctx->cim_channel);
+		} else {
+			acamera_frontend_stream_crossbar_stream1_source_write(phy_addr_isp(p_hw_ctx->hw_id), 0u);
+		}
+		acamera_frontend_stream_crossbar_stream1_select_write(phy_addr_isp(p_hw_ctx->hw_id), 1u);
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+		//slot input
+		if (0 != osal_sema_down_timeout(&p_hw_ctx->hw_sem, SOFT_OPEN_SEM_TIMER_OUT_MS)) {
+			LOG(LOG_ERR, "[hw%d][slot%d]get hw_sem is timeout", p_hw_ctx->hw_id, slot_id);
+			return HB_FAILURE;
+		}
+
+		if (p_isp_ctx->isp_attr.channel.slot_id == 0u) {
+			p_hw_ctx->passthru_main_flow = vctx->flow_id;
+			LOG_PR_INFO("[hw%d][slot%d]passthru_main_flow=%d", p_hw_ctx->hw_id, slot_id, vctx->flow_id);
+		}
+		//channel switch
+		acamera_isp_ctx_ptr_t acamera_ctx;
+		acamera_ctx = (acamera_isp_ctx_ptr_t)get_ctx_ptr(p_hw_ctx->hw_id, 1);
+		acamera_isp_pipeline_channel1_select_write(acamera_ctx->settings.isp_base, (uint8_t)slot_id);
+		acamera_isp_pipeline_bypass_channel_switch_write(acamera_ctx->settings.isp_base, (uint8_t)0);
+		if (osal_atomic_read(&p_hw_ctx->isp_open_cnt) == 2) {
+			//slot input0 0xffffff00
+			//slot input1 0xffff01ff
+			acamera_frontend_mcfe_slot_inputs_write(phy_addr_isp(p_hw_ctx->hw_id), 0, 0, 0);
+			acamera_frontend_mcfe_slot_inputs_write(phy_addr_isp(p_hw_ctx->hw_id), 1, 0, 0xff);
+			acamera_frontend_mcfe_slot_inputs_write(phy_addr_isp(p_hw_ctx->hw_id), 1, 1, 1);
+			//cross bar to 0 as dfefult
+			switch_crossbar(p_hw_ctx->hw_id,
+					acamera_frontend_mcfe_current_slot_read(phy_addr_isp(p_hw_ctx->hw_id)));
+			p_hw_ctx->dual_passthru_flag = 1u;
+		}
+		osal_sema_up(&p_hw_ctx->hw_sem);
+#endif
+	}
+	return HB_SUCCESS;
+}
+
+/**
+* @NO{S08E01C02U}
+* @ASIL{B}
 * @brief Description for isp_streamon_fsm_cfg_start
 *
 * @param[in] TmpIn: vctx
@@ -2366,8 +2437,13 @@ static int32_t isp_streamon_fsm_cfg_start(struct vio_video_ctx *vctx)
 
 		ret = isp_streamon_fsm_cfg_start_save_param(vctx, p_hw_ctx, p_isp_ctx);
 		if (HB_SUCCESS != ret) {
-			LOG(LOG_ERR, "[hw%d][slot%d]isp_streamon_fsm_cfg_start_save_param signal", hw_id,
-			    slot_id);
+			LOG(LOG_ERR, "[hw%d][slot%d]isp_streamon_fsm_cfg_start_save_param signal", hw_id, slot_id);
+			return ret;
+		}
+
+		ret = isp_streamon_crossbar_cfg(vctx, p_hw_ctx, p_isp_ctx, slot_id);
+		if (HB_SUCCESS != ret) {
+			LOG(LOG_ERR, "[hw%d][slot%d]isp_streamon_crossbar_cfg failed", hw_id, slot_id);
 			return ret;
 		}
 
@@ -2399,9 +2475,21 @@ static int32_t isp_streamon_fsm_cfg_start(struct vio_video_ctx *vctx)
 			framemgr_print_queues(framemgr);
 			return ret;
 		}
+
+		if(p_hw_ctx->sched_mode == SCHED_MODE_PASS_THRU) {
+			module_mcfe_usecase_config_t* config;
+			config = &p_acamera_ctx->fsmgr.mcfe_fsm.usecase_cfg;
+			config->swap_failed = false;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+			if (p_hw_ctx->dual_passthru_flag != 0u) {
+				switch_crossbar(p_hw_ctx->hw_id,acamera_frontend_mcfe_current_slot_read(phy_addr_isp(p_hw_ctx->hw_id)));
+			}
+#endif
+		}
 	}
 	return 0;
 }
+
 
 /**
 * @NO{S08E01C02U}
@@ -2471,49 +2559,6 @@ static int32_t isp_video_streamon(struct vio_video_ctx *vctx)
 
 		isp_drv_get_module_control(p_hw_ctx->hw_id, slot_id, &p_isp_ctx->unModCtrl);
 
-		if (SCHED_MODE_PASS_THRU == p_hw_ctx->sched_mode) {
-			if (p_isp_ctx->isp_attr.channel.slot_id != p_isp_ctx->cim_channel) {
-				//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS],	## violation reason 10_4_violation
-				//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS],	## violation reason 10_7_violation
-				//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason 20_7_violation
-				camsys_set_wt_ctrl(p_hw_ctx->hw_id, WT_CFG(slot_id, p_isp_ctx->cim_channel));
-
-				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
-				acamera_frontend_stream_crossbar_stream1_source_write(phy_addr_isp(p_hw_ctx->hw_id), p_isp_ctx->cim_channel);
-			} else {
-				acamera_frontend_stream_crossbar_stream1_source_write(phy_addr_isp(p_hw_ctx->hw_id), 0u);
-			}
-			acamera_frontend_stream_crossbar_stream1_select_write(phy_addr_isp(p_hw_ctx->hw_id), 1u);
-
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
-			//slot input
-			if (0 != osal_sema_down_timeout(&p_hw_ctx->hw_sem, SOFT_OPEN_SEM_TIMER_OUT_MS)) {
-				LOG(LOG_ERR, "[hw%d][slot%d]get hw_sem is timeout", p_hw_ctx->hw_id, slot_id);
-				return HB_FAILURE;
-			}
-
-			if (p_isp_ctx->isp_attr.channel.slot_id == 0u) {
-				p_hw_ctx->passthru_main_flow = vctx->flow_id;
-				LOG_PR_INFO("[hw%d][slot%d]passthru_main_flow=%d", p_hw_ctx->hw_id, slot_id, vctx->flow_id);
-			}
-			//channel switch
-			acamera_isp_ctx_ptr_t acamera_ctx;
-			acamera_ctx = (acamera_isp_ctx_ptr_t)get_ctx_ptr(p_hw_ctx->hw_id, 1);
-			acamera_isp_pipeline_channel1_select_write((uint64_t)acamera_ctx->settings.isp_base, slot_id);
-			acamera_isp_pipeline_bypass_channel_switch_write((uint64_t)acamera_ctx->settings.isp_base, 0);
-			if (osal_atomic_read(&p_hw_ctx->isp_open_cnt) == 2) {
-				//slot input0 0xffffff00
-				//slot input1 0xffff01ff
-				acamera_frontend_mcfe_slot_inputs_write((uint64_t)phy_addr_isp(p_hw_ctx->hw_id), 0, 0, 0);
-				acamera_frontend_mcfe_slot_inputs_write((uint64_t)phy_addr_isp(p_hw_ctx->hw_id), 1, 0, 0xff);
-				acamera_frontend_mcfe_slot_inputs_write((uint64_t)phy_addr_isp(p_hw_ctx->hw_id), 1, 1, 1);
-				//cross bar to 0 as dfefult
-				switch_crossbar(p_hw_ctx->hw_id, 0);
-				p_hw_ctx->dual_passthru_flag = 1;
-			}
-			osal_sema_up(&p_hw_ctx->hw_sem);
-#endif
-		}
 
 		LOG_PR_INFO("[hw%d][slot%d][S%d]isp_video_streamon", p_hw_ctx->hw_id, slot_id, vnode->flow_id);
 	} else {
@@ -3661,7 +3706,7 @@ int32_t hobot_isp_device_node_init(uint32_t hw_id)
 	p_hw_ctx->vps_device[0].osdev.owner = THIS_MODULE;
 #endif
 #ifdef __QNX__
-	p_hw_ctx->vps_device[0].osdev.cdev.pool_attr.hi_water = 1U;
+	p_hw_ctx->vps_device[0].osdev.cdev.pool_attr.hi_water = 6U;
 #endif
 	snprintf(name, (uint32_t)sizeof(name), "isp%d_src", hw_id);
 	vio_register_device_node(name, &p_hw_ctx->vps_device[0]);
@@ -3676,7 +3721,7 @@ int32_t hobot_isp_device_node_init(uint32_t hw_id)
 	p_hw_ctx->vps_device[1].osdev.owner = THIS_MODULE;
 #endif
 #ifdef __QNX__
-	p_hw_ctx->vps_device[1].osdev.cdev.pool_attr.hi_water = 1U;
+	p_hw_ctx->vps_device[1].osdev.cdev.pool_attr.hi_water = 6U;
 #endif
 	snprintf(name, (uint32_t)sizeof(name), "isp%d_cap", hw_id);
 	vio_register_device_node(name, &p_hw_ctx->vps_device[1]);
@@ -3899,11 +3944,11 @@ static void isp_recover_cfg(uint32_t regs_base_phy, uint32_t cnt, isp_hw_ctx_t *
 static void isp_recover_cfg(uint32_t regs_base_phy, uint32_t cnt)
 #endif
 {
-	uint32_t slot_id = 0;
+	uint32_t slot_id = 0u;
 
 	acamera_frontend_mcfe_slot_mode_write(regs_base_phy, slot_id, 1);
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
-	if(p_hw_ctx->dual_passthru_flag != 0)
+	if(p_hw_ctx->dual_passthru_flag != 0u)
 		acamera_frontend_mcfe_slot_mode_write(regs_base_phy, 1, 1);
 #endif
 #ifdef ISP_STL
@@ -3926,7 +3971,7 @@ static void isp_cancel_and_clear(uint32_t regs_base_phy, uint32_t cnt)
 
 	acamera_frontend_mcfe_slot_mode_write(regs_base_phy, slot_id, 6);
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
-	if(p_hw_ctx->dual_passthru_flag != 0)
+	if(p_hw_ctx->dual_passthru_flag != 0u)
 		acamera_frontend_mcfe_slot_mode_write(regs_base_phy, 1, 6);
 #endif
 #ifdef ISP_STL
@@ -3963,7 +4008,7 @@ static void isp_disable_slots(uint32_t regs_base_phy, uint32_t cnt)
 #endif
 	acamera_frontend_mcfe_slot_mode_write(regs_base_phy, slot_id, 0);
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
-	if(p_hw_ctx->dual_passthru_flag != 0)
+	if(p_hw_ctx->dual_passthru_flag != 0u)
 		acamera_frontend_mcfe_slot_mode_write(regs_base_phy, 1, 0);
 #endif
 }

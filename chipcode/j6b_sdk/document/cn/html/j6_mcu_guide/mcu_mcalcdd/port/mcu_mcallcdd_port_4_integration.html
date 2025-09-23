@@ -49,7 +49,7 @@
     <title>3.11.5. 集成指导</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -429,7 +429,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource及EcuC用户手册</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
       
     
     </li>
@@ -531,7 +531,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -614,24 +635,32 @@
 <p>在NotUsedPortPin中统一配置所有未使用的引脚的上下拉、方向以及电平。</p>
 <p>在PortPps中，可以配置是否使能Pps配置以及选择Pps的源。</p>
 <p>在PortPinPower中可以配置部分引脚的工作电压，可选的有1.8v和3.3v。仅支持对一组为单位的pin进行配置，一组中包含的pin在界面中进行了说明。</p>
-<img alt="../../../_images/image215.png" class="align-center" src="../../../_images/image215.png"/>
+<img alt="../../../_images/image27.png" class="align-center" src="../../../_images/image27.png"/>
 </section>
 <section id="example-step-to-configure-a-pin">
 <h3 id="example-step-to-configure-a-pin"><span class="section-number">3.11.5.1.2. </span>Example：Step to configure a pin<a class="headerlink" href="#example-step-to-configure-a-pin" title="Link to this heading">¶</a></h3>
 <p>点击PortContainer界面，在此可建立多个PortContainer，对不同类型的引脚进行分类。</p>
-<img alt="../../../_images/image88.png" class="align-center" src="../../../_images/image88.png"/>
-<p>每个PortContainer可以包含多个PortPin，既可以在该界面对每个PortPin进行设置，也可以通过双击index进入下一界面。</p>
-<img alt="../../../_images/image97.png" class="align-center" src="../../../_images/image97.png"/>
-<p>下图界面中最重要的一项是PortPin Id的设置，该Id为软件定义Id。该Id可复用的功能可在本章最后一小节的表中查看。</p>
-<p>PORT模块的主要功能之一就是配置引脚的参数，该功能在PortPin容器中配置，可以通过勾选设置引脚Schmitt使能、输入使能、电压等参数，也可以通过字符串设置PortPin
-Id，通过列表选择Drive Strength、PullType等参数。其中ConfigType0代表不使能Slew rate control, 电平变化时间更短，ConfigType1代表使能Slew rate control，电平变化时间相对更长，
-具体时间依赖于相应硬件设计。Drive Strength最高包含16个档次，数字越大，驱动性能越好。</p>
+<img alt="../../../_images/image87.png" class="align-center" src="../../../_images/image87.png"/>
+<p>每个PortContainer可以包含多个PortPin，既可以在该界面对每个PortPin进行设置，也可以通过双击index进入详细配置界面。</p>
+<img alt="../../../_images/image98.png" class="align-center" src="../../../_images/image98.png"/>
+<p>下图界面是PORT最重要的一项PortPin Id的配置，该Id为软件定义Id。该Id可复用的功能可在本章最后一小节的表中查看。</p>
+<img alt="../../../_images/image105.png" class="align-center" src="../../../_images/image105.png"/>
+<p>PORT模块的主要功能之一就是配置引脚的参数，该功能在PortPin容器中配置:</p>
+<ol class="arabic simple">
+<li><p>可在容器中自定义PortPin Id对应名称，该名称仅作表述，不在代码中起作用；</p></li>
+<li><p>可在详细配置中勾选设置Schmitt使能、输入使能、GPIO使能、输入输出方向是否可变、MUX的mode是否可变；</p></li>
+<li><p>可在详细配置中通过列表选择IO类型(SDIO or GPIO)、Slew Rate、Drive Strength、PullType、电平方向和默认值等。</p></li>
+</ol>
+<p>补充：</p>
+<ul class="simple">
+<li><p>Slew Rate选择ConfigType0代表不使能，高低电平切换速率正常，满足绝大部分场景；ConfigType1代表使能，高低电平切换更快，一般适用高速的通信场景。用户根据自己的硬件方案自行配置。</p></li>
+<li><p>Drive Strength配置的数字越大，驱动能力越强。Drive Strength的区别主要由IO类型决定，SDIO一般包含16个档次、GPIO一般包含8个档次。</p></li>
+</ul>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
 <p>对于所有引脚，仅在Gpio模式下设置方向和电平才有实际意义和作用。
 当引脚复用为其它功能，如CAN TX、CAN RX、I2C SDA时，方向和电平由对应功能模块决定。无需配置方向和电平。</p>
 </div>
-<img alt="../../../_images/image105.png" class="align-center" src="../../../_images/image105.png"/>
 </section>
 </section>
 <section id="id3">
@@ -653,7 +682,7 @@ Id，通过列表选择Drive Strength、PullType等参数。其中ConfigType0代
 </section>
 <section id="refresh-the-direction-of-all-port-pins">
 <h3 id="refresh-the-direction-of-all-port-pins"><span class="section-number">3.11.5.3.3. </span>Refresh the direction of all Port Pins<a class="headerlink" href="#refresh-the-direction-of-all-port-pins" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image66.png" class="align-center" src="../../../_images/image66.png"/>
+<img alt="../../../_images/image65.png" class="align-center" src="../../../_images/image65.png"/>
 </section>
 <section id="change-the-mode-of-a-port-pin">
 <h3 id="change-the-mode-of-a-port-pin"><span class="section-number">3.11.5.3.4. </span>Change the mode of a Port Pin<a class="headerlink" href="#change-the-mode-of-a-port-pin" title="Link to this heading">¶</a></h3>
@@ -742,9 +771,9 @@ every reset.</p></td>
 <li><p>在列表PortEcucPartitionRef中至少引用一个Ecuc分区;</p></li>
 </ul>
 <p>如要配置Ecuc Partition，首先需要在Ecuc模块如下位置添加Partition。</p>
-<img alt="../../../_images/image203.png" class="align-center" src="../../../_images/image203.png"/>
+<img alt="../../../_images/image202.png" class="align-center" src="../../../_images/image202.png"/>
 <p>然后在PORT模块里的PortEcucPartionRef添加对应Partition，下图示例添加了Partition 0和Partition 2。</p>
-<img alt="../../../_images/image216.png" class="align-center" src="../../../_images/image216.png"/>
+<img alt="../../../_images/image213.png" class="align-center" src="../../../_images/image213.png"/>
 </section>
 <section id="other">
 <h2 id="other"><span class="section-number">3.11.5.6. </span>Other<a class="headerlink" href="#other" title="Link to this heading">¶</a></h2>
@@ -1576,6 +1605,10 @@ every reset.</p></td>
 </tr>
 </tbody>
 </table>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>PIN_KEEP模式下，pin会维持其切换到PIN_KEEP模式前的电平状态，不随外部变化，目前主要用于AON的power相关控制</p>
+</div>
 </section>
 </section>
 </section>

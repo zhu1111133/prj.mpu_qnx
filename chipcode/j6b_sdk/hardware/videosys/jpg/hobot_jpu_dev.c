@@ -688,8 +688,8 @@ static int32_t jdi_lock_release(const struct file *filp, hb_jpu_dev_t *dev, hb_j
 					dev->ignore_irq = 0;
 					break;
 				} else if (reg_val != 0U) {
-					JPU_DBG_DEV(dev->device, "Not expeceted MJPEG_INST_CTRL_STATUS_REG status 0x%x (pid %d)\n",
-						reg_val, osal_jpu_get_pid());
+					JPU_DBG_DEV(dev->device, "Not expeceted MJPEG_INST_CTRL_STATUS_REG status 0x%x (pid %d, irq_trigger=%d)\n",
+						reg_val, osal_jpu_get_pid(), dev->irq_trigger);
 				}
 			}
 			osal_spin_unlock_irqrestore(&dev->irq_spinlock, (uint64_t *)&flags_mp);
@@ -1105,11 +1105,6 @@ static int32_t jpu_open(struct inode *inodes, struct file *filp) /* PRQA S 3673 
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	dev = osal_jpu_get_dev(inodes->i_cdev); /* PRQA S 3432,2810,0306,0662,1021,0497 */
-	if (dev == NULL) {
-		JPU_ERR("failed to get jpu dev data\n");
-		jpu_send_diag_error_event((u16)EventIdJPUDevAddrErr, (u8)ERR_SEQ_0, 0, __LINE__);
-		return -EINVAL;
-	}
 
 	/* code review D6: Dynamic alloc memory to record different instance index */
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -1354,7 +1349,7 @@ static int32_t calc_jpu_loading(hb_jpu_dev_t *dev, u32 intr_inst_index)
 }
 
 //coverity[HIS_metric_violation:SUPPRESS]
-static int32_t jpu_wait_interrupt(hb_jpu_dev_t *dev, u_long arg)
+static int32_t jpu_wait_interrupt(struct file *filp, hb_jpu_dev_t *dev, u_long arg)
 {
 	hb_jpu_drv_intr_t info;
 	u32 instance_no;
@@ -1415,15 +1410,26 @@ static int32_t jpu_wait_interrupt(hb_jpu_dev_t *dev, u_long arg)
 		JPU_INFO_DEV(dev->device, "INSTANCE NO: %d ERESTARTSYS\n", instance_no);
 		return ret;
 	}
+#else
+	hb_jpu_priv_t *priv;
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	priv = (hb_jpu_priv_t *)filp->private_data;
+	if (priv->unblock_wakeup != 0U) {
+		ret = -ERESTARTSYS;
+		JPU_INFO_DEV(dev->device, "INSTANCE NO: %d ERESTARTSYS, tgid=%d, filp=%pK.\n",
+			instance_no, osal_jpu_get_tgid(), filp);
+		osal_wake_up(&dev->interrupt_wait_q[instance_no]); /*PRQA S 3469*/
+		return ret;
+	}
 #endif
 	// PRQA S 3432,4543,4403,4558,4542,1861,3344 ++
 	//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_8_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	JPU_DBG_DEV(dev->device, "INST(%d) s_interrupt_flag(%d), reason(0x%08x)\n",
+	JPU_DBG_DEV(dev->device, "INST(%d) s_interrupt_flag(%d), reason(0x%08x), tgid=%d, filp=%pK\n",
 		instance_no, dev->interrupt_flag[instance_no],
-		dev->interrupt_reason[instance_no]);
+		dev->interrupt_reason[instance_no], osal_jpu_get_tgid(), filp);
 	// PRQA S 3432,4543,4403,4558,4542,1861,3344 --
 
 	osal_spin_lock_irqsave(&dev->irq_spinlock, (uint64_t *)&flags_mp);
@@ -2548,7 +2554,7 @@ static long jpu_ioctl(struct file *filp, u_int cmd, u_long arg) /* PRQA S 5209 *
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	case JDI_IOCTL_WAIT_INTERRUPT: /* PRQA S 4513,4599,4542,4543,1841,0499 */
-		ret = jpu_wait_interrupt(dev, arg);
+		ret = jpu_wait_interrupt(filp, dev, arg);
 		break;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -2761,6 +2767,8 @@ static void jpu_release_internal_res(hb_jpu_dev_t *dev,
 #ifdef __QNX__
 		hb_jpu_set_all_client_exit();
 #endif
+		JPU_INFO_DEV(dev->device, "poll_int_event=%lld, irqenable = %d, ignore_irq = %d\n",
+				dev->poll_int_event, (dev->irq_trigger == 0), dev->ignore_irq);
 	}
 	JPU_DBG_DEV(dev->device, "finish %s, current_pid=%d, tgid=%d\n", __func__, osal_jpu_get_pid(), osal_jpu_get_tgid());
 }
@@ -2781,11 +2789,6 @@ static int32_t jpu_release(struct inode *inodes, struct file *filp) /* PRQA S 36
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	dev = osal_jpu_get_dev(inodes->i_cdev); /* PRQA S 3432,2810,0306,0662,1021,0497 */
-	if (dev == NULL) {
-		JPU_ERR("failed to get jpu dev data\n");
-		jpu_send_diag_error_event((u16)EventIdJPUDevAddrErr, (u8)ERR_SEQ_0, 0, __LINE__);
-		return -EINVAL;
-	}
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	priv = (hb_jpu_priv_t *)filp->private_data;
 
@@ -3955,6 +3958,14 @@ int32_t jpu_probe(struct platform_device *pdev)
 	}
 #else
 	dev->hw_idx = 0;
+#endif
+#ifdef __QNX__
+	snprintf(dev->dev_name, sizeof(dev->dev_name), "%s", JPU_DEV_NAME);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	if (dev->hw_idx > 0) {
+		snprintf(dev->dev_name, sizeof(dev->dev_name), "%s%d", JPU_DEV_NAME, dev->hw_idx);
+	}
+#endif
 #endif
 
 	err = jpu_init_system_res(pdev, dev);

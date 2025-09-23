@@ -34,7 +34,8 @@
 #define CPEL_TOP_REG 4u
 #define CPEL_1_TOP_REG 5u
 #define CAM_SYS_REG 6u
-#define HW_SYS_NUM 7u
+#define CAM_CMM_REG 7u
+#define HW_SYS_NUM 8u
 
 #define MAX_TX_NUM 2u
 

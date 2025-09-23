@@ -34,7 +34,13 @@
 #define CIM_FRAME_DROP	1u << 3u
 #define CIM_FRAME_END	1u << 4u
 
-#define CIM_INT_CPU_MASK  (7)
+#define CIM0_HW_ID 0u
+#define CIM1_HW_ID 1u
+#define CIM2_HW_ID 2u
+#define CIM3_HW_ID 3u
+#define CIM4_HW_ID 4u
+#define CIM5_HW_ID 5u
+#define CMM_MNR_CHN 3u
 
 #define TIMEOUT_STOP_WAIT 200u
 

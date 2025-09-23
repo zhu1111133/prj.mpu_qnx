@@ -2119,10 +2119,18 @@ static void bpu_user_lock_init(struct bpu_user *buser)
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS] ## violation reason SYSSW_V_8.7_02
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+#ifdef __linux__
 struct bpu_user *bpu_user_data_init(struct bpu *bpu_dev)
+#else
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS] ## violation reason SYSSW_V_8.7_02
+//coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
+struct bpu_user *bpu_user_data_init(struct bpu *bpu_dev, resmgr_context_t *ctp)
+#endif
 {
 	int32_t ret;
+	uint32_t user_pid;
 	struct bpu_user *buser;
+
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
 	buser = (struct bpu_user *)osal_kzalloc(sizeof(struct bpu_user), OSAL_KMALLOC_KERNEL);
 	if (buser == NULL) {
@@ -2152,7 +2160,14 @@ struct bpu_user *bpu_user_data_init(struct bpu *bpu_dev)
 		return NULL;
 	}
 
-	buser->id = (uint64_t)(osal_get_pid()
+#ifdef __linux__
+	user_pid = osal_get_pid();
+#else
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	user_pid = ctp->info.pid;
+#endif
+
+	buser->id = (uint64_t)(user_pid
 				| ((uint64_t)osal_get_random_u32() << USER_RANDOM_SHIFT));
 
 	buser->host = (void *)bpu_dev;
@@ -3547,7 +3562,7 @@ static int32_t bpu_open(resmgr_context_t *ctp, io_open_t *msg,
 		}
 	}
 
-	buser = bpu_user_data_init(bpu_dev);
+	buser = bpu_user_data_init(bpu_dev, ctp);
 	if (buser == NULL) {
 		osal_mutex_unlock(&bpu_dev->m_lock);
 		return -ENOMEM;

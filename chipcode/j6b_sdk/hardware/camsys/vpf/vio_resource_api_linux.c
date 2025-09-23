@@ -72,12 +72,7 @@ s32 vio_hw_resource_put_os(struct vio_hw_resource *vresource)
 
 	dev_info(vresource->dev, "%s start\n", __func__);
 	clk_bulk_disable_unprepare(vresource->nclocks, vresource->clocks);
-
-	ret = pm_runtime_put_sync(vresource->dev);
-	if (ret < 0) {
-		dev_err(vresource->dev, "pm_runtime_get_sync failed\n");
-		return ret;
-	}
+	(void)pm_runtime_put_sync(vresource->dev);
 
 	dev_info(vresource->dev, "%s done\n", __func__);
 

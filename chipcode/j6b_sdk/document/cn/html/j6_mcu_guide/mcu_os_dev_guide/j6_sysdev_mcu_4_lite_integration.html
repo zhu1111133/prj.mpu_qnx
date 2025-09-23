@@ -49,7 +49,7 @@
     <title>1.6. MCU Lite镜像说明</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -267,10 +267,68 @@
       
         
 <nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-4-lite-integration--page-root" class="md-nav__link">1.6. MCU Lite镜像说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.6.1. 编译说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.6.2. 已有功能函数说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.6.2.1. 基础外设相关功能函数如下：</a>
+        </li>
+        <li class="md-nav__item"><a href="#firewall" class="md-nav__link">1.6.2.2. Firewall相关功能函数如下：</a>
+        </li>
+        <li class="md-nav__item"><a href="#crypto" class="md-nav__link">1.6.2.3. Crypto相关功能函数如下：</a>
+        </li>
+        <li class="md-nav__item"><a href="#otaipc" class="md-nav__link">1.6.2.4. OTA所使用Ipc相关功能函数如下：</a>
+        </li>
+        <li class="md-nav__item"><a href="#ota" class="md-nav__link">1.6.2.5. OTA相关功能函数如下：</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">1.6.2.6. MCU初始化相关函数如下：</a>
+        </li>
+        <li class="md-nav__item"><a href="#shell" class="md-nav__link">1.6.2.7. Shell相关函数如下：</a>
+        </li>
+        <li class="md-nav__item"><a href="#acoreboot" class="md-nav__link">1.6.2.8. Acoreboot相关函数如下</a>
+        </li>
+        <li class="md-nav__item"><a href="#housekeeping" class="md-nav__link">1.6.2.9. HouseKeeping服务：</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.6.3. 功能添加说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.6.3.1. 添加文件到编译路径</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.6.3.2. 添加功能函数</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
   </ul>
 </nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id1" class="md-nav__link">1.6.1. 编译说明</a>
       
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id2" class="md-nav__link">1.6.2. 已有功能函数说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id4" class="md-nav__link">1.6.3. 功能添加说明</a>
+      
+    
+    </li></ul>
     
     </li>
     <li class="md-nav__item">
@@ -336,7 +394,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -352,7 +431,44 @@
               <div class="md-sidebar__inner">
                 
 <nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-4-lite-integration--page-root" class="md-nav__link">1.6. MCU Lite镜像说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.6.1. 编译说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.6.2. 已有功能函数说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.6.2.1. 基础外设相关功能函数如下：</a>
+        </li>
+        <li class="md-nav__item"><a href="#firewall" class="md-nav__link">1.6.2.2. Firewall相关功能函数如下：</a>
+        </li>
+        <li class="md-nav__item"><a href="#crypto" class="md-nav__link">1.6.2.3. Crypto相关功能函数如下：</a>
+        </li>
+        <li class="md-nav__item"><a href="#otaipc" class="md-nav__link">1.6.2.4. OTA所使用Ipc相关功能函数如下：</a>
+        </li>
+        <li class="md-nav__item"><a href="#ota" class="md-nav__link">1.6.2.5. OTA相关功能函数如下：</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">1.6.2.6. MCU初始化相关函数如下：</a>
+        </li>
+        <li class="md-nav__item"><a href="#shell" class="md-nav__link">1.6.2.7. Shell相关函数如下：</a>
+        </li>
+        <li class="md-nav__item"><a href="#acoreboot" class="md-nav__link">1.6.2.8. Acoreboot相关函数如下</a>
+        </li>
+        <li class="md-nav__item"><a href="#housekeeping" class="md-nav__link">1.6.2.9. HouseKeeping服务：</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.6.3. 功能添加说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.6.3.1. 添加文件到编译路径</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.6.3.2. 添加功能函数</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
   </ul>
 </nav>
               </div>
@@ -364,9 +480,150 @@
             
   <section id="mcu-lite">
 <span id="section-lite-introduction"></span><h1 id="j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-4-lite-integration--page-root"><span class="section-number">1.6. </span>MCU Lite镜像说明<a class="headerlink" href="#j6-mcu-guide-mcu-os-dev-guide-j6-sysdev-mcu-4-lite-integration--page-root" title="Link to this heading">¶</a></h1>
-<p>J6B MCU Lite镜像为基于ETAS RTA-OS的编译方式。以地平线J6X MCU平台为基础，在保证基本功能的前提下，尽力做到轻量化。</p>
+<p>MCU Lite镜像分为两种：基于ETAS RTA-OS的编译方式，基于FreeRTOS的编译方式。两种镜像拥有相同的功能，以地平线J6X MCU平台为基础，在保证基本功能的前提下，尽力做到轻量化。</p>
 <p>Lite镜像是地平线提供的参考编译工程。目的在于提供一个最基础（仅保证MCU与Main域正常上电启动）的项目工程，加快客户开发速度。</p>
-<p>代码中参与生成Lite镜像的部分靠J6B_LITE_IMAGE宏控制，该宏关闭相关BSW相关宏，保证只编译必要代码。</p>
+<p>客户可以根据自己的项目工程管理方式和镜像编译方式，基于Lite镜像做加法，进行功能添加，即在Lite版本上已有的基础功能上添加自己需要的功能，以提高开发的效率。</p>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p><strong>Lite镜像功能有限，不支持量产，只作为项目构建Demo，客户可以通过该版本熟悉基本的MCU运行及启动Acore的过程。</strong></p>
+</div>
+<section id="id1">
+<h2 id="id1"><span class="section-number">1.6.1. </span>编译说明<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>参考 <a class="reference internal" href="j6_sysdev_mcu_0_build.html#section-build"><span class="std std-ref">MCU Build系统说明</span></a> 章节。</p>
+</section>
+<section id="id2">
+<h2 id="id2"><span class="section-number">1.6.2. </span>已有功能函数说明<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>Lite版本代码中包含MCU启动及运行，以及MCU启动Acore功能，涉及到：</p>
+<ol class="arabic simple">
+<li><p>基础模块初始化，比如UART、GPT等；</p></li>
+<li><p>系统基础功能，比如Shell、boot Acore、OTA支持等；</p></li>
+</ol>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>默认不包含CAN、ETH通信等功能，客户可以参考对应模块开发文档。</p>
+</div>
+<section id="id3">
+<h3 id="id3"><span class="section-number">1.6.2.1. </span>基础外设相关功能函数如下：<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>在main.c中有部分在OS运行前需要配置，比如firewall、uart。剩下的一些模块初始化通常在OS启动后的任务中。</p>
+<p>基于ETAS RTA-OS的Lite版本可以查看HorizonBswTask。FreeRTOS可以查看HorizonTask.c。</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Mcu_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
+<span class="n">Fls_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
+
+<span class="n">I2c_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
+<span class="c1">// 如果有扩展io芯片需要通过i2c控制，需要在i2c初始化之后</span>
+
+<span class="n">OtaFlashIpc_Init</span><span class="p">();</span>
+
+<span class="n">Eth_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
+<span class="n">EthTrcv_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
+<span class="n">Pmic_Init</span><span class="p">(</span><span class="nb">NULL</span><span class="p">);</span>
+<span class="n">Pvt_Init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Pvt_Config</span><span class="p">);</span>
+<span class="n">PvtM_Init</span><span class="p">();</span>
+<span class="n">Gpt_Init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Gpt_Config</span><span class="p">);</span>
+
+<span class="n">Ipc_Init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Ipc_PrivShmCfgInstance0</span><span class="p">,</span><span class="w"> </span><span class="n">IpcConf_Priv_IpcInstance_IpcInstance_0</span><span class="p">);</span>
+<span class="n">Crypto_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>这个是FreeRTOS中任务中有的模块初始化，因为部分模块初始化可能有依赖关系，建议不要变动顺序。</p>
+</section>
+<section id="firewall">
+<h3 id="firewall"><span class="section-number">1.6.2.2. </span>Firewall相关功能函数如下：<a class="headerlink" href="#firewall" title="Link to this heading">¶</a></h3>
+<p>main.c中</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// 该函数不能缺少，否则Acore启动会有异常</span>
+<span class="n">PreOS_Firewall_Config</span><span class="p">();</span>
+</pre></div>
+</div>
+</section>
+<section id="crypto">
+<h3 id="crypto"><span class="section-number">1.6.2.3. </span>Crypto相关功能函数如下：<a class="headerlink" href="#crypto" title="Link to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// 加密相关功能，依赖和HSM的IPC通信</span>
+<span class="c1">// 两者有顺序要求</span>
+<span class="n">Ipc_Init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Ipc_PrivShmCfgInstance0</span><span class="p">,</span><span class="w"> </span><span class="n">IpcConf_Priv_IpcInstance_IpcInstance_0</span><span class="p">);</span>
+<span class="n">Crypto_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>HorizonISR.c中</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ISR</span><span class="p">(</span><span class="n">Ipc_HsmIpc1Ch4Isr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Ipc_Driver_HSMIpc1Ch4Isr</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="n">ISR</span><span class="p">(</span><span class="n">Ipc_HsmIpc1Ch5Isr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Ipc_Driver_HSMIpc1Ch5Isr</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="otaipc">
+<h3 id="otaipc"><span class="section-number">1.6.2.4. </span>OTA所使用Ipc相关功能函数如下：<a class="headerlink" href="#otaipc" title="Link to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="w">    </span><span class="c1">// OTA相关初始化初始化函数，执行一次</span>
+<span class="w">    </span><span class="n">OtaFlashIpc_Init</span><span class="p">();</span>
+
+<span class="c1">// OTA服务，周期执行</span>
+<span class="w">    </span><span class="n">OtaFlash_MainFunction</span><span class="p">();</span>
+</pre></div>
+</div>
+</section>
+<section id="ota">
+<h3 id="ota"><span class="section-number">1.6.2.5. </span>OTA相关功能函数如下：<a class="headerlink" href="#ota" title="Link to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">//初始化函数，放在初始化task中</span>
+<span class="n">Fls_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="mcu">
+<h3 id="mcu"><span class="section-number">1.6.2.6. </span>MCU初始化相关函数如下：<a class="headerlink" href="#mcu" title="Link to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Mcu_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="shell">
+<h3 id="shell"><span class="section-number">1.6.2.7. </span>Shell相关函数如下：<a class="headerlink" href="#shell" title="Link to this heading">¶</a></h3>
+<p>main.c中</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Uart_Init</span><span class="p">();</span>
+<span class="n">Log_Init</span><span class="p">();</span>
+<span class="n">Shell_Init</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>在周期task中调用：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">//功能函数，放在循环task中</span>
+<span class="n">Shell_Handler</span><span class="p">();</span>
+</pre></div>
+</div>
+</section>
+<section id="acoreboot">
+<h3 id="acoreboot"><span class="section-number">1.6.2.8. </span>Acoreboot相关函数如下<a class="headerlink" href="#acoreboot" title="Link to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// 启动Acore相关流程，只会执行一次</span>
+<span class="n">RunAcoreBoot</span><span class="p">();</span>
+</pre></div>
+</div>
+</section>
+<section id="housekeeping">
+<h3 id="housekeeping"><span class="section-number">1.6.2.9. </span>HouseKeeping服务：<a class="headerlink" href="#housekeeping" title="Link to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// 只需要执行一次</span>
+<span class="n">Housekeeping_WriteMagicNum</span><span class="p">();</span>
+
+<span class="c1">// 在对应服务的中断处理</span>
+<span class="n">ISR</span><span class="p">(</span><span class="n">Ipc_CpuIpc1Ch0Isr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Housekeeping_IrqHandler</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>该服务很重要，如果缺少会导致Acore启动问题。</p>
+</section>
+</section>
+<section id="id4">
+<h2 id="id4"><span class="section-number">1.6.3. </span>功能添加说明<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<p>若要在Lite镜像的基础上添加部分功能，首先需要将相关功能所在的文件添加到对应的配置文件中编译路径中，其次将相关功能函数加以调用。</p>
+<section id="id5">
+<h3 id="id5"><span class="section-number">1.6.3.1. </span>添加文件到编译路径<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p>需要在对应编译的yaml文件中添加需要的编译路径，此部分请参考 <a class="reference internal" href="j6_sysdev_mcu_0_build.html#section-change-build"><span class="std std-ref">添加/修改MCU镜像编译</span></a> 章节。</p>
+</section>
+<section id="id6">
+<h3 id="id6"><span class="section-number">1.6.3.2. </span>添加功能函数<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<p>在所需代码添加到编译路径后，只需进行声明或调用相应的.h文件，即可调用对应的函数，包括地平线提供的驱动函数与自己编辑的功能函数。</p>
+</section>
+</section>
 </section>
 
 

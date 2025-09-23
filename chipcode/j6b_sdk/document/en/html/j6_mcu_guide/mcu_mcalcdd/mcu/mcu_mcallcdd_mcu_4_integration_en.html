@@ -49,7 +49,7 @@
     <title>3.10.5. Integration Guide</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -406,7 +406,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
       
     
     </li>
@@ -508,7 +508,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -566,26 +587,26 @@
 <section id="example-steps-to-configure-an-mcu-clock">
 <h3 id="example-steps-to-configure-an-mcu-clock"><span class="section-number">3.10.5.1.1. </span>Example: Steps to Configure an MCU Clock<a class="headerlink" href="#example-steps-to-configure-an-mcu-clock" title="Link to this heading">¶</a></h3>
 <p>Check the Mcu Clock Init Api checkbox</p>
-<img alt="../../../_images/image125.png" class="align-center" src="../../../_images/image125.png"/>
+<img alt="../../../_images/image110.png" class="align-center" src="../../../_images/image110.png"/>
 <p>Check the Mcu Reg Init Default checkbox</p>
-<img alt="../../../_images/image215.png" class="align-center" src="../../../_images/image215.png"/>
+<img alt="../../../_images/image213.png" class="align-center" src="../../../_images/image213.png"/>
 <p>Click the “+” button in the upper right corner of the figure below to add a ClockSettingConfig subitem</p>
-<img alt="../../../_images/image39.png" class="align-center" src="../../../_images/image39.png"/>
+<img alt="../../../_images/image37.png" class="align-center" src="../../../_images/image37.png"/>
 <p>Double-click the Index corresponding to the ClockSettingConfig to enter the ClockSettingConfig subpage</p>
-<img alt="../../../_images/image410.png" class="align-center" src="../../../_images/image410.png"/>
+<img alt="../../../_images/image48.png" class="align-center" src="../../../_images/image48.png"/>
 <p>Click the McuRfclkSettingConf tab. Click the “+” button in the upper right corner of the figure below to add a McuRfclkSettingConf subitem</p>
-<img alt="../../../_images/image510.png" class="align-center" src="../../../_images/image510.png"/>
+<img alt="../../../_images/image58.png" class="align-center" src="../../../_images/image58.png"/>
 <p>Double-click the Index corresponding to the McuRfclkSettingConf to enter the McuRfclkSettingConf subpage.
 1. Firstly, in the Clock Id dropdown menu, select the Clock Id that you want to configure.
 2. Next, in the Clock Source Mux dropdown menu, select the input clock source for that clock ID.
 3. Then, in the Clock Divisor input box, set the frequency division coefficient of clock.
 4. Finally, click the Clock Rate button to display the clock output rate.</p>
-<img alt="../../../_images/image66.png" class="align-center" src="../../../_images/image66.png"/>
+<img alt="../../../_images/image65.png" class="align-center" src="../../../_images/image65.png"/>
 </section>
 <section id="example-step-to-enable-mcu-reset">
 <h3 id="example-step-to-enable-mcu-reset"><span class="section-number">3.10.5.1.2. </span>Example: Step to enable Mcu Reset<a class="headerlink" href="#example-step-to-enable-mcu-reset" title="Link to this heading">¶</a></h3>
 <p>Check the Mcu Perform Reset API checkbox.</p>
-<img alt="../../../_images/image76.png" class="align-center" src="../../../_images/image76.png"/>
+<img alt="../../../_images/image75.png" class="align-center" src="../../../_images/image75.png"/>
 </section>
 </section>
 <section id="initialization-and-scheduling">
@@ -598,7 +619,7 @@
 <p>The following sequence diagram is from AUTOSAR_SWS_MCUDriver.pdf.</p>
 <section id="mcu-initialization-services">
 <h3 id="mcu-initialization-services"><span class="section-number">3.10.5.3.1. </span>MCU initialization services<a class="headerlink" href="#mcu-initialization-services" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image87.png" class="align-center" src="../../../_images/image87.png"/>
+<img alt="../../../_images/image85.png" class="align-center" src="../../../_images/image85.png"/>
 </section>
 <section id="mcu-perform-reset-api">
 <h3 id="mcu-perform-reset-api"><span class="section-number">3.10.5.3.2. </span>MCU Perform Reset Api<a class="headerlink" href="#mcu-perform-reset-api" title="Link to this heading">¶</a></h3>
@@ -713,7 +734,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

@@ -295,7 +295,7 @@ static void *fusa_lib_handle_thread(void *arg) {
 
 		ret_r = s_lib_register_info[module_id].fusa_handler_cb(data, &handle_list_first->cb_info);
 		if (ret_r != 0) {
-			osal_pr_debug("[%s, %d]Fusa handler cb failed, ret_r:%d, module_id (%d)\n", __func__, __LINE__,
+			osal_pr_err("[%s, %d]Fusa handler cb failed, ret_r:%d, module_id (%d)\n", __func__, __LINE__,
 				ret_r, module_id);
 		}
 		osal_spin_lock_irqsave(&s_fusa_lib.stl_ops_handle_spinlock, &flags);
@@ -497,9 +497,6 @@ static void fusa_driver_periodic_check(void)
 
 static void *fusa_lib_periodic_thread(void *arg)
 {
-	/* Dealing with scenarios where certain processes restart during system operation */
-	diag_driver_get_period_permit(0U);
-
 	while (1) {
 		if (s_fusa_lib.period_t.all_period_permit == (uint32_t)TURN_OFF_DRIVER_PERIOD_CHECK) {
 			osal_msleep(DIAG_DRIVER_DEFAULT_PERIOD_CHECK_TIME);
@@ -909,6 +906,7 @@ int32_t diag_fusa_func_register(const struct diag_fusa_register *register_info) 
 
 	ret_r = osal_ioctl(s_fusa_fd, DIAG_FUSA_FUNC_REGISTER, &register_qnx, sizeof(struct func_register_qnx));
 	s_lib_register_status[register_qnx.module_id] = (uint8_t)STL_REGISTER_OK;
+	diag_driver_get_period_permit(module_id);
 	return ret_r;
 }
 

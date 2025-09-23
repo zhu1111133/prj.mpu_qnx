@@ -13,7 +13,8 @@
 
 示例：TsMapConfig
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-需要集成所有温度传感器，通过每行的Enable选项控制每一路的sensor是否参与监控；
+需要集成所有温度传感器，通过每行的Enable选项控制每一路的sensor是否参与监控。
+
 温度阈值可以根据场景需求进行手动配置上下限。
 
 .. image:: media/image4.png
@@ -21,7 +22,8 @@
 
 示例：VmMapConfig
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-需要集成所有电压传感器，通过每行的Enable选项控制每一路的sensor是否参与监控；
+需要集成所有电压传感器，通过每行的Enable选项控制每一路的sensor是否参与监控。
+
 因芯片运行的稳定性和功能安全需要，各路监控节点的电压base值和阈值已固化、不可手动配置。
 
 .. image:: media/image5.png
@@ -31,7 +33,7 @@
 
 示例：过温保护
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-MCU添加并开启了SafetyLib的情况下，通过调用./Service/PvtMonitor/src/PvtM.c里面的Task_SoftAlarm()对温度进行监控保护：
+软件监控方案会通过./Service/PvtMonitor/src/PvtM.c里面的Task_SoftAlarm()对温度进行监控和保护：
 
 .. code:: c
 	
@@ -46,7 +48,13 @@ MCU添加并开启了SafetyLib的情况下，通过调用./Service/PvtMonitor/sr
 	#endif
 	//...
 	}
-	
+
+启用PVT子系统的情况下，Task_SoftAlarm()过温保护必须集成到系统。
+
+详见 :doc:`PVT高温Sample <../../../sample_doc/platform_samples/sample_doc_platform_samples_high_temperature_sample>`
+
+MCU开启SafetyLib时，硬件监控方案本身也会进行过温保护，实现双保险。
+
 
 
 初始化
@@ -68,13 +76,17 @@ MCU域的PVT资源初始化在Pvt_Init中实现，CMN和BPU域的资源初始化
 
 * 地平线默认的电压硬件alarm只保留FCHM上报，用户可在对应FCHM提供的Customer_Handler内做自己的处理方案
 
-* 温度硬件alarm阈值可在EB工具中配置，电压硬件alarm阈值和base值地平线默认不可配置
+* 温度硬件alarm阈值可在EB工具中配置，电压硬件alarm偏移值和base值地平线默认不可配置
 
 
 软件监控方案
 ---------------------------------------------------------------------
 
-* 温度和电压的软件alarm线为高低各一条，温度软件alarm阈值可在EB工具中配置，电压软件alarm阈值和base值地平线默认不可配置。
+* 温度和电压的软件alarm线为高低各一条，温度软件alarm阈值可在EB工具中配置，电压软件alarm偏移值和base值地平线默认不可配置。
+
+.. attention::
+
+    过温场景下，地平线仅在软件alarm中打印示警不做额外处理，用户如果需要防止进一步过温触发硬件alarm，可自行在上层软件中进行降压降频或者关闭冗余应用等处理。
 
 
 软件监控的系统集成说明

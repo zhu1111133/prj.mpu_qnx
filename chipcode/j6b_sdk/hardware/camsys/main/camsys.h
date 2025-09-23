@@ -136,7 +136,9 @@ extern void hobot_lpwm_exit(void);
 extern void *idu_thread(void *arg);
 extern void *ide_thread(void *arg);
 extern void *mipidev_thread(void *arg);
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 extern void *mipidsi_thread(void *arg);
+#endif
 extern void *mipidphy_thread(void *arg);
 extern int32_t hobot_mipi_csi_debug_init(void);
 extern void hobot_mipi_csi_debug_exit(void);

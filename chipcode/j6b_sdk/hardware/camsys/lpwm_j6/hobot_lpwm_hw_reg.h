@@ -65,6 +65,10 @@ enum lpwm_reg_e {
 	LPWM_3_CFG1,
 	LPWM_3_CFG2,
 	LPWM_PPS_FAIL_CNT,
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	LPWM_INT_STATUS,
+	LPWM_INT_MASK,
+#endif
 };
 
 enum lpwm_reg_field_e {
@@ -73,7 +77,9 @@ enum lpwm_reg_field_e {
 	LPWMF_1_EN,
 	LPWMF_2_EN,
 	LPWMF_3_EN,
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	LPWMF_INT_EN,
+#endif
 	LPWMF_MODE_SEL,
 	LPWMF_TRIGGER_SRC_SEL,
 	LPWMF_DIV_RATIO,
@@ -116,6 +122,12 @@ enum lpwm_reg_field_e {
 	LPWMF_1_PPS_FAIL_CNT,
 	LPWMF_2_PPS_FAIL_CNT,
 	LPWMF_3_PPS_FAIL_CNT,
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	// LPWM_INT_STATUS
+	LPWMF_INT_STATUS,
+	// LPWM_INT_MASK
+	LPWMF_INT_MASK,
+#endif
 };
 
 /* Used by MCU, should be consistent with Acore  */
@@ -145,6 +157,9 @@ extern void lpwm_ins_reset(void __iomem *base_reg);
 extern void lpwm_div_ratio_config(void __iomem *base_reg, uint32_t ratio);
 extern void lpwm_single_channel_config_enable(void __iomem *base_reg, uint32_t c_id,
 				       struct lpwm_attr_single *config);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+extern void lpwm_interrupt_state_clear(void __iomem *base_reg);
+#endif
 
 
 /* lpwm fusa control register */

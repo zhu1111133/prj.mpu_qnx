@@ -49,7 +49,7 @@
     <title>3.17.4. Application Programming Interface (API)</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -337,7 +337,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
       
     
     </li>
@@ -534,7 +534,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -968,7 +989,8 @@ race time consumption</p></td>
 <tr class="row-odd"><td><p><strong>Parameters
 (in)</strong></p></td>
 <td><p>SensorId</p></td>
-<td></td>
+<td><p>Enumerate the actual
+sensor types</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters
 (inout)</strong></p></td>
@@ -1036,7 +1058,8 @@ Id[hex]</strong></p></td>
 <tr class="row-odd"><td><p><strong>Parameters
 (in)</strong></p></td>
 <td><p>SensorId</p></td>
-<td></td>
+<td><p>Enumerate the actual
+sensor types</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters
 (in)</strong></p></td>
@@ -1111,7 +1134,8 @@ Id[hex]</strong></p></td>
 <tr class="row-odd"><td><p><strong>Parameters
 (in)</strong></p></td>
 <td><p>SensorId</p></td>
-<td></td>
+<td><p>Enumerate the actual
+sensor types</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Parameters
 (inout)</strong></p></td>
@@ -1152,13 +1176,12 @@ via</strong></p></td>
 <tbody>
 <tr class="row-odd"><td><p><strong>Service
 Name</strong></p></td>
-<td><p>Pvt_ReportPower
-OnEventCallback</p></td>
+<td><p>Pvt_ReportPowerOnEventCallback</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
-<td><p>void Pvt_ReportPowerOn
-EventCallback
+<td><p>void
+Pvt_ReportPowerOnEventCallback
 (uint32 PowerSite)</p></td>
 <td></td>
 </tr>
@@ -1217,13 +1240,12 @@ via</strong></p></td>
 <tbody>
 <tr class="row-odd"><td><p><strong>Service
 Name</strong></p></td>
-<td><p>Pvt_ReportPower
-OffEventCallback</p></td>
+<td><p>Pvt_ReportPowerOffEventCallback</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
-<td><p>void Pvt_ReportPowerOff
-EventCallback
+<td><p>void
+Pvt_ReportPowerOffEventCallback
 (uint32 PowerSite)</p></td>
 <td></td>
 </tr>
@@ -1337,27 +1359,27 @@ via</strong></p></td>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>API Service called with wrong parameter</p></td>
+<tr class="row-even"><td><p>Passed-in parameter is null pointer</p></td>
 <td><p>PVT_E_PARAM_POINTER</p></td>
 <td><p>Development</p></td>
 <td><p>0x00</p></td>
 </tr>
-<tr class="row-odd"><td><p>API Service called with wrong parameter</p></td>
+<tr class="row-odd"><td><p>Passed-in SensorId is incorrect</p></td>
 <td><p>PVT_E_PARAM_SENSORID</p></td>
 <td><p>Development</p></td>
 <td><p>0x01</p></td>
 </tr>
-<tr class="row-even"><td><p>API Service called with wrong parameter</p></td>
+<tr class="row-even"><td><p>Passed-in Switch is off</p></td>
 <td><p>PVT_E_SENSOR_SWITCH</p></td>
 <td><p>Development</p></td>
 <td><p>0x02</p></td>
 </tr>
-<tr class="row-odd"><td><p>API Service called with wrong parameter</p></td>
+<tr class="row-odd"><td><p>Passed-in Sensor is not used to monitor</p></td>
 <td><p>PVT_E_PD_NO_ALARM</p></td>
 <td><p>Development</p></td>
 <td><p>0x03</p></td>
 </tr>
-<tr class="row-even"><td><p>API Service called with wrong parameter</p></td>
+<tr class="row-even"><td><p>Passed-in Sensor failed to set alarm</p></td>
 <td><p>PVT_E_PARAM_ALARM</p></td>
 <td><p>Development</p></td>
 <td><p>0x04</p></td>
@@ -1419,7 +1441,7 @@ via</strong></p></td>
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

@@ -7,6 +7,7 @@ Assumptions and Limitations
 - It is not supported to transmit data which exceeds the available buffer size of the used controller. Longer data has to be transmitted using the IP (Internet Protocol) and TCP (Transmission Control Protocol).
 - The length of a single received frame (including the 14-byte Ethernet frame header and the 4-byte FCS) must be less than or equal to the configured length of the RX buffer.
 - The module clock frequency is set to 300M and the PTP clock period is 20ns.
+- In the MCU sleep scenario, the SW and PHY peripherals will be powered off. Therefore, you need to stop ETH transmission before powering off.
 
 Dependencies
 ---------------------------------------------------------------------

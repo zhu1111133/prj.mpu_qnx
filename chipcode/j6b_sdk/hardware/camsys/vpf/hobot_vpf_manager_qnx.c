@@ -842,7 +842,7 @@ static int32_t hobot_vpf_device_node_init(struct hobot_vpf_dev *vpf_dev)
 #endif
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	vpf_dev->osdev.devno = MKDEV(0U, vpf_alloc_minor_number(vpf_dev));
-	vpf_dev->osdev.vpf_cdev.pool_attr.hi_water = 1U;
+	vpf_dev->osdev.vpf_cdev.pool_attr.hi_water = 6U;
 	snprintf(name, sizeof(name), "flow");
 	ret = qnx_drv_register_ops_unlocked(&vpf_dev->osdev.vpf_cdev, name, vpf_dev->osdev.devno, &hobot_vpf_manager_fops);
 	if (ret != 0) {

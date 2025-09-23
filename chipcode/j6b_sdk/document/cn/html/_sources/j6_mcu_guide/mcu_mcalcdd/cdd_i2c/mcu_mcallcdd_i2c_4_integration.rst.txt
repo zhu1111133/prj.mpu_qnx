@@ -7,8 +7,7 @@ EB 配置
 General 页面
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Config Variant & Post Build Variant Used
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1. Config Variant & Post Build Variant Used
 
 * 指示配置文件生成的时机是预编译生成、链接时生成还是编译后生成。有效配置项：
 
@@ -20,18 +19,20 @@ Config Variant & Post Build Variant Used
 .. image:: media/EB_01.png
     :align: center
 
-GeneralConfiguration
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2. GeneralConfiguration
+
 .. image:: media/EB_02.png
     :align: center
 
-* Provide I2c VersionInfo Api：是否提供I2c version Api
+* Provide I2c VersionInfo Api：是否提供I2c Version Api
 * I2c Development Error Detection：错误检测支持
 * I2c Enable User Mode Support：使能用户模式（预留宏）
-* I2cMulticoreSupport：多核支持
+* I2c Multicore Support：多核支持
+* I2c Dma Support：DMA支持
+* I2c Deadlock Inside Recovery Support：总线死锁后自动恢复支持
 
-I2cGlobalConfig
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+3. I2cGlobalConfig
+
 * 使用默认配置即可。如下图示例:
 
 .. image:: media/EB_03.png
@@ -42,7 +43,7 @@ I2cEcucPartitionRef 页面
 .. image:: media/EB_04.png
     :align: center
 
-* I2cEcucPartitionRef：Partition相关，暂时不关注
+* I2cEcucPartitionRef：与多核配置相关，参考 :ref:`I2c多核配置 <section-i2c-multicore>`.
 
 I2cChannel 页面
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -52,7 +53,7 @@ I2cChannel 页面
 * I2c Channel ID: 标识ID
 * I2c Hardware channel: 物理通道，对应每一个具体的I2C
 * I2c Master/Slave configuration: Master模式或Slave模式选择
-* I2c Address Mode：I2c地址模式选择，七位地址或十位地址
+* I2c Address Mode: I2c地址模式选择，七位地址或十位地址
 * I2c Speed Mode: 三种速率模式选择（目前驱动不支持HIGH SPEED模式）
 * I2c Slave Address : 如果是Slave模式，需要为其配置Slave地址，供其他Master通信
 
@@ -133,8 +134,13 @@ Memmap
 | I2C_STOP_SEC_VAR_INIT_UNSPECIFIED      |               |                         |
 +----------------------------------------+---------------+-------------------------+
 
+.. _section-i2c-multicore:
+
 多核支持
 ---------------------------------------------------------------------
+
+此功能依赖EcuC模块，请参考 :ref:`Resource及EcuC用户手册 <section-resource-ecuc>` 首先对该模块进行配置。
+
 I2C模块支持多核配置，可通过“I2cEcucPartionRef”配置引脚可映射的Ecuc分区。当启用多核时：
 
 - 在模块内部，将使用API I2c_GetCoreID()返回的CoreId来返回运行核Id；

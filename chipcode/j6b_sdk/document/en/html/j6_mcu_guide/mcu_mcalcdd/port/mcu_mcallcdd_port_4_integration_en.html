@@ -49,7 +49,7 @@
     <title>3.11.5. Integration Guide</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -428,7 +428,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
       
     
     </li>
@@ -530,7 +530,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -613,22 +634,32 @@
 <p>In NotUsedPortPin, you can configure the pull-up/down, direction, and voltage level for unused pins samely.</p>
 <p>In PortPps, you can configure whether PPS is enabled and select the PPS source.</p>
 <p>In PortPinPower, you can configure the operating voltage for certain pins, with options of 1.8V and 3.3V. Configuration is only supported for a group of pins, and the pins included in each group are explained in the interface.</p>
-<img alt="../../../_images/image219.png" class="align-center" src="../../../_images/image219.png"/>
+<img alt="../../../_images/image226.png" class="align-center" src="../../../_images/image226.png"/>
 </section>
 <section id="example-step-to-configure-a-pin">
 <h3 id="example-step-to-configure-a-pin"><span class="section-number">3.11.5.1.2. </span>Example: Step to configure a pin<a class="headerlink" href="#example-step-to-configure-a-pin" title="Link to this heading">¶</a></h3>
 <p>Click the PortContainer interface, where you can create multiple PortContainers to classify different types of pins.</p>
-<img alt="../../../_images/image810.png" class="align-center" src="../../../_images/image810.png"/>
+<img alt="../../../_images/image812.png" class="align-center" src="../../../_images/image812.png"/>
 <p>Each PortContainer can contain multiple PortPins. Each PortPin can be set on this interface, or you can enter the next interface by double-clicking the index.</p>
-<img alt="../../../_images/image99.png" class="align-center" src="../../../_images/image99.png"/>
+<img alt="../../../_images/image913.png" class="align-center" src="../../../_images/image913.png"/>
 <p>The most important item in the interface below is the PortPin Id setting, which is a software-defined ID. The reusable functions of this ID can be found in the table at the end of this chapter.</p>
-<p>One of the main functions of the PORT module is configuring the parameters of pins. This function is configured in the PortPin container. You can enable options such as Schmitt trigger, input, and voltage for pins by checking the corresponding boxes, or you can set the PortPin Id through strings. Parameters like Drive Strength and PullType can be selected from a list. ConfigType0 represents disabling Slew rate control, resulting in a shorter level transition time. ConfigType1 represents enabling Slew rate control, which results in a relatively longer level transition time, depending on the specific hardware design. The Drive Strength includes up to 16 levels, with higher numbers indicating better drive performance.</p>
+<img alt="../../../_images/image1010.png" class="align-center" src="../../../_images/image1010.png"/>
+<p>One of the main functions of the PORT module is to configure the parameters of pins, which is configured in the PortPin container:</p>
+<ol class="arabic simple">
+<li><p>The name corresponding to the PortPin Id can be customized in the container, and this name is only for description and does not play a role in the code;</p></li>
+<li><p>In the detailed configuration, you can check and set whether Schmitt enable, input enable, GPIO enable, input/output direction, and MUX mode are variable;</p></li>
+<li><p>In the detailed configuration, you can select the IO type(SDIO or GPIO), slew rate, drive strength, pull type, level direction, and default value through a list.</p></li>
+</ol>
+<p>Addendum:</p>
+<ul class="simple">
+<li><p>Slew Rate: Selecting ConfigType0 indicates non-enablement, with normal high and low level switching rates, meeting most scenarios; ConfigType1 indicates enablement, with faster high and low level switching, generally applicable to high-speed communication scenarios. Users can configure according to their own hardware solutions.</p></li>
+<li><p>The larger the number configured for Drive Strength, the stronger the driving capability. The difference in Drive Strength is primarily determined by the IO type. SDIO generally includes 16 levels, while GPIO generally includes 8 levels.</p></li>
+</ul>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
 <p>For all pins, setting direction and level is only meaningful and effective in Gpio mode.
 When the pin is multiplexed for other functions, such as CAN TX, CAN RX, or I2C SDA, the direction and level are determined by the corresponding functional module and do not need to be configured.</p>
 </div>
-<img alt="../../../_images/image107.png" class="align-center" src="../../../_images/image107.png"/>
 </section>
 </section>
 <section id="initialization-and-scheduling">
@@ -642,19 +673,19 @@ When the pin is multiplexed for other functions, such as CAN TX, CAN RX, or I2C 
 <p>The following sequence diagram is from AUTOSAR_SWS_PortDriver.pdf.</p>
 <section id="overall-configuration-of-ports">
 <h3 id="overall-configuration-of-ports"><span class="section-number">3.11.5.3.1. </span>Overall Configuration of Ports<a class="headerlink" href="#overall-configuration-of-ports" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image413.png" class="align-center" src="../../../_images/image413.png"/>
+<img alt="../../../_images/image416.png" class="align-center" src="../../../_images/image416.png"/>
 </section>
 <section id="set-the-direction-of-a-port-pin">
 <h3 id="set-the-direction-of-a-port-pin"><span class="section-number">3.11.5.3.2. </span>Set the direction of a Port Pin<a class="headerlink" href="#set-the-direction-of-a-port-pin" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image513.png" class="align-center" src="../../../_images/image513.png"/>
+<img alt="../../../_images/image515.png" class="align-center" src="../../../_images/image515.png"/>
 </section>
 <section id="refresh-the-direction-of-all-port-pins">
 <h3 id="refresh-the-direction-of-all-port-pins"><span class="section-number">3.11.5.3.3. </span>Refresh the direction of all Port Pins<a class="headerlink" href="#refresh-the-direction-of-all-port-pins" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image69.png" class="align-center" src="../../../_images/image69.png"/>
+<img alt="../../../_images/image612.png" class="align-center" src="../../../_images/image612.png"/>
 </section>
 <section id="change-the-mode-of-a-port-pin">
 <h3 id="change-the-mode-of-a-port-pin"><span class="section-number">3.11.5.3.4. </span>Change the mode of a Port Pin<a class="headerlink" href="#change-the-mode-of-a-port-pin" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image79.png" class="align-center" src="../../../_images/image79.png"/>
+<img alt="../../../_images/image713.png" class="align-center" src="../../../_images/image713.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -739,9 +770,9 @@ every reset.</p></td>
 <li><p>Reference at least one Ecuc partition in the list PortEcucPartitionRef</p></li>
 </ul>
 <p>To configure an Ecuc partition, you first need to add a partition in the Ecuc module at the following location.</p>
-<img alt="../../../_images/image204.png" class="align-center" src="../../../_images/image204.png"/>
+<img alt="../../../_images/image205.png" class="align-center" src="../../../_images/image205.png"/>
 <p>Then, add the corresponding partition in the PortEcucPartionRef of the PORT module. The example below adds Partition 0 and Partition 2.</p>
-<img alt="../../../_images/image2110.png" class="align-center" src="../../../_images/image2110.png"/>
+<img alt="../../../_images/image2112.png" class="align-center" src="../../../_images/image2112.png"/>
 </section>
 <section id="other">
 <h2 id="other"><span class="section-number">3.11.5.6. </span>Other<a class="headerlink" href="#other" title="Link to this heading">¶</a></h2>
@@ -1573,6 +1604,10 @@ every reset.</p></td>
 </tr>
 </tbody>
 </table>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>In the PIN_KEEP mode, the pin maintains its voltage level state before switching to the PIN_KEEP mode, and does not change with external factors. Currently, it is mainly used for power-related control of AON</p>
+</div>
 </section>
 </section>
 </section>
@@ -1624,7 +1659,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

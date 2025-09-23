@@ -16,6 +16,7 @@ ccflags-y += -I$(srctree)/../hobot-drivers/ion/
 ccflags-y += -I$(srctree)/../hobot-drivers/smmu/
 ccflags-y += -I$(srctree)/../hobot-drivers/global_time/
 ccflags-y += -I$(srctree)/../hobot-drivers/camsys/cam_subsys/
+ccflags-y += -I${srctree}/../hobot-drivers/kernel-dts/include/
 endif
 
 obj-$(CONFIG_HOBOT_CIM_JPLUS) += hobot_cim.o

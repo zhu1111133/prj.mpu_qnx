@@ -3,7 +3,8 @@ Overview
 
 Assumptions and Limitations
 ---------------------------------------------------------------------
-- A PWM driver module has 12 independent PWM channels.
+- A PWM driver module has 2 independent PWM channels.
+
 - Support two working modes: general operation mode (PWM pulse output), input capture mode.
 - The alignment of each PWM channel is optional, optional mode: center alignment mode or edge alignment mode.
 - The period and duty cycle of each PWM channel can be configured. The following restrictions mast be satisfied:
@@ -33,16 +34,17 @@ File List
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 * PWM Files:
 
-  - /McalCdd/Pwm/src/Pwm_Lld.c
-  - /McalCdd/Pwm/src/Pwm.c
-  - /McalCdd/Pwm/inc/Pwm_Lld.h
-  - /McalCdd/Pwm/inc/Pwm_Types.h
-  - /McalCdd/Pwm/inc/Pwm.h
+ * /McalCdd/Pwm/src/Pwm_Lld.c
+ * /McalCdd/Pwm/src/Pwm.c
+ * /McalCdd/Pwm/inc/Pwm_Lld.h
+ * /McalCdd/Pwm/inc/Pwm_Types.h
+ * /McalCdd/Pwm/inc/Pwm.h
 
-* PWM Generated Files:
 
-  - Config/McalCdd/gen/src/Pwm_PBCfg.c
-  - Config/McalCdd/gen/src/Pwm_PBCfg.h
+* PWM Generated Files (Taking j6b_onebox_evm as an example, determine the directory based on the specific module type.)
+
+ * Config/McalCdd/project_onebox_evm_6b/j6b_onebox_evm/output/include/Pwm_PBCfg.h
+ * Config/McalCdd/project_onebox_evm_6b/j6b_onebox_evm/output/src/Pwm_PBCfg.c
 
 
 File Relationship Diagram
@@ -62,8 +64,7 @@ The PWM module generates pulses with variable pulse width, allowing the selectio
 
 When the PWM channel is configured to PWM generation mode via software, it has the following main features:
 
-
-J6E has 1 PWM, and each PWM IP has 12 channels.
+J6B has 1 PWM, and each PWM IP has 2 channels.
 
 - Each channel is independent and supports IRQ request and DMA request.
 - Support hardware-triggered pulse output.

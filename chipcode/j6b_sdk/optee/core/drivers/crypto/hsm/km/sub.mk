@@ -2,7 +2,7 @@ incdirs-y += ../include/external
 incdirs-y += ../include/internal
 
 incdirs-y += ../ipc/inc
-incdirs-y += ../ipc/cfg
+incdirs-y += ../ipc/cfg/$(PLATFORM_FLAVOR)
 
 srcs-y += hsm_km_drv.c
 srcs-y += hsm_km_format.c

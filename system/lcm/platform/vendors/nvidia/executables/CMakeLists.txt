@@ -1,1 +1,0 @@
-add_subdirectory(driveos_shutdown_handler)

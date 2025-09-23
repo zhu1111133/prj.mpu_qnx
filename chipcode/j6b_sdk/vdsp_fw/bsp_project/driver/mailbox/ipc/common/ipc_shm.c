@@ -133,24 +133,29 @@ struct ipc_shm_priv {
 /* ipc shm private data */
 static struct ipc_shm_priv g_ipc_shm_priv_data[INS_ENABLE_NUM];
 
+static void ipc_shm_channel_lock_init(struct ipc_shm_channel *ch)
+{
+#ifdef IPC_SHM_CHN_MUTEX
+			osal_mutex_init(&ch->chn_send_mutex);
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
+			osal_spin_init(&ch->chn_send_spinlock);
+			osal_spin_init(&ch->chn_release_spinlock);
+			osal_spin_init(&ch->chn_acquire_spinlock);
+#elif defined(IPC_XOS) || defined(IPC_FREERTOS)
+			osal_mutex_init(&ch->chn_release_mutex);
+			osal_mutex_init(&ch->chn_acquire_mutex);
+#endif
+#endif
+}
+
 void ipc_shm_mutex_init(void)
 {
 	for (int32_t i = 0; i < INS_ENABLE_NUM; i++) {
 		for (int32_t j = 0; j < MAX_NUM_CHAN_PER_INSTANCE; j++) {
-#ifdef IPC_SHM_CHN_MUTEX
-#if defined (IPC_LINUX_KERNEL)
-			osal_spin_init(&g_ipc_shm_priv_data[i].channels[j].chn_send_spinlock);
-			osal_spin_init(&g_ipc_shm_priv_data[i].channels[j].chn_release_spinlock);
-			osal_spin_init(&g_ipc_shm_priv_data[i].channels[j].chn_acquire_spinlock);
-#elif defined(IPC_XOS) || defined(IPC_FREERTOS)
-			osal_mutex_init(&g_ipc_shm_priv_data[i].channels[j].chn_send_mutex);
-			osal_mutex_init(&g_ipc_shm_priv_data[i].channels[j].chn_release_mutex);
-			osal_mutex_init(&g_ipc_shm_priv_data[i].channels[j].chn_acquire_mutex);
-#endif
-#endif
+			ipc_shm_channel_lock_init(&g_ipc_shm_priv_data[i].channels[j]);
 		}
 #ifdef IPC_SHM_CHN_MUTEX
-#if defined (IPC_LINUX_KERNEL)
+#if defined (IPC_LINUX_KERNEL) || defined(__QNX__)
 	osal_spin_init(&g_ipc_shm_priv_data[i].ins_shm_spinlock);
 #endif
 	osal_mutex_init(&g_ipc_shm_priv_data[i].ins_shm_mutex);
@@ -911,6 +916,8 @@ static int32_t init_instance_shm(int32_t instance,
 		for(;i >= 0; i--) {
 			memset(&g_ipc_shm_priv_data[instance].channels[i], 0x0,
 				sizeof(g_ipc_shm_priv_data[instance].channels[i]));
+			/*Restore the lock to its initial state.*/
+			ipc_shm_channel_lock_init(&g_ipc_shm_priv_data[instance].channels[i]);
 		}
 #ifdef IPC_SHM_INS_MUTEX
 		osal_mutex_unlock(ins_shm_mutex);

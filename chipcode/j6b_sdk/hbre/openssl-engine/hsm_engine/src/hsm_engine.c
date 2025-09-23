@@ -83,6 +83,7 @@ static int hsm_engine_bind(ENGINE *e)
 		|| (ENGINE_set_digests(e, hsm_engine_digests) == 0)
 		|| (ENGINE_set_pkey_meths(e, hsm_engine_pkeys) == 0)
 		|| (ENGINE_set_pkey_asn1_meths(e, hsm_engine_pkey_asn1_meths) == 0)
+		|| (ENGINE_set_flags(e, ENGINE_FLAGS_NO_REGISTER_ALL) == 0)
 		|| (ENGINE_set_load_pubkey_function(e, hsm_engine_load_pubkey) == 0)
 		|| (ENGINE_set_load_privkey_function(e, hsm_engine_load_privkey) == 0)) {
 		Log_Error("Hsm engine bind fail\n");

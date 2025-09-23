@@ -27,12 +27,15 @@ ln -sf /root/.local/build-python3-env ~/.local/
 pre-commit install
 pre-commit install --hook-type commit-msg
 
+# Install repository based python packages
+uv pip install --no-deps --no-build-isolation --offline \
+    --editable "./tools/taco_mpu"
+
 # Activate python environment for build and do conan login
 source /root/.local/build-python3-env/bin/activate
-if [ "$CONAN_HOME" = "~/.conan2" ]; then
-    CONAN_HOME=${HOME}/.conan2 ${SCRIPTDIR}/setup_conan.sh
-else
-    ${SCRIPTDIR}/setup_conan.sh
-fi
 
+# replace '~' by $HOME in CONAN_USER_HOME and CONAN_HOME
+CONAN_USER_HOME="${CONAN_USER_HOME/#\~/$HOME}"
+CONAN_HOME="${CONAN_HOME/#\~/$HOME}"
 
+${SCRIPTDIR}/setup_conan.sh

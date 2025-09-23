@@ -49,7 +49,7 @@
     <title>3.8. GPT用户手册</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -381,7 +381,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource及EcuC用户手册</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
       
     
     </li>
@@ -483,7 +483,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -545,11 +566,11 @@
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#gptchannelmode">3.8.3.3.2.2. 参数: GptChannelMode</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#gptchanneltickvaluemax">3.8.3.3.2.3. 参数: GptChannelTickValueMax</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#gptnotification">3.8.3.3.2.4. 参数: GptNotiﬁcation</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#reference-gptchannelecucpartitionref">3.8.3.3.2.5. Reference: GptChannelEcucPartitionRef</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#container-gpthwinstances">3.8.3.3.2.6. Container: GptHwInstances</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#gptchannelecucpartitionref">3.8.3.3.2.5. 引用: GptChannelEcucPartitionRef</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#gpthwinstances">3.8.3.3.2.6. 容器: GptHwInstances</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#gpthwinstance">3.8.3.3.2.7. 参数: GptHwInstance</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#container-gpthwchannels">3.8.3.3.2.8. Container: GptHwChannels</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#gpthwchannels">3.8.3.3.2.9. 参数: GptHwChannels</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#gpthwchannels">3.8.3.3.2.8. 容器: GptHwChannels</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#id6">3.8.3.3.2.9. 参数: GptHwChannels</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#gptconfigurationofoptapiservices">3.8.3.3.2.10. 容器： GptConﬁgurationOfOptApiServices</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#gptdeinitapi">3.8.3.3.2.11. 参数: GptDeinitApi</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#gptenabledisablenotificationapi">3.8.3.3.2.12. 参数: GptEnableDisableNotiﬁcationApi</a></li>
@@ -562,9 +583,8 @@
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#gptdriverconfiguration">3.8.3.3.3. 容器： GptDriverConﬁguration</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#gptdeverrordetect">3.8.3.3.3.1. 参数: GptDevErrorDetect</a></li>
 <li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#gptpredeftimer100us32bitenable">3.8.3.3.3.2. 参数: GptPredefTimer100us32bitEnable</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#gptmulticoresupport">3.8.3.3.3.3. 参数: GptMulticoreSupport</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#gptpredeftimer1usenablinggrade">3.8.3.3.3.4. 参数: GptPredefTimer1usEnablingGrade</a></li>
-<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#reference-gptecucpartitionref">3.8.3.3.3.5. Reference: GptEcucPartitionRef</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#gptpredeftimer1usenablinggrade">3.8.3.3.3.3. 参数: GptPredefTimer1usEnablingGrade</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#gptecucpartitionref">3.8.3.3.3.4. 引用: GptEcucPartitionRef</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_gpt_2_configuration.html#commonpublishedinfomation">3.8.3.3.4. 容器： CommonPublishedInfomation</a><ul>

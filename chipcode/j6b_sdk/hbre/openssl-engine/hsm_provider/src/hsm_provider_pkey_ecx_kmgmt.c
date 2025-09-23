@@ -119,6 +119,8 @@ static void ecx_free(void *ecxkey)
     HSM_ECX_KEY *key = (HSM_ECX_KEY *)ecxkey;
     if (NULL != key->hsm_ecx.eddsa_ctx.eddsa_context) {
         OPENSSL_free(key->hsm_ecx.eddsa_ctx.eddsa_context);
+        key->hsm_ecx.eddsa_ctx.eddsa_context = NULL;
+        key->hsm_ecx.eddsa_ctx.eddsa_context_len = 0;
     }
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     ossl_ecx_key_free(ecxkey);
@@ -143,8 +145,112 @@ static int ecx_match(const void *keydata1, const void *keydata2, int selection)
     return ok;
 }
 
+/**
+ * @NO{S06EXXCXXU}
+ * @ASIL{QM}
+ * @brief Ecx import key
+ *
+ * @param[in] keydata: The data of ley
+ * @param[in] selection: The key selection
+ * @param[in] params: The input params
+ *
+ * @retval 1: success* @retval others: fail
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int ecx_import(void *keydata, int selection, const OSSL_PARAM params[])
 {
+    const OSSL_PARAM *p;
+    size_t max_len = 1024;
+    size_t sz = 0;
+    void *vp = NULL;
+
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    HSM_ECX_KEY *key = (HSM_ECX_KEY *)keydata;
+    if (keydata == NULL) {
+        return 0;
+    }
+
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_PRIV_KEY);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(&key->hsm_ecx.keyid, vp, sz);
+        free_vp(&vp);
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_GROUP_NAME);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(key->group_name, vp, sz);
+        key->gname_set = 1;
+        free_vp(&vp);
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_DIGEST);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(key->dgst, vp, sz);
+        key->dgst_set = 1;
+        free_vp(&vp);
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_HSM_EDDSA_CONTEXT);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, (void **)&key->hsm_ecx.eddsa_ctx.eddsa_context, max_len,
+                    (size_t *)&key->hsm_ecx.eddsa_ctx.eddsa_context_len)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_HSM_EDDSA_PHFLAG);
+    if (p != NULL) {
+        size_t ph_flag;
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_size_t(p, &ph_flag)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0    ;
+        }
+        //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+        key->hsm_ecx.eddsa_ctx.ph_flag = ph_flag;
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_PUB_KEY);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(&key->hsm_ecx.peer_keyid, vp, sz);
+        free_vp(&vp);
+    }
+
     return 1;
 }
 
@@ -160,7 +266,11 @@ static int ecx_export(void *keydata, int selection, OSSL_CALLBACK *param_cb,
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static const OSSL_PARAM ecx_key_types[] = {
     OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_PRIV_KEY, NULL, 0),
-    OSSL_PARAM_utf8_string(OSSL_PKEY_PARAM_PROPERTIES, NULL, 0),
+    OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_GROUP_NAME, NULL, 0),
+    OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_DIGEST, NULL, 0),
+    OSSL_PARAM_octet_string(OSSL_HSM_EDDSA_CONTEXT, NULL, 0),
+    OSSL_PARAM_size_t(OSSL_HSM_EDDSA_PHFLAG, NULL),
+    OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_PUB_KEY, NULL, 0),
     OSSL_PARAM_END
 };
 /**
@@ -212,7 +322,6 @@ static int ecx_get_params(void *key, OSSL_PARAM params[])
 static const OSSL_PARAM *ecx_gettable_params(void *provctx)
 {
     static const OSSL_PARAM gettable_params[] = {
-        OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_PRIV_KEY, NULL, 0),
         OSSL_PARAM_END
     };
     return gettable_params;
@@ -226,11 +335,6 @@ static int ecx_set_params(void *keydata, const OSSL_PARAM params[])
 static const OSSL_PARAM *ecx_settable_params(void *provctx)
 {
     static const OSSL_PARAM settable_params[] = {
-        OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_PRIV_KEY, NULL, 0),
-        OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_GROUP_NAME, NULL, 0),
-        OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_DIGEST, NULL, 0),
-        OSSL_PARAM_octet_string(OSSL_HSM_EDDSA_CONTEXT, NULL, 0),
-        OSSL_PARAM_size_t(OSSL_HSM_EDDSA_PHFLAG, NULL),
         OSSL_PARAM_END
     };
     return settable_params;
@@ -322,6 +426,7 @@ static int ecx_gen_set_params(void *genctx, const OSSL_PARAM params[])
         }
         //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
 	    memcpy(gctx->group_name, vp, sz);
+        gctx->gname_set = 1;
         free_vp(&vp);
     }
     p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_DIGEST);
@@ -358,6 +463,18 @@ static int ecx_gen_set_params(void *genctx, const OSSL_PARAM params[])
         //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
         gctx->eddsa_ctx.ph_flag = ph_flag;
     }
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_PUB_KEY);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(&gctx->peer_keyid, vp, sz);
+        free_vp(&vp);
+    }
 
     return 1;
 }
@@ -380,11 +497,17 @@ static int ecx_gen_set_params(void *genctx, const OSSL_PARAM params[])
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static const OSSL_PARAM *ecx_gen_settable_params(ossl_unused void *genctx,
                                                  ossl_unused void *provctx)
 {
     static OSSL_PARAM settable[] = {
         OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_PRIV_KEY, NULL, 0),
+        OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_GROUP_NAME, NULL, 0),
+        OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_DIGEST, NULL, 0),
+        OSSL_PARAM_octet_string(OSSL_HSM_EDDSA_CONTEXT, NULL, 0),
+        OSSL_PARAM_size_t(OSSL_HSM_EDDSA_PHFLAG, NULL),
+        OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_PUB_KEY, NULL, 0),
         OSSL_PARAM_END
     };
     return settable;
@@ -408,11 +531,16 @@ static const OSSL_PARAM *ecx_gen_settable_params(ossl_unused void *genctx,
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int key_gen_context_init(HSM_ECX_KEY *key, struct hsm_ecx_gen_ctx *gctx)
 {
     key->hsm_ecx.keyid = gctx->keyid;
+    key->hsm_ecx.peer_keyid = gctx->peer_keyid;
 
-	memcpy(key->group_name, gctx->group_name, sizeof(gctx->group_name));
+    if (gctx->gname_set) {
+        key->gname_set = 1;
+	    memcpy(key->group_name, gctx->group_name, sizeof(gctx->group_name));
+    }
 
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
     if (gctx->eddsa_ctx.eddsa_context_len > 0) {
@@ -468,6 +596,7 @@ static void *ecx_gen(void *genctx, OSSL_CALLBACK *cb, void *cbarg)
 
     ret = key_gen_context_init(key, gctx);
 	if (ret != 1) {
+        OPENSSL_free(key);
 		Log_Error("[%s:%d] init key gen init fail with error code 0x%x\n", __func__, __LINE__, ret);
         //coverity[misra_c_2012_rule_22_1_violation:SUPPRESS], ## violation reason SYSSW_V_22.1_01
 		return NULL;
@@ -498,6 +627,8 @@ static void ecx_gen_cleanup(void *genctx)
     struct hsm_ecx_gen_ctx *gctx = (struct hsm_ecx_gen_ctx *)genctx;
     if (NULL != gctx->eddsa_ctx.eddsa_context) {
         OPENSSL_free(gctx->eddsa_ctx.eddsa_context);
+        gctx->eddsa_ctx.eddsa_context = NULL;
+        gctx->eddsa_ctx.eddsa_context_len = 0;
     }
     OPENSSL_free(gctx);
 }

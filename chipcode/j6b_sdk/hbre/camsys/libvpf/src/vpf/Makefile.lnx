@@ -44,7 +44,8 @@ else
 	CFLAGS += -DCONFIG_HOBOT_CHIP_J5
 endif
 
-SRCS = $(wildcard *.c)
+EXCLUDE_SRC_FILES = hbn_vpf_interface_qnx_legacy.c
+SRCS = $(filter-out $(EXCLUDE_SRC_FILES), $(wildcard *.c))
 SRCS += $(wildcard ./utils/*.c)
 
 ifeq ($(BUILD_X5),y)

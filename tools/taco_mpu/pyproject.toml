@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=60", "wheel>=0.37"]
+build-backend = "setuptools.build_meta"
+
+[project]
+authors = [
+  { name = "Samuel Krust", email = "samuel.krust@de.bosch.com" },
+  { name = "Daniel Hanselmann", email = "daniel.hanselmann@de.bosch.com" },
+  { name = "Manuel Metzger", email = "manuel.metzger@de.bosch.com" },
+  { name = "Domingos Araujo", email = "domingos.araujo@pt.bosch.com" },
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "License :: Other/Proprietary License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+]
+description = "Taco MPC4 Package"
+name = "taco_mpu"
+requires-python = ">=3.10,<3.13"
+version = "0.1.0"
+
+[project.license]
+text = "@copyright (c) 2025 by Robert Bosch GmbH. All rights reserved."
+
+[project.scripts]
+taco = "taco_mpu:taco_cli"
+
+[tool.poetry.dependencies]
+python = ">=3.10,<3.13"
+taco = "*"
+junitparser = "*"
+click = "*"
+generic-sphinx-extractor = "*"
+python-jenkins = "*"
+azure-devops = "*"

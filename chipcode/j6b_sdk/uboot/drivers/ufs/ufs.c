@@ -41,6 +41,9 @@
 /* Query request timeout */
 #define QUERY_REQ_TIMEOUT 1500 /* 1.5 seconds */
 
+/* Read and Write request timeout */
+#define RW_REQ_TIMEOUT 10000 /* 10 seconds */
+
 /* maximum timeout in ms for a general UIC command */
 #define UFS_UIC_CMD_TIMEOUT	1000
 /* NOP OUT retries waiting for NOP IN response */
@@ -819,7 +822,7 @@ static int ufshcd_send_command(struct ufs_hba *hba, unsigned int task_tag)
 		enabled_intr_status = intr_status & hba->intr_mask;
 		ufshcd_writel(hba, intr_status, REG_INTERRUPT_STATUS);
 
-		if (get_timer(start) > QUERY_REQ_TIMEOUT) {
+		if (get_timer(start) > RW_REQ_TIMEOUT) {
 			dev_err(hba->dev,
 				"Timedout waiting for UTP response\n");
 

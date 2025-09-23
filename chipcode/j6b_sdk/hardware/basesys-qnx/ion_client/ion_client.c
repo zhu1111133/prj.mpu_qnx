@@ -33,6 +33,10 @@
 static pthread_mutex_t g_smmu_init_mutex = PTHREAD_MUTEX_INITIALIZER;
 #endif
 
+#define ION_ISP_RAW_BUFFER_MASK		26
+#define ION_ISP_STAT_BUFFER_MASK	27
+
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static int32_t g_smmu_init_flag = 0;
 
 struct ion_platform_heap {
@@ -1241,6 +1245,7 @@ struct ion_handle *ion_alloc(struct ion_client *client, size_t len,
 	int64_t prot = (int64_t)((uint32_t)PROT_READ | (uint32_t)PROT_WRITE);
 	int64_t pool_flag = 0;
 	size_t align_size;
+	uint32_t type = 0;
 
 	align_size = ALIGN(len, SZ_64K);
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -1271,6 +1276,26 @@ struct ion_handle *ion_alloc(struct ion_client *client, size_t len,
 		flags = flags | (uint64_t)HB_MEM_USAGE_MAP_UNINITIALIZED;
 	}
 	#endif
+
+	type = (flags >> ION_MEM_TYPE_BIT_SHIFT) & (uint32_t)ION_MEM_TYPE_MASK;
+	switch(type) {
+		case ION_ISP_RAW_BUFFER_MASK:
+			flags = flags & ~((uint32_t)ION_ISP_RAW_BUFFER_MASK << ION_MEM_TYPE_BIT_SHIFT);
+			flags = flags | ((uint32_t)ION_MEM_TYPE_ISP << ION_MEM_TYPE_BIT_SHIFT);
+			MEMLOG(TRACE, "%s <%s:%d> change flags from ION_ISP_RAW_BUFFER_MASK to ION_MEM_TYPE_ISP :0x%x\n",
+				CDTAG, __FUNCTION__, __LINE__, flags);
+			break;
+		case ION_ISP_STAT_BUFFER_MASK:
+			flags = flags & ~((uint32_t)ION_ISP_STAT_BUFFER_MASK << ION_MEM_TYPE_BIT_SHIFT);
+			flags = flags | ((uint32_t)ION_MEM_TYPE_ISP << ION_MEM_TYPE_BIT_SHIFT);
+			MEMLOG(TRACE, "%s <%s:%d> change flags from ION_ISP_STAT_BUFFER_MASK to ION_MEM_TYPE_ISP :0x%x\n",
+				CDTAG, __FUNCTION__, __LINE__, flags);
+			break;
+		default:
+			//do nothing
+			break;
+	}
+
 	usage_flags |= (uint64_t)ion_flag_to_hbmem_flag(flags, heap_id_mask, pool_flag, prot);
 	usage_flags |= ion_client_align_to_usage_flags((uint32_t)align);
 
@@ -1609,10 +1634,14 @@ static dma_addr_t hobot_smmu_get_static_mapping(struct smmu_client *p_smmu_clien
 	for(i = 0; (uint32_t)i < p_smmu_client->mapping_entries_num; i++) {
 		if ((phys >= p_smmu_client->entries[i].fixed_paddr) &&
 			(phys < (p_smmu_client->entries[i].fixed_paddr + p_smmu_client->entries[i].mapping_len))) {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+			vaddr = phys - p_smmu_client->entries[i].fixed_paddr + p_smmu_client->entries[i].fixed_vaddr;
+#else
 			if (((phys + size) > p_smmu_client->entries[i].fixed_paddr) &&
 				((phys + size) <= (p_smmu_client->entries[i].fixed_paddr + p_smmu_client->entries[i].mapping_len))) {
 				vaddr = phys - p_smmu_client->entries[i].fixed_paddr + p_smmu_client->entries[i].fixed_vaddr;
 			}
+#endif
 		}
 	}
 
@@ -2632,6 +2661,7 @@ static int32_t hobot_iommu_mapping_info_get(struct smmu_client *client,
 	int32_t index = 0;
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_02
 	store_entries = (struct smmu_fixed_map_entry *)osal_malloc(sizeof(struct smmu_fixed_map_entry) * HOBOT_MAX_CFG_REG_NUM);
 	if (store_entries == NULL) {
 		MEMLOG(ERR, "%s <%s:%d> Fail to alloc fixed map entry memory!\n",
@@ -2640,6 +2670,7 @@ static int32_t hobot_iommu_mapping_info_get(struct smmu_client *client,
 	}
 
 	//get device node
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	dev_node = hobot_smmu_get_device_by_base(client_dev_info[0][0]);
 	if (IS_ERR_OR_NULL(dev_node)) {
 		//use default config
@@ -2657,6 +2688,7 @@ static int32_t hobot_iommu_mapping_info_get(struct smmu_client *client,
 		return -EINVAL;
 	}
 
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	of_property_for_each_u32(ref_np, "reg_cfg", prop, cur_ptr, reg_value) {
 		reg_val[index] = reg_value;
 		index++;
@@ -2668,6 +2700,7 @@ static int32_t hobot_iommu_mapping_info_get(struct smmu_client *client,
 	}
 
 	for (i = 0; i < HOBOT_MAX_CFG_REG_NUM; i++) {
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		store_entries[i].fixed_vaddr = (uint64_t)((uint32_t)i << HOBOT_PHY_PTE_SHIFT);
 		store_entries[i].fixed_paddr = (uint64_t)reg_val[i] << (uint64_t)HOBOT_PHY_PTE_SHIFT;
 		store_entries[i].mapping_len = (uint64_t)HOBOT_MIN_SECTION_SIZE;
@@ -2855,6 +2888,7 @@ SMMU_CLINET_OUT1:
 	return (struct smmu_client *)ERR_PTR(-EFAULT); 
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 void smmu_client_destroy(struct smmu_client *p_smmu_client)
 {

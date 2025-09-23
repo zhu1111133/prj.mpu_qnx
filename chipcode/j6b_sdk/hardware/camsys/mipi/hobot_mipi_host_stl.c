@@ -1618,10 +1618,12 @@ static int32_t mipi_host_fusa_interrupt(struct mipi_csi_stl_priv *stl, uint32_t 
 			if (env->cb_errvalid != 0U) {
 				mipi_csi_stli_failsend(stl, ESTL_MipiHostIntInvalidErr, env->cb_errcode,
 					payload, (uint32_t)sizeof(payload));
+				mipi_csi_stli_succsend(stl, ESTL_MipiHostIntInvalidErr, env->cb_errcode);
 				env->cb_errvalid = 0U;
 			} else {
 				mipi_csi_stli_failsend(stl, ESTL_MipiHostIntInvalidErr, 0U,
 					payload, (uint32_t)sizeof(payload));
+				mipi_csi_stli_succsend(stl, ESTL_MipiHostIntInvalidErr, 0U);
 			}
 		} else {
 			if (mipi_host_fusa_sanity_idle_check(stl, icnt, fatal) == 0){
@@ -1652,6 +1654,7 @@ static int32_t mipi_host_fusa_interrupt(struct mipi_csi_stl_priv *stl, uint32_t 
 				} else {
 					mipi_csi_stli_failsend(stl, ESTL_MipiHostIntFatalErr, 0U,
 						payload, (uint32_t)sizeof(payload));
+					mipi_csi_stli_succsend(stl, ESTL_MipiHostIntFatalErr, 0U);
 				}
 
 				mipi_host_ipi_auto_ignore(stl, icnt, fatal);

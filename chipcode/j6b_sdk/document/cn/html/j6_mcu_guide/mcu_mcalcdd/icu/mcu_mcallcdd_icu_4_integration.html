@@ -49,7 +49,7 @@
     <title>3.9.5. 集成指导</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -403,7 +403,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource及EcuC用户手册</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
       
     
     </li>
@@ -505,7 +505,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -554,6 +575,35 @@
             
   <section id="id1">
 <h1 id="j6-mcu-guide-mcu-mcalcdd-icu-mcu-mcallcdd-icu-4-integration--page-root"><span class="section-number">3.9.5. </span>集成指导<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-icu-mcu-mcallcdd-icu-4-integration--page-root" title="Link to this heading">¶</a></h1>
+<ul>
+<li><p>GPIO模式支持的场景如下:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>上升沿检测</p></li>
+<li><p>下降沿检测</p></li>
+<li><p>双边沿检测</p></li>
+<li><p>边沿计数 (需要中断, 计数值0 - 4294967295循环)</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>PWM模式支持的场景如下:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>边沿时间戳测量 (dma模式需要保证buffer首地址64字节对齐)</p></li>
+<li><p>占空比和周期测量</p></li>
+<li><p>边沿计数 (不需要中断, 计数值0-65535循环)</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>测量PWM 占空比需要在中断里读取电平状态, 从而判断边沿类型, 因此icu中断需要响应及时, 否则会导致边沿类型判断错误, 导致占空比测量反转。</p></li>
+<li><p>PWM测量周期、占空比和时间戳单位都是tick count,</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">tick的频率</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">时钟源频率</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">分频系数</span>
+<span class="nl">j6b</span><span class="p">:</span><span class="w"> </span><span class="n">时钟源频率</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">200</span><span class="n">M</span>
+</pre></div>
+</div>
+<p>分频系数在eb中配置, 分频系数 = 配置的分频系数 + 1:</p>
+<img alt="../../../_images/clock_div.png" class="align-center" src="../../../_images/clock_div.png"/>
 <section id="id2">
 <h2 id="id2"><span class="section-number">3.9.5.1. </span>时序图<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <p>下面显示了使用Icu模块的一些时序图:</p>

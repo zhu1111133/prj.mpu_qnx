@@ -49,7 +49,7 @@ static int bpu_smmu_clk_on(struct hb_scmi_server *scmi_server)
 
 	return 0;
 }
-
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
 void *scmi_mb_main(void *args)
 {
 	scmi_server_init(SCMI_MB_DEV_NAME, SCMI_MB_DRV_COMPATIBLE, bpu_smmu_clk_on);

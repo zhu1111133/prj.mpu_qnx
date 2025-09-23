@@ -1929,7 +1929,7 @@ int32_t camera_sensor_init(sensor_info_t *sen_if)
 		}
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 		des_if = (deserial_info_t *)sen_if->deserial_info;
-		if ((des_if != NULL) && ((des_if->deserial_attr & BIT(5)) != 0U)) {
+		if ((des_if != NULL) && ((des_if->deserial_attr & DES_ATTR_MCU_INIT_ENABLE) != 0U)) {
 			is_mcu_init = camera_sensor_dev_get_mcu_init_flag(sen_if);
 			cam_info("sensor%d %s:get_mcu_init_flag %d\n", sindex, sname, is_mcu_init);
 			/* do init */

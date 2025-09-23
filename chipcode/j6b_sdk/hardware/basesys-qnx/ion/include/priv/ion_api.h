@@ -82,17 +82,15 @@ enum ion_heap_type {
 #define TYPED_MEMORY_INLINE_ECC		"/memory/below4G/system"
 #define TYPED_MEMORY_DMA_EX			"/memory/below4G/system"
 //以上路径需要check
-#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
+
 #define TYPED_MEMORY_CARVEOUT		"/memory/ram/ion_carveout"
 #define TYPED_MEMORY_CUSTOM 		"/memory/below4G/sram"
 #define TYPED_MEMORY_CMA 			"/memory/ram/ion_cma"
 #define TYPED_MEMORY_CMA_RESERVED 	"/memory/ram/ion_reserved"
-#else
-#define TYPED_MEMORY_CARVEOUT		"/memory/below4G/ram/ion_carveout"
-#define TYPED_MEMORY_CUSTOM 		"/memory/below4G/sram"
-#define TYPED_MEMORY_CMA 			"/memory/below4G/ram/ion_cma"
-#define TYPED_MEMORY_CMA_RESERVED 	"/memory/below4G/ram/ion_reserved"
-#endif
+#define TYPED_MEMORY_CARVEOUT_ALIAS			"/memory/below4G/ram/ion_carveout"
+#define TYPED_MEMORY_CMA_ALIAS 				"/memory/below4G/ram/ion_cma"
+#define TYPED_MEMORY_CMA_RESERVED_ALIAS 	"/memory/below4G/ram/ion_reserved"
+
 
 //将hardware/minsys-qnx/startup/lib/public/aarch64/hobot_j6e.h
 //里的内容直接拷贝过来，不要包含其头文件。因为下面的宏被编译宏控制，

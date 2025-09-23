@@ -49,7 +49,7 @@
     <title>3.8.2. 概览</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -401,7 +401,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource及EcuC用户手册</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
       
     
     </li>
@@ -503,7 +503,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -576,21 +597,27 @@
 <li><p>McalCdd\Gpt\inc\Gpt_Types.h</p></li>
 <li><p>McalCdd\Gpt\inc\Gpt.h</p></li>
 <li><p>McalCdd\Gpt\src\Gpt.c</p></li>
-<li><p>Config\McalCdd\gen\inc\Gpt_Cfg.h</p></li>
-<li><p>Config\McalCdd\gen\inc\Gpt_PBcfg.h</p></li>
-<li><p>Config\McalCdd\gen\src\Gpt_PBcfg.c</p></li>
+<li><p>Config\McalCdd\gen\Gpt\inc\Gpt_Cfg.h</p></li>
+<li><p>Config\McalCdd\gen\Gpt\inc\Gpt_PBcfg.h</p></li>
+<li><p>Config\McalCdd\gen\Gpt\src\Gpt_PBcfg.c</p></li>
 </ul>
+<p>gen目录名称会根据实际调整</p>
 </section>
 <section id="id6">
 <h3 id="id6"><span class="section-number">3.8.2.3.2. </span>文件关系图<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image04.png" class="align-center" src="../../../_images/image04.png"/>
+<img alt="../../../_images/image05.png" class="align-center" src="../../../_images/image05.png"/>
 </section>
 </section>
 <section id="id7">
 <h2 id="id7"><span class="section-number">3.8.2.4. </span>描述<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
-<p>S01E10 GPT子系统用于向其他驱动模块和BSW层提供timer定时计数的功能。
-有部分GPT硬件资源被系统模块占用，用户不可配。</p>
-<img alt="../../../_images/image118.png" class="align-center" src="../../../_images/image118.png"/>
+<p>GPT子系统用于向其他驱动模块和BSW层提供timer定时计数的功能。</p>
+<p>有部分GPT硬件资源被系统模块占用，用户不可配，其中：</p>
+<ol class="arabic simple">
+<li><p>Instance0的Channel0-1用于PredefTimer；Channel2用于PMIC WDG；Channel3用于STBM；</p></li>
+<li><p>Instance1的Channel0-1用于内部WDG；</p></li>
+<li><p>如果需要使用Adc toggle，在GPT EB申请固定通道，并调用GPT的ADC toggle接口即可。</p></li>
+</ol>
+<img alt="../../../_images/image117.png" class="align-center" src="../../../_images/image117.png"/>
 </section>
 </section>
 

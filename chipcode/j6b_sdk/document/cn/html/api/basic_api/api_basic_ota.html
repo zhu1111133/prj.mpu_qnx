@@ -46,10 +46,10 @@
   
   
   
-    <title>1.5. J6X OTA API介绍</title>
+    <title>1.6. J6X OTA API介绍</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -65,8 +65,8 @@
     <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="1.6. Boardinfo API 介绍" href="api_basic_boardinfo.html" />
-    <link rel="prev" title="1.4. Hbmem API" href="api_basic_hbmem.html" />
+    <link rel="next" title="1.7. Boardinfo API 介绍" href="api_basic_boardinfo.html" />
+    <link rel="prev" title="1.5. Hbmem API" href="api_basic_hbmem.html" />
   
    
 
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 1.5. J6X OTA API介绍 </span>
+          <span class="md-header-nav__topic"> 1.6. J6X OTA API介绍 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -253,7 +253,14 @@
     <li class="md-nav__item">
     
     
-      <a href="api_basic_hbmem.html" class="md-nav__link">1.4. Hbmem API</a>
+      <a href="api_basic_Security_API.html" class="md-nav__link">1.4. Security API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_basic_hbmem.html" class="md-nav__link">1.5. Hbmem API</a>
       
     
     </li>
@@ -261,49 +268,49 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.5. J6X OTA API介绍 </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.6. J6X OTA API介绍 </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">1.5. J6X OTA API介绍</a>
+      <a href="#" class="md-nav__link md-nav__link--active">1.6. J6X OTA API介绍</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#api-basic-api-api-basic-ota--page-root" class="md-nav__link">1.5. J6X OTA API介绍</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#api-basic-api-api-basic-ota--page-root" class="md-nav__link">1.6. J6X OTA API介绍</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.5.1. 动态库接口错误码列表</a>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.6.1. 动态库接口错误码列表</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-list" class="md-nav__link">1.5.2. Interface List</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#interface-list" class="md-nav__link">1.6.2. Interface List</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#interface-otainitlib" class="md-nav__link">1.5.2.1. Interface:  otaInitLib</a>
+        <li class="md-nav__item"><a href="#interface-otainitlib" class="md-nav__link">1.6.2.1. Interface:  otaInitLib</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otadeinitlib" class="md-nav__link">1.5.2.2. Interface:  otaDeinitLib</a>
+        <li class="md-nav__item"><a href="#interface-otadeinitlib" class="md-nav__link">1.6.2.2. Interface:  otaDeinitLib</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otagetlibversion" class="md-nav__link">1.5.2.3. Interface:  otaGetLibVersion</a>
+        <li class="md-nav__item"><a href="#interface-otagetlibversion" class="md-nav__link">1.6.2.3. Interface:  otaGetLibVersion</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otarequeststart" class="md-nav__link">1.5.2.4. Interface:  otaRequestStart</a>
+        <li class="md-nav__item"><a href="#interface-otarequeststart" class="md-nav__link">1.6.2.4. Interface:  otaRequestStart</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otagetresult" class="md-nav__link">1.5.2.5. Interface:  otaGetResult</a>
+        <li class="md-nav__item"><a href="#interface-otagetresult" class="md-nav__link">1.6.2.5. Interface:  otaGetResult</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otagetprogress" class="md-nav__link">1.5.2.6. Interface:  otaGetProgress</a>
+        <li class="md-nav__item"><a href="#interface-otagetprogress" class="md-nav__link">1.6.2.6. Interface:  otaGetProgress</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otagetupdatingimagename" class="md-nav__link">1.5.2.7. Interface:  otaGetUpdatingImageName</a>
+        <li class="md-nav__item"><a href="#interface-otagetupdatingimagename" class="md-nav__link">1.6.2.7. Interface:  otaGetUpdatingImageName</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otagetsysversion" class="md-nav__link">1.5.2.8. Interface:  otaGetSysVersion</a>
+        <li class="md-nav__item"><a href="#interface-otagetsysversion" class="md-nav__link">1.6.2.8. Interface:  otaGetSysVersion</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otagetpartition" class="md-nav__link">1.5.2.9. Interface:  otaGetPartition</a>
+        <li class="md-nav__item"><a href="#interface-otagetpartition" class="md-nav__link">1.6.2.9. Interface:  otaGetPartition</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otasetpartition" class="md-nav__link">1.5.2.10. Interface:  otaSetPartition</a>
+        <li class="md-nav__item"><a href="#interface-otasetpartition" class="md-nav__link">1.6.2.10. Interface:  otaSetPartition</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otagetownerflag" class="md-nav__link">1.5.2.11. Interface:  otaGetOwnerFlag</a>
+        <li class="md-nav__item"><a href="#interface-otagetownerflag" class="md-nav__link">1.6.2.11. Interface:  otaGetOwnerFlag</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otamarkotasuccessful" class="md-nav__link">1.5.2.12. Interface:  otaMarkOTASuccessful</a>
+        <li class="md-nav__item"><a href="#interface-otamarkotasuccessful" class="md-nav__link">1.6.2.12. Interface:  otaMarkOTASuccessful</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otacheckupdate" class="md-nav__link">1.5.2.13. Interface:  otaCheckUpdate</a>
+        <li class="md-nav__item"><a href="#interface-otacheckupdate" class="md-nav__link">1.6.2.13. Interface:  otaCheckUpdate</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otaclearflags" class="md-nav__link">1.5.2.14. Interface:  otaClearFlags</a>
+        <li class="md-nav__item"><a href="#interface-otaclearflags" class="md-nav__link">1.6.2.14. Interface:  otaClearFlags</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otapartitionsync" class="md-nav__link">1.5.2.15. Interface:  otaPartitionSync</a>
+        <li class="md-nav__item"><a href="#interface-otapartitionsync" class="md-nav__link">1.6.2.15. Interface:  otaPartitionSync</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -315,14 +322,14 @@
     <li class="md-nav__item">
     
     
-      <a href="#id1" class="md-nav__link">1.5.1. 动态库接口错误码列表</a>
+      <a href="#id1" class="md-nav__link">1.6.1. 动态库接口错误码列表</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#interface-list" class="md-nav__link">1.5.2. Interface List</a>
+      <a href="#interface-list" class="md-nav__link">1.6.2. Interface List</a>
       
     
     </li></ul>
@@ -331,14 +338,7 @@
     <li class="md-nav__item">
     
     
-      <a href="api_basic_boardinfo.html" class="md-nav__link">1.6. Boardinfo API 介绍</a>
-      
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="api_basic_Security_API_qnx.html" class="md-nav__link">1.7. Security API</a>
+      <a href="api_basic_boardinfo.html" class="md-nav__link">1.7. Boardinfo API 介绍</a>
       
     
     </li>
@@ -369,13 +369,6 @@
       <a href="api_basic_diagnosis_qnx.html" class="md-nav__link">1.11. 诊断API</a>
       
     
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="api_basic_dma.html" class="md-nav__link">1.12. DMA模块说明（MDMA & PDMA）</a>
-      
-    
     </li></ul>
     
     </li>
@@ -391,7 +384,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -409,41 +423,41 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#api-basic-api-api-basic-ota--page-root" class="md-nav__link">1.5. J6X OTA API介绍</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#api-basic-api-api-basic-ota--page-root" class="md-nav__link">1.6. J6X OTA API介绍</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.5.1. 动态库接口错误码列表</a>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.6.1. 动态库接口错误码列表</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-list" class="md-nav__link">1.5.2. Interface List</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#interface-list" class="md-nav__link">1.6.2. Interface List</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#interface-otainitlib" class="md-nav__link">1.5.2.1. Interface:  otaInitLib</a>
+        <li class="md-nav__item"><a href="#interface-otainitlib" class="md-nav__link">1.6.2.1. Interface:  otaInitLib</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otadeinitlib" class="md-nav__link">1.5.2.2. Interface:  otaDeinitLib</a>
+        <li class="md-nav__item"><a href="#interface-otadeinitlib" class="md-nav__link">1.6.2.2. Interface:  otaDeinitLib</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otagetlibversion" class="md-nav__link">1.5.2.3. Interface:  otaGetLibVersion</a>
+        <li class="md-nav__item"><a href="#interface-otagetlibversion" class="md-nav__link">1.6.2.3. Interface:  otaGetLibVersion</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otarequeststart" class="md-nav__link">1.5.2.4. Interface:  otaRequestStart</a>
+        <li class="md-nav__item"><a href="#interface-otarequeststart" class="md-nav__link">1.6.2.4. Interface:  otaRequestStart</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otagetresult" class="md-nav__link">1.5.2.5. Interface:  otaGetResult</a>
+        <li class="md-nav__item"><a href="#interface-otagetresult" class="md-nav__link">1.6.2.5. Interface:  otaGetResult</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otagetprogress" class="md-nav__link">1.5.2.6. Interface:  otaGetProgress</a>
+        <li class="md-nav__item"><a href="#interface-otagetprogress" class="md-nav__link">1.6.2.6. Interface:  otaGetProgress</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otagetupdatingimagename" class="md-nav__link">1.5.2.7. Interface:  otaGetUpdatingImageName</a>
+        <li class="md-nav__item"><a href="#interface-otagetupdatingimagename" class="md-nav__link">1.6.2.7. Interface:  otaGetUpdatingImageName</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otagetsysversion" class="md-nav__link">1.5.2.8. Interface:  otaGetSysVersion</a>
+        <li class="md-nav__item"><a href="#interface-otagetsysversion" class="md-nav__link">1.6.2.8. Interface:  otaGetSysVersion</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otagetpartition" class="md-nav__link">1.5.2.9. Interface:  otaGetPartition</a>
+        <li class="md-nav__item"><a href="#interface-otagetpartition" class="md-nav__link">1.6.2.9. Interface:  otaGetPartition</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otasetpartition" class="md-nav__link">1.5.2.10. Interface:  otaSetPartition</a>
+        <li class="md-nav__item"><a href="#interface-otasetpartition" class="md-nav__link">1.6.2.10. Interface:  otaSetPartition</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otagetownerflag" class="md-nav__link">1.5.2.11. Interface:  otaGetOwnerFlag</a>
+        <li class="md-nav__item"><a href="#interface-otagetownerflag" class="md-nav__link">1.6.2.11. Interface:  otaGetOwnerFlag</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otamarkotasuccessful" class="md-nav__link">1.5.2.12. Interface:  otaMarkOTASuccessful</a>
+        <li class="md-nav__item"><a href="#interface-otamarkotasuccessful" class="md-nav__link">1.6.2.12. Interface:  otaMarkOTASuccessful</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otacheckupdate" class="md-nav__link">1.5.2.13. Interface:  otaCheckUpdate</a>
+        <li class="md-nav__item"><a href="#interface-otacheckupdate" class="md-nav__link">1.6.2.13. Interface:  otaCheckUpdate</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otaclearflags" class="md-nav__link">1.5.2.14. Interface:  otaClearFlags</a>
+        <li class="md-nav__item"><a href="#interface-otaclearflags" class="md-nav__link">1.6.2.14. Interface:  otaClearFlags</a>
         </li>
-        <li class="md-nav__item"><a href="#interface-otapartitionsync" class="md-nav__link">1.5.2.15. Interface:  otaPartitionSync</a>
+        <li class="md-nav__item"><a href="#interface-otapartitionsync" class="md-nav__link">1.6.2.15. Interface:  otaPartitionSync</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -459,13 +473,13 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="j6x-ota-api">
-<h1 id="api-basic-api-api-basic-ota--page-root"><span class="section-number">1.5. </span>J6X OTA API介绍<a class="headerlink" href="#api-basic-api-api-basic-ota--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="api-basic-api-api-basic-ota--page-root"><span class="section-number">1.6. </span>J6X OTA API介绍<a class="headerlink" href="#api-basic-api-api-basic-ota--page-root" title="Link to this heading">¶</a></h1>
 <p>J6X 提供底层刷写库 libupdate.so，实现了一套跨平台的API，用于烧写OTA包。</p>
 <p>底软基于 OTA HighLevel API 开发了 ota_tool 工具，客户在进行 OTA Service 设计时，可参考该工具代码(hbre/otaupdate/src/ota_tool)。</p>
 <p>头文件：hobot_ota_hl.h</p>
 <p>链接库：libupdate.so</p>
 <section id="id1">
-<h2 id="id1"><span class="section-number">1.5.1. </span>动态库接口错误码列表<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<h2 id="id1"><span class="section-number">1.6.1. </span>动态库接口错误码列表<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">enum</span><span class="w"> </span><span class="n">ota_err_e</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">OTA_SUCCESS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
 <span class="w">    </span><span class="n">OTAERR_IO</span><span class="p">,</span>
@@ -493,7 +507,7 @@
 </div>
 </section>
 <section id="interface-list">
-<h2 id="interface-list"><span class="section-number">1.5.2. </span>Interface List<a class="headerlink" href="#interface-list" title="Link to this heading">¶</a></h2>
+<h2 id="interface-list"><span class="section-number">1.6.2. </span>Interface List<a class="headerlink" href="#interface-list" title="Link to this heading">¶</a></h2>
 <table>
 <tbody>
 <tr class="row-odd"><td><p>接口原型</p></td>
@@ -555,7 +569,7 @@
 </tbody>
 </table>
 <section id="interface-otainitlib">
-<h3 id="interface-otainitlib"><span class="section-number">1.5.2.1. </span>Interface:  otaInitLib<a class="headerlink" href="#interface-otainitlib" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otainitlib"><span class="section-number">1.6.2.1. </span>Interface:  otaInitLib<a class="headerlink" href="#interface-otainitlib" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>接口</strong></p></td>
@@ -603,7 +617,7 @@
 </div>
 </section>
 <section id="interface-otadeinitlib">
-<h3 id="interface-otadeinitlib"><span class="section-number">1.5.2.2. </span>Interface:  otaDeinitLib<a class="headerlink" href="#interface-otadeinitlib" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otadeinitlib"><span class="section-number">1.6.2.2. </span>Interface:  otaDeinitLib<a class="headerlink" href="#interface-otadeinitlib" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>接口</strong></p></td>
@@ -632,7 +646,7 @@
 <p>参考 <a class="reference internal" href="#otainitlib"><span class="std std-ref">otaInitLib</span></a></p>
 </section>
 <section id="interface-otagetlibversion">
-<h3 id="interface-otagetlibversion"><span class="section-number">1.5.2.3. </span>Interface:  otaGetLibVersion<a class="headerlink" href="#interface-otagetlibversion" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otagetlibversion"><span class="section-number">1.6.2.3. </span>Interface:  otaGetLibVersion<a class="headerlink" href="#interface-otagetlibversion" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>接口</strong></p></td>
@@ -675,7 +689,7 @@
 </div>
 </section>
 <section id="interface-otarequeststart">
-<h3 id="interface-otarequeststart"><span class="section-number">1.5.2.4. </span>Interface:  otaRequestStart<a class="headerlink" href="#interface-otarequeststart" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otarequeststart"><span class="section-number">1.6.2.4. </span>Interface:  otaRequestStart<a class="headerlink" href="#interface-otarequeststart" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>接口</strong></p></td>
@@ -755,7 +769,7 @@ owner 由 enum ota_update_owner 定义</p>
 </div>
 </section>
 <section id="interface-otagetresult">
-<h3 id="interface-otagetresult"><span class="section-number">1.5.2.5. </span>Interface:  otaGetResult<a class="headerlink" href="#interface-otagetresult" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otagetresult"><span class="section-number">1.6.2.5. </span>Interface:  otaGetResult<a class="headerlink" href="#interface-otagetresult" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>接口</strong></p></td>
@@ -787,7 +801,7 @@ owner 由 enum ota_update_owner 定义</p>
 <p>参考 <a class="reference internal" href="#request-start"><span class="std std-ref">otaRequestStart</span></a></p>
 </section>
 <section id="interface-otagetprogress">
-<h3 id="interface-otagetprogress"><span class="section-number">1.5.2.6. </span>Interface:  otaGetProgress<a class="headerlink" href="#interface-otagetprogress" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otagetprogress"><span class="section-number">1.6.2.6. </span>Interface:  otaGetProgress<a class="headerlink" href="#interface-otagetprogress" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>接口</strong></p></td>
@@ -816,7 +830,7 @@ owner 由 enum ota_update_owner 定义</p>
 <p>参考 <a class="reference internal" href="#request-start"><span class="std std-ref">otaRequestStart</span></a></p>
 </section>
 <section id="interface-otagetupdatingimagename">
-<h3 id="interface-otagetupdatingimagename"><span class="section-number">1.5.2.7. </span>Interface:  otaGetUpdatingImageName<a class="headerlink" href="#interface-otagetupdatingimagename" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otagetupdatingimagename"><span class="section-number">1.6.2.7. </span>Interface:  otaGetUpdatingImageName<a class="headerlink" href="#interface-otagetupdatingimagename" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>接口</strong></p></td>
@@ -857,7 +871,7 @@ owner 由 enum ota_update_owner 定义</p>
 <p>参考 <a class="reference internal" href="#request-start"><span class="std std-ref">otaRequestStart</span></a></p>
 </section>
 <section id="interface-otagetsysversion">
-<h3 id="interface-otagetsysversion"><span class="section-number">1.5.2.8. </span>Interface:  otaGetSysVersion<a class="headerlink" href="#interface-otagetsysversion" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otagetsysversion"><span class="section-number">1.6.2.8. </span>Interface:  otaGetSysVersion<a class="headerlink" href="#interface-otagetsysversion" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>接口</strong></p></td>
@@ -903,7 +917,7 @@ owner 由 enum ota_update_owner 定义</p>
 </div>
 </section>
 <section id="interface-otagetpartition">
-<h3 id="interface-otagetpartition"><span class="section-number">1.5.2.9. </span>Interface:  otaGetPartition<a class="headerlink" href="#interface-otagetpartition" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otagetpartition"><span class="section-number">1.6.2.9. </span>Interface:  otaGetPartition<a class="headerlink" href="#interface-otagetpartition" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>接口</strong></p></td>
@@ -934,7 +948,7 @@ owner 由 enum ota_update_owner 定义</p>
 <p>参考 <a class="reference internal" href="#request-start"><span class="std std-ref">otaRequestStart</span></a></p>
 </section>
 <section id="interface-otasetpartition">
-<h3 id="interface-otasetpartition"><span class="section-number">1.5.2.10. </span>Interface:  otaSetPartition<a class="headerlink" href="#interface-otasetpartition" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otasetpartition"><span class="section-number">1.6.2.10. </span>Interface:  otaSetPartition<a class="headerlink" href="#interface-otasetpartition" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>接口</strong></p></td>
@@ -966,7 +980,7 @@ owner 由 enum ota_update_owner 定义</p>
 <p>参考 <a class="reference internal" href="#request-start"><span class="std std-ref">otaRequestStart</span></a></p>
 </section>
 <section id="interface-otagetownerflag">
-<h3 id="interface-otagetownerflag"><span class="section-number">1.5.2.11. </span>Interface:  otaGetOwnerFlag<a class="headerlink" href="#interface-otagetownerflag" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otagetownerflag"><span class="section-number">1.6.2.11. </span>Interface:  otaGetOwnerFlag<a class="headerlink" href="#interface-otagetownerflag" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>接口</strong></p></td>
@@ -1036,7 +1050,7 @@ owner 由 enum ota_update_owner 定义</p>
 </div>
 </section>
 <section id="interface-otamarkotasuccessful">
-<h3 id="interface-otamarkotasuccessful"><span class="section-number">1.5.2.12. </span>Interface:  otaMarkOTASuccessful<a class="headerlink" href="#interface-otamarkotasuccessful" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otamarkotasuccessful"><span class="section-number">1.6.2.12. </span>Interface:  otaMarkOTASuccessful<a class="headerlink" href="#interface-otamarkotasuccessful" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>接口</strong></p></td>
@@ -1066,7 +1080,7 @@ owner 由 enum ota_update_owner 定义</p>
 <p>参考 <a class="reference internal" href="#check-and-mark"><span class="std std-ref">otaGetOwnerFlag</span></a></p>
 </section>
 <section id="interface-otacheckupdate">
-<h3 id="interface-otacheckupdate"><span class="section-number">1.5.2.13. </span>Interface:  otaCheckUpdate<a class="headerlink" href="#interface-otacheckupdate" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otacheckupdate"><span class="section-number">1.6.2.13. </span>Interface:  otaCheckUpdate<a class="headerlink" href="#interface-otacheckupdate" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>接口</strong></p></td>
@@ -1098,7 +1112,7 @@ owner 由 enum ota_update_owner 定义</p>
 <p>参考 <a class="reference internal" href="#check-and-mark"><span class="std std-ref">otaGetOwnerFlag</span></a></p>
 </section>
 <section id="interface-otaclearflags">
-<h3 id="interface-otaclearflags"><span class="section-number">1.5.2.14. </span>Interface:  otaClearFlags<a class="headerlink" href="#interface-otaclearflags" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otaclearflags"><span class="section-number">1.6.2.14. </span>Interface:  otaClearFlags<a class="headerlink" href="#interface-otaclearflags" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>接口</strong></p></td>
@@ -1125,7 +1139,7 @@ owner 由 enum ota_update_owner 定义</p>
 <p>参考 <a class="reference internal" href="#check-and-mark"><span class="std std-ref">otaGetOwnerFlag</span></a></p>
 </section>
 <section id="interface-otapartitionsync">
-<h3 id="interface-otapartitionsync"><span class="section-number">1.5.2.15. </span>Interface:  otaPartitionSync<a class="headerlink" href="#interface-otapartitionsync" title="Link to this heading">¶</a></h3>
+<h3 id="interface-otapartitionsync"><span class="section-number">1.6.2.15. </span>Interface:  otaPartitionSync<a class="headerlink" href="#interface-otapartitionsync" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>接口</strong></p></td>
@@ -1168,7 +1182,7 @@ owner 由 enum ota_update_owner 定义</p>
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="api_basic_hbmem.html" title="1.4. Hbmem API"
+            <a href="api_basic_hbmem.html" title="1.5. Hbmem API"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -1177,17 +1191,17 @@ owner 由 enum ota_update_owner 定义</p>
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.4. </span>Hbmem API </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.5. </span>Hbmem API </span>
               </div>
             </a>
           
           
-            <a href="api_basic_boardinfo.html" title="1.6. Boardinfo API 介绍"
+            <a href="api_basic_boardinfo.html" title="1.7. Boardinfo API 介绍"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.6. </span>Boardinfo API 介绍 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.7. </span>Boardinfo API 介绍 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

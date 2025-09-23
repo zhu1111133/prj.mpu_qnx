@@ -46,13 +46,13 @@ input delay：指eMMC卡侧发送到芯片soc侧的信号数据通路相对于�
 
 ## 参数适配流程
 
-eMMC的参数training主要在uboot中实现。在uboot的defconfig打开mmc phy support配置并重新编译uboot镜像，然后将镜像刷到板子上或者serial方式启动到uboot即可开始参数测试。
+eMMC的参数training主要在uboot中实现。在uboot的defconfig打开MMC phy support配置并重新编译uboot镜像，然后将镜像刷到板子上或者serial方式启动到uboot即可开始参数测试。
 
 ```
 CONFIG_MMC_SDHCI_HOBOT_PHY_SUPPORTS=y
 ```
 
-uboot提供如下mmc指令用于参数测试：
+uboot提供如下MMC指令用于参数测试：
 
 ```
 Hobot$ hb_mmc 

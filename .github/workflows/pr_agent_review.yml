@@ -1,0 +1,96 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+name: 🤖 Bosch PR Agent Review
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+    branches:
+      - develop
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+      - cpj_isuzu/ov_cubas/**
+      - cpj_msil/ov_cubas/**
+      - cpj_nissan/ov_cubas/**
+  issue_comment:
+    types: [created]
+
+jobs:
+  bosch_pr_agent:
+    name: 🚀 Get PR Review From PR Agent
+    runs-on: cx-mpc4
+    if: |
+      (github.event_name == 'pull_request') ||
+      (github.event_name == 'issue_comment' &&
+      github.event.issue.pull_request &&
+      (
+        github.event.comment.body == '/describe' ||
+        github.event.comment.body == '/review'   ||
+        github.event.comment.body == '/improve'  ||
+        startsWith(github.event.comment.body, '/ask ')
+      ))
+    container:
+      image: ${{ vars.BDC_ARTIFACTORY_URL }}/${{ vars.BDC_ARTIFACTORY_REPO }}/bosch-pr-agent:latest
+      credentials:
+        username: ${{ secrets.TECHNICAL_USER_NT_EMAIL }}
+        password: ${{ secrets.TECHNICAL_USER_TOKEN_BDC_ARTIFACTORY }}
+      env:
+        CONFIG__GIT_PROVIDER: github
+        GITHUB__BASE_URL: ${{ github.api_url }}
+        GITHUB__USER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        OPENAI__KEY: ${{ secrets.OPENAI_KEY }}
+        OPENAI__API_TYPE: azure
+        OPENAI__API_VERSION: ${{ vars.OPENAI_API_VERSION }}
+        OPENAI__API_BASE: ${{ vars.OPENAI_API_BASE }}
+        OPENAI__DEPLOYMENT_ID: ${{ vars.OPENAI_DEPLOYMENT_ID }}
+        PR_DESCRIPTION__ADD_ORIGINAL_USER_DESCRIPTION: false
+        PR_DESCRIPTION__PUBLISH_DESCRIPTION_AS_COMMENT: true
+        ROOT_DIR: /app
+    steps:
+      - name: 🛠️ Set PR URL
+        id: set_pr_url
+        shell: bash
+        run: |
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            echo "PR_URL=${{ github.event.pull_request.html_url }}" >> $GITHUB_ENV
+          elif [[ "${{ github.event_name }}" == "issue_comment" ]]; then
+            echo "PR_URL=${{ github.event.issue.pull_request.html_url }}" >> $GITHUB_ENV
+          else
+            echo "PR_URL=" >> $GITHUB_ENV
+          fi
+
+      - name: 🔎 Analyze PR
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          echo "🔎 Using PR URL: $PR_URL"
+          for command in describe review; do
+            pr_agent_command \
+              --pr_url "$PR_URL" \
+              --comment "/$command"
+          done
+
+      - name: 💬 Respond to PR comment command
+        if: |
+          github.event_name == 'issue_comment' &&
+          (
+            github.event.comment.body == '/describe' ||
+            github.event.comment.body == '/review'   ||
+            github.event.comment.body == '/improve'  ||
+            startsWith(github.event.comment.body, '/ask ')
+          )
+        shell: bash
+        run: |
+          echo "💬 Running PR-Agent with comment: '${{ github.event.comment.body }}'"
+          echo "🔎 Using PR URL: $PR_URL"
+          cd "$ROOT_DIR" || exit 1
+          pr_agent_command \
+            --pr_url "$PR_URL" \
+            --comment "${{ github.event.comment.body }}"

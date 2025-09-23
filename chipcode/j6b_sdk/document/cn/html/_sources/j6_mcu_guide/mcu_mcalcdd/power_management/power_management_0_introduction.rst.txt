@@ -23,7 +23,7 @@ scp主要实现J6X芯片的电源管理及部分系统控制功能，包括：
 +----------------+-----------------------------------------------------+
 |  Term/Acronym  |           Definition & Abbreviated Terms            |
 +================+=====================================================+
-| AP             | Application processor                               |
+| AP             | Application Processor                               |
 +----------------+-----------------------------------------------------+
 | SCMI           | System Control and Management Interface             |
 +----------------+-----------------------------------------------------+
@@ -31,9 +31,9 @@ scp主要实现J6X芯片的电源管理及部分系统控制功能，包括：
 +----------------+-----------------------------------------------------+
 | SCP            | System Control Processor                            |
 +----------------+-----------------------------------------------------+
-| PSCI           | Power State Coordination Interface.                 |
+| PSCI           | Power State Coordination Interface                  |
 +----------------+-----------------------------------------------------+
-| OSPM           | Operating System-directed Power Management.         |
+| OSPM           | Operating System-directed Power Management          |
 +----------------+-----------------------------------------------------+
 | CDD            | Complex Device Drivers                              |
 +----------------+-----------------------------------------------------+
@@ -49,4 +49,4 @@ scp主要实现J6X芯片的电源管理及部分系统控制功能，包括：
 
     硬件需要调成flash启动模式，其他模式例如USB DFU模式不支持。
 
-A核侧电源管理相关内容详见 :doc:`A核侧电源管理 <../../../../j6_sysdev/power/j6_sysdev_powerstate>`
+A核侧电源管理相关内容详见 :doc:`J6X电源状态 <../../../../j6_sysdev/power/j6_sysdev_powerstate>`

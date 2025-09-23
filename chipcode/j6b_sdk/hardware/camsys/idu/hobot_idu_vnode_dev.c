@@ -659,7 +659,7 @@ static int32_t idu_device_node_init(struct hobot_idu_dev *idu)
 		idu->vps_device[j].max_ctx = MAX_IDU_PROCESS_PIPELINE;
 		idu->vps_device[j].iommu_dev = &idu->pdev->dev;
 #if defined(__QNX__)
-		idu->vps_device[j].osdev.cdev.pool_attr.hi_water = 1U;
+		idu->vps_device[j].osdev.cdev.pool_attr.hi_water = 6U;
 #endif
 		sprintf(name, "idu%d_ich%d", idu->port, j);
 		ret = vio_register_device_node(name, &idu->vps_device[j]);
@@ -680,7 +680,7 @@ static int32_t idu_device_node_init(struct hobot_idu_dev *idu)
 			MAX_IDU_PROCESS_PIPELINE;
 		idu->vps_device[(uint32_t)IDU_ICHN_NUM + k].iommu_dev = &idu->pdev->dev;
 #if defined(__QNX__)
-		idu->vps_device[(uint32_t)IDU_ICHN_NUM + k].osdev.cdev.pool_attr.hi_water = 1U;
+		idu->vps_device[(uint32_t)IDU_ICHN_NUM + k].osdev.cdev.pool_attr.hi_water = 6U;
 #endif
 		sprintf(name, "idu%d_och%d", idu->port, k);
 		ret = vio_register_device_node(name,

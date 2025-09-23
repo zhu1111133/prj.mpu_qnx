@@ -87,7 +87,7 @@ Information starting with "DDRC" is the output of DDRC, and information starting
 - Swap Type: The connection type between DDR chips and the main controller, currently only `swap0`.
 - ADC: The specific voltage value passed by the caller to the DDR driver.
 - Manufacturer: Manufacturer information read from the DDR chip by the DDR driver.
-- Density: The size of a single-channel DDR chip. For J6E/M, there are three channels, so the total capacity needs to be multiplied by 3.
+- Density: The size of a single-channel DDR chip.
 - Useable Size: The usable capacity of a single DDR chip. The usable capacity changes after enabling Inline ECC.
 
 The manufacturer information follows the JEDEC JEP166E standard, as shown in the following table:

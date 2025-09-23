@@ -14,6 +14,7 @@
 #include <bootstage.h>
 #include <linux/sizes.h>
 #include <hb_info.h>
+#include <blk.h>
 
 DECLARE_GLOBAL_DATA_PTR;
 
@@ -52,6 +53,13 @@ void hb_enable_mmu_cache(void)
 
 	icache_enable();
 	dcache_enable();
+}
+
+static void hb_blkcache_configure(void)
+{
+	(void)blkcache_configure(64, 64);  /* emmc */
+
+	return;
 }
 
 void board_init_f(ulong dummy)
@@ -115,6 +123,7 @@ void spl_board_init(void)
 	hb_spl_set_dram_firewall();
 	hb_spl_print_aon_flags();
 	hb_spl_set_sci_boot_flags();
+	(void)hb_blkcache_configure();
 }
 
 u32 spl_boot_device(void)

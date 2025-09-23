@@ -5,7 +5,9 @@
  ***/
 
 #include "hb_ide_wrapper_hardware.h"
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+#include "hobot_j6p_rst.h"
+#endif
 // #define DEBUG_ONLY 0
 
 #define DPI2IPI_DEFAULT_VAL 0x18U
@@ -13,6 +15,8 @@
 #define IDE_MIPI_TX1_DPI_GATED 0xFBFF
 #define IDE_CLK_BYPASS_ALL 0xFFFF
 
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+extern int32_t hb_reset_notify(uint32_t id, uint32_t event);
 static osal_raw_spinlock_t ide_hw_lock;	//lock for ide hw access
 static void *g_reg_base = NULL;	//ide reg base, used by ide driver or ide stl
 
@@ -513,6 +517,9 @@ int32_t ide_dpi2ipi_wrapper_cfg(uint32_t id, enum ide_tx_intf_e intf, int8_t rgb
 		 (uint32_t)IDE_R_MIPI_TX0_DPI2IPI_F_REG_MIPI_TX0_DPI2IPI_SEL);
 	enum ide_reg_name dpi2ipi_wrapper_reg = (uint32_t)IDE_R_MIPI_TX0_DPI2IPI + id * ((uint32_t)IDE_R_MIPI_TX1_DPI2IPI - (uint32_t)IDE_R_MIPI_TX0_DPI2IPI);
 	uint32_t tx_dpi_gated[TX_WRAP_ID_MAX] = {IDE_MIPI_TX0_DPI_GATED, IDE_MIPI_TX1_DPI_GATED};
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	uint32_t tx_dpi_rst_id[TX_WRAP_ID_MAX] = {RST_IDX_IDE_IDU0, RST_IDX_IDE_IDU1};
+#endif
 
 	/* Get RGB2YUV configuration value*/
 	if (rgb2yuv_dt != -1) {
@@ -544,11 +551,17 @@ int32_t ide_dpi2ipi_wrapper_cfg(uint32_t id, enum ide_tx_intf_e intf, int8_t rgb
 		break;
 	}
 	/* Set DPI2IPI Wrapper register*/
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	hb_reset_notify(tx_dpi_rst_id[id], 1);
+#endif
 	ide_write_reg(IDE_R_CLOCK_GATED_EN, tx_dpi_gated[id]);
 	ide_write_reg(dpi2ipi_wrapper_reg, DPI2IPI_DEFAULT_VAL);
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	ide_write_reg(dpi2ipi_wrapper_reg, rgb2yuv_val | dpi2ipi_val);
 	ide_write_reg(IDE_R_CLOCK_GATED_EN, IDE_CLK_BYPASS_ALL);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	hb_reset_notify(tx_dpi_rst_id[id], 0);
+#endif
 
 	return ret;
 }

@@ -88,7 +88,6 @@ if [ -d "$HR_TOP_DIR/hardware/bsp-qnx" ]; then
     [ -d "$HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/sbin/" ] || mkdir -p $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/sbin/
     cp -r $HR_TOP_DIR/hardware/bsp-qnx/src/hardware/startup/ $HR_TOP_DIR/hardware/minsys-qnx
     cp -r $HR_TOP_DIR/hardware/minsys-qnx/startup_build.sh $HR_TOP_DIR/hardware/minsys-qnx/startup/build.sh
-    cp $HR_TOP_DIR/hardware/bsp-qnx/prebuilt/aarch64le/sbin/devb-sdmmc-hobotj6x $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/sbin/
     cp $HR_TOP_DIR/hardware/bsp-qnx/prebuilt/aarch64le/bin/wdtkick $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/bin/
     cp $HR_TOP_DIR/hardware/bsp-qnx/prebuilt/aarch64le/bin/wdtkick $HR_TOP_DIR/hardware/minsys-qnx/prebuilt/aarch64le/bin/
 else

@@ -90,6 +90,11 @@ export PATH="${SRC_CORE_SCRIPTS_DIR}":\
 
 export CCACHE_DIR="${HR_TOP_DIR}/out/.ccache"
 mkdir -p "${CCACHE_DIR}"
+
+# prepare env for making rootfs before usage
+if [ -f "${SRC_ROOTFS_DIR}/source/scripts/make_rootfs.sh" ]; then
+    bash "${SRC_ROOTFS_DIR}/source/scripts/make_rootfs.sh" prepare
+fi
 if [[ "$1" == full ]];then
     # configure ccache
     if [ ${HR_CCACHE_SUPPORT} = "true" ]
@@ -106,7 +111,9 @@ if [[ "$1" == full ]];then
     fi
 
     # check rootfs before usage
-    # bash "${SRC_ROOTFS_DIR}/source/scripts/make_rootfs.sh"
+    if [ -f "${SRC_ROOTFS_DIR}/source/scripts/make_rootfs.sh" ]; then
+        bash "${SRC_ROOTFS_DIR}/source/scripts/make_rootfs.sh" make
+    fi
 
     # download package
     bash "${SRC_CORE_SCRIPTS_DIR}/install_deb_pkg.sh" || {

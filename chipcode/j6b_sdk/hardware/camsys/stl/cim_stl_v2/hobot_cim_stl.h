@@ -54,6 +54,7 @@
 #endif
 #define CIM5_ERR_CODE_DIF			35u
 
+#define CIM_TIMESTAMP_PARITY_MASK   (1u << 9)
 #define FIFO_DMA_NUM 2u
 
 #define ALL_IPIS_DROP 0xFu

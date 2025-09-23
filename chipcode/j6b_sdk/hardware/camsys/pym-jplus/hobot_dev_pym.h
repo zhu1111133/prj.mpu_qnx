@@ -106,6 +106,7 @@ struct pym_subdev {
 	 * range:N/A; default: N/A
 	 */
 	struct vio_subdev *remote_vdev;
+	struct vio_frame *prev_frames[VIO_MAX_FRAMES];
 };
 
 /**

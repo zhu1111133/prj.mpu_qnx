@@ -764,14 +764,6 @@ static void bpu_core_hw_deinit(bpu_core_hw_inst_t *core)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
 	host_core = (struct bpu_core *)core->host;
 
-	for (i = 0; i < BPU_PRIO_NUM; i++) {
-		if (core->task_map_base[i] != 0u) {
-			//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS] ## violation reason SYSSW_V_10.6_01
-			bpu_core_hp_iommu_unmap(host_core, core->task_map_base[i], core->task_range_size + (uint32_t)MISC_RANGE_SIZE);
-			core->task_map_base[i] = 0;
-		}
-	}
-
 #ifndef CONFIG_PCIE_HOBOT_EP_AI
 	if (host_core->host != NULL) {
 		bpu_core_fusa_deinit(host_core->host, host_core->stl_dev);
@@ -779,6 +771,14 @@ static void bpu_core_hw_deinit(bpu_core_hw_inst_t *core)
 #endif
 
 	(void)bpu_core_hp_disable(host_core);
+
+	for (i = 0; i < BPU_PRIO_NUM; i++) {
+		if (core->task_map_base[i] != 0u) {
+			//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS] ## violation reason SYSSW_V_10.6_01
+			bpu_core_hp_iommu_unmap(host_core, core->task_map_base[i], core->task_range_size + (uint32_t)MISC_RANGE_SIZE);
+			core->task_map_base[i] = 0;
+		}
+	}
 }
 
 /**
@@ -1458,6 +1458,7 @@ static int32_t bpu_core_hw_disable(bpu_core_hw_inst_t *core)
 	/* wait bpu enters wfi mode  */
 	osal_mdelay(1);
 
+	host_core->hw_enabled = 1;
 #ifndef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	bpu_core_monitor_thread_disable(core);
 #else
@@ -1470,6 +1471,7 @@ static int32_t bpu_core_hw_disable(bpu_core_hw_inst_t *core)
 #ifndef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	bpu_core_monitor_resource_release(core);
 #endif
+	host_core->hw_enabled = 0;
 
 	/*
 	 * Write reg to prevent bpu access ddr when disable, which may

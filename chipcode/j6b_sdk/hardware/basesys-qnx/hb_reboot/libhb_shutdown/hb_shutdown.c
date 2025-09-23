@@ -57,7 +57,7 @@ static const char *white_list[] = {
 	"sshd",
 	"ksh",
 	"bin/sh",
-	"testinitrc",
+	"hbinitrc",
 	"devc-pty",
 	"io-sock",
 	"pipe",

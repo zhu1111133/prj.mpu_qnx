@@ -47,37 +47,38 @@ Variant
 Version Parameters
 ---------------------------------------------------------------------
 
-+------------------------------------+----------+-----------+-------------------------+
-| **Item**                           | **File** | **Value** | **Description**         |
-|                                    |          |           |                         |
-|                                    |          |           |                         |
-|                                    |          |           |                         |
-|                                    |          |           |                         |
-+------------------------------------+----------+-----------+-------------------------+
-| WDGx_VENDOR_ID                     |          |           | Vendor Id according to  |
-|                                    | Wdgx.h   | 196       | AUTOSAR vendor list     |
-+------------------------------------+----------+-----------+-------------------------+
-| WDGx_MODULE_ID                     |          |           | Module Id according to  |
-|                                    | Wdgx.h   | 102       | AUTOSAR module list     |
-+------------------------------------+----------+-----------+-------------------------+
-|                                    |          | 4         | Major version number of |
-| WDGx_AR_RELEASE_MAJOR_VERSION      | Wdgx.h   |           | AUTOSAR specification   |
-+------------------------------------+----------+-----------+-------------------------+
-|                                    |          | 4         | Minor version number of |
-| WDGx_AR_RELEASE_MINOR_VERSION      | Wdgx.h   |           | AUTOSAR specification   |
-+------------------------------------+----------+-----------+-------------------------+
-|                                    |          | 0         | Minor version number of |
-| WDGx_AR_RELEASE_REVISION_VERSION   | Wdgx.h   |           | AUTOSAR specification   |
-+------------------------------------+----------+-----------+-------------------------+
-| WDGx_SW_MAJOR_VERSION              |          | 1         | Major version number of |
-|                                    | Wdgx.h   |           | this driver             |
-+------------------------------------+----------+-----------+-------------------------+
-| WDGx_SW_MINOR_VERSION              |          | 0         | Minor version number of |
-|                                    | Wdgx.h   |           | this driver             |
-+------------------------------------+----------+-----------+-------------------------+
-| WDGx_SW_PATCH_VERSION              |          | 0         | Patch version number of |
-|                                    | Wdgx.h   |           | this driver             |
-+------------------------------------+----------+-----------+-------------------------+
++-----------------------------------+-----------+------------+-----------------------------+
+|  **Item**                         |  **File** |  **Value** |  **Description**            |
+|                                   |           |            |                             |
+|                                   |           |            |                             |
+|                                   |           |            |                             |
+|                                   |           |            |                             |
++-----------------------------------+-----------+------------+-----------------------------+
+|  WDGx_VENDOR_ID                   |           |            |  Vendor Id according to     |
+|                                   |  Wdgx.h   |  196       |  AUTOSAR vendor list        |
++-----------------------------------+-----------+------------+-----------------------------+
+|  WDGx_MODULE_ID                   |           |            |  Module Id according to     |
+|                                   |  Wdgx.h   |  102       |  AUTOSAR module list        |
++-----------------------------------+-----------+------------+-----------------------------+
+|                                   |           |  4         |  Major version number of    |
+|  WDGx_AR_RELEASE_MAJOR_VERSION    |  Wdgx.h   |            |  AUTOSAR specification      |
++-----------------------------------+-----------+------------+-----------------------------+
+|                                   |           |  4         |  Minor version number of    |
+|  WDGx_AR_RELEASE_MINOR_VERSION    |  Wdgx.h   |            |  AUTOSAR specification      |
++-----------------------------------+-----------+------------+-----------------------------+
+|                                   |           |  0         |  Revision version number of |
+|  WDGx_AR_RELEASE_REVISION_VERSION |  Wdgx.h   |            |  AUTOSAR specification      |
++-----------------------------------+-----------+------------+-----------------------------+
+|  WDGx_SW_MAJOR_VERSION            |           |  1         |  Major version number of    |
+|                                   |  Wdgx.h   |            |  this driver                |
++-----------------------------------+-----------+------------+-----------------------------+
+|  WDGx_SW_MINOR_VERSION            |           |  0         |  Minor version number of    |
+|                                   |  Wdgx.h   |            |  this driver                |
++-----------------------------------+-----------+------------+-----------------------------+
+|  WDGx_SW_PATCH_VERSION            |           |  0         |  Patch version number of    |
+|                                   |  Wdgx.h   |            |  this driver                |
++-----------------------------------+-----------+------------+-----------------------------+
+
 
 EB Tresos Configurations
 ---------------------------------------------------------------------

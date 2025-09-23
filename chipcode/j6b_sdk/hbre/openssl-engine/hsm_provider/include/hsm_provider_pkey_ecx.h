@@ -20,6 +20,12 @@
 	extern "C" {
 #endif
 
+
+#define HSM_X448_EXCH_OUT_LENGTH 	56	/**<  x448 max out length */
+#define HSM_X25519_EXCH_OUT_LENGTH 	32	/**<  x25519 max out length */
+#define HSM_ED448_MAX_SIGNATURE_LENGTH 	114	    /**<  ed448 max signature length */
+#define HSM_ED25519_MAX_SIGNATURE_LENGTH 	64	/**<  ed25519 max signature length */
+
 /**
  * @struct hsm_asym_ecx_st
  * @brief Define the descriptor of ecx context.
@@ -34,6 +40,7 @@ typedef struct hsm_asym_ecx_st {
 	uint32_t curve;					/**< the curve data */
 	uint32_t is_private;			/**< is private data */
 	struct hb_asym_eddsa_ctx eddsa_ctx;	/**< eddsa context */
+    size_t out_len;                 /**< exch out length */
 } hsm_asym_ecx;
 
 /**
@@ -44,6 +51,11 @@ typedef struct hsm_asym_ecx_st {
 typedef struct {
     OSSL_LIB_CTX *libctx;	/**< provider lib context */
     hsm_asym_ecx hsm_ecx;	/**< ecx context */
+    size_t sigmax;          /**< signature max length*/
+    unsigned char dgst[64];         /**< eddsa digest name */
+    int dgst_set;                   /**< is digest set */
+    unsigned char group_name[64];   /**< provider eddsa group name */
+    uint32_t mode;                  /**< eddsa mode */
 } PROV_EDDSA_CTX;
 
 /**

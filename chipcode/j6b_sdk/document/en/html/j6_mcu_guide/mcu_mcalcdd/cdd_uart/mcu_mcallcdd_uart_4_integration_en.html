@@ -49,7 +49,7 @@
     <title>3.19.5. Integration Guide</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -337,7 +337,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
       
     
     </li>
@@ -536,7 +536,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -633,11 +654,11 @@
 <ul class="simple">
 <li><p>The following figure shows an example:</p></li>
 </ul>
-<img alt="../../../_images/EB_013.png" class="align-center" src="../../../_images/EB_013.png"/>
+<img alt="../../../_images/EB_01.png" class="align-center" src="../../../_images/EB_01.png"/>
 </section>
 <section id="generalconfiguration">
 <h4 id="generalconfiguration"><span class="section-number">3.19.5.1.1.2. </span>GeneralConfiguration<a class="headerlink" href="#generalconfiguration" title="Link to this heading">¶</a></h4>
-<img alt="../../../_images/EB_023.png" class="align-center" src="../../../_images/EB_023.png"/>
+<img alt="../../../_images/EB_02.png" class="align-center" src="../../../_images/EB_02.png"/>
 <ul class="simple">
 <li><p>UART Timeout Duration (0 -&gt; 4294967295): Represents the range for UART timeout.</p></li>
 <li><p>UART System Clk (0 -&gt; 4294967295): Specifies the clock frequency passed to the UART for baud rate calculation.</p></li>
@@ -656,19 +677,19 @@
 <ul class="simple">
 <li><p>Use the default configurations. The following figure shows an example:</p></li>
 </ul>
-<img alt="../../../_images/EB_033.png" class="align-center" src="../../../_images/EB_033.png"/>
+<img alt="../../../_images/EB_03.png" class="align-center" src="../../../_images/EB_03.png"/>
 </section>
 </section>
 <section id="uartecucpartitionref-page">
 <h3 id="uartecucpartitionref-page"><span class="section-number">3.19.5.1.2. </span>UartEcucPartitionRef Page<a class="headerlink" href="#uartecucpartitionref-page" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_043.png" class="align-center" src="../../../_images/EB_043.png"/>
+<img alt="../../../_images/EB_04.png" class="align-center" src="../../../_images/EB_04.png"/>
 <ul class="simple">
-<li><p>UartEcucPartitionRef: Partition-related, currently not a focus.</p></li>
+<li><p>UartEcucPartitionRef: Partition-related, multicore configuration needs, reference: <a class="reference internal" href="../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration_en.html"><span class="doc">Resource/EcuC/Os User Manual</span></a>.</p></li>
 </ul>
 </section>
 <section id="uartchannel-page">
 <h3 id="uartchannel-page"><span class="section-number">3.19.5.1.3. </span>UartChannel Page<a class="headerlink" href="#uartchannel-page" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_053.png" class="align-center" src="../../../_images/EB_053.png"/>
+<img alt="../../../_images/EB_05.png" class="align-center" src="../../../_images/EB_05.png"/>
 <ul class="simple">
 <li><p>Name: UART configuration name.</p></li>
 <li><p>UART Channel ID: Identifier for the UART channel.</p></li>
@@ -682,7 +703,7 @@
 </section>
 <section id="publishedinformation-page">
 <h3 id="publishedinformation-page"><span class="section-number">3.19.5.1.4. </span>PublishedInformation Page<a class="headerlink" href="#publishedinformation-page" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_063.png" class="align-center" src="../../../_images/EB_063.png"/>
+<img alt="../../../_images/EB_06.png" class="align-center" src="../../../_images/EB_06.png"/>
 <ul class="simple">
 <li><p>UART version information descriptions.</p></li>
 </ul>
@@ -697,11 +718,11 @@
 <p>The figures below illustrate the transfer timing for UART tasks.</p>
 <section id="uart-task-timing">
 <h3 id="uart-task-timing"><span class="section-number">3.19.5.3.1. </span>UART Task Timing<a class="headerlink" href="#uart-task-timing" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_073.png" class="align-center" src="../../../_images/EB_073.png"/>
+<img alt="../../../_images/EB_07.png" class="align-center" src="../../../_images/EB_07.png"/>
 </section>
 <section id="transfer-task-timing">
 <h3 id="transfer-task-timing"><span class="section-number">3.19.5.3.2. </span>Transfer Task Timing<a class="headerlink" href="#transfer-task-timing" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_082.png" class="align-center" src="../../../_images/EB_082.png"/>
+<img alt="../../../_images/EB_08.png" class="align-center" src="../../../_images/EB_08.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -783,7 +804,7 @@ every reset.</p></td>
 <li><p>A single UART channel can only be used on one core and cannot span across multiple cores.</p></li>
 <li><p>Different UART channels can be used independently on different cores.</p></li>
 <li><p>When using UART asynchronous interfaces, the corresponding UART or DMA interrupts must be bound to a specific core. Refer to the section <cite>Uart Interrupt Core Binding</cite> for details.</p></li>
-<li><p>Currently, the UART module does not require multicore configuration through EB.</p></li>
+<li><p>Uart supports multi-core configuration under the AUTOSAR specification through the EcuC and Os modules of the EB tool.</p></li>
 </ul>
 </section>
 <section id="uart-interrupt-core-binding">
@@ -879,7 +900,7 @@ The core binding methods for each are as follows: UART Asynchronous Interrupt Mo
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

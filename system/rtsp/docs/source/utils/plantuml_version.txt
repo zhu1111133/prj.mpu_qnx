@@ -1,1 +1,0 @@
-https://github.com/plantuml/plantuml/releases/tag/v1.2022.10

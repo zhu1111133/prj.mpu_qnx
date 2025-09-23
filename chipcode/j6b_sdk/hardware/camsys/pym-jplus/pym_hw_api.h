@@ -10,8 +10,14 @@
 #ifdef HOBOT_MCU_CAMSYS
 #include "camsys_common.h"
 #endif
-
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define SHADOW_MAX_NUM		6u
+#define SHADOW_MAX_NUM_HW1	6u
+#define SHADOW_MAX_NUM_HW4	5u
+#else
 #define SHADOW_MAX_NUM		8u
+#endif
+
 #define LITE_PYM_SHADOW_NUM 1u
 
 struct roi_rect {

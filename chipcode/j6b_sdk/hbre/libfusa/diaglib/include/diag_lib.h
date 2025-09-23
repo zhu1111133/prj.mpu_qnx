@@ -39,6 +39,9 @@ enum stl_run_permit_u {
     STL_RUN_NOT_OK,
 };
 
+#define STL_INIT_STAGE 0
+#define STL_RESUME_STAGE 1
+
 /*
  * stl location.
  */

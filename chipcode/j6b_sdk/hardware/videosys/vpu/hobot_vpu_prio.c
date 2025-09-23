@@ -469,6 +469,8 @@ static int32_t vpu_prio_wait_task_event(struct task_sched_context *task_ctx)
 		VPU_INFO("Notes: wait task(inst=[%02d], prio=%d) ERESTARTSYS.\n",
 			task_ctx->inst_idx, task_ctx->static_prio);
 		return ret;	// interrupt
+	} else {
+		ret = 0;	// condition is true.
 	}
 #endif
 	return ret;
@@ -574,7 +576,7 @@ int32_t vpu_prio_set_enc_dec_pic(struct file *filp, hb_vpu_dev_t *dev, u_long ar
 
 	if ((handle->info.slot_id != INVALID_CMD_SLOT_ID) &&
 		(vpq->inst_in_process_slot[handle->info.slot_id] == handle->info.inst)) {
-		VPU_DEBUG("Start cmd(inst=[%02d], prio=%d, seq=%d, slot=%d), vpq status(runable=%d, process_slots=0x%llx).",
+		VPU_DEBUG("Start cmd(inst=[%02d], prio=%d, seq=%d, slot=%d), vpq status(runable=%d, process_slots=0x%llx).\n",
 			handle->info.inst, handle->info.prio, handle->info.seq_no, handle->info.slot_id,
 			vpq->runable_cmds_count, vpq->process_slots_bitmap);
 	} else {

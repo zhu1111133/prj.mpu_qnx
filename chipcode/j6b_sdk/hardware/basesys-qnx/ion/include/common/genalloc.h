@@ -34,7 +34,7 @@ typedef unsigned long (*genpool_algo_t)(unsigned long *map,
  */
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 struct gen_pool {
-	spinlock_t lock;
+	osal_spinlock_t lock;
 	struct list_head chunks;	/* list of chunks in this pool */
 	int min_alloc_order;		/* minimum allocation order */
 
