@@ -41,6 +41,13 @@ function install_package()
     mkdir -p ${RB_INSTALL_PATH}/opt/vrte/stm-generic/lib
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-generic/lib/libstm-generic.so ${RB_INSTALL_PATH}/opt/vrte/stm-generic/lib/.
 
+    # copy ecu-cfg files of diag_app
+    mkdir -p ${RB_INSTALL_PATH}/opt/app/diag_app/
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/diag_app/* ${RB_INSTALL_PATH}/opt/app/diag_app/
+    # copy ecu-cfg files of ota_app
+    mkdir -p ${RB_INSTALL_PATH}/opt/app/ota_app/
+    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/ota_app/* ${RB_INSTALL_PATH}/opt/app/ota_app/
+
     cp -f arch/$TARGET_ARCHITECTURE/startup.sh ${RB_INSTALL_PATH}/opt/vrte/etc/startup.sh
 }
 
