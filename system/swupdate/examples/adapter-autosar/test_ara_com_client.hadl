@@ -1,8 +1,0 @@
-import test.DemoTest
-
-package Test {
-	component Test_ara_com_client {
-		require Add id single for DemoTest
-		}
-}
-

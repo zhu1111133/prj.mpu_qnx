@@ -1,5 +1,0 @@
-# Sphinx dependencies for documentation
-sphinx-needs
-sphinxcontrib-plantuml
-sphinxcontrib-confluencebuilder
-sphinx-rtd-theme
