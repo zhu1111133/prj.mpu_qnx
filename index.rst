@@ -11,5 +11,5 @@ This is the documentation for the prj.mpu_qnx project. It contains the following
     :maxdepth: 2
     :caption: Content
 
-    tools/taco_mpu/examples/rst/index
-   system/persistency_manager/doc/index.rst
+    tools/taco_mpu/examples/rst/index.rst
+    system/persistency_manager/doc/index.rst

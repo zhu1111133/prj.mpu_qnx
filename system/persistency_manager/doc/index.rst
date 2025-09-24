@@ -1,7 +1,7 @@
-FV_IF::PDM documentation
+SYSTEM::PERSISTENCY documentation
 ========================
 
-Complete documentation of the FV_IF::PDM component.
+Complete documentation of the SYSTEM::PERSISTENCY component.
 
 1. Software Requirements
 
@@ -9,4 +9,4 @@ Complete documentation of the FV_IF::PDM component.
     :maxdepth: 2
     :caption: Content
 
-    sw_requirements/fv_pdm_sw_req.rst
+    sw_requirements/persistency_sw_req.rst
