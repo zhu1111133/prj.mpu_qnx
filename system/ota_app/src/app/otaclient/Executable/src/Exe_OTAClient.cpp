@@ -1,4 +1,4 @@
-// Copyright (c) 2024 ETAS Ltd.
+// Copyright (c) 2025 ETAS Ltd.
 // This software release is preview software and not a released  product
 // version. It is provided to you for evaluation and testing purposes.
 // You are hereby granted a non-transferable, non-sublicenseable,
