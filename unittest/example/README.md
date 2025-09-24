@@ -4,7 +4,7 @@ How to execute unittest sample
 Prerequisites
 --------------
 
-- CMake installed (Recommended version 3.24)
+- CMake installed (Recommended version 3.24 - use `cmake --version` to check)
 - Conan installed
 - Conan remotes ready (For this execute the script `.devcontainer/setup_conan.sh`)
 - `sofa-cli` installed (this should be already available if you use `.devcontainer`)
@@ -17,7 +17,7 @@ Just execute the script `unittest/example/execute_example_ut.sh`
 Unittest manual execution
 -------------------------
 
-Step 1: Install conan requirements from `conanfile.py` (this code execution is from top-level project directory
+Step 1: Install conan requirements from `conanfile.py` (this code execution is from top-level project directory)
 
 variant_a:
 
