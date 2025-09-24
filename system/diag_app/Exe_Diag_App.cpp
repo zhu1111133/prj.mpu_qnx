@@ -55,7 +55,7 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
   //  }
   if(hb_ipcfhal_send(data, len, channel) != len)
   {
-    
+
   }
 
     return 0;
@@ -239,6 +239,8 @@ namespace Executable
         {
            // receive_mcu_flag();
            // send_tx_data("LS:1");
+           send_tx_data("LS:1");
+        flag = 0;
         }
 
     private:
@@ -283,8 +285,8 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
 
-     while (1)
-    {
+  //   while (1)
+  //  {
       //  static bool flag = 0;
        // if(flag == 0)
        // {
@@ -294,11 +296,11 @@ int main(int argc, char **argv)
        // }
       //  app.Run();
         
-        send_tx_data("LS:1");
-        flag = 0;
+      //  send_tx_data("LS:1");
+      //  flag = 0;
         //printf("OTA: Process is running...\n");
 			sleep(1); // Prints status every 5 seconds
-    }
+   // }
     Executable::App app(Executable::COMPONENT_CONTEXT);
     app.Init();
 
@@ -313,14 +315,10 @@ int main(int argc, char **argv)
     }
 
     // Main loop
-    while (1)
+    while (Executable::stopMain == false)
     {
-      //  app.Run();
-       // initialize_rxChannel();
-   // initialize_txChannel();
-   // send_tx_data("LS:1");
-        printf("OTA: Process is running...\n");
-			sleep(5); // Prints status every 5 seconds
+       app.Run();
+       std::this_thread::sleep_for(std::chrono::seconds(200)); // Using 1 second interval for simplicity
     }
 
     // Cleanup
