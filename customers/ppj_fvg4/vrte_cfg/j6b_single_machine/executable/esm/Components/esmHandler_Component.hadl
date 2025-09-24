@@ -1,8 +1,0 @@
-import RB.EsmInterfacePackage.EsmInterface
-
-package RB.Pt.esm.Components {
-	
-	component esmHandler {
-		provide PPortEsmInterface for EsmInterface
-	}	
-}
