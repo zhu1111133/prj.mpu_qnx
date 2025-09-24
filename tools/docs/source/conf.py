@@ -152,6 +152,7 @@ include_patterns = [
     "fv_if/fv_valout/test/**",
     "ppj_fvg4/ov_evm/doc/**",
     "test/test_management/**"
+    "system/persistency_manager/doc/index/**"
 ]
 
 needs_plus_file_path = str(build_path /"output"/"needs_plus.json")
