@@ -44,7 +44,7 @@ constexpr UInt8 BootChain_INVALID_ID = 64;
 class BootChainProvider : public EventService, public std::enable_shared_from_this<BootChainProvider>
 {
 public:
-    using DoPromiseType = ara::core::Variant<Promise<void>>;  /// using ara::core::Variant
+    // using DoPromiseType = ara::core::Variant<Promise<void>>;  /// using ara::core::Variant
 
     using Ptr = std::unique_ptr<BootChainProvider>;
 

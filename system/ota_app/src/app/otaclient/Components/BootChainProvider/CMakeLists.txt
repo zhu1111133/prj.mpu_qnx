@@ -23,12 +23,19 @@ target_sources(${SOFTWARE_COMPONENT_NAME}
         ${COMPONENT_SRC_LIST}
         )
 
+
+target_include_directories(BootChainProvider
+    PRIVATE
+        ${PROJ_ROOT}/../../chipcode/j6b_sdk/hbre/otaupdate/include
+        ${PROJ_ROOT}/../../chipcode/j6b_sdk/hbre/otaupdate/src/inc
+        ${PROJ_ROOT}/../../chipcode/j6b_sdk/external/minizip
+)
+
 ########   FINDING NEEDED PACKAGES BELOW  #######
 
 link_and_include_autosar(${SOFTWARE_COMPONENT_NAME})
 link_and_include_poco(${SOFTWARE_COMPONENT_NAME})
 link_and_include_utility(${SOFTWARE_COMPONENT_NAME})
-link_and_include_horizon(${SOFTWARE_COMPONENT_NAME})
 
 ########   FINDING NEEDED PACKAGES ABOVE  #######
 
