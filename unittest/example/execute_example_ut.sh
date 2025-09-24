@@ -1,5 +1,7 @@
 #!/bin/bash
 
+source /opt/python/sofa-cli/bin/activate
+
 # Project directory
 PRJ_DIR=$(git rev-parse --show-toplevel)
 
