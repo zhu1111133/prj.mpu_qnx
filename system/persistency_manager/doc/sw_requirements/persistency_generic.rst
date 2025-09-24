@@ -31,3 +31,15 @@ The following chapter describes all requirements for `persistency_manager`.
 
    During startup, the persistency module shall read and update all Key-Value or File Storage items in the configured location, as defined by the persistency deployment
 
+.. req-sw:: The Persistency data shall be retained during power cycles
+   :id: REQ_SW_FV_IF_PDM_GENERIC_03
+   :da_safety_integrity: ASIL B
+   :derives:
+   :da_general_comment: 
+   :da_safety_relevance: FUSA
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
+   :da_cfr_index: Low
+
+   Configured persistency data shall be retained in non-volatile memory and remain accessible after system power cycles.
