@@ -43,9 +43,11 @@ int dw_setcfg(const void *const hdl, spi_dev_t *spi_dev, const spi_cfg_t *const 
  *
  *  @return            EOK --success otherwise fail.
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int dw_cfg(const void *const hdl, spi_dev_t *spi_dev)
 {
-    const dw_spi_t *const spi = hdl;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+    const dw_spi_t *const spi = (const dw_spi_t *const)hdl;
     spi_cfg_t  *cfg = &spi_dev->devinfo.cfg;
 
     if (spi_dev->devinfo.devno >= (int)spi->cs_max) {
@@ -54,27 +56,27 @@ int dw_cfg(const void *const hdl, spi_dev_t *spi_dev)
     }
 
     /* Data bits per word, support 4-bit to 32-bit word width */
-    const uint32_t nbits = cfg->mode & SPI_MODE_WORD_WIDTH_MASK;
-    if ((nbits < 4) || (nbits > 32)) {
+    const uint32_t nbits = cfg->mode & (const uint32_t)SPI_MODE_WORD_WIDTH_MASK;
+    if ((nbits < 4U) || (nbits > 32U)) {
         spi_slogf(_SLOG_ERROR, "%s: %d-bit word width is not supported by this controller", __func__, nbits);
         return EINVAL;
     }
 
     /* Check clock rate */
-    if (cfg->clock_rate == 0) {
+    if (cfg->clock_rate == 0U) {
         spi_slogf(_SLOG_ERROR, "%s: invalid clock rate %u", __func__, cfg->clock_rate);
         return EINVAL;
     }
-    if (cfg->clock_rate > spi->bus->input_clk / 2) {
+    if (cfg->clock_rate > spi->bus->input_clk / 2U) {
         cfg->clock_rate = (uint32_t) spi->bus->input_clk;
         spi_slogf(_SLOG_WARNING, "%s: Device clock rate (%u) is larger than input clock (%lu). It will be set to (%lu)."
-                , __func__, cfg->clock_rate, spi->bus->input_clk, spi->bus->input_clk / 2);
+                , __func__, cfg->clock_rate, spi->bus->input_clk, spi->bus->input_clk / 2U);
     }
 
     /* Set SPI_CLK only when it is different than current clock rate */
     if (spi_dev->devinfo.current_clkrate != cfg->clock_rate) {
         /* Calculate the SPI target operational speed */
-        uint32_t clock_rate_div = (uint32_t) ((spi->bus->input_clk + cfg->clock_rate - 1) / cfg->clock_rate);
+        uint32_t clock_rate_div = (uint32_t) ((spi->bus->input_clk + cfg->clock_rate - 1U) / cfg->clock_rate);
         clock_rate_div = min(clock_rate_div, DW_SCK_DIV_MAX);
         clock_rate_div = max(clock_rate_div, DW_SCK_DIV_MIN);
 

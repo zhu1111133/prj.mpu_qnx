@@ -110,18 +110,21 @@ static struct ion_platform_heap hobot_heaps[] = {
 			.id	= (uint32_t)ION_HEAP_TYPE_SYSTEM,
 			.type	= ION_HEAP_TYPE_SYSTEM,
 			.name	= TYPED_MEMORY_SYSTEM,
+			.alias_name = TYPED_MEMORY_SYSTEM,
 			.raw_name = "system",
 		},
 		{
 			.id	= (uint32_t)ION_HEAP_TYPE_SYSTEM_CONTIG,
 			.type	= ION_HEAP_TYPE_SYSTEM_CONTIG,
 			.name	= TYPED_MEMORY_SYSTEM_CONTIG,
+			.alias_name = TYPED_MEMORY_SYSTEM_CONTIG,
 			.raw_name = "system_contig",
 		},
 		{
 			.id	= (uint32_t)ION_HEAP_TYPE_CARVEOUT,
 			.type	= ION_HEAP_TYPE_CARVEOUT,
 			.name	= TYPED_MEMORY_CARVEOUT,
+			.alias_name = TYPED_MEMORY_CARVEOUT_ALIAS,
 			.raw_name = "carveout",
 			.size	= SZ_4M,
 		},
@@ -129,6 +132,7 @@ static struct ion_platform_heap hobot_heaps[] = {
 			.id	= (uint32_t)ION_HEAP_TYPE_CHUNK,
 			.type	= ION_HEAP_TYPE_CHUNK,
 			.name	= TYPED_MEMORY_CHUNK,
+			.alias_name = TYPED_MEMORY_CHUNK,
 			.raw_name = "chunk",
 			.size	= SZ_4M,
 			.align	= SZ_64K,
@@ -138,18 +142,21 @@ static struct ion_platform_heap hobot_heaps[] = {
 			.id	= (uint32_t)ION_HEAP_TYPE_DMA,
 			.type	= ION_HEAP_TYPE_DMA,
 			.name	= TYPED_MEMORY_CMA,
+			.alias_name = TYPED_MEMORY_CMA_ALIAS,
 			.raw_name = "ion_cma",
 		},
 		{
 			.id     = (uint32_t)ION_HEAP_TYPE_CUSTOM,
 			.type   = ION_HEAP_TYPE_CUSTOM,
 			.name   = TYPED_MEMORY_CUSTOM,
+			.alias_name = TYPED_MEMORY_CUSTOM,
 			.raw_name = "custom",
 		},
 		{
 			.id 	= (uint32_t)ION_HEAP_TYPE_CMA_RESERVED,
 			.type	= ION_HEAP_TYPE_CMA_RESERVED,
 			.name	= TYPED_MEMORY_CMA_RESERVED,
+			.alias_name = TYPED_MEMORY_CMA_RESERVED_ALIAS,
 			.raw_name = "cma_reserved",
 			.size	= SZ_4M,
 		},
@@ -157,18 +164,21 @@ static struct ion_platform_heap hobot_heaps[] = {
 			.id = (uint32_t)ION_HEAP_TYPE_SRAM_LIMIT,
 			.type	= ION_HEAP_TYPE_SRAM_LIMIT,
 			.name	= TYPED_MEMORY_SRAM_LIMIT,
+			.alias_name = TYPED_MEMORY_SRAM_LIMIT,
 			.raw_name = "limit_sram",
 		},
 		{
 			.id = (uint32_t)ION_HEAP_TYPE_INLINE_ECC,
 			.type	= ION_HEAP_TYPE_INLINE_ECC,
 			.name	= TYPED_MEMORY_INLINE_ECC,
+			.alias_name = TYPED_MEMORY_INLINE_ECC,
 			.raw_name = "inline_ecc",
 		},
 		{
 			.id = (uint32_t)ION_HEAP_TYPE_DMA_EX,
 			.type	= ION_HEAP_TYPE_DMA_EX,
 			.name	= TYPED_MEMORY_DMA_EX,
+			.alias_name = TYPED_MEMORY_DMA_EX,
 			.raw_name = "cma_ex",
 		},
 };
@@ -1489,7 +1499,7 @@ struct hobot_ion * hb_mem_server_init(uint32_t default_perm)
 	//coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 	pool_attr.context_free = (void *) dispatch_context_free;
 	pool_attr.lo_water = 2;
-	pool_attr.hi_water = 4;
+	pool_attr.hi_water = 12;
 	pool_attr.increment = 1;
 	pool_attr.maximum = 50;
 	pool_attr.tid_name = "hbmem_thread_pool";

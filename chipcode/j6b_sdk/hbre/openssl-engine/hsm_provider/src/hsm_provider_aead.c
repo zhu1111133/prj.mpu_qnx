@@ -3,13 +3,13 @@
 */
 
 #include "hsm_provider_aead.h"
+#include "hsm_provider_cipher.h"
 
 static OSSL_FUNC_cipher_newctx_fn hsm_cipher_newctx;
 static OSSL_FUNC_cipher_freectx_fn hsm_cipher_freectx;
 static OSSL_FUNC_cipher_cipher_fn hsm_cipher_cipher;
 static OSSL_FUNC_cipher_cipher_fn hsm_cipher_update;
 static OSSL_FUNC_cipher_final_fn hsm_cipher_final;
-static OSSL_FUNC_cipher_get_params_fn hsm_cipher_get_params;
 static OSSL_FUNC_cipher_gettable_ctx_params_fn hsm_cipher_gettable_ctx_params;
 static OSSL_FUNC_cipher_get_ctx_params_fn hsm_cipher_get_ctx_params;
 static OSSL_FUNC_cipher_settable_ctx_params_fn hsm_cipher_settable_ctx_params;
@@ -37,6 +37,54 @@ static void *hsm_cipher_newctx(void *provctx)
 {
     //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
     return OPENSSL_zalloc(sizeof(PROV_HSM_AEAD_CTX));
+}
+
+static OSSL_FUNC_cipher_dupctx_fn hsm_cipher_dupctx;
+/**
+ * @NO{S06EXXCXXU}
+ * @ASIL{QM}
+ * @brief Alloc cipher dup context
+ *
+ * @param[in] provctx: The context of new cipher
+ *
+ * @retval 1: success* @retval others: fail
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static void *hsm_cipher_dupctx(void *provctx)
+{
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    PROV_HSM_AEAD_CTX *srcctx = (PROV_HSM_AEAD_CTX *)provctx;
+    PROV_HSM_AEAD_CTX* dstctx;
+
+    //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    dstctx = OPENSSL_zalloc(sizeof(*srcctx));
+    if (dstctx == NULL) {
+        return NULL;
+    }
+    memcpy(dstctx, srcctx, sizeof(*srcctx));
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (srcctx->aead_ctx.aadlen > 0) {
+        //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+        //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        dstctx->aead_ctx.aad = OPENSSL_zalloc(srcctx->aead_ctx.aadlen);
+        if (dstctx->aead_ctx.aad == NULL) {
+            OPENSSL_free(dstctx);
+            //coverity[misra_c_2012_rule_22_1_violation:SUPPRESS], ## violation reason SYSSW_V_22.1_01
+            return NULL;
+        }
+        memcpy(dstctx->aead_ctx.aad, srcctx->aead_ctx.aad, srcctx->aead_ctx.aadlen);
+        dstctx->aead_ctx.aadlen = srcctx->aead_ctx.aadlen;
+    }
+
+    return dstctx;
 }
 
 /**
@@ -155,7 +203,13 @@ static int hsm_provider_aead_store_key_iv(hb_hsm_aead_ctx *actx, const unsigned 
 		actx->key_set = 1;
     }
 
-    if (NULL != iv) {
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (NULL != iv && actx->ivlen > 0) {
+        //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+        if (actx->ivlen > AES_BLOCK_SIZE) {
+            Log_Error("[%s:%d] gcm init unsupport iv len %d\n", __func__, __LINE__, actx->ivlen);
+            return 0;
+        }
         //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
         memcpy(actx->iv, iv, actx->ivlen);
         actx->iv_set = 1;
@@ -929,12 +983,61 @@ static int hsm_cipher_final(void *vctx, unsigned char *out, size_t *outl,
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 static int ossl_cipher_generic_get_params(OSSL_PARAM params[], unsigned int md,
                                    uint64_t flags,
                                    size_t kbits, size_t blkbits, size_t ivbits)
 {
     OSSL_PARAM *p;
 
+    p = OSSL_PARAM_locate(params, OSSL_CIPHER_PARAM_MODE);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    if (p != NULL && !OSSL_PARAM_set_uint(p, md)) {
+        ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_SET_PARAMETER);
+        return 0;
+    }
+    p = OSSL_PARAM_locate(params, OSSL_CIPHER_PARAM_AEAD);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+    if (p != NULL && !OSSL_PARAM_set_int(p, (flags & PROV_CIPHER_FLAG_AEAD) != 0)) {
+        ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_SET_PARAMETER);
+        return 0;
+    }
+    p = OSSL_PARAM_locate(params, OSSL_CIPHER_PARAM_CUSTOM_IV);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+    if (p != NULL && !OSSL_PARAM_set_int(p, (flags & PROV_CIPHER_FLAG_CUSTOM_IV) != 0)) {
+        ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_SET_PARAMETER);
+        return 0;
+    }
+    p = OSSL_PARAM_locate(params, OSSL_CIPHER_PARAM_CTS);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+    if (p != NULL && !OSSL_PARAM_set_int(p, (flags & PROV_CIPHER_FLAG_CTS) != 0)) {
+        ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_SET_PARAMETER);
+        return 0;
+    }
+    p = OSSL_PARAM_locate(params, OSSL_CIPHER_PARAM_TLS1_MULTIBLOCK);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+    if (p != NULL && !OSSL_PARAM_set_int(p, (flags & PROV_CIPHER_FLAG_TLS1_MULTIBLOCK) != 0)) {
+        ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_SET_PARAMETER);
+        return 0;
+    }
+    p = OSSL_PARAM_locate(params, OSSL_CIPHER_PARAM_HAS_RAND_KEY);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+    if (p != NULL && !OSSL_PARAM_set_int(p, (flags & PROV_CIPHER_FLAG_RAND_KEY) != 0)) {
+        ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_SET_PARAMETER);
+        return 0;
+    }
     p = OSSL_PARAM_locate(params, OSSL_CIPHER_PARAM_KEYLEN);
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
@@ -977,9 +1080,12 @@ static int ossl_cipher_generic_get_params(OSSL_PARAM params[], unsigned int md,
  * @callergraph
  * @design
  */
-static int hsm_cipher_get_params(OSSL_PARAM params[])
-{
-    return ossl_cipher_generic_get_params(params, 0, 0, 0, 8, 0);
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define ROV_FUNC_CIPHER_GET_PARAMS(name, md, kbits, blkbits, ivbits, flags)                             \
+static OSSL_FUNC_cipher_get_params_fn hsm_cipher_##name##_get_params;                                   \
+static int hsm_cipher_##name##_get_params(OSSL_PARAM params[])                                          \
+{                                                                                                       \
+    return ossl_cipher_generic_get_params(params, md, flags, kbits, blkbits, ivbits);                   \
 }
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
@@ -987,6 +1093,7 @@ static const OSSL_PARAM cipher_known_gettable_ctx_params[] = {
     OSSL_PARAM_octet_string(OSSL_CIPHER_PARAM_AEAD_TLS1_AAD, NULL, 0),
     OSSL_PARAM_octet_string(OSSL_CIPHER_PARAM_AEAD_TAG, NULL, 0),
     OSSL_PARAM_size_t(OSSL_CIPHER_PARAM_AEAD_TAGLEN, NULL),
+    OSSL_PARAM_octet_string(OSSL_CIPHER_PARAM_UPDATED_IV, NULL, 0),
     OSSL_PARAM_END
 };
 
@@ -1032,6 +1139,7 @@ static const OSSL_PARAM *hsm_cipher_gettable_ctx_params(ossl_unused void *cctx,
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int hsm_cipher_get_ctx_params(void *vctx, OSSL_PARAM params[])
 {
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
@@ -1062,7 +1170,6 @@ static int hsm_cipher_get_ctx_params(void *vctx, OSSL_PARAM params[])
             return 0;
         }
     }
-
     p = OSSL_PARAM_locate(params, OSSL_CIPHER_PARAM_AEAD_TAG);
     if (p != NULL) {
         vp = actx->tag;
@@ -1072,6 +1179,18 @@ static int hsm_cipher_get_ctx_params(void *vctx, OSSL_PARAM params[])
             ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_SET_PARAMETER);
             return 0;
         }
+    }
+    p = OSSL_PARAM_locate(params, OSSL_CIPHER_PARAM_UPDATED_IV);
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    if (p != NULL && !OSSL_PARAM_set_octet_string(p, actx->iv, actx->ivlen)) {
+        ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+        return 0;
+    }
+    p = OSSL_PARAM_locate(params, OSSL_CIPHER_PARAM_IVLEN);
+    //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+    if (p != NULL && !OSSL_PARAM_set_size_t(p, actx->ivlen)) {
+        ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_SET_PARAMETER);
+        return 0;
     }
 
     return 1;
@@ -1240,13 +1359,13 @@ const OSSL_DISPATCH hsm_cipher_##name##_cipher_functions[] = {                  
     { OSSL_FUNC_CIPHER_NEWCTX,                                                          \
       (void (*)(void)) hsm_cipher_newctx },                                             \
     { OSSL_FUNC_CIPHER_FREECTX, (void (*)(void)) hsm_cipher_freectx },                  \
-    { OSSL_FUNC_CIPHER_DUPCTX, (void (*)(void)) hsm_cipher_newctx },                    \
+    { OSSL_FUNC_CIPHER_DUPCTX, (void (*)(void)) hsm_cipher_dupctx },                    \
     { OSSL_FUNC_CIPHER_ENCRYPT_INIT, (void (*)(void)) hsm_cipher_##name##_einit },      \
     { OSSL_FUNC_CIPHER_DECRYPT_INIT, (void (*)(void)) hsm_cipher_##name##_dinit },      \
     { OSSL_FUNC_CIPHER_UPDATE, (void (*)(void))hsm_cipher_update },                     \
     { OSSL_FUNC_CIPHER_FINAL, (void (*)(void)) hsm_cipher_final },                      \
     { OSSL_FUNC_CIPHER_CIPHER, (void (*)(void)) hsm_cipher_cipher },                    \
-    { OSSL_FUNC_CIPHER_GET_PARAMS, (void (*)(void)) hsm_cipher_get_params },            \
+    { OSSL_FUNC_CIPHER_GET_PARAMS, (void (*)(void)) hsm_cipher_##name##_get_params },   \
     { OSSL_FUNC_CIPHER_GETTABLE_PARAMS,                                                 \
         (void (*)(void)) hsm_cipher_gettable_params },                                  \
     { OSSL_FUNC_CIPHER_GET_CTX_PARAMS, (void (*)(void))hsm_cipher_get_ctx_params },     \
@@ -1319,6 +1438,7 @@ ROV_FUNC_CIPHER_AEAD_EINIT(gcm128, NID_aes_128_gcm)
 //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
 ROV_FUNC_CIPHER_AEAD_DINIT(gcm128, NID_aes_128_gcm)
+ROV_FUNC_CIPHER_GET_PARAMS(gcm128, EVP_CIPH_GCM_MODE, 64, 64, 64, HSM_AES_GCM_FLAGS)
 //coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 ROV_FUNC_CIPHER_AEAD(gcm128)
 
@@ -1328,6 +1448,7 @@ ROV_FUNC_CIPHER_AEAD_EINIT(gcm192, NID_aes_192_gcm)
 //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
 ROV_FUNC_CIPHER_AEAD_DINIT(gcm192, NID_aes_192_gcm)
+ROV_FUNC_CIPHER_GET_PARAMS(gcm192, EVP_CIPH_GCM_MODE, 64, 64, 64, HSM_AES_GCM_FLAGS)
 //coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 ROV_FUNC_CIPHER_AEAD(gcm192)
 
@@ -1337,6 +1458,7 @@ ROV_FUNC_CIPHER_AEAD_EINIT(gcm256, NID_aes_256_gcm)
 //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
 ROV_FUNC_CIPHER_AEAD_DINIT(gcm256, NID_aes_256_gcm)
+ROV_FUNC_CIPHER_GET_PARAMS(gcm256, EVP_CIPH_GCM_MODE, 64, 64, 64, HSM_AES_GCM_FLAGS)
 //coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 ROV_FUNC_CIPHER_AEAD(gcm256)
 
@@ -1346,6 +1468,7 @@ ROV_FUNC_CIPHER_AEAD_EINIT(ccm128, NID_aes_128_ccm)
 //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
 ROV_FUNC_CIPHER_AEAD_DINIT(ccm128, NID_aes_128_ccm)
+ROV_FUNC_CIPHER_GET_PARAMS(ccm128, EVP_CIPH_CCM_MODE, 64, 64, 64, HSM_AES_CCM_FLAGS)
 //coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 ROV_FUNC_CIPHER_AEAD(ccm128)
 
@@ -1355,6 +1478,7 @@ ROV_FUNC_CIPHER_AEAD_EINIT(ccm192, NID_aes_192_ccm)
 //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
 ROV_FUNC_CIPHER_AEAD_DINIT(ccm192, NID_aes_192_ccm)
+ROV_FUNC_CIPHER_GET_PARAMS(ccm192, EVP_CIPH_CCM_MODE, 64, 64, 64, HSM_AES_CCM_FLAGS)
 //coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 ROV_FUNC_CIPHER_AEAD(ccm192)
 
@@ -1364,6 +1488,7 @@ ROV_FUNC_CIPHER_AEAD_EINIT(ccm256, NID_aes_256_ccm)
 //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
 ROV_FUNC_CIPHER_AEAD_DINIT(ccm256, NID_aes_256_ccm)
+ROV_FUNC_CIPHER_GET_PARAMS(ccm256, EVP_CIPH_CCM_MODE, 64, 64, 64, HSM_AES_CCM_FLAGS)
 //coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 ROV_FUNC_CIPHER_AEAD(ccm256)
 
@@ -1373,6 +1498,7 @@ ROV_FUNC_CIPHER_AEAD_EINIT(gcmsm4, NID_sm4_gcm)
 //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
 ROV_FUNC_CIPHER_AEAD_DINIT(gcmsm4, NID_sm4_gcm)
+ROV_FUNC_CIPHER_GET_PARAMS(gcmsm4, EVP_CIPH_GCM_MODE, 64, 64, 64, HSM_AES_GCM_FLAGS)
 //coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 ROV_FUNC_CIPHER_AEAD(gcmsm4)
 
@@ -1382,5 +1508,6 @@ ROV_FUNC_CIPHER_AEAD_EINIT(ccmsm4, NID_sm4_ccm)
 //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
 ROV_FUNC_CIPHER_AEAD_DINIT(ccmsm4, NID_sm4_ccm)
+ROV_FUNC_CIPHER_GET_PARAMS(ccmsm4, EVP_CIPH_CCM_MODE, 64, 64, 64, HSM_AES_CCM_FLAGS)
 //coverity[misra_c_2012_rule_11_1_violation:SUPPRESS], ## violation reason SYSSW_V_11.1_01
 ROV_FUNC_CIPHER_AEAD(ccmsm4)

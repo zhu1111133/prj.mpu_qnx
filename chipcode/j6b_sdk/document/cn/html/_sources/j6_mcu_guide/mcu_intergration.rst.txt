@@ -35,6 +35,12 @@ MCU SRAM调整指导
 
 请参考: :doc:`MCU SRAM调整指导 <./mcu_os_dev_guide/j6_sysdev_mcu_7_sram_partition>`
 
+功能安全集成指导
+~~~~~~~~~~~~~~~~~
+
+请参考 :doc:`J6X MCU域STL功能和集成介绍 <../j6_safety/stl/j6_safty_mcu_stl>`
+
+
 
 
 Data Abort异常处理集成指导
@@ -111,7 +117,7 @@ Data Abort处理流程示意图：
             push {r2}
             mrc p15, 0, r2, c6, c0, 0 ;DFAR
             push {r2}
-        
+
         // 进入判断是否异常是访问Main域导致的逻辑
         call_user_handler0:
             mov r0, sp
@@ -160,7 +166,7 @@ Data Abort处理流程示意图：
             pop {r0}
             // 从abort模式恢复执行
             subs pc, lr, #0 ; lr aready changed before, return from abort
-    
+
     os_process0: //这个OS的处理由OS实现
         //省略OS默认对data abort异常的处理
 

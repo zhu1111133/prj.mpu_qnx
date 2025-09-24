@@ -127,9 +127,10 @@ Fastboot udp
 
 指定镜像版本号获取，在内核命令行执行以下命令：
 
-.. @TODO：add bl31 and vdsp version cmd by lianghong01.liu.
+.. @TODO：add bl31 version cmd by lianghong01.liu.
 
 ::
 
    Release版本：cat /etc/version
-   BPU版本：cat /sys/devices/system/bpu/bpu0/fw_version
+   BPU版本，启动BPU后查看版本：cat /sys/devices/system/bpu/bpu0/fw_version
+   VDSP版本，启动VDSP后查看版本：cat /sys/class/remoteproc/remoteproc1/version

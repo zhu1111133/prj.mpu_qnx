@@ -49,7 +49,7 @@
     <title>2.3. ETH的配置</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -303,7 +303,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -343,41 +364,12 @@
 <p>Note: Acore ETH支持RGMII模式</p>
 <section id="pinctrl">
 <h2 id="pinctrl"><span class="section-number">2.3.1. </span>PINCTRL<a class="headerlink" href="#pinctrl" title="Link to this heading">¶</a></h2>
-<p>dts配置如下：</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>peri_emac1:<span class="w"> </span>peri_emac1_func<span class="w"> </span><span class="o">{</span>
-<span class="w">        </span>pinmux<span class="w"> </span><span class="o">{</span>
-<span class="w">                </span><span class="k">function</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"peri_emac1"</span><span class="p">;</span>
-<span class="w">                </span><span class="nv">pins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"peri_i2c3_scl"</span>,<span class="w"> </span><span class="s2">"peri_i2c3_sda"</span>,<span class="w"> </span><span class="s2">"peri_spi1_csn0"</span>,
-<span class="w">                                </span><span class="s2">"peri_spi1_csn1"</span>,<span class="w"> </span><span class="s2">"peri_spi1_sclk"</span>,
-<span class="w">                                </span><span class="s2">"peri_spi1_mosi"</span>,<span class="w"> </span><span class="s2">"peri_spi1_miso"</span>,<span class="w"> </span><span class="s2">"peri_qspi_hold_io3"</span>,
-<span class="w">                                </span><span class="s2">"peri_qspi_sck"</span>,<span class="w"> </span><span class="s2">"peri_qspi_so_io1"</span>,
-<span class="w">                                </span><span class="s2">"peri_qspi_si_io0"</span>,<span class="w"> </span><span class="s2">"peri_qspi_csn"</span>,<span class="w"> </span><span class="s2">"peri_qspi_wp_io2"</span>,
-<span class="w">                                </span><span class="s2">"peri_xtalo1_25m"</span><span class="p">;</span>
-<span class="w">        </span><span class="o">}</span><span class="p">;</span>
-<span class="w">        </span>pinconf<span class="w"> </span><span class="o">{</span>
-<span class="w">                </span><span class="nv">pins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"peri_i2c3_scl"</span>,<span class="w"> </span><span class="s2">"peri_i2c3_sda"</span>,<span class="w"> </span><span class="s2">"peri_spi1_csn0"</span>,
-<span class="w">                                </span><span class="s2">"peri_spi1_csn1"</span>,<span class="w"> </span><span class="s2">"peri_spi1_sclk"</span>,
-<span class="w">                                </span><span class="s2">"peri_spi1_mosi"</span>,<span class="w"> </span><span class="s2">"peri_spi1_miso"</span>,<span class="w"> </span><span class="s2">"peri_qspi_hold_io3"</span>,
-<span class="w">                                </span><span class="s2">"peri_qspi_sck"</span>,<span class="w"> </span><span class="s2">"peri_qspi_so_io1"</span>,
-<span class="w">                                </span><span class="s2">"peri_qspi_si_io0"</span>,<span class="w"> </span><span class="s2">"peri_qspi_csn"</span>,<span class="w"> </span><span class="s2">"peri_qspi_wp_io2"</span>,
-<span class="w">                                </span><span class="s2">"peri_xtalo1_25m"</span><span class="p">;</span>
-<span class="w">                </span>drive-strength<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">4</span>&gt;<span class="p">;</span>
-<span class="w">                </span>low-power-enable<span class="p">;</span>
-<span class="w">                </span>bias-disable<span class="p">;</span>
-<span class="w">        </span><span class="o">}</span><span class="p">;</span>
-<span class="o">}</span><span class="p">;</span>
-</pre></div>
-</div>
-<p>pinmux：配置pin的管脚复用；</p>
-<p>pinconf：配置电气属性，主要关注drive-strength，drive-strength表示驱动能力，需要结合信号质量测试确定；</p>
-<p>low-power-enable：代表pin脚的电压配置成1.8V；</p>
-<p>bias-disable：代表pin脚既不拉高也不拉低；</p>
 </section>
 <section id="phy">
 <h2 id="phy"><span class="section-number">2.3.2. </span>PHY<a class="headerlink" href="#phy" title="Link to this heading">¶</a></h2>
 <p>dts如下：</p>
 <p>确保在phy使用前完成了复位，并处于解复位状态。</p>
-<p>uboot dts配置如下：</p>
+<p>boot dts路径在uboot/arch/arm/dts/hobot-j6b-evm.dts，配置如下：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>eth1:<span class="w"> </span>gmac1<span class="w"> </span><span class="o">{</span>
 <span class="w">        </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"okay"</span><span class="p">;</span>
 <span class="w">        </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,j6-gmac"</span><span class="p">;</span>
@@ -401,10 +393,11 @@
 <p>phy-mode：phy interface模式；</p>
 <p>pinctrl-names：pinctrl选择的配置组名，此处表示使用默认配置；</p>
 <p>pinctrl-0：pinctrl的引用节点；</p>
+<p>phy-handle：选中的phy设备节点；</p>
 <p>phy-reset-gpios： phy硬件复位的gpio引脚；</p>
 <p>compatible: phy的匹配类型，支持C22/C45；</p>
 <p>reg：表示phy的mdio地址；</p>
-<p>kernel dts配置如下：</p>
+<p>kernel dts在hbbin/qnxdts/hobot-j6b-soc.dtsi，配置如下：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>ethernet1:<span class="w"> </span>ethernet@0x25014000<span class="w"> </span><span class="o">{</span>
 <span class="w">        </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"okay"</span><span class="p">;</span>
 <span class="w">        </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,hobot_gmac"</span><span class="p">;</span>
@@ -427,6 +420,7 @@
 </pre></div>
 </div>
 <p>phy-mode：phy interface模式；</p>
+<p>phy-handle：选中的phy设备节点；</p>
 <p>phy-reset：phy硬件复位的gpio引脚；</p>
 <p>index：eth的编号，用于匹配对应的pinctrl function；</p>
 <p>pinctrl-names：pinctrl选择的配置组名，此处表示使用默认配置；</p>

@@ -66,6 +66,7 @@ EB配置项生成的文件
 - Config\\McalCdd\\gen\\src\\Wdg3_PBcfg.c
 - Config\\McalCdd\\gen\\src\\Wdg4_PBcfg.c
 
+gen目录名称会根据实际调整
 
 描述
 ---------------------------------------------------------------------

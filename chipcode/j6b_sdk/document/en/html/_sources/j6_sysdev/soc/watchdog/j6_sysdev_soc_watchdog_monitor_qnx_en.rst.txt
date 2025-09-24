@@ -1,4 +1,0 @@
-Watchdog Monitoring Solution
-===============================
-
-Watchdog0 is enabled by default to realize the monitoring of corresponding QNX process scheduling. wdtkick process is scheduled once in 5000ms to feed the dog, and if it is not scheduled for execution for more than 20648ms, it will trigger the dog to bark, and then reboot by mcu control.

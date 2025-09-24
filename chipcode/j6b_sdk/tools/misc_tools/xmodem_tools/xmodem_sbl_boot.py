@@ -381,12 +381,14 @@ if __name__ == "__main__":
         hb_xmodem_send_acore_file('acore_uboot', s_addr, img_file,
                                   acore_uart_port, uart_rate)
 
+    time.sleep(2)
     ser = serial.Serial(acore_uart_port, uart_rate, timeout=0.1)
     start_time = time.time()
     send_timeout = 10
     accumulated_data = ""
     send_str = '\n'
     while True:
+        time.sleep(0.1)
         ser.write(send_str.encode('utf-8'))
         if ser.in_waiting:
             load_flag = ser.read(ser.in_waiting).decode('utf-8', 'ignore')

@@ -316,14 +316,8 @@ static ssize_t bpu_core_task_time_show(struct device *dev, struct device_attribu
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
 	struct bpu_core *core = (struct bpu_core *)dev_get_drvdata(dev);
 	struct bpu_task *tmp_tasks;
-	int32_t i, len;
+	int32_t i, len, start = 0, end = 0;
 	int32_t ret;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
-	tmp_tasks = (struct bpu_task *)osal_kzalloc((sizeof(struct bpu_task)
-			* (uint32_t)BPU_CORE_RECORE_NUM), OSAL_KMALLOC_KERNEL);
-	if (tmp_tasks == NULL) {
-		return sprintf(buf, "Alloc debug buffer failed!\n");
-	}
 
 	ret = sprintf(buf, "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n",
 					"index",
@@ -337,13 +331,24 @@ static ssize_t bpu_core_task_time_show(struct device *dev, struct device_attribu
 
 	len = (int32_t)osal_fifo_len(&core->done_task_fifo);
 	if (len <= 0) {
-		osal_kfree((void *)tmp_tasks);
 		return ret;
 	}
+
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+	tmp_tasks = (struct bpu_task *)osal_kzalloc(len, OSAL_KMALLOC_KERNEL);
+	if (tmp_tasks == NULL) {
+		return sprintf(buf, "Alloc debug buffer failed!\n");
+	}
+
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	len = osal_fifo_out_peek(&core->done_task_fifo, tmp_tasks, (uint32_t)len);
-	for(i = 0; i < len / (int32_t)sizeof(struct bpu_task); i++) {
+	end = len / (int32_t)sizeof(struct bpu_task);
+	if (end > MAX_TASK_TIME_RECORD) {
+		start = end - MAX_TASK_TIME_RECORD;
+	}
+	for(i = start; i < end; i++) {
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS] ## violation reason SYSSW_V_18.4_02
 		ret += sprintf(buf + ret,
 				"%d\t%lld:%d\t%d\t%d:%d\t%d\t%lld\t%lld\t%lldus\n",

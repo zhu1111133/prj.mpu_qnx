@@ -48,7 +48,7 @@ int32_t hobot_mipi_host_probe_cdev(struct mipi_dhdev_s *dhdev)
 	devno = MKDEV(g_mh_major, (uint32_t)(dhdev->port));
 	osdev->devno = devno;
 	p_cdev = &osdev->cdev_s;
-	p_cdev->pool_attr.hi_water = 1U;
+	p_cdev->pool_attr.hi_water = 6U;
 	snprintf(device_name, sizeof(device_name), "%s%d", MIPI_HOST_DNAME, dhdev->port);
 	ret = qnx_drv_register_ops_unlocked(p_cdev, device_name, devno, &hobot_mipi_host_fops);
 	if (ret != 0) {

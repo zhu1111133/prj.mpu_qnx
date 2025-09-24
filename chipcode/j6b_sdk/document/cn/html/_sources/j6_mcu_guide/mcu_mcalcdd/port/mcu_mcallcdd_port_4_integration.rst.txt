@@ -24,23 +24,33 @@ Example：Step to configure a pin
 .. image:: media/image8.png
     :align: center
 
-每个PortContainer可以包含多个PortPin，既可以在该界面对每个PortPin进行设置，也可以通过双击index进入下一界面。
+每个PortContainer可以包含多个PortPin，既可以在该界面对每个PortPin进行设置，也可以通过双击index进入详细配置界面。
 
 .. image:: media/image9.png
     :align: center
 
-下图界面中最重要的一项是PortPin Id的设置，该Id为软件定义Id。该Id可复用的功能可在本章最后一小节的表中查看。
+下图界面是PORT最重要的一项PortPin Id的配置，该Id为软件定义Id。该Id可复用的功能可在本章最后一小节的表中查看。
 
-PORT模块的主要功能之一就是配置引脚的参数，该功能在PortPin容器中配置，可以通过勾选设置引脚Schmitt使能、输入使能、电压等参数，也可以通过字符串设置PortPin
-Id，通过列表选择Drive Strength、PullType等参数。其中ConfigType0代表不使能Slew rate control, 电平变化时间更短，ConfigType1代表使能Slew rate control，电平变化时间相对更长，
-具体时间依赖于相应硬件设计。Drive Strength最高包含16个档次，数字越大，驱动性能越好。
+.. image:: media/image10.png
+    :align: center
+
+PORT模块的主要功能之一就是配置引脚的参数，该功能在PortPin容器中配置:
+
+1. 可在容器中自定义PortPin Id对应名称，该名称仅作表述，不在代码中起作用；
+
+2. 可在详细配置中勾选设置Schmitt使能、输入使能、GPIO使能、输入输出方向是否可变、MUX的mode是否可变；
+
+3. 可在详细配置中通过列表选择IO类型(SDIO or GPIO)、Slew Rate、Drive Strength、PullType、电平方向和默认值等。
+
+补充：
+
+* Slew Rate选择ConfigType0代表不使能，高低电平切换速率正常，满足绝大部分场景；ConfigType1代表使能，高低电平切换更快，一般适用高速的通信场景。用户根据自己的硬件方案自行配置。
+
+* Drive Strength配置的数字越大，驱动能力越强。Drive Strength的区别主要由IO类型决定，SDIO一般包含16个档次、GPIO一般包含8个档次。
 
 .. attention::
     对于所有引脚，仅在Gpio模式下设置方向和电平才有实际意义和作用。
     当引脚复用为其它功能，如CAN TX、CAN RX、I2C SDA时，方向和电平由对应功能模块决定。无需配置方向和电平。
-
-.. image:: media/image10.png
-    :align: center
 
 初始化和调度
 ---------------------------------------------------------------------
@@ -523,3 +533,7 @@ SDIO和GPIO为两种IO类型，主要差异在于可配置的驱动强度等级�
 | 65     | 2#7              | FUSA_ERR1          | FUSA_ERR1     | Reserved      | PIN_KEEP      | GPIO_AON      | SDIO    |
 +--------+------------------+--------------------+---------------+---------------+---------------+---------------+---------+
 
+
+.. attention::
+
+    PIN_KEEP模式下，pin会维持其切换到PIN_KEEP模式前的电平状态，不随外部变化，目前主要用于AON的power相关控制

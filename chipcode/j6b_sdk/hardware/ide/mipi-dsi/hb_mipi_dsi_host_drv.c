@@ -899,6 +899,8 @@ static int32_t hb_mipi_dsi_host_probe(struct platform_device *pdev)
 	dsi_priv->status = BIT(MIPI_DSI_HOST_DEINIT);
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	spin_lock_init(&dsi_priv->hw_lock);
+	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
+	dsi_io_lock_init();
 
 	dsi_priv->debugfs = mipi_dsi_host_create_debugfs(&dsi_priv->debug, (uint8_t)dsi->port);
 	if (NULL == dsi_priv->debugfs) {

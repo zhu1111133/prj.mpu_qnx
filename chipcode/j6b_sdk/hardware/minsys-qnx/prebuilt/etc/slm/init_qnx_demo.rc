@@ -21,7 +21,7 @@ service ufs /sbin/devb-ufs ufs hc=hobot-j6x,ioport=0x39410000,irq=203,wb=on blk 
     depend service boardinfo
     type devb_ufs_t
 
-service ramdisk /sbin/devb-ram ram capacity=1 blk ramdisk=16m,cache=512k,vnode=256
+service ramdisk /sbin/devb-ram ram capacity=1 blk ramdisk=8m,cache=512k,vnode=256
     waitfor /dev/ram0
     depend service ufs
     type ramdisk_t

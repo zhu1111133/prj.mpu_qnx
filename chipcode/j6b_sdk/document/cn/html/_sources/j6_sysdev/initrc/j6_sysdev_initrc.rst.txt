@@ -22,7 +22,7 @@ initrc提供Linux类似Systemd，Qnx类似Slm和HAM的功能。支持进程保�
 
 .. code:: text
 
-    testinitrc -f /etc/slm/init_qnx.rc -m 0 -s 0 &
+    hbinitrc -f /etc/slm/init_qnx.rc -m 0 -s 0 &
 
 配置脚本
 ===============

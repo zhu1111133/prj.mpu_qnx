@@ -25,9 +25,11 @@ MCU系统每个核有2个定时器，每个定时器有4路通道，每路通道
 - McalCdd\\Gpt\\inc\\Gpt_Types.h
 - McalCdd\\Gpt\\inc\\Gpt.h
 - McalCdd\\Gpt\\src\\Gpt.c
-- Config\\McalCdd\\gen\\inc\\Gpt_Cfg.h
-- Config\\McalCdd\\gen\\inc\\Gpt_PBcfg.h
-- Config\\McalCdd\\gen\\src\\Gpt_PBcfg.c
+- Config\\McalCdd\\gen\\Gpt\\inc\\Gpt_Cfg.h
+- Config\\McalCdd\\gen\\Gpt\\inc\\Gpt_PBcfg.h
+- Config\\McalCdd\\gen\\Gpt\\src\\Gpt_PBcfg.c
+
+gen目录名称会根据实际调整
 
 文件关系图
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -38,9 +40,18 @@ MCU系统每个核有2个定时器，每个定时器有4路通道，每路通道
 描述
 ---------------------------------------------------------------------
 
-S01E10 GPT子系统用于向其他驱动模块和BSW层提供timer定时计数的功能。
-有部分GPT硬件资源被系统模块占用，用户不可配。
+GPT子系统用于向其他驱动模块和BSW层提供timer定时计数的功能。
 
+有部分GPT硬件资源被系统模块占用，用户不可配，其中：
+
+
+
+
+1. Instance0的Channel0-1用于PredefTimer；Channel2用于PMIC WDG；Channel3用于STBM；
+
+2. Instance1的Channel0-1用于内部WDG；
+
+3. 如果需要使用Adc toggle，在GPT EB申请固定通道，并调用GPT的ADC toggle接口即可。
 
 
 .. image:: media/image1.png

@@ -49,7 +49,7 @@
     <title>3.1.5. Integration Guide</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -460,7 +460,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
       
     
     </li>
@@ -562,7 +562,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -686,11 +707,11 @@
 <ul class="simple">
 <li><p>As an example of the following figure:</p></li>
 </ul>
-<img alt="../../../_images/EB_01.png" class="align-center" src="../../../_images/EB_01.png"/>
+<img alt="../../../_images/EB_013.png" class="align-center" src="../../../_images/EB_013.png"/>
 </section>
 <section id="adcgeneral">
 <h4 id="adcgeneral"><span class="section-number">3.1.5.1.1.2. </span>AdcGeneral<a class="headerlink" href="#adcgeneral" title="Link to this heading">¶</a></h4>
-<img alt="../../../_images/EB_02.png" class="align-center" src="../../../_images/EB_02.png"/>
+<img alt="../../../_images/EB_023.png" class="align-center" src="../../../_images/EB_023.png"/>
 <ul class="simple">
 <li><p>Adc_StartStopGroup API: Enables or disables the ADC Start and Stop group functionality.</p></li>
 <li><p>Adc_ReadGroup API: Enables or disables the ADC Read Group functionality.</p></li>
@@ -712,7 +733,7 @@
 <ul class="simple">
 <li><p>Use default configuration as shown in the example figure below:</p></li>
 </ul>
-<img alt="../../../_images/EB_03.png" class="align-center" src="../../../_images/EB_03.png"/>
+<img alt="../../../_images/EB_033.png" class="align-center" src="../../../_images/EB_033.png"/>
 <ul class="simple">
 <li><p>Adc Use Software Injected Groups: Enables or disables software-triggered injected sampling.</p></li>
 <li><p>Adc Enable DMA support: Enables or disables ADC DMA functionality (not supported).</p></li>
@@ -738,7 +759,7 @@
 <ul class="simple">
 <li><p>Use default configuration as shown in the example figure below:</p></li>
 </ul>
-<img alt="../../../_images/EB_04.png" class="align-center" src="../../../_images/EB_04.png"/>
+<img alt="../../../_images/EB_043.png" class="align-center" src="../../../_images/EB_043.png"/>
 <ul class="simple">
 <li><p>Adc Channel Value Signed: Not in use, planned for removal.</p></li>
 <li><p>Adc Group First Channel Fixed: Not in use, planned for removal.</p></li>
@@ -748,16 +769,17 @@
 </section>
 <section id="adchwunit-page">
 <h3 id="adchwunit-page"><span class="section-number">3.1.5.1.2. </span>AdcHwUnit Page<a class="headerlink" href="#adchwunit-page" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_05.png" class="align-center" src="../../../_images/EB_05.png"/>
+<img alt="../../../_images/EB_053.png" class="align-center" src="../../../_images/EB_053.png"/>
 <ul class="simple">
 <li><p>Double-click the corresponding index row to enter the following configuration page, which primarily describes ADC hardware settings.</p></li>
 </ul>
 <section id="general">
 <h4 id="general"><span class="section-number">3.1.5.1.2.1. </span>General<a class="headerlink" href="#general" title="Link to this heading">¶</a></h4>
-<img alt="../../../_images/EB_06.png" class="align-center" src="../../../_images/EB_06.png"/>
+<img alt="../../../_images/EB_063.png" class="align-center" src="../../../_images/EB_063.png"/>
 <ul class="simple">
 <li><p>Adc Hardware Unit: Defines the ADC hardware unit.</p></li>
 <li><p>Adc Logical Unit ID: Specifies the ADC logical ID.</p></li>
+<li><p>Adc Core operating Id: MCU Core ID where the ADC is running.</p></li>
 <li><p>Adc Transfer Type: Defines ADC transfer type (Interrupt or DMA; currently only Interrupt is supported).</p></li>
 <li><p>Adc Source Clock: Specifies the ADC clock source.</p></li>
 <li><p>Adc Result Overwrite Enable: Enables or disables ADC result overwriting.</p></li>
@@ -765,13 +787,13 @@
 </section>
 <section id="adcgroup">
 <h4 id="adcgroup"><span class="section-number">3.1.5.1.2.2. </span>AdcGroup<a class="headerlink" href="#adcgroup" title="Link to this heading">¶</a></h4>
-<img alt="../../../_images/EB_07.png" class="align-center" src="../../../_images/EB_07.png"/>
+<img alt="../../../_images/EB_073.png" class="align-center" src="../../../_images/EB_073.png"/>
 <ul class="simple">
 <li><p>Double-click the corresponding index row to enter the following configuration page, which primarily describes ADC group settings.</p></li>
 </ul>
 <section id="id1">
 <h5 id="id1"><span class="section-number">3.1.5.1.2.2.1. </span>General<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h5>
-<img alt="../../../_images/EB_08.png" class="align-center" src="../../../_images/EB_08.png"/>
+<img alt="../../../_images/EB_082.png" class="align-center" src="../../../_images/EB_082.png"/>
 <ul class="simple">
 <li><p>Adc Group Id: Defines the ADC group ID.</p></li>
 <li><p>Adc Group Conversion Type: Specifies the ADC group conversion type (Normal or Injected).</p></li>
@@ -779,7 +801,7 @@
 <li><p>Adc Group Hardware Trigger Source: Specifies the hardware trigger source for hardware-triggered ADC (PWM0-11, Timer0-Timer5).</p></li>
 <li><p>Adc Group Access Mode: Defines the storage mode of ADC sampling result (Single or Streaming; currently only Single is supported).</p></li>
 <li><p>Adc Group Streaming Buffer Mode: Specifies the buffer type for streaming mode (Linear or Circular).</p></li>
-<li><p>Adc Group Without Interrupts: Defines whether ADC operates without interrupts (currently only Interrupt mode is supported).</p></li>
+<li><p>Adc Group Without Interrupts: Defines whether ADC operates without interrupts.</p></li>
 <li><p>Adc Group Without Dma: Defines whether ADC operates without DMA (currently DMA is not supported).</p></li>
 <li><p>Adc Group Streaming Number Samples: Defines the number of samples in ADC streaming mode.</p></li>
 <li><p>Adc Group Streaming Results Reorder: Records ADC streaming results.</p></li>
@@ -792,7 +814,7 @@
 </section>
 <section id="adcgroupdefinition">
 <h5 id="adcgroupdefinition"><span class="section-number">3.1.5.1.2.2.2. </span>AdcGroupDefinition<a class="headerlink" href="#adcgroupdefinition" title="Link to this heading">¶</a></h5>
-<img alt="../../../_images/EB_09.png" class="align-center" src="../../../_images/EB_09.png"/>
+<img alt="../../../_images/EB_091.png" class="align-center" src="../../../_images/EB_091.png"/>
 <ul class="simple">
 <li><p>AdcGroupDefinition: Defines which channels belong to the specified ADC group.</p></li>
 </ul>
@@ -1045,7 +1067,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

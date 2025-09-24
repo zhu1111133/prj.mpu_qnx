@@ -29,9 +29,10 @@
  */
 bool dw_spi_busy(const dw_spi_t *const spi)
 {
-    const volatile uint32_t *const addr = (uint32_t*)(spi->vbase + DW_SPI_SR);
+    //coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+    const volatile uint32_t *const addr = (uint32_t*)(spi->vbase + (uintptr_t)DW_SPI_SR);
     const uint32_t value = *addr;
-    return ((value & DW_SPI_SR_BUSY) != 0);
+    return ((value & DW_SPI_SR_BUSY) != 0U);
 }
 
 /**

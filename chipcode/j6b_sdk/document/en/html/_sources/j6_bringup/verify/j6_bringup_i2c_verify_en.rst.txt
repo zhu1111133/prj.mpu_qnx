@@ -190,10 +190,8 @@ MCU Descriptions
 +-------+---------------+--------------+------+
 | Name  | Start Address | End Address  | Size |
 +=======+===============+==============+======+
-|| i2c6 || 0x2344_0000  || 0x2344_FFFF || 64K |
-|| i2c7 || 0x2345_0000  || 0x2345_FFFF || 64K |
-|| i2c8 || 0x2346_0000  || 0x2346_FFFF || 64K |
-|| i2c9 || 0x2347_0000  || 0x2347_FFFF || 64K |
+|| i2c4 || 0x2043_0000  || 0x2043_FFFF || 64K |
+|| i2c5 || 0x2044_0000  || 0x2044_FFFF || 64K |
 +-------+---------------+--------------+------+
 
 **I2C Usage**
@@ -238,33 +236,34 @@ For user operations, the MCU provides three commands: `i2cset`, `i2cget`, and `i
    i2cget                CMD   --------  i2cget ch SlaveAddr Reg
    i2cset                CMD   --------  i2cset ch SlaveAddr Reg Val
 
-| Test command: i2cdetect + channel name (0-3)
+| Test command: i2cdetect + channel name (4-5)
 | Test example as follows: 
 
 .. code:: shell
 
-   horizon:/$ i2cdetect 0
-      0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
-   00:    -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
-   10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
-   20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
-   30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
-   40: 40 41 42 -- -- -- -- -- -- -- -- -- -- -- -- --
-   50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
-   60: -- -- 62 -- -- -- -- -- -- -- -- -- -- -- -- --
+   horizon:/$ i2cdetect 5
+        0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+   00:    -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+   10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+   20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+   30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+   40: 40 -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+   50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+   60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
    70: -- -- -- -- -- -- -- --
 
-| Test command: i2cset + channel name (0-3) + slave address + register address + value to set
+| Test command: i2cset + channel name (4-5) + slave address + register address + value to set
 | Test example as follows: 
 
 .. code:: shell
 
-   horizon:/$ i2cset 0 0x40 0x00 0xde
+   horizon:/$ i2cset 5 0x40 0x00 0xff
 
-| Test command: i2cget + channel name (0-3) + slave address + register address
+| Test command: i2cget + channel name (4-5) + slave address + register address
 | Test example as follows: 
 
 .. code:: shell
 
-   horizon:/$ i2cget 0 0x40 0x00
-   de
+   horizon:/$ i2cget 5 0x40 0x00
+   ff
+

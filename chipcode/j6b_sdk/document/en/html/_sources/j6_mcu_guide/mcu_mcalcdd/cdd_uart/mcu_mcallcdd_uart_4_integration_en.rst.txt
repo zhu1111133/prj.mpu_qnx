@@ -48,7 +48,7 @@ UartEcucPartitionRef Page
 .. image:: media_en/EB_04.png
     :align: center
 
-* UartEcucPartitionRef: Partition-related, currently not a focus.
+* UartEcucPartitionRef: Partition-related, multicore configuration needs, reference: :doc:`Resource/EcuC/Os User Manual <../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration_en>`.
 
 UartChannel Page
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -150,7 +150,7 @@ The use of the UART module in multicore environments comes with the following re
 * A single UART channel can only be used on one core and cannot span across multiple cores.
 * Different UART channels can be used independently on different cores.
 * When using UART asynchronous interfaces, the corresponding UART or DMA interrupts must be bound to a specific core. Refer to the section `Uart Interrupt Core Binding` for details.
-* Currently, the UART module does not require multicore configuration through EB.
+* Uart supports multi-core configuration under the AUTOSAR specification through the EcuC and Os modules of the EB tool.
 
 UART Interrupt Core Binding
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

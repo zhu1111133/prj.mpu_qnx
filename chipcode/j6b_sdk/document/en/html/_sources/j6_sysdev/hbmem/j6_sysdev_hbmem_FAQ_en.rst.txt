@@ -4,7 +4,7 @@ FAQ
 FAQ001: Memory Concept
 --------------------------------------------------------------------------------
 
-**Question: For the three types of ION-reserved memory, what are the purposes of the other two memory types (CMA-reserved and carveout)?**
+**Question: For the types of ION-reserved memory, what are the purposes of the other two memory types (CMA-reserved and carveout)?**
 
 **Answer: These two types essentially belong to carveout memory. They are distinguished because one carveout is mainly used for memory allocation by BPU and codec, while modules in VIO allocate from another carveout.**
 
@@ -152,7 +152,7 @@ FAQ006: Memory Sharing
 
 **Question: Why does DMA copy use memcopy instead of dmacopy for memory smaller than PAGE_SIZE?**
 
-**Answer: Previously, DMA copy had limitations on the size of memory it could handle, so memcopy was used for memory smaller than 4KB. Now, DMA copy supports memory sizes as small as 1 byte.**
+**Answer: Previously, DMA copy had limitations on the size of memory it could handle, so memcopy was used for memory smaller than PAGE_SIZE. Now, DMA copy supports memory sizes as small as 1 byte.**
 
 **Question: Why does a buffer need to be freed even if it's no longer used after the import?**
 

@@ -117,8 +117,8 @@ struct dsi_intr_mask_t {
 	uint32_t unmask;
 };
 
-//static DEFINE_SPINLOCK(dsi_io_lock);
 static osal_spinlock_t dsi_io_lock;
+
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS],  ## violation reason SYSSW_V_8.9_03
 static struct dsi_intr_mask_t g_intr_mask[] =
 {
@@ -154,6 +154,12 @@ static enum mipi_dsi_host_reg_name irq_reg[INT_NAME_MAX] = {
 	IRQ_REG(INT_ST0),
 	IRQ_REG(INT_ST1),
 };
+
+void dsi_io_lock_init(void)
+{
+	osal_spin_init(&dsi_io_lock);
+}
+
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS],  ## violation reason SYSSW_V_8.7_02
 uint32_t mipi_dsi_read_reg(uint32_t id, void *regbase, enum mipi_dsi_host_reg_name reg)
 {

@@ -46,10 +46,10 @@
   
   
   
-    <title>6.1.1. GPIO User Guide</title>
+    <title>7.1.1. GPIO User Guide</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -64,8 +64,8 @@
     <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="6.1.2. Pinctrl User Guide" href="j6_sysdev_soc_gpio_debug_pinctrl_use_qnx_en.html" />
-    <link rel="prev" title="6.1. GPIO &amp; PinCtrl" href="index.html" />
+    <link rel="next" title="7.1.2. Pinctrl User Guide" href="j6_sysdev_soc_gpio_debug_pinctrl_use_qnx_en.html" />
+    <link rel="prev" title="7.1. GPIO &amp; PinCtrl" href="index.html" />
   
    
 
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 6.1.1. GPIO User Guide </span>
+          <span class="md-header-nav__topic"> 7.1.1. GPIO User Guide </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -161,8 +161,8 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X System Software Development Manual</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">6. </span>SoC</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">6.1. </span>GPIO &amp; PinCtrl</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">7. </span>SoC</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">7.1. </span>GPIO &amp; PinCtrl</a></li>
       </ul>
     </div>
   </nav>
@@ -241,52 +241,59 @@
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">6. SoC</a>
+      <a href="../../ota/index.html" class="md-nav__link">6. OTA</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">7. SoC</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">6.1. GPIO & PinCtrl</a>
+      <a href="index.html" class="md-nav__link">7.1. GPIO & PinCtrl</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 6.1.1. GPIO User Guide </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 7.1.1. GPIO User Guide </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">6.1.1. GPIO User Guide</a>
+      <a href="#" class="md-nav__link md-nav__link--active">7.1.1. GPIO User Guide</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-soc-gpio-j6-sysdev-soc-gpio-debug-gpio-use-qnx-en--page-root" class="md-nav__link">6.1.1. GPIO User Guide</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-soc-gpio-j6-sysdev-soc-gpio-debug-gpio-use-qnx-en--page-root" class="md-nav__link">7.1.1. GPIO User Guide</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#driver-layer-description" class="md-nav__link">6.1.1.1. Driver Layer Description</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#driver-layer-description" class="md-nav__link">7.1.1.1. Driver Layer Description</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#gpio-driver-api" class="md-nav__link">6.1.1.1.1. GPIO Driver API</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#gpio-driver-api" class="md-nav__link">7.1.1.1.1. GPIO Driver API</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#get-and-free-gpio-from-device-tree" class="md-nav__link">6.1.1.1.1.1. Get and Free GPIO from Device Tree</a>
+        <li class="md-nav__item"><a href="#get-and-free-gpio-from-device-tree" class="md-nav__link">7.1.1.1.1.1. Get and Free GPIO from Device Tree</a>
         </li>
-        <li class="md-nav__item"><a href="#gpio-interrupt" class="md-nav__link">6.1.1.1.1.2. GPIO Interrupt</a>
+        <li class="md-nav__item"><a href="#gpio-interrupt" class="md-nav__link">7.1.1.1.1.2. GPIO Interrupt</a>
         </li>
-        <li class="md-nav__item"><a href="#direction" class="md-nav__link">6.1.1.1.1.3. Direction</a>
+        <li class="md-nav__item"><a href="#direction" class="md-nav__link">7.1.1.1.1.3. Direction</a>
         </li>
-        <li class="md-nav__item"><a href="#value" class="md-nav__link">6.1.1.1.1.4. Value</a>
+        <li class="md-nav__item"><a href="#value" class="md-nav__link">7.1.1.1.1.4. Value</a>
         </li>
-        <li class="md-nav__item"><a href="#mode" class="md-nav__link">6.1.1.1.1.5. Mode</a>
+        <li class="md-nav__item"><a href="#mode" class="md-nav__link">7.1.1.1.1.5. Mode</a>
         </li></ul>
             </nav>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#user-space-layer-description" class="md-nav__link">6.1.1.2. User-space Layer Description</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#user-space-layer-description" class="md-nav__link">7.1.1.2. User-space Layer Description</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#gpio-testing-tool" class="md-nav__link">6.1.1.2.1. GPIO Testing Tool</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#gpio-testing-tool" class="md-nav__link">7.1.1.2.1. GPIO Testing Tool</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#usage-instructions" class="md-nav__link">6.1.1.2.1.1. Usage Instructions</a>
+        <li class="md-nav__item"><a href="#usage-instructions" class="md-nav__link">7.1.1.2.1.1. Usage Instructions</a>
         </li>
-        <li class="md-nav__item"><a href="#gpio-print" class="md-nav__link">6.1.1.2.1.2. GPIO Print</a>
+        <li class="md-nav__item"><a href="#gpio-print" class="md-nav__link">7.1.1.2.1.2. GPIO Print</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -302,15 +309,17 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_soc_gpio_debug_pinctrl_use_qnx_en.html" class="md-nav__link">6.1.2. Pinctrl User Guide</a>
+      <a href="j6_sysdev_soc_gpio_debug_pinctrl_use_qnx_en.html" class="md-nav__link">7.1.2. Pinctrl User Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_sysdev_soc_gpio_debug_gpio_pinctrl_FAQ_qnx_en.html" class="md-nav__link">6.1.3. FAQ</a>
+      <a href="j6_sysdev_soc_gpio_debug_gpio_pinctrl_FAQ_qnx_en.html" class="md-nav__link">7.1.3. FAQ</a>
       
+    
+    </li></ul>
     
     </li></ul>
     
@@ -318,86 +327,77 @@
     <li class="md-nav__item">
     
     
-      <a href="../watchdog/index.html" class="md-nav__link">6.2. watchdog</a>
-      
-    
-    </li></ul>
-    
-    </li>
-    <li class="md-nav__item">
-    
-    
-      <a href="../../lbus/index.html" class="md-nav__link">7. Low-speed Bus</a>
+      <a href="../../lbus/index.html" class="md-nav__link">8. Low-speed Bus</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../eth/index.html" class="md-nav__link">8. ETH</a>
+      <a href="../../eth/index.html" class="md-nav__link">9. ETH</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../hbmem/index.html" class="md-nav__link">9. HBMEM</a>
+      <a href="../../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../ipc/index.html" class="md-nav__link">10. IPC</a>
+      <a href="../../ipc/index.html" class="md-nav__link">11. IPC</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../timesync/index.html" class="md-nav__link">11. Time Sync Solutions</a>
+      <a href="../../timesync/index.html" class="md-nav__link">12. Time Sync Solutions</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../exposure_sync/index.html" class="md-nav__link">12. exposure_sync</a>
+      <a href="../../exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../bpu/index.html" class="md-nav__link">13. BPU</a>
+      <a href="../../bpu/index.html" class="md-nav__link">14. BPU</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../storage/index.html" class="md-nav__link">14. Storage</a>
+      <a href="../../storage/index.html" class="md-nav__link">15. Storage</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../log/index.html" class="md-nav__link">15. Log System Introduction</a>
+      <a href="../../log/index.html" class="md-nav__link">16. Log System Introduction</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../initrc/index.html" class="md-nav__link">16. Initrc introduce</a>
+      <a href="../../initrc/index.html" class="md-nav__link">17. Initrc introduce</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../board_id/index.html" class="md-nav__link">17. Board ID</a>
+      <a href="../../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li></ul>
@@ -427,7 +427,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -445,33 +466,33 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-soc-gpio-j6-sysdev-soc-gpio-debug-gpio-use-qnx-en--page-root" class="md-nav__link">6.1.1. GPIO User Guide</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-soc-gpio-j6-sysdev-soc-gpio-debug-gpio-use-qnx-en--page-root" class="md-nav__link">7.1.1. GPIO User Guide</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#driver-layer-description" class="md-nav__link">6.1.1.1. Driver Layer Description</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#driver-layer-description" class="md-nav__link">7.1.1.1. Driver Layer Description</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#gpio-driver-api" class="md-nav__link">6.1.1.1.1. GPIO Driver API</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#gpio-driver-api" class="md-nav__link">7.1.1.1.1. GPIO Driver API</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#get-and-free-gpio-from-device-tree" class="md-nav__link">6.1.1.1.1.1. Get and Free GPIO from Device Tree</a>
+        <li class="md-nav__item"><a href="#get-and-free-gpio-from-device-tree" class="md-nav__link">7.1.1.1.1.1. Get and Free GPIO from Device Tree</a>
         </li>
-        <li class="md-nav__item"><a href="#gpio-interrupt" class="md-nav__link">6.1.1.1.1.2. GPIO Interrupt</a>
+        <li class="md-nav__item"><a href="#gpio-interrupt" class="md-nav__link">7.1.1.1.1.2. GPIO Interrupt</a>
         </li>
-        <li class="md-nav__item"><a href="#direction" class="md-nav__link">6.1.1.1.1.3. Direction</a>
+        <li class="md-nav__item"><a href="#direction" class="md-nav__link">7.1.1.1.1.3. Direction</a>
         </li>
-        <li class="md-nav__item"><a href="#value" class="md-nav__link">6.1.1.1.1.4. Value</a>
+        <li class="md-nav__item"><a href="#value" class="md-nav__link">7.1.1.1.1.4. Value</a>
         </li>
-        <li class="md-nav__item"><a href="#mode" class="md-nav__link">6.1.1.1.1.5. Mode</a>
+        <li class="md-nav__item"><a href="#mode" class="md-nav__link">7.1.1.1.1.5. Mode</a>
         </li></ul>
             </nav>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#user-space-layer-description" class="md-nav__link">6.1.1.2. User-space Layer Description</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#user-space-layer-description" class="md-nav__link">7.1.1.2. User-space Layer Description</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#gpio-testing-tool" class="md-nav__link">6.1.1.2.1. GPIO Testing Tool</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#gpio-testing-tool" class="md-nav__link">7.1.1.2.1. GPIO Testing Tool</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#usage-instructions" class="md-nav__link">6.1.1.2.1.1. Usage Instructions</a>
+        <li class="md-nav__item"><a href="#usage-instructions" class="md-nav__link">7.1.1.2.1.1. Usage Instructions</a>
         </li>
-        <li class="md-nav__item"><a href="#gpio-print" class="md-nav__link">6.1.1.2.1.2. GPIO Print</a>
+        <li class="md-nav__item"><a href="#gpio-print" class="md-nav__link">7.1.1.2.1.2. GPIO Print</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -489,19 +510,19 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="gpio-user-guide">
-<h1 id="j6-sysdev-soc-gpio-j6-sysdev-soc-gpio-debug-gpio-use-qnx-en--page-root"><span class="section-number">6.1.1. </span>GPIO User Guide<a class="headerlink" href="#j6-sysdev-soc-gpio-j6-sysdev-soc-gpio-debug-gpio-use-qnx-en--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-sysdev-soc-gpio-j6-sysdev-soc-gpio-debug-gpio-use-qnx-en--page-root"><span class="section-number">7.1.1. </span>GPIO User Guide<a class="headerlink" href="#j6-sysdev-soc-gpio-j6-sysdev-soc-gpio-debug-gpio-use-qnx-en--page-root" title="Link to this heading">¶</a></h1>
 <p>The J6B chip contains GPIO devices in two systems: peri and cam. Each device supports up to 32 GPIO pins, and Each GPIO pin supports interrupts.</p>
 <a class="reference internal image-reference" href="../../../_images/gpio_devs_j6b.png"><img alt="" class="align-left" src="../../../_images/gpio_devs_j6b.png" style="width: 842.0px; height: 402.0px;"/></a>
 <section id="driver-layer-description">
-<h2 id="driver-layer-description"><span class="section-number">6.1.1.1. </span>Driver Layer Description<a class="headerlink" href="#driver-layer-description" title="Link to this heading">¶</a></h2>
+<h2 id="driver-layer-description"><span class="section-number">7.1.1.1. </span>Driver Layer Description<a class="headerlink" href="#driver-layer-description" title="Link to this heading">¶</a></h2>
 <section id="gpio-driver-api">
-<h3 id="gpio-driver-api"><span class="section-number">6.1.1.1.1. </span>GPIO Driver API<a class="headerlink" href="#gpio-driver-api" title="Link to this heading">¶</a></h3>
+<h3 id="gpio-driver-api"><span class="section-number">7.1.1.1.1. </span>GPIO Driver API<a class="headerlink" href="#gpio-driver-api" title="Link to this heading">¶</a></h3>
 <p>It includes the following header files:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;libgpio.h&gt;</span>
 </pre></div>
 </div>
 <section id="get-and-free-gpio-from-device-tree">
-<h4 id="get-and-free-gpio-from-device-tree"><span class="section-number">6.1.1.1.1.1. </span>Get and Free GPIO from Device Tree<a class="headerlink" href="#get-and-free-gpio-from-device-tree" title="Link to this heading">¶</a></h4>
+<h4 id="get-and-free-gpio-from-device-tree"><span class="section-number">7.1.1.1.1.1. </span>Get and Free GPIO from Device Tree<a class="headerlink" href="#get-and-free-gpio-from-device-tree" title="Link to this heading">¶</a></h4>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="nf">gpio_get_direction</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">gpio</span><span class="p">);</span>
 
 <span class="kt">int32_t</span><span class="w"> </span><span class="nf">gpio_get_value</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">gpio</span><span class="p">);</span>
@@ -519,7 +540,7 @@
 </div>
 </section>
 <section id="gpio-interrupt">
-<h4 id="gpio-interrupt"><span class="section-number">6.1.1.1.1.2. </span>GPIO Interrupt<a class="headerlink" href="#gpio-interrupt" title="Link to this heading">¶</a></h4>
+<h4 id="gpio-interrupt"><span class="section-number">7.1.1.1.1.2. </span>GPIO Interrupt<a class="headerlink" href="#gpio-interrupt" title="Link to this heading">¶</a></h4>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="nf">gpio_config_intr_trigger_mode</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">gpio</span><span class="p">,</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">mode</span><span class="p">);</span>
 
 <span class="kt">int32_t</span><span class="w"> </span><span class="nf">gpio_enable_intr</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">gpio</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">enable_flag</span><span class="p">);</span>
@@ -537,15 +558,15 @@
 </div>
 </section>
 <section id="direction">
-<h4 id="direction"><span class="section-number">6.1.1.1.1.3. </span>Direction<a class="headerlink" href="#direction" title="Link to this heading">¶</a></h4>
+<h4 id="direction"><span class="section-number">7.1.1.1.1.3. </span>Direction<a class="headerlink" href="#direction" title="Link to this heading">¶</a></h4>
 <p>The <cite>direction</cite> indicates the direction of the GPIO port (0: output, 1: input).</p>
 </section>
 <section id="value">
-<h4 id="value"><span class="section-number">6.1.1.1.1.4. </span>Value<a class="headerlink" href="#value" title="Link to this heading">¶</a></h4>
+<h4 id="value"><span class="section-number">7.1.1.1.1.4. </span>Value<a class="headerlink" href="#value" title="Link to this heading">¶</a></h4>
 <p>When the <cite>direction</cite> is set to <cite>input</cite>, the <cite>value</cite> represents the input value (0: low, 1: high).</p>
 </section>
 <section id="mode">
-<h4 id="mode"><span class="section-number">6.1.1.1.1.5. </span>Mode<a class="headerlink" href="#mode" title="Link to this heading">¶</a></h4>
+<h4 id="mode"><span class="section-number">7.1.1.1.1.5. </span>Mode<a class="headerlink" href="#mode" title="Link to this heading">¶</a></h4>
 <p>To set an interrupt, the <cite>direction</cite> must be set to <cite>input</cite>, and the corresponding value should be set to <cite>mode</cite>.</p>
 <table>
 <thead>
@@ -592,7 +613,7 @@
 </section>
 </section>
 <section id="user-space-layer-description">
-<h2 id="user-space-layer-description"><span class="section-number">6.1.1.2. </span>User-space Layer Description<a class="headerlink" href="#user-space-layer-description" title="Link to this heading">¶</a></h2>
+<h2 id="user-space-layer-description"><span class="section-number">7.1.1.2. </span>User-space Layer Description<a class="headerlink" href="#user-space-layer-description" title="Link to this heading">¶</a></h2>
 <p>At the user layer, you can view requested GPIO pins via the <cite>/sys/kernel/debug/gpio/request</cite> node.</p>
 <p>Under the <cite>sys</cite> node, the following entries exist:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/userdata#<span class="w"> </span>cat<span class="w"> </span>/sys/kernel/debug/gpio/request
@@ -600,10 +621,10 @@ gpio<span class="o">[</span><span class="m">503</span><span class="o">]</span><s
 </pre></div>
 </div>
 <section id="gpio-testing-tool">
-<h3 id="gpio-testing-tool"><span class="section-number">6.1.1.2.1. </span>GPIO Testing Tool<a class="headerlink" href="#gpio-testing-tool" title="Link to this heading">¶</a></h3>
+<h3 id="gpio-testing-tool"><span class="section-number">7.1.1.2.1. </span>GPIO Testing Tool<a class="headerlink" href="#gpio-testing-tool" title="Link to this heading">¶</a></h3>
 <p>The <cite>gpio_debug</cite> tool is used at the user layer to test GPIO functionality.</p>
 <section id="usage-instructions">
-<h4 id="usage-instructions"><span class="section-number">6.1.1.2.1.1. </span>Usage Instructions<a class="headerlink" href="#usage-instructions" title="Link to this heading">¶</a></h4>
+<h4 id="usage-instructions"><span class="section-number">7.1.1.2.1.1. </span>Usage Instructions<a class="headerlink" href="#usage-instructions" title="Link to this heading">¶</a></h4>
 <p>Use <cite>gpio_debug</cite> to view the help for using the tool:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/userdata#<span class="w"> </span>use<span class="w"> </span>gpio_debug
 GPIO<span class="w"> </span>Driver<span class="w"> </span>Debug<span class="w"> </span>App
@@ -631,7 +652,7 @@ Examples:
 </div>
 </section>
 <section id="gpio-print">
-<h4 id="gpio-print"><span class="section-number">6.1.1.2.1.2. </span>GPIO Print<a class="headerlink" href="#gpio-print" title="Link to this heading">¶</a></h4>
+<h4 id="gpio-print"><span class="section-number">7.1.1.2.1.2. </span>GPIO Print<a class="headerlink" href="#gpio-print" title="Link to this heading">¶</a></h4>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/userdata#<span class="w"> </span>gpio_debug<span class="w"> </span>-l<span class="w"> </span>peri0
 Num:<span class="o">[</span><span class="m">480</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x3<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x32<span class="o">](</span>lo<span class="o">)</span>,<span class="w"> </span>Dir:<span class="o">[</span>out<span class="o">]</span>,<span class="w"> </span>value:<span class="o">[</span><span class="m">1</span><span class="o">]</span>
 Num:<span class="o">[</span><span class="m">481</span><span class="o">]</span>,<span class="w"> </span>Group:<span class="o">[</span>peri0<span class="o">]</span>,<span class="w"> </span>mux:<span class="o">[</span>0x3<span class="o">]</span>,<span class="w"> </span>cfg:<span class="o">[</span>0x32<span class="o">](</span>lo<span class="o">)</span>,<span class="w"> </span>Dir:<span class="o">[</span><span class="k">in</span><span class="o">]</span>,<span class="w"> </span>value:<span class="o">[</span><span class="m">0</span><span class="o">]</span>,<span class="w"> </span>irq:<span class="o">[</span>disable<span class="o">]</span>
@@ -685,7 +706,7 @@ Num:<span class="o">[</span><span class="m">511</span><span class="o">]</span>,<
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="index.html" title="6.1. GPIO &amp; PinCtrl"
+            <a href="index.html" title="7.1. GPIO &amp; PinCtrl"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -694,17 +715,17 @@ Num:<span class="o">[</span><span class="m">511</span><span class="o">]</span>,<
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">6.1. </span>GPIO &amp; PinCtrl </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">7.1. </span>GPIO &amp; PinCtrl </span>
               </div>
             </a>
           
           
-            <a href="j6_sysdev_soc_gpio_debug_pinctrl_use_qnx_en.html" title="6.1.2. Pinctrl User Guide"
+            <a href="j6_sysdev_soc_gpio_debug_pinctrl_use_qnx_en.html" title="7.1.2. Pinctrl User Guide"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">6.1.2. </span>Pinctrl User Guide </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">7.1.2. </span>Pinctrl User Guide </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -722,7 +743,7 @@ Num:<span class="o">[</span><span class="m">511</span><span class="o">]</span>,<
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

@@ -30,7 +30,8 @@
  */
 void dw_fini(void *const hdl)
 {
-    dw_spi_t  *const spi = hdl;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+    dw_spi_t  *const spi = (dw_spi_t *const)hdl;
     dw_spi_enable(spi, DW_SPI_DISABLE);
 
 #ifdef DW_DMA
@@ -51,10 +52,12 @@ void dw_fini(void *const hdl)
     }
 
     /* Unmap SPI register */
+    //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
     if (spi->vbase != (uintptr_t)MAP_FAILED) {
         munmap_device_memory((void *)spi->vbase, spi->map_size);
     }
 
     /* Free SPI structure */
+    //coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
     free(spi);
 }

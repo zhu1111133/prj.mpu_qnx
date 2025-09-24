@@ -21,6 +21,8 @@ typedef unsigned long	size_t;
 #define HSI_NULL 			((void *)0)
 #define HSI_EINVAL 			22
 #define HSI_ARRAY_SIZE(x)	(sizeof(x) / sizeof((x)[0]))
+#define HSI_GENMASK32(h, l)	(((~0U) >> (31U - ((uint32_t)(h)))) & (~0U << ((uint32_t)(l))))
+#define HSI_BIT(n)   		(1U << ((uint32_t)(n)))
 
 #define HSI_UIC_ARG_MIB_SEL(attr, sel)	(((((uint32_t)attr) & 0xFFFFU) << 16) | (((uint32_t)sel) & 0xFFFFU))
 #define HSI_UIC_ARG_MIB(attr)			HSI_UIC_ARG_MIB_SEL(attr, 0)
@@ -81,6 +83,35 @@ typedef unsigned long	size_t;
 #define LANEN_DIG_ANA_RX_DAC_CTRL1				0x11af
 #define LANEN_DIG_ANA_RX_DAC_CTRL_SEL1			0x11b1
 #define LANEN_DIG_ANA_RX_ANA_CAL_DAC_CTRL_EN1	0x11b8
+
+/* MPHY TX Equalization Registers */
+#define EQ_INVALID_VAL 0xffffffff
+#define EQ_MAX   64U
+// eq_main, bit 4~9 is tx_eq_main
+#define LANEN_DIG_ASIC_TX_OVRD_IN_1_LANE0 0x1002
+#define LANEN_DIG_ASIC_TX_OVRD_IN_1_LANE1 0x1102
+#define EQ_MAIN_MASK HSI_GENMASK32(9, 4)
+#define EQ_MAIN_SHIFT 4U
+#define EQ_MAIN_SET HSI_BIT(10)
+// eq_pre/eq_post, bit 0~5 is tx_eq_pre, bit 7~12 is tx_eq_post
+#define LANEN_DIG_ASIC_TX_OVRD_IN_2_LANE0 0x1003
+#define LANEN_DIG_ASIC_TX_OVRD_IN_2_LANE1 0x1103
+#define EQ_PRE_MASK HSI_GENMASK32(5, 0)
+#define EQ_PRE_SHIFT 0U
+#define EQ_PRE_SET HSI_BIT(6)
+#define EQ_POST_MASK HSI_GENMASK32(12, 7)
+#define EQ_POST_SHIFT 7U
+#define EQ_POST_SET HSI_BIT(13)
+
+/* MPHY RATEB */
+#define RAWLANEN_DIG_PCS_XF_RX_OVRD_IN_1_LANE0 0x3006
+#define RAWLANEN_DIG_PCS_XF_RX_OVRD_IN_1_LANE1 0x3106
+#define RX_REQ_OVRD_VAL HSI_BIT(2)
+#define RX_REQ_OVRD_EN HSI_BIT(3)
+#define RAWLANEN_DIG_PCS_XF_RX_PCS_OUT_LANE0 0x300f
+#define RAWLANEN_DIG_PCS_XF_RX_PCS_OUT_LANE1 0x310f
+#define RX_REQ_ACK HSI_BIT(0)
+
 
 /* L4 */
 #define T_CONNECTION_STATE		0x4020
@@ -153,6 +184,13 @@ struct ufs_mphy_calibration {
 	uint8_t ctle1;
 };
 
+struct ufs_mphy_tx_equalization {
+	uint32_t flag;
+	uint32_t main;
+	uint32_t pre;
+	uint32_t post;
+};
+
 /**
  * @struct ufs_hobot_hsi
  * @brief ufs hobot hsi structure
@@ -165,6 +203,7 @@ struct ufs_hobot_hsi {
 	struct hostos_ops *osops;	/**< host driver static assignment */
 	struct hsi_ops *hsiops;		/**< hsi driver static assignment */
 	struct ufs_mphy_calibration mphy_calibration; /**< ufs mphy calibration */
+	struct ufs_mphy_tx_equalization mphy_tx_eq;   /**< ufs mphy tx equalization */
 };
 
 struct hostos_ops {

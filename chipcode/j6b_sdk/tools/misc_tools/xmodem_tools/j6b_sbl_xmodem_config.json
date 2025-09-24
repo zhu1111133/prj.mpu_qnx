@@ -10,7 +10,7 @@
 			},
 			"sbl_pkg": {
 				"addr": "0x3FE03000",
-				"file": "sbl.pkg"
+				"file": "sbl_1B_B0.pkg"
 			},
 			"cmd_exit": {
 				"addr": "0x3FE00000",
@@ -22,7 +22,7 @@
 			},
 			"mcu_info": {
 				"addr": "0x40000000",
-				"file": "J6B_MCU_MPC4_B0_ONEBOX_V1.0.bin"
+				"file": "J6B_MCU_MPC4_1B_B0_V1.0.bin"
 			},
 			"acore_dtb": {
 				"addr": "0xAB000000",

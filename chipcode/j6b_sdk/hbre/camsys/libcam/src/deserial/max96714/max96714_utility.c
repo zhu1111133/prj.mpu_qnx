@@ -882,7 +882,7 @@ static int32_t max96714_init(deserial_info_t *deserial_if)
 		return ret;
 	}
 
-	if (deserial_if->deserial_attr & BIT(0)) {
+	if (deserial_if->deserial_attr & DES_ATTR_TUNNEL_ENABLE) {
 		ret = max96714_tunnel_config(deserial_if, &pipe_info);
 	} else {
 		ret = max96714_pipe_config(deserial_if, &pipe_info);
@@ -1005,8 +1005,13 @@ static int32_t deserializer_reset(const deserial_info_t *max96714_info)
 	return ret;
 }
 
-#if 0
+
 #ifdef CAM_DIAG
+
+#ifdef CAMERA_FRAMEWORK_HBN
+#include "poc_diag.h"
+#endif
+
 static int32_t get_enrty_num_of_sen(deserial_info_t *des)
 {
 	uint16_t link;
@@ -1018,7 +1023,6 @@ static int32_t get_enrty_num_of_sen(deserial_info_t *des)
 	}
 	return (int32_t)(sen != NULL ? ((int32_t)sen->entry_num) : -1);
 }
-
 static void sub_node_init(deserial_info_t *max96714_info, diag_node_info_t *parent_node, node_info_t sub_node)
 {
 	int32_t entry_num;
@@ -1027,46 +1031,35 @@ static void sub_node_init(deserial_info_t *max96714_info, diag_node_info_t *pare
 	entry_num = get_enrty_num_of_sen(max96714_info);
 	entry_num = (entry_num < 0) ? 0xf : entry_num;
 	for (i = 0, bit_field = 0; i < MAX_BIT_NUM; i++) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
-		if ((sub_node.mask & (1u << i)) != 0U) {
-			link = ((bool)sub_node.subevent_id) ? (sub_node.subevent_id + bit_field) : (i+1U);
-                        // coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-                        // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+		if ((sub_node.mask & ((uint8_t)1u << i)) != 0) {
+			link = (sub_node.subevent_id) ? (sub_node.subevent_id + bit_field) : (i+1);
 			m_diag_id = CAM_DES_DIAG_ID(entry_num, link, sub_node.subtype, sub_node.subid);
-			link_mask = (sub_node.subevent_id == LINK_ALL_FLAG) ? LINK_MASK_ALL : BIT(link-1U);
-			m_port_mask = vin_port_mask_of_des(max96714_info, (int32_t)link_mask);
-			if (m_port_mask == 0U) {
+			link_mask = (sub_node.subevent_id == LINK_ALL_FLAG) ? LINK_MASK_ALL : BIT(link-1);
+			m_port_mask = vin_port_mask_of_des(max96714_info, link_mask);
+			if (m_port_mask == 0) {
 				bit_field++;
-				vin_info("deserial%d %s reg_addr0x%x bit%d, port_mask %d\n",
-					max96714_info->index, max96714_info->deserial_name,
-					sub_node.reg_addr, i, m_port_mask);
+				vin_info("reg_addr0x%x bit%d, port_mask %d\n", sub_node.reg_addr, i, m_port_mask);
 				continue;
 			}
 			sub_reg_node = cam_diag_get_nodes(1);
 			if (sub_reg_node == NULL) {
 				bit_field++;
-				vin_err("deserial%d %s reg_addr0x%x bit%d, get node fail\n",
-					max96714_info->index, max96714_info->deserial_name,
-					sub_node.reg_addr, i);
+				vin_err("reg_addr0x%x bit%d, get node fail\n", sub_node.reg_addr, i);
 				continue;
 			}
 			sub_reg_node->diag_id = m_diag_id;
 			sub_reg_node->port_mask = m_port_mask;
 			sub_reg_node->diag_status = 0;
-			sub_reg_node->diag_type = (uint32_t)CAM_DIAG_REG;
-                        //不允许移动超过 7 位。移动量为 10。
-                        //左操作数 "0U" 的基本类型（带符号型）与右操作数 "4U" 的基本类型（无符号型）不同。
-                        // coverity[misra_c_2012_rule_12_2_violation:SUPPRESS]
-                        // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
-			sub_reg_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE((uint32_t)BIT_TYPE, (uint32_t)REG16_VAL8);
-			sub_reg_node->diag_info.t.reg.reg_bus = (uint8_t)max96714_info->bus_num;
-			sub_reg_node->diag_info.t.reg.reg_dev = (uint8_t)max96714_info->deserial_addr;
+			sub_reg_node->diag_type = CAM_DIAG_REG;
+			sub_reg_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
+			sub_reg_node->diag_info.t.reg.reg_bus = max96714_info->bus_num;
+			sub_reg_node->diag_info.t.reg.reg_dev = max96714_info->deserial_addr;
 			sub_reg_node->diag_info.t.reg.reg_addr = sub_node.reg_addr;
 			sub_reg_node->diag_info.t.reg.reg_mask = (uint16_t)1u << i;
 			sub_reg_node->fault_clear = sub_node.fault_clear;
 			sub_reg_node->cb_data = sub_node.cb_data;
 			sub_reg_node->test_fault_inject = sub_node.test_fault_inject;
-			if (sub_node.subtype == (uint8_t)DES_UNLOCK) {
+			if (sub_node.subtype == DES_UNLOCK) {
 				sub_reg_node->diag_info.t.reg.reg_active = 0;
 				sub_reg_node->diag_flag = DIAG_LINK_LOCK | DIAG_MON_START | DIAG_REPORT_EN;
 			} else {
@@ -1087,56 +1080,45 @@ static void node_init(deserial_info_t *max96714_info, node_info_t node)
 	entry_num = get_enrty_num_of_sen(max96714_info);
 	entry_num = (entry_num < 0) ? 0xf : entry_num;
 	for (i = 0, bit_field = 0; i < MAX_BIT_NUM; i++) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
-		if ((node.mask & (1u << i)) != 0U) {
-			link = (node.subevent_id != 0U) ? (node.subevent_id + bit_field) : (i+1U);
-            // coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-            // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
+		if ((node.mask & ((uint8_t)1u << i)) != 0) {
+			link = (node.subevent_id) ? (node.subevent_id + bit_field) : (i+1);
 			m_diag_id = CAM_DES_DIAG_ID(entry_num, link, node.subtype, node.subid);
-			link_mask = (node.subevent_id == LINK_ALL_FLAG) ? LINK_MASK_ALL : BIT(link-1U);
-			m_port_mask = vin_port_mask_of_des(max96714_info, (int32_t)link_mask);
-			if (m_port_mask == 0U) {
+			link_mask = (node.subevent_id == LINK_ALL_FLAG) ? LINK_MASK_ALL : BIT(link-1);
+			m_port_mask = vin_port_mask_of_des(max96714_info, link_mask);
+			if (m_port_mask == 0) {
 				bit_field++;
-				vin_info("deserial%d %s reg_addr0x%x bit%d, port_mask %d\n",
-					max96714_info->index, max96714_info->deserial_name,
-					node.reg_addr, i, m_port_mask);
+				vin_info("reg_addr0x%x bit%d, port_mask %d\n", node.reg_addr, i, m_port_mask);
 				continue;
 			}
 			reg_node = cam_diag_get_nodes(1);
 			if (reg_node == NULL) {
 				bit_field++;
-				vin_err("deserial%d %s reg_addr0x%x bit%d, get node fail\n",
-					max96714_info->index, max96714_info->deserial_name,
-					node.reg_addr, i);
+				vin_err("reg_addr0x%x bit%d, get node fail\n", node.reg_addr, i);
 				continue;
 			}
 			reg_node->diag_id = m_diag_id;
 			reg_node->port_mask = m_port_mask;
 			reg_node->diag_status = 0;
-			reg_node->diag_type = (uint32_t)(CAM_DIAG_REG);
-                        //不允许移动超过 7 位, 移动量为 10。
-                        //左操作数 "0U" 的基本类型（带符号型）与右操作数 "4U" 的基本类型（无符号型）不同
-                        // coverity[misra_c_2012_rule_12_2_violation:SUPPRESS]
-                        // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
-			reg_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE((uint32_t)(BIT_TYPE), (uint32_t)REG16_VAL8);
-			reg_node->diag_info.t.reg.reg_bus = (uint8_t)max96714_info->bus_num;
-			reg_node->diag_info.t.reg.reg_dev = (uint8_t)max96714_info->deserial_addr;
+			reg_node->diag_type = CAM_DIAG_REG;
+			reg_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
+			reg_node->diag_info.t.reg.reg_bus = max96714_info->bus_num;
+			reg_node->diag_info.t.reg.reg_dev = max96714_info->deserial_addr;
 			reg_node->diag_info.t.reg.reg_addr = node.reg_addr;
-			reg_node->diag_info.t.reg.reg_mask = (uint16_t)1u << i;
+			reg_node->diag_info.t.reg.reg_mask = (uint16_t)1u << i;  // bit0, linka
 			reg_node->fault_clear = node.fault_clear;
 			reg_node->cb_data = node.cb_data;
 			reg_node->test_fault_inject = node.test_fault_inject;
-			if (node.subtype == (uint8_t)DES_UNLOCK) {
+			if (node.subtype == DES_UNLOCK) {
 				reg_node->diag_info.t.reg.reg_active = 0;
 				reg_node->diag_flag = DIAG_LINK_LOCK | DIAG_MON_START | DIAG_REPORT_EN;
-			} else if (node.subtype == (uint8_t)DES_VID_LOCK) {
+			} else if (node.subtype == DES_VID_LOCK) {
 				reg_node->diag_info.t.reg.reg_active = 0;
-				reg_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN | DIAG_MON_DELAY;
+				reg_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
 			} else {
 				reg_node->diag_info.t.reg.reg_active = (uint16_t)1u << i;  // 1: fault
 				reg_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
 			}
-			(void)cam_diag_node_register(reg_node);
+			cam_diag_node_register(reg_node);
 			bit_field++;
 		}
 	}
@@ -1144,15 +1126,15 @@ static void node_init(deserial_info_t *max96714_info, node_info_t node)
 
 static void inject_pf(struct diag_node_info_s * node, int32_t inject)
 {
-	vin_info("diag_id 0x%x, %s\n", node->diag_id, inject != 0 ? "inject":"disable");
+	vin_info("diag_id 0x%x, %s\n", node->diag_id, inject ? "inject":"disable");
 }
 static void ser_errg_ctrl(sensor_info_t *sen, int32_t inject)
 {
 	uint16_t value1;
-	value1 = (uint16_t)(inject != 0 ? 0x10 : 0x08);
-	(void)vin_i2c_write_retry(sen->bus_num,
-						(uint8_t)sen->serial_addr,
-						(int32_t)REG16_VAL8,
+	value1 = inject ? 0x10 : 0x08;
+	vin_i2c_write_retry(sen->bus_num,
+						sen->serial_addr,
+						REG16_VAL8,
 						SER_ERRG_EN,
 						value1);
 }
@@ -1161,25 +1143,21 @@ static int32_t decode_fault_clear(struct diag_node_info_s * node)
 {
 	uint8_t i;
 	int32_t bus, dev, reg;
-	bus = (int32_t)node->diag_info.t.reg.reg_bus;
-	dev = (int32_t)node->diag_info.t.reg.reg_dev;
+	bus = node->diag_info.t.reg.reg_bus;
+	dev = node->diag_info.t.reg.reg_dev;
 
 	for (i = 0; i < MAX_BIT_NUM; i++) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
-		if ((node->diag_info.t.reg.reg_mask & (1U << i)) != 0U) {
+		if ((node->diag_info.t.reg.reg_mask & ((uint8_t)1 << i)) != 0) {
 			switch (i) {
 			case 0:
-				reg = DEC_ERR_CNT_A_9296REG;
-				break;
-			case 1:
-				reg = DEC_ERR_CNT_B_9296REG;
+				reg = DEC_ERR_CNT_A_96714REG;
 				break;
 			default:
-				reg = 0;
+				reg = -1;
 				break;
 			}
 			if (reg > 0)
-				(void)vin_i2c_read_retry((uint32_t)bus, (uint8_t)dev, (int32_t)REG16_VAL8, (uint16_t)reg);
+				vin_i2c_read_retry(bus, dev, REG16_VAL8, reg);
 		}
 	}
 	return 0;
@@ -1190,16 +1168,13 @@ static int32_t test_decode_fault_inject(struct diag_node_info_s * node, int32_t 
 	deserial_info_t *des_info = (deserial_info_t*)node->cb_data;
 	uint8_t i;
 	sensor_info_t *sen;
+	uint16_t value1, value2;
 
 	for (i = 0; i < MAX_BIT_NUM; i++) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
-		if ((node->diag_info.t.reg.reg_mask & (1U << i)) != 0U) {
+		if ((node->diag_info.t.reg.reg_mask & ((uint8_t)1 << i)) != 0) {
 			switch (i) {
 			case 0:
 				sen = (sensor_info_t*)des_info->sensor_info[0];
-				break;
-			case 1:
-				sen = (sensor_info_t*)des_info->sensor_info[1];
 				break;
 			default:
 				sen = NULL;
@@ -1218,10 +1193,10 @@ static void decode_diag_init(deserial_info_t *max96714_info, diag_node_info_t *p
 {
 	node_info_t sub_node_info;
 	(void)memset((void *)&sub_node_info, 0, sizeof(sub_node_info));
-	sub_node_info.mask = 3;  // bit0~1
-	sub_node_info.reg_addr = 0x1b;  // LFLT_INT(bit3), IDLE_ERR(bit2), DEC_ERR(bit0~bit1)
-	sub_node_info.subid = (uint8_t)MAX96714_DEC_ERR;
-	sub_node_info.subtype = (uint8_t)DES_DEC_ERR_FLAG;
+	sub_node_info.mask = 1;  // bit0
+	sub_node_info.reg_addr = 0x1b;  // DEC_ERR(bit0)
+	sub_node_info.subid = MAX96714_DEC_ERR;
+	sub_node_info.subtype = DES_DEC_ERR_FLAG;
 	sub_node_info.fault_clear = decode_fault_clear;
 	sub_node_info.cb_data = (void*)max96714_info;
 	sub_node_info.test_fault_inject = test_decode_fault_inject;
@@ -1232,15 +1207,65 @@ static void decode_diag_init(deserial_info_t *max96714_info, diag_node_info_t *p
 	}
 }
 
-static void line_fault_diag_init(deserial_info_t *max96714_info, diag_node_info_t *parent_node)
+static int32_t idle_fault_clear(struct diag_node_info_s * node)
+{
+	uint8_t i;
+	int32_t bus, dev, reg;
+	bus = node->diag_info.t.reg.reg_bus;
+	dev = node->diag_info.t.reg.reg_dev;
+	for (i = 0; i < MAX_BIT_NUM; i++) {
+		if ((node->diag_info.t.reg.reg_mask & ((uint8_t)1 << i)) != 0) {
+			switch (i) {
+			case 2: {
+					reg = IDLE_ERR_CNT_96714REG;
+					vin_i2c_read_retry(bus, dev, REG16_VAL8, reg);
+				}
+				break;
+			default:
+				break;
+			}
+		}
+	}
+	return 0;
+}
+
+static int32_t test_idle_fault_inject(struct diag_node_info_s * node, int32_t inject)
+{
+	deserial_info_t *des_info = (deserial_info_t*)node->cb_data;
+	uint8_t i;
+	sensor_info_t *sen;
+	uint16_t value1, value2;
+	for (i = 0; i < MAX_BIT_NUM; i++) {
+		if ((node->diag_info.t.reg.reg_mask & ((uint8_t)1 << i)) != 0) {
+			switch (i) {
+			case 2:
+				sen = (sensor_info_t*)des_info->sensor_info[0];
+				break;
+			default:
+				sen = NULL;
+				break;
+			}
+			if(sen) {
+				inject_pf(node, inject);
+				ser_errg_ctrl(sen, inject);
+			}
+		}
+	}
+	return 0;
+}
+
+static void idle_word_diag_init(deserial_info_t *max96714_info, diag_node_info_t *parent_node)
 {
 	node_info_t sub_node_info;
 	(void)memset((void *)&sub_node_info, 0, sizeof(sub_node_info));
-	sub_node_info.mask = 8;  // bit3
-	sub_node_info.reg_addr = 0x1b;  // LFLT_INT(bit3)
-	sub_node_info.subid = (uint8_t)MAX96714_LEFT_INT;
-	sub_node_info.subtype = (uint8_t)DES_LFLT_INT;
+	sub_node_info.mask = 4;  // bit2
+	sub_node_info.reg_addr = 0x1b;  // IDLE_ERR(bit2)
+	sub_node_info.subid = MAX96714_IDLE_ERR;
+	sub_node_info.subtype = DES_IDLE_ERR_FLAG;
 	sub_node_info.subevent_id = LINK_ALL_FLAG;
+	sub_node_info.fault_clear = idle_fault_clear;
+	sub_node_info.cb_data = (void*)max96714_info;
+	sub_node_info.test_fault_inject = test_idle_fault_inject;
 	if (parent_node == NULL) {
 		node_init(max96714_info, sub_node_info);
 	} else {
@@ -1252,19 +1277,17 @@ static int32_t max_rtra_fault_clear(struct diag_node_info_s * node)
 {
 	uint8_t i;
 	int32_t bus, dev, reg;
-	bus = (int32_t) node->diag_info.t.reg.reg_bus;
-	dev = (int32_t)node->diag_info.t.reg.reg_dev;
+	bus = node->diag_info.t.reg.reg_bus;
+	dev = node->diag_info.t.reg.reg_dev;
 	for (i = 0; i < MAX_BIT_NUM; i++) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
-		if ((node->diag_info.t.reg.reg_mask & (1U << i)) != 0U) {
+		if ((node->diag_info.t.reg.reg_mask & ((uint8_t)1 << i)) != 0) {
 			switch (i) {
 			case 3: {
-					reg = MAX_RT_ERR_CNT_9296REG;
-					(void)vin_i2c_read_retry((uint32_t)bus, (uint8_t)dev, (int16_t)REG16_VAL8, (uint16_t)reg);
+					reg = MAX_RT_ERR_CNT_96714REG;
+					vin_i2c_read_retry(bus, dev, REG16_VAL8, reg);
 				}
 				break;
 			default:
-		                vin_dbg("%s: switch default %d\n", __func__, i);
 				break;
 			}
 		}
@@ -1277,12 +1300,11 @@ static int32_t test_max_rtra_fault_inject(struct diag_node_info_s * node, int32_
 	uint8_t i;
 	int32_t bus, dev;
 	uint16_t value1, value2;
-	bus = (int32_t)node->diag_info.t.reg.reg_bus;
-	dev = (int32_t)node->diag_info.t.reg.reg_dev;
+	bus = node->diag_info.t.reg.reg_bus;
+	dev = node->diag_info.t.reg.reg_dev;
 
 	for (i = 0; i < MAX_BIT_NUM; i++) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
-		if ((node->diag_info.t.reg.reg_mask & (1U << i)) != 0U) {
+		if ((node->diag_info.t.reg.reg_mask & ((uint8_t)1 << i)) != 0) {
 			switch (i) {
 			case 3: {
 					inject_pf(node, inject);
@@ -1291,25 +1313,24 @@ static int32_t test_max_rtra_fault_inject(struct diag_node_info_s * node, int32_
 					} else {
 						value1 = 0x08; value2 = 0x20;
 					}
-					(void)vin_i2c_write_retry((uint32_t)bus,
-										(uint8_t)dev,
-										(int32_t)REG16_VAL8,
+					vin_i2c_write_retry(bus,
+										dev,
+										REG16_VAL8,
 										MAX96714_MAX_RT_LIMIT,
 										0x12);
-					(void)vin_i2c_write_retry((uint32_t)bus,
-										(uint8_t)dev,
-										(int32_t)REG16_VAL8,
+					vin_i2c_write_retry(bus,
+										dev,
+										REG16_VAL8,
 										MAX96714_ERRG_EN,
 										value1);
-					(void)vin_i2c_write_retry((uint32_t)bus,
-										(uint8_t)dev,
-										(int32_t)REG16_VAL8,
+					vin_i2c_write_retry(bus,
+										dev,
+										REG16_VAL8,
 										MAX96714_ERRG_CGF,
 										value2);
 				}
 				break;
 			default:
-		                vin_dbg("%s: switch default %d\n", __func__, i);
 				break;
 			}
 		}
@@ -1322,10 +1343,10 @@ static void arq_max_rtra_diag_init(deserial_info_t *max96714_info, diag_node_inf
 	node_info_t sub_node_info;
 	(void)memset((void *)&sub_node_info, 0, sizeof(sub_node_info));
 	sub_node_info.mask = 8;  // bit3
-	sub_node_info.reg_addr = 0x1d;  // MAX_RT(bit3)
-	sub_node_info.subid = (uint8_t)MAX96714_MAX_RT;
+	sub_node_info.reg_addr = 0x1d;  // MAX_RT
+	sub_node_info.subid = MAX96714_MAX_RT;
 	sub_node_info.subevent_id = LINK_ALL_FLAG;
-	sub_node_info.subtype = (uint8_t)DES_MAX_RT_FLAG_0;
+	sub_node_info.subtype = DES_MAX_RT_FLAG_0;
 	sub_node_info.fault_clear = max_rtra_fault_clear;
 	sub_node_info.test_fault_inject = test_max_rtra_fault_inject;
 	if (parent_node == NULL) {
@@ -1338,26 +1359,24 @@ static void arq_max_rtra_diag_init(deserial_info_t *max96714_info, diag_node_inf
 static int32_t vid_pxl_crc_fault_clear(struct diag_node_info_s * node)
 {
 	uint8_t i, j, num;
-	int32_t bus, dev;
-	int32_t clear_reg[] = {	VID_PXL_CRC_CNT_X_9296REG,
-							VID_PXL_CRC_CNT_Y_9296REG,
-							VID_PXL_CRC_CNT_Z_9296REG,
-							VID_PXL_CRC_CNT_U_9296REG};
-	bus = (int32_t)node->diag_info.t.reg.reg_bus;
-	dev = (int32_t)node->diag_info.t.reg.reg_dev;
+	int32_t bus, dev, reg;
+	int32_t clear_reg[] = {	VID_PXL_CRC_CNT_X_96714REG,
+							VID_PXL_CRC_CNT_Y_96714REG,
+							VID_PXL_CRC_CNT_Z_96714REG,
+							VID_PXL_CRC_CNT_U_96714REG};
+	bus = node->diag_info.t.reg.reg_bus;
+	dev = node->diag_info.t.reg.reg_dev;
 	for (i = 0; i < MAX_BIT_NUM; i++) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
-		if ((node->diag_info.t.reg.reg_mask & (1U << i)) != 0U) {
+		if ((node->diag_info.t.reg.reg_mask & ((uint8_t)1 << i)) != 0) {
 			switch (i) {
 			case 0: {
-					num = (uint8_t)(sizeof(clear_reg) / sizeof(clear_reg[0]));
+					num = sizeof(clear_reg) / sizeof(clear_reg[0]);
 					for (j = 0; j < num; j++) {
-						(void)vin_i2c_read_retry((uint32_t)bus, (uint8_t)dev, (int32_t)REG16_VAL8, (uint16_t)clear_reg[j]);
+						vin_i2c_read_retry(bus, dev, REG16_VAL8, clear_reg[j]);
 					}
 				}
 				break;
 			default:
-		                vin_dbg("%s: switch default %d\n", __func__, i);
 				break;
 			}
 		}
@@ -1365,14 +1384,14 @@ static int32_t vid_pxl_crc_fault_clear(struct diag_node_info_s * node)
 	return 0;
 }
 
-static int32_t test_vid_pxl_crc_fault_inject(struct diag_node_info_s * node, int32_t inject)
+static int32_t test_vid_pxl_crc_fault_inject(struct diag_node_info_s *node, int32_t inject)
 {
 	deserial_info_t *des_info = (deserial_info_t*)node->cb_data;
 	uint8_t i;
 	sensor_info_t *sen;
+	uint16_t value1, value2;
 	for (i = 0; i < MAX_BIT_NUM; i++) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
-		if ((node->diag_info.t.reg.reg_mask & (1U << i)) != 0U) {
+		if ((node->diag_info.t.reg.reg_mask & ((uint8_t)1 << i)) != 0) {
 			switch (i) {
 			case 0:
 				sen = (sensor_info_t*)des_info->sensor_info[0];
@@ -1398,8 +1417,8 @@ static void vid_pxl_crc_diag_init(deserial_info_t *max96714_info, diag_node_info
 	(void)memset((void *)&sub_node_info, 0, sizeof(sub_node_info));
 	sub_node_info.mask = 1;  // bit0
 	sub_node_info.reg_addr = 0x1f;  // VID_PXL
-	sub_node_info.subid = (uint8_t)MAX96714_VID_PXL_CRC;
-	sub_node_info.subtype = (uint8_t)DES_VID_PXL_CRC_ERR_0;
+	sub_node_info.subid = MAX96714_VID_PXL_CRC;
+	sub_node_info.subtype = DES_VID_PXL_CRC_ERR_0;
 	sub_node_info.subevent_id = LINK_ALL_FLAG;
 	sub_node_info.fault_clear = vid_pxl_crc_fault_clear;
 	sub_node_info.cb_data = (void*)max96714_info;
@@ -1414,26 +1433,21 @@ static void vid_pxl_crc_diag_init(deserial_info_t *max96714_info, diag_node_info
 static int32_t lcrc_fault_clear(struct diag_node_info_s * node)
 {
 	uint8_t i, j, num;
-	int32_t bus, dev;
-	int32_t clear_reg[] = {	LCRC_ERR_CNT_0_9296REG,
-							LCRC_ERR_CNT_1_9296REG,
-							LCRC_ERR_CNT_2_9296REG,
-							LCRC_ERR_CNT_3_9296REG};
-	bus = (int32_t)node->diag_info.t.reg.reg_bus;
-	dev = (int32_t)node->diag_info.t.reg.reg_dev;
+	int32_t bus, dev, reg;
+	int32_t clear_reg[] = {	LCRC_ERR_CNT_1_96714REG, LCRC_ERR_CNT_2_96714REG};
+	bus = node->diag_info.t.reg.reg_bus;
+	dev = node->diag_info.t.reg.reg_dev;
 	for (i = 0; i < MAX_BIT_NUM; i++) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
-		if ((node->diag_info.t.reg.reg_mask & (1U << i)) != 0U) {
+		if ((node->diag_info.t.reg.reg_mask & ((uint8_t)1 << i)) != 0) {
 			switch (i) {
 			case 3: {
-					num = (uint8_t)(sizeof(clear_reg) / sizeof(clear_reg[0]));
+					num = sizeof(clear_reg) / sizeof(clear_reg[0]);
 					for (j = 0; j < num; j++) {
-						(void)vin_i2c_read_retry((uint32_t)bus, (uint8_t)dev, (int32_t)REG16_VAL8, (uint16_t)clear_reg[j]);
+						vin_i2c_read_retry(bus, dev, REG16_VAL8, clear_reg[j]);
 					}
 				}
 				break;
 			default:
-		                vin_dbg("%s: switch default %d\n", __func__, i);
 				break;
 			}
 		}
@@ -1446,9 +1460,9 @@ static int32_t test_lcrc_fault_inject(struct diag_node_info_s * node, int32_t in
 	uint8_t i;
 	sensor_info_t *sen;
 	deserial_info_t *des_info = (deserial_info_t*)node->cb_data;
+	uint16_t value1;
 	for (i = 0; i < MAX_BIT_NUM; i++) {
-                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS]
-		if ((node->diag_info.t.reg.reg_mask & (1U << i)) != 0U) {
+		if ((node->diag_info.t.reg.reg_mask & ((uint8_t)1 << i)) != 0) {
 			switch (i) {
 			case 3:
 				sen = (sensor_info_t*)des_info->sensor_info[0];
@@ -1474,9 +1488,9 @@ static void video_line_crc_diag_init(deserial_info_t *max96714_info, diag_node_i
 	(void)memset((void *)&sub_node_info, 0, sizeof(sub_node_info));
 	sub_node_info.mask = 8;  // bit3
 	sub_node_info.reg_addr = 0x1f;  // LCRC
-	sub_node_info.subid = (uint8_t)MAX96714_LCRC_ERR;
+	sub_node_info.subid = MAX96714_LCRC_ERR;
 	sub_node_info.subevent_id = LINK_ALL_FLAG;
-	sub_node_info.subtype = (uint8_t)DES_LCRC_ERR;
+	sub_node_info.subtype = DES_LCRC_ERR;
 	sub_node_info.fault_clear = lcrc_fault_clear;
 	sub_node_info.cb_data = (void*)max96714_info;
 	sub_node_info.test_fault_inject = test_lcrc_fault_inject;
@@ -1487,15 +1501,15 @@ static void video_line_crc_diag_init(deserial_info_t *max96714_info, diag_node_i
 	}
 }
 
-static void link_lock_diag_init(deserial_info_t *max96714_info, diag_node_info_t *parent_node)
+static void linka_lock_diag_init(deserial_info_t *max96714_info, diag_node_info_t *parent_node)
 {
 	node_info_t sub_node_info;
 	(void)memset((void *)&sub_node_info, 0, sizeof(sub_node_info));
 	sub_node_info.mask = 8;  // bit3
 	sub_node_info.reg_addr = 0x13;  // link lock
-	sub_node_info.subid = (uint8_t)MAX96714_UNLOCK;
-	sub_node_info.subtype = (uint8_t)DES_UNLOCK;
-	sub_node_info.subevent_id = LINK_ALL_FLAG;
+	sub_node_info.subid = MAX96714_UNLOCK;
+	sub_node_info.subtype = DES_UNLOCK;
+	sub_node_info.subevent_id = 1;
 	if (parent_node == NULL) {
 		node_init(max96714_info, sub_node_info);
 	} else {
@@ -1508,21 +1522,21 @@ static int32_t test_line_memory_fault_inject(struct diag_node_info_s * node, int
 	uint8_t i, num;
 	int32_t bus, dev;
 	uint16_t value1;
-	bus = (int32_t)node->diag_info.t.reg.reg_bus;
-	dev = (int32_t)node->diag_info.t.reg.reg_dev;
+	bus = node->diag_info.t.reg.reg_bus;
+	dev = node->diag_info.t.reg.reg_dev;
 	int32_t dpll_reg[] = {	MAX96714_PYH0_DPLL,
 							MAX96714_PYH1_DPLL,
 							MAX96714_PYH2_DPLL,
 							MAX96714_PYH3_DPLL};
 
-	num = (uint8_t)(sizeof(dpll_reg) / sizeof(dpll_reg[0]));
+	num = sizeof(dpll_reg) / sizeof(dpll_reg[0]);
 	inject_pf(node, inject);
-	value1 = (uint16_t)((bool)inject ? 0x21 : 0x34);
+	value1 = inject ? 0x21 : 0x34;
 	for (i = 0; i < num; i++) {
-		(void)vin_i2c_write_retry((uint32_t)bus,
-							(uint8_t)dev,
-							(int32_t)REG16_VAL8,
-							(uint16_t)dpll_reg[i],
+		vin_i2c_write_retry(bus,
+							dev,
+							REG16_VAL8,
+							dpll_reg[i],
 							value1);
 	}
 	return 0;
@@ -1534,9 +1548,9 @@ static void line_memory_diag_init(deserial_info_t *max96714_info)
 	(void)memset((void*)&node_info, 0, sizeof(node_info_t));
 	node_info.mask = 6;
 	node_info.reg_addr = 0x312;
-	node_info.subid = (uint8_t)MAX96714_LMO_ERR;
+	node_info.subid = MAX96714_LMO_ERR;
+	node_info.subtype = DES_LMO_ERR;
 	node_info.subevent_id = 1;
-	node_info.subtype = (uint8_t)DES_LMO_ERR;
 	node_info.test_fault_inject = test_line_memory_fault_inject;
 	node_init(max96714_info, node_info);
 }
@@ -1547,9 +1561,8 @@ static int32_t test_video_lock_inject(struct diag_node_info_s * node, int32_t in
 	uint16_t value, event_id, index, enable_pipe;
 	sensor_info_t *sen = NULL;
 	int32_t intf_type;
-	// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
-	// coverity[misra_c_2012_rule_12_2_violation:SUPPRESS]
-	event_id = (uint16_t)DIAG_DEVINDEX(node->diag_id);
+
+	event_id = DIAG_DEVINDEX(node->diag_id);
 	index = event_id & 0x0fu;
 	if (index == 0u)
 		return -1;
@@ -1562,9 +1575,9 @@ static int32_t test_video_lock_inject(struct diag_node_info_s * node, int32_t in
 			enable_pipe = 0x43u;  // pipez
 		}
 		inject_pf(node, inject);
-		value = (inject == 1) ? 0x03u : enable_pipe;
-		(void)vin_i2c_write_retry(sen->bus_num,
-							(uint8_t)sen->serial_addr,
+		value = inject ? 0x03u : enable_pipe;
+		vin_i2c_write_retry(sen->bus_num,
+							sen->serial_addr,
 							REG16_VAL8,
 							0x02u,
 							value);
@@ -1581,19 +1594,18 @@ static void video_lock_diag_init(deserial_info_t *max96714_info)
 	(void)memset((void*)&node_info, 0, sizeof(node_info_t));
 	int32_t ret = max96714_get_deserial_link_info(max96714_info, &pipe_info);
 	if (ret < 0) {
-		vin_err("deserial%d %s get deserial link info fail\n",
-			max96714_info->index, max96714_info->deserial_name);
+		vin_err("max96714 get deserial link info fail!!!\n");
 		return;
 	}
 
 	pipe_config_index = pipe_info.pipe_config_index;
-	for (uint8_t i = 0u; i < (uint8_t)LINK_MAX; i++) {
+	for (uint32_t i = 0; i < LINK_MAX; i++) {
 		if (pipe_config_index & (uint32_t)0x01 << i) {
 			node_info.mask = 0x01;  // bit0, vid_lock
-			node_info.reg_addr = (int32_t)vid_lock_regs[i];
-			node_info.subid = (uint8_t)MAX96714_VID_LOCK;
-			node_info.subtype = (uint8_t)DES_VID_LOCK;
-			node_info.subevent_id = i + 1u;
+			node_info.reg_addr = vid_lock_regs[i];
+			node_info.subid = MAX96714_VID_LOCK;
+			node_info.subtype = DES_VID_LOCK;
+			node_info.subevent_id = i + 1;
 			node_info.cb_data = (void*)max96714_info;
 			node_info.test_fault_inject = test_video_lock_inject;
 			node_init(max96714_info, node_info);
@@ -1616,19 +1628,14 @@ static int32_t max96714_diag_enable(deserial_info_t *max96714_info)
 	bus = max96714_info->bus_num;
 	deserial_addr = max96714_info->deserial_addr;
 	pdata = max96714_diag_cfg;
-	setting_size = (int32_t)(sizeof(max96714_diag_cfg)/sizeof(uint32_t)/2U);
-	ret = vin_write_array(bus, deserial_addr, (int)REG16_VAL8, setting_size, pdata);
+	setting_size = sizeof(max96714_diag_cfg)/sizeof(uint32_t)/2;
+	ret = vin_write_array(bus, deserial_addr, REG16_VAL8, setting_size, pdata);
 	if (ret < 0)
-		vin_err("deserial%d %s init fail\n",
-			max96714_info->index, max96714_info->deserial_name);
+		vin_err("deserial init fail!\n");
 
 	return ret;
 }
 
-#ifdef CAMERA_FRAMEWORK_HBN
-#include "poc_diag.h"
-#endif
-// coverity[HIS_metric_violation:SUPPRESS]
 static int32_t deserializer_diag_nodes_init(deserial_info_t *max96714_info)
 {
 	int32_t entry_num;
@@ -1638,18 +1645,15 @@ static int32_t deserializer_diag_nodes_init(deserial_info_t *max96714_info)
 	diag_node_info_t *parent_node = NULL;
 	diag_node_info_t *parent_node1 = NULL;
 
-	vin_info("diag init\n");
 	if (max96714_addr_check(max96714_info->deserial_addr) < 0) {
-		vin_dbg("deserial%d %s addr 0x%02x invalid\n",
-			max96714_info->index, max96714_info->deserial_name, max96714_info->deserial_addr);
+		vin_dbg("deserial addr invalid\n");
 		return 0;
 	}
 	if (is_std_sensorlib(max96714_info, &sensor_info) != 1u)
 		return RET_OK;
 	ret = max96714_diag_enable(max96714_info);
 	if(ret < 0) {
-		vin_err("deserial%d %s diag init fail\n",
-			max96714_info->index, max96714_info->deserial_name);
+		vin_err("max96714 diag init fail!\n");
 		return ret;
 	}
 	/****************************errb*************************/
@@ -1659,28 +1663,24 @@ static int32_t deserializer_diag_nodes_init(deserial_info_t *max96714_info)
 	if (gpio_index > 0) {
 		parent_node = cam_diag_get_nodes(1);
 		if (parent_node) {
-                        // coverity[misra_c_2012_rule_12_2_violation:SUPPRESS]
-                        // coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-                        // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
 			parent_node->diag_id = \
-			CAM_DES_DIAG_ID(entry_num, LINK_ALL_FLAG, (uint32_t)DES_ERRB, (uint32_t)MAX96714_ERRB);
+			CAM_DES_DIAG_ID((uint8_t)entry_num, LINK_ALL_FLAG, DES_ERRB, MAX96714_ERRB);
 			parent_node->port_mask = vin_port_mask_of_des(max96714_info, LINK_MASK_ALL);
-			parent_node->diag_type =  (uint32_t)(CAM_GPIO_TYPE(gpio_index));
+			parent_node->diag_type = CAM_GPIO_TYPE(gpio_index);
 			parent_node->diag_flag = DIAG_MON_START;
-			parent_node->diag_info.t.gpio.gpio_type = (uint8_t)(CAM_GPIO_TYPE(gpio_index));
+			parent_node->diag_info.t.gpio.gpio_type = CAM_GPIO_TYPE(gpio_index);
 			parent_node->diag_info.t.gpio.gpio_index = (uint32_t)gpio_index;
 			parent_node->diag_info.t.gpio.gpio_active = 0;
 			parent_node->diag_info.t.gpio.gpio_count = 3;
-			(void)cam_diag_node_register(parent_node);
-			vin_dbg("deserial%d %s errb pin %d, gpio_type %d, gpio_active %d\n",
-				max96714_info->index, max96714_info->deserial_name,
+			cam_diag_node_register(parent_node);
+			vin_dbg("errb pin %d, gpio_type %d, gpio_active %d\n",
 				parent_node->diag_info.t.gpio.gpio_index,
 				parent_node->diag_info.t.gpio.gpio_type,
 				parent_node->diag_info.t.gpio.gpio_active);
 		}
 	}
 	decode_diag_init(max96714_info, parent_node);
-	line_fault_diag_init(max96714_info, parent_node);
+	idle_word_diag_init(max96714_info, parent_node);
 	arq_max_rtra_diag_init(max96714_info, parent_node);
 	vid_pxl_crc_diag_init(max96714_info, parent_node);
 	video_line_crc_diag_init(max96714_info, parent_node);
@@ -1690,42 +1690,44 @@ static int32_t deserializer_diag_nodes_init(deserial_info_t *max96714_info)
 	if (gpio_index > 0) {
 		parent_node1 = cam_diag_get_nodes(1);
 		if (parent_node1) {
-                        // coverity[misra_c_2012_rule_12_2_violation:SUPPRESS]
-                        // coverity[misra_c_2012_rule_10_1_violation:SUPPRESS]
-                        // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS]
 			parent_node1->diag_id = \
-			CAM_DES_DIAG_ID(entry_num, LINK_ALL_FLAG, DES_UNLOCK, MAX96714_LOCK);
+			CAM_DES_DIAG_ID((uint8_t)entry_num, LINK_ALL_FLAG, DES_UNLOCK, MAX96714_LOCK);
 			parent_node1->port_mask = vin_port_mask_of_des(max96714_info, LINK_MASK_ALL);
-			parent_node1->diag_type = (uint32_t)(CAM_GPIO_TYPE(gpio_index));
+			parent_node1->diag_type = CAM_GPIO_TYPE(gpio_index);
 			parent_node1->diag_flag = DIAG_MON_START;
-			parent_node1->diag_info.t.gpio.gpio_type = (uint8_t)(CAM_GPIO_TYPE(gpio_index));
+			parent_node1->diag_info.t.gpio.gpio_type = CAM_GPIO_TYPE(gpio_index);
 			parent_node1->diag_info.t.gpio.gpio_index = (uint32_t)gpio_index;
 			parent_node1->diag_info.t.gpio.gpio_active = 0;
 			parent_node1->diag_info.t.gpio.gpio_count = 3;
-			(void)cam_diag_node_register(parent_node1);
-			vin_dbg("deserial%d %s lock pin %d, gpio_type %d, gpio_active %d\n",
-				max96714_info->index, max96714_info->deserial_name,
+			cam_diag_node_register(parent_node1);
+			vin_dbg("lock pin %d, gpio_type %d, gpio_active %d\n",
 				parent_node1->diag_info.t.gpio.gpio_index,
 				parent_node1->diag_info.t.gpio.gpio_type,
 				parent_node1->diag_info.t.gpio.gpio_active);
 		}
 	}
-	link_lock_diag_init(max96714_info, parent_node1);
+	linka_lock_diag_init(max96714_info, parent_node1);
 
 	/****************************reg poll*************************/
 	line_memory_diag_init(max96714_info);
 	video_lock_diag_init(max96714_info);
 
 #ifdef CAMERA_FRAMEWORK_HBN
-	if (max96714_info->poc_info == NULL)
-		max_poc_diag_init(max96714_info);
+	if (max96714_info->poc_info == NULL) {
+		if (max96714_info->poc_addr == 0x70) {
+			mpq_poc_diag_init(max96714_info);
+		} else {
+			max_poc_diag_init(max96714_info);
+		}
+	}
 #endif
+
 	vin_info("deserial%d %s diag init end\n",
 		max96714_info->index, max96714_info->deserial_name);
 	return ret;
 }
 #endif  //  #ifdef CAM_DIAG
-#endif
+
 // coverity[misra_c_2012_rule_2_2_violation:SUPPRESS]
 // coverity[misra_c_2012_rule_8_4_violation:SUPPRESS]
 DESERIAL_MAX_MODULE(max96714, max96714_link_enable, NULL, max96714_mfp_cfg, max96714_get_pipe_info);
@@ -1737,7 +1739,7 @@ deserial_module_t max96714 = {
 	.start_physical = deserializer_start_physical,
 	.deinit = deserializer_deinit,
 	.reset = deserializer_reset,
-#if 0
+#if CAM_DIAG
 	.diag_nodes_init = deserializer_diag_nodes_init,
 #endif
 };

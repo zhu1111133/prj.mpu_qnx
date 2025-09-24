@@ -158,6 +158,7 @@ static void ufs_hobot_disable_bushrtl_lp(struct ufs_hobot_hsi *hsi)
 static int ufs_hobot_dme_set_attrs(struct ufs_hobot_hsi *hsi, struct ufshcd_dme_attr *attrs, int size)
 {
 	int32_t ret = 0;
+	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	int node = 0;
 
 	for (node = 0; node < size; node++) {
@@ -204,6 +205,139 @@ static int32_t ufs_hobot_mphy_write(struct ufs_hobot_hsi *hsi, uint16_t reg, uin
 	return ufs_hobot_dme_set_attrs(hsi, data, HSI_ARRAY_SIZE(data));
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static int32_t ufs_hobot_mphy_read(struct ufs_hobot_hsi *hsi, uint16_t reg, uint32_t *val)
+{
+	struct ufshcd_dme_attr data[] = {
+		{ HSI_UIC_ARG_MIB(TC_CBC_REG_ADDR_LSB), REG_16_LSB(reg) },
+		{ HSI_UIC_ARG_MIB(TC_CBC_REG_ADDR_MSB), REG_16_MSB(reg) },
+		{ HSI_UIC_ARG_MIB(TC_CBC_REG_WR_LSB), 0xFF },
+		{ HSI_UIC_ARG_MIB(TC_CBC_REG_WR_MSB), 0xFF },
+		{ HSI_UIC_ARG_MIB(CBC_REG_RD_WR_SEL), CBC_REG_READ },
+		{ HSI_UIC_ARG_MIB(VS_MPHY_CFGUPDT), 0x1 },
+	};
+	int32_t ret = 0;
+	uint32_t tmp_val_lsb = 0;
+	uint32_t tmp_val_msb = 0;
+
+	ret = ufs_hobot_dme_set_attrs(hsi, data, HSI_ARRAY_SIZE(data));
+	if (ret) {
+		pr_err("ufs mphy dme set failed, ret: %d\n", ret);
+		return -1;
+	}
+
+	ret = hsi->osops->dme_set(hsi, HSI_UIC_ARG_MIB(TC_CBC_REG_RD_LSB), 0);
+	ret += hsi->osops->dme_get(hsi, HSI_UIC_ARG_MIB(TC_CBC_REG_RD_LSB), &tmp_val_lsb);
+	ret += hsi->osops->dme_set(hsi, HSI_UIC_ARG_MIB(TC_CBC_REG_RD_MSB), 0);
+	ret += hsi->osops->dme_get(hsi, HSI_UIC_ARG_MIB(TC_CBC_REG_RD_MSB), &tmp_val_msb);
+	if (ret) {
+		*val = 0;
+		pr_err("ufs mphy read failed, ret: %d\n", ret);
+		return -1;
+	}
+
+	*val = tmp_val_lsb | (tmp_val_msb << 8);
+	return 0;
+}
+
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static int32_t ufs_hobot_overide_tx_equalization(struct ufs_hobot_hsi *hsi, uint32_t eq_main, uint32_t eq_pre,
+						 uint32_t eq_post)
+{
+	uint32_t val_lane0 = EQ_INVALID_VAL;
+	uint32_t val_lane1 = EQ_INVALID_VAL;
+	int32_t ret = 0;
+
+	if (eq_main >= EQ_MAX || eq_pre >= EQ_MAX || eq_post >= EQ_MAX) {
+		pr_info("ufs eq out of range, main:%d pre:%d post:%d\n", eq_main, eq_pre, eq_post);
+		return 0;
+	}
+
+	pr_info("ufs start overriding tx equalization, main:%d pre:%d post:%d\n", eq_main, eq_pre, eq_post);
+
+	// cfg eq_main
+	ret = ufs_hobot_mphy_read(hsi, LANEN_DIG_ASIC_TX_OVRD_IN_1_LANE0, &val_lane0);
+	ret += ufs_hobot_mphy_read(hsi, LANEN_DIG_ASIC_TX_OVRD_IN_1_LANE1, &val_lane1);
+	if (ret != 0 || (val_lane0 == EQ_INVALID_VAL) || (val_lane1 == EQ_INVALID_VAL)) {
+		pr_err("ufs read mphy LANEN_DIG_ASIC_TX_OVRD_IN_1 reg failed, ret: %d, val: 0x%x, 0x%x\n",
+		       ret, val_lane0, val_lane1);
+		return -1;
+	}
+	pr_info("ufs eq main before lane0 0x%x(%u), lane1 0x%x(%u)\n", val_lane0,
+		((val_lane0 & EQ_MAIN_MASK) >> EQ_MAIN_SHIFT), val_lane1,
+		((val_lane1 & EQ_MAIN_MASK) >> EQ_MAIN_SHIFT));
+
+	val_lane0 &= ~(EQ_MAIN_MASK);
+	val_lane1 &= ~(EQ_MAIN_MASK);
+	val_lane0 |= (eq_main << EQ_MAIN_SHIFT) | EQ_MAIN_SET;
+	val_lane1 |= (eq_main << EQ_MAIN_SHIFT) | EQ_MAIN_SET;
+	ret = ufs_hobot_mphy_write(hsi, LANEN_DIG_ASIC_TX_OVRD_IN_1_LANE0, (uint16_t)val_lane0);
+	ret += ufs_hobot_mphy_write(hsi, LANEN_DIG_ASIC_TX_OVRD_IN_1_LANE1, (uint16_t)val_lane1);
+	if (ret != 0) {
+		pr_err("ufs write mphy ASIC_TX_OVRD_IN_1 reg failed, ret: %d, val: 0x%x, 0x%x\n", ret,
+		       val_lane0, val_lane1);
+		return -1;
+	}
+
+	// show eq_main
+	val_lane0 = EQ_INVALID_VAL;
+	val_lane1 = EQ_INVALID_VAL;
+	ret = ufs_hobot_mphy_read(hsi, LANEN_DIG_ASIC_TX_OVRD_IN_1_LANE0, &val_lane0);
+	ret += ufs_hobot_mphy_read(hsi, LANEN_DIG_ASIC_TX_OVRD_IN_1_LANE1, &val_lane1);
+	if (ret != 0 || (val_lane0 == EQ_INVALID_VAL) || (val_lane1 == EQ_INVALID_VAL)) {
+		pr_err("ufs read mphy LANEN_DIG_ASIC_TX_OVRD_IN_1 reg failed, ret: %d, val: 0x%x, 0x%x\n",
+		       ret, val_lane0, val_lane1);
+		return -1;
+	}
+	pr_info("ufs eq main after lane0 0x%x(%u), lane1 0x%x(%u)\n", val_lane0,
+		((val_lane0 & EQ_MAIN_MASK) >> EQ_MAIN_SHIFT), val_lane1,
+		((val_lane1 & EQ_MAIN_MASK) >> EQ_MAIN_SHIFT));
+
+
+	// cfg eq_pre/eq_post
+	val_lane0 = EQ_INVALID_VAL;
+	val_lane1 = EQ_INVALID_VAL;
+	ret = ufs_hobot_mphy_read(hsi, LANEN_DIG_ASIC_TX_OVRD_IN_2_LANE0, &val_lane0);
+	ret += ufs_hobot_mphy_read(hsi, LANEN_DIG_ASIC_TX_OVRD_IN_2_LANE1, &val_lane1);
+	if (ret != 0 || (val_lane0 == EQ_INVALID_VAL) || (val_lane1 == EQ_INVALID_VAL)) {
+		pr_err("ufs read mphy LANEN_DIG_ASIC_TX_OVRD_IN_1 reg failed, ret: %d, val: 0x%x, 0x%x\n",
+		       ret, val_lane0, val_lane1);
+		return -1;
+	}
+	pr_info("ufs eq pre and post before val: 0x%x(%u, %u), 0x%x(%u, %u)\n", val_lane0,
+		(val_lane0 & EQ_PRE_MASK), ((val_lane0 & EQ_POST_MASK) >> EQ_POST_SHIFT), val_lane1,
+		(val_lane1 & EQ_PRE_MASK), ((val_lane1 & EQ_POST_MASK) >> EQ_POST_SHIFT));
+
+	val_lane0 &= ~(EQ_PRE_MASK | EQ_POST_MASK);
+	val_lane1 &= ~(EQ_PRE_MASK | EQ_POST_MASK);
+	val_lane0 |= eq_pre | EQ_PRE_SET | (eq_post << EQ_POST_SHIFT) | EQ_POST_SET;
+	val_lane1 |= eq_pre | EQ_PRE_SET | (eq_post << EQ_POST_SHIFT) | EQ_POST_SET;
+	ret = ufs_hobot_mphy_write(hsi, LANEN_DIG_ASIC_TX_OVRD_IN_2_LANE0, (uint16_t)val_lane0);
+	ret += ufs_hobot_mphy_write(hsi, LANEN_DIG_ASIC_TX_OVRD_IN_2_LANE1, (uint16_t)val_lane1);
+	if (ret != 0) {
+		pr_err("ufs write mphy ASIC_TX_OVRD_IN_2 reg failed, ret: %d, val: 0x%x, 0x%x\n", ret,
+		       val_lane0, val_lane1);
+		return -1;
+	}
+
+	// show eq_pre/eq_post
+	val_lane0 = EQ_INVALID_VAL;
+	val_lane1 = EQ_INVALID_VAL;
+	ret = ufs_hobot_mphy_read(hsi, LANEN_DIG_ASIC_TX_OVRD_IN_2_LANE0, &val_lane0);
+	ret += ufs_hobot_mphy_read(hsi, LANEN_DIG_ASIC_TX_OVRD_IN_2_LANE1, &val_lane1);
+	if (ret != 0 || (val_lane0 == EQ_INVALID_VAL) || (val_lane1 == EQ_INVALID_VAL)) {
+		pr_err("ufs read mphy LANEN_DIG_ASIC_TX_OVRD_IN_1 reg failed, ret: %d, val: 0x%x, 0x%x\n",
+		       ret, val_lane0, val_lane1);
+		return -1;
+	}
+	pr_info("ufs eq pre and post after val: 0x%x(%u, %u), 0x%x(%u, %u)\n", val_lane0,
+		(val_lane0 & EQ_PRE_MASK), ((val_lane0 & EQ_POST_MASK) >> EQ_POST_SHIFT), val_lane1,
+		(val_lane1 & EQ_PRE_MASK), ((val_lane1 & EQ_POST_MASK) >> EQ_POST_SHIFT));
+
+	return 0;
+}
+
 /**
  * @NO{S03E02C03}
  * @ASIL{B}
@@ -223,15 +357,13 @@ static int32_t ufs_hobot_hsi_link_startup_pre(struct ufs_hobot_hsi *hsi)
 {
 	int32_t ret = 0;
 	struct ufs_mphy_calibration *mphy_calibration = &hsi->mphy_calibration;
+	struct ufs_mphy_tx_equalization *mphy_tx_eq = &hsi->mphy_tx_eq;
 
 	/* disable bushrtl reg： LP_AH8_PGE, LP_PGE */
 	ufs_hobot_disable_bushrtl_lp(hsi);
 
 	hsi->osops->dme_set(hsi, HSI_UIC_ARG_MIB(RMMI_CBREFCLKCTRL2), 0x80);
-	if (hsi->caps & UFS_HOBOT_CAPS_RATEB)
-		hsi->osops->dme_set(hsi, HSI_UIC_ARG_MIB(RMMI_CBRATSEL), RATE_B);
-	else
-		hsi->osops->dme_set(hsi, HSI_UIC_ARG_MIB(RMMI_CBRATSEL), RATE_A);
+	hsi->osops->dme_set(hsi, HSI_UIC_ARG_MIB(RMMI_CBRATSEL), RATE_A);
 	hsi->osops->dme_set(hsi, HSI_UIC_ARG_MIB_SEL(RMMI_RXSQCONTROL, SELIND_LN0_RX), 0x1);
 	hsi->osops->dme_set(hsi, HSI_UIC_ARG_MIB_SEL(RMMI_RXSQCONTROL, SELIND_LN1_RX), 0x1);
 	hsi->osops->dme_set(hsi, HSI_UIC_ARG_MIB_SEL(RMMI_RXRHOLDCTRLOPT, SELIND_LN0_RX), 0x2);
@@ -289,6 +421,11 @@ static int32_t ufs_hobot_hsi_link_startup_pre(struct ufs_hobot_hsi *hsi)
 #endif
 	}
 
+	if (mphy_tx_eq->flag > 0U) {
+		ufs_hobot_overide_tx_equalization(hsi, mphy_tx_eq->main, mphy_tx_eq->pre, mphy_tx_eq->post);
+		hsi->osops->dme_set(hsi, HSI_UIC_ARG_MIB(VS_MPHY_CFGUPDT), 0x1);
+	}
+
 	return 0;
 }
 
@@ -328,6 +465,123 @@ static int32_t ufs_hobot_hsi_link_startup_post(struct ufs_hobot_hsi *hsi)
 	return ufs_hobot_dme_set_attrs(hsi, data, HSI_ARRAY_SIZE(data));
 }
 
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+static int32_t ufs_hobot_hsi_pwr_change_rateb(struct ufs_hobot_hsi *hsi)
+{
+	uint32_t val_lane0 = 0;
+	uint32_t val_lane1 = 0;
+	int32_t ret = 0;
+	int32_t i = 0;
+	int32_t poolmax = 10000;
+
+	hsi->osops->dme_set(hsi, HSI_UIC_ARG_MIB(RMMI_CBRATSEL), RATE_B);
+	hsi->osops->dme_set(hsi, HSI_UIC_ARG_MIB(VS_MPHY_CFGUPDT), 0x1);
+
+	/* config rx req 1 */
+	ret = ufs_hobot_mphy_read(hsi, RAWLANEN_DIG_PCS_XF_RX_OVRD_IN_1_LANE0, &val_lane0);
+	ret = ufs_hobot_mphy_read(hsi, RAWLANEN_DIG_PCS_XF_RX_OVRD_IN_1_LANE1, &val_lane1);
+	if (ret != 0) {
+		pr_err("ufs read mphy RAWLANEN_DIG_PCS_XF_RX_OVRD_IN_1 reg to 1 failed, ret: %d, val: 0x%x, 0x%x\n",
+			ret, val_lane0, val_lane1);
+		return -1;
+	}
+	val_lane0 |= RX_REQ_OVRD_VAL | RX_REQ_OVRD_EN;
+	val_lane1 |= RX_REQ_OVRD_VAL | RX_REQ_OVRD_EN;
+	ret = ufs_hobot_mphy_write(hsi, RAWLANEN_DIG_PCS_XF_RX_OVRD_IN_1_LANE0, (uint16_t)val_lane0);
+	ret = ufs_hobot_mphy_write(hsi, RAWLANEN_DIG_PCS_XF_RX_OVRD_IN_1_LANE1, (uint16_t)val_lane1);
+	if (ret != 0) {
+		pr_err("ufs write mphy RAWLANEN_DIG_PCS_XF_RX_OVRD_IN_1 reg to 1 failed, ret: %d, val: 0x%x, 0x%x\n",
+			ret, val_lane0, val_lane1);
+		return -1;
+	}
+	/* wait rx req */
+	for (i = 0; i < poolmax; i++) {
+		val_lane0 = 0;
+		val_lane1 = 0;
+		ret = ufs_hobot_mphy_read(hsi, RAWLANEN_DIG_PCS_XF_RX_PCS_OUT_LANE0, &val_lane0);
+		ret += ufs_hobot_mphy_read(hsi, RAWLANEN_DIG_PCS_XF_RX_PCS_OUT_LANE1, &val_lane1);
+		if (ret != 0) {
+			pr_err("ufs read mphy RAWLANEN_DIG_PCS_XF_RX_PCS_OUT reg failed, ret: %d, val: 0x%x, 0x%x\n", ret, val_lane0, val_lane1);
+			return -1;
+		}
+		hsi->osops->usleep_range(100, 200);
+		if (((val_lane0 & RX_REQ_ACK) == RX_REQ_ACK) && ((val_lane1 & RX_REQ_ACK) == RX_REQ_ACK)) {
+			break;
+		}
+	}
+	if (i == poolmax) {
+		pr_err("ufs set rx req 1 timeout\n");
+		return -1;
+	}
+	pr_info("ufs set rx req 1 ok by %d times\n", i);
+
+	/* config rx req 0 */
+	val_lane0 = 0;
+	val_lane1 = 0;
+	ret = ufs_hobot_mphy_read(hsi, RAWLANEN_DIG_PCS_XF_RX_OVRD_IN_1_LANE0, &val_lane0);
+	ret = ufs_hobot_mphy_read(hsi, RAWLANEN_DIG_PCS_XF_RX_OVRD_IN_1_LANE1, &val_lane1);
+	if (ret != 0) {
+		pr_err("ufs read mphy RAWLANEN_DIG_PCS_XF_RX_OVRD_IN_1 reg t0 0 failed, ret: %d, val: 0x%x, 0x%x\n",
+			ret, val_lane0, val_lane1);
+		return -1;
+	}
+	val_lane0 &= (~RX_REQ_OVRD_VAL);
+	val_lane1 &= (~RX_REQ_OVRD_VAL);
+	val_lane0 |= RX_REQ_OVRD_EN;
+	val_lane1 |= RX_REQ_OVRD_EN;
+	ret = ufs_hobot_mphy_write(hsi, RAWLANEN_DIG_PCS_XF_RX_OVRD_IN_1_LANE0, (uint16_t)val_lane0);
+	ret = ufs_hobot_mphy_write(hsi, RAWLANEN_DIG_PCS_XF_RX_OVRD_IN_1_LANE1, (uint16_t)val_lane1);
+	if (ret != 0) {
+		pr_err("ufs write mphy RAWLANEN_DIG_PCS_XF_RX_OVRD_IN_1 reg t0 0 failed, ret: %d, val: 0x%x, 0x%x\n",
+			ret, val_lane0, val_lane1);
+		return -1;
+	}
+	/* wait rx req */
+	for (i = 0; i < poolmax; i++) {
+		val_lane0 = 0;
+		val_lane1 = 0;
+		ret = ufs_hobot_mphy_read(hsi, RAWLANEN_DIG_PCS_XF_RX_PCS_OUT_LANE0, &val_lane0);
+		ret += ufs_hobot_mphy_read(hsi, RAWLANEN_DIG_PCS_XF_RX_PCS_OUT_LANE1, &val_lane1);
+		if (ret != 0) {
+			pr_err("ufs read mphy RAWLANEN_DIG_PCS_XF_RX_PCS_OUT reg failed, ret: %d, val: 0x%x, 0x%x\n", ret, val_lane0, val_lane1);
+			return -1;
+		}
+		hsi->osops->usleep_range(100, 200);
+		if (((val_lane0 & RX_REQ_ACK) == 0U) && ((val_lane1 & RX_REQ_ACK) == 0U)) {
+			break;
+		}
+	}
+	if (i == poolmax) {
+		pr_err("ufs set rx req 0 timeout\n");
+		return -1;
+	}
+	pr_info("ufs set rx req 0 ok by %d times\n", i);
+
+	/* config rx req en 0 */
+	val_lane0 = 0;
+	val_lane1 = 0;
+	ret = ufs_hobot_mphy_read(hsi, RAWLANEN_DIG_PCS_XF_RX_OVRD_IN_1_LANE0, &val_lane0);
+	ret = ufs_hobot_mphy_read(hsi, RAWLANEN_DIG_PCS_XF_RX_OVRD_IN_1_LANE1, &val_lane1);
+	if (ret != 0) {
+		pr_err("ufs read mphy RAWLANEN_DIG_PCS_XF_RX_OVRD_IN_1 reg failed, ret: %d, val: 0x%x, 0x%x\n",
+			ret, val_lane0, val_lane1);
+		return -1;
+	}
+	val_lane0 &= (~RX_REQ_OVRD_EN);
+	val_lane1 &= (~RX_REQ_OVRD_EN);
+	ret = ufs_hobot_mphy_write(hsi, RAWLANEN_DIG_PCS_XF_RX_OVRD_IN_1_LANE0, (uint16_t)val_lane0);
+	ret = ufs_hobot_mphy_write(hsi, RAWLANEN_DIG_PCS_XF_RX_OVRD_IN_1_LANE1, (uint16_t)val_lane1);
+	if (ret != 0) {
+		pr_err("ufs write mphy RAWLANEN_DIG_PCS_XF_RX_OVRD_IN_1 reg en to 0 failed, ret: %d, val: 0x%x, 0x%x\n",
+			ret, val_lane0, val_lane1);
+		return -1;
+	}
+
+	return 0;
+}
+
 /**
  * @NO{S03E02C03}
  * @ASIL{B}
@@ -345,6 +599,7 @@ static int32_t ufs_hobot_hsi_link_startup_post(struct ufs_hobot_hsi *hsi)
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t ufs_hobot_hsi_pwr_change_pre(struct ufs_hobot_hsi *hsi)
 {
+	int32_t ret = 0;
 	struct ufshcd_dme_attr data[] = {
 		/* copy from other snps pwr change config */
 		{ HSI_UIC_ARG_MIB(0xD0A0), 0x13 },	/* VS_DebugSaveConfigTime */
@@ -368,7 +623,13 @@ static int32_t ufs_hobot_hsi_pwr_change_pre(struct ufs_hobot_hsi *hsi)
 		{ HSI_UIC_ARG_MIB(0xd046), 32767 },	/* DME_AFC1ReqTimeOutVal */
 	};
 
-	return ufs_hobot_dme_set_attrs(hsi, data, HSI_ARRAY_SIZE(data));
+	ret = ufs_hobot_dme_set_attrs(hsi, data, HSI_ARRAY_SIZE(data));
+
+	if (hsi->caps & UFS_HOBOT_CAPS_RATEB) {
+		ret += ufs_hobot_hsi_pwr_change_rateb(hsi);
+	}
+
+	return ret;
 }
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02

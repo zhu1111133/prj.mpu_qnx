@@ -24,6 +24,7 @@
 #define SM2_KEY_BYTE_LEN				(32)	/**< sm2 key byte length */
 
 #define HSM_SM2_MAX_SIGNATURE_LENGTH 	132	/**<  max signature length */
+#define HSM_SM2_EXCH_MAX_OUTLENGTH 	    32	/**<  sm2 ecxh max out length */
 
 /* The default user id as specified in GM/T 0009-2012 */
 #define SM2_DEFAULT_USERID "1234567812345678" 	/**<  sm2 default userid */
@@ -71,8 +72,12 @@ typedef struct hsm_asym_sm2_st {
  */
 typedef struct {
     OSSL_LIB_CTX *libctx;   /**< provider lib context */
-    hsm_asym_sm2 hsm_sm2;    /**< sm2 context */
-    uint32_t sm2_algo;      /**< the algo of sm2 */
+    hsm_asym_sm2 hsm_sm2;   /**< sm2 context */
+    uint32_t mode;          /**< the mode of sm2 */
+    void *data;             /**< update data */
+    size_t data_len;        /**< update data length */
+    unsigned char dgst[64];         /**< rsa digest name */
+    int dgst_set;                   /**< is digest set */
 } PROV_SM2_CTX;
 
 /**

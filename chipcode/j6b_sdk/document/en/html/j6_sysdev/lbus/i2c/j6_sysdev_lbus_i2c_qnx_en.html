@@ -46,10 +46,10 @@
   
   
   
-    <title>7.1.1. I2C Uer Guide</title>
+    <title>8.1.1. I2C Uer Guide</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -64,8 +64,8 @@
     <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="7.2. SPI" href="../spi/index.html" />
-    <link rel="prev" title="7.1. I2C" href="index.html" />
+    <link rel="next" title="8.2. SPI" href="../spi/index.html" />
+    <link rel="prev" title="8.1. I2C" href="index.html" />
   
    
 
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 7.1.1. I2C Uer Guide </span>
+          <span class="md-header-nav__topic"> 8.1.1. I2C Uer Guide </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -161,8 +161,8 @@
             
             <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X System Software Development Manual</a></li>
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">7. </span>Low-speed Bus</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">7.1. </span>I2C</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">8. </span>Low-speed Bus</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">8.1. </span>I2C</a></li>
       </ul>
     </div>
   </nav>
@@ -241,53 +241,60 @@
     <li class="md-nav__item">
     
     
-      <a href="../../soc/index.html" class="md-nav__link">6. SoC</a>
+      <a href="../../ota/index.html" class="md-nav__link">6. OTA</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../index.html" class="md-nav__link">7. Low-speed Bus</a>
+      <a href="../../soc/index.html" class="md-nav__link">7. SoC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">8. Low-speed Bus</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">7.1. I2C</a>
+      <a href="index.html" class="md-nav__link">8.1. I2C</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 7.1.1. I2C Uer Guide </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 8.1.1. I2C Uer Guide </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">7.1.1. I2C Uer Guide</a>
+      <a href="#" class="md-nav__link md-nav__link--active">8.1.1. I2C Uer Guide</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-lbus-i2c-j6-sysdev-lbus-i2c-qnx-en--page-root" class="md-nav__link">7.1.1. I2C Uer Guide</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-lbus-i2c-j6-sysdev-lbus-i2c-qnx-en--page-root" class="md-nav__link">8.1.1. I2C Uer Guide</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#driver" class="md-nav__link">7.1.1.1. Driver</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#driver" class="md-nav__link">8.1.1.1. Driver</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#interface-speed-configuration" class="md-nav__link">7.1.1.1.1. Interface Speed Configuration</a>
+        <li class="md-nav__item"><a href="#interface-speed-configuration" class="md-nav__link">8.1.1.1.1. Interface Speed Configuration</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#user" class="md-nav__link">7.1.1.2. User</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#user" class="md-nav__link">8.1.1.2. User</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#debug-interface" class="md-nav__link">7.1.1.2.1. Debug Interface</a>
+        <li class="md-nav__item"><a href="#debug-interface" class="md-nav__link">8.1.1.2.1. Debug Interface</a>
         </li>
-        <li class="md-nav__item"><a href="#i2c-tools" class="md-nav__link">7.1.1.2.2. i2c-tools</a>
+        <li class="md-nav__item"><a href="#i2c-tools" class="md-nav__link">8.1.1.2.2. i2c-tools</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#i2c-test" class="md-nav__link">7.1.1.3. I2C Test</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#i2c-test" class="md-nav__link">8.1.1.3. I2C Test</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#check-i2cdev-node" class="md-nav__link">7.1.1.3.1. Check i2cdev Node</a>
+        <li class="md-nav__item"><a href="#check-i2cdev-node" class="md-nav__link">8.1.1.3.1. Check i2cdev Node</a>
         </li>
-        <li class="md-nav__item"><a href="#test-procedure" class="md-nav__link">7.1.1.3.2. Test Procedure</a>
+        <li class="md-nav__item"><a href="#test-procedure" class="md-nav__link">8.1.1.3.2. Test Procedure</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -303,14 +310,14 @@
     <li class="md-nav__item">
     
     
-      <a href="../spi/index.html" class="md-nav__link">7.2. SPI</a>
+      <a href="../spi/index.html" class="md-nav__link">8.2. SPI</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../uart/index.html" class="md-nav__link">7.3. UART</a>
+      <a href="../uart/index.html" class="md-nav__link">8.3. UART</a>
       
     
     </li></ul>
@@ -319,70 +326,70 @@
     <li class="md-nav__item">
     
     
-      <a href="../../eth/index.html" class="md-nav__link">8. ETH</a>
+      <a href="../../eth/index.html" class="md-nav__link">9. ETH</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../hbmem/index.html" class="md-nav__link">9. HBMEM</a>
+      <a href="../../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../ipc/index.html" class="md-nav__link">10. IPC</a>
+      <a href="../../ipc/index.html" class="md-nav__link">11. IPC</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../timesync/index.html" class="md-nav__link">11. Time Sync Solutions</a>
+      <a href="../../timesync/index.html" class="md-nav__link">12. Time Sync Solutions</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../exposure_sync/index.html" class="md-nav__link">12. exposure_sync</a>
+      <a href="../../exposure_sync/index.html" class="md-nav__link">13. exposure_sync</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../bpu/index.html" class="md-nav__link">13. BPU</a>
+      <a href="../../bpu/index.html" class="md-nav__link">14. BPU</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../storage/index.html" class="md-nav__link">14. Storage</a>
+      <a href="../../storage/index.html" class="md-nav__link">15. Storage</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../log/index.html" class="md-nav__link">15. Log System Introduction</a>
+      <a href="../../log/index.html" class="md-nav__link">16. Log System Introduction</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../initrc/index.html" class="md-nav__link">16. Initrc introduce</a>
+      <a href="../../initrc/index.html" class="md-nav__link">17. Initrc introduce</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../board_id/index.html" class="md-nav__link">17. Board ID</a>
+      <a href="../../board_id/index.html" class="md-nav__link">18. Board ID</a>
       
     
     </li></ul>
@@ -412,7 +419,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -430,27 +458,27 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-sysdev-lbus-i2c-j6-sysdev-lbus-i2c-qnx-en--page-root" class="md-nav__link">7.1.1. I2C Uer Guide</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-sysdev-lbus-i2c-j6-sysdev-lbus-i2c-qnx-en--page-root" class="md-nav__link">8.1.1. I2C Uer Guide</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#driver" class="md-nav__link">7.1.1.1. Driver</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#driver" class="md-nav__link">8.1.1.1. Driver</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#interface-speed-configuration" class="md-nav__link">7.1.1.1.1. Interface Speed Configuration</a>
+        <li class="md-nav__item"><a href="#interface-speed-configuration" class="md-nav__link">8.1.1.1.1. Interface Speed Configuration</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#user" class="md-nav__link">7.1.1.2. User</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#user" class="md-nav__link">8.1.1.2. User</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#debug-interface" class="md-nav__link">7.1.1.2.1. Debug Interface</a>
+        <li class="md-nav__item"><a href="#debug-interface" class="md-nav__link">8.1.1.2.1. Debug Interface</a>
         </li>
-        <li class="md-nav__item"><a href="#i2c-tools" class="md-nav__link">7.1.1.2.2. i2c-tools</a>
+        <li class="md-nav__item"><a href="#i2c-tools" class="md-nav__link">8.1.1.2.2. i2c-tools</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#i2c-test" class="md-nav__link">7.1.1.3. I2C Test</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#i2c-test" class="md-nav__link">8.1.1.3. I2C Test</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#check-i2cdev-node" class="md-nav__link">7.1.1.3.1. Check i2cdev Node</a>
+        <li class="md-nav__item"><a href="#check-i2cdev-node" class="md-nav__link">8.1.1.3.1. Check i2cdev Node</a>
         </li>
-        <li class="md-nav__item"><a href="#test-procedure" class="md-nav__link">7.1.1.3.2. Test Procedure</a>
+        <li class="md-nav__item"><a href="#test-procedure" class="md-nav__link">8.1.1.3.2. Test Procedure</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -466,7 +494,7 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="i2c-uer-guide">
-<h1 id="j6-sysdev-lbus-i2c-j6-sysdev-lbus-i2c-qnx-en--page-root"><span class="section-number">7.1.1. </span>I2C Uer Guide<a class="headerlink" href="#j6-sysdev-lbus-i2c-j6-sysdev-lbus-i2c-qnx-en--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-sysdev-lbus-i2c-j6-sysdev-lbus-i2c-qnx-en--page-root"><span class="section-number">8.1.1. </span>I2C Uer Guide<a class="headerlink" href="#j6-sysdev-lbus-i2c-j6-sysdev-lbus-i2c-qnx-en--page-root" title="Link to this heading">¶</a></h1>
 <p>The J6X chip developed by Horizon Robotics provides a standard I2C bus. The I2C bus controller transfers information between devices connected to the bus via the serial data line (SDA) and serial clock line (SCL). Each device has a unique address (whether it’s a microcontroller—MCU, LCD controller, memory, or keyboard interface) and can act as a transmitter or a receiver (depending on the device function).</p>
 <p>The I2C controller supports the following features:</p>
 <ul>
@@ -518,9 +546,9 @@ For I2C usage, refer to the QNX documentation:
 <p>Or refer to the library code at:
 Path: hbre/camsys/libcam/src/common/camera_i2c.c.</p>
 <section id="driver">
-<h2 id="driver"><span class="section-number">7.1.1.1. </span>Driver<a class="headerlink" href="#driver" title="Link to this heading">¶</a></h2>
+<h2 id="driver"><span class="section-number">8.1.1.1. </span>Driver<a class="headerlink" href="#driver" title="Link to this heading">¶</a></h2>
 <section id="interface-speed-configuration">
-<h3 id="interface-speed-configuration"><span class="section-number">7.1.1.1.1. </span>Interface Speed Configuration<a class="headerlink" href="#interface-speed-configuration" title="Link to this heading">¶</a></h3>
+<h3 id="interface-speed-configuration"><span class="section-number">8.1.1.1.1. </span>Interface Speed Configuration<a class="headerlink" href="#interface-speed-configuration" title="Link to this heading">¶</a></h3>
 <p>The default I2C speed is 400K, and it supports three speeds: 100k/400k/1M. The speed can be modified by changing the <cite>clock-frequency</cite> attribute of the corresponding I2C node in the DTS. The actual speed selection code in the hobot-j6i2c.c file is as follows:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">hobot_j6i2c_configure_master</span><span class="p">(</span><span class="n">hobot_j6i2c_t</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">)</span>
 <span class="p">{</span>
@@ -548,10 +576,10 @@ Path: hbre/camsys/libcam/src/common/camera_i2c.c.</p>
 </section>
 </section>
 <section id="user">
-<h2 id="user"><span class="section-number">7.1.1.2. </span>User<a class="headerlink" href="#user" title="Link to this heading">¶</a></h2>
+<h2 id="user"><span class="section-number">8.1.1.2. </span>User<a class="headerlink" href="#user" title="Link to this heading">¶</a></h2>
 <p>Typically, I2C devices are managed by the i2c-master resource manager program, but all devices on the bus can also be accessed from the user space. For example, the <cite>/dev/i2c0</cite> can be used to access i2c0.</p>
 <section id="debug-interface">
-<h3 id="debug-interface"><span class="section-number">7.1.1.2.1. </span>Debug Interface<a class="headerlink" href="#debug-interface" title="Link to this heading">¶</a></h3>
+<h3 id="debug-interface"><span class="section-number">8.1.1.2.1. </span>Debug Interface<a class="headerlink" href="#debug-interface" title="Link to this heading">¶</a></h3>
 <p><strong>Register Info Retrieval</strong></p>
 <p>To view I2C register information, take i2c0 as an example:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>root@hobot:/# cat /sys/kernel/debug/i2c0/registers
@@ -678,7 +706,7 @@ whitelist: 01 02
 </ol>
 </section>
 <section id="i2c-tools">
-<h3 id="i2c-tools"><span class="section-number">7.1.1.2.2. </span>i2c-tools<a class="headerlink" href="#i2c-tools" title="Link to this heading">¶</a></h3>
+<h3 id="i2c-tools"><span class="section-number">8.1.1.2.2. </span>i2c-tools<a class="headerlink" href="#i2c-tools" title="Link to this heading">¶</a></h3>
 <p>The i2c-tools is an open-source toolset that has been cross-compiled and included in the J6X system software SDK. You can use it directly:</p>
 <ul class="simple">
 <li><p>i2cdetect: Lists I2C buses and all devices on the bus.</p></li>
@@ -689,9 +717,9 @@ whitelist: 01 02
 </section>
 </section>
 <section id="i2c-test">
-<h2 id="i2c-test"><span class="section-number">7.1.1.3. </span>I2C Test<a class="headerlink" href="#i2c-test" title="Link to this heading">¶</a></h2>
+<h2 id="i2c-test"><span class="section-number">8.1.1.3. </span>I2C Test<a class="headerlink" href="#i2c-test" title="Link to this heading">¶</a></h2>
 <section id="check-i2cdev-node">
-<h3 id="check-i2cdev-node"><span class="section-number">7.1.1.3.1. </span>Check i2cdev Node<a class="headerlink" href="#check-i2cdev-node" title="Link to this heading">¶</a></h3>
+<h3 id="check-i2cdev-node"><span class="section-number">8.1.1.3.1. </span>Check i2cdev Node<a class="headerlink" href="#check-i2cdev-node" title="Link to this heading">¶</a></h3>
 <p>Check whether the i2cdev node is created. The devices below are all configured as master devices.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>root@hobot:/# ls /dev/i2c*
 /dev/i2c0  /dev/i2c1  /dev/i2c2  /dev/i2c3
@@ -699,7 +727,7 @@ whitelist: 01 02
 </div>
 </section>
 <section id="test-procedure">
-<h3 id="test-procedure"><span class="section-number">7.1.1.3.2. </span>Test Procedure<a class="headerlink" href="#test-procedure" title="Link to this heading">¶</a></h3>
+<h3 id="test-procedure"><span class="section-number">8.1.1.3.2. </span>Test Procedure<a class="headerlink" href="#test-procedure" title="Link to this heading">¶</a></h3>
 <div class="line-block">
 <div class="line">Test command: i2cdetect.</div>
 <div class="line">Example output:</div>
@@ -745,7 +773,7 @@ whitelist: 01 02
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="index.html" title="7.1. I2C"
+            <a href="index.html" title="8.1. I2C"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -754,17 +782,17 @@ whitelist: 01 02
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">7.1. </span>I2C </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">8.1. </span>I2C </span>
               </div>
             </a>
           
           
-            <a href="../spi/index.html" title="7.2. SPI"
+            <a href="../spi/index.html" title="8.2. SPI"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">7.2. </span>SPI </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">8.2. </span>SPI </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -782,7 +810,7 @@ whitelist: 01 02
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

@@ -3439,7 +3439,13 @@ static int32_t sensor_diag_nodes_init(sensor_info_t *sensor_info)
 	uint32_t port_id = 0;
 	diag_node_info_t *diag_node = NULL;
 	diag_node_info_t *sub_node = NULL;
-	diag_node = cam_diag_get_nodes(6);
+
+	if (sensor_info->extra_mode != BRANDY_M24F120D12_S1R0T8E5
+		&& sensor_info->extra_mode != BRANDY_M24F30D12_S1R0T8E5) {	//brandy camera do not initialize vdd diag, default vdd out of range [1.05V, 1.16V]
+		diag_node = cam_diag_get_nodes(6);
+	} else {
+		diag_node = cam_diag_get_nodes(3);
+	}
 	sub_node = cam_diag_get_nodes(6);
 
 	if (diag_node == NULL || sub_node == NULL) {
@@ -3554,53 +3560,56 @@ static int32_t sensor_diag_nodes_init(sensor_info_t *sensor_info)
 	sub_node->test_fault_inject  = ov_sensor_diag_fault_inject;
 	cam_diag_add_subnode(diag_node, sub_node);
 
-	diag_node = diag_node + 1;
-	diag_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_VOLTAGE, CAMERA_OV_AVDD_ERROR);
-	diag_node->diag_type = CAM_DIAG_REG;
-	diag_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
-	diag_node->diag_status = 0;
-	diag_node->port_mask = vin_port_mask_of_snr(sensor_info);
-	diag_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(VALUE_TYPE, REG16_VAL16);
-	diag_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
-	diag_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
-	diag_node->diag_info.t.reg.reg_addr = OV_AVDD_VOLTAGE_REG;
-	diag_node->diag_info.t.reg.reg_test = AVDD_MAX_VOL_VALUE;
-	diag_node->diag_info.t.reg.reg_max = AVDD_MAX_VOL_VALUE;
-	diag_node->diag_info.t.reg.reg_min = AVDD_MIN_VOL_VALUE;
-	diag_node->test_fault_inject  = ov_sensor_diag_fault_inject;
-	cam_diag_node_register(diag_node);
+	if (sensor_info->extra_mode != BRANDY_M24F120D12_S1R0T8E5
+		&& sensor_info->extra_mode != BRANDY_M24F30D12_S1R0T8E5) {	//brandy camera do not initialize vdd diag
+		diag_node = diag_node + 1;
+		diag_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_VOLTAGE, CAMERA_OV_AVDD_ERROR);
+		diag_node->diag_type = CAM_DIAG_REG;
+		diag_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
+		diag_node->diag_status = 0;
+		diag_node->port_mask = vin_port_mask_of_snr(sensor_info);
+		diag_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(VALUE_TYPE, REG16_VAL16);
+		diag_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+		diag_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+		diag_node->diag_info.t.reg.reg_addr = OV_AVDD_VOLTAGE_REG;
+		diag_node->diag_info.t.reg.reg_test = AVDD_MAX_VOL_VALUE;
+		diag_node->diag_info.t.reg.reg_max = AVDD_MAX_VOL_VALUE;
+		diag_node->diag_info.t.reg.reg_min = AVDD_MIN_VOL_VALUE;
+		diag_node->test_fault_inject  = ov_sensor_diag_fault_inject;
+		cam_diag_node_register(diag_node);
 
-	diag_node = diag_node + 1;
-	diag_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_VOLTAGE, CAMERA_OV_DOVDD_ERROR);
-	diag_node->diag_type = CAM_DIAG_REG;
-	diag_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
-	diag_node->diag_status = 0;
-	diag_node->port_mask = vin_port_mask_of_snr(sensor_info);
-	diag_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(VALUE_TYPE, REG16_VAL16);
-	diag_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
-	diag_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
-	diag_node->diag_info.t.reg.reg_addr = OV_DOVDD_VOLTAGE_REG;
-	diag_node->diag_info.t.reg.reg_test = DOVDD_MAX_VOL_VALUE;
-	diag_node->diag_info.t.reg.reg_max = DOVDD_MAX_VOL_VALUE;
-	diag_node->diag_info.t.reg.reg_min = DOVDD_MIN_VOL_VALUE;
-	diag_node->test_fault_inject  = ov_sensor_diag_fault_inject;
-	cam_diag_node_register(diag_node);
+		diag_node = diag_node + 1;
+		diag_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_VOLTAGE, CAMERA_OV_DOVDD_ERROR);
+		diag_node->diag_type = CAM_DIAG_REG;
+		diag_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
+		diag_node->diag_status = 0;
+		diag_node->port_mask = vin_port_mask_of_snr(sensor_info);
+		diag_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(VALUE_TYPE, REG16_VAL16);
+		diag_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+		diag_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+		diag_node->diag_info.t.reg.reg_addr = OV_DOVDD_VOLTAGE_REG;
+		diag_node->diag_info.t.reg.reg_test = DOVDD_MAX_VOL_VALUE;
+		diag_node->diag_info.t.reg.reg_max = DOVDD_MAX_VOL_VALUE;
+		diag_node->diag_info.t.reg.reg_min = DOVDD_MIN_VOL_VALUE;
+		diag_node->test_fault_inject  = ov_sensor_diag_fault_inject;
+		cam_diag_node_register(diag_node);
 
-	diag_node = diag_node + 1;
-	diag_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_VOLTAGE, CAMERA_OV_DVDD_ERROR);
-	diag_node->diag_type = CAM_DIAG_REG;
-	diag_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
-	diag_node->diag_status = 0;
-	diag_node->port_mask = vin_port_mask_of_snr(sensor_info);
-	diag_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(VALUE_TYPE, REG16_VAL16);
-	diag_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
-	diag_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
-	diag_node->diag_info.t.reg.reg_addr = OV_DVDD_VOLTAGE_REG;
-	diag_node->diag_info.t.reg.reg_test = DVDD_MAX_VOL_VALUE;
-	diag_node->diag_info.t.reg.reg_max = DVDD_MAX_VOL_VALUE;
-	diag_node->diag_info.t.reg.reg_min = DVDD_MIN_VOL_VALUE;
-	diag_node->test_fault_inject  = ov_sensor_diag_fault_inject;
-	cam_diag_node_register(diag_node);
+		diag_node = diag_node + 1;
+		diag_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_VOLTAGE, CAMERA_OV_DVDD_ERROR);
+		diag_node->diag_type = CAM_DIAG_REG;
+		diag_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
+		diag_node->diag_status = 0;
+		diag_node->port_mask = vin_port_mask_of_snr(sensor_info);
+		diag_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(VALUE_TYPE, REG16_VAL16);
+		diag_node->diag_info.t.reg.reg_bus = sensor_info->bus_num;
+		diag_node->diag_info.t.reg.reg_dev = sensor_info->sensor_addr;
+		diag_node->diag_info.t.reg.reg_addr = OV_DVDD_VOLTAGE_REG;
+		diag_node->diag_info.t.reg.reg_test = DVDD_MAX_VOL_VALUE;
+		diag_node->diag_info.t.reg.reg_max = DVDD_MAX_VOL_VALUE;
+		diag_node->diag_info.t.reg.reg_min = DVDD_MIN_VOL_VALUE;
+		diag_node->test_fault_inject  = ov_sensor_diag_fault_inject;
+		cam_diag_node_register(diag_node);
+	}
 
 	diag_node = diag_node + 1;
 	diag_node->diag_id = CAM_SNR_DIAG_ID(port_id, SNR_FCNT_TEST, CAMERA_OV_FCNT_ERROR);

@@ -16,7 +16,6 @@
 
 #include <string.h>
 #include <stdio.h>
-#include <arm_neon.h>
 #include <openssl/crypto.h>
 #include <openssl/proverr.h>
 #include <openssl/core_dispatch.h>
@@ -40,7 +39,7 @@
 	extern "C" {
 #endif
 
-#define HSM_PROVIDER_DEBUG  1
+#define HSM_PROVIDER_DEBUG  0
 
 #ifdef LOG_TAG
 #undef LOG_TAG
@@ -100,6 +99,12 @@
 
 # define OSSL_MAX_NAME_SIZE           50 /**< Algorithm name */
 # define OSSL_MAX_ALGORITHM_ID_SIZE  256 /**< AlgorithmIdentifier DER */
+
+#define KEY_SIZE_128BIT		16U		/**< key size 128 bits */
+#define KEY_SIZE_192BIT		24U		/**< key size 192 bits */
+#define KEY_SIZE_256BIT		32U		/**< key size 256 bits */
+
+#define HSM_MAC_FIINAL_OUT_LENGTH 64  /**< hsm povider mac final length */
 
 /**
  * @struct HSM_PROVIDER_CTX

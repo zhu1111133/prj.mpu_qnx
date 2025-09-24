@@ -802,7 +802,7 @@ void *idr_replace(struct idr *idp, void *ptr, int id)
 void idr_init(struct idr *idp)
 {
 	memset(idp, 0, sizeof(struct idr));
-	spin_init(&idp->lock);
+	osal_spin_init(&idp->lock);
 }
 
 /*

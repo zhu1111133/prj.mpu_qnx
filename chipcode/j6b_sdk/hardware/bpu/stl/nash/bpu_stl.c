@@ -36,6 +36,7 @@
 #define DIAG_ID	208
 #define BPU_HEART_LOST	0x55AAU
 #define PEND_FCHM_MAX	1024U
+#define RETRY_TIME		3U
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static int disable_recovery = 0;
 #ifdef __linux__
@@ -2255,6 +2256,75 @@ static int32_t bpu_excep_inject(struct bpu_stl *stl, bpu_fusa_role_t role, bpu_e
 	return 0;
 }
 
+/**
+ * @brief get bpu stl mask status
+ *
+ * @param[in] stl: bpu stl struct
+ * @param[in] role: bpu event role
+ * @param[in] type: bpu fusa type
+ * @param[in] is_exception: is exception
+ *
+ * @retval tmp_val:  reg val
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static uint32_t bpu_stl_mask_status(struct bpu_stl *stl, bpu_fusa_role_t role, bpu_fusa_type_t type, uint32_t is_exception)
+{
+	uint32_t check_offset;
+	uint64_t base;
+	uint32_t tmp_val;
+
+	if (is_exception) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+		check_offset = BPU_EXCEP_REG_MASK(role, type);
+	} else {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+		check_offset = BPU_FUSA_REG_MASK(role, type);
+	}
+
+	if ((check_offset == REG_BPU_SYS_INVALID_OFFSET)) {
+		return 0;
+	}
+	switch (role) {
+	case ROLE_0:
+		base = stl->role0_fusa_base + 0x1000u;
+		break;
+	case ROLE_1:
+		base = stl->role1_fusa_base + 0x1000u;
+		break;
+	case ROLE_HP:
+		base = stl->hp_fusa_base + 0x1000u;
+		break;
+	default:
+		return 0;
+	}
+
+	if (base == 0U) {
+		return 0;
+	}
+
+	if (is_exception) {
+		bpu_excep_config_unlock(stl);
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+		tmp_val = bpu_stl_readl(base, check_offset);
+		bpu_excep_config_lock(stl);
+
+	} else {
+		bpu_stl_config_unlock(stl);
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+		tmp_val = bpu_stl_readl(base, check_offset);
+		bpu_stl_config_lock(stl);
+	}
+
+	return tmp_val;
+}
+
 static void bpu_stl_fix_pend_fchm_err(struct bpu_stl *stl)
 {
 	int32_t i;
@@ -2617,8 +2687,8 @@ static int32_t bpu_stl_fusa_handler_cb(void *data, struct diag_cb_info* cb_info)
 	uint8_t payload[MAX_PAYLOAD_SIZE] = {0}, c_level = 0u;;
 	struct fchm_info fchm_err;
 	bpu_fusa_role_t tmp_role;
-	uint32_t val, is_exception = 0u;
-	int32_t i, ret;
+	uint32_t val, mask_val, is_exception= 0u;
+	int32_t i, ret = 0;
 	const bpu_fusa_err_range_t *err_range;
 	uint64_t syscount = 0;
 
@@ -2731,9 +2801,19 @@ static int32_t bpu_stl_fusa_handler_cb(void *data, struct diag_cb_info* cb_info)
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
 		val = bpu_excep_status(stl, tmp_role, i);
 	}
+
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+	mask_val = bpu_stl_mask_status(stl, tmp_role, i, is_exception);
+
 	if (val != 0U) {
 		*(uint32_t *)payload = val;
+		*(uint32_t *)(&(payload[4])) = mask_val;
 		*(uint64_t *)(&(payload[8])) = syscount;
+#ifdef __linux__
+		pr_info(" status val(0x%x), mask val(0x%x)\n", val, mask_val);
+#else
+		printf(" status val(0x%x), mask val(0x%x)\n", val, mask_val);
+#endif
 		if ((fchm_err.fchm_err_code == BPU_APM_WTD_ERRCODE) || (fchm_err.fchm_err_code == BPU_SPU_WTD_ERRCODE)) {
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] ## violation reason SYSSW_V_10.1_01
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
@@ -2960,7 +3040,8 @@ static int32_t bpu_stl_selfcheck_cb(void *data, struct diag_cb_info *cb_info)
 	struct bpu_stl *stl = (struct bpu_stl *)data;
 	bpu_fusa_role_t tmp_role;
 	uint8_t err_bit_index = 0;
-	int32_t i;
+	int32_t i,ret = 0;
+	uint32_t mask_val,status_val,retry_time = 0;
 	const bpu_fusa_err_range_t *err_range;
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	static uint16_t bpu_fchmid[4][3] = {{(uint16_t)FchmId_Bpu0_Hpy, (uint16_t)FchmId_Bpu0_Vm0, (uint16_t)FchmId_Bpu0_Vm1} ,
@@ -3023,18 +3104,29 @@ static int32_t bpu_stl_selfcheck_cb(void *data, struct diag_cb_info *cb_info)
 				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
 				//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] ## violation reason SYSSW_V_10.4_01
 				if (osal_complete_wait_uninterruptible_timeout(&stl->selfcheck_comp, (uint64_t)(HZ)) == 0u) {
+					//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+					mask_val = bpu_stl_mask_status(stl, tmp_role, i, 0);
+					status_val = bpu_stl_status(stl, tmp_role, i);
+
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
-					bpu_pr_err("Selfcheck get inject(%d %d) timeout\n", bpu_fchmid[stl->index][tmp_role], err_range->errno_start);
+					bpu_pr_err("Selfcheck get inject(%d %d) timeout status val(0x%x) mask val(0x%x)\n", bpu_fchmid[stl->index][tmp_role], err_range->errno_start, status_val, mask_val);
 #else
-					bpu_pr_err("Selfcheck get inject(%d %d) timeout\n", bpu_fchmid[tmp_role], err_range->errno_start);
+					bpu_pr_err("Selfcheck get inject(%d %d) timeout status val(0x%x) mask val(0x%x)\n", bpu_fchmid[tmp_role], err_range->errno_start, status_val, mask_val);
 #endif
-					return -EFAULT;
+					retry_time++;
+					if (retry_time > RETRY_TIME) {
+						return -EFAULT;
+					} else {
+						ret = -EFAULT;
+						break;
+					}
+
 				}
 			} while(selfcheck_errors[tmp_role][i] != 0U);
 		}
 	}
 
-	return 0;
+	return ret;
 }
 
 /**
@@ -3061,9 +3153,10 @@ static int32_t bpu_stl_clear_cb(void *data, struct diag_cb_info *cb_info)
 	struct bpu_stl *stl = (struct bpu_stl *)data;
 	struct fchm_info fchm_err;
 	bpu_fusa_role_t tmp_role;
-	uint32_t is_exception = 0u;
-	int32_t i;
 	const bpu_fusa_err_range_t *err_range;
+	uint32_t val,is_exception = 0u;
+	uint8_t c_level = 0u;
+	int32_t i;
 
 	if (stl == NULL) {
 		bpu_pr_err("BPU Stl clear handler invalid device\n");
@@ -3148,6 +3241,7 @@ static int32_t bpu_stl_clear_cb(void *data, struct diag_cb_info *cb_info)
 			if ((fchm_err.fchm_err_code >= err_range->errno_start)
 				&& (fchm_err.fchm_err_code <= err_range->errno_end)
 				&& (err_range->errno_end != 0U)) {
+					c_level = err_range->c_level[fchm_err.fchm_err_code - err_range->errno_start];
 					break;
 			}
 		}
@@ -3159,14 +3253,28 @@ static int32_t bpu_stl_clear_cb(void *data, struct diag_cb_info *cb_info)
 	}
 
 	if (is_exception == 0u) {
-		selfcheck_errors[tmp_role][i] = 0u;
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
 		(void)bpu_stl_clear(stl, tmp_role, i);
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+		val = bpu_stl_status(stl, tmp_role, i);
 	} else {
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
 		(void)bpu_excep_clear(stl, tmp_role, i);
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+		val = bpu_excep_status(stl, tmp_role, i);
 	}
 
+	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] ## violation reason SYSSW_V_10.4_01
+	if (val != 0) {
+		bpu_pr_err("Selfcheckcb clear BPU%d Stl inject fchm id(%d, %d) failed \n", stl->index, fchm_err.fchm_id,err_range->errno_start);
+		if ((stl->last_fchm_err.fchm_err_code == 0U) && (c_level >= BPU_CF_LEVEL)) {
+			stl->last_fchm_err = fchm_err;
+		}
+		return -EFAULT;
+	}
+
+	//coverity[misra_c_2012_rule_18_1_violation:SUPPRESS], ## violation reason SYSSW_V_18.1_01
+	selfcheck_errors[tmp_role][i] = 0u;
 	osal_complete(&stl->selfcheck_comp);
 
 	return 0;

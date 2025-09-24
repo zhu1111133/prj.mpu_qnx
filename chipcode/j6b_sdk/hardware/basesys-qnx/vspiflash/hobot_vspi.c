@@ -759,7 +759,11 @@ static int32_t mtd_device_register(struct mtd_info *mtd, struct mtd_partition *p
 	for (i = 0; i < nr_parts + 1; i++) {
 		snprintf(mtd_dev_name, 32, "mtd%d", i);
 		pr_dbg("%s: register %s device\n", __FUNCTION__, mtd_dev_name);
-		parts[i].cdev.io_size = SZ_2M + SZ_2K;
+		if ((int32_t)parts[i].size < SZ_2M)
+			parts[i].cdev.io_size = (int32_t)parts[i].size + SZ_2K;
+		else
+			parts[i].cdev.io_size = SZ_2M + SZ_2K;
+		parts[i].cdev.single_thd = 1;
 		ret = qnx_drv_register_ops(&parts[i].cdev, mtd_dev_name, (dev_t)i, &fops);
 		if (ret != 0) {
 			pr_err("failed register %s device\n", mtd_dev_name);

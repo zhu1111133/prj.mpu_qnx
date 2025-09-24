@@ -59,7 +59,7 @@ Acore UBOOT Modification Adaptation
 Acore Build System Modification Adaptation
 ------------------------------------------------------------
 
-- File path： ``device/horizon/j6/extqnx/extqnx.conf``
+- File path： ``device/horizon/j6/extlinux/extlinux.conf``
 
 - Function description：Based on U-Boot, determine the board type using the board ID, select the corresponding label, and obtain the kernel boot-related parameter configurations.
 

@@ -49,7 +49,7 @@
     <title>3.19.2. 概览</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -338,7 +338,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource及EcuC用户手册</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
       
     
     </li>
@@ -499,7 +499,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -546,13 +567,13 @@
 <h2 id="id2"><span class="section-number">3.19.2.1. </span>假设和限制<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>该软件目前是根据基本场景设计的，可扩展，但不能完全覆盖所有产品需求</p></li>
-<li><p>MCU最大可用UART数量: 2个</p></li>
-<li><p>UART FIFO 深度：8 bits x 16</p></li>
-<li><p>支持4800、9600、38400 115200、921600等常用波特率</p></li>
+<li><p>MCU最大可用UART数量：2个</p></li>
+<li><p>UART FIFO 深度：16 * 8bit，水位：half full</p></li>
+<li><p>支持4800、9600、38400、115200、921600等常用波特率</p></li>
 <li><p>支持5-8位数据位配置</p></li>
 <li><p>支持奇偶校验配置</p></li>
 <li><p>支持1、1.5、2位停止位配置</p></li>
-<li><p>支持DMA模式，DMA模式下应用层提供的发送和接收buffer地址必须是64字节对齐的</p></li>
+<li><p>支持DMA模式（DMA模式下数据发送和接收buffer需要64字节对齐，且数据长度表示8字节倍数）</p></li>
 </ul>
 <p>多核使用有一些限制，详细内容请参考相关章节：<a class="reference internal" href="mcu_mcallcdd_uart_4_integration.html#id5"><span class="std std-ref">多核支持</span></a>。</p>
 </section>
@@ -570,7 +591,7 @@
 <section id="id4">
 <h2 id="id4"><span class="section-number">3.19.2.3. </span>文件结构<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Mcalcdd/Common/Register/Uart_Register.h # 寄存器相关内容</p></li>
+<li><p>McalCdd/Common/Register/inc/Uart_Register.h # 寄存器相关内容</p></li>
 <li><p>McalCdd/Uart/src/Uart.c   # 驱动代码</p></li>
 <li><p>McalCdd/Uart/src/Uart_Lld.c # 底层驱动代码</p></li>
 <li><p>McalCdd/Uart/inc/Uart.h  # 驱动头文件</p></li>
@@ -585,7 +606,7 @@
 </section>
 <section id="id6">
 <h2 id="id6"><span class="section-number">3.19.2.5. </span>描述<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
-<p>UART驱动程序是标准AUTOSAR CDD中的CDD驱动程序之一, 它抽象了UART硬件的差异，向上层提供统一的UART API。</p>
+<p>UART驱动程序是标准AUTOSAR CDD中的CDD驱动程序之一，它抽象了UART硬件的差异，向上层提供统一的UART API。</p>
 <p>如下图所示，UART为上层提供接口，并隐藏底层硬件:</p>
 <img alt="../../../_images/overview4.png" class="align-center" src="../../../_images/overview4.png"/>
 </section>

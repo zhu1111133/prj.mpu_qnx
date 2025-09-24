@@ -1064,7 +1064,7 @@ static long hb_wdt_compat_ioctl(struct file *filp, uint32_t cmd, ulong args)
 	case HB_WDT_PROCEED:
 		ret = hb_wdt_proceed(hb_wdt_ptr);
 		break;
-	case WDIOC_KEEPALIVE:
+		case WDIOC_KEEPALIVE:
 		pr_info("%s: IOCTL WDIOC_KEEPALIVE function call", hb_wdt_ptr->wdt_name);
         hb_wdt_restart(hb_wdt_ptr);
         break;

@@ -15,7 +15,9 @@ extern "C" {
 #define BPU_NON_CACHEABLE (0) /**< bpu mem no cacheable flag */
 #define BPU_CACHEABLE (1) /**< bpu mem cacheable flag */
 #define BPU_CONHERENCE (2) /**< bpu mem conherence flag */
+#define BPU_L2SRAM (4) /**< bpu mem sram range flag */
 #define BPU_RDONLY (0x100U) /**< bpu mem Read only by BPU */
+#define BPU_SHARED (0x200U) /**< bpu mem iova shared for all bpu core */
 #define BPU_CORE0 (0x10000) /**< bpu core0 flag */
 #define BPU_CORE1 (0x20000) /**< bpu core1 flag */
 #define BPU_CORE2 (0x40000) /**< bpu core2 flag */

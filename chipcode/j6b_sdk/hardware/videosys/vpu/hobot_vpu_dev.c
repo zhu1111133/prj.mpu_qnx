@@ -2951,11 +2951,6 @@ static int32_t vpu_open(struct inode *inodes, struct file *filp) /* PRQA S 3673 
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	dev = osal_vpu_get_dev(inodes->i_cdev); /* PRQA S 3432,2810,0306,0662,1021,0497 */
-	if (dev == NULL) {
-		VPU_ERR("failed to get vpu dev data\n");
-		vpu_send_diag_error_event((u16)EventIdVPUDevAddrErr, (u8)ERR_SEQ_0, 0, __LINE__);
-		return -EINVAL;
-	}
 
 	/* code review D6: Dynamic alloc memory to record different instance index */
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -4987,11 +4982,6 @@ static int32_t vpu_release(struct inode *inodes, struct file *filp) /* PRQA S 36
 	//coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	dev = osal_vpu_get_dev(inodes->i_cdev); /* PRQA S 3432,2810,0306,0662,1021,0497 */
-	if (dev == NULL) {
-		VPU_ERR("failed to get vpu dev data.\n");
-		vpu_send_diag_error_event((u16)EventIdVPUDevAddrErr, (u8)ERR_SEQ_0, 0, __LINE__);
-		return -EINVAL;
-	}
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	priv = (hb_vpu_priv_t *)filp->private_data;
@@ -7724,10 +7714,12 @@ static int32_t __init vpu_init_system_res(struct platform_device *pdev,
 		return err;
 	}
 
+#ifdef __linux__
 	err = vpu_init_system_device(pdev, dev, &vpu_fops);
 	if (err != 0) {
 		return err;
 	}
+#endif
 
 	return err;
 }
@@ -8056,6 +8048,14 @@ int32_t vpu_probe(struct platform_device *pdev)
 #else
 	dev->hw_idx = 0;
 #endif
+#ifdef __QNX__
+	snprintf(dev->dev_name, sizeof(dev->dev_name), "%s", VPU_DEV_NAME);
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	if (dev->hw_idx > 0) {
+		snprintf(dev->dev_name, sizeof(dev->dev_name), "%s%d", VPU_DEV_NAME, dev->hw_idx);
+	}
+#endif
+#endif
 
 	err = vpu_init_system_res(pdev, dev);
 	if (err != 0) {
@@ -8126,6 +8126,14 @@ int32_t vpu_probe(struct platform_device *pdev)
 	idr_init(&dev->user_handle_idr);
 #endif
 	osal_mutex_init(&dev->user_handle_lock);
+
+#ifdef __QNX__
+	err = vpu_init_system_device(pdev, dev, &vpu_fops);
+	if (err != 0) {
+		vpu_destroy_resource(dev);
+		return err;
+	}
+#endif
 
 	return 0;
 }

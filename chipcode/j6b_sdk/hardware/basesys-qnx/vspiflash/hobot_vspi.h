@@ -107,7 +107,7 @@ struct mtd_partition {
 #define HBVSPI_ERASE_SIZE 		(uint32_t)SZ_2K
 
 #define HBVSPI_MAX_PART_NAME_LEN		16
-#define HBVSPI_MAX_NR_PARTS				64
+#define HBVSPI_MAX_NR_PARTS				32
 /* special operations can be performed through this virtual partition */
 #define HBVSPI_ORDER_PART_NAME 			"flashcmd"
 #define HBVSPI_ORDER_PART_SIZE 			(uint64_t)SZ_2M

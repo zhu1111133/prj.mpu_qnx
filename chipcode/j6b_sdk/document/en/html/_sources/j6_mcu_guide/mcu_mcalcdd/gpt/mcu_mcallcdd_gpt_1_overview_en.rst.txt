@@ -25,9 +25,11 @@ File List
 - McalCdd\\Gpt\\inc\\Gpt_Types.h
 - McalCdd\\Gpt\\inc\\Gpt.h
 - McalCdd\\Gpt\\src\\Gpt.c
-- Config\\McalCdd\\gen\\inc\\Gpt_Cfg.h
-- Config\\McalCdd\\gen\\inc\\Gpt_PBcfg.h
-- Config\\McalCdd\\gen\\src\\Gpt_PBcfg.c
+- Config\\McalCdd\\gen\\Gpt\\inc\\Gpt_Cfg.h
+- Config\\McalCdd\\gen\\Gpt\\inc\\Gpt_PBcfg.h
+- Config\\McalCdd\\gen\\Gpt\\src\\Gpt_PBcfg.c
+
+The name of the "gen" directory will be adjusted according to the actual situation
 
 File Relationship Diagram
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -38,9 +40,18 @@ File Relationship Diagram
 Description
 ---------------------------------------------------------------------
 
-The S01E10 GPT subsystem is used to provide timer counting function to other driver modules and the BSW layer.
-Some GPT hardware resources are occupied by system modules and cannot be configured by the user.
+GPT subsystem is used to provide timer counting function to other driver modules and the BSW layer.
 
+Some GPT hardware resources are occupied by system modules and cannot be configured by the user:
+
+
+
+
+1. The Channel0-1 of Instance0 are used for PredefTimer, Channel2 is used for PMIC WDG, and Channel3 is used for STBM.
+
+2. The Channel0-1 of Instance1 are used for internal WDGs.
+
+3. If ADC toggle needs, user should apply for a fixed channel in GPT EB and call the GPT ADC toggle interface.
 
 
 .. image:: media_en/image1.png

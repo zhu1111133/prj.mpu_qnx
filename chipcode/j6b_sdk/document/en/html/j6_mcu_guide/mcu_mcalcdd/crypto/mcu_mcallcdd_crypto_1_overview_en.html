@@ -49,7 +49,7 @@
     <title>3.3.2. Overview</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -400,7 +400,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource and EcuC User Manual</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
       
     
     </li>
@@ -502,7 +502,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
       
     
     </li>
@@ -555,7 +576,7 @@
 <li><p>The software is designed based on basic scenarios and is extensible but does not fully cover all product requirements.</p></li>
 <li><p>Complies with AUTOSAR 4.4.0 specifications.</p></li>
 <li><p>The address provided by the user to the crypto API must be located in non-cacheable memory and not reside on the stack, to avoid potential errors.</p></li>
-<li><p>AES/SM4/GCM/CCM: Input and output addresses must be 4-byte aligned.</p></li>
+<li><p>AES/SM4/GCM/CCM: Input and output addresses must be 4-byte aligned, and the AAD input address for GCM/CCM is also 4-byte aligned.</p></li>
 <li><p>HASH/HMAC/CMAC/GMAC: Input addresses must be 4-byte aligned.</p></li>
 <li><p>Structures within the Crypto module must be compiled using the default packing method.</p></li>
 <li><p>It is not allowed for multiple tasks to perform Crypto operations simultaneously using the same Job with the same JobId.</p></li>
@@ -606,7 +627,7 @@
 <h2 id="descriptions"><span class="section-number">3.3.2.4. </span>Descriptions<a class="headerlink" href="#descriptions" title="Link to this heading">¶</a></h2>
 <p>The modules included in the Crypto subsystem are of the standard AutoSAR MCAL type.</p>
 <p>The overall architecture of the Crypto subsystem is shown in the following figure:</p>
-<img alt="../../../_images/overview9.png" class="align-center" src="../../../_images/overview9.png"/>
+<img alt="../../../_images/overview4.png" class="align-center" src="../../../_images/overview4.png"/>
 </section>
 </section>
 
@@ -657,7 +678,7 @@
               
           </div>
             Last updated on
-              Jul 29, 2025.
+              Sep 02, 2025.
             <br/>
         </div>
       </div>

@@ -39,7 +39,7 @@
 #define DW_SPI_CTRLR0_SCPHA_OFFSET              (8)
 #define DW_SPI_CTRLR0_FRF_OFFSET                (6)             // Frame format to choose serial protocol
 /* DFS[4:0]*/
-#define DW_PSSI_CTRLR0_DFS32_OFFSET             (0)
-#define DW_PSSI_CTRLR0_DFS_CONFIG(dlen)         (((SPI_DFS_DEFAULT * (dlen)) - 1) << DW_PSSI_CTRLR0_DFS32_OFFSET)
+#define DW_PSSI_CTRLR0_DFS32_OFFSET             (0U)
+#define DW_PSSI_CTRLR0_DFS_CONFIG(dlen)         (((SPI_DFS_DEFAULT * (dlen)) - 1U) << DW_PSSI_CTRLR0_DFS32_OFFSET)
 
 #endif /* _DW_VARIANT_H_ */

@@ -1455,7 +1455,7 @@ Parameter: CanWakeupSourceRef
 | **Dependency**   | --                                            |
 +------------------+--------------------------+-----+--------------+
 
-Parameter: Can/CanFDErrorNotiﬁcation
+Parameter: CanErrorNotiﬁcation
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 +------------------+--------------------------------+-----+--------------+
 |     **Name**     |      CanErrorNotiﬁcation       |     |              |

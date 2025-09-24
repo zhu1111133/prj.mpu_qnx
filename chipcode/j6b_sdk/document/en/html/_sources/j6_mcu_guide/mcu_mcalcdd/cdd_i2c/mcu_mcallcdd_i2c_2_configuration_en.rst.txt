@@ -1,6 +1,6 @@
 Configuration Descriptions
 =====================================================================
-This chapter describes all configuration parameters related to the I2C module, including those required by I2C module standard and additional configuration options provided by the J6X chip features.
+This chapter describes all configuration parameters related to the I2c module, including those required by I2c module standard and additional configuration options provided by the J6X chip features.
 `I2c_cfg.h` primarily includes macro switches for all functions and the definition of symbolic names.
 
 Configuration Concept
@@ -144,7 +144,7 @@ Parameter: I2cEnableUserModeSupport
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Name**          | I2cEnableUserModeSupport                                                                         |
 +===================+==================================================================================================+
-| **Description**   | Activating this parameter allows the I2C module to operate in User Mode, implementing the        |
+| **Description**   | Activating this parameter allows the I2c module to operate in User Mode, implementing the        |
 |                   | following adjustments: a) Modification of REG_PROT settings to enable access to protected        |
 |                   | registers from user mode by changing the UAA bit in REG_PROT_GCR to 1, when applicable.          |
 |                   | b) Employment of 'trusted calls' stubs for any internal functions that necessitate supervisor    |
@@ -203,8 +203,8 @@ Container: I2cEcucPartitionRef
 | **Container     | I2cEcucPartitionRef                                                                                |
 | Name**          |                                                                                                    |
 +=================+====================================================================================================+
-| **Description** | By mapping the I2C driver to zero or more ECUC partitions, making the module API available in these|
-|                 | partitions, the I2C driver will run independently in each partition.                               |
+| **Description** | By mapping the I2c driver to zero or more ECUC partitions, making the module API available in these|
+|                 | partitions, the I2c driver will run independently in each partition.                               |
 +-----------------+----------------------------------------------------------------------------------------------------+
 | **Configuration |                                                                                                    |
 | Parameters**    | --                                                                                                 |
@@ -283,8 +283,8 @@ Parameter: I2cChannelEcucPartitionRef
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Name**          | I2cChannelEcucPartitionRef                                                                       |
 +===================+==================================================================================================+
-| **Description**   | Parameter configuration maps a single I2C channel to zero or one ECUC partition. The referenced  |
-| **Description**   | ECUC partition is a subset of the ECUC partition mapped by the I2C driver.                       |
+| **Description**   | Parameter configuration maps a single I2c channel to zero or one ECUC partition. The referenced  |
+| **Description**   | ECUC partition is a subset of the ECUC partition mapped by the I2c driver.                       |
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Source**        | Horizon Robotics specification                                                                   |
 +-------------------+--------------------------------------------------------------------------------------------------+

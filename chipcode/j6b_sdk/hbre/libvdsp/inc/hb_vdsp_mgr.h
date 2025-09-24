@@ -78,7 +78,7 @@ int32_t hb_vdsp_get_version(uint32_t *major, uint32_t *minor, uint32_t *patch);
  * @ASIL{B}
  * @brief start vdsp
  *
- * @param[in] dsp_id: dsp id, range:[0,1]
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
  * @param[in] timeout: timeout
  *			  =0:asynchronous start
  *			  <0:synchronous start, unlimited waiting
@@ -107,7 +107,7 @@ int32_t hb_vdsp_start(int32_t dsp_id, int32_t timeout, const char* pathname);
  * @ASIL{B}
  * @brief stop vdsp
  *
- * @param[in] dsp_id: dsp id, range:[0,1]
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
  *
  * @retval HB_VDSP_OK: successful
  * @retval HB_VDSP_PARAM_INVALID: invalid params
@@ -130,7 +130,7 @@ int32_t hb_vdsp_stop(int32_t dsp_id);
  * @ASIL{B}
  * @brief get vdsp status
  *
- * @param[in] dsp_id: dsp id, range:[0,1]
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
  * @param[out] status: dsp status
  *			    OFFLINE = 0,
  *				RUNNING = 2,
@@ -156,7 +156,7 @@ int32_t hb_vdsp_get_status(int32_t dsp_id, int32_t *status);
  * @ASIL{B}
  * @brief reset vdsp
  *
- * @param[in] dsp_id: dsp id, range:[0,1]
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
  *
  * @retval HB_VDSP_OK: successful
  * @retval HB_VDSP_PARAM_INVALID: invalid params
@@ -179,7 +179,7 @@ int32_t hb_vdsp_reset(int32_t dsp_id);
  * @ASIL{B}
  * @brief set vdsp fw path
  *
- * @param[in] dsp_id: dsp id, range:[0,1]
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
  * @param[in] strpath: vdsp image path(length<256) without name
  *			NULL: use default path
  *
@@ -204,7 +204,7 @@ int32_t hb_vdsp_set_path(int32_t dsp_id, const char* strpath);
  * @ASIL{B}
  * @brief set vdsp name
  *
- * @param[in] dsp_id: dsp id, range:[0,1]
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
  * @param[in] name: vdsp image name(length<256)
  *
  * @retval HB_VDSP_OK: successful
@@ -228,7 +228,7 @@ int32_t hb_vdsp_set_name(int32_t dsp_id, const char* name);
  * @ASIL{B}
  * @brief vdsp get fd
  *
- * @param[in] dsp_id: dsp id, range:[0,1]
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
  * @param[out] retfd: file descriptor
  *
  * @retval HB_VDSP_OK: successful
@@ -273,7 +273,7 @@ int32_t hb_vdsp_close_fd(int32_t vdspfd);
  * @ASIL{B}
  * @brief vdsp init
  *
- * @param[in] dsp_id: dsp id, range:[0,1]
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
  *
  * @retval HB_VDSP_OK: successful
  * @retval HB_VDSP_PARAM_INVALID: invalid params
@@ -298,7 +298,7 @@ int32_t hb_vdsp_init(int32_t dsp_id);
  * @ASIL{B}
  * @brief vdsp deinit
  *
- * @param[in] dsp_id: dsp id, range:[0,1]
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
  *
  * @retval HB_VDSP_OK: successful
  * @retval HB_VDSP_ERR_DEINIT: vdsp deinit error
@@ -319,7 +319,7 @@ int32_t hb_vdsp_deinit(int32_t dsp_id);
  * @ASIL{B}
  * @brief alloc hbmem and map
  *
- * @param[in] dsp_id: dsp id, range:[0,1]
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
  * @param[in] size: alloc size
  * @param[in] flags: buffer flags @mem_usage_t
  * @param[out] va: virtual address of allocated mem
@@ -349,7 +349,7 @@ int32_t hb_vdsp_mem_alloc(int32_t dsp_id, uint64_t size, int64_t flags, uint64_t
  * @ASIL{B}
  * @brief free hbmem and unmap
  *
- * @param[in] dsp_id: dsp id, range:[0,1]
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
  * @param[in] va: virtual address of allocated mem
  *
  * @retval HB_VDSP_OK: successful
@@ -376,7 +376,7 @@ int32_t hb_vdsp_mem_free(int32_t dsp_id, uint64_t va);
  * @ASIL{B}
  * @brief smmu map
  *
- * @param[in] dsp_id: dsp id, range:[0,1]
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
  * @param[in] va: virtual address of allocated mem
  * @param[in] size: map size
  * @param[out] vdspiova: mapped device address by the smmu
@@ -405,7 +405,7 @@ int32_t hb_vdsp_mmu_map(int32_t dsp_id, uint64_t va, uint64_t size, uint64_t *vd
  * @ASIL{B}
  * @brief smmu unmap
  *
- * @param[in] dsp_id: dsp id, range:[0,1]
+ * @param[in] dsp_id: dsp id, range:\[0,1\]
  * @param[in] va: virtual address of allocated mem
  *
  * @retval HB_VDSP_OK: successful

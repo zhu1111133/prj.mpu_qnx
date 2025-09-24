@@ -893,6 +893,8 @@ int32_t pym_node_parser_config(const void *root, pym_cfg_t *pym_cfg)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
 	pym_cfg->outdata_type = (uint8_t)vpf_get_json_value_default(json, 
 														"output_force_8bit", PYM_SIGIB_OUT_TYPE_DEFAULT_VAL);
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+	pym_cfg->expand_layer_en = (uint8_t)vpf_get_json_value_default(json, "expand_layer_en", 0);
 #endif
 	pym_cfg->magicNumber = MAGIC_NUMBER;
 	pym_cfg_info_print(pym_cfg);

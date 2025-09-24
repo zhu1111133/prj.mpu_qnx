@@ -129,12 +129,12 @@ GPT多核支持
 多核使用说明
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-EB配置多个Channel使用：
+EB配置多个Channel使用（Channel以实际为准）：
 
 .. image:: media/image9.png
     :align: center
 
-OS配置Channel中断到需要的Core上，GPT Channel的调用和中断响应是否在同一核心可以由用户自己决定：
+OS配置Channel中断到需要的Core上（中断号以实际为准），GPT Channel的调用和中断响应是否在同一核心可以由用户自己决定：
 
 .. image:: media/image11.png
     :align: center

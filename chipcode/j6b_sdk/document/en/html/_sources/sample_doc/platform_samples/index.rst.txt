@@ -1,0 +1,9 @@
+.. generated toc file
+
+Platform Sample
+================
+
+.. toctree::
+   :caption: Contents:
+
+   ./sample_doc_platform_samples_timesync_sample_qnx_en.rst

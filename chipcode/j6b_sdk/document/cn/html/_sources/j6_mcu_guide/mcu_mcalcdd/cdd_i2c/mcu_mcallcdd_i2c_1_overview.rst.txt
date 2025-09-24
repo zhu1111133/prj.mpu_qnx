@@ -13,7 +13,7 @@
 文件列表
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- Mcalcdd/Common/Register/I2c_Register.h # 寄存器相关内容
+- McalCdd/Common/Register/inc/I2c_Register.h # 寄存器相关内容
 - McalCdd/I2c/src/I2c.c   # 驱动代码
 - McalCdd/I2c/src/I2c_Lld.c # 底层驱动代码
 - McalCdd/I2c/inc/I2c.h  # 驱动头文件

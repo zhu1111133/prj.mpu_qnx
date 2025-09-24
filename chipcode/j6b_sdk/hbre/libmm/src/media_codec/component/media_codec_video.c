@@ -4498,6 +4498,11 @@ Int32 mc_video_setup_videoenc_params(media_codec_context_t * ctx,
 	if (enc_params->pix_fmt >= MC_PIXEL_FORMAT_NV12_Y10C8 &&
 		enc_params->pix_fmt <= MC_PIXEL_FORMAT_NV21_Y10C8_LSB) {
 		config->low_light_enhance = TRUE;
+		/* Notes: WAVE521CLA will configure VDI_128BIT_LE_BYTE_SWAP as the endian order of the source buffer when encoding in 10-bit.
+			However, the chroma pixels in 1088 are 8-bit and byte swap is also performed on the chroma part,
+			resulting in the reverse parsing of CB and CR. So here is a workaround, inverting nv21. */
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		config->nv21 ^= 1;
 		extended_sequential = (int32_t)mc_video_enc_get_p10_pixfmt(enc_params->pix_fmt);
 	}
 #endif

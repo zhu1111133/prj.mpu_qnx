@@ -540,10 +540,43 @@ static int32_t sensor_get_ts_compensate(int32_t flow_id)
 	return sen->param.ts_compensate;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static uint32_t sensor_get_emb_info(int32_t flow_id, char *emb_data)
+{
+	struct sensor_device_s *sen = sensor_dev_get_by_flow(flow_id);
+	uint16_t src_offset;
+	uint8_t dst_offset, mask;
+	uint32_t frame_count = 0u;
+	uint32_t i = 0u;
+
+	if ((sen == NULL) || (emb_data == NULL)) {
+		sen_err(NULL, "port[%d], sensor is not init", flow_id);
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+		return -1;
+	}
+
+	for (i = 0; i < MAX_SENSOR_EMB_FCNT_LENGTH; i++)
+	{
+		src_offset = sen->camera_param.sensor_data.emb_pos_attr.fcnt_pos[i].src_offset;
+		dst_offset = sen->camera_param.sensor_data.emb_pos_attr.fcnt_pos[i].dst_offset;
+		mask = sen->camera_param.sensor_data.emb_pos_attr.fcnt_pos[i].mask;
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		frame_count |= ((emb_data[src_offset] & mask) << dst_offset);
+	}
+
+	sen_debug(&sen->osdev, "port[%d], frame_count = %d", flow_id, frame_count);
+	return frame_count;
+
+}
+
+
 struct sensor_cim_ops_s sensor_cim_ops = {
 	.sensor_get_para = common_get_param,
 	.sensor_frame_event = sensor_frame_event_2a,
 	.sensor_get_ts_compensate = sensor_get_ts_compensate,
+	.sensor_get_emb_info = sensor_get_emb_info,
 	.end_magic = SENSOR_OPS_END_MAGIC,
 };
 

@@ -287,6 +287,13 @@ int hb_get_aon_blk_type(void);
 int hb_fdt_set_board_info(void *fdt_blob);
 
 int hb_boot_dev_get(void);
+uint32_t hb_get_boardidinfo(void);
+uint64_t hb_get_low_bank_top(void);
+
+int hb_get_boot_trylimit(void);
+int hb_get_boot_trycnt(void);
+void hb_increase_boot_trycnt(void);
+void hb_check_load_retry(void);
 
 extern uint32_t hb_Load_debug_mask;
 extern struct hb_boardinfo_t g_board_info[BOARD_TYPE_NUM];

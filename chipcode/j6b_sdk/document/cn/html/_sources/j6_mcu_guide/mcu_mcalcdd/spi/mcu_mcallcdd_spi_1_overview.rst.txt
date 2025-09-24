@@ -25,7 +25,7 @@
 
 * SPI外设只支持MSB;
 * SPI SpiCsPolarity和spitimeclk2c都不支持配置，SpiCsPolarity默认为低电平有效。
-* SPI SpiCsToggleEnable配置使能后，Spi传输完一个frame后，会拉高CS引脚，仅支持TRAILING模式，LEADING模式不支持。
+* SPI SpiCsToggleEnable配置使能后，SPI传输完一个frame后，会拉高CS引脚，仅支持TRAILING模式，LEADING模式不支持。
 * SPI DMA模式相对于非DMA模式，消耗CPU负载更低。
 * 当SPI采用非DMA方式发送数据时，若系统负载比较大，会因为SPI中断响应不及时导致SPI FIFO未能及时写入，从而导致CS引脚短暂拉高，此时推荐采用DMA模式。
 * 如果使用场景是多个Sequence使用同一个SPI IP进行异步传输，且Sequence之间并没有传输完成先后顺序，则会存在Sequence传输排队的现象，此时需要在SchM_Spi.c文件中实现关中断临界区保护。
@@ -52,14 +52,14 @@
   - McalCdd/Spi/src/Spi_Lld.h
   - McalCdd/Spi/src/Spi.c
   - McalCdd/Spi/src/Spi_Lld.c
-  - McalCdd/Common/Register/Spi_Register.h
+  - McalCdd/Common/Register/inc/Spi_Register.h
   - Platform/Schm/SchM_Spi.h
 
 * SPI Generated Files:
 
-  - Config/McalCdd/gen/inc/Spi_Cfg.h
-  - Config/McalCdd/gen/inc/Spi_PBcfg.h
-  - Config/McalCdd/gen/src/Spi_PBcfg.c
+  - Config/McalCdd/gen/Spi/inc/Spi_Cfg.h
+  - Config/McalCdd/gen/Spi/inc/Spi_PBcfg.h
+  - Config/McalCdd/gen/Spi/src/Spi_PBcfg.c
 
 文件关系图
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

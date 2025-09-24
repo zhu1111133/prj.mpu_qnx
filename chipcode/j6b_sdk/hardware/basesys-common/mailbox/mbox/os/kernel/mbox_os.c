@@ -400,10 +400,8 @@ static int pl320_startup(struct mbox_chan *chan)
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	mbox_pm = (struct hb_pl320_dev * )dev_get_drvdata(chan->mbox->dev);
 	mchan->state = true;
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	com_clear_sendreg(ipcmbase, mchan->recv_mbox_id);
 	enable_irq(mchan->irq);
-#endif
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	mbox_dbg("txmbox %d, txsrc %d, txdst %d, txmod %d, ipcmbase %pK, mchan %pK, true %d, chan %pK\n",
@@ -428,9 +426,7 @@ static void pl320_shutdown(struct mbox_chan *chan)
 
 		return;
 	}
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 	disable_irq(mchan->irq);
-#endif
 	if ((com_get_src(ipcmbase, mchan->send_mbox_id) & BIT(mchan->local_id)) != 0U) {
 		err = com_clear_src(ipcmbase, mchan->send_mbox_id, mchan->local_id);
 		if (err < 0){
@@ -703,12 +699,8 @@ static int32_t get_mbox_irq_resource(struct platform_device *pdev, struct pl320_
 		err = devm_request_threaded_irq(dev, mchan->irq,
 						hb_mbox_handler,
 						hb_mbox_softirq,
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
 						//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 						IRQF_NO_AUTOEN | IRQF_ONESHOT,
-#else
-						IRQF_ONESHOT,
-#endif
 						dev_name(dev),
 						(void *)&mbox->chan[i + offset]);
 		if (err) {

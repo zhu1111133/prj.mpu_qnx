@@ -49,7 +49,7 @@
     <title>J6X平台底层软件接口手册</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -250,7 +250,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -386,142 +407,186 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="basic_api/api_basic_hbmem.html">1.4. Hbmem API</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem">1.4.1. Hbmem接口说明</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#id1">1.4.1.1. Hbmem限制</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_api/api_basic_Security_API.html">1.4. Security API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_Security_API.html#libhb-crypto">1.4.1. libhb_crypto 接口</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-crypto-gmac-generate">1.4.1.1. hb_crypto_gmac_generate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-crypto-ecies-encrypt">1.4.1.2. hb_crypto_ecies_encrypt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-crypto-ecies-decrypt">1.4.1.3. hb_crypto_ecies_decrypt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-crypto-sm9-init">1.4.1.4. hb_crypto_sm9_init</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-crypto-sm9-destroy">1.4.1.5. hb_crypto_sm9_destroy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-crypto-sm9-encrypt">1.4.1.6. hb_crypto_sm9_encrypt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-crypto-sm9-decrypt">1.4.1.7. hb_crypto_sm9_decrypt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-crypto-sm9-sign">1.4.1.8. hb_crypto_sm9_sign</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-crypto-sm9-verify">1.4.1.9. hb_crypto_sm9_verify</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-crypto-sm9-keyexchange">1.4.1.10. hb_crypto_sm9_keyexchange</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-get-hwrng">1.4.1.11. hb_get_hwrng</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_hbmem.html#id2">1.4.2. Hbmem结构体</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-common-buf-t">1.4.2.1. hb_mem_common_buf_t</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-graphic-buf-t">1.4.2.2. hb_mem_graphic_buf_t</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-graphic-buf-group-t">1.4.2.3. hb_mem_graphic_buf_group_t</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-buf-queue-t">1.4.2.4. hb_mem_buf_queue_t</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-pool-t">1.4.2.5. hb_mem_pool_t</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-share-pool-t">1.4.2.6. hb_mem_share_pool_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_Security_API.html#securestorage-api">1.4.2. SecureStorage API</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-st-key-add">1.4.2.1. hb_st_key_add</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-st-skey-read">1.4.2.2. hb_st_skey_read</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-st-pubkey-read">1.4.2.3. hb_st_pubkey_read</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-st-key-update">1.4.2.4. hb_st_key_update</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-st-key-spec-read">1.4.2.5. hb_st_key_spec_read</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-st-key-invalidate">1.4.2.6. hb_st_key_invalidate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-st-key-clear-all">1.4.2.7. hb_st_key_clear_all</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-st-key-show">1.4.2.8. hb_st_key_show</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-st-key-store">1.4.2.9. hb_st_key_store</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-st-key-info-read">1.4.2.10. hb_st_key_info_read</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-st-data-delete">1.4.2.11. hb_st_data_delete</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-st-key-delete">1.4.2.12. hb_st_key_delete</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-st-key-import">1.4.2.13. hb_st_key_import</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-st-keydesc-import">1.4.2.14. hb_st_keydesc_import</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-st-key-init">1.4.2.15. hb_st_key_init</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-st-key-deinit">1.4.2.16. hb_st_key_deinit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-st-key-search">1.4.2.17. hb_st_key_search</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-st-file-store">1.4.2.18. hb_st_file_store</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-st-file-load">1.4.2.19. hb_st_file_load</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_hbmem.html#id3">1.4.3. Hbmem API</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-version">1.4.3.1. hb_mem_get_version</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-module-open">1.4.3.2. hb_mem_module_open</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-module-close">1.4.3.3. hb_mem_module_close</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-alloc-com-buf">1.4.3.4. hb_mem_alloc_com_buf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-com-buf">1.4.3.5. hb_mem_get_com_buf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-alloc-graph-buf">1.4.3.6. hb_mem_alloc_graph_buf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-graph-buf">1.4.3.7. hb_mem_get_graph_buf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-free-buf">1.4.3.8. hb_mem_free_buf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-invalidate-buf">1.4.3.9. hb_mem_invalidate_buf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-flush-buf">1.4.3.10. hb_mem_flush_buf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-is-valid-buf">1.4.3.11. hb_mem_is_valid_buf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-phys-addr">1.4.3.12. hb_mem_get_phys_addr</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-buf-info">1.4.3.13. hb_mem_get_buf_info</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-invalidate-buf-with-vaddr">1.4.3.14. hb_mem_invalidate_buf_with_vaddr</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-flush-buf-with-vaddr">1.4.3.15. hb_mem_flush_buf_with_vaddr</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-com-buf-with-vaddr">1.4.3.16. hb_mem_get_com_buf_with_vaddr</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-graph-buf-with-vaddr">1.4.3.17. hb_mem_get_graph_buf_with_vaddr</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-free-buf-with-vaddr">1.4.3.18. hb_mem_free_buf_with_vaddr</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-import-com-buf">1.4.3.19. hb_mem_import_com_buf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-import-graph-buf">1.4.3.20. hb_mem_import_graph_buf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-share-info">1.4.3.21. hb_mem_get_share_info</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-share-info-with-vaddr">1.4.3.22. hb_mem_get_share_info_with_vaddr</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-wait-share-status">1.4.3.23. hb_mem_wait_share_status</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-wait-share-status-with-vaddr">1.4.3.24. hb_mem_wait_share_status_with_vaddr</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-create-buf-queue">1.4.3.25. hb_mem_create_buf_queue</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-destroy-buf-queue">1.4.3.26. hb_mem_destroy_buf_queue</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-dequeue-buf">1.4.3.27. hb_mem_dequeue_buf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-queue-buf">1.4.3.28. hb_mem_queue_buf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-request-buf">1.4.3.29. hb_mem_request_buf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-release-buf">1.4.3.30. hb_mem_release_buf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-cancel-buf">1.4.3.31. hb_mem_cancel_buf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-pool-create">1.4.3.32. hb_mem_pool_create</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-pool-destroy">1.4.3.33. hb_mem_pool_destroy</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-pool-alloc-buf">1.4.3.34. hb_mem_pool_alloc_buf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-pool-free-buf">1.4.3.35. hb_mem_pool_free_buf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-pool-get-info">1.4.3.36. hb_mem_pool_get_info</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-share-pool-create">1.4.3.37. hb_mem_share_pool_create</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-share-pool-destroy">1.4.3.38. hb_mem_share_pool_destroy</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-share-pool-alloc-buf">1.4.3.39. hb_mem_share_pool_alloc_buf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-share-pool-free-buf">1.4.3.40. hb_mem_share_pool_free_buf</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-share-pool-get-info">1.4.3.41. hb_mem_share_pool_get_info</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-buf-type-with-vaddr">1.4.3.42. hb_mem_get_buf_type_with_vaddr</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-buf-type-and-buf-with-vaddr">1.4.3.43. hb_mem_get_buf_type_and_buf_with_vaddr</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-buffer-process-info">1.4.3.44. hb_mem_get_buffer_process_info</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-buffer-process-info-with-share-id">1.4.3.45. hb_mem_get_buffer_process_info_with_share_id</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-consume-info">1.4.3.46. hb_mem_get_consume_info</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-consume-info-with-vaddr">1.4.3.47. hb_mem_get_consume_info_with_vaddr</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-wait-consume-status">1.4.3.48. hb_mem_wait_consume_status</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-wait-consume-status-with-vaddr">1.4.3.49. hb_mem_wait_consume_status_with_vaddr</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-inc-com-buf-consume-cnt">1.4.3.50. hb_mem_inc_com_buf_consume_cnt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-inc-graph-buf-consume-cnt">1.4.3.51. hb_mem_inc_graph_buf_consume_cnt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-dec-consume-cnt">1.4.3.52. hb_mem_dec_consume_cnt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-dec-consume-cnt-with-vaddr">1.4.3.53. hb_mem_dec_consume_cnt_with_vaddr</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-import-com-buf-with-paddr">1.4.3.54. hb_mem_import_com_buf_with_paddr</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-dma-copy">1.4.3.55. hb_mem_dma_copy</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-alloc-graph-buf-group">1.4.3.56. hb_mem_alloc_graph_buf_group</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-import-graph-buf-group">1.4.3.57. hb_mem_import_graph_buf_group</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-graph-buf-group">1.4.3.58. hb_mem_get_graph_buf_group</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-graph-buf-group-with-vaddr">1.4.3.59. hb_mem_get_graph_buf_group_with_vaddr</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-inc-graph-buf-group-consume-cnt">1.4.3.60. hb_mem_inc_graph_buf_group_consume_cnt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-buf-and-type-with-vaddr">1.4.3.61. hb_mem_get_buf_and_type_with_vaddr</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-alloc">1.4.3.62. hbmem_alloc</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-free">1.4.3.63. hbmem_free</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-mmap">1.4.3.64. hbmem_mmap</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-munmap">1.4.3.65. hbmem_munmap</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-phyaddr">1.4.3.66. hbmem_phyaddr</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-dmacpy">1.4.3.67. hbmem_dmacpy</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-virtaddr">1.4.3.68. hbmem_virtaddr</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-info">1.4.3.69. hbmem_info</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-version">1.4.3.70. hbmem_version</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-is-cacheable">1.4.3.71. hbmem_is_cacheable</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-cache-invalid">1.4.3.72. hbmem_cache_invalid</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-cache-clean">1.4.3.73. hbmem_cache_clean</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-mmap-with-share-id">1.4.3.74. hbmem_mmap_with_share_id</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-get-share-id">1.4.3.75. hbmem_get_share_id</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-inc-user-consume-cnt">1.4.3.76. hb_mem_inc_user_consume_cnt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-dec-user-consume-cnt">1.4.3.77. hb_mem_dec_user_consume_cnt</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-inc-user-consume-cnt-with-vaddr">1.4.3.78. hb_mem_inc_user_consume_cnt_with_vaddr</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-dec-user-consume-cnt-with-vaddr">1.4.3.79. hb_mem_dec_user_consume_cnt_with_vaddr</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-set-buf-rw-permission">1.4.3.80. hb_mem_set_buf_rw_permission</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-set-buf-gid">1.4.3.81. hb_mem_set_buf_gid</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-heap-size">1.4.3.82. hb_mem_get_heap_size</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_hbmem.html#id22">1.4.4. Hbmem返回值</a></li>
-<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-alloc-att">1.4.5. Hbmem内存分配属性</a></li>
-<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-graphic-buffer-format">1.4.6. Hbmem graphic buffer format</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="basic_api/api_basic_ota.html">1.5. J6X OTA API介绍</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_ota.html#id1">1.5.1. 动态库接口错误码列表</a></li>
-<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-list">1.5.2. Interface List</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otainitlib">1.5.2.1. Interface:  otaInitLib</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otadeinitlib">1.5.2.2. Interface:  otaDeinitLib</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otagetlibversion">1.5.2.3. Interface:  otaGetLibVersion</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otarequeststart">1.5.2.4. Interface:  otaRequestStart</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otagetresult">1.5.2.5. Interface:  otaGetResult</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otagetprogress">1.5.2.6. Interface:  otaGetProgress</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otagetupdatingimagename">1.5.2.7. Interface:  otaGetUpdatingImageName</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otagetsysversion">1.5.2.8. Interface:  otaGetSysVersion</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otagetpartition">1.5.2.9. Interface:  otaGetPartition</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otasetpartition">1.5.2.10. Interface:  otaSetPartition</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otagetownerflag">1.5.2.11. Interface:  otaGetOwnerFlag</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otamarkotasuccessful">1.5.2.12. Interface:  otaMarkOTASuccessful</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otacheckupdate">1.5.2.13. Interface:  otaCheckUpdate</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otaclearflags">1.5.2.14. Interface:  otaClearFlags</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otapartitionsync">1.5.2.15. Interface:  otaPartitionSync</a></li>
+<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_Security_API.html#securestorage-persist-api">1.4.3. SecureStorage Persist API</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-persist-register">1.4.3.1. hb_persist_register</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-persist-register-with-key">1.4.3.2. hb_persist_register_with_key</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-persist-encrypt-data">1.4.3.3. hb_persist_encrypt_data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-persist-decrypt-data">1.4.3.4. hb_persist_decrypt_data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-persist-delete-data">1.4.3.5. hb_persist_delete_data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-persist-delete-data-full">1.4.3.6. hb_persist_delete_data_full</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_Security_API.html#hb-persist-unregister">1.4.3.7. hb_persist_unregister</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="basic_api/api_basic_boardinfo.html">1.6. Boardinfo API 介绍</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_boardinfo.html#j6x">1.6.1. 地平线硬件信息统一命名与返回值跟踪表（J6X）</a></li>
-<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_boardinfo.html#id1">1.6.2. 动态库接口返回的错误类型</a></li>
-<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_boardinfo.html#interface-hb-get-boardinfo">1.6.3. Interface: hb_get_boardinfo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="basic_api/api_basic_hbmem.html">1.5. Hbmem API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem">1.5.1. Hbmem接口说明</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#id1">1.5.1.1. Hbmem限制</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="basic_api/api_basic_Security_API_qnx.html">1.7. Security API</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_Security_API_qnx.html#libhb-crypto">1.7.1. libhb_crypto 接口</a></li>
-<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_Security_API_qnx.html#securestorage-api">1.7.2. SecureStorage API</a></li>
-<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_Security_API_qnx.html#securestorage-persist-api">1.7.3. SecureStorage Persist API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_hbmem.html#id2">1.5.2. Hbmem结构体</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-common-buf-t">1.5.2.1. hb_mem_common_buf_t</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-graphic-buf-t">1.5.2.2. hb_mem_graphic_buf_t</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-graphic-buf-group-t">1.5.2.3. hb_mem_graphic_buf_group_t</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-buf-queue-t">1.5.2.4. hb_mem_buf_queue_t</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-pool-t">1.5.2.5. hb_mem_pool_t</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-share-pool-t">1.5.2.6. hb_mem_share_pool_t</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_hbmem.html#id3">1.5.3. Hbmem API</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-version">1.5.3.1. hb_mem_get_version</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-module-open">1.5.3.2. hb_mem_module_open</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-module-close">1.5.3.3. hb_mem_module_close</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-alloc-com-buf">1.5.3.4. hb_mem_alloc_com_buf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-com-buf">1.5.3.5. hb_mem_get_com_buf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-alloc-graph-buf">1.5.3.6. hb_mem_alloc_graph_buf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-graph-buf">1.5.3.7. hb_mem_get_graph_buf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-free-buf">1.5.3.8. hb_mem_free_buf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-invalidate-buf">1.5.3.9. hb_mem_invalidate_buf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-flush-buf">1.5.3.10. hb_mem_flush_buf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-is-valid-buf">1.5.3.11. hb_mem_is_valid_buf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-phys-addr">1.5.3.12. hb_mem_get_phys_addr</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-buf-info">1.5.3.13. hb_mem_get_buf_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-invalidate-buf-with-vaddr">1.5.3.14. hb_mem_invalidate_buf_with_vaddr</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-flush-buf-with-vaddr">1.5.3.15. hb_mem_flush_buf_with_vaddr</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-com-buf-with-vaddr">1.5.3.16. hb_mem_get_com_buf_with_vaddr</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-graph-buf-with-vaddr">1.5.3.17. hb_mem_get_graph_buf_with_vaddr</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-free-buf-with-vaddr">1.5.3.18. hb_mem_free_buf_with_vaddr</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-import-com-buf">1.5.3.19. hb_mem_import_com_buf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-import-graph-buf">1.5.3.20. hb_mem_import_graph_buf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-share-info">1.5.3.21. hb_mem_get_share_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-share-info-with-vaddr">1.5.3.22. hb_mem_get_share_info_with_vaddr</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-wait-share-status">1.5.3.23. hb_mem_wait_share_status</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-wait-share-status-with-vaddr">1.5.3.24. hb_mem_wait_share_status_with_vaddr</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-create-buf-queue">1.5.3.25. hb_mem_create_buf_queue</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-destroy-buf-queue">1.5.3.26. hb_mem_destroy_buf_queue</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-dequeue-buf">1.5.3.27. hb_mem_dequeue_buf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-queue-buf">1.5.3.28. hb_mem_queue_buf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-request-buf">1.5.3.29. hb_mem_request_buf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-release-buf">1.5.3.30. hb_mem_release_buf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-cancel-buf">1.5.3.31. hb_mem_cancel_buf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-pool-create">1.5.3.32. hb_mem_pool_create</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-pool-destroy">1.5.3.33. hb_mem_pool_destroy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-pool-alloc-buf">1.5.3.34. hb_mem_pool_alloc_buf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-pool-free-buf">1.5.3.35. hb_mem_pool_free_buf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-pool-get-info">1.5.3.36. hb_mem_pool_get_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-share-pool-create">1.5.3.37. hb_mem_share_pool_create</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-share-pool-destroy">1.5.3.38. hb_mem_share_pool_destroy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-share-pool-alloc-buf">1.5.3.39. hb_mem_share_pool_alloc_buf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-share-pool-free-buf">1.5.3.40. hb_mem_share_pool_free_buf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-share-pool-get-info">1.5.3.41. hb_mem_share_pool_get_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-buf-type-with-vaddr">1.5.3.42. hb_mem_get_buf_type_with_vaddr</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-buf-type-and-buf-with-vaddr">1.5.3.43. hb_mem_get_buf_type_and_buf_with_vaddr</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-buffer-process-info">1.5.3.44. hb_mem_get_buffer_process_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-buffer-process-info-with-share-id">1.5.3.45. hb_mem_get_buffer_process_info_with_share_id</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-consume-info">1.5.3.46. hb_mem_get_consume_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-consume-info-with-vaddr">1.5.3.47. hb_mem_get_consume_info_with_vaddr</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-wait-consume-status">1.5.3.48. hb_mem_wait_consume_status</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-wait-consume-status-with-vaddr">1.5.3.49. hb_mem_wait_consume_status_with_vaddr</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-inc-com-buf-consume-cnt">1.5.3.50. hb_mem_inc_com_buf_consume_cnt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-inc-graph-buf-consume-cnt">1.5.3.51. hb_mem_inc_graph_buf_consume_cnt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-dec-consume-cnt">1.5.3.52. hb_mem_dec_consume_cnt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-dec-consume-cnt-with-vaddr">1.5.3.53. hb_mem_dec_consume_cnt_with_vaddr</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-import-com-buf-with-paddr">1.5.3.54. hb_mem_import_com_buf_with_paddr</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-dma-copy">1.5.3.55. hb_mem_dma_copy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-alloc-graph-buf-group">1.5.3.56. hb_mem_alloc_graph_buf_group</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-import-graph-buf-group">1.5.3.57. hb_mem_import_graph_buf_group</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-graph-buf-group">1.5.3.58. hb_mem_get_graph_buf_group</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-graph-buf-group-with-vaddr">1.5.3.59. hb_mem_get_graph_buf_group_with_vaddr</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-inc-graph-buf-group-consume-cnt">1.5.3.60. hb_mem_inc_graph_buf_group_consume_cnt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-buf-and-type-with-vaddr">1.5.3.61. hb_mem_get_buf_and_type_with_vaddr</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-alloc">1.5.3.62. hbmem_alloc</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-free">1.5.3.63. hbmem_free</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-mmap">1.5.3.64. hbmem_mmap</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-munmap">1.5.3.65. hbmem_munmap</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-phyaddr">1.5.3.66. hbmem_phyaddr</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-dmacpy">1.5.3.67. hbmem_dmacpy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-virtaddr">1.5.3.68. hbmem_virtaddr</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-info">1.5.3.69. hbmem_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-version">1.5.3.70. hbmem_version</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-is-cacheable">1.5.3.71. hbmem_is_cacheable</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-cache-invalid">1.5.3.72. hbmem_cache_invalid</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-cache-clean">1.5.3.73. hbmem_cache_clean</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-mmap-with-share-id">1.5.3.74. hbmem_mmap_with_share_id</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-get-share-id">1.5.3.75. hbmem_get_share_id</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-inc-user-consume-cnt">1.5.3.76. hb_mem_inc_user_consume_cnt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-dec-user-consume-cnt">1.5.3.77. hb_mem_dec_user_consume_cnt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-inc-user-consume-cnt-with-vaddr">1.5.3.78. hb_mem_inc_user_consume_cnt_with_vaddr</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-dec-user-consume-cnt-with-vaddr">1.5.3.79. hb_mem_dec_user_consume_cnt_with_vaddr</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-set-buf-rw-permission">1.5.3.80. hb_mem_set_buf_rw_permission</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-set-buf-gid">1.5.3.81. hb_mem_set_buf_gid</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-get-heap-size">1.5.3.82. hb_mem_get_heap_size</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hb-mem-scatter-alloc-com-buf-with-label">1.5.3.83. hb_mem_scatter_alloc_com_buf_with_label</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_hbmem.html#id23">1.5.4. Hbmem返回值</a></li>
+<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-alloc-att">1.5.5. Hbmem内存分配属性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_hbmem.html#hbmem-graphic-buffer-format">1.5.6. Hbmem graphic buffer format</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="basic_api/api_basic_ota.html">1.6. J6X OTA API介绍</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_ota.html#id1">1.6.1. 动态库接口错误码列表</a></li>
+<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-list">1.6.2. Interface List</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otainitlib">1.6.2.1. Interface:  otaInitLib</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otadeinitlib">1.6.2.2. Interface:  otaDeinitLib</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otagetlibversion">1.6.2.3. Interface:  otaGetLibVersion</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otarequeststart">1.6.2.4. Interface:  otaRequestStart</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otagetresult">1.6.2.5. Interface:  otaGetResult</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otagetprogress">1.6.2.6. Interface:  otaGetProgress</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otagetupdatingimagename">1.6.2.7. Interface:  otaGetUpdatingImageName</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otagetsysversion">1.6.2.8. Interface:  otaGetSysVersion</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otagetpartition">1.6.2.9. Interface:  otaGetPartition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otasetpartition">1.6.2.10. Interface:  otaSetPartition</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otagetownerflag">1.6.2.11. Interface:  otaGetOwnerFlag</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otamarkotasuccessful">1.6.2.12. Interface:  otaMarkOTASuccessful</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otacheckupdate">1.6.2.13. Interface:  otaCheckUpdate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otaclearflags">1.6.2.14. Interface:  otaClearFlags</a></li>
+<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_ota.html#interface-otapartitionsync">1.6.2.15. Interface:  otaPartitionSync</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="basic_api/api_basic_boardinfo.html">1.7. Boardinfo API 介绍</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_boardinfo.html#j6x">1.7.1. 地平线硬件信息统一命名与返回值跟踪表（J6X）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_boardinfo.html#id1">1.7.2. 动态库接口返回的错误类型</a></li>
+<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_boardinfo.html#interface-hb-get-boardinfo">1.7.3. Interface: hb_get_boardinfo</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="basic_api/api_basic_powerctl.html">1.8. Powerctl介绍</a><ul>
@@ -588,15 +653,6 @@
 <li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_diagnosis_qnx.html#id3">1.11.2. API接口</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_diagnosis_qnx.html#hb-diag-send-event-api">1.11.2.1. hb_diag_send_event（应用层 API）</a></li>
 <li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_diagnosis_qnx.html#hb-diag-send-event-payload-api">1.11.2.2. hb_diag_send_event_payload（应用层 API）</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="basic_api/api_basic_dma.html">1.12. DMA模块说明（MDMA &amp; PDMA）</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_dma.html#id1">1.12.1. 概述</a></li>
-<li class="toctree-l3"><a class="reference internal" href="basic_api/api_basic_dma.html#id2">1.12.2. 接口特性</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_dma.html#id3">1.12.2.1. 初始化函数</a></li>
-<li class="toctree-l4"><a class="reference internal" href="basic_api/api_basic_dma.html#id4">1.12.2.2. 通道挂接函数</a></li>
 </ul>
 </li>
 </ul>

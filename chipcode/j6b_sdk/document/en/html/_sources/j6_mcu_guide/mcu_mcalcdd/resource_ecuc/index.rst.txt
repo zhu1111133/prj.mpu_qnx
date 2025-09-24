@@ -1,7 +1,7 @@
 .. generated toc file
 
-Resource and EcuC User Manual
-==============================
+Resource/EcuC/Os User Manual
+=============================
 
 .. toctree::
    :caption: Contents:

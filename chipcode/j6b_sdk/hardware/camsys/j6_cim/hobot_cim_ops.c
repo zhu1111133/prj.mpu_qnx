@@ -27,6 +27,9 @@
 #endif
 #endif
 #include "hobot_camsys_ops.h"
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+#include "hobot_j6p_rst.h"
+#endif
 
 /**
  * Purpose: Reset or not
@@ -38,6 +41,8 @@ extern int g_rgbir_order;
 extern int g_shift_bit;
 extern int g_tpn_fps;
 
+//coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
+extern int32_t hb_reset_notify(uint32_t id, uint32_t event);
 #ifdef CIM_TIME_SYNC
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 //coverity[misra_c_2012_rule_8_5_violation:SUPPRESS],  ## violation reason SYSSW_V_8.5_00
@@ -107,6 +112,57 @@ static u8 cim_wr_chn_to_ochn(u8 wr_chn)
 }
 #endif
 
+/**
+ * @NO{S10E04C01}
+ * @ASIL{B}
+ * @brief: CIM notify cmm mask or not
+ * @retval None
+ * @param[in] cim: CIM device structure pointer
+ * @param[in] mask: 1: mask; 0: enable
+ * @param[out] None
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static void cim_notify_cmm_mask(struct j6_cim_dev *cim, u8 ipi_index, u32 mask)
+{
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+	if (ipi_index != CMM_MNR_CHN)
+		return;
+
+	switch (vio_get_hw_id(cim->hw_id)) {
+		case CIM0_HW_ID:
+			hb_reset_notify(RST_IDX_CPE0_ISP, mask);
+			hb_reset_notify(RST_IDX_CPE0_CIM_AXIPIXAPB, mask);
+			break;
+		case CIM1_HW_ID:
+			hb_reset_notify(RST_IDX_CPE1_ISP, mask);
+			hb_reset_notify(RST_IDX_CPE1_CIM_AXIPIXAPB, mask);
+			break;
+		case CIM2_HW_ID:
+			hb_reset_notify(RST_IDX_CPE2_ISP, mask);
+			hb_reset_notify(RST_IDX_CPE2_CIM_AXIPIXAPB, mask);
+			break;
+		case CIM3_HW_ID:
+			hb_reset_notify(RST_IDX_CPE3_ISP, mask);
+			hb_reset_notify(RST_IDX_CPE3_CIM_AXIPIXAPB, mask);
+			break;
+		case CIM4_HW_ID:
+			hb_reset_notify(RST_IDX_CPE_LITE_CIM0, mask);
+			break;
+		case CIM5_HW_ID:
+			hb_reset_notify(RST_IDX_CPE_LITE_CIM1, mask);
+			break;
+		default:
+			vio_err("%s: wrong hw id %d\n", __func__, cim->hw_id);
+			break;
+	}
+	vio_info("%s: cim%d mask %d\n", __func__, cim->hw_id, mask);
+#endif
+}
 /**
  * @NO{S10E04C01}
  * @ASIL{B}
@@ -1075,12 +1131,15 @@ static u8 cim_config_next_frame_addr(struct vio_node *vnode, u8 chn, u32 pre_sta
 					dma_set_base_addr(cim->base_reg, ipi_index, ROI_WR_CH,
 							vbuf->iommu_paddr[0][1]);
 				}
+				cim->dma_en_record[ipi_index] |= 1u << MAIN_WR_CH;
 				break;
 			case VNODE_ID_CAP + (u32)VIN_EMB:
 				dma_set_base_addr(cim->base_reg, ipi_index, EMB_WR_CH, vbuf->iommu_paddr[0][0]);
+				cim->dma_en_record[ipi_index] |= 1u << EMB_WR_CH;
 				break;
 			case VNODE_ID_CAP + (u32)VIN_ROI:
 				dma_set_base_addr(cim->base_reg, ipi_index, ROI_WR_CH, vbuf->iommu_paddr[0][0]);
+				cim->dma_en_record[ipi_index] |= 1u << ROI_WR_CH;
 				break;
 			default:
 				vio_err("%s invalid chn id %d\n", __func__, vdev->id);
@@ -1561,6 +1620,7 @@ static void cim_enable_ipi(const struct vin_node_subdev *subdev, u8 enable, u32 
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 s32 cim_subdev_start(struct vio_video_ctx *vctx, u32 tpn_fps)
 {
 	s32 ret = 0;
@@ -1589,6 +1649,7 @@ s32 cim_subdev_start(struct vio_video_ctx *vctx, u32 tpn_fps)
 	cim_priv_attr->cim_err = 0;
 	cim_priv_attr->start_flag = 1;
 	cim_priv_attr->sw_frameid = 0;
+	cim_priv_attr->irq_time = 0;
 	osal_clear_bit((u8)CIM_PRE_STOP, &subdev->state);
 	osal_clear_bit((u8)CIM_STOP, &subdev->state);
 	ipi_index = cim_priv_attr->ipi_index;
@@ -1607,6 +1668,8 @@ s32 cim_subdev_start(struct vio_video_ctx *vctx, u32 tpn_fps)
 		cim->master_flow_id = vnode->flow_id;
 	} else if (cim_priv_attr->sparate_frames_en == SPARATE_SLAVE) {
 		cim->slave_flow_id = vnode->flow_id;
+	} else {
+		vio_dbg("[S%d]%s sparate_frames_en = %d\n", vnode->flow_id, __func__, cim_priv_attr->sparate_frames_en);
 	}
 #endif
 	vio_e_barrier_irqs(cim, flags);/*PRQA S 2996*/
@@ -1674,17 +1737,19 @@ s32 cim_subdev_stop(struct vio_video_ctx *vctx)
 		if (stl_ops->stl_disable_with_index != NULL)
 			stl_ops->stl_disable_with_index(cim, ipi_index);
 	}
+
+	cim_notify_cmm_mask(cim, ipi_index, 1);
 	cim_check_exit_state(subdev);
 	cim_enable_ipi(subdev, 0, 0);
 	cim_enable_ddr_output(subdev, 0);
 	cim_disable_all_isp_param(cim->base_reg, ipi_index);
-	cim_priv_attr->is_odd_frame = 0;
-#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	cim_priv_attr->is_odd_frame = 2;
+
 	if (!osal_test_bit((s32)CIM_MIPI_INPUT, &cim->state) && g_tpn_fps != 0) {
 		osal_msleep(1000u / (u32)g_tpn_fps);
 		vio_info("[S%d] %s wait %dms in tp mode", vnode->flow_id, __func__, 1000u / (u32)g_tpn_fps);
 	}
-#endif
+
 	vio_e_barrier_irqs(cim, flags);/*PRQA S 2996*/
 	cim_hw_irq_enable(subdev, 0);
 	cim_enable_online_output(subdev, 0);
@@ -2049,9 +2114,10 @@ static u8 cim_irq_src_to_irq_ipi(struct cim_irq_src_s *irq_src, u8 ipi,
 			(((irq_src->dma_intr[0].dma_cmn_status << 16u) |
 			(irq_src->dma_intr[1].dma_cmn_status << 10u)) >>
 			(ipi + CIM_IPI_MAX_NUM * wr_ch)) & 0x1u;
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIE)
 	if (ipi == IPI_SUPPORT_DDRIN)
 		irq_ipi->rch_status = irq_src->dma_intr[0u].dma_cmn_status & 0x1u;
+#endif
 
 	for (wr_ch = 0; wr_ch < W_CHNS_EACH_IPI; wr_ch++)
 		irq_ipi->img_w_int_status[wr_ch] =
@@ -2163,6 +2229,7 @@ static void sync_trig_time(struct j6_cim_dev *cim, u8 ipi_channel,
 {
 	u64 diff_sec = 0, total_diff_us = 0;
 	u64 tmp_sec, tmp_usec;
+	u64 tmp_timestamps;
 
 #ifdef CIM_TIME_SYNC
 	if (cim->global_time_type == (u32)GLOBAL_TIME_PHC &&
@@ -2173,6 +2240,8 @@ static void sync_trig_time(struct j6_cim_dev *cim, u8 ipi_channel,
 #else
 	cim_hw_timestamp_covert(cim_ts, &tmp_sec, &tmp_usec);
 #endif
+	tmp_timestamps = tmp_sec * 1000000ULL + tmp_usec;
+	cim->hw_timestamps[ipi_channel] = tmp_timestamps;
 
 	diff_sec = tmp_sec - frameid->trig_tv_sec;
 	if (cim_ts > lpwm_ts && diff_sec <= 1u)
@@ -2257,15 +2326,12 @@ static void cim_get_frameid_timestamp(struct j6_cim_dev *cim,
 	u64 cim_ts = 0;
 	int32_t ts_compensate = 0;
 	s64 tmp_us;
-	u64 tv_sec, tv_usec;
 
 	frameid->frame_id = cim_get_frame_id(cim->base_reg, ipi_channel);
 	frameid->timestamps = osal_time_get_ns();
 	lpwm_ts = cim_get_lpwm_timestamp(cim->base_reg, ipi_channel);
 	cim_ts = cim_get_timestamp(cim->base_reg, ipi_channel);
 	cim_hw_timestamp_covert(lpwm_ts, &frameid->trig_tv_sec, &frameid->trig_tv_usec);
-	cim_hw_timestamp_covert(cim_ts, &tv_sec, &tv_usec);
-	cim->hw_timestamps[ipi_channel] = tv_sec * 1000000ULL + tv_usec;
 
 #ifdef CIM_TIME_SYNC
 	if (cim->global_time_type == (u32)GLOBAL_TIME_RTC) {
@@ -2278,7 +2344,6 @@ static void cim_get_frameid_timestamp(struct j6_cim_dev *cim,
 		osal_time_t tv;
 		if (cim->phc_index >= XGMAC_INDEX_BEGIN && cim->phc_index <= XGMAC_INDEX_END) {
 			cim_xgmac_timestamp_covert(cim_ts, &frameid->tv_sec, &frameid->tv_usec);
-			cim->hw_timestamps[ipi_channel] = frameid->tv_sec * 1000000ULL + frameid->tv_usec;
 		} else {
 			if (hobot_eth_get_phc_time(&tv) < 0) {
 				ts = osal_time_get_real_ns();
@@ -2894,6 +2959,8 @@ static void cim_handle_fs_status(struct j6_cim_dev *cim, u8 ipi_channel,
 	if (cim_get_ipi_enable(cim->base_reg, ipi_channel) == 1u)
 		cim_priv_attr->irq_status = CIM_FRAME_START;
 
+	if (cim_priv_attr->irq_time == 0u)
+		cim_notify_cmm_mask(cim, ipi_channel, 0);
 	cim_priv_attr->irq_time = osal_time_get_ns();
 	cim_priv_attr->fs_interval = cim_priv_attr->irq_time - cim_priv_attr->fs_time;
 	cim_priv_attr->fs_time = cim_priv_attr->irq_time;
@@ -2940,12 +3007,14 @@ static void cim_handle_fs_status(struct j6_cim_dev *cim, u8 ipi_channel,
 	if (osal_test_bit((u8)CIM_DROP, &subdev->state)) {
 		if (cim_get_ipi_enable(cim->base_reg, ipi_channel) == 1u) {
 			osal_clear_bit((u8)CIM_DROP, &subdev->state);
+			cim_notify_cmm_mask(cim, ipi_channel, 0);
 			vio_info("[S%d]%s ipi %d enable success after recovery\n",
 					vnode->flow_id, __func__, ipi_channel);
 			need_sync = 1u;
 		} else {
 			if (cim_priv_attr->yuv_format == 1u &&
 					cim_get_wr0_data_type(cim->base_reg, ipi_channel) == HW_FORMAT_RAW12) {
+				cim_notify_cmm_mask(cim, ipi_channel, 1);
 				vio_e_barrier_irqs(cim, flags);
 				cim_set_ipi_soft_reset(cim->base_reg, ipi_channel);
 				//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
@@ -2959,6 +3028,13 @@ static void cim_handle_fs_status(struct j6_cim_dev *cim, u8 ipi_channel,
 		}
 	}
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	if (cim->dma_en_record[ipi_channel] != 0u) {
+		cim->dma_en_checker[ipi_channel] = cim->dma_en_record[ipi_channel];
+		cim->dma_en_record[ipi_channel] = 0;
+		vio_dbg("[S%d] %s dma_en_checker %d\n", vnode->flow_id, __func__, cim->dma_en_checker[ipi_channel]);
+	}
+#endif
 	if (cim_frame_ctrl(subdev, need_sync) == 1) {
 		vio_dbg("[S%d]%s ipi %d skip next frame\n", vnode->flow_id, __func__, ipi_channel);
 		return;
@@ -2996,10 +3072,7 @@ static void cim_handle_fs_status(struct j6_cim_dev *cim, u8 ipi_channel,
 		cim->frame_done_checker[ipi_channel] = cim_priv_attr->ddr_en |
 								cim_priv_attr->roi_en[VIN_ROI] | cim_priv_attr->embeded_en;
 	}
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
-	cim->frame_done_checker[ipi_channel] = cim_priv_attr->ddr_en |
-								cim_priv_attr->roi_en[VIN_ROI] | cim_priv_attr->embeded_en;
-#endif
+
 	vio_dbg("[S%d]%s done ipi_channel %d\n", vnode->flow_id, __func__, ipi_channel);
 }
 
@@ -3276,49 +3349,24 @@ static void cim_handle_size_err_status(struct j6_cim_dev *cim, u8 ipi_channel,
 	return;
 }
 
-/**
- * @NO{S10E04C01}
- * @ASIL{B}
- * @brief: Get frame count from embdata
- * @retval None
- * @param[in] raw_data: embdata buff
- * @param[in] emb_flag: format flag
- * @param[out] None
- * @data_read None
- * @data_updated None
- * @compatibility None
- * @callgraph
- * @callergraph
- * @design
- */
-#define BYTE(n, i)	(3u * n + i)
-static u32 cim_get_frame_count_from_embdata(char* raw_data, u32 emb_flag)
-{
-	u32 i = 1;
-	u32 frame_count;
-
-	i = (emb_flag == 1u) ? 1u : 2u;
-	// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10_1_01
-	// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10_3_01
-	// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10_4_01
-	// coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10_8_01
-	// coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20_7_01
-	frame_count = (u32)((raw_data[BYTE(0u, i)] << 24u) | (raw_data[BYTE(1u, i)] << 16u) | (raw_data[BYTE(2, i)] << 8u) | (raw_data[BYTE(3u, i)]));
-	return frame_count;
-}
-
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static void cim_handle_frame_count(struct vio_node *vnode, struct vin_cim_private_s *cim_priv_attr, struct vio_framemgr *framemgr)
 {
 	u64 flags = 0;
 	u32 frame_count = 0;
 	struct vio_frame *frame;
+	struct j6_cim_dev *cim = cim_get_dev(vnode->hw_id);
 
 	if (cim_priv_attr->sparate_frames_en != 0u) {
 		vio_e_barrier_irqs(framemgr, flags);
 		frame = peek_frame(framemgr, FS_PROCESS);
 		vio_x_barrier_irqr(framemgr, flags);
 		if (frame != NULL) {
-			frame_count = cim_get_frame_count_from_embdata(frame->vbuf.vgroup_info.info[0].addr[0], 0);
+#ifdef CIM_SENSOR_COPS
+			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+			frame_count = ((struct sensor_cim_ops_s *)(cim->sensor_cops->cops))->\
+				sensor_get_emb_info(vnode->flow_id, frame->vbuf.vgroup_info.info[0].addr[0]);
+#endif
 			cim_priv_attr->sensor_frame_count = frame_count;
 			if (frame_count % 2u != cim_priv_attr->is_odd_frame) {
 				cim_set_drop_info(vnode->flow_id, vnode->frameid.frame_id);
@@ -3371,11 +3419,25 @@ static void cim_handle_wch_done_status(struct j6_cim_dev *cim, u8 ipi_channel,
 	cim_priv_attr = cim_get_priv_by_subdev(subdev);
 	stats = &cim->stat[cim_priv_attr->ipi_index];
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	if (cim->dma_en_checker[ipi_channel] == 0u) {
+		vio_warn("[S%d] %s: ignore frame done\n", vnode->flow_id, __func__);
+		return;
+	}
+	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+	irq_ipi->wch_frame_done[MAIN_WR_CH] &= (cim->dma_en_checker[ipi_channel] >> MAIN_WR_CH);
+	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+	irq_ipi->wch_frame_done[ROI_WR_CH] &= (cim->dma_en_checker[ipi_channel] >> ROI_WR_CH);
+	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+	irq_ipi->wch_frame_done[EMB_WR_CH] &= (cim->dma_en_checker[ipi_channel] >> EMB_WR_CH);
+#endif
+
 	if (lost_fs == 1u)
 		return;
 
 	cim->frame_done_checker[ipi_channel] = 0u;
 	if (irq_ipi->wch_frame_done[MAIN_WR_CH]) {
+		cim->dma_en_checker[ipi_channel] &= ~((u8)1u << MAIN_WR_CH);
 		vdev = vnode->och_subdev[VIN_MAIN_FRAME];
 		framemgr = vdev->cur_fmgr;
 		q_cnt = framemgr->queued_count[FS_PROCESS];
@@ -3392,6 +3454,7 @@ static void cim_handle_wch_done_status(struct j6_cim_dev *cim, u8 ipi_channel,
 		stats->dma_done_cnt[MAIN_WR_CH]++;
 	}
 	if (irq_ipi->wch_frame_done[ROI_WR_CH]) {
+		cim->dma_en_checker[ipi_channel] &= ~((u8)1u << ROI_WR_CH);
 		vdev = vnode->och_subdev[VIN_ROI];
 		framemgr = vdev->cur_fmgr;
 		q_cnt = framemgr->queued_count[FS_PROCESS];
@@ -3401,6 +3464,7 @@ static void cim_handle_wch_done_status(struct j6_cim_dev *cim, u8 ipi_channel,
 		stats->dma_done_cnt[ROI_WR_CH]++;
 	}
 	if (irq_ipi->wch_frame_done[EMB_WR_CH]) {
+		cim->dma_en_checker[ipi_channel] &= ~((u8)1u << EMB_WR_CH);
 		vdev = vnode->och_subdev[VIN_EMB];
 		framemgr = vdev->cur_fmgr;
 		q_cnt = framemgr->queued_count[FS_PROCESS];
@@ -3441,10 +3505,16 @@ static void cim_handle_wch_drop_status(struct j6_cim_dev *cim, u8 ipi_channel,
 	u32 q_cnt = 0;
 
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
-	if (cim->frame_done_checker[ipi_channel] == 0u) {
+	if (cim->dma_en_checker[ipi_channel] == 0u) {
 		vio_warn("cim%d ipi%d frame done occur, ignore frame drop\n", cim->hw_id, ipi_channel);
 		return;
 	}
+	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+	irq_ipi->wch_frame_drop_done[MAIN_WR_CH] &= (cim->dma_en_checker[ipi_channel] >> MAIN_WR_CH);
+	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+	irq_ipi->wch_frame_drop_done[ROI_WR_CH] &= (cim->dma_en_checker[ipi_channel] >> ROI_WR_CH);
+	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+	irq_ipi->wch_frame_drop_done[EMB_WR_CH] &= (cim->dma_en_checker[ipi_channel] >> EMB_WR_CH);
 #endif
 
 	vnode = cim->vnode[ipi_channel];
@@ -3457,6 +3527,7 @@ static void cim_handle_wch_drop_status(struct j6_cim_dev *cim, u8 ipi_channel,
 	stats = &cim->stat[cim_priv_attr->ipi_index];
 
 	if (irq_ipi->wch_frame_drop_done[MAIN_WR_CH]) {
+		cim->dma_en_checker[ipi_channel] &= ~((u8)1u << MAIN_WR_CH);
 		vdev = vnode->och_subdev[VIN_MAIN_FRAME];
 		framemgr = vdev->cur_fmgr;
 		q_cnt = framemgr->queued_count[FS_PROCESS];
@@ -3467,6 +3538,7 @@ static void cim_handle_wch_drop_status(struct j6_cim_dev *cim, u8 ipi_channel,
 				vnode->flow_id, cim->hw_id, ipi_channel);
 	}
 	if (irq_ipi->wch_frame_drop_done[ROI_WR_CH]) {
+		cim->dma_en_checker[ipi_channel] &= ~((u8)1u << ROI_WR_CH);
 		vdev = vnode->och_subdev[VIN_ROI];
 		framemgr = vdev->cur_fmgr;
 		q_cnt = framemgr->queued_count[FS_PROCESS];
@@ -3477,6 +3549,7 @@ static void cim_handle_wch_drop_status(struct j6_cim_dev *cim, u8 ipi_channel,
 				vnode->flow_id, cim->hw_id, ipi_channel);
 	}
 	if (irq_ipi->wch_frame_drop_done[EMB_WR_CH]) {
+		cim->dma_en_checker[ipi_channel] &= ~((u8)1u << EMB_WR_CH);
 		vdev = vnode->och_subdev[VIN_EMB];
 		framemgr = vdev->cur_fmgr;
 		q_cnt = framemgr->queued_count[FS_PROCESS];
@@ -3608,6 +3681,9 @@ void cim_handle_interrupt(struct j6_cim_dev *cim, struct cim_irq_src_s *irq_src)
 	struct cim_irq_ipi_s irq_ipi = {0};
 	u8 fe_fs_overlap, lost_fs;
 	u64 ns;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+	u32 frame_done;
+#endif
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
 	vin_node_dev = cim->vin_node_dev;
@@ -3646,6 +3722,17 @@ void cim_handle_interrupt(struct j6_cim_dev *cim, struct cim_irq_src_s *irq_src)
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 		subdev = container_of(vdev, struct vin_node_subdev, vdev);/*PRQA S 2810,0497*/
 		cim_priv_attr = cim_get_priv_by_subdev(subdev);
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP //TODO merge J6E/B
+		frame_done = irq_ipi.wch_frame_done[MAIN_WR_CH] << MAIN_WR_CH |
+						irq_ipi.wch_frame_done[ROI_WR_CH] << ROI_WR_CH |
+						irq_ipi.wch_frame_done[EMB_WR_CH] << EMB_WR_CH;
+		if (irq_ipi.fs != 0u &&  frame_done != 0u && cim->dma_en_checker[ipi_channel] != 0u) {
+			vio_warn("[S%d] cim%d ipi%d:N fd and N+1 fs is overlap\n",
+					vnode->flow_id, cim->hw_id, ipi_channel);
+			fe_fs_overlap = 1u;
+		}
+#endif
 
 		if (irq_ipi.fs != 0u && irq_ipi.fe != 0u) {
 			if (cim_priv_attr->irq_status == CIM_FRAME_START) {
@@ -4066,6 +4153,7 @@ static int32_t cim_exception_handle_thread(void *data)
 				cim_set_shd_rdy(cim->base_reg, ipi_channel, 1);
 
 				if (cim_priv_attr->yuv_format == 0u) {
+					cim_notify_cmm_mask(cim, ipi_channel, 1);
 					vio_e_barrier_irqs(cim, flags);
 					cim_set_ipi_soft_reset(cim->base_reg, ipi_channel);
 					//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
@@ -4211,6 +4299,8 @@ s32 cim_open(struct vio_video_ctx *vctx)
 			camsys_set_wt_ctrl(cim->hw_id, DEFAULT_WT_CTRL);
 			camsys_set_wt_thres(cim->hw_id, DEFAULT_WT_THRES);
 		}
+
+		cim_notify_cmm_mask(cim, CMM_MNR_CHN, 1);
 		cim_set_ipis_enable(cim->base_reg, 0);
 
 		for (i = 0; i < CIM_IPI_MAX_NUM; i++) {

@@ -49,7 +49,7 @@
     <title>3.17.5. 集成指导</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -338,7 +338,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource及EcuC用户手册</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
       
     
     </li>
@@ -509,7 +509,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -567,23 +588,23 @@
 <section id="general">
 <h3 id="general"><span class="section-number">3.17.5.1.1. </span>示例：General<a class="headerlink" href="#general" title="Link to this heading">¶</a></h3>
 <p>通过勾选PvtDevErrorDetect，决定是否开启错误探测</p>
-<img alt="../../../_images/image31.png" class="align-center" src="../../../_images/image31.png"/>
+<img alt="../../../_images/image34.png" class="align-center" src="../../../_images/image34.png"/>
 </section>
 <section id="tsmapconfig">
 <h3 id="tsmapconfig"><span class="section-number">3.17.5.1.2. </span>示例：TsMapConfig<a class="headerlink" href="#tsmapconfig" title="Link to this heading">¶</a></h3>
-<p>需要集成所有温度传感器，通过每行的Enable选项控制每一路的sensor是否参与监控；
-温度阈值可以根据场景需求进行手动配置上下限。</p>
-<img alt="../../../_images/image4.png" class="align-center" src="../../../_images/image4.png"/>
+<p>需要集成所有温度传感器，通过每行的Enable选项控制每一路的sensor是否参与监控。</p>
+<p>温度阈值可以根据场景需求进行手动配置上下限。</p>
+<img alt="../../../_images/image43.png" class="align-center" src="../../../_images/image43.png"/>
 </section>
 <section id="vmmapconfig">
 <h3 id="vmmapconfig"><span class="section-number">3.17.5.1.3. </span>示例：VmMapConfig<a class="headerlink" href="#vmmapconfig" title="Link to this heading">¶</a></h3>
-<p>需要集成所有电压传感器，通过每行的Enable选项控制每一路的sensor是否参与监控；
-因芯片运行的稳定性和功能安全需要，各路监控节点的电压base值和阈值已固化、不可手动配置。</p>
-<img alt="../../../_images/image5.png" class="align-center" src="../../../_images/image5.png"/>
+<p>需要集成所有电压传感器，通过每行的Enable选项控制每一路的sensor是否参与监控。</p>
+<p>因芯片运行的稳定性和功能安全需要，各路监控节点的电压base值和阈值已固化、不可手动配置。</p>
+<img alt="../../../_images/image53.png" class="align-center" src="../../../_images/image53.png"/>
 </section>
 <section id="id3">
 <span id="id4"></span><h3 id="id3"><span class="section-number">3.17.5.1.4. </span>示例：过温保护<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
-<p>MCU添加并开启了SafetyLib的情况下，通过调用./Service/PvtMonitor/src/PvtM.c里面的Task_SoftAlarm()对温度进行监控保护：</p>
+<p>软件监控方案会通过./Service/PvtMonitor/src/PvtM.c里面的Task_SoftAlarm()对温度进行监控和保护：</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">Os_Entry_Core0_Task_50ms</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="c1">//...</span>
@@ -597,6 +618,9 @@
 <span class="p">}</span>
 </pre></div>
 </div>
+<p>启用PVT子系统的情况下，Task_SoftAlarm()过温保护必须集成到系统。</p>
+<p>详见 <span class="xref std std-doc">PVT高温Sample</span></p>
+<p>MCU开启SafetyLib时，硬件监控方案本身也会进行过温保护，实现双保险。</p>
 </section>
 </section>
 <section id="id5">
@@ -606,21 +630,25 @@
 <li><p>Pvt_ReportPowerOnEventCallback()对应“上电完成”之后</p></li>
 <li><p>Pvt_ReportPowerOffEventCallback()对应“下电开始”之初</p></li>
 </ul>
-<img alt="../../../_images/image0.png" class="align-center" src="../../../_images/image0.png"/>
+<img alt="../../../_images/image01.png" class="align-center" src="../../../_images/image01.png"/>
 </section>
 <section id="id6">
 <h2 id="id6"><span class="section-number">3.17.5.3. </span>硬件监控方案<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>地平线默认的温度硬件alarm将会触发FCHM上报并整机重启，重启阶段MCU先启动，判断温度是否恢复再决策是否启动ACORE</p></li>
 <li><p>地平线默认的电压硬件alarm只保留FCHM上报，用户可在对应FCHM提供的Customer_Handler内做自己的处理方案</p></li>
-<li><p>温度硬件alarm阈值可在EB工具中配置，电压硬件alarm阈值和base值地平线默认不可配置</p></li>
+<li><p>温度硬件alarm阈值可在EB工具中配置，电压硬件alarm偏移值和base值地平线默认不可配置</p></li>
 </ul>
 </section>
 <section id="id7">
 <h2 id="id7"><span class="section-number">3.17.5.4. </span>软件监控方案<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>温度和电压的软件alarm线为高低各一条，温度软件alarm阈值可在EB工具中配置，电压软件alarm阈值和base值地平线默认不可配置。</p></li>
+<li><p>温度和电压的软件alarm线为高低各一条，温度软件alarm阈值可在EB工具中配置，电压软件alarm偏移值和base值地平线默认不可配置。</p></li>
 </ul>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>过温场景下，地平线仅在软件alarm中打印示警不做额外处理，用户如果需要防止进一步过温触发硬件alarm，可自行在上层软件中进行降压降频或者关闭冗余应用等处理。</p>
+</div>
 </section>
 <section id="id8">
 <h2 id="id8"><span class="section-number">3.17.5.5. </span>软件监控的系统集成说明<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>

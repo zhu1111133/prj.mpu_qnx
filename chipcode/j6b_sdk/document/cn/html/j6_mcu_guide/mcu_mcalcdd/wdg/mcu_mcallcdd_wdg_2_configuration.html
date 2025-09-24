@@ -49,7 +49,7 @@
     <title>3.13.3. 配置说明</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -485,7 +485,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource及EcuC用户手册</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
       
     
     </li>
@@ -587,7 +587,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -813,7 +834,7 @@ AUTOSAR specification</p></td>
 <tr class="row-even"><td><p>WDGx_AR_RELEASE_REVISION_VERSION</p></td>
 <td><p>Wdgx.h</p></td>
 <td><p>0</p></td>
-<td><p>Minor version number of
+<td><p>Revision version number of
 AUTOSAR specification</p></td>
 </tr>
 <tr class="row-odd"><td><p>WDGx_SW_MAJOR_VERSION</p></td>
@@ -1142,7 +1163,7 @@ disabled.</p>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1201,7 +1222,7 @@ Class</strong></p></td>
 <td colspan="3"><p>Switches if this wdg instance
 should bind to core and choose
 which core to run in.
-All instances should be same true/false.</p>
+All instances should be same true or false.</p>
 <p>TRUE: (Recommended) User must choose
 which core should this wdg instance run in.</p>
 <p>FALSE: This wdg instance will run in
@@ -1224,7 +1245,7 @@ a free way without core restriction.</p>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1293,7 +1314,7 @@ Class</strong></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="3"><p>Compile switch to allow
-/ forbid disabling the
+or forbid disabling the
 watchdog driver during
 runtime. All instances should be same</p>
 <p>True: Disabling the
@@ -1320,7 +1341,7 @@ runtime is not allowed.</p>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1663,7 +1684,7 @@ We only run in ram area.</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>RAM/ROM</p></td>
+<td><p>RAM ROM</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1802,7 +1823,7 @@ needed by the system.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Description</strong></p></td>
 <td colspan="3"><p>Compile switch to enable
-/ disable the version
+or disable the version
 information API</p>
 <p>True: API enabled</p>
 <p>False: API disabled</p>
@@ -1824,7 +1845,7 @@ information API</p>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -1994,7 +2015,7 @@ specification</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2083,7 +2104,7 @@ specification</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2241,7 +2262,7 @@ specification</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2322,7 +2343,7 @@ specification</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2663,8 +2684,9 @@ WdgIf_ModeType</p>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>WDGIF_FAST_MODE/
-WDGIF_OFF_MODE/WDGIF_SLOW_MODE</p></td>
+<td><p>WDGIF_FAST_MODE
+WDGIF_SLOW_MODE
+WDGIF_OFF_MODE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2750,7 +2772,7 @@ specification</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>
@@ -2840,7 +2862,7 @@ specification</p></td>
 <td></td>
 </tr>
 <tr class="row-even"><td><p><strong>Range</strong></p></td>
-<td><p>TRUE/FALSE</p></td>
+<td><p>TRUE or FALSE</p></td>
 <td></td>
 <td></td>
 </tr>

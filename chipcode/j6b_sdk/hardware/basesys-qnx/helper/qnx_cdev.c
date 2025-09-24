@@ -270,11 +270,8 @@ static int32_t cdev_common_read(resmgr_context_t *ctp, io_read_t *msg, iofunc_oc
 	if (cdev != NULL && cdev->ops != NULL && cdev->ops->read != NULL)
 		rc = cdev->ops->read(&drv_ctx->cfile, buf, nbytes, (loff_t *)&ocb->offset);
 	if (rc >= 0) {
-		if( rc == 0) {
-			nbytes = 0;
-		}
-		_IO_SET_READ_NBYTES(ctp, nbytes);
-		return _RESMGR_PTR(ctp, buf, nbytes);
+		_IO_SET_READ_NBYTES(ctp, rc);
+		return _RESMGR_PTR(ctp, buf, rc);
 	} else {
 		// return -1 with errno(-rc)
 		return -rc;
@@ -457,7 +454,7 @@ int32_t qnx_drv_register(struct qnx_cdev *cdev, const char *dev_name)
 		if (cdev->pool_attr.lo_water == 0U)
 			cdev->pool_attr.lo_water = 1U;
 		if (cdev->pool_attr.hi_water == 0U)
-			cdev->pool_attr.hi_water = 4U;
+			cdev->pool_attr.hi_water = sysconf(_SC_NPROCESSORS_CONF);
 		if (cdev->pool_attr.increment == 0U)
 			cdev->pool_attr.increment = 1U;
 		if (cdev->pool_attr.maximum == 0U)

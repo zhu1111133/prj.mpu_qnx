@@ -49,7 +49,7 @@
     <title>3.9.2. 概览</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -399,7 +399,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource及EcuC用户手册</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
       
     
     </li>
@@ -501,7 +501,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -570,6 +591,10 @@
 <section id="id4">
 <h3 id="id4"><span class="section-number">3.9.2.2.1. </span>文件列表<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <ul class="simple">
+<li><p>Icu Files</p></li>
+</ul>
+<blockquote>
+<div><ul class="simple">
 <li><p>/McalCdd/Icu/src/Icu.c</p></li>
 <li><p>/McalCdd/Icu/src/Icu_Lld.c</p></li>
 <li><p>/McalCdd/Icu/src/Icu_Lld_Pwm.c</p></li>
@@ -579,18 +604,26 @@
 <li><p>/McalCdd/Icu/inc/Icu_Lld.h</p></li>
 <li><p>/McalCdd/Icu/inc/Icu_Lld_Pwm.h</p></li>
 <li><p>/McalCdd/Icu/inc/Icu_Lld_Gpio.h</p></li>
-<li><p>Config/McalCdd/gen/src/Icu_PBCfg.c</p></li>
-<li><p>Config/McalCdd/gen/inc/Icu_PBCfg.h</p></li>
 </ul>
+</div></blockquote>
+<ul class="simple">
+<li><p>Icu Generated Files （以j6b_onebox_evm为例，根据具体板块类型确定目录）</p></li>
+</ul>
+<blockquote>
+<div><ul class="simple">
+<li><p>Config/McalCdd/gen_onebox_evm_6b/Icu/inc/Icu_PBCfg.h</p></li>
+<li><p>Config/McalCdd/gen_onebox_evm_6b/Icu/src/Icu_PBCfg.c</p></li>
+</ul>
+</div></blockquote>
 </section>
 <section id="id5">
 <h3 id="id5"><span class="section-number">3.9.2.2.2. </span>文件关系图<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/File1.png" class="align-center" src="../../../_images/File1.png"/>
+<img alt="../../../_images/File.png" class="align-center" src="../../../_images/File.png"/>
 </section>
 </section>
 <section id="id6">
 <h2 id="id6"><span class="section-number">3.9.2.3. </span>描述<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
-<p>本文档描述的ICU模块是基于J6X 芯片解决方案的一个软件子模块，在整个系统属于基础服务软件。在J6X整体设计中，ICU软件主要是对系统内有输入捕获属性的硬件进行软件抽象并统一管理，硬件层IP涉及到PWM，GPIO和PPS 三个硬件。所以将ICU整个软件分成6个组件，ICU SWS driver， ICU Lowlevel driver，PWM icu driver，GPIO icu driver，PPS icu driver以及ICU STL driver。</p>
+<p>本文档描述的ICU模块是基于J6X 芯片解决方案的一个软件子模块，在整个系统属于基础服务软件。在J6X整体设计中，ICU软件主要是对系统内有输入捕获属性的硬件进行软件抽象并统一管理，硬件层IP涉及到PWM和GPIO两个硬件。所以将ICU整个软件分成4个组件，ICU SWS driver， ICU Lowlevel driver，PWM icu driver，GPIO icu driver。</p>
 <ul class="simple">
 <li><p>ICU SWS driver：AUTOSAR ICU MCAL层代码，给业务层提供ICU API</p></li>
 <li><p>ICU Lowlevel driver：ICU中间层代码，统一管理PWM GPIO PPS 硬件代码</p></li>

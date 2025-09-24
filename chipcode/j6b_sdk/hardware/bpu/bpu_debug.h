@@ -12,10 +12,11 @@
 #ifndef __BPU_DEBUG_H__
 #define __BPU_DEBUG_H__
 
-#define TRACE_MEM_SIZE		(0x1000000)
-#define TRACE_BUFFER_SIZE	(128U)
-#define LOG_MEM_SIZE		(0x100000)
-#define BUF_NUM				(2)
+#define TRACE_MEM_SIZE			(0x1000000)
+#define TRACE_BUFFER_SIZE		(128U)
+#define LOG_MEM_SIZE			(0x100000)
+#define BUF_NUM					(2)
+#define MAX_TASK_TIME_RECORD	(32)
 
 typedef enum {
 	BUF_EMPTY = 0,

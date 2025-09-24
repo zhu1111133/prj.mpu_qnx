@@ -3,8 +3,8 @@
 
 假设和限制
 ---------------------------------------------------------------------
-- MCU每个引脚最多复用为四种功能，具体内容参考Other一节。
-- PORT仅对部分引脚可配置工作电压、驱动强度、施密特使能、Slew rate等功能。
+- MCU每个引脚最多复用为四种功能，集成指导章节有详细描述。
+- PORT仅对部分引脚可配置工作电压、驱动强度、施密特使能、回转率(slew rate)等功能。
 
 依赖
 ---------------------------------------------------------------------
@@ -19,19 +19,16 @@
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 - McalCdd\\Port\\inc\\Port.h
 - McalCdd\\Port\\inc\\Port_Lld.h
+- McalCdd\\Port\\inc\\Port_Private.h
 - McalCdd\\Port\\src\\Port.c
 - McalCdd\\Port\\src\\Port_Lld.c
+- McalCdd\\Port\\src\\Port_Private.c
 - McalCdd\\Common\\Register\\Port_Register.h
 - Config\\McalCdd\\gen\\inc\\Port_Cfg.h
 - Config\\McalCdd\\gen\\inc\\Port_PBcfg.h
 - Config\\McalCdd\\gen\\inc\\Port_PBcfg.c
-- Platform\\Schm\\SchM_Port.h
-- Platform\\Compiler\\Platform_Types.h
-- Common\\Stubs\\Det\\inc\\Det.h
-- McalCdd\\Common\\Register\\Gpio_Register.h
-- McalCdd\\Common\\Register\\Port_Register.h
-- McalCdd\\Common\\ModuleDef\\ModuleDef.h
 
+gen目录名称会根据实际调整
 
 文件关系图
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -49,7 +49,7 @@
     <title>3.12.5. 集成指导</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=41f7b608" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
     <script src="../../../_static/jquery.js?v=5d32c60e"></script>
@@ -503,7 +503,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource及EcuC用户手册</a>
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
       
     
     </li>
@@ -605,7 +605,28 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
       
     
     </li>
@@ -756,7 +777,7 @@
 <h1 id="j6-mcu-guide-mcu-mcalcdd-spi-mcu-mcallcdd-spi-4-integration--page-root"><span class="section-number">3.12.5. </span>集成指导<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-spi-mcu-mcallcdd-spi-4-integration--page-root" title="Link to this heading">¶</a></h1>
 <section id="eb">
 <h2 id="eb"><span class="section-number">3.12.5.1. </span>EB 配置<a class="headerlink" href="#eb" title="Link to this heading">¶</a></h2>
-<p>J6X spi 包括acore和mcu的spi，eb配置只包含mcu spi配置（例如对于J6x，spi0和spi1为acore spi，spi2-spi7为mcu spi，eb配置只包含mcu spi，即eb spi0 –&gt; J6x spi2，以此类推）</p>
+<p>J6X spi 包括acore和mcu的spi，eb配置只包含mcu spi配置（对于J6B，spi0和spi1为acore spi，spi2-spi3为mcu spi，eb配置只包含mcu spi，即eb spi0 –&gt; J6x spi2，以此类推）。</p>
 <section id="spi">
 <h3 id="spi"><span class="section-number">3.12.5.1.1. </span>Spi 页面<a class="headerlink" href="#spi" title="Link to this heading">¶</a></h3>
 <section id="config-variant-post-build-variant-used">
@@ -1032,7 +1053,7 @@ every reset.</p></td>
 <li><p>Core0调用spi_init，完成所有的spi初始化。</p></li>
 <li><p>同一个spi ip不能跨核使用，不同的核使用不同的spi ip。</p></li>
 <li><p>异步模式多核使用，需要把spi中断和spi pdma中断绑定到对应的核上去。</p></li>
-<li><p>其余限制性说明请参考：<a class="reference internal" href="mcu_mcallcdd_spi_1_overview.html#spilimit"><span class="std std-ref">限制性说明</span></a></p></li>
+<li><p>其余限制性说明请参考：<a class="reference internal" href="mcu_mcallcdd_spi_1_overview.html#spilimit"><span class="std std-ref">假设和限制</span></a></p></li>
 </ul>
 </section>
 <section id="id10">

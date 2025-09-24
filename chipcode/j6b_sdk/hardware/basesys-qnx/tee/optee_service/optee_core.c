@@ -1052,7 +1052,7 @@ qnx_optee_config_shm_memremap(optee_invoke_fn *invoke_fn, void **memremaped_shm)
     //coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_05
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
     //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
-    vaddr =  (unsigned long)mmap(0, size, PROT_READ | PROT_WRITE | PROT_NOCACHE, MAP_SHARED , fd, 0);
+    vaddr =  (unsigned long)mmap(0, size, PROT_READ | PROT_WRITE, MAP_SHARED , fd, 0);
 	rc = qnx_tee_shm_pool_alloc_res_mem(fd, vaddr, paddr, size,
 					OPTEE_MIN_STATIC_POOL_ALIGN);
 	if (IS_ERR(rc)) {

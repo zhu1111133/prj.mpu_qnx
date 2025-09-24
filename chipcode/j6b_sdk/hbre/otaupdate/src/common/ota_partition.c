@@ -502,9 +502,10 @@ int32_t ota_write_flashcmd(const char *cmd, void *misc_data, uint32_t data_len,
 		return -(int32_t)OTAERR_IO;
 	}
 
+	cmd_bufsize += 4U; /* for cmd expansion sign */
 	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
-	if ((cmd_buf = malloc(cmd_bufsize)) == NULL) {
+	if ((cmd_buf = calloc(cmd_bufsize, 1)) == NULL) {
 		OTA_LOGERR("malloc failed\n");
 		return -(int32_t)OTAERR_MALLOC;
 	}
@@ -514,7 +515,7 @@ int32_t ota_write_flashcmd(const char *cmd, void *misc_data, uint32_t data_len,
 	if ((strncmp(cmd, MISC_WRITE_CMD, sizeof(MISC_WRITE_CMD)) == 0) ||
 			(strncmp(cmd, OTHERS_A2B_CMD, sizeof(OTHERS_A2B_CMD)) == 0) ||
 			(strncmp(cmd, OTHERS_B2A_CMD, sizeof(OTHERS_B2A_CMD)) == 0)) {
-		/* cmd_buf is filled by zero because it is from malloc */
+		/* cmd_buf is filled by zero because it is from calloc */
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		memcpy((cmd_buf + sizeof(fimage_update_t) + offset), misc_data,

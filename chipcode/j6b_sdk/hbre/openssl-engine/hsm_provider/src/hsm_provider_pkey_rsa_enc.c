@@ -27,6 +27,8 @@ static OSSL_FUNC_asym_cipher_gettable_ctx_params_fn rsa_gettable_ctx_params;
 static OSSL_FUNC_asym_cipher_set_ctx_params_fn rsa_set_ctx_params;
 static OSSL_FUNC_asym_cipher_settable_ctx_params_fn rsa_settable_ctx_params;
 
+static int hsm_provider_rsa_finish(void *vprsactx, unsigned char *sig,
+                                 size_t *siglen);
 /**
  * @NO{S06EXXCXXU}
  * @ASIL{QM}
@@ -62,6 +64,88 @@ static void *rsa_newctx(void *provctx)
 /**
  * @NO{S06EXXCXXU}
  * @ASIL{QM}
+ * @brief Rsa deal params
+ *
+ * @param[in] ctx: The context of new rsa
+ * @param[in] params: The input params
+ *
+ * @retval 1: success* @retval others: fail
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+static int rsa_deal_params(PROV_RSA_CTX *ctx, const OSSL_PARAM params[])
+{
+    const OSSL_PARAM *p;
+    size_t max_len = 1024;
+    size_t sz = 0;
+    void *vp = NULL;
+
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_PRIV_KEY);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(&ctx->hsm_rsa.keyid, vp, sz);
+        free_vp(&vp);
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_RSA_DIGEST);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, &vp, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_21_15_violation:SUPPRESS], ## violation reason SYSSW_V_21.15_01
+	    memcpy(ctx->dgst, vp, sz);
+        ctx->dgst_set = 1;
+        free_vp(&vp);
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_PKEY_PARAM_PAD_MODE);
+    if (p != NULL) {
+        int padmode;
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_int(p, &padmode)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0    ;
+        }
+        ctx->hsm_rsa.pad_mode = padmode;
+    }
+    p = OSSL_PARAM_locate_const(params, OSSL_ASYM_CIPHER_PARAM_OAEP_LABEL);
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (p != NULL && p->data != NULL && p->data_size != 0) {
+        if (ctx->hsm_rsa.label != NULL) {
+            OPENSSL_free(ctx->hsm_rsa.label);
+            ctx->hsm_rsa.label = NULL;
+            ctx->hsm_rsa.label_len = 0;
+        }
+        //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+        if (!OSSL_PARAM_get_octet_string(p, (void **)&ctx->hsm_rsa.label, max_len, &sz)) {
+            ERR_raise(ERR_LIB_PROV, PROV_R_FAILED_TO_GET_PARAMETER);
+            return 0;
+        }
+        //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+        ctx->hsm_rsa.label_len = sz;
+    }
+
+    return 1;
+}
+
+/**
+ * @NO{S06EXXCXXU}
+ * @ASIL{QM}
  * @brief Rsa init
  *
  * @param[in] vprsactx: The context of new rsa
@@ -88,30 +172,22 @@ static int rsa_init(void *vprsactx, void *vrsa, const OSSL_PARAM params[],
     PROV_RSA_CTX *actx = (PROV_RSA_CTX *)vprsactx;
 	uint32_t rsa_algo;
     int operation;
-	hb_akcipher_config akcipher_config;
-    key_serial_t keyid;
-	int ret;
-    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-    HSM_RSA_KEY *hsm_rsa_key = (HSM_RSA_KEY *)vrsa;
     const char *dgname = "SHA256";
-    if (1 == hsm_rsa_key->dgst_set) {
-        dgname = (const char *)hsm_rsa_key->dgst;
+	int ret;
+
+    if (actx == NULL || vrsa == NULL) {
+        return 0;
     }
 
-    if (actx == NULL || vrsa == NULL)
-        return 0;
-
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    HSM_RSA_KEY *hsm_rsa_key = (HSM_RSA_KEY *)vrsa;
     hsm_rsa = &actx->hsm_rsa;
 	/* default config */
 	hsm_rsa->pad_mode = RSA_PKCS1_PADDING;
-	hsm_rsa->label = NULL;
-	hsm_rsa->label_len = 0;
-
+    hsm_rsa->label = NULL;
+    hsm_rsa->label_len = 0;
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     operation = EVP_PKEY_OP_TYPE_CRYPT;
-    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
-    hsm_rsa->md = EVP_MD_fetch(NULL, dgname, NULL);
-    assert(hsm_rsa->md != NULL);
 	hsm_rsa->pad_mode = hsm_rsa_key->rsa_key.pad_mode;
     hsm_rsa->keyid = hsm_rsa_key->rsa_key.keyid;
     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
@@ -123,30 +199,29 @@ static int rsa_init(void *vprsactx, void *vrsa, const OSSL_PARAM params[],
         hsm_rsa->label_len = hsm_rsa_key->rsa_key.label_len;
     }
 
+    ret = rsa_deal_params(actx, params);
+    if (1 != ret) {
+        Log_Error("[%s:%d] cmac deal params failed\n", __func__, __LINE__);
+        return 0;
+    }
+
+    //coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
+    if (1 == hsm_rsa_key->dgst_set) {
+        dgname = (const char *)hsm_rsa_key->dgst;
+    } else if (1 == actx->dgst_set) {
+        dgname = (const char *)actx->dgst;
+    }
+
+    //coverity[misra_c_2012_rule_11_8_violation:SUPPRESS], ## violation reason SYSSW_V_11.8_01
+    hsm_rsa->md = EVP_MD_fetch(NULL, dgname, NULL);
+    assert(hsm_rsa->md != NULL);
+
     if (pkey_rsa_prepare(operation, hsm_rsa, &rsa_algo) != 1) {
 		Log_Error("[%s:%d] pkey rsa check fail\n", __func__, __LINE__);
 		return 0;
 	}
-
-	memset(&akcipher_config, 0, sizeof(hb_akcipher_config));
-
-	keyid = hsm_rsa->keyid;
-	akcipher_config.key = (uint8_t *)&keyid;
-	akcipher_config.keylen = (uint32_t)sizeof(keyid);
-    //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	akcipher_config.mode = mode;
-	akcipher_config.algo = rsa_algo;
-	actx->rsa_algo = rsa_algo;
-
-    if ((hsm_rsa->flag & HSM_CRYPTO_CTX_FLAG_INIT_DONE) == 0U) {
-		ret = (int)hb_akcipher_init(&hsm_rsa->context, &akcipher_config);
-		if (ret) {
-			Log_Error("[%s:%d] init rsa pss fail with error code 0x%x\n", __func__, __LINE__, ret);
-			return 0;
-		}
-
-		hsm_rsa->flag = HSM_CRYPTO_CTX_FLAG_INIT_DONE;
-	}
+    actx->rsa_algo = rsa_algo;
+    actx->mode = mode;
 
     return 1;
 }
@@ -286,6 +361,50 @@ static int hsm_provider_pkey_rsa_oaep_encrypt(hsm_asym_rsa *hsm_rsa, struct hb_a
 /**
  * @NO{S06EXXCXXU}
  * @ASIL{QM}
+ * @brief Rsa enc dec pre init
+ *
+ * @param[in] actx: The context of new rsa
+ *
+ * @retval 1: success* @retval others: fail
+ *
+ * @data_read None
+ * @data_updated None
+ * @compatibility None
+ *
+ * @callgraph
+ * @callergraph
+ * @design
+ */
+static int hsm_rsa_enc_dec_pre_init(PROV_RSA_CTX *actx)
+{
+    int ret = 0;
+	hb_akcipher_config akcipher_config;
+	hsm_asym_rsa *hsm_rsa = &actx->hsm_rsa;
+
+    if ((hsm_rsa->flag & HSM_CRYPTO_CTX_FLAG_INIT_DONE) == 0U) {
+        memset(&akcipher_config, 0, sizeof(hb_akcipher_config));
+
+        akcipher_config.key = (uint8_t *)&hsm_rsa->keyid;
+        akcipher_config.keylen = (uint32_t)sizeof(hsm_rsa->keyid);
+        //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
+        akcipher_config.mode = actx->mode;
+        akcipher_config.algo = actx->rsa_algo;
+
+		ret = (int)hb_akcipher_init(&hsm_rsa->context, &akcipher_config);
+		if (ret) {
+			Log_Error("[%s:%d] init rsa pss fail with error code 0x%x\n", __func__, __LINE__, ret);
+			return 0;
+		}
+
+		hsm_rsa->flag |= HSM_CRYPTO_CTX_FLAG_INIT_DONE;
+	}
+
+    return 1;
+}
+
+/**
+ * @NO{S06EXXCXXU}
+ * @ASIL{QM}
  * @brief Rsa encrypt
  *
  * @param[in] vprsactx: The context of new rsa
@@ -314,6 +433,12 @@ static int rsa_encrypt(void *vprsactx, unsigned char *out, size_t *outlen,
     PROV_RSA_CTX *actx = (PROV_RSA_CTX *)vprsactx;
 	struct hb_akcipher_params akcipher_param;
 
+    ret = hsm_rsa_enc_dec_pre_init(actx);
+    if (1 != ret) {
+        Log_Error("[%s:%d] sign/verify pre init failed\n", __func__, __LINE__);
+        return 0;
+    }
+
     hsm_rsa = &actx->hsm_rsa;
     memset(&akcipher_param, 0, sizeof(struct hb_akcipher_params));
     akcipher_param.algo = actx->rsa_algo;
@@ -322,16 +447,28 @@ static int rsa_encrypt(void *vprsactx, unsigned char *out, size_t *outlen,
 		case RSA_NO_PADDING:
 			Log_Error("[%s:%d] hsm provider rsa do not support no padding\n", __func__, __LINE__);
 			ret = -1;
-		break;
+		    break;
 		case RSA_PKCS1_PADDING:
-			return hsm_provider_pkey_rsa_pkcs1_encrypt(hsm_rsa, &akcipher_param, out, outlen, in, inlen);
+			ret = hsm_provider_pkey_rsa_pkcs1_encrypt(hsm_rsa, &akcipher_param, out, outlen, in, inlen);
+			break;
 		case RSA_PKCS1_OAEP_PADDING:
-			return hsm_provider_pkey_rsa_oaep_encrypt(hsm_rsa, &akcipher_param, out, outlen, in, inlen);
+			ret = hsm_provider_pkey_rsa_oaep_encrypt(hsm_rsa, &akcipher_param, out, outlen, in, inlen);
+			break;
 		default:
 			Log_Error("[%s:%d] unsupport padding mode 0x%x\n", __func__, __LINE__, hsm_rsa->pad_mode);
 			ret = -1;
 			break;
 	}
+    if (1 != ret) {
+        Log_Error("[%s:%d] rsa decrypt failed\n", __func__, __LINE__);
+        return ret;
+    }
+
+    ret = hsm_provider_rsa_finish(vprsactx, NULL, NULL);
+    if (1 != ret) {
+        Log_Error("[%s:%d] rsa sign final failed\n", __func__, __LINE__);
+        return ret;
+    }
 
     return ret;
 }
@@ -452,20 +589,38 @@ static int rsa_decrypt(void *vprsactx, unsigned char *out, size_t *outlen,
     memset(&akcipher_param, 0, sizeof(struct hb_akcipher_params));
     akcipher_param.algo = actx->rsa_algo;
 
+    ret = hsm_rsa_enc_dec_pre_init(actx);
+    if (1 != ret) {
+        Log_Error("[%s:%d] sign/verify pre init failed\n", __func__, __LINE__);
+        return 0;
+    }
+
     switch (hsm_rsa->pad_mode) {
 		case RSA_NO_PADDING:
 			Log_Error("[%s:%d] hsm provider rsa do not support no padding\n", __func__, __LINE__);
 			ret = -1;
-		break;
+		    break;
 		case RSA_PKCS1_PADDING:
-			return hsm_provider_pkey_rsa_pkcs1_decrypt(hsm_rsa, &akcipher_param, out, outlen, in, inlen);
+			ret = hsm_provider_pkey_rsa_pkcs1_decrypt(hsm_rsa, &akcipher_param, out, outlen, in, inlen);
+			break;
 		case RSA_PKCS1_OAEP_PADDING:
-			return hsm_provider_pkey_rsa_oaep_decrypt(hsm_rsa, &akcipher_param, out, outlen, in, inlen);
+			ret = hsm_provider_pkey_rsa_oaep_decrypt(hsm_rsa, &akcipher_param, out, outlen, in, inlen);
+			break;
 		default:
 			Log_Error("[%s:%d] unsupport padding mode 0x%x\n", __func__, __LINE__, hsm_rsa->pad_mode);
 			ret = -1;
 			break;
 	}
+    if (1 != ret) {
+        Log_Error("[%s:%d] rsa decrypt failed\n", __func__, __LINE__);
+        return ret;
+    }
+
+    ret = hsm_provider_rsa_finish(vprsactx, NULL, NULL);
+    if (1 != ret) {
+        Log_Error("[%s:%d] rsa decrypt final failed\n", __func__, __LINE__);
+        return ret;
+    }
 
 	return ret;
 }
@@ -502,7 +657,7 @@ static int hsm_provider_rsa_finish(void *vprsactx, unsigned char *sig,
 		hsm_rsa->flag = 0;
 	}
 
-	if (hsm_rsa->label != NULL) {
+    if (hsm_rsa->label != NULL) {
 		OPENSSL_free(hsm_rsa->label);
         hsm_rsa->label = NULL;
 	}
@@ -534,14 +689,22 @@ static int hsm_provider_rsa_finish(void *vprsactx, unsigned char *sig,
  */
 static void rsa_freectx(void *vprsactx)
 {
+	hsm_asym_rsa *hsm_rsa;
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     PROV_RSA_CTX *actx = (PROV_RSA_CTX *)vprsactx;
-    int ret = 1;
+    hsm_rsa = &actx->hsm_rsa;
 
-    ret = hsm_provider_rsa_finish(vprsactx, NULL, NULL);
-    if (1 != ret) {
-        Log_Error("[%s:%d] rsa sign final failed\n", __func__, __LINE__);
+    if (hsm_rsa->label != NULL) {
+		OPENSSL_free(hsm_rsa->label);
+        hsm_rsa->label = NULL;
+        hsm_rsa->label_len = 0;
+	}
+
+    if (hsm_rsa->md != NULL) {
+        EVP_MD_free(hsm_rsa->md);
+        hsm_rsa->md = NULL;
     }
+	hsm_rsa->keyid = -1;
 
     OPENSSL_free(actx);
 }
@@ -572,8 +735,23 @@ static void *rsa_dupctx(void *vprsactx)
     //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
     dstctx = OPENSSL_zalloc(sizeof(*srcctx));
-    if (dstctx == NULL)
+    if (dstctx == NULL) {
         return NULL;
+    }
+    memcpy(dstctx, srcctx, sizeof(*srcctx));
+    //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+    if (srcctx->hsm_rsa.label_len > 0) {
+        //coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
+        //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+        dstctx->hsm_rsa.label = OPENSSL_malloc(srcctx->hsm_rsa.label_len);
+        if (dstctx->hsm_rsa.label == NULL) {
+            OPENSSL_free(dstctx);
+            //coverity[misra_c_2012_rule_22_1_violation:SUPPRESS], ## violation reason SYSSW_V_22.1_01
+            return NULL;
+        }
+        memcpy(dstctx->hsm_rsa.label, srcctx->hsm_rsa.label, srcctx->hsm_rsa.label_len);
+        dstctx->hsm_rsa.label_len = srcctx->hsm_rsa.label_len;
+    }
 
     return dstctx;
 }
@@ -602,11 +780,26 @@ static const OSSL_PARAM *rsa_gettable_ctx_params(ossl_unused void *vprsactx,
 
 static int rsa_set_ctx_params(void *vprsactx, const OSSL_PARAM params[])
 {
+    int ret;
+    //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+    PROV_RSA_CTX *actx = (PROV_RSA_CTX *)vprsactx;
+
+    ret = rsa_deal_params(actx, params);
+    if (1 != ret) {
+        Log_Error("[%s:%d] cmac deal params failed\n", __func__, __LINE__);
+        return 0;
+    }
+
     return 1;
 }
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static const OSSL_PARAM known_settable_ctx_params[] = {
+    OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_PRIV_KEY, NULL, 0),
+    OSSL_PARAM_octet_string(OSSL_PKEY_PARAM_RSA_DIGEST, NULL, 0),
+    OSSL_PARAM_int(OSSL_PKEY_PARAM_PAD_MODE, 0),
+    OSSL_PARAM_int(OSSL_PKEY_PARAM_RSA_PSS_SALTLEN, 0),
+    OSSL_PARAM_octet_string(OSSL_ASYM_CIPHER_PARAM_OAEP_LABEL, NULL, 0),
     OSSL_PARAM_END
 };
 
