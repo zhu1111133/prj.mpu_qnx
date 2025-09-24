@@ -1,4 +1,0 @@
-package RB.Pt.Diag.Interfaces {
-    interface<DiagnosticSecurityLevelInterface> Svi_Diag_Security
-}
-

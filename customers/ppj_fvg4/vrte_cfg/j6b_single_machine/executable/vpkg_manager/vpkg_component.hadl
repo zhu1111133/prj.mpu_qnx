@@ -1,7 +1,0 @@
-import ara_ucm.vpkgmgr.VehiclePackageManagement
-
-package ota_app {
-	component UCMM_app {
-		provide pp_VehiclePkgmgr id single for VehiclePackageManagement
-	}
-}

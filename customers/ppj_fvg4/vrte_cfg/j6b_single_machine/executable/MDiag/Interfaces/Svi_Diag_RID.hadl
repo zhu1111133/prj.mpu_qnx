@@ -1,3 +1,0 @@
-package RB.Pt.Diag.Interfaces {
-    interface <DiagnosticRoutineGenericInterface> Svi_Diag_RID
-}
