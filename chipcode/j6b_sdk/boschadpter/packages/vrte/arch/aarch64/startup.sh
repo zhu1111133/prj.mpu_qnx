@@ -20,13 +20,6 @@ echo "VRTE: setting multicast route"
 
 rm -f /data/dlt*
 
-# R25-04 temporary remount to rw : to be fixed
-mount -o remount,rw /opt/ /opt/
-
-if [ -f /asw/scripts/esme_switch.sh ]; then
-    /bin/sh /asw/scripts/esme_switch.sh &
-fi
-
 if [ -f /opt/vrte/etc/startup_test.sh ]; then
 	echo "VRTE: startup_test.sh found, executing..."
 	/opt/vrte/etc/startup_test.sh

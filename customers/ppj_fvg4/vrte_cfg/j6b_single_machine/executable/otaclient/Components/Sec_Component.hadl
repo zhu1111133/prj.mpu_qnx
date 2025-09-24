@@ -1,7 +1,0 @@
-import com.bosch.wave3.sec_manager.SecManagerInterface
-
-package ota_app {
-		component Sec_SWC {
-			require RP_SecManagerInterfaceDeploy for SecManagerInterface
-			}
-}

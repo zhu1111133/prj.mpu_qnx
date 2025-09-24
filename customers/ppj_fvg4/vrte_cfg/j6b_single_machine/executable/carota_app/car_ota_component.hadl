@@ -1,6 +1,0 @@
-
-package car_ota_app {
-	component CarOTA {
-		
-	}
-}

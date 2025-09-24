@@ -1,8 +1,0 @@
-import com.bosch.wave3.psis.PsisInterface
-
-package rb.vrte{
-	component MyClientSWC{
-		
-		require R_Psis_API for PsisInterface
-    }
-}
