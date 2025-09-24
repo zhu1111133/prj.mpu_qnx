@@ -34,6 +34,7 @@ hardware/basesys-qnx/gpio/resmgr/aarch64/le/gpio
 hardware/basesys-qnx/gpio/test/aarch64/le/gpio_test
 hardware/basesys-qnx/hb_reboot/hb_reboot/aarch64/le/hb_reboot
 hardware/basesys-qnx/hb_reboot/reboot_ipc/aarch64/le/reboot_ipc
+hardware/basesys-qnx/hbinitrc/aarch64/le/hbinitrc
 hardware/basesys-qnx/i2c/j6/aarch64/le/i2c-j6
 hardware/basesys-qnx/interrupt/aarch64/le/interrupt
 hardware/basesys-qnx/ion/aarch64/o.le/hb_mem_mgr
@@ -52,6 +53,8 @@ hardware/basesys-qnx/vspiflash/aarch64/le/hobot_vspi
 hardware/basesys-qnx/watchdog/aarch64/le/watchdog
 hardware/basesys-qnx/watchdog_test/aarch64/le/watchdog_test
 hardware/bpu/aarch64/le/bpu
+hardware/bsp-qnx/src/hardware/devb/sdmmc/aarch64/hobotj6x.le/devb-sdmmc-hobotj6x
+hardware/bsp-qnx/src/hardware/devb/sdmmc/aarch64/hobotj6x.le/devb-sdmmc-hobotj6x.map
 hardware/bsp-qnx/src/hardware/devc/ser8250/aarch64/le.dw/devc-ser8250-dw
 hardware/bsp-qnx/src/hardware/devc/ser8250/aarch64/le.dw/devc-ser8250-dw.use
 hardware/bsp-qnx/src/hardware/spi/dwc/aarch64/le.hobotj6x/spi-dwc-hobotj6x
@@ -69,6 +72,11 @@ hardware/minsys-qnx/prebuilt/etc/version
 hardware/minsys-qnx/startup/
 hardware/videosys/aarch64/le/videosys
 hbbin/mcubin/mcu/J6_MCU_ALL/
+hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_1B_B0_V1.0.bin
+hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_2B_B0_V1.0.bin
+hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin
+hbbin/mcubin/sbl/debug/sbl_1B_B0.pkg
+hbbin/mcubin/sbl/debug/sbl_2B_B0.pkg
 hbbin/power_consumption_benchmark/src/vdsp/vdsp0
 hbbin/static_indicator_benchmark/src/vdsp/bin/q8sample
 hbre/boot-utils/Makefile.dnm
