@@ -9,6 +9,8 @@ a patent, utility model or design.
 """
 
 import logging
+import os
+from pathlib import Path
 
 import click
 import taco
@@ -55,6 +57,17 @@ class DefaultCommandGroup(click.Group):
 @click.option("--version", is_flag=True, help="Show the version of Taco.")
 def taco_cli(*, version: bool) -> None:
     """Taco Project cli entry point."""
+    local_keytab = Path(__file__).parents[5] / "local.keytab"
+    temp_keytab = Path("/tmp/local.keytab")
+    if local_keytab.exists():
+        temp_keytab.write_bytes(local_keytab.read_bytes())
+
+        local_kafka = Path(__file__).parents[3] / "kafka_local.yaml"
+        temp_kafka = Path("/tmp/kafka_local.yaml")
+        if local_kafka.exists():
+            temp_kafka.write_bytes(local_kafka.read_bytes())
+            os.environ["KAFKA_FILE"] = str(temp_kafka.resolve())
+
     if version:
         logging.info(taco.__version__)
 
@@ -99,6 +112,7 @@ def gtest_command(
         preset=preset,
         upload=False if no_upload else True,
     ).run()
+    clean_kafka_files()
 
 
 @taco_cli.command("fast-j")
@@ -141,6 +155,7 @@ def fast_command(
         node=node,
         upload=False if no_upload else True,
     ).run()
+    clean_kafka_files()
 
 
 @taco_cli.command("fast")
@@ -197,12 +212,14 @@ def fast_command(
         ci_params=ci_params,
         branch=branch,
     ).run()
+    clean_kafka_files()
 
 
 @taco_cli.command("publish")
 def publish_command() -> None:
     """Upload Sphinx Needs to the Kafka topic."""
     taco_mpu.NeedsPublisher.publish_sphinx_needs()
+    clean_kafka_files()
 
 
 @taco_cli.command("manual")
@@ -240,6 +257,7 @@ def manual_command(
         filter_str=filter_values,
         upload=False if no_upload else True,
     ).run()
+    clean_kafka_files()
 
 
 @taco_cli.command("update")
@@ -275,6 +293,7 @@ def update_command(
         filter_str=filter_values,
         upload=False if no_upload else True,
     ).run()
+    clean_kafka_files()
 
 
 def sanitize_input(
@@ -307,6 +326,16 @@ def sanitize_input(
     if filter_values is None:
         filter_values = ""
     return test_plan, test_suite, filter_values
+
+
+def clean_kafka_files() -> None:
+    """Remove temporary kafka files."""
+    temp_keytab = Path("/tmp/local.keytab")
+    if temp_keytab.exists():
+        temp_keytab.unlink()
+    temp_kafka = Path("/tmp/kafka_local.yaml")
+    if temp_kafka.exists():
+        temp_kafka.unlink()
 
 
 if __name__ == "__main__":

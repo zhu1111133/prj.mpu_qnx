@@ -11,3 +11,4 @@ _build/
 buildinfo.txt
 tools/docs/build/
 CMakeUserPresets.json
+local.keytab
