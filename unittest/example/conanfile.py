@@ -26,11 +26,20 @@ class Mpc4MpuConan(ConanFile):
                 
         self.output.info(f"Build variant is set to {self.build_variant}")
         
-        self.folders.generators = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", str(self.options.buildVariant))
+        # Get the top-level project directory (two levels up from unittest/example)
+        top_level_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         
-        self.folders.build = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", str(self.options.buildVariant))
-
-        self.folders.imports = os.path.dirname(os.path.abspath(__file__))
+        # Set source folder to the unittest/example directory (contains a CMakeLists.txt)
+        self.folders.source = os.path.dirname(os.path.abspath(__file__))
+        
+        # Set generators to shared conan_install folder
+        self.folders.generators = os.path.join(top_level_dir, "build", "conan_install")
+        
+        # Set build folders per variant in the top-level project's build directory
+        self.folders.build = os.path.join(top_level_dir, "build", str(self.options.buildVariant))
+        
+        # Set imports to the top-level project directory
+        self.folders.imports = top_level_dir
                     
     def requirements(self):
         if self.options.unittest == "True" or self.options.coverage == "True":
@@ -42,6 +51,14 @@ class Mpc4MpuConan(ConanFile):
 
     def generate(self):
         tc = CMakeToolchain(self)
+        
+        # Get these profile settings in lowercase
+        compiler = str(self.settings.compiler).lower()
+        os_name = str(self.settings.os).lower()
+        arch = str(self.settings.arch).lower()
+        
+        if compiler == "gcc" and os_name == "linux" and arch == "x86_64":
+            tc.user_toolchain = os.path.dirname(os.path.abspath(__file__)) + "/gcc-linux-x86_64-toolchain-example.cmake"
         
         if self.options.unittest == "True":
             tc.variables["ENABLE_UNITTEST"] = "ON"

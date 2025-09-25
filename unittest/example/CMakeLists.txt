@@ -23,6 +23,6 @@ if( ${ENABLE_UNITTEST} )
 
     enable_testing()
 
-    add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/unittest/example/variants)
+    add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/variants)
 
 endif()
