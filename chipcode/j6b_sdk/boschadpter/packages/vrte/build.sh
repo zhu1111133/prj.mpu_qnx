@@ -49,6 +49,7 @@ function install_package()
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/ota_app/* ${RB_INSTALL_PATH}/opt/app/ota_app/
 
     cp -f arch/$TARGET_ARCHITECTURE/startup.sh ${RB_INSTALL_PATH}/opt/vrte/etc/startup.sh
+    cp -f arch/$TARGET_ARCHITECTURE/init.sh ${RB_INSTALL_PATH}/opt/init.sh
 }
 
 function all()
