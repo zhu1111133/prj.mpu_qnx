@@ -14,6 +14,8 @@ platform_setup()
         make CHIP_DIR=j6 j6b_mpc4_debug_defconfig
     elif [ "$BUILD_TYPE"=="$REL" ]; then
         make CHIP_DIR=j6 j6b_release_defconfig
+    elif [ "$BUILD_TYPE"=="$DV_TEST" ]; then
+        make CHIP_DIR=j6 j6b_mpc4_dv_debug_defconfig
     fi
 
     sed -i '/^export QTD_ENABLE=.*/c\export QTD_ENABLE="no"' .config
