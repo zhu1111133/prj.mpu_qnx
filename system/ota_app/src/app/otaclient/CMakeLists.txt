@@ -11,8 +11,9 @@ project(otaclient)
 set(PROJECT_VERSION 0.0.1)
 
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/Common/)
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/Components/FunctionManager/inc)
 
-set(COMPONENT_LIST FunctionManager 
+set(COMPONENT_LIST DiagProvider 
 #DaProvider StmRequester UcmmRequester VariantRequester VehicleDataRequester VdaRequester VsmRequester DiagRequester DiagProvider SecurityRequester BootChainProvider
 )
 
