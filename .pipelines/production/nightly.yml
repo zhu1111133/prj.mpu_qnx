@@ -72,7 +72,7 @@ parameters:
       default:
       - name: ppj_fvg4
         build:
-          enabled: false
+          enabled: true
           setup_env: ../../../custom/jobs/build/setup_env_build.yml
           docker_image: default_image
           pool: default_pool
@@ -84,13 +84,13 @@ parameters:
           qac_variants: ["ppj_fvg4_CPP"]
           splunk_upload: false
         coverity:
-          enabled: false
+          enabled: true
           setup_env: ../../../../custom/jobs/sca/coverity/setup_env_coverity.yml
           docker_image: default_image
           pool: onprem_pool
           splunk_upload: false
         compiler_warnings:
-          enabled: false
+          enabled: true
           setup_env: ../../../../custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
           docker_image: default_image
           pool: default_pool
