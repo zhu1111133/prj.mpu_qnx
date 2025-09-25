@@ -1,9 +1,0 @@
-package rb.vrte.thermalPhmPkg {
-	
-	interface<PhmSupervisedEntity> thermalPhmIF {
-        checkpoint thermal_checkpoint_alive = 99
-    }
-    component thermalPhmCpt{
-			require RP_thermal_PhmInterface for thermalPhmIF
-    }
-}

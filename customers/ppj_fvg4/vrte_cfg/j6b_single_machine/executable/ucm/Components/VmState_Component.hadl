@@ -1,8 +1,0 @@
-import RB.VRTE.StateManagement.TriggerInOut_VmState
-
-package ucm_app {
-		component VmState_SWC {
-            require RP_TriggerInOut_VmState for TriggerInOut_VmState
-			}
-			
-}

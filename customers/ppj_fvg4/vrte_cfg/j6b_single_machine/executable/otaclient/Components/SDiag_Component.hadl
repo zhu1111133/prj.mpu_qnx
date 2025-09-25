@@ -1,7 +1,0 @@
-import Diag.Transfer.Interfaces.Svi_DiagFileTransfer
-
-package ota_app {	
-		component SDiag_SWC {
-				  require RP_Svi_DiagFileTransfer for Svi_DiagFileTransfer
-			}
-}

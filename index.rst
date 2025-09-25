@@ -8,7 +8,8 @@ Welcome to prj.mpu_qnx's documentation!
 This is the documentation for the prj.mpu_qnx project. It contains the following:
 
 .. toctree::
-    :maxdepth: 1
+    :maxdepth: 2
     :caption: Content
 
     tools/taco_mpu/examples/rst/index.rst
+    system/persistency_manager/doc/index.rst
