@@ -34,8 +34,8 @@ ComponentsManager::ComponentsManager(std::unique_ptr<ara::exec::ExecutionClient>
     Log_Debug(m_paraRef.log) << "create ComponentsManager";
 }
 /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
-void ComponentsManager::start(FunctionManager::Ptr functionManager
-                              //DiagProvider::Ptr diagProvider,
+void ComponentsManager::start(//FunctionManager::Ptr functionManager
+                              DiagProvider::Ptr diagProvider
                               //DaProvider::Ptr daProvider,
                               //StmRequester::Ptr stmRequester,
                               //UCMMRequester::Ptr ucmmRequester,
@@ -49,8 +49,8 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager
                               )
 {
     Log_Info(m_paraRef.log) << "ComponentsManager::start";
-    m_functionManager = std::move(functionManager);
-    //m_diagProvider = std::move(diagProvider);
+   // m_functionManager = std::move(functionManager);
+    m_diagProvider = std::move(diagProvider);
     //m_daProvider = std::move(daProvider);
     //m_stmRequester = std::move(stmRequester);
     //m_ucmmRequester = std::move(ucmmRequester);
@@ -70,7 +70,7 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager
     // action 2: otaclient starts diag provider before reporting ExecutionState::kRunning to lcm.
     // These two actions guarantee diag provider has offered service before rb-dm starts up.
     // The disadvantage is that the reporting of ExecutionState::kRunning will take longer. Please DO NOT perform long-term operations in the start() function.
-    m_functionManager->start();
+   // m_functionManager->start();
     //m_diagProvider->start();
 
     Log_Info(m_paraRef.log) << "Reporting ExecutionState::kRunning state ...";
@@ -112,7 +112,7 @@ void ComponentsManager::stop() const
     //m_stmRequester->stop();
     //m_daProvider->stop();
     //m_diagProvider->stop();
-    m_functionManager->stop();
+   // m_functionManager->stop();
     //m_securityRequester->stop();
 
     bosch::bsw::swupdate::utl::TimeHelper::Instance().stopTimeThread();
