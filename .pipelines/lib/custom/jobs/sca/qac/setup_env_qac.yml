@@ -17,13 +17,13 @@ steps:
       echo "##vso[task.setvariable variable=ARTIFACTORY_CREDS_PSW]$(technical-user-token-bdc-artifactory-02)"
     displayName: Set up artifactory Credentials to upload/download baseline
 
-  # - bash: |
-  #     set -exo pipefail
-  #     $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
-  #   displayName: Generate input for Helix QAC from build
-  #   env:
-  #     TERM: xterm-256color
-  #     TERMINFO: /etc/terminfo
+  - bash: |
+      set -exo pipefail
+      $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
+    displayName: Generate input for Helix QAC from build
+    env:
+      TERM: xterm-256color
+      TERMINFO: /etc/terminfo
 
   - bash: |
       set -exo pipefail
