@@ -33,7 +33,7 @@
 //#include "vdarequester.hpp"
 //#include "vsmrequester.hpp"
 //#include "diagrequester.hpp"
-//#include "diagprovider.hpp"
+#include "diagprovider.hpp"
 #include "componentParameterRef.hpp"
 //#include "securityrequester.hpp"
 //#include "bootchainprovider.hpp"
@@ -69,8 +69,8 @@ public:
     virtual ~ComponentsManager() = default;
 
     void start(
-        FunctionManager::Ptr functionManager
-        //DiagProvider::Ptr diagProvider,
+       // FunctionManager::Ptr functionManager
+        DiagProvider::Ptr diagProvider
         //DaProvider::Ptr daProvider,
         //StmRequester::Ptr stmRequester,
         //UCMMRequester::Ptr ucmmRequester,
@@ -92,8 +92,8 @@ private:
     std::unique_ptr<ara::exec::ExecutionClient> m_executionClient;
     ComponentParameterRef& m_paraRef;
 
-    FunctionManager::Ptr m_functionManager{nullptr};
-    //DiagProvider::Ptr m_diagProvider{nullptr};
+    //FunctionManager::Ptr m_functionManager{nullptr};
+    DiagProvider::Ptr m_diagProvider{nullptr};
     //DaProvider::Ptr m_daProvider{nullptr};
     //StmRequester::Ptr m_stmRequester{nullptr};
     //UCMMRequester::Ptr m_ucmmRequester{nullptr};
