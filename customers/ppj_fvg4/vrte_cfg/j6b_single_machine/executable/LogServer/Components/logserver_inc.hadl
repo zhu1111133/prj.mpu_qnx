@@ -1,9 +1,0 @@
-import RB.EincInterfacePackage.EincInterface
-
-package rb.vrte.logServer {
-	
-	component logServerIncSWC{
-        require RP_EincInterfaceDeploy for EincInterface
-    }	
-
-}
