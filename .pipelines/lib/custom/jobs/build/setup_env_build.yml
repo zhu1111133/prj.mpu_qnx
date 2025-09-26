@@ -42,12 +42,22 @@ steps:
 
   - bash: |
       set -exo pipefail
-      echo "##vso[task.setvariable variable=LOG_COMBINE_SCRIPT]$LOG_COMBINE_SCRIPT"
-      echo "##vso[task.setvariable variable=COMPILE_COMMANDS_COMBINE_SCRIPT]$COMPILE_COMMANDS_COMBINE_SCRIPT"
+      echo "##vso[task.setvariable variable=LOG_COMBINE_SCRIPT;]$LOG_COMBINE_SCRIPT"
+      echo "##vso[task.setvariable variable=COMPILE_COMMANDS_COMBINE_SCRIPT;]$COMPILE_COMMANDS_COMBINE_SCRIPT"
     displayName: Setup combine script environment
     env:
-      LOG_COMBINE_SCRIPT: '$(Build.SourcesDirectory)/.pipelines/lib/custom/jobs/build/combine_build_logs.sh'
-      COMPILE_COMMANDS_COMBINE_SCRIPT: '$(Build.SourcesDirectory)/.pipelines/lib/custom/jobs/build/combine_compile_commands.sh'
+      LOG_COMBINE_SCRIPT: $(Build.Repository.LocalPath)/.pipelines/lib/custom/jobs/build/combine_build_logs.sh
+      COMPILE_COMMANDS_COMBINE_SCRIPT: $(Build.Repository.LocalPath)/.pipelines/lib/custom/jobs/build/combine_compile_commands.sh
+
+  - bash: |
+      set -exo pipefail
+      echo check LOG_COMBINE_SCRIPT and COMPILE_COMMANDS_COMBINE_SCRIPT
+      echo $(LOG_COMBINE_SCRIPT)
+      echo $(COMPILE_COMMANDS_COMBINE_SCRIPT)
+    displayName: Setup combine script environment
+    env:
+      LOG_COMBINE_SCRIPT: $(Build.Repository.LocalPath)/.pipelines/lib/custom/jobs/build/combine_build_logs.sh
+      COMPILE_COMMANDS_COMBINE_SCRIPT: $(Build.Repository.LocalPath)/.pipelines/lib/custom/jobs/build/combine_compile_commands.sh
 
   - ${{ if eq(parameters.USE_ONPREM_AGENT, false) }}:
     - script: |
