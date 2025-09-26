@@ -74,7 +74,7 @@ stages:
 
           - script: |
                echo "Starting the build process..."
-              ./build.sh -P ppj_fvg4
+               ./build.sh -P ppj_fvg4
             displayName: 'Execute build script'
 
           - script: |
