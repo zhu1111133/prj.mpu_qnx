@@ -30,12 +30,13 @@
 
 #include "ara/core/future.h"  /*PRQA S 1012 ++*/
 #include "ara/core/promise.h" /*PRQA S 1012 ++*/
+#if 0
 #include <iostream>
 #include <utility>
 #include <typeinfo>
 #include <type_traits>
 #include <string>
-
+#endif
 namespace bosch
 {
 namespace bsw
@@ -56,7 +57,7 @@ enum class DiagHanderRequestSequence : UInt8
     kStateReqExitDownload = 0x03,  // sid37
     kStateUnkown = 0x04,
 };
-
+#if 0
 template <size_t arg1, size_t ... others>
 struct static_max;
 
@@ -180,11 +181,11 @@ public:
 	}
 };
 
-
+#endif
 class DiagHandlerBase
 {
 public:
-    using DoPromiseType = myvariant<
+    using DoPromiseType = std::variant<
         Promise<UDS_38_RequestingtoTransferFileAck>,
         Promise<UDS_36_TransmittingDataAck>,
         Promise<UDS_37_RequestingtoExitDownloadingModeAck>,
