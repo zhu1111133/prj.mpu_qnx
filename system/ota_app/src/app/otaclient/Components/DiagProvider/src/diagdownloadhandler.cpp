@@ -197,8 +197,8 @@ void DiagDownloadHandler::diagTransmittingDataRes(Message& msg)
         // ToDo Error handler
     }
     auto pr = safeMapAt(msg.getSeqId());
-    //(std::get<Promise<UDS_36_TransmittingDataAck>>(pr)).set_value(udsTransmittingDataAck);
-    #if 0
+    Promise<UDS_36_TransmittingDataAck>* const p = std::get<Promise<UDS_36_TransmittingDataAck>>(pr);
+    #if 0 
     Promise<UDS_36_TransmittingDataAck>* const p = pr.get<Promise<UDS_36_TransmittingDataAck>>();
     if (nullptr != p) {
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
@@ -224,7 +224,7 @@ void DiagDownloadHandler::diagRequestingtoExitDownloadingModeRes(const Message& 
     // }
     auto pr = safeMapAt(msg.getSeqId());
    // (std::get<Promise<UDS_37_RequestingtoExitDownloadingModeAck>>(pr)).set_value(udsRequestingtoExitDownloadingModeAck);
-    #if 0
+   // #if 0
     Promise<UDS_37_RequestingtoExitDownloadingModeAck>* const p = pr.get<Promise<UDS_37_RequestingtoExitDownloadingModeAck>>();
     if (nullptr != p) {
         p->set_value(udsRequestingtoExitDownloadingModeAck);
@@ -234,7 +234,7 @@ void DiagDownloadHandler::diagRequestingtoExitDownloadingModeRes(const Message& 
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
-    #endif
+   // #endif
 }
 }  // namespace otaclient
 }  // namespace bsw
