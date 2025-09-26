@@ -197,7 +197,7 @@ void DiagDownloadHandler::diagTransmittingDataRes(Message& msg)
         // ToDo Error handler
     }
     auto pr = safeMapAt(msg.getSeqId());
-   // Promise<UDS_36_TransmittingDataAck>* const p = std::get<Promise<UDS_36_TransmittingDataAck>>(pr);
+    (std::get<Promise<UDS_36_TransmittingDataAck>>(pr)).set_value(udsTransmittingDataAck);
     #if 0 
     Promise<UDS_36_TransmittingDataAck>* const p = pr.get<Promise<UDS_36_TransmittingDataAck>>();
     if (nullptr != p) {
@@ -223,7 +223,7 @@ void DiagDownloadHandler::diagRequestingtoExitDownloadingModeRes(const Message& 
     //     // ToDo Error handler
     // }
     auto pr = safeMapAt(msg.getSeqId());
-   // (std::get<Promise<UDS_37_RequestingtoExitDownloadingModeAck>>(pr)).set_value(udsRequestingtoExitDownloadingModeAck);
+    (std::get<Promise<UDS_37_RequestingtoExitDownloadingModeAck>>(pr)).set_value(udsRequestingtoExitDownloadingModeAck);
     #if 0
     Promise<UDS_37_RequestingtoExitDownloadingModeAck>* const p = pr.get<Promise<UDS_37_RequestingtoExitDownloadingModeAck>>();
     if (nullptr != p) {
