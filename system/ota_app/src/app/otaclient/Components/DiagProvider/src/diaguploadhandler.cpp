@@ -292,6 +292,7 @@ void DiagUploadHandler::slaveFileTransferUploadRes(Message& msg)
         Log_Error(m_paraRef.log) << "This error msg";
     }
     auto pr = safeMapAt(msg.getSeqId());
+    (std::get<Promise<UDS_38_RequestingtoTransferFileAck>>(pr)).set_value(udsReadFileAck);
     #if 0
     Promise<UDS_38_RequestingtoTransferFileAck>* const p = pr.get<Promise<UDS_38_RequestingtoTransferFileAck>>();
     if (nullptr != p) {
@@ -330,6 +331,7 @@ void DiagUploadHandler::slaveFileTransferDataRes(Message& msg)
         // ToDo Error handler
     }
     auto pr = safeMapAt(msg.getSeqId());
+    (std::get<Promise<UDS_36_TransmittingDataAck>>(pr)).set_value(udsTransmittingDataAck);
     #if 0
     Promise<UDS_36_TransmittingDataAck>* const p = pr.get<Promise<UDS_36_TransmittingDataAck>>();
     if (nullptr != p) {
@@ -362,6 +364,7 @@ void DiagUploadHandler::slaveFileTransferExitRes(Message& msg)
         // ToDo Error handler
     }
     auto pr = safeMapAt(msg.getSeqId());
+    (std::get<Promise<UDS_37_RequestingtoExitDownloadingModeAck>>(pr)).set_value(udsExitModeAck);
     #if 0
     Promise<UDS_37_RequestingtoExitDownloadingModeAck>* const p = pr.get<Promise<UDS_37_RequestingtoExitDownloadingModeAck>>();
     if (nullptr != p) {
