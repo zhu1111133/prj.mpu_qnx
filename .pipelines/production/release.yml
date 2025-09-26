@@ -83,7 +83,7 @@ stages:
 
           - script: |
               OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/output"
-              BUILD_OUTPUT="$$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product"
+              BUILD_OUTPUT="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product"
 
               echo "Checking if BUILD_OUTPUT exists: $BUILD_OUTPUT"
               ls -lah "$(dirname "$BUILD_OUTPUT")"  # List parent directory for debugging
