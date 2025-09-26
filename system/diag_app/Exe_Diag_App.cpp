@@ -301,98 +301,6 @@ static void *ipc_rx_pthread(void *argv)
     return NULL;
 }
 
-// static void *ipc_tx_pthread(void *argv)
-// {
-//     int ret;
-//     ipcfhal_chan_t ipcf_ch;
-//     const char *json_path = g_ctx.ipcfhal_config;
-//     th_arg_t* arg = (th_arg_t*)argv;
-//     uint8_t tx_data[100] = {0};
-//     uint32_t fail_cnt = 0u;
-//     const useconds_t sleep_time = 1000000;   // 1 second
-//     uint32_t test_mode_value = 1; t
-
-//     printf("Thread[%d] started\n", arg->num);
-
-//     // Initialize socket for ioctl
-//     int fd = socket(AF_INET, SOCK_DGRAM, 0);
-//     if (fd < 0) {
-//         perror("socket");
-//         printf("Thread[%d] Failed to create socket for ioctl\n", arg->num);
-//         arg->is_running = false;
-//         return NULL;
-//     }
-
-//     ret = hb_ipcfhal_getchan_byjson(arg->device, &ipcf_ch, json_path);
-//     if (ret < 0) {
-//         printf("Thread[%d] Channel[%s] failed with hb_ipcfhal_getchan_byjson!\n", arg->num, arg->device);
-//         close(fd);
-//         arg->is_running = false;
-//         return NULL;
-//     }
-
-//     ret = hb_ipcfhal_init(&ipcf_ch);
-//     if (ret < 0) {
-//         printf("Thread[%d] Channel[%s] failed with hb_ipcfhal_init!\n", arg->num, arg->device);
-//         hb_ipcfhal_deinit(&ipcf_ch);
-//         close(fd);
-//         arg->is_running = false;
-//         return NULL;
-//     }
-
-//     ret = hb_ipcfhal_config(&ipcf_ch);
-//     if (ret < 0) {
-//         printf("Thread[%d] Channel[%s] failed with hb_ipcfhal_config!\n", arg->num, arg->device);
-//         hb_ipcfhal_deinit(&ipcf_ch);
-//         close(fd);
-//         arg->is_running = false;
-//         return NULL;
-//     }
-
-//     // Set test mode once at the beginning
-//     int set_ret = set_test_mode(fd, test_mode_value);
-//     if (set_ret < 0) {
-//         printf("Thread[%d] Failed to set test mode: %d\n", arg->num, set_ret);
-//         snprintf((char*)tx_data, sizeof(tx_data), "TestModeSetError:%d", set_ret);
-//         hb_ipcfhal_send(tx_data, strlen((char*)tx_data), &ipcf_ch);
-//     } else {
-//         printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, test_mode_value);
-//     }
-
-//     while (g_thread_running) {
-//         uint32_t link_status = 0;
-//         int link_status_ret;
-
-//         // Read link status
-//         link_status_ret = read_link_status(fd, &link_status);
-
-//         // Format the status message
-//         if (link_status_ret < 0) {
-//             snprintf((char*)tx_data, sizeof(tx_data), "LinkStatusError:%d", link_status_ret);
-//         } else {
-//             snprintf((char*)tx_data, sizeof(tx_data), "TestMode:%u, LinkStatus:%u", 
-//                      test_mode_value, link_status);
-//         }
-
-//         ret = hb_ipcfhal_send(tx_data, strlen((char*)tx_data), &ipcf_ch);
-//         if (ret < 0) {
-//             printf("tx send failed, ret = %d\n", ret);
-//             fail_cnt++;
-//         } else {
-//             printf("Sent: %s\n", tx_data);
-//         }
-
-//         memset(tx_data, 0, sizeof(tx_data));
-//         usleep(sleep_time);
-//     }
-
-//     close(fd);
-//     hb_ipcfhal_deinit(&ipcf_ch);
-//     arg->is_running = false;
-//     printf("Thread[%d] TX finished, fail_cnt=%u\n", arg->num, fail_cnt);
-//     return NULL;
-// }
-
 static void *ipc_tx_pthread(void *argv)
 {
     int ret;
@@ -614,7 +522,7 @@ namespace Executable
         Executable::stopMain = true;
     }
 } // namespace Executable
-
+#ifdef DVTEST
 int main(int argc, char **argv)
 {
     std::ignore = argc;
@@ -675,3 +583,60 @@ int main(int argc, char **argv)
 
     return EXIT_SUCCESS;
 }
+#else
+
+int main(int argc, char **argv)
+{
+    std::ignore = argc;
+    std::ignore = argv;
+
+    ara::core::Result<void> rt{ara::core::Initialize()};
+    if (rt.HasValue() == false)
+    {
+        fprintf(stderr, "[ERROR] Failed to initialize AUTOSAR middleware\n");
+        ara::core::ErrorCode ec{rt.Error()};
+        return EXIT_FAILURE;
+    }
+    
+    auto signal_ret = std::signal(SIGINT, &Executable::signalHandler);
+    if (signal_ret == SIG_ERR)
+    {
+        fprintf(stderr, "[ERROR] Failed to register SIGINT handler\n");
+        return EXIT_FAILURE;
+    }
+    signal_ret = std::signal(SIGTERM, &Executable::signalHandler);
+    if (signal_ret == SIG_ERR)
+    {
+        fprintf(stderr, "[ERROR] Failed to register SIGTERM handler\n");
+        return EXIT_FAILURE;
+    }
+    
+    Executable::App app(Executable::COMPONENT_CONTEXT);
+    app.Init();
+
+    ara::exec::ExecutionClient exec_client;
+    auto ret = exec_client.ReportExecutionState(ara::exec::ExecutionState::kRunning);
+    if (!ret)
+    {
+        fprintf(stderr, "[ERROR] Failed to report running state\n");
+        ara::core::Deinitialize();
+        return EXIT_FAILURE;
+    }
+
+    while (Executable::stopMain == false)
+    {
+        app.Run();
+        std::this_thread::sleep_for(std::chrono::seconds(5));
+    }
+
+    printf("[INFO] Application shutting down\n");
+    auto deinit_ret = ara::core::Deinitialize();
+    if (deinit_ret.HasValue() == false)
+    {
+        fprintf(stderr, "[ERROR] Failed to Deinitialize\n");
+        return EXIT_FAILURE;
+    }
+
+    return EXIT_SUCCESS;
+}
+#endif
