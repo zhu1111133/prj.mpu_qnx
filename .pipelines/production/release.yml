@@ -53,6 +53,7 @@ stages:
       - job: build_job
         displayName: 'Run build script'
         pool: vmss-ubuntu-mpc4fw-large
+        container: default_image
         steps:
           - checkout: self
             lfs: true
