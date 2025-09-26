@@ -86,7 +86,7 @@ static void signalHandler(std::int32_t signal)
 }
 }  // namespace Executable
 
-//using bosch::bsw::otaclient::BootChainProvider;
+using bosch::bsw::otaclient::BootChainProvider;
 using bosch::bsw::otaclient::ComponentParameterRef;
 using bosch::bsw::otaclient::ComponentsManager;
 //using bosch::bsw::otaclient::DaProvider;
@@ -191,7 +191,7 @@ int main(int argc, char* argv[])
             Log_Info(logger) << "start components ...";
             /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
             componentsManager->start(
-                std::make_unique<FunctionManager>(parameterRef, std::make_unique<Event>(EventId::EventFunctionManager))
+                std::make_unique<FunctionManager>(parameterRef, std::make_unique<Event>(EventId::EventFunctionManager)),
                 //std::make_shared<DiagProvider>(parameterRef, std::make_unique<Event>(EventId::EventDiagProvider)),
                 //std::make_shared<DaProvider>(parameterRef, std::make_unique<Event>(EventId::EventDaProvider)),
                 //std::make_unique<StmRequester>(parameterRef, std::make_unique<Event>(EventId::EventStmRequester)),
@@ -202,7 +202,7 @@ int main(int argc, char* argv[])
                 //std::make_unique<VsmRequester>(parameterRef, std::make_unique<Event>(EventId::EventVsmRequester)),
                 //std::make_unique<DiagRequester>(parameterRef, std::make_unique<Event>(EventId::EventDiagRequester)),
                 //std::make_unique<SecurityRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecurityRequester)),
-                //std::make_unique<BootChainProvider>(parameterRef, std::make_unique<Event>(EventId::EventBootChainProvider))
+                std::make_unique<BootChainProvider>(parameterRef, std::make_unique<Event>(EventId::EventBootChainProvider))
                 );
 
             std::ignore = sleep(3);

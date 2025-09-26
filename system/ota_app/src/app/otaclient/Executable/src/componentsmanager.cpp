@@ -34,7 +34,7 @@ ComponentsManager::ComponentsManager(std::unique_ptr<ara::exec::ExecutionClient>
     Log_Debug(m_paraRef.log) << "create ComponentsManager";
 }
 /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
-void ComponentsManager::start(FunctionManager::Ptr functionManager
+void ComponentsManager::start(FunctionManager::Ptr functionManager,
                               //DiagProvider::Ptr diagProvider,
                               //DaProvider::Ptr daProvider,
                               //StmRequester::Ptr stmRequester,
@@ -45,7 +45,7 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager
                               //VsmRequester::Ptr vsmRequester,
                               //DiagRequester::Ptr diagRequester,
                               //SecurityRequester::Ptr securityRequester,
-                              //BootChainProvider::Ptr bootChainProvider
+                              BootChainProvider::Ptr bootChainProvider
                               )
 {
     Log_Info(m_paraRef.log) << "ComponentsManager::start";
@@ -60,7 +60,7 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager
     //m_vsmRequester = std::move(vsmRequester);
     //m_diagRequester = std::move(diagRequester);
     //m_securityRequester = std::move(securityRequester);
-    //m_bootChainProvider = std::move(bootChainProvider);
+    m_bootChainProvider = std::move(bootChainProvider);
 
     // In DOIP upgrade, after the clone finished, system would be restarted, due to the probability that rb-dm starts before otaclient,
     // when the tester queries the upgrade result through rb-dm, since diag provider has not yet offered the service, rb-dm gives negative feedback to the tester,

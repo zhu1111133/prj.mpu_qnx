@@ -20,6 +20,11 @@
 #ifndef BOOTCHAINPROVIDER_HPP
 #define BOOTCHAINPROVIDER_HPP
 
+#define fseeko64 fseeko
+#define ftello64 ftello
+#define fopen64 fopen
+#define __EXT_LF64SRC
+
 #include "typesdefine.hpp"
 #include "eventservice.hpp"
 #include "componentParameterRef.hpp"
