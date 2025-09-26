@@ -49,13 +49,6 @@ steps:
       LOG_COMBINE_SCRIPT: $(Build.Repository.LocalPath)/.pipelines/lib/custom/jobs/build/combine_build_logs.sh
       COMPILE_COMMANDS_COMBINE_SCRIPT: $(Build.Repository.LocalPath)/.pipelines/lib/custom/jobs/build/combine_compile_commands.sh
 
-  - script: |
-      set -exo pipefail
-      echo check LOG_COMBINE_SCRIPT and COMPILE_COMMANDS_COMBINE_SCRIPT
-      echo $(COMPILE_COMMANDS_COMBINE_SCRIPT)
-      echo $(LOG_COMBINE_SCRIPT)
-    displayName: Setup combine script environment
-
   - ${{ if eq(parameters.USE_ONPREM_AGENT, false) }}:
     - script: |
         sudo sed -i "s|3059@rb-lic-covlicd.de.bosch.com,3059@rb-lic-covlicd-cloud.bosch.tech|3059@rb-lic-covlicd-cloud.bosch.tech|g" "/opt/Synopsys/Coverity-2025.06/bin/license.config"
