@@ -223,7 +223,7 @@ bool ReadFromDatabase(const ara::core::StringView database, ara::core::StringVie
 
 namespace Executable
 {
-	static const ara::core::StringView COMPONENT_CONTEXT(ara::core::StringView("persistency_manager/app"));
+	static const ara::core::StringView COMPONENT_CONTEXT(ara::core::StringView("persistency_app/app"));
 	static volatile std::atomic<bool> stopMain{false};
 
 	class PersistencyApp
@@ -237,7 +237,7 @@ namespace Executable
 
 		void Init() const
 		{
-			std::cout << "[INFO] Initializing Persistency_manager application" << std::endl;
+			std::cout << "[INFO] Initializing persistency_app application" << std::endl;
 		}
 
 		void Run()

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.13)
-set(EXE_APP_NAME "persistency_manager")
+set(EXE_APP_NAME "persistency_app")
 set(PROJECT_NAME ${EXE_APP_NAME})
 project(${PROJECT_NAME} LANGUAGES CXX)
 
@@ -26,7 +26,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
 
 
 install(TARGETS ${PROJECT_NAME} 
-    DESTINATION /${INSTALL_PATH}/opt/app/persistency_manager/bin
+    DESTINATION /${INSTALL_PATH}/opt/app/persistency_app/bin
     COMPONENT ${PROJECT_NAME}  
     PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE
 )

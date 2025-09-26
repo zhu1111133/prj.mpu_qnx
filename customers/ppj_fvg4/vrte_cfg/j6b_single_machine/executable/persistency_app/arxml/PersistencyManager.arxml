@@ -96,7 +96,7 @@
           <MAX-NUMBER-OF-FILES>5</MAX-NUMBER-OF-FILES>
         </PERSISTENCY-FILE-STORAGE-INTERFACE>
         <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
-          <SHORT-NAME>Persistency_Manager</SHORT-NAME>
+          <SHORT-NAME>persistency_app</SHORT-NAME>
           <PORTS>
             <PR-PORT-PROTOTYPE>
               <SHORT-NAME>DB1_R_PORT</SHORT-NAME>

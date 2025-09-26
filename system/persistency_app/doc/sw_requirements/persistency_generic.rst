@@ -3,10 +3,10 @@
 PERSISTENCY Software Requirements
 =================================
 
-The following chapter describes all requirements for `persistency_manager`.
+The following chapter describes all requirements for `persistency_app`.
 
-.. req-sw:: Functionality of persistency_manager - Persistency reading and writing Key Value or File Storage.
-   :id: REQ_SW_FV_IF_PDM_GENERIC_01
+.. req-sw:: Functionality of persistency_app - Persistency reading and writing Key Value or File Storage.
+   :id: REQ_SW_PERSISTENCY_GENERIC_01
    :da_safety_integrity: ASIL B
    :derives:
    :da_general_comment: No
@@ -19,7 +19,7 @@ The following chapter describes all requirements for `persistency_manager`.
    The software shall provide an API framework for MPU application software components to trigger read or write operations via Key-Value or File Storage in the configured location, as defined by the persistency deployment
 
 .. req-sw:: Reading All Data Items During Startup
-   :id: REQ_SW_FV_IF_PDM_GENERIC_02
+   :id: REQ_SW_PERSISTENCY_GENERIC_02
    :da_safety_integrity: ASIL B
    :derives:
    :da_general_comment: 
@@ -32,7 +32,7 @@ The following chapter describes all requirements for `persistency_manager`.
    During startup, the persistency module shall read and update all Key-Value or File Storage items in the configured location, as defined by the persistency deployment
 
 .. req-sw:: The Persistency data shall be retained during power cycles
-   :id: REQ_SW_FV_IF_PDM_GENERIC_03
+   :id: REQ_SW_PERSISTENCY_GENERIC_03
    :da_safety_integrity: ASIL B
    :derives:
    :da_general_comment: 
