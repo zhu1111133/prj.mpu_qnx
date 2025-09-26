@@ -194,20 +194,20 @@ static void send_tx_data(char* data)
        // flag =0;
     }
 
-      printf(" Data = %d, size = %d \n", tx_data[0], strlen((char*)tx_data));
+   //   printf(" Data = %d, size = %d \n", tx_data[0], strlen((char*)tx_data));
      }
 
-     printf(" Channel = %d\n", ipcf_ch.id);
+   //  printf(" Channel = %d\n", ipcf_ch.id);
 
      ipcfhal_chan_t ipcf_ch1;
      ipcf_ch1.id=3;
 
     ret = ipcfhal_send(&ipcf_ch, tx_data, strlen((char*)tx_data));
     if (ret < 0) {
-        printf(" TX send failed, ret = %d\n", ret);
+      //  printf(" TX send failed, ret = %d\n", ret);
               //  fail_cnt++;
             } else {
-                printf(" Sent: %s\n", tx_data);
+              //  printf(" Sent: %s\n", tx_data);
             }
 }
 
@@ -299,7 +299,7 @@ int main(int argc, char **argv)
       //  send_tx_data("LS:1");
       //  flag = 0;
         //printf("OTA: Process is running...\n");
-			sleep(1); // Prints status every 5 seconds
+			//sleep(1); // Prints status every 5 seconds
    // }
     Executable::App app(Executable::COMPONENT_CONTEXT);
     app.Init();
@@ -317,8 +317,8 @@ int main(int argc, char **argv)
     // Main loop
     while (Executable::stopMain == false)
     {
-       app.Run();
-       std::this_thread::sleep_for(std::chrono::seconds(200)); // Using 1 second interval for simplicity
+        app.Run();
+       // std::this_thread::sleep_for(std::chrono::seconds(200)); // Using 1 second interval for simplicity
     }
 
     // Cleanup
