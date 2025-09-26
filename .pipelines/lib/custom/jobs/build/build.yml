@@ -42,7 +42,7 @@ steps:
 - bash: |
     set -exo pipefail
     # Combine all compile_commands.json files into one using the script
-    $(COMPILE_COMMANDS_COMBINE_SCRIPT) '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages' '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compile_commands_combined.json'
+    $(COMPILE_COMMANDS_COMBINE_SCRIPT) $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compile_commands_combined.json
   displayName: Combine all compile_commands.json files inside boschadpter into one for coverity
   continueOnError: true
 
