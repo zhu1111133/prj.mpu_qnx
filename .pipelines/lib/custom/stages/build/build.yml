@@ -40,7 +40,7 @@ stages:
         steps:
           - checkout: self
             clean: true
-            lfs: true
+            #lfs: true
             path: $(code_repo_name)
             displayName: "Checkout Repository with Git LFS"
 
