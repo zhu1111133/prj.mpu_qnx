@@ -119,7 +119,7 @@ void DiagDeleteHandler::slaveFileTransferDeleteRes(Message& msg)
         // ToDo Error handler
     }
     auto pr = safeMapAt(msg.getSeqId());
-   //(std::get<Promise<UDS_38_RequestingtoTransferFileAck>>(pr)).set_value(udsDeleteFileAck);
+   (std::get<Promise<UDS_38_RequestingtoTransferFileAck>>(pr)).set_value(udsDeleteFileAck);
     #if 0
     if (nullptr != pr) {
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */ 
