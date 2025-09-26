@@ -223,7 +223,7 @@ def requirement_link_check(jira_user, jira_password, branch):
             else:
                 status = f'The requirement linked to {issue_id} is '
                 for item in json_req_data:
-                    if "https://codey.playbook.bosch.tech/mpc4-mcu-bsw" in item['object']['url']:
+                    if "https://codey.playbook.bosch.tech/mpc4-mpu-qnx" in item['object']['url']:
                         logging.info('The requirement linked to %s is', issue_id)
                         logging.info(item['object']['url'])
                         logging.info(item['object']['title'])
