@@ -8,8 +8,8 @@ PRJ_DIR=$(git rev-parse --show-toplevel)
 # Set number of concurrent processes used when building a project
 export CMAKE_BUILD_PARALLEL_LEVEL=4
 
-variants=("variant_a" "variant_b")
-profiles=("ut_gcc_variant_a_Release" "ut_gcc_variant_b_Release")
+variants=("variant_a" "variant_b" "system_test")
+profiles=("ut_gcc_variant_a_Release" "ut_gcc_variant_b_Release" "ut_gcc_variant_a_Release")
 
 # Cleanup build folder
 for variant in "${variants[@]}"; do
