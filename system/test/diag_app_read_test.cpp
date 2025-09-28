@@ -3,16 +3,12 @@
 #include <future>
 
 using namespace diagapp;
-
-// Mock MetaInfo and CancellationHandler since they are not used
 namespace ara {
 namespace diag {
     struct MetaInfo {};
     struct CancellationHandler {};
-} // namespace diag
-} // namespace ara
-
-// Test fixture for MyReadWrite
+}
+}
 class MyReadWriteTest : public ::testing::Test {
 protected:
     std::unique_ptr<MyReadWrite> myReadWrite;
