@@ -1,48 +1,29 @@
-// Copyright (c) 2024 ETAS Ltd.
-// This software release is preview software and not a released  product
-// version. It is provided to you for evaluation and testing purposes.
-// You are hereby granted a non-transferable, non-sublicenseable,
-// temporary right to use the preview software release for the
-// aforementioned purpose only. You are prohibited from using the
-// results generated during evaluation and/or testing in applications
-// without the benefit of your own quality assurance testing, and are
-// likewise barred from forwarding the said resultsto third parties for
-// applications. In the event that you deploy the preview software for
-// testing a series production product, you shall be responsible to
-// verify the results with the use of series products in each case and
-// with suitable scope.
-// You are prohibited from distributing, modifying and/or adapting,
-// reverse assembling or reverse compiling the preview software,  or to
-// translate it by any other means. You are only entitled to make copies
-// of the preview software as may be required for reasonable and
-// sufficient evaluation and/or testing.
-// ETAS shall retain all rights and title in the preview software and
-// documentation (including but not limited to copyright, patents,
-// trademarks and other intellectual property rights).
-// You have consented to provide ETAS with feedback regarding the use of
-// preview software, in particular with respect to new features in a
-// manner suitably clear and comprehensible to ETAS.
-// THIS PREVIEW SOFTWARE IS PROVIDED "AS IS" WITHOUT ANY EXPRESS OR
-// IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
-// WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
-// IN NO EVENT SHALL ETAS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
-// ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR
-// TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
-// THE USE OF THIS PREVIEW SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY
-// OF SUCH DAMAGE, EXCEPT AS EXPRESSLY REQUIRED BY MANDATORY LAW.
+/// ==============================================================================
+/// C O P Y R I G H T
+/// ------------------------------------------------------------------------------
+/// Copyright (c) 2025 by Robert Bosch GmbH. All rights reserved.
+///
+/// The reproduction, distribution and utilization of this file as
+/// well as the communication of its contents to others without express
+/// authorization is prohibited. Offenders will be held liable for the
+/// payment of damages. All rights reserved in the event of the grant
+/// of a patent, utility model or design.
+/// ==============================================================================
 
-#include <ara/log/logger.h>
-//#include <ara/per/file_storage.h>
-//#include <ara/per/key_value_storage.h>
+/// @file         src/app/otaclient/Executable/src/Exe_OTAClient.cpp
+/// @brief
+/// @copyright    Robert Bosch GmbH 2025
+/// @author       
+/// @version
+/// @remarks
 
+#include <algorithm>
 #include <chrono>
-#include <thread>
-#include <cstdlib>
 #include <iostream>
-#include <stdlib.h>
+#include <thread>
+/* PRQA S 1034 EOF #RB_DEVIATION_PJ-W3_qacpp_1034 */
+/* PRQA S 5187 EOF #RB_DEVIATION_PJ-W3_ascm_5187 */
+#include <csignal>
 #include <unistd.h>
 
 #include <ara/runtime.h> /*PRQA S 1012 ++*/
@@ -71,7 +52,6 @@
 //#include "vsmrequester.hpp"
 //#include "diagprovider.hpp"
 
-//using namespace ara::per;
 
 namespace Executable
 {
@@ -123,6 +103,8 @@ using bosch::bsw::String;
 using bosch::bsw::UInt16;
 using bosch::bsw::UInt32;
 
+// PRQA S 1510 EOF # RB_DEVIATION_PJ-W3_rcma_1510
+// PRQA S 2427 EOF # RB_DEVIATION_PJ-W3_qacpp_2427
 int main(int argc, char* argv[])
 {
     try {
@@ -134,8 +116,8 @@ int main(int argc, char* argv[])
         const std::string APP_NAME{"/ota_client"};  // unique identifier
 
         /* PRQA S 5022 EOF #RB_DEVIATION_PJ-W3_certcppcm_5022 */
-        std::ignore = signal(SIGINT, &Executable::signalHandler);
-        std::ignore = signal(SIGTERM, &Executable::signalHandler);
+        std::ignore = std::signal(SIGINT, &Executable::signalHandler);
+        std::ignore = std::signal(SIGTERM, &Executable::signalHandler);
 
         const ara::core::Result<void> rt{ara::core::Initialize()};
 

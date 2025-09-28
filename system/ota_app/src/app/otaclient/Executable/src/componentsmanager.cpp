@@ -90,7 +90,7 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
     //m_vsmRequester->start();
     //m_diagRequester->start();
     //m_securityRequester->start();
-    //m_bootChainProvider->start();
+    m_bootChainProvider->start();
     //// the last one, for waiting UCMM ready for service
     //m_stmRequester->start();
 }
@@ -102,7 +102,7 @@ bool ComponentsManager::reportExecutionState(ara::exec::ExecutionState state) co
 
 void ComponentsManager::stop() const
 {
-    //m_bootChainProvider->stop();
+    m_bootChainProvider->stop();
     //m_diagRequester->stop();
     //m_vsmRequester->stop();
     //m_vdaRequester->stop();

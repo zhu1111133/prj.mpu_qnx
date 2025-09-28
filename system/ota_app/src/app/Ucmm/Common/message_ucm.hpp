@@ -25,9 +25,8 @@
 #include "message.hpp"
 #include "typesdefine.hpp"
 #include "messageinfo.hpp"
-///home/xbe3szh/mnt/ws/system/swupdate/src/app/Ucmm/Common/aratypes.hpp
-//#include "aratypes.hpp"
 #include "aratypes.hpp"
+
 namespace bosch
 {
 namespace bsw

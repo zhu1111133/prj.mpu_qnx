@@ -76,7 +76,6 @@ if (ENABLE_QNX)
             c socket
             slog2parse
     )
-    find_package(exm-executionclient-lib REQUIRED)
 else(ENABLE_QNX)
     target_link_libraries(${TARGET_NAME}
             PRIVATE

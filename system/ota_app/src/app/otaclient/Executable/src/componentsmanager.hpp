@@ -45,7 +45,7 @@ namespace bsw
 {
 namespace otaclient
 {
-//using bosch::bsw::swupdate::log::Logger;
+using bosch::bsw::swupdate::log::Logger;
 
 class ComponentsManager
 {

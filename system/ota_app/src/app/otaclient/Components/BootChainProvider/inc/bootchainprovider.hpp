@@ -20,11 +20,6 @@
 #ifndef BOOTCHAINPROVIDER_HPP
 #define BOOTCHAINPROVIDER_HPP
 
-#define fseeko64 fseeko
-#define ftello64 ftello
-#define fopen64 fopen
-#define __EXT_LF64SRC
-
 #include "typesdefine.hpp"
 #include "eventservice.hpp"
 #include "componentParameterRef.hpp"
@@ -49,7 +44,7 @@ constexpr UInt8 BootChain_INVALID_ID = 64;
 class BootChainProvider : public EventService, public std::enable_shared_from_this<BootChainProvider>
 {
 public:
-    // using DoPromiseType = ara::core::Variant<Promise<void>>;  /// using ara::core::Variant
+    using DoPromiseType = ara::core::Variant<Promise<void>>;  /// using ara::core::Variant
 
     using Ptr = std::unique_ptr<BootChainProvider>;
 

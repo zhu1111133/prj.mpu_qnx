@@ -43,6 +43,7 @@ configure_file(
 ################################################################################
 file(GLOB COMPONENT_SRC_LIST ./src/*.cpp ./inc/*.hpp ./inc/*.h)
 
+
 include_directories(${PROJECT_BINARY_DIR}/inc/)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/inc/)
 
@@ -75,7 +76,6 @@ if (ENABLE_QNX)
             PRIVATE
             c socket
     )
-    find_package(exm-executionclient-lib REQUIRED)
 else(ENABLE_QNX)
     target_link_libraries(${TARGET_NAME}
             PRIVATE

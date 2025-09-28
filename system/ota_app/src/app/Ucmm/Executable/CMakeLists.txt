@@ -67,12 +67,12 @@ link_and_include_utility(${TARGET_NAME})
 target_include_directories(${TARGET_NAME} PRIVATE "${CMAKE_BINARY_DIR}/gen/")
 
 ########   FINDING NEEDED PACKAGES ABOVE  #######
+
 if (ENABLE_QNX)
     target_link_libraries(${TARGET_NAME}
             PRIVATE
             c socket
     )
-    find_package(exm-executionclient-lib REQUIRED)
 else(ENABLE_QNX)
     target_link_libraries(${TARGET_NAME}
             PRIVATE
