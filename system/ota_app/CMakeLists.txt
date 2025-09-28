@@ -85,7 +85,7 @@ include(${PROJ_ROOT}/cmake/Horizon-Config.cmake)
 ################################################################################
 ## Extract Git SHA
 ################################################################################
-IF (EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/.git)
+IF (EXISTS ${PROJ_ROOT}/../../.git)
     FIND_PACKAGE(Git)
     IF (GIT_FOUND)
         EXECUTE_PROCESS(
@@ -99,7 +99,7 @@ IF (EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/.git)
         SET(GIT_COMMIT_HASH 0)
         MESSAGE(STATUS "Git version not found, GIT_COMMIT_HASH set to 0")
     ENDIF (GIT_FOUND)
-ENDIF (EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/.git)
+ENDIF (EXISTS ${PROJ_ROOT}/../../.git)
 
 ################################################################################
 ## platform os specific
