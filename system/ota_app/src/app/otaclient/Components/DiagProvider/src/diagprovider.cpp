@@ -576,14 +576,14 @@ void DiagProvider::diagGetActiveBootChainRes(Message& msg)
     #endif
 }
 
-void DiagProvider::safeMapEmplace(SeqId seqId, DiagProvider::DoPromiseType&& pr)
+void DiagProvider::safeMapEmplace(SeqId seqId, DiagProvider::DoPromiseType1&& pr)
 {
     Log_Trace(m_paraRef.log) << "safeMapEmplace:" << seqId;
     const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
     std::ignore = m_promiseMap.emplace(seqId, std::move(pr));
 }
-DiagProvider::DoPromiseType&& DiagProvider::safeMapAt(SeqId seqId)
+DiagProvider::DoPromiseType1&& DiagProvider::safeMapAt(SeqId seqId)
 {
     Log_Trace(m_paraRef.log) << "safeMapAt:" << seqId;
     const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
