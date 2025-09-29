@@ -393,7 +393,7 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
     // else {
     // }
     auto pr = safeMapAt(msg.getSeqId());
-   // (std::get<Promise<RID_DD03_VersionInstallationStartAck>>(pr)).set_value(ridDd03VersionInstallationStartAck);
+    (std::get<Promise<RID_DD03_VersionInstallationStartAck>>(pr)).set_value(ridDd03VersionInstallationStartAck);
     #if 0
     Promise<RID_DD03_VersionInstallationStartAck>* const p = pr.get<Promise<RID_DD03_VersionInstallationStartAck>>();
     if (nullptr != p) {
@@ -487,7 +487,7 @@ void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
 
             const RID_DD02_SecuritySignatureVerifyStartAck dd02SecuritySignatureVerifyStartAck{type};
             auto pr = safeMapAt(msg.getSeqId());
-          //  (std::get<Promise<RID_DD02_SecuritySignatureVerifyStartAck>>(pr)).set_value(dd02SecuritySignatureVerifyStartAck);
+            (std::get<Promise<RID_DD02_SecuritySignatureVerifyStartAck>>(pr)).set_value(dd02SecuritySignatureVerifyStartAck);
             #if 0
             Promise<RID_DD02_SecuritySignatureVerifyStartAck>* const p = pr.get<Promise<RID_DD02_SecuritySignatureVerifyStartAck>>();
             if (nullptr != p) {
@@ -522,7 +522,7 @@ Future<DiagGetActiveBootChainOutput> DiagProvider::diagGetActiveBootChainReq()
     if (result_type::timeout == f.wait_for(std::chrono::seconds(5))) {
         const DiagGetActiveBootChainOutput out{};
         auto pr = safeMapAt(id);
-        //(std::get<Promise<DiagGetActiveBootChainOutput>>(pr)).set_value(out);
+        (std::get<Promise<DiagGetActiveBootChainOutput>>(pr)).set_value(out);
        
         #if 0        
         Promise<DiagGetActiveBootChainOutput>* const outputPtr = pr.get<Promise<DiagGetActiveBootChainOutput>>();
@@ -562,7 +562,7 @@ void DiagProvider::diagGetActiveBootChainRes(Message& msg)
     }
 
     auto pr = safeMapAt(msg.getSeqId());
-  //  (std::get<Promise<DiagGetActiveBootChainOutput>>(pr)).set_value(out);
+    (std::get<Promise<DiagGetActiveBootChainOutput>>(pr)).set_value(out);
     #if 0
     Promise<DiagGetActiveBootChainOutput>* const p = pr.get<Promise<DiagGetActiveBootChainOutput>>();
     if (nullptr != p) {
