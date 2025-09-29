@@ -1,4 +1,5 @@
 #!/bin/bash
+#adding this print to create PR and build container.
 
 # When unexpected situations occur during script execution, exit immediately to avoid errors being ignored and incorrect final results
 set -e
