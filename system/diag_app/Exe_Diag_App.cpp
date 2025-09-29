@@ -525,7 +525,7 @@ namespace Executable
 #ifdef DV_TEST
 int main(int argc, char **argv)
 {
-    std::ignore = argc;
+    std::igno re = argc;
     std::ignore = argv;
 
     ara::core::Result<void> rt{ara::core::Initialize()};
