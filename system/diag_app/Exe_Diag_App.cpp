@@ -522,7 +522,7 @@ namespace Executable
         Executable::stopMain = true;
     }
 } // namespace Executable
-#ifdef DVTEST
+#ifdef DV_TEST
 int main(int argc, char **argv)
 {
     std::ignore = argc;
