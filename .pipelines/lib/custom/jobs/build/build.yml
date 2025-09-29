@@ -48,7 +48,7 @@ steps:
       ls -la $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/.ccache
     fi
     if [ "${{ parameters.VARIANT.build.dv }}" = "true" ]; then
-      $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }} -d true
+      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true
     else
       $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
     fi

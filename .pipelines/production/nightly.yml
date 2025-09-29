@@ -105,7 +105,7 @@ parameters:
           pool: default_pool
           unittest_variants: ["dummy"]
     
-      - name: ppj_fvg4
+      - name: ppj_fvg4_dv
         build:
           enabled: true
           setup_env: ../../../custom/jobs/build/setup_env_build.yml
