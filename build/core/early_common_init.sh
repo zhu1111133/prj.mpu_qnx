@@ -7,6 +7,7 @@ initialize_parameters()
     MODULE_TYPE="all"
     TARGET_ARCHITECTURE="aarch64"
     BUILD_MODULES_ONLY=false
+    DV_VARIANT=false
 }
 
 init_early_variables()
@@ -23,6 +24,7 @@ print_early_parameters()
     echo "MODULE_TYPE   = $MODULE_TYPE"
     echo "TARGET        = $TARGET_ARCHITECTURE"
     echo "BUILD_MODULES_ONLY = $BUILD_MODULES_ONLY"
+    echo "DV_VARIANT = $DV_VARIANT"
     echo "================================================================"
 }
 

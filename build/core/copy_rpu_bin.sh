@@ -6,8 +6,15 @@ copy_rpu_bin () {
 
     echo "rb_customer name is:$RB_CUSTOMER_NAME"
     echo "customer name is:$CUSTOMER"
+    echo "##########################DV_VARIANT option is: $DV_VARIANT"
+    
+    #choose the customer bin folder
+    if [ "$DV_VARIANT" = "true" ]; then
+        VEHICLE_RPU_BIN_PATH=$(echo "${CUSTOMER}_dv" | tr '[:upper:]' '[:lower:]')
+    else
+        VEHICLE_RPU_BIN_PATH=$(echo "${CUSTOMER}" | tr '[:upper:]' '[:lower:]')
+    fi
 
-    VEHICLE_RPU_BIN_PATH=$(echo "${CUSTOMER}" | tr '[:upper:]' '[:lower:]')
     RPU_BIN_IMAGE_NAME=$(echo "rpu_${CUSTOMER}" | tr '[:upper:]' '[:lower:]')
 
     SOURCE_RPU_APP_BIN_1B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1b.bin"

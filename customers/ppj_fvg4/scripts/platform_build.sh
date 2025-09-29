@@ -10,12 +10,16 @@ platform_setup()
     PF_SDK_ROOT=$ROOT_PATH/chipcode/j6b_sdk
     pushd $PF_SDK_ROOT > /dev/null
     source build_tools/Compiler/qnx800/qnxsdp-env.sh
-    if [ "$BUILD_TYPE"=="$DEBUG" ]; then
+    
+    if [ "$BUILD_TYPE" = "debug" ] && [ "$DV_VARIANT" = "false" ]; then
         make CHIP_DIR=j6 j6b_mpc4_debug_defconfig
-    elif [ "$BUILD_TYPE"=="$REL" ]; then
-        make CHIP_DIR=j6 j6b_release_defconfig
-    elif [ "$BUILD_TYPE"=="$DV_TEST" ]; then
+    elif [ "$BUILD_TYPE" = "debug" ] && [ "$DV_VARIANT" = "true" ]; then
         make CHIP_DIR=j6 j6b_mpc4_dv_debug_defconfig
+    elif [ "$BUILD_TYPE" = "release" ] && [ "$DV_VARIANT" = "false" ]; then
+        make CHIP_DIR=j6 j6b_release_defconfig
+    else
+        echo "Build type or DV test parameter is invalid"
+        echo "BUILD_TYPE: $BUILD_TYPE, DV_VARIANT: $DV_VARIANT"
     fi
 
     sed -i '/^export QTD_ENABLE=.*/c\export QTD_ENABLE="no"' .config
