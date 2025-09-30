@@ -60,7 +60,7 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagDeleteHandler::transferFile(UDS_3
         msgPtr->setFilepath(filePath);
         // send the event
         const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
-        safeMapEmplace(id, std::move(p));
+        safeMapEmplace(id, &p);
         m_providerPtr->getEvent().sendEvent(EventId::EventDiagSlaveRequester, std::move(msgPtr));
         f.wait();
         return f;
@@ -119,9 +119,9 @@ void DiagDeleteHandler::slaveFileTransferDeleteRes(Message& msg)
         // ToDo Error handler
     }
     auto pr = safeMapAt(msg.getSeqId());
-   (std::get<Promise<UDS_38_RequestingtoTransferFileAck>>(pr)).set_value(udsDeleteFileAck);
-    #if 0
-    if (nullptr != pr) {
+    Promise<UDS_38_RequestingtoTransferFileAck>*  p = static_cast< Promise<UDS_38_RequestingtoTransferFileAck>* >(pr);
+
+     if (nullptr != pr) {
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */ 
         pr->set_value(udsDeleteFileAck);
         safeMapErase(msg.getSeqId());
@@ -130,8 +130,7 @@ void DiagDeleteHandler::slaveFileTransferDeleteRes(Message& msg)
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
-    #endif
-  
+     
 }
 
 /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
