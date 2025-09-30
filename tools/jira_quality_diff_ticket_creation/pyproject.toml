@@ -31,6 +31,7 @@ dependencies = [
     "stringlib",
     "tenacity>=8.0",
     "typer>=0.9.0",
+    "tomli",
 ]
 
 [project.optional-dependencies]

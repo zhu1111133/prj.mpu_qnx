@@ -40,7 +40,7 @@ steps:
   - bash: |
       set -exo pipefail
       echo "Install Quality check for JIRA ticket automation package..."
-      pipx install --editable tools/jira_quality_diff_ticket_creation \
+      uv pip install --editable tools/jira_quality_diff_ticket_creation \
         --extra-index-url https://$(technical-user-name-artifactory-02):$(technical-user-token-bdc-artifactory-02)@artifactory-02.boschdevcloud.com/artifactory/api/pypi/dx-pypi-release-virtual/simple \
         --extra-index-url https://$(technical-user-name-artifactory-02):$(technical-user-token-bdc-artifactory-02)@artifactory-02.boschdevcloud.com/artifactory/api/pypi/sofa-pypi-local/simple \
         --extra-index-url https://$(technical-user-name-artifactory-02):$(technical-user-token-bdc-artifactory-02)@artifactory-02.boschdevcloud.com/artifactory/api/pypi/tcc-pypi-remote/simple \
