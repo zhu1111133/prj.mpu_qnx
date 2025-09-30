@@ -1,0 +1,104 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+parameters:
+- name: jira_ticket_automation
+  type: boolean
+  default: false
+
+- name: current_quality_report_path
+  type: string
+
+- name: quality_artifact_name
+  type: string
+
+- name: quality_report_name
+  type: string
+
+- name: qac_min_severity
+  type: number
+  default: 8
+
+- name: warning_min_severity
+  type: number
+  default: 0
+
+- name: project_target
+  type: string
+  default: 'mpc4-bsw'
+
+- name: pipeline_id # can find from azure pipeline 'definitionId', example: https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_build?definitionId=34&_a=summary
+  type: string
+  default: '34'
+
+steps:
+
+  - bash: |
+      set -exo pipefail
+      echo "Install Quality check for JIRA ticket automation package..."
+      python -m pip install --editable tools/jira_quality_diff_ticket_creation \
+        --extra-index-url https://$(technical-user-name-artifactory-02):$(technical-user-token-bdc-artifactory-02)@artifactory-02.boschdevcloud.com/artifactory/api/pypi/dx-pypi-release-virtual/simple \
+        --extra-index-url https://$(technical-user-name-artifactory-02):$(technical-user-token-bdc-artifactory-02)@artifactory-02.boschdevcloud.com/artifactory/api/pypi/sofa-pypi-local/simple \
+        --extra-index-url https://$(technical-user-name-artifactory-02):$(technical-user-token-bdc-artifactory-02)@artifactory-02.boschdevcloud.com/artifactory/api/pypi/tcc-pypi-remote/simple \
+        --no-cache-dir
+    displayName: Install JIRA ticket automation for quality check package
+
+  # Download the quality report artifact from the latest successful Nightly pipeline run
+  - task: DownloadPipelineArtifact@2
+    inputs:
+      buildType: 'current'
+      artifactName: ${{ parameters.quality_artifact_name }}
+      targetPath: '$(Build.Repository.LocalPath)/artifacts/current_report'
+    displayName: "Download current Nightly ${{ parameters.quality_artifact_name }} artifact from Azure Pipeline"
+
+  # Download the quality report artifact from the latest successful Nightly pipeline run
+  - task: DownloadPipelineArtifact@2
+    inputs:
+      buildType: 'specific'
+      project: ${{ parameters.project_target }}
+      definition: ${{ parameters.pipeline_id }}
+      buildVersionToDownload: 'latestFromBranch'
+      branchName: refs/heads/develop
+      allowPartiallySucceededBuilds: true
+      allowFailedBuilds: true
+      artifactName: ${{ parameters.quality_artifact_name }}
+      targetPath: '$(Build.Repository.LocalPath)/artifacts/previous_report'
+    displayName: "Download previous Nightly ${{ parameters.quality_artifact_name }} artifact from Azure Pipeline"
+
+  - bash: |
+      set -exo pipefail
+
+      export APIKEYJIRA=$(technical-user-token-jira)
+
+      echo "Checking quality report diff and create JIRA tickets if there are new issues found..."
+
+      if [[ ${{ parameters.jira_ticket_automation }} = False ]]; then
+
+        check-quality-diff compare_quality_reports \
+          --current_report_path ${{ parameters.current_quality_report_path }} \
+          --previous_report_path $(Build.Repository.LocalPath)/artifacts/previous_report/${{ parameters.quality_report_name }} \
+          --qac_min_severity ${{ parameters.qac_min_severity }} \
+          --warning_min_severity ${{ parameters.warning_min_severity }}
+
+      else
+
+        check-quality-diff compare_and_create_tickets \
+          --current_report_path ${{ parameters.current_quality_report_path }} \
+          --previous_report_path $(Build.Repository.LocalPath)/artifacts/previous_report/${{ parameters.quality_report_name }} \
+          --qac_min_severity ${{ parameters.qac_min_severity }} \
+          --warning_min_severity ${{ parameters.warning_min_severity }}
+
+        echo "jira_ticket_automation option has been set to false. Skipping JIRA automation ticket creation."
+      fi
+    continueOnError: true
+    displayName: "Check quality diff and create JIRA ticket based on result"
+
+  - template: ../../../sofa/jobs/utils/publish_artifacts.yml
+    parameters:
+      artifact_name: quality_diff_${{ parameters.quality_artifact_name }}
+      path: $(Build.Repository.LocalPath)/build/quality_diff_results
+      publish_on_fail: false

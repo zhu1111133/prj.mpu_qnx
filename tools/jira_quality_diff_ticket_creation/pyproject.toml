@@ -1,0 +1,64 @@
+[build-system]
+requires = ["uv_build>=0.7.20,<0.8.0"]
+build-backend = "uv_build"
+
+[project]
+version = "1.0.0"
+name = "jira_quality_diff_ticket_creation"
+description = "Compares SW quality reports diff then create JIRA problem tickets based on the result"
+readme = "README.md"
+authors = [
+    { name = "Truong Chi Hai (MS/EET11)", email = "Hai.TruongChi@vn.bosch.com" },
+]
+requires-python = ">=3.10"
+classifiers = [
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+]
+keywords = ["quality diff check", "JIRA ticket automation"]
+dependencies = [
+    "atlassian-python-api>=3.41.8",
+    "dx-core>=23.05",
+    "fire",
+    "gitpython",
+    "jinja2>=3.0",
+    "pandas",
+    "python-dotenv>=0.20",
+    "pyyaml",
+    "stringlib",
+    "tenacity>=8.0",
+    "typer>=0.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "coverage",
+    "docutils >= 0.18.1",
+    "mypy",
+    "pandas-stubs",
+    "pytest",
+    "ruff",
+    "sphinx >= 5.1.1",
+    "sphinx-rtd-theme",
+    "nox",
+    "types-PyYAML",
+]
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.mypy]
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+
+[project.scripts]
+check-quality-diff = "jira_quality_diff_ticket_creation.check_diff_quality_files:cli"
+create-problem-tickets = "jira_quality_diff_ticket_creation.jira_ticket_creation:cli"
+
+[project.urls]
+repository = "https://github.boschdevcloud.com/mpc4/prj.mcu_bsw"
+documentation = "https://github.boschdevcloud.com/mpc4/prj.mcu_bsw/blob/develop/tools/jira_quality_diff_ticket_creation/README.md"
