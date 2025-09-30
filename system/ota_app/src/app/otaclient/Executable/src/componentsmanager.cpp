@@ -34,18 +34,18 @@ ComponentsManager::ComponentsManager(std::unique_ptr<ara::exec::ExecutionClient>
     Log_Debug(m_paraRef.log) << "create ComponentsManager";
 }
 /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
-void ComponentsManager::start(FunctionManager::Ptr functionManager
+void ComponentsManager::start(FunctionManager::Ptr functionManager,
                               //DiagProvider::Ptr diagProvider,
                               //DaProvider::Ptr daProvider,
                               //StmRequester::Ptr stmRequester,
-                              //UCMMRequester::Ptr ucmmRequester,
+                              UCMMRequester::Ptr ucmmRequester,
                               //VariantRequester::Ptr variantRequester,
                               //VehicleDataRequester::Ptr vehicleDataRequester,
                               //VdaRequester::Ptr vdaRequester,
                               //VsmRequester::Ptr vsmRequester,
                               //DiagRequester::Ptr diagRequester,
                               //SecurityRequester::Ptr securityRequester,
-                              //BootChainProvider::Ptr bootChainProvider
+                              BootChainProvider::Ptr bootChainProvider
                               )
 {
     Log_Info(m_paraRef.log) << "ComponentsManager::start";
@@ -53,14 +53,14 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager
     //m_diagProvider = std::move(diagProvider);
     //m_daProvider = std::move(daProvider);
     //m_stmRequester = std::move(stmRequester);
-    //m_ucmmRequester = std::move(ucmmRequester);
+    m_ucmmRequester = std::move(ucmmRequester);
     //m_variantRequester = std::move(variantRequester);
     //m_vehicleDataRequester = std::move(vehicleDataRequester);
     //m_vdaRequester = std::move(vdaRequester);
     //m_vsmRequester = std::move(vsmRequester);
     //m_diagRequester = std::move(diagRequester);
     //m_securityRequester = std::move(securityRequester);
-    //m_bootChainProvider = std::move(bootChainProvider);
+    m_bootChainProvider = std::move(bootChainProvider);
 
     // In DOIP upgrade, after the clone finished, system would be restarted, due to the probability that rb-dm starts before otaclient,
     // when the tester queries the upgrade result through rb-dm, since diag provider has not yet offered the service, rb-dm gives negative feedback to the tester,
@@ -83,14 +83,14 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager
     }
 
     //m_daProvider->start();
-    //m_ucmmRequester->start();
+    m_ucmmRequester->start();
     //m_variantRequester->start();
     //m_vehicleDataRequester->start();
     //m_vdaRequester->start();
     //m_vsmRequester->start();
     //m_diagRequester->start();
     //m_securityRequester->start();
-    //m_bootChainProvider->start();
+    m_bootChainProvider->start();
     //// the last one, for waiting UCMM ready for service
     //m_stmRequester->start();
 }
@@ -102,13 +102,13 @@ bool ComponentsManager::reportExecutionState(ara::exec::ExecutionState state) co
 
 void ComponentsManager::stop() const
 {
-    //m_bootChainProvider->stop();
+    m_bootChainProvider->stop();
     //m_diagRequester->stop();
     //m_vsmRequester->stop();
     //m_vdaRequester->stop();
     //m_vehicleDataRequester->stop();
     //m_variantRequester->stop();
-    //m_ucmmRequester->stop();
+    m_ucmmRequester->stop();
     //m_stmRequester->stop();
     //m_daProvider->stop();
     //m_diagProvider->stop();

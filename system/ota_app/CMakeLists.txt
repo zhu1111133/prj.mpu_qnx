@@ -24,8 +24,15 @@ option(ENABLE_QNX "Enable QNX" ON)
 option(ENABLE_DOIP "Enable DOIP" OFF)
 option(ENABLE_BUILD_IN_PROJ "ENABLE BUILDIN_PROJ" OFF)
 option(ENABLE_HR_LIB "ENABLE ENABLE_HR_LIB" ON)
+option(ENABLE_OTA_CLONE "ENABLE ENABLE_OTA_CLONE " ON)
 
+if (ENABLE_OTA_CLONE)
+    add_compile_definitions(OTA_CLONE)
+    # target_compile_definitions(your_target PRIVATE OTA_CLONE)
+endif()
 set(TARGET_PLATFORMS_OS "qnx_aarch64")
+
+set(TARGET_ARCHITECTURE "aarch64")
 
 ################################################################################
 ## Setup project
@@ -41,6 +48,19 @@ find_package(exm-executionclient-lib REQUIRED)
 list(APPEND CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")
 include(${PROJ_ROOT}/cmake/Poco-Config.cmake)
 include(${PROJ_ROOT}/cmake/Utility.cmake)
+include(${PROJ_ROOT}/cmake/Horizon-Config.cmake)
+
+
+set(VRTE_SDK_ROOT ${PROJ_ROOT}/../../autosar_adaptive/vrte_qnx/prebuilds/${TARGET_ARCHITECTURE}/sdk/ CACHE STRING "vrte sdk root path")
+set(VRTE_TOOL_ROOT ${PROJ_ROOT}/../../autosar_adaptive/vrte_tool_qnx8/ CACHE STRING "vrte tool path")
+set(ARXML_INTERFACE_ROOT_PATH ${PROJ_ROOT}/src/app/arxml/interfaces/)
+set(ARXML_EXECUTABLE_ROOT_PATH ${PROJ_ROOT}/src/app/arxml/executable/)
+set(ARXML_DEPLOY_ROOT_PATH ${PROJ_ROOT}/src/app/arxml/deployments/)
+
+set(J6B_SDK_PATH ${PROJ_ROOT}/../../chipcode/j6b_sdk)
+set(DRIVE_UPDATE_LIB_DIRS ${PROJ_ROOT}/prebuild/lib/${TARGET_PLATFORMS_OS}/libHBre/)
+set(DRIVE_UPDATE_DEV_LIB_DIRS ${PROJ_ROOT}/prebuild/lib/${TARGET_PLATFORMS_OS}/libHBre/)
+
 
 if(ENABLE_QNX)
     set(COM_VRTE_DIR_NAME "vrte_r2408")
@@ -64,6 +84,10 @@ else(ENABLE_AUTOSAR)
     set(CMAKE_CXX_STANDARD 17)
 endif(ENABLE_AUTOSAR)
 
+
+
+get_filename_component(TOP_PROJECT_DIR ${PROJ_ROOT}/../.. ABSOLUTE)
+
 ################################################################################
 ## Build directories
 ################################################################################
@@ -77,3 +101,17 @@ if (ENABLE_3RDPARTY_POCO)
     add_subdirectory(3rdparty/poco-1.12.4/)
 endif (ENABLE_3RDPARTY_POCO)
 
+set(GEN_SRC "${PROJECT_SOURCE_DIR}/vrte_cfg/gen")
+set(GEN_DST "${CMAKE_BINARY_DIR}/gen")
+
+if(NOT EXISTS ${GEN_DST})
+    file(MAKE_DIRECTORY ${GEN_DST})
+    execute_process(
+        COMMAND ${CMAKE_COMMAND} -E copy_directory ${GEN_SRC} ${GEN_DST}
+        RESULT_VARIABLE COPY_RESULT
+        ERROR_VARIABLE COPY_ERROR
+    )
+    if(NOT COPY_RESULT EQUAL 0)
+        message(FATAL_ERROR "Failed to copy vrte_cfg/gen: ${COPY_ERROR}")
+    endif()
+endif()
