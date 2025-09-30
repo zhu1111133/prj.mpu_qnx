@@ -12,8 +12,8 @@ set(PROJECT_VERSION 0.0.1)
 
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/Common/)
 
-set(COMPONENT_LIST FunctionManager BootChainProvider
-#DaProvider StmRequester UcmmRequester VariantRequester VehicleDataRequester VdaRequester VsmRequester DiagRequester DiagProvider SecurityRequester
+set(COMPONENT_LIST FunctionManager UcmmRequester BootChainProvider
+#DaProvider StmRequester UcmmRequester VariantRequester VehicleDataRequester VdaRequester VsmRequester DiagRequester DiagProvider SecurityRequester BootChainProvider
 )
 
 foreach (COMPONENT ${COMPONENT_LIST})

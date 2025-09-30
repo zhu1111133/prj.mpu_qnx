@@ -10,6 +10,13 @@
 /// of a patent, utility model or design.
 /// ==============================================================================
 
+/// @file         src/app/otaclient/main.cpp
+/// @brief
+/// @copyright    Robert Bosch GmbH 2022
+/// @author       XQU7SGH
+/// @version
+/// @remarks
+
 /// @file         src/app/otaclient/Executable/src/Exe_OTAClient.cpp
 /// @brief
 /// @copyright    Robert Bosch GmbH 2025
@@ -19,6 +26,12 @@
 
 #include <algorithm>
 #include <chrono>
+#include <iostream>
+#include <thread>
+/* PRQA S 1034 EOF #RB_DEVIATION_PJ-W3_qacpp_1034 */
+/* PRQA S 5187 EOF #RB_DEVIATION_PJ-W3_ascm_5187 */
+#include <csignal>
+#include <cstdlib>
 #include <iostream>
 #include <thread>
 /* PRQA S 1034 EOF #RB_DEVIATION_PJ-W3_qacpp_1034 */
@@ -45,7 +58,7 @@
 
 //#include "daprovider.hpp"
 //#include "stmrequester.hpp"
-//#include "ucmmrequester.hpp"
+#include "ucmmrequester.hpp"
 //#include "variantrequester.hpp"
 //#include "vehicledatarequester.hpp"
 //#include "vdarequester.hpp"
@@ -77,7 +90,7 @@ using bosch::bsw::otaclient::FunctionManager;
 using bosch::bsw::otaclient::OtaPersistence;
 //using bosch::bsw::otaclient::SecurityRequester;
 //using bosch::bsw::otaclient::StmRequester;
-//using bosch::bsw::otaclient::UCMMRequester;
+using bosch::bsw::otaclient::UCMMRequester;
 //using bosch::bsw::otaclient::VariantRequester;
 //using bosch::bsw::otaclient::VdaRequester;
 //using bosch::bsw::otaclient::VehicleDataRequester;
@@ -177,7 +190,7 @@ int main(int argc, char* argv[])
                 //std::make_shared<DiagProvider>(parameterRef, std::make_unique<Event>(EventId::EventDiagProvider)),
                 //std::make_shared<DaProvider>(parameterRef, std::make_unique<Event>(EventId::EventDaProvider)),
                 //std::make_unique<StmRequester>(parameterRef, std::make_unique<Event>(EventId::EventStmRequester)),
-                //std::make_unique<UCMMRequester>(parameterRef, std::make_unique<Event>(EventId::EventUcmmRequester), payloadSize),
+                std::make_unique<UCMMRequester>(parameterRef, std::make_unique<Event>(EventId::EventUcmmRequester), payloadSize),
                 //std::make_unique<VariantRequester>(parameterRef, std::make_unique<Event>(EventId::EventVariantRequester)),
                 //std::make_unique<VehicleDataRequester>(parameterRef, std::make_unique<Event>(EventId::EventVehicleDataRequester)),
                 //std::make_unique<VdaRequester>(parameterRef, std::make_unique<Event>(EventId::EventVdaRequester)),

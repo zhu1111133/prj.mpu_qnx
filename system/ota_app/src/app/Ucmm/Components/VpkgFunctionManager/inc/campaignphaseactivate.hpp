@@ -144,7 +144,9 @@ private:
     /// \return true in case human approved and safety state checks are ok; false if not
     bool isSuspended() const
     {
-        return (!m_safeToUpdate || !m_approved);
+    
+        //return (!m_safeToUpdate || !m_approved);
+        return true;
     };
 
     /// \brief Judge whether all the activation steps are done or not.
@@ -219,9 +221,9 @@ private:
     PkgMgr::Ptr m_pkgMgr;
     StsId m_stsId;                    /// variable that holds the current status id
     SeqIdCntMap m_seqIdCntMap{};      /// Map of the number of sequence IDs
-    bool m_approved{false};           /// variable that stores the value of approval from human
+    bool m_approved{true};           /// variable that stores the value of approval from human
     bool m_approval_required{false};  /// variable that stores the value configured in the vehicle package manifest
-    bool m_safeToUpdate{false};       /// variable that stores the value of the safety state
+    bool m_safeToUpdate{true};       /// variable that stores the value of the safety state
     InactiveMap m_inactiveMap{};      /// Map of UCMIdentifierType's that are not active
     SeqId m_activateSeqId;
     swupdate::com::ErrorCode m_activateErrorCode{swupdate::com::ErrorCode::Ok};

@@ -223,16 +223,21 @@ void CampaignPhaseSwp::requestSwPackageList(const Vector<SoftwarePackageName>& x
     if (!m_transferMgr->isStartedTransfer()) {
         Log_Debug(m_paraRef.log) << __FUNCTION__ << __LINE__;
         // request for transferring sw pkgs. Note that we only need approval for transferring all sw pkgs once.
+        //skip the approval check for MPC4
         approveProc(CampaignStateType::kTransferring);
     }
     for (auto& name : xferlist) {
         Log_Debug(m_paraRef.log) << __FUNCTION__ << __LINE__;
         // for parallel scenario, we should check if the software package has been started transferred before registering, otherwise we will request package twice.
-        if (checkNeedRsv(name)) {
+        //skip the driver approve for MPC4
+        //if (checkNeedRsv(name)) {
             Log_Debug(m_paraRef.log) << "register sw " << name;
             m_transferMgr->registerRsv(name);
-        }
+        //}
     }
+    //set system id to working without approval checking for MPC4
+    m_stsId = StsId::kWorking;
+
     if (m_stsId == StsId::kWorking) {
         Log_Debug(m_paraRef.log) << __FUNCTION__ << __LINE__;
         //requestedPackageReq(m_transferMgr->getNextSwName());
@@ -318,7 +323,7 @@ void CampaignPhaseSwp::approveProc(CampaignStateType state)
         safetyConditionsReq(std::move(safetyConditions));
     }
 
-    approvalRequiredReq(m_approval_required);
+    //approvalRequiredReq(m_approval_required);
 }
 bool CampaignPhaseSwp::allStepDoneProc()
 {
@@ -340,6 +345,7 @@ PhaseId CampaignPhaseSwp::campaignCmpVp(const Message& msg)
     for (auto& ucmid : m_subMgr.getSubList()) {
         std::ignore = stepProc(StepMgr::StepCheck::kCurrent, ucmid);
     }
+
     if (isSuspended()) {
         return changeSts(StsId::kApproving);
     }
@@ -546,6 +552,7 @@ PhaseId CampaignPhaseSwp::pmTransferExit(Message& msg)
         m_transferMgr->xferCompleted(tid);
         std::ignore = stepProc(StepMgr::StepCheck::kXferDone, tid);
         m_event.sendEvent(seqid, EventId::EventUcmmProvider, static_cast<std::unique_ptr<Message>>(std::make_unique<VpmTransferExitRes>()));
+
         if (isSuspended()) {
             stsId = StsId::kApproving;
         }

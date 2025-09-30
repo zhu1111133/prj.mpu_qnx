@@ -27,7 +27,7 @@
 //#include "daprovider.hpp"
 #include "functionmanager.hpp"
 //#include "stmrequester.hpp"
-//#include "ucmmrequester.hpp"
+#include "ucmmrequester.hpp"
 //#include "variantrequester.hpp"
 //#include "vehicledatarequester.hpp"
 //#include "vdarequester.hpp"
@@ -72,7 +72,7 @@ public:
         //DiagProvider::Ptr diagProvider,
         //DaProvider::Ptr daProvider,
         //StmRequester::Ptr stmRequester,
-        //UCMMRequester::Ptr ucmmRequester,
+        UCMMRequester::Ptr ucmmRequester,
         //VariantRequester::Ptr variantRequester,
         //VehicleDataRequester::Ptr vehicleDataRequester,
         //VdaRequester::Ptr vdaRequester,
@@ -95,7 +95,7 @@ private:
     //DiagProvider::Ptr m_diagProvider{nullptr};
     //DaProvider::Ptr m_daProvider{nullptr};
     //StmRequester::Ptr m_stmRequester{nullptr};
-    //UCMMRequester::Ptr m_ucmmRequester{nullptr};
+    UCMMRequester::Ptr m_ucmmRequester{nullptr};
     //VariantRequester::Ptr m_variantRequester{nullptr};
     //VehicleDataRequester::Ptr m_vehicleDataRequester{nullptr};
     //VdaRequester::Ptr m_vdaRequester{nullptr};

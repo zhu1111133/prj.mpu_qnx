@@ -92,8 +92,10 @@ private:
     bool allStepDoneProc();
     bool isSuspended() const
     {
-        Log_Debug(m_paraRef.log) << "isSuspended:: m_safeToUpdate: " << m_safeToUpdate << " m_approved: " << m_approved;
-        return (!m_safeToUpdate || !m_approved);
+
+
+        //return (!m_safeToUpdate || !m_approved);
+        return true;
     };
     void processSwPackageReq(const ARATypes::TransferIdType& tid);
     void processSwPackageReq(const UCMIdentifierType& ucmid, const ARATypes::TransferIdType& tid);
@@ -204,9 +206,9 @@ private:
     SeqIdCntMap m_seqIdCntMap{};
     SeqIdRootMap m_seqIdRootMap{};  // map sub sequence id to root sequence id
     ReadyMap m_readyMap{};
-    bool m_approved{false};
+    bool m_approved{true};
     bool m_approval_required{false};
-    bool m_safeToUpdate{false};
+    bool m_safeToUpdate{true};
     bool m_parallel{true};
 };
 

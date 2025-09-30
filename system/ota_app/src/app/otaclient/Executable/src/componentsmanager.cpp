@@ -38,7 +38,7 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
                               //DiagProvider::Ptr diagProvider,
                               //DaProvider::Ptr daProvider,
                               //StmRequester::Ptr stmRequester,
-                              //UCMMRequester::Ptr ucmmRequester,
+                              UCMMRequester::Ptr ucmmRequester,
                               //VariantRequester::Ptr variantRequester,
                               //VehicleDataRequester::Ptr vehicleDataRequester,
                               //VdaRequester::Ptr vdaRequester,
@@ -53,7 +53,7 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
     //m_diagProvider = std::move(diagProvider);
     //m_daProvider = std::move(daProvider);
     //m_stmRequester = std::move(stmRequester);
-    //m_ucmmRequester = std::move(ucmmRequester);
+    m_ucmmRequester = std::move(ucmmRequester);
     //m_variantRequester = std::move(variantRequester);
     //m_vehicleDataRequester = std::move(vehicleDataRequester);
     //m_vdaRequester = std::move(vdaRequester);
@@ -83,7 +83,7 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
     }
 
     //m_daProvider->start();
-    //m_ucmmRequester->start();
+    m_ucmmRequester->start();
     //m_variantRequester->start();
     //m_vehicleDataRequester->start();
     //m_vdaRequester->start();
@@ -108,7 +108,7 @@ void ComponentsManager::stop() const
     //m_vdaRequester->stop();
     //m_vehicleDataRequester->stop();
     //m_variantRequester->stop();
-    //m_ucmmRequester->stop();
+    m_ucmmRequester->stop();
     //m_stmRequester->stop();
     //m_daProvider->stop();
     //m_diagProvider->stop();
