@@ -36,9 +36,7 @@ steps:
     if [ "$CACHE_RESTORED" = "true" ]; then
       ls -la $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/.ccache
     fi
-    echo "DV flag: '${{ parameters.VARIANT.build.dv }}'"
     DV_VARIANT=$(echo "${{ parameters.VARIANT.build.dv }}" | tr '[:upper:]' '[:lower:]')
-    echo "DV Variant: '$DV_VARIANT'"
     if [ "$DV_VARIANT" = "true" ]; then
       $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true
     else

@@ -76,7 +76,6 @@ parameters:
           setup_env: ../../../custom/jobs/build/setup_env_build.yml
           docker_image: default_image
           pool: default_pool
-          dv: false
         qac:
           enabled: true
           setup_env: ../../../../custom/jobs/sca/qac/setup_env_qac.yml
