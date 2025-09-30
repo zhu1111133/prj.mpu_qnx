@@ -33,18 +33,18 @@ DiagHandlerBase::DiagHandlerBase(ComponentParameterRef& paraRef)
 {
 }
 
-void DiagHandlerBase::safeMapEmplace(SeqId seqId, DiagHandlerBase::DoPromiseType&& pr)
+void DiagHandlerBase::safeMapEmplace(SeqId seqId, DiagHandlerBase::DoPromiseType pr)
 {
     Log_Trace(m_paraRef.log) << "safeMapEmplace:" << seqId;
     const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
-    std::ignore = m_promiseMap.emplace(seqId, std::move(pr));
+    std::ignore = m_promiseMap.emplace(seqId, pr);
 }
-DiagHandlerBase::DoPromiseType&& DiagHandlerBase::safeMapAt(SeqId seqId)
+DiagHandlerBase::DoPromiseType  DiagHandlerBase::safeMapAt(SeqId seqId)
 {
     Log_Trace(m_paraRef.log) << "safeMapAt:" << seqId;
     const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
-    return std::move(m_promiseMap[seqId]);
+    return m_promiseMap[seqId];
 }
 void DiagHandlerBase::safeMapErase(SeqId seqId)
 {
