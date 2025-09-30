@@ -40,7 +40,7 @@ platform_setup()
 
 platform_build()
 {
-    echo "Horizon platform build ppj_fvg4 project......"
+    echo "Horizon platform build......"
     echo "PF_SDK_ROOT=$PF_SDK_ROOT"
 	local ret=0
     if [ $# -lt 2 ]; then

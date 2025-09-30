@@ -15,15 +15,8 @@ main_build_variables_init()
 main_setup()
 {
     main_build_variables_init
-    if [ ! -e "$ROOT_CUSTOMER_PATH/scripts/platform_build.sh" ]
-    then
-        echo "Script platform_build.sh in customer=\'$CUSTOMER\' is not exist!"
-    else
-        source $ROOT_CUSTOMER_PATH/scripts/platform_build.sh
-        if [ $? -ne 0 ]; then
-            return 1
-        fi
-    fi
+
+    source ${ROOT_PATH}/build/core/platform_build.sh
 
     platform_setup
     if [ $? -ne 0 ]; then
