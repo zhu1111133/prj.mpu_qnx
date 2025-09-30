@@ -517,10 +517,8 @@ Future<DiagGetActiveBootChainOutput> DiagProvider::diagGetActiveBootChainReq()
     if (result_type::timeout == f.wait_for(std::chrono::seconds(5))) {
         const DiagGetActiveBootChainOutput out{};
         auto pr = safeMapAt(id);
-       // (std::get<Promise<DiagGetActiveBootChainOutput>>(pr)).set_value(out);
-       Promise<DiagGetActiveBootChainOutput>*  p = static_cast< Promise<DiagGetActiveBootChainOutput>* >(pr);
-        #if 0        
-        Promise<DiagGetActiveBootChainOutput>* const outputPtr = pr.get<Promise<DiagGetActiveBootChainOutput>>();
+        Promise<DiagGetActiveBootChainOutput>*  p = static_cast< Promise<DiagGetActiveBootChainOutput>* >(pr);
+        
         if (nullptr != outputPtr) {
             /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
             outputPtr->set_value(out);
@@ -529,7 +527,7 @@ Future<DiagGetActiveBootChainOutput> DiagProvider::diagGetActiveBootChainReq()
         else {
             Log_Error(m_paraRef.log) << "This error will block the Response";
         }
-        #endif
+      
         Log_Warn(m_paraRef.log) << "Timeout";
     }
   
