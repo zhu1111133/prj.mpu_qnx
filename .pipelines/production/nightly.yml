@@ -83,9 +83,6 @@ parameters:
           pool: default_pool
           qac_variants: ["ppj_fvg4_CPP"]
           splunk_upload: false
-          quality_diff_check: true
-          jira_ticket_automation: false
-          qac_min_severity: 8
         coverity:
           enabled: true
           setup_env: ../../../../custom/jobs/sca/coverity/setup_env_coverity.yml
@@ -97,9 +94,6 @@ parameters:
           setup_env: ../../../../custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
           docker_image: default_image
           pool: default_pool
-          quality_diff_check: true
-          jira_ticket_automation: false
-          warning_min_severity: 0
         doxygen:
           enabled: false
           setup_env: ../../../custom/jobs/unittest/setup_env_doxygen.yml
@@ -114,9 +108,9 @@ parameters:
 
 stages:
 - ${{ each variant in parameters.VARIANTS }}:
-  # - template: ../lib/custom/stages/build/build.yml
-  #   parameters:
-  #     VARIANT: ${{ variant }}
+  - template: ../lib/custom/stages/build/build.yml
+    parameters:
+      VARIANT: ${{ variant }}
   - template: ../lib/sofa/stages/sca/sca_full.yml
     parameters:
       VARIANT: ${{ variant }}

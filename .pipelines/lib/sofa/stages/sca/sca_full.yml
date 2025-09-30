@@ -28,8 +28,8 @@ stages:
 
 - stage: sca_full_${{ parameters.VARIANT.name }}
   displayName: Full static code analysis for ${{ parameters.VARIANT.name }}
-  # dependsOn: build_${{ parameters.VARIANT.name }}
-  # condition: succeeded()
+  dependsOn: build_${{ parameters.VARIANT.name }}
+  condition: succeeded()
   variables:
     - template: ../../../../vars/global_variables.yml
 
@@ -142,8 +142,8 @@ stages:
     workspace:
       clean: all
     container: default_image
-    # dependsOn: compiler_warnings_full_${{ parameters.VARIANT.name }}
-    # condition: and(succeeded(), eq(${{ parameters.VARIANT.compiler_warnings.quality_diff_check }}, 'true'))
+    dependsOn: compiler_warnings_full_${{ parameters.VARIANT.name }}
+    condition: and(succeeded(), eq(${{ parameters.VARIANT.compiler_warnings.quality_diff_check }}, 'true'))
 
     steps:
 
