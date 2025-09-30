@@ -7,7 +7,6 @@ LIBS+=drvr of  interrupt
 NAME=ddr_monitor
 USEFILE=$(PROJECT_ROOT)/$(NAME).use
 INSTALLDIR=sbin
-CCFLAGS = -g
 CCFLAGS += -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"ddr_monitor\""
 LIBS += qh slog2
 
