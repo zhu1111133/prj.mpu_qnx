@@ -17,23 +17,16 @@ steps:
       echo "##vso[task.setvariable variable=ARTIFACTORY_CREDS_PSW]$(technical-user-token-bdc-artifactory-02)"
     displayName: Set up artifactory Credentials to upload/download baseline
 
-  # cmake only need to be called with target vInfo(for both app and sbl)/scom(only for app)
-  # to generate source file for these 2 targets
-  # Some module include header and source files from these targets,
-  # Helix need these generated source files exists to analyze
+  - bash: |
+      set -exo pipefail
+      $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
+    displayName: Generate input for Helix QAC from build
+    env:
+      TERM: xterm-256color
+      TERMINFO: /etc/terminfo
 
   - bash: |
       set -exo pipefail
-      conan install . -pr:h tools/conan/profiles/${{ parameters.VARIANT.name }} --build=missing
-      cmake --preset ${{ parameters.VARIANT.name }}
-      cmake --build --preset ${{ parameters.VARIANT.name }} --target vInfo scom
-    displayName: Generate input for Helix QAC from build
-    condition: contains('${{ parameters.VARIANT.name }}', '_app')
-
-  - bash: |
-      set -exo pipefail
-      conan install . -pr:h tools/conan/profiles/${{ parameters.VARIANT.name }} --build=missing
-      cmake --preset ${{ parameters.VARIANT.name }}
-      cmake --build --preset ${{ parameters.VARIANT.name }} --target vInfo
-    displayName: Generate input for Helix QAC from build
-    condition: contains('${{ parameters.VARIANT.name }}', '_sbl')
+      # Combine all compile_commands.json files into one using the script
+      $(COMPILE_COMMANDS_COMBINE_SCRIPT) $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compile_commands_combined.json
+    displayName: Combine all compile_commands.json files inside boschadpter into one for qac
