@@ -517,8 +517,8 @@ Future<DiagGetActiveBootChainOutput> DiagProvider::diagGetActiveBootChainReq()
     if (result_type::timeout == f.wait_for(std::chrono::seconds(5))) {
         const DiagGetActiveBootChainOutput out{};
         auto pr = safeMapAt(id);
-        (std::get<Promise<DiagGetActiveBootChainOutput>>(pr)).set_value(out);
-       
+       // (std::get<Promise<DiagGetActiveBootChainOutput>>(pr)).set_value(out);
+       Promise<DiagGetActiveBootChainOutput>*  p = static_cast< Promise<DiagGetActiveBootChainOutput>* >(pr);
         #if 0        
         Promise<DiagGetActiveBootChainOutput>* const outputPtr = pr.get<Promise<DiagGetActiveBootChainOutput>>();
         if (nullptr != outputPtr) {
