@@ -1,9 +1,0 @@
-import Shadow.Mode.Log.Interfaces.shadowmodelogtransfer
-
-package rb.vrte.logServer {
-	
-	component logServerShadowSWC{
-        provide ShadowModeLogInterface for shadowmodelogtransfer
-    }
-
-}

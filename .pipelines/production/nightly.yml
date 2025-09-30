@@ -77,11 +77,12 @@ parameters:
           docker_image: default_image
           pool: default_pool
         qac:
-          enabled: false
+          enabled: true
           setup_env: ../../../../custom/jobs/sca/qac/setup_env_qac.yml
           docker_image: default_image
           pool: default_pool
           qac_variants: ["ppj_fvg4_CPP"]
+          splunk_upload: false
         coverity:
           enabled: true
           setup_env: ../../../../custom/jobs/sca/coverity/setup_env_coverity.yml
