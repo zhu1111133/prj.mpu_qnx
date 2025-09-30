@@ -33,9 +33,6 @@ steps:
 
 - bash: |
     set -exo pipefail
-    if [ "$CACHE_RESTORED" = "true" ]; then
-      ls -la $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/.ccache
-    fi
     DV_VARIANT=$(echo "${{ parameters.VARIANT.build.dv }}" | tr '[:upper:]' '[:lower:]')
     if [ "$DV_VARIANT" = "true" ]; then
       $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true
@@ -146,6 +143,7 @@ steps:
 
 - task: ArchiveFiles@2
   displayName: Archive coverity project
+  condition: and(succeeded(), ne('${{ parameters.VARIANT.build.dv }}', 'True'))
   inputs:
     rootFolderOrFile: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/coverity'
     archiveType: 'zip'
