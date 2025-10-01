@@ -121,9 +121,9 @@ void DiagDeleteHandler::slaveFileTransferDeleteRes(Message& msg)
     auto pr = safeMapAt(msg.getSeqId());
     Promise<UDS_38_RequestingtoTransferFileAck>*  p = static_cast< Promise<UDS_38_RequestingtoTransferFileAck>* >(pr);
 
-     if (nullptr != pr) {
+     if (nullptr != p) {
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */ 
-        pr->set_value(udsDeleteFileAck);
+        p->set_value(udsDeleteFileAck);
         safeMapErase(msg.getSeqId());
     }
     else {
