@@ -22,6 +22,9 @@ steps:
       $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
     displayName: Generate input for Helix QAC from build
     env:
+      USER: $(technical-user-name)
+      ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+      ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
       TERM: xterm-256color
       TERMINFO: /etc/terminfo
 
