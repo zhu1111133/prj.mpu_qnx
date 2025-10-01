@@ -99,7 +99,7 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagUploadHandler::transferFile(UDS_3
         // send the event
         if (m_providerPtr != nullptr) {
             const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
-            safeMapEmplace(id, std::move(p));
+            safeMapEmplace(id, &p);
             m_providerPtr->getEvent().sendEvent(EventId::EventDiagSlaveRequester, std::move(msgPtr));
             f.wait();
         }
@@ -138,7 +138,7 @@ Future<UDS_36_TransmittingDataAck> DiagUploadHandler::transferData(UDS_36_Transm
         // send the event
         if (m_providerPtr != nullptr) {
             const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
-            safeMapEmplace(id, std::move(p));
+            safeMapEmplace(id, &(p));
             m_providerPtr->getEvent().sendEvent(EventId::EventDiagSlaveRequester, std::move(msgPtr));
             f.wait();
             // return f;
@@ -171,7 +171,7 @@ Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagUploadHandler::transferExi
         // send the eventc
         if (m_providerPtr != nullptr) {
             const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
-            safeMapEmplace(id, std::move(p));
+            safeMapEmplace(id, &(p));
             m_providerPtr->getEvent().sendEvent(EventId::EventDiagSlaveRequester, std::move(msgPtr));
             f.wait();
             // return f;
