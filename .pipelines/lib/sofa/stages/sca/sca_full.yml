@@ -154,7 +154,7 @@ stages:
     - template: ../../../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
       parameters:
         jira_ticket_automation: false
-        current_quality_report_path: $(Build.Repository.LocalPath)/artifacts/current_report/compiler_warnings_greenhills.csv
+        current_quality_report_path: $(Build.Repository.LocalPath)/artifacts/current_report/compiler_warnings_qcc.csv
         quality_artifact_name: warnings_full_${{ parameters.VARIANT.name }}
-        quality_report_name: compiler_warnings_greenhills.csv
+        quality_report_name: compiler_warnings_qcc.csv
         warning_min_severity: ${{ parameters.VARIANT.compiler_warnings.warning_min_severity }}
