@@ -1,5 +1,5 @@
 import os
-from conans import ConanFile
+from conan import ConanFile
 from conan.tools.cmake import CMakeToolchain, CMakeDeps, cmake_layout
 
 class Mpc4MpuConan(ConanFile):
@@ -8,7 +8,8 @@ class Mpc4MpuConan(ConanFile):
     license = "Copyright (C) 2025 Robert Bosch GmbH"
     url = "https://github.boschdevcloud.com/mpc4/prj.mpu_qnx"
     settings = "os", "compiler", "build_type", "arch"
-    generators = "CMakeToolchain", "CMakeDeps", "cmake_paths"
+    generators = "CMakeToolchain", "CMakeDeps"
+    # generators = "CMakeToolchain", "CMakeDeps", "cmake_paths"
     options = {
         "buildVariant":  ["variant_a", "variant_b"],
         "unittest": [True, False],
@@ -43,7 +44,7 @@ class Mpc4MpuConan(ConanFile):
                     
     def requirements(self):
         if self.options.unittest == "True" or self.options.coverage == "True":
-            self.requires("sofa_quality/0.0.2@sofa/testing")
+            self.requires("sofa_quality/0.0.3@sofa/testing")
             
     def imports(self):
         if self.options.unittest == "True" or self.options.coverage == "True":
@@ -51,17 +52,28 @@ class Mpc4MpuConan(ConanFile):
 
     def generate(self):
         tc = CMakeToolchain(self)
+        deps = CMakeDeps(self)
         
         # Get these profile settings in lowercase
         compiler = str(self.settings.compiler).lower()
         os_name = str(self.settings.os).lower()
         arch = str(self.settings.arch).lower()
+        build_type = str(self.settings.build_type).lower()
+        
         
         if compiler == "gcc" and os_name == "linux" and arch == "x86_64":
             tc.user_toolchain = os.path.dirname(os.path.abspath(__file__)) + "/gcc-linux-x86_64-toolchain-example.cmake"
+
+        # if build_type == "release":
+        #     tc.variables["CMAKE_BUILD_TYPE"] = "Release"
+        # elif build_type == "debug":
+        #     tc.variables["CMAKE_BUILD_TYPE"] = "Debug"            
         
         if self.options.unittest == "True":
             tc.variables["ENABLE_UNITTEST"] = "ON"
         
+        
+        deps.generate()
         tc.generate()
-        CMakeDeps(self).generate()
+        
+        # CMakeDeps(self).generate()
