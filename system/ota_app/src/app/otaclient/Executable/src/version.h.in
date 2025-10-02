@@ -1,4 +1,5 @@
 /// @file version.h.in
+/// @copyright 2025 Robert Bosch GmbH. All rights reserved.
 
 #ifndef VERSION_H_
 #define VERSION_H_

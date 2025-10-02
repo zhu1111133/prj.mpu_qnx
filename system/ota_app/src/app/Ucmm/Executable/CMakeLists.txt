@@ -12,7 +12,7 @@ message(STATUS ">>>>>>>>>>>>>>>>>>>>>>> Component Start ${SOFTWARE_COMPONENT_NAM
 ################################################################################
 ## Extract Git SHA
 ################################################################################
-IF (EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/.git)
+IF (EXISTS ${PROJ_ROOT}/../../.git)
     FIND_PACKAGE(Git)
     IF (GIT_FOUND)
         EXECUTE_PROCESS(
@@ -26,7 +26,7 @@ IF (EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/.git)
         SET(GIT_COMMIT_HASH 0)
         MESSAGE(STATUS "Git version not found, GIT_COMMIT_HASH set to 0")
     ENDIF (GIT_FOUND)
-ENDIF (EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/.git)
+ENDIF (EXISTS ${PROJ_ROOT}/../../.git)
 
 ################################################################################
 ## Generate the version file
@@ -67,12 +67,12 @@ link_and_include_utility(${TARGET_NAME})
 target_include_directories(${TARGET_NAME} PRIVATE "${CMAKE_BINARY_DIR}/gen/")
 
 ########   FINDING NEEDED PACKAGES ABOVE  #######
+
 if (ENABLE_QNX)
     target_link_libraries(${TARGET_NAME}
             PRIVATE
             c socket
     )
-    find_package(exm-executionclient-lib REQUIRED)
 else(ENABLE_QNX)
     target_link_libraries(${TARGET_NAME}
             PRIVATE

@@ -12,7 +12,7 @@ message(STATUS ">>>>>>>>>>>>>>>>>>>>>>> Component Start ${SOFTWARE_COMPONENT_NAM
 ################################################################################
 ## Extract Git SHA
 ################################################################################
-IF (EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/.git)
+IF (EXISTS ${PROJ_ROOT}/../../.git)
     FIND_PACKAGE(Git)
     IF (GIT_FOUND)
         EXECUTE_PROCESS(
@@ -26,7 +26,7 @@ IF (EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/.git)
         SET(GIT_COMMIT_HASH 0)
         MESSAGE(STATUS "Git version not found, GIT_COMMIT_HASH set to 0")
     ENDIF (GIT_FOUND)
-ENDIF (EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/.git)
+ENDIF (EXISTS ${PROJ_ROOT}/../../.git)
 
 ################################################################################
 ## Generate the version file
@@ -42,6 +42,7 @@ configure_file(
 ## Create the otaclient  executable
 ################################################################################
 file(GLOB COMPONENT_SRC_LIST ./src/*.cpp ./inc/*.hpp ./inc/*.h)
+
 
 include_directories(${PROJECT_BINARY_DIR}/inc/)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/inc/)
@@ -75,7 +76,6 @@ if (ENABLE_QNX)
             PRIVATE
             c socket
     )
-    find_package(exm-executionclient-lib REQUIRED)
 else(ENABLE_QNX)
     target_link_libraries(${TARGET_NAME}
             PRIVATE
