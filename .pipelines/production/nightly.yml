@@ -61,6 +61,7 @@ resources:
       endpoint: bdc-artifactory-02-docker-registry
       env:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
         SQUISHCOCO_LICENSE_SERVER: rb-lic-coco-cloud.bosch.tech:49344
 
@@ -77,11 +78,12 @@ parameters:
           docker_image: default_image
           pool: default_pool
         qac:
-          enabled: false
+          enabled: true
           setup_env: ../../../../custom/jobs/sca/qac/setup_env_qac.yml
           docker_image: default_image
           pool: default_pool
           qac_variants: ["ppj_fvg4_CPP"]
+          splunk_upload: false
         coverity:
           enabled: true
           setup_env: ../../../../custom/jobs/sca/coverity/setup_env_coverity.yml

@@ -1,16 +1,21 @@
 {
-  "SYNC_TYPE": "JSON",
-  "ANALYZE_PARAMS": "--file-based-analysis --force-complete --show-timings --retry 2 --assemble-support-analytics --generate-preprocessed-source",
-  "MAXIMUM_PARALLEL_WORKERS": 8,
-  "QAC_WITH_SUMMARY": true,
-  "QAC_WITH_ANALYSIS": true,
-  "CODEOWNERS_FILE": "CODEOWNERS.txt",
-  "ONLY_LAST_TEAM" : true,
-  "QAC_WITH_NATIVE_HTML_REPORT": true,
-  "QAC_WITH_SUBDIAGNOSTICS": true,
-  "LICENSE_SERVERS": [
-      "5065@rb-lic-rlm-prqa-cc.de.bosch.com",
-      "5065@rb-lic-rlm-prqa-gl.de.bosch.com",
-      "5065@rb-lic-prqa-cloud.bosch.tech"
-  ]
+    "SYNC_TYPE": "JSON",
+    "ANALYZE_PARAMS": "--file-based-analysis --force-complete --show-timings --retry 2 --assemble-support-analytics --generate-preprocessed-source",
+    "MAXIMUM_PARALLEL_WORKERS": 8,
+    "QAC_WITH_SUMMARY": true,
+    "QAC_WITH_ANALYSIS": true,
+    "CODEOWNERS_FILE": "CODEOWNERS.txt",
+    "QAC_SYNC_SETTINGS_INCLUDE_PATH": ["-isystem"],
+    "ONLY_LAST_TEAM": true,
+    "QAC_WITH_NATIVE_HTML_REPORT": true,
+    "QAC_WITH_SUBDIAGNOSTICS": true,
+    "CLEANUP_ON_CREATE": true,
+    "LICENSE_SERVERS": [
+        "5065@rb-lic-rlm-prqa-cc.de.bosch.com",
+        "5065@rb-lic-rlm-prqa-gl.de.bosch.com",
+        "5065@rb-lic-prqa-cloud.bosch.tech"
+    ],
+    "QAC_SYNC_PATH_BLACKLIST": [
+        "system/dvdiagcmd/Component/DvDiagService/src/LoadUtilsVer2.cpp"
+    ]
 }
