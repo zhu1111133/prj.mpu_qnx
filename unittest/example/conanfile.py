@@ -9,7 +9,6 @@ class Mpc4MpuConan(ConanFile):
     url = "https://github.boschdevcloud.com/mpc4/prj.mpu_qnx"
     settings = "os", "compiler", "build_type", "arch"
     generators = "CMakeToolchain", "CMakeDeps"
-    # generators = "CMakeToolchain", "CMakeDeps", "cmake_paths"
     options = {
         "buildVariant":  ["variant_a", "variant_b"],
         "unittest": [True, False],
@@ -63,17 +62,9 @@ class Mpc4MpuConan(ConanFile):
         
         if compiler == "gcc" and os_name == "linux" and arch == "x86_64":
             tc.user_toolchain = os.path.dirname(os.path.abspath(__file__)) + "/gcc-linux-x86_64-toolchain-example.cmake"
-
-        # if build_type == "release":
-        #     tc.variables["CMAKE_BUILD_TYPE"] = "Release"
-        # elif build_type == "debug":
-        #     tc.variables["CMAKE_BUILD_TYPE"] = "Debug"            
         
         if self.options.unittest == "True":
             tc.variables["ENABLE_UNITTEST"] = "ON"
         
-        
         deps.generate()
         tc.generate()
-        
-        # CMakeDeps(self).generate()
