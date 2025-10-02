@@ -1,6 +1,0 @@
-hb_reboot - reboot or shutdown the system
-
-hb_reboot [mode]
-mode:
-	normal, main, osoff, whole, wholeoff...
-

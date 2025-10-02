@@ -1,9 +1,0 @@
-本sample通过GDC硬件模块输出结果与OpenCV校正结果进行一致性比对，方便用户对齐GDC软件处理结果，用户可自行选择参考集成。
-
-- 文件位置：拉取系统软件整体代码后位于/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/；
-
-板端位于/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/
-
-本sample使用说明请参考地平线征程6系统软件文档：
-
-- 文档位置：/sample_doc/platform_samples/sample_doc_platform_samples_gdc_correctness_sample.rst

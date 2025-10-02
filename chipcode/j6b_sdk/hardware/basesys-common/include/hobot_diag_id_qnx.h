@@ -1,1 +1,0 @@
-linux/hobot_diag_id_qnx.h

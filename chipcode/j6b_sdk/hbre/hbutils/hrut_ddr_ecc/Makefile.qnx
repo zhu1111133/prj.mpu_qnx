@@ -1,9 +1,0 @@
-LIST=CPU
-EXCLUDE_OBJS := hrut_ddr_misc.o hrut_ddr_ssmod.o
-ifndef QRECURSE
-QRECURSE=recurse.mk
-ifdef QCONFIG
-QRDIR=$(dir $(QCONFIG))
-endif
-endif
-include $(QRDIR)$(QRECURSE)

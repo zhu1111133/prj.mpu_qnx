@@ -1,1 +1,0 @@
-../minsys-qnx/Makefile.common
