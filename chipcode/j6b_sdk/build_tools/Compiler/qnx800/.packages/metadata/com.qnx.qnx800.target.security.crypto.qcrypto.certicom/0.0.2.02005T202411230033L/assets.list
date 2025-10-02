@@ -1,6 +1,0 @@
-AssetDescriptor.json
-target/qnx/x86_64/lib/dll/qcrypto-certicom.so.sym
-target/qnx/x86_64/lib/dll/qcrypto-certicom.so
-target/qnx/aarch64le/lib/dll/qcrypto-certicom.so.sym
-target/qnx/aarch64le/lib/dll/qcrypto-certicom.so
-META-INF/buildinfo
