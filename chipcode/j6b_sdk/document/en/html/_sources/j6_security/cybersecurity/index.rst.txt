@@ -1,9 +1,0 @@
-.. generated toc file
-
-Cyber Security overall
-=======================
-
-.. toctree::
-   :caption: Contents:
-
-   ./j6_security_cybersecurity_overall_qnx_en.rst

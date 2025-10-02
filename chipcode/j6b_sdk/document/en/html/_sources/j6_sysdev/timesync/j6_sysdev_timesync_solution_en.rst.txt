@@ -1,3 +1,0 @@
-Overall Time Synchronization Solution
-==================================================
-For the overall time synchronization reference solution, please refer to the sample section: :doc:`timesync sample <../../sample_doc/platform_samples/sample_doc_platform_samples_timesync_sample_qnx_en>` .

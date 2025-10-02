@@ -1,6 +1,0 @@
-Package: PKG_NAME
-Version: PKG_VERSION
-Depends: PKG_DEPEND
-Architecture: PKG_ARCH
-Maintainer: zhe01.zhang zhe01.zhang@horizon.cc
-Description: Contains stl-service. The stl-service is used to handle stl fusa error.

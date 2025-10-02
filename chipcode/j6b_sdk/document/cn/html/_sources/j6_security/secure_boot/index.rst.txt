@@ -1,9 +1,0 @@
-.. generated toc file
-
-安全启动
-=========
-
-.. toctree::
-   :caption: Contents:
-
-   ./j6_security_secure_boot_introduction_zh_CN_qnx.rst

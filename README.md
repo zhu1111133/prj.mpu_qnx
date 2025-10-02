@@ -1,6 +1,8 @@
 To build SW from root
 =====================
 Compile in devcontainer 
+
+conan install . -pr:h ./tools/conan/profiles/neutrino_armv8_qcc122_debug -of _build
 ./build.sh -P ppj_fvg4
 
 # How to getting started writing requirements in RST

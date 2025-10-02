@@ -1,2 +1,0 @@
-add_executable(buf_import buf_import.cpp)
-target_link_libraries(buf_import gles_common)

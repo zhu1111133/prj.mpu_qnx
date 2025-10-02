@@ -1,6 +1,0 @@
-config RESET_J6X
-	tristate "HORIZON J6X Reset Driver"
-	default y
-	select RBTREE
-	help
-	  This enables the reset controller driver for Horizon J6X SoCs.

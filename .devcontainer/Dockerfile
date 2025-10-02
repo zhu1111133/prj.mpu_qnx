@@ -31,6 +31,16 @@ SHELL ["/bin/bash", "-euxo", "pipefail", "-c"]
 #     && \
 #     rm -rf /var/lib/apt/lists/*
 
+# Uninstall Conan 1 if present, then install Conan 2.8.1
+RUN pip uninstall -y conan || true \
+    && pip install conan==2.8.1
+# Ensure pip is installed for Python 3.12
+RUN /opt/python/py312/bin/python3.12 -m ensurepip --upgrade \
+    && /opt/python/py312/bin/python3.12 -m pip install --upgrade pip
+# Uninstall Conan 1 if present, then install Conan 2.8.1 for Python 3.12
+RUN /opt/python/py312/bin/pip uninstall -y conan || true \
+    && /opt/python/py312/bin/pip install conan==2.8.1
+    
 # Create non-root user
 # https://code.visualstudio.com/docs/remote/containers-advanced#_creating-a-nonroot-user
 # Remove user if existing as the user with UID=1000 used in WSL2 already exists in the base image

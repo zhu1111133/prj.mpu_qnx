@@ -7,5 +7,6 @@
 *.so
 .build/
 .env
+_build/
 buildinfo.txt
 tools/docs/build/
