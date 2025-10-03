@@ -1,0 +1,17 @@
+import AUTOSAR.StdTypes.string
+import AUTOSAR.StdTypes.bool
+import AUTOSAR.StdTypes.uint16_t
+import AUTOSAR.StdTypes.uint32_t
+import AUTOSAR.StdTypes.uint8_t
+
+package RB {
+   interface vehicleInfoService_if namespace vrte.com {
+     field sparePartNumber of uint8_t(get set notify)
+   }
+   
+  
+//   struct sparePartNumber {
+//      MsgValue of uint8_t
+//   }
+
+}

@@ -1,10 +1,10 @@
 #!/bin/bash
 
-echo "Build persistency-manager package..."
+echo "Build persistency_app package..."
 
 . core-utils.sh
 
-TARGET_COMP_DIR="../../system/persistency_manager"
+TARGET_COMP_DIR="../../system/persistency_app"
 
 
 function setup_env() {
@@ -28,7 +28,7 @@ function clean() {
 
 function install_package()
 {
-   mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/persistency_manager
+   mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/persistency_app
    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/* ${RB_INSTALL_PATH}/opt/
 }
 
@@ -54,16 +54,16 @@ function post_build() {
 	SRC_DIR=`pwd`
 	cp -r "$SRC_DIR/DEBIAN" "$OUT_DIR"
 
-	export MODULE_NAME=persistency-manager
+	export MODULE_NAME=persistency-app
     MODULE_RUNTIME_DIR="${OUT_DIR}/${MODULE_NAME}_runtime"
     MODULE_DEV_DIR="${OUT_DIR}/${MODULE_NAME}_dev"
 
 	if [ "${HB_PKG_VRTE_RUNTIME_DEB}" == "y" ]; then
-        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/persistency_manager/bin"
-        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/persistency_manager/etc"
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/persistency_app/bin"
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/persistency_app/etc"
 
         # Copy binaries
-        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/persistency_manager/bin/"* "${MODULE_RUNTIME_DIR}/opt/app/persistency_manager/bin"
+        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/persistency_app/bin/"* "${MODULE_RUNTIME_DIR}/opt/app/persistency_app/bin"
         mk_deb_package.py --name "${MODULE_NAME}" \
                 --pkg_type runtime \
                 --control "${OUT_DIR}/DEBIAN/control" \
@@ -72,11 +72,11 @@ function post_build() {
     fi
 
     if [ "${HB_PKG_VRTE_DEV_DEB}" == "y" ]; then
-        mkdir -p "${MODULE_DEV_DIR}/opt/app/persistency_manager/bin"
-        mkdir -p "${MODULE_DEV_DIR}/opt/app/persistency_manager/etc"
+        mkdir -p "${MODULE_DEV_DIR}/opt/app/persistency_app/bin"
+        mkdir -p "${MODULE_DEV_DIR}/opt/app/persistency_app/etc"
 
         # Copy binaries
-        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/persistency_manager/bin/"* "${MODULE_DEV_DIR}/opt/app/persistency_manager/bin"
+        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/persistency_app/bin/"* "${MODULE_DEV_DIR}/opt/app/persistency_app/bin"
         
         mk_deb_package.py --name "${MODULE_NAME}" \
                 --pkg_type dev \

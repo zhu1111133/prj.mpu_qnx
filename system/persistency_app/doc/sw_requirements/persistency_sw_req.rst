@@ -1,7 +1,7 @@
 PERSISTENCY Software Requirements
 =================================
 
-PERSISTENCY (SYSTEM::PERSISTENCY_MANAGER) Software Requirements
+PERSISTENCY (SYSTEM::persistency_app) Software Requirements
 
 This module contains the requirements pertaining to PERSISTENCY, this is application
 component which is responsible to read and write data into NVM.

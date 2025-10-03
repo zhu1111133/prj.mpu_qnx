@@ -50,7 +50,7 @@ updateStrategy = KEEP_EXISTING
 }
 }
 
-component Persistency_Manager{     
+component persistency_app{     
 	bidirectional DB1_R_PORT for KVSIF1
 	bidirectional File_R_Port for FileProxyIF1
 	bidirectional DB2_R_PORT for  vehicleInfo_if
