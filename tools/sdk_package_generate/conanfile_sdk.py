@@ -20,6 +20,12 @@ class J6BSDKConanfile(ConanFile):
     user = "horizon"
     channel = "release"
     settings = "os", "compiler", "arch", "build_type"
+    options = {
+        "excludeCamSys": [True, False],
+    }
+    default_options = {
+        "excludeCamSys": False,
+    }
 
     def package(self):
         sdk_root_path = "../../chipcode/j6b_sdk/"
@@ -62,11 +68,8 @@ class J6BSDKConanfile(ConanFile):
         #self.cpp_info.libs = tools.collect_libs(self)
         self.cpp_info.libs = [
             "alog",
-            "cam",
             "hbmem",
             "hbplayer",
-            "vio",
-            "vpf",
             "cjson",
             "gdcbin",
             "hbipcfhal",
@@ -78,5 +81,13 @@ class J6BSDKConanfile(ConanFile):
             "rpmsg",
             "vdsp"
         ]
+
+        if (self.options.excludeCamSys == False):
+            self.cpp_info.libs.extend([
+                "cam",
+                "vio",
+                "vpf",
+                ]
+            )
 
         self.cpp_info.sharedlinkflags = ["-Wl,-unresolved-symbols=ignore-in-shared-libs"]
