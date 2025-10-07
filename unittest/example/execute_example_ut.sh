@@ -18,9 +18,18 @@ for variant in "${variants[@]}"; do
   fi
 done
 
-for profile in "${profiles[@]}"; do
-    conan install $PRJ_DIR/unittest/example -if $PRJ_DIR/build/conan_install -b missing -pr $PRJ_DIR/tools/conan/profiles/$profile
-done
+# Check current conan version and adapt conan call correctly
+if [[ $(conan --version | grep -oP 'Conan version \K\d+') != 1 ]]; then
+    # Conan 1 install command
+    for profile in "${profiles[@]}"; do
+      conan install $PRJ_DIR/unittest/example -if $PRJ_DIR/build/conan_install -b missing -pr $PRJ_DIR/tools/conan/profiles/$profile
+    done
+else
+    # Conan 2 install command
+    for profile in "${profiles[@]}"; do
+      conan install $PRJ_DIR/unittest/example -b missing -pr $PRJ_DIR/tools/conan/profiles/$profile
+    done
+fi
 
 status=$?
   if [ $status -ne 0 ]; then

@@ -8,8 +8,8 @@ os=Linux
 arch=x86_64
 
 [options]
-buildVariant=variant_a
-unittest=True
+&:buildVariant=variant_a
+&:unittest=True
 
 [conf]
 tools.build:compiler_executables={"c": "gcc-11", "cpp": "g++-11"}

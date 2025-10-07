@@ -8,7 +8,6 @@ class Mpc4MpuConan(ConanFile):
     license = "Copyright (C) 2025 Robert Bosch GmbH"
     url = "https://github.boschdevcloud.com/mpc4/prj.mpu_qnx"
     settings = "os", "compiler", "build_type", "arch"
-    generators = "CMakeToolchain", "CMakeDeps"
     options = {
         "buildVariant":  ["variant_a", "variant_b"],
         "unittest": [True, False],
@@ -37,17 +36,10 @@ class Mpc4MpuConan(ConanFile):
         
         # Set build folders per variant in the top-level project's build directory
         self.folders.build = os.path.join(top_level_dir, "build", str(self.options.buildVariant))
-        
-        # Set imports to the top-level project directory
-        self.folders.imports = top_level_dir
                     
     def requirements(self):
         if self.options.unittest == "True" or self.options.coverage == "True":
-            self.requires("sofa_quality/0.0.3@sofa/testing")
-            
-    def imports(self):
-        if self.options.unittest == "True" or self.options.coverage == "True":
-            self.copy("configs/*", root_package="sofa_quality", folder=True)
+            self.requires("sofa_quality/1.0.0@sofa/testing")
 
     def generate(self):
         tc = CMakeToolchain(self)
@@ -59,12 +51,16 @@ class Mpc4MpuConan(ConanFile):
         arch = str(self.settings.arch).lower()
         build_type = str(self.settings.build_type).lower()
         
-        
         if compiler == "gcc" and os_name == "linux" and arch == "x86_64":
             tc.user_toolchain = os.path.dirname(os.path.abspath(__file__)) + "/gcc-linux-x86_64-toolchain-example.cmake"
-        
+
         if self.options.unittest == "True":
             tc.variables["ENABLE_UNITTEST"] = "ON"
-        
+
+        if build_type == "release":
+            tc.variables["BUILD_TYPE"] = "release"
+        else:
+            tc.variables["BUILD_TYPE"] = "debug"
+
         deps.generate()
         tc.generate()
