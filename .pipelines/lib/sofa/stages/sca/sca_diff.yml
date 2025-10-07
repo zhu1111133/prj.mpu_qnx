@@ -41,7 +41,7 @@ stages:
       name: $(default_pool)
     workspace:
       clean: all
-    container: acp_bb_isw
+    container: default_image
     condition: eq(${{ parameters.VARIANT.compiler_warnings.enabled }}, 'true')
 
     steps:
@@ -62,7 +62,7 @@ stages:
   #     name: $(on_prem_pool)
   #   workspace:
   #     clean: all
-  #   container: acp_bb_isw
+  #   container: default_image
   #   condition: eq(${{ parameters.VARIANT.coverity.enabled }}, 'true')
 
   #   steps:
