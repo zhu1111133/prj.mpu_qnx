@@ -56,7 +56,7 @@ stages:
     - ${{ each qac_variant in parameters.VARIANT.qac.qac_variants }}:
       - job: qac_baseline_${{ qac_variant }}
         displayName: Helix QAC baseline creation for ${{ parameters.VARIANT.name }}
-        timeoutInMinutes: 120
+        timeoutInMinutes: 240
         pool:
           name: $(default_pool)
         workspace:
@@ -76,3 +76,4 @@ stages:
           parameters:
             VARIANT: ${{ parameters.VARIANT }}
             QAC_VARIANT: ${{ qac_variant }}
+            USE_BUILD_ARTIFACTS: false
