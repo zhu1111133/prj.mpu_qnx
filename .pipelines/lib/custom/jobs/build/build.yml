@@ -144,6 +144,7 @@ steps:
     archiveType: 'zip'
     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/coverity.zip'
     replaceExistingArchive: true
+  condition: eq(${{ parameters.VARIANT.coverity.enabled }}, 'true')
 
 - task: CopyFiles@2
   displayName: Copy build artifacts
