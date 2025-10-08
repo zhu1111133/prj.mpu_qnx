@@ -18,6 +18,7 @@ customers/ppj_fvg4/ @mpc4/int @mpc4/sw-arch
 com/ @mpc4/int @mpc4/sw-arch
 mcubin/ @mpc4/int @mpc4/sw-arch
 prebuild/fdbus/ @mpc4/int @mpc4/sw-arch
+chipcode/j6b_sdk/boschadpter/** @mpc4/int @mpc4/sw-arch
 * @mpc4/int @mpc4/sw-arch
 
 # DIA team
@@ -32,4 +33,4 @@ chipcode/j6b_sdk/boschadpter/packages/persistency_manager/ @mpc4/pdm @mpc4/sw-ar
 system/persistency_manager/ @mpc4/pdm @mpc4/sw-arch
 
 # BSP team
-chipcode/j6b_sdk/** !chipcode/j6b_sdk/boschadpter/** @mpc4/bsp @mpc4/sw-arch
+chipcode/j6b_sdk/** @mpc4/bsp @mpc4/sw-arch
