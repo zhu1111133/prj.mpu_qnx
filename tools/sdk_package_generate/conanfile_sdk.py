@@ -16,9 +16,9 @@ import os
 
 class J6BSDKConanfile(ConanFile):
     name = "j6bsdk"
-    version = "0.5.0.1"
+    version = "0.5.0.2"
     user = "horizon"
-    channel = "release"
+    channel = "testing"
     settings = "os", "compiler", "arch", "build_type"
     options = {
         "excludeCamSys": [True, False],
