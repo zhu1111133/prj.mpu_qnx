@@ -68,6 +68,7 @@ resources:
         - ${{variables.hostCacheDirectory}}:${{variables.containerCacheDirectory}}
       env:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
         SQUISHCOCO_LICENSE_SERVER: rb-lic-coco-cloud.bosch.tech:49344
 
@@ -78,6 +79,7 @@ resources:
       env:
         USER: $(technical-user-name)
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
         http_proxy: http://rb-proxy-sl.bosch.com:8080
         https_proxy: http://rb-proxy-sl.bosch.com:8080

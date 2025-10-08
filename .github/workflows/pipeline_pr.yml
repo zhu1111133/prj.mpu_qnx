@@ -1,7 +1,25 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
 name: 🔀 Pipeline (PullRequest)
 
 on:
   pull_request:
+    paths:
+      - 'docs/**'  # Trigger on changes in the docs folder
+      - '**/*.md'  # Trigger on any .md file changes
+      - '**/*.rst' # Trigger on any .rst file changes
+      - 'doc/**'
+      - 'arch/doc/**'
+      - '.github/**'
+      - '.vscode/*'
+      - '.dockerignore'
+      - '.gitignore'
+      - 'CODEOWNERS'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
