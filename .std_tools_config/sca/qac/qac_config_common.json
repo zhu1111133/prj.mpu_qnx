@@ -16,6 +16,7 @@
         "5065@rb-lic-prqa-cloud.bosch.tech"
     ],
     "QAC_SYNC_PATH_BLACKLIST": [
-        "system/dvdiagcmd/Component/DvDiagService/src/LoadUtilsVer2.cpp"
+        "system/dvdiagcmd/Component/DvDiagService/src/LoadUtilsVer2.cpp",
+        "system/ota_app/3rdparty/poco-1.12.4/Foundation/src/Error.cpp"
     ]
 }
