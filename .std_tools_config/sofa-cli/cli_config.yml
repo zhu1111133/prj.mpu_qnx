@@ -19,7 +19,7 @@ variants:
       datastore_target_diff: ppj_fvg4_diff
       artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory
       artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/ppj_fvg4/compiler_warning/baseline/
-      local_baseline_folder: build/ppj_fvg4/baseline
+      local_baseline_folder: build/ppj_fvg4/compiler_warning/baseline
       threshold_file: THRESHOLDS
     coverity:
       config_path: .std_tools_config/sca/coverity/coverity_config.json
