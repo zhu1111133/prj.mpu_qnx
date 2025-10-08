@@ -519,9 +519,9 @@ Future<DiagGetActiveBootChainOutput> DiagProvider::diagGetActiveBootChainReq()
         auto pr = safeMapAt(id);
         Promise<DiagGetActiveBootChainOutput>*  p = static_cast< Promise<DiagGetActiveBootChainOutput>* >(pr);
         
-        if (nullptr != outputPtr) {
+        if (nullptr != p) {
             /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
-            outputPtr->set_value(out);
+            p->set_value(out);
             safeMapErase(id);
         }
         else {
