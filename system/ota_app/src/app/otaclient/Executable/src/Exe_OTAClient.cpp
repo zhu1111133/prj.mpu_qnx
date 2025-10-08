@@ -66,7 +66,7 @@ static void signalHandler(std::int32_t signal)
 }
 }  // namespace Executable
 
-using bosch::bsw::otaclient::BootChainProvider;
+//using bosch::bsw::otaclient::BootChainProvider;
 using bosch::bsw::otaclient::ComponentParameterRef;
 using bosch::bsw::otaclient::ComponentsManager;
 //using bosch::bsw::otaclient::DaProvider;
@@ -184,7 +184,7 @@ int main(int argc, char* argv[])
                 //std::make_unique<VsmRequester>(parameterRef, std::make_unique<Event>(EventId::EventVsmRequester)),
                 //std::make_unique<DiagRequester>(parameterRef, std::make_unique<Event>(EventId::EventDiagRequester)),
                 //std::make_unique<SecurityRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecurityRequester)),
-                std::make_unique<BootChainProvider>(parameterRef, std::make_unique<Event>(EventId::EventBootChainProvider))
+               // std::make_unique<BootChainProvider>(parameterRef, std::make_unique<Event>(EventId::EventBootChainProvider))
                 );
 
             std::ignore = sleep(3);
