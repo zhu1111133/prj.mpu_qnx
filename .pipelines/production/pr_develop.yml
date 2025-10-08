@@ -77,7 +77,7 @@ parameters:
           setup_env: ../../../../custom/jobs/sca/qac/setup_env_qac.yml
           docker_image: default_image
           pool: default_pool
-          qac_variants: [""]
+          qac_variants: ["ppj_fvg4_CPP"]
         coverity:
           enabled: false
           setup_env: ../../../../custom/jobs/sca/coverity/setup_env_coverity.yml

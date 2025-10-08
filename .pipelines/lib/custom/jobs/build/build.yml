@@ -55,6 +55,7 @@ steps:
     $(cli_command) coverity full ${{ parameters.VARIANT.name }} --analyze-only --cli-config-path $(cli_config_path) --server-checks --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
   displayName: Coverity full check ${{ parameters.VARIANT.name }}
   continueOnError: true
+  condition: eq(${{ parameters.VARIANT.coverity.enabled }}, 'true')
 
 - bash: |
     set -exo pipefail
