@@ -1,7 +1,13 @@
-To build SW from root
+
+MPU SW compilation
 =====================
-Compile in devcontainer 
-./build.sh -P ppj_fvg4
+Refer below page MPU repo configuration and SW compilation,
+
+https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/766664427/Onboarding#Onboarding-MPUcompilation
+
+To build SW from root, Compile in devcontainer 
+
+Build command: **./build.sh -P ppj_fvg4**
 
 # How to getting started writing requirements in RST
 1. Add new rst and write requirements in it
