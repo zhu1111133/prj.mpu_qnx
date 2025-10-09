@@ -1,4 +1,12 @@
 
+MPC4 development environment
+===============================
+
+Refer below link for WSL2 setup and Linux configuration,
+
+[Setup_Development_environment](https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/766664427/Onboarding#Onboarding-%F0%9F%8C%B1Developmentenvironment)
+
+
 MPU SW compilation
 =====================
 Refer below link for MPU repo configuration and SW compilation,
@@ -8,13 +16,6 @@ Refer below link for MPU repo configuration and SW compilation,
 To build SW from root, Compile in devcontainer 
 
 Build command: **./build.sh -P ppj_fvg4**
-
-MPC4 development environment
-===============================
-
-Refer below link for WSL2 setup and Linux configuration,
-
-[Setup_Development_environment](https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/766664427/Onboarding#Onboarding-%F0%9F%8C%B1Developmentenvironment)
 
 # How to getting started writing requirements in RST
 1. Add new rst and write requirements in it
