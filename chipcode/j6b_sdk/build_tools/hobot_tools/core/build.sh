@@ -176,6 +176,9 @@ function update_system_version()
 	if [ -n "${TAG_NAME}" ]; then
 		version="${TAG_NAME} ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S')"
 	fi
+	if [ -n "${SW_version}" ]; then
+		version="${SW_version} $(date '+%Y%m%d-%H%M%S')"
+	fi
 	if [ "$qnx" = "y" ]; then
 		if [ ! -f "${HR_TOP_DIR}/install/etc/version" ]; then
 			touch "${HR_TOP_DIR}/install/etc/version"
