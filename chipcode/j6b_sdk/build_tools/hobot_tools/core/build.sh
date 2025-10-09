@@ -176,9 +176,6 @@ function update_system_version()
 	if [ -n "${TAG_NAME}" ]; then
 		version="${TAG_NAME} ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S')"
 	fi
-	if [ -n "${SW_version}" ]; then
-		version="${SW_version} $(date '+%Y%m%d-%H%M%S')"
-	fi
 	if [ "$qnx" = "y" ]; then
 		if [ ! -f "${HR_TOP_DIR}/install/etc/version" ]; then
 			touch "${HR_TOP_DIR}/install/etc/version"
@@ -189,6 +186,31 @@ function update_system_version()
 	else
 		if [ -d "${DEPLOY_ROOTFS_DIR}/etc" ]; then
 			echo "${version}" > "${DEPLOY_ROOTFS_DIR}"/etc/version
+		else
+			echo "Please . envsetup.sh to uncompress rootfs pkg"
+			exit 1
+		fi
+	fi
+}
+
+function update_software_version()
+{
+	# TODO Optimize the format of the system version number, "base version + date"
+	ID_NAME=$(id -u -n)
+	sw_version="$ID_NAME@$(hostname)"
+	if [ -n "${SW_version}" ]; then
+		sw_version="${SW_version} "
+	fi
+	if [ "$qnx" = "y" ]; then
+		if [ ! -f "${HR_TOP_DIR}/install/etc/sw_version" ]; then
+			touch "${HR_TOP_DIR}/install/etc/sw_version"
+		fi
+		echo "${sw_version}" > "${HR_TOP_DIR}"/install/etc/sw_version
+		mkdir -p "${DEPLOY_ROOTFS_DIR}"/etc
+		cp "${HR_TOP_DIR}"/install/etc/sw_version "${DEPLOY_ROOTFS_DIR}"/etc/sw_version
+	else
+		if [ -d "${DEPLOY_ROOTFS_DIR}/etc" ]; then
+			echo "${sw_version}" > "${DEPLOY_ROOTFS_DIR}"/etc/version
 		else
 			echo "Please . envsetup.sh to uncompress rootfs pkg"
 			exit 1
@@ -449,12 +471,15 @@ function build_img
 	if [ "$qnx" = "y" ]; then
 		PATH=$PATH:$QNX_HOST/usr/bin:$QNX_CONFIGURATION/bin:$QNX_BASE/jre/bin:$QNX_BASE/host/common/bin
 		update_system_version
+		update_software_version
 		update_runtime_config
 	else
 		if [ ! -f "${DEPLOY_ROOTFS_DIR}"/etc/version ]; then
 			update_system_version
 		fi
-
+        if [ ! -f "${DEPLOY_ROOTFS_DIR}"/etc/sw_version ]; then
+			update_software_version
+		fi
 		if [ ! -f "${DEPLOY_ROOTFS_DIR}"/etc/runtime_config ] || [ ! -f "${DEPLOY_ROOTFS_DIR}"/etc/hb-fstab ]; then
 			update_runtime_config
 		fi
