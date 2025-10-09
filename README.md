@@ -1,7 +1,14 @@
-To build SW from root
-=====================
+# To build SW from root
+
+## ppj_fvg4
 Compile in devcontainer 
 ./build.sh -P ppj_fvg4
+
+## cpj_nissan
+Compile in devcontainer 
+./build.sh -P cpj_nissan
+
+
 
 # How to getting started writing requirements in RST
 1. Add new rst and write requirements in it
