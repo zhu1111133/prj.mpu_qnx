@@ -1,7 +1,7 @@
 
 MPU SW compilation
 =====================
-Refer below page MPU repo configuration and SW compilation,
+Refer below page for MPU repo configuration and SW compilation,
 
 https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/766664427/Onboarding#Onboarding-MPUcompilation
 
