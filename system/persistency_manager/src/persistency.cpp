@@ -31,7 +31,6 @@ using namespace ara::per;
 const ara::core::String shortNameDB("DB1_R_PORT");
 const ara::core::String shortNameF("File_R_Port");
 const ara::core::String shortNameDB2("DB2_R_PORT");
-uint32_t unusedVar;
 
 // /** \name WriteToDatabase
 //   *
