@@ -1,3 +1,4 @@
+include Makefile.isp_config
 ifneq (${SRC_DEVICE_COMMON_DIR},)
 include ${SRC_DEVICE_COMMON_DIR}/Makefile
 else ifneq (${SRC_BUILD_DIR},)
@@ -12,7 +13,7 @@ CFLAGS += -fPIC -Wno-missing-braces -shared -lrt -ldl -pthread
 
 #CROSS_COMPILE=/home/ie-e/tools/gcc-linaro-6.5.0-2018.12-x86_64_aarch64-linux-gnu/bin/aarch64-linux-gnu-
 #CC=$(CROSS_COMPILE)gcc
-J2CS_IN1 = $(wildcard *_dynamic.json)
+J2CS_IN1 = $(shell ls *_dynamic.json) # switch from wildcard to shell as files only exist are downloading
 
 J2CS_IN2 = $(J2CS_IN1)
 J2CS_IN2 := $(subst _calib0,,$(J2CS_IN2))

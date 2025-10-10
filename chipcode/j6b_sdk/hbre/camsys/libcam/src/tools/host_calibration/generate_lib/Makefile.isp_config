@@ -1,0 +1,16 @@
+$(info ---------------------------------------------------------------------------------------------------------------------)
+$(info downloading ISP config for Omnivision OX08D)
+OUTPUT_DIR_NAME := mpc4_omnivision_ox08d_isp_configs
+CONFIG_NAME := mpc4_omnivision_ox08d_pwl2_v00
+ARCHIVE_NAME := $(CONFIG_NAME)_3a5977bbe2bb940f7dfc2f82109fd825.tar.gz
+ARTIFACTORY_URL := https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-develop-local/viper/teams/imp/isp/arm_mali_c78ae/configs/$(ARCHIVE_NAME)
+mkfile_path := $(abspath $(lastword $(MAKEFILE_LIST)))
+CURRENT_DIR := $(dir $(mkfile_path))
+OUTPUT_DIR := $(CURRENT_DIR)$(OUTPUT_DIR_NAME)
+
+temp_var := $(shell mkdir -p $(OUTPUT_DIR))
+temp_var := $(shell wget $(ARTIFACTORY_URL) --directory-prefix $(OUTPUT_DIR) --timestamping)
+temp_var := $(shell tar xvf $(OUTPUT_DIR)/$(ARCHIVE_NAME) --directory=$(OUTPUT_DIR)/)
+temp_var := $(shell cp $(OUTPUT_DIR)/$(CONFIG_NAME)_static.json $(CURRENT_DIR)/$(CONFIG_NAME)_static.json)
+temp_var := $(shell cp $(OUTPUT_DIR)/$(CONFIG_NAME)_dynamic.json $(CURRENT_DIR)/$(CONFIG_NAME)_dynamic.json)
+$(info ---------------------------------------------------------------------------------------------------------------------)
