@@ -33,7 +33,7 @@
 //#include "vdarequester.hpp"
 //#include "vsmrequester.hpp"
 //#include "diagrequester.hpp"
-//#include "diagprovider.hpp"
+#include "diagprovider.hpp"
 #include "componentParameterRef.hpp"
 //#include "securityrequester.hpp"
 #include "bootchainprovider.hpp"
@@ -69,7 +69,7 @@ public:
 
     void start(
         FunctionManager::Ptr functionManager,
-        //DiagProvider::Ptr diagProvider,
+        DiagProvider::Ptr diagProvider,
         //DaProvider::Ptr daProvider,
         //StmRequester::Ptr stmRequester,
         //UCMMRequester::Ptr ucmmRequester,
@@ -92,7 +92,7 @@ private:
     ComponentParameterRef& m_paraRef;
 
     FunctionManager::Ptr m_functionManager{nullptr};
-    //DiagProvider::Ptr m_diagProvider{nullptr};
+    DiagProvider::Ptr m_diagProvider{nullptr};
     //DaProvider::Ptr m_daProvider{nullptr};
     //StmRequester::Ptr m_stmRequester{nullptr};
     //UCMMRequester::Ptr m_ucmmRequester{nullptr};
