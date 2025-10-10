@@ -6,25 +6,48 @@ Refer below link for WSL2 setup and Linux configuration,
 
 [Setup_Development_environment](https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/766664427/Onboarding#Onboarding-%F0%9F%8C%B1Developmentenvironment)
 
-
 MPU SW compilation
 =====================
 Refer below link for MPU repo configuration and SW compilation,
 
 [MPU_QNX_compilation](https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/766664427/Onboarding#Onboarding-MPUcompilation)
 
-To build SW from root, 
+To build the complete SW refer the below commands
 
 #### ppj_fvg4 variant
 Compile in devcontainer and build SW from root
+
+```
 ./build.sh -P ppj_fvg4
+```
 
 #### cpj_nissan variant
 Compile in devcontainer and build SW from root
+
+```
 ./build.sh -P cpj_nissan
+```
 
+# How to switch to conan1 version in MPU:
 
-# How to getting started writing requirements in RST
+By Default Conan2 is available as part of MPU Dev-container, if Conan1 is needed then use below command to switch the version
+
+```
+source /opt/python/conan1/bin/activate
+```
+
+# To build SDK compilation
+
+```
+cd chipcode/j6b_sdk
+source build_tools/Compiler/qnx800/qnxsdp-env.sh
+echo "3" | make lunch (choose options j6b_mpc4_debug_defconfig)
+source envsetup.sh full
+export JLEVEL=15
+./build.sh all
+```
+
+# How to get started writing requirements in RST
 1. Add new rst and write requirements in it
 2. Include rst file into index.rst -> toctree
 
