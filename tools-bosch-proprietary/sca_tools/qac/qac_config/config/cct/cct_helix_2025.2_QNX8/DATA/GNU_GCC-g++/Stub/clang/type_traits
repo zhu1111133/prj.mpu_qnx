@@ -1,0 +1,13 @@
+// type_traits
+//
+
+#ifndef INCLUDED_PRLGCC_CLANG_TYPE_TRAITS
+#define INCLUDED_PRLGCC_CLANG_TYPE_TRAITS
+
+#include_next <type_traits>
+
+#  if ! defined (_LIBCPP_VERSION)
+#    include <bits/qacpp_int128_type_traits.h>
+#  endif
+
+#endif

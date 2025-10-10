@@ -14,4 +14,4 @@
 
 variables:
   - name: buildContainer
-    value: "artifactory-02.boschdevcloud.com/mpc4-docker-temp-local/mpu:2025-09-15.140021-base"
+    value: "artifactory-02.boschdevcloud.com/mpc4-docker-release-local/mpu:2025-09-23.084642-base"

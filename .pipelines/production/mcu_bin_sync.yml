@@ -46,7 +46,8 @@ parameters:
   - name: target_artifacts
     type: object
     default:
-      - BUILD_ghsarm_ppj_fvg4_Release_app
+      - BUILD_ghsarm_ppj_fvg4_armv8r_j6bBosch1BB1_Release_app
+      - BUILD_ghsarm_ppj_fvg4_armv8r_j6bBosch2BB1_Release_app
       - BUILD_ghsarm_Release_sbl
 
 resources:
@@ -56,6 +57,7 @@ resources:
       endpoint: bdc-artifactory-02-docker-registry
       env:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
         SQUISHCOCO_LICENSE_SERVER: rb-lic-coco-cloud.bosch.tech:49344
 
@@ -82,7 +84,7 @@ stages:
               echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
               sudo apt update
               sudo apt install gh -y
-              
+
               # Verify
               gh --version
             displayName: 'Install GitHub CLI'
@@ -107,7 +109,7 @@ stages:
                 artifactName: ${{ artifact }}
                 targetPath: '$(Build.Repository.LocalPath)/artifacts/${{ artifact }}'
               displayName: "Download mcu ${{ artifact }} bin artifact from Azure Pipeline"
-          
+
           - script: |
               echo "Checkout develop branch and copy new bins..."
               git fetch
@@ -118,20 +120,26 @@ stages:
               for artifact in "${artifacts[@]}"
               do
                 echo "Copying target: $artifact"
-                if [[ $artifact == "BUILD_ghsarm_ppj_fvg4_Release_app" ]]; then
-                  cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_ppj_fvg4_Release_app/rpu_mpc4_ghsarm_app.bin $(Build.Repository.LocalPath)/mcubin_qnx/jetour_d01/rpu_jetour_d01_app.bin
-                  cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_ppj_fvg4_Release_app/src/vinfo/vInfo.h $(Build.Repository.LocalPath)/mcubin_qnx/jetour_d01/build_version_info.h
+                if [[ $artifact == "BUILD_ghsarm_ppj_fvg4_armv8r_j6bBosch1BB1_Release_app" ]]; then
+                
+                  cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_ppj_fvg4_armv8r_j6bBosch1BB1_Release_app/rpu_mpc4_ghsarm_app.bin $(Build.Repository.LocalPath)/mcubin/ppj_fvg4/rpu_ppj_fvg4_app_1b.bin
+
+                elif [[ $artifact == "BUILD_ghsarm_ppj_fvg4_armv8r_j6bBosch2BB1_Release_app" ]]; then
+
+                  cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_ppj_fvg4_armv8r_j6bBosch2BB1_Release_app/rpu_mpc4_ghsarm_app.bin $(Build.Repository.LocalPath)/mcubin/ppj_fvg4/rpu_ppj_fvg4_app_2b.bin
+
                 elif [[ $artifact == "BUILD_ghsarm_Release_sbl" ]]; then
-                  cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_Release_sbl/rpu_mpc4_ghsarm_sbl.bin $(Build.Repository.LocalPath)/mcubin_qnx/jetour_d01/rpu_jetour_d01_sbl.bin
+
+                  cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_Release_sbl/rpu_mpc4_ghsarm_sbl.bin $(Build.Repository.LocalPath)/mcubin/ppj_fvg4/rpu_ppj_fvg4_sbl.bin
+
                 fi
               done
 
               # Cleanup mcu downloaded artifacts
               rm -rf $(Build.Repository.LocalPath)/artifacts
-              
-              # Add, commit and push the changes 
-              git add mcubin_qnx/
+
+              # Add, commit and push the changes
+              git add mcubin/
               git commit -m 'MPCGIV-3738 Sync new binaries for nightly build'
               git push origin ${{parameters.branch_name}}
             displayName: 'Checkout develop branch and Commit mcu changes'
-            

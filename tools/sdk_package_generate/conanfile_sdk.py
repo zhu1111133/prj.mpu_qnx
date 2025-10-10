@@ -50,6 +50,7 @@ class J6BSDKConanfile(ConanFile):
 
         self.cpp_info.includedirs = [
             "install/usr/include",
+            "install/usr/include/ffmpeg",
         ]
 
         self.cpp_info.libdirs = [
@@ -69,7 +70,11 @@ class J6BSDKConanfile(ConanFile):
             "cjson",
             "gdcbin",
             "hbipcfhal",
-            "jsoncpp"
+            "jsoncpp",
+            "avformat",
+            "avcodec",
+            "avutil",
+            "multimedia"
         ]
 
         self.cpp_info.sharedlinkflags = ["-Wl,-unresolved-symbols=ignore-in-shared-libs"]

@@ -1,7 +1,7 @@
 /// ==============================================================================
 /// C O P Y R I G H T
 /// ------------------------------------------------------------------------------
-/// Copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+/// Copyright (c) 2025 by Robert Bosch GmbH. All rights reserved.
 ///
 /// The reproduction, distribution and utilization of this file as
 /// well as the communication of its contents to others without express
@@ -10,27 +10,22 @@
 /// of a patent, utility model or design.
 /// ==============================================================================
 
-/// @file         src/app/otaclient/main.cpp
+/// @file         src/app/otaclient/Executable/src/Exe_OTAClient.cpp
 /// @brief
-/// @copyright    Robert Bosch GmbH 2022
-/// @author       XQU7SGH
+/// @copyright    Robert Bosch GmbH 2025
+/// @author       
 /// @version
 /// @remarks
 
-#include <ara/log/logger.h>
-//#include <ara/per/file_storage.h>
-//#include <ara/per/key_value_storage.h>
-
 #include <algorithm>
 #include <chrono>
+#include <thread>
+#include <cstdlib>
 #include <iostream>
 #include <thread>
 /* PRQA S 1034 EOF #RB_DEVIATION_PJ-W3_qacpp_1034 */
 /* PRQA S 5187 EOF #RB_DEVIATION_PJ-W3_ascm_5187 */
 #include <csignal>
-#include <cstdlib>
-#include <iostream>
-#include <stdlib.h>
 #include <unistd.h>
 
 #include <ara/runtime.h> /*PRQA S 1012 ++*/
@@ -59,7 +54,6 @@
 #include "vsmrequester.hpp"
 //#include "diagprovider.hpp"
 
-//using namespace ara::per;
 
 namespace Executable
 {
@@ -124,8 +118,8 @@ int main(int argc, char* argv[])
         const std::string APP_NAME{"/ota_client"};  // unique identifier
 
         /* PRQA S 5022 EOF #RB_DEVIATION_PJ-W3_certcppcm_5022 */
-        std::ignore = std::signal(SIGINT, &Executable::signalHandler);
-        std::ignore = std::signal(SIGTERM, &Executable::signalHandler);
+        std::ignore = std::std::signal(SIGINT, &Executable::signalHandler);
+        std::ignore = std::std::signal(SIGTERM, &Executable::signalHandler);
 
         const ara::core::Result<void> rt{ara::core::Initialize()};
 
@@ -182,6 +176,7 @@ int main(int argc, char* argv[])
             /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
             componentsManager->start(
                 std::make_unique<FunctionManager>(parameterRef, std::make_unique<Event>(EventId::EventFunctionManager)),
+                std::make_unique<FunctionManager>(parameterRef, std::make_unique<Event>(EventId::EventFunctionManager)),
                 //std::make_shared<DiagProvider>(parameterRef, std::make_unique<Event>(EventId::EventDiagProvider)),
                 //std::make_shared<DaProvider>(parameterRef, std::make_unique<Event>(EventId::EventDaProvider)),
                 //std::make_unique<StmRequester>(parameterRef, std::make_unique<Event>(EventId::EventStmRequester)),
@@ -192,6 +187,7 @@ int main(int argc, char* argv[])
                 std::make_unique<VsmRequester>(parameterRef, std::make_unique<Event>(EventId::EventVsmRequester)),
                 //std::make_unique<DiagRequester>(parameterRef, std::make_unique<Event>(EventId::EventDiagRequester)),
                 //std::make_unique<SecurityRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecurityRequester)),
+                std::make_unique<BootChainProvider>(parameterRef, std::make_unique<Event>(EventId::EventBootChainProvider))
                 std::make_unique<BootChainProvider>(parameterRef, std::make_unique<Event>(EventId::EventBootChainProvider))
                 );
 

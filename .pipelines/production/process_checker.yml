@@ -58,6 +58,7 @@ resources:
       env:
         USER: $(technical-user-name)
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
         http_proxy: http://rb-proxy-sl.bosch.com:8080
         https_proxy: http://rb-proxy-sl.bosch.com:8080
@@ -68,6 +69,7 @@ resources:
       endpoint: bdc-artifactory-02-docker-registry
       env:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
 
 stages:
   - stage: check_branch_pattern

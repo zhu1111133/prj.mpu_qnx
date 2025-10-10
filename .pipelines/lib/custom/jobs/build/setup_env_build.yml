@@ -40,18 +40,24 @@ steps:
       ln -sf /build-python3-env ~/.local/
     displayName: Setup python environment for QNX
 
-  - bash: |
-      set -exo pipefail
-      LOG_COMBINE_SCRIPT="$(Build.Repository.LocalPath)/.pipelines/lib/custom/jobs/build/combine_build_logs.sh"
-      COMPILE_COMMANDS_COMBINE_SCRIPT="$(Build.Repository.LocalPath)/.pipelines/lib/custom/jobs/build/combine_compile_commands.sh"
-      echo "##vso[task.setvariable variable=LOG_COMBINE_SCRIPT]$LOG_COMBINE_SCRIPT"
-      echo "##vso[task.setvariable variable=COMPILE_COMMANDS_COMBINE_SCRIPT]$COMPILE_COMMANDS_COMBINE_SCRIPT"
-    displayName: Setup combine script environment
-
   - ${{ if eq(parameters.USE_ONPREM_AGENT, false) }}:
     - script: |
         sudo sed -i "s|3059@rb-lic-covlicd.de.bosch.com,3059@rb-lic-covlicd-cloud.bosch.tech|3059@rb-lic-covlicd-cloud.bosch.tech|g" "/opt/Synopsys/Coverity-2025.06/bin/license.config"
         cat /opt/Synopsys/Coverity-2025.06/bin/license.config
       displayName: 'Change coverity license to cloud'
 
-  
+  - bash: |
+      set -eo pipefail
+      echo "##vso[task.setvariable variable=USER]$(technical-user-name)"
+      echo "##vso[task.setvariable variable=ARTIFACTORY02_BDC_TOKEN]$(technical-user-token-bdc-artifactory-02)"
+    displayName: Set up artifactory credentials
+
+  - bash: |
+      set -eo pipefail
+      tools/cx-scripts/setup_bdc_credential.sh
+    displayName: Setup Credentials
+    env:
+      LOGIN_USER: $(technical-user-name)
+      GITHUB_TOKEN: $(technical-user-token-github)
+      ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+      SOCO06_TOKEN: $(technical-user-token-soco06)
