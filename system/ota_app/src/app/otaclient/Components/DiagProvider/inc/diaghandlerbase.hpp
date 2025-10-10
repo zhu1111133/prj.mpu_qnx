@@ -55,11 +55,7 @@ enum class DiagHanderRequestSequence : UInt8
 class DiagHandlerBase
 {
 public:
-    using DoPromiseType = Variant<
-        Promise<UDS_38_RequestingtoTransferFileAck>,
-        Promise<UDS_36_TransmittingDataAck>,
-        Promise<UDS_37_RequestingtoExitDownloadingModeAck>,
-        Promise<void>>;  /// using ara::core::Variant
+    using DoPromiseType = void*;
 
     using Ptr = std::shared_ptr<DiagHandlerBase>;
 
@@ -83,8 +79,8 @@ public:
     virtual Future<UDS_37_RequestingtoExitDownloadingModeAck> transferExit(UInt64 size) = 0;
 
 protected:
-    void safeMapEmplace(SeqId seqId, DoPromiseType&& pr);
-    DoPromiseType&& safeMapAt(SeqId seqId);
+    void safeMapEmplace(SeqId seqId, DoPromiseType pr);
+    DoPromiseType safeMapAt(SeqId seqId);
     void safeMapErase(SeqId seqId);
 
     Map<SeqId, DoPromiseType> m_promiseMap{};  /// promise map of SeqId and DoPromiseType
