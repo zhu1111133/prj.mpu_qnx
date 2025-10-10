@@ -99,7 +99,7 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagUploadHandler::transferFile(UDS_3
         // send the event
         if (m_providerPtr != nullptr) {
             const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
-            safeMapEmplace(id, std::move(p));
+            safeMapEmplace(id, &p);
             m_providerPtr->getEvent().sendEvent(EventId::EventDiagSlaveRequester, std::move(msgPtr));
             f.wait();
         }
@@ -138,7 +138,7 @@ Future<UDS_36_TransmittingDataAck> DiagUploadHandler::transferData(UDS_36_Transm
         // send the event
         if (m_providerPtr != nullptr) {
             const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
-            safeMapEmplace(id, std::move(p));
+            safeMapEmplace(id, &(p));
             m_providerPtr->getEvent().sendEvent(EventId::EventDiagSlaveRequester, std::move(msgPtr));
             f.wait();
             // return f;
@@ -171,7 +171,7 @@ Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagUploadHandler::transferExi
         // send the eventc
         if (m_providerPtr != nullptr) {
             const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
-            safeMapEmplace(id, std::move(p));
+            safeMapEmplace(id, &(p));
             m_providerPtr->getEvent().sendEvent(EventId::EventDiagSlaveRequester, std::move(msgPtr));
             f.wait();
             // return f;
@@ -292,7 +292,7 @@ void DiagUploadHandler::slaveFileTransferUploadRes(Message& msg)
         Log_Error(m_paraRef.log) << "This error msg";
     }
     auto pr = safeMapAt(msg.getSeqId());
-    Promise<UDS_38_RequestingtoTransferFileAck>* const p = pr.get<Promise<UDS_38_RequestingtoTransferFileAck>>();
+    Promise<UDS_38_RequestingtoTransferFileAck>*  p = static_cast< Promise<UDS_38_RequestingtoTransferFileAck>* >(pr);
     if (nullptr != p) {
         p->set_value(udsReadFileAck);
         safeMapErase(msg.getSeqId());
@@ -328,7 +328,7 @@ void DiagUploadHandler::slaveFileTransferDataRes(Message& msg)
         // ToDo Error handler
     }
     auto pr = safeMapAt(msg.getSeqId());
-    Promise<UDS_36_TransmittingDataAck>* const p = pr.get<Promise<UDS_36_TransmittingDataAck>>();
+    Promise<UDS_36_TransmittingDataAck>*  p = static_cast< Promise<UDS_36_TransmittingDataAck>* >(pr);
     if (nullptr != p) {
         p->set_value(udsTransmittingDataAck);
         safeMapErase(msg.getSeqId());
@@ -358,7 +358,8 @@ void DiagUploadHandler::slaveFileTransferExitRes(Message& msg)
         // ToDo Error handler
     }
     auto pr = safeMapAt(msg.getSeqId());
-    Promise<UDS_37_RequestingtoExitDownloadingModeAck>* const p = pr.get<Promise<UDS_37_RequestingtoExitDownloadingModeAck>>();
+    Promise<UDS_37_RequestingtoExitDownloadingModeAck>*  p = static_cast< Promise<UDS_37_RequestingtoExitDownloadingModeAck>* >(pr);
+  
     if (nullptr != p) {
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
         p->set_value(udsExitModeAck);
