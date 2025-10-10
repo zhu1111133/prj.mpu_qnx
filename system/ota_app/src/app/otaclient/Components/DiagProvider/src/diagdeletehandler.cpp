@@ -59,7 +59,7 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagDeleteHandler::transferFile(UDS_3
         msgPtr->setFilepath(filePath);
         // send the event
         const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
-        safeMapEmplace(id, std::move(p));
+        safeMapEmplace(id, &p);
         m_providerPtr->getEvent().sendEvent(EventId::EventDiagSlaveRequester, std::move(msgPtr));
         f.wait();
         return f;
@@ -118,9 +118,10 @@ void DiagDeleteHandler::slaveFileTransferDeleteRes(Message& msg)
         // ToDo Error handler
     }
     auto pr = safeMapAt(msg.getSeqId());
-    Promise<UDS_38_RequestingtoTransferFileAck>* const p = pr.get<Promise<UDS_38_RequestingtoTransferFileAck>>();
-    if (nullptr != p) {
-        /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
+    Promise<UDS_38_RequestingtoTransferFileAck>*  p = static_cast< Promise<UDS_38_RequestingtoTransferFileAck>* >(pr);
+
+     if (nullptr != p) {
+        /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */ 
         p->set_value(udsDeleteFileAck);
         safeMapErase(msg.getSeqId());
     }
