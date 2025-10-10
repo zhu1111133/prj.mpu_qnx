@@ -59,13 +59,7 @@ class DiagProvider : public EventService, public std::enable_shared_from_this<Di
 public:
     using Ptr = std::shared_ptr<DiagProvider>;
 
-    using DoPromiseType = Variant<
-        Promise<DID_F0F2_InstallProgressObtainingReadAck>,
-        Promise<RID_DD02_SecuritySignatureVerifyStartAck>,
-        Promise<RID_DD03_VersionInstallationStartAck>,
-        Promise<DiagGetActiveBootChainOutput>,
-        Promise<void>>;  /// using ara::core::Variant
-
+    using DoPromiseType1 = void*;
     /// Explicit parameterized constructor
     explicit DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr);
 
@@ -114,12 +108,12 @@ private:
     UInt16 getTransferDataTotalResetCounter() const;
     void incTransferDataTotalResetCounter();
     Bool judgeDiagTransmittingDataSequence(UInt8 seq);
-    void safeMapEmplace(SeqId seqId, DoPromiseType&& pr);
-    DoPromiseType&& safeMapAt(SeqId seqId);
+    void safeMapEmplace(SeqId seqId, DoPromiseType1 pr);
+    DoPromiseType1 safeMapAt(SeqId seqId);
     void safeMapErase(SeqId seqId);
 
 private:
-    Map<SeqId, DoPromiseType> m_promiseMap{};  /// promise map of SeqId and DoPromiseType
+    Map<SeqId, DoPromiseType1> m_promiseMap{};  /// promise map of SeqId and DoPromiseType
     std::mutex m_promiseMapMutex{};            /// protects m_promiseMap
     ComponentParameterRef& m_paraRef;
     DiagDownloadRequester::Ptr m_diagDownloadRequest;
