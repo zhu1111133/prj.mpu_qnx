@@ -37,6 +37,9 @@ platform_setup()
     echo "export RB_CUSTOMER_NAME=$CUSTOMER" >> $tmp_environment_variables
     echo "export RB_TARGET_ARCHITECTURE=$TARGET_ARCHITECTURE" >> $tmp_environment_variables
     echo "export VRTEB_SDK_COMPILER_HOME1=${OUT_TOOLCHAIN_DIR}arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/bin" >> $tmp_environment_variables
+    if [ $DV_TEST == "y" ]; then
+        echo "export DV_TEST=$DV_TEST" >> $tmp_environment_variables
+    fi
 
     chmod 755 $tmp_environment_variables
 

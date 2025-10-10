@@ -24,6 +24,10 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 add_compile_options(-Wl,-z,defs)
 add_compile_options(-D_FORTIFY_SOURCE=2 -O2)
 
+if("$ENV{DV_TEST}" STREQUAL "y")
+    add_compile_options(-DDV_TEST)
+endif()
+
 #set(ARCHITECTURE "aarch64")
 set(ROOT_PROJECT_PATH "$ENV{ROOT_PROJECT_PATH}")
 set(VRTE_ARCH_ROOT "$ENV{VRTE_ARCH_ROOT}")
