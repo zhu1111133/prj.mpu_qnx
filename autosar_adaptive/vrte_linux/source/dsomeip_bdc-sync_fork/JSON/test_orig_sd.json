@@ -1,5 +1,0 @@
-{
-  "timebases":[
-      {"name" : "/sysclock", "type" : "dummy"}
-  ]
-}

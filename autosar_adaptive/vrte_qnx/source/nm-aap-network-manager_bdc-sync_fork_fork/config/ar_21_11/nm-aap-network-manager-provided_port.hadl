@@ -1,8 +1,0 @@
-import ara.nm.NetworkState
-
-package ara.nm {
-
-    component NM_NetworkState {
-        provide PP_NetworkState id single for NetworkState
-    }
-}

@@ -1,8 +1,0 @@
-﻿Custom settings via AdminData,,Standard settings,,,
-MachineDesign (Tuned in Snippet 3),Provided|RequiredSomeipServiceInstance (Tuned in Snippet 2),SomeipEventDeployment (Tuned in Snippet 1),SomeipMethodDeployment (Tuned similar to Events),SomeIpCollectionProps (Tuned in Snippet 4),ServiceInstanceToMachineMapping (Tuned in Snippet 5)
-udp_cancel_overlapped_data,so_rcv_buf_for_unreliable_port,SEPARATION-TIME,SEPARATION-TIME-REQUEST,UDP-COLLECTION-TRIGGER,UDP-COLLECTION-BUFFER-SIZE-THRESHOLD
-udp_maximum_receive_buffer_size,,BURST-SIZE,SEPARATION-TIME-RESPONSE,UDP-COLLECTION-BUFFER-TIMEOUT ,
-max_tx_buffer_for_someip_msg,,MAXIMUM-SEGMENT-LENGTH,BURST-SIZE-REQUEST,,
-wait_timer_for_segmented_data,,,BURST-SIZE-RESPONSE,,
-sd_collection_timeout,,,MAXIMUM-SEGMENT-LENGTH-REQUEST,,
-,,,MAXIMUM-SEGMENT-LENGTH-RESPONSE,,

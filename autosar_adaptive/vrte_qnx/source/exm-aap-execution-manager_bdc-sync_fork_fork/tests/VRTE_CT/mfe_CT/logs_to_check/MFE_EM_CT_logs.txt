@@ -1,3 +1,0 @@
-CTEST: MFE_EM_CT.Verify_GetListOfAppByRole
-DependencyVerifier::Verify() - Succeeded: there are no circular dependencies
-ManifestFrontEnd::GetListOfAppByRole successfully executed

@@ -1,1 +1,0 @@
-../../doc/dlt_system_monitor.md

@@ -1,1 +1,0 @@
-../../smoketest/dlt-blockmode-test.sh

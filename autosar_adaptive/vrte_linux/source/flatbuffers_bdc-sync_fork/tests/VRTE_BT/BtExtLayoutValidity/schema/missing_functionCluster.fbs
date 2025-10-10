@@ -1,6 +1,0 @@
-table _ {
-    versionMajor: int;
-    versionMinor: int;
-}
-
-root_type _;
