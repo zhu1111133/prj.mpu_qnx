@@ -229,11 +229,10 @@ void CampaignPhaseSwp::requestSwPackageList(const Vector<SoftwarePackageName>& x
     for (auto& name : xferlist) {
         Log_Debug(m_paraRef.log) << __FUNCTION__ << __LINE__;
         // for parallel scenario, we should check if the software package has been started transferred before registering, otherwise we will request package twice.
-        //skip the driver approve for MPC4
-        //if (checkNeedRsv(name)) {
+        if (checkNeedRsv(name)) {
             Log_Debug(m_paraRef.log) << "register sw " << name;
             m_transferMgr->registerRsv(name);
-        //}
+        }
     }
     //set system id to working without approval checking for MPC4
     m_stsId = StsId::kWorking;
@@ -323,7 +322,7 @@ void CampaignPhaseSwp::approveProc(CampaignStateType state)
         safetyConditionsReq(std::move(safetyConditions));
     }
 
-    //approvalRequiredReq(m_approval_required);
+    approvalRequiredReq(m_approval_required);
 }
 bool CampaignPhaseSwp::allStepDoneProc()
 {

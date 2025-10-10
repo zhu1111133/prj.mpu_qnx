@@ -92,8 +92,8 @@ using bosch::bsw::ucmm::FunctionManager;
 using bosch::bsw::ucmm::OtaPersistence;
 using bosch::bsw::ucmm::UCMMProvider;
 using bosch::bsw::ucmm::UCMRequesterMgr;
-//using bosch::bsw::ucmm::VdaProvider;
-//using bosch::bsw::ucmm::VsmProvider;
+using bosch::bsw::ucmm::VdaProvider;
+using bosch::bsw::ucmm::VsmProvider;
 
 using bosch::bsw::Char;
 using bosch::bsw::Int16;
@@ -187,8 +187,8 @@ int main(int argc, char* argv[])
             componentsManager->start(
                 std::make_unique<FunctionManager>(parameterRef, std::make_unique<Event>(EventId::EventFunctionManager)),
                 std::make_unique<UCMMProvider>(parameterRef, std::make_unique<Event>(EventId::EventUcmmProvider), ara::com::InstanceIdentifier("829"), ara::com::MethodCallProcessingMode::kEvent),
-                //std::make_unique<VdaProvider>(parameterRef, std::make_unique<Event>(EventId::EventVdaProvider), ara::com::InstanceIdentifier("6829"), ara::com::MethodCallProcessingMode::kEvent),
-                //std::make_unique<VsmProvider>(parameterRef, std::make_unique<Event>(EventId::EventVsmProvider), ara::com::InstanceIdentifier("6230"), ara::com::MethodCallProcessingMode::kEvent),
+                std::make_unique<VdaProvider>(parameterRef, std::make_unique<Event>(EventId::EventVdaProvider), ara::com::InstanceIdentifier("6829"), ara::com::MethodCallProcessingMode::kEvent),
+                std::make_unique<VsmProvider>(parameterRef, std::make_unique<Event>(EventId::EventVsmProvider), ara::com::InstanceIdentifier("6230"), ara::com::MethodCallProcessingMode::kEvent),
                 std::make_unique<UCMRequesterMgr>(parameterRef, std::make_unique<Event>(EventId::EventUcmRequesterMgr), cmdLinePtr->getUcmNumber())
 				);
 
