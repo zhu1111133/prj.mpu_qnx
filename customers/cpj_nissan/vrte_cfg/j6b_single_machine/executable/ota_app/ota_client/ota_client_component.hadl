@@ -1,0 +1,15 @@
+import AUTOSAR.StdTypes.string
+import AUTOSAR.StdTypes.uint16_t
+//import ara_ucm.vpkgmgr.VehiclePackageManagement
+//import RB.VRTE.StateManagement.TriggerIn_SetFunctionGroupState
+
+package ota_app{
+	interface if1 namespace otaClient_if{
+		event ev1 of uint16_t
+	}
+
+
+component OTAClient{
+	require R1 for if1
+	}
+}
