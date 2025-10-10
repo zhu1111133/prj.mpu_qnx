@@ -8,7 +8,7 @@ Compile in devcontainer
 Compile in devcontainer 
 ./build.sh -P cpj_nissan
 
-## cpj_nissan
+## cpj_isuzu
 Compile in devcontainer 
 ./build.sh -P cpj_isuzu
 
