@@ -4,6 +4,15 @@
 Compile in devcontainer 
 ./build.sh -P ppj_fvg4
 
+## ppj_fvg4
+Compile j6b_sdk inside devcontainer
+cd chipcode/j6b_sdk
+source build_tools/Compiler/qnx800/qnxsdp-env.sh
+echo "3" | make lunch
+source envsetup.sh full
+export JLEVEL=15
+./build.sh all
+
 ## cpj_nissan
 Compile in devcontainer 
 ./build.sh -P cpj_nissan
