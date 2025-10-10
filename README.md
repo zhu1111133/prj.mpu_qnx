@@ -8,7 +8,9 @@ Compile in devcontainer
 Compile in devcontainer 
 ./build.sh -P cpj_nissan
 
-
+## cpj_nissan
+Compile in devcontainer 
+./build.sh -P cpj_isuzu
 
 # How to getting started writing requirements in RST
 1. Add new rst and write requirements in it
