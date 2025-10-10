@@ -100,6 +100,7 @@ static void max96716_get_pipe_vc(deserial_info_t *deserial_if, pipe_info_t *pipe
 	for (i = 0; i < LINK_MAX; i ++) {
 		if (deserial_if->sensor_info[i] != NULL) {
 			link_vc_arry[i][0] = vc++;
+			deserial_if->sensor_vc[i] = link_vc_arry[i][0];
 			if (SENSOR_INFO(i)->config_index & BIT(B_DUAL_ROI))
 				link_vc_arry[i][1] = vc++;
 			else
@@ -108,6 +109,7 @@ static void max96716_get_pipe_vc(deserial_info_t *deserial_if, pipe_info_t *pipe
 		}
 		if (deserial_if->port_desp[i] != NULL) {
 			link_vc_arry[i][0] = vc++;
+			deserial_if->sensor_vc[i] = link_vc_arry[i][0];
 			ret = vin_string_parse(deserial_if->port_desp[i], PDESP_F_SEN_CONFIG_INDEX);
 			if ((ret >= 0) && (ret & BIT(B_DUAL_ROI)))
 				link_vc_arry[i][1] = vc++;
@@ -117,6 +119,7 @@ static void max96716_get_pipe_vc(deserial_info_t *deserial_if, pipe_info_t *pipe
 		}
 		link_vc_arry[i][0] = -1;
 		link_vc_arry[i][1] = -1;
+		deserial_if->sensor_vc[i] = -1;
 	}
 	memcpy(pipe_info->pipe_vc_arry, link_vc_arry, sizeof(link_vc_arry));
 	return;
@@ -451,11 +454,11 @@ static int32_t max96716_link_enable(deserial_info_t *deserial_if, uint8_t link_m
 		vin_err("max96716 link num %d is not support\n", pipe_info.pipe_num);
 		return -1;
 	}
-	// ret = vin_write_array(bus, slave_addr, REG16_VAL8, setting_size, pdata);
-	// if (ret < 0) {
-	// 	vin_err("write max96716 video pipe fail!\n");
-	// 	return ret;
-	// }
+	ret = vin_write_array(bus, slave_addr, REG16_VAL8, setting_size, pdata);
+	if (ret < 0) {
+		vin_err("write max96716 video pipe fail!\n");
+		return ret;
+	}
 
 	ret = max96716_link_lock_check(deserial_if, link_mask);
 	if (ret < 0) {
@@ -818,11 +821,40 @@ static int32_t max96716_pipe_config(deserial_info_t *deserial_if, pipe_info_t *p
 	return ret;
 }
 
+static int32_t max96716_tunnel_config(deserial_info_t *deserial_if, pipe_info_t *pipe_info)
+{
+	int32_t ret = RET_OK;
+	int32_t setting_size = 0;
+	uint32_t *pdata = NULL;
+	uint32_t bus = deserial_if->bus_num;
+	uint8_t slave_addr = (uint8_t)deserial_if->deserial_addr;
+	int32_t pipe_config_index = 0;
+
+	pipe_config_index = pipe_info->pipe_config_index;
+	max96716_get_pipe_vc(deserial_if, pipe_info);
+
+	if (pipe_info->pipe_num > 1) {
+		pdata = max96716_tunnel_yzmode_config;
+		setting_size = sizeof(max96716_tunnel_yzmode_config)/sizeof(uint32_t)/2;
+	} else {
+		pdata = max96716_tunnel_ymode_config;
+		setting_size = sizeof(max96716_tunnel_ymode_config)/sizeof(uint32_t)/2;
+	}
+	ret = vin_write_array(bus, slave_addr, REG16_VAL8, setting_size, pdata);
+	if (ret < 0) {
+		vin_err("deserial%d %s tunnel mode %d pipe setting fail\n",
+			deserial_if->index, deserial_if->deserial_name, pipe_info->pipe_num);
+		return ret;
+	}
+
+	return ret;
+}
+
 static int32_t deserial_init_rec_check(deserial_info_t *deserial_if)
 {
 	int32_t ret = RET_OK;
 
-	if (deserial_if->deserial_attr & BIT(1)) {
+	if (deserial_if->deserial_attr & DES_ATTR_SKIP_INIT) {
 		ret = -NOT_INIT_FLAG;
 		return ret;
 	}
@@ -913,7 +945,12 @@ static int32_t max96716_init(deserial_info_t *deserial_if)
 	ret = deserializer_stream_off(deserial_if, 0);
 	if (ret < 0)
 		return ret;
-	ret = max96716_pipe_config(deserial_if, &pipe_info);
+
+	if (deserial_if->deserial_attr & DES_ATTR_TUNNEL_ENABLE) {
+		ret = max96716_tunnel_config(deserial_if, &pipe_info);
+	} else {
+		ret = max96716_pipe_config(deserial_if, &pipe_info);
+	}
 	if (ret < 0) {
 		vin_err("max96716 pipe config fail!!!\n");
 		return ret;
