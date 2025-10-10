@@ -373,7 +373,7 @@ Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
 
     auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
-    safeMapEmplace(id, std::move(p));
+    safeMapEmplace(id, &p);
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
     f.wait();
     return f;
@@ -393,7 +393,7 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
     // else {
     // }
     auto pr = safeMapAt(msg.getSeqId());
-    Promise<RID_DD03_VersionInstallationStartAck>* const p = pr.get<Promise<RID_DD03_VersionInstallationStartAck>>();
+    Promise<RID_DD03_VersionInstallationStartAck>* p = static_cast< Promise<RID_DD03_VersionInstallationStartAck>*>(pr);
     if (nullptr != p) {
         p->set_value(ridDd03VersionInstallationStartAck);
         safeMapErase(msg.getSeqId());
@@ -463,7 +463,7 @@ Future<RID_DD02_SecuritySignatureVerifyStartAck> DiagProvider::diagSecuritySigna
     auto msgPtr = std::make_unique<DiagVerifyReq>(securitySignatureValue);
 
     const SeqId id = m_event.setMsgId(*msgPtr.get());
-    safeMapEmplace(id, std::move(p));
+    safeMapEmplace(id, &p);
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
     f.wait();
 
@@ -484,7 +484,8 @@ void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
 
             const RID_DD02_SecuritySignatureVerifyStartAck dd02SecuritySignatureVerifyStartAck{type};
             auto pr = safeMapAt(msg.getSeqId());
-            Promise<RID_DD02_SecuritySignatureVerifyStartAck>* const p = pr.get<Promise<RID_DD02_SecuritySignatureVerifyStartAck>>();
+            Promise<RID_DD02_SecuritySignatureVerifyStartAck>*  p = static_cast< Promise<RID_DD02_SecuritySignatureVerifyStartAck>* >(pr);
+            //Promise<RID_DD02_SecuritySignatureVerifyStartAck>* const p = pr.get<Promise<RID_DD02_SecuritySignatureVerifyStartAck>>();
             if (nullptr != p) {
                 p->set_value(dd02SecuritySignatureVerifyStartAck);
                 safeMapErase(msg.getSeqId());
@@ -510,16 +511,17 @@ Future<DiagGetActiveBootChainOutput> DiagProvider::diagGetActiveBootChainReq()
     std::unique_ptr<DiagGetActiveBootChainReq> msgPtr = std::make_unique<DiagGetActiveBootChainReq>();
 
     const SeqId id = m_event.setMsgId(*msgPtr.get());
-    safeMapEmplace(id, std::move(p));
+    safeMapEmplace(id, &p);
     m_event.sendEvent(EventId::EventBootChainProvider, std::move(msgPtr));
 
-    if (result_type::kTimeout == f.wait_for(std::chrono::seconds(5))) {
+    if (result_type::timeout == f.wait_for(std::chrono::seconds(5))) {
         const DiagGetActiveBootChainOutput out{};
         auto pr = safeMapAt(id);
-        Promise<DiagGetActiveBootChainOutput>* const outputPtr = pr.get<Promise<DiagGetActiveBootChainOutput>>();
-        if (nullptr != outputPtr) {
+        Promise<DiagGetActiveBootChainOutput>*  p = static_cast< Promise<DiagGetActiveBootChainOutput>* >(pr);
+        
+        if (nullptr != p) {
             /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
-            outputPtr->set_value(out);
+            p->set_value(out);
             safeMapErase(id);
         }
         else {
@@ -552,7 +554,8 @@ void DiagProvider::diagGetActiveBootChainRes(Message& msg)
     }
 
     auto pr = safeMapAt(msg.getSeqId());
-    Promise<DiagGetActiveBootChainOutput>* const p = pr.get<Promise<DiagGetActiveBootChainOutput>>();
+
+    Promise<DiagGetActiveBootChainOutput>*  p = static_cast< Promise<DiagGetActiveBootChainOutput>* >(pr);
     if (nullptr != p) {
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
         p->set_value(out);
@@ -563,18 +566,18 @@ void DiagProvider::diagGetActiveBootChainRes(Message& msg)
     }
 }
 
-void DiagProvider::safeMapEmplace(SeqId seqId, DiagProvider::DoPromiseType&& pr)
+void DiagProvider::safeMapEmplace(SeqId seqId, DiagProvider::DoPromiseType1 pr)
 {
     Log_Trace(m_paraRef.log) << "safeMapEmplace:" << seqId;
     const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
-    std::ignore = m_promiseMap.emplace(seqId, std::move(pr));
+    std::ignore = m_promiseMap.emplace(seqId, pr);
 }
-DiagProvider::DoPromiseType&& DiagProvider::safeMapAt(SeqId seqId)
+DiagProvider::DoPromiseType1 DiagProvider::safeMapAt(SeqId seqId)
 {
     Log_Trace(m_paraRef.log) << "safeMapAt:" << seqId;
     const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
-    return std::move(m_promiseMap[seqId]);
+    return (m_promiseMap[seqId]);
 }
 void DiagProvider::safeMapErase(SeqId seqId)
 {
