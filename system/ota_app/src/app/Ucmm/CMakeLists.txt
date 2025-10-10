@@ -13,7 +13,7 @@ set(PROJECT_VERSION 0.0.1)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/Common/)
 
 #set(COMPONENT_LIST VpkgFunctionManager UcmmProvider VdaProvider VsmProvider UcmRequester)
-set(COMPONENT_LIST VpkgFunctionManager UcmmProvider UcmRequester)
+set(COMPONENT_LIST VpkgFunctionManager UcmmProvider VdaProvider VsmProvider UcmRequester)
 
 foreach (COMPONENT ${COMPONENT_LIST})
     include_directories(Components/${COMPONENT}/inc/)

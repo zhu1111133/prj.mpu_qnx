@@ -45,20 +45,20 @@ void ComponentsManager::stop() const
     m_ucmRequesterMgr->stop();
     m_functionManager->stop();
     m_ucmmProvider->stop();
-    //m_vsmProvider->stop();
-    //m_vdaProvider->stop();
+    m_vsmProvider->stop();
+    m_vdaProvider->stop();
     bosch::bsw::swupdate::utl::TimeHelper::Instance().stopTimeThread();
     Log_Debug(m_paraRef.log) << "all components stopped";
 }
 //void ComponentsManager::start(FunctionManager::Ptr functionManager, UCMMProvider::Ptr ucmmProvider, VdaProvider::Ptr vdaProvider, VsmProvider::Ptr vsmProvider, UCMRequesterMgr::Ptr ucmRequesterMgr)
-void ComponentsManager::start(FunctionManager::Ptr functionManager, UCMMProvider::Ptr ucmmProvider, UCMRequesterMgr::Ptr ucmRequesterMgr)
+void ComponentsManager::start(FunctionManager::Ptr functionManager, UCMMProvider::Ptr ucmmProvider, VdaProvider::Ptr vdaProvider, VsmProvider::Ptr vsmProvider, UCMRequesterMgr::Ptr ucmRequesterMgr)
 
 {
     Log_Info(m_paraRef.log) << "ComponentsManager::start";
     m_functionManager = std::move(functionManager);
     m_ucmmProvider = std::move(ucmmProvider);
-    //m_vdaProvider = std::move(vdaProvider);
-    //m_vsmProvider = std::move(vsmProvider);
+    m_vdaProvider = std::move(vdaProvider);
+    m_vsmProvider = std::move(vsmProvider);
     m_ucmRequesterMgr = std::move(ucmRequesterMgr);
 
     Log_Info(m_paraRef.log) << "Reporting ExecutionState::kRunning state ...";
@@ -72,8 +72,8 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager, UCMMProvider
 
     m_ucmRequesterMgr->start();
     m_functionManager->start();
-    //m_vsmProvider->start();
-    //m_vdaProvider->start();
+    m_vsmProvider->start();
+    m_vdaProvider->start();
     // the last one, let's get ucm requester ready before we providing service to OTAClient
     m_ucmmProvider->start();
 }

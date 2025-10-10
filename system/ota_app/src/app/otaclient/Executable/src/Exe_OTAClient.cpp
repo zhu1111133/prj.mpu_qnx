@@ -61,8 +61,8 @@
 #include "ucmmrequester.hpp"
 //#include "variantrequester.hpp"
 //#include "vehicledatarequester.hpp"
-//#include "vdarequester.hpp"
-//#include "vsmrequester.hpp"
+#include "vdarequester.hpp"
+#include "vsmrequester.hpp"
 //#include "diagprovider.hpp"
 
 
@@ -92,9 +92,9 @@ using bosch::bsw::otaclient::OtaPersistence;
 //using bosch::bsw::otaclient::StmRequester;
 using bosch::bsw::otaclient::UCMMRequester;
 //using bosch::bsw::otaclient::VariantRequester;
-//using bosch::bsw::otaclient::VdaRequester;
+using bosch::bsw::otaclient::VdaRequester;
 //using bosch::bsw::otaclient::VehicleDataRequester;
-//using bosch::bsw::otaclient::VsmRequester;
+using bosch::bsw::otaclient::VsmRequester;
 using bosch::bsw::swupdate::com::Event;
 using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::log::AralogChannel;
@@ -193,8 +193,8 @@ int main(int argc, char* argv[])
                 std::make_unique<UCMMRequester>(parameterRef, std::make_unique<Event>(EventId::EventUcmmRequester), payloadSize),
                 //std::make_unique<VariantRequester>(parameterRef, std::make_unique<Event>(EventId::EventVariantRequester)),
                 //std::make_unique<VehicleDataRequester>(parameterRef, std::make_unique<Event>(EventId::EventVehicleDataRequester)),
-                //std::make_unique<VdaRequester>(parameterRef, std::make_unique<Event>(EventId::EventVdaRequester)),
-                //std::make_unique<VsmRequester>(parameterRef, std::make_unique<Event>(EventId::EventVsmRequester)),
+                std::make_unique<VdaRequester>(parameterRef, std::make_unique<Event>(EventId::EventVdaRequester)),
+                std::make_unique<VsmRequester>(parameterRef, std::make_unique<Event>(EventId::EventVsmRequester)),
                 //std::make_unique<DiagRequester>(parameterRef, std::make_unique<Event>(EventId::EventDiagRequester)),
                 //std::make_unique<SecurityRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecurityRequester)),
                 std::make_unique<BootChainProvider>(parameterRef, std::make_unique<Event>(EventId::EventBootChainProvider))

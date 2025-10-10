@@ -27,8 +27,8 @@
 
 #include "functionmanager.hpp"
 #include "ucmmprovider.hpp"
-//#include "vsmprovider.hpp"
-//#include "vdaprovider.hpp"
+#include "vsmprovider.hpp"
+#include "vdaprovider.hpp"
 #include "ucmrequestermanager.hpp"
 
 #include "componentParameterRef.hpp"
@@ -65,8 +65,8 @@ public:
     void start(
         FunctionManager::Ptr functionManager,
         UCMMProvider::Ptr ucmmProvider,
-        //VdaProvider::Ptr vdaProvider,
-        //VsmProvider::Ptr vsmProvider,
+        VdaProvider::Ptr vdaProvider,
+        VsmProvider::Ptr vsmProvider,
         UCMRequesterMgr::Ptr ucmRequesterMgr
         );
 
@@ -81,8 +81,8 @@ private:
 
     FunctionManager::Ptr m_functionManager{nullptr};
     UCMMProvider::Ptr m_ucmmProvider{nullptr};
-    //VdaProvider::Ptr m_vdaProvider{nullptr};
-    //VsmProvider::Ptr m_vsmProvider{nullptr};
+    VdaProvider::Ptr m_vdaProvider{nullptr};
+    VsmProvider::Ptr m_vsmProvider{nullptr};
     UCMRequesterMgr::Ptr m_ucmRequesterMgr{nullptr};
 };
 
