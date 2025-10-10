@@ -9,7 +9,7 @@
 
 cmake_minimum_required(VERSION 3.12)
 
-project(SecurityPlatformSpecific)
+project(SecurityPlatform)
 
-message(INFO " firewall config for QNX")
+message(INFO " platform firewall config for QNX")
 add_subdirectory(firewall)
