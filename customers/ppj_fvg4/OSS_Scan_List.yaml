@@ -20,8 +20,6 @@
 ##################################################################################
 
 OSS_Scan_no_need:
-  - prebuilds
-  - Storage_partitions_definition.xlsx
   - vrte_cfg
 
 

@@ -1,0 +1,2 @@
+echo 1 > /sys/class/vps/mipi_host0/param/nocheck
+./camera_sample -v ./vpm_config.json -c ./hb_j6dev.json -t b25 -r 10000 -s 1

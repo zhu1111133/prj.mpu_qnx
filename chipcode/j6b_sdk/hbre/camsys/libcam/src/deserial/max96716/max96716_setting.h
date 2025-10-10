@@ -101,11 +101,6 @@ uint8_t poc_reset_setting[] = {
 };
 #endif
 
-uint32_t max96716_tunnel_disable_config[] = {
-	0x0474, 0x08,
-	0x04b4, 0x0e,
-};
-
 uint32_t max96716_swap_data_lane[] = {
 	0x0333,0xB4,	//Map PHY0 D0 to Port A D0 | Map PHY0 D1 to Port A D1 | Map PHY1 D0 to Port A D3 | Map PHY1 D1 to Port A D2
 	0x0335,0x01,	//Inverse polarity for data lane 0 of PHY0
@@ -338,6 +333,25 @@ uint32_t max96716_1249Mbps_setting[] = {
 	0x0320, 0x00,
 	0x1D00, 0xf5,
 	0xffff, 0x64,
+};
+
+uint32_t max96716_tunnel_disable_config[] = {
+	0x0474, 0x08,
+	0x04b4, 0x0e,
+};
+
+uint32_t max96716_tunnel_ymode_config[] = {
+	0x0473, 0x20,
+	0x0474, 0x19,
+	0x04b3, 0x20,
+	0x04b4, 0x19,
+};
+
+uint32_t max96716_tunnel_yzmode_config[] = {
+	0x0473, 0x20,
+	0x0474, 0x19,
+	0x04b3, 0x20,
+	0x04b4, 0x1d,
 };
 
 typedef struct pipe_info_s {

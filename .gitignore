@@ -5,7 +5,7 @@
 *.pinfo
 *.pyc
 *.so
-.build/
+build/
 .env
 buildinfo.txt
 tools/docs/build/
