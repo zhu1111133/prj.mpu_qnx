@@ -8,7 +8,7 @@
                 "bus_select": 2,
                 "extra_mode": 7,
                 "lane_mode": "0x2",
-				"flags": "0x2",
+		"flags": "0x1002",
                 "txser_gpio": [0, 0]
         }
 }
