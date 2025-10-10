@@ -64,7 +64,7 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagDownloadHandler::transferFile(UDS
     msgPtr->setFileSize(transferFile.fileSize);
 
     const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
-    safeMapEmplace(id, std::move(p));
+    safeMapEmplace(id, &p);
     m_providerPtr->getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
     f.wait();
 
@@ -95,7 +95,7 @@ Future<UDS_36_TransmittingDataAck> DiagDownloadHandler::transferData(UDS_36_Tran
             msgPtr->setData(data);
 
             const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
-            safeMapEmplace(id, std::move(p));
+            safeMapEmplace(id, &p);
             m_providerPtr->getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
             f.wait();
 
@@ -133,7 +133,7 @@ Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagDownloadHandler::transferE
         else {
             auto msgPtr = std::make_unique<DiagTransferExitReq>();
             const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
-            safeMapEmplace(id, std::move(p));
+            safeMapEmplace(id, &p);
             m_providerPtr->getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
             f.wait();
 
@@ -165,7 +165,8 @@ void DiagDownloadHandler::diagRequestingtoTransferFileRes(const Message& msg)
     //     // ToDo Error handler
     // }
     auto pr = safeMapAt(msg.getSeqId());
-    Promise<UDS_38_RequestingtoTransferFileAck>* const p = pr.get<Promise<UDS_38_RequestingtoTransferFileAck>>();
+    Promise<UDS_38_RequestingtoTransferFileAck>*  p = static_cast< Promise<UDS_38_RequestingtoTransferFileAck>* >(pr);
+
     if (nullptr != p) {
         p->set_value(udsRequestingtoTransferFileAck);
         safeMapErase(msg.getSeqId());
@@ -174,6 +175,7 @@ void DiagDownloadHandler::diagRequestingtoTransferFileRes(const Message& msg)
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+
 }
 void DiagDownloadHandler::diagTransmittingDataRes(Message& msg)
 {
@@ -193,7 +195,8 @@ void DiagDownloadHandler::diagTransmittingDataRes(Message& msg)
         // ToDo Error handler
     }
     auto pr = safeMapAt(msg.getSeqId());
-    Promise<UDS_36_TransmittingDataAck>* const p = pr.get<Promise<UDS_36_TransmittingDataAck>>();
+    Promise<UDS_36_TransmittingDataAck>*  p = static_cast< Promise<UDS_36_TransmittingDataAck>* >(pr);
+
     if (nullptr != p) {
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
         p->set_value(udsTransmittingDataAck);
@@ -203,6 +206,7 @@ void DiagDownloadHandler::diagTransmittingDataRes(Message& msg)
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+  
 }
 void DiagDownloadHandler::diagRequestingtoExitDownloadingModeRes(const Message& msg)
 {
@@ -216,7 +220,7 @@ void DiagDownloadHandler::diagRequestingtoExitDownloadingModeRes(const Message& 
     //     // ToDo Error handler
     // }
     auto pr = safeMapAt(msg.getSeqId());
-    Promise<UDS_37_RequestingtoExitDownloadingModeAck>* const p = pr.get<Promise<UDS_37_RequestingtoExitDownloadingModeAck>>();
+    Promise<UDS_37_RequestingtoExitDownloadingModeAck>*  p = static_cast< Promise<UDS_37_RequestingtoExitDownloadingModeAck>* >(pr);
     if (nullptr != p) {
         p->set_value(udsRequestingtoExitDownloadingModeAck);
         safeMapErase(msg.getSeqId());
