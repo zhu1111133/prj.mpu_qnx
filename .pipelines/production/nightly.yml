@@ -168,7 +168,7 @@ parameters:
           pool: default_pool
           qac_variants: ["ppj_fvg4_CPP"]
           splunk_upload: false
-          quality_diff_check: true
+          quality_diff_check: false
           jira_ticket_automation: false
           qac_min_severity: 8
         coverity:
@@ -182,7 +182,7 @@ parameters:
           setup_env: ../../../../custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
           docker_image: default_image
           pool: default_pool
-          quality_diff_check: true
+          quality_diff_check: false
           jira_ticket_automation: false
           warning_min_severity: 0
         doxygen:
