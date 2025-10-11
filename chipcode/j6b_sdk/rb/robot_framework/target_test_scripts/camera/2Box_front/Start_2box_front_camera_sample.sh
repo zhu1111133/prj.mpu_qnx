@@ -1,0 +1,11 @@
+#!/bin/ksh
+
+camera_sample="/asw/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample"
+
+# Run camera sample
+if [ -f "$camera_sample" ]; then
+	echo "Start 2box front camera sample"
+	"$camera_sample" -c /userdata/target_test_scripts/camera/2Box_front/hb_j6dev.json -v /userdata/target_test_scripts/camera/2Box_front/vpm_config.json -r 10000 -t b22 -s 1 > /userdata/target_test_scripts/camera/2Box_front/2b_front.log &
+else
+	echo "Error: Failed to start 2box front camera sample!"
+fi
