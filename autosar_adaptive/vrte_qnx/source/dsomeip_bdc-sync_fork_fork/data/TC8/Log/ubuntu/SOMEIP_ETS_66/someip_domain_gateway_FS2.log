@@ -1,2 +1,0 @@
-2023/09/01 06:10:56.774605  220589395 000 ECU1 COM SOIP log warn V 1 [Couldn't report state kRunning to EXM!]
-[1;31m[ERROR][0m[someip_domain_gateway][rpc/LoanClientUntyped.hpp, l. 127]: Rpc Client: Got reply msg with empty payload.

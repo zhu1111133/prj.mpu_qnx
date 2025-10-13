@@ -1,5 +1,0 @@
-repos:
-- repo: https://dev.azure.com/bosch-denso-common/VRTE-Infrastructure/_git/cscanner/
-  rev: 2.4.0
-  hooks:
-  - id: cscanner

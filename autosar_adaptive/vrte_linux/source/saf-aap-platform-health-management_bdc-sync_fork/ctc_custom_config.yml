@@ -1,1 +1,0 @@
-blacklist_data: ['tests', 'tools', '_ut_tools', '_build', 'source/xaap/exm']

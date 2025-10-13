@@ -1,1 +1,0 @@
-../../doc/dlt_gateway.conf.5.md

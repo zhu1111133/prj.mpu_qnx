@@ -1,3 +1,0 @@
-2023/09/01 06:09:47.055115  219892200 000 ECU1 COM SOIP log warn V 1 [Couldn't report state kRunning to EXM!]
-[1;31m[ERROR][0m[someip_domain_gateway][rpc/LoanClientUntyped.hpp, l. 127]: Rpc Client: Got reply msg with empty payload.
-2023/09/01 06:10:08.033270  220101982 000 ECU1 COM pSOM log error V 6 [[ SOMEIP ][ threadID:139622801729280 ][ ERROR ][ worker_th11 ] could not accept new clients : Invalid argument { fd: 66 }]

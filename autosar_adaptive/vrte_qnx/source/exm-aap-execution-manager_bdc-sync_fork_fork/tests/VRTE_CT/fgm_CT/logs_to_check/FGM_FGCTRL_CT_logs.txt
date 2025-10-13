@@ -1,8 +1,0 @@
-CTEST: FGM_FGCTRL_CT.GetState_GetExecutionError_SetAppPropertiesAccessor_SetState
-FuncGroupManager::GetState successfully executed
-FuncGroupManager::GetExecutionError successfully executed
-FuncGroupManager::SetAppPropertiesAccessor successfully executed
-FuncGroupManager::SetState successfully executed
-CTEST: FGM_FGCTRL_CT.SetMachineFGStartupResult_GetMachineFGStartupErrorCause
-FuncGroupManager::SetMachineFGStartupResult successfully executed
-FuncGroupManager::GetMachineFGStartupErrorCause successfully executed

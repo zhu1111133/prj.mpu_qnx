@@ -1,4 +1,0 @@
-2023/09/01 07:13:53.330160  258354951 000 ECU1 COM SOIP log warn V 1 [Couldn't report state kRunning to EXM!]
-2023/09/01 07:14:19.575139  258617400 000 ECU1 COM pSOM log error V 10 [[ SOMEIP ][ threadID:140616944047872 ][ ERROR ][ worker_th7 ] could not get First Option :  Number of Options 1 and Index First Option Run exceeds Options Array size { index_first_option_run: 0 number_of_options_2: 1 options_array_size: 0 }]
-2023/09/01 07:14:19.575153  258617401 001 ECU1 COM pSOM log error V 13 [[ SOMEIP ][ threadID:140616944047872 ][ ERROR ][ worker_th7 ] invalid Entry : number of referenced and received Options do not match { service: 0xff00 instance: 0x0001 major: 0x01 number_of_options_1: 1 number_of_options_2: 0 options_array_size:]
-2023/09/01 07:14:21.920770  258640857 002 ECU1 COM pSOM log error V 6 [[ SOMEIP ][ threadID:140616910477056 ][ ERROR ][ worker_th11 ] could not accept new clients : Invalid argument { fd: 68 }]
