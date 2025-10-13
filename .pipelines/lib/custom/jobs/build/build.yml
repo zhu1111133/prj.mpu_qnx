@@ -54,12 +54,13 @@ steps:
     set -eo pipefail
     echo Coverity analysis for variant_${{ parameters.VARIANT.name }}
     # Activate qnx compiler
-    export FLEXLM_TIMEOUT=3000000 
+    export FLEXLM_TIMEOUT=3000000
     source chipcode/j6b_sdk/build_tools/Compiler/qnx800/qnxsdp-env.sh
     source /opt/python/sofa-cli/bin/activate
     $(cli_command) coverity full ${{ parameters.VARIANT.name }} --analyze-only --cli-config-path $(cli_config_path) --server-checks --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
   displayName: Coverity full check ${{ parameters.VARIANT.name }}
   continueOnError: true
+  condition: eq(${{ parameters.VARIANT.coverity.enabled }}, 'true')
 
 - bash: |
     set -exo pipefail
@@ -82,12 +83,12 @@ steps:
 - bash: |
     set -exo pipefail
     # Combine all build log files using the script
-    
+
     # Find the oldest datetime folder in log directory, in a build it usually have 2 logs folder, the build log and packing image log.
     # The build log has older timestamp than the packing image log folder, that why we find the oldest one.
     LOG_BASE_DIR="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/log"
     BUILD_LOG_DIR=$(find "$LOG_BASE_DIR" -maxdepth 1 -type d -name "[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]" | sort | head -1)
-    
+
     if [ -n "$BUILD_LOG_DIR" ]; then
       echo "Found build log directory: $BUILD_LOG_DIR"
       INPUT_DIR="$BUILD_LOG_DIR/boschadpter/packages"
@@ -149,6 +150,7 @@ steps:
     archiveType: 'zip'
     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/coverity.zip'
     replaceExistingArchive: true
+  condition: eq(${{ parameters.VARIANT.coverity.enabled }}, 'true')
 
 - task: CopyFiles@2
   displayName: Copy build artifacts
