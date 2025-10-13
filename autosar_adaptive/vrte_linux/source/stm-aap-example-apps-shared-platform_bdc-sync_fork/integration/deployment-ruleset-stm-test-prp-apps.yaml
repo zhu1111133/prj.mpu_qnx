@@ -1,9 +1,0 @@
----
-name: stm-test-prp-apps
-rules:
-  - name: test applications
-    include:
-      - share/stm-test-apps/**/*
-    mode: 755
-    flags:
-      - test

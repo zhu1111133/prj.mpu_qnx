@@ -1,7 +1,0 @@
-import RB.VRTE.StateManagement.TriggerIn_Generic
-
-package RB.VRTE.StateManagement namespace bosch.vrte.sm {
-	component STM_TriggerIn_Generic {
-		provide PP_TriggerIn_Generic for TriggerIn_Generic
-	}
-}

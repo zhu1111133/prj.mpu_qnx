@@ -1,9 +1,0 @@
-import RB.AdaptiveDemoManifest.TextTransfer
-
-package RB.VRTE.Examples.components{
-	
-		component TextReceiver_CT {
-		require rp_getText for TextTransfer
-	}
-}
-

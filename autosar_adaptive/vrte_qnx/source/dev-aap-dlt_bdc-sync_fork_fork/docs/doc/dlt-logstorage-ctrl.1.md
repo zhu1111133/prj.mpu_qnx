@@ -1,1 +1,0 @@
-../../doc/dlt-logstorage-ctrl.1.md

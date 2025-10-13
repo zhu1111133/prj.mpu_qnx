@@ -1,8 +1,0 @@
-@startuml
-
-!include non-violent-com.puml
-!include ports-and-nodes.puml
-
-B_rx_queue . rx_queue : this is the same :)
-
-@enduml

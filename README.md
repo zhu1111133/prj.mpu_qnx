@@ -6,6 +6,18 @@ Refer below link for WSL2 setup and Linux configuration,
 
 [Setup_Development_environment](https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/766664427/Onboarding#Onboarding-%F0%9F%8C%B1Developmentenvironment)
 
+
+Conan environment preparation
+=============================
+
+So far not used for the build
+
+```
+conan install . -pr:h ./tools/conan/profiles/neutrino_armv8_qcc122_debug -of _build
+```
+
+
+
 MPU SW compilation
 =====================
 Refer below link for MPU repo configuration and SW compilation,
