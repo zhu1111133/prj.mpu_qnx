@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.23)
+
+project(mpc4_mpu LANGUAGES ASM C CXX)
+
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}")
+
+find_package(ra6_btc REQUIRED)
+
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+if(MPC4_MCU_UNIT_TEST_ENABLED)
+    enable_testing()
+    add_subdirectory(cmake/unit_test)
+endif()
+
+#activate CCache
+include(ra6/ccache)
+ra6_activate_ccache(
+    LANGUAGES C CXX
+)

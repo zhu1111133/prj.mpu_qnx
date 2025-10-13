@@ -94,3 +94,13 @@ The pattern should be specific file or contains `**` to be able to get the files
 Add the if it is not exists, or else, docs-as-code will not be able to find your newly added files.
 
 - The output of the generated documentation should reside inside `.build` folder
+
+MPU unit test framework
+=======================
+  Unit test build and execution for gcc on PC
+   ```bash
+   conan install ./conanfile_ut_framework.py -pr:h tools/conan/profiles/ut_gcc_release --build=missing
+   cmake --preset x86_64-linux-release
+   cmake --build --preset x86_64-linux-release --target mpc4_mcu_app_all_unit_tests
+   cmake --build --preset x86_64-linux-release --target test
+   ```

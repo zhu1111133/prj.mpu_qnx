@@ -6,6 +6,8 @@
 *.pinfo
 *.pyc
 *.so
+build/x86_64-linux-release/
 .env
 buildinfo.txt
 tools/docs/build/
+CMakeUserPresets.json
