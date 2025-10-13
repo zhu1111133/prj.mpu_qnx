@@ -1,1 +1,1 @@
-mcu-mpu-v2
+feature/MPCGIV-5530-provide-gcc-11-4-profile
