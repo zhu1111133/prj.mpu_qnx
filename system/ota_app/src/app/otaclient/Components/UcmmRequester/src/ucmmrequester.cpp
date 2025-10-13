@@ -223,7 +223,7 @@ void UCMMRequester::start()
 
         //xbxb test code 
         //getEvent().sendEvent(kNewSeqId, EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
-        //Log_Info(m_paraRef.log) << "ucmm req send StmEnterUpdateModeReq to FM - B";
+        //Log_Info(m_paraRef.log) << "ucmm req send StmEnterUpdateModeReq to FM - A";
     }
     else {
         Log_Warn(m_paraRef.log) << "ucmm provider is not ready";
