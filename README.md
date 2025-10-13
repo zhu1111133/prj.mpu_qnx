@@ -1,25 +1,94 @@
-# To build SW from root
 
-## ppj_fvg4
-Compile in devcontainer 
-./build.sh -P ppj_fvg4
+MPC4 Development environment
+===============================
 
-## ppj_fvg4
+Refer below link for WSL2 setup and Linux configuration,
+
+[Setup_Development_environment](https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/766664427/Onboarding#Onboarding-%F0%9F%8C%B1Developmentenvironment)
+
+
+Conan environment preparation
+=============================
+
+So far not used for the build
+
+```
+conan install . -pr:h ./tools/conan/profiles/neutrino_armv8_qcc122_debug -of _build
+```
+
+
+
+MPU SW compilation
+=====================
+Refer below link for MPU repo configuration and SW compilation,
+
+[MPU_QNX_compilation](https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/766664427/Onboarding#Onboarding-MPUcompilation)
+
+To build only j6b sdk refer the below commands
+## j6b_sdk
+
+> [!WARNING]
+> The following binary files are currently copied directly to the `chipcode/j6b_sdk` folder:
+> ```
+> - chipcode/j6b_sdk/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_1B_B0_V1.0.bin
+> - chipcode/j6b_sdk/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_2B_B0_V1.0.bin
+> - chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin
+> - chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/sbl_1B_B0.pkg
+> - chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/sbl_2B_B0.pkg
+> ```
+
+> [!TODO]
+> **Action Required**: Modify the SDK build script `chipcode/j6b_sdk/build.sh` to call `build/core/copy_rpu_bin.sh` to copy binary files from the root repository to the SDK folder instead of manual placement.
+
+
 Compile j6b_sdk inside devcontainer
+
+```
 cd chipcode/j6b_sdk
 source build_tools/Compiler/qnx800/qnxsdp-env.sh
 echo "3" | make lunch
 source envsetup.sh full
 export JLEVEL=15
 ./build.sh all
+```
 
-## cpj_nissan
-Compile in devcontainer 
+
+To build the complete SW refer the below commands
+
+#### ppj_fvg4 variant
+Compile in devcontainer and build SW from root
+
+```
+./build.sh -P ppj_fvg4
+```
+
+#### cpj_nissan variant
+Compile in devcontainer and build SW from root
+
+```
 ./build.sh -P cpj_nissan
+```
 
+# How to switch to conan1 version in MPU:
 
+By Default Conan2 is available as part of MPU Dev-container, if Conan1 is needed then use below command to switch the version
 
-# How to getting started writing requirements in RST
+```
+source /opt/python/conan1/bin/activate
+```
+
+# To build SDK compilation
+
+```
+cd chipcode/j6b_sdk
+source build_tools/Compiler/qnx800/qnxsdp-env.sh
+echo "3" | make lunch (choose options j6b_mpc4_debug_defconfig)
+source envsetup.sh full
+export JLEVEL=15
+./build.sh all
+```
+
+# How to get started writing requirements in RST
 1. Add new rst and write requirements in it
 2. Include rst file into index.rst -> toctree
 

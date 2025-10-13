@@ -19,6 +19,9 @@ fi
 
 pushd ${SCRIPT_PATH}
 
+#enter Conan 1 virtual env
+source /opt/python/conan1/bin/activate
+
 # Debug package
 # package_folder="package_sdk_debug"
 # rm -rf ${package_folder}
@@ -36,5 +39,8 @@ conan export-pkg -pf ${package_folder} conanfile_sdk.py "horizon/release" --forc
 echo "Package j6bsdk created"
 conan search j6bsdk
 echo "Upload via: conan upload -r ${remote_name} --all <your package, see above>"
+
+#leave conan1 env
+deactivate
 
 popd
