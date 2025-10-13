@@ -26,8 +26,8 @@
 #include "logger.hpp"
 
 #include "functionmanager.hpp"
-//#include "ucmprovider.hpp"
-//#include "driveupdaterprovider.hpp"
+#include "ucmprovider.hpp"
+#include "driveupdaterprovider.hpp"
 // #include "stmrequester.hpp"
 
 #include "componentParameterRef.hpp"
@@ -61,9 +61,9 @@ public:
     virtual ~ComponentsManager() = default;
 
     void start(
-        FunctionManager::Ptr functionManager
-        //UCMProvider::Ptr ucmProvider,
-        //DriveUpdaterProvider::Ptr driveUpdaterProvider);
+        FunctionManager::Ptr functionManager,
+        UCMProvider::Ptr ucmProvider,
+        DriveUpdaterProvider::Ptr driveUpdaterProvider
         // StmRequester::Ptr stmRequester
         );
 
@@ -80,8 +80,8 @@ private:
     ComponentParameterRef& m_paraRef;
 
     FunctionManager::Ptr m_functionManager{nullptr};
-    //UCMProvider::Ptr m_ucmProvider{nullptr};
-    //DriveUpdaterProvider::Ptr m_driveUpdaterProvider{nullptr};
+    UCMProvider::Ptr m_ucmProvider{nullptr};
+    DriveUpdaterProvider::Ptr m_driveUpdaterProvider{nullptr};
     // StmRequester::Ptr m_stmRequester{nullptr};
 };
 
