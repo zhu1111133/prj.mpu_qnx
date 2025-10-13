@@ -24,22 +24,6 @@ Refer below link for MPU repo configuration and SW compilation,
 
 [MPU_QNX_compilation](https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/766664427/Onboarding#Onboarding-MPUcompilation)
 
-To build only j6b sdk refer the below commands
-## j6b_sdk
-
-Compile j6b_sdk inside devcontainer (starting from root of repository)
-
-```
-./build/core/copy_rpu_bin_to_sdk.sh
-cd chipcode/j6b_sdk
-source build_tools/Compiler/qnx800/qnxsdp-env.sh
-echo "3" | make lunch
-source envsetup.sh full
-export JLEVEL=15
-./build.sh all
-```
-
-
 To build the complete SW refer the below commands
 
 #### ppj_fvg4 variant
@@ -64,9 +48,10 @@ By Default Conan2 is available as part of MPU Dev-container, if Conan1 is needed
 source /opt/python/conan1/bin/activate
 ```
 
-# To build SDK compilation
+# To build SDK compilation (executing from root of repository)
 
 ```
+./build/core/copy_rpu_bin_to_sdk.sh
 cd chipcode/j6b_sdk
 source build_tools/Compiler/qnx800/qnxsdp-env.sh
 echo "3" | make lunch (choose options j6b_mpc4_debug_defconfig)
