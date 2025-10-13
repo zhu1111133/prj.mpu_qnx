@@ -52,7 +52,7 @@ stages:
     jobs:
       - job: build_job
         displayName: 'Run build script'
-        pool: vmss-ubuntu-mpc4fw-large
+        pool: mdp-mpc4-ubuntu-large
         container: default_image
         steps:
           - checkout: self
