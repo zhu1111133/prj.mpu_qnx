@@ -30,7 +30,7 @@ fi
 RB_CUSTOMER_NAME=${1:-ppj_fvg4}
 BUILD_TYPE=${2:-debug}
 
-export ROOT_PATH=$(realpath "$(pwd)/../..")
+export ROOT_PATH=$(pwd)
 export RB_CUSTOMER_NAME
 export PF_SDK_ROOT=${ROOT_PATH}/chipcode/j6b_sdk
 export BUILD_TYPE
