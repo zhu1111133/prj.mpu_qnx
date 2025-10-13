@@ -27,23 +27,10 @@ Refer below link for MPU repo configuration and SW compilation,
 To build only j6b sdk refer the below commands
 ## j6b_sdk
 
-> [!WARNING]
-> The following binary files are currently copied directly to the `chipcode/j6b_sdk` folder:
-> ```
-> - chipcode/j6b_sdk/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_1B_B0_V1.0.bin
-> - chipcode/j6b_sdk/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_2B_B0_V1.0.bin
-> - chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin
-> - chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/sbl_1B_B0.pkg
-> - chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/sbl_2B_B0.pkg
-> ```
-
-> [!TODO]
-> **Action Required**: Modify the SDK build script `chipcode/j6b_sdk/build.sh` to call `build/core/copy_rpu_bin.sh` to copy binary files from the root repository to the SDK folder instead of manual placement.
-
-
-Compile j6b_sdk inside devcontainer
+Compile j6b_sdk inside devcontainer (starting from root of repository)
 
 ```
+./build/core/copy_rpu_bin_to_sdk.sh
 cd chipcode/j6b_sdk
 source build_tools/Compiler/qnx800/qnxsdp-env.sh
 echo "3" | make lunch
