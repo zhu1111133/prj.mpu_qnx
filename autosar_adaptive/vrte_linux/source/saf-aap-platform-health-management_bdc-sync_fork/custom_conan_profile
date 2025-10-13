@@ -1,4 +1,0 @@
-[options]
-
-# is used to override the default compiler flag variant "standard" that is coming from centrally defined profile in system variants repo
-cmake-toolchain:flags_profile=safety

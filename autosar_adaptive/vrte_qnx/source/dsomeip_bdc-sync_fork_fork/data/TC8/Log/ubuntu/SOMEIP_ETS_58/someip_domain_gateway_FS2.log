@@ -1,4 +1,0 @@
-2023/09/01 05:59:03.784945  213459499 000 ECU1 COM SOIP log warn V 1 [Couldn't report state kRunning to EXM!]
-2023/09/01 05:59:56.557221  213987221 000 ECU1 COM pSOM log warn V 10 [[ SOMEIP ][ threadID:140386274096896 ][ WARN  ][ worker_th13 ] could not process received message : malformed message , actual length is less than expected length { src_addr: 192.168.111.10 src_port: 30501 dst addr: 192.168.111.11 dst_port: 30501 185]
-2023/09/01 06:00:01.556910  214037218 001 ECU1 COM pSOM log warn V 10 [[ SOMEIP ][ threadID:140386274096896 ][ WARN  ][ worker_th13 ] could not process received message : malformed message , actual length is less than expected length { src_addr: 192.168.111.10 src_port: 30501 dst addr: 192.168.111.11 dst_port: 30501 86]
-2023/09/01 06:00:07.576987  214097419 002 ECU1 COM pSOM log error V 6 [[ SOMEIP ][ threadID:140386290882304 ][ ERROR ][ worker_th11 ] could not accept new clients : Invalid argument { fd: 75 }]

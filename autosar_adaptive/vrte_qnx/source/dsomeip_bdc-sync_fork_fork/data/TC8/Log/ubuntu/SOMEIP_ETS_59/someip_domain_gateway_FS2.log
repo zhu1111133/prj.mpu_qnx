@@ -1,3 +1,0 @@
-2023/09/01 06:01:09.104753  214712697 000 ECU1 COM SOIP log warn V 1 [Couldn't report state kRunning to EXM!]
-2023/09/01 06:01:29.523781  214916887 000 ECU1 COM pSOM log warn V 10 [[ SOMEIP ][ threadID:139846995658496 ][ WARN  ][ worker_th13 ] could not process received message : instance id not found { service: 0xff00 method: 0x0001 addr: 192.168.111.11 port: 30501 }]
-2023/09/01 06:01:35.997285  214981622 001 ECU1 COM pSOM log error V 6 [[ SOMEIP ][ threadID:139847012443904 ][ ERROR ][ worker_th11 ] could not accept new clients : Invalid argument { fd: 66 }]

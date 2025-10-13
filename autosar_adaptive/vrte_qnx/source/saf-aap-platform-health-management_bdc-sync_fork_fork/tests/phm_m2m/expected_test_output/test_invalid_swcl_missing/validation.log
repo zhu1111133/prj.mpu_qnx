@@ -1,2 +1,0 @@
-WARN  ** VRTE_FS_0002 Process /Deployment/stm_process is not part of any SoftwareCluster.
-WARN  ** VRTE_FS_0002 Did not find a SoftwareCluster for Machine /Deployment/Machine with PHM process /Deployment/phmd_process deployed. RequiredServiceInstances will not be generated.

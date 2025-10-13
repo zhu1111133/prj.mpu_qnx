@@ -1,3 +1,0 @@
-cl.exe /FfileA.obj /nologo /c /FD /EHsc /W3 /TP /Od /MT /GR /c /FS /Zi /bigobj sca_tools/integration_test/testdata/src/fileA.cpp 
-cl.exe /FfileB.obj /nologo /c /FD /EHsc /W3 /TP /Od /MT /GR /c /FS /Zi /bigobj sca_tools/integration_test/testdata/src/fileB.cpp
- 

@@ -1,7 +1,0 @@
-.. sw_comp:: XXX data type
-    :id: 
-    :status: accepted
-
-    YYY
-
-    **Detailed Design**: :cpp:class:`logcfg_adaptor::XXX`

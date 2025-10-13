@@ -1,1 +1,0 @@
-The test objects shall ideally be generated during pipeline build using the "GenImportFormatTool"

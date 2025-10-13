@@ -1,3 +1,0 @@
-flatbuffers==23.5.26
-cryptography==41.0.5
-jsons==1.6.3

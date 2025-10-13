@@ -1,9 +1,0 @@
-import aubist.com_app.types.RadarObjects
-
-package aubist.com_app {
-	interface radarSwcInterface namespace aubist.com_app {
-		@size("103000")
-		event brakeEvent of RadarObjects
-	}
-
-}

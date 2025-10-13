@@ -6,6 +6,18 @@ Refer below link for WSL2 setup and Linux configuration,
 
 [Setup_Development_environment](https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/766664427/Onboarding#Onboarding-%F0%9F%8C%B1Developmentenvironment)
 
+
+Conan environment preparation
+=============================
+
+So far not used for the build
+
+```
+conan install . -pr:h ./tools/conan/profiles/neutrino_armv8_qcc122_debug -of _build
+```
+
+
+
 MPU SW compilation
 =====================
 Refer below link for MPU repo configuration and SW compilation,
@@ -36,12 +48,16 @@ By Default Conan2 is available as part of MPU Dev-container, if Conan1 is needed
 source /opt/python/conan1/bin/activate
 ```
 
+
 ## cpj_isuzu
 Compile in devcontainer 
 ./build.sh -P cpj_isuzu
-# To build SDK compilation
+
+# To build SDK compilation (executing from root of repository)
+
 
 ```
+./build/core/copy_rpu_bin_to_sdk.sh
 cd chipcode/j6b_sdk
 source build_tools/Compiler/qnx800/qnxsdp-env.sh
 echo "3" | make lunch (choose options j6b_mpc4_debug_defconfig)

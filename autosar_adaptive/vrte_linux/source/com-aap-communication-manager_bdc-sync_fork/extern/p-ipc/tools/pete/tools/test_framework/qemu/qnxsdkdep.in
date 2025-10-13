@@ -1,3 +1,0 @@
-cmakeobjdump=@CMAKE_OBJDUMP@
-objdumproot=$(dirname $cmakeobjdump)
-qnxsdkroot=$objdumproot/../../../../..
