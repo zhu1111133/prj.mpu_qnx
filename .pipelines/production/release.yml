@@ -42,7 +42,6 @@ resources:
       endpoint: bdc-artifactory-02-docker-registry
       env:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
-        ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
         SQUISHCOCO_LICENSE_SERVER: rb-lic-coco-cloud.bosch.tech:49344
 
@@ -53,7 +52,7 @@ stages:
     jobs:
       - job: build_job
         displayName: 'Run build script'
-        pool: vmss-ubuntu-mpc4fw-large
+        pool: mdp-mpc4-ubuntu-large
         container: default_image
         steps:
           - checkout: self

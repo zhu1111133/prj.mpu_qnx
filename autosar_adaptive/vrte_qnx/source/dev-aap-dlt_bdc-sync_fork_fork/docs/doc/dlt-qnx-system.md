@@ -1,1 +1,0 @@
-../../doc/dlt-qnx-system.md

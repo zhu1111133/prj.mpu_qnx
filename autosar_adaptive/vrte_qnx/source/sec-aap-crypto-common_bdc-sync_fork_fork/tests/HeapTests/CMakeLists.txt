@@ -1,3 +1,0 @@
-add_executable(HeapTestForUCM HeapTestForUCM.cpp)
-target_link_libraries(HeapTestForUCM PRIVATE crypto_api)
-target_compile_options(HeapTestForUCM PRIVATE -Werror)

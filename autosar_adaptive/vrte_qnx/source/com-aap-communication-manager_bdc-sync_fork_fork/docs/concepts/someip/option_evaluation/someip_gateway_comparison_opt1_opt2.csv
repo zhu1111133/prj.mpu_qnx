@@ -1,7 +1,0 @@
-"Argument",                             "Option1",                                                  "Option2"
-"Change effort in dsomeip",             "moderate (mainly configuration)",                          "higher (split of port layer and routing)"
-"Complexity",                           "dsomeip as is, high number of IPC, low in app binding",    "dsomeip in app, moderate on IPC, simple (but new) gateway"
-"Configuration through application",    "either mixed up (gw + app) or new app <-> gw interface",   "Most config in application, but forwarding of SD information to sd required"
-"Qualificaton (ASIL app, QM GW)",       "lower, most code in gateway",                              "entire dsomeip lib needs qualification"
-"Resource consumption",                 "Single instance of SOME/IP stuff, more IPC channels",      "Multiple instances of SOME/IP, less demanding IPC"
-"Scalability",                          "central bottleneck of config and threads?",                "More work share in app, rest depends on location of NW ports"
