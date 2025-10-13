@@ -31,7 +31,7 @@
         "OUTPUT_FILE": "build/ppj_fvg4/warnings/diff/find_include.txt",
         "COMPILER_FOR_FILES": "build/ppj_fvg4/compiler_for_files.txt"
     },
-  
+ 
    "cpj_nissan_full": {
        "PARSE_LOG_COMPILER_NAME": "qcc",
        "PARSE_LOG_COMPILER_LOG_FILE": "build/cpj_nissan/compiler_warning_boschadpter.log",
