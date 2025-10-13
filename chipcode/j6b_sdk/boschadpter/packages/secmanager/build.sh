@@ -43,7 +43,7 @@ function build_all() {
     fi
     
     # Build security platform using CMake
-    if [ "$ENV{RB_BUILD_TYPE}" = "debug" ]; then
+    if [ "${RB_BUILD_TYPE}" = "debug" ]; then
         SECMANAGER_OUT_DIR="${HR_TOP_DIR}/out/debug-qnx-64/build/boschadpter/packages/secmanager"
         CMAKE_BUILD_TYPE="Debug"
     else
