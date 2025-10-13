@@ -1,7 +1,0 @@
-blacklist_data: ['tests', 'tools', '_ut_tools', '_build', '*/extras/tools/*',
-'*/extras/plugins/external_interfaces/component_state_status/*', # component manager is deactivated
-'*/bosch/vrte/stm/cm/*', # component manager is deactivated
-'*/extras/plugins/cm/*', # component manager is deactivated
-'*/fsmexamplecomponent/*', # component manager is deactivated
-'*/extras/plugins/external_interfaces/component_state_request/*' # component manager is deactivated
-]

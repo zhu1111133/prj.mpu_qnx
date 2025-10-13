@@ -1,2 +1,0 @@
-leak:rb_phmtest_core.cpp
-leak:rb_ted.cpp

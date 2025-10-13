@@ -1,0 +1,36 @@
+
+# INT team
+.devcontainer/ @mpc4/int
+.pipelines/ @mpc4/int
+.github/ @mpc4/int
+.std_tools_config/ @mpc4/int
+autosar_adaptive/ @mpc4/int @mpc4/sw-arch
+build/ @mpc4/int @mpc4/sw-arch
+tools/ @mpc4/int
+.gitignore @mpc4/int
+.pre-commit-config.yaml @mpc4/int
+CODEOWNERS @mpc4/int
+docker-compose.yml @mpc4/int
+conanconf_version.txt @mpc4/int
+README.md @mpc4/int
+chipcode/j6b_sdk/boschadpter/packages/vrte/ @mpc4/int @mpc4/sw-arch
+customers/ppj_fvg4/ @mpc4/int @mpc4/sw-arch
+com/ @mpc4/int @mpc4/sw-arch
+mcubin/ @mpc4/int @mpc4/sw-arch
+prebuild/fdbus/ @mpc4/int @mpc4/sw-arch
+chipcode/j6b_sdk/boschadpter/** @mpc4/int @mpc4/sw-arch
+* @mpc4/int @mpc4/sw-arch
+
+# DIA team
+chipcode/j6b_sdk/boschadpter/packages/diag_app/ @mpc4/dia @mpc4/sw-arch
+system/diag_app/ @mpc4/dia @mpc4/sw-arch
+
+# OTA team
+chipcode/j6b_sdk/boschadpter/packages/ota/ @mpc4/ota @mpc4/sw-arch
+system/ota_app/ @mpc4/ota @mpc4/sw-arch
+# PDM team
+chipcode/j6b_sdk/boschadpter/packages/persistency_manager/ @mpc4/pdm @mpc4/sw-arch
+system/persistency_manager/ @mpc4/pdm @mpc4/sw-arch
+
+# BSP team
+chipcode/j6b_sdk/** @mpc4/bsp @mpc4/sw-arch

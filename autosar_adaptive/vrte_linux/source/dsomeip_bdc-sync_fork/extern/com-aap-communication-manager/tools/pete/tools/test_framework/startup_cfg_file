@@ -1,7 +1,0 @@
-###### START ######
-app="RouDi"
-waitstr=RouDi is ready for clients
-
-app=someip_domain_gateway
-waitstr=someip gateway version
-###### END ######

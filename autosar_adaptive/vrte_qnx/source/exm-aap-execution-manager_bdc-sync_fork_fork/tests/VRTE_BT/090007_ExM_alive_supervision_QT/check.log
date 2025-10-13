@@ -1,8 +1,0 @@
-phm_daemon_mock RUNNING
-SWS_EM_EXT_239961
-maxPollingTime : 800(ms)
-SWS_EM_EXT_239962, SWS_EM_EXT_239964
-SesReporter::enableNotification: Enable checkpoint notifications to phm.
-SWS_EM_EXT_239961
-SesReporter::disableNotification: Disable checkpoint notifications to phm.
-SWS_EM_EXT_239961

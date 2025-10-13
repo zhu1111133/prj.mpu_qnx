@@ -19,6 +19,8 @@ message(STATUS ">>>>                                           ")
 
 set(DEBUG_SYMBOLS_POSTFIX "")
 set(STRIPPED_TARGET_POSTFIX "")
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 
 add_compile_options(-Wl,-z,defs)
 add_compile_options(-D_FORTIFY_SOURCE=2 -O2)
@@ -30,7 +32,6 @@ set(VRTE_SDK_ROOT "$ENV{VRTE_SDK_ROOT}")
 set(RB_CFG_PATH "$ENV{RB_CFG_PATH}")
 set(RB_INSTALL_PATH "$ENV{RB_INSTALL_PATH}")
 set(CUSTOMER_VARIANT "$ENV{RB_CUSTOMER_NAME}")
-include(${VRTE_ARCH_ROOT}/prebuild.cmake)
 include(${VRTE_SDK_ROOT}/lib/cmake/com-communication-manager/VrteComApi.cmake)
 include(vrteb_strip_debug)
 include(vrteb_strip_debug RESULT_VARIABLE STRIP_DEBUG)

@@ -1,1 +1,0 @@
-WARN  ** VRTE_AS_161: The Attribute <vendorSignature> of <Software Cluster> is missing from <SoftwareCluster prp_class1_SWCL> but declared mandatory in the Adaptive AUTOSAR meta-model. Please check the VRTE documentation of this domain in case you face problems in this area. [Infos] </ARRoot/prp_class1_SWCL>.  : swcluster.arxml
