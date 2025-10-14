@@ -3,6 +3,8 @@
         "CODEOWNERS"
     ],
     "files.associations": {
-        "tmax96701a.h": "c"
+        "tmax96701a.h": "c",
+        "hb_i2c.h": "c",
+        "sc121at_setting.h": "c"
     },
 }
