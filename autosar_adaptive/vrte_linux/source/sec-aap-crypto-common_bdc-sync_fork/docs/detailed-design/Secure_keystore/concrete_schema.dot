@@ -1,5 +1,0 @@
-digraph {
-        h1 [shape="Mrecord" label="{header1:|{crypto provider|key}}"];
-        h2 [shape="Mrecord" label="{header2:|{crypto provider|key|nonce|{ksID0}|{ksID1}|{...}|{ksIDn}}}"];
-        ks [shape="Mrecord" label="{keyslot:|{uid|instanceSpecifier|prototypeProps|contentProps|payload}}"];
-}

@@ -1,5 +1,0 @@
-./.*
-./*_code*
-./azure-pipelines.yml*
-./tools
-./*.bat

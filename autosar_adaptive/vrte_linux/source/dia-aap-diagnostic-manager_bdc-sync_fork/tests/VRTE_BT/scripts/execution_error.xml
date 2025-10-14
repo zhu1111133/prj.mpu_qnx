@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<testsuite tests="1">
-    <testcase classname="BT.Execution" name="Execution">
-        <failure type="Execution">Failure during execution!</failure>
-    </testcase>
-</testsuite>

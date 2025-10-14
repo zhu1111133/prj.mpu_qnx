@@ -1,4 +1,0 @@
-#!/bin/sh
-echo "Placeholder RouDi"
-echo "RouDi is ready for clients"
-sleep 30

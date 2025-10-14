@@ -1,9 +1,0 @@
-@startuml 
-title ReleaseLock()
-
-start
-partition "mutex" {
-:lock = "Unlocked";
-}
-stop
-@enduml

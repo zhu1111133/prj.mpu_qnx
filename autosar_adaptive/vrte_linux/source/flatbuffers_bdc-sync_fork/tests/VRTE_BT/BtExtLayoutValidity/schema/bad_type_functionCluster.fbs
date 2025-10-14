@@ -1,7 +1,0 @@
-table _ {
-    functionCluster: float;
-    versionMajor: int;
-    versionMinor: int;
-}
-
-root_type _;

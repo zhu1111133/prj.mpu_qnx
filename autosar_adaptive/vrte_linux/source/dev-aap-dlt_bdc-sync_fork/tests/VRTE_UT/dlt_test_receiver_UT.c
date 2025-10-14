@@ -1,1 +1,0 @@
-../dlt_test_receiver.c
