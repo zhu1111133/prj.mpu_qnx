@@ -1,9 +1,0 @@
-@startuml mutex-deadlock
-actor "Thread A" as TA
-database "Shared Resource" as SR
-
-TA -> SR: lock()
-TA -> TA: acquires lock
-TA -> SR: lock()
-TA -> TA: ara::core::Abort("Resource deadlock avoided")
-@enduml 

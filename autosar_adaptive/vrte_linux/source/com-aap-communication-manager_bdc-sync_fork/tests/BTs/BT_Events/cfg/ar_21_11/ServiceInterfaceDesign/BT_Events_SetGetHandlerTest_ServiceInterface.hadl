@@ -1,7 +1,0 @@
-import com.testing.bt.api.TestFieldData
-
-package com.testing.bt.api {
-	interface SetGetHandlerTest namespace com.testing.bt.api {
-		field FieldSetGet of TestFieldData (get set notify)
-	}
-}

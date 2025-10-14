@@ -1,1 +1,0 @@
-../../doc/dlt-system.1.md

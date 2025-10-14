@@ -1,1 +1,0 @@
-pip3 install -r ../sca_tools/requirements.txt

@@ -1,1 +1,0 @@
-../../doc/dlt-receive.1.md

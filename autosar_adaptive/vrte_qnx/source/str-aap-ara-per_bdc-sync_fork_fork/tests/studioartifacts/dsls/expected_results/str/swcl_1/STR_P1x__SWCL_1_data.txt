@@ -1,7 +1,0 @@
-file = {
-  name = null
-  refId = null
-  contextKey = null
-  fileName = swcl_1/STR_P1x__SWCL_1
-  structureNode = STR draft: 8.0
-}

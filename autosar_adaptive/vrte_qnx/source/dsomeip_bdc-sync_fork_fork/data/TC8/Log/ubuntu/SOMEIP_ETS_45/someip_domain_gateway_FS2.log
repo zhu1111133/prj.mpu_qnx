@@ -1,3 +1,0 @@
-2023/09/01 01:53:40.812768   66229777 000 ECU1 COM SOIP log warn V 1 [Couldn't report state kRunning to EXM!]
-2023/09/01 01:53:58.763526   66409284 000 ECU1 COM pSOM log error V 12 [[ SOMEIP ][ threadID:139841786345216 ][ ERROR ][ worker_th13 ] invalid SOMEIP message : unrecognized Method ID { service: 0xff00 method: 0x0016 addr: 192.168.111.11 port: 30501 }]
-2023/09/01 01:54:04.774588   66469395 001 ECU1 COM pSOM log error V 6 [[ SOMEIP ][ threadID:139842281252608 ][ ERROR ][ worker_th11 ] could not accept new clients : Invalid argument { fd: 70 }]

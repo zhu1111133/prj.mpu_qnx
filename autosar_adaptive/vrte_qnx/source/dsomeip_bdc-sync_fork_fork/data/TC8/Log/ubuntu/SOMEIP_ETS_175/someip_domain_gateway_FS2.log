@@ -1,4 +1,0 @@
-2023/09/01 08:41:31.721079  310938860 000 ECU1 COM SOIP log warn V 1 [Couldn't report state kRunning to EXM!]
-2023/09/01 08:42:03.038654  311252036 000 ECU1 COM pSOM log warn V 6 [[ SOMEIP ][ threadID:140077581715200 ][ WARN  ][ worker_th15 ] could not receive message using TCP : Resource temporarily unavailable , retrying transmission { fd: 77 }]
-2023/09/01 08:42:08.166208  311303311 001 ECU1 COM pSOM log warn V 6 [[ SOMEIP ][ threadID:140077581715200 ][ WARN  ][ worker_th15 ] could not receive message using TCP : Resource temporarily unavailable , retrying transmission { fd: 77 }]
-2023/09/01 08:42:11.852056  311340170 002 ECU1 COM pSOM log error V 6 [[ SOMEIP ][ threadID:140078089246464 ][ ERROR ][ worker_th11 ] could not accept new clients : Invalid argument { fd: 75 }]

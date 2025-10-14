@@ -1,9 +1,0 @@
-import AUTOSAR.StdTypes.string
-import AUTOSAR.StdTypes.uint8_t
-
-package RB.VRTE.StateManagementTypes {
-	typedef FGNameType namespace ara.sm of string
-	typedef FunctionGroupList namespace ara.sm of vector<FGNameType>
-	
-
-}

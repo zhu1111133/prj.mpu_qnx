@@ -1,4 +1,0 @@
-/home/pbt2kor/aos/repos/carma/carma_qac_scripts/iceoryx/iceoryx_posh/source/mepoo/memory_manager.cpp:namecheck:1:8:74
-/home/pbt2kor/aos/repos/carma/carma_qac_scripts/qaf:rcma:1:1:81
-/home/pbt2kor/aos/repos/carma/carma_qac_scripts/qaf:rcma::2:80
-Progress(File-based Analysis): ................................... done

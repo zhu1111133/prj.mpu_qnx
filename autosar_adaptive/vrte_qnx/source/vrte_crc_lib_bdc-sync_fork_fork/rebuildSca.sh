@@ -1,1 +1,0 @@
-ara-dev variants install --version [^2.0.0]@vrte-ci/stable && ara-dev setup --variant prp_class1_qnx_qemu_x86 && ara-dev build-software-binaries --install && ara-dev sca run --astree-profile=phase3 --coverity-profile=phase3

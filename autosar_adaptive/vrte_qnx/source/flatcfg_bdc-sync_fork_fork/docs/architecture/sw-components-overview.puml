@@ -1,8 +1,0 @@
-@startuml
-
-package flatcfg {
-   [FlatCfg]
-   [FlatcfgErrorDomain]
-}
-
-@enduml
