@@ -124,7 +124,7 @@ stages:
 
               SERVER_ID="artifactory-02"
               SERVER_URL="https://artifactory-02.boschdevcloud.com/artifactory/"
-              ARTIFACT_PATH="mpc4-generic-release-local/prj.mpu_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/"
+              ARTIFACT_PATH="mpc4-generic-temp-local/prj.mpu_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/"
 
               echo "Uploading TAR file to Artifactory at: $ARTIFACT_PATH"
               jf rt upload "$(Build.ArtifactStagingDirectory)/output.tar.gz" "$ARTIFACT_PATH" \
