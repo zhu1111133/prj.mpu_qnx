@@ -121,7 +121,7 @@ stages:
               TERMINFO: /etc/terminfo
 
           - script: |
-              $(Build.ArtifactStagingDirectory)/cpj_nissan_output
+              mkdir -p $(Build.ArtifactStagingDirectory)/cpj_nissan_output
               OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/cpj_nissan_output"
               BUILD_OUTPUT="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product"
 
@@ -160,8 +160,15 @@ stages:
               SERVER_URL="https://artifactory-02.boschdevcloud.com/artifactory/"
               ARTIFACT_PATH="mpc4-generic-release-local/prj.mpu_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/"
 
-              echo "Uploading TAR file to Artifactory at: $ARTIFACT_PATH"
-              jf rt upload "$(Build.ArtifactStagingDirectory)/output.tar.gz" "$ARTIFACT_PATH" \
+              echo "Uploading ppj fvg4 TAR file to Artifactory at: $ARTIFACT_PATH"
+              jf rt upload "$(Build.ArtifactStagingDirectory)/ppj_fvg4_output.tar.gz" "$ARTIFACT_PATH" \
+              --url="$SERVER_URL" \
+              --user="$(technical-user-name-artifactory-02)" \
+              --password="$(technical-user-token-bdc-artifactory-02)" \
+              --flat=true
+
+              echo "Uploading cpj nissan TAR file to Artifactory at: $ARTIFACT_PATH"
+              jf rt upload "$(Build.ArtifactStagingDirectory)/cpj_nissan_output.tar.gz" "$ARTIFACT_PATH" \
               --url="$SERVER_URL" \
               --user="$(technical-user-name-artifactory-02)" \
               --password="$(technical-user-token-bdc-artifactory-02)" \
