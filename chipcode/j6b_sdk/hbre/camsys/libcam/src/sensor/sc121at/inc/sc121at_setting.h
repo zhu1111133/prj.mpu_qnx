@@ -18,7 +18,7 @@
 #define SC121AT_EXPECTED_ID          0xda2a // Combined ID: 8'hda (3107) and 8'h2a (3108)
 
 // Chip Initialization - Reset/Sleep (Table 1-2, 1-3)
-#define SC121AT_SLEEP_MODE_CTRL_REG  0x2100 // Bit[0]: 1=sleep disable, 0=sleep enable
+#define SC121AT_SLEEP_MODE_CTRL_REG  0x2100 // Bit[0]: 1=sleep disable, 0=sleep enable. Default: 0
 #define SC121AT_SOFT_RESET_CTRL_REG  0x2103 // Bit[0]: soft reset
 
 // =========================================================================
@@ -60,6 +60,21 @@
 #define SC121AT_FSYNC_CTRL_REG              0x300a
 #define SC121AT_FSYNC_OUTPUT_ENABLE_BIT     BIT(2) // 1=output, 0=input
 
+// EFSYNC Control (Table 2-1 Slave mode control registers, Page 27)
+#define SC121AT_EFSYNC_CTRL_MSB_REG        0x300a
+#define SC121AT_EFSYNC_CTRL_LSB_REG        0x3002
+#define SC121AT_EFSYNC_OEN_BIT_3           BIT(3) // 16'h300a Bit[3]: EFSYNC output enable
+#define SC121AT_EFSYNC_OEN_BIT_6           BIT(6) // 16'h3002 Bit[6]: EFSYNC output enable
+
+// EFSYNC Output Pad Settings
+#define SC121AT_EFSYNC_OUTPUT_PAD_SETTING_MSB   (0x02 | SC121AT_EFSYNC_OEN_BIT_6)
+#define SC121AT_EFSYNC_OUTPUT_PAD_SETTING_LSB   (0x00 & ~SC121AT_EFSYNC_OEN_BIT_3)
+
+// EFSYNC Input Pad Settings
+#define SC121AT_EFSYNC_INPUT_PAD_SETTING_MSB    (0x02 & ~SC121AT_EFSYNC_OEN_BIT_6)
+#define SC121AT_EFSYNC_INPUT_PAD_SETTING_LSB    (0x00 | SC121AT_EFSYNC_OEN_BIT_3)
+
+// =========================================================================
 // Polarity Control (Table 1-7 DVP synchronization registers)
 #define SC121AT_POLARITY_CTRL_REG           0x3d08
 #define SC121AT_PCLK_POLARITY_BIT           BIT(0) // 1=high active (assumed), 0=low active (assumed)
@@ -105,7 +120,6 @@
 #define SC121AT_MIRROR_FLIP_CTRL_REG        0x3221
 #define SC121AT_MIRROR_CTRL_MASK            GENMASK(2, 1) // Bit[2:1]: mirror control (2'b00=off, 2'b11=on)
 #define SC121AT_FLIP_CTRL_MASK              GENMASK(7, 5) // Bit[7:5]: flip control (3'b000=off, 3'b111=on)
-#define SC121AT_ISP_FLIP_CTRL_REG           0x5005
 #define SC121AT_ISP_FLIP_CTRL_BIT           BIT(1) // Bit[1]: ISP flip control (1=on, 0=off)
 
 // Test Mode / Color Bar (Table 2-10 Color bar test mode control registers)
@@ -301,21 +315,6 @@ uint32_t sc121at_init_setting[] = {
     SC121AT_RB_ROWS_LSB_REG, (SC121AT_PROJECT_RB_ROWS & 0xFF),
     SC121AT_RB_ROWS_MSB_REG, (SC121AT_PROJECT_RB_ROWS >> 8),
 
-    // Configure Slave Mode for External Synchronization
-    // Default 0x3222 = 8'h00. Bit[0]=0 (master mode). We need Bit[0]=1 for slave mode.
-    SC121AT_SLAVE_MODE_ENABLE_REG, (0x00 | BIT(0)), // Enable slave mode
-
-    // Select EFSYNC (Pin A2) as Trigger Input Pad (External Sync)
-    // EFSYNC is inherently an input pin (Table 1-1). No 'OEN' to set for EFSYNC.
-    // We need to set the Trigger Pad Selection registers.
-    // 16'h3035[2:0] = 010 or 011 for EFSYNC. Let's use 010 (0x02).
-    // The default 16'h3035 is 8'h00. We will modify it.
-    SC121AT_TRIGGER_PAD_SEL_LOW_REG, (0x00 & ~GENMASK(2,0)) | SC121AT_TRIGGER_PAD_SEL_LOW_EFSYNC_VAL, // Set 16'h3035[2:0] to 100 (0x04)
-    // 16'h3224[4] is part of the selector. Default is 8'h82 (Bit[4] is 0).
-    // If '01xx select EFSYNC' means Bit[4] should be 0, then no change is needed for 16'h3224.
-    // We assume the default of 0x82 (Bit[4]=0) is compatible.
-    // SC121AT_TRIGGER_PAD_SEL_HIGH_REG, (0x82 & ~BIT(4)), // If Bit[4] needed to be 0 for EFSYNC
-
     // Configure HS and VS Polarity (High Active)
     // This affects LREF, FSYNC, PCLK polarity (16'h3d08, Table 1-7 DVP synchronization registers).
     // The FSYNC pin (D8) is NOT used as input. LREF (E4) is not necessarily related to EFSYNC.
@@ -356,6 +355,28 @@ uint32_t sc121at_init_setting[] = {
     // 0x3654, // MIPI Clock delay
 };
 
+// Trigger Shutter Mode Setting (Slave Mode, EFSYNC/FSYNC/GPIO as Input)
+// This sequence sets up the sensor to receive trigger signals from a master.
+uint32_t sc121at_trigger_shutter_mode_setting[] = {
+    // Configure Slave Mode for External Synchronization
+    // Default 0x3222 = 8'h00. Bit[0]=0 (master mode). We need Bit[0]=1 for slave mode.
+    SC121AT_SLAVE_MODE_ENABLE_REG, (0x00 | BIT(0)), // Enable slave mode
+
+    // Select EFSYNC (Pin A2) as Trigger Input Pad (External Sync)
+    // We need to set the Trigger Pad Selection registers.
+    // 16'h3035[2:0] = 01xx for EFSYNC. Let's use 0100 (0x04).
+    // The default 16'h3035 is 8'h00. We will modify it.
+    SC121AT_TRIGGER_PAD_SEL_LOW_REG, (0x00 & ~GENMASK(2,0)) | SC121AT_TRIGGER_PAD_SEL_LOW_EFSYNC_VAL, // Set 16'h3035[2:0] to 100 (0x04)
+    // 16'h3224[4] is part of the selector. Default is 8'h82 (Bit[4] is 0).
+    // If '01xx select EFSYNC' means Bit[4] should be 0, then no change is needed for 16'h3224.
+    // We assume the default of 0x82 (Bit[4]=0) is compatible.
+    SC121AT_TRIGGER_PAD_SEL_HIGH_REG, (0x82 & ~BIT(4)), // If Bit[4] needed to be 0 for EFSYNC
+
+    // Configure EFSYNC Pin (A2) as Input
+    SC121AT_EFSYNC_CTRL_MSB_REG, SC121AT_EFSYNC_INPUT_PAD_SETTING_MSB, // 16'h300a Bit[6]=0 (input)
+    SC121AT_EFSYNC_CTRL_LSB_REG, SC121AT_EFSYNC_INPUT_PAD_SETTING_LSB, // 16'h3002 Bit[3]=1 (input)
+};
+
 // Test Pattern Mode Setting (Color Bar)
 // As per Table 2-10, 16'h3437 Bit[1] for pattern control. 0=pattern always.
 uint32_t sc121at_pattern_mode_setting[] = {
@@ -371,30 +392,6 @@ uint32_t sc121at_pattern_mode_setting[] = {
     SC121AT_COLOR_BAR_TEST_REG, 0x02, // Example: Assume 0x02 enables color bar (needs testing/clarification)
 };
 
-// Trigger Shutter Mode Setting (Slave Mode, EFSYNC/FSYNC/GPIO as Input)
-// This sequence sets up the sensor to receive trigger signals from a master.
-uint32_t sc121at_trigger_shutter_mode_setting[] = {
-    SC121AT_SLAVE_MODE_ENABLE_REG, 0x01, // Write 1 to 16'h3222[0] to enable slave mode
-    // Configure FSYNC/EFSYNC/GPIO as input for triggering.
-    // Example: Use EFSYNC (Pin A2) as trigger input (01xx for 16'h3035[2:0] and 16'h3224[4] for selection)
-    // Table 2-1: 16'h3224[4] combines with 16'h3035[2:0]. "01xx select EFSYNC"
-    0x3035, 0x01, // Example: Set to 0x01 ('01xx' if higher bits are part of the setting)
-    0x3224, 0x10, // Example: Set Bit[4] to 1 (Assuming this is the upper part of '01xx')
-    SC121AT_FSYNC_CTRL_REG, 0x00, // Bit[2]: FSYNC output enable 0 (input)
-    // ... any other registers to setup the trigger (e.g., polarity, debouncing)
-};
-
-// Trigger External Mode Setting (similar to shutter mode, but might have different timing/behavior)
-// Assuming external trigger (EFSYNC/FSYNC/GPIO input) based on application.
-uint32_t sc121at_trigger_external_mode_setting[] = {
-    SC121AT_SLAVE_MODE_ENABLE_REG, 0x01, // Enable slave mode
-    // Configure specific external trigger pin as input
-    0x3035, 0x01, // Example: Select EFSYNC
-    0x3224, 0x10, // Example: Select EFSYNC
-    SC121AT_FSYNC_CTRL_REG, 0x00, // FSYNC as input
-    // ... specific settings for this external trigger mode
-};
-
 // Free Running Mode Setting (Master Mode, FSYNC/EFSYNC/GPIO as Output or internal control)
 // This array should configure the sensor to operate independently, generating frames internally.
 uint32_t sc121at_free_running_mode_setting[] = {
@@ -402,7 +399,6 @@ uint32_t sc121at_free_running_mode_setting[] = {
     // Configure FSYNC/EFSYNC/GPIO as outputs or internal for timing signals.
     // Example: FSYNC as output
     SC121AT_FSYNC_CTRL_REG, 0x04, // Bit[2]: FSYNC output enable 1
-    // ... any internal timing and control registers for free running mode
 };
 
 // Placeholder for HDR configuration arrays. These would be complex.

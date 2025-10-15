@@ -5,6 +5,9 @@
     "files.associations": {
         "tmax96701a.h": "c",
         "hb_i2c.h": "c",
-        "sc121at_setting.h": "c"
+        "sc121at_setting.h": "c",
+        "initializer_list": "cpp",
+        "camera_mod_deserial_data.h": "c",
+        "camera_log.h": "c"
     },
 }

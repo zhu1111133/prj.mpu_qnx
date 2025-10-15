@@ -24,10 +24,8 @@
 #include "camera_log.h"
 #include "camera_mod_sensor.h"
 #include "camera_mod_deserial_data.h"
-
-#define SENSOR_CUSTOM_EMODE_DATA 	int32_t custom_data
-
 #include "camera_mod_sensor_emdata.h"
+
 // SC121AT uses 16-bit register addresses and 8-bit data for I2C communication.
 #define SENSOR_REG_WIDTH    REG16_VAL8
 
@@ -35,7 +33,6 @@
 #define CONFIG_INDEX_ALL ( \
         TEST_PATTERN | \
         TRIG_SHUTTER_SYNC | \
-        TRIG_EXTERNAL | \
         FLIP | \
         MIRROR \
         )
@@ -47,8 +44,7 @@
         )
 
 #define CONFIG_INDEX_START ( \
-        TRIG_SHUTTER_SYNC | \
-        TRIG_EXTERNAL \
+        TRIG_SHUTTER_SYNC
         )
 
 // Define emode_data_t for SC121AT
@@ -59,7 +55,6 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
         .eeprom_addr = 0x50,		// Example eeprom i2c addr
         .serial_rclk_out = 0,		// 0: serial rclk disable, 1: serial_rclk enable
         .rclk_mfp = 0,              // if serial_rclk_out = 1, the rclk output on rclk_mfp
-        .ext_trig_mfp = 0,          // Placeholder for external trigger MFP pin if used
     },
     // Add other modes if the sensor supports different configurations and needs distinct emode_data entries
 };
@@ -73,37 +68,17 @@ static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
 // Function prototypes for configuration indices
 static int32_t sensor_config_index_test_pattern(sensor_info_t *sensor_info);
 static int32_t sensor_config_index_trig_shutter_mode(sensor_info_t *sensor_info);
-static int32_t sensor_config_index_trig_external_mode(sensor_info_t *sensor_info);
 static int32_t sensor_config_index_flip_setting(sensor_info_t *sensor_info);
 static int32_t sensor_config_index_mirror_setting(sensor_info_t *sensor_info);
-static int32_t sensor_config_index_trig_none_mode(sensor_info_t *sensor_info); // Added for consistency
+static int32_t sensor_config_index_trig_none_mode(sensor_info_t *sensor_info);
 
 // Array of function pointers for configuration
 static SENSOR_CONFIG_FUNC sensor_config_index_funcs[B_CONFIG_INDEX_MAX] = {
     [B_TEST_PATTERN] = sensor_config_index_test_pattern,
     [B_TRIG_SHUTTER_SYNC] = sensor_config_index_trig_shutter_mode,
-    [B_TRIG_EXTERNAL] = sensor_config_index_trig_external_mode,
     [B_FLIP] = sensor_config_index_flip_setting,
     [B_MIRROR] = sensor_config_index_mirror_setting
 };
-
-// SC121AT Specific Registers and Settings based on Datasheet
-// (These are examples and need to be replaced with actual values from the datasheet)
-#define SC121AT_SOFT_RESET_REG      0x2103 // Bit[0] for soft reset
-#define SC121AT_SLEEP_MODE_REG      0x2100 // Bit[0] for sleep mode
-#define SC121AT_MIRROR_FLIP_REG     0x3221 // Controls mirror/flip, refer to Table 2-6
-#define SC121AT_MIRROR_FLIP_APL_REG 0x5005 // ISP flip control for mirror/flip, refer to Table 2-6
-#define SC121AT_DEF_VMAX            984    // Max rows from datasheet
-#define SC121AT_TEST_PATTERN_REG    0x3437 // Color Bar Test Mode, Bit[1] for pattern control, Table 2-10
-#define SC121AT_FSYNC_CTRL_REG      0x300a // FSYNC data enable, Table 1-7
-
-// SC121AT Sensor ID Registers (Table 1-6)
-#define SC121AT_SENSOR_ID_HIGH_REG 0x3107 // Default: 8'hda
-#define SC121AT_SENSOR_ID_LOW_REG  0x3108 // Default: 8'h2a
-
-// SC121AT Temperature Sensor Registers (Table 2-9)
-#define SC121AT_TEMP_INT_REG_HIGH  0x4c10 // Integer part of temperature (bits 7:0)
-#define SC121AT_TEMP_INT_REG_LOW   0x4c11 // Integer part of temperature (bits 2:0) & Decimal part (bits 1:0)
 
 // Function to read sensor ID, could be used for verification
 static int32_t sc121at_read_sensor_id(sensor_info_t *sensor_info, uint16_t *id)
@@ -129,6 +104,316 @@ static int32_t sc121at_read_sensor_id(sensor_info_t *sensor_info, uint16_t *id)
     *id = (id_high << 8) | id_low;
     vin_info("SC121AT Sensor ID: 0x%04X\n", *id);
     return RET_OK;
+}
+
+// Implement sensor_config_index_trig_shutter_mode for SC121AT
+static int32_t sensor_config_index_trig_shutter_mode(sensor_info_t *sensor_info)
+{
+    int32_t ret = RET_OK;
+    uint8_t sensor_addr = sensor_info->sensor_addr & SHIFT_8BIT;
+    deserial_info_t *deserial_if = sensor_info->deserial_info;
+    maxdes_ops_t *maxops = NULL;
+    int32_t ser_trig_mfp; // MFP pin on serializer for trigger
+    uint8_t gpio_id = sensor_info->deserial_port; // Assuming deserial_port maps to a GPIO on deserializer
+    uint8_t serial_addr = sensor_info->serial_addr & SHIFT_8BIT;
+
+    if (deserial_if == NULL) {
+        vin_err("deserial_if is NULL\n");
+        // If no deserializer is used, assume sensor is directly connected or trigger is handled differently.
+        // For SC121AT, EFSYNC/FSYNC/GPIO can be used for external trigger.
+        // The current setup assumes a serializer (MAX96701A).
+        // If not using a serializer, the MFP config part needs to be adapted or removed.
+    } else {
+        maxops = DESERIAL_MAXOPS(deserial_if);
+        if (maxops == NULL) {
+            vin_err("maxops is NULL\n");
+            return -1;
+        }
+
+        ser_trig_mfp = vin_sensor_emode_parse(sensor_info, 'T'); // Get trigger MFP from emode config
+        if (ser_trig_mfp < 0) {
+            vin_err("sensor_mode_parse trig pin fail\n");
+            return ser_trig_mfp;
+        }
+
+        // Configure deserializer MFP for TX_GMSL (output) and serializer MFP for RX_GMSL (input)
+        ret = maxops->mfp_cfg(deserial_if, GPIO_TX_GMSL, gpio_id, sensor_info->deserial_port);
+        if (ret < 0) {
+            vin_err("%s deserializer MFP trig config fail!!!\n", deserial_if->deserial_name);
+            return ret;
+        }
+        ret = max_serial_mfp_config(sensor_info->bus_num, serial_addr,
+                    ser_trig_mfp, GPIO_RX_GMSL, gpio_id);
+        if (ret < 0) {
+            vin_err("serial MFP config fail\n");
+            return ret;
+        }
+    }
+
+    vin_info("Setting SC121AT trigger shutter mode\n");
+
+    // Stream off
+    ret = vin_write_array(sensor_info->bus_num, sensor_addr,
+            SENSOR_REG_WIDTH, ARRAY_SIZE(sc121at_stream_off_setting)/2, sc121at_stream_off_setting);
+    if (ret < 0) {
+        vin_err("%s set stream off failed\n", sensor_info->sensor_name);
+        return ret;
+    }
+    usleep(10 * 1000);
+
+    // Apply trigger shutter mode settings (e.g., enable EFSYNC input, configure relevant registers)
+    // Refer to Table 2-1 Slave mode control registers for 16'h3222 (slave mode enable), 16'h3224[4] (trigger pad select)
+    // and Table 1-7 DVP synchronization registers for 16'h300a (FSYNC data enable)
+    ret = vin_write_array(sensor_info->bus_num, sensor_addr,
+            SENSOR_REG_WIDTH, ARRAY_SIZE(sc121at_trigger_shutter_mode_setting)/2, sc121at_trigger_shutter_mode_setting);
+    if (ret < 0) {
+        vin_err("Sensor %s write sc121at_trigger_shutter_mode_setting failed\n", sensor_info->sensor_name);
+        return ret;
+    }
+
+    // Stream on
+    ret = vin_write_array(sensor_info->bus_num, sensor_addr,
+            SENSOR_REG_WIDTH, ARRAY_SIZE(sc121at_stream_on_setting)/2, sc121at_stream_on_setting);
+    if (ret < 0) {
+        vin_err("%s set stream on failed\n", sensor_info->sensor_name);
+        return ret;
+    }
+    usleep(100 * 1000);
+
+    return ret;
+}
+
+static int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
+{
+    int32_t ret = RET_OK;
+    uint8_t sensor_addr = sensor_info->sensor_addr & SHIFT_8BIT;
+
+    // Perform initial sensor settings from sc121at_init_setting
+    ret = vin_write_array(sensor_info->bus_num, sensor_addr,
+            SENSOR_REG_WIDTH, ARRAY_SIZE(sc121at_init_setting)/2, sc121at_init_setting);
+    if (ret < 0) {
+        vin_err("Sensor %s write sc121at_init_setting failed\n", sensor_info->sensor_name);
+        return ret;
+    }
+
+#if 0
+    // TODO: skip the intial config related to test mode, flip and mirror settings
+    // Apply configurations from the CONFIG_INDEX_INIT group
+    ret = sensor_config_do(sensor_info, CONFIG_INDEX_INIT, sensor_config_index_funcs);
+    if (ret < 0) {
+        vin_err("Sensor config_index do init fail!!!\n");
+        return ret;
+    }
+#endif
+    return ret;
+}
+
+/**
+ * @brief sensor init operation: keep stream off after done
+ *
+ * @param[in] sensor_info: sensor module struct
+ *
+ * @return 0:Success, <0:Failure
+ */
+static int32_t sensor_init(sensor_info_t *sensor_info)
+{
+	uint32_t bus = sensor_info->bus_num;
+	deserial_info_t *deserial_if = sensor_info->deserial_info;
+	int32_t ret = RET_OK;
+	uint8_t val;
+    uint16_t sensor_id;
+
+	cam_info("sensor%d i2c%d@0x%02x init as %d\n", sensor_info->port,
+		sensor_info->bus_num, sensor_info->sensor_addr, sensor_info->dev_port);
+
+	// switch back to GMLS1 mode, deserializer is setting it GMLS2 during init:
+	// chipcode/j6b_sdk/hbre/camsys/libcam/src/deserial/max96724/max96724_utility.c: 1202
+	// technically we should set HIM mode, but it set by default due to HW design.
+
+	val = camera_i2c_read_reg16_data8(bus, (uint8_t)deserial_if->deserial_addr, 0x0006);
+	val &= ~(1 << (4 + sensor_info->deserial_port)); // clear upper bit based on link index
+
+	ret = camera_i2c_write_reg16_data8(bus, (uint8_t)deserial_if->deserial_addr, 0x0006, val);
+	if (ret < 0) {
+		cam_err("sensor%d deserial i2c%d@0x%02x link reg 0x06 set fail\n", sensor_info->port,
+			sensor_info->bus_num, deserial_if->deserial_addr);
+		return ret;
+	}
+	else
+	{
+		cam_info("sensor%d deserial i2c%d@0x%02x link reg 0x06 -> 0x%x\n", sensor_info->port,
+			sensor_info->bus_num, deserial_if->deserial_addr, val);
+	}
+
+    /* sensor mode config */
+	ret = max_serial_init(sensor_info);
+	if (ret < 0) {
+		cam_err("max serial init error\n");
+		return ret;
+	}
+
+	cam_info("sc121at serializer init done\n");
+
+    // Read and verify sensor ID
+    ret = sc121at_read_sensor_id(sensor_info, &sensor_id);
+    if (ret < 0 || sensor_id != SC121AT_EXPECTED_ID) { // Replace SC121AT_EXPECTED_ID with actual
+        vin_err("Failed to read correct SC121AT ID (expected 0x%04X, got 0x%04X)\n",
+                SC121AT_EXPECTED_ID, sensor_id);
+        // Return error only if a specific ID is expected and not found.
+        // For now, let's allow it to proceed for initial development if ID mismatch is not critical.
+    } else {
+        vin_info("SC121AT ID verified successfully.\n");
+    }
+
+    // Perform initial sensor configuration
+    ret = sensor_mode_config_init(sensor_info);
+    if (ret < 0) {
+        vin_err("%d : init %s fail\n", __LINE__, sensor_info->sensor_name);
+        return ret;
+    }
+
+	/* config_index_init */
+	// ret = sensor_config_do(sensor_info, CONFIG_INDEX_ALL, sensor_config_index_funcs);
+	// if (ret < 0) {
+	// 	cam_err("sensor config_index do init fail!!!\n");
+	// 	return ret;
+	// }
+
+#if 0 //#ifdef CAM_DIAG
+    // Placeholder for SC121AT specific diagnostic settings
+    // For SC121AT, the INTR pin (A6) is for False alarm interrupt (push-pull output)
+    // This could be monitored for diagnostics.
+#endif
+
+    return ret;
+}
+
+/**
+ * @brief sensor start operation: stream on
+ *
+ * @param[in] sensor_info: sensor module struct
+ *
+ * @return 0:Success, <0:Failure
+ */
+static int32_t sensor_start(sensor_info_t *sensor_info)
+{
+    int32_t ret = RET_OK;
+
+    // Apply configurations from the CONFIG_INDEX_START group
+    ret = sensor_config_do(sensor_info, CONFIG_INDEX_START, sensor_config_index_funcs);
+    if (ret < 0) {
+        vin_err("Sensor config_index do start fail!!!\n");
+        return ret;
+    }
+
+#if 0
+    // If no specific trigger mode (shutter sync or external) is enabled, default to free running.
+    if (!SENSOR_CONFIG_ISEN(sensor_info, (TRIG_SHUTTER_SYNC | TRIG_EXTERNAL))) {
+        ret = sensor_config_index_trig_none_mode(sensor_info);
+        if (ret < 0) {
+            vin_err("Sensor trig none mode fail!\n");
+            return ret;
+        }
+    }
+#endif
+
+    return ret;
+}
+
+/**
+ * @brief sensor stop operation: stream off
+ *
+ * @param[in] sensor_info: sensor module struct
+ *
+ * @return 0:Success, <0:Failure
+ */
+static int32_t sensor_stop(sensor_info_t *sensor_info)
+{
+    int32_t ret = RET_OK;
+    uint8_t sensor_addr = sensor_info->sensor_addr & SHIFT_8BIT;
+
+    // Write stream off settings
+    ret = vin_write_array(sensor_info->bus_num, sensor_addr,
+            SENSOR_REG_WIDTH, ARRAY_SIZE(sc121at_stream_off_setting)/2, sc121at_stream_off_setting);
+    if (ret < 0) {
+        vin_err("write %s register stream off error\n", sensor_info->sensor_name);
+    }
+    return ret;
+}
+
+/**
+ * @brief sensor deinit operation: restore the status befor init
+ *
+ * @param[in] sensor_info: sensor module struct
+ *
+ * @return 0:Success, <0:Failure
+ */
+static int32_t sensor_deinit(sensor_info_t *sensor_info)
+{
+    // No specific de-initialization steps mentioned beyond stopping the stream.
+    // If any hardware power-down or specific register resets are needed, add them here.
+    return RET_OK;
+}
+
+static int32_t sensor_stream_on(sensor_info_t *sensor_info)
+{
+    int ret = RET_OK;
+    uint8_t sensor_addr = sensor_info->sensor_addr & SHIFT_8BIT;
+
+    // Write stream on settings
+    ret = vin_write_array(sensor_info->bus_num, sensor_addr,
+            SENSOR_REG_WIDTH, ARRAY_SIZE(sc121at_stream_on_setting)/2, sc121at_stream_on_setting);
+    if (ret < 0) {
+        vin_err("%s : stream on failed\n", sensor_info->sensor_name);
+    }
+    return ret;
+}
+
+static int32_t sensor_stream_off(sensor_info_t *sensor_info)
+{
+    int ret = RET_OK;
+    uint8_t sensor_addr = sensor_info->sensor_addr & SHIFT_8BIT;
+
+    ret = vin_write_array(sensor_info->bus_num, sensor_addr,
+            SENSOR_REG_WIDTH, ARRAY_SIZE(sc121at_stream_off_setting)/2, sc121at_stream_off_setting);
+    if (ret < 0) {
+        vin_err("%s stream off failed\n", sensor_info->sensor_name);
+    }
+    return ret;
+}
+
+#if 0
+
+// Implement sensor_config_index_trig_none_mode for SC121AT (free running mode)
+static int32_t sensor_config_index_trig_none_mode(sensor_info_t *sensor_info)
+{
+    int32_t ret = RET_OK;
+    uint8_t sensor_addr = sensor_info->sensor_addr & SHIFT_8BIT;
+
+    vin_info("Setting SC121AT free running mode\n");
+
+    // Stream on (assuming initial stream off was handled or not needed for free run)
+    ret = vin_write_array(sensor_info->bus_num, sensor_addr,
+            SENSOR_REG_WIDTH, ARRAY_SIZE(sc121at_stream_on_setting)/2, sc121at_stream_on_setting);
+    if (ret < 0) {
+        vin_err("%s set stream on failed\n", sensor_info->sensor_name);
+        return ret;
+    }
+    usleep(100 * 1000);
+
+    // Disable trigger input if configured as such
+    // For SC121AT, this might involve setting FSYNC/EFSYNC/GPIO to output or internal mode if they were previously input.
+    // Refer to Table 1-7 and 2-1.
+    // The `sc121at_free_running_mode_setting` array should contain relevant register writes.
+    ret = vin_write_array(sensor_info->bus_num, sensor_addr,
+            SENSOR_REG_WIDTH, ARRAY_SIZE(sc121at_free_running_mode_setting)/2, sc121at_free_running_mode_setting);
+    if (ret < 0) {
+        vin_err("Sensor %s write sc121at_free_running_mode_setting failed\n", sensor_info->sensor_name);
+        return ret;
+    }
+    usleep(100 * 1000);
+
+    return ret;
 }
 
 // TODO: Data sheet not clear with register values 
@@ -271,391 +556,6 @@ static int32_t sensor_config_index_flip_setting(sensor_info_t *sensor_info)
     }
     return ret;
 }
-
-// Implement sensor_config_index_trig_shutter_mode for SC121AT
-static int32_t sensor_config_index_trig_shutter_mode(sensor_info_t *sensor_info)
-{
-    int32_t ret = RET_OK;
-    uint8_t sensor_addr = sensor_info->sensor_addr & SHIFT_8BIT;
-    deserial_info_t *deserial_if = sensor_info->deserial_info;
-    maxdes_ops_t *maxops = NULL;
-    int32_t ser_trig_mfp; // MFP pin on serializer for trigger
-    uint8_t gpio_id = sensor_info->deserial_port; // Assuming deserial_port maps to a GPIO on deserializer
-    uint8_t serial_addr = sensor_info->serial_addr & SHIFT_8BIT;
-
-    if (deserial_if == NULL) {
-        vin_err("deserial_if is NULL\n");
-        // If no deserializer is used, assume sensor is directly connected or trigger is handled differently.
-        // For SC121AT, EFSYNC/FSYNC/GPIO can be used for external trigger.
-        // The current setup assumes a serializer (MAX9296/MAX96712).
-        // If not using a serializer, the MFP config part needs to be adapted or removed.
-    } else {
-        maxops = DESERIAL_MAXOPS(deserial_if);
-        if (maxops == NULL) {
-            vin_err("maxops is NULL\n");
-            return -1;
-        }
-
-        ser_trig_mfp = vin_sensor_emode_parse(sensor_info, 'T'); // Get trigger MFP from emode config
-        if (ser_trig_mfp < 0) {
-            vin_err("sensor_mode_parse trig pin fail\n");
-            return ser_trig_mfp;
-        }
-
-        // Configure deserializer MFP for TX_GMSL (output) and serializer MFP for RX_GMSL (input)
-        ret = maxops->mfp_cfg(deserial_if, GPIO_TX_GMSL, gpio_id, sensor_info->deserial_port);
-        if (ret < 0) {
-            vin_err("%s deserializer MFP trig config fail!!!\n", deserial_if->deserial_name);
-            return ret;
-        }
-        ret = max_serial_mfp_config(sensor_info->bus_num, serial_addr,
-                    ser_trig_mfp, GPIO_RX_GMSL, gpio_id);
-        if (ret < 0) {
-            vin_err("serial MFP config fail\n");
-            return ret;
-        }
-    }
-
-    vin_info("Setting SC121AT trigger shutter mode\n");
-
-    // Stream off
-    ret = vin_write_array(sensor_info->bus_num, sensor_addr,
-            SENSOR_REG_WIDTH, ARRAY_SIZE(sc121at_stream_off_setting)/2, sc121at_stream_off_setting);
-    if (ret < 0) {
-        vin_err("%s set stream off failed\n", sensor_info->sensor_name);
-        return ret;
-    }
-    usleep(10 * 1000);
-
-    // Apply trigger shutter mode settings (e.g., enable EFSYNC input, configure relevant registers)
-    // Refer to Table 2-1 Slave mode control registers for 16'h3222 (slave mode enable), 16'h3224[4] (trigger pad select)
-    // and Table 1-7 DVP synchronization registers for 16'h300a (FSYNC data enable)
-    ret = vin_write_array(sensor_info->bus_num, sensor_addr,
-            SENSOR_REG_WIDTH, ARRAY_SIZE(sc121at_trigger_shutter_mode_setting)/2, sc121at_trigger_shutter_mode_setting);
-    if (ret < 0) {
-        vin_err("Sensor %s write sc121at_trigger_shutter_mode_setting failed\n", sensor_info->sensor_name);
-        return ret;
-    }
-
-    // Stream on
-    ret = vin_write_array(sensor_info->bus_num, sensor_addr,
-            SENSOR_REG_WIDTH, ARRAY_SIZE(sc121at_stream_on_setting)/2, sc121at_stream_on_setting);
-    if (ret < 0) {
-        vin_err("%s set stream on failed\n", sensor_info->sensor_name);
-        return ret;
-    }
-    usleep(100 * 1000);
-
-    return ret;
-}
-
-// Implement sensor_config_index_trig_external_mode for SC121AT
-static int32_t sensor_config_index_trig_external_mode(sensor_info_t *sensor_info)
-{
-    int32_t ret = RET_OK;
-    uint8_t sensor_addr = sensor_info->sensor_addr & SHIFT_8BIT;
-    deserial_info_t *deserial_if = sensor_info->deserial_info;
-    maxdes_ops_t *maxops = NULL;
-    int32_t ser_trig_mfp;
-    uint8_t gpio_id = sensor_info->deserial_port;
-    uint8_t serial_addr = sensor_info->serial_addr & SHIFT_8BIT;
-
-    if (deserial_if == NULL) {
-        vin_err("deserial_if is NULL\n");
-    } else {
-        maxops = DESERIAL_MAXOPS(deserial_if);
-        if (maxops == NULL) {
-            vin_err("maxops is NULL\n");
-            return -1;
-        }
-
-        ser_trig_mfp = vin_sensor_emode_parse(sensor_info, 'T');
-        if (ser_trig_mfp < 0) {
-            vin_err("sensor_mode_parse trig pin fail\n");
-            return ser_trig_mfp;
-        }
-
-        ret = maxops->mfp_cfg(deserial_if, GPIO_TX_GMSL, gpio_id, sensor_info->deserial_port);
-        if (ret < 0) {
-            vin_err("%s deserializer MFP trig config fail!!!\n", deserial_if->deserial_name);
-            return ret;
-        }
-        ret = max_serial_mfp_config(sensor_info->bus_num, serial_addr,
-                    ser_trig_mfp, GPIO_RX_GMSL, gpio_id);
-        if (ret < 0) {
-            vin_err("serial MFP config fail\n");
-            return ret;
-        }
-    }
-
-    vin_info("Setting SC121AT external trigger mode\n");
-
-    // Stream off
-    ret = vin_write_array(sensor_info->bus_num, sensor_addr,
-            SENSOR_REG_WIDTH, ARRAY_SIZE(sc121at_stream_off_setting)/2, sc121at_stream_off_setting);
-    if (ret < 0) {
-        vin_err("%s set stream off failed\n", sensor_info->sensor_name);
-        return ret;
-    }
-    usleep(10 * 1000);
-
-    // Apply external trigger mode settings (e.g., configure EFSYNC/FSYNC/GPIO as input)
-    ret = vin_write_array(sensor_info->bus_num, sensor_addr,
-            SENSOR_REG_WIDTH, ARRAY_SIZE(sc121at_trigger_external_mode_setting)/2, sc121at_trigger_external_mode_setting);
-    if (ret < 0) {
-        vin_err("Sensor %s write sc121at_trigger_external_mode_setting failed\n", sensor_info->sensor_name);
-        return ret;
-    }
-
-    // Stream on
-    ret = vin_write_array(sensor_info->bus_num, sensor_addr,
-            SENSOR_REG_WIDTH, ARRAY_SIZE(sc121at_stream_on_setting)/2, sc121at_stream_on_setting);
-    if (ret < 0) {
-        vin_err("%s set stream on failed\n", sensor_info->sensor_name);
-        return ret;
-    }
-    usleep(100 * 1000);
-
-    return ret;
-}
-
-// Implement sensor_config_index_trig_none_mode for SC121AT (free running mode)
-static int32_t sensor_config_index_trig_none_mode(sensor_info_t *sensor_info)
-{
-    int32_t ret = RET_OK;
-    uint8_t sensor_addr = sensor_info->sensor_addr & SHIFT_8BIT;
-
-    vin_info("Setting SC121AT free running mode\n");
-
-    // Stream on (assuming initial stream off was handled or not needed for free run)
-    ret = vin_write_array(sensor_info->bus_num, sensor_addr,
-            SENSOR_REG_WIDTH, ARRAY_SIZE(sc121at_stream_on_setting)/2, sc121at_stream_on_setting);
-    if (ret < 0) {
-        vin_err("%s set stream on failed\n", sensor_info->sensor_name);
-        return ret;
-    }
-    usleep(100 * 1000);
-
-    // Disable trigger input if configured as such
-    // For SC121AT, this might involve setting FSYNC/EFSYNC/GPIO to output or internal mode if they were previously input.
-    // Refer to Table 1-7 and 2-1.
-    // The `sc121at_free_running_mode_setting` array should contain relevant register writes.
-    ret = vin_write_array(sensor_info->bus_num, sensor_addr,
-            SENSOR_REG_WIDTH, ARRAY_SIZE(sc121at_free_running_mode_setting)/2, sc121at_free_running_mode_setting);
-    if (ret < 0) {
-        vin_err("Sensor %s write sc121at_free_running_mode_setting failed\n", sensor_info->sensor_name);
-        return ret;
-    }
-    usleep(100 * 1000);
-
-    return ret;
-}
-
-static int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
-{
-    int32_t ret = RET_OK;
-    uint8_t sensor_addr = sensor_info->sensor_addr & SHIFT_8BIT;
-
-    // Perform initial sensor settings from sc121at_init_setting
-    ret = vin_write_array(sensor_info->bus_num, sensor_addr,
-            SENSOR_REG_WIDTH, ARRAY_SIZE(sc121at_init_setting)/2, sc121at_init_setting);
-    if (ret < 0) {
-        vin_err("Sensor %s write sc121at_init_setting failed\n", sensor_info->sensor_name);
-        return ret;
-    }
-
-#if 0
-    // TODO: skip the intial config related to test mode, flip and mirror settings
-    // Apply configurations from the CONFIG_INDEX_INIT group
-    ret = sensor_config_do(sensor_info, CONFIG_INDEX_INIT, sensor_config_index_funcs);
-    if (ret < 0) {
-        vin_err("Sensor config_index do init fail!!!\n");
-        return ret;
-    }
-#endif
-    return ret;
-}
-
-static int32_t sensor_stream_off(sensor_info_t *sensor_info)
-{
-    int ret = RET_OK;
-    uint8_t sensor_addr = sensor_info->sensor_addr & SHIFT_8BIT;
-
-    ret = vin_write_array(sensor_info->bus_num, sensor_addr,
-            SENSOR_REG_WIDTH, ARRAY_SIZE(sc121at_stream_off_setting)/2, sc121at_stream_off_setting);
-    if (ret < 0) {
-        vin_err("%s stream off failed\n", sensor_info->sensor_name);
-    }
-    return ret;
-}
-
-/**
- * @brief sensor init operation: keep stream off after done
- *
- * @param[in] sensor_info: sensor module struct
- *
- * @return 0:Success, <0:Failure
- */
-static int32_t sensor_init(sensor_info_t *sensor_info)
-{
-	uint32_t bus = sensor_info->bus_num;
-	deserial_info_t *deserial_if = sensor_info->deserial_info;
-	int32_t ret = RET_OK;
-	uint8_t val;
-    uint16_t sensor_id;
-
-	cam_info("sensor%d i2c%d@0x%02x init as %d\n", sensor_info->port,
-		sensor_info->bus_num, sensor_info->sensor_addr, sensor_info->dev_port);
-
-	// switch back to GMLS1 mode, deserializer is setting it GMLS2 during init:
-	// chipcode/j6b_sdk/hbre/camsys/libcam/src/deserial/max96724/max96724_utility.c: 1202
-	// technically we should set HIM mode, but it set by default due to HW design.
-
-	val = camera_i2c_read_reg16_data8(bus, (uint8_t)deserial_if->deserial_addr, 0x0006);
-	val &= ~(1 < (4 + sensor_info->deserial_port)); // clear upper bit based on link index
-
-	ret = camera_i2c_write_reg16_data8(bus, (uint8_t)deserial_if->deserial_addr, 0x0006, val);
-	if (ret < 0) {
-		cam_err("sensor%d deserial i2c%d@0x%02x link reg 0x06 set fail\n", sensor_info->port,
-			sensor_info->bus_num, deserial_if->deserial_addr);
-		return ret;
-	}
-	else
-	{
-		cam_info("sensor%d deserial i2c%d@0x%02x link reg 0x06 -> 0x%x\n", sensor_info->port,
-			sensor_info->bus_num, deserial_if->deserial_addr, val);
-	}
-
-	/* 1.power on*/
-	// ret = sensor_poweron(sensor_info);
-	// if (ret < 0) {
-	// 	cam_err("%d : sensor_poweron %s fail\n", __LINE__, sensor_info->sensor_name);
-	// 	return ret;
-	// }
-
-	/* 2. sensor mode config */
-	ret = max_serial_init(sensor_info);
-	if (ret < 0) {
-		cam_err("max serial init error\n");
-		return ret;
-	}
-
-	cam_info("sc121at serializer init done\n");
-
-    // Read and verify sensor ID
-    ret = sc121at_read_sensor_id(sensor_info, &sensor_id);
-    if (ret < 0 || sensor_id != SC121AT_EXPECTED_ID) { // Replace SC121AT_EXPECTED_ID with actual
-        vin_err("Failed to read correct SC121AT ID (expected 0x%04X, got 0x%04X)\n",
-                SC121AT_EXPECTED_ID, sensor_id);
-        // Return error only if a specific ID is expected and not found.
-        // For now, let's allow it to proceed for initial development if ID mismatch is not critical.
-    } else {
-        vin_info("SC121AT ID verified successfully.\n");
-    }
-
-    // Perform initial sensor configuration
-    ret = sensor_mode_config_init(sensor_info);
-    if (ret < 0) {
-        vin_err("%d : init %s fail\n", __LINE__, sensor_info->sensor_name);
-        return ret;
-    }
-
-	/* 4. config_index_init */
-	// ret = sensor_config_do(sensor_info, CONFIG_INDEX_ALL, sensor_config_index_funcs);
-	// if (ret < 0) {
-	// 	cam_err("sensor config_index do init fail!!!\n");
-	// 	return ret;
-	// }
-
-#if 0 //#ifdef CAM_DIAG
-    // Placeholder for SC121AT specific diagnostic settings
-    // For SC121AT, the INTR pin (A6) is for False alarm interrupt (push-pull output)
-    // This could be monitored for diagnostics.
-#endif
-
-    return ret;
-}
-
-/**
- * @brief sensor start operation: stream on
- *
- * @param[in] sensor_info: sensor module struct
- *
- * @return 0:Success, <0:Failure
- */
-static int32_t sensor_start(sensor_info_t *sensor_info)
-{
-    int32_t ret = RET_OK;
-
-    // Apply configurations from the CONFIG_INDEX_START group
-    ret = sensor_config_do(sensor_info, CONFIG_INDEX_START, sensor_config_index_funcs);
-    if (ret < 0) {
-        vin_err("Sensor config_index do start fail!!!\n");
-        return ret;
-    }
-
-    // If no specific trigger mode (shutter sync or external) is enabled, default to free running.
-    if (!SENSOR_CONFIG_ISEN(sensor_info, (TRIG_SHUTTER_SYNC | TRIG_EXTERNAL))) {
-        ret = sensor_config_index_trig_none_mode(sensor_info);
-        if (ret < 0) {
-            vin_err("Sensor trig none mode fail!\n");
-            return ret;
-        }
-    }
-
-    return ret;
-}
-
-/**
- * @brief sensor stop operation: stream off
- *
- * @param[in] sensor_info: sensor module struct
- *
- * @return 0:Success, <0:Failure
- */
-static int32_t sensor_stop(sensor_info_t *sensor_info)
-{
-    int32_t ret = RET_OK;
-    uint8_t sensor_addr = sensor_info->sensor_addr & SHIFT_8BIT;
-
-    // Write stream off settings
-    ret = vin_write_array(sensor_info->bus_num, sensor_addr,
-            SENSOR_REG_WIDTH, ARRAY_SIZE(sc121at_stream_off_setting)/2, sc121at_stream_off_setting);
-    if (ret < 0) {
-        vin_err("write %s register stream off error\n", sensor_info->sensor_name);
-    }
-    return ret;
-}
-
-/**
- * @brief sensor deinit operation: restore the status befor init
- *
- * @param[in] sensor_info: sensor module struct
- *
- * @return 0:Success, <0:Failure
- */
-static int32_t sensor_deinit(sensor_info_t *sensor_info)
-{
-    // No specific de-initialization steps mentioned beyond stopping the stream.
-    // If any hardware power-down or specific register resets are needed, add them here.
-    return RET_OK;
-}
-
-static int32_t sensor_stream_on(sensor_info_t *sensor_info)
-{
-    int ret = RET_OK;
-    uint8_t sensor_addr = sensor_info->sensor_addr & SHIFT_8BIT;
-
-    // Write stream on settings
-    ret = vin_write_array(sensor_info->bus_num, sensor_addr,
-            SENSOR_REG_WIDTH, ARRAY_SIZE(sc121at_stream_on_setting)/2, sc121at_stream_on_setting);
-    if (ret < 0) {
-        vin_err("%s : stream on failed\n", sensor_info->sensor_name);
-    }
-    return ret;
-}
-
-#if 0
 
 // Placeholder for intrinsic parameter addresses from the datasheet if available.
 // The datasheet doesn't explicitly list these for E2PROM/Flash, but they are common.
