@@ -1,10 +1,3 @@
-# Copyright (C) 2025 Robert Bosch GmbH.
-# The reproduction, distribution and utilization of this file as well
-# as the communication of its contents to others without express
-# authorization is prohibited. Offenders will be held liable for the
-# payment of damages. All rights reserved in the event of the grant of
-# a patent, utility model or design.
-
 #=================================================================================
 # Copyright (c) 2025 Robert Bosch GmbH and its subsidiaries.
 # This program and the accompanying materials are made available under
@@ -47,11 +40,29 @@ steps:
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
+      ITEM_PATTERN: "**/compiler_warning_boschadpter.log"
 
 - bash: |
     set -eo pipefail
-    echo Compiler warnings baseline creation for variant_${{ parameters.VARIANT.name }}
+    echo Compiler warnings baseline report for variant_${{ parameters.VARIANT.name }}
     source /opt/python/sofa-cli/bin/activate
-    $(cli_command) warnings baseline ${{ parameters.VARIANT.name }} --cli-config-path $(cli_config_path) --upload --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
-  displayName: Warnings baseline ${{ parameters.VARIANT.name }}
+    $(cli_command) warnings baseline ${{ parameters.VARIANT.name }} --cli-config-path $(cli_config_path) --upload --output-folder $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/warnings/baseline
+  displayName: Warnings baseline check ${{ parameters.VARIANT.name }}
   target: ${{ parameters.VARIANT.compiler_warnings.docker_image }}
+
+
+- task: CopyFiles@2
+  displayName: 'Copy compiler warnings to artifact staging'
+  inputs:
+    SourceFolder: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/warnings/baseline'
+    Contents: '**'
+    TargetFolder: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}'
+    OverWrite: true
+    flattenFolders: false
+
+
+- template: ../../utils/publish_artifacts.yml
+  parameters:
+    artifact_name: warnings_baseline_${{ parameters.VARIANT.name }}
+    path: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
+    publish_on_fail: true

@@ -1,11 +1,11 @@
 *.a
 *.bin
+*.pkg
 *.dep
 *.o
 *.pinfo
 *.pyc
 *.so
-.build/
 .env
 buildinfo.txt
 tools/docs/build/

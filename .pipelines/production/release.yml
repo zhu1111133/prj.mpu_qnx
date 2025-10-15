@@ -52,7 +52,7 @@ stages:
     jobs:
       - job: build_job
         displayName: 'Run build script'
-        pool: vmss-ubuntu-mpc4fw-large
+        pool: mdp-mpc4-ubuntu-large
         container: default_image
         steps:
           - checkout: self
@@ -72,6 +72,12 @@ stages:
               touch ~/.flexlmrc
               echo "QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-xc-cloud.bosch.tech" > ~/.flexlmrc
             displayName: 'Download QNX license'
+          
+          - bash: |
+              set -eo pipefail
+              echo "##vso[task.setvariable variable=USER]$(technical-user-name)"
+              echo "##vso[task.setvariable variable=ARTIFACTORY02_BDC_TOKEN]$(technical-user-token-bdc-artifactory-02)"
+            displayName: Set up artifactory credentials
 
           - script: |
                echo "Starting the build process..."

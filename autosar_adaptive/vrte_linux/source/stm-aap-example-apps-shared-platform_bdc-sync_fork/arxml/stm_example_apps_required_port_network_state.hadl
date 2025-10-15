@@ -1,9 +1,0 @@
-import RB.VRTE.StateManagement.ServiceInterfaces.NetworkState
-
-package RB.VRTE.StateManagementNetworkStateRequiredPort namespace ara.nm
-{
-    component STM_NetworkState
-    {
-        require RP_NetworkState for NetworkState
-    }
-}

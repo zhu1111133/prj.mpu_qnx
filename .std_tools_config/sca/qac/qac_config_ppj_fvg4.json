@@ -1,0 +1,26 @@
+{
+    "SYNC_BUILD_LOG_FILE": "build/ppj_fvg4/compile_commands_combined.json",
+    "ppj_fvg4_C_full": {
+        "QAC_PROJECT_PATH": "build/ppj_fvg4_C_full/qac"
+    },
+    "ppj_fvg4_C_diff": {
+        "QAC_PROJECT_PATH": "build/ppj_fvg4_C_diff/qac",
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_7": 0,
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_8": 0,
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_9": 0
+    },
+    "ppj_fvg4_CPP_full": {
+        "QAC_PROJECT_PATH": "build/ppj_fvg4_CPP_full/qac"
+    },
+    "ppj_fvg4_CPP_diff": {
+        "QAC_PROJECT_PATH": "build/ppj_fvg4_CPP_diff/qac",
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_2": 0,
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_3": 0,
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_4": 0,
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_5": 0,
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_6": 0,
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_7": 0,
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_8": 0,
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_9": 0
+    }
+}

@@ -1,5 +1,0 @@
-#####
-Azure
-#####
-
-.. needservice:: cm-service

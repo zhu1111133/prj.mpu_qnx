@@ -1,3 +1,0 @@
-CTEST: PSN_CT.InitAndQueuePosixProcessSuccess
-ProcessStateNotifier::Init successfully executed
-ProcessStateNotifier::QueuePosixProcess successfully executed

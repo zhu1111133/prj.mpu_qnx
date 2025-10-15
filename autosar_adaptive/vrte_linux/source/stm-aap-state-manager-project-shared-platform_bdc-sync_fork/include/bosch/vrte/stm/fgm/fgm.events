@@ -1,6 +1,0 @@
-#      ----------------------------------------------------------------------------------------------------------------
-#      | Event name                 | Version    | Sender context | Logging       | Interface ID        | Event ID    |
-#      ----------------------------------------------------------------------------------------------------------------
-@EVENT | EV_FGM_PRECONSTRUCT_FAILED | EV_VERSION | EV_FGM         | EV_LOGGING_ON | FG_GENERIC_EVENT_ID | 0x000A00001
-@EVENT | EV_FGM_EXECUTION_ERROR     | EV_VERSION | EV_PLG         | EV_LOGGING_ON | FG_GENERIC_EVENT_ID | 0x000A00002
-#      ----------------------------------------------------------------------------------------------------------------

@@ -1,9 +1,0 @@
-[Unit]
-After=network.target auditd.service
-
-[Service]
-ExecStart=/etc/qemu-ifup.sh
-
-[Install]
-WantedBy=default.target
-

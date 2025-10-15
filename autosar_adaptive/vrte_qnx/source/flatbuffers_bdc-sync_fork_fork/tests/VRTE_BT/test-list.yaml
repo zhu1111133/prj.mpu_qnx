@@ -1,7 +1,0 @@
-configuration:
-  ld-library-path: /opt/vrte/lib:/lib
-  prefix-path: /opt/vrte/VRTE_BT
-tests:
-- executable: BtExtFcBase/BtExtFcBase
-  google-test: true
-  name: BtExtFcBase

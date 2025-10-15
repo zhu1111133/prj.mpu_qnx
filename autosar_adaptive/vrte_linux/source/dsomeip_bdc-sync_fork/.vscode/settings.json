@@ -1,7 +1,0 @@
-{
-    "cmake.buildDirectory": "${workspaceFolder}/_build",
-    "cmake.configureSettings":{
-        "build_qualification_tests": "ON"
-    },
-    "cmake.generator": "Unix Makefiles"
-}

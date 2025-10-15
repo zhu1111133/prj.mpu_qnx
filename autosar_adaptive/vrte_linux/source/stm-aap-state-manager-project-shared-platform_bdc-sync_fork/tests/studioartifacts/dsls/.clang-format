@@ -1,4 +1,0 @@
-# This file prevents clang-format pre-commit-hook from formatting any files in child directories
-# This is needed, otherwise the expected results would no longer match to the tooling output
-DisableFormat: true
-SortIncludes: false

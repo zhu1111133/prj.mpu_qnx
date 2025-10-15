@@ -31,32 +31,17 @@ steps:
 - ${{ if ne(parameters.VARIANT.build.setup_env, 'none') }}:
   - template: ${{ parameters.VARIANT.build.setup_env }}
 
-- task: Cache@2
-  inputs:
-    key: '"ccache" | "$(Agent.OS)" | "$(Build.SourceBranchName)" | "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/.ccache/ccache.conf"'
-    restoreKeys: |
-      "ccache" | "$(Agent.OS)" | "$(Build.SourceBranchName)"
-      "ccache" | "$(Agent.OS)"
-      "ccache"
-    path: "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/.ccache"
-    cacheHitVar: CACHE_RESTORED
-  displayName: 'Cache .ccache folder for branch $(Build.SourceBranchName)'
-
 - bash: |
     set -exo pipefail
-    if [ "$CACHE_RESTORED" = "true" ]; then
-      ls -la $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/.ccache
-    fi
     $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
   displayName: Build ${{ parameters.VARIANT.name }}
   env:
     TERM: xterm-256color
     TERMINFO: /etc/terminfo
 
-- bash: |
+- script: |
     set -exo pipefail
-    # Combine all compile_commands.json files into one using the script
-    $(COMPILE_COMMANDS_COMBINE_SCRIPT) "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages" "$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
+    $(COMPILE_COMMANDS_COMBINE_SCRIPT) $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/compile_commands_combined.json
   displayName: Combine all compile_commands.json files inside boschadpter into one for coverity
   continueOnError: true
 
@@ -70,6 +55,7 @@ steps:
     $(cli_command) coverity full ${{ parameters.VARIANT.name }} --analyze-only --cli-config-path $(cli_config_path) --server-checks --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
   displayName: Coverity full check ${{ parameters.VARIANT.name }}
   continueOnError: true
+  condition: eq(${{ parameters.VARIANT.coverity.enabled }}, 'true')
 
 - bash: |
     set -exo pipefail
@@ -85,7 +71,7 @@ steps:
 - bash: |
     set -exo pipefail
     # Combine all compile_commands.json files into one using the script
-    $(COMPILE_COMMANDS_COMBINE_SCRIPT) "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json"
+    $(COMPILE_COMMANDS_COMBINE_SCRIPT) '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages' '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json'
   displayName: Combine all compile_commands.json files inside boschadpter into one for archiving
   continueOnError: true
 
@@ -158,6 +144,7 @@ steps:
     archiveType: 'zip'
     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/coverity.zip'
     replaceExistingArchive: true
+  condition: eq(${{ parameters.VARIANT.coverity.enabled }}, 'true')
 
 - task: CopyFiles@2
   displayName: Copy build artifacts

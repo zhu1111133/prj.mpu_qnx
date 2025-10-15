@@ -86,7 +86,7 @@ stages:
   - ${{ each qac_variant in parameters.VARIANT.qac.qac_variants }}:
     - job: qac_full_${{ qac_variant }}
       displayName: Helix QAC full analysis for ${{ qac_variant }}
-      timeoutInMinutes: 120
+      timeoutInMinutes: 240
       pool:
         name: $(default_pool)
       workspace:
@@ -97,11 +97,64 @@ stages:
       steps:
 
       - checkout: self
+        persistCredentials: true
         clean: true
+        lfs: true
         path: $(code_repo_name)
+        displayName: "Checkout Repository with Git LFS"
 
       - template: ../../jobs/sca/qac/qac_full.yml
         parameters:
           VARIANT: ${{ parameters.VARIANT }}
           QAC_VARIANT: ${{ qac_variant }}
-          USE_BUILD_ARTIFACTS: true
+          USE_BUILD_ARTIFACTS: false
+
+    - job: qac_diff_check_and_jira_automation_${{ qac_variant }}
+      displayName: QAC quality diff check and JIRA ticket automation for ${{ qac_variant }}
+      timeoutInMinutes: 120
+      pool:
+        name: $(on_prem_pool)
+      workspace:
+        clean: all
+      container: default_image
+      dependsOn: qac_full_${{ qac_variant }}
+      condition: and(succeeded(), eq(${{ parameters.VARIANT.qac.quality_diff_check }}, 'true'))
+
+      steps:
+
+      - checkout: self
+        clean: true
+        path: $(code_repo_name)
+
+      - template: ../../../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
+        parameters:
+          jira_ticket_automation: ${{ parameters.VARIANT.qac.jira_ticket_automation }}
+          current_quality_report_path: $(Build.Repository.LocalPath)/artifacts/current_report/qacli-view-analysis.csv
+          quality_artifact_name: qac_full_${{ qac_variant }}
+          quality_report_name: qacli-view-analysis.csv
+          qac_min_severity: ${{ parameters.VARIANT.qac.qac_min_severity }}
+
+  - job: compiler_warnings_diff_check_and_jira_automation_${{ parameters.VARIANT.name }}
+    displayName: Compiler warnings quality diff check and JIRA ticket automation for ${{ parameters.VARIANT.name }}
+    timeoutInMinutes: 120
+    pool:
+      name: $(on_prem_pool)
+    workspace:
+      clean: all
+    container: default_image
+    dependsOn: compiler_warnings_full_${{ parameters.VARIANT.name }}
+    condition: and(succeeded(), eq(${{ parameters.VARIANT.compiler_warnings.quality_diff_check }}, 'true'))
+
+    steps:
+
+    - checkout: self
+      clean: true
+      path: $(code_repo_name)
+
+    - template: ../../../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
+      parameters:
+        jira_ticket_automation: false
+        current_quality_report_path: $(Build.Repository.LocalPath)/artifacts/current_report/compiler_warnings_qcc.csv
+        quality_artifact_name: warnings_full_${{ parameters.VARIANT.name }}
+        quality_report_name: compiler_warnings_qcc.csv
+        warning_min_severity: ${{ parameters.VARIANT.compiler_warnings.warning_min_severity }}
