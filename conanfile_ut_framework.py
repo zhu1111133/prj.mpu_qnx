@@ -55,7 +55,7 @@ class Mpc4MpuConanfile(ConanFile):
 
             tc.variables["RA6_ENABLE_CCACHE"] = "ON"
 
-            tc.variables["MPC4_MCU_UNIT_TEST_ENABLED"] = "ON"
+            tc.variables["MPC4_MPU_UNIT_TEST_ENABLED"] = "ON"
 
             tc.generate()
 

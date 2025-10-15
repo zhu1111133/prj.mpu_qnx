@@ -8,9 +8,11 @@ find_package(ra6_btc REQUIRED)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-if(MPC4_MCU_UNIT_TEST_ENABLED)
+if(MPC4_MPU_UNIT_TEST_ENABLED)
     enable_testing()
     add_subdirectory(cmake/unit_test)
+
+    add_subdirectory(system/diag_app/test)
 endif()
 
 #activate CCache

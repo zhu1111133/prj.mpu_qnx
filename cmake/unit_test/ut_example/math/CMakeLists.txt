@@ -26,6 +26,6 @@ target_sources(
 )
 
 # actually not needed here as only included if unit tests are enable but needed in actual unit test implementation
-if(MPC4_MCU_UNIT_TEST_ENABLED)
+if(MPC4_MPU_UNIT_TEST_ENABLED)
     add_subdirectory(test)
 endif()
