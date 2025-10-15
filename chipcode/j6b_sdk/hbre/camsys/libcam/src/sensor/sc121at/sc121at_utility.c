@@ -44,7 +44,7 @@
         )
 
 #define CONFIG_INDEX_START ( \
-        TRIG_SHUTTER_SYNC
+        TRIG_SHUTTER_SYNC \
         )
 
 // Define emode_data_t for SC121AT
