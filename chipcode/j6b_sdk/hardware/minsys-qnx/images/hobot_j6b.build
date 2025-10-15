@@ -252,6 +252,7 @@ fi
 [uid=0 gid=0 perms=644] /lib/dll/devs-dwceqos.so=../../../install/aarch64le/lib/dll/devs-dwceqos.so
 #/lib/dll/devs-dwceqos.so.sym=devs-dwceqos.so.sym
 #/lib/dll/devs-eqos.so=../../../install/aarch64le/lib/devs-eqos.so
+[uid=0 gid=0 perms=644] /system/lib/libnetmap.so.1=libnetmap.so.1
 
 [uid=0 gid=0 perms=644] /usr/lib/libedit.so=libedit.so
 [uid=0 gid=0 perms=644] /usr/lib/libexpat.so=libexpat.so
