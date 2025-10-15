@@ -173,9 +173,9 @@ function update_system_version()
 	# TODO Optimize the format of the system version number, "base version + date"
 	ID_NAME=$(id -u -n)
 	version="$ID_NAME@$(hostname) ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S')"
-	sw_version="$ID_NAME@$(hostname)"
+	sw_version="$ID_NAME@$(hostname) "
 	if [ -n "${SW_version}" ]; then
-		sw_version="${SW_version} "
+		sw_version="${SW_version}"
 	fi
 	if [ -n "${TAG_NAME}" ]; then
 		version="${TAG_NAME} ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S')"
