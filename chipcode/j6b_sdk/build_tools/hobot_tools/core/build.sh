@@ -184,8 +184,9 @@ function update_system_version()
 		if [ ! -f "${HR_TOP_DIR}/install/etc/version" ]; then
 			touch "${HR_TOP_DIR}/install/etc/version"
 		fi
-		echo "${version}" > "${HR_TOP_DIR}"/install/etc/version
-		echo "${sw_version}" >> "${HR_TOP_DIR}"/install/etc/version
+
+        echo "${sw_version}" > "${HR_TOP_DIR}"/install/etc/version
+		echo "${version}" >> "${HR_TOP_DIR}"/install/etc/version
 		mkdir -p "${DEPLOY_ROOTFS_DIR}"/etc
 		cp "${HR_TOP_DIR}"/install/etc/version "${DEPLOY_ROOTFS_DIR}"/etc/version
 	else
