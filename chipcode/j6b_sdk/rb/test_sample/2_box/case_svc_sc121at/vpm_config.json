@@ -5,7 +5,7 @@
 				"input": {
 					"mipi": {
 						"enable": 1,
-						"width": 1280,
+						"width": 2560,
 						"height": 960,
 						"format": 30,
 						"vc_index": 0,
@@ -30,12 +30,12 @@
 						"buf_num": 6,
 						"format": 30,
 						"pack_mode": 0,
-						"wstride": 1280,
+						"wstride": 2560,
 						"roi": {
 							"roi_en":0,
 							"roi_x": 0,
 							"roi_y": 0,
-							"roi_width": 1280,
+							"roi_width": 2560,
 							"roi_height": 960
 						},
 						"rawds": {
@@ -53,25 +53,25 @@
 						"roi_en":0,
 						"roi_x": 12,
 						"roi_y": 12,
-						"roi_width": 1280,
+						"roi_width": 2560,
 						"roi_height": 720,
 						"format": 30,
-						"wstride": 1280
+						"wstride": 2560
 					},
 					"emb": {
 						"roi": {
 							"roi_en":0,
 							"roi_x": 0,
 							"roi_y": 0,
-							"roi_width": 1280,
+							"roi_width": 2560,
 							"roi_height": 960
 						},
 						"emb_en": 0,
 						"embeded_dependence": 1,
-						"embeded_width": 1280,
+						"embeded_width": 2560,
 						"embeded_height": 2,
 						"format": 30,
-						"wstride": 1280
+						"wstride": 2560
 					}
 				}
 			}
@@ -83,7 +83,7 @@
 				"input": {
 					"mipi": {
 						"enable": 1,
-						"width": 1280,
+						"width": 2560,
 						"height": 960,
 						"format": 30,
 						"vc_index": 1,
@@ -108,12 +108,12 @@
 						"buf_num": 6,
 						"format": 30,
 						"pack_mode": 0,
-						"wstride": 1280,
+						"wstride": 2560,
 						"roi": {
 							"roi_en":0,
 							"roi_x": 0,
 							"roi_y": 0,
-							"roi_width": 1280,
+							"roi_width": 2560,
 							"roi_height": 960
 						},
 						"rawds": {
@@ -131,25 +131,25 @@
 						"roi_en":0,
 						"roi_x": 12,
 						"roi_y": 12,
-						"roi_width": 1280,
+						"roi_width": 2560,
 						"roi_height": 720,
 						"format": 30,
-						"wstride": 1280
+						"wstride": 2560
 					},
 					"emb": {
 						"roi": {
 							"roi_en":0,
 							"roi_x": 0,
 							"roi_y": 0,
-							"roi_width": 1280,
+							"roi_width": 2560,
 							"roi_height": 960
 						},
 						"emb_en": 0,
 						"embeded_dependence": 1,
-						"embeded_width": 1280,
+						"embeded_width": 2560,
 						"embeded_height": 2,
 						"format": 30,
-						"wstride": 1280
+						"wstride": 2560
 					}
 				}
 			}
@@ -161,7 +161,7 @@
 				"input": {
 					"mipi": {
 						"enable": 1,
-						"width": 1280,
+						"width": 2560,
 						"height": 960,
 						"format": 30,
 						"vc_index": 2,
@@ -186,12 +186,12 @@
 						"buf_num": 6,
 						"format": 30,
 						"pack_mode": 0,
-						"wstride": 1280,
+						"wstride": 2560,
 						"roi": {
 							"roi_en":0,
 							"roi_x": 0,
 							"roi_y": 0,
-							"roi_width": 1280,
+							"roi_width": 2560,
 							"roi_height": 960
 						},
 						"rawds": {
@@ -209,25 +209,25 @@
 						"roi_en":0,
 						"roi_x": 12,
 						"roi_y": 12,
-						"roi_width": 1280,
+						"roi_width": 2560,
 						"roi_height": 720,
 						"format": 30,
-						"wstride": 1280
+						"wstride": 2560
 					},
 					"emb": {
 						"roi": {
 							"roi_en":0,
 							"roi_x": 0,
 							"roi_y": 0,
-							"roi_width": 1280,
+							"roi_width": 2560,
 							"roi_height": 960
 						},
 						"emb_en": 0,
 						"embeded_dependence": 1,
-						"embeded_width": 1280,
+						"embeded_width": 2560,
 						"embeded_height": 2,
 						"format": 30,
-						"wstride": 1280
+						"wstride": 2560
 					}
 				}
 			}
@@ -239,7 +239,7 @@
 				"input": {
 					"mipi": {
 						"enable": 1,
-						"width": 1280,
+						"width": 2560,
 						"height": 960,
 						"format": 30,
 						"vc_index": 3,
@@ -264,12 +264,12 @@
 						"buf_num": 6,
 						"format": 30,
 						"pack_mode": 0,
-						"wstride": 1280,
+						"wstride": 2560,
 						"roi": {
 							"roi_en":0,
 							"roi_x": 0,
 							"roi_y": 0,
-							"roi_width": 1280,
+							"roi_width": 2560,
 							"roi_height": 960
 						},
 						"rawds": {
@@ -287,25 +287,25 @@
 						"roi_en":0,
 						"roi_x": 12,
 						"roi_y": 12,
-						"roi_width": 1280,
+						"roi_width": 2560,
 						"roi_height": 720,
 						"format": 30,
-						"wstride": 1280
+						"wstride": 2560
 					},
 					"emb": {
 						"roi": {
 							"roi_en":0,
 							"roi_x": 0,
 							"roi_y": 0,
-							"roi_width": 1280,
+							"roi_width": 2560,
 							"roi_height": 960
 						},
 						"emb_en": 0,
 						"embeded_dependence": 1,
-						"embeded_width": 1280,
+						"embeded_width": 2560,
 						"embeded_height": 2,
 						"format": 30,
-						"wstride": 1280
+						"wstride": 2560
 					}
 				}
 			}
