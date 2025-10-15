@@ -6,7 +6,7 @@
 *.pinfo
 *.pyc
 *.so
-build/x86_64-linux-release/
+_build/
 .env
 buildinfo.txt
 tools/docs/build/

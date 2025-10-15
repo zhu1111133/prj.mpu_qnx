@@ -100,7 +100,7 @@ MPU unit test framework
   Unit test build and execution for gcc on PC
    ```bash
    conan install ./conanfile_ut_framework.py -pr:h tools/conan/profiles/ut_gcc_release --build=missing
-   cmake --preset x86_64-linux-release
-   cmake --build --preset x86_64-linux-release --target mpc4_mcu_app_all_unit_tests
-   cmake --build --preset x86_64-linux-release --target test
+   cmake --preset ut_gcc
+   cmake --build --preset ut_gcc --target mpc4_mcu_app_all_unit_tests
+   cmake --build --preset ut_gcc --target test
    ```

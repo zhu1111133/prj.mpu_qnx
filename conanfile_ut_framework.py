@@ -20,7 +20,9 @@ class Mpc4MpuConanfile(ConanFile):
     name = "mpc4_mpu"
     settings = "os", "compiler", "arch", "build_type"
 
-    #if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
+    # contains the name of the variant used for build folder and preset
+    variant_name = "ut_gcc"
+    
     # Extend this ConanFile from the RA6 base class
     python_requires = "rabbit_conan/0.3.4@ra/__"
     python_requires_extend = "rabbit_conan.ConanFileBase"
@@ -35,7 +37,7 @@ class Mpc4MpuConanfile(ConanFile):
 
     def layout(self):
         if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
-            self.rabbit_layout_base()
+            self.rabbit_layout_base(build_folder_base="_build", build_folder_name=self.variant_name)
 
     #def requirements(self):
         #self.requires("prp-class1-test-package/20.0.0@vrte-ci-prj13/stable")
@@ -57,7 +59,7 @@ class Mpc4MpuConanfile(ConanFile):
 
             tc.generate()
 
-            self.rabbit_generate_cmake_presets()
+            self.rabbit_generate_cmake_presets(alias=self.variant_name)
             self.rabbit_generate_dependencies_info()
 
             CMakeDeps(self).generate()
