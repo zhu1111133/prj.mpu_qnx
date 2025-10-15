@@ -1,0 +1,28 @@
+//=============================================================================
+//  C O P Y R I G H T
+//-----------------------------------------------------------------------------
+//  Copyright (c) 2025 by Robert Bosch GmbH. All rights reserved.
+//
+//  This file is property of Robert Bosch GmbH. Any unauthorized copy, use or
+//  distribution is an offensive act against international law and may be
+//  prosecuted under federal law. Its content is company confidential.
+//=============================================================================
+
+// check if init settings can be used without i2c delay -> set default delay to nothing
+// (set before include init settings to override)
+#define IMAGER_OMNIVISION_OX08D10_INIT_SETTING_I2C_NO_DELAY_DEFINED
+
+#include "viper_imager_omnivision_ox08d10/init_settings/ox08d_r1b_r3840x2160_30fps_hdr4_pwl12_mipi1700_25mhz_embdon_mirroron_ispoff_v1_0_modified_aecpadding/init_setting.h"
+
+#include <assert.h>
+
+#define ARRAYSIZE(x) (sizeof(x) / sizeof((x)[0]))
+
+_Static_assert(
+    sizeof(viper_imager_omnivision_ox08d10_CImagerRegisterI2C) == 2 * 4,
+    "invalid size of init setting struct");
+
+static const viper_imager_omnivision_ox08d10_CImagerRegisterI2C initSetting[] = // PRQA S 2755
+    IMAGER_OMNIVISION_OX08D10_OX08D_R1B_R3840X2160_30FPS_HDR4_PWL12_MIPI1700_25MHZ_EMBDON_MIRRORON_ISPOFF_V1_0_MODIFIED_AECPADDING_INIT_SETTING_DEFAULT;
+
+_Static_assert(ARRAYSIZE(initSetting) > 0, "init setting is empty");
