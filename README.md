@@ -48,9 +48,10 @@ By Default Conan2 is available as part of MPU Dev-container, if Conan1 is needed
 source /opt/python/conan1/bin/activate
 ```
 
-# To build SDK compilation
+# To build SDK compilation (executing from root of repository)
 
 ```
+./build/core/copy_rpu_bin_to_sdk.sh
 cd chipcode/j6b_sdk
 source build_tools/Compiler/qnx800/qnxsdp-env.sh
 echo "3" | make lunch (choose options j6b_mpc4_debug_defconfig)

@@ -91,7 +91,9 @@ def execute_command(command, timeout=30):
         error = stderr.read().decode('utf-8').strip()
         
         if error:
-            logger.warn(f"Command error: {error}")
+            logger.warn(f"{error}")
+            logger.info(f"Command output: {output}")
+            return error
         
         logger.info(f"Command output: {output}")
         return output
