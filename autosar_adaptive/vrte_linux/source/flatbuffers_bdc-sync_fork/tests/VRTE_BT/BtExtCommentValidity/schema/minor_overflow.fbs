@@ -1,9 +1,0 @@
-// MINOR version 5.2147483648
-
-table _ {
-    functionCluster: string;
-    versionMajor: int;
-    versionMinor: int;
-}
-
-root_type _;

@@ -1,1 +1,0 @@
-SYSTEM_VARIANT_PROFILES_VERSION="[~2.19.0]@vrte-ci/stable"

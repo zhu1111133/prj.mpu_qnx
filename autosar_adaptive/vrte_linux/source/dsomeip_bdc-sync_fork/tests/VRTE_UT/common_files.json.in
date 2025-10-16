@@ -1,7 +1,0 @@
-{
-    "template" : "CommonFilesUnitTest",
-    "name": "CommonFilesUnitTest",
-    "files": [
-@test_fw_link_libs@
-    ]
-}

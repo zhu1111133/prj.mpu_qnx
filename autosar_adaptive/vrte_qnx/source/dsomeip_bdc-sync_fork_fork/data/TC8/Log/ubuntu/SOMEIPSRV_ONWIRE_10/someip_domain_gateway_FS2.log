@@ -1,2 +1,0 @@
-2023/08/31 07:29:07.763719  269736262 000 ECU1 COM SOIP log warn V 1 [Couldn't report state kRunning to EXM!]
-2023/08/31 07:29:30.811374  269966738 000 ECU1 COM pSOM log warn V 10 [[ SOMEIP ][ threadID:140011932460800 ][ WARN  ][ worker_th12 ] could not process received message : instance id not found { service: 0xf1f1 method: 0x0026 addr: 192.168.111.11 port: 30501 }]

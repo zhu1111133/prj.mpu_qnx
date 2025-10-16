@@ -1,9 +1,0 @@
-import RB.VRTE.StateManagerTypes.StateMachineStateType
-
-package RB.VRTE.StateManagement namespace ara.sm
-{
-    interface TriggerOut_StateMachine namespace ara.sm
-    {
-        field Notifier of StateMachineStateType (get notify)
-    }
-}

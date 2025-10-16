@@ -26,7 +26,7 @@ export J6B=y
 export HR_TARGET_VENDOR="horizon"
 export HR_TARGET_PROJECT="j6b"
 export HR_CHIP_DIR="j6"
-export TAG_NAME="FVG4_2509.5.0.0_J6B_BSP_V0.5.0_1b_2b_v2"
+export TAG_NAME="FVG4_2512.1.1_J6B_BSP_V0.5.0_1b_2b_v2"
 #
 # src directory configuration
 #

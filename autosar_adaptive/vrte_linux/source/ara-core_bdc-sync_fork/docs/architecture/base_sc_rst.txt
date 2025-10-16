@@ -1,7 +1,0 @@
-.. sw_comp:: XXX data type
-    :id: SC_ARA_CORE_XXX
-    :status: accepted
-
-    YYY
-
-    **Detailed Design**: :cpp:class:`ara::core::XXX`

@@ -1,4 +1,0 @@
-add_subdirectory(wolfcrypt_provider)
-add_subdirectory(Entrypoint_UT)
-add_subdirectory(CryptoProviderRegistryFactory_UT)
-add_subdirectory(DeploymentConfig_UT)

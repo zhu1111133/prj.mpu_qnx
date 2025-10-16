@@ -1,1 +1,0 @@
-Content of dummy_in_cwd.txt

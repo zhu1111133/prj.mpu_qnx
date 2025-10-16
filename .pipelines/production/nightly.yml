@@ -61,7 +61,6 @@ resources:
       endpoint: bdc-artifactory-02-docker-registry
       env:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
-        ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
         SQUISHCOCO_LICENSE_SERVER: rb-lic-coco-cloud.bosch.tech:49344
 
@@ -163,9 +162,9 @@ stages:
   - template: ../lib/sofa/stages/sca/sca_full.yml
     parameters:
       VARIANT: ${{ variant }}
-  # - template: ../lib/sofa/stages/sca/sca_baseline.yml
-  #   parameters:
-  #     VARIANT: ${{ variant }}
+  - template: ../lib/sofa/stages/sca/sca_baseline.yml
+    parameters:
+      VARIANT: ${{ variant }}
   # - template: ../lib/custom/stages/unittest/unittest.yml
   #   parameters:
   #     VARIANT: ${{ variant }}

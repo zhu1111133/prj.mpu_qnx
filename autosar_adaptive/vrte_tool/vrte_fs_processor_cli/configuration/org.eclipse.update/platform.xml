@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<config date="1685599624512" transient="false">
-	<site updateable="true" url="platform:/base/" enabled="true" policy="USER-EXCLUDE">
-		<feature id="com.bosch.vrte.adaptive.headless.usage.product.feature" version="8.0.3" url="features/com.bosch.vrte.adaptive.headless.usage.product.feature_8.0.3/">
-		</feature>
-	</site>
-</config>

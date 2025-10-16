@@ -1,5 +1,0 @@
-Protocol layer dependencies
-===========================
-
-None.
-

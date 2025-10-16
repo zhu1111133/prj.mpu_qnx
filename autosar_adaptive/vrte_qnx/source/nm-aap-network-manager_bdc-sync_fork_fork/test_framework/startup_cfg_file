@@ -1,9 +1,0 @@
-###### START ######
-# TODO:
-# When the arapipcd log is available, specify the log indicating that arapipcd has started.
-app=arapipcd
-waitstr=xxx
-
-app=rb-nm
-waitstr=rb-nm
-###### END ######
