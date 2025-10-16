@@ -2,6 +2,10 @@
 #Copyright: Horizon Robotic
 #Function: This script is the build highlevel interface.
 
+SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
+
+export ROOT_PATH=$SCRIPT_DIR/../..
+
 if [ -f ${HR_TOP_DIR}/boschadpter/scripts/extbuild.sh ]; then
     source ${HR_TOP_DIR}/boschadpter/scripts/extbuild.sh
 fi
@@ -433,6 +437,16 @@ function build_misc
 	fi
 	${HB_PKG_MISC_TOOLS_PATH}/xmodem_tools/build.sh
 }
+
+function intrinsic_calib
+
+{
+    if [ -e "${PRODUCT_IMAGE_DIR}/intrinsic_calib.bin" ]; then
+	    rm -rf ${PRODUCT_IMAGE_DIR}/intrinsic_calib.bin
+	fi
+	cp ${ROOT_PATH}/mcubin/intrinsic_calib.bin ${PRODUCT_IMAGE_DIR}/
+}
+
 function build_img
 {
 	if [[ "$1" == "--help" ]]; then
@@ -661,6 +675,9 @@ function build_all
 
 	# package misc
 	build_misc
+
+	intrinsic_calib
+
 	# print img pack warning
 	print_warning
 
@@ -711,6 +728,9 @@ function build_disk
 
 	# package misc
 	build_misc
+
+	intrinsic_calib
+	
 	# print img pack warning
 	print_warning
 
