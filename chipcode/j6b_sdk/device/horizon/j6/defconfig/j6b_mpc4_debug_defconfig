@@ -466,4 +466,3 @@ export HB_PKG_GPU_TEST=n
 export HB_PKG_LIBMM_TEST=y
 export HB_PKG_LIBCAM_TEST=y
 export HB_PKG_BENCHMARK_TEST=n
-export DV_TEST=y
