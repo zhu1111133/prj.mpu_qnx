@@ -45,8 +45,7 @@ typedef struct emode_data_s {
 
 #define INVALID_DEV_ADDR	(0xFF)
 #define MAX96701A_DEFAULT_ADDR	(0x40) // Default serializer address
-#define MA
-X96701A_DEV_ID	(0x45) // Device ID from datasheet (0x1E)
+#define MAX96701A_DEV_ID	(0x45) // Device ID from datasheet (0x1E)
 
 // MAX96701A Register Addresses (from datasheet)
 #define MAX96701A_REG_SERADDR       (0x00)

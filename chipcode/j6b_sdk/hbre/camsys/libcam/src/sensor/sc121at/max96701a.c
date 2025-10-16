@@ -1,0 +1,301 @@
+/***************************************************************************
+ *                      COPYRIGHT NOTICE
+ *             Copyright 2020 Horizon Robotics, Inc.
+ *                     All rights reserved.
+ ***************************************************************************/
+
+/**
+ * @file max96701a.c
+ */
+
+ #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+#include <unistd.h> // For usleep
+
+#include "hb_vin.h"
+#include "sensorstd_common.h"
+#include "./serial/max_serial.h" 
+#include "sensor_effect_common.h"
+#include "hb_i2c.h"
+
+#include "hb_camera_error.h"
+#include "cam_common.h"
+#include "camera_log.h"
+#include "camera_mod_sensor.h"
+#include "camera_mod_deserial_data.h"
+#include "hb_cam_utility.h"
+#include "camera_reg.h"
+#include "camera_i2c.h"
+#include "max96701a.h"
+
+// MAX96701A Default Video Mode (example: 12-bit data, HIBW, HVEN enabled)
+// This is a placeholder; actual values depend on the camera and deserializer setup.
+// Refer to datasheet page 64 for Input Data-Width Selection (Table 3)
+// and Table 4 for PCLK range.
+static uint8_t max96701a_init_setting[] = {
+
+    // Main Control (0x04): SEREN=0 (disable serialization), 
+    //                      CLINKEN=1 (Enable configuration link),
+    //                      PRBSEN=0, SLEEP=0, REVCCEN=1, FWDCCEN=1
+    3, MAX96701A_REG_MAIN_CONTROL,
+        (0U << 7) | (1U << 6) | (0U << 5) | (0U << 4) | (1U << 1) | (1U << 0),
+
+    // Delay to allow configuration changes to take effect
+    0, 10,
+
+    // --- Spread Spectrum and Range Detection ---
+    // Enable 1.5% Spread Spectrum, Automatically detect Pixel Clock Range, Automatically detect Serial-Data Rate Range
+    // Register 0x02 (ss), value 0x5F (SS[2:0]=010b, RSVD=1, PRNG[1:0]=11b, SRNG[1:0]=11b)
+    3, MAX96701A_REG_SS, 0x5F,
+
+    // Config (0x07): Set to 0x84 (DBL=1, HIBW=0, BWS=0, ES=0, HVEN=1, RSVD=0, PXL_CRC=0)
+    // This configuration enables double-input mode and HS/VS encoding.
+    3, MAX96701A_REG_CONFIG,
+        (1U << 7) | // DBL = 1 (Double-Input Mode Enable)
+        (0U << 6) | // HIBW = 0 (High-Bandwidth Mode Disable, selecting 24-bit mode with BWS=0)
+        (0U << 5) | // BWS = 0 (Bus-Width Select - 30-bit serial packet)
+        (0U << 4) | // ES = 0 (Edge Select - rising edge)
+        (0U << 3) | // RSVD (Reserved, default 0)
+        (1U << 2) | // HVEN = 1 (HSYNC/VSYNC Encoding Enable)
+        (0U << 1) | // RSVD (Reserved, default 0)
+        (0U << 0),  // PXL_CRC = 0 (Pixel CRC Type - 1-bit parity)
+
+    // Delay to allow configuration changes to take effect
+    0, 2,
+
+    // --- Specific GPIO Configuration ---
+    // Configure pin DIN11/GPIO2 as a General Purpose I/O (GPO)
+    // Register 0x0E (gpio_en), value 0x04 (GPIO_EN_2 = 1)
+    3, MAX96701A_REG_GPIO_EN, 0x04,
+
+    // Set the output level of DIN11/GPIO2 (and DIN10/GPIO1) to HIGH
+    // Register 0x0F (gpio_out), value 0xBF (EN_SET_GPO=1, GPIO_OUT_2=1, GPIO_OUT_1=1, SET_GPO=1)
+    3, MAX96701A_REG_GPIO_OUT, 0xBF,
+
+    // TODO: Add crossbar configuration here if not using default mappings
+    // Crossbar settings are crucial for mapping specific DIN_ lines to the serial link.
+    // E.g., for DIN0-DIN11, HS, VS to serial link
+    // The exact configuration depends on the sensor and desired data lanes.
+    // Refer to Tables 5 and 6 in the datasheet (pages 65-66) for crossbar mappings.
+
+    // Main Control (0x04): SEREN=1 (enable serialization), 
+    //                      CLINKEN=1 (disable configuration link),
+    //                      PRBSEN=0, SLEEP=0, REVCCEN=1, FWDCCEN=1
+    // Auto-CLINK typically handled by attribute.
+    3, MAX96701A_REG_MAIN_CONTROL,
+        (1U << 7) | (0U << 6) | (0U << 5) | (0U << 4) | (1U << 1) | (1U << 0),
+};
+
+
+/**
+ * @brief ser setting regs to write
+ * 
+ * @param[in] bus: ser i2c bus number
+ * @param[in] serial_addr: ser i2c addr
+ * @param[in] pdata: init config array
+ * @param[in] data_size: init config array size
+ *
+ * @return 0:Success, <0:Failure
+ */
+static int32_t write_register(uint32_t bus, uint32_t serial_addr, uint8_t *pdata, uint32_t data_size)
+{
+    int32_t ret = RET_OK;
+    uint16_t reg_addr, value, delay;
+    int32_t i, len;
+
+    for (i = 0; i < data_size;) {
+        len = pdata[i];
+        if (len == 3) { // Assumes 8-bit register address, 8-bit value (common for MAX96701A)
+            reg_addr = pdata[i + 1];
+            value = pdata[i + 2];
+            cam_dbg("write ser %d@0x%02x: 0x%02x=0x%02x\n",
+                bus, serial_addr, reg_addr, value);
+            ret = camera_reg_i2c_write_retry(bus, serial_addr, REG8_VAL8, reg_addr, value);
+            if (ret < 0) {
+                cam_err("write ser %d@0x%02x: 0x%02x=0x%02x error %d\n",
+                    bus, serial_addr, reg_addr, value, ret);
+                return ret;
+            }
+            i = i + len + 1;
+        } else if (len == 0) { // Delay
+            delay = pdata[i + 1];
+            usleep(delay * 1000);
+            i = i + 2;
+        } else {
+            cam_err("Invalid command length %d in setting data\n", len);
+            return -RET_ERROR;
+        }
+    }
+    return ret;
+}
+
+/**
+ * @brief max ser reg read and check
+ *
+ * @param[in] bus: i2c bus number
+ * @param[in] addr: i2c dev addr
+ * @param[in] reg: i2c reg addr to check
+ * @param[in] check_mask: reg value mask to check
+ * @param[in] check_val: reg value to check
+ * @param[in] err_print: 0-no print, 1-print warn, 2-print err
+ *
+ * @return 0:Success, <0:Failure
+ */
+static int32_t max_read_reg_check(uint32_t bus, uint32_t addr, uint16_t reg, uint8_t check_mask, uint8_t check_val, int32_t err_print)
+{
+    int32_t ret = RET_OK;
+    uint8_t get_val;
+
+    // MAX96701A uses 8-bit register addresses and 8-bit values
+    get_val = camera_i2c_read_reg8_data8(bus, addr, (uint8_t)reg);
+    if (get_val >= 0) {
+        if ((get_val & check_mask) != check_val)
+            ret = -RET_ERROR;
+    } else {
+        ret = get_val;
+    }
+    if (ret < 0) {
+        if (err_print > 1)
+            cam_err("max ser %d@0x%02x reg 0x%02x=0x%02x & 0x%02x != 0x%02x ret %d\n",
+                bus, addr, reg, get_val, check_mask, check_val, ret);
+        else if (err_print > 0)
+            cam_warn("max ser %d@0x%02x reg 0x%02x=0x%02x & 0x%02x != 0x%02x ret %d\n",
+                bus, addr, reg, get_val, check_mask, check_val, ret);
+    }
+
+    return ret;
+}
+
+
+/**
+ * @brief ser init operation: keep stream off after done
+ * 
+ * @param[in] sensor_info: sensor info struct
+ * 
+ * @return 0:Success, ~0:Failure
+ */
+int32_t ser_init(sensor_info_t *sensor_info)
+{
+    int32_t ret = RET_ERROR;
+    uint32_t bus_num = sensor_info->bus_num;
+    uint32_t serial_addr = sensor_info->serial_addr;
+    uint32_t port = sensor_info->port;
+    uint8_t *pdata;
+    uint8_t reg_val; // For reading register values
+
+    if (serial_addr == MAX96701A_INVALID_DEV_ADDR) {
+        cam_err("serializer%d i2c%d@0x%02x invalid addr\n",
+            port, bus_num, serial_addr);
+        return ret;
+    }
+
+    cam_info("serializer%d i2c%d@0x%02x init mode %d: %s\n",
+        port, bus_num, serial_addr);
+
+    /* Quick init check: If PCLK is already detected, skip full initialization */
+    ret = max_read_reg_check(bus_num, serial_addr,
+                                MAX96701A_REG_INPUT_STATUS,
+                                MAX96701A_INPUT_STATUS_PCLKDET_MASK,
+                                MAX96701A_INPUT_STATUS_PCLKDET_MASK, 0);
+    if (ret == RET_OK) { // PCLK detected, assume already initialized
+        cam_info("serializer%d i2c%d@0x%02x PCLK detected, quick init to ignore\n",
+            port, bus_num, serial_addr);
+        return ret;
+    } else {
+        cam_info("serializer%d i2c%d@0x%02x PCLK not detected, proceeding with full init\n",
+            port, bus_num, serial_addr);
+    }
+
+    /* Soft Reset */
+    cam_info("serializer%d i2c%d@0x%02x performing soft reset...\n", port, bus_num, serial_addr);
+    // Soft reset (0x13, bit 7 to 1)
+    ret = camera_reg_i2c_write_retry(bus_num, serial_addr, REG8_VAL8, MAX96701A_REG_PD, (1U << 7));
+    if (ret < 0) {
+        cam_err("serializer%d i2c%d@0x%02x soft reset (set) failed\n",
+            port, bus_num, serial_addr);
+        return ret;
+    }
+
+    // Wait for the soft reset to complete and the SOFT_PD bit to self-clear
+    // Datasheet doesn't specify a precise time, so a small delay followed by polling is good.
+    // Polling loop to check if SOFT_PD bit has cleared
+    int attempts = 5; // Max polling attempts
+    int delay_us = 1000; // Delay between attempts in microseconds (1ms)
+
+    for (int i = 0; i < attempts; i++) {
+        usleep(delay_us); // Wait for the bit to clear
+        reg_val = camera_i2c_read_reg8_data8(bus_num, serial_addr, MAX96701A_REG_PD);
+        if (reg_val < 0) {
+            cam_err("serializer%d i2c%d@0x%02x soft reset (read) failed after setting\n", port, bus_num, serial_addr);
+            return reg_val;
+        }
+        if (!((reg_val >> 7) & 0x1U)) { // Check if SOFT_PD (bit 7) is 0
+            cam_info("serializer%d soft reset complete (cleared after %dms)\n", port, (i + 1) * delay_us / 1000);
+            break; // Soft reset successful
+        }
+        if (i == attempts - 1) { // If last attempt and still not cleared
+            cam_err("serializer%d i2c%d@0x%02x soft reset failed to self-clear (reg 0x%02x = 0x%02x)\n",
+                port, bus_num, serial_addr, MAX96701A_REG_PD, reg_val);
+            return -RET_ERROR; // Indicate failure
+        }
+    }
+
+    /* Check Device ID (0x1E) */
+    ret = max_read_reg_check(bus_num, serial_addr,
+                                MAX96701A_REG_DEVICE_ID, 0xFF, MAX96701A_DEV_ID, 2);
+    if (ret < 0) {
+        cam_err("serializer%d i2c%d@0x%02x check id failed, expected 0x%02x got 0x%02x\n",
+            port, bus_num, serial_addr, MAX96701A_DEV_ID, (uint8_t)camera_i2c_read_reg8_data8(bus_num, serial_addr, MAX96701A_REG_DEVICE_ID));
+        return ret;
+    } else {
+        (void)max_read_reg_check(bus_num, serial_addr,
+                                 MAX96701A_REG_DEVICE_ID, 0xFF, MAX96701A_DEV_ID, 1);
+    }
+
+    /* Write initial settings */
+    cam_info("\n--- Applying MAX96701A Initialization Settings ---\n");
+    ret = write_register(bus_num, serial_addr,
+                         max96701a_init_setting, sizeof(max96701a_init_setting));
+
+    if (ret == 0) {
+        cam_info("\n--- MAX96701A Initialization Complete Successfully ---\n");
+    } else {
+        cam_err("\n--- MAX96701A Initialization Failed ---\n");
+        return -RET_ERROR;
+    }
+
+    return ret;
+}
+
+/**
+ * @brief ser deinit operation: restore the status befor init
+ * 
+ * @param[in] sensor_info: sensor module struct
+ * 
+ * @return 0:Success, <0:Failure
+ */
+int32_t ser_deinit(sensor_info_t *sensor_info)
+{
+    int32_t ret = RET_OK;
+
+    if (sensor_info->serial_addr == MAX96701A_INVALID_DEV_ADDR) {
+        cam_dbg("serializer%d deinit ignore\n", sensor_info->serial_addr);
+        return ret;
+    }
+
+    cam_info("serializer%d deinit\n", sensor_info->port);
+
+    // Recommended de-initialization:
+    // 1. Disable serialization (SEREN=0 in MAX96701A_REG_MAIN_CONTROL)
+    // 2. Put the device into sleep mode (SLEEP=1 in MAX96701A_REG_MAIN_CONTROL)
+    ret = camera_reg_i2c_write_retry(sensor_info->bus_num, sensor_info->serial_addr,
+                                     REG8_VAL8, MAX96701A_REG_MAIN_CONTROL, (0U << 7) | (1U << 4)); // SEREN=0, SLEEP=1
+    if (ret < 0) {
+        cam_err("serializer%d failed to deinit (disable/sleep)\n", sensor_info->port);
+        return ret;
+    }
+
+    return ret;
+}

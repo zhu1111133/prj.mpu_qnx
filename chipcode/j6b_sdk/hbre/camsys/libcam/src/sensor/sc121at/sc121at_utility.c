@@ -25,6 +25,7 @@
 #include "camera_mod_sensor.h"
 #include "camera_mod_deserial_data.h"
 #include "camera_mod_sensor_emdata.h"
+#include "max96701a.h"
 
 // SC121AT uses 16-bit register addresses and 8-bit data for I2C communication.
 #define SENSOR_REG_WIDTH    REG16_VAL8
@@ -209,19 +210,16 @@ static int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
 }
 
 /**
- * @brief sensor init operation: keep stream off after done
- *
+ * @brief sensor deserializer init operation: keep stream off after done
  * @param[in] sensor_info: sensor module struct
- *
  * @return 0:Success, <0:Failure
  */
-static int32_t sensor_init(sensor_info_t *sensor_info)
+static int32_t sensor_des_init(sensor_info_t *sensor_info)
 {
 	uint32_t bus = sensor_info->bus_num;
 	deserial_info_t *deserial_if = sensor_info->deserial_info;
 	int32_t ret = RET_OK;
 	uint8_t val;
-    uint16_t sensor_id;
 
 	cam_info("sensor%d i2c%d@0x%02x init as %d\n", sensor_info->port,
 		sensor_info->bus_num, sensor_info->sensor_addr, sensor_info->dev_port);
@@ -245,18 +243,48 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 			sensor_info->bus_num, deserial_if->deserial_addr, val);
 	}
 
-    /* sensor mode config */
+    return ret;
+}
+
+/**
+ * @brief sensor init operation: keep stream off after done
+ * @param[in] sensor_info: sensor module struct
+ * @return 0:Success, <0:Failure
+ */
+static int32_t sensor_init(sensor_info_t *sensor_info)
+{
+	int32_t ret = RET_OK;
+    uint16_t sensor_id;
+
+    // deserializer init
+    if (sensor_info->deserial_info) {
+        ret = sensor_des_init(sensor_info);
+        if (ret < 0) {
+            cam_err("sensor des init error\n");
+            return ret;
+        }
+    }
+    cam_info("sc121at des init done\n");
+
+    // sensor mode config
 	ret = max_serial_init(sensor_info);
 	if (ret < 0) {
 		cam_err("max serial init error\n");
 		return ret;
 	}
-
 	cam_info("sc121at serializer init done\n");
 
-    // Read and verify sensor ID
+    // serializer init
+    ret = ser_init(sensor_info);
+    if (ret < 0) {
+        cam_err("sensor ser init error\n");
+        return ret;
+    }
+    cam_info("sc121at ser init done\n");
+    
+    // Read and verify sensor id
     ret = sc121at_read_sensor_id(sensor_info, &sensor_id);
-    if (ret < 0 || sensor_id != SC121AT_EXPECTED_ID) { // Replace SC121AT_EXPECTED_ID with actual
+    if (ret < 0 || sensor_id != SC121AT_EXPECTED_ID) {
         vin_err("Failed to read correct SC121AT ID (expected 0x%04X, got 0x%04X)\n",
                 SC121AT_EXPECTED_ID, sensor_id);
         // Return error only if a specific ID is expected and not found.
@@ -272,27 +300,26 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
         return ret;
     }
 
+#if 0
 	/* config_index_init */
-	// ret = sensor_config_do(sensor_info, CONFIG_INDEX_ALL, sensor_config_index_funcs);
-	// if (ret < 0) {
-	// 	cam_err("sensor config_index do init fail!!!\n");
-	// 	return ret;
-	// }
+	ret = sensor_config_do(sensor_info, CONFIG_INDEX_ALL, sensor_config_index_funcs);
+	if (ret < 0) {
+		cam_err("sensor config_index do init fail!!!\n");
+		return ret;
+	}
 
-#if 0 //#ifdef CAM_DIAG
+ #ifdef CAM_DIAG
     // Placeholder for SC121AT specific diagnostic settings
     // For SC121AT, the INTR pin (A6) is for False alarm interrupt (push-pull output)
     // This could be monitored for diagnostics.
+ #endif
 #endif
-
     return ret;
 }
 
 /**
  * @brief sensor start operation: stream on
- *
  * @param[in] sensor_info: sensor module struct
- *
  * @return 0:Success, <0:Failure
  */
 static int32_t sensor_start(sensor_info_t *sensor_info)
@@ -381,6 +408,27 @@ static int32_t sensor_stream_off(sensor_info_t *sensor_info)
     }
     return ret;
 }
+
+static int get_sns_info(sensor_info_t *si, cam_parameter_t *csp, uint8_t type)
+{
+    int ret = RET_ERROR;
+}
+
+// Register the SC121AT sensor module
+SENSOR_MODULE_ECF(sc121at, sensor_emode, sensor_config_index_funcs, CAM_MODULE_FLAG_A16D8);
+sensor_module_t sc121at = {
+    .module = SENSOR_MNAME(sc121at),
+    .init = sensor_init,
+    .start = sensor_start,
+    .stop = sensor_stop,
+    .deinit = sensor_deinit,
+    .stream_off = sensor_stream_off,
+    .stream_on = sensor_stream_on,
+    .get_sns_params = get_sns_info,
+#if 0 //#ifdef CAM_DIAG
+    .diag_nodes_init = sensor_diag_nodes_init,
+#endif
+};
 
 #if 0
 
@@ -959,11 +1007,11 @@ static int32_t get_intrinsic_params(sensor_info_t *si,
 
     return ret;
 }
-#endif
+
 static int get_sns_info(sensor_info_t *si, cam_parameter_t *csp, uint8_t type)
 {
     int ret = RET_OK;
-#if 0
+
     switch (type) {
     case 0: // Get basic sensor parameters
         ret = get_sensor_info(si, &csp->sns_param);
@@ -981,11 +1029,11 @@ static int get_sns_info(sensor_info_t *si, cam_parameter_t *csp, uint8_t type)
             si->sensor_name, type);
         ret = -RET_ERROR;
     }
-#endif
+
     return ret;
 }
 
-#if  0 //#ifdef CAM_DIAG
+//#ifdef CAM_DIAG
 // Diagnostic functions for SC121AT.
 // The datasheet mentions a "Temperature sensor" (Table 2-9) and "False alarm interrupt" (INTR pin, A6).
 // These can be used for diagnostics. Error reporting (ERRB) is not explicitly defined in the datasheet
@@ -1116,19 +1164,3 @@ static int32_t sensor_diag_nodes_init(sensor_info_t *sensor_info)
     return RET_OK;
 }
 #endif  // #ifdef CAM_DIAG
-
-// Register the SC121AT sensor module
-SENSOR_MODULE_ECF(sc121at, sensor_emode, sensor_config_index_funcs, CAM_MODULE_FLAG_A16D8);
-sensor_module_t sc121at = {
-    .module = SENSOR_MNAME(sc121at),
-    .init = sensor_init,
-    .start = sensor_start,
-    .stop = sensor_stop,
-    .deinit = sensor_deinit,
-    .stream_off = sensor_stream_off,
-    .stream_on = sensor_stream_on,
-    .get_sns_params = get_sns_info,
-#if 0 //#ifdef CAM_DIAG
-    .diag_nodes_init = sensor_diag_nodes_init,
-#endif
-};
