@@ -10,16 +10,10 @@ platform_setup()
     PF_SDK_ROOT=$ROOT_PATH/chipcode/j6b_sdk
     pushd $PF_SDK_ROOT > /dev/null
     source build_tools/Compiler/qnx800/qnxsdp-env.sh
-    
-    if [ "$BUILD_TYPE" = "debug" ] && [ "$DV_VARIANT" = "false" ]; then
+    if [ "$BUILD_TYPE"=="$DEBUG" ]; then
         make CHIP_DIR=j6 j6b_mpc4_debug_defconfig
-    elif [ "$BUILD_TYPE" = "debug" ] && [ "$DV_VARIANT" = "true" ]; then
-        make CHIP_DIR=j6 j6b_mpc4_dv_debug_defconfig
-    elif [ "$BUILD_TYPE" = "release" ] && [ "$DV_VARIANT" = "false" ]; then
+    elif [ "$BUILD_TYPE"=="$REL" ]; then
         make CHIP_DIR=j6 j6b_release_defconfig
-    else
-        echo "Build type or DV test parameter is invalid"
-        echo "BUILD_TYPE: $BUILD_TYPE, DV_VARIANT: $DV_VARIANT"
     fi
 
     sed -i '/^export QTD_ENABLE=.*/c\export QTD_ENABLE="no"' .config
@@ -37,8 +31,8 @@ platform_setup()
     echo "export RB_CUSTOMER_NAME=$CUSTOMER" >> $tmp_environment_variables
     echo "export RB_TARGET_ARCHITECTURE=$TARGET_ARCHITECTURE" >> $tmp_environment_variables
     echo "export VRTEB_SDK_COMPILER_HOME1=${OUT_TOOLCHAIN_DIR}arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/bin" >> $tmp_environment_variables
-    if [ $DV_TEST == "y" ]; then
-        echo "export DV_TEST=$DV_TEST" >> $tmp_environment_variables
+    if [ "$DV_VARIANT" = "true" ]; then
+        echo "export DV_TEST=y" >> $tmp_environment_variables
     fi
 
     chmod 755 $tmp_environment_variables
