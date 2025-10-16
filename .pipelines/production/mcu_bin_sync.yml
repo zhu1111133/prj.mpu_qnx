@@ -138,7 +138,7 @@ stages:
               rm -rf $(Build.Repository.LocalPath)/artifacts
               
               # Add, commit and push the changes 
-              git add mcubin_qnx/
+              git add mcubin/
               git commit -m 'MPCGIV-3738 Sync new binaries for nightly build'
               git push origin ${{parameters.branch_name}}
             displayName: 'Checkout develop branch and Commit mcu changes'
