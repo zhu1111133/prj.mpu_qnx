@@ -20,6 +20,10 @@
                     </SDGS>
                   </ADMIN-DATA>
                   <REPORTING-BEHAVIOR>REPORTS-EXECUTION-STATE</REPORTING-BEHAVIOR>
+                  <ROOT-SW-COMPONENT-PROTOTYPE>
+                    <SHORT-NAME>Exe_Ota_App_RootSwComponent</SHORT-NAME>
+                    <APPLICATION-TYPE-TREF DEST="COMPOSITION-SW-COMPONENT-TYPE">/SwComponentTypes/Otaclient</APPLICATION-TYPE-TREF>
+                  </ROOT-SW-COMPONENT-PROTOTYPE>
                 </EXECUTABLE>
               </ELEMENTS>
             </AR-PACKAGE>
@@ -81,6 +85,21 @@
                     <EXIT-TIMEOUT-VALUE>3.0</EXIT-TIMEOUT-VALUE>
                   </TIMEOUT>
                 </STARTUP-CONFIG>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ProcessToMachineMappings</SHORT-NAME>
+              <ELEMENTS>
+                <PROCESS-TO-MACHINE-MAPPING-SET>
+                  <SHORT-NAME>Exe_Diag_App_ExecutionManifest_ProcessToMachineMappingSet</SHORT-NAME>
+                  <PROCESS-TO-MACHINE-MAPPINGS>
+                    <PROCESS-TO-MACHINE-MAPPING>
+                      <SHORT-NAME>Proc_Exe_Diag_App_FlexibleSafety_Mapping</SHORT-NAME>
+                      <MACHINE-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</MACHINE-REF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_OTAClient</PROCESS-REF>
+                    </PROCESS-TO-MACHINE-MAPPING>
+                  </PROCESS-TO-MACHINE-MAPPINGS>
+                </PROCESS-TO-MACHINE-MAPPING-SET>
               </ELEMENTS>
             </AR-PACKAGE>
           </AR-PACKAGES>
