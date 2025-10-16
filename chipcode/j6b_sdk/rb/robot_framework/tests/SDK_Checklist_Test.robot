@@ -32,6 +32,14 @@ Check SSH Connection And Log In
     simple_ssh.Close Connection
     Log To Console    \n=== Check SSH Connection And Log In completed ===
 
+#SCP Target Test Script Folder
+#    [Documentation]  SDK_CHECKLIST_000  Copy test scripts folder to target.
+#    [Tags]    Verification
+#    [Setup]    Open Connection And Log In
+#    ${stdout}=    Run   scp -r ../target_test_scripts/ root@10.43.0.28:/userdata/
+#    Log To File And Console    ${stdout}
+#    [Teardown]    simple_ssh.Close Connection
+
 Check Pidin info
     [Documentation]  SDK_CHECKLIST_001  Pidin info check.
     [Tags]    Verification
@@ -139,26 +147,77 @@ Check I2C Detection
     Should Not Be Equal As Numbers    ${dash_count2}    117
     [Teardown]    simple_ssh.Close Connection
 
+Check VSPI Status
+    [Documentation]  SDK_CHECKLIST_008  VSPI status check.
+    [Tags]    Verification
+    [Setup]    Open Connection And Log In
+    ${stdout}=    Run Command    slog2info |grep vspi
+    Log To File And Console    ${stdout}
+    Should Not Contain    ${stdout}    error   ignore_case=True
+    Should Not Contain    ${stdout}    failed   ignore_case=True
+    [Teardown]    simple_ssh.Close Connection
+
+Check UART Status
+    [Documentation]  SDK_CHECKLIST_009  UART status check.
+    [Tags]    Verification
+    [Setup]    Open Connection And Log In
+    ${stdout}=    Run Command    ls /dev/ser*
+    Log To File And Console    ${stdout}
+    Should Contain    ${stdout}    /dev/ser1
+    [Teardown]    simple_ssh.Close Connection
+
+Check EMMC Status
+    [Documentation]  SDK_CHECKLIST_010  EMMC status check.
+    [Tags]    Verification
+    [Setup]    Open Connection And Log In
+    ${stdout}=    Run Command    dd if=/dev/zero of=/ota/largefile bs=1M count=256
+    Log To File And Console    ${stdout}
+    Should Contain    ${stdout}    copied
+    Run Command    bash /userdata/target_test_scripts/io/Start_fio.sh > /dev/null 2>&1 &
+    Sleep  8s   wait fio running
+    ${log}=   Run Command   cat /userdata/target_test_scripts/io/fio.log
+    ${ret}=    Get Lines Containing String    ${log}    iops
+    Log To File And Console   ${ret}
+    ${avg_match}=    Get Regexp Matches    ${ret}    avg\s*=\s*([0-9]+\.[0-9]+)    1
+    Log To File And Console   ${avg_match}
+    Should Not Be Empty    ${avg_match}    msg=avg value not found
+    ${avg_value}=    Evaluate    float($avg_match[0])    modules=math
+    Run Keyword If    ${avg_value} > 30    Log To File And Console    IOPS Avg ${avg_value} large than 30MB/s    ELSE    Fail    IOPS Avg ${avg_value} not reaching 30MB/s
+    [Teardown]    simple_ssh.Close Connection
+
+Log System Usage
+    [Documentation]  SDK_CHECKLIST_011  Log system usage with top command.
+    [Tags]    Logging
+    [Setup]    Open Connection And Log In
+    ${stdout}=    Run Command    top -bi 1
+    Log To File And Console    ${stdout}
+    [Teardown]    simple_ssh.Close Connection
+
 Camera Sample Test Case
-    [Documentation]  SDK_CHECKLIST_008  Test camera sample.
+    [Documentation]  SDK_CHECKLIST_00  Test camera sample.
     [Tags]    Verification
     [Setup]    Open Connection And Log In
     Run Command    bash /userdata/target_test_scripts/camera/2Box_front/Start_2box_front_camera_sample.sh > /dev/null 2>&1 &
     Sleep  20s   wait sample running
+    Run Command   slay camera_sample
     ${log}=    Run Command   cat /userdata/target_test_scripts/camera/2Box_front/2b_front.log
     Log To Console  \nlog output:\n${log}\n
     Should Contain    ${log}    : fps
-    Run Command   slay camera_sample
     [Teardown]    simple_ssh.Close Connection
 
 Timesync Sample Test Case
-    [Documentation]  SDK_CHECKLIST_009  Test timesync sample.
+    [Documentation]  SDK_CHECKLIST_00  Test timesync sample.
     [Tags]    Verification
     [Setup]    Open Connection And Log In
     Run Command    bash /userdata/target_test_scripts/timesync/Start_timesync_sample.sh > /dev/null 2>&1 &
-    Sleep  20s   wait sample running
-    ${log}=    Run Command   cat /userdata/target_test_scripts/timesync/timesync.log
-    Log To Console  \nlog output:\n${log}\n
-    Should Contain    ${log}    failed
+    Sleep  3s   wait sample running
     Run Command   slay timesync_sample
+    ${log}=    Run Command   cat /userdata/target_test_scripts/timesync/timesync.log
+    ${ret}=    Get Lines Containing String    ${log}    rtc:
+    ${sec_matches}=    Get Regexp Matches    ${ret}    rtc:\\s*sec\\s*=\\s*([0-9]+)   1
+    Should Not Be Empty    ${sec_matches}
+    Log To File And Console   ${sec_matches}
+    ${sec_value_1}=    Evaluate    float($sec_matches[0])    modules=math
+    ${sec_value_2}=    Evaluate    float($sec_matches[10])    modules=math
+    Run Keyword If    ${sec_value_1} < ${sec_value_2}    Log To File And Console    RTC timestamp ok    ELSE   Fail  RTC timestamp not ok 
     [Teardown]    simple_ssh.Close Connection
