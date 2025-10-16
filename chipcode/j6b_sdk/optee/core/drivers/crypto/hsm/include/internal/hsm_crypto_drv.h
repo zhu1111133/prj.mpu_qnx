@@ -209,6 +209,8 @@ TEE_Result hsm_ecies_encrypt(struct ecies_ctx *ctx);
 
 TEE_Result hsm_ecies_decrypt(struct ecies_ctx *ctx);
 
+TEE_Result optee_hsm_ecies_encrypt(struct ecies_ctx *ctx);
+
 
 TEE_Result tee_get_hsm_hash_type(uint32_t tee_hash_algo, uint32_t *hsm_hash_algo);
 
