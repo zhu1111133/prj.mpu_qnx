@@ -6,6 +6,10 @@ platform_setup()
     echo "Horizon platform setup..."
     set -e
 
+    if [ "$DV_VARIANT" = "true" ]; then
+        export DV_TEST=y
+    fi
+
     export RB_CUSTOMER_NAME=${CUSTOMER}
     PF_SDK_ROOT=$ROOT_PATH/chipcode/j6b_sdk
     pushd $PF_SDK_ROOT > /dev/null
@@ -31,12 +35,8 @@ platform_setup()
     echo "export RB_CUSTOMER_NAME=$CUSTOMER" >> $tmp_environment_variables
     echo "export RB_TARGET_ARCHITECTURE=$TARGET_ARCHITECTURE" >> $tmp_environment_variables
     echo "export VRTEB_SDK_COMPILER_HOME1=${OUT_TOOLCHAIN_DIR}arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/bin" >> $tmp_environment_variables
-    if [ "$DV_VARIANT" = "true" ]; then
-        echo "export DV_TEST=y" >> $tmp_environment_variables
-    fi
 
     chmod 755 $tmp_environment_variables
-
 
     popd > /dev/null
 }
