@@ -14,7 +14,6 @@
  #include <kernel/panic.h>
  #include <stdlib.h>
  #include <string.h>
- #include <stdint-uintn.h>
  #include <utee_defines.h>
  #include <hsm_crypto_drv.h>
  #include <tee_api_defines_extensions.h>
