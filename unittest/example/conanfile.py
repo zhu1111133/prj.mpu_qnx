@@ -20,19 +20,24 @@ class Mpc4MpuConan(ConanFile):
         "coverage": False,
         }
     
+    # This package from ra6 is needed for preset name customization
+    # only needed if intent to use sofa-cli with preset option
+    python_requires = "rabbit_conan/0.3.4@ra/__"
+    python_requires_extend = "rabbit_conan.ConanFileBase"
+    
     def layout(self):
         self.build_variant = self.options.buildVariant
                 
         self.output.info(f"Build variant is set to {self.build_variant}")
-        
+                
         # Get the top-level project directory (two levels up from unittest/example)
         top_level_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         
         # Set source folder to the unittest/example directory (contains a CMakeLists.txt)
-        self.folders.source = os.path.dirname(os.path.abspath(__file__))
+        self.folders.source = os.path.dirname(os.path.abspath(__file__)) # current directory
         
         # Set generators to shared conan_install folder
-        self.folders.generators = os.path.join(top_level_dir, "build", "conan_install")
+        self.folders.generators = os.path.join(top_level_dir, "build", str(self.options.buildVariant), "conan_install")
         
         # Set build folders per variant in the top-level project's build directory
         self.folders.build = os.path.join(top_level_dir, "build", str(self.options.buildVariant))
@@ -45,6 +50,8 @@ class Mpc4MpuConan(ConanFile):
         tc = CMakeToolchain(self)
         deps = CMakeDeps(self)
         
+        tc.presets_prefix = str(self.options.buildVariant).lower()
+        
         # Get these profile settings in lowercase
         compiler = str(self.settings.compiler).lower()
         os_name = str(self.settings.os).lower()
@@ -56,11 +63,11 @@ class Mpc4MpuConan(ConanFile):
 
         if self.options.unittest == "True":
             tc.variables["ENABLE_UNITTEST"] = "ON"
-
-        if build_type == "release":
-            tc.variables["BUILD_TYPE"] = "release"
-        else:
-            tc.variables["BUILD_TYPE"] = "debug"
+            
+        tc.cache_variables["VARIANT"] = str(self.options.buildVariant).lower()
+            
+        tc.generate()
+            
+        self.rabbit_generate_cmake_presets(alias=str(self.options.buildVariant).lower())
 
         deps.generate()
-        tc.generate()

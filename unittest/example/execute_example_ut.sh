@@ -22,10 +22,17 @@ done
 if [[ $(conan --version | grep -oP 'Conan version \K\d+') != 1 ]]; then
     # Conan 1 install command
     for profile in "${profiles[@]}"; do
-      conan install $PRJ_DIR/unittest/example -if $PRJ_DIR/build/conan_install -b missing -pr $PRJ_DIR/tools/conan/profiles/$profile
+
+      # Extract variant from profile name
+      if [[ $profile == *"variant_a"* ]]; then
+        variant="variant_a"
+      elif [[ $profile == *"variant_b"* ]]; then
+        variant="variant_b"
+      fi
+      
+      conan install $PRJ_DIR/unittest/example -if $PRJ_DIR/build/$variant/conan_install -b missing -pr $PRJ_DIR/tools/conan/profiles/$profile
     done
 else
-    # Conan 2 install command
     for profile in "${profiles[@]}"; do
       conan install $PRJ_DIR/unittest/example -b missing -pr $PRJ_DIR/tools/conan/profiles/$profile
     done
@@ -37,7 +44,10 @@ status=$?
       exit $status
   fi
 
+cd $PRJ_DIR/unittest/example
+
 for variant in "${variants[@]}"; do
     echo "Begin unittest with sofa-cli for: $variant"
-    sofa-cli unittest full $variant --input-folder unittest/example
+    sofa-cli unittest preset $variant
+
 done
