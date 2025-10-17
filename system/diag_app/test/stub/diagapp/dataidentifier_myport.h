@@ -1,5 +1,6 @@
 #include <string>
 #include <initializer_list>
+#include <tuple>
 
 namespace ara {
 namespace core {
@@ -53,14 +54,6 @@ namespace diag {
         CancellationHandler() = default;
     };
 }
-}
-
-namespace std {
-    struct ignore_t {
-        template<typename T>
-        const ignore_t& operator=(const T&) const { return *this; }
-    };
-    static const ignore_t ignore{};
 }
 
 class DataIdentifier_MyPort
