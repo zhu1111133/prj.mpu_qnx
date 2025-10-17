@@ -1,4 +1,3 @@
-include Makefile.isp_config
 ifneq (${SRC_DEVICE_COMMON_DIR},)
 include ${SRC_DEVICE_COMMON_DIR}/Makefile
 else ifneq (${SRC_BUILD_DIR},)

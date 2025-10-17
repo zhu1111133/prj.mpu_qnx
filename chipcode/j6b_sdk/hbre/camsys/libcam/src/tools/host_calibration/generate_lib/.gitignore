@@ -1,1 +1,8 @@
-mpc4_omnivision_ox08d_*
+*_isp_configs/
+*static.json
+*dynamic.json
+*calibration.c
+*calibration.o
+lib*.so
+*lib.tar.gz
+j2cf
