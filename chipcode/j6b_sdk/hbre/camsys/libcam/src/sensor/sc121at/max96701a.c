@@ -174,6 +174,34 @@ static int32_t max_read_reg_check(uint32_t bus, uint32_t addr, uint16_t reg, uin
     return ret;
 }
 
+int32_t ser_check_deviceId(sensor_info_t *sensor_info)
+{
+    int32_t ret = RET_OK;
+    uint32_t bus_num = sensor_info->bus_num;
+    uint32_t serial_addr = sensor_info->serial_addr;
+    uint32_t port = sensor_info->port;
+
+    if (serial_addr == MAX96701A_INVALID_DEV_ADDR) {
+        cam_err("serializer%d i2c%d@0x%02x invalid addr\n",
+            port, bus_num, serial_addr);
+        return -RET_ERROR;
+    }
+
+    cam_info("serializer%d i2c%d@0x%02x check device ID\n",
+        port, bus_num, serial_addr);
+
+    /* Check Device ID (0x1E) */
+    ret = max_read_reg_check(bus_num, serial_addr,
+                                MAX96701A_REG_DEVICE_ID, 0xFF, MAX96701A_DEV_ID, 2);
+    if (ret < 0) {
+        cam_err("serializer%d i2c%d@0x%02x check id failed, expected 0x%02x got 0x%02x\n",
+            port, bus_num, serial_addr, MAX96701A_DEV_ID, (uint8_t)camera_i2c_read_reg8_data8(bus_num, serial_addr, MAX96701A_REG_DEVICE_ID));
+        return ret;
+    }
+
+    return ret;
+}
+
 int32_t ser_clink_enable(sensor_info_t *sensor_info)
 {
     int32_t ret = RET_OK;
@@ -196,6 +224,43 @@ int32_t ser_clink_enable(sensor_info_t *sensor_info)
     if (ret < 0) {
         cam_err("serializer%d i2c%d@0x%02x CLINK enable failed\n",
             port, bus_num, serial_addr);
+        return ret;
+    }
+
+    return ret;
+}
+
+int32_t des_locali2cack_reversechannel_disable(sensor_info_t *sensor_info)
+{
+    int32_t ret = RET_OK;
+    uint32_t bus_num = sensor_info->bus_num;
+    deserial_info_t *deserial_if = sensor_info->deserial_info;
+    uint32_t deserial_addr = deserial_if->deserial_addr;
+    uint32_t setting_size;
+
+    uint32_t max96724_locali2cack_reversechannel_disable_config[] = {
+		0x0B0D, 0x00,
+		0x0C0D, 0x00,
+		0x0D0D, 0x00,
+		0x0E0D, 0x00,
+	};
+
+    if (deserial_addr == MAX96724_INVALID_DEV_ADDR) {
+        cam_err("deserial%d i2c%d@0x%02x invalid addr\n",
+            bus_num, deserial_addr);
+        return -RET_ERROR;
+    }
+
+    cam_info("deserial%d i2c%d@0x%02x disable locali2cack and reverse channel \n",
+        bus_num, deserial_addr);
+
+    setting_size = sizeof(max96724_locali2cack_reversechannel_disable_config)/sizeof(uint32_t)/2;
+
+    ret = vin_write_array(bus_num, deserial_addr, REG16_VAL8,
+		setting_size, max96724_locali2cack_reversechannel_disable_config);
+    if (ret < 0) {
+        cam_err("deserial%d i2c%d@0x%02x locali2cack and reverse channel disable failed\n",
+            bus_num, deserial_addr);
         return ret;
     }
 

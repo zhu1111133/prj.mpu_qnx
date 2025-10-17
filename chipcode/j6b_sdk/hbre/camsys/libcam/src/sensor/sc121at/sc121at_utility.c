@@ -226,7 +226,8 @@ static int32_t sensor_des_init(sensor_info_t *sensor_info)
 
 	// switch back to GMLS1 mode, deserializer is setting it GMLS2 during init:
 	// chipcode/j6b_sdk/hbre/camsys/libcam/src/deserial/max96724/max96724_utility.c: 1202
-	// technically we should set HIM mode, but it set by default due to HW design.
+	// technically we should set HIM mode, but it set by default due to HW design in deserializer and serializer
+    // so just set GMLS1 mode here
 	val = camera_i2c_read_reg16_data8(bus_num, (uint8_t)deserial_if->deserial_addr, 0x0006);
 	val &= ~(1 << (4 + sensor_info->deserial_port)); // clear upper bit based on link index
 
@@ -245,6 +246,16 @@ static int32_t sensor_des_init(sensor_info_t *sensor_info)
     // Delay 5ms for deserializer to stabilize after mode switch
     usleep(5 * 1000);
 
+    // Check serializer device ID
+    ret = ser_check_deviceId(sensor_info);
+    if (ret < 0) {
+        cam_err("sensor%d serial i2c%d@0x%02x check id fail\n", sensor_info->port,
+            sensor_info->bus_num, sensor_info->serial_addr);
+        return ret;
+    }
+    cam_info("sensor%d serial i2c%d@0x%02x check id done\n", sensor_info->port,
+        sensor_info->bus_num, sensor_info->serial_addr);
+
     // Enable serializer CLINK
     ret = ser_clink_enable(sensor_info);
     if (ret < 0) {
@@ -255,6 +266,15 @@ static int32_t sensor_des_init(sensor_info_t *sensor_info)
     cam_info("sensor%d serial i2c%d@0x%02x CLINK enable done\n", sensor_info->port,
         sensor_info->bus_num, sensor_info->serial_addr);
 
+    // Disable deserializer local I2C ACK reverse channel
+    ret = des_locali2cack_reversechannel_disable(sensor_info);
+    if (ret < 0) {
+        cam_err("sensor%d deserial i2c%d@0x%02x reverse channel disable fail\n", sensor_info->port,
+            sensor_info->bus_num, deserial_if->deserial_addr);
+        return ret;
+    }
+    cam_info("sensor%d deserial i2c%d@0x%02x reverse channel disable done\n", sensor_info->port,
+        sensor_info->bus_num, deserial_if->deserial_addr);
 
     return ret;
 }

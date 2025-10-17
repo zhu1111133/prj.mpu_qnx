@@ -12,6 +12,7 @@ extern "C" {
 #endif
 
 #define MAX96701A_INVALID_DEV_ADDR	(0xFF)
+#define MAX96724_INVALID_DEV_ADDR	(0xFF)
 #define MAX96701A_DEFAULT_ADDR	(0x40) // Default serializer address
 #define MAX96701A_DEV_ID	(0x45) // Device ID from datasheet (0x1E)
 
@@ -51,6 +52,8 @@ extern "C" {
 int32_t ser_init(sensor_info_t *sensor_info);
 int32_t ser_deinit(sensor_info_t *sensor_info);
 int32_t ser_clink_enable(sensor_info_t *sensor_info);
+int32_t ser_check_deviceId(sensor_info_t *sensor_info);
+int32_t des_locali2cack_reversechannel_disable(sensor_info_t *sensor_info);
 
 #ifdef __cplusplus
 }
