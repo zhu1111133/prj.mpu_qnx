@@ -16,14 +16,17 @@ tar xvf $DOWNLOAD_DIR/$ARCHIVE_NAME --directory=$DOWNLOAD_DIR/
 cp ${DOWNLOAD_DIR}/${CONFIG_NAME}_static.json ${GENERATE_DIR}/${CONFIG_NAME}_static.json
 cp ${DOWNLOAD_DIR}/${CONFIG_NAME}_dynamic.json ${GENERATE_DIR}/${CONFIG_NAME}_dynamic.json
 
+ROOT_DIR=${GENERATE_DIR}/../../../../../../../../..
+cd ${ROOT_DIR}
 ./build/core/copy_rpu_bin_to_sdk.sh
-cd chipcode/j6b_sdk
+
+cd ${ROOT_DIR}/chipcode/j6b_sdk
 source build_tools/Compiler/qnx800/qnxsdp-env.sh
 echo "3" | make lunch
 source envsetup.sh full
 export JLEVEL=15
 
-cd hbre/camsys/libcam/src/tools/host_calibration/json2c
+cd ${ROOT_DIR}/chipcode/j6b_sdk/hbre/camsys/libcam/src/tools/host_calibration/json2c
 make
 mv j2cf ../generate_lib
 cd ../generate_lib
