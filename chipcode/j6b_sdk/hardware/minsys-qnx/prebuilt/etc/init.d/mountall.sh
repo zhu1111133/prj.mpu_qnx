@@ -135,6 +135,7 @@ function mount_all
 	mount_part basesystem"$slot_suffix"
 	mount_part ota
 	mount_part userdata
+	mount_part calib
 	#mount -ur /app
 	mkdir -p /userdata/tmp
 	mkdir -p /userdata/vrte_dlt
