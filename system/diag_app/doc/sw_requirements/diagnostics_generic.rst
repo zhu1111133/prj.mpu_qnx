@@ -18,6 +18,136 @@ The following chapter describes all requirements for `diag_app`.
 
    The software shall provide an API framework for MPU application software components to trigger read operations , as defined by the diag_app deployment
 
+.. req-sw:: Receives diagnostic requests from MCU via IPC channel.
+   :id: REQ_SW_DIAG_RX_IPC_DIAGNOSTIC_CHANNEL_01
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: No
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
+   :da_cfr_index: Low
+
+   The software shall receive diagnostic requests from the MCU via the RX IPC Channel (cpu2mcu_ins4ch2) using the `hb_ipcfhal_recv` API.
+
+.. req-sw:: Sends diagnostic responses to MCU via IPC channel.
+   :id: REQ_SW_DIAG_TX_IPC_DIAGNOSTIC_CHANNEL_02
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: No
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
+   :da_cfr_index: Low
+
+   The software shall send diagnostic responses to the MCU via the TX IPC Channel (cpu2mcu_ins4ch3) using the `hb_ipcfhal_send` API.
+
+.. req-sw:: Provides Ethernet driver operations such as Test Mode, Link Status, and SQI.
+   :id: REQ_SW_DIAG_DWCEQOS_DRIVER_03
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: No
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
+   :da_cfr_index: Low
+
+   The software shall interface with the DWCEQOS Ethernet driver to perform operations including setting Test Mode, reading Link Status, and reading SQI Status via IOCTL commands.
+
+.. req-sw:: Read diagnostic Data Identifiers via AUTOSAR service port.
+   :id: REQ_SW_DIAG_AUTOSAR_DIAGNOSTIC_SERVICE_04
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: No
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
+   :da_cfr_index: Low
+
+   The software shall read diagnostic Data Identifiers (DIDs) via the AUTOSAR `MyReadWrite` service port, using the configured non-reentrant instance.
+
+.. req-sw:: Provides runtime configuration for IPC channels, buffer sizes, and timeout values.
+   :id: REQ_SW_DIAG_IPC_CONFIGURATION_05
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: No
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
+   :da_cfr_index: Low
+
+   The software shall load and apply runtime configuration for IPC channels, buffer sizes, and timeout values from a JSON configuration file using a `LoadConfig` function.
+
+.. req-sw:: Manage RX and TX threads for IPC channels.
+   :id: REQ_SW_DIAG_THREAD_MANAGEMENT_06
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: No
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
+   :da_cfr_index: Low
+
+   The software shall create and manage dedicated RX and TX threads for handling IPC communication using `pthread_create`.
+
+.. req-sw:: Allocate buffers and manage memory for IPC communication.
+   :id: REQ_SW_DIAG_MEMORY_MANAGEMENT_07
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: No
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
+   :da_cfr_index: Low
+
+   The software shall use statically allocated buffers (1KB/4KB) for IPC messages to manage memory efficiently and avoid dynamic allocation overhead.
+
+.. req-sw:: Handle IPC, driver, and thread errors with retries and graceful recovery.
+   :id: REQ_SW_DIAG_ERROR_HANDLING_08
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: No
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
+   :da_cfr_index: Low
+
+   The software shall implement error handling with retry logic for IPC operations, check IOCTL command returns for driver errors, and handle thread creation failures gracefully.
+
+.. req-sw:: Ensure IPC and TX operations do not block beyond configured timeout.
+   :id: REQ_SW_DIAG_TIMEOUTS_09
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: No
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
+   :da_cfr_index: Low
+
+   The software shall ensure that all IPC operations complete within the `SMP_TIMEOUT_VAL` and that the TX thread operations complete within 5000ms.
+
+.. req-sw:: Ensure minimal latency for request/response and optimize resource usage.
+   :id: REQ_SW_DIAG_PERFORMANCE_10
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: No
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
+   :da_cfr_index: Low
+
+   The software shall use atomic operations for synchronization, reuse static buffers to reduce overhead, and ensure RX/TX threads process messages with minimal latency through proper scheduling and timeout management.
+
 .. _sw_requirements_diagnostics:
 
 ===============================
@@ -30,7 +160,7 @@ DIAGNOSTICS Detailed Requirements
 
 REQ_SW_DIAG_RX_IPC_DIAGNOSTIC_CHANNEL_01
 ============================================
-**Description:** Receives diagnostic requests from MCU via IPC channel.  
+**Description:** Receives diagnostic requests from MCU via IPC channel.
 
 **Interface Details:**
 
@@ -49,7 +179,7 @@ REQ_SW_DIAG_RX_IPC_DIAGNOSTIC_CHANNEL_01
 
 REQ_SW_DIAG_TX_IPC_DIAGNOSTIC_CHANNEL_02
 ============================================
-**Description:** Sends diagnostic responses to MCU via IPC channel.  
+**Description:** Sends diagnostic responses to MCU via IPC channel.
 
 **Interface Details:**
 
@@ -68,7 +198,7 @@ REQ_SW_DIAG_TX_IPC_DIAGNOSTIC_CHANNEL_02
 
 REQ_SW_DIAG_DWCEQOS_DRIVER_03
 =========================================
-**Description:** Provides Ethernet driver operations such as Test Mode, Link Status, and SQI.  
+**Description:** Provides Ethernet driver operations such as Test Mode, Link Status, and SQI.
 
 **Interface Details:**
 
@@ -95,7 +225,7 @@ REQ_SW_DIAG_DWCEQOS_DRIVER_03
 
 REQ_SW_DIAG_AUTOSAR_DIAGNOSTIC_SERVICE_04
 ======================================================
-**Description:** Read diagnostic Data Identifiers via AUTOSAR service port.  
+**Description:** Read diagnostic Data Identifiers via AUTOSAR service port.
 
 **Interface Details:**
 
@@ -118,7 +248,7 @@ REQ_SW_DIAG_AUTOSAR_DIAGNOSTIC_SERVICE_04
 
 REQ_SW_DIAG_IPC_CONFIGURATION_05
 ============================================
-**Description:** Provides runtime configuration for IPC channels, buffer sizes, and timeout values.  
+**Description:** Provides runtime configuration for IPC channels, buffer sizes, and timeout values.
 
 **Interface Details:**
 
@@ -137,7 +267,7 @@ REQ_SW_DIAG_IPC_CONFIGURATION_05
 
 REQ_SW_DIAG_THREAD_MANAGEMENT_06
 ============================================
-**Description:** Manage RX and TX threads for IPC channels.  
+**Description:** Manage RX and TX threads for IPC channels.
 
 **Interface Details:**
 
@@ -160,7 +290,7 @@ REQ_SW_DIAG_THREAD_MANAGEMENT_06
 
 REQ_SW_DIAG_MEMORY_MANAGEMENT_07
 ==============================================
-**Description:** Allocate buffers and manage memory for IPC communication.  
+**Description:** Allocate buffers and manage memory for IPC communication.
 
 **Interface Details:**
 
@@ -179,7 +309,7 @@ REQ_SW_DIAG_MEMORY_MANAGEMENT_07
 
 REQ_SW_DIAG_ERROR_HANDLING_08
 ========================================
-**Description:** Handle IPC, driver, and thread errors with retries and graceful recovery.  
+**Description:** Handle IPC, driver, and thread errors with retries and graceful recovery.
 
 **Interface Details:**
 
@@ -206,7 +336,7 @@ REQ_SW_DIAG_ERROR_HANDLING_08
 
 REQ_SW_DIAG_TIMEOUTS_09
 ====================================
-**Description:** Ensure IPC and TX operations do not block beyond configured timeout.  
+**Description:** Ensure IPC and TX operations do not block beyond configured timeout.
 
 **Interface Details:**
 
@@ -229,7 +359,7 @@ REQ_SW_DIAG_TIMEOUTS_09
 
 REQ_SW_DIAG_PERFORMANCE_10
 ====================================
-**Description:** Ensure minimal latency for request/response and optimize resource usage.  
+**Description:** Ensure minimal latency for request/response and optimize resource usage.
 
 **Interface Details:**
 
