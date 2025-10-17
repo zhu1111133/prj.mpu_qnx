@@ -19,6 +19,7 @@
 #include "hb_vin_interface.h"
 #include "hb_vio_log.h"
 #include "hb_camera_data_info.h"
+#include "hb_api_isp.h"
 
 /* for gdc gen bin file transmission */
 #if 0
@@ -1528,6 +1529,43 @@ int32_t hb_vio_start_pipeline(uint32_t pipeline_id)
 	}
 
 	ret = hb_vpm_start_pipeline(pipeline_id);
+
+	uint16_t wb16[4] = {0,0,0,0};
+	vio_warn("bon2lr Pipe: %u  wb[0] %u\n", pipeline_id, wb16[0]);
+
+
+	ret = hb_isp_get_calibration_param(pipeline_id, "CALIBRATION_STATIC_WB", 2, 4, wb16);
+
+	vio_warn("bon2lr ret from calib Pipe: %u  ret %d\n", pipeline_id, ret);
+	vio_warn("bon2lr from calib Pipe: %u  wb[0] %u\n", pipeline_id, wb16[0]);
+	vio_warn("bon2lr from calib Pipe: %u  wb[1] %u\n", pipeline_id, wb16[1]);
+	vio_warn("bon2lr from calib Pipe: %u  wb[2] %u\n", pipeline_id, wb16[2]);
+	vio_warn("bon2lr from calib Pipe: %u  wb[3] %u\n", pipeline_id, wb16[3]);
+	uint32_t wb[4] = {wb16[0],wb16[1],wb16[2],wb16[3]};
+	uint32_t rggb_start = 1;
+
+	hb_isp_get_hardware_param(pipeline_id, "RGGB Start", 1, &rggb_start);
+	vio_warn("bon2lr read before set Pipe: %u  rggb_start %u\n", pipeline_id, rggb_start);
+	rggb_start = 1;
+
+
+	hb_isp_set_hardware_param(pipeline_id, "White Balance/Gain 00", 1, &wb[0]);
+	hb_isp_set_hardware_param(pipeline_id, "White Balance/Gain 01", 1, &wb[1]);
+	hb_isp_set_hardware_param(pipeline_id, "White Balance/Gain 10", 1, &wb[2]);
+	hb_isp_set_hardware_param(pipeline_id, "White Balance/Gain 11", 1, &wb[3]);
+	hb_isp_set_hardware_param(pipeline_id, "RGGB Start", 1, &rggb_start);
+
+	hb_isp_get_hardware_param(pipeline_id, "White Balance/Gain 00", 1, &wb[0]);
+	hb_isp_get_hardware_param(pipeline_id, "White Balance/Gain 01", 1, &wb[1]);
+	hb_isp_get_hardware_param(pipeline_id, "White Balance/Gain 10", 1, &wb[2]);
+	hb_isp_get_hardware_param(pipeline_id, "White Balance/Gain 11", 1, &wb[3]);
+	hb_isp_get_hardware_param(pipeline_id, "RGGB Start", 1, &rggb_start);
+
+	vio_warn("bon2lr read back Pipe: %u  wb[0] %u\n", pipeline_id, wb[0]);
+	vio_warn("bon2lr read back Pipe: %u  wb[1] %u\n", pipeline_id, wb[1]);
+	vio_warn("bon2lr read back Pipe: %u  wb[2] %u\n", pipeline_id, wb[2]);
+	vio_warn("bon2lr read back Pipe: %u  wb[3] %u\n", pipeline_id, wb[3]);
+	vio_warn("bon2lr read back Pipe: %u  rggb_start %u\n", pipeline_id, rggb_start);
 
 	if (ret == 0) {
 		g_VpmStartStatus[pipeline_id] = HB_VPM_START;
