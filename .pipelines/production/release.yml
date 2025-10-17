@@ -174,3 +174,8 @@ stages:
               --password="$(technical-user-token-bdc-artifactory-02)" \
               --flat=true
             displayName: "Publish artifact to Artifactory"
+
+          - script: |
+              # conan upload -r mpc4-conan-release-local --all J6ESDK/9.3.0@horizon/release
+              # conan upload  "*" -r mpc4-conan-release-local --all
+            displayName: "Publish Conan packages to Artifactory release repository"
