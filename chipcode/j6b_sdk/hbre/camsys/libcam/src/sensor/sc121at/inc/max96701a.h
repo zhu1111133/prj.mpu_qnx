@@ -47,10 +47,10 @@ extern "C" {
 // Bit for MAX96701A_REG_INPUT_STATUS (0x15)
 #define MAX96701A_INPUT_STATUS_PCLKDET_MASK    (0x01)
 
-
 // Function prototypes for serializer operations
 int32_t ser_init(sensor_info_t *sensor_info);
 int32_t ser_deinit(sensor_info_t *sensor_info);
+int32_t ser_clink_enable(sensor_info_t *sensor_info);
 
 #ifdef __cplusplus
 }

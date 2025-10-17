@@ -75,10 +75,10 @@ static int32_t sensor_config_index_trig_none_mode(sensor_info_t *sensor_info);
 
 // Array of function pointers for configuration
 static SENSOR_CONFIG_FUNC sensor_config_index_funcs[B_CONFIG_INDEX_MAX] = {
-    [B_TEST_PATTERN] = sensor_config_index_test_pattern,
+    //[B_TEST_PATTERN] = sensor_config_index_test_pattern,
     [B_TRIG_SHUTTER_SYNC] = sensor_config_index_trig_shutter_mode,
-    [B_FLIP] = sensor_config_index_flip_setting,
-    [B_MIRROR] = sensor_config_index_mirror_setting
+    //[B_FLIP] = sensor_config_index_flip_setting,
+    //[B_MIRROR] = sensor_config_index_mirror_setting
 };
 
 // Function to read sensor ID, could be used for verification
@@ -216,7 +216,7 @@ static int32_t sensor_mode_config_init(sensor_info_t *sensor_info)
  */
 static int32_t sensor_des_init(sensor_info_t *sensor_info)
 {
-	uint32_t bus = sensor_info->bus_num;
+	uint32_t bus_num = sensor_info->bus_num;
 	deserial_info_t *deserial_if = sensor_info->deserial_info;
 	int32_t ret = RET_OK;
 	uint8_t val;
@@ -227,11 +227,10 @@ static int32_t sensor_des_init(sensor_info_t *sensor_info)
 	// switch back to GMLS1 mode, deserializer is setting it GMLS2 during init:
 	// chipcode/j6b_sdk/hbre/camsys/libcam/src/deserial/max96724/max96724_utility.c: 1202
 	// technically we should set HIM mode, but it set by default due to HW design.
-
-	val = camera_i2c_read_reg16_data8(bus, (uint8_t)deserial_if->deserial_addr, 0x0006);
+	val = camera_i2c_read_reg16_data8(bus_num, (uint8_t)deserial_if->deserial_addr, 0x0006);
 	val &= ~(1 << (4 + sensor_info->deserial_port)); // clear upper bit based on link index
 
-	ret = camera_i2c_write_reg16_data8(bus, (uint8_t)deserial_if->deserial_addr, 0x0006, val);
+	ret = camera_i2c_write_reg16_data8(bus_num, (uint8_t)deserial_if->deserial_addr, 0x0006, val);
 	if (ret < 0) {
 		cam_err("sensor%d deserial i2c%d@0x%02x link reg 0x06 set fail\n", sensor_info->port,
 			sensor_info->bus_num, deserial_if->deserial_addr);
@@ -242,6 +241,20 @@ static int32_t sensor_des_init(sensor_info_t *sensor_info)
 		cam_info("sensor%d deserial i2c%d@0x%02x link reg 0x06 -> 0x%x\n", sensor_info->port,
 			sensor_info->bus_num, deserial_if->deserial_addr, val);
 	}
+
+    // Delay 5ms for deserializer to stabilize after mode switch
+    usleep(5 * 1000);
+
+    // Enable serializer CLINK
+    ret = ser_clink_enable(sensor_info);
+    if (ret < 0) {
+        cam_err("sensor%d serial i2c%d@0x%02x CLINK enable fail\n", sensor_info->port,
+            sensor_info->bus_num, sensor_info->serial_addr);
+        return ret;
+    }
+    cam_info("sensor%d serial i2c%d@0x%02x CLINK enable done\n", sensor_info->port,
+        sensor_info->bus_num, sensor_info->serial_addr);
+
 
     return ret;
 }
@@ -409,9 +422,10 @@ static int32_t sensor_stream_off(sensor_info_t *sensor_info)
     return ret;
 }
 
-static int get_sns_info(sensor_info_t *si, cam_parameter_t *csp, uint8_t type)
+static int get_sns_info(sensor_info_t *sensor_info, cam_parameter_t *csp, uint8_t type)
 {
     int ret = RET_ERROR;
+    return ret;
 }
 
 // Register the SC121AT sensor module

@@ -88,6 +88,12 @@ static uint8_t max96701a_init_setting[] = {
         (1U << 7) | (0U << 6) | (0U << 5) | (0U << 4) | (1U << 1) | (1U << 0),
 };
 
+static uint8_t max96701a_clink_enable_setting[] = {
+    // Enable Configuration Link (CLINKEN=1)
+    3, MAX96701A_REG_MAIN_CONTROL,
+        (0U << 7) | (1U << 6) | (0U << 5) | (0U << 4) | (1U << 1) | (1U << 0),
+
+};
 
 /**
  * @brief ser setting regs to write
@@ -99,7 +105,7 @@ static uint8_t max96701a_init_setting[] = {
  *
  * @return 0:Success, <0:Failure
  */
-static int32_t write_register(uint32_t bus, uint32_t serial_addr, uint8_t *pdata, uint32_t data_size)
+static int32_t ser_write_register(uint32_t bus, uint32_t serial_addr, uint8_t *pdata, uint32_t data_size)
 {
     int32_t ret = RET_OK;
     uint16_t reg_addr, value, delay;
@@ -168,6 +174,33 @@ static int32_t max_read_reg_check(uint32_t bus, uint32_t addr, uint16_t reg, uin
     return ret;
 }
 
+int32_t ser_clink_enable(sensor_info_t *sensor_info)
+{
+    int32_t ret = RET_OK;
+    uint32_t bus_num = sensor_info->bus_num;
+    uint32_t serial_addr = sensor_info->serial_addr;
+    uint32_t port = sensor_info->port;
+
+    if (serial_addr == MAX96701A_INVALID_DEV_ADDR) {
+        cam_err("serializer%d i2c%d@0x%02x invalid addr\n",
+            port, bus_num, serial_addr);
+        return -RET_ERROR;
+    }
+
+    cam_info("serializer%d i2c%d@0x%02x enable CLINK\n",
+        port, bus_num, serial_addr);
+
+    /* Enable Configuration Link (CLINKEN=1) */
+    ret = ser_write_register(bus_num, serial_addr,
+        max96701a_clink_enable_setting, sizeof(max96701a_clink_enable_setting));
+    if (ret < 0) {
+        cam_err("serializer%d i2c%d@0x%02x CLINK enable failed\n",
+            port, bus_num, serial_addr);
+        return ret;
+    }
+
+    return ret;
+}
 
 /**
  * @brief ser init operation: keep stream off after done
@@ -183,7 +216,7 @@ int32_t ser_init(sensor_info_t *sensor_info)
     uint32_t serial_addr = sensor_info->serial_addr;
     uint32_t port = sensor_info->port;
     uint8_t *pdata;
-    uint8_t reg_val; // For reading register values
+    uint8_t reg_val;
 
     if (serial_addr == MAX96701A_INVALID_DEV_ADDR) {
         cam_err("serializer%d i2c%d@0x%02x invalid addr\n",
@@ -249,14 +282,11 @@ int32_t ser_init(sensor_info_t *sensor_info)
         cam_err("serializer%d i2c%d@0x%02x check id failed, expected 0x%02x got 0x%02x\n",
             port, bus_num, serial_addr, MAX96701A_DEV_ID, (uint8_t)camera_i2c_read_reg8_data8(bus_num, serial_addr, MAX96701A_REG_DEVICE_ID));
         return ret;
-    } else {
-        (void)max_read_reg_check(bus_num, serial_addr,
-                                 MAX96701A_REG_DEVICE_ID, 0xFF, MAX96701A_DEV_ID, 1);
     }
 
     /* Write initial settings */
     cam_info("\n--- Applying MAX96701A Initialization Settings ---\n");
-    ret = write_register(bus_num, serial_addr,
+    ret = ser_write_register(bus_num, serial_addr,
                          max96701a_init_setting, sizeof(max96701a_init_setting));
 
     if (ret == 0) {
