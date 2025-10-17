@@ -18,8 +18,6 @@ FOLDERS_TO_CHECK = [
     'com',
     'customers',
     'debug',
-    'doc',
-    'mcubin',
     'prebuild',
     'system'
 ]
