@@ -1,0 +1,8 @@
+# build:
+#   - name: ippc_cfg_mpc
+#     host_profiles:
+#       - baremetal_armv7_r5f_vfpv3_d16_ghsarm2314_release
+#       - baremetal_armv7_r5f_vfpv3_d16_ghsarm2314_debug
+#       - linux_x86_64_gcc8_qm_release
+#       - linux_x86_64_gcc8_qm_debug
+#       - linux_x86_gcc84_debug
