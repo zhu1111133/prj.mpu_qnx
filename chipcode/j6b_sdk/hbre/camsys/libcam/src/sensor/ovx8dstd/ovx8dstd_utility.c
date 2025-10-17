@@ -32,6 +32,16 @@
 #define BUF_LEN                 128
 /* #define FPS_HTS */
 
+#define ARRAYSIZE(x) (sizeof(x) / sizeof((x)[0]))
+// set the init list without any write delays -> HR does not support or require write delays in their API
+#define IMAGER_OMNIVISION_OX08D10_INIT_SETTING_I2C_NO_DELAY_DEFINED
+#include "viper_imager_omnivision_ox08d10/init_settings/ox08d_r1d_r3840x2160_30fps_hdr4_pwl12_mipi1100_25mhz_embdon_mirroroff_flipon_ispoff/init_setting.h"
+
+static const viper_imager_omnivision_ox08d10_CImagerRegisterI2C initSettingBosch[] =
+    VIPER_IMAGER_OMNIVISION_OX08D10_OX08D_R1D_R3840X2160_30FPS_HDR4_PWL12_MIPI1100_25MHZ_EMBDON_MIRROROFF_FLIPON_ISPOFF_INIT_SETTING_RAW12_METADATA_RAW12_BIMODAL_ONE_VIRTUAL_CHANNEL;
+
+static const size_t initSettingBoschSize = ARRAYSIZE(initSettingBosch);
+
 #define CONFIG_INDEX_ALL ( \
 		AE_DISABLE | \
 		AWB_DISABLE | \
@@ -99,6 +109,13 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.serial_rclk_out = 1,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
 	},
+	[FCHR1D_M24F30D12_S1R0T8E5] = {
+		.serial_addr = 0x40,		// serial i2c addr
+		.sensor_addr = 0x21,		// sensor i2c addr
+		.eeprom_addr = 0x50,		// eeprom i2c addr
+		.serial_rclk_out = 0,		// 0: serial rclk disable, 1: serial_rclk enable
+		.rclk_mfp = 4,              // if serial_rclk_out = 1, the rclk output on rclk_mfp
+	},
 };
 
 static emb_pos_attr_t ovx8d_emb_pos_fcnt_mode = {
@@ -127,7 +144,7 @@ static emb_pos_attr_t ovx8d_emb_pos_fcnt_mode = {
 	}
 };
 
-static emb_pos_attr_t ovx8d_emb_pos_fcnt_data = {
+static emb_pos_attr_t ovx8d_emb_pos_fcnt_data_default = {
 	.fcnt_pos = {
 		{
 				.mask = 0xff,
@@ -153,6 +170,32 @@ static emb_pos_attr_t ovx8d_emb_pos_fcnt_data = {
 	}
 };
 
+static emb_pos_attr_t ovx8d_emb_pos_fcnt_data_viper_imager_omnivision_ox08d = {
+	.fcnt_pos = {
+		{
+				.mask = 0xff,
+				.src_offset = 92,
+				.dst_offset = 24
+		},
+		{
+				.mask = 0xff,
+				.src_offset = 95,
+				.dst_offset = 16
+		},
+		{
+				.mask = 0xff,
+				.src_offset = 98,
+				.dst_offset = 8
+		},
+		{
+				.mask = 0xff,
+				.src_offset = 101,
+				.dst_offset = 0
+		},
+		{0}, {0}, {0}, {0}
+	}
+};
+
 static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
 	SENSOR_EMADD(OMNIVISION_M24F120D12_S1R0T8E5, "0.0.1", "lib_CW-OX8DGB-AST1+065-L.so", "0.24.01.24", &emode_data[OMNIVISION_M24F120D12_S1R0T8E5]),
 	SENSOR_EMADD(SUNNY_M24F120D12_S1R0T4E6, "0.0.1", "lib_CW-OX8DGB-AST1+065-L.so", "0.24.01.24", &emode_data[SUNNY_M24F120D12_S1R0T4E6]),
@@ -162,6 +205,7 @@ static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
 	SENSOR_EMADD(OFILM_M24F30D12_S1R0T8E5, "0.0.1", "lib_CW-OX8DGB-AST1+065-L.so", "0.24.01.24", &emode_data[OFILM_M24F30D12_S1R0T8E5]),
 	SENSOR_EMADD(BSR1B_M25F120D12B3_S1R0T1E7, "0.0.1", "lib_CB_OX8DGB_A120_065_L.so", "0.25.01.17", &emode_data[BSR1B_M25F120D12B3_S1R0T1E7]),
 	SENSOR_EMADD(BS_M25F120D12B3_S1R0T1E7, "0.0.1", "lib_CB_OX8DGB_A120_065_L.so", "0.25.01.17", &emode_data[BS_M25F120D12B3_S1R0T1E7]),
+	SENSOR_EMADD(FCHR1D_M24F30D12_S1R0T8E5, "0.0.1", "lib_CW-OX8DGB-AST1+065-L.so", "0.24.01.24", &emode_data[FCHR1D_M24F30D12_S1R0T8E5]),
 	SENSOR_EMEND(),
 };
 
@@ -598,6 +642,12 @@ static int32_t sensor_config_index_embedded_data(sensor_info_t *sensor_info)
 	setting_size = sizeof(x8d_emb_data_rows_setting)/sizeof(uint32_t)/2;
 	vin_info("%s emb_datatype: %s, emb_row: %d, statistics_row: %d, setting_size: %d !\n",
 			__func__, emb_mode ? "0x12" : "0x2c", emb_row, statistics_row, setting_size);
+	vin_info("%s extra_mode: %d, sensor_addr: 0x%02x n", __func__, sensor_info->extra_mode, sensor_info->sensor_addr);
+	if (sensor_info->extra_mode == FCHR1D_M24F30D12_S1R0T8E5)
+	{
+		return RET_OK;
+	}
+
 	ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, 2,
 			      setting_size, x8d_emb_data_rows_setting);
 	if (ret < 0) {
@@ -794,6 +844,20 @@ static int32_t ovx8d_config_crop_feature(sensor_info_t *sensor_info)
 	return ret;
 }
 
+static int32_t convert_CImagerRegisterI2C_to_array(const viper_imager_omnivision_ox08d10_CImagerRegisterI2C *a_array,
+		const size_t a_array_size, uint32_t *b_array)
+{
+    if (!a_array || !b_array) {
+        return -RET_ERROR;
+    }
+
+    for (size_t i = 0; i < a_array_size; i++) {
+        b_array[i * 2] = a_array[i].m_address;   // Address
+        b_array[i * 2 + 1] = a_array[i].m_value; // Value
+    }
+	return RET_OK;
+}
+
 static int32_t ovx8d_init(sensor_info_t *sensor_info)
 {
 	int32_t ret = RET_OK, vc;
@@ -872,6 +936,27 @@ static int32_t ovx8d_init(sensor_info_t *sensor_info)
 				vin_err("ovx8d_hdr_4exp_30fps_init_setting_r1b_bs_25m error\n");
 				return ret;
 			}
+		} else if ((sensor_info->extra_mode == FCHR1D_M24F30D12_S1R0T8E5)) {
+			vin_info("using init setting from viper_imager_omnivision_ox08d10 version: %s\n", VIPER_IMAGER_OMNIVISION_OX08D10_VERSION);
+			uint32_t ovx8d_init_setting_r1d_bosch[initSettingBoschSize * 2];
+			ret = convert_CImagerRegisterI2C_to_array(initSettingBosch, initSettingBoschSize, ovx8d_init_setting_r1d_bosch);
+			if (ret < 0) {
+				vin_err("convert_CImagerRegisterI2C_to_array error!\n");
+				return ret;
+			}
+
+			vin_info("port[%d] write ovx8d_init_setting_r1d_bosch setting_size = %d\n",
+				sensor_info->port, initSettingBoschSize);
+			ret = vin_write_array(bus, sensor_addr, REG16_VAL8, initSettingBoschSize,
+							ovx8d_init_setting_r1d_bosch);
+
+			if (ret < 0) {
+				vin_err("ovx8d_init_setting_r1d_bosch error\n");
+				return ret;
+			}
+			else {
+				vin_info("ovx8d_init_setting_r1d_bosch applied correctly!\n");
+			}
 		} else {
 			vin_err("sensor%d %s extra_mode %d not support\n", sensor_info->port,
 				sensor_info->sensor_name, sensor_info->extra_mode);
@@ -947,10 +1032,13 @@ static int32_t ovx8d_init(sensor_info_t *sensor_info)
 	}
 	vin_info("port:%02d config_index = %d\n", sensor_info->port, sensor_info->config_index);
 
-	ret = ovx8d_config_crop_feature(sensor_info);
-	if (ret < 0) {
-		vin_err("%s sensor special timing error\n", sensor_info->sensor_name);
-		return ret;
+	if (sensor_info->extra_mode != FCHR1D_M24F30D12_S1R0T8E5)
+	{
+		ret = ovx8d_config_crop_feature(sensor_info);
+		if (ret < 0) {
+			vin_err("%s sensor special timing error\n", sensor_info->sensor_name);
+			return ret;
+		}
 	}
 
 	ret = sensor_config_do(sensor_info, CONFIG_INDEX_ALL, sensor_config_index_funcs);
@@ -1092,8 +1180,10 @@ static int32_t sensor_param_init(sensor_info_t *sensor_info,
 	emb_flag = (sensor_info->config_index & BIT(B_EMBEDDED_MODE)) ? 1 : 0;
 	if (emb_flag == 1)
 		memcpy(&(turning_data->sensor_data.emb_pos_attr) , &ovx8d_emb_pos_fcnt_mode, sizeof(emb_pos_attr_t));
-	else
-		memcpy(&(turning_data->sensor_data.emb_pos_attr) , &ovx8d_emb_pos_fcnt_data, sizeof(emb_pos_attr_t));
+	else if (sensor_info->extra_mode == FCHR1D_M24F30D12_S1R0T8E5) {
+		memcpy(&(turning_data->sensor_data.emb_pos_attr) , &ovx8d_emb_pos_fcnt_data_viper_imager_omnivision_ox08d, sizeof(emb_pos_attr_t));
+	} else
+		memcpy(&(turning_data->sensor_data.emb_pos_attr) , &ovx8d_emb_pos_fcnt_data_default, sizeof(emb_pos_attr_t));
 	return ret;
 }
 static int32_t sensor_stream_control_set(sensor_turning_data_t *turning_data)
@@ -1432,6 +1522,11 @@ static int32_t get_intrinsic_params(sensor_info_t *si,
 	if (!sip || !si) {
 		vin_err("input intrinsic or sensor info is null!\n");
 		return -RET_ERROR;
+	}
+	if (si->extra_mode == FCHR1D_M24F30D12_S1R0T8E5)
+	{
+		vin_info("Dummy function only! Actual values read by Viper SW through I2C directly!");
+		return RET_OK;
 	}
 	i2c_num = si->bus_num;
 	if (si->eeprom_addr) {
