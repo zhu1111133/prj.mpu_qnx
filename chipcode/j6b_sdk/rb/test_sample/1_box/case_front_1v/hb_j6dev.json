@@ -10,7 +10,7 @@
 		 "width": 3840,
 		 "height": 2160,
 		 "extra_mode": 5,
-		 "config_index": 16384,
+		 "config_index": 28672,
 		 "mipi":{
 			 "host":{
 				 "enable": 1,
