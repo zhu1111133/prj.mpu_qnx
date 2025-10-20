@@ -53,7 +53,11 @@ int32_t ser_init(sensor_info_t *sensor_info);
 int32_t ser_deinit(sensor_info_t *sensor_info);
 int32_t ser_clink_enable(sensor_info_t *sensor_info);
 int32_t ser_check_deviceId(sensor_info_t *sensor_info);
+
+int32_t des_gmsl1_mode_enable(sensor_info_t *sensor_info);
 int32_t des_locali2cack_reversechannel_disable(sensor_info_t *sensor_info);
+int32_t des_packet_based_controlchannel_enable(sensor_info_t *sensor_info);
+
 
 #ifdef __cplusplus
 }

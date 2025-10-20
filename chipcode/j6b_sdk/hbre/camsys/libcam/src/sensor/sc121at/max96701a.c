@@ -230,19 +230,55 @@ int32_t ser_clink_enable(sensor_info_t *sensor_info)
     return ret;
 }
 
-int32_t des_locali2cack_reversechannel_disable(sensor_info_t *sensor_info)
+int32_t des_gmsl1_mode_enable(sensor_info_t *sensor_info)
 {
     int32_t ret = RET_OK;
     uint32_t bus_num = sensor_info->bus_num;
     deserial_info_t *deserial_if = sensor_info->deserial_info;
     uint32_t deserial_addr = deserial_if->deserial_addr;
-    uint32_t setting_size;
+    uint8_t val;
+
+    if (deserial_addr == MAX96724_INVALID_DEV_ADDR) {
+        cam_err("deserial%d i2c%d@0x%02x invalid addr\n",
+            bus_num, deserial_addr);
+        return -RET_ERROR;
+    }
+
+    cam_info("deserial%d i2c%d@0x%02x enable GMSL1 mode \n",
+        bus_num, deserial_addr);
+
+	val = camera_i2c_read_reg16_data8(bus_num, (uint8_t)deserial_if->deserial_addr, 0x0006);
+	val &= ~(1 << (4 + sensor_info->deserial_port)); // clear upper bit based on link index
+
+	ret = camera_i2c_write_reg16_data8(bus_num, (uint8_t)deserial_if->deserial_addr, 0x0006, val);
+	if (ret < 0) {
+		cam_err("sensor%d deserial i2c%d@0x%02x link reg 0x06 set fail\n", sensor_info->port,
+			sensor_info->bus_num, deserial_if->deserial_addr);
+		return ret;
+	}
+	else
+	{
+		cam_info("sensor%d deserial i2c%d@0x%02x link reg 0x06 -> 0x%x\n", sensor_info->port,
+			sensor_info->bus_num, deserial_if->deserial_addr, val);
+	}
+
+    return ret;
+}
+
+int32_t des_locali2cack_reversechannel_disable(sensor_info_t *sensor_info)
+{
+    int32_t ret = RET_OK;
+    uint32_t bus_num = sensor_info->bus_num;
+    deserial_info_t *deserial_if = sensor_info->deserial_info;
+    uint8_t deserial_addr = deserial_if->deserial_addr;
+    uint32_t port = sensor_info->port;
+    uint8_t val;
 
     uint32_t max96724_locali2cack_reversechannel_disable_config[] = {
-		0x0B0D, 0x00,
-		0x0C0D, 0x00,
-		0x0D0D, 0x00,
-		0x0E0D, 0x00,
+		0x0B0D,
+		0x0C0D,
+		0x0D0D,
+		0x0E0D,
 	};
 
     if (deserial_addr == MAX96724_INVALID_DEV_ADDR) {
@@ -254,15 +290,53 @@ int32_t des_locali2cack_reversechannel_disable(sensor_info_t *sensor_info)
     cam_info("deserial%d i2c%d@0x%02x disable locali2cack and reverse channel \n",
         bus_num, deserial_addr);
 
-    setting_size = sizeof(max96724_locali2cack_reversechannel_disable_config)/sizeof(uint32_t)/2;
+    val = camera_i2c_read_reg16_data8(bus_num, deserial_addr, max96724_locali2cack_reversechannel_disable_config[port]);
+	val &= ~(1u << (7u)); // clear locali2cack enable bit
 
-    ret = vin_write_array(bus_num, deserial_addr, REG16_VAL8,
-		setting_size, max96724_locali2cack_reversechannel_disable_config);
+	ret = camera_i2c_write_reg16_data8(bus_num, deserial_addr, max96724_locali2cack_reversechannel_disable_config[port], val);
     if (ret < 0) {
         cam_err("deserial%d i2c%d@0x%02x locali2cack and reverse channel disable failed\n",
             bus_num, deserial_addr);
-        return ret;
+		return ret;
+	}
+
+    return ret;
+}
+
+int32_t des_packet_based_controlchannel_enable(sensor_info_t *sensor_info)
+{
+    int32_t ret = RET_OK;
+    uint32_t bus_num = sensor_info->bus_num;
+    deserial_info_t *deserial_if = sensor_info->deserial_info;
+    uint8_t deserial_addr = deserial_if->deserial_addr;
+    uint32_t port = sensor_info->port;
+    uint8_t val;
+
+    uint32_t max96724_packet_based_controlchannel_enable_config[] = {
+		0x0B08,
+		0x0C08,
+		0x0D08,
+		0x0E08,
+	};
+
+    if (deserial_addr == MAX96724_INVALID_DEV_ADDR) {
+        cam_err("deserial%d i2c%d@0x%02x invalid addr\n",
+            bus_num, deserial_addr);
+        return -RET_ERROR;
     }
+
+    cam_info("deserial%d i2c%d@0x%02x enable packet based control channel \n",
+        bus_num, deserial_addr);
+
+    val = camera_i2c_read_reg16_data8(bus_num, deserial_addr, max96724_packet_based_controlchannel_enable_config[port]);
+    val |= (1u << 2); // set packet based control channel enable bit (bit 2)
+
+	ret = camera_i2c_write_reg16_data8(bus_num, deserial_addr, max96724_packet_based_controlchannel_enable_config[port], val);
+    if (ret < 0) {
+        cam_err("deserial%d i2c%d@0x%02x packet based control channel enable failed\n",
+            bus_num, deserial_addr);
+		return ret;
+	}
 
     return ret;
 }
@@ -364,7 +438,7 @@ int32_t ser_init(sensor_info_t *sensor_info)
     return ret;
 }
 
-/**
+/** 
  * @brief ser deinit operation: restore the status befor init
  * 
  * @param[in] sensor_info: sensor module struct

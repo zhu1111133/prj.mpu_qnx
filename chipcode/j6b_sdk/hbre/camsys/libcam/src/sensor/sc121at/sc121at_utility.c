@@ -228,20 +228,14 @@ static int32_t sensor_des_init(sensor_info_t *sensor_info)
 	// chipcode/j6b_sdk/hbre/camsys/libcam/src/deserial/max96724/max96724_utility.c: 1202
 	// technically we should set HIM mode, but it set by default due to HW design in deserializer and serializer
     // so just set GMLS1 mode here
-	val = camera_i2c_read_reg16_data8(bus_num, (uint8_t)deserial_if->deserial_addr, 0x0006);
-	val &= ~(1 << (4 + sensor_info->deserial_port)); // clear upper bit based on link index
-
-	ret = camera_i2c_write_reg16_data8(bus_num, (uint8_t)deserial_if->deserial_addr, 0x0006, val);
-	if (ret < 0) {
-		cam_err("sensor%d deserial i2c%d@0x%02x link reg 0x06 set fail\n", sensor_info->port,
-			sensor_info->bus_num, deserial_if->deserial_addr);
-		return ret;
-	}
-	else
-	{
-		cam_info("sensor%d deserial i2c%d@0x%02x link reg 0x06 -> 0x%x\n", sensor_info->port,
-			sensor_info->bus_num, deserial_if->deserial_addr, val);
-	}
+    ret = des_gmsl1_mode_enable(sensor_info);
+    if (ret < 0) {
+        cam_err("sensor%d deserial i2c%d@0x%02x GMSL1 mode enable fail\n", sensor_info->port,
+            sensor_info->bus_num, deserial_if->deserial_addr);
+        return ret;
+    }
+    cam_info("sensor%d deserial i2c%d@0x%02x GMSL1 mode enable done\n", sensor_info->port,
+        sensor_info->bus_num, deserial_if->deserial_addr);
 
     // Delay 5ms for deserializer to stabilize after mode switch
     usleep(5 * 1000);
@@ -249,9 +243,10 @@ static int32_t sensor_des_init(sensor_info_t *sensor_info)
     // Check serializer device ID
     ret = ser_check_deviceId(sensor_info);
     if (ret < 0) {
-        cam_err("sensor%d serial i2c%d@0x%02x check id fail\n", sensor_info->port,
+        cam_info("sensor%d serial i2c%d@0x%02x check id fail\n", sensor_info->port,
             sensor_info->bus_num, sensor_info->serial_addr);
-        return ret;
+        cam_info("If read check operation is not available or serializer power-up status is unknown, "
+            "continue the steps by building CLINK under legacy mode.\n");
     }
     cam_info("sensor%d serial i2c%d@0x%02x check id done\n", sensor_info->port,
         sensor_info->bus_num, sensor_info->serial_addr);
@@ -274,6 +269,16 @@ static int32_t sensor_des_init(sensor_info_t *sensor_info)
         return ret;
     }
     cam_info("sensor%d deserial i2c%d@0x%02x reverse channel disable done\n", sensor_info->port,
+        sensor_info->bus_num, deserial_if->deserial_addr);
+
+    // Enable deserializer packet based control channel
+    ret = des_packet_based_controlchannel_enable(sensor_info);
+    if (ret < 0) {
+        cam_err("sensor%d deserial i2c%d@0x%02x packet based control channel enable fail\n", sensor_info->port,
+            sensor_info->bus_num, deserial_if->deserial_addr);
+        return ret;
+    }
+    cam_info("sensor%d deserial i2c%d@0x%02x packet based control channel enable done\n", sensor_info->port,
         sensor_info->bus_num, deserial_if->deserial_addr);
 
     return ret;
