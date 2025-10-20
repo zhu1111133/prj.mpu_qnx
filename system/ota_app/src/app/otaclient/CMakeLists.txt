@@ -29,7 +29,7 @@ endforeach ()
 include(vrteb_fs_cli)
 set(ARXML_FILES
     # Component Specific
-    ${RB_CFG_PATH}/j6b_single_machine/executable/ota_app/ota_client/SWComponet.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/ota_app/ota_client/ota_client_component.arxml
     ${RB_CFG_PATH}/j6b_single_machine/DiagnosticDescription.arxml
     # someip interfaces
     #${ROOT_PROJECT_PATH}/com/vrte/interfaces/DiagApp_interface.arxml
