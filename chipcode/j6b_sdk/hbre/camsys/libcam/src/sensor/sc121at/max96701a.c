@@ -74,11 +74,61 @@ static uint8_t max96701a_init_setting[] = {
     // Register 0x0F (gpio_out), value 0xBF (EN_SET_GPO=1, GPIO_OUT_2=1, GPIO_OUT_1=1, SET_GPO=1)
     3, MAX96701A_REG_GPIO_OUT, 0xBF,
 
-    // TODO: Add crossbar configuration here if not using default mappings
+    // Add crossbar configuration here if not using default mappings
     // Crossbar settings are crucial for mapping specific DIN_ lines to the serial link.
     // E.g., for DIN0-DIN11, HS, VS to serial link
     // The exact configuration depends on the sensor and desired data lanes.
     // Refer to Tables 5 and 6 in the datasheet (pages 65-66) for crossbar mappings.
+
+    // --- Crossbar Settings for YUV422 8-bit DBL Mode ---
+    // Target: Serial Bits 0-7 (XBO0-XBO7) for Word A (e.g., Y0)
+    // Target: Serial Bits 8-15 (XBO8-XBO15) for Word B (e.g., U0)
+    // Target: Serial Bits 16-23 (XBO16-XBO23) for Logic 0 padding (unused)
+    // Target: XBOHS (HS), XBOVS (VS) for Syncs
+
+    // --- First 8-bit Word (Word A) - Maps to Serial Bits 0-7 (XBO0-XBO7) ---
+    // Maps DIN0-DIN7 (XBI0-XBI7) to XBO0-XBO7
+    3, MAX96701A_REG_CROSSBAR_XBO(0), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_DIN0),   // XBO0 <-> DIN0
+    3, MAX96701A_REG_CROSSBAR_XBO(1), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_DIN1),   // XBO1 <-> DIN1
+    3, MAX96701A_REG_CROSSBAR_XBO(2), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_DIN2),   // XBO2 <-> DIN2
+    3, MAX96701A_REG_CROSSBAR_XBO(3), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_DIN3),   // XBO3 <-> DIN3
+    3, MAX96701A_REG_CROSSBAR_XBO(4), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_DIN4),   // XBO4 <-> DIN4
+    3, MAX96701A_REG_CROSSBAR_XBO(5), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_DIN5),   // XBO5 <-> DIN5
+    3, MAX96701A_REG_CROSSBAR_XBO(6), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_DIN6),   // XBO6 <-> DIN6
+    3, MAX96701A_REG_CROSSBAR_XBO(7), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_DIN7),   // XBO7 <-> DIN7
+
+    // --- Second 8-bit Word (Word B) - Maps to Serial Bits 8-15 (XBO8-XBO15) ---
+    // Maps DIN0-DIN7 (XBI0-XBI7) to XBO8-XBO15.
+    // This assumes the camera outputs the second 8-bit word (e.g., U0) on the *same physical pins* (DIN0-DIN7)
+    // in the subsequent PCLK cycle.
+    3, MAX96701A_REG_CROSSBAR_XBO(8), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_DIN0),   // XBO8 <-> DIN0
+    3, MAX96701A_REG_CROSSBAR_XBO(9), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_DIN1),   // XBO9 <-> DIN1
+    3, MAX96701A_REG_CROSSBAR_XBO(10), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_DIN2),   // XBO10 <-> DIN2
+    3, MAX96701A_REG_CROSSBAR_XBO(11), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_DIN3),   // XBO11 <-> DIN3
+    3, MAX96701A_REG_CROSSBAR_XBO(12), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_DIN4),   // XBO12 <-> DIN4
+    3, MAX96701A_REG_CROSSBAR_XBO(13), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_DIN5),   // XBO13 <-> DIN5
+    3, MAX96701A_REG_CROSSBAR_XBO(14), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_DIN6),   // XBO14 <-> DIN6
+    3, MAX96701A_REG_CROSSBAR_XBO(15), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_DIN7),   // XBO15 <-> DIN7
+
+    // --- Unused Serial Bits Padding (Logic 0) ---
+    // For a 24-bit total serial packet (HIBW=0, BWS=0), DBL uses 16 bits for data.
+    // The remaining Serial Bits 16-23 (XBO16-XBO23) are unused and mapped to Logic 0.
+    // We use MAX96701A_XBI_LOGIC_0 (XBI30 or XBI31) for this.
+    3, MAX96701A_REG_CROSSBAR_XBO(16), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_LOGIC_0), // XBO16 <-> Logic 0
+    3, MAX96701A_REG_CROSSBAR_XBO(17), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_LOGIC_0), // XBO17 <-> Logic 0
+    3, MAX96701A_REG_CROSSBAR_XBO(18), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_LOGIC_0), // XBO18 <-> Logic 0
+    3, MAX96701A_REG_CROSSBAR_XBO(19), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_LOGIC_0), // XBO19 <-> Logic 0
+    3, MAX96701A_REG_CROSSBAR_XBO(20), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_LOGIC_0), // XBO20 <-> Logic 0
+    3, MAX96701A_REG_CROSSBAR_XBO(21), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_LOGIC_0), // XBO21 <-> Logic 0
+    3, MAX96701A_REG_CROSSBAR_XBO(22), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_LOGIC_0), // XBO22 <-> Logic 0
+    3, MAX96701A_REG_CROSSBAR_XBO(23), MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_LOGIC_0), // XBO23 <-> Logic 0
+
+    // --- Synchronization Signals (Common to both half-words in DBL Mode) ---
+    // Maps physical HS input pin (DIN12/HS) to internal HS path (XBOHS)
+    3, MAX96701A_REG_CROSSBAR_HS, MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_DIN12_HS), // XBOHS <-> DIN12/HS
+    // Maps physical VS input pin (DIN13/VS) to internal VS path (XBOVS)
+    3, MAX96701A_REG_CROSSBAR_VS, MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_DIN13_VS), // XBOVS <-> DIN13/VS
+    // End of crossbar configuration
 
     // Main Control (0x04): SEREN=1 (enable serialization), 
     //                      CLINKEN=1 (disable configuration link),
