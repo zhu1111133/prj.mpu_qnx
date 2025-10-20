@@ -1,0 +1,23 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+parameters:
+- name: CONANFILE_PATH
+  type: string
+  default: '.'
+
+- name: CONAN_REMOTE
+  type: string
+  default: mpc4-temp
+
+steps:
+  - script: |
+      set -eo pipefail
+      PACKAGE_INFO=$(conan inspect ${{ parameters.CONANFILE_PATH }} --format=json | jq -r '"\(.name)/\(.version)@\(.user)/\(.channel)"')
+      echo "$PACKAGE_INFO"
+      conan upload "$PACKAGE_INFO" --remote=${{ parameters.CONAN_REMOTE }} --all --confirm
+    displayName: 'Upload conan package from conanfile'
