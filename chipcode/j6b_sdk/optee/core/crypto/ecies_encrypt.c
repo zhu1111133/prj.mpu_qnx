@@ -68,7 +68,7 @@ TEE_Result optee_hsm_ecies_encrypt()
     //EMSG("Original plaintext length: %u bytes\n", ctx.srclen);
     //EMSG("Ciphertext length: %u bytes\n", ctx.dstlen);
     //EMSG("Ciphertext (hex):\n");
-    for (size_t i = 0; i < ctx.dstlen; i++) {
+    for (size_t i = 0; i < *ctx.dstlen; i++) {
       //  EMSG("%02x", ctx.dst[i]);
         if ((i + 1) % 32 == 0) {
         //    EMSG("\n");
