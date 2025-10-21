@@ -125,7 +125,8 @@ include_patterns = [
     "index.rst",
     "tools/taco_mpu/examples/rst/**",
     "test/test_management/**",
-    "system/persistency_manager/doc/**"
+    "system/persistency_manager/doc/**",
+    "system/security/platform/doc/**"
 ]
 
 needs_plus_file_path = str(build_path /"output"/"needs_plus.json")
