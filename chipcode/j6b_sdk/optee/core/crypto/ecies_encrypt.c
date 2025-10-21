@@ -78,5 +78,6 @@ TEE_Result optee_hsm_ecies_encrypt()
     }
     //EMSG("\n");
     return res;
+    
 }
 
