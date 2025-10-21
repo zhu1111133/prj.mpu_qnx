@@ -1,5 +1,6 @@
 # we use the config to test camera in 2 box and 1 box
 # 2_box/case_front_camera_x8d for front camera test
+# 2_box/case_rvc_isx031 for RVC isx031 camera test
 # 2_box/case_svc_isx031 for SVC isx031 camera test 
 # 2_box/case_svc_ovx1f for SVC ovx1f camera test 
 # 2_box/case_MIPI TX-MAX96717F-MAX96716A-MIPI RX-CIM Loopback for FVC and TX loopback test 
