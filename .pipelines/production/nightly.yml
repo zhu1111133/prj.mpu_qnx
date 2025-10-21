@@ -83,7 +83,9 @@ parameters:
           docker_image: default_image
           pool: default_pool
           qac_variants: ["ppj_fvg4_CPP"]
-          splunk_upload: false
+          splunk_upload: true
+          splunk_variant: "ppj_fvg4"
+          splunk_oem: "Platform"
           quality_diff_check: true
           jira_ticket_automation: false
           qac_min_severity: 8
@@ -92,12 +94,17 @@ parameters:
           setup_env: ../../../../custom/jobs/sca/coverity/setup_env_coverity.yml
           docker_image: default_image
           pool: onprem_pool
-          splunk_upload: false
+          splunk_upload: true
+          splunk_variant: "ppj_fvg4"
+          splunk_oem: "Platform"
         compiler_warnings:
           enabled: true
           setup_env: ../../../../custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
           docker_image: default_image
           pool: default_pool
+          splunk_upload: true
+          splunk_variant: "ppj_fvg4"
+          splunk_oem: "Platform"
           quality_diff_check: true
           jira_ticket_automation: false
           warning_min_severity: 0
@@ -126,6 +133,8 @@ parameters:
           pool: default_pool
           qac_variants: ["cpj_nissan_CPP"]
           splunk_upload: false
+          splunk_variant: "cpj_nissan"
+          splunk_oem: "Customer"
           quality_diff_check: false
           jira_ticket_automation: false
           qac_min_severity: 8

@@ -96,19 +96,19 @@ steps:
     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/coverity.zip'
     replaceExistingArchive: true
 
-
 - ${{ if eq(parameters.VARIANT.coverity.splunk_upload, true) }}:
   - template: ../../utils/splunk_hec_uploader.yml
     parameters:
+      condition: "or(eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.Reason'], 'Schedule'))"
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       csv_paths: "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/coverity-export-for-splunk.csv"
       index: "mpc4_hw_bsw_coverity"
       source_type: "coverity"
-      oem: "__DEFAULT__"
-      variant: "ppj_fvg4"
+      oem: ${{ parameters.VARIANT.qac.splunk_oem }}
+      variant: ${{ parameters.VARIANT.qac.splunk_variant }}
       release: "nightly"
-      custom_fields: "{\"repositoryurl\": \"$(Build.Repository.Uri)\", \"commitid\": \"$(Build.SourceVersion)\"}"
-
+      custom_fields: >
+        {\"repositoryurl\": \"$(Build.Repository.Uri)\", \"commitid\": \"$(Build.SourceVersion)\"}
 
 - template: ../../utils/publish_artifacts.yml
   parameters:
