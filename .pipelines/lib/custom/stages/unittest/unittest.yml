@@ -33,23 +33,50 @@ parameters:
 
 stages:
 
-- stage: unittests_${{ parameters.VARIANT.name }}
-  displayName: Unittests for ${{ parameters.VARIANT.name }}
-  dependsOn: build_${{ parameters.VARIANT.name }}
-  condition: succeeded()
-  variables:
-    - template: ../../../../vars/global_variables.yml
+# - stage: unittests_${{ parameters.VARIANT.name }}
+#   displayName: Unittests for ${{ parameters.VARIANT.name }}
+#   # dependsOn: build_${{ parameters.VARIANT.name }}
+#   # condition: succeeded()
+#   variables:
+#     - template: ../../../../vars/global_variables.yml
 
-  jobs:
+#   jobs:
 
-  - ${{ each unittest_variant in parameters.VARIANT.unittests.unittest_variants }}:
-    - job: unittest_${{ unittest_variant }}
+  # - ${{ each unittest_variant in parameters.VARIANT.unittests.unittest_variants }}:
+  #   - job: unittest_${{ unittest_variant }}
+  #     pool:
+  #       name: $(default_pool)
+  #     workspace:
+  #       clean: all
+  #     container: default_image
+  #     condition: eq(${{ parameters.VARIANT.unittests.enabled }}, 'true')
+
+  #     steps:
+
+  #     - checkout: self
+  #       clean: true
+  #       path: $(code_repo_name)
+
+  #     - template: ../../jobs/unittest/unittest.yml
+  #       parameters:
+  #         VARIANT: ${{ parameters.VARIANT }}
+  #         UNITTEST_VARIANT: ${{ unittest_variant }}
+
+## Demo pipeline execution, for official implementation adapt from the above
+  - stage: unittests_demo
+    displayName: Unittests demo
+    dependsOn: []
+    variables:
+      - template: ../../../../vars/global_variables.yml
+
+    jobs:
+
+    - job: unittest_demo
       pool:
         name: $(default_pool)
       workspace:
         clean: all
       container: default_image
-      condition: eq(${{ parameters.VARIANT.unittests.enabled }}, 'true')
 
       steps:
 
@@ -59,5 +86,5 @@ stages:
 
       - template: ../../jobs/unittest/unittest.yml
         parameters:
-          VARIANT: ${{ parameters.VARIANT }}
-          UNITTEST_VARIANT: ${{ unittest_variant }}
+          VARIANT: demo
+          UNITTEST_VARIANT: demo

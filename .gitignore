@@ -9,3 +9,7 @@
 .env
 buildinfo.txt
 tools/docs/build/
+build/
+sofa_quality/
+conan_imports_manifest.txt
+CMakeUserPresets.json

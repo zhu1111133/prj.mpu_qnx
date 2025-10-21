@@ -35,31 +35,81 @@ parameters:
 
 steps:
 
-  - ${{ if ne(parameters.VARIANT.unittests.setup_env, 'none') }}:
-    - template: ${{ parameters.VARIANT.unittests.setup_env }}
+  # - ${{ if ne(parameters.VARIANT.unittests.setup_env, 'none') }}:
+  #   - template: ${{ parameters.VARIANT.unittests.setup_env }}
+
+  # - bash: |
+  #     set -exo pipefail
+  #     echo Unittest for ${{parameters.UNITTEST_VARIANT}}
+  #     conan install $(Build.Repository.LocalPath) -pr:h tools/conan/profiles/${{ parameters.UNITTEST_VARIANT }} --build=missing
+  #     cmake --preset ${{parameters.UNITTEST_VARIANT}}
+  #     cmake --build --preset ${{parameters.UNITTEST_VARIANT}} --target mpc4_mcu_app_all_unit_tests
+  #     cmake --build --preset ${{parameters.UNITTEST_VARIANT}} --target test | tee $(Build.Repository.LocalPath)/build/${{parameters.UNITTEST_VARIANT}}/log/unit_test.log
+  #   displayName: Build and run unittest for ${{ parameters.UNITTEST_VARIANT }}
+  #   target: ${{ parameters.VARIANT.coverity.docker_image }}
+
+  # - task: CopyFiles@2
+  #   displayName: Copy unittest artifacts for ${{ parameters.UNITTEST_VARIANT }}
+  #   inputs:
+  #     SourceFolder: $(Build.Repository.LocalPath)/build/${{parameters.UNITTEST_VARIANT}}
+  #     Contents: |
+  #       test_output/**
+  #     TargetFolder: $(Build.ArtifactStagingDirectory)/${{parameters.UNITTEST_VARIANT}}
+  #     preserveTimestamp: true
+
+  # - template: ../../../sofa/jobs/utils/publish_artifacts.yml
+  #   parameters:
+  #     artifact_name: unittest_${{parameters.UNITTEST_VARIANT}}
+  #     path: $(Build.ArtifactStagingDirectory)/${{parameters.UNITTEST_VARIANT}}
+  #     publish_on_fail: true
+
+  ## Demo pipeline execution, for official implementation adapt from the above
+  - bash: |
+      set -exo pipefail
+      echo Setup env
+
+      $(Build.Repository.LocalPath)/.devcontainer/setup_bdc_credential.sh
+      $(Build.Repository.LocalPath)/.devcontainer/setup_conan.sh
+      
+    displayName: Setup env
+    env:
+      LOGIN_USER: $(technical-user-name)
+      GITHUB_TOKEN: $(technical-user-token-github)
+      ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+      SOCO06_TOKEN: $(technical-user-token-soco06)
 
   - bash: |
       set -exo pipefail
-      echo Unittest for ${{parameters.UNITTEST_VARIANT}}
-      conan install $(Build.Repository.LocalPath) -pr:h tools/conan/profiles/${{ parameters.UNITTEST_VARIANT }} --build=missing
-      cmake --preset ${{parameters.UNITTEST_VARIANT}}
-      cmake --build --preset ${{parameters.UNITTEST_VARIANT}} --target mpc4_mcu_app_all_unit_tests
-      cmake --build --preset ${{parameters.UNITTEST_VARIANT}} --target test | tee $(Build.Repository.LocalPath)/build/${{parameters.UNITTEST_VARIANT}}/log/unit_test.log
-    displayName: Build and run unittest for ${{ parameters.UNITTEST_VARIANT }}
-    target: ${{ parameters.VARIANT.coverity.docker_image }}
+      echo Execute demo unittest
+
+      source /opt/python/sofa-cli/bin/activate
+
+      $(Build.Repository.LocalPath)/unittest/example/execute_example_ut.sh
+    displayName: Build and run demo unittest
+
+  - task: PublishTestResults@2
+    inputs:
+      testResultsFormat: 'JUnit' # Options: JUnit, NUnit, VSTest, xUnit, cTest
+      testResultsFiles: '**/*.xml'
+      searchFolder: '$(Build.Repository.LocalPath)/build/test_output' # Optional
+      mergeTestResults: false # Optional
+      failTaskOnFailedTests: false # Optional
+      #testRunTitle: # Optional
+      #buildPlatform: # Optional
+      #buildConfiguration: # Optional
+      publishRunAttachments: true # Optional
 
   - task: CopyFiles@2
-    displayName: Copy unittest artifacts for ${{ parameters.UNITTEST_VARIANT }}
+    displayName: Copy demo unittest artifacts
     inputs:
-      SourceFolder: $(Build.Repository.LocalPath)/build/${{parameters.UNITTEST_VARIANT}}
+      SourceFolder: $(Build.Repository.LocalPath)/build
       Contents: |
         test_output/**
-        log/**
-      TargetFolder: $(Build.ArtifactStagingDirectory)/${{parameters.UNITTEST_VARIANT}}
+      TargetFolder: $(Build.ArtifactStagingDirectory)
       preserveTimestamp: true
 
   - template: ../../../sofa/jobs/utils/publish_artifacts.yml
     parameters:
-      artifact_name: unittest_${{parameters.UNITTEST_VARIANT}}
-      path: $(Build.ArtifactStagingDirectory)/${{parameters.UNITTEST_VARIANT}}
+      artifact_name: unittest_demo
+      path: $(Build.ArtifactStagingDirectory)
       publish_on_fail: true

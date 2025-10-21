@@ -1,0 +1,2 @@
+add_subdirectory(component_a)
+add_subdirectory(component_b)
