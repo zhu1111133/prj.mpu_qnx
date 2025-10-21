@@ -44,7 +44,7 @@ TEE_Result optee_hsm_ecies_encrypt(struct ecies_ctx *ctx)
     uint8_t kdf_share_info[] = "Abcd";
     uint8_t hmac_share_info[] = "Abcd";
     memcpy(plaintext_buf, plaintext_str, plaintext_len);
-    
+
     ctx->flag = 0;
     ctx->algo = TEE_ALG_ECIES_P256;
     ctx->keyid = HSM_PUBLIC_KEY_ID;
@@ -62,9 +62,9 @@ TEE_Result optee_hsm_ecies_encrypt(struct ecies_ctx *ctx)
     //EMSG("Starting ECIES encryption with HSM Key ID 0x%x...\n", HSM_PUBLIC_KEY_ID);
     res = hsm_ecies_encrypt(ctx);
     if (res != TEE_SUCCESS_D) {
-        printf("Error: ECIES encryption failed with result 0x%x.\n", res);
+        //printf("Error: ECIES encryption failed with result 0x%x.\n", res);
         if (res == TEE_ERROR_SHORT_BUFFER_D) {
-            printf("  Required buffer size: %u bytes.\n", *ctx->dstlen);
+            //printf("  Required buffer size: %u bytes.\n", *ctx->dstlen);
         }
         return EXIT_FAILURE_D;
     }
