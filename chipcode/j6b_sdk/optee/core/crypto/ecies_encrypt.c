@@ -15,8 +15,9 @@
  #include <string.h>
  #include <utee_defines.h>
  #include <hsm_crypto_drv.h>
- #include <tee_api_defines_extensions.h>
  #include <stdlib.h>
+ #include <tee_api_defines_extensions.h>
+ 
 
 
 //struct ecies_ctx ctx = {0};
@@ -57,19 +58,19 @@ TEE_Result optee_hsm_ecies_encrypt(struct ecies_ctx *ctx)
     ctx->dst = ciphertext_buf;
     ctx->dstlen = &ciphertext_max_len;
     //EMSG("Starting ECIES encryption with HSM Key ID 0x%x...\n", HSM_PUBLIC_KEY_ID);
-    res = hsm_ecies_encrypt(&ctx);
+    res = hsm_ecies_encrypt(ctx);
     if (res != TEE_SUCCESS_D) {
         printf("Error: ECIES encryption failed with result 0x%x.\n", res);
         if (res == TEE_ERROR_SHORT_BUFFER_D) {
             printf("  Required buffer size: %u bytes.\n", ctx->dstlen);
         }
-        return EXIT_FAILURE;
+        return EXIT_FAILURE_D;
     }
     //EMSG("\nECIES encryption successful!\n");
     //EMSG("Original plaintext length: %u bytes\n", ctx.srclen);
     //EMSG("Ciphertext length: %u bytes\n", ctx.dstlen);
     //EMSG("Ciphertext (hex):\n");
-    for (size_t i = 0; i < *ctx.dstlen; i++) {
+    for (size_t i = 0; i < *ctx->dstlen; i++) {
       //  EMSG("%02x", ctx.dst[i]);
         if ((i + 1) % 32 == 0) {
         //    EMSG("\n");
