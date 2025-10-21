@@ -19,5 +19,6 @@ steps:
       set -eo pipefail
       PACKAGE_INFO=$(conan inspect ${{ parameters.CONANFILE_PATH }} --format=json | jq -r '"\(.name)/\(.version)@\(.user)/\(.channel)"')
       echo "$PACKAGE_INFO"
-      conan upload "$PACKAGE_INFO" --remote=${{ parameters.CONAN_REMOTE }} --all --confirm
+      uv run --python /opt/python/conan1/bin/python -m conan --version
+      uv run --python /opt/python/conan1/bin/python -m conan upload "$PACKAGE_INFO" --remote=${{ parameters.CONAN_REMOTE }} --all --confirm
     displayName: 'Upload conan package from conanfile'
