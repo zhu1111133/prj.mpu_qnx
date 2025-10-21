@@ -416,6 +416,15 @@ int32_t ser_init(sensor_info_t *sensor_info)
     cam_info("serializer%d i2c%d@0x%02x init mode %d: %s\n",
         port, bus_num, serial_addr);
 
+    /* Check Device ID (0x1E) */
+    ret = max_read_reg_check(bus_num, serial_addr,
+                                MAX96701A_REG_DEVICE_ID, 0xFF, MAX96701A_DEV_ID, 2);
+    if (ret < 0) {
+        cam_err("serializer%d i2c%d@0x%02x check id failed, expected 0x%02x got 0x%02x\n",
+            port, bus_num, serial_addr, MAX96701A_DEV_ID, (uint8_t)camera_i2c_read_reg8_data8(bus_num, serial_addr, MAX96701A_REG_DEVICE_ID));
+        return ret;
+    }
+
     /* Quick init check: If PCLK is already detected, skip full initialization */
     ret = max_read_reg_check(bus_num, serial_addr,
                                 MAX96701A_REG_INPUT_STATUS,
@@ -462,15 +471,6 @@ int32_t ser_init(sensor_info_t *sensor_info)
                 port, bus_num, serial_addr, MAX96701A_REG_PD, reg_val);
             return -RET_ERROR; // Indicate failure
         }
-    }
-
-    /* Check Device ID (0x1E) */
-    ret = max_read_reg_check(bus_num, serial_addr,
-                                MAX96701A_REG_DEVICE_ID, 0xFF, MAX96701A_DEV_ID, 2);
-    if (ret < 0) {
-        cam_err("serializer%d i2c%d@0x%02x check id failed, expected 0x%02x got 0x%02x\n",
-            port, bus_num, serial_addr, MAX96701A_DEV_ID, (uint8_t)camera_i2c_read_reg8_data8(bus_num, serial_addr, MAX96701A_REG_DEVICE_ID));
-        return ret;
     }
 
     /* Write initial settings */

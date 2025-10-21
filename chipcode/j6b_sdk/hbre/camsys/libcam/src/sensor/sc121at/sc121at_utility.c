@@ -114,7 +114,6 @@ static int32_t sensor_config_index_trig_shutter_mode(sensor_info_t *sensor_info)
     uint8_t sensor_addr = sensor_info->sensor_addr & SHIFT_8BIT;
     deserial_info_t *deserial_if = sensor_info->deserial_info;
     maxdes_ops_t *maxops = NULL;
-    int32_t ser_trig_mfp; // MFP pin on serializer for trigger
     uint8_t gpio_id = sensor_info->deserial_port; // Assuming deserial_port maps to a GPIO on deserializer
     uint8_t serial_addr = sensor_info->serial_addr & SHIFT_8BIT;
 
@@ -131,22 +130,10 @@ static int32_t sensor_config_index_trig_shutter_mode(sensor_info_t *sensor_info)
             return -1;
         }
 
-        ser_trig_mfp = vin_sensor_emode_parse(sensor_info, 'T'); // Get trigger MFP from emode config
-        if (ser_trig_mfp < 0) {
-            vin_err("sensor_mode_parse trig pin fail\n");
-            return ser_trig_mfp;
-        }
-
         // Configure deserializer MFP for TX_GMSL (output) and serializer MFP for RX_GMSL (input)
         ret = maxops->mfp_cfg(deserial_if, GPIO_TX_GMSL, gpio_id, sensor_info->deserial_port);
         if (ret < 0) {
             vin_err("%s deserializer MFP trig config fail!!!\n", deserial_if->deserial_name);
-            return ret;
-        }
-        ret = max_serial_mfp_config(sensor_info->bus_num, serial_addr,
-                    ser_trig_mfp, GPIO_RX_GMSL, gpio_id);
-        if (ret < 0) {
-            vin_err("serial MFP config fail\n");
             return ret;
         }
     }
