@@ -1,5 +1,3 @@
 # A sample buildfile for mkqnx6fsimg
 [num_sectors=256]
 [sector_size=4096]
-
-#[uid=0 gid=0 perms=755] /intrinsic_calib.bin=/home/lkh6kor/mnt/ws/chipcode/j6b_sdk/device/horizon/j6/buildfile/MPC4_OneBoxIntrinsicCalibrtion.bin
