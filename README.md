@@ -33,6 +33,13 @@ Compile in devcontainer and build SW from root
 ./build.sh -P ppj_fvg4
 ```
 
+#### Build DV_TEST variant
+To build DV_TEST variant add option **-d true** to the build commands. Refer below as example
+
+```
+./build.sh -P ppj_fvg4 -d true
+```
+
 #### cpj_nissan variant
 Compile in devcontainer and build SW from root
 

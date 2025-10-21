@@ -19,7 +19,7 @@ WHITELISTED_SLOG_ERRORS = [
                             # whitelist from smoke test
                             ]
 
-NETWORKD_ADAPTERS = ["dwceqos0"]
+NETWORKD_ADAPTERS = ["dwceqos0", "dwceqos1"]
 CPU_CORES_COUNT = 6
 CPU_TYPE = "Cortex-A55"
 CPU_CORE_SPEED = "2000MHz"

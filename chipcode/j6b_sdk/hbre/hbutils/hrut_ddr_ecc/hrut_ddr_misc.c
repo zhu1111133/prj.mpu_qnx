@@ -160,8 +160,12 @@ int main(int argc, char **argv)
 	size_t argv_len;
 
 	ddr_para_fd = open(PARTNAME,
+#if defined(__QNX__) && defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			  (unsigned int)O_RDWR);
+#else
 			  (unsigned int)O_RDWR | (unsigned int)O_SYNC);
+#endif
 	if (ddr_para_fd < 0) {
 		printf("Error: open %s fail\n", PARTNAME);
 		return -1;
