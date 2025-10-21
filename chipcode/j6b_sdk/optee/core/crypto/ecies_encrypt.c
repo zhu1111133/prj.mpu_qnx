@@ -62,9 +62,9 @@ TEE_Result optee_hsm_ecies_encrypt(struct ecies_ctx *ctx)
     if (res != TEE_SUCCESS_D) {
         printf("Error: ECIES encryption failed with result 0x%x.\n", res);
         if (res == TEE_ERROR_SHORT_BUFFER_D) {
-            printf("  Required buffer size: %u bytes.\n", ctx->dstlen);
+            printf("  Required buffer size: %u bytes.\n", *ctx->dstlen);
         }
-        return EXIT_FAILURE_D;
+        return EXIT_FAILURE;
     }
     //EMSG("\nECIES encryption successful!\n");
     //EMSG("Original plaintext length: %u bytes\n", ctx.srclen);
