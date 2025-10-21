@@ -25,7 +25,7 @@ struct ecies_ctx ctx = {0};
 #define TEE_SUCCESS_D                         0x00000000
 #define TEE_ERROR_SHORT_BUFFER_D              0xFFFF0010
 
-TEE_Result optee_hsm_ecies_encrypt() 
+TEE_Result optee_hsm_ecies_encrypt(struct ecies_ctx *ctx) 
 {
     TEE_Result res = TEE_ERROR_GENERIC;
     const uint32_t HSM_PUBLIC_KEY_ID = CryptoConf_CryptoKey_ECCP256_RBSA_KEY; // KeyID from KeyImage for ECC256
@@ -39,6 +39,7 @@ TEE_Result optee_hsm_ecies_encrypt()
     const size_t MAX_CIPHERTEXT_SIZE = 97 + plaintext_len;
     uint8_t ciphertext_buf[MAX_CIPHERTEXT_SIZE];
     uint32_t ciphertext_len = sizeof(ciphertext_buf);
+    uint32_t ciphertext_max_len = ciphertext_len;
     uint8_t kdf_share_info[] = "Abcd";
     uint8_t hmac_share_info[] = "Abcd";
     ctx.flag = 0;
@@ -78,6 +79,6 @@ TEE_Result optee_hsm_ecies_encrypt()
     }
     //EMSG("\n");
     return res;
-    
+
 }
 
