@@ -42,7 +42,6 @@ steps:
       VARIANT: ${{ parameters.VARIANT }}
       ITEM_PATTERN: "**/compiler_warning_boschadpter.log"
 
-
 - bash: |
     set -eo pipefail
     echo Compiler warnings full report for variant_${{ parameters.VARIANT.name }}
@@ -54,14 +53,16 @@ steps:
 - ${{ if eq(parameters.VARIANT.compiler_warnings.splunk_upload, true) }}:
   - template: ../../utils/splunk_hec_uploader.yml
     parameters:
+      condition: "or(eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.Reason'], 'Schedule'))"
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
-      csv_paths: "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compiler_warnings_greenhills.csv"
+      csv_paths: "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compiler_warnings_qcc.csv"
       index: "mpc4_hw_bsw"
       source_type: "compiler"
-      oem: "__DEFAULT__"
-      variant: "ppj_fvg4"
+      oem: ${{ parameters.VARIANT.qac.splunk_oem }}
+      variant: ${{ parameters.VARIANT.qac.splunk_variant }}
       release: "nightly"
-      custom_fields: "{\"repositoryurl\": \"$(Build.Repository.Uri)\", \"commitid\": \"$(Build.SourceVersion)\"}"
+      custom_fields: >
+        {\"repositoryurl\": \"$(Build.Repository.Uri)\", \"commitid\": \"$(Build.SourceVersion)\"}
 
 - template: ../../utils/publish_artifacts.yml
   parameters:
