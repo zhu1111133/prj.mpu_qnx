@@ -25,6 +25,7 @@
 #define TEE_ALG_SHA256_D                      0x50000004
 #define TEE_SUCCESS_D                         0x00000000
 #define TEE_ERROR_SHORT_BUFFER_D              0xFFFF0010
+#define EXIT_FAILURE_D                        1
 
 TEE_Result optee_hsm_ecies_encrypt(struct ecies_ctx *ctx) 
 {
@@ -33,7 +34,6 @@ TEE_Result optee_hsm_ecies_encrypt(struct ecies_ctx *ctx)
     const char *plaintext_str = "Hello, lets try to encrypt you";
     uint8_t plaintext_buf[100];
     size_t plaintext_len = strlen(plaintext_str);
-    memcpy(plaintext_buf, plaintext_str, plaintext_len);
     // 1 byte (0x04) + 32 bytes (Ephemeral X) + 32 bytes (Ephemeral Y)
     // + Data_Length + 32 bytes (MAC for SHA256)
     // Total approx: 65 bytes + plaintext_len + 32 bytes = 97 + plaintext_len
@@ -43,6 +43,8 @@ TEE_Result optee_hsm_ecies_encrypt(struct ecies_ctx *ctx)
     uint32_t ciphertext_max_len = ciphertext_len;
     uint8_t kdf_share_info[] = "Abcd";
     uint8_t hmac_share_info[] = "Abcd";
+    memcpy(plaintext_buf, plaintext_str, plaintext_len);
+    
     ctx->flag = 0;
     ctx->algo = TEE_ALG_ECIES_P256;
     ctx->keyid = HSM_PUBLIC_KEY_ID;
@@ -64,7 +66,7 @@ TEE_Result optee_hsm_ecies_encrypt(struct ecies_ctx *ctx)
         if (res == TEE_ERROR_SHORT_BUFFER_D) {
             printf("  Required buffer size: %u bytes.\n", *ctx->dstlen);
         }
-        return EXIT_FAILURE;
+        return EXIT_FAILURE_D;
     }
     //EMSG("\nECIES encryption successful!\n");
     //EMSG("Original plaintext length: %u bytes\n", ctx.srclen);
