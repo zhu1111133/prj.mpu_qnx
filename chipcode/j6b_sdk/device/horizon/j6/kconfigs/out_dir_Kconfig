@@ -75,6 +75,11 @@ config DEPLOY_ASW_DIR
 	string "asw output dir" if ADVANCE
 	default "${TARGET_DEPLOY_DIR}/app"
 
+config DEPLOY_CALIB_DIR
+	string
+	string "calib output dir" if ADVANCE
+	default "${TARGET_DEPLOY_DIR}/calib"	
+
 config DEPLOY_BSW_DIR
 	string
 	string "bsw output dir" if ADVANCE
