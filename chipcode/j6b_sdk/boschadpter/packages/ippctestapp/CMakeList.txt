@@ -44,12 +44,5 @@ set(INSTALL_PATH ".")
 message(STATUS ">>>> INSTALL_PATH:                     ${INSTALL_PATH}")
 message(STATUS ">>>> CUSTOMER_VARIANT:                 ${CUSTOMER_VARIANT}")
 
-# if(${CUSTOMER_VARIANT} STREQUAL "jetour" )
-
 add_subdirectory(${ROOT_PROJECT_PATH}/system/ippctestapp ippctestapp)
 
-# elseif(${CUSTOMER_VARIANT} STREQUAL "bjev")
-
-# add_subdirectory(${ROOT_PROJECT_PATH}/system/ippc_testapp ippc_testapp)
-
-# endif()
