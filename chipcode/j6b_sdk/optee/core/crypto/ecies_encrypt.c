@@ -12,14 +12,14 @@
  #include <crypto/crypto.h>
  #include <crypto/crypto_impl.h>
  #include <kernel/panic.h>
- #include <stdlib.h>
  #include <string.h>
  #include <utee_defines.h>
  #include <hsm_crypto_drv.h>
  #include <tee_api_defines_extensions.h>
+ #include <stdlib.h>
 
 
-struct ecies_ctx ctx = {0};
+//struct ecies_ctx ctx = {0};
 #define CryptoConf_CryptoKey_ECCP256_RBSA_KEY 0x12345678
 #define TEE_ALG_SHA256_D                      0x50000004
 #define TEE_SUCCESS_D                         0x00000000
@@ -42,26 +42,26 @@ TEE_Result optee_hsm_ecies_encrypt(struct ecies_ctx *ctx)
     uint32_t ciphertext_max_len = ciphertext_len;
     uint8_t kdf_share_info[] = "Abcd";
     uint8_t hmac_share_info[] = "Abcd";
-    ctx.flag = 0;
-    ctx.algo = TEE_ALG_ECIES_P256;
-    ctx.keyid = HSM_PUBLIC_KEY_ID;
-    ctx.kdf_hash_mode = TEE_ALG_SHA256_D;
-    ctx.hmac_hash_mode = TEE_ALG_SHA256_D;
-    ctx.hmac_key_len = 32;
-    ctx.kdf_share_info_data = kdf_share_info;
-    ctx.kdf_share_info_len = sizeof(kdf_share_info) - 1;
-    ctx.hmac_share_info_data = hmac_share_info;
-    ctx.hmac_share_info_len = sizeof(hmac_share_info) - 1; 
-    ctx.src = plaintext_buf;
-    ctx.srclen = (uint32_t)plaintext_len;
-    ctx.dst = ciphertext_buf;
-    ctx.dstlen = &ciphertext_max_len;
+    ctx->flag = 0;
+    ctx->algo = TEE_ALG_ECIES_P256;
+    ctx->keyid = HSM_PUBLIC_KEY_ID;
+    ctx->kdf_hash_mode = TEE_ALG_SHA256_D;
+    ctx->hmac_hash_mode = TEE_ALG_SHA256_D;
+    ctx->hmac_key_len = 32;
+    ctx->kdf_share_info_data = kdf_share_info;
+    ctx->kdf_share_info_len = sizeof(kdf_share_info) - 1;
+    ctx->hmac_share_info_data = hmac_share_info;
+    ctx->hmac_share_info_len = sizeof(hmac_share_info) - 1; 
+    ctx->src = plaintext_buf;
+    ctx->srclen = (uint32_t)plaintext_len;
+    ctx->dst = ciphertext_buf;
+    ctx->dstlen = &ciphertext_max_len;
     //EMSG("Starting ECIES encryption with HSM Key ID 0x%x...\n", HSM_PUBLIC_KEY_ID);
     res = hsm_ecies_encrypt(&ctx);
     if (res != TEE_SUCCESS_D) {
         printf("Error: ECIES encryption failed with result 0x%x.\n", res);
         if (res == TEE_ERROR_SHORT_BUFFER_D) {
-            printf("  Required buffer size: %u bytes.\n", ctx.dstlen);
+            printf("  Required buffer size: %u bytes.\n", ctx->dstlen);
         }
         return EXIT_FAILURE;
     }
