@@ -6,7 +6,7 @@
 		"ota_is_update": false,
 		"part_type": "PERMANENT",
 		"no_img": true,
-		"size": "63m"
+		"size": "64m"
 	},
 	"userdata_starfish_common": {
 		"components":[],
