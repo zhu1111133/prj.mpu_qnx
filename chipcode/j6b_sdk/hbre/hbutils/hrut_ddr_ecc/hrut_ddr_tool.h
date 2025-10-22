@@ -19,7 +19,13 @@
 #endif
 
 #ifdef __QNX__
+	#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+		#define PARTNAME "/userdata/block/platform/by-name/noota"
+		#define QUICKBOOT_OFFSET	(0x20000)
+		#define WRITE_SIZE		(64U * 1024U)
+	#else
 #define PARTNAME		"/userdata/block/platform/by-name/quickboot"
+	#endif
 #endif
 
 #define OFFSET_ECC_MODE				0

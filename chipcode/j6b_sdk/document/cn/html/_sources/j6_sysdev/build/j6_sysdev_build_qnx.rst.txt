@@ -916,6 +916,8 @@ Camera sensor驱动            /usr/hobot/lib/sensor
 
     ${TAG_NAME} ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S')
 
+    ${SW_version} $(date '+%Y%m%d-%H%M%S')
+
 只需要在配置文件中对相关环境变量赋值即可，如在j6b_release_defconfig中赋值：
 
 
