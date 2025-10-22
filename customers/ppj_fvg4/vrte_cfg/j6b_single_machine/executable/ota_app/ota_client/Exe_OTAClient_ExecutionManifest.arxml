@@ -22,8 +22,9 @@
                   <REPORTING-BEHAVIOR>REPORTS-EXECUTION-STATE</REPORTING-BEHAVIOR>
                   <ROOT-SW-COMPONENT-PROTOTYPE>
                     <SHORT-NAME>Exe_Ota_App_RootSwComponent</SHORT-NAME>
-                    <APPLICATION-TYPE-TREF DEST="COMPOSITION-SW-COMPONENT-TYPE">/SwComponentTypes/Otaclient</APPLICATION-TYPE-TREF>
+                    <APPLICATION-TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/RB/Otaclient/Otaclient</APPLICATION-TYPE-TREF>
                   </ROOT-SW-COMPONENT-PROTOTYPE>
+                  <VERSION>1.0.0-0</VERSION>
                 </EXECUTABLE>
               </ELEMENTS>
             </AR-PACKAGE>
@@ -45,7 +46,6 @@
                     <SDGS>
                       <SDG GID="VRTE">
                         <SD GID="uid">0</SD>
-                        <SD GID="gid">0</SD>
                       </SDG>
                     </SDGS>
                   </ADMIN-DATA>
@@ -91,10 +91,10 @@
               <SHORT-NAME>ProcessToMachineMappings</SHORT-NAME>
               <ELEMENTS>
                 <PROCESS-TO-MACHINE-MAPPING-SET>
-                  <SHORT-NAME>Exe_Diag_App_ExecutionManifest_ProcessToMachineMappingSet</SHORT-NAME>
+                  <SHORT-NAME>Exe_Ota_App_ExecutionManifest_ProcessToMachineMappingSet</SHORT-NAME>
                   <PROCESS-TO-MACHINE-MAPPINGS>
                     <PROCESS-TO-MACHINE-MAPPING>
-                      <SHORT-NAME>Proc_Exe_Diag_App_FlexibleSafety_Mapping</SHORT-NAME>
+                      <SHORT-NAME>Proc_Exe_Ota_App_FlexibleSafety_Mapping</SHORT-NAME>
                       <MACHINE-REF DEST="MACHINE">/RB/VRTE/Machines/FlexibleSafety</MACHINE-REF>
                       <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_OTAClient</PROCESS-REF>
                     </PROCESS-TO-MACHINE-MAPPING>
