@@ -14,9 +14,11 @@
  #include <kernel/panic.h>
  #include <string.h>
  #include <utee_defines.h>
+ #include <drvcrypt.h>
  #include <hsm_crypto_drv.h>
  #include <stdlib.h>
  #include <tee_api_defines_extensions.h>
+ 
  
 
 
@@ -68,16 +70,17 @@ TEE_Result optee_hsm_ecies_encrypt(struct ecies_ctx *ctx)
         }
         return EXIT_FAILURE_D;
     }
-    //EMSG("\nECIES encryption successful!\n");
+    return TEE_SUCCESS_D ;
+    EMSG("\nECIES encryption successful!\n");
     //EMSG("Original plaintext length: %u bytes\n", ctx.srclen);
-    //EMSG("Ciphertext length: %u bytes\n", ctx.dstlen);
+    //EMSG("Ciphertext length: %u bytes\n", *ctx->dstlen);
     //EMSG("Ciphertext (hex):\n");
     for (size_t i = 0; i < *ctx->dstlen; i++) {
-      //  EMSG("%02x", ctx.dst[i]);
+        EMSG("%02x", ctx->dst[i]);
         if ((i + 1) % 32 == 0) {
-        //    EMSG("\n");
+            EMSG("\n");
         } else if ((i + 1) % 4 == 0) {
-          //  EMSG(" ");
+            EMSG(" ");
         }
     }
     //EMSG("\n");
