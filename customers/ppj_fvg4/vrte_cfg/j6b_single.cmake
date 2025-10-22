@@ -357,6 +357,19 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
         DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/ota_app/ota_client/etc/ecu-cfg"
         OPTIONAL
     )
+
+      install(FILES
+        ${FLATCFG_DIR}/libaradiag_proc_exe_ota_app__prp_class1_SWCL_flatcfg.bin
+        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/ota_app/ota_client/etc/ecu-cfg"
+        OPTIONAL
+    )
+
+    install(FILES
+        ${FLATCFG_DIR}/comclient_proc_exe_ota_app__prp_class1_SWCL_flatcfg.bin
+        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/ota_app/ota_client/etc/ecu-cfg"
+        OPTIONAL
+    )
+
 	
     # ================================
     # pkgmanager
