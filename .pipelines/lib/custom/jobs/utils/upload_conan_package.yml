@@ -17,8 +17,9 @@ parameters:
 steps:
   - script: |
       set -eo pipefail
+      echo "Activate Conan 1 environment"
+      source /opt/python/conan1/bin/activate
       PACKAGE_INFO=$(conan inspect ${{ parameters.CONANFILE_PATH }} --format=json | jq -r '"\(.name)/\(.version)@\(.user)/\(.channel)"')
       echo "$PACKAGE_INFO"
-      uv run --python /opt/python/conan1/bin/python -m conan --version
-      uv run --python /opt/python/conan1/bin/python -m conan upload "$PACKAGE_INFO" --remote=${{ parameters.CONAN_REMOTE }} --all --confirm
+      conan upload "$PACKAGE_INFO" --remote=${{ parameters.CONAN_REMOTE }} --all --confirm
     displayName: 'Upload conan package from conanfile'
