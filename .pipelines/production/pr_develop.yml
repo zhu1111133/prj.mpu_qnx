@@ -100,6 +100,16 @@ parameters:
           pool: default_pool
           unittest_variants: ["ut_gcc"]
           artifactory_upload: false
+        coverage:
+          enabled: true
+          setup_env: ../../../custom/jobs/coverage/setup_env_coverage.yml
+          docker_image: default_image
+          pool: default_pool
+          coverage_variants: ["coco_gcc"]
+          splunk_upload: false
+          splunk_variant: "ppj_fvg4"
+          splunk_oem: "Platform"
+          artifactory_upload: false
 
 stages:
 - ${{ each variant in parameters.VARIANTS }}:
@@ -112,7 +122,9 @@ stages:
   - template: ../lib/custom/stages/unittest/unittest.yml
     parameters:
       VARIANT: ${{ variant }}
-
+  - template: ../lib/custom/stages/coverage/coverage.yml
+    parameters:
+      VARIANT: ${{ variant }} 
 # - template: ../lib/custom/stages/taco/taco.yml
 #   parameters:
 #     publish_needs: false
