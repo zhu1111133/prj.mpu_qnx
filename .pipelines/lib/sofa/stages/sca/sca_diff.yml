@@ -80,6 +80,7 @@ stages:
   - ${{ each qac_variant in parameters.VARIANT.qac.qac_variants }}:
     - job: qac_diff_${{ qac_variant }}
       displayName: Helix QAC diff check for ${{ qac_variant }}
+      timeoutInMinutes: 120
       pool:
         name: $(default_pool)
       workspace:
