@@ -1712,7 +1712,7 @@
                               <SHORT-NAME>FlexibleSafety_MD_NetworkEndpoint</SHORT-NAME>
                               <NETWORK-ENDPOINT-ADDRESSES>
                                 <IPV-4-CONFIGURATION>
-                                  <IPV-4-ADDRESS>10.44.0.28</IPV-4-ADDRESS>
+                                  <IPV-4-ADDRESS>192.168.62.11</IPV-4-ADDRESS>
                                   <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
                                   <NETWORK-MASK>255.255.255.0</NETWORK-MASK>
                                 </IPV-4-CONFIGURATION>
@@ -1731,6 +1731,10 @@
                               <PRIORITY>1</PRIORITY>
                             </NETWORK-ENDPOINT>
                           </NETWORK-ENDPOINTS>
+                          <VLAN>
+                            <SHORT-NAME>VlanConfig_62</SHORT-NAME>
+                            <VLAN-IDENTIFIER>62</VLAN-IDENTIFIER>
+                          </VLAN>
                         </ETHERNET-PHYSICAL-CHANNEL>
                       </PHYSICAL-CHANNELS>
                     </ETHERNET-CLUSTER-CONDITIONAL>
