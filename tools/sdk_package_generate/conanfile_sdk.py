@@ -74,7 +74,9 @@ class J6BSDKConanfile(ConanFile):
             "avformat",
             "avcodec",
             "avutil",
-            "multimedia"
+            "multimedia",
+            "rpmsg",
+            "vdsp"
         ]
 
         self.cpp_info.sharedlinkflags = ["-Wl,-unresolved-symbols=ignore-in-shared-libs"]
