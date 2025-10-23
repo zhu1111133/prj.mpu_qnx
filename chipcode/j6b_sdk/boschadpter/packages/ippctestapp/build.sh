@@ -61,19 +61,21 @@ function install_package()
 #     fi
 # }
 
-function make_deb() {
-	local DEB_TYPE=$1
-	local TARGET_DIR="${OUT_DIR}/${TARGET_COMP_NAME}_${DEB_TYPE}"
 
-	mkdir -p ${TARGET_DIR}${TARGET_COMP_DIR}
-	cp -rf ${OUT_DIR}/_bin_linux_ubuntu_${RB_TARGET_ARCHITECTURE}${TARGET_COMP_DIR}/* ${TARGET_DIR}${TARGET_COMP_DIR}
 
-	mk_deb_package.py --name ${TARGET_COMP_NAME} \
-                --pkg_type ${DEB_TYPE} \
-                --control ${OUT_DIR}/DEBIAN/control \
-                --ori_dir ${TARGET_DIR} \
-                --out_dir ${PRODUCT_DEB_DIR}
-}
+# function make_deb() {
+# 	local DEB_TYPE=$1
+# 	local TARGET_DIR="${OUT_DIR}/${TARGET_COMP_NAME}_${DEB_TYPE}"
+
+# 	mkdir -p ${TARGET_DIR}${TARGET_COMP_DIR}
+# 	cp -rf ${OUT_DIR}/_bin_linux_ubuntu_${RB_TARGET_ARCHITECTURE}${TARGET_COMP_DIR}/* ${TARGET_DIR}${TARGET_COMP_DIR}
+
+# 	mk_deb_package.py --name ${TARGET_COMP_NAME} \
+#                 --pkg_type ${DEB_TYPE} \
+#                 --control ${OUT_DIR}/DEBIAN/control \
+#                 --ori_dir ${TARGET_DIR} \
+#                 --out_dir ${PRODUCT_DEB_DIR}
+# }
 
 function post_build() {
 	echo "Start install IPPCTESTAPP"
@@ -84,12 +86,27 @@ function post_build() {
     MODULE_RUNTIME_DIR="${OUT_DIR}/${MODULE_NAME}_runtime"
     MODULE_DEV_DIR="${OUT_DIR}/${MODULE_NAME}_dev"
 
+
+
     if [ "${HB_PKG_VRTE_RUNTIME_DEB}" == "y" ]; then
         mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/ippctestapp/bin"
         mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/ippctestapp/etc"
 
+        echo "$OUT_DIR"
+        echo "$VRTEB_ARCH"
+        echo "$MODULE_RUNTIME_DIR"
+        # --- Common source path for ippctestapp binaries ---
+        SRC_BIN_DIR="${OUT_DIR}/_bin_${VRTEB_ARCH}/opt/app/ippctestapp/bin"
+
+        # Copy binaries only if they exist
+        if [ -d "$SRC_BIN_DIR" ]; then
+            cp -rf "${SRC_BIN_DIR}/"* "${MODULE_RUNTIME_DIR}/opt/app/ippctestapp/bin/"
+        else
+            echo "Warning: ${SRC_BIN_DIR} not found — skipping binary copy for runtime."
+        fi
+
         # Copy binaries
-        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/ippctestapp/bin/"* "${MODULE_RUNTIME_DIR}/opt/app/ippctestapp/bin"
+        # cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/ippctestapp/bin/"* "${MODULE_RUNTIME_DIR}/opt/app/ippctestapp/bin"
 
         mk_deb_package.py --name "${MODULE_NAME}" \
                 --pkg_type runtime \
@@ -98,33 +115,29 @@ function post_build() {
                 --out_dir "${PRODUCT_DEB_DIR}"
     fi
 
-    if [ "${HB_PKG_VRTE_DEV_DEB}" == "y" ]; then
-        mkdir -p "${MODULE_DEV_DIR}/opt/app/ippctestapp/bin"
-        mkdir -p "${MODULE_DEV_DIR}/opt/app/ippctestapp/etc"
+    # if [ "${HB_PKG_VRTE_DEV_DEB}" == "y" ]; then
+    #     mkdir -p "${MODULE_DEV_DIR}/opt/app/ippctestapp/bin"
+    #     mkdir -p "${MODULE_DEV_DIR}/opt/app/ippctestapp/etc"
 
-        # Copy binaries
-        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/ippctestapp/bin/"* "${MODULE_DEV_DIR}/opt/app/ippctestapp/bin"
+    #     # --- Common source path for ippctestapp binaries ---
+    #     #SRC_BIN_DIR="${OUT_DIR}/ippctestapp_dev/opt/app/ippctestapp/bin"
+        
+    #     # Copy binaries only if they exist
+    #     if [ -d "$SRC_BIN_DIR" ]; then
+    #         cp -rf "${SRC_BIN_DIR}/"* "${MODULE_RUNTIME_DIR}/opt/app/ippctestapp/bin/"
+    #     else
+    #         echo "Warning: ${SRC_BIN_DIR} not found — skipping binary copy for dev."
+    #     fi
+    #     # Copy binaries
+    #     # cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/ippctestapp/bin/"* "${MODULE_DEV_DIR}/opt/app/ippctestapp/bin"
 
-        mk_deb_package.py --name "${MODULE_NAME}" \
-                --pkg_type dev \
-                --control "${OUT_DIR}/DEBIAN/control" \
-                --ori_dir "${MODULE_DEV_DIR}" \
-                --out_dir "${PRODUCT_DEB_DIR}"
-    fi
+    #     mk_deb_package.py --name "${MODULE_NAME}" \
+    #             --pkg_type dev \
+    #             --control "${OUT_DIR}/DEBIAN/control" \
+    #             --ori_dir "${MODULE_DEV_DIR}" \
+    #             --out_dir "${PRODUCT_DEB_DIR}"
+    # fi
 }
-
-
-# function install_service() {
-# 	echo "Install service files ..."
-
-# 	SRC_DIR=`pwd`
-
-# 	echo "PRODUCT_DEB_DIR: ${PRODUCT_DEB_DIR}"
-# 	export MODULE_NAME="ippctestapp"
-
-# 	make_deb "runtime"
-# 	make_deb "dev"
-# }
 
 function build_all()
 {
@@ -133,14 +146,14 @@ function build_all()
 
 	export BUILD_OPTIONS="-experimental"
 
-	echo "ROOT_PROJECT_PATH: ${ROOT_PROJECT_PATH}"
+	#echo "ROOT_PROJECT_PATH: ${ROOT_PROJECT_PATH}"
 
 	set -e -o pipefail
 
-	vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a $VRTEB_ARCH --cb
+	vrteb.sh install -o "$OUT_DIR" -s "$(pwd)" $BUILD_OPTIONS -a "$VRTEB_ARCH"
 
 	if [ $? -eq 0 ]; then
-       install_package
+      install_package
     fi
 }
 
@@ -159,7 +172,6 @@ if [ "$cmd" = "clean" ]; then
 elif [ "$cmd" = "all" ]; then
 	echo "Start to build"
 	build_all
-	# install_service
 	post_build
 else
 	echo "Nothing happended"

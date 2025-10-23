@@ -23,13 +23,13 @@ void ippc_error_handler(const EIppcError f_errorid,
     printf("IPPC error! Error ID: %u Ptr: 0x%zx 0x%zx\n", f_errorid, (size_t)f_error_ptr_00, (size_t)f_error_ptr_01);
 }
 
-int main(void) {
-    printf("IPPC_CFG_RMPC_PORTID_MPC_TESTAPP_MCU_TO_MPU_RECEIVER_RBDYMPURECEIVER: %d\n", IPPC_CFG_RMPC_PORTID_MPC_TESTAPP_MCU_TO_MPU_RECEIVER_RBDYMPURECEIVER);
+// int main(void) {
+//     printf("IPPC_CFG_RMPC_PORTID_MPC_TESTAPP_MCU_TO_MPU_RECEIVER_RBDYMPURECEIVER: %d\n", IPPC_CFG_RMPC_PORTID_MPC_TESTAPP_MCU_TO_MPU_RECEIVER_RBDYMPURECEIVER);
 
-#if (defined(__clang__) || defined(__QNX__))
-    SIppcRegistry registry;
-    ippc_cfg_mpc_attach_registry(&registry);
-#endif
+// #if (defined(__clang__) || defined(__QNX__))
+//     SIppcRegistry registry;
+//     ippc_cfg_mpc_attach_registry(&registry);
+// #endif
 
-    return 0;
-}
+//     return 0;
+// }

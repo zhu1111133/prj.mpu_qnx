@@ -35,9 +35,9 @@
 #include "ippc/ippc_sender.h"
 #include "ippc/ippc_status.h"
 
-#if defined(__QNX__) || defined(__linux__)
+// #if defined(__QNX__) || defined(__linux__)
 #include "ippc_shm/ippc_shm_sync.h"
-#endif
+// #endif
 
 //! Enum used to define memory mapping used by a registry.
 typedef enum
@@ -61,10 +61,10 @@ typedef struct
     SIppcRegistryMeta*  m_meta;
     //! Pointer towards registry entries
     SIppcRegistryEntry* m_entries;
-#if defined(__QNX__) || defined(__linux__)
+// #if defined(__QNX__) || defined(__linux__)
     //! Pointer towards semaphores. Only applicable for POSIX systems and shared memory object registries.
     SIppcSync*          m_syncs;
-#endif
+// #endif
     //! Address translation pointer. Only used for POSIX shared memory files.
     uint8_t*            m_addrtr_ptr;
     //! File descriptor. Only used for POSIX shared memory registries.
@@ -177,7 +177,7 @@ EIppcStatus ippc_registry_receiver_attach(const SIppcRegistry* const f_registry,
 EIppcStatus ippc_registry_observer_attach(const SIppcRegistry* const f_registry,
                                                 SIppcObserver* const f_observer,
                                                       const uint32_t f_id);
-#if defined(__QNX__) || defined(__linux__)
+// #if defined(__QNX__) || defined(__linux__)
 //! Attach a sync object pointer to a sync object in a shared memory registry.
 //! This function is only available on Linux or QNX and is only usable for shared memory registries.
 //! @param f_registry Pointer to the registry struct
@@ -187,5 +187,5 @@ EIppcStatus ippc_registry_observer_attach(const SIppcRegistry* const f_registry,
 EIppcStatus ippc_registry_sync_attach(const SIppcRegistry* const f_registry,
                                                SIppcSync** const f_sync,
                                                   const uint32_t f_id);
-#endif //defined(__QNX__) || defined(__linux__)
+// #endif //defined(__QNX__) || defined(__linux__)
 #endif //IPPC_REGISTRY_H

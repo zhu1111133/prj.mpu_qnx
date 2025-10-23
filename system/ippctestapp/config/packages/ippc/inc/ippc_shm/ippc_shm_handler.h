@@ -93,7 +93,7 @@ EIppcStatus ippc_shm_handler_init_baremetal(SIppcShmHandler* const f_handler,
                                                        void* const f_ptr,
                                                       const size_t f_size,
                                                     const uint32_t f_entry_count);
-#ifdef __QNX__
+// #ifdef __QNX__
 //! Function used to initialize buffer meta data and then create an empty registry in the shared memory.
 //! Registries and shared memories created by this function use physical memory address translation.
 //! The address translation used by this function relies on QNX APIs and as such is only available on QNX.
@@ -110,7 +110,7 @@ EIppcStatus ippc_shm_handler_init_physical(SIppcShmHandler* const f_handler,
                                                      const size_t f_size,
                                                    const uint32_t f_entry_count,
                                              const IPPC_XARCH_PTR f_offset);
-#endif
+// #endif
 
 //! Function used to create a port system via the shared memory allocator.
 //! @param f_handler Pointer to the shared memory handler struct
@@ -125,7 +125,7 @@ EIppcStatus ippc_shm_handler_create(SIppcShmHandler* const f_handler,
                                             const uint32_t f_chunk_count,
                                             const uint32_t f_receiver_count);
 
-#if defined(__QNX__) || defined(__linux__)
+// #if defined(__QNX__) || defined(__linux__)
 //! Function used to create synchronization objects via the shared memory allocator.
 //! This function can only be called once with the correct amount of sync objects. Successive calls shall fail!
 //! This function is only available on POSIX systems and can only be used on a shared memory based registry.
@@ -134,6 +134,6 @@ EIppcStatus ippc_shm_handler_create(SIppcShmHandler* const f_handler,
 //! @return Returns E_IPPC_OK if the port system was created successfully, E_IPPC_FAIL otherwise.
 EIppcStatus ippc_shm_handler_create_sync(SIppcShmHandler* const f_handler,
                                                  const uint32_t f_sync_count);
-#endif //defined(__QNX__) || defined(__linux__)
+// #endif //defined(__QNX__) || defined(__linux__)
 
 #endif //IPPC_SHM_HANDLER_H

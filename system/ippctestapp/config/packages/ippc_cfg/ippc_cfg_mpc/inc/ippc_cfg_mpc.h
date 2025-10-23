@@ -26,10 +26,9 @@ extern "C" {
 
 #include "ippc_registry/ippc_registry.h"
 
-#if defined(__ghs__) || defined(__clang__) || defined(RBA_VECU_ENABLED)
 // only accessible from RTAOS R5
-extern SIppcRegistry g_ippc_cfg_registry_mpc;
-#endif
+// SIppcRegistry g_ippc_cfg_registry_mpc;
+
 
 #ifdef __cplusplus
 } // extern "C"

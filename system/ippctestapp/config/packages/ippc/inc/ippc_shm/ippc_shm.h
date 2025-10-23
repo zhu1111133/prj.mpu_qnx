@@ -77,7 +77,7 @@ EIppcStatus ippc_shm_close_registry(SIppcRegistry* const f_registry);
 //! @return Returns E_IPPC_OK if the unlink was successful, E_IPPC_FAIL otherwise.
 EIppcStatus ippc_shm_unlink(const char* const f_shm);
 
-#ifdef __QNX__
+// #ifdef __QNX__
 //! Function used to create a new physical memory based registry
 //! This function is only available on QNX.
 //! @param f_handler Pointer to the shared memory handler struct
@@ -130,6 +130,6 @@ void* ippc_shm_map_physical(const IPPC_XARCH_PTR f_addr,
 //! @param f_size The size of the mapped physical memory
 //! @return Returns E_IPPC_OK if the unmap successful, E_IPPC_FAIL otherwise.
 EIppcStatus ippc_shm_munmap_physical(void* const f_addr, const size_t f_size);
-#endif //__QNX__
+// #endif //__QNX__
 
 #endif //IPPC_SHM_H

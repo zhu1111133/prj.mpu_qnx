@@ -138,9 +138,9 @@ EIppcStatus ippc_registry_attach(SIppcRegistry* const f_registry, SIppcRegistryM
         f_registry->m_fd_shm = -1;
         f_registry->m_addrtr = E_IPPC_ADDRTR_NONE;
         f_registry->m_addrtr_ptr = NULL;
-#if defined(__QNX__) || defined(__linux__)
+// #if defined(__QNX__) || defined(__linux__)
         f_registry->m_syncs = NULL;
-#endif
+// #endif
         status = E_IPPC_OK;
     }
     else
@@ -202,9 +202,9 @@ static EIppcStatus ippc_registry_check_duplicate_port(const SIppcRegistry* const
     return status;
 }
 
-#if defined(__QNX__)
+// #if defined(__QNX__)
 #include "ippc_shm/ippc_shm.h"
-#endif
+// #endif
 
 static void* ippc_registry_translate_address(const SIppcRegistry* const f_registry,
                                                    const IPPC_XARCH_PTR f_ptr,
@@ -213,23 +213,23 @@ static void* ippc_registry_translate_address(const SIppcRegistry* const f_regist
                                                 const EIppcCachingState f_caching)
 {
     void* result = NULL;
-#ifndef __QNX__
+// #ifndef __QNX__
     (void)f_size;
     (void)f_prot;
     (void)f_caching;
-#endif
+// #endif
 
     if (E_IPPC_ADDRTR_NONE == f_registry->m_addrtr)
     {
         // PRQA S 3212 1 # None of the casts are redundant in case the code is used on both 32 and 64 bit targets
         result = CAST_XAPTR_TO_PTR(void*, f_ptr);
     }
-#ifdef __QNX__
+// #ifdef __QNX__
     else if (E_IPPC_ADDRTR_PHYSICAL == f_registry->m_addrtr)
     {
         result = ippc_shm_map_physical(f_ptr, f_size, f_prot, f_caching);
     }
-#endif
+// #endif
     else if (E_IPPC_ADDRTR_SHMEM == f_registry->m_addrtr)
     {
         result = (void*)&f_registry->m_addrtr_ptr[f_ptr];
@@ -512,7 +512,7 @@ EIppcStatus ippc_registry_observer_attach(const SIppcRegistry* const f_registry,
     return status;
 }
 
-#if defined(__QNX__) || defined(__linux__)
+// #if defined(__QNX__) || defined(__linux__)
 EIppcStatus ippc_registry_sync_attach(const SIppcRegistry* const f_registry,
                                                SIppcSync** const f_sync,
                                                   const uint32_t f_id)
@@ -527,4 +527,4 @@ EIppcStatus ippc_registry_sync_attach(const SIppcRegistry* const f_registry,
 
     return status;
 }
-#endif
+// #endif

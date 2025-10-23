@@ -96,7 +96,7 @@ EIppcStatus ippc_shm_handler_init_baremetal(SIppcShmHandler* const f_handler,
                                         f_entry_count);
 }
 
-#ifdef __QNX__
+// #ifdef __QNX__
 EIppcStatus ippc_shm_handler_init_physical(SIppcShmHandler* const f_handler,
                                              SIppcRegistry* const f_registry,
                                                       void* const f_ptr,
@@ -113,7 +113,7 @@ EIppcStatus ippc_shm_handler_init_physical(SIppcShmHandler* const f_handler,
                                         f_registry,
                                         f_entry_count);
 }
-#endif
+// #endif
 
 EIppcStatus ippc_shm_handler_create(SIppcShmHandler* const f_handler,
                                             const uint32_t f_id,
@@ -214,7 +214,7 @@ EIppcStatus ippc_shm_handler_create(SIppcShmHandler* const f_handler,
     return status;
 }
 
-#if defined(__QNX__) || defined(__linux__)
+// #if defined(__QNX__) || defined(__linux__)
 EIppcStatus ippc_shm_handler_create_sync(SIppcShmHandler* const f_handler,
                                                  const uint32_t f_sync_count)
 {
@@ -263,4 +263,4 @@ EIppcStatus ippc_shm_handler_create_sync(SIppcShmHandler* const f_handler,
 
     return status;
 }
-#endif
+// #endif

@@ -52,12 +52,12 @@ extern void ippc_DCacheCleanInvByAddrPoC(const void* const f_ptr, const size_t f
 extern void ippc_DCacheInvByAddrPoC(void* const f_ptr, const size_t f_size);
 
 // #ifdef __ghs__
-#include "arm_ghs.h"
-static inline void IPPC_MEMORY_BARRIER(void)                            { __DMB(); }
-static inline void IPPC_SYNC_BARRIER(void)                              { __DSB(); }
+// #include "arm_ghs.h"
+// static inline void IPPC_MEMORY_BARRIER(void)                            { __DMB(); }
+// static inline void IPPC_SYNC_BARRIER(void)                              { __DSB(); }
 // #else
-// static inline void IPPC_MEMORY_BARRIER(void)                            { asm volatile("dmb sy"); }
-// static inline void IPPC_SYNC_BARRIER(void)                              { asm volatile("dsb sy"); }
+static inline void IPPC_MEMORY_BARRIER(void)                            { asm volatile("dmb sy": : : "memory"); }
+static inline void IPPC_SYNC_BARRIER(void)                              { asm volatile("dsb sy": : : "memory"); }
 // #endif //__ghs__
 static inline void IPPC_CACHE_CLEAN(const void* const f_ptr, const size_t f_size)     { ippc_DCacheCleanByAddrPoC   (f_ptr, f_size); }
 static inline void IPPC_CACHE_CLEANINV(const void* const f_ptr, const size_t f_size)  { ippc_DCacheCleanInvByAddrPoC(f_ptr, f_size); }

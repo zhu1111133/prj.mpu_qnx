@@ -23,36 +23,36 @@
 // /// @file  ippc_shm_sync.h
 // //=============================================================================
 
-// #ifndef IPPC_SHM_SYNC_H
-// #define IPPC_SHM_SYNC_H
+#ifndef IPPC_SHM_SYNC_H
+#define IPPC_SHM_SYNC_H
 
-// #include <semaphore.h>
+#include <semaphore.h>
 
-// #include "ippc/ippc_status.h"
+#include "ippc/ippc_status.h"
 
-// //! IPPC synchronization struct. Used for event triggering.
+//! IPPC synchronization struct. Used for event triggering.
 
-// //! Only available on POSIX systems and shared memory registries!
-// //! Only usable for 1 to 1 triggering
-// typedef struct
-// {
-//     //! Semaphore struct
-//     sem_t m_sem;
-// } SIppcSync;
+//! Only available on POSIX systems and shared memory registries!
+//! Only usable for 1 to 1 triggering
+typedef struct
+{
+    //! Semaphore struct
+    sem_t m_sem;
+} SIppcSync;
 
-// //! Function used to init a sync struct.
-// //! @param f_sync Pointer to the sync struct.
-// //! @return Returns E_IPPC_OK on success or E_IPPC_FAIL if the init was unsuccessful.
-// EIppcStatus ippc_shm_sync_init(SIppcSync* const f_sync);
+//! Function used to init a sync struct.
+//! @param f_sync Pointer to the sync struct.
+//! @return Returns E_IPPC_OK on success or E_IPPC_FAIL if the init was unsuccessful.
+EIppcStatus ippc_shm_sync_init(SIppcSync* const f_sync);
 
-// //! Function used to trigger the waiting side.
-// //! @param f_sync Pointer to the sync struct.
-// //! @return Returns E_IPPC_OK on success or E_IPPC_FAIL if the trigger was unsuccessful.
-// EIppcStatus ippc_shm_sync_trigger(SIppcSync* const f_sync);
+//! Function used to trigger the waiting side.
+//! @param f_sync Pointer to the sync struct.
+//! @return Returns E_IPPC_OK on success or E_IPPC_FAIL if the trigger was unsuccessful.
+EIppcStatus ippc_shm_sync_trigger(SIppcSync* const f_sync);
 
-// //! Function used to wait for a sync trigger.
-// //! @param f_sync Pointer to the sync struct.
-// //! @return Returns E_IPPC_OK on success or E_IPPC_FAIL if the wait was unsuccessful.
-// EIppcStatus ippc_shm_sync_wait(SIppcSync* const f_sync);
+//! Function used to wait for a sync trigger.
+//! @param f_sync Pointer to the sync struct.
+//! @return Returns E_IPPC_OK on success or E_IPPC_FAIL if the wait was unsuccessful.
+EIppcStatus ippc_shm_sync_wait(SIppcSync* const f_sync);
 
-// #endif //IPPC_SHM_SYNC_H
+#endif //IPPC_SHM_SYNC_H

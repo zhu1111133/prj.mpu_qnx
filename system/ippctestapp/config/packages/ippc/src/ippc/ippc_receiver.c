@@ -114,7 +114,7 @@ static uint32_t ippc_receiver_has_data_intern(const SIppcReceiver* const f_recei
 uint32_t ippc_receiver_has_data(const SIppcReceiver* const f_receiver)
 {
     uint32_t result = 0U;
-
+    printf("ippc_receiver_has_data f_receiver->m_meta->m_state :0x%x \n",f_receiver->m_meta->m_state);
     if (E_IPPC_RECEIVER_STATE_UPDATE  == f_receiver->m_meta->m_state ||
         E_IPPC_RECEIVER_STATE_HASDATA == f_receiver->m_meta->m_state)
     {
@@ -253,10 +253,12 @@ void ippc_receiver_update(const SIppcReceiver* const f_receiver)
     //PRQA S 2981 1 #This variable is inited and used in 2 different branches, cleaner to init it to zero
     uint32_t chunk_count_kept = 0U;
 
+    printf("ippc_receiver_update f_receiver->m_meta->m_state:0x%x \n",f_receiver->m_meta->m_state);
     if (E_IPPC_RECEIVER_STATE_INIT    == f_receiver->m_meta->m_state ||
         E_IPPC_RECEIVER_STATE_CLEANUP == f_receiver->m_meta->m_state)
     {
         f_receiver->m_meta->m_state = E_IPPC_RECEIVER_STATE_UPDATE;
+        printf("ippc_receiver_update1 f_receiver->m_meta->m_state:0x%x \n",f_receiver->m_meta->m_state);
     }
     else
     {
@@ -274,11 +276,13 @@ void ippc_receiver_update(const SIppcReceiver* const f_receiver)
 
     //update index
     f_receiver->m_meta->m_update_idx = f_receiver->m_meta->m_write_idx;
+    printf("ippc_receiver_update f_receiver->m_meta->m_update_idx:0x%x ,f_receiver->m_meta->m_write_idx:0x%x \n",f_receiver->m_meta->m_update_idx,f_receiver->m_meta->m_write_idx);
     //determine received indexes
     chunk_count = ipcc_buffer_index_diff(f_receiver->m_buffer.m_meta,
                                          f_receiver->m_meta->m_update_idx,
                                          f_receiver->m_meta->m_read_idx);
 
+    printf("ippc_receiver_update chunk_count:0x%x \n",chunk_count);
     if (chunk_count > f_receiver->m_meta->m_maxchunk_count)
     {
         //update max chunk count
@@ -323,6 +327,7 @@ void ippc_receiver_update(const SIppcReceiver* const f_receiver)
     //perform caching operations when necessary
     if (E_IPPC_CACHED == f_receiver->m_buffer.m_meta->m_caching)
     {
+        printf("ippc_receiver_update\n");
         uint32_t i;
 
         for (i = 0; i < ippc_receiver_has_data(f_receiver); ++i)

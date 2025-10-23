@@ -1,4 +1,7 @@
-cmake_minimum_required(VERSION 3.13)
+cmake_minimum_required(VERSION 3.12)
+
+# set(EXE_APP_NAME "ippctestapp")
+# set(PROJECT_NAME ${EXE_APP_NAME})
 project (ippctestapp CXX C ASM)
 
 # find_package(per-lib REQUIRED)

@@ -450,7 +450,7 @@ export HB_PKG_LIBRPMSG_PATH="hbre/libipc/librpmsg"
 export HB_PKG_IPPCTESTAPP=y
 export HB_PKG_IPPCTESTAPP_VERSION="1.0.0"
 export HB_PKG_IPPCTESTAPP_RUNTIME_DEB=y
-export HB_PKG_IPPCTESTAPP_PATH="boschadapter/packages/ippctestapp"
+export HB_PKG_IPPCTESTAPP_PATH="boschadpter/packages/ippctestapp"
 
 #
 # sdk
