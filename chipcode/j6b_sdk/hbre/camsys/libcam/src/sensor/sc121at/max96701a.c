@@ -36,43 +36,64 @@
 // and Table 4 for PCLK range.
 static uint8_t max96701a_init_setting[] = {
 
-    // Main Control (0x04): SEREN=0 (disable serialization), 
-    //                      CLINKEN=1 (Enable configuration link),
-    //                      PRBSEN=0, SLEEP=0, REVCCEN=1, FWDCCEN=1
+    // Main Control configuration
     3, MAX96701A_REG_MAIN_CONTROL,
-        (0U << 7) | (1U << 6) | (0U << 5) | (0U << 4) | (1U << 1) | (1U << 0),
+        (0U << 7) | // SEREN[7] = 0 (Serialization Disabled)
+        (1U << 6) | // CLINKEN[6] = 1 (Configuration Link Enabled)
+        (0U << 5) | // PRBSEN[5] = 0 (Disable PRBS test)
+        (0U << 4) | // SLEEP[4] = 0 (Disable sleep mode)
+        (1U << 2) | // RSVD[3:2]=1 (Reserved, default 1)
+        (1U << 1) | // REVCCEN[1] = 1 (Enable reverse control-channel receiver)
+        (1U << 0),  // FWDCCEN[0] = 1 (Enable forward control-channel transmitter)
 
     // Delay to allow configuration changes to take effect
     0, 10,
 
     // --- Spread Spectrum and Range Detection ---
-    // Enable 1.5% Spread Spectrum, Automatically detect Pixel Clock Range, Automatically detect Serial-Data Rate Range
-    // Register 0x02 (ss), value 0x5F (SS[2:0]=010b, RSVD=1, PRNG[1:0]=11b, SRNG[1:0]=11b)
-    3, MAX96701A_REG_SS, 0x5F,
+    3, MAX96701A_REG_SS,
+        (2U << 5) | // SS[7:5]=010b (1.5% Spread setting (Default))
+        (1U << 4) | // RSVD[4]=1 Reserved bit must be 1
+        (3U << 2) | // PRNG[3:2]=11b (Automatically detect pixel clock range)
+        (3U << 0),  // SRNG[1:0]=11b (Automatically detect serial-data range)
 
-    // Config (0x07): Set to 0x84 (DBL=1, HIBW=0, BWS=0, ES=0, HVEN=1, RSVD=0, PXL_CRC=0)
-    // This configuration enables double-input mode and HS/VS encoding.
+    // Config Register configuration
     3, MAX96701A_REG_CONFIG,
-        (1U << 7) | // DBL = 1 (Double-Input Mode Enable)
-        (0U << 6) | // HIBW = 0 (High-Bandwidth Mode Disable, selecting 24-bit mode with BWS=0)
-        (0U << 5) | // BWS = 0 (Bus-Width Select - 30-bit serial packet)
-        (0U << 4) | // ES = 0 (Edge Select - rising edge)
-        (0U << 3) | // RSVD (Reserved, default 0)
-        (1U << 2) | // HVEN = 1 (HSYNC/VSYNC Encoding Enable)
-        (0U << 1) | // RSVD (Reserved, default 0)
-        (0U << 0),  // PXL_CRC = 0 (Pixel CRC Type - 1-bit parity)
+        (1U << 7) | // DBL[7] = 1 (Double-Input Mode Enable)
+        (0U << 6) | // HIBW[6] = 0 (High-Bandwidth Mode Disable, selecting 24-bit mode with BWS=0)
+        (0U << 5) | // BWS[5] = 0 (Bus-Width Select - 30-bit serial packet)
+        (0U << 4) | // ES[4] = 0 (Edge Select - rising edge)
+        (0U << 3) | // RSVD[3] (Reserved, default 0)
+        (1U << 2) | // HVEN[2] = 1 (HSYNC/VSYNC Encoding Enable)
+        (0U << 1) | // RSVD[1] = 0 (Reserved, default 0)
+        (0U << 0),  // PXL_CRC[0] = 0 (Pixel CRC Type - 1-bit parity)
 
     // Delay to allow configuration changes to take effect
     0, 2,
 
     // --- Specific GPIO Configuration ---
     // Configure pin DIN11/GPIO2 as a General Purpose I/O (GPO)
-    // Register 0x0E (gpio_en), value 0x04 (GPIO_EN_2 = 1)
-    3, MAX96701A_REG_GPIO_EN, 0x04,
+    // Register 0x0E (gpio_en), GPIO 1: Used as Reset, GPIO 2: Used as Flash_WP
+    3, MAX96701A_REG_GPIO_EN,
+    (0U << 7) |  // Reserved
+    (0U << 6) |  // Reserved
+    (0U << 5) |  // Reserved
+    (0U << 4) |  // Reserved
+    (0U << 3) |  // Reserved
+    (1U << 2) |  // GPIO_EN_2: Enable GPO for DIN11/GPIO2
+    (1U << 1) |  // GPIO_EN_1: Enable GPO for DIN10/GPIO1
+    (0U << 0),   // Reserved
 
-    // Set the output level of DIN11/GPIO2 (and DIN10/GPIO1) to HIGH
-    // Register 0x0F (gpio_out), value 0xBF (EN_SET_GPO=1, GPIO_OUT_2=1, GPIO_OUT_1=1, SET_GPO=1)
-    3, MAX96701A_REG_GPIO_OUT, 0xBF,
+    // Set the output level of DIN11/GPIO2 and DIN10/GPIO1 to LOW using bitwise operations
+    // Register 0x0F (gpio_out) and do not enable GPO since GPO used as FSIN
+    3, MAX96701A_REG_GPIO_OUT,
+        (0U << 7) | // EN_SET_GPO
+        (0U << 6) | // Reserved
+        (1U << 5) | // Reserved
+        (1U << 4) | // Reserved
+        (1U << 3) | // Reserved
+        (0U << 2) | // GPIO_OUT_2
+        (0U << 1) | // GPIO_OUT_1
+        (0U << 0),  // SET_GPO
 
     // Add crossbar configuration here if not using default mappings
     // Crossbar settings are crucial for mapping specific DIN_ lines to the serial link.
@@ -130,19 +151,27 @@ static uint8_t max96701a_init_setting[] = {
     3, MAX96701A_REG_CROSSBAR_VS, MAX96701A_CROSSBAR_MAP_DIRECT(MAX96701A_XBI_DIN13_VS), // XBOVS <-> DIN13/VS
     // End of crossbar configuration
 
-    // Main Control (0x04): SEREN=1 (enable serialization), 
-    //                      CLINKEN=1 (disable configuration link),
-    //                      PRBSEN=0, SLEEP=0, REVCCEN=1, FWDCCEN=1
-    // Auto-CLINK typically handled by attribute.
+    // Main Control (0x04)
     3, MAX96701A_REG_MAIN_CONTROL,
-        (1U << 7) | (0U << 6) | (0U << 5) | (0U << 4) | (1U << 1) | (1U << 0),
+        (1U << 7) | // SEREN[7] = 1 (Serialization Enabled)
+        (0U << 6) | // CLINKEN[6] = 0 (Configuration Link Disabled)
+        (0U << 5) | // PRBSEN[5] = 0 (PRBS test disabled)
+        (0U << 4) | // SLEEP[4] = 0 (Sleep mode disabled)
+        (1U << 2) | // RSVD[3:2]=1 (Reserved, default 1)
+        (1U << 1) | // REVCCEN[1] = 1 (Reverse control-channel receiver enabled)
+        (1U << 0),  // FWDCCEN[0] = 1 (Forward control-channel transmitter enabled)
 };
 
 static uint8_t max96701a_clink_enable_setting[] = {
-    // Enable Configuration Link (CLINKEN=1)
+    // Enable Configuration Link
     3, MAX96701A_REG_MAIN_CONTROL,
-        (0U << 7) | (1U << 6) | (0U << 5) | (0U << 4) | (1U << 1) | (1U << 0),
-
+        (0U << 7) | // SEREN[7] = 0 (Serialization Disabled)
+        (1U << 6) | // CLINKEN[6] = 1 (Configuration Link Enabled)
+        (0U << 5) | // PRBSEN[5] = 0 (PRBS test disabled)
+        (0U << 4) | // SLEEP[4] = 0 (Sleep mode disabled)
+        (1U << 2) | // RSVD[3:2]=1 (Reserved, default 1)
+        (1U << 1) | // REVCCEN[1] = 1 (Reverse control-channel receiver enabled)
+        (1U << 0),  // FWDCCEN[0] = 1 (Forward control-channel transmitter enabled)
 };
 
 /**
