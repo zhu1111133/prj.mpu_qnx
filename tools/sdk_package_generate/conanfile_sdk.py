@@ -81,7 +81,8 @@ class J6BSDKConanfile(ConanFile):
             "rpmsg",
             "vdsp",
             "gpio_client",
-            "gpio_stl"
+            "gpio_stl",
+            "idu"
         ]
 
         if (self.options.excludeCamSys == False):
