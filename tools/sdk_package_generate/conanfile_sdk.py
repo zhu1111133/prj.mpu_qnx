@@ -16,7 +16,7 @@ import os
 
 class J6BSDKConanfile(ConanFile):
     name = "j6bsdk"
-    version = "0.5.0.3"
+    version = "0.5.0.4"
     user = "horizon"
     channel = "release"
     settings = "os", "compiler", "arch", "build_type"
