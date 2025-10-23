@@ -50,7 +50,7 @@
 
 // Define emode_data_t for SC121AT
 static emode_data_t emode_data[MODE_TYPE_MAX] = {
-    [SC121AT_DEFAULT_MODE] = { // Assuming a default mode for SC121AT
+    [SC121AT_DEFAULT_S4] = { // Assuming a default mode for SC121AT
         .serial_addr = 0x40,		// Example serial i2c addr, adjust as per actual setup
         .sensor_addr = 0x30,		// SC121AT I2C slave address from datasheet (7'h30 or 7'h32)
         .eeprom_addr = 0x50,		// Example eeprom i2c addr
@@ -62,7 +62,7 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 
 // Define sensor_emode_type_t for SC121AT
 static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
-    SENSOR_EMADD(SC121AT_DEFAULT_MODE, "0.0.1", "SC121AT", "NULL", &emode_data[SC121AT_DEFAULT_MODE]),
+    SENSOR_EMADD(SC121AT_DEFAULT_S4, "0.0.1", "NULL", "NULL", &emode_data[SC121AT_DEFAULT_S4]),
     SENSOR_EMEND(),
 };
 

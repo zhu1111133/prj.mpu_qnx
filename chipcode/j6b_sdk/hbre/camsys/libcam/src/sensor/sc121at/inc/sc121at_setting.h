@@ -210,7 +210,7 @@ uint8_t ext_trig_mfp;
 // --- Enum for Sensor Operational Modes ---
 // SC121AT datasheet describes one sensor. Different entries would be for different configurations.
 enum MODE_TYPE {
-    SC121AT_DEFAULT_MODE, // Standard operational mode for SC121AT
+    SC121AT_DEFAULT_S4, // Standard operational mode for SC121AT
     MODE_TYPE_MAX,
     MODE_TYPE_NUM,
 };

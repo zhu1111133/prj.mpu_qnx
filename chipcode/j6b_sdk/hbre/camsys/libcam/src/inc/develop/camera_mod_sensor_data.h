@@ -87,6 +87,7 @@ typedef enum serial_types {
 	MAX96717 = 1,
 	MAX96717F = 2,
 	MAX96793 = 3,
+	MAX96701A = 4,
 	SER_TYPE_BUTT     // add new serial type before SER_TYPE_BUTT
 } camera_serial_types_t;
 
