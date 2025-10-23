@@ -113,6 +113,16 @@ parameters:
           setup_env: ../../../custom/jobs/unittest/setup_env_doxygen.yml
           docker_image: default_image
           pool: default_pool
+        coverage:
+          enabled: true
+          setup_env: ../../../custom/jobs/coverage/setup_env_coverage.yml
+          docker_image: default_image
+          pool: default_pool
+          coverage_variants: ["coco_gcc"]
+          splunk_upload: false
+          splunk_variant: "ppj_fvg4"
+          splunk_oem: "Platform"
+          artifactory_upload: false
         unittests:
           enabled: true
           setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
@@ -165,6 +175,14 @@ parameters:
           docker_image: default_image
           pool: default_pool
           unittest_variants: ["dummy"]
+        coverage:
+          enabled: false
+          setup_env: ../../../custom/jobs/coverage/setup_env_coverage.yml
+          docker_image: default_image
+          pool: default_pool
+          coverage_variants: ["dummy"]
+          splunk_upload: false
+          artifactory_upload: false
     
       - name: ppj_fvg4_dv
         build:
@@ -208,6 +226,14 @@ parameters:
           docker_image: default_image
           pool: default_pool
           unittest_variants: ["dummy"]
+        coverage:
+          enabled: false
+          setup_env: ../../../custom/jobs/coverage/setup_env_coverage.yml
+          docker_image: default_image
+          pool: default_pool
+          coverage_variants: ["dummy"]
+          splunk_upload: false
+          artifactory_upload: false
 
 stages:
 - ${{ each variant in parameters.VARIANTS }}:
@@ -223,9 +249,9 @@ stages:
   - template: ../lib/custom/stages/unittest/unittest.yml
     parameters:
       VARIANT: ${{ variant }}
-  # - template: ../lib/custom/stages/coverage/coverage.yml
-  #   parameters:
-  #     VARIANT: ${{ variant }}
+  - template: ../lib/custom/stages/coverage/coverage.yml
+    parameters:
+      VARIANT: ${{ variant }}
   # - template: ../lib/custom/stages/doxygen/doxygen.yml
   #   parameters:
   #     VARIANT: ${{ variant }}
