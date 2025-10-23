@@ -217,7 +217,8 @@ class FAST_ADO_Handler(taco.JobHandlerABC):
                 continue
             for suite in xml:
                 for case in suite:
-                    # Test case name is not given directly
+                    # Test case name is not given directly, but add a fallback
+                    test_name = case.name
                     for x in case.name.split(","):
                         if x.startswith("Test_Case_ID"):
                             test_name = x.split("=")[-1].strip()
