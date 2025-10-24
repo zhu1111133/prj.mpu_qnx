@@ -33,10 +33,10 @@
 //#include "vdarequester.hpp"
 //#include "vsmrequester.hpp"
 //#include "diagrequester.hpp"
-//#include "diagprovider.hpp"
+#include "diagprovider.hpp"
 #include "componentParameterRef.hpp"
 //#include "securityrequester.hpp"
-#include "bootchainprovider.hpp"
+//#include "bootchainprovider.hpp"
 
 
 namespace bosch
@@ -69,7 +69,7 @@ public:
 
     void start(
         FunctionManager::Ptr functionManager,
-        //DiagProvider::Ptr diagProvider,
+        DiagProvider::Ptr diagProvider
         //DaProvider::Ptr daProvider,
         //StmRequester::Ptr stmRequester,
         //UCMMRequester::Ptr ucmmRequester,
@@ -79,7 +79,7 @@ public:
         //VsmRequester::Ptr vsmRequester,
         //DiagRequester::Ptr diagRequester,
         //SecurityRequester::Ptr securityRequester,
-        BootChainProvider::Ptr bootChainProvider
+        //BootChainProvider::Ptr bootChainProvider
         );
 
     void stop() const;
@@ -92,7 +92,7 @@ private:
     ComponentParameterRef& m_paraRef;
 
     FunctionManager::Ptr m_functionManager{nullptr};
-    //DiagProvider::Ptr m_diagProvider{nullptr};
+    DiagProvider::Ptr m_diagProvider{nullptr};
     //DaProvider::Ptr m_daProvider{nullptr};
     //StmRequester::Ptr m_stmRequester{nullptr};
     //UCMMRequester::Ptr m_ucmmRequester{nullptr};
@@ -102,7 +102,7 @@ private:
     //VsmRequester::Ptr m_vsmRequester{nullptr};
     //DiagRequester::Ptr m_diagRequester{nullptr};
     //SecurityRequester::Ptr m_securityRequester{nullptr};
-    BootChainProvider::Ptr m_bootChainProvider{nullptr};
+    //BootChainProvider::Ptr m_bootChainProvider{nullptr};
 };
 
 }  // namespace otaclient

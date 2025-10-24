@@ -45,7 +45,7 @@ option(ENABLE_SMOON_TEST "Enable smoon test" OFF)
 option(ENABLE_RECOVERY "Enable recovery app" OFF)
 option(ENABLE_AUTOSAR "Enable AUTOSAR" ON)
 option(ENABLE_QNX "Enable QNX" ON)
-option(ENABLE_DOIP "Enable DOIP" OFF)
+option(ENABLE_DOIP "Enable DOIP" ON)
 option(ENABLE_BUILD_IN_PROJ "ENABLE BUILDIN_PROJ" OFF)
 option(ENABLE_HR_LIB "ENABLE ENABLE_HR_LIB" ON)
 
@@ -110,6 +110,7 @@ if (ENABLE_AUTOSAR)
 else(ENABLE_AUTOSAR)
     set(CMAKE_CXX_STANDARD 17)
 endif(ENABLE_AUTOSAR)
+
 
 ################################################################################
 ## Build directories
