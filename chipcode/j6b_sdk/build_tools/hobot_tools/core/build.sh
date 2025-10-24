@@ -2,6 +2,8 @@
 #Copyright: Horizon Robotic
 #Function: This script is the build highlevel interface.
 
+HEADER_FILE="../../mcubin/ppj_fvg4/build_version_info.h"
+
 if [ -f ${HR_TOP_DIR}/boschadpter/scripts/extbuild.sh ]; then
     source ${HR_TOP_DIR}/boschadpter/scripts/extbuild.sh
 fi
@@ -168,15 +170,44 @@ function docker_cleanup()
 	fi
 }
 
+function update_software_version()
+{
+	
+	if [ -f "$HEADER_FILE" ]; then
+    	
+    	MANIFESTS_REVISION=$(grep "RBVINFO_BUILD_GIT_COMMIT_ID" "$HEADER_FILE" \
+    	    | sed -E "s/.*\{(.*)\}.*/\1/" \
+    	    | tr -d " ',")
+	fi
+	# TODO Optimize the format of the software version number, "base version + commit id"
+	ID_NAME=$(id -u -n)
+	sw_version="$ID_NAME@$(hostname) "
+	if [ -n "${SW_version}" ]; then
+		sw_version="${SW_version} ${MANIFESTS_REVISION}"
+	fi
+	if [ "$qnx" = "y" ]; then
+		if [ ! -f "${HR_TOP_DIR}/install/etc/version" ]; then
+			touch "${HR_TOP_DIR}/install/etc/version"
+		fi
+
+        echo "${sw_version}" > "${HR_TOP_DIR}"/install/etc/version
+		mkdir -p "${DEPLOY_ROOTFS_DIR}"/etc
+		cp "${HR_TOP_DIR}"/install/etc/version "${DEPLOY_ROOTFS_DIR}"/../opt/version
+	else
+		if [ -d "${DEPLOY_ROOTFS_DIR}/etc" ]; then
+			echo "${version}" > "${DEPLOY_ROOTFS_DIR}"/../opt/version
+		else
+			echo "Please . envsetup.sh to uncompress rootfs pkg"
+			exit 1
+		fi
+	fi
+}
+
 function update_system_version()
 {
 	# TODO Optimize the format of the system version number, "base version + date"
 	ID_NAME=$(id -u -n)
 	version="$ID_NAME@$(hostname) ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S')"
-	sw_version="$ID_NAME@$(hostname) "
-	if [ -n "${SW_version}" ]; then
-		sw_version="${SW_version}"
-	fi
 	if [ -n "${TAG_NAME}" ]; then
 		version="${TAG_NAME} ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S')"
 	fi
@@ -185,8 +216,7 @@ function update_system_version()
 			touch "${HR_TOP_DIR}/install/etc/version"
 		fi
 
-        echo "${sw_version}" > "${HR_TOP_DIR}"/install/etc/version
-		echo "${version}" >> "${HR_TOP_DIR}"/install/etc/version
+		echo "${version}" > "${HR_TOP_DIR}"/install/etc/version
 		mkdir -p "${DEPLOY_ROOTFS_DIR}"/etc
 		cp "${HR_TOP_DIR}"/install/etc/version "${DEPLOY_ROOTFS_DIR}"/etc/version
 	else
@@ -453,12 +483,16 @@ function build_img
 		PATH=$PATH:$QNX_HOST/usr/bin:$QNX_CONFIGURATION/bin:$QNX_BASE/jre/bin:$QNX_BASE/host/common/bin
 		update_system_version
 		update_runtime_config
+		update_software_version
 	else
 		if [ ! -f "${DEPLOY_ROOTFS_DIR}"/etc/version ]; then
 			update_system_version
 		fi
 		if [ ! -f "${DEPLOY_ROOTFS_DIR}"/etc/runtime_config ] || [ ! -f "${DEPLOY_ROOTFS_DIR}"/etc/hb-fstab ]; then
 			update_runtime_config
+		fi
+		if [ ! -f "${DEPLOY_ROOTFS_DIR}"/../opt/version ]; then
+			update_software_version
 		fi
 	fi
 
