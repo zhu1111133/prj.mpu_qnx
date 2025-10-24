@@ -7,7 +7,7 @@ namespace diagapp {
 MyReadWrite::MyReadWrite(const ara::core::StringView& root_ctx) :
     DataIdentifier_MyPort(
         ara::core::InstanceSpecifier(
-            ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/pMyPort"),
+            ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/pMyPort1"),
         {ara::diag::ReentrancyType::kNot, 
          ara::diag::ReentrancyType::kNot, 
          ara::diag::ReentrancyType::kNot})
