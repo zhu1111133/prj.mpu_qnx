@@ -90,6 +90,10 @@ jobs:
           az --version
         fi
 
+    - name: Add PATH to github path
+      run: |
+        echo "$HOME/.local/bin" >> $GITHUB_PATH # Add to PATH using GITHUB_PATH
+
     - name: Publish docs to pr-${{ github.event.pull_request.number }}
       if: github.event_name == 'pull_request'
       uses: bios-cr/justdocs-hosting-action@v3

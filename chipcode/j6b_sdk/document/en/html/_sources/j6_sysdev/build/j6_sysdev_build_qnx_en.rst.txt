@@ -928,6 +928,8 @@ During the build process, to facilitate tracing the software version, you can sp
 
     ${TAG_NAME} ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S')
 
+    ${SW_version} $(date '+%Y%m%d-%H%M%S')
+    
 Simply assign values to the relevant environment variables in the configuration file, for example, in j6b_release_defconfig:
 
 
