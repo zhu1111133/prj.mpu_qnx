@@ -14,23 +14,22 @@ parameters:
   type: string
   default: mpc4-release
 
-- bash: |
-    set -eo pipefail
-    echo "Activate Conan 1 environment"
-    source /opt/python/conan1/bin/activate
-    export CONAN_HOME=${HOME}/.conan
-    mkdir -p ${CONAN_HOME}
-    mkdir -p $(CCACHE_DIR)
-    mkdir -p $(CONAN_DOWNLOAD_CACHE_DIR)
-    echo "[INFO] CCACHE_DIR: $(CCACHE_DIR)"
-    echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: $(CONAN_DOWNLOAD_CACHE_DIR)"
-    echo "core.download:download_cache=$(CONAN_DOWNLOAD_CACHE_DIR)" >> ${HOME}/.conan/global.conf
-    CONAN_HOME=${HOME}/.conan .devcontainer/setup_conan.sh
-    conan remote list
-  displayName: Setup Conan 1 environment
-
-
 steps:
+  - script: |
+      set -eo pipefail
+      echo "Activate Conan 1 environment"
+      source /opt/python/conan1/bin/activate
+      export CONAN_HOME=${HOME}/.conan
+      mkdir -p ${CONAN_HOME}
+      mkdir -p $(CCACHE_DIR)
+      mkdir -p $(CONAN_DOWNLOAD_CACHE_DIR)
+      echo "[INFO] CCACHE_DIR: $(CCACHE_DIR)"
+      echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: $(CONAN_DOWNLOAD_CACHE_DIR)"
+      echo "core.download:download_cache=$(CONAN_DOWNLOAD_CACHE_DIR)" >> ${HOME}/.conan/global.conf
+      CONAN_HOME=${HOME}/.conan .devcontainer/setup_conan.sh
+      conan remote list
+    displayName: Setup Conan 1 environment
+
   - script: |
       set -eo pipefail
       NAME=$(conan inspect ${{ parameters.CONANFILE_PATH }} --raw name)
