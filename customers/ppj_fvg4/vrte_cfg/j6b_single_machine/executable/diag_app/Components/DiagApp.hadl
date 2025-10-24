@@ -10,6 +10,7 @@ package RB.DiagApp namespace DiagApp {
     component DiagApp {
 
         provide pMyPort for DataIdentifier_MyPort
+        provide pMyPort1 for DataIdentifier_MyPort
     }
 }
 
