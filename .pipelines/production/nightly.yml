@@ -114,11 +114,13 @@ parameters:
           docker_image: default_image
           pool: default_pool
         unittests:
-          enabled: false
+          enabled: true
           setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
           docker_image: default_image
           pool: default_pool
-          unittest_variants: ["dummy"]
+          unittest_variants: ["ut_gcc"]
+          splunk_upload: false
+          artifactory_upload: false
 
       - name: cpj_nissan
         build:
@@ -218,9 +220,9 @@ stages:
   - template: ../lib/sofa/stages/sca/sca_baseline.yml
     parameters:
       VARIANT: ${{ variant }}
-  # - template: ../lib/custom/stages/unittest/unittest.yml
-  #   parameters:
-  #     VARIANT: ${{ variant }}
+  - template: ../lib/custom/stages/unittest/unittest.yml
+    parameters:
+      VARIANT: ${{ variant }}
   # - template: ../lib/custom/stages/coverage/coverage.yml
   #   parameters:
   #     VARIANT: ${{ variant }}
