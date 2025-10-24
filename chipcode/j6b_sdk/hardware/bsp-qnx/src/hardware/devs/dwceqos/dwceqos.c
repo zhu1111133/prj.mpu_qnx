@@ -63,6 +63,88 @@
 #define DWCEQOS_DEFAULT_TX_REAP_INTERVAL	8
 #define DWCEQOS_RX_BATCH			250
 
+struct nm_config_info {
+	char a[20];
+};
+
+struct nm_bridge {
+	char a[4256];
+};
+
+struct nmreq_header {
+	char a[88];
+};
+struct netmap_lut {
+	char a[24];
+};
+
+struct netmap_pipe_adapter {
+	char a[888];
+};
+
+struct netmap_adapter {
+    uint32_t magic;
+    uint32_t na_flags;
+    int active_fds;
+    u_int num_rx_rings;
+    u_int num_tx_rings;
+    u_int num_host_rx_rings;
+    u_int num_host_tx_rings;
+    u_int num_tx_desc;
+    u_int num_rx_desc;
+    struct netmap_kring **tx_rings;
+    struct netmap_kring **rx_rings;
+    void *tailroom;
+    char si[480];
+    int si_users[2];
+    void *pdev;
+    int (*if_transmit)(struct ifnet *, struct mbuf *);
+    void (*if_input)(struct ifnet *, struct mbuf *);
+    struct ifnet *ifp;
+    void (*nm_dtor)(struct netmap_adapter *);
+    int (*nm_register)(struct netmap_adapter *, int);
+    void (*nm_intr)(struct netmap_adapter *, int);
+    int (*nm_txsync)(struct netmap_kring *, int);
+    int (*nm_rxsync)(struct netmap_kring *, int);
+    int (*nm_notify)(struct netmap_kring *, int);
+    int (*nm_config)(struct netmap_adapter *, struct nm_config_info *);
+    int (*nm_krings_create)(struct netmap_adapter *);
+    void (*nm_krings_delete)(struct netmap_adapter *);
+    int (*nm_bdg_attach)(const char *, struct netmap_adapter *, struct nm_bridge *);
+    int (*nm_bdg_ctl)(struct nmreq_header *, struct netmap_adapter *);
+    struct netmap_vp_adapter *na_vp;
+    struct netmap_vp_adapter *na_hostvp;
+    int na_refcount;
+    struct netmap_mem_d *nm_mem;
+    struct netmap_mem_d *nm_mem_prev;
+    struct netmap_lut na_lut;
+    void *na_private;
+    struct netmap_pipe_adapter **na_pipes;
+    int na_next_pipe;
+    int na_max_pipes;
+    u_int virt_hdr_len;
+    unsigned int rx_buf_maxsize;
+    char name[64];
+    unsigned long monitor_id;
+};
+
+int (*nm_register_ori)(struct netmap_adapter *na, int onoff);
+
+
+static int netmap_closed = 0;
+
+static int nm_register_handler(struct netmap_adapter *na, int onoff)
+{
+	int error = 0;
+
+	netmap_closed = 1;
+	printf("%s called, onoff:%d\n", __func__, onoff);
+
+	error = nm_register_ori(na, onoff);
+
+	return error;
+}
+
 int drvr_ver = IOSOCK_VERSION_CUR;
 SYSCTL_INT(_qnx_driver, OID_AUTO, dwceqos, CTLFLAG_RD, &drvr_ver, 0, "Version");
 
@@ -285,7 +367,7 @@ static int dwceqos_tso_setup(struct dwceqos_softc *sc, struct mbuf *m0,
 	return 0;
 }
 
-
+static uint64_t netmap_reopen_va_pa_offset = 0;
 
 static void
 dwceqos_transmit_locked(struct dwceqos_softc *sc)
@@ -305,6 +387,7 @@ dwceqos_transmit_locked(struct dwceqos_softc *sc)
 	int		offload_flags;
 	uint32_t	mss;
 	struct dwceqos_hwdesc	hwdesc;
+	static uint64_t netmap_va_pa_offset = 0;
 
 	mtx_assert(&(sc)->tx_mtx, MA_OWNED);
 	if (((if_getdrvflags(sc->ifp) & IFF_DRV_RUNNING) == 0) ||
@@ -327,8 +410,45 @@ dwceqos_transmit_locked(struct dwceqos_softc *sc)
 			break;
 		}
 retry:
-		error = bus_dmamap_load_mbuf_sg(sc->txbuf_tag,
-		    sc->txbuf_map[sc->txbuf_idx_head].map, m0, seg, &nsegs, 0);
+		if (sc->ifp->if_netmap != NULL) {
+
+
+			struct netmap_adapter *na = sc->ifp->if_netmap;
+
+			if (na->nm_register != nm_register_handler) {
+				nm_register_ori = na->nm_register;
+				na->nm_register = nm_register_handler;
+				printf("netmap->nm_register:0x%p, nm_register_ori:%p\n", na->nm_register, nm_register_ori);
+			}
+
+
+			if (netmap_closed == 1) {
+				printf("netmap closed detected\n");
+				printf("netmap_va_pa_offset in close : 0x%lx\n", netmap_va_pa_offset);
+				error = bus_dmamap_load_mbuf_sg(sc->txbuf_tag,
+								sc->txbuf_map[sc->txbuf_idx_head].map, m0, seg, &nsegs, 0);
+				netmap_reopen_va_pa_offset = (uint64_t)m0->m_data - (uint64_t)seg[0].ds_addr;
+				printf("netmap_reopen_va_pa_offset in close : 0x%lx\n", netmap_reopen_va_pa_offset);
+				netmap_closed = 0;
+			} else if (netmap_va_pa_offset == 0) {
+				error = bus_dmamap_load_mbuf_sg(sc->txbuf_tag,
+								sc->txbuf_map[sc->txbuf_idx_head].map, m0, seg, &nsegs, 0);
+				netmap_va_pa_offset = (uint64_t)m0->m_data - (uint64_t)seg[0].ds_addr;
+			} else {
+				assert(m0->m_next == NULL);
+				nsegs = 1;
+				seg[0].ds_addr = (uint64_t)m0->m_data - netmap_va_pa_offset;
+				seg[0].ds_len = m0->m_len;
+				error = 0;
+				}
+		} else {
+
+			if (netmap_va_pa_offset != 0) {
+				netmap_va_pa_offset = 0;
+			}
+			error = bus_dmamap_load_mbuf_sg(sc->txbuf_tag,
+					sc->txbuf_map[sc->txbuf_idx_head].map, m0, seg, &nsegs, 0);
+		}
 		if (error == EFBIG) {
 			KASSERT((remap < 2), ("%s: what are we doing here", __func__));
 			if (remap == 0) {
