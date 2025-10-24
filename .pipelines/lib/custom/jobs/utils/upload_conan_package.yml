@@ -32,10 +32,10 @@ steps:
 
   - script: |
       set -eo pipefail
-      NAME=$(conan inspect ${{ parameters.CONANFILE_PATH }} --raw name)
-      VERSION=$(conan inspect ${{ parameters.CONANFILE_PATH }} --raw version)
-      USER=$(conan inspect ${{ parameters.CONANFILE_PATH }} --raw user)
-      CHANNEL=$(conan inspect ${{ parameters.CONANFILE_PATH }} --raw channel)
+      NAME=$(conan inspect ${{ parameters.CONANFILE_PATH }} -a name)
+      VERSION=$(conan inspect ${{ parameters.CONANFILE_PATH }} -a version)
+      USER=$(conan inspect ${{ parameters.CONANFILE_PATH }} -a user)
+      CHANNEL=$(conan inspect ${{ parameters.CONANFILE_PATH }} -a channel)
       PACKAGE_INFO="$NAME/$VERSION@$USER/$CHANNEL"
       echo "$PACKAGE_INFO"
       conan upload "$PACKAGE_INFO" -r=${{ parameters.CONAN_REMOTE }} --all --confirm
