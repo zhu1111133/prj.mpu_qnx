@@ -57,6 +57,7 @@ resources:
       endpoint: bdc-artifactory-02-docker-registry
       env:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
         SQUISHCOCO_LICENSE_SERVER: rb-lic-coco-cloud.bosch.tech:49344
 
@@ -93,11 +94,12 @@ parameters:
           docker_image: default_image
           pool: default_pool
         unittests:
-          enabled: false
+          enabled: true
           setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
           docker_image: default_image
           pool: default_pool
-          unittest_variants: [""]
+          unittest_variants: ["ut_gcc"]
+          artifactory_upload: false
 
 stages:
 - ${{ each variant in parameters.VARIANTS }}:
@@ -107,9 +109,9 @@ stages:
   - template: ../lib/sofa/stages/sca/sca_diff.yml
     parameters:
       VARIANT: ${{ variant }}
-  # - template: ../lib/custom/stages/unittest/unittest.yml
-  #   parameters:
-  #     VARIANT: ${{ variant }}
+  - template: ../lib/custom/stages/unittest/unittest.yml
+    parameters:
+      VARIANT: ${{ variant }}
 
 # - template: ../lib/custom/stages/taco/taco.yml
 #   parameters:

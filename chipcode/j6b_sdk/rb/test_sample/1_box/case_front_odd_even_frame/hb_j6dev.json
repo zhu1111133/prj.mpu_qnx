@@ -11,7 +11,7 @@
 		"width": 3840,
 		"height": 2160,
 		"extra_mode": 5,
-		"config_index": 2112,
+		"config_index": 14400,
 		"mipi": {
 			"host": {
 				"enable": 1,
@@ -64,7 +64,7 @@
 				"exposure_max_bit_width": 24,
 				"data_width": 12,
 				"bayer_pattern": 0,
-				"bayer_start": 3,
+				"bayer_start": 1,
 				"lines_per_second": 36339
 			}
 		},
