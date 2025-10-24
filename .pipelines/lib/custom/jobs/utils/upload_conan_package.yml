@@ -16,6 +16,7 @@ parameters:
 
 steps:
   - script: |
+      # Setup for Conan 1
       set -eo pipefail
       echo "Activate Conan 1 environment"
       source /opt/python/conan1/bin/activate
@@ -28,10 +29,8 @@ steps:
       echo "core.download:download_cache=$(CONAN_DOWNLOAD_CACHE_DIR)" >> ${HOME}/.conan/global.conf
       CONAN_HOME=${HOME}/.conan .devcontainer/setup_conan.sh
       conan remote list
-    displayName: Setup Conan 1 environment
-
-  - script: |
-      set -eo pipefail
+      
+      # Upload Conan package
       INSPECT_OUTPUT=$(conan inspect "${{ parameters.CONANFILE_PATH }}")
       NAME=$(echo "$INSPECT_OUTPUT" | grep '^name:' | sed 's/^name: //')
       VERSION=$(echo "$INSPECT_OUTPUT" | grep '^version:' | sed 's/^version: //')
