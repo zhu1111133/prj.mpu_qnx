@@ -138,6 +138,7 @@ service hobot_litemmu /system/sbin/hobot_litemmu
     board EVM_PLUS
 
 service hb_mem_mgr /system/sbin/hb_mem_mgr
+    depend service hobot_qnx_kdump
     waitfor /dev/hbmem
     type hb_mem_mgr_t
     id 1001 1001
@@ -333,3 +334,8 @@ service reboot_ipc /usr/sbin/reboot_ipc
     depend service regmap
     waitfor /sys/kernel/debug/reboot_reason/reboot_reason
     type reboot_ipc_t
+
+service hobot_qnx_kdump /system/bin/hobot-qnx-kdump
+    depend service reboot_ipc
+    waitfor /tmp/hb_kdumpflag
+    oneshot

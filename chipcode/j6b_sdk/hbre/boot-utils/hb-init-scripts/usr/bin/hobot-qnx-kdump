@@ -26,10 +26,13 @@ set_qnx_kdump()
 	if [ "${BOOTREASON}" == "kpanic" ]; then
 		local kdump_date=$(date +%Y_%m_%d_%H_%M_%S)
 		local kdump_dir="${KDUMP_LOG_DIR}"
-		local kdump_addr=0x480000010
-		local kdump_size_addr=`devmem 0x480000008 | awk -F = '{print $2}'`
+		# local kdump_addr=0x480000010
+		# local kdump_size_addr=`devmem 0x480000008 | awk -F = '{print $2}'`
+		local kdump_addr=0xC0000010
+		local kdump_size_addr=`devmem 0xC0000008 | awk -F = '{print $2}'`
 		local kdump_size=`echo "$kdump_size_addr" | awk '{printf "%d\n",$0}'`
-		local kdump_size_check_addr=`devmem 0x480000000 | awk -F = '{print $2}'`
+		# local kdump_size_check_addr=`devmem 0x480000000 | awk -F = '{print $2}'`
+		local kdump_size_check_addr=`devmem 0xC0000000 | awk -F = '{print $2}'`
 		local kdump_size_check=`echo "$kdump_size_addr" | awk '{printf "%d\n",$0}'`
 		if [ "${kdump_size}" == "${kdump_size_check}" ]; then
 			mem-dumper $kdump_addr $kdump_size  ${kdump_dir}/${SOC}_Kdump-${RESET_COUNT_NOW}-${kdump_date}.uuencoded
