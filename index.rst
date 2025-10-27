@@ -12,6 +12,8 @@ This is the documentation for the prj.mpu_qnx project. It contains the following
     :caption: Content
 
     tools/taco_mpu/examples/rst/index.rst
+
+    system/ota_app/doc/index.rst
     system/persistency_manager/doc/index.rst
+    system/security/platform/doc/index.rst
     system/diag_app/doc/index.rst
-    
