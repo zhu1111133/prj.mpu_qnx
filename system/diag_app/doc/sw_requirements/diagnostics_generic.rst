@@ -3,7 +3,7 @@
 DIAGNOSTICS Software Requirements
 =================================
 
-The following chapter describes all requirements for `diag_app`.
+The following chapter describes all requirements for `system diag_app`.
 
 .. req-sw:: Functionality of diag_app - Diagnostics will read hardcoded value from the Read DID.
    :id: REQ_SW_DIAG_GENERIC_01
@@ -16,7 +16,7 @@ The following chapter describes all requirements for `diag_app`.
    :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
 
-   The software shall provide an API framework for MPU application software components to trigger read operations , as defined by the diag_app deployment
+   The software shall provide an API framework for MPU application software components to trigger read operations , as defined by the diag_app deployment.
 
 .. req-sw:: Receives diagnostic requests from MCU via IPC channel.
    :id: REQ_SW_DIAG_RX_IPC_DIAGNOSTIC_CHANNEL_01

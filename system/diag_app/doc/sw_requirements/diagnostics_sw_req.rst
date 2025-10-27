@@ -13,7 +13,7 @@ Software Requirements Summary
    :types: req-sw
    :style: datatable
    :columns: id as "ID", title as "Requirement Heading", da_safety_integrity as "Safety Integrity", da_status as "Requirement Status"
-   :filter: "FV_IF_DIAG" in id
+   :filter: "DIAG" in id
 
 .. toctree::
     :maxdepth: 2
