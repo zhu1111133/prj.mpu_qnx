@@ -1,4 +1,6 @@
 #!/bin/bash
+set -e
+
 CURRENT_DIR=$(pwd)
 
 DOWNLOAD_DIR_NAME="mpc4_omnivision_ox08d_isp_configs"
@@ -37,7 +39,7 @@ cd ../generate_lib
 make all
 cd $CURRENT_DIR
 
-# upload config library to artifactory
+# check library exists
 CONFIG_LIBRARY_PATH="$GENERATE_DIR/$CONFIG_LIBRARY_NAME"
 if [ ! -f "$CONFIG_LIBRARY_PATH" ]; then
     echo "isp config library not found locally!"
@@ -46,21 +48,29 @@ fi
 echo "isp config library: $CONFIG_LIBRARY_PATH"
 CONFIG_LIBRARY_HASH=$(md5sum ${CONFIG_LIBRARY_PATH} | awk '{print $1}')
 echo "isp config library md5sum $CONFIG_LIBRARY_HASH"
-STATUS_CODE_EXIST=$(curl -o /dev/null --silent --head --write-out '%{http_code}' --netrc $ARTIFACTORY_URL_OUT)
-if [[ "$STATUS_CODE_EXIST" == "200" ]]; then
-    echo "isp config library already exists in artifactory!"
-    exit 0
-elif [[ "$STATUS_CODE_EXIST" != "404" ]]; then
-    echo "error checking if isp config library exists! $STATUS_CODE_EXIST"
-    exit 1
-fi
 
-echo "Uploading to $ARTIFACTORY_URL_OUT"
-RESPONSE_UPLOAD=$(curl --silent --write-out '\n%{http_code}' --netrc --upload-file $CONFIG_LIBRARY_PATH -H "X-Checksum-Md5: ${CONFIG_LIBRARY_HASH}" $ARTIFACTORY_URL_OUT)
-STATUS_CODE=$(echo "$RESPONSE_UPLOAD" | tail -n1)
-if [[ "$STATUS_CODE" == "201" ]]; then
-    echo "isp config library uploaded successfully!"
+# upload config library to artifactory
+UPLOAD_ENABLED=false # do not upload via this script, use upload_calibration_files.sh instead
+if [ "$UPLOAD_ENABLED" = true ] ; then
+    STATUS_CODE_EXIST=$(curl -o /dev/null --silent --head --write-out '%{http_code}' --netrc $ARTIFACTORY_URL_OUT)
+    if [[ "$STATUS_CODE_EXIST" == "200" ]]; then
+        echo "isp config library already exists in artifactory!"
+        exit 0
+    elif [[ "$STATUS_CODE_EXIST" != "404" ]]; then
+        echo "error checking if isp config library exists! $STATUS_CODE_EXIST"
+        exit 1
+    fi
+
+    echo "Uploading to $ARTIFACTORY_URL_OUT"
+    RESPONSE_UPLOAD=$(curl --silent --write-out '\n%{http_code}' --netrc --upload-file $CONFIG_LIBRARY_PATH -H "X-Checksum-Md5: ${CONFIG_LIBRARY_HASH}" $ARTIFACTORY_URL_OUT)
+    STATUS_CODE=$(echo "$RESPONSE_UPLOAD" | tail -n1)
+    if [[ "$STATUS_CODE" == "201" ]]; then
+        echo "isp config library uploaded successfully!"
+        exit 0
+    fi
+    echo "unexpected response uploading isp config library! $RESPONSE_UPLOAD"
+    exit 1
+else
+    echo "Upload disabled"
     exit 0
 fi
-echo "unexpected response uploading isp config library! $RESPONSE_UPLOAD"
-exit 1
