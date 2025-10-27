@@ -186,13 +186,13 @@ function update_software_version()
 		sw_version="${SW_version} ${MANIFESTS_REVISION}"
 	fi
 	if [ "$qnx" = "y" ]; then
-		if [ ! -f "${HR_TOP_DIR}/install/etc/version" ]; then
-			touch "${HR_TOP_DIR}/install/etc/version"
+		if [ ! -f "${HR_TOP_DIR}/install/etc/sw_version" ]; then
+			touch "${HR_TOP_DIR}/install/etc/sw_version"
 		fi
 
-        echo "${sw_version}" > "${HR_TOP_DIR}"/install/etc/version
+        echo "${sw_version}" > "${HR_TOP_DIR}"/install/etc/sw_version
 		mkdir -p "${DEPLOY_ROOTFS_DIR}"/etc
-		cp "${HR_TOP_DIR}"/install/etc/version "${DEPLOY_ROOTFS_DIR}"/../opt/version
+		cp "${HR_TOP_DIR}"/install/etc/sw_version "${DEPLOY_ROOTFS_DIR}"/../opt/version
 	else
 		if [ -d "${DEPLOY_ROOTFS_DIR}/etc" ]; then
 			echo "${version}" > "${DEPLOY_ROOTFS_DIR}"/../opt/version
