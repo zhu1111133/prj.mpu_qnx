@@ -21,6 +21,10 @@ constexpr int DWCEQOS_CMD_EXITTESTMODE = 1005;
 constexpr int DWCEQOS_CMD_LINKSTATUS = 1006;
 constexpr int DWCEQOS_CMD_SQI = 1007;
 
+#ifndef SIOCGDRVSPEC
+#define SIOCGDRVSPEC 0xFFFF
+#endif
+
 // Structure for driver-specific ioctl
 struct ifdrv {
     char    ifd_name[IFNAMSIZ];
