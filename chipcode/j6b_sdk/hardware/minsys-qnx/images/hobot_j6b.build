@@ -592,7 +592,7 @@ libiconv.so.1
 /bin/pidin=pidin
 /bin/slay=slay
 /bin/slog2info=slog2info
-/bin/ps=ps
+### /bin/ps=ps
 /bin/slogger2=slogger2
 /bin/sync=sync
 /bin/umount=umount
