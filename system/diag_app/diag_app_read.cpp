@@ -22,7 +22,7 @@ constexpr int DWCEQOS_CMD_LINKSTATUS = 1006;
 constexpr int DWCEQOS_CMD_SQI = 1007;
 
 #ifndef SIOCGDRVSPEC
-#define SIOCGDRVSPEC 0xFFFF
+#define SIOCGDRVSPEC 0x89F0
 #endif
 
 // Structure for driver-specific ioctl
