@@ -2,13 +2,6 @@
 #include <initializer_list>
 #include <tuple>
 
-
-#ifndef __QNX__
-#ifndef SIOCGDRVSPEC
-constexpr int SIOCGDRVSPEC = 0x89F0;  
-#endif
-#endif
-
 namespace ara {
 namespace core {
     class StringView {
