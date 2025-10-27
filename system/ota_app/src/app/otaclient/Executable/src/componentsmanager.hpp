@@ -27,11 +27,11 @@
 //#include "daprovider.hpp"
 #include "functionmanager.hpp"
 //#include "stmrequester.hpp"
-//#include "ucmmrequester.hpp"
+#include "ucmmrequester.hpp"
 //#include "variantrequester.hpp"
 //#include "vehicledatarequester.hpp"
-//#include "vdarequester.hpp"
-//#include "vsmrequester.hpp"
+#include "vdarequester.hpp"
+#include "vsmrequester.hpp"
 //#include "diagrequester.hpp"
 //#include "diagprovider.hpp"
 #include "componentParameterRef.hpp"
@@ -72,11 +72,11 @@ public:
         //DiagProvider::Ptr diagProvider,
         //DaProvider::Ptr daProvider,
         //StmRequester::Ptr stmRequester,
-        //UCMMRequester::Ptr ucmmRequester,
+        UCMMRequester::Ptr ucmmRequester,
         //VariantRequester::Ptr variantRequester,
         //VehicleDataRequester::Ptr vehicleDataRequester,
-        //VdaRequester::Ptr vdaRequester,
-        //VsmRequester::Ptr vsmRequester,
+        VdaRequester::Ptr vdaRequester,
+        VsmRequester::Ptr vsmRequester,
         //DiagRequester::Ptr diagRequester,
         //SecurityRequester::Ptr securityRequester,
         BootChainProvider::Ptr bootChainProvider
@@ -95,11 +95,11 @@ private:
     //DiagProvider::Ptr m_diagProvider{nullptr};
     //DaProvider::Ptr m_daProvider{nullptr};
     //StmRequester::Ptr m_stmRequester{nullptr};
-    //UCMMRequester::Ptr m_ucmmRequester{nullptr};
+    UCMMRequester::Ptr m_ucmmRequester{nullptr};
     //VariantRequester::Ptr m_variantRequester{nullptr};
     //VehicleDataRequester::Ptr m_vehicleDataRequester{nullptr};
-    //VdaRequester::Ptr m_vdaRequester{nullptr};
-    //VsmRequester::Ptr m_vsmRequester{nullptr};
+    VdaRequester::Ptr m_vdaRequester{nullptr};
+    VsmRequester::Ptr m_vsmRequester{nullptr};
     //DiagRequester::Ptr m_diagRequester{nullptr};
     //SecurityRequester::Ptr m_securityRequester{nullptr};
     BootChainProvider::Ptr m_bootChainProvider{nullptr};
