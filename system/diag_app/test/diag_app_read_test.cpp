@@ -1,9 +1,6 @@
 #include "gtest/gtest.h"
 #include "diag_app_read.h"
 
-// Include the stub header to make definitions available
-#include "stub/ioctl_stub.h"
-
 using namespace diagapp;
 using namespace testing;
 
