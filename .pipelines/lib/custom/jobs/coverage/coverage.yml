@@ -42,7 +42,7 @@ steps:
   - bash: |
       set -exo pipefail
       echo Coverage for ${{parameters.COVERAGE_VARIANT}}
-      conan install $(Build.Repository.LocalPath) -pr:h tools/conan/profiles/${{ parameters.COVERAGE_VARIANT }} --build=missing
+      conan install $(Build.Repository.LocalPath)/conanfile_ut_framework.py -pr:h tools/conan/profiles/${{ parameters.COVERAGE_VARIANT }} --build=missing
       cmake --preset ${{parameters.COVERAGE_VARIANT}}
       cmake --build --preset ${{parameters.COVERAGE_VARIANT}} --target mpc4_mcu_app_all_unit_tests
       cmake --build --preset ${{parameters.COVERAGE_VARIANT}} --target test | tee $(Build.Repository.LocalPath)/_build/${{parameters.COVERAGE_VARIANT}}/code_coverage.log
