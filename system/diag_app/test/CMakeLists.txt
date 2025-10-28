@@ -1,10 +1,13 @@
 cmake_minimum_required(VERSION 3.21)
 
 add_library(diag_app_test STATIC ${CMAKE_CURRENT_SOURCE_DIR}/../diag_app_read.cpp)
+
+# Make sure stub directory is included for both compilation and includes
 target_include_directories(diag_app_test PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/..
     ${CMAKE_CURRENT_SOURCE_DIR}/stub
 )
+target_compile_definitions(diag_app_test PRIVATE SIOCGDRVSPEC=0x89F0)
 
 add_gtest_rabbit(
     NAME "DiagAppTest"
