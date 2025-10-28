@@ -336,8 +336,10 @@ EIppcStatus ippc_shm_exists_physical(const IPPC_XARCH_PTR f_addr)
 EIppcStatus ippc_shm_attach_registry_physical(SIppcRegistry* const f_registry, const IPPC_XARCH_PTR f_addr)
 {
     EIppcStatus status = E_IPPC_FAIL;
-    void* addr = ippc_shm_map_physical(f_addr, sizeof(SIppcRegistryMeta), E_IPPC_RD, E_IPPC_NON_CACHED);
-    printf("kyv5kor:addr:0x%x \n", addr);
+    printf("kyv5kor:f_addr:0x%x \n",f_addr);
+    // void* addr = ippc_shm_map_physical(f_addr, sizeof(SIppcRegistryMeta), E_IPPC_RD, E_IPPC_NON_CACHED);
+    void* addr = ippc_shm_map_physical(f_addr, 0x1000, E_IPPC_RD, E_IPPC_NON_CACHED);
+    printf("kyv5kor:addr:0x%x \n", (void*)addr);
     if (NULL != addr)
     {
         // printf("kyv5kor:addr1 \n");
@@ -429,92 +431,7 @@ EIppcStatus ippc_shm_close_registry_physical(SIppcRegistry* const f_registry)
     return status;
 }
 
-
-// int munmap_device_memory(void *f_addr, size_t f_size) {
-//     size_t page_size = sysconf(_SC_PAGESIZE);
-
-//     uintptr_t addr_val = (uintptr_t)f_addr;
-//     uintptr_t base_addr = addr_val & ~(page_size - 1);
-//     size_t offset = addr_val & (page_size - 1);
-//     size_t total_len = f_size + offset;
-
-//     int ret = munmap((void *)base_addr, total_len);
-//     if (ret < 0) {
-//         // Optional: set errno or handle error
-//         return -1;
-//     }
-//     return 0;
-// }
-
-// #define NOFD -1  // for compatibility
-
-// void* mmap_device_memory(void *addr, size_t len, int prot, int flags, int fd, off_t offset) {
-//     int mem_fd;
-//     volatile uint32_t* mapped_addr;
-
-//     // printf("mmap_device_memory\n");
-//     // If fd is NOFD, open /dev/mem to access physical memory
-//     if (fd == NOFD) {
-//         mem_fd = open("/dev/mem", O_RDWR | O_SYNC);
-//         // printf("mem_fd :0x%x \n",mem_fd);
-//         if (mem_fd < 0) {
-//             perror("open /dev/mem");
-//             return MAP_FAILED;
-//         }
-//     } else {
-//         mem_fd = fd;
-//     }
-
-//     // offset must be page aligned
-//     off_t page_size = sysconf(_SC_PAGESIZE);
-//     off_t page_base = offset & ~(page_size - 1);
-//     off_t page_offset = offset - page_base;
-
-//     // #if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
-//     // #warning "__QNX__ is defined xxxxxx"
-//     // // printf("page_size:0x%x, page_base:0x%x, page_offset:0x%x \n",page_size,page_base,page_offset);
-//     // #endif
-
-//     //printf("mmap(addr=%p, len=0x%zx, prot=0x%x, flags=0x%x, fd=%d, offset=0x%lx)\n",addr, len + page_offset, prot, flags, mem_fd, (unsigned long)page_base);
-//      mapped_addr = mmap(addr, len + page_offset, prot, flags, mem_fd, page_base);
-
-//     // printf("mmap_device_memory mapped_addr:0x%lx \n",mapped_addr);
-//     if (mapped_addr == MAP_FAILED) {
-//         perror("mmap");
-//         if (fd == NOFD) close(mem_fd);
-//         return MAP_FAILED;
-//     }
-
-//     // Adjust pointer for offset inside the page
-//     void* ret_addr = (void *)((char *)mapped_addr + page_offset);
-
-//     // Close fd if opened here
-//     if (fd == NOFD) {
-//         close(mem_fd);
-//     }
-
-//     return ret_addr;
-// }
-
-// // Maps physical device memory as non-cacheable and returns virtual address
-// void *mmap_device_memory(void *addr, size_t len, int prot, int flags, uintptr_t physaddr) {
-//     /*
-//     addr     : preferred virtual address (or NULL for auto)
-//     len      : length of the mapping
-//     prot     : protection flags (PROT_READ | PROT_WRITE)
-//     flags    : mapping flags (should include MAP_DEVICE | MAP_PHYS | MAP_SHARED)
-//     physaddr : physical address of device memory to map
-//     */
-
-//     // Call QNX's mmap with these parameters
-//     void *mapped_addr = mmap(addr, len, prot, flags, -1, physaddr);
-//     if (mapped_addr == MAP_FAILED) {
-//         // mmap failed, errno is set
-//         return MAP_FAILED;
-//     }
-//     return mapped_addr;
-// }
-
+#define OFFSET     0x0          // offset into the region
 void* ippc_shm_map_physical(const IPPC_XARCH_PTR f_addr,
                                     const size_t f_size,
                              const EIppcProtMode f_prot,
@@ -534,13 +451,17 @@ void* ippc_shm_map_physical(const IPPC_XARCH_PTR f_addr,
         prot |= PROT_NOCACHE;
     }
 
-    // printf("mmap_device_memory f_addr:0x%lx \n",f_addr);
     result = mmap_device_memory(NULL,
                                 f_size,
                                 prot,
                                 flags,
                                 f_addr);
+                                
+    printf("mmap_device_memory f_addr:0x%lx, result:0x%lx \n",f_addr, result);
 
+    volatile uint32_t *reg = (volatile uint32_t *)((uintptr_t)result + OFFSET);
+    uint32_t val = *reg;
+    printf("Value @ 0x%08x: 0x%08x\n", f_addr + OFFSET, *reg);
     // PRQA S 2895 1 # MAP_FAILED is a built in type, it is used according to the QNX manual and cannot be redefined
     if (MAP_FAILED == result)
     {

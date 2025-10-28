@@ -31,16 +31,19 @@
 #include <cstdlib>
 #include <iostream>
 #include <stdlib.h>
+#include <stdio.h>
 #include <unistd.h>
+#include <time.h>
+#include <signal.h>
 
 extern "C"
 {
     #include <inttypes.h>
-#include <stdio.h>
-#include <fcntl.h>
-#include <sys/mman.h>
-#include <unistd.h>
-#include <sched.h>
+    #include <stdio.h>
+    #include <fcntl.h>
+    #include <sys/mman.h>
+    #include <unistd.h>
+    #include <sched.h>
     #include "ippc/ippc_receiver.h"
     #include "ippc_cfg_mpc.h"
     #include "rbdytestapptypes.h"
@@ -216,40 +219,78 @@ static mpu_Status_ten mpu_ReceiveRequest(void)
 
 
 
-int main(int argc, char *argv[])
-{
-    std::cout << "MPC4 ippc_TEST App is running"<< std::endl;
-    //int result = EXIT_FAILURE;
+// int main(int argc, char *argv[])
+// {
+//     std::cout << "MPC4 ippc_TEST App is running"<< std::endl;
+//     //int result = EXIT_FAILURE;
+//     mpu_Status_ten mpuReceiveSts_e;
+//     printf("Process PID: %d\n", getpid());
+//     static uint32_t i = 0U;
+//     while (i<5)
+//     {
+//         printf("IPPC test app is running...\n");
+//         mpuReceiveSts_e = mpu_ReceiveRequest();
+//         i++;
+//         printf("Process is running...mpuReceiveSts_e:0x%x \n",mpuReceiveSts_e);
+//         usleep(5000); // 5 ms sleep
+//     }
+
+//     printf("Press Enter to exit ippctestapp...\n");
+//     getchar();
+
+//     return( 0 );
+// }
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include <unistd.h>
+#include <signal.h>
+
+#define PERIOD_NS 10000000L  // 10ms = 10,000,000 ns
+
+// This function is called every 10ms
+void ippcReceiver_task(union sigval sv) {
+    static int count = 0;
+    printf("10ms task executed %d\n", ++count);
     mpu_Status_ten mpuReceiveSts_e;
-    printf("Process PID: %d\n", getpid());
-    // printf("sched_getcpu : %d \n",sched_getcpu());
-    // // When done, unmap
-    // munmap(mapped_base, size + offset);
+    mpuReceiveSts_e = mpu_ReceiveRequest();
+    printf("mpuReceiveSts_e:0x%x \n",mpuReceiveSts_e);
+}
 
-	// if ( ara::core::Initialize() )
-	// {
-    //     ara::exec::ExecutionClient exeClient;
+int main(void) {
+    timer_t timer_id;
+    struct sigevent sev;
+    struct itimerspec its;
 
-		// Inform Execution Management that application is now running
-		// auto reportState = exeClient.ReportExecutionState( ara::exec::ExecutionState::kRunning );
-        // std::this_thread::sleep_for( std::chrono::milliseconds( 1000 ) );
+    printf("Starting 10ms periodic task...\n");
 
-        static uint32_t i = 0U;
-        while (i<5)
-        {
-        //printf("IPPC test app is running...\n");
-        mpuReceiveSts_e = mpu_ReceiveRequest();
-        i++;
-        printf("Process is running...mpuReceiveSts_e:0x%x \n",mpuReceiveSts_e);
-        usleep(5000); // 5 ms sleep
-        }
+    // Set up the event to trigger a function
+    sev.sigev_notify = SIGEV_THREAD;     // run handler in its own thread
+    sev.sigev_notify_function = ippcReceiver_task;
+    sev.sigev_notify_attributes = NULL;
+    sev.sigev_value.sival_ptr = &timer_id;
 
-         printf("Press Enter to exit ippctestapp...\n");
-        getchar();
-        // if ( !ara::core::Deinitialize() )
-        // {
-        //     result = EXIT_FAILURE;
-        // }
-    // }
-    return( 0 );
+    if (timer_create(CLOCK_REALTIME, &sev, &timer_id) == -1) {
+        perror("timer_create");
+        exit(EXIT_FAILURE);
+    }
+
+    // Configure the timer interval: first trigger and period
+    its.it_value.tv_sec = 0;
+    its.it_value.tv_nsec = PERIOD_NS;     // first expiration in 10ms
+    its.it_interval.tv_sec = 0;
+    its.it_interval.tv_nsec = PERIOD_NS;  // repeat every 10ms
+
+    if (timer_settime(timer_id, 0, &its, NULL) == -1) {
+        perror("timer_settime");
+        exit(EXIT_FAILURE);
+    }
+
+    // Keep the main thread alive
+    while (1) {
+        pause();  // wait indefinitely
+    }
+
+    return 0;
 }
