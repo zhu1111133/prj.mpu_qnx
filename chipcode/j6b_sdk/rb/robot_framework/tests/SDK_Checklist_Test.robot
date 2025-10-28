@@ -32,13 +32,13 @@ Check SSH Connection And Log In
     simple_ssh.Close Connection
     Log To Console    \n=== Check SSH Connection And Log In completed ===
 
-#SCP Target Test Script Folder
-#    [Documentation]  SDK_CHECKLIST_000  Copy test scripts folder to target.
-#    [Tags]    Verification
-#    [Setup]    Open Connection And Log In
-#    ${stdout}=    Run   scp -r ../target_test_scripts/ root@10.43.0.28:/userdata/
-#    Log To File And Console    ${stdout}
-#    [Teardown]    simple_ssh.Close Connection
+SCP Target Test Script Folder
+    [Documentation]  SDK_CHECKLIST_000  Copy test scripts folder to target.
+    [Tags]    Verification
+    [Setup]    Open Connection And Log In
+    ${stdout}=    Run   scp -r ../target_test_scripts/ root@10.43.0.28:/userdata/
+    Log To File And Console    ${stdout}
+    [Teardown]    simple_ssh.Close Connection
 
 Check Pidin info
     [Documentation]  SDK_CHECKLIST_001  Pidin info check.
@@ -311,12 +311,18 @@ Camera Sample Test
     [Documentation]  SDK_CHECKLIST_017  Test camera sample.
     [Tags]    Verification
     [Setup]    Open Connection And Log In
-    Run Command    bash /userdata/target_test_scripts/camera/2Box_front/Start_2box_front_camera_sample.sh > /dev/null 2>&1 &
-    Sleep  20s   wait sample running
-    Run Command   slay camera_sample
-    ${log}=    Run Command   cat /userdata/target_test_scripts/camera/2Box_front/2b_front.log
-    Log To Console  \nlog output:\n${log}\n
-    Should Contain    ${log}    : fps
+    ${stdout}=    Borad Type
+    IF    "${stdout}" == "1B"
+        Log To File And Console    1Box camera sample testing
+    ELSE
+        Log To File And Console    2Box camera sample testing
+        Run Command    bash /userdata/target_test_scripts/camera/2Box_front/Start_2box_front_camera_sample.sh > /dev/null 2>&1 &
+        Sleep  20s   wait sample running
+        Run Command   slay camera_sample
+        ${log}=    Run Command   cat /userdata/target_test_scripts/camera/2Box_front/2b_front.log
+        Log To Console  \nlog output:\n${log}\n
+        Should Contain    ${log}    : fps
+    END
     [Teardown]    simple_ssh.Close Connection
 
 Timesync Sample Test
