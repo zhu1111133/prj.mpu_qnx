@@ -1,7 +1,7 @@
 # $(info ---------------------------------------------------------------------------------------------------------------------)
 IMAGER_LIB_NAME=viper_imager_omnivision_ox08d10
-IMAGER_LIB_VERSION=0.9.2
-IMAGER_LIB_ARTIFACTORY_URL=https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-development-local/rbadas/viper_imager_omnivision_ox08d10/0.9.2/dev/c5370a7bc6385b09146e4918eb25d6e7/export/conan_sources.tgz
+IMAGER_LIB_VERSION=0.10.0
+IMAGER_LIB_ARTIFACTORY_URL=https://artifactory-02.boschdevcloud.com/artifactory/mpc4-conan-development-local/rbadas/viper_imager_omnivision_ox08d10/0.10.0/dev/2531164300fb77466e92e1e1650ac271/export/conan_sources.tgz
 mkfile_path := $(abspath $(lastword $(MAKEFILE_LIST)))
 CURRENT_DIR := $(dir $(mkfile_path))
 
