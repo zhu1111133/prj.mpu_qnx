@@ -284,7 +284,6 @@ fastboot_flash_app() {
 	if [ x"${slot_b}" == x"true" ];then
 		fastboot flash -S 32M bsw_b "${img_dir}/bsw.img"
 	fi
-	fastboot flash -S 32M calib "${img_dir}/calib.img"
 }
 
 fastboot_flash_calib() {

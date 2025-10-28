@@ -57,7 +57,11 @@ function mount_part
 
 	if [ -e /dev/$dev_name ]; then
 		if [ "$2" != "qtd" ]; then
-			mount -t qnx6 -o noatime /dev/$dev_name /$mount_part_name
+        if [ "$mount_part_name" == "calib" ]; then
+            mount -t qnx6 -o ro,noatime /dev/$dev_name /$mount_part_name
+        else
+            mount -t qnx6 -o noatime /dev/$dev_name /$mount_part_name
+        fi
 			if [ $? -ne 0 ]; then
 				chkqnx6fs -wpf /dev/$dev_name > /dev/null 2>&1
 				echo "chkqnx6fs /dev/$dev_name $?"
