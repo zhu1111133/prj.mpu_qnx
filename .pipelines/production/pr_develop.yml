@@ -127,10 +127,7 @@ stages:
       VARIANT: ${{ variant }}
   - template: ../lib/custom/stages/coverage/coverage.yml
     parameters:
-      VARIANT: ${{ variant }} 
-  - template: ../lib/custom/stages/coverage/coverage.yml
-    parameters:
-      VARIANT: ${{ variant }} 
+      VARIANT: ${{ variant }}
 # - template: ../lib/custom/stages/taco/taco.yml
 #   parameters:
 #     publish_needs: false
