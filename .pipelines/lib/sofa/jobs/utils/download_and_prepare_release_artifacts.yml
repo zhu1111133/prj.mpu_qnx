@@ -22,18 +22,25 @@ steps:
   # ----------------------------------------------------------------------
   # Download Version Artifact (Runs when artifactory_upload is TRUE)
   # ----------------------------------------------------------------------
-  - task: DownloadPipelineArtifact@2
+  - download: release_pipeline
+    artifact: VersionInfo
     displayName: 'Fetch release version from upstream pipeline artifact'
-    inputs:
-      artifactName: 'VersionInfo'
-      targetPath: '$(System.DefaultWorkingDirectory)/version'
+    condition: eq(${{ parameters.ARTIFACTORY_UPLOAD }}, true)
+
+  - script: |
+      echo "⬇️ Downloaded files:"
+      ls -R $(Pipeline.Workspace)
+      cat $(Pipeline.Workspace)/release_pipeline/VersionInfo/version.txt
+    displayName: 'Verify downloaded version.txt'
     condition: eq(${{ parameters.ARTIFACTORY_UPLOAD }}, true)
 
   - bash: |
       echo "📝 Setting RELEASE_VERSION variable..."
-      RELEASE_VERSION=$(cat $(System.DefaultWorkingDirectory)/version/version.txt)
+      RELEASE_VERSION=$(cat "$(Pipeline.Workspace)/release_pipeline/VersionInfo/version.txt")
+      echo "✅ RELEASE_VERSION = $RELEASE_VERSION"
       echo "##vso[task.setvariable variable=RELEASE_VERSION]$RELEASE_VERSION"
     displayName: 'Set RELEASE_VERSION for Artifactory upload'
+    condition: eq(${{ parameters.ARTIFACTORY_UPLOAD }}, true)
 
   - script: |
       echo "Installing JFrog CLI..."
