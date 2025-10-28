@@ -348,7 +348,7 @@ case $flash_mode in
 		mode_mtd="true"
 		mode_blk="true"
 		mode_app="true"
-		mode_calib="true"
+		mode_calib="flase"
 		mode_recovery="true"
 		;;
 	"mtd")
