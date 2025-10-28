@@ -373,7 +373,7 @@ PhaseId CampaignPhaseActivate::vsmSafetyState(Message& msg)
 
     if (!rmsg->isError()) {
         Log_Debug(m_paraRef.log) << "[VsmProvider] Received SafetyState method with values: " << ToString(rmsg->getSafetyStates());
-
+        
         const auto wasSuspended = isSuspended();
 
         // if number of conditions and states does not match, it is unsafe to update
