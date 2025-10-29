@@ -75,7 +75,8 @@
 						"wstride": 1920
 					}
 				}
-			}
+			},
+			"lpwm": "./lpwm.json"
 		}
 	},
  	"pipeline1": {
@@ -154,7 +155,8 @@
 						"wstride": 1920
 					}
 				}
-			}
+			},
+			"lpwm": "./lpwm.json"
 		}
 	},
  	"pipeline2": {
@@ -233,7 +235,8 @@
 						"wstride": 1920
 					}
 				}
-			}
+			},
+			"lpwm": "./lpwm.json"
 		}
 	},
  	"pipeline3": {
@@ -312,7 +315,8 @@
 						"wstride": 1920
 					}
 				}
-			}
+			},
+			"lpwm": "./lpwm.json"
 		}
 	}
 }
