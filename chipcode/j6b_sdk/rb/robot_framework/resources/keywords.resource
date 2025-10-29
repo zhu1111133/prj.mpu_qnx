@@ -280,3 +280,18 @@ Log Results From Json
     IF   ${received_in_mbps} != 0
         Log To File And Console   ${SPACE}${target_ip} -> ${tester_ip} : ${received_in_mbps} Mbit/s
     END
+
+Borad Type
+    [Documentation]    Determine the type of the board: 1B or 2B
+    ${stdout}=    Run Command  cat /sys/class/boardinfo/board_name
+    Log To File And Console    ${stdout}
+    Should Match Regexp    ${stdout}    (1B|2B)
+    ${type}=   Get Regexp Matches    ${stdout}    (1B|2B)
+    Log To File And Console    ${type[0]}
+    IF    "${type[0]}" == "1B"
+        Log To File And Console    The board type is 1Box
+    ELSE
+        Log To File And Console    The board type is 2Box
+    END
+    RETURN    ${type[0]}
+
