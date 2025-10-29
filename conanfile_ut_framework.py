@@ -21,8 +21,10 @@ class Mpc4MpuConanfile(ConanFile):
     settings = "os", "compiler", "arch", "build_type"
 
     # contains the name of the variant used for build folder and preset
-    variant_name = "ut_gcc"
-    
+    variant_name = ""
+    # coco_build active
+    coco_build = False
+
     # Extend this ConanFile from the RA6 base class
     python_requires = "rabbit_conan/0.3.4@ra/__"
     python_requires_extend = "rabbit_conan.ConanFileBase"
@@ -35,8 +37,20 @@ class Mpc4MpuConanfile(ConanFile):
         if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
             self.rabbit_source()
 
+    def configure(self):
+        # Read code_coverage_enabled and store in coco_build
+        self.coco_build = self.conf.get("user.mpc4_mpu:code_coverage_enabled", False)
+        print(f"Coco build active: {self.coco_build}")
+
+        if self.coco_build:
+            self.default_build_options = { "ra6_btc/*:coco": self.coco_build}
+
     def layout(self):
         if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
+            if self.coco_build:
+                self.variant_name = "coco_gcc"
+            else:
+                self.variant_name = "ut_gcc"
             self.rabbit_layout_base(build_folder_base="_build", build_folder_name=self.variant_name)
 
     #def requirements(self):
@@ -46,12 +60,20 @@ class Mpc4MpuConanfile(ConanFile):
     def build_requirements(self):
         if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
             self.test_requires("gtest_rabbit/6.2.0.1@btc/mpc4")
+        if self.coco_build:
+            self.default_build_options = { "ra6_btc/*:coco": self.coco_build }
 
     def generate(self):
         if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
             tc = CMakeToolchain(self)
 
             self.rabbit_cmake_toolchain_base_setup(tc)
+
+            if self.coco_build:
+                tc.variables["MPC4_MPU_CODE_COVERAGE_ENABLED"] = "ON"
+        
+            if self.dependencies.build["ra6_btc"].cpp_info.get_property("coco_build"):
+                tc.variables["RA6_ENABLE_COCO_REPORT_GENERATION"] = "ON"
 
             tc.variables["RA6_ENABLE_CCACHE"] = "ON"
 
