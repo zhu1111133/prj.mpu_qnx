@@ -9,12 +9,14 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_GENERIC_01
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: No
+   :da_general_comment: Reviewed with PPP6KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
    :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
+   :da_test_platform: BSW_SoL
+   :da_req_category: REQ
 
    The software shall provide an API framework for MPU application software components to trigger read operations , as defined by the diag_app deployment.
 
@@ -22,12 +24,14 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_RX_IPC_DIAGNOSTIC_CHANNEL_01
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: No
+   :da_general_comment: Reviewed with PPP6KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
    :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
+   :da_test_platform: BSW_SoL
+   :da_req_category: REQ
 
    The software shall receive diagnostic requests from the MCU via the RX IPC Channel (cpu2mcu_ins4ch2) using the `hb_ipcfhal_recv` API.
 
@@ -35,12 +39,14 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_TX_IPC_DIAGNOSTIC_CHANNEL_02
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: No
+   :da_general_comment: Reviewed with PPP6KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
    :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
+   :da_test_platform: BSW_SoL
+   :da_req_category: REQ
 
    The software shall send diagnostic responses to the MCU via the TX IPC Channel (cpu2mcu_ins4ch3) using the `hb_ipcfhal_send` API.
 
@@ -48,12 +54,14 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_DWCEQOS_DRIVER_03
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: No
+   :da_general_comment: Reviewed with PPP6KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
    :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
+   :da_test_platform: BSW_SoL
+   :da_req_category: REQ
 
    The software shall interface with the DWCEQOS Ethernet driver to perform operations including setting Test Mode, reading Link Status, and reading SQI Status via IOCTL commands.
 
@@ -61,12 +69,14 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_AUTOSAR_DIAGNOSTIC_SERVICE_04
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: No
+   :da_general_comment: Reviewed with PPP6KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
    :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
+   :da_test_platform: BSW_SoL
+   :da_req_category: REQ
 
    The software shall read diagnostic Data Identifiers (DIDs) via the AUTOSAR `MyReadWrite` service port, using the configured non-reentrant instance.
 
@@ -74,7 +84,7 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_IPC_CONFIGURATION_05
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: No
+   :da_general_comment: Reviewed with PPP6KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
@@ -87,12 +97,14 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_THREAD_MANAGEMENT_06
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: No
+   :da_general_comment: Reviewed with PPP6KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
    :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
+   :da_test_platform: BSW_SoL
+   :da_req_category: REQ
 
    The software shall create and manage dedicated RX and TX threads for handling IPC communication using `pthread_create`.
 
@@ -100,12 +112,14 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_MEMORY_MANAGEMENT_07
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: No
+   :da_general_comment: Reviewed with PPP6KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
    :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
+   :da_test_platform: BSW_SoL
+   :da_req_category: REQ
 
    The software shall use statically allocated buffers (1KB/4KB) for IPC messages to manage memory efficiently and avoid dynamic allocation overhead.
 
@@ -113,12 +127,14 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_ERROR_HANDLING_08
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: No
+   :da_general_comment: Reviewed with PPP6KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
    :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
+   :da_test_platform: BSW_SoL
+   :da_req_category: REQ
 
    The software shall implement error handling with retry logic for IPC operations, check IOCTL command returns for driver errors, and handle thread creation failures gracefully.
 
@@ -126,12 +142,14 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_TIMEOUTS_09
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: No
+   :da_general_comment: Reviewed with PPP6KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
    :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
+   :da_test_platform: BSW_SoL
+   :da_req_category: REQ
 
    The software shall ensure that all IPC operations complete within the `SMP_TIMEOUT_VAL` and that the TX thread operations complete within 5000ms.
 
@@ -139,12 +157,14 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_PERFORMANCE_10
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: No
+   :da_general_comment: Reviewed with PPP6KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
    :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
+   :da_test_platform: BSW_SoL
+   :da_req_category: REQ
 
    The software shall use atomic operations for synchronization, reuse static buffers to reduce overhead, and ensure RX/TX threads process messages with minimal latency through proper scheduling and timeout management.
 
