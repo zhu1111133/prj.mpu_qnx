@@ -31,12 +31,11 @@ steps:
       conan remote list
       
       # Upload Conan package
-      INSPECT_OUTPUT=$(conan inspect "${{ parameters.CONANFILE_PATH }}")
-      NAME=$(echo "$INSPECT_OUTPUT" | grep '^name:' | sed 's/^name: //')
-      VERSION=$(echo "$INSPECT_OUTPUT" | grep '^version:' | sed 's/^version: //')
-      USER=$(echo "$INSPECT_OUTPUT" | grep '^user:' | sed 's/^user: //' | cut -d'/' -f1)
-      CHANNEL=$(echo "$INSPECT_OUTPUT" | grep '^channel:' | sed 's/^channel: //' | cut -d'/' -f2)
+      NAME=$(conan inspect ${{ parameters.CONANFILE_PATH }} --raw name)
+      VERSION=$(conan inspect ${{ parameters.CONANFILE_PATH }} --raw version)
+      USER=$(conan inspect ${{ parameters.CONANFILE_PATH }} --raw user)
+      CHANNEL=$(conan inspect ${{ parameters.CONANFILE_PATH }} --raw channel)
       PACKAGE_INFO="$NAME/$VERSION@$USER/$CHANNEL"
       echo "$PACKAGE_INFO"
-      conan upload "$PACKAGE_INFO" -r="${{ parameters.CONAN_REMOTE }}" --all --confirm
+      # conan upload "$PACKAGE_INFO" -r=${{ parameters.CONAN_REMOTE }} --all --confirm
     displayName: 'Upload conan package from conanfile'
