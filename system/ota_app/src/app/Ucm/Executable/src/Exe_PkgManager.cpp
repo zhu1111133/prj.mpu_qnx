@@ -43,8 +43,8 @@
 #include "commonpath.hpp"
 #include "executable.hpp"
 
-//#include "ucmprovider.hpp"
-//#include "driveupdaterprovider.hpp"
+#include "ucmprovider.hpp"
+#include "driveupdaterprovider.hpp"
 
 #include "cmdline.hpp"
 
@@ -79,11 +79,11 @@ using bosch::bsw::swupdate::utl::LifeCycleCounter;
 using bosch::bsw::ucm::ComponentParameterRef;
 using bosch::bsw::ucm::ComponentsManager;
 using bosch::bsw::ucm::DataMgr;
-//using bosch::bsw::ucm::DriveUpdaterProvider;
+using bosch::bsw::ucm::DriveUpdaterProvider;
 using bosch::bsw::ucm::FunctionManager;
 using bosch::bsw::ucm::OtaPersistence;
 // using bosch::bsw::ucm::StmRequester;
-//using bosch::bsw::ucm::UCMProvider;
+using bosch::bsw::ucm::UCMProvider;
 
 using bosch::bsw::Char;
 using bosch::bsw::Int16;
@@ -133,12 +133,12 @@ int main(int argc, char* argv[])
             return EXIT_FAILURE;
         }
 
-        const AralogChannel::Ptr aralogChannel = std::make_shared<AralogChannel>("PKG", "pkg_manager", LogLevel::LInfo);
+        //const AralogChannel::Ptr aralogChannel = std::make_shared<AralogChannel>("PKG", "pkg_manager", LogLevel::LInfo);
         const ConsoleChannel::Ptr consoleChannel = std::make_shared<ConsoleChannel>(String("ConsoleChannel"), LogLevel::LInfo);
         const FileChannel::Ptr fileChannel = std::make_shared<FileChannel>(String("FileChannel"), bosch::bsw::ota_paths::LOG_DIR + "/pkg_manager.log", LogLevel::LInfo);
         const MPFileChannel::Ptr mpfileChannel = std::make_shared<MPFileChannel>(bosch::bsw::ota_paths::ERROR_LOG_LOCK_FILE, String("PKG"), String("MPFileChannel"), bosch::bsw::ota_paths::ERROR_LOG_FILE);
         Logger::Ptr logger = Logger::get();
-        logger->add(aralogChannel);
+        //logger->add(aralogChannel);
         logger->add(consoleChannel);
         logger->add(fileChannel);
         logger->add(mpfileChannel);
@@ -181,9 +181,9 @@ int main(int argc, char* argv[])
 
             Log_Info(logger) << "start components ...";
             componentsManager->start(
-                std::make_unique<FunctionManager>(parameterRef, std::make_unique<Event>(EventId::EventFunctionManager))
-                //std::make_unique<UCMProvider>(parameterRef, std::make_unique<Event>(EventId::EventUcmProvider), ara::com::InstanceIdentifier(cmdLinePtr->getInstanceId()), cmdLinePtr->getName(), ara::com::MethodCallProcessingMode::kEvent),
-                //std::make_unique<DriveUpdaterProvider>(parameterRef, std::make_unique<Event>(EventId::EventDriveUpdaterProvider)));
+                std::make_unique<FunctionManager>(parameterRef, std::make_unique<Event>(EventId::EventFunctionManager)),
+                std::make_unique<UCMProvider>(parameterRef, std::make_unique<Event>(EventId::EventUcmProvider), ara::com::InstanceIdentifier(cmdLinePtr->getInstanceId()), cmdLinePtr->getName(), ara::com::MethodCallProcessingMode::kEvent),
+                std::make_unique<DriveUpdaterProvider>(parameterRef, std::make_unique<Event>(EventId::EventDriveUpdaterProvider))
             // std::make_unique<StmRequester>(parameterRef, std::make_unique<Event>(EventId::EventStmRequester))
             );
 

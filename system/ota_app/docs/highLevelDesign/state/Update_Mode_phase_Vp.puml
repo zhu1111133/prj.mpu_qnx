@@ -1,0 +1,146 @@
+@startuml
+
+title
+<B>Update mode to phase Vp
+end title
+left to right direction
+
+state Exe_OTAClient_FuncM {
+
+  state FuncIdle{
+    FuncIdle_stmEnterUpdateMode : Get Update/Active Flags
+  }
+
+  state FuncCampaign{  
+    
+    state phase_Check{
+      state phase_Check_idle{
+        postStatusCheckReq : kStmEnterUpdateMode
+      }
+    }
+
+    state phase_Vp{
+      state phase_Vp_idle{
+        startVehiclePackageReq : extract and get vehicle package info
+      }
+    
+      state phase_Vp_working {
+ 
+        transferVehiclePackageDataReq : kUcmmVehiclePackageTransfer
+        transferVehiclePackageDataRes : clean vehicle package
+      }
+    }
+    state phase_Swp{
+      phase_Swp_idle : bind sw package event
+    }
+  [*] -> phase_Check : init
+  }
+
+}
+
+/' UCMM Req contain two parts:
+   1. new thread of event service, handle the event form other thread of OTA client or process
+   2. in OTA Client Main process, UCMM Req will subscribe two event: 
+    *  RequestedPackage -> handle package request -> new thread and ...
+    *  TransferState    -> handle transfer state
+'/
+state Exe_OTAClient_UCMMRequester{
+left to right direction
+  checkCampaignFinished : monitor progress
+  transferVehiclePackageHeaderReq : call TransferVehiclePackage
+  FuncTransferVehiclePackageDataReq : call TransferData and TransferExit
+}
+
+state Exe_OTAClient_UCMM_Requester_SM{
+  TransferState_transferring : kTransferring
+}
+
+state Exe_VpkgManager_UCMMProvider{
+  TransferVehiclePackage : ServiceInterface
+  /'resTransferVehiclePackage : Promise<TransferVehiclePackageOutput>'/
+  TransferExit : exit
+  TransferData : vehicle pkg data
+  /'resTransferExit : kVpmTransferExit'/
+
+}
+
+state Exe_VpkgManager_FuncM {
+
+  state UCMM_phaseVp{
+    state UCMM_phaseVp_idle{
+      transferVehiclePackage : kVpmTransferVehiclePackage
+    }
+    state UCMM_phaseVp_working{
+      transferExit : kVpmTransferExit
+      transferData : kVpmTransferData
+
+    }
+    state UCMM_phaseVp_checking{
+      checkVPackage : vpkg verify
+    }
+  }
+  state UCMM_phaseSwp{
+    UCMM_phaseSwp_idle : campaignCmpVp
+  }
+
+}
+vpkgfile : file
+
+/'phase change to Vp'/
+FuncIdle_stmEnterUpdateMode #LightGreen --> FuncCampaign : kStmEnterUpdateMode
+postStatusCheckReq --> startVehiclePackageReq : kFuncStartVehiclePackage
+/'OTA client FucM phase Vp call startVehiclePackageReq, 
+it will extract vehicle package and send cmd to UCMM Req'/
+startVehiclePackageReq --> transferVehiclePackageHeaderReq : 1. kFuncTransferVehiclePackage
+startVehiclePackageReq --> phase_Vp_working : 2. change to kWorking status
+/'UCMM Req will call transferVehiclePackageHeaderReq, it will call service interface proxy in UCMM provide'/
+transferVehiclePackageHeaderReq --> TransferVehiclePackage : 1. call proxy service interface TransferVehiclePackage from UCMM provider
+/'if proxy didn't return error, will sent FuncTransferVehiclePackageRes to Func Manager with TID'/
+/'remove this since no real meaning of this step
+transferVehiclePackageHeaderReq --> transferVehiclePackageRes '/
+/'then new a thread - checkFinished,  '/
+transferVehiclePackageHeaderReq --> checkCampaignFinished : 2. new thread
+/'UCMM provider proxy service interface will call transferVehiclePackage in UCMM FuncM phasevp'/
+TransferVehiclePackage --> transferVehiclePackage : kVpmTransferVehiclePackage
+/'UCMM FuncM phase vp idle function transferVehiclePackage will'/
+/'1.  open vpkg file
+  2.  send event VpmTransferVehiclePackageRes to UCMM provider
+  3.  set kTransferring state '/
+transferVehiclePackage --> vpkgfile : open(m_fd)
+/'transferVehiclePackage --> resTransferVehiclePackage : 2. VpmTransferVehiclePackageRes'/
+transferVehiclePackage --> TransferState_transferring: set kTransferring status
+
+/'UCMM transfer state machine send kUcmmVehiclePackageTransfer to OTA Client FucnM Phase Vp'/
+TransferState_transferring --> transferVehiclePackageDataReq: kUcmmVehiclePackageTransfer
+
+/' OTA Client FucnM Phase Vp sent event to UCMM Requester '/
+transferVehiclePackageDataReq --> FuncTransferVehiclePackageDataReq : kFuncTransferVehiclePackageData
+
+/'UCMM Requester will read data and transfer it by proxy api TransferData in while loop'/
+FuncTransferVehiclePackageDataReq --> TransferData : 1. call proxy api  TransferData
+TransferData --> transferData : kVpmTransferData
+transferData --> vpkgfile : write(m_fd)
+FuncTransferVehiclePackageDataReq --> TransferExit : 2. call proxy api  TransferExit
+TransferExit --> transferExit : kVpmTransferExit
+transferExit --> vpkgfile : close(m_fd)
+/'Vehicle package verify'/
+transferExit --> checkVPackage : kCheckVPackage
+checkVPackage--> UCMM_phaseSwp_idle #LightCoral: kCampaignCmpVp  
+
+/'checkVPackage --> resTransferExit: kVpmTransferExit'/
+
+' if all data transferred, it will call proxy api TransferExit, than send event kFuncTransferVehiclePackageData to OTA client FuncM phase Vp '/
+FuncTransferVehiclePackageDataReq --> transferVehiclePackageDataRes : 3. kFuncTransferVehiclePackageData
+
+/'OTA Client FuncM will transfer stsId KDone and change phase to kSwp, kSwp will stay in idle and get '/
+transferVehiclePackageDataRes --> phase_Swp_idle #LightCoral : kSwp
+
+
+
+
+
+
+@enduml
+
+
+
