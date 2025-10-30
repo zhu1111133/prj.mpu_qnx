@@ -107,7 +107,8 @@ extensions = [
     "sphinx.ext.inheritance_diagram",
     "sphinx_design",
     "sphinxcontrib.jquery",
-
+    "taco.taco_management_extension",
+    "taco.test_case_extension",
 ]
 
 # Plantuml
@@ -150,6 +151,36 @@ instance_uri = "urn:demonstrator:instance:"
 config_parser = NeedsConfigParser(instance_prefix=elefanto_instance_prefix, instance_uri=instance_uri)
 # config_parser.parse_configs(original_config_path=str(metamodel_path / "needs.py"), ontology_paths=ontologies)
 needs_types, needs_extra_options, needs_extra_links, needs_warnings = config_parser.get_configs()
+
+# Taco extension
+taco_test_management = ["test/test_management"]
+taco_test_cases = ["tools/taco_mpu/examples/variant_example/"]
+taco_output_testcases = "../../taco_mpu/examples/rst/generated/"
+taco_output_dir = "../../taco_mpu/examples/rst/generated/test_management/"
+needs_types.extend(
+    [
+        {"directive": "test-plan", "title": "Test Plan", "prefix": "TP_", "color": "#00BFFF", "style": "octagon"},
+        {"directive": "test-suite", "title": "Test Suite", "prefix": "TS_", "color": "#FFD700", "style": "ellipse"},
+    ]
+)
+needs_extra_links.extend(
+    [
+        {
+            "option": "test_suites",
+            "incoming": "Test_Plan",  # reverse relation
+            "outgoing": "Test_suites",
+            "copy": False,
+            "style": "#A9D6E5",
+        },
+        {
+            "option": "test_cases",
+            "incoming": "Tested_by",  # reverse relation
+            "outgoing": "Test_Cases",
+            "copy": False,
+            "style": "#F4A261",
+        },
+    ]
+)
 
 # sphinx-needs layout options
 # add permalink icon
