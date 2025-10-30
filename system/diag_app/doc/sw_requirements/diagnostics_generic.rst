@@ -9,7 +9,7 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_GENERIC_01
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: Reviewed with PPP6KOR
+   :da_general_comment: Reviewed with NJR5KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
@@ -24,7 +24,7 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_RX_IPC_DIAGNOSTIC_CHANNEL_01
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: Reviewed with PPP6KOR
+   :da_general_comment: Reviewed with NJR5KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
@@ -39,7 +39,7 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_TX_IPC_DIAGNOSTIC_CHANNEL_02
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: Reviewed with PPP6KOR
+   :da_general_comment: Reviewed with NJR5KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
@@ -54,7 +54,7 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_DWCEQOS_DRIVER_03
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: Reviewed with PPP6KOR
+   :da_general_comment: Reviewed with NJR5KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
@@ -69,7 +69,7 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_AUTOSAR_DIAGNOSTIC_SERVICE_04
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: Reviewed with PPP6KOR
+   :da_general_comment: Reviewed with NJR5KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
@@ -84,7 +84,7 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_IPC_CONFIGURATION_05
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: Reviewed with PPP6KOR
+   :da_general_comment: Reviewed with NJR5KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
@@ -97,7 +97,7 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_THREAD_MANAGEMENT_06
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: Reviewed with PPP6KOR
+   :da_general_comment: Reviewed with NJR5KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
@@ -112,7 +112,7 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_MEMORY_MANAGEMENT_07
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: Reviewed with PPP6KOR
+   :da_general_comment: Reviewed with NJR5KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
@@ -127,7 +127,7 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_ERROR_HANDLING_08
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: Reviewed with PPP6KOR
+   :da_general_comment: Reviewed with NJR5KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
@@ -142,7 +142,7 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_TIMEOUTS_09
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: Reviewed with PPP6KOR
+   :da_general_comment: Reviewed with NJR5KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
@@ -157,7 +157,7 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_PERFORMANCE_10
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: Reviewed with PPP6KOR
+   :da_general_comment: Reviewed with NJR5KOR
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
