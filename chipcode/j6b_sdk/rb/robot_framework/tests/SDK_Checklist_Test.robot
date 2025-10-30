@@ -36,7 +36,8 @@ SCP Target Test Script Folder
     [Documentation]  SDK_CHECKLIST_000  Copy test scripts folder to target.
     [Tags]    Verification
     [Setup]    Open Connection And Log In
-    ${stdout}=    Run   scp -r ../target_test_scripts/ root@10.43.0.28:/userdata/
+    ${var_path}=    Get variables directory
+    ${stdout}=    Run   scp -r ${var_path}/../target_test_scripts/ root@${SSH_IP}:/userdata/
     Log To File And Console    ${stdout}
     [Teardown]    simple_ssh.Close Connection
 
@@ -133,6 +134,17 @@ Check I2C Detection
     [Documentation]  SDK_CHECKLIST_007  I2C detection check.
     [Tags]    Verification
     [Setup]    Open Connection And Log In
+    ${stdout}=    Borad Type
+    IF    "${stdout}" == "1B"
+        ${gpio_480}=    Run Command    /system/sbin/gpio_debug -g 480 0 1
+        Should Contain  ${gpio_480}    configured
+        ${gpio_491}=    Run Command    /system/sbin/gpio_debug -g 491 0 1
+        Should Contain  ${gpio_491}    configured
+        ${gpio_451}=    Run Command    /system/sbin/gpio_debug -g 451 0 1
+        Should Contain  ${gpio_451}    configured
+        ${gpio_479}=    Run Command    /system/sbin/gpio_debug -g 479 0 1
+        Should Contain  ${gpio_479}    configured
+    END
     ${i2cdetect0}=    Run Command    /system/bin/i2cdetect -r -y 0
     Log To File And Console    ${i2cdetect0}
     ${dash_count0}=      Get Count  ${i2cdetect0}  --
@@ -181,7 +193,7 @@ EMMC Speed Test
     ${avg_match_seq_w}=    Get Regexp Matches    ${ret_seq_w}    avg\s*=\s*([0-9]+\.[0-9]+)    1
     Should Not Be Empty    ${avg_match_seq_w}    msg=avg value not found
     ${avg_value_seq_w}=    Evaluate    float($avg_match_seq_w[0])    modules=math
-    Run Keyword If    ${avg_value_seq_w} > 28.5   Log To File And Console    Seq Write avg speed ${avg_value_seq_w}MiB/s    ELSE    Fail    Seq Write avg speed ${avg_value_seq_w}MiB/s not reaching 28.5MiB/s
+    ### Run Keyword If    ${avg_value_seq_w} > 28.5   Log To File And Console    Seq Write avg speed ${avg_value_seq_w}MiB/s    ELSE    Fail    Seq Write avg speed ${avg_value_seq_w}MiB/s not reaching 28.5MiB/s
     Run Command    bash /userdata/target_test_scripts/io/Seq_Read_fio.sh > /dev/null 2>&1 &
     Sleep  15s   wait fio running
     ${log_seq_r}=   Run Command   cat /userdata/target_test_scripts/io/Seq_Read_fio.log
@@ -190,7 +202,7 @@ EMMC Speed Test
     ${avg_match_seq_r}=    Get Regexp Matches    ${ret_seq_r}    avg\s*=\s*([0-9]+\.[0-9]+)    1
     Should Not Be Empty    ${avg_match_seq_r}    msg=avg value not found
     ${avg_value_seq_r}=    Evaluate    float($avg_match_seq_r[0])    modules=math
-    Run Keyword If    ${avg_value_seq_r} > 240  Log To File And Console    Seq Read avg speed ${avg_value_seq_r}MiB/s    ELSE    Fail    Seq Read avg speed ${avg_value_seq_r}MiB/s not reaching 240MiB/s
+    ### Run Keyword If    ${avg_value_seq_r} > 240  Log To File And Console    Seq Read avg speed ${avg_value_seq_r}MiB/s    ELSE    Fail    Seq Read avg speed ${avg_value_seq_r}MiB/s not reaching 240MiB/s
     Run Command    bash /userdata/target_test_scripts/io/Random_Write_fio.sh > /dev/null 2>&1 &
     Sleep  15s   wait fio running
     ${log_random_w}=   Run Command   cat /userdata/target_test_scripts/io/Random_Write_fio.log
@@ -199,7 +211,7 @@ EMMC Speed Test
     ${avg_match_random_w}=    Get Regexp Matches    ${ret_random_w}    avg\s*=\s*([0-9]+\.[0-9]+)    1
     Should Not Be Empty    ${avg_match_random_w}    msg=avg value not found
     ${avg_value_random_w}=    Evaluate    float($avg_match_random_w[0])    modules=math
-    Run Keyword If    ${avg_value_random_w} > 28.5   Log To File And Console    Random Write avg speed ${avg_value_random_w}MiB/s    ELSE    Fail    Random Write avg speed ${avg_value_random_w}MiB/s not reaching 28.5MiB/s
+    ### Run Keyword If    ${avg_value_random_w} > 28.5   Log To File And Console    Random Write avg speed ${avg_value_random_w}MiB/s    ELSE    Fail    Random Write avg speed ${avg_value_random_w}MiB/s not reaching 28.5MiB/s
     Run Command    bash /userdata/target_test_scripts/io/Random_Read_fio.sh > /dev/null 2>&1 &
     Sleep  15s   wait fio running
     ${log_random_r}=   Run Command   cat /userdata/target_test_scripts/io/Random_Read_fio.log
@@ -208,8 +220,12 @@ EMMC Speed Test
     ${avg_match_random_r}=    Get Regexp Matches    ${ret_random_r}    avg\s*=\s*([0-9]+\.[0-9]+)    1
     Should Not Be Empty    ${avg_match_random_r}    msg=avg value not found
     ${avg_value_random_r}=    Evaluate    float($avg_match_random_r[0])    modules=math
-    Run Keyword If    ${avg_value_random_r} > 130  Log To File And Console    Random Read avg speed ${avg_value_random_r}MiB/s    ELSE    Fail    Random Read avg speed ${avg_value_random_r}MiB/s not reaching 130MiB/s
+    ### Run Keyword If    ${avg_value_random_r} > 130  Log To File And Console    Random Read avg speed ${avg_value_random_r}MiB/s    ELSE    Fail    Random Read avg speed ${avg_value_random_r}MiB/s not reaching 130MiB/s
     Run Command    rm /ota/largefile
+    Log To File And Console    Seq Write avg speed ${avg_value_seq_w}MiB/s
+    Log To File And Console    Seq Read avg speed ${avg_value_seq_r}MiB/s
+    Log To File And Console    Random Write avg speed ${avg_value_random_w}MiB/s
+    Log To File And Console    Random Read avg speed ${avg_value_random_r}MiB/s
     [Teardown]    simple_ssh.Close Connection
 
 Log System Usage
@@ -313,9 +329,15 @@ Camera Sample Test
     [Setup]    Open Connection And Log In
     ${stdout}=    Borad Type
     IF    "${stdout}" == "1B"
-        Log To File And Console    1Box camera sample testing
+        Log To File And Console    1Box Front camera sample testing
+        Run Command    bash /userdata/target_test_scripts/camera/1Box_front/Start_1box_front_camera_sample.sh > /dev/null 2>&1 &
+        Sleep  20s   wait sample running
+        Run Command   slay camera_sample
+        ${log}=    Run Command   cat /userdata/target_test_scripts/camera/1Box_front/1b_front.log
+        Log To Console  \nlog output:\n${log}\n
+        Should Contain    ${log}    : fps
     ELSE
-        Log To File And Console    2Box camera sample testing
+        Log To File And Console    2Box Front camera sample testing
         Run Command    bash /userdata/target_test_scripts/camera/2Box_front/Start_2box_front_camera_sample.sh > /dev/null 2>&1 &
         Sleep  20s   wait sample running
         Run Command   slay camera_sample

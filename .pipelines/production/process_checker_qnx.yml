@@ -43,7 +43,6 @@ pr:
       - "CODEOWNERS"
       - "**/*.md"
       - "*.md"
-      - "**/*.rst"
 
 name: PR-$(System.PullRequest.PullRequestNumber)-$(Date:yyyyMMdd)$(Rev:.r)
 appendCommitMessageToRunName: true
