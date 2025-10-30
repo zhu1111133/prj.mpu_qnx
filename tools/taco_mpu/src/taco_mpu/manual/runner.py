@@ -25,6 +25,7 @@ class ManualRunnerABC(taco.das.DASRunnerABC):
         self.needs_file_pipeline = Path(repo_root) / "needs.json"
         self.needs_file_repo = Path(repo_root) / ".build/html/needs.json"
         self.rst_directory = Path(repo_root) / "tools/taco_mpu/examples/rst"
+        self.test_suite = Path(repo_root) / "test/test_management/test_suites"
 
         # Kafka parameters
         self.namespace = "urn:mpc4-mpu-qnx:"
@@ -36,13 +37,7 @@ class ManualRunnerABC(taco.das.DASRunnerABC):
 
     def _output(self, job_handles: list[taco.JobHandle]) -> None:
         """Project specific _output function."""
-        report_folder = Path.cwd() / "example" / "generated" / "reports"
-        report_folder.mkdir(parents=True, exist_ok=True)
-
-        report_json_file = report_folder / "jobs_report.json"
-        report_csv_file = report_folder / "jobs_report.csv"
-        self.report_generator.generate_csv(job_handles=job_handles, filepath=report_csv_file)
-        self.report_generator.generate_json(job_handles=job_handles, filepath=report_json_file)
+        _ = job_handles
 
     def _kafka_info(self, job_handles: list[taco.JobHandle]) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         """Return Kafka information for the report.

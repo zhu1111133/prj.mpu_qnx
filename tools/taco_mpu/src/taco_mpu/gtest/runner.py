@@ -36,8 +36,9 @@ class GTestRunner(RunnerABC):
         """Filter the dataframe based on the filter string and values."""
         filter_values = {
             "test_env": "gTest",
-            "da_variation_point": [self.variant],
         }
+        if self.enable_variant:
+            filter_values["da_variation_point"] = self.variant
         dataframe = self.filter.add_filter(**filter_values).filter(dataframe=dataframe)
         self.filter.reset_filter()
         return dataframe
