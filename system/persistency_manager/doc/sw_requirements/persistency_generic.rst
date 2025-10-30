@@ -43,3 +43,42 @@ The following chapter describes all requirements for `persistency_manager`.
    :da_cfr_index: Low
 
    Configured persistency data shall be retained in non-volatile memory and remain accessible after system power cycles.
+
+.. req-sw:: A new section Calib in eMMC shall be created with 1M size to store the Intrinsic calibration file.
+   :id: REQ_SW_FV_IF_PDM_GENERIC_04
+   :da_safety_integrity: ASIL B
+   :derives:
+   :da_general_comment: 
+   :da_safety_relevance: FUSA
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: No
+   :da_cfr_index: Low
+
+   Adding emmc partition of 1MB to store calibration data   
+
+.. req-sw:: The Calib section shall be mounted as Read Only drive at startup
+   :id: REQ_SW_FV_IF_PDM_GENERIC_05
+   :da_safety_integrity: ASIL B
+   :derives:
+   :da_general_comment: 
+   :da_safety_relevance: FUSA
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: No
+   :da_cfr_index: Low
+
+   During startup emmc calib partition shall be mounted as Read Only drive
+
+.. req-sw:: The Calib section should not be updated by OTA.
+   :id: REQ_SW_FV_IF_PDM_GENERIC_06
+   :da_safety_integrity: ASIL B
+   :derives:
+   :da_general_comment: 
+   :da_safety_relevance: FUSA
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: No
+   :da_cfr_index: Low
+
+   The emmc calib partition should not be updatable via OTA.   
