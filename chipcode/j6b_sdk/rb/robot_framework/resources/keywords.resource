@@ -295,3 +295,8 @@ Borad Type
     END
     RETURN    ${type[0]}
 
+Get variables directory
+    [Documentation]    Get absolute path of variables folder
+    ${stdout}=    simple_ssh.get script directory
+    Log To File And Console    simple_ssh.py path is ${stdout}
+    RETURN    ${stdout}
