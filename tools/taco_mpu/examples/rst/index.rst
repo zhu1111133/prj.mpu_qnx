@@ -7,9 +7,8 @@ Test Taco SW Feature and Variant Examples
 .. toctree::
    :numbered:
    :maxdepth: 1
-   :caption: Taco SW Features and Variants
+   :caption: Taco SW Features
 
-   ./variant/example_taco_sw_variant.rst
    ./feature/example_taco_sw_feature.rst
 
 Test Taco SW Requirement Examples
@@ -31,3 +30,13 @@ Test Taco test-case
    :caption: Taco SW Tests
 
    ./software-tests/software_tests.rst
+
+Test Taco Test Selection and Test Suite
+---------------------------------------
+
+.. toctree::
+   :numbered:
+   :maxdepth: 1
+   :caption: Taco SW Tests
+
+   ./generated/test_management/index.rst

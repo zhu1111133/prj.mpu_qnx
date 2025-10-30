@@ -104,6 +104,16 @@ parameters:
         setup_env: ../../../custom/jobs/unittest/setup_env_doxygen.yml
         docker_image: default_image
         pool: default_pool
+      coverage:
+        enabled: true
+        setup_env: ../../../custom/jobs/coverage/setup_env_coverage.yml
+        docker_image: default_image
+        pool: default_pool
+        coverage_variants: ["coco_gcc"]
+        splunk_upload: false
+        splunk_variant: "ppj_fvg4"
+        splunk_oem: "Platform"
+        artifactory_upload: false
       unittests:
         enabled: true
         setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
@@ -153,6 +163,13 @@ parameters:
         setup_env: ../../../custom/jobs/unittest/setup_env_doxygen.yml
         docker_image: default_image
         pool: default_pool
+      coverage:
+        enabled: false
+        setup_env: ../../../custom/jobs/coverage/setup_env_coverage.yml
+        docker_image: default_image
+        pool: default_pool
+        coverage_variants: ["dummy"]
+        splunk_upload: false
       unittests:
         enabled: false
         setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
@@ -200,6 +217,13 @@ parameters:
         setup_env: ../../../custom/jobs/unittest/setup_env_doxygen.yml
         docker_image: default_image
         pool: default_pool
+      coverage:
+        enabled: false
+        setup_env: ../../../custom/jobs/coverage/setup_env_coverage.yml
+        docker_image: default_image
+        pool: default_pool
+        coverage_variants: ["dummy"]
+        splunk_upload: false
       unittests:
         enabled: false
         setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
@@ -222,9 +246,9 @@ stages:
   - template: ../lib/custom/stages/unittest/unittest.yml
     parameters:
       VARIANT: ${{ variant }}
-  # - template: ../lib/custom/stages/coverage/coverage.yml
-  #   parameters:
-  #     VARIANT: ${{ variant }}
+  - template: ../lib/custom/stages/coverage/coverage.yml
+    parameters:
+      VARIANT: ${{ variant }}
   # - template: ../lib/custom/stages/doxygen/doxygen.yml
   #   parameters:
   #     VARIANT: ${{ variant }}

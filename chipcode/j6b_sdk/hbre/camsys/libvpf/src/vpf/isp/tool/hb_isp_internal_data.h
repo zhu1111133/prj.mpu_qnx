@@ -80,9 +80,9 @@ static const cmd_info_t cmd_info[44u] = {
 };
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
-static const uint32_t hardware_size = 236u;
+static const uint32_t hardware_size = 241u;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
-static const hardware_info_t hardware_info[236u] = {
+static const hardware_info_t hardware_info[241u] = {
    {"Pipeline/Bypass input formatter", 0xe040, 1, 2, 2, 32},
    {"Pipeline/Bypass channel switch", 0xe040, 1, 3, 3, 32},
    {"Pipeline/Bypass video test gen", 0xe040, 1, 4, 4, 32},
@@ -319,6 +319,11 @@ static const hardware_info_t hardware_info[236u] = {
    {"gamma be1 mem/Data", 0x12c00, 256, 0, 31, 32},
    {"ca correction mem/Data", 0x18000, 4096, 0, 31, 32},
    {"shading mem/Data", 0x1c000, 3072, 0, 31, 32},
+   {"White Balance/Gain 00", 0xe3c0, 1, 0, 11, 32},
+   {"White Balance/Gain 01", 0xe3c4, 1, 0, 11, 32},
+   {"White Balance/Gain 10", 0xe3c8, 1, 0, 11, 32},
+   {"White Balance/Gain 11", 0xe3cc, 1, 0, 11, 32},
+   {"RGGB Start", 0xe018, 1, 0, 1, 32},
 };
 
 

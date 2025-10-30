@@ -31,7 +31,7 @@ on:
       docker_image:
         type: string
         required: false
-        default: "artifactory-02.boschdevcloud.com/dx-docker-stable-local/sofa-base:2025.08.26.183417-slim"
+        default: "artifactory-02.boschdevcloud.com/mpc4-docker-release-local/mpu:2025-10-21.161558-base"
       ref:
         type: string
         required: false
@@ -71,6 +71,7 @@ jobs:
         echo password ${{ secrets.ARTIFACTORY_TOKEN }} >> ~/.netrc &&\
         chmod og-rw ~/.netrc &&\
         cd /workspaces && ./tools/docs/generate_sphinx_doc.sh &&\
+        rm -rf generated &&\
         rm ~/.netrc"
     
     - name: Setup Python
