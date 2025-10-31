@@ -1567,6 +1567,13 @@
               <ELEMENTS>
                 <MACHINE-DESIGN>
                   <SHORT-NAME>FlexibleSafety_MD</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="DSOMEIP-CONFIG">
+                        <SD GID="sd_collection_timeout">0.05</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
                   <COMMUNICATION-CONNECTORS>
                     <ETHERNET-COMMUNICATION-CONNECTOR>
                       <SHORT-NAME>FlexibleSafety_ECC</SHORT-NAME>
