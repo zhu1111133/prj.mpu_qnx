@@ -104,3 +104,11 @@ MPU unit test framework
    cmake --build --preset ut_gcc --target mpc4_mcu_app_all_unit_tests
    cmake --build --preset ut_gcc --target test
    ```
+
+  Coco and unit test build and execution for gcc on PC
+   ```bash
+   conan install ./conanfile_ut_framework.py -pr:h tools/conan/profiles/coco_gcc --build=missing
+   cmake --preset coco_gcc
+   cmake --build --preset coco_gcc --target mpc4_mcu_app_all_unit_tests
+   cmake --build --preset coco_gcc --target test
+   ```

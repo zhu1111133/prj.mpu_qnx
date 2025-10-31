@@ -71,7 +71,14 @@ steps:
 
   - bash: |
       echo '==============Determine Kafka file=============='
-      if [ "$(pool_loc)" == *"vmss"* ]; then
+      echo "Using pool: ${{ parameters.pool_name }}"
+      if [ "${{ parameters.pool_name }}" == *"mdp-mpc4"* ]; then
+        echo "Cloud Kafka file: $(kafka_cloud)"
+        echo "##vso[task.setvariable variable=codey_kafka_file]$(kafka_cloud)"
+      elif [[ "${{ parameters.pool_name }}" == *"vmss-ubuntu-mpc4fw"* ]]; then
+        echo "Cloud Kafka file: $(kafka_cloud)"
+        echo "##vso[task.setvariable variable=codey_kafka_file]$(kafka_cloud)"
+      elif [[ "${{ parameters.pool_name }}" == *"default"* ]]; then
         echo "Cloud Kafka file: $(kafka_cloud)"
         echo "##vso[task.setvariable variable=codey_kafka_file]$(kafka_cloud)"
       else
