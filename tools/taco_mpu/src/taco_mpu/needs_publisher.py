@@ -31,7 +31,7 @@ class NeedsPublisher:
         topic = "service.elefanto.prod-write-triples"
         repo_root = Path(__file__).parents[4]
 
-        schema_path = repo_root / "docs/build/rdf/schema.ttl"
+        schema_path = repo_root / "tools/docs/build/rdf/schema.ttl"
         needs_path = repo_root / ".build/html/needs.json"
 
         ttl_data = make_needs.get_needs_graph(

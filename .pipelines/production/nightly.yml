@@ -122,6 +122,19 @@ parameters:
         unittest_variants: ["ut_gcc"]
         splunk_upload: false
         artifactory_upload: false
+      taco:
+        enabled: true
+        docker_image: default_image
+        pool: default_pool
+        variant: mpc4_base
+        needs_upload: true
+        gtest:
+          enabled: true
+          setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
+          preset: ut_gcc
+          target: mpc4_mcu_app_all_unit_tests
+        fast:
+          enabled: false
 
     - name: cpj_nissan
       build:
@@ -177,6 +190,17 @@ parameters:
         pool: default_pool
         unittest_variants: ["dummy"]
         artifactory_upload: false
+      taco:
+        enabled: false
+        docker_image: default_image
+        pool: default_pool
+        gtest:
+          enabled: false
+          setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
+          preset: dummy
+          target: dummy
+        fast:
+          enabled: false
 
     - name: ppj_fvg4_dv
       build:
@@ -231,6 +255,17 @@ parameters:
         pool: default_pool
         unittest_variants: ["dummy"]
         artifactory_upload: false
+      taco:
+        enabled: false
+        docker_image: default_image
+        pool: default_pool
+        gtest:
+          enabled: false
+          setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
+          preset: dummy
+          target: dummy
+        fast:
+          enabled: false
 
 stages:
 - ${{ each variant in parameters.VARIANTS }}:
@@ -247,6 +282,9 @@ stages:
     parameters:
       VARIANT: ${{ variant }}
   - template: ../lib/custom/stages/coverage/coverage.yml
+    parameters:
+      VARIANT: ${{ variant }}
+  - template: ../lib/custom/stages/taco/taco.yml
     parameters:
       VARIANT: ${{ variant }}
   # - template: ../lib/custom/stages/doxygen/doxygen.yml
