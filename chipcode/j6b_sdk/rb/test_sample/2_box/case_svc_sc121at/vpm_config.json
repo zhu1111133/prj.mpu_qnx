@@ -5,8 +5,8 @@
 				"input": {
 					"mipi": {
 						"enable": 1,
-						"width": 1280,
-						"height": 960,
+						"width": 1304,
+						"height": 984,
 						"format": 30,
 						"vc_index": 0,
 						"rx_index": 4,
@@ -14,7 +14,8 @@
 						"function": {
 							"enable_frame_id": 1,
 							"set_init_frame_id": 1,
-							"enable_pattern": 0
+							"enable_pattern": 0,
+							"lpwm_trig_sel": 0
 						}
 					},
 					"ddr_in":{
@@ -30,13 +31,13 @@
 						"buf_num": 6,
 						"format": 30,
 						"pack_mode": 0,
-						"wstride": 1280,
+						"wstride": 2048,
 						"roi": {
 							"roi_en":0,
 							"roi_x": 0,
 							"roi_y": 0,
-							"roi_width": 1280,
-							"roi_height": 960
+							"roi_width": 1304,
+							"roi_height": 984
 						},
 						"rawds": {
 							"rawds_en": 0,
@@ -63,28 +64,28 @@
 							"roi_en":0,
 							"roi_x": 0,
 							"roi_y": 0,
-							"roi_width": 1280,
-							"roi_height": 960
+							"roi_width": 1304,
+							"roi_height": 984
 						},
 						"emb_en": 0,
 						"embeded_dependence": 1,
-						"embeded_width": 1280,
+						"embeded_width": 1304,
 						"embeded_height": 2,
 						"format": 30,
-						"wstride": 1280
+						"wstride": 2048
 					}
 				}
 			}
 		}
 	},
-	"pipeline1": {
+ 	"comment_pipeline1": {
 		"vin_node0": {
 			"cim": {
 				"input": {
 					"mipi": {
 						"enable": 1,
-						"width": 1280,
-						"height": 960,
+						"width": 1304,
+						"height": 984,
 						"format": 30,
 						"vc_index": 1,
 						"rx_index": 4,
@@ -92,7 +93,8 @@
 						"function": {
 							"enable_frame_id": 1,
 							"set_init_frame_id": 1,
-							"enable_pattern": 0
+							"enable_pattern": 0,
+							"lpwm_trig_sel": 0
 						}
 					},
 					"ddr_in":{
@@ -108,13 +110,13 @@
 						"buf_num": 6,
 						"format": 30,
 						"pack_mode": 0,
-						"wstride": 1280,
+						"wstride": 2048,
 						"roi": {
 							"roi_en":0,
 							"roi_x": 0,
 							"roi_y": 0,
-							"roi_width": 1280,
-							"roi_height": 960
+							"roi_width": 1304,
+							"roi_height": 984
 						},
 						"rawds": {
 							"rawds_en": 0,
@@ -141,28 +143,28 @@
 							"roi_en":0,
 							"roi_x": 0,
 							"roi_y": 0,
-							"roi_width": 1280,
-							"roi_height": 960
+							"roi_width": 1304,
+							"roi_height": 984
 						},
 						"emb_en": 0,
 						"embeded_dependence": 1,
-						"embeded_width": 1280,
+						"embeded_width": 1304,
 						"embeded_height": 2,
 						"format": 30,
-						"wstride": 1280
+						"wstride": 2048
 					}
 				}
 			}
 		}
 	},
-	"pipeline2": {
+ 	"comment_pipeline2": {
 		"vin_node0": {
 			"cim": {
 				"input": {
 					"mipi": {
 						"enable": 1,
-						"width": 1280,
-						"height": 960,
+						"width": 1304,
+						"height": 984,
 						"format": 30,
 						"vc_index": 2,
 						"rx_index": 4,
@@ -170,7 +172,8 @@
 						"function": {
 							"enable_frame_id": 1,
 							"set_init_frame_id": 1,
-							"enable_pattern": 0
+							"enable_pattern": 0,
+							"lpwm_trig_sel": 0
 						}
 					},
 					"ddr_in":{
@@ -186,13 +189,13 @@
 						"buf_num": 6,
 						"format": 30,
 						"pack_mode": 0,
-						"wstride": 1280,
+						"wstride": 2048,
 						"roi": {
 							"roi_en":0,
 							"roi_x": 0,
 							"roi_y": 0,
-							"roi_width": 1280,
-							"roi_height": 960
+							"roi_width": 1304,
+							"roi_height": 984
 						},
 						"rawds": {
 							"rawds_en": 0,
@@ -219,28 +222,28 @@
 							"roi_en":0,
 							"roi_x": 0,
 							"roi_y": 0,
-							"roi_width": 1280,
-							"roi_height": 960
+							"roi_width": 1304,
+							"roi_height": 984
 						},
 						"emb_en": 0,
 						"embeded_dependence": 1,
-						"embeded_width": 1280,
+						"embeded_width": 1304,
 						"embeded_height": 2,
 						"format": 30,
-						"wstride": 1280
+						"wstride": 2048
 					}
 				}
 			}
 		}
 	},
-	"pipeline3": {
+ 	"comment_pipeline3": {
 		"vin_node0": {
 			"cim": {
 				"input": {
 					"mipi": {
 						"enable": 1,
-						"width": 1280,
-						"height": 960,
+						"width": 1304,
+						"height": 984,
 						"format": 30,
 						"vc_index": 3,
 						"rx_index": 4,
@@ -248,7 +251,8 @@
 						"function": {
 							"enable_frame_id": 1,
 							"set_init_frame_id": 1,
-							"enable_pattern": 0
+							"enable_pattern": 0,
+							"lpwm_trig_sel": 0
 						}
 					},
 					"ddr_in":{
@@ -264,13 +268,13 @@
 						"buf_num": 6,
 						"format": 30,
 						"pack_mode": 0,
-						"wstride": 1280,
+						"wstride": 2048,
 						"roi": {
 							"roi_en":0,
 							"roi_x": 0,
 							"roi_y": 0,
-							"roi_width": 1280,
-							"roi_height": 960
+							"roi_width": 1304,
+							"roi_height": 984
 						},
 						"rawds": {
 							"rawds_en": 0,
@@ -297,15 +301,15 @@
 							"roi_en":0,
 							"roi_x": 0,
 							"roi_y": 0,
-							"roi_width": 1280,
-							"roi_height": 960
+							"roi_width": 1304,
+							"roi_height": 984
 						},
 						"emb_en": 0,
 						"embeded_dependence": 1,
-						"embeded_width": 1280,
+						"embeded_width": 1304,
 						"embeded_height": 2,
 						"format": 30,
-						"wstride": 1280
+						"wstride": 2048
 					}
 				}
 			}
