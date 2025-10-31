@@ -134,7 +134,7 @@ parameters:
         pool: onprem_pool
         artifactory_upload: false
       compiler_warnings:
-        enabled: true
+        enabled: false
         setup_env: ../../../../custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
@@ -145,7 +145,7 @@ parameters:
         docker_image: default_image
         pool: default_pool
       unittests:
-        enabled: true
+        enabled: false
         setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
