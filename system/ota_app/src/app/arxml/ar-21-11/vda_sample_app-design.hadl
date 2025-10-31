@@ -1,0 +1,10 @@
+import ara_ucm.pkgmgr.vdi.VehicleDriverApplication
+
+package vehicle_driver_interface {
+	component VehicleDriverApplication {
+		require VehicleDriverApplication id single for VehicleDriverApplication
+	}
+}
+		
+
+		

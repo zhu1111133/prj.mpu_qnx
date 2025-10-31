@@ -1,12 +1,3 @@
-"""
-   Copyright (C) 2025 Robert Bosch GmbH.
-   The reproduction, distribution and utilization of this file as well
-   as the communication of its contents to others without express
-   authorization is prohibited. Offenders will be held liable for the
-   payment of damages. All rights reserved in the event of the grant of
-   a patent, utility model or design.
-"""
-
 # //=============================================================================
 # //  C O P Y R I G H T
 # //-----------------------------------------------------------------------------
@@ -54,8 +45,8 @@ def post_comment(pr_id, gh_token, repo_name, result, status):
     Jira requirement status will be posted as comment to Pull request
 
     Args:
-        pr_id (str): Jira username for authentication.
-        gh_token (str): Jira password
+        pr_id (str): Pull request number
+        gh_token (str): GitHub token
         repo_name (str): repository name
         result: The result of the requirement link to decide success or warning
         status (str): This message will get posted in the PR comments
@@ -139,7 +130,7 @@ def api_request(jira_user, jira_password, url, json_name):
     with open(json_name, 'w', encoding='utf-8') as json_file:
         json.dump(json_data, json_file, indent=4)
 
-def requirement_link_check(jira_user, jira_password, branch):
+def requirement_link_check(jira_user, jira_password, branch, pr_id, gh_token, repo):
     """
     Fetches data from a JSON file and check for requirement linking in the JIRA ticket
 
@@ -237,9 +228,54 @@ def requirement_link_check(jira_user, jira_password, branch):
         else:
             logging.info('Stage is skipped,Release note field of ' + issue_id + ' is ' + release_note_field)
             result = "This stage is skipped"
-            status = f"This stage is skipped::Release note field of {issue_id} is {release_note_field}"
+            if release_note_field != 'Integration':
+                logging.info('Additional reviewers will be added to verify the release note field is valid or not')
+                add_reviewer(pr_id, gh_token, repo)
+                status = f"This stage is skipped::Release note field of {issue_id} is {release_note_field}. Additional approval required"
+            else:
+                status = f"This stage is skipped::Release note field of {issue_id} is {release_note_field}"
 
         return result, status
+    except requests.HTTPError as e:
+        logging.error(f"HTTP Request error while fetching builds: {e}")
+        raise
+    except json.JSONDecodeError as e:
+        logging.error(f"JSON decode error while parsing builds response: {e}")
+        raise
+    except Exception as e:
+        logging.error(f"Unexpected error while fetching builds: {e}")
+        raise
+
+def add_reviewer(pr_id, gh_token, repo_name):
+    """
+    Reviewers will be added to PR to verify whether the ticket is not a functional change
+
+    Args:
+        pr_id (str): Pull request number
+        gh_token (str): Jira password
+        repo_name (str): repository name
+
+    Returns:
+        None: Reviewers will be added to PR
+    """
+    try:
+        url = f'{GITHUB_URL}/{repo_name}/pulls/{pr_id}/requested_reviewers'
+        headers = {
+                'Authorization': f'token {gh_token}',
+                'Accept': 'application/vnd.github.v3+json'
+        }
+
+        payload = {
+            "team_reviewers": ["process_review"]
+        }
+
+        response = requests.post(url, headers=headers, json=payload, timeout=(3.05, 30))
+
+        if response.status_code == 201:
+            logging.info("Reviewers added successfully!")
+        else:
+            logging.info("Failed to post comment. Status code: %s", response.status_code)
+            logging.info(response.json())
     except requests.HTTPError as e:
         logging.error(f"HTTP Request error while fetching builds: {e}")
         raise
@@ -269,7 +305,7 @@ def main():
     args = parser.parse_args()
 
     #get T&R requirement link status
-    result, status = requirement_link_check(args.user, args.password, args.branch)
+    result, status = requirement_link_check(args.user, args.password, args.branch, args.pr_id, args.token, args.repo)
 
     #post comment to PR
     post_comment(args.pr_id, args.token, args.repo, result, status)

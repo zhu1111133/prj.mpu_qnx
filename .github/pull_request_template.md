@@ -29,6 +29,9 @@
 - [ ] I have added proper commit messages.
 - [ ] My changes do not introduce new issues or warnings.
 
+## :test_tube: Unit test checklist
+- [ ] No Unit test required / Unit test written for the implemented source code.
+
 ## 🚀 Additional Notes (Optional)
 
 *Any other information that reviewers should know. Remove if not required.*

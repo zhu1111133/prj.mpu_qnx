@@ -1,0 +1,7 @@
+[settings]
+compiler.btc_version=ra6_btc/0.15.0.2@btc/mpc4
+
+[tool_requires]
+*:ra6_btc/0.15.0.2@btc/mpc4
+
+[buildenv]
