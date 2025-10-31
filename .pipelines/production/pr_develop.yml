@@ -149,14 +149,14 @@ parameters:
         setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
-        unittest_variants: ["ut_gcc"]
+        unittest_variants: ["cpj_nissan_ut_gcc"]
         artifactory_upload: false
       coverage:
         enabled: true
         setup_env: ../../../custom/jobs/coverage/setup_env_coverage.yml
         docker_image: default_image
         pool: default_pool
-        coverage_variants: ["coco_gcc"]
+        coverage_variants: ["cpj_nissan_coco_gcc"]
         splunk_upload: false
         splunk_variant: "cpj_nissan"
         splunk_oem: "DF_NISSAN"
