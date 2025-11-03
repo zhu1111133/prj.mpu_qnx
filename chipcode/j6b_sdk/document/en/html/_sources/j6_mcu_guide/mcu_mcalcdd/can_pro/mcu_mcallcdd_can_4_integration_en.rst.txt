@@ -173,8 +173,12 @@ Hrh Using Enhanced FIFO
 When Enhanced RxFIFO is enabled, the first Hrh of each controller will be automatically recognized as using FIFO resources. The FIFO depth is associated with the CAN hardware channel used by the corresponding controller.  
 FIFO resources cannot be split among multiple Hrhs. They can only be allocated to one Hrh.
 
-- CAN0~CAN3 FIFO Depth: 64 bytes * 8  
-- CAN4~CAN9 FIFO Depth: 64 bytes * 32
+
+
+
+- CAN0~CAN2 FIFO Depth: 64 bytes * 8  
+- CAN3~CAN5 FIFO Depth: 64 bytes * 32
+
 
 For details on configuring filters, see `Activating FIFO and Configuring FIFO Filter Types (Optional)`_.
 

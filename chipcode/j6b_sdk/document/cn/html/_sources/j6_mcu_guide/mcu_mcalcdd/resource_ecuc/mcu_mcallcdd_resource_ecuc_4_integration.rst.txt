@@ -9,7 +9,7 @@ Resource 配置
 
 
 
-ResourceSubderivative信息会被部分模块获取，不匹配会报错
+ResourceSubderivative信息会被部分模块获取，不匹配会报错：
 
 .. image:: media/image3.png
     :align: center

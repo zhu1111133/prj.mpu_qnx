@@ -41,9 +41,11 @@ extern "C"
 #define TA_ALGO_ECIES_P384		0x101U
 #define TA_ALGO_ECIES_P521		0x102U
 
+#ifndef CONFIG_HB_SM9_NOT_SUPPORT
 #define TA_ALGO_SM9_PKE			0x100U
 #define TA_ALGO_SM9_DSA			0x101U
 #define TA_ALGO_SM9_KEP			0x102U
+#endif /* CONFIG_HB_SM9_NOT_SUPPORT */
 
 /**
  * @struct hb_crypto_st
@@ -129,6 +131,7 @@ typedef struct hb_ecies_config {
 } hb_ecies_config;
 
 
+#ifndef CONFIG_HB_SM9_NOT_SUPPORT
 /**
  * @def user role of SM9 key exchange
  */
@@ -164,6 +167,7 @@ typedef struct sm9_kep_param_t {
 	uint8_t 		*peer_id;			/**< peer id buffer */
 	size_t 			peer_idlen;			/**< peer id length, range: [1, 8192) */
 } sm9_kep_param;
+#endif /* CONFIG_HB_SM9_NOT_SUPPORT */
 
 /**
  * @brief genearte gmac data
@@ -235,6 +239,7 @@ TEEC_Result hb_crypto_ecies_decrypt(hb_ecies_config *ecies_config,
 
 
 
+#ifndef CONFIG_HB_SM9_NOT_SUPPORT
 /**
  * @brief Allocate TA resources required for the SM9 operation and init the operation
  *
@@ -376,6 +381,8 @@ TEEC_Result hb_crypto_sm9_verify(struct hb_crypto_st *context, uint8_t *data, si
  */  
 extern TEEC_Result hb_crypto_sm9_keyexchange(struct hb_crypto_st *context, sm9_kep_param *params,
 									 			uint8_t *out_keyid_data, uint32_t *out_keyid_len);
+#endif /* CONFIG_HB_SM9_NOT_SUPPORT */
+
 /**
  * @brief read trng data from HSM
  * 

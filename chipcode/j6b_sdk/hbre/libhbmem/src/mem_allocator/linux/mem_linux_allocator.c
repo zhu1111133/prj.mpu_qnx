@@ -4598,7 +4598,7 @@ static int32_t mem_scatter_alloc_handle_and_buf(int32_t fd, uint64_t* sizes,
 {
 	int32_t ret, map_prot, i;
 	uint32_t alloc_flags;
-	uint32_t *heap_mask;
+	uint32_t heap_mask[ION_MAX_SG_NUM] = {0};
 	mem_ion_handle_t * new_handle;
 	size_t size_phy;
 	struct ion_scatter_allocation_data data = {0, };
@@ -4621,18 +4621,6 @@ static int32_t mem_scatter_alloc_handle_and_buf(int32_t fd, uint64_t* sizes,
 	}
 	(void)memset(new_handle, 0x00, sizeof(*new_handle));
 
-	//coverity[misra_c_2012_directive_4_12_violation], ## violation reason SYSSW_V_4.12_02
-	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-	heap_mask = (uint32_t *)malloc(sizeof(uint32_t) * (size_t)num);
-	if (heap_mask == NULL) {
-		(void)mem_free_handle_and_buf(fd, new_handle);
-		MEMLOG(ERR, "%s <%s:%d> Fail to allocate heap_mask.\n",
-			MEM_TAG, __FUNCTION__, __LINE__);
-		return HB_MEM_ERR_INSUFFICIENT_MEM;
-	}
-	(void)memset(heap_mask, 0x00, sizeof(uint32_t) * num);
-
 	for (i = 0; (uint32_t)i < num; i++) {
 		heap_mask[i] = mem_get_ion_heap_mask(flags[i]);
 	}
@@ -4650,7 +4638,6 @@ static int32_t mem_scatter_alloc_handle_and_buf(int32_t fd, uint64_t* sizes,
 
 	ret = mem_ion_scatter_alloc_internal(fd, &data, &new_handle->hb_ion_handle, &new_handle->share_hd);
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
-	free(heap_mask);
 	if (ret != 0) {
 		(void)mem_free_handle_and_buf(fd, new_handle);
 		MEMLOG(ERR, "%s <%s:%d> Fail to allocate ion memory(ret=%d).\n",

@@ -78,7 +78,7 @@ void parse_options(int argc, char *argv[])
 		switch ((char)c) {
 			case 'S':
 				g_stl_handle = dlopen(optarg, RTLD_NOW);
-				vio_info("dlopen and dlsym start, so_file = %s, g_stl_handle = %p\n", optarg, g_stl_handle);
+				vio_info("dlopen and dlsym start, so_file = %s, g_stl_handle = %pK\n", optarg, g_stl_handle);
 				break;
 			default:
 				vio_err("Not valid para! %c\n", c);
@@ -137,7 +137,7 @@ static inline void qnx_vio_stl_exit(char* symbol_name)
 static inline void qnx_vio_module_remove(struct camsys_thread_entity* entity)
 {
 	u32 i;
-	if (entity->stl_exit_symbol != NULL)
+	if (entity->hw_nums != 0u && entity->stl_exit_symbol != NULL)
 		qnx_vio_stl_exit(entity->stl_exit_symbol);
 
 	if (entity->func_driver_exit != NULL)
@@ -169,11 +169,15 @@ void *common_probe_func(void *arg)
 	struct camsys_thread_entity* entity = (struct camsys_thread_entity *)arg;
 	if (entity->func_driver_init != NULL)
 		entity->func_driver_init();
-	for (i = 0; i < entity->hw_nums; i++) {
-		entity->index = i;
-		entity->func_driver_probe(arg);
+
+	if (entity->func_driver_probe != NULL) {
+		for (i = 0; i < entity->hw_nums; i++) {
+			entity->index = i;
+			entity->func_driver_probe(arg);
+		}
 	}
-	if (g_stl_handle != NULL && entity->stl_init_symbol != NULL) {
+
+	if (entity->hw_nums != 0u && g_stl_handle != NULL && entity->stl_init_symbol != NULL) {
 		stl_init_func(entity->stl_init_symbol);
 	}
 	return NULL;
@@ -352,6 +356,7 @@ int main(int argc, char **argv)
 	}
 
 	memset(&lpwm, 0, sizeof(struct camsys_thread_entity));
+	lpwm.hw_nums = LPWM_MAX_NUM;
 	lpwm.stl_init_symbol = "hobot_lpwm_stl_init";
 	lpwm.stl_exit_symbol = "hobot_lpwm_stl_exit";
 	lpwm.func_driver_init = hobot_lpwm_init;

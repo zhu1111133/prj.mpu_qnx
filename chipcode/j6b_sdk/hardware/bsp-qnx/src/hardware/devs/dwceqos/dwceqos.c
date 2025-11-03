@@ -55,13 +55,95 @@
 #define static_assert _Static_assert
 
 #include <sys/sysctl.h>
-#ifdef DV_TEST 
-#include "nxp_tja11xx.h"
-#endif
+#include "phytool.h"
+
 #define	MAC_RESET_TIMEOUT			100
 #define	WATCHDOG_TIMEOUT_SECS			15
 #define DWCEQOS_DEFAULT_TX_REAP_INTERVAL	8
 #define DWCEQOS_RX_BATCH			250
+
+struct nm_config_info {
+	char a[20];
+};
+
+struct nm_bridge {
+	char a[4256];
+};
+
+struct nmreq_header {
+	char a[88];
+};
+struct netmap_lut {
+	char a[24];
+};
+
+struct netmap_pipe_adapter {
+	char a[888];
+};
+
+struct netmap_adapter {
+    uint32_t magic;
+    uint32_t na_flags;
+    int active_fds;
+    u_int num_rx_rings;
+    u_int num_tx_rings;
+    u_int num_host_rx_rings;
+    u_int num_host_tx_rings;
+    u_int num_tx_desc;
+    u_int num_rx_desc;
+    struct netmap_kring **tx_rings;
+    struct netmap_kring **rx_rings;
+    void *tailroom;
+    char si[480];
+    int si_users[2];
+    void *pdev;
+    int (*if_transmit)(struct ifnet *, struct mbuf *);
+    void (*if_input)(struct ifnet *, struct mbuf *);
+    struct ifnet *ifp;
+    void (*nm_dtor)(struct netmap_adapter *);
+    int (*nm_register)(struct netmap_adapter *, int);
+    void (*nm_intr)(struct netmap_adapter *, int);
+    int (*nm_txsync)(struct netmap_kring *, int);
+    int (*nm_rxsync)(struct netmap_kring *, int);
+    int (*nm_notify)(struct netmap_kring *, int);
+    int (*nm_config)(struct netmap_adapter *, struct nm_config_info *);
+    int (*nm_krings_create)(struct netmap_adapter *);
+    void (*nm_krings_delete)(struct netmap_adapter *);
+    int (*nm_bdg_attach)(const char *, struct netmap_adapter *, struct nm_bridge *);
+    int (*nm_bdg_ctl)(struct nmreq_header *, struct netmap_adapter *);
+    struct netmap_vp_adapter *na_vp;
+    struct netmap_vp_adapter *na_hostvp;
+    int na_refcount;
+    struct netmap_mem_d *nm_mem;
+    struct netmap_mem_d *nm_mem_prev;
+    struct netmap_lut na_lut;
+    void *na_private;
+    struct netmap_pipe_adapter **na_pipes;
+    int na_next_pipe;
+    int na_max_pipes;
+    u_int virt_hdr_len;
+    unsigned int rx_buf_maxsize;
+    char name[64];
+    unsigned long monitor_id;
+};
+
+int (*nm_register_ori)(struct netmap_adapter *na, int onoff);
+
+
+static int netmap_closed = 0;
+
+static int nm_register_handler(struct netmap_adapter *na, int onoff)
+{
+	int error = 0;
+
+	netmap_closed = 1;
+	printf("%s called, onoff:%d\n", __func__, onoff);
+
+	error = nm_register_ori(na, onoff);
+
+	return error;
+}
+
 
 int drvr_ver = IOSOCK_VERSION_CUR;
 SYSCTL_INT(_qnx_driver, OID_AUTO, dwceqos, CTLFLAG_RD, &drvr_ver, 0, "Version");
@@ -90,6 +172,84 @@ SYSCTL_INT(_hw_dwceqos, OID_AUTO, tx_reap_interval, CTLFLAG_RWTUN,
     &g_tx_reap_interval, 0, "Tx packet reap interval");
 SYSCTL_INT(_hw_dwceqos, OID_AUTO, disable_iolevel_check, CTLFLAG_RDTUN,
     &g_disable_iolevel_check, 0, "Disable iolevel check when setting clock mux on S32G3");
+
+static void dwceqos_safety_feat_config(struct dwceqos_softc *sc, uint32_t enable_flag, uint32_t bus_clk)
+{
+	uint32_t clk_rate, time_value;
+	uint64_t val_mtl_ecc, val_mtl_ecc_irq, val_dma_ecc_irq,
+				val_mac_fsm, val_mtl_dpp, val_fsm_timer;
+
+	val_mtl_ecc = READ4(sc, MTL_ECC_CONTROL);
+	val_mtl_ecc_irq = READ4(sc, MTL_ECC_INT_ENABLE);
+	val_dma_ecc_irq = READ4(sc, DMA_ECC_INT_ENABLE);
+	val_mtl_dpp = READ4(sc, MTL_DPP_CONTROL);
+	val_mac_fsm = READ4(sc, MAC_FSM_CONTROL);
+	val_fsm_timer = READ4(sc, MAC_FSM_ACT_TIMER);
+	if (enable_flag != 0U){
+		/* 1. Enable Safety Features */
+		val_mtl_ecc |= TSOEE; /* TSO ECC */
+		val_mtl_ecc |= MESTEE; /* MTL EST ECC */
+		val_mtl_ecc |= MRXEE; /* MTL RX FIFO ECC */
+		val_mtl_ecc |= MTXEE; /* MTL TX FIFO ECC */
+
+		/* 2. Enable MTL Safety Interrupts */
+		val_mtl_ecc_irq |= ECEIE; /* EST Memory Correctable Error */
+		val_mtl_ecc_irq |= RXCEIE; /* RX Memory Correctable Error */
+		val_mtl_ecc_irq |= TXCEIE; /* TX Memory Correctable Error */
+
+		/* 3. Enable DMA Safety Interrupts */
+		val_dma_ecc_irq |= TCEIE; /* TSO Memory Correctable Error */
+
+		/* 4. Enable Parity and Timeout for FSM */
+		val_mac_fsm |= PRTYEN; /* FSM Parity Feature */
+		val_mac_fsm |= TMOUTEN; /* FSM Timeout Feature */
+
+		clk_rate = bus_clk;
+		time_value = TMR(clk_rate/1000000U);
+		val_fsm_timer |= NTMRMD(NTMRMD_64MS); /* FSM timeout value */
+		val_fsm_timer |= (uint64_t)time_value;/* number of CSR clocks per us*/ /*PRQA S 1891*/
+
+		/* 5. Enable Data Parity Protection */
+		val_mtl_dpp |= EDPP;
+	} else {
+		/* 1. Disable Safety Features */
+		val_mtl_ecc &= ~TSOEE; /* TSO ECC */
+		val_mtl_ecc &= ~MRXPEE; /* MTL RX Parser ECC */
+		val_mtl_ecc &= ~MESTEE; /* MTL EST ECC */
+		val_mtl_ecc &= ~MRXEE; /* MTL RX FIFO ECC */
+		val_mtl_ecc &= ~MTXEE; /* MTL TX FIFO ECC */
+
+		/* 2. Disable MTL Safety Interrupts */
+		val_mtl_ecc_irq &= ~RPCEIE; /* RX Parser Memory Correctable Error */
+		val_mtl_ecc_irq &= ~ECEIE; /* EST Memory Correctable Error */
+		val_mtl_ecc_irq &= ~RXCEIE; /* RX Memory Correctable Error */
+		val_mtl_ecc_irq &= ~TXCEIE; /* TX Memory Correctable Error */
+
+		/* 3. Disable DMA Safety Interrupts */
+		val_dma_ecc_irq &= ~TCEIE; /* TSO Memory Correctable Error */
+
+		/* 4. Disable Data Parity Protection */
+		val_mtl_dpp &= ~EDPP;
+		val_mtl_dpp &= ~EPSI;
+
+		/* 5. disable Parity and Timeout for FSM */
+		val_mac_fsm &= ~PRTYEN; /* FSM Parity Feature */
+		val_mac_fsm &= ~TMOUTEN; /* FSM Timeout Feature */
+
+		val_fsm_timer |= NTMRMD(0U);
+		val_fsm_timer |= TMR(0U);
+	}
+
+	WRITE4(sc, MTL_ECC_CONTROL, (uint32_t)val_mtl_ecc);
+	WRITE4(sc, MTL_ECC_INT_ENABLE, (uint32_t)val_mtl_ecc_irq);
+	WRITE4(sc, DMA_ECC_INT_ENABLE, (uint32_t)val_dma_ecc_irq);
+	WRITE4(sc, MTL_DPP_CONTROL, (uint32_t)val_mtl_dpp);
+	WRITE4(sc, MAC_FSM_CONTROL, (uint32_t)val_mac_fsm);
+	WRITE4(sc, MAC_FSM_ACT_TIMER, (uint32_t)val_fsm_timer);
+
+	return;
+}
+
 
 static void
 dump_mac_reg(struct dwceqos_softc *sc, char *name, uint32_t offset)
@@ -228,8 +388,6 @@ dwceqos_txfinish_locked(struct dwceqos_softc *sc)
 	}
 }
 
-static struct bus_dma_segment seg[TX_DMA_MFUF_CHUNK];
-
 static int dwceqos_tso_setup(struct dwceqos_softc *sc, struct mbuf *m0,
     struct dwceqos_hwdesc *hwdesc)
 {
@@ -285,7 +443,7 @@ static int dwceqos_tso_setup(struct dwceqos_softc *sc, struct mbuf *m0,
 	return 0;
 }
 
-
+static uint64_t netmap_reopen_va_pa_offset = 0;
 
 static void
 dwceqos_transmit_locked(struct dwceqos_softc *sc)
@@ -305,6 +463,7 @@ dwceqos_transmit_locked(struct dwceqos_softc *sc)
 	int		offload_flags;
 	uint32_t	mss;
 	struct dwceqos_hwdesc	hwdesc;
+	static uint64_t netmap_va_pa_offset = 0;
 
 	mtx_assert(&(sc)->tx_mtx, MA_OWNED);
 	if (((if_getdrvflags(sc->ifp) & IFF_DRV_RUNNING) == 0) ||
@@ -327,12 +486,46 @@ dwceqos_transmit_locked(struct dwceqos_softc *sc)
 			break;
 		}
 retry:
-		error = bus_dmamap_load_mbuf_sg(sc->txbuf_tag,
-		    sc->txbuf_map[sc->txbuf_idx_head].map, m0, seg, &nsegs, 0);
+		if (sc->ifp->if_netmap != NULL) {
+			struct netmap_adapter *na = sc->ifp->if_netmap;
+
+			if (na->nm_register != nm_register_handler) {
+				nm_register_ori = na->nm_register;
+				na->nm_register = nm_register_handler;
+				printf("netmap->nm_register:0x%p, nm_register_ori:%p\n", na->nm_register, nm_register_ori);
+			}
+
+			if (netmap_closed == 1) {
+				printf("netmap closed detected\n");
+				printf("netmap_va_pa_offset in close : 0x%lx\n", netmap_va_pa_offset);
+				error = bus_dmamap_load_mbuf_sg(sc->txbuf_tag,
+								sc->txbuf_map[sc->txbuf_idx_head].map, m0, sc->seg, &nsegs, 0);
+				netmap_reopen_va_pa_offset = (uint64_t)m0->m_data - (uint64_t)sc->seg[0].ds_addr;
+				printf("netmap_reopen_va_pa_offset in close : 0x%lx\n", netmap_reopen_va_pa_offset);
+				netmap_va_pa_offset = netmap_reopen_va_pa_offset;
+				netmap_closed = 0;
+			} else if (netmap_va_pa_offset == 0) {
+				error = bus_dmamap_load_mbuf_sg(sc->txbuf_tag,
+								sc->txbuf_map[sc->txbuf_idx_head].map, m0, sc->seg, &nsegs, 0);
+				netmap_va_pa_offset = (uint64_t)m0->m_data - (uint64_t)sc->seg[0].ds_addr;
+			} else {
+				assert(m0->m_next == NULL);
+				nsegs = 1;
+				sc->seg[0].ds_addr = (uint64_t)m0->m_data - netmap_va_pa_offset;
+				sc->seg[0].ds_len = m0->m_len;
+				error = 0;
+			}
+		} else {
+			if (netmap_va_pa_offset != 0) {
+				netmap_va_pa_offset = 0;
+			}
+			error = bus_dmamap_load_mbuf_sg(sc->txbuf_tag,
+					sc->txbuf_map[sc->txbuf_idx_head].map, m0, sc->seg, &nsegs, 0);
+		}
 		if (error == EFBIG) {
 			KASSERT((remap < 2), ("%s: what are we doing here", __func__));
 			if (remap == 0) {
-				m_temp = m_collapse(m0, M_NOWAIT, TX_DMA_MFUF_CHUNK);
+				m_temp = m_collapse(m0, M_NOWAIT, TX_MAX_DMA_SEGS);
 				if (m_temp == NULL) {
 					remap++;
 				}
@@ -401,8 +594,8 @@ retry:
 			 *          OWN|Control[30:18]|Payload Length[17:0]
 			 *
 			 */
-			hwdesc.des0 = seg[i].ds_addr;
-			hwdesc.des1 = seg[i].ds_addr >> 32;
+			hwdesc.des0 = sc->seg[i].ds_addr;
+			hwdesc.des1 = sc->seg[i].ds_addr >> 32;
 
 			/* First Descriptor of the packet */
 			if (tq_pkt_xbytes == 0) {
@@ -412,7 +605,7 @@ retry:
 						break;
 					}
 				} else {
-					hwdesc.des2 = seg[i].ds_len & TDES2_HL_B1L_MASK;
+					hwdesc.des2 = sc->seg[i].ds_len & TDES2_HL_B1L_MASK;
 					hwdesc.des3 = m0->m_pkthdr.len & TDES3_FL_TPL_MASK;
 					/* M_CSUM_IP */
 					if ((offload_flags & (CSUM_IP | CSUM_IP_TCP | CSUM_IP_UDP |
@@ -430,7 +623,7 @@ retry:
 					is_ptp_packet = 0;
 				}
 			} else {
-				hwdesc.des2 = seg[i].ds_len & TDES2_HL_B1L_MASK;
+				hwdesc.des2 = sc->seg[i].ds_len & TDES2_HL_B1L_MASK;
 				hwdesc.des3 = m0->m_pkthdr.len & TDES3_FL_TPL_MASK;
 			}
 			tq_pkt_xbytes += m_temp->m_len;
@@ -1140,7 +1333,7 @@ dwceqos_ioctl(struct ifnet *ifp, u_long cmd, caddr_t data)
 		error = dwceqos_ioctl_ifcap(ifp, ifr);
 		break;
 	case SIOCSDRVSPEC:
-#ifdef DV_TEST 
+#ifdef DV_TEST
 		if(phytool_ioctl(ifp, data) == 0)
 			return 0;
 #endif
@@ -1549,7 +1742,7 @@ tx_desc_alloc:
 	    lowaddr,                     /* lowaddr */
 	    BUS_SPACE_MAXADDR,           /* highaddr */
 	    NULL, NULL,                  /* filter, filterarg */
-	    TX_DWC_MAX_SIZE, TX_DMA_MFUF_CHUNK, /* maxsize, nsegments */
+	    TX_DWC_MAX_SIZE, TX_MAX_DMA_SEGS, /* maxsize, nsegments */
 	    TX_DWC_SEG_SIZE,                    /* maxsegsize */
 	    0,                           /* flags */
 	    NULL, NULL,                  /* lockfunc, lockarg */
@@ -1914,6 +2107,8 @@ dwceqos_detach(device_t dev)
 	int idx;
 
 	sc = device_get_softc(dev);
+
+	dwceqos_safety_feat_config(sc, 0U, ETH_BUS_CLK);
 	if (sc->is_attached) {
 		DWCEQOS_LOCK(sc);
 		sc->is_detaching = true;
@@ -2152,7 +2347,7 @@ dwceqos_attach(device_t dev)
 
 	if_sethwtsomax(ifp, TX_DWC_SEG_SIZE - (ETHER_HDR_LEN + ETHER_VLAN_ENCAP_LEN));
 	if_sethwtsomaxsegsize(ifp, PAGE_SIZE);
-	if_sethwtsomaxsegcount(ifp, TX_DMA_MFUF_CHUNK);
+	if_sethwtsomaxsegcount(ifp, TX_MAX_DMA_SEGS);
 
 	if (sc->fixed_link == 0) {
 		mii_flags = MIIF_NOISOLATE | MIIF_FORCEANEG;
@@ -2190,6 +2385,8 @@ dwceqos_attach(device_t dev)
 		sc->mii_softc = NULL;
 	}
 
+	dwceqos_safety_feat_config(sc, 1U, ETH_BUS_CLK);
+
 	/* All ready to run, attach the ethernet interface. */
 	ether_ifattach(ifp, macaddr);
 
@@ -2221,7 +2418,7 @@ dwceqos_shutdown(device_t dev)
 	struct dwceqos_softc *sc;
 
 	sc = device_get_softc(dev);
-
+	dwceqos_safety_feat_config(sc, 0U, ETH_BUS_CLK);
 	/* Reset the chip */
 	WRITE4(sc, DMA_MODE, SWR);
 	return 0;

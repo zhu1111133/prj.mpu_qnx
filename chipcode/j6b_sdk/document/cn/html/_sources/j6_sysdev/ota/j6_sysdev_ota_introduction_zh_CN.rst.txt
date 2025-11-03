@@ -8,7 +8,7 @@ J6X OTA简介
 
 - OTA一般从广义上可以分为云端和设备端两个部分，云端负责处理设备的升级请求，执行升级校验，下发升级包并收集升级结果等。而设备端主要负责通过云端下发的升级包来完成对设备系统软件（FOTA）或应用程序（SOTA）的升级。
 - J6X OTA 对外交付物为一套 API 及相应实现（libupdate.so），实现了底层烧写校验等功能。
-- 上层 ota service 由客户实现，用于对接客户云端服务，ota service 从云端下载升级包后，调用libupdate.so中升级和校验等接口，实现版本升级。
+- 上层 OTA Service 由客户实现，用于对接客户云端服务，OTA Service从云端下载升级包后，调用libupdate.so中升级和校验等接口，实现版本升级。
 
 .. image:: media/framework.png
    :align: center

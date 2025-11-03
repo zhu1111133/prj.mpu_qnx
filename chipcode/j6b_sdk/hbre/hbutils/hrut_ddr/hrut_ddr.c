@@ -83,7 +83,12 @@ static void usage()
     printf("   -t, --type     The type of monitoring range.    Supported\n");
     printf("                  values for type are(case-insensitive)\n");
     printf("                  when multiple type specified, Enclose in quotation marks \n");
+    #if defined(CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined(CONFIG_ARCH_HOBOT_SOC_SIGIP)
     printf("                  e.g. -t \"mcu cpu\"\n");
+    #endif
+    #if defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+    printf("                  e.g. -t \"cpu bpu\"\n");
+    #endif
     printf("                  If the types exceeds 1, a RoundRobin method is used.\n");
     printf("                       For accuracy, set as less types as possible\n");
     printf("                  e.g. In the first period the mcu data is read, second period the cpu data is read. \n");
@@ -107,7 +112,7 @@ static void usage()
 				"bpu id range: bpu_p0, bpu_p1(only in vm), bpu_p2(only in vm)\n");
     #endif
     #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
-    printf("                  J6B Note: cam and bpu are measured by default\n");
+    printf("                  J6B Note: cam and mcu are measured by default\n");
     #endif
     printf("                  rr_all     RoundRobin between all range types\n");
     printf("   -p, --period   The sample period for monitored range. (unit: us, default: 1000, range:[1000, 2000000])\n");

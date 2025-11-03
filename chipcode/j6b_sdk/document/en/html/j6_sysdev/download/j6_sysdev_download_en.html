@@ -417,6 +417,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
       
     
@@ -453,6 +460,20 @@
     
     
       <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
       
     
     </li>
@@ -588,6 +609,10 @@ fastboot<span class="w"> </span>oem<span class="w"> </span>interface:mtd
 <h1 id="image-version-retrieval"><span class="section-number">4.3. </span>Image Version Retrieval<a class="headerlink" href="#image-version-retrieval" title="Link to this heading">¶</a></h1>
 <p>To retrieve a specific image version, run the following command in the kernel command line:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Release</span> <span class="n">version</span><span class="p">:</span> <span class="n">cat</span> <span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">version</span>
+<span class="n">SDK</span> <span class="n">version</span><span class="p">:</span> <span class="n">cat</span> <span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">hb_sdk_version</span>
+<span class="n">SPL</span> <span class="n">version</span><span class="p">:</span> <span class="n">strings</span> <span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">mtd12</span> <span class="o">|</span> <span class="n">grep</span> <span class="s2">"U-Boot SPL"</span>
+<span class="n">OPTEE</span> <span class="n">version</span><span class="p">:</span> <span class="n">cat</span> <span class="o">/</span><span class="n">proc</span><span class="o">/</span><span class="n">version_optee</span>
+<span class="n">UBOOT</span> <span class="n">version</span><span class="p">:</span> <span class="n">cat</span> <span class="o">/</span><span class="n">proc</span><span class="o">/</span><span class="n">bootloader_log</span> <span class="o">|</span> <span class="n">grep</span> <span class="n">U</span><span class="o">-</span><span class="n">Boot</span> <span class="o">|</span> <span class="n">head</span> <span class="o">-</span><span class="n">n</span> <span class="mi">1</span>
 <span class="n">BPU</span> <span class="n">version</span><span class="p">,</span> <span class="n">check</span> <span class="n">after</span> <span class="n">BPU</span> <span class="n">boots</span> <span class="n">using</span><span class="p">:</span> <span class="n">cat</span> <span class="o">/</span><span class="n">sys</span><span class="o">/</span><span class="n">devices</span><span class="o">/</span><span class="n">system</span><span class="o">/</span><span class="n">bpu</span><span class="o">/</span><span class="n">bpu0</span><span class="o">/</span><span class="n">fw_version</span>
 <span class="n">VDSP</span> <span class="n">version</span><span class="p">,</span> <span class="n">check</span> <span class="n">after</span> <span class="n">VDSP</span> <span class="n">boots</span> <span class="n">using</span><span class="p">:</span> <span class="n">cat</span> <span class="o">/</span><span class="n">sys</span><span class="o">/</span><span class="n">class</span><span class="o">/</span><span class="n">remoteproc</span><span class="o">/</span><span class="n">remoteproc1</span><span class="o">/</span><span class="n">version</span>
 </pre></div>
@@ -641,7 +666,7 @@ fastboot<span class="w"> </span>oem<span class="w"> </span>interface:mtd
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

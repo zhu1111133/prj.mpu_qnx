@@ -34,6 +34,9 @@ enum {
 	BOOT_DEVICE_HB_BLK,
 	BOOT_DEVICE_HB_BLK1,
 #endif
+#ifdef CONFIG_SPL_HB_CAN
+	BOOT_DEVICE_HB_CAN,
+#endif
 	BOOT_DEVICE_NONE
 };
 #endif

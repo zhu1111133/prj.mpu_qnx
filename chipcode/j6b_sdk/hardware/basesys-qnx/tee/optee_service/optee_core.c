@@ -35,6 +35,12 @@
 #define OPTEE_SHM_SIZE 0x4f8000
 //#define arm_smccc_smc(...) __arm_smccc_smc(__VA_ARGS__, NULL)
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define OPTEE_SHM_ADDR	"/memory/below4G/ram/mcu_ddr_region/optee_shm"
+#else
+#define OPTEE_SHM_ADDR	"/memory/below4G/ram/optee_region/optee_shm"
+#endif
+
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static DECLARE_BITMAP(dev_mask, TEE_NUM_DEVICES);
 static osal_spinlock_t driver_lock;
@@ -1039,7 +1045,7 @@ qnx_optee_config_shm_memremap(optee_invoke_fn *invoke_fn, void **memremaped_shm)
 	paddr = begin;
 	size = end - begin;
 
-    fd = posix_typed_mem_open("/memory/below4G/ram/optee_region/optee_shm", O_RDWR,
+    fd = posix_typed_mem_open(OPTEE_SHM_ADDR, O_RDWR,
 				POSIX_TYPED_MEM_ALLOCATE);
     if (fd < 0) {
         osal_pr_err("[%s:%d] create optee_shm failed\n", __func__, __LINE__);

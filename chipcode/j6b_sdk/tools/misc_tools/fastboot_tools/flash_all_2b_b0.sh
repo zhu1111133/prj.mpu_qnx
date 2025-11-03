@@ -194,8 +194,18 @@ fastboot_flash_mtd() {
 		fi
 	fi
 
-	fastboot flash IVF "${img_dir}/IVF.img"
-	fastboot flash IVF_bak "${img_dir}/IVF.img"
+	if [ x"${security_mode}" == x"true" ];then
+		if [ $lifecycle -eq 0 ]; then
+			fastboot flash IVF "${img_dir}/IVF_L0.img"
+			fastboot flash IVF_bak "${img_dir}/IVF_L0.img"
+		else
+			fastboot flash IVF "${img_dir}/IVF.img"
+			fastboot flash IVF_bak "${img_dir}/IVF.img"
+		fi
+	else
+		fastboot flash IVF "${img_dir}/IVF_nose.img"
+		fastboot flash IVF_bak "${img_dir}/IVF_nose.img"
+	fi
 }
 
 fastboot_flash_blk() {
@@ -272,7 +282,7 @@ fastboot_flash_app() {
 	fastboot oem interface:blk
 
 	if [ x"${slot_a}" == x"true" ];then
-		fastboot flash -S 32M asw_a "${img_dir}/asw.img"
+		fastboot flash -S 32M app_a "${img_dir}/asw.img"
 	fi
 	if [ x"${slot_b}" == x"true" ];then
 		fastboot flash -S 32M asw_b "${img_dir}/asw.img"
@@ -304,7 +314,7 @@ hw_name="MPC4_2B_B0"
 version=""
 
 security_mode_force=""
-mcu_img_force="MCU_J6B_MPC4_2B_B0_V1.0_nose.img"
+mcu_img_force=""
 lifecycle=""
 
 while getopts ":m:s:b:f:r:l:" opt; do

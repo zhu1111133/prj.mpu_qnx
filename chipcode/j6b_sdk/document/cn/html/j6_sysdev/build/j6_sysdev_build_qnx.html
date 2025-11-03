@@ -651,6 +651,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
       
     
@@ -687,6 +694,13 @@
     
     
       <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
       
     
     </li>
@@ -1314,10 +1328,10 @@ config<span class="w"> </span>HB_COMP_HBRE
 </tr>
 <tr class="row-even"><td><p></p></td>
 <td><p></p></td>
-<td><p>IVT_HSM_RAW_a</p></td>
+<td><p>IVT_HSM_RAW</p></td>
 <td><p>0x4800</p></td>
 <td><p>128B</p></td>
-<td><p>IVT_HSM分区镜像的明文副本，仅nonsecure版本存在该镜像</p></td>
+<td><p>IVT_HSM分区镜像的明文，仅nonsecure版本存在该镜像</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
 <td><p></p></td>
@@ -1925,7 +1939,7 @@ endmenu
 <span class="si">${</span><span class="nv">TAG_NAME</span><span class="si">}</span><span class="w"> </span><span class="si">${</span><span class="nv">HR_TARGET_MODE</span><span class="si">}</span><span class="w"> </span><span class="k">$(</span>date<span class="w"> </span><span class="s1">'+%Y%m%d-%H%M%S'</span><span class="k">)</span>
 </pre></div>
 </div>
-<p>只需要在配置文件中对相关环境变量赋值即可，如在j6b_release_defconfig中赋值：</p>
+<p>需要在project_Kconfig中定义TAG_NAME，并配置文件中对相关环境变量赋值即可，如在j6b_release_defconfig中赋值：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">TAG_NAME</span><span class="o">=</span>xxxxx
 </pre></div>
 </div>

@@ -44,6 +44,7 @@
 #define TIMING_VS_DEFAULT (5u)
 #define MAX_CONTRAST_VALUE (63u)
 #define MAX_THETA_ABS (180u)
+#define IDU_JSON_DIR_SIZE (256u)
 
 #define MAX_DISP_CAPTURE_FRAME 6U
 #define MAX_DISP_SOURCE_FRAME 6U
@@ -67,21 +68,6 @@ static struct disp_handle_s *disp_handle[MAX_DISP_NUM] = { NULL, NULL };
 #endif
 static int32_t hbmem_format_for_layer_check(uint32_t format, uint32_t layer);
 /* Unit interface */
-
-static void hb_disp_init_error_handle(char **cfg, cJSON **json_root)
-{
-	if (cfg != NULL && *cfg != NULL) {
-#ifndef HOBOT_MCU_CAMSYS
-		//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
-		free(*cfg);
-		*cfg = NULL;
-#endif
-	}
-	if (json_root != NULL && *json_root != NULL) {
-		cJSON_Delete(*json_root);
-		*json_root = NULL;
-	}
-}
 
 /**
  * @NO{S12E02C04U}
@@ -201,132 +187,6 @@ static int32_t hb_disp_init_dev_cfg_checkpar(uint32_t disp_id)
 /**
  * @NO{S12E02C04U}
  * @ASIL{B}
- * @brief Read json file
- *
- * @param [in] path json file path
- * @param [out] buff json file buffer
- *
- * @retval json file buffer size
- *
- * @callgraph
- * @callergraph
- * @data_read NULL
- * @data_updated NULL
- * @design
- */
- //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_02
-static size_t disp_get_cfg_file(const char *path, char **buff)
-{
-	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
-	FILE	   *file;
-	struct stat statbuf;
-	size_t	    ret = 0;
-
-	file = fopen(path, "r");
-	if (NULL == file) {
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		disp_err("Failed to open %s\n", path);
-		return 0;
-	}
-
-	if (stat(path, &statbuf) != HB_DISP_SUCCESS) {
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		disp_err("Failed to get file information\n");
-		fclose(file);
-		return 0;
-	}
-
-	if (0 == statbuf.st_size) {
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		disp_err("Read file size error\n");
-		fclose(file);
-		return 0;
-	}
-
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_02
-	//coverity[misra_c_2012_directive_4_12_violation:SUPPRESS], ## violation reason SYSSW_V_4.12_02
-	*buff = (char *)malloc((size_t)statbuf.st_size + 1u); /* PRQA S 2707 */
-	if (NULL == *buff) {
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		disp_err("Failed to malloc file buffer\n");
-		fclose(file);
-		return 0;
-	}
-
-	memset((void *)*buff, (int32_t)0, (size_t)statbuf.st_size + 1u);
-	ret = fread(*buff, (size_t)statbuf.st_size, (size_t)1, file);
-	if (ret != 1U) {
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		disp_err("Failed to read json (ret = %lu)\n", ret);
-		fclose(file);
-		return 0;
-	}
-	fclose(file);
-
-	return (size_t)statbuf.st_size;
-}
-
-/**
- * @NO{S12E02C04U}
- * @ASIL{B}
- * @brief Read and check json config file
- *
- * @param [in] cfg_file json file
- * @param [out] cfg config buffer
- *
- * @retval "= 0" success
- * @retval <0 failed
- *
- * @callgraph
- * @callergraph
- * @data_read NULL
- * @data_updated NULL
- * @design
- */
-static int32_t hb_disp_init_dev_cfg_handle_cfgfile_check(const char *cfg_file,
-							 char	   **cfg)
-{
-#ifdef HOBOT_MCU_CAMSYS
-	*cfg = cfg_file;
-#else
-	const char *config_file;
-	size_t	    cfg_size;
-
-	if (cfg_file == NULL) {
-		config_file = DEFAULT_CFG_PATH;
-	} else {
-		config_file = cfg_file;
-	}
-
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-	disp_dbg("config file = %s\n", config_file);
-	cfg_size = disp_get_cfg_file(config_file, cfg);
-	if ((cfg_size == 0u) || (NULL == *cfg)) {
-		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-		disp_err("Failed to open config file %s\n", config_file);
-		hb_disp_init_error_handle(cfg, (cJSON **)NULL);
-		uninit_dev(0);
-#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
-		uninit_dev(1);
-#endif
-		return -HB_DISP_OPEN_CFG_FILE_FAIL;
-	}
-#endif
-
-	return HB_DISP_SUCCESS;
-}
-
-/**
- * @NO{S12E02C04U}
- * @ASIL{B}
  * @brief Read and check json config file
  *
  * @param [in] disp_id display device id
@@ -345,39 +205,24 @@ static int32_t hb_disp_init_dev_cfg_handle_cfgfile_check(const char *cfg_file,
 static int32_t hb_disp_init_dev_cfg_handle_cfgfile(
 	uint32_t disp_id, const char *cfg_file, disp_cfg_t *cfg)
 {
-	char  *dispcfg = NULL;
-	cJSON *root;
+	char idu_json_path[IDU_JSON_DIR_SIZE] = { 0 };
 	int    ret = HB_DISP_SUCCESS;
 
-	ret = hb_disp_init_dev_cfg_handle_cfgfile_check(cfg_file, &dispcfg);
-	if (ret != HB_DISP_SUCCESS)
-		return ret; /* hb_disp_init_dev_cfg_handle_cfgfile_check already output fail message*/
-
-	do {
-		root = cJSON_Parse(dispcfg);
-		if (NULL == root) {
-			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-			disp_err("[idu%d] Failed to get json root.\n", disp_id);
-			ret = -HB_DISP_OPEN_CFG_FILE_FAIL;
-			break;
-		}
-		cfg->disp_id = disp_id;
-		ret = disp_parser_configfile_id(root, disp_id, cfg);
-		if (ret != HB_DISP_SUCCESS) {
-			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-			//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
-			disp_err("[idu%d] Failed to parse configuration file:%s [ret=%d]\n", disp_id, cfg_file, ret);
-			ret = -HB_DISP_PARSER_CFG_FILE_FAIL;
-			break;
-		}
-	} while (0);
-
-	if (ret != HB_DISP_SUCCESS) {
-		uninit_dev(disp_id);
+	if (cfg_file == NULL) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+		disp_err("[idu%d] config file is NULL\n", disp_id);
+		return -HB_DISP_OPEN_CFG_FILE_FAIL;
 	}
-
-	hb_disp_init_error_handle(&dispcfg, &root);
+	(void)snprintf(idu_json_path, IDU_JSON_DIR_SIZE, "%s", cfg_file);
+	cfg->disp_id = disp_id;
+	ret = idu_vnode_parser_configfile(idu_json_path, cfg);
+	if (ret != HB_DISP_SUCCESS) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_02
+		disp_err("[idu%d] Failed to parse configuration file:%s [ret=%d]\n", disp_id, cfg_file, ret);
+		return -HB_DISP_OPEN_CFG_FILE_FAIL;
+	}
 
 	return ret;
 }

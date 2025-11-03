@@ -755,8 +755,10 @@ s32 vin_node_set_internal_attr(struct vio_video_ctx *vctx, void *attr)
 	if ((vin_ops != NULL) && (vin_ops->open != NULL) && (vin_ops->close != NULL) && (vin_ops->video_set_internal_attr != NULL)
 	    && (mipi_inter_attr->attr_valid != 0)) {
 		if (mipi_inter_attr->attach) {
+			osal_mutex_lock(&vin_node_dev->attch_mlock);
 			ret = vin_ops->open(vctx);
 			if (ret < 0) {
+				osal_mutex_unlock(&vin_node_dev->attch_mlock);
 				vio_err("[S%d] %s mipi open fail\n", vnode->flow_id, __func__);
 				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],  ## violation reason SYSSW_V_15.1_01
 				goto err_internal_vcon;
@@ -764,10 +766,12 @@ s32 vin_node_set_internal_attr(struct vio_video_ctx *vctx, void *attr)
 			osal_set_bit((u8)MIPI_OPEN, &subdev->state);
 			ret = vin_ops->video_set_internal_attr(vctx, &inter_attr->mipi_inter_attr);
 			if (ret < 0) {
+				osal_mutex_unlock(&vin_node_dev->attch_mlock);
 				vio_err("[S%d] %s mipi_set_attr fail\n", vnode->flow_id, __func__);
 				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS],  ## violation reason SYSSW_V_15.1_01
 				goto err_internal_mipi;
 			}
+			osal_mutex_unlock(&vin_node_dev->attch_mlock);
 		} else {
 			vin_ops->video_set_internal_attr(vctx, &inter_attr->mipi_inter_attr);
 			if (osal_test_and_clear_bit((u8)MIPI_OPEN, &subdev->state))

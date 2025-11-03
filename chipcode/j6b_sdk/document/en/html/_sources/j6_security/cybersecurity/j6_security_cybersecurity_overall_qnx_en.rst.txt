@@ -343,9 +343,9 @@ ARM-CE provides AES symmetric encryption/decryption and SHA2 hashing algorithms 
 
 2. Provided by the Hardware Security Module (HSM).
 
-HSM contains a crypto engine that supports invoking symmetric algorithms, hashing algorithms, asymmetric algorithms, key agreement algorithms, and more using hardware encryption/decryption engines.
+HSM contains a crypto provider that supports invoking symmetric algorithms, hashing algorithms, asymmetric algorithms, key agreement algorithms, and more using hardware encryption/decryption engines.
 
-Users can invoke HSM algorithms using the openssl standard API or libhb_crypto. libhb_crypto is used to supplement some algorithm types that are not currently supported by openssl, such as SM9, ECIES, and others.
+Users can invoke HSM algorithms using the openssl standard API or libhb_crypto. libhb_crypto is used to supplement some algorithm types that are not currently supported by openssl, such as ECIES, and others.
 
 .. image:: ./media_en/crypto.png
    :align: center

@@ -610,7 +610,7 @@ static int hsm_provider_aead_enc_final(hb_hsm_aead_ctx *actx, unsigned char *out
 		Log_Error("[%s:%d] aead encrypt final failed 0x%x\n", __func__, __LINE__, ret);
 		ret = -1;
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-		goto err;
+		goto aead_err;
 	}
 
 	memcpy(out, final_out, outl);
@@ -620,12 +620,12 @@ static int hsm_provider_aead_enc_final(hb_hsm_aead_ctx *actx, unsigned char *out
 		Log_Error("[%s:%d] get aead tag failed 0x%x\n", __func__, __LINE__, ret);
 		ret = -1;
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-		goto err;
+		goto aead_err;
 	}
 
 	ret = (int)outl;
 
-err:
+aead_err:
 	return ret;
 }
 
@@ -703,7 +703,7 @@ static int hsm_provider_aead_cipher_final(hb_hsm_aead_ctx *actx, unsigned char *
 		Log_Error("[%s:%d] aead need set tag\n", __func__, __LINE__);
 		ret = -1;
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-		goto err;
+		goto aead_err;
 	}
 
 	/* if payloadlen = 0, no need to call EVP_EncryptUpdate, just call EVP_EncryptFinal_ex, so sneed to init opeartion */
@@ -712,7 +712,7 @@ static int hsm_provider_aead_cipher_final(hb_hsm_aead_ctx *actx, unsigned char *
 		Log_Error("[%s:%d] init aead operation failed 0x%x\n", __func__, __LINE__, ret);
 		ret = -1;
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-		goto err;
+		goto aead_err;
 	}
 
 	context = &actx->tee_ctx.context;
@@ -725,7 +725,7 @@ static int hsm_provider_aead_cipher_final(hb_hsm_aead_ctx *actx, unsigned char *
 		Log_Error("[%s:%d] aead set tag fail 0x%x\n", __func__, __LINE__, res);
 		ret = -1;
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-		goto err;
+		goto aead_err;
 	}
 
 	encrypt = actx->encrypt;
@@ -737,7 +737,7 @@ static int hsm_provider_aead_cipher_final(hb_hsm_aead_ctx *actx, unsigned char *
 		if (ret < 0) {
 			Log_Error("[%s:%d] aead encrypt final fail 0x%x\n", __func__, __LINE__, ret);
 			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-			goto err;
+			goto aead_err;
 		}
 	} else {
 		/* decrypt and verify tag */
@@ -746,11 +746,11 @@ static int hsm_provider_aead_cipher_final(hb_hsm_aead_ctx *actx, unsigned char *
 		if (ret < 0) {
 			Log_Error("[%s:%d] aead decrypt final fail 0x%x\n", __func__, __LINE__, ret);
 			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-			goto err;
+			goto aead_err;
 		}
 	}
 
-err:
+aead_err:
 	return ret;
 }
 
@@ -792,7 +792,7 @@ static int hsm_cipher_update(void *vctx, unsigned char *out, size_t *outl,
 		actx->payloadlen_set = 1;
 		ret = 1;
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-		goto err;
+		goto aead_err;
 	}
 
 	if (in != NULL) {
@@ -800,14 +800,14 @@ static int hsm_cipher_update(void *vctx, unsigned char *out, size_t *outl,
 			/* update cache aad data */
 			ret = hsm_provider_aead_update_aad(actx, in, inl);
 			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-			goto err;
+			goto aead_err;
 		} else {
 			ret = hsm_provider_aead_cipher_update(actx, out, in, inl);
 			if (ret < 0) {
 				Log_Error("[%s:%d] aead cipher upadte fail\n", __func__, __LINE__);
 			}
 			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-			goto err;
+			goto aead_err;
 		}
 	} else {
 		/* final */
@@ -815,11 +815,11 @@ static int hsm_cipher_update(void *vctx, unsigned char *out, size_t *outl,
 		if (ret < 0) {
 			Log_Error("[%s:%d] aead cipher final fail\n", __func__, __LINE__);
 			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-			goto err;
+			goto aead_err;
 		}
 	}
 
-err:
+aead_err:
     if (ret < 0) {
         return 0;
     }
@@ -864,7 +864,7 @@ static int hsm_aead_cipher_final(hb_hsm_aead_ctx *actx, unsigned char *out, size
 		Log_Error("[%s:%d] aead need set tag\n", __func__, __LINE__);
 		ret = -1;
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-		goto err;
+		goto aead_err;
 	}
 
 	/* if payloadlen = 0, no need to call EVP_EncryptUpdate, just call EVP_EncryptFinal_ex, so sneed to init opeartion */
@@ -873,7 +873,7 @@ static int hsm_aead_cipher_final(hb_hsm_aead_ctx *actx, unsigned char *out, size
 		Log_Error("[%s:%d] init aead operation failed 0x%x\n", __func__, __LINE__, ret);
 		ret = -1;
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-		goto err;
+		goto aead_err;
 	}
 
 	context = &actx->tee_ctx.context;
@@ -886,7 +886,7 @@ static int hsm_aead_cipher_final(hb_hsm_aead_ctx *actx, unsigned char *out, size
 		Log_Error("[%s:%d] aead set tag fail 0x%x\n", __func__, __LINE__, res);
 		ret = -1;
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-		goto err;
+		goto aead_err;
 	}
 
 	encrypt = actx->encrypt;
@@ -898,7 +898,7 @@ static int hsm_aead_cipher_final(hb_hsm_aead_ctx *actx, unsigned char *out, size
 		if (ret < 0) {
 			Log_Error("[%s:%d] aead encrypt final fail 0x%x\n", __func__, __LINE__, ret);
 			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-			goto err;
+			goto aead_err;
 		}
 	} else {
 		/* decrypt and verify tag */
@@ -907,13 +907,13 @@ static int hsm_aead_cipher_final(hb_hsm_aead_ctx *actx, unsigned char *out, size
 		if (ret < 0) {
 			Log_Error("[%s:%d] aead decrypt final fail 0x%x\n", __func__, __LINE__, ret);
 			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-			goto err;
+			goto aead_err;
 		}
 	}
 
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
     *outl = ret;
-err:
+aead_err:
 	return ret;
 }
 

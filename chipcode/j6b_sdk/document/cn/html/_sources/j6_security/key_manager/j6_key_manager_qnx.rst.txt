@@ -52,7 +52,7 @@
 .. code:: shell
 
     同一把（或同一对）密钥归属不同密钥类别的情况如下：
-    2.aes128.repeat:既属于efuse类密钥，用于解密ota时解密keyimage，又属于build系统密钥，用于加密keyimage。
+    2.aes128.repeat:既属于efuse类密钥，用于ota时解密keyimage，又属于build系统密钥，用于加密keyimage。
     1.aes256:既属于keyimage密钥，用于secureboot时解密sbl镜像，又属于build系统密钥，用于加密sbl镜像。
     1.eccp256:既属于keyimage密钥，用于secureboot时验签autosar/spl镜像，又属于build系统密钥，用于签名autosar/spl。
     1.rsa2048:既属于keyimage密钥，用于加载TA时验签TA文件，又属于code key，用于签名TA。
@@ -102,7 +102,7 @@
     1.客户可以根据自身需求调整密钥个数。
     2.recovery中的keyimage里包含的密钥一定是要和主备分区中的key做区分，否则会有密钥泄露的风险
 
-efuse密钥替换、灌装可以参考 :doc:`provision-tool使用说明 <../provision/j6_security_provision-tool_qnx>`。
+efuse密钥替换、灌装可以参考 :doc:`provision_tool功能简介 <../provision/j6_security_provision-tool_qnx>`。
 
 keyimage密钥替换可以参考 :doc:`J6X安全存储方案 <../secure_storage/j6_security_secure_storage_zh_CN>`。
 
@@ -168,7 +168,7 @@ keyimage密钥替换可以参考 :doc:`J6X安全存储方案 <../secure_storage/
 密钥权限管理
 ---------------------
 
-密钥权限管理通过使用场景和权限标志位一起配合完成的。
+密钥权限管理通过使用场景和权限标志位一起配合完成。
 
 .. code:: shell
 
@@ -243,7 +243,7 @@ keyimage密钥替换可以参考 :doc:`J6X安全存储方案 <../secure_storage/
 密钥归属KeyOwner表示密钥所属Core。
 
 .. csv-table::
-    :header: "Core", "KeyOwner", "描述"
+    :header: "处理器", "密钥所有者", "描述"
     :widths: 10, 10, 30
 
     "HSM", "1", "属于HSM的密钥"
@@ -308,7 +308,7 @@ secureboot流程中涉及到很多镜像，这些镜像又对应着加密解密�
 IVT
 ------
 
-XSPICP
+HSCP
 ----------
 
 参考 :ref:`IVT <ivt_key_config>` 。

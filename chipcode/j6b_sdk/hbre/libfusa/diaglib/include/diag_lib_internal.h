@@ -16,8 +16,8 @@
 
 #ifdef __linux__
 #include <linux/netlink.h>
-#endif
 #include <sys/socket.h>
+#endif
 #include <errno.h>
 #include <mqueue.h>
 #include <stdio.h>
@@ -38,6 +38,7 @@
 #define IOCS_INJECT_ERR_INFO                        _IOWR(FUSA_DEV_MAGIC, 0x39, int)
 #define IOCS_SEND_SWITCH                            _IOWR(FUSA_DEV_MAGIC, 0x44, int)
 #define IOCS_PRINT_SWITCH                           _IOWR(FUSA_DEV_MAGIC, 0x43, int)
+#define IOCS_DEBUG_SWITCH                           _IOWR(FUSA_DEV_MAGIC, 0x45, int)
 #define IOCS_NCF_COUNT_INFO                         _IOWR(FUSA_DEV_MAGIC, 0x41, int)
 #define IOCS_GET_INJECT_RESULT                      _IOWR(FUSA_DEV_MAGIC, 0x71, int)
 #define IOCS_GET_REGISTER_RESULT                    _IOWR(FUSA_DEV_MAGIC, 0x42, int)

@@ -26,7 +26,7 @@ int sample_pool()
 	hb_mem_pool_t pool = {0, };
 
 	printf("=================================================\n");
-	printf("Ready to sample_pool\n");
+	printf("Ready to %s\n", __func__);
 
 	ret = hb_mem_module_open();
 	if (ret != 0) {
@@ -85,7 +85,7 @@ int sample_pool()
 		return ret;
 	}
 
-	printf("sample_pool done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
 	return 0;

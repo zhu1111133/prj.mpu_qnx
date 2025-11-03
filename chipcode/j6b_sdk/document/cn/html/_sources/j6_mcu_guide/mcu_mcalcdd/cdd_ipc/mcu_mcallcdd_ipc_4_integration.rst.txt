@@ -3,10 +3,10 @@
 
 
 
-Mcu Ipc_ShmCfgInstances0 - Ipc_ShmCfgInstances10对用户开放, 可以通过EB工具配置, 其余Instance MCU系统服务使用, 不对用户开放，用户如果使用需要修改相关代码。
+MCU Ipc_ShmCfgInstances0 - Ipc_ShmCfgInstances10对用户开放, 可以通过EB工具配置, 其余Instance MCU系统服务使用, 不对用户开放，用户如果使用需要修改相关代码。
 
 +-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
-|   MCU ipc instance      | EB configurable |      Using modules   |               Interrupt Handling Function                |    Opposite end    |
+|   MCU Ipc instance      | EB configurable |      Using modules   |               Interrupt Handling Function                |    Opposite end    |
 +=========================+=================+======================+==========================================================+====================+
 | Ipc_ShmCfgInstances0-10 |        Yes      |          User        | ISR(Ipc_CpuIpc0Ch0-10Isr):Ipc_Driver_CpuIpc0Ch0-10Isr()  | acore instance0-10 |
 +-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
@@ -41,7 +41,7 @@ EB 配置
 
 * Ipc Development Error Detection : 表示是否开启DET报错功能。
 * IpcMuticoreReceiveEn : 表示是否开启多核支持。
-* IpcStaticEn : 表示是否开启ipc统计信息。
+* IpcStaticEn : 表示是否开启Ipc统计信息。
 * Provide Ipc VersionInfo Api : 表示是否提供查询version接口。
 
 示例：IpcInstance
@@ -58,7 +58,7 @@ EB 配置
 
 * HardwareId : Instance使用的硬件通道号。
 * instance usage : 标签, 用于用户备注Instance用途。
-* Use Receive Irq : 表示是否开启ipc统计信息。
+* Use Receive Irq : 表示是否开启Ipc统计信息。
 * Async Send : 表示是否提供查询version接口。
 * ReceiveCoreid : 多核场景下, 表示此Instance所在的core id。
 * TotalBufNum :  消耗的buffer数量, 根据用户配置的buf num自动计算。
@@ -89,13 +89,13 @@ EB 配置
 
 初始化和调度
 ---------------------------------------------------------------------
-IPC的每个实例由每个应用程序初始化。IPC初始化函数需要在DMA模块初始化后调用。
-IPC模块没有需要调度的功能。
+Ipc的每个实例由每个应用程序初始化。Ipc初始化函数需要在DMA模块初始化后调用。
+Ipc模块没有需要调度的功能。
 
 
 时序图
 ---------------------------------------------------------------------
-下图显示了使用IPC发送数据和接收数据的顺序。
+下图显示了使用Ipc发送数据和接收数据的顺序。
 
 发送数据与poll接收数据
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -109,33 +109,33 @@ IPC模块没有需要调度的功能。
 
 Memmap
 ---------------------------------------------------------------------
-+---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
-|             Section name              |  Type of section   |                                                Description                                                 |     |
-+=======================================+====================+============================================================================================================+=====+
-| IPC_START_SEC_CONFIG_DATA_UNSPECIFIED | Configuration Data | Start of Memory Section for Config Data                                                                    |     |
-+---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
-| IPC_STOP_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration Data | End of Memory Section for Config Data                                                                      |     |
-+---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
-| IPC_START_SEC_CODE                    | Code               | Start of memory Section for Code                                                                           |     |
-+---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
-| IPC_STOP_SEC_CODE                     | Code               | End of memory Section for Code                                                                             |     |
-+---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
-| IPC_START_SEC_VAR_CLEARED_UNSPECIFIED | Variable           | Used for variables,structures, arrays. Thesevariables are initializedwith zero after everyreset.           |     |
-+---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
-| IPC_STOP_SEC_VAR_CLEARED_UNSPECIFIED  | Variable           | End of above section.                                                                                      |     |
-+---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
-| IPC_START_SEC_VAR_CONST_UNSPECIFIED   | Constant           | Start of Memory Sectionfor Constant Data                                                                   |     |
-+---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
-| IPC_STOP_SEC_VAR_CONST_UNSPECIFIED    | Constant           | End of Memory Section forConstant Data                                                                     |     |
-+---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
-| IPC_START_SEC_VAR_INIT_UNSPECIFIED    | Variable           | Used for variables,structures, arrays. Thesevariables are initializedwith certain values afterevery reset. |     |
-+---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
-| IPC_STOP_SEC_VAR_INIT_UNSPECIFIED     | Variable           | End of above section.                                                                                      |     |
-+---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
-| IPC_START_SEC_MDMA_UNSPECIFIED        | Variable           | Used for mdma default buf                                                                                  |     |
-+---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
-| IPC_STOP_SEC_MDMA_UNSPECIFIED         | Variable           | End of above section.                                                                                      |     |
-+---------------------------------------+--------------------+------------------------------------------------------------------------------------------------------------+-----+
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+|             Section name              |  Type of section   |                                                Description                                                     |     |
++=======================================+====================+================================================================================================================+=====+
+| Ipc_START_SEC_CONFIG_DATA_UNSPECIFIED | Configuration Data | Start of Memory Section for Config Data                                                                        |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+| Ipc_STOP_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration Data | End of Memory Section for Config Data                                                                          |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+| Ipc_START_SEC_CODE                    | Code               | Start of memory Section for Code                                                                               |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+| Ipc_STOP_SEC_CODE                     | Code               | End of memory Section for Code                                                                                 |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+| Ipc_START_SEC_VAR_CLEARED_UNSPECIFIED | Variable           | Used for variables, structures, arrays. These variables are initialized with zero after every reset.           |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+| Ipc_STOP_SEC_VAR_CLEARED_UNSPECIFIED  | Variable           | End of above section.                                                                                          |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+| Ipc_START_SEC_VAR_CONST_UNSPECIFIED   | Constant           | Start of Memory Sectionfor Constant Data                                                                       |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+| Ipc_STOP_SEC_VAR_CONST_UNSPECIFIED    | Constant           | End of Memory Section for Constant Data                                                                        |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+| Ipc_START_SEC_VAR_INIT_UNSPECIFIED    | Variable           | Used for variables, structures, arrays. These variables are initialized with certain values after every reset. |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+| Ipc_STOP_SEC_VAR_INIT_UNSPECIFIED     | Variable           | End of above section.                                                                                          |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+| Ipc_START_SEC_MDMA_UNSPECIFIED        | Variable           | Used for MDMA default buf                                                                                      |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+| Ipc_STOP_SEC_MDMA_UNSPECIFIED         | Variable           | End of above section.                                                                                          |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
 
 
 
@@ -146,17 +146,17 @@ Memmap
 限制性说明
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* 三个核均支持IPC发送接收。
+* 三个核均支持Ipc发送接收。
 
-* Ipc发送为主动发送，因此不需要中断。
+* Ipc发送为MCU主动发送，因此MCU不需要中断。
 
-* Ipc接收为被动接收，需要中断，因此需要将ipc中断绑定到对应的核上。
+* Ipc接收为被动接收，需要中断，因此需要将Ipc中断绑定到对应的核上。
 
 
 EB多核配置
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* 勾选IpcMdmaMuticoreReceiveEn。
+* 勾选IpcMDMAMuticoreReceiveEn。
 
 .. image:: media/Ipc_Muticore_J6b_0.png
     :align: center
@@ -168,10 +168,10 @@ EB多核配置
     :align: center
 
 
-IPC中断绑核
+Ipc中断绑核
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-将Instance对应的ipc中断，绑到Instance对应的核上。
+将Instance对应的Ipc中断，绑到Instance对应的核上。
 
 
 临界区保护
@@ -246,7 +246,7 @@ IPC中断绑核
         OsHal_ResumeAllInterrupts();
     }
 
-IPC Buffer管理介绍
+Ipc Buffer管理介绍
 ---------------------------------------------------------------------
 
 数据结构
@@ -281,7 +281,7 @@ ring的数据结构如下：
         volatile uint32 Rear;/**< Rear index */
     }Ipc_RingType;
 
-一个IPC channel由两种buffer ring组成：
+一个Ipc channel由两种buffer ring组成：
 
 .. image:: media/Ipc_Append1.png
     :align: center
@@ -291,12 +291,12 @@ ring的数据结构如下：
 
 **Channel buffer ring：** 
     用于管理channel中在传输的buffer：发送方发送数据流程如下，从Pool buffer ring pop空闲buffer，然后向Channel buffer ring push buffer，然后通过mailbox通知接收方接收数据，接收方从Channel buffer ring pop buffer，使用完毕后，向Pool buffer ring push归还buffer。
-    从上述过程看，Channel buffer ring管理着ipc传输的数据，Pool buffer ring 管理着空闲buffer。
+    从上述过程看，Channel buffer ring管理着Ipc传输的数据，Pool buffer ring 管理着空闲buffer。
 
 **在此基础上，ring还有remote和local区别:**
-    Local代表此数据结构mcu可以读写，acore只读。
+    Local代表此数据结构MCU可以读写，acore只读。
 
-    remote代表此数据结构acore可以读写，mcu只读。
+    remote代表此数据结构acore可以读写，MCU只读。
 
 Buffer流转过程
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -334,6 +334,7 @@ Buffer流转过程
 
 
 
+
 Ipc调试方法
 ---------------------------------------------------------------------
 
@@ -343,7 +344,7 @@ Ipc调试方法
 
     硬件：劳德巴赫
 
-查看IPC配置
+查看Ipc配置
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 查看数组Ipc_Lld_ShmPrivData，数组中每一个元素代表一个Instance，其中的InstanceCfg指针指向此Instance的配置。
 
@@ -380,7 +381,7 @@ Ipc调试方法
 .. code:: c
 
     typedef struct {
-        Ipc_RingType *LocalRing;    /*mcu操作的ring*/
+        Ipc_RingType *LocalRing;    /*MCU操作的ring*/
         Ipc_RingType *RemoteRing;   /*acore操作的ring*/
         uint16 BufHandlerNum;       /*ring管理的最大buffer数量*/
         uint16 BufHandlerSize;      /*每个buffer Hander的大小*/
@@ -390,13 +391,13 @@ Ipc调试方法
     :align: center
 
 
-* mcu -> acore 空闲buffer查看
+* MCU -> acore 空闲buffer查看
 
-mcu向aocre发送: mcu pop空闲buffer，然后发送给acore，acore使用完毕后，push归还空闲buffer。
+MCU向aocre发送: MCU pop空闲buffer，然后发送给acore，acore使用完毕后，push归还空闲buffer。
 
  .. note::
      
-    mcu pop操作  ：LocalRing    -> Rear++
+    MCU pop操作  ：LocalRing    -> Rear++
 
     acore pop操作 :  RemoteRing -> Front++
 
@@ -409,13 +410,13 @@ mcu向aocre发送: mcu pop空闲buffer，然后发送给acore，acore使用完�
 .. image:: media/Ipc_Append10.png
     :align: center
 
-* acore -> mcu 空闲buffer查看
+* acore -> MCU 空闲buffer查看
 
-acore向mcu发送: acore pop空闲buffer，然后发送给mcu，mcu使用完毕后，push归还空闲buffer。
+acore向MCU发送: acore pop空闲buffer，然后发送给MCU，MCU使用完毕后，push归还空闲buffer。
 
  .. note::
      
-    mcu push操作 ：LocalRing    -> Front++
+    MCU push操作 ：LocalRing    -> Front++
 
     acore pop操作 :  RemoteRing -> Rear++
 
@@ -437,14 +438,14 @@ acore向mcu发送: acore pop空闲buffer，然后发送给mcu，mcu使用完毕�
 .. image:: media/Ipc_Append12.png
     :align: center
 
-* mcu -> acore
+* MCU -> acore
 
 例如查看Instance3 channel3 buffer起始地址：即查看Ipc_Instance3ChanArray[3].Pools.LocalDataAddr
 
 .. image:: media/Ipc_Append13.png
     :align: center
 
-* acore -> mcu
+* acore -> MCU
 
 例如查看Instance3 channel3 buffer起始地址：即查看Ipc_Instance3ChanArray[3].Pools.RemoteDataAddr
 
@@ -453,7 +454,7 @@ acore向mcu发送: acore pop空闲buffer，然后发送给mcu，mcu使用完毕�
 
 
 
-查看ipc收发统计信息
+查看Ipc收发统计信息
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * EB勾选IpcStaticEn选项
@@ -467,60 +468,60 @@ acore向mcu发送: acore pop空闲buffer，然后发送给mcu，mcu使用完毕�
 
     horizon:/$ ipc_instance_info 3
     [059.347069 0]InstanceId:3 info:                        //instance 信息
-    [059.347258 0]    ipc_success_interrupt :198038         //关于此instance ipc中断统计信息
-    [059.347790 0]    ipc_failed_interrupt  :0
+    [059.347258 0]    Ipc_success_interrupt :198038         //关于此instance Ipc中断统计信息
+    [059.347790 0]    Ipc_failed_interrupt  :0
     [059.353218 0]Channel:0 Info:                           //channel 信息
     [059.353554 0]    success_send_count    :0              //发送包数量统计
     [059.354031 0]    failed_send_count     :0
     [059.354509 0]    success_receive_count :198036         //接收包数量统计
     [059.355093 0]    failed_receive_count  :0
-    [059.355518 0]    MCU   -> Acore : 8/8(Total/Free)      //mcu->acore方向ipc总Buffer与空闲Buffer数量
-    [059.356082 0]    Acore -> MCU   : 8/8(Total/Free)      //acore->mcu方向ipc总Buffer与空闲Buffer数量
+    [059.355518 0]    MCU   -> Acore : 8/8(Total/Free)      //MCU->acore方向Ipc总Buffer与空闲Buffer数量
+    [059.356082 0]    Acore -> MCU   : 8/8(Total/Free)      //acore->MCU方向Ipc总Buffer与空闲Buffer数量
 
 
-IPC常见错误码说明
+Ipc常见错误码说明
 ---------------------------------------------------------------------
-* IPC_E_PARAM_ERROR  (0x3u)
+* Ipc_E_PARAM_ERROR  (0x3u)
 
 含义：参数错误
 
 原因：配置参数不对，例如配置的Instance id和channel id无效，MDMA配置为false却调用MDMA发送
 
-* IPC_E_DRIVER_NOT_INIT  (0x2u)
+* Ipc_E_DRIVER_NOT_INIT  (0x2u)
 
 含义：Ipc驱动未初始化；
 
 原因：未调用Ipc init函数，或者Ipc init失败
 
-* IPC_E_CHANNEL_NOT_OPEN   (0x5u)
+* Ipc_E_CHANNEL_NOT_OPEN   (0x5u)
 
 含义：Instance未open；
 
 原因：调用了close函数后，未调用open函数重新open；
 
-* IPC_E_NO_BUF_ERROR    (0x7u)
+* Ipc_E_NO_BUF_ERROR    (0x7u)
 
-含义：IPC发送时，无空闲Buffer可用；
+含义：Ipc发送时，无空闲Buffer可用；
 
-原因：ipc临界区保护不当，导致mcu取了过多的buffer，或者acore未释放buffer。
+原因：Ipc临界区保护不当，导致MCU取了过多的buffer，或者acore未释放buffer。
 
-* IPC_E_INSTANCE_NOT_READY_ERROR  (0x9u)
+* Ipc_E_INSTANCE_NOT_READY_ERROR  (0x9u)
 
-含义：对端ipc没有就绪。 
+含义：对端Ipc没有就绪。 
 
-原因：两端ipc配置不一致，或者对端ipc没有初始化。
+原因：两端Ipc配置不一致，或者对端Ipc没有初始化。
 
-* IPC_E_TIMEOUT_ERROR  (0xBu)
+* Ipc_E_TIMEOUT_ERROR  (0xBu)
 
 含义：发送超时；
 
-原因：同步模式下，acore未回复ack信号，或者ipc临界区保护函数实现不当。
+原因：同步模式下，acore未回复ack信号，或者Ipc临界区保护函数实现不当。
 
-* IPC_E_DEVICE_BUSY    (0xCu)
+* Ipc_E_DEVICE_BUSY    (0xCu)
 
-含义：IPC Instance正在发送数据；
+含义：Ipc Instance正在发送数据；
 
-原因：IPC Instance正在发送数据，还未结束，此Instance又开始发送数据。
+原因：Ipc Instance正在发送数据，还未结束，此Instance又开始发送数据。
 
 
 其它

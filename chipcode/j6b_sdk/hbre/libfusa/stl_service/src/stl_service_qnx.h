@@ -13,9 +13,9 @@
 #ifndef __STL_SERVICE_QNX_H_
 #define __STL_SERVICE_QNX_H_
 
+#include "osal.h"
 #include "diag_lib_internal.h"
 #include "diag_lib_osal.h"
-#include "osal.h"
 #include "stl_service.h"
 
 void stl_service_set_period_permit(struct diaglib_period_permit *set_period_permit);

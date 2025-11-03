@@ -47,7 +47,7 @@ Some GPT hardware resources are occupied by system modules and cannot be configu
 
 
 
-1. The Channel0-1 of Instance0 are used for PredefTimer, Channel2 is used for PMIC WDG, and Channel3 is used for STBM.
+1. The Channel0-1 of Instance0 are used for PredefTimer, Channel2 is used for other purpose, and Channel3 is used for STBM.
 
 2. The Channel0-1 of Instance1 are used for internal WDGs.
 

@@ -7,5 +7,6 @@
    :caption: Contents:
 
    ./uart.rst
+   ./can.rst
    ./fastboot_udp.rst
    ./faq.rst

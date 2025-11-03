@@ -208,10 +208,20 @@ typedef enum inf_type {
  */
 #define EMODE_F_SER_LANE_NUM	'N'
 /**
+ * @def EMODE_F_SER_CSI_MODE
+ * the flag char of emode name string: serial mipi csi mode config
+ */
+#define EMODE_F_SER_CSI_MODE	'C'
+/**
  * @def EMODE_F_SER_OPT_MODE
  * the flag char of emode name string: serial optional mode
  */
 #define EMODE_F_SER_OPT_MODE	'O'
+/**
+ * @def EMODE_F_SER_FLASH_MODE
+ * the flag char of emode name string: serial flash mode
+ */
+#define EMODE_F_SER_FLASH_MODE	'X'
 /**
  * @def PDESP_F_SEN_EXTRA_MODE
  * the flag char of port_desp string: extra_mode.name@config_index
@@ -234,6 +244,24 @@ typedef enum inf_type {
  * bit(1): 0--pixel mode 1--tunnel mode
  */
 #define EMODE_OPT_TUNNEL_MODE	BIT(1)
+
+/**
+ * @def EMODE_CSI_NONCONTICLK
+ * bit(0): 0--default continuous clock 1--non-continuous clock
+ */
+#define EMODE_CSI_NONCONTICLK	BIT(0)
+
+/**
+ * @def EMODE_CSI_DESKEW_EN
+ * bit(0): 0--default deskew disable 1--deskew enable
+ */
+#define EMODE_CSI_DESKEW_EN	BIT(1)
+
+/**
+ * @def EMODE_CSI_RESET_EN
+ * bit(0): 0--default no csi reset op 1--do csi reset op
+ */
+#define EMODE_CSI_RESET_EN	BIT(2)
 
 /**
  * @struct sensor_emode_type_s

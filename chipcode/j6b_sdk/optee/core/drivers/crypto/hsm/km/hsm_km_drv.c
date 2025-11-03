@@ -1815,12 +1815,6 @@ static uint32_t hsm_km_key_export_raw(struct hsm_km_param *param)
 		return res;
 	}
 
-#if defined(PLATFORM_FLAVOR_j6b)
-	cache_operation(TEE_CACHECLEAN,
-		param->key_obj->attr.exenc_key.com_key_buf.data,
-		param->key_obj->attr.exenc_key.com_key_buf.length);
-#endif
-
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	param->key_obj->attr.exenc_key.elem_size = HSM_KM_RSA_PORT_MAXB;
 
@@ -1859,12 +1853,11 @@ static uint32_t hsm_km_key_export_raw(struct hsm_km_param *param)
 	hsm_req->cipher.CipherKeyHandle = HSM_INVALID_KEY_SLOT;
 
 	va_addr = param->key_obj->attr.exenc_key.com_key_buf.data;
-
-#ifdef CFG_QEMU_EMU
-	res = hsm_km_service_request(&req_msg, &req_msg,IPC_SERVICE_NEED_COPY);
-#else	
-	res = hsm_ipc_service_request(&req_msg, &req_msg,IPC_SERVICE_NEED_COPY);
+#ifdef DDR_CACHE_COHERENCY
+	cache_operation(TEE_CACHECLEAN, va_addr, hsm_req->KeyContainer.KeyContainerLen);
 #endif
+	
+	res = hsm_ipc_service_request(&req_msg, &req_msg,IPC_SERVICE_NEED_COPY);
 	if(res) {
 		EMSG("%s:hsm_ipc_service_request fail\n",__func__);
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
@@ -1872,7 +1865,7 @@ static uint32_t hsm_km_key_export_raw(struct hsm_km_param *param)
 	}
 
 	if(req_msg.Result == HSM_RSP_OK) {
-#if defined(PLATFORM_FLAVOR_j6b)
+#ifdef DDR_CACHE_COHERENCY
 		cache_operation(TEE_CACHEINVALIDATE, va_addr, hsm_req->KeyContainer.KeyContainerLen);
 #endif
 		memcpy((void *)param->data_addr, va_addr, hsm_req->KeyContainer.KeyContainerLen);
@@ -1921,11 +1914,6 @@ uint32_t hsm_km_key_export_enc(struct hsm_km_param *param, int64_t kek_id, uint8
 		return res;
 	}
 
-#ifdef DDR_CACHE_COHERENCY
-	cache_operation(TEE_CACHECLEAN, param->key_obj->attr.exenc_key.com_key_buf.data,
-		param->key_obj->attr.exenc_key.elem_size);
-#endif
-
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	param->key_obj->attr.exenc_key.elem_size = HSM_KM_RSA_PORT_MAXB;
 
@@ -1972,12 +1960,15 @@ uint32_t hsm_km_key_export_enc(struct hsm_km_param *param, int64_t kek_id, uint8
 	hsm_req->cipher.CipherScheme.AeadCipher.TagPtr = (uint32_t)virt_to_phys(tag);
 
 	va_addr = param->key_obj->attr.exenc_key.com_key_buf.data;
-
-#ifdef CFG_QEMU_EMU
-	res = hsm_km_service_request(&req_msg, &req_msg,IPC_SERVICE_NEED_COPY);
-#else
-	res = hsm_ipc_service_request_nolock(&req_msg, &req_msg,IPC_SERVICE_NEED_COPY);
+#ifdef DDR_CACHE_COHERENCY
+	cache_operation(TEE_CACHECLEAN, va_addr, hsm_req->KeyContainer.KeyContainerLen);
+	cache_operation(TEE_CACHECLEAN, std_km_gcm_iv, hsm_req->cipher.CipherScheme.AeadCipher.IvLength);
+	cache_operation(TEE_CACHECLEAN, std_km_aad, hsm_req->cipher.CipherScheme.AeadCipher.AadLength);
+	//only in suspend,no multi thread
+	cache_operation(TEE_CACHECLEAN, tag, hsm_req->cipher.CipherScheme.AeadCipher.TagLength);
 #endif
+
+	res = hsm_ipc_service_request_nolock(&req_msg, &req_msg,IPC_SERVICE_NEED_COPY);
 	if(res) {
 		EMSG("%s:hsm_ipc_service_request fail\n",__func__);
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
@@ -2202,8 +2193,6 @@ static uint32_t hsm_km_key_import_raw(struct hsm_km_param *param,
 	req_msg.Session = (uint32_t)param->session;
 	req_msg.ChanId = 0;
 	req_msg.ReqType = ipc_reqtype;
-	//WAITTODO part_id=HSM_CORE_TYPE_MAIN_A78
-	// req_msg.SrcId.MsgOwner = param->part_id;
 	req_msg.SrcId.MsgOwner = HSM_CORE_TYPE_MAIN_A78;
 	req_msg.ReplySize = 0;
 	req_msg.Result  = HSM_RSP_INIT;
@@ -2322,26 +2311,18 @@ uint32_t hsm_km_key_import_enc(struct hsm_km_param *param,
 	hsm_req->KeyInfo.KeyProps.KeyFlags = param->perm.key_flags;
 	hsm_req->KeyInfo.KeyProps.KeyUsage = param->perm.key_usage;
 
-	// res = hsm_km_build_key_container(&hsm_req->KeyContainer,
-	// 				param->key_obj, 
-	// 				hsm_key_type, 
-	// 				hsm_key_curve, 
-	// 				p_req->key_bit_len,
-	// 				(uint8_t)~HSM_KM_INFO_CONTAINER);
-	// //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	// if(res != TEE_SUCCESS) {
-	// 	EMSG("%s:hsm_km_build_key_container fail\n",__func__);
-	// 	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
-	// 	goto out;
-	// }
 	hsm_req->KeyContainer.KeyContainerPtr = (uint32_t)virt_to_phys(param->data_addr);
 	hsm_req->KeyContainer.KeyContainerLen = (uint16_t)param->data_len;
 
-#ifdef CFG_QEMU_EMU
-	res = hsm_km_service_request(&req_msg, &req_msg,IPC_SERVICE_NEED_COPY);
-#else
-	res = hsm_ipc_service_request_nolock(&req_msg, &req_msg, IPC_SERVICE_NEED_COPY);
+#ifdef DDR_CACHE_COHERENCY
+	cache_operation(TEE_CACHECLEAN, param->data_addr, hsm_req->KeyContainer.KeyContainerLen);
+	cache_operation(TEE_CACHECLEAN, std_km_gcm_iv, hsm_req->cipher.CipherScheme.AeadCipher.IvLength);
+	cache_operation(TEE_CACHECLEAN, std_km_aad, hsm_req->cipher.CipherScheme.AeadCipher.AadLength);
+	//only use in resume,no mulit thread
+	cache_operation(TEE_CACHECLEAN, tag, hsm_req->cipher.CipherScheme.AeadCipher.TagLength);
 #endif
+
+	res = hsm_ipc_service_request_nolock(&req_msg, &req_msg, IPC_SERVICE_NEED_COPY);
 	if(res) {
 		EMSG("%s:hsm_ipc_service_request fail\n",__func__);
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01

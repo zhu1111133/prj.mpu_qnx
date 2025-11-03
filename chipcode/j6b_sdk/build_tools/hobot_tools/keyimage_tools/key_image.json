@@ -8,7 +8,7 @@
     },
     "key_image_header": {
         "Magic": "0x51525354",
-        "KeyCount": "0xe",
+        "KeyCount": "0xd",
         "KeyMaterialHeaderOffset": "0xE0",
         "KeyMaterialHeaderLen": "0x20",
         "Reserve": "0x0"
@@ -234,21 +234,5 @@
         "Reserve": "0x0",
         "KeyFileName": "ecc/EC_P256_Pubkey_Test.pem",
         "KeyTypeName": "ECDSA_PUB"
-    },
-    "key_material_header_element_14": {
-    "KeyNo": "0xe",
-    "KeyVersion": "0x0",
-    "KeyType": "0x2",
-    "CurveType": "0xa",
-    "KeyBitLen": "0x100",
-    "KeyElmLen0": "0x40",
-    "KeyElmLen1": "0x00",
-    "KeyElmLen2": "0x00",
-    "KeyUsage": "0x20",
-    "KeyFlags": "0x8",
-    "KeyOwner": "0x2",
-    "Reserve": "0x0",
-    "KeyFileName": "ecc/6502244_RBA2FVG4_1_COMMON1_CN_PUB.pem",
-    "KeyTypeName": "ECDSA_PUB"
     }
 }

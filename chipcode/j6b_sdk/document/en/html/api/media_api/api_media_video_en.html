@@ -214,6 +214,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
       
     
@@ -554,6 +561,20 @@
     
     
       <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
       
     
     </li>
@@ -6366,7 +6387,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <section id="vio-api-process">
 <h2 id="vio-api-process"><span class="section-number">2.1.5. </span>VIO API Process<a class="headerlink" href="#vio-api-process" title="Link to this heading">¶</a></h2>
 <p>VPM provides channel control, information, and data retrieval for managing related hardware IPs. The final data and information are transmitted through the upper-layer image module to user’s BPU and MEDIA for further processing.</p>
-<p>he hardware IP input/output under VPM can have different working modes. Some IPs support both OTF (online) and DMA (offline) modes, some only support online mode, while others can operate in either mode. For overall data channel, refer to <span class="xref std std-ref">Video Channel Hardware Diagram</span>. By selecting different module connection methods, various application scenarios can be constructed to support different input data processing.</p>
+<p>he hardware IP input/output under VPM can have different working modes. Some IPs support both OTF (online) and DMA (offline) modes, some only support online mode, while others can operate in either mode. For overall data channel, refer to <a class="reference internal" href="../../j6_media_debug/vio_config/j6_media_debug_vio_config_video_scenario_overview_en.html#vio-scenario-hardware"><span class="std std-ref">Video Channel Hardware Diagram</span></a>. By selecting different module connection methods, various application scenarios can be constructed to support different input data processing.</p>
 <p>J6E/M chips have two sets of ISP-&gt;PYM, with consistent hardware attributes.</p>
 <p>The following table shows the modes supported by each hardware IP:</p>
 <table>
@@ -6412,7 +6433,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <li><p>yuv data-&gt;gdc-&gt;yuv data.</p></li>
 </ol>
 <p>The diagram is shown below:</p>
-<p><a class="reference internal" href="../../_images/image89.png"><img alt="image8" src="../../_images/image89.png" style="width: 7.15903in; height: 9.50764in;"/></a></p>
+<p><a class="reference internal" href="../../_images/image813.png"><img alt="image8" src="../../_images/image813.png" style="width: 7.15903in; height: 9.50764in;"/></a></p>
 </section>
 <section id="single-channel-video-stream-mode">
 <h3 id="single-channel-video-stream-mode"><span class="section-number">2.1.5.2. </span>Single-Channel Video Stream Mode<a class="headerlink" href="#single-channel-video-stream-mode" title="Link to this heading">¶</a></h3>
@@ -6422,7 +6443,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <li><p>sensor-&gt;cim-&gt;isp-&gt;yuv data.</p></li>
 </ol>
 <p>The diagram is shown below:</p>
-<p><a class="reference internal" href="../../_images/image910.png"><img alt="image9" src="../../_images/image910.png" style="width: 7.15903in; height: 9.50764in;"/></a></p>
+<p><a class="reference internal" href="../../_images/image915.png"><img alt="image9" src="../../_images/image915.png" style="width: 7.15903in; height: 9.50764in;"/></a></p>
 </section>
 <section id="multi-channel-video-stream-mode">
 <h3 id="multi-channel-video-stream-mode"><span class="section-number">2.1.5.3. </span>Multi-Channel Video Stream Mode<a class="headerlink" href="#multi-channel-video-stream-mode" title="Link to this heading">¶</a></h3>
@@ -6432,7 +6453,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <li><p>sensor-&gt;cim-&gt;isp-&gt;yuv data.</p></li>
 </ol>
 <p>The diagram is shown below:</p>
-<p><a class="reference internal" href="../../_images/image107.png"><img alt="image10" src="../../_images/image107.png" style="width: 7.15903in; height: 9.50764in;"/></a></p>
+<p><a class="reference internal" href="../../_images/image1012.png"><img alt="image10" src="../../_images/image1012.png" style="width: 7.15903in; height: 9.50764in;"/></a></p>
 <p>More software channels follow the same process as the single-channel mode, distinguished by pipe_id in API calls.</p>
 </section>
 <section id="single-channel-video-stream-mode-single-channel-fillback">
@@ -6444,7 +6465,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <li><p>sensor-&gt;cim-&gt;isp-&gt;yuv data-&gt;gdc-&gt;yuv data.</p></li>
 </ol>
 <p>The diagram is shown below:</p>
-<p><a class="reference internal" href="../../_images/image1112.png"><img alt="image11" src="../../_images/image1112.png" style="width: 8.55903in; height: 12.50764in;"/></a></p>
+<p><a class="reference internal" href="../../_images/image1119.png"><img alt="image11" src="../../_images/image1119.png" style="width: 8.55903in; height: 12.50764in;"/></a></p>
 </section>
 </section>
 </section>
@@ -6496,7 +6517,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

@@ -11,6 +11,8 @@
 [uid=0 gid=0 perms=755] /bin/slmctl=${DEPLOY_ROOTFS_DIR}/bin/slmctl
 [uid=0 gid=0 perms=755] /bin/boottime=${DEPLOY_ROOTFS_DIR}/bin/boottime
 [uid=0 gid=0 perms=755] /bin/hrut_ddr_ecc=${DEPLOY_ROOTFS_DIR}/bin/hrut_ddr_ecc
+[uid=0 gid=0 perms=755] /bin/hrut_ddr_ssmod=${DEPLOY_ROOTFS_DIR}/bin/hrut_ddr_ssmod
+[uid=0 gid=0 perms=755] /bin/hrut_ddr_misc=${DEPLOY_ROOTFS_DIR}/bin/hrut_ddr_misc
 [uid=0 gid=0 perms=755] /bin/i2cdetect=${DEPLOY_ROOTFS_DIR}/bin/i2cdetect
 [uid=0 gid=0 perms=755] /bin/dumpstat=${DEPLOY_ROOTFS_DIR}/bin/dumpstat
 [uid=0 gid=0 perms=644] /bin/userlist.txt=${DEPLOY_ROOTFS_DIR}/bin/userlist.txt
@@ -20,7 +22,7 @@
 [uid=0 gid=0 perms=755] /bin/i2cdump=${DEPLOY_ROOTFS_DIR}/bin/i2cdump
 [uid=0 gid=0 perms=755] /bin/memtester=${DEPLOY_ROOTFS_DIR}/bin/memtester
 [uid=0 gid=0 perms=755] /bin/login=${DEPLOY_ROOTFS_DIR}/bin/login
-[uid=0 gid=0 perms=755] /bin/renice=${DEPLOY_ROOTFS_DIR}/bin/renice
+[uid=0 gid=0 perms=755] /bin/renice=${QNX_TARGET}/aarch64le/usr/bin/renice
 [uid=0 gid=0 perms=755] /bin/hobot-log=${DEPLOY_ROOTFS_DIR}/bin/hobot-log
 [uid=0 gid=0 perms=755] /bin/timestamp=${DEPLOY_ROOTFS_DIR}/bin/timestamp
 [uid=0 gid=0 perms=755] /bin/hrut_ipfull=${DEPLOY_ROOTFS_DIR}/bin/hrut_ipfull
@@ -41,7 +43,7 @@
 [uid=0 gid=0 perms=755] /bin/hrut_socuid=${DEPLOY_ROOTFS_DIR}/bin/hrut_socuid
 [uid=0 gid=0 perms=755] /bin/irq_stat=${DEPLOY_ROOTFS_DIR}/bin/irq_stat
 [uid=0 gid=0 perms=755] /bin/hrut_mac=${DEPLOY_ROOTFS_DIR}/bin/hrut_mac
-[uid=0 gid=0 perms=755] /bin/nice=${DEPLOY_ROOTFS_DIR}/bin/nice
+[uid=0 gid=0 perms=755] /bin/nice=${QNX_TARGET}/aarch64le/usr/bin/nice
 [uid=0 gid=0 perms=755] /bin/i2cget=${DEPLOY_ROOTFS_DIR}/bin/i2cget
 [uid=0 gid=0 perms=755] /bin/mem-dumper=${DEPLOY_ROOTFS_DIR}/bin/mem-dumper
 [uid=0 gid=0 perms=755] /bin/i2ctool=${DEPLOY_ROOTFS_DIR}/bin/i2ctool
@@ -54,6 +56,7 @@
 [uid=0 gid=0 perms=755] /bin/hsm_log=${DEPLOY_ROOTFS_DIR}/bin/hsm_log
 [uid=0 gid=0 perms=755] /bin/optee_log=${DEPLOY_ROOTFS_DIR}/bin/optee_log
 [uid=0 gid=0 perms=755] /bin/phc_ctl=${DEPLOY_ROOTFS_DIR}/bin/phc_ctl
+[uid=0 gid=0 perms=755] /bin/eth_pps_conf=${DEPLOY_ROOTFS_DIR}/bin/eth_pps_conf
 [uid=0 gid=0 perms=755] /bin/hrut_somstatus=${DEPLOY_ROOTFS_DIR}/bin/hrut_somstatus
 [uid=0 gid=0 perms=755] /bin/hobot-qnx-kdump=${DEPLOY_ROOTFS_DIR}/bin/hobot-qnx-kdump
 [type=link] /lib/libgtest.so=libnewgtest.so
@@ -73,7 +76,7 @@
 [type=link] /lib/libhbmem.so=libhbmem.so.1
 #[uid=0 gid=0 perms=755] /lib/pci_hw-hobot_J6e-dvb.so=${DEPLOY_ROOTFS_DIR}/lib/pci_hw-hobot_J6e-dvb.so
 [type=link] /lib/libvpf.so=libvpf.so.1
-#[uid=0 gid=0 perms=644] /lib/libcamsys_stl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libcamsys_stl.so.1
+[uid=0 gid=0 perms=644] /lib/libcamsys_stl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libcamsys_stl.so.1
 #[uid=0 gid=0 perms=644] /lib/smmu-cfg-j6e.so=${DEPLOY_ROOTFS_DIR}/lib/smmu-cfg-j6e.so
 [uid=0 gid=0 perms=644] /lib/libotfcrc.so.1=${DEPLOY_ROOTFS_DIR}/lib/libotfcrc.so.1
 [uid=0 gid=0 perms=644] /lib/libminizip.so.1=${DEPLOY_ROOTFS_DIR}/lib/libminizip.so.1
@@ -88,7 +91,6 @@
 [uid=0 gid=0 perms=644] /lib/libavcodec.so.59=${DEPLOY_ROOTFS_DIR}/lib/libavcodec.so.59
 [uid=0 gid=0 perms=644] /lib/libffmedia.so.1=${DEPLOY_ROOTFS_DIR}/lib/libffmedia.so.1
 [type=link] /lib/liblt9611.so=liblt9611.so.1
-[type=link] /lib/libccjson.so=libccjson.so.1
 #[uid=0 gid=0 perms=755] /lib/smmu-armsmmuv3.so=${DEPLOY_ROOTFS_DIR}/lib/smmu-armsmmuv3.so
 #[uid=0 gid=0 perms=644] /lib/devb-ufs-hobot-j6x.so=${DEPLOY_ROOTFS_DIR}/lib/devb-ufs-hobot-j6x.so
 [uid=0 gid=0 perms=644] /lib/libota_common.so.1=${DEPLOY_ROOTFS_DIR}/lib/libota_common.so.1
@@ -97,38 +99,20 @@
 [type=link] /lib/libhpatchz.so=libhpatchz.so.1
 [uid=0 gid=0 perms=644] /lib/chagall.bin=${DEPLOY_ROOTFS_DIR}/lib/chagall.bin
 [type=link] /lib/libsecure_storage.so=libsecure_storage.so.1
-[uid=0 gid=0 perms=755] /lib/optee_armtz/ffd2bded-ab7d-4988-95ee-e4962fff7154.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/ffd2bded-ab7d-4988-95ee-e4962fff7154.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/fd02c9da-306c-48c7-a49c-bbd827ae86ee.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/fd02c9da-306c-48c7-a49c-bbd827ae86ee.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/f1ea903b-847e-4a10-9eb5-ec87a4cf5280.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/f1ea903b-847e-4a10-9eb5-ec87a4cf5280.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/dcc75b9c-4af2-4067-ad6f-b6577be824ae.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/dcc75b9c-4af2-4067-ad6f-b6577be824ae.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/e13010e0-2ae1-11e5-896a-0002a5d5c51b.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/e13010e0-2ae1-11e5-896a-0002a5d5c51b.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/873bcd08-c2c3-11e6-a937-d0bf9c45c61c.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/873bcd08-c2c3-11e6-a937-d0bf9c45c61c.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/e626662e-c0e2-485c-b8c8-09fbce6edf3d.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/e626662e-c0e2-485c-b8c8-09fbce6edf3d.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/b3091a65-9751-4784-abf7-0298a7cc35ba.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/b3091a65-9751-4784-abf7-0298a7cc35ba.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/a4c04d50-f180-11e8-8eb2-f2801f1b9fd1.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/a4c04d50-f180-11e8-8eb2-f2801f1b9fd1.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/731e279e-aafb-4575-a771-38caa6f0cca6.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/731e279e-aafb-4575-a771-38caa6f0cca6.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/528938ce-fc59-11e8-8eb2-f2801f1b9fd1.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/528938ce-fc59-11e8-8eb2-f2801f1b9fd1.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/f04a0fe7-1f5d-4b9b-abf7-619b85b4ce8c.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/f04a0fe7-1f5d-4b9b-abf7-619b85b4ce8c.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/dd9f392e-b49d-450e-bffa-1791764777a5.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/dd9f392e-b49d-450e-bffa-1791764777a5.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/f157cda0-550c-11e5-a6fa-0002a5d5c51b.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/f157cda0-550c-11e5-a6fa-0002a5d5c51b.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/c3f6e2c0-3548-11e1-b86c-0800200c9a66.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/c3f6e2c0-3548-11e1-b86c-0800200c9a66.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/25497083-a58a-4fc5-8a72-1ad7b69b8562.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/25497083-a58a-4fc5-8a72-1ad7b69b8562.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/5b9e0e40-2636-11e1-ad9e-0002a5d5c51b.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/5b9e0e40-2636-11e1-ad9e-0002a5d5c51b.ta
+[uid=0 gid=0 perms=755] /lib/optee_armtz/b689f2a7-8adf-477a-9f99-32e90c0ad0a2.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/023f8f1a-292a-432b-8fc4-de8471358067.ta
 [uid=0 gid=0 perms=755] /lib/optee_armtz/7949bc6d-5955-4316-bfe3-739f69c04b0f.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/7949bc6d-5955-4316-bfe3-739f69c04b0f.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/e6a33ed4-562b-463a-bb7e-ff5e15a493c8.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/e6a33ed4-562b-463a-bb7e-ff5e15a493c8.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/023f8f1a-292a-432b-8fc4-de8471358067.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/023f8f1a-292a-432b-8fc4-de8471358067.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/5ce0c432-0ab0-40e5-a056-782ca0e6aba2.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/5ce0c432-0ab0-40e5-a056-782ca0e6aba2.ta
 [uid=0 gid=0 perms=755] /lib/optee_armtz/7e53c7a0-d449-423e-8dce-7cb794236ddd.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/7e53c7a0-d449-423e-8dce-7cb794236ddd.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/cb3e5ba0-adf1-11e0-998b-0002a5d5c51b.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/cb3e5ba0-adf1-11e0-998b-0002a5d5c51b.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/d17f73a0-36ef-11e1-984a-0002a5d5c51b.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/d17f73a0-36ef-11e1-984a-0002a5d5c51b.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/80d67ba5-49ed-465f-9db9-6e1379da278a.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/80d67ba5-49ed-465f-9db9-6e1379da278a.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/614789f2-39c0-4ebf-b235-92b32ac107ed.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/614789f2-39c0-4ebf-b235-92b32ac107ed.ta
+[uid=0 gid=0 perms=755] /lib/optee_armtz/dcc75b9c-4af2-4067-ad6f-b6577be824ae.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/dcc75b9c-4af2-4067-ad6f-b6577be824ae.ta
+[uid=0 gid=0 perms=755] /lib/optee_armtz/dd9f392e-b49d-450e-bffa-1791764777a5.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/dd9f392e-b49d-450e-bffa-1791764777a5.ta
+[uid=0 gid=0 perms=755] /lib/optee_armtz/e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304.ta
+[uid=0 gid=0 perms=755] /lib/optee_armtz/f04a0fe7-1f5d-4b9b-abf7-619b85b4ce8c.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/f04a0fe7-1f5d-4b9b-abf7-619b85b4ce8c.ta
+[uid=0 gid=0 perms=755] /lib/optee_armtz/f1ea903b-847e-4a10-9eb5-ec87a4cf5280.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/f1ea903b-847e-4a10-9eb5-ec87a4cf5280.ta
+[uid=0 gid=0 perms=755] /lib/optee_armtz/fd02c9da-306c-48c7-a49c-bbd827ae86ee.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/fd02c9da-306c-48c7-a49c-bbd827ae86ee.ta
 [uid=0 gid=0 perms=755] /lib/optee_armtz/ff96edcf-bf0b-4422-90bd-a7221864fcc2.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/ff96edcf-bf0b-4422-90bd-a7221864fcc2.ta
-[uid=0 gid=0 perms=755] /lib/optee_armtz/b689f2a7-8adf-477a-9f99-32e90c0ad0a2.ta=${DEPLOY_ROOTFS_DIR}/lib/optee_armtz/b689f2a7-8adf-477a-9f99-32e90c0ad0a2.ta
 [uid=0 gid=0 perms=644] /lib/libhbmem.so.1=${DEPLOY_ROOTFS_DIR}/lib/libhbmem.so.1
 [type=link] /lib/libhsm_crypto.so=libhsm_crypto.so.1
 [type=link] /lib/libhsm_provider.so=libhsm_provider.so.1
+[type=link] /lib/libhsm_private.so=libhsm_private.so.1
 [type=link] /lib/libhbplayer.so=libhbplayer.so.1
 [type=link] /lib/libupdate.so=libupdate.so.1
 [type=link] /lib/libpinctrl_client.so=libpinctrl_client.so.1
@@ -145,7 +129,6 @@
 [uid=0 gid=0 perms=644] /lib/libmiscfs.so.1=${DEPLOY_ROOTFS_DIR}/lib/libmiscfs.so.1
 [type=link] /lib/libhb_crypto.so=libhb_crypto.so.1
 [uid=0 gid=0 perms=644] /lib/libmmc_stl.so=${DEPLOY_ROOTFS_DIR}/lib/libmmc_stl.so
-[uid=0 gid=0 perms=644] /lib/libccjson.so.1=${DEPLOY_ROOTFS_DIR}/lib/libccjson.so.1
 #[uid=0 gid=0 perms=644] /lib/libmemobj.so=${DEPLOY_ROOTFS_DIR}/lib/libmemobj.so
 [type=link] /lib/libjsoncpp.so=libjsoncpp.so.1
 [type=link] /lib/libhbtimesynchal.so=libhbtimesynchal.so.1
@@ -174,7 +157,6 @@
 [uid=0 gid=0 perms=644] /lib/libmdma_stl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libmdma_stl.so.1
 [type=link] /lib/libminizip.so=libminizip.so.1
 [uid=0 gid=0 perms=644] /lib/libqveeprom.so.1=${DEPLOY_ROOTFS_DIR}/lib/libqveeprom.so.1
-[uid=0 gid=0 perms=644] /lib/libepoll.so.1=${DEPLOY_ROOTFS_DIR}/lib/libepoll.so.1
 [uid=0 gid=0 perms=644] /lib/libbpu_drv.so.1=${DEPLOY_ROOTFS_DIR}/lib/libbpu_drv.so.1
 [type=link] /lib/libgpio_client.so=libgpio_client.so.1
 [uid=0 gid=0 perms=644] /lib/libmax9295.so.1=${DEPLOY_ROOTFS_DIR}/lib/libmax9295.so.1
@@ -195,11 +177,13 @@
 [type=link] /lib/libhbipcfhal.so=libhbipcfhal.so.1
 [uid=0 gid=0 perms=644] /lib/libhsm_crypto.so.1=${DEPLOY_ROOTFS_DIR}/lib/libhsm_crypto.so.1
 [uid=0 gid=0 perms=644] /lib/libhsm_provider.so.1=${DEPLOY_ROOTFS_DIR}/lib/libhsm_provider.so.1
+[uid=0 gid=0 perms=644] /lib/libhsm_private.so.1=${DEPLOY_ROOTFS_DIR}/lib/libhsm_private.so.1
 [type=link] /lib/libcjson.so=libcjson.so.1
 [type=link] /lib/libdiaglib.so=libdiaglib.so.1
 [type=link] /lib/libglobaltime.so=libglobaltime.so.1
 [type=link] /lib/liblifecycle.so=liblifecycle.so.1
 [uid=0 gid=0 perms=644] /lib/libteec.so.1=${DEPLOY_ROOTFS_DIR}/lib/libteec.so.1
+[uid=0 gid=0 perms=644] /lib/libckteec.so.1=${DEPLOY_ROOTFS_DIR}/lib/libckteec.so.1
 [type=link] /lib/libhsm-prov.so=libhsm-prov.so.1
 [type=link] /lib/libinterrupt.so=libinterrupt.so.1
 [uid=0 gid=0 perms=644] /lib/libarmce.so.1=${DEPLOY_ROOTFS_DIR}/lib/libarmce.so.1
@@ -219,6 +203,7 @@
 [uid=0 gid=0 perms=644] /lib/libcamera.so.1=${DEPLOY_ROOTFS_DIR}/lib/libcamera.so.1
 [uid=0 gid=0 perms=644] /lib/libdwceqos_pinctrl.so=${DEPLOY_ROOTFS_DIR}/lib/libdwceqos_pinctrl.so
 [uid=0 gid=0 perms=644] /lib/libdwceqos_pinctrl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libdwceqos_pinctrl.so.1
+[uid=0 gid=0 perms=644] /lib/libnetmap.so.1=${QNX_TARGET}/aarch64le/lib/libnetmap.so.1
 #[uid=0 gid=0 perms=644] /lib/devs-dwceqos.so=${DEPLOY_ROOTFS_DIR}/lib/devs-dwceqos.so
 [uid=0 gid=0 perms=644] /lib/libhb_crypto.so.1=${DEPLOY_ROOTFS_DIR}/lib/libhb_crypto.so.1
 [type=link] /lib/libswresample.so=libswresample.so.4
@@ -238,12 +223,10 @@
 [type=link] /lib/libmmc_stl.so.1=libmmc_stl.so
 #[uid=0 gid=0 perms=644] /lib/hobot-j6e.smmu=${DEPLOY_ROOTFS_DIR}/lib/hobot-j6e.smmu
 #[uid=0 gid=0 perms=644] /lib/libhiddi.so=${DEPLOY_ROOTFS_DIR}/lib/libhiddi.so
-#[uid=0 gid=0 perms=644] /lib/libcamsys_stl.so=${DEPLOY_ROOTFS_DIR}/lib/libcamsys_stl.so
+[uid=0 gid=0 perms=644] /lib/libcamsys_stl.so=${DEPLOY_ROOTFS_DIR}/lib/libcamsys_stl.so
 #[uid=0 gid=0 perms=644] /lib/libscrmem.so=${DEPLOY_ROOTFS_DIR}/lib/libscrmem.so
 [uid=0 gid=0 perms=644] /lib/libeth_stl.so=${DEPLOY_ROOTFS_DIR}/lib/libeth_stl.so
 [uid=0 gid=0 perms=644] /lib/libeth_stl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libeth_stl.so.1
-[uid=0 gid=0 perms=644] /lib/libxpcs_stl.so=${DEPLOY_ROOTFS_DIR}/lib/libxpcs_stl.so
-[uid=0 gid=0 perms=644] /lib/libxpcs_stl.so.1=${DEPLOY_ROOTFS_DIR}/lib/libxpcs_stl.so.1
 [type=link] /lib/libqveeprom.so=libqveeprom.so.1
 [type=link] /lib/libj6e-pdma.so=libj6e-pdma.so.1
 [uid=0 gid=0 perms=644] /lib/libj6e-pdma.so.1=${DEPLOY_ROOTFS_DIR}/lib/libj6e-pdma.so.1
@@ -260,7 +243,6 @@
 [uid=0 gid=0 perms=644] /lib/libpwm.so.1=${DEPLOY_ROOTFS_DIR}/lib/libpwm.so.1
 [uid=0 gid=0 perms=644] /lib/libcamsys.so.1=${DEPLOY_ROOTFS_DIR}/lib/libcamsys.so.1
 [uid=0 gid=0 perms=644] /lib/liblt9611.so.1=${DEPLOY_ROOTFS_DIR}/lib/liblt9611.so.1
-[type=link] /lib/libepoll.so=libepoll.so.1
 [uid=0 gid=0 perms=644] /lib/liblifecycle.so.1=${DEPLOY_ROOTFS_DIR}/lib/liblifecycle.so.1
 [uid=0 gid=0 perms=644] /lib/libhsm-prov.so.1=${DEPLOY_ROOTFS_DIR}/lib/libhsm-prov.so.1
 [uid=0 gid=0 perms=644] /lib/libjsoncpp.so.1=${DEPLOY_ROOTFS_DIR}/lib/libjsoncpp.so.1
@@ -393,12 +375,12 @@
 [type=link] /lib/libeventfd.so=libeventfd.so.1
 [type=link] /lib/libregmap.so=libregmap.so.1
 [type=link] /lib/libteec.so=libteec.so.1
+[type=link] /lib/libckteec.so=libckteec.so.1
 [uid=0 gid=0 perms=644] /lib/mods-phy_fdt.so=${DEPLOY_ROOTFS_DIR}/lib/mods-phy_fdt.so
 [type=link] /lib/libavcodec.so=libavcodec.so.59
 [type=link] /lib/libmailbox_stl.so.1=libmailbox_stl.so
 #[uid=0 gid=0 perms=755] /sbin/devb-ufs=${DEPLOY_ROOTFS_DIR}/sbin/devb-ufs
 [uid=0 gid=0 perms=755] /sbin/watchdog=${DEPLOY_ROOTFS_DIR}/sbin/watchdog
-[uid=0 gid=0 perms=755] /sbin/watchdog_test=${DEPLOY_ROOTFS_DIR}/sbin/watchdog_test
 [uid=0 gid=0 perms=755] /sbin/bpu=${DEPLOY_ROOTFS_DIR}/sbin/bpu
 [uid=0 gid=0 perms=644] /lib/firmware/bpu_apm.bin=${DEPLOY_ROOTFS_DIR}/lib/firmware/bpu_apm.bin
 [uid=0 gid=0 perms=755] /sbin/spi-dwc-hobotj6x=${DEPLOY_ROOTFS_DIR}/sbin/spi-dwc-hobotj6x

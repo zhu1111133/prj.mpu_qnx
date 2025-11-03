@@ -30,6 +30,9 @@
 #include <part.h>
 #include <env.h>
 #include <command.h>
+#if defined(HB_PKG_LANTINHV)
+#include <lantinhv_dump.h>
+#endif
 
 u64 md_global_addr = FDT_ADDR_T_NONE;
 /* Fixme:get from kernel header file*/
@@ -2305,6 +2308,52 @@ s32 handle_percpu(struct md_ss_region *regions)
 	return 0;
 }
 
+#if defined(HB_PKG_LANTINHV)
+s32 handle_lantinhv_vm_vcpu_context(struct md_ss_region *regions)
+{
+	int32_t ret;
+	uint8_t *cpu_context_buf;
+	uint32_t buf_len;
+
+	if (regions->md_valid != MD_REGION_VALID)
+		return 0;
+
+	ret = lantinhv_dump_get_vcpu_context(&cpu_context_buf, &buf_len);
+	if (ret < 0) {
+		printf("Failed to get lantinhv vcpu context\n");
+		return -1;
+	}
+
+	store_stuff(regions->region_type, cpu_context_buf, buf_len);
+
+	printf("store lantinhv vm vcpu context success\n");
+
+	return 0;
+}
+
+s32 handle_lantinhv_log(struct md_ss_region *regions)
+{
+	int32_t ret;
+	uint8_t *log_buf;
+	uint32_t buf_len;
+
+	if (regions->md_valid != MD_REGION_VALID)
+		return 0;
+
+	ret = lantinhv_dump_get_log(&log_buf, &buf_len);
+	if (ret < 0) {
+		printf("Failed to get lantinhv log\n");
+		return -1;
+	}
+
+	store_stuff(regions->region_type, log_buf, buf_len);
+
+	printf("store lantinhv log success\n");
+
+	return 0;
+}
+#endif
+
 struct md_handle {
 	enum md_version version;
 	region_handle_ptr handle[MD_REGION_TYPE_NUM];
@@ -2340,6 +2389,10 @@ struct md_handle md_handle_array[MD_VERSION_NUM] = {
 		.handle[MD_TASK_KERNEL_STACK] = handle_task_kern_stack,
 		.handle[MD_KERNEL_MEM] = handle_kmem,
 		.handle[MD_IRQ] = handle_irq,
+#if defined(HB_PKG_LANTINHV)
+		.handle[MD_LANTINHV_LOG] = handle_lantinhv_log,
+		.handle[MD_LANTINHV_VM_VCPU_CONTEXT] = handle_lantinhv_vm_vcpu_context,
+#endif
 	},
 };
 

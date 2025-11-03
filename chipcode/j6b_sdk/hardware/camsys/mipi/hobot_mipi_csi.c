@@ -221,6 +221,32 @@ static int32_t mipi_csi_update_attr_ex(struct mipi_csi_device_s *csi)
 	struct mipi_attr_s *cfg = &csi->config;
 	struct mipi_attr_ex_s *ex = &csi->param;
 	int32_t dev_add = mipi_csi_tx_add_index(cfg);
+	int32_t dev_attached = 0;
+	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_03
+	if (dev_add  < 0 && (((uint32_t)cfg->attach & MIPI_CSI_TX_ATTACHED) != MIPI_CSI_TX_ATTACHED_DEV(dev))) {
+		/* NOTE:
+		*	when dev=0, check dev1 attach status, if dev1 attch, dev_add=1
+		*	when dev=1, check dev0 attach status, if dev0 attch, dev_add=0
+		*	when dev0 or dev1 not attached, dev_add=-1, do not control another dev(0 or 1)
+		*/
+		if (dev == 0) {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			dev_attached = ((uint32_t)cfg->attach & ~(MIPI_CSI_TX_ATTACHED_DEV(dev))) >> 9U;
+			if (dev_attached == 0) {
+				dev_add = -1;
+			} else {
+				dev_add = 1;
+			}
+		} else {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			dev_attached = ((uint32_t)cfg->attach & ~(MIPI_CSI_TX_ATTACHED_DEV(dev))) >> 8U;
+			if (dev_attached == 0) {
+				dev_add = -1;
+			} else {
+				dev_add = 0;
+			}
+		}
+	}
 
 	if (csi->open_cnt == (uint32_t)0) {
 		return ret;
@@ -229,7 +255,7 @@ static int32_t mipi_csi_update_attr_ex(struct mipi_csi_device_s *csi)
 		struct mipi_host_param_s rx_attr_ex;
 
 		if (cfg->rx_enable == 0) {
-			return -EPERM;
+			return ret;
 		}
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
@@ -256,7 +282,7 @@ static int32_t mipi_csi_update_attr_ex(struct mipi_csi_device_s *csi)
 		struct mipi_dev_param_s tx_attr_ex;
 
 		if (cfg->tx_enable == 0)  {
-			return -EPERM;
+			return ret;
 		}
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
@@ -331,26 +357,31 @@ static int32_t mipi_csi_attach(struct mipi_csi_device_s *csi, struct mipi_attr_s
 	int32_t rx_en_bak = config->rx_enable;
 	int32_t tx_en_bak = config->tx_enable;
 	int32_t tx_id_bak = config->tx_index;
-	int32_t host = csi->index, dev, dev_add = -1;
+	int32_t host = csi->index, dev, dev_add = -1, tx_do = 0;
 
 	/* use attr prepare set ? */
 	if ((cfg->rx_enable == 0) && (config->rx_enable != 0))
 		c_rx = config;
 	if ((cfg->tx_enable == 0) && (config->tx_enable != 0))
 		c_tx = config;
+	/* tx do attach if: tx only, or tx with rx */
+	if (((c_tx == cfg) && (c_rx == config)) || (c_rx == c_tx))
+		tx_do = 1;
 
 	dev = c_tx->tx_index;
 	dev_add = mipi_csi_tx_add_index(c_tx);
-	if ((c_tx->tx_enable != 0) && (((uint32_t)config->attach & MIPI_CSI_TX_ATTACHED) == 0U)) {
+	if ((tx_do != 0) && (c_tx->tx_enable != 0) && (((uint32_t)config->attach & MIPI_CSI_TX_ATTACHED_DEV(dev)) == 0U)) {
 		/* tx open first */
 		if ((g_csi.tx[dev] != NULL) || ((dev_add >= 0) && (g_csi.tx[dev_add] != NULL)))
 			return -EBUSY;
+		mipi_debug(NULL, "TX%d open\n", dev);
 		ret = mipi_tx_op(open, dev);
 		if (ret < 0)
 			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 			goto attach_err;
 		tx_opened = 1;
 		if (dev_add >= 0) {
+			mipi_debug(NULL, "TX%d add open\n", dev_add);
 			ret = mipi_tx_op(open, dev_add);
 			if (ret < 0)
 				//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
@@ -372,8 +403,9 @@ static int32_t mipi_csi_attach(struct mipi_csi_device_s *csi, struct mipi_attr_s
 		goto attach_err;
 
 	/* init hw */
-	if ((c_tx->tx_enable != 0) && (c_tx->tx_attr.vpg != 0U)) {
+	if ((tx_do != 0) && ((c_tx->tx_enable != 0) && (c_tx->tx_attr.vpg != 0U))) {
 		/* tx vpg init */
+		mipi_debug(NULL, "TX%d vpg init\n", dev);
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
@@ -383,6 +415,7 @@ static int32_t mipi_csi_attach(struct mipi_csi_device_s *csi, struct mipi_attr_s
 			goto attach_err;
 		tx_inited = 1;
 		if (dev_add >= 0) {
+			mipi_debug(NULL, "TX%d add vpg init\n", dev_add);
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
@@ -396,6 +429,7 @@ static int32_t mipi_csi_attach(struct mipi_csi_device_s *csi, struct mipi_attr_s
 
 	if (c_rx->rx_enable != 0) {
 		/* rx init */
+		mipi_debug(NULL, "RX%d init\n", host);
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
@@ -406,8 +440,9 @@ static int32_t mipi_csi_attach(struct mipi_csi_device_s *csi, struct mipi_attr_s
 		rx_inited = 1;
 	}
 
-	if ((c_tx->tx_enable != 0) && (c_tx->tx_attr.vpg == 0U)) {
+	if ((tx_do != 0) && ((c_tx->tx_enable != 0) && (c_tx->tx_attr.vpg == 0U))) {
 		/* tx bypass init */
+		mipi_debug(NULL, "TX%d init\n", dev);
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
@@ -417,6 +452,7 @@ static int32_t mipi_csi_attach(struct mipi_csi_device_s *csi, struct mipi_attr_s
 			goto attach_err;
 		tx_inited = 1;
 		if (dev_add >= 0) {
+			mipi_debug(NULL, "TX%d add init\n", dev_add);
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
@@ -437,19 +473,32 @@ static int32_t mipi_csi_attach(struct mipi_csi_device_s *csi, struct mipi_attr_s
 			config->rx_enable = c_rx->rx_enable;
 			memcpy(&config->rx_attr, &c_rx->rx_attr, sizeof(struct mipi_host_cfg_s));
 		}
+		mipi_debug(NULL, "RX%d attach 0x%x\n", host, config->attach);
+
+		/* auto close rx: if rx open > rx attach */
+		while (csi->open_cnt > ((uint32_t)config->attach & MIPI_CSI_RX_ATTACHED)) {
+			mipi_rx_op(close, host);
+			csi->open_cnt--;
+			mipi_debug(NULL, "RX%d auto close %d\n", host, csi->open_cnt);
+		}
 	}
 	if (tx_inited) {
-		if (((uint32_t)config->attach & MIPI_CSI_TX_ATTACHED) < MIPI_CSI_TX_ATTACHED)
-			config->attach += MIPI_CSI_TX_ATTACHED_1;
+		if (((uint32_t)config->attach & MIPI_CSI_TX_ATTACHED_DEV(dev)) !=  MIPI_CSI_TX_ATTACHED_DEV(dev))
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			config->attach += MIPI_CSI_TX_ATTACHED_DEV(dev);
 		/* copy config init first time */
-		if ((c_tx != config) && (((uint32_t)config->attach & MIPI_CSI_TX_ATTACHED) == (uint32_t)MIPI_CSI_TX_ATTACHED_1)) {
+		if ((c_tx != config) && (((uint32_t)config->attach & MIPI_CSI_TX_ATTACHED) == (uint32_t)MIPI_CSI_TX_ATTACHED_DEV(dev))) {
 			config->tx_enable = c_tx->tx_enable;
 			config->tx_index = dev;
+			mipi_debug(NULL, "TX%d add %d attach 0x%x enable %d\n", dev, dev_add, config->attach, config->tx_enable);
 			memcpy(&config->tx_attr, &c_tx->tx_attr, sizeof(struct mipi_dev_cfg_s));
 		}
 		g_csi.tx[dev] = csi;
 		if (dev_add >= 0) {
 			g_csi.tx[dev_add] = csi;
+			mipi_debug(NULL, "TX%d add %d attach 0x%x\n", dev, dev_add, config->attach);
+		} else {
+			mipi_debug(NULL, "TX%d attach 0x%x\n", dev, config->attach);
 		}
 	}
 	return ret;
@@ -492,35 +541,77 @@ attach_err:
  */
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
 static int32_t mipi_csi_detach(struct mipi_csi_device_s *csi, struct mipi_attr_s *cfg)
 {
 	struct mipi_attr_s *config = &csi->config;
 	int32_t host = csi->index, dev = config->tx_index;
 	int32_t dev_add = mipi_csi_tx_add_index(cfg);
+	int32_t dev_attached = 0;
+	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_03
+	if (dev_add  < 0 && (((uint32_t)config->attach & MIPI_CSI_TX_ATTACHED) != MIPI_CSI_TX_ATTACHED_DEV(dev))) {
+		/* NOTE:
+		*	when dev=0, check dev1 attach status, if dev1 attch, dev_add=1
+		*	when dev=1, check dev0 attach status, if dev0 attch, dev_add=0
+		*	when dev0 or dev1 not attached, dev_add=-1, do not control another dev(0 or 1)
+		*/
+		if (dev == 0) {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			dev_attached = ((uint32_t)config->attach & ~(MIPI_CSI_TX_ATTACHED_DEV(dev))) >> 9U;
+			if (dev_attached == 0) {
+				dev_add = -1;
+			} else {
+				dev_add = 1;
+			}
+		} else {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			dev_attached = ((uint32_t)config->attach & ~(MIPI_CSI_TX_ATTACHED_DEV(dev))) >> 8U;
+			if (dev_attached == 0) {
+				dev_add = -1;
+			} else {
+				dev_add = 0;
+			}
+		}
+	}
 
 	/* deinit hw */
-	if ((cfg->tx_enable != 0) && (((uint32_t)config->attach & MIPI_CSI_TX_ATTACHED) != 0U)) {
+	if ((cfg->tx_enable != 0) && (((uint32_t)config->attach & MIPI_CSI_TX_ATTACHED_DEV(dev)) != 0U)) {
 		/* tx deinit */
+		mipi_debug(NULL, "TX%d deinit\n", dev);
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		mipi_tx_op(ioctl, dev, MIPIDEVIOC_DEINIT, 0UL);
-		if (dev_add >= 0)
+
+		if (dev_add >= 0) {
+			mipi_debug(NULL, "TX%d add deinit\n", dev_add);
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			mipi_tx_op(ioctl, dev_add, MIPIDEVIOC_DEINIT, 0UL);
-		if (((uint32_t)config->attach & MIPI_CSI_TX_ATTACHED) == (uint32_t)MIPI_CSI_TX_ATTACHED_1) {
+		}
+		if (((uint32_t)config->attach & MIPI_CSI_TX_ATTACHED_DEV(dev)) == (uint32_t)MIPI_CSI_TX_ATTACHED_DEV(dev)) {
+			mipi_debug(NULL, "TX%d close\n", dev);
 			mipi_tx_op(close, dev);
 			g_csi.tx[dev] = NULL;
 			if (dev_add >= 0) {
+				mipi_debug(NULL, "TX%d add close\n", dev_add);
 				mipi_tx_op(close, dev_add);
 				g_csi.tx[dev_add] = NULL;
 			}
 			config->tx_enable = 0;
 		}
-		if (((uint32_t)config->attach & MIPI_CSI_TX_ATTACHED) >=(uint32_t) MIPI_CSI_TX_ATTACHED_1)
-			config->attach -= MIPI_CSI_TX_ATTACHED_1;
+		if (((uint32_t)config->attach & MIPI_CSI_TX_ATTACHED) >=(uint32_t) MIPI_CSI_TX_ATTACHED_DEV(dev))
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			config->attach -= MIPI_CSI_TX_ATTACHED_DEV(dev);
+
+		if (dev_add >= 0) {
+			mipi_debug(NULL, "TX%d add %d detach 0x%x\n", dev, dev_add, config->attach);
+			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			config->attach -= MIPI_CSI_TX_ATTACHED_DEV(dev_add);
+		} else
+			mipi_debug(NULL, "TX%d detach 0x%x\n", dev, config->attach);
 	}
 
 	if ((cfg->rx_enable != 0) && (((uint32_t)config->attach & MIPI_CSI_RX_ATTACHED) != 0U)) {
 		/* tx deinit */
+		mipi_debug(NULL, "RX%d deinit\n", host);
 		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 		mipi_rx_op(ioctl, host, MIPIHOSTIOC_DEINIT, 0UL);
 		if (((uint32_t)config->attach & MIPI_CSI_RX_ATTACHED) == (uint32_t)MIPI_CSI_RX_ATTACHED_1) {
@@ -528,6 +619,7 @@ static int32_t mipi_csi_detach(struct mipi_csi_device_s *csi, struct mipi_attr_s
 		}
 		if (((uint32_t)config->attach & MIPI_CSI_RX_ATTACHED) >= (uint32_t)MIPI_CSI_RX_ATTACHED_1)
 			config->attach -= MIPI_CSI_RX_ATTACHED_1;
+		mipi_debug(NULL, "RX%d detach 0x%x\n", dev, config->attach);
 	}
 	return 0;
 }
@@ -549,6 +641,7 @@ static int32_t mipi_csi_detach(struct mipi_csi_device_s *csi, struct mipi_attr_s
  * @callergraph
  * @design
  */
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t mipi_open(struct vio_video_ctx *vctx)
 {
 	int32_t ret, host;
@@ -559,6 +652,7 @@ static int32_t mipi_open(struct vio_video_ctx *vctx)
 	host = csi->index;
 
 	osal_mutex_lock(&csi->mutex);
+	mipi_debug(NULL, "RX%d open %d\n", host, csi->open_cnt);
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 	ret = mipi_rx_op(open, host);
 	if (ret == 0) {
@@ -588,6 +682,7 @@ static int32_t mipi_open(struct vio_video_ctx *vctx)
  * @callergraph
  * @design
  */
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t mipi_close(struct vio_video_ctx *vctx)
 {
 	struct mipi_csi_device_s *csi = mipi_get_by_vctx(vctx);
@@ -609,6 +704,7 @@ static int32_t mipi_close(struct vio_video_ctx *vctx)
 			memset(&csi->param, 0, sizeof(csi->param));
 		}
 	}
+	mipi_debug(NULL, "RX%d close %d\n", host, csi->open_cnt);
 	osal_mutex_unlock(&csi->mutex);
 	return 0;
 }
@@ -925,6 +1021,7 @@ static int32_t mipi_start(struct vio_video_ctx *vctx)
 	struct mipi_csi_device_s *csi = mipi_get_by_vctx(vctx);
 	struct mipi_attr_s *cfg;
 	int32_t dev_add;
+	int32_t dev_attached = 0;
 
 	if (csi == NULL)
 		return -ENODEV;
@@ -932,6 +1029,31 @@ static int32_t mipi_start(struct vio_video_ctx *vctx)
 	host = csi->index;
 	dev = cfg->tx_index;
 	dev_add = mipi_csi_tx_add_index(cfg);
+	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_03
+	if (dev_add  < 0 && (((uint32_t)cfg->attach & MIPI_CSI_TX_ATTACHED) != MIPI_CSI_TX_ATTACHED_DEV(dev))) {
+		/* NOTE:
+		*	when dev=0, check dev1 attach status, if dev1 attch, dev_add=1
+		*	when dev=1, check dev0 attach status, if dev0 attch, dev_add=0
+		*	when dev0 or dev1 not attached, dev_add=-1, do not control another dev(0 or 1)
+		*/
+		if (dev == 0) {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			dev_attached = ((uint32_t)cfg->attach & ~(MIPI_CSI_TX_ATTACHED_DEV(dev))) >> 9U;
+			if (dev_attached == 0) {
+				dev_add = -1;
+			} else {
+				dev_add = 1;
+			}
+		} else {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			dev_attached = ((uint32_t)cfg->attach & ~(MIPI_CSI_TX_ATTACHED_DEV(dev))) >> 8U;
+			if (dev_attached == 0) {
+				dev_add = -1;
+			} else {
+				dev_add = 0;
+			}
+		}
+	}
 
 	osal_mutex_lock(&csi->mutex);
 	if (csi->open_cnt == (uint32_t)0) {
@@ -939,7 +1061,7 @@ static int32_t mipi_start(struct vio_video_ctx *vctx)
 		return -EPERM;
 	}
 	if (cfg->tx_enable != 0) {
-		if (((uint32_t)cfg->attach & MIPI_CSI_TX_ATTACHED) != 0U) {
+		if (((uint32_t)cfg->attach & MIPI_CSI_TX_ATTACHED_DEV(dev)) != 0U) {
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			ret = mipi_tx_op(ioctl, dev, MIPIDEVIOC_START, 0UL);
 			if (dev_add >= 0)
@@ -1005,6 +1127,7 @@ static int32_t mipi_stop(struct vio_video_ctx *vctx)
 	struct mipi_csi_device_s *csi = mipi_get_by_vctx(vctx);
 	struct mipi_attr_s *cfg;
 	int32_t dev_add;
+	int32_t dev_attached = 0;
 
 	if (csi == NULL)
 		return -ENODEV;
@@ -1012,6 +1135,31 @@ static int32_t mipi_stop(struct vio_video_ctx *vctx)
 	host = csi->index;
 	dev = cfg->tx_index;
 	dev_add = mipi_csi_tx_add_index(cfg);
+	//coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_03
+	if (dev_add  < 0 && (((uint32_t)cfg->attach & MIPI_CSI_TX_ATTACHED) != MIPI_CSI_TX_ATTACHED_DEV(dev))) {
+		/* NOTE:
+		*	when dev=0, check dev1 attach status, if dev1 attch, dev_add=1
+		*	when dev=1, check dev0 attach status, if dev0 attch, dev_add=0
+		*	when dev0 or dev1 not attached, dev_add=-1, do not control another dev(0 or 1)
+		*/
+		if (dev == 0) {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			dev_attached = ((uint32_t)cfg->attach & ~(MIPI_CSI_TX_ATTACHED_DEV(dev))) >> 9U;
+			if (dev_attached == 0) {
+				dev_add = -1;
+			} else {
+				dev_add = 1;
+			}
+		} else {
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+			dev_attached = ((uint32_t)cfg->attach & ~(MIPI_CSI_TX_ATTACHED_DEV(dev))) >> 8U;
+			if (dev_attached == 0) {
+				dev_add = -1;
+			} else {
+				dev_add = 0;
+			}
+		}
+	}
 
 	osal_mutex_lock(&csi->mutex);
 	if (csi->open_cnt == (uint32_t)0) {
@@ -1019,7 +1167,7 @@ static int32_t mipi_stop(struct vio_video_ctx *vctx)
 		return -EPERM;
 	}
 	if (cfg->tx_enable != 0) {
-		if (((uint32_t)cfg->attach & MIPI_CSI_TX_ATTACHED) != 0U) {
+		if (((uint32_t)cfg->attach & MIPI_CSI_TX_ATTACHED_DEV(dev)) != 0U) {
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
 			ret = mipi_tx_op(ioctl, dev, MIPIDEVIOC_STOP, 0UL);
 			if (dev_add >= 0)

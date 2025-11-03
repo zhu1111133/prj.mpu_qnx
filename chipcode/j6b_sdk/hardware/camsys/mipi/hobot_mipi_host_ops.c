@@ -943,10 +943,24 @@ static const struct mipi_host_ireg_s mh_int_regs_1p4ap[] = {
 /* host interrupt regs table for V1P5 */
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static const struct mipi_host_ireg_s mh_int_regs_1p5[] = {
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	{ 1, MIPI_HOST_1P5_INT_PHY_FATAL, REG_MIPI_HOST_INT_ST_PHY_FATAL,
+		REG_MIPI_HOST_INT_MSK_PHY_FATAL, REG_MIPI_HOST_INT_FORCE_PHY_FATAL,
+		0x0000010fU,
+	#if MIPI_HOST_INT_DBG_ERRSTR
+		{ [0] = "phy_errsotsynchs_0", [1] = "phy_errsotsynchs_1",
+		  [2] = "phy_errsotsynchs_2", [3] = "phy_errsotsynchs_3",
+		  [4] = "phy_errsotsynchs_4", [5] = "phy_errsotsynchs_5",
+		  [6] = "phy_errsotsynchs_6", [7] = "phy_errsotsynchs_7",
+		  [8] = "err_deskew",
+		  [9 ... 31] = NULL}
+	#endif
+	},
+#else
 	{ 1, MIPI_HOST_1P5_INT_PHY_FATAL, REG_MIPI_HOST_INT_ST_PHY_FATAL,
 		REG_MIPI_HOST_INT_MSK_PHY_FATAL, REG_MIPI_HOST_INT_FORCE_PHY_FATAL,
 		0x0007010fU,
-#if MIPI_HOST_INT_DBG_ERRSTR
+	#if MIPI_HOST_INT_DBG_ERRSTR
 		{ [0] = "phy_errsotsynchs_0", [1] = "phy_errsotsynchs_1",
 		  [2] = "phy_errsotsynchs_2", [3] = "phy_errsotsynchs_3",
 		  [4] = "phy_errsotsynchs_4", [5] = "phy_errsotsynchs_5",
@@ -956,8 +970,9 @@ static const struct mipi_host_ireg_s mh_int_regs_1p5[] = {
 		  [16] = "phy_rxinvalidcodehs_0", [17] = "phy_rxinvalidcodehs_1",
 		  [18] = "phy_rxinvalidcodehs_2",
 		  [19 ... 31] = NULL }
-#endif
+	#endif
 	},
+#endif
 	{ 2, MIPI_HOST_1P5_INT_PKT_FATAL, REG_MIPI_HOST_INT_ST_PKT_FATAL,
 		REG_MIPI_HOST_INT_MSK_PKT_FATAL, REG_MIPI_HOST_INT_FORCE_PKT_FATAL,
 		0x00000003U,
@@ -966,10 +981,102 @@ static const struct mipi_host_ireg_s mh_int_regs_1p5[] = {
 		  [2 ... 31] = NULL }
 #endif
 	},
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	{ 4, MIPI_HOST_1P5_INT_BNDRY_FRM_FATAL, REG_MIPI_HOST_INT_ST_BNDRY_FRAME_FATAL,
+		REG_MIPI_HOST_INT_MSK_BNDRY_FRAME_FATAL, REG_MIPI_HOST_INT_FORCE_BNDRY_FRAME_FATAL,
+		0x0000ffffU,
+	#if MIPI_HOST_INT_DBG_ERRSTR
+		{ [0] = "err_f_bndry_match_vc0", [1] = "err_f_bndry_match_vc1",
+		  [2] = "err_f_bndry_match_vc2", [3] = "err_f_bndry_match_vc3",
+		  [4] = "err_f_bndry_match_vc4", [5] = "err_f_bndry_match_vc5",
+		  [6] = "err_f_bndry_match_vc6", [7] = "err_f_bndry_match_vc7",
+		  [8] = "err_f_bndry_match_vc8", [9] = "err_f_bndry_match_vc9",
+		  [10] = "err_f_bndry_match_vc10", [11] = "err_f_bndry_match_vc11",
+		  [12] = "err_f_bndry_match_vc12", [13] = "err_f_bndry_match_vc13",
+		  [14] = "err_f_bndry_match_vc14", [15] = "err_f_bndry_match_vc15",
+		  [16 ... 31] = NULL }
+	#endif
+	},
+	{ 5, MIPI_HOST_1P5_INT_SEQ_FRM_FATAL, REG_MIPI_HOST_INT_ST_SEQ_FRAME_FATAL,
+		REG_MIPI_HOST_INT_MSK_SEQ_FRAME_FATAL, REG_MIPI_HOST_INT_FORCE_SEQ_FRAME_FATAL,
+		0x0000ffffU,
+	#if MIPI_HOST_INT_DBG_ERRSTR
+		{ [0] = "err_f_seq_vc0", [1] = "err_f_seq_vc1",
+		  [2] = "err_f_seq_vc2", [3] = "err_f_seq_vc3",
+		  [4] = "err_f_seq_vc4", [5] = "err_f_seq_vc5",
+		  [6] = "err_f_seq_vc6", [7] = "err_f_seq_vc7",
+		  [8] = "err_f_seq_vc8", [9] = "err_f_seq_vc9",
+		  [10] = "err_f_seq_vc10", [11] = "err_f_seq_vc11",
+		  [12] = "err_f_seq_vc12", [13] = "err_f_seq_vc13",
+		  [14] = "err_f_seq_vc14", [15] = "err_f_seq_vc15",
+		  [16 ... 31] = NULL }
+	#endif
+	},
+	{ 6, MIPI_HOST_1P5_INT_CRC_FRM_FATAL, REG_MIPI_HOST_INT_ST_CRC_FRAME_FATAL,
+		REG_MIPI_HOST_INT_MSK_CRC_FRAME_FATAL, REG_MIPI_HOST_INT_FORCE_CRC_FRAME_FATAL,
+		0x0000ffffU,
+	#if MIPI_HOST_INT_DBG_ERRSTR
+		{ [0] = "err_frame_data_vc0", [1] = "err_frame_data_vc1",
+		  [2] = "err_frame_data_vc2", [3] = "err_frame_data_vc3",
+		  [4] = "err_frame_data_vc4", [5] = "err_frame_data_vc5",
+		  [6] = "err_frame_data_vc6", [7] = "err_frame_data_vc7",
+		  [8] = "err_frame_data_vc8", [9] = "err_frame_data_vc9",
+		  [10] = "err_frame_data_vc10", [11] = "err_frame_data_vc11",
+		  [12] = "err_frame_data_vc12", [13] = "err_frame_data_vc13",
+		  [14] = "err_frame_data_vc14", [15] = "err_frame_data_vc15",
+		  [16 ... 31] = NULL }
+	#endif
+	},
+	{ 7, MIPI_HOST_1P5_INT_PLD_CRC_FATAL, REG_MIPI_HOST_INT_ST_PLD_CRC_FATAL,
+		REG_MIPI_HOST_INT_MSK_PLD_CRC_FATAL, REG_MIPI_HOST_INT_FORCE_PLD_CRC_FATAL,
+		0x0000ffffU,
+	#if MIPI_HOST_INT_DBG_ERRSTR
+		{ [0] = "err_crc_vc0", [1] = "err_crc_vc1",
+		  [2] = "err_crc_vc2", [3] = "err_crc_vc3",
+		  [4] = "err_crc_vc4", [5] = "err_crc_vc5",
+		  [6] = "err_crc_vc6", [7] = "err_crc_vc7",
+		  [8] = "err_crc_vc8", [9] = "err_crc_vc9",
+		  [10] = "err_crc_vc10", [11] = "err_crc_vc11",
+		  [12] = "err_crc_vc12", [13] = "err_crc_vc13",
+		  [14] = "err_crc_vc14", [15] = "err_crc_vc15",
+		  [16 ... 31] = NULL }
+	#endif
+	},
+	{ 8, MIPI_HOST_1P5_INT_DATA_ID, REG_MIPI_HOST_INT_ST_DATA_ID,
+		REG_MIPI_HOST_INT_MSK_DATA_ID, REG_MIPI_HOST_INT_FORCE_DATA_ID,
+		0x0000ffffU,
+	#if MIPI_HOST_INT_DBG_ERRSTR
+		{ [0] = "err_id_vc0", [1] = "err_id_vc1",
+		  [2] = "err_id_vc2", [3] = "err_id_vc3",
+		  [4] = "err_id_vc4", [5] = "err_id_vc5",
+		  [6] = "err_id_vc6", [7] = "err_id_vc7",
+		  [8] = "err_id_vc8", [9] = "err_id_vc9",
+		  [10] = "err_id_vc10", [11] = "err_id_vc11",
+		  [12] = "err_id_vc12", [13] = "err_id_vc13",
+		  [14] = "err_id_vc14", [15] = "err_id_vc15",
+		  [16 ... 31] = NULL }
+	#endif
+	},
+	{ 9, MIPI_HOST_1P5_INT_ECC_CORRECTED, REG_MIPI_HOST_INT_ST_ECC_CORRECT,
+		REG_MIPI_HOST_INT_MSK_ECC_CORRECT, REG_MIPI_HOST_INT_FORCE_ECC_CORRECT,
+		0x0000ffffU,
+	#if MIPI_HOST_INT_DBG_ERRSTR
+		{ [0] = "err_ecc_corrected0", [1] = "err_ecc_corrected1",
+		  [2] = "err_ecc_corrected2", [3] = "err_ecc_corrected3",
+		  [4] = "err_ecc_corrected4", [5] = "err_ecc_corrected5",
+		  [6] = "err_ecc_corrected6", [7] = "err_ecc_corrected7",
+		  [8] = "err_ecc_corrected8", [9] = "err_ecc_corrected9",
+		  [10] = "err_ecc_corrected10", [11] = "err_ecc_corrected11",
+		  [12] = "err_ecc_corrected12", [13] = "err_ecc_corrected13",
+		  [14] = "err_ecc_corrected14", [15] = "err_ecc_corrected15",
+		  [16 ... 31] = NULL }
+	#endif
+	},
+#else
 	{ 4, MIPI_HOST_1P5_INT_BNDRY_FRM_FATAL, REG_MIPI_HOST_INT_ST_BNDRY_FRAME_FATAL,
 		REG_MIPI_HOST_INT_MSK_BNDRY_FRAME_FATAL, REG_MIPI_HOST_INT_FORCE_BNDRY_FRAME_FATAL,
 		0xffffffffU,
-#if MIPI_HOST_INT_DBG_ERRSTR
+	#if MIPI_HOST_INT_DBG_ERRSTR
 		{ [0] = "err_f_bndry_match_vc0", [1] = "err_f_bndry_match_vc1",
 		  [2] = "err_f_bndry_match_vc2", [3] = "err_f_bndry_match_vc3",
 		  [4] = "err_f_bndry_match_vc4", [5] = "err_f_bndry_match_vc5",
@@ -986,12 +1093,12 @@ static const struct mipi_host_ireg_s mh_int_regs_1p5[] = {
 		  [26] = "err_f_bndry_match_vc26", [27] = "err_f_bndry_match_vc27",
 		  [28] = "err_f_bndry_match_vc28", [29] = "err_f_bndry_match_vc29",
 		  [30] = "err_f_bndry_match_vc30", [31] = "err_f_bndry_match_vc31" }
-#endif
+	#endif
 	},
 	{ 5, MIPI_HOST_1P5_INT_SEQ_FRM_FATAL, REG_MIPI_HOST_INT_ST_SEQ_FRAME_FATAL,
 		REG_MIPI_HOST_INT_MSK_SEQ_FRAME_FATAL, REG_MIPI_HOST_INT_FORCE_SEQ_FRAME_FATAL,
 		0xffffffffU,
-#if MIPI_HOST_INT_DBG_ERRSTR
+	#if MIPI_HOST_INT_DBG_ERRSTR
 		{ [0] = "err_f_seq_vc0", [1] = "err_f_seq_vc1",
 		  [2] = "err_f_seq_vc2", [3] = "err_f_seq_vc3",
 		  [4] = "err_f_seq_vc4", [5] = "err_f_seq_vc5",
@@ -1008,12 +1115,12 @@ static const struct mipi_host_ireg_s mh_int_regs_1p5[] = {
 		  [26] = "err_f_seq_vc26", [27] = "err_f_seq_vc27",
 		  [28] = "err_f_seq_vc28", [29] = "err_f_seq_vc29",
 		  [30] = "err_f_seq_vc30", [31] = "err_f_seq_vc31" }
-#endif
+	#endif
 	},
 	{ 6, MIPI_HOST_1P5_INT_CRC_FRM_FATAL, REG_MIPI_HOST_INT_ST_CRC_FRAME_FATAL,
 		REG_MIPI_HOST_INT_MSK_CRC_FRAME_FATAL, REG_MIPI_HOST_INT_FORCE_CRC_FRAME_FATAL,
 		0xffffffffU,
-#if MIPI_HOST_INT_DBG_ERRSTR
+	#if MIPI_HOST_INT_DBG_ERRSTR
 		{ [0] = "err_frame_data_vc0", [1] = "err_frame_data_vc1",
 		  [2] = "err_frame_data_vc2", [3] = "err_frame_data_vc3",
 		  [4] = "err_frame_data_vc4", [5] = "err_frame_data_vc5",
@@ -1030,12 +1137,12 @@ static const struct mipi_host_ireg_s mh_int_regs_1p5[] = {
 		  [26] = "err_frame_data_vc26", [27] = "err_frame_data_vc27",
 		  [28] = "err_frame_data_vc28", [29] = "err_frame_data_vc29",
 		  [30] = "err_frame_data_vc30", [31] = "err_frame_data_vc31" }
-#endif
+	#endif
 	},
 	{ 7, MIPI_HOST_1P5_INT_PLD_CRC_FATAL, REG_MIPI_HOST_INT_ST_PLD_CRC_FATAL,
 		REG_MIPI_HOST_INT_MSK_PLD_CRC_FATAL, REG_MIPI_HOST_INT_FORCE_PLD_CRC_FATAL,
 		0xffffffffU,
-#if MIPI_HOST_INT_DBG_ERRSTR
+	#if MIPI_HOST_INT_DBG_ERRSTR
 		{ [0] = "err_crc_vc0", [1] = "err_crc_vc1",
 		  [2] = "err_crc_vc2", [3] = "err_crc_vc3",
 		  [4] = "err_crc_vc4", [5] = "err_crc_vc5",
@@ -1052,12 +1159,12 @@ static const struct mipi_host_ireg_s mh_int_regs_1p5[] = {
 		  [26] = "err_crc_vc26", [27] = "err_crc_vc27",
 		  [28] = "err_crc_vc28", [29] = "err_crc_vc29",
 		  [30] = "err_crc_vc30", [31] = "err_crc_vc31" }
-#endif
+	#endif
 	},
 	{ 8, MIPI_HOST_1P5_INT_DATA_ID, REG_MIPI_HOST_INT_ST_DATA_ID,
 		REG_MIPI_HOST_INT_MSK_DATA_ID, REG_MIPI_HOST_INT_FORCE_DATA_ID,
 		0xffffffffU,
-#if MIPI_HOST_INT_DBG_ERRSTR
+	#if MIPI_HOST_INT_DBG_ERRSTR
 		{ [0] = "err_id_vc0", [1] = "err_id_vc1",
 		  [2] = "err_id_vc2", [3] = "err_id_vc3",
 		  [4] = "err_id_vc4", [5] = "err_id_vc5",
@@ -1074,12 +1181,12 @@ static const struct mipi_host_ireg_s mh_int_regs_1p5[] = {
 		  [26] = "err_id_vc26", [27] = "err_id_vc27",
 		  [28] = "err_id_vc28", [29] = "err_id_vc29",
 		  [30] = "err_id_vc30", [31] = "err_id_vc31" }
-#endif
+	#endif
 	},
 	{ 9, MIPI_HOST_1P5_INT_ECC_CORRECTED, REG_MIPI_HOST_INT_ST_ECC_CORRECT,
 		REG_MIPI_HOST_INT_MSK_ECC_CORRECT, REG_MIPI_HOST_INT_FORCE_ECC_CORRECT,
 		0xffffffffU,
-#if MIPI_HOST_INT_DBG_ERRSTR
+	#if MIPI_HOST_INT_DBG_ERRSTR
 		{ [0] = "err_ecc_corrected0", [1] = "err_ecc_corrected1",
 		  [2] = "err_ecc_corrected2", [3] = "err_ecc_corrected3",
 		  [4] = "err_ecc_corrected4", [5] = "err_ecc_corrected5",
@@ -1096,8 +1203,9 @@ static const struct mipi_host_ireg_s mh_int_regs_1p5[] = {
 		  [26] = "err_ecc_corrected26", [27] = "err_ecc_corrected27",
 		  [28] = "err_ecc_corrected28", [29] = "err_ecc_corrected29",
 		  [30] = "err_ecc_corrected30", [31] = "err_ecc_corrected31" }
-#endif
+	#endif
 	},
+#endif
 	{ 10, MIPI_HOST_1P5_INT_PHY, REG_MIPI_HOST_INT_ST_PHY,
 		REG_MIPI_HOST_INT_MSK_PHY, REG_MIPI_HOST_INT_FORCE_PHY,
 		0x000f000fU,
@@ -6502,6 +6610,7 @@ static void hobot_mipi_host_diag_report_status(const struct mipi_hdev_s *hdev, i
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8_7_04
 int32_t hobot_mipi_host_suspend_do(struct mipi_hdev_s *hdev)
 {
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIB) || defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
 	const struct os_dev *dev = &hdev->osdev;
 	struct mipi_host_s *host = &hdev->host;
 
@@ -6517,7 +6626,7 @@ int32_t hobot_mipi_host_suspend_do(struct mipi_hdev_s *hdev)
 	} else {
 		/* state others */
 	}
-
+#endif
 	return 0;
 }
 
@@ -6559,6 +6668,7 @@ int32_t hobot_mipi_host_resume_do(struct mipi_hdev_s *hdev)
 		return ret;
 	}
 
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIB) || defined(CONFIG_ARCH_HOBOT_SOC_SIGIE)
 	if (host->state == MIPI_STATE_START) {
 		/* if state == MIPI_STATE_START, it has been initialized. */
 		ret = mipi_host_init(hdev, &host->cfg);
@@ -6597,6 +6707,7 @@ int32_t hobot_mipi_host_resume_do(struct mipi_hdev_s *hdev)
 
 #ifdef MIPI_VIO_OPS_ENABLE
 	camsys_set_fusa_passwd((uint32_t)hdev->port, CPE_TOP_PASSWD_KEY);
+#endif
 #endif
 	host->stl.disable_mask = MIPI_HOST_FUSA_DISABLE_ALL;
 

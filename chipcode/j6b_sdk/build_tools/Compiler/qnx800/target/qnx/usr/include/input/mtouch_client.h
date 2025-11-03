@@ -71,8 +71,3 @@ __END_DECLS
 #endif
 
 #endif /* MTOUCH_CLIENT_H_ */
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/hardware/branches/release/lib/input/inputevents/public/input/mtouch_client.h $ $Rev: 806494 $")
-#endif

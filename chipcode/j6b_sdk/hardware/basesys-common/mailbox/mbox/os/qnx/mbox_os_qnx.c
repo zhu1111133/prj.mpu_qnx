@@ -60,6 +60,7 @@
 #endif
 #define BPU_IPCM0 (2)/**< bpu mbox ipcm0 index*/
 #define IPC_MODULE_CLASS_NAME "ipcdrv"
+#define MBOX_THREAD_STACK_SIZE (32 * 1024)/**< irq thread stack size */
 
 /**
  * @enum mbox_dts_info_e
@@ -278,6 +279,7 @@ static int get_recv_softirq(uint8_t *ipcmbase, struct hb_pl320_dev *mbox_pm,
 				recv_mbox_id, mchan->rx_data[NUM_DATA - 1]);
 			(void)stl_ret;
 #ifdef MBOX_FUSA_STL
+#if 0 //J6PSOLUTIO-1344
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			stl_ret = diag_send_event_software(mbox_pm->fusa_module_id, EventId_CheckErr,
 						NCF_LEVEL, EventStaFail);
@@ -285,6 +287,7 @@ static int get_recv_softirq(uint8_t *ipcmbase, struct hb_pl320_dev *mbox_pm,
 				mbox_err("mbox channel consistency checking diag report error, irq chan is %d\n",
 					recv_mbox_id);
 			}
+#endif
 #endif
 			return -EFAULT;
 		}
@@ -832,6 +835,7 @@ int32_t mbox_chan_irq_register(uint32_t mbox_id, struct of_phandle_args *spec)
 	struct pl320_mbox *mbox = NULL;
 	struct mbox_chan_cfg *mchan;
 	uint32_t index = spec->args[MBOX_CHAN_ID];
+	pthread_attr_t pattr;
 
 	mbox_dbg("mbox_id:%u, index:%u\n", mbox_id, index);
 
@@ -850,8 +854,14 @@ int32_t mbox_chan_irq_register(uint32_t mbox_id, struct of_phandle_args *spec)
 	if (mchan->pthread == 0) {
 		mbox_dbg("mbox_info irq %d, devname, chan_idx:%d arg %pK\n",
 			mchan->irq, index, &mbox->chan[index]);
+		ret = pthread_attr_init(&pattr);
+		if (ret != 0) {
+			mbox_err("mbox[%u] irq pthread attr init faile, ret %d\n", mbox_id, ret);
+			return ret;
+		}
 
-		ret = pthread_create(&mchan->pthread, NULL, mbox_irq_thread, &mbox->chan[index]);
+		pthread_attr_setstacksize(&pattr, MBOX_THREAD_STACK_SIZE);
+		ret = pthread_create(&mchan->pthread, &pattr, mbox_irq_thread, &mbox->chan[index]);
 		if (ret < 0) {
 			return ret;
 		}

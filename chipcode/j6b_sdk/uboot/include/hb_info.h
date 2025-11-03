@@ -294,6 +294,7 @@ int hb_get_boot_trylimit(void);
 int hb_get_boot_trycnt(void);
 void hb_increase_boot_trycnt(void);
 void hb_check_load_retry(void);
+int hb_clear_boot_trycnt(void);
 
 extern uint32_t hb_Load_debug_mask;
 extern struct hb_boardinfo_t g_board_info[BOARD_TYPE_NUM];
