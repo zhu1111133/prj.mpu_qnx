@@ -414,7 +414,7 @@ Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
     Promise<RID_DD03_VersionInstallationStartAck> p;
     Future<RID_DD03_VersionInstallationStartAck> f = p.get_future();
 
-    auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true,true, ota_paths::SW_PACKAGE_PATH);
+    auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, false, true,true, ota_paths::SW_PACKAGE_PATH);
     SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));

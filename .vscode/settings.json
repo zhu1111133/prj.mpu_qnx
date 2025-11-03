@@ -2,4 +2,7 @@
     "cSpell.words": [
         "CODEOWNERS"
     ],
+    "files.associations": {
+        "iostream": "cpp"
+    },
 }

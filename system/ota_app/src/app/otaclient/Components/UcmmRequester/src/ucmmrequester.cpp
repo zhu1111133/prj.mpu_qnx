@@ -20,7 +20,11 @@
 /// @remarks
 
 #include <fstream>
-
+#include <iostream>
+#include <stdlib.h>
+#include <sys/wait.h>
+#include <thread> // std::this_thread::sleep_for
+#include <chrono> // std::chrono::seconds
 #include "ucmmrequester.hpp"
 #include "typesdefine.hpp"
 #include "message_da.hpp"
@@ -1028,6 +1032,8 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             if (shouldReboot) {
                 Log_Info(m_paraRef.log) << "reboot system for OTA";
                 getEvent().sendEvent(kNewSeqId, EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
+                std::this_thread::sleep_for(std::chrono::seconds(1));
+                system("reboot");
             }
             break;
         }
