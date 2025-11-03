@@ -57,6 +57,7 @@ class DiagHandlerBase
 public:
     using DoPromiseType = Variant<
         Promise<UDS_38_RequestingtoTransferFileAck>,
+        Promise<UDS_34_RequestingtoDownloadAck>,
         Promise<UDS_36_TransmittingDataAck>,
         Promise<UDS_37_RequestingtoExitDownloadingModeAck>,
         Promise<void>>;  /// using ara::core::Variant
@@ -79,6 +80,7 @@ public:
     virtual ~DiagHandlerBase() = default;
 
     virtual Future<UDS_38_RequestingtoTransferFileAck> transferFile(UDS_38_RequestingtoTransferFile& transferFile) = 0;
+    virtual Future<UDS_34_RequestingtoDownloadAck> transferReq(UDS_34_RequestingtoDownload& transferReq) = 0;
     virtual Future<UDS_36_TransmittingDataAck> transferData(UDS_36_TransmittingData& transmittingData) = 0;
     virtual Future<UDS_37_RequestingtoExitDownloadingModeAck> transferExit(UInt64 size) = 0;
 

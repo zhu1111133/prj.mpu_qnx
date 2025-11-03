@@ -104,6 +104,41 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
                 Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request transfer file";
             }
         }
+        else if (SID_REQ_DOWNLOAD_34 == sid) {
+            //XBE3SZH - 20251028
+            //need implement 34 service condition check here
+            Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request download - 34";
+            if (reqData.size() < SID_34_MINIUM_DATA_LENGTH - 1) {
+                promise.SetError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
+            }
+            else {
+                Log_Info(m_paraRef.log) << "[DiagDownloadRequester] start handle - 34";
+                auto diagRequestingtoDownloadAck = m_providerPtr->handlerDiagRequestingtoDownload(reqData);
+                Log_Info(m_paraRef.log) << "[DiagDownloadRequester] start getPayload - 34";
+                Vector<UInt8> data{diagRequestingtoDownloadAck.getPayload()};
+                Log_Trace(m_paraRef.log) << toString(data);
+                if (not diagRequestingtoDownloadAck.hasError()) {
+                    const UInt64 maxBlockLen = diagRequestingtoDownloadAck.getMaxNumberOfBlockLength();
+                    setMaxNumberOfBlockLength(maxBlockLen);
+                    Log_Info(m_paraRef.log) << "[DiagDownloadRequester] maxBlockLen is "<< maxBlockLen ;
+                    operationOutput.responseData.assign(data.begin(), data.end());
+                    promise.set_value(operationOutput);
+                }
+                else {
+                    ara::diag::DiagUdsNrcErrc udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
+                    if (diagRequestingtoDownloadAck.getUdsNrcError(udsNrcErrc)) {
+                        Log_Info(m_paraRef.log) << "SID_REQ_TRANSFER_FILE_34 HandleMessage failed!";
+                        promise.SetError(udsNrcErrc);
+                    }
+                    else {
+                        promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+                    }
+                }
+
+                m_providerPtr->resetTransferDataCounter();
+                Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request transfer file";
+            }
+        }
         else if (SID_TRANS_DATA_36 == sid) {
             // sid36 nrc 13 > 24 > 73 > 31, previous state should be sid36 or sid38
             UInt64 maxBlockLen = getMaxNumberOfBlockLength();

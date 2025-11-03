@@ -85,6 +85,7 @@ public:
 
     void startServer();
 
+    UDS_34_RequestingtoDownloadAck handlerDiagRequestingtoDownload(const Vector<UInt8>& payload);
     UDS_38_RequestingtoTransferFileAck handlerDiagRequestingtoTransferFile(const Vector<UInt8>& payload);
     UDS_36_TransmittingDataAck handlerDiagTransmittingData(const Vector<UInt8>& payload);
     UDS_37_RequestingtoExitDownloadingModeAck handlerDiagRequestingtoExitDownloadingMode(UInt64 size) const;

@@ -342,6 +342,13 @@ FuncId FuncIdle::diagRequestFile(const Message& msg) const
     return FuncId::kDownload;
 }
 
+FuncId FuncIdle::diagRequestDownload(const Message& msg) const
+{
+    std::ignore = msg;
+    return FuncId::kDownload;
+}
+
+
 FuncId FuncIdle::daNotifyResult(Message& msg) const
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
