@@ -1,5 +1,16 @@
 .. _persistency_generic:
 
+Definitions, acronyms and abbreviations
+=======================================
+.. hint::
+    This section shall list definitions for terms, acronyms and abbreviations which are applied in this document.
+
+======= =======================================
+Acronym Description
+======= =======================================
+eMMC     embedded MultiMediaCard 
+======= =======================================
+
 PERSISTENCY Software Requirements
 =================================
 
@@ -44,7 +55,7 @@ The following chapter describes all requirements for `persistency_manager`.
 
    Configured persistency data shall be retained in non-volatile memory and remain accessible after system power cycles.
 
-.. req-sw:: During system startup, eMMC shall create a new section named “Calib” with a size of 1 MB to store the intrinsic calibration file.
+.. req-sw:: The eMMC shall contain a partition named “Calib” with a fixed size of 1 MB, reserved for storing the intrinsic calibration file.
    :id: REQ_SW_FV_IF_PDM_MPU_CALIB_01
    :da_safety_integrity: ASIL B
    :derives:
