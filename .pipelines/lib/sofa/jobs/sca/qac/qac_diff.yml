@@ -52,7 +52,7 @@ steps:
     set -exo pipefail
     echo Helix QAC diff check for ${{ parameters.QAC_VARIANT }}
     if [[ -z "${SYSTEM_PULLREQUEST_TARGETBRANCH}" ]]; then
-      QAC_TARGETBRANCH=develop
+      QAC_TARGETBRANCH=release/DFL_2512
     else
       QAC_TARGETBRANCH=${SYSTEM_PULLREQUEST_TARGETBRANCH}
     fi
