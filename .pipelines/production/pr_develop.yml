@@ -128,13 +128,13 @@ parameters:
         qac_variants: ["cpj_nissan_CPP"]
         artifactory_upload: false
       coverity:
-        enabled: false
+        enabled: true
         setup_env: ../../../../custom/jobs/sca/coverity/setup_env_coverity.yml
         docker_image: default_image
         pool: onprem_pool
         artifactory_upload: false
       compiler_warnings:
-        enabled: false
+        enabled: true
         setup_env: ../../../../custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
@@ -145,7 +145,7 @@ parameters:
         docker_image: default_image
         pool: default_pool
       unittests:
-        enabled: false
+        enabled: true
         setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
