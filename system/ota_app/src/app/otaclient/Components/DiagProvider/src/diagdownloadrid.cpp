@@ -112,17 +112,21 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     case RID_VERSION_INSTALLATION: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        Log_Info(m_paraRef.log) << "Start() Install";
-
-        auto diagVersionInstallationAck = m_providerPtr->diagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
-        Vector<UInt8> data{diagVersionInstallationAck.getPayload()};
+        Log_Debug(m_paraRef.log) << "Start() Install";
+        Log_Debug(m_paraRef.log) << "Start() Install";
+        RID_DD03_VersionInstallationStartAck ridDD03ProgramDepedenceCheckAck{RID_DD03_VersionInstallationStartAck::IndicatesType::Successful};
+        Vector<UInt8> data{ridDD03ProgramDepedenceCheckAck.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
 
         promise.set_value(operationOutput);
-        Log_Warn(m_paraRef.log) << "Start() Software Install end";
-        Log_Trace(m_paraRef.log) << toString(data);
+
+        auto diagVersionInstallationAck = m_providerPtr->diagVersionInstallation(reqData).get();       /*PRQA S 0469 ++*/
+        auto STMdiagVersionInstallationAck = m_providerPtr->STMdiagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
+        Log_Debug(m_paraRef.log) << "Start() RID_VERSION_INSTALLATION check end";
+        Log_Debug(m_paraRef.log) << toString(data);
         break;
     }
+   
     default: {
         break;
     }
