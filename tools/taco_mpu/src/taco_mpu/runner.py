@@ -27,7 +27,7 @@ class RunnerABC(taco.das.DASRunnerABC):
         self.needs_file_pipeline = Path(__file__).parents[4] / "needs.json"
         self.needs_file_repo = Path(__file__).parents[4] / ".build" / "html" / "needs.json"
         self.rst_directory = Path(__file__).parents[4] / "tools" / "taco_mpu" / "examples" / "rst"
-        self.test_suite = Path(__file__).parents[4] / "test" / "test_management" / "test_suites"
+        self.test_suite = Path(__file__).parents[4] / "test" / "test_management" / "platform" / "test_suites"
 
         # Output and Handler
         self.output_converter = OutputConverter()

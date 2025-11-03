@@ -8,6 +8,44 @@
 #include <gtest/gtest.h>
 #include "../include/example.h"
 
+/// @rst
+/// .. test-case:: TEST_CASE_SW___Example_COMPONENT_1
+///    :id: TEST_CASE_SW___Example_COMPONENT_1
+///    :verifies: REQ_SW_SwCps_LongEmergency_Request
+///    :expected_result: This describes the behaviour that is expected when the test case is executed.
+///    :da_safety_integrity: ASIL_A
+///    :da_status: Not yet started
+///    :da_test_platform: Debugger_SoL
+///    :test_regression: Nightly
+///    :test_level: Software qualification test level
+///    :instruction: ""
+///    :da_feature_name: FEATURE_ExampleTACOSoftwareFeatureA
+///    :da_safety_relevance: no
+///    :precondition: ""
+///    :test_design_technique: requirementsbasedtesting
+///    :test_input: ""
+///    :duration: ""
+///    :test_category: ""
+///    :postcondition: ""
+///    :test_data: ""
+///    :test_specification: ""
+///
+///    **When**::
+///
+///     Run the Fct_MainProc
+///
+///    **Scenario**::
+///
+///     Check if taco equals taco.
+///
+///    **Given**::
+///
+///     1. xxx
+///
+///    **Then**::
+///
+///     1. xxx
+/// @endrst
 TEST(ExampleTest, TEST_CASE_SW___Example_COMPONENT_1)
 {
    // Capture output

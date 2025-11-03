@@ -1,6 +1,7 @@
 # Direct functions for SSH access in Robot Framework tests
 import paramiko
 import sys
+import os
 from robot.api import logger
 
 # Global variables to store connection state
@@ -124,3 +125,6 @@ def close_connection():
 def close_all_connections():
     """Close all SSH connections."""
     close_connection()
+
+def get_script_directory():
+    return os.path.dirname(os.path.abspath(__file__))
