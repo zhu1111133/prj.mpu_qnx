@@ -131,6 +131,8 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagInstallationProgressandResultObtainingInd, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagUpgradeStart,
                           std::bind(&DiagProvider::diagVersionInstallationRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kStmEnterUpdateMode,
+                          std::bind(&DiagProvider::STMdiagVersionInstallationRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagVerifyCheck,
                           std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetActiveBootChain,
@@ -177,6 +179,10 @@ void DiagProvider::startServer()
 
     auto versionInstallationPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Version_Insatllation"), this->shared_from_this());
     m_diagDownloadRidVector.push_back(std::move(versionInstallationPtr));
+#if 0
+    auto otaecuresetPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/OTAECURESET"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(otaecuresetPtr));
+#endif
     for (auto& diagDownloadRid : m_diagDownloadRidVector) {
         std::ignore = diagDownloadRid->Offer();
     }
@@ -412,7 +418,31 @@ Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
     Promise<RID_DD03_VersionInstallationStartAck> p;
     Future<RID_DD03_VersionInstallationStartAck> f = p.get_future();
 
-    auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
+    auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, false, true,true, ota_paths::SW_PACKAGE_PATH);
+    SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
+    safeMapEmplace(id, std::move(p));
+    m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+    f.wait();
+    return f;
+}
+#if 0
+void DiagProvider::diagEcuRest(void)
+{
+    auto msgPtr = std::make_unique<DiagEcuRestReq>();
+    SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
+    m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+   
+}
+#endif
+Future<RID_DD03_VersionInstallationStartAck> DiagProvider::STMdiagVersionInstallation(const Vector<UInt8> &payload)
+{
+    RID_DD03_VersionInstallationStart ridDd03VersionInstallationStart{};
+    std::ignore = ridDd03VersionInstallationStart.deserialzeMsg(payload);
+    Log_Debug(m_paraRef.log) << "diagVersionInstallation";
+
+    Promise<RID_DD03_VersionInstallationStartAck> p;
+    Future<RID_DD03_VersionInstallationStartAck> f = p.get_future();
+    auto msgPtr = std::make_unique<StmEnterUpdateModeReq>();
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
@@ -426,25 +456,38 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
     // initialize status and progress of installing
     m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
     m_installProgress = 0;
-    const RID_DD03_VersionInstallationStartAck ridDd03VersionInstallationStartAck{RID_DD03_VersionInstallationStartAck::IndicatesType::Successful};
-    // if (!msg.isError()) {
-    //     DiagUpgradeStartRes& diagUpgradeStartRes = static_cast<DiagUpgradeStartRes&>(msg);
-    //     std::ignore = diagUpgradeStartRes;
-    // }
-    // else {
-    // }
-    auto pr = safeMapAt(msg.getSeqId());
-    //Promise<RID_DD03_VersionInstallationStartAck>* const p = pr.get<Promise<RID_DD03_VersionInstallationStartAck>>();
-    auto* p = &ara::core::get<ara::core::Promise<RID_DD03_VersionInstallationStartAck, ara::core::ErrorCode>>(pr);  
+    RID_DD03_VersionInstallationStartAck ridDd03VersionInstallationStartAck{RID_DD03_VersionInstallationStartAck::IndicatesType::Successful};
 
-    if (nullptr != p) {
+    auto pr = safeMapAt(msg.getSeqId());
+    auto *p = &ara::core::get<ara::core::Promise<RID_DD03_VersionInstallationStartAck, ara::core::ErrorCode>>(pr);
+    if (nullptr != p)
+    {
         p->set_value(ridDd03VersionInstallationStartAck);
         safeMapErase(msg.getSeqId());
-        //in the res handling function trigger the ECU enter update mode
-        m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
-        Log_Info(m_paraRef.log) << "$DD03 send StmEnterUpdateModeReq to FM";
     }
-    else {
+    else
+    {
+        Log_Error(m_paraRef.log) << "This error will block the Response";
+    }
+}
+
+void DiagProvider::STMdiagVersionInstallationRes(const Message &msg)
+{
+    STUB;
+    // initialize status and progress of installing
+    m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
+    m_installProgress = 0;
+    RID_DD03_VersionInstallationStartAck ridDd03VersionInstallationStartAck{RID_DD03_VersionInstallationStartAck::IndicatesType::Successful};
+
+    auto pr = safeMapAt(msg.getSeqId());
+    auto *p = &ara::core::get<ara::core::Promise<RID_DD03_VersionInstallationStartAck, ara::core::ErrorCode>>(pr);
+    if (nullptr != p)
+    {
+        p->set_value(ridDd03VersionInstallationStartAck);
+        safeMapErase(msg.getSeqId());
+    }
+    else
+    {
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
 }
