@@ -44,7 +44,7 @@ The following chapter describes all requirements for `persistency_manager`.
 
    Configured persistency data shall be retained in non-volatile memory and remain accessible after system power cycles.
 
-.. req-sw:: A new section Calib in eMMC shall be created with 1M size to store the Intrinsic calibration file.
+.. req-sw:: During system startup, eMMC shall create a new section named “Calib” with a size of 1 MB to store the intrinsic calibration file.
    :id: REQ_SW_FV_IF_PDM_MPU_CALIB_01
    :da_safety_integrity: ASIL B
    :derives:
@@ -57,7 +57,7 @@ The following chapter describes all requirements for `persistency_manager`.
 
    Adding emmc partition of 1MB to store calibration data   
 
-.. req-sw:: The Calib section shall be mounted as Read Only drive at startup
+.. req-sw:: At system startup, the Calib section shall be mounted as a Read-Only drive to ensure protection of stored calibration data.
    :id: REQ_SW_FV_IF_PDM_MPU_CALIB_02
    :da_safety_integrity: ASIL B
    :derives:
@@ -70,7 +70,7 @@ The following chapter describes all requirements for `persistency_manager`.
 
    During startup emmc calib partition shall be mounted as Read Only drive
 
-.. req-sw:: The Calib section should not be updated by OTA.
+.. req-sw:: During OTA update operations, the Calib section should not be updated by the OTA process to preserve the integrity of intrinsic calibration data.
    :id: REQ_SW_FV_IF_PDM_MPU_CALIB_03
    :da_safety_integrity: ASIL B
    :derives:
