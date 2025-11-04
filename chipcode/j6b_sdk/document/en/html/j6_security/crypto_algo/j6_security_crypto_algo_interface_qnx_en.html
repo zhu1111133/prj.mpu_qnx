@@ -46,7 +46,7 @@
   
   
   
-    <title>4.1. Supported Algorithms</title>
+    <title>5.1. Supported Algorithms</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
@@ -64,8 +64,8 @@
     <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="5. Secure Boot" href="../secure_boot/index.html" />
-    <link rel="prev" title="4. Cryptography Algorithm" href="index.html" />
+    <link rel="next" title="6. Security Policy" href="../Security_Policies/index.html" />
+    <link rel="prev" title="5. Cryptography Algorithm" href="index.html" />
   
    
 
@@ -102,7 +102,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
-          <span class="md-header-nav__topic"> 4.1. Supported Algorithms </span>
+          <span class="md-header-nav__topic"> 5.1. Supported Algorithms </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -161,7 +161,7 @@
             
             <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
           <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Information Security Guidance Manual</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">4. </span>Cryptography Algorithm</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">5. </span>Cryptography Algorithm</a></li>
       </ul>
     </div>
   </nav>
@@ -214,6 +214,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
       
     
@@ -254,93 +261,100 @@
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">4. Cryptography Algorithm</a>
+      <a href="../fbe/index.html" class="md-nav__link">4. FBE File Encryption</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">5. Cryptography Algorithm</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 4.1. Supported Algorithms </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 5.1. Supported Algorithms </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">4.1. Supported Algorithms</a>
+      <a href="#" class="md-nav__link md-nav__link--active">5.1. Supported Algorithms</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-security-crypto-algo-j6-security-crypto-algo-interface-qnx-en--page-root" class="md-nav__link">4.1. Supported Algorithms</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-security-crypto-algo-j6-security-crypto-algo-interface-qnx-en--page-root" class="md-nav__link">5.1. Supported Algorithms</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#arm-ce" class="md-nav__link">4.1.1. ARM-CE</a>
+        <li class="md-nav__item"><a href="#arm-ce" class="md-nav__link">5.1.1. ARM-CE</a>
         </li>
-        <li class="md-nav__item"><a href="#hsm" class="md-nav__link">4.1.2. HSM</a>
+        <li class="md-nav__item"><a href="#hsm" class="md-nav__link">5.1.2. HSM</a>
         </li>
-        <li class="md-nav__item"><a href="#op-tee" class="md-nav__link">4.1.3. OP-TEE</a>
+        <li class="md-nav__item"><a href="#op-tee" class="md-nav__link">5.1.3. OP-TEE</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#usage-methods" class="md-nav__link">4.2. Usage Methods</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#usage-methods" class="md-nav__link">5.2. Usage Methods</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#arm-ce-2" class="md-nav__link">4.2.1. ARM-CE</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#arm-ce-2" class="md-nav__link">5.2.1. ARM-CE</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#libarmce" class="md-nav__link">4.2.1.1. libarmce</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#libarmce" class="md-nav__link">5.2.1.1. libarmce</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#symmetric-algorithms" class="md-nav__link">4.2.1.1.1. Symmetric Algorithms</a>
+        <li class="md-nav__item"><a href="#symmetric-algorithms" class="md-nav__link">5.2.1.1.1. Symmetric Algorithms</a>
         </li>
-        <li class="md-nav__item"><a href="#hash-algorithms" class="md-nav__link">4.2.1.1.2. Hash Algorithms</a>
+        <li class="md-nav__item"><a href="#hash-algorithms" class="md-nav__link">5.2.1.1.2. Hash Algorithms</a>
         </li>
-        <li class="md-nav__item"><a href="#sha224-256" class="md-nav__link">4.2.1.1.3. sha224/256</a>
+        <li class="md-nav__item"><a href="#sha224-256" class="md-nav__link">5.2.1.1.3. sha224/256</a>
         </li>
-        <li class="md-nav__item"><a href="#aes-cbc" class="md-nav__link">4.2.1.1.4. AES CBC</a>
+        <li class="md-nav__item"><a href="#aes-cbc" class="md-nav__link">5.2.1.1.4. AES CBC</a>
         </li>
-        <li class="md-nav__item"><a href="#aes-ecb" class="md-nav__link">4.2.1.1.5. AES ECB</a>
+        <li class="md-nav__item"><a href="#aes-ecb" class="md-nav__link">5.2.1.1.5. AES ECB</a>
         </li>
-        <li class="md-nav__item"><a href="#aes-xts" class="md-nav__link">4.2.1.1.6. AES XTS</a>
+        <li class="md-nav__item"><a href="#aes-xts" class="md-nav__link">5.2.1.1.6. AES XTS</a>
         </li>
-        <li class="md-nav__item"><a href="#aes-ctr" class="md-nav__link">4.2.1.1.7. AES CTR</a>
+        <li class="md-nav__item"><a href="#aes-ctr" class="md-nav__link">5.2.1.1.7. AES CTR</a>
         </li></ul>
             </nav>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#hsm-2" class="md-nav__link">4.2.2. HSM</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#hsm-2" class="md-nav__link">5.2.2. HSM</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#hsm-crypto" class="md-nav__link">4.2.2.1. hsm crypto</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#hsm-crypto" class="md-nav__link">5.2.2.1. hsm crypto</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#skcipher" class="md-nav__link">4.2.2.1.1. skcipher</a>
+        <li class="md-nav__item"><a href="#skcipher" class="md-nav__link">5.2.2.1.1. skcipher</a>
         </li>
-        <li class="md-nav__item"><a href="#aead" class="md-nav__link">4.2.2.1.2. aead</a>
+        <li class="md-nav__item"><a href="#aead" class="md-nav__link">5.2.2.1.2. aead</a>
         </li>
-        <li class="md-nav__item"><a href="#md" class="md-nav__link">4.2.2.1.3. md</a>
+        <li class="md-nav__item"><a href="#md" class="md-nav__link">5.2.2.1.3. md</a>
         </li>
-        <li class="md-nav__item"><a href="#akcipher" class="md-nav__link">4.2.2.1.4. akcipher</a>
+        <li class="md-nav__item"><a href="#akcipher" class="md-nav__link">5.2.2.1.4. akcipher</a>
         </li>
-        <li class="md-nav__item"><a href="#kpp" class="md-nav__link">4.2.2.1.5. kpp</a>
+        <li class="md-nav__item"><a href="#kpp" class="md-nav__link">5.2.2.1.5. kpp</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#libhb-crypto" class="md-nav__link">4.2.2.2. libhb_crypto</a>
+        <li class="md-nav__item"><a href="#libhb-crypto" class="md-nav__link">5.2.2.2. libhb_crypto</a>
         </li>
-        <li class="md-nav__item"><a href="#hsm-provider" class="md-nav__link">4.2.2.3. hsm provider</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#hsm-provider" class="md-nav__link">5.2.2.3. hsm provider</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#loading-provider" class="md-nav__link">4.2.2.3.1. Loading Provider</a>
+        <li class="md-nav__item"><a href="#loading-provider" class="md-nav__link">5.2.2.3.1. Loading Provider</a>
         </li>
-        <li class="md-nav__item"><a href="#unloading-provider" class="md-nav__link">4.2.2.3.2. Unloading Provider</a>
+        <li class="md-nav__item"><a href="#unloading-provider" class="md-nav__link">5.2.2.3.2. Unloading Provider</a>
         </li>
-        <li class="md-nav__item"><a href="#symmetric-algorithm-2" class="md-nav__link">4.2.2.3.3. Symmetric Algorithms</a>
+        <li class="md-nav__item"><a href="#symmetric-algorithm-2" class="md-nav__link">5.2.2.3.3. Symmetric Algorithms</a>
         </li>
-        <li class="md-nav__item"><a href="#hash-algorithm-2" class="md-nav__link">4.2.2.3.4. Hash Algorithms</a>
+        <li class="md-nav__item"><a href="#hash-algorithm-2" class="md-nav__link">5.2.2.3.4. Hash Algorithms</a>
         </li>
-        <li class="md-nav__item"><a href="#hmac-algorithms" class="md-nav__link">4.2.2.3.5. HMAC Algorithms</a>
+        <li class="md-nav__item"><a href="#hmac-algorithms" class="md-nav__link">5.2.2.3.5. HMAC Algorithms</a>
         </li>
-        <li class="md-nav__item"><a href="#cmac-algorithms" class="md-nav__link">4.2.2.3.6. CMAC Algorithms</a>
+        <li class="md-nav__item"><a href="#cmac-algorithms" class="md-nav__link">5.2.2.3.6. CMAC Algorithms</a>
         </li>
-        <li class="md-nav__item"><a href="#aead-algorithms" class="md-nav__link">4.2.2.3.7. AEAD Algorithms</a>
+        <li class="md-nav__item"><a href="#aead-algorithms" class="md-nav__link">5.2.2.3.7. AEAD Algorithms</a>
         </li>
-        <li class="md-nav__item"><a href="#asymmetric-algorithms" class="md-nav__link">4.2.2.3.8. Asymmetric Algorithms</a>
+        <li class="md-nav__item"><a href="#asymmetric-algorithms" class="md-nav__link">5.2.2.3.8. Asymmetric Algorithms</a>
         </li>
-        <li class="md-nav__item"><a href="#key-agreement-algorithms" class="md-nav__link">4.2.2.3.9. Key Agreement Algorithms</a>
+        <li class="md-nav__item"><a href="#key-agreement-algorithms" class="md-nav__link">5.2.2.3.9. Key Agreement Algorithms</a>
         </li>
-        <li class="md-nav__item"><a href="#openssl-support" class="md-nav__link">4.2.2.3.10. OpenSSL Support</a>
+        <li class="md-nav__item"><a href="#openssl-support" class="md-nav__link">5.2.2.3.10. OpenSSL Support</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -354,21 +368,21 @@
     <li class="md-nav__item">
     
     
-      <a href="#arm-ce" class="md-nav__link">4.1.1. ARM-CE</a>
+      <a href="#arm-ce" class="md-nav__link">5.1.1. ARM-CE</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#hsm" class="md-nav__link">4.1.2. HSM</a>
+      <a href="#hsm" class="md-nav__link">5.1.2. HSM</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#op-tee" class="md-nav__link">4.1.3. OP-TEE</a>
+      <a href="#op-tee" class="md-nav__link">5.1.3. OP-TEE</a>
       
     
     </li></ul>
@@ -377,19 +391,19 @@
     <li class="md-nav__item">
     
     
-      <a href="#usage-methods" class="md-nav__link">4.2. Usage Methods</a>
+      <a href="#usage-methods" class="md-nav__link">5.2. Usage Methods</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
-      <a href="#arm-ce-2" class="md-nav__link">4.2.1. ARM-CE</a>
+      <a href="#arm-ce-2" class="md-nav__link">5.2.1. ARM-CE</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#hsm-2" class="md-nav__link">4.2.2. HSM</a>
+      <a href="#hsm-2" class="md-nav__link">5.2.2. HSM</a>
       
     
     </li></ul>
@@ -400,35 +414,63 @@
     <li class="md-nav__item">
     
     
-      <a href="../secure_boot/index.html" class="md-nav__link">5. Secure Boot</a>
+      <a href="../Security_Policies/index.html" class="md-nav__link">6. Security Policy</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../efuse/index.html" class="md-nav__link">6. efuse</a>
+      <a href="../secure_boot/index.html" class="md-nav__link">7. Secure Boot</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../lifecycle/index.html" class="md-nav__link">7. Lifecycle</a>
+      <a href="../efuse/index.html" class="md-nav__link">8. efuse</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../key_manager/index.html" class="md-nav__link">8. key manager</a>
+      <a href="../lifecycle/index.html" class="md-nav__link">9. Lifecycle</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ivt_xspicp/index.html" class="md-nav__link">9. Introduction to J6X packaging tools for IVT and XSPICP</a>
+      <a href="../key_manager/index.html" class="md-nav__link">10. key manager</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hsm_log/index.html" class="md-nav__link">11. hsm log</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../optee_log/index.html" class="md-nav__link">12. optee log</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ivt_xspicp/index.html" class="md-nav__link">13. Introduction to J6X packaging tools for IVT and XSPICP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_debug/index.html" class="md-nav__link">14. Secure Debug</a>
       
     
     </li></ul>
@@ -455,6 +497,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -469,79 +525,79 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-security-crypto-algo-j6-security-crypto-algo-interface-qnx-en--page-root" class="md-nav__link">4.1. Supported Algorithms</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-security-crypto-algo-j6-security-crypto-algo-interface-qnx-en--page-root" class="md-nav__link">5.1. Supported Algorithms</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#arm-ce" class="md-nav__link">4.1.1. ARM-CE</a>
+        <li class="md-nav__item"><a href="#arm-ce" class="md-nav__link">5.1.1. ARM-CE</a>
         </li>
-        <li class="md-nav__item"><a href="#hsm" class="md-nav__link">4.1.2. HSM</a>
+        <li class="md-nav__item"><a href="#hsm" class="md-nav__link">5.1.2. HSM</a>
         </li>
-        <li class="md-nav__item"><a href="#op-tee" class="md-nav__link">4.1.3. OP-TEE</a>
+        <li class="md-nav__item"><a href="#op-tee" class="md-nav__link">5.1.3. OP-TEE</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#usage-methods" class="md-nav__link">4.2. Usage Methods</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#usage-methods" class="md-nav__link">5.2. Usage Methods</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#arm-ce-2" class="md-nav__link">4.2.1. ARM-CE</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#arm-ce-2" class="md-nav__link">5.2.1. ARM-CE</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#libarmce" class="md-nav__link">4.2.1.1. libarmce</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#libarmce" class="md-nav__link">5.2.1.1. libarmce</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#symmetric-algorithms" class="md-nav__link">4.2.1.1.1. Symmetric Algorithms</a>
+        <li class="md-nav__item"><a href="#symmetric-algorithms" class="md-nav__link">5.2.1.1.1. Symmetric Algorithms</a>
         </li>
-        <li class="md-nav__item"><a href="#hash-algorithms" class="md-nav__link">4.2.1.1.2. Hash Algorithms</a>
+        <li class="md-nav__item"><a href="#hash-algorithms" class="md-nav__link">5.2.1.1.2. Hash Algorithms</a>
         </li>
-        <li class="md-nav__item"><a href="#sha224-256" class="md-nav__link">4.2.1.1.3. sha224/256</a>
+        <li class="md-nav__item"><a href="#sha224-256" class="md-nav__link">5.2.1.1.3. sha224/256</a>
         </li>
-        <li class="md-nav__item"><a href="#aes-cbc" class="md-nav__link">4.2.1.1.4. AES CBC</a>
+        <li class="md-nav__item"><a href="#aes-cbc" class="md-nav__link">5.2.1.1.4. AES CBC</a>
         </li>
-        <li class="md-nav__item"><a href="#aes-ecb" class="md-nav__link">4.2.1.1.5. AES ECB</a>
+        <li class="md-nav__item"><a href="#aes-ecb" class="md-nav__link">5.2.1.1.5. AES ECB</a>
         </li>
-        <li class="md-nav__item"><a href="#aes-xts" class="md-nav__link">4.2.1.1.6. AES XTS</a>
+        <li class="md-nav__item"><a href="#aes-xts" class="md-nav__link">5.2.1.1.6. AES XTS</a>
         </li>
-        <li class="md-nav__item"><a href="#aes-ctr" class="md-nav__link">4.2.1.1.7. AES CTR</a>
+        <li class="md-nav__item"><a href="#aes-ctr" class="md-nav__link">5.2.1.1.7. AES CTR</a>
         </li></ul>
             </nav>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#hsm-2" class="md-nav__link">4.2.2. HSM</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#hsm-2" class="md-nav__link">5.2.2. HSM</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#hsm-crypto" class="md-nav__link">4.2.2.1. hsm crypto</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#hsm-crypto" class="md-nav__link">5.2.2.1. hsm crypto</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#skcipher" class="md-nav__link">4.2.2.1.1. skcipher</a>
+        <li class="md-nav__item"><a href="#skcipher" class="md-nav__link">5.2.2.1.1. skcipher</a>
         </li>
-        <li class="md-nav__item"><a href="#aead" class="md-nav__link">4.2.2.1.2. aead</a>
+        <li class="md-nav__item"><a href="#aead" class="md-nav__link">5.2.2.1.2. aead</a>
         </li>
-        <li class="md-nav__item"><a href="#md" class="md-nav__link">4.2.2.1.3. md</a>
+        <li class="md-nav__item"><a href="#md" class="md-nav__link">5.2.2.1.3. md</a>
         </li>
-        <li class="md-nav__item"><a href="#akcipher" class="md-nav__link">4.2.2.1.4. akcipher</a>
+        <li class="md-nav__item"><a href="#akcipher" class="md-nav__link">5.2.2.1.4. akcipher</a>
         </li>
-        <li class="md-nav__item"><a href="#kpp" class="md-nav__link">4.2.2.1.5. kpp</a>
+        <li class="md-nav__item"><a href="#kpp" class="md-nav__link">5.2.2.1.5. kpp</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#libhb-crypto" class="md-nav__link">4.2.2.2. libhb_crypto</a>
+        <li class="md-nav__item"><a href="#libhb-crypto" class="md-nav__link">5.2.2.2. libhb_crypto</a>
         </li>
-        <li class="md-nav__item"><a href="#hsm-provider" class="md-nav__link">4.2.2.3. hsm provider</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#hsm-provider" class="md-nav__link">5.2.2.3. hsm provider</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#loading-provider" class="md-nav__link">4.2.2.3.1. Loading Provider</a>
+        <li class="md-nav__item"><a href="#loading-provider" class="md-nav__link">5.2.2.3.1. Loading Provider</a>
         </li>
-        <li class="md-nav__item"><a href="#unloading-provider" class="md-nav__link">4.2.2.3.2. Unloading Provider</a>
+        <li class="md-nav__item"><a href="#unloading-provider" class="md-nav__link">5.2.2.3.2. Unloading Provider</a>
         </li>
-        <li class="md-nav__item"><a href="#symmetric-algorithm-2" class="md-nav__link">4.2.2.3.3. Symmetric Algorithms</a>
+        <li class="md-nav__item"><a href="#symmetric-algorithm-2" class="md-nav__link">5.2.2.3.3. Symmetric Algorithms</a>
         </li>
-        <li class="md-nav__item"><a href="#hash-algorithm-2" class="md-nav__link">4.2.2.3.4. Hash Algorithms</a>
+        <li class="md-nav__item"><a href="#hash-algorithm-2" class="md-nav__link">5.2.2.3.4. Hash Algorithms</a>
         </li>
-        <li class="md-nav__item"><a href="#hmac-algorithms" class="md-nav__link">4.2.2.3.5. HMAC Algorithms</a>
+        <li class="md-nav__item"><a href="#hmac-algorithms" class="md-nav__link">5.2.2.3.5. HMAC Algorithms</a>
         </li>
-        <li class="md-nav__item"><a href="#cmac-algorithms" class="md-nav__link">4.2.2.3.6. CMAC Algorithms</a>
+        <li class="md-nav__item"><a href="#cmac-algorithms" class="md-nav__link">5.2.2.3.6. CMAC Algorithms</a>
         </li>
-        <li class="md-nav__item"><a href="#aead-algorithms" class="md-nav__link">4.2.2.3.7. AEAD Algorithms</a>
+        <li class="md-nav__item"><a href="#aead-algorithms" class="md-nav__link">5.2.2.3.7. AEAD Algorithms</a>
         </li>
-        <li class="md-nav__item"><a href="#asymmetric-algorithms" class="md-nav__link">4.2.2.3.8. Asymmetric Algorithms</a>
+        <li class="md-nav__item"><a href="#asymmetric-algorithms" class="md-nav__link">5.2.2.3.8. Asymmetric Algorithms</a>
         </li>
-        <li class="md-nav__item"><a href="#key-agreement-algorithms" class="md-nav__link">4.2.2.3.9. Key Agreement Algorithms</a>
+        <li class="md-nav__item"><a href="#key-agreement-algorithms" class="md-nav__link">5.2.2.3.9. Key Agreement Algorithms</a>
         </li>
-        <li class="md-nav__item"><a href="#openssl-support" class="md-nav__link">4.2.2.3.10. OpenSSL Support</a>
+        <li class="md-nav__item"><a href="#openssl-support" class="md-nav__link">5.2.2.3.10. OpenSSL Support</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -559,12 +615,12 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <p>This document mainly introduces the cryptographic algorithms used for cybersecurity in the J6X main domain, including the types of algorithms supported by J6X, usage methods, and sample code.</p>
-<p>The cryptographic algorithms in J6X are divided into three categories: those provided by the Arm Cryptographic Extension (hereinafter referred to as ARM-CE), those provided by the Hardware Security Module (hereinafter referred to as HSM), and those from the software algorithm library in OP-TEE.</p>
-<p>Among them, ARM-CE provides AES symmetric encryption/decryption and SHA2 hash algorithms within the OS. The HSM includes hsm crypto, which supports symmetric algorithms, hash algorithms, asymmetric algorithms, and key agreement algorithms using the hardware encryption/decryption engine. Users can call HSM algorithms using hsm crypto or libhb_crypto. The libhb_crypto supplements additional algorithm types, such as SM9 and ECIES. The software algorithm library in OP-TEE is libtomcrypt.</p>
+<p>The cryptographic algorithms in J6X are divided into three categories: those provided by the Arm Cryptographic Extension (hereinafter referred to as ARM-CE), those provided by the Hardware Security Module (hereinafter referred to as HSM), and those from the software algorithm library in OP-TEE.
+Among them, ARM-CE provides AES symmetric encryption/decryption and SHA2 hash algorithms within the OS. The HSM includes hsm crypto, which supports symmetric algorithms, hash algorithms, asymmetric algorithms, and key agreement algorithms using the hardware encryption/decryption engine. Users can call HSM algorithms using hsm crypto or libhb_crypto. The libhb_crypto supplements additional algorithm types, such as ECIES. The software algorithm library in OP-TEE is libtomcrypt.</p>
 <section id="supported-algorithms">
-<h1 id="j6-security-crypto-algo-j6-security-crypto-algo-interface-qnx-en--page-root"><span class="section-number">4.1. </span>Supported Algorithms<a class="headerlink" href="#j6-security-crypto-algo-j6-security-crypto-algo-interface-qnx-en--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-security-crypto-algo-j6-security-crypto-algo-interface-qnx-en--page-root"><span class="section-number">5.1. </span>Supported Algorithms<a class="headerlink" href="#j6-security-crypto-algo-j6-security-crypto-algo-interface-qnx-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="arm-ce">
-<span id="arm-ce-1"></span><h2 id="arm-ce"><span class="section-number">4.1.1. </span>ARM-CE<a class="headerlink" href="#arm-ce" title="Link to this heading">¶</a></h2>
+<span id="arm-ce-1"></span><h2 id="arm-ce"><span class="section-number">5.1.1. </span>ARM-CE<a class="headerlink" href="#arm-ce" title="Link to this heading">¶</a></h2>
 <html xmlns="1">
 <head></head>
 <body>
@@ -611,7 +667,7 @@
 </body>
 </html></section>
 <section id="hsm">
-<span id="hsm-1"></span><h2 id="hsm"><span class="section-number">4.1.2. </span>HSM<a class="headerlink" href="#hsm" title="Link to this heading">¶</a></h2>
+<span id="hsm-1"></span><h2 id="hsm"><span class="section-number">5.1.2. </span>HSM<a class="headerlink" href="#hsm" title="Link to this heading">¶</a></h2>
 <html xmlns="2">
 <head></head>
 <body>
@@ -752,17 +808,6 @@
 <td>Maximum signature length: 1KB</td>
 </tr>
 <tr>
-<td>SM9 encryption and decryption</td>
-<td>sm9-pke</td>
-<td>Maximum encryption length: 16 KB</td>
-<td rowspan="2">libhb_crypto</td>
-</tr>
-<tr>
-<td>SM9 signature and verification</td>
-<td>sm9-dsa</td>
-<td>Maximum signature length: 1KB</td>
-</tr>
-<tr>
 <td rowspan="5">Key agreement algorithm</td>
 <td>ECDH</td>
 <td>ecdh-p256、ecdh-p384、ecdh-p521</td>
@@ -784,17 +829,11 @@
 <td>sm2-kep</td>
 <td>/</td>
 </tr>
-<tr>
-<td>SM9</td>
-<td>sm9-kep</td>
-<td>/</td>
-<td>libhb_crypto</td>
-</tr>
 </table>
 </body>
 </html></section>
 <section id="op-tee">
-<h2 id="op-tee"><span class="section-number">4.1.3. </span>OP-TEE<a class="headerlink" href="#op-tee" title="Link to this heading">¶</a></h2>
+<h2 id="op-tee"><span class="section-number">5.1.3. </span>OP-TEE<a class="headerlink" href="#op-tee" title="Link to this heading">¶</a></h2>
 <html xmlns="1">
 <head></head>
 <body>
@@ -829,18 +868,18 @@
 </html></section>
 </section>
 <section id="usage-methods">
-<h1 id="usage-methods"><span class="section-number">4.2. </span>Usage Methods<a class="headerlink" href="#usage-methods" title="Link to this heading">¶</a></h1>
+<h1 id="usage-methods"><span class="section-number">5.2. </span>Usage Methods<a class="headerlink" href="#usage-methods" title="Link to this heading">¶</a></h1>
 <section id="arm-ce-2">
-<span id="id1"></span><h2 id="arm-ce-2"><span class="section-number">4.2.1. </span>ARM-CE<a class="headerlink" href="#arm-ce-2" title="Link to this heading">¶</a></h2>
+<span id="id1"></span><h2 id="arm-ce-2"><span class="section-number">5.2.1. </span>ARM-CE<a class="headerlink" href="#arm-ce-2" title="Link to this heading">¶</a></h2>
 <section id="libarmce">
-<h3 id="libarmce"><span class="section-number">4.2.1.1. </span>libarmce<a class="headerlink" href="#libarmce" title="Link to this heading">¶</a></h3>
+<h3 id="libarmce"><span class="section-number">5.2.1.1. </span>libarmce<a class="headerlink" href="#libarmce" title="Link to this heading">¶</a></h3>
 <p>J6X ARM-CE provides AES and SHA algorithms with relatively high computation speed but consumes CPU resources. It is suitable for scenarios with high performance requirements but lower security demands. Users can call these algorithms using the open-source library libarmce, linking with the library -larmce.</p>
 <p>The call flow is as follows:</p>
-<img alt="" class="align-center" src="../../_images/image011.png"/>
+<img alt="" class="align-center" src="../../_images/image012.png"/>
 <p>libarmce is the recommended user-space access interface in the OS kernel.</p>
 <p>The following are examples of usage:</p>
 <section id="symmetric-algorithms">
-<span id="symmetric-algorithm-1"></span><h4 id="symmetric-algorithms"><span class="section-number">4.2.1.1.1. </span>Symmetric Algorithms<a class="headerlink" href="#symmetric-algorithms" title="Link to this heading">¶</a></h4>
+<span id="symmetric-algorithm-1"></span><h4 id="symmetric-algorithms"><span class="section-number">5.2.1.1.1. </span>Symmetric Algorithms<a class="headerlink" href="#symmetric-algorithms" title="Link to this heading">¶</a></h4>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">ssize_t</span><span class="w"> </span><span class="nf">test_cipher</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">mode</span><span class="p">,</span>
 <span class="w">             </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">key1</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">key1_len</span><span class="p">,</span>
 <span class="w">             </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">len</span><span class="p">,</span>
@@ -871,7 +910,7 @@
 </div>
 </section>
 <section id="hash-algorithms">
-<span id="hash-algorithm-1"></span><h4 id="hash-algorithms"><span class="section-number">4.2.1.1.2. </span>Hash Algorithms<a class="headerlink" href="#hash-algorithms" title="Link to this heading">¶</a></h4>
+<span id="hash-algorithm-1"></span><h4 id="hash-algorithms"><span class="section-number">5.2.1.1.2. </span>Hash Algorithms<a class="headerlink" href="#hash-algorithms" title="Link to this heading">¶</a></h4>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">test_hash</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">is224</span><span class="p">,</span>
 <span class="w">                         </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">input</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">ilen</span><span class="p">,</span>
 <span class="w">                          </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">output</span><span class="p">)</span>
@@ -906,7 +945,7 @@
 </div>
 </section>
 <section id="sha224-256">
-<h4 id="sha224-256"><span class="section-number">4.2.1.1.3. </span>sha224/256<a class="headerlink" href="#sha224-256" title="Link to this heading">¶</a></h4>
+<h4 id="sha224-256"><span class="section-number">5.2.1.1.3. </span>sha224/256<a class="headerlink" href="#sha224-256" title="Link to this heading">¶</a></h4>
 <p>Data Structure</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">armce_sha256_context</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">total</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
@@ -966,7 +1005,7 @@
 </table>
 </section>
 <section id="aes-cbc">
-<h4 id="aes-cbc"><span class="section-number">4.2.1.1.4. </span>AES CBC<a class="headerlink" href="#aes-cbc" title="Link to this heading">¶</a></h4>
+<h4 id="aes-cbc"><span class="section-number">5.2.1.1.4. </span>AES CBC<a class="headerlink" href="#aes-cbc" title="Link to this heading">¶</a></h4>
 <p>Data Structure</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define ARMCE_AES_BLOCK_SIZE 16</span>
 <span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">armce_aes_context</span><span class="w"> </span><span class="p">{</span>
@@ -1032,7 +1071,7 @@ key1: key; key1_len: key length; iv; iv_len</p></td>
 </table>
 </section>
 <section id="aes-ecb">
-<h4 id="aes-ecb"><span class="section-number">4.2.1.1.5. </span>AES ECB<a class="headerlink" href="#aes-ecb" title="Link to this heading">¶</a></h4>
+<h4 id="aes-ecb"><span class="section-number">5.2.1.1.5. </span>AES ECB<a class="headerlink" href="#aes-ecb" title="Link to this heading">¶</a></h4>
 <p>Data Structure</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">armce_aes_context</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">key</span><span class="p">[</span><span class="mi">60</span><span class="p">];</span>
@@ -1097,7 +1136,7 @@ len: data length; dst: output</p></td>
 </table>
 </section>
 <section id="aes-xts">
-<h4 id="aes-xts"><span class="section-number">4.2.1.1.6. </span>AES XTS<a class="headerlink" href="#aes-xts" title="Link to this heading">¶</a></h4>
+<h4 id="aes-xts"><span class="section-number">5.2.1.1.6. </span>AES XTS<a class="headerlink" href="#aes-xts" title="Link to this heading">¶</a></h4>
 <p>Data Structure</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define ARMCE_AES_BLOCK_SIZE 16</span>
 <span class="k">struct</span><span class="w"> </span><span class="nc">armce_aes_xts_ctx</span><span class="w"> </span><span class="p">{</span>
@@ -1160,7 +1199,7 @@ data: input data; len: data length; dst: output</p></td>
 </table>
 </section>
 <section id="aes-ctr">
-<h4 id="aes-ctr"><span class="section-number">4.2.1.1.7. </span>AES CTR<a class="headerlink" href="#aes-ctr" title="Link to this heading">¶</a></h4>
+<h4 id="aes-ctr"><span class="section-number">5.2.1.1.7. </span>AES CTR<a class="headerlink" href="#aes-ctr" title="Link to this heading">¶</a></h4>
 <p>Data Structure</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define ARMCE_AES_BLOCK_SIZE 16</span>
 <span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">armce_aes_context</span><span class="w"> </span><span class="p">{</span>
@@ -1231,18 +1270,18 @@ len: length; dst: output</p></td>
 </section>
 </section>
 <section id="hsm-2">
-<span id="id2"></span><h2 id="hsm-2"><span class="section-number">4.2.2. </span>HSM<a class="headerlink" href="#hsm-2" title="Link to this heading">¶</a></h2>
+<span id="id2"></span><h2 id="hsm-2"><span class="section-number">5.2.2. </span>HSM<a class="headerlink" href="#hsm-2" title="Link to this heading">¶</a></h2>
 <p>J6X has an integrated HSM crypto module within the HSM, including SKE, HASH, PKE, and TRNG, providing hardware implementations of symmetric algorithms, hash algorithms, asymmetric algorithms, and true random number generation for the entire SoC. In scenarios with high security requirements, users can call encryption and decryption algorithms inside the HSM.</p>
 <p>J6X offers three methods to call HSM encryption and decryption algorithms:</p>
-<p>The first method uses hsm crypto to perform encryption/decryption operations, supporting algorithms such as AES, SM4, HASH, HMAC, CMAC, CCM, GCM, RSA, ECDSA, etc.</p>
-<p>The second method is libhb_crypto, a dynamic library independently developed by Horizon. Users can use this library to call algorithms not supported by the openssl API, such as SM9 and ECIES.</p>
+<p>The first method uses hsm crypto to perform encryption/decryption operations, supporting algorithms such as AES, SM4, HASH, HMAC, CMAC, CCM, GCM, RSA, ECDSA, etc.
+The second method is libhb_crypto, a dynamic library independently developed by Horizon. Users can use this library to call algorithms not supported by the openssl API, such as ECIES.</p>
 <p>The third method uses the hsm provider to perform encryption/decryption operations, supporting algorithms including AES, SM4, HASH, HMAC, CMAC, CCM, GCM, RSA, ECDSA, etc.</p>
 <p>When users call HSM algorithms, the keys used are all in keyid format. The HSM retrieves the key data based on the keyid for subsequent computations.</p>
 <section id="hsm-crypto">
-<h3 id="hsm-crypto"><span class="section-number">4.2.2.1. </span>hsm crypto<a class="headerlink" href="#hsm-crypto" title="Link to this heading">¶</a></h3>
+<h3 id="hsm-crypto"><span class="section-number">5.2.2.1. </span>hsm crypto<a class="headerlink" href="#hsm-crypto" title="Link to this heading">¶</a></h3>
 <p>To provide users with encryption and decryption APIs, QNX currently uses hsm_crypto, , which provides the library libhsm_crypto.so.</p>
 <section id="skcipher">
-<h4 id="skcipher"><span class="section-number">4.2.2.1.1. </span>skcipher<a class="headerlink" href="#skcipher" title="Link to this heading">¶</a></h4>
+<h4 id="skcipher"><span class="section-number">5.2.2.1.1. </span>skcipher<a class="headerlink" href="#skcipher" title="Link to this heading">¶</a></h4>
 <p>Data Structure</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
 <span class="cm"> * @struct hb_skcipher_config</span>
@@ -1307,7 +1346,7 @@ others: fail</p></td>
 </table>
 </section>
 <section id="aead">
-<h4 id="aead"><span class="section-number">4.2.2.1.2. </span>aead<a class="headerlink" href="#aead" title="Link to this heading">¶</a></h4>
+<h4 id="aead"><span class="section-number">5.2.2.1.2. </span>aead<a class="headerlink" href="#aead" title="Link to this heading">¶</a></h4>
 <p>Data Structure</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
 <span class="cm"> * @struct hb_aead_config</span>
@@ -1394,7 +1433,7 @@ inlen: length of input data in bytes、out: output data、outlen: length of retu
 </table>
 </section>
 <section id="md">
-<h4 id="md"><span class="section-number">4.2.2.1.3. </span>md<a class="headerlink" href="#md" title="Link to this heading">¶</a></h4>
+<h4 id="md"><span class="section-number">5.2.2.1.3. </span>md<a class="headerlink" href="#md" title="Link to this heading">¶</a></h4>
 <p>Data Structure</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
 <span class="cm">   * @struct hb_md_config</span>
@@ -1452,7 +1491,7 @@ digest_len: length of returned digest data in bytes</p></td>
 </table>
 </section>
 <section id="akcipher">
-<h4 id="akcipher"><span class="section-number">4.2.2.1.4. </span>akcipher<a class="headerlink" href="#akcipher" title="Link to this heading">¶</a></h4>
+<h4 id="akcipher"><span class="section-number">5.2.2.1.4. </span>akcipher<a class="headerlink" href="#akcipher" title="Link to this heading">¶</a></h4>
 <p>Data Structure</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
 <span class="cm">   * @struct hb_akcipher_config</span>
@@ -1588,7 +1627,7 @@ data_len: length of message data in bytes、sig: signature data、sig_len: lengt
 </table>
 </section>
 <section id="kpp">
-<h4 id="kpp"><span class="section-number">4.2.2.1.5. </span>kpp<a class="headerlink" href="#kpp" title="Link to this heading">¶</a></h4>
+<h4 id="kpp"><span class="section-number">5.2.2.1.5. </span>kpp<a class="headerlink" href="#kpp" title="Link to this heading">¶</a></h4>
 <p>Data Structure</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">hb_sm2_kep_param</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kt">int</span><span class="w">                 </span><span class="n">role</span><span class="p">;</span>
@@ -1659,15 +1698,15 @@ peer_keylen: peetkey len; derive_key: derivedKey; derive_key_len: derivedKey len
 </section>
 </section>
 <section id="libhb-crypto">
-<span id="libhbcrypto"></span><h3 id="libhb-crypto"><span class="section-number">4.2.2.2. </span>libhb_crypto<a class="headerlink" href="#libhb-crypto" title="Link to this heading">¶</a></h3>
-<p>For algorithms not supported by OpenSSL, we provide the libhb_crypto dynamic library, which supports algorithms including SM9, ECIES, GMAC, and TRNG. Users can call the external APIs in libhb_crypto to use these types of algorithms within the HSM.</p>
+<span id="libhbcrypto"></span><h3 id="libhb-crypto"><span class="section-number">5.2.2.2. </span>libhb_crypto<a class="headerlink" href="#libhb-crypto" title="Link to this heading">¶</a></h3>
+<p>For algorithms not supported by OpenSSL, we provide the libhb_crypto dynamic library, which supports algorithms including ECIES, GMAC, and TRNG. Users can call the external APIs in libhb_crypto to use these types of algorithms within the HSM.</p>
 <p>The call flow is as follows:</p>
 <img alt="" class="align-center" src="../../_images/image031.png"/>
 <p>For detailed usage instructions of the libhb_crypto APIs, please refer to the external API manual:
 <a class="reference internal" href="../../api/basic_api/api_basic_Security_API_en.html"><span class="doc">Horizon Platform Low-Level Software Interface Manual: Security Api</span></a></p>
 </section>
 <section id="hsm-provider">
-<h3 id="hsm-provider"><span class="section-number">4.2.2.3. </span>hsm provider<a class="headerlink" href="#hsm-provider" title="Link to this heading">¶</a></h3>
+<h3 id="hsm-provider"><span class="section-number">5.2.2.3. </span>hsm provider<a class="headerlink" href="#hsm-provider" title="Link to this heading">¶</a></h3>
 <p>When using the OpenSSL API, it first calls the OpenSSL provider library, then invokes the TA, which enters the OP-TEE kernel and sends the encryption/decryption request to the HSM. The HSM then calls the crypto provider to perform the computation.</p>
 <p>The call flow is as follows:</p>
 <img alt="" class="align-center" src="../../_images/image041.png"/>
@@ -1675,7 +1714,7 @@ peer_keylen: peetkey len; derive_key: derivedKey; derive_key_len: derivedKey len
 -lsecure_storage -lteec. In addition, OpenSSL header files and dynamic libraries should also be included.</p>
 <p>The following are examples of usage:</p>
 <section id="loading-provider">
-<h4 id="loading-provider"><span class="section-number">4.2.2.3.1. </span>Loading Provider<a class="headerlink" href="#loading-provider" title="Link to this heading">¶</a></h4>
+<h4 id="loading-provider"><span class="section-number">5.2.2.3.1. </span>Loading Provider<a class="headerlink" href="#loading-provider" title="Link to this heading">¶</a></h4>
 <p>Global Variables</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">OSSL_LIB_CTX</span><span class="w"> </span><span class="o">*</span><span class="n">g_libctx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
 <span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">provider_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"provider=libhsm_provider"</span><span class="p">;</span>
@@ -1717,7 +1756,7 @@ peer_keylen: peetkey len; derive_key: derivedKey; derive_key_len: derivedKey len
 </div>
 </section>
 <section id="unloading-provider">
-<h4 id="unloading-provider"><span class="section-number">4.2.2.3.2. </span>Unloading Provider<a class="headerlink" href="#unloading-provider" title="Link to this heading">¶</a></h4>
+<h4 id="unloading-provider"><span class="section-number">5.2.2.3.2. </span>Unloading Provider<a class="headerlink" href="#unloading-provider" title="Link to this heading">¶</a></h4>
 <p>After finishing the use of HSM algorithms, before the process exits, the HSM provider needs to be unloaded.</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">test_provider_free</span><span class="p">(</span><span class="n">OSSL_LIB_CTX</span><span class="w"> </span><span class="o">**</span><span class="n">libctx</span><span class="p">)</span>
 <span class="p">{</span>
@@ -1730,7 +1769,7 @@ peer_keylen: peetkey len; derive_key: derivedKey; derive_key_len: derivedKey len
 </div>
 </section>
 <section id="symmetric-algorithm-2">
-<span id="id3"></span><h4 id="symmetric-algorithm-2"><span class="section-number">4.2.2.3.3. </span>Symmetric Algorithms<a class="headerlink" href="#symmetric-algorithm-2" title="Link to this heading">¶</a></h4>
+<span id="id3"></span><h4 id="symmetric-algorithm-2"><span class="section-number">5.2.2.3.3. </span>Symmetric Algorithms<a class="headerlink" href="#symmetric-algorithm-2" title="Link to this heading">¶</a></h4>
 <p>After loading the HSM provider, the symmetric algorithms in the HSM can be called using the EVP* interfaces. Note that the key must point to the address of the keyid.
 g_libctx and provider_name are global variables.</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">skcipher_encrypt</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">key_len</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">plaintext</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">plaintext_len</span><span class="p">,</span>
@@ -1795,7 +1834,7 @@ g_libctx and provider_name are global variables.</p>
 </div>
 </section>
 <section id="hash-algorithm-2">
-<span id="id4"></span><h4 id="hash-algorithm-2"><span class="section-number">4.2.2.3.4. </span>Hash Algorithms<a class="headerlink" href="#hash-algorithm-2" title="Link to this heading">¶</a></h4>
+<span id="id4"></span><h4 id="hash-algorithm-2"><span class="section-number">5.2.2.3.4. </span>Hash Algorithms<a class="headerlink" href="#hash-algorithm-2" title="Link to this heading">¶</a></h4>
 <p>After loading the HSM provider, the hash algorithms in the HSM can be called using the EVP* interfaces.
 g_libctx and provider_name are global variables.</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">digest_message</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">algorithm_name</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">message</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">message_len</span><span class="p">,</span>
@@ -1847,7 +1886,7 @@ g_libctx and provider_name are global variables.</p>
 </div>
 </section>
 <section id="hmac-algorithms">
-<h4 id="hmac-algorithms"><span class="section-number">4.2.2.3.5. </span>HMAC Algorithms<a class="headerlink" href="#hmac-algorithms" title="Link to this heading">¶</a></h4>
+<h4 id="hmac-algorithms"><span class="section-number">5.2.2.3.5. </span>HMAC Algorithms<a class="headerlink" href="#hmac-algorithms" title="Link to this heading">¶</a></h4>
 <p>After loading the HSM provider, the HMAC algorithms in the HSM can be called using the EVP* interfaces, with the key pointing to the address of the key ID.
 g_libctx and provider_name are global variables.</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">test_mac_provider_load</span><span class="p">(</span><span class="n">OSSL_LIB_CTX</span><span class="w"> </span><span class="o">*</span><span class="n">libctx</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">OSSL_PARAM</span><span class="w"> </span><span class="o">*</span><span class="n">params</span><span class="p">,</span>
@@ -1974,7 +2013,7 @@ g_libctx and provider_name are global variables.</p>
 </div>
 </section>
 <section id="cmac-algorithms">
-<h4 id="cmac-algorithms"><span class="section-number">4.2.2.3.6. </span>CMAC Algorithms<a class="headerlink" href="#cmac-algorithms" title="Link to this heading">¶</a></h4>
+<h4 id="cmac-algorithms"><span class="section-number">5.2.2.3.6. </span>CMAC Algorithms<a class="headerlink" href="#cmac-algorithms" title="Link to this heading">¶</a></h4>
 <p>After loading the HSM provider, the CMAC algorithms in the HSM can be called using the EVP* interfaces, with the key pointing to the address of the key ID.
 g_libctx and provider_name are global variables.</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">test_mac_provider_load</span><span class="p">(</span><span class="n">OSSL_LIB_CTX</span><span class="w"> </span><span class="o">*</span><span class="n">libctx</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">OSSL_PARAM</span><span class="w"> </span><span class="o">*</span><span class="n">params</span><span class="p">,</span>
@@ -2109,7 +2148,7 @@ g_libctx and provider_name are global variables.</p>
 </div>
 </section>
 <section id="aead-algorithms">
-<h4 id="aead-algorithms"><span class="section-number">4.2.2.3.7. </span>AEAD Algorithms<a class="headerlink" href="#aead-algorithms" title="Link to this heading">¶</a></h4>
+<h4 id="aead-algorithms"><span class="section-number">5.2.2.3.7. </span>AEAD Algorithms<a class="headerlink" href="#aead-algorithms" title="Link to this heading">¶</a></h4>
 <p>After loading the HSM provider, the AEAD algorithms in the HSM can be called using the EVP* interfaces, with the key pointing to the address of the key ID. CCM is used as an example.
 g_libctx and provider_name are global variables.</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">test_ccm_encrypt</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">EVP_CIPHER</span><span class="w"> </span><span class="o">*</span><span class="n">cipher</span><span class="p">,</span>
@@ -2248,7 +2287,7 @@ g_libctx and provider_name are global variables.</p>
 </div>
 </section>
 <section id="asymmetric-algorithms">
-<h4 id="asymmetric-algorithms"><span class="section-number">4.2.2.3.8. </span>Asymmetric Algorithms<a class="headerlink" href="#asymmetric-algorithms" title="Link to this heading">¶</a></h4>
+<h4 id="asymmetric-algorithms"><span class="section-number">5.2.2.3.8. </span>Asymmetric Algorithms<a class="headerlink" href="#asymmetric-algorithms" title="Link to this heading">¶</a></h4>
 <p>Keys for asymmetric algorithms must be loaded first.
 After loading the HSM provider, the asymmetric encryption and decryption algorithms in the HSM can be called using the EVP_PKEY* interfaces.
 g_libctx and provider_name are global variables.
@@ -2905,7 +2944,7 @@ Using ED25519 as an example with the EVP_DigestSign interface:</p>
 </div>
 </section>
 <section id="key-agreement-algorithms">
-<h4 id="key-agreement-algorithms"><span class="section-number">4.2.2.3.9. </span>Key Agreement Algorithms<a class="headerlink" href="#key-agreement-algorithms" title="Link to this heading">¶</a></h4>
+<h4 id="key-agreement-algorithms"><span class="section-number">5.2.2.3.9. </span>Key Agreement Algorithms<a class="headerlink" href="#key-agreement-algorithms" title="Link to this heading">¶</a></h4>
 <p>In key agreement algorithms, the key used is also in the form of a keyid, similar to asymmetric algorithms. Before calling the HSM, users need to load the key.</p>
 <p>The agreed key is returned to the user as a keyid. This keyid can only be used for key derivation algorithms, allowing users to perform key derivation based on this key.</p>
 <p>g_libctx and provider_name are global variables.</p>
@@ -3047,7 +3086,7 @@ Using ED25519 as an example with the EVP_DigestSign interface:</p>
 </div>
 </section>
 <section id="openssl-support">
-<h4 id="openssl-support"><span class="section-number">4.2.2.3.10. </span>OpenSSL Support<a class="headerlink" href="#openssl-support" title="Link to this heading">¶</a></h4>
+<h4 id="openssl-support"><span class="section-number">5.2.2.3.10. </span>OpenSSL Support<a class="headerlink" href="#openssl-support" title="Link to this heading">¶</a></h4>
 <p>The current provider supports the following interfaces. Other interfaces not listed are either not yet adapted or have not been tested, and will be updated later.</p>
 <p>common:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">OSSL_LIB_CTX_new</span>
@@ -3350,7 +3389,7 @@ HSM HMAC supports only SHA2-224. SHA2-256, SHA2-384, SHA2-512, SHA3-224, SHA3-25
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="index.html" title="4. Cryptography Algorithm"
+            <a href="index.html" title="5. Cryptography Algorithm"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -3359,17 +3398,17 @@ HSM HMAC supports only SHA2-224. SHA2-256, SHA2-384, SHA2-512, SHA3-224, SHA3-25
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">4. </span>Cryptography Algorithm </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">5. </span>Cryptography Algorithm </span>
               </div>
             </a>
           
           
-            <a href="../secure_boot/index.html" title="5. Secure Boot"
+            <a href="../Security_Policies/index.html" title="6. Security Policy"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">5. </span>Secure Boot </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">6. </span>Security Policy </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -3387,7 +3426,7 @@ HSM HMAC supports only SHA2-224. SHA2-256, SHA2-384, SHA2-512, SHA3-224, SHA3-25
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

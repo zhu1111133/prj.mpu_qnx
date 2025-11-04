@@ -22,15 +22,6 @@ fi
 
 mkdir -p $MODULE_OUT_DIR $MODULE_TARGET_DIR
 
-# copy vdsp release
-VDSP_FW_PATH=${HR_TOP_DIR}/vdsp_fw/samples/bsp-sample/vdsp0
-if [ -f ${VDSP_FW_PATH} ]; then
-    cp -v ${VDSP_FW_PATH} ${MODULE_CUR_DIR}/src/vdsp/bin/q8sample
-else
-    echo "${VDSP_FW_PATH} is not exist"
-    exit 1
-fi
-
 if command -v 7z &> /dev/null; then
 	MODULE_TARGET="$MODULE_OUT_DIR/static_indicator_benchmark_tool.7z"
 	if [ -f $MODULE_TARGET ]; then

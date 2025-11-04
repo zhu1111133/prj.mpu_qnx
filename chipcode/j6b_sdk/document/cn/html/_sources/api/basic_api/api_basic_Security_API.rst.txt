@@ -12,15 +12,13 @@ libhb_crypto 接口
 
 接口说明：
 
-libhb_crypto.so.1提供调用以下J6X硬件加密引擎算法的接口：GMAC、ECIES、SM9和TRNG。
+libhb_crypto.so.1提供调用以下J6X硬件加密引擎算法的接口：GMAC、ECIES和TRNG。
 
 GMAC支持AES和SM4。
 
 ECIES (Elliptic Curve Integrated Encryption
 Scheme)采用的标准为ANSIX9.63，支持的曲线类型包括NIST-P-256、NIST-P-384、NIST-P-521。
 
-SM9算法是国密局颁发的一套基于双向性对的椭圆曲线公钥密码算法，属于IBC（基于标识的密码系统，Identity-Based
-Cryptograph）算法，支持的功能包括加密解密、签名验签、密钥协商。
 
 .. _libhb_crypto错误码:
 
@@ -52,7 +50,6 @@ Cryptograph）算法，支持的功能包括加密解密、签名验签、密钥
    #define TEEC_ERROR_TARGET_DEAD             0xFFFF3024
    #define TEEC_ERROR_STORAGE_NO_SPACE        0xFFFF3041
 
-
 .. _libhb_crypto数据结构定义:
 
 **数据结构定义**
@@ -66,10 +63,6 @@ Cryptograph）算法，支持的功能包括加密解密、签名验签、密钥
    #define TA_ALGO_ECIES_P256              0x100
    #define TA_ALGO_ECIES_P384              0x101
    #define TA_ALGO_ECIES_P521              0x102
-
-   #define TA_ALGO_SM9_PKE                 0x100
-   #define TA_ALGO_SM9_DSA                 0x101
-   #define TA_ALGO_SM9_KEP                 0x102
 
    struct hb_crypto_st {
       TEEC_Context ctx;              /**< represents a connection between CA and TEE */
@@ -126,31 +119,6 @@ Cryptograph）算法，支持的功能包括加密解密、签名验签、密钥
       struct ecies_param_t ecies_param;        /**< ecies encrypt/decrypt params, follow ANSI X9.63 standard */
       uint8_t              reserve[4];         /**< reserved */
    } hb_ecies_config;
-
-   #define SM9_INITIATOR        0             /**< initiator role of SM9 key exchange */
-   #define SM9_RESPONDER        1             /**< responder role of SM9 key exchange */
-
-   typedef struct hb_sm9_config {
-      uint32_t             algo;              /**< sm9 algo */
-      enum op_mode         mode;              /**< operation mode, encrypt or decrypt, sign or verify, derive */
-      uint8_t              *master_key;       /**< master key id, provided by key management module */
-      uint8_t              *id;               /**< id buffer, for sm9 encrypt/sign/derive */
-      uint32_t             master_keylen;     /**< master key length, keylen = sizeof(key_id) */
-      size_t               id_len;            /**< id length, range: [1, 8192) */
-      uint8_t              reserve[4];        /**< reserved */
-   } hb_sm9_config;
-
-   typedef struct sm9_kep_param_t {
-      int                 role;              /**< api user role, SM9_INITIATOR/SM9_RESPONDER */
-      uint8_t             *own_eph_key;      /**< own ephemeral key id, provided by key management module */
-      uint8_t             *peer_eph_key;     /**< peer ephemeral key id, provided by key management module */
-      uint32_t            own_eph_keylen;    /**< own ephemeral key length, keylen = sizeof(key_id) */
-      uint32_t            peer_eph_keylen;   /**< peer ephemeral key length, keylen = sizeof(key_id) */
-      uint8_t             *peer_id;          /**< peer id buffer */
-      size_t              peer_idlen;        /**< peer id length, range: [1, 8192) */
-   } sm9_kep_param;
-
-
 
 hb_crypto_gmac_generate
 +++++++++++++++++++++++++++++++++++
@@ -360,379 +328,6 @@ ECIES解密接口。
 
    return ret;
 
-
-
-hb_crypto_sm9_init
-+++++++++++++++++++++++++++++++++++
-
-【函数声明】
-
-TEEC_Result hb_crypto_sm9_init(struct hb_crypto_st \*context,
-hb_sm9_config \*sm9_config);
-
-【参数描述】
-
-[IN] context：与TEE通信的上下文
-
-[IN]
-sm9_config：sm9算法参数，包含算法类型、操作模式、密钥、id等，id长度需小于8192，单位为字节，参考 :ref:`数据结构定义 <libhb_crypto数据结构定义>`
-
-【返回值】
-
-TEEC_SUCCESS：成功
-
-其他：参考 :ref:`错误码描述 <libhb_crypto错误码>`
-
-【功能描述】
-
-sm9算法初始化接口。
-
-【示例代码】
-
-
-.. code:: c
-
-   TEEC_Result ret;
-   hb_sm9_config sm9_config;
-   key_serial_t masterkeyid;
-   struct hb_crypto_st ctx;
-   hb_sm9_config sm9_config;
-   uint8_t *id;
-   size_t id_len;
-
-   /* 增加参数初始化 */
-
-   sm9_config.algo = TA_ALGO_SM9_PKE;
-   sm9_config.mode = EN_MODE_ENCRYPT;
-   sm9_config.master_key = (uint8_t *)&masterkeyid;
-   sm9_config.master_keylen = sizeof(masterkeyid);
-   sm9_config.id = id;
-   sm9_config.id_len = id_len;
-
-   ret = hb_crypto_sm9_init(&ctx, &sm9_config);
-   if (ret != TEEC_SUCCESS) {
-       printf("%s %d: sm9 encrypt init fail\n", __func__, __LINE__);
-   }
-
-   return ret;
-
-
-hb_crypto_sm9_destroy
-+++++++++++++++++++++++++++++++++++
-
-【函数声明】
-
-void hb_crypto_sm9_destroy(struct hb_crypto_st \*context);
-
-【参数描述】
-
-[IN] context：与TEE通信的上下文
-
-【返回值】
-
-无
-
-【功能描述】
-
-sm9算法资源释放接口。
-
-【示例代码】
-
-
-.. code:: c
-
-   struct hb_crypto_st ctx;
-
-   hb_crypto_sm9_destroy(&ctx);
-
-   return;
-
-
-hb_crypto_sm9_encrypt
-+++++++++++++++++++++++++++++++++++
-
-【函数声明】
-
-TEEC_Result hb_crypto_sm9_encrypt(struct hb_crypto_st \*context,
-uint8_t \*in, size_t inlen,
-
-uint8_t \*out, size_t \*outlen);
-
-【参数描述】
-
-[IN] context：与TEE通信的上下文
-
-[IN] in：明文地址
-
-[IN] inlen：明文长度，长度范围为1-16384，单位为字节
-
-[OUT] out：密文地址
-
-[INOUT]
-outlen：输入为out的申请内存长度，输出为out密文的实际长度，长度至少为inlen+96，单位为字节
-
-【返回值】
-
-TEEC_SUCCESS：成功
-
-其他：参考 :ref:`错误码描述 <libhb_crypto错误码>`
-
-【功能描述】
-
-sm9加密接口。
-
-【示例代码】
-
-
-.. code:: c
-
-   TEEC_Result ret;
-   struct hb_crypto_st ctx;
-   uint8_t *plain;
-   size_t plain_len;
-   uint8_t *cipher;
-   size_t cipher_len;
-
-   /* 增加参数初始化 */
-
-   ret = hb_crypto_sm9_encrypt(&ctx, plain, plain_len, cipher, &cipher_len);
-   if (ret != TEEC_SUCCESS) {
-       printf("%s %d: sm9 encrypt fail\n", __func__, __LINE__);
-   }
-
-   return ret;
-
-
-hb_crypto_sm9_decrypt
-+++++++++++++++++++++++++++++++++++
-
-【函数声明】
-
-TEEC_Result hb_crypto_sm9_decrypt(struct hb_crypto_st \*context,
-uint8_t \*in, size_t inlen,
-
-uint8_t \*out, size_t \*outlen);
-
-【参数描述】
-
-[IN] context：与TEE通信的上下文
-
-[IN] in：密文地址
-
-[IN] inlen：密文长度，长度范围为97-16480，单位为字节
-
-[OUT] out：明文地址
-
-[INOUT]
-outlen：输入为out的申请内存长度，输出为out明文的实际长度，长度至少为inlen-96，单位为字节
-
-【返回值】
-
-TEEC_SUCCESS：成功
-
-其他：参考 :ref:`错误码描述 <libhb_crypto错误码>`
-
-【功能描述】
-
-sm9解密接口。
-
-【示例代码】
-
-
-.. code:: c
-
-   TEEC_Result ret;
-   struct hb_crypto_st ctx;
-   uint8_t *plain;
-   size_t plain_len;
-   uint8_t *cipher;
-   size_t cipher_len;
-
-   /* 增加参数初始化 */
-
-   ret = hb_crypto_sm9_decrypt(&ctx, cipher, cipher_len, plain, &plain_len);
-   if (ret != TEEC_SUCCESS) {
-       printf("%s %d: sm9 decrypt fail\n", __func__, __LINE__);
-   }
-
-   return ret;
-
-
-hb_crypto_sm9_sign
-+++++++++++++++++++++++++++++++++++
-
-【函数声明】
-
-TEEC_Result hb_crypto_sm9_sign(struct hb_crypto_st \*context,
-uint8_t \*data, size_t data_len,
-
-uint8_t \*sig, size_t \*sig_len);
-
-【参数描述】
-
-[IN] context：与TEE通信的上下文
-
-[IN] data：数据地址
-
-[IN] inlen：数据长度，长度范围为1-1024，单位为字节
-
-[OUT] sig：签名地址
-
-[INOUT]
-sig_len：输入为sig的申请内存长度，输出为sig签名的实际长度，sig_len至少为97，单位为字节
-
-【返回值】
-
-TEEC_SUCCESS：成功
-
-其他：参考 :ref:`错误码描述 <libhb_crypto错误码>`
-
-【功能描述】
-
-sm9签名接口。
-
-【示例代码】
-
-
-.. code:: c
-
-   TEEC_Result ret;
-   struct hb_crypto_st ctx;
-   uint8_t *message;
-   size_t message_len;
-   uint8_t signature[97];
-   size_t signature_len = sizeof(signature);
-
-   /* 增加参数初始化 */
-
-   ret = hb_crypto_sm9_sign(&ctx, message, message_len, signature, &signature_len);
-   if (ret != TEEC_SUCCESS) {
-       printf("%s %d: sm9 sign fail\n", __func__, __LINE__);
-   }
-
-   return ret;
-
-
-hb_crypto_sm9_verify
-+++++++++++++++++++++++++++++++++++
-
-【函数声明】
-
-TEEC_Result hb_crypto_sm9_verify(struct hb_crypto_st \*context,
-uint8_t \*data, size_t data_len,
-
-uint8_t \*sig, size_t sig_len, uint8_t \*result);
-
-【参数描述】
-
-[IN] context：与TEE通信的上下文
-
-[IN] data：数据地址
-
-[IN] inlen：数据长度，长度范围为1-1024，单位为字节
-
-[IN] sig：签名地址
-
-[IN] sig_len：签名长度，单位为字节
-
-[OUT] result：验签结果，0：成功；1：失败
-
-【返回值】
-
-TEEC_SUCCESS：成功
-
-其他：参考 :ref:`错误码描述 <libhb_crypto错误码>`
-
-【功能描述】
-
-sm9验签接口。
-
-【示例代码】
-
-
-.. code:: c
-
-   TEEC_Result ret;
-   struct hb_crypto_st ctx;
-   uint8_t *message;
-   size_t message_len;
-   uint8_t signature[97];
-   size_t signature_len = sizeof(signature);
-   uint8_t uint8_t *result;
-
-   /* 增加参数初始化 */
-
-   ret = hb_crypto_sm9_verify(&ctx, message, message_len, signature, signature_len, &result);
-   if (ret != TEEC_SUCCESS || result != 0) {
-       printf("%s %d: sm9 verify fail\n", __func__, __LINE__);
-   }
-
-   return ret;
-
-
-hb_crypto_sm9_keyexchange
-+++++++++++++++++++++++++++++++++++
-
-【函数声明】
-
-TEEC_Result hb_crypto_sm9_keyexchange(struct hb_crypto_st \*context,
-sm9_kep_param \*params,
-
-uint8_t \*out_keyid_data, uint32_t \*out_keyid_len);
-
-【参数描述】
-
-[IN] context：与TEE通信的上下文
-
-[IN]
-params：密钥协商参数，包含调用者角色，临时密钥，对方id等参数，参考 :ref:`数据结构定义 <libhb_crypto数据结构定义>`
-
-[OUT] out_keyid_data：协商密钥地址
-
-[INOUT]
-out_keyid_len：输入为协商密钥的长度，输出为协商后密钥id的长度，单位为字节
-
-【返回值】
-
-TEEC_SUCCESS：成功
-
-其他：参考 :ref:`错误码描述 <libhb_crypto错误码>`
-
-【功能描述】
-
-sm9密钥协商接口，输出为协商密钥的keyid。
-
-【示例代码】
-
-
-.. code:: c
-
-   TEEC_Result ret;
-   struct hb_crypto_st ctx;
-   sm9_kep_param kep_params;
-   key_serial_t derivekeyid;
-   uint32_t derivekeylen;
-   key_serial_t own_ephkeyid;
-   key_serial_t peer_ephkeyid;
-   uint8_t *peerid;
-   size_t  peeridlen;
-
-   /* 增加参数初始化 */
-
-   kep_params.role = SM9_INITIATOR;
-   kep_params.own_eph_key = (uint8_t *)&own_ephkeyid;
-   kep_params.own_eph_keylen = siezof(own_ephkeyid);
-   kep_params.peer_eph_key = (uint8_t *)&peer_ephkeyid;
-   kep_params.peer_eph_keylen = siezof(peer_ephkeyid);
-   kep_params.peer_id = peerid;
-   kep_params.peer_idlen = peeridlen;
-
-   ret = hb_crypto_sm9_keyexchange(&ctx, &kep_params, (uint8_t *)&derivekeyid, &derivekeylen);
-   if (ret != TEEC_SUCCESS) {
-       printf("%s %d: sm9 key exchange fail\n", __func__, __LINE__);
-   }
-
-   return ret;
 
 
 hb_get_hwrng
@@ -1059,14 +654,6 @@ SecureStorage API
    TEE_TYPE_SM2_KEP_KEYPAIR	= 0xA1000046,
    TEE_TYPE_SM2_PKE_PUBLIC_KEY        = 0xA0000047,
    TEE_TYPE_SM2_PKE_KEYPAIR      = 0xA1000047,
-   TEE_TYPE_SM9_DSA_PUBLIC_KEY   = 0xA000004a,
-   TEE_TYPE_SM9_DSA_KEYPAIR      = 0xA100004a,
-   TEE_TYPE_SM9_KEP_PUBLIC_KEY   = 0xA000004b,
-   TEE_TYPE_SM9_KEP_KEYPAIR      = 0xA100004b,
-   TEE_TYPE_SM9_PKE_PUBLIC_KEY   = 0xA000004c,
-   TEE_TYPE_SM9_PKE_KEYPAIR      = 0xA100004c,
-   TEE_TYPE_SM9_TEM_KEP_PUBLIC_KEY    = 0xA000004d,
-   TEE_TYPE_SM9_TEM_KEP_KEYPAIR       = 0xA100004d,
 
    TEE_TYPE_GENERIC_SECRET       = 0xA0000000,
    TEE_TYPE_ED448_PUBLIC_KEY     = 0xA0000048,
@@ -1080,7 +667,6 @@ SecureStorage API
    TEE_TYPE_HMAC_SHA3_384             = 0xA000000A,
    TEE_TYPE_HMAC_SHA3_512             = 0xA000000B,
    } hb_key_type;
-
 
 hb_st_key_add
 +++++++++++++++++++++++++++++++++++
@@ -1578,7 +1164,7 @@ int64_t hb_st_key_store(const char \*key_name, hb_key_meta_data
 
 - [IN] char \*key_name：密钥保存名称
 
-- [IN] key_data：key的数据信息。key_data当中的payload的明文内容对于对称密钥及SM9密钥只支持无格式密钥，对于其他类型的非对称密钥只支持PEM格式的密钥
+- [IN] key_data：key的数据信息。key_data当中的payload的明文内容对于对称密钥只支持无格式密钥，对于其他类型的非对称密钥只支持PEM格式的密钥
 
 ..
 
@@ -1775,7 +1361,7 @@ int64_t hb_st_key_import(const char \*key_name, hb_key_meta_data \*key_data);
 
 - [IN] char \*key_name：key_name!=NULL时密钥保存地址；如果key_name==NULL，需要填充完整的key_data
 
-- [IN] key_data：key的数据信息。key_data当中的payload的明文内容对于对称密钥及SM9密钥只支持无格式密钥，对于其他类型的非对称密钥只支持PEM格式的密钥
+- [IN] key_data：key的数据信息。key_data当中的payload的明文内容对于对称密钥只支持无格式密钥，对于其他类型的非对称密钥只支持PEM格式的密钥
 
 ..
 
@@ -1838,7 +1424,7 @@ int64_t hb_st_keydesc_import(const char \*key_name, hb_key_meta_data \*key_data,
 
 - [IN] char \*key_name：key_name!=NULL时密钥保存地址；如果key_name==NULL，需要填充完整的key_data
 
-- [IN] key_data：key的数据信息。key_data当中的payload的明文内容对于对称密钥及SM9密钥只支持无格式密钥，对于其他类型的非对称密钥只支持PEM格式的密钥
+- [IN] key_data：key的数据信息。key_data当中的payload的明文内容对于对称密钥只支持无格式密钥，对于其他类型的非对称密钥只支持PEM格式的密钥
 
 - [IN] const char \*description：key的描述符
 

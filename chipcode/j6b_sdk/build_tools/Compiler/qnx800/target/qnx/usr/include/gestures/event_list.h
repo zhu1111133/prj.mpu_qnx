@@ -161,8 +161,3 @@ event_list_item_t* event_list_get_first(struct event_list* list);
 __END_DECLS
 
 #endif /* EVENT_LIST_H_ */
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/hardware/branches/release/lib/input/gestures/public/gestures/event_list.h $ $Rev: 812267 $")
-#endif

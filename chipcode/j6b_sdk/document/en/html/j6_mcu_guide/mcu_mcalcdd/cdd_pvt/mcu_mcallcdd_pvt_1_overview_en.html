@@ -215,6 +215,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -433,7 +440,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC User Manual</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
       
     
     </li>
@@ -539,6 +546,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -637,7 +658,7 @@
 <li><p>Threshold configuration</p></li>
 <li><p>Software and hardware alarms</p></li>
 </ul>
-<img alt="../../../_images/image03.png" class="align-center" src="../../../_images/image03.png"/>
+<img alt="../../../_images/J6B_PVT.png" class="align-center" src="../../../_images/J6B_PVT.png"/>
 <section id="sensor">
 <h3 id="sensor"><span class="section-number">3.17.2.4.1. </span>Sensor<a class="headerlink" href="#sensor" title="Link to this heading">¶</a></h3>
 <p>Temperature unit: Millidegree Celsius</p>
@@ -653,19 +674,94 @@
 <tbody>
 <tr class="row-even"><td><p>0x31000001</p></td>
 <td><p>PVT_CMN_PVTC1_T1_SENSOR</p></td>
-<td><p>CMN SYS</p></td>
+<td><p>NOC SYS</p></td>
 </tr>
 <tr class="row-odd"><td><p>0x41000001</p></td>
 <td><p>PVT_MCU_PVTC1_T1_SENSOR</p></td>
-<td><p>MCU SYS</p></td>
+<td><p>The junction of MCU and BPU</p></td>
 </tr>
 <tr class="row-even"><td><p>0x41000002</p></td>
 <td><p>PVT_MCU_PVTC1_T2_SENSOR</p></td>
-<td><p>MCU SYS</p></td>
+<td><p>The junction of MCU and DDR</p></td>
 </tr>
 </tbody>
 </table>
 <p>Voltage unit: Millivolts</p>
+<p>Number of voltage channels: 11</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+<th class="head"><p>Name</p></th>
+<th class="head"><p>监测区域</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0x31000100</p></td>
+<td><p>PVT_CMN_PVTC1_V1_SENSOR</p></td>
+<td><p>VDDIO_MCU</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x31000200</p></td>
+<td><p>PVT_CMN_PVTC1_V2_SENSOR</p></td>
+<td><p>VDD_CAM</p></td>
+</tr>
+<tr class="row-even"><td><p>0x31000300</p></td>
+<td><p>PVT_CMN_PVTC1_V3_SENSOR</p></td>
+<td><p>VDDHV_TOP_PLL</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x31000400</p></td>
+<td><p>PVT_CMN_PVTC1_V4_SENSOR</p></td>
+<td><p>VDDA_MCU_ADC</p></td>
+</tr>
+<tr class="row-even"><td><p>0x31000500</p></td>
+<td><p>PVT_CMN_PVTC1_V5_SENSOR</p></td>
+<td><p>VDD_BPU</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x31000600</p></td>
+<td><p>PVT_CMN_PVTC1_V6_SENSOR</p></td>
+<td><p>VDD_TOP</p></td>
+</tr>
+<tr class="row-even"><td><p>0x31000700</p></td>
+<td><p>PVT_CMN_PVTC1_V7_SENSOR</p></td>
+<td><p>NONE</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x31000800</p></td>
+<td><p>PVT_CMN_PVTC1_V8_SENSOR</p></td>
+<td><p>VDDIO_TOP1</p></td>
+</tr>
+<tr class="row-even"><td><p>0x31000900</p></td>
+<td><p>PVT_CMN_PVTC1_V9_SENSOR</p></td>
+<td><p>NONE</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x31000a00</p></td>
+<td><p>PVT_CMN_PVTC1_V10_SENSOR</p></td>
+<td><p>VDDIO_TOP0</p></td>
+</tr>
+<tr class="row-even"><td><p>0x31000b00</p></td>
+<td><p>PVT_CMN_PVTC1_V11_SENSOR</p></td>
+<td><p>VDD_CPU</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x31000c00</p></td>
+<td><p>PVT_CMN_PVTC1_V12_SENSOR</p></td>
+<td><p>NONE</p></td>
+</tr>
+<tr class="row-even"><td><p>0x31000d00</p></td>
+<td><p>PVT_CMN_PVTC1_V13_SENSOR</p></td>
+<td><p>VDD_MCU</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x31000e00</p></td>
+<td><p>PVT_CMN_PVTC1_V14_SENSOR</p></td>
+<td><p>NONE</p></td>
+</tr>
+<tr class="row-even"><td><p>0x31000f00</p></td>
+<td><p>PVT_CMN_PVTC1_V15_SENSOR</p></td>
+<td><p>VDD_DDR</p></td>
+</tr>
+<tr class="row-odd"><td><p>0x31001000</p></td>
+<td><p>PVT_CMN_PVTC1_V16_SENSOR</p></td>
+<td><p>NONE</p></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="sensor-reading">
 <h3 id="sensor-reading"><span class="section-number">3.17.2.4.2. </span>Sensor Reading<a class="headerlink" href="#sensor-reading" title="Link to this heading">¶</a></h3>
@@ -673,6 +769,11 @@
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pvtread<span class="w"> </span>0x31000001<span class="w"> </span>//<span class="w"> </span>Read<span class="w"> </span>the<span class="w"> </span>temperature
 
 pvtread<span class="w"> </span>0x41000100<span class="w"> </span>//<span class="w"> </span>Read<span class="w"> </span>the<span class="w"> </span>voltage
+</pre></div>
+</div>
+<p>Acore-Side Example
+The Acore side retrieves the latest data from the MCU via SCMI. If not explicitly triggered by a command, the data is updated every 10 minutes.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>hrut_somstatus<span class="w"> </span>//<span class="w"> </span>Get<span class="w"> </span>all<span class="w"> </span>sensor<span class="w"> </span>information
 </pre></div>
 </div>
 </section>
@@ -690,13 +791,13 @@ pvtread<span class="w"> </span>0x41000100<span class="w"> </span>//<span class="
 <li><p>Example values for <cite>HighHyst</cite> and <cite>LowHyst</cite> are provided in the EB project.</p></li>
 <li><p>The actual monitoring mechanism (such as Rising Alarm) can trigger the hardware alarm only when the temperature value changes from less than <strong>HighHyst</strong> to more than HighAlarm.</p></li>
 </ul>
-<img alt="../../../_images/image19.png" class="align-center" src="../../../_images/image19.png"/>
+<img alt="../../../_images/image127.png" class="align-center" src="../../../_images/image127.png"/>
 </section>
 <section id="software-alarm">
 <h3 id="software-alarm"><span class="section-number">3.17.2.4.4. </span>Software Alarm<a class="headerlink" href="#software-alarm" title="Link to this heading">¶</a></h3>
 <p>Software alarms act as an early warning mechanism based on hardware alarms to detect temperature or voltage anomalies earlier.</p>
 <p>The MCU side will check the temperature and voltage in a cycle Task. See the integration guidance chapter for details.</p>
-<img alt="../../../_images/image210.png" class="align-center" src="../../../_images/image210.png"/>
+<img alt="../../../_images/image217.png" class="align-center" src="../../../_images/image217.png"/>
 </section>
 <section id="voltage-threshold-configuration">
 <h3 id="voltage-threshold-configuration"><span class="section-number">3.17.2.4.5. </span>Voltage Threshold Configuration<a class="headerlink" href="#voltage-threshold-configuration" title="Link to this heading">¶</a></h3>
@@ -796,7 +897,7 @@ pvtread<span class="w"> </span>0x41000100<span class="w"> </span>//<span class="
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

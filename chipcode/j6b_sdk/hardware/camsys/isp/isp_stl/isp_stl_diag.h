@@ -27,7 +27,7 @@ extern "C" {
 #define ISP_HW0_FCHM_ID (12u)
 #define ISP_HW1_FCHM_ID (13u)
 #elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
-#define ISP_HW0_FCHM_ID (12u)
+#define ISP_HW0_FCHM_ID (6u)
 #endif
 
 #define MIN_SND_MS (1)

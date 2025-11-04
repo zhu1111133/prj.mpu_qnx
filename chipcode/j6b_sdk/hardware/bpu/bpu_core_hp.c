@@ -42,7 +42,7 @@
 #define REG_BPU_SYS_REG_BC_ID					(0x0300U)
 #define READY_VAL								(0xABCD1234U)
 
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
 #define REG_BPU_CTRL_CLK0_EN_UNSET	(0x1008)
 #define REG_BPU_CTRL_CLK1_EN_UNSET	(0x1018)
 #define REG_BPU_CTRL_RST0_EN_UNSET	(0x1028)
@@ -844,7 +844,7 @@ int32_t bpu_core_hp_disable(struct bpu_core *core)
 		} while(((tmp_val & (uint32_t)BPU_STATUS_LOWPOWER_MASK) != 0u) && (delay_count < STATUS_CHECK_TIMES));
 		if (delay_count < STATUS_CHECK_TIMES) {
 			bpu_core_hp_writel(core_hp, 0x0, 0x0);
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#if defined(CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
 			bpu_core_hp_writel(core_hp, 0x42335541, REG_BPU_CTRL_PASSWORD);
 			bpu_core_hp_writel(core_hp, 0xFFFFFFFF, REG_BPU_CTRL_CLK0_EN_UNSET);
 			bpu_core_hp_writel(core_hp, 0xFFFFFFFF, REG_BPU_CTRL_CLK1_EN_UNSET);

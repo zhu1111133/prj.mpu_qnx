@@ -215,6 +215,7 @@ static int32_t camera_vpf_mipi_config_check(mipi_config_t *mipi_config)
  *
  * @param[out] mipi_to: the mipi tx config struct to store
  * @param[in] mipi_from: the mipi rx config struct from
+ * @param[in] mipi_rx_index: the mipi rx index to bypass as default
  *
  * @data_read None
  * @data_updated None
@@ -226,7 +227,7 @@ static int32_t camera_vpf_mipi_config_check(mipi_config_t *mipi_config)
  */
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-static void camera_vpf_mipi_config_bypass_fix(mipi_config_t *mipi_to, mipi_config_t *mipi_from)
+static void camera_vpf_mipi_config_bypass_fix(mipi_config_t *mipi_to, mipi_config_t *mipi_from, int32_t mipi_rx_index)
 {
 	int32_t i;
 	uint16_t fps;
@@ -235,7 +236,7 @@ static void camera_vpf_mipi_config_bypass_fix(mipi_config_t *mipi_to, mipi_confi
 	mipi_host_cfg_t *rx_attr;
 	mipi_dev_cfg_t *tx_attr;
 
-	if ((mipi_to == NULL) || (mipi_to->rx_enable == 0) || (mipi_to->bypass == NULL))
+	if ((mipi_to == NULL) || (mipi_to->bypass == NULL))
 		return;
 	if (mipi_from == NULL) {
 		/* for rx bypass fix */
@@ -245,11 +246,16 @@ static void camera_vpf_mipi_config_bypass_fix(mipi_config_t *mipi_to, mipi_confi
 		rx_attr = &mipi_from->rx_attr;
 	}
 	tx_attr = &mipi_to->bypass->tx_attr;
+	if (mipi_to->rx_enable == 0)
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto tx_attr_idi_fix;
 	vratio = camera_env_get_double(CAMENV_VPF_MIPI_VRATIO, CAMERA_VPF_MIPI_VRATIO_DEFAULT);
 
 	/* tx basa config if not set: copy from rx */
+	/* lane: copy if rx dphy, set 4 if rx cphy */
 	if (tx_attr->lane == 0U)
-		tx_attr->lane = rx_attr->lane;
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		tx_attr->lane = (rx_attr->phy == 0) ? rx_attr->lane : CAMERA_VPF_MIPI_TX_LANE_DFT;
 	if (tx_attr->datatype == 0U)
 		tx_attr->datatype = rx_attr->datatype;
 	if (tx_attr->fps == 0U) {
@@ -258,8 +264,14 @@ static void camera_vpf_mipi_config_bypass_fix(mipi_config_t *mipi_to, mipi_confi
 	} else {
 		fps = tx_attr->fps;
 	}
-	if (tx_attr->mipiclk == 0U)
-		tx_attr->mipiclk = rx_attr->mipiclk;
+	/* mipiclk: *1.1 if rx dphy, cal if rx cphy */
+	if (tx_attr->mipiclk == 0U) {
+		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		tx_attr->mipiclk = (uint16_t)(((rx_attr->phy == 0) ? rx_attr->mipiclk : (rx_attr->mipiclk * 2.28)) * 1.1);
+		if (tx_attr->mipiclk > (CAMERA_VPF_MIPI_TX_MIPICLK_DFT_MAX * tx_attr->lane))
+			tx_attr->mipiclk = CAMERA_VPF_MIPI_TX_MIPICLK_DFT_MAX * tx_attr->lane;
+	}
 	if (tx_attr->width == 0U)
 		tx_attr->width = rx_attr->width;
 	if (tx_attr->height == 0U)
@@ -282,6 +294,28 @@ static void camera_vpf_mipi_config_bypass_fix(mipi_config_t *mipi_to, mipi_confi
 		}
 	}
 
+tx_attr_idi_fix:
+	/* idi bypass rx select fix */
+	if (tx_attr->idi_enable != 0U) {
+		/* default: 4 lane */
+		if (tx_attr->lane == 0U)
+			tx_attr->lane = CAMERA_VPF_MIPI_TX_LANE_DFT;
+		/* default: min(1500M) if vc_mask, max(2500M) all nVC */
+		if (tx_attr->mipiclk == 0U)
+			tx_attr->mipiclk = ((tx_attr->vc_mask == 0x0u) ?
+				CAMERA_VPF_MIPI_TX_MIPICLK_DFT_MAX : CAMERA_VPF_MIPI_TX_MIPICLK_DFT_MIX) * tx_attr->lane;
+		/* default: from rx index */
+		//coverity[misra_c_2012_rule_15_7_violation:SUPPRESS], ## violation reason SYSSW_V_15.7_01
+		if ((int16_t)tx_attr->rx_select < 0) {
+			cam_dbg("mipi bypass from rx%d\n", mipi_rx_index);
+			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
+			tx_attr->rx_select = mipi_rx_index;
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		} else if (tx_attr->rx_select != mipi_rx_index) {
+			cam_warn("mipi bypass from rx%d config set rx%d\n", mipi_rx_index, tx_attr->rx_select);
+		}
+	}
+
 	return;
 }
 
@@ -293,6 +327,7 @@ static void camera_vpf_mipi_config_bypass_fix(mipi_config_t *mipi_to, mipi_confi
  * @param[out] mipi_to: the mipi config struct to store
  * @param[in] csi_from: the camera csi attr from
  * @param[in] ipi_vc: the map of ipi of vc(offset-vc, value-ipi), 0 as default
+ * @param[in] mipi_rx_index: the mipi rx index to parse
  *
  * @return 0:Success, <0:Failure
  *
@@ -306,7 +341,7 @@ static void camera_vpf_mipi_config_bypass_fix(mipi_config_t *mipi_to, mipi_confi
  */
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
-static int32_t camera_vpf_mipi_config_parse_from_csi(mipi_config_t *mipi_to, csi_attr_t *csi_from, uint32_t ipi_vc)
+static int32_t camera_vpf_mipi_config_parse_from_csi(mipi_config_t *mipi_to, csi_attr_t *csi_from, uint32_t ipi_vc, int32_t mipi_rx_index)
 {
 	int32_t ret, i, ex_en = 0;
 	uint16_t ipi;
@@ -382,7 +417,7 @@ static int32_t camera_vpf_mipi_config_parse_from_csi(mipi_config_t *mipi_to, csi
 	if (ex_en != 0)
 		mipi_to->rx_ex_mask = camera_vpf_mipi_get_ex_mask((uint32_t *)rx_ex, MIPI_HOST_PARAMS_NUM);
 
-	camera_vpf_mipi_config_bypass_fix(mipi_to, NULL);
+	camera_vpf_mipi_config_bypass_fix(mipi_to, NULL, mipi_rx_index);
 	ret = camera_vpf_mipi_config_check(mipi_to);
 	return ret;
 }
@@ -395,6 +430,7 @@ static int32_t camera_vpf_mipi_config_parse_from_csi(mipi_config_t *mipi_to, csi
  * @param[in] mipi_to: the mipi config struct to store
  * @param[in] csi_from: the csi attr struct from
  * @param[in] ipi_vc: the map of ipi of vc(offset-vc, value-ipi), 0 as default
+ * @param[in] mipi_rx_index: the mipi rx index to parse
  *
  * @return 0:Success, <0:Failure
  *
@@ -408,7 +444,7 @@ static int32_t camera_vpf_mipi_config_parse_from_csi(mipi_config_t *mipi_to, csi
  */
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
-static int32_t camera_vpf_mipi_config_parse_add_csi(mipi_config_t *mipi_to, csi_attr_t *csi_from, uint32_t ipi_vc)
+static int32_t camera_vpf_mipi_config_parse_add_csi(mipi_config_t *mipi_to, csi_attr_t *csi_from, uint32_t ipi_vc, int32_t mipi_rx_index)
 {
 	int32_t ret, i, ex_en = 0, dt_parsed = 0;
 	uint32_t ipi;
@@ -501,7 +537,7 @@ static int32_t camera_vpf_mipi_config_parse_add_csi(mipi_config_t *mipi_to, csi_
 	if (ex_en != 0)
 		mipi_to->rx_ex_mask = camera_vpf_mipi_get_ex_mask((uint32_t *)rx_ex, (int32_t)MIPI_HOST_PARAMS_NUM);
 
-	camera_vpf_mipi_config_bypass_fix(mipi_to, NULL);
+	camera_vpf_mipi_config_bypass_fix(mipi_to, NULL, mipi_rx_index);
 	ret = camera_vpf_mipi_config_check(mipi_to);
 	return ret;
 }
@@ -588,6 +624,7 @@ static void camera_vpf_mipi_config_show(mipi_config_t *mipi_config)
  * @param[in] mipi_from: the mipi config struct org from
  * @param[in] csi_from: the runtime csi attr struct from
  * @param[in] ipi_vc: the map of ipi to vc
+ * @param[in] mipi_rx_index: the mipi rx index to parse
  *
  * @return 0:Success, <0:Failure
  *
@@ -601,7 +638,7 @@ static void camera_vpf_mipi_config_show(mipi_config_t *mipi_config)
  */
  //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t camera_vpf_mipi_config_parse(mipi_config_t *mipi_to, mipi_bypass_t *bypass_to,
-				mipi_config_t *mipi_from, csi_attr_t *csi_from, uint32_t ipi_vc)
+		mipi_config_t *mipi_from, csi_attr_t *csi_from, uint32_t ipi_vc, int32_t mipi_rx_index)
 {
 	int32_t ret;
 
@@ -610,15 +647,15 @@ int32_t camera_vpf_mipi_config_parse(mipi_config_t *mipi_to, mipi_bypass_t *bypa
 			mipi_to, mipi_from, csi_from);
 		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
 	}
-	cam_dbg("parse mipi config form %s%s%s\n", (mipi_from != NULL) ? "user config" : "",
+	cam_dbg("parse mipi rx%d config form %s%s%s\n", mipi_rx_index, (mipi_from != NULL) ? "user config" : "",
 		(mipi_from != NULL && csi_from != NULL) ? " add " : "", (csi_from != NULL) ? "csi runtime" : "");
 	memset(mipi_to, 0, sizeof(mipi_config_t));
 
 	if (mipi_from == NULL) {
 		/* parse config from csi runtime */
-		ret = camera_vpf_mipi_config_parse_from_csi(mipi_to, csi_from, ipi_vc);
+		ret = camera_vpf_mipi_config_parse_from_csi(mipi_to, csi_from, ipi_vc, mipi_rx_index);
 		if (ret == 0) {
-			cam_dbg("mipi config parse from csi runtime done:\n");
+			cam_dbg("mipi rx%d config parse from csi runtime done:\n", mipi_rx_index);
 			camera_vpf_mipi_config_show(mipi_to);
 		}
 		return ret;
@@ -638,19 +675,19 @@ int32_t camera_vpf_mipi_config_parse(mipi_config_t *mipi_to, mipi_bypass_t *bypa
 	}
 
 	if (csi_from == NULL) {
-		camera_vpf_mipi_config_bypass_fix(mipi_to, NULL);
+		camera_vpf_mipi_config_bypass_fix(mipi_to, NULL, mipi_rx_index);
 		ret = camera_vpf_mipi_config_check(mipi_to);
 		if (ret < 0)
 			return ret;
-		cam_dbg("mipi config parse from user struct done:\n");
+		cam_dbg("mipi rx%d config parse from user struct done:\n", mipi_rx_index);
 		camera_vpf_mipi_config_show(mipi_to);
 		return ret;
 	}
 
 	/* base from config, maybe some attr from runtime */
-	ret = camera_vpf_mipi_config_parse_add_csi(mipi_to, csi_from, ipi_vc);
+	ret = camera_vpf_mipi_config_parse_add_csi(mipi_to, csi_from, ipi_vc, mipi_rx_index);
 	if (ret == 0) {
-		cam_dbg("mipi config parse from user add csi runtime done:\n");
+		cam_dbg("mipi rx%d config parse from user add csi runtime done:\n", mipi_rx_index);
 		camera_vpf_mipi_config_show(mipi_to);
 	}
 
@@ -666,6 +703,7 @@ int32_t camera_vpf_mipi_config_parse(mipi_config_t *mipi_to, mipi_bypass_t *bypa
  * @param[out] bypass_to: the mipi bypass config struct to store
  * @param[in] mipi_from: the mipi config struct org from
  * @param[in] mipi_from_rx: the mipi config struct from rx
+ * @param[in] mipi_rx_index: the mipi rx index to bypass as default
  *
  * @return 0:Success, <0:Failure
  *
@@ -678,7 +716,7 @@ int32_t camera_vpf_mipi_config_parse(mipi_config_t *mipi_to, mipi_bypass_t *bypa
  * @design
  */
 int32_t camera_vpf_mipi_config_parse_tx(mipi_config_t *mipi_to, mipi_bypass_t *bypass_to,
-				mipi_config_t *mipi_from, mipi_config_t *mipi_from_rx)
+		mipi_config_t *mipi_from, mipi_config_t *mipi_from_rx, int32_t mipi_rx_index)
 {
 	int32_t ret;
 	mipi_config_t *base, *add;
@@ -688,7 +726,7 @@ int32_t camera_vpf_mipi_config_parse_tx(mipi_config_t *mipi_to, mipi_bypass_t *b
 			mipi_to, mipi_from, mipi_from_rx);
 		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
 	}
-	cam_dbg("parse mipi config form %s%s%s\n", (mipi_from != NULL) ? "user config" : "",
+	cam_dbg("parse mipi tx config rx%d form %s%s%s\n", mipi_rx_index, (mipi_from != NULL) ? "user config" : "",
 		(mipi_from != NULL && mipi_from_rx != NULL) ? " add " : "", (mipi_from_rx != NULL) ? "rx runtime" : "");
 	memset(mipi_to, 0, sizeof(mipi_config_t));
 
@@ -704,7 +742,7 @@ int32_t camera_vpf_mipi_config_parse_tx(mipi_config_t *mipi_to, mipi_bypass_t *b
 		memcpy(bypass_to, base->bypass, sizeof(mipi_bypass_t));
 		mipi_to->bypass = bypass_to;
 	}
-	camera_vpf_mipi_config_bypass_fix(mipi_to, add);
+	camera_vpf_mipi_config_bypass_fix(mipi_to, add, mipi_rx_index);
 	/* disable rx for tx only */
 	mipi_to->rx_enable = 0;
 	ret = camera_vpf_mipi_config_check(mipi_to);
@@ -1023,16 +1061,19 @@ static void camera_vpf_vin_attr_show(const camera_vin_attr_t *vin_attr)
 		 ((uint32_t)vcon_attr->rx_phy_index == vin_attr->mipi_rx)))
 		cam_dbg("    mipi : rx%d %d ipi%d\n", vin_attr->mipi_rx,
 			vin_attr->ipi_channels, vin_attr->vc_index);
-	else if (vin_attr->mipi_en != (uint32_t)0)
+	else if ((vin_attr->mipi_en != (uint32_t)0) && (vcon_attr->rx_phy_index >=0))
 		cam_warn("    mipi : rx%d %d ipi%d not match vcon rx%d\n", vin_attr->mipi_rx,
 			vin_attr->ipi_channels, vin_attr->vc_index, vcon_attr->rx_phy_index);
+	else if ((vin_attr->mipi_en != (uint32_t)0) && (vcon_attr->tx_phy_index >=0))
+		cam_dbg("    mipi : rx%d %d ipi%d bypass tx%d\n", vin_attr->mipi_rx,
+			vin_attr->ipi_channels, vin_attr->vc_index, vcon_attr->tx_phy_index);
 	else
 		cam_warn("    mipi : rx%d %d ipi%d not enable\n", vin_attr->mipi_rx,
 			vin_attr->ipi_channels, vin_attr->vc_index);
 	if (vcon_attr->attr_valid) {
 		cam_info("flow%d vcon 0x%x: %s%u i2c%u\n", vin_attr->flow_id, vcon_attr->attr_valid,
-			 (vcon_attr->rx_phy_mode != 0) ? "rx" : ((vcon_attr->tx_phy_mode != 0) ? "tx" : "no"),
-			 (vcon_attr->rx_phy_mode != 0) ? vcon_attr->rx_phy_index : ((vcon_attr->tx_phy_mode != 0) ? vcon_attr->tx_phy_index : 0),
+			 ((vcon_attr->rx_phy_mode != 0) && (vcon_attr->rx_phy_index >= 0)) ? "rx" : ((vcon_attr->tx_phy_mode != 0) ? "tx" : "no"),
+			 ((vcon_attr->rx_phy_mode != 0) && (vcon_attr->rx_phy_index >= 0)) ? vcon_attr->rx_phy_index : ((vcon_attr->tx_phy_mode != 0) ? vcon_attr->tx_phy_index : 0),
 			 vcon_attr->bus_main);
 		cam_dbg("    vcon : valid 0x%x\n", vcon_attr->attr_valid);
 		for (i = 0; (uint64_t)i < ARRAY_SIZE(g_vcon_vnum); i++) {

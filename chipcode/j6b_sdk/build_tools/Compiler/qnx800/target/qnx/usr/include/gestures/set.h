@@ -154,8 +154,3 @@ __END_DECLS
 #endif
 
 #endif /* GESTURES_SET_H_ */
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/hardware/branches/release/lib/input/gestures/public/gestures/set.h $ $Rev: 905448 $")
-#endif

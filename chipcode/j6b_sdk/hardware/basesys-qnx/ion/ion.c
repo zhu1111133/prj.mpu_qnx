@@ -471,6 +471,13 @@ static void _ion_buffer_destroy(struct kref *hb_kref)
 	struct ion_heap *heap = buffer->heap;
 	struct ion_device *dev = buffer->dev;
 
+	osal_mutex_lock(&dev->buffer_lock);
+	rb_erase(&buffer->hb_node, &dev->buffers);
+#ifdef USE_BUFFER_ID
+	ion_remove_buffer_id(dev, buffer->idr_id);
+#endif
+	osal_mutex_unlock(&dev->buffer_lock);
+
 	if (buffer->priv_buffer != NULL) {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 		struct ion_buffer *buffer2 = (struct ion_buffer *)buffer->priv_buffer;
@@ -487,13 +494,6 @@ static void _ion_buffer_destroy(struct kref *hb_kref)
 		else
 			ion_buffer_destroy(buffer2);
 	}
-
-	osal_mutex_lock(&dev->buffer_lock);
-	rb_erase(&buffer->hb_node, &dev->buffers);
-#ifdef USE_BUFFER_ID
-	ion_remove_buffer_id(dev, buffer->idr_id);
-#endif
-	osal_mutex_unlock(&dev->buffer_lock);
 
 	if (heap->flags & ION_HEAP_FLAG_DEFER_FREE)
 		ion_heap_freelist_add(heap, buffer);

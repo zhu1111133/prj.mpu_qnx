@@ -61,6 +61,7 @@
 #define DEC_ERR_CNT_A_96718REG 		0x22
 #define DEC_ERR_CNT_B_96718REG		0x23
 #define IDLE_ERR_CNT_96718REG		0x24
+#define IDLE_ERR_CNT_B_96718REG		0x5024
 #define LCRC_ERR_CNT_0_96718REG		0x100
 #define LCRC_ERR_CNT_1_96718REG		0x112
 #define LCRC_ERR_CNT_2_96718REG		0x124
@@ -84,6 +85,8 @@
 #define MAX96718_PYH2_DPLL		0x323
 #define MAX96718_PYH3_DPLL		0x326
 
+#define MAX96714_MIPITX1_STATUS		0x442
+
 #define LINKA_LOCK_REG	0x13
 #define LINKB_LOCK_REG	0x5009
 #define LINK_LOCK_MASK	BIT(3)
@@ -100,6 +103,10 @@ uint8_t poc_reset_setting[] = {
 	0x00, 0x64,
 };
 #endif
+enum max96718_dpll_stat {
+	MAX96718_DPLL_HOLD,
+	MAX96718_DPLL_REL
+};
 
 /* Max96718 reset */
 uint8_t max96718_reset_setting[] = {
@@ -109,6 +116,31 @@ uint8_t max96718_reset_setting[] = {
 
 uint32_t max96718_video_pipe_config[] = {
 	 0x0161, 0x31,     // CSI output disabled
+};
+
+uint32_t max96718_phy_deskew_config[2][2] = {
+	{
+		0x0443, 0x00,  // disable deskew
+	},
+	{
+		0x0443, 0x81,  // enable deskew
+	}
+};
+
+uint32_t max96718_dphy_timing_config[] = {
+	0x0331, 0x00,
+	0x0332, 0xf4,
+};
+
+uint32_t phy_speed_reset_dpll_config[2][4] = {
+	{
+		0x1D00, 0xF4,
+		0x1E00, 0xF4,
+	},
+	{
+		0x1D00, 0xF5,
+		0x1E00, 0xF5,
+	}
 };
 
 uint32_t max96718_raw_single_link_config[] = {
@@ -257,6 +289,10 @@ static uint32_t max96718_diag_cfg[] = {
 				   // LCRC_ERR(bit3), VID_PXL_CRC_ERR(bit0)
 };
 
+static uint32_t max96718_tunnel_diag_cfg[] = {
+	0x0340, 0x20,  // TUN_DATA_CRC_ERR_OEN
+};
+
 uint32_t max96718_err_fix_3g[2][6] = {
 	//  linka
 	{
@@ -366,6 +402,7 @@ enum max96718_subid_reg {
 	MAX96718_LCRC_ERR		= 9,
 	MAX96718_MEM_ECC		= 10,
 	MAX96718_LEFT_INT		= 11,
+	MAX96718_TUN_CRC_ERR		= 15,
 };
 
 enum max96718_subid_gpio {

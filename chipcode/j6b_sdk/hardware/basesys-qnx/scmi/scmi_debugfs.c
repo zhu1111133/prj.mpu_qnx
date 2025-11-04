@@ -40,7 +40,7 @@ static ssize_t scmi_clk_dump(struct file *filp, char __user *user_buf, size_t co
 	struct scmi_protocol *scmi_proto;
 	char *name = NULL;
 
-	if ((scmi_smc_server == NULL) || (scmi_mb_server == NULL)) {
+	if ((scmi_smc_server == NULL) && (scmi_mb_server == NULL)) {
 		osal_pr_err("%s: SCMI server is not initialized\n", __func__);
 		return 0;
 	}
@@ -57,17 +57,18 @@ static ssize_t scmi_clk_dump(struct file *filp, char __user *user_buf, size_t co
 		return 0;
 	}
 	memset(buf, 0, SCMI_DUMP_SIZE_CLOCK);
-
-	scmi_driver = scmi_smc_server->scmi_driver;
-	scmi_proto = &scmi_driver->proto[proto_id];
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-	len += scmi_proto_clock_dump(scmi_proto, buf + len, name);
-
-	scmi_driver = scmi_mb_server->scmi_driver;
-	scmi_proto = &scmi_driver->proto[proto_id];
-    //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-	len += scmi_proto_clock_dump(scmi_proto, buf + len, name);
-
+	if (scmi_smc_server != NULL) {
+		scmi_driver = scmi_smc_server->scmi_driver;
+		scmi_proto = &scmi_driver->proto[proto_id];
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		len += scmi_proto_clock_dump(scmi_proto, buf + len, name);
+	}
+	if (scmi_mb_server != NULL) {
+		scmi_driver = scmi_mb_server->scmi_driver;
+		scmi_proto = &scmi_driver->proto[proto_id];
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		len += scmi_proto_clock_dump(scmi_proto, buf + len, name);
+	}
 	if (len > (size_t)SCMI_DUMP_SIZE_CLOCK) {
 		osal_pr_err("#### %s: FATAL Error buf is too small\n", __func__);
 	}
@@ -89,7 +90,7 @@ static ssize_t scmi_power_dump(struct file *filp, char __user *user_buf, size_t 
 	struct scmi_protocol *scmi_proto;
 	char *name = NULL;
 
-	if ((scmi_smc_server == NULL) || (scmi_mb_server == NULL)) {
+	if ((scmi_smc_server == NULL) && (scmi_mb_server == NULL)) {
 		osal_pr_err("%s: SCMI server is not initialized\n", __func__);
 		return 0;
 	}
@@ -107,16 +108,18 @@ static ssize_t scmi_power_dump(struct file *filp, char __user *user_buf, size_t 
 	}
 	memset(buf, 0, SCMI_DUMP_SIZE_POWER);
 
-	scmi_driver = scmi_smc_server->scmi_driver;
-	scmi_proto = &scmi_driver->proto[proto_id];
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-	len += scmi_proto_power_dump(scmi_proto, buf + len, name);
-
-	scmi_driver = scmi_mb_server->scmi_driver;
-	scmi_proto = &scmi_driver->proto[proto_id];
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-	len += scmi_proto_power_dump(scmi_proto, buf + len, name);
-
+	if (scmi_smc_server != NULL) {
+		scmi_driver = scmi_smc_server->scmi_driver;
+		scmi_proto = &scmi_driver->proto[proto_id];
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		len += scmi_proto_power_dump(scmi_proto, buf + len, name);
+	}
+	if (scmi_mb_server != NULL) {
+		scmi_driver = scmi_mb_server->scmi_driver;
+		scmi_proto = &scmi_driver->proto[proto_id];
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		len += scmi_proto_power_dump(scmi_proto, buf + len, name);
+	}
 	if (len > (size_t)SCMI_DUMP_SIZE_POWER) {
 		osal_pr_err("#### %s: FATAL Error buf is too small\n", __func__);
 	}
@@ -138,7 +141,7 @@ static ssize_t scmi_perf_dump(struct file *filp, char __user *user_buf, size_t c
 	struct scmi_protocol *scmi_proto;
 	char *name = NULL;
 
-	if ((scmi_smc_server == NULL) || (scmi_mb_server == NULL)) {
+	if ((scmi_smc_server == NULL) && (scmi_mb_server == NULL)) {
 		osal_pr_err("%s: SCMI server is not initialized\n", __func__);
 		return 0;
 	}
@@ -155,17 +158,18 @@ static ssize_t scmi_perf_dump(struct file *filp, char __user *user_buf, size_t c
 		return 0;
 	}
 	memset(buf, 0, SCMI_DUMP_SIZE_PERF);
-
-	scmi_driver = scmi_smc_server->scmi_driver;
-	scmi_proto = &scmi_driver->proto[proto_id];
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-	len += scmi_proto_perf_dump(scmi_proto, buf + len, name);
-
-	scmi_driver = scmi_mb_server->scmi_driver;
-	scmi_proto = &scmi_driver->proto[proto_id];
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-	len += scmi_proto_perf_dump(scmi_proto, buf + len, name);
-
+	if (scmi_smc_server != NULL) {
+		scmi_driver = scmi_smc_server->scmi_driver;
+		scmi_proto = &scmi_driver->proto[proto_id];
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		len += scmi_proto_perf_dump(scmi_proto, buf + len, name);
+	}
+	if (scmi_mb_server != NULL) {
+		scmi_driver = scmi_mb_server->scmi_driver;
+		scmi_proto = &scmi_driver->proto[proto_id];
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		len += scmi_proto_perf_dump(scmi_proto, buf + len, name);
+	}
 	if (len > (size_t)SCMI_DUMP_SIZE_PERF) {
 		osal_pr_err("#### %s: FATAL Error buf is too small\n", __func__);
 	}
@@ -187,7 +191,7 @@ static ssize_t scmi_sensors_dump(struct file *filp, char __user *user_buf, size_
 	struct scmi_protocol *scmi_proto;
 	char *name = NULL;
 
-	if ((scmi_smc_server == NULL) || (scmi_mb_server == NULL)) {
+	if ((scmi_smc_server == NULL) && (scmi_mb_server == NULL)) {
 		osal_pr_err("%s: SCMI server is not initialized\n", __func__);
 		return 0;
 	}
@@ -204,17 +208,18 @@ static ssize_t scmi_sensors_dump(struct file *filp, char __user *user_buf, size_
 		return 0;
 	}
 	memset(buf, 0, SCMI_DUMP_SIZE_SENSOR);
-
-	scmi_driver = scmi_smc_server->scmi_driver;
-	scmi_proto = &scmi_driver->proto[proto_id];
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-	len += scmi_proto_sensors_dump(scmi_proto, buf + len, name);
-
-	scmi_driver = scmi_mb_server->scmi_driver;
-	scmi_proto = &scmi_driver->proto[proto_id];
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-	len += scmi_proto_sensors_dump(scmi_proto, buf + len, name);
-
+	if (scmi_smc_server != NULL) {
+		scmi_driver = scmi_smc_server->scmi_driver;
+		scmi_proto = &scmi_driver->proto[proto_id];
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		len += scmi_proto_sensors_dump(scmi_proto, buf + len, name);
+	}
+	if (scmi_mb_server != NULL) {
+		scmi_driver = scmi_mb_server->scmi_driver;
+		scmi_proto = &scmi_driver->proto[proto_id];
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		len += scmi_proto_sensors_dump(scmi_proto, buf + len, name);
+	}
 	if (len > (size_t)SCMI_DUMP_SIZE_SENSOR) {
 		osal_pr_err("#### %s: FATAL Error buf is too small\n", __func__);
 	}
@@ -236,7 +241,7 @@ static ssize_t scmi_reset_dump(struct file *filp, char __user *user_buf, size_t 
 	struct scmi_protocol *scmi_proto;
 	char *name = NULL;
 
-	if ((scmi_smc_server == NULL) || (scmi_mb_server == NULL)) {
+	if ((scmi_smc_server == NULL) && (scmi_mb_server == NULL)) {
 		osal_pr_err("%s: SCMI server is not initialized\n", __func__);
 		return 0;
 	}
@@ -253,17 +258,18 @@ static ssize_t scmi_reset_dump(struct file *filp, char __user *user_buf, size_t 
 		return 0;
 	}
 	memset(buf, 0, SCMI_DUMP_SIZE_RESET);
-
-	scmi_driver = scmi_smc_server->scmi_driver;
-	scmi_proto = &scmi_driver->proto[proto_id];
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-	len += scmi_proto_reset_dump(scmi_proto, buf + len, name);
-
-	scmi_driver = scmi_mb_server->scmi_driver;
-	scmi_proto = &scmi_driver->proto[proto_id];
-	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
-	len += scmi_proto_reset_dump(scmi_proto, buf + len, name);
-
+	if (scmi_smc_server != NULL) {
+		scmi_driver = scmi_smc_server->scmi_driver;
+		scmi_proto = &scmi_driver->proto[proto_id];
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		len += scmi_proto_reset_dump(scmi_proto, buf + len, name);
+	}
+	if (scmi_mb_server != NULL) {
+		scmi_driver = scmi_mb_server->scmi_driver;
+		scmi_proto = &scmi_driver->proto[proto_id];
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		len += scmi_proto_reset_dump(scmi_proto, buf + len, name);
+	}
 	if (len > (size_t)SCMI_DUMP_SIZE_RESET) {
 		osal_pr_err("#### %s: FATAL Error buf is too small\n", __func__);
 	}

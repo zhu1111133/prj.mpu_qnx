@@ -678,6 +678,18 @@ int32_t xtlx_arithmetic_injection(char *recvbuf)
 	return 0;
 }
 
+// intent to trigger a FUSA(PFatalError/double_exception_error),
+// and only work for debug(VDSP_BTYPE=debug make) build
+int32_t hb_stl_inject_pfatal()
+{
+	int a = 1;
+	static int b = 0;
+	int c = a/b;
+	UNUSED(c);
+
+	return 0;
+}
+
 int32_t hb_stl_start()
 {
 	int32_t ret;

@@ -64,7 +64,7 @@
     <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="3.18. IPC User Manual" href="../cdd_ipc/index.html" />
+    <link rel="next" title="3.18. Ipc User Manual" href="../cdd_ipc/index.html" />
     <link rel="prev" title="3.17.4. Application Programming Interface (API)" href="mcu_mcallcdd_pvt_3_api_en.html" />
   
    
@@ -209,6 +209,13 @@
     
     
       <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
       
     
     </li>
@@ -402,8 +409,6 @@
         <li class="md-nav__item"><a href="#example-tsmapconfig" class="md-nav__link">3.17.5.1.2. Example: TsMapConfig</a>
         </li>
         <li class="md-nav__item"><a href="#example-vmmapconfig" class="md-nav__link">3.17.5.1.3. Example: VmMapConfig</a>
-        </li>
-        <li class="md-nav__item"><a href="#example-over-temperature-protection-otp" class="md-nav__link">3.17.5.1.4. Example: Over Temperature Protection (OTP)</a>
         </li></ul>
             </nav>
         </li>
@@ -427,7 +432,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC User Manual</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
       
     
     </li>
@@ -533,6 +538,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -556,8 +575,6 @@
         <li class="md-nav__item"><a href="#example-tsmapconfig" class="md-nav__link">3.17.5.1.2. Example: TsMapConfig</a>
         </li>
         <li class="md-nav__item"><a href="#example-vmmapconfig" class="md-nav__link">3.17.5.1.3. Example: VmMapConfig</a>
-        </li>
-        <li class="md-nav__item"><a href="#example-over-temperature-protection-otp" class="md-nav__link">3.17.5.1.4. Example: Over Temperature Protection (OTP)</a>
         </li></ul>
             </nav>
         </li>
@@ -587,23 +604,44 @@
 <section id="example-general">
 <h3 id="example-general"><span class="section-number">3.17.5.1.1. </span>Example: General<a class="headerlink" href="#example-general" title="Link to this heading">¶</a></h3>
 <p>By enabling the <strong>PvtDevErrorDetect</strong> option, you can determine whether to enable error detection.</p>
-<img alt="../../../_images/image35.png" class="align-center" src="../../../_images/image35.png"/>
+<img alt="../../../_images/image318.png" class="align-center" src="../../../_images/image318.png"/>
 </section>
 <section id="example-tsmapconfig">
 <h3 id="example-tsmapconfig"><span class="section-number">3.17.5.1.2. </span>Example: TsMapConfig<a class="headerlink" href="#example-tsmapconfig" title="Link to this heading">¶</a></h3>
 <p>All temperature sensors need to be integrated, with individual sensor monitoring controlled via the Enable option for each line.
 Temperature threshold values can be manually configured based on specific application requirements.</p>
-<img alt="../../../_images/image46.png" class="align-center" src="../../../_images/image46.png"/>
+<img alt="../../../_images/image414.png" class="align-center" src="../../../_images/image414.png"/>
 </section>
 <section id="example-vmmapconfig">
 <h3 id="example-vmmapconfig"><span class="section-number">3.17.5.1.3. </span>Example: VmMapConfig<a class="headerlink" href="#example-vmmapconfig" title="Link to this heading">¶</a></h3>
 <p>All voltage sensors need to be integrated, with individual sensor monitoring controlled via the Enable option for each line.
 Due to the stability and functional safety requirements of the chip operation, the base values and threshold values for voltage monitoring nodes are fixed and cannot be manually configured.</p>
-<img alt="../../../_images/image56.png" class="align-center" src="../../../_images/image56.png"/>
+<img alt="../../../_images/image512.png" class="align-center" src="../../../_images/image512.png"/>
 </section>
-<section id="example-over-temperature-protection-otp">
-<span id="id1"></span><h3 id="example-over-temperature-protection-otp"><span class="section-number">3.17.5.1.4. </span>Example: Over Temperature Protection (OTP)<a class="headerlink" href="#example-over-temperature-protection-otp" title="Link to this heading">¶</a></h3>
-<p>Temperature monitoring and protection can be implemented by Software Monitoring Solution, calling the <cite>Task_SoftAlarm()</cite> function in <cite>./Service/PvtMonitor/src/PvtM.c</cite>.</p>
+</section>
+<section id="initialization">
+<h2 id="initialization"><span class="section-number">3.17.5.2. </span>Initialization<a class="headerlink" href="#initialization" title="Link to this heading">¶</a></h2>
+<p>The initialization of PVT resources for the MCU domain is implemented in <cite>Pvt_Init</cite>, while the initialization of resources for the NOC domain is handled in the <strong>Power</strong> callback.</p>
+<ul class="simple">
+<li><p>Pvt_ReportPowerOnEventCallback() executes after “Power On Done”</p></li>
+<li><p>Pvt_ReportPowerOffEventCallback() executes before “Power Off Start”</p></li>
+</ul>
+<img alt="../../../_images/J6B_PVT.png" class="align-center" src="../../../_images/J6B_PVT.png"/>
+</section>
+<section id="hardware-monitoring-solution">
+<h2 id="hardware-monitoring-solution"><span class="section-number">3.17.5.3. </span>Hardware Monitoring Solution<a class="headerlink" href="#hardware-monitoring-solution" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Horizon’s default temperature hardware alarm will trigger FCHM to report and restart the entire machine.</p></li>
+<li><p>Horizon’s default voltage hardware alarm only retains FCHM trigger and report, and users can create their own processing solutions in the corresponding ‘CustomerHandler’ provided by SafetyLib.</p></li>
+<li><p>The temperature hardware alarm threshold can be configured in the EB tool, while the voltage hardware alarm threshold and base value horizon are not configurable by default</p></li>
+</ul>
+</section>
+<section id="software-monitoring-solution">
+<h2 id="software-monitoring-solution"><span class="section-number">3.17.5.4. </span>Software Monitoring Solution<a class="headerlink" href="#software-monitoring-solution" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Temperature software alarm thresholds can be configured via the EB tool, while the voltage software alarm thresholds and base values are not allowed.</p></li>
+</ul>
+<p id="example-over-temperature-protection-otp">Temperature monitoring and protection can be implemented by Software Monitoring Solution, calling the <cite>Task_SoftAlarm()</cite> function in <cite>./Service/PvtMonitor/src/PvtM.c</cite>.</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">Os_Entry_Core0_Task_50ms</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="c1">//...</span>
@@ -617,36 +655,20 @@ Due to the stability and functional safety requirements of the chip operation, t
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>When the PVT subsystem is used, the Task_SoftAlarm() over temperature protection must be integrated into the system.</p>
-<p>When MCU starts SafetyLib, the hardware monitoring scheme itself will also carry out over temperature protection to achieve double safety.</p>
-</section>
-</section>
-<section id="initialization">
-<h2 id="initialization"><span class="section-number">3.17.5.2. </span>Initialization<a class="headerlink" href="#initialization" title="Link to this heading">¶</a></h2>
-<p>The initialization of PVT resources for the MCU domain is implemented in <cite>Pvt_Init</cite>, while the initialization of resources for the CMN and BPU domains is handled in the <strong>Power</strong> callback.</p>
-<ul class="simple">
-<li><p>Pvt_ReportPowerOnEventCallback() executes after “Power On Done”</p></li>
-<li><p>Pvt_ReportPowerOffEventCallback() executes before “Power Off Start”</p></li>
-</ul>
-<img alt="../../../_images/image03.png" class="align-center" src="../../../_images/image03.png"/>
-</section>
-<section id="hardware-monitoring-solution">
-<h2 id="hardware-monitoring-solution"><span class="section-number">3.17.5.3. </span>Hardware Monitoring Solution<a class="headerlink" href="#hardware-monitoring-solution" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p>Horizon’s default temperature hardware alarm will trigger FCHM to report and restart the entire machine. During the restart phase, the MCU will start first to determine whether the temperature has recovered before deciding whether to start ACORE</p></li>
-<li><p>Horizon’s default voltage hardware alarm only retains FCHM reports, and users can create their own processing solutions in the corresponding ‘CustomerHandler’ provided by FCHM</p></li>
-<li><p>The temperature hardware alarm threshold can be configured in the EB tool, while the voltage hardware alarm threshold and base value horizon are not configurable by default</p></li>
-</ul>
-</section>
-<section id="software-monitoring-solution">
-<h2 id="software-monitoring-solution"><span class="section-number">3.17.5.4. </span>Software Monitoring Solution<a class="headerlink" href="#software-monitoring-solution" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p>Each temperature and voltage software alarm line consists of one high and one low threshold.</p></li>
-<li><p>Temperature software alarm thresholds can be configured via the EB tool, while Horizon does not allow configurations to voltage software alarm thresholds and base values.</p></li>
-</ul>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>The latest PVT subsystem functionality of Horizon requires Task_SoftAlarm () software monitoring to be integrated into the system.</p>
+<p>In addition, when the MCU enables SafetyLib, the hardware monitoring scheme itself is running over temperature protection. Combining software and hardware to achieve dual insurance.</p>
+</div>
 </section>
 <section id="system-integration-notes-for-software-monitoring">
 <h2 id="system-integration-notes-for-software-monitoring"><span class="section-number">3.17.5.5. </span>System Integration Notes for Software Monitoring<a class="headerlink" href="#system-integration-notes-for-software-monitoring" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Horizon’s default periodic scheduling PVT software monitoring feature is implemented in <cite>Task_SoftAlarm()</cite> within the file <cite>./Service/PvtMonitor/src/PvtM.c</cite>.</p></li>
+<li><p><cite>Task_SoftAlarm()</cite> must be integrated into the system. In addition to implementing software alarm monitoring for sensor data, <cite>Task_SoftAlarm()</cite> will also update the data to a cache array.</p></li>
+<li><p><cite>Task_SoftAlarm()</cite> directly accesses the sensor controllers in the MCU domain and Main domain.</p></li>
+</ul>
+<p>For users requiring additional sensor data, the <cite>Pvt_ReadSensor()</cite> interface can be called to fetch the latest values from the cache array.</p>
 </section>
 </section>
 
@@ -674,12 +696,12 @@ Due to the stability and functional safety requirements of the chip operation, t
             </a>
           
           
-            <a href="../cdd_ipc/index.html" title="3.18. IPC User Manual"
+            <a href="../cdd_ipc/index.html" title="3.18. Ipc User Manual"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.18. </span>IPC User Manual </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.18. </span>Ipc User Manual </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -697,7 +719,7 @@ Due to the stability and functional safety requirements of the chip operation, t
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

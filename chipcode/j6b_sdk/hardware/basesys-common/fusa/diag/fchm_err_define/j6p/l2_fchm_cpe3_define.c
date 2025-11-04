@@ -58,11 +58,11 @@ struct errcode_struct l2_fchm_errcode_info_cpe3[] = {
     {  41U,  41U,        (uint16_t)ModuleId_Cim3, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap, ipi_mem_crc_mission_int*/
     {  42U,  42U,        (uint16_t)ModuleId_Cim3, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap, dpc_mem_crc_mission_int*/
     {  43U,  43U,        (uint16_t)ModuleId_Cim3, (uint8_t)NCF, (uint8_t)N, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap, cim_timestamp_parity_mission_int*/
-    {  44U,  44U,        (uint16_t)ModuleId_Cim3, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap, cim_ipi_data_stuck_mission_int*/
-    {  45U,  45U,        (uint16_t)ModuleId_Cim3, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap, cim_ipi_regparity_mission_int*/
+    {  44U,  44U,        (uint16_t)ModuleId_Cim3, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 6,},  /*HW, u_cim_wrap, cim_ipi_data_stuck_mission_int*/
+    {  45U,  45U,        (uint16_t)ModuleId_Cim3, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y,10,},  /*HW, u_cim_wrap, cim_ipi_regparity_mission_int*/
     {  46U,  46U,        (uint16_t)ModuleId_Cim3, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap, cim_ipi_input_parity_mission_int*/
-    {  47U,  47U,        (uint16_t)ModuleId_Cim3, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap, cim_ipi_herr_mission_int*/
-    {  48U,  48U,        (uint16_t)ModuleId_Cim3, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap, cim_ipi_werr_mission_int*/
+    {  47U,  47U,        (uint16_t)ModuleId_Cim3, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y,10,},  /*HW, u_cim_wrap, cim_ipi_herr_mission_int*/
+    {  48U,  48U,        (uint16_t)ModuleId_Cim3, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y,10,},  /*HW, u_cim_wrap, cim_ipi_werr_mission_int*/
     {  49U,  49U,        (uint16_t)ModuleId_Cim3, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap, cim_fifo_dma_0_mission_int*/
     {  50U,  50U,        (uint16_t)ModuleId_Cim3, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_cim_wrap, cim_fifo_dma_1_mission_int*/
     {  51U,  51U,        (uint16_t)ModuleId_Isp3, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_isp_wrap_4096/u_isp_wrap_5696, latent_err_pulse[1:0]*/
@@ -120,7 +120,7 @@ struct errcode_struct l2_fchm_errcode_info_cpe3[] = {
     { 103U, 103U,    (uint16_t)ModuleId_Pyramid3, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_pyramid_wrap, mission_int_lbuf*/
     { 104U, 104U,    (uint16_t)ModuleId_Pyramid3, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_pyramid_wrap, mission_int_bl_lbuf*/
     { 105U, 105U,    (uint16_t)ModuleId_Pyramid3, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_pyramid_wrap, mission_int_crc_dma*/
-    { 106U, 106U,    (uint16_t)ModuleId_Pyramid3, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_pyramid_wrap, mission_int_crc_frame*/
+    { 106U, 106U,    (uint16_t)ModuleId_Pyramid3, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y,10,},  /*HW, u_pyramid_wrap, mission_int_crc_frame*/
     { 107U, 107U,    (uint16_t)ModuleId_Pyramid3, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_pyramid_wrap, mission_int_datain_parity*/
     { 108U, 108U,    (uint16_t)ModuleId_Pyramid3,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_pyramid_wrap, mission_int_reg_parity*/
     { 109U, 109U,    (uint16_t)ModuleId_Pyramid3, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)VM_0,(uint8_t)Y, 4,},  /*HW, u_pyramid_wrap, mission_int_dual_lock*/

@@ -1,9 +1,9 @@
 J6X OTA 打包工具
 ===================
 
-当前ota包支持zip格式和img经zstd压缩后的tar格式，后缀分别为.zip和.zst.tar
+当前OTA包支持zip格式和img经zstd压缩后的tar格式，后缀分别为.zip和.zst.tar。
 .zst.tar能充分利用多线程，将img压缩成img.zst，缩短打包制作时间，同时利用tar格式支持索引。 此文档以zip格式为例。
-J6B只支持ZIP格式。
+J6B只支持zip格式。
 
 
 OTA 打包工具介绍
@@ -41,7 +41,7 @@ OTA打包工具位于"img_packages/ota_tools"路径下，使用前参考build章
         └── zstd.py              // Zstandard 压缩工具，用于文件的压缩和解压缩
 
 
-一般使用ota_pack_tool.sh制作所需的ota升级包，支持ota升级包解包，解包后重打包，制作升级包以及制作差分包等。使用方法如下：
+一般使用ota_pack_tool.sh制作所需的OTA升级包，支持OTA升级包解包，解包后重打包，制作升级包以及制作差分包等。使用方法如下：
 
 .. code:: bash
 
@@ -83,7 +83,7 @@ OTA 升级包解包与重打包
     # 对于tar包，则依次使用tar -xf xx.zst.tar 和unzstd *.zst解压，将解压后的文件移动到out/ota_unpack目录
 
 
-升级包解包后，可以更新./out/ota_unpack下的镜像，重新制作ota包，使用的OTA配置文件与ota_process
+升级包解包后，可以更新./out/ota_unpack下的镜像，重新制作OTA包，使用的OTA配置文件与ota_process
 均位于./out/ota_unpack。该方法无法修改OTA配置文件gpt.conf。
 
 升级包重打包：
@@ -105,11 +105,9 @@ OTA 制作普通升级包
         Generate OTA package by source dir or img_packages.
         <pack_type>: middleware, app, sys, full ... etc.
         <source_dir>: app and middleware require the fs dir or xxx.img, sys and full require img dir.
-        (e.g.)run "./ota_pack_tool.sh -c app -d /root/app/" or "./ota_pack_tool.sh -c app -d /root/app/app.img".
+        (e.g.)run "./ota_pack_tool.sh -c app -d /root/app/app.img"
         (e.g.)run "./ota_pack_tool.sh -c sys -d /root/img_packages/"
 
-    # 将app目录下的文件制作成app.img，并生成app.zip
-    ./ota_pack_tool.sh -c app -d /root/app/
 
     # 将app.img生成app.zip
     ./ota_pack_tool.sh -c app -d /root/app/app.img
@@ -131,7 +129,7 @@ OTA 制作普通升级包
 OTA 制作差分升级包
 -------------------
 
-可以制作app_inc.zip，middleware_inc.zip，系统差分包与全量差分包（只支持secure镜像）等。使用的OTA配置文件与ota_process均为new包解压所得。
+可以制作app_inc.zip，middleware_inc.zip，系统差分包与全量差分包（只支持secure镜像）等。使用的OTA配置文件与ota_process均为--new指定的包解压所得。
 
 差分升级作用
 ~~~~~~~~~~~~~~~~
@@ -141,7 +139,7 @@ OTA 制作差分升级包
 差分升级原理
 ~~~~~~~~~~~~~~
 
-利用差分算法，得出新老镜像差分镜像，升级时差分还原到对向分区（flash介质的镜像不差分，其体积仅数M，且flash读取慢）。差分库：hpatchz。支持的镜像：ota镜像包中的所有非flash介质的镜像。
+利用差分算法，得出新老镜像差分镜像，升级时差分还原到对向分区（flash介质的镜像不差分，其体积仅数M，且flash读取慢）。差分库：hpatchz。支持的镜像：OTA镜像包中的所有非flash介质的镜像。
 
 限制
 ~~~~~~~~~~~
@@ -175,8 +173,8 @@ OTA 制作MCU_ONLY包
 原理：
 ~~~~~~~~~~~
 1. 增加打包指令：生成只含MCU镜像的OTA升级包。
-2. 升级时：ota刷写MCU镜像到对向slot，ota将未升级的A核镜像拷贝至对向slot。
-3. 升级失败：ota自动切回到原始slot。
+2. 升级时：OTA刷写MCU镜像到对向slot，OTA将未升级的A核镜像拷贝至对向slot。
+3. 升级失败：OTA自动切回到原始slot。
 
 具体方案：
 ~~~~~~~~~~~
@@ -198,7 +196,7 @@ OTA 制作MCU_ONLY包
 升级失败时：
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ota自动切回到原始slot。
+OTA自动切回到原始slot。
 
 
 OTA 制作无感升级包

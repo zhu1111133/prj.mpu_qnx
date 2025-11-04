@@ -407,6 +407,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
       
     
@@ -443,6 +450,20 @@
     
     
       <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
       
     
     </li>
@@ -484,69 +505,59 @@
 <ol class="arabic">
 <li><p>Process Information</p>
 <ul>
-<li><p>Runtime information of the log process on the board side:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@hobot:/#<span class="w"> </span>pidin<span class="w"> </span>ar<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>log<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span>grep
-<span class="w">      </span><span class="m">2</span><span class="w"> </span>slogger2<span class="w"> </span>-s512k
-<span class="w"> </span><span class="m">335903</span><span class="w"> </span>dumper<span class="w"> </span>-d<span class="w"> </span>/log/coredump<span class="w"> </span>-N<span class="w"> </span><span class="m">5</span>
-<span class="w"> </span><span class="m">352285</span><span class="w"> </span>bl31_log
-<span class="w"> </span><span class="m">352297</span><span class="w"> </span>bootloader_log
-<span class="w"> </span><span class="m">356392</span><span class="w"> </span>/bin/bash<span class="w"> </span>/system/bin/hobot-log
-<span class="m">2347063</span><span class="w"> </span>/bin/bash<span class="w"> </span>/system/bin/hobot-log-start<span class="w"> </span>dsp0
-<span class="m">2347065</span><span class="w"> </span>/bin/bash<span class="w"> </span>/system/bin/hobot-log-start<span class="w"> </span>mcu
-<span class="m">2347069</span><span class="w"> </span>/bin/bash<span class="w"> </span>/system/bin/hobot-log-start<span class="w"> </span>qnx
-<span class="m">2347070</span><span class="w"> </span>/bin/bash<span class="w"> </span>/system/bin/hobot-log-start<span class="w"> </span>qnx_app
-<span class="m">2347072</span><span class="w"> </span>/bin/bash<span class="w"> </span>/system/bin/hobot-log-start<span class="w"> </span>bpu
-<span class="m">2347073</span><span class="w"> </span>/bin/bash<span class="w"> </span>/system/bin/hobot-log-start<span class="w"> </span>bl31
-<span class="m">2347075</span><span class="w"> </span>hrut_remoteproc_log<span class="w"> </span>-b<span class="w"> </span>/sys/class/remoteproc/remoteproc1/log<span class="w"> </span>-f<span class="w"> </span>/log/dsp0/message<span class="w"> </span>-r<span class="w"> </span><span class="m">2048</span><span class="w"> </span>-n<span class="w"> </span><span class="m">200</span>
-<span class="m">2347078</span><span class="w"> </span>slog2info<span class="w"> </span>-w
-<span class="m">2347080</span><span class="w"> </span>hrut_remoteproc_log<span class="w"> </span>-b<span class="w"> </span>/sys/class/remoteproc/remoteproc0/log<span class="w"> </span>-f<span class="w"> </span>/log/mcu/message<span class="w"> </span>-r<span class="w"> </span><span class="m">2048</span><span class="w"> </span>-n<span class="w"> </span><span class="m">200</span>
-<span class="m">2351178</span><span class="w"> </span>slog2info<span class="w"> </span>-w
-<span class="m">2367557</span><span class="w"> </span>hrut_remoteproc_log<span class="w"> </span>-b<span class="w"> </span>/proc/bpu0_msg<span class="w"> </span>-f<span class="w"> </span>/log/bpu/message<span class="w"> </span>-r<span class="w"> </span><span class="m">2048</span><span class="w"> </span>-n<span class="w"> </span><span class="m">200</span>
-<span class="m">2371657</span><span class="w"> </span>hrut_remoteproc_log<span class="w"> </span>-b<span class="w"> </span>/dev/bl31_log_dev<span class="w"> </span>-f<span class="w"> </span>/log/bl31/message<span class="w"> </span>-r<span class="w"> </span><span class="m">2048</span><span class="w"> </span>-n<span class="w"> </span><span class="m">200</span>
+<li><p>The operational information of the board-side log process is as follows. The log processes may vary across different devices; please refer to the actual command results for accuracy:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@hobot:/root#<span class="w"> </span>pidin<span class="w"> </span>ar<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>log<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span>grep
+<span class="m">4100</span><span class="w"> </span>/bin/slogger2
+<span class="m">344089</span><span class="w"> </span>/usr/sbin/dumper<span class="w"> </span>-d<span class="w"> </span>/log/coredump<span class="w"> </span>-N<span class="w"> </span><span class="m">5</span>
+<span class="m">344094</span><span class="w"> </span>/system/sbin/bl31_log
+<span class="m">344097</span><span class="w"> </span>/system/sbin/bootloader_log
+<span class="m">360491</span><span class="w"> </span>/bin/sh<span class="w"> </span>/system/bin/hobot-log
+<span class="m">1908790</span><span class="w"> </span>/system/usr/bin/python3<span class="w"> </span>/system/bin/hobot-log-rename.py<span class="w"> </span>/log<span class="w"> </span>-m<span class="w"> </span>auto
+<span class="m">1912876</span><span class="w"> </span>/bin/sh<span class="w"> </span>/system/bin/hobot-log-start<span class="w"> </span>qnx_all
+<span class="m">1912888</span><span class="w"> </span>/bin/sh<span class="w"> </span>/system/bin/hobot-log-start<span class="w"> </span>bl31
+<span class="m">1912895</span><span class="w"> </span>/bin/sh<span class="w"> </span>/system/bin/hobot-log-start<span class="w"> </span>dsp0
+<span class="m">1912897</span><span class="w"> </span>/bin/sh<span class="w"> </span>/system/bin/hobot-log-start<span class="w"> </span>mcu
+<span class="m">1912899</span><span class="w"> </span>/bin/sh<span class="w"> </span>/system/bin/hobot-log-start<span class="w"> </span>bpu0
+<span class="m">1912900</span><span class="w"> </span>/bin/sh<span class="w"> </span>/system/bin/hobot-log-start<span class="w"> </span>optee
+<span class="m">1986631</span><span class="w"> </span>/bin/sh<span class="w"> </span>/system/bin/hobot-qnx-log.sh<span class="w"> </span>-f<span class="w"> </span>/log/kernel/message<span class="w"> </span>-r<span class="w"> </span><span class="m">2048</span><span class="w"> </span>-n<span class="w"> </span><span class="m">50</span>
+<span class="m">1986633</span><span class="w"> </span>hrut_remoteproc_log<span class="w"> </span>-b<span class="w"> </span>/dev/bl31_log_dev<span class="w"> </span>-f<span class="w"> </span>/log/bl31/message<span class="w"> </span>-r<span class="w"> </span><span class="m">1024</span><span class="w"> </span>-n<span class="w"> </span><span class="m">30</span>
+<span class="m">1986638</span><span class="w"> </span>hrut_remoteproc_log<span class="w"> </span>-b<span class="w"> </span>/sys/class/remoteproc/remoteproc1/log<span class="w"> </span>-f<span class="w"> </span>/log/dsp0/message<span class="w"> </span>-r<span class="w"> </span><span class="m">1024</span><span class="w"> </span>-n<span class="w"> </span><span class="m">30</span>
+<span class="m">1986639</span><span class="w"> </span>hrut_remoteproc_log<span class="w"> </span>-b<span class="w"> </span>/sys/class/remoteproc/remoteproc0/log<span class="w"> </span>-f<span class="w"> </span>/log/mcu/message<span class="w"> </span>-r<span class="w"> </span><span class="m">2048</span><span class="w"> </span>-n<span class="w"> </span><span class="m">30</span>
+<span class="m">1986640</span><span class="w"> </span>hrut_remoteproc_log<span class="w"> </span>-b<span class="w"> </span>/proc/bpu0_msg<span class="w"> </span>-f<span class="w"> </span>/log/bpu0/message<span class="w"> </span>-r<span class="w"> </span><span class="m">1024</span><span class="w"> </span>-n<span class="w"> </span><span class="m">30</span>
+<span class="m">1986641</span><span class="w"> </span>optee_log<span class="w"> </span>-f<span class="w"> </span>/log/optee/message<span class="w"> </span>-r<span class="w"> </span><span class="m">1024</span><span class="w"> </span>-n<span class="w"> </span><span class="m">30</span>
+<span class="m">1440759839</span><span class="w"> </span>slog2info<span class="w"> </span>-W<span class="w"> </span>-S
 </pre></div>
 </div>
 </li>
 <li><p>kernel: slogger2+slog2info</p>
 <ul class="simple">
-<li><p>Obtains messages recorded by the kernel driver and dumps them into files.</p></li>
+<li><p>Retrieves kernel, driver, and ALOG messages, and archive the message data into files.</p></li>
 </ul>
 </li>
-<li><p>usr: ALOG(libalog.so)+slog2info</p>
+<li><p>remoteproc_log: hrut_remoteproc_log, hsm_log, optee_log processes</p>
 <ul class="simple">
-<li><p>Logs are written to the log buffer via the ALOG interface using pr_*, and slog2info retrieves the logs from the buffer and writes them to files.</p></li>
+<li><p>Retrieves log information from MCU, DSP, BL31, BPU, HSM, and OPTEE via the remoteproc node and writes it into files.</p></li>
 </ul>
 </li>
-<li><p>remoteproc_log: hrut_remoteproc_log and hsm_log processes</p>
+<li><p>Log management: hobot-log and hobot-log-rename.py</p>
 <ul class="simple">
-<li><p>Log information from the MCU, DSP, BL31, BPU, and HSM is obtained via the remoteproc node and written to files.</p></li>
-</ul>
-</li>
-<li><p>Log management: hobot-log</p>
-<ul class="simple">
-<li><p>Log recording: Records logs from reset and U-Boot stages.</p></li>
-<li><p>Log management: Every 10 minutes, the original log files are converted into fixed-format files. The system manages the storage space of each partition directory. When the space usage exceeds a fixed limit, older files are deleted based on their creation time.</p></li>
+<li><p>Log recording: Records reset and uboot log information.</p></li>
+<li><p>Log management: Periodically dumps raw log files into fixed-format files every 10 minutes, manages storage space for each partition directory, and deletes the earliest generated files if the fixed capacity is exceeded.</p></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><p>Startup Sequence</p>
+<li><p>Startup sequence</p>
 <ul>
-<li><p>The hobot-log service starts automatically at boot. It launches the hobot-log daemon, which starts the relevant logging services and manages log files. The startup sequence is as follows:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="p">|</span>-<span class="w"> </span>/usr/bin/hobot-log
-<span class="w">      </span><span class="p">|</span>-<span class="w"> </span>wait_for_timesync<span class="o">(</span>shell<span class="w"> </span><span class="k">function</span><span class="o">)</span>
-<span class="w">      </span><span class="p">|</span>-<span class="w"> </span>record_reset_reason<span class="o">(</span>shell<span class="w"> </span><span class="k">function</span><span class="o">)</span>
+<li><p>The hobot-log service starts automatically on boot, initiating the hobot-log daemon to launch related log services and manage logs. The startup sequence is as follows:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="p">|</span>-<span class="w"> </span>/system/bin/hobot-log
 <span class="w">      </span><span class="p">|</span>-<span class="w"> </span>record_reset_count<span class="o">(</span>shell<span class="w"> </span><span class="k">function</span><span class="o">)</span>
+<span class="w">      </span><span class="p">|</span>-<span class="w"> </span>record_reset_reason<span class="o">(</span>shell<span class="w"> </span><span class="k">function</span><span class="o">)</span>
+<span class="w">      </span><span class="p">|</span>-<span class="w"> </span>message_rotate_and_add_resetcount<span class="o">(</span>shell<span class="w"> </span><span class="k">function</span><span class="o">)</span>
+<span class="w">      </span><span class="p">|</span>-<span class="w"> </span>wait_for_timesync<span class="o">(</span>shell<span class="w"> </span><span class="k">function</span><span class="o">)</span>
 <span class="w">      </span><span class="p">|</span>-<span class="w"> </span>set_uboot<span class="o">(</span>shell<span class="w"> </span><span class="k">function</span><span class="o">)</span>
-<span class="w">      </span><span class="p">|</span>-<span class="w"> </span>check_first_log<span class="o">(</span>shell<span class="w"> </span><span class="k">function</span><span class="o">)</span>
-<span class="w">      </span><span class="p">|</span>-<span class="w"> </span>Start<span class="w"> </span>related<span class="w"> </span>log<span class="w"> </span>processes,<span class="w"> </span>/usr/bin/hobot-log-start
-<span class="w">            </span><span class="p">|</span>-<span class="w"> </span>hrut_remoteproc_log<span class="w"> </span>-b<span class="w"> </span>/dev/bl31_log_dev<span class="w"> </span>-f<span class="w"> </span>/log/bl31/message<span class="w"> </span>-r<span class="w"> </span><span class="m">2048</span><span class="w"> </span>-n<span class="w"> </span><span class="m">200</span>
-<span class="w">            </span><span class="p">|</span>-<span class="w"> </span>hrut_remoteproc_log<span class="w"> </span>-b<span class="w"> </span>/sys/class/remoteproc/remoteproc1/log<span class="w"> </span>-f<span class="w"> </span>/log/dsp0/message<span class="w"> </span>-r<span class="w"> </span><span class="m">2048</span><span class="w"> </span>-n<span class="w"> </span><span class="m">200</span>
-<span class="w">            </span><span class="p">|</span>-<span class="w"> </span>hrut_remoteproc_log<span class="w"> </span>-b<span class="w"> </span>/proc/bpu0_msg<span class="w"> </span>-f<span class="w"> </span>/log/bpu/message<span class="w"> </span>-r<span class="w"> </span><span class="m">2048</span><span class="w"> </span>-n<span class="w"> </span><span class="m">200</span>
-<span class="w">            </span><span class="p">|</span>-<span class="w"> </span>hrut_remoteproc_log<span class="w"> </span>-b<span class="w"> </span>/sys/class/remoteproc/remoteproc0/log<span class="w"> </span>-f<span class="w"> </span>/log/mcu/message<span class="w"> </span>-r<span class="w"> </span><span class="m">2048</span><span class="w"> </span>-n<span class="w"> </span><span class="m">200</span>
-<span class="w">            </span><span class="p">|</span>-<span class="w"> </span>slog2info<span class="w"> </span>-w<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"ALOG"</span><span class="w"> </span>&gt;<span class="w"> </span>/log/usr/message.1<span class="w"> </span>-r2048<span class="w"> </span>-n<span class="w"> </span><span class="m">200</span>
-<span class="w">            </span><span class="p">|</span>-<span class="w"> </span>slog2info<span class="w"> </span>-w<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span><span class="s2">"ALOG"</span><span class="w"> </span>&gt;<span class="w"> </span>/log/kernel/message.1<span class="w"> </span>-s<span class="w"> </span><span class="m">2048</span><span class="w"> </span>-b<span class="w"> </span><span class="m">200</span>
-<span class="w">            </span><span class="p">|</span>-<span class="w"> </span>hsm_log<span class="w"> </span>-f<span class="w"> </span>/log/hsm/message<span class="w"> </span>-r<span class="w"> </span><span class="m">2048</span><span class="w"> </span>-n<span class="w"> </span><span class="m">200</span>
-<span class="w">      </span><span class="p">|</span>-<span class="w"> </span>check_log<span class="o">(</span>shell<span class="w"> </span><span class="k">function</span>,<span class="w"> </span>major<span class="w"> </span>cycle<span class="o">)</span>
+<span class="w">      </span><span class="p">|</span>-<span class="w"> </span>Start<span class="w"> </span>related<span class="w"> </span>log<span class="w"> </span>services<span class="w"> </span>and<span class="w"> </span>launch<span class="w"> </span>log<span class="w"> </span>recording<span class="w"> </span>processes<span class="w"> </span><span class="k">for</span><span class="w"> </span>each<span class="w"> </span>module
+<span class="w">      </span><span class="p">|</span>-<span class="w"> </span>hobot-log-rename.py<span class="w"> </span>script<span class="w"> </span>performs<span class="w"> </span>log<span class="w"> </span>renaming,<span class="w"> </span>archiving,<span class="w"> </span>and<span class="w"> </span>space<span class="w"> </span>management
 </pre></div>
 </div>
 </li>
@@ -556,101 +567,62 @@
 </section>
 <section id="log-management-method">
 <h2 id="log-management-method"><span class="section-number">16.2.2. </span>Log Management Method<a class="headerlink" href="#log-management-method" title="Link to this heading">¶</a></h2>
-<p>Log file generation and directory space management are mainly handled by the hobot-log script.</p>
-<ol class="arabic">
-<li><p>hobot-log</p>
-<ul>
-<li><p>Log Generation:</p>
+<p>The generation of log files and the control of directory space are mainly managed by hobot-log and hobot-log-rename.py.</p>
+<ol class="arabic simple">
+<li><p>Log Management</p>
 <ul class="simple">
-<li><p>Each time the system starts up, the log file is dumped and named in the following format:</p>
-<ul>
-<li><p>J6X_Uboot-count-time.Log: When the system starts up, the U-Boot log is dumped to the archive directory of U-Boot.</p></li>
-</ul>
-</li>
-<li><p>At system runtime, logs are dumped every 10 minutes to the archive directory of each module, and the log files are named in the following format:</p>
-<ul>
-<li><p>J6X_Kernel-count-time_&lt;inode&gt;.Log</p></li>
-<li><p>J6X_Usr-count-time_&lt;inode&gt;.Log</p></li>
-<li><p>J6X_Bl31-count-time_&lt;inode&gt;.Log</p></li>
-<li><p>J6X_Dsp0-count-time_&lt;inode&gt;.Log</p></li>
-<li><p>J6X_Bpu-count-time_&lt;inode&gt;.Log</p></li>
-<li><p>J6X_Mcu-count-time_&lt;inode&gt;.Log</p></li>
-<li><p>J6X_Hsm-count-time_&lt;inode&gt;.Log</p></li>
-</ul>
-</li>
-<li><p>Parsing example of log file naming format: J6X_Kernel-0003-2022_05_01_08_01_00_131599.Log</p></li>
-</ul>
-<blockquote>
-<div><ul class="simple">
-<li><p>Naming Rule: [board]_[module]-[count]-[time]_&lt;inode&gt;.Log</p>
-<ul>
-<li><p>board: J6X</p></li>
-<li><p>modulee: Capitalize the first letter, e.g., Kernel, Usr, Uboot, etc.</p></li>
-<li><p>count: A 4-digit number ranging from 0000 to 9999. In the example, it represents the third reboot.</p></li>
-<li><p>time: Formatted as 2022_05_01_08_01_00.</p></li>
-<li><p>inode: E.g., 131599. Normally, the inode is not included. It is only added when multiple files are dumped at the same time and have naming conflicts, to help distinguish between them.</p></li>
-</ul>
-</li>
-</ul>
-</div></blockquote>
-</li>
 <li><p>Capacity Control:</p>
 <ul>
-<li><p>Initially, different log directory spaces are allocated specific capacities and the space is searched for the specified directory capacity every 10 minutes. If the capacity is exceeded, files are sorted by creation time, and the oldest files are deleted first.</p></li>
-<li><p>hobot-log</p>
-<p>Manages the space usage of usr, kernel, remoteproc_log,  and uboot. The corresponding quantity limits are set by internal parameters.</p>
-<p>For details on the size of each type of log file, refer to: <a class="reference internal" href="j6_sysdev_log_system_partition_plan_qnx_en.html#log-partition"><span class="std std-ref">Log Partition</span></a>. By default, the maximum number of log files is 200 for usr, kernel, and remoteproc_log, and 100 for uboot.</p>
-</li>
-<li><p>remoteproc_log:</p>
-<p>The size of the logs is managed by the process itself, and the corresponding configuration parameters are set in the hobot-log.</p>
-</li>
+<li><p>In the hobot-log script, the size and quantity limits of log files for each module are configured. These limits are passed as parameters to the log processes of each module. For details of log file limits by module, see: <a class="reference internal" href="j6_sysdev_log_system_partition_plan_qnx_en.html#log-partition"><span class="std std-ref">Log Partition</span></a></p></li>
+<li><p>Each module’s process manages its own log file size and quantity limits. Once the limits are exceeded, the oldest files are deleted.</p></li>
 </ul>
 </li>
-</ul>
-</li>
-<li><p>User-Customized Log System</p>
+<li><p>Log File Renaming and Archiving:</p>
 <ul>
-<li><p>Modification of Log Size and Quantity</p>
+<li><p>During startup: The uboot log is dumped with the following naming format:</p>
+<ul>
+<li><p>J6X_Uboot-count-time.Log: When the system starts, the uboot log is dumped into the uboot/archive directory.</p></li>
+</ul>
+</li>
+<li><p>During runtime, log files are renamed and archived by the hobot-log-rename.py process. Every 10 minutes, message.* files in each module directory are renamed and archived into that module’s archive directory. Old files in the archive directory are deleted based on capacity control rules.</p>
+<ul>
+<li><p>This process is started by the hobot-log-renm service and is managed according to the configuration file /log/hb_log_rename.conf generated by hobot-log.</p></li>
+<li><p>The log file renaming format is as follows:</p>
+<ul>
+<li><p>Example: J6X_Kernel-0003-2025_05_06_08_01_00_131599.Log</p></li>
+<li><p>Naming convention: [board]_[module]-[count]-[time]_&lt;inode&gt;.Log</p>
+<ul>
+<li><p>board: J6X</p></li>
+<li><p>module: Kernel, Uboot, etc. (capitalized)</p></li>
+<li><p>count: 4-digit number, 0000-9999; in the example, it indicates the 3rd reboot</p></li>
+<li><p>time: e.g., 2025_05_06_08_01_00</p></li>
+<li><p>inode: e.g., 131599; normally not included, only added when multiple files are archived within the same second to avoid naming conflicts.</p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>Customized Log System</p>
 <ul class="simple">
-<li><p>Log size can be modified in hobot-log by changing the definition of the ROTATESIZE variable, which is measured in KB. The current value is 2048.</p></li>
-<li><p>Log quantity limits can be modified in hobot-log by changing the definitions of the variables ROTATEGENS_KER, ROTATEGENS_USR, ROTATEGENS_REMOTE, and UBOOT_LOGMAX, which correspond to the log count limits for kernel, usr, remoteproc_log, and uboot respectively. The current values are 200, 200, 200, and 100 respectively.</p></li>
+<li><p>Modification of Log Size and Quantity</p>
+<ul>
+<li><p>Log size is modified in hobot-log by changing the definitions of the variables ROTATESIZE and ROTATESIZE_REMOTE (unit: KB).</p></li>
+<li><p>Log quantity is modified in hobot-log by changing the definitions of ROTATEGENS_KER, ROTATEGENS_REMOTE, and UBOOT_LOGMAX, which correspond to the limits for kernel, remoteproc_log, and U-Boot logs respectively.</p></li>
 </ul>
 </li>
-<li><p>Log Naming Modification</p>
+<li><p>Modification of Log Naming</p>
 <ul>
-<li><p>Log naming can be modified in hobot-log. The specific modification logic is implemented by the check_log function:</p>
-<ul>
-<li><p>$1: The original directory where the log was generated</p></li>
-<li><p>$2: The directory where the logs are dumped</p></li>
-<li><p>$3: Prefix of log file name</p></li>
-<li><p>$4: Suffix of log file name</p></li>
-<li><p>$5: Maximum number of log files</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#$1 origin log dir</span>
-<span class="c1">#$2 save log dir</span>
-<span class="c1">#$3 filename prefix</span>
-<span class="c1">#$4 filename suffix</span>
-<span class="c1">#$5 maximum log count</span>
-<span class="k">function</span><span class="w"> </span>check_log<span class="o">()</span>
-<span class="o">{</span>
-<span class="w">   </span><span class="nb">local</span><span class="w"> </span><span class="nv">origin_dir</span><span class="o">=</span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span>
-<span class="w">   </span><span class="nb">local</span><span class="w"> </span><span class="nv">save_dir</span><span class="o">=</span><span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span>
-<span class="w">   </span><span class="nb">local</span><span class="w"> </span><span class="nv">prefix</span><span class="o">=</span><span class="s2">"</span><span class="nv">$3</span><span class="s2">"</span>
-<span class="w">   </span><span class="nb">local</span><span class="w"> </span><span class="nv">suffix</span><span class="o">=</span><span class="s2">"</span><span class="nv">$4</span><span class="s2">"</span>
-<span class="w">   </span><span class="nb">local</span><span class="w"> </span><span class="nv">log_cnt_max</span><span class="o">=</span><span class="s2">"</span><span class="nv">$5</span><span class="s2">"</span>
-</pre></div>
-</div>
-</li>
+<li><p>The current naming convention is [board]_[module]-[count]-[time]_&lt;inode&gt;.Log. The prefix and suffix (i.e., [board]_[module] and .Log) can be modified in the hobot-log script. The [count] and [time] fields can be modified in the hobot-log-rename.py script via the get_reset_count and get_file_time functions.</p></li>
 </ul>
 </li>
-<li><p>Usage Example</p>
-<p>You can use the 3rd, 4th, and 5th parameters of check_log to define the log file naming format and set the maximum number of log files. For example, for kernel and usr logs:</p>
-<blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>check_log<span class="w"> </span><span class="si">${</span><span class="nv">KER_ORI_LOG_DIR</span><span class="si">}</span><span class="w">   </span><span class="si">${</span><span class="nv">KER_SAVE_LOG_DIR</span><span class="si">}</span><span class="w">   </span><span class="s2">"</span><span class="si">${</span><span class="nv">SOC</span><span class="si">}</span><span class="s2">_Kernel-</span><span class="si">${</span><span class="nv">RESET_COUNT</span><span class="si">}</span><span class="s2">-"</span><span class="w"> </span><span class="s2">".Log"</span><span class="w"> </span><span class="si">${</span><span class="nv">ROTATEGENS_KER</span><span class="si">}</span>
-check_log<span class="w"> </span><span class="si">${</span><span class="nv">USR_ORI_LOG_DIR</span><span class="si">}</span><span class="w">   </span><span class="si">${</span><span class="nv">USR_SAVE_LOG_DIR</span><span class="si">}</span><span class="w">   </span><span class="s2">"</span><span class="si">${</span><span class="nv">SOC</span><span class="si">}</span><span class="s2">_Usr-</span><span class="si">${</span><span class="nv">RESET_COUNT</span><span class="si">}</span><span class="s2">-"</span><span class="w">    </span><span class="s2">".Log"</span><span class="w"> </span><span class="si">${</span><span class="nv">ROTATEGENS_USR</span><span class="si">}</span>
-</pre></div>
-</div>
-</div></blockquote>
-</li>
+<li><p>Trimming of Log Processes:</p>
+<ul>
+<li><p>Log services can be increased or reduced to adjust log processes. This can be achieved by modifying the file: hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc.</p></li>
 </ul>
 </li>
 </ul>
@@ -706,7 +678,7 @@ check_log<span class="w"> </span><span class="si">${</span><span class="nv">USR_
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

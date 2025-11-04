@@ -1,4 +1,4 @@
-menu "libhb_crypto_sample"
+menu "libhb-crypto-sample"
 
 config HB_PKG_LIBHB_CRYPTO_SAMPLE
     depends on HB_COMP_SAMPLE

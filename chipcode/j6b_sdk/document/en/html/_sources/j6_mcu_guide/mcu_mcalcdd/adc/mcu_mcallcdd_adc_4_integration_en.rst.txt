@@ -3,7 +3,7 @@ Integration Guide
 
 EB Configuration
 ---------------------------------------------------------------------
-The J6X ADC has one ADC hardware unit, which includes 14 channels (0-13).
+The J6X ADC has one ADC hardware unit, which includes 9 channels (0-8).
 
 ADC Page
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -49,7 +49,7 @@ AUTOSARExt
 
 * Adc Use Software Injected Groups: Enables or disables software-triggered injected sampling.
 * Adc Enable DMA support: Enables or disables ADC DMA functionality (not supported).
-* Adc Use Hardware Normal Groups: Enables or disables hardware-triggered normal sampling.
+* Adc Use Hardware Normal Groups: Enables or disables hardware-triggered normal sampling (currently not supported).
 * Adc Enable/Disable Channels API: Enables or disables ADC channel enable/disable functionality.
 * Adc Enable Watchdog Api: Enables or disables ADC watchdog functionality.
 * Adc Enable Raw Data Read Api: Enables or disables ADC raw data reading functionality.
@@ -60,10 +60,10 @@ AUTOSARExt
 * Adc Enable Configure Threshold API: Enables or disables ADC watchdog threshold configuration.
 * Adc Enable Calibration API: Enables or disables ADC calibration functionality.
 * Adc Enable Self Test API: Enables or disables ADC self-test functionality.
-* Adc Channel Indexes Symbolic Names: Allows independent naming of ADC groups (not supported, can be optimized and removed in the future).
+* Adc Channel Indexes Symbolic Names: Allows independent naming of ADC groups (not supported).
 * Adc Multicore Support: Enables or disables ADC multicore support (not supported).
-* Adc Set Channel API: Sets ADC channel API (not currently used, planned for removal).
-* Adc Sar Dev Error Detect: Not in use, planned for removal.
+* Adc Set Channel API: Sets ADC channel API (not currently used).
+* Adc Sar Dev Error Detect: Not in use.
 
 AdcPublishedInformation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -72,8 +72,8 @@ AdcPublishedInformation
 .. image:: media_en/EB_04.png
     :align: center
 
-* Adc Channel Value Signed: Not in use, planned for removal.
-* Adc Group First Channel Fixed: Not in use, planned for removal.
+* Adc Channel Value Signed: Not in use.
+* Adc Group First Channel Fixed: Not in use.
 * Adc Max Channel Resolution: Fixed at 12-bit resolution; not configurable.
 
 AdcHwUnit Page
@@ -135,7 +135,7 @@ AdcGroupEcucPartitionRef
 .. image:: media_en/EB_10.png
     :align: center
 
-* AdcGroupEcucPartitionRef: Related to ADC Group Partition (not currently considered).
+* AdcGroupEcucPartitionRef: Related to ADC Group Partition.
 
 AdcChannel
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

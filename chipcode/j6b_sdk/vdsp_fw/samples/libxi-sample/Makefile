@@ -24,7 +24,7 @@ LDFLAGS += -lxi_ref
 TARGET_TYPE=bin
 BNAME_SUFFIX=_libxi
 
-DIRS += $(TOP_PATH)/test/autotest/benchmark/fpMatrixMultiply128x128_F32_Q8
+DIRS += $(TOP_PATH)/test/autotest/benchmark/fpMatrixMultiply128x128_F32_$(VDSP_CORETYPE)
 
 SRCS_C += $(TOP_PATH)/test/autotest/flip_stress_test.c
 SRCS_C += $(TOP_PATH)/test/autotest/flip_ivp_test.c

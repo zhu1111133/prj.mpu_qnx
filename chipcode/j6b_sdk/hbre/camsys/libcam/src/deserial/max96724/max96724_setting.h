@@ -132,6 +132,8 @@
 #define MAX96724_PYH2_DPLL		0x41b
 #define MAX96724_PYH3_DPLL		0x41e
 
+#define MAX96724_MIPITX1_STATUS	0x942
+
 #define PIPE_SETTING_SIZE	20
 #define PIPE_VC1_SETTING_SIZE	22
 
@@ -141,14 +143,6 @@ uint8_t max96724_reset_seting[]={
 	0x00, 0x64,
 	0x04, 0x90, 0x00, 0x18, 0x0F, 	// One-shot link reset for all
 	0x00, 0x64,
-};
-
-uint32_t max96724_swap_data_lane[] = {
-	0x08A5,0x08,
-};
-
-uint32_t max96724_change_to_gmsl_mode2[] = {
-	0x0006,0xff,
 };
 
 uint8_t max96724_pipe_map[16][4] = {
@@ -685,6 +679,10 @@ static uint32_t max96724_diag_cfg[] = {
 	0x0536, 0x72,  // enaable linkD CC ARQ, MAX_RT_ERR_OEN_C(b1)
 };
 
+static uint32_t max96724_tunnel_diag_cfg[] = {
+	0x8b0, 0x20,  // TUN_DATA_CRC_ERR_OEN
+};
+
 uint32_t max96724_tunnel_mode_config[] = {
 	0x0933, 0x20,
 	0x0936, 0x19,
@@ -702,6 +700,7 @@ enum max96724_subid_reg {
 	MAX96724_VID_LOCK		= 7,
 	MAX96724_LCRC_ERR		= 9,
 	MAX96724_RESERVED		= 10,
+	MAX96724_TUN_CRC_ERR		= 15,
 };
 
 enum max96724_subid_gpio {

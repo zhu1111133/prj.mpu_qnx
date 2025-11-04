@@ -62,11 +62,11 @@ struct errcode_struct l2_fchm_errcode_info_cpe_cabin[] = {
      {   41,   41,          (uint16_t)ModuleId_Cim1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
      {   42,   42,          (uint16_t)ModuleId_Cim1, (uint8_t)NCF, (uint8_t)N, (uint8_t)Acore, (uint8_t)ACORE_VM0,  Disable,    4},//HW Fchm Error
      {   43,   43,          (uint16_t)ModuleId_Cim1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
-     {   44,   44,          (uint16_t)ModuleId_Cim1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
-     {   45,   45,          (uint16_t)ModuleId_Cim1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
+     {   44,   44,          (uint16_t)ModuleId_Cim1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    6},//HW Fchm Error
+     {   45,   45,          (uint16_t)ModuleId_Cim1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    10},//HW Fchm Error
      {   46,   46,          (uint16_t)ModuleId_Cim1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
-     {   47,   47,          (uint16_t)ModuleId_Cim1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
-     {   48,   48,          (uint16_t)ModuleId_Cim1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
+     {   47,   47,          (uint16_t)ModuleId_Cim1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    10},//HW Fchm Error
+     {   48,   48,          (uint16_t)ModuleId_Cim1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    10},//HW Fchm Error
      {   49,   49,          (uint16_t)ModuleId_Cim1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
      {   50,   50,          (uint16_t)ModuleId_Cim1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
      {   51,   51,          (uint16_t)ModuleId_Isp1,   (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
@@ -124,7 +124,7 @@ struct errcode_struct l2_fchm_errcode_info_cpe_cabin[] = {
      {  103,  103,      (uint16_t)ModuleId_Pyramid1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
      {  104,  104,      (uint16_t)ModuleId_Pyramid1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
      {  105,  105,      (uint16_t)ModuleId_Pyramid1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
-     {  106,  106,      (uint16_t)ModuleId_Pyramid1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
+     {  106,  106,      (uint16_t)ModuleId_Pyramid1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    10},//HW Fchm Error
      {  107,  107,      (uint16_t)ModuleId_Pyramid1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
      {  108,  108,      (uint16_t)ModuleId_Pyramid1,  (uint8_t)CF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error
      {  109,  109,      (uint16_t)ModuleId_Pyramid1, (uint8_t)NCF, (uint8_t)Y, (uint8_t)Acore, (uint8_t)ACORE_VM0,   Enable,    4},//HW Fchm Error

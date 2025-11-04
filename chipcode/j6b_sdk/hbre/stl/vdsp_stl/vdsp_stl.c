@@ -19,7 +19,6 @@
 #include <errno.h>
 #include <log.h>
 #include <sys/time.h>
-#include <sys/shm.h>
 #include <sys/ioctl.h>
 
 #include "logging.h"
@@ -93,18 +92,40 @@ static struct vdsp_uio_info vdsp1_info = {
 
 #define BIT(nr)					((unsigned int)1 << (nr))
 
-#define VDSP0_CORRECTED_ECC_ERR			BIT(0)
-#define VDSP0_DOUBLE_EXCEPTION_ERR		BIT(1)
-#define VDSP0_UNCORRECTABLE_ECC_ERROR		BIT(2)
-#define VDSP0_REFILL_ECC_ERROR			BIT(3)
-#define VDSP0_CLEAN_DROP_ECC_ERROR		BIT(4)
-#define VDSP0_INT_PORT_ERROR			BIT(5)
-#if defined CONFIG_ARCH_HOBOT_SOC_SIGIP
-#define VDSP_PFATALERROR_ERR_BIT (11)
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define VDSP_CORRECTED_ECC_ERR_BIT		(1)
+#define VDSP_UNCORRECTABLE_ECC_ERR_BIT		(2)
+#define VDSP_PFATALERROR_ERR_BIT		(3)
+#define VDSP0_CORRECTED_MEMORY_ECC_ERR		BIT(VDSP_CORRECTED_ECC_ERR_BIT)
+#define VDSP0_CORRECTED_ECC_ERR			(VDSP0_CORRECTED_MEMORY_ECC_ERR) //for compatible j6e/p
+#define VDSP0_UNCORRECTABLE_ECC_ERROR		BIT(VDSP_UNCORRECTABLE_ECC_ERR_BIT)
 #define VDSP0_PFATALERROR_ERR			BIT(VDSP_PFATALERROR_ERR_BIT)
+#define VDSP0_DOUBLE_EXCEPTION_ERR		(0)
+#define VDSP0_REFILL_ECC_ERROR			(0)
+#define VDSP0_CLEAN_DROP_ECC_ERROR		(0)
+#define VDSP0_INT_PORT_ERROR			(0)
 #else
-#define VDSP0_PFATALERROR_ERR			(0)
+#define VDSP_CORRECTED_ECC_ERR_BIT		(0)
+#define VDSP_DOUBLE_EXCEPTION_ERR_BIT		(1)
+#define VDSP_UNCORRECTABLE_ECC_ERR_BIT		(2)
+#define VDSP_REFILL_ECC_ERR_BIT			(3)
+#define VDSP_CLEAN_DROP_ECC_ERR_BIT		(4)
+#define VDSP_INT_PORT_ERR_BIT			(5)
+#define VDSP0_CORRECTED_ECC_ERR			BIT(VDSP_CORRECTED_ECC_ERR_BIT)
+#define VDSP0_DOUBLE_EXCEPTION_ERR		BIT(VDSP_DOUBLE_EXCEPTION_ERR_BIT)
+#define VDSP0_UNCORRECTABLE_ECC_ERROR		BIT(VDSP_UNCORRECTABLE_ECC_ERR_BIT)
+#define VDSP0_REFILL_ECC_ERROR			BIT(VDSP_REFILL_ECC_ERR_BIT)
+#define VDSP0_CLEAN_DROP_ECC_ERROR		BIT(VDSP_CLEAN_DROP_ECC_ERR_BIT)
+#define VDSP0_INT_PORT_ERROR			BIT(VDSP_INT_PORT_ERR_BIT)
 #endif
+
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
+#define VDSP0_PFATALERROR_ERR			(0)
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+#define VDSP_PFATALERROR_ERR_BIT		(11)
+#define VDSP0_PFATALERROR_ERR			BIT(VDSP_PFATALERROR_ERR_BIT)
+#endif
+
 #define VDSP0_ALL_ERR				(VDSP0_CORRECTED_ECC_ERR \
 						  | VDSP0_DOUBLE_EXCEPTION_ERR \
 						  | VDSP0_UNCORRECTABLE_ECC_ERROR \
@@ -116,7 +137,7 @@ static struct vdsp_uio_info vdsp1_info = {
 /* vdsp fusa event */
 #define VDSP_EVENT_COUNT			(sizeof(vdsp0_event)/sizeof(vdsp0_event[0]))
 
-/* l2 fchm err code */
+/* l2 fchm err code, increasing order */
 enum {
 #if defined CONFIG_ARCH_HOBOT_SOC_SIGIP
 	ERR_CODE_WWDT_RESETREQ_ERR       = 18,
@@ -135,6 +156,11 @@ enum {
 	ERR_CODE_REFILL_ECC_ERROR        = 19,
 	ERR_CODE_CLEAN_DROP_ECC_ERROR    = 20,
 	ERR_CODE_INT_PORT_ERROR          = 28,
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+	ERR_CODE_CORRECTED_ECC_ERR       = 9,
+	ERR_CODE_UNCORRECTABLE_ECC_ERROR = 10,
+	ERR_CODE_PFATALERROR_ERR         = 11,
+	ERR_CODE_WWDT_RESETREQ_ERR       = 28,
 #else
 #error "undefined CONFIG_ARCH_HOBOT_SOC_SIGI*"
 #endif
@@ -153,23 +179,28 @@ static struct vdsp_fusa_event vdsp0_event[] = {
 	/**
 	 * NOTE:
 	 *   ERR_CODE_WWDT_RESETREQ_ERR no support selfcheck(triggered by vdsp soft crash)
-	 *   ERR_CODE_PFATALERROR_ERR only J6P support selfcheck and inject(emit by vdsp core)
+	 *   ERR_CODE_PFATALERROR_ERR J6P and J6B support selfcheck and inject(emit by vdsp core)
+	 *   The array subscripts represent the fault bit
 	 */
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	{VDSP0_CORRECTED_ECC_ERR, ERR_CODE_CORRECTED_ECC_ERR, EventId_IntMisinfoErr, "vdsp corrected ecc err"},
+	[VDSP_CORRECTED_ECC_ERR_BIT] = {VDSP0_CORRECTED_ECC_ERR, ERR_CODE_CORRECTED_ECC_ERR, EventId_IntMisinfoErr, "vdsp corrected ecc err"},
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE || defined CONFIG_ARCH_HOBOT_SOC_SIGIP
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	{VDSP0_DOUBLE_EXCEPTION_ERR, ERR_CODE_DOUBLE_EXCEPTION_ERR, EventId_IntMisinfoErr, "vdsp double exception err"},
+	[VDSP_DOUBLE_EXCEPTION_ERR_BIT] = {VDSP0_DOUBLE_EXCEPTION_ERR, ERR_CODE_DOUBLE_EXCEPTION_ERR, EventId_IntMisinfoErr, "vdsp double exception err"},
+#endif
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	{VDSP0_UNCORRECTABLE_ECC_ERROR, ERR_CODE_UNCORRECTABLE_ECC_ERROR, EventId_IntMisinfoErr, "vdsp Uncorrectable ECC Err"},
+	[VDSP_UNCORRECTABLE_ECC_ERR_BIT] = {VDSP0_UNCORRECTABLE_ECC_ERROR, ERR_CODE_UNCORRECTABLE_ECC_ERROR, EventId_IntMisinfoErr, "vdsp Uncorrectable ECC Err"},
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE || defined CONFIG_ARCH_HOBOT_SOC_SIGIP
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	{VDSP0_REFILL_ECC_ERROR, ERR_CODE_REFILL_ECC_ERROR, EventId_IntMisinfoErr, "vdsp refill ecc err"},
+	[VDSP_REFILL_ECC_ERR_BIT] = {VDSP0_REFILL_ECC_ERROR, ERR_CODE_REFILL_ECC_ERROR, EventId_IntMisinfoErr, "vdsp refill ecc err"},
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	{VDSP0_CLEAN_DROP_ECC_ERROR, ERR_CODE_CLEAN_DROP_ECC_ERROR, EventId_IntMisinfoErr, "vdsp clean drop ecc err"},
+	[VDSP_CLEAN_DROP_ECC_ERR_BIT] = {VDSP0_CLEAN_DROP_ECC_ERROR, ERR_CODE_CLEAN_DROP_ECC_ERROR, EventId_IntMisinfoErr, "vdsp clean drop ecc err"},
+#endif
 #if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-	{VDSP0_INT_PORT_ERROR, ERR_CODE_INT_PORT_ERROR, EventId_IntMisinfoErr, "vdsp int port err"},
+	[VDSP_INT_PORT_ERR_BIT] = {VDSP0_INT_PORT_ERROR, ERR_CODE_INT_PORT_ERROR, EventId_IntMisinfoErr, "vdsp int port err"},
 #endif
-#if defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIP || defined CONFIG_ARCH_HOBOT_SOC_SIGIB
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
 	[VDSP_PFATALERROR_ERR_BIT] = {VDSP0_PFATALERROR_ERR, ERR_CODE_PFATALERROR_ERR, EventId_IntMisinfoErr, "vdsp pfatal err"},
 #endif
@@ -466,7 +497,7 @@ static int32_t vdsp_uio_stl_parse_pfatal_err(struct user_stl_func *stl_info, str
 {
 	int32_t ret = 0;
 
-#if defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIP || defined CONFIG_ARCH_HOBOT_SOC_SIGIB
 	hb_regmap_write(uio_info->module_id, VDSP_PASSWORD_OFFSET, UNLOCK_PASSWORD);
 	ret = vdsp_uio_stl_parse_err(stl_info, uio_info, 1, 0);
 	hb_regmap_write(uio_info->module_id, VDSP_PASSWORD_OFFSET, LOCK_PASSWORD);
@@ -891,7 +922,10 @@ int32_t vdsp_stl_handle(struct user_stl_func *stl_info)
 	} else if ((uint32_t)ERR_CODE_PFATALERROR_ERR == err_code) {
 		ret = vdsp_uio_stl_parse_pfatal_err(stl_info, uio_info, 1);
 	} else if ((uint32_t)ERR_CODE_CORRECTED_ECC_ERR == err_code
-		|| (uint32_t)ERR_CODE_REFILL_ECC_ERROR == err_code || (uint32_t)ERR_CODE_CLEAN_DROP_ECC_ERROR == err_code) {
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIP || defined CONFIG_ARCH_HOBOT_SOC_SIGIE
+		|| (uint32_t)ERR_CODE_REFILL_ECC_ERROR == err_code || (uint32_t)ERR_CODE_CLEAN_DROP_ECC_ERROR == err_code
+#endif
+		) {
 		hb_regmap_write(uio_info->module_id, VDSP_PASSWORD_OFFSET, UNLOCK_PASSWORD);
 		ret = vdsp_uio_stl_parse_ecc_err(stl_info, uio_info, 1);
 		hb_regmap_write(uio_info->module_id, VDSP_PASSWORD_OFFSET, LOCK_PASSWORD);

@@ -1190,23 +1190,6 @@ static int32_t deserializer_init(deserial_info_t *max96724_info)
 			return ret;
 		}
 	}
-
-	// swap data lane
-	setting_size = sizeof(max96724_swap_data_lane) / sizeof(uint32_t) / 2;
-	ret = vin_write_array(max96724_info->bus_num, max96724_info->deserial_addr,
-			      REG16_VAL8, setting_size, max96724_swap_data_lane);
-	if(ret < 0){
-		vin_err("max96724 swap data lane fail!!!\n");
-	}
-
-	// change to gmsl2
-	setting_size = sizeof(max96724_change_to_gmsl_mode2) / sizeof(uint32_t) / 2;
-	ret = vin_write_array(max96724_info->bus_num, max96724_info->deserial_addr,
-			      REG16_VAL8, setting_size, max96724_change_to_gmsl_mode2);
-	if(ret < 0){
-		vin_err("max96724 change to gmsl2 fail!!!\n");
-	}
-
 	return ret;
 }
 
@@ -1601,6 +1584,7 @@ int32_t test_lcrc_fault_inject(struct diag_node_info_s * node, int32_t inject)
 		if ((node->diag_info.t.reg.reg_mask & ((uint8_t)1 << i)) != 0) {
 			switch (i) {
 			case 3:
+			case 5:
 				sen = (sensor_info_t*)des_info->sensor_info[0];
 				if(sen == NULL)
 					sen = (sensor_info_t*)des_info->sensor_info[1];
@@ -2044,6 +2028,37 @@ static void video_lock_diag_init(deserial_info_t *max96724_info)
 	}
 }
 
+static int32_t tun_crc_fault_clear(struct diag_node_info_s * node)
+{
+	uint8_t i, j, num;
+	int32_t bus, dev, reg;
+	bus = node->diag_info.t.reg.reg_bus;
+	dev = node->diag_info.t.reg.reg_dev;
+
+	vin_i2c_read_retry(bus, dev, REG16_VAL8, MAX96724_MIPITX1_STATUS);
+
+	return 0;
+}
+
+static void video_tun_crc_diag_init(deserial_info_t *max96724_info, diag_node_info_t *parent_node)
+{
+	node_info_t sub_node_info;
+	(void)memset((void *)&sub_node_info, 0, sizeof(sub_node_info));
+	sub_node_info.mask = 0x20;  // bit5
+	sub_node_info.reg_addr = 0x8b1;  // tun crc
+	sub_node_info.subid = MAX96724_TUN_CRC_ERR;
+	sub_node_info.subevent_id = LINK_ALL_FLAG;
+	sub_node_info.subtype = DES_VID_PXL_CRC_ERR_0;
+	sub_node_info.fault_clear = tun_crc_fault_clear;
+	sub_node_info.cb_data = (void*)max96724_info;
+	sub_node_info.test_fault_inject = test_lcrc_fault_inject;	//inject fault use serial inject, same as lcrc
+	if (parent_node == NULL) {
+		node_init(max96724_info, sub_node_info);
+	} else {
+		sub_node_init(max96724_info, parent_node, sub_node_info);
+	}
+}
+
 int32_t max96724_diag_enable(deserial_info_t *max96724_info)
 {
 	int32_t ret = RET_OK;
@@ -2064,6 +2079,14 @@ int32_t max96724_diag_enable(deserial_info_t *max96724_info)
 	if (ret < 0)
 		vin_err("deserial%d %s init fail\n",
 			max96724_info->index, max96724_info->deserial_name);
+
+	if (max96724_info->deserial_attr & DES_ATTR_TUNNEL_ENABLE) {
+		pdata = max96724_tunnel_diag_cfg;
+		setting_size = sizeof(max96724_tunnel_diag_cfg)/sizeof(uint32_t)/2;
+		ret = vin_write_array(bus, deserial_addr, REG16_VAL8, setting_size, pdata);
+		if (ret < 0)
+			vin_err("deserial tunnel diag init fail!\n");
+	}
 
 	return ret;
 }
@@ -2107,6 +2130,10 @@ static int32_t deserializer_diag_nodes_init(deserial_info_t *max96724_info)
 			return ret;
 		}
 	}
+	/****************************reg poll*************************/
+	line_memory_diag_init(max96724_info);
+	video_lock_diag_init(max96724_info);
+
 	/****************************errb*************************/
 	gpio_index = ERRB_PIN(max96724_info);
 	entry_num = get_enrty_num_of_sen(max96724_info);
@@ -2132,11 +2159,15 @@ static int32_t deserializer_diag_nodes_init(deserial_info_t *max96724_info)
 		}
 	}
 
-	decode_diag_init(max96724_info, parent_node);
 	idle_word_diag_init(max96724_info, parent_node);
 	video_line_crc_diag_init(max96724_info, parent_node);
 	arq_max_rtra_diag_init(max96724_info, parent_node);
 	vid_pxl_crc_diag_init(max96724_info, parent_node);
+	decode_diag_init(max96724_info, parent_node);
+	if (max96724_info->deserial_attr & DES_ATTR_TUNNEL_ENABLE) {
+		video_tun_crc_diag_init(max96724_info, parent_node);
+	}
+
 	/****************************link lock*************************/
 	gpio_index = LOCK_PIN(max96724_info);
 	if (gpio_index > 0) {
@@ -2164,15 +2195,11 @@ static int32_t deserializer_diag_nodes_init(deserial_info_t *max96724_info)
 	linkc_lock_diag_init(max96724_info, parent_node1);
 	linkd_lock_diag_init(max96724_info, parent_node1);
 
-	/****************************reg poll*************************/
-	line_memory_diag_init(max96724_info);
-	video_lock_diag_init(max96724_info);
-
 #ifdef CAMERA_FRAMEWORK_HBN
 	if (max96724_info->poc_info == NULL)
 		max_poc_diag_init(max96724_info);
 #endif
-	vin_info("deserial%d %s diad init end\n",
+	vin_info("deserial%d %s diag init end\n",
 		max96724_info->index, max96724_info->deserial_name);
 	return ret;
 }

@@ -32,6 +32,10 @@ struct hobot_iommu_stl_map {
 	uint32_t fchm_id;
 	uint32_t err_code;
 	uint32_t event_id;
+	bool	 selfcheck;
 };
+
+int32_t hobot_iommu_stl_init(void);
+void hobot_iommu_stl_exit(void);
 
 #endif

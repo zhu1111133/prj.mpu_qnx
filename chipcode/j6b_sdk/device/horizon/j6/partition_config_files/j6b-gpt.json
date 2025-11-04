@@ -30,8 +30,7 @@
 	"boot": "boot_common",
 	"system": "system_common",
 	"basesystem": "basesystem_common",
-	"asw": "asw_common",
-	"bsw": "bsw_common",
+	"app": "app_common",
 	"ota": "ota_common",
 	"log": "log_common",
 	"userdata": "userdata_common"

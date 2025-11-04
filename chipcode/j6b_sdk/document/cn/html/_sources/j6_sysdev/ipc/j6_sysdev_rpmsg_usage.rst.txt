@@ -40,6 +40,7 @@ RPMSG注意事项
 -  地平线内部已经使用了dcore0_device_op和dcore0_acore_diag_errcode服务通道。
 -  用户可用的服务通道为dcore0_acore_heart、dcore0_rpmsg_bpu和dcore0_rpmsg_op服务通道。
 -  若应用对系统调度延时的波动比较敏感，可调整应用程序的调度策略为SCHED_FIFO。
+-  同一个服务通道，不支持多进程、多线程并发接收或发送。
 
 RPMSG调试方法
 --------------------

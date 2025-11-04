@@ -211,13 +211,13 @@ static int32_t hobot_ion_dma_copy(struct ion_client *client, int32_t dst_handle_
 	dst_buffer = dst_handle->buffer;
 
 	src_handle = ion_handle_get_by_id_nolock(client, src_handle_id);
-	if (IS_ERR(dst_handle)) {
+	if (IS_ERR(src_handle)) {
 		osal_mutex_unlock(&client->lock);
 		ion_handle_put(dst_handle);
 		(void)pr_err("%s: find ion dst handle failed [%ld].",
-				__func__, PTR_ERR(dst_handle));
+				__func__, PTR_ERR(src_handle));
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
-		return PTR_ERR(dst_handle);
+		return PTR_ERR(src_handle);
 	}
 	src_buffer = src_handle->buffer;
 	osal_mutex_unlock(&client->lock);

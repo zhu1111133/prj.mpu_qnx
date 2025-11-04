@@ -1,0 +1,560 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.devsusb/0.3.0.00600T202507302003L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1943",
+      "digestSHA512": "Vz0f3bPyKcfSZhGPgrmPzIcbghUyoXryKInIMSpiaP5gjlbTvzyCm00/fINXDTeUwQSAEiT6AZ0eORnpWu/+Iw=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.devsusb/0.3.0.00600T202507302003L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "2552",
+      "digestSHA512": "KEJCD/dvF5dznCVoGAh8TBC9/a34D8IxliqQExl4IBiR3ws6hUe48+yUWJvMb1lpw0d3Ibdqry+oRCkGDaQcoQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/mods-usb.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "761400",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ZPK8TuVMtkCmr6kevO8bGVsHFn56r3AV42lu4WtACIbA8VBrqY9yqgUw/JjJEQbxJYyaluM8QTjhveeENC9AuQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/mods-usb.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "151712",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "5xVw02J9p2RDZaRRBF2dUZvdP/MsGpWQjWkPdVln3xx6B5ML2RuXSDLrZ2HMlfR6uyMxkfp0M+wtAvC5kp9QRA==",
+      "buildID": "f7199e63a949d2764be75fa5b35829e5",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/mods-usb.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "763896",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Ej/aOZKUcXVbhUfywxhgqUe/WEpCe1nTXDNq8G9iloM7e36uhecEnnJDOs8PJ5AkKZUQ5bEcg3OARXzBQQVRsw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/mods-usb.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "154944",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "C9W/ztM8bs022DQPqePrCIc0iYGCFt4xaOxezw6FFJ0t0ZVuja8BNVa3WwOz+mUECow++0ZD3hPVqRlUZ8mr9g==",
+      "buildID": "2e3d555819bede5fef05d2ba4c378fe9",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/mods-usb-diag.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "805776",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "D6L2dbg5WrNYLFxlV2Z7/UCkUmHdGnY3xTbjB9LZgYYuit6F7laYOeAbwUIJBmtYyg+kiXKsI8f458sDNDgfKQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/mods-usb-diag.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "168248",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "wqGqphteNf9w1yWMG2rcKSvbRxZnSYhNb3fuKlx6v+gTEEj1TQnpEH33lu91dzRVdw0GEUKVmJgbKRKk2LS1uA==",
+      "buildID": "5563991efce5dd6866eae5452efe8f62",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/mods-usb-diag.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "823584",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "J5iHHdDY/GKyq8jIgeS/9xFV8TvC4tXNSz+/Q6MegBGCTZfOwx1QA0ho9gUho0mmx0Mm4jf3/8pz5e5CeMW7LA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/mods-usb-diag.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "175600",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "P3w3AAlDAUiAy0vyHND5emoCUVTkKT3q5S286tqJnqIUCCdLg2Se89YnaDkyYG/+LIIrbNFDb20m4U3AkIFQow==",
+      "buildID": "bc796574202bd8718bc25a4e281a0cd4",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-axe.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "193392",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "K1RMTOQ62KEx+C79xM920Ysya7PPRKEMZ+4wKrboL56N7rkyc+sGSlK2jyEUoQMm6SpWEPZE/Emks+N1TTVmNw=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-axe.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "41608",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "l8ankpM3cOCHYLFdy1wYB5WgXabgTrdqGtxwnJY9bR/bIvM2Zsi9+/C669F4iLiJ2nrggZts0zGKdFuF4L8mfg==",
+      "buildID": "83dc759d36b0550a329a948d1f2f63d1",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-axe.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "193848",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "JWWdOXOgtis6NztdTcQWtYve1V3UlxSzDfAA+6C+mIOjYKTC94kWxQVfPDgBYyotE+rlCdq5GATwlSCR9X8H7A=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-axe.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "42896",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ZgqEYnEZySMt7w0z2GrxOXiFu0l88moRVc0PiDcIbKVUGEo6OmMj8irVc/BHQwKhavCoahqG9aqLEVMIi0noDg==",
+      "buildID": "7b6f2c956edea67040e6e0c543b63b83",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-axe-diag.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "179704",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "1i8MS0v7QxNHuSIHzR8+uHnw9pOSTZrwe2mwZdRlxsiMTCexAdMYnelGjMuYkuVTZhEv26yRiTYQldQL/AvEQg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-axe-diag.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "41688",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "DQ2WHz4uQUQ697OnaxJGjbR0GBIxnkq9NW18NN8ey767lBLfv3O46W6GnvUPBBJw6sXlSSX2SFztpxUGew5aBg==",
+      "buildID": "e3a1ae83d622e63fd94b5bb55205f6bf",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-axe-diag.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "179536",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "0jp7sXdK6xeMBSfN03XkKTBA+GvOTGM+1DWNKXt8UNJlXgRZvCh7vm5Tf9npUehMnlsiBfT7d6bOmYSCDPe8rg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-axe-diag.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "42960",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "qtUi1B0wwfbyhdqZqesTIKlRJNRsnnuUvwXcIZiZdTVqR3fDfKndWvxzz/I0/wiB9wOM0z61isbeu4u90S88dQ==",
+      "buildID": "0d15c9421283ac60bcdce437d7aff049",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-axge.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "178176",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ir1Dsk1XLENACdS5p2GEE1I7/DwWm2E8AWZFi5NX1yAy29gOoT+9b7kCzVuHjNs6+GMZTyyJA/Ie4zgYMMzjng=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-axge.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "37360",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "cmqMfprrSRjSdei5u+WlqGRgdHDzN5hPFptK6Kul9qcKgFFjOG5kNF0UaHA2iMy+HC9iZZDuAWkKYeABllhPIQ==",
+      "buildID": "4064ffe5810beeb37842ec5aa6a2fdb4",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-axge.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "178024",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "gGOiVtWcCsyeSko3mv3gvb1xNWqqlXC+sNnc0BSgHbNPYyaMUDZjDua5W5YFnPPntl2IIlKEQDiTzv8aJrh33w=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-axge.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "38648",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "F0dm8z04F4sUxoeG2adOcCr9hSR7XHjlytNERyessMjjyh8ceyyQgXBg2qRLuhAzk32sLAmnobyvlrhtwch4xA==",
+      "buildID": "7ca2be220817a3ea7cbe47d45e26ed4a",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-axge-diag.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "175640",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "W1YPsRGE+7Q7JZevv1d5q6WU0DSZnQlecLat9kzsA3PZc0mrPnOORCmHRGt9jMMljz2+9DbdPvDMmhVMEMSJTA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-axge-diag.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "37488",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "lgCKjhInsy9Q/37DduO/AzvGtb/FjN1r2lW35hKg8Rh1iN4ihoHz+fuFfjq8H1P/JnOSELJGOfhTkfRhdZLLbw==",
+      "buildID": "16e89ea6710e095160ba73823fb12d9c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-axge-diag.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "175928",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "c244rx9QdvWOzKOVRrYWI8B+fiObwejEKcdTaZW7U70ogc7LouPpX9+TOngK2OsY4pvSnwZIf1M6pAzuEU93zg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-axge-diag.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "38752",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "FjU323BIKAVkZCBxxevTBvs4rjTureJT9R4e6AbLFOe8FNonX1AU32WlmX8JPBKAYFH+buqy7Pc0vKzFW0a2Og==",
+      "buildID": "64b87c3d691572e7cf06e9fce29ddf3d",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-cdce.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "188728",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "q5gP9dIQyIaljGo36LSmNYOycdWbtH+TMxdRURgsE1NA4ik8VS5oDl436viEDb4DjLWI/6l3RLA1UWLDWpvS1g=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-cdce.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "46808",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Q0+KLPhgeANmX4Nq32E6/ZfrHldz/MTAqiGdufrNYsT2ONwUOCejg9z9mRrgMbqSW7aI+tSurpC4Dfksv7j4EA==",
+      "buildID": "a526738cd830b853748d6b0af86b9f23",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-cdce.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "187112",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "x3GQxd99dCmvJpvLQGa2ZHQ/A1vIW2UOm07hKnb1xMH9t1whIqeJWiNX/HmudlX2WTPs4jD0F7THG5fgbI0pBA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-cdce.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "48192",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "25W3e8O6768EZrhmwvLulGi1zY3N5n86JX150OF02OdRFHWcWRmE2IJdaP8YvvAQeWjwseoGWyHy+SxlOfpGew==",
+      "buildID": "d135138ba86fb8dbb9eab02e03e08c91",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-cdce-diag.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "189800",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "bOy16XWs6S8GjiIDo4cftn8ZX3XoRmDCEjD802Kntjxw3bDRaA7QZmw3awoiMS+5oei/t80zLHDEsPvQ4PSNaA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-cdce-diag.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "46856",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "VAurFT+mM/C6tOJyKaAWDg4sqFnsLrezB2AJe8hr3I1LMVe8pPjenkrh+xx3gbIiyfWbulmZ9F30bvOEsuv4iQ==",
+      "buildID": "62224f5b59b653ed806921a92f5289cf",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-cdce-diag.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "188472",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "q67DEfE6CJHr6Y+vtYH1VU7yCX0Gw2v6mBhL/w9rLroqVz8jJ98/48DriX6hTJIIGqD/PoAUwYCgxWpCpOyHbw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-cdce-diag.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "48240",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "SrxIAgy+o5d1k8F8MfIDVnbwbaW9694Hufxi1XddcNm1FqT7fz9fnQzDyxE+1hI1QiRA3tVZyEjNo8jmVgnJDw==",
+      "buildID": "b1b1ede7279df4472b5849d5960f26f5",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-smsc.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "180080",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "8U7/YGt9DwrS+Ep6gl35AEOX9wYnmJ7szAf5q35BO3r+3c04XamTShEMTXlq+zI+vtKdksaYXjOk42jkHrThSw=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-smsc.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "41936",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "j0hJDsmLQFwd+MEM9tXawQTXraCuoReeBiK41my+WVZTAoakUY2y9N5LA/4YPBtfLjPsR9hX2Z13y2vkOQziQg==",
+      "buildID": "1d5d84d20bdb9a7288f0e669a3e4382d",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-smsc.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "179936",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "JdxkFgbiPzUhwSXV9dTtxNosaDAktRK2M1SgCaFMPd0I5qEjE9NtUkD4CnNt+mxI58BXVYEdD3VdkRRLnfW2Mg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-smsc.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "43160",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "yPE6PXPED50gGn8YkubAlgL/IrwdXNPJcP9MvMfsBPgiht1v3ufRkCyv3puI4pIRLt1wsdk42w5zeTzjxPpWTA==",
+      "buildID": "fb029f48bb221dce7fd7f76f82e9cdef",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-smsc-diag.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "183120",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "GJfXDkTZksW2AEKdY0iUEDj11v8R7vxVkrJb3zK66BeBPcce1T85CdB2teprsUvEBKuj/AbnjUashHNOZmG8GA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-smsc-diag.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "41976",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "QdIGrFM7aGcP4Il1jw1XsXHgq0jBqC5YElltWDFWjJflL7TsGPaMwOzRgj3tRFXtQsewbGjSn1ZymNuw8+drmA==",
+      "buildID": "9e57de474001e2a50304688064f4098a",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-smsc-diag.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "183384",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "gwjWliw0JZjQRu/gW1EoXvLRN2jWtoWORTTgCGJuIL/QNRcP+xQSZZ1e8SZClR3xBt5RhlMwo5zt8fNDUigojQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-smsc-diag.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "43208",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "r9cKJIgGWVAwVnRlxbF0gGl/eo/xukDRAkesh22+n0/BQpTmxfKm7hi5QXNIi808gG/sULFR0O64ApZOaT8O1g==",
+      "buildID": "5c7bf3d5f1a099ceacc0a660cdc2bbef",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-ure.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "231064",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "LUwfTeOiWNFFYp6YW3QTyMLkYuhyiDpr+biZ0Jn1r1Ax5X+FgPYdq+9LAgpuSmnv8VdVY1Z5iKu2FAGIQZAC7w=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-ure.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "54968",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "KeefqwgY276n2EFdEEE957gGjgruRVD+dYa6lUKtSaICMaLqt+gzuRLsrx93P7M71X8QPLL1BS0Iie/TJviQ0Q==",
+      "buildID": "f8d84a16430dc2501595640bdd1025c2",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-ure.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "230664",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "yybkMPzqWpWaTB4gONAFSlNGaQPkD6GTRYJO40BPeN/gcGUsCYtI6+HddwyuyJY0Lz0ToGMtfyNTLs7r6qfxdw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-ure.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "56264",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "KUQwPDp4f5KHipx/0agRgFpdTvynFxlStqNyKiSJy2w14wNWuAb0iQ8OvruX5MIyZMKnNq6lH7pP5Ag04fzSRw==",
+      "buildID": "a91b17182a306f6d2baf161825ae11b7",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-ure-diag.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "351256",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "5/zKyqT7EFs0MO+hbU5PKSuRa4DjkKl3JmYj719CPDzZIPlwxk49qE6itxL55Goo4gr8KEnsPDiLKXIBInokwg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-ure-diag.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "59104",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "CUECs9HiZVacniztmF73N+x2rSu34WfXA0yhRJ9JaigtQWgxMSbWg41hpzXUKwxckXWK0InRk+Tfa/ERujWmNw==",
+      "buildID": "de39e6102cdcec8dfb8d66cea02f9976",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-ure-diag.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "348856",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "NLNUjdVySwLKRbN9fyWhoMbWeh4pqA9jNFdMLqwSIfrbiftOKWNhCPx58Fols4VH2ThRCmOCUW4A5eXZbDtUAQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-ure-diag.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "60424",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "yMcfXwsGzeKbE38to/z314KtCtV636xIoLavXV7AgKonj/PolRa0MI5ImMXYjuxGn/bu3Hpn8Q4xQfikf6fwAg==",
+      "buildID": "5bf62f70b2e66b3482566a78ca83f71b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-urndis.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "158536",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "nLz1E/c1MNWrhWPjA/zXqRCL5znPjvtIAke0XOupG7EcZJNGRNMpjie6fMGlijQS1DyUr44FEb9MUnKZu3LDDg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-urndis.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "32064",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "qEGUJ+UJE/SGUNZodmm6rpWje5XM+e7jthrPN56pZwpaGHYtac9hJYdpHac9uhct/CR3dwzIqoWoeRZoIF9D1A==",
+      "buildID": "263c266962b82634b22b436ee7b98b24",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-urndis.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "161352",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "O6PxKKJiKyZKHT7uxV8t6tA5yTUuuEkMXUjR0gpI53rZu4z8ibJgLLYGIt2KhAlrCPuaiZeNbM6Q9kYGwCj0RA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-urndis.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "37536",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "T9ssGGlmOsj2iBgXCgrnG0QjCYOli1hDxI3hS7HU1xfhPXtWBpw9l4Nw7citiBAL0l5um1ADfk7HY1KYC5PUOg==",
+      "buildID": "f69dab0c351c9cbc61b1a3c311c958af",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-urndis-diag.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "163808",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "mk/Uc/7XL2lwasaPPAcirAyyHzsHgQmN8qzWqM0zXTvxJTYTy/PzmUy2w5gdD24i006nC1UagLia4ctMmR5ykQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-urndis-diag.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "36208",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "h3l5grjvpxNBQTVGsOoJ9vNKLwQGNrVKeYcG2bCbvCcsky7gZUZmBVNKbFlrRV6Jzl40DgzXkOv34pj3iOXHmw==",
+      "buildID": "f70e5eea20a9a0d24903263dbe641685",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-urndis-diag.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "163872",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "bt4n5HgNFHDajGu9JKHtliDLVXw2Nx0lECehKOK2eK2bs4qdyfi9bPSBKb8Ln17Y+3r0wCbrvIAlvOHJe+1ooA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-urndis-diag.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "37584",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "iCAxpRsSco2JaMDMMdAFgtMASsVwiRsRHidUx9i1h/uZP3E/rZNiGQa/a9CyAMYJDVopfa6Wi6dRpbvkyprPhg==",
+      "buildID": "f2ae30bd3ff787fba861d132fe932dfd",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.devsusb/0.3.0.00600T202507302003L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "3636",
+      "digestSHA512": "SwnoRtq0kQCJrKuweGzNrhugkZDYxRlB1MwwPN2UxUiCy56I4QTSscb45pVnpqP9Fcsc68aUJIWujnke7AJwSQ=="
+    }
+  ]
+}

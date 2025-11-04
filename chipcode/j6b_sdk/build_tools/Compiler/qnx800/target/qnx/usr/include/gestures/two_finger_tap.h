@@ -105,8 +105,3 @@ __END_DECLS
 #endif
 
 #endif /* TWO_FINGER_TAP_H_ */
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/hardware/branches/release/lib/input/gestures/public/gestures/two_finger_tap.h $ $Rev: 812267 $")
-#endif

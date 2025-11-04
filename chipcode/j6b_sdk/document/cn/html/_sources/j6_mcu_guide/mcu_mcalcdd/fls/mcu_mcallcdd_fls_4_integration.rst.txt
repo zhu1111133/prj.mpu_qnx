@@ -254,6 +254,33 @@ Example：如何配置setcor size为4k的操作。
 .. image:: media/image33.png
     :align: center
 
+
+
+Example：如何配置flash兼容。
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+如下图，使能 Fls Cfg Selectd By FlashId，mcu启动会通过读取 flash id，匹配对应flash & xspi参数；
+
+.. image:: media/fls_switchid.png
+    :align: center
+
+
+Example：如何配置 NoDqs Flash。
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+如下图，将DqsSel配置为 LPBK_DQS，即不使用外部flash Dqs，并将DqsDropEn是能去掉，将 UserDlyEn是能去掉 ，不在使用下方配置的RxDly。
+
+.. image:: media/nodqs.png
+    :align: center
+
+
+Example：如何配置 Qspi Flash。
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+如下图，将Current Proto 配置选择FLASH_PROTO_4_4_4。一般 Qspi flash只有read支持双边触发传输，如果flash read 支持双边触发传输，可以使能 Fls Only Read In Double Transfer Rate，并将对应ReadOpCode以及ReadDummy配置为和Dtr Read匹配的cmd & dummy。
+
+.. image:: media/qspi.png
+    :align: center
+
+
+
 配置注意事项
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Sector Size相关配置需要保持一致
@@ -352,6 +379,8 @@ Memmap
 |                                       | Variable      | End of above section.   |
 | FLS_STOP_SEC_VAR_INIT_UNSPECIFIED     |               |                         |
 +---------------------------------------+---------------+-------------------------+
+
+.. _section-fls-Multicore:
 
 多核支持
 ---------------------------------------------------------------------

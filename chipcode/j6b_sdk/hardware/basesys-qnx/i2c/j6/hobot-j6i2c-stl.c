@@ -2,7 +2,11 @@
 #include <hobot-j6i2c.h>
 #include <hobot-j6i2c-stl.h>
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 #define I2C_VERSION_ID 0x3230322A
+#else
+#define I2C_VERSION_ID 0x3230342A
+#endif
 void hobot_j6i2c_report_irq_mismatch(hobot_j6i2c_t *dev)
 {
 	uint8_t ret = 0;

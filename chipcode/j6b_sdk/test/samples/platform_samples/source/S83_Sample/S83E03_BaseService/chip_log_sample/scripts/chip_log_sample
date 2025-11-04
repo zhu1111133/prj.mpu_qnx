@@ -175,7 +175,7 @@ function get_bpu_load () {
 function get_temp () {
     local cur_temp
 
-    cur_temp=$(cat $TEMP_FILE |awk '/CMN_T1/' |awk '{print $5}')
+    cur_temp=$(cat $TEMP_FILE |grep 'CMN_PVTC1_T1' |awk '{print $5}')
     cur_temp=$(printf "%.2f" "$cur_temp")
     printf "CPU  Temp: cur:%s max:%s min:%s avg:%s\n" $cur_temp $cur_temp $cur_temp $cur_temp >> $path
 }
@@ -210,7 +210,7 @@ function main_loop () {
                 fi
         elif [ "$mode" == "production" ]; then
             # date "+%Y-%m-%d %H:%M:%S.%N"
-            cur_temp=$(cat $TEMP_FILE |awk '/CMN_T1/' |awk '{print $5}')
+            cur_temp=$(cat $TEMP_FILE |grep 'CMN_PVTC1_T1' |awk '{print $5}')
             # date "+%Y-%m-%d %H:%M:%S.%N"
             # echo "cur_sec_cnt $cur_sec_cnt"
             # echo "over_temp_thres_sec $over_temp_thres_sec"

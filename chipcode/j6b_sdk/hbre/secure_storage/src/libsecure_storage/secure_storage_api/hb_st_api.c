@@ -262,6 +262,7 @@ static int64_t get_seed(int32_t *seed)
 	}
 	close(fd);
 	//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+	//coverity[misra_c_2012_rule_15_3_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_03
 	goto err_exit;
 err_freeEngine:
 #ifdef CONFIG_OPENSSL_VERSION_1
@@ -987,6 +988,9 @@ int64_t hb_st_key_clear_all(void)
  * @NO{S21E05C02I}
  * @brief show key list 输出所有key信息
  *
+ * @param[in] key_list: key info list 输出key信息的位置
+ * @param[in] key_list_size: key_list size 输出key_list可用大小以及实际使用大小
+ *
  * @compatibility HW: J6
  *
  * @compatibility SW: 1.1.0
@@ -1306,6 +1310,9 @@ INOUT buffer 入参也是出参 ,将解密后的数据放到该buffer中 */
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int64_t hb_st_file_decrypt(unsigned char *buffer, size_t buflen, const hb_key_meta_data *file_data)
 {
 	hb_key_meta_data *temp_data;
@@ -1323,7 +1330,7 @@ int64_t hb_st_file_decrypt(unsigned char *buffer, size_t buflen, const hb_key_me
 	const char *algorithm_name = NULL;
 	const char *pro_name = "provider=libhsm_provider";
 	OSSL_LIB_CTX *libctx = NULL;
-	int pad = 0;
+	int pad = 1;
 
 	keyid = (key_serial_t)file_data->keyid;
 	temp_data = (hb_key_meta_data *)buffer;
@@ -1377,7 +1384,6 @@ int64_t hb_st_file_decrypt(unsigned char *buffer, size_t buflen, const hb_key_me
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit;
 	}
-	pad = (buflen % 16) == 0 ? 0 : 1;
 	if ((EVP_DecryptInit_ex2(evp_ctx, cipher, (unsigned char *)&keyid,
 		    (const uint8_t *)"1234567890123456", NULL) != 1) ||
 		(EVP_CIPHER_CTX_set_padding(evp_ctx, pad) != 1) ||
@@ -2751,6 +2757,9 @@ err_exit:
  * @design
  */
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_05
+//coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
+//coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_STMT_01
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int64_t hb_st_file_encrypt(hb_key_meta_data *file_data, unsigned char **buffer, size_t *buflen)
 {
 	hb_key_meta_data *filehead;
@@ -2770,7 +2779,7 @@ int64_t hb_st_file_encrypt(hb_key_meta_data *file_data, unsigned char **buffer, 
 	const char *algorithm_name = NULL;
 	const char *pro_name = "provider=libhsm_provider";
 	OSSL_LIB_CTX *libctx = NULL;
-	int pad = 0;
+	int pad = 1;
 
 	keyid = (key_serial_t)file_data->keyid;
 	/* 填充数据结构 */
@@ -2915,7 +2924,6 @@ int64_t hb_st_file_encrypt(hb_key_meta_data *file_data, unsigned char **buffer, 
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err_exit;
 	}
-	pad = (((int)sizeof(hb_key_meta_data) + (int)data_len + (int)digest_len) % 16) == 0 ? 0 : 1;
 	if ((EVP_EncryptInit_ex2(evp_ctx, cipher, (unsigned char *)&keyid,
 		    (const uint8_t *)"1234567890123456", NULL) != 1) ||
 		(EVP_CIPHER_CTX_set_padding(evp_ctx, pad) != 1) ||
