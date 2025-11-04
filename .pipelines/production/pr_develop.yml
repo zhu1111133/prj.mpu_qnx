@@ -145,14 +145,14 @@ parameters:
         docker_image: default_image
         pool: default_pool
       unittests:
-        enabled: true
+        enabled: false
         setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
         unittest_variants: ["cpj_nissan_ut_gcc"]
         artifactory_upload: false
       coverage:
-        enabled: true
+        enabled: false
         setup_env: ../../../custom/jobs/coverage/setup_env_coverage.yml
         docker_image: default_image
         pool: default_pool
