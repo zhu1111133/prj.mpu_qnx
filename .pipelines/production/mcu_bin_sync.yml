@@ -63,7 +63,7 @@ resources:
 
 stages:
   - stage: sync_mcu_bins
-    displayName: 'MCU bin sync'
+    displayName: 'MCU binaries sync'
     jobs:
       - job: sync_mcu
         displayName: 'Update develop branch with new MCU bins'
