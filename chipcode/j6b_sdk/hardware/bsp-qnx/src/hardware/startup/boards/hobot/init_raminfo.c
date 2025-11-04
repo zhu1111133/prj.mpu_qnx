@@ -87,6 +87,8 @@ static int board_fdt_reserved_prepare(void)
 		board_fdt_get_reserved(child, child_name, p_mem_rsv);
 	}
 
+	init_raminfo_fdt();
+
 	return 0;
 }
 

@@ -67,7 +67,7 @@ static s32 j6_cim_probe(struct platform_device *pdev)
 	cim->pdev = pdev;
 	mem_res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	if (mem_res == NULL) {
-		vio_err( "Failed to get io memory region(%p)", mem_res);
+		vio_err( "Failed to get io memory region(%pK)", mem_res);
 		osal_kfree(cim);
 		return -EBUSY;
 	}
@@ -77,13 +77,13 @@ static s32 j6_cim_probe(struct platform_device *pdev)
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 	cim->base_reg = (void __iomem *)mmap_device_io(resource_size(mem_res), mem_res->start);
 	if (cim->base_reg == NULL) {
-		vio_err( "Failed to remap io region(%p)", cim->base_reg);
+		vio_err( "Failed to remap io region(%pK)", cim->base_reg);
 		return -ENOMEM;
 	}
 
 #ifdef CIM_DEBUG
 	cim->base_reg = devm_kzalloc(&pdev->dev, 0x20000, GFP_KERNEL);
-	vio_err("fake reg addr %p\n", cim->base_reg);
+	vio_err("fake reg addr %pK\n", cim->base_reg);
 #endif
 
 	dnode = dev->of_node;

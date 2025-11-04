@@ -34,7 +34,7 @@ Lowlevel接口
 Highlevel接口
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-这些是用于用户调用的 API 实现文件，基于AUTOSAR 4.4.0的SWS标准规范，每一个Wdg的instance需要一份独立代码文件：
+这些是用于用户调用的 API 实现文件，基于AUTOSAR 4.4.0的SWS标准规范，每一个WDG的instance需要一份独立代码文件：
 
 - McalCdd\\Wdg\\src\\Wdg0.c
 - McalCdd\\Wdg\\src\\Wdg1.c
@@ -70,7 +70,7 @@ gen目录名称会根据实际调整
 
 描述
 ---------------------------------------------------------------------
-Wdg驱动提供符合AUTOSAR标准的API接口和配置数据类型，同时，也会调用lowlevel driver提供的接口实现对WDG的操作。Wdg STL服务于功能安全需求，为Safetylib提供Fusa接口。
+WDG驱动提供符合AUTOSAR标准的API接口和配置数据类型，同时，也会调用lowlevel driver提供的接口实现对WDG的操作。WDG STL服务于功能安全需求，为Safetylib提供Fusa接口。
 
 .. image:: media/image1.png
     :align: center

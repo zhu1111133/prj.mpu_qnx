@@ -339,6 +339,7 @@ struct j6_vin_node_dev {
 	 */
 	u32 flag[VIN_CTX_MAXIMUM];  //ctx_id 全局变量，输入和输出chn都需要的一些配置
 	struct j6_cim_dev *cim_dev;
+	osal_mutex_t attch_mlock;
 
 };
 

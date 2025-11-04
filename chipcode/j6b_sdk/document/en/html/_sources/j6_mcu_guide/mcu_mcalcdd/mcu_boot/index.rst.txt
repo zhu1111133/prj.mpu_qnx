@@ -14,3 +14,4 @@ MCU Boot User Manual
    ./mcu_mcalcdd_mcu_boot_api_guide_en.rst
    ./mcu_mcalcdd_mcu_boot_recovery_en.rst
    ./mcu_mcalcdd_mcu_boot_gpio_en.rst
+   ./mcu_mcalcdd_mcu_boot_hscp_en.rst

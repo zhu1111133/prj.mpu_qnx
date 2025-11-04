@@ -1687,6 +1687,39 @@ extern int32_t	debug_reg_dump;
 #define TX_SPEED100_CLK		25000000UL	/* 25MHz */
 #define TX_SPEED10_CLK		2500000UL	/* 2.5MHz */
 
+
+/* safety */
+#define ETH_BUS_CLK			500000000UL
+#define BIT(x) (1 << (x))
+#define TSOEE				BIT(4)
+#define MRXPEE				BIT(3)
+#define MESTEE				BIT(2)
+#define MRXEE				BIT(1)
+#define MTXEE				BIT(0)
+#define MCSIS				BIT(31)
+#define MEUIS				BIT(1)
+#define MECIS				BIT(0)
+#define RPCEIE				BIT(12)
+#define ECEIE				BIT(8)
+#define RXCEIE				BIT(4)
+#define TXCEIE				BIT(0)
+#define TCEIE				BIT(0)
+
+#define EPSI				BIT(2)
+#define OPE				BIT(1)
+#define EDPP				BIT(0)
+
+#define PRTYEN				BIT(1)
+#define TMOUTEN				BIT(0)
+
+
+#define MAC_FSM_ACT_TIMER		0x0000014c
+#define NTMRMD_64MS			4U
+#define NTMRMD(x) (((x)&0xfU) << 16U)
+#define TMR(x) ((x)&0x3ffU)
+
+
+
 /* S32G fccu */
 #define S32G_PERIPH_PLL_MEM_LEN		0x100
 #define S32G_PERIPH_PLL_BASE 0x4003c000
@@ -1790,6 +1823,8 @@ extern int32_t	debug_reg_dump;
 #define PLL_PHI7		7
 
 #define	FXOSC_CLOCK		40000000	/* 40 MHz */
+
+#define J6_PTP_CLK		250000000  /* 250 MHz */
 
 struct dwceqos_mmc_counters {
 	uint32_t tx_octet_count_gb;

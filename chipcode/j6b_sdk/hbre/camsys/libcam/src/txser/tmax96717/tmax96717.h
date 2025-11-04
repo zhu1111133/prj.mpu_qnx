@@ -49,7 +49,6 @@ typedef struct emode_data_s {
 #define MAX96717_ATTR_FORCE_CSI_ENABLE(ti)	MAX96717_ATTR_BIT_IS_ENABLE(ti, 9U)
 #define MAX96717_ATTR_PERF_ENABLE(ti)		MAX96717_ATTR_BIT_IS_ENABLE(ti, 10U)
 #define MAX96717_ATTR_MIPI_RESET_DISABLE(ti)	MAX96717_ATTR_BIT_IS_ENABLE(ti, 11U)
-#define MAX96717_ATTR_LANE_SWAP_ENABLE(ti)	MAX96717_ATTR_BIT_IS_ENABLE(ti, 12U)
 #define MAX96717_ATTR_INIT_ADDR(ti)		((ti->txser_attr >> 24) & 0x7F)
 
 #define INVALID_DEV_ADDR	(0xFF)
@@ -180,11 +179,6 @@ uint8_t max96717_cc_link_speed_setting[] = {
 
 uint8_t max96717_mipi_lane_mode_setting[] = {
 	0x04, 0x80, 0x03, 0x31, 0x33,		// MIPI Lane Mode .
-};
-
-uint8_t max96717_LANE_SWAP_init_setting[] = {
-	0x04, 0x80, 0x03, 0x33, 0x01,
-	0x04, 0x80, 0x03, 0x35, 0x03,
 };
 
 uint8_t max96717_indepent_vs_setting[] = {

@@ -23,10 +23,10 @@ File List
 - McalCdd\\Port\\src\\Port.c
 - McalCdd\\Port\\src\\Port_Lld.c
 - McalCdd\\Port\\src\\Port_Private.c
-- McalCdd\\Common\\Register\\Port_Register.h
-- Config\\McalCdd\\gen\\inc\\Port_Cfg.h
-- Config\\McalCdd\\gen\\inc\\Port_PBcfg.h
-- Config\\McalCdd\\gen\\inc\\Port_PBcfg.c
+- McalCdd\\Common\\Register\\inc\\Port_Register.h
+- Config\\McalCdd\\gen\\Port\\inc\\Port_Cfg.h
+- Config\\McalCdd\\gen\\Port\\inc\\Port_PBcfg.h
+- Config\\McalCdd\\gen\\Port\\inc\\Port_PBcfg.c
 
 The name of the "gen" directory will be adjusted according to the actual situation
 

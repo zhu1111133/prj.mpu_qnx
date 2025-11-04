@@ -10,7 +10,7 @@ SRC_PATH=$PWD
 
 function mk_fpt
 {
-	cp ${SRC_PATH}/fastboot_tools/*.sh ${PRODUCT_IMAGE_DIR}/
+	cpfiles ${SRC_PATH}/fastboot_tools/flash_all.sh ${PRODUCT_IMAGE_DIR}/
 	if [ ! -d "${PRODUCT_IMAGE_DIR}/provision_tool" ]; then
 		mkdir ${PRODUCT_IMAGE_DIR}/provision_tool
 	fi
@@ -27,11 +27,8 @@ function all
 
 function clean
 {
-	if [ -e "${PRODUCT_IMAGE_DIR}/*.sh" ]; then
-		rm -rf ${PRODUCT_IMAGE_DIR}/*.sh
-	fi
-	if [ -e "${PRODUCT_IMAGE_DIR}/intrinsic_calib.bin" ]; then
-	    rm -rf ${PRODUCT_IMAGE_DIR}/intrinsic_calib.bin
+	if [ -e "${PRODUCT_IMAGE_DIR}/flash_all.sh" ]; then
+		rm -rf ${PRODUCT_IMAGE_DIR}/flash_all.sh
 	fi
 }
 

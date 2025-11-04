@@ -179,6 +179,7 @@ static int get_recv_softirq(uint8_t *ipcmbase, struct hb_pl320_dev *mbox_pm,
 				recv_mbox_id, mchan->rx_data[NUM_DATA - 1]);
 			(void)stl_ret;
 #ifdef MBOX_FUSA_STL
+#if 0 //J6PSOLUTIO-1344
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			stl_ret = diag_send_event_software(mbox_pm->fusa_module_id, EventId_CheckErr,
 						NCF_LEVEL, EventStaFail);
@@ -186,6 +187,7 @@ static int get_recv_softirq(uint8_t *ipcmbase, struct hb_pl320_dev *mbox_pm,
 				mbox_err("mbox channel consistency checking diag report error, irq chan is %d\n",
 					recv_mbox_id);
 			}
+#endif
 #endif
 			return -EFAULT;
 		}
@@ -981,7 +983,6 @@ static int32_t hb_pl320_suspend(struct device *dev)
 	int32_t err = 0;
 	uint32_t offset = 0u;
 	struct mbox_chan_cfg *mchan;
-	uint32_t t = WAIT_SUSPEND_TIME;
 
 	if (IS_ERR_OR_NULL((void*)mbox_pm)) {
 		mbox_err("Invalid dev, mbox_pm is invlaid or null\n");
@@ -1016,21 +1017,6 @@ static int32_t hb_pl320_suspend(struct device *dev)
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 		mchan = (struct mbox_chan_cfg *)mbox_pm->mbox->chan[i + offset].con_priv;
 		disable_irq(mchan->irq);
-	}
-
-	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
-	while ((t--) && (atomic_read(&mbox_pm->refcnt) != 0)) {
-		msleep(1);
-	}
-
-	if (atomic_read(&mbox_pm->refcnt) != 0) {
-		mbox_err("hb_pl320 refcnt is %d\n", atomic_read(&mbox_pm->refcnt));
-		for (uint8_t i = 0u; i < mbox_pm->mbox->num_mbox_chan; i++) {
-			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
-			mchan = (struct mbox_chan_cfg *)mbox_pm->mbox->chan[i + offset].con_priv;
-			enable_irq(mchan->irq);
-		}
-		return -EBUSY;
 	}
 
 	if (mbox_pm->mbox->ipcm_id < (uint32_t)BPU_IPCM0) {

@@ -29,12 +29,22 @@ function mk_fpt
 	cp ${TARGET_DEPLOY_DIR}/fpt/${FLASH_MODEL}/hscp_se_a.pkg ${TARGET_DEPLOY_DIR}/fpt/hscp_se.pkg
 	mkdir -p ${TARGET_DEPLOY_DIR}/ivf
 	cp ${TARGET_DEPLOY_DIR}/fpt/ivf_se.pkg  ${TARGET_DEPLOY_DIR}/ivf/
+	cp ${TARGET_DEPLOY_DIR}/fpt/ivf_se_L0.pkg  ${TARGET_DEPLOY_DIR}/ivf/
 	cp ${TARGET_DEPLOY_DIR}/fpt/ivf_nose.pkg ${TARGET_DEPLOY_DIR}/ivf/
 
 	cd fpt
 	./gen_fpt.py -f ./fips/fpt_nose.json
 	./gen_fpt.py -f ./fips/fpt.json
 	./gen_fpt.py -f ./fips/fpt_L0.json
+	cd -
+
+	cd ${SRC_HBBIN_DIR}/fpt/hpack/
+	./hpack -f ./xml/j6b/j6b_file_info.xml -a 0 -s 1 -p 0 -k 0 -n -g ${TARGET_DEPLOY_DIR}/fpt/fpt.bin
+	KEY_PATH=${PART_CRYPT_KEY_PATH}/hpack/keys/
+	mv $KEY_PATH/efusekey/efuse_hck.key $KEY_PATH/efusekey/efuse_hck.key.old
+	dd if=/dev/zero of=$KEY_PATH/efusekey/efuse_hck.key bs=1 count=16 2>&1
+	./hpack -f ./xml/j6b/j6b_file_info.xml -a 0 -s 1 -p 0 -k 0 -n -g ${TARGET_DEPLOY_DIR}/fpt/fpt_L0.bin
+	mv $KEY_PATH/efusekey/efuse_hck.key.old $KEY_PATH/efusekey/efuse_hck.key
 	cd -
 }
 
@@ -122,11 +132,6 @@ function mk_r52stl
 	cpfiles ${SRC_HBBIN_DIR}/r52stl/ ${TARGET_DEPLOY_DIR}/
 }
 
-function mk_power_consumption_benchmark
-{
-	${SRC_HBBIN_DIR}/power_consumption_benchmark/build.sh
-}
-
 function mk_static_indicator_benchmark
 {
 	${SRC_HBBIN_DIR}/static_indicator_benchmark/build.sh
@@ -150,7 +155,6 @@ function all
 	mk_misc
 	mk_scp
 	mk_r52stl
-	mk_power_consumption_benchmark
 	mk_static_indicator_benchmark
 	mk_qnxdtb
 }
@@ -186,9 +190,6 @@ function clean
 	fi
 	if [ -d "${TARGET_DEPLOY_DIR}/r52stl/" ]; then
 		rm -rf ${TARGET_DEPLOY_DIR}/r52stl/
-	fi
-	if [ -d "$TARGET_PRODUCT_DIR/tools" ]; then
-		rm -rf $TARGET_PRODUCT_DIR/tools/power_consumption_benchmark_tool*
 	fi
 	if [ -d "$TARGET_PRODUCT_DIR/tools" ]; then
 		rm -rf $TARGET_PRODUCT_DIR/tools/static_indicator_benchmark_tool*

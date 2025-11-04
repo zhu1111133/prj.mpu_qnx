@@ -525,7 +525,7 @@ static int32_t hobot_mipi_host_probe_iomem_init(struct platform_device *pdev, st
 			}
 #endif
 	}
-	mipi_info(&hdev->osdev, "port[%d]iomem(%#x) = %px, phy_iomem(%#x) = %px\n",
+	mipi_info(&hdev->osdev, "port[%d]iomem(%#x) = %pK, phy_iomem(%#x) = %pK\n",
 		hdev->port, (uint32_t)host->reg.base, host->iomem, host->phy_reg.base, host->phy_iomem);
 
 	return ret;

@@ -77,6 +77,10 @@ static struct mipi_csi_tx_stl_priv_s g_mipi_tx_stl[MAX_MIPI_TX] = {0, };
 #define FRM_ID_PARITY_ENABLE				(0x00000010)
 #define IDI_DCLS_ENABLE					(0x00000004)
 #define IPI_DCLS_ENABLE					(0x00000001)
+#define DPI2IDI_DCLS_ENABLE				(0x00000001)
+#define IDIMEM_ODD_PARITY_ENABLE			(0x00002000)
+#define IDIMEM_EVN_PARITY_ENABLE			(0x00008000)
+#define DPI2IDI_PARITY_ENABLE				(0x00000100)
 #define IDE_MIPI_TX_FUSA_MASK				(0x7FC000)
 #define IDE_MIPI_TX_DIAG_INT_MASK			(0x400000)
 #define MIPI_DEV_INT_WAIT_MS				(100)
@@ -137,7 +141,9 @@ static const struct mipi_csi_tx_error_item_s phy_interface_fault_items[] = {
 static const struct mipi_csi_tx_error_item_s pkt_interface_fault_items[] = {
 	MIPI_CSI_TX_ERR_I(0x1, EventId_IntMisinfoErr, "reg_parity_err"),
 	MIPI_CSI_TX_ERR_I(0x10, EventId_IntMisinfoErr, "chn_sel_duplicate_err"),
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	MIPI_CSI_TX_ERR_I(0x20, EventId_IntMisinfoErr, "idi_ipi_ctrl_reg_parity_err"),
+#endif
 };
 
 static const struct mipi_csi_tx_error_item_s reg_bank_fault_items[] = {
@@ -281,7 +287,7 @@ static const struct mipi_csi_tx_error_item_s ipi_protocol_fault_items[] = {
 static const struct mipi_csi_tx_error_item_s vpg_protocol_fault_items[] = {
 	MIPI_CSI_TX_ERR_I(0x1, EventId_IntMisinfoErr, "vpg_pkt_lost"),
 };
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 static const struct mipi_csi_tx_error_item_s idi_raddr_parity_fault_items[] = {
 	MIPI_CSI_TX_ERR_I(IDI_MEM_RADDR_PARITY_ENABLE, EventId_IntMisinfoErr, "idi_raddr_parity_err"),
 };
@@ -297,6 +303,7 @@ static const struct mipi_csi_tx_error_item_s ipi_raddr_parity_fault_items[] = {
 static const struct mipi_csi_tx_error_item_s ipi_waddr_parity_fault_items[] = {
 	MIPI_CSI_TX_ERR_I(IPI_MEM_WADDR_PARITY_ENABLE, EventId_IntMisinfoErr, "ipi_waddr_parity_err"),
 };
+#endif
 
 static const struct mipi_csi_tx_error_item_s apb_parity_fault_items[] = {
 	MIPI_CSI_TX_ERR_I(APB_OUT_PARITY_ENABLE, EventId_IntMisinfoErr, "apb_parity_err"),
@@ -310,6 +317,7 @@ static const struct mipi_csi_tx_error_item_s frmid_parity_fault_items[] = {
 	MIPI_CSI_TX_ERR_I(FRM_ID_PARITY_ENABLE, EventId_IntMisinfoErr, "frmid_parity_err"),
 };
 
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 static const struct mipi_csi_tx_error_item_s idi_dcls_fault_items[] = {
 	MIPI_CSI_TX_ERR_I(IDI_DCLS_ENABLE, EventId_IntMisinfoErr, "idi_dcls_err"),
 };
@@ -317,6 +325,25 @@ static const struct mipi_csi_tx_error_item_s idi_dcls_fault_items[] = {
 static const struct mipi_csi_tx_error_item_s ipi_dcls_fault_items[] = {
 	MIPI_CSI_TX_ERR_I(IPI_DCLS_ENABLE, EventId_IntMisinfoErr, "ipi_dcls_err"),
 };
+#endif
+
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+static const struct mipi_csi_tx_error_item_s dpi2idi_dcls_fault_items[] = {
+	MIPI_CSI_TX_ERR_I(DPI2IDI_DCLS_ENABLE, EventId_IntMisinfoErr, "dpi2idi_dcls_err"),
+};
+
+static const struct mipi_csi_tx_error_item_s idimem_odd_parity_fault_items[] = {
+	MIPI_CSI_TX_ERR_I(IDIMEM_ODD_PARITY_ENABLE, EventId_IntMisinfoErr, "idimem_odd_parity"),
+};
+
+static const struct mipi_csi_tx_error_item_s idimem_evn_parity_fault_items[] = {
+	MIPI_CSI_TX_ERR_I(IDIMEM_EVN_PARITY_ENABLE, EventId_IntMisinfoErr, "idimem_evn_parity"),
+};
+
+static const struct mipi_csi_tx_error_item_s dpi2idi_parity_fault_items[] = {
+	MIPI_CSI_TX_ERR_I(DPI2IDI_PARITY_ENABLE, EventId_IntMisinfoErr, "dpi2idi_parity"),
+};
+#endif
 
 static const struct mipi_csi_tx_error_source_s diag_interrupt_source[] = {
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -382,6 +409,7 @@ static const struct mipi_csi_tx_error_source_s diag_fault0_source[] = {
 		MIPI_CSI_DEV_R_FORCE_IDI_FIFOCTRL_AP_STATUS, \
 		MIPI_CSI_DEV_R_IDI_FIFOCTRL_AP_STATUS, \
 	 	&idi_fifoctrl_reg_fault_items, ARRAY_SIZE(idi_fifoctrl_reg_fault_items)),
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	MIPI_CSI_TX_ERR_SOURCE(9, "ipi_register_fault", \
 		MIPI_CSI_DEV_R_MASK_N_IPI_AP_STATUS, \
@@ -394,6 +422,7 @@ static const struct mipi_csi_tx_error_source_s diag_fault0_source[] = {
 		MIPI_CSI_DEV_R_FORCE_IPI_FIFOCTRL_AP_STATUS, \
 		MIPI_CSI_DEV_R_IPI_FIFOCTRL_AP_STATUS, \
 	 	&ipi_fifoctrl_reg_fault_items, ARRAY_SIZE(ipi_fifoctrl_reg_fault_items)),
+#endif
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	MIPI_CSI_TX_ERR_SOURCE(11, "sync_register_fault", \
@@ -424,12 +453,14 @@ static const struct mipi_csi_tx_error_source_s diag_fault1_source[] = {
 		MIPI_CSI_DEV_R_FORCE_IDI_FIFOCTRL_AP_STATUS, \
 		MIPI_CSI_DEV_R_IDI_FIFOCTRL_AP_STATUS, \
 	 	&idi_fifo_ctrl_ecc_cf_items, ARRAY_SIZE(idi_fifo_ctrl_ecc_cf_items)),
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	MIPI_CSI_TX_ERR_SOURCE(1, "ipi_fifo_ctrl_ecc_cf", \
 		MIPI_CSI_DEV_R_MASK_N_IPI_FIFOCTRL_AP_STATUS, \
 		MIPI_CSI_DEV_R_FORCE_IPI_FIFOCTRL_AP_STATUS, \
 		MIPI_CSI_DEV_R_IPI_FIFOCTRL_AP_STATUS, \
 	 	&ipi_fifo_ctrl_ecc_cf_items, ARRAY_SIZE(ipi_fifo_ctrl_ecc_cf_items)),
+#endif
 };
 
 static const struct mipi_csi_tx_error_source_s diag_fault2_source[] = {
@@ -439,12 +470,14 @@ static const struct mipi_csi_tx_error_source_s diag_fault2_source[] = {
 		MIPI_CSI_DEV_R_FORCE_IDI_FIFOCTRL_AP_STATUS, \
 		MIPI_CSI_DEV_R_IDI_FIFOCTRL_AP_STATUS, \
 	 	&idi_fifo_ctrl_ecc_ncf_items, ARRAY_SIZE(idi_fifo_ctrl_ecc_ncf_items)),
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	MIPI_CSI_TX_ERR_SOURCE(1, "ipi_fifo_ctrl_ecc_ncf", \
 		MIPI_CSI_DEV_R_MASK_N_IPI_FIFOCTRL_AP_STATUS, \
 		MIPI_CSI_DEV_R_FORCE_IPI_FIFOCTRL_AP_STATUS, \
 		MIPI_CSI_DEV_R_IPI_FIFOCTRL_AP_STATUS, \
 	 	&ipi_fifo_ctrl_ecc_ncf_items, ARRAY_SIZE(ipi_fifo_ctrl_ecc_ncf_items)),
+#endif
 };
 
 static const struct mipi_csi_tx_error_source_s diag_fault3_source[] = {
@@ -463,12 +496,14 @@ static const struct mipi_csi_tx_error_source_s diag_fault4_source[] = {
 		MIPI_CSI_DEV_R_FORCE_IDI_AP_STATUS, \
 		MIPI_CSI_DEV_R_IDI_AP_STATUS, \
 	 	&idi_input_parity_fault_items, ARRAY_SIZE(idi_input_parity_fault_items)),
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	MIPI_CSI_TX_ERR_SOURCE(1, "ipi_input_parity", \
 		MIPI_CSI_DEV_R_MASK_N_IPI_AP_STATUS, \
 		MIPI_CSI_DEV_R_FORCE_IPI_AP_STATUS, \
 		MIPI_CSI_DEV_R_IPI_AP_STATUS, \
 	 	&ipi_input_parity_fault_items, ARRAY_SIZE(ipi_input_parity_fault_items)),
+#endif
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	MIPI_CSI_TX_ERR_SOURCE(2, "apb_input_parity", \
 		MIPI_CSI_DEV_R_MASK_N_AMBAAPBINTF_AP_STATUS, \
@@ -511,12 +546,14 @@ static const struct mipi_csi_tx_error_source_s diag_fault7_source[] = {
 		MIPI_CSI_DEV_R_INT_FORCE_FAP_IDI, \
 		MIPI_CSI_DEV_R_INT_ST_FAP_IDI, \
 	 	&idi_protocol_fault_items, ARRAY_SIZE(idi_protocol_fault_items)),
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	MIPI_CSI_TX_ERR_SOURCE(0, "ipi_protocol_fault", \
 		MIPI_CSI_DEV_R_INT_MASK_N_FAP_IPI, \
 		MIPI_CSI_DEV_R_INT_FORCE_FAP_IPI, \
 		MIPI_CSI_DEV_R_INT_ST_FAP_IPI, \
 	 	&ipi_protocol_fault_items, ARRAY_SIZE(ipi_protocol_fault_items)),
+#endif
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	MIPI_CSI_TX_ERR_SOURCE(0, "vpg_protocol_fault", \
 		MIPI_CSI_DEV_R_INT_MASK_N_FAP_VPG, \
@@ -524,7 +561,7 @@ static const struct mipi_csi_tx_error_source_s diag_fault7_source[] = {
 		MIPI_CSI_DEV_R_INT_ST_FAP_VPG, \
 	 	&vpg_protocol_fault_items, ARRAY_SIZE(vpg_protocol_fault_items)),
 };
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 static const struct mipi_csi_tx_error_source_s tx0_idi_mem_raddr_source[] = {
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	MIPI_CSI_TX_ERR_SOURCE(0, "idi_mem_raddr_parity", \
@@ -560,6 +597,7 @@ static const struct mipi_csi_tx_error_source_s tx0_ipi_mem_waddr_source[] = {
 		IDE_R_MISSIONINTSTATUS1, \
 	 	&ipi_waddr_parity_fault_items, ARRAY_SIZE(ipi_waddr_parity_fault_items)),
 };
+#endif
 
 static const struct mipi_csi_tx_error_source_s tx0_apb_parity_source[] = {
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -587,7 +625,7 @@ static const struct mipi_csi_tx_error_source_s tx0_frm_id_parity_source[] = {
 		IDE_R_MISSIONINTSTATUS1, \
 	 	&frmid_parity_fault_items, ARRAY_SIZE(frmid_parity_fault_items)),
 };
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 static const struct mipi_csi_tx_error_source_s tx0_dpi2ipi_idi_dcls_source[] = {
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	MIPI_CSI_TX_ERR_SOURCE(0, "dpi2ipi_idi_dcls",
@@ -686,6 +724,45 @@ static const struct mipi_csi_tx_error_source_s tx1_dpi2ipi_ipi_dcls_source[] = {
 			IDE_R_MISSIONINTSTATUS2,
 			&ipi_dcls_fault_items, ARRAY_SIZE(ipi_dcls_fault_items)),
 };
+#endif
+
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+static const struct mipi_csi_tx_error_source_s tx0_dpi2idi_dcls_source[] = {
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	MIPI_CSI_TX_ERR_SOURCE(0, "dpi2idi_dcls",
+			IDE_R_MISSIONINTMASK1,
+			IDE_R_MISSIONINTSTATUSSET1,
+			IDE_R_MISSIONINTSTATUS1,
+			&dpi2idi_dcls_fault_items, ARRAY_SIZE(dpi2idi_dcls_fault_items)),
+};
+
+static const struct mipi_csi_tx_error_source_s tx0_idimem_odd_parity_source[] = {
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	MIPI_CSI_TX_ERR_SOURCE(0, "idimem_odd_parity",
+			IDE_R_MISSIONINTMASK1,
+			IDE_R_MISSIONINTSTATUSSET1,
+			IDE_R_MISSIONINTSTATUS1,
+			&idimem_odd_parity_fault_items, ARRAY_SIZE(idimem_odd_parity_fault_items)),
+};
+
+static const struct mipi_csi_tx_error_source_s tx0_idimem_evn_parity_source[] = {
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	MIPI_CSI_TX_ERR_SOURCE(0, "idimem_evn_parity",
+			IDE_R_MISSIONINTMASK1,
+			IDE_R_MISSIONINTSTATUSSET1,
+			IDE_R_MISSIONINTSTATUS1,
+			&idimem_evn_parity_fault_items, ARRAY_SIZE(idimem_evn_parity_fault_items)),
+};
+
+static const struct mipi_csi_tx_error_source_s tx0_dpi2idi_parity_source[] = {
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	MIPI_CSI_TX_ERR_SOURCE(0, "dpi2idi_parity",
+			IDE_R_MISSIONINTMASK1,
+			IDE_R_MISSIONINTSTATUSSET1,
+			IDE_R_MISSIONINTSTATUS1,
+			&dpi2idi_parity_fault_items, ARRAY_SIZE(dpi2idi_parity_fault_items)),
+};
+#endif
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct mipi_csi_tx_error_desp_s mipi_csi_tx0_error_table[] = {
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -786,7 +863,7 @@ static struct mipi_csi_tx_error_desp_s mipi_csi_tx0_error_table[] = {
 			diag_int_fault_inject_cb, \
 			diag_int_fault_clear_cb, \
 			NULL),
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	MIPI_CSI_TX_ERR_D(CSI_TX_IDI_RMEM_PARITY, 1, \
 			"mipi_csi_tx0_idi_mem_raddr_parity", \
@@ -830,7 +907,40 @@ static struct mipi_csi_tx_error_desp_s mipi_csi_tx0_error_table[] = {
 			tx_wrapper_csi_inject_cb, \
 			tx_wrapper_csi_fault_clear_cb, \
 			NULL),
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	MIPI_CSI_TX_ERR_D(CSI_TX_DPI2IDI_DCLS, 1, \
+			"mipi_csi_tx0_dpi2idi_dcls", \
+			MIPI_CSI_TX0_DIAG_DPI2IDI_DCLS_ERRCODE, \
+			NCF_LEVEL, \
+			ARRAY_SIZE(tx0_dpi2idi_dcls_source), &tx0_dpi2idi_dcls_source, \
+			tx_wrapper_csi_fault_parse_cb, \
+			tx_wrapper_csi_inject_cb, \
+			tx_wrapper_csi_fault_clear_cb, \
+			NULL),
 
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	MIPI_CSI_TX_ERR_D(CSI_TX_IDIMEM_ODD_PARITY, 1, \
+			"mipi_csi_tx0_idimem_odd_parity", \
+			MIPI_CSI_TX0_DIAG_IDIMEM_ODDPARITY_ERRCODE, \
+			NCF_LEVEL, \
+			ARRAY_SIZE(tx0_idimem_odd_parity_source), &tx0_idimem_odd_parity_source, \
+			tx_wrapper_csi_fault_parse_cb, \
+			tx_wrapper_csi_inject_cb, \
+			tx_wrapper_csi_fault_clear_cb, \
+			NULL),
+
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	MIPI_CSI_TX_ERR_D(CSI_TX_IDIMEM_EVN_PARITY, 1, \
+			"mipi_csi_tx0_idimem_evn_parity", \
+			MIPI_CSI_TX0_DIAG_IDIMEM_EVNPARITY_ERRCODE, \
+			NCF_LEVEL, \
+			ARRAY_SIZE(tx0_idimem_evn_parity_source), &tx0_idimem_evn_parity_source, \
+			tx_wrapper_csi_fault_parse_cb, \
+			tx_wrapper_csi_inject_cb, \
+			tx_wrapper_csi_fault_clear_cb, \
+			NULL),
+#endif
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	MIPI_CSI_TX_ERR_D(CSI_TX_APB_OUT_PARITY, 1, \
 			"mipi_csi_tx0_apb_output_parity", \
@@ -863,7 +973,7 @@ static struct mipi_csi_tx_error_desp_s mipi_csi_tx0_error_table[] = {
 			tx_wrapper_csi_inject_cb, \
 			tx_wrapper_csi_fault_clear_cb, \
 			NULL),
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	MIPI_CSI_TX_ERR_D(CSI_TX_DPI2IPI_IDI_DCLS_ERR, 1, \
 			"dpi2ipi0_idi_dcls_error",
@@ -881,7 +991,19 @@ static struct mipi_csi_tx_error_desp_s mipi_csi_tx0_error_table[] = {
 			ARRAY_SIZE(tx0_dpi2ipi_ipi_dcls_source), &tx0_dpi2ipi_ipi_dcls_source,
 			tx_wrapper_csi_fault_parse_cb, tx_wrapper_csi_inject_cb,
 			tx_wrapper_csi_fault_clear_cb, NULL),
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	MIPI_CSI_TX_ERR_D(CSI_TX_DPI2IDI_PARITY_ERR, 1, \
+			"dpi2idi_dcls_error",
+			MIPI_CSI_TX0_DIAG_DPI2IDI_PARITY_ERRCODE,
+			NCF_LEVEL,
+			ARRAY_SIZE(tx0_dpi2idi_parity_source), &tx0_dpi2idi_parity_source,
+			tx_wrapper_csi_fault_parse_cb, tx_wrapper_csi_inject_cb,
+			tx_wrapper_csi_fault_clear_cb, NULL),
+#endif
 };
+
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
 static struct mipi_csi_tx_error_desp_s mipi_csi_tx1_error_table[] = {
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -1078,6 +1200,7 @@ static struct mipi_csi_tx_error_desp_s mipi_csi_tx1_error_table[] = {
 		tx_wrapper_csi_fault_parse_cb, tx_wrapper_csi_inject_cb,
 		tx_wrapper_csi_fault_clear_cb, NULL),
 };
+#endif
 
 static uint32_t mipi_csi_stl_read_mipi_reg(void *regbase, enum mipi_csi_dev_reg_name reg)
 {
@@ -1436,7 +1559,7 @@ static int32_t diag_int_fault_clear_cb(void *data,
 	uint32_t i = 0, j = 0;
 	uint32_t fault_status;
 	struct mipi_csi_tx_error_source_s *src;
-	struct mipi_csi_tx_error_item_s *item;
+	struct mipi_csi_tx_error_item_s *item = NULL;
 	int32_t is_fault = 0, ret = 0;
 
 	regbase = stl->iomem;
@@ -1472,8 +1595,15 @@ static int32_t diag_int_fault_clear_cb(void *data,
 		desp->inject_selfcheck = 0;
 		return 0;
 	}
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if (item != NULL)
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		ret = diag_send_event_hardware(stl->module_id, item->event_id, desp->err_type, EventStaSuccess, fchm_err);
+#else
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	ret = diag_send_event_hardware(stl->module_id, EventId_ClearErr, desp->err_type, EventStaSuccess, fchm_err);
+#endif
+
 	if (0 == ret) {
 		MIPI_DBG("[P%d]Send %s clear success[%d]\n", stl->port, desp->name, ret);
 	}
@@ -1726,7 +1856,9 @@ static int32_t hobot_mipi_csi_tx_stl_selfcheck(void *dev, struct diag_cb_info* c
 	(void)hobot_mipi_csi_tx_enable_fusa(stl->port, 1U);
 
 	mipi_csi_stl_write_ide_field(IDE_R_FUSA_CTRL0_F_REG_MIPI_TX0_DIAG_INT_MASK, 0x1);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	mipi_csi_stl_write_ide_field(IDE_R_FUSA_CTRL0_F_REG_MIPI_TX1_DIAG_INT_MASK, 0x1);
+#endif
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	for (i = 0U; i <= CSI_TX_DIAG_FAULT7; i++) {
 		err = &stl->err_info[i];
@@ -1764,7 +1896,9 @@ static int32_t hobot_mipi_csi_tx_stl_selfcheck(void *dev, struct diag_cb_info* c
 	}
 
 	mipi_csi_stl_write_ide_field(IDE_R_FUSA_CTRL0_F_REG_MIPI_TX0_DIAG_INT_MASK, 0x0U);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	mipi_csi_stl_write_ide_field(IDE_R_FUSA_CTRL0_F_REG_MIPI_TX1_DIAG_INT_MASK, 0x0U);
+#endif
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	(void)hobot_mipi_csi_tx_disable_fusa(stl->port);
 
@@ -2021,21 +2155,25 @@ static int32_t hobot_mipi_csi_tx_periodic_check(void *dev, struct diag_cb_info* 
 
 static int32_t mipi_err_is_idi_path(int32_t port, uint16_t code)
 {
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 	if (code == (uint16_t)(MIPI_CSI_TX0_IDI_RMEM_PARITY_ERRCODE - IDI_MEM_PARITY_ERRCODE_OFFSET * port))
 		return 1;
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 	if (code == (uint16_t)(MIPI_CSI_TX0_IDI_WMEM_PARITY_ERRCODE - IDI_MEM_PARITY_ERRCODE_OFFSET * port))
 		return 1;
+#endif
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 	if (code == (uint16_t)(MIPI_CSI_TX0_VC_REG_PARITY_ERRCODE + IDI_PATH_ERRCODE_OFFSET * port))
 		return 1;
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 	if (code == (uint16_t)(MIPI_CSI_TX0_FRMID_REG_PARITY_ERRCODE + IDI_PATH_ERRCODE_OFFSET * port))
 		return 1;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 	if (code == (uint16_t)(MIPI_CSI_TX0_IDI_LOCKSTEP_ERR - IDI_DCLS_ERRCODE_OFFSET * port))
 		return 1;
+#endif
 	return 0;
 }
 
@@ -2045,14 +2183,18 @@ static int32_t hobot_mipi_csi_tx_enable_fusa(int32_t port, uint32_t all)
 	void __iomem *base = NULL;
 	uint32_t i, j, k, val;
 	uint32_t idi_enable = 0;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	uint32_t idi_reg[] = {IDE_R_MIPI_TX0_DPI2IPI, IDE_R_MIPI_TX1_DPI2IPI};
 	enum ide_reg_name reg_ctrl[MAX_MIPI_TX] = {IDE_R_FUSA_CTRL0, IDE_R_FUSA_CTRL1};
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	enum ide_reg_name reg_ctrl[MAX_MIPI_TX] = {IDE_R_FUSA_CTRL0};
+#endif
 	struct mipi_csi_tx_error_desp_s *err = NULL;
 	struct mipi_csi_tx_error_item_s *item = NULL;
 	const struct mipi_csi_tx_error_source_s *src = NULL;
 
-	if (port < 0 || port >= MIPI_DEV_MAX_NUM) {
+	if (port < 0 || port >= MAX_MIPI_TX) {
 		MIPI_ERR("Invalid port number.\n");
 		return -EINVAL;
 	}
@@ -2066,10 +2208,12 @@ static int32_t hobot_mipi_csi_tx_enable_fusa(int32_t port, uint32_t all)
 	mipi_csi_stl_write_ide_reg(stl, IDE_R_PASSWORD, IDE_PASSWORD);
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	mipi_csi_stl_write_ide_fusa_mask(stl, reg_ctrl[port], 1, IDE_MIPI_CSI_FUSA_CTRL_MASK);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	val = mipi_csi_stl_read_ide_reg(idi_reg[port]);
 	if (0U == (val & BIT(DPI_IPI_SEL_OFFSET)))
 		idi_enable = 1U;
+#endif
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 	for (i = (uint32_t)CSI_TX_DIAG_FAULT0; i <= CSI_TX_DIAG_FAULT7; i++) {
 		err = &stl->err_info[i];
@@ -2111,7 +2255,7 @@ static int32_t hobot_mipi_csi_tx_disable_fusa(int32_t port)
 	const struct mipi_csi_tx_error_source_s *src = NULL;
 	struct mipi_csi_tx_error_item_s *item = NULL;
 
-	if (port < 0 || port >= MIPI_DEV_MAX_NUM) {
+	if (port < 0 || port >= MAX_MIPI_TX) {
 		MIPI_ERR("Invalid port number.\n");
 		return -EINVAL;
 	}
@@ -2161,7 +2305,7 @@ static int32_t hobot_mipi_csi_tx_clear_fusa(int32_t port)
 	const struct mipi_csi_tx_error_source_s *src = NULL;
 	struct mipi_csi_tx_error_item_s *item = NULL;
 
-	if (port < 0 || port >= MIPI_DEV_MAX_NUM) {
+	if (port < 0 || port >= MAX_MIPI_TX) {
 		MIPI_ERR("Invalid port number.\n");
 		return -EINVAL;
 	}
@@ -2300,12 +2444,14 @@ int32_t hobot_mipi_csi_tx_stl_init(void)
 			stl->err_cnt = sizeof(mipi_csi_tx0_error_table) / sizeof(struct mipi_csi_tx_error_desp_s);
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			stl->module_id = ModuleId_Mipitxcsi0;
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 		} else {
 			stl->err_info = (struct mipi_csi_tx_error_desp_s *)mipi_csi_tx1_error_table;
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			stl->err_cnt = sizeof(mipi_csi_tx1_error_table) / sizeof(struct mipi_csi_tx_error_desp_s);
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 			stl->module_id = ModuleId_Mipitxcsi1;
+#endif
 		}
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10_3_03
 		stl->csi_dev_version = mipi_csi_stl_read_mipi_reg(stl->iomem, MIPI_CSI_DEV_R_VERSION);

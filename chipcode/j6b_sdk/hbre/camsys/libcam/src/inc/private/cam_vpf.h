@@ -31,11 +31,16 @@ extern "C" {
 #define CAMERA_VPF_MIPI_FPS_DEFAULT		(30U)
 #define CAMERA_VPF_MIPI_CLK_MBPS		(1000000UL)
 
+#define CAMERA_VPF_MIPI_TX_LANE_DFT		(4u)
+#define CAMERA_VPF_MIPI_TX_MIPICLK_DFT_MAX	(2500u)
+//coverity[misra_c_2012_rule_5_4_violation:SUPPRESS], ## violation reason SYSSW_V_5.4_01
+#define CAMERA_VPF_MIPI_TX_MIPICLK_DFT_MIX	(1500u)
+
 extern vpf_handle_t camera_vpf_get_vin_fd(int32_t vflow_id);
 extern int32_t camera_vpf_mipi_config_parse(mipi_config_t *mipi_to, mipi_bypass_t *bypass_to,
-				mipi_config_t *mipi_from, csi_attr_t *csi_from, uint32_t ipi_vc);
+		mipi_config_t *mipi_from, csi_attr_t *csi_from, uint32_t ipi_vc, int32_t mipi_rx_index);
 extern int32_t camera_vpf_mipi_config_parse_tx(mipi_config_t *mipi_to, mipi_bypass_t *bypass_to,
-				mipi_config_t *mipi_from, mipi_config_t *mipi_from_rx);
+		mipi_config_t *mipi_from, mipi_config_t *mipi_from_rx, int32_t mipi_rx_index);
 extern int32_t camera_vpf_mipi_ipi_reset(vpf_handle_t vin_fd, uint32_t ipi_index, uint32_t ipi_enable);
 
 extern int32_t camera_vpf_vin_get_gpio(camera_vin_attr_t *vin_attr, int32_t m_enable, int32_t m_level,

@@ -1216,12 +1216,14 @@ dtb-$(CONFIG_TARGET_EA_LPC3250DEVKITV2) += lpc3250-ea3250.dtb
 dtb-$(CONFIG_ARCH_QEMU) += qemu-arm.dtb qemu-arm64.dtb
 
 dtb-$(CONFIG_HOBOT_J5)	+= hobot-j5dvb.dtb
-dtb-$(CONFIG_HOBOT_J6B)	+= hobot-j6b-mpc4-1b-b0.dtb hobot-j6b-mpc4-2b-b0.dtb
+dtb-$(CONFIG_HOBOT_J6B)	+= hobot-j6b-evm.dtb hobot-j6b-evm-plus.dtb
 dtb-$(CONFIG_HOBOT_J6P)	+= hobot-j6p-matrix.dtb \
+			hobot-j6p-matrixB.dtb  \
 			hobot-j6p-hdc366-A-000.dtb  \
 			hobot-j6p-hdc366-B-000.dtb  \
 			hobot-j6p-hdc366-A-200.dtb  \
-			hobot-j6p-hdc366-B-200.dtb
+			hobot-j6p-hdc366-B-200.dtb  \
+			hobot-j6hb-brandy.dtb
 dtb-$(CONFIG_HOBOT_J6E) += hobot-j6e-matrix.dtb \
 			hobot-j6e-matrixA.dtb \
 			hobot-j6e-matrixB.dtb \

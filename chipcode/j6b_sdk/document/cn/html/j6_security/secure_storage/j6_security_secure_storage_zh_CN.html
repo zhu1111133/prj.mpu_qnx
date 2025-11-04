@@ -65,7 +65,7 @@
     <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="4. 密码学算法" href="../crypto_algo/index.html" />
+    <link rel="next" title="4. FBE文件加密" href="../fbe/index.html" />
     <link rel="prev" title="3. 安全存储" href="index.html" />
   
    
@@ -209,6 +209,13 @@
     
     
       <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
       
     
     </li>
@@ -506,42 +513,84 @@
     <li class="md-nav__item">
     
     
-      <a href="../crypto_algo/index.html" class="md-nav__link">4. 密码学算法</a>
+      <a href="../fbe/index.html" class="md-nav__link">4. FBE文件加密</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../secure_boot/index.html" class="md-nav__link">5. 安全启动</a>
+      <a href="../crypto_algo/index.html" class="md-nav__link">5. 密码学算法</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../efuse/index.html" class="md-nav__link">6. Efuse介绍</a>
+      <a href="../Security_Policies/index.html" class="md-nav__link">6. Security Policy</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../lifecycle/index.html" class="md-nav__link">7. Lifecycle介绍</a>
+      <a href="../secure_boot/index.html" class="md-nav__link">7. 安全启动</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../key_manager/index.html" class="md-nav__link">8. 密钥管理介绍</a>
+      <a href="../efuse/index.html" class="md-nav__link">8. Efuse介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ivt_xspicp/index.html" class="md-nav__link">9. IVT和XSPICP打包方法</a>
+      <a href="../provision/index.html" class="md-nav__link">9. provision_tool使用说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lifecycle/index.html" class="md-nav__link">10. Lifecycle介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../key_manager/index.html" class="md-nav__link">11. 密钥管理介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hsm_log/index.html" class="md-nav__link">12. Hsm log介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../optee_log/index.html" class="md-nav__link">13. optee log介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ivt_xspicp/index.html" class="md-nav__link">14. IVT和XSPICP打包方法</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_debug/index.html" class="md-nav__link">15. Secure Debug</a>
       
     
     </li></ul>
@@ -565,6 +614,13 @@
     
     
       <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
       
     
     </li>
@@ -766,7 +822,7 @@
 <h1 id="id4"><span class="section-number">3.2. </span>方案描述<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h1>
 <section id="j6x">
 <h2 id="j6x"><span class="section-number">3.2.1. </span>J6X 信息安全整体架构<a class="headerlink" href="#j6x" title="Link to this heading">¶</a></h2>
-<img alt="" class="img-zoomable align-center" src="../../_images/image114.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image120.png"/>
 <p>Acore在REE中提供安全存储的对外库，客户可以直接使用安全存储、加解密等信息安全相关接口。</p>
 <p>Acore在SEL0提供安全存储的TA，客户不需要二次开发；客户也可以定制自己的TA，完成自身定制化功能。</p>
 <p>MCU侧支持AutoSar标准接口。</p>
@@ -779,7 +835,7 @@
 <h2 id="id5"><span class="section-number">3.3.1. </span>整体方案<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <p>J6X
 Acore安全存储方案，通过libsecure_storage库对外提供API，完成密钥注入、导出、生成等功能。密钥明文保存在HSM或OPTEE里，用户可通过openssl接口，以keyid方式使用密钥进行密码学相关运算。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image24.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image218.png"/>
 <p>详解：</p>
 <table>
 <thead>
@@ -802,7 +858,7 @@ Acore安全存储方案，通过libsecure_storage库对外提供API，完成密�
 </tr>
 <tr class="row-even"><td><p>libhb_crypto</p></td>
 <td><p>密码学算法对外接口(openssl不支持)</p></td>
-<td><p>sm9/ecies/gmac</p></td>
+<td><p>ecies/gmac</p></td>
 <td><p>用户可以参考 <a class="reference internal" href="../../api/basic_api/api_basic_Security_API.html#hb-crypto-api"><span class="std std-ref">hb_crypto API</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>hb_secure_save TA</p></td>
@@ -846,7 +902,7 @@ hb_secure_save TA
 <p>hb_st_key_store接口支持将密钥保存到RPMB或OPTEE使用的REEFS，接口信息参考 <a class="reference internal" href="../../api/basic_api/api_basic_Security_API.html#hb-st-key-store"><span class="std std-ref">hb_st_key_store</span></a>。将密钥保存到RPMB或OPTEE使用的REEFS当中时，密钥的内容可以是明文也可以是密文，可以包含签名内容，这些内容在经过KEK加密后保存到RPMB或OPTEE使用的REEFS当中，在保存时的头信息中需要标记加密和签名情况，以便在导入到HSM时使用。</p>
 <p>hb_st_key_import接口支持将保存到RPMB或OPTEE使用的REEFS当中的密钥导入到HSM当中，接口信息参考 <a class="reference internal" href="../../api/basic_api/api_basic_Security_API.html#hb-st-key-import"><span class="std std-ref">hb_st_key_import</span></a>。在导入HSM的过程中，首先使用KEK对整体进行解密，然后根据头信息中的标记信息对密钥内容进行处理，最后将其导入到HSM当中。</p>
 <p>工作流程示意如下：</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image142.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image145.png"/>
 </section>
 <section id="hb-secure-save-ta">
 <h2 id="hb-secure-save-ta"><span class="section-number">3.3.3. </span>hb_secure_save TA<a class="headerlink" href="#hb-secure-save-ta" title="Link to this heading">¶</a></h2>
@@ -858,7 +914,7 @@ hb_secure_save TA
 <section id="hsm">
 <h3 id="hsm"><span class="section-number">3.3.3.2. </span>HSM密钥导出后导入<a class="headerlink" href="#hsm" title="Link to this heading">¶</a></h3>
 <p>以下为hb_secure_save TA中实现的在HSM中使用的密钥从HSM当中导出与导出后导入到HSM的流程。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image123.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image126.png"/>
 <p>详解：</p>
 <table>
 <thead>
@@ -881,7 +937,7 @@ hb_secure_save TA
 <section id="optee">
 <h2 id="optee"><span class="section-number">3.3.4. </span>OPTEE安全存储方案<a class="headerlink" href="#optee" title="Link to this heading">¶</a></h2>
 <p>使用说明：J6X直接使用开源OPTEE的安全存储方案，用户了解即可，不需要二次开发。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image46.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image411.png"/>
 </section>
 <section id="id8">
 <h2 id="id8"><span class="section-number">3.3.5. </span>密文密钥与一机一密<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
@@ -892,7 +948,7 @@ id等信息派生出一个密钥，在产线上将其烧写到EMMC RPMB分区中
 <li><p>一机一密：key本身是HSM 通过HUK（Hardware Unique Key）结合unique id等信息派生而成，保证每颗芯片都有不同的密钥。</p></li>
 <li><p>密文性：在芯片host端本身不存储该派生密钥，而是在使用时再次由HSM派生出来。这样可以保证外部攻击者无法直接获取到该密钥信息。</p></li>
 </ol>
-<img alt="" class="img-zoomable align-center" src="../../_images/image56.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image513.png"/>
 </section>
 <section id="id9">
 <h2 id="id9"><span class="section-number">3.3.6. </span>密钥更新<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
@@ -988,12 +1044,12 @@ openssl<span class="w"> </span>rand<span class="w"> </span>-out<span class="w"> 
 <p>J6X flash分区中，专门划分出keyimage分区，用于保存用户密钥，
 当前keyimage中包含如下密钥。</p>
 <p>如上keyimage中的密钥保存在sdk软件包的build_tools工具目录。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image63.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image612.png"/>
 </section>
 <section id="id15">
 <h2 id="id15"><span class="section-number">3.4.2. </span>打包<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h2>
 <p>地平线发布的sdk中，有打包keyimage的DEMO。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image75.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image78.png"/>
 <section id="id16">
 <h3 id="id16"><span class="section-number">3.4.2.1. </span>软件包介绍<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
 <section id="keyimage-bin-header">
@@ -1158,11 +1214,11 @@ openssl<span class="w"> </span>rand<span class="w"> </span>-out<span class="w"> 
 <ol class="arabic simple">
 <li><p>修改如下字段：”KeyCount”: “0xa”，0xa表示当前keyimage里包含10把密钥。</p></li>
 </ol>
-<img alt="" class="img-zoomable align-center" src="../../_images/image132.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image136.png"/>
 <ol class="arabic simple" start="2">
 <li><p>key_image.json文件中，诸如”key_material_header_element_1”的配置可参考 <a class="reference internal" href="../key_manager/index.html"><span class="doc">key_manager</span></a> 的密钥属性章节。</p></li>
 </ol>
-<img alt="" class="img-zoomable align-center" src="../../_images/image96.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image99.png"/>
 </section>
 <section id="ktk">
 <span id="ktkmanage"></span><h4 id="ktk"><span class="section-number">3.4.2.2.3. </span>ktk管理<a class="headerlink" href="#ktk" title="Link to this heading">¶</a></h4>
@@ -1170,27 +1226,28 @@ openssl<span class="w"> </span>rand<span class="w"> </span>-out<span class="w"> 
 <p>ktk作用：因为keyimage.img包中保存的是用户密钥，所以需要对其进行机密性保护。
 J6X keyimage方案使用ktk对软件包中的keyimage.img 进行机密性保护。</p>
 <p>sdk包中的ktk密钥替换。</p>
+<p>替换路径：device/horizon/j6/secure_keys_files/keyimage/header_keyimage_sm4.key</p>
 </section>
 </section>
 <section id="id20">
 <h3 id="id20"><span class="section-number">3.4.2.3. </span>打包命令<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h3>
 <p>密钥替换完成后，可以在图示目录中使用如下步骤重新打包：</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image63.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image612.png"/>
 <p>编译keyimage.bin。
-默认提供了两组json配置，key_image.json对应fips，key_image_oscca.json对应oscca</p>
-<p>编译命令./key_image.sh debug key_image_oscca.json</p>
+默认提供了两组json配置，key_image.json对应fips，key_image_oscca.json对应oscca。</p>
+<p>编译命令：./key_image.sh debug key_image_oscca.json</p>
 <p>生成镜像：keyimage.bin</p>
-<p>用新生成的keyimage.bin替换 hbbin/keyimage当中的keyimage.bin文件。
-fips替换hbbin/keyimage/fips/keyimage.bin
-oscca替换hbbin/keyimage/oscca/keyimage.bin</p>
-<p>重新打包J6X镜像，即可生成keyimage.img</p>
+<p>用新生成的keyimage.bin替换hbbin/keyimage当中的keyimage.bin文件。
+fips替换hbbin/keyimage/fips/keyimage.bin。
+oscca替换hbbin/keyimage/oscca/keyimage.bin。</p>
+<p>重新打包J6X镜像，即可生成keyimage.img。</p>
 </section>
 </section>
 <section id="id21">
 <h2 id="id21"><span class="section-number">3.4.3. </span>升级<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h2>
 <p>keyimage升级介绍，这部分了解即可，用户可以直接复用地平线方案，不需要修改软件，只需替换 <a class="reference internal" href="#keychange"><span class="std std-ref">密钥替换</span></a> 所涉及的密钥。</p>
 <p>值得注意的是，产线第一次裸板升级，需要使用地平线提供的ProvisionTool工具升级keyimage及ktk，之后可以使用OTA升级。</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image115.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image1112.png"/>
 </section>
 </section>
 <section id="lifecycle">
@@ -1230,12 +1287,12 @@ oscca替换hbbin/keyimage/oscca/keyimage.bin</p>
             </a>
           
           
-            <a href="../crypto_algo/index.html" title="4. 密码学算法"
+            <a href="../fbe/index.html" title="4. FBE文件加密"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">4. </span>密码学算法 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">4. </span>FBE文件加密 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

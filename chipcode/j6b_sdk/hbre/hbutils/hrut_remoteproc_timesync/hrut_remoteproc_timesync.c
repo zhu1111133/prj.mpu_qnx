@@ -23,7 +23,7 @@
  * this is a simple timesync service for vdsp mcu and other core
  */
 
-static int32_t timesync_interval = 1; // unit: sec
+static int32_t timesync_interval = 1000; // unit: msec
 
 #ifndef TS_TAG
 #define TS_TAG "rproc-timesync"
@@ -198,8 +198,10 @@ static int32_t timesync_timer_init()
 
 	// config TIMER
 	struct itimerval value;
-	value.it_value.tv_sec = timesync_interval;
-	value.it_value.tv_usec = 0;
+	//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6_01
+	value.it_value.tv_sec = timesync_interval / 1000;
+	//coverity[misra_c_2012_rule_10_6_violation:SUPPRESS], ## violation reason SYSSW_V_10.6_01
+	value.it_value.tv_usec = (timesync_interval % 1000) * 1000;
 	value.it_interval = value.it_value;
 	setitimer((int)ITIMER_REAL, &value, NULL);
 
@@ -231,7 +233,7 @@ static void timesync_getopt(int argc, char **argv)
 			break;
 		case (int)'h': // continue
 		default: /* '?' */
-			fprintf(stderr, "Usage: %s [-i nsecs]\n", argv[0]);
+			fprintf(stderr, "Usage: %s [-i n, unit: msec]\n", argv[0]);
 			//coverity[misra_c_2012_rule_21_8_violation:SUPPRESS], ## violation reason SYSSW_V_21.8_01
 			exit(EXIT_FAILURE);
 		}

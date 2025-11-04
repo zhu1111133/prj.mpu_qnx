@@ -3,7 +3,7 @@ timesync sample
 
 功能概述
 ---------
-本文主要以J6B-base/plus EVM板子为例，介绍三个适用于不同场景的时间同步方案，包括单时间域方案和双时间域方案。目前MCU主线默认支持的是时间源接入J6 MCU的单时间域方案。
+本文主要以J6B Evm板子为例，介绍三个适用于不同场景的时间同步方案，包括单时间域方案和双时间域方案。目前MCU主线默认支持的是时间源接入J6 MCU的单时间域方案。
 
 注意: 由于gPTP需要在AUTOSAR BSW中实现，因此对于不包括AUTOSAR BSW的地平线交付软件，本文列举的gPTP功能需要客户自行实现，地平线不负责交付。
 
@@ -78,7 +78,7 @@ Acore编译
 编译环境
 >>>>>>>>
 
-Acore侧本sample的编译环境使用SDK中的build工具，请参考: :doc:`Build环境建立 <../../j6_sysdev/build/j6_sysdev_build_qnx>`。
+Acore侧本sample的编译环境使用SDK中的build工具，请参考：:ref:`Build 环境建立 <Build 环境建立>`。
 
 编译说明
 >>>>>>>>
@@ -125,7 +125,8 @@ MCU编译
         TIMEKEEPER_NONE, //TimeKeeperSpi Source
         TIMEKEEPER_NONE, //TimeKeeperIPC Source
         TIMEKEEPER_NONE, //TimeKeeperPHC Source
-        TIMEKEEPER_NONE  //TimeKeeperGpt Source
+        TIMEKEEPER_NONE,  //TimeKeeperGpt Source
+        TIMEKEEPER_NONE,  //TimeKeeperXgmacShadow Source
     };
 
     _Bool EnableTimeKeeper[] = {
@@ -135,7 +136,8 @@ MCU编译
         FALSE,
         FALSE,
         FALSE,
-        FALSE
+        FALSE,
+        FALSE,
     };
 
     _Bool Enable_TimeSync_RTC_Once= FALSE;
@@ -149,7 +151,8 @@ MCU编译
         TIMEKEEPER_NONE, //TimeKeeperSpi Source
         TIMEKEEPER_NONE, //TimeKeeperIPC Source
         TIMEKEEPER_NONE, //TimeKeeperPHC Source
-        TIMEKEEPER_NONE  //TimeKeeperGpt Source
+        TIMEKEEPER_NONE,  //TimeKeeperGpt Source
+        TIMEKEEPER_NONE,  //TimeKeeperXgmacShadow Source
     };
 
     _Bool EnableTimeKeeper[] = {
@@ -159,7 +162,8 @@ MCU编译
         FALSE,
         FALSE,
         FALSE,
-        FALSE
+        FALSE,
+        FALSE,
     };
 
     _Bool Enable_TimeSync_RTC_Once= TRUE;
@@ -173,7 +177,7 @@ MCU编译
 支持平台
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-J6B-base/plus EVM
+J6B Evm
 
 板端部署及配置
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
@@ -209,7 +213,7 @@ MCU侧通过宏PRODUCT_IMAGE默认关闭了ptp至RTC连续同步的功能，详�
 
 -e 1：使用调频机制(默认)；       -e 0：使用调幅机制
 
--p 1：同步网卡1的时间；          -p 0：同步网卡0的时间(默认)
+-p 1：同步网卡1的时间；          -p 0：同步网卡0的时间(默认);    板子的网卡硬件存在差异，按照实际使用的情况而定
 
 -w：设置QNX系统时间误差的报警阈值(默认值1000000，单位：ns)
 
@@ -220,20 +224,20 @@ Acore 时间同步log如下：
 
 .. code:: shell
 
-    [INFO][][timesync_sample.c:507] ************************************************
-    [INFO][][timesync_sample.c:514] Monotonic_raw time: second = 49, nanosecond = 923999619
-    [INFO][][timesync_sample.c:517] PPS fetch infobuf time: second = 1706308166, nanosecond = 409824622
-    [INFO][][timesync_sample.c:528] rtc snapshot: sec = 1706308166, nsec = 409826222
-    [INFO][][timesync_sample.c:535] ptp0 snapshot: sec = 1706308166, nsec = 409820502
-    [INFO][][timesync_sample.c:609] ptp0  offset: 5720 ns
-    [INFO][][timesync_sample.c:612] phc0 sync lock. phc offset:5720 ns
-    [INFO][][timesync_sample.c:640] systime offset: 1600 ns
-    [INFO][][timesync_sample.c:643] systime sync locked. systime offset:1600 ns
-    [INFO][][timesync_sample.c:680] time after adjust:
-    [INFO][][timesync_sample.c:681] ptp0: sec = 1706308166, nsec = 620212572
-    [INFO][][timesync_sample.c:683] rtc: sec = 1706308166, nsec = 620217314
-    [INFO][][timesync_sample.c:684] sys: sec = 1706308166, nsec = 620211472
-    [INFO][][timesync_sample.c:507] ************************************************
+    ************************************************
+    Monotonic time: second = 49, nanosecond = 923999619
+    PPS fetch infobuf time: second = 1706308166, nanosecond = 409824622
+    rtc snapshot: sec = 1706308166, nsec = 409826222
+    ptp0 snapshot: sec = 1706308166, nsec = 409820502
+    ptp0  offset: 5720 ns
+    phc0 sync lock. phc offset:5720 ns
+    systime offset: 1600 ns
+    systime sync locked. systime offset:1600 ns
+    time after adjust:
+    ptp0: sec = 1706308166, nsec = 620212572
+    rtc: sec = 1706308166, nsec = 620217314
+    sys: sec = 1706308166, nsec = 620211472
+    ************************************************
 
 
 Acore log说明：
@@ -304,7 +308,8 @@ MCU侧在./Service/TimeSync/src/Hobot_TimeSync.c代码中进行如下配置修�
         TIMEKEEPER_NONE, //TimeKeeperSpi Source
         TIMEKEEPER_NONE, //TimeKeeperIPC Source
         TIMEKEEPER_NONE, //TimeKeeperPHC Source
-        TIMEKEEPER_NONE  //TimeKeeperGpt Source
+        TIMEKEEPER_NONE,  //TimeKeeperGpt Source
+        TIMEKEEPER_NONE,  //TimeKeeperXgmacShadow Source
     };
 
     _Bool EnableTimeKeeper[] = {
@@ -314,7 +319,8 @@ MCU侧在./Service/TimeSync/src/Hobot_TimeSync.c代码中进行如下配置修�
         FALSE,
         TRUE,
         FALSE,
-        FALSE
+        FALSE,
+        FALSE,
     };
 
     _Bool Enable_TimeSync_RTC_Once= FALSE;
@@ -327,7 +333,7 @@ MCU侧的修改需要注意 PRODUCT_IMAGE 宏的影响，详细内容请参考�
 
 目前MCU工程默认配置是作为Slave接入EthTSyn服务，因此需要在MCU侧的HorizonTask.c文件进行如下修改：
 
-- 在./Target/Target-hobot/target/HorizonTask.c文件（请根据具体工程查找对应路径）中删除EthTSyn_MainFunction函数。如果没有该函数请忽略即可。
+- 在./Target/Target_J6B/Target-hobot/target/HorizonBswTask.c文件（请根据具体工程查找对应路径）中删除EthTSyn_MainFunction函数。如果没有该函数请忽略即可。
 
 刷写启动后，执行如下命令，第一条命令设置log等级，允许输出打印到控制台；第二条命令启动ptp时间同步，将外部ptp master时间同步到Acore网卡，
 同时将网卡时间同步到QNX系统时间；第四条命令启动时间同步程序，将Acore网卡时间同步给MCU侧RTC和Stbm。
@@ -342,7 +348,7 @@ MCU侧的修改需要注意 PRODUCT_IMAGE 宏的影响，详细内容请参考�
 
 关键参数说明：
 
--p 1: 同步网卡1的时间；          -p 0: 同步网卡0的时间(默认)
+-p 1: 同步网卡1的时间；          -p 0: 同步网卡0的时间(默认);    板子的网卡硬件存在差异，按照实际使用的情况而定
 
 -r: 将Acore网卡时间同步给MCU RTC时间
 
@@ -351,13 +357,13 @@ Acore时间同步log如下：
 
 .. code:: shell
 
-    [INFO][][timesync_sample.c:507] ************************************************
-    [INFO][][timesync_sample.c:514] Monotonic_raw time: second = 57, nanosecond = 917467580
-    [INFO][][timesync_sample.c:517] PPS fetch infobuf time: second = 1706311997, nanosecond = 901254712
-    [INFO][][timesync_sample.c:528] rtc snapshot: sec = 1706312034, nsec = 901166022
-    [INFO][][timesync_sample.c:535] ptp0 snapshot: sec = 1706312034, nsec = 901192802
-    [INFO][][timesync_sample.c:579] Timesync Info: timesync ipc send data succeed
-    [INFO][][timesync_sample.c:507] ************************************************
+    ************************************************
+    Monotonic time: second = 57, nanosecond = 917467580
+    PPS fetch infobuf time: second = 1706311997, nanosecond = 901254712
+    rtc snapshot: sec = 1706312034, nsec = 901166022
+    ptp0 snapshot: sec = 1706312034, nsec = 901192802
+    Timesync Info: timesync ipc send data succeed
+    ************************************************
 
 Acore log说明：
 “snapshot”字段为MCU网卡发出pps秒脉冲时各个clock对应的硬件时间戳；
@@ -418,7 +424,8 @@ MCU侧在./Service/TimeSync/src/Hobot_TimeSync.c代码中进行如下配置修�
         TIMEKEEPER_NONE, //TimeKeeperSpi Source
         TIMEKEEPER_STBMPHC_INDEX, //TimeKeeperIPC Source
         TIMEKEEPER_NONE, //TimeKeeperPHC Source
-        TIMEKEEPER_NONE  //TimeKeeperGpt Source
+        TIMEKEEPER_NONE,  //TimeKeeperGpt Source
+        TIMEKEEPER_NONE,  //TimeKeeperXgmacShadow Source
     };
 
     _Bool EnableTimeKeeper[] = {
@@ -428,7 +435,8 @@ MCU侧在./Service/TimeSync/src/Hobot_TimeSync.c代码中进行如下配置修�
         FALSE,
         TRUE,
         FALSE,
-        FALSE
+        FALSE,
+        FALSE,
     };
 
     _Bool Enable_TimeSync_RTC_Once= TRUE;
@@ -472,7 +480,7 @@ MCU侧在./Service/TimeSync/src/TimeKeeper_RTC.c代码中进行如下配置修�
 
 -e 1: 使用调频机制(默认)；       -e 0: 使用调相机制
 
--p 1: 同步网卡1的时间；          -p 0: 同步网卡0的时间(默认)
+-p 1: 同步网卡1的时间；          -p 0: 同步网卡0的时间(默认);    板子的网卡硬件存在差异，按照实际使用的情况而定
 
 -w: 设置报警误差阈值(默认值1000000，单位：ns)
 
@@ -482,20 +490,20 @@ Acore时间同步log如下：
 
 .. code:: shell
 
-    [INFO][][timesync_sample.c:507] ************************************************
-    [INFO][][timesync_sample.c:514] Monotonic_raw time: second = 56, nanosecond = 913351000
-    [INFO][][timesync_sample.c:517] PPS fetch infobuf time: second = 1706307429, nanosecond = 960880751
-    [INFO][][timesync_sample.c:528] rtc snapshot: sec = 1706307429, nsec = 960889748
-    [INFO][][timesync_sample.c:535] ptp0 snapshot: sec = 1706307429, nsec = 960887538
-    [INFO][][timesync_sample.c:554] Timesync Info: get ipc timesync pack succeed
-    [INFO][][timesync_sample.c:560] stbm snapshot: sec = 1706307429, nsec = 960875891
-    [INFO][][timesync_sample.c:609] ptp0  offset: 2210 ns
-    [INFO][][timesync_sample.c:640] systime offset: -4860 ns
-    [INFO][][timesync_sample.c:680] time after adjust:
-    [INFO][][timesync_sample.c:681] ptp0: sec = 1706307430, nsec = 171272003
-    [INFO][][timesync_sample.c:683] rtc: sec = 1706307430, nsec = 171236498
-    [INFO][][timesync_sample.c:684] sys: sec = 1706307430, nsec = 171254831
-    [INFO][][timesync_sample.c:507] ************************************************
+    ************************************************
+    Monotonic time: second = 56, nanosecond = 913351000
+    PPS fetch infobuf time: second = 1706307429, nanosecond = 960880751
+    rtc snapshot: sec = 1706307429, nsec = 960889748
+    ptp0 snapshot: sec = 1706307429, nsec = 960887538
+    Timesync Info: get ipc timesync pack succeed
+    stbm snapshot: sec = 1706307429, nsec = 960875891
+    ptp0  offset: 2210 ns
+    systime offset: -4860 ns
+    time after adjust:
+    ptp0: sec = 1706307430, nsec = 171272003
+    rtc: sec = 1706307430, nsec = 171236498
+    sys: sec = 1706307430, nsec = 171254831
+    ************************************************
 
 Acore log说明：
 
@@ -514,7 +522,6 @@ MCU时间同步log如下：
     [0285.214948 0]*
     [0285.219564 0]Stbm(PHC) snapshot time:1706307649.747098714
     [0285.220047 0]Send IPC REF:1706307649 747098714
-    [0285.220681 0]TimeSync instance 4099 remote Core ready.
     [0285.221234 0]Send successfully RetVal 0.
     [0285.229612 0]EthTsyncSlave Diff 0: 0 0 148
     [0285.229933 0]Stbm(PHC) Time: 0 1706307649 762085354
@@ -550,3 +557,5 @@ MCU log说明：
 
 
 注意，实际交付的软件不包含gPTP功能，此处EthTSyn 和 Stbm相关的打印，仅为地平线内部功能演示。
+
+注意，如上sample中的Log仅供参考，用户实际运行的Log和本文Log可能会有一些小差异，以实际运行为主。

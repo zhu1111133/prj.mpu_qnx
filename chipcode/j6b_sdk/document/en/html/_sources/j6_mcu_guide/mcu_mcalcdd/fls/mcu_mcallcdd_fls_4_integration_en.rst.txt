@@ -254,6 +254,33 @@ As shown in the figure below, take gd25lx512me as an example, and set the EraseO
 .. image:: media_en/image33.png
     :align: center
 
+
+
+Example: How to configure flash compatibility.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+As shown in the figure below, if Fls Cfg Selectd By FlashId is enabled, the MCU will start by reading the flash ID and matching the corresponding flash & xspi parameters;
+
+.. image:: media_en/fls_switchid.png
+    :align: center
+
+
+Example: How to configure NoDqs Flash.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+As shown in the following figure, configure DqsSel to LPBK_DQS, that is, do not use external flash DQS, and remove DqsDropEn and UserDlyEn. Do not use the RxDly configured below.
+
+.. image:: media_en/nodqs.png
+    :align: center
+
+
+Example: How to configure Qspi Flash.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+As shown below, select FLASH_PROTO_4_4_4 for Current Proto. Generally, only read operations on QSPI flash support double-trigger transmission. If flash read operations support double-trigger transmission, enable Fls Only Read In Double Transfer Rate and configure the corresponding ReadOpCode and ReadDummy to match the cmd & dummy of Dtr Read.
+
+.. image:: media_en/qspi.png
+    :align: center
+
+
+
 Configuration Notes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Ensuring the Sector Size Configuration is Consistent
@@ -356,6 +383,8 @@ Memmap
 Fls write protection
 ---------------------------------------------------------------------
 Fls provides flash write protection interfaces Fls_BpLock/Fls_BpUnLock and Fls_ReadSr.Users can confirm the write protection command, write protection parameters and read status register by checking the norflash manual used, configure the corresponding cmd and input parameter BpStatus by adapting SPINOR_OP_WRSR, configure the block protection area, release the block write protection by Fls_BpUnLock, and read the flash status by adapting SPINOR_OP_RDSR to configure the corresponding cmd.If the user needs to erase the area that has been configured as write protection again, it is necessary to read the current write protection status through Fls_ReadSr and release the protection before performing the erase operation. After the erase operation is completed, the read write protection status needs to be configured back to the original state through Fls_BpLock.For example, if the write protection configured by the user includes the ota-related area, the corresponding unprotection operation needs to be implemented in the VirtXspi_Fls_BpLock_callback&VirtXspi_Fls_BpUnLock_callback provided by the ota flash module.
+
+.. _section-fls-Multicore-en:
 
 Multicore Support
 ---------------------------------------------------------------------

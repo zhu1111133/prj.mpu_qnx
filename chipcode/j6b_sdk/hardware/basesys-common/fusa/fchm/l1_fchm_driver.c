@@ -39,8 +39,6 @@ extern struct l2_fchm_hw_config *l2fchm_hw_config;
 extern uint16_t l2_fchm_get_ncf_errcode(uint16_t fchm_id);
 // l1_fusa ctrl reg
 static struct l1_fchm_ctrl g_l1_fchm;
-// fusa print swtich
-extern bool print_switch;
 extern struct diag_record_stl *diag_stl;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_01
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
@@ -147,7 +145,7 @@ static void l1_fchm_enable(uint16_t fchm_id)
     val_t = (uint32_t)((uint32_t)L1_FCHM_EN_FIELD << (uint32_t)ret_fchm_id);
     val |= val_t;
     __raw_writel(val, &enable_base[index]);
-    osal_pr_debug("[%s, %d]magic1_id:%d enable successfully\n", __func__, __LINE__, fchm_id);
+    diag_debug_info("[%s, %d]magic1_id:%d enable successfully\n", __func__, __LINE__, fchm_id);
 }
 
 static void l1_fchm_ioremap_resource(void)
@@ -257,7 +255,7 @@ void l1_fchm_dynamics_disable(uint16_t fchm_id)
 static void l1_fchm_ctrl_enable(void)
 {
     __raw_writel(0x1, g_l1_fchm.l1_fchm_ctrl_en);
-    osal_pr_debug("[%s, %d]l1_fchm ctrl_enable successfully\n", __func__, __LINE__);
+    diag_debug_info("[%s, %d]l1_fchm ctrl_enable successfully\n", __func__, __LINE__);
 }
 
 #ifdef __linux__
@@ -322,7 +320,7 @@ static irqreturn_t l1_fchm_ncf_irq_handler(int irq, void* devid)
             /* Check if fusa interruption storm has occurred */
             check_fusa_interrupt_storm(fchm_id, fchm_err_code, ms);
             if (diag_get_partion_id_by_errcode(fchm_id, fchm_err_code) != g_os_vm_id) {
-                osal_pr_debug("[%s, %d] magic1_id:%d, magic2_id:%d dosn't belong to this domain\n", __func__, __LINE__, fchm_id, fchm_err_code);
+                diag_debug_info("[%s, %d] magic1_id:%d, magic2_id:%d dosn't belong to this domain\n", __func__, __LINE__, fchm_id, fchm_err_code);
                 return IRQ_HANDLED;
             }
             fchm_fault_sequence++;
@@ -341,16 +339,16 @@ static irqreturn_t l1_fchm_ncf_irq_handler(int irq, void* devid)
             if ((CLEAR_INCOMPLETE != ret) && (0 != ret))
             //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
             //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-            osal_pr_debug("[%s, %d]Callback problem, magic1_id = %d, magic2_id = %d\n", __func__, __LINE__, fchm_id, fchm_err_code);
+            diag_debug_info("[%s, %d]Callback problem, magic1_id = %d, magic2_id = %d\n", __func__, __LINE__, fchm_id, fchm_err_code);
         } else {
         //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
         //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-        osal_pr_debug("[%s, %d]Unexpected problem happened l2_fchm, magic2_id = %d, magic1_id = %d\n", __func__, __LINE__, fchm_err_code, fchm_id);
+        diag_debug_info("[%s, %d]Unexpected problem happened l2_fchm, magic2_id = %d, magic1_id = %d\n", __func__, __LINE__, fchm_err_code, fchm_id);
     }
 } else {
     //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
     //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01
-    osal_pr_debug("[%s, %d]Unexpected problem happened about l1_fchm, magic1_id = %d\n", __func__, __LINE__, fchm_id);
+    diag_debug_info("[%s, %d]Unexpected problem happened about l1_fchm, magic1_id = %d\n", __func__, __LINE__, fchm_id);
 }
     /* Clear ncf l2fchm error code */
     l2_fchm_clear_errcode(fchm_id);

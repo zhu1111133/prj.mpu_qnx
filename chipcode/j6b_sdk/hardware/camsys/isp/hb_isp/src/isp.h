@@ -491,6 +491,7 @@ typedef struct isp_ctx_s {
 #endif
 	osal_raw_spinlock_t isp_frameid_spinlock;
 	osal_mutex_t interrupt_ctx_mutex;
+	osal_mutex_t interlock_mutex;
 
 	struct vio_buffer ae_buffer[FIRMWARE_SENSOR_NUMBER][MAX_ISP_STAT_BUF_NUM];
 	struct vio_buffer awb_buffer[FIRMWARE_SENSOR_NUMBER][MAX_ISP_STAT_BUF_NUM];
@@ -503,6 +504,10 @@ typedef struct isp_ctx_s {
 	osal_sem_t interrupt_sem;
 	osal_sem_t close_sem;
 	osal_sem_t slot_sem;
+	uint32_t local_qbuf_cnt;
+	uint32_t frame_work_cnt;
+	uint32_t interlock_before_cnt; 
+	uint32_t interlock_after_cnt; 
 } isp_ctx_t;
 
 /**
@@ -564,6 +569,10 @@ typedef struct isp_addr_s {
 #ifdef ISP_STL
 	uint32_t phy_addr_ipe;
 	isp_stl_ecc *isp_ipe_vir;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	uint32_t phy_addr_top;
+	isp_stl_ecc *isp_top_vir;
+#endif
 #endif
 } isp_addr_t;
 

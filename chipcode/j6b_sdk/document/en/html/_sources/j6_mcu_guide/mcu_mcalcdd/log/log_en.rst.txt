@@ -1,26 +1,76 @@
 MCU Log System
 =====================================================================
 
-LogSync is an encapsulation of the Log_FunSync interface, used for printing logs with lower priority.
+Log Config
+---------------------------------------------------------------------
+
+LogSync used for printing logs with lower priority.
 
 	LogSync will output normally to the serial port in the debug image, but will stop serial port output in the release image, retaining only the function of transferring Acore.
 
-LogNotice is an encapsulation of the Log_FunSyncCritical interface, used for printing logs with higher priority.
+LogNotice used for printing logs with higher priority.
 
 	LogNotice will be output to the serial port and transferred to Acore normally for both debug and release images.
 
-Add the header Log.h (under Service/Log/inc/) to call the LogSync and LogNotice interfaces.
+LogAsync used for asynchronous printing.
 
-	The functions of serial port printing and Acore transfer are controlled by two macros, LOG_SEND_TO_UART and LOG_SEND_TO_ACORE, in Service/Log/inc/Log_Cfg.h:
+	LogAsync will output to the buffer normally in the debug image, but in the release image, it will stop writing to the buffer and only retain the function of transferring to Acore.
+
+BuildPath add Service/Log, Code add the header Log.h (under Service/Log/Common/inc) to call the LogSync, LogAsync and LogNotice interfaces.
+
+	The functions of serial port printing and Acore transfer are controlled by two macros, LOG_SEND_TO_UART and LOG_SEND_TO_ACORE, in Service/Log/Config/inc/Log_Cfg.h:
 
 .. code:: c
 
 	#define LOG_SEND_TO_ACORE  (STD_ON)
 	#ifdef MCU_RELEASE
-		#define LOG_SEND_TO_UART   (STD_ON)
+		#define LOG_SEND_TO_UART   (STD_OFF)    // LogSync and LogAsync prints when the serial port path is closed, and necessary information will be temporarily opened through LogNotice to print.
 	#else
-		#define LOG_SEND_TO_UART   (STD_ON)
+		#define LOG_SEND_TO_UART   (STD_ON)     // LogSync LogAsync and LogNotice are always enabled when printing to the serial port path.
 	#endif
+
+
+Log Serial Port Printing
+---------------------------------------------------------------------
+
+The Horizon MCU keeps the `LOG_SEND_TO_UART` macro enabled by default in the Log interface.
+
+Log serial port output is implemented by calling the UART interface `Uart_SyncDataTrans`, ultimately sending data through the UART hardware's Transmit FIFO to the terminal.
+
+The maximum length of a single log entry is 256 bytes.
+
+.. attention::
+	Since all logs use the same UART hardware, race conditions may occur in multi-core, high-load scenarios, potentially causing log disorder or loss.
+
+1. **Synchronous printing (LogSync and LogNotice)**
+
+.. image:: media_en/LogSync.png
+	:align: center
+
+* Synchronous printing needs to meet the demand for high priority preemption, and the latest logs should be processed first.
+
+* **LogSync** immediately pushes the complete log to the FIFO, then releases the CPU. The UART hardware automatically outputs the log to the terminal.
+
+    Note: This meets log output requirements in normal low-load scenarios.
+
+* **LogNotice** behaves like LogSync in the first half —— pushing data to the FIFO, after that it continues to occupy the CPU and waits for the UART FIFO to empty.
+
+    Note: Some system performance may sacrifices when waiting for the UART FIFO to empty, but timely output of critical information is ensured.
+
+2. **Asynchronous printing (LogAsync and Log_Output)**
+
+.. image:: media_en/LogAsync.png
+	:align: center
+
+* **LogAsync** stores logs to be printed in a buffer first. **Log_Output** is then called in a periodic task to sequentially output buffered logs to the serial port.
+
+* Since **Log_Output** is called in only one task without preemption, it can output each log completely in order until no new logs are stored.
+
+    Note: Asynchronous logging can be adapted to different load scenarios by adjusting buffer capacity and scheduling period. The Horizon default settings are buffer capacity=64 and scheduling period=10ms.
+
+3. **Mixed Usage Consideration**
+
+When synchronous and asynchronous logging are used together, preemption conflicts may still occur due to race conditions. Users should carefully design timing sequences.
 
 
 Log Acore Transfer
@@ -43,7 +93,7 @@ In the above figure,
 MCU-side Log Writing
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The MCU-side logic is located in Service/Log/src/Log_Acore.c.
+The MCU-side logic is located in Service/Log/Common/src/Log_Acore.c.
 
 Log_Send_To_Acore continuously updates MCU_Log_WRITE_INDEX_REG to record the current offset position of the log in the MCU SRAM. After filling 6K, it resets to position 0 and starts over:
 
@@ -147,7 +197,7 @@ Additionally, the API has a maximum limit of 4096 Bytes for each log transfer. L
 
 Providing atomicity protection would degrade the performance of this interface, affecting system real-time performance, which would be counterproductive. Therefore, Horizon does not provide atomic protection for log transfer to Acore by default.
 
-Therefore, when multiple tasks on the MCU call this API simultaneously, there may be issues such as disorder and truncation. If necessary, please implement locking outside the API (as shown in the Lock/Unlock example for illustration).
+Therefore, when multiple tasks on the MCU call this API simultaneously, there may be issues such as disorder and truncation. If necessary, please implement locking outside the API (as shown in the Lock/Unlock example for illustration):
 
 .. code:: c
 
@@ -282,25 +332,4 @@ However, changing this parameter will impact the CPU usage and also affect the r
 			}
 		}
 	}
-
-
-Log Serial Port Printing
----------------------------------------------------------------------
-
-By default, the Horizon MCU keeps the LOG_SEND_TO_UART macro enabled in the Log interface.
-
-The printing of the Log serial port terminal is implemented by internally calling the UART interface through the put_char function.
-
-The implementation of `put_char` is in the `printf_stdarg.c` located in `Service/Log/src/`:
-
-.. code:: c
-
-	#define put_char(c) do {\
-
-		# ...
-		Uart_Putc(); \
-		# ...
-
-		} \
-	} while(0)
 

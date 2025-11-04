@@ -215,6 +215,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
       
     
@@ -554,42 +561,84 @@
     <li class="md-nav__item">
     
     
-      <a href="../crypto_algo/index.html" class="md-nav__link">4. 密码学算法</a>
+      <a href="../fbe/index.html" class="md-nav__link">4. FBE文件加密</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../secure_boot/index.html" class="md-nav__link">5. 安全启动</a>
+      <a href="../crypto_algo/index.html" class="md-nav__link">5. 密码学算法</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../efuse/index.html" class="md-nav__link">6. Efuse介绍</a>
+      <a href="../Security_Policies/index.html" class="md-nav__link">6. Security Policy</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../lifecycle/index.html" class="md-nav__link">7. Lifecycle介绍</a>
+      <a href="../secure_boot/index.html" class="md-nav__link">7. 安全启动</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../key_manager/index.html" class="md-nav__link">8. 密钥管理介绍</a>
+      <a href="../efuse/index.html" class="md-nav__link">8. Efuse介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ivt_xspicp/index.html" class="md-nav__link">9. IVT和XSPICP打包方法</a>
+      <a href="../provision/index.html" class="md-nav__link">9. provision_tool使用说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lifecycle/index.html" class="md-nav__link">10. Lifecycle介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../key_manager/index.html" class="md-nav__link">11. 密钥管理介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hsm_log/index.html" class="md-nav__link">12. Hsm log介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../optee_log/index.html" class="md-nav__link">13. optee log介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ivt_xspicp/index.html" class="md-nav__link">14. IVT和XSPICP打包方法</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_debug/index.html" class="md-nav__link">15. Secure Debug</a>
       
     
     </li></ul>
@@ -613,6 +662,13 @@
     
     
       <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
       
     
     </li>
@@ -809,7 +865,7 @@
 <section id="id5">
 <h2 id="id5"><span class="section-number">1.2.1. </span>系统架构<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <p>从安全角度，J6的系统架构如下图所示：</p>
-<img alt="" class="align-center" src="../../_images/image39.png"/>
+<img alt="" class="align-center" src="../../_images/image312.png"/>
 <p>其中，J6分为3个Security等级，从高到低分别定义如下：</p>
 <img alt="" class="align-center" src="../../_images/secure_level.png"/>
 <p>详解如下：</p>
@@ -963,7 +1019,7 @@
 <h2 id="id10"><span class="section-number">1.3.2. </span>启动模式<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h2>
 <section id="bootmode1">
 <h3 id="bootmode1"><span class="section-number">1.3.2.1. </span>BootMode1<a class="headerlink" href="#bootmode1" title="Link to this heading">¶</a></h3>
-<img alt="" class="align-center" src="../../_images/image79.png"/>
+<img alt="" class="align-center" src="../../_images/image75.png"/>
 <p>BootMode1是标准的启动方式：</p>
 <p>1.HSM Boot ROM引导HSM Firmware。</p>
 <p>2.HSM Firmware引导Host SBL。</p>
@@ -971,7 +1027,7 @@
 </section>
 <section id="bootmode3">
 <h3 id="bootmode3"><span class="section-number">1.3.2.2. </span>BootMode3<a class="headerlink" href="#bootmode3" title="Link to this heading">¶</a></h3>
-<img alt="" class="align-center" src="../../_images/image89.png"/>
+<img alt="" class="align-center" src="../../_images/image85.png"/>
 <p>BootMode3是一种旁路HSM Firmware的启动方式：</p>
 <p>1.HSM Boot ROM引导Host SBL。</p>
 <p>结合上述启动介质章节内容，BootMode3可细分为BootMode3.F和BootMode3.S。需要注意的是，由于HSM Firmware被旁路，因此引导Host SBL一定是Non-Secure Mode。</p>
@@ -1109,7 +1165,8 @@
 <p>1） 由Arm Cryptographic Extension（下文简称为ARM-CE）提供。</p>
 <p>ARM-CE在qnx中提供AES对称加解密和SHA2哈希算法，用户也可以使用libarmce开源库来调用此类算法。</p>
 <p>2） 由硬件安全模块（Hardware SecurityModule，下文简称为HSM）提供。</p>
-<p>HSM中包含了hsm crypto，支持使用硬件加解密引擎来调用对称算法、哈希算法、非对称算法、密钥协商算法等。</p>
+<p>HSM中包含了crypto provider，支持使用硬件加解密引擎来调用对称算法、哈希算法、非对称算法、密钥协商算法等。</p>
+<p>用户可以使用openssl标准API或者libhb_crypto来调用HSM算法，libhb_crypto用来补充当前openssl尚不支持的一些算法类型：比如ECIES等。</p>
 <img alt="" class="align-center" src="../../_images/crypto_qnx.png"/>
 <p>TEE密码学算法可以参考 <a class="reference internal" href="../crypto_algo/index.html"><span class="doc">密码学算法</span></a>。</p>
 </section>

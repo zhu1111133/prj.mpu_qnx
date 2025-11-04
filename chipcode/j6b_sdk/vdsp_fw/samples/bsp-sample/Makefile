@@ -19,6 +19,14 @@ REALPATH_TOP_PATH:=$(realpath $(TOP_PATH))
 REALPATH_VDSP_TC_PATH:=$(realpath $(VDSP_TC_PATH))
 VDSP_TC_PATH:=$(REALPATH_TOP_PATH)/$(shell realpath --relative-to=$(REALPATH_TOP_PATH) $(REALPATH_VDSP_TC_PATH))
 DIRS += $(shell find $(VDSP_TC_PATH) -type d)
+
+# dir filter
+ifeq ("$(HR_TARGET_PROJECT)","j6b")
+DIRS := $(filter-out %_Q8, $(DIRS))
+else
+DIRS := $(filter-out %_V130, $(DIRS))
+endif
+
 INCS += -I$(VDSP_TC_PATH)
 INCS += -I$(VDSP_TC_PATH)/inc
 INCS += -I$(VDSP_TC_PATH)/autotest/flip_ivp_test

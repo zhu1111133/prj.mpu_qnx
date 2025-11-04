@@ -68,8 +68,9 @@
 			iommu_same_sid = <1>;
 			sid-reg-base = <0x37400000 0x10000>;
 			iommu-cfgs = <0x8>, <0x10>;
-			resets = <&smc_reset RST_IDX_CAM_CPE0_CIM>;
-			reset-names = "cim_rst";
+			resets = <&smc_reset RST_IDX_CAM_CPE0_CIM>,
+					<&smc_reset RST_IDX_CAM_CPE0_CIM_ISP>;
+			reset-names = "cim_rst", "fifo_rst";
 		};
 
 		cim4: cim4 {
@@ -147,8 +148,8 @@
 		lpwm0: lpwm0@24062000 {
 			compatible = "hobot,hobot-lpwm";
 			reg = <0 0x24062000 0 0x1000>;
-			// pinctrl-names = "default";
-			// pinctrl-0 = <&cam_lpwm0>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&cam_lpwm0>;
 			clocks = <&scmi_smc_clk CLK_IDX_ISP_D2_CLK>;
 			clock-names = "lpwm_clk";
 			clock-frequency = <400000000>;
@@ -161,6 +162,12 @@
 			channel = <1 1 1 1>;
 			// fusa-cfg = <&peri_sys>;
 			// fusa-erm = <&peri_erm>;
+			status = "okay";
+		};
+
+		lpwmstl: lpwmstl@24040000 {
+			compatible = "hobot,lpwm-stl";
+			regmap-reg = <&cam_sys_reg>;
 			status = "okay";
 		};
 

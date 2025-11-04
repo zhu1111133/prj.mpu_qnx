@@ -26,9 +26,14 @@
 #include <hb_autosense.h>
 #include <hb_lifecycle.h>
 #include <hb_hsm_prov.h>
+#include <hb_efuse.h>
 #include <sys/stat.h>
 #include <fcntl.h>
 #include <unistd.h>
+
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define KEYMGT_V2 1
+#endif
 
 #define SUCCESS (0)
 #define FAILD (-1)
@@ -37,8 +42,8 @@
 #define DEBUG_MODE_STR "debug"
 #define RELEASE_MODE_STR "release"
 
-#define CUSTOMER_BANK_NUM	(47U)
-#define HORIZON_LOCK_BANK_NUM	(4U) //2 bank reserved
+#define CUSTOMER_BANK_NUM	(28U)
+#define HORIZON_LOCK_BANK_NUM	(3U) //2 bank reserved
 #define HCK_BANK_NUM	(4U)
 #define HUK_BANK_NUM	(4U)
 #define HRK_BANK_NUM	(8U)
@@ -46,22 +51,44 @@
 #define SHA256_BANK	(8u)
 #define TOTAL_BANKS	(CUSTOMER_BANK_NUM + HUK_BANK_NUM + FLAGRegin_BANK + HRK_BANK_NUM + HCK_BANK_NUM + HORIZON_LOCK_BANK_NUM + SHA256_BANK)
 
-#define KEYIMAGE_PATH		"/userdata/block/platform/by-name/keyimage"
-#define KEYIMAGE_BAK_PATH	"/userdata/block/platform/by-name/keyimage_bak"
+#define FPT_PATH		"/userdata/block/platform/by-name/fpt"
 
-#define HSMFW_PATH		"/userdata/block/platform/by-name/HSM_FW"
-#define HSMFW_BAK_PATH		"/userdata/block/platform/by-name/HSM_FW_bak"
+#define HSMFW_PATH		"/userdata/block/platform/by-name/HSM_FW_a"
+#define HSMFW_BAK_PATH		"/userdata/block/platform/by-name/HSM_FW_b"
 
-#define HSMRCA_PATH		"/userdata/block/platform/by-name/HSM_RCA"
-#define HSMRCA_BAK_PATH		"/userdata/block/platform/by-name/HSM_RCA_bak"
+#define KEYIMAGE_PATH		"/userdata/block/platform/by-name/keyimage_a"
+#define KEYIMAGE_BAK_PATH	"/userdata/block/platform/by-name/keyimage_b"
+
+#define SBL_PATH		"/userdata/block/platform/by-name/SBL_a"
+#define SBL_BAK_PATH	"/userdata/block/platform/by-name/SBL_b"
+
+#define SPL_PATH		"/userdata/block/platform/by-name/spl_a"
+#define SPL_BAK_PATH		"/userdata/block/platform/by-name/spl_b"
+
+#define MCU_PATH		"/userdata/block/platform/by-name/MCU_a"
+#define MCU_BAK_PATH		"/userdata/block/platform/by-name/MCU_b"
 
 #define HSMFW_OHP_EXPORT_PATH "/userdata/hsmfw_se_ohp.pkg"
-#define HSMRCA_OHP_EXPORT_PATH "/userdata/hsmrca_ohp.pkg"
 
-#define HSMFW_LEN_BYTE		(1024 * 512)
-#define HSMRCA_LEN_BYTE		(1024 * 256)
-#define KEYIMAGE_LEN_BYTE	(1024 * 256)
+#define HSMFW_LEN_BYTE		(1024 * 384)
+#define KEYIMAGE_LEN_BYTE	(1024 * 32)
+#define SBL_LEN_BYTE	(1024 * 768)
+#define SPL_LEN_BYTE    (1024 * 384)
+#define MCU_LEN_BYTE    (1024 * 128)
+#define FPT_LEN_BYTE	(1024 * 32)
 #define SIGN_LEN_BYTE		(1024 * 2)
+
+#define RECOVERY_PATH		"/userdata/block/platform/by-name/recovery"
+#define KEYIMAGE_R_OFFSET  0
+#define SBL_R_OFFSET (KEYIMAGE_LEN_BYTE)
+#define HSMFW_R_OFFSET (KEYIMAGE_LEN_BYTE + SBL_LEN_BYTE)
+#define SPL_R_OFFSET (KEYIMAGE_LEN_BYTE + SBL_LEN_BYTE + HSMFW_LEN_BYTE)
+#define MCU_R_OFFSET (KEYIMAGE_LEN_BYTE + SBL_LEN_BYTE + HSMFW_LEN_BYTE + SPL_LEN_BYTE)
+
+static uint8_t hsm_debug_gmac[EFUSE_AUTH_GMAC_SIZE] = {0};
+static uint8_t hsm_debug_ktk_iv[] = {0xd6,0x9b,0xca,0xee,0xc3,0x92,0xaf,0x9a,0x54,0x86,0xde,0xee};
+static uint8_t hsm_debug_nouce[] =  {0xe2,0xc0,0xc2,0x75,0x67,0x86,0x38,0xdc,0x47,0x42,0x4f,0x9c,0xb4,0xa3,0xe0,0x44,
+                            0xe2,0xc0,0xc2,0x75,0x67,0x86,0x38,0xdc,0x47,0x42,0x4f,0x9c,0xb4,0xa3,0xe0,0x44};
 
 static uint32_t EfuseMapBuf[TOTAL_BANKS] = {0};
 
@@ -76,6 +103,7 @@ typedef enum{
 	CMD_PROV_HELP,
 	CMD_PROV_SET_LIFECYCLE,
 	CMD_EXPORT_OHP_IMG,
+	CMD_PROV_DESTROY_KEY,
 }prov_cmd;
 
 const char* LifecycleStr[] = {
@@ -112,13 +140,16 @@ static int getFileSize(const char *filename)
 static int read_file(const char *filename, uint8_t * buffer, uint32_t buffer_len)
 {
 	int fd;
+	int ret = 0;
+
 	fd = open(filename, O_RDONLY);
-	if (fd == -1) {
+	if (fd < 0) {
 		printf("%s %d failed\n", __func__, __LINE__);
 		return FAILD;
 	}
 
-	if (read(fd, buffer, buffer_len) < 0) {
+	ret = read(fd, buffer, buffer_len);
+	if (ret < 0) {
 		printf("%s %d failed\n", __func__, __LINE__);
 		close(fd);
 		return FAILD;
@@ -139,6 +170,7 @@ static int write_file(const char *filename, uint8_t * buffer, uint32_t buffer_le
 	}
 
 	if (write(fd, buffer, buffer_len) < 0) {
+		perror(": \n");
 		printf("%s %d failed\n", __func__, __LINE__);
 		close(fd);
 		return FAILD;
@@ -175,6 +207,10 @@ static int prov_img(const char *img_path, const char *img_bak_path, uint32_t img
 	int res = SUCCESS;
 	uint8_t * buffer = NULL;
 
+	if (img_path == NULL) {
+		return FAILD;
+	}
+
 	buffer = (uint8_t *)malloc(img_len + SIGN_LEN_BYTE);
 	if (buffer == NULL) {
 		printf("%s %d failed\n", __func__, __LINE__);
@@ -182,31 +218,140 @@ static int prov_img(const char *img_path, const char *img_bak_path, uint32_t img
 	}
 	memset(buffer, 0, img_len + SIGN_LEN_BYTE);
 
+	printf("%s, img len: %x \n", img_path, img_len + SIGN_LEN_BYTE);
 	res = read_file(img_path, buffer, img_len);
 	if (res == FAILD) {
 		printf("%s %d failed\n", __func__, __LINE__);
 		goto end;
 	}
 
-	res = write_file(img_path, buffer, img_len + SIGN_LEN_BYTE);
-	if (res == FAILD) {
-		printf("%s %d failed\n", __func__, __LINE__);
-		goto end;
-	}
-	res = write_file(img_bak_path, buffer, img_len + SIGN_LEN_BYTE);
-	if (res == FAILD) {
-		printf("%s %d failed\n", __func__, __LINE__);
-		goto end;
+	if (img_path != NULL) {
+		res = write_file(img_path, buffer, img_len + SIGN_LEN_BYTE);
+		if (res == FAILD) {
+			printf("%s %d failed\n", __func__, __LINE__);
+			goto end;
+		}
 	}
 
+	if (img_bak_path != NULL) {
+		res = write_file(img_bak_path, buffer, img_len + SIGN_LEN_BYTE);
+		if (res == FAILD) {
+			printf("%s %d failed\n", __func__, __LINE__);
+			goto end;
+		}
+	}
 end:
 	free(buffer);
 	return res;
 }
 
+enum image_tag_t {
+        TAG_INVALID = 0,
+
+        TAG_IVT = 0xD0,
+        TAG_HSCP,
+        TAG_HSMFW,
+        TAG_HSMRCA,
+        TAG_KIMG,
+        TAG_SBL,
+        TAG_MISC,
+        TAG_CMD,
+        TAG_IVF,
+        TAG_MCU,
+        TAG_SPL,
+};
+
+static int prov_img_recovery(enum image_tag_t tag, uint32_t img_len)
+{
+	uint8_t * buffer = NULL;
+	uint32_t offset = 0;
+	uint32_t bytes_read;
+	uint32_t bytes_written;
+	int fd;
+
+	printf("%s : tag = %d, img_len = %d\n", __func__, tag, img_len);
+
+	buffer = (uint8_t *)malloc(img_len + SIGN_LEN_BYTE);
+	if (buffer == NULL) {
+		printf("%s %d failed\n", __func__, __LINE__);
+		return FAILD;
+	}
+	memset(buffer, 0, img_len + SIGN_LEN_BYTE);
+
+	switch (tag) {
+		case TAG_HSMFW:
+			offset = HSMFW_R_OFFSET;
+			break;
+		case TAG_KIMG:
+			offset = KEYIMAGE_R_OFFSET;
+			break;
+		case TAG_SBL:
+			offset = SBL_R_OFFSET;
+			break;
+		case TAG_SPL:
+			offset = SPL_R_OFFSET;
+			break;
+		case TAG_MCU:
+			offset = MCU_R_OFFSET;
+			break;
+		default:
+			printf("prov_img_recovery tag error\n");
+			free(buffer);
+			return -1;
+	}
+
+	fd = open(RECOVERY_PATH, O_RDWR);
+	if (fd == -1) {
+		printf("Failed to open %s", RECOVERY_PATH);
+		free(buffer);
+		return -1;
+	}
+
+	if (lseek(fd, offset, SEEK_SET) == -1) {
+		perror("lseek failed");
+		close(fd);
+		free(buffer);
+		return -1;
+	}
+
+	bytes_read = read(fd, buffer, img_len);
+	if (bytes_read == -1) {
+		perror("read failed");
+		close(fd);
+		free(buffer);
+		return -1;
+	}
+
+	if (lseek(fd, offset, SEEK_SET) == -1) {
+		perror("lseek failed");
+		close(fd);
+		free(buffer);
+		return -1;
+	}
+
+	bytes_written = write(fd, buffer, bytes_read + SIGN_LEN_BYTE);
+	if (bytes_written == -1) {
+		perror("write failed");
+		close(fd);
+		free(buffer);
+		return -1;
+	}
+
+	close(fd);
+	free(buffer);
+	return 0;
+}
+
 static int prov_imgs()
 {
 	int res = SUCCESS;
+	uint32_t lc;
+
+	if(hb_lifecycle_read(&lc) != 0) {
+		printf("get lifecycle failed\n");
+		res = FAILD;
+		return res;
+	}
 
 	res = prov_img(HSMFW_PATH, HSMFW_BAK_PATH, HSMFW_LEN_BYTE);
 	if (res == FAILD) {
@@ -214,16 +359,68 @@ static int prov_imgs()
 		goto end;
 	}
 
-	res = prov_img(HSMRCA_PATH, HSMRCA_BAK_PATH, HSMRCA_LEN_BYTE);
+	res = prov_img_recovery(TAG_HSMFW, HSMFW_LEN_BYTE);
 	if (res == FAILD) {
-		printf("hsmrca re-encrypt failed\n");
+		printf("hsmfw_r re-encrypt failed\n");
 		goto end;
 	}
 
-	res = prov_img(KEYIMAGE_PATH, KEYIMAGE_BAK_PATH, KEYIMAGE_LEN_BYTE);
-	if (res == FAILD) {
-		printf("keyimge re-encrypt failed\n");
-		goto end;
+	if (lc == 2) {
+		res = prov_img(FPT_PATH, NULL, FPT_LEN_BYTE);
+		if (res == FAILD) {
+			printf("fpt re-encrypt failed\n");
+			goto end;
+		}
+	}
+
+	if (lc != 2) {
+		res = prov_img(KEYIMAGE_PATH, KEYIMAGE_BAK_PATH, KEYIMAGE_LEN_BYTE);
+		if (res == FAILD) {
+			printf("keyimge re-encrypt failed\n");
+			goto end;
+		}
+
+		res = prov_img(SBL_PATH, SBL_BAK_PATH, SBL_LEN_BYTE);
+		if (res == FAILD) {
+			printf("sbl re-encrypt failed\n");
+			goto end;
+		}
+
+		res = prov_img(SPL_PATH, SPL_BAK_PATH, SPL_LEN_BYTE);
+		if (res == FAILD) {
+			printf("spl re-encrypt failed\n");
+			goto end;
+		}
+
+		res = prov_img(MCU_PATH, MCU_BAK_PATH, MCU_LEN_BYTE);
+		if (res == FAILD) {
+			printf("mcu re-encrypt failed\n");
+			goto end;
+		}
+
+		res = prov_img_recovery(TAG_KIMG, KEYIMAGE_LEN_BYTE);
+		if (res == FAILD) {
+			printf("keyimage_r re-encrypt failed\n");
+			goto end;
+		}
+
+		res = prov_img_recovery(TAG_SBL, SBL_LEN_BYTE);
+		if (res == FAILD) {
+			printf("sbl_r re-encrypt failed\n");
+			goto end;
+		}
+
+		res = prov_img_recovery(TAG_SPL, SPL_LEN_BYTE);
+		if (res == FAILD) {
+			printf("spl_r re-encrypt failed\n");
+			goto end;
+		}
+
+		res = prov_img_recovery(TAG_MCU, MCU_LEN_BYTE);
+		if (res == FAILD) {
+			printf("mcu_r re-encrypt failed\n");
+			goto end;
+		}
 	}
 
 end:
@@ -256,19 +453,6 @@ static int export_ohp_imgs()
 		goto end;
 	}
 
-	memset(buffer, 0, img_len);
-	img_len = 1024;
-	res = read_file(HSMRCA_PATH, buffer, img_len);
-	if (res == FAILD) {
-		printf("%s %d failed\n", __func__, __LINE__);
-		goto end;
-	}
-
-	res = creat_and_write_file(HSMRCA_OHP_EXPORT_PATH, buffer, img_len);
-	if (res == FAILD) {
-		printf("%s %d failed\n", __func__, __LINE__);
-		goto end;
-	}
 end:
 	free(buffer);
 	return res;
@@ -276,6 +460,11 @@ end:
 
 static void usage(char* app)
 {
+#ifdef KEYMGT_V2
+	printf("provision v2.0.");
+#else
+	printf("provision v1.0.");
+#endif
 	printf("%s:\n"
 			"--prov-efusemap efuse_map.bin.enc  prov customer efuse map\n"
 			"--prov-finish                      set lifecycle to OHP, provision ending\n"
@@ -287,6 +476,7 @@ static void usage(char* app)
 			"--keep-autosense-reset             keep autosense value before reboot\n"
 			"--debug_ctrl_read             get debug ctrl val\n"
 			"--export_ohp_img             export ohp img\n"
+			"--destroy_key                destroy all key\n"
 			"--help                             show help info\n"
 			, app);
 }
@@ -310,6 +500,7 @@ int main(int argc, char *argv[])
 		{"help", no_argument, NULL, CMD_PROV_HELP},
 		{"set-lifecycle", required_argument, NULL, CMD_PROV_SET_LIFECYCLE},
 		{"export_ohp_img", no_argument, NULL, CMD_EXPORT_OHP_IMG},
+		{"destroy_key", required_argument, NULL, CMD_PROV_DESTROY_KEY},
 		{NULL, 0, NULL, 0}
 	};
 
@@ -359,6 +550,14 @@ int main(int argc, char *argv[])
 					return res;
 				}
 				printf("efusemap provision success\n");
+#ifdef KEYMGT_V2
+				printf("start Re-encryption.\n");
+				res = prov_imgs();
+				if (res == FAILD) {
+					printf("hsmfw, hsmrca, ivt, xspicp provision failed\n");
+				}
+				printf("hsmfw, sbl, ivt, xspicp re-encryt end\n");
+#endif
 				res = SUCCESS;
 				return res;
 
@@ -368,8 +567,12 @@ int main(int argc, char *argv[])
 					res = FAILD;
 					return res;
 				}
+#ifdef KEYMGT_V2
+				if ((lc != 2) && (lc != 3)) {
+#else
 				if (lc != 3) {
-					printf("lifecycle should be 3, but now it is %d\n", lc);
+#endif
+					printf("lifecycle should be 2 or 3, but now it is %d\n", lc);
 					res = FAILD;
 					return res;
 				}
@@ -389,8 +592,13 @@ int main(int argc, char *argv[])
 					res = FAILD;
 					return res;
 				}
+#ifdef KEYMGT_V2
+				if ((lc != 2) && (lc != 3)) {
+					printf("lifecycle should be 2 or 3, but now it is %d\n", lc);
+#else
 				if (lc != 3) {
 					printf("lifecycle should be 3, but now it is %d\n", lc);
+#endif
 					res = FAILD;
 					return res;
 				}
@@ -404,14 +612,8 @@ int main(int argc, char *argv[])
 
 			case CMD_PROV_GET_LIFECYCLE:
 				if(hb_lifecycle_read(&lc) != 0) {
-#if 0
 					printf("get lifecycle failed\n");
 					res = FAILD;
-#else
-					lc = 0;
-					printf("lifecycle: %d -- %s\n", lc, LifecycleStr[lc]);
-					res = lc;
-#endif
 				} else {
 					printf("lifecycle: %d -- %s\n", lc, LifecycleStr[lc]);
 					res = lc;
@@ -489,7 +691,32 @@ int main(int argc, char *argv[])
 				export_ohp_imgs();
 				printf("export_ohp_img end.\n");
 				return res;
-
+			case CMD_PROV_DESTROY_KEY:
+				/* get auth gmac */
+				res = getFileSize(optarg);
+				if (res < 0) {
+					printf("%s %d failed\n", __func__, __LINE__);
+					return res;
+				}
+				if (res != (EFUSE_AUTH_GMAC_SIZE)) {
+					printf("%s size = %d error, it should be %d bytes", optarg, res, EFUSE_AUTH_GMAC_SIZE);
+					res = FAILD;
+					return res;
+				}
+				res = read_file(optarg, (uint8_t *)hsm_debug_gmac, EFUSE_AUTH_GMAC_SIZE);
+				if (res < 0) {
+					printf("%s %d failed\n", __func__, __LINE__);
+					return res;
+				}
+#if PROVISION_DEBUG
+				hexdump((uint8_t *)hsm_debug_gmac, EFUSE_AUTH_GMAC_SIZE);
+#endif
+				res = hb_efuse_destroy_key(hsm_debug_nouce, EFUSE_AUTH_NOUCE_SIZE, hsm_debug_ktk_iv, EFUSE_AUTH_IV_SIZE, hsm_debug_gmac, EFUSE_AUTH_GMAC_SIZE);
+				if (res < 0)
+					printf("hb efuse destroy key failed\n");
+				else
+					printf("hb efuse destroy key succeed\n");
+				return res;
 			default:
 				printf("unsupport: cmd %d\n", opt);
 				usage(argv[0]);

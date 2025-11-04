@@ -22,8 +22,8 @@
     # Options specific to this BSP:
     #
     # [+raw]
-    [+keeplinked] startup-hobotj6x-evm -u arg -vvvvv -P4 -c clst0:0x03,clst1:0x0C,clst2:0x07,clst3:0x0B,clst4:0x0D,clst5:0x0E
-    #kdumper -C -v -w external
+    [+keeplinked] startup-hobotj6x-evm -u arg -vvvvv -P4 -c clst0:0x03,clst1:0x0C,clst2:0x07,clst3:0x0B,clst4:0x0D,clst5:0x0E, -W20000
+    kdumper -C -v -w external
     #kdumper-mem -b0x480000000 -l384 -v -c
 
     #######################################################################
@@ -32,7 +32,7 @@
     ##     i.e. These are the paths searched by setuid/setgid binaries.
     ##          (confstr(_CS_PATH...) and confstr(_CS_LIBPATH...))
     #######################################################################
-    PATH=/proc/boot:/bin:/usr/bin:/usr/photon/bin:/opt/bin:/sbin:/usr/sbin:/usr/lib:/tmp:/etc:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin
+    PATH=/proc/boot:/bin:/usr/bin:/usr/photon/bin:/opt/bin:/sbin:/usr/sbin:/usr/lib:/tmp:/etc:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin:/app/bin
     # [+raw]
     LD_LIBRARY_PATH=/usr/hobot/lib/sensor:/proc/boot:/lib:/usr/lib:/lib/dll:/opt/lib:/usr/photon/lib:/usr/lib:/tmp:/etc:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci
     [+keeplinked] procnto-smp-instr -v -mr
@@ -72,10 +72,6 @@
 
 	/etc/init.d/hobot-appinit.sh &
 
-	waitfor /dev/io-sock/devs-dwceqos.so/dwceqos0
-
-	start_sshd
-
 	qconn port=8133
 }
 
@@ -85,7 +81,6 @@
 [type=link] /tmp=/userdata/tmp
 [type=link] /var/log=/tmp
 [type=link] /usr/tmp=/tmp
-[type=link] /data=/userdata
 
 # linux system tools in QNX
 [type=link] /bin/killall=/bin/slay
@@ -294,9 +289,6 @@ fi
 [uid=0 gid=0 perms=644] /etc/pf.os=../../../install/etc/pf.os
 [uid=0 gid=0 perms=644] /etc/pf.conf=../../../install/etc/pf.conf
 [uid=0 gid=0 perms=644] /etc/slm/init_qnx.rc=../../../install/etc/slm/init_qnx.rc
-
-
-[uid=0 gid=0 perms=644] /opt/version=../../../install/etc/sw_version
 ################################################################################################
 ## PCI
 ################################################################################################
@@ -418,14 +410,13 @@ qnxdriver:x:1001
 [uid=0 gid=0 type=dir dperms=0755] /boot
 [uid=0 gid=0 type=dir dperms=0755] /qnx6fs
 [uid=0 gid=0 type=dir dperms=0755] /system
-[uid=0 gid=0 type=dir dperms=0755] /asw
+[uid=0 gid=0 type=dir dperms=0755] /app
 [uid=0 gid=0 type=dir dperms=0755] /app_param
 [uid=0 gid=0 type=dir dperms=0755] /map
 [uid=0 gid=0 type=dir dperms=0755] /ota
 [uid=0 gid=0 type=dir dperms=0755] /userdata
 [uid=0 gid=0 type=dir dperms=0755] /backhaul
 [uid=0 gid=0 type=dir dperms=0755] /nfs
-[uid=0 gid=0 type=dir dperms=0755] /opt
 
 ################################################################################################
 ## Shared libraries for logging and debugging
@@ -520,7 +511,7 @@ libiconv.so.1
 ## CJSON MINIZIP LIBHPATCHZ
 ###########################################################################
 [uid=0 gid=0 perms=644] /lib/libminizip.so=../../../install/aarch64le/lib/libminizip.so.1
-[uid=0 gid=0 perms=644] /lib/libccjson.so=../../../install/aarch64le/lib/libccjson.so.1
+[uid=0 gid=0 perms=644] /lib/libcjson.so=../../../install/aarch64le/lib/libcjson.so.1
 [uid=0 gid=0 perms=644] /lib/libhpatchz.so=../../../install/aarch64le/lib/libhpatchz.so.1
 
 [uid=0 gid=0 perms=755] /sbin/boardinfo=../../../install/aarch64le/sbin/boardinfo
@@ -753,16 +744,14 @@ export SYSNAME=nto
 export TERM=qansi
 export HOME=/
 export LD_LIBRARY_PATH=/usr/hobot/lib/sensor:/proc/boot:/lib:/usr/lib:/lib/dll:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci
-export PATH=/proc/boot:/bin:/usr/bin:/sbin:/usr/sbin:/usr/local/bin:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin:/opt/bin
+export PATH=/proc/boot:/bin:/usr/bin:/sbin:/usr/sbin:/usr/local/bin:/system/bin:/system/sbin:/system/usr/bin:/system/usr/sbin:/app/bin
 export SHELL=/bin/sh
 export DISPLAY=127.1:0
 export HOSTNAME=Neutrino
 export TMPDIR=/tmp
 export LOGNAME=root
 export BMEM_CACHEABLE=true
-export BOARDID=`on -W 3 -w /sys/class/boardinfo cat /sys/class/boardinfo/adc_boardid`
-export BOARDNAME=`on -W 3 -w /sys/class/boardinfo cat /sys/class/boardinfo/hw_name`
-export PS1='$(whoami)@$BOARDNAME:$(pwd)# '
+export PS1='$(whoami)@hobot:$(pwd)# '
 export LOGLEVEL=3
 export QH_LOG_CONFIG_CTX=all:slog2=info
 export QH_LOG_CONFIG_SLOG2="high:min_sev=warning;low:pages=32;flags:discard_newline"

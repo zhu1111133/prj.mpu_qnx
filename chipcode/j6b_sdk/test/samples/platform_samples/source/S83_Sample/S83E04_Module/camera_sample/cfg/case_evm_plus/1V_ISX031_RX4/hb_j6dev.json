@@ -1,0 +1,29 @@
+{
+	"comment": "4v yuv422 1920x1536: 4xisx031(longhorn fov200) -> max96724 sub-board",
+	"deserial_0": {
+		"deserial_name": "max96724",
+		"deserial_addr": "0x27",
+		"deserial_gpio": {
+			"camerr_pin": [7, 8, 3, 2],
+			"trig_pin": [0]
+		},
+		"poc": {
+			"poc_addr": "0x28",
+			"poc_map": "0x2013"
+		}
+	},
+	"port_0": {
+		"sensor_name": "isx031std",
+		"serial_addr": "0x41",
+		"sensor_addr": "0x11",
+		"sensor_mode": 1,
+		"fps": 30,
+		"width": 1920,
+		"height": 1536,
+		"extra_mode": 10,
+		"config_index": 0,
+		"deserial_index": 0,
+		"deserial_port": 0
+	}
+}
+

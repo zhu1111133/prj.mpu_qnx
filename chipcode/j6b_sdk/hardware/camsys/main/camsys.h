@@ -66,6 +66,10 @@ struct camsys_thread_entity {
  * The MAX hardware instance number of MIPIDEV
  */
 #define MIPIDEV_MAX_NUM  2
+/**
+ * The MAX hardware instance number of LPWM
+ */
+#define LPWM_MAX_NUM	3
 #elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
 /**
  * The MAX hardware instance number of CIM
@@ -103,6 +107,10 @@ struct camsys_thread_entity {
  * The MAX hardware instance number of MIPIDEV
  */
 #define MIPIDEV_MAX_NUM  1
+/**
+ * The MAX hardware instance number of LPWM
+ */
+#define LPWM_MAX_NUM	1
 #endif
 
 /*MIPI driver CONFIG*/

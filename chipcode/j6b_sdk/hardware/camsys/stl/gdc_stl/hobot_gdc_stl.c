@@ -1025,8 +1025,10 @@ int __init hobot_gdc_stl_init(void)
 	for (i = 0u; i < GDC_MAX_HW_ID; i++) {
 		ret = gdc_stl_register(i);
 		if (ret < 0) {
-			for (j = 0u; j < i; j++)
+			for (j = 0u; j < i; j++) {
+				//coverity[DEADCODE : SUPPRESS]
 				gdc_stl_unregister(j);
+			}
 			vio_err("[P%d] %s: failed(%d)\n", i, __func__, ret);
 			break;
 		}

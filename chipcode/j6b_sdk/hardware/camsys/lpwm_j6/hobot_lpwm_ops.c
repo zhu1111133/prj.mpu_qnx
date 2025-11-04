@@ -428,6 +428,7 @@ int32_t lpwm_close(struct vio_video_ctx *vctx)
 	lpwm_check_utype(lpwm, CAMSYS);
 
 	lpwm_single_channel_stream(lpwm, c_id, LPWM_STREAM_OFF);
+	lpwm_interrupt_config(lpwm->base, 0);
 
 	return lpwm_channel_free(lpwm, c_id, CAMSYS);
 }

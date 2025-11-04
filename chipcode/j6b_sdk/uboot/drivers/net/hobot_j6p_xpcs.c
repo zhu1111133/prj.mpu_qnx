@@ -708,6 +708,8 @@ static int hobot_config_usxgmii_10g(void * xpcs_base, u32 tx_eq, u32 vboost)
 
 static void hobot_hsis_init(struct hobot_hsis_priv *hb_hsis_priv, void * hsis_base, void * gmac0_xpcs_base, void * gmac1_xpcs_base, void * pcie_phy_apb_base)
 {
+	void * eth_phy_apb_base = (void *)hb_hsis_priv->eth_phy_apb_regs;
+
 	//phy0 reset
 	iowritel(hsis_base, 0x18, 0); //pcs reset
 	debug("%s: line=%d val[hsis_base:0x18]:0x%08x\n\n", __func__, __LINE__, readl(hsis_base + 0x18));
@@ -719,8 +721,10 @@ static void hobot_hsis_init(struct hobot_hsis_priv *hb_hsis_priv, void * hsis_ba
 	if (hb_hsis_priv->refclk_mode == 0u) {
 		//eth internal ref clock
 		clrbits_le32(pcie_phy_apb_base, BIT(16));
+		clrbits_le32(eth_phy_apb_base, BIT(16));
 	} else {
 		setbits_le32(pcie_phy_apb_base, BIT(16));
+		setbits_le32(eth_phy_apb_base, BIT(16));
 	}
 
 	//pcie_refclk_mode_set(hb_hsis_priv->refclk_mode, hb_hsis_priv->hsi_mode);
@@ -754,7 +758,7 @@ static int hobot_xpcs_phy_boot(struct hobot_hsis_priv *hb_hsis_priv, void *pcie_
 							PHY0_SRAM_INIT_DONE, true,
 							100, false);
 	if (ret < 0) {
-		pr_err("%p: serdes phy boot timeout\n", pcie_phy_apb_base);
+		pr_err("%p: phy0 serdes phy boot timeout\n", pcie_phy_apb_base);
 		return ret;
 	}
 	iosetbits(pcie_phy_apb_base, PHY0_SRAM_CTRL_REG, PHY0_SRAM_EXT_LD_DONE);
@@ -781,6 +785,7 @@ static int hobot_xpcs_phy1_boot(struct hobot_hsis_priv *hb_hsis_priv)
 							100, false);
 	if (ret < 0) {
 		pr_err("phy1 serdes phy boot timeout\n");
+		return ret;
 	}
 	//assert sram external loading done
 	iosetbits(xpcs_regs0, XPCS_PMA_MP_SRAM, SRAM_EXT_LD_DN);
@@ -879,6 +884,7 @@ static int hobot_xpcs_phy1_boot(struct hobot_hsis_priv *hb_hsis_priv)
 							100, false);
 	if (ret < 0) {
 		pr_err("phy1 serdes phy boot timeout after refresh config\n");
+		goto timeout_err;
 	}
 	//assert sram external loading done
 	iosetbits(xpcs_regs0, XPCS_PMA_MP_SRAM, SRAM_EXT_LD_DN);
@@ -891,24 +897,28 @@ static int hobot_xpcs_phy1_boot(struct hobot_hsis_priv *hb_hsis_priv)
 							100);
 	if (ret < 0) {
 		pr_err("%p: xpcs power good timeout after refresh config\n", xpcs_regs0);
+		goto timeout_err;
 	}
 	ret = wait_for_bits(xpcs_regs1 + XPCS_XS_DIG_STS, VR_MII_DIG_STS_PSEQ_STATE_MASK,
 							VR_MII_DIG_STS_PSEQ_STATE, true,
 							100);
 	if (ret < 0) {
 		pr_err("%p: xpcs power good timeout after refresh config\n", xpcs_regs1);
+		goto timeout_err;
 	}
 	ret = wait_for_bits(xpcs_regs2 + XPCS_XS_DIG_STS, VR_MII_DIG_STS_PSEQ_STATE_MASK,
 							VR_MII_DIG_STS_PSEQ_STATE, true,
 							100);
 	if (ret < 0) {
 		pr_err("%p: xpcs power good timeout after refresh config\n", xpcs_regs0);
+		goto timeout_err;
 	}
 	ret = wait_for_bits(xpcs_regs3 + XPCS_VR_MII_DIG_STS, VR_MII_DIG_STS_PSEQ_STATE_MASK,
 							VR_MII_DIG_STS_PSEQ_STATE, true,
 							100);
 	if (ret < 0) {
 		pr_err("%p: xpcs power good timeout after refresh config\n", xpcs_regs3);
+		goto timeout_err;
 	}
 
 	/*clock enable*/
@@ -918,6 +928,9 @@ static int hobot_xpcs_phy1_boot(struct hobot_hsis_priv *hb_hsis_priv)
 	//iowritel(phy1_base_addr, 0x40, 0x3e5);
 
 	return 0;
+
+timeout_err:
+	return ret;
 }
 
 
@@ -1144,11 +1157,14 @@ static int hobot_xpcs_probe(struct udevice *dev)
 
 	ret = hobot_xpcs_phy_boot(hb_hsis_priv, (void *)hb_hsis_priv->pcie_phy_apb_regs, (void *)hb_hsis_priv->eth_phy_apb_regs);
 	if (ret < 0) {
-		pr_err("%s: serdes_phy_boot failed: %d\n", dev->name, ret);
-		goto err_nodev;
+		pr_err("%s: phy0 serdes_phy_boot failed: %d\n", dev->name, ret);
 	}
 
-	hobot_xpcs_phy1_boot(hb_hsis_priv);
+	ret = hobot_xpcs_phy1_boot(hb_hsis_priv);
+	if (ret < 0) {
+		pr_err("%s: phy1 serdes_phy_boot failed: %d\n", dev->name, ret);
+		goto err_nodev;
+	}
 
 
 	debug("%s: OK\n", __func__);

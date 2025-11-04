@@ -391,6 +391,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
       
     
@@ -430,6 +437,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -460,13 +481,13 @@
 </ol>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">globaltime</span><span class="p">:</span> <span class="n">globaltime</span> <span class="p">{</span>
                     <span class="n">compatible</span> <span class="o">=</span> <span class="s2">"hobot,globaltime"</span><span class="p">;</span>
-                    <span class="n">globaltime</span> <span class="o">=</span> <span class="o">&lt;</span><span class="mi">2</span><span class="o">&gt;</span><span class="p">;</span>   <span class="o">/*</span> <span class="mi">0</span><span class="o">-</span><span class="n">systime</span><span class="p">,</span> <span class="mi">1</span><span class="o">-</span><span class="n">phc</span><span class="p">,</span> <span class="mi">2</span><span class="o">-</span><span class="n">rtc</span> <span class="o">*/</span>
-                    <span class="n">phc</span><span class="o">-</span><span class="n">index</span> <span class="o">=</span> <span class="o">&lt;</span><span class="mi">0</span><span class="o">&gt;</span><span class="p">;</span>    <span class="o">/*</span> <span class="n">phc</span> <span class="n">index</span> <span class="o">*/</span>
+                    <span class="n">globaltime</span> <span class="o">=</span> <span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;</span><span class="p">;</span>   <span class="o">/*</span> <span class="mi">0</span><span class="o">-</span><span class="n">systime</span><span class="p">,</span> <span class="mi">1</span><span class="o">-</span><span class="n">phc</span><span class="p">,</span> <span class="mi">2</span><span class="o">-</span><span class="n">rtc</span> <span class="o">*/</span>
+                    <span class="n">phc</span><span class="o">-</span><span class="n">index</span> <span class="o">=</span> <span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;</span><span class="p">;</span>    <span class="o">/*</span> <span class="n">phc</span> <span class="n">index</span> <span class="o">*/</span>
                     <span class="n">status</span> <span class="o">=</span> <span class="s2">"okay"</span><span class="p">;</span>
     <span class="p">};</span>
 </pre></div>
 </div>
-<p>The <cite>globaltime</cite> property in the DTS specifies the system’s default global timeline. For J6X, the default timeline is RTC time. The mapping is as follows:</p>
+<p>The <cite>globaltime</cite> property in the DTS specifies the system’s default global timeline. The mapping is as follows:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">0</span><span class="p">:</span><span class="n">systime</span>
 <span class="mi">1</span><span class="p">:</span><span class="n">phc</span>
 <span class="mi">2</span><span class="p">:</span><span class="n">rtc</span>
@@ -516,6 +537,7 @@
 <span class="n">int32_t</span> <span class="n">hobot_get_phc_index</span><span class="p">(</span><span class="n">uint32_t</span> <span class="o">*</span><span class="n">phc_index</span><span class="p">);</span>
 </pre></div>
 </div>
+<p>The source code directory is located at：hardware/basesys-qnx/global_time.</p>
 </section>
 
 
@@ -565,7 +587,7 @@
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

@@ -11,9 +11,7 @@ Scope
 ---------------------------------------------------------------------
 This document focuses on the following implementations:
 
-Configure Resource, EcuC and Os modules parameters
-
-Integration guidance
+Configure Resource, EcuC and Os modules parameters and integration guidance
 
 Abbreviations
 ---------------------------------------------------------------------
