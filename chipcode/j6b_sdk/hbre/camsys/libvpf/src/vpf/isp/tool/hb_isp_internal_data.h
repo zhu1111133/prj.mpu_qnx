@@ -80,9 +80,9 @@ static const cmd_info_t cmd_info[44u] = {
 };
 
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
-static const uint32_t hardware_size = 241u;
+static const uint32_t hardware_size = 247u;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
-static const hardware_info_t hardware_info[241u] = {
+static const hardware_info_t hardware_info[247u] = {
    {"Pipeline/Bypass input formatter", 0xe040, 1, 2, 2, 32},
    {"Pipeline/Bypass channel switch", 0xe040, 1, 3, 3, 32},
    {"Pipeline/Bypass video test gen", 0xe040, 1, 4, 4, 32},
@@ -324,6 +324,12 @@ static const hardware_info_t hardware_info[241u] = {
    {"White Balance/Gain 10", 0xe3c8, 1, 0, 11, 32},
    {"White Balance/Gain 11", 0xe3cc, 1, 0, 11, 32},
    {"RGGB Start", 0xe018, 1, 0, 1, 32},
+   {"Digital Gain/Gain", 0xe348, 1, 0, 14, 32},
+   {"Digital Gain/Offset", 0xe34c, 1, 0, 23, 32},
+   {"Digital Gain Iridix/Gain", 0xe3a8, 1, 0, 14, 32},
+   {"Digital Gain Iridix/Offset", 0xe3ac, 1, 0, 23, 32},
+   {"Hardware Register Dump 0", 0x0, 0x4000, 0, 31, 32},
+   {"Hardware Register Dump 1", 0x10000, 0x4000, 0, 31, 32},
 };
 
 

@@ -46,8 +46,8 @@ parameters:
   - name: target_artifacts
     type: object
     default:
-      - BUILD_ghsarm_ppj_fvg4_armv8r_j6bBosch1BB1_Release_app
-      - BUILD_ghsarm_ppj_fvg4_armv8r_j6bBosch2BB1_Release_app
+      - BUILD_ghsarm_ppj_mpc4_base_b1_rel_app
+      - BUILD_ghsarm_ppj_mpc4S_plus_b1_rel_app
       - BUILD_ghsarm_Release_sbl
 
 resources:
@@ -63,7 +63,7 @@ resources:
 
 stages:
   - stage: sync_mcu_bins
-    displayName: 'MCU bin sync'
+    displayName: 'MCU binaries sync'
     jobs:
       - job: sync_mcu
         displayName: 'Update develop branch with new MCU bins'
@@ -120,13 +120,13 @@ stages:
               for artifact in "${artifacts[@]}"
               do
                 echo "Copying target: $artifact"
-                if [[ $artifact == "BUILD_ghsarm_ppj_fvg4_armv8r_j6bBosch1BB1_Release_app" ]]; then
+                if [[ $artifact == "BUILD_ghsarm_ppj_mpc4_base_b1_rel_app" ]]; then
+                
+                  cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_ppj_mpc4_base_b1_rel_app/rpu_mpc4_ghsarm_app.bin $(Build.Repository.LocalPath)/mcubin/ppj_fvg4/rpu_ppj_fvg4_app_1b.bin
 
-                  cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_ppj_fvg4_armv8r_j6bBosch1BB1_Release_app/rpu_mpc4_ghsarm_app.bin $(Build.Repository.LocalPath)/mcubin/ppj_fvg4/rpu_ppj_fvg4_app_1b.bin
+                elif [[ $artifact == "BUILD_ghsarm_ppj_mpc4S_plus_b1_rel_app" ]]; then
 
-                elif [[ $artifact == "BUILD_ghsarm_ppj_fvg4_armv8r_j6bBosch2BB1_Release_app" ]]; then
-
-                  cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_ppj_fvg4_armv8r_j6bBosch2BB1_Release_app/rpu_mpc4_ghsarm_app.bin $(Build.Repository.LocalPath)/mcubin/ppj_fvg4/rpu_ppj_fvg4_app_2b.bin
+                  cp -vf $(Build.Repository.LocalPath)/artifacts/BUILD_ghsarm_ppj_mpc4S_plus_b1_rel_app/rpu_mpc4_ghsarm_app.bin $(Build.Repository.LocalPath)/mcubin/ppj_fvg4/rpu_ppj_fvg4_app_2b.bin
 
                 elif [[ $artifact == "BUILD_ghsarm_Release_sbl" ]]; then
 
@@ -137,9 +137,9 @@ stages:
 
               # Cleanup mcu downloaded artifacts
               rm -rf $(Build.Repository.LocalPath)/artifacts
-
-              # Add, commit and push the changes
-              git add mcubin_qnx/
+              
+              # Add, commit and push the changes 
+              git add mcubin/
               git commit -m 'MPCGIV-3738 Sync new binaries for nightly build'
               git push origin ${{parameters.branch_name}}
             displayName: 'Checkout develop branch and Commit mcu changes'
