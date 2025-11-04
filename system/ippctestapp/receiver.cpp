@@ -263,6 +263,7 @@ int main(void) {
     struct sigevent sev;
     struct itimerspec its;
 
+    printf("Process PID: %d\n", getpid());
     printf("Starting 10ms periodic task...\n");
 
     // Set up the event to trigger a function

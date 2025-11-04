@@ -336,13 +336,13 @@ EIppcStatus ippc_shm_exists_physical(const IPPC_XARCH_PTR f_addr)
 EIppcStatus ippc_shm_attach_registry_physical(SIppcRegistry* const f_registry, const IPPC_XARCH_PTR f_addr)
 {
     EIppcStatus status = E_IPPC_FAIL;
-    printf("kyv5kor:f_addr:0x%x \n",f_addr);
-    // void* addr = ippc_shm_map_physical(f_addr, sizeof(SIppcRegistryMeta), E_IPPC_RD, E_IPPC_NON_CACHED);
-    void* addr = ippc_shm_map_physical(f_addr, 0x1000, E_IPPC_RD, E_IPPC_NON_CACHED);
-    printf("kyv5kor:addr:0x%x \n", (void*)addr);
+    printf("kyv5kor:f_addr:0x%x, sizeof(SIppcRegistryMeta):0x%x \n",f_addr,sizeof(SIppcRegistryMeta));
+    void* addr = ippc_shm_map_physical(f_addr, sizeof(SIppcRegistryMeta), E_IPPC_RD, E_IPPC_NON_CACHED);
+    //void* addr = ippc_shm_map_physical(f_addr, 0x1000, E_IPPC_RD, E_IPPC_NON_CACHED);
+    f_registry->m_meta = (SIppcRegistryMeta*)addr;
+    printf("kyv5kor:addr:0x%x, f_registry->m_meta->m_magic_pattern_start:0x%x \n", (SIppcRegistryMeta*)addr,f_registry->m_meta->m_magic_pattern_start);
     if (NULL != addr)
     {
-        // printf("kyv5kor:addr1 \n");
         void* addr_entries;
         // PRQA S 0316 1 # Cast from void* to SIppcRegistryMeta* is intentional and necessary
         f_registry->m_meta = (SIppcRegistryMeta*)addr;
@@ -350,7 +350,7 @@ EIppcStatus ippc_shm_attach_registry_physical(SIppcRegistry* const f_registry, c
         printf("kyv5kor:addr f_registry->m_meta:0x%x \n",f_registry->m_meta);
         if (E_IPPC_OK == ippc_registry_meta_is_finalized(f_registry->m_meta))
         {
-            // printf("kyv5kor:addr2 \n");
+            printf("kyv5kor:addr2 \n");
             f_registry->m_addrtr = E_IPPC_ADDRTR_PHYSICAL;
             f_registry->m_addrtr_ptr = NULL;
 
