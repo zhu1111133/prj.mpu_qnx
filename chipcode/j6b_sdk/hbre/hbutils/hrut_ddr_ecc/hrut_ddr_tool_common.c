@@ -73,7 +73,58 @@ int hrut_ddr_check(struct ddr_user_config *config)
 	return 0;
 }
 
+#if defined(__QNX__) && defined(CONFIG_ARCH_HOBOT_SOC_SIGIB)
+int32_t read_ddr_user_config(int ddr_para_fd_local, struct ddr_user_config *config)
+{
+	int32_t ret;
+	if (config == NULL) {
+		printf("config is NULL\n");
+		return -1;
+	}
 
+	if (lseek(ddr_para_fd_local, QUICKBOOT_OFFSET, SEEK_SET) < 0) {
+		printf("Error: lseek sector 0 fail\n");
+		return -1;
+	}
+	ret = (int32_t)read(ddr_para_fd_local, config, sizeof(struct ddr_user_config));
+	if (ret < 0) {
+		printf("Error: read sector 0 fail:%s\n", strerror(errno));
+		return -1;
+	}
+	if (hrut_ddr_check(config)) {
+		memset(config, 0, sizeof(struct ddr_user_config));
+	}
+	return 0;
+}
+int32_t write_ddr_user_config(int ddr_para_fd_local, struct ddr_user_config *config)
+{
+	int32_t ret;
+	static uint8_t buffer[WRITE_SIZE];
+	if (config == NULL) {
+		printf("config is NULL\n");
+		return -1;
+	}
+	hrut_ddr_prepare_write(config);
+	if (lseek(ddr_para_fd_local, QUICKBOOT_OFFSET, SEEK_SET) < 0) {
+		printf("Error: lseek sector 0 fail\n");
+	}
+	ret = (int32_t)read(ddr_para_fd_local, buffer, WRITE_SIZE);
+	if (ret < 0) {
+		printf("Error: read sector 0 fail:%s\n", strerror(errno));
+		return -1;
+	}
+	memcpy((void*)buffer, (const void*)config, sizeof(struct ddr_user_config));
+	if (lseek(ddr_para_fd_local, QUICKBOOT_OFFSET, SEEK_SET) < 0) {
+		printf("Error: lseek sector 0 fail\n");
+	}
+	if ((ssize_t)write(ddr_para_fd_local, buffer, WRITE_SIZE)
+		!= (ssize_t)WRITE_SIZE) {
+		printf("write %s error\n", PARTNAME);
+		return -1;
+	}
+	return 0;
+}
+#else
 int32_t read_ddr_user_config(int ddr_para_fd_local, struct ddr_user_config *config)
 {
 	int32_t ret;
@@ -120,4 +171,5 @@ int32_t write_ddr_user_config(int ddr_para_fd_local, struct ddr_user_config *con
 
 	return 0;
 }
+#endif
 

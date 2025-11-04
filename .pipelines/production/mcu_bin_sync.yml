@@ -57,6 +57,7 @@ resources:
       endpoint: bdc-artifactory-02-docker-registry
       env:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
         SQUISHCOCO_LICENSE_SERVER: rb-lic-coco-cloud.bosch.tech:49344
 
@@ -83,7 +84,7 @@ stages:
               echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
               sudo apt update
               sudo apt install gh -y
-              
+
               # Verify
               gh --version
             displayName: 'Install GitHub CLI'
@@ -108,7 +109,7 @@ stages:
                 artifactName: ${{ artifact }}
                 targetPath: '$(Build.Repository.LocalPath)/artifacts/${{ artifact }}'
               displayName: "Download mcu ${{ artifact }} bin artifact from Azure Pipeline"
-          
+
           - script: |
               echo "Checkout develop branch and copy new bins..."
               git fetch
@@ -142,4 +143,3 @@ stages:
               git commit -m 'MPCGIV-3738 Sync new binaries for nightly build'
               git push origin ${{parameters.branch_name}}
             displayName: 'Checkout develop branch and Commit mcu changes'
-            
