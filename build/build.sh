@@ -20,6 +20,7 @@ print_usage () {
     echo -en "Use -a to define the target architecture. aarch64/x86_64 (defalt: aarch64)\n"
     echo -en "Use -M to define compile modules only\n"
     echo -en "Use -l to list all modules\n"
+    echo -en "Use -d to define dv_variant build. true/false (default: false)\n"
 }
 
 post_build()
@@ -48,7 +49,7 @@ function buildinfo(){
 
 #opt
 #echo $OPTIND
-while getopts :t:P:m:a:hclM: OPT
+while getopts :t:P:m:a:d:hclM: OPT
 do
     case $OPT in
         h)
@@ -72,6 +73,9 @@ do
             ;;
         a)
             TARGET_ARCHITECTURE=$OPTARG
+            ;;
+        d)
+            DV_VARIANT=$OPTARG
             ;;
         M)
             BUILD_MODULES_ONLY=true
@@ -116,6 +120,4 @@ fi
 if [ "${CLEAN}" != "true" ]; then
     post_build || { echo "ERROR: Failed to run post_build"; exit 1; }
 fi
-
-
 

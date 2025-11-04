@@ -1,0 +1,7 @@
+import com.bosch.wave3.sysinfo.SysInfoInterface
+
+package ota_app {
+		component McuUpater_SWC {
+			require RPort_Systeminfo for SysInfoInterface
+			}
+}

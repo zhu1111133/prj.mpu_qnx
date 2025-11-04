@@ -21,6 +21,8 @@ source "boschadpter/packages/ippctestapp/Kconfig"
 
 endmenu
 
+source "boschadpter/packages/secmanager/Kconfig"
+
 menu "dbg"
 
 config HB_COMP_DBG

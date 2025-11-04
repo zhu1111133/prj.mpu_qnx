@@ -33,6 +33,13 @@ Compile in devcontainer and build SW from root
 ./build.sh -P ppj_fvg4
 ```
 
+#### Build DV_TEST variant
+To build DV_TEST variant add option **-d true** to the build commands. Refer below as example
+
+```
+./build.sh -P ppj_fvg4 -d true
+```
+
 #### cpj_nissan variant
 Compile in devcontainer and build SW from root
 
@@ -87,3 +94,21 @@ The pattern should be specific file or contains `**` to be able to get the files
 Add the if it is not exists, or else, docs-as-code will not be able to find your newly added files.
 
 - The output of the generated documentation should reside inside `.build` folder
+
+MPU unit test framework
+=======================
+  Unit test build and execution for gcc on PC
+   ```bash
+   conan install ./conanfile_ut_framework.py -pr:h tools/conan/profiles/ut_gcc --build=missing
+   cmake --preset ut_gcc
+   cmake --build --preset ut_gcc --target mpc4_mcu_app_all_unit_tests
+   cmake --build --preset ut_gcc --target test
+   ```
+
+  Coco and unit test build and execution for gcc on PC
+   ```bash
+   conan install ./conanfile_ut_framework.py -pr:h tools/conan/profiles/coco_gcc --build=missing
+   cmake --preset coco_gcc
+   cmake --build --preset coco_gcc --target mpc4_mcu_app_all_unit_tests
+   cmake --build --preset coco_gcc --target test
+   ```

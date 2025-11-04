@@ -31,20 +31,30 @@ parameters:
 - name: USE_ONPREM_AGENT
   type: boolean
   default: false
+- name: ARTIFACTORY_UPLOAD
+  type: boolean
+  default: false
 
 steps:
-
 - ${{ if ne(parameters.VARIANT.qac.setup_env, 'none') }}:
   - template: ${{ parameters.VARIANT.qac.setup_env }}
     parameters:
       VARIANT: ${{ parameters.VARIANT }}
 
-- ${{ if eq(parameters.USE_BUILD_ARTIFACTS, 'true') }}:
+- ${{ if not(parameters.ARTIFACTORY_UPLOAD) }}:
   - template: ../../utils/download_and_prepare_build_artifacts.yml
     parameters:
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       VARIANT: ${{ parameters.VARIANT }}
       ITEM_PATTERN: "**/compile_commands_combined.json"
+
+- ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
+  - template: ../../utils/download_and_prepare_release_artifacts.yml
+    parameters:
+      USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+      VARIANT: ${{ parameters.VARIANT }}
+      ARTIFACTORY_UPLOAD: ${{ parameters.ARTIFACTORY_UPLOAD }}
+      USE_BUILD_ARTIFACTS: true # <-- to download build artifacts from artifactory
 
 - bash: |
     set -eo pipefail
@@ -57,31 +67,39 @@ steps:
 - script: |
     set -exo pipefail
     source /opt/python/sofa-cli/bin/activate
-    if [ -f "$(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}/qac/full/report-summary.csv" ]; then
+    if [ -f "$(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}/report-summary.csv" ]; then
       sca_tools map_teams  \
-      --input_warnings_report $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}/qac/full/report-summary.csv \
+      --input_warnings_report $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}/report-summary.csv \
       --codeowners_file $(Build.Repository.LocalPath)/CODEOWNERS  \
-      --teams_report $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}/qac/full/report-summary.csv  \
+      --teams_report $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}/report-summary.csv  \
       --mapping_column filename  --field_delimiter ,
     else
       echo "QAC report-summary.csv not found, skipping teams mapping."
     fi
   displayName: 'Teams Mapping for QAC summary report'
 
-- ${{ if eq(parameters.VARIANT.qac.splunk_upload, true) }}:
+- ${{ if and(parameters.VARIANT.qac.splunk_upload, not(parameters.ARTIFACTORY_UPLOAD)) }}:
   - template: ../../utils/splunk_hec_uploader.yml
     parameters:
+      condition: "or(eq(variables['Build.Reason'], 'Manual'), eq(variables['Build.Reason'], 'Schedule'))"
       USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
       csv_paths: "$(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}/qacli-view-analysis.csv"
       index: "mpc4_hw_bsw_qac"
       source_type: "qac"
-      oem: "__DEFAULT__"
-      variant: "ppj_fvg4"
+      oem: ${{ parameters.VARIANT.qac.splunk_oem }}
+      variant: ${{ parameters.VARIANT.qac.splunk_variant }}
       release: "nightly"
-      custom_fields: "{\"repositoryurl\": \"$(Build.Repository.Uri)\", \"commitid\": \"$(Build.SourceVersion)\"}"
+      custom_fields: >
+        {\"repositoryurl\": \"$(Build.Repository.Uri)\", \"commitid\": \"$(Build.SourceVersion)\"}
 
 - template: ../../utils/publish_artifacts.yml
   parameters:
     artifact_name: qac_full_${{parameters.QAC_VARIANT}}
     path: $(Build.ArtifactStagingDirectory)/${{parameters.QAC_VARIANT}}
     publish_on_fail: true
+
+- ${{ if eq(parameters.VARIANT.qac.artifactory_upload, true) }}:
+  - template: ../../utils/publish_artifacts_to_artifactory.yml
+    parameters:
+      source_file_pattern: "${{ parameters.QAC_VARIANT }}/**"
+      target_repo_path: mpc4-generic-release-local/prj.mpu_qnx/release_quality_artifacts/$(RELEASE_VERSION)/qac/
