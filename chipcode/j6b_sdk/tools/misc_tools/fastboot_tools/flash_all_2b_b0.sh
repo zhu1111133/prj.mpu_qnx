@@ -278,14 +278,21 @@ fastboot_flash_app() {
 	if [ x"${mode_app}" == x"false" ];then
 		return
 	fi
-	echo "this will flash all img to app"
+	echo "this will flash all img to asw and bsw"
 	fastboot oem interface:blk
 
 	if [ x"${slot_a}" == x"true" ];then
-		fastboot flash -S 32M app_a "${img_dir}/app.img"
+		fastboot flash -S 32M app_a "${img_dir}/asw.img"
 	fi
 	if [ x"${slot_b}" == x"true" ];then
-		fastboot flash -S 32M app_b "${img_dir}/app.img"
+		fastboot flash -S 32M asw_b "${img_dir}/asw.img"
+	fi
+
+	if [ x"${slot_a}" == x"true" ];then
+		fastboot flash -S 32M bsw_a "${img_dir}/bsw.img"
+	fi
+	if [ x"${slot_b}" == x"true" ];then
+		fastboot flash -S 32M bsw_b "${img_dir}/bsw.img"
 	fi
 }
 
