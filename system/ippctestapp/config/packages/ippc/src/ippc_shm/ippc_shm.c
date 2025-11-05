@@ -339,8 +339,8 @@ EIppcStatus ippc_shm_attach_registry_physical(SIppcRegistry* const f_registry, c
     printf("kyv5kor:f_addr:0x%x, sizeof(SIppcRegistryMeta):0x%x \n",f_addr,sizeof(SIppcRegistryMeta));
     void* addr = ippc_shm_map_physical(f_addr, sizeof(SIppcRegistryMeta), E_IPPC_RD, E_IPPC_NON_CACHED);
     //void* addr = ippc_shm_map_physical(f_addr, 0x1000, E_IPPC_RD, E_IPPC_NON_CACHED);
-    f_registry->m_meta = (SIppcRegistryMeta*)addr;
-    printf("kyv5kor:addr:0x%x, f_registry->m_meta->m_magic_pattern_start:0x%x \n", (SIppcRegistryMeta*)addr,f_registry->m_meta->m_magic_pattern_start);
+    // f_registry->m_meta = (SIppcRegistryMeta*)addr;
+    // printf("kyv5kor:addr:0x%x, f_registry->m_meta->m_magic_pattern_start:0x%x \n", (SIppcRegistryMeta*)addr,f_registry->m_meta->m_magic_pattern_start);
     if (NULL != addr)
     {
         void* addr_entries;
@@ -348,6 +348,9 @@ EIppcStatus ippc_shm_attach_registry_physical(SIppcRegistry* const f_registry, c
         f_registry->m_meta = (SIppcRegistryMeta*)addr;
         f_registry->m_fd_shm = -1;
         printf("kyv5kor:addr f_registry->m_meta:0x%x \n",f_registry->m_meta);
+        printf("kyv5kor:f_registry->m_meta->m_magic_pattern_start:0x%x \n", f_registry->m_meta->m_magic_pattern_start);
+        printf("kyv5kor:f_registry->m_meta->m_entries:0x%x \n",f_registry->m_meta->m_entries);
+        printf("kyv5kor:f_registry->m_meta->m_finalized:0x%x,f_registry->m_meta->m_magic_pattern_end:0x%x \n",f_registry->m_meta->m_finalized, f_registry->m_meta->m_magic_pattern_end);
         if (E_IPPC_OK == ippc_registry_meta_is_finalized(f_registry->m_meta))
         {
             printf("kyv5kor:addr2 \n");
