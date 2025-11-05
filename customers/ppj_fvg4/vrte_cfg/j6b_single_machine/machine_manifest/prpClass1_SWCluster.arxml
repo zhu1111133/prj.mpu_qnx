@@ -36,7 +36,7 @@
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_PkgManager</CONTAINED-PROCESS-REF>
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_persistency_manager</CONTAINED-PROCESS-REF>
                   </CONTAINED-PROCESS-REFS>
-                  <DIAGNOSTIC-EXTRACT-REF DEST="DIAGNOSTIC-CONTRIBUTION-SET">/Diagnostic_Description/DiagnosticContributionSet</DIAGNOSTIC-EXTRACT-REF>
+                  <DIAGNOSTIC-EXTRACT-REF DEST="DIAGNOSTIC-CONTRIBUTION-SET">/Platform_Diagnostic_Description/PlatformDiagnosticContributionSet</DIAGNOSTIC-EXTRACT-REF>
                   <MODULE-INSTANTIATION-REFS>
                     <MODULE-INSTANTIATION-REF DEST="LOG-AND-TRACE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/FlexibleSafety_LogAndTraceInstantiation</MODULE-INSTANTIATION-REF>
                     <MODULE-INSTANTIATION-REF DEST="CRYPTO-MODULE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1</MODULE-INSTANTIATION-REF>
