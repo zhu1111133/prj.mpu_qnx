@@ -1,7 +1,7 @@
 {
 	"vbmeta_common": {
 		"components":[],
-		"depends": ["boot_a", "system_a", "basesystem_a", "app_a"],
+		"depends": ["boot_a", "system_a", "basesystem_a", "asw_a"],
 		"pre_cmd": [
 			"pack_avb_img.sh vbmeta vbmeta"
 		],
@@ -15,7 +15,7 @@
 	},
 	"vbmeta_starfish_common": {
 		"components":[],
-		"depends": ["boot_a", "system_a", "basesystem_a", "app_a"],
+		"depends": ["boot_a", "system_a", "basesystem_a", "asw_a"],
 		"pre_cmd": [
 			"pack_avb_img.sh vbmeta vbmeta"
 		],
