@@ -43,6 +43,9 @@ https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f94c6595dfb62a4447
 
 Included additional patch rb/rb_patches/01_00_00_v0000_patch_variant_handling.patch is obsolete and removed.
 
+```
+git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_camera_service_and_driver_hr0.6.0.patch --whitespace=nowarn
+```
 
 
 MPU SW compilation
