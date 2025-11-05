@@ -49,6 +49,7 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_partition_hr0.
 git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_patch_eth_driver_stack_hr0.6.0.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_qnx_basic_configuration_hr0.6.0.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_emmc_configuration_hr0.6.0.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_patch_device_tree_hr0.6.0.patch --whitespace=nowarn
 ```
 
 
