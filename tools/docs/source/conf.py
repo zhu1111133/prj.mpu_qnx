@@ -125,6 +125,7 @@ include_patterns = [
     "index.rst",
     "tools/taco_mpu/examples/rst/**",
     "test/test_management/**",
+    "system/ota_app/doc/**",
     "system/persistency_manager/doc/**"
 ]
 
