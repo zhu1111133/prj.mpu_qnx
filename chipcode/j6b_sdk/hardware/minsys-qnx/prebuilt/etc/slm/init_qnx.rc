@@ -104,6 +104,13 @@ service i2c1 /system/sbin/i2c-j6 -I1 --u1 -v5
     type i2c_j6_t
     id 1001 1001
 
+service i2c2 /system/sbin/i2c-j6 -I2 --u2 -v5
+    depend service pinctrl
+    depend service scmi
+    waitfor /dev/i2c2
+    type i2c_j6_t
+    id 1001 1001
+
 service i2c3 /system/sbin/i2c-j6 -I3 --u3 -v5
     depend service pinctrl
     depend service scmi
@@ -269,11 +276,11 @@ service add_mdma /system/sbin/resource_seed dma=dwc-mdma,0,1
     type resource_seed_t
     id 1001 1001
 
-service videosys /system/sbin/videosys
-    depend service hb_mem_mgr
-    depend service reset
-    type videosys_t
-    id 1001 1001
+#service videosys /system/sbin/videosys
+#    depend service hb_mem_mgr
+#    depend service reset
+#    type videosys_t
+#    id 1001 1001
 
 service camsys /system/sbin/camsys -S /system/lib/libcamsys_stl.so
     depend service hb_mem_mgr
