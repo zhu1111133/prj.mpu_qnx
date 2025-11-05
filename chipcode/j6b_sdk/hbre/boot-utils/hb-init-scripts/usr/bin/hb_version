@@ -7,6 +7,7 @@ NC='\033[0m'
 # get all version
 board_name=$(cat /sys/class/boardinfo/board_name)
 release_ver=$(cat /etc/version)
+sw_version=$(cat /opt/version)
 hsm_ver=$(cat /proc/version_hsm)
 sbl_ver=$(cat /sys/class/remoteproc/remoteproc0/sbl_version)
 ddr_ver=$(cat /proc/ddr_version/version)
@@ -31,6 +32,7 @@ function show_version()
 
 show_info    "board name"  "${board_name}"
 show_version "release"     "${release_ver}"
+show_version "sw_version"  "${sw_version}"
 show_version "hsm"         "${hsm_ver}"
 show_version "sbl"         "${sbl_ver}"
 show_version "ddr"         "${ddr_ver}"
