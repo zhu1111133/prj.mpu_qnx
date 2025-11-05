@@ -37,7 +37,7 @@ Checking patch chipcode/j6b_sdk/hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin
 error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin' (9ad79221ce956b36de32d991f119819807a92b0d), which does not match the current contents.
 error: chipcode/j6b_sdk/hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin: patch does not apply
 ```
-Resolved by using files from https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/tree/release_0.6.0_sdk_for_BSP:<br>
+Resolved by using files from https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/tree/release_0.6.0_sdk_for_BSP<br>
 https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f94c6595dfb62a44476e307c61fc0fe4a7a995ab/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin<br>
 https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f94c6595dfb62a44476e307c61fc0fe4a7a995ab/hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin<br>
 
@@ -52,6 +52,28 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_emmc_configura
 git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_patch_device_tree_hr0.6.0.patch --whitespace=nowarn
 ```
 
+```
+git apply --reject --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_temp_mcu_predelivery_hr0.6.0.patch --whitespace=nowarn
+--> Results in 
+error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_1B_B0_V1.0.bin' (d290b43e92e2b8bcea3501c72dedcfd8682a9e55), which does not match the current contents.
+error: chipcode/j6b_sdk/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_1B_B0_V1.0.bin: patch does not apply
+error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_2B_B0_V1.0.bin' (b1f6adc5fcc7745d38f34dfbdab12f6019d16975), which does not match the current contents.
+error: chipcode/j6b_sdk/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_2B_B0_V1.0.bin: patch does not apply
+error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/mcu_product_release/J6B_MCU_MPC4_1B_B0_V1.0.bin' (d290b43e92e2b8bcea3501c72dedcfd8682a9e55), which does not match the current contents.
+error: chipcode/j6b_sdk/hbbin/mcubin/mcu_product_release/J6B_MCU_MPC4_1B_B0_V1.0.bin: patch does not apply
+error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/mcu_product_release/J6B_MCU_MPC4_2B_B0_V1.0.bin' (b1f6adc5fcc7745d38f34dfbdab12f6019d16975), which does not match the current contents.
+error: chipcode/j6b_sdk/hbbin/mcubin/mcu_product_release/J6B_MCU_MPC4_2B_B0_V1.0.bin: patch does not apply
+error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin' (7d87dee51f3528a1014fa8a87e63685df7f44516), which does not match the current contents.
+error: chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin: patch does not apply
+error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin' (7d87dee51f3528a1014fa8a87e63685df7f44516), which does not match the current contents.
+error: chipcode/j6b_sdk/hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin: patch does not apply
+```
+Resolved by using files from https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/tree/release_0.6.0_sdk_for_BSP<br>
+https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f94c6595dfb62a44476e307c61fc0fe4a7a995ab/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_1B_B0_V1.0.bin<br>
+https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f94c6595dfb62a44476e307c61fc0fe4a7a995ab/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_2B_B0_V1.0.bin<br>
+https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f94c6595dfb62a44476e307c61fc0fe4a7a995ab/hbbin/mcubin/mcu_product_release/J6B_MCU_MPC4_1B_B0_V1.0.bin<br>
+https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f94c6595dfb62a44476e307c61fc0fe4a7a995ab/hbbin/mcubin/mcu_product_release/J6B_MCU_MPC4_2B_B0_V1.0.bin<br>
+No further changes in hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin and hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin as already replaced with files from tag in initial patch integration.
 
 MPU SW compilation
 =====================
