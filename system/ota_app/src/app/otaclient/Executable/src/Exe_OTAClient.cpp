@@ -10,13 +10,6 @@
 /// of a patent, utility model or design.
 /// ==============================================================================
 
-/// @file         src/app/otaclient/main.cpp
-/// @brief
-/// @copyright    Robert Bosch GmbH 2022
-/// @author       XQU7SGH
-/// @version
-/// @remarks
-
 /// @file         src/app/otaclient/Executable/src/Exe_OTAClient.cpp
 /// @brief
 /// @copyright    Robert Bosch GmbH 2025
@@ -26,11 +19,7 @@
 
 #include <algorithm>
 #include <chrono>
-#include <iostream>
 #include <thread>
-/* PRQA S 1034 EOF #RB_DEVIATION_PJ-W3_qacpp_1034 */
-/* PRQA S 5187 EOF #RB_DEVIATION_PJ-W3_ascm_5187 */
-#include <csignal>
 #include <cstdlib>
 #include <iostream>
 #include <thread>
