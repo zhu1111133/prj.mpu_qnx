@@ -23,8 +23,8 @@ Content is reset to received delivery from supplier and patches are applied on t
 In MPU repo modified files and applied patches are stored.
 Therefore stored patches cannot be applied on the repo. They are just kept as reference.
 
-#### Order of applied patches
-BSP patches:<br>
+# Order of applied patches
+## BSP patches
 Documented in https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/819147757/pre+0.6.0+SDK+Release+Note
 ```
 git apply --reject --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_patch_variant_handlingg_hr0.6.0.patch --whitespace=nowarn
@@ -74,6 +74,12 @@ https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f94c6595dfb62a4447
 https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f94c6595dfb62a44476e307c61fc0fe4a7a995ab/hbbin/mcubin/mcu_product_release/J6B_MCU_MPC4_1B_B0_V1.0.bin<br>
 https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f94c6595dfb62a44476e307c61fc0fe4a7a995ab/hbbin/mcubin/mcu_product_release/J6B_MCU_MPC4_2B_B0_V1.0.bin<br>
 No further changes in hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin and hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin as already replaced with files from tag in initial patch integration.
+
+## INT patches
+```
+git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/enable_bosch_adapter.patch --whitespace=nowarn
+```
+
 
 MPU SW compilation
 =====================
