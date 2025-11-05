@@ -16,6 +16,16 @@ So far not used for the build
 conan install . -pr:h ./tools/conan/profiles/neutrino_armv8_qcc122_debug -of _build
 ```
 
+Preparing chipcode/j6b_sdk
+==========================
+For each SDK integration received from supplier a fresh integration is done.
+Content is reset to received delivery from supplier and patches are applied on top.
+In MPU repo modified files and applied patches are stored.
+Therefore stored patches cannot be applied on the repo. They are just kept as reference.
+
+#### Order of applied patches
+
+
 
 
 MPU SW compilation
