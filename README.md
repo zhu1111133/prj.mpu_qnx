@@ -24,7 +24,24 @@ In MPU repo modified files and applied patches are stored.
 Therefore stored patches cannot be applied on the repo. They are just kept as reference.
 
 #### Order of applied patches
+BSP patches:<br>
+Documented in https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/819147757/pre+0.6.0+SDK+Release+Note
+```
+git apply --reject --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_patch_variant_handlingg_hr0.6.0.patch --whitespace=nowarn
 
+--> Results in 
+Checking patch chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin...
+error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin' (30953ee49aff60af83071a732c5d8e202cb9ba04), which does not match the current contents.
+error: chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin: patch does not apply
+Checking patch chipcode/j6b_sdk/hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin...
+error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin' (9ad79221ce956b36de32d991f119819807a92b0d), which does not match the current contents.
+error: chipcode/j6b_sdk/hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin: patch does not apply
+```
+Resolved by using files from https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/tree/release_0.6.0_sdk_for_BSP:<br>
+https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f94c6595dfb62a44476e307c61fc0fe4a7a995ab/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin<br>
+https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f94c6595dfb62a44476e307c61fc0fe4a7a995ab/hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin<br>
+
+Included additional patch rb/rb_patches/01_00_00_v0000_patch_variant_handling.patch is obsolete and removed.
 
 
 
