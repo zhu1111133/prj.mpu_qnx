@@ -30,10 +30,7 @@ schedules:
         - develop
     always: true
 
-trigger:
-  branches:
-    include:
-    - develop
+trigger: none
 
 pr: none
 
