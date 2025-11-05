@@ -45,6 +45,7 @@ Included additional patch rb/rb_patches/01_00_00_v0000_patch_variant_handling.pa
 
 ```
 git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_camera_service_and_driver_hr0.6.0.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_partition_hr0.6.0.patch --whitespace=nowarn
 ```
 
 
