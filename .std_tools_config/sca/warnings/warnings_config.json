@@ -51,7 +51,7 @@
         "PARSE_LOG_USE_RELATIVE_PATHS": true,
         "EXPORT_FORMATS": "all",
         "HELPER_LOGS_PATH": "build/cpj_nissan/warnings/diff/",
-        "CODEOWNERS_FILE": "CODEOWNERS.txt",
+        "CODEOWNERS_FILE": "CODEOWNERS",
         "MAPPING_COLUMN": "File path",
         "DIFF_REPORTS_COMMIT_ID": "build/cpj_nissan/warnings/diff/compiler_warnings_qcc.commit_id",
         "DIFF_REPORTS_NEW": "build/cpj_nissan/warnings/diff/compiler_warnings_qcc.json",
