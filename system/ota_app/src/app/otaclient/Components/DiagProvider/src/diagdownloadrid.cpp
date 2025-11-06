@@ -62,7 +62,7 @@ ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
 DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
     Log_Debug(m_paraRef.log) << "Start() rid is " << routineId;
-
+    
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
     std::ignore = requestData;
@@ -76,7 +76,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
 
-        Log_Info(m_paraRef.log) << "Start() Programming Dependency check";
+        Log_Debug(m_paraRef.log) << "Start() Programming Dependency check";
         const UInt32 counter = OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, 0x00);
 
         if (counter == 3000) {
@@ -92,35 +92,39 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
             OtaPersistence::setProgrammingDependencyCheckCounter(m_paraRef.persistence, counter + 1);
 
             promise.set_value(operationOutput);
-            Log_Warn(m_paraRef.log) << "Start() Programming Dependency check end";
-            Log_Trace(m_paraRef.log) << toString(data);
+            Log_Debug(m_paraRef.log) << "Start() Programming Dependency check end";
+            Log_Debug(m_paraRef.log) << toString(data);
         }
         break;
     }
     case RID_SECURITY_SIGNATURE_VERIFY: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        Log_Info(m_paraRef.log) << "Start() Security signature verify begin";
+        Log_Debug(m_paraRef.log) << "Start() Security signature verify begin";
         auto diagSecuritySignatureVerifyAck = m_providerPtr->diagSecuritySignatureVerify(reqData).get(); /*PRQA S 0469 ++*/
         Vector<UInt8> data{diagSecuritySignatureVerifyAck.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
         promise.set_value(operationOutput);
-        Log_Warn(m_paraRef.log) << "Start() Security signature verify end";
-        Log_Trace(m_paraRef.log) << toString(data);
+        Log_Debug(m_paraRef.log) << "Start() Security signature verify end";
+        Log_Debug(m_paraRef.log) << toString(data);
         break;
     }
 
     case RID_VERSION_INSTALLATION: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        Log_Info(m_paraRef.log) << "Start() Install";
-
-        auto diagVersionInstallationAck = m_providerPtr->diagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
-        Vector<UInt8> data{diagVersionInstallationAck.getPayload()};
+        Log_Debug(m_paraRef.log) << "Start() Install";
+        Log_Debug(m_paraRef.log) << "Start() Install";
+        RID_DD03_VersionInstallationStartAck ridDD03ProgramDepedenceCheckAck{RID_DD03_VersionInstallationStartAck::IndicatesType::Successful};
+        Vector<UInt8> data{ridDD03ProgramDepedenceCheckAck.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
         promise.set_value(operationOutput);
-        Log_Warn(m_paraRef.log) << "Start() Install SW end";
-        Log_Trace(m_paraRef.log) << toString(data);
+
+        auto diagVersionInstallationAck = m_providerPtr->diagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
+        auto STMdiagVersionInstallationAck = m_providerPtr->STMdiagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
+        Log_Debug(m_paraRef.log) << "Start() RID_VERSION_INSTALLATION check end";
+        Log_Debug(m_paraRef.log) << toString(data);
+
         break;
     }
     default: {
@@ -129,6 +133,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     }
     return promise.get_future();
 }
+
 
 }  // namespace otaclient
 }  // namespace bsw

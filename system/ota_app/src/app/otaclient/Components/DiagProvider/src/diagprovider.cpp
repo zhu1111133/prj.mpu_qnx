@@ -131,6 +131,8 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagInstallationProgressandResultObtainingInd, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagUpgradeStart,
                           std::bind(&DiagProvider::diagVersionInstallationRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kStmEnterUpdateMode,
+                          std::bind(&DiagProvider::STMdiagVersionInstallationRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagVerifyCheck,
                           std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetActiveBootChain,
@@ -411,25 +413,58 @@ Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
 
     Promise<RID_DD03_VersionInstallationStartAck> p;
     Future<RID_DD03_VersionInstallationStartAck> f = p.get_future();
-
     auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
-    Log_Info(m_paraRef.log) << "$DD03 send DiagUpgradeStartReq to FM, and id is " << id;
-    //store the message seq id to persistence
-    OtaPersistence::setSWInstallMessageID(m_paraRef.persistence, static_cast<UInt16>(id));
-    //store the id and promise
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-    //trigger the ECU jump to update mode 
-    m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
-    Log_Info(m_paraRef.log) << "$DD03 send StmEnterUpdateModeReq to FM";
+    f.wait();
+    return f;
+}
+void DiagProvider::diagVersionInstallationRes(const Message &msg)
+{
+    STUB;
+    // initialize status and progress of installing
+    m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
+    m_installProgress = 0;
+    const RID_DD03_VersionInstallationStartAck ridDd03VersionInstallationStartAck{RID_DD03_VersionInstallationStartAck::IndicatesType::Successful};
+    // if (!msg.isError()) {
+    //     DiagUpgradeStartRes& diagUpgradeStartRes = static_cast<DiagUpgradeStartRes&>(msg);
+    //     std::ignore = diagUpgradeStartRes;
+    // }
+    // else {
+    // }
+    auto pr = safeMapAt(msg.getSeqId());
+    // Promise<RID_DD03_VersionInstallationStartAck>* const p = pr.get<Promise<RID_DD03_VersionInstallationStartAck>>();
+    auto *p = &ara::core::get<ara::core::Promise<RID_DD03_VersionInstallationStartAck, ara::core::ErrorCode>>(pr);
 
-    //f.wait_for( std::chrono::seconds(360) );
+    if (nullptr != p)
+    {
+        p->set_value(ridDd03VersionInstallationStartAck);
+        safeMapErase(msg.getSeqId());
+    }
+    else
+    {
+        Log_Error(m_paraRef.log) << "This error will block the Response";
+    }
+}
+
+Future<RID_DD03_VersionInstallationStartAck> DiagProvider::STMdiagVersionInstallation(const Vector<UInt8> &payload)
+{
+    RID_DD03_VersionInstallationStart ridDd03VersionInstallationStart{};
+    std::ignore = ridDd03VersionInstallationStart.deserialzeMsg(payload);
+    Log_Debug(m_paraRef.log) << "STMdiagVersionInstallation";
+
+    Promise<RID_DD03_VersionInstallationStartAck> p;
+    Future<RID_DD03_VersionInstallationStartAck> f = p.get_future();
+    auto msgPtr = std::make_unique<StmEnterUpdateModeReq>();
+    const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
+    safeMapEmplace(id, std::move(p));
+    m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
     f.wait();
     return f;
 }
 
-void DiagProvider::diagVersionInstallationRes(const Message& msg)
+void DiagProvider::STMdiagVersionInstallationRes(const Message &msg)
 {
     STUB;
     // initialize status and progress of installing
@@ -446,20 +481,18 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
     // }
     // else {
     // }
-    UInt16 SeqId{0};
-    SeqId = OtaPersistence::getSWInstallMessageID(m_paraRef.persistence, SeqId);
-    Log_Info(m_paraRef.log) << "$DD03 receive diagVersionInstallationRes, read the id " << SeqId;
-    auto pr = safeMapAt(SeqId);
-    //auto pr = safeMapAt(msg.getSeqId());
-    //Promise<RID_DD03_VersionInstallationStartAck>* const p = pr.get<Promise<RID_DD03_VersionInstallationStartAck>>();
-    auto* p = &ara::core::get<ara::core::Promise<RID_DD03_VersionInstallationStartAck, ara::core::ErrorCode>>(pr);  
+    auto pr = safeMapAt(msg.getSeqId());
+    // Promise<RID_DD03_VersionInstallationStartAck>* const p = pr.get<Promise<RID_DD03_VersionInstallationStartAck>>();
+    auto *p = &ara::core::get<ara::core::Promise<RID_DD03_VersionInstallationStartAck, ara::core::ErrorCode>>(pr);
 
-    if (nullptr != p) {
+    if (nullptr != p)
+    {
         p->set_value(ridDd03VersionInstallationStartAck);
         //safeMapErase(msg.getSeqId());
         safeMapErase(SeqId);
     }
-    else {
+    else
+    {
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
 }
