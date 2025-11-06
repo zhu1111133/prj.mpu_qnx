@@ -186,8 +186,8 @@ def create_jira_problem_tickets(
         # else:
         #     print(f"⚠️ Ticket exists for file: {file_path}")
 
-    # return _create_tickets(ticket_dicts, jira)
-    return [] # Use for debugging assignee issues on pipeline (not create ticket), remove later
+    return _create_tickets(ticket_dicts, jira)
+    # return [] # Use for debugging assignee issues on pipeline (not create ticket), remove later
 
 
 def _normalize_file_path(file_path: str) -> str:
@@ -448,8 +448,6 @@ def _create_description_for_ticket(
         list_of_entries = [" " if row_entry == "" else row_entry for row_entry in row]
         table_string += "|" + "|".join(list_of_entries) + "|\n"
         
-    print(f"Generated table string for file {file_path}:\n{table_string}")
-
     return (
         "*Observed result or behavior*:\n"
         f"Quality diff check detected {issue_to_fix.lower()} in the following file:\n"

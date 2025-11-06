@@ -133,6 +133,8 @@ stages:
       - checkout: self
         clean: true
         path: $(code_repo_name)
+        fetchDepth: 0
+        persistCredentials: true
 
       - script: |
           git fetch --all
@@ -168,6 +170,8 @@ stages:
     - checkout: self
       clean: true
       path: $(code_repo_name)
+      fetchDepth: 0
+      persistCredentials: true
 
     - script: |
         git fetch --all
@@ -203,6 +207,8 @@ stages:
     - checkout: self
       clean: true
       path: $(code_repo_name)
+      fetchDepth: 0
+      persistCredentials: true
 
     - script: |
         git fetch --all
