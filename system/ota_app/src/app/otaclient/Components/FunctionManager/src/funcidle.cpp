@@ -139,7 +139,7 @@ FuncId FuncIdle::diagUpgradeStart(Message& msg) const
     const DiagUpgradeStartReq* const reqMsg = dynamic_cast<DiagUpgradeStartReq*>(&msg);
     if (nullptr != reqMsg) {
         // response diag provider first, do not block
-        m_event.sendEvent(msg.getSeqId(), reqMsg->getSrcId() /*EventId::EventDiagProvider*/, std::make_unique<DiagUpgradeStartRes>());
+        //m_event.sendEvent(msg.getSeqId(), reqMsg->getSrcId() /*EventId::EventDiagProvider*/, std::make_unique<DiagUpgradeStartRes>());
 
         m_paraRef.dataMgr->reset();
         m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kInstalling);
@@ -149,6 +149,9 @@ FuncId FuncIdle::diagUpgradeStart(Message& msg) const
         OtaPersistence::setRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, reqMsg->getRebootIndependentlyAfterUpdateFlag());
         OtaPersistence::setRebootAfterActivateFlag(m_paraRef.persistence, reqMsg->getRebootAfterActivateFlag());
         OtaPersistence::setAutoFinishFlag(m_paraRef.persistence, reqMsg->getAutoFinishFlag());
+
+        //set update flag
+        OtaPersistence::setStartUpdateFlag(m_paraRef.persistence, true);
 
         String packagePath = reqMsg->getPackagePath();
         Log_Info(m_paraRef.log) << "packagePath: " << packagePath;
@@ -162,8 +165,10 @@ FuncId FuncIdle::diagUpgradeStart(Message& msg) const
         // next function is still idle
         return FuncId::kIdle;
     }
+    
+    //return FuncId::kCampaign;
 
-    return FuncId::kCampaign;
+    return FuncId::kIdle;
 }
 
 FuncId FuncIdle::stmEnterUpdateMode(Message& msg) const

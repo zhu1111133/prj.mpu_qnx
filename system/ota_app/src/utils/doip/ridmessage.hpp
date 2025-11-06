@@ -120,6 +120,11 @@ public:
         std::ignore = setValue(m_indicates);
         return UDSMessage::getPayload();
     }
+    void setPayload(IndicatesType indicates)
+    {
+        m_indicates = indicates;
+    }
+
 
 private:
     IndicatesType m_indicates{IndicatesType::Successful};

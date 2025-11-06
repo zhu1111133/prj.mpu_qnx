@@ -1020,6 +1020,10 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(100));
             // I set this result here due to after system reboot , it should report to tester currently state is kActivating, not idle.
             m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kInstallSucceed);
+
+            Log_Info(m_paraRef.log) << "Install Successed, send DiagUpgradeStartRes to diag provider";
+            getEvent().sendEvent(swupdate::com::kNewSeqId, EventId::EventDiagProvider, std::make_unique<DiagUpgradeStartRes>());
+            //m_event.sendEvent(msg.getSeqId(), reqMsg->getSrcId() /*EventId::EventDiagProvider*/, std::make_unique<DiagUpgradeStartRes>());
             notifyProgress();
 
             // For OTA, should request reboot system by ourself

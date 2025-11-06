@@ -109,6 +109,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
+
     case RID_VERSION_INSTALLATION: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
@@ -117,9 +118,8 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         auto diagVersionInstallationAck = m_providerPtr->diagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
         Vector<UInt8> data{diagVersionInstallationAck.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
-
         promise.set_value(operationOutput);
-        Log_Warn(m_paraRef.log) << "Start() Programming Dependency check end";
+        Log_Warn(m_paraRef.log) << "Start() Install SW end";
         Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
