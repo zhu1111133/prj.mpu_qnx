@@ -51,6 +51,7 @@ extern "C"
     #include "ippc/ippc_error_buffer.h"
     #include "ippc/ippc_status.h"
     #include "ippc_hw/ippc_hw.h"
+    #include "ippc_cfg.h"
 }
 
 // #ifdef __cplusplus

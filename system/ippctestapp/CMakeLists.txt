@@ -31,6 +31,7 @@ add_executable(ippctestapp
 target_include_directories(ippctestapp
     PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/config/packages/ippc/inc
+    ${CMAKE_CURRENT_SOURCE_DIR}/config/packages/ippc_cfg/ippc_cfg/inc
     ${CMAKE_CURRENT_SOURCE_DIR}/config/packages/ippc_cfg/ippc_cfg_mpc/inc
     ${CMAKE_CURRENT_SOURCE_DIR}/config/packages/rbdytestapptypes/inc)
 
