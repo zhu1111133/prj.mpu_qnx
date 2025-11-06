@@ -138,7 +138,7 @@ stages:
 
       - script: |
           git fetch --all
-          git switch feature/MPCGIV-5541-MPCGIV-5539-update-quality-diff-check-tool
+          git switch develop
         displayName: "Attach HEAD to Develop branch"
 
       - template: ../../../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
@@ -175,7 +175,7 @@ stages:
 
     - script: |
         git fetch --all
-        git switch feature/MPCGIV-5541-MPCGIV-5539-update-quality-diff-check-tool
+        git switch develop
       displayName: "Attach HEAD to Develop branch"
 
     - template: ../../../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
@@ -212,7 +212,7 @@ stages:
 
     - script: |
         git fetch --all
-        git switch feature/MPCGIV-5541-MPCGIV-5539-update-quality-diff-check-tool
+        git switch develop
       displayName: "Attach HEAD to Develop branch"
 
     - template: ../../../custom/jobs/utils/quality_diff_check_for_jira_ticket_automation.yml
