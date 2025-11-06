@@ -265,7 +265,7 @@ int main(void) {
 
     printf("Process PID: %d\n", getpid());
     printf("Starting 10ms periodic task...\n");
-
+    ippc_cfg_init();
     // Set up the event to trigger a function
     sev.sigev_notify = SIGEV_THREAD;     // run handler in its own thread
     sev.sigev_notify_function = ippcReceiver_task;
