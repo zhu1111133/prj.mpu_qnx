@@ -22,7 +22,6 @@
 
 // extern SIppcRegistry           g_ippc_cfg_registry_mpc;
 
-
 //! Function used to init ippc registries
 extern void ippc_cfg_init(void);
 

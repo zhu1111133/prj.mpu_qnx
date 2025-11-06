@@ -68,41 +68,42 @@ extern "C"
 // #endif
 
 static SIppcErrorBuffer g_ippc_cfg_error_buffer;
-void ippc_error_handler(const EIppcError f_errorid,
-                       const void* const f_error_ptr_00,
-                       const void* const f_error_ptr_01)
-{
-    //ippc_error_buffer_push(&g_ippc_cfg_error_buffer, f_errorid, f_error_ptr_00, f_error_ptr_01);
-}
+// void ippc_error_handler(const EIppcError f_errorid,
+//                        const void* const f_error_ptr_00,
+//                        const void* const f_error_ptr_01)
+// {
+//     //ippc_error_buffer_push(&g_ippc_cfg_error_buffer, f_errorid, f_error_ptr_00, f_error_ptr_01);
+// }
 
 //mpu Receiver object
 SIppcReceiver ReceiverObject_st{};
 
-SIppcRegistry registry{};
+// SIppcRegistry registry{};
+extern SIppcRegistry g_ippc_cfg_registry_mpc;
 
 rbdytestapp_buffer_tst* dataPtr = NULL;
 
 // SIppcRegistry g_ippc_cfg_registry_mpc;
-static mpu_Status_ten IsRegistryAttachDone(void)
-{
-    static mpu_Status_ten mpu_RegistrySts_en;
-    static bool IsRegistryAttached = false;
-    EIppcStatus status;
-    if(false == IsRegistryAttached)
-    {
-        status = ippc_cfg_mpc_attach_registry(&registry);
-        if(E_IPPC_OK == status)
-        {
-            IsRegistryAttached = true;
-            mpu_RegistrySts_en = mpu_registryAttachSuccessful_e;
-        }
-        else
-        {
-            mpu_RegistrySts_en = mpu_registryAttachFailed_e;
-        }
-    }
-    return mpu_RegistrySts_en;
-}
+// static mpu_Status_ten IsRegistryAttachDone(void)
+// {
+//     static mpu_Status_ten mpu_RegistrySts_en;
+//     static bool IsRegistryAttached = false;
+//     EIppcStatus status;
+//     if(false == IsRegistryAttached)
+//     {
+//         status = ippc_cfg_mpc_attach_registry(&registry);
+//         if(E_IPPC_OK == status)
+//         {
+//             IsRegistryAttached = true;
+//             mpu_RegistrySts_en = mpu_registryAttachSuccessful_e;
+//         }
+//         else
+//         {
+//             mpu_RegistrySts_en = mpu_registryAttachFailed_e;
+//         }
+//     }
+//     return mpu_RegistrySts_en;
+//}
 
 static mpu_Status_ten IsReceiverAttachDone(void)
 {
@@ -111,7 +112,7 @@ static mpu_Status_ten IsReceiverAttachDone(void)
     EIppcStatus status;
     if(false == IsReceiverAttached)
     {
-        status = ippc_registry_receiver_attach(&registry,
+        status = ippc_registry_receiver_attach(&g_ippc_cfg_registry_mpc,
                                             &ReceiverObject_st,
                                             IPPC_CFG_RMPC_PORTID_MPC_TESTAPP_MCU_TO_MPU,
                                             IPPC_CFG_RMPC_PORTID_MPC_TESTAPP_MCU_TO_MPU_RECEIVER_RBDYMPURECEIVER,
@@ -130,26 +131,26 @@ static mpu_Status_ten IsReceiverAttachDone(void)
     return mpu_ReceiverSts_en;
 }
 
-static mpu_Status_ten IsRegistryCloseDone(void)
-{
-    mpu_Status_ten mpu_RegistryCloseSts_en;
-    static bool IsRegistryClosed = false;
-    EIppcStatus status;
-    if(false == IsRegistryClosed)
-    {
-        status = ippc_shm_close_registry(&registry);
-        if(E_IPPC_OK == status)
-        {
-            IsRegistryClosed = true;
-            mpu_RegistryCloseSts_en = mpu_registryClosedSuccessful_e;
-        }
-        else
-        {
-            mpu_RegistryCloseSts_en = mpu_registryClosedFailed_e;
-        }
-    }
-    return mpu_RegistryCloseSts_en;
-}
+// static mpu_Status_ten IsRegistryCloseDone(void)
+// {
+//     mpu_Status_ten mpu_RegistryCloseSts_en;
+//     static bool IsRegistryClosed = false;
+//     EIppcStatus status;
+//     if(false == IsRegistryClosed)
+//     {
+//         status = ippc_shm_close_registry(&registry);
+//         if(E_IPPC_OK == status)
+//         {
+//             IsRegistryClosed = true;
+//             mpu_RegistryCloseSts_en = mpu_registryClosedSuccessful_e;
+//         }
+//         else
+//         {
+//             mpu_RegistryCloseSts_en = mpu_registryClosedFailed_e;
+//         }
+//     }
+//     return mpu_RegistryCloseSts_en;
+// }
 
 //*********received data from MCU**********************//
 static mpu_Status_ten mpu_ReceiveRequest(void)
@@ -162,8 +163,8 @@ static mpu_Status_ten mpu_ReceiveRequest(void)
     const SIppcBufferElemMeta* msgbuff_meta;
 
     //Registry Attach to be done once
-    if(mpu_registryAttachSuccessful_e == IsRegistryAttachDone())
-    {
+    // if(mpu_registryAttachSuccessful_e == IsRegistryAttachDone())
+    // {
         if(mpu_IppcReceiverAttachSuccessful_e == IsReceiverAttachDone())
         {
             ippc_receiver_update(&ReceiverObject_st);
@@ -208,12 +209,12 @@ static mpu_Status_ten mpu_ReceiveRequest(void)
         }
 
         //IsRegistryCloseDone();
-    }
-    else
-    {
-        mpu_ReceiverSts_en = mpu_registryAttachFailed_e;
-        printf("Registry attach failed...\n");
-    }
+    // }
+    // else
+    // {
+    //     mpu_ReceiverSts_en = mpu_registryAttachFailed_e;
+    //     printf("Registry attach failed...\n");
+    // }
 
     return mpu_ReceiverSts_en;
 }

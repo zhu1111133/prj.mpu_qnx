@@ -14,7 +14,7 @@
 
 #include "ippc_cfg.h"
 #include "ippc_cfg_mpc.h"
-#include "ippc_cfg_mpc_registry_init.h"
+//#include "ippc_cfg_mpc_registry_init.h"
 
 
 SIppcRegistry           g_ippc_cfg_registry_mpc;
@@ -23,7 +23,7 @@ static SIppcErrorBuffer g_ippc_cfg_error_buffer;
 
 void ippc_cfg_init(void)
 {
-    ippc_error_buffer_init(&g_ippc_cfg_error_buffer);
+    //ippc_error_buffer_init(&g_ippc_cfg_error_buffer);
     //ippc_cfg_mpc_init();
     (void) ippc_cfg_mpc_attach_registry(&g_ippc_cfg_registry_mpc);
 }

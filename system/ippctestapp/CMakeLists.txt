@@ -10,6 +10,7 @@ project (ippctestapp CXX C ASM)
 
 add_executable(ippctestapp
         ${CMAKE_CURRENT_SOURCE_DIR}/receiver.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/config/packages/ippc_cfg/ippc_cfg/src/ippc_cfg.c
         ${CMAKE_CURRENT_SOURCE_DIR}/config/packages/ippc_cfg/ippc_cfg_mpc/src/ippc_cfg_mpc.c
         # ${CMAKE_CURRENT_SOURCE_DIR}/config/packages/ippc/src/ippc_hw/ippc_hw_armv7-r.S
         ${CMAKE_CURRENT_SOURCE_DIR}/config/packages/ippc/src/ippc_hw/ippc_hw_armv8-a.S
