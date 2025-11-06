@@ -85,6 +85,20 @@ void DiagDownloadDid::handleFingerPrintReadData(UInt8& year, UInt8& month, UInt8
     }
 }
 
+void DiagDownloadDid::handlePublicSrvDataRead(String& data)
+{
+    if (data.empty()) {
+        // Set default value of 10 bytes filled with zero (0x00)
+        const String defaultData(UDS_F011CMD_PUBLIC_SRV_DATA_TOTAL_LEN, '\0');
+        data = defaultData;
+    }
+    else if (data.size() < UDS_F011CMD_PUBLIC_SRV_DATA_TOTAL_LEN) {
+        // Pad with zeros if data is shorter than expected length
+        const String fillData(UDS_F011CMD_PUBLIC_SRV_DATA_TOTAL_LEN - data.size(), '\0');
+        data = data + fillData;
+    }
+}
+
 ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput>
 DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
@@ -114,6 +128,22 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         DID_F184_FingerPrintDataReadingAck fingerPrintDataReading(readYear, readMonth, readDay, std::move(vData));
         Vector<UInt8> data{fingerPrintDataReading.getPayload()};
         Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint: return data size: " << data.size();
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Trace(m_paraRef.log) << toString(data);
+
+        break;
+    }
+    case DID_PUBLIC_SRV_DATA: {
+        String strData{""};
+        strData = OtaPersistence::getPublicSrvData(m_paraRef.persistence, strData);
+
+        handlePublicSrvDataRead(strData);
+        Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read Public Srv Data: " << strData;
+        Vector<UInt8> vData(strData.begin(), strData.end());
+        DID_F011_PublicSrvDataReadingAck publicSrvDataReading(std::move(vData));
+        Vector<UInt8> data{publicSrvDataReading.getPayload()};
+        Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read Public Srv Data: return data size: " << data.size();
         operationOutput.responseData.assign(data.begin(), data.end());
         promise.set_value(operationOutput);
         Log_Trace(m_paraRef.log) << toString(data);

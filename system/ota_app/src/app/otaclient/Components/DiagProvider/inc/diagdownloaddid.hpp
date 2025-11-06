@@ -53,6 +53,9 @@ constexpr UInt8 UDS_F184CMD_DAYS_DEFAULT_VALUE = 1;
 constexpr UInt8 UDS_F184CMD_FINGERPRINT_TOTAL_LEN = 16;
 //constexpr UInt8 UDS_F184CMD_FINGERPRINT_DEFAULT_FILL_LEN = static_cast<UInt8>(UDS_F184CMD_FINGERPRINT_TOTAL_LEN - static_cast<UInt8>(sizeof(UDS_F184CMD_FINGERPRINT_DEFAULT_VALUE)) + 1);
 
+// Constants for DID F011 - Public Srv Data
+constexpr UInt8 UDS_F011CMD_PUBLIC_SRV_DATA_TOTAL_LEN = 10;
+
 class DiagDownloadDid : public ara::diag::GenericDataIdentifier
 {
 public:
@@ -84,6 +87,7 @@ private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "DiagDid"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
     void handleFingerPrintReadData(UInt8& year, UInt8& month, UInt8& day, String& data);
+    void handlePublicSrvDataRead(String& data);
     Bool JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String data) const;
 
 private:

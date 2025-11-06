@@ -140,6 +140,9 @@ void DiagProvider::startServer()
     auto fingerPrintDataPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Fingerprint_Data"), this->shared_from_this());
     m_diagDownloadDidVector.push_back(std::move(fingerPrintDataPtr));
 
+    auto publicSrvDataPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Public_Srv_Data"), this->shared_from_this());
+    m_diagDownloadDidVector.push_back(std::move(publicSrvDataPtr));
+
     auto currentPartitionInfoPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Current_Partition_Info"), this->shared_from_this());
     m_diagDownloadDidVector.push_back(std::move(currentPartitionInfoPtr));
 

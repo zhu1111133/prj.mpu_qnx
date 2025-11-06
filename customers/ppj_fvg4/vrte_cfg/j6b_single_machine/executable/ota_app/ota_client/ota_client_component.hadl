@@ -15,6 +15,8 @@ package ota_app {
 
 			/*Port for fingerprint data did f184*/
 			provide PP_Fingerprint_Data for Update_Diag_DID
+			/*Port for Public Srv data did f011*/
+			provide PP_Public_Srv_Data for Update_Diag_DID
 			/*Port for partition info did f0f0*/
 			provide PP_Current_Partition_Info for Update_Diag_DID
 			/*Port for Number of programming attempts did f0f1*/
