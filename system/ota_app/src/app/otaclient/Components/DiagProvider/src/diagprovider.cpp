@@ -42,6 +42,19 @@ inline std::string toString(const bosch::bsw::otaclient::UDS_38_RequestingtoTran
     return out.str();
 }
 
+
+inline std::string toString(const bosch::bsw::otaclient::UDS_34_RequestingtoDownload& requestingtoDownload)
+{
+    std::ostringstream out;
+    out << "requestingtoDownload= ";
+    out << "dataForamtId: " << std::hex << static_cast<bosch::bsw::UInt32>(requestingtoDownload.dataForamtId) << " ";
+    out << "addressAndLengthForamtId: " << std::hex << static_cast<bosch::bsw::UInt32>(requestingtoDownload.addressAndLengthForamtId) << " ";
+    //out << "memoryAddress: " << std::hex << static_cast<bosch::bsw::UInt32>(requestingtoDownload.memoryAddress) << " ";
+    //out << "memorySize: " << std::hex << static_cast<bosch::bsw::UInt32>(requestingtoDownload.memorySize) << " ";
+    out << "ending";
+    return out.str();
+}
+
 /* PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724 */
 inline std::string toString(const bosch::bsw::otaclient::UDS_36_TransmittingData& transmittingData)
 {
@@ -125,7 +138,6 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
 }
 void DiagProvider::startServer()
 {
-    #if 0
     // DO NOT do any long-term operations in this startServer() function, please refer to comment of ComponentsManager::start() in componentsmanager.cpp
     m_diagDownloadRequest = std::make_unique<DiagDownloadRequester>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Data_Transfer"), this->shared_from_this());
     if (nullptr != m_diagDownloadRequest) {
@@ -135,7 +147,6 @@ void DiagProvider::startServer()
     else {
         Log_Error(m_paraRef.log) << "DiagDownloadRequeter init failed";
     }
-    #endif
 
     auto fingerPrintDataPtr = std::make_unique<DiagDownloadDid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Fingerprint_Data"), this->shared_from_this());
     m_diagDownloadDidVector.push_back(std::move(fingerPrintDataPtr));
@@ -173,6 +184,34 @@ void DiagProvider::startServer()
         std::ignore = diagDownloadRid->Offer();
     }
 }
+
+
+UDS_34_RequestingtoDownloadAck DiagProvider::handlerDiagRequestingtoDownload(const Vector<UInt8>& payload)
+{
+    STUB;
+    UDS_34_RequestingtoDownload udsdownloadreq{};
+    UDS_34_RequestingtoDownloadAck uDS_34_RequestingtoTransferFileAck{};
+
+    if (udsdownloadreq.deserialzeMsg(payload)) {
+        Log_Debug(m_paraRef.log) << toString(udsdownloadreq);
+        m_diagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());
+        if (m_diagHandler) {
+            uDS_34_RequestingtoTransferFileAck = m_diagHandler->transferReq(udsdownloadreq).get(); /*PRQA S 0469 ++*/
+        }
+        else {
+            Log_Error(m_paraRef.log) << "Handler is null";
+        }
+    }
+    else {
+        // nrc13 will be return
+        uDS_34_RequestingtoTransferFileAck.setError(UDSMessage::UDSError::UDSNG);
+        uDS_34_RequestingtoTransferFileAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
+        Log_Error(m_paraRef.log) << "deserialzeMsg failed";
+    }    
+    
+    return uDS_34_RequestingtoTransferFileAck;
+}
+
 
 UDS_38_RequestingtoTransferFileAck DiagProvider::handlerDiagRequestingtoTransferFile(const Vector<UInt8>& payload)
 {
@@ -324,8 +363,8 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingData(const Vecto
         if (judgeDiagTransmittingDataSequence(udsTransmittingdata.blockSequenceCounter)) {
             static UInt64 total_size{0};
             total_size += udsTransmittingdata.data.size();
-            if (total_size > 0x20000000) {
-                Log_Debug(m_paraRef.log) << "Received 500MB data..";
+            if (total_size > 0x1400000) {
+                Log_Debug(m_paraRef.log) << "Received 20MB data..";
                 total_size = 0;
             }
 
@@ -378,8 +417,17 @@ Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
 
     auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
+    Log_Info(m_paraRef.log) << "$DD03 send DiagUpgradeStartReq to FM, and id is " << id;
+    //store the message seq id to persistence
+    OtaPersistence::setSWInstallMessageID(m_paraRef.persistence, static_cast<UInt16>(id));
+    //store the id and promise
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+    //trigger the ECU jump to update mode 
+    m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
+    Log_Info(m_paraRef.log) << "$DD03 send StmEnterUpdateModeReq to FM";
+
+    //f.wait_for( std::chrono::seconds(360) );
     f.wait();
     return f;
 }
@@ -390,20 +438,29 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
     // initialize status and progress of installing
     m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
     m_installProgress = 0;
-    const RID_DD03_VersionInstallationStartAck ridDd03VersionInstallationStartAck{RID_DD03_VersionInstallationStartAck::IndicatesType::Successful};
+
+    RID_DD03_VersionInstallationStartAck::IndicatesType InstallRes{RID_DD03_VersionInstallationStartAck::IndicatesType::Successful};
+
+    const RID_DD03_VersionInstallationStartAck ridDd03VersionInstallationStartAck{InstallRes};
+
     // if (!msg.isError()) {
     //     DiagUpgradeStartRes& diagUpgradeStartRes = static_cast<DiagUpgradeStartRes&>(msg);
     //     std::ignore = diagUpgradeStartRes;
     // }
     // else {
     // }
-    auto pr = safeMapAt(msg.getSeqId());
+    UInt16 SeqId{0};
+    SeqId = OtaPersistence::getSWInstallMessageID(m_paraRef.persistence, SeqId);
+    Log_Info(m_paraRef.log) << "$DD03 receive diagVersionInstallationRes, read the id " << SeqId;
+    auto pr = safeMapAt(SeqId);
+    //auto pr = safeMapAt(msg.getSeqId());
     //Promise<RID_DD03_VersionInstallationStartAck>* const p = pr.get<Promise<RID_DD03_VersionInstallationStartAck>>();
     auto* p = &ara::core::get<ara::core::Promise<RID_DD03_VersionInstallationStartAck, ara::core::ErrorCode>>(pr);  
 
     if (nullptr != p) {
         p->set_value(ridDd03VersionInstallationStartAck);
-        safeMapErase(msg.getSeqId());
+        //safeMapErase(msg.getSeqId());
+        safeMapErase(SeqId);
     }
     else {
         Log_Error(m_paraRef.log) << "This error will block the Response";

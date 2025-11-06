@@ -80,6 +80,14 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagDeleteHandler::transferFile(UDS_3
     p.set_value(ack);
     return f;
 }
+
+Future<UDS_34_RequestingtoDownloadAck> DiagDeleteHandler::transferReq(UDS_34_RequestingtoDownload& transferReq)
+{
+    STUB;
+    Promise<UDS_34_RequestingtoDownloadAck> p;
+    Future<UDS_34_RequestingtoDownloadAck> f = p.get_future();
+    return f;
+}
 Future<UDS_36_TransmittingDataAck> DiagDeleteHandler::transferData(UDS_36_TransmittingData& transmittingData)
 {
     STUB;

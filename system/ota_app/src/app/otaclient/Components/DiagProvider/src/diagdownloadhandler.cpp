@@ -45,6 +45,8 @@ DiagDownloadHandler::DiagDownloadHandler(ComponentParameterRef& paraRef, std::sh
 {
     m_providerPtr->registerEventCallback(MsgId::kDiagRequestFile,
                                          std::bind(&DiagDownloadHandler::diagRequestingtoTransferFileRes, this, std::placeholders::_1));
+    m_providerPtr->registerEventCallback(MsgId::kDiagRequestDownload,
+                                         std::bind(&DiagDownloadHandler::diagRequestingtoDownloadRes, this, std::placeholders::_1));
     m_providerPtr->registerEventCallback(MsgId::kDiagTransferData,
                                          std::bind(&DiagDownloadHandler::diagTransmittingDataRes, this, std::placeholders::_1));
     m_providerPtr->registerEventCallback(MsgId::kDiagTransferExit,
@@ -62,6 +64,27 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagDownloadHandler::transferFile(UDS
     msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
     // ToDo get the file size
     msgPtr->setFileSize(transferFile.fileSize);
+
+    const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
+    safeMapEmplace(id, std::move(p));
+    m_providerPtr->getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+    f.wait();
+
+    m_diagRequestSeq = DiagHanderRequestSequence::kStateReqTrasferFile;
+    return f;
+}
+
+Future<UDS_34_RequestingtoDownloadAck> DiagDownloadHandler::transferReq(UDS_34_RequestingtoDownload& transferReq)
+{
+    STUB;
+    Promise<UDS_34_RequestingtoDownloadAck> p;
+    Future<UDS_34_RequestingtoDownloadAck> f = p.get_future();
+
+    auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
+    Log_Info(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SW_PACKAGE_PATH;
+    msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
+    // ToDo get the file size
+    msgPtr->setFileSize(transferReq.fileSize);
 
     const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
     safeMapEmplace(id, std::move(p));
@@ -149,6 +172,25 @@ Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagDownloadHandler::transferE
     }
 
     return f;
+}
+
+void DiagDownloadHandler::diagRequestingtoDownloadRes(const Message& msg)
+{
+    STUB;
+    UDS_34_RequestingtoDownloadAck udsRequestingtoDownloadAck{};
+
+    auto pr = safeMapAt(msg.getSeqId());
+
+    auto* p = &ara::core::get<ara::core::Promise<UDS_34_RequestingtoDownloadAck, ara::core::ErrorCode>>(pr);   
+
+    if (nullptr != p) {
+        p->set_value(udsRequestingtoDownloadAck);
+        safeMapErase(msg.getSeqId());
+    }
+    else {
+        // ToDo Error handler
+        Log_Error(m_paraRef.log) << "This error will block the Response";
+    }
 }
 
 void DiagDownloadHandler::diagRequestingtoTransferFileRes(const Message& msg)

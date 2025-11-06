@@ -55,6 +55,7 @@ public:
     void slaveFileTransferDeleteRes(Message& msg);
 
     Future<bosch::bsw::otaclient::UDS_38_RequestingtoTransferFileAck> transferFile(UDS_38_RequestingtoTransferFile& transferFile) override;
+    Future<bosch::bsw::otaclient::UDS_34_RequestingtoDownloadAck> transferReq(UDS_34_RequestingtoDownload& transferReq) override;
     Future<bosch::bsw::otaclient::UDS_36_TransmittingDataAck> transferData(UDS_36_TransmittingData& transmittingData) override;
     Future<bosch::bsw::otaclient::UDS_37_RequestingtoExitDownloadingModeAck> transferExit(UInt64 size) override;
 

@@ -112,6 +112,18 @@ public:
         return per->GetValue(FLAG, defaultValue);
     }
 
+    static void setSWInstallMessageID(const Persistence::Ptr& per, UInt16 value)
+    {
+        const String FLAG{"SwInsMsgID"};
+        std::ignore = per->StoreValue(FLAG, value);
+    }
+
+    static UInt16 getSWInstallMessageID(const Persistence::Ptr& per, UInt16 defaultValue)
+    {
+        const String FLAG{"SwInsMsgID"};
+        return per->GetValue(FLAG, defaultValue);
+    }
+
     static void setOTAErrorCode(const Persistence::Ptr& per, UInt16 value)
     {
         const String FLAG{"OtaErrorCodeField"};

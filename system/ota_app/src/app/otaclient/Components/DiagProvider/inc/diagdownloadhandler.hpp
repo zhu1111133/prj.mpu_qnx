@@ -63,11 +63,13 @@ public:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline static const Char* logComponentName() { return "DiagDownload"; }
     Future<bosch::bsw::otaclient::UDS_38_RequestingtoTransferFileAck> transferFile(UDS_38_RequestingtoTransferFile& transferFile) override;
+    Future<bosch::bsw::otaclient::UDS_34_RequestingtoDownloadAck> transferReq(UDS_34_RequestingtoDownload& transferReq) override;
     Future<bosch::bsw::otaclient::UDS_36_TransmittingDataAck> transferData(UDS_36_TransmittingData& transmittingData) override;
     Future<bosch::bsw::otaclient::UDS_37_RequestingtoExitDownloadingModeAck> transferExit(UInt64 size) override;
 
     /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
     void diagRequestingtoTransferFileRes(const Message& msg);
+    void diagRequestingtoDownloadRes(const Message& msg);
     void diagTransmittingDataRes(Message& msg);
     void diagRequestingtoExitDownloadingModeRes(const Message& msg);
 

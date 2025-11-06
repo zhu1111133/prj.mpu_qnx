@@ -5,14 +5,16 @@ import AUTOSAR.StdTypes.uint16_t
 
 package ota_app {
 	
-
+		/* doip update data transfer interface */
+		interface <DiagnosticGenericUdsInterface> Svi_Update_DataTransfer
 		/* doip update did interface */
 		interface <DiagnosticDataIdentifierGenericInterface> Update_Diag_DID
 		/* doip update Rid interface */
 		interface <DiagnosticRoutineGenericInterface> Update_Diag_RID
 		
 		component Diag_SWC {
-
+			/*Port for service 36 37 38*/
+			provide PP_Data_Transfer for Svi_Update_DataTransfer
 			/*Port for fingerprint data did f184*/
 			provide PP_Fingerprint_Data for Update_Diag_DID
 			/*Port for Public Srv data did f011*/

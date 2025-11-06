@@ -116,6 +116,13 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagUploadHandler::transferFile(UDS_3
 
     return f;
 }
+Future<UDS_34_RequestingtoDownloadAck> DiagUploadHandler::transferReq(UDS_34_RequestingtoDownload& transferReq)
+{
+    STUB;
+    Promise<UDS_34_RequestingtoDownloadAck> p;
+    Future<UDS_34_RequestingtoDownloadAck> f = p.get_future();
+    return f;
+}
 Future<UDS_36_TransmittingDataAck> DiagUploadHandler::transferData(UDS_36_TransmittingData& transmittingData) /*PRQA S 2755 EOF*/
 {
     STUB;
