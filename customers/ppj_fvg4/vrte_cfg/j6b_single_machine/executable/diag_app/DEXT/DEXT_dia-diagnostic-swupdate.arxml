@@ -386,19 +386,14 @@
                       <ID>56579</ID>
                       <START>
                         <SHORT-NAME>Routine_DD03_Start</SHORT-NAME>
-                      </START>
-                    </DIAGNOSTIC-ROUTINE>
-                    <DIAGNOSTIC-ROUTINE>
-                      <SHORT-NAME>Routine_FF01</SHORT-NAME>
-                      <ID>65281</ID>
-                      <START>
-                        <SHORT-NAME>Routine_FF01_Start</SHORT-NAME>
-                        <REQUESTS>
+                        <RESPONSES>
                           <DIAGNOSTIC-PARAMETER>
                             <BIT-OFFSET>0</BIT-OFFSET>
                             <DATA-ELEMENTS>
                               <DIAGNOSTIC-DATA-ELEMENT>
-                                <SHORT-NAME>Routine_FF01_Start_Req_DDE_0</SHORT-NAME>
+                                <SHORT-NAME>Routine_DD03_Start_Res_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>1</MAX-NUMBER-OF-ELEMENTS>
                                 <SW-DATA-DEF-PROPS>
                                   <SW-DATA-DEF-PROPS-VARIANTS>
                                     <SW-DATA-DEF-PROPS-CONDITIONAL>
@@ -409,7 +404,14 @@
                               </DIAGNOSTIC-DATA-ELEMENT>
                             </DATA-ELEMENTS>
                           </DIAGNOSTIC-PARAMETER>
-                        </REQUESTS>
+                        </RESPONSES>
+                      </START>
+                    </DIAGNOSTIC-ROUTINE>
+                    <DIAGNOSTIC-ROUTINE>
+                      <SHORT-NAME>Routine_FF01</SHORT-NAME>
+                      <ID>65281</ID>
+                      <START>
+                        <SHORT-NAME>Routine_FF01_Start</SHORT-NAME>
                         <RESPONSES>
                           <DIAGNOSTIC-PARAMETER>
                             <BIT-OFFSET>0</BIT-OFFSET>
@@ -434,6 +436,44 @@
                       <ID>56578</ID>
                       <START>
                         <SHORT-NAME>Routine_DD02_Start</SHORT-NAME>
+                        <REQUESTS>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_DD02_Start_Req_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>VARIABLE-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>65535</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </REQUESTS>
+                        <RESPONSES>
+                          <DIAGNOSTIC-PARAMETER>
+                            <BIT-OFFSET>0</BIT-OFFSET>
+                            <DATA-ELEMENTS>
+                              <DIAGNOSTIC-DATA-ELEMENT>
+                                <SHORT-NAME>Routine_DD02_Start_Res_DDE_0</SHORT-NAME>
+                                <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                                <MAX-NUMBER-OF-ELEMENTS>1</MAX-NUMBER-OF-ELEMENTS>
+                                <SW-DATA-DEF-PROPS>
+                                  <SW-DATA-DEF-PROPS-VARIANTS>
+                                    <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                      <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                    </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                  </SW-DATA-DEF-PROPS-VARIANTS>
+                                </SW-DATA-DEF-PROPS>
+                              </DIAGNOSTIC-DATA-ELEMENT>
+                            </DATA-ELEMENTS>
+                          </DIAGNOSTIC-PARAMETER>
+                        </RESPONSES>
                       </START>
                     </DIAGNOSTIC-ROUTINE>
                   </ELEMENTS>
