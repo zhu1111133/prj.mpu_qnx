@@ -139,7 +139,7 @@ FuncId FuncIdle::diagUpgradeStart(Message& msg) const
     const DiagUpgradeStartReq* const reqMsg = dynamic_cast<DiagUpgradeStartReq*>(&msg);
     if (nullptr != reqMsg) {
         // response diag provider first, do not block
-        //m_event.sendEvent(msg.getSeqId(), reqMsg->getSrcId() /*EventId::EventDiagProvider*/, std::make_unique<DiagUpgradeStartRes>());
+        m_event.sendEvent(msg.getSeqId(), reqMsg->getSrcId() /*EventId::EventDiagProvider*/, std::make_unique<DiagUpgradeStartRes>());
 
         m_paraRef.dataMgr->reset();
         m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kInstalling);
@@ -178,15 +178,16 @@ FuncId FuncIdle::stmEnterUpdateMode(Message& msg) const
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const StmEnterUpdateModeReq* const rmsg = dynamic_cast<StmEnterUpdateModeReq*>(&msg);
+        m_event.sendEvent(msg.getSeqId(), rmsg->getSrcId() /*EventId::EventDiagProvider*/, std::make_unique<STMDiagUpgradeStartRes>());
         if (rmsg != nullptr) {
             Bool campaign = OtaPersistence::getDoingCampaignFlag(m_paraRef.persistence, false);
             Bool updateFlag = OtaPersistence::getStartUpdateFlag(m_paraRef.persistence, false);
             Bool revertFlag = OtaPersistence::getStartRevertFlag(m_paraRef.persistence, false);
             Bool activateFlag = OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false);
-            Log_Info(m_paraRef.log) << "doing campaign: " << campaign;
-            Log_Info(m_paraRef.log) << "startUpdateFlag: " << updateFlag;
-            Log_Info(m_paraRef.log) << "startRevertFlag: " << revertFlag;
-            Log_Info(m_paraRef.log) << "startActivateFlag: " << activateFlag;
+            Log_Debug(m_paraRef.log) << "doing campaign: " << campaign;
+            Log_Debug(m_paraRef.log) << "startUpdateFlag: " << updateFlag;
+            Log_Debug(m_paraRef.log) << "startRevertFlag: " << revertFlag;
+            Log_Debug(m_paraRef.log) << "startActivateFlag: " << activateFlag;
             if (!campaign) {
                 // if we are not in a campaign, but activating flag is true, that means soc was reset during activating last time, should return failure to user
                 const Bool activate = OtaPersistence::getActivatingFlag(m_paraRef.persistence, false);
@@ -204,7 +205,7 @@ FuncId FuncIdle::stmEnterUpdateMode(Message& msg) const
             }
 
             if (!updateFlag && !revertFlag && !activateFlag) {
-                Log_Error(m_paraRef.log) << "neither Update/Activate/Revert Flag is set in persistence, do nothing";
+                Log_Debug(m_paraRef.log) << "neither Update/Activate/Revert Flag is set in persistence, do nothing";
                 return FuncId::kIdle;
             }
 
@@ -226,7 +227,7 @@ FuncId FuncIdle::stmEnterUpdateMode(Message& msg) const
                 Log_Error(m_paraRef.log) << "Enter Update Mode Failed";
                 if (OtaPersistence::getSkipUpdateModeCheckForTestFlag(m_paraRef.persistence, false)) {
                     // FIXME it should go into error state when stm status error, currently only for debug, so return kCampaign
-                    Log_Warn(m_paraRef.log) << "still going to campaign for test...";
+                    Log_Debug(m_paraRef.log) << "still going to campaign for test...";
                     return FuncId::kCampaign;
                 }
                 m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kOtherFailures);
@@ -239,12 +240,14 @@ FuncId FuncIdle::stmEnterUpdateMode(Message& msg) const
             }
         }
         else {
-            Log_Warn(m_paraRef.log) << "not StmEnterUpdateModeReq msg";
+            Log_Debug(m_paraRef.log) << "not StmEnterUpdateModeReq msg";
             return FuncId::kIdle;
         }
     }
     else {
         // no need to set error code as we are not in upgrading process
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId() /*EventId::EventDiagProvider*/, std::make_unique<STMDiagUpgradeStartRes>());
+
         return FuncId::kIdle;
     }
 }
