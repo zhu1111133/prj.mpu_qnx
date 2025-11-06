@@ -2,7 +2,6 @@
 #Copyright: Horizon Robotic
 #Function: This script is the build highlevel interface.
 
-HEADER_FILE="../../mcubin/ppj_fvg4/build_version_info.h"
 
 if [ -f ${HR_TOP_DIR}/boschadpter/scripts/extbuild.sh ]; then
     source ${HR_TOP_DIR}/boschadpter/scripts/extbuild.sh
@@ -172,27 +171,32 @@ function docker_cleanup()
 
 function update_software_version()
 {
-	
+HEADER_FILE="../../mcubin/ppj_fvg4/build_version_info.h"
+
 	if [ -f "$HEADER_FILE" ]; then
     	
-    	MANIFESTS_REVISION=$(grep "RBVINFO_BUILD_GIT_COMMIT_ID" "$HEADER_FILE" \
+    	MCU_commit=$(grep "RBVINFO_BUILD_GIT_COMMIT_ID" "$HEADER_FILE" \
     	    | sed -E "s/.*\{(.*)\}.*/\1/" \
     	    | tr -d " ',")
 	fi
+
+	MPU_commit="${MPU_commit:-$(git rev-parse HEAD | cut -c1-12)}"
 	# TODO Optimize the format of the software version number, "base version + commit id"
 	ID_NAME=$(id -u -n)
 	sw_version="$ID_NAME@$(hostname) "
 	if [ -n "${SW_version}" ]; then
-		sw_version="${SW_version} ${MANIFESTS_REVISION}"
+		sw_version="${SW_version}"
 	fi
 	if [ "$qnx" = "y" ]; then
-		if [ ! -f "${HR_TOP_DIR}/install/etc/version" ]; then
-			touch "${HR_TOP_DIR}/install/etc/version"
+		if [ ! -f "${HR_TOP_DIR}/install/etc/sw_version" ]; then
+			touch "${HR_TOP_DIR}/install/etc/sw_version"
 		fi
 
-        echo "${sw_version}" > "${HR_TOP_DIR}"/install/etc/version
+        echo "SW_Version: ${sw_version}" > "${HR_TOP_DIR}"/install/etc/sw_version
+		echo "MCU_commit: ${MCU_commit}" >> "${HR_TOP_DIR}"/install/etc/sw_version
+		echo "MPU_commit: ${MPU_commit}" >> "${HR_TOP_DIR}"/install/etc/sw_version
 		mkdir -p "${DEPLOY_ROOTFS_DIR}"/etc
-		cp "${HR_TOP_DIR}"/install/etc/version "${DEPLOY_ROOTFS_DIR}"/../opt/version
+		cp "${HR_TOP_DIR}"/install/etc/sw_version "${DEPLOY_ROOTFS_DIR}"/../opt/version
 	else
 		if [ -d "${DEPLOY_ROOTFS_DIR}/etc" ]; then
 			echo "${version}" > "${DEPLOY_ROOTFS_DIR}"/../opt/version

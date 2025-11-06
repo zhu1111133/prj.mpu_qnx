@@ -1,0 +1,67 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+parameters:
+  #  @param config - Object of the configuration to run gTest with
+  #  Example:
+  #    enabled: true
+  #    docker_image: default_image
+  #    pool: default_pool
+  #    variant: mpc4_base
+  #    needs_upload: true
+  #    test_plan: test/test_management/test_plans/example/example.tp.yaml
+  #    filter: {}
+  #    gtest:
+  #      enabled: true
+  #      preset: ut_gcc_ppj_mpc4_base_b1_rel_app
+  #    fast:
+  #      enabled: true
+  #      ctConfPaths: https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:686fcefbd7b77e89e3553eef:local:latest
+  #      ciParams:
+  #        COMPONENT: TOL
+  #        STATUS: nightly
+  #        HW_VERSION: EV5.0
+  #        SW_VERSION: nightly_develop
+  #        ARTIFACTORY_PATH: "https://artprodweu2.artifacts.visualstudio.com/Aa065c68a-8a54-4bef-bc50-f0449f4c54d1/b8964c44-ff27-4e05-94b9-fe6c4267bddc/_apis/artifact/cGlwZWxpbmVhcnRpZmFjdDovL2ZvcmQtZGF0My9wcm9qZWN0SWQvYjg5NjRjNDQtZmYyNy00ZTA1LTk0YjktZmU2YzQyNjdiZGRjL2J1aWxkSWQvOTE0ODUvYXJ0aWZhY3ROYW1lL19hbGw1/content?format=zip&sub=123"  # gitleaks:allow
+  #        COMMIT_HASH: 1234
+  - name: config
+    type: object
+
+
+steps:
+  - ${{ if ne(parameters.config.gtest.setup_env, 'none') }}:
+    - template: ${{ parameters.config.gtest.setup_env }}
+
+  - bash: |
+      set -exo pipefail
+      conan install $(Build.Repository.LocalPath) -pr:h tools/conan/profiles/${{ parameters.config.gtest.preset }} --build=missing
+      cmake --preset ${{parameters.config.gtest.preset}}
+      cmake --build --preset ${{ parameters.config.gtest.preset }} --target ${{ parameters.config.gtest.target }}
+    displayName: Build and run unittest for ${{ parameters.config.gtest.preset }}
+    target: ${{ parameters.config.docker_image }}
+
+  - bash: |
+      set -exo pipefail
+      PYTHONUNBUFFERED=1
+
+      # Export needed variables
+      export KAFKA_FILE=$(codey_kafka_file)
+
+      # In case of testing a new taco release, adapt this part accordingly
+      # sudo chmod 777 -R /opt/python/py312/lib/python3.12/site-packages
+      # uv pip install taco==2.XX.X --extra-index-url https://${LOGIN_USER}@bosch.com:${ARTIFACTORY02_BDC_TOKEN}@artifactory-02.boschdevcloud.com/artifactory/api/pypi/docs-as-code-pypi-remote/simple
+
+      # Run taco
+      tools/taco_mpu/src/taco_mpu/scripts/taco.sh gtest \
+        --test-plan ${{ coalesce(replace(parameters.config.test_plan, '\', '/'), '""') }} \
+        --preset ${{ parameters.config.gtest.preset }}
+    displayName: Run Taco gTest for ${{ parameters.config.variant }}
+    target: ${{ parameters.config.docker_image }}
+    env:
+      TACO_GIT_BRANCH: $(source_branch)
+      TACO_GIT_COMMIT: $(source_commit)
+      TACO_RELEASE_CONTEXT: $(source_branch)

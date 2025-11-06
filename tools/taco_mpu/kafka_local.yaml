@@ -1,0 +1,13 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+bootstrap.servers: "si0vm03488.de.bosch.com:9092, si0vm03489.de.bosch.com:9092, si0vm03499.de.bosch.com:9092"
+security.protocol: "SASL_SSL"
+sasl.mechanisms: "GSSAPI"
+sasl.kerberos.principal: "<NTUSER>@<DE/EMEA/APAC/US>.BOSCH.COM"
+sasl.kerberos.keytab: "/tmp/local.keytab"
+ssl.ca.location: "/etc/Bosch-CA-bundle.cert.pem"
