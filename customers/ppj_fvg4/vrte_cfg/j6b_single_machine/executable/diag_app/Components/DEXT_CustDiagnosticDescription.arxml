@@ -35,28 +35,6 @@
                       </DATA-ELEMENTS>
                       <DID-SIZE>1</DID-SIZE>
                     </DIAGNOSTIC-DATA-IDENTIFIER>
-                    <DIAGNOSTIC-DATA-IDENTIFIER>
-                      <SHORT-NAME>DID_458</SHORT-NAME>
-                      <ID>1112</ID>
-                      <DATA-ELEMENTS>
-                        <DIAGNOSTIC-PARAMETER>
-                          <BIT-OFFSET>0</BIT-OFFSET>
-                          <DATA-ELEMENTS>
-                            <DIAGNOSTIC-DATA-ELEMENT>
-                              <SHORT-NAME>DID_458_PARAM_0_DDE_0</SHORT-NAME>
-                              <SW-DATA-DEF-PROPS>
-                                <SW-DATA-DEF-PROPS-VARIANTS>
-                                  <SW-DATA-DEF-PROPS-CONDITIONAL>
-                                    <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
-                                  </SW-DATA-DEF-PROPS-CONDITIONAL>
-                                </SW-DATA-DEF-PROPS-VARIANTS>
-                              </SW-DATA-DEF-PROPS>
-                            </DIAGNOSTIC-DATA-ELEMENT>
-                          </DATA-ELEMENTS>
-                        </DIAGNOSTIC-PARAMETER>
-                      </DATA-ELEMENTS>
-                      <DID-SIZE>1</DID-SIZE>
-                    </DIAGNOSTIC-DATA-IDENTIFIER>
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
