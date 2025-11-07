@@ -21,7 +21,7 @@
 #=================================================================================
 
 parameters:
-# @param VARIANT - Object of the variant to execute software test on
+  # @param VARIANT - Object of the variant to execute software test on
   # Example:
   # - name: ghsarm_ppj_mpc4_base_b1_rel_app
   #   taco:
@@ -30,7 +30,7 @@ parameters:
   #     pool: default_pool
   #     variant: mpc4_base
   #     needs_upload: true
-  #     test_plan: test/test_management/test_plans/example/example.tp.yaml
+  #     test_selection: test/test_management/test_selections/example/example.tp.yaml
   #     filter: {}
   #     gtest:
   #       enabled: true
@@ -45,37 +45,34 @@ parameters:
   #         SW_VERSION: nightly_develop
   #         ARTIFACTORY_PATH: "https://artprodweu2.artifacts.visualstudio.com/Aa065c68a-8a54-4bef-bc50-f0449f4c54d1/b8964c44-ff27-4e05-94b9-fe6c4267bddc/_apis/artifact/cGlwZWxpbmVhcnRpZmFjdDovL2ZvcmQtZGF0My9wcm9qZWN0SWQvYjg5NjRjNDQtZmYyNy00ZTA1LTk0YjktZmU2YzQyNjdiZGRjL2J1aWxkSWQvOTE0ODUvYXJ0aWZhY3ROYW1lL19hbGw1/content?format=zip&sub=123"  # gitleaks:allow
   #         COMMIT_HASH: 1234
-- name: VARIANT
-  type: object
+  - name: VARIANT
+    type: object
 
 stages:
+  - stage: taco_${{ parameters.VARIANT.name }}
+    displayName: Run Software Tests via Taco for ${{ parameters.VARIANT.name }}
+    ${{ if eq(parameters.VARIANT.name, 'fast_poc') }}:
+      condition: always()
+    ${{ else }}:
+      dependsOn: build_${{ parameters.VARIANT.name }}
+      condition: succeeded()
+    variables:
+      - template: ../../../../vars/global_variables.yml
 
-- stage: taco_${{ parameters.VARIANT.name }}
-  displayName: Run Software Tests via Taco for ${{ parameters.VARIANT.name }}
-  ${{ if eq(parameters.VARIANT.name, 'fast_poc') }}:
-    condition: always()
-  ${{ else }}:
-    dependsOn: build_${{ parameters.VARIANT.name }}
-    condition: succeeded()
-  variables:
-    - template: ../../../../vars/global_variables.yml
+    jobs:
+      - job: taco_${{ parameters.VARIANT.name }}
+        pool:
+          name: $[ variables.${{ parameters.VARIANT.taco.pool }} ]
+        workspace:
+          clean: all
+        container: ${{ parameters.VARIANT.taco.docker_image }}
+        condition: eq(${{ parameters.VARIANT.taco.enabled }}, 'true')
 
-  jobs:
+        steps:
+          - checkout: self
+            clean: true
+            path: $(code_repo_name)
 
-    - job: taco_${{ parameters.VARIANT.name }}
-      pool:
-        name: $[ variables.${{ parameters.VARIANT.taco.pool }} ]
-      workspace:
-        clean: all
-      container: ${{ parameters.VARIANT.taco.docker_image }}
-      condition: eq(${{ parameters.VARIANT.taco.enabled }}, 'true')
-
-      steps:
-
-      - checkout: self
-        clean: true
-        path: $(code_repo_name)
-
-      - template: ../../jobs/taco/taco.yml
-        parameters:
-          VARIANT: ${{ parameters.VARIANT }}
+          - template: ../../jobs/taco/taco.yml
+            parameters:
+              VARIANT: ${{ parameters.VARIANT }}
