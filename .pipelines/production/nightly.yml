@@ -30,10 +30,7 @@ schedules:
         - develop
     always: true
 
-trigger:
-  branches:
-    include:
-    - develop
+trigger: none
 
 pr: none
 
@@ -75,8 +72,8 @@ parameters:
         splunk_variant: "ppj_fvg4"
         splunk_oem: "Platform"
         quality_diff_check: true
-        jira_ticket_automation: false
-        qac_min_severity: 8
+        jira_ticket_automation: true
+        qac_min_severity: 2
         artifactory_upload: false
       coverity:
         enabled: true
@@ -86,6 +83,9 @@ parameters:
         splunk_upload: true
         splunk_variant: "ppj_fvg4"
         splunk_oem: "Platform"
+        quality_diff_check: true
+        jira_ticket_automation: true
+        coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
       compiler_warnings:
         enabled: true
@@ -96,7 +96,7 @@ parameters:
         splunk_variant: "ppj_fvg4"
         splunk_oem: "Platform"
         quality_diff_check: true
-        jira_ticket_automation: false
+        jira_ticket_automation: true
         warning_min_severity: 0
         artifactory_upload: false
       doxygen:
@@ -151,9 +151,9 @@ parameters:
         splunk_upload: false
         splunk_variant: "cpj_nissan"
         splunk_oem: "Customer"
-        quality_diff_check: false
-        jira_ticket_automation: false
-        qac_min_severity: 8
+        quality_diff_check: true
+        jira_ticket_automation: true
+        qac_min_severity: 2
         artifactory_upload: false
       coverity:
         enabled: true
@@ -161,14 +161,17 @@ parameters:
         docker_image: default_image
         pool: onprem_pool
         splunk_upload: false
+        quality_diff_check: true
+        jira_ticket_automation: true
+        coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
       compiler_warnings:
         enabled: true
         setup_env: ../../../../custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
-        quality_diff_check: false
-        jira_ticket_automation: false
+        quality_diff_check: true
+        jira_ticket_automation: true
         warning_min_severity: 0
         artifactory_upload: false
       doxygen:
@@ -217,8 +220,8 @@ parameters:
         qac_variants: ["ppj_fvg4_CPP"]
         splunk_upload: false
         quality_diff_check: true
-        jira_ticket_automation: false
-        qac_min_severity: 8
+        jira_ticket_automation: true
+        qac_min_severity: 2
         artifactory_upload: false
       coverity:
         enabled: false
@@ -226,6 +229,9 @@ parameters:
         docker_image: default_image
         pool: onprem_pool
         splunk_upload: false
+        quality_diff_check: true
+        jira_ticket_automation: true
+        coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
       compiler_warnings:
         enabled: false
@@ -233,7 +239,7 @@ parameters:
         docker_image: default_image
         pool: default_pool
         quality_diff_check: true
-        jira_ticket_automation: false
+        jira_ticket_automation: true
         warning_min_severity: 0
         artifactory_upload: false
       doxygen:

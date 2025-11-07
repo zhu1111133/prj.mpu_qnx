@@ -27,6 +27,10 @@ parameters:
   type: number
   default: 0
 
+- name: coverity_min_impact
+  type: string
+  default: 'Medium'
+
 - name: project_target
   type: string
   default: 'mpc4-bsw'
@@ -70,7 +74,7 @@ steps:
     displayName: "Download previous Nightly ${{ parameters.quality_artifact_name }} artifact from Azure Pipeline"
 
   - bash: |
-      set -exo pipefail
+      set -eo pipefail
 
       export APIKEYJIRA=$(technical-user-token-jira)
 
@@ -82,7 +86,10 @@ steps:
           --current_report_path ${{ parameters.current_quality_report_path }} \
           --previous_report_path $(Build.Repository.LocalPath)/artifacts/previous_report/${{ parameters.quality_report_name }} \
           --qac_min_severity ${{ parameters.qac_min_severity }} \
-          --warning_min_severity ${{ parameters.warning_min_severity }}
+          --warning_min_severity ${{ parameters.warning_min_severity }} \
+          --coverity_min_impact ${{ parameters.coverity_min_impact }}
+
+        echo "jira_ticket_automation option has been set to false. Skipping JIRA automation ticket creation."
 
       else
 
@@ -90,9 +97,9 @@ steps:
           --current_report_path ${{ parameters.current_quality_report_path }} \
           --previous_report_path $(Build.Repository.LocalPath)/artifacts/previous_report/${{ parameters.quality_report_name }} \
           --qac_min_severity ${{ parameters.qac_min_severity }} \
-          --warning_min_severity ${{ parameters.warning_min_severity }}
+          --warning_min_severity ${{ parameters.warning_min_severity }} \
+          --coverity_min_impact ${{ parameters.coverity_min_impact }}
 
-        echo "jira_ticket_automation option has been set to false. Skipping JIRA automation ticket creation."
       fi
     continueOnError: true
     displayName: "Check quality diff and create JIRA ticket based on result"

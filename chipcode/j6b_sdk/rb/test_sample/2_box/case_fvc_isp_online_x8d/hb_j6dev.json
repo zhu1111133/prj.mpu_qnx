@@ -26,7 +26,7 @@
 		"fps": 30,
 		"width": 3840,
 		"height": 2160,
-		"extra_mode": 2,
+		"extra_mode": 5,
 		"config_index": 14400,
 		"deserial_index": 0,
 		"deserial_port": 0
