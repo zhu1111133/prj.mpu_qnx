@@ -126,6 +126,17 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         auto STMdiagVersionInstallationAck = m_providerPtr->STMdiagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
         Log_Debug(m_paraRef.log) << "Start() RID_VERSION_INSTALLATION check end";
         Log_Debug(m_paraRef.log) << toString(data);
+        break;
+    }
+    case RID_OTA_ECURESET:
+    {
+        // Response data of positive respone message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        Log_Debug(m_paraRef.log) << "Start() RID_OTA_ECURESET";
+        RID_DD04_VersionInstallationStartAck ridDD04ProgramDepedenceCheckAck{RID_DD04_VersionInstallationStartAck::IndicatesType::Successful};
+        Vector<UInt8> data{ridDD04ProgramDepedenceCheckAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
         hb_shutdown_init();
         shutdown_reason_set((uint32_t)1);
         hb_shutdown_system(2);

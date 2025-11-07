@@ -179,6 +179,9 @@ void DiagProvider::startServer()
 
     auto versionInstallationPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Version_Insatllation"), this->shared_from_this());
     m_diagDownloadRidVector.push_back(std::move(versionInstallationPtr));
+
+    auto otaecuresetPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/OTAECURESET"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(otaecuresetPtr));
     for (auto& diagDownloadRid : m_diagDownloadRidVector) {
         std::ignore = diagDownloadRid->Offer();
     }

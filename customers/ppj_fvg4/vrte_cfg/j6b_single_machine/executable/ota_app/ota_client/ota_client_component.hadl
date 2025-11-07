@@ -31,6 +31,8 @@ package ota_app {
 			provide PP_Security_Signature_Verify for Update_Diag_RID
 			/*Port for Version installation rid DD03*/
 			provide PP_Version_Insatllation for Update_Diag_RID
+			/*Port for Version installation rid DD04*/
+			provide OTAECURESET for Update_Diag_RID
 
 			}
     

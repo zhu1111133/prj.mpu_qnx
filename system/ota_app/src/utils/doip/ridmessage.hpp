@@ -38,10 +38,11 @@ static constexpr UInt8 SID_RID_31_ACK = 0x71;
 static constexpr UInt16 RID_PROGRAM_DEPENDENCY_CHECK = 0xFF01;
 static constexpr UInt16 RID_SECURITY_SIGNATURE_VERIFY = 0xDD02;
 static constexpr UInt16 RID_VERSION_INSTALLATION = 0xDD03;
+static constexpr UInt16 RID_OTA_ECURESET =0xDD04;
 
-// RoutineControl
+    // RoutineControl
 
-class RID_MessageBaseStart : public UDSMessage
+    class RID_MessageBaseStart : public UDSMessage
 {
 public:
     explicit RID_MessageBaseStart(UInt16 rid)
@@ -125,6 +126,37 @@ public:
         m_indicates = indicates;
     }
 
+
+private:
+    IndicatesType m_indicates{IndicatesType::Successful};
+};
+
+class RID_DD04_VersionInstallationStartAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Successful = 0x00,
+        Failure = 0x01,
+    };
+    explicit RID_DD04_VersionInstallationStartAck(IndicatesType indicates)
+        : RID_MessageBaseStartAck{RID_VERSION_INSTALLATION}, m_indicates{indicates}
+    {
+    }
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicates);
+        return Serialzers::serialzeMsg();
+    }
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicates);
+        return UDSMessage::getPayload();
+    }
+    void setPayload(IndicatesType indicates)
+    {
+        m_indicates = indicates;
+    }
 
 private:
     IndicatesType m_indicates{IndicatesType::Successful};
