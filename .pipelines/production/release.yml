@@ -173,8 +173,6 @@ stages:
               cp -R "$BUILD_OUTPUT/xmodem_tools"/* "$OUTPUT_DIR/xmodem_tools"
               mkdir -p "$OUTPUT_DIR/logs"
               cp -R "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/logs"/** "$OUTPUT_DIR/logs"
-              mkdir -p "$OUTPUT_DIR/boschadpter/packages"
-              cp -R "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages"/** "$OUTPUT_DIR/boschadpter/packages"
               cp "$(Build.ArtifactStagingDirectory)/ppj_fvg4/compiler_warning_boschadpter.log" "$OUTPUT_DIR/"
               cp "$(Build.ArtifactStagingDirectory)/ppj_fvg4/compile_commands_combined.json" "$OUTPUT_DIR/"
               echo "Creating tar archive..."
@@ -231,7 +229,7 @@ stages:
 
               SERVER_ID="artifactory-02"
               SERVER_URL="https://artifactory-02.boschdevcloud.com/artifactory/"
-              ARTIFACT_PATH="mpc4-generic-release-local/prj.mpu_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/"
+              ARTIFACT_PATH="mpc4-generic-release-local/prj.mpc4_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/"
 
               echo "Uploading ppj fvg4 TAR file to Artifactory at: $ARTIFACT_PATH"
               jf rt upload "$(Build.ArtifactStagingDirectory)/ppj_fvg4_output.tar.gz" "$ARTIFACT_PATH" \
