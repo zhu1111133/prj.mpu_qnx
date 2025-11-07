@@ -1,5 +1,16 @@
 .. _persistency_generic:
 
+Definitions, acronyms and abbreviations
+=======================================
+.. hint::
+    This section shall list definitions for terms, acronyms and abbreviations which are applied in this document.
+
+======= =======================================
+Acronym Description
+======= =======================================
+eMMC     embedded MultiMediaCard 
+======= =======================================
+
 PERSISTENCY Software Requirements
 =================================
 
@@ -43,3 +54,42 @@ The following chapter describes all requirements for `persistency_manager`.
    :da_cfr_index: Low
 
    Configured persistency data shall be retained in non-volatile memory and remain accessible after system power cycles.
+
+.. req-sw:: The eMMC shall contain a partition named “Calib” with a fixed size of 1 MB, reserved for storing the intrinsic calibration file.
+   :id: REQ_SW_FV_IF_PDM_MPU_CALIB_01
+   :da_safety_integrity: ASIL B
+   :derives:
+   :da_general_comment: 
+   :da_safety_relevance: FUSA
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: No
+   :da_cfr_index: Low
+
+   Adding emmc partition of 1MB to store calibration data   
+
+.. req-sw:: At system startup, the Calib section shall be mounted as a Read-Only drive to ensure protection of stored calibration data.
+   :id: REQ_SW_FV_IF_PDM_MPU_CALIB_02
+   :da_safety_integrity: ASIL B
+   :derives:
+   :da_general_comment: 
+   :da_safety_relevance: FUSA
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: No
+   :da_cfr_index: Low
+
+   During startup emmc calib partition shall be mounted as Read Only drive
+
+.. req-sw:: During OTA update operations, the Calib section should not be updated by the OTA process to preserve the integrity of intrinsic calibration data.
+   :id: REQ_SW_FV_IF_PDM_MPU_CALIB_03
+   :da_safety_integrity: ASIL B
+   :derives:
+   :da_general_comment: 
+   :da_safety_relevance: FUSA
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: No
+   :da_cfr_index: Low
+
+   The emmc calib partition should not be updatable via OTA.   
