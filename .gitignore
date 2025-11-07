@@ -6,6 +6,10 @@
 *.pinfo
 *.pyc
 *.so
+_build/
 .env
 buildinfo.txt
 tools/docs/build/
+CMakeUserPresets.json
+local.keytab
+build

@@ -51,6 +51,21 @@ stages:
   - stage: build_mpu_qnx_J6B
     displayName: 'MPU QNX Build'
     jobs:
+      - job: archive_tag
+        displayName: 'Archive Release Version'
+        pool: mdp-mpc4-ubuntu-small
+        container: default_image
+        steps:
+          - checkout: none
+          - script: |
+              echo "${{ parameters.sw_release_version }}" > $(Build.ArtifactStagingDirectory)/version.txt
+            displayName: 'Store release version'
+          - task: PublishBuildArtifacts@1
+            displayName: 'Publish version artifact'
+            inputs:
+              PathtoPublish: '$(Build.ArtifactStagingDirectory)/version.txt'
+              ArtifactName: 'VersionInfo'
+              publishLocation: 'Container'
       - job: build_job
         displayName: 'Run build script'
         pool: mdp-mpc4-ubuntu-large
@@ -99,6 +114,47 @@ stages:
               TERMINFO: /etc/terminfo
 
           - script: |
+              set -exo pipefail
+              $(COMPILE_COMMANDS_COMBINE_SCRIPT) $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages $(Build.Repository.LocalPath)/build/ppj_fvg4/compile_commands_combined.json
+              # Search and replace in all compile_commands.json files in the chipcode directory
+              find $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
+                echo "Processing: $file"
+                # sed -i '/\.dir\/$(Build.Repository.LocalPath)/!s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g' "$file"
+                sed -i "s|.dir/*$(Build.Repository.LocalPath)|###TEMP###|g; s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g; s|###TEMP###|.dir$(Build.Repository.LocalPath)|g" "$file"
+              done
+              mkdir -p "$(Build.ArtifactStagingDirectory)/ppj_fvg4"
+              $(COMPILE_COMMANDS_COMBINE_SCRIPT) '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages' '$(Build.ArtifactStagingDirectory)/ppj_fvg4/compile_commands_combined.json'
+            displayName: Combine all compile_commands.json files
+            continueOnError: true
+
+          - bash: |
+              set -exo pipefail
+              # Combine all build log files using the script
+
+              # Find the oldest datetime folder in log directory, in a build it usually have 2 logs folder, the build log and packing image log.
+              # The build log has older timestamp than the packing image log folder, that why we find the oldest one.
+              LOG_BASE_DIR="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/log"
+              BUILD_LOG_DIR=$(find "$LOG_BASE_DIR" -maxdepth 1 -type d -name "[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]" | sort | head -1)
+
+              if [ -n "$BUILD_LOG_DIR" ]; then
+                echo "Found build log directory: $BUILD_LOG_DIR"
+                INPUT_DIR="$BUILD_LOG_DIR/boschadpter/packages"
+                if [ -d "$INPUT_DIR" ]; then
+                  echo "Using input directory: $INPUT_DIR"
+                  $(LOG_COMBINE_SCRIPT) "$INPUT_DIR" "$(Build.ArtifactStagingDirectory)/ppj_fvg4/compiler_warning_boschadpter.log"
+                else
+                  echo "Warning: Directory $INPUT_DIR does not exist"
+                  exit 1
+                fi
+              else
+                echo "Warning: No datetime folders found in $LOG_BASE_DIR"
+                exit 1
+              fi
+            displayName: Combine all boschadpter build log files
+            continueOnError: true
+
+          - script: |
+              ls -lR $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64
               mkdir -p $(Build.ArtifactStagingDirectory)/ppj_fvg4_output
               OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/ppj_fvg4_output"
               BUILD_OUTPUT="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product"
@@ -115,6 +171,12 @@ stages:
               mkdir -p "$OUTPUT_DIR/xmodem_tools"
               cp -R "$BUILD_OUTPUT/img_packages"/* "$OUTPUT_DIR/img_packages"
               cp -R "$BUILD_OUTPUT/xmodem_tools"/* "$OUTPUT_DIR/xmodem_tools"
+              mkdir -p "$OUTPUT_DIR/logs"
+              cp -R "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/logs"/** "$OUTPUT_DIR/logs"
+              mkdir -p "$OUTPUT_DIR/boschadpter/packages"
+              cp -R "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages"/** "$OUTPUT_DIR/boschadpter/packages"
+              cp "$(Build.ArtifactStagingDirectory)/ppj_fvg4/compiler_warning_boschadpter.log" "$OUTPUT_DIR/"
+              cp "$(Build.ArtifactStagingDirectory)/ppj_fvg4/compile_commands_combined.json" "$OUTPUT_DIR/"
               echo "Creating tar archive..."
               tar --warning=no-file-changed -czf "ppj_fvg4_output.tar.gz" -C "$OUTPUT_DIR" .
 

@@ -22,7 +22,6 @@ Software Tests Details
    :test_design_technique: Requirements-based testing
    :precondition: Complete Flash of the ECU
    :instruction: Open Coresi
-   :da_variation_point: example
    :expected_result: PASS
    :test_input: Start Coresi
    :owner: Uppalapati Sai Keerthana
@@ -53,8 +52,7 @@ Software Tests Details
    :test_design_technique: Requirements-based testing
    :precondition: Complete Flash of the ECU
    :instruction: Open Coresi
-   :da_variation_point: example
-   :expected_result: PASS
+   :expected_result: Response is 5003
    :test_input: Start Coresi
    :owner: Uppalapati Sai Keerthana
    :external_tool_test_case_id: 9f4871eb-d040-c5ea-19a0-79f4f69accf4
@@ -83,8 +81,7 @@ Software Tests Details
    :test_design_technique: Requirements-based testing
    :precondition: Complete Flash of the ECU
    :instruction: Open Coresi
-   :da_variation_point: example
-   :expected_result: PASS
+   :expected_result: Response is 54
    :test_input: Start Coresi
    :owner: Uppalapati Sai Keerthana
    :external_tool_test_case_id: 85967a4b-51a0-8ddf-953b-485aaed3b7db
@@ -113,8 +110,7 @@ Software Tests Details
    :test_design_technique: Requirements-based testing
    :precondition: Complete Flash of the ECU
    :instruction: Open Coresi
-   :da_variation_point: example
-   :expected_result: PASS
+   :expected_result: Response is 5902
    :test_input: Start Coresi
    :owner: Uppalapati Sai Keerthana
    :external_tool_test_case_id: 91d894ac-e29a-cea3-0814-33e799e5f8e2

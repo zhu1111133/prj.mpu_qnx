@@ -31,7 +31,6 @@ dependencies = [
     "stringlib",
     "tenacity>=8.0",
     "typer>=0.9.0",
-    "tomli",
 ]
 
 [project.optional-dependencies]
@@ -61,5 +60,5 @@ check-quality-diff = "jira_quality_diff_ticket_creation.check_diff_quality_files
 create-problem-tickets = "jira_quality_diff_ticket_creation.jira_ticket_creation:cli"
 
 [project.urls]
-repository = "https://github.boschdevcloud.com/mpc4/prj.mcu_bsw"
-documentation = "https://github.boschdevcloud.com/mpc4/prj.mcu_bsw/blob/develop/tools/jira_quality_diff_ticket_creation/README.md"
+repository = "https://github.boschdevcloud.com/mpc4/prj.mpu_qnx"
+documentation = "https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/blob/develop/tools/jira_quality_diff_ticket_creation/README.md"

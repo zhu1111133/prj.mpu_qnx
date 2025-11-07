@@ -1,0 +1,35 @@
+import RB.VRTE.UCM.SafetyConditionsVectorType
+import RB.VRTE.UCM.CampaignStateType
+import RB.VRTE.UCM.ApplicationErrorType
+import RB.VRTE.UCM.CampaignHistoryType
+import RB.VRTE.UCM.SwDescVectorType
+import RB.VRTE.UCM.SafetyStatesVectorType
+import AUTOSAR.StdTypes.bool
+import AUTOSAR.StdTypes.uint8_t
+import AUTOSAR.StdTypes.uint64_t
+
+package ara_ucm.pkgmgr.vdi {
+
+	interface VehicleDriverApplication namespace ara.ucm.pkgmgr.vdi {
+
+		field ApprovalRequired of bool(get notify)
+		field CampaignState of CampaignStateType(get notify)
+		field SafetyConditions of SafetyConditionsVectorType(get notify)
+		field SafetyState of SafetyStatesVectorType(get notify)
+
+		method CancelCampaign(in DisableCampaign of bool, out error_code of ApplicationErrorType)
+		method AllowCampaign(out error_code of ApplicationErrorType)
+		method DriverApproval(in Approval of bool, in SafetyStates of SafetyStatesVectorType, out error_code of ApplicationErrorType)
+		method GetCampaignHistory(in timestampGE of uint64_t, in timestampLT of uint64_t, out history of CampaignHistoryType)
+		method GetSwClusterDescription(out SoftwareClusterDescriptions of SwDescVectorType)
+		method GetSwPackageDescription(out Packages of SwDescVectorType)
+		method GetSwProcessProgress(out progress of uint8_t)
+		method GetSwTransferProgress(out progress of uint8_t)
+	}
+}
+
+package vehicle_driver_interface {
+		component VehicleDriverApplication {
+			provide VehicleDriverApplication id single for VehicleDriverApplication
+		}
+}

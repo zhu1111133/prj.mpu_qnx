@@ -11,5 +11,5 @@ test_suites:
   - id: TEST_SUITE_SW___EXAMPLE_1
   - id: TEST_SUITE_SW___EXAMPLE_2
 filter:
-  verifies: REQ_SW_SwCps_LongEmergency_Request
+  verifies: ["REQ_SW_SwCps_LongEmergency_Request"]
   query: id.str.contains('COMPONENT_3')
