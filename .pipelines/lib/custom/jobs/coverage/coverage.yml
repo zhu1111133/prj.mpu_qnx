@@ -33,6 +33,12 @@ parameters:
   type: object
 - name: COVERAGE_VARIANT
   type: string
+- name: USE_ONPREM_AGENT
+  type: boolean
+  default: false
+- name: USE_BUILD_ARTIFACTS
+  type: boolean
+  default: false
 
 steps:
 
