@@ -14,14 +14,36 @@
                   <SHORT-NAME>DataIdentifiers</SHORT-NAME>
                   <ELEMENTS>
                     <DIAGNOSTIC-DATA-IDENTIFIER>
-                      <SHORT-NAME>DID_457</SHORT-NAME>
-                      <ID>1111</ID>
+                      <SHORT-NAME>DID_458</SHORT-NAME>
+                      <ID>1112</ID>
                       <DATA-ELEMENTS>
                         <DIAGNOSTIC-PARAMETER>
                           <BIT-OFFSET>0</BIT-OFFSET>
                           <DATA-ELEMENTS>
                             <DIAGNOSTIC-DATA-ELEMENT>
-                              <SHORT-NAME>DID_457_PARAM_0_DDE_0</SHORT-NAME>
+                              <SHORT-NAME>DID_458_PARAM_0_DDE_0</SHORT-NAME>
+                              <SW-DATA-DEF-PROPS>
+                                <SW-DATA-DEF-PROPS-VARIANTS>
+                                  <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                    <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                  </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                </SW-DATA-DEF-PROPS-VARIANTS>
+                              </SW-DATA-DEF-PROPS>
+                            </DIAGNOSTIC-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                        </DIAGNOSTIC-PARAMETER>
+                      </DATA-ELEMENTS>
+                      <DID-SIZE>1</DID-SIZE>
+                    </DIAGNOSTIC-DATA-IDENTIFIER>
+                    <DIAGNOSTIC-DATA-IDENTIFIER>
+                      <SHORT-NAME>DID_458</SHORT-NAME>
+                      <ID>1112</ID>
+                      <DATA-ELEMENTS>
+                        <DIAGNOSTIC-PARAMETER>
+                          <BIT-OFFSET>0</BIT-OFFSET>
+                          <DATA-ELEMENTS>
+                            <DIAGNOSTIC-DATA-ELEMENT>
+                              <SHORT-NAME>DID_458_PARAM_0_DDE_0</SHORT-NAME>
                               <SW-DATA-DEF-PROPS>
                                 <SW-DATA-DEF-PROPS-VARIANTS>
                                   <SW-DATA-DEF-PROPS-CONDITIONAL>
@@ -41,8 +63,8 @@
                   <SHORT-NAME>Mappings</SHORT-NAME>
                   <ELEMENTS>
                     <DIAGNOSTIC-DATA-PORT-MAPPING>
-                      <SHORT-NAME>DiagnosticDataPortMapping_0</SHORT-NAME>
-                      <DIAGNOSTIC-DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_457</DIAGNOSTIC-DATA-IDENTIFIER-REF>
+                      <SHORT-NAME>DiagnosticDataPortMapping_1</SHORT-NAME>
+                      <DIAGNOSTIC-DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_458</DIAGNOSTIC-DATA-IDENTIFIER-REF>
                       <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
                         <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
                         <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
@@ -52,15 +74,21 @@
                     </DIAGNOSTIC-DATA-PORT-MAPPING>
                   </ELEMENTS>
                 </AR-PACKAGE>
+              </AR-PACKAGES>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>AccessPermissions</SHORT-NAME>
+              <AR-PACKAGES>
                 <AR-PACKAGE>
-                  <SHORT-NAME>ServiceInstances</SHORT-NAME>
+                  <SHORT-NAME>SecurityLevels</SHORT-NAME>
                   <ELEMENTS>
-                    <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
-                      <SHORT-NAME>RDBI_1111</SHORT-NAME>
-                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
-                      <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_457</DATA-IDENTIFIER-REF>
-                      <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
-                    </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                    <DIAGNOSTIC-SECURITY-LEVEL>
+                      <SHORT-NAME>Unlocked</SHORT-NAME>
+                      <KEY-SIZE>1</KEY-SIZE>
+                      <NUM-FAILED-SECURITY-ACCESS>1</NUM-FAILED-SECURITY-ACCESS>
+                      <SECURITY-DELAY-TIME>10.0</SECURITY-DELAY-TIME>
+                      <SEED-SIZE>1</SEED-SIZE>
+                    </DIAGNOSTIC-SECURITY-LEVEL>
                   </ELEMENTS>
                 </AR-PACKAGE>
               </AR-PACKAGES>
