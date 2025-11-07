@@ -21,6 +21,7 @@
 #include "diagprovider.hpp"
 #include "typesdefine.hpp"
 #include "ridmessage.hpp"
+#include "dup/api_drive.h"
 
 #include <ara/diag/generic_uds_service.h>       /*PRQA S 1012 ++*/
 #include <ara/diag/diag_uds_nrc_error_domain.h> /*PRQA S 1012 ++*/
@@ -125,7 +126,9 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         auto STMdiagVersionInstallationAck = m_providerPtr->STMdiagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
         Log_Debug(m_paraRef.log) << "Start() RID_VERSION_INSTALLATION check end";
         Log_Debug(m_paraRef.log) << toString(data);
-
+        hb_shutdown_init();
+        shutdown_reason_set((uint32_t)1);
+        hb_shutdown_system(2);
         break;
     }
     default: {

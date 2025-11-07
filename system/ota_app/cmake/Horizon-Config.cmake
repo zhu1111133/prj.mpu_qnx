@@ -14,6 +14,7 @@ function(link_and_include_horizon target)
     
     target_link_directories(${target} PUBLIC ${DRIVE_UPDATE_LIB_DIRS})
     target_include_directories(${target} PUBLIC ${J6B_SDK_PATH}/external/minizip/)
+    target_include_directories(${target} PUBLIC ${J6B_SDK_PATH}/hardware/basesys-qnx/hb_reboot/libhb_shutdown/include/)
     target_include_directories(${target} PUBLIC ${J6B_SDK_PATH}/hbre/otaupdate/include/)
     target_include_directories(${target} PUBLIC ${J6B_SDK_PATH}/hbre/otaupdate/src/inc/)
     target_include_directories(${target} PUBLIC ${J6B_SDK_PATH}/out/debug-qnx-64/hbrootfs/include/)
