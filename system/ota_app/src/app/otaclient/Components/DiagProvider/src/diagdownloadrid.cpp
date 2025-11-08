@@ -21,7 +21,9 @@
 #include "diagprovider.hpp"
 #include "typesdefine.hpp"
 #include "ridmessage.hpp"
-//#include "dup/api_drive.h"
+#include <stdlib.h>
+#include <stdio.h>
+#include <sys/wait.h>
 
 #include <ara/diag/generic_uds_service.h>       /*PRQA S 1012 ++*/
 #include <ara/diag/diag_uds_nrc_error_domain.h> /*PRQA S 1012 ++*/
@@ -137,9 +139,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Vector<UInt8> data{ridDD04ProgramDepedenceCheckAck.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
         promise.set_value(operationOutput);
-        //hb_shutdown_init();
-       // shutdown_reason_set((uint32_t)1);
-       // hb_shutdown_system(2);
+        system("reboot");
         break;
     }
     default: {
