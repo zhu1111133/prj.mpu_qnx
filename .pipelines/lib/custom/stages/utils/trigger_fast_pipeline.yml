@@ -1,0 +1,123 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+#=================================================================================
+# Copyright (c) 2009, 2018 Robert Bosch GmbH and its subsidiaries.
+# This program and the accompanying materials are made available under
+# the terms of the Bosch Internal Open Source License v4
+# which accompanies this distribution, and is available at
+# http://bios.intranet.bosch.com/bioslv4.txt
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+parameters:
+  - name: VARIANTS
+    type: object
+
+stages:
+  - stage: trigger_fast_pipeline
+    displayName: FAST pipeline trigger
+    # dependsOn:
+    # - ${{ each variant in parameters.VARIANTS }}:
+    #   - build_${{ variant.name }}
+    #   - sca_full_${{ variant.name }}
+    #   - sca_baseline_${{ variant.name }}
+    #   - unittests_${{ variant.name }}
+    #   - coverage_${{ variant.name }}
+    #   - taco_${{ variant.name }}
+    # condition: succeeded()
+    variables:
+      - template: ../../../../vars/global_variables.yml
+    steps:
+      - script: |
+          echo "Installing AzureCLI azure-devops extension."
+          az extension add --name azure-devops
+
+          # az login
+          echo "$(technical-user-token-azure-devops-trigger-pipelines)" | az devops login --organization https://dev.azure.com/bosch-sofa-mpc4/
+        displayName: Instal AzureCLI azure-devops extension
+
+      - bash: |
+          #!/usr/bin/env bash
+          set -euo pipefail
+
+          ORG_URL="$(System.CollectionUri)"
+          PROJECT="$(System.TeamProject)"
+          BUILD_ID="$(Build.BuildId)"
+          ARTIFACT_NAME="BUILD_ppj_fvg4"
+
+          echo "Retrieving artifact '$ARTIFACT_NAME' for current build ID: $BUILD_ID"
+
+          # Get artifact metadata from this build
+          ARTIFACT_URL=$(curl -s -u :$(System.AccessToken) \
+            "${ORG_URL}${PROJECT}/_apis/build/builds/${BUILD_ID}/artifacts?api-version=7.0" \
+            | jq -r --arg NAME "$ARTIFACT_NAME" '.value[] | select(.name == $NAME) | .resource.downloadUrl')
+
+          if [ -z "$ARTIFACT_URL" ] || [ "$ARTIFACT_URL" == "null" ]; then
+            echo "Artifact '$ARTIFACT_NAME' not found in current build ($BUILD_ID)"
+            exit 1
+          fi
+
+          echo "Artifact '$ARTIFACT_NAME' download URL:"
+          echo "$ARTIFACT_URL"
+
+          # Export URL for downstream jobs/steps
+          echo "##vso[task.setvariable variable=artifactUrl]$ARTIFACT_URL"
+        displayName: "Get artifact URL"
+        env:
+          SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+        continueOnError: true
+
+      - script: |
+          echo "Trigger mpu pipeline using AzureCLI"
+          set -euo pipefail
+
+          # Define parameters
+          TEST_PLAN="tools/sw_int_test/test_management/test_plans/testplan_smoketest.tp.yaml"
+          FAST_POOL_NAME="pfint_testbench"
+          CT_CONF_PATHS="https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:68db73d0a62013fe1e91a30d:remote:latest"
+
+          CI_PARAMS=$(jq -n \
+            --arg comp "mpc4_int_smoke" \
+            --arg stat "nightly" \
+            --arg hw "EV5.0" \
+            --arg sw "nightly_develop" \
+            --arg url "$(artifactUrl)" \
+            --arg commit "1234" \
+            '{COMPONENT: $comp, STATUS: $stat, HW_VERSION: $hw, SW_VERSION: $sw, ARTIFACTORY_PATH: $url, COMMIT_HASH: $commit}')
+
+          PARAMS=$(jq -n \
+            --arg plan "$TEST_PLAN" \
+            --arg pool "$POOL_NAME" \
+            --arg ct_conf_paths "$CT_CONF_PATHS" \
+            --argjson ci "$CI_PARAMS" \
+            '{test_plan: $plan, PoolName: $pool, ctConfPaths: $ct_conf_path, ciParams: $ci}')
+
+          echo "$PARAMS" | jq '.'
+
+          echo "Trigger FAST pipeline using AzureCLI"
+          # az pipelines run \
+          #   --id 28 \
+          #   --organization "$(System.CollectionUri)" \
+          #   --project "$(System.TeamProject)" \
+          #   --branch refs/heads/develop \
+          #   --parameters "$PARAMS"
+        env:
+          SYSTEM_ACCESSTOKEN: $(System.AccessToken)
