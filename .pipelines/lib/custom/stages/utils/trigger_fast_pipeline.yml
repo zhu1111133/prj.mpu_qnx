@@ -42,8 +42,7 @@ stages:
     variables:
       - template: ../../../../vars/global_variables.yml
     jobs:
-      - job: trigger_fast_pipeline
-        displayName: Trigger FAST pipeline
+      - job:
         pool:
           name: vmss-ubuntu-mpc4fw-small
         workspace:
