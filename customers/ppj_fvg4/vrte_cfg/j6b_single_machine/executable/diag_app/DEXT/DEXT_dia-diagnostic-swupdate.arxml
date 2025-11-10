@@ -345,7 +345,7 @@
                           </DATA-ELEMENTS>
                         </DIAGNOSTIC-PARAMETER>
                       </DATA-ELEMENTS>
-                      <DID-SIZE>1</DID-SIZE>
+                      <DID-SIZE>10</DID-SIZE>
                     </DIAGNOSTIC-DATA-IDENTIFIER>
                   </ELEMENTS>
                 </AR-PACKAGE>
