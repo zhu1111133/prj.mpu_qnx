@@ -94,7 +94,7 @@ stages:
                 --arg pool "$FAST_POOL_NAME" \
                 --arg ct_conf_paths "$CT_CONF_PATHS" \
                 --argjson ci "$CI_PARAMS" \
-                '{test_plan: $plan, PoolName: $pool, ctConfPaths: $ct_conf_path, ciParams: $ci}')
+                '{test_plan: $plan, PoolName: $pool, ctConfPaths: $ct_conf_paths, ciParams: $ci}')
 
               echo "$PARAMS"
               echo "$PARAMS" | jq '.'
