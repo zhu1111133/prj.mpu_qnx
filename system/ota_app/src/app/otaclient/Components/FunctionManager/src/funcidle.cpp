@@ -142,6 +142,7 @@ FuncId FuncIdle::diagEcuReset(Message &msg) const
 {
     std::this_thread::sleep_for(std::chrono::seconds(1));
     system("reboot");
+    return FuncId::kIdle;
 }
 
 FuncId FuncIdle::diagUpgradeStart(Message& msg) const

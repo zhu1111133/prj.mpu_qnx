@@ -139,7 +139,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Vector<UInt8> data{ridDD04ProgramDepedenceCheckAck.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
         promise.set_value(operationOutput);
-        auto diagVersionInstallationAck = m_providerPtr->diagVersionInstallation(reqData).get();       /*PRQA S 0469 ++*/
+        m_providerPtr->diagEcuRest();       /*PRQA S 0469 ++*/
 
        // system("reboot");
         break;

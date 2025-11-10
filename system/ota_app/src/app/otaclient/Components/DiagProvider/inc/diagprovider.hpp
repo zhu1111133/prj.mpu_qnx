@@ -101,7 +101,7 @@ public:
     void diagSecuritySignatureVerifyRes(Message& msg);
 
     void resetTransferDataCounter();
-    void DiagProvider::diagEcuRest(void);
+    void diagEcuRest(void);
     void diagInstallationProgressandResultObtainingInd(Message& msg);
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
     void diagGetActiveBootChainRes(Message& msg);
