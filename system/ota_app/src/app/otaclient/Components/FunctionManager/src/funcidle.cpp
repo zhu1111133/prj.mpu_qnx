@@ -20,6 +20,13 @@
 /// @remarks
 
 #include <iostream>
+#include <iostream>
+#include <stdlib.h>
+#include <stdio.h>
+#include <sys/wait.h>
+#include <iostream> // std::cout, std::endl
+#include <thread>   // std::this_thread::sleep_for
+#include <chrono>   // std::chrono::seconds
 #include "funcidle.hpp"
 #include "event.hpp"
 #include "message_da.hpp"
@@ -139,8 +146,9 @@ FuncId FuncIdle::diagUpgradeStart(Message& msg) const
     const DiagUpgradeStartReq* const reqMsg = dynamic_cast<DiagUpgradeStartReq*>(&msg);
     if (nullptr != reqMsg) {
         // response diag provider first, do not block
-        m_event.sendEvent(msg.getSeqId(), reqMsg->getSrcId() /*EventId::EventDiagProvider*/, std::make_unique<DiagUpgradeStartRes>());
-
+      //  m_event.sendEvent(msg.getSeqId(), reqMsg->getSrcId() /*EventId::EventDiagProvider*/, std::make_unique<DiagUpgradeStartRes>());
+        std::this_thread::sleep_for(std::chrono::seconds(1));
+        system("reboot");
         m_paraRef.dataMgr->reset();
         m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kInstalling);
         notifyProgress();

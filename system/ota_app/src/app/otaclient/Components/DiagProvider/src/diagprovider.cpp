@@ -421,7 +421,7 @@ Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
     SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-    f.wait();
+    //f.wait();
     return f;
 }
 
@@ -437,7 +437,6 @@ Future<RID_DD03_VersionInstallationStartAck> DiagProvider::STMdiagVersionInstall
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-    // f.wait_for( std::chrono::seconds(360) );
     f.wait();
     return f;
 }
