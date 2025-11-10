@@ -196,7 +196,7 @@ HEADER_FILE="../../mcubin/ppj_fvg4/build_version_info.h"
 		echo "MCU_commit: ${MCU_commit}" >> "${HR_TOP_DIR}"/install/etc/sw_version
 		echo "MPU_commit: ${MPU_commit}" >> "${HR_TOP_DIR}"/install/etc/sw_version
 		if [ ! -d "${TARGET_DEPLOY_DIR}/opt" ]; then
-			mkdir -p "${TARGET_DEPLOY_DIR}/opt"
+			mkdir -p "${TARGET_DEPLOY_DIR}"/opt
 		fi 
 		cp "${HR_TOP_DIR}"/install/etc/sw_version "${TARGET_DEPLOY_DIR}"/opt/version
 	else
