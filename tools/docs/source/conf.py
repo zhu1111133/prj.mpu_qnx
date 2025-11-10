@@ -167,7 +167,7 @@ needs_extra_links.extend(
     [
         {
             "option": "test_suites",
-            "incoming": "Test_Plan",  # reverse relation
+            "incoming": "test_selection",  # reverse relation
             "outgoing": "Test_suites",
             "copy": False,
             "style": "#A9D6E5",
