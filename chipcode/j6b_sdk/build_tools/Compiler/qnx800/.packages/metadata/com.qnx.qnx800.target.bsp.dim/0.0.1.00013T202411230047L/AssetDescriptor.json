@@ -1,0 +1,67 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.bsp.dim/0.0.1.00013T202411230047L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1117",
+      "digestSHA512": "Vf62k2caB4qsnBpVQjSZdebKg9Z+4svk/vdrWvIAyHAz8n0otGF500PsaklPhma2pxLe0Fv3sorp/ilJ4TwKIA=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.bsp.dim/0.0.1.00013T202411230047L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "196",
+      "digestSHA512": "UhBf4hx28nDBISUAgBSUhfxoQj9Ei2YA6O8bDtVtgbgcGjcCxKCE40e6RG6DBheWPVeRp8h1dvOFUT/25xCmnA=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/dim.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "195712",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ETgKS/iMTOU6z07I4kUbUHRq24RIRkjAbYu2rdy4LvJR6pV3Z8z3PYN4BrWWhxd3h2huAqsTwiePNc3Uc4VYmQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/dim",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "38464",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "h+SeWWuYJ3MqKXZACHjFD3t7BzoVU0lX0IlG3hfDWITf78cKhA3EZXGNZ4n2/ABb1YufhUTcuk5gLB4Ezy6qMw==",
+      "buildID": "0383ab740c46bba02194448c31c7ca27",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libdim.a",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "41558",
+      "digestSHA512": "6bvUM2FxdMHuEP7LgAD9hfyVVNcMA/xxrco7cUcv8mef4CBtGNqcIZ4mWrBN/zwKbAchpPDps122Uw+J5zOUXA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libdim.a",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "42230",
+      "digestSHA512": "lRMhMan+7btzebHJGzBpcwLChnQwMGd8c942hd/7+g2jYNt5onGV8598kzBJ4gpizC+mHkeLm1T6pome6gyTBA=="
+    },
+    {
+      "name": "target/qnx/usr/include/sys/dim.h",
+      "runtime": "false",
+      "size": "5559",
+      "digestSHA512": "v9QGj2b0dllg9hABB4DBjn2/vu/WgSyrukXglxDUTxgok4oKY5pkXm5AS+9T93PP98qEra4E1gOrKqkfiUFjIg=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.bsp.dim/0.0.1.00013T202411230047L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "155",
+      "digestSHA512": "zFERLJF63K/e/EXBFDNVY7qkLmhxNbRLbXLrxWGNC4oQb0nypxM2LoNrHM1u4X3gvl69AIGSSigtI5gwl8KKVg=="
+    }
+  ]
+}

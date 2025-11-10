@@ -1,0 +1,26 @@
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/inc
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/src
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/common
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/kernel_smmu
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/inc/common
+EXTRA_SRCVPATH += $(BSP_ROOT)/hardware/basesys-qnx/helper
+
+EXTRA_INCVPATH += $(PROJECT_ROOT)/
+EXTRA_INCVPATH += $(BSP_ROOT)/hardware/basesys-qnx/rpmsg/
+EXTRA_INCVPATH += $(BSP_ROOT)/hardware/osal/
+EXTRA_INCVPATH += $(BSP_ROOT)/hardware/osal/qnx/
+EXTRA_INCVPATH += $(BSP_ROOT)/hardware/osal/common/inc/
+EXTRA_INCVPATH += $(BSP_ROOT)/hardware/osal/linux_compat
+EXTRA_SRCVPATH += $(BSP_ROOT)/hardware/osal/common/src
+EXTRA_SRCVPATH += $(BSP_ROOT)/hardware/osal/linux_compat
+EXTRA_SRCVPATH += $(BSP_ROOT)/hardware/osal/linux_compat/regmap/
+#EXTRA_SRCVPATH += $(BSP_ROOT)/hardware/basesys-qnx/libof/libfdt
+#EXTRA_SRCVPATH += $(BSP_ROOT)/hardware/basesys-qnx/libof/src
+EXTRA_INCVPATH += $(BSP_ROOT)/hardware/basesys-common/include
+EXTRA_INCVPATH += $(BSP_ROOT)/hardware/basesys-qnx/libof/include
+EXTRA_INCVPATH += $(BSP_ROOT)/hardware/basesys-qnx/helper
+EXTRA_INCVPATH += $(BSP_ROOT)/hardware/basesys-qnx/sysfs
+EXTRA_INCVPATH += $(BSP_ROOT)/hardware/basesys-qnx/libregmap/include
+EXTRA_INCVPATH += $(BSP_ROOT)/hardware/basesys-qnx/ion_client/inc
+EXTRA_INCVPATH += $(BSP_ROOT)/hbre/libhbmem/inc
+EXTRA_INCVPATH += $(BSP_ROOT)/hardware/osal/qnx

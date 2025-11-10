@@ -1,0 +1,9 @@
+.. generated toc file
+
+SoC
+====
+
+.. toctree::
+   :caption: Contents:
+
+   ./gpio/index.rst

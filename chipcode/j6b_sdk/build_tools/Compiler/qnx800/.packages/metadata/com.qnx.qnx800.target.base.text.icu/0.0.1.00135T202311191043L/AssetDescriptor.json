@@ -1,0 +1,1360 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.text.icu/0.0.1.00135T202311191043L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "1ftpQdToWlk95fnDbwvJgBzaOQDURz4UKTp9gHEbEOY+rXciiDcOgWpzsxA3XpxFjPkcD7P5wTzL9pRO+Ehd5g==",
+      "size": "1337"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.text.icu/0.0.1.00135T202311191043L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "zTpj6Tjf7jwn4lT3x2PfV3dzMnn5WJ4cgorZ8ph3Q2b5/wJzN4aSbLr5HK/UaUQKgl8jTNzBt3DRc2yytgpVPw==",
+      "size": "8991"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libicudata.so.67.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "28401624",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "GNoKrL/OmMn8e2c/IEdrS25bUH4gUVDWp9JQ8Z2d/H9GNKdcDbINKau/zkFttcq8lKpBk+TNL1rqgFyw5K/nxA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libicudata.so.67.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "28400328",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "6wiqUPZE9k2Pw1QiCJqiqt7oAgA4LQl7vfWFiAVN8jhjcrjwelHxbe17SY9q+GNbd+EJ5TpNv9kYWUs2HueADg==",
+      "buildID": "8086d734b32d1c21d431155365969173",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libicudata.so.67.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "28497992",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "MvQ+X4Z7GItxDIMsA+0Wd9kifVPOXFrrSWeuIRhzeti3B+rNF2uSc+MOsQ4XFvdBtF6See/xFDaeM1rGqLpZsw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libicudata.so.67.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "28418864",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "d73170lrBWiXwc9wAbcJGy/I4KuHqmDuJNY6T+lXq76xTXEMDa3gesrCKZkkhUH/KkyEX1ijtB2FhUpafX/cSQ==",
+      "buildID": "24e338e8d66eb52033bc88b810d65dfd",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libicui18n.so.67.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "21228624",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "oAb6LLaSWUbdrG6UZKLxDNA/Kinhs1hsXaSiMWqXewOGmVkF1Ui4eRe08+sEAk8glZuaSfrUps92O2kLnAnJBQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libicui18n.so.67.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "4254736",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "yyx9qrUTZrgUSy00XQ3XCgtSS+OBpfqaImMcGfvubGav0hCu65mJc3uIKnwsW04sHcyLbUtMlvMazYvYu3OHEg==",
+      "buildID": "fbbd0569021590b16cab49218a6cfdfb",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libicui18n.so.67.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "20780064",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "jhQdpLG3wXltvMSPJ23JO0g/grQMPMLWoaEzJIBjtEc0Pc5xNFrTQty1za8pOK6VUUqQ5rg7qGFmd/lU1D6+jw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libicui18n.so.67.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "4061504",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "o0OA6RC6qw4XMX9tM5XYdIrJ5aooIvwJLP+w23n8aJyaC0SidlQBtWitwWAHrvoVgY5WOQABBXKA21N4mrqJqA==",
+      "buildID": "b2b08c4293f7cc896a1ae14f2b3584ac",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libicuuc.so.67.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "11880464",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "m2yhDJMG0m+H4/ND6gAY1PvdyxsNViZm6USmVzoQjsUTByBhFxo3ILMcgdRAFIHvBibf8DsJBl39OH88yGz0ng=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libicuuc.so.67.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "2417144",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Es6BsrBFUHrl1VvNHmHQcTFoGnkf/ViTJetps3F118HVStzmVLmrHOop5fF6Cs6oV3b4U8tuCHi/ZYAuZUErzw==",
+      "buildID": "21c79e435529e21b13afacf937816d0c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libicuuc.so.67.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "11728096",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "G5r+yXHcBF639+VoXgB8VwU56phhe+gALmANaYfgNCcuq1G+1ApOW6DIvc3U2xLBmRj8ieJWMVrZWJS2hO6/5g=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libicuuc.so.67.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "2371664",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ngBJLNI8v10sg4ofAIze6apxGtDTdbC4TpzvC5yax8BLnFBnnXzVVi37YxQMPLEj1GJ5s5uls0MYiE+jVTZsFA==",
+      "buildID": "4fa8bf14b89fea192acf0954d61f216f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/usr/share/icu/icudt67l.dat",
+      "size": "28395840",
+      "digestSHA512": "qvj4S6iYJoSzBUBnK/cUk4b5EFXwo8w8DafFaoEml8sEvvXK8nRy76kSnVIlWhz7r+HHazSBh0TuB1oWn7EmBw==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/alphaindex.h",
+      "size": "27327",
+      "digestSHA512": "60zESChEiJtYyQlPd2rxuKEHnVWxXi/iMTwBCuowGjOnKoEB9o1tc8SkZpCQ7SW99sQPH8kr6cmeyKgsFB7hTA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/appendable.h",
+      "size": "8905",
+      "digestSHA512": "F6i/n7tP1g+imNONtF9kbhyIrbaHt8cuH0iT+Ay7IqMZHxyDA6Cvsc7mJzfVrmgdR/CvHlftGtzg9FBvY0DmyQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/basictz.h",
+      "size": "9697",
+      "digestSHA512": "BW0JuoDjRs7ZPeZr6+5YukAFIUauARrUvF/5oirziYIRmuf8Hr/pbAWE2j5f/ZrnLB6/zsMtBztMloGZHLIrVA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/brkiter.h",
+      "size": "28672",
+      "digestSHA512": "CuzzpS2dT/AWDTZwxsQc61vHWwVNl13MO+MCmQ5BjD6ZCkI1teEq2DiiAmKzCeQyr4W8EZviixGA7/9gKgrIRA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/bytestream.h",
+      "size": "11248",
+      "digestSHA512": "QGyqhk4WfzDiPGwcszUq+msSaBzwRtvtFWdMWDB4e4RXAGVOq+OH13J8q7jlzcuJHKhaJRALTJTyBgwBpDskYQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/bytestrie.h",
+      "size": "21476",
+      "digestSHA512": "38TQ4c4SmbzH+Hys4gNdjctmO0q32tkwCH5lUOF84E7VUbMgKc0oWnNrrxiQqfR5ay4zeX8OYRlzB/wng4B+tw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/bytestriebuilder.h",
+      "size": "7465",
+      "digestSHA512": "LGBi8MrzSfc9rPTGrL5P6NWt0F/66aWjJCFxrpdg5QdwDGxbiFURbgMZknfzmWjiNiNerEQz4klsF7tewRQiyA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/calendar.h",
+      "size": "108485",
+      "digestSHA512": "zq0caraRzwgq/efNPAPIVOeT68ZndM+7FfI6P6+jAXIuwf+aIfLbAx7Kwy0NPydKlex93NPQiUCq3XeDqqYGCw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/caniter.h",
+      "size": "7819",
+      "digestSHA512": "jiSBjRDnUkJwLTR03mkb53Cn92Oa/iAjdzUaU8zLRyh9Mi1dyJzi8GIiHTpSJWnRN94rHMjismidk4lKUXnkOA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/casemap.h",
+      "size": "26141",
+      "digestSHA512": "k6yYbuQQd7nDu8x3m1PbhrQS43tPfP/BscrISind9ldqFl2tH6RMMaGd0rkwde3zmNtb0tj/vLbhgMNUut1myw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/char16ptr.h",
+      "size": "7603",
+      "digestSHA512": "9UZ78YbTQPKkKyafRmyDyHe1RoJclQNUboPvtLdH9FQrJjy75qT80L5YdREms6jlSFD12Fz8fRMTUlqzBLK47w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/chariter.h",
+      "size": "24841",
+      "digestSHA512": "CD9pQ1Ac2wpwjlvGQAIs2yyPaoPaixEx3nJ7QEAUlwgmMtB5em6tk8g4To+eTMu1KgmYGAgsX5+yPSnWf5Lc0Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/choicfmt.h",
+      "size": "24689",
+      "digestSHA512": "yjT+/KVFgE454b5AGsE49qAiykKeS3QzMqbLYQ2b0M+ngQBV66xl4dxSHxOM7TS7TjhvumTnUfAQcV+CD4zFOA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/coleitr.h",
+      "size": "14300",
+      "digestSHA512": "eYZ5lyuT5qMShcR/XA17hFmE7cA534FN8IimoKmgbt+IUJOb3CLuMEAoygGM8bemRJ24e3A1oX52VmWnW7yL/Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/coll.h",
+      "size": "57784",
+      "digestSHA512": "sdfHjp+hBv24QpLrH7OXiTvsYM+NZDX5c8GSVJM9Nrk5l8hxUEQNhZeBx7ZZVfdBeD1kbeKKmdl5HIIqvoL7rA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/compactdecimalformat.h",
+      "size": "7266",
+      "digestSHA512": "c3bT6cLc3ph00dMDD8BXUMcruT0oAMcVcWwDtPo3CuSAXelMt8Xy2qeD+mHnnyBegFXh+lrgl9nwCN3z2x4xQA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/curramt.h",
+      "size": "4057",
+      "digestSHA512": "YtL5MUKqc8SoxE06ux+HQMY4FpXkFQ1aheJcdFYsizncetOj/NUwLhQpn4Buey59KEokmXV5g6hb2CSaJiuGGg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/currpinf.h",
+      "size": "7680",
+      "digestSHA512": "v/yShAQqnKZeDhrdad8XrTmmXYKrLEy+HOrrLTy8Y4xl2VOLtDZXh+QqPRY5qbQUs1/MPaPQIhrGPtWAZwg1+w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/currunit.h",
+      "size": "4301",
+      "digestSHA512": "PKPqWi8olDopyzwsfPZExOPHJuCfBWpbwdbeShLJ6sW4FVXzi4qavyozYKiEjBVeahxihQKzoUSQQH+4c/+o1Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/datefmt.h",
+      "size": "41847",
+      "digestSHA512": "tGCoMXGEKBoEZx0egv9a/Sb0cLZyRVPrJtJgkG90dQ885nrdnGPmbBmVRGZiEzEIXvfMf27Ps4nS+h/oMCummQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/dbbi.h",
+      "size": "1428",
+      "digestSHA512": "YU88ewreTVmj7HOyFHLFBO905zBJXdU2tUDtMGntbpwi0dp5A+IsHyxiLWrzfZJiItiR2Ur6KymBsuxTAcoaew==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/dcfmtsym.h",
+      "size": "21104",
+      "digestSHA512": "3E4YKKCMXiJJPcM0KTNM6SUH2dTCo78c3prJtTnTCHMPD7ljPz5/GPZp5BKGg8g9PAt9s2tRPpVP3AWfhdkKtQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/decimfmt.h",
+      "size": "89485",
+      "digestSHA512": "lH6vGJ0Jd2fF1rOOJduHGlgtkcRqN6pFtvFHaxAfit0SCEqLjPUBpQy5kNaRAejAGbVRajcaE6o7l61Q+xf5Bg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/docmain.h",
+      "size": "7350",
+      "digestSHA512": "xt1JwB+AY/2iTPiQ7UpKpakY1oyA68aHR2jtvnf/rXl1yzzVsl0DCM8aWAFqPQcPsWlFjcVIsxnM7qYNJLg9dA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/dtfmtsym.h",
+      "size": "38816",
+      "digestSHA512": "aT4iZwGtNQbxy7K+b8RWg4Y1AYnrVUbb/zIpP1K50avmnmIggpYUwQvBek1wl2VhqYs06yG6TL7JcJvBRbSziA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/dtintrv.h",
+      "size": "4138",
+      "digestSHA512": "Vs20HmiL1eA9SxAlNBZeeue0ZAYNnQDMR3Lpf0VQzjKdZXanWSYceeujhUtvKp1XPONqY1z44aIeawJr1CATMw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/dtitvfmt.h",
+      "size": "47841",
+      "digestSHA512": "wsSjO5bmxMqlibvZZnG5jie0V1JiuTkJJXKlUfoZLhK3O7we5AqLDLIbm18Aq14W+UumL4+hQtQz/L2b4tc+/g==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/dtitvinf.h",
+      "size": "19270",
+      "digestSHA512": "JnZ97R64C91Zn+Ge7u2i8aEhtcChnkxT6vwHdFe4r60STXfiQScut6Uv0WMwoliP6gqlWJMGjsLewWJF6j2miw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/dtptngen.h",
+      "size": "26626",
+      "digestSHA512": "LySgSecQt56gFdZ4NA7oBhgUHpL7BzqMOZESgm6ODpLsBBAsJaEbIBddLX5wGnY2ULZTUVfUTohSItIFcE/WMQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/dtrule.h",
+      "size": "9093",
+      "digestSHA512": "h54j+tQKdmOo2ile23594fRYNFNkckF3wCvHmf9vw6+iE/mL6llDj8WYHWVD3EvCL1vCaAOzCmZt9APirrFh7g==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/edits.h",
+      "size": "21443",
+      "digestSHA512": "39XES4nCK0D7e4WWQRYaQzufYF2vXOgVSBC9bCcI5DMrAHfZ3ltlNsVO+ubZDHBt3qJ8jKk2QPpiGDsQU4fGXA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/enumset.h",
+      "size": "2338",
+      "digestSHA512": "Zm3qj/LpyCLB4P+BetAIa1PX64Zf21BNqK6iQ5FLjNwzPmsKW/MfwwUkD7n0Pw+t7ECySHbLfppZInf1ref0qQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/errorcode.h",
+      "size": "5166",
+      "digestSHA512": "cem8CBL8aXvSxfUHG1aQKI0aUZMoDzdsRq/b0lLS7uU7ibDDTOJkaws6RZ7QfvWHYNBuhn4PN+Bdoy2aDLo/9Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/fieldpos.h",
+      "size": "9106",
+      "digestSHA512": "40NwU5UktJxqAu51QneHUp6xLok3IYC0ZCOEbPkwFwOT3bFp1LhGRRNKLUh7j1hudrWveFcwYNUFwNP3z9PRVQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/filteredbrk.h",
+      "size": "5713",
+      "digestSHA512": "PoMLfi9Xh2qou6GzYEapALqvdq+8yQFwWVjPP5Dh516tx2PiE+UHbY+v0kdUKdE9wI/fhS2EhjjJf11mYpSrmA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/fmtable.h",
+      "size": "25213",
+      "digestSHA512": "O1KMPo9zK8PjlSVRk15PHBqwCvMbntzE7gLOJ6d7815ALNsfS/fP3ezzEM9e0i3/EXyv4VCM8p0AsVr6sgNrCg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/format.h",
+      "size": "13007",
+      "digestSHA512": "2V+ituQvmFU/fJMrMHc732pxuiNC6hpDZlnaUUCVtuKoBcZGaWdrj+jY6OYxbsawjKbmTxSuKpyCQunKF6OhAg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/formattedvalue.h",
+      "size": "10200",
+      "digestSHA512": "UxXxOTBU0yBsdBGk02xQge4IZCrwpHI9VOjjJdlznZQzXBwH7D85CV+f9fxKGQsUHlL3yr5xh+RqO+h4eYZSkw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/fpositer.h",
+      "size": "3316",
+      "digestSHA512": "EZlxY4z4XIAhQtGZxwubZDNz6+lBGf3FiQuKE+yQpHgtFmvSmqXF2OfM4tpzoeyoNCLMCvFexKdamQbQ0JQFPg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/gender.h",
+      "size": "3613",
+      "digestSHA512": "OTQSqlUbAnBvN/+YWE88ZGjiZ7G7Iaoq/UqE9EEZhT9OzAxgLJ+pnvelaEuFf/13KLA9ln6Q+PObfsr5SmUqsA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/gregocal.h",
+      "size": "32678",
+      "digestSHA512": "I8uNJtpzkHDV+cgxIUn+A8w+KSI1sLprtLbYBhwxflVecmNSabwhvUmVcrkQUNX5VjcY35vcnKNKnOwRR+/mUQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/icudataver.h",
+      "size": "1262",
+      "digestSHA512": "EuJ/K+yy40swgIawPAkyFCA+nh9wFp2VXznligXNhYA0Ms89PmpOv44Lyup4IQqAsWb0fWHBzCehwuZOYW2TzA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/icuplug.h",
+      "size": "12373",
+      "digestSHA512": "U/qCyUH1G5KP0ijIxwRXVF4KAzdynS8BvtEOrFibhzxH43bUAuDMgq4eCKIwdRi2T30ImJLa27xwfcVIm5ZB5g==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/idna.h",
+      "size": "13205",
+      "digestSHA512": "sWt+1fy43zVcEZdSFQTvRdid6Idi2r0ac4Xz3vDRNwOFltfGiggYOKHR6qH28tmugKRAc3JtTO3yHPpaJ9XAyg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/listformatter.h",
+      "size": "9705",
+      "digestSHA512": "NLx683EXvYQSX63K9qUp6K3sy5YD1DJnxHcmy619NJb4t0XzFKDU58zu/cGFZ0epAXMruiwIwPhMzBVLrXmWwg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/localebuilder.h",
+      "size": "11716",
+      "digestSHA512": "ftPpd1WlQ2CNuNw+40EY1zWGgWwydjQenpXO3ndxDkamZ4ewJiaFdVQCq9FQEZdudX4tbYOFdQkekJbR/fvVGQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/localematcher.h",
+      "size": "25361",
+      "digestSHA512": "mFv4Gr9/sNl27wYvXraF3gvOExdVe3z3bW10Yr9dd+nsucBIx5a1xoX6gu8dA2nbNzG0BW1uoCKbU4PvopDtPA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/localpointer.h",
+      "size": "20042",
+      "digestSHA512": "em/xQRnmOXrxiqhIMf/snNm3j+BiyIpMTXH1sBKxkmaaonUf9BTvdErpKylrqpKg7yp7innaYZJe7Xp4ZzpfvA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/locdspnm.h",
+      "size": "7501",
+      "digestSHA512": "Rzxbos37tILESuSAxLH/slUXiEJubREOxdf8pfMIMbWh6ODYo7mp/fOIx2NjGeVrjJ/Q2R9BelIHW0OudVtdMA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/locid.h",
+      "size": "49027",
+      "digestSHA512": "ZIO8cxgVx84B17QTLLhHF4gx+ttnfRBsedvRChGtK4+nbeorZWdcKc5R8SLaLQuU74Ui1bqblFQbUueuyswUAw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/measfmt.h",
+      "size": "11809",
+      "digestSHA512": "upupGcubPVI8RH5qJUEo7GTNVcoz2wBBv9/Rce7zl7MMo9O87wSqSdC7LsB45O0rzt2q9a8E5SrTuKp4VlKEDQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/measunit.h",
+      "size": "97770",
+      "digestSHA512": "jvyDH7OS3cFEhcIjaf30fYTPZvVR+e7xj9TcMv46+lBeIIJnnBTyGRfgjAorRI5HS+AAb3EtAWCi89m/ozX+Og==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/measure.h",
+      "size": "4629",
+      "digestSHA512": "GpI9zpkYA2PZsl6HjP4kZrIN8oozQeFt4oBJuWkkz3uvIk76mTA9Ow9UOPJI81ywSwaUbINMuNRt4fN2x0hz1Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/messagepattern.h",
+      "size": "34736",
+      "digestSHA512": "KcVTAJQytM8pXwqFoTUXp4U/gR/pigl9QdFtvnj9qeMRyjHOnAa/GncbLoLb8ngtkBC9i0zZ1Uy+qM7aFPSKvA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/msgfmt.h",
+      "size": "45373",
+      "digestSHA512": "emAJaThjNpfcmWgju8ndxzXMSb6VhuQ8a7aL+My2yML4DJuO7fkl4Z5kp9GScAIUbaCHmDHbZvFZcDR8r/qKng==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/normalizer2.h",
+      "size": "35063",
+      "digestSHA512": "Khd123YIJUT8mD0U7gPJeqKqvPnQgVbEGiI+dubdXiUmA+OOCRQYafvIrpw5nxCfutZUSM+8tjlZdAFiP7o8Nw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/normlzr.h",
+      "size": "31890",
+      "digestSHA512": "WrTLFeHAQdMcbos27uQ0+1fdrHSBnLzIbVnk2pGJl7vxku8NH+7KX1lD4OgQ2ICkG6H4f7qXYXb7SvELMrJdhw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/nounit.h",
+      "size": "2959",
+      "digestSHA512": "GEYaEjwRQALIUOnIBSTFGOR5CrC6Rej9ASAJY2RNg6+MQN0/whfnZw16KoREX+wenxNMsZ9+UObGaaD7y3ImRA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/numberformatter.h",
+      "size": "86489",
+      "digestSHA512": "GUyABrBEHeunck3CIsvDFZMOWIK4112p465vFk8rJ4EVlfMsmrn6+LenR8A+GYtkFFixosOPGz7d3dAx0eCGBg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/numberrangeformatter.h",
+      "size": "28835",
+      "digestSHA512": "jQ5zUSTpVz3XLig6hvcdSM/lJo069unO5eR27cHZXY/VbGQAwBpQBZmL29QlZSkwCXJhf2ZGzhwvrep+HL5liA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/numfmt.h",
+      "size": "51155",
+      "digestSHA512": "5rTuFM0Hjkz1nHi0QON7dHyMHJUTsiGNvjYGNpXdqeCKup2/KUklvd2KEL3zH07hoXC4cCoqmv+fC3TqyJnm3Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/numsys.h",
+      "size": "7705",
+      "digestSHA512": "7x31HyR3ECXer/pehUyDcOx0wJ+mE2U8BbbO+wSmdO8fOYAhVmkxLKUzH9fXj85uu7a9DOCZX0n7mKSaYWTFpQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/parseerr.h",
+      "size": "3364",
+      "digestSHA512": "8UHiCmJtYIKEicUTY58rxWyptzCUz9Lo7/EtFmpmFc7D+VTU7tb9sVGbiSv30B3pScIeYhxeblvqOvkzyW63+A==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/parsepos.h",
+      "size": "5901",
+      "digestSHA512": "psLIdJ9qXynaFMFdFW3y6gVzatPdnvwj08whVNKDfSJVUojjMaRCIXJZ8so4EZn7XPGhGRuJn9oPPRxFDdoRWQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/platform.h",
+      "size": "28960",
+      "digestSHA512": "jV7k0bg38NBhK/cnz8ngClQSUU9Y6BmGBQHGoVUbYQPuDD2tUMM2xA0ya0ur+0nkiKaCxgvwCOOXCZsPTOFPxg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/plurfmt.h",
+      "size": "26006",
+      "digestSHA512": "roPxunlSHRgG1c+xf/hg6C97o15h45aOZxuItcbnrhAO03rwpAk03frUsQIe2RO/7PzyAV4oHSjGUhH5KrKsYg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/plurrule.h",
+      "size": "18987",
+      "digestSHA512": "GQX2l/HDh4rO+8jn246W3UndGRzD9Tcf8DCN+DMXnEIkV+zTp18ulQBbkIpr0qpOzEEz/oxaVsyo6RvifTtGQA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ptypes.h",
+      "size": "3784",
+      "digestSHA512": "Ufiiu8RJuQ3LUC6CWyd1MioUdLQUyf+z/HIx8GrJPwo+Pg7v6sBGKod05YLpIZCCJA1e7pQdh1xXLZQZts8w8g==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/putil.h",
+      "size": "6693",
+      "digestSHA512": "2rbx9FsCfTlGL7PD49PVhLH7E9uqMXM2jGlGXARo5/KiDM9zoN0/S8XZVXiUJtdEBaYzQ1sKwJgnXD13Yihw6g==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/rbbi.h",
+      "size": "27423",
+      "digestSHA512": "dgcMZc4ABoFoPIlKCbXxp7tjEFew0eyFvrHBDNRsfX8krznHlM1QJrQ/lGmxGYQA3W97qsoGuDuFtTUVw3inmA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/rbnf.h",
+      "size": "50102",
+      "digestSHA512": "L495sEjOEreIbpaS1IXt3Rp7cScRFqfH4F+aMowNqPsaRgNYE9e79RmFO0laBbn4kCPus6jIICqs88PjAg2PZA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/rbtz.h",
+      "size": "16182",
+      "digestSHA512": "FUJTea4SsIIako8EvicnHLZyuv/ETL2R04oELLBExkxhoFM/gFRuKt6pEglP3o4gdKuSHoiEwigRfY+JAgBfFA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/regex.h",
+      "size": "86571",
+      "digestSHA512": "FEal1inJM6px7G0NXRL1cxqiggzUYjvUWVaObSFU/VmfLDaB4hmhu24uOZSwp6Xv7ma618dM85j2aHInFxBFug==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/region.h",
+      "size": "9609",
+      "digestSHA512": "zhgT0At6GlI0dt/QksEUOorKOnIYDlau8rcgtTS02VFtg5OgAXvPx182Ncr4LIFp9lVQ/7Xw3U6oTuXFQqmtLg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/reldatefmt.h",
+      "size": "23010",
+      "digestSHA512": "xT7l7GKhEhHIWkm9KyKfFEKJQ4AlWFAJ7dsdYiePA+LP0yTJ8V6GM+nl+D9IWDvzupkGPo1vO2K7wpe+PHhfBQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/rep.h",
+      "size": "9803",
+      "digestSHA512": "AKALkZmxxj0i8sOE5XV1NDT8FJCe4XD2/A/57DshVzk3pfizC1mREKUQuoRcpBVeNBCPIQMSCiK1yUxKh43Psw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/resbund.h",
+      "size": "18711",
+      "digestSHA512": "3yK9JvoHlJObsN4tPDqolqBO3SQonQzjqKhQcZTXcWGq4PJD5o/f1/vIx9y924fzIbXvxiqGYeRGIuD8pWcgkg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/schriter.h",
+      "size": "6684",
+      "digestSHA512": "Qf0x7VqBoNNwoBgqZVvAkxolPNRJI17Qjj0cfX3Kuv44tXcV30MMZFdvHfGHm4KJ6l0UHlgO1d1KxRDhwMd7Ag==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/scientificnumberformatter.h",
+      "size": "6777",
+      "digestSHA512": "x62M1h5fvPXJILaMF96QTOtOqy2KpanzV2cAl5Q3gAP1XAf2JfzvwljeUrmQGr/D0OBaUv9yKTdmm7UaXmzuTQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/search.h",
+      "size": "22961",
+      "digestSHA512": "DmAKu48HEltyHNdapcqdSQarbIwm6CT8tIWhHpNfhWwPY56ukaH7v/JbM2Vqb1AVpUR7u7BvsDzIC80NETPkvw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/selfmt.h",
+      "size": "14848",
+      "digestSHA512": "2q9syovuA1afB7ik42MHAMUEDzP0b88ktWqtmhOchqk7uEbHHxgD38GgmpiEWKm8t8RBhdhW2TS8qqLbtpWlkA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/simpleformatter.h",
+      "size": "13104",
+      "digestSHA512": "eHfH0pArSgOUTI89eH62IUrEdIbr4SGgPgFNQcraq0Qr4T1vOzpcAYE1/dXPqIFbJm5zrrdvom3paT7/PpvnvQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/simpletz.h",
+      "size": "46734",
+      "digestSHA512": "mtdogI3SvrfzZSvBhp3cG1oi/QIF/13ZXkwSSPtRHZ4Uza4QYdLz6jOUq2aQag0Qrgw00C9Yt5sPQsb89BP4Pg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/smpdtfmt.h",
+      "size": "72920",
+      "digestSHA512": "APUEKrzAmuQC3M1oOJ1n2Ei1+KD/UKb7mTci5Yj4YDW/886GCEANkfplh1vIAjYrrsRVM7imLMu8YuhVj/kxPg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/sortkey.h",
+      "size": "11650",
+      "digestSHA512": "tzgdq2iVFr+SHwKy73iGDFB8CAzCPDsus6yWH3UUfW+kYGgppNvaDBzRODdwoAcPOR8KOZoe/RDKVoH+qavV5g==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/std_string.h",
+      "size": "1287",
+      "digestSHA512": "4sp6o8HjzPVbBTtRk7BLNaxtw7MeSNYwVvnS6jhMP2o7YGoKdcrdDNYSsrGxh4L0VM4kYFoCGvxWgPWvfiUFVw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/strenum.h",
+      "size": "10366",
+      "digestSHA512": "Ca7LR+uMbM+BKzwzKbi8hwfimrye4TZub6hH9BG/aRZhFReJTYvweMwX3ZRWagD6iVd4aJA4BjNJhgcZElN2iw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/stringoptions.h",
+      "size": "6140",
+      "digestSHA512": "t/LCDbXPlC0wP2mvZ6HhsWNbKuJlVN0dnGTPqfHjppCBIS3t5xKVJuhk3Ty+LsUVzVV9ysKLxUWXEPD59mMpPQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/stringpiece.h",
+      "size": "10809",
+      "digestSHA512": "GL2F5b/8UMZMQrUK9mgi+v5slV4EMxWS/3A/cacnvqQi8WIbV5LBFk2WM+m8wSKOX6ZwQx2VQZObQ0T7eug/zw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/stringtriebuilder.h",
+      "size": "15916",
+      "digestSHA512": "IRveM5QFfFTq1ecbbuEfYADGsYOA7ahl3kbw7GqlvCxFBCEIBmMQDnM/l54khzZNnuo9zV2FgGiqERE2txI5tQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/stsearch.h",
+      "size": "22016",
+      "digestSHA512": "FeVD4kPgf8fBaZHFxMarU8eNp1kiLJ09dPPjIxEubd0jYbk017XRkklOApHTky5zGwJ/v9ws5zp0HlJcY+gS2Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/symtable.h",
+      "size": "4583",
+      "digestSHA512": "NB1RrzYfKEfel07ANr6l+IAvtpc/V/nDuFACHSDpUpJgEc5F9+kZXiPJw+CMEG8IOcNhDZFE2UGu5W3zdJ3qpA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/tblcoll.h",
+      "size": "37695",
+      "digestSHA512": "YMVlnU8EDBjh3Wj+FhKxtNCaU6tChiWDfdVBb+PIuMU+Oa+aEtrSaSlXOGsd4HT65YVjboF1NheE2CUnRkWEbQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/timezone.h",
+      "size": "42212",
+      "digestSHA512": "zcrLXXFh3shiXWAihVpzy9gewbUUSHSRfie82rJPAqBoaUUVQbvwLaU1sbu/frw+ewEGZTxZOrn5mo5FhB1Y6w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/tmunit.h",
+      "size": "3666",
+      "digestSHA512": "j1m9dYxpXB9fXiD44WD89Q8QaJS1XiWbjRV2JPl6bmCoULs4CH3p/ff3wf/FZb/X9pQ+P0MbVvPImcOtj7YNQA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/tmutamt.h",
+      "size": "5221",
+      "digestSHA512": "QG5GE4QZzIFLW8/CgXSDBpqMUWHooJ7xTZB48sGjYei6pMoOpQ7CQoF9cjZJCukbZvarSTLfG700lmzn1VRe4g==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/tmutfmt.h",
+      "size": "8248",
+      "digestSHA512": "LKNsOy630IzbHSsKrxvf032l5xgqL4haZn/iZvDEcY5MC0T1pdwhB73AmxWi91JQSwViedtpIlU1T8xCML0adw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/translit.h",
+      "size": "67607",
+      "digestSHA512": "v1tu/JISnZOTsMnkTtG1IFQhofDDk7Cmd3tz3WychFa1KJXGwqU9JeNmguKanQ7LDqi/NWKY3ssSGA9Uyg2Sng==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/tzfmt.h",
+      "size": "44120",
+      "digestSHA512": "RbI3T+QCJUCr9imOk0+VjBW9v9lpQ1hq7YjOChwV1bepFMq5Kd/5ZCS+usVkPsU8IESrapqLO/SRq+oT5HLaug==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/tznames.h",
+      "size": "17458",
+      "digestSHA512": "lqs0a8ZUv+8D6n8acZ/54YVWqxFmrc2ad0iZDQAOxTqU4KAA9+4tBPZxyvGOyCjFg6EYvWddCbnOFFTY5a5qgA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/tzrule.h",
+      "size": "36420",
+      "digestSHA512": "LHiQLWbb+kNiga16br9TJtv+j9qEx4qbr+UIqXmPaDJSQdIzXtbHmqtntHYszunnwEzqZR/lDxBotDVYu47x9w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/tztrans.h",
+      "size": "6477",
+      "digestSHA512": "fX8eMXOHYlLXrUUxp+8NgruGs19WhQvAExjyTyThsSbshz+cB0d4/cQlji7A7iHLe2uGme/7zKTzHBmCwywa+w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ubidi.h",
+      "size": "91917",
+      "digestSHA512": "ekBJc+Llc/SQ+A7I7Ca2sTdFywcEDi/k0eiVD+2BcfPGWiCvTPbcZCwhfuoxOP5AJz1j6TQhHQASWVMDQBw9og==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ubiditransform.h",
+      "size": "13165",
+      "digestSHA512": "epwDMf7kN/LN9fJIMXUbGTsKe/rraeu3+gJL40fCLm+GgpdOkqb969HnIWUibJo1vljzTV5kfUF7KDA1EPYlxQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ubrk.h",
+      "size": "24752",
+      "digestSHA512": "5JVsnvMMS/Me5t8W7VJn46SP44AZ1mu3+f8wxvCRbRoyU2jmEoktcz2uycfobkD2BM6qUNFnxsgg+D8GYCdzQg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ucal.h",
+      "size": "58468",
+      "digestSHA512": "M7iEdZaawGtPfxScmOtdPQcM9FBgkIrNys47ZfVizrQMfhkwnBt0TFtw9z9sMwikglYnY4iTTKKyaj+rZ0x42Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ucasemap.h",
+      "size": "15755",
+      "digestSHA512": "Cvr/c310zkLrrzW3SBUmzE3WICDncJe8X/1YtNswHkwHo6+ner48kkGrg66NQiWCGvUQvVihllDFLlq2hStlQQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ucat.h",
+      "size": "5689",
+      "digestSHA512": "5vlAh1hvacmCe6ZFSQeZ2yp7h4SfpUryrIqZ/qAI0Ysx2Xkvs0qSZqFAERdXuJXtZ7exNz79wp5bhFlIvZyvIA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/uchar.h",
+      "size": "144836",
+      "digestSHA512": "0A8LcqaPhWcvBIispNMZ1e8HjCCE/O3mIhPIYOfMfmPFAk1BvqbnTY95FwTH/4nW0KQ94zStFSYL3ANtnCLOGg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ucharstrie.h",
+      "size": "23331",
+      "digestSHA512": "nwkZi1cJTGDAWyMLtyvgwJe478j0MiGgNJHu5eLbeQ/rs3P6GM1kog1bpPX18QXuCr9nV2ZICB03fiwRV2J3Sg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ucharstriebuilder.h",
+      "size": "7596",
+      "digestSHA512": "yFT+MQgfj5pRimeMMQOQcjyE41wzhZ2iUuTXhatofwLt0vRAURUUlsdEqMGsn+ledP3taKJdKnQi6wrJTOVkgA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/uchriter.h",
+      "size": "13730",
+      "digestSHA512": "6zjPbkV97enLFl4cbL1IMBqevPUPRdW8Ss/pNxkb9it8tCvCVclW8mXRCvAPPHHJ7ZZOTU33cVjjPzwUtcyBbw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/uclean.h",
+      "size": "11681",
+      "digestSHA512": "ceXRdtSQTGz3KgMIFSzf6AvwLeEzkMil74dM+52Mr1/IaMHtxFwQMhofkc/hzp3qPzcFlNbM8Cu8xKmgiFRvDw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ucnv.h",
+      "size": "85290",
+      "digestSHA512": "y8tIAFIdUQRNI3HWsmFzfav5aoDkd8B0HLs36vZyNzbhpJDSrmC47yLR28CajMVfvIgGF6qK3bRLl0PPxTd5jw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ucnv_cb.h",
+      "size": "6956",
+      "digestSHA512": "DlKxFytZ2MeKuu06iB3ScEyqG8eVdtSSdNFzeHpDmsyC3dENE59mMlNgO2EJg3em84nFPEmXA41VxMrGOqEc0A==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ucnv_err.h",
+      "size": "21701",
+      "digestSHA512": "+gbQvpgxFv8yTLhkoh3U/hT3QfzMZCibLsqoAehnDzX9n3ueBXac+BjcKIg0zMmS5tVTEtpFccwVJD+7452eNA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ucnvsel.h",
+      "size": "6491",
+      "digestSHA512": "dV80BHvoaYBOzvN7rBBJxbMzhLlsmV1nVu+0MhgW4iyQ4I+PrXXIbluMW+rROIaj1g4FC0/KlIxhf8GrdH/eIg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ucol.h",
+      "size": "63142",
+      "digestSHA512": "3mm2Iyhpzo8bcvKyrch4NdnR9e1U7bGYIsJ6pXAuwNkLAwi3hU+1VFU3dKJmzc1rzfUMy+XO1NnfAngONCEeeQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ucoleitr.h",
+      "size": "9891",
+      "digestSHA512": "8V28RO0ifwfMP19YdgyXDrve9+7fdGPq2jYiiPrH+zuoH+7rjcn5kl2ZROljzDvKmyvyJYnBKmiwatdbqGjeXg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/uconfig.h",
+      "size": "12564",
+      "digestSHA512": "80d3BZr8xx4T/UO5Z4XW8rzXYZuuH0btS3lvwGRyPcy262WoapdIfVbRFjfbuE3OIXJ2qS7ZkhSpuwvJnENqcQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ucpmap.h",
+      "size": "5870",
+      "digestSHA512": "HF/Yb9ejTCJZcx5aM75AKzfi4vYe+NmFnclwLCIm9SLbUdSjF/r5N36VmRohDrqeBVjw4rl7Eo7PiRviD5As+w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ucptrie.h",
+      "size": "23210",
+      "digestSHA512": "HfR3rDJgtbfiXT9A/ijSUlySpiv+9AoYypsL4BHwqgOxHJ6o/XAWo2Rc8j0+CesKloHlbqpOXKym7Qc5pgAjjg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ucsdet.h",
+      "size": "15221",
+      "digestSHA512": "YQ5IyEcnlX4YisfArbzlo5CvAmc8JPcwqwx0HYaJiwF0pgFN9oUjRPbSkc+4mQm3JpGLbbvJHv6Nz7PdY6XnYw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ucurr.h",
+      "size": "16713",
+      "digestSHA512": "MCJlBeF2/li1AoMDIvG64V2cEsaUCVuUyWi9//k3+PEunFQrsxLzfLKUya757CJvhvje6FbKe+0JEa1Gi5T/Cg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/udat.h",
+      "size": "63054",
+      "digestSHA512": "hS4F5XTXSuys+97X7Iz47uiK4GbvaPJs/CVf9yQTIdDJ0lzbuwrrG1tYr8IMEz5tM4euAS6YWfWB4swYJhlQjw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/udata.h",
+      "size": "16136",
+      "digestSHA512": "8V+PzmRpnpkW4T0/b5UuRljMdalySlPdLcRfrj7VLSykcYVh5YmNwXwQZKv4umP00d0Swg1E135dTVgrCtCDIA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/udateintervalformat.h",
+      "size": "11213",
+      "digestSHA512": "XPpWKlyvjKsASxtYI+euTVQe3bcs3Koi69QpisZjgO4joZYKlXxDkm1rf2bts3ywwMAifzCyDjlF945c/bWUyw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/udatpg.h",
+      "size": "27652",
+      "digestSHA512": "a2/CdTJZAJXcsz3gl6ZKVigBNoJxPgVS1o1dq7scaDVy1SRMrXylPkvTWpcrUKsq6ZnXh5Gt0AvVN1K6LpQMLg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/udisplaycontext.h",
+      "size": "6245",
+      "digestSHA512": "FNCy0MRLm/G3JNCdn2tXwe1wfUtVwyDXJQnopB359EtUhcMK5S1jNNswBLlsfv9JEltC9xzlpWG2Aq18wbzKZg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/uenum.h",
+      "size": "8176",
+      "digestSHA512": "7FVJmL0/96/UCSFYSflWhnneLa+Tq82PUuPJ4Id7XiSQO/5bR4UuaUix/e60vI9nscgddzwmXQy/gIDWRKwi8A==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ufieldpositer.h",
+      "size": "4673",
+      "digestSHA512": "JOo8+RbUEkJy2+KV2iAoJ0OIVbIi257K/h+i5LoJen3AuB6OVUr8bPo45W0HRtc9PJ8k5/WeB7LWg4z6GppRfw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/uformattable.h",
+      "size": "11409",
+      "digestSHA512": "0CqjfGBKOUIL97pzW8zyeN1zXmi3GqqCl6+BjP5azWMX4x/d0cSAjxYYGBtcF0FF+iOwITTMxo/4DBkw2RJr+Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/uformattedvalue.h",
+      "size": "12627",
+      "digestSHA512": "Ef+gPhow3M3twbs1gl46RilrJt6dD+4Vd6KjsfCnzPC1p1jgxIc8kxIUrIk2DhERM7f5ZCBoSpUh/WDiCYMyng==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ugender.h",
+      "size": "2258",
+      "digestSHA512": "oJEl4gJGyjuToYJ0lZpAZvQgydUrCv91E3l544I2m07mH95NgQfQhScSlekg9KoVDSka23QFn0Uz/IzK1UxaUA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/uidna.h",
+      "size": "34375",
+      "digestSHA512": "7N6WNh4/TxXddLcRkDt7wiawOhtT+pM7b2Ji0gWWfuDnG4TEYfkBZ9HoJKQXuZmQSoWevJn9O136IaWViJloKg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/uiter.h",
+      "size": "23525",
+      "digestSHA512": "2eD6DvPR+1y3K0eh4I+kLA1h6Yr0NG1HwnO6bPu7CrMn0WSXavCNPgPEY/gvsVEhrksYcxK05xXhZjhK+nr8qw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/uldnames.h",
+      "size": "10911",
+      "digestSHA512": "efOAgehTr9zoMX4mLMVmDFrpFuoeC2OGrpHkmRaz8BGd+MDJYBiIeYaTqfa+muUkp34+P+O/o3EiXosgBuhXtg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ulistformatter.h",
+      "size": "11299",
+      "digestSHA512": "hVGik7E3zgNGGsDN+WVBIFegJ7ImZlCFnZ1NyKHiJx5dj+SuuU1aRGPxiMtdn796DpFbAlnRN1NLjGZX93BdHA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/uloc.h",
+      "size": "54637",
+      "digestSHA512": "U595Nw+Woth6Ijv9ZyHRoVyJ61EgYRwt27BNwIduq8OhwbD2edBfQnAegqCbF/qxTXvvOdGPtTzBLJ18FRR3Ug==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ulocdata.h",
+      "size": "11740",
+      "digestSHA512": "FKur7HZOfXmYjbfqYUKJQeabqDphiCyIPX/61wznMEtb4sYZZyX1J1yQd1a1+10udLY4QBbs6CviiUB58ywjZg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/umachine.h",
+      "size": "15093",
+      "digestSHA512": "IyXrTbOKU20CP36ywcJDahO2QqqnqEEzBg+RWCIuWAHaVHyxOBiOi1pR2QOMBmKc3qAtEqJ/9y30GL0ntbtikw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/umisc.h",
+      "size": "1571",
+      "digestSHA512": "ySQ2vq8QRGYrcucuH77UXs84TVeGJsidz3ba3v0tnCEZuT6CZ4A+AfaP9EugphRkE/ubR3iUGoi9E+YHhcSOKQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/umsg.h",
+      "size": "25015",
+      "digestSHA512": "2NedJGETxiElweKAPqZr8UAbHs3btV9hmuw3CdFmdp5zx2PfIDnU4uKziSSwuiRbfxkCZiJWP7RGE2+f1PQcJA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/umutablecptrie.h",
+      "size": "8650",
+      "digestSHA512": "wYF0hywr4Or88M+szqmSpyhzuUlov1UAs8rpQ8JUZsJtx+eNrLGYvmugSnolBfKZRvzhH7yJbAlxho4DaUYDUQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/unifilt.h",
+      "size": "4263",
+      "digestSHA512": "3A+aq7HeSCr0ld33zFnbSCxxkcc4TQeRpBJ1tZE9C76pQwMzzof+i4uTfikzinl8M6dMRX03xYXhdezlIzCKlg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/unifunct.h",
+      "size": "4350",
+      "digestSHA512": "UJjSQGPmccOXkPmcqmw4+maZ06/nZITV59uULU5CgPx4jVWhaXhUYC0pWIXnx1JXVnL5aVjMZbi2YOZNlZGX9Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/unimatch.h",
+      "size": "6453",
+      "digestSHA512": "oS0QRMkUa6aYTqYkbdcqDChIN5rA6YX96yht0dXQnM+M0PZ+TYLldqpH5lumcWt7HFYabZL9UvVCcJ4gk6C29Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/unirepl.h",
+      "size": "3670",
+      "digestSHA512": "1Z/BqYn9xUtRQ2cWLSUpgYxTJtnBSmAfhAx00HRgqwBnNs4/iwHrvg/s2LCDYqUxDn1nEQ3qSHrawSvWGjKBEw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/uniset.h",
+      "size": "66666",
+      "digestSHA512": "TRzjqKbeAmjc8llNWHxewvmk0w3TqrzfiolvJbcwPpC1Yt4iKVvAvkT5YVEFyBNMWZuCCfydFN31LlsrQgLklQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/unistr.h",
+      "size": "174730",
+      "digestSHA512": "5UByLKN52fbTn6ia/zsoVE2C9Ozkuk13vVfIZtIEoSBzzOPXn2okvIM9Y93DK4Eb4CPnzDeRvTDXuInljmbtyA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/unorm.h",
+      "size": "21221",
+      "digestSHA512": "GrtzgpnDsNwhELOdG3JYvt1VNoxW+v2Kg7bHbPGVOsaYyOyAX+gBOkHl5oNxuuu1jiAKUSUctF75ERN7Kvo2CA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/unorm2.h",
+      "size": "25461",
+      "digestSHA512": "QhPvXldSIY1OLoCtT61WqfwdBLk6iB8i58CCieW1iEJWXfcUHFt5CAstbo11XZhDnA3PZaNIPRt3cKnmXeSfug==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/unum.h",
+      "size": "54946",
+      "digestSHA512": "2JKQASX6+dOOHSkMtFtJyPqXq3oHCLbErauzwGcRQsHAzlQP/46pcB4OtTloDoLUhffA+K538KyvJrgx8FhqFA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/unumberformatter.h",
+      "size": "26039",
+      "digestSHA512": "ut3yDnvZJfIkTX28NeAHc4frS6sY4DqfvY4qVrX5hOCtyLnyWODmC5lh14Cgrn18pvYCyJ39Zrzh4bx/CSRcEg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/unumsys.h",
+      "size": "7593",
+      "digestSHA512": "VLKcltG2YfGxs+/aaxYXQj0C8uxgOFdj/brjSugK1gVC3Tf4Pm8eiGPOkyQsbhPyypLYUIoTa+cBTghm98ga8A==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/uobject.h",
+      "size": "11144",
+      "digestSHA512": "eGlIWmh3yrEK53aFwsFmOmMkYjiLpHuGPUdAjrJvHZ+Q4K5QhwM4EJUbrAwb7OVjrHSJyupdULKrpNCBCjF35g==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/upluralrules.h",
+      "size": "8224",
+      "digestSHA512": "ZNYua86A7b7Fd8F/bDqrkbERFp/1kDV6KUhaLOLhAZI1QRe2y2Id7h7m9RoxklIF5DWMK0Jut3IpPnl+D/a7VQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/uregex.h",
+      "size": "73989",
+      "digestSHA512": "RDOw+rvSs4BufeNPk8plg/afJrxpuUh2iyLwOznsVkvsKxfr++fbku4UdtRMSCClkEQpFPEo7v9qLgLen8we1g==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/uregion.h",
+      "size": "10279",
+      "digestSHA512": "hTKUgqljrAB2ZKmCw5gqmOqoxDrTnBQifDRshvZBTfCZGu20vY3O2qxt/OzLqQDreuWwfwSF3sv7YtZE/uMUcA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ureldatefmt.h",
+      "size": "17619",
+      "digestSHA512": "2wi+0E/QMh+uQxK3mq/SI3pbfFN9EzQXAJN6CmEJ3bVDzPHIMQk934b+3wE4gbU+FtCWRmrE7+/t8QuAl2Q0qA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/urename.h",
+      "size": "134656",
+      "digestSHA512": "88gsVZTx3xMoTHpnudgCGeWfRxa+LZ/RsNWjycNhqzbZtqa4p5gPmhP+XlYWZiwGY0UI9+1zQq/7S7zmNl0FPQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/urep.h",
+      "size": "5712",
+      "digestSHA512": "8hqQj8J366mRpZs8WUWjIjaz1AYs/Pp0tWRLPH8dYcdrZw/LvtWqQG2S0srXh1sSuE3BD6QfxZ0xeahvQLulDA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ures.h",
+      "size": "37620",
+      "digestSHA512": "RH1M5yUwCGbIrVnSYXc3KSg+jD8tCL8FHpia1rt1L6GZ0NqrCiFqMRjnWlnw8dDYgR8KUIQ5BXgr1ICcQRt5og==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/uscript.h",
+      "size": "28075",
+      "digestSHA512": "QhGzXhKiHMgp1zxCMHUfJcrYdZba8DpTMa60jDY3wUwA/VL/SfSNaY8aH3FTKwOoV2XOv0VYxPzqSssKvpiUMA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/usearch.h",
+      "size": "39245",
+      "digestSHA512": "tb14eSIQ2bJpUWOPQ7A8xLksFuBKYbS9xiKOnbYHzd1uD4PgtKzEV+S6Oc6o7ZErybvrgmINCJ0+7MuSBZLf6Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/uset.h",
+      "size": "41163",
+      "digestSHA512": "bnMBZvG+5+hvF3Es63mO/kGrr9WNg5kX8BsWo2QdEhlFpXg+o3HaMIlDo5Jd9lWSE6Q8B1F5x3GY5iFuQiftZA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/usetiter.h",
+      "size": "9990",
+      "digestSHA512": "CBbMGhTfUBkR57Dm6LX3sgKDT6IYorjn/GHt7rOFTxs3Fc6yXbwTsbwBXyoLQ/vTu/8D/YEHa7d92O9a6hA0xA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ushape.h",
+      "size": "18639",
+      "digestSHA512": "V6pbznt/Hav+gFk5tskduyzN/SH3DJzrZ42rYZH/ZtcmWpwLbzC7NMuL1+WYmZG7K8NyUcyU9gz2GaejbmSOJg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/uspoof.h",
+      "size": "67685",
+      "digestSHA512": "Vz6JJM2XCcwTkvlD/X2HGHnz97q6eDpeAmgnR7QBYCWtv+kwROnUTimUI5d+HKi/LZZ+a7GGn1Kxh49orXae/Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/usprep.h",
+      "size": "8538",
+      "digestSHA512": "FiRsBgnihO7EYqN93waW2sMAzBh01ZiPMpM0gOff1xCU46BY0CdnkwL3YScTwN1m1chM0Na8j1+ZwhHYTB6D5Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ustdio.h",
+      "size": "39670",
+      "digestSHA512": "zXMOcdXwRUg4DODUBZ7QKTBL+FDnAtirNNF4W6Akhxa/DUVNKuPKqNd9QeT1y8Au9d3uMrxQTiZGRdFoSVRe7w==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ustream.h",
+      "size": "2138",
+      "digestSHA512": "Mrtj8OOc5BqIqqqwa8zttkaYOmtBxHkzHsEoEjCfFc7T+O6fCZhirE79fjMlduSGLcpJzkWcv8a2wayZ7DqP3A==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ustring.h",
+      "size": "74419",
+      "digestSHA512": "tUdDs86jB1sCrsDVTjoBlrTnsCCdIpmkoRE4Nmq1Oh//JeSDx+V3bxkepwJ//JWsq6gCzOuRxCLU+L2F02qMQg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/ustringtrie.h",
+      "size": "3436",
+      "digestSHA512": "ESLqZy1z+qbhzvhTvx/AcPJR/iV/eHBWk4znunLR6qSXZNSOrU/VymCz0b6JyGPIHp5gnVVydiDLp8WeZStQWA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/utext.h",
+      "size": "59733",
+      "digestSHA512": "Upi/5eoh8rPbY/hxRurjxzBXE+YAa9pMc/fme1bZGoj2/T3h3X8sJm4Ckifk2ZBBToYgfXmt3GROg7eisj9KrQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/utf.h",
+      "size": "8250",
+      "digestSHA512": "abe5IBNgunbuiN7njRuVV7f5mZlgiOTjtEa4t2uLNn9Ym3+CABNH7i+3mnLAGZ0yuVMMwAHzMzajTjH1+kq5gQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/utf16.h",
+      "size": "24084",
+      "digestSHA512": "u48LztOKxPyUL17HnkV+gFWPFBnEZEl9A8qIKZfgaNos+uEjczV78uOjjU64rvjfJ5L+g5zR2zeg6WatlhKlgw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/utf32.h",
+      "size": "969",
+      "digestSHA512": "0zvNpnbupa2dN8fdszeIJh2STnT/up5DC4l0ZzX6lW5iMVj1HhoOacVjdfUw9u0WqkLw/XZSUMsgTQKsoJzOrQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/utf8.h",
+      "size": "31905",
+      "digestSHA512": "zzBNRN/UqN2tCHiUfcpz7I3PWSRLMaz9r4VwA/MUIXlYViBbbj6+q58wxqVgP5e9UA8ZL5L76B6Rf+bCHAzPhg==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/utf_old.h",
+      "size": "47137",
+      "digestSHA512": "x/kric2j0KCdepg5GkVkVadv3ke22wWHuZZna4ts6J29tpAsKsHSJGbNH0wxSK13iHhOg5iP+xdp6c8NL9MPog==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/utmscale.h",
+      "size": "14319",
+      "digestSHA512": "EPKdtYu1HpO9ENzmrOPh/+p0airub3gEILvEBZBF4OQ39T8Bw9n4wqaKV5i0V8XyR2tOpHz9i6sPrdY38S4ftA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/utrace.h",
+      "size": "17913",
+      "digestSHA512": "wOhbh3smC4TOVgCejHMe7leqMlhMgERYzjG+SRZQEplQK3+yHIHCp7GMQhikHo5AbW38SHhiajesWn/LSBhmiQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/utrans.h",
+      "size": "26335",
+      "digestSHA512": "/3/4Hkiov2lefgXJhh1tdirxj1iEtbO6ERJ7gN/DlrCp2BS3Qe7wVtr1IOKXepwoi/6XeNZUlzIFIo+J7QP29Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/utypes.h",
+      "size": "31688",
+      "digestSHA512": "n4AQUsGtruXI1lzUysU2DxHz/YgUtjBLw7PPDBuoTGL+hDmeYgwnap8hC31COWJoOWPJH0oJG5dt6vZqWaFmMA==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/uvernum.h",
+      "size": "7040",
+      "digestSHA512": "N7Y0Ga1sZhu22JHjHU4hH5NcCxfybE7BRgbs+Wvj3HQzlZ4tg8rOvMUF2PQlJ/hIw9lYZfRFBrO5C+F6Z6Se3Q==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/uversion.h",
+      "size": "6354",
+      "digestSHA512": "M0r/EQE7nKuWJU5wCIpuy3vmyvpH6O1cQOdzLKEsLCmFwqzTe3MdZuLgzyllWQ1YbTLFM7bEgsyIuuOyTs2wLQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/usr/include/unicode/vtzone.h",
+      "size": "20989",
+      "digestSHA512": "Pip2LQYakGHtfgdJ+2Tvqm+ifViq0UznyFfHtstjzLzUhKYrttIgHu9R/FDuo3QVXB0m32tC3UdCLDEuO6YJRw==",
+      "runtime": "false"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.text.icu/0.0.1.00135T202311191043L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6444",
+      "digestSHA512": "scrK5lUQDnnlrJq4ZETmYctkp/d27ev6Hhf2AtcoSblz9uZDIVIEXF1+8+fBFXwW7wyefKhnxcem76gq300bVA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libicudata.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "18",
+      "linkto": "libicudata.so.67.1",
+      "digestSHA512": "p/9u/0KuHJ0+IwQJ8u3uZcD+NX4yyN0iw/iqslPEuv0zy2rYC7h4R5N/hbW3AqjBXvS9F67xzxoL+3xgccRiTg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libicudata.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "18",
+      "linkto": "libicudata.so.67.1",
+      "digestSHA512": "p/9u/0KuHJ0+IwQJ8u3uZcD+NX4yyN0iw/iqslPEuv0zy2rYC7h4R5N/hbW3AqjBXvS9F67xzxoL+3xgccRiTg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libicudata.so.67",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "18",
+      "linkto": "libicudata.so.67.1",
+      "digestSHA512": "p/9u/0KuHJ0+IwQJ8u3uZcD+NX4yyN0iw/iqslPEuv0zy2rYC7h4R5N/hbW3AqjBXvS9F67xzxoL+3xgccRiTg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libicudata.so.67",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "18",
+      "linkto": "libicudata.so.67.1",
+      "digestSHA512": "p/9u/0KuHJ0+IwQJ8u3uZcD+NX4yyN0iw/iqslPEuv0zy2rYC7h4R5N/hbW3AqjBXvS9F67xzxoL+3xgccRiTg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libicui18n.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "18",
+      "linkto": "libicui18n.so.67.1",
+      "digestSHA512": "BC9oZ1njSDAa8VnjuIEAS1EHTIM2yIHHH/JOhnL+pVaCOBcFrJGv/GAL1uRH0YNakRdOYqk2vs1qHhFtKpmFGw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libicui18n.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "18",
+      "linkto": "libicui18n.so.67.1",
+      "digestSHA512": "BC9oZ1njSDAa8VnjuIEAS1EHTIM2yIHHH/JOhnL+pVaCOBcFrJGv/GAL1uRH0YNakRdOYqk2vs1qHhFtKpmFGw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libicui18n.so.67",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "18",
+      "linkto": "libicui18n.so.67.1",
+      "digestSHA512": "BC9oZ1njSDAa8VnjuIEAS1EHTIM2yIHHH/JOhnL+pVaCOBcFrJGv/GAL1uRH0YNakRdOYqk2vs1qHhFtKpmFGw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libicui18n.so.67",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "18",
+      "linkto": "libicui18n.so.67.1",
+      "digestSHA512": "BC9oZ1njSDAa8VnjuIEAS1EHTIM2yIHHH/JOhnL+pVaCOBcFrJGv/GAL1uRH0YNakRdOYqk2vs1qHhFtKpmFGw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libicuuc.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "16",
+      "linkto": "libicuuc.so.67.1",
+      "digestSHA512": "10vIDSm84kzPsojfvMDe0WM8aVrut8GRbSz81NdJSelsYGKtkQ1xRDpwEdWjB8fiBrnvBrTHhNeHxkBQfWiAiw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libicuuc.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "16",
+      "linkto": "libicuuc.so.67.1",
+      "digestSHA512": "10vIDSm84kzPsojfvMDe0WM8aVrut8GRbSz81NdJSelsYGKtkQ1xRDpwEdWjB8fiBrnvBrTHhNeHxkBQfWiAiw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libicuuc.so.67",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "16",
+      "linkto": "libicuuc.so.67.1",
+      "digestSHA512": "10vIDSm84kzPsojfvMDe0WM8aVrut8GRbSz81NdJSelsYGKtkQ1xRDpwEdWjB8fiBrnvBrTHhNeHxkBQfWiAiw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libicuuc.so.67",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "16",
+      "linkto": "libicuuc.so.67.1",
+      "digestSHA512": "10vIDSm84kzPsojfvMDe0WM8aVrut8GRbSz81NdJSelsYGKtkQ1xRDpwEdWjB8fiBrnvBrTHhNeHxkBQfWiAiw=="
+    }
+  ]
+}

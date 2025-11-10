@@ -1,0 +1,12 @@
+menu "external"
+
+config HB_PKG_EXTERNAL
+    select HB_PKG_STARTUP
+    bool "Build external"
+    default y
+
+config HB_PKG_EXTERNAL_PATH
+    string "Path to external"
+    default "external"
+
+endmenu

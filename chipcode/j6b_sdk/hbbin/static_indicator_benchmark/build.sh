@@ -1,0 +1,42 @@
+#!/bin/bash
+
+# When unexpected situations occur during script execution, exit immediately to avoid errors being ignored and incorrect final results
+set -e
+
+MODULE_CUR_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+MODULE_OUT_DIR=""
+MODULE_TARGET=""
+MODULE_TARGET_DIR=""
+
+if [ x"$OUTPUT_BUILD_DIR" != x"" ]; then
+	MODULE_OUT_DIR=${OUTPUT_BUILD_DIR}${MODULE_CUR_DIR#$HR_TOP_DIR}
+else
+	MODULE_OUT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+fi
+
+if [ x"$TARGET_PRODUCT_DIR" != x"" ]; then
+	MODULE_TARGET_DIR="$TARGET_PRODUCT_DIR/tools"
+else
+	MODULE_TARGET_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/tools"
+fi
+
+mkdir -p $MODULE_OUT_DIR $MODULE_TARGET_DIR
+
+if command -v 7z &> /dev/null; then
+	MODULE_TARGET="$MODULE_OUT_DIR/static_indicator_benchmark_tool.7z"
+	if [ -f $MODULE_TARGET ]; then
+		rm -rf $MODULE_TARGET
+	fi
+    7z a $MODULE_TARGET $MODULE_CUR_DIR/src/*
+elif command -v tar &> /dev/null; then
+	MODULE_TARGET="$MODULE_OUT_DIR/static_indicator_benchmark_tool.tar.gz"
+	if [ -f $MODULE_TARGET ]; then
+		rm -rf $MODULE_TARGET
+	fi
+    tar -czvf $MODULE_TARGET $MODULE_CUR_DIR/src/*
+else
+	echo "7z and tar command not found!"
+	exit 1
+fi
+
+cp $MODULE_TARGET $MODULE_TARGET_DIR

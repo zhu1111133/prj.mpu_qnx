@@ -1,0 +1,35 @@
+config HOBOT_DIAG_FUSA
+       tristate "Hobot diag driver"
+       depends on ARCH_HOBOT
+       default y
+       help
+         Use diag for FUSA
+
+config HOBOT_FCHM_FUSA
+       tristate "Hobot fault collection handle module driver"
+       depends on ARCH_HOBOT
+       default y
+       help
+         Use hobot fault collection handle module for FUSA
+
+config HOBOT_REGMAP_FUSA
+       tristate "hobot regmap support"
+       depends on HOBOT_FCHM
+       default y
+       help
+         If you say yes here, you get support for the regmap about
+         user_sapce STL
+
+config HOBOT_HEART_FUSA
+       tristate "Hobot acore heartbeat module driver"
+       depends on ARCH_HOBOT
+       default y
+       help
+         Use hobot acore heartbeat monitor for FUSA
+
+config HOBOT_UIO_FUSA
+       tristate "Hobot stl uio driver"
+       depends on ARCH_HOBOT
+       default y
+       help
+         Use hobot support for the uio about user_sapce STL

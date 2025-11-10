@@ -1,0 +1,75 @@
+SPI Configuration
+***********************
+
+J6X SPI Interface Description
+--------------------------------------
+
+.. image:: ./media_en/image02_01_en.png
+   :align: center
+   :alt:
+
+
+A schematic of the J6X Acore SPI interface is shown in the figure:
+
+-  J6X Acore supports 2-way SPI, and SPI0, SPI1 can only be SPI Master.
+
+SPI Device Profile Description
+--------------------------------------
+
+.. code:: bash
+
+    /etc/system/config/spi/spi.conf = {
+    # See spi-template.conf or SDP docs for a full description of the configuration fields.
+
+    [globals]
+    verbose=7
+
+    [bus]
+    busno=0
+    name=spi0
+    base=0x2500c000
+    irq=130
+    input_clock=133300000
+    bs=cs_max=2,loopback,dma_rx_chan=2,dma_tx_chan=3
+    dma_attach_opts=typed_mem=sysram
+    dma_thld=8
+
+    [dev]
+    parent_busno=0
+    devno=0
+    name=dev0
+    clock_rate=5000000
+    cpha=1
+    cpol=1
+    bit_order=msb
+    word_width=8
+
+    [bus]
+    busno=1
+    name=spi1
+    base=0x2500d000
+    irq=131
+    input_clock=133300000
+    bs=cs_max=2,loopback,dma_rx_chan=4,dma_tx_chan=5
+    dma_attach_opts=typed_mem=sysram
+    dma_thld=8
+
+    [dev]
+    parent_busno=1
+    devno=0
+    name=dev0
+    clock_rate=5000000
+    cpha=1
+    cpol=1
+    bit_order=msb
+    word_width=8
+
+    }
+
+The DMA configuration items for the J6X SPI are highlighted here
+
+-  dma_rx_chan: The DMA channel used for receiving data when the spi controller is the master is set according to the actual DMA channel allocation of the system.
+
+-  dma_tx_chan: The DMA channel used for sending data when the spi controller is the master is set according to the actual DMA channel allocation of the system.
+
+-  dma_thld: Threshold for whether to start DMA for data transfer when the spi controller is master.

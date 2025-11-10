@@ -1,0 +1,84 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.dhcp/0.0.2.00417T202407041502L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "Z4s5dNVLnpCzMDWNgRr6dNGGgb1PNcxu34oH8Cka/zsYe0ICsX7PmJUrOHNrLQuFpR2hGZGNdUrNAH6huBlvSw==",
+      "size": "1114"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.dhcp/0.0.2.00417T202407041502L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "Hsj4W9Nk/S2JTOfQT9Ftk91LPWASgkSTgf3bRt/JmCYxKw4jXZ3jChjCoOG/eDc+SFFjJRo9jWS5+ZiqGRMpHw==",
+      "size": "278"
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/dhcpcd.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "1288920",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "TTOzvJgOOqC/RyrR8ufN58iBSio8GtmZaDSkd+SO9fezzZnKver91zqGfnHFVvm/RIbFRYQNLFiRGXvkGlw4cg=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/dhcpcd",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "361968",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "VTxbUsFXO091xZFFeXPCp8BAP6d0TIK9JqH/biJSGB9uidNCZDxHCXAF0wFmqgv3Xgup058aMqHTquirtnRWZA==",
+      "buildID": "11a6e975134ce6b52e8ea57cca5f57d9",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/dhcpcd.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "1365272",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ABnXe3q6y/vw0hR5RGO0fVC74pmS2y2MQ+1PHt1a9+qlWL5RxDxYLdcoLrY+uEn0SoqLhQaMVikXWzTjvpFzEQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/dhcpcd",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "367352",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "dBnkUwBWSByIQ88dqSHkRbD5OOA5yuWsMgRd6tCMvFqWOj81HencgNCEYoTLYokNkcom1GWkFjSoShXPtSVBTg==",
+      "buildID": "0d2bfad3a7c6f867987f209931613c87",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/etc/dhcpcd.conf",
+      "size": "1496",
+      "digestSHA512": "7sMScopJJF3rxvTNfqQNz3ALzFwcJVvdbZ3xr8KHSqS5yyM92V1vDM6OfkVNlFIaIFPjcXWprDcmPi7nvJZRmw==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/sbin/dhcpcd-run-hooks",
+      "size": "8199",
+      "digestSHA512": "ezQjhtLu4j4DQFN+ALvLIbvD/fqVQxGtZHO4ZkcYkUTN57vlrjyQShZ7jrj15CfHd9DutXbYhTZloFbHyWSzhw==",
+      "runtime": "true"
+    },
+    {
+      "name": "target/qnx/sbin/dhcpcd-hooks/20-resolv.conf",
+      "size": "6164",
+      "digestSHA512": "TaAEJhbbfPhR05vdW5aUpvLSSn3JzWZLOIWGPZjXCQiVxn/Tuw9iPuztDMY2EzpzLIK2v/C+r9NrT0ibODueZA==",
+      "runtime": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.dhcp/0.0.2.00417T202407041502L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6560",
+      "digestSHA512": "NAIlwyDKKOeD1wZr+sjwVsU0a+wUjFrsgvzRzWmMjpufrIGkxAp9s9FvJhx7QHm1tooDYcq4kSqRmrj2o+HtzQ=="
+    }
+  ]
+}

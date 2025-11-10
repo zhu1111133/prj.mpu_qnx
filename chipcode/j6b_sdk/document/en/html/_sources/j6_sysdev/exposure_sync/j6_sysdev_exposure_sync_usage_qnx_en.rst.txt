@@ -1,0 +1,277 @@
+.. _LPWM_usage:
+
+LPWM usage
+======================================
+
+hardware architecture
+---------------------------
+
+.. image:: media_en/lpwmarch_j6b.png
+
+Software Description
+---------------------------
+
+software architecture
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media_en/softarch.png
+
+The overall software architecture is divided into hardware layer, driver layer and user layer.
+
+- Hardware layer: LPWM IP;
+
+- Driver layer: realizes the registration and operation of LPWM devices, including setting LPWM attribute values, dynamic configuration, turning on and off, etc;
+
+- User layer: the user layer app calls the VPF framework interface, which in turn calls the VPF driver interface, the VIN NODE driver interface and finally the LPWM driver interface.
+
+
+source code location
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+LPWM has only driver layer code, no user layer code, and is uniformly scheduled by the VIN interface.
+
+.. code-block:: bash
+
+    hobot-drivers/camsys/lpwm_j6/hobot_lpwm_dev.c   #Driver Framework
+    hobot-drivers/camsys/lpwm_j6/hobot_lpwm_ops.c   #LPW MDriver Interface Implementation
+    hobot-drivers/camsys/lpwm_j6/hobot_lpwm_reg.c   #LPWM register access
+
+DTS
+~~~~~~~~~~~~~~~~~~
+
+LPWM dts location
+^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: bash
+
+    hbbin/qnx-dts/hobot-j6b-camsys.dtsi
+    
+This device tree is applied to different types of board ends, and the actual configuration of the board ends is distinguished by sub-device trees such as hobot-j6b-evm-onebox.dtsi and so on.
+
+LPWM dts configuration
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: bash
+
+    lpwm0: lpwm0@24062000 {
+        compatible = "hobot,hobot-lpwm";
+        reg = <0 0x24062000 0 0x1000>;
+        pinctrl-names = "default";
+        pinctrl-0 = <&cam_lpwm0>;
+        // clocks = <&peri_cmm0 4>;
+        // clock-names = "lpwm_clk";
+        // resets = <&rst_peri 0x8 8>;
+        // reset-names = "rst_lpwm0";
+        interrupt-parent = <&gic>;
+        interrupts = <GIC_SPI CAMERASYS_LPWM_INTR_0 CAMERASYS_LPWM_INTR_0_TRIG_TYPE>;
+        offset = <1 1 1 1>;
+        trigger-source = <4>;
+        channel = <1 1 1 1>;
+        // fusa-cfg = <&peri_sys>;
+        // fusa-erm = <&peri_erm>;
+        status = "okay";
+    };
+
+LPWM dts configuration instructions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+channel: indicates the channel connection of the LPWM, the default 4 channel attributes are all 1, indicating that 4 channels are valid, in fact, there are different types of boards, the difference is made by the board camsys dtsi to distinguish.
+
+.. code-block:: bash
+
+    J6B-EVM-ONEBOX
+    &lpwm0 {
+            channel = <1 1 0 0>;
+    };
+
+.. _LPWM_JSON_conf:
+
+LPWM User Layer JSON Configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The user-level LPWM-related software content is embodied in lpwm.json, which is referenced by the vpm_config.json of each case, which has the following contents:
+
+.. code-block:: bash
+
+    {
+        "lpwm_chn0": {
+            "trigger_source": 10,
+            "trigger_mode": 1,
+            "period": 40000,
+            "offset": 0,
+            "duty_time": 100,
+            "threshold": 0,
+            "adjust_step": 0
+        },
+        "lpwm_chn1": {
+            "trigger_source": 10,
+            "trigger_mode": 1,
+            "period": 80000,
+            "offset": 0,
+            "duty_time": 100,
+            "threshold": 0,
+            "adjust_step": 0
+        },
+        "lpwm_chn2": {
+            "trigger_source": 10,
+            "trigger_mode": 1,
+            "period": 80000,
+            "offset": 0,
+            "duty_time": 100,
+            "threshold": 0,
+            "adjust_step": 0
+        },
+        "lpwm_chn3": {
+            "trigger_source": 10,
+            "trigger_mode": 1,
+            "period": 80000,
+            "offset": 0,
+            "duty_time": 100,
+            "threshold": 0,
+            "adjust_step": 0
+        }
+    }
+
+JSON parameter description
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- trigger_mode [0, 1]: LPWM trigger mode, 0 is internal trigger, 1 is external trigger.
+- trigger_source [0, 10]: LPWM trigger source, the use of external trigger source need to set trigger_mode to 1. Currently mainly use 0 and 10(Depends on the hardware design), trigger period for 1s and 400ms respectively.
+
+============================== =======================================
+trigger_source                  Corresponding trigger source
+============================== =======================================
+ 0                              aon_rtc_pps
+ 1                              reserved
+ 2                              pps0
+ 3                              reserved
+ 4                              pps1
+ 5                              reserved
+ 6                              reserved
+ 7                              reserved
+ 8                              acore_eth0_pps
+ 9                              acore_eth1_pps
+ 10                             mcu_eth_pps
+============================== =======================================
+
+- period [2, 1000000)us：LPWM square wave period.
+- offset [0, 1000000 | period)us：LPWM offset time of the first waveform in each trigger cycle.
+- duty_time [0, 4096 | period)us：The effective level time of the LPWM trigger waveform.
+- threshold [0, 65535]us：Slow Synchronization Function Threshold.
+- adjust_step [0, 15]：Adjustment time for each = 2^adjust_step。
+
+Description of configuration calculations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+period/offset/duty_time
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+When LPWM receives a trigger signal, it first performs an offset time shift, and then outputs a continuous square wave, the period and the effective leveling time are obtained from the configuration, and when the next trigger signal arrives, it repeats the offset and the wave.
+For example, if the trigger source is PPS, common scenario is to access a 30fps sensor, the period should be set to 1s/fps = 33333us. 999,990us have passed after 30 frames of the sensor, there will be a 10us gap with the next PPS trigger, so the offset should be set to 10us.
+So offset should be set to 10us (at least 10us, at most period - duty_time us, otherwise lpwm will send 31 square waves in 1s). In some cases, the PPS will fall in the high level area, if the slow synchronization function is turned off or the slow
+synchronization is successful, it needs to go through the high point flat area to enter the next trigger cycle, i.e. recalculate the offset, at this time, there may be a trigger cycle in which the LPWM waveforms do not reach the expected number, resulting in a lower frame rate of the sensor under exposure synchronization.
+The offset can be increased appropriately to ensure that the PPS must fall in the low level region every time and output the expected waveform.
+
+.. code-block:: bash
+
+    #Quick formula calculations:
+    Period = 1000000 / fps
+    Offset = 1000000 - Period * fps
+
+.. image:: media_en/case.png
+
+threshold/adjust_step
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Possible situation: the pulse signal is not received for a long time, for the scene that requires offset calibration, the lpwm output square wave can not be calibrated, at this time, when a trigger signal is received again, ip, if forced to follow the new trigger signal output, will have an unpredictable phase difference with the previous lpwm output wave.
+If ip is forced to output according to the new trigger signal, there will be an unpredictable phase difference with the previous lpwm output wave, and some sensors (sony) will react to this situation with the phenomenon of hang, resulting in abnormal output.
+Solution: Add threshold register and sync mechanism.
+J6X added sync mechanism:
+When a new PPS signal arrives, the time difference diff between it and the previous pulse signal is calculated and the following calculation is performed:
+
+.. code-block:: bash
+
+    val = |diff+offset-period|
+    val > threshold          ——>         PPS SYNC fail
+    val <= threshold         ——>         PPS SYNC success
+
+.. image:: media_en/diff.png
+
+After pps sync fails it adjusts period to period ± adjust_time (2^adjust_step) based on the calculated jitter and calculates that it will take n periods to be able to sync successfully, and readjusts the period to period after successful sync.
+The possible scenarios are listed below:
+
+.. image:: media_en/slowsync_1.png
+
+.. image:: media_en/slowsync_2.png
+
+.. image:: media_en/slowsync_3.png
+
+The slow synchronization feature can be turned off, at which point it will sync successfully in any case.
+
+.. _LPWM_Recommended_Configurations:
+
+Recommended Configurations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+LPWM itself has no precision error, the reason why the frame rate does not reach the expected value under the synchronization condition is the pps error, LPWM is in Acore, the clock is from 26M crystal, MCU_PHC is from 40M crystal, RTC is from 32.768K crystal, the three crystal frequencies are different, which will cause a large frequency error, so it is better to use the same crystal.
+The frequency of the three crystals are different, which will cause a large frequency error, so it is best to use the same crystal. The actual use needs to ensure that the pps stability falls in the low level region, so you need to appropriately adjust the offset, there are the following precautions and give the recommended configuration.
+
+- acore eth pps error minimized.
+- Full scene 25/30fps, acore eth pps is preferred.
+- Mixed scene 12.5/25fps, need to set pps period to 400ms to fulfill the usage requirement.
+
+- The rest of the mixed scenarios such as 10/30fps, non-fractional values, prioritize the use of acore eth pps.
+
+============ ================== ============== =========== ======== ==============
+scenarios     trigger_source     trigger_mode   duty_time   offset   period
+============ ================== ============== =========== ======== ==============
+ 30fps        8(eth0)/9(eth1)    1              100         11       33333
+ 25fps        8(eth0)/9(eth1)    1              100         11       40000
+ 12.5/25fps   8(eth0)/9(eth1)    1              100         11       80000/40000
+ 30/10fps     8(eth0)/9(eth1)    1              100         11       33333/100000
+============ ================== ============== =========== ======== ==============
+
+.. _LPWM_trigger_time:
+
+LPWM trigger time
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+When enabling the RTC function of the MCU, the CIM hardware will automatically latch the timestamp corresponding to the LPWM trigger signal, and the software will synchronize this time with global_time and provide it to the user. When the Sensor is working in exposure synchronization mode, this timestamp represents the time when the Sensor triggers the start of exposure.
+
+
+When the Sensor is working in the state of synchronized or unsynchronized, at this time, the Sensor exposure start time has nothing to do with the LPWM signal, i.e., there is no correlation between the Frame start(tv) of the CIM and the time of the LPWM trigger(trig_tv), and at this time, this value is of no reference value and no need to pay attention to it.
+
+
+LPWM debug
+~~~~~~~~~~~~~~~~~~
+
+J6X LPWM will be called by the camsys framework, through the VIN NODE module to register the corresponding interface, sysfs attribute node is mainly print some information debug use. The purpose of this chapter is to introduce exposure synchronization-related content, so this subsection only introduces camsys-related LPWM sys node information.
+
+The LPWM sys node is shown in the figure, and the debug information includes lpwm_config_info, lpwm_interrupt, trigger_source.
+
+.. code-block:: text
+
+    root@hobot:/# ls /sys/devices/platform/soc/lpwm0/
+    lpwm_config_info    lpwm_interrupt      trigger_source
+
+
+- lpwm_config_info：The basic information of the 4 channels of LPWM currently used can be viewed by cat lpwm_config_info.
+
+.. image:: media_en/info_qnx.png
+
+- lpwm_interrupt：You can check whether the current LPWM interrupt is enabled or not by cat lpwm_interrupt, and you can turn on or off the LPWM interrupt in the following ways.
+
+.. code-block:: bash
+
+    echo 1 > /sys/devices/platform/soc/lpwm0/lpwm_interrupt #turn on LPWM0 interrupt
+    echo 0 > /sys/devices/platform/soc/lpwm0/lpwm_interrupt #turn off LPWM0 interrupt
+
+.. image:: media_en/inter_qnx.png
+
+- trigger_source：The trigger_source supported by LPWM can be viewed by cat trigger_source, and the trigger_source of LPWM can be changed as follows.
+
+.. code-block:: bash
+
+    echo x > /sys/devices/platform/soc/lpwm0/trigger_source #x means trigger_source，range is [0 - 10]
+
+.. image:: media_en/source_qnx.png

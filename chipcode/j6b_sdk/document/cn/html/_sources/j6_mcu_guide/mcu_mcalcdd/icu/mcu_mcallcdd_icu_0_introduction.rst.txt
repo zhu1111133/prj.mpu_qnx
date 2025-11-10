@@ -1,0 +1,103 @@
+简介
+=====================================================================
+本用户文档旨在提供Icu驱动的相关信息，包括功能、配置参数、API以及集成指导。
+
+Icu驱动依据AUTOSAR标准实现，适用于地平线J6X芯片。
+
+范围
+---------------------------------------------------------------------
+本文档主要阐述下述Icu实现相关的内容：
+
+- 与Icu相关的J6X芯片外设。
+- Icu驱动的文件结构。
+- Icu驱动参数的配置。
+- Icu驱动的API说明。
+- 集成指导。
+
+缩略词
+---------------------------------------------------------------------
+
++-----------------------------------+-----------------------------------+
+| **Abbreviation / Acronym:**       | **Description:**                  |
++===================================+===================================+
+| Active Time                       | This depends on the starting edge |
+|                                   | of the signal to be captured.     |
+|                                   |                                   |
+|                                   | . Start edge = falling edge =>    |
+|                                   | Active Time = Low Time            |
+|                                   |                                   |
+|                                   | . Start edge = rising edge =>     |
+|                                   | Active Time = High Time           |
+|                                   |                                   |
+|                                   | . Start edge = both edges =>      |
+|                                   | Active Time = High Time (if       |
+|                                   | rising edge occurs initially)     |
+|                                   |                                   |
+|                                   | . Start edge = both edges =>      |
+|                                   | Active Time = Low Time (if        |
+|                                   | falling edge occurs initially)    |
++-----------------------------------+-----------------------------------+
+| DEM                               | Diagnostic Event Manager          |
++-----------------------------------+-----------------------------------+
+| DET                               | Default Error Tracer              |
++-----------------------------------+-----------------------------------+
+| EcuM                              | ECU State Manager                 |
++-----------------------------------+-----------------------------------+
+| Enumeration                       | This can be in “C” programming    |
+|                                   | language an enum or a #define.    |
++-----------------------------------+-----------------------------------+
+| ICU                               | Input Capture Unit (not Intensive |
+|                                   | Care Unit)                        |
++-----------------------------------+-----------------------------------+
+| ICU Channel                       | Represents a logical ICU entity   |
+|                                   | bound to one input signal and the |
+|                                   | hardware resources for the        |
+|                                   | configured measurement mode.      |
++-----------------------------------+-----------------------------------+
+| ICU State                         | Logical input state of an ICU     |
+|                                   | Channel.                          |
+|                                   |                                   |
+|                                   | It can be ICU_ACTIVE or ICU_IDLE. |
++-----------------------------------+-----------------------------------+
+| ICU_ACTIVE                        | Input state of an ICU Channel, an |
+|                                   | activation edge has been          |
+|                                   | detected.                         |
++-----------------------------------+-----------------------------------+
+| ICU_IDLE                          | Input state of an ICU Channel, no |
+|                                   | activation edge has been          |
+|                                   |                                   |
+|                                   | detected since the last call of   |
+|                                   | Icu_GetInputState() or            |
+|                                   | Icu_Init().                       |
++-----------------------------------+-----------------------------------+
+| Symbolic name for a channel       | A symbolic name is a substitution |
+|                                   | of a handle with a name.          |
+|                                   |                                   |
+|                                   | With this handle each channel and |
+|                                   | its related properties can be     |
+|                                   | found within the configuration    |
+|                                   | structure.                        |
+|                                   |                                   |
+|                                   | In “C” programming language this  |
+|                                   | can be realized e.g. by #defines  |
+|                                   | and enums.                        |
++-----------------------------------+-----------------------------------+
+
+引用
+---------------------------------------------------------------------
++------+----------------------------------+--------+
+| 序号 |               名称               |  版本  |
++======+==================================+========+
+| 1    | List of Basic Software Modules   | R4.4.0 |
+|      | AUTOSAR_TR_BSWModuleList.pdf     |        |
++------+----------------------------------+--------+
+| 2    | Specification of Port Driver,    | R4.4.0 |
+|      |                                  |        |
+|      | AUTOSAR_SWS_IcuDriver.pdf        |        |
++------+----------------------------------+--------+
+| 3    | Specification of Standard Types, | R4.4.0 |
+|      |                                  |        |
+|      | AUTOSAR_SWS_StandardTypes.pdf    |        |
++------+----------------------------------+--------+
+
+

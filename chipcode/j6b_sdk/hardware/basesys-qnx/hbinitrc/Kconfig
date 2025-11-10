@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Hobot remoteproc drivers
+#
+
+comment "hbinitrc Drivers"
+
+menu "hbinitrc"
+
+config HB_PKG_HBINITRC
+    depends on HB_COMP_HARDWARE
+    select HB_PKG_LIBMISCFS
+    select HB_PKG_LIBOF
+    select HB_PKG_LIBFUSA
+    bool "Build hb_systemd Driver"
+    default y
+
+config HB_PKG_HBINITRC_PATH
+    depends on HB_PKG_HBINITRC
+    string "Path to hb_systemd Drivers"
+    default "hardware/basesys-qnx/hbinitrc"
+
+endmenu

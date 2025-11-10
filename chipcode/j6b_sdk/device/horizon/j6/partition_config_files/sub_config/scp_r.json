@@ -1,0 +1,16 @@
+{
+	"scp_recovery": {
+		"components":[],
+		"post_cmd":[
+			"cp ${PRODUCT_IMAGE_DIR}/scp.img ${PRODUCT_IMAGE_DIR}/recovery_img/scp_r.img"
+		],
+		"depends": ["scp_a"],
+		"medium": "nor",
+		"fs_type": null,
+		"load_addr": "0x0CD40000",
+		"entry_addr": "0x0CD40000",
+		"part_type": "PERMANENT",
+		"magic": "HSCP",
+		"size": "512k"
+	}
+}

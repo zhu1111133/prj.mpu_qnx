@@ -1,0 +1,589 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.fonts.engine/0.0.1.00020T202311191218L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "ykXzYCDNCoSE8yxD9ztRCYkpgDbqCXM6DlEad1cXJ89cFFmd7MInIvyzejkZeqSSjZsMJnUwfdDr+EqOt2r+gA==",
+      "size": "1507"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.fonts.engine/0.0.1.00020T202311191218L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "JPpUxntpF9xduJN/UQEWiFN2gKVTSpYDabH8pEzhN3ApjBSOJtW32gwFEc+WhTJIZ0M45C8HorIqtr7w/QSsew==",
+      "size": "3848"
+    },
+    {
+      "name": "target/qnx/aarch64le/bin/fc-cache.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "42072",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "3lZPGF2cP2ryjopYUB3nMr/M/AsSH49IVP0R0Z+6576QQJ/HupZOrr9wQiM13yTmEFczKRK2mBptP7xD+XIKdw==",
+      "buildID": "c9ee839907fd51c8eb2b7c38c18c7756",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/bin/fc-cache",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "19728",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "+B+68B3DrQpO4inE+odI95gGYOgQFYTV0zpXM2v3cWQhcOYAlMMEmuy6ekGgOxyTIvrUs3IK8YEAPoHcCR/e+Q==",
+      "buildID": "c9ee839907fd51c8eb2b7c38c18c7756",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libfontconfig.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "1056720",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "5qb/1wnJvBiWJ0zYYbwqCTnd43GfVXJB8ttAKnsoyQ7vKsP4NdBG2nrOVZIN4kItS/nS2G0AKltPKZUFJ/zfOw==",
+      "buildID": "33869c8cf88474ccba57c57d248bcc1c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libfontconfig.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "327504",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "kwBHxKObL/AEnUR2ZsMikjYvZbbwl6eQh6dI1CH8miVQM9Wla6dH4hjKqgEt5/5n+UY2GdF3uyZLjvsUsMoskg==",
+      "buildID": "33869c8cf88474ccba57c57d248bcc1c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libfreetype.so.24.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "3373376",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "tdfRuKk4UwL9TK5xlvm3HvJUUw80Dhz5jGW2Xo+w3E5hO/HIz+0MXgCv0Noztce1C9lDgwVqyBYY4BhjbhFgzA==",
+      "buildID": "64af64dced039426221ec54be8ef0369",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libfreetype.so.24",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "727744",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "cbc9e0kiOmVzWUJvwSI3GG3JxyCIT8W+Djp/QeIIFGQ1FYfUHbrG+EbpzKILv8WNQTQkagjKv6oOTXwqcZCeAw==",
+      "buildID": "64af64dced039426221ec54be8ef0369",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/etc/fontconfig/fonts.conf",
+      "runtime": "true",
+      "size": "2300",
+      "digestSHA512": "8/16BPYLFXvu+8MPD2XYjpCOHB26TmP4gknD/fM15wpJ4GE8ORf1zPl2sUxG3GJNZzvnEST7pqHAA39OAwY2Kw=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/ft2build.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "1228",
+      "digestSHA512": "gPI6lfVmNycbDy8gI3Kp0hYKG6vipxt1Z4gFWCTzWn9zWZC4UeC07fggMeq7EOMvldTNtv+X3zGG9VS0PQ/rYw=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftcid.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "4266",
+      "digestSHA512": "9IA22Y0IDg0kyKuDxLyx+uKO47mT676i0iBIRrvTM30AoXNrxD8o4/fhKAXl/MykqIkNrjL6M7H9vrjvgtMrkQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftgxval.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "10871",
+      "digestSHA512": "0gb3PdgX2O+8mjlTKas+lNYTigQQN8BL1R2MS4GUt4w0Cc5ijMdJwIPndQqgz5wOafywrBNrCXrd55BPU1MavQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/fttrigon.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "7658",
+      "digestSHA512": "mCz505M+Ci5XJ94qVK6OH1iSCDo0Pq6E85k3R+Db39kNLsBlf7h+XqW1KLtx9c9TP149yhthggrvQ5KB17pZJA=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftmac.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "8015",
+      "digestSHA512": "mqDGtfrl4lX7BeTYgf9W+VbAnKjFJv8i9fPTKlHyjIlH/X19Jmi5xkIGGbmon1Eesb+kbSxMXKH+yb03W5sxIg=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftgasp.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "4383",
+      "digestSHA512": "Wo9kLbApju1BGEi75h7ul7o+S2I20VgtqBv2GlfvdYw8aeNn+x+zUe9NBqDX3ytuD+NBucLuPgllpktNDw9vhg=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftrender.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "6872",
+      "digestSHA512": "SeqAdelB0NTLm3FrdXEWB+89SShXZqbr1zn437F/B0CRDuyEE7nCFH4RbgtdXMxjJhn0QkTwsnN0qxsPeofioQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftsnames.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "7977",
+      "digestSHA512": "xTpHfDN94orYgOpr9E7pRIhOQFYy5ESKszkmZWu9MlPmjuOgxYZOvYxwnu4HWOTWqM1VdNLjsOiwhJXATN6BFw=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftsizes.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "4534",
+      "digestSHA512": "ka1wNK5pqpkZGQ4rn1offG0Yi1GLmcnc/ADhT9H7qF2sHznnOLHbijkS8D/v4J1cITM0saDHvz9L6luUffSf5w=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftmm.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "22574",
+      "digestSHA512": "z9um0tvA1/wzskL3iuQu2TTpDlQ1w477iqExmQZjSC1PUlBCob6YILRSa9XM5PyOav2NVae648swj6w+nplTOg=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/config/ftmodule.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "1106",
+      "digestSHA512": "OUhs4Jvz7aoQvNB5iN+5BVDgLzwxv9AesGkOVzjyvOgdfN4DjMdrFAdLyXwiKG5zCt37Gcupi38N7lD3f5Npbw=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/config/public-macros.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "4466",
+      "digestSHA512": "cJWWObxy9DSW7uYSWXue8fMtxXQMDH4nTDCmLGU5nN9OY99oBKAtuZtiXeqSU4Qp6YAG0OA1eoogDPgnIBhNYw=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/config/ftheader.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "24173",
+      "digestSHA512": "Pvxru6my6NMXnF/F7l+Uv4OX7RvBMcJ6Fp32Owbx/tq1RTIimC2WJMhaOxL8BNpNOhkbUNyFTYftOrDj37TFTA=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/config/mac-support.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "1854",
+      "digestSHA512": "rKBYRE92cLdHn8caKYeak8q+evwwpHUge0XmvuE2+RXG0twetaqZ3NyO6YX0FD1lLAZzV4w0oF1Zy64RTjoylg=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/config/integer-types.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "7331",
+      "digestSHA512": "atq1Qng2jG15GtxHyYox8q9tb5FRp0VbXgCtNwWReTlsXy3EZDXgIDte1jjGzpYGiewoggNWGQ96Mu5A6yWwgw=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/config/ftoption.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "40561",
+      "digestSHA512": "MRI75Oamu9Ot1Wnv5mqilBflq5xMTswiQDL5Wm79q65go1WhI5IOYJpQey16yttJgw9XZT0YpmayuEBraxRRlw=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/config/ftconfig.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "1666",
+      "digestSHA512": "vY9ont1UUJy2ARnAyzrUb8d1xlLC8s9WJWUU8MOD0+o4pygOhvgYdcArqh5WZxVhWV0G2TAeti06qHGsakMVlA=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/config/ftstdlib.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "4822",
+      "digestSHA512": "GWl42eD6Bz6CJ9eQuz3Cs6P280YypLc9Aa0aO+qgE5f6s8hEeDtzV93OZN3CZaJeEBJE1Mvj6z80unlXIeaI6g=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ttnameid.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "59016",
+      "digestSHA512": "enlkuuTbyb3edMrcHjSXX/GGJgy2gnY786NjGiBoIH+k6Vkx1595P9kH0zIPdY4uSx1c0M1nG4h/4BVwRq2NHw=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftlogging.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "4377",
+      "digestSHA512": "5CbnbWjmbcWsuhQb33BR/ehXp6XtZEV8Q/jnkkyu0xNM5EgjSZ+QbDaNgNgmXT7JDVPGyAcPU/MeedZjGNNOqA=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftfntfmt.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "2460",
+      "digestSHA512": "Hcdca6gKl0Z5ynXMMeX9fv0K/j5PS20j44Ltecxu96IU4FaiKd8N+LbhdsB7uYZDa9HdtBs0ARbW+WM8OW4DAA=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftdriver.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "49582",
+      "digestSHA512": "LyD3i9VHI4VefxG6+1g3sqDf88Kc62paMkGbKQOc1HbZ7BuvoBhE/qGGRJpyGnVW1WGmpCkqUFE8LOVSw6lueg=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftotval.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "5592",
+      "digestSHA512": "MfOqo3n+H7XjdnxyjfzTO+HeIB2JoEHjR9LXKfLeoEy8Li3HiHOLGY8u/u10CAce+007fq2hvInoMQfiwFzlXA=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftchapters.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "2835",
+      "digestSHA512": "uNL5H0yRyjZ/B4GNvUsRB1FVIhWyUtQP4nctAPExHnHfT0jfd/8mI/utOrdCf6ud6bWJhRMcgSFbDlxrYuOIYw=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/tttables.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "25478",
+      "digestSHA512": "whNGFts/X/pOgsa9DjhRURzhrtgjIyEfSRDxRm4aaw70M6BgoUbeiE60zS3unv3Q1NzvoOTL5xI1ISnGcJihqg=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/fterrdef.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "12560",
+      "digestSHA512": "nlkhmNgPs7T24xyYQ7fn0RqrzXX7meen+QebxSF5OVb6C+J8CDXA1ShW6YNFIAfhxDY0OjMzNGJxTWKxhhRSjg=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftmodapi.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "22791",
+      "digestSHA512": "7SL/uCtJzjEbrNuaUHWzgWPyMQ10FN/difvpjyhcZ5mAIiBVF1VIkaIA204sPAEKvfggYr9bNjE1wrVmXUEm/A=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftbzip2.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "3032",
+      "digestSHA512": "/+6xXfrhzkUIBiVWMp1USntyBhIys8j0QpyqDAUUEG0lYDqv52rrKZkebe992Qxc53QbEDx5H8qcRBCm3Mg0kw=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftlzw.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "3012",
+      "digestSHA512": "tFOH/TTyBSGNbyG7MNp/hYqvI+59zBCDGq8CFqVqyKe3RHjmbd3oOXnqXEkiniLaZptCS3vqI6w5T+kjui6MnQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/fterrors.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "9547",
+      "digestSHA512": "PZqjSUvwI9FzhLAvQ6wRcH8z8VtSbSAe/f6BuqvWp3TqRFKQQb0ySkOrbLZ5DsTG+oW20Vhg9vXunTgvO77RMw=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftincrem.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "10943",
+      "digestSHA512": "JSXNB6I+I0cNyQwW4g1ynNFqm7BGOXDukZbNGAQv82WK9505IfEbwAsJNhw8+U5fmwbpx6dSab6omYdnyyPXnw=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftimage.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "41824",
+      "digestSHA512": "Ip0CFB4clARETusl1QvwZUOzn9ldXlhsv2FPJW6C6nQwPKq8XfilZOcC/VrGWGHkZ5hTKGRhYH8c/rKe0BjdhQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftmoderr.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "6922",
+      "digestSHA512": "dkyRkAeVlddoeKNwy/PrnfPEcEmrtriGnVLeIA0JSNbuGJL5koOszZL6OKu9ZBYGyYp+JeUI85lBfBqDoVistg=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftlist.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "7345",
+      "digestSHA512": "R5ooa2h1CB93l3NCSJgpRlQRxa92nZNKAPRX8Hb5hOaOeX1Sap/lcG9WvLs18/WrTcHlahXSKHzydC5pw0yNCA=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftstroke.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "22020",
+      "digestSHA512": "wT82ugipj2glx2ntGZTDYNntpsHoQ7iOyMyOiNaLGtMs9uBWcpjDltEyW9TpD024bWrNaW5jNHB9oGye5sWv1w=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftpfr.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "5154",
+      "digestSHA512": "SnNHyKUikGY5B50BTAtkw9GqrEiW6hRRJY9pg7iIp5pt2ezRRqwE3nVCTu4UYFa25wnROQ+CdyJ3mCkMUbEzDA=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftbdf.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "5566",
+      "digestSHA512": "M8WX7X9FyZianiG3raK1hph5cTy33DJtqOMoH7VIrhg54fJo39ckz4GhAiwIwnDo51b7tQtNoC6UI/TZi5M7Gg=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftsystem.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "9070",
+      "digestSHA512": "ddHSJyq5FXsLcrtojczIMdIq2+2kNi5xv7RSUhlmpVsqL5+nXH2LQfjWsiI8AJUsdUB7tXVo1j/GrKt30ODjiQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/freetype.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "172600",
+      "digestSHA512": "/Mr0y5ov5VfPMh4y7Yg+DP/ozUC5X11WSb7QqcIJeA/u2XenXqmgy4tGpp3JsCNpKXY52YTtW8zRJfbN6+itzw=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftcolor.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "54576",
+      "digestSHA512": "6kSBYfhEH1BFPzlmDgOFvs+zBFcr2SFVDRdrx7IsoP2pTzm9I+wjkPq5ZQisa5tPAN2CqwaKWtUvMASj5G/MHQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftbbox.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "2883",
+      "digestSHA512": "6TLDPYOTJoqFPJYC4hUfSVTZPNKpKcy6l/S6uGbvtIxEVtFII8D1SfKKQAm+vMvmJKNE8oPx1G/G6LzGRY7/Yg=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftparams.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "6288",
+      "digestSHA512": "5dPBAsTOrmKr81PDXGPcsKv4r2uKTjm1jA28uN5yTr3lkXfblz++My2LOLP0fwzpwQqmEO82SPRomBc8NEpDVQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/t1tables.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "23435",
+      "digestSHA512": "YRc5uTxti6E7bqCCeUnRLoStef2LmNib9K2Tl5KCRxzBRGQcN49lZ73Vc/ZROo3Ycr/78rh7oftgnRbGuTBkvQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/tttags.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "5390",
+      "digestSHA512": "A7mq+jLVajgwKAKGrVW7acJaNjdRSiER6gdR8X7y7en8UVsqq7UdeBrs5mrNgGqn52/FwxeQ2jfqfzOD0jkt8g=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftglyph.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "21162",
+      "digestSHA512": "4QueCOkC68jHamOkw01FEIPdQARM5tqaArRarpUtPMG+ZkZlmi8MB06OQdMIcG5BVMVi3/9U6+wQXhtkeq7W0g=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftoutln.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "17648",
+      "digestSHA512": "VW9SHO+An2RVPbcU+cab8aNTihcugnp5QTjPnAnTUV+u097OURoYfAydXy9WvX7fqDsylTdr2WyA/5iGnuByzQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftsynth.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "3608",
+      "digestSHA512": "QTL6wgLJkptwGsi7RU+iB640ekdqNCPa7upW5Ux8VN1alCd0WXOSiUelLRXMm/J69b07cxaUjJt6TXTzY7tSSw=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftlcdfil.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "11997",
+      "digestSHA512": "nmLPz2mrmqjnHNPE1hxsUu1ga6nPnnhGKB8aXHXD8fN8+WfUp07HGD1SQcXcX8YMObnX4VDlT+q9YpYBxfaSlQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftwinfnt.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "8212",
+      "digestSHA512": "9rIOTmwRmfxCitp+aLP37SO+kCHpz8yEK8kT5KwXuNf6q77REKSSISJ7HDcWAIMfyAoCs1t9p8znmiAkbGP0qw=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/fttypes.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "14795",
+      "digestSHA512": "7VQJUNiBT1MMnlntNTnL1fWew0deewqdKqLF4PG2IdUK6MsmVve9BacM+auKa6McBek56pwwVeVyj6WS6O6OEA=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftcache.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "34108",
+      "digestSHA512": "9hGXeS4we62T9KWjm1B5nzSjMbY6ej5+QomRKsMLaCQdxYLwQimlfqDS4Hkyz+s0fUvxe4nRDnBGmjFaebNz3g=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/otsvg.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "10696",
+      "digestSHA512": "BE1U1F7KCKJWJVGFdabgDlJCO8DfDRIPWu0pNUld9ebDU0K542HFDBB3lsacWlSzgiCg42HTil4tCw18WDK96Q=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftbitmap.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "9298",
+      "digestSHA512": "aDxT9PZ1BfTLGoQF/5BgJIskfpbq4KfpY4kuS14cZF5V70hf14UFJXmpVZVNUm18XpCa2zE4t4ffcIlDKZf6UQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftadvanc.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "5717",
+      "digestSHA512": "KJROFOumXXhjhoVGcc+PkrIaqFsmUFKAD4L2voVM2EaQbcSFAC8No5Otc/sk8bvup3lUEn62TG7rEmBUgnpypA=="
+    },
+    {
+      "name": "target/qnx/usr/include/freetype2/freetype/ftgzip.h",
+      "originalHostPath": "target/qnx/usr/include/freetype2/",
+      "runtime": "true",
+      "size": "4456",
+      "digestSHA512": "tnvsaFen/2lRDAAt3fLiZ6bQEDAxQhIIC2EOnt9ziFHfnqcDdJwVMNNx7MBZgUvJVyQutfRAKWespt/4nHv8iQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/fontconfig/fcfreetype.h",
+      "runtime": "true",
+      "size": "2198",
+      "digestSHA512": "qq/D/9VCzPVT9y4o495SefzBNaab6fMSyc77oqWq7Edpq4lgHwdYNZ/0CIuic3CBvKfuXBNgz89cjrxuezrdpg=="
+    },
+    {
+      "name": "target/qnx/usr/include/fontconfig/fcprivate.h",
+      "runtime": "true",
+      "size": "4491",
+      "digestSHA512": "4YMc94Ju/CGL3alOLbplo50NC+4dLGkrnW8XySQCQxmizgab833d5kYaTt2OUvPwXEZ32L52kETfnM54UiV+4w=="
+    },
+    {
+      "name": "target/qnx/usr/include/fontconfig/fontconfig.h",
+      "runtime": "true",
+      "size": "26687",
+      "digestSHA512": "55XS32FjuqYGvp+u8YQx90f9JdDvJN9Nz2VOU7gnn15zZ/ljlPP+KxR2iSgpydZsNqJ3rljOOsT3ZTRbAYNm3A=="
+    },
+    {
+      "name": "target/qnx/x86_64/bin/fc-cache.sym",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "41768",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "1qTZN+HWDJpIZCNCJAwVjYIwg5a0Jbfze/7H84KbeM1byOI5ktm6727D5VFPQwQjoVDsm9+KVjFXJQtzJaiuqA==",
+      "buildID": "ced98cf7b599ba89f93eb6285258147b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/bin/fc-cache",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "18704",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "pB+UtGJ4zcLDefgnWkgtnpPi2UA9g5VoB1W7sgJe1nPp44hUX0rMg+zT22trCP8Ebae2smljumgkpaOFUwjQjQ==",
+      "buildID": "ced98cf7b599ba89f93eb6285258147b",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libfontconfig.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "1045248",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Milm6DMz9rBNy/CHbXzkDshTQn3G64IbyzPqIe0fudZGcxfc36rnG7MiP2N5DQNYxYlXIu6e5u2UEtTHsw4www==",
+      "buildID": "d85047ecf8432350ed67846dfcc6cf4a",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libfontconfig.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "320176",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ldETqg7KuX59sJThYLCORQplrkX2z7356r0XkfhlwX3Yw6tMUPv83cfAHbvi+MO0jXJzKVyeyvl8ONE/gUlBFA==",
+      "buildID": "d85047ecf8432350ed67846dfcc6cf4a",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libfreetype.so.24.sym",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "3395136",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "S9/gXHrPzKqIEU09kLFO5D1QoKSX0l7wxFVeB1ZTNfHFUVen5If+xVD5uMVa2qyC4M3pY9Q73cgAmjC72zpYQQ==",
+      "buildID": "7045f3192b00544a69bfd892921aeda6",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libfreetype.so.24",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "760120",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "HTQNc1n0BrWwPp9cliX9zB1DrVLCKS7dgYf8hmSmNWomzUUT+waP8LBgXC1atwjevicD7AkAwJrkL37e+syB9g==",
+      "buildID": "7045f3192b00544a69bfd892921aeda6",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.fonts.engine/0.0.1.00020T202311191218L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "124",
+      "digestSHA512": "CjXHoQDF63mNCd2bavL8W1IhNgKZ+3LXPu787l4gwQtuM5NI7m4ALkstRgb+bUkSAsgG+32YHcGevYc+ZQ5+KQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libfontconfig.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "18",
+      "linkto": "libfontconfig.so.1",
+      "digestSHA512": "87w140PxjYFl8+rwq/0WfJL50cLWHK38a+XoXNRtNa1zgDCPlf8KxM+1KUJlGMkITBMljULTh6pNKHOnReUqeQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libfreetype.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "17",
+      "linkto": "libfreetype.so.24",
+      "digestSHA512": "xU0tJLf2zvo8sToKC+fBQPRUbCOlRYwoacDWSzDkqonywAgEYrr+wAbG7wKN+HO1608Z/2Q6agZBksnqukHkog=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libfontconfig.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "18",
+      "linkto": "libfontconfig.so.1",
+      "digestSHA512": "87w140PxjYFl8+rwq/0WfJL50cLWHK38a+XoXNRtNa1zgDCPlf8KxM+1KUJlGMkITBMljULTh6pNKHOnReUqeQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libfreetype.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "17",
+      "linkto": "libfreetype.so.24",
+      "digestSHA512": "xU0tJLf2zvo8sToKC+fBQPRUbCOlRYwoacDWSzDkqonywAgEYrr+wAbG7wKN+HO1608Z/2Q6agZBksnqukHkog=="
+    }
+  ]
+}

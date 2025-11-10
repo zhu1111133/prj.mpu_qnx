@@ -1,0 +1,39 @@
+menu "libvdsp"
+
+config HB_PKG_LIBVDSP
+    depends on HB_COMP_HBRE
+    select HB_PKG_LIBLOG
+    select HB_PKG_LIBHBMEM
+    bool "Build package libvdsp"
+    default y
+
+config HB_PKG_LIBVDSP_USE_REMOTE
+    depends on HB_PKG_LIBVDSP
+    bool "Using remote packages"
+    default n
+
+config HB_PKG_LIBVDSP_VERSION
+    depends on HB_PKG_LIBVDSP
+    string "deb version"
+    default "1.0.0"
+
+config HB_PKG_LIBVDSP_DEV_DEB
+    depends on HB_PKG_LIBVDSP && !HB_PKG_LIBVDSP_USE_REMOTE
+    bool "dev-deb"
+    default y
+
+config HB_PKG_LIBVDSP_RUNTIME_DEB
+    depends on HB_PKG_LIBVDSP && !HB_PKG_LIBVDSP_USE_REMOTE
+    bool "runtime-deb"
+    default y
+
+config HB_PKG_LIBVDSP_SRC_TAR
+    depends on HB_PKG_LIBVDSP && !HB_PKG_LIBVDSP_USE_REMOTE
+    bool "src-tar"
+
+config HB_PKG_LIBVDSP_PATH
+    depends on HB_PKG_LIBVDSP && !HB_PKG_LIBVDSP_USE_REMOTE
+    string "Path to package libvdsp"
+    default "hbre/libvdsp"
+
+endmenu

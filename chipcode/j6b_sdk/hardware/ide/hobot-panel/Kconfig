@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config HOBOT_DRM_MIPI_DSI_PANEL
+	tristate "Hobot Journey6x chipset"
+	default m
+
+config HOBOT_DRM_MIPI_CSI_PANEL
+	tristate "Hobot Journey5 chipset"
+	default n

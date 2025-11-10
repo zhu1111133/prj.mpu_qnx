@@ -1,0 +1,40 @@
+[settings]
+    arch=armv8
+    build_type=Debug
+    compiler=qcc
+    compiler.libcxx=cxx
+    compiler.version=12.2
+    os=Neutrino
+    os.version=8.0
+
+[requires]
+
+
+[options]
+
+
+[full_settings]
+    arch=armv8
+    build_type=Debug
+    compiler=qcc
+    compiler.libcxx=cxx
+    compiler.version=12.2
+    os=Neutrino
+    os.version=8.0
+
+[full_requires]
+
+
+[full_options]
+
+
+[recipe_hash]
+
+
+[env]
+    CC=qcc
+    CMAKE_PROCESSOR=aarch64
+    CMAKE_SYSTEM_NAME=QNX
+    CXX=q++
+    QNX_COMPILER_VERSION=12.2.0
+    QNX_SYSTEM_VERSION=8.0.0

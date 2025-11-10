@@ -1,0 +1,187 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.security.crypto.cryptodev/0.0.1.00135T202311191043L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "N9H4RSIzt53xo3Gv4lYZMu9FpISC+Wwkl43XT6LBRAoYyL6kI/+gzzr+or6vB56iFqT6e1+K0+2FZyN8b/JPPQ==",
+      "size": "1332"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.security.crypto.cryptodev/0.0.1.00135T202311191043L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "myLLnILEOiS4Ic4ELXbEXfyWcYYl8ulQE3G58tgSl5jHKrFaSy//Yf6Ja561zqXlQTTPx2wqXYQRBLHSs2SAdw==",
+      "size": "849"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libdevcr-ioctl.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "70816",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "pSFkhORqGV47kTL735j+Vl9DpXO4H9qa5aXPwxVqilORWx/zNfVaaJdwY1QNaz5NQdRoOTBgqB/huFDakmTUvg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libdevcr-ioctl.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "17744",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "zDIRBgdoFYlAWGOVm1hZNM9WLt0FYOnXLFf2qhoN8WBEplvdmssXCrihVvdysQyfqGRR6AjxwxerF8ABXUJ/hw==",
+      "buildID": "caa3f60ccb19b28948a81c536f393b21",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libdevcr-ioctl.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "72224",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "GNwkcKEoquuBlUAOnukoKiEbuzSg7BZSLsFqD8uwkVUgSW8oQ2t2/jO3nFmiqzH1iL/+4P2Z6nyH8CMDjiPvAg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libdevcr-ioctl.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "18904",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "eujW7u0x3BrrBy2hPdY7VGrFEEQSq+Xh1DDZpnjoOjtwy59PTw2SBk1igDQG17IWz4qNPoO/GDmd+BBJcsSvlw==",
+      "buildID": "4f7cbc7f2176afa8cc583e309a6cbfb4",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libdevcr-ioctlS.a",
+      "arch": "x86_64",
+      "size": "84426",
+      "digestSHA512": "yv4Ege7K1dOHZWe2KQugd/gT8u08tnTriuozgZoOtS7IxyGu9FKcUhD8aa6BQyFY/PGVZuLJyB3AICAzGmo0HQ==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libdevcr-ioctlS.a",
+      "arch": "aarch64le",
+      "size": "87058",
+      "digestSHA512": "iH86ZAbDoMJCP/IWuQrWNQWqoIRa+LA9txcMeMY/Mk/UWnZmtuDYdkaDOgTiX4sKQM01uYwPoPVgy2suXdNlXw==",
+      "runtime": "false"
+    },
+    {
+      "name": "target/qnx/x86_64/bin/devcrypto.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "173440",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "nODcFjc1rB1JCHySe68UhA/3G2R0dcnqBgPQfZdNQFDEdlqanRP9IxlXNyXMAg1TbYlNG7/gjaKVY/xOPIWo3Q=="
+    },
+    {
+      "name": "target/qnx/x86_64/bin/devcrypto",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "37936",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "2q6NKxnh1HcA+m3R/q8MWsj9YQH4iG2oyoTJ4KCdzCHhV9CfB2TvgrKJPuDzfNZMsEmpXU0lfPYzIlVokYdt6A==",
+      "buildID": "590212d7fbf31a6994f3d6ed3f4aeb94",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/bin/devcrypto.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "175016",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "cu2EicWytJVoCSCj5245jKjM/Z0BLjmYBF0qiZCI+DwoWfCd07mQwGIMI5WkVYVuq1VVlJNsCPs4Oh96nKxkqw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/bin/devcrypto",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "39664",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ay9OoNFSA2nK8iQuO6qhTNmkloMkFpuX5p9R8H+klHr7wTJHcssg+mSGqRaMd601dyVTwYmn6PeTZzf0YNJfSA==",
+      "buildID": "eb5569ff95feda053b0071d86eb6562e",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devcr-openssl.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "70568",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "TWT9VlJ6BVXYDhzB2et7VEBYElw4qIEO5mwibA66mzfIXX8aUdFU3wSGVBqxAW7pfhLduc+Vi6PoGJR98xuWgA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devcr-openssl.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "22928",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "uknp7tNcbnaT7Oqo3davhEm8pZfWNGVgFi9gZrSQMLWKi6QOYj6m1EKh49OGS9W3cCTE5ksRqPkJdEISGgLMGg==",
+      "buildID": "a8abde3dd24c8b62336713feca930261",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devcr-openssl.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "71200",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "56nXEb2apnlh93e2bdlLlUx2zYpBT905jHWxPupaApt5hzltva1GIt3kOZHxDkv0vwkUo8CCXgk/NI0r7ldYXA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devcr-openssl.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "24200",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "fU4WP+4ld1PQX5DFvgYGBhkQyGRijahEZwU4YYeEuDPIh7DTrMm39Gc1R53JTYiFYwT4IWD0UzVz6Ny8J54MJw==",
+      "buildID": "384bdfe8a6b659325ffcf81dd7761c41",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/usr/include/crypto/cryptodev.h",
+      "originalHostPath": "target/qnx/usr/include/crypto/",
+      "size": "11252",
+      "runtime": "false",
+      "digestSHA512": "fFRRaGxnLZoLQERFobAuSH21H8hwLtx9ohc71l6FdocLIm5B2gQH6mwfGJXTxCXiKAPKNLVagGGtc4ICZdTUFQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/crypto/devcrypto.h",
+      "originalHostPath": "target/qnx/usr/include/crypto/",
+      "size": "2740",
+      "runtime": "false",
+      "digestSHA512": "8iXi8jPz/yl8RHNCF6Zjke1qien7k4b6lOjaPGdvTt3hJaWcm9ugTQw0SFc7xWbMVx/++YAg0xRgDLmKCaLFcw=="
+    },
+    {
+      "name": "target/qnx/usr/include/crypto/devcrypto_plugin.h",
+      "originalHostPath": "target/qnx/usr/include/crypto/",
+      "size": "17110",
+      "runtime": "false",
+      "digestSHA512": "KAP3S5rBlMc58KJcdkwF3+O69pyqQpK7Na27+uAocPFrz/icU8Dbud9oo3c3RFEab1Ijcl3RueIxfSZ2HHyI6A=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.security.crypto.cryptodev/0.0.1.00135T202311191043L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6444",
+      "digestSHA512": "scrK5lUQDnnlrJq4ZETmYctkp/d27ev6Hhf2AtcoSblz9uZDIVIEXF1+8+fBFXwW7wyefKhnxcem76gq300bVA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libdevcr-ioctl.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "19",
+      "linkto": "libdevcr-ioctl.so.1",
+      "digestSHA512": "S99CIWZ1ZPiXoYFC1StrdgK7u+EnxRMO0Hrowdc6Czwh5MHnUeRlBzo0eflheyJyux1mwNJ2ThiXDKdPph2baQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libdevcr-ioctl.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "19",
+      "linkto": "libdevcr-ioctl.so.1",
+      "digestSHA512": "S99CIWZ1ZPiXoYFC1StrdgK7u+EnxRMO0Hrowdc6Czwh5MHnUeRlBzo0eflheyJyux1mwNJ2ThiXDKdPph2baQ=="
+    }
+  ]
+}

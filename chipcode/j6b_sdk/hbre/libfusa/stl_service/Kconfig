@@ -1,0 +1,42 @@
+menu "stl-service"
+
+config HB_PKG_STL_SERVICE
+    depends on HB_COMP_HBRE 
+    select HB_PKG_LIBLOG
+    select HB_PKG_DIAGLIB
+    select HB_PKG_STL
+    select HB_PKG_LIBIPCFHAL
+    bool "Build package stl-service"
+    default y
+
+config HB_PKG_STL_SERVICE_USE_REMOTE
+    depends on HB_PKG_STL_SERVICE
+    bool "Using remote packages"
+    default n
+
+config HB_PKG_STL_SERVICE_VERSION
+    depends on HB_PKG_STL_SERVICE
+    string "deb version"
+    default "1.0"
+
+config HB_PKG_STL_SERVICE_DEV_DEB
+    depends on HB_PKG_STL_SERVICE && !HB_PKG_STL_SERVICE_USE_REMOTE
+    bool "dev-deb"
+    default y
+
+config HB_PKG_STL_SERVICE_RUNTIME_DEB
+    depends on HB_PKG_STL_SERVICE && !HB_PKG_STL_SERVICE_USE_REMOTE
+    bool "runtime-deb"
+    default y
+
+config HB_PKG_STL_SERVICE_SRC_TAR
+    depends on HB_PKG_STL_SERVICE && !HB_PKG_STL_SERVICE_USE_REMOTE
+    bool "src-tar"
+    default y
+
+config HB_PKG_STL_SERVICE_PATH
+    depends on HB_PKG_STL_SERVICE && !HB_PKG_STL_SERVICE_USE_REMOTE
+    string "Path to package stl_service"
+    default "hbre/libfusa/stl_service"
+
+endmenu

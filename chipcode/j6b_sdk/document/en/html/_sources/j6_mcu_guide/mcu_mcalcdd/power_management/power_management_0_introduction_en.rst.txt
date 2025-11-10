@@ -1,0 +1,52 @@
+Introduction
+=====================================================================
+This document aims to provide relevant information on power management, including API and integration guidance.
+
+The document focuses on introducing externally callable APIs and their functions, applicable to the Horizon J6X chip.
+
+The SCP mainly implements power management and some system control functions for the J6X chip, including:
+
+- pmu/clock/reset and other chip power-related register operations
+- Main domain power management, including controlling main domain on/off/reboot/suspend/resume, etc.
+- SCMI service implementation, communicating with the main domain and providing power-related control to the main domain
+- Control of system reboot/shutdown/sleep/wake-up
+
+Scope
+---------------------------------------------------------------------
+This document mainly describes the following content related to power management implementation:
+
+- API function description
+- Code examples
+
+Abbreviations
+---------------------------------------------------------------------
++----------------+-----------------------------------------------------+
+|  Term/Acronym  |           Definition & Abbreviated Terms            |
++================+=====================================================+
+| AP             | Application Processor                               |
++----------------+-----------------------------------------------------+
+| SCMI           | System Control and Management Interface             |
++----------------+-----------------------------------------------------+
+| MCU            | Microcontroller Unit                                |
++----------------+-----------------------------------------------------+
+| SCP            | System Control Processor                            |
++----------------+-----------------------------------------------------+
+| PSCI           | Power State Coordination Interface                  |
++----------------+-----------------------------------------------------+
+| OSPM           | Operating System-directed Power Management          |
++----------------+-----------------------------------------------------+
+| CDD            | Complex Device Drivers                              |
++----------------+-----------------------------------------------------+
+| API            | Application Programming Interface                   |
++----------------+-----------------------------------------------------+
+| MCAL           | Microcontroller Abstraction Layer                   |
++----------------+-----------------------------------------------------+
+
+Limitations
+---------------------------
+
+.. attention::
+
+    he hardware needs to be set to flash boot mode. Other modes, such as USB DFU mode, are not supported.
+
+For power management details on the Acore side, refer to :doc:`J6X Power States <../../../j6_sysdev/power/j6_sysdev_powerstate_en>`.

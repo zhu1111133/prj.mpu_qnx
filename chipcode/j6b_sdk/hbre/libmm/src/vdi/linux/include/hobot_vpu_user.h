@@ -1,0 +1,275 @@
+/***************************************************************************
+ *                      COPYRIGHT NOTICE
+ *             Copyright 2019 Horizon Robotics, Inc.
+ *                     All rights reserved.
+ ***************************************************************************/
+#ifndef HOBOT_VPU_USER_H
+#define HOBOT_VPU_USER_H
+#ifdef __linux__
+#include <linux/types.h>
+#else	/* qnx */
+#include <sys/types.h>
+#endif
+#include "inc/hb_media_codec.h"
+#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
+#include "wave5/wave/wave5_regdefine.h"
+#endif
+
+#define USE_VMALLOC_FOR_INSTANCE_POOL_MEMORY
+
+#ifdef CONFIG_HOBOT_CODEC_PAC
+#define VPU_DEV_NAME "vpu_pac"
+#else
+#define VPU_DEV_NAME "vpu"
+#endif
+
+#define MAX_NUM_VPU_INSTANCE            (32U)	// 4 -> 32
+#define MAX_VPU_INST_HANDLE_SIZE            (48U)	/* DO NOT CHANGE THIS VALUE */
+#define VDI_NUM_LOCK_HANDLES                (5U)
+
+typedef enum hb_vpu_mutex {
+	VPUDRV_MUTEX_VPU,
+	VPUDRV_MUTEX_DISP_FALG,
+	VPUDRV_MUTEX_RESET,
+	VPUDRV_MUTEX_VMEM,
+	VPUDRV_MUTEX_REV1,
+	VPUDRV_MUTEX_MAX
+} hb_vpu_mutex_t;
+
+typedef struct hb_vpu_drv_firmware {
+	/* size of this structure */
+	uint32_t size;
+	uint32_t core_idx;
+	uint64_t reg_base_offset;
+	uint16_t bit_code[512];
+} hb_vpu_drv_firmware_t;
+
+typedef struct hb_vpu_drv_buffer {
+	uint32_t size;
+	uint64_t phys_addr;
+
+	/* kernel logical address in use kernel */
+	uint64_t base;
+
+	/* virtual user space address */
+	uint64_t virt_addr;
+
+	uint64_t iova;
+	int32_t fd;
+	int32_t share_id;
+	int64_t handle;
+	uint32_t flags;
+} hb_vpu_drv_buffer_t;
+
+typedef struct hb_vpu_drv_inst {
+	uint32_t core_idx;
+	uint32_t inst_idx;
+
+	/* for output only */
+	int32_t inst_open_count;
+} hb_vpu_drv_inst_t;
+
+typedef struct hb_vpu_ctx_info {
+	int32_t valid;
+	media_codec_context_t context;
+	// encoder
+	mc_video_longterm_ref_mode_t ref_mode;
+	mc_video_intra_refresh_params_t intra_refr;
+	mc_rate_control_params_t rc_params;
+	mc_video_deblk_filter_params_t deblk_filter;
+	mc_h265_sao_params_t sao_params;
+	mc_h264_entropy_params_t entropy_params;
+	mc_video_vui_params_t vui_params;
+	mc_video_vui_timing_params_t vui_timing;
+	mc_video_slice_params_t slice_params;
+	hb_u32 force_idr_header;
+	hb_s32 enable_idr;
+	mc_video_3dnr_enc_params_t noise_rd;
+	mc_video_smart_bg_enc_params_t smart_bg;
+	mc_video_pred_unit_params_t pred_unit;
+	mc_video_transform_params_t transform_params;
+	mc_video_roi_params_t roi_params;
+	mc_video_mode_decision_params_t mode_decision;
+	hb_s32 cam_pipline;
+	hb_s32 cam_channel;
+} hb_vpu_ctx_info_t;
+
+typedef struct hb_vpu_status_info {
+	uint32_t inst_idx;
+	mc_inter_status_t status;
+	int32_t fps;
+	// encoder
+	mc_h264_h265_output_stream_info_t stream_info;
+	// decoder
+	mc_h264_h265_output_frame_info_t frame_info;
+} hb_vpu_status_info_t;
+
+typedef struct hb_vpu_drv_intr {
+	uint32_t timeout;
+	int32_t intr_reason;
+
+	int32_t intr_inst_index;
+} hb_vpu_drv_intr_t;
+
+typedef struct hb_vpu_ion_fd_map {
+	int32_t fd;	/* ion fd */
+	uint64_t iova;	/* IO virtual address */
+} hb_vpu_ion_fd_map_t;
+
+typedef struct hb_vpu_ion_phys_map {
+	uint64_t phys_addr;	/* physical address */
+	uint32_t size;
+	uint64_t iova;	/* IO virtual address */
+} hb_vpu_ion_phys_map_t;
+
+typedef enum hb_vpu_event_e {
+	VPU_EVENT_NONE = 0,
+	VPU_ENC_PIC_DONE = 1,
+	VPU_DEC_PIC_DONE = 2,
+	VPU_INST_CLOSED = 3,
+	VPU_INST_INTERRUPT = 4,
+} hb_vpu_event_t; /* PRQA S 1535 */
+
+typedef struct hb_vpu_instance_pool {
+	uint8_t
+	codec_inst_pool[MAX_NUM_VPU_INSTANCE][MAX_VPU_INST_HANDLE_SIZE];
+	hb_vpu_drv_buffer_t vpu_common_buffer;
+	int32_t vpu_instance_num;
+	int32_t instance_pool_inited;
+	void* pendingInst;
+	int32_t pendingInstIdxPlus1;
+	int32_t doSwResetInstIdxPlus1;
+	uint32_t lastPerformanceCycles;
+} hb_vpu_instance_pool_t;
+
+typedef struct hb_vpu_version_info_data {
+	uint32_t major;
+	uint32_t minor;
+} hb_vpu_version_info_data_t;
+
+#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
+typedef struct hb_vpu_prio_enc_data {
+	uint32_t inst_idx;
+	uint32_t priority;
+} hb_vpu_prio_enc_data_t;
+#endif
+
+#define VDI_IOCTL_MAGIC						'V'
+
+#ifdef __linux__
+#define VDI_IOCTL_ALLOCATE_PHYSICAL_MEMORY			\
+	_IO(VDI_IOCTL_MAGIC, 0)
+#define VDI_IOCTL_FREE_PHYSICALMEMORY				\
+	_IO(VDI_IOCTL_MAGIC, 1)
+#define VDI_IOCTL_WAIT_INTERRUPT				\
+	_IO(VDI_IOCTL_MAGIC, 2)
+#define VDI_IOCTL_SET_CLOCK_GATE				\
+	_IO(VDI_IOCTL_MAGIC, 3)
+#define VDI_IOCTL_RESET						\
+	_IO(VDI_IOCTL_MAGIC, 4)
+#define VDI_IOCTL_GET_INSTANCE_POOL				\
+	_IO(VDI_IOCTL_MAGIC, 5)
+#define VDI_IOCTL_GET_COMMON_MEMORY				\
+	_IO(VDI_IOCTL_MAGIC, 6)
+#define VDI_IOCTL_GET_RESERVED_VIDEO_MEMORY_INFO		\
+	_IO(VDI_IOCTL_MAGIC, 8)
+#define VDI_IOCTL_OPEN_INSTANCE					\
+	_IO(VDI_IOCTL_MAGIC, 9)
+#define VDI_IOCTL_CLOSE_INSTANCE				\
+	_IO(VDI_IOCTL_MAGIC, 10)
+#define VDI_IOCTL_GET_INSTANCE_NUM				\
+	_IO(VDI_IOCTL_MAGIC, 11)
+#define VDI_IOCTL_GET_REGISTER_INFO				\
+	_IO(VDI_IOCTL_MAGIC, 12)
+#define VDI_IOCTL_GET_FREE_MEM_SIZE				\
+	_IO(VDI_IOCTL_MAGIC, 13)
+#define VDI_IOCTL_ALLOCATE_INSTANCE_ID				\
+	_IO(VDI_IOCTL_MAGIC, 14)
+#define VDI_IOCTL_FREE_INSTANCE_ID				\
+	_IO(VDI_IOCTL_MAGIC, 15)
+#define VDI_IOCTL_POLL_WAIT_INSTANCE				\
+	_IO(VDI_IOCTL_MAGIC, 16)
+#define VDI_IOCTL_SET_CTX_INFO				\
+	_IO(VDI_IOCTL_MAGIC, 17)
+#define VDI_IOCTL_SET_STATUS_INFO				\
+	_IO(VDI_IOCTL_MAGIC, 18)
+#define VDI_IOCTL_MAP_ION_FD				\
+	_IO(VDI_IOCTL_MAGIC, 19)
+#define VDI_IOCTL_UNMAP_ION_FD				\
+	_IO(VDI_IOCTL_MAGIC, 20)
+#define VDI_IOCTL_MAP_ION_PHYS				\
+	_IO(VDI_IOCTL_MAGIC, 21)
+#define VDI_IOCTL_UNMAP_ION_PHYS				\
+	_IO(VDI_IOCTL_MAGIC, 22)
+#define VDI_IOCTL_VDI_LOCK	\
+	_IO(VDI_IOCTL_MAGIC, 23)
+#define VDI_IOCTL_VDI_UNLOCK	\
+	_IO(VDI_IOCTL_MAGIC, 24)
+#define VDI_IOCTL_GET_VERSION_INFO    \
+	_IO(VDI_IOCTL_MAGIC, 25)
+#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
+#define VDI_IOCTL_SET_ENC_DEC_PIC      \
+	_IO(VDI_IOCTL_MAGIC, 26)
+#endif
+
+#else	/* qnx */
+#define VDI_IOCTL_ALLOCATE_PHYSICAL_MEMORY		_IOWR(VDI_IOCTL_MAGIC, 0U, hb_vpu_drv_buffer_t)
+#define VDI_IOCTL_FREE_PHYSICALMEMORY			_IOW(VDI_IOCTL_MAGIC, 1U, hb_vpu_drv_buffer_t)
+#define VDI_IOCTL_WAIT_INTERRUPT				_IOWR(VDI_IOCTL_MAGIC, 2U, hb_vpu_drv_intr_t)
+#define VDI_IOCTL_SET_CLOCK_GATE				_IOW(VDI_IOCTL_MAGIC, 3U, uint32_t)
+#define VDI_IOCTL_RESET							_IO(VDI_IOCTL_MAGIC, 4U)
+#define VDI_IOCTL_GET_INSTANCE_POOL				_IOWR(VDI_IOCTL_MAGIC, 5U, hb_vpu_drv_buffer_t)
+#define VDI_IOCTL_GET_COMMON_MEMORY				_IOR(VDI_IOCTL_MAGIC, 6U, hb_vpu_drv_buffer_t)
+#ifdef VPU_SUPPORT_RESERVED_VIDEO_MEMORY
+#define VDI_IOCTL_GET_RESERVED_VIDEO_MEMORY_INFO	_IO(VDI_IOCTL_MAGIC, 8U)
+#endif
+#define VDI_IOCTL_OPEN_INSTANCE					_IOWR(VDI_IOCTL_MAGIC, 9U, hb_vpu_drv_inst_t)
+#define VDI_IOCTL_CLOSE_INSTANCE				_IOWR(VDI_IOCTL_MAGIC, 10U, hb_vpu_drv_inst_t)
+#define VDI_IOCTL_GET_INSTANCE_NUM				_IOWR(VDI_IOCTL_MAGIC, 11U, hb_vpu_drv_inst_t)
+#define VDI_IOCTL_GET_REGISTER_INFO				_IOR(VDI_IOCTL_MAGIC, 12U, hb_vpu_drv_buffer_t)
+#define VDI_IOCTL_GET_FREE_MEM_SIZE				_IO(VDI_IOCTL_MAGIC, 13U)
+#define VDI_IOCTL_ALLOCATE_INSTANCE_ID			_IOWR(VDI_IOCTL_MAGIC, 14U, hb_vpu_drv_inst_t)
+#define VDI_IOCTL_FREE_INSTANCE_ID				_IOW(VDI_IOCTL_MAGIC, 15U, hb_vpu_drv_inst_t)
+#define VDI_IOCTL_POLL_WAIT_INSTANCE			_IOW(VDI_IOCTL_MAGIC, 16U, hb_vpu_drv_intr_t)
+#define VDI_IOCTL_SET_CTX_INFO					_IOW(VDI_IOCTL_MAGIC, 17U, hb_vpu_ctx_info_t)
+#define VDI_IOCTL_SET_STATUS_INFO				_IOW(VDI_IOCTL_MAGIC, 18U, hb_vpu_status_info_t)
+#define VDI_IOCTL_MAP_ION_FD					_IOWR(VDI_IOCTL_MAGIC, 19U, hb_vpu_ion_fd_map_t)
+#define VDI_IOCTL_UNMAP_ION_FD					_IOWR(VDI_IOCTL_MAGIC, 20U, hb_vpu_ion_fd_map_t)
+#define VDI_IOCTL_MAP_ION_PHYS					_IOWR(VDI_IOCTL_MAGIC, 21U, hb_vpu_ion_phys_map_t)
+#define VDI_IOCTL_UNMAP_ION_PHYS				_IOWR(VDI_IOCTL_MAGIC, 22U, hb_vpu_ion_phys_map_t)
+#define VDI_IOCTL_VDI_LOCK						_IOW(VDI_IOCTL_MAGIC, 23U, uint32_t)
+#define VDI_IOCTL_VDI_UNLOCK					_IOW(VDI_IOCTL_MAGIC, 24U, uint32_t)
+#define VDI_IOCTL_GET_VERSION_INFO    			_IOR(VDI_IOCTL_MAGIC, 25U, hb_vpu_version_info_data_t)
+#ifdef SUPPORT_SET_PRIORITY_FOR_COMMAND
+#define VDI_IOCTL_SET_ENC_DEC_PIC				_IOW(VDI_IOCTL_MAGIC, 26U, hb_vpu_prio_enc_data_t)
+#endif
+
+#endif	/* end of __linux__ */
+
+// for codec node
+#define VPF_CODEC_SRC "/dev/codec0_src"
+#define VPF_CODEC_CAP "/dev/codec0_cap"
+
+#define VIO_IOC_SET_CTRL     	 _IOW('p', 17, int)
+#define _HB_VIO_BUFFER_MAX_PLANES 	4
+#define HB_LAYER_MAXIMUM 			6
+#define HB_LAYER_0		 			0
+#define CODEC_CMD_BIND_VCTX     	0
+#define CODEC_CMD_DQBUF         	1
+#define CODEC_CMD_QBUF          	2
+#define CODEC_CMD_GET_CFG       	3
+#define CODEC_CMD_QUERYBUF      	4
+
+typedef struct _vpf_ext_ctrl {
+	hb_u32 id;
+	void *arg;
+} _vpf_ext_ctrl_t;
+
+typedef struct media_VPF_fuffer {
+	hb_bool valid;
+	hb_s32 src_idx;
+	hb_s32 bufferindex;
+	media_codec_buffer_t outputBuffer;
+} media_VPF_fuffer_t;
+
+#endif /* HOBOT_VPU_USER_H */

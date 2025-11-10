@@ -1,0 +1,6 @@
+Package: PKG_NAME
+Version: PKG_VERSION
+Depends: PKG_DEPEND
+Architecture: PKG_ARCH
+Maintainer: ming.yu zhiwei01.li ming.yu@horizon.ai zhiwei01.li@horizon.ai
+Description: This OTA update tools and library.

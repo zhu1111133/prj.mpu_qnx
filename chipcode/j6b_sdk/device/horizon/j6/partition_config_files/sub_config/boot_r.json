@@ -1,0 +1,22 @@
+{
+	"boot_recovery": {
+		"components":[
+			"${TARGET_DEPLOY_DIR}/rootfs_recovery/:25m"
+		],
+		"pre_cmd": [
+			"[ -d ${TARGET_DEPLOY_DIR}/rootfs_recovery ] || mkdir -p ${TARGET_DEPLOY_DIR}/rootfs_recovery",
+			"cp ${SRC_HARDWARE_DIR}/minsys-qnx/images/ifs-hobot-j6b-r.bin ${TARGET_DEPLOY_DIR}/rootfs_recovery/ifs-hobot-j6b.bin",
+			"[ -d ${TARGET_DEPLOY_DIR}/rootfs_recovery/hobot ] || mkdir -p ${TARGET_DEPLOY_DIR}/rootfs_recovery/hobot",
+			"cp ${OUTPUT_BUILD_DIR}/hbbin/qnxdts/* ${TARGET_DEPLOY_DIR}/rootfs_recovery/hobot",
+			"cp -r ${HR_TOP_DIR}/device/horizon/j6/extlinux/ ${TARGET_DEPLOY_DIR}/rootfs_recovery/"
+		],
+		"post_cmd": [
+			"pack_avb_img.sh boot boot_r"
+		],
+		"fs_type": "ext4",
+		"medium": "emmc",
+		"part_type": "PERMANENT",
+		"part_type_guid": "C12A7328-F81F-11D2-BA4B-00A0C93EC93B",
+		"size": "25m"
+	}
+}

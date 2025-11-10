@@ -1,0 +1,140 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright (c) 2023 Beijing Horizon Robotics Co., Ltd
+ */
+
+ #include "hobot-j6b-regmap.dtsi"
+ #include "hobot_j6b_clk.h"
+/ {
+	smc_reset: j6x_reset_f {
+		compatible = "hobot,j6x-reset", "simple-bus";
+		#reset-cells = <1>;
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		services = <&tee_regmap>;
+		reg = <0x00 0x24040000 0x00 0x1000>;
+
+		cam_subsys {
+			services = <&tee_regmap>;
+			reg = <0x0 0x24040000 0x0 0x1000>;
+		};
+
+		cam_cpe_lite {
+			services = <&tee_regmap>;
+			reg = <0x0 0x24210000 0x0 0x1000>;
+		};
+
+		cam_cpe {
+			services = <&tee_regmap>;
+			reg = <0x0 0x24100000 0x0 0x1000>;
+		};
+	};
+
+	ram@405FD400 {
+		compatible = "mmio-sram";
+		reg = <0x0 0x405FD400 0x0 0x1000>;
+
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges = <0 0x0 0x405FD400 0x1000>;
+
+		mcu_smc_lpri: scp-shmem@0 {
+			compatible = "arm,scmi-shmem";
+			reg = <0x0 0x200>;
+		};
+
+		mcu_smc_hpri: scp-shmem@200 {
+			compatible = "arm,scmi-shmem";
+			reg = <0x200 0x200>;
+		};
+	};
+
+	ram@a0500000 {
+		compatible = "mmio-sram";
+		reg = <0x0 0xa0500000 0x0 0x1000>;
+
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges = <0 0x0 0xa0500000 0x1000>;
+
+		cpu_smc_lpri: scp-shmem@0 {
+			compatible = "arm,scmi-shmem";
+			reg = <0x0 0x200>;
+		};
+
+		cpu_smc_hpri: scp-shmem@200 {
+			compatible = "arm,scmi-shmem";
+			reg = <0x200 0x200>;
+		};
+	};
+
+	firmware {
+		compatible = "simple-bus";
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+		scmi_smc {
+			compatible = "arm,scmi-smc";
+			shmem = <&cpu_smc_lpri &cpu_smc_hpri>;
+			arm,smc-id = <0x82000010>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			scmi_smc_clk: protocol@14 {
+				reg = <0x14>;
+				#clock-cells = <1>;
+			};
+
+			scmi_smc_pd: protocol@11 {
+				reg = <0x11>;
+				#power-domain-cells = <1>;
+			};
+		};
+		scmi {
+			compatible = "hobot,scmi";
+			shmem = <&mcu_smc_lpri &mcu_smc_hpri>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			scmi_pd: scmi_pd@11 {
+				reg = <0x11>;
+				#power-domain-cells = <1>;
+			};
+			scmi_dvfs: scmi_dvfs@13 {
+				reg = <0x13>;
+				#clock-cells = <1>;
+			};
+			scmi_clk: scmi_clk@14 {
+				reg = <0x14>;
+				#clock-cells = <1>;
+			};
+			scmi_sensors: scmi_sensors@15 {
+				reg = <0x15>;
+				#thermal-sensor-cells = <1>;
+			};
+			scmi_reset: scmi_reset@16 {
+				reg = <0x16>;
+				#reset-cells = <1>;
+			};
+		};
+	};
+
+	j6x_scmi_test {
+		compatible = "hobot,j6x-scmi-test";
+
+		fake_power_id = <0>;
+		fake_syspower_id = <0>;
+		fake_perf_id = <0>;
+		fake_clock_id = <0>;
+		fake_sensor_id = <0>;
+		fake_reset_id = <0>;
+		fake_volt_id = <0>;
+	};
+	clk_test {
+		compatible = "hobot,j6x-clk-pm-test";
+		resets = <&smc_reset 0>;
+		clocks = <&scmi_smc_clk CLK_IDX_I2C_CLK>;
+		clock-names = "testclk";
+		power-domains = <&scmi_smc_pd 0>;
+	};
+};

@@ -1,0 +1,52 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.usb.base",
+  "name": "QNX® SDP 8.0 USB - Base",
+  "version": "0.0.1.00443T202311201012L",
+  "locale": "en",
+  "properties": {
+    "f.support": "Full",
+    "f.swtype": "I",
+    "f.engage": "A",
+    "com.qnx.category": "USB",
+    "f.subsystem": "USB",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 443 - November 20, 2023",
+    "com.qnx.buildTag": "jenkins-hardware_br-rel_be-800-443",
+    "com.qnx.buildNumber": "443",
+    "com.qnx.buildTimestamp": "202311201012",
+    "product": "QNX Software Development Platform"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "api: hcd_xhci (1.0)",
+    "buildversion: com.qnx.qnx800.target.usb.base (8.0.443)",
+    "library: devu_hcd_ehci.so (0.0.1.0443202311201012)",
+    "library: devu_hcd_ohci.so (0.0.1.0443202311201012)",
+    "library: devu_hcd_uhci.so (0.0.1.0443202311201012)",
+    "library: devu_hcd_xhci.so (0.0.1.0443202311201012)",
+    "library: libusbdi.so.2 (0.0.1.0443202311201012)",
+    "binary: usb (0.0.1.0443202311201012)",
+    "binary: io_usb_otg (0.0.1.0443202311201012)",
+    "binary: ubus_ctrl (0.0.1.0443202311201012)",
+    "binary: usb_cert_v2 (0.0.1.0443202311201012)",
+    "binary: devu_umass_client_block (0.0.1.0443202311201012)",
+    "primary: com.qnx.qnx800.target.usb.base (0.0.1.0443202311201012)"
+  ],
+  "requires": [
+    "eula: qdl (0.4)",
+    "library: libm.so.3",
+    "library: libc.so.6",
+    "library: libgcc_s.so.1",
+    "library: libusbdi.so.2",
+    "library: libsecpol.so.1",
+    "library: libpci.so.3.0",
+    "library: libusbdci.so.2"
+  ]
+}

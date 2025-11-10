@@ -1,0 +1,100 @@
+SPI 验证及调试
+=================
+
+.. _spi_function_verify:
+
+J6X SPI功能验证
+-----------------
+
+本小节主要介绍J6X SPI基本功能如何验证，包括环境如何配置，测试命令的执行及测试代码存放位置等。
+
+测试环境准备
+~~~~~~~~~~~~~~~
+
+spidev_test是一个开源的SPI测试工具，用户可以直接从linux源码如下目录获取并移植到QNX下编译使用：kernel/tools/spi/spidev_test.c。
+
+spidev_test常见参数说明如下：
+
+.. code:: text
+
+   root@hobot:/map# ./spidev_test -h
+   ./spidev_test: invalid option -- 'h'
+   Usage: ./spidev_test [-DsbdlHOLC3vpNR24SI]
+      -D --device   device to use (default /dev/spidev1.1)
+      -s --speed    max speed (Hz)
+      -d --delay    delay (usec)
+      -b --bpw      bits per word
+      -i --input    input data from a file (e.g. "test.bin")
+      -o --output   output data to a file (e.g. "results.bin")
+      -l --loop     loopback
+      -H --cpha     clock phase
+      -O --cpol     clock polarity
+      -L --lsb      least significant bit first
+      -C --cs-high  chip select active high
+      -3 --3wire    SI/SO signals shared
+      -v --verbose  Verbose (show tx buffer)
+      -p            Send data (e.g. "1234\xde\xad")
+      -N --no-cs    no chip select
+      -R --ready    slave pulls low to pause
+      -2 --dual     dual transfer
+      -4 --quad     quad transfer
+      -8 --octal    octal transfer
+      -S --size     transfer size
+      -I --iter     iterations
+
+
+SPI 内部回环测试
+~~~~~~~~~~~~~~~~~~~
+
+SPI内部回环测试仅SPI Master支持，其原理是SPI硬件IP的tx fifo将数据发给rx fifo从而形成回环。
+
+测试命令及结果参考如下：
+
+.. code:: text
+
+   root@hobot:/map# ./spidev_test -D /dev/io-spi/spi1/dev0 -s 1000000 -S 100 -l -v -p "\x01\x02\x03\x04"
+   spi mode: 0x20
+   bits per word: 8
+   max speed: 1000000 Hz (1000 kHz)
+   TX | 01 02 03 04 __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __  |....|
+   RX | 01 02 03 04 __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __  |....|
+
+
+SPI 外部回环测试
+~~~~~~~~~~~~~~~~~~~
+
+SPI外部回环测试指SPI Master接SPI Slave，连线图如下：
+
+.. image:: ./media/image04_01_zh_CN.png
+   :align: center
+
+.. raw:: html
+
+   <html xmlns="http://www.w3.org/1999/xhtml"><head></head><body><center>
+      <p>图4-1 SPI外部回环连线示意图</p>
+   </center></body></html>
+
+如图4-1所示，将SPI的4根线飞好。Master可以选择SPI1，SPI Slave选择外部SPI设备（客户自行选择）。
+
+保证Master和Slave的SPI波特率、传输模式等设置正确，Slave设备侧先执行接收数据测试命令；
+
+J6X侧的发送测试命令参考如下：
+
+.. code:: text
+
+   root@hobot:/map# ./spidev_test -D /dev/io-spi/spi1/dev0 -s 1000000 -S 100  -v -p "\x01\x02\x03\x04"
+   spi mode: 0x0
+   bits per word: 8
+   max speed: 1000000 Hz (1000 kHz)
+   TX | 01 02 03 04 __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __  |....|
+   RX | FF FF FF FF __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __  |....|
+
+
+在Slave设备侧将收到如图4-1 J6X侧Master发送的数据。
+
+**性能说明：SPI最大通信速率参考值是30Mbps，实际可能受到系统压力等综合因素影响而上下浮动，因此建议以实测为准。如果测试出现FIFO overrun/underrun提示，建议尝试降低通信速率。**
+
+**注：在进行外部回环测试时，需要先执行SPI Slave程序，再执行SPI
+Master程序。假如先执行SPI Master程序，后执行SPI
+Slave程序，可能会由于Master与Slave不同步导致SPI接收数据出现丢失。**
+

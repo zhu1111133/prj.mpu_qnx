@@ -1,0 +1,14 @@
+menu "canhal_sample"
+
+config HB_PKG_CANHAL_SAMPLE
+    depends on HB_COMP_SAMPLE
+    select HB_PKG_LIBHBCANHAL
+    bool "Build canhal sample"
+    default y
+
+config HB_PKG_CANHAL_SAMPLE_PATH
+    depends on HB_PKG_CANHAL_SAMPLE
+    string "Path to canhal sample"
+    default "test/samples/platform_samples/source/S83_Sample/S83E02_Communication/canhal_sample/"
+
+endmenu

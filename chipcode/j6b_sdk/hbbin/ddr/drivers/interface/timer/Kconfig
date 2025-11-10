@@ -1,0 +1,21 @@
+#
+# Timer engine configuration
+#
+
+menuconfig TIMER
+	bool "Timer Engine support"
+	default y
+	help
+		Support Timer engine drivers
+
+if TIMER
+
+comment "Timer Devices"
+
+config TIMER_SIGI
+	bool "Sigi Timer support"
+	depends on SIGI
+	default y
+	help
+		"Enable support for Sigi Timer driver"
+endif

@@ -1,0 +1,14 @@
+menu "log"
+
+config HB_PKG_LOG
+    depends on HB_COMP_HBRE
+    select HB_PKG_EXTERNAL
+    bool "Build log driver"
+    default y
+
+config HB_PKG_LOG_PATH
+    depends on HB_PKG_LOG
+    string "Path to log driver"
+    default "hbre/hbutils/log"
+
+endmenu
