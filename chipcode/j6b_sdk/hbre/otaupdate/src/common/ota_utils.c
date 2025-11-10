@@ -324,7 +324,9 @@ int32_t get_system_version(const char *ver_path, char *verbuf)
 	}
 	fclose(fpread);
 
-	strtmp = strstr(ver_tmp, "20");
+	//strtmp = strstr(ver_tmp, "20");
+	//update with new system version formate
+	strtmp = strstr(ver_tmp, "FVG4_");
 	if (strtmp == NULL) {
 		OTA_LOGERR("version:%s is format error!\n", ver_tmp);
 		return -1;

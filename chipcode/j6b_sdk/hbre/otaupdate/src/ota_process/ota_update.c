@@ -2424,12 +2424,15 @@ static int32_t verify_sys_version()
 		OTA_LOGERR("get system version failed!\n");
 		return -1;
 	}
+#if ANTI_DOWNGRADE_ENABLED
 	if (strcmp(sys_version, pkg_version) > 0) {
 		OTA_LOGERR(
 			"package version:%s is lower than system version:%s!\n",
 			pkg_version, sys_version);
 		return -1;
 	}
+#endif
+
 	OTA_LOGINFO("package version: %s system version: %s!\n", pkg_version,
 		    sys_version);
 
