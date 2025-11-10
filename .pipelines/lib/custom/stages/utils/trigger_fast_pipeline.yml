@@ -29,7 +29,7 @@
 
 stages:
   - stage: trigger_fast_pipeline
-    displayName: Trigger FAST pipeline
+    displayName: Trigger FAST pipeline  
     variables:
       - template: ../../../../vars/global_variables.yml
     jobs:
@@ -44,10 +44,9 @@ stages:
           - script: |
               echo "Installing AzureCLI azure-devops extension."
               az config set extension.dynamic_install_allow_preview=true
-              az extension add --name azure-devops
               # az login
               echo "$(technical-user-token-azure-devops-trigger-pipelines)" | az devops login --organization https://dev.azure.com/bosch-sofa-mpc4/
-            displayName: Instal AzureCLI azure-devops extension
+            displayName: Configure az cli
 
           - bash: |
               #!/usr/bin/env bash
