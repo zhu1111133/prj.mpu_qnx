@@ -43,8 +43,9 @@ stages:
         steps:
           - script: |
               echo "Installing AzureCLI azure-devops extension."
-              az config set extension.dynamic_install_allow_preview=true
+              az config set extension.dynamic_install_allow_preview=true --debug
               # az login
+              az extension add --name azure-devops --debug
               echo "$(technical-user-token-azure-devops-trigger-pipelines)" | az devops login --organization https://dev.azure.com/bosch-sofa-mpc4/
             displayName: Configure az cli
 
