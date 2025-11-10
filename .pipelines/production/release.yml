@@ -176,9 +176,9 @@ stages:
               cp "$(Build.ArtifactStagingDirectory)/ppj_fvg4/compiler_warning_boschadpter.log" "$OUTPUT_DIR/"
               cp "$(Build.ArtifactStagingDirectory)/ppj_fvg4/compile_commands_combined.json" "$OUTPUT_DIR/"
               echo "Creating tar archive..."
-              tar --warning=no-file-changed -czf "ppj_fvg4_output.tar.gz" -C "$OUTPUT_DIR" .
+              tar --warning=no-file-changed -czf "ppj_fvg4_${{parameters.sw_release_version}}_output.tar.gz" -C "$OUTPUT_DIR" .
 
-              mv ppj_fvg4_output.tar.gz "$(Build.ArtifactStagingDirectory)/ppj_fvg4_output.tar.gz"
+              mv ppj_fvg4_${{parameters.sw_release_version}}_output.tar.gz "$(Build.ArtifactStagingDirectory)/ppj_fvg4_${{parameters.sw_release_version}}_output.tar.gz"
 
               rm -rf "$OUTPUT_DIR"/*
             displayName: 'Prepare fvg4 build result for artifact upload'
@@ -209,9 +209,9 @@ stages:
               cp -R "$BUILD_OUTPUT/img_packages"/* "$OUTPUT_DIR/img_packages"
               cp -R "$BUILD_OUTPUT/xmodem_tools"/* "$OUTPUT_DIR/xmodem_tools"
               echo "Creating tar archive..."
-              tar --warning=no-file-changed -czf "cpj_nissan_output.tar.gz" -C "$OUTPUT_DIR" .
+              tar --warning=no-file-changed -czf "cpj_nissan_${{parameters.sw_release_version}}_output.tar.gz" -C "$OUTPUT_DIR" .
 
-              mv cpj_nissan_output.tar.gz "$(Build.ArtifactStagingDirectory)/cpj_nissan_output.tar.gz"
+              mv cpj_nissan_${{parameters.sw_release_version}}_output.tar.gz "$(Build.ArtifactStagingDirectory)/cpj_nissan_${{parameters.sw_release_version}}_output.tar.gz"
 
               rm -rf "$OUTPUT_DIR"/*
             displayName: 'Prepare nissan build result for artifact upload'
@@ -232,14 +232,14 @@ stages:
               ARTIFACT_PATH="mpc4-generic-release-local/prj.mpc4_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/"
 
               echo "Uploading ppj fvg4 TAR file to Artifactory at: $ARTIFACT_PATH"
-              jf rt upload "$(Build.ArtifactStagingDirectory)/ppj_fvg4_output.tar.gz" "$ARTIFACT_PATH" \
+              jf rt upload "$(Build.ArtifactStagingDirectory)/ppj_fvg4_${{parameters.sw_release_version}}_output.tar.gz" "$ARTIFACT_PATH" \
               --url="$SERVER_URL" \
               --user="$(technical-user-name-artifactory-02)" \
               --password="$(technical-user-token-bdc-artifactory-02)" \
               --flat=true
 
               echo "Uploading cpj nissan TAR file to Artifactory at: $ARTIFACT_PATH"
-              jf rt upload "$(Build.ArtifactStagingDirectory)/cpj_nissan_output.tar.gz" "$ARTIFACT_PATH" \
+              jf rt upload "$(Build.ArtifactStagingDirectory)/cpj_nissan_${{parameters.sw_release_version}}_output.tar.gz" "$ARTIFACT_PATH" \
               --url="$SERVER_URL" \
               --user="$(technical-user-name-artifactory-02)" \
               --password="$(technical-user-token-bdc-artifactory-02)" \
