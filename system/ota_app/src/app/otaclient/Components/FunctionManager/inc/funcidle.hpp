@@ -74,6 +74,7 @@ private:
     FuncId daGetInfo(const Message& msg);
     FuncId daUpgradeStart(Message& msg) const;
     FuncId diagUpgradeStart(Message& msg) const;
+    FuncId diagEcuReset(Message &msg) const;
     FuncId daNotifyFinish(Message& msg) const;
     FuncId stmEnterUpdateMode(Message& msg) const;
     FuncId stmExitUpdateMode(Message& msg) const;
@@ -90,11 +91,12 @@ private:
     inline const Char* logComponentName() const { return "FuncIdle"; }
 
 private:
-    Map<MsgId, std::function<FuncId(Message&)>> m_funcMap{
-        {MsgId::kError, std::bind(&FuncIdle::Error, this, std::placeholders::_1)},  /// function map kError: FuncIdle::Error
+    Map<MsgId, std::function<FuncId(Message &)>> m_funcMap{
+        {MsgId::kError, std::bind(&FuncIdle::Error, this, std::placeholders::_1)}, /// function map kError: FuncIdle::Error
         {MsgId::kDiagVerifyCheck, std::bind(&FuncIdle::diagVerifyCheck, this, std::placeholders::_1)},
         {MsgId::kDaUpgradeStart, std::bind(&FuncIdle::daUpgradeStart, this, std::placeholders::_1)},
         {MsgId::kDiagUpgradeStart, std::bind(&FuncIdle::diagUpgradeStart, this, std::placeholders::_1)},
+        {MsgId::kDiagEcuRest, std::bind(&FuncIdle::diagEcuReset, this, std::placeholders::_1)},
         {MsgId::kStmEnterUpdateMode, std::bind(&FuncIdle::stmEnterUpdateMode, this, std::placeholders::_1)},
         {MsgId::kStmExitUpdateMode, std::bind(&FuncIdle::stmExitUpdateMode, this, std::placeholders::_1)},
         {MsgId::kDaNotifyFininsh, std::bind(&FuncIdle::daNotifyFinish, this, std::placeholders::_1)},

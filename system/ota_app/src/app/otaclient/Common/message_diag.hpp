@@ -242,7 +242,18 @@ public:
     {
     }
 };
+class DiagEcuRestReq : public MessageDiag
+{
+    /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
+public:
+    DiagEcuRestReq()
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagEcuRest)}
 
+    {
+    }
+
+private:
+};
 class DiagUpgradeStartReq : public MessageDiag
 {
     /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */

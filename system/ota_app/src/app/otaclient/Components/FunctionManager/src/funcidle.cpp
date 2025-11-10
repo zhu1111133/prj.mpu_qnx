@@ -138,6 +138,11 @@ FuncId FuncIdle::daUpgradeStart(Message& msg) const
 
     return FuncId::kCampaign;
 }
+FuncId FuncIdle::diagEcuReset(Message &msg) const
+{
+    std::this_thread::sleep_for(std::chrono::seconds(1));
+    system("reboot");
+}
 
 FuncId FuncIdle::diagUpgradeStart(Message& msg) const
 {
@@ -146,9 +151,7 @@ FuncId FuncIdle::diagUpgradeStart(Message& msg) const
     const DiagUpgradeStartReq* const reqMsg = dynamic_cast<DiagUpgradeStartReq*>(&msg);
     if (nullptr != reqMsg) {
         // response diag provider first, do not block
-      //  m_event.sendEvent(msg.getSeqId(), reqMsg->getSrcId() /*EventId::EventDiagProvider*/, std::make_unique<DiagUpgradeStartRes>());
-        std::this_thread::sleep_for(std::chrono::seconds(1));
-        system("reboot");
+        m_event.sendEvent(msg.getSeqId(), reqMsg->getSrcId() /*EventId::EventDiagProvider*/, std::make_unique<DiagUpgradeStartRes>());
         m_paraRef.dataMgr->reset();
         m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kInstalling);
         notifyProgress();
