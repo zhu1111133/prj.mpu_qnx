@@ -30,19 +30,11 @@
 stages:
   - stage: trigger_fast_pipeline
     displayName: Trigger FAST pipeline
-    # dependsOn:
-    # - ${{ each variant in parameters.VARIANTS }}:
-    #   - build_${{ variant.name }}
-    #   - sca_full_${{ variant.name }}
-    #   - sca_baseline_${{ variant.name }}
-    #   - unittests_${{ variant.name }}
-    #   - coverage_${{ variant.name }}
-    #   - taco_${{ variant.name }}
-    # condition: succeeded()
     variables:
       - template: ../../../../vars/global_variables.yml
     jobs:
-      - job:
+      - job: trigger_fast_pipeline
+        displayName: Trigger FAST pipeline
         pool:
           name: vmss-ubuntu-mpc4fw-small
         workspace:
@@ -51,8 +43,8 @@ stages:
         steps:
           - script: |
               echo "Installing AzureCLI azure-devops extension."
+              az config set extension.dynamic_install_allow_preview=true
               az extension add --name azure-devops
-
               # az login
               echo "$(technical-user-token-azure-devops-trigger-pipelines)" | az devops login --organization https://dev.azure.com/bosch-sofa-mpc4/
             displayName: Instal AzureCLI azure-devops extension
@@ -116,11 +108,12 @@ stages:
               echo "$PARAMS" | jq '.'
 
               echo "Trigger FAST pipeline using AzureCLI"
-              # az pipelines run \
-              #   --id 28 \
-              #   --organization "$(System.CollectionUri)" \
-              #   --project "$(System.TeamProject)" \
-              #   --branch refs/heads/develop \
-              #   --parameters "$PARAMS"
+              az pipelines run \
+                --id 28 \
+                --organization "$(System.CollectionUri)" \
+                --project "$(System.TeamProject)" \
+                --branch refs/heads/develop \
+                --parameters "$PARAMS"
+            displayName: Trigger FAST pipeline with Azure CLI
             env:
               SYSTEM_ACCESSTOKEN: $(System.AccessToken)
