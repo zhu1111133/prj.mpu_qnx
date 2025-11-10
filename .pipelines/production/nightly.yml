@@ -316,5 +316,3 @@ stages:
 #     fast_check: true
 
 - template: ../lib/custom/stages/trigger_fast_pipeline.yml
-  parameters:
-      VARIANT: ${{ variant }}
