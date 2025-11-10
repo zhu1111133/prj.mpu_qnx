@@ -91,11 +91,12 @@ stages:
 
               PARAMS=$(jq -n \
                 --arg plan "$TEST_PLAN" \
-                --arg pool "$POOL_NAME" \
+                --arg pool "$FAST_POOL_NAME" \
                 --arg ct_conf_paths "$CT_CONF_PATHS" \
                 --argjson ci "$CI_PARAMS" \
                 '{test_plan: $plan, PoolName: $pool, ctConfPaths: $ct_conf_path, ciParams: $ci}')
 
+              echo "$PARAMS"
               echo "$PARAMS" | jq '.'
 
               curl -s -X POST \
