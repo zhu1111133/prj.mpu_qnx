@@ -41,14 +41,7 @@ stages:
           clean: all
         container: default_image
         steps:
-          - script: |
-              echo "Installing AzureCLI azure-devops extension."
-              az config set extension.dynamic_install_allow_preview=true --debug
-              # az login
-              az extension add --name azure-devops --debug
-              echo "$(technical-user-token-azure-devops-trigger-pipelines)" | az devops login --organization https://dev.azure.com/bosch-sofa-mpc4/
-            displayName: Configure az cli
-
+          - checkout: none
           - bash: |
               #!/usr/bin/env bash
               set -euo pipefail
@@ -108,12 +101,18 @@ stages:
               echo "$PARAMS" | jq '.'
 
               echo "Trigger FAST pipeline using AzureCLI"
-              az pipelines run \
-                --id 28 \
-                --organization "$(System.CollectionUri)" \
-                --project "$(System.TeamProject)" \
-                --branch refs/heads/develop \
-                --parameters "$PARAMS"
+              # az pipelines run \
+              #   --id 28 \
+              #   --organization "$(System.CollectionUri)" \
+              #   --project "$(System.TeamProject)" \
+              #   --branch refs/heads/develop \
+              #   --parameters "$PARAMS"
+
+              curl -s -X POST \
+              -H "Content-Type: application/json" \
+              -H "Authorization: Bearer ${SYSTEM_ACCESSTOKEN}" \
+              -d "$PARAMS" \
+              "https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_apis/pipelines/28/runs?api-version=7.0"
             displayName: Trigger FAST pipeline with Azure CLI
             env:
               SYSTEM_ACCESSTOKEN: $(System.AccessToken)
