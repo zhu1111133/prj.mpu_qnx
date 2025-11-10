@@ -63,6 +63,9 @@ parameters:
         splunk_upload: true
         splunk_variant: "ppj_fvg4"
         splunk_oem: "Platform"
+        quality_diff_check: true
+        jira_ticket_automation: true
+        coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: true
       compiler_warnings:
         enabled: true
