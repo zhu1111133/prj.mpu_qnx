@@ -94,16 +94,14 @@ stages:
                 --arg pool "$FAST_POOL_NAME" \
                 --arg ct_conf_paths "$CT_CONF_PATHS" \
                 --argjson ci "$CI_PARAMS" \
-                '{test_plan: $plan, PoolName: $pool, ctConfPaths: $ct_conf_paths, ciParams: $ci}')
+                '{test_plan: $plan, fastPoolName: $pool, ctConfPaths: $ct_conf_paths, ciParams: $ci}')
 
               echo "$PARAMS"
               echo "$PARAMS" | jq '.'
 
               curl -s -X POST \
               -H "Content-Type: application/json" \
-              -H "Authorization: Bearer ${SYSTEM_ACCESSTOKEN}" \
+              -H "Authorization: Bearer $(technical-user-token-azure-devops-trigger-pipelines)" \
               -d "$PARAMS" \
               "https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_apis/pipelines/28/runs?api-version=7.0"
             displayName: Trigger FAST pipeline with Azure CLI
-            env:
-              SYSTEM_ACCESSTOKEN: $(System.AccessToken)
