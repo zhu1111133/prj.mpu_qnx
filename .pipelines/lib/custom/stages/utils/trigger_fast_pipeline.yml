@@ -46,8 +46,6 @@ stages:
               #!/usr/bin/env bash
               set -euo pipefail
 
-              ORG_URL="$(System.CollectionUri)"
-              PROJECT="$(System.TeamProject)"
               BUILD_ID="$(Build.BuildId)"
               ARTIFACT_NAME="BUILD_ppj_fvg4"
 
@@ -55,7 +53,7 @@ stages:
 
               # Get artifact metadata from this build
               ARTIFACT_URL=$(curl -s -u :$(System.AccessToken) \
-                "${ORG_URL}${PROJECT}/_apis/build/builds/${BUILD_ID}/artifacts?api-version=7.0" \
+                "https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_apis/build/builds/${BUILD_ID}/artifacts?api-version=7.0" \
                 | jq -r --arg NAME "$ARTIFACT_NAME" '.value[] | select(.name == $NAME) | .resource.downloadUrl')
 
               if [ -z "$ARTIFACT_URL" ] || [ "$ARTIFACT_URL" == "null" ]; then
@@ -99,14 +97,6 @@ stages:
                 '{test_plan: $plan, PoolName: $pool, ctConfPaths: $ct_conf_path, ciParams: $ci}')
 
               echo "$PARAMS" | jq '.'
-
-              echo "Trigger FAST pipeline using AzureCLI"
-              # az pipelines run \
-              #   --id 28 \
-              #   --organization "$(System.CollectionUri)" \
-              #   --project "$(System.TeamProject)" \
-              #   --branch refs/heads/develop \
-              #   --parameters "$PARAMS"
 
               curl -s -X POST \
               -H "Content-Type: application/json" \
