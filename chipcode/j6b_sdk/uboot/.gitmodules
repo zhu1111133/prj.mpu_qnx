@@ -1,3 +1,0 @@
-[submodule "test/py/tests/uboot-test"]
-	path = test/py/tests/uboot-test
-	url = ssh://gerrit.hobot.cc:29418/cs/test/uboot-test

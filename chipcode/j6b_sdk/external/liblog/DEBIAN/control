@@ -1,6 +1,0 @@
-Package: PKG_NAME
-Version: PKG_VERSION
-Depends: PKG_DEPEND
-Architecture: PKG_ARCH
-Maintainer: liyang.jin liyang.jin@horizon.ai
-Description: Contains libalog and logcat. The alog interface is used to save logs.
