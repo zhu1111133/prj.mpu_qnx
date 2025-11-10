@@ -276,12 +276,24 @@ private:
 class DiagUpgradeStartRes : public MessageDiag
 {
 public:
-    DiagUpgradeStartRes()
+    explicit DiagUpgradeStartRes(swupdate::com::UpgradeResultType result = swupdate::com::UpgradeResultType::kInstallSucceed)
         : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagUpgradeStart)}
+        , m_diagUpdateStartRes{result}
     {
     }
 
+    swupdate::com::UpgradeResultType getDiagUpdateStartRes() const
+    {
+        return m_diagUpdateStartRes;
+    }
+
+    swupdate::com::UpgradeResultType setDiagUpdateStartRes(swupdate::com::UpgradeResultType diagUpdateStartRes)
+    {
+        m_diagUpdateStartRes = diagUpdateStartRes;
+    }
+
 private:
+    swupdate::com::UpgradeResultType m_diagUpdateStartRes{swupdate::com::UpgradeResultType::kIdle};
 };
 
 class DiagGetResultInd : public MessageDiag

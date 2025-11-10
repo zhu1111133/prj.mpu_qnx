@@ -21,7 +21,10 @@
 
 #include "campaignphasecancel.hpp"
 #include "message_fun.hpp"
+#include "message_diag.hpp"
 #include "message_ucmm.hpp"
+
+
 
 namespace bosch
 {
@@ -29,6 +32,7 @@ namespace bsw
 {
 namespace otaclient
 {
+    using bosch::bsw::swupdate::com::EventId;
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
 CampaignPhaseCancel::CampaignPhaseCancel(ComponentParameterRef& paraRef, Event& event, PkgMgr::Ptr& pkgMgr)
@@ -80,6 +84,8 @@ PhaseId CampaignPhaseCancel::updateFinish(Message& msg)
     notifyProgress();
 
     constexpr StsId stsId{StsId::kDone};
+    
+    m_event.sendEvent(swupdate::com::kNewSeqId, EventId::EventDiagProvider, std::make_unique<DiagUpgradeStartRes>(swupdate::com::UpgradeResultType::kOtherFailures));
     Log_Error(m_paraRef.log) << "[Error] updateFinish, result: " << rmsg->getResult();
     cleanup();
     return changeSts(stsId);
@@ -98,7 +104,7 @@ PhaseId CampaignPhaseCancel::updateResult(Message& msg)
     m_paraRef.dataMgr->setUpgradeErrorCode(rmsg->getCode());
     m_paraRef.dataMgr->setUpgradeDetailInfo(rmsg->getInfo());
     notifyProgress();
-
+    m_event.sendEvent(swupdate::com::kNewSeqId, EventId::EventDiagProvider, std::make_unique<DiagUpgradeStartRes>(swupdate::com::UpgradeResultType::kOtherFailures));
     constexpr StsId stsId{StsId::kDone};
     Log_Error(m_paraRef.log) << "[Error] updateFinish, result: " << rmsg->getResult();
     cleanup();

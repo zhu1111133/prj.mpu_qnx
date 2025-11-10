@@ -644,6 +644,7 @@ void UCMMRequester::transferVehiclePackageHeaderReq(Message& msg)
     if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
         Log_Error(m_paraRef.log) << __func__ << " TransferVehiclePackage Timeout";
         sendError(vpkgReq->getMsgId(), vpkgReq->getSeqId(), vpkgReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
+        getEvent().sendEvent(swupdate::com::kNewSeqId, EventId::EventDiagProvider, std::make_unique<DiagUpgradeStartRes>(swupdate::com::UpgradeResultType::kOtherFailures));
         return;
     }
     const ara::core::Result<ara::ucm::vpkgmgr::OutputTransferVehiclePackage, ara::core::ErrorCode> result = future.GetResult();
@@ -652,6 +653,7 @@ void UCMMRequester::transferVehiclePackageHeaderReq(Message& msg)
         const ara::core::ErrorCode& error = result.Error();
         Log_Error(m_paraRef.log) << "TransferVehiclePackage error: " << error;
         sendError(vpkgReq->getMsgId(), vpkgReq->getSeqId(), vpkgReq->getSrcId(), static_cast<swupdate::com::ErrorCode>(error.Value()));
+        getEvent().sendEvent(swupdate::com::kNewSeqId, EventId::EventDiagProvider, std::make_unique<DiagUpgradeStartRes>(swupdate::com::UpgradeResultType::kOtherFailures));
         return;
     }
     const ara::ucm::vpkgmgr::OutputTransferVehiclePackage& out = result.Value();
@@ -953,6 +955,7 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             m_paraRef.dataMgr->setUpgradeErrorCode(swupdate::com::ErrorCode::UpgradeTimeout);
             notifyProgress();
             sendError(MsgId::kUcmmReset, swupdate::com::kNewSeqId, EventId::EventFunctionManager, swupdate::com::ErrorCode::UpgradeTimeout);
+            getEvent().sendEvent(swupdate::com::kNewSeqId, EventId::EventDiagProvider, std::make_unique<DiagUpgradeStartRes>(swupdate::com::UpgradeResultType::kOtherFailures));
             break;
         }
         incUpgradeResultCnt();
@@ -1022,7 +1025,7 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kInstallSucceed);
 
             Log_Info(m_paraRef.log) << "Install Successed, send DiagUpgradeStartRes to diag provider";
-            getEvent().sendEvent(swupdate::com::kNewSeqId, EventId::EventDiagProvider, std::make_unique<DiagUpgradeStartRes>());
+            getEvent().sendEvent(swupdate::com::kNewSeqId, EventId::EventDiagProvider, std::make_unique<DiagUpgradeStartRes>(swupdate::com::UpgradeResultType::kInstallSucceed));
             //m_event.sendEvent(msg.getSeqId(), reqMsg->getSrcId() /*EventId::EventDiagProvider*/, std::make_unique<DiagUpgradeStartRes>());
             notifyProgress();
 
@@ -1038,7 +1041,9 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             // UCM does not start to write disk yet, do nothing
             // let's get the error code from ucm
             //m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::DeployFailed);
+            Log_Info(m_paraRef.log) << "install kPreInstallFailed error happened";
             getEvent().sendEvent(swupdate::com::kNewSeqId, EventId::EventFunctionManager, std::make_unique<UcmmUpdateFinishReq>(false, true));
+            getEvent().sendEvent(swupdate::com::kNewSeqId, EventId::EventDiagProvider, std::make_unique<DiagUpgradeStartRes>(swupdate::com::UpgradeResultType::kPreInstallFailed));
             break;
         }
         else if (upgradeRs == swupdate::com::UpgradeResultType::kOtherFailures) {
@@ -1052,6 +1057,8 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
                 getEvent().sendEvent(swupdate::com::kNewSeqId, EventId::EventFunctionManager, std::make_unique<UcmmUpdateFinishReq>(false, true));
             }
             break;
+            Log_Info(m_paraRef.log) << "install other error happened";
+            getEvent().sendEvent(swupdate::com::kNewSeqId, EventId::EventDiagProvider, std::make_unique<DiagUpgradeStartRes>(swupdate::com::UpgradeResultType::kOtherFailures));
         }
         else {
             if (m_paraRef.dataMgr->getProgress() != 100 && upgradeRs != swupdate::com::UpgradeResultType::kInstallSucceed) {

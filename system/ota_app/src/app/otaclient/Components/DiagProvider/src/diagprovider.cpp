@@ -436,9 +436,44 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
     m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
     m_installProgress = 0;
 
-    RID_DD03_VersionInstallationStartAck::IndicatesType InstallRes{RID_DD03_VersionInstallationStartAck::IndicatesType::Successful};
+    if (!msg.isError()) {
+        const DiagUpgradeStartRes* diagUpgradeStartRes = dynamic_cast<const DiagUpgradeStartRes*>(&msg);
+        //const DiagUpgradeStartRes* const diagUpgradeStartRes = static_cast<DiagUpgradeStartRes*>(&msg);
+        if (diagUpgradeStartRes != nullptr) {
 
-    const RID_DD03_VersionInstallationStartAck ridDd03VersionInstallationStartAck{InstallRes};
+            RID_DD03_VersionInstallationStartAck::IndicatesType InstallRes{RID_DD03_VersionInstallationStartAck::IndicatesType::Successful};
+            
+            if(swupdate::com::UpgradeResultType::kInstallSucceed != diagUpgradeStartRes->getDiagUpdateStartRes())
+            {
+                InstallRes = RID_DD03_VersionInstallationStartAck::IndicatesType::Failure;
+            }
+            const RID_DD03_VersionInstallationStartAck ridDd03VersionInstallationStartAck{InstallRes};
+            UInt16 SeqId{0};
+            SeqId = OtaPersistence::getSWInstallMessageID(m_paraRef.persistence, SeqId);
+            Log_Info(m_paraRef.log) << "$DD03 receive diagVersionInstallationRes, read the id " << SeqId;
+            auto pr = safeMapAt(SeqId);
+            //auto pr = safeMapAt(msg.getSeqId());
+            //Promise<RID_DD03_VersionInstallationStartAck>* const p = pr.get<Promise<RID_DD03_VersionInstallationStartAck>>();
+            auto* p = &ara::core::get<ara::core::Promise<RID_DD03_VersionInstallationStartAck, ara::core::ErrorCode>>(pr);  
+
+            if (nullptr != p) {
+                p->set_value(ridDd03VersionInstallationStartAck);
+                //safeMapErase(msg.getSeqId());
+                safeMapErase(SeqId);
+            }
+            else {
+                Log_Error(m_paraRef.log) << "This error will block the Response";
+            }
+        }
+        else{
+            Log_Warn(m_paraRef.log) << "not DiagUpgradeStartRes msg";
+        }
+    }
+    else{
+        Log_Error(m_paraRef.log) << "msg error";
+    }
+    
+
 
     // if (!msg.isError()) {
     //     DiagUpgradeStartRes& diagUpgradeStartRes = static_cast<DiagUpgradeStartRes&>(msg);
@@ -446,22 +481,6 @@ void DiagProvider::diagVersionInstallationRes(const Message& msg)
     // }
     // else {
     // }
-    UInt16 SeqId{0};
-    SeqId = OtaPersistence::getSWInstallMessageID(m_paraRef.persistence, SeqId);
-    Log_Info(m_paraRef.log) << "$DD03 receive diagVersionInstallationRes, read the id " << SeqId;
-    auto pr = safeMapAt(SeqId);
-    //auto pr = safeMapAt(msg.getSeqId());
-    //Promise<RID_DD03_VersionInstallationStartAck>* const p = pr.get<Promise<RID_DD03_VersionInstallationStartAck>>();
-    auto* p = &ara::core::get<ara::core::Promise<RID_DD03_VersionInstallationStartAck, ara::core::ErrorCode>>(pr);  
-
-    if (nullptr != p) {
-        p->set_value(ridDd03VersionInstallationStartAck);
-        //safeMapErase(msg.getSeqId());
-        safeMapErase(SeqId);
-    }
-    else {
-        Log_Error(m_paraRef.log) << "This error will block the Response";
-    }
 }
 
 Future<DID_F0F2_InstallProgressObtainingReadAck> DiagProvider::diagInstallationProgressandResultObtaining()
