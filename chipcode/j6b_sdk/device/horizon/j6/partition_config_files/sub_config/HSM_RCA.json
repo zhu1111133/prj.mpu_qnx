@@ -1,0 +1,13 @@
+{
+	"HSM_RCA_common": {
+		"components":["${TARGET_DEPLOY_DIR}/hsm/hsmrca.pkg:256k"],
+		"post_cmd":[
+			"pack_flash_img.sh add_header_sign {part_conf} {out_img} ota_signed_img"
+		],
+		"fs_type": null,
+		"medium": "nor",
+		"ota_is_update": true,
+		"part_type": "BAK",
+		"size": "256k"
+	}
+}

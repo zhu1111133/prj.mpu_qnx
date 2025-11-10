@@ -1,0 +1,33 @@
+# AppSDK使用说明
+## 目录说明
+以下是AppSDK的目录结构
+.
+├── appuser：存放存放库文件和配置文件
+│   ├── hobot：存放地平线的库文件和配置文件
+│   │   ├── etc：存放地平线的配置文件
+│   │   ├── include：存放地平线库的.h文件
+│   │   ├── lib：存放地平线库的文件
+│   │   └── usr
+│   │       └── lib：存放地平线库的文件
+│   ├── include：存放开源第三方库的.h文件
+│   ├── lib：存放开源第三方库文件
+│   └── usr
+│       └── lib：存放开源第三方库文件
+└── toolchain：存放编译工具链
+
+## 配置说明
+AppSDK根目录下有环境配置脚本envsetup.sh，在脚本会解压交叉编译工具链，导出交叉编译工具链的环境变量CROSS_COMPILE，
+通过使用变量"${CROSS_COMPILE} + 命令"使用，例如${CROSS_COMPILE}gcc
+
+脚本导出LD_LIBRARY_PATH，它的值是交叉编译工具链的本地库的路径，防止和主机的库文件冲突
+
+脚本导出HB_LDFLAGS，它的值是AppSDK中lib的路径，在路径前已加入-L
+
+脚本导出HB_INCS，它的值是AppSDK中appuser/hobot/include的路径，如果要引用的.h文件在include的子文件夹中，
+在${HB_INCS}后添加子文件夹的名字，在路径前已加入-I
+
+执行下方命令即可完成配置
+`shell 
+source envsetup.sh 
+`
+

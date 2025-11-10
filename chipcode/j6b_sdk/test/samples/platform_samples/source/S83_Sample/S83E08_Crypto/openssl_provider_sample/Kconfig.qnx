@@ -1,0 +1,16 @@
+menu "openssl_provider_sample"
+
+config HB_PKG_OPENSSL_PROVIDER_SAMPLE
+    depends on HB_COMP_SAMPLE
+    select HB_PKG_EXTERNAL
+    select HB_PKG_LIBSECURE_STORAGE
+    select HB_PKG_HSM_PROVIDER
+    bool "Build hobot provider api sample"
+    default y
+
+config HB_PKG_OPENSSL_PROVIDER_SAMPLE_PATH
+    depends on HB_PKG_OPENSSL_PROVIDER_SAMPLE
+    string "Path to hobot provider api sample"
+    default "test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/openssl_provider_sample"
+
+endmenu

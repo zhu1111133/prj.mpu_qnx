@@ -1,0 +1,45 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.security.crypto.openssl3",
+  "name": "QNX® SDP 8.0 Security - Crypto - OpenSSL 3.0.X Library",
+  "version": "0.0.1.00358T202405271702L",
+  "locale": "en",
+  "properties": {
+    "f.support": "Full",
+    "f.swtype": "I",
+    "f.engage": "A",
+    "com.qnx.category": "OS Security",
+    "f.subsystem": "OS Security",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 358 - May 27, 2024",
+    "com.qnx.buildTag": "jenkins-QNXOS_800-358",
+    "com.qnx.buildNumber": "358",
+    "com.qnx.buildTimestamp": "202405271702",
+    "product": "QNX Software Development Platform"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "buildversion: com.qnx.qnx800.target.security.crypto.openssl3 (8.0.358)",
+    "library: libcrypto.so.3 (0.0.1.0358202405271702)",
+    "library: libssl.so.3 (0.0.1.0358202405271702)",
+    "library: devcrypto.so (0.0.1.0358202405271702)",
+    "library: loader_attic.so (0.0.1.0358202405271702)",
+    "library: legacy.so (0.0.1.0358202405271702)",
+    "library: fips.so (0.0.1.0358202405271702)",
+    "binary: openssl (0.0.1.0358202405271702)",
+    "primary: com.qnx.qnx800.target.security.crypto.openssl3 (0.0.1.0358202405271702)"
+  ],
+  "requires": [
+    "eula: qdl (0.4)",
+    "library: libsocket.so.4",
+    "library: libc.so.6",
+    "library: libcrypto.so.3",
+    "library: libssl.so.3"
+  ]
+}

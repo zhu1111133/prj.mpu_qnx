@@ -1,0 +1,8 @@
+# UNCONFIGURED FSTAB FOR BASE SYSTEM
+/dev/block/platform/by-name/basesystem_cur  /usr/hobot  ext4 defaults,noatime,nosuid,nodev,ro  0  1
+/dev/block/platform/by-name/app_cur  /app  ext4 defaults,noatime,nosuid,nodev,ro  0  1
+/dev/block/platform/by-name/userdata /userdata ext4 defaults,noatime,nosuid,nodev,discard  0  1
+/dev/block/platform/by-name/app_param /app_param ext4 defaults,noatime,nosuid,nodev,discard  0  1
+/dev/block/platform/by-name/map /map ext4 defaults,noatime,nosuid,nodev,discard  0  1
+/dev/block/platform/by-name/persist /perisist  ext4 defaults,noatime,nosuid,nodev,discard  0  1
+/dev/block/platform/by-name/edr /edr  ext4 defaults,noatime,nosuid,nodev,discard  0  1

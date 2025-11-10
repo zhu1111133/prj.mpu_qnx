@@ -1,0 +1,66 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.driver.virtio.devc/0.1.1.00011T202411230100L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1376",
+      "digestSHA512": "CM1ZVChEmZodBGHobr5EvVNmql7Pokko0yf9pWRejhTYXvAa+Lc+qvdp/gXerT28fvJvfSo+Dcn3S8ZVYDBYUA=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.driver.virtio.devc/0.1.1.00011T202411230100L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "194",
+      "digestSHA512": "8dQCTgT9EYJiOIItwUj1XgUN5hpXj+T3IlF5S3/QhV0h9YcLMoyGmu7Jttb4syQeZSljO6xolVFfnnqRSIFOrQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/devc-virtio.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "814176",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "rdtixK18gKutSp//kV1R/mHZqKPh2RF5F5OWiM6S0026Fvhm7pA0yzIYcEVLHEGWKf71MJF1+GgmsqL3nRWaaw=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/devc-virtio",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "102880",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "z1ooSh7ZS52XPeBlVBPptlwcNmQ8G8bZB1+jgN25p3Lwf2QBv1icsnp93AX0nmfUczbT1+j5FLIvqkz0e3ktUA==",
+      "buildID": "fca10a05f1b7b7ca846ce6a4ca0f7af1",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/devc-virtio.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "811744",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "jiMENs+ul6BhHBNYWelkqRjBb3X7f/eENbbx3EHRYbwWCUHeDJZpcV6wvFYfzEctOkg8HvlWRHdp5Hd+RSd5Nw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/devc-virtio",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "102640",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "0js4GCJn4hJeP8M4oJXp9JQ/DcbY4Yngcmg+7gNwiWCX28xGR5UTP2z73FKrWLgHYyOwZ+EQJAGhySuGNTVjrw==",
+      "buildID": "57388366117036cb999b2e692b7048e1",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.driver.virtio.devc/0.1.1.00011T202411230100L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "172",
+      "digestSHA512": "AsGveAZ7pjrizqXSDac2ESUgncQTcyPz/RTQ1zJTZ19xT/XSz57AY+kRxXrWYbtC8tK3LkbW/dhqMKyN6tW/7w=="
+    }
+  ]
+}

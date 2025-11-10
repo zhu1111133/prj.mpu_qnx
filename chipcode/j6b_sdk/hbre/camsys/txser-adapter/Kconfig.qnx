@@ -1,0 +1,15 @@
+menu "txser-adapter"
+
+config HB_PKG_TXSER_ADAPTER
+    depends on HB_COMP_HBRE
+    select HB_PKG_LIBVPF
+    select HB_PKG_LIBCAM
+    bool "Build txser-adapter"
+    default y
+
+config HB_PKG_TXSER_ADAPTER_PATH
+    depends on HB_PKG_TXSER_ADAPTER
+    string "Path to txser-adapter"
+    default "hbre/camsys/txser-adapter"
+
+endmenu

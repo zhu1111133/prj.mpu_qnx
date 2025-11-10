@@ -1,0 +1,14 @@
+.. _Usage Suggestions and Frequently Asked Questions-1:
+
+Usage recommendations and frequently asked questions
+-------------------------------------------------------
+
+1) Please read the user manual carefully before use.
+
+2) The filename of the image does not support Chinese characters, should not contain spaces, and it is best to use simple English with underscores.
+
+3) To increase the speed and success rate of image downloads in fastboot(udp), connect the board directly to the PC instead of using wireless network communication with the board.
+
+4) When configuring the network, carefully confirm that the board's network and the PC's network card address are on the same subnet.
+
+5) If the network is not accessible, please try turning off the firewall.

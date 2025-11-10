@@ -1,0 +1,20 @@
+# QNX使用eMMC
+
+J6X qnx 系统原生支持eMMC驱动，通过以下命令可以初始化eMMC并加载eMMC的分区：
+
+```
+devb-sdmmc-hobotj6x sdio addr=0x2500e200,irq=132,emmc blk naming=0#@ &
+
+##sdio配置
+addr=addr         The address of the interface
+irq=req           The interrupt used by the controller
+emmc              eMMC device is connected to the interface
+##blk配置
+blk               Open the blk dev support
+##naming
+naming=0#@        Set the partition name with GPT part name
+
+```
+
+关于devb-sdmmc-hobotj6x程序的使用说明，可以参考qnx源码中的~/hardware/bsp-qnx/src/hardware/devb/sdmmc/devb-sdmmc.use。
+

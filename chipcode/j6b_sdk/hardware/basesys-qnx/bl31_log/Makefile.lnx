@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-2.0
+#
+# Makefile for bl31 log driver
+#
+
+obj-$(CONFIG_BL31_LOG) += bl31_log.o
+
+KERNELDIR := ${OUTPUT_BUILD_DIR}/kernel
+
+PWD = $(shell pwd)
+
+OBJECT = ${PWD}/bl31_log.ko
+
+.PHONY: build install clean
+
+build:
+	$(MAKE) -C $(KERNELDIR) M=$(PWD) modules
+
+clean :
+	$(Q)$(MAKE) -C $(KERNELDIR) M=$(PWD) clean

@@ -1,0 +1,123 @@
+menu "out directory configuration"
+
+config OUTPUT_DIR
+	string
+	string "build output dir" if ADVANCE
+	default "${HR_TOP_DIR}/out/${HR_TARGET_MODE}-${CC_VER_STR}-${HR_TARGET_BIT}"
+
+config OUTPUT_HOST_TOOL_DIR
+	string
+	string "host tool dir" if ADVANCE
+	default "${HR_TOP_DIR}/out/host"
+
+config OUTPUT_BUILD_DIR
+	string
+	string "compile output dir" if ADVANCE
+	default "${OUTPUT_DIR}/build"
+
+config OUTPUT_HBROOTFS_DIR
+	string
+	string "hobot rootfs" if ADVANCE
+	default "${OUTPUT_DIR}/hbrootfs"
+
+config OUTPUT_HBUNITTEST_DIR
+	string
+	string "hobot unittest dir" if ADVANCE
+	default "${OUTPUT_DIR}/hbunittest"
+
+config OUTPUT_LOG_DIR
+	string
+	string "compile log dir" if ADVANCE
+	default "${OUTPUT_DIR}/log"
+
+config OUTPUT_TARGET_DIR
+	string
+	string "target (image/deb/sdk) output dir" if ADVANCE
+	default "${OUTPUT_DIR}/target"
+
+config TARGET_DEPLOY_DIR
+	string
+	string "middle output dir" if ADVANCE
+	default "${OUTPUT_TARGET_DIR}/deploy"
+
+config DEPLOY_OTAPACK_DIR
+	string
+	string "ota middle output dir" if ADVANCE
+	default "${TARGET_DEPLOY_DIR}/ota_packages"
+
+config DEPLOY_ROOTFS_DIR
+	string
+	string "rootfs middle output dir" if ADVANCE
+	default "${TARGET_DEPLOY_DIR}/rootfs"
+
+config DEPLOY_ROOTFS_DEV_DIR
+	string
+	string "rootfs-dev middle output dir" if ADVANCE
+	default "${TARGET_DEPLOY_DIR}/rootfs-dev"
+
+config DEPLOY_BASESYS_DIR
+	string
+	string "hobot base system output dir" if ADVANCE
+	default "${TARGET_DEPLOY_DIR}/basesystem"
+
+config DEPLOY_MIDDLEWARE_DIR
+	string
+	string "middleware output dir" if ADVANCE
+	default "${TARGET_DEPLOY_DIR}/middleware"
+
+config DEPLOY_APP_DIR
+	string
+	string "app output dir" if ADVANCE
+	default "${TARGET_DEPLOY_DIR}/app"
+
+config DEPLOY_ROOTFS_DIR
+	string
+	string "rootfs middle output dir" if ADVANCE
+	default "${TARGET_DEPLOY_DIR}/rootfs"
+
+config DEPLOY_INITRAMFS_DIR
+	string
+	string "initramfs middle output dir" if ADVANCE
+	default "${TARGET_DEPLOY_DIR}/initramfs"
+
+config DEPLOY_APPSDK_DIR
+	string
+	string "AppSDK middle output dir" if ADVANCE
+	default "${TARGET_DEPLOY_DIR}/AppSDK"
+
+config TARGET_PRODUCT_DIR
+	string
+	string "final output dir" if ADVANCE
+	default "${OUTPUT_TARGET_DIR}/product"
+
+config PRODUCT_IMAGE_DIR
+	string
+	string "image output dir" if ADVANCE
+	default "${TARGET_PRODUCT_DIR}/img_packages"
+
+config PRODUCT_OTA_DIR
+	string
+	string "ota output dir" if ADVANCE
+	default "${TARGET_PRODUCT_DIR}/ota_packages"
+
+config OTA_TOOLS_DIR
+	string
+	string "ota tools dir" if ADVANCE
+	default "${PRODUCT_IMAGE_DIR}/ota_tools"
+
+config PRODUCT_DEB_DIR
+	string
+	string "deb output dir" if ADVANCE
+	default "${TARGET_PRODUCT_DIR}/deb"
+
+config PRODUCT_APPSDK_DIR
+	string
+	string "AppSDK output dir" if ADVANCE
+	default "${TARGET_PRODUCT_DIR}/AppSDK"
+
+config PRODUCT_PLATFORMSDK_DIR
+	string
+	string "PlatformSDK output dir" if ADVANCE
+	default "${TARGET_PRODUCT_DIR}/PlatformSDK"
+
+endmenu

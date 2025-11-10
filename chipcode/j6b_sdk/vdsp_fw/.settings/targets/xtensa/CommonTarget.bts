@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<BuildTarget tool="xtensa" version="1.0">
+    <BuildSettings>
+        <BaseSettings path="project">
+            <LinkerOptions>
+                <StringListMapOptions>
+                    <StringListMapEntry>
+                        <key>LibrarySearchPath</key>
+                        <value flag="-L" inheritance="prepend">
+                            <ListEntry>${workspace_loc:vdsp_fw/external/libxi_ref/lib}</ListEntry>
+                            <ListEntry>${workspace_loc:vdsp_fw/external/xcvFrameLibRef/lib}</ListEntry>
+                            <ListEntry>${workspace_loc:vdsp_fw/bsp_project/stllib/lib}</ListEntry>
+                        </value>
+                    </StringListMapEntry>
+                    <StringListMapEntry>
+                        <key>Libraries</key>
+                        <value flag="-l" inheritance="prepend">
+                            <ListEntry>xcv_frame_ref</ListEntry>
+                            <ListEntry>xi_ref</ListEntry>
+                            <ListEntry>xtnx_stl</ListEntry>
+                            <ListEntry>xtutil</ListEntry>
+                            <ListEntry>idma-os</ListEntry>
+                            <ListEntry>xos</ListEntry>
+                        </value>
+                    </StringListMapEntry>
+                </StringListMapOptions>
+                <LinkerSupport custom="true" key="-mlsp=" value="${workspace_loc:vdsp_fw/custom_lsp/q8-min-rt}"/>
+            </LinkerOptions>
+        </BaseSettings>
+        <OverriddenSettings>
+            <OverriddenSettingsEntry>
+                <key>test</key>
+                <value path="test">
+                    <PreprocessorOptions>
+                        <StringListMapOptions>
+                            <StringListMapEntry>
+<key>Includes</key>
+<value flag="-I" inheritance="prepend">
+    <ListEntry>${workspace_loc:vdsp_fw/include}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/hardware}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/stllib}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/rpmsg/include}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/driver/watchdog}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/driver/uart}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/driver/timesync}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/test}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/test/inc}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/test/autotest/flip_ivp_test}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/external}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/external/libxi/include}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/external/libxi_ref/include}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/external/xcvFrameLib/inc}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/external/xcvFrameLibRef/inc}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/external/TileManager/inc}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/external/TileManager_FIK/inc}</ListEntry>
+</value>
+                            </StringListMapEntry>
+                        </StringListMapOptions>
+                        <KeyValueListMapOptions>
+                            <KeyValueListMapEntry>
+<key>Defines</key>
+<value flag="-D" inheritance="append">
+    <ListEntry key="PROC_Vision_Q8" value=""/>
+    <ListEntry key="CONFIG_Vision_Q8" value=""/>
+    <ListEntry key="CONFIG_VDSP0" value=""/>
+    <ListEntry key="CONFIG_TEST_CASE" value=""/>
+    <ListEntry key="XI_XV_TILE_COMPATIBILITY" value=""/>
+    <ListEntry key="CONFIG_ARCH_HOBOT_SOC_SIGIE" value="1"/>
+    <ListEntry key="XI_XV_TILE_COMPATIBILITY" value=""/>
+</value>
+                            </KeyValueListMapEntry>
+                        </KeyValueListMapOptions>
+                    </PreprocessorOptions>
+                </value>
+            </OverriddenSettingsEntry>
+            <OverriddenSettingsEntry>
+                <key>samples</key>
+                <value path="samples">
+                    <PreprocessorOptions>
+                        <StringListMapOptions>
+                            <StringListMapEntry>
+<key>Includes</key>
+<value flag="-I" inheritance="prepend">
+    <ListEntry>${workspace_loc:vdsp_fw/include}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/hardware}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/stllib}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/rpmsg/include}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/driver/watchdog}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/driver/uart}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/driver/timesync}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/test}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/test/inc}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/test/autotest/flip_ivp_test}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/external}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/external/libxi/include}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/external/libxi_ref/include}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/external/xcvFrameLib/inc}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/external/xcvFrameLibRef/inc}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/external/TileManager/inc}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/external/TileManager_FIK/inc}</ListEntry>
+</value>
+                            </StringListMapEntry>
+                        </StringListMapOptions>
+                        <KeyValueListMapOptions>
+                            <KeyValueListMapEntry>
+<key>Defines</key>
+<value flag="-D" inheritance="append">
+    <ListEntry key="PROC_Vision_Q8" value=""/>
+    <ListEntry key="CONFIG_Vision_Q8" value=""/>
+    <ListEntry key="CONFIG_VDSP0" value=""/>
+    <ListEntry key="CONFIG_TEST_CASE" value=""/>
+    <ListEntry key="XI_XV_TILE_COMPATIBILITY" value=""/>
+    <ListEntry key="CONFIG_ARCH_HOBOT_SOC_SIGIE" value="1"/>
+</value>
+                            </KeyValueListMapEntry>
+                        </KeyValueListMapOptions>
+                    </PreprocessorOptions>
+                </value>
+            </OverriddenSettingsEntry>
+            <OverriddenSettingsEntry>
+                <key>bsp_project</key>
+                <value path="bsp_project">
+                    <PreprocessorOptions>
+                        <StringListMapOptions>
+                            <StringListMapEntry>
+<key>Includes</key>
+<value flag="-I" inheritance="prepend">
+    <ListEntry>${workspace_loc:vdsp_fw/include}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/include}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/driver}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/driver/mailbox/ipc/os}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/driver/mailbox/ipc/common}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/driver/mailbox/ipc/platform/vdspsys}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/driver/mailbox/ipc/config/vdspsys}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/driver/mailbox/mbox/os/xos}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/driver/mailbox/mbox/common}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/driver/mailbox/mbox/platform/vdspsys}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/driver/mailbox/ipcfhal}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/driver/hwspinlock/os/xos}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/driver/hwspinlock/common}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/driver/hwspinlock/platform/vdspsys}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/driver/watchdog}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/driver/timesync}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/driver/uart}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/log}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/memory_manager}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/resource_table}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/rpmsg/include}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/stllib}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/coredump}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/hardware}</ListEntry>
+    <ListEntry>${workspace_loc:vdsp_fw/bsp_project/osal}</ListEntry>
+</value>
+                            </StringListMapEntry>
+                        </StringListMapOptions>
+                        <KeyValueListMapOptions>
+                            <KeyValueListMapEntry>
+<key>Defines</key>
+<value flag="-D" inheritance="append">
+    <ListEntry key="CONFIG_HEAP_CLEAR_MEMORY_ON_FREE" value="0"/>
+    <ListEntry key="IPC_XOS" value="1"/>
+    <ListEntry key="IPC_SHM_INS_MUTEX" value=""/>
+    <ListEntry key="IPC_SHM_CHN_MUTEX" value=""/>
+    <ListEntry key="THREAD_STACK_CHECK" value=""/>
+    <ListEntry key="CONFIG_PLATFORM_INIT_BUILTIN_THREADS" value=""/>
+    <ListEntry key="CONFIG_TEST_CASE" value=""/>
+    <ListEntry key="CONFIG_ARCH_HOBOT_SOC_SIGIE" value="1"/>
+</value>
+                            </KeyValueListMapEntry>
+                        </KeyValueListMapOptions>
+                    </PreprocessorOptions>
+                </value>
+            </OverriddenSettingsEntry>
+        </OverriddenSettings>
+    </BuildSettings>
+</BuildTarget>

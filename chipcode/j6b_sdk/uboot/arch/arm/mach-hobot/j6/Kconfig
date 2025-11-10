@@ -1,0 +1,179 @@
+if HOBOT_J6
+
+choice
+	prompt "Hobot Jounery 6 board select"
+
+config TARGET_EVM_J6B
+	bool "J6B Development Verification board"
+	select HOBOT_J6B
+	select TARGET_EVM
+	select HOBOT_DW8250
+	help
+	  J6B-EVM is a development board for Hobot Jounery 6 Pro SoC,
+	  with full function and physical connectors support like MIPI,
+	  JTAG, MAC, SD card, CAN, QSPI, PCIe, USB-to-serial...
+
+config TARGET_EVM_J6P
+	bool "J6P Development Verification board"
+	select HOBOT_J6P
+	select TARGET_EVM
+	select HOBOT_DW8250
+	help
+	  J6P-EVM is a development board for Hobot Jounery 6 Pro SoC,
+	  with full function and physical connectors support like MIPI,
+	  JTAG, MAC, SD card, CAN, QSPI, PCIe, USB-to-serial...
+
+config TARGET_VIRT_J6P
+	bool "Virtual J6P Development board"
+	select HOBOT_J6P
+	select TARGET_VIRT
+	help
+	  Virt-J6P is a virtual development board for Hobot j6p SoC based on QEMU,
+	  with a few part of function and physical connectors support
+	  like eMMC, MAC, SDIO, GPIO, I2C, PCIe, USB...
+
+config TARGET_FPGA_J6P
+	bool "J6P FPGA Verification board"
+	select HOBOT_DW8250
+	select HOBOT_J6P
+	select TARGET_FPGA
+	help
+	  FPGA is a verification board for Hobot Jounery 6 Pro SoC,
+	  with a little function and physical connectors support like UART,
+	  JTAG, eMMC, PCIe, USB-to-serial...
+
+config TARGET_EVM_J6E
+	bool "J6E Development Verification board"
+	select HOBOT_J6E
+	select TARGET_EVM
+	select HOBOT_DW8250
+	help
+	  J6E-EVM is a development board for Hobot Jounery 6 Edition SoC,
+	  with full function and physical connectors support like MIPI,
+	  JTAG, MAC, SD card, CAN, QSPI, PCIe, USB-to-serial...
+
+config TARGET_VIRT_J6E
+	bool "Virtual J6E Development board"
+	select HOBOT_J6E
+	select TARGET_VIRT
+	help
+	  Virt-J6E is a virtual development board for Hobot j6e SoC based on QEMU,
+	  with a few part of function and physical connectors support
+	  like eMMC, MAC, SDIO, GPIO, I2C, PCIe, USB...
+
+config TARGET_FPGA_J6E
+	bool "J6E FPGA Verification board"
+	select HOBOT_DW8250
+	select HOBOT_J6E
+	select TARGET_FPGA
+	help
+	  FPGA is a verification board for Hobot Jounery 6 Edition SoC,
+	  with a little function and physical connectors support like UART,
+	  JTAG, eMMC, PCIe, USB-to-serial...
+
+endchoice
+
+config HOBOT_J6B
+	bool
+
+config HOBOT_J6P
+	bool
+
+config HOBOT_J6E
+	bool
+
+config TARGET_FPGA
+	bool
+
+config TARGET_EVM
+	bool
+
+config TARGET_VIRT
+	bool
+
+config SYS_SOC
+	default "hobot"
+
+config SYS_MALLOC_F_LEN
+	default 0x4000
+
+
+menu "Horizon Robotics Journey 6 SoC features"
+
+config SYS_NON_INTER_DDR_BASE
+	hex "Non-interleave DDR Base Address"
+	depends on HOBOT_J6P
+	default 0x3000000000
+
+config SYS_INTERLEAVE_DDR_BASE
+	hex "Interleave DDR Base Address"
+	depends on HOBOT_J6P
+	default 0x1000000000
+
+config SYS_OCM_BASE
+	hex "On-Chip SRAM Base Address"
+	depends on HOBOT_J6P
+	default 0x04000000
+
+config SYS_J6E_LOW_DDR_BASE
+	hex "J6E Low DDR Base Address"
+	depends on HOBOT_J6E
+	default 0x80000000
+
+config SYS_J6E_HIGH_DDR_BASE
+	hex "J6E High DDR Base Address"
+	depends on HOBOT_J6E
+	default 0x400000000
+
+config HOBOT_SWITCH_TO_EL2
+	bool "Force switch to EL2"
+	help
+	  This option is used to switch CPU into EL2 state. When verifying on the FPGA,
+	  there is no BL31 environment, and the CPU cannot directly enter the EL2 state,
+	  so it is necessary to switch the CPU to the EL2 state when U-boot starts executing.
+
+config RANDOM_KERNEL_ADDR
+	bool "Random kernel address"
+	help
+	  This option is used to randomize the kernel image loading address.
+	  Enabling it will add a random address within a 64MB range to kernel_addr_r.
+	  The address will be aligned to 2MB boundaries, and if it's not aligned,
+	  it will be relocated to a 2MB aligned address.
+
+config HOBOT_INVALID_RUNTIME_SLOT_ON
+	bool "Support to invalid current slot when secure boot check image valid failed"
+	help
+	  This option is used to open or close the feature--when secure boot failed,the system
+	  could invalid current a/b slot
+
+config HOBOT_PROTECT_SECURE_MEMORY
+	bool "Support to protect secure memory"
+	help
+	  This option is used to reserved secure memory.
+
+config HB_SEC_ENHANCE
+	bool "HOBOT Secure Ehancement"
+	default n
+	help
+	  This option is used to enable the HOBOT Secure Ehancement.
+	  SPL code would be protect by firewall to avoid unexpected destruction
+	  UBOOT code would be protect by firewall to avoid unexpected destruction
+
+source "board/hobot/common/Kconfig"
+
+endmenu
+
+config SYS_CONFIG_NAME
+	default "hobot-j6e" if HOBOT_J6E
+	default "hobot-j6p" if HOBOT_J6P
+	default "hobot-j6b" if HOBOT_J6B
+config HB_HW_CONFIG_DTB
+	bool "Horizon hardware config dtb"
+	depends on OF_CONTROL
+	help
+	  This option is used to support hardware config dtb
+source "board/hobot/j6-qemu/Kconfig"
+source "board/hobot/fpga/Kconfig"
+source "board/hobot/evm/Kconfig"
+
+endif

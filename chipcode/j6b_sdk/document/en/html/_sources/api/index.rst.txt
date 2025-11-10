@@ -1,0 +1,11 @@
+.. generated toc file
+
+J6X Platform Underlying Software Interface Manual
+==================================================
+
+.. toctree::
+   :numbered:
+   :caption: Contents:
+
+   ./basic_api/index.rst
+   ./media_api/index.rst

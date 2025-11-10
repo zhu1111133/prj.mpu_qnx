@@ -1,0 +1,140 @@
+Summary of J6X Flash Usage
+====================================================================
+
+This document mainly summarizes the read, write, and erase operations on various partitions of the flash by different modules during different stages.
+
+Upgrade Related
+---------------------------------------------
+
+The code for flash operations related to upgrading is mainly located in the ``mcu/Service/HouseKeeping/OtaFlash/src/virt_xspi_hal.c`` file. When customers integrate ``OtaFlash_MainFunction()`` in their tasks, it will periodically check whether to perform flash-related read, write, or erase operations.
+
+This includes the following scenarios:
+
+Startup Stage
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+During the startup stage, the system will perform operations to read the partition table. For secure and non-secure boards, the partition table contents are read as follows:
+
+- For secure boards, relevant information about IVT_HOST and flash_key is read from the fpt partition in the flash. The IVT_HSM information is transferred to the MCU's SRAM by the HSM, so there is no need to obtain it again from flash.
+
+- For non-secure boards, relevant information about IVT_HSM_RAW and IVT_HOST is read from the fpt partition in the flash.
+
+These operations are mainly implemented in the ``VirtXspi_GetPartitionFromFlash()`` function.
+
+Image Upgrade
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The upgrade process mainly includes OTA operations, fastboot operations, and dd operations. The flash operations performed by these three methods are generally the same, initiated by the user, with the only difference being the partitions that are flashed.
+
+- OTA Operation: The partitions that will be flashed include: misc, HSM_FW, HSM_FW_bak, HSM_RCA, HSM_RAC_bak, keyimage, keyimag_bak, SBL, SBL_bak, scp_a, scp_b, spl_a, spl_b, MCU_a, and MCU_b partitions.
+
+- Fastboot Operation: This operation can flash all partitions in the flash.
+
+- dd Operation: : Also initiated by the user, this operation can flash all partitions in the entire flash.
+
+All read, write, and erase operations on flash are mainly implemented in the ``VirtXspi_WriteData()`` and ``VirtXspi_ReadData()`` functions.
+
+Partition Synchronization
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+After a successful OTA, partition synchronization is performed, mainly involving primary-backup synchronization and AB synchronization.
+
+Primary-backup synchronization is triggered on the next boot after the OTA finishes. AB synchronization occurs in the same manner as primary-backup synchronization if Ab sync is enabled. It is triggered on the next boot after the OTA finishes. If Ab sync is not enabled, an AB synchronization is performed during the initial stage of the OTA upgrade.
+
+Primary-backup Synchronization
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+This primarily involves reading and writing the following partitions: HSM_FW, HSM_FW_bak, HSM_RCA, HSM_RAC_bak, keyimage, keyimag_bak, SBL, and SBL_bak.
+
+- The image is read from the primary partition and written to the backup partition.
+
+- If the current primary partition fails to boot, the system will perform a backup partition synchronization to the primary partition, restoring the version from the backup partition.
+
+AB Synchronization
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+It mainly reads and writes the following partitions:
+scp_a, scp_b, spl_a, spl_b, MCU_a, and MCU_b.
+If a reboot occurs before synchronization is complete, the synchronization operation will be triggered again after the reboot, continuing until the synchronization is finished.
+
+The main functions related to primary-backup synchronization and AB synchronization are implemented in the ``VirtXspi_WriteCmd()`` function.
+
+
+Boot Related
+---------------------------------------------
+
+The low-level implementation for reading the flash image is in ``mcu/McalCdd/Boot/LoadImage/src/LoadImage_Lld_ReadImage.c``.
+The low-level implementation for erasing the misc slot that has been read is in ``mcu/McalCdd/Boot/LoadImage/src/LoadImage_Lld_CheckPartition.c``.
+
+- During the SBL phase, the xspi interface is used to read the mcu image in the flash. In case of misc anomalies and after an ota restart, the xspi interface will be used to erase and write the misc partition in the flash.
+
+- In the AUTOSAR phase, the ``AcoreBootLoaderFlag()`` function is used to read the flag information at location 0x1980000U in the flash. If the flag is set, the AUTOSAR will be in the mcuonly state.
+
+- In the AUTOSAR phase, the flash interface is used to read the flash image, and the ``RunAcoreBoot()`` function is used to read the spl image from flash. During the reading process, the ``Fls_MainFunction()`` from the boot module ``LoadImage_Lld_AUTOSAR_ReadFlashRequest()`` is used instead.
+
+- In the AUTOSAR phase, when restarting the A-core, the flash interface is used to read the flash image, and the ``Bl_BootMainDomainImage()`` function is used to read the spl image from flash. During the reading process, the ``Fls_MainFunction()`` from the boot module ``LoadImage_Lld_AUTOSAR_ReadFlashRequest()`` is used instead.
+
+- In the AUTOSAR phase, slot switching is implemented with shell commands set in ``mcuonly`` mode. These commands use the flash interface to erase the flash partition data, with ``Fls_MainFunction()`` executed periodically in the ``Horizontask.c``. The implemented commands are ``BootFlag`` and ``bootsetslot``. For details on the Boot interface, refer to the :doc:`Application API <../mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_api_guide_en>`.
+
+
+Crypto Related
+---------------------------------------------
+During the AUTOSAR phase, when the user utilizes the keystore function, the corresponding key will be written to flash, triggering read and write operations on the flash. These operations will be initiated by the user.
+
+Current status: Currently, only the interface is reserved, and the customer needs to implement the function for storing the keys themselves.
+
+The Crypto driver will call the user-implemented functions in the following interfaces:
+
+- ``Crypto_InstallKeyElement()``
+
+- ``Crypto_ImportKeyElementFromFls()``
+
+Both of these interfaces need to be called by the user to implement key injection.
+Operating partition: keystore partition
+
+
+HSM Related
+---------------------------------------------
+The HSM-related code is managed as closed-source and only performs read operations from flash during the boot stage, as follows:
+
+- During boot, HSM reads the keyimage, SBL, and RCA images from flash.
+    Read partitions: HSM_RCA, HSM_RCA_bak, keyimage, keyimage_bak, SBL, and SBL_bak.
+
+- During boot, boot debug reads the APDP data.
+    Read partition: HB_APDP.
+
+Acore Related
+---------------------------------------------
+
+The Acore performs read and write operations on flash through the mtd file node. In addition to the dd command mentioned above, there are several other common commands as follows:
+
+hb_version
+~~~~~~~~~~~~~~~~~~~
+
+The hb_version command is mainly used to obtain the version information of various images. When querying the SPL image version, hb_version performs operations to read the SPL partition from the flash image. 
+
+.. code-block:: C
+
+    # get all version
+    ...
+    spl_ver=$(strings /dev/block/platform/by-name/spl_cur | grep -m 1 "U-Boot SPL")
+    ...
+
+ota_tool
+~~~~~~~~~~~~~~~~~~~
+
+In the OTA operations described in the previous sections, this command is invoked and is also called when actively switching partitions, which involves writing to the misc partition in the flash.
+
+.. code-block:: C
+
+    ota_tool -s 0
+
+
+Operations to Query Device Board Type
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+When querying the type of the device, such as international, SM, secure, or non-secure, the following commands are commonly used, which involve reading the HSM_FW partition in the flash.
+
+.. code-block:: C
+
+    [ -n "$(cat /proc/version_hsm)" ] && echo "secure" || echo "non-secure"; [ -n "$(hexdump -C /dev/block/platform/by-name/HSM_FW -n 1 | grep ad)" ] && echo "SM oscca" || ([ -n "$(hexdump -C /dev/block/platform/by-name/HSM_FW -n 4 | grep 'ed 44 47 14')" ] && echo "international fips") || ([ -n "$(provision_tool --get-lifecycle | grep LIFECYCLE_OHP)" ] && echo "international fips ohp")
+
+

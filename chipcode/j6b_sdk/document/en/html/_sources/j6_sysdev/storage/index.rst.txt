@@ -1,0 +1,11 @@
+.. generated toc file
+
+Storage
+========
+
+.. toctree::
+   :caption: Contents:
+
+   ./ddr/index.rst
+   ./emmc/index.rst
+   ./flash/index.rst

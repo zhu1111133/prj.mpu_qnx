@@ -1,0 +1,18 @@
+{
+    "SBL_recovery": {
+		"components":[],
+		"post_cmd":[
+			"cp ${PRODUCT_IMAGE_DIR}/SBL.img ${PRODUCT_IMAGE_DIR}/recovery_img/SBL_r.img",
+			"cp ${PRODUCT_IMAGE_DIR}/SBL_nose.img ${PRODUCT_IMAGE_DIR}/recovery_img/SBL_r_nose.img"
+		],
+		"depends": ["SBL_a"],
+        "medium": "nor",
+        "fs_type": null,
+        "load_addr": "0x3fe00000",
+        "entry_addr": "0x3fe00000",
+        "part_type": "PERMANENT",
+        "nose_support": true,
+        "magic": "HSBL",
+        "size": "768k"
+    }
+}

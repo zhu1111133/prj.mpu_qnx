@@ -1,0 +1,7 @@
+if TARGET_FPGA
+config SYS_BOARD
+	default "fpga"
+
+config SYS_VENDOR
+	default "hobot"
+endif

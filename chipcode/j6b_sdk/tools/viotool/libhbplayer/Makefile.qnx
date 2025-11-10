@@ -1,0 +1,20 @@
+LIST=CPU
+EXCLUDE_OBJS+=arc4random.o
+EXCLUDE_OBJS+=bufferevent_async.o
+EXCLUDE_OBJS+=epoll_sub.o
+EXCLUDE_OBJS+=bufferevent_async.o
+EXCLUDE_OBJS+=evthread_pthrea.o
+EXCLUDE_OBJS+=win32select.o
+
+EXCLUDE_OBJS+=buffer_iocp.o
+EXCLUDE_OBJS+=event_iocp.o
+EXCLUDE_OBJS+=evthread_win32.o
+
+
+ifndef QRECURSE
+QRECURSE=recurse.mk
+ifdef QCONFIG
+QRDIR=$(dir $(QCONFIG))
+endif
+endif
+include $(QRDIR)$(QRECURSE)

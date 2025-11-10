@@ -1,0 +1,37 @@
+VDSP Working Status Check
+------------------------------------------------------------------------------------------------------------------
+
+Refer to the following method to check the VDSP working status and the version of the currently running VDSP firmware:
+
+Checking VDSP Working Status:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The command to check the VDSP working status is as follows. If the output shows running, it indicates that the VDSP is functioning properly. If it shows offline, it means the VDSP is not working correctly.
+
+.. code:: shell
+
+	#J6X VDSP0
+	cat /sys/class/remoteproc/remoteproc1/state
+
+Checking VDSP Firmware Version:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+You need to first load and start the VDSP, and then unload it to stop the VDSP.
+
+.. note::
+   In the commands below, vdsp_fwpath refers to the directory where the firmware is stored, for example: /app/testcase/S05_VDSP/testsuite. vdsp_fwname refers to the firmware file name, for example: vdspsample.
+
+.. code:: shell
+
+	#J6X VDSP0
+	echo -n {vdsp_fwpath} > /sys/module/firmware_class/parameters/path
+	echo {vdsp_fwname} > /sys/class/remoteproc/remoteproc1/firmware
+	echo start > /sys/class/remoteproc/remoteproc1/state
+	echo stop > /sys/class/remoteproc/remoteproc1/state
+
+Check the VDSP firmware version information:
+
+.. code:: shell
+
+	#J6X VDSP0
+	cat /sys/class/remoteproc/remoteproc1/version

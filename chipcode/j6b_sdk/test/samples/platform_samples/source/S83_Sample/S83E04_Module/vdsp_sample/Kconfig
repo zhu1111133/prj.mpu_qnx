@@ -1,0 +1,18 @@
+menu "vdsp-sample"
+
+config HB_PKG_VDSP_SAMPLE
+    depends on HB_COMP_SAMPLE
+    select HB_PKG_LIBVDSP
+    select HB_PKG_LIBRPMSG
+    select HB_PKG_LIBHBMEM
+    select HB_PKG_LIBIPCFHAL
+    select HB_PKG_VDSPFW
+    bool "Build vdsp sample"
+    default y
+
+config HB_PKG_VDSP_SAMPLE_PATH
+    depends on HB_PKG_VDSP_SAMPLE
+    string "Path to vdsp sample"
+    default "test/samples/platform_samples/source/S83_Sample/S83E04_Module/vdsp_sample/"
+
+endmenu

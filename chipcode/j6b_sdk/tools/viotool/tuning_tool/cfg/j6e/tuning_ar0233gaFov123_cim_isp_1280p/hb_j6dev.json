@@ -1,0 +1,30 @@
+{
+    "comment": "1v raw12 1920x1080: ar0233(galaxy fov123) -> max96712 sub-board",
+    "deserial_0": {
+        "deserial_name": "max96712",
+        "deserial_addr": "0x29",
+        "deserial_gpio": {
+                "camerr_pin": [4, 6, 8, 10],
+                "trig_pin": [14]
+        },
+        "poc": {
+                "poc_addr": "0x28",
+                "poc_map": "0x3210"
+        }
+    },
+    "port_0": {
+        "sensor_name": "ar0233std",
+        "calib_lname": "disable",
+        "serial_addr": "0x40",
+        "sensor_addr": "0x10",
+        "eeprom_addr": "0x50",
+        "sensor_mode": 5,
+        "fps": 30,
+        "width": 1920,
+        "height": 1280,
+        "extra_mode": 4,
+        "config_index": 0,
+        "deserial_index": 0,
+        "deserial_port": 0
+    }
+}

@@ -1,0 +1,265 @@
+# DDR Feature Overview
+**DDR Channels:**
+ The J6B supports 1 DDR channel with a 32-bit bus width and a maximum DDR chip capacity of 8GB.
+
+**Supported DDR Types:**
+ The chip is compatible with LPDDR4, LPDDR4X, and LPDDR5 DDR types.
+ Currently, the software supports LPDDR5, with a maximum data rate of 6400Mbps.
+
+# DDR Identification
+
+The DDR driver uses an ADC on the MCU to identify the DDR specifications on the hardware. The design can modify ADC sampling values to select different initialization logic for the DDR configuration.
+
+In the reference schematic:  One end of DDR_Type connects to the MCU ADC, while the other connects to a voltage divider circuit. By adjusting the resistors, the ADC sampling value can be changed.
+
+![](media_en/image-adc-sche.png)
+
+The DDR driver focuses on the following parameters:
+
+- DDR Type: The DDR chip type, such as LPDDR4, LPDDR4X, or LPDDR5.
+- Rank: The rank type of DDR chips, either **Single Rank** or **Dual Rank**.
+- Swap: Pin connection configuration between the controller and DDR. Multiple lines of DDR chips can be flexibly connected to the DDR controller, but in order to unify the DDR driver, Horizon will provide a reference design for the connection. There are up to 2 reference designs (currently there is only one), and the Swap here indicates which reference design is used.
+
+There are three DDR types, two types of ranks, and two swap options. However, LPDDR4/LPDDR4X chips only support Single Rank, so currently there are up to 8 possible combinations. Horizon divides the 1.8V voltage into 8 ranges, with each voltage range indicating specific DDR information on the hardware.
+
+The relationship between ADC values and DDR types is shown in the table below:
+
+| Voltage(mV) | Code | DDR Type |           Rank           |   Swap   |
+| :---------: | :--: | :------: | :----------------------: | :------: |
+|    0~180    | 0x0  |  LPDDR5  |       Single Rank        |  Swap0   |
+|   181~360   | 0x1  |  LPDDR5  |        Dual Rank         |  Swap0   |
+|   361~560   | 0x2  |  LPDDR5  |       Single Rank        |  Swap1   |
+|   561~780   | 0x3  |  LPDDR5  |        Dual Rank         |  Swap1   |
+|   781~1010  | 0x4  |  LPDDR4X |       Single Rank        |  Swap0   |
+|   1011~1250 | 0x5  |  LPDDR4X |       Single Rank        |  Swap1   |
+|   1251~1490 | 0x6  |  LPDDR4  |       Single Rank        |  Swap0   |
+|   1491~1800 | 0x7  |  LPDDR4  |       Single Rank        |  Swap1   |
+
+
+# DDR Images
+
+The DDR image (DDR driver) consists of two parts: DDR control logic and DDR parameters.
+
+- The DDR control logic, referred to as **DDRC**, is mainly responsible for controlling the DDR controller and DDR PHY. It obtains the necessary parameters from the DDR parameter image to implement processes such as DDR initialization and DDR sleep/wake-up.
+- The DDR parameters, referred to as **DDRP**, contain the parameters required by the DDR controller and DDR PHY during the initialization and sleep/wake-up processes.
+
+The DDR image (DDR driver) is stored in the SBL and is currently closed source; the parameter section will be open sourced in the future.
+
+During startup, the SBL running on the MCU reads the ADC value required by the DDR image, passes this information to the DDR image, and then calls the DDR image functions to begin DDR initialization.
+
+## DDR Image Log Output
+
+During initialization, the DDR image prints key information.
+
+```
+DDRC: INFO: ddrc_sw_v:1.0.0 Jun 10 2025 - 19:49:17 ffff688 clean
+DDRP: INFO: ddrp_sw_v:1.0.0 Jun 10 2025 - 19:49:57 a69b588 dirty
+NOTICE: begin init ddr, freq:6400 mode:7
+DDRC: INFO: DDR CS Num : 2
+DDRC: INFO: DDR BOOT DATARATE : 6400MT/s
+DDRC: INFO: DDR Type : LPDDR5
+DDRC: INFO: DDR Swap Type : 0
+DDRC: INFO: DDR Board ID : 1
+DDRC: INFO: DDR Inline ecc : 0
+DDRC: INFO: boot flag: 0x1
+DDRC: INFO: DDRSys0 Initializing...
+DDRC: INFO: Freq = 6400
+DDRC: INFO: DDRSys0 Initializing done
+DDRC: INFO: Manufacturer: 255(Micron)
+DDRC: INFO: Sys infomation:
+DDRC: INFO: DDRSys inited, Boot Freq: 6400Mbps
+DDRC: INFO:  Density:0x0000000200000000(4GB)
+DDRC: INFO:  Useable Size:0x0000000200000000(4096MB)
+DDRC: INFO: ddr init spend time 0x000000000008b388
+```
+
+Information starting with "DDRC" is the output of DDRC, and information starting with "DDRP" is the output of DDRP. Key details to note are as follows:
+
+- ddrc_sw_v:  This line represents DDRC image information.
+  - `0.0.0`: The software version number.
+  - `May 13 2024 - 13:59:01`: The compilation time.
+  - `64c117e`: The Git SHA1 ID at the time of compilation.
+  - `clean`: No modifications in the Git library; `dirty`: There are local changes not yet committed.
+- ddrp_sw_v: DDRP image information, with the same meaning as `ddrc_sw_v`.
+- CS Num: The rank type of the DDR chip.
+- BOOT DATARATE: The DDR initialization frequency.
+- DDR Type: The type of DDR, which can be LPDDR5, LPDDR4X, or LPDDR4. Currently, only LPDDR5 is supported.
+- Swap Type: The connection type between DDR chips and the main controller, currently only `swap0`.
+- ADC: The specific voltage value passed by the caller to the DDR driver.
+- Manufacturer: Manufacturer information read from the DDR chip by the DDR driver.
+- Density: The size of a single-channel DDR chip.
+- Useable Size: The usable capacity of a single DDR chip. The usable capacity changes after enabling Inline ECC.
+
+The manufacturer information follows the JEDEC JEP166E standard, as shown in the following table:
+
+| CODE |            Manufacturer            |
+| :--: | :--------------------------------: |
+| 0x01 |              Samsung               |
+| 0x05 |               Nanya                |
+| 0x06 |              Sk Hynix              |
+| 0x08 |              Winbond               |
+| 0x09 |                ESMT                |
+| 0x13 |                CXMT                |
+| 0x1A | Xi'an UniIC Semiconductors Co.,Ltd |
+| 0x1C |                JSC                 |
+| 0xF8 |              Fidelix               |
+| 0xF9 |            Ultra Memory            |
+| 0xFD |             Ap Memory              |
+| 0xFF |               Micron               |
+
+
+# DDR System Address and Interleaving
+
+On the J6B, the system memory addresses for DDR memory are as follows:
+
+- `0x00_8000_0000` ~ `0x00_FFFF_FFFF`, corresponding to 2GB ~ 4GB.
+- `0x02_0000_0000` ~ `0x03_FFFF_FFFF`, corresponding to 8GB ~ 16GB.
+
+For example, in a system using 4GB DDR chips, with Inline ECC disabled, the system address ranges are as follows:
+
+|          Address Range          | Size |
+| :-----------------------------: | :--: |
+| 0x00_8000_0000 ~ 0x00_FFFF_FFFF | 2GB  |
+| 0x02_8000_0000 ~ 0x02_FFFF_FFFF | 2GB  |
+
+
+# DDR Combination Solutions
+
+J6B supports a single DDR chip with a 32-bit bus width and a DDR frequency of 6400Mbps. The theoretical maximum bandwidth is:
+
+<div>
+32bit x 6400Mbps = 204800Mb/s = 25600MB/S = 25GB/s
+</div>
+
+# DDR Function Safety
+
+## DDR Inline ECC
+
+Inline ECC protects DDR data by performing ECC (Error-Correcting Code) checks and storing ECC data within the DDR chips. This contrasts with side-band ECC, where ECC data is stored in a separate DRAM.
+
+The DDR controller generates ECC SECDED (Single Error Correction, Double Error Detection) data for actual data and stores it in additional DDR chips. This allows single-bit error correction and double-bit error detection on the data sent to DDR chips.
+
+The process for generating and verifying ECC is as follows:
+
+- The controller generates ECC data based on the actual write (WR) data. Both the write data and the ECC data are stored in memory.
+- During a read (RD) operation, the controller reads both the data and the corresponding ECC data from memory. The controller regenerates ECC data from the received data and compares it with the received ECC data.
+- If they match, no error occurs. If they don't match, the ECC SECDED mechanism enables the controller to correct any single-bit errors and detect double-bit errors.
+
+When the ECC function is enabled, memory size reduces to 7/8 of the original, with the remaining high address 1/8 used for storing check bits. 8 bits of data corresponds to 1 bit ECC data. Thus, 7/8 of the data region corresponds to 7/64 of the ECC region, resulting in a net waste of  (1/8 - 7/64) = 1/64 of the memory.
+
+After enabling Inline ECC, the Inline ECC protection region needs to be initialized to 0, which will cause the boot time to become longer.
+
+### Inline ECC Configuration
+
+- Inline ECC supports different protection granularities, which can be set to 1/8, 1/16, 1/32, 1/64 of the total capacity.
+
+- The lowest 7 regions can optionally be configured as Inline ECC regions. Each bit of parameter map[6:0] controls whether the corresponding region is Inline ECC.
+
+  For example, setting `0x7F` enables Inline ECC for all 7 regions, while `0x1` enables it only for the 0th region.
+
+- For the case where granularity `granu` is configured as 0, there are a total of 8 regions, with the highest region being the ECC region. Whether Inline ECC is enabled for the remaining 7 regions is controlled by `map[6:0]`.
+
+  For the case where granularity `granu` is configured as 1, there are a total of 16 regions, with the highest 2 regions (1/8 of a single DDR chip) being ECC regions. Whether Inline ECC is enabled for the lowest 7 regions is controlled by `map[6:0]`, while whether regions 7 to 13 are Inline ECC regions is controlled by another configuration, `map_other`.
+
+  - If `map_other` is configured as 1, the remaining regions enable Inline ECC.
+  - If `map_other` is configured as 0, the remaining regions disable Inline ECC.
+
+Thus, the Inline ECC-related configurations are as follows:
+
+- granularity[1:0]: Controls the granularity of the Inline ECC regions, with a range of [0, 3], corresponding to granularity of 1/8, 1/16, 1/32, and 1/64 of the total capacity, respectively.
+- map[6:0]: Controls whether Inline ECC is enabled for specific regions among the lowest 7 regions, with the highest configuration being 0x7F and the lowest being 0x0.
+- map_other: Controls whether other regions enable Inline ECC. A value of 1 enables Inline ECC for other regions, while a value of 0 disables it.
+
+![](media_en/inline_ecc_region.png)
+
+
+
+### Enabling Inline ECC
+
+To enable Inline ECC, it is recommended to configure all configurable regions on the J6B as Inline ECC protected regions.
+
+Inline ECC on the J6B can be configured using the following method:
+
+1. #### Using the `hrut_ddr_ecc` Tool
+
+The `hrut_ddr_ecc` tool can configure Inline ECC on the board. The source code is located in the `hbre/hbutils/hrut_ddr/hrut_ddr_ecc.c` path in the SDK.
+
+The tool supports the following options:
+
+```
+Usage:  hrut_ddr_ecc [OPTIONS] <target> <value>
+Example:
+    hrut_ddr_ecc g
+    hrut_ddr_ecc s on|off|invalid
+    hrut_ddr_ecc s option 0
+Options:
+    g   get ddr ECC config
+    s   set ddr ECC config
+    h   display this help text
+Target:
+    [ on|off|invalid]  enable or disable or invalid ECC function, default off
+    [ option ]  ddr ECC option
+            0  option0: gran 0(1/8)  map 127(11111111) map_other = 0
+            1  option1: gran 1(1/16) map 127(11111111) map_other = 0
+            2  option2: gran 2(1/32) map 127(11111111) map_other = 0
+    [ gran ]  config ddr ECC granularity
+            0  1/8 of memory space
+            1  1/16 of memory space
+            2  1/32 of memory space
+            3  1/64 of memory space
+    [ map ]  config ddr ECC map
+            1-127, 7bit, each bit represents a protected memory area
+    [ map_other ]  config ddr ECC map_other
+            0-1, 1bit:
+            0 represents ECC unprotected for other regions
+            1 represents ECC protected for other regions
+```
+
+- `hrut_ddr_ecc h`: View tool's usage instructions.
+- `hrut_ddr_ecc g`: Check current configuration.
+- `hrut_ddr_ecc s on` : Enables the Inline ECC function. This command only modifies the on/off switch and does not affect the `granu`, `map`, or `map_other` configurations. When configuring the device for the first time, the `granu`, `map`, and `map_other` values might be random, requiring configuration through other options in the tool.
+- `hrut_ddr_ecc s off` : Disables the Inline ECC function.
+- `hrut_ddr_ecc s invalid` : Invalidates the tool's configuration, making the Inline ECC configuration determined by DDRP at compile time.
+- `hrut_ddr_ecc s gran 0`:  Sets the protection granularity to 0, meaning the smallest granularity is 1/8 of the total DDR capacity. The value range is [0 - 3].
+- `hrut_ddr_ecc s map 0x7f`:  Configures the lowest 7 regions as Inline ECC protection regions. The value range is [0 - 0x7F].
+- `hrut_ddr_ecc s map_other 1`:  Configures regions other than `map[6:0]` as ECC protection regions. The value range is [0 - 1].
+- `hrut_ddr_ecc s option 0`:  Uses predefined options to configure ECC parameters. Refer to the command prompt for predefined parameters.
+
+
+### Impact of Enabling Inline ECC on System Address
+
+The following table shows the system address ranges after enabling Inline ECC, using a DDR configuration with 4GB chips as an example, where `map_other = 0` and `granu = 0`:
+
+|          Address Range          | Size  |
+| :-----------------------------: | :---: |
+| 0x00_8000_0000 ~ 0x00_FFFF_FFFF |  2GB  |
+| 0x02_8000_0000 ~ 0x02_DFFF_FFFF | 1.5GB |
+
+
+### Initialization of Inline ECC Regions
+
+When the system is powered on or restarted, the contents of the DDR chips are random. After enabling Inline ECC, both the data region and the ECC check code region in Inline ECC are also random, which causes mismatches between the data and the ECC codes. As a result, reading data will trigger Inline ECC errors, leading to system anomalies. Therefore, after enabling Inline ECC regions, it is necessary to initialize all protected regions to zero. Initializing these regions has the following impacts:
+
+- **Longer startup time:**
+   In actual tests, initializing each 1GB region takes approximately 50ms.
+- **Inline ECC protected regions will be written as zero:**
+   This feature may affect certain functions, such as the `pstore` function that needs to read memory contents from before the reboot after a device restart.
+
+## DDR Link ECC
+
+The Link ECC function is a feature of LPDDR5 designed to protect the transmission links from the controller -> PHY -> chips and in the reverse direction.
+
+When the DDR controller reads data from the chips, the chips compute and send the ECC check code along with the data read. When the DDR controller receives the data and the corresponding check code, it will perform verification. If a single-bit error occurs, it is corrected, and an interrupt is reported. For multi-bit errors, which are unrecoverable, an interrupt is also reported. The MCU processes the interrupt, reads the controller's related registers, and logs the error information. A multi-bit error is identified by the keyword **"Uncorrected RdLinkECC Detected"**.
+
+When the DDR controller writes data to the chips, it computes the ECC check code and sends it along with the data, and then perform verification. If the chips detect a single-bit error, it is corrected and recorded in MR43, MR44, and MR45. For multi-bit errors, which are unrecoverable, the error is also recorded in the MR registers.
+
+Inline ECC ensures data stored in chips remains stable, while Link ECC protects the transmission links between the controller and the chips. This feature is critical for LPDDR5, which operates at high frequencies (up to 6400Mbps), where DDR PHY is susceptible to signal variations due to temperature and voltage changes. In J6 series chips, Link ECC is enabled by default.
+
+Enabling Link ECC affects certain DDR timing parameters but does not significantly impact DDR performance, unlike Inline ECC.
+
+
+# Chip Support
+
+Horizon Robotics recommends using officially certified chip types. Customers are advised to use the recommended chips and follow the DDR hardware reference design provided by Horizon Robotics.
+If these two conditions are met, customers can directly use the default parameters provided by Horizon Robotics, enabling the hardware board to bring up quickly.
+Note: Micron LPDDR5 chips require a full-chip write operation during boot to avoid false ReadLink ECC error reports. This will extend the device boot time.

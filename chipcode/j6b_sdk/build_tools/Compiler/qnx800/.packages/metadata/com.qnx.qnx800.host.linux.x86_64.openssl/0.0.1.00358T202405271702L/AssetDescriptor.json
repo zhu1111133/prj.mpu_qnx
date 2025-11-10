@@ -1,0 +1,82 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "host",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.host.linux.x86_64.openssl/0.0.1.00358T202405271702L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "z3OB1aSHqea0wenUZ7pq2gDO66boCxHhkwPLFphE1seOukeZP/YTgrjdrMwbrszl5aZ9671oIB4F7qPgJUazRQ==",
+      "size": "1032"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.host.linux.x86_64.openssl/0.0.1.00358T202405271702L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "vPwFz+VmXRueU+JiEOGm4mqn/MBlds+r26U50UqjSRw8qX5ed90FBTwRlHKYuXNubiZ8hv0lb6J2nsNBgxLvtg==",
+      "size": "311"
+    },
+    {
+      "name": "host/linux/x86_64/usr/bin/openssl",
+      "runtime": "false",
+      "size": "7013856",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "IM9SlrcJru96e9EhsAdnfJeoLM9dL6N1vH1ZB+GpC3tneFB/aOnzSi8XEwR2B97qj4nMIIPTq9tHW+RtMurQPw==",
+      "arch": "x86_64"
+    },
+    {
+      "name": "host/linux/x86_64/usr/lib/libcrypto.so.3",
+      "runtime": "false",
+      "size": "6203328",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "HBs4rQaYhe6CSW5zrd8+u+Kqvs4olA1wJq0vCxvpUeLp5pq9ZOUQ82Exm050G9QRqTeo4wtdbuGZJO04tz0Tsw==",
+      "arch": "x86_64"
+    },
+    {
+      "name": "host/linux/x86_64/usr/lib/libssl.so.3",
+      "runtime": "false",
+      "size": "975032",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "La7KOlW+9yMWaEKYQHRDtUy2c//fiCXEm0KsYy2jEJn+OQQ6VxfZ0waYsDz2qP3Ccpr8xJlrGBiDWhKyZ7E30Q==",
+      "arch": "x86_64"
+    },
+    {
+      "name": "host/linux/x86_64/usr/lib64/libcrypto.so.3",
+      "runtime": "false",
+      "size": "6203328",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "HBs4rQaYhe6CSW5zrd8+u+Kqvs4olA1wJq0vCxvpUeLp5pq9ZOUQ82Exm050G9QRqTeo4wtdbuGZJO04tz0Tsw==",
+      "arch": "x86_64"
+    },
+    {
+      "name": "host/linux/x86_64/usr/lib64/libssl.so.3",
+      "runtime": "false",
+      "size": "975032",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "La7KOlW+9yMWaEKYQHRDtUy2c//fiCXEm0KsYy2jEJn+OQQ6VxfZ0waYsDz2qP3Ccpr8xJlrGBiDWhKyZ7E30Q==",
+      "arch": "x86_64"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.host.linux.x86_64.openssl/0.0.1.00358T202405271702L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6560",
+      "digestSHA512": "QGXlfAbWOjx85CO/MKsJeaZiwsf+R9IQcPUpx7qCJcBYbszvyD7xEQ3dhUXP6ITu2IPolclKQ3eEz+026A9ljw=="
+    },
+    {
+      "name": "host/linux/x86_64/usr/lib/libcrypto.so",
+      "runtime": "false",
+      "size": "14",
+      "linkto": "libcrypto.so.3",
+      "digestSHA512": "jMluv2tHjM2XPyGjOZBkbhk6B+BQsKdexZwutoEIp4NMqJa0S4Lmvn1sVS77uC7IUBu4PxP/aScETZtRQ9kFZg=="
+    },
+    {
+      "name": "host/linux/x86_64/usr/lib/libssl.so",
+      "runtime": "false",
+      "size": "11",
+      "linkto": "libssl.so.3",
+      "digestSHA512": "sloet9+2byjbpyETJjK2H1JIceH6Ny84rXsVzLKDGLWzXv4CQfyGV5ueNPXfEpU2ptprHezsrSVCYY6zcIYAmw=="
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+include Makefile.in
+
+ifeq ($(HB_PKG_LIBSSL_VERSION), 1.1.1)
+.PHONY: all hsm_crypto hsm_engine tee_engine install deb clean
+all: hsm_crypto hsm_engine tee_engine install deb
+else
+.PHONY: all hsm_crypto hsm_provider install deb clean
+all: hsm_crypto hsm_provider install deb
+endif
+
+hsm_crypto:
+	$(Q)$(MAKE) -C hsm_crypto
+
+ifeq ($(HB_PKG_LIBSSL_VERSION), 1.1.1)
+hsm_engine: hsm_crypto
+	$(Q)$(MAKE) -C hsm_engine
+
+tee_engine: hsm_crypto
+	$(Q)$(MAKE) -C tee_engine
+
+else
+hsm_provider: hsm_crypto
+	$(Q)$(MAKE) -C hsm_provider
+endif
+
+clean:
+	$(Q)$(MAKE) clean -C hsm_crypto
+ifeq ($(HB_PKG_LIBSSL_VERSION), 1.1.1)
+	$(Q)$(MAKE) clean -C hsm_engine
+	$(Q)$(MAKE) clean -C tee_engine
+else
+	$(Q)$(MAKE) clean -C hsm_provider
+endif
+	rm -f ${PRODUCT_DEB_DIR}/**/openssl-engine*.deb
+	rm -f ${PRODUCT_DEB_DIR}/**/openssl-engine*.tar.xz
+
+ifneq (${MODULE_OUT_DIR},)
+	$(Q)rm -rf ${MODULE_OUT_DIR}/*
+endif
+
+install:
+	$(Q)$(MAKE) install -C hsm_crypto
+ifeq ($(HB_PKG_LIBSSL_VERSION), 1.1.1)
+	$(Q)$(MAKE) install -C hsm_engine
+	$(Q)$(MAKE) install -C tee_engine
+else
+	$(Q)$(MAKE) install -C hsm_provider
+endif
+

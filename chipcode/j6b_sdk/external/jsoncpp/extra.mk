@@ -1,0 +1,3 @@
+EXTRA_INCVPATH += $(PROJECT_ROOT)/include
+
+EXTRA_SRCVPATH += $(PROJECT_ROOT)/src/lib_json

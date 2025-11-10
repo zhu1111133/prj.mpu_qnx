@@ -1,0 +1,66 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.security.crypto.qcrypto.tomcrypt/0.0.2.02005T202411230033L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1233",
+      "digestSHA512": "YapcgXLE03nTeMRTeRAD8JqvTI6zOn68k1MiquxDiLGd3mPOlIfSulMQnhy7KMguk3Css0j0O1wcSBkox+vkcg=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.security.crypto.qcrypto.tomcrypt/0.0.2.02005T202411230033L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "238",
+      "digestSHA512": "8vIONHVnvqygd/xqwDctMfc8SdjWOwfedyeiAKU58rcPj2iT5nKjdX3KuR25qeDXu/mJoGLo0mnsQFQlAtB/hg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/qcrypto-tomcrypt.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "283792",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Zgu6jfbAE8dmYIufqnu8zQX++uVkgjQn61plOpdJLTRj367l5vOfoY6LoricuDG4KtxhQuWkELv1DUSeQO02Yw=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/qcrypto-tomcrypt.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "75256",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "y4PRbupOQ9rfQ7FUyU4pxi+GnitP8w1H45PRVIZAfmViKtuG35xz8it6dzOPXbPFkyFSrDVi+p/FJpk2E9EIjQ==",
+      "buildID": "0a25b29079e4fcde840ff2800f8176a1",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/qcrypto-tomcrypt.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "267048",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "XVDAsqknSwceyV+rKvuWNLDwL/QIhwl/ldNEnU+lGsyTaZXsO+/IjZzooaO5PrETpjkWYKgpCwZmDXvdRhdUcA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/qcrypto-tomcrypt.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "78424",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "o/f36yVfgQ2Rv+/ED3N40Ae0EMD/ysGukvtwG7dGsZa95RUxQlUCRyJUYahoUH1TkDRPyBtM+IKb/6lFy23dcQ==",
+      "buildID": "6be0e0dd9496048801fbd863f21941a1",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.security.crypto.qcrypto.tomcrypt/0.0.2.02005T202411230033L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "4302",
+      "digestSHA512": "38kqJrrmaIHBpXiwSzbozUQIe9467SLp8LHGe3yGySORUvZ/Ld/9YgjMgKmIqZAab3Fr56UCkeQdLjet5tK7JA=="
+    }
+  ]
+}

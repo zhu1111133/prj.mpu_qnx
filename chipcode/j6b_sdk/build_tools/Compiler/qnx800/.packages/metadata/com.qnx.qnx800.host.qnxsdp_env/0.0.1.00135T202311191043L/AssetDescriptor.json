@@ -1,0 +1,46 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "host",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.host.qnxsdp_env/0.0.1.00135T202311191043L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "UeDDwg4NiNPbLKxXeZIHm3Y6LaM9J7l/tCtdIYF2w5r7+ssFP2cQidGg8lLK+2Pzqg0xAnfIrentfReiF0zkQQ==",
+      "size": "961"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.host.qnxsdp_env/0.0.1.00135T202311191043L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "hye9F8efnHB+5IvA1ltRnEEd5fwFG4+SiUuzngSjxpJnkMtovRmF2hP+YDHHR4gbz02zCnYcOeaqwZpq+lDUsA==",
+      "size": "93"
+    },
+    {
+      "name": "qnxsdp-env.sh",
+      "runtime": "false",
+      "size": "1618",
+      "digestSHA512": "8qPJcM675h9qXMhwKhIJFHzw5MQVMBq4N19fihyH8CmhN5mLTVw9yQOFVFczfZ0sW2Mrs2wbHd8kPC+xfreQMg=="
+    },
+    {
+      "name": "qnxsdp-env.bat",
+      "runtime": "false",
+      "size": "1026",
+      "digestSHA512": "97UdixntBI3IEcKcdBU3GAeEZ6qAGfcGdkfvjKvFxPbDwk/d1b7IuKCdFJA6bAz31bhp8zQDSrOd1Qv9v/UDUA=="
+    },
+    {
+      "name": "target/qnx/etc/qversion",
+      "runtime": "false",
+      "size": "6",
+      "digestSHA512": "8HbLMUJe9tYh7gB2hLU3JcGIRkV/2ncjU4Br9xNwjx6HQ2aCK0iF2K6qjJKc9G1dqUraOZBBR9FMnWKq295dWw=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.host.qnxsdp_env/0.0.1.00135T202311191043L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "6444",
+      "digestSHA512": "scrK5lUQDnnlrJq4ZETmYctkp/d27ev6Hhf2AtcoSblz9uZDIVIEXF1+8+fBFXwW7wyefKhnxcem76gq300bVA=="
+    }
+  ]
+}

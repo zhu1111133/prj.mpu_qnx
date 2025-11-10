@@ -1,0 +1,43 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.screen.notify_fd",
+  "name": "QNX® SDP 8.0 Notification FD Interfaces",
+  "description": "Support for various Linux-type Notification File Descriptor Interfaces",
+  "version": "4.1.0.00333T202410041604L",
+  "locale": "en",
+  "properties": {
+    "f.subsystem": "Base Graphics",
+    "f.swtype": "I",
+    "runtime": "true",
+    "com.qnx.available": "false",
+    "com.qnx.category": "Base Graphics",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 333 - October 4, 2024",
+    "com.qnx.buildTag": "jenkins-Graphics_br-4xx_be-800-333",
+    "com.qnx.buildNumber": "333",
+    "com.qnx.buildTimestamp": "202410041604",
+    "product": "QNX Software Development Platform",
+    "f.support": "Full"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "buildversion: com.qnx.qnx800.target.screen.notify_fd (8.0.333)",
+    "library: libepoll.so.1 (4.1.0.0333202410041604)",
+    "library: libeventfd.so.1 (4.1.0.0333202410041604)",
+    "library: libsignalfd.so.1 (4.1.0.0333202410041604)",
+    "library: libtimerfd.so.1 (4.1.0.0333202410041604)",
+    "primary: com.qnx.qnx800.target.screen.notify_fd (4.1.0.0333202410041604)"
+  ],
+  "requires": [
+    "eula: qdl (0.4)",
+    "library: libc.so.6",
+    "library: libgcc_s.so.1",
+    "library: libslog2.so.1"
+  ]
+}

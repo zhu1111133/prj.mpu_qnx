@@ -1,0 +1,14 @@
+AssetDescriptor.json
+target/qnx/aarch64le/usr/lib/graphics/j6e-debug/libmali-cl_g.so.sym
+target/qnx/aarch64le/usr/lib/graphics/j6e-debug/libmali-cl_g.so
+target/qnx/aarch64le/usr/lib/graphics/j6e-debug/libmali-gles_g.so.sym
+target/qnx/aarch64le/usr/lib/graphics/j6e-debug/libmali-gles_g.so
+target/qnx/aarch64le/usr/lib/graphics/j6e-debug/libmali-kbase-TBAX_g.so.sym
+target/qnx/aarch64le/usr/lib/graphics/j6e-debug/libmali-kbase-TBAX_g.so
+target/qnx/aarch64le/usr/lib/graphics/j6e/libmali-cl.so.sym
+target/qnx/aarch64le/usr/lib/graphics/j6e/libmali-cl.so
+target/qnx/aarch64le/usr/lib/graphics/j6e/libmali-gles.so.sym
+target/qnx/aarch64le/usr/lib/graphics/j6e/libmali-gles.so
+target/qnx/aarch64le/usr/lib/graphics/j6e/libmali-kbase-TBAX.so.sym
+target/qnx/aarch64le/usr/lib/graphics/j6e/libmali-kbase-TBAX.so
+META-INF/buildinfo

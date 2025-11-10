@@ -1,0 +1,25 @@
+Introduction
+=====================
+
+Purpose
+---------------------
+
+This document mainly introduces the relevant information of J6X Acore SPI.
+
+Scope
+---------------------
+
+-  The intended audience for this document includes software developers, FAEs, and customers.
+
+-  This document applies to the J6X SoC platform and may not be fully compatible with other SoC platforms.
+
+Terms, Definitions and Abbreviations
+--------------------------------------------------------------------
+
++--------------+----------------------------------------------------------+
+| Abbreviation | Full Name                                                |
++==============+==========================================================+
+| SoC          | System on Chip                                           |
++--------------+----------------------------------------------------------+
+| SPI          | Serial Peripheral Interface                              |
++--------------+----------------------------------------------------------+
