@@ -1,1 +1,30 @@
-./camera_sample -c ./hb_j6dev.json -v ./vpm_config.json -t b25 -s 1 -r 10000
+./camera_sample -c ./case_svc_sc121at/hb_j6dev.json -v ./case_svc_sc121at/vpm_config.json -t b25 -s 1 -r 10000
+
+slog2info -c && ./camera_sample -c ./case_svc_sc121at/hb_j6dev.json -v ./case_svc_sc121at/vpm_config.json -t b25 -s 1 -r 1000 && slog2info > ./syslog.log
+
+```
+i2cdetect -y -r 1
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:          -- -- -- -- -- -- -- -- -- -- -- -- --
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+20: -- -- -- -- -- -- -- 27 -- -- -- -- -- -- -- --
+30: 30 -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+40: 40 -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+70: -- -- -- -- -- -- -- --
+
+i2ctransfer -y -f 1 w1@0x40 0x15 r1
+0xe3
+i2ctransfer -y -f 1 w2@0x27 0x08 0xd0 r4
+0x00 0x00 0x00 0x00
+i2ctransfer -y -f 1 w2@0x27 0x01 0xdc r1
+0x81
+i2ctransfer -y -f 1 w2@0x27 0x04 0x0a r1
+0x00
+i2ctransfer -y -f 1 w2@0x27 0x04 0x2a r1
+
+i2ctransfer -y -f 1 w2@0x27 0x11 0xf0 r3
+0x00 0x00 0x00
+
+```
