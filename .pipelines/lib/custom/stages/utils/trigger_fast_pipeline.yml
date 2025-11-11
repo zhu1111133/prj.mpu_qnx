@@ -33,11 +33,6 @@ stages:
     dependsOn:
     - ${{ each variant in parameters.VARIANTS }}:
       - build_${{ variant.name }}
-      - sca_full_${{ variant.name }}
-      - sca_baseline_${{ variant.name }}
-      - unittests_${{ variant.name }}
-      - coverage_${{ variant.name }}
-      - taco_${{ variant.name }}
     condition: succeeded() 
     variables:
       - template: ../../../../vars/global_variables.yml
