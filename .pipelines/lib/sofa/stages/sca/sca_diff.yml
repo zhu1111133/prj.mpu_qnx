@@ -1,10 +1,3 @@
-# Copyright (C) 2025 Robert Bosch GmbH.
-# The reproduction, distribution and utilization of this file as well
-# as the communication of its contents to others without express
-# authorization is prohibited. Offenders will be held liable for the
-# payment of damages. All rights reserved in the event of the grant of
-# a patent, utility model or design.
-
 #=================================================================================
 # Copyright (c) 2025 Robert Bosch GmbH and its subsidiaries.
 # This program and the accompanying materials are made available under
@@ -42,25 +35,26 @@ stages:
 
   jobs:
 
-  # - job: compiler_warnings_diff_${{ parameters.VARIANT.name }}
-  #   displayName: Compiler warnings diff check for ${{ parameters.VARIANT.name }}
-  #   pool:
-  #     name: $(default_pool)
-  #   workspace:
-  #     clean: all
-  #   container: acp_bb_isw
-  #   condition: eq(${{ parameters.VARIANT.compiler_warnings.enabled }}, 'true')
+  - job: compiler_warnings_diff_${{ parameters.VARIANT.name }}
+    displayName: Compiler warnings diff check for ${{ parameters.VARIANT.name }}
+    pool:
+      name: $(default_pool)
+    workspace:
+      clean: all
+    container: default_image
+    condition: eq(${{ parameters.VARIANT.compiler_warnings.enabled }}, 'true')
 
-  #   steps:
+    steps:
 
-  #   - checkout: self
-  #     persistCredentials: true
-  #     clean: true
-  #     path: $(code_repo_name)
+    - checkout: self
+      persistCredentials: true
+      clean: true
+      path: $(code_repo_name)
 
-  #   - template: ../../jobs/sca/compiler_warnings/compiler_warnings_diff.yml
-  #     parameters:
-  #       VARIANT: ${{ parameters.VARIANT }}
+    - template: ../../jobs/sca/compiler_warnings/compiler_warnings_diff.yml
+      parameters:
+        VARIANT: ${{ parameters.VARIANT }}
+        USE_BUILD_ARTIFACTS: true
 
   # - job: coverity_diff_${{ parameters.VARIANT.name }}
   #   displayName: Coverity diff check for ${{ parameters.VARIANT.name }}
@@ -68,7 +62,7 @@ stages:
   #     name: $(on_prem_pool)
   #   workspace:
   #     clean: all
-  #   container: acp_bb_isw
+  #   container: default_image
   #   condition: eq(${{ parameters.VARIANT.coverity.enabled }}, 'true')
 
   #   steps:
@@ -86,6 +80,7 @@ stages:
   - ${{ each qac_variant in parameters.VARIANT.qac.qac_variants }}:
     - job: qac_diff_${{ qac_variant }}
       displayName: Helix QAC diff check for ${{ qac_variant }}
+      timeoutInMinutes: 120
       pool:
         name: $(default_pool)
       workspace:
@@ -98,7 +93,9 @@ stages:
       - checkout: self
         persistCredentials: true
         clean: true
+        lfs: true
         path: $(code_repo_name)
+        displayName: "Checkout Repository with Git LFS"
 
       - template: ../../jobs/sca/qac/qac_diff.yml
         parameters:

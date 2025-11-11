@@ -1,9 +1,0 @@
-meta:
-  schema:
-    version: 1
-
-packages:
-  - name: ctc
-    software-binaries:
-      conanfile:
-        filename: conanfile.py

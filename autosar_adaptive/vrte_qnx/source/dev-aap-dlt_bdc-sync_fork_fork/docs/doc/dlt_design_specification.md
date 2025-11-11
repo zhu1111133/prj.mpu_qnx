@@ -1,1 +1,0 @@
-../../doc/dlt_design_specification.md

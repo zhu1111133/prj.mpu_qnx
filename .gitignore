@@ -1,11 +1,15 @@
 *.a
 *.bin
+*.pkg
 *.dep
 *.o
 *.pinfo
 *.pyc
 *.so
-.build/
+_build/
 .env
 buildinfo.txt
 tools/docs/build/
+CMakeUserPresets.json
+local.keytab
+build

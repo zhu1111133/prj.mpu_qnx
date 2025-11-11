@@ -1,6 +1,0 @@
-CTEST: APL_APW_PRD_CT.Running
-ApplicationLauncher::running successfully executed
-ApplicationLauncher::GetApplicationState successfully executed
-CTEST: APL_APW_PRD_CT.TerminatingTerminated
-ApplicationLauncher::terminating successfully executed
-ApplicationLauncher::terminated successfully executed

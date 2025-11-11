@@ -11,7 +11,6 @@ SRC_PATH=$PWD
 function mk_fpt
 {
 	cp ${SRC_PATH}/fastboot_tools/*.sh ${PRODUCT_IMAGE_DIR}/
-	cp ${ROOT_PATH}/mcubin/ppj_fvg4/intrinsic_calib.bin ${PRODUCT_IMAGE_DIR}/
 	if [ ! -d "${PRODUCT_IMAGE_DIR}/provision_tool" ]; then
 		mkdir ${PRODUCT_IMAGE_DIR}/provision_tool
 	fi

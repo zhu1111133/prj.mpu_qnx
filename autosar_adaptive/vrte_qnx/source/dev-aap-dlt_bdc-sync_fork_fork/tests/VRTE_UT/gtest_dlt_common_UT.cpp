@@ -1,1 +1,0 @@
-../gtest_dlt_common.cpp

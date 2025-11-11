@@ -1,8 +1,0 @@
-Successful state transition initial to Function Group State DefaultFG::Off
-SWS_EM_01110
-Successful state transition request to Function Group State DefaultFG::On
-SWS_EM_01013,SWS_EM_01033,SWS_EM_01107
-Successful state transition request to Function Group State DefaultFG::Verify
-SWS_EM_01013,SWS_EM_01033,SWS_EM_01107
-Successful state transition request to Function Group State DefaultFG::Off
-SWS_EM_01013,SWS_EM_01107

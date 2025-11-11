@@ -37,10 +37,10 @@
 #define IMAGER_OMNIVISION_OX08D10_INIT_SETTING_I2C_NO_DELAY_DEFINED
 #include "viper_imager_omnivision_ox08d10/init_settings/ox08d_r1d_r3840x2160_30fps_hdr4_pwl12_mipi1100_25mhz_embdon_mirroroff_flipon_ispoff/init_setting.h"
 
-static const viper_imager_omnivision_ox08d10_CImagerRegisterI2C initSettingArray[] =
+static const viper_imager_omnivision_ox08d10_CImagerRegisterI2C initSettingBosch[] =
     VIPER_IMAGER_OMNIVISION_OX08D10_OX08D_R1D_R3840X2160_30FPS_HDR4_PWL12_MIPI1100_25MHZ_EMBDON_MIRROROFF_FLIPON_ISPOFF_INIT_SETTING_RAW12_METADATA_RAW12_BIMODAL_ONE_VIRTUAL_CHANNEL;
 
-static size_t INIT_SETTING_LENGTH = ARRAYSIZE(initSettingArray);
+static const size_t initSettingBoschSize = ARRAYSIZE(initSettingBosch);
 
 #define CONFIG_INDEX_ALL ( \
 		AE_DISABLE | \
@@ -69,7 +69,7 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 	},
 	[LCE_M24F121D12_S1R0T8E6] = {
 		.serial_addr = 0x40,		// serial i2c addr
-		.sensor_addr = 0x36,		// sensor i2c addr
+		.sensor_addr = 0x10,		// sensor i2c addr
 		.eeprom_addr = 0x50,		// eeprom i2c addr
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
@@ -90,7 +90,7 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 	},
 	[OFILM_M24F30D12_S1R0T8E5] = {
 		.serial_addr = 0x40,		// serial i2c addr
-		.sensor_addr = 0x36,		// sensor i2c addr
+		.sensor_addr = 0x10,		// sensor i2c addr
 		.eeprom_addr = 0x50,		// eeprom i2c addr
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
@@ -144,7 +144,33 @@ static emb_pos_attr_t ovx8d_emb_pos_fcnt_mode = {
 	}
 };
 
-static emb_pos_attr_t ovx8d_emb_pos_fcnt_data = {
+static emb_pos_attr_t ovx8d_emb_pos_fcnt_data_default = {
+	.fcnt_pos = {
+		{
+				.mask = 0xff,
+				.src_offset = 2,
+				.dst_offset = 24
+		},
+		{
+				.mask = 0xff,
+				.src_offset = 5,
+				.dst_offset = 16
+		},
+		{
+				.mask = 0xff,
+				.src_offset = 8,
+				.dst_offset = 8
+		},
+		{
+				.mask = 0xff,
+				.src_offset = 11,
+				.dst_offset = 0
+		},
+		{0}, {0}, {0}, {0}
+	}
+};
+
+static emb_pos_attr_t ovx8d_emb_pos_fcnt_data_viper_imager_omnivision_ox08d = {
 	.fcnt_pos = {
 		{
 				.mask = 0xff,
@@ -616,9 +642,11 @@ static int32_t sensor_config_index_embedded_data(sensor_info_t *sensor_info)
 	setting_size = sizeof(x8d_emb_data_rows_setting)/sizeof(uint32_t)/2;
 	vin_info("%s emb_datatype: %s, emb_row: %d, statistics_row: %d, setting_size: %d !\n",
 			__func__, emb_mode ? "0x12" : "0x2c", emb_row, statistics_row, setting_size);
-	vin_info("%s extra_mode: %d, sensor_addr: 0x%02x, TESTING FOR BOSCH DVREG!\n", __func__, sensor_info->extra_mode,
-			sensor_info->sensor_addr);
-	return RET_OK;  // TODO DEBUG
+	vin_info("%s extra_mode: %d, sensor_addr: 0x%02x n", __func__, sensor_info->extra_mode, sensor_info->sensor_addr);
+	if (sensor_info->extra_mode == FCHR1D_M24F30D12_S1R0T8E5)
+	{
+		return RET_OK;
+	}
 
 	ret = vin_write_array(sensor_info->bus_num, sensor_info->sensor_addr, 2,
 			      setting_size, x8d_emb_data_rows_setting);
@@ -839,8 +867,6 @@ static int32_t ovx8d_init(sensor_info_t *sensor_info)
 	uint32_t bus = sensor_info->bus_num;
 	deserial_info_t *deserial_if = sensor_info->deserial_info;
 	uint32_t val = 0;
-	uint32_t ovx8d_init_setting_r1d_bosch[INIT_SETTING_LENGTH * 2];
-	vin_info("Using DVREG file from viper_imager_omnivision_ox08d10 version: %s\n", VIPER_IMAGER_OMNIVISION_OX08D10_VERSION);
 
 	ret = vin_sensor_emode_parse(sensor_info, 'R');
 	if (ret == -FLAG_NOT_FIND) {
@@ -911,16 +937,17 @@ static int32_t ovx8d_init(sensor_info_t *sensor_info)
 				return ret;
 			}
 		} else if ((sensor_info->extra_mode == FCHR1D_M24F30D12_S1R0T8E5)) {
-
-			ret = convert_CImagerRegisterI2C_to_array(initSettingArray, INIT_SETTING_LENGTH, ovx8d_init_setting_r1d_bosch);
+			vin_info("using init setting from viper_imager_omnivision_ox08d10 version: %s\n", VIPER_IMAGER_OMNIVISION_OX08D10_VERSION);
+			uint32_t ovx8d_init_setting_r1d_bosch[initSettingBoschSize * 2];
+			ret = convert_CImagerRegisterI2C_to_array(initSettingBosch, initSettingBoschSize, ovx8d_init_setting_r1d_bosch);
 			if (ret < 0) {
 				vin_err("convert_CImagerRegisterI2C_to_array error!\n");
 				return ret;
 			}
 
 			vin_info("port[%d] write ovx8d_init_setting_r1d_bosch setting_size = %d\n",
-				sensor_info->port, INIT_SETTING_LENGTH);
-			ret = vin_write_array(bus, sensor_addr, REG16_VAL8, INIT_SETTING_LENGTH,
+				sensor_info->port, initSettingBoschSize);
+			ret = vin_write_array(bus, sensor_addr, REG16_VAL8, initSettingBoschSize,
 							ovx8d_init_setting_r1d_bosch);
 
 			if (ret < 0) {
@@ -928,7 +955,7 @@ static int32_t ovx8d_init(sensor_info_t *sensor_info)
 				return ret;
 			}
 			else {
-				vin_err("ovx8d_init_setting_r1d_bosch applied correctly!\n");
+				vin_info("ovx8d_init_setting_r1d_bosch applied correctly!\n");
 			}
 		} else {
 			vin_err("sensor%d %s extra_mode %d not support\n", sensor_info->port,
@@ -1005,11 +1032,14 @@ static int32_t ovx8d_init(sensor_info_t *sensor_info)
 	}
 	vin_info("port:%02d config_index = %d\n", sensor_info->port, sensor_info->config_index);
 
-	// ret = ovx8d_config_crop_feature(sensor_info);
-	// if (ret < 0) {
-	// 	vin_err("%s sensor special timing error\n", sensor_info->sensor_name);
-	// 	return ret;
-	// }
+	if (sensor_info->extra_mode != FCHR1D_M24F30D12_S1R0T8E5)
+	{
+		ret = ovx8d_config_crop_feature(sensor_info);
+		if (ret < 0) {
+			vin_err("%s sensor special timing error\n", sensor_info->sensor_name);
+			return ret;
+		}
+	}
 
 	ret = sensor_config_do(sensor_info, CONFIG_INDEX_ALL, sensor_config_index_funcs);
 	if (ret < 0) {
@@ -1150,8 +1180,10 @@ static int32_t sensor_param_init(sensor_info_t *sensor_info,
 	emb_flag = (sensor_info->config_index & BIT(B_EMBEDDED_MODE)) ? 1 : 0;
 	if (emb_flag == 1)
 		memcpy(&(turning_data->sensor_data.emb_pos_attr) , &ovx8d_emb_pos_fcnt_mode, sizeof(emb_pos_attr_t));
-	else
-		memcpy(&(turning_data->sensor_data.emb_pos_attr) , &ovx8d_emb_pos_fcnt_data, sizeof(emb_pos_attr_t));
+	else if (sensor_info->extra_mode == FCHR1D_M24F30D12_S1R0T8E5) {
+		memcpy(&(turning_data->sensor_data.emb_pos_attr) , &ovx8d_emb_pos_fcnt_data_viper_imager_omnivision_ox08d, sizeof(emb_pos_attr_t));
+	} else
+		memcpy(&(turning_data->sensor_data.emb_pos_attr) , &ovx8d_emb_pos_fcnt_data_default, sizeof(emb_pos_attr_t));
 	return ret;
 }
 static int32_t sensor_stream_control_set(sensor_turning_data_t *turning_data)
@@ -1482,9 +1514,165 @@ static int32_t hb_e2prom_read_img_info(int32_t i2c_num, int32_t base_addr, uint8
 static int32_t get_intrinsic_params(sensor_info_t *si,
 	sensor_intrinsic_parameter_t *sip)
 {
-	(void)si;
-	(void)sip;
-	vin_info("Dummy function only! Actual values read by Viper SW thru I2C directly!");
+	int32_t i2c_num;
+	uint64_t data;
+	uint8_t serial_num[40] = {0};
+	int32_t ret = RET_OK;
+	uint8_t e2prom_i2c_addr = DEFAULT_EEPROM_I2C_ADDR;
+	if (!sip || !si) {
+		vin_err("input intrinsic or sensor info is null!\n");
+		return -RET_ERROR;
+	}
+	if (si->extra_mode == FCHR1D_M24F30D12_S1R0T8E5)
+	{
+		vin_info("Dummy function only! Actual values read by Viper SW through I2C directly!");
+		return RET_OK;
+	}
+	i2c_num = si->bus_num;
+	if (si->eeprom_addr) {
+		e2prom_i2c_addr = si->eeprom_addr;
+	} else {
+		vin_info("%s not config eeprom map addr", si->sensor_name);
+		return -1;
+	}
+	vin_info("%s e2prom_i2c_addr = 0x%x i2c:%d\n", si->sensor_name, e2prom_i2c_addr, i2c_num);
+	memset(sip, 0, sizeof(sensor_intrinsic_parameter_t));
+	if ((si->extra_mode == LCE_M24F121D12_S1R0T8E6) ||
+		(si->extra_mode == BRANDY_M24F120D12_S1R0T8E5) ||
+		(si->extra_mode == BRANDY_M24F30D12_S1R0T8E5)) {
+		if ((ret = hb_e2prom_read_img_info(i2c_num, IMG_WIDTH_ADDR_2, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->image_width = (uint16_t)data;
+
+		if ((ret = hb_e2prom_read_img_info(i2c_num, IMG_HEIGHT_ADDR_2, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->image_height = (uint16_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 1, MAJOR_VERSION_ADDR_2, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->major_version = (uint8_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 1, MINOR_VERSION_ADDR_2, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->minor_version = (uint8_t)data;
+
+		if ((ret = hb_e2prom_read_array(i2c_num, 32, MODULE_SERIAL_ADDR_2, e2prom_i2c_addr, sip->serial_num)) < 0)
+			return ret;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 1, VENDOR_ID_ADDR_2, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->vendor_id = (uint8_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 1, CAM_TYPE_ADDR_2, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		if (data == 2) {
+			sip->cam_type = 0;
+		} else {
+			sip->cam_type = (uint8_t)data;
+		}
+
+		if ((ret = hb_e2prom_read_double(i2c_num, COD_X_ADDR_2, e2prom_i2c_addr, &sip->center_u)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, COD_Y_ADDR_2, e2prom_i2c_addr, &sip->center_v)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, EFL_X_ADDR_2, e2prom_i2c_addr, &sip->focal_u)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, EFL_Y_ADDR_2, e2prom_i2c_addr, &sip->focal_v)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, FOV_ADDR_2, e2prom_i2c_addr, &sip->hfov)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K1_ADDR_2, e2prom_i2c_addr, &sip->k1)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K2_ADDR_2, e2prom_i2c_addr, &sip->k2)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, P1_ADDR_2, e2prom_i2c_addr, &sip->p1)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, P2_ADDR_2, e2prom_i2c_addr, &sip->p2)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K3_ADDR_2, e2prom_i2c_addr, &sip->k3)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K4_ADDR_2, e2prom_i2c_addr, &sip->k4)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K5_ADDR_2, e2prom_i2c_addr, &sip->k5)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K6_ADDR_2, e2prom_i2c_addr, &sip->k6)) < 0)
+			return ret;
+	} else {
+		if ((ret = hb_e2prom_read_img_info(i2c_num, IMG_WIDTH_ADDR, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->image_width = (uint16_t)data;
+
+		if ((ret = hb_e2prom_read_img_info(i2c_num, IMG_HEIGHT_ADDR, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->image_height = (uint16_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 1, MAJOR_VERSION_ADDR, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->major_version = (uint8_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 1, MINOR_VERSION_ADDR, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->minor_version = (uint8_t)data;
+		if ((ret = hb_e2prom_read_data(i2c_num, 2, VENDOR_ID_ADDR, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->vendor_id = (uint16_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 4, MODULE_SERIAL_ADDR, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->module_serial = (uint32_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 1, CAM_TYPE_ADDR, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->cam_type = (uint8_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 1, DISTORTION_FLAG_ADDR, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->distortion_flag = (uint8_t)data;
+
+		if ((ret = hb_e2prom_read_data(i2c_num, 4, CRC32_1_ADDR, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->crc32_1 = (uint32_t)data;
+
+		if ((ret = hb_e2prom_read_double(i2c_num, COD_X_ADDR, e2prom_i2c_addr, &sip->center_u)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, COD_Y_ADDR, e2prom_i2c_addr, &sip->center_v)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, EFL_X_ADDR, e2prom_i2c_addr, &sip->focal_u)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, EFL_Y_ADDR, e2prom_i2c_addr, &sip->focal_v)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, FOV_ADDR, e2prom_i2c_addr, &sip->hfov)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K1_ADDR, e2prom_i2c_addr, &sip->k1)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K2_ADDR, e2prom_i2c_addr, &sip->k2)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, P1_ADDR, e2prom_i2c_addr, &sip->p1)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, P2_ADDR, e2prom_i2c_addr, &sip->p2)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K3_ADDR, e2prom_i2c_addr, &sip->k3)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K4_ADDR, e2prom_i2c_addr, &sip->k4)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K5_ADDR, e2prom_i2c_addr, &sip->k5)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_double(i2c_num, K6_ADDR, e2prom_i2c_addr, &sip->k6)) < 0)
+			return ret;
+		if ((ret = hb_e2prom_read_data(i2c_num, 4, SD_CRC32_GROUP1_ADDR, e2prom_i2c_addr, &data)) < 0)
+			return ret;
+		sip->crc_group1 = (uint8_t)data;
+	}
+
+	vin_info("img_h:%d img_w:%d type:0x%x vendor:0x%x module_serial:0x%x\n",
+			sip->image_height, sip->image_width, sip->cam_type, sip->vendor_id, sip->module_serial);
+	vin_info("focal_u:%0.12lf focal_v:%0.12lf center_u:%0.12lf center_v:%0.12lf\n",
+			sip->focal_u, sip->focal_v, sip->center_u, sip->center_v);
+	vin_info("fov:%0.12lf k1:%0.12lf k2:%0.12lf p1:%0.12lf p2:%0.12lf\n",
+			sip->hfov, sip->k1, sip->k2, sip->p1, sip->p2);
+	vin_info("k3:%0.12lf k4:%0.12lf k5:%0.12lf k6:%0.12lf, crc_group1:%d\n",
+			sip->k3, sip->k4, sip->k5, sip->k6, sip->crc_group1);
+
 	return RET_OK;
 }
 

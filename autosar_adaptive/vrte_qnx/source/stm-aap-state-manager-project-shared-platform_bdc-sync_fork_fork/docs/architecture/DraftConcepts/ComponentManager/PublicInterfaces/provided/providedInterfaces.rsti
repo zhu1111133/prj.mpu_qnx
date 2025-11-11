@@ -1,9 +1,0 @@
-*******************
-Provided interfaces
-*******************
-
-.. toctree::
-    :maxdepth: 1
-    
-    STM_ComponentStateRequest.rst
-

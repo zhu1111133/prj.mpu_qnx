@@ -6,13 +6,16 @@
 # a patent, utility model or design.
 
 parameters:
-  # @param publish_needs - Boolean if the needs should be published to kafka
-  - name: publish_needs
-    type: boolean
-    default: false
-  # @param pool_name - Name of the pool to use for the job
-  - name: pool_name
-    type: string
+  # @param VARIANT - Object of the variant to execute software test on
+  # Example:
+  # - name: ghsarm_ppj_mpc4_base_b1_rel_app
+  #   taco:
+  #     enabled: true
+  #     docker_image: default_image
+  #     pool: default_pool
+  #     needs_upload: true
+  - name: config
+    type: object
 
 steps:
   - bash: |
@@ -31,11 +34,11 @@ steps:
       ./tools/docs/generate_sphinx_doc.sh
     displayName: Build documentation
 
-  - ${{ if eq(parameters.publish_needs, true) }}:
+  - ${{ if eq(parameters.config.needs_upload, true) }}:
       - template: ../taco/setup_env_kafka.yml
         parameters:
           origin: docs
-          pool_name: ${{ parameters.pool_name }}
+          pool_name: ${{ parameters.config.pool }}
 
       - bash: |
           set -eo pipefail

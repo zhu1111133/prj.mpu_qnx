@@ -21,36 +21,58 @@
 #=================================================================================
 
 parameters:
-  # @param publish_needs - Boolean if the needs should be published to kafka
-  - name: publish_needs
-    type: boolean
-    default: false
-
-  - name: fast_check
-    type: boolean
-    default: false
-
-  - name: gtest_check
-    type: boolean
-    default: false
-
+  # @param VARIANT - Object of the variant to execute software test on
+  # Example:
+  # - name: ghsarm_ppj_mpc4_base_b1_rel_app
+  #   taco:
+  #     enabled: true
+  #     docker_image: default_image
+  #     pool: default_pool
+  #     variant: mpc4_base
+  #     needs_upload: true
+  #     test_selection: test/test_management/test_selections/example/example.tp.yaml
+  #     filter: {}
+  #     gtest:
+  #       enabled: true
+  #       preset: ut_gcc_ppj_mpc4_base_b1_rel_app
+  #     fast:
+  #       enabled: true
+  #       ctConfPaths: https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:686fcefbd7b77e89e3553eef:local:latest
+  #       ciParams:
+  #         COMPONENT: TOL
+  #         STATUS: nightly
+  #         HW_VERSION: EV5.0
+  #         SW_VERSION: nightly_develop
+  #         ARTIFACTORY_PATH: "https://artprodweu2.artifacts.visualstudio.com/Aa065c68a-8a54-4bef-bc50-f0449f4c54d1/b8964c44-ff27-4e05-94b9-fe6c4267bddc/_apis/artifact/cGlwZWxpbmVhcnRpZmFjdDovL2ZvcmQtZGF0My9wcm9qZWN0SWQvYjg5NjRjNDQtZmYyNy00ZTA1LTk0YjktZmU2YzQyNjdiZGRjL2J1aWxkSWQvOTE0ODUvYXJ0aWZhY3ROYW1lL19hbGw1/content?format=zip&sub=123"  # gitleaks:allow
+  #         COMMIT_HASH: 1234
+  - name: VARIANT
+    type: object
 
 stages:
-- stage: taco_execution
-  displayName: "Run Taco execution for example variant"
-  dependsOn: []
+  - stage: taco_${{ parameters.VARIANT.name }}
+    displayName: Run Software Tests via Taco for ${{ parameters.VARIANT.name }}
+    ${{ if eq(parameters.VARIANT.name, 'fast_poc') }}:
+      condition: always()
+    ${{ else }}:
+      dependsOn: build_${{ parameters.VARIANT.name }}
+      condition: succeeded()
+    variables:
+      - template: ../../../../vars/global_variables.yml
 
-  jobs:
+    jobs:
+      - job: taco_${{ parameters.VARIANT.name }}
+        pool:
+          name: $[ variables.${{ parameters.VARIANT.taco.pool }} ]
+        workspace:
+          clean: all
+        container: ${{ parameters.VARIANT.taco.docker_image }}
+        condition: eq(${{ parameters.VARIANT.taco.enabled }}, 'true')
 
-    - job: taco_execution
-      displayName: "Run Taco execution for example variant"
-      pool: $(on_prem_pool)
-      container: default_image
-      steps:
-        - template: ../../jobs/taco/taco.yml
-          parameters:
-            variant: example
-            gtest_check: ${{ parameters.gtest_check }}
-            fast_check: ${{ parameters.fast_check }}
-            publish_needs: ${{ parameters.publish_needs }}
-            pool_name: $(on_prem_pool)
+        steps:
+          - checkout: self
+            clean: true
+            path: $(code_repo_name)
+
+          - template: ../../jobs/taco/taco.yml
+            parameters:
+              VARIANT: ${{ parameters.VARIANT }}

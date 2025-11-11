@@ -1,3 +1,0 @@
-2023/09/01 07:10:17.231856  256193968 000 ECU1 COM SOIP log warn V 1 [Couldn't report state kRunning to EXM!]
-2023/09/01 07:10:32.186528  256343514 000 ECU1 COM pSOM log error V 13 [[ SOMEIP ][ threadID:140391217145600 ][ ERROR ][ worker_th7 ] invalid Entry : referenced Option is invalid { service: 0xff00 instance: 0x0001 major: 0x01 entry_type: 0x06 option_type: 0x04 }]
-2023/09/01 07:10:34.462716  256366276 001 ECU1 COM pSOM log error V 6 [[ SOMEIP ][ threadID:140390980110080 ][ ERROR ][ worker_th11 ] could not accept new clients : Invalid argument { fd: 75 }]

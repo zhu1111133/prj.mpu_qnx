@@ -1,9 +1,73 @@
-To build SW from root
-=====================
-Compile in devcontainer 
-./build.sh -P ppj_fvg4
 
-# How to getting started writing requirements in RST
+MPC4 Development environment
+===============================
+
+Refer below link for WSL2 setup and Linux configuration,
+
+[Setup_Development_environment](https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/766664427/Onboarding#Onboarding-%F0%9F%8C%B1Developmentenvironment)
+
+
+Conan environment preparation
+=============================
+
+So far not used for the build
+
+```
+conan install . -pr:h ./tools/conan/profiles/neutrino_armv8_qcc122_debug -of _build
+```
+
+
+
+MPU SW compilation
+=====================
+Refer below link for MPU repo configuration and SW compilation,
+
+[MPU_QNX_compilation](https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/766664427/Onboarding#Onboarding-MPUcompilation)
+
+To build the complete SW refer the below commands
+
+#### ppj_fvg4 variant
+Compile in devcontainer and build SW from root
+
+```
+./build.sh -P ppj_fvg4
+```
+
+#### Build DV_TEST variant
+To build DV_TEST variant add option **-d true** to the build commands. Refer below as example
+
+```
+./build.sh -P ppj_fvg4 -d true
+```
+
+#### cpj_nissan variant
+Compile in devcontainer and build SW from root
+
+```
+./build.sh -P cpj_nissan
+```
+
+# How to switch to conan1 version in MPU:
+
+By Default Conan2 is available as part of MPU Dev-container, if Conan1 is needed then use below command to switch the version
+
+```
+source /opt/python/conan1/bin/activate
+```
+
+# To build SDK compilation (executing from root of repository)
+
+```
+./build/core/copy_rpu_bin_to_sdk.sh
+cd chipcode/j6b_sdk
+source build_tools/Compiler/qnx800/qnxsdp-env.sh
+echo "3" | make lunch (choose options j6b_mpc4_debug_defconfig)
+source envsetup.sh full
+export JLEVEL=15
+./build.sh all
+```
+
+# How to get started writing requirements in RST
 1. Add new rst and write requirements in it
 2. Include rst file into index.rst -> toctree
 
@@ -30,3 +94,21 @@ The pattern should be specific file or contains `**` to be able to get the files
 Add the if it is not exists, or else, docs-as-code will not be able to find your newly added files.
 
 - The output of the generated documentation should reside inside `.build` folder
+
+MPU unit test framework
+=======================
+  Unit test build and execution for gcc on PC
+   ```bash
+   conan install ./conanfile_ut_framework.py -pr:h tools/conan/profiles/ut_gcc --build=missing
+   cmake --preset ut_gcc
+   cmake --build --preset ut_gcc --target mpc4_mcu_app_all_unit_tests
+   cmake --build --preset ut_gcc --target test
+   ```
+
+  Coco and unit test build and execution for gcc on PC
+   ```bash
+   conan install ./conanfile_ut_framework.py -pr:h tools/conan/profiles/coco_gcc --build=missing
+   cmake --preset coco_gcc
+   cmake --build --preset coco_gcc --target mpc4_mcu_app_all_unit_tests
+   cmake --build --preset coco_gcc --target test
+   ```

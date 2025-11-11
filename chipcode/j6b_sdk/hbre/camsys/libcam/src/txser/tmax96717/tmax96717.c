@@ -734,6 +734,18 @@ static int32_t txser_init(txser_info_t *txser_info)
 		}
 	}
 
+	if (MAX96717_ATTR_LANE_SWAP_ENABLE(txser_info)) {
+		/* mipi lane swap setting */
+		ret = max_setting_write_regs(txser_info, 1,
+			max96717_LANE_SWAP_init_setting, sizeof(max96717_LANE_SWAP_init_setting));
+		if (ret < 0) {
+			cam_err("txser%d i2c%d@0x%02x lane swap failed\n",
+				index, bus_num, txser_addr);
+			return ret;
+		}
+	}
+
+
 	/* init setting */
 	ret = max_setting_write_regs(txser_info, 1,
 		emdata->setting_regs, emdata->setting_size);

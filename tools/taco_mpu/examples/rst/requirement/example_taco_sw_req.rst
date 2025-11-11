@@ -24,7 +24,6 @@ Software Requirements Details
    :da_status: Draft
    :da_verification_criteria: Moving average over last N values shall work for signed integers and floats for 0 < N < 200
    :da_safety_integrity: ASIL_A
-   :da_variation_point: example
    :derives: FEATURE_ExampleTACOSoftwareFeatureB
 
    The service availability/request shall indicate:

@@ -21,6 +21,9 @@
 #=================================================================================
 
 parameters:
+- name: condition
+  type: string
+  default: "true"
 - name: USE_ONPREM_AGENT
   type: boolean
   default: false
@@ -52,6 +55,7 @@ steps:
     echo "##vso[task.setvariable variable=SHU_API_TOKEN]$(technical-user-splunk-token)"
     echo "##vso[task.setvariable variable=SHU_VERBOSE]true"
   displayName: "Set up Splunk credentials settings"
+  condition: ${{ parameters.condition }}
 
 - ${{ if eq(parameters.USE_ONPREM_AGENT, true) }}:
   - bash: |
@@ -59,6 +63,7 @@ steps:
       echo "Using internal Splunk server for uploading reports: https://ews-esz-emea.api.bosch.com/engineering/software/artemis/v1/collector"
       echo "##vso[task.setvariable variable=SHU_API_URL]https://ews-esz-emea.api.bosch.com/engineering/software/artemis/v1/collector"
     displayName: "Set up Splunk api server for onprem machine"
+    condition: ${{ parameters.condition }}
 
 
 - ${{ if eq(parameters.USE_ONPREM_AGENT, false) }}:
@@ -67,27 +72,58 @@ steps:
       echo "Using Cloud facing Splunk server for uploading reports: https://ews-emea.api.bosch.com/engineering/software/artemis/v1/collector"
       echo "##vso[task.setvariable variable=SHU_API_URL]https://ews-emea.api.bosch.com/engineering/software/artemis/v1/collector"
     displayName: "Set up Splunk api server for cloud machine"
+    condition: ${{ parameters.condition }}
 
 
 # Step for uploading report to splunk server using tool splunk hec uploader
 - bash: |
     set -exo pipefail
     echo Upload ${{ parameters.source_type }} report to splunk dashboard for ${{ parameters.VARIANT.name }}
-    if [ "${{ parameters.oem }}" = "__DEFAULT__" ]; then
+
+    if [ "${{ parameters.oem }}" = "Platform" ]; then
       export SHU_OEM=" "
     else
       export SHU_OEM="${{ parameters.oem }}"
     fi
-    shu send
+
+    # Check if source_type is coco, then split the csv_paths into three parts
+    if [ "${{ parameters.source_type }}" = "coco" ]; then
+      # Split into array
+      FILES="${{ parameters.csv_paths }}"
+      IFS=',' read -ra file_array <<< "$FILES"
+
+      coco_report_decision="${file_array[0]}"
+      coco_report_mcdc="${file_array[1]}"
+      coco_report_statement="${file_array[2]}"
+
+      shu send \
+        --verbose \
+        --api-url $(SHU_API_URL) \
+        --custom-fields "${{ parameters.custom_fields}}" \
+        "$coco_report_decision" \
+        "$coco_report_mcdc" \
+        "$coco_report_statement" \
+        "$(SHU_API_TOKEN)" \
+        "${{ parameters.index }}" \
+        "${{ parameters.source_type }}" \
+        "$SHU_OEM" \
+        "${{ parameters.variant }}" \
+        "${{ parameters.release }}"
+    # For other source types, use the csv_paths directly
+    else
+      shu send \
+        --verbose \
+        --api-url $(SHU_API_URL) \
+        --custom-fields "${{ parameters.custom_fields}}" \
+        "${{ parameters.csv_paths }}" \
+        "$(SHU_API_TOKEN)" \
+        "${{ parameters.index }}" \
+        "${{ parameters.source_type }}" \
+        "$SHU_OEM" \
+        "${{ parameters.variant }}" \
+        "${{ parameters.release }}"
+    fi
   displayName: Upload ${{ parameters.source_type }} report to splunk dashboard for ${{ parameters.VARIANT.name }}
   timeoutInMinutes: 5
-  env:
-    SHU_CSV_PATH:      ${{ parameters.csv_paths }}
-    SHU_API_TOKEN:     $(SHU_API_TOKEN)
-    SHU_INDEX:         ${{ parameters.index }}
-    SHU_SOURCE_TYPE:   ${{ parameters.source_type }}
-    SHU_VARIANT:       ${{ parameters.variant }}
-    SHU_RELEASE:       ${{ parameters.release }}
-    SHU_CUSTOM_FIELDS: ${{ parameters.custom_fields }}
-    SHU_API_URL:       $(SHU_API_URL)
-    SHU_VERBOSE:       $(SHU_VERBOSE)
+  continueOnError: true
+  condition: ${{ parameters.condition }}

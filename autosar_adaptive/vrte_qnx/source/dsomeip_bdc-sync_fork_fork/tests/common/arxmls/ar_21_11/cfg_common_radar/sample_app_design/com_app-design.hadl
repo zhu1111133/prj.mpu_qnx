@@ -1,7 +1,0 @@
-import aubist.com_app.radarSwcInterface
- 
-package aubist.com_app.radar {
-	component radar_app {
-		provide radar_PPort id single for radarSwcInterface
-	}
-}

@@ -33,7 +33,12 @@ steps:
 
 - bash: |
     set -exo pipefail
-    $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
+    DV_VARIANT=$(echo "${{ parameters.VARIANT.build.dv }}" | tr '[:upper:]' '[:lower:]')
+    if [ "$DV_VARIANT" = "true" ]; then
+      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true
+    else
+      $(Build.Repository.LocalPath)/build.sh -P ${{ parameters.VARIANT.name }}
+    fi
   displayName: Build ${{ parameters.VARIANT.name }}
   env:
     TERM: xterm-256color
@@ -55,6 +60,7 @@ steps:
     $(cli_command) coverity full ${{ parameters.VARIANT.name }} --analyze-only --cli-config-path $(cli_config_path) --server-checks --output-folder $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
   displayName: Coverity full check ${{ parameters.VARIANT.name }}
   continueOnError: true
+  condition: eq(${{ parameters.VARIANT.coverity.enabled }}, 'true')
 
 - bash: |
     set -exo pipefail
@@ -138,6 +144,7 @@ steps:
 
 - task: ArchiveFiles@2
   displayName: Archive coverity project
+  condition: and(succeeded(), ne('${{ parameters.VARIANT.build.dv }}', 'True'),eq(${{ parameters.VARIANT.coverity.enabled }}, 'true'))
   inputs:
     rootFolderOrFile: '$(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }}/coverity'
     archiveType: 'zip'

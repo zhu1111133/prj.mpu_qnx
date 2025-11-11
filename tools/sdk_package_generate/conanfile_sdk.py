@@ -16,10 +16,16 @@ import os
 
 class J6BSDKConanfile(ConanFile):
     name = "j6bsdk"
-    version = "0.1.0"
+    version = "0.5.0.4"
     user = "horizon"
     channel = "release"
     settings = "os", "compiler", "arch", "build_type"
+    options = {
+        "excludeCamSys": [True, False],
+    }
+    default_options = {
+        "excludeCamSys": False,
+    }
 
     def package(self):
         sdk_root_path = "../../chipcode/j6b_sdk/"
@@ -50,6 +56,7 @@ class J6BSDKConanfile(ConanFile):
 
         self.cpp_info.includedirs = [
             "install/usr/include",
+            "install/usr/include/ffmpeg",
         ]
 
         self.cpp_info.libdirs = [
@@ -61,15 +68,29 @@ class J6BSDKConanfile(ConanFile):
         #self.cpp_info.libs = tools.collect_libs(self)
         self.cpp_info.libs = [
             "alog",
-            "cam",
             "hbmem",
             "hbplayer",
-            "vio",
-            "vpf",
             "cjson",
             "gdcbin",
             "hbipcfhal",
-            "jsoncpp"
+            "jsoncpp",
+            "avformat",
+            "avcodec",
+            "avutil",
+            "multimedia",
+            "rpmsg",
+            "vdsp",
+            "gpio_client",
+            "gpio_stl",
+            "idu"
         ]
+
+        if (self.options.excludeCamSys == False):
+            self.cpp_info.libs.extend([
+                "cam",
+                "vio",
+                "vpf",
+                ]
+            )
 
         self.cpp_info.sharedlinkflags = ["-Wl,-unresolved-symbols=ignore-in-shared-libs"]

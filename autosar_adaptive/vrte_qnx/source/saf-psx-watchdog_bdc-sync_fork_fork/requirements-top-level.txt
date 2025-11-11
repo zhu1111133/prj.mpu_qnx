@@ -1,3 +1,0 @@
-# build, test dependency
-# ara-meta contains: ara-dev and pytatoo
-ara-dev==2.3.5.3670885631.dev2

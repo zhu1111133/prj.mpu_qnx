@@ -1,8 +1,0 @@
-configuration:
-  ld-library-path: /opt/vrte/lib:/lib
-  prefix-path: /opt/vrte/VRTE_UT
-tests:
-- executable: Crc_UT/Crc_UT
-  google-test: true
-  name: Crc_UT
-  unit-test: true

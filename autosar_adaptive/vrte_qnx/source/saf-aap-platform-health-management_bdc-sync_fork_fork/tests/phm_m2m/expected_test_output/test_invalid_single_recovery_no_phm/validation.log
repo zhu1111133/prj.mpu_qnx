@@ -1,3 +1,0 @@
-ERROR ** VRTE_FS_0001 Platform Health Management application is not defined, although PhmSupervisionRecoveryNotificationInterface is used
-ERROR ** VRTE_FS_0001 Java file execution failed  : CommunicationDeployment.java
-ERROR ** VRTE_FS_0001 Model to Model Transformation failed with errors

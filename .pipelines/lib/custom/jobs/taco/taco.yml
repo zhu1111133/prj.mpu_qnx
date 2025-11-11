@@ -6,132 +6,53 @@
 # a patent, utility model or design.
 
 parameters:
-  # @param pool_name - Name of the pool to use for the job
-  - name: pool_name
-    type: string
-  # @param variant - Name of the variant to test
-  - name: variant
-    type: string
-  # @param publish_needs - Boolean if the needs should be published to kafka
-  - name: publish_needs
-    type: boolean
-    default: false
-  # =============================================================
-  # @param test_plan - Path of the test plan to use
-  - name: test_plan
-    type: string
-    default: "None"
-  # @param test_suite - Path of the test suite dir to use
-  - name: test_suite
-    type: string
-    default: "None"
-  # @param: filter - Filter to use for the test plan
-  - name: filter
+  # @param VARIANT - Object of the variant to execute software test on
+  # Example:
+  # - name: ghsarm_ppj_mpc4_base_b1_rel_app
+  #   taco:
+  #     enabled: true
+  #     docker_image: default_image
+  #     pool: default_pool
+  #     variant: mpc4_base
+  #     needs_upload: true
+  #     test_selection: test/test_management/test_selections/example/example.tl.yaml
+  #     filter: {}
+  #     gtest:
+  #       enabled: true
+  #       preset: ut_gcc_ppj_mpc4_base_b1_rel_app
+  #     fast:
+  #       enabled: true
+  #       ctConfPaths: https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:686fcefbd7b77e89e3553eef:local:latest
+  #       ciParams:
+  #         COMPONENT: TOL
+  #         STATUS: nightly
+  #         HW_VERSION: EV5.0
+  #         SW_VERSION: nightly_develop
+  #         ARTIFACTORY_PATH: "https://artprodweu2.artifacts.visualstudio.com/Aa065c68a-8a54-4bef-bc50-f0449f4c54d1/b8964c44-ff27-4e05-94b9-fe6c4267bddc/_apis/artifact/cGlwZWxpbmVhcnRpZmFjdDovL2ZvcmQtZGF0My9wcm9qZWN0SWQvYjg5NjRjNDQtZmYyNy00ZTA1LTk0YjktZmU2YzQyNjdiZGRjL2J1aWxkSWQvOTE0ODUvYXJ0aWZhY3ROYW1lL19hbGw1/content?format=zip&sub=123"  # gitleaks:allow
+  #         COMMIT_HASH: 1234
+  - name: VARIANT
     type: object
-    default: {}
-  # =============================================================
-  # @param gtest_check - Boolean if gTest should be executed
-  - name: gtest_check
-    type: boolean
-    default: false
-  # =============================================================
-  # @param fast_check - Boolean if FAST should be executed
-  - name: fast_check
-    type: boolean
-    default: false
-  # @param ctConfPaths - String to pass to FAST
-  - name: ctConfPaths
-    type: string
-    default: https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:686fcefbd7b77e89e3553eef:local:latest
-  # @param ciParams - Object to pass to FAST
-  - name: ciParams
-    type: object
-    default:
-      COMPONENT: TOL
-      STATUS: nightly
-      HW_VERSION: EV5.0
-      SW_VERSION: nightly_develop
-      ARTIFACTORY_PATH: "https://artprodweu2.artifacts.visualstudio.com/Aa065c68a-8a54-4bef-bc50-f0449f4c54d1/b8964c44-ff27-4e05-94b9-fe6c4267bddc/_apis/artifact/cGlwZWxpbmVhcnRpZmFjdDovL2ZvcmQtZGF0My9wcm9qZWN0SWQvYjg5NjRjNDQtZmYyNy00ZTA1LTk0YjktZmU2YzQyNjdiZGRjL2J1aWxkSWQvOTE0ODUvYXJ0aWZhY3ROYW1lL19hbGw1/content?format=zip&sub=123"  # gitleaks:allow
-      COMMIT_HASH: 1234
 
 steps:
   # Setup environment for Kafka
   - template: ./setup_env_kafka.yml
     parameters:
       origin: taco
-      pool_name: ${{ parameters.pool_name }}
+      pool_name: ${{ parameters.VARIANT.taco.pool }}
 
+  # Build the docs, may be separated
   - template: ../docs/build.yml
     parameters:
-      publish_needs: ${{ parameters.publish_needs }}
-      pool_name: ${{ parameters.pool_name }}
+      config: ${{ parameters.VARIANT.taco }}
 
   # Run gTest
-  - ${{ if eq(parameters.gtest_check, true) }}:
-      - bash: |
-          set -eo pipefail
-          export CONAN_HOME=${HOME}/.conan2
-          mkdir -p ${CONAN_HOME}
-          mkdir -p $(CCACHE_DIR)
-          mkdir -p $(CONAN_DOWNLOAD_CACHE_DIR)
-          echo "[INFO] CCACHE_DIR: $(CCACHE_DIR)"
-          echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: $(CONAN_DOWNLOAD_CACHE_DIR)"
-          echo "core.download:download_cache=$(CONAN_DOWNLOAD_CACHE_DIR)" >> ${HOME}/.conan2/global.conf
-          CONAN_HOME=${HOME}/.conan2 .devcontainer/setup_conan.sh
-        displayName: Setup Conan
-
-      - bash: |
-          set -eo pipefail
-          ./tools/taco_mpu/examples/variant_example/build.sh example
-        displayName: Build example variant
-
-      - bash: |
-          set -exo pipefail
-          PYTHONUNBUFFERED=1
-
-          # Export kafka file
-          export KAFKA_FILE=$(codey_kafka_file)
-
-          # Run taco
-          tools/taco_mpu/src/taco_mpu/scripts/taco.sh gtest \
-            --variant ${{ parameters.variant }} \
-            --test-plan ${{ coalesce(replace(parameters.test_plan, '\', '/'), '""') }} \
-            --test-suite ${{ coalesce(replace(parameters.test_suite, '\', '/'), '""') }} \
-            --filter-values "$(echo '${{ convertToJson(parameters.filter) }}' | jq '.' -c)" \
-            --preset ut_gcc_example_Release
-        displayName: Run Taco gTest for ${{ parameters.variant }}
-        env:
-          TACO_GIT_BRANCH: $(source_branch)
-          TACO_GIT_COMMIT: $(source_commit)
-          TACO_RELEASE_CONTEXT: $(source_branch)
+  - ${{ if eq(parameters.VARIANT.taco.gtest.enabled, true) }}:
+      - template: ./taco_gtest.yml
+        parameters:
+          config: ${{ parameters.VARIANT.taco }}
 
   # Run FAST
-  - ${{ if eq(parameters.fast_check, true) }}:
-      - bash: |
-          set -exo pipefail
-          PYTHONUNBUFFERED=1
-
-          # Export needed variables
-          export KAFKA_FILE=$(codey_kafka_file)
-
-          echo "$(System.AccessToken)" | az devops login --organization https://dev.azure.com/bosch-sofa-mpc4/
-
-          # In case of testing a new taco release, adapt this part accordingly
-          # sudo chmod 777 -R /opt/python/py312/lib/python3.12/site-packages
-          # uv pip install taco==2.36.2 --extra-index-url https://${LOGIN_USER}@bosch.com:${ARTIFACTORY02_BDC_TOKEN}@artifactory-02.boschdevcloud.com/artifactory/api/pypi/docs-as-code-pypi-remote/simple
-
-          # Run taco
-          tools/taco_mpu/src/taco_mpu/scripts/taco.sh fast \
-            --variant ${{ parameters.variant }} \
-            --test-plan ${{ coalesce(replace(parameters.test_plan, '\', '/'), '""') }} \
-            --test-suite ${{ coalesce(replace(parameters.test_suite, '\', '/'), '""') }} \
-            --filter-values "$(echo '${{ convertToJson(parameters.filter) }}' | jq '.' -c)" \
-            --ct-conf-paths "${{ parameters.ctConfPaths }}" \
-            --ci-params "$(echo '${{ convertToJson(parameters.ciParams) }}' | jq '.' -c)"
-        displayName: Run Taco FAST for ${{ parameters.variant }}
-        env:
-          TACO_GIT_BRANCH: $(source_branch)
-          TACO_GIT_COMMIT: $(source_commit)
-          TACO_RELEASE_CONTEXT: $(source_branch)
-          LOGIN_USER: $(technical-user-name)
-          ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+  - ${{ if eq(parameters.VARIANT.taco.fast.enabled, true) }}:
+      - template: ./taco_fast.yml
+        parameters:
+          config: ${{ parameters.VARIANT.taco }}

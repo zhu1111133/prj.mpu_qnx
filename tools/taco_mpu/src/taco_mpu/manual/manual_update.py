@@ -33,11 +33,12 @@ class ManualUpdateRunner(ManualRunnerABC):
 
     def _filter_runner(self, dataframe: pd.DataFrame) -> pd.DataFrame:
         """Filter the dataframe based on the filter string and values."""
-        filter_values = {
-            "da_variation_point": [self.variant],
-        }
-        dataframe = self.filter.add_filter(**filter_values).filter(dataframe=dataframe)
-        self.filter.reset_filter()
+        if self.enable_variant:
+            filter_values = {
+                "da_variation_point": [self.variant],
+            }
+            dataframe = self.filter.add_filter(**filter_values).filter(dataframe=dataframe)
+            self.filter.reset_filter()
         return dataframe
 
     def _runner_convert_and_run(self, dataframe: pd.DataFrame) -> list[taco.JobHandle]:
