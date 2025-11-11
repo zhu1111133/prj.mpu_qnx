@@ -7,9 +7,14 @@ package RB.DiagApp namespace DiagApp {
     	read(value of uint8_t)
     }
     
+    interface<DiagnosticDataIdentifierInterface> Data_Count {
+    	read(value of uint8_t)
+    }
+    
     component DiagApp {
 
         provide pMyPort for DataIdentifier_MyPort
+        provide pDataCount for Data_Count
     }
 }
 
