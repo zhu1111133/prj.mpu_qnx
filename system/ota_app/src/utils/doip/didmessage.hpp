@@ -308,6 +308,32 @@ public:
     Vector<UInt8> data{};
 };
 
+// SW Version read
+class DID_F0F5_SwVersionReadingAck : public DID_MessageBaseReadAck
+{
+public:
+    DID_F0F5_SwVersionReadingAck() = delete;
+    explicit DID_F0F5_SwVersionReadingAck(Vector<UInt8> inData)
+        : DID_MessageBaseReadAck{DID_SW_VERSION}, data(std::move(inData))
+    {
+    }
+
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(data);
+        return Serialzers::serialzeMsg();
+    }
+
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(data);
+        return UDSMessage::getPayload();
+    }
+
+public:
+    Vector<UInt8> data{};
+};
+
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch

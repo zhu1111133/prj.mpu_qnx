@@ -88,6 +88,7 @@ private:
     inline const Char* logComponentName() const { return "DiagDid"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
     void handleFingerPrintReadData(UInt8& year, UInt8& month, UInt8& day, String& data);
     void handlePublicSrvDataRead(String& data);
+    void handleSwVersionRead(String& data);
     Bool JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String data) const;
 
 private:

@@ -27,6 +27,8 @@ package ota_app {
 			provide PP_Install_Results for Update_Diag_DID
 			/*Port for Number of programming successes did f0f3*/
 			provide PP_Program_Success_Num for Update_Diag_DID
+			/*Port for SW version did f0f5*/
+			provide PP_SW_Version for Update_Diag_DID
 			/*Port for Programming dependency check rid ff01*/
 			provide PP_Program_Dependency_Check for Update_Diag_RID
 			/*Port for Security signature verification rid DD02*/

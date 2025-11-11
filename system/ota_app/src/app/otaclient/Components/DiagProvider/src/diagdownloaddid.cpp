@@ -24,6 +24,7 @@
 #include <ara/diag/generic_data_identifier.h>   /*PRQA S 1012 ++*/
 #include <memory>
 #include <cctype>
+#include <fstream>
 
 #include "didmessage.hpp"
 
@@ -99,6 +100,45 @@ void DiagDownloadDid::handlePublicSrvDataRead(String& data)
     }
 }
 
+void DiagDownloadDid::handleSwVersionRead(String& data)
+{
+    if (data.empty()) {
+        std::ifstream file(SW_VERSION_DEFCONFIG_PATH);
+        if (file.is_open()) {
+            std::string line;
+            while (std::getline(file, line)) {
+                // Search for the line containing SW_version
+                size_t pos = line.find("SW_version=");
+                if (pos != std::string::npos) {
+                    // Extract SW version value from the line (format: export SW_version="FVG4_2512.2.1_J6B")
+                    size_t start = line.find("\"", pos);
+                    if (start != std::string::npos) {
+                        start++; // Move past the opening quote
+                        size_t end = line.find("\"", start);
+                        if (end != std::string::npos) {
+                            data = line.substr(start, end - start);
+                        }
+                        else {
+                            data = line.substr(start);
+                        }
+                    }
+                    else {
+                        // If no quotes found, try to get value after '='
+                        start = pos + 11; // Length of "SW_version="
+                        data = line.substr(start);
+                    }
+                    break;
+                }
+            }
+            file.close();
+        }
+        
+        if (data.empty()) {
+            data = "UNKNOWN";
+        }
+    }
+}
+
 ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput>
 DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
@@ -144,6 +184,21 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         DID_F011_PublicSrvDataReadingAck publicSrvDataReading(std::move(vData));
         Vector<UInt8> data{publicSrvDataReading.getPayload()};
         Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read Public Srv Data: return data size: " << data.size();
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Trace(m_paraRef.log) << toString(data);
+
+        break;
+    }
+    case DID_SW_VERSION: {
+        String strData{""};
+        handleSwVersionRead(strData);
+        
+        Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read SW Version: " << strData;
+        Vector<UInt8> vData(strData.begin(), strData.end());
+        DID_F0F5_SwVersionReadingAck swVersionReading(std::move(vData));
+        Vector<UInt8> data{swVersionReading.getPayload()};
+        Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read SW Version: return data size: " << data.size();
         operationOutput.responseData.assign(data.begin(), data.end());
         promise.set_value(operationOutput);
         Log_Trace(m_paraRef.log) << toString(data);
