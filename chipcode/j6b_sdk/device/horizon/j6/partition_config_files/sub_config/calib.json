@@ -2,7 +2,7 @@
 	"calib_common": {
 		"pre_cmd": [
 			"[ -d ${DEPLOY_CALIB_DIR}/ ] || mkdir -p ${DEPLOY_CALIB_DIR}/",
-			"[ ! -f mcubin/MPC4_OneBoxIntrinsicCalibration.bin ] && exit 0 || cp -r mcubin/MPC4_OneBoxIntrinsicCalibration.bin ${DEPLOY_CALIB_DIR}",
+			"[ ! -f ${HR_TOP_DIR}/../../mcubin/MPC4_OneBoxIntrinsicCalibration.bin ] && exit 0 || cp -r ${HR_TOP_DIR}/../../mcubin/MPC4_OneBoxIntrinsicCalibration.bin ${DEPLOY_CALIB_DIR}",
 			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/calib.build ${DEPLOY_CALIB_DIR} ${PRODUCT_IMAGE_DIR}/calib.img"
 		],
 		"components":[],
