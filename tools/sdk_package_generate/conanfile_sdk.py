@@ -16,16 +16,10 @@ import os
 
 class J6BSDKConanfile(ConanFile):
     name = "j6bsdk"
-    version = "0.5.0.4"
+    version = "0.5.0.5"
     user = "horizon"
     channel = "release"
     settings = "os", "compiler", "arch", "build_type"
-    options = {
-        "excludeCamSys": [True, False],
-    }
-    default_options = {
-        "excludeCamSys": False,
-    }
 
     def package(self):
         sdk_root_path = "../../chipcode/j6b_sdk/"
@@ -43,7 +37,7 @@ class J6BSDKConanfile(ConanFile):
         self.copy("*.so*", dst="basesystem/lib", src=os.path.join(libs_path, "target/deploy/basesystem/lib/"))
         self.copy("conanfile_sdk.py", dst="conan", src=".")
         self.copy("make_sdk_package.sh", dst="conan", src=".")
-        #copy used profiles
+        # Copy used profiles
         conan_package_dst_folder = "conan/conan_profiles"
         self.copy("*", dst=conan_package_dst_folder, src="conan_profiles")
         conan_cache_profiles = os.path.join(os.environ.get("CONAN_USER_HOME"), ".conan/profiles")
@@ -82,15 +76,8 @@ class J6BSDKConanfile(ConanFile):
             "vdsp",
             "gpio_client",
             "gpio_stl",
-            "idu"
+            "idu",
+            "diaglib"
         ]
-
-        if (self.options.excludeCamSys == False):
-            self.cpp_info.libs.extend([
-                "cam",
-                "vio",
-                "vpf",
-                ]
-            )
 
         self.cpp_info.sharedlinkflags = ["-Wl,-unresolved-symbols=ignore-in-shared-libs"]
