@@ -36,10 +36,12 @@ parameters:
   default: false
 
 stages:
-
 - stage: coverage_${{ parameters.VARIANT.name }}
   displayName: Coverage for ${{ parameters.VARIANT.name }}
-  dependsOn: build_${{ parameters.VARIANT.name }}
+  dependsOn:
+    - ${{ if eq(parameters.VARIANT.coverage.artifactory_upload, false) }}:
+      - build_${{ parameters.VARIANT.name }}
+    - unittests_${{ parameters.VARIANT.name }}
   condition: succeeded()
   variables:
     - template: ../../../../vars/global_variables.yml
@@ -53,7 +55,7 @@ stages:
       workspace:
         clean: all
       container: default_image
-      condition: eq(${{ parameters.VARIANT.coverage.enabled }}, 'true')
+      condition: eq(${{ parameters.VARIANT.coverage.enabled }}, true)
       steps:
       - checkout: self
         clean: true
@@ -63,6 +65,7 @@ stages:
         parameters:
           VARIANT: ${{ parameters.VARIANT }}
           COVERAGE_VARIANT: ${{ coverage_variant }}
+          ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.coverage.artifactory_upload }}
 
   - job: generate_ut_and_coverage_summary_reports
     displayName: Generate summary coverage reports
@@ -90,7 +93,7 @@ stages:
     workspace:
       clean: all
     container: default_image
-    condition: "and(eq(${{ parameters.VARIANT.coverage.enabled }}, 'true'),
+    condition: "and(eq(${{ parameters.VARIANT.coverage.enabled }}, true),
                 or(eq(variables['Build.Reason'], 'Manual'),
                    eq(variables['Build.Reason'], 'Schedule')))"
     steps:

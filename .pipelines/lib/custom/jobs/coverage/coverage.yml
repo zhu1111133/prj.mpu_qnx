@@ -39,11 +39,22 @@ parameters:
 - name: USE_BUILD_ARTIFACTS
   type: boolean
   default: false
+- name: ARTIFACTORY_UPLOAD
+  type: boolean
+  default: false
 
 steps:
 
   - ${{ if ne(parameters.VARIANT.coverage.setup_env, 'none') }}:
     - template: ${{ parameters.VARIANT.coverage.setup_env }}
+
+  - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
+    - template: ../../../sofa/jobs/utils/download_and_prepare_release_artifacts.yml
+      parameters:
+        USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+        VARIANT: ${{ parameters.VARIANT }}
+        ARTIFACTORY_UPLOAD: ${{ parameters.ARTIFACTORY_UPLOAD }}
+        USE_BUILD_ARTIFACTS: ${{ parameters.USE_BUILD_ARTIFACTS }}
 
   - bash: |
       set -exo pipefail
