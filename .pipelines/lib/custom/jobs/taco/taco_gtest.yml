@@ -13,7 +13,7 @@ parameters:
   #    pool: default_pool
   #    variant: mpc4_base
   #    needs_upload: true
-  #    test_plan: test/test_management/test_plans/example/example.tp.yaml
+  #    test_selection: test/test_management/test_selections/example/example.tl.yaml
   #    filter: {}
   #    gtest:
   #      enabled: true
@@ -31,10 +31,9 @@ parameters:
   - name: config
     type: object
 
-
 steps:
   - ${{ if ne(parameters.config.gtest.setup_env, 'none') }}:
-    - template: ${{ parameters.config.gtest.setup_env }}
+      - template: ${{ parameters.config.gtest.setup_env }}
 
   - bash: |
       set -exo pipefail
@@ -57,7 +56,7 @@ steps:
 
       # Run taco
       tools/taco_mpu/src/taco_mpu/scripts/taco.sh gtest \
-        --test-plan ${{ coalesce(replace(parameters.config.test_plan, '\', '/'), '""') }} \
+        --test-selection ${{ coalesce(replace(parameters.config.test_selection, '\', '/'), '""') }} \
         --preset ${{ parameters.config.gtest.preset }}
     displayName: Run Taco gTest for ${{ parameters.config.variant }}
     target: ${{ parameters.config.docker_image }}

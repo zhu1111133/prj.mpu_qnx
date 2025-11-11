@@ -76,37 +76,37 @@ def taco_cli(*, version: bool) -> None:
 
 
 @taco_cli.command("gtest")
-@click.option("-tp", "--test-plan", required=False, help="Path to the test plan file.")
+@click.option("-tl", "--test-selection", required=False, help="Path to the test selection file.")
 @click.option("-ts", "--test-suite", required=False, help="Path to the test suite folder.")
 @click.option("-f", "--filter-values", required=False, help="Filter to use on the dataframe.")
 @click.option("-p", "--preset", required=True, help="Preset to execute gTest with")
 @click.option("--no-upload", required=False, is_flag=True, default=False, help="Filter to use on the dataframe.")
 def gtest_command(
-    test_plan: str | None,
+    test_selection: str | None,
     test_suite: str | None,
     filter_values: str | None,
     preset: str,
     no_upload: bool,
 ) -> None:
-    """Execute gTest using the provided variant, test-plan and filter.
+    """Execute gTest using the provided variant, test-selection and filter.
 
     Example usage:
         taco gtest \
-            -tp test/test_management/test_plans/example/example.tp.yaml \
+            -tl test/test_management/test_selections/example/example.tl.yaml \
             -ts test/test_management/test_suites/example \
             -f "{\"test_env\": \"gTest\", \"query\": \"id.str.contains('AvoidViolationWithBorder')\"}"
             -p ut_gcc_example_Release
 
     Args:
         variant (str): Variant to execute gTest for.
-        test_plan (str): Path to the test plan file.
+        test_selection (str): Path to the test plan file.
         test_suite (str): Path to the test suite folder.
         filter_values (str): Filter to use on the dataframe.
     """
-    test_plan, test_suite, filter_values = sanitize_input(test_plan, test_suite, filter_values)
+    test_selection, test_suite, filter_values = sanitize_input(test_selection, test_suite, filter_values)
 
     taco_mpu.GTestRunner().set_parameters(
-        test_plan=test_plan,
+        test_selection=test_selection,
         test_suite=test_suite,
         filter_str=filter_values,
         preset=preset,
@@ -116,37 +116,37 @@ def gtest_command(
 
 
 @taco_cli.command("fast-j")
-@click.option("-tp", "--test-plan", required=False, help="Path to the test plan file.")
+@click.option("-tl", "--test-selection", required=False, help="Path to the test selection file.")
 @click.option("-ts", "--test-suite", required=False, help="Path to the test suite folder.")
 @click.option("-f", "--filter-values", required=False, help="Filter to use on the dataframe.")
 @click.option("-n", "--node", required=False, help="Node to execute FAST on.")
 @click.option("--no-upload", required=False, is_flag=True, default=False, help="Filter to use on the dataframe.")
 def fast_jenkins_command(
-    test_plan: str | None,
+    test_selection: str | None,
     test_suite: str | None,
     filter_values: str | None,
     node: str | None,
     no_upload: bool,
 ) -> None:
-    """Execute FAST using the provided variant, test-plan and filter.
+    """Execute FAST using the provided variant, test-selection and filter.
 
     Example usage:
         taco fast-j \
-            -tp test/test_management/test_plans/example/example.tp.yaml \
+            -tl test/test_management/test_selections/example/example.tl.yaml \
             -ts test/test_management/test_suites/example \
             -f "{\"test_env\": \"CANoe\", \"query\": \"id.str.contains('AvoidViolationWithBorder')\"}" \
             -n KOR-C-0195J_MPC4_FAST
 
     Args:
         variant (str): Variant to execute FAST for.
-        test_plan (str): Path to the test plan file.
+        test_selection (str): Path to the test plan file.
         test_suite (str): Path to the test suite folder.
         filter_values (str): Filter to use on the dataframe.
     """
-    test_plan, test_suite, filter_values = sanitize_input(test_plan, test_suite, filter_values)
+    test_selection, test_suite, filter_values = sanitize_input(test_selection, test_suite, filter_values)
 
     taco_mpu.FAST_Jenkins_Runner().set_parameters(
-        test_plan=test_plan,
+        test_selection=test_selection,
         test_suite=test_suite,
         filter_str=filter_values,
         node=node,
@@ -156,7 +156,7 @@ def fast_jenkins_command(
 
 
 @taco_cli.command("fast")
-@click.option("-tp", "--test-plan", required=False, help="Path to the test plan file.")
+@click.option("-tl", "--test-selection", required=False, help="Path to the test selection file.")
 @click.option("-ts", "--test-suite", required=False, help="Path to the test suite folder.")
 @click.option("-f", "--filter-values", required=False, help="Filter to use on the dataframe.")
 @click.option("--no-upload", required=False, is_flag=True, default=False, help="Filter to use on the dataframe.")
@@ -164,7 +164,7 @@ def fast_jenkins_command(
 @click.option("--ci-params", required=False, default='""', help="CI parameters as JSON string.")
 @click.option("--branch", required=False, default="develop", help="Branch to use for pipeline files.")
 def fast_command(
-    test_plan: str | None,
+    test_selection: str | None,
     test_suite: str | None,
     filter_values: str | None,
     no_upload: bool,
@@ -172,23 +172,23 @@ def fast_command(
     ci_params: str,
     branch: str,
 ) -> None:
-    """Execute FAST using the provided variant, test-plan and filter.
+    """Execute FAST using the provided variant, test-selection and filter.
 
     Example usage:
         az devops login --organization https://dev.azure.com/bosch-sofa-mpc4/
 
         taco fast \
-            -tp test/test_management/test_plans/example/example.tp.yaml \
+            -tl test/test_management/test_selections/example/example.tl.yaml \
             -ts test/test_management/test_suites/example \
             -f "{\"test_env\": \"CANoe\", \"query\": \"id.str.contains('AvoidViolationWithBorder')\"}"
 
     Args:
         variant (str): Variant to execute FAST for.
-        test_plan (str): Path to the test plan file.
+        test_selection (str): Path to the test plan file.
         test_suite (str): Path to the test suite folder.
         filter_values (str): Filter to use on the dataframe.
     """
-    test_plan, test_suite, filter_values = sanitize_input(test_plan, test_suite, filter_values)
+    test_selection, test_suite, filter_values = sanitize_input(test_selection, test_suite, filter_values)
 
     if ct_conf_paths and (ct_conf_paths == "None" or ct_conf_paths.strip() in ['""', ""]):
         ct_conf_paths = "https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:686fcefbd7b77e89e3553eef:local:latest"
@@ -198,7 +198,7 @@ def fast_command(
         ci_params = yaml.safe_load(ci_params)
 
     taco_mpu.FAST_ADO_Runner().set_parameters(
-        test_plan=test_plan,
+        test_selection=test_selection,
         test_suite=test_suite,
         filter_str=filter_values,
         upload=False if no_upload else True,
@@ -217,12 +217,12 @@ def publish_command() -> None:
 
 
 @taco_cli.command("manual")
-@click.option("-tp", "--test-plan", required=False, help="Path to the test plan file.")
+@click.option("-tl", "--test-selection", required=False, help="Path to the test selection file.")
 @click.option("-ts", "--test-suite", required=False, help="Path to the test suite folder.")
 @click.option("-f", "--filter-values", required=False, help="Filter to use on the dataframe.")
 @click.option("--no-upload", required=False, is_flag=True, default=False, help="Filter to use on the dataframe.")
 def manual_command(
-    test_plan: str | None,
+    test_selection: str | None,
     test_suite: str | None,
     filter_values: str | None,
     no_upload: bool
@@ -231,19 +231,19 @@ def manual_command(
 
     Example usage:
         taco manual \
-            -tp test/test_management/test_plans/example/example.tp.yaml \
+            -tl test/test_management/test_selections/example/example.tl.yaml \
             -ts test/test_management/test_suites/example \
             -f "{\"query\": \"id.str.contains('COMPONENT')\"}"
 
     Args:
         variant (str): Variant to execute manual testing for.
-        test_plan (str): Path to the test plan file.
+        test_selection (str): Path to the test plan file.
         test_suite (str): Path to the test suite folder.
         filter_values (str): Filter to use on the dataframe.
     """
-    test_plan, test_suite, filter_values = sanitize_input(test_plan, test_suite, filter_values)
+    test_selection, test_suite, filter_values = sanitize_input(test_selection, test_suite, filter_values)
     taco_mpu.ManualTestRunner().set_parameters(
-        test_plan=test_plan,
+        test_selection=test_selection,
         test_suite=test_suite,
         filter_str=filter_values,
         upload=False if no_upload else True,
@@ -253,12 +253,12 @@ def manual_command(
 
 @taco_cli.command("update")
 @click.option("-f", "--filter-values", required=True, help="Filter to use on the dataframe.")
-@click.option("-tp", "--test-plan", required=False, help="Path to the test plan file.")
+@click.option("-tl", "--test-selection", required=False, help="Path to the test selection file.")
 @click.option("-ts", "--test-suite", required=False, help="Path to the test suite folder.")
 @click.option("--no-upload", required=False, is_flag=True, default=False, help="Filter to use on the dataframe.")
 def update_command(
     filter_values: str | None,
-    test_plan: str | None,
+    test_selection: str | None,
     test_suite: str | None,
     no_upload: bool,
 ) -> None:
@@ -270,13 +270,13 @@ def update_command(
     Args:
         variant (str): Variant to update test outcomes for.
         filter_values (str): Filter to use on the dataframe.
-        test_plan (str): Path to the test plan file.
+        test_selection (str): Path to the test plan file.
         test_suite (str): Path to the test suite folder.
 
     """
-    test_plan, test_suite, filter_values = sanitize_input(test_plan, test_suite, filter_values)
+    test_selection, test_suite, filter_values = sanitize_input(test_selection, test_suite, filter_values)
     taco_mpu.ManualUpdateRunner().set_parameters(
-        test_plan=test_plan,
+        test_selection=test_selection,
         test_suite=test_suite,
         filter_str=filter_values,
         upload=False if no_upload else True,
@@ -285,7 +285,7 @@ def update_command(
 
 
 def sanitize_input(
-    test_plan: str | None, test_suite: str | None, filter_values: str | None
+    test_selection: str | None, test_suite: str | None, filter_values: str | None
 ) -> tuple[
     str | None,
     str | None,
@@ -294,15 +294,15 @@ def sanitize_input(
     """Sanitize input values.
 
     Args:
-        test_plan (str | None): Path to the test plan file.
+        test_selection (str | None): Path to the test plan file.
         test_suite (str | None): Path to the test suite folder.
         filter_values (str | None): Filter to use on the dataframe.
     """
     # Sanitize test-plan
-    if test_plan and (test_plan == "None" or test_plan.strip() in ['""', ""]):
-        test_plan = None
-    if test_plan:
-        test_plan = test_plan.replace("\\", "/")
+    if test_selection and (test_selection == "None" or test_selection.strip() in ['""', ""]):
+        test_selection = None
+    if test_selection:
+        test_selection = test_selection.replace("\\", "/")
     # Sanitize test-suite
     if test_suite and (test_suite == "None" or test_suite.strip() in ['""', ""]):
         test_suite = None
@@ -313,7 +313,7 @@ def sanitize_input(
         filter_values = None
     if filter_values is None:
         filter_values = ""
-    return test_plan, test_suite, filter_values
+    return test_selection, test_suite, filter_values
 
 
 def clean_kafka_files() -> None:

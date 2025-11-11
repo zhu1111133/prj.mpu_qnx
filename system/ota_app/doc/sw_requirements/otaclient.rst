@@ -56,3 +56,8 @@ The following chapter describes all requirements for `otaclient`.
    :da_cfr_index: Low
 
    The software shall provide UcmmRequester component which responsible to request the vehicle package transfer to UCM Master.
+
+   .. toctree::
+    :maxdepth: 2
+
+    diagprovider.rst
