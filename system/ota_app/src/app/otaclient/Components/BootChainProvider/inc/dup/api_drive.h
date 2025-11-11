@@ -34,6 +34,7 @@
 
 #include "hobot_ota_hl.h"
 #include "hobot_ota_ll.h"
+//#include "hb_shutdown.h"
 
 #pragma GCC diagnostic pop
 #endif  //UCM_ORIN_HW_WAVE3_UCM_DEV_DUP_API_DRIVE_H_

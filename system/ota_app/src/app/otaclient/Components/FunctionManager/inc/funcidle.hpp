@@ -74,11 +74,13 @@ private:
     FuncId daGetInfo(const Message& msg);
     FuncId daUpgradeStart(Message& msg) const;
     FuncId diagUpgradeStart(Message& msg) const;
+    FuncId diagEcuReset(Message &msg) const;
     FuncId daNotifyFinish(Message& msg) const;
     FuncId stmEnterUpdateMode(Message& msg) const;
     FuncId stmExitUpdateMode(Message& msg) const;
     FuncId ucmmReset(const Message& msg) const;
     FuncId diagRequestFile(const Message& msg) const;
+    FuncId diagRequestDownload(const Message& msg) const;
     FuncId clearDtcRes(const Message& msg) const;
     FuncId daNotifyResult(Message& msg) const;
 
@@ -89,11 +91,12 @@ private:
     inline const Char* logComponentName() const { return "FuncIdle"; }
 
 private:
-    Map<MsgId, std::function<FuncId(Message&)>> m_funcMap{
-        {MsgId::kError, std::bind(&FuncIdle::Error, this, std::placeholders::_1)},  /// function map kError: FuncIdle::Error
+    Map<MsgId, std::function<FuncId(Message &)>> m_funcMap{
+        {MsgId::kError, std::bind(&FuncIdle::Error, this, std::placeholders::_1)}, /// function map kError: FuncIdle::Error
         {MsgId::kDiagVerifyCheck, std::bind(&FuncIdle::diagVerifyCheck, this, std::placeholders::_1)},
         {MsgId::kDaUpgradeStart, std::bind(&FuncIdle::daUpgradeStart, this, std::placeholders::_1)},
         {MsgId::kDiagUpgradeStart, std::bind(&FuncIdle::diagUpgradeStart, this, std::placeholders::_1)},
+        {MsgId::kDiagEcuRest, std::bind(&FuncIdle::diagEcuReset, this, std::placeholders::_1)},
         {MsgId::kStmEnterUpdateMode, std::bind(&FuncIdle::stmEnterUpdateMode, this, std::placeholders::_1)},
         {MsgId::kStmExitUpdateMode, std::bind(&FuncIdle::stmExitUpdateMode, this, std::placeholders::_1)},
         {MsgId::kDaNotifyFininsh, std::bind(&FuncIdle::daNotifyFinish, this, std::placeholders::_1)},
@@ -101,6 +104,7 @@ private:
         {MsgId::kDaGetInfo, std::bind(&FuncIdle::daGetInfo, this, std::placeholders::_1)},
         {MsgId::kUcmmReset, std::bind(&FuncIdle::ucmmReset, this, std::placeholders::_1)},
         {MsgId::kDiagRequestFile, std::bind(&FuncIdle::diagRequestFile, this, std::placeholders::_1)},
+        {MsgId::kDiagRequestDownload, std::bind(&FuncIdle::diagRequestDownload, this, std::placeholders::_1)},
         {MsgId::kDaNotifyResult, std::bind(&FuncIdle::daNotifyResult, this, std::placeholders::_1)},
     };
 
