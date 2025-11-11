@@ -13,10 +13,10 @@ import taco_mpu
 
 logging.basicConfig(level=logging.DEBUG)
 
-test_plan = "test/test_management/test_plans/example/example_fast.tp.yaml"
+test_selection = "test/test_management/test_selections/example/example_fast.tp.yaml"
 filter_values = {}
 filter_str = ""
 
 taco_mpu.FAST_ADO_Runner.run(
-    variant="example", test_plan=test_plan, filter_str=filter_str, filter_values=filter_values
+    variant="example", test_selection=test_selection, filter_str=filter_str, filter_values=filter_values
 )

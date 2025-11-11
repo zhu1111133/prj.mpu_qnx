@@ -15,7 +15,7 @@ parameters:
   #     pool: default_pool
   #     variant: mpc4_base
   #     needs_upload: true
-  #     test_plan: test/test_management/test_plans/example/example.tp.yaml
+  #     test_selection: test/test_management/test_selections/example/example.tl.yaml
   #     filter: {}
   #     gtest:
   #       enabled: true
@@ -47,12 +47,12 @@ steps:
 
   # Run gTest
   - ${{ if eq(parameters.VARIANT.taco.gtest.enabled, true) }}:
-    - template: ./taco_gtest.yml
-      parameters:
-        config: ${{ parameters.VARIANT.taco }}
+      - template: ./taco_gtest.yml
+        parameters:
+          config: ${{ parameters.VARIANT.taco }}
 
   # Run FAST
   - ${{ if eq(parameters.VARIANT.taco.fast.enabled, true) }}:
-    - template: ./taco_fast.yml
-      parameters:
-        config: ${{ parameters.VARIANT.taco }}
+      - template: ./taco_fast.yml
+        parameters:
+          config: ${{ parameters.VARIANT.taco }}

@@ -6,10 +6,7 @@
 # a patent, utility model or design.
 
 ---
-test_plan_id: TEST_PLAN_SW___EXAMPLE_FILTER_NIGHTLY
+test_selection_id: TEST_SELECTION_SW___EXAMPLE_NIGHTLY
 test_suites:
   - id: TEST_SUITE_SW___EXAMPLE_1
   - id: TEST_SUITE_SW___EXAMPLE_2
-filter:
-  verifies: ["REQ_SW_SwCps_LongEmergency_Request"]
-  query: id.str.contains('COMPONENT_3')
