@@ -1115,6 +1115,20 @@ allow_attach pinctrl_t {
     /dev/pinctrl
     /sys/kernel/debug/pinctrl@370f3000-cam
     /sys/kernel/debug/pinctrl@36090000-video
+    # Add the ACTUAL libraries pinctrl needs:
+    /system/lib/libalog.so.1
+    /lib/libof.so.1
+    /lib/libmiscfs.so.1
+    /lib/libslog2.so.1
+    /lib/libqh.so.1
+    /lib/libc.so.6
+    /lib/libgcc_s.so.1
+    /usr/lib/libepoll.so.1
+    /lib/libregex.so.1
+    /lib/libsocket.so.4
+    /usr/lib/libeventfd.so.1
+    /usr/lib/libc++.so.2
+    /lib/libm.so.3
 };
 allow pinctrl_t self:ability {
     nonroot
@@ -1126,6 +1140,10 @@ allow pinctrl_t self:ability {
     public_channel
     priority:0-253
     channel_connect:devb_ufs_t,slogger2_t
+    # Add these abilities:
+    iofunc/read      # Read library files
+    mem_lock         # Lock library pages in memory
+    able_create      # Create abilities for dynamic loading
 };
 
 # === Rules for type devc_pty_t ============

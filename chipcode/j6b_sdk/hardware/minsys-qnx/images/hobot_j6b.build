@@ -53,13 +53,20 @@
 	QH_LOG_CONFIG_SLOG2__camsys="high:pages=8,min_sev=warning;low:pages=128;flags:discard_newline"
 	LIBC_STRINGS=aarch64_neon
 
+    on -u 0 secpolgenerate -l -v -p
 	secpolgenerate -u -t 50
 
 	hbinitrc -f /etc/slm/init_qnx.rc -m 1 -s 0 &
 
-	reopen /dev/ser1
+	#reopen /dev/ser1
 
 	waitfor /dev/service_ctl 10
+
+    # Wait for serial device to be created by uart1 service
+    waitfor /dev/ser1 10
+
+    # Now reopen the serial console
+    reopen /dev/ser1
 
 	waitfor /dev/pf
 	pfctl -f /etc/pf.conf
@@ -253,6 +260,7 @@ fi
 #/lib/dll/devs-dwceqos.so.sym=devs-dwceqos.so.sym
 #/lib/dll/devs-eqos.so=../../../install/aarch64le/lib/devs-eqos.so
 
+[uid=0 gid=0 perms=0755] /lib/libpinctrl_client.so.1=../../../install/aarch64le/lib/libpinctrl_client.so.1
 [uid=0 gid=0 perms=644] /usr/lib/libedit.so=libedit.so
 [uid=0 gid=0 perms=644] /usr/lib/libexpat.so=libexpat.so
 [uid=0 gid=0 perms=644] /usr/lib/libfdt.so=libfdt.so
@@ -342,6 +350,11 @@ fi
 [uid=0 gid=0 perms=644] /usr/lib/libcrypto.so=libcrypto.so
 [uid=0 gid=0 perms=644] /usr/lib/libqcrypto.so=libqcrypto.so
 [uid=0 gid=0 perms=644] /usr/lib/libssl.so=libssl.so
+[uid=0 gid=0 perms=0555] /lib/dll/secpol-preload.so=secpol-preload.so  # only for debug (additional lib due to secpolgenerate)
+[uid=0 gid=0 perms=0555] /lib/libsecpol-gen.so.1=libsecpol-gen.so.1  # only for debug (additional lib due to secpolgenerate)
+[uid=0 gid=0 perms=0555] /lib/libtracelog.so.1=libtracelog.so.1
+# Add this line after line 348 where init_qnx.rc is defined
+[uid=0 gid=0 perms=644] /etc/slm/policies.te=../../../hbre/hbutils/security_policies/policy
 
 ################################################################################################
 ## libqcrypto support
@@ -434,11 +447,13 @@ qnxdriver:x:1001
 [uid=0 gid=0 perms=644] /lib/libslog2shim.so=libslog2shim.so
 [+raw]/lib/libslog2.so.1=libslog2.so
 [type=link]/lib/libslog2.so=libslog2.so.1
-[uid=0 gid=0 perms=644] /lib/libtracelog.so=libtracelog.so
+#[uid=0 gid=0 perms=644] /lib/libtracelog.so=libtracelog.so
 [uid=0 gid=0 perms=644] /lib/libunwind.so=libunwind.so
 [uid=0 gid=0 perms=644] /lib/libunwind-aarch64.so=libunwind-aarch64.so
 [uid=0 gid=0 perms=644] /lib/libunwind-nto.so=libunwind-nto.so
 [uid=0 gid=0 perms=644] /lib/libbacktrace.so=libbacktrace.so
+[type=link uid=0 gid=0] /lib/libtracelog.so=/lib/libtracelog.so.1
+[type=link uid=0 gid=0] /lib/libsecpol-gen.so=/lib/libsecpol-gen.so.1  # only for debug (additional lib due to secpolgenerate)
 
 
 
@@ -591,7 +606,7 @@ libiconv.so.1
 /bin/hostname=hostname
 /bin/ksh=ksh
 /bin/mount=mount
-/bin/on=on
+#/bin/on=on
 /bin/pidin=pidin
 /bin/slay=slay
 /bin/slog2info=slog2info
@@ -600,12 +615,13 @@ libiconv.so.1
 /bin/sync=sync
 /bin/umount=umount
 /bin/waitfor=waitfor
-/bin/secpol=secpol
-/bin/secpolgenerate=secpolgenerate
+#/bin/secpol=secpol
+#/bin/secpolgenerate=secpolgenerate
 /bin/secpollaunch=secpollaunch
-/bin/secpolmonitor=secpolmonitor
-/bin/secpolpush=secpolpush
-/proc/boot/secpol.bin=../../../install/aarch64le/proc/boot/secpol.bin
+#/bin/secpolmonitor=secpolmonitor
+#/bin/secpolpush=secpolpush
+# Add this to your hobot_j6b.build if missing:
+[uid=0 gid=0 perms=644] /proc/boot/secpol.bin=../../../install/aarch64le/proc/boot/secpol.bin
 
 /sbin/mqueue=mqueue
 /sbin/pipe=pipe
@@ -638,6 +654,13 @@ libiconv.so.1
 /bin/loglevel_util=loglevel_util
 /bin/uptime=uptime
 
+#  Security policy
+# ------------------------------------------------------------------------------
+[uid=0 gid=0 perms=0555] /bin/secpolpush=secpolpush
+[uid=0 gid=0 perms=0555] /bin/on=on
+[uid=0 gid=0 perms=0555] /bin/secpolgenerate=secpolgenerate
+[uid=0 gid=0 perms=0555] /bin/secpol=secpol                 # only for debug
+[uid=0 gid=0 perms=0555] /bin/secpolmonitor=secpolmonitor   # only for debug
 
 ################################################################################################
 ### Toybox commands
