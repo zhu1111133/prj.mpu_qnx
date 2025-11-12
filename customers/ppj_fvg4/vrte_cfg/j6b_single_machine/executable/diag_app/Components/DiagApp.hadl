@@ -7,9 +7,16 @@ package RB.DiagApp namespace DiagApp {
     	read(value of uint8_t)
     }
     
+    interface<DiagnosticDataIdentifierInterface> DataIdentifier_ETASPort 
+    {
+    	read(value of uint8_t)
+    }
+    
     component DiagApp {
 
         provide pMyPort for DataIdentifier_MyPort
+        
+        provide pETASPort for DataIdentifier_ETASPort
     }
 }
 
