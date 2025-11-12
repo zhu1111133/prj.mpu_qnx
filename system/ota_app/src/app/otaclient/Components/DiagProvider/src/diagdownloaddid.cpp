@@ -105,37 +105,41 @@ void DiagDownloadDid::handleSwVersionRead(String& data)
     constexpr UInt8 SW_VERSION_DID_SIZE = 20;  // Must match ARXML DID-SIZE
     
     if (data.empty()) {
-        std::ifstream file(SW_VERSION_DEFCONFIG_PATH);
+        std::ifstream file(SW_VERSION_FILE_PATH);
         if (file.is_open()) {
+            Log_Info(m_paraRef.log) << "[DiagDownloadDid] Reading SW version from: " << SW_VERSION_FILE_PATH;
+            // Read the first line (format: "SW Version commit_ID")
             std::string line;
-            while (std::getline(file, line)) {
-                // Search for the line containing SW_version
-                size_t pos = line.find("SW_version=");
-                if (pos != std::string::npos) {
-                    // Extract SW version value from the line (format: export SW_version="FVG4_2512.2.1_J6B")
-                    size_t start = line.find("\"", pos);
-                    if (start != std::string::npos) {
-                        start++; // Move past the opening quote
-                        size_t end = line.find("\"", start);
-                        if (end != std::string::npos) {
-                            data = line.substr(start, end - start);
-                        }
-                        else {
-                            data = line.substr(start);
-                        }
-                    }
-                    else {
-                        // If no quotes found, try to get value after '='
-                        start = pos + 11; // Length of "SW_version="
-                        data = line.substr(start);
-                    }
-                    break;
-                }
-            }
+            std::getline(file, line);
             file.close();
+            
+            if (!line.empty()) {
+                // Extract only the SW version part (before the space/commit_ID)
+                size_t spacePos = line.find(' ');
+                if (spacePos != std::string::npos) {
+                    // Extract version before space
+                    data = line.substr(0, spacePos);
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] SW version extracted (before space): " << data;
+                }
+                else {
+                    // No space found, use entire line
+                    data = line;
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] SW version read (no space found): " << data;
+                }
+                
+                // Trim any trailing whitespace
+                data.erase(data.find_last_not_of(" \n\r\t") + 1);
+            }
+            else {
+                Log_Error(m_paraRef.log) << "[DiagDownloadDid] Version file is empty: " << SW_VERSION_FILE_PATH;
+            }
+        }
+        else {
+            Log_Error(m_paraRef.log) << "[DiagDownloadDid] Failed to open file: " << SW_VERSION_FILE_PATH;
         }
         
         if (data.empty()) {
+            Log_Warn(m_paraRef.log) << "[DiagDownloadDid] SW version is empty, using default UNKNOWN";
             data = "UNKNOWN";
         }
     }
@@ -148,6 +152,8 @@ void DiagDownloadDid::handleSwVersionRead(String& data)
         // Truncate if too long
         data.resize(SW_VERSION_DID_SIZE);
     }
+    
+    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Final SW version (size=" << data.size() << "): " << data;
 }
 
 ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput>

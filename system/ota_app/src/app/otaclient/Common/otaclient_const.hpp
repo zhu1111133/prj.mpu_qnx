@@ -49,7 +49,7 @@ static constexpr UInt16 DID_NUMBER_OF_PROGRAM_SUCCESS = 0xF0F3;
 static constexpr UInt16 DID_SW_VERSION = 0xF0F5;
 
 // File paths
-static constexpr Char SW_VERSION_DEFCONFIG_PATH[] = "/opt/defconfig/j6b_mpc4_debug_defconfig";
+static constexpr Char SW_VERSION_FILE_PATH[] = "/opt/version";
 
 }  // namespace otaclient
 }  // namespace bsw
