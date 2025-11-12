@@ -102,6 +102,8 @@ void DiagDownloadDid::handlePublicSrvDataRead(String& data)
 
 void DiagDownloadDid::handleSwVersionRead(String& data)
 {
+    constexpr UInt8 SW_VERSION_DID_SIZE = 20;  // Must match ARXML DID-SIZE
+    
     if (data.empty()) {
         std::ifstream file(SW_VERSION_DEFCONFIG_PATH);
         if (file.is_open()) {
@@ -136,6 +138,15 @@ void DiagDownloadDid::handleSwVersionRead(String& data)
         if (data.empty()) {
             data = "UNKNOWN";
         }
+    }
+    
+    // Ensure data is exactly 20 bytes to match ARXML DID-SIZE
+    if (data.size() < SW_VERSION_DID_SIZE) {
+        // Pad with spaces (0x20) if too short
+        data.resize(SW_VERSION_DID_SIZE, ' ');
+    } else if (data.size() > SW_VERSION_DID_SIZE) {
+        // Truncate if too long
+        data.resize(SW_VERSION_DID_SIZE);
     }
 }
 
@@ -325,6 +336,8 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         break;
     }
     default: {
+        Log_Error(m_paraRef.log) << "[DiagDownloadDid] Unsupported DID: " << std::hex << dataIdentifier;
+        promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
         break;
     }
     }
