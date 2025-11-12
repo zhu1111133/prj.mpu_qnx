@@ -55,6 +55,7 @@ add_executable(${PROJECT_NAME}
     ${EXE_APP_NAME}.cpp
     diag_app_read.cpp
     ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_myport.cpp
+    ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_etasport.cpp
 )
 
 add_dependencies(${PROJECT_NAME} generate_sources)

@@ -495,15 +495,18 @@ namespace Executable
     class App
     {
     public:
-        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx)
+        App(const ara::core::StringView& root_ctx) :mMyReadWrite_DID_F120(root_ctx),
+                                                    mMyReadWrite_DID_F122(root_ctx)
         {
             printf("[INFO] App constructor called\n");   
         }
+        
 
         void Init() const
         {
             printf("[INFO] Initializing application\n");
-            mMyReadWrite.Offer();
+            mMyReadWrite_DID_F120.Offer();
+            mMyReadWrite_DID_F122.Offer();
             printf("[INFO] Service offered\n");
         }
 
@@ -512,7 +515,8 @@ namespace Executable
         }
 
     private:
-        diagapp::MyReadWrite mMyReadWrite;
+        diagapp::MyReadWrite_DID_F120 mMyReadWrite_DID_F120;
+        diagapp::MyReadWrite_DID_F122 mMyReadWrite_DID_F122;
     };
 
     static void signalHandler(std::int32_t signal)
