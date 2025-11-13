@@ -74,6 +74,8 @@
 #define WRITE true /**< write flag */
 #define READ false /**< read flag */
 
+#define ANTI_DOWNGRADE_ENABLED false
+
 #define SYSTEM_FILE_HEAD "all" /**< all_in_one package Name Prefix */
 #define APP_FILE_HEAD "app" /**< app package Name Prefix */
 #define APP_FILE_HEAD_L "App" /**< App package Name Prefix */

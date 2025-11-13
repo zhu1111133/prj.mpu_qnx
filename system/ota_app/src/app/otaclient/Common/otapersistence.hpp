@@ -112,6 +112,18 @@ public:
         return per->GetValue(FLAG, defaultValue);
     }
 
+    static void setSWInstallMessageID(const Persistence::Ptr& per, UInt16 value)
+    {
+        const String FLAG{"SwInsMsgID"};
+        std::ignore = per->StoreValue(FLAG, value);
+    }
+
+    static UInt16 getSWInstallMessageID(const Persistence::Ptr& per, UInt16 defaultValue)
+    {
+        const String FLAG{"SwInsMsgID"};
+        return per->GetValue(FLAG, defaultValue);
+    }
+
     static void setOTAErrorCode(const Persistence::Ptr& per, UInt16 value)
     {
         const String FLAG{"OtaErrorCodeField"};
@@ -331,6 +343,18 @@ public:
     {
         const String FINGERPRINT{"DID_F184_FingerPrintDataField"};
         std::ignore = per->StoreValue(FINGERPRINT, value);
+    }
+
+    static String getPublicSrvData(const Persistence::Ptr& per, const String& defaultValue)
+    {
+        const String PUBLIC_SRV_DATA{"DID_F011_PublicSrvDataField"};
+        return per->GetValue(PUBLIC_SRV_DATA, defaultValue);
+    }
+
+    static void setPublicSrvData(const Persistence::Ptr& per, const String& value)
+    {
+        const String PUBLIC_SRV_DATA{"DID_F011_PublicSrvDataField"};
+        std::ignore = per->StoreValue(PUBLIC_SRV_DATA, value);
     }
 
     static String getPackageHashTemp(const Persistence::Ptr& per, const String& defaultValue)
