@@ -81,6 +81,11 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/enable_bosch_adap
 git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/provide_cpj_nissan.patch --whitespace=nowarn
 ```
 
+## SECURITY patches
+```
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_keyimage_changes.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/secure_serial_scriptAdoption_changes.patch --whitespace=nowarn
+```
 
 MPU SW compilation
 =====================
