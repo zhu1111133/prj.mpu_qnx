@@ -10,10 +10,10 @@ Refer below link for WSL2 setup and Linux configuration,
 Conan environment preparation
 =============================
 
-So far not used for the build
-
 ```
 conan install . -pr:h ./tools/conan/profiles/neutrino_armv8_qcc122_debug -of _build
+source _build/conanbuild.sh
+
 ```
 
 Preparing chipcode/j6b_sdk
