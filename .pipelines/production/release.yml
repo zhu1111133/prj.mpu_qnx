@@ -167,6 +167,13 @@ stages:
                   echo "Error: BUILD_OUTPUT directory does not exist."
                   exit 1
               fi
+              echo "Checking if BUILD_INFO exists: $BUILD_INFO"
+              ls -lah "$(dirname "$BUILD_INFO")"  # List parent directory for debugging
+
+              if [ ! -d "$BUILD_INFO" ]; then
+                  echo "Error: BUILD_OUTPUT directory does not exist."
+                  exit 1
+              fi
 
               mkdir -p "$OUTPUT_DIR/img_packages"
               mkdir -p "$OUTPUT_DIR/xmodem_tools"
