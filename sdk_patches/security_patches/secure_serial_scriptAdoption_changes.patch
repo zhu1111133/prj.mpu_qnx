@@ -1,0 +1,106 @@
+diff --git a/chipcode/j6b_sdk/tools/misc_tools/xmodem_tools/j6b_secure_plus_xmodem_config.json b/chipcode/j6b_sdk/tools/misc_tools/xmodem_tools/j6b_secure_plus_xmodem_config.json
+index f788f84cc..c98c9d22b 100644
+--- a/chipcode/j6b_sdk/tools/misc_tools/xmodem_tools/j6b_secure_plus_xmodem_config.json
++++ b/chipcode/j6b_sdk/tools/misc_tools/xmodem_tools/j6b_secure_plus_xmodem_config.json
+@@ -1,27 +1,27 @@
+ 	{
+ 		"platform": "j6b",
+-		"board_type": "evm",
++		"board_type": "mpc4",
+ 		"uart_rate": "921600",
+ 		"hw_id" : "0xf0",
+ 		"img_data": {
+ 			"cmd_load_hsmfw": {
+ 				"addr": "0x1000000",
+-				"file": "cmd_load_hsmfw",
++				"file": "cmd_load_hsmfw_L0",
+ 				"uart": "MCU"
+ 			},
+ 			"hsmfw_se_pkg": {
+ 				"addr": "0x3FE03000",
+-				"file": "hsmfw_se.pkg",
++				"file": "hsmfw_se_L0.pkg",
+ 				"uart": "MCU"
+ 			},
+ 			"cmd_exit_hsmfw": {
+ 				"addr": "0x3FE00000",
+-				"file": "cmd_exit_hsmfw",
++				"file": "cmd_exit_hsmfw_L0",
+ 				"uart": "MCU"
+ 			},
+ 			"fpt": {
+ 				"addr": "0x61100000",
+-				"file": "fpt.img",
++				"file": "fpt_L0.img",
+ 				"uart": "MCU"
+ 			},
+ 			"keyimage": {
+@@ -41,7 +41,7 @@
+ 			},
+ 			"MCU": {
+ 				"addr": "0x40000000",
+-				"file": "MCU_J6B_EVM_PLUS_V1.0.img",
++				"file": "MCU_J6B_MPC4_1B_B0_V1.0.img",
+ 				"uart": "MCU"
+ 			},
+ 			"acore_dtb": {
+@@ -65,4 +65,4 @@
+ 				"uart": "MAIN"
+ 			}
+ 		}
+-	}
++	}
+\ No newline at end of file
+diff --git a/chipcode/j6b_sdk/tools/misc_tools/xmodem_tools/j6b_secure_xmodem_config.json b/chipcode/j6b_sdk/tools/misc_tools/xmodem_tools/j6b_secure_xmodem_config.json
+index 08166fed4..c98c9d22b 100644
+--- a/chipcode/j6b_sdk/tools/misc_tools/xmodem_tools/j6b_secure_xmodem_config.json
++++ b/chipcode/j6b_sdk/tools/misc_tools/xmodem_tools/j6b_secure_xmodem_config.json
+@@ -1,27 +1,27 @@
+ 	{
+ 		"platform": "j6b",
+-		"board_type": "evm",
++		"board_type": "mpc4",
+ 		"uart_rate": "921600",
+ 		"hw_id" : "0xf0",
+ 		"img_data": {
+ 			"cmd_load_hsmfw": {
+ 				"addr": "0x1000000",
+-				"file": "cmd_load_hsmfw",
++				"file": "cmd_load_hsmfw_L0",
+ 				"uart": "MCU"
+ 			},
+ 			"hsmfw_se_pkg": {
+ 				"addr": "0x3FE03000",
+-				"file": "hsmfw_se.pkg",
++				"file": "hsmfw_se_L0.pkg",
+ 				"uart": "MCU"
+ 			},
+ 			"cmd_exit_hsmfw": {
+ 				"addr": "0x3FE00000",
+-				"file": "cmd_exit_hsmfw",
++				"file": "cmd_exit_hsmfw_L0",
+ 				"uart": "MCU"
+ 			},
+ 			"fpt": {
+ 				"addr": "0x61100000",
+-				"file": "fpt.img",
++				"file": "fpt_L0.img",
+ 				"uart": "MCU"
+ 			},
+ 			"keyimage": {
+@@ -41,7 +41,7 @@
+ 			},
+ 			"MCU": {
+ 				"addr": "0x40000000",
+-				"file": "MCU_J6B_EVM_ONEBOX_V1.0.img",
++				"file": "MCU_J6B_MPC4_1B_B0_V1.0.img",
+ 				"uart": "MCU"
+ 			},
+ 			"acore_dtb": {
+@@ -65,4 +65,4 @@
+ 				"uart": "MAIN"
+ 			}
+ 		}
+-	}
++	}
+\ No newline at end of file
