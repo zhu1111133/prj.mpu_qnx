@@ -30,6 +30,7 @@ from docs.config.utils import (
 import subprocess
 from elefanto.sphinx.config.needs_config_parser import NeedsConfigParser
 from das_metamodel.needs import REQ as requirement
+from das_metamodel import DAS
 # NOT intended to be overwritten, but extendable.
 
 # path config
@@ -206,7 +207,10 @@ group_property = requirement.package
 metamodel_extra_ontology = Graph()
 elefanto_schema_path = str(build_rdf_path / "schema.ttl")
 metamodel_extra_ontology.serialize(destination=elefanto_schema_path)
-elefanto_allow_violations = True
+elefanto_allow_violations = False
+elefanto_allow_warnings = False
+
+elefanto_shapes_blacklist = [DAS["BoschRequirement-satisfiesRequirement"], DAS["SoftwareRequirementL5-satisfiesRequirement"], DAS["Requirement-isVerfiedByTestCase"]]
 
 # This error message is used for all detected errors of the same kind
 error_msg = 'The sphinx-needs {0} is defined by the platform and is not intended to be overwritten.'

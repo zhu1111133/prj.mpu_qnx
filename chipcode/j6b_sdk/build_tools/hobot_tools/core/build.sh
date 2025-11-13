@@ -195,11 +195,13 @@ HEADER_FILE="../../mcubin/ppj_fvg4/build_version_info.h"
         echo "SW_Version: ${sw_version}" > "${HR_TOP_DIR}"/install/etc/sw_version
 		echo "MCU_commit: ${MCU_commit}" >> "${HR_TOP_DIR}"/install/etc/sw_version
 		echo "MPU_commit: ${MPU_commit}" >> "${HR_TOP_DIR}"/install/etc/sw_version
-		mkdir -p "${DEPLOY_ROOTFS_DIR}"/etc
-		cp "${HR_TOP_DIR}"/install/etc/sw_version "${DEPLOY_ROOTFS_DIR}"/../opt/version
+		if [ ! -d "${TARGET_DEPLOY_DIR}/opt" ]; then
+			mkdir -p "${TARGET_DEPLOY_DIR}"/opt
+		fi 
+		cp "${HR_TOP_DIR}"/install/etc/sw_version "${TARGET_DEPLOY_DIR}"/opt/version
 	else
-		if [ -d "${DEPLOY_ROOTFS_DIR}/etc" ]; then
-			echo "${version}" > "${DEPLOY_ROOTFS_DIR}"/../opt/version
+		if [ -d "${TARGET_DEPLOY_DIR}/opt" ]; then
+			echo "${version}" > "${TARGET_DEPLOY_DIR}"/opt/version
 		else
 			echo "Please . envsetup.sh to uncompress rootfs pkg"
 			exit 1
@@ -495,7 +497,7 @@ function build_img
 		if [ ! -f "${DEPLOY_ROOTFS_DIR}"/etc/runtime_config ] || [ ! -f "${DEPLOY_ROOTFS_DIR}"/etc/hb-fstab ]; then
 			update_runtime_config
 		fi
-		if [ ! -f "${DEPLOY_ROOTFS_DIR}"/../opt/version ]; then
+		if [ ! -f "${TARGET_DEPLOY_DIR}"/opt/version ]; then
 			update_software_version
 		fi
 	fi
