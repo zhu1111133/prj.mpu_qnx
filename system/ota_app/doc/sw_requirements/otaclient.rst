@@ -7,7 +7,7 @@ The following chapter describes all requirements for `otaclient`.
 
 .. req-sw:: Functionality of otaclient - component of FunctionManager
    :id: REQ_SW_FV_IF_OTA_OTACLIENT_01
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
    :da_safety_relevance: No
@@ -20,7 +20,7 @@ The following chapter describes all requirements for `otaclient`.
 
 .. req-sw:: Functionality of ota - component of BootChainProvider
    :id: REQ_SW_FV_IF_OTA_OTACLIENT_02
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives:
    :da_general_comment: 
    :da_safety_relevance: FUSA
@@ -33,7 +33,7 @@ The following chapter describes all requirements for `otaclient`.
 
 .. req-sw:: Functionality of ota - component of DiagProvider
    :id: REQ_SW_FV_IF_OTA_OTACLIENT_03
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives:
    :da_general_comment: 
    :da_safety_relevance: FUSA
@@ -46,7 +46,7 @@ The following chapter describes all requirements for `otaclient`.
 
 .. req-sw:: Functionality of ota - component of UcmmRequester
    :id: REQ_SW_FV_IF_OTA_OTACLIENT_04
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives:
    :da_general_comment: 
    :da_safety_relevance: FUSA

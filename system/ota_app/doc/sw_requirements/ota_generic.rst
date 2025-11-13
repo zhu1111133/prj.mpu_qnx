@@ -7,7 +7,7 @@ The following chapter describes all generic requirements for `ota`.
 
 .. req-sw:: Functionality of ota - General requirement for otaclient
    :id: REQ_SW_FV_IF_OTA_GENERIC_01
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
    :da_safety_relevance: No
@@ -20,7 +20,7 @@ The following chapter describes all generic requirements for `ota`.
 
 .. req-sw:: Functionality of ota - General requirement for UCM Master
    :id: REQ_SW_FV_IF_OTA_GENERIC_02
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives:
    :da_general_comment: 
    :da_safety_relevance: FUSA
@@ -33,7 +33,7 @@ The following chapter describes all generic requirements for `ota`.
 
 .. req-sw:: Functionality of ota - General requirement for UCM
    :id: REQ_SW_FV_IF_OTA_GENERIC_03
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives:
    :da_general_comment: 
    :da_safety_relevance: FUSA
