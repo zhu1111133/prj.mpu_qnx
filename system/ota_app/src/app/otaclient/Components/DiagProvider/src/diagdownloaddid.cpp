@@ -108,30 +108,41 @@ void DiagDownloadDid::handleSwVersionRead(String& data)
         std::ifstream file(SW_VERSION_FILE_PATH);
         if (file.is_open()) {
             Log_Info(m_paraRef.log) << "[DiagDownloadDid] Reading SW version from: " << SW_VERSION_FILE_PATH;
-            // Read the first line (format: "SW Version commit_ID")
             std::string line;
-            std::getline(file, line);
+            bool foundVersion = false;
+            
+            // Search for line containing "FVG4"
+            while (std::getline(file, line)) {
+                size_t fvg4Pos = line.find("FVG4");
+                if (fvg4Pos != std::string::npos) {
+                    foundVersion = true;
+                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] Found line with FVG4: " << line;
+                    
+                    // Extract SW version starting from "FVG4" position
+                    std::string versionPart = line.substr(fvg4Pos);
+                    
+                    // Extract only the SW version part (before the space/commit_ID)
+                    size_t spacePos = versionPart.find(' ');
+                    if (spacePos != std::string::npos) {
+                        // Extract version before space
+                        data = versionPart.substr(0, spacePos);
+                        Log_Info(m_paraRef.log) << "[DiagDownloadDid] SW version extracted (before space): " << data;
+                    }
+                    else {
+                        // No space found, use entire version part
+                        data = versionPart;
+                        Log_Info(m_paraRef.log) << "[DiagDownloadDid] SW version extracted (no space found): " << data;
+                    }
+                    
+                    // Trim any trailing whitespace
+                    data.erase(data.find_last_not_of(" \n\r\t") + 1);
+                    break;
+                }
+            }
             file.close();
             
-            if (!line.empty()) {
-                // Extract only the SW version part (before the space/commit_ID)
-                size_t spacePos = line.find(' ');
-                if (spacePos != std::string::npos) {
-                    // Extract version before space
-                    data = line.substr(0, spacePos);
-                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] SW version extracted (before space): " << data;
-                }
-                else {
-                    // No space found, use entire line
-                    data = line;
-                    Log_Info(m_paraRef.log) << "[DiagDownloadDid] SW version read (no space found): " << data;
-                }
-                
-                // Trim any trailing whitespace
-                data.erase(data.find_last_not_of(" \n\r\t") + 1);
-            }
-            else {
-                Log_Error(m_paraRef.log) << "[DiagDownloadDid] Version file is empty: " << SW_VERSION_FILE_PATH;
+            if (!foundVersion) {
+                Log_Error(m_paraRef.log) << "[DiagDownloadDid] FVG4 pattern not found in file: " << SW_VERSION_FILE_PATH;
             }
         }
         else {
