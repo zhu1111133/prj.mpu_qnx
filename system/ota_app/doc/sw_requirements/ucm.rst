@@ -7,7 +7,7 @@ The following chapter describes all requirements for `ucm`.
 
 .. req-sw:: Functionality of ucm - component of PkgFunctionManager
    :id: REQ_SW_FV_IF_OTA_UCM_01
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
    :da_safety_relevance: No
@@ -20,7 +20,7 @@ The following chapter describes all requirements for `ucm`.
 
 .. req-sw:: Functionality of ota - component of UcmProvider
    :id: REQ_SW_FV_IF_OTA_UCM_02
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives:
    :da_general_comment: 
    :da_safety_relevance: FUSA
@@ -33,7 +33,7 @@ The following chapter describes all requirements for `ucm`.
 
 .. req-sw:: Functionality of ota - component of DriveUpdater
    :id: REQ_SW_FV_IF_OTA_UCM_03
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives:
    :da_general_comment: 
    :da_safety_relevance: FUSA
