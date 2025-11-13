@@ -13,7 +13,7 @@ set(PROJECT_VERSION 0.0.1)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/Common/)
 
 #set(COMPONENT_LIST DriveUpdater PkgFunctionManager UcmProvider) #UcmStmRequester)
-set(COMPONENT_LIST PkgFunctionManager)
+set(COMPONENT_LIST DriveUpdater PkgFunctionManager UcmProvider)
 
 foreach (COMPONENT ${COMPONENT_LIST})
     include_directories(Components/${COMPONENT}/inc/)

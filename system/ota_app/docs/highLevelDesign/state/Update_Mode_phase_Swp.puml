@@ -1,0 +1,202 @@
+@startuml
+
+title
+<B>Swupdate Func Managaer State transfer
+end title
+left to right direction
+
+
+state Exe_OTAClient_FuncM {
+
+  state phase_Swp{
+    phase_Swp_idle  : bind sw package event
+
+    state phase_Swp_working{
+      transferSoftwarePackageDataReq : transfer sw pkg data api
+      transferSoftwarePackageDataRes : remove sw package to save space
+      startUpdating : req start updating
+    }
+  }
+
+}
+
+/' UCMM Req contain two parts:
+   1. new thread of event service, handle the event form other thread of OTA client or process
+   2. in OTA Client Main process, UCMM Req will subscribe two event: 
+    *  RequestedPackage -> handle package request -> new thread and ...
+    *  TransferState    -> handle transfer state
+'/
+state Exe_OTAClient_UCMMReq{
+
+  /'  checkCampaignFinished : monitor install finished or not'/
+  UCMMM_transferSoftwarePackageDataReq : kFuncTransferSoftwarePackageData
+
+  requestedPackageEventReceived : RequestedPackage
+
+}
+
+state Exe_OTAClient_UCMM_Req_SM{
+  TransferState_updating: kUpdating
+}
+
+state Exe_VpkgManager_UCMMProvider_Event #LightSalmon {
+
+  /'resSetTransferState : kVpmTransferState'/
+  resSetRequestedPackage : kVpmRequestedPackage
+ 
+  /' GetUpgradeResult : update res'/
+
+}
+
+state Exe_VpkgManager_UCMMProvider_DataTrans #LightSalmon{
+
+
+  TransferStart : kVpmTransferStart
+  tryTransferData : TransferData kVpmTransferData
+  TransferExit : kVpmTransferExit
+}
+
+
+state Exe_VpkgManager_FuncM {
+
+
+  state UCMM_phaseSwp{
+    state UCMM_phaseSwp_idle {
+        campaignCmpVp : m_transferMgr = buildTransferMgr()
+        campaignCmpVp : stepProc
+        campaignCmpVp : kWorking
+    } 
+    state stepProc {
+      requestSwPackageList : approveProc
+      requestSwPackageList : requestedPackageReq
+      processSwPackageList : proclist
+
+    }
+    state UCMM_phaseSwp_working{
+      vpmTransferStart : kVpmTransferStart
+      vpmTransferData : kVpmTransferData
+      vpmTransferExit : kVpmTransferExit
+    }
+    /'vpmGetUpgradeResult : send UcmGetUpgradeResultReq to UCM Req'/
+  }
+}
+
+state Exe_VpkgManager_UCM_Requester {
+ reqTransferStart : kPmTransferStart
+ reqTransferData : kPmTransferData
+ reqTransferData : incTransferDataCnt
+ reqTransferExit : kPmTransferExit
+}
+
+
+state Exe_PkgManager_UCM_Provider_Proxy {
+ UCM_TransferStart :  proxy TransferStart
+ UCM_TransferData : proxy TransferData
+ UCM_TransferExit : proxy TransferExit
+
+}
+
+state Exe_PkgManager_FuncM{
+      Sw_pkg_file : file
+
+  state UCM_phase_Swp{
+    state UCM_phase_Swp_idle{
+      ucmTransferStart : kPmTransferStart
+    }
+    state UCM_phase_Swp_working{
+      ucmTransferData : kPmTransferData
+      ucmTransferData : getData, getBlockCounter, judgeBlockCounter
+      ucmTransferExit : kPmTransferExit
+
+    }
+  }
+  state UCM_phase_Updating{
+
+  }
+}
+
+
+/'OTA Client FuncM will transfer stsId KDone and change phase to kSwp, kSwp will stay in idle and get '/
+
+/'UCMM FucM enter phase Swp Idle'/
+
+campaignCmpVp#LightGreen --> UCMM_phaseSwp_working: kWorking
+campaignCmpVp --> requestSwPackageList : for each UCM call stepProc
+/'once UCMM received the Vehicle package, it will parse the package internally and call requestSwPackageList'/
+/'requestSwPackageList -> requestedPackageReq() -> requestedPackageReq(it) -> sent kVpmRequestedPackage to UCMM Provider 
+  UCMM provider will update field with  "RequestedPackage.Update(package);"'/
+requestSwPackageList --> resSetRequestedPackage : step proc 1: kVpmRequestedPackage
+/'UCMM provider will set setRequestedPackage with SW name by this func: setRequestedPackage 
+UCMM Req in Main process will get this event and trigger next step
+'/
+resSetRequestedPackage --> requestedPackageEventReceived : RequestedPackage
+
+/'UCMM Req will send UcmmSoftwarePackageTransferReq to OTA Client EventFunctionManager, current phase is Swp'/
+requestedPackageEventReceived --> phase_Swp_idle #LightGreen  : kUcmmSoftwarePackageTransfer
+
+/'OTA client phase Swp idle will call Swp's transferSoftwarePackageDataReq, then send pack name/size/info to UCMM Req to trigger data transfer  '/
+phase_Swp_idle --> transferSoftwarePackageDataReq : kFuncTransferSoftwarePackageData
+transferSoftwarePackageDataReq --> UCMMM_transferSoftwarePackageDataReq : kFuncTransferSoftwarePackageData
+
+/'UCMM Req will call Ucmm Req's transferSoftwarePackageDataReq, 
+  it will new a thread and execute &UCMMRequester::transferSoftwarePackageData'/
+UCMMM_transferSoftwarePackageDataReq --> transferSoftwarePackageData : new thread call transferSoftwarePackageData
+
+
+/'1. thread req start trans '/
+transferSoftwarePackageData -->  TransferStart:  call UCMM provider proxy TransferStart
+/'UCMM Provider to UCMM FuncM phase Swp'/
+TransferStart --> vpmTransferStart : kPmTransferStart
+vpmTransferStart --> reqTransferStart : size, ucmid
+/'UCM Requester call proxy of UCM provider'/
+reqTransferStart --> UCM_TransferStart : proxy Call TransferStart
+/'UCM provider to UCM FuncM phase Swp'/
+UCM_TransferStart -->  ucmTransferStart: kPmTransferStart
+/'open file'/
+ucmTransferStart --> Sw_pkg_file : open
+/'change phase to working'/
+ucmTransferStart --> UCM_phase_Swp_working : kWorking
+/' send event to ucm provider'/
+/'ucmTransferStart --> transferStartRes : kPmTransferStart'/
+
+
+/'2. thread start transfer data, call UCMM provider proxy'/
+transferSoftwarePackageData -->  tryTransferData:  read block and call proxy TransferData
+/'UCMM provider send event to UCMM phase Swp working'/
+tryTransferData --> vpmTransferData : kVpmTransferData
+/'send to UCM requester'/
+vpmTransferData --> reqTransferData: kPmTransferData
+reqTransferData --> UCM_TransferData : Call UCM proxy TransferData
+UCM_TransferData --> ucmTransferData : kPmTransferData
+ucmTransferData --> Sw_pkg_file : write
+/'ucmTransferData --> transferDataRes: kPmTransferData'/
+
+/'3. all data transferred, exit'/
+transferSoftwarePackageData -->  TransferExit:  call UCMM provider proxy TransferExit
+TransferExit --> vpmTransferExit : kVpmTransferExit
+
+vpmTransferExit --> reqTransferExit : kPmTransferExit
+reqTransferExit --> UCM_TransferExit : Call UCM proxy TransferData
+UCM_TransferExit --> ucmTransferExit : kPmTransferExit
+ucmTransferExit --> Sw_pkg_file : close
+/'ucmTransferExit --> transferExitRes : kPmTransferExit'/
+
+ucmTransferExit --> UCM_phase_Updating #LightCoral : kDone
+
+/'4. after exit'/
+/'transferSoftwarePackageData --> transferSoftwarePackageDataRes : kFuncTransferSoftwarePackageData
+'/
+requestSwPackageList --> processSwPackageList :  step proc 2: start process sw pkg
+
+processSwPackageList --> TransferState_updating : setTransferState kUpdating
+TransferState_updating -->startUpdating #LightCoral : kUcmmStartUpdating
+
+
+
+
+
+
+@enduml
+
+
+
