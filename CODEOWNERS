@@ -36,3 +36,6 @@ system/persistency_manager/ @mpc4/sw-arch @mpc4/pdm
 
 # BSP team
 chipcode/j6b_sdk/** @mpc4/sw-arch @mpc4/bsp
+
+# Enablers
+*.rst @mpc4/Enablers
