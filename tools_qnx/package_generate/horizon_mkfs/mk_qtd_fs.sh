@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash/trials
 set -e
 echo "QTD Image Build"
 
