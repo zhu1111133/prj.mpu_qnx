@@ -741,10 +741,11 @@ static int32_t ovx8d_config_crop_feature(sensor_info_t *sensor_info)
 		start = (2176u / 2u) - (height / 2u);
 		ovx8d_crop_setting[15] = height >> 8u;  // height_h;
 		ovx8d_crop_setting[17] = height & 0xffu;  // height_l;
-		ovx8d_crop_setting[7] = start >> 8u;
 		if (sensor_info->config_index & FLIP) {
-			ovx8d_crop_setting[9] = (start & 0xffu) / 2;
+			ovx8d_crop_setting[7] = 0;
+			ovx8d_crop_setting[9] = 4;
 		} else {
+			ovx8d_crop_setting[7] = start >> 8u;
 			ovx8d_crop_setting[9] = start & 0xffu;
 		}
 	} else if (crop_offset_x > 0 && crop_offset_y > 0) {
