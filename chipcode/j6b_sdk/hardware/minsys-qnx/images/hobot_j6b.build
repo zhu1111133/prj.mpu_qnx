@@ -53,8 +53,10 @@
 	QH_LOG_CONFIG_SLOG2__camsys="high:pages=8,min_sev=warning;low:pages=128;flags:discard_newline"
 	LIBC_STRINGS=aarch64_neon
 
-    on -u 0 secpolgenerate -l -v -p
-	secpolgenerate -u -t 50
+    secpolpush
+
+    on -u 0 secpolgenerate -l -v
+	#secpolgenerate -u -t 50
 
 	hbinitrc -f /etc/slm/init_qnx.rc -m 1 -s 0 &
 
