@@ -255,7 +255,7 @@ stages:
               set -euo pipefail
 
               # Define parameters
-              TEST_PLAN="tools/sw_int_test/test_management/test_plans/testplan_smoketest.tp.yaml"
+              TEST_PLAN="test/test_management/test_selections/testplan_smoketest.tl.yaml"
               FAST_POOL_NAME="pfint_testbench"
               CT_CONF_PATHS="https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:68db73d0a62013fe1e91a30d:remote:latest"
 
@@ -290,7 +290,7 @@ stages:
               set -euo pipefail
 
               # Define parameters
-              TEST_PLAN="tools/sw_int_test/test_management/test_plans/testplan_smoketest.tp.yaml"
+              TEST_PLAN="test/test_management/test_selections/testplan_smoketest.tl.yaml"
               FAST_POOL_NAME="pfint_testbench"
               CT_CONF_PATHS="https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:68db73d0a62013fe1e91a30d:remote:latest"
 
