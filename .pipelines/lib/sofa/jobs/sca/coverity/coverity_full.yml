@@ -59,6 +59,10 @@ steps:
 
 - bash: |
     set -eo pipefail
+    # Build step is required to generate the coverity intermediate files, this need to be fixed in the future
+    rm -rf $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out
+    $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true
+
     echo Coverity analysis for variant_${{ parameters.VARIANT.name }}
     # Activate qnx compiler
     export FLEXLM_TIMEOUT=3000000
