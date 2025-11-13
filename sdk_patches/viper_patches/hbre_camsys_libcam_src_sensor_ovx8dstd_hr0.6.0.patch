@@ -1,24 +1,24 @@
-diff --git a/chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8dstd/.gitignore b/chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8dstd/.gitignore
+diff --git a/hbre/camsys/libcam/src/sensor/ovx8dstd/.gitignore b/hbre/camsys/libcam/src/sensor/ovx8dstd/.gitignore
 new file mode 100644
 index 000000000..dff2f412a
 --- /dev/null
-+++ b/chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8dstd/.gitignore
++++ b/hbre/camsys/libcam/src/sensor/ovx8dstd/.gitignore
 @@ -0,0 +1 @@
 +viper_imager_omnivision_ox08d*
-diff --git a/chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8dstd/Makefile b/chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8dstd/Makefile
+diff --git a/hbre/camsys/libcam/src/sensor/ovx8dstd/Makefile b/hbre/camsys/libcam/src/sensor/ovx8dstd/Makefile
 index 3c59ef5b6..325f9cd93 100644
---- a/chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8dstd/Makefile
-+++ b/chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8dstd/Makefile
+--- a/hbre/camsys/libcam/src/sensor/ovx8dstd/Makefile
++++ b/hbre/camsys/libcam/src/sensor/ovx8dstd/Makefile
 @@ -1,3 +1,4 @@
 +include Makefile.imglib
  ifdef KERNEL_VER
  include Makefile.lnx
  else
-diff --git a/chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8dstd/Makefile.imglib b/chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8dstd/Makefile.imglib
+diff --git a/hbre/camsys/libcam/src/sensor/ovx8dstd/Makefile.imglib b/hbre/camsys/libcam/src/sensor/ovx8dstd/Makefile.imglib
 new file mode 100644
 index 000000000..2b4b19af8
 --- /dev/null
-+++ b/chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8dstd/Makefile.imglib
++++ b/hbre/camsys/libcam/src/sensor/ovx8dstd/Makefile.imglib
 @@ -0,0 +1,19 @@
 +# $(info ---------------------------------------------------------------------------------------------------------------------)
 +IMAGER_LIB_NAME=viper_imager_omnivision_ox08d10
@@ -39,10 +39,10 @@ index 000000000..2b4b19af8
 +temp_var := $(shell tar xvf $(IMAGER_LIB_DIR)/conan_sources.tgz --directory=$(IMAGER_LIB_DIR)/)
 +# $(info $(temp_var))
 +# $(info ---------------------------------------------------------------------------------------------------------------------)
-diff --git a/chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8dstd/inc/ovx8dstd_setting.h b/chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8dstd/inc/ovx8dstd_setting.h
+diff --git a/hbre/camsys/libcam/src/sensor/ovx8dstd/inc/ovx8dstd_setting.h b/hbre/camsys/libcam/src/sensor/ovx8dstd/inc/ovx8dstd_setting.h
 index 16ed7a2bf..8299f5d37 100644
---- a/chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8dstd/inc/ovx8dstd_setting.h
-+++ b/chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8dstd/inc/ovx8dstd_setting.h
+--- a/hbre/camsys/libcam/src/sensor/ovx8dstd/inc/ovx8dstd_setting.h
++++ b/hbre/camsys/libcam/src/sensor/ovx8dstd/inc/ovx8dstd_setting.h
 @@ -36,6 +36,7 @@ enum MODE_TYPE {
  	OFILM_M24F120D12,
  	BSR1B_M25F120D12B3_S1R0T1E7,
@@ -51,14 +51,14 @@ index 16ed7a2bf..8299f5d37 100644
  	MODE_TYPE_MAX,
  	MODE_TYPE_NUM,
  };
-diff --git a/chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8dstd/ovx8dstd_utility.c b/chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8dstd/ovx8dstd_utility.c
+diff --git a/hbre/camsys/libcam/src/sensor/ovx8dstd/ovx8dstd_utility.c b/hbre/camsys/libcam/src/sensor/ovx8dstd/ovx8dstd_utility.c
 index cb231b6ce..090528ac7 100644
---- a/chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8dstd/ovx8dstd_utility.c
-+++ b/chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8dstd/ovx8dstd_utility.c
+--- a/hbre/camsys/libcam/src/sensor/ovx8dstd/ovx8dstd_utility.c
++++ b/hbre/camsys/libcam/src/sensor/ovx8dstd/ovx8dstd_utility.c
 @@ -32,6 +32,16 @@
  #define BUF_LEN                 128
  /* #define FPS_HTS */
- 
+
 +#define ARRAYSIZE(x) (sizeof(x) / sizeof((x)[0]))
 +// set the init list without any write delays -> HR does not support or require write delays in their API
 +#define IMAGER_OMNIVISION_OX08D10_INIT_SETTING_I2C_NO_DELAY_DEFINED
@@ -84,12 +84,12 @@ index cb231b6ce..090528ac7 100644
 +		.rclk_mfp = 4,              // if serial_rclk_out = 1, the rclk output on rclk_mfp
 +	},
  };
- 
+
  static emb_pos_attr_t ovx8d_emb_pos_fcnt_mode = {
 @@ -127,7 +144,7 @@ static emb_pos_attr_t ovx8d_emb_pos_fcnt_mode = {
  	}
  };
- 
+
 -static emb_pos_attr_t ovx8d_emb_pos_fcnt_data = {
 +static emb_pos_attr_t ovx8d_emb_pos_fcnt_data_default = {
  	.fcnt_pos = {
@@ -98,7 +98,7 @@ index cb231b6ce..090528ac7 100644
 @@ -153,6 +170,32 @@ static emb_pos_attr_t ovx8d_emb_pos_fcnt_data = {
  	}
  };
- 
+
 +static emb_pos_attr_t ovx8d_emb_pos_fcnt_data_viper_imager_omnivision_ox08d = {
 +	.fcnt_pos = {
 +		{
@@ -135,7 +135,7 @@ index cb231b6ce..090528ac7 100644
 +	SENSOR_EMADD(FCHR1D_M24F30D12_S1R0T8E5, "0.0.1", "lib_CW-OX8DGB-AST1+065-L.so", "0.24.01.24", &emode_data[FCHR1D_M24F30D12_S1R0T8E5]),
  	SENSOR_EMEND(),
  };
- 
+
 @@ -598,6 +642,12 @@ static int32_t sensor_config_index_embedded_data(sensor_info_t *sensor_info)
  	setting_size = sizeof(x8d_emb_data_rows_setting)/sizeof(uint32_t)/2;
  	vin_info("%s emb_datatype: %s, emb_row: %d, statistics_row: %d, setting_size: %d !\n",
@@ -152,7 +152,7 @@ index cb231b6ce..090528ac7 100644
 @@ -793,6 +843,20 @@ static int32_t ovx8d_config_crop_feature(sensor_info_t *sensor_info)
  	return ret;
  }
- 
+
 +static int32_t convert_CImagerRegisterI2C_to_array(const viper_imager_omnivision_ox08d10_CImagerRegisterI2C *a_array,
 +		const size_t a_array_size, uint32_t *b_array)
 +{
@@ -201,7 +201,7 @@ index cb231b6ce..090528ac7 100644
 @@ -955,10 +1040,13 @@ static int32_t ovx8d_init(sensor_info_t *sensor_info)
  	}
  	vin_info("port:%02d config_index = %d\n", sensor_info->port, sensor_info->config_index);
- 
+
 -	ret = ovx8d_config_crop_feature(sensor_info);
 -	if (ret < 0) {
 -		vin_err("%s sensor special timing error\n", sensor_info->sensor_name);
@@ -214,7 +214,7 @@ index cb231b6ce..090528ac7 100644
 +			return ret;
 +		}
  	}
- 
+
  	ret = sensor_config_do(sensor_info, CONFIG_INDEX_ALL, sensor_config_index_funcs);
 @@ -1100,8 +1188,10 @@ static int32_t sensor_param_init(sensor_info_t *sensor_info,
  	emb_flag = (sensor_info->config_index & BIT(B_EMBEDDED_MODE)) ? 1 : 0;
