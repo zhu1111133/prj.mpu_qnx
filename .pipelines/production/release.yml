@@ -243,7 +243,7 @@ stages:
               echo "Uploading cpj nissan TAR file to Artifactory at: $ARTIFACT_PATH"
               jf rt upload "$(Build.ArtifactStagingDirectory)/cpj_nissan_${{parameters.sw_release_version}}_output.tar.gz" "$ARTIFACT_PATH" \
               --url="$SERVER_URL" \
-              --user="$(technical-user-name-artifactory-02)" \S
+              --user="$(technical-user-name-artifactory-02)" \
               --password="$(technical-user-token-bdc-artifactory-02)" \
               --flat=true
               CPJ_NISSAN_ARTIFACT="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-release-local/prj.mpc4_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/cpj_nissan_${{parameters.sw_release_version}}_output.tar.gz"
