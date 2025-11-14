@@ -80,7 +80,18 @@ No further changes in hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin and hbbin/m
 git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/enable_bosch_adapter.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/provide_cpj_nissan.patch --whitespace=nowarn
 ```
+## Viper patches
+Viper patches were provided in these PRs:<br>
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/257<br>
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/261
+```
+git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_libcam_src_sensor_ovx8dstd_hr0.6.0.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/01_mirror_flip_settingfor2box_hr.0.6.0.patch
+```
+
 ## SECURITY patches
+Security patches were provided in this PR:<br>
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/260
 ```
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_keyimage_changes.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/secure_serial_scriptAdoptive_changes.patch --whitespace=nowarn
