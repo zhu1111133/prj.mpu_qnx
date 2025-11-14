@@ -23,7 +23,7 @@ The following chapter describes all requirements for `otaclient`.
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: 
-   :da_safety_relevance: FUSA
+   :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
@@ -36,7 +36,7 @@ The following chapter describes all requirements for `otaclient`.
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: 
-   :da_safety_relevance: FUSA
+   :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
@@ -49,7 +49,7 @@ The following chapter describes all requirements for `otaclient`.
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: 
-   :da_safety_relevance: FUSA
+   :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
