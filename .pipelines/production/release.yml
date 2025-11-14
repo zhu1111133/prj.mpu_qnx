@@ -184,6 +184,32 @@ stages:
             displayName: 'Prepare fvg4 build result for artifact upload'
 
           - script: |
+              echo "Installing JFrog CLI..."
+              curl -fL https://install-cli.jfrog.io | sh
+            displayName: "Install JFrog CLI"
+
+          - script: |
+              # Prevent interactive prompts
+              export CI=true
+              # Generate timestamp in format yyyymmdd_HHMMSS
+              TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
+
+              SERVER_ID="artifactory-02"
+              SERVER_URL="https://artifactory-02.boschdevcloud.com/artifactory/"
+              ARTIFACT_PATH="mpc4-generic-release-local/prj.mpc4_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/"
+
+              echo "Uploading ppj fvg4 TAR file to Artifactory at: $ARTIFACT_PATH"
+              jf rt upload "$(Build.ArtifactStagingDirectory)/ppj_fvg4_${{parameters.sw_release_version}}_output.tar.gz" "$ARTIFACT_PATH" \
+              --url="$SERVER_URL" \
+              --user="$(technical-user-name-artifactory-02)" \
+              --password="$(technical-user-token-bdc-artifactory-02)" \
+              --flat=true
+              PPJ_FGV4_ARTIFACT="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-release-local/prj.mpc4_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/ppj_fvg4_${{parameters.sw_release_version}}_output.tar.gz"
+              echo "##vso[task.setvariable variable=ppj_fgv4_artifact;isOutput=true]PPJ_FGV4_ARTIFACT"
+
+            displayName: "Publish artifact to Artifactory"
+
+          - script: |
               echo "Trigger FAST pipeline"
               set -euo pipefail
 
