@@ -108,22 +108,22 @@ stages:
           - script: |
                echo "Starting the build process..."
                ./build.sh -P ppj_fvg4
-            displayName: 'Execute ppj_fvg4 build script'
+            displayName: 'Execute cpj_isuzu build script'
             env:
               TERM: xterm-256color
               TERMINFO: /etc/terminfo
 
           - script: |
               set -exo pipefail
-              $(COMPILE_COMMANDS_COMBINE_SCRIPT) $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages $(Build.Repository.LocalPath)/build/ppj_fvg4/compile_commands_combined.json
+              $(COMPILE_COMMANDS_COMBINE_SCRIPT) $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages $(Build.Repository.LocalPath)/build/cpj_isuzu/compile_commands_combined.json
               # Search and replace in all compile_commands.json files in the chipcode directory
               find $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
                 echo "Processing: $file"
                 # sed -i '/\.dir\/$(Build.Repository.LocalPath)/!s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g' "$file"
                 sed -i "s|.dir/*$(Build.Repository.LocalPath)|###TEMP###|g; s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g; s|###TEMP###|.dir$(Build.Repository.LocalPath)|g" "$file"
               done
-              mkdir -p "$(Build.ArtifactStagingDirectory)/ppj_fvg4"
-              $(COMPILE_COMMANDS_COMBINE_SCRIPT) '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages' '$(Build.ArtifactStagingDirectory)/ppj_fvg4/compile_commands_combined.json'
+              mkdir -p "$(Build.ArtifactStagingDirectory)/cpj_isuzu"
+              $(COMPILE_COMMANDS_COMBINE_SCRIPT) '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages' '$(Build.ArtifactStagingDirectory)/cpj_isuzu/compile_commands_combined.json'
             displayName: Combine all compile_commands.json files
             continueOnError: true
 
@@ -141,7 +141,7 @@ stages:
                 INPUT_DIR="$BUILD_LOG_DIR/boschadpter/packages"
                 if [ -d "$INPUT_DIR" ]; then
                   echo "Using input directory: $INPUT_DIR"
-                  $(LOG_COMBINE_SCRIPT) "$INPUT_DIR" "$(Build.ArtifactStagingDirectory)/ppj_fvg4/compiler_warning_boschadpter.log"
+                  $(LOG_COMBINE_SCRIPT) "$INPUT_DIR" "$(Build.ArtifactStagingDirectory)/cpj_isuzu/compiler_warning_boschadpter.log"
                 else
                   echo "Warning: Directory $INPUT_DIR does not exist"
                   exit 1
@@ -155,8 +155,8 @@ stages:
 
           - script: |
               ls -lR $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64
-              mkdir -p $(Build.ArtifactStagingDirectory)/ppj_fvg4_output
-              OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/ppj_fvg4_output"
+              mkdir -p $(Build.ArtifactStagingDirectory)/cpj_isuzu_output
+              OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/cpj_isuzu_output"
               BUILD_OUTPUT="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product"
               BUILD_INFO="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy"
 
@@ -182,12 +182,12 @@ stages:
               cp  "$BUILD_INFO/opt/version" "$OUTPUT_DIR/version.txt"
               mkdir -p "$OUTPUT_DIR/logs"
               cp -R "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/logs"/** "$OUTPUT_DIR/logs"
-              cp "$(Build.ArtifactStagingDirectory)/ppj_fvg4/compiler_warning_boschadpter.log" "$OUTPUT_DIR/"
-              cp "$(Build.ArtifactStagingDirectory)/ppj_fvg4/compile_commands_combined.json" "$OUTPUT_DIR/"
+              cp "$(Build.ArtifactStagingDirectory)/cpj_isuzu/compiler_warning_boschadpter.log" "$OUTPUT_DIR/"
+              cp "$(Build.ArtifactStagingDirectory)/cpj_isuzu/compile_commands_combined.json" "$OUTPUT_DIR/"
               echo "Creating tar archive..."
-              tar --warning=no-file-changed -czf "ppj_fvg4_${{parameters.sw_release_version}}_output.tar.gz" -C "$OUTPUT_DIR" .
+              tar --warning=no-file-changed -czf "cpj_isuzu_${{parameters.sw_release_version}}_output.tar.gz" -C "$OUTPUT_DIR" .
 
-              mv ppj_fvg4_${{parameters.sw_release_version}}_output.tar.gz "$(Build.ArtifactStagingDirectory)/ppj_fvg4_${{parameters.sw_release_version}}_output.tar.gz"
+              mv cpj_isuzu_${{parameters.sw_release_version}}_output.tar.gz "$(Build.ArtifactStagingDirectory)/cpj_isuzu_${{parameters.sw_release_version}}_output.tar.gz"
 
               rm -rf "$OUTPUT_DIR"/*
             displayName: 'Prepare fvg4 build result for artifact upload'
@@ -208,12 +208,12 @@ stages:
               ARTIFACT_PATH="mpc4-generic-release-local/prj.mpc4_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/"
 
               echo "Uploading ppj fvg4 TAR file to Artifactory at: $ARTIFACT_PATH"
-              jf rt upload "$(Build.ArtifactStagingDirectory)/ppj_fvg4_${{parameters.sw_release_version}}_output.tar.gz" "$ARTIFACT_PATH" \
+              jf rt upload "$(Build.ArtifactStagingDirectory)/cpj_isuzu_${{parameters.sw_release_version}}_output.tar.gz" "$ARTIFACT_PATH" \
               --url="$SERVER_URL" \
               --user="$(technical-user-name-artifactory-02)" \
               --password="$(technical-user-token-bdc-artifactory-02)" \
               --flat=true
-              PPJ_FGV4_ARTIFACT="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-release-local/prj.mpc4_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/ppj_fvg4_${{parameters.sw_release_version}}_output.tar.gz"
+              PPJ_FGV4_ARTIFACT="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-release-local/prj.mpc4_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/cpj_isuzu_${{parameters.sw_release_version}}_output.tar.gz"
               echo "##vso[task.setvariable variable=ppj_fgv4_artifact;isOutput=true]PPJ_FGV4_ARTIFACT"
 
             displayName: "Publish artifact to Artifactory"
