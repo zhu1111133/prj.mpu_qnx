@@ -171,7 +171,7 @@ stages:
               ls -lah "$(dirname "$BUILD_INFO")"  # List parent directory for debugging
 
               if [ ! -d "$BUILD_INFO" ]; then
-                  echo "Error: BUILD_OUTPUT directory does not exist."
+                  echo "Error: BUILD_INFO directory does not exist."
                   exit 1
               fi
 
