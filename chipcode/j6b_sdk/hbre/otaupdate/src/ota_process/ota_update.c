@@ -53,6 +53,7 @@
 #define htole16(x) (x)
 #endif
 
+#define IGNORE_PKG_VER_LOW_ERROR
 
 #define AVB_ANTIROLLBACK_OFFSET \
 	0x70 /**< antirollback version offset in avb image*/
@@ -2428,7 +2429,12 @@ static int32_t verify_sys_version()
 		OTA_LOGERR(
 			"package version:%s is lower than system version:%s!\n",
 			pkg_version, sys_version);
+#ifdef IGNORE_PKG_VER_LOW_ERROR
+        OTA_LOGINFO("Ignore package version lower error!\n");
+        return 0;
+#else
 		return -1;
+#endif
 	}
 	OTA_LOGINFO("package version: %s system version: %s!\n", pkg_version,
 		    sys_version);
