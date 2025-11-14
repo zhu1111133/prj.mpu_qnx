@@ -55,6 +55,6 @@ The following chapter describes all generic requirements for `ota`.
    :da_verification_criteria: System testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
 
-The software shall not prevent the execution of new OTA, even if the system software version format is incorrect or the software version of OTA package is less than the current software version.
-Note: This is only a temporary requirement during initial develop stage, aimed at allowing the OTA process when system version was changed or flash of old software on debugging purpose.
-This requirement will be updated promptly after the system software version format is fixed and clear customer requirements regarding version management are obtained.
+   The software shall not prevent the execution of new OTA, even if the system software version format is incorrect or the software version of OTA package is less than the current software version.
+   Note: This is only a temporary requirement during initial develop stage, aimed at allowing the OTA process when system version was changed or flash of old software on debugging purpose.
+   This requirement will be updated promptly after the system software version format is fixed and clear customer requirements regarding version management are obtained.
