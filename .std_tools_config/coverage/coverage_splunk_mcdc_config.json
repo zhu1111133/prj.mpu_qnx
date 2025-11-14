@@ -1,0 +1,17 @@
+{
+  "CODEOWNERS_FILES": [
+    "./CODEOWNERS"
+  ],
+  "FIELD_DELIMITER": ",",
+  "PATH_CASE_SENSITIVE": false,
+  "INPUT_REPORT": [
+    "./build/coco_summary/summary_reports/mcdc/coco_mcdc.csv"
+  ],
+  "TABLE_WHITELIST": ["Sources"],
+  "MAPPING_COLUMN": "Absolute Path",
+  "ONLY_LAST_TEAM": true,
+  "MERGE_CSV_FILES": false,
+  "BLACKLIST_CSV_FILES": [""],
+  "OUTPUT_FOLDER": "./build/splunk_reports/coverage/mcdc",
+  "RELATIVE_TO_CODEOWNERS": false
+}
