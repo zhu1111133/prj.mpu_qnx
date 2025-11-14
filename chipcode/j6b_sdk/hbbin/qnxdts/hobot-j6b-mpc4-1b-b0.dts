@@ -378,13 +378,13 @@
 	pinctrl-1 = <&peri_i2c2_gpio>;
 };
 
-&ethernet0 {
+&ethernet1 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&peri_emac0_mpc4 &emac0_reset_mpc4>;
 	phy-reset = <490>;
 };
 
-&ethernet1 {
+&ethernet0 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&peri_emac1_mpc4 &emac1_reset_mpc4>;
 	phy-mode = "rgmii-id";

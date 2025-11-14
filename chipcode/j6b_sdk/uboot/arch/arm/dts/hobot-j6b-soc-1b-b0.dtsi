@@ -141,9 +141,9 @@
 			phy-mode = "rgmii-id";
 			#address-cells = <0x1>;
 			#size-cells = <0x0>;
-			reg = <0x0 0x25012000 0x0 0x2000>;
+			reg = <0x0 0x25014000 0x0 0x2000>;
 			pinctrl-names = "default";
-			pinctrl-0 = <&peri_emac0>;
+			pinctrl-0 = <&peri_emac1>;
 		};
 
 		eth1: gmac1 {
@@ -153,9 +153,9 @@
 			phy-mode = "rgmii-id";
 			#address-cells = <0x1>;
 			#size-cells = <0x0>;
-			reg = <0x0 0x25014000 0x0 0x2000>;
+			reg = <0x0 0x25012000 0x0 0x2000>;
 			pinctrl-names = "default";
-			pinctrl-0 = <&peri_emac1>;
+			pinctrl-0 = <&peri_emac0>;
 		};
 
 		ipc_mcu_ddr_reserved: ipc_mcu_ddr_reserved@B4000000 {
