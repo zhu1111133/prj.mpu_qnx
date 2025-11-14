@@ -36,7 +36,8 @@ file(GLOB_RECURSE PLATFORM "${EXECUTION_TARGET_PREFIX}/ExecutionManifest/*.arxml
 file(GLOB_RECURSE PERSISTENCY_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/persistency_manager/arxml/*.arxml")
 file(GLOB_RECURSE M_BASE  "${EXECUTION_TARGET_PREFIX}/machine_manifest/*.arxml")
 
-file(GLOB_RECURSE DIAG_APP "${EXECUTION_TARGET_PREFIX}/executable/diag_app/Components/*.arxml")
+#file(GLOB_RECURSE DIAG_APP "${EXECUTION_TARGET_PREFIX}/executable/diag_app/Components/*.arxml")
+file(GLOB_RECURSE DIAG_APP "${EXECUTION_TARGET_PREFIX}/executable/diag_app/*.arxml")
 
 file(GLOB_RECURSE ARACOM_GW "${EXECUTION_TARGET_PREFIX}/executable/aracom_gw/Components/*.arxml")
 
@@ -76,6 +77,9 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
         #"${EXECUTION_TARGET_PREFIX}/gen/*.arxml"
         )
 
+    #list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/DEXT_DiagnosticDescription.arxml")
+    #list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/DEXT_dia-diagnostic-manager_EcuReset_snippet.arxml")
+    #list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb-dm_dcm.arxml")
     set(arxml ${APPS_ARXML} ${PRP_ARXML})
 
     message("The total arxml:::: ${arxml}")
@@ -346,6 +350,18 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # ================================
     # otaclient
     # ================================
+    install(FILES
+        ${FLATCFG_DIR}/libaradiag_proc_exe_otaclient__prp_class1_SWCL_flatcfg.bin
+        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/ota_app/ota_client/etc/ecu-cfg"
+        OPTIONAL
+    )
+
+    install(FILES
+        ${FLATCFG_DIR}/comclient_proc_exe_otaclient__prp_class1_SWCL_flatcfg.bin
+        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/ota_app/ota_client/etc/ecu-cfg"
+        OPTIONAL
+    )
+
     install(FILES
         ${FLATCFG_DIR}/log_proc_exe_otaclient__prp_class1_SWCL_flatcfg.bin
         DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/ota_app/ota_client/etc/ecu-cfg"
