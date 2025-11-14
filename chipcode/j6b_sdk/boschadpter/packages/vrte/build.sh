@@ -31,15 +31,12 @@ function install_package()
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/rb-aptpd2 ${RB_INSTALL_PATH}/opt/vrte/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/rb-com ${RB_INSTALL_PATH}/opt/vrte/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/saf-aap-platform-health-management ${RB_INSTALL_PATH}/opt/vrte/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/share ${RB_INSTALL_PATH}/opt/vrte/.
     mkdir -p ${RB_INSTALL_PATH}/opt/vrte/stm-project/bin
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/lib ${RB_INSTALL_PATH}/opt/vrte/stm-project/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/etc ${RB_INSTALL_PATH}/opt/vrte/stm-project/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/bin/rb-stm-shutdown-os ${RB_INSTALL_PATH}/opt/vrte/stm-project/bin/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/bin/rb-stm ${RB_INSTALL_PATH}/opt/vrte/stm-project/bin/.
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/usr ${RB_INSTALL_PATH}/opt/vrte/.
-    mkdir -p ${RB_INSTALL_PATH}/opt/vrte/stm-generic/lib
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-generic/lib/libstm-generic.so ${RB_INSTALL_PATH}/opt/vrte/stm-generic/lib/.
 
     # copy ecu-cfg files of diag_app
     mkdir -p ${RB_INSTALL_PATH}/opt/app/diag_app/
