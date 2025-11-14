@@ -110,7 +110,8 @@ parameters:
         docker_image: default_image
         pool: default_pool
         coverage_variants: ["coco_gcc"]
-        splunk_upload: false
+        splunk_coverage_variants: ["coco_gcc"]
+        splunk_upload: true
         splunk_variant: "ppj_fvg4"
         splunk_oem: "Platform"
         artifactory_upload: false
@@ -120,7 +121,7 @@ parameters:
         docker_image: default_image
         pool: default_pool
         unittest_variants: ["ut_gcc"]
-        splunk_upload: false
+        splunk_upload: true
         artifactory_upload: false
       taco:
         enabled: true
@@ -185,7 +186,9 @@ parameters:
         docker_image: default_image
         pool: default_pool
         coverage_variants: ["dummy"]
+        splunk_coverage_variants: ["dummy"]
         splunk_upload: false
+        artifactory_upload: false
       unittests:
         enabled: false
         setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
@@ -254,6 +257,7 @@ parameters:
         pool: default_pool
         coverage_variants: ["dummy"]
         splunk_upload: false
+        artifactory_upload: false
       unittests:
         enabled: false
         setup_env: ../../../custom/jobs/unittest/setup_env_unittest.yml
