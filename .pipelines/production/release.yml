@@ -217,11 +217,6 @@ stages:
             displayName: 'Prepare nissan build result for artifact upload'
 
           - script: |
-              echo "Installing JFrog CLI..."
-              curl -fL https://install-cli.jfrog.io | sh
-            displayName: "Install JFrog CLI"
-
-          - script: |
               # Prevent interactive prompts
               export CI=true
               # Generate timestamp in format yyyymmdd_HHMMSS

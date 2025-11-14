@@ -42,11 +42,6 @@ steps:
     displayName: 'Set RELEASE_VERSION for Artifactory upload'
     condition: eq(${{ parameters.ARTIFACTORY_UPLOAD }}, true)
 
-  - script: |
-      echo "Installing JFrog CLI..."
-      curl -fL https://install-cli.jfrog.io | sh
-    displayName: "Install JFrog CLI"
-
   # ----------------------------------------------------------------------
   # Wildcard Download and Extract (Runs when artifactory_upload is TRUE)
   # ----------------------------------------------------------------------
