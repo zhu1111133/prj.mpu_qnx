@@ -26,9 +26,10 @@ extern "C" {
 
 #include "ippc_registry/ippc_registry.h"
 
+#if defined(__ghs__) || defined(__clang__) || defined(RBA_VECU_ENABLED)
 // only accessible from RTAOS R5
-// SIppcRegistry g_ippc_cfg_registry_mpc;
-
+extern SIppcRegistry g_ippc_cfg_registry_mpc;
+#endif
 
 #ifdef __cplusplus
 } // extern "C"
@@ -45,17 +46,37 @@ extern "C" {
 // Port ASIL: ASILB
 // Data type:
 //    include: rbdytestapptypes.h
-//    type: rbdytestapp_buffer_tst
+//    type: rbdytestappIppc_Reqbuffer_tst
 //    cmake_target: rbdytestapptypes::rbdytestapptypes
 //    cmake_package: rbdytestapptypes
 // Chunk count: 3
 // Sender: rbDyMcuSender (RPU)
 // Receivers:
 //    - rbDyMpuReceiver (APU, ASILB)
-#define IPPC_CFG_RMPC_PORTID_MPC_TESTAPP_MCU_TO_MPU 0x7FAB2731U
+#define IPPC_CFG_RMPC_PORTID_MPC_TESTAPP_MCU_TO_MPU 0xBB9E4330U
 
 /// @brief Receiver ID for application *rbDyMpuReceiver* on port *mpc_testApp_mcu_to_mpu*
 #define IPPC_CFG_RMPC_PORTID_MPC_TESTAPP_MCU_TO_MPU_RECEIVER_RBDYMPURECEIVER 0U
+
+//=============================================================================
+/// @brief Port ID for *mpc_testApp_mpu_to_mcu*
+///
+/// @details Port description: test Port to send data from mpu to mcu
+
+// Port ASIL: ASILB
+// Data type:
+//    include: rbdytestapptypes.h
+//    type: rbdytestappIppc_RespBuffer_tst
+//    cmake_target: rbdytestapptypes::rbdytestapptypes
+//    cmake_package: rbdytestapptypes
+// Chunk count: 3
+// Sender: rbDyMpuSender (APU)
+// Receivers:
+//    - rbDyMcuReceiver (RPU, ASILB)
+#define IPPC_CFG_RMPC_PORTID_MPC_TESTAPP_MPU_TO_MCU 0xED7E33FDU
+
+/// @brief Receiver ID for application *rbDyMcuReceiver* on port *mpc_testApp_mpu_to_mcu*
+#define IPPC_CFG_RMPC_PORTID_MPC_TESTAPP_MPU_TO_MCU_RECEIVER_RBDYMCURECEIVER 0U
 
 
 //=============================================================================

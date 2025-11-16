@@ -27,20 +27,20 @@
 
 #include <stdint.h>
 
-#define RBDYMACSECIPC_REQUEST_BUFFER_CFG 100
-// #define RBDYMACSECIPC_RESPONSE_BUFFER_CFG 200
+#define RBDYTESTAPPIPPC_REQUEST_BUFFER_CFG 100
+#define RBDYTESTAPPIPPC_RESPONSE_BUFFER_CFG 200
 
 //Request buffer
 typedef struct
 {
-uint8_t testappBuffer_ast[RBDYMACSECIPC_REQUEST_BUFFER_CFG];
-} rbdytestapp_buffer_tst;
+uint8_t testappBuffer_ast[RBDYTESTAPPIPPC_REQUEST_BUFFER_CFG];
+} rbdytestappIppc_Reqbuffer_tst;
 
-// //Response Buffer
-// typedef struct
-// {
-// uint8_t macsecIpcRespBuffer_ast[RBDYMACSECIPC_RESPONSE_BUFFER_CFG];
-// } rbDyMacsecIpc_RespBuffer_tst;
+//Response Buffer
+typedef struct
+{
+uint8_t testappBuffer_ast[RBDYTESTAPPIPPC_RESPONSE_BUFFER_CFG];
+} rbdytestappIppc_RespBuffer_tst;
 
 
 #endif // RBDYTESTAPP_TYPES_H_

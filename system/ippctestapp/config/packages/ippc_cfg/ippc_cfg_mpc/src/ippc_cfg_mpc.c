@@ -28,6 +28,6 @@ EIppcStatus ippc_cfg_mpc_attach_registry(SIppcRegistry* const f_registry)
 // #ifdef __QNX__
     return ippc_shm_attach_registry_physical(f_registry, IPPC_CFG_RMPC_ADDR);
 // #else
-//    return ippc_registry_attach_xarch(f_registry, IPPC_CFG_RMPC_ADDR);
+//     return ippc_registry_attach_xarch(f_registry, IPPC_CFG_RMPC_ADDR);
 // #endif
 }

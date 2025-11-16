@@ -15,7 +15,7 @@ ports:
     description: test Port to send data from mcu to mpu
     chunks:
       include: rbdytestapptypes.h
-      type: rbdytestapp_buffer_tst
+      type: rbdytestappIppc_Reqbuffer_tst
       cmake_package: rbdytestapptypes
       cmake_target: rbdytestapptypes::rbdytestapptypes
       count: 3
@@ -27,6 +27,21 @@ ports:
         location: APU
     asil: ASILB
 
+  - name: mpc_testApp_mpu_to_mcu
+    description: test Port to send data from mpu to mcu
+    chunks:
+      include: rbdytestapptypes.h
+      type: rbdytestappIppc_RespBuffer_tst
+      cmake_package: rbdytestapptypes
+      cmake_target: rbdytestapptypes::rbdytestapptypes
+      count: 3
+    sender:
+      name: rbDyMpuSender
+      location: APU
+    receivers:
+      - name: rbDyMcuReceiver
+        location: RPU
+    asil: ASILB
   # #################################### Example port #####################################
   # # Keep those at the end!
 

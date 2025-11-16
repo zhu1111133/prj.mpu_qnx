@@ -39,7 +39,7 @@
 #define SENDER_HPP_INCLUDED
 
 #include <stdint.h>
-// #include "stddef.h"
+#include "stddef.h"
 typedef enum
 {
     mpu_IppcUnkown_e = 0,
@@ -47,12 +47,21 @@ typedef enum
     mpu_receive_NOK_e,
     mpu_IppcReceiverAttachSuccessful_e,
     mpu_IppcReceiverAttachFailed_e,
-    mpu_chunkzero_e,
+    mpu_receive_chunkzero_e,
     mpu_registryAttachSuccessful_e,
     mpu_registryAttachFailed_e,
-    mpu_registryClosedSuccessful_e,
-    mpu_registryClosedFailed_e
-}mpu_Status_ten;
+}mpu_ReceiveStatus_ten;
+
+typedef enum
+{
+    mpu_send_IppcUnkown_e = 0,
+    mpu_send_Ok_e,
+    mpu_send_NOK_e,
+    mpu_IppcAttachToSenderPortFailed_e,
+    mpu_IppcSenderReceiverReadyFailed_e,
+    mpu_chunkzero_e,
+    mpu_sender_reserve_failed
+}mpu_SendStatus_ten;
 
 typedef struct testData_s
 {
@@ -63,6 +72,8 @@ typedef struct testData_s
     uint16_t num5;
 }ippc_testData_st;
 
-static mpu_Status_ten mpu_ReceiveRequest(void);
+static mpu_ReceiveStatus_ten mpu_ReceiveRequest(void);
+void *ippctestapp_memcpy(void *dest, const void *src, size_t n);
+static mpu_SendStatus_ten mpu_SendRequest(ippc_testData_st *reqBuf,uint32_t reqLen);
 
 #endif  // IPPCDRIVER_RUNNABLE_HPP_INCLUDED

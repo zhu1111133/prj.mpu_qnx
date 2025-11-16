@@ -28,6 +28,7 @@
 // #include <ara/per/file_storage.h>
 // #include <ara/per/key_value_storage.h>
 
+
 #include <cstdlib>
 #include <iostream>
 #include <stdlib.h>
@@ -54,69 +55,51 @@ extern "C"
     #include "ippc_cfg.h"
 }
 
-// #ifdef __cplusplus
-// extern "C"
-// {
-//     //void ippc_receiver_update(const SIppcReceiver* const f_receiver);
-//     // uint32_t ippc_receiver_has_data(const SIppcReceiver* const f_receiver);
-//     // void ippc_receiver_cleanup(const SIppcReceiver* const f_receiver);
-//     // extern void ippc_DCacheCleanInvByAddrPoC(const void* const f_ptr, const size_t f_size);
-//     // extern void ippc_DCacheCleanByAddrPoC(const void* const f_ptr, const size_t f_size);
-// }
-// #ifdef __cplusplus
-//}
-// #endif
-
 static SIppcErrorBuffer g_ippc_cfg_error_buffer;
-// void ippc_error_handler(const EIppcError f_errorid,
-//                        const void* const f_error_ptr_00,
-//                        const void* const f_error_ptr_01)
-// {
-//     //ippc_error_buffer_push(&g_ippc_cfg_error_buffer, f_errorid, f_error_ptr_00, f_error_ptr_01);
-// }
 
 //mpu Receiver object
 SIppcReceiver ReceiverObject_st{};
 
-// SIppcRegistry registry{};
+SIppcRegistry registry{};
 extern SIppcRegistry g_ippc_cfg_registry_mpc;
 
-rbdytestapp_buffer_tst* dataPtr = NULL;
+rbdytestappIppc_RespBuffer_tst* dataPtr = NULL;
 
 // SIppcRegistry g_ippc_cfg_registry_mpc;
-// static mpu_Status_ten IsRegistryAttachDone(void)
-// {
-//     static mpu_Status_ten mpu_RegistrySts_en;
-//     static bool IsRegistryAttached = false;
-//     EIppcStatus status;
-//     if(false == IsRegistryAttached)
-//     {
-//         status = ippc_cfg_mpc_attach_registry(&registry);
-//         if(E_IPPC_OK == status)
-//         {
-//             IsRegistryAttached = true;
-//             mpu_RegistrySts_en = mpu_registryAttachSuccessful_e;
-//         }
-//         else
-//         {
-//             mpu_RegistrySts_en = mpu_registryAttachFailed_e;
-//         }
-//     }
-//     return mpu_RegistrySts_en;
-//}
+static mpu_ReceiveStatus_ten IsRegistryAttachDone(void)
+{
+    static mpu_ReceiveStatus_ten mpu_RegistrySts_en;
+    static bool IsRegistryAttached = false;
+    EIppcStatus status;
+    if(false == IsRegistryAttached)
+    {
+        status = ippc_cfg_mpc_attach_registry(&registry);
+        if(E_IPPC_OK == status)
+        {
+            IsRegistryAttached = true;
+            mpu_RegistrySts_en = mpu_registryAttachSuccessful_e;
+        }
+        else
+        {
+            mpu_RegistrySts_en = mpu_registryAttachFailed_e;
+        }
+    }
+    // printf("kyv5kor:mpu_RegistrySts_en:0x%x \n",mpu_RegistrySts_en);
+    return mpu_RegistrySts_en;
+}
 
-static mpu_Status_ten IsReceiverAttachDone(void)
+static mpu_ReceiveStatus_ten IsReceiverAttachDone(void)
 {
     static bool IsReceiverAttached = false;
-    static mpu_Status_ten mpu_ReceiverSts_en;
+    static mpu_ReceiveStatus_ten mpu_ReceiverSts_en;
     EIppcStatus status;
     if(false == IsReceiverAttached)
     {
-        status = ippc_registry_receiver_attach(&g_ippc_cfg_registry_mpc,
+        status = ippc_registry_receiver_attach(&registry,
                                             &ReceiverObject_st,
                                             IPPC_CFG_RMPC_PORTID_MPC_TESTAPP_MCU_TO_MPU,
                                             IPPC_CFG_RMPC_PORTID_MPC_TESTAPP_MCU_TO_MPU_RECEIVER_RBDYMPURECEIVER,
-                                            sizeof(rbdytestapp_buffer_tst),
+                                            sizeof(rbdytestappIppc_Reqbuffer_tst),
                                             E_IPPC_RECEIVER_DISCARD_PAST);
         if(E_IPPC_OK == status)
         {
@@ -153,18 +136,18 @@ static mpu_Status_ten IsReceiverAttachDone(void)
 // }
 
 //*********received data from MCU**********************//
-static mpu_Status_ten mpu_ReceiveRequest(void)
+static mpu_ReceiveStatus_ten mpu_ReceiveRequest(void)
 {
-    static mpu_Status_ten mpu_ReceiverSts_en;
+    static mpu_ReceiveStatus_ten mpu_ReceiverSts_en;
     // EIppcStatus status;
     uint32_t chunkCount_u32;
     uint32_t receive_idx;
-    const rbdytestapp_buffer_tst* msgBuff;
+    const rbdytestappIppc_Reqbuffer_tst* msgBuff;
     const SIppcBufferElemMeta* msgbuff_meta;
 
     //Registry Attach to be done once
-    // if(mpu_registryAttachSuccessful_e == IsRegistryAttachDone())
-    // {
+    if(mpu_registryAttachSuccessful_e == IsRegistryAttachDone())
+    {
         if(mpu_IppcReceiverAttachSuccessful_e == IsReceiverAttachDone())
         {
             ippc_receiver_update(&ReceiverObject_st);
@@ -178,7 +161,7 @@ static mpu_Status_ten mpu_ReceiveRequest(void)
                 // iterate through all the data received
                 for (receive_idx = 0; receive_idx < chunkCount_u32; receive_idx++)
                 {
-                    msgBuff = (const rbdytestapp_buffer_tst*)ippc_receiver_get(&ReceiverObject_st, receive_idx);
+                    msgBuff = (const rbdytestappIppc_Reqbuffer_tst*)ippc_receiver_get(&ReceiverObject_st, receive_idx);
                     if(NULL!= msgBuff)
                     {
                         mpu_ReceiverSts_en = mpu_receive_Ok_e;
@@ -197,7 +180,7 @@ static mpu_Status_ten mpu_ReceiveRequest(void)
             else
             {
                 printf("chunk count zero...\n");
-                mpu_ReceiverSts_en = mpu_chunkzero_e;
+                mpu_ReceiverSts_en = mpu_receive_chunkzero_e;
             }
 
             ippc_receiver_cleanup(&ReceiverObject_st);
@@ -207,41 +190,82 @@ static mpu_Status_ten mpu_ReceiveRequest(void)
             mpu_ReceiverSts_en = mpu_IppcReceiverAttachFailed_e;
             printf("Receiver attach failed...\n");
         }
-
-        //IsRegistryCloseDone();
-    // }
-    // else
-    // {
-    //     mpu_ReceiverSts_en = mpu_registryAttachFailed_e;
-    //     printf("Registry attach failed...\n");
-    // }
+    }
+    else
+    {
+        mpu_ReceiverSts_en = mpu_registryAttachFailed_e;
+        printf("Registry attach failed...\n");
+    }
 
     return mpu_ReceiverSts_en;
 }
 
+//mpu sender object
+SIppcSender mpu_senderObject_st{};
+//*********Send data to MCU**********************//
+static mpu_SendStatus_ten mpu_SendRequest(ippc_testData_st *reqBuf,uint32_t reqLen)
+{
+    mpu_SendStatus_ten mpu_senderSts_en;
+    EIppcStatus status;
+    static bool IsSenderAttached = false;
 
+    if(false == IsSenderAttached)
+    {
+        status = ippc_registry_sender_attach(&g_ippc_cfg_registry_mpc,
+                                            &mpu_senderObject_st,
+                                            IPPC_CFG_RMPC_PORTID_MPC_TESTAPP_MPU_TO_MCU,
+                                            sizeof(rbdytestappIppc_RespBuffer_tst));
+        if(E_IPPC_OK == status)
+        {
+            IsSenderAttached = true;
+        }
+    }
 
-// int main(int argc, char *argv[])
-// {
-//     std::cout << "MPC4 ippc_TEST App is running"<< std::endl;
-//     //int result = EXIT_FAILURE;
-//     mpu_Status_ten mpuReceiveSts_e;
-//     printf("Process PID: %d\n", getpid());
-//     static uint32_t i = 0U;
-//     while (i<5)
-//     {
-//         printf("IPPC test app is running...\n");
-//         mpuReceiveSts_e = mpu_ReceiveRequest();
-//         i++;
-//         printf("Process is running...mpuReceiveSts_e:0x%x \n",mpuReceiveSts_e);
-//         usleep(5000); // 5 ms sleep
-//     }
+    if (true == IsSenderAttached)
+    {
+        status = ippc_sender_receivers_ready(&mpu_senderObject_st);
+        if(E_IPPC_OK == status)
+        {
+            //reserve
+            dataPtr = (rbdytestappIppc_RespBuffer_tst*)ippc_sender_reserve(&mpu_senderObject_st);
 
-//     printf("Press Enter to exit ippctestapp...\n");
-//     getchar();
+            if(dataPtr == NULL)
+            {
+                mpu_senderSts_en = mpu_sender_reserve_failed;
+            }
+            //filling the container with data
+            (void)ippctestapp_memcpy(&dataPtr->testappBuffer_ast[0],reqBuf,reqLen);
+            //deliver
+            ippc_sender_deliver(&mpu_senderObject_st);
+            mpu_senderSts_en = mpu_send_Ok_e;
+        }
+        else
+        {
+            mpu_senderSts_en = mpu_IppcSenderReceiverReadyFailed_e;
+        }
+    }
+    else
+    {
+        mpu_senderSts_en = mpu_IppcAttachToSenderPortFailed_e;
+    }
 
-//     return( 0 );
-// }
+    return mpu_senderSts_en;
+}
+
+void *ippctestapp_memcpy(void *dest, const void *src, size_t n)
+{
+    // Cast the void pointers to uint8 pointers for byte-wise copying
+    uint8_t *d = (uint8_t *)dest;
+    const uint8_t *s = (const uint8_t *)src;
+
+    // Copy byte by byte
+    for (size_t i = 0; i < n; i++) {
+        d[i] = s[i];
+    }
+
+    // Return the destination pointer
+    return dest;
+}
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -255,9 +279,18 @@ static mpu_Status_ten mpu_ReceiveRequest(void)
 void ippcReceiver_task(union sigval sv) {
     static int count = 0;
     printf("10ms task executed %d\n", ++count);
-    mpu_Status_ten mpuReceiveSts_e;
+    mpu_ReceiveStatus_ten mpuReceiveSts_e;
     mpuReceiveSts_e = mpu_ReceiveRequest();
     printf("mpuReceiveSts_e:0x%x \n",mpuReceiveSts_e);
+    mpu_SendStatus_ten mpuSendSts_e;
+    ippc_testData_st ippcTstData_st;
+    ippcTstData_st.num1 = 0xEE;
+    ippcTstData_st.num2 = 0xBCDE;
+    ippcTstData_st.num3 = 0x5555DDDD;
+    ippcTstData_st.num4 = 0xBB;
+    ippcTstData_st.num5 = 0xEDCB;
+    mpuSendSts_e = mpu_SendRequest(&ippcTstData_st,sizeof(ippcTstData_st));
+    printf("mpuSendSts_e:0x%x \n",mpuSendSts_e);
 }
 
 int main(void) {
@@ -267,7 +300,7 @@ int main(void) {
 
     printf("Process PID: %d\n", getpid());
     printf("Starting 10ms periodic task...\n");
-    ippc_cfg_init();
+    //ippc_cfg_init();
     // Set up the event to trigger a function
     sev.sigev_notify = SIGEV_THREAD;     // run handler in its own thread
     sev.sigev_notify_function = ippcReceiver_task;

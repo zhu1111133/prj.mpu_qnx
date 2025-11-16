@@ -34,6 +34,7 @@ target_include_directories(ippctestapp
     ${CMAKE_CURRENT_SOURCE_DIR}/config/packages/ippc/inc
     ${CMAKE_CURRENT_SOURCE_DIR}/config/packages/ippc_cfg/ippc_cfg/inc
     ${CMAKE_CURRENT_SOURCE_DIR}/config/packages/ippc_cfg/ippc_cfg_mpc/inc
+    ${CMAKE_CURRENT_SOURCE_DIR}/config/packages/ippc_cfg/ippc_cfg_mpc/inc_registry
     ${CMAKE_CURRENT_SOURCE_DIR}/config/packages/rbdytestapptypes/inc)
 
 

@@ -14,7 +14,7 @@
 
 #include "ippc_cfg.h"
 #include "ippc_cfg_mpc.h"
-//#include "ippc_cfg_mpc_registry_init.h"
+// #include "ippc_cfg_mpc_registry_init.h"
 
 
 SIppcRegistry           g_ippc_cfg_registry_mpc;

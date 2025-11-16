@@ -462,7 +462,7 @@ EIppcStatus ippc_registry_receiver_attach(const SIppcRegistry* const f_registry,
         //registry invalid or not yet finalized
         ippc_error_handler(E_IPPC_REGISTRY_NOT_FINALIZED, (const void*)f_registry, (const void*)f_receiver);
     }
-
+    printf("kyv5kor: status ippc_registry_receiver_attach :0x%x \n",status);
     return status;
 }
 

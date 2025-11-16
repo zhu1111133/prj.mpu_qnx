@@ -362,7 +362,7 @@ EIppcStatus ippc_shm_attach_registry_physical(SIppcRegistry* const f_registry, c
                                                  sizeof(SIppcRegistryEntry) * (size_t)f_registry->m_meta->m_count_max,
                                                  E_IPPC_RD,
                                                  E_IPPC_NON_CACHED);
-            // printf("kyv5kor: addr_entries:0x%x \n",addr_entries);
+            printf("kyv5kor: addr_entries:0x%x \n",addr_entries);
             if (addr_entries != NULL)
             {
                 // PRQA S 0316 1 # Cast from void* to SIppcRegistryEntry* is intentional and necessary
@@ -378,7 +378,7 @@ EIppcStatus ippc_shm_attach_registry_physical(SIppcRegistry* const f_registry, c
                 ippc_error_handler(E_IPPC_REGISTRY_INVALID, (void*)f_registry, addr_entries);
             }
 
-            // printf("kyv5kor: f_registry->m_entries:0x%x,status:0x%x \n",f_registry->m_entries,status);
+            printf("kyv5kor: f_registry->m_entries:0x%x,status:0x%x \n",f_registry->m_entries,status);
         }
         else
         {
@@ -397,7 +397,7 @@ EIppcStatus ippc_shm_attach_registry_physical(SIppcRegistry* const f_registry, c
         f_registry->m_addrtr_ptr = NULL;
     }
 
-    // printf("kyv5kor: status:0x%x \n",status);
+    printf("kyv5kor: status:0x%x \n",status);
     return status;
 }
 
