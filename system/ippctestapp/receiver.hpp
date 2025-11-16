@@ -57,9 +57,13 @@ typedef enum
     mpu_send_IppcUnkown_e = 0,
     mpu_send_Ok_e,
     mpu_send_NOK_e,
+    mpu_IppcSenderAttachSuccessful_e,
+    mpu_IppcSenderAttachFailed_e,
     mpu_IppcAttachToSenderPortFailed_e,
     mpu_IppcSenderReceiverReadyFailed_e,
     mpu_chunkzero_e,
+    mpu_registryAttachSenderSuccessful_e,
+    mpu_registryAttachSenderFailed_e,
     mpu_sender_reserve_failed
 }mpu_SendStatus_ten;
 

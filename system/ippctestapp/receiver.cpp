@@ -65,7 +65,6 @@ extern SIppcRegistry g_ippc_cfg_registry_mpc;
 
 rbdytestappIppc_RespBuffer_tst* dataPtr = NULL;
 
-// SIppcRegistry g_ippc_cfg_registry_mpc;
 static mpu_ReceiveStatus_ten IsRegistryAttachDone(void)
 {
     static mpu_ReceiveStatus_ten mpu_RegistrySts_en;
@@ -84,7 +83,6 @@ static mpu_ReceiveStatus_ten IsRegistryAttachDone(void)
             mpu_RegistrySts_en = mpu_registryAttachFailed_e;
         }
     }
-    // printf("kyv5kor:mpu_RegistrySts_en:0x%x \n",mpu_RegistrySts_en);
     return mpu_RegistrySts_en;
 }
 
@@ -114,27 +112,54 @@ static mpu_ReceiveStatus_ten IsReceiverAttachDone(void)
     return mpu_ReceiverSts_en;
 }
 
-// static mpu_Status_ten IsRegistryCloseDone(void)
-// {
-//     mpu_Status_ten mpu_RegistryCloseSts_en;
-//     static bool IsRegistryClosed = false;
-//     EIppcStatus status;
-//     if(false == IsRegistryClosed)
-//     {
-//         status = ippc_shm_close_registry(&registry);
-//         if(E_IPPC_OK == status)
-//         {
-//             IsRegistryClosed = true;
-//             mpu_RegistryCloseSts_en = mpu_registryClosedSuccessful_e;
-//         }
-//         else
-//         {
-//             mpu_RegistryCloseSts_en = mpu_registryClosedFailed_e;
-//         }
-//     }
-//     return mpu_RegistryCloseSts_en;
-// }
+//mpu sender object
+SIppcSender mpu_senderObject_st{};
+static mpu_SendStatus_ten IsSenderRegistryAttachDone(void)
+{
+    static mpu_SendStatus_ten mpu_RegistrySts_en;
+    static bool IsRegistryAttached = false;
+    EIppcStatus status;
+    if(false == IsRegistryAttached)
+    {
+        status = ippc_cfg_mpc_attach_registry(&registry);
+        if(E_IPPC_OK == status)
+        {
+            IsRegistryAttached = true;
+            mpu_RegistrySts_en = mpu_registryAttachSenderSuccessful_e;
+        }
+        else
+        {
+            mpu_RegistrySts_en = mpu_registryAttachSenderFailed_e;
+        }
+    }
+    //printf("kyv5kor:sender mpu_RegistrySts_en:0x%x \n",mpu_RegistrySts_en);
+    return mpu_RegistrySts_en;
+}
 
+static mpu_SendStatus_ten IsSenderAttachDone(void)
+{
+    static bool IsReceiverAttached = false;
+    static mpu_SendStatus_ten mpu_SenderSts_en;
+    EIppcStatus status;
+    if(false == IsReceiverAttached)
+    {
+        status = ippc_registry_sender_attach(&registry,
+                                            &mpu_senderObject_st,
+                                            IPPC_CFG_RMPC_PORTID_MPC_TESTAPP_MPU_TO_MCU,
+                                            sizeof(rbdytestappIppc_RespBuffer_tst));
+        if(E_IPPC_OK == status)
+        {
+            IsReceiverAttached = true;
+            mpu_SenderSts_en = mpu_IppcSenderAttachSuccessful_e;
+        }
+        else
+        {
+            mpu_SenderSts_en = mpu_IppcSenderAttachFailed_e;
+        }
+    }
+    //printf("kyv5kor:sender mpu_SenderSts_en:0x%x \n",mpu_SenderSts_en);
+    return mpu_SenderSts_en;
+}
 //*********received data from MCU**********************//
 static mpu_ReceiveStatus_ten mpu_ReceiveRequest(void)
 {
@@ -154,10 +179,8 @@ static mpu_ReceiveStatus_ten mpu_ReceiveRequest(void)
 
             //Returns the number of new chunks received via the port.
             chunkCount_u32 = ippc_receiver_has_data(&ReceiverObject_st);
-            printf("chunkCount_u32 :0x%x \n",chunkCount_u32);
             if(0U != chunkCount_u32)
             {
-                printf("chunk count not zero\n");
                 // iterate through all the data received
                 for (receive_idx = 0; receive_idx < chunkCount_u32; receive_idx++)
                 {
@@ -200,8 +223,6 @@ static mpu_ReceiveStatus_ten mpu_ReceiveRequest(void)
     return mpu_ReceiverSts_en;
 }
 
-//mpu sender object
-SIppcSender mpu_senderObject_st{};
 //*********Send data to MCU**********************//
 static mpu_SendStatus_ten mpu_SendRequest(ippc_testData_st *reqBuf,uint32_t reqLen)
 {
@@ -209,44 +230,39 @@ static mpu_SendStatus_ten mpu_SendRequest(ippc_testData_st *reqBuf,uint32_t reqL
     EIppcStatus status;
     static bool IsSenderAttached = false;
 
-    if(false == IsSenderAttached)
+    if(mpu_registryAttachSenderSuccessful_e == IsSenderRegistryAttachDone())
     {
-        status = ippc_registry_sender_attach(&g_ippc_cfg_registry_mpc,
-                                            &mpu_senderObject_st,
-                                            IPPC_CFG_RMPC_PORTID_MPC_TESTAPP_MPU_TO_MCU,
-                                            sizeof(rbdytestappIppc_RespBuffer_tst));
-        if(E_IPPC_OK == status)
+        if(mpu_IppcSenderAttachSuccessful_e == IsSenderAttachDone())
         {
-            IsSenderAttached = true;
-        }
-    }
-
-    if (true == IsSenderAttached)
-    {
-        status = ippc_sender_receivers_ready(&mpu_senderObject_st);
-        if(E_IPPC_OK == status)
-        {
-            //reserve
-            dataPtr = (rbdytestappIppc_RespBuffer_tst*)ippc_sender_reserve(&mpu_senderObject_st);
-
-            if(dataPtr == NULL)
+            status = ippc_sender_receivers_ready(&mpu_senderObject_st);
+            if(E_IPPC_OK == status)
             {
-                mpu_senderSts_en = mpu_sender_reserve_failed;
+                //reserve
+                dataPtr = (rbdytestappIppc_RespBuffer_tst*)ippc_sender_reserve(&mpu_senderObject_st);
+
+                if(dataPtr == NULL)
+                {
+                    mpu_senderSts_en = mpu_sender_reserve_failed;
+                }
+                //filling the container with data
+                (void)ippctestapp_memcpy(&dataPtr->testappBuffer_ast[0],reqBuf,reqLen);
+                //deliver
+                ippc_sender_deliver(&mpu_senderObject_st);
+                mpu_senderSts_en = mpu_send_Ok_e;
             }
-            //filling the container with data
-            (void)ippctestapp_memcpy(&dataPtr->testappBuffer_ast[0],reqBuf,reqLen);
-            //deliver
-            ippc_sender_deliver(&mpu_senderObject_st);
-            mpu_senderSts_en = mpu_send_Ok_e;
+            else
+            {
+                mpu_senderSts_en = mpu_IppcSenderReceiverReadyFailed_e;
+            }
         }
-        else
+        else 
         {
-            mpu_senderSts_en = mpu_IppcSenderReceiverReadyFailed_e;
+            mpu_senderSts_en = mpu_IppcSenderAttachFailed_e;
         }
     }
     else
     {
-        mpu_senderSts_en = mpu_IppcAttachToSenderPortFailed_e;
+        mpu_senderSts_en = mpu_registryAttachSenderFailed_e;
     }
 
     return mpu_senderSts_en;
