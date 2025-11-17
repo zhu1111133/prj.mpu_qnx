@@ -158,6 +158,7 @@ stages:
               mkdir -p $(Build.ArtifactStagingDirectory)/ppj_fvg4_output
               OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/ppj_fvg4_output"
               BUILD_OUTPUT="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product"
+              BUILD_INFO="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy"
 
               echo "Checking if BUILD_OUTPUT exists: $BUILD_OUTPUT"
               ls -lah "$(dirname "$BUILD_OUTPUT")"  # List parent directory for debugging
@@ -166,11 +167,19 @@ stages:
                   echo "Error: BUILD_OUTPUT directory does not exist."
                   exit 1
               fi
+              echo "Checking if BUILD_INFO exists: $BUILD_INFO"
+              ls -lah "$(dirname "$BUILD_INFO")"  # List parent directory for debugging
+
+              if [ ! -d "$BUILD_INFO" ]; then
+                  echo "Error: BUILD_INFO directory does not exist."
+                  exit 1
+              fi
 
               mkdir -p "$OUTPUT_DIR/img_packages"
               mkdir -p "$OUTPUT_DIR/xmodem_tools"
               cp -R "$BUILD_OUTPUT/img_packages"/* "$OUTPUT_DIR/img_packages"
               cp -R "$BUILD_OUTPUT/xmodem_tools"/* "$OUTPUT_DIR/xmodem_tools"
+              cp  "$BUILD_INFO/opt/version" "$OUTPUT_DIR/version.txt"
               mkdir -p "$OUTPUT_DIR/logs"
               cp -R "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/logs"/** "$OUTPUT_DIR/logs"
               cp "$(Build.ArtifactStagingDirectory)/ppj_fvg4/compiler_warning_boschadpter.log" "$OUTPUT_DIR/"
