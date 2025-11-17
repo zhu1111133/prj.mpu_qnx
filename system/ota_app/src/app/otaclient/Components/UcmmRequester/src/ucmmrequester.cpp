@@ -1012,7 +1012,8 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             // std::ignore = sleep(2);
             // need to set flag to distinguish StartUpdate/StartRevert/StartActivate phase as we do activate in Update mode now
             OtaPersistence::setStartUpdateFlag(m_paraRef.persistence, false);
-            OtaPersistence::setStartActivateFlag(m_paraRef.persistence, true);
+            //Disable the active flag
+            //OtaPersistence::setStartActivateFlag(m_paraRef.persistence, true);
 
             // For doip, the reboot action is triggered by tester, the tester send 11 01 when the Progress = 100 and Result is succeed.
             m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(100));
@@ -1027,6 +1028,7 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             if (shouldReboot) {
                 Log_Info(m_paraRef.log) << "reboot system for OTA";
                 getEvent().sendEvent(kNewSeqId, EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
+                system("reboot")
             }
             break;
         }
