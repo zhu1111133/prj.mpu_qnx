@@ -214,6 +214,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../index.html" class="md-nav__link">J6X MCU Guide</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -403,6 +410,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -520,14 +541,14 @@ int_sram_heap_c0<span class="w">    </span>:<span class="w"> </span><span class=
 <p>The 8K LOG region is planned as follows: the first 6K is used to store logs, 1K is used to store the index, and the remaining 1K is reserved for shell input commands. Therefore, this involves modifying code files related to logs and the shell.</p>
 <section id="log-code-modification">
 <h4 id="log-code-modification"><span class="section-number">1.9.2.3.1. </span>Log Code Modification<a class="headerlink" href="#log-code-modification" title="Link to this heading">¶</a></h4>
-<p>Modify the <cite>MCU_LOG_ADDR</cite> macro definition address in <cite>mcu/Service/Log/src/Prinf_Stdarg.c</cite> to the new address:</p>
+<p>Modify the <cite>MCU_LOG_ADDR</cite> macro definition address in <cite>mcu/Service/Log/Common/inc/Log_Acore.h</cite> to the new address:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#define MCU_LOG_ADDR (0x0CDD7400)</span>
 </pre></div>
 </div>
 </section>
 <section id="shell-code-modification">
 <h4 id="shell-code-modification"><span class="section-number">1.9.2.3.2. </span>Shell Code Modification<a class="headerlink" href="#shell-code-modification" title="Link to this heading">¶</a></h4>
-<p>Modify the following two macro definition addresses in <cite>mcu/Service/Shell/src/Shell_Por.c</cite>:</p>
+<p>Modify the following two macro definition addresses in <cite>mcu/Service/Shell/src/Shell_Port.c</cite>:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>//<span class="w"> </span>ACORE_COMMAND_WRITE_INDEX_REG<span class="w"> </span>is<span class="w"> </span>selected<span class="w"> </span>because<span class="w"> </span>the<span class="w"> </span>LOG<span class="w"> </span>space<span class="w"> </span>is<span class="w"> </span>0x1800
 //<span class="w"> </span>It<span class="w"> </span>uses<span class="w"> </span>MCU_LOG_ADDR+0x04<span class="w"> </span>as<span class="w"> </span>the<span class="w"> </span>data<span class="w"> </span><span class="k">for</span><span class="w"> </span>this<span class="w"> </span>macro
 <span class="c1">#define ACORE_COMMAND_WRITE_INDEX_REG (0x0CDD8C04)</span>
@@ -588,7 +609,7 @@ int_sram_heap_c0<span class="w">    </span>:<span class="w"> </span><span class=
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

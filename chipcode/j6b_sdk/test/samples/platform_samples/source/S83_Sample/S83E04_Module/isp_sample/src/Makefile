@@ -18,7 +18,7 @@ CFLAGS += -Wall $(DEFINES)
 CXXFLAGS += -Wall $(DEFINES)
 LDFLAGS := -L${SRC_PATH}/third_party/json/lib -L${OUTPUT_HBROOTFS_DIR}/usr/lib ${LDFLAGS}
 INCS := -I${OUTPUT_HBROOTFS_DIR}/../../../hbre/camsys/libvio/include/ $(INCS)
-LIBS += -lvio -lpthread -lalog -lhbmem
+LIBS += -lcam -lvpf -lvio -lpthread -lalog -lhbmem
 build: ${OBJECT}
 
 $(OBJECT): $(OBJS)

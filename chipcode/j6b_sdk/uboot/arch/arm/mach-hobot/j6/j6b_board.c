@@ -47,6 +47,7 @@ void show_boot_progress(int progress)
 {
 	if (progress == BOOTSTAGE_ID_ENTER_CLI_LOOP) {
 		acore_boot_monitor_wdt_reset();
+		(void)hb_clear_boot_trycnt();
 	}
 	return;
 }
@@ -153,6 +154,13 @@ static void board_env_setup(void)
 	env_set("fastboot.version", hb_get_version());
 	env_set_ulong("fastboot.lifecycle", hb_get_secure_lifecycle());
 //	hb_serial_set();
+#ifdef __QNX__
+#ifdef QTD_ENABLE
+	env_set_ulong("qtd_enable", hb_check_secure_flags());
+#else
+	env_set_ulong("qtd_enable", 0);
+#endif
+#endif
 	return;
 }
 

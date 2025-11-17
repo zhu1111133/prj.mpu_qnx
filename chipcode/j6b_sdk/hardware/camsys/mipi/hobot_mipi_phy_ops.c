@@ -453,7 +453,7 @@ void mipi_host_write_field(const void *regbase, enum mipi_csi_host_field_name fi
 	case ACC_MAX:
 		break;
 	default:
-		mipi_dbg(param, dev, "Set register base[0x%p] offset[0x%x] bit[%d:%d] val[0x%x]", iomem,
+		mipi_dbg(param, dev, "Set register base[0x%pK] offset[0x%x] bit[%d:%d] val[0x%x]", iomem,
 			   info->reg, info->offset, info->offset + info->length - 1u, field_value);
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason 18_4_violation
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -2326,7 +2326,7 @@ static int32_t mipi_phy_status_host_show_do(struct mipi_pdev_s *pdev,
 		if (phy->init_cnt > 0U) {
 			if (phy->real_port != phy->sub.port)
 				l += sprintf(&s[l], "%-15s: %u\n", "real_port", phy->real_port);
-			l += sprintf(&s[l], "%-15s: %u %s\n", "phy_mode", phy->phy_mode, (phy->phy_mode != (uint16_t)0) ? "dphy" : "cphy");
+			l += sprintf(&s[l], "%-15s: %u %s\n", "phy_mode", phy->phy_mode, (phy->phy_mode != (uint16_t)0) ? "cphy" : "dphy");
 			l += sprintf(&s[l], "%-15s: %u\n", "lane", phy->lane);
 			l += sprintf(&s[l], "%-15s: %u Mbps\n", "mipiclk", phy->mipiclk);
 			l += sprintf(&s[l], "%-15s: %u\n", "settle", phy->settle);

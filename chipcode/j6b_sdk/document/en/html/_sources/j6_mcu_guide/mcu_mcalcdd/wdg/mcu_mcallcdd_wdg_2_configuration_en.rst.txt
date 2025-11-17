@@ -1,8 +1,11 @@
 Configuration Description
 =====================================================================
-Wdg-Cfg_Sefines. h mainly includes macro switches for all functions.
+This chapter describes all configuration parameters related to the WDG module,
+including the AUTOSAR WDG module standard document requirements and the configuration options provided by the J6X chip characteristics.
 
-Wdg-Cfg. h, Wdgx_PBcfg. h, and Wdgx_PBcfg. c contain defined symbol names and contents.
+Wdg_Cfg_Defines.h mainly includes macro switches for all functions.
+
+Wdg_Cfg.h, Wdgx_PBcfg.h and Wdgx_PBcfg.c contain defined symbol names and contents.
 
 Configuration Concept
 ---------------------------------------------------------------------
@@ -89,7 +92,7 @@ The actual content is supplemented according to the EB configuration parameters 
 | **Module Name** | Wdg                  |     |     |
 +-----------------+----------------------+-----+-----+
 | **Module        | Configuration of the |     |     |
-| Description**   | Wdg(Watchdog driver) |     |     |
+| Description**   | WDG (Watchdog)       |     |     |
 |                 | module.              |     |     |
 +-----------------+----------------------+-----+-----+
 | **Post-Build    | TRUE                 |     |     |
@@ -124,7 +127,7 @@ The actual content is supplemented according to the EB configuration parameters 
 | WdgGeneral                  | 1                | All general parameters of the         |
 |                             |                  | watchdog driver are collected here.   |
 +-----------------------------+------------------+---------------------------------------+
-|                             | 1                | Container holding all Wdg specific    |
+|                             | 1                | Container holding all WDG specific    |
 | WdgPublishedInformation     |                  | published information parameters      |
 +-----------------------------+------------------+---------------------------------------+
 | WdgSettingsConfig           | 1                | Configuration items for the different |
@@ -647,7 +650,7 @@ Parameter: WdgEcucPartitionRef
 +------------------+--------------------------+-----+--------------+
 | **Name**         | WdgEcucPartitionRef      |     |              |
 +------------------+--------------------------+-----+--------------+
-| **Description**  | Maps the Wdg driver to                        |
+| **Description**  | Maps the WDG driver to                        |
 |                  | zero or one ECUC                              |
 |                  | partitions to make the                        |
 |                  | modules API available in                      |
@@ -737,14 +740,14 @@ Parameter: WdgEnableFlushByself
 | **Description**  | Decide whether to use                         |
 |                  | the timing time of the                        |
 |                  | Gpt module or the                             |
-|                  | timeout time of the Wdg                       |
+|                  | timeout time of the WDG                       |
 |                  | hardware itself as the                        |
 |                  | time for                                      |
 |                  | Wdg_SetTriggerCondition                       |
 |                  | flush.                                        |
 |                  |                                               |
 |                  | TRUE: Use the timeout                         |
-|                  | time of the Wdg hardware                      |
+|                  | time of the WDG hardware                      |
 |                  | to flush.                                     |
 |                  |                                               |
 |                  | FALSE: Use the timing                         |
@@ -786,7 +789,7 @@ Parameter: GptSourceClock
 +------------------+-----------------------+-----+---------------------+
 | **Description**  | The Gpt Source Clock                              |
 |                  | Frequency(kHz) used                               |
-|                  | for Wdg.                                          |
+|                  | for WDG.                                          |
 +------------------+-----------------------+-----+---------------------+
 | **Source**       | Horizon Robotics      |     |                     |
 |                  | specification         |     |                     |
@@ -821,13 +824,13 @@ Parameter: WdgEnableMonitorTask
 +------------------+--------------------------+-----+--------------+
 | **Name**         | WdgEnableMonitorTask     |     |              |
 +------------------+--------------------------+-----+--------------+
-| **Description**  | Decide whether Wdg                            |
+| **Description**  | Decide whether WDG                            |
 |                  | Monitor Task is enabled.                      |
 |                  |                                               |
-|                  | TRUE: Wdg Monitor Task                        |
+|                  | TRUE: WDG Monitor Task                        |
 |                  | is enabled.                                   |
 |                  |                                               |
-|                  | FALSE: Wdg Monitor Task                       |
+|                  | FALSE: WDG Monitor Task                       |
 |                  | is disabled.                                  |
 +------------------+--------------------------+-----+--------------+
 | **Source**       | Horizon Robotics         |     |              |
@@ -863,13 +866,13 @@ Parameter: WdgEnableDebugMode
 +------------------+--------------------------+-----+--------------+
 | **Name**         | WdgEnableDebugMode       |     |              |
 +------------------+--------------------------+-----+--------------+
-| **Description**  | Decide whether Wdg                            |
+| **Description**  | Decide whether WDG                            |
 |                  | Debug mode is enaled.                         |
 |                  |                                               |
-|                  | TRUE: Wdg Debug mdoe                          |
+|                  | TRUE: WDG Debug mdoe                          |
 |                  | is enabled.                                   |
 |                  |                                               |
-|                  | FALSE: Wdg Debug mode                         |
+|                  | FALSE: WDG Debug mode                         |
 |                  | is disabled.                                  |
 +------------------+--------------------------+-----+--------------+
 | **Source**       | Horizon Robotics         |     |              |
@@ -926,7 +929,7 @@ Parameter: WdgInstanceInitialTimeout
 |                  | condition to be                                        |
 |                  | initialized during Init                                |
 |                  | function for specific                                  |
-|                  | Wdg instacne. It shall be                              |
+|                  | WDG instacne. It shall be                              |
 |                  | not larger than                                        |
 |                  | WdgInstanceMaxTimeout.                                 |
 +------------------+----------------------------+-----+---------------------+
@@ -1010,7 +1013,7 @@ Parameter: WdgInstanceCallbackNotification
 |                  | enabled. Users can customize                                |
 |                  | the name and content of this                                |
 |                  | callback function, which will                               |
-|                  | be called when the Wdg triggers                             |
+|                  | be called when the WDG triggers                             |
 |                  | an interrupt for the first                                  |
 |                  | timeout.                                                    |
 +------------------+---------------------------------+-----+---------------------+
@@ -1092,15 +1095,15 @@ Parameter: WdgWindowMode
 +------------------+--------------------------+-----+--------------+
 | **Name**         | WdgWindowMode            |     |              |
 +------------------+--------------------------+-----+--------------+
-| **Description**  | Decide whether Wdg                            |
+| **Description**  | Decide whether WDG                            |
 |                  | hardware setting is                           |
 |                  | window mode or normal                         |
 |                  | mode.                                         |
 |                  |                                               |
-|                  | TRUE: Wdg hardware                            |
+|                  | TRUE: WDG hardware                            |
 |                  | setting is window mode.                       |
 |                  |                                               |
-|                  | FALSE: Wdg hardware                           |
+|                  | FALSE: WDG hardware                           |
 |                  | setting is normal mode.                       |
 +------------------+--------------------------+-----+--------------+
 | **Source**       | Horizon Robotics         |     |              |
@@ -1203,7 +1206,7 @@ Container: WdgSettingsSlow
 +------------------+----------------------------+-----+---------------------+
 | **Name**         | WdgTimeoutPeriod           |     |                     |
 +------------------+----------------------------+-----+---------------------+
-| **Description**  | Wdg hardware timeout                                   |
+| **Description**  | WDG hardware timeout                                   |
 |                  | period.                                                |
 +------------------+----------------------------+-----+---------------------+
 | **Source**       | Horizon Robotics           |     |                     |
@@ -1253,7 +1256,7 @@ Container: WdgSettingsFast
 +------------------+----------------------------+-----+---------------------+
 | **Name**         | WdgTimeoutPeriod           |     |                     |
 +------------------+----------------------------+-----+---------------------+
-| **Description**  | Wdg hardware timeout                                   |
+| **Description**  | WDG hardware timeout                                   |
 |                  | period.                                                |
 +------------------+----------------------------+-----+---------------------+
 | **Source**       | Horizon Robotics           |     |                     |

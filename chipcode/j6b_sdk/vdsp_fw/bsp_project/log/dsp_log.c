@@ -33,7 +33,7 @@ static uint8_t type_tab[] = {UINT8_C('E'), UINT8_C('W'), UINT8_C('I'), UINT8_C('
 
 static struct hb_vdsp_log_attr log_attr = {
 	.level = HB_LOG_LEVEL_DEFAULT,
-	.uart = { 1, -1, },
+	.uart = { 0, -1, },// default disabled vdsp_fw log to uart, ref: J6PSOLUTIO-1350
 	.shm = { 1, -1, },
 };
 

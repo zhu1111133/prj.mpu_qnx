@@ -53,6 +53,11 @@ ifeq ($(CBIND),)
 LDOPTS += -lcam -M
 endif
 LIBS += drvr cache smmu secpol slog2
+LIBS += fusa-driver
+
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../../basesys-common/include/
+EXTRA_LIBVPATH += $(PROJECT_ROOT)/../../../../../install/aarch64le/lib/
+EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../../osal/qnx/
 
 # static link LIBS+=fsshared gpt usbdi qcrypto
 

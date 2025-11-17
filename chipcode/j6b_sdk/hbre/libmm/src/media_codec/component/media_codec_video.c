@@ -4532,7 +4532,8 @@ Int32 mc_video_setup_videoenc_params(media_codec_context_t * ctx,
 
 		if ((extended_sequential ==  (int32_t)FORMAT_P10_16BIT_LSB)
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
-			|| (extended_sequential ==  (int32_t)FORMAT_P10_16BIT_MSB)
+			|| (enc_params->pix_fmt >= MC_PIXEL_FORMAT_NV12_Y10C8 &&
+		enc_params->pix_fmt <= MC_PIXEL_FORMAT_NV21_Y10C8_LSB)
 #endif
 		) {
 			config->source_endian = (int32_t)VDI_128BIT_LE_BYTE_SWAP;
@@ -4671,6 +4672,9 @@ Int32 mc_video_setup_videodec_params(media_codec_context_t * ctx,
 		(dec_params->pix_fmt == MC_PIXEL_FORMAT_NV12_Y10C8_LSB) ||
 		(dec_params->pix_fmt == MC_PIXEL_FORMAT_NV21_Y10C8_LSB)) {
 		config->low_light_enhance = TRUE;
+		//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+		config->nv21 ^= 1;
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 		config->wtlFormat = (dec_params->pix_fmt == MC_PIXEL_FORMAT_NV12_Y10C8 || dec_params->pix_fmt == MC_PIXEL_FORMAT_NV21_Y10C8)?
 				FORMAT_420_P10_16BIT_MSB:FORMAT_420_P10_16BIT_LSB;

@@ -12,7 +12,9 @@
 - 不允许多个task同时使用同一个JobId的Job进行Crypto运算。
 - 生成RSA密钥耗时可能会达到秒级，请合理安排任务调度。
 - 由于篇幅原因，其他限制见 :doc:`集成指导 <./mcu_mcallcdd_crypto_4_integration>` 的 :ref:`算法输入输出限制 <section-constraints>` 章节。
-- 驱动不支持Crypto_CertificateVerify, Crypto_CertificateParse, Crypto_RandomSeed功能。
+- 驱动实现Crypto_CertificateVerify, Crypto_CertificateParse, Crypto_RandomSeed的接口只会返回E_NOT_OK，不支持实际功能。
+- CRYPTO_MACVERIFY服务中，输入参数secondaryInputLength（用于传递MAC的长度）的单位是比特，而不是字节。比如：待传递的MAC长度为16字节，则secondaryInputLength参数应为128比特。
+
 
 依赖
 ---------------------------------------------------------------------
@@ -34,6 +36,13 @@
  * McalCdd/Crypto/src/Crypto.c
 
 
+* HSM log Files 
+
+ * Service/HsmLog/inc/HsmLog.h
+ * Service/HsmLog/src/HsmLog.c
+
+
+
 * Crypto Generated Files （以j6b_onebox_evm为例，根据具体板块类型确定目录）
 
  * Config/McalCdd/project_onebox_evm_6b/j6b_onebox_evm/output/include/Crypto_Cfg.h
@@ -42,8 +51,16 @@
 
 文件关系图
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+* Crypto关系图
+
 .. image:: media/file_struct.png
     :align: center
+
+* HSM log关系图
+
+.. image:: media/hsmlog_file_struct.png
+    :align: center
+
 
 描述
 ---------------------------------------------------------------------

@@ -11,8 +11,8 @@
 
     globaltime: globaltime {
 			compatible = "hobot,globaltime";
-			globaltime = <2>;   /* 0-systime, 1-phc, 2-rtc */
-			phc-index = <0>;    /* phc index */
+			globaltime = <1>;   /* 0-systime, 1-phc, 2-rtc */
+			phc-index = <1>;    /* phc index */
 			status = "okay";
 	};
 
@@ -36,16 +36,38 @@
 
 查看当前系统全局的timeline的配置：
 
+.. code::
+
+    cat /sys/devices/platform/soc/soc:globaltime/globaltime
+
 
 设置系统全局timeline的选项：
+
+.. code::
+
+    echo 0 >/sys/devices/platform/soc/soc:globaltime/globaltime
+    或
+    echo 1 >/sys/devices/platform/soc/soc:globaltime/globaltime
+    或
+    echo 2 >/sys/devices/platform/soc/soc:globaltime/globaltime
 
 
 3. 向应用层提供/sys接口用来设置或者获取当前选中的phc编号
 
 查看当前选中的phc编号：
 
+.. code::
+
+    cat /sys/devices/platform/soc/soc:globaltime/phcindex
+
 
 设置phc编号：
+
+.. code::
+
+    echo 0 >/sys/devices/platform/soc/soc:globaltime/phcindex
+    或
+    echo 1 >/sys/devices/platform/soc/soc:globaltime/phcindex
 
 
 注意，phcindex设置不要超过网卡实际数量。
@@ -59,4 +81,4 @@
     int32_t hobot_get_phc_index(uint32_t *phc_index);
 
 
-源码目录位于：hobot-drivers/global_time。
+源码目录位于：hardware/basesys-qnx/global_time。

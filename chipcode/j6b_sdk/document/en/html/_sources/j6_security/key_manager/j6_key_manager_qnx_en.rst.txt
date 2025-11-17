@@ -271,6 +271,7 @@ Keys described under "Other Occupied" are as follows:
     4. Note: Customers can decide whether to use the keys for the secure storage service based on their needs.
     5. Note: Slots 0-13 are fixed occupied slots. The host side uses slot=7 for IVT decryption.
 
+.. _flashkey_config:
 
 FlashKey Replacement Procedure
 ================================================================================================
@@ -295,3 +296,152 @@ The ``flash_key.pkg`` file will be generated under the ``j6/build_tools/hobot_to
 3. Replace the flash_key.pkg file:
 
 Replace the existing ``j6/hbbin/fpt/flash_key.pkg`` file with the newly generated ``flash_key.pkg``.
+
+Description of the key replacement steps for Secure Boot stage images
+========================================================================
+
+The Secure Boot process involves numerous images, each corresponding to encryption/decryption or signature verification keys. Below is a description of the key replacement methods categorized by the images involved in the Secure Boot process.
+
+.. _ivt_key_config:
+
+IVT
+-----
+The IVT uses a derived key from HCK—HCK4. The storage path for the HCK used to encrypt the IVT is ``{sdk_dir}/device/horizon/j6/secure_keys_files/hpack/keys/efusekey/efuse_hck.key``. For decrypting the IVT, the derived HCK key from the eFuse is used, which corresponds to the ``HCK Region`` field in the eFuse. For specific details, refer to :doc:`Introduction to the Provision Tool <../provision/j6_security_provision-tool_qnx>`.
+``{sdk_dir}/device/horizon/j6/secure_keys_files/hpack/keys/efusekey/efuse_hck.key`` The replacement method is as follows:
+
+.. code:: shell
+
+    cd device/horizon/j6
+    echo "e41d e384 0bd9 f973 244f 0b7b 535d 01c7" | xxd -r -p > secure_keys_files/hpack/keys/efusekey/efuse_hck.key
+
+efuse map file is ``{sdk_dir}/device/horizon/j6/secure_keys_files/efuse/j6p_efuse_keyregion.json`` , replace ``HCKRegion`` as follows: 
+
+.. code:: shell
+
+    ..
+    ],
+    "HCKRegion": [
+        {
+            "RegionName_Comment" : "Hck, type must be KeyRaw, keylen 16bytes",
+            "RegionType" : "KeyStr" ,
+            "KeyStr" : "0x84, 0xe3, 0x1d, 0xe4, 0x73, 0xf9, 0xd9, 0x0b, 0x7b, 0x0b, 0x4f, 0x24, 0xc7, 0x01, 0x5d, 0x53",
+            "Lock" : false
+        }
+    ]
+    ..
+
+
+HSCP
+----------
+
+Please refer to :ref:`IVT <ivt_key_config>` 。
+
+FPT
+------
+
+Please refer to :ref:`IVT <ivt_key_config>` 。
+
+.. _hsmfw_key_config:
+
+HSM_FW
+----------
+
+The HSM_FW uses the derived key from HCK—HCK6—when the lifecycle is less than OHP. The HCK replacement process refers to :ref:`IVT <ivt_key_config>`. During the OHP stage, the derived key from HRK—HRK2—is used. The storage path of the HRK file for packaging the image is ``{sdk_dir}/device/horizon/j6/secure_keys_files/hpack/keys/efusekey/efuse_hrk.key``. The corresponding ``HRK Region`` field in the eFuse also needs to be replaced. For specific details, refer to :doc:`Introduction to the Provision Tool <../provision/j6_security_provision-tool_qnx_en>`.
+``{sdk_dir}/device/horizon/j6/secure_keys_files/hpack/keys/efusekey/efuse_hrk.key`` The replacement method is as follows:
+
+.. code:: shell
+
+    cd device/horizon/j6
+    echo "f0b3 64d1 69fe 01a3 f0e4 388a 2af8 3cd9 65ef 17a0 b14a ab0e 2dd9 7018 d0eb 2e36" | xxd -r -p >  secure_keys_files/hpack/keys/efusekey/efuse_hrk.key
+
+efuse map file is ``{sdk_dir}/device/horizon/j6/secure_keys_files/efuse/efuse_keyregion.json`` , replace ``HRKRegion``  as follow:
+
+.. code:: shell
+
+    ..
+    ],
+    "HRKRegion": [
+        {
+            "RegionName_Comment" : "Hrk, type must be KeyRaw, keylen 32bytes",
+            "RegionType" : "KeyStr" ,
+            "KeyStr" : "0xd1, 0x64, 0xb3, 0xf0, 0xa3, 0x01, 0xfe, 0x69, 0x8a, 0x38, 0xe4, 0xf0, 0xd9, 0x3c, 0xf8, 0x2a, 0xa0, 0x17, 0xef, 0x65, 0x0e, 0xab, 0x4a, 0xb1, 0x18, 0x70, 0xd9, 0x2d, 0x36, 0x2e, 0xeb, 0xd0",
+            "Lock" : false
+        }
+    ]
+    ..
+
+
+
+.. _keyimage_key_config:
+
+keyimage
+-----------
+
+The keyimage uses a zero key when the lifecycle is less than OHP. During the OHP stage, the KTK is used. The corresponding key file for the keyimage is ``{sdk_dir}/device/horizon/j6/secure_keys_files/keyimage/header_keyimage_aes128_ohp.key``, and the KTK in the corresponding eFuse must also be replaced. For specific details, refer to :doc:`Introduction to the Provision Tool <../provision/j6_security_provision-tool_qnx_en>`.
+``{sdk_dir}/device/horizon/j6/secure_keys_files/keyimage/header_keyimage_aes128_ohp.key`` The replacement method is as follows:
+.. code:: shell
+
+    cd device/horizon/j6
+    echo "de846547430d3946ef6b336a7265acce" >  secure_keys_files/keyimage/header_keyimage_aes128_ohp.key
+
+efuse map file is ``{sdk_dir}/device/horizon/j6/secure_keys_files/efuse/efuse_keyregion.json`` , The replacement method is as follows:
+
+.. code:: shell
+
+    ..
+    {
+        "RegionName_Comment" : "KTK, type must be KeyRaw, keylen 32bytes" ,
+        "RegionNum" : 2,
+        "RegionType" : "KeyStr" ,
+        "KeyStr" : "0x47, 0x65, 0x84, 0xde, 0x46, 0x39, 0x0d, 0x43, 0x6a, 0x33, 0x6b, 0xef, 0xce, 0xac, 0x65, 0x72",
+        "Lock" : false
+    },
+    ..
+
+SBL
+--------------
+
+The key used for loading the SBL is the same as the key used for loading the keyimage. Please refer to :ref:`keyimage <keyimage_key_config>`.
+
+Signature of NOR image IA
+-------------------------------
+
+The SBL performs integrity verification when loading MCU, MCU_r, spl, and spl_r, using the key from the keyimage. The key used during packaging is located at ``{sdk_dir}/device/horizon/j6/secure_keys_files/ia_p256_private.pem``, and the corresponding key in the keyimage is at ``{sdk_dir}/device/horizon/j6/secure_keys_files/keyimage/ecc/EC_P256_for_host_secureboot_verity.pem``. When replacing, both keys must be replaced. The replacement method is as follows:
+
+.. code:: shell
+
+   cd {sdk_dir}/device/horizon/j6/
+   openssl ecparam -name prime256v1 -genkey -noout -out secure_keys_files/ia_p256_private.pem
+   cp secure_keys_files/ia_p256_private.pem secure_keys_files/keyimage/ecc/EC_P256_for_host_secureboot_verity.pem
+
+Signature verification key for block images
+-------------------------------------------------
+
+Block images refer to the images in eMMC partitions or UFS partitions that are not AVB partitions, including acore_cfg, bl31, optee, and uboot images. For key replacement, please refer to :ref:`Secure Boot Implementation <Secure boot implementation-1>`.
+
+Signature verification key for AVB images
+--------------------------------------------
+
+AVB images include vbmeta, boot, system, basesystem, etc. For key replacement, please refer to :ref:`Secure Boot Implementation <Secure boot implementation-2>`.
+
+Description of OTA key replacement steps
+==============================================
+
+OTA keys include the signature verification key for NOR images and the signature verification key for OTA full packages.
+
+Description of NOR image OTA signature verification key replacement
+-------------------------------------------------------------------------
+
+The public key used for NOR image OTA signature verification is stored in the flash_key partition of the FPT image. For replacing the private and public keys, please refer to :ref:`FlashKey Replacement Procedure<flashkey_config>`.
+
+Description of OTA full package signature verification key replacement
+---------------------------------------------------------------------------
+
+The OTA full package signing private key for Secure Boot boards is located at ``{sdk_dir}/device/horizon/j6/secure_keys_files/ota/private_key.pem``, and the public key is located at ``{sdk_dir}/device/horizon/j6/secure_keys_files/ota/public_key.pem``. The replacement method is as follows:
+
+.. code:: shell
+
+   cd {sdk_dir}/device/horizon/j6/
+   openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out secure_keys_files/ota/private_key.pem
+   openssl rsa -in secure_keys_files/ota/private_key.pem -pubout -out secure_keys_files/ota/public_key.pem
+

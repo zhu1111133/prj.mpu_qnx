@@ -3496,7 +3496,7 @@ reg_addr, char \*buffer, uint32_t size);
 
 - [IN] uint32_t subdev：指访问设备类型，目前支持sensor、外置isp、sensor内部eeprom或IMU，取值范围0到1。
 
-- [IN] uint32_t reg_addr：表示需要操作的寄存器地址，取值范围0到4294967295
+- [IN] uint32_t reg_addr：表示需要操作的寄存器地址，取值范围0到4294967295。
 
 - [IN] char \*buffer：写入的值。
 
@@ -3568,7 +3568,7 @@ reg_addr, char \*buffer, uint32_t size);
 
 - [IN] uint32_t subdev：指访问设备类型，目前支持sensor、外置isp、sensor内部eeprom或IMU，取值范围0到1。
 
-- [IN] uint32_t reg_addr：表示需要读取的寄存器地址，取值范围0到4294967295
+- [IN] uint32_t reg_addr：表示需要读取的寄存器地址，取值范围0到4294967295。
 
 - [OUT] char \*buffer：读取的值。
 

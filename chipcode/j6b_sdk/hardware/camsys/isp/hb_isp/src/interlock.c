@@ -34,6 +34,7 @@
  * @design
  */
 //coverity[HIS_LEVEL:SUPPRESS]
+ //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t inter_lock_flip(isp_hw_ctx_t *p_hw_ctx, uint32_t slot_id)
 {
 	isp_ctx_t *p_isp_ctx = (isp_ctx_t *)HB_NULL;
@@ -43,12 +44,25 @@ static int32_t inter_lock_flip(isp_hw_ctx_t *p_hw_ctx, uint32_t slot_id)
 	uint32_t buf1_status = ISP_BUFFER_STATUS_FILLED;
 	uint32_t buf0_idx, buf1_idx;
 
+	int32_t iterations = 4; //200us
+	uint8_t status;
+	struct vio_node *vnode;
+	struct vio_subdev *vdev;
+	struct vio_frame *vframe;
+	struct vio_framemgr *framemgr;
+	uint64_t flags = 0;
+	uint32_t ctx_id;
+	uint32_t isp_pipe;
+	int32_t ret;
+
 	p_isp_ctx = isp_drv_get_ctx(hw_id, slot_id);
 	if (p_isp_ctx == (isp_ctx_t *)HB_NULL) {
 		LOG(LOG_ERR, "[hw%d][slot%d]p_isp_ctx is %pK ", hw_id, slot_id, p_isp_ctx);
 		return HB_FAILURE;
 	}
+	p_isp_ctx->interlock_before_cnt++;
 
+	osal_mutex_lock(&p_isp_ctx->interlock_mutex);
 	if (slot_id < MODULE_MCFE_INPUT_PORT_MAX) {
 		(void)isp_drv_get_local_sensor_raw_buffer_status(p_hw_ctx->hw_id, slot_id, &buf0_status,
 								 &buf1_status, &buf0_idx, &buf1_idx);
@@ -56,6 +70,7 @@ static int32_t inter_lock_flip(isp_hw_ctx_t *p_hw_ctx, uint32_t slot_id)
 		if ((ISP_BUFFER_STATUS_FILLED != buf0_status) && (ISP_BUFFER_STATUS_FILLED != buf1_status)) {
 			LOG(LOG_ERR, "[hw%d][slot%d]buf0_status = %d, buf1_status = %d, buf0_idx = %d, buf1_idx = %d",
 				    hw_id, slot_id, buf0_status, buf1_status, buf0_idx, buf1_idx);
+			osal_mutex_unlock(&p_isp_ctx->interlock_mutex);
 			return HB_FAILURE;
 		}
 	}
@@ -74,8 +89,8 @@ static int32_t inter_lock_flip(isp_hw_ctx_t *p_hw_ctx, uint32_t slot_id)
 			available_data &= (uint16_t)(~BIT(slot_id));
 		}
 
-		LOG(LOG_NOTICE, "[hw%d][slot%d]trigger...new_available =%#x, ack =%#x, sched_stats = %#x", hw_id,
-		    slot_id, available_data, ack_data,
+		LOG(LOG_NOTICE, "[hw%d][slot%d][S%d]trigger...new_available =%#x, ack =%#x, sched_stats = %#x", hw_id,
+		    slot_id, p_isp_ctx->flow_id, available_data, ack_data,
 		    ISP_SCHED_STATUS_MASK & system_isp_read_32(phy_addr_isp(p_hw_ctx->hw_id) + ISP_SCHED_STATUS_ADDR));
 
 		#ifdef ISP_DEBUG
@@ -86,9 +101,53 @@ static int32_t inter_lock_flip(isp_hw_ctx_t *p_hw_ctx, uint32_t slot_id)
 	} else {
 		LOG(LOG_NOTICE, "[hw%d][slot%d]available_data =%#x, ack_data =%#x ", hw_id, slot_id,
 		    available_data, ack_data);
+		osal_mutex_unlock(&p_isp_ctx->interlock_mutex);
 		return MCFE_ERR_GENERAL;
 	}
 
+	if (slot_id >= MODULE_MCFE_INPUT_PORT_MAX) {
+		osal_mutex_unlock(&p_isp_ctx->interlock_mutex);
+		return MCFE_ERR_NONE;
+	}
+
+	while (iterations != 0) {
+		status = acamera_frontend_mcfe_slot_status_read(phy_addr_isp(hw_id), slot_id);
+		if(status != 3u) {
+			(void)isp_drv_get_local_sensor_raw_buffer_status(p_hw_ctx->hw_id, slot_id, &buf0_status,
+								 &buf1_status, &buf0_idx, &buf1_idx);
+			LOG(LOG_NOTICE, "[hw%d][slot%d][S%d]%s status=%d buf0(%u) buf1(%u)",
+					hw_id, slot_id, p_isp_ctx->flow_id, __func__, status, buf0_status, buf1_status);
+			break;
+		}
+		osal_udelay(50);
+		iterations--;
+	}
+	if (iterations == 0) {
+		LOG(LOG_WARNING, "[hw%d][slot%d][S%d]%s status=%d buf0(%d) buf1(%d)",
+					hw_id, slot_id, p_isp_ctx->flow_id, __func__, status, buf0_status, buf1_status);
+	}
+	osal_mutex_unlock(&p_isp_ctx->interlock_mutex);
+
+	isp_pipe = p_hw_ctx->hw_id * ISP_IP_SLOTS + slot_id;
+	ret = isp_get_ctx_id(isp_pipe, &ctx_id);
+	if (ret != HB_SUCCESS) {
+		LOG(LOG_ERR, "[hw%d][slot%d]get ctx failed", hw_id, slot_id);
+		return MCFE_ERR_GENERAL;
+	}
+	vnode = &p_hw_ctx->vnode[ctx_id];
+	vdev = vnode->ich_subdev[0];
+	framemgr = &vdev->framemgr;
+
+	vio_e_barrier_irqs(framemgr, flags);
+	vframe = peek_frame(framemgr, FS_REQUEST);
+	if (vframe == NULL) {
+		vio_x_barrier_irqr(framemgr, flags);
+		LOG(LOG_ERR, "[hw%d][slot%d]peek ich frame failed", p_hw_ctx->hw_id, slot_id);
+		return MCFE_ERR_GENERAL;
+	}
+	trans_frame(framemgr, vframe, FS_USED);
+	vio_x_barrier_irqr(framemgr, flags);
+	p_isp_ctx->interlock_after_cnt++;
 	return MCFE_ERR_NONE;
 }
 

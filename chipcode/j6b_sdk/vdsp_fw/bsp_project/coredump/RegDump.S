@@ -63,7 +63,11 @@ STRUCT_FIELD (long,4,RMCD_,LBEG)
 STRUCT_FIELD (long,4,RMCD_,LEND)
 #endif */
 #define RMCD_TOTALSIZE __aRMCD_Frame+32 /* 32 bytes for interrupted code's save areas under SP */
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define TEMP_REG DDR
+#else
 #define TEMP_REG MISC1
+#endif
 #if XCHAL_HAVE_XEA1
 # error "This code does not work with XEA1"
 #endif
@@ -85,7 +89,6 @@ __a_my_Stack: .space my_STACK_SIZE
 
  _RMCDump:
 
-#if !defined CONFIG_ARCH_HOBOT_SOC_SIGIB
 // Save a few registers so we can do some work:
 	abi_entry
 	wsr a2, TEMP_REG // save a2
@@ -208,6 +211,3 @@ __a_my_Stack: .space my_STACK_SIZE
     l32i a2, a2, RMCD_AR(2)
 
 	retw
-
-#endif
-

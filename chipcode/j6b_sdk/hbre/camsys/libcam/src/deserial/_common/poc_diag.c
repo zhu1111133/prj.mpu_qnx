@@ -179,7 +179,11 @@ int32_t max_poc_diag_init(deserial_info_t *deserial_info) {
     poc_bus = deserial_info->bus_num;
     rx = deserial_info->index;
 
-    if (poc_probe(poc_bus, poc_addr) != 0) return 0;
+    if (deserial_info->poc_bus == deserial_info->bus_num) {
+      if (poc_probe(poc_bus, poc_addr) != 0) return 0;
+    } else {
+      poc_bus = deserial_info->poc_bus;
+    }
 
     poc_info.enabled = true;
     poc_info.poc_id = rx;

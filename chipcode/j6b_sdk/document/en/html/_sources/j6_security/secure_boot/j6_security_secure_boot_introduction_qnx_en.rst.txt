@@ -104,13 +104,13 @@ During the third stage of boot, the key for decrypting the SBL is obtained from 
 
 -  Replace the key in the keyimage. Open the SBL key file in the keyimage generation tool and replace the key in the file.
 
-    Using the AES-GCM algorithm, the path to the SBL key file is: ``{sdk_dir}/build_tools/hobot_tools/keyimage_tools/sym/AES_256_for_sbl_in_keyimage.txt``
+    Using the AES-GCM algorithm, the path to the SBL key file is: ``{sdk_dir}/device/horizon/j6/secure_keys_files/keyimage/sym/AES_256_for_sbl_in_keyimage.txt``
 
 -  Replace the SBL packaging key in the build system. Open the SBL packaging key file and replace the key in the file.
 
     Using the AES-GCM algorithm, the packaging key file path for SBL is:
 
-    ``{sdk_dir}/build_tools/hobot_tools/keys/header_sbl_aes256.key``
+    ``{sdk_dir}/device/horizon/j6/secure_keys_files/sbl/header_sbl_aes256.key``
 
 -  Regenerate the keyimage.bin and copy it to the \ ``hbbin/keyimage``\ directory. For specific details, refer to :ref:`keyimage <keyimage>`.
 

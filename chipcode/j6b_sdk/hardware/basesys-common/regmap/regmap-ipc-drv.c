@@ -300,6 +300,11 @@ regmap_ipc_ops(void *context, enum regmap_ipc_ops_type ops, uint32_t offset,
 	entry->addr = (offset + per_dev_data->addr) | (uint32_t)ops;
 
 	osal_spin_lock(&core_data->lock);
+
+	if (g_remote_ok == 0) {
+		osal_pr_info("addr 0x%x sent.\n", entry->addr);
+	}
+
 	share_mem->config.active_idx = cpu_idx;
 
 	send_count = sram_readq(&share_mem->config.send_count);
@@ -565,7 +570,7 @@ regmap_ipc_gen_context(struct device *dev, uint32_t addr, uint32_t size)
 		return ERR_PTR(-EINVAL);
 	}
 
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS] ## violation reason SYSSW_V_10.8_01
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	per_dev_data = devm_kzalloc(dev, sizeof(*per_dev_data), OSAL_KMALLOC_KERNEL);
 	if (per_dev_data == NULL) {
@@ -997,7 +1002,7 @@ int regmap_ipc_probe(struct platform_device *pdev)
 	uint32_t cpu_id;
 	osal_spinlock_t *lock;
 
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS] ## violation reason SYSSW_V_10.8_01
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	core_data = devm_kzalloc(dev, sizeof(*core_data), OSAL_KMALLOC_KERNEL);
 	if (NULL == core_data) {
@@ -1076,8 +1081,13 @@ static int regmap_ipc_remove(struct platform_device *pdev)
 
 static int regmap_ipc_suspend(struct device *dev)
 {
+	struct regmap_ipc_core_data *core_data = g_core_data;
+
 	dev_info(dev, "suspend begin\n");
+
+	osal_spin_lock(&core_data->lock);
 	g_remote_ok = 0;
+	osal_spin_unlock(&core_data->lock);
 
 	return 0;
 }

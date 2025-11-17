@@ -684,7 +684,7 @@ static struct bpu_user *bpu_get_valid_user(
 	}
 
 	if (tmp_user->is_alive == 0u) {
-		bpu_dev_err(core, "bpu user now is not alive\n");
+		osal_pr_info("bpu%d user now is not alive\n", core->index);
 		return NULL;
 	}
 
@@ -1717,8 +1717,8 @@ static long bpu_ioctl(struct file *filp,
 	case BPU_GET_ID:
 		osal_mutex_lock(g_bpu_m_lock);
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
-		tmp_val = find_next_zero_bit((void *)g_bpu->id_bitmap, BPU_MAX_ID_NUM, 1);
-		if (tmp_val < 1u || tmp_val >= (u64)BPU_MAX_ID_NUM) {
+		tmp_val = find_next_zero_bit((void *)g_bpu->id_bitmap, BPU_MAX_ID_NUM - 1u, 1);
+		if (tmp_val < 1u || tmp_val >= (u64)BPU_MAX_ID_NUM - 1u) {
 			osal_mutex_unlock(g_bpu_m_lock);
 			bpu_pr_err("BPU: Can't get bpu global id\n");
 			return -EFAULT;
@@ -1748,7 +1748,7 @@ static long bpu_ioctl(struct file *filp,
 			return -EFAULT;
 		}
 		osal_mutex_lock(g_bpu_m_lock);
-		if (tmp_val < 1u || tmp_val >= (u64)BPU_MAX_ID_NUM) {
+		if (tmp_val < 1u || tmp_val >= (u64)BPU_MAX_ID_NUM - 1u) {
 			osal_mutex_unlock(g_bpu_m_lock);
 			bpu_pr_err("BPU: To put invalid bpu global id(%d)\n", tmp_val);
 			return -EFAULT;
@@ -3153,8 +3153,8 @@ int32_t bpu_ioctl_impl(struct bpu_user *tmp_user, uint32_t cmd, uint64_t arg)
 	case BPU_GET_ID:
 		osal_mutex_lock(g_bpu_m_lock);
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS] ## violation reason SYSSW_V_11.5_04
-		tmp_val = find_next_zero_bit((void *)g_bpu->id_bitmap, BPU_MAX_ID_NUM, 1);
-		if (tmp_val < 1u || tmp_val >= (u64)BPU_MAX_ID_NUM) {
+		tmp_val = find_next_zero_bit((void *)g_bpu->id_bitmap, BPU_MAX_ID_NUM - 1u, 1);
+		if (tmp_val < 1u || tmp_val >= (u64)BPU_MAX_ID_NUM - 1u) {
 			osal_mutex_unlock(g_bpu_m_lock);
 			bpu_pr_err("BPU: Can't get bpu global id\n");
 			return -EFAULT;
@@ -3184,7 +3184,7 @@ int32_t bpu_ioctl_impl(struct bpu_user *tmp_user, uint32_t cmd, uint64_t arg)
 			return -EFAULT;
 		}
 		osal_mutex_lock(g_bpu_m_lock);
-		if (tmp_val < 1u || tmp_val >= (u64)BPU_MAX_ID_NUM) {
+		if (tmp_val < 1u || tmp_val >= (u64)BPU_MAX_ID_NUM - 1u) {
 			osal_mutex_unlock(g_bpu_m_lock);
 			bpu_pr_err("BPU: To put invalid bpu global id(%d)\n", tmp_val);
 			return -EFAULT;

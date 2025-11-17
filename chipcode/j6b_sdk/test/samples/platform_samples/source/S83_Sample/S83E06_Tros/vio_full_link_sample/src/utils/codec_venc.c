@@ -546,7 +546,11 @@ void *codec_encoding(void *arg)
 	get_rc_params(context, &params->rc_params);
 
 	params->gop_params.decoding_refresh_type = 2;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	params->gop_params.gop_preset_idx = 9;
+#else
 	params->gop_params.gop_preset_idx = 2;
+#endif
 	params->rot_degree = MC_CCW_0;
 	params->mir_direction = MC_DIRECTION_NONE;
 	params->frame_cropping_flag = FALSE;

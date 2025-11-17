@@ -50,7 +50,7 @@ Wdg_ApiIdType
 |                  |                             |                                 |                            |
 | **Description:** |                             |                                 |                            |
 |                  |                             |                                 |                            |
-|                  | Wdg ApiId Enumeration       |                                 |                            |
+|                  | WDG ApiId Enumeration       |                                 |                            |
 +------------------+-----------------------------+---------------------------------+----------------------------+
 |                  | Wdg_Prv.h                   |                                 |                            |
 | **Available      |                             |                                 |                            |
@@ -86,7 +86,7 @@ Wdg_ErrIdType
 |                  |                             |                        |                            |
 | **Description:** |                             |                        |                            |
 |                  |                             |                        |                            |
-|                  | Wdg ErrId Enumeration       |                        |                            |
+|                  | WDG ErrId Enumeration       |                        |                            |
 +------------------+-----------------------------+------------------------+----------------------------+
 |                  | Wdg_Prv.h                   |                        |                            |
 | **Available      |                             |                        |                            |
@@ -113,7 +113,7 @@ Wdg_StateType
 |                  |                             |                        |                            |
 | **Description:** |                             |                        |                            |
 |                  |                             |                        |                            |
-|                  | Wdg State Enumeration       |                        |                            |
+|                  | WDG State Enumeration       |                        |                            |
 +------------------+-----------------------------+------------------------+----------------------------+
 |                  | Wdg_Prv.h                   |                        |                            |
 | **Available      |                             |                        |                            |
@@ -129,15 +129,15 @@ Wdg_ModeType
 | **Type:**        | Structure                   |                        |                            |
 +------------------+-----------------------------+------------------------+----------------------------+
 |                  |                             |                        | Timeout period of Gpt used |
-| **Element:**     | uint32                      | Wdg_GptPeriod          | by Wdg                     |
+| **Element:**     | uint32                      | Wdg_GptPeriod          | by WDG                     |
 +------------------+-----------------------------+------------------------+----------------------------+
-|                  |                             |                        | Pointer to Wdg Lld Config  |
+|                  |                             |                        | Pointer to WDG Lld Config  |
 |                  | const Wdg_Lld_ConfigType \* | Wdg_Lld_ConfigPtr      |                            |
 +------------------+-----------------------------+------------------------+----------------------------+
 |                  |                             |                        |                            |
 | **Description:** |                             |                        |                            |
 |                  |                             |                        |                            |
-|                  | Wdg Mode Structure          |                        |                            |
+|                  | WDG Mode Structure          |                        |                            |
 +------------------+-----------------------------+------------------------+----------------------------+
 |                  | Wdg_Prv.h                   |                        |                            |
 | **Available      |                             |                        |                            |
@@ -152,27 +152,27 @@ Wdg_ConfigType
 +------------------+-----------------------------+------------------------+----------------------------+
 | **Type:**        | Structure                   |                        |                            |
 +------------------+-----------------------------+------------------------+----------------------------+
-|                  |                             |                        | Wdg's instance id          |
+|                  |                             |                        | WDG's instance id          |
 | **Element:**     | Wdg_Lld_InstanceType        | Wdg_InstanceId         |                            |
 +------------------+-----------------------------+------------------------+----------------------------+
-|                  |                             |                        | Wdg's default mode setting |
+|                  |                             |                        | WDG's default mode setting |
 |                  | WdgIf_ModeType              | Wdg_DefaultModeSetting |                            |
 +------------------+-----------------------------+------------------------+----------------------------+
-|                  |                             |                        | Wdg Specific mode settings |
+|                  |                             |                        | WDG Specific mode settings |
 |                  | const                       | Wdg_ModeSettings       |                            |
 |                  | Wdg_ModeType                |                        |                            |
 |                  | \*const                     |                        |                            |
 +------------------+-----------------------------+------------------------+----------------------------+
-|                  |                             |                        | Channel of Gpt used by Wdg |
+|                  |                             |                        | Channel of Gpt used by WDG |
 |                  | Gpt_ChannelType             | Wdg_GptChannel         |                            |
 +------------------+-----------------------------+------------------------+----------------------------+
 |                  | uint32                      | Wdg_GptFreq            | Frequency of Gpt used by   |
-|                  |                             |                        | Wdg                        |
+|                  |                             |                        | WDG                        |
 +------------------+-----------------------------+------------------------+----------------------------+
 |                  |                             |                        |                            |
 | **Description:** |                             |                        |                            |
 |                  |                             |                        |                            |
-|                  | Wdg Configuration Structure |                        |                            |
+|                  | WDG Configuration Structure |                        |                            |
 +------------------+-----------------------------+------------------------+----------------------------+
 |                  | Wdg_Prv.h                   |                        |                            |
 | **Available      |                             |                        |                            |

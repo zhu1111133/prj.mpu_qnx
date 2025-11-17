@@ -156,6 +156,7 @@ static int32_t hobot_mipi_dev_mdev_get(int32_t port, struct mipi_mdev_s **pmdev)
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 static int32_t hobot_mipi_dev_ops_init(struct mipi_mdev_s *mdev, struct mipi_dev_cfg_s *cfg)
 {
 	struct mipi_ddev_s *ddev;
@@ -209,19 +210,41 @@ static int32_t hobot_mipi_dev_ops_init(struct mipi_mdev_s *mdev, struct mipi_dev
 	tx_cfg->lpclk_mode = 1U;
 
 	mipi_info(dev, "init begin\n");
-	mipi_info(dev, "%d lane %dx%d %dfps datatype 0x%02x\n",
-		tx_cfg->lanes, tx_cfg->width, tx_cfg->height,
-		tx_cfg->fps, tx_cfg->datatype);
 	mipi_info(dev, "dphy %dMbps/%dlane: bpp %d settle %d\n",
 		tx_cfg->mipiclk, tx_cfg->lanes,
 		tx_cfg->bpp, tx_cfg->settle);
-	mipi_info(dev, "linelenth: %d, framelenth: %d, ipi_lines: %d\n",
-		tx_cfg->linelenth, tx_cfg->framelenth,
-		tx_cfg->ipi_lines);
-	mipi_info(dev, "%d ipi vc %d,%d,%d,%d%s\n",
-		tx_cfg->channel_num, tx_cfg->channel_sel[0],
-		tx_cfg->channel_sel[1], tx_cfg->channel_sel[2],
-		tx_cfg->channel_sel[3], (tx_cfg->vpg != 0U) ? " vpg" :"");
+	if ((tx_cfg->ipi_lines > 0U) || (tx_cfg->vpg > 0U) || (cfg->idi_enable == 0U)) {
+		mipi_info(dev, "%d lane %dx%d %dfps datatype 0x%02x\n",
+			tx_cfg->lanes, tx_cfg->width, tx_cfg->height,
+			tx_cfg->fps, tx_cfg->datatype);
+		mipi_info(dev, "linelenth: %d, framelenth: %d, ipi_lines: %d\n",
+			tx_cfg->linelenth, tx_cfg->framelenth,
+			tx_cfg->ipi_lines);
+		mipi_info(dev, "%d ipi vc %d,%d,%d,%d%s\n",
+			tx_cfg->channel_num, tx_cfg->channel_sel[0],
+			tx_cfg->channel_sel[1], tx_cfg->channel_sel[2],
+			tx_cfg->channel_sel[3], (tx_cfg->vpg != 0U) ? " vpg" :"");
+	}
+	if (cfg->idi_enable != 0U){
+		mipi_info(dev, "idi bypass rx%d vc_mask 0x%x\n",
+			cfg->rx_select, cfg->vc_mask);
+		if (cfg->frameid_enable != 0U) {
+			for (i = 0; i < 4; i++) {
+				tx_cfg->frmid_val[i] = cfg->frameid_vc[i];
+			}
+			mipi_info(dev, "frame id enable %d,%d,%d,%d\n",
+				cfg->frameid_vc[0], cfg->frameid_vc[1],
+				cfg->frameid_vc[2], cfg->frameid_vc[3]);
+		}
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		tx_cfg->idi_enable = cfg->idi_enable;
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		tx_cfg->rx_select = cfg->rx_select;
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		tx_cfg->vc_mask = cfg->vc_mask;
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+		tx_cfg->frmid_enable = cfg->frameid_enable;
+	}
 	ret = priv->ops.init(mdev->port, priv->regs, NULL, tx_cfg);
 	if (ret < 0) {
 		mipi_err(dev, "csi tx init failed %d\n", ret);

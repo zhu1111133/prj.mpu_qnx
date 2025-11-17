@@ -49,7 +49,7 @@ static void aid_fault_callback(uint32_t hw_id, uint8_t slot_id, aid_fault_t faul
 	#if 0
 	LOG(LOG_NOTICE, "[hw%d]isp_fault = %d, name:%-64s", hw_id, fault, fault_status_to_str(fault));
 	#else
-	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason 10_3_violation
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS],	## violation reason SYSSW_V_10.3_01
 	ret = isp_stl_diag_report_fault(hw_id, (uint32_t)slot_id, fault, AID_MOD_INVALID);
 	if (ret != 0) {
 		LOG(LOG_ERR, "[hw%d]isp_stl_diag_report_fault fail ret = %d, fault = %d\n", hw_id, ret,

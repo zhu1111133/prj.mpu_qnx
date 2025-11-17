@@ -9,27 +9,34 @@ PC环境搭建
 串口/网口连接软件
 ~~~~~~~~~~~~~~~~~~~~
 
-与开发板连接的PC，需要配备有可以通过USB与开发板串口通讯，或通过网口以SSH协议与开发板通讯的软件。
+PC 需配备支持以下两种通讯方式的软件，以实现与开发板的连接：
 
-当使用Windows通过串口连接J6X
-EVM板时，需安装对应驱动，驱动下载链接：\ http://www.ftdichip.cn/Drivers/VCP.htm\ ，驱动安装后识别出的四个COM口，选择顺序从一开始，第三个COM口是acore，第四个COM口是mcu，串口波特率：921600。
+- 通过 USB 与开发板串口通讯；
+
+- 通过网口以 SSH 协议与开发板通讯。
+
+当使用Windows通过串口连接J6X Matrix板时，需要注意如下事项：
+
+1. 安装对应驱动，驱动下载链接：\ http://www.ftdichip.cn/Drivers/VCP.htm\。
+
+2. 驱动安装后识别出的四个COM口，选择顺序从一开始，第三个COM口是acore，第四个COM口是mcu。
+
+3. 串口波特率：921600。
 
 地平线烧写工具
 ~~~~~~~~~~~~~~~~~
 
-地平线烧写工具将用于给开发板上的核心板烧写系统。
+地平线烧写工具将用于给开发板上的核心板烧写系统。具体细节请参考 :doc:`镜像烧写工具使用 <./j6_dvb_user_image_burning/index>` 。
 
-具体细节请参考 :doc:`镜像烧写工具使用 <./j6_dvb_user_image_burning/index>` 。
-
-tftp服务器建立及文件传输
+TFTP服务器建立及文件传输
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Windows tftp服务器
+Windows TFTP服务器
 ^^^^^^^^^^^^^^^^^^^^^
 
 使用"tftp_win32"或任意Windows下的tftp服务器程序。
 
-Linux tftp服务器
+Linux TFTP服务器
 ^^^^^^^^^^^^^^^^^^^
 
 安装tftp程序，并创建目录。
@@ -68,7 +75,7 @@ Linux tftp服务器
 
 内核相关镜像放到/tftpboot目录。
 
-板端通过tftp下载
+板端通过TFTP下载
 ^^^^^^^^^^^^^^^^^^^
 
 Uboot内

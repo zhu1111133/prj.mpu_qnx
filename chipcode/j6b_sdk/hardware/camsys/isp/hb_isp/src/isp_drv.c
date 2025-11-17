@@ -746,7 +746,7 @@ int32_t isp_drv_set_tpg_mode(uint32_t hw_id, uint32_t slot_id)
 
 	acamera_isp_ctx_ptr = (acamera_isp_ctx_ptr_t)get_ctx_ptr(hw_id, slot_id);
 	isp_base = acamera_isp_ctx_ptr->settings.isp_base;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	priv = (sensor_private_t *)acamera_isp_ctx_ptr->fsmgr.sensor_fsm.drv_priv;
 	cfg = &priv->param;
 
@@ -1411,7 +1411,7 @@ int32_t isp_drv_get_local_sensor_raw_buffer_status(uint32_t hw_id, uint32_t slot
 	}
 
 	acamera_isp_ctx_ptr = (acamera_isp_ctx_ptr_t)get_ctx_ptr(hw_id, slot_id);
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	priv = (sensor_private_t *)acamera_isp_ctx_ptr->fsmgr.sensor_fsm.drv_priv;
 	cfg = &priv->param;
 
