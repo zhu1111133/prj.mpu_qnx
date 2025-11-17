@@ -1028,7 +1028,7 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             if (shouldReboot) {
                 Log_Info(m_paraRef.log) << "reboot system for OTA";
                 getEvent().sendEvent(kNewSeqId, EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
-                system("reboot")
+
             }
             break;
         }
