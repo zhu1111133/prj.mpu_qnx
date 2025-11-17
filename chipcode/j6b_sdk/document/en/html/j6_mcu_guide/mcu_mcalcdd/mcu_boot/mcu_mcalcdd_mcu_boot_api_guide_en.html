@@ -215,6 +215,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -358,7 +365,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC User Manual</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
       
     
     </li>
@@ -469,7 +476,11 @@
         </li>
         <li class="md-nav__item"><a href="#boot-slottype" class="md-nav__link">3.24.6.1.8. Boot_SlotType</a>
         </li>
-        <li class="md-nav__item"><a href="#loadimage-slotidtype" class="md-nav__link">3.24.6.1.9. LoadImage_SlotIdType</a>
+        <li class="md-nav__item"><a href="#boot-ivfinfotype" class="md-nav__link">3.24.6.1.9. Boot_IvfInfoType</a>
+        </li>
+        <li class="md-nav__item"><a href="#boot-ivfpartitionselecttype" class="md-nav__link">3.24.6.1.10. Boot_IvfPartitionSelectType</a>
+        </li>
+        <li class="md-nav__item"><a href="#loadimage-slotidtype" class="md-nav__link">3.24.6.1.11. LoadImage_SlotIdType</a>
         </li></ul>
             </nav>
         </li>
@@ -480,6 +491,8 @@
         <li class="md-nav__item"><a href="#loadimage-bootsetslot" class="md-nav__link">3.24.6.2.2. LoadImage_BootSetSlot</a>
         </li>
         <li class="md-nav__item"><a href="#common-getuid" class="md-nav__link">3.24.6.2.3. Common_GetUID</a>
+        </li>
+        <li class="md-nav__item"><a href="#loadimage-updateivf" class="md-nav__link">3.24.6.2.4. LoadImage_UpdateIVF</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -501,6 +514,13 @@
     
     
       <a href="mcu_mcalcdd_mcu_boot_gpio_en.html" class="md-nav__link">3.24.8. MCU Boot GPIO Operation Instructions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcalcdd_mcu_boot_hscp_en.html" class="md-nav__link">3.24.9. MCU Boot Configuration HSCP Description</a>
       
     
     </li></ul>
@@ -566,6 +586,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -600,7 +634,11 @@
         </li>
         <li class="md-nav__item"><a href="#boot-slottype" class="md-nav__link">3.24.6.1.8. Boot_SlotType</a>
         </li>
-        <li class="md-nav__item"><a href="#loadimage-slotidtype" class="md-nav__link">3.24.6.1.9. LoadImage_SlotIdType</a>
+        <li class="md-nav__item"><a href="#boot-ivfinfotype" class="md-nav__link">3.24.6.1.9. Boot_IvfInfoType</a>
+        </li>
+        <li class="md-nav__item"><a href="#boot-ivfpartitionselecttype" class="md-nav__link">3.24.6.1.10. Boot_IvfPartitionSelectType</a>
+        </li>
+        <li class="md-nav__item"><a href="#loadimage-slotidtype" class="md-nav__link">3.24.6.1.11. LoadImage_SlotIdType</a>
         </li></ul>
             </nav>
         </li>
@@ -611,6 +649,8 @@
         <li class="md-nav__item"><a href="#loadimage-bootsetslot" class="md-nav__link">3.24.6.2.2. LoadImage_BootSetSlot</a>
         </li>
         <li class="md-nav__item"><a href="#common-getuid" class="md-nav__link">3.24.6.2.3. Common_GetUID</a>
+        </li>
+        <li class="md-nav__item"><a href="#loadimage-updateivf" class="md-nav__link">3.24.6.2.4. LoadImage_UpdateIVF</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -805,8 +845,52 @@
 </tbody>
 </table>
 </section>
+<section id="boot-ivfinfotype">
+<h3 id="boot-ivfinfotype"><span class="section-number">3.24.6.1.9. </span>Boot_IvfInfoType<a class="headerlink" href="#boot-ivfinfotype" title="Link to this heading">¶</a></h3>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name:</strong></p></td>
+<td><p>Boot_IvfInfoType</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Type:</strong></p></td>
+<td><p>Struct</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Range:</strong></p></td>
+<td><p>Implementation specific</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description:</strong></p></td>
+<td><p>Boot Ivf Info type</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Available via:</strong></p></td>
+<td><p>Boot_Types.h</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="boot-ivfpartitionselecttype">
+<h3 id="boot-ivfpartitionselecttype"><span class="section-number">3.24.6.1.10. </span>Boot_IvfPartitionSelectType<a class="headerlink" href="#boot-ivfpartitionselecttype" title="Link to this heading">¶</a></h3>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Name:</strong></p></td>
+<td><p>Boot_IvfPartitionSelectType</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Type:</strong></p></td>
+<td><p>Enum</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Range:</strong></p></td>
+<td><p>Implementation specific</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Description:</strong></p></td>
+<td><p>Boot IVF partition selection type</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Available via:</strong></p></td>
+<td><p>Boot_Types.h</p></td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="loadimage-slotidtype">
-<h3 id="loadimage-slotidtype"><span class="section-number">3.24.6.1.9. </span>LoadImage_SlotIdType<a class="headerlink" href="#loadimage-slotidtype" title="Link to this heading">¶</a></h3>
+<h3 id="loadimage-slotidtype"><span class="section-number">3.24.6.1.11. </span>LoadImage_SlotIdType<a class="headerlink" href="#loadimage-slotidtype" title="Link to this heading">¶</a></h3>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Name:</strong></p></td>
@@ -980,6 +1064,67 @@ via</strong></p></td>
 </tbody>
 </table>
 </section>
+<section id="loadimage-updateivf">
+<span id="id1"></span><h3 id="loadimage-updateivf"><span class="section-number">3.24.6.2.4. </span>LoadImage_UpdateIVF<a class="headerlink" href="#loadimage-updateivf" title="Link to this heading">¶</a></h3>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Service
+Name</strong></p></td>
+<td><p>LoadImage_UpdateIVF</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Syntax</strong></p></td>
+<td><p>Std_ReturnType
+LoadImage_UpdateIVF
+(const Boot_IvfInfoType*
+NewIvfInfo,
+Boot_IvfPartitionSelectType
+IvfSelect);</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Parameters
+(in)</strong></p></td>
+<td><p>NewIvfInfo</p></td>
+<td><p>Pointer to new IVF data</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parameters
+(in)</strong></p></td>
+<td><p>IvfSelect</p></td>
+<td><p>IVF partition to update</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Parameters
+(inout)</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Parameters
+(out)</strong></p></td>
+<td><p>None</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Return
+value</strong></p></td>
+<td><p>Std_ReturnType</p></td>
+<td><p>E_OK: Update succeeded</p>
+<p>E_NOT_OK: Update failed</p>
+</td>
+</tr>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Update IVF data in the
+specified partition (This API
+uses Flash driver interfaces,
+concurrent Flash access must
+be avoided)</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Available
+via</strong></p></td>
+<td><p>LoadImage.h</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
 </section>
 </section>
 
@@ -1030,7 +1175,7 @@ via</strong></p></td>
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

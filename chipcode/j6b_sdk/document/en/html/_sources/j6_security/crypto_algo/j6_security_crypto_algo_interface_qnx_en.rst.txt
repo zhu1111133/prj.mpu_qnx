@@ -1,8 +1,7 @@
 This document mainly introduces the cryptographic algorithms used for cybersecurity in the J6X main domain, including the types of algorithms supported by J6X, usage methods, and sample code.
 
 The cryptographic algorithms in J6X are divided into three categories: those provided by the Arm Cryptographic Extension (hereinafter referred to as ARM-CE), those provided by the Hardware Security Module (hereinafter referred to as HSM), and those from the software algorithm library in OP-TEE.
-
-Among them, ARM-CE provides AES symmetric encryption/decryption and SHA2 hash algorithms within the OS. The HSM includes hsm crypto, which supports symmetric algorithms, hash algorithms, asymmetric algorithms, and key agreement algorithms using the hardware encryption/decryption engine. Users can call HSM algorithms using hsm crypto or libhb_crypto. The libhb_crypto supplements additional algorithm types, such as SM9 and ECIES. The software algorithm library in OP-TEE is libtomcrypt.
+Among them, ARM-CE provides AES symmetric encryption/decryption and SHA2 hash algorithms within the OS. The HSM includes hsm crypto, which supports symmetric algorithms, hash algorithms, asymmetric algorithms, and key agreement algorithms using the hardware encryption/decryption engine. Users can call HSM algorithms using hsm crypto or libhb_crypto. The libhb_crypto supplements additional algorithm types, such as ECIES. The software algorithm library in OP-TEE is libtomcrypt.
 
 Supported Algorithms
 ======================================================================================================
@@ -207,17 +206,6 @@ HSM
                     <td>Maximum signature length: 1KB</td>
                 </tr>
                 <tr>
-                    <td>SM9 encryption and decryption</td>
-                    <td>sm9-pke</td>
-                    <td>Maximum encryption length: 16 KB</td>
-                    <td rowspan="2">libhb_crypto</td>
-                </tr>
-                <tr>
-                    <td>SM9 signature and verification</td>
-                    <td>sm9-dsa</td>
-                    <td>Maximum signature length: 1KB</td>
-                </tr>
-                <tr>
                     <td rowspan="5">Key agreement algorithm</td>
                     <td>ECDH</td>
                     <td>ecdh-p256、ecdh-p384、ecdh-p521</td>
@@ -239,16 +227,9 @@ HSM
                     <td>sm2-kep</td>
                     <td>/</td>
                 </tr>
-                <tr>
-                    <td>SM9</td>
-                    <td>sm9-kep</td>
-                    <td>/</td>
-                    <td>libhb_crypto</td>
-                </tr>
             </table>
          </body>
      </html>
-
 
 OP-TEE
 ------------------------------------------------------------------------------------
@@ -539,8 +520,7 @@ J6X has an integrated HSM crypto module within the HSM, including SKE, HASH, PKE
 J6X offers three methods to call HSM encryption and decryption algorithms:
 
 The first method uses hsm crypto to perform encryption/decryption operations, supporting algorithms such as AES, SM4, HASH, HMAC, CMAC, CCM, GCM, RSA, ECDSA, etc.
-
-The second method is libhb_crypto, a dynamic library independently developed by Horizon. Users can use this library to call algorithms not supported by the openssl API, such as SM9 and ECIES.
+The second method is libhb_crypto, a dynamic library independently developed by Horizon. Users can use this library to call algorithms not supported by the openssl API, such as ECIES.
 
 The third method uses the hsm provider to perform encryption/decryption operations, supporting algorithms including AES, SM4, HASH, HMAC, CMAC, CCM, GCM, RSA, ECDSA, etc.
 
@@ -809,7 +789,7 @@ Data Structure
 libhb_crypto
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-For algorithms not supported by OpenSSL, we provide the libhb_crypto dynamic library, which supports algorithms including SM9, ECIES, GMAC, and TRNG. Users can call the external APIs in libhb_crypto to use these types of algorithms within the HSM.
+For algorithms not supported by OpenSSL, we provide the libhb_crypto dynamic library, which supports algorithms including ECIES, GMAC, and TRNG. Users can call the external APIs in libhb_crypto to use these types of algorithms within the HSM.
 
 The call flow is as follows:
 

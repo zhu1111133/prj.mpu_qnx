@@ -33,6 +33,8 @@
 #define IDU_VBLANKING_RATIO 	(0.8)
 #define IDU_BLANKING_H_RATIO 	(0.02)
 
+osal_static  char g_idu_json_dir[MAX_DISP_NUM][JSON_DIR_SIZE] = { 0 };//global json directory
+
 int32_t idu_vnode_parser_borad_configfile(char *cfg_file, disp_cfg_t *disp_cfg);
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
@@ -281,6 +283,31 @@ static uint32_t idu_get_json_value_default(const cJSON *node, const char *json_s
 	}
 
 	return (uint32_t)ret;
+}
+
+osal_static  void idu_store_cfg_directory(uint32_t id, const char *json_file)
+{
+	size_t length;
+	char *last_slash;
+
+	if (id >= MAX_DISP_NUM) {
+		vpf_err("invalid display id %d\n", id);
+		return ;
+	}
+
+	memset(g_idu_json_dir[id], 0, JSON_DIR_SIZE);
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
+	last_slash = strrchr(json_file, '/');
+	if (last_slash != NULL) {
+		length = strlen(json_file) - strlen(last_slash) + (size_t)1u;
+		if (length < (size_t)((uint64_t)JSON_DIR_SIZE - 1u)) {
+			memcpy(g_idu_json_dir[id], json_file, length);
+			g_idu_json_dir[id][length] = '\0';
+			vpf_dbg("cfg dir %s\n", g_idu_json_dir[id]);
+		} else {
+			vpf_warn("json file name strings are too long > %d\n", JSON_DIR_SIZE);
+		}
+	}
 }
 
 /**
@@ -756,8 +783,15 @@ static int32_t parse_output_cfg_output(const cJSON *outputcfg, disp_cfg_t *disp_
 	cJSON *board_node = NULL;
 	cJSON *tmp_node = NULL;
 	char board_file[MAX_BOARD_CFG_FILE_LENGTH] = "";
+	char board_json_path[JSON_DIR_SIZE] = { 0 };
+	char *board_json_name;
 	output_cfg_t *output_cfg = &disp_cfg->output_cfg;
 	int32_t ret = 0;
+
+	if (disp_cfg->disp_id >= MAX_DISP_NUM) {
+		vpf_err("invalid display id %d\n", disp_cfg->disp_id);
+		return -HB_DISP_FAILED;
+	}
 
 	output_cfg->enable = (uint16_t)vpf_get_json_value(outputcfg, "enable");
 	output_cfg->out_sel = (uint16_t)vpf_get_json_value(outputcfg, "output_mode");
@@ -812,11 +846,17 @@ static int32_t parse_output_cfg_output(const cJSON *outputcfg, disp_cfg_t *disp_
 		disp_cfg->board_info.type = (board_type_e)vpf_get_json_value(board_node, "board_type");
 		if (disp_cfg->board_info.type != NONE_BOARD) {
 			STRCPY_JSON_STRING(board_node, config, board_file);
-
-			vpf_dbg("parse board %d config: %s\n", disp_cfg->board_info.type, board_file);
-			ret = idu_vnode_parser_borad_configfile(board_file, disp_cfg);
+			if (board_file[0] != '/') {
+				memcpy(board_json_path, g_idu_json_dir[disp_cfg->disp_id], JSON_DIR_SIZE);
+				strncat(board_json_path, board_file, (size_t)JSON_DIR_SIZE - strlen(board_json_path));
+				board_json_name = board_json_path;
+			} else {
+				board_json_name = board_file;
+			}
+			vpf_log("parse board %d config: %s\n", disp_cfg->board_info.type, board_json_name);
+			ret = idu_vnode_parser_borad_configfile(board_json_name, disp_cfg);
 			if (ret) {
-				vpf_warn("failed to parse %s!\n", board_file);
+				vpf_warn("failed to parse %s!\n", board_json_name);
 				return ret;
 			}
 			board_info_binding(&disp_cfg->board_info, &disp_cfg->output_cfg.dsi_cfg);
@@ -1149,6 +1189,8 @@ int32_t idu_vnode_parser_configfile(char *cfg_file, disp_cfg_t *disp_cfg)
 		return -HB_DISP_PARSER_CFG_FILE_FAIL;
 	}
 
+	idu_store_cfg_directory(disp_cfg->disp_id, cfg_file);
+
 	ret = disp_parser_configfile_id(root, disp_cfg->disp_id, disp_cfg);
 	if (0 != ret) {
 		vpf_err("Parse config to disp_cfg filed.\n");
@@ -1356,6 +1398,8 @@ int32_t idu_node_parser_config(const void *root, disp_cfg_t *idu_cfg)
 	int32_t ret = 0;
 	uint32_t node_id = 0;
 	cJSON *cfg_file_node;
+	char idu_json_path[JSON_DIR_SIZE] = { 0 };
+	char *idu_json_name;
 	if ((NULL == root) || (NULL == idu_cfg)) {
 		vpf_err("root %p, cfg %p.\n", root, idu_cfg);
 		return -HB_DISP_FAILED;
@@ -1381,9 +1425,10 @@ int32_t idu_node_parser_config(const void *root, disp_cfg_t *idu_cfg)
 		vpf_err("Invalied idu config file\n");
 		return -HB_DISP_PARSER_CFG_FILE_FAIL;
 	}
-	vpf_log("idu config file %s\n", cfg_file_node->valuestring);
+	idu_json_name = vpf_combine_json_name(idu_json_path, cfg_file_node->valuestring);
+	vpf_log("idu%d config file %s\n", idu_cfg->disp_id, idu_json_name);
 
-	ret = idu_vnode_parser_configfile(cfg_file_node->valuestring, idu_cfg);
+	ret = idu_vnode_parser_configfile(idu_json_name, idu_cfg);
 	return ret;
 }
 

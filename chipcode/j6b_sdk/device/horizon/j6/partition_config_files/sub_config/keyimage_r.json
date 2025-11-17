@@ -7,7 +7,7 @@
 		"keys": ["${PART_MISC_ENC_MODE}"],
 		"fs_type": null,
 		"medium": "nor",
-		"load_addr": "0x0c800000",
+		"load_addr": "0x3FE00000",
 		"part_type": "PERMANENT",
 		"size": "32k"
 	}

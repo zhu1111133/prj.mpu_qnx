@@ -132,6 +132,23 @@ Memmap
 | ICU_STOP_SEC_VAR_INIT_UNSPECIFIED      |               |                         |
 +----------------------------------------+---------------+-------------------------+
 
+IRQ
+---------------------------------------------------------------------
+
+
+
++-----------------------+-----------+-------------------+
+|  **ISR Function**     |  **IRQ**  | **Description**   |
++-----------------------+-----------+-------------------+
+|   Gpio0_ExtIsr        |   55      |    Gpio Mode      |
++-----------------------+-----------+-------------------+
+|   Gpio1_ExtIsr        |   56      |    Gpio Mode      |
++-----------------------+-----------+-------------------+
+|   Gpio2_ExtIsr        |   171     |    Gpio Mode      |
++-----------------------+-----------+-------------------+
+|  Icu_Lld_Pwm0Isr      |   78      |    Pwm Mode       |
++-----------------------+-----------+-------------------+
+
 Multicore Support
 ---------------------------------------------------------------------
 
@@ -153,15 +170,8 @@ ICU Interrupt Core Binding Instructions
 
 The following figure illustrates an ICU interrupt core binding method based on the OS configuration tool, which customers can use as a reference:  
 
-Examples:
-
-* Core0 configures GPIO group 0 interrupt Gpio_Icu0ExtIsr, interrupt number: 68.
-
-* Core1 configures GPIO group 1 interrupt Gpio_Icu1ExtIsr, interrupt number: 69.
-
-* Core1 configures PWM interrupt Pwm_Generic0Isr, interrupt number: 111.
-
-* Core2 configures GPIO group 2 (AON domain) interrupt Gpio_Icu3ExtIsr, interrupt number: 361.
+.. image:: media_en/Icu_muticore1.png
+    :align: center
 
 ICU Multicore EB Configuration Method
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

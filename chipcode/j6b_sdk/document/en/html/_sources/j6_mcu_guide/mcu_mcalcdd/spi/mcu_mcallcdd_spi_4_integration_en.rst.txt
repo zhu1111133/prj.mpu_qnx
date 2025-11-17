@@ -101,13 +101,13 @@ SpiExternalDevice
 * SpiShiftClockIdleLevel: The initial level state of the SPI clock, CPOL (polarity)
 * SpiDataShiftEdge: The edge on which SPI shifts data, CPHA (phase)
 * SpiCsIdentifier: The CS used by SPI
-* SpiBaudrate: The baud rate used for SPI transmission
+* SpiBaudrate: SpiBaudrate: Configure the baud rate used for Spi transmission. The clock source is 200M, and the frequency division coefficient needs to be an even number, that is, 200M/baud rate needs to be an even number.
 * SpiHwUnit: The index number of the hardware SPI mapped
 * SpiEnableCs: Whether changes to the CS configuration can be made (IP does not support this), not focused on
 * SpiCsToggleEnable: After transmitting one frame, the CS pin is pulled high. Only TRAILING mode is supported and LEADING mode is not supported
 * SpiCsPolarity: The default initial level of SPI CS (IP does not support configuration), not focused on
 * SpiCsSelection: SPI CS selection (IP does not support configuration), not focused on
-* SpiTimeClk2Cs (0 -> 0.0001): The SPI CS interval (IP does not support configuration), not focused on
+* SpiTimeClk2Cs (0 -> 0.0001): Spi CS interval (IP does not support configuration), non-configurable, hardware fixed to 1.5 clock cycles.
 
 
 SpiChannel Page
@@ -265,6 +265,38 @@ Memmap
 |                                       | Variable      | End of above section.   |
 | SPI_STOP_SEC_VAR_INIT_UNSPECIFIED     |               |                         |
 +---------------------------------------+---------------+-------------------------+
+
+
+IRQ
+---------------------------------------------------------------------
+
+
+
++----------------------------------+-----------+-------------------+
+|        **ISR Function**          |  **IRQ**  | **Description**   |
++----------------------------------+-----------+-------------------+
+|       Spi_IrqHandler_0           |   119     |    Spi0 Irq       |
++----------------------------------+-----------+-------------------+
+|       Spi_IrqHandler_1           |   120     |    Spi1 Irq       |
++----------------------------------+-----------+-------------------+
+|       Dma_Lld_PdmaISRMask(xxx)   |   138     |   Pdma Core0 Irq  |
++----------------------------------+-----------+-------------------+
+|       Dma_Lld_PdmaISRMask(xxx)   |   139     |   Pdma Core1 Irq  |
++----------------------------------+-----------+-------------------+
+|       Dma_Lld_PdmaISRMask(xxx)   |   140     |   Pdma Core2 Irq  |
++----------------------------------+-----------+-------------------+
+|       Dma_Lld_PdmaISRMask(xxx)   |   141     |   Pdma Core3 Irq  |
++----------------------------------+-----------+-------------------+
+|       Dma_Lld_PdmaISRMask(xxx)   |   142     |   Pdma Core4 Irq  |
++----------------------------------+-----------+-------------------+
+
+
+Spi interrupt non-DMA mode: Only the Spi interrupt needs to be added.
+
+Spi interrupt DMA mode: Both the Spi interrupt and the Pdma interrupt need to be added.
+
+Dma_Lld_PdmaISRMask(xxx): Select the peripheral interrupt to be processed by setting different mask values.
+
 
 Multicore support
 ---------------------------------------------------------------------

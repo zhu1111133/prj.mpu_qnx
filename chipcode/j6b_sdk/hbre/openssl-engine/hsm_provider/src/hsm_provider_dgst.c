@@ -4,6 +4,23 @@
 
 #include "hsm_provider_dgst.h"
 
+#define DIGEST_LEN_28   28
+#define DIGEST_LEN_32   32
+#define DIGEST_LEN_48   48
+#define DIGEST_LEN_64   64
+
+#define DIGEST_LEN_SHA224       DIGEST_LEN_28
+#define DIGEST_LEN_SHA256       DIGEST_LEN_32
+#define DIGEST_LEN_SHA384       DIGEST_LEN_48
+#define DIGEST_LEN_SHA512       DIGEST_LEN_64
+
+#define DIGEST_LEN_SHA3_224     DIGEST_LEN_28
+#define DIGEST_LEN_SHA3_256     DIGEST_LEN_32
+#define DIGEST_LEN_SHA3_384     DIGEST_LEN_48
+#define DIGEST_LEN_SHA3_512     DIGEST_LEN_64
+
+#define DIGEST_LEN_SM3          DIGEST_LEN_32
+
 static OSSL_FUNC_digest_newctx_fn hsm_dgst_newctx;
 static OSSL_FUNC_digest_final_fn hsm_dgst_final;
 static OSSL_FUNC_digest_digest_fn hsm_dgst_digest;
@@ -48,6 +65,7 @@ static void *hsm_dgst_newctx(void *provctx)
  * @param[in] md: The nid of dgst
  * @param[in] mac: The value mac
  * @param[out] algo: The algo of dgst
+ * @param[out] algo: The algo of dgst len
  *
  * @retval 1: success* @retval others: fail
  *
@@ -59,39 +77,49 @@ static void *hsm_dgst_newctx(void *provctx)
  * @callergraph
  * @design
  */
-static int hsm_md_to_hash_type(int md, int mac, uint32_t *algo)
+static int hsm_md_to_hash_type(int md, int mac, uint32_t *algo, size_t *digest_len)
 {
 	uint32_t hsm_algo;
+	size_t dlen;
 
 	assert(algo != NULL);
 
 	switch (md) {
 		case NID_sha224:
 			hsm_algo = TA_ALGO_SHA224;
+			dlen = DIGEST_LEN_SHA224;
 			break;
 		case NID_sha256:
 			hsm_algo = TA_ALGO_SHA256;
+			dlen = DIGEST_LEN_SHA256;
 			break;
 		case NID_sha384:
 			hsm_algo = TA_ALGO_SHA384;
+			dlen = DIGEST_LEN_SHA384;
 			break;
 		case NID_sha512:
 			hsm_algo = TA_ALGO_SHA512;
+			dlen = DIGEST_LEN_SHA512;
 			break;
 		case NID_sha3_224:
 			hsm_algo = TA_ALGO_SHA3_224;
+			dlen = DIGEST_LEN_SHA3_224;
 			break;
 		case NID_sha3_256:
 			hsm_algo = TA_ALGO_SHA3_256;
+			dlen = DIGEST_LEN_SHA3_256;
 			break;
 		case NID_sha3_384:
 			hsm_algo = TA_ALGO_SHA3_384;
+			dlen = DIGEST_LEN_SHA3_384;
 			break;
 		case NID_sha3_512:
 			hsm_algo = TA_ALGO_SHA3_512;
+			dlen = DIGEST_LEN_SHA3_512;
 			break;
 		case NID_sm3:
 			hsm_algo = TA_ALGO_SM3;
+			dlen = DIGEST_LEN_SM3;
 			break;
 		default:
 			Log_Error("[%s:%d] unsupported dgst nid type %d\n", __func__, __LINE__, md);
@@ -99,6 +127,7 @@ static int hsm_md_to_hash_type(int md, int mac, uint32_t *algo)
 	}
 
 	*algo = hsm_algo;
+	*digest_len = dlen;
 
 	return 1;
 }
@@ -129,7 +158,7 @@ static int hsm_dgst_init(hb_hsm_dgst_ctx *actx, int sha_nid,const OSSL_PARAM par
 
 	memset(&md_config, 0, sizeof(hb_md_config));
 
-	if (hsm_md_to_hash_type(sha_nid, 0, &md_config.algo) == 0) {
+	if (hsm_md_to_hash_type(sha_nid, 0, &md_config.algo, &actx->digest_len) == 0) {
 		Log_Error("[%s:%d] convert md to hsm algo fail\n", __func__, __LINE__);
 		return 0;
 	}
@@ -304,7 +333,7 @@ static int hsm_dgst_final(void *vctx, unsigned char *out, size_t *outl,
     PROV_HSM_DGST_CTX *ctx = (PROV_HSM_DGST_CTX *)vctx;
 	actx = &ctx->actx;
 
-	out_len = 64;
+	out_len = actx->digest_len;
 
 	context = &actx->tee_ctx.context;
 	buf = actx->buf;

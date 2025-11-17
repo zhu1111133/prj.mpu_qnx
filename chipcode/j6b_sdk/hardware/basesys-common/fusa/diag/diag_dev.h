@@ -61,6 +61,8 @@ struct diag_hal_case {
 #define IOCS_GET_MODULE_ERR_INFO                _IOWR(FUSA_DEV_MAGIC, 0x60, int)
 #define IOCS_SEND_SWITCH                        _IOWR(FUSA_DEV_MAGIC, 0x44, int)
 #define IOCS_PRINT_SWITCH                       _IOWR(FUSA_DEV_MAGIC, 0x43, int)
+#define IOCS_DEBUG_SWITCH                       _IOWR(FUSA_DEV_MAGIC, 0x45, int)
+
 
 #define IOCS_SET_INJECT_FLAG                    _IOWR(FUSA_STL_MAGIC, 0x83, int)
 

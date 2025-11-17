@@ -2,6 +2,7 @@ menu "litemmu"
 
 config HB_PKG_LITEMMU
     depends on  HB_COMP_HARDWARE
+    select HB_PKG_LIBFUSA
     select HB_PKG_LIBREGMAP
     select HB_PKG_LIBMISCFS
     select HB_PKG_LIBGLOBALTIME

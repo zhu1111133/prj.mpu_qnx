@@ -4108,9 +4108,16 @@ static int32_t jpu_suspend(struct device *pdev) /* PRQA S 3673 */
 		return -EINVAL;
 	}
 	JPU_INFO_DEV(dev->device, "[+]jpu_suspend enter\n");
+	osal_spin_lock(&dev->jpu_spinlock);
+	if (dev->open_count > 0U) {
+		JPU_INFO_DEV(dev->device, "jpu_suspend fail, ref_count=%d\n", dev->open_count);
+		osal_spin_unlock(&dev->jpu_spinlock);
+		return -EBUSY;
+	}
+	osal_spin_unlock(&dev->jpu_spinlock);
+	osal_disable_irq(dev->irq);
 	JPU_INFO_DEV(dev->device, "[-]jpu_suspend leave\n");
 	return 0;
-
 }
 
 static int32_t jpu_resume(struct device *pdev) /* PRQA S 3673 */
@@ -4137,6 +4144,7 @@ static int32_t jpu_resume(struct device *pdev) /* PRQA S 3673 */
 		return -EINVAL;
 	}
 	JPU_INFO_DEV(dev->device, "[+]jpu_resume enter\n");
+	osal_enable_irq(dev->irq);
 	JPU_INFO_DEV(dev->device, "[-]jpu_resume leave\n");
 
 #if defined(CONFIG_HOBOT_FUSA_DIAG)

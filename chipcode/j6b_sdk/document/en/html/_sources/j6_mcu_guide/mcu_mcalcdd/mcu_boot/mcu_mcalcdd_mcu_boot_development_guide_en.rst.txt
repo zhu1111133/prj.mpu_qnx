@@ -158,6 +158,23 @@ ROM BootCount Description
 4. The ROM bootcount is only cleared to 0 when the system successfully enters the kernel. If a test case fails to enter the kernel normally, the MCU side must proactively call the `Bl_ClearBootCount` interface to clear the ROM bootcount to 0.
 
 
+
+IVF Update API Usage Instructions
+---------------------------------------
+
+For more information about the API, please refer to: :ref:`LoadImage_UpdateIVF <LoadImage_UpdateIVF>`。
+
+.. attention::
+
+	This interface will call the underlying Flash read and write interface during execution.
+	Before calling this function, ensure that the Flash module is correctly initialized. During execution, avoid concurrent execution with other Flash operations to prevent resource conflicts or data anomalies.
+
+API usage examples:
+
+To avoid concurrent execution of Flash operations, it is recommended to call this API in the **Core0_OsTask_BswBg_10ms** task.
+For specific usage, please refer to the `Boot_UpdateIVF_Test` function implementation, which is located in the following path: mcu/Service/Cmd_Utility/boot_cmd/src/BootIVF_cmd.c
+
+
 SBL Board-Level Customization Architecture
 -------------------------------------------------------------------------------------
 

@@ -16,32 +16,37 @@
 #include "vio_hw_common_api.h"
 
 #define CORE_BEGIN_BIT 1u
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 #define APB_BEGIN_BIT 4u
-#else
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
+#define APB_BEGIN_BIT 5u
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
 #define APB_BEGIN_BIT 5u
 #endif
 
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 #define LPWM_INUM		3u		/**< Instance number of lpwm */
-#else
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
 #define LPWM_INUM		4u		/**< Instance number of lpwm */
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define LPWM_INUM		1u		/**< Instance number of lpwm */
 #endif
+
 #define LPWM_RET_OK		0
 #define LPWM_STL_SNPRINTF_MAX	256u	/**< Max size to snprintf */
 
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIE
 #define LPWM_ERR_DCLS_CORE_0	168u
 #define LPWM_ERR_DCLS_CORE_1	169u
 #define LPWM_ERR_DCLS_CORE_2	170u
-#define LPWM_ERR_DCLS_CORE_3	0
+#define LPWM_ERR_DCLS_CORE_3	0u
 #define LPWM_ERR_DCLS_APB_0		171u
 #define LPWM_ERR_DCLS_APB_1		172u
 #define LPWM_ERR_DCLS_APB_2		173u
 #define LPWM_ERR_DCLS_APB_3		1u
 #define LPWM_ERR_DCLS_CORE_MAX LPWM_ERR_DCLS_CORE_2
 #define LPWM_ERR_DCLS_APB_MAX  LPWM_ERR_DCLS_APB_2
-#else
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIP
 #define LPWM_ERR_DCLS_CORE_0	159u
 #define LPWM_ERR_DCLS_CORE_1	160u
 #define LPWM_ERR_DCLS_CORE_2	161u
@@ -52,6 +57,17 @@
 #define LPWM_ERR_DCLS_APB_3		166u
 #define LPWM_ERR_DCLS_CORE_MAX LPWM_ERR_DCLS_CORE_3
 #define LPWM_ERR_DCLS_APB_MAX  LPWM_ERR_DCLS_APB_3
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define LPWM_ERR_DCLS_CORE_0	144u
+#define LPWM_ERR_DCLS_CORE_1	0u
+#define LPWM_ERR_DCLS_CORE_2	0u
+#define LPWM_ERR_DCLS_CORE_3	0u
+#define LPWM_ERR_DCLS_APB_0		145u
+#define LPWM_ERR_DCLS_APB_1		1u
+#define LPWM_ERR_DCLS_APB_2		1u
+#define LPWM_ERR_DCLS_APB_3		1u
+#define LPWM_ERR_DCLS_CORE_MAX LPWM_ERR_DCLS_CORE_0
+#define LPWM_ERR_DCLS_APB_MAX  LPWM_ERR_DCLS_APB_0
 #endif
 
 
@@ -94,6 +110,7 @@ struct lpwm_fusa {
 	uint32_t 		core_err_cnt;	/**< err cnt of lpwm core */
 	uint32_t 		apb_err_cnt;	/**< err cnt of lpwm apb */
 	struct regmap *map;
+	osal_sem_t selcheck_sem;
 };
 
 enum lpwm_stl_status {

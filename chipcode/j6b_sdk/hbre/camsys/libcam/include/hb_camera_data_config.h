@@ -219,6 +219,8 @@ typedef struct poc_config_s {
 	uint32_t gpio_level;	// GPIO操作状态，工作状态
 	uint32_t poc_map;	// poc与link的map关系
 	uint32_t power_delay;	// poc开关操作的delay时间
+	uint32_t bus_select;	// poc设备bus select
+	uint32_t poc_mode;	// poc内部自定义模式配置
 	uint32_t end_flag;	// end flag of config struct.
 } poc_config_t;
 

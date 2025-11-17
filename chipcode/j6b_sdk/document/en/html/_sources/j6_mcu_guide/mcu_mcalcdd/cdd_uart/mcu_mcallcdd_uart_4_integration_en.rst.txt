@@ -33,7 +33,7 @@ GeneralConfiguration
 * UART Development Error Detection: Enables error detection support.
 * Disable UART Runtime Error Detection: Disables runtime error detection.
 * Provide UART Versionlnfo Api: Specifies whether to provide the UART version API.
-* UART Callback Capability: Enables or disables callback functionality. 
+* UART Callback Capability: Enables or disables callback functionality.
 * UART Callback: Sets the name of the callback function.
 
 UartGlobalConfig
@@ -73,7 +73,11 @@ PublishedInformation Page
 
 Initialization and Scheduling
 ---------------------------------------------------------------------
-The initialization of general I/O pins is outside the scope of the UART driver and should be performed first by the PORT driver. Once the I/O initialization is complete, the UART driver can be used. The UART driver initialization function is `Uart_Init(…)`.
+The initialization of general I/O pins is outside the scope of the UART driver and should be performed first by the PORT driver.
+
+Once the I/O initialization is complete, the UART driver can be used.
+
+The UART driver initialization function is `Uart_Init()`.
 
 Timing Diagrams
 ---------------------------------------------------------------------
@@ -136,7 +140,7 @@ Memmap
 | UART_STOP_SEC_VAR_INIT_UNSPECIFIED     |               |                         |
 +----------------------------------------+---------------+-------------------------+
 
-.. _uart Multicore Support:
+.. _UART Multicore Support:
 
 Multicore Support
 ---------------------------------------------------------------------
@@ -144,13 +148,13 @@ Multicore Support
 Limitations
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The use of the UART module in multicore environments comes with the following restrictions: 
+The use of the UART module in multicore environments comes with the following restrictions:
 
 * The initialization function must be called only once, initializing all UART channels.
 * A single UART channel can only be used on one core and cannot span across multiple cores.
 * Different UART channels can be used independently on different cores.
-* When using UART asynchronous interfaces, the corresponding UART or DMA interrupts must be bound to a specific core. Refer to the section `Uart Interrupt Core Binding` for details.
-* Uart supports multi-core configuration under the AUTOSAR specification through the EcuC and Os modules of the EB tool.
+* When using UART asynchronous interfaces, the corresponding UART or DMA interrupts must be bound to a specific core. Refer to the section `UART Interrupt Core Binding` for details.
+* UART supports multi-core configuration under the AUTOSAR specification through the EcuC and Os modules of the EB tool.
 
 UART Interrupt Core Binding
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -160,35 +164,34 @@ The core binding methods for each are as follows: UART Asynchronous Interrupt Mo
 
 UART Asynchronous Interrupt Mode Core Binding
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In interrupt mode, the UART channel interrupts must be bound to a core in the OS configuration. For example: 
+In interrupt mode, the UART channel interrupts must be bound to a core in the OS configuration. For example:
 
+* If **Core0** uses **UART0**, bind `Uart0_Isr` to **Core0** in the OS configuration.
 * If **Core1** uses **UART1**, bind `Uart1_Isr` to **Core1** in the OS configuration.
-* If **Core2** uses **UART2**, bind `Uart2_Isr` to **Core2** in the OS configuration.
 
-Then, integrate the corresponding UART interrupt processing function into the UART interrupt entry function: 
+Then, integrate the corresponding UART interrupt processing function into the UART interrupt entry function:
 
 .. code:: c
+
+    ISR(Uart0_Isr)
+    {
+      UART_Lld_IRQHandler(0);
+    }
 
     ISR(Uart1_Isr)
     {
       UART_Lld_IRQHandler(1);
     }
 
-    ISR(Uart2_Isr)
-    {
-      UART_Lld_IRQHandler(2);
-    }
+At this point, the core binding for the UART asynchronous interrupt mode is complete.
 
-At this point, the core binding for the UART asynchronous interrupt mode is complete. 
-
-Note: In the reference project, **UART0** is by default used as the shell and log interface and does not use asynchronous mode for access, so no interrupt is bound to a specific core. If required, refer to the description above for integration.
-
+Note: In the reference project, **UART0** is default used by the shell and log so the interrupt is already bound to a specific Core0.
 
 UART Asynchronous DMA Mode Core Binding
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 In DMA mode, all UART channels are fixed to use `pdmach0`. Thus, `pdmach0_isr` only needs to be bound to any core.
 
-Additionally, integrate the DMA interrupt processing function into the `pdmach0` interrupt handler: 
+Additionally, integrate the DMA interrupt processing function into the `pdmach0` interrupt handler:
 
 
 .. code:: c
@@ -201,6 +204,22 @@ Additionally, integrate the DMA interrupt processing function into the `pdmach0`
 At this point, the core binding for the UART DMA interrupt mode is complete.
 
 
-Others
+Asynchronous Variable-Length Data Reception Notes.
 ---------------------------------------------------------------------
-None
+
+.. image:: media_en/Uart_AsyncDataReceive.png
+    :align: center
+
+Refer to Horizon sample code: mcu/samples/Uart_Async_Receive.
+
+1. Uart_AsyncDataReceive() enables the UART receive interrupt and waits for data input.
+
+2. After receiving a segment of data continuously on the Rx signal line, if no new data arrives within 4 bits of communication duration, a Timeout interrupt is triggered, then executing the callback function.
+
+3. To acquire data continuously and completely, the user must call Uart_AsyncDataReceive() again after the previous data reception ends and before the next segment of data arrives.
+
+4. It is recommended to directly call Uart_AsyncDataReceive() within the callback function. The user only needs to ensure that the time elapsed from the UART interrupt trigger to the end of the callback execution is shorter than the data frame interval.
+
+  Note: Since the execution occurs in an interrupt context, the system also expects the internal design of the callback function to consume as little time as possible.
+
+5. The parameter BufferSize of Uart_AsyncDataReceive must be larger than the data frame length, i.e., BufferSize > max(n, m). Otherwise, data loss may occur.

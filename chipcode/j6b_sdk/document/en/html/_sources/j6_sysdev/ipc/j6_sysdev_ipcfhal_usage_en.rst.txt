@@ -39,14 +39,14 @@ Device tree configuration information is as follows (for reference only):
 		/*******************instance-------num_chans--num_bufs--buf_size*******************/
 		ipc-ins =	<&ipc_instance0		8	8	0x2000>, #Acore & MCU, available for user configuration
 				<&ipc_instance1		8	8	0x1000>, #Acore & MCU, available for user configuration
-				<&ipc_instance2		2	8	0x800>, #Acore & MCU, available for user configuration
+				<&ipc_instance2		8	8	0x1000>, #Acore & MCU, available for user configuration
 				<&ipc_instance3		8	8	0x1000>, #Acore & MCU, available for user configuration
 				<&ipc_instance4		8	8	0x1000>, #Acore & MCU, available for user configuration
 				<&ipc_instance5		8	8	0x1000>, #Acore & MCU, available for user configuration
 				<&ipc_instance6		8	8	0x1000>, #Acore & MCU, available for user configuration
 				<&ipc_instance7		8	8	0x1000>, #Acore & MCU, available for user configuration
 				<&ipc_instance8		8	8	0x1000>, #Acore & MCU, available for user configuration
-				<&ipc_instance9		2	5	0x400>, #Acore & MCU, available for user configuration
+				<&ipc_instance9		8	8	0x1000>, #Acore & MCU, available for user configuration
 				<&ipc_instance10	1	5	0x200>, #Acore & MCU, available for user configuration
 				<&ipc_instance22	8	8	0x1000>, #Acore & VDSP, not open to customers
 				<&ipc_instance23	8	8	0x1000>, #Acore & VDSP, not open to customers

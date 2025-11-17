@@ -42,7 +42,7 @@ int sample_alloc_com_buf()
 	hb_mem_common_buf_t com_buf = {0, };
 
 	printf("=================================================\n");
-	printf("Ready to sample_alloc_com_buf\n");
+	printf("Ready to %s\n", __func__);
 
 	ret = hb_mem_module_open();
 	if (ret != 0) {
@@ -73,7 +73,7 @@ int sample_alloc_com_buf()
 		return ret;
 	}
 
-	printf("sample_alloc_com_buf done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
 	return 0;
@@ -91,7 +91,7 @@ int sample_alloc_com_buf_with_cache()
 	hb_mem_common_buf_t info = {0, };
 
 	printf("=================================================\n");
-	printf("Ready to sample_alloc_com_buf_with_cache\n");
+	printf("Ready to %s\n", __func__);
 
 	ret = hb_mem_module_open();
 	if (ret != 0) {
@@ -174,7 +174,7 @@ int sample_alloc_com_buf_with_cache()
 	}
 
 	hb_mem_module_close();
-	printf("sample_alloc_com_buf_with_cache done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
 	return 0;
@@ -190,7 +190,7 @@ int sample_alloc_com_buf_with_heapmask()
 	hb_mem_common_buf_t com_buf = {0, };
 
 	printf("=================================================\n");
-	printf("Ready to sample_alloc_com_buf_with_heapmask\n");
+	printf("Ready to %s\n", __func__);
 
 	ret = hb_mem_module_open();
 	if (ret != 0) {
@@ -223,7 +223,7 @@ int sample_alloc_com_buf_with_heapmask()
 		printf("hb_mem_module_close failed\n");
 		return ret;
 	}
-	printf("sample_alloc_com_buf_with_heapmask done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
 	return 0;
@@ -238,7 +238,7 @@ int sample_alloc_graph_buf()
 	hb_mem_graphic_buf_t info = {0, };
 
 	printf("=================================================\n");
-	printf("Ready to sample_alloc_graph_buf\n");
+	printf("Ready to %s\n", __func__);
 
 	// open module
 	ret = hb_mem_module_open();
@@ -276,7 +276,7 @@ int sample_alloc_graph_buf()
 		printf("hb_mem_module_close failed\n");
 		return ret;
 	}
-	printf("sample_alloc_graph_buf done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
 	return 0;
@@ -292,7 +292,7 @@ int sample_alloc_graph_buf_with_heapmask()
 	hb_mem_graphic_buf_t info = {0, };
 
 	printf("=================================================\n");
-	printf("Ready to sample_alloc_graph_buf_with_heapmask\n");
+	printf("Ready to %s\n", __func__);
 
 	ret = hb_mem_module_open();
 	if (ret != 0) {
@@ -331,7 +331,7 @@ int sample_alloc_graph_buf_with_heapmask()
 		return ret;
 	}
 
-	printf("sample_alloc_graph_buf_with_heapmask done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
 	return ret;
@@ -351,7 +351,7 @@ int sample_alloc_graph_buf_group()
 	int32_t ret = 0, i;
 
 	printf("=================================================\n");
-	printf("Ready to sample_alloc_graph_buf_with_heapmask\n");
+	printf("Ready to %s\n", __func__);
 
 	// open module
 	hb_mem_module_open();
@@ -383,7 +383,7 @@ int sample_alloc_graph_buf_group()
 	}
 
 	hb_mem_module_close();
-	printf("sample_alloc_graph_buf_group done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
 	return ret;
@@ -403,7 +403,7 @@ int sample_alloc_graph_buf_group_heapmask()
 	int32_t ret = 0, i, j;
 
 	printf("=================================================\n");
-	printf("Ready to sample_alloc_graph_buf_group_heapmask\n");
+	printf("Ready to %s\n", __func__);
 
 	// open module
 	hb_mem_module_open();
@@ -422,6 +422,7 @@ int sample_alloc_graph_buf_group_heapmask()
 	for (i = 0; i < MAX_HEAP_NUM; i++) {
 		for (j = 0; j < HB_MEM_MAXIMUM_GRAPH_BUF; j++) {
 			if (bitmap & (1u << j)) {
+				flags[j] = HB_MEM_USAGE_CPU_READ_OFTEN | HB_MEM_USAGE_CPU_WRITE_OFTEN;
 				flags[j] = flags[j] | avail_heap_flag[i];
 			}
 		}
@@ -440,7 +441,7 @@ int sample_alloc_graph_buf_group_heapmask()
 			return ret;
 		}
 	}
-	printf("sample_alloc_graph_buf_group_heapmask done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
 	hb_mem_module_close();
@@ -460,7 +461,7 @@ int sample_change_com_graph_buf()
 	int32_t ret = 0;
 
 	printf("=================================================\n");
-	printf("Ready to sample_alloc_graph_buf_group_heapmask\n");
+	printf("Ready to %s\n", __func__);
 
 	// open module
 	hb_mem_module_open();
@@ -547,7 +548,7 @@ int sample_change_com_graph_buf()
 	}
 	hb_mem_module_close();
 
-	printf("sample_alloc_graph_buf_group_heapmask done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
 	return ret;
@@ -561,7 +562,7 @@ int sample_com_buf_user_consume_cnt()
 	hb_mem_common_buf_t com_buf = {0, };
 
 	printf("=================================================\n");
-	printf("Ready to sample_com_buf_user_consume_cnt\n");
+	printf("Ready to %s\n", __func__);
 
 	ret = hb_mem_module_open();
 	if (ret != 0) {
@@ -622,7 +623,7 @@ int sample_com_buf_user_consume_cnt()
 		return ret;
 	}
 
-	printf("sample_com_buf_user_consume_cnt done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
 	return 0;
@@ -637,7 +638,7 @@ int sample_graph_buf_user_consume_cnt()
 	hb_mem_graphic_buf_t info = {0, };
 
 	printf("=================================================\n");
-	printf("Ready to sample_graph_buf_user_consume_cnt\n");
+	printf("Ready to %s\n", __func__);
 
 	// open module
 	ret = hb_mem_module_open();
@@ -705,7 +706,7 @@ int sample_graph_buf_user_consume_cnt()
 		printf("hb_mem_module_close failed\n");
 		return ret;
 	}
-	printf("sample_graph_buf_user_consume_cnt done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 
 	return 0;

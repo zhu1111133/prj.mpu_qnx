@@ -21,7 +21,7 @@ extern "C" {
 #elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIE)
 #define ISP_ECC_MASK_OFFSET (0)
 #elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
-#define ISP_ECC_MASK_OFFSET (0)
+#define ISP_ECC_MASK_OFFSET (4)
 #endif
 
 /**
@@ -84,8 +84,14 @@ extern "C" {
 #define ISP_FCHM_ERR_CODE_SCALER_RAW_MISSION  (76u) /*76*/
 #define ISP_FCHM_ERR_CODE_SCALER_RGB_MISSION  (77u) /*77*/
 #define ISP_FCHM_ERR_CODE_CNR_MISSION         (78u) /*78*/
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 #define ISP_FCHM_ERR_CODE_FAULT               (79u) /*79 revered, excluse injection and selftest, isp hardware ip*/
 #define ISP_FCHM_ERR_CODE_AXI_CHK             (80u) /*80*/
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#define ISP_FCHM_ERR_CODE_WARP_MISSION        (79u)
+#define ISP_FCHM_ERR_CODE_FAULT               (80u) /*80 revered, excluse injection and selftest, isp hardware ip*/
+#define ISP_FCHM_ERR_CODE_AXI_CHK             (81u) /*81*/
+#endif
 
 
 #define ISP_SELFTEST_WAIT_MS (100)
@@ -274,7 +280,7 @@ typedef struct tag_isp_stl_ecc_s { /*PRQA S ALL*/
 	uint32_t isp_fusa_ctrl_11; /*0x130*/
 	uint32_t isp_fusa_ctrl_12; /*0x134*/
 	uint32_t isp_fusa_ctrl_13; /*0x138*/
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	uint32_t isp_fusa_ctrl_14; /*0x13c, below will be add offset 4 byte*/
 #endif
 	isp_mission_int_mask0_u isp_mission_int_mask0; /*0x13c*/

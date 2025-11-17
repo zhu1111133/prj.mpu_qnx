@@ -28,11 +28,16 @@
 #define IPC1_BASE		0x23E50000
 #define IPC1_SIZE		ULL(0x1000)
 
-#define TEE_LOG_START   (0xA2DF8000)
+#define TEE_LOG_START   (0xA5DF8000)
 #define TEE_LOG_SIZE    (0x8000)		//32k
 
 #define DRAM_BASE		0x80000000UL
 #define DRAM_SIZE		(ULL(0x20) * SZ_1G)
+
+#define APB_REG_DEBUG_CTRL  (0x2320001c)
+
+#define HSM_LOG_BUF_BASE		0x0CDFE000UL ///< need reserved in kernel dtb
+#define HSM_LOG_BUF_SIZE		0x2000U
 
 #elif defined(PLATFORM_FLAVOR_j6e)
 
@@ -51,7 +56,7 @@
 #define MCU_BASE	0x23E00000
 #define MCU_SIZE	(0x1000U)
 
-#define TEE_LOG_START   (0xA2DF8000)
+#define TEE_LOG_START   (0xA5DF8000)
 #define TEE_LOG_SIZE    (0x8000)		//32k
 
 #define DRAM_BASE		0x80000000UL
@@ -59,6 +64,11 @@
 
 #define KEY_SRAM_BASE		0x0CDFC000 //no use
 #define KEY_SRAM_SIZE		0x2000     //no use
+
+#define APB_REG_DEBUG_CTRL  (0x2320001c)
+
+#define HSM_LOG_BUF_BASE		0x0CDFE000UL ///< need reserved in kernel dtb
+#define HSM_LOG_BUF_SIZE		0x2000U
 
 #elif defined(PLATFORM_FLAVOR_j6b)
 
@@ -83,6 +93,11 @@
 
 #define KEY_SRAM_BASE		0x0CDFC000 //no use
 #define KEY_SRAM_SIZE		0x2000     //no use
+
+#define APB_REG_DEBUG_CTRL  (0x2014001c)
+
+#define HSM_LOG_BUF_BASE		0x3FFF5000UL ///< need reserved in kernel dtb
+#define HSM_LOG_BUF_SIZE		0x1000U
 
 #else
 #error "Unknown platform flavor"

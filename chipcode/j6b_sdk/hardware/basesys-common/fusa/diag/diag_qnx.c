@@ -216,8 +216,6 @@ static int32_t diag_ipc_open(struct inode *inode_t, struct file *file_t)
         //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3.03
         IOFUNC_NOTIFY_INIT(stl_callback->notify);
         osal_list_head_init(&stl_callback->ops_info_list);
-        osal_waitqueue_init(&stl_poll);
-        osal_spin_init(&spin_ops_info_list);
         file_t->private_data = file_data;
     }
     return 0;
@@ -826,6 +824,9 @@ static int32_t diag_qnx_probe(struct platform_device *pdev)
 int32_t diag_qnx_init(void)
 {
     struct platform_device *pdev = NULL;
+
+    osal_waitqueue_init(&stl_poll);
+    osal_spin_init(&spin_ops_info_list);
 
     pdev = qnx_drv_register_device(NULL, "hobot,diag", diag_qnx_probe);
     if (pdev != NULL) {

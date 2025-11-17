@@ -46,7 +46,7 @@
   
   
   
-    <title>6.1. J6X Efuse 整体介绍</title>
+    <title>8.1. J6X Efuse 整体介绍</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
@@ -65,8 +65,8 @@
     <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="7. Lifecycle介绍" href="../lifecycle/index.html" />
-    <link rel="prev" title="6. Efuse介绍" href="index.html" />
+    <link rel="next" title="9. provision_tool使用说明" href="../provision/index.html" />
+    <link rel="prev" title="8. Efuse介绍" href="index.html" />
   
    
 
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 6.1. J6X Efuse 整体介绍 </span>
+          <span class="md-header-nav__topic"> 8.1. J6X Efuse 整体介绍 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -162,7 +162,7 @@
             
             <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
           <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X信息安全指导手册</a></li>
-          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">6. </span>Efuse介绍</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">8. </span>Efuse介绍</a></li>
       </ul>
     </div>
   </nav>
@@ -215,6 +215,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
       
     
@@ -255,71 +262,85 @@
     <li class="md-nav__item">
     
     
-      <a href="../crypto_algo/index.html" class="md-nav__link">4. 密码学算法</a>
+      <a href="../fbe/index.html" class="md-nav__link">4. FBE文件加密</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../secure_boot/index.html" class="md-nav__link">5. 安全启动</a>
+      <a href="../crypto_algo/index.html" class="md-nav__link">5. 密码学算法</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="index.html" class="md-nav__link">6. Efuse介绍</a>
+      <a href="../Security_Policies/index.html" class="md-nav__link">6. Security Policy</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_boot/index.html" class="md-nav__link">7. 安全启动</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">8. Efuse介绍</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 6.1. J6X Efuse 整体介绍 </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 8.1. J6X Efuse 整体介绍 </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">6.1. J6X Efuse 整体介绍</a>
+      <a href="#" class="md-nav__link md-nav__link--active">8.1. J6X Efuse 整体介绍</a>
       
         
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-security-efuse-j6-efuse-op--page-root" class="md-nav__link">6.1. J6X Efuse 整体介绍</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-security-efuse-j6-efuse-op--page-root" class="md-nav__link">8.1. J6X Efuse 整体介绍</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#efuse" class="md-nav__link">6.1.1. Efuse整体分布</a>
+        <li class="md-nav__item"><a href="#efuse" class="md-nav__link">8.1.1. Efuse整体分布</a>
         </li>
-        <li class="md-nav__item"><a href="#efuse-chipid" class="md-nav__link">6.1.2. Efuse ChipId 示例</a>
+        <li class="md-nav__item"><a href="#efuse-chipid" class="md-nav__link">8.1.2. Efuse ChipId 示例</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">6.2. J6X Efuse 使用方法</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">8.2. J6X Efuse 使用方法</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">6.2.1. Efuse库</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">8.2.1. Efuse库</a>
         </li>
-        <li class="md-nav__item"><a href="#efuse-api" class="md-nav__link">6.2.2. Efuse API</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#efuse-api" class="md-nav__link">8.2.2. Efuse API</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#hb-efuse-read" class="md-nav__link">6.2.2.1. hb_efuse_read</a>
+        <li class="md-nav__item"><a href="#hb-efuse-read" class="md-nav__link">8.2.2.1. hb_efuse_read</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-efuse-write" class="md-nav__link">6.2.2.2. hb_efuse_write</a>
+        <li class="md-nav__item"><a href="#hb-efuse-write" class="md-nav__link">8.2.2.2. hb_efuse_write</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-efuse-lock" class="md-nav__link">6.2.2.3. hb_efuse_lock</a>
+        <li class="md-nav__item"><a href="#hb-efuse-lock" class="md-nav__link">8.2.2.3. hb_efuse_lock</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-efuse-get-lock-status" class="md-nav__link">6.2.2.4. hb_efuse_get_lock_status</a>
+        <li class="md-nav__item"><a href="#hb-efuse-get-lock-status" class="md-nav__link">8.2.2.4. hb_efuse_get_lock_status</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-efuse-host-anti-write" class="md-nav__link">6.2.2.5. hb_efuse_host_anti_write</a>
+        <li class="md-nav__item"><a href="#hb-efuse-host-anti-write" class="md-nav__link">8.2.2.5. hb_efuse_host_anti_write</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-efuse-host-anti-read" class="md-nav__link">6.2.2.6. hb_efuse_host_anti_read</a>
+        <li class="md-nav__item"><a href="#hb-efuse-host-anti-read" class="md-nav__link">8.2.2.6. hb_efuse_host_anti_read</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-efuse-get-permissions" class="md-nav__link">6.2.2.7. hb_efuse_get_permissions</a>
+        <li class="md-nav__item"><a href="#hb-efuse-get-permissions" class="md-nav__link">8.2.2.7. hb_efuse_get_permissions</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-efuse-destroy-key" class="md-nav__link">6.2.2.8. hb_efuse_destroy_key</a>
+        <li class="md-nav__item"><a href="#hb-efuse-destroy-key" class="md-nav__link">8.2.2.8. hb_efuse_destroy_key</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#autosense" class="md-nav__link">6.2.3. Autosense库</a>
+        <li class="md-nav__item"><a href="#autosense" class="md-nav__link">8.2.3. Autosense库</a>
         </li>
-        <li class="md-nav__item"><a href="#autosense-api" class="md-nav__link">6.2.4. Autosense API</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#autosense-api" class="md-nav__link">8.2.4. Autosense API</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#hb-autosense-read" class="md-nav__link">6.2.4.1. hb_autosense_read</a>
+        <li class="md-nav__item"><a href="#hb-autosense-read" class="md-nav__link">8.2.4.1. hb_autosense_read</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -331,14 +352,14 @@
     <li class="md-nav__item">
     
     
-      <a href="#efuse" class="md-nav__link">6.1.1. Efuse整体分布</a>
+      <a href="#efuse" class="md-nav__link">8.1.1. Efuse整体分布</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#efuse-chipid" class="md-nav__link">6.1.2. Efuse ChipId 示例</a>
+      <a href="#efuse-chipid" class="md-nav__link">8.1.2. Efuse ChipId 示例</a>
       
     
     </li></ul>
@@ -347,33 +368,33 @@
     <li class="md-nav__item">
     
     
-      <a href="#id1" class="md-nav__link">6.2. J6X Efuse 使用方法</a>
+      <a href="#id1" class="md-nav__link">8.2. J6X Efuse 使用方法</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
     
     
-      <a href="#id2" class="md-nav__link">6.2.1. Efuse库</a>
+      <a href="#id2" class="md-nav__link">8.2.1. Efuse库</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#efuse-api" class="md-nav__link">6.2.2. Efuse API</a>
+      <a href="#efuse-api" class="md-nav__link">8.2.2. Efuse API</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#autosense" class="md-nav__link">6.2.3. Autosense库</a>
+      <a href="#autosense" class="md-nav__link">8.2.3. Autosense库</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="#autosense-api" class="md-nav__link">6.2.4. Autosense API</a>
+      <a href="#autosense-api" class="md-nav__link">8.2.4. Autosense API</a>
       
     
     </li></ul>
@@ -384,21 +405,49 @@
     <li class="md-nav__item">
     
     
-      <a href="../lifecycle/index.html" class="md-nav__link">7. Lifecycle介绍</a>
+      <a href="../provision/index.html" class="md-nav__link">9. provision_tool使用说明</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../key_manager/index.html" class="md-nav__link">8. 密钥管理介绍</a>
+      <a href="../lifecycle/index.html" class="md-nav__link">10. Lifecycle介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ivt_xspicp/index.html" class="md-nav__link">9. IVT和XSPICP打包方法</a>
+      <a href="../key_manager/index.html" class="md-nav__link">11. 密钥管理介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hsm_log/index.html" class="md-nav__link">12. Hsm log介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../optee_log/index.html" class="md-nav__link">13. optee log介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ivt_xspicp/index.html" class="md-nav__link">14. IVT和XSPICP打包方法</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_debug/index.html" class="md-nav__link">15. Secure Debug</a>
       
     
     </li></ul>
@@ -425,6 +474,13 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -439,43 +495,43 @@
 <nav class="md-nav md-nav--secondary">
     <label class="md-nav__title" for="__toc">"Contents"</label>
   <ul class="md-nav__list" data-md-scrollfix="">
-        <li class="md-nav__item"><a href="#j6-security-efuse-j6-efuse-op--page-root" class="md-nav__link">6.1. J6X Efuse 整体介绍</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#j6-security-efuse-j6-efuse-op--page-root" class="md-nav__link">8.1. J6X Efuse 整体介绍</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#efuse" class="md-nav__link">6.1.1. Efuse整体分布</a>
+        <li class="md-nav__item"><a href="#efuse" class="md-nav__link">8.1.1. Efuse整体分布</a>
         </li>
-        <li class="md-nav__item"><a href="#efuse-chipid" class="md-nav__link">6.1.2. Efuse ChipId 示例</a>
+        <li class="md-nav__item"><a href="#efuse-chipid" class="md-nav__link">8.1.2. Efuse ChipId 示例</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id1" class="md-nav__link">6.2. J6X Efuse 使用方法</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">8.2. J6X Efuse 使用方法</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">6.2.1. Efuse库</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">8.2.1. Efuse库</a>
         </li>
-        <li class="md-nav__item"><a href="#efuse-api" class="md-nav__link">6.2.2. Efuse API</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#efuse-api" class="md-nav__link">8.2.2. Efuse API</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#hb-efuse-read" class="md-nav__link">6.2.2.1. hb_efuse_read</a>
+        <li class="md-nav__item"><a href="#hb-efuse-read" class="md-nav__link">8.2.2.1. hb_efuse_read</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-efuse-write" class="md-nav__link">6.2.2.2. hb_efuse_write</a>
+        <li class="md-nav__item"><a href="#hb-efuse-write" class="md-nav__link">8.2.2.2. hb_efuse_write</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-efuse-lock" class="md-nav__link">6.2.2.3. hb_efuse_lock</a>
+        <li class="md-nav__item"><a href="#hb-efuse-lock" class="md-nav__link">8.2.2.3. hb_efuse_lock</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-efuse-get-lock-status" class="md-nav__link">6.2.2.4. hb_efuse_get_lock_status</a>
+        <li class="md-nav__item"><a href="#hb-efuse-get-lock-status" class="md-nav__link">8.2.2.4. hb_efuse_get_lock_status</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-efuse-host-anti-write" class="md-nav__link">6.2.2.5. hb_efuse_host_anti_write</a>
+        <li class="md-nav__item"><a href="#hb-efuse-host-anti-write" class="md-nav__link">8.2.2.5. hb_efuse_host_anti_write</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-efuse-host-anti-read" class="md-nav__link">6.2.2.6. hb_efuse_host_anti_read</a>
+        <li class="md-nav__item"><a href="#hb-efuse-host-anti-read" class="md-nav__link">8.2.2.6. hb_efuse_host_anti_read</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-efuse-get-permissions" class="md-nav__link">6.2.2.7. hb_efuse_get_permissions</a>
+        <li class="md-nav__item"><a href="#hb-efuse-get-permissions" class="md-nav__link">8.2.2.7. hb_efuse_get_permissions</a>
         </li>
-        <li class="md-nav__item"><a href="#hb-efuse-destroy-key" class="md-nav__link">6.2.2.8. hb_efuse_destroy_key</a>
+        <li class="md-nav__item"><a href="#hb-efuse-destroy-key" class="md-nav__link">8.2.2.8. hb_efuse_destroy_key</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#autosense" class="md-nav__link">6.2.3. Autosense库</a>
+        <li class="md-nav__item"><a href="#autosense" class="md-nav__link">8.2.3. Autosense库</a>
         </li>
-        <li class="md-nav__item"><a href="#autosense-api" class="md-nav__link">6.2.4. Autosense API</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#autosense-api" class="md-nav__link">8.2.4. Autosense API</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#hb-autosense-read" class="md-nav__link">6.2.4.1. hb_autosense_read</a>
+        <li class="md-nav__item"><a href="#hb-autosense-read" class="md-nav__link">8.2.4.1. hb_autosense_read</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -491,9 +547,9 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="j6x-efuse">
-<h1 id="j6-security-efuse-j6-efuse-op--page-root"><span class="section-number">6.1. </span>J6X Efuse 整体介绍<a class="headerlink" href="#j6-security-efuse-j6-efuse-op--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-security-efuse-j6-efuse-op--page-root"><span class="section-number">8.1. </span>J6X Efuse 整体介绍<a class="headerlink" href="#j6-security-efuse-j6-efuse-op--page-root" title="Link to this heading">¶</a></h1>
 <section id="efuse">
-<h2 id="efuse"><span class="section-number">6.1.1. </span>Efuse整体分布<a class="headerlink" href="#efuse" title="Link to this heading">¶</a></h2>
+<h2 id="efuse"><span class="section-number">8.1.1. </span>Efuse整体分布<a class="headerlink" href="#efuse" title="Link to this heading">¶</a></h2>
 <table>
 <colgroup>
 <col style="width: 13.0%"/>
@@ -533,10 +589,10 @@
 </table>
 <p>注1. J6X Efuse总大小为2048bit，即64个bank。一个bank包含32个bit。</p>
 <p>注2. 客户区域总大小928bit，其中真正可作为用户定制使用的大小为256bit.</p>
-<p>客户区域efuse的详细介绍及烧写方法，可以参考 <span class="xref std std-doc">Provision-tool使用说明</span>。</p>
+<p>客户区域efuse的详细介绍及烧写方法，可以参考 <a class="reference internal" href="../provision/index.html"><span class="doc">Provision-tool使用说明</span></a>。</p>
 </section>
 <section id="efuse-chipid">
-<h2 id="efuse-chipid"><span class="section-number">6.1.2. </span>Efuse ChipId 示例<a class="headerlink" href="#efuse-chipid" title="Link to this heading">¶</a></h2>
+<h2 id="efuse-chipid"><span class="section-number">8.1.2. </span>Efuse ChipId 示例<a class="headerlink" href="#efuse-chipid" title="Link to this heading">¶</a></h2>
 <p>以ChipId在EFUSE上的分布进行举例。</p>
 <table>
 <tbody>
@@ -602,7 +658,7 @@
 </section>
 </section>
 <section id="id1">
-<h1 id="id1"><span class="section-number">6.2. </span>J6X Efuse 使用方法<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<h1 id="id1"><span class="section-number">8.2. </span>J6X Efuse 使用方法<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
 <ol class="arabic simple">
 <li><p>Efuse的写、lock等操作都具有不可恢复性，请谨慎使用相关API接口。</p></li>
 <li><p>Efuse中1个bank对应32bit(4bytes)，小端字节序存储，如下示例：</p></li>
@@ -613,15 +669,15 @@
 </pre></div>
 </div>
 <section id="id2">
-<h2 id="id2"><span class="section-number">6.2.1. </span>Efuse库<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<h2 id="id2"><span class="section-number">8.2.1. </span>Efuse库<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <p>头文件：hb_efuse.h</p>
 <p>链接库：libefuse.so.1</p>
 <p>链接库说明：libefuse.so.1提供efuse客户区域的读写等接口。</p>
 </section>
 <section id="efuse-api">
-<h2 id="efuse-api"><span class="section-number">6.2.2. </span>Efuse API<a class="headerlink" href="#efuse-api" title="Link to this heading">¶</a></h2>
+<h2 id="efuse-api"><span class="section-number">8.2.2. </span>Efuse API<a class="headerlink" href="#efuse-api" title="Link to this heading">¶</a></h2>
 <section id="hb-efuse-read">
-<h3 id="hb-efuse-read"><span class="section-number">6.2.2.1. </span>hb_efuse_read<a class="headerlink" href="#hb-efuse-read" title="Link to this heading">¶</a></h3>
+<h3 id="hb-efuse-read"><span class="section-number">8.2.2.1. </span>hb_efuse_read<a class="headerlink" href="#hb-efuse-read" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>uint32_t hb_efuse_read(const uint32_t bank, uint32_t *value);</p>
 <p>【参数描述】</p>
@@ -661,7 +717,7 @@
 </div>
 </section>
 <section id="hb-efuse-write">
-<h3 id="hb-efuse-write"><span class="section-number">6.2.2.2. </span>hb_efuse_write<a class="headerlink" href="#hb-efuse-write" title="Link to this heading">¶</a></h3>
+<h3 id="hb-efuse-write"><span class="section-number">8.2.2.2. </span>hb_efuse_write<a class="headerlink" href="#hb-efuse-write" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>uint32_t hb_efuse_write(const uint32_t bank, const uint32_t value);</p>
 <p>【参数描述】</p>
@@ -701,7 +757,7 @@
 </div>
 </section>
 <section id="hb-efuse-lock">
-<h3 id="hb-efuse-lock"><span class="section-number">6.2.2.3. </span>hb_efuse_lock<a class="headerlink" href="#hb-efuse-lock" title="Link to this heading">¶</a></h3>
+<h3 id="hb-efuse-lock"><span class="section-number">8.2.2.3. </span>hb_efuse_lock<a class="headerlink" href="#hb-efuse-lock" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>uint32_t hb_efuse_lock(const uint32_t bank);</p>
 <p>【参数描述】</p>
@@ -736,7 +792,7 @@
 </div>
 </section>
 <section id="hb-efuse-get-lock-status">
-<h3 id="hb-efuse-get-lock-status"><span class="section-number">6.2.2.4. </span>hb_efuse_get_lock_status<a class="headerlink" href="#hb-efuse-get-lock-status" title="Link to this heading">¶</a></h3>
+<h3 id="hb-efuse-get-lock-status"><span class="section-number">8.2.2.4. </span>hb_efuse_get_lock_status<a class="headerlink" href="#hb-efuse-get-lock-status" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>uint32_t hb_efuse_get_lock_status(const uint32_t bank, uint32_t *status);</p>
 <p>【参数描述】</p>
@@ -774,7 +830,7 @@
 </div>
 </section>
 <section id="hb-efuse-host-anti-write">
-<h3 id="hb-efuse-host-anti-write"><span class="section-number">6.2.2.5. </span>hb_efuse_host_anti_write<a class="headerlink" href="#hb-efuse-host-anti-write" title="Link to this heading">¶</a></h3>
+<h3 id="hb-efuse-host-anti-write"><span class="section-number">8.2.2.5. </span>hb_efuse_host_anti_write<a class="headerlink" href="#hb-efuse-host-anti-write" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <dl class="simple">
 <dt>uint32_t hb_efuse_host_anti_write(const uint32_t anti_num, uint8_t *nouce,</dt><dd><p>uint32_t nouce_size, uint8_t *iv,
@@ -828,7 +884,7 @@ uint32_t gmac_size);</p>
 </div>
 </section>
 <section id="hb-efuse-host-anti-read">
-<h3 id="hb-efuse-host-anti-read"><span class="section-number">6.2.2.6. </span>hb_efuse_host_anti_read<a class="headerlink" href="#hb-efuse-host-anti-read" title="Link to this heading">¶</a></h3>
+<h3 id="hb-efuse-host-anti-read"><span class="section-number">8.2.2.6. </span>hb_efuse_host_anti_read<a class="headerlink" href="#hb-efuse-host-anti-read" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>uint32_t hb_efuse_host_anti_read(uint32_t *anti_num);</p>
 <p>【参数描述】</p>
@@ -864,7 +920,7 @@ uint32_t gmac_size);</p>
 </div>
 </section>
 <section id="hb-efuse-get-permissions">
-<h3 id="hb-efuse-get-permissions"><span class="section-number">6.2.2.7. </span>hb_efuse_get_permissions<a class="headerlink" href="#hb-efuse-get-permissions" title="Link to this heading">¶</a></h3>
+<h3 id="hb-efuse-get-permissions"><span class="section-number">8.2.2.7. </span>hb_efuse_get_permissions<a class="headerlink" href="#hb-efuse-get-permissions" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>uint32_t hb_efuse_get_permissions(const uint32_t bank, uint32_t *permission);</p>
 <p>【参数描述】</p>
@@ -902,7 +958,7 @@ uint32_t gmac_size);</p>
 </div>
 </section>
 <section id="hb-efuse-destroy-key">
-<h3 id="hb-efuse-destroy-key"><span class="section-number">6.2.2.8. </span>hb_efuse_destroy_key<a class="headerlink" href="#hb-efuse-destroy-key" title="Link to this heading">¶</a></h3>
+<h3 id="hb-efuse-destroy-key"><span class="section-number">8.2.2.8. </span>hb_efuse_destroy_key<a class="headerlink" href="#hb-efuse-destroy-key" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <dl class="simple">
 <dt>uint32_t hb_efuse_destroy_key(uint8_t *nouce, uint32_t nouce_size,</dt><dd><p>uint8_t *iv, uint32_t iv_size,
@@ -938,9 +994,9 @@ uint8_t *gmac, uint32_t gmac_size);</p>
 <span class="p">{</span>
 <span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">res</span><span class="p">;</span>
 
-<span class="w">            </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_efuse_destroy_key</span><span class="p">(</span><span class="n">hsm_debug_nouce</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span>
-<span class="w">                                            </span><span class="n">hsm_debug_ktk_iv</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span>
-<span class="w">                                            </span><span class="n">hsm_debug_gmac</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">);</span>
+<span class="w">    </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_efuse_destroy_key</span><span class="p">(</span><span class="n">hsm_debug_nouce</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">hsm_debug_ktk_iv</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">hsm_debug_gmac</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">);</span>
 <span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">res</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"hb_efuse_destroy_key fail,res=0x%x</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="n">res</span><span class="p">);</span>
@@ -955,15 +1011,15 @@ uint8_t *gmac, uint32_t gmac_size);</p>
 </section>
 </section>
 <section id="autosense">
-<h2 id="autosense"><span class="section-number">6.2.3. </span>Autosense库<a class="headerlink" href="#autosense" title="Link to this heading">¶</a></h2>
+<h2 id="autosense"><span class="section-number">8.2.3. </span>Autosense库<a class="headerlink" href="#autosense" title="Link to this heading">¶</a></h2>
 <p>头文件：hb_autosense.h</p>
 <p>链接库：libautosense.so.1</p>
 <p>链接库说明：libautosense.so.1提供autosense读接口，可以读取chipid/uniqueid所在的autosense bank。</p>
 </section>
 <section id="autosense-api">
-<h2 id="autosense-api"><span class="section-number">6.2.4. </span>Autosense API<a class="headerlink" href="#autosense-api" title="Link to this heading">¶</a></h2>
+<h2 id="autosense-api"><span class="section-number">8.2.4. </span>Autosense API<a class="headerlink" href="#autosense-api" title="Link to this heading">¶</a></h2>
 <section id="hb-autosense-read">
-<h3 id="hb-autosense-read"><span class="section-number">6.2.4.1. </span>hb_autosense_read<a class="headerlink" href="#hb-autosense-read" title="Link to this heading">¶</a></h3>
+<h3 id="hb-autosense-read"><span class="section-number">8.2.4.1. </span>hb_autosense_read<a class="headerlink" href="#hb-autosense-read" title="Link to this heading">¶</a></h3>
 <p>【函数声明】</p>
 <p>uint32_t hb_autosense_read(const uint32_t bank, uint32_t *value);</p>
 <p>【参数描述】</p>
@@ -1011,7 +1067,7 @@ uint8_t *gmac, uint32_t gmac_size);</p>
 <span class="w">        </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_autosense_read</span><span class="p">(</span><span class="n">bank_num</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="p">((</span><span class="kt">uint32_t</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">rd_buf</span><span class="p">)[</span><span class="n">bank_num</span><span class="p">]);</span>
 <span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">res</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"autosense wr bank(%d) fail,res=0x%x</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="n">bank_num</span><span class="p">,</span><span class="n">res</span><span class="p">);</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"autosense rd bank(%d) fail,res=0x%x</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="n">bank_num</span><span class="p">,</span><span class="n">res</span><span class="p">);</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">res</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"autosense rd bank(%d) val=0x%x success</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="n">bank_num</span><span class="p">,((</span><span class="kt">uint32_t</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">rd_buf</span><span class="p">)[</span><span class="n">bank_num</span><span class="p">]);</span>
@@ -1041,7 +1097,7 @@ uint8_t *gmac, uint32_t gmac_size);</p>
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="index.html" title="6. Efuse介绍"
+            <a href="index.html" title="8. Efuse介绍"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -1050,17 +1106,17 @@ uint8_t *gmac, uint32_t gmac_size);</p>
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">6. </span>Efuse介绍 </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">8. </span>Efuse介绍 </span>
               </div>
             </a>
           
           
-            <a href="../lifecycle/index.html" title="7. Lifecycle介绍"
+            <a href="../provision/index.html" title="9. provision_tool使用说明"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">7. </span>Lifecycle介绍 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">9. </span>provision_tool使用说明 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

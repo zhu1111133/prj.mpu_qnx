@@ -78,6 +78,13 @@
 #define MAX96714_PYH2_DPLL		0x323
 #define MAX96714_PYH3_DPLL		0x326
 
+#define MAX96714_MIPITX_STATUS		0x442
+
+enum max96714_dpll_stat {
+	MAX96714_DPLL_HOLD,
+	MAX96714_DPLL_REL
+};
+
 /* Max96714 reset */
 uint8_t max96714_reset_setting[] = {
 	0x04, 0x90, 0x00, 0x10, 0xf0,
@@ -205,12 +212,25 @@ uint16_t max96714_phy_lane_reg[] = {
 	0x044A,
 };
 
+uint32_t phy_speed_reset_dpll_config[2][2] = {
+	{
+		0x1D00, 0xF4,
+	},
+	{
+		0x1D00, 0xF5,
+	}
+};
+
 static uint32_t max96714_diag_cfg[] = {
 	0x0005, 0xc0,  // ERRB_EN(bit6, default 1), PU_LF3, PU_LF2
 	0x001a, 0x0f,  // LFLT_INT(bit3), IDLE_ERR(bit2),DEC_ERR_B,A(bit1,0)
 	0x001c, 0x08,  // MAX_RT(bit3), WM_ERR(bit0)
 	0x001e, 0xe9,  // VDDCMP_INT(bit7),PORZ_INT(bit6),VDDBAD_INT(bit5),
 				   // LCRC_ERR(bit3), VID_PXL_CRC_ERR(bit0)
+};
+
+static uint32_t max96714_tunnel_diag_cfg[] = {
+	0x0340, 0x20,  // TUN_DATA_CRC_ERR_OEN
 };
 
 enum max96714_subid_reg {
@@ -226,6 +246,7 @@ enum max96714_subid_reg {
 	MAX96714_VDDBAD_INT		= 12,
 	MAX96714_PORZ_INT		= 13,
 	MAX96714_VDDCMP_INT		= 14,
+	MAX96714_TUN_CRC_ERR		= 15,
 };
 
 enum max96714_subid_gpio {

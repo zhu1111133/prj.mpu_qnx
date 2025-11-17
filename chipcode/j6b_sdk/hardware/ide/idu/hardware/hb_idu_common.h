@@ -40,8 +40,11 @@
 
 
 #define IDU_DEV_NAME "idu"
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#define IDU_DEV_NUM  1U /**< IDU number of controller */
+#else
 #define IDU_DEV_NUM  2U /**< IDU number of controller */
-
+#endif
 #define MAX_FRAME_BUF_WIDTH	(3840U)
 #define MAX_FRAME_BUF_HIGHT	(2160U)
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)

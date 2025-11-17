@@ -5,7 +5,6 @@
 #include "hb_hwctrl_ioctl.h"
 #include "osal_debug.h"
 #include "types.h"
-#include "of_fdt.h"
 #include "osal.h"
 #include "types.h"
 
@@ -17,36 +16,31 @@ struct clk {
 	int32_t enable_count;
 };
 
-//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_03
-struct clk *devm_clk_get(struct device *dev, const char *id)
+struct clk *of_clk_get(struct device_node *device_node,const char *id)
 {
-	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
+	int ret;
 	int32_t fd, index = 0;
-	const char *name;
 	struct of_phandle_args args;
     //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 	struct clk *clk;
-	struct device_node *node = dev->of_node;
-	int ret;
+	const char *name;
 
-	if ((dev == NULL) || (node == NULL)) {
-		osal_pr_err("%s, dev info invalid\n", __func__);
-		return NULL;
+	if (device_node == NULL || id == NULL) {
+		osal_pr_err("%s, device_node or clk_name is NULL %s\n", __func__, SCMI_MB_DEV);
+		return  NULL;
 	}
 
-	if (id != NULL) {
-		index = of_property_match_string(node, "clock-names", id);
-		if (index == -EILSEQ)
-			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
-			//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
-			return ERR_PTR(index);
-		if (index < 0)
-			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
-			//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
-			return ERR_PTR(-ENOENT);
-	}
+	index = of_property_match_string(device_node, "clock-names", id);
+	if (index == -EILSEQ)
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		return ERR_PTR(index);
+	if (index < 0)
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
+		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
+		return ERR_PTR(-ENOENT);
 
-	ret = of_parse_phandle_with_args(node, "clocks", "#clock-cells", index, &args);
+	ret = of_parse_phandle_with_args(device_node, "clocks", "#clock-cells", index, &args);
 	if (ret)
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 		//coverity[misra_c_2012_directive_4_7_violation], ## violation reason SYSSW_V_4.7_01
@@ -85,6 +79,21 @@ struct clk *devm_clk_get(struct device *dev, const char *id)
 	__func__, clk->fd, clk->clk_id, (id != NULL) ? id : "no-name");
 
 	return clk;
+};
+
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_03
+struct clk *devm_clk_get(struct device *dev, const char *id)
+{
+	//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_02
+
+	struct device_node *node = dev->of_node;
+
+	if ((dev == NULL) || (node == NULL)) {
+		osal_pr_err("%s, dev info invalid\n", __func__);
+		return NULL;
+	}
+
+	return of_clk_get(node,id);
 }
 
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02

@@ -113,6 +113,7 @@
 #define PTP_TCR_CSC     BIT(19)
 
 #define PTP_TRIG_SRC_SEL 0x4
+#define PTP_PPS_INVERT 0x120
 
 /*mac clk*/
 #define CLOCK_125M          125000000

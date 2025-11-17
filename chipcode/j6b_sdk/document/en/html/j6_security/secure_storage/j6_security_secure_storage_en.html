@@ -64,7 +64,7 @@
     <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="4. Cryptography Algorithm" href="../crypto_algo/index.html" />
+    <link rel="next" title="4. FBE File Encryption" href="../fbe/index.html" />
     <link rel="prev" title="3. Secure Storage" href="index.html" />
   
    
@@ -208,6 +208,13 @@
     
     
       <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
       
     
     </li>
@@ -505,42 +512,77 @@
     <li class="md-nav__item">
     
     
-      <a href="../crypto_algo/index.html" class="md-nav__link">4. Cryptography Algorithm</a>
+      <a href="../fbe/index.html" class="md-nav__link">4. FBE File Encryption</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../secure_boot/index.html" class="md-nav__link">5. Secure Boot</a>
+      <a href="../crypto_algo/index.html" class="md-nav__link">5. Cryptography Algorithm</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../efuse/index.html" class="md-nav__link">6. efuse</a>
+      <a href="../Security_Policies/index.html" class="md-nav__link">6. Security Policy</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../lifecycle/index.html" class="md-nav__link">7. Lifecycle</a>
+      <a href="../secure_boot/index.html" class="md-nav__link">7. Secure Boot</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../key_manager/index.html" class="md-nav__link">8. key manager</a>
+      <a href="../efuse/index.html" class="md-nav__link">8. efuse</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ivt_xspicp/index.html" class="md-nav__link">9. Introduction to J6X packaging tools for IVT and XSPICP</a>
+      <a href="../lifecycle/index.html" class="md-nav__link">9. Lifecycle</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../key_manager/index.html" class="md-nav__link">10. key manager</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hsm_log/index.html" class="md-nav__link">11. hsm log</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../optee_log/index.html" class="md-nav__link">12. optee log</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ivt_xspicp/index.html" class="md-nav__link">13. Introduction to J6X packaging tools for IVT and XSPICP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_debug/index.html" class="md-nav__link">14. Secure Debug</a>
       
     
     </li></ul>
@@ -564,6 +606,20 @@
     
     
       <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
       
     
     </li>
@@ -765,7 +821,7 @@
 <h1 id="solution-description"><span class="section-number">3.2. </span>Solution Description<a class="headerlink" href="#solution-description" title="Link to this heading">¶</a></h1>
 <section id="j6x-information-security-architecture">
 <h2 id="j6x-information-security-architecture"><span class="section-number">3.2.1. </span>J6X Information Security Architecture<a class="headerlink" href="#j6x-information-security-architecture" title="Link to this heading">¶</a></h2>
-<img alt="" class="img-zoomable align-center" src="../../_images/image13.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image124.png"/>
 <p>Acore provides a secure storage external library in REE. Customers can directly use information security-related interfaces such as secure storage, encryption and decryption.</p>
 <p>Acore provides secure storage TAs in SEL0. Customers can use them without secondary development or customize their own TAs to achieve customized functionalities.</p>
 <p>The MCU side supports the standardized AUTOSAR interface.</p>
@@ -777,7 +833,7 @@
 <section id="overall-solution">
 <h2 id="overall-solution"><span class="section-number">3.3.1. </span>Overall Solution<a class="headerlink" href="#overall-solution" title="Link to this heading">¶</a></h2>
 <p>J6X Acore secure storage solution provides APIs through the libsecure_storage library, enabling functions such as key injection, export, and generation. The plaintext keys are stored in the HSM or OPTEE. Users can utilize the OpenSSL interface to perform cryptographic operations using the keys via key IDs.</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image22.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image214.png"/>
 <p>Details:</p>
 <table>
 <thead>
@@ -800,7 +856,7 @@
 </tr>
 <tr class="row-even"><td><p>libhb_crypto</p></td>
 <td><p>Cryptographic algorithm external interface (not supported by OpenSSL)</p></td>
-<td><p>SM9/ECIES/GMAC.</p></td>
+<td><p>ECIES/GMAC.</p></td>
 <td><p>Users can refer to <a class="reference internal" href="../../api/basic_api/api_basic_Security_API_en.html#hb-crypto-api"><span class="std std-ref">hb_crypto API</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>hb_secure_save TA</p></td>
@@ -840,7 +896,7 @@
 <p>The hb_st_key_store interface supports saving keys to RPMB or REEFS used by OPTEE. For interface details, refer to <a class="reference internal" href="../../api/basic_api/api_basic_Security_API_en.html#hb-st-key-store"><span class="std std-ref">hb_st_key_store</span></a>. When saving keys to RPMB or REEFS used by OPTEE, the key content can be either plaintext or ciphertext and may include signature data. This content is encrypted using KEK before being stored in RPMB or REEFS used by OPTEE. The header information during storage must indicate the encryption and signature status, which is used when importing the key into the HSM.</p>
 <p>The hb_st_key_import interface supports importing keys stored in RPMB or REEFS used by OPTEE into the HSM. For interface details, refer to <a class="reference internal" href="../../api/basic_api/api_basic_Security_API_en.html#hb-st-key-import"><span class="std std-ref">hb_st_key_import</span></a>. During the HSM import process, the KEK is first used to decrypt the entire content, then the key data is processed according to the encryption and signature status indicated in the header information, and finally it is imported into the HSM.</p>
 <p>The workflow is showed as follows:</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image14.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image142.png"/>
 </section>
 <section id="hb-secure-save-ta">
 <h2 id="hb-secure-save-ta"><span class="section-number">3.3.3. </span>hb_secure_save TA<a class="headerlink" href="#hb-secure-save-ta" title="Link to this heading">¶</a></h2>
@@ -852,7 +908,7 @@
 <section id="hsm-key-export-and-import">
 <h3 id="hsm-key-export-and-import"><span class="section-number">3.3.3.2. </span>HSM Key Export and Import<a class="headerlink" href="#hsm-key-export-and-import" title="Link to this heading">¶</a></h3>
 <p>The following describes the process implemented in hb_secure_save TA for exporting keys used in the HSM from the HSM and then importing them back into the HSM.</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image121.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image125.png"/>
 <p>Details:</p>
 <table>
 <thead>
@@ -875,7 +931,7 @@
 <section id="optee-secure-storage-solution">
 <h2 id="optee-secure-storage-solution"><span class="section-number">3.3.4. </span>OPTEE Secure Storage Solution<a class="headerlink" href="#optee-secure-storage-solution" title="Link to this heading">¶</a></h2>
 <p>Usage Instruction: J6X directly uses the open-source OPTEE secure storage solution. It is for informational purposes only without the need for secondary development.</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image42.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image410.png"/>
 </section>
 <section id="encrypted-key-and-one-device-one-key">
 <h2 id="encrypted-key-and-one-device-one-key"><span class="section-number">3.3.5. </span>Encrypted Key and One-Device-One-Key<a class="headerlink" href="#encrypted-key-and-one-device-one-key" title="Link to this heading">¶</a></h2>
@@ -885,7 +941,7 @@
 <li><p>One-device-one-key: The key itself is derived by the HSM from HUK (Hardware Unique Key) in combination with the unique ID and other information, ensuring that each chip has a different key.</p></li>
 <li><p>Confidentiality: The derived key is not stored on the chip’s host side. Instead, it is derived again by the HSM during usage. This ensures that external attackers cannot directly obtain the key information.</p></li>
 </ol>
-<img alt="" class="img-zoomable align-center" src="../../_images/image52.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image58.png"/>
 </section>
 <section id="key-update">
 <h2 id="key-update"><span class="section-number">3.3.6. </span>Key Update<a class="headerlink" href="#key-update" title="Link to this heading">¶</a></h2>
@@ -980,12 +1036,12 @@ openssl<span class="w"> </span>rand<span class="w"> </span>-out<span class="w"> 
 <h2 id="definition"><span class="section-number">3.4.1. </span>Definition<a class="headerlink" href="#definition" title="Link to this heading">¶</a></h2>
 <p>In the J6X flash partition, a dedicated keyimage partition is allocated for storing user keys. The current keyimage contains the following keys.</p>
 <p>The keys in the above keyimage are stored in the build_tools directory of the SDK package.</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image6.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image66.png"/>
 </section>
 <section id="packaging">
 <h2 id="packaging"><span class="section-number">3.4.2. </span>Packaging<a class="headerlink" href="#packaging" title="Link to this heading">¶</a></h2>
 <p>The SDK released by Horizon contains a demo for packaging the keyimage.</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image72.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image76.png"/>
 <section id="software-package-introduction">
 <h3 id="software-package-introduction"><span class="section-number">3.4.2.1. </span>Software Package Introduction<a class="headerlink" href="#software-package-introduction" title="Link to this heading">¶</a></h3>
 <section id="keyimage-bin-header">
@@ -1150,11 +1206,11 @@ openssl<span class="w"> </span>rand<span class="w"> </span>-out<span class="w"> 
 <ol class="arabic simple">
 <li><p>Modify the following field: “KeyCount”: “0xa”, where 0xa indicates that the current keyimage contains 10 keys.</p></li>
 </ol>
-<img alt="" class="img-zoomable align-center" src="../../_images/image131.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image132.png"/>
 <ol class="arabic simple" start="2">
 <li><p>In the key_image.json file, for configurations such as “key_material_header_element_1”, you can refer to the Key Attributes section in <a class="reference internal" href="../key_manager/index.html"><span class="doc">key_manager</span></a>.</p></li>
 </ol>
-<img alt="" class="img-zoomable align-center" src="../../_images/image92.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image96.png"/>
 </section>
 <section id="ktk-management">
 <span id="ktkmanage"></span><h4 id="ktk-management"><span class="section-number">3.4.2.2.3. </span>KTK Management<a class="headerlink" href="#ktk-management" title="Link to this heading">¶</a></h4>
@@ -1167,7 +1223,7 @@ The J6X keyimage solution uses KTK to protect the confidentiality of the keyimag
 <section id="packaging-command">
 <h3 id="packaging-command"><span class="section-number">3.4.2.3. </span>Packaging Command<a class="headerlink" href="#packaging-command" title="Link to this heading">¶</a></h3>
 <p>After the key replacement is complete, you can follow the steps in the following directory to repackage:</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image6.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image66.png"/>
 <p>Compile keyimage.bin.
 Two sets of JSON configurations are provided by default: key_image.json corresponds to FIPS and key_image_oscca.json corresponds to OSCCA</p>
 <p>Compilation command: ./key_image.sh debug key_image_oscca.json</p>
@@ -1182,7 +1238,7 @@ For OSCCA, replace hbbin/keyimage/oscca/keyimage.bin</p>
 <h2 id="upgrade"><span class="section-number">3.4.3. </span>Upgrade<a class="headerlink" href="#upgrade" title="Link to this heading">¶</a></h2>
 <p>Introduction to keyimage upgrade, this section is for understanding only. Users can directly reuse Horizon’s solution without modifying the software. Simply replace the keys involved in <a class="reference internal" href="#keychange"><span class="std std-ref">Key Replacement</span></a>.</p>
 <p>It is important to note that for the first bare-board upgrade on the production line, the Horizon-provided ProvisionTool must be used to upgrade the keyimage and KTK. After that, OTA upgrades can be used.</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image112.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image1110.png"/>
 </section>
 </section>
 <section id="secure-storage-and-lifecycle">
@@ -1222,12 +1278,12 @@ For OSCCA, replace hbbin/keyimage/oscca/keyimage.bin</p>
             </a>
           
           
-            <a href="../crypto_algo/index.html" title="4. Cryptography Algorithm"
+            <a href="../fbe/index.html" title="4. FBE File Encryption"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">4. </span>Cryptography Algorithm </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">4. </span>FBE File Encryption </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
@@ -1245,7 +1301,7 @@ For OSCCA, replace hbbin/keyimage/oscca/keyimage.bin</p>
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

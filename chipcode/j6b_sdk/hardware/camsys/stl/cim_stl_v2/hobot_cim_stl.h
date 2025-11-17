@@ -43,11 +43,17 @@
 #define CIM_IPI_WERR_MISSION_INT		(48u)
 #define CIM_FIFO_DMA_0_MISSION_INT		(49u)
 #define CIM_FIFO_DMA_1_MISSION_INT		(50u)
-
-
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define YUV422TO420_MEM_CRC_MISSION_INT		(51u)
+#define YUV422TO420_MISSION_INT		(52u)
+#endif
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIE
 #define CIM4_ERR_CODE_DIF			10u
 #define CIM_REG_MISSION_MASK		0x80u			// bit7 pym async parity err may misinformation for J6E
+#elif defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define CIM0_ERR_CODE_DIF			2u
+#define CIM4_ERR_CODE_DIF			32u
+#define CIM_REG_MISSION_MASK	0x0u
 #else
 #define CIM_REG_MISSION_MASK		0u
 #define CIM4_ERR_CODE_DIF			5u

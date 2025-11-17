@@ -117,5 +117,9 @@ To retrieve a specific image version, run the following command in the kernel co
 ::
 
    Release version: cat /etc/version
+   SDK version: cat /etc/hb_sdk_version
+   SPL version: strings /dev/mtd12 | grep "U-Boot SPL"
+   OPTEE version: cat /proc/version_optee
+   UBOOT version: cat /proc/bootloader_log | grep U-Boot | head -n 1
    BPU version, check after BPU boots using: cat /sys/devices/system/bpu/bpu0/fw_version
    VDSP version, check after VDSP boots using: cat /sys/class/remoteproc/remoteproc1/version
