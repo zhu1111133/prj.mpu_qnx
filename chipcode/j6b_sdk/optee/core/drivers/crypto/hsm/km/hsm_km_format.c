@@ -65,9 +65,13 @@ void hsm_km_kbuf_free(struct hsm_key_buf *buf)
 //hsm_km_kbuf_alloc(buf, size, HSM_MEM_TYPE_ZEROED);
 TEE_Result hsm_km_kbuf_alloc(struct hsm_key_buf *buf, size_t sizeb, uint8_t type)
 {
+#ifdef DDR_CACHE_COHERENCY
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+	buf->data = hsm_mem_alloc(sizeb, type|HSM_MEM_TYPE_ALIGN);
+#else
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
 	buf->data = hsm_mem_alloc(sizeb, type);
-
+#endif
 	if (buf->data == NULL)
 		return TEE_ERROR_OUT_OF_MEMORY;
 

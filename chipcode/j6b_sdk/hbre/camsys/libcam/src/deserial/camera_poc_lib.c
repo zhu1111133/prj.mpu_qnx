@@ -290,7 +290,6 @@ int32_t camera_poc_ops_bind(deserial_handle_st *hdes, poc_info_t *poc_if)
  //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_CCM_01
 int32_t camera_poc_config_parse(deserial_handle_st *hdes, poc_info_t *poc_if)
 {
-	deserial_config_t *dcfg;
 	poc_config_t *cfg;
 	camera_vin_attr_t *vin;
 	vcon_attr_t *vcon;
@@ -299,7 +298,7 @@ int32_t camera_poc_config_parse(deserial_handle_st *hdes, poc_info_t *poc_if)
 	if ((hdes == NULL) || (poc_if == NULL))
 		return -HBN_STATUS_CAM_INVALID_NULL_PTR;
 	camera_debug_hcall_ri(hdes);
-	dcfg = &hdes->des_config;
+
 	cfg = &hdes->poc_config;
 	vin = &hdes->vin_attr;
 	vcon = &vin->vcon_attr;
@@ -307,13 +306,14 @@ int32_t camera_poc_config_parse(deserial_handle_st *hdes, poc_info_t *poc_if)
 
 	poc_if->index = (uint32_t)VIN_ATTR_TO_DESERIAL_INDEX(vin);
 	poc_if->bus_type = I2C_BUS;
-	if ((dcfg->bus_select == 0U) && (((uint32_t)vcon->attr_valid & VCON_ATTR_V_BUS_MAIN) != 0U)) {
+	if ((cfg->bus_select == 0U) && (((uint32_t)vcon->attr_valid & VCON_ATTR_V_BUS_MAIN) != 0U)) {
 		poc_if->bus_num = (uint32_t)vcon->bus_main;
-	} else if ((dcfg->bus_select != 0U) && (((uint32_t)vcon->attr_valid & VCON_ATTR_V_BUS_SEC) != 0U)) {
-		poc_if->bus_num = (uint32_t)vcon->bus_second;
+	} else if ((cfg->bus_select != 0U) &&
+			(((uint32_t)vcon->attr_valid & VCON_ATTR_V_BUS_SEC) != 0U)) {
+			poc_if->bus_num = (uint32_t)vcon->bus_second;
 	} else {
 		cam_err("vcon no valid %s bus attr error\n",
-			(dcfg->bus_select != 0U) ? "second" : "main");
+			(cfg->bus_select != 0U) ? "second" : "main");
 		return -HBN_STATUS_CAM_VCON_ATTR_ERROR;
 	}
 	poc_if->poc_addr = cfg->addr;
@@ -361,6 +361,7 @@ int32_t camera_poc_config_parse(deserial_handle_st *hdes, poc_info_t *poc_if)
 		cfg->poc_map = CAM_POC_MAP_DEFAULT;
 		cam_dbg("poc %s poc_map as default 0x%x\n", cfg->name, cfg->poc_map);
 	}
+	poc_if->poc_mode = cfg->poc_mode;
 
 	camera_debug_hcall_ro(hdes);
 	return RET_OK;

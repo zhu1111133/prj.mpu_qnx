@@ -159,6 +159,23 @@ Rom BootCount说明
 4. 正常进入kernel才会将rom bootcount清0，如果测试case未能正常进入到kernel，需要在mcu侧主动调用Bl_ClearBootCount接口将rom bootcount清0.
 
 
+
+IVF更新 API使用说明
+------------------------------
+
+API具体信息可参考：:ref:`LoadImage_UpdateIVF <LoadImage_UpdateIVF>`。
+
+.. attention::
+
+	本接口在执行过程中会调用底层 Flash 读写接口。
+	调用前需要确保 Flash 模块已正确初始化，且在执行过程中 **避免与其他 Flash 操作并发执行**，以防止资源冲突或数据异常。
+
+API 使用示例：
+
+为避免 Flash 操作并发执行，建议在 **Core0_OsTask_BswBg_10ms** 任务中调用该 API。
+具体用法可参考 `Boot_UpdateIVF_Test` 函数实现，位于以下路径：mcu/Service/Cmd_Utility/boot_cmd/src/BootIVF_cmd.c
+
+
 SBL内板级特制化架构
 ------------------------------
 

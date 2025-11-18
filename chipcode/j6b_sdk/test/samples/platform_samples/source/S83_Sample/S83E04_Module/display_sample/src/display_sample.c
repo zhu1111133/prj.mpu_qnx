@@ -37,7 +37,7 @@ uint32_t time_s=10;
 uint32_t idu_idx;
 uint32_t need_dump = 0;
 uint32_t loop_back = 0;
-uint32_t pipe_mask = 0;
+uint64_t pipe_mask = 0;
 uint32_t enable_debug = 0;
 uint32_t vpf_bind = 0;
 uint32_t with_sensor = 0;
@@ -1539,7 +1539,7 @@ int32_t hb_display_sample_work_func()
 				if (pipe_mask & (1 << j)) {
 					params[i].pipe_id = j;
 					pipe_mask = pipe_mask & (~(1 << j));
-					disp_sample_dbg("pipe %d , mask %d\n", j, pipe_mask);
+					disp_sample_dbg("pipe %d , mask %ld\n", j, pipe_mask);
 					break;
 				}
 			}

@@ -215,6 +215,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
       
     
@@ -429,42 +436,84 @@
     <li class="md-nav__item">
     
     
-      <a href="../crypto_algo/index.html" class="md-nav__link">4. 密码学算法</a>
+      <a href="../fbe/index.html" class="md-nav__link">4. FBE文件加密</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../secure_boot/index.html" class="md-nav__link">5. 安全启动</a>
+      <a href="../crypto_algo/index.html" class="md-nav__link">5. 密码学算法</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../efuse/index.html" class="md-nav__link">6. Efuse介绍</a>
+      <a href="../Security_Policies/index.html" class="md-nav__link">6. Security Policy</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../lifecycle/index.html" class="md-nav__link">7. Lifecycle介绍</a>
+      <a href="../secure_boot/index.html" class="md-nav__link">7. 安全启动</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../key_manager/index.html" class="md-nav__link">8. 密钥管理介绍</a>
+      <a href="../efuse/index.html" class="md-nav__link">8. Efuse介绍</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../ivt_xspicp/index.html" class="md-nav__link">9. IVT和XSPICP打包方法</a>
+      <a href="../provision/index.html" class="md-nav__link">9. provision_tool使用说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lifecycle/index.html" class="md-nav__link">10. Lifecycle介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../key_manager/index.html" class="md-nav__link">11. 密钥管理介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hsm_log/index.html" class="md-nav__link">12. Hsm log介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../optee_log/index.html" class="md-nav__link">13. optee log介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ivt_xspicp/index.html" class="md-nav__link">14. IVT和XSPICP打包方法</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_debug/index.html" class="md-nav__link">15. Secure Debug</a>
       
     
     </li></ul>
@@ -488,6 +537,13 @@
     
     
       <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
       
     
     </li>
@@ -586,7 +642,7 @@
 Firmware（通过 ARM 的 SMC 硬件指令），在 ARM Trusted Firmware 里的
 Secure Monitor 代码会把 CPU
 从非安全身份切换成安全的身份，然后再以安全身份进入安全世界。反之亦然。这个是完全从硬件级别上进行的安全和非安全身份转变。</p>
-<img alt="" class="align-center" src="../../_images/image011.png"/>
+<img alt="" class="align-center" src="../../_images/image012.png"/>
 <p>目前用于 ARM TrustZone
 技术的开源项目中，使用比较广泛的为OP-TEE。OP-TEE是一个开源工程，完整的实现了一个可信执行环境（TEE），可以配合非安全的OS
 运行。OP-TEE包含optee_os、optee_client、optee_driver三部分。总体架构图如下图所示：</p>
@@ -656,7 +712,7 @@ I/TC:<span class="w"> </span>Primary<span class="w"> </span>CPU<span class="w"> 
 <section id="id5">
 <h2 id="id5"><span class="section-number">2.4.1. </span>密钥<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <p>TA签名和加密功能需要配合keyimage使用。在keyimage中，预留了两个slot，用在存放TA签名和加密的密钥。secureboot启动过程中，HSM会解析keyimage并将密钥导入到HSM中保存，OP-TEE加载TA时，通过IPC从HSM中获取TA加密和签名密钥，对TA进行解析。</p>
-<img alt="" class="align-center" src="../../_images/image04.png"/>
+<img alt="" class="align-center" src="../../_images/image041.png"/>
 <p>关于keyimage的详细使用介绍，参考  <a class="reference internal" href="../secure_storage/j6_security_secure_storage_zh_CN.html#keyimage"><span class="std std-ref">keyimage</span></a>。</p>
 </section>
 <section id="id6">

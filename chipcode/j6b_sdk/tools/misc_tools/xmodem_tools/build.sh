@@ -25,12 +25,12 @@ function gen_xmodem_tools
     cp ${TARGET_DEPLOY_DIR}/acore_cfg/hobot-j6x-bl31.dtb      ${evm_xmodem_dir}
     cp ${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/*.bin              ${evm_xmodem_dir}
     cp ${TARGET_DEPLOY_DIR}/sbl/cmd_load_sbl                  ${evm_xmodem_dir}
-    cp ${TARGET_DEPLOY_DIR}/sbl/sbl*                          ${evm_xmodem_dir}
+    cp ${TARGET_DEPLOY_DIR}/sbl/sbl.pkg                       ${evm_xmodem_dir}
     cp ${TARGET_DEPLOY_DIR}/sbl/cmd_exit                      ${evm_xmodem_dir}
     cp ${TARGET_DEPLOY_DIR}/hsm/*                             ${evm_xmodem_dir}
     cp ${PRODUCT_IMAGE_DIR}/fpt*                              ${evm_xmodem_dir}
     cp ${PRODUCT_IMAGE_DIR}/keyimage*                         ${evm_xmodem_dir}
-    cp ${PRODUCT_IMAGE_DIR}/SBL.img                              ${evm_xmodem_dir}
+    cp ${PRODUCT_IMAGE_DIR}/SBL.img                           ${evm_xmodem_dir}
     cp ${PRODUCT_IMAGE_DIR}/spl.img                           ${evm_xmodem_dir}
     cp ${PRODUCT_IMAGE_DIR}/MCU_J6B*                          ${evm_xmodem_dir}
     cp ${PRODUCT_IMAGE_DIR}/acore_cfg.img                     ${evm_xmodem_dir}

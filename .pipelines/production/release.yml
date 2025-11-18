@@ -158,6 +158,7 @@ stages:
               mkdir -p $(Build.ArtifactStagingDirectory)/ppj_fvg4_output
               OUTPUT_DIR="$(Build.ArtifactStagingDirectory)/ppj_fvg4_output"
               BUILD_OUTPUT="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product"
+              BUILD_INFO="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/deploy"
 
               echo "Checking if BUILD_OUTPUT exists: $BUILD_OUTPUT"
               ls -lah "$(dirname "$BUILD_OUTPUT")"  # List parent directory for debugging
@@ -166,11 +167,19 @@ stages:
                   echo "Error: BUILD_OUTPUT directory does not exist."
                   exit 1
               fi
+              echo "Checking if BUILD_INFO exists: $BUILD_INFO"
+              ls -lah "$(dirname "$BUILD_INFO")"  # List parent directory for debugging
+
+              if [ ! -d "$BUILD_INFO" ]; then
+                  echo "Error: BUILD_INFO directory does not exist."
+                  exit 1
+              fi
 
               mkdir -p "$OUTPUT_DIR/img_packages"
               mkdir -p "$OUTPUT_DIR/xmodem_tools"
               cp -R "$BUILD_OUTPUT/img_packages"/* "$OUTPUT_DIR/img_packages"
               cp -R "$BUILD_OUTPUT/xmodem_tools"/* "$OUTPUT_DIR/xmodem_tools"
+              cp  "$BUILD_INFO/opt/version" "$OUTPUT_DIR/version.txt"
               mkdir -p "$OUTPUT_DIR/logs"
               cp -R "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/logs"/** "$OUTPUT_DIR/logs"
               cp "$(Build.ArtifactStagingDirectory)/ppj_fvg4/compiler_warning_boschadpter.log" "$OUTPUT_DIR/"
@@ -237,6 +246,8 @@ stages:
               --user="$(technical-user-name-artifactory-02)" \
               --password="$(technical-user-token-bdc-artifactory-02)" \
               --flat=true
+              PPJ_FGV4_ARTIFACT="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-release-local/prj.mpc4_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/ppj_fvg4_${{parameters.sw_release_version}}_output.tar.gz"
+              echo "##vso[task.setvariable variable=ppj_fgv4_artifact;isOutput=true]PPJ_FGV4_ARTIFACT"
 
               echo "Uploading cpj nissan TAR file to Artifactory at: $ARTIFACT_PATH"
               jf rt upload "$(Build.ArtifactStagingDirectory)/cpj_nissan_${{parameters.sw_release_version}}_output.tar.gz" "$ARTIFACT_PATH" \
@@ -244,4 +255,77 @@ stages:
               --user="$(technical-user-name-artifactory-02)" \
               --password="$(technical-user-token-bdc-artifactory-02)" \
               --flat=true
+              # CPJ_NISSAN_ARTIFACT="https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-release-local/prj.mpc4_qnx/${{parameters.sw_release_version}}/output_$TIMESTAMP/cpj_nissan_${{parameters.sw_release_version}}_output.tar.gz"
+              # echo "##vso[task.setvariable variable=cpj_nissan_artifact;isOutput=true]CPJ_NISSAN_ARTIFACT"
             displayName: "Publish artifact to Artifactory"
+
+          - script: |
+              echo "Trigger FAST pipeline"
+              set -euo pipefail
+
+              # Define parameters
+              TEST_PLAN="test/test_management/test_selections/testplan_smoketest.tl.yaml"
+              FAST_POOL_NAME="pfint_testbench"
+              CT_CONF_PATHS="https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:68db73d0a62013fe1e91a30d:remote:latest"
+
+              CI_PARAMS=$(jq -n \
+                --arg comp "mpc4_int_smoke" \
+                --arg stat "nightly" \
+                --arg hw "EV5.0" \
+                --arg sw "nightly_develop" \
+                --arg url "$(ppj_fgv4_artifact)" \
+                --arg commit "1234" \
+                '{COMPONENT: $comp, STATUS: $stat, HW_VERSION: $hw, SW_VERSION: $sw, ARTIFACTORY_PATH: $url, COMMIT_HASH: $commit}')
+
+              PARAMS=$(jq -n \
+                --arg plan "$TEST_PLAN" \
+                --arg pool "$FAST_POOL_NAME" \
+                --arg ct_conf_paths "$CT_CONF_PATHS" \
+                --argjson ci "$CI_PARAMS" \
+                '{test_plan: $plan, fastPoolName: $pool, ctConfPaths: $ct_conf_paths, ciParams: $ci}')
+
+              echo "$PARAMS"
+              echo "$PARAMS" | jq '.'
+
+              curl -s -X POST \
+              -H "Content-Type: application/json" \
+              -H "Authorization: Bearer $(technical-user-token-azure-devops-trigger-pipelines)" \
+              -d "$PARAMS" \
+              "https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_apis/pipelines/28/runs?api-version=7.0"
+            displayName: Trigger FAST pipeline for PPJ_FGV4
+
+          # - script: |
+          #     echo "Trigger FAST pipeline"
+          #     set -euo pipefail
+
+          #     # Define parameters
+          #     TEST_PLAN="test/test_management/test_selections/testplan_smoketest.tl.yaml"
+          #     FAST_POOL_NAME="pfint_testbench"
+          #     CT_CONF_PATHS="https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:68db73d0a62013fe1e91a30d:remote:latest"
+
+          #     CI_PARAMS=$(jq -n \
+          #       --arg comp "mpc4_int_smoke" \
+          #       --arg stat "nightly" \
+          #       --arg hw "EV5.0" \
+          #       --arg sw "nightly_develop" \
+          #       --arg url "$(cpj_nissan_artifact)" \
+          #       --arg commit "1234" \
+          #       '{COMPONENT: $comp, STATUS: $stat, HW_VERSION: $hw, SW_VERSION: $sw, ARTIFACTORY_PATH: $url, COMMIT_HASH: $commit}')
+
+          #     PARAMS=$(jq -n \
+          #       --arg plan "$TEST_PLAN" \
+          #       --arg pool "$FAST_POOL_NAME" \
+          #       --arg ct_conf_paths "$CT_CONF_PATHS" \
+          #       --argjson ci "$CI_PARAMS" \
+          #       '{test_plan: $plan, fastPoolName: $pool, ctConfPaths: $ct_conf_paths, ciParams: $ci}')
+
+          #     echo "$PARAMS"
+          #     echo "$PARAMS" | jq '.'
+
+          #     curl -s -X POST \
+          #     -H "Content-Type: application/json" \
+          #     -H "Authorization: Bearer $(technical-user-token-azure-devops-trigger-pipelines)" \
+          #     -d "$PARAMS" \
+          #     "https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_apis/pipelines/28/runs?api-version=7.0"
+          #   displayName: Trigger FAST pipeline for CPJ_NISSAN
+

@@ -6,7 +6,7 @@ MCU代码编译指南
 
 1. MCU编译工具链目前支持GreenHills工具链。对于GreenHills工具链，目前地平线内部使用测试过2021.01.04及2022.01.04版本。原则上支持ARMV8-R Cortex-R52的Greenhills版本均可使用。
 2. MCAL开发遵循AUTOSAR 4.4标准。
-3. MCU核为ARM R52+，可以用ARM R52 technical reference manual文档作为参考，请至ARM官网查询。
+3. MCU核为ARM R52+，可以参考ARM官方文档： `Arm® Cortex®-R52+ Processor Technical Reference Manual <https://developer.arm.com/documentation/102199/0001/The-Cortex-R52--processor/Documentation>`_ 。
 
 MCU编译环境安装说明
 -------------------

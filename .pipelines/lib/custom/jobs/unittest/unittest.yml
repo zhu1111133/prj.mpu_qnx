@@ -86,4 +86,3 @@ steps:
       parameters:
         source_file_pattern: "${{ parameters.UNITTEST_VARIANT }}/**"
         target_repo_path: mpc4-generic-release-local/prj.mpu_qnx/release_quality_artifacts/$(RELEASE_VERSION)/unittests/
-

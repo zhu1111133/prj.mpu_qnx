@@ -1,0 +1,44 @@
+{
+	 "comment": "2v raw12 3840x2160: ovx8d(lce fov120) -> max96718 sub-board",
+	 "deserial_0": {
+		 "deserial_name": "max96718",
+		 "deserial_addr": "0x28",
+		 "deserial_gpio": {
+			 "camerr_pin": [0, 6],
+			 "trig_pin": [7]
+		 },
+		 "poc": {
+			 "poc_addr": "0x29",
+			 "poc_map": "0x10"
+		 }
+	 },
+	 "port_0": {
+		 "sensor_name": "ovx8dstd",
+		 "serial_addr": "0x41",
+		 "sensor_addr": "0x11",
+		 "eeprom_addr": "0x51",
+		 "sensor_mode": 5,
+		 "fps": 30,
+		 "width": 3840,
+		 "height": 2160,
+		 "extra_mode": 2,
+		 "config_index": 512,
+		 "deserial_index": 0,
+		 "deserial_port": 0
+	  },
+	 "port_1": {
+		 "sensor_name": "ovx8dstd",
+		 "serial_addr": "0x42",
+		 "sensor_addr": "0x12",
+		 "eeprom_addr": "0x52",
+		 "sensor_mode": 5,
+		 "fps": 30,
+		 "width": 3840,
+		 "height": 2160,
+		 "extra_mode": 5,
+		 "config_index": 512,
+		 "deserial_index": 0,
+		 "deserial_port": 1
+	 }
+}
+

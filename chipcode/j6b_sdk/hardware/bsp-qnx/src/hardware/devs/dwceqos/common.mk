@@ -22,8 +22,8 @@ DIRNAME=$(notdir $(CURDIR))
 LIBS+=dwceqos_pinctrl
 
 ifeq ($(findstring aarch64,$(DIRNAME)),aarch64)
-SRCS += dwceqos_mmio.c dwceqos_ptp.c hobotj6x_xpcs.c dwceqos_mdio.c rtl9010phy.c rtl9010ax_sample_code.c nxp_tja11xx.c
-CCFLAGS += -DDWCEQOS_PTP_SUPPORT
+SRCS += dwceqos_mmio.c dwceqos_ptp.c hobotj6x_xpcs.c dwceqos_mdio.c rtl9010phy.c rtl9010ax_sample_code.c phytool.c nxp_tja11xx.c
+CCFLAGS += -DDWCEQOS_PTP_SUPPORT -g -O2
 endif
 
 ifeq ($(DV_TEST),y)

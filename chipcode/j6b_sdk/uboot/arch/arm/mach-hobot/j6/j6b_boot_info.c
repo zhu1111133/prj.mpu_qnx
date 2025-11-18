@@ -18,6 +18,7 @@
 #include <hobot_efuse.h>
 #endif
 #include <mach/hb_j6b_aon.h>
+#include <linux/arm-smccc.h>
 
 #define PIN_STRAP_BOOTSRC(x)	(((x) >> 1) & 0x3)
 #define BOOTSRC_NOR     0x0
@@ -25,7 +26,7 @@
 #define BOOTSRC_EMMC    0x2
 #define BOOTSRC_NAND    0x3
 
-#define PIN_STRAP_SERIALSRC(x) 	 	((x) & 0x3)
+#define PIN_STRAP_SERIALSRC(x) 	 	((x) & 0x1)
 #define SERIALSRC_UART  0x0
 #define SERIALSRC_CAN   0x1
 
@@ -476,4 +477,29 @@ void hb_increase_boot_trycnt(void)
 	bootinfo_reg2 = bootinfo_reg2 & ~(BIT(11) | BIT(12) | BIT(13)); /* mask old cnt */
 	bootinfo_reg2 = bootinfo_reg2 | (trycnt << 11);	/* load new cnt */
 	WRITE_U32_VAL(bootinfo_reg2, BOOTROM_COUNT_REG);
+}
+
+int hb_clear_boot_trycnt(void)
+{
+	struct arm_smccc_res res;
+
+	arm_smccc_smc(0x82000009, 0, BOOTROM_COUNT_REG, 0, 0, 0, 0, 0, &res);
+	if (res.a0 != 0) {
+		printf("read aon bootcnt failed, ret = %ld\n", res.a0);
+		return -1;
+	}
+
+	arm_smccc_smc(0x82000009, 2, BOOTROM_COUNT_REG, 0, (BIT(11) | BIT(12) | BIT(13)), 0, 0, 0, &res);
+	if (res.a0 != 0) {
+		printf("write aon bootcnt failed, ret = %ld\n", res.a0);
+		return -1;
+	}
+
+	arm_smccc_smc(0x82000009, 0, BOOTROM_COUNT_REG, 0, 0, 0, 0, 0, &res);
+	if (res.a0 != 0) {
+		printf("read aon bootcnt failed, ret = %ld\n", res.a0);
+		return -1;
+	}
+
+	return 0;
 }

@@ -66,7 +66,7 @@
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="搜索" href="../search.html" />
     <link rel="next" title="1. 概述" href="j6_sysdev_overview.html" />
-    <link rel="prev" title="4. 多路控制台支持" href="../j6_dvb_user/j6_dvb_user_multi_console.html" />
+    <link rel="prev" title="6. 静态指标工具介绍" href="../j6_dvb_user/j6_dvb_bench_tools_qnx.html" />
   
    
 
@@ -348,6 +348,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
       
     
@@ -384,6 +391,13 @@
     
     
       <a href="../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
       
     
     </li>
@@ -735,6 +749,7 @@
 <li class="toctree-l5"><a class="reference internal" href="lbus/uart/j6_sysdev_lbus_uart_zh_CN_qnx.html#id5">8.3.1.3.2. 串口相关操作</a></li>
 </ul>
 </li>
+<li class="toctree-l4"><a class="reference internal" href="lbus/uart/j6_sysdev_lbus_uart_zh_CN_qnx.html#id6">8.3.1.4. 注意事项</a></li>
 </ul>
 </li>
 </ul>
@@ -758,6 +773,7 @@
 <li class="toctree-l2"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_hardware_qnx.html">10.2. 硬件信息</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_hardware_qnx.html#j6b">10.2.1. J6B支持的内存大小和模式</a></li>
 <li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_hardware_qnx.html#j6b-ion">10.2.2. J6B 默认的ION预留内存</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_hardware_qnx.html#id2">10.2.3. 注意点</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="hbmem/j6_sysdev_hbmem_software.html">10.3. 软件说明</a><ul>
@@ -852,13 +868,19 @@
 <li class="toctree-l2"><a class="reference internal" href="timesync/j6_sysdev_timesync_abbreviation_zh_CN.html">12.1. 名词缩写及解释</a></li>
 <li class="toctree-l2"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync_qnx.html">12.2. ptp时间同步</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync_qnx.html#id1">12.2.1. 功能</a></li>
-<li class="toctree-l3"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync_qnx.html#ptpd2">12.2.2. ptpd2使用方法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync_qnx.html#ptp4l">12.2.2. ptp4l使用方法</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync_qnx.html#id2">12.2.2.1. 命令行参数</a></li>
+<li class="toctree-l4"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync_qnx.html#id3">12.2.2.2. 配置文件的使用</a></li>
+<li class="toctree-l4"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync_qnx.html#automotive">12.2.2.3. automotive配置示例</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync_qnx.html#id3">12.2.3. 综合示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync_qnx.html#ptpd2">12.2.3. ptpd2使用方法</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync_qnx.html#id4">12.2.3.1. 命令行参数</a></li>
-<li class="toctree-l4"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync_qnx.html#log">12.2.3.2. Log示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync_qnx.html#id5">12.2.4. 综合示例</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync_qnx.html#id6">12.2.4.1. 命令行参数</a></li>
+<li class="toctree-l4"><a class="reference internal" href="timesync/j6_sysdev_ptp_timesync_qnx.html#log">12.2.4.2. Log示例</a></li>
 </ul>
 </li>
 </ul>
@@ -1091,7 +1113,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="../j6_dvb_user/j6_dvb_user_multi_console.html" title="4. 多路控制台支持"
+            <a href="../j6_dvb_user/j6_dvb_bench_tools_qnx.html" title="6. 静态指标工具介绍"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -1100,7 +1122,7 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">4. </span>多路控制台支持 </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">6. </span>静态指标工具介绍 </span>
               </div>
             </a>
           

@@ -46,7 +46,7 @@
   
   
   
-    <title>9. IVT和XSPICP打包方法</title>
+    <title>14. IVT和XSPICP打包方法</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
@@ -65,8 +65,8 @@
     <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="9.1. IVT和XSPICP打包工具使用步骤" href="j6_ivt_xspicp_qnx.html" />
-    <link rel="prev" title="8.1. 整体介绍" href="../key_manager/j6_key_manager_qnx.html" />
+    <link rel="next" title="14.1. IVT和HSCP打包工具使用步骤" href="j6_ivt_xspicp_qnx.html" />
+    <link rel="prev" title="13.1. 概述" href="../optee_log/j6_optee_log.html" />
   
    
 
@@ -103,7 +103,7 @@
       <div class="md-flex__cell md-flex__cell--stretch">
         <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
           <span class="md-header-nav__topic">地平线征程6系统软件</span>
-          <span class="md-header-nav__topic"> 9. IVT和XSPICP打包方法 </span>
+          <span class="md-header-nav__topic"> 14. IVT和XSPICP打包方法 </span>
         </div>
       </div>
       <div class="md-flex__cell md-flex__cell--shrink">
@@ -214,6 +214,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
       
     
@@ -254,35 +261,70 @@
     <li class="md-nav__item">
     
     
-      <a href="../crypto_algo/index.html" class="md-nav__link">4. 密码学算法</a>
+      <a href="../fbe/index.html" class="md-nav__link">4. FBE文件加密</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../secure_boot/index.html" class="md-nav__link">5. 安全启动</a>
+      <a href="../crypto_algo/index.html" class="md-nav__link">5. 密码学算法</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../efuse/index.html" class="md-nav__link">6. Efuse介绍</a>
+      <a href="../Security_Policies/index.html" class="md-nav__link">6. Security Policy</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../lifecycle/index.html" class="md-nav__link">7. Lifecycle介绍</a>
+      <a href="../secure_boot/index.html" class="md-nav__link">7. 安全启动</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../key_manager/index.html" class="md-nav__link">8. 密钥管理介绍</a>
+      <a href="../efuse/index.html" class="md-nav__link">8. Efuse介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../provision/index.html" class="md-nav__link">9. provision_tool使用说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lifecycle/index.html" class="md-nav__link">10. Lifecycle介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../key_manager/index.html" class="md-nav__link">11. 密钥管理介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hsm_log/index.html" class="md-nav__link">12. Hsm log介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../optee_log/index.html" class="md-nav__link">13. optee log介绍</a>
       
     
     </li>
@@ -290,9 +332,9 @@
     
     
     <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
-    <label class="md-nav__link md-nav__link--active" for="__toc"> 9. IVT和XSPICP打包方法 </label>
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 14. IVT和XSPICP打包方法 </label>
     
-      <a href="#" class="md-nav__link md-nav__link--active">9. IVT和XSPICP打包方法</a>
+      <a href="#" class="md-nav__link md-nav__link--active">14. IVT和XSPICP打包方法</a>
       
         
 <nav class="md-nav md-nav--secondary">
@@ -303,10 +345,17 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_ivt_xspicp_qnx.html" class="md-nav__link">9.1. IVT和XSPICP打包工具使用步骤</a>
+      <a href="j6_ivt_xspicp_qnx.html" class="md-nav__link">14.1. IVT和HSCP打包工具使用步骤</a>
       
     
     </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../secure_debug/index.html" class="md-nav__link">15. Secure Debug</a>
+      
     
     </li></ul>
     
@@ -329,6 +378,13 @@
     
     
       <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
       
     
     </li>
@@ -355,11 +411,11 @@
           <article class="md-content__inner md-typeset" role="main">
             
   <section id="ivtxspicp">
-<h1 id="j6-security-ivt-xspicp-index--page-root"><span class="section-number">9. </span>IVT和XSPICP打包方法<a class="headerlink" href="#j6-security-ivt-xspicp-index--page-root" title="Link to this heading">¶</a></h1>
+<h1 id="j6-security-ivt-xspicp-index--page-root"><span class="section-number">14. </span>IVT和XSPICP打包方法<a class="headerlink" href="#j6-security-ivt-xspicp-index--page-root" title="Link to this heading">¶</a></h1>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="j6_ivt_xspicp_qnx.html">9.1. IVT和XSPICP打包工具使用步骤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="j6_ivt_xspicp_qnx.html">14.1. IVT和HSCP打包工具使用步骤</a></li>
 </ul>
 </div>
 </section>
@@ -374,7 +430,7 @@
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="../key_manager/j6_key_manager_qnx.html" title="8.1. 整体介绍"
+            <a href="../optee_log/j6_optee_log.html" title="13.1. 概述"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -383,17 +439,17 @@
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">8.1. </span>整体介绍 </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">13.1. </span>概述 </span>
               </div>
             </a>
           
           
-            <a href="j6_ivt_xspicp_qnx.html" title="9.1. IVT和XSPICP打包工具使用步骤"
+            <a href="j6_ivt_xspicp_qnx.html" title="14.1. IVT和HSCP打包工具使用步骤"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">9.1. </span>IVT和XSPICP打包工具使用步骤 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">14.1. </span>IVT和HSCP打包工具使用步骤 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

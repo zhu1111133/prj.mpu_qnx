@@ -215,6 +215,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -439,7 +446,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC User Manual</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
       
     
     </li>
@@ -545,6 +552,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -617,14 +638,14 @@
 <h3 id="example-gptgeneral"><span class="section-number">3.8.5.1.1. </span>Example: GptGeneral<a class="headerlink" href="#example-gptgeneral" title="Link to this heading">¶</a></h3>
 <p>The GptGeneral configuration set is a general configuration of the GPT module that is not specific to the hardware Channel, and the following is a reference configuration:</p>
 <p>GptGeneral Reference Configuration</p>
-<img alt="../../../_images/image214.png" class="align-center" src="../../../_images/image214.png"/>
+<img alt="../../../_images/image26.png" class="align-center" src="../../../_images/image26.png"/>
 <img alt="../../../_images/image39.png" class="align-center" src="../../../_images/image39.png"/>
 </section>
 <section id="example-gptchannelconfiguration">
 <h3 id="example-gptchannelconfiguration"><span class="section-number">3.8.5.1.2. </span>Example: GptChannelConfiguration<a class="headerlink" href="#example-gptchannelconfiguration" title="Link to this heading">¶</a></h3>
 <p>The GptChannelConfiguration configuration set is the related configuration of the Gpt Channel. The following is a reference configuration:</p>
 <p>(The hardware Channel mapped by logical Channel0 is Instance2 Channel0, with the mode set to One-Shot, and the notification callback is set to NULL_PTR by default.)</p>
-<img alt="../../../_images/image49.png" class="align-center" src="../../../_images/image49.png"/>
+<img alt="../../../_images/image42.png" class="align-center" src="../../../_images/image42.png"/>
 </section>
 </section>
 <section id="initialization-and-scheduling">
@@ -637,19 +658,19 @@
 <p>The following sequence diagram is from AUTOSAR_SWS_GPTDriver.pdf.</p>
 <section id="gpt-init">
 <h3 id="gpt-init"><span class="section-number">3.8.5.3.1. </span>GPT Init<a class="headerlink" href="#gpt-init" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image87.png" class="align-center" src="../../../_images/image87.png"/>
+<img alt="../../../_images/image83.png" class="align-center" src="../../../_images/image83.png"/>
 </section>
 <section id="gpt-continuous-mode">
 <h3 id="gpt-continuous-mode"><span class="section-number">3.8.5.3.2. </span>GPT Continuous Mode<a class="headerlink" href="#gpt-continuous-mode" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image59.png" class="align-center" src="../../../_images/image59.png"/>
+<img alt="../../../_images/image52.png" class="align-center" src="../../../_images/image52.png"/>
 </section>
 <section id="gpt-one-shot-mode">
 <h3 id="gpt-one-shot-mode"><span class="section-number">3.8.5.3.3. </span>GPT One-shot Mode<a class="headerlink" href="#gpt-one-shot-mode" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image66.png" class="align-center" src="../../../_images/image66.png"/>
+<img alt="../../../_images/image61.png" class="align-center" src="../../../_images/image61.png"/>
 </section>
 <section id="disable-enable-notifications">
 <h3 id="disable-enable-notifications"><span class="section-number">3.8.5.3.4. </span>Disable/Enable Notifications<a class="headerlink" href="#disable-enable-notifications" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image77.png" class="align-center" src="../../../_images/image77.png"/>
+<img alt="../../../_images/image73.png" class="align-center" src="../../../_images/image73.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -737,12 +758,12 @@ every reset.</p></td>
 <section id="multicore-usage-instructions">
 <h3 id="multicore-usage-instructions"><span class="section-number">3.8.5.5.2. </span>Multicore Usage Instructions<a class="headerlink" href="#multicore-usage-instructions" title="Link to this heading">¶</a></h3>
 <p>Configure multiple GPT channels using EB (Channel subject to actual conditions):</p>
-<img alt="../../../_images/image97.png" class="align-center" src="../../../_images/image97.png"/>
+<img alt="../../../_images/image92.png" class="align-center" src="../../../_images/image92.png"/>
 <p>Configure the OS to assign Channel interrupts to the required core (The interruption number is subject to actual conditions). Users can decide whether the GPT Channel calls and interrupt responses occur on the same core:</p>
-<img alt="../../../_images/image118.png" class="align-center" src="../../../_images/image118.png"/>
-<img alt="../../../_images/image124.png" class="align-center" src="../../../_images/image124.png"/>
+<img alt="../../../_images/image116.png" class="align-center" src="../../../_images/image116.png"/>
+<img alt="../../../_images/image122.png" class="align-center" src="../../../_images/image122.png"/>
 <p>Based on requirements, users can configure different channels for different instances. After a unified initialization, tasks bound to specific cores call the Gpt_StartTimer interface:</p>
-<img alt="../../../_images/image104.png" class="align-center" src="../../../_images/image104.png"/>
+<img alt="../../../_images/image101.png" class="align-center" src="../../../_images/image101.png"/>
 </section>
 </section>
 </section>
@@ -794,7 +815,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

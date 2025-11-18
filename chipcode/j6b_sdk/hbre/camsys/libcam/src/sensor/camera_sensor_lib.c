@@ -1096,7 +1096,7 @@ int32_t camera_sensor_csi_attr_parse(camera_handle_st *hcam, sensor_info_t *sen_
 	}
 
 	ret = camera_vpf_mipi_config_parse(mipi_to, bypass_to, cfg->mipi_cfg,
-				csi, CAMERA_VPF_MIPI_IPI_VC_DEFAULT);
+				csi, CAMERA_VPF_MIPI_IPI_VC_DEFAULT, VIN_ATTR_TO_RX_INDEX(&hcam->vin_attr));
 	if (ret < 0) {
 		cam_err("camera%d %s csi attr parse error %d\n",
 			hcam->vin_attr.flow_id, hcam->cam_config.name, ret);

@@ -67,7 +67,7 @@
 #define diag_info(con, fmt, ...) \
     do { \
         if (con) { \
-            osal_pr_info("[D|%s|%s+%d]: "fmt "\n", IP_NAME, __FILENAME__, __LINE__, ##__VA_ARGS__); \
+            osal_pr_info("[I|%s|%s+%d]: "fmt "\n", IP_NAME, __FILENAME__, __LINE__, ##__VA_ARGS__); \
         } \
     } while(0)
 
@@ -75,10 +75,17 @@
 #define diag_debug(con, fmt, ...) \
     do { \
         if (con) { \
-            (void)osal_pr_debug("[I|%s|%s+%d]: "fmt "\n", IP_NAME, __FILENAME__, __LINE__, ##__VA_ARGS__); \
+            osal_pr_info("[D|%s|%s+%d]: "fmt "\n", IP_NAME, __FILENAME__, __LINE__, ##__VA_ARGS__); \
         } \
     } while(0)
 
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define diag_debug_info(fmt, ...) \
+    do { \
+        if (debug_switch) { \
+            osal_pr_info("[D|%s|%s+%d]: "fmt "\n", IP_NAME, __FILENAME__, __LINE__, ##__VA_ARGS__); \
+        } \
+    } while(0)
 
 extern osal_waitqueue_t stl_service_call;
 extern osal_atomic_t stl_service_num;

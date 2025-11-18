@@ -258,10 +258,16 @@ static inline void time64_to_tm(time64_t totalsecs, int offset, struct tm *tm_ti
 	gmtime_r((time_t *)&totalsecs, tm_time);
 }
 
+/* Add two ktime_t variables. res = lhs + rhs: */
+#define ktime_add(lhs, rhs)	((lhs) + (rhs))
+/* Subtract two ktime_t variables. rem = lhs -rhs: */
+#define ktime_sub(lhs, rhs)	((lhs) - (rhs))
+
 // sleep
 #define msecs_to_jiffies(ms) (ms)
 #define jiffies_to_msecs(j) (j)
 #define msleep osal_msleep
+#define msleep_interruptible osal_msleep
 
 // hwspinlock
 struct hwspinlock {

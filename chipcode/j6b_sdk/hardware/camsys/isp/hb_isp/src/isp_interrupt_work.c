@@ -33,7 +33,7 @@ isp_work_item_node_t *isp_interrupt_work_get_free_node(isp_hw_ctx_t *p_hw_ctx)
 		return NULL;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
 	isp_work_item_node =
@@ -103,7 +103,7 @@ isp_work_item_node_t *isp_ctx_interrupt_work_get_input_node(isp_ctx_t *p_isp_ctx
 		return NULL;
 	}
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_03
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
 	isp_work_item_node = osal_list_entry(p_isp_ctx->isp_ctx_work_item.stInputList.next, isp_work_item_node_t,

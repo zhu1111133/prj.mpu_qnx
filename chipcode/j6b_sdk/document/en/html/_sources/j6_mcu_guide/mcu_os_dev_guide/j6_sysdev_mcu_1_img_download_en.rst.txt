@@ -60,7 +60,7 @@ MCU
 
 	.. code:: bash
 
-		mcu/Build/Autosar/ia_p256_private.pem
+		mcu/Build/Autosar/package_tools/app/ia_p256_private.pem
 
 FLASH Image Programming
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

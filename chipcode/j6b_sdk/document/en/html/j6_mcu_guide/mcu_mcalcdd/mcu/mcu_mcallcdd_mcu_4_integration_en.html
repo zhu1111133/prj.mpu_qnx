@@ -215,6 +215,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -427,7 +434,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC User Manual</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
       
     
     </li>
@@ -533,6 +540,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -584,29 +605,72 @@
 <h1 id="j6-mcu-guide-mcu-mcalcdd-mcu-mcu-mcallcdd-mcu-4-integration-en--page-root"><span class="section-number">3.10.5. </span>Integration Guide<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-mcu-mcu-mcallcdd-mcu-4-integration-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="configurations">
 <h2 id="configurations"><span class="section-number">3.10.5.1. </span>Configurations<a class="headerlink" href="#configurations" title="Link to this heading">¶</a></h2>
+<p>J6B Default Frequency Configuration (Fixed)</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Module</p></th>
+<th class="head"><p>Freq (MHz)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>XSPI</p></td>
+<td><p>200</p></td>
+</tr>
+<tr class="row-odd"><td><p>ETH PTP</p></td>
+<td><p>250</p></td>
+</tr>
+<tr class="row-even"><td><p>ETH RGMII</p></td>
+<td><p>250</p></td>
+</tr>
+<tr class="row-odd"><td><p>I2C</p></td>
+<td><p>200</p></td>
+</tr>
+<tr class="row-even"><td><p>UART</p></td>
+<td><p>200</p></td>
+</tr>
+<tr class="row-odd"><td><p>TIMER</p></td>
+<td><p>40</p></td>
+</tr>
+<tr class="row-even"><td><p>SPI</p></td>
+<td><p>200</p></td>
+</tr>
+<tr class="row-odd"><td><p>PWM</p></td>
+<td><p>200</p></td>
+</tr>
+<tr class="row-even"><td><p>CANFD</p></td>
+<td><p>40</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADC</p></td>
+<td><p>41.66</p></td>
+</tr>
+<tr class="row-even"><td><p>SYSCNT</p></td>
+<td><p>40</p></td>
+</tr>
+</tbody>
+</table>
 <section id="example-steps-to-configure-an-mcu-clock">
 <h3 id="example-steps-to-configure-an-mcu-clock"><span class="section-number">3.10.5.1.1. </span>Example: Steps to Configure an MCU Clock<a class="headerlink" href="#example-steps-to-configure-an-mcu-clock" title="Link to this heading">¶</a></h3>
 <p>Check the Mcu Clock Init Api checkbox</p>
-<img alt="../../../_images/image110.png" class="align-center" src="../../../_images/image110.png"/>
+<img alt="../../../_images/image117.png" class="align-center" src="../../../_images/image117.png"/>
 <p>Check the Mcu Reg Init Default checkbox</p>
-<img alt="../../../_images/image213.png" class="align-center" src="../../../_images/image213.png"/>
+<img alt="../../../_images/image27.png" class="align-center" src="../../../_images/image27.png"/>
 <p>Click the “+” button in the upper right corner of the figure below to add a ClockSettingConfig subitem</p>
-<img alt="../../../_images/image37.png" class="align-center" src="../../../_images/image37.png"/>
+<img alt="../../../_images/image310.png" class="align-center" src="../../../_images/image310.png"/>
 <p>Double-click the Index corresponding to the ClockSettingConfig to enter the ClockSettingConfig subpage</p>
-<img alt="../../../_images/image48.png" class="align-center" src="../../../_images/image48.png"/>
+<img alt="../../../_images/image45.png" class="align-center" src="../../../_images/image45.png"/>
 <p>Click the McuRfclkSettingConf tab. Click the “+” button in the upper right corner of the figure below to add a McuRfclkSettingConf subitem</p>
-<img alt="../../../_images/image58.png" class="align-center" src="../../../_images/image58.png"/>
+<img alt="../../../_images/image53.png" class="align-center" src="../../../_images/image53.png"/>
 <p>Double-click the Index corresponding to the McuRfclkSettingConf to enter the McuRfclkSettingConf subpage.
 1. Firstly, in the Clock Id dropdown menu, select the Clock Id that you want to configure.
 2. Next, in the Clock Source Mux dropdown menu, select the input clock source for that clock ID.
 3. Then, in the Clock Divisor input box, set the frequency division coefficient of clock.
 4. Finally, click the Clock Rate button to display the clock output rate.</p>
-<img alt="../../../_images/image65.png" class="align-center" src="../../../_images/image65.png"/>
+<img alt="../../../_images/image62.png" class="align-center" src="../../../_images/image62.png"/>
 </section>
 <section id="example-step-to-enable-mcu-reset">
 <h3 id="example-step-to-enable-mcu-reset"><span class="section-number">3.10.5.1.2. </span>Example: Step to enable Mcu Reset<a class="headerlink" href="#example-step-to-enable-mcu-reset" title="Link to this heading">¶</a></h3>
 <p>Check the Mcu Perform Reset API checkbox.</p>
-<img alt="../../../_images/image75.png" class="align-center" src="../../../_images/image75.png"/>
+<img alt="../../../_images/image74.png" class="align-center" src="../../../_images/image74.png"/>
 </section>
 </section>
 <section id="initialization-and-scheduling">
@@ -619,11 +683,11 @@
 <p>The following sequence diagram is from AUTOSAR_SWS_MCUDriver.pdf.</p>
 <section id="mcu-initialization-services">
 <h3 id="mcu-initialization-services"><span class="section-number">3.10.5.3.1. </span>MCU initialization services<a class="headerlink" href="#mcu-initialization-services" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image85.png" class="align-center" src="../../../_images/image85.png"/>
+<img alt="../../../_images/image84.png" class="align-center" src="../../../_images/image84.png"/>
 </section>
 <section id="mcu-perform-reset-api">
 <h3 id="mcu-perform-reset-api"><span class="section-number">3.10.5.3.2. </span>MCU Perform Reset Api<a class="headerlink" href="#mcu-perform-reset-api" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image96.png" class="align-center" src="../../../_images/image96.png"/>
+<img alt="../../../_images/image93.png" class="align-center" src="../../../_images/image93.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -734,7 +798,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

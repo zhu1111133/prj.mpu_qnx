@@ -4,7 +4,110 @@ ptp时间同步
 功能
 ~~~~~~~
 
-该软件包含一个程序：ptpd2。该软件可以实现从master获取时间，同步J6X的PHC时间和QNX系统时间。
+该软件包含两个程序：ptp4l和ptpd2。这两个软件结合使用，就可以实现从master获取时间，同步J6X的PHC时间和QNX系统时间。
+
+ptp4l使用方法
+~~~~~~~~~~~~~~~~
+
+命令行参数
+^^^^^^^^^^^^^^^^^^^
+
+ptp4l支持gptp功能，主要作为master功能使用。
+
+可以通过ptp4l -h查看帮助信息：
+
+.. code:: shell
+
+    root@:~# ptp4l -h
+
+    usage: ptp4l [options]
+
+     Delay Mechanism
+
+     -A        Auto, starting with E2E
+     -E        E2E, delay request-response (default)
+     -P        P2P, peer delay mechanism
+
+     Network Transport
+
+     -2        IEEE 802.3
+     -4        UDP IPV4 (default)
+     -6        UDP IPV6
+
+     Time Stamping
+
+     -H        HARDWARE (default)
+     -S        SOFTWARE
+     -L        LEGACY HW
+
+     Other Options
+
+     -f [file] read configuration from 'file'
+     -i [dev]  interface device to use, for example 'eth0'
+               (may be specified multiple times)
+     -p [dev]  Clock device to use, default auto
+               (ignored for SOFTWARE/LEGACY HW time stamping)
+     -d [pps dev]  eth pps device to use
+     -s        slave only mode (overrides configuration file)
+     -l [num]  set the logging level to 'num'
+     -m        print messages to stdout
+     -q        do not print messages to the syslog
+     -v        prints the software version and exits
+     -h        prints this message and exits
+
+配置文件的使用
+^^^^^^^^^^^^^^^^^^^
+
+ptp4l可以通过-f参数指定配置文件。
+
+配置文件按段划分，空行和#开头的行会被忽略。
+
+有三种段类型：
+
+1. [global]段，用来配置program选项，clock选项，默认port选项。
+
+2. port段使用被配置的网口的名字，如[eth0]段，其配置的选项会覆盖[global]段中默认port选项。port段可以为空内容，作用只是指定网口，这样命令行中不必使用-i选项。
+
+3. [unicast\_master\_table]段，配置单播table。
+
+配置文件的详细信息可以参考：https://linuxptp.nwtime.org/documentation/ptp4l/
+
+automotive配置示例
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+automotive-master.cfg：
+
+.. code:: shell
+
+    #
+    # Automotive Profile example configuration for master containing those
+    # attributes which differ from the defaults.  See the file, default.cfg, for
+    # the complete list of available options.
+    #
+    [global]
+    # Options carried over from gPTP.
+    gmCapable       1
+    priority1       248
+    priority2       248
+    logSyncInterval     -3
+    syncReceiptTimeout  3
+    neighborPropDelayThresh 800
+    min_neighbor_prop_delay -20000000
+    assume_two_step     1
+    path_trace_enabled  1
+    follow_up_info      1
+    transportSpecific   0x1
+    ptp_dst_mac     01:80:C2:00:00:0E
+    network_transport   L2
+    delay_mechanism     P2P
+    #
+    # Automotive Profile specific options
+    #
+    BMCA            noop
+    masterOnly      1
+    inhibit_announce    1
+    asCapable               true
+    inhibit_delay_req       1
 
 ptpd2使用方法
 ~~~~~~~~~~~~~~~~
@@ -12,7 +115,7 @@ ptpd2使用方法
 命令行参数
 ^^^^^^^^^^^^^^^^^^^
 
-ptpd2支持ptp功能，可以作为master，也可以作为slave；如果作为slave，可以从master获取时间，同步J6X的PHC时间和系统时间。
+ptpd2支持gptp功能，主要作为slave功能使用，从master获取时间，同步J6X的PHC时间和系统时间。
 
 可以通过use ptpd2查看帮助信息：
 
@@ -353,14 +456,14 @@ ptpd2支持ptp功能，可以作为master，也可以作为slave；如果作为s
 命令行参数
 ^^^^^^^^^^^^^
 
-下面示范如何通过ptpd2，将master的网卡时间同步到slave的网卡时间和系统时间。用户需要保证master设备和slave设备之间网络联通，这里我们Master借助Linux环境。
+下面示范如何通过ptpd2，将master的网卡时间同步到slave的网卡时间和系统时间。用户需要保证master设备和slave设备之间网络联通。
 
 
 Master端执行如下命令:
 
 .. code:: shell
 
-    ptp4l -i eth1 -m -l 7
+    ptp4l -P -2 -H -i dwceqos1 -m -l 7
 
 
 
@@ -368,7 +471,7 @@ Slave端执行如下命令:
 
 .. code:: shell
 
-    ptpd2 -sCEVi dwceqos1
+    ptpd2 -sCPTVi dwceqos1
 
 Log示例
 ^^^^^^^^^^^^^

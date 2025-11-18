@@ -31,7 +31,11 @@
  * @def ROUTER_MAX_INDEX
  * the max index of one router's group
 */
-#define ROUTER_MAX_INDEX 16U
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	#define ROUTER_MAX_INDEX 2U
+#else
+	#define ROUTER_MAX_INDEX 16U
+#endif
 
 /**
  * @def ROUTER_SW_TRIG_REG_GAP
@@ -43,7 +47,11 @@
  * @def ROUTER_REG_LEN
  * the length of router's register
 */
-#define ROUTER_REG_LEN  (0x9034)
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	#define ROUTER_REG_LEN  (0x9030)
+#else
+	#define ROUTER_REG_LEN  (0x9034)
+#endif
 
 /**
  * @def ROUTER_DEVICE_TREE_IDX_NAME

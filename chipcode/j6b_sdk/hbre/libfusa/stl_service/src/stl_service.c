@@ -20,7 +20,6 @@
 #include <stdbool.h>
 #include <sys/eventfd.h>
 #else
-#include "osal.h"
 #include "stl_service_qnx.h"
 #endif
 

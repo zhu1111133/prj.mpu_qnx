@@ -37,9 +37,11 @@ typedef enum {
 	HB_ST_SM2_DSA_TEST,
 	HB_ST_SM2_KEP_TEST,
 	HB_ST_SM2_PKE_TEST,
+#ifndef  CONFIG_HB_SM9_NOT_SUPPORT
 	HB_ST_SM9_DSA_TEST,
 	HB_ST_SM9_KEP_TEST,
 	HB_ST_SM9_PKE_TEST,
+#endif /*  CONFIG_HB_SM9_NOT_SUPPORT */
 	HB_ST_ED448_TEST,
 	HB_ST_X448_TEST,
 	HB_ST_AES128_SIGN_TEST,
@@ -62,9 +64,11 @@ typedef enum {
 	HB_ST_SM2_DSAPUB_TEST,
 	HB_ST_SM2_KEPPUB_TEST,
 	HB_ST_SM2_PKEPUB_TEST,
+#ifndef  CONFIG_HB_SM9_NOT_SUPPORT
 	HB_ST_SM9_DSAPUB_TEST,
 	HB_ST_SM9_KEPPUB_TEST,
 	HB_ST_SM9_PKEPUB_TEST,
+#endif /*  CONFIG_HB_SM9_NOT_SUPPORT */
 	HB_ST_ED448PUB_TEST,
 	HB_ST_X448PUB_TEST,
 }hb_st_key_type_test;
@@ -116,9 +120,11 @@ hb_st_key_info_test key_info_map[] = {
 {256, TEE_TYPE_SM2_DSA_KEYPAIR, "new 256 keytype=0xA1000045", "", "", "", "", "", "", ""},
 {256, TEE_TYPE_SM2_KEP_KEYPAIR, "new 256 keytype=0xA1000046", "", "", "", "", "", "", ""},
 {256, TEE_TYPE_SM2_PKE_KEYPAIR, "new 256 keytype=0xA1000047", "", "", "", "", "", "", ""},
+#ifndef  CONFIG_HB_SM9_NOT_SUPPORT
 {256, TEE_TYPE_SM9_DSA_KEYPAIR, "new 256 keytype=0xA100004a", "", "", "", "", "", "", ""},
 {256, TEE_TYPE_SM9_KEP_KEYPAIR, "new 256 keytype=0xA100004b", "", "", "", "", "", "", ""},
 {256, TEE_TYPE_SM9_PKE_KEYPAIR, "new 256 keytype=0xA100004c", "", "", "", "", "", "", ""},
+#endif /*  CONFIG_HB_SM9_NOT_SUPPORT */
 {456 , TEE_TYPE_ED448_KEYPAIR, "new 456 keytype=0xA1000048", "", "", "", "", "", "", ""},
 {456, TEE_TYPE_X448_KEYPAIR, "new 456 keytype=0xA1000049", "", "", "", "", "", "", ""},
 {128, TEE_TYPE_AES, "new 128 keytype=0xA0000010", "/app/sample/S83_Sample/S83E04_Module/secure_storage_sample/bin/hbst/aes128", "/app/sample/S83_Sample/S83E04_Module/secure_storage_sample/bin/hbst/aes128kek", "/app/sample/S83_Sample/S83E04_Module/secure_storage_sample/bin/hbst/aes128sign", "/app/sample/S83_Sample/S83E04_Module/secure_storage_sample/bin/hbst/aes128keksign", "/storage/secure/aes128new", "/storage/secure/aes128sign", "/storage/secure/aes128keksign"},
@@ -142,9 +148,11 @@ hb_st_key_info_test key_info_map[] = {
 {256, TEE_TYPE_SM2_DSA_PUBLIC_KEY, "new 256 keytype=0xA0000045", "/app/sample/S83_Sample/S83E04_Module/secure_storage_sample/bin/hbst/sm2_public_key.pem", "", "", "", "", "", ""},
 {256, TEE_TYPE_SM2_KEP_PUBLIC_KEY, "new 256 keytype=0xA0000046", "", "", "", "", "", "", ""},
 {256, TEE_TYPE_SM2_PKE_PUBLIC_KEY, "new 256 keytype=0xA0000047", "", "", "", "", "", "", ""},
+#ifndef  CONFIG_HB_SM9_NOT_SUPPORT
 {256, TEE_TYPE_SM9_DSA_PUBLIC_KEY, "new 256 keytype=0xA000004a", "", "", "", "", "", "", ""},
 {256, TEE_TYPE_SM9_KEP_PUBLIC_KEY, "new 256 keytype=0xA000004b", "", "", "", "", "", "", ""},
 {256, TEE_TYPE_SM9_PKE_PUBLIC_KEY, "new 256 keytype=0xA000004c", "", "", "", "", "", "", ""},
+#endif /*  CONFIG_HB_SM9_NOT_SUPPORT */
 {456, TEE_TYPE_ED448_PUBLIC_KEY, "new 456 keytype=0xA0000048", "", "", "", "", "", "", ""},
 {456, TEE_TYPE_X448_PUBLIC_KEY, "new 456 keytype=0xA0000049", "", "", "", "", "", "", ""},
 };
@@ -640,6 +648,7 @@ int64_t GenkeyReadExportImportTest()
 	return ret;
 }
 
+#ifndef  CONFIG_HB_SM9_NOT_SUPPORT
 int64_t GenkeySM9TMPTest()
 {
 	int64_t key_ser;
@@ -676,6 +685,7 @@ int64_t GenkeySM9TMPTest()
 	ret = hb_st_key_invalidate(masterkey_id);
 	return ret;
 }
+#endif /*  CONFIG_HB_SM9_NOT_SUPPORT */
 
 int64_t DscriptionImportSearchTest()
 {
@@ -1388,7 +1398,7 @@ int64_t GenkeyExportStoreImportToOpteeTest()
 		return 1;
 	}
 
-	printf("%lx\n\r", key_ser2);
+	/* printf("%lx\n\r", key_ser2); */
 
 	free(key_meta_data);
 
@@ -1410,7 +1420,9 @@ struct testList list[] = {
 	{DirectImportTest, (char *)"DirectImportTest"},
 	{shortKeySignImportTest, (char *)"shortKeySignImportTest"},
 	{GenkeyReadExportImportTest, (char *)"GenkeyReadExportImportTest"},
+#ifndef  CONFIG_HB_SM9_NOT_SUPPORT
 	{GenkeySM9TMPTest, (char *)"GenkeySM9TMPTest"},
+#endif /*  CONFIG_HB_SM9_NOT_SUPPORT */
 	{DscriptionImportSearchTest, (char *)"DscriptionImportSearchTest"},
 	{DscriptionDirectImportTest, (char *)"DscriptionDirectImportTest"},
 	{InitControlTest, (char *)"InitControlTest"},

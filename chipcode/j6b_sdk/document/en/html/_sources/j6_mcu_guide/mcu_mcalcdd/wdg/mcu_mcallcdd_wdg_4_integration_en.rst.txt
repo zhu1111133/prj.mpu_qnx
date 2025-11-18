@@ -27,7 +27,7 @@ Reference Configuration
 
 - In a multi-core scenario, users add the WDG instance module they need to use to the project, enable the binding option for each instance's configuration.
 
-- The binding option requires all instances in the project to be consistent, either fully enabled or fully disabled; In the enabled state, different instances can configure the cores by: :doc:`multicore configuration <../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration_en>`.
+- The binding option requires all instances in the project to be consistent, either fully enabled or fully disabled; In the enabled state, different instances can configure the cores by: :doc:`Resource/EcuC/Os User Manual <../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration_en>`.
 
 .. image:: media_en/Wdg_Multicore.png
     :align: center
@@ -36,6 +36,7 @@ Reference Configuration
 Initialization and Scheduling
 ---------------------------------------------------------------------
 WDG uses initialization functions for initialization and does not involve scheduling.
+
 The Wdgx_Init function is the representation of the Wdg_init standard interface on different instances.
 
 The following sequence diagram is from the AUTOSAR_SWS_WatchdogDriver.pdf.
@@ -137,24 +138,45 @@ The window watchdog supports two modes: one where the first timeout triggers an 
 
 .. _config-details:
 
-Precautions
+Notes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-EB Configures WdgEnableFlushByself to be Disabled
+The usage of WDG API and timing diagrams shall be consistent with those provided in the AUTOSAR documentation.
+
+Wdgx_SetTriggerCondition refreshes the timeout value in the software context.
+
+
+EB Configuration: WdgEnableFlushByself Enabled
 ***************************************************************************************************
-The WDG API interface usage is consistent with the sequence diagrams provided in the AUTOSAR documentation in the "Sequence" section. The Wdgx_SetTriggerCondition refreshes the software timeout. For example, if the SetTriggerCondition timeout is set to 100ms, it means that if SetTriggerCondition is not called within 100ms, the WDG will time out.
+The WDG API only implements the hardware functionality of WDG itself.
 
-When EB configures WdgEnableFlushByself as disabled, the underlying system triggers the watchdog feeding via a GPT timer interrupt based on the hardware mode and timeout settings in SetMode. For instance, if the hardware mode is a non-window watchdog and the timeout is set to 20ms, the GPT will feed the watchdog at 10ms (half the timeout), and the remaining time of 100ms set in SetTriggerCondition (originally 100ms) will be updated to 90ms.
-If the hardware mode is a windowed watchdog with a timeout of 20ms, the GPT will feed the watchdog at 30ms (1.5 times the timeout), and the remaining time of 100ms set in SetTriggerCondition will be updated to 70ms. When the GPT timer interrupt triggers and finds that the remaining time in SetTriggerCondition is less than the WDG hardware timeout, it indicates that even if the next GPT timer interrupt is triggered, it will no longer be able to refresh the WDG's hardware timeout. At this point, the WDG is about to time out, and the GPT timer trigger will stop.
+1. The actual settable hardware timeout values for WDG are discrete, with available options being: 3, 6, 13, 26, 52, 104, 209, 419, 838, 1677, 3355, 6710, 13421, 26843, 53687, and 107375 (in milliseconds).
 
-EB Configures WdgEnableFlushByself to be Enabled
+2. Wdgx_SetTriggerCondition can be set to any value between 0 and 65535. The actual effective timeout will be the first available value that is greater than or equal to the set value. For example:
+
+ * Wdgx_SetTriggerCondition(50) will actually set the timeout to 52ms.
+
+ * Wdgx_SetTriggerCondition(0) means no hardware watchdog refresh will be triggered.
+
+ * Wdgx_SetTriggerCondition(50) means setting the WDG hardware timeout to 52ms and triggering one hardware refresh.
+
+3. After Wdgx_SetMode is called, the timeout value corresponding to the new mode does not take effect immediately. It only becomes effective after Wdgx_SetTriggerCondition is called once.
+
+
+EB Configuration: WdgEnableFlushByself Disabled
 ***************************************************************************************************
-The WDG API interface is used in the following custom manner.
+In addition to the WDG hardware functionality, the WDG API will also enable an additional Timer to assist with finer-grained timeout configuration.
 
-The hardware timeout value of the WDG is not continuous. The selectable values are 3, 6, 13, 26, 52, 104, 209, 419, 838, 1677, 3355, 6710, 13421, 26843, 53687, and 107375. In Wdgx_SetTriggerCondition, any value between 0 and 65535 can be set, but the actual effective timeout is the first selectable value that is greater than or equal to the set value. 
-For example, if Wdgx_SetTriggerCondition(50) is used, the actual timeout will be set to 52ms.
+1. If Wdgx_SetTriggerCondition is set to 100ms, it means that failure to call Wdgx_SetTriggerCondition within 100ms will cause a WDG timeout.
 
-The meaning of Wdgx_SetTriggerCondition(0) is that it does not trigger the hardware watchdog feed. The meaning of Wdgx_SetTriggerCondition(50) is to set the hardware timeout of the WDG to 52ms and trigger a hardware feed.
+2. The WDG hardware mode and timeout value configured in EB will determine the GPT timer period. WDG will automatically trigger GPT to run and implement watchdog refresh in the GPT callback function.
 
-The Wdgx_SetTriggerCondition refreshes the WDG's own timeout, which is essentially feeding the hardware watchdog. Therefore, it is necessary to ensure that Wdgx_SetTriggerCondition is called within the allowed feeding period for the corresponding mode.
+ * For non-window watchdog mode with timeout set to 20ms: GPT will perform refresh when 0.5 * timeout (10ms) is reached, and update the remaining time set by SetTriggerCondition from 100ms to 90ms.
 
-A characteristic of the WDG hardware is that the timeout setting takes effect only after a watchdog feed. Thus, after calling Wdgx_SetMode, the timeout value for the corresponding mode does not take effect immediately. It will only take effect after a Wdgx_SetTriggerCondition call.
+ * For window watchdog mode with timeout set to 20ms: GPT will perform refresh when 1.5 * timeout (30ms) is reached, and update the remaining time set by SetTriggerCondition from 100ms to 70ms.
+
+3. When the GPT callback function detects that the remaining time is less than the WDG hardware timeout, it means the next GPT interrupt won't be able to refresh in time, and GPT will stop running.
+
+
+Handling WDG Timeout Events
+***************************************************************************************************
+When MCU SafetyLib is enabled, WDG timeout events will report FUSA errors. If SoC reset is required, it should be handled in the CustomHandler of the SafetyLib framework.

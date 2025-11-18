@@ -215,6 +215,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -481,7 +488,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC User Manual</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
       
     
     </li>
@@ -584,6 +591,20 @@
     
     
       <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
       
     
     </li>
@@ -692,7 +713,7 @@
 <h1 id="j6-mcu-guide-mcu-mcalcdd-adc-mcu-mcallcdd-adc-4-integration-en--page-root"><span class="section-number">3.1.5. </span>Integration Guide<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-adc-mcu-mcallcdd-adc-4-integration-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="eb-configuration">
 <h2 id="eb-configuration"><span class="section-number">3.1.5.1. </span>EB Configuration<a class="headerlink" href="#eb-configuration" title="Link to this heading">¶</a></h2>
-<p>The J6X ADC has one ADC hardware unit, which includes 14 channels (0-13).</p>
+<p>The J6X ADC has one ADC hardware unit, which includes 9 channels (0-8).</p>
 <section id="adc-page">
 <h3 id="adc-page"><span class="section-number">3.1.5.1.1. </span>ADC Page<a class="headerlink" href="#adc-page" title="Link to this heading">¶</a></h3>
 <section id="config-variant-post-build-variant-used">
@@ -737,7 +758,7 @@
 <ul class="simple">
 <li><p>Adc Use Software Injected Groups: Enables or disables software-triggered injected sampling.</p></li>
 <li><p>Adc Enable DMA support: Enables or disables ADC DMA functionality (not supported).</p></li>
-<li><p>Adc Use Hardware Normal Groups: Enables or disables hardware-triggered normal sampling.</p></li>
+<li><p>Adc Use Hardware Normal Groups: Enables or disables hardware-triggered normal sampling (currently not supported).</p></li>
 <li><p>Adc Enable/Disable Channels API: Enables or disables ADC channel enable/disable functionality.</p></li>
 <li><p>Adc Enable Watchdog Api: Enables or disables ADC watchdog functionality.</p></li>
 <li><p>Adc Enable Raw Data Read Api: Enables or disables ADC raw data reading functionality.</p></li>
@@ -748,10 +769,10 @@
 <li><p>Adc Enable Configure Threshold API: Enables or disables ADC watchdog threshold configuration.</p></li>
 <li><p>Adc Enable Calibration API: Enables or disables ADC calibration functionality.</p></li>
 <li><p>Adc Enable Self Test API: Enables or disables ADC self-test functionality.</p></li>
-<li><p>Adc Channel Indexes Symbolic Names: Allows independent naming of ADC groups (not supported, can be optimized and removed in the future).</p></li>
+<li><p>Adc Channel Indexes Symbolic Names: Allows independent naming of ADC groups (not supported).</p></li>
 <li><p>Adc Multicore Support: Enables or disables ADC multicore support (not supported).</p></li>
-<li><p>Adc Set Channel API: Sets ADC channel API (not currently used, planned for removal).</p></li>
-<li><p>Adc Sar Dev Error Detect: Not in use, planned for removal.</p></li>
+<li><p>Adc Set Channel API: Sets ADC channel API (not currently used).</p></li>
+<li><p>Adc Sar Dev Error Detect: Not in use.</p></li>
 </ul>
 </section>
 <section id="adcpublishedinformation">
@@ -761,8 +782,8 @@
 </ul>
 <img alt="../../../_images/EB_043.png" class="align-center" src="../../../_images/EB_043.png"/>
 <ul class="simple">
-<li><p>Adc Channel Value Signed: Not in use, planned for removal.</p></li>
-<li><p>Adc Group First Channel Fixed: Not in use, planned for removal.</p></li>
+<li><p>Adc Channel Value Signed: Not in use.</p></li>
+<li><p>Adc Group First Channel Fixed: Not in use.</p></li>
 <li><p>Adc Max Channel Resolution: Fixed at 12-bit resolution; not configurable.</p></li>
 </ul>
 </section>
@@ -823,7 +844,7 @@
 <h5 id="adcgroupecucpartitionref"><span class="section-number">3.1.5.1.2.2.3. </span>AdcGroupEcucPartitionRef<a class="headerlink" href="#adcgroupecucpartitionref" title="Link to this heading">¶</a></h5>
 <img alt="../../../_images/EB_10.png" class="align-center" src="../../../_images/EB_10.png"/>
 <ul class="simple">
-<li><p>AdcGroupEcucPartitionRef: Related to ADC Group Partition (not currently considered).</p></li>
+<li><p>AdcGroupEcucPartitionRef: Related to ADC Group Partition.</p></li>
 </ul>
 </section>
 </section>
@@ -1067,7 +1088,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

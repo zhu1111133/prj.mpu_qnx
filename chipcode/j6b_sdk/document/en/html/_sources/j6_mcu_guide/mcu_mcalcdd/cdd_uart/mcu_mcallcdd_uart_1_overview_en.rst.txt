@@ -16,7 +16,7 @@ Assumptions and Limitations
 - Supported stop bit configurations: 1, 1.5, 2 stop bits.
 - DMA mode support (In DMA mode, the data sending and receiving buffers need to be aligned to 64 bytes, and the data length means a multiple of 8 bytes).
 
-Restrictions exist for multi-core usage. For detailed information, refer to the relevant section: :ref:`uart Multicore Support`.
+Restrictions exist for multi-core usage. For detailed information, refer to the relevant section: :ref:`UART Multicore Support`.
 
 Dependencies
 ---------------------------------------------------------------------

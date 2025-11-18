@@ -215,6 +215,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -419,7 +426,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC User Manual</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
       
     
     </li>
@@ -525,6 +532,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -606,15 +627,15 @@
 </li>
 <li><p>Adc Generated Files:</p>
 <ul>
-<li><p>Config/McalCdd/gen_xxx/inc/Adc_PBcfg.h</p></li>
-<li><p>Config/McalCdd/gen_xxx/inc/Adc_Cfg.h</p></li>
-<li><p>Config/McalCdd/gen_xxx/src/Adc_PBcfg.c</p></li>
+<li><p>Config/McalCdd/gen_xxx/Adc/inc/Adc_PBcfg.h</p></li>
+<li><p>Config/McalCdd/gen_xxx/Adc/inc/Adc_Cfg.h</p></li>
+<li><p>Config/McalCdd/gen_xxx/Adc/src/Adc_PBcfg.c</p></li>
 </ul>
 </li>
 </ul>
 <section id="file-diagram">
 <h3 id="file-diagram"><span class="section-number">3.1.2.3.1. </span>File Diagram<a class="headerlink" href="#file-diagram" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/FileDiagram3.png" class="align-center" src="../../../_images/FileDiagram3.png"/>
+<img alt="../../../_images/FileDiagram.png" class="align-center" src="../../../_images/FileDiagram.png"/>
 </section>
 </section>
 <section id="descriptions">
@@ -623,7 +644,7 @@
 <p>The ADC module refers to the analog-to-digital converter unit within the controller. It provides services to start and stop conversions separately, enabling and disabling trigger sources for conversions. Additionally, it offers services to enable/disable notification mechanisms and routines for querying the status and results of conversions.</p>
 <p>The Adc module operates on Adc channel groups, which are composed of Adc channels. An Adc channel group combines analog input pins (Adc channels), the required Adc circuitry, and conversion result registers into a single entity, which can be individually controlled and accessed through the Adc module.</p>
 <p>As shown in the figure below, the Adc provides interfaces to the upper layer while hiding the underlying hardware.</p>
-<img alt="../../../_images/overview5.png" class="align-center" src="../../../_images/overview5.png"/>
+<img alt="../../../_images/overview.png" class="align-center" src="../../../_images/overview.png"/>
 </section>
 </section>
 
@@ -674,7 +695,7 @@
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

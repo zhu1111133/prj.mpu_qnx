@@ -67,8 +67,3 @@ __BEGIN_DECLS
 __END_DECLS
 
 #endif /* DEFAULTS_H_ */
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/hardware/branches/release/lib/input/gestures/public/gestures/defaults.h $ $Rev: 812267 $")
-#endif

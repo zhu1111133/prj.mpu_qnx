@@ -1123,6 +1123,7 @@ static s32 hobot_vin_node_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, (void *)vin_node);
 	osal_mutex_init(&vin_node->mlock);  /*PRQA S 3334*/
+	osal_mutex_init(&vin_node->attch_mlock);
 	osal_atomic_set(&vin_node->open_cnt, 0);
 
 	for (i = 0; i < (u32)VIN_MAX_DEVICES; i++) {

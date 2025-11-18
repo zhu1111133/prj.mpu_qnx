@@ -31,12 +31,13 @@ Example: EthCtrlConfig
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 The EthCtrlConfig configuration set is specific to the controller. The following is a reference configuration:
 
-.. image:: media_en/image4.png
+
+.. image:: media_en/image4_j6b.png
     :align: center
 
 - The ETH controller index number EthCtrlIdx is a non-configurable parameter.
 - The MAC address can be statically configured as "66:55:44:33:22:11".
-- Based on the hardware design of the RGMII signal interface, the MAC type EthCtrlMacLayerType should be set to ETH_MAC_LAYER_TYPE_XGMII, and the subtype EthCtrlMacLayerSubType should be set to REDUCED. Speed support includes 100M/1000M, and EthCtrlMacLayerSpeed is set to ETH_MAC_LAYER_SPEED_1G in this example.
+- Based on the hardware design of the RMII signal interface, select ETH_MAC_LAYER_TYPE_XMII for the MAC type EthCtrlMacLayerType and REDUCED for the subtype EthCtrlMacLayerSubType. The maximum supported rate is 100M. Here, set EthCtrlMacLayerSpeed to ETH_MAC_LAYER_SPEED_100M.
 - The working mode can be selected as interrupt or polling by enabling or disabling RX/TX interrupts.
 - The MDIO interface type clause22/clause45 can be enabled or disabled via EthCtrlEnableMii or EthCtrlEnableMmd, respectively.
 - The Ecuc is only referenced in multi-core configuration scenarios and is disabled in this example.
@@ -49,7 +50,8 @@ The EthCtrlConfigEgressFifo configuration set is the configuration of the FIFO a
     :align: center
 
 
-- There are 4 FIFOs at the egress, and the buffer of each FIFO can be configured independently. The length of each buffer ranges from 64 to 1536 (Bytes). The recommended value is 1536 (Bytes). The buffer must be an integer multiple of 8 bytes. The number of buffers ranges from 4 to 2048. The total size of the Buffer should be less than the space allocated by the SRAM for the ETH module. The index of the FIFO at the egress ranges from 0 to 5. The TX callback function for each FIFO is Eth_TxIrqCallback.
+
+- There are 4 FIFOs at the egress, and the buffer of each FIFO can be configured independently. The length of each buffer ranges from 64 to 1536 (Bytes). The recommended value is 1536 (Bytes). The buffer must be an integer multiple of 8 bytes. The number of buffers ranges from 4 to 2048. The total size of the Buffer should be less than the space allocated by the SRAM for the ETH module. The index of the FIFO at the egress ranges from 0 to 3. The TX callback function for each FIFO is Eth_TxIrqCallback.
 
 .. image:: media_en/image6.png
     :align: center
@@ -209,6 +211,32 @@ Memmap
 |                                       | Variable      | End of above section.   |
 | Eth_STOP_SEC_VAR_INIT_UNSPECIFIED     |               |                         |
 +---------------------------------------+---------------+-------------------------+
+
+IRQ
+---------------------------------------------------------------------
+
+
+
++----------------------------------+-----------+-------------------+
+|        **ISR Function**          |  **IRQ**  | **Description**   |
++----------------------------------+-----------+-------------------+
+|     MAC_TxIRQHandler(0, 0)       |   104     |    Tx Queue0      |
++----------------------------------+-----------+-------------------+
+|     MAC_TxIRQHandler(0, 1)       |   105     |    Tx Queue1      |
++----------------------------------+-----------+-------------------+
+|     MAC_TxIRQHandler(0, 2)       |   106     |    Tx Queue2      |
++----------------------------------+-----------+-------------------+
+|     MAC_TxIRQHandler(0, 3)       |   107     |    Tx Queue3      |
++----------------------------------+-----------+-------------------+
+|     MAC_RxIRQHandler(0, 0)       |   108     |    Rx Queue0      |
++----------------------------------+-----------+-------------------+
+|     MAC_RxIRQHandler(0, 1)       |   109     |    Rx Queue1      |
++----------------------------------+-----------+-------------------+
+|     MAC_RxIRQHandler(0, 2)       |   110     |    Rx Queue2      |
++----------------------------------+-----------+-------------------+
+|     MAC_RxIRQHandler(0, 3)       |   111     |    Rx Queue3      |
++----------------------------------+-----------+-------------------+
+
 
 Multicore Support
 ---------------------------------------------------------------------

@@ -7,12 +7,6 @@ cd $BENCH_MARK_PATH
 
 set -x
 
-print_help() {
-  echo "Usage: $0 [base|all]"
-  echo "  base      bench base os."
-  echo "  all       bench base os & codec & mcu & bpu & vdsp."
-  echo "  help      Display this help message."
-}
 
 test_base() {
     cd cpu && chmod +x test_cpu.sh && ./test_cpu.sh $BENCH_MARK_RESULT
@@ -25,27 +19,4 @@ test_base() {
     cd $BENCH_MARK_PATH
 }
 
-test_modules() {
-    cd codec && chmod +x test_codec.sh && ./test_codec.sh $BENCH_MARK_RESULT
-    cd $BENCH_MARK_PATH
-    cd mcu && chmod +x test_mcu.sh && ./test_mcu.sh $BENCH_MARK_RESULT
-    cd $BENCH_MARK_PATH
-    cd bpu && chmod +x test_bpu.sh && ./test_bpu.sh $BENCH_MARK_RESULT
-    cd $BENCH_MARK_PATH
-    cd vdsp && chmod +x test_vdsp.sh && ./test_vdsp.sh $BENCH_MARK_RESULT
-    cd $BENCH_MARK_PATH
-}
-
-case "$1" in
-  base)
-    test_base
-    ;;
-  all)
-    test_base
-    test_modules
-    ;;
-  help|*)
-    set +x
-    print_help
-    ;;
-esac
+test_base

@@ -590,59 +590,37 @@ static int eqos_set_mii_speed_10(struct udevice *dev)
 
 	return 0;
 }
-/*to do, need to add clock tree*/
+
 static int eqos_set_tx_clk_speed(struct udevice *dev)
 {
 	struct eqos_priv *eqos = dev_get_priv(dev);
-	//struct ofnode_phandle_args args;
-	char *config_prop = NULL;
-	//int ret = 0;
-
+	ulong rate;
+	int ret = 0;
 	debug("%s(dev=%p):\n", __func__, dev);
+	ret = clk_get_by_name(dev, "tx", &eqos->clk_tx);
+	if (ret) {
+		//pr_err("clk_get_by_name(tx) failed: %d", ret);
+		return 0;
+	}
 
 	switch (eqos->phy->speed) {
 	case SPEED_1000:
-		config_prop = "hobot,1000m-config";
+		rate = 125000000;
 		break;
 	case SPEED_100:
-		config_prop = "hobot,100m-config";
-		break;
-	case SPEED_10:
+		rate = 25000000;
 		break;
 	default:
 		pr_err("%s: invalid speed %d\n", dev->name, eqos->phy->speed);
 		return -EINVAL;
 	}
 
-
-	if (NULL == config_prop) {
-		return 0;
-	}
-
-
-#if 0
-	ret = ofnode_parse_phandle_with_args(
-		dev->node_, config_prop, NULL, 3, 0, &args);
-	if (!ret) {
-		struct regmap *regmap;
-
-		regmap = syscon_node_to_regmap(args.node);
-		if (IS_ERR(regmap)) {
-			pr_err("%s: unable to find regmap (%ld)\n", __func__,
-				PTR_ERR(regmap));
-			return PTR_ERR(regmap);
-		}
-
-		regmap_update_bits(regmap, args.args[0], args.args[1], args.args[2]);
-	}
-
-
-	//ret = clk_set_rate(&eqos->clk_tx, rate);
+	ret = clk_set_rate(&eqos->clk_tx, rate);
 	if (ret < 0) {
 		pr_err("%s: clk_set_rate(tx_clk, %lu) failed: %d\n", dev->name, rate, ret);
 		return ret;
 	}
-#endif
+
 	return 0;
 }
 
@@ -1405,12 +1383,10 @@ static int eqos_remove_resources(struct udevice *dev)
 	return 0;
 }
 
-#define ETH1_CLK_CTRL 0x25006214
 
 static int eqos_probe(struct udevice *dev)
 {
 	struct eqos_priv *eqos = dev_get_priv(dev);
-	//struct ofnode_phandle_args args;
 	int ret;
 
 	debug("%s(dev=%p):\n", __func__, dev);
@@ -1436,13 +1412,6 @@ static int eqos_probe(struct udevice *dev)
 		goto err_nodev;
 	}
 #endif
-
-	int val = dev_read_u32_default(dev, "phy-clock", 1000);
-	//pr_err("%s: phy-clock: %d\n", dev->name, val);
-	if(val == 100){
-		writel(0x109, (void *)ETH1_CLK_CTRL); // ETH1 100M
-	}
-
 
 	ret = eqos_probe_resources_core(dev);
 	if (ret < 0) {
@@ -1471,34 +1440,10 @@ static int eqos_probe(struct udevice *dev)
 		pr_err("%s: mdio_register() failed: %d\n", dev->name, ret);
 		goto err_free_mdio;
 	}
-#if 0
-	ret = ofnode_parse_phandle_with_args(
-		dev->node_, "hobot,pin-config", NULL, 3, 0, &args);
-	if (!ret) {
-		struct regmap *regmap;
 
-		regmap = syscon_node_to_regmap(args.node);
-		if (IS_ERR(regmap)) {
-			pr_err("%s: unable to find regmap (%ld)\n", __func__,
-				PTR_ERR(regmap));
-			return PTR_ERR(regmap);
-		}
-		regmap_update_bits(regmap, args.args[0], args.args[1], args.args[2]);
-	}
-
-	ret = reset_get_bulk(dev, &eqos->reset_bulk);
-	if (ret) {
-		dev_warn(dev, "%s: Can't get reset: %d\n", dev->name, ret);
-		goto err_reset_bulk;
-	}
-	reset_assert_bulk(&eqos->reset_bulk);
-	udelay(1);
-	reset_deassert_bulk(&eqos->reset_bulk);
-#endif
 	debug("%s: OK\n", __func__);
 	return 0;
 
-//err_reset_bulk:
 err_free_mdio:
 	mdio_free(eqos->mii);
 err_remove_resources_tegra:

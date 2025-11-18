@@ -957,6 +957,13 @@ s32 cim_set_ochn_attr(struct vio_video_ctx *vctx, vin_ochn_attr_t *cim_ochn_attr
 	cim = cim_get_dev(subdev->vin_node_dev->hw_id);
 	ochn_id = (u8)(vctx->id - VNODE_ID_CAP);
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if (cim->hw_id == 0u && ipi_channel== 0u && cim_ochn_attr->ddr_en != 0u) {
+		vio_err(" %s invalid param :ddr_enable = %d, %s", __func__, cim_ochn_attr->ddr_en,
+				"The main channel of CIM0/IPI0 on the J6B platform does not support DDR write operations.");
+		return -EINVAL;
+	}
+#endif
 	cim_config_common_ochn(subdev, ochn_id, &cim_ochn_attr->vin_basic_attr);
 
 	if (ochn_id == (u8)VIN_MAIN_FRAME) {
@@ -1427,7 +1434,7 @@ s32 cim_subdev_init(struct vio_video_ctx *vctx, cim_attr_t *cim_attr)
 		camsys_set_wt_ctrl(cim->hw_id, MUTI_PASSTHRU_WT_CTRL);
 #endif
 	if (fps->skip_mode == CIM_SOFT_TIME_SKIP || cim_priv_attr->sparate_frames_en != 0u)
-		cim->process_limit[cim_priv_attr->ipi_index] = 2u;
+		cim->process_limit[cim_priv_attr->ipi_index] = 1u;
 	else
 		cim->process_limit[cim_priv_attr->ipi_index] = MAX_BUF_NUM_IN_PROCESS;
 
@@ -1441,6 +1448,7 @@ s32 cim_subdev_init(struct vio_video_ctx *vctx, cim_attr_t *cim_attr)
 	if (cim_priv_attr->ddr_en == 1u)
 		osal_set_bit((u32)VIO_NODE_DMA_OUTPUT, &vnode->state);
 	cim->vnode[cim_priv_attr->ipi_index] = vnode;
+	cim->ipi_reset_done[cim_priv_attr->ipi_index] = 0u;
 
 	vio_info("[S%d][C%d][ipi%d]%s\n", vnode->flow_id, vnode->ctx_id,
 			cim_priv_attr->ipi_index, __func__);
@@ -1480,6 +1488,7 @@ static void cim_check_exit_state(const struct vin_node_subdev *subdev)
 	struct vin_cim_private_s *cim_priv_attr;
 	struct j6_cim_dev *cim;
 	u8 ipi;
+	u64 flags = 0;
 
 	cim_priv_attr = cim_get_priv_by_subdev(subdev);
 	cim = cim_get_dev(subdev->vin_node_dev->hw_id);
@@ -1496,7 +1505,9 @@ static void cim_check_exit_state(const struct vin_node_subdev *subdev)
 
 	if (cnt == 0u || osal_test_bit((u8)CIM_DROP, &subdev->state) || cim->frame_done_checker[ipi] != 0u) {
 		cim_force_drop_frame(cim, cim_priv_attr);
+		vio_e_barrier_irqs(cim, flags);
 		cim_set_ipi_soft_reset(cim->base_reg, ipi);
+		vio_x_barrier_irqr(cim, flags);
 		vio_info("%s cim%d ipi%d exit recovery and frame_done_checker %d\n",
 			__func__, cim->hw_id, ipi, cim->frame_done_checker[ipi]);
 	}
@@ -2514,6 +2525,35 @@ static inline void cim_get_master_frameid(struct j6_cim_dev *cim, u32 flow_id, s
 	cim_get_frameid_timestamp(cim, cim_priv_attr->ipi_index, flow_id, frameid);
 }
 
+static inline void cim_master_slave_sync_cnt_shift(struct j6_cim_dev *cim, u32 cur_flow_id, u32 cnt_shift)
+{
+	struct vio_node *vnode;
+	struct vin_cim_private_s *cim_priv_attr;
+	struct vio_subdev *vdev;
+	struct vin_node_subdev *subdev;
+	u32 flow_id = cim->master_flow_id;
+
+	if (flow_id == cur_flow_id)
+		flow_id = cim->slave_flow_id;
+
+	vnode = vio_get_vnode(flow_id, VIN_MODULE);
+	if (vnode == NULL)
+		return;
+
+	vdev = vnode->ich_subdev[0];
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_01
+	//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_03
+	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
+	subdev = container_of(vdev, struct vin_node_subdev, vdev);/*PRQA S 2810,0497*/
+	cim_priv_attr = cim_get_priv_by_subdev(subdev);
+
+	if (cim_priv_attr->cnt_shift <= cnt_shift)
+		cim_priv_attr->cnt_shift = cnt_shift;
+	else {
+		vio_warn("[S%d] cur_cnt_shift %d is abnormal, target_cnt_shift %d \n", vnode->flow_id, cim_priv_attr->cnt_shift, cnt_shift);
+	}
+}
+
 /**
  * @NO{S10E04C01}
  * @ASIL{B}
@@ -2557,8 +2597,12 @@ void cim_set_group_frameid(struct vio_node *vnode)
 	cim_spin_lock_irqsave(&cim_priv_attr->ipi_slock, flags);
 	if (hw_cnt != cim_priv_attr->last_hw_frameid) {
 		frameid.frame_id += cim_priv_attr->cnt_shift * FRAME_ID_SHIFT;
-		if (hw_cnt == FRAME_ID_MAXIMUM)
+		if (hw_cnt == FRAME_ID_MAXIMUM) {
 			cim_priv_attr->cnt_shift++;
+			if (cim_priv_attr->sparate_frames_en != 0u) {
+				cim_master_slave_sync_cnt_shift(cim, vnode->flow_id, cim_priv_attr->cnt_shift);
+			}
+		}
 		cim_priv_attr->last_hw_frameid = hw_cnt;
 		memcpy(&vnode->frameid, &frameid, sizeof(struct frame_id_desc));
 		vio_dbg("S%d: frame_id update to last_hw_frameid\n", vnode->flow_id);
@@ -3005,9 +3049,11 @@ static void cim_handle_fs_status(struct j6_cim_dev *cim, u8 ipi_channel,
 	}
 
 	if (osal_test_bit((u8)CIM_DROP, &subdev->state)) {
-		if (cim_get_ipi_enable(cim->base_reg, ipi_channel) == 1u) {
+		if (cim_get_ipi_enable(cim->base_reg, ipi_channel) == 1u &&
+				cim->ipi_reset_done[ipi_channel] == 1u) {
 			osal_clear_bit((u8)CIM_DROP, &subdev->state);
 			cim_notify_cmm_mask(cim, ipi_channel, 0);
+			cim->ipi_reset_done[ipi_channel] = 0u;
 			vio_info("[S%d]%s ipi %d enable success after recovery\n",
 					vnode->flow_id, __func__, ipi_channel);
 			need_sync = 1u;
@@ -3017,6 +3063,7 @@ static void cim_handle_fs_status(struct j6_cim_dev *cim, u8 ipi_channel,
 				cim_notify_cmm_mask(cim, ipi_channel, 1);
 				vio_e_barrier_irqs(cim, flags);
 				cim_set_ipi_soft_reset(cim->base_reg, ipi_channel);
+				cim->ipi_reset_done[ipi_channel] = 1u;
 				//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 				vio_x_barrier_irqr(cim, flags);
 				cim_set_wr_data_type(cim->base_reg, ipi_channel, MAIN_WR_CH, HW_FORMAT_YUV422_8BIT);
@@ -3028,7 +3075,7 @@ static void cim_handle_fs_status(struct j6_cim_dev *cim, u8 ipi_channel,
 		}
 	}
 
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	if (cim->dma_en_record[ipi_channel] != 0u) {
 		cim->dma_en_checker[ipi_channel] = cim->dma_en_record[ipi_channel];
 		cim->dma_en_record[ipi_channel] = 0;
@@ -3419,7 +3466,7 @@ static void cim_handle_wch_done_status(struct j6_cim_dev *cim, u8 ipi_channel,
 	cim_priv_attr = cim_get_priv_by_subdev(subdev);
 	stats = &cim->stat[cim_priv_attr->ipi_index];
 
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	if (cim->dma_en_checker[ipi_channel] == 0u) {
 		vio_warn("[S%d] %s: ignore frame done\n", vnode->flow_id, __func__);
 		return;
@@ -3504,7 +3551,7 @@ static void cim_handle_wch_drop_status(struct j6_cim_dev *cim, u8 ipi_channel,
 	struct vio_framemgr *framemgr = NULL;
 	u32 q_cnt = 0;
 
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	if (cim->dma_en_checker[ipi_channel] == 0u) {
 		vio_warn("cim%d ipi%d frame done occur, ignore frame drop\n", cim->hw_id, ipi_channel);
 		return;
@@ -3681,7 +3728,7 @@ void cim_handle_interrupt(struct j6_cim_dev *cim, struct cim_irq_src_s *irq_src)
 	struct cim_irq_ipi_s irq_ipi = {0};
 	u8 fe_fs_overlap, lost_fs;
 	u64 ns;
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	u32 frame_done;
 #endif
 
@@ -3723,7 +3770,7 @@ void cim_handle_interrupt(struct j6_cim_dev *cim, struct cim_irq_src_s *irq_src)
 		subdev = container_of(vdev, struct vin_node_subdev, vdev);/*PRQA S 2810,0497*/
 		cim_priv_attr = cim_get_priv_by_subdev(subdev);
 
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP //TODO merge J6E/B
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB) //TODO merge J6E
 		frame_done = irq_ipi.wch_frame_done[MAIN_WR_CH] << MAIN_WR_CH |
 						irq_ipi.wch_frame_done[ROI_WR_CH] << ROI_WR_CH |
 						irq_ipi.wch_frame_done[EMB_WR_CH] << EMB_WR_CH;
@@ -3902,6 +3949,8 @@ static s32 cim_frame_sync(void)
 		if (cim == NULL)
 			continue;
 		for (ipi = 0u; ipi < CIM_IPI_MAX_NUM; ipi++) {
+			if (!osal_test_bit((u32)CIM_IPI0_USED + ipi, &cim->state))
+				continue;
 			vnode = cim->vnode[ipi];
 			if (vnode == NULL)
 				continue;
@@ -3984,6 +4033,8 @@ static void cim_frame_sync_periodic_check(void)
 		if (cim == NULL)
 			continue;
 		for (ipi = 0u; ipi < CIM_IPI_MAX_NUM; ipi++) {
+			if (!osal_test_bit((u32)CIM_IPI0_USED + ipi, &cim->state))
+				continue;
 			vnode = cim->vnode[ipi];
 			if (vnode == NULL)
 				continue;
@@ -4128,6 +4179,8 @@ static int32_t cim_exception_handle_thread(void *data)
 		}
 		vio_info("cim%d %s wake up\n", cim->hw_id, __func__);
 		for (ipi_channel = 0; ipi_channel < CIM_IPI_MAX_NUM; ipi_channel++) {
+			if (!osal_test_bit((u32)CIM_IPI0_USED + (u32)ipi_channel, &cim->state))
+				continue;
 			vnode = cim->vnode[ipi_channel];
 			if (vnode == NULL)
 				continue;
@@ -4156,6 +4209,7 @@ static int32_t cim_exception_handle_thread(void *data)
 					cim_notify_cmm_mask(cim, ipi_channel, 1);
 					vio_e_barrier_irqs(cim, flags);
 					cim_set_ipi_soft_reset(cim->base_reg, ipi_channel);
+					cim->ipi_reset_done[ipi_channel] = 1u;
 					//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 					vio_x_barrier_irqr(cim, flags);
 				} else {
@@ -4234,7 +4288,7 @@ static void cim_device_close(struct j6_cim_dev *cim, u32 rst_en)
 			if (cim->hw_id < CIM_LITE_HW_ID ||
 					osal_test_bit((s32)CIM_MIPI_INPUT, &cim->state) == false) {
 				vio_reset_control(VIN_MODULE, cim->hw_id, "cim_rst");
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 				vio_reset_control(VIN_MODULE, cim->hw_id, "fifo_rst");
 #endif
 			}
@@ -4293,6 +4347,9 @@ s32 cim_open(struct vio_video_ctx *vctx)
 				vio_reset_control(VIN_MODULE, cim->hw_id, "cim_rst");
 				vio_reset_control(VIN_MODULE, cim->hw_id, "fifo_rst");
 			}
+#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+			vio_reset_control(VIN_MODULE, cim->hw_id, "cim_rst");
+			vio_reset_control(VIN_MODULE, cim->hw_id, "fifo_rst");
 #endif
 		}
 		if (cim->hw_id < CIM_LITE_HW_ID) {
