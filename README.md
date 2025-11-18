@@ -97,13 +97,14 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_key
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/secure_serial_scriptAdoptive_changes.patch --whitespace=nowarn
 ```
 ## BSP V2 patches
-Patches are taken from https://inside-docupedia.bosch.com/confluence2/download/attachments/819147757/patchV2.zip?version=1&modificationDate=1763454110000&api=v2
-Documented here:
+Patches are taken from https://inside-docupedia.bosch.com/confluence2/download/attachments/819147757/patchV2.zip?version=1&modificationDate=1763454110000&api=v2 <br>
+Documented here: <br>
 https://inside-docupedia.bosch.com/confluence2/x/7TPTM
 
 ```
 git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_partition_hr0.6.0_v2.patch
 git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_qnx_basic_configuration_hr0.6.0_v2.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_temp_mcu_predelivery_hr0.6.0_v2.patch
 ```
 
 MPU SW compilation
