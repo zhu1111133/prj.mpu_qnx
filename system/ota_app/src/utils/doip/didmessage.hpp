@@ -260,6 +260,80 @@ public:
     UInt32 counter_{};
 };
 
+// Public Srv Data write
+class DID_F011_PublicSrvDataWriting : public DID_MessageBaseWrite
+{
+public:
+    DID_F011_PublicSrvDataWriting()
+        : DID_MessageBaseWrite{DID_PUBLIC_SRV_DATA}
+    {
+    }
+
+protected:
+    bool parseMsg(const Vector<UInt8>& buffer) override
+    {
+        Bool bRet = Deserialzers::parseMsg(buffer);
+        /* PRQA S 3230 EOF #RB_DEVIATION_PJ-W3_qacpp_3230 */
+        bRet = bRet && getValue(data, 32);  // Read 32 bytes for Public Srv Data
+        return bRet;
+    }
+
+public:
+    Vector<UInt8> data{};
+};
+
+// Public Srv Data read
+class DID_F011_PublicSrvDataReadingAck : public DID_MessageBaseReadAck
+{
+public:
+    DID_F011_PublicSrvDataReadingAck() = delete;
+    explicit DID_F011_PublicSrvDataReadingAck(Vector<UInt8> inData)
+        : DID_MessageBaseReadAck{DID_PUBLIC_SRV_DATA}, data(std::move(inData))
+    {
+    }
+
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(data);
+        return Serialzers::serialzeMsg();
+    }
+
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(data);
+        return UDSMessage::getPayload();
+    }
+
+public:
+    Vector<UInt8> data{};
+};
+
+// SW Version read
+class DID_F0F5_SwVersionReadingAck : public DID_MessageBaseReadAck
+{
+public:
+    DID_F0F5_SwVersionReadingAck() = delete;
+    explicit DID_F0F5_SwVersionReadingAck(Vector<UInt8> inData)
+        : DID_MessageBaseReadAck{DID_SW_VERSION}, data(std::move(inData))
+    {
+    }
+
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(data);
+        return Serialzers::serialzeMsg();
+    }
+
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(data);
+        return UDSMessage::getPayload();
+    }
+
+public:
+    Vector<UInt8> data{};
+};
+
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch
