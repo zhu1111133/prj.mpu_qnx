@@ -12,7 +12,7 @@ The following chapter describes all requirements for `eMMC driver`.
    :da_security_relevance: No
    :da_status: Submitted
    :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
-   :da_cfr_index: High
+   :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
 
@@ -32,7 +32,7 @@ The following chapter describes all requirements for `eMMC driver`.
    :da_security_relevance: No
    :da_status: Submitted
    :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
-   :da_cfr_index: High
+   :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
 
@@ -46,7 +46,7 @@ The following chapter describes all requirements for `eMMC driver`.
    :da_security_relevance: No
    :da_status: Submitted
    :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
-   :da_cfr_index: High
+   :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
 
