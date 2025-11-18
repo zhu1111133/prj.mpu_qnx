@@ -29,7 +29,7 @@ Documented in https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/8
 ```
 git apply --reject --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_patch_variant_handlingg_hr0.6.0.patch --whitespace=nowarn
 
---> Results in 
+--> Results in
 Checking patch chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin...
 error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin' (30953ee49aff60af83071a732c5d8e202cb9ba04), which does not match the current contents.
 error: chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin: patch does not apply
@@ -54,7 +54,7 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_patch_device_t
 
 ```
 git apply --reject --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_temp_mcu_predelivery_hr0.6.0.patch --whitespace=nowarn
---> Results in 
+--> Results in
 error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_1B_B0_V1.0.bin' (d290b43e92e2b8bcea3501c72dedcfd8682a9e55), which does not match the current contents.
 error: chipcode/j6b_sdk/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_1B_B0_V1.0.bin: patch does not apply
 error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_2B_B0_V1.0.bin' (b1f6adc5fcc7745d38f34dfbdab12f6019d16975), which does not match the current contents.
@@ -87,6 +87,7 @@ https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/261
 ```
 git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_libcam_src_sensor_ovx8dstd_hr0.6.0.patch
 git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/01_mirror_flip_settingfor2box_hr.0.6.0.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_libvpf_src_vpf_isp_tool_hb_isp_internal_data_hr.0.6.0.patch
 ```
 
 ## SECURITY patches
