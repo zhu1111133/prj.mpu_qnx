@@ -103,6 +103,7 @@ https://inside-docupedia.bosch.com/confluence2/x/7TPTM
 
 ```
 git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_partition_hr0.6.0_v2.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_qnx_basic_configuration_hr0.6.0_v2.patch
 ```
 
 MPU SW compilation
