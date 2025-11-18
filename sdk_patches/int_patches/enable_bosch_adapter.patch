@@ -1,0 +1,151 @@
+diff --git a/.gitignore b/.gitignore
+index d77e88defd..649609f3df 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -33,6 +33,7 @@ hardware/basesys-qnx/global_time/aarch64/le/global_time
+ hardware/basesys-qnx/gpio/resmgr/aarch64/le/gpio
+ hardware/basesys-qnx/gpio/test/aarch64/le/gpio_test
+ hardware/basesys-qnx/hb_reboot/hb_reboot/aarch64/le/hb_reboot
++hardware/basesys-qnx/hbinitrc/aarch64/le/hbinitrc
+ hardware/basesys-qnx/i2c/j6/aarch64/le/i2c-j6
+ hardware/basesys-qnx/pinctrl/resmgr/aarch64/le/pinctrl
+ hardware/basesys-qnx/pps/aarch64/le/pps
+@@ -44,6 +45,8 @@ hardware/basesys-qnx/tee/optee_service/aarch64/le/optee
+ hardware/basesys-qnx/tee/security/aarch64/le/sversion
+ hardware/basesys-qnx/watchdog/aarch64/le/watchdog
+ hardware/bpu/aarch64/le/bpu
++hardware/bsp-qnx/src/hardware/devb/sdmmc/aarch64/hobotj6x.le/devb-sdmmc-hobotj6x
++hardware/bsp-qnx/src/hardware/devb/sdmmc/aarch64/hobotj6x.le/devb-sdmmc-hobotj6x.map
+ hardware/camsys/aarch64/le/camsys
+ hardware/minsys-qnx/prebuilt/aarch64le/bin/timestamp
+ hardware/minsys-qnx/prebuilt/aarch64le/bin/wdtkick
+@@ -56,6 +59,8 @@ hbre/boot-utils/Makefile.dnm
+ hbre/cgroup
+ hbre/hbutils/bpu_group_ratio/Makefile.dnm
+ hbre/hbutils/hrut_ddr/aarch64/le/hrut_ddr
++hbre/hbutils/hrut_ddr_ecc/hrut_ddr_misc/aarch64/le/hrut_ddr_misc
++hbre/hbutils/hrut_ddr_ecc/hrut_ddr_ssmod/aarch64/le/hrut_ddr_ssmod
+ hbre/hbutils/hrut_mac/aarch64/le/hrut_mac
+ hbre/hbutils/log/aarch64/le/hrut_remoteproc_log
+ hbre/hbutils/log/hsm_log/aarch64/le/hsm_log
+@@ -102,10 +107,12 @@ test/samples/platform_samples/source/S83_Sample/S83E02_Communication/canhal_samp
+ test/samples/platform_samples/source/S83_Sample/S83E02_Communication/ipc_sample/aarch64/le/libipcf_hal_sample
+ test/samples/platform_samples/source/S83_Sample/S83E02_Communication/libhbmem_sample/aarch64/le/libhbmem_sample
+ test/samples/platform_samples/source/S83_Sample/S83E02_Communication/network_sample/client/aarch64/le/network_sample_client
++test/samples/platform_samples/source/S83_Sample/S83E02_Communication/network_sample/pkt-gen/aarch64/le/pkt-gen
+ test/samples/platform_samples/source/S83_Sample/S83E02_Communication/network_sample/server/aarch64/le/network_sample_server
+ test/samples/platform_samples/source/S83_Sample/S83E03_BaseService/diagnose_sample/aarch64/le/diagnose_sample
+ test/samples/platform_samples/source/S83_Sample/S83E04_Module/camera_sample/aarch64/le/camera_sample
+ test/samples/platform_samples/source/S83_Sample/S83E04_Module/codec_sample/aarch64/le/codec_sample
++test/samples/platform_samples/source/S83_Sample/S83E04_Module/display_sample/aarch64/le/display_sample
+ test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/aarch64/le/gdc_opencv
+ test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/gdc_feedback/aarch64/le/gdc_feedback
+ test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_sample/aarch64/le/gdc_sample
+@@ -114,6 +121,8 @@ test/samples/platform_samples/source/S83_Sample/S83E04_Module/pym_sample/aarch64
+ test/samples/platform_samples/source/S83_Sample/S83E04_Module/secure_storage_sample/persistence_sample_src/aarch64/le/hb_st_client_sample
+ test/samples/platform_samples/source/S83_Sample/S83E04_Module/secure_storage_sample/secure_storage_api_sample/aarch64/le/hb_st_api_sample
+ test/samples/platform_samples/source/S83_Sample/S83E04_Module/vdsp_sample/aarch64/le/vdsp_sample
++test/samples/platform_samples/source/S83_Sample/S83E04_Module/vdsp_sample/qnx/aarch64/le/vdsp_sample
++test/samples/platform_samples/source/S83_Sample/S83E04_Module/vdsp_sample/res/q8sample
+ test/samples/platform_samples/source/S83_Sample/S83E04_Module/vio_scenario_sample/aarch64/le/vio_scenario_sample
+ test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/aarch64/le/vio_full_link_sample
+ test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_typical_sample/aarch64/le/vio_typical_sample
+diff --git a/build_tools/hobot_tools/core/build.sh b/build_tools/hobot_tools/core/build.sh
+index 86468c1e76..021707fc8f 100755
+--- a/build_tools/hobot_tools/core/build.sh
++++ b/build_tools/hobot_tools/core/build.sh
+@@ -2,6 +2,10 @@
+ #Copyright: Horizon Robotic
+ #Function: This script is the build highlevel interface.
+ 
++if [ -f ${HR_TOP_DIR}/boschadpter/scripts/extbuild.sh ]; then
++    source ${HR_TOP_DIR}/boschadpter/scripts/extbuild.sh
++fi
++
+ # Does the capture script fail to execute
+ err_handler() {
+ 	ret=$?
+diff --git a/build_tools/kbuild_tools/gen_kconfigs.sh b/build_tools/kbuild_tools/gen_kconfigs.sh
+index 7ff0f6a749..ab1b4ab4e2 100755
+--- a/build_tools/kbuild_tools/gen_kconfigs.sh
++++ b/build_tools/kbuild_tools/gen_kconfigs.sh
+@@ -30,6 +30,13 @@ function handle_vendor()
+ 		append_line "source \"${project_dir_rel}/kconfigs/out_dir_Kconfig\"\n" "${project_kconfig_f}"
+ 		append_line "source \"${project_dir_rel}/kconfigs/package_Kconfig\"\n" "${project_kconfig_f}"
+ 		append_line "source \"${project_dir_rel}/kconfigs/sample_Kconfig\"\n" "${project_kconfig_f}"
++		local bosh_kconfig_file="${project_dir_rel}/kconfigs/bosch_${RB_CUSTOMER_NAME}_Kconfig"
++		if [ -f "${bosh_kconfig_file}" ]; then
++			append_line "source \"${project_dir_rel}/kconfigs/bosch_${RB_CUSTOMER_NAME}_Kconfig\"\n" "${project_kconfig_f}"
++			echo "bosh_kconfig_file: ${bosh_kconfig_file} exist, append to ${project_kconfig_f}"
++		else
++			echo "Warning: ${bosh_kconfig_file} not exist!!!"
++		fi
+ 		if [ -e "${HR_TOP_DIR}/test/qualitytest/IntegrationTest_Kconfig" ]; then
+ 			append_line "source \"test/qualitytest/IntegrationTest_Kconfig\"\n" "${project_kconfig_f}"
+ 		fi
+diff --git a/device/horizon/j6/kconfigs/bosch_ppj_fvg4_Kconfig b/device/horizon/j6/kconfigs/bosch_ppj_fvg4_Kconfig
+new file mode 100755
+index 0000000000..616815fcbf
+--- /dev/null
++++ b/device/horizon/j6/kconfigs/bosch_ppj_fvg4_Kconfig
+@@ -0,0 +1,33 @@
++menu "Bosch Pakcage Configurations"
++
++menu "vrtes"
++
++config HB_COMP_VRTES
++    bool "Build package vrtes"
++    default y
++
++source "boschadpter/packages/vrte/Kconfig"
++
++# Place VRTE based app below
++
++source "boschadpter/packages/diag_app/Kconfig"
++
++source "boschadpter/packages/persistency_manager/Kconfig"
++
++source "boschadpter/packages/ota/Kconfig"
++
++endmenu
++
++# Place Non-VRTE based app below
++
++source "boschadpter/packages/secmanager/Kconfig"
++
++menu "dbg"
++
++config HB_COMP_DBG
++    bool "Build debug tools"
++    default y
++endmenu
++
++endmenu
++
+diff --git a/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_1B_B0_V1.0.bin b/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_1B_B0_V1.0.bin
+deleted file mode 100644
+index c2325dc73f..0000000000
+--- a/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_1B_B0_V1.0.bin
++++ /dev/null
+@@ -1,3 +0,0 @@
+-version https://git-lfs.github.com/spec/v1
+-oid sha256:513443f1831ad044ff89ebc2ef52e78bcd9f5809173bdab5c26d97444096c811
+-size 1222924
+diff --git a/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_2B_B0_V1.0.bin b/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_2B_B0_V1.0.bin
+deleted file mode 100644
+index cf1c9e9f6f..0000000000
+--- a/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_2B_B0_V1.0.bin
++++ /dev/null
+@@ -1,3 +0,0 @@
+-version https://git-lfs.github.com/spec/v1
+-oid sha256:f403d9359b5605daed8e9daf20f66700a44f2e114cb323b1045d11c57e4e50ab
+-size 1313516
+diff --git a/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin b/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin
+deleted file mode 100644
+index 7d87dee51f..0000000000
+--- a/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin
++++ /dev/null
+@@ -1,3 +0,0 @@
+-version https://git-lfs.github.com/spec/v1
+-oid sha256:fe40df7d7e40262b4f84378f70a723a8492843147963be0eb08bb0bbc81e95c0
+-size 450560

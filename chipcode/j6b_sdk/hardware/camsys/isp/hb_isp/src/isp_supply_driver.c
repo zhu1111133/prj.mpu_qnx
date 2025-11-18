@@ -57,7 +57,7 @@ static struct application_command_impl_with_id_s application_run_ae_alog[RUN_AE_
  */
 int32_t isp_drv_check_flow_and_pipe(const uint32_t flow_pipe_id)
 {
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason SYSSW_V_10.8_01
 	if (flow_pipe_id >= (uint32_t)ISP_SOC_SLOTS_MAX) {
 		LOG(LOG_ERR, "isp flow_pipe_id %d is invaild ", flow_pipe_id); /*PRQA S 3335*/
 		return -HB_VIO_ISP_ILLEGAL_PARAM;
@@ -88,7 +88,7 @@ int32_t isp_drv_check_flow_and_pipe(const uint32_t flow_pipe_id)
  */
 int32_t isp_drv_check_sensor_slot(const uint32_t slot_id)
 {
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason SYSSW_V_10.8_01
 	if (slot_id >= (uint32_t)ISP_IP_SENSOR_SLOTS) {
 		LOG(LOG_ERR, "isp slot_id %d is invaild,must be less than ISP_IP_SENSOR_SLOTS(%d)",
 			slot_id, ISP_IP_SENSOR_SLOTS);
@@ -422,7 +422,7 @@ int32_t isp_get_isp_flow_id(uint32_t hw_id, uint32_t slot_id, uint32_t *flow_id)
 	}
 	*flow_id = (uint32_t)ISP_INVAILD_VALUE;
 
-	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason 10_8_violation
+	//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS],	## violation reason SYSSW_V_10.8_01
 	isp_pipe = hw_id * ((uint32_t)(ISP_SOC_SLOTS_MAX / ISP_IP_MAX)) + slot_id;
 
 	ret = isp_drv_check_flow_and_pipe(isp_pipe);
@@ -1111,10 +1111,10 @@ static int32_t isp_release_ae5bin_statistics(uint32_t hw_id, uint32_t slot_id, i
 	}
 
 	osal_spin_lock(&p_isp_ctx->isp_ae5bin_stat.stat_list_spinlock);
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
 	osal_list_for_each(plist, &p_isp_ctx->isp_ae5bin_stat.stUserList) {
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],	## violation reason SYSSW_V_18.4_03
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS],	## violation reason SYSSW_V_20.7_02
 		pstNode = osal_list_entry(plist, isp_stat_node_t, list); /*PRQA S 0497,2810*/
@@ -1740,7 +1740,7 @@ int32_t isp_get_slot_by_ctx(struct vio_video_ctx *vctx, uint32_t *slot_id)
 	isp_hw_ctx_t *p_hw_ctx = HB_NULL;
 	isp_attach_pipe_t *ctx_attach = HB_NULL;
 
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	p_hw_ctx = vctx->device;
 	if ((isp_hw_ctx_t *)HB_NULL == p_hw_ctx) {
 		LOG(LOG_ERR, "[ctx%d]p_hw_ctx is = %pK null", vctx->ctx_id, p_hw_ctx);
@@ -3163,7 +3163,7 @@ static int32_t isp_supply_lut_reg_wr(struct vio_video_ctx *vctx, unsigned long a
 	// reg param ctrl
 	isp_base = p_hw_ctx->acamera_isp.acamera_isp_ctx[slot_id].settings.isp_base;
 	if (isp_reg_info.dir == ISP_CMD_DIR_SET) {
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 		rg_m = (isp_reg_mask_t *)lut_ptr;
 		for (i = 0; i < isp_reg_info.elem; i++) {
 			uint32_t addr = rg_m[i].addr + isp_base;
@@ -3173,7 +3173,7 @@ static int32_t isp_supply_lut_reg_wr(struct vio_video_ctx *vctx, unsigned long a
 			system_isp_write_32(addr, data);
 		}
 	} else if (isp_reg_info.dir == ISP_CMD_DIR_GET) {
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 		rg_m = (isp_reg_mask_t *)lut_ptr;
 		for (i = 0; i < isp_reg_info.elem; i++) {
 			uint32_t addr = rg_m[i].addr + isp_base;
@@ -3252,7 +3252,7 @@ static int32_t isp_supply_get_ctx_id(struct vio_video_ctx *vctx, unsigned long a
 		    attach_pipe.flow_id);
 		return ret;
 	} else {
-		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 		ret = isp_get_hw_id_slot_id(attach_pipe.flow_id, &hw_id, &slot_id);
 		if (ret != 0) {
 			LOG(LOG_ERR, "[S%d]get slot id failed, ret = %d", vctx->flow_id, ret);
@@ -3301,7 +3301,7 @@ static int32_t isp_supply_get_calib_ver(struct vio_video_ctx *vctx, unsigned lon
 	uint64_t ret_u64;
 	char calib_ver[100] = { 0 };
 	isp_ctx_t *p_isp_ctx = HB_NULL;
-	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason 11_5_violation
+	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS],	## violation reason SYSSW_V_11.5_01
 	struct sensor_iq_ops_s *isp_iq_cb_ops = (isp_module_iq_func_ops())->cops;
 
 	if (vctx == (struct vio_video_ctx *)HB_NULL) {

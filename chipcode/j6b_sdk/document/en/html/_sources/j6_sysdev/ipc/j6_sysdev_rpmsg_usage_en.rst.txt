@@ -40,6 +40,7 @@ RPMSG Notes
 -  Horizon internally already uses the dcore0_device_op and dcore0_acore_diag_errcode service channels.
 -  The service channels available to users are dcore0_acore_heart, dcore0_rpmsg_bpu, and dcore0_rpmsg_op.
 -  If the application is sensitive to fluctuations in system scheduling latency, the application's scheduling policy can be adjusted to SCHED_FIFO.
+-  The same service channel does not support concurrent receiving or sending by multiple processes or threads.
 
 RPMSG Debugging Methods
 --------------------------------------------------------------------------------

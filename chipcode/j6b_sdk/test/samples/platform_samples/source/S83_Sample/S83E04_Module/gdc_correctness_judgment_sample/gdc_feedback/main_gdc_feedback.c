@@ -153,6 +153,8 @@ int gdc_correction_judgement_gdcfeedback_sample(void)
 				src_buf.img_addr.addr[0],
 				src_buf.img_addr.addr[1],
 				img_size);
+		hb_mem_flush_buf_with_vaddr((uint64_t)src_buf.img_addr.addr[0], src_buf.img_info.size[0]);
+		hb_mem_flush_buf_with_vaddr((uint64_t)src_buf.img_addr.addr[1], src_buf.img_info.size[1]);
 
 		// run gdc
 		ret = hb_vio_run_gdc(g_gdc_default_pipe, &src_buf, &dst_gdc_buf, 0);

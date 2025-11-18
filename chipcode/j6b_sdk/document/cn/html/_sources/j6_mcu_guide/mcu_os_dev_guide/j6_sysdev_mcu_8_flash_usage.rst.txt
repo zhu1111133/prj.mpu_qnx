@@ -13,7 +13,7 @@ J6X Flash 使用汇总说明
 启动阶段
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-启动阶段会有读取分区表的操作，对于secure的板子和nonsecure的板子读取分区表的内容分别如下
+启动阶段会有读取分区表的操作，对于secure的板子和nonsecure的板子读取分区表的内容区别如下：
 
 - secure的板子从Flash中fpt分区中读取IVT_HOST以及flash_key的相关信息。IVT_HSM信息由HSM搬运到MCU的SRAM中，无需再次从Flash中获取。
 
@@ -55,9 +55,9 @@ Boot相关
 
 - SBL阶段使用xspi接口读Flash中mcu镜像；misc异常情况下以及ota重启后会使用xspi接口擦写Flash中的misc分区。
 
-- AUTOSAR阶段使用Flash接口读Flash镜像，通过RunAcoreBoot()函数读取Flash中的spl镜像。使用Boot模块LoadImage_Lld_AUTOSAR_ReadFlashRequest()中的Fls_MainFunction()。
+- AUTOSAR阶段使用Flash接口在RunAcoreBoot()函数中读取Flash中的SPL镜像。使用Boot模块LoadImage_Lld_AUTOSAR_ReadFlashRequest()中的Fls_MainFunction()。
 
-- AUTOSAR阶段重启A核场景会使用Flash接口读Flash镜像，通过Bl_BootMainDomainImage()函数读取Flash中的SPL镜像。使用Boot模块LoadImage_Lld_AUTOSAR_ReadFlashRequest()中的Fls_MainFunction()。
+- AUTOSAR阶段重启main域场景会使用Flash接口在Bl_BootMainDomainImage()函数中读取Flash中的SPL镜像。使用Boot模块LoadImage_Lld_AUTOSAR_ReadFlashRequest()中的Fls_MainFunction()。
 
 - AUTOSAR阶段实现了slot切换， 切换命令使用Flash接口擦写Flash分区数据，使用Horizontask.c里面定期执行任务中的Fls_MainFunction()。实现的命令是bootsetslot，Boot接口详情见 :doc:`应用程序接口  <../mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_api_guide>`。
 
@@ -92,10 +92,10 @@ HSM部分代码是闭源管理的，只在启动阶段会从Flash中进行读操
 
 
 
-A核相关
+Main域相关
 ---------------
 
-A核侧通过mtd文件节点进行Flash的读写操作，除了上面介绍的dd命令外，还有下面的几个常见命令：
+Main域通过mtd文件节点进行Flash的读写操作，除了上面介绍的dd命令外，还有下面的几个常见命令：
 
 hb_version
 ~~~~~~~~~~~~~~~~~~~
@@ -112,7 +112,7 @@ hb_version命令主要是获取各个镜像的版本信息，hb_version在查询
 ota_tool
 ~~~~~~~~~~~~~~~~~~~
 
-在上述章节的ota操作中会调用此命令，也会在主动切换分区时调用，会写Flash中的misc分区的操作。
+在上述章节的ota操作中会调用此命令，也会在主动切换分区时调用，此操作会读写Flash中的misc分区。
 
 .. code-block:: C
 

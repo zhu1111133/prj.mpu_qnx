@@ -9,6 +9,6 @@ EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../../external/minizip/
 EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../../external/cjson/
 # EXTRA_LIBVPATH += $(PROJECT_ROOT)/../../lib
 EXTRA_LIBVPATH += $(PROJECT_ROOT)/../../../../install/aarch64le/lib/
-LIBS += ccjson update ota_common z minizip alog crypto
+LIBS += cjson update ota_common z minizip alog crypto
 CCFLAGS += -DSIGN_PUBKEY_FILE="\"/usr/hobot/share/ota/public_key.pem\""
 include $(MKFILES_ROOT)/qtargets.mk

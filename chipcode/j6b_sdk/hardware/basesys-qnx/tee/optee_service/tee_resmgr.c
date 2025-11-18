@@ -954,8 +954,7 @@ static int QNX_priv_enable()
 
 static void files_set_limit(void)
 {
-    struct rlimit lim;
-    int x, euid = geteuid();
+    struct rlimit64 lim64;
 
 #if 0
     x = getrlimit(RLIMIT_NOFILE, &lim);
@@ -969,22 +968,9 @@ static void files_set_limit(void)
     }
 #endif
 
-    /* test: max > hard */
-    lim.rlim_cur = 10000;
-    lim.rlim_max = 10000;
-    x = setrlimit(RLIMIT_NOFILE, &lim);
-    if (x != 0) {
-        if (euid == 0) {
-            osal_pr_err("[%s:%d] setting max > hard limit should have succeeded (euid "
-             "is 0).  Err: %s\n", __func__, __LINE__, strerror(errno));
-            errno = 0;
-        }
-    } else if (euid != 0) {
-        osal_pr_err("[%s:%d] setting max > hard limit should have failed (euid "
-            "is %d, not 0).\n", __func__, __LINE__, euid);
-    } else {
-        //do nothing
-    }
+    lim64.rlim_cur = 10000;
+    lim64.rlim_max = 10000;
+    setrlimit64(RLIMIT_NOFILE, &lim64);
 
     return;
 }

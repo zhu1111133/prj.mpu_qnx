@@ -59,6 +59,12 @@ U_BOOT_CMD(
 #endif
 
 #ifdef CONFIG_HOBOT_J6
+#ifdef CONFIG_HOBOT_J6B
+static int hb_clear_boot_count(void)
+{
+	return 0;
+}
+#else
 static int hb_clear_boot_count(void)
 {
 	unsigned long aon_boot_cnt;
@@ -90,6 +96,7 @@ static int hb_clear_boot_count(void)
 
 	return 0;
 }
+#endif
 
 static int do_reset_cmd(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
 {

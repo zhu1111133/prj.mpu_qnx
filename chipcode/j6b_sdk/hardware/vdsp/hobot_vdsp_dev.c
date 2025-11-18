@@ -1468,6 +1468,7 @@ static int32_t vdsp_state_init(struct hobot_vdsp_dev_data *vdev)
 	vdev->vdsp_state.is_trace_on = 0;
 	vdev->vdsp_state.uart_switch = 1;
 	vdev->rpmsg_recv_timeout = VDSP_RPMSG_RECV_TIMEOUT_DEFAULT;
+	mutex_init(&vdev->rpmsg_lock);
 
 	vdev->unmap_delay = VDSP_UNMAP_DELAY_DEFAULT;
 	INIT_LIST_HEAD(&vdev->unmap_delay_list);

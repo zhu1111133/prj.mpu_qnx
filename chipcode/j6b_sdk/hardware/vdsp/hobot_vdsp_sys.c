@@ -97,12 +97,14 @@ int32_t vdsp_get_status_from_core(struct hobot_vdsp_dev_data *pdata, uint32_t *s
 	char recv_msg[RPMSG_SIZE] = {};
 
 	if (NULL == pdata || NULL == status) {
-		pr_warn("vdsp get status with invalid param(pdata:%p, status:%p)\n", pdata, status);
+		pr_warn("vdsp get status with invalid param(pdata:%pK, status:%pK)\n", pdata, status);
 		return -EFAULT;
 	}
 
+	mutex_lock(&pdata->rpmsg_lock);
 	ret = vdsp_send_wait_reply_msg_byrpmsg_timeout(
 		pdata, send_msg, sizeof(send_msg), recv_msg, sizeof(recv_msg), pdata->rpmsg_recv_timeout);
+	mutex_unlock(&pdata->rpmsg_lock);
 	*status = ret < 0 ? DSP_STATUS_OFFLINE : DSP_STATUS_RUNNING;
 
 	return 0;

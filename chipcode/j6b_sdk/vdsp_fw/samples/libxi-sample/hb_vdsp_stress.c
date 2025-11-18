@@ -10,8 +10,8 @@
 extern uint32_t get_sys_loading();
 // from: flip_stress_test.c
 extern int32_t flip_stress_test(rpmsg_handle *handle_test, int32_t *param);
-// from:　fpMatrixMultiply128x128_F32_Q8_main.c
-extern int32_t fpMatrixMultiply128x128_F32_Q8_test(rpmsg_handle *handle_test, int32_t *param);
+// from:　fpMatrixMultiply128x128_F32_main.c
+extern int32_t fpMatrixMultiply128x128_F32_test(rpmsg_handle *handle_test, int32_t *param);
 
 static void vdsp_loading_ctrl(int32_t *params)
 {
@@ -62,5 +62,5 @@ int32_t vdsp_handle_call_flops_stress(struct vdsp_call_params *params)
         (int32_t)vdsp_loading_ctrl,
         params->flops_stress.loading,
     };
-    return fpMatrixMultiply128x128_F32_Q8_test(NULL, test_params);
+    return fpMatrixMultiply128x128_F32_test(NULL, test_params);
 }

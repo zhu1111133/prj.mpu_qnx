@@ -66,6 +66,19 @@ class miscCfg():
             json.dump(self.conf, f, indent=4)
 
         self.parse_env(self.conf)
+        self.update_img_size()
+
+    def update_img_size(self):
+        imgsize = 0
+        for key, attr in self.conf["img"].items():
+            imgsize += attr["size"]
+        imgsize += 16  # Tag
+        ivt_body = self.conf["img"]["ivt_host"]["img"]["ivt_body"]
+        ivt_body["img"]["fpt_size"]["val"] = imgsize
+        ivt_body_b = self.conf["img"]["ivt_host_b"]["img"]["ivt_body"]
+        ivt_body_b["img"]["fpt_size"]["val"] = imgsize
+        ivt_body_r = self.conf["img"]["ivt_host_r"]["img"]["ivt_body"]
+        ivt_body_r["img"]["fpt_size"]["val"] = imgsize
 
     def parse_env(self, conf):
         if not isinstance(conf, dict):

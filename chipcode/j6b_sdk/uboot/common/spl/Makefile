@@ -35,6 +35,7 @@ obj-$(CONFIG_$(SPL_TPL_)USB_SDP_SUPPORT) += spl_sdp.o
 obj-$(CONFIG_SPL_HB_BLK) += spl_hb_blk.o
 obj-$(CONFIG_SPL_HB_DFU) += spl_hb_dfu.o
 obj-$(CONFIG_SPL_HB_MODEM) += spl_hb_xmodem.o
+obj-$(CONFIG_SPL_HB_CAN) += spl_hb_can.o
 obj-$(CONFIG_ARCH_HOBOT) += spl_hb_common.o hb_image_parser.o hb_sec_boot.o
 
 endif

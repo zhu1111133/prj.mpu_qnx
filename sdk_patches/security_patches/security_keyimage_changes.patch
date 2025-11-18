@@ -1,0 +1,56 @@
+diff --git a/build_tools/hobot_tools/keyimage_tools/key_image.json b/build_tools/hobot_tools/keyimage_tools/key_image.json
+index 3cc69a6f9..f183ec66a 100755
+--- a/build_tools/hobot_tools/keyimage_tools/key_image.json
++++ b/build_tools/hobot_tools/keyimage_tools/key_image.json
+@@ -234,5 +234,21 @@
+         "Reserve": "0x0",
+         "KeyFileName": "ecc/EC_P256_Pubkey_Test.pem",
+         "KeyTypeName": "ECDSA_PUB"
++    },
++    "key_material_header_element_14": {
++    "KeyNo": "0xe",
++    "KeyVersion": "0x0",
++    "KeyType": "0x2",
++    "CurveType": "0xa",
++    "KeyBitLen": "0x100",
++    "KeyElmLen0": "0x40",
++    "KeyElmLen1": "0x00",
++    "KeyElmLen2": "0x00",
++    "KeyUsage": "0x20",
++    "KeyFlags": "0x8",
++    "KeyOwner": "0x2",
++    "Reserve": "0x0",
++    "KeyFileName": "ecc/6502244_RBA2FVG4_1_COMMON1_CN_PUB.pem",
++    "KeyTypeName": "ECDSA_PUB"
+     }
+ }
+diff --git a/device/horizon/j6/secure_keys_files/keyimage/ecc/6502244_RBA2FVG4_1_COMMON1_CN_PUB.pem b/device/horizon/j6/secure_keys_files/keyimage/ecc/6502244_RBA2FVG4_1_COMMON1_CN_PUB.pem
+new file mode 100644
+index 000000000..03264248a
+--- /dev/null
++++ b/device/horizon/j6/secure_keys_files/keyimage/ecc/6502244_RBA2FVG4_1_COMMON1_CN_PUB.pem
+@@ -0,0 +1,4 @@
++-----BEGIN PUBLIC KEY-----
++MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEPgs19Zqn/53f+ExS7edS1NZKqgYX
++zLtN7Yc/m+jKsXo5wqWRrfMBH2KojDEMzEWUhtdgX/4G/ffNVm08vl/Tcw==
++-----END PUBLIC KEY-----
+diff --git a/hbbin/keyimage/fips/keyimage.bin b/hbbin/keyimage/fips/keyimage.bin
+index 87abc13fd..de0c9e39e 100644
+--- a/hbbin/keyimage/fips/keyimage.bin
++++ b/hbbin/keyimage/fips/keyimage.bin
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:8c27c10838be0544c60e75c8246002d6af6749b109c858eb30ebec478ee57f2b
+-size 5856
++oid sha256:81f8776e0e715f6b844974c519c4bcf9fb040aca80426169067cec16d4d3e4ca
++size 5952
+diff --git a/hbbin/keyimage/fips/recovery/keyimage.bin b/hbbin/keyimage/fips/recovery/keyimage.bin
+index 87abc13fd..de0c9e39e 100644
+--- a/hbbin/keyimage/fips/recovery/keyimage.bin
++++ b/hbbin/keyimage/fips/recovery/keyimage.bin
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:8c27c10838be0544c60e75c8246002d6af6749b109c858eb30ebec478ee57f2b
+-size 5856
++oid sha256:81f8776e0e715f6b844974c519c4bcf9fb040aca80426169067cec16d4d3e4ca
++size 5952

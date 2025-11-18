@@ -35,6 +35,18 @@ enum timestamp_source
 };
 
 /**
+ * @enum timesync_ctrl_type
+ * Define the descriptor of timesync ctrl type.
+ * @NO{S05E03C01}
+ */
+enum timesync_ctrl_type {
+	TIMESYNC_FORCE_UPDATE	= 0,	/**< force update time*/
+	TIMESYNC_WAIT_UPDATE	= 1,	/**< wait timesync update notify*/
+	TIMESYNC_DONE_UPDATE	= 2,	/**< timesync update done*/
+	TIMESYNC_NONE		= 3,	/**< no timesync*/
+};
+
+/**
  * Define the event struct of timesync
  */
 typedef union timesync_event_u {
@@ -45,6 +57,8 @@ typedef union timesync_event_u {
 			struct {
 				uint32_t systime_enable_flag :1;
 				uint32_t boottime_enable_flag :1;
+				uint32_t monotime_enable_flag :1;
+				uint32_t timesync_ctrl_flag :2;
 			};
 		};
 		uint32_t systime_sec;

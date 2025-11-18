@@ -75,26 +75,29 @@ do
 	for sensor in "${voltage_sensors[@]}"; do
 		echo "        $sensor"
 	done
-	echo "cpu frequency-->"
-	echo -e "\t\tcur\tmax"
-	cur=`cat /sys/kernel/debug/scmi/perf_cpu_clust0`
-	cur=$(awk "BEGIN {print $cur / 1000000}")
-	cur="${cur}Mhz"
-	# 原始数据存储到变量中
-	data=$(pidin info)
+	cur_hz="$(cat "/sys/kernel/debug/scmi/perf_cpu_clust0" 2>/dev/null | tr -d '[:space:]')"
+	if [ -n "$cur_hz" ]; then
+		echo "cpu frequency-->"
+		echo -e "\t\tcur\tmax"
+		cur=`cat /sys/kernel/debug/scmi/perf_cpu_clust0`
+		cur=$(awk "BEGIN {print $cur / 1000000}")
+		cur="${cur}Mhz"
+		# 原始数据存储到变量中
+		data=$(pidin info)
 
-	# 提取处理器信息行
-	processor_lines=$(echo "$data" | grep "Processor")
+		# 提取处理器信息行
+		processor_lines=$(echo "$data" | grep "Processor")
 
-	echo "$processor_lines" | while read -r line; do
-		# 提取 Processor 名称
-		processor_name=$(echo "$line" | awk '{print $1}')
-		# 提取主频值 (e.g., 2000MHz)
-		frequency=$(echo "$line" | grep -oE '[0-9]+MHz')
+		echo "$processor_lines" | while read -r line; do
+			# 提取 Processor 名称
+			processor_name=$(echo "$line" | awk '{print $1}')
+			# 提取主频值 (e.g., 2000MHz)
+			frequency=$(echo "$line" | grep -oE '[0-9]+MHz')
 
-		# 打印提取结果
-		echo -e "$processor_name\t$cur\t$frequency"
-	done
+			# 打印提取结果
+			echo -e "$processor_name\t$cur\t$frequency"
+		done
+	fi
 
 	echo "bpu status information---->"
 #	echo -e "\t	 min\tcur		 \tmax		 \tratio"

@@ -1646,5 +1646,10 @@ config SPL_HB_MODEM
     help
         modem load image
 
+config SPL_HB_CAN
+    bool "Support load image using can"
+    help
+        CAN load image
+
 endif # SPL
 endmenu

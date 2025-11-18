@@ -11,6 +11,7 @@
  * (at your option) any later version.
  */
 #include <osal.h>
+#include "diag.h"
 #if defined __QNX__
 #include <hobot_diag.h>
 #else
@@ -45,7 +46,7 @@ uint32_t g_acore_errcode_max;
 uint16_t *g_errcode_max;
 
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
-//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
+//coverity[HIS_LEVEL:SUPPRESS], ## violation reason SYSSW_V_HIS_LEVEL_01
 static void diag_err_table_init(struct errcode_info* err_table, struct errcode_struct *fchm_inf, uint16_t max_index, uint16_t fchm_id)
 {
     uint16_t start;

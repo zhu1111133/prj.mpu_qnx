@@ -119,6 +119,22 @@ struct ipc_statistic_t {
 	uint64_t datalen;
 };
 
+/**
+ * @struct ipc_recv_ts_t
+ * @brief Define the descriptor of recv timestamp.
+ * @NO{S17E09C06}
+ */
+struct ipc_recv_ts_t {
+	uint64_t cur_rd_before_ts;/**< current read timestamp before sem*/
+	uint64_t cur_cb_ts;/**< current callback timestamp before sem*/
+	uint64_t cur_rd_after_ts;/**< current read timestamp after sem*/
+	uint64_t max_rd_before_ts;/**< max read timestamp before sem*/
+	uint64_t max_cb_ts;/**< max callback timestamp before sem*/
+	uint64_t max_rd_after_ts;/**< max read timestamp after sem*/
+	uint64_t max_ts_wait;/**< max wait time value*/
+	uint64_t max_ts_diff;/**< max timestamp diff value*/
+};
+
 #ifdef __QNX__
 int32_t kstrtoint_from_user(const char __user *s, size_t count, unsigned int base, int32_t *res);
 #endif

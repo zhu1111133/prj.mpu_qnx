@@ -1181,7 +1181,7 @@ osal_static void vio_dbg_log_show(int32_t fd, uint32_t id)
 		vpf_node_put_shm_buffer(&ext_ctrl.shm_buf);
 		return;
 	}
-	vpf_log("\n%s", buf);
+	vpf_log("\n%s", ext_ctrl.shm_buf.buf);
 	vpf_node_put_shm_buffer(&ext_ctrl.shm_buf);
 #endif
 }

@@ -215,6 +215,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -391,11 +398,13 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#hardware-features" class="md-nav__link">3.13.5.6.1. Hardware Features</a>
         </li>
-        <li class="md-nav__item"><a href="#precautions" class="md-nav__link">3.13.5.6.2. Precautions</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#notes" class="md-nav__link">3.13.5.6.2. Notes</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#eb-configures-wdgenableflushbyself-to-be-disabled" class="md-nav__link">3.13.5.6.2.1. EB Configures WdgEnableFlushByself to be Disabled</a>
+        <li class="md-nav__item"><a href="#eb-configuration-wdgenableflushbyself-enabled" class="md-nav__link">3.13.5.6.2.1. EB Configuration: WdgEnableFlushByself Enabled</a>
         </li>
-        <li class="md-nav__item"><a href="#eb-configures-wdgenableflushbyself-to-be-enabled" class="md-nav__link">3.13.5.6.2.2. EB Configures WdgEnableFlushByself to be Enabled</a>
+        <li class="md-nav__item"><a href="#eb-configuration-wdgenableflushbyself-disabled" class="md-nav__link">3.13.5.6.2.2. EB Configuration: WdgEnableFlushByself Disabled</a>
+        </li>
+        <li class="md-nav__item"><a href="#handling-wdg-timeout-events" class="md-nav__link">3.13.5.6.2.3. Handling WDG Timeout Events</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -441,7 +450,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC User Manual</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
       
     
     </li>
@@ -547,6 +556,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -587,11 +610,13 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#hardware-features" class="md-nav__link">3.13.5.6.1. Hardware Features</a>
         </li>
-        <li class="md-nav__item"><a href="#precautions" class="md-nav__link">3.13.5.6.2. Precautions</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#notes" class="md-nav__link">3.13.5.6.2. Notes</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#eb-configures-wdgenableflushbyself-to-be-disabled" class="md-nav__link">3.13.5.6.2.1. EB Configures WdgEnableFlushByself to be Disabled</a>
+        <li class="md-nav__item"><a href="#eb-configuration-wdgenableflushbyself-enabled" class="md-nav__link">3.13.5.6.2.1. EB Configuration: WdgEnableFlushByself Enabled</a>
         </li>
-        <li class="md-nav__item"><a href="#eb-configures-wdgenableflushbyself-to-be-enabled" class="md-nav__link">3.13.5.6.2.2. EB Configures WdgEnableFlushByself to be Enabled</a>
+        <li class="md-nav__item"><a href="#eb-configuration-wdgenableflushbyself-disabled" class="md-nav__link">3.13.5.6.2.2. EB Configuration: WdgEnableFlushByself Disabled</a>
+        </li>
+        <li class="md-nav__item"><a href="#handling-wdg-timeout-events" class="md-nav__link">3.13.5.6.2.3. Handling WDG Timeout Events</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -628,28 +653,28 @@
 <img alt="../../../_images/Wdg_PublishInfo.png" class="align-center" src="../../../_images/Wdg_PublishInfo.png"/>
 <ul class="simple">
 <li><p>In a multi-core scenario, users add the WDG instance module they need to use to the project, enable the binding option for each instance’s configuration.</p></li>
-<li><p>The binding option requires all instances in the project to be consistent, either fully enabled or fully disabled; In the enabled state, different instances can configure the cores by: <a class="reference internal" href="../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration_en.html"><span class="doc">multicore configuration</span></a>.</p></li>
+<li><p>The binding option requires all instances in the project to be consistent, either fully enabled or fully disabled; In the enabled state, different instances can configure the cores by: <a class="reference internal" href="../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration_en.html"><span class="doc">Resource/EcuC/Os User Manual</span></a>.</p></li>
 </ul>
 <img alt="../../../_images/Wdg_Multicore.png" class="align-center" src="../../../_images/Wdg_Multicore.png"/>
 </section>
 </section>
 <section id="initialization-and-scheduling">
 <h2 id="initialization-and-scheduling"><span class="section-number">3.13.5.2. </span>Initialization and Scheduling<a class="headerlink" href="#initialization-and-scheduling" title="Link to this heading">¶</a></h2>
-<p>WDG uses initialization functions for initialization and does not involve scheduling.
-The Wdgx_Init function is the representation of the Wdg_init standard interface on different instances.</p>
+<p>WDG uses initialization functions for initialization and does not involve scheduling.</p>
+<p>The Wdgx_Init function is the representation of the Wdg_init standard interface on different instances.</p>
 <p>The following sequence diagram is from the AUTOSAR_SWS_WatchdogDriver.pdf.</p>
-<img alt="../../../_images/image44.png" class="align-center" src="../../../_images/image44.png"/>
+<img alt="../../../_images/image416.png" class="align-center" src="../../../_images/image416.png"/>
 </section>
 <section id="sequence">
 <h2 id="sequence"><span class="section-number">3.13.5.3. </span>Sequence<a class="headerlink" href="#sequence" title="Link to this heading">¶</a></h2>
 <p>The following sequence diagram is from AUTOSAR_SWS_WatchdogDriver.pdf.</p>
 <section id="watchdog-refresh-trigger-conditions-and-mode-switching">
 <h3 id="watchdog-refresh-trigger-conditions-and-mode-switching"><span class="section-number">3.13.5.3.1. </span>Watchdog Refresh Trigger Conditions and Mode Switching<a class="headerlink" href="#watchdog-refresh-trigger-conditions-and-mode-switching" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image54.png" class="align-center" src="../../../_images/image54.png"/>
+<img alt="../../../_images/image514.png" class="align-center" src="../../../_images/image514.png"/>
 </section>
 <section id="watchdog-driver-and-hardware-interaction">
 <h3 id="watchdog-driver-and-hardware-interaction"><span class="section-number">3.13.5.3.2. </span>Watchdog Driver and Hardware Interaction<a class="headerlink" href="#watchdog-driver-and-hardware-interaction" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image62.png" class="align-center" src="../../../_images/image62.png"/>
+<img alt="../../../_images/image610.png" class="align-center" src="../../../_images/image610.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -740,22 +765,48 @@ every reset.</p></td>
 <img alt="" class="align-center" src="../../../_images/image_hwtimeout.png"/>
 <p>The window watchdog supports two modes: one where the first timeout triggers an interrupt, and one where the first timeout does not trigger an interrupt. When the configuration options WdgEnableFlushByself, WdgWindowMode, and WdgInterruptMode are enabled, the user can configure and define the callback function for the first timeout interrupt to perform the required operations as needed.</p>
 </section>
-<section id="precautions">
-<span id="config-details"></span><h3 id="precautions"><span class="section-number">3.13.5.6.2. </span>Precautions<a class="headerlink" href="#precautions" title="Link to this heading">¶</a></h3>
-<section id="eb-configures-wdgenableflushbyself-to-be-disabled">
-<h4 id="eb-configures-wdgenableflushbyself-to-be-disabled"><span class="section-number">3.13.5.6.2.1. </span>EB Configures WdgEnableFlushByself to be Disabled<a class="headerlink" href="#eb-configures-wdgenableflushbyself-to-be-disabled" title="Link to this heading">¶</a></h4>
-<p>The WDG API interface usage is consistent with the sequence diagrams provided in the AUTOSAR documentation in the “Sequence” section. The Wdgx_SetTriggerCondition refreshes the software timeout. For example, if the SetTriggerCondition timeout is set to 100ms, it means that if SetTriggerCondition is not called within 100ms, the WDG will time out.</p>
-<p>When EB configures WdgEnableFlushByself as disabled, the underlying system triggers the watchdog feeding via a GPT timer interrupt based on the hardware mode and timeout settings in SetMode. For instance, if the hardware mode is a non-window watchdog and the timeout is set to 20ms, the GPT will feed the watchdog at 10ms (half the timeout), and the remaining time of 100ms set in SetTriggerCondition (originally 100ms) will be updated to 90ms.
-If the hardware mode is a windowed watchdog with a timeout of 20ms, the GPT will feed the watchdog at 30ms (1.5 times the timeout), and the remaining time of 100ms set in SetTriggerCondition will be updated to 70ms. When the GPT timer interrupt triggers and finds that the remaining time in SetTriggerCondition is less than the WDG hardware timeout, it indicates that even if the next GPT timer interrupt is triggered, it will no longer be able to refresh the WDG’s hardware timeout. At this point, the WDG is about to time out, and the GPT timer trigger will stop.</p>
+<section id="notes">
+<span id="config-details"></span><h3 id="notes"><span class="section-number">3.13.5.6.2. </span>Notes<a class="headerlink" href="#notes" title="Link to this heading">¶</a></h3>
+<p>The usage of WDG API and timing diagrams shall be consistent with those provided in the AUTOSAR documentation.</p>
+<p>Wdgx_SetTriggerCondition refreshes the timeout value in the software context.</p>
+<section id="eb-configuration-wdgenableflushbyself-enabled">
+<h4 id="eb-configuration-wdgenableflushbyself-enabled"><span class="section-number">3.13.5.6.2.1. </span>EB Configuration: WdgEnableFlushByself Enabled<a class="headerlink" href="#eb-configuration-wdgenableflushbyself-enabled" title="Link to this heading">¶</a></h4>
+<p>The WDG API only implements the hardware functionality of WDG itself.</p>
+<ol class="arabic simple">
+<li><p>The actual settable hardware timeout values for WDG are discrete, with available options being: 3, 6, 13, 26, 52, 104, 209, 419, 838, 1677, 3355, 6710, 13421, 26843, 53687, and 107375 (in milliseconds).</p></li>
+<li><p>Wdgx_SetTriggerCondition can be set to any value between 0 and 65535. The actual effective timeout will be the first available value that is greater than or equal to the set value. For example:</p></li>
+</ol>
+<blockquote>
+<div><ul class="simple">
+<li><p>Wdgx_SetTriggerCondition(50) will actually set the timeout to 52ms.</p></li>
+<li><p>Wdgx_SetTriggerCondition(0) means no hardware watchdog refresh will be triggered.</p></li>
+<li><p>Wdgx_SetTriggerCondition(50) means setting the WDG hardware timeout to 52ms and triggering one hardware refresh.</p></li>
+</ul>
+</div></blockquote>
+<ol class="arabic simple" start="3">
+<li><p>After Wdgx_SetMode is called, the timeout value corresponding to the new mode does not take effect immediately. It only becomes effective after Wdgx_SetTriggerCondition is called once.</p></li>
+</ol>
 </section>
-<section id="eb-configures-wdgenableflushbyself-to-be-enabled">
-<h4 id="eb-configures-wdgenableflushbyself-to-be-enabled"><span class="section-number">3.13.5.6.2.2. </span>EB Configures WdgEnableFlushByself to be Enabled<a class="headerlink" href="#eb-configures-wdgenableflushbyself-to-be-enabled" title="Link to this heading">¶</a></h4>
-<p>The WDG API interface is used in the following custom manner.</p>
-<p>The hardware timeout value of the WDG is not continuous. The selectable values are 3, 6, 13, 26, 52, 104, 209, 419, 838, 1677, 3355, 6710, 13421, 26843, 53687, and 107375. In Wdgx_SetTriggerCondition, any value between 0 and 65535 can be set, but the actual effective timeout is the first selectable value that is greater than or equal to the set value.
-For example, if Wdgx_SetTriggerCondition(50) is used, the actual timeout will be set to 52ms.</p>
-<p>The meaning of Wdgx_SetTriggerCondition(0) is that it does not trigger the hardware watchdog feed. The meaning of Wdgx_SetTriggerCondition(50) is to set the hardware timeout of the WDG to 52ms and trigger a hardware feed.</p>
-<p>The Wdgx_SetTriggerCondition refreshes the WDG’s own timeout, which is essentially feeding the hardware watchdog. Therefore, it is necessary to ensure that Wdgx_SetTriggerCondition is called within the allowed feeding period for the corresponding mode.</p>
-<p>A characteristic of the WDG hardware is that the timeout setting takes effect only after a watchdog feed. Thus, after calling Wdgx_SetMode, the timeout value for the corresponding mode does not take effect immediately. It will only take effect after a Wdgx_SetTriggerCondition call.</p>
+<section id="eb-configuration-wdgenableflushbyself-disabled">
+<h4 id="eb-configuration-wdgenableflushbyself-disabled"><span class="section-number">3.13.5.6.2.2. </span>EB Configuration: WdgEnableFlushByself Disabled<a class="headerlink" href="#eb-configuration-wdgenableflushbyself-disabled" title="Link to this heading">¶</a></h4>
+<p>In addition to the WDG hardware functionality, the WDG API will also enable an additional Timer to assist with finer-grained timeout configuration.</p>
+<ol class="arabic simple">
+<li><p>If Wdgx_SetTriggerCondition is set to 100ms, it means that failure to call Wdgx_SetTriggerCondition within 100ms will cause a WDG timeout.</p></li>
+<li><p>The WDG hardware mode and timeout value configured in EB will determine the GPT timer period. WDG will automatically trigger GPT to run and implement watchdog refresh in the GPT callback function.</p></li>
+</ol>
+<blockquote>
+<div><ul class="simple">
+<li><p>For non-window watchdog mode with timeout set to 20ms: GPT will perform refresh when 0.5 * timeout (10ms) is reached, and update the remaining time set by SetTriggerCondition from 100ms to 90ms.</p></li>
+<li><p>For window watchdog mode with timeout set to 20ms: GPT will perform refresh when 1.5 * timeout (30ms) is reached, and update the remaining time set by SetTriggerCondition from 100ms to 70ms.</p></li>
+</ul>
+</div></blockquote>
+<ol class="arabic simple" start="3">
+<li><p>When the GPT callback function detects that the remaining time is less than the WDG hardware timeout, it means the next GPT interrupt won’t be able to refresh in time, and GPT will stop running.</p></li>
+</ol>
+</section>
+<section id="handling-wdg-timeout-events">
+<h4 id="handling-wdg-timeout-events"><span class="section-number">3.13.5.6.2.3. </span>Handling WDG Timeout Events<a class="headerlink" href="#handling-wdg-timeout-events" title="Link to this heading">¶</a></h4>
+<p>When MCU SafetyLib is enabled, WDG timeout events will report FUSA errors. If SoC reset is required, it should be handled in the CustomHandler of the SafetyLib framework.</p>
 </section>
 </section>
 </section>
@@ -808,7 +859,7 @@ For example, if Wdgx_SetTriggerCondition(50) is used, the actual timeout will be
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

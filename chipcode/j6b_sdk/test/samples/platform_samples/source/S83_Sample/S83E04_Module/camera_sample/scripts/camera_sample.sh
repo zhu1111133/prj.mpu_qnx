@@ -190,11 +190,12 @@ select_calib()
 usage()
 {
 	cat <<EOF
-`basename ${this_script}` [case] [.json] [#] [r#] [d#] [t#] [l#] [L#] [k#] [K#] [S#] [M#] [C#] [R#] [x] [amipsg] [n] [-h/-H]
+`basename ${this_script}` [case] [.json] [#] [r#] [e#] [d#] [t#] [l#] [L#] [k#] [K#] [S#] [M#] [C#] [R#] [E] [x] [amipsg] [n] [-h/-H]
   case -- case path, default as ${case_path}
   .json-- case camera json, default as ${cam_json}
   #    -- case select index list
   r#   -- runtime seconds, default as ${runtime_def}
+  e#   -- cam reset enable mask #,reset_time,reset_max
   d#   -- dump # frame enable
   t#   -- type mask # for vio data get
   l#   -- test case loglevel
@@ -213,6 +214,7 @@ usage()
   s    -- vi edit ${this_script}
   g    -- go run after vi edit
   n    -- not run, only show info
+  E    -- enable diag event callback
   -h   -- show this help tips
   -H   -- show this help tips and bin help
 EOF
@@ -226,6 +228,7 @@ config_sel2=
 config_sel3=
 config_ed=
 runtime=
+resetmask=
 dump=
 type=
 logparam=
@@ -246,6 +249,7 @@ edit_vpm=
 edit_sh=
 edit_do=
 not_run=
+diag_event=
 help=
 
 # args.
@@ -277,6 +281,10 @@ for arg in "$@"; do
 		fi
 	elif [ "${arg/r[0-9]*/}" == "" ]; then
 		runtime="${arg/r/}"
+	elif [ "${arg}" == "e" ]; then
+		resetmask="-1"
+	elif [ "${arg/e[0-9-,:]*/}" == "" ]; then
+		resetmask="${arg/e/}"
 	elif [ "${arg/d[0-9-]*/}" == "" ]; then
 		dump="${arg/d/}"
 	elif [ "${arg/t[0-9a-z]*/}" == "" ]; then
@@ -304,6 +312,8 @@ for arg in "$@"; do
 		showfilter=
 	elif [ "${arg}" == "n" ]; then
 		not_run=y
+	elif [ "${arg}" == "E" ]; then
+		diag_event=y
 	elif [ "${arg/m[0-9]*/}" == "" ]; then
 		edit_mipi="${arg/m/}"
 		edit_do=y
@@ -378,7 +388,7 @@ else
 			config_sel3=
 		fi
 		case_parent=${case_path}
-		case_dirs=`find ${case_path} -maxdepth 2 -type f -name "${cam_json}" -exec dirname {} \; |sort`
+		case_dirs=`find ${case_path}/ -maxdepth 2 -type f -name "${cam_json}" -exec dirname {} \; |sort`
 	fi
 	if [ -z "${case_dirs}" ]; then
 		echo "no cam case here ${case_path}"
@@ -721,7 +731,7 @@ type_auto_adapt()
 			fi
 		done
 		if [ ! -z "${pipe_start}" ]; then
-			if [ -z "${type}" ]; then
+			if [ -z "${type_get}" ]; then
 				# only one type for all pipe same
 				type_get="${pipe_type}"
 			else
@@ -766,6 +776,12 @@ shparam_fix()
 	fi
 	if [ ! -z "${logparam}"  ]; then
 		run_param="${run_param} -l ${logparam}"
+	fi
+	if [ ! -z "${resetmask}"  ]; then
+		run_param="${run_param} -e ${resetmask}"
+	fi
+	if [ ! -z "${diag_event}"  ]; then
+		run_param="${run_param} -E"
 	fi
 	if [ ! -z "${runtime}"  ]; then
 		run_param="${run_param} -r ${runtime}"

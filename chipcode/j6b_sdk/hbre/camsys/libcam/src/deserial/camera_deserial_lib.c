@@ -523,6 +523,16 @@ int32_t camera_deserial_config_parse(deserial_handle_st *hdes, deserial_info_t *
 				des_if->index, cfg->name, cfg->poc_cfg->poc_map);
 		}
 		des_if->poc_map = cfg->poc_cfg->poc_map;
+		if ((cfg->poc_cfg->bus_select == 0U) && (((uint32_t)vcon->attr_valid & VCON_ATTR_V_BUS_MAIN) != 0U)) {
+			des_if->poc_bus = (uint32_t)vcon->bus_main;
+		} else if ((cfg->poc_cfg->bus_select != 0U) && (((uint32_t)vcon->attr_valid & VCON_ATTR_V_BUS_SEC) != 0U)) {
+			des_if->poc_bus = (uint32_t)vcon->bus_second;
+		} else {
+			cam_err("vcon no valid %s bus attr error\n",
+				(cfg->poc_cfg->bus_select != 0U) ? "second" : "main");
+			return -HBN_STATUS_CAM_VCON_ATTR_ERROR;
+		}
+		des_if->poc_mode = cfg->poc_cfg->poc_mode;
 	}
 #endif
 
@@ -633,7 +643,7 @@ int32_t camera_deserial_csi_attr_parse(deserial_handle_st *hdes, deserial_info_t
 	}
 
 	ret = camera_vpf_mipi_config_parse(mipi_to, bypass_to, cfg->mipi_cfg,
-				csi, CAMERA_VPF_MIPI_IPI_VC_DEFAULT);
+		csi, CAMERA_VPF_MIPI_IPI_VC_DEFAULT, VIN_ATTR_TO_RX_INDEX(&hdes->vin_attr));
 	if (ret < 0) {
 		cam_err("deserial%d %s csi attr parse error %d\n", dindex, dname, ret);
 		return ret;
@@ -1089,6 +1099,24 @@ int32_t camera_deserial_init(deserial_info_t *des_if)
 		goto err_init_i2cdeinit;
 	}
 
+	if (des_if->poc_bus != des_if->bus_num) {
+		/* poc i2c init */
+		ret = camera_i2c_init(des_if->poc_bus);
+		if (ret < 0) {
+			cam_err("deserial%d poc i2c%d init error %d\n",
+				dindex, des_if->bus_num, ret);
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+			goto err_init_i2cdeinit;
+		}
+		ret = camera_i2c_timeout_set(des_if->poc_bus, des_if->bus_timeout);
+		if (ret < 0) {
+			cam_err("deserial%d poc i2c%d set timeout %dms error %d\n",
+				dindex, des_if->bus_num, des_if->bus_timeout, ret);
+			//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+			goto err_init_poc_i2cdeinit;
+		}
+	}
+
 	/* request init ? */
 	ret = camera_deserial_dev_init_req(des_if, 0);
 	if (ret == 0) {
@@ -1292,6 +1320,10 @@ err_init_poweroff:
 	}
 err_init_resulterr:
 	camera_deserial_dev_init_result(des_if, ret);
+err_init_poc_i2cdeinit:
+	if (des_if->bus_num != des_if->poc_bus) {
+		camera_i2c_deinit(des_if->poc_bus);
+	}
 err_init_i2cdeinit:
 	camera_i2c_deinit(des_if->bus_num);
 err_init_devclose:
@@ -1393,6 +1425,12 @@ int32_t camera_deserial_deinit(deserial_info_t *des_if)
 	des_if->data_info_inited = 0;
 	/* i2c deinit */
 	camera_i2c_deinit(des_if->bus_num);
+
+	if (des_if->poc_bus != des_if->bus_num) {
+		/* poc i2c deinit */
+		camera_i2c_deinit(des_if->poc_bus);
+	}
+
 	/* dev close */
 	camera_deserial_dev_close(des_if);
 

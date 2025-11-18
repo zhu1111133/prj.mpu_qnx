@@ -81,7 +81,7 @@ int sample_queue_producer_consumer()
 	int64_t timeout = 6000; // 6s
 
 	printf("=================================================\n");
-	printf("Ready to sample_queue_producer_consumer\n");
+	printf("Ready to %s\n", __func__);
 
 	ctx = (MemQueueTestContext *)malloc(sizeof(*ctx));
 	memset(ctx, 0x00, sizeof(*ctx));
@@ -147,7 +147,7 @@ int sample_queue_producer_consumer()
 	}
 
 	free(ctx);
-	printf("sample_queue_producer_consumer done\n");
+	printf("%s done\n", __func__);
 	printf("=================================================\n");
 	return 0;
 }
