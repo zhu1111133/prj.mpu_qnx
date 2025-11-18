@@ -4,7 +4,7 @@ index 9ec249d371..a00d40d0b4 100755
 +++ b/hbre/camsys/libvpf/src/vpf/isp/tool/hb_isp_internal_data.h
 @@ -80,9 +80,9 @@ static const cmd_info_t cmd_info[44u] = {
  };
-
+ 
  //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 -static const uint32_t hardware_size = 236u;
 +static const uint32_t hardware_size = 247u;
@@ -30,3 +30,5 @@ index 9ec249d371..a00d40d0b4 100755
 +   {"Hardware Register Dump 0", 0x0, 0x4000, 0, 31, 32},
 +   {"Hardware Register Dump 1", 0x10000, 0x4000, 0, 31, 32},
  };
+ 
+ 
