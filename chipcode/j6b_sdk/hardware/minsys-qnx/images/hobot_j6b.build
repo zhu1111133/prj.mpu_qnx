@@ -86,6 +86,7 @@
 [type=link] /var/log=/tmp
 [type=link] /usr/tmp=/tmp
 [type=link] /data=/userdata
+[type=link] /app=/asw
 
 # linux system tools in QNX
 [type=link] /bin/killall=/bin/slay
