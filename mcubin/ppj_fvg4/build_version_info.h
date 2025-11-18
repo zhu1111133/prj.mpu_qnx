@@ -22,16 +22,16 @@
 #define RBVINFO_BUILD_USER           { 'A', 'z', 'D', 'e', 'v', 'O' }
 #define RBVINFO_BUILD_TIME            __TIME__
 #define RBVINFO_BUILD_DATE            __DATE__
-#define RBVINFO_BUILD_ID             { '5', '5', '9', 'f', '4', '3', '8', '2', 'b', '9', 'd', 'c', 'c', '4', 'b', 'f', '9', '7', '0', '1', '3', '2', '3', '5', '6', '0', '4', 'f', 'c', '8', '1', '4' }
+#define RBVINFO_BUILD_ID             { 'f', '5', '7', '6', 'c', 'e', '6', '3', '5', '7', 'd', 'd', 'f', '1', '9', 'a', 'b', '3', 'e', '8', 'c', 'b', '7', 'a', '9', '8', 'c', 'b', '1', 'a', '6', '8' }
 #define RBVINFO_GIT_REPO             { 'h', 't', 't', 'p', 's', ':', '/', '/', 'g', 'i', 't', 'h', 'u', 'b', '.', 'b', 'o', 's', 'c', 'h', 'd', 'e', 'v', 'c', 'l', 'o', 'u', 'd', '.', 'c', 'o', 'm', '/', 'm', 'p', 'c', '4', '/', 'p', 'r', 'j', '.', 'm', 'c', 'u', '_', 'b', 's', 'w' }
-#define RBVINFO_BUILD_GIT_COMMIT_ID  { 'f', '2', '8', '3', '6', '2', '5', '3', '1', 'd', 'd', 'e' }
+#define RBVINFO_BUILD_GIT_COMMIT_ID  { '0', '9', 'e', '1', '2', '6', '9', '5', '9', 'e', '8', 'd' }
 #define RBVINFO_STATUS_SW            0x00
 #define RBVINFO_STATUS_TOOLS         0x00
 #define RBVINFO_BUILD_TYPE           0x55
 #define RBVINFO_RESERVED             0xFF
-#define RBVINFO_TAG_CU8              { 'n', 'o', 'n', 'e' }
+#define RBVINFO_TAG_CU8              { 'F', 'V', 'G', '4', '_', '2', '5', '1', '2', '.', '2', '.', '3' }
 #define RBVINFO_VARIANT_CU8          { 'u', 'n', 'k', 'n', 'o', 'w', 'n' }
-#define RBVINFO_HOST_CU8             { 'f', 'c', 'c', '7', 'a', '1', 'c', '4', '2', 'd' }
+#define RBVINFO_HOST_CU8             { '4', 'a', 'e', '4', '0', '8', '7', '4', '9', 'f' }
 #define RBVINFO_SEPARATOR_CU8        0x2E
 #define RBVINFO_CUSTSWID_CU8         { 'J', '6', 'B', ' ', 'S', 'D', 'K', ':', ' ', 'v', '0', '.', '5', '.', '0' }
 #define RBVINFO_ANTENNA_CU8          { 'u' }
