@@ -27,6 +27,15 @@
 extern "C" {
 #endif
 
+#define GOLDON_SLOT_2_HIST_1 (0x9c86U)
+#define GOLDON_SLOT_2_HIST_2 (0x3059U)
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+#define GOLDON_SLOT_2_HIST_3 (0x2b95U)
+#define GOLDON_SLOT_2_HIST_4 (0xc123U)
+#else
+#define GOLDON_SLOT_2_HIST_3 (0x431cU)
+#define GOLDON_SLOT_2_HIST_4 (0xc324U)
+#endif
 // TLB slot configuration for TestM4i (1032x21)
 // Temporarily disabling clang-format not to ruin manual formatting
 // clang-format off
@@ -84,10 +93,10 @@ extern "C" {
             [AID_TLB_MODULE_CONFIG_CRC_CROP_PC_DP] = 0x2e6dU,                                                  \
         },                                                                                                     \
         .histogram_crc = {                                                                                     \
-            [AID_TLB_HISTOGRAM_CRC_METERING_HIST_1] = 0x9c86U,                                                 \
-            [AID_TLB_HISTOGRAM_CRC_METERING_HIST_2] = 0x3059U,                                                 \
-            [AID_TLB_HISTOGRAM_CRC_METERING_HIST_3] = 0x431cU,                                                 \
-            [AID_TLB_HISTOGRAM_CRC_METERING_HIST_4] = 0xc324U,                                                 \
+            [AID_TLB_HISTOGRAM_CRC_METERING_HIST_1] = GOLDON_SLOT_2_HIST_1,                                                 \
+            [AID_TLB_HISTOGRAM_CRC_METERING_HIST_2] = GOLDON_SLOT_2_HIST_2,                                                 \
+            [AID_TLB_HISTOGRAM_CRC_METERING_HIST_3] = GOLDON_SLOT_2_HIST_3,                                                 \
+            [AID_TLB_HISTOGRAM_CRC_METERING_HIST_4] = GOLDON_SLOT_2_HIST_4,                                                 \
             [AID_TLB_HISTOGRAM_CRC_METERING_AWB] = 0x2570U,                                                    \
         },                                                                                                     \
         .bist_crc = {                                                                                          \

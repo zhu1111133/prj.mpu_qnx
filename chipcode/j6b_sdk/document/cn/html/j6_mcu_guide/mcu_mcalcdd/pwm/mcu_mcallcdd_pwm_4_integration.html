@@ -216,6 +216,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../index.html" class="md-nav__link">J6X MCU指导手册</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -420,7 +427,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC用户手册</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc用户手册</a>
       
     
     </li>
@@ -526,6 +533,13 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -579,7 +593,7 @@
 <p>PwmConfigurationOfOptApiServices</p>
 <p>PwmChannelConfigSet</p>
 </div></blockquote>
-<p><img alt="image1" src="../../../_images/image119.png"/></p>
+<p><img alt="image1" src="../../../_images/image118.png"/></p>
 <p><strong>容器 CommonPublishedInformation</strong></p>
 <p>主要显示一些Pwm模块公共的信息:</p>
 <ul class="simple">
@@ -592,12 +606,12 @@
 <li><p>SwPatchVersion</p></li>
 <li><p>VendorId</p></li>
 </ul>
-<p><img alt="image2" src="../../../_images/image28.png"/></p>
-<p><img alt="image3" src="../../../_images/image38.png"/></p>
+<p><img alt="image2" src="../../../_images/image215.png"/></p>
+<p><img alt="image3" src="../../../_images/image313.png"/></p>
 <p><strong>容器 PwmGeneral</strong></p>
 <p>Pwm一些特性的支持</p>
-<p><img alt="image4" src="../../../_images/image49.png"/></p>
-<p><img alt="image5" src="../../../_images/image59.png"/></p>
+<p><img alt="image4" src="../../../_images/image47.png"/></p>
+<p><img alt="image5" src="../../../_images/image57.png"/></p>
 <p><strong>容器 PwmConfigurationOfOptApiServices</strong></p>
 <p>Pwm模块API的一些开关</p>
 <blockquote>
@@ -609,8 +623,8 @@
 <p>PwmVersionInfoApi</p>
 <p>PwmDeInitApi</p>
 </div></blockquote>
-<p><img alt="image6" src="../../../_images/image66.png"/></p>
-<p><img alt="image7" src="../../../_images/image78.png"/></p>
+<p><img alt="image6" src="../../../_images/image63.png"/></p>
+<p><img alt="image7" src="../../../_images/image76.png"/></p>
 <p><strong>容器 PwmChannelConfigSet</strong></p>
 <p>包含Pwm 所有驱动通道配置</p>
 <p>包含2个子容器</p>
@@ -622,7 +636,7 @@
 <blockquote>
 <div><p>Pwm硬件层相关的配置</p>
 </div></blockquote>
-<p><img alt="image8" src="../../../_images/image88.png"/></p>
+<p><img alt="image8" src="../../../_images/image86.png"/></p>
 <p><strong>容器 PwmChannel</strong></p>
 <p>独立配置每个Pwm通道的列表</p>
 <p>包含多个参数:</p>
@@ -634,8 +648,8 @@
 <blockquote>
 <div><p>Pwm逻辑通道对应的底层硬件通道配置，这是个引用节点</p>
 </div></blockquote>
-<p><img alt="image9" src="../../../_images/image99.png"/></p>
-<p><img alt="image10" src="../../../_images/image106.png"/></p>
+<p><img alt="image9" src="../../../_images/image96.png"/></p>
+<p><img alt="image10" src="../../../_images/image105.png"/></p>
 <p><strong>容器 PwmModule</strong></p>
 <p>配置Pwm 硬件Ip的列表</p>
 <blockquote>
@@ -656,7 +670,7 @@
 <blockquote>
 <div><p>硬件pwm通道列表</p>
 </div></blockquote>
-<p><img alt="image11" src="../../../_images/image1110.png"/></p>
+<p><img alt="image11" src="../../../_images/image119.png"/></p>
 <p><strong>容器 PwmHwChannels</strong></p>
 <p>主要包含下列参数配置</p>
 <p>Pwm Hardware Channel Id</p>
@@ -714,30 +728,35 @@
 <blockquote>
 <div><p>dma传输完成通知函数名称</p>
 </div></blockquote>
-<p><img alt="image13" src="../../../_images/image133.png"/></p>
-<p><img alt="image14" src="../../../_images/image143.png"/></p>
+<p><img alt="image13" src="../../../_images/image135.png"/></p>
+<p><img alt="image14" src="../../../_images/image144.png"/></p>
 </section>
 <section id="id3">
 <h2 id="id3"><span class="section-number">3.6.5.2. </span>初始化和调度<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <p>通用I/O引脚的初始化不在PWM驱动程序的范围内，应由PORT驱动先完成IO初始化，然后使用PWM驱动。 PWM驱动初始化函数为Pwm_Init(…)。
 当初始化完成后，调用Pwm_SetDutyCycle等接口可修改周期或占空比，并使能PWM脉冲输出。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>Pwm_Init，最好在Safety_FchmRelatedInit之前做，因为在Safety_FchmRelatedInit里会打开PWM相关时钟的监控，而Pwm_Init会触发PWM IP的软件复位，会造成clk_gating寄存器被复位回0。
+此时如果时钟在监控，可能有时钟监控CMM模块的CF Fusa错误误报。</p>
+</div>
 </section>
 <section id="id4">
 <h2 id="id4"><span class="section-number">3.6.5.3. </span>时序图<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <p><strong>Initialization</strong></p>
-<p><img alt="image17" src="../../../_images/image171.png"/></p>
+<p><img alt="image17" src="../../../_images/image174.png"/></p>
 <p><strong>De-initialization</strong></p>
-<p><img alt="image18" src="../../../_images/image181.png"/></p>
+<p><img alt="image18" src="../../../_images/image184.png"/></p>
 <p><strong>Setting the duty cycle</strong></p>
-<p><img alt="image19" src="../../../_images/image191.png"/></p>
+<p><img alt="image19" src="../../../_images/image193.png"/></p>
 <p><strong>Setting the period and the duty</strong></p>
-<p><img alt="image20" src="../../../_images/image203.png"/></p>
+<p><img alt="image20" src="../../../_images/image204.png"/></p>
 <p><strong>Setting the PWM output to idle</strong></p>
-<p><img alt="image21" src="../../../_images/image214.png"/></p>
+<p><img alt="image21" src="../../../_images/image216.png"/></p>
 <p><strong>Getting the PWM Output state</strong></p>
-<p><img alt="image22" src="../../../_images/image222.png"/></p>
+<p><img alt="image22" src="../../../_images/image223.png"/></p>
 <p><strong>Using the PWM notifications</strong></p>
-<p><img alt="image23" src="../../../_images/image231.png"/></p>
+<p><img alt="image23" src="../../../_images/image232.png"/></p>
 </section>
 <section id="memmap">
 <h2 id="memmap"><span class="section-number">3.6.5.4. </span>Memmap<a class="headerlink" href="#memmap" title="Link to this heading">¶</a></h2>

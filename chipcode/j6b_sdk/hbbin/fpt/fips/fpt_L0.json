@@ -144,10 +144,20 @@
 								}
 							}
 						},
+						"config_flag": {
+							"val": 1,
+							"type": "int",
+							"size": "4"
+						},
+						"fpt_size": {
+							"val": 4124,
+							"type": "int",
+							"size": "4"
+						},
 						"reserved1": {
 							"val": 0,
 							"type": "int",
-							"size": "32"
+							"size": "24"
 						}
 					}
 				},

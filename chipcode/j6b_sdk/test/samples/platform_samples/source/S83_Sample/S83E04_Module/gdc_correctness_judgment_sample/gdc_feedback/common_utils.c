@@ -240,6 +240,8 @@ int gdc_dst_show_and_save(hb_vio_buffer_t* src_buf, hb_vio_buffer_t* dst_buf)
 	}
 
 	if (save_index < g_gdc_save) {
+		hb_mem_invalidate_buf_with_vaddr((uint64_t)dst_buf->img_addr.addr[0], dst_buf->img_info.size[0]);
+		hb_mem_invalidate_buf_with_vaddr((uint64_t)dst_buf->img_addr.addr[1], dst_buf->img_info.size[1]);
 		snprintf(file_name, sizeof(file_name),
 			"./gdc_out_%dx%d_%d.yuv",
 			dst_buf->img_addr.width,

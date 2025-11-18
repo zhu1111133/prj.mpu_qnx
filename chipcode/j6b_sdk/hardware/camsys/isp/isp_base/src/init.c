@@ -459,7 +459,12 @@ int32_t isp_platform_probe(struct platform_device *pdev)
 	}
 
 	#ifdef ISP_STL
+	#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIP) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIE)
 	p_fw_ctx->hw_ctx[hw_id].isp_addr.phy_addr_ipe = mem_res->start - CPE_TOP_OFFSET;
+	#elif defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+	p_fw_ctx->hw_ctx[hw_id].isp_addr.phy_addr_ipe = mem_res->start + CPE_WARP_OFFSET;
+	p_fw_ctx->hw_ctx[hw_id].isp_addr.phy_addr_top = mem_res->start - CPE_TOP_OFFSET;
+	#endif
 	#endif
 	p_fw_ctx->hw_ctx[hw_id].isp_addr.regs_base_phy = mem_res->start;
 	p_fw_ctx->hw_ctx[hw_id].isp_addr.regs_end = mem_res->end;

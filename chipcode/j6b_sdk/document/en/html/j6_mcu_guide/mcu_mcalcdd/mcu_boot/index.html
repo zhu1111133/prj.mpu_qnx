@@ -214,6 +214,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
       <ul class="md-nav__list"> 
     <li class="md-nav__item">
@@ -357,7 +364,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. IPC User Manual</a>
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
       
     
     </li>
@@ -465,6 +472,13 @@
       <a href="mcu_mcalcdd_mcu_boot_gpio_en.html" class="md-nav__link">3.24.8. MCU Boot GPIO Operation Instructions</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcalcdd_mcu_boot_hscp_en.html" class="md-nav__link">3.24.9. MCU Boot Configuration HSCP Description</a>
+      
+    
     </li></ul>
     
     </li>
@@ -525,6 +539,20 @@
     
     
       <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
       
     
     </li>
@@ -594,7 +622,8 @@
 <li class="toctree-l2"><a class="reference internal" href="mcu_mcalcdd_mcu_boot_development_guide_en.html#abnormal-reboot-description">3.24.5.11. Abnormal Reboot Description</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mcu_mcalcdd_mcu_boot_development_guide_en.html#mcu-boot-recovery-partition-entry-mechanism">3.24.5.12. MCU Boot Recovery Partition Entry Mechanism</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mcu_mcalcdd_mcu_boot_development_guide_en.html#rom-bootcount-description">3.24.5.13. ROM BootCount Description</a></li>
-<li class="toctree-l2"><a class="reference internal" href="mcu_mcalcdd_mcu_boot_development_guide_en.html#sbl-board-level-customization-architecture">3.24.5.14. SBL Board-Level Customization Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcalcdd_mcu_boot_development_guide_en.html#ivf-update-api-usage-instructions">3.24.5.14. IVF Update API Usage Instructions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcalcdd_mcu_boot_development_guide_en.html#sbl-board-level-customization-architecture">3.24.5.15. SBL Board-Level Customization Architecture</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="mcu_mcalcdd_mcu_boot_api_guide_en.html">3.24.6. API</a><ul>
@@ -607,13 +636,16 @@
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mcu_boot_api_guide_en.html#boot-devicetype">3.24.6.1.6. Boot_DeviceType</a></li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mcu_boot_api_guide_en.html#boot-secureboottype">3.24.6.1.7. Boot_SecureBootType</a></li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mcu_boot_api_guide_en.html#boot-slottype">3.24.6.1.8. Boot_SlotType</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mcu_boot_api_guide_en.html#loadimage-slotidtype">3.24.6.1.9. LoadImage_SlotIdType</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mcu_boot_api_guide_en.html#boot-ivfinfotype">3.24.6.1.9. Boot_IvfInfoType</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mcu_boot_api_guide_en.html#boot-ivfpartitionselecttype">3.24.6.1.10. Boot_IvfPartitionSelectType</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mcu_boot_api_guide_en.html#loadimage-slotidtype">3.24.6.1.11. LoadImage_SlotIdType</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="mcu_mcalcdd_mcu_boot_api_guide_en.html#function-definitions">3.24.6.2. Function Definitions</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mcu_boot_api_guide_en.html#loadimage-bootgetslot">3.24.6.2.1. LoadImage_BootGetSlot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mcu_boot_api_guide_en.html#loadimage-bootsetslot">3.24.6.2.2. LoadImage_BootSetSlot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mcu_boot_api_guide_en.html#common-getuid">3.24.6.2.3. Common_GetUID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcalcdd_mcu_boot_api_guide_en.html#loadimage-updateivf">3.24.6.2.4. LoadImage_UpdateIVF</a></li>
 </ul>
 </li>
 </ul>
@@ -626,6 +658,10 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="mcu_mcalcdd_mcu_boot_gpio_en.html">3.24.8. MCU Boot GPIO Operation Instructions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mcu_mcalcdd_mcu_boot_hscp_en.html">3.24.9. MCU Boot Configuration HSCP Description</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcalcdd_mcu_boot_hscp_en.html#added-flash-configuration-hscp-steps">3.24.9.1. Added FLASH configuration HSCP steps</a></li>
+</ul>
+</li>
 </ul>
 </div>
 </section>
@@ -677,7 +713,7 @@
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

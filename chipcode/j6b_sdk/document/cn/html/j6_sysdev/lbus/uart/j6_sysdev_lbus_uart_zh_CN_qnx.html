@@ -302,6 +302,8 @@
         <li class="md-nav__item"><a href="#id5" class="md-nav__link">8.3.1.3.2. 串口相关操作</a>
         </li></ul>
             </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">8.3.1.4. 注意事项</a>
         </li></ul>
             </nav>
         </li>
@@ -396,6 +398,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
       
     
@@ -435,6 +444,13 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -462,6 +478,8 @@
         <li class="md-nav__item"><a href="#id5" class="md-nav__link">8.3.1.3.2. 串口相关操作</a>
         </li></ul>
             </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">8.3.1.4. 注意事项</a>
         </li></ul>
             </nav>
         </li>
@@ -529,6 +547,10 @@ hardware/bsp-qnx/src/hardware/devc/ser8250/tto.c      #uart端口操作
 </li>
 </ul>
 </section>
+</section>
+<section id="id6">
+<h2 id="id6"><span class="section-number">8.3.1.4. </span>注意事项<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<p>由于UART本身功能限制，尽量不要在U-boot读秒之前（出现“Hit any key to stop autoboot”字样之前）频繁使用串口，否则可能会导致UART波特率设置出错的问题。</p>
 </section>
 </section>
 

@@ -63,7 +63,7 @@ int32_t hobot_mipi_csi_tx_probe_os(struct platform_device *pdev)
 	struct hobot_mipi_tx_dphy_state *ctrl;
 
 	port = of_alias_get_id(dev->of_node, "mipidev");
-	if (port >= MIPI_DEV_MAX_NUM) {
+	if (port >= MAX_MIPI_TX) {
 		MIPI_ERR("Port %d >= %d overflow error\n", port,
 			      MIPI_DEV_MAX_NUM);
 		return -ERANGE;
@@ -175,7 +175,7 @@ int32_t hobot_mipi_csi_tx_remove_os(struct platform_device *pdev)
 	return 0;
 }
 
-
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
@@ -258,6 +258,7 @@ static int32_t hb_mipi_dsi_host_remove_os(struct platform_device *pdev)
 
 	return ret;
 }
+#endif
 
 //coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_02
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01

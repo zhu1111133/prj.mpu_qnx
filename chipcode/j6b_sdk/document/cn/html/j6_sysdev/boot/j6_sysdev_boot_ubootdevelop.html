@@ -431,6 +431,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
       
     
@@ -467,6 +474,13 @@
     
     
       <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
       
     
     </li>
@@ -700,11 +714,11 @@ peri_emac:<span class="w"> </span>peri_emac_func<span class="w"> </span><span cl
 <h3 id="debug-log"><span class="section-number">5.2.4.1. </span>debug log<a class="headerlink" href="#debug-log" title="Link to this heading">¶</a></h3>
 <p>boot console可用于输出error和trace log，但默认情况下U-Boot使用的debug()、pr_debug()等宏都不会输出任何内容。</p>
 <p>如果希望只在某个.c文件中开启这些debug输出，我们需要定义DEBUG宏并且改变CONFIG_LOGLEVEL宏，在#include之前添加下面三条宏定义，或者修改这个.c文件的Makefile，如下图所示：</p>
-<p><img alt="image7" src="../../_images/image83.png"/></p>
-<p><img alt="image8" src="../../_images/image93.png"/></p>
+<p><img alt="image7" src="../../_images/image82.png"/></p>
+<p><img alt="image8" src="../../_images/image92.png"/></p>
 <p>如果希望将U-Boot的所有源代码都开启debug输出，那么首先要往$HR_TOP_DIR/uboot/configs/*defconfig添加一个CONFIG_LOGLEVEL=8选项，然后在top Makefile中添加KBUILD_CFLAGS += -DDEBUG=1 选项，如下图所示：</p>
 <p><img alt="image9" src="../../_images/image101.png"/></p>
-<p><img alt="image10" src="../../_images/image111.png"/></p>
+<p><img alt="image10" src="../../_images/image112.png"/></p>
 </section>
 <section id="id7">
 <h3 id="id7"><span class="section-number">5.2.4.2. </span>常用命令<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>

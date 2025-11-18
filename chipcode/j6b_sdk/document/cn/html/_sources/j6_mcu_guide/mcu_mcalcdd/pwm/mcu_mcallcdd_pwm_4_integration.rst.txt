@@ -204,6 +204,11 @@ Dma Cmplt Callback function
 通用I/O引脚的初始化不在PWM驱动程序的范围内，应由PORT驱动先完成IO初始化，然后使用PWM驱动。 PWM驱动初始化函数为Pwm_Init(…)。 
 当初始化完成后，调用Pwm_SetDutyCycle等接口可修改周期或占空比，并使能PWM脉冲输出。
 
+.. note::
+
+   Pwm_Init，最好在Safety_FchmRelatedInit之前做，因为在Safety_FchmRelatedInit里会打开PWM相关时钟的监控，而Pwm_Init会触发PWM IP的软件复位，会造成clk_gating寄存器被复位回0。
+   此时如果时钟在监控，可能有时钟监控CMM模块的CF Fusa错误误报。
+
 时序图
 ---------------------------------------------------------------------
 

@@ -407,6 +407,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
       
     
@@ -443,6 +450,20 @@
     
     
       <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
       
     
     </li>
@@ -503,7 +524,7 @@
 <td><p>2M</p></td>
 <td><p>50</p></td>
 <td><p>No</p></td>
-<td><p>Log information from the kernel and drivers and app</p></td>
+<td><p>Log information from the kernel and drivers and ALOG</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td><p>coredump</p></td>
@@ -519,7 +540,7 @@
 <td><p>1M</p></td>
 <td><p>30</p></td>
 <td><p>No</p></td>
-<td><p>Log output from DSP0</p></td>
+<td><p>Log output from DSP0 firmware</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td></td>
@@ -527,7 +548,7 @@
 <td><p>1M</p></td>
 <td><p>30</p></td>
 <td><p>No</p></td>
-<td><p>Log output from BL31</p></td>
+<td><p>Log output from BL31 firmware</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td></td>
@@ -535,15 +556,15 @@
 <td><p>2M</p></td>
 <td><p>30</p></td>
 <td><p>No</p></td>
-<td><p>Log output from MCU</p></td>
+<td><p>Log output from MCU firmware</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td></td>
-<td><p>/log/bpu</p></td>
+<td><p>/log/bpu0</p></td>
 <td><p>1M</p></td>
 <td><p>30</p></td>
 <td><p>No</p></td>
-<td><p>Log output from BPU</p></td>
+<td><p>Log output from BPU firmware</p></td>
 </tr>
 <tr class="row-even"><td></td>
 <td></td>
@@ -551,7 +572,7 @@
 <td><p>1M</p></td>
 <td><p>30</p></td>
 <td><p>No</p></td>
-<td><p>Log output from HSM</p></td>
+<td><p>Log output from HSM firmware</p></td>
 </tr>
 <tr class="row-odd"><td></td>
 <td></td>
@@ -586,6 +607,8 @@
 <li><p>Kernel log</p>
 <ul class="simple">
 <li><p>Kernel log: Transferred using slog2info to th /log/kernel directory.</p></li>
+<li><p>Driver log: Dumped to the /log/kernel directory via slog2info.</p></li>
+<li><p>ALOG log: Dumped to the /log/kernel directory via slog2info, with log messages tagged as “ALOG”.</p></li>
 </ul>
 </li>
 <li><p>Log of boot reason</p>
@@ -627,11 +650,11 @@
 </li>
 <li><p>remoteproc log</p>
 <ul class="simple">
-<li><p>dsp0: Log information output by DSP0</p></li>
-<li><p>bl31: Log information output by BL31</p></li>
-<li><p>mcu: Log information output by MCU</p></li>
-<li><p>bpu: Log information output by BPU</p></li>
-<li><p>hsm: Log information output by HSM, encrypted and saved</p></li>
+<li><p>dsp0: Log information output by DSP0 firmware</p></li>
+<li><p>bl31: Log information output by BL31 firmware</p></li>
+<li><p>mcu: Log information output by MCU firmware</p></li>
+<li><p>bpu0: Log information output by BPU firmware</p></li>
+<li><p>hsm: Log information output by HSM firmware</p></li>
 </ul>
 </li>
 <li><p>ALOG system</p>
@@ -696,7 +719,7 @@
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

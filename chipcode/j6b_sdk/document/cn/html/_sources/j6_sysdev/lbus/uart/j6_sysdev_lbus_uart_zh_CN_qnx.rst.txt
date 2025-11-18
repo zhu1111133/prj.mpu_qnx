@@ -61,3 +61,7 @@ QNX下UART硬件配置是通过命令行参数传入。
    .. code:: text
 
       echo 123456789 > /dev/ser1
+
+注意事项
+-----------
+由于UART本身功能限制，尽量不要在U-boot读秒之前（出现“Hit any key to stop autoboot”字样之前）频繁使用串口，否则可能会导致UART波特率设置出错的问题。

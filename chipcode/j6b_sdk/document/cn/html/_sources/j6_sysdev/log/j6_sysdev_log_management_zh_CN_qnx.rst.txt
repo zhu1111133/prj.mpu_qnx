@@ -6,42 +6,43 @@ log进程
 
 1. 进程信息
 
-   -  板端log进程运行信息：
+   -  板端log进程运行信息如下，不同设备的log进程有所区别，以实际命令结果为准：
+
+
 
       .. code:: bash
 
-         root@hobot:/# pidin ar | grep log | grep -v grep
-               2 slogger2 -s512k
-          335903 dumper -d /log/coredump -N 5
-          352285 bl31_log
-          352297 bootloader_log
-          356392 /bin/bash /system/bin/hobot-log
-         2347063 /bin/bash /system/bin/hobot-log-start dsp0
-         2347065 /bin/bash /system/bin/hobot-log-start mcu
-         2347069 /bin/bash /system/bin/hobot-log-start qnx
-         2347070 /bin/bash /system/bin/hobot-log-start qnx_app
-         2347072 /bin/bash /system/bin/hobot-log-start bpu
-         2347073 /bin/bash /system/bin/hobot-log-start bl31
-         2347075 hrut_remoteproc_log -b /sys/class/remoteproc/remoteproc1/log -f /log/dsp0/message -r 2048 -n 200
-         2347078 slog2info -w
-         2347080 hrut_remoteproc_log -b /sys/class/remoteproc/remoteproc0/log -f /log/mcu/message -r 2048 -n 200
-         2351178 slog2info -w
-         2367557 hrut_remoteproc_log -b /proc/bpu0_msg -f /log/bpu/message -r 2048 -n 200
-         2371657 hrut_remoteproc_log -b /dev/bl31_log_dev -f /log/bl31/message -r 2048 -n 200
+         root@hobot:/root# pidin ar | grep log | grep -v grep
+         4100 /bin/slogger2
+         344089 /usr/sbin/dumper -d /log/coredump -N 5
+         344094 /system/sbin/bl31_log
+         344097 /system/sbin/bootloader_log
+         360491 /bin/sh /system/bin/hobot-log
+         1908790 /system/usr/bin/python3 /system/bin/hobot-log-rename.py /log -m auto
+         1912876 /bin/sh /system/bin/hobot-log-start qnx_all
+         1912888 /bin/sh /system/bin/hobot-log-start bl31
+         1912895 /bin/sh /system/bin/hobot-log-start dsp0
+         1912897 /bin/sh /system/bin/hobot-log-start mcu
+         1912899 /bin/sh /system/bin/hobot-log-start bpu0
+         1912900 /bin/sh /system/bin/hobot-log-start optee
+         1986631 /bin/sh /system/bin/hobot-qnx-log.sh -f /log/kernel/message -r 2048 -n 50
+         1986633 hrut_remoteproc_log -b /dev/bl31_log_dev -f /log/bl31/message -r 1024 -n 30
+         1986638 hrut_remoteproc_log -b /sys/class/remoteproc/remoteproc1/log -f /log/dsp0/message -r 1024 -n 30
+         1986639 hrut_remoteproc_log -b /sys/class/remoteproc/remoteproc0/log -f /log/mcu/message -r 2048 -n 30
+         1986640 hrut_remoteproc_log -b /proc/bpu0_msg -f /log/bpu0/message -r 1024 -n 30
+         1986641 optee_log -f /log/optee/message -r 1024 -n 30
+         1440759839 slog2info -W -S
+
 
    -  kernel： slogger2+slog2info
 
-      -  获取内核驱动记录的消息，将消息数据转存成文件
+      -  获取内核、驱动、ALOG记录的消息，将消息数据转存成文件
 
-   -  usr： ALOG(libalog.so)+slog2info
+   -  remoteproc_log：hrut_remoteproc_log、hsm_log、optee_log进程
 
-      -  通过ALOG接口pr_*向log buffer写入log信息，slog2info从log buffer中获取log信息，将其写入文件中
+      -  通过remoteproc节点获取MCU，DSP，BL31，BPU，HSM，OPTEE的log信息，将其写入文件中
 
-   -  remoteproc_log：hrut_remoteproc_log和hsm_log进程
-
-      -  通过remoteproc节点获取MCU，DSP，BL31，BPU，HSM的log信息，将其写入文件中
-
-   -  日志管理：hobot-log
+   -  日志管理：hobot-log和hobot-log-rename.py
 
       -  log记录：记录reset，uboot的log信息
 
@@ -54,124 +55,67 @@ log进程
 
       .. code:: bash
 
-         |- /usr/bin/hobot-log
-               |- wait_for_timesync(shell function)
-               |- record_reset_reason(shell function)
+         |- /system/bin/hobot-log
                |- record_reset_count(shell function)
+               |- record_reset_reason(shell function)
+               |- message_rotate_and_add_resetcount(shell function)
+               |- wait_for_timesync(shell function)
                |- set_uboot(shell function)
-               |- check_first_log(shell function)
-               |- 启动相关log进程，/usr/bin/hobot-log-start
-                     |- hrut_remoteproc_log -b /dev/bl31_log_dev -f /log/bl31/message -r 2048 -n 200
-                     |- hrut_remoteproc_log -b /sys/class/remoteproc/remoteproc1/log -f /log/dsp0/message -r 2048 -n 200
-                     |- hrut_remoteproc_log -b /proc/bpu0_msg -f /log/bpu/message -r 2048 -n 200
-                     |- hrut_remoteproc_log -b /sys/class/remoteproc/remoteproc0/log -f /log/mcu/message -r 2048 -n 200
-                     |- slog2info -w | grep "ALOG" > /log/usr/message.1 -r2048 -n 200
-                     |- slog2info -w | grep -v "ALOG" > /log/kernel/message.1 -s 2048 -b 200
-                     |- hsm_log -f /log/hsm/message -r 2048 -n 200
-               |- check_log(shell function，major cycle)
+               |- 启动相关log服务，启动各个模块日志记录进程
+               |- hobot-log-rename.py脚本进行日志重命名归档、空间管理
 
 
 log管理方式
 --------------
 
-log的文件生成和目录空间管控主要是由hobot-log脚本去管理的。
+log的文件生成和目录空间管控主要是由hobot-log和hobot-log-rename.py去管理的。
 
-1. hobot-log
-
-   -  log生成:
-
-      -  系统每次启动时去转存log，log文件命名格式如下：
-
-         -  J6X_Uboot-count-time.Log：当系统启动时，将uboot log转存到uboot的archive目录下
-
-      -  系统运行过程中每10分钟去转存log，文件转存到各个模块的archive目录下，log文件命名格式如下：
-
-         -  J6X_Kernel-count-time_<inode>.Log
-
-         -  J6X_Usr-count-time_<inode>.Log
-
-         -  J6X_Bl31-count-time_<inode>.Log
-
-         -  J6X_Dsp0-count-time_<inode>.Log
-
-         -  J6X_Bpu-count-time_<inode>.Log
-
-         -  J6X_Mcu-count-time_<inode>.Log
-
-         -  J6X_Hsm-count-time_<inode>.Log
-
-      -  log文件命名格式解析示例： J6X_Kernel-0003-2022_05_01_08_01_00_131599.Log
-
-         -  命名说明： [board]_[module]-[count]-[time]_<inode>.Log
-
-            -  board: J6X
-
-            -  module: Kernel，Usr，Uboot等首字母大写
-
-            -  count: 4位数字，0000到9999，示例中代表第3次重启
-
-            -  time：如2022_05_01_08_01_00
-
-            -  inode：如131599，但正常情况下没有，只有当出现同一时间转存多个文件命名存在重合时，加入inode节点来做区分
+1. log管理
 
    -  容量管控：
 
-      -  一开始划分不同的log目录空间容量，每10分钟针对指定的目录容量去检索空间，如果容量超过，将会按照文件生成时间排序，删除产生时间比较早的文件
+      -  在hobot-log脚本中配置了各个模块的日志文件大小和数量限制，这些限制会通过入参传递给各个模块日志进程。每个模块日志文件限制说明见: :ref:`log分区 <log_partition>`
 
-      -  hobot-log
+      -  各个模块的进程管理各自的日志文件大小和数量限制，超过限制后会删除产生时间比较早的文件
 
-         管理着usr、kernel、remoteproc_log、uboot的空间，对应的数量限制由内部参数设定
+   -  log文件重命名归档:
 
-         其中，每个类型日志文件大小说明见: :ref:`log分区 <log_partition>` ，usr、kernel、remoteproc_log日志文件系统默认的数量限制为200个，uboot日志文件系统默认的数量限制为100个
+      -  启动时，转存uboot，命名格式如下：
 
-      -  remoteproc_log:
+         -  J6X_Uboot-count-time.Log：当系统启动时，将uboot log转存到uboot的archive目录下
 
-         log的大小是由进程自身管理的，对应的参数配置是hobot-log中去设置的
+      -  运行时，log文件通过hobot-log-rename.py进程重命名归档，每10分钟各模块目录下的message.\*文件重命名归档到模块的archive目录下，并根据容量管控删除archive目录下旧文件
 
-2. 用户定制log系统
+         -  该进程由hobot-log-renm服务启动，根据hobot-log生成的配置文件/log/hb_log_rename.conf管理各模块
+
+         -  log文件重命名格式如下：
+
+            -  示例：J6X_Kernel-0003-2025_05_06_08_01_00_131599.Log
+
+            -  命名说明：[board]_[module]-[count]-[time]_<inode>.Log
+
+               -  board: J6X
+
+               -  module: Kernel，Uboot等首字母大写
+
+               -  count: 4位数字，0000到9999，示例中代表第3次重启
+
+               -  time：如2025_05_06_08_01_00
+
+               -  inode：如131599，但正常情况下没有，只有当出现同一秒转存多个文件命名存在重合时，加入inode号来做区分
+
+2. 定制log系统
 
    -  log大小和数量修改
 
-      -  日志大小在hobot-log中修改，修改ROTATESIZE变量的定义，单位是KB，当前值是2048
+      -  日志大小在hobot-log中修改，修改ROTATESIZE和ROTATESIZE_REMOTE变量的定义，单位是KB
 
-      -  日志数量在hobot-log中修改，修改ROTATEGENS_KER、ROTATEGENS_USR、ROTATEGENS_REMOTE、UBOOT_LOGMAX变量的定义，
-         对应的分别是kernel、usr、remoteproc_log、uboot的日志数量限制，当前值分别是200、200、200、100
+      -  日志数量在hobot-log中修改，修改ROTATEGENS_KER、ROTATEGENS_REMOTE、UBOOT_LOGMAX变量的定义，对应的分别是kernel、remoteproc_log、uboot的日志数量限制
 
    -  log命名修改
 
-      -  在hobot-log中修改，具体的修改功能逻辑是check_log函数实现的：
+      -  当前命名规范是[board]_[module]-[count]-[time]_<inode>.Log，在hobot-log脚本中修改前缀和尾缀，即[board]_[module]和.Log。在hobot-log-rename.py脚本中修改[count]和[time]，涉及get_reset_count和get_file_time两个函数
 
-         -  $1：log产生的原始目录
+   -  log进程的裁剪
 
-         -  $2：log转存的目录
-
-         -  $3：log文件命名的前缀
-
-         -  $4：log文件命名的后缀
-
-         -  $5：log文件的最大数量
-
-            .. code:: bash
-
-               #$1 origin log dir
-               #$2 save log dir
-               #$3 filename prefix
-               #$4 filename suffix
-               #$5 maximum log count
-               function check_log()
-               {
-                  local origin_dir="$1"
-                  local save_dir="$2"
-                  local prefix="$3"
-                  local suffix="$4"
-                  local log_cnt_max="$5"
-
-      -  具体使用范例
-
-         可以使用check_log第3,4,5个参数来去定义log的文件命名格式以及限制log的文件数量，比如内核和usr日志：
-
-            .. code:: bash
-
-               check_log ${KER_ORI_LOG_DIR}   ${KER_SAVE_LOG_DIR}   "${SOC}_Kernel-${RESET_COUNT}-" ".Log" ${ROTATEGENS_KER}
-               check_log ${USR_ORI_LOG_DIR}   ${USR_SAVE_LOG_DIR}   "${SOC}_Usr-${RESET_COUNT}-"    ".Log" ${ROTATEGENS_USR}
-
+      -  可以通过增减log service，来增减log进程，通过修改hardware/minsys-qnx/prebuilt/etc/slm/init_qnx.rc文件实现。

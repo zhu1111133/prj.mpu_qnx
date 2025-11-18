@@ -12,9 +12,11 @@ This document applies to the Journey(R) 6 series chips and applies to the J6B pr
     j6_dvb_user/index
     j6_sysdev/index
     j6_bringup/index
+    j6_media_debug/index
     j6_mcu_guide/index
     api/index
     j6_security/index
     vdsp/index
     pc_tools/index
     sample_doc/index
+    qnx_perf/index

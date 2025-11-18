@@ -39,8 +39,8 @@
 			hw_name = "Matrix";
 			version = "V2.0";
 			pcie_mode = "rc";
-			fdt_feat = "hobot-j6p-matrix";
-			pxe_label = "j6p-matrix-kernel";
+			fdt_feat = "hobot-j6p-matrixB";
+			pxe_label = "j6p-matrixB-kernel";
 			bootsrc = "strappin";
 		};
 		j6p_hdc366_A_0_0_0 {
@@ -107,6 +107,28 @@
 			pcie_mode = "rc";
 			fdt_feat = "hobot-j6p-hdc366-B-200";
 			pxe_label = "j6p-hdc366-B-200-kernel";
+			bootsrc = "ufs";
+		};
+		j6p_hdc366_A_3_0_0 {
+			u-boot,dm-spl;
+			boardid = <0x2000204>;
+			soc_name = "J6P";
+			hw_name = "HDC366_A";
+			version = "V3.00";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6p-hdc366-A-200";
+			pxe_label = "j6p-hdc366-A-200-kernel";
+			bootsrc = "ufs";
+		};
+		j6h_brandy_1_0 {
+			u-boot,dm-spl;
+			boardid = <0x4400000>;
+			soc_name = "J6H";
+			hw_name = "Brandy";
+			version = "V1.0";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6hb-brandy";
+			pxe_label = "j6hb-brandy-kernel";
 			bootsrc = "ufs";
 		};
 	};

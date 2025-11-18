@@ -3,7 +3,7 @@
 
 EB 配置
 ---------------------------------------------------------------------
-J6X Adc 有一个Adc硬件，包含0-13共14个通道
+J6X Adc 有一个Adc硬件，包含0-8共9个通道
 
 Adc 页面
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -49,7 +49,7 @@ AUTOSARExt
 
 * Adc Use Software Injected Groups：是否打开Adc软件触发injected采样功能
 * Adc Enable DMA support：是否打开Adc的DMA的功能（暂不支持）
-* Adc Use Hardware Normal Groups：是否打开Adc硬件触发normal采样功能
+* Adc Use Hardware Normal Groups：是否打开Adc硬件触发normal采样功能（暂不支持）
 * Adc Enable/Disable Channels API：是否打开Adc的Enable Disable的功能
 * Adc Enable Watchdog Api ：是否打开Adc的watchdog功能
 * Adc Enable Raw Data Read Api：是否打开Adc的读raw数据的功能
@@ -60,10 +60,10 @@ AUTOSARExt
 * Adc Enable Configure Threshold API：是否打开Adc的watchdog配置水位的功能
 * Adc Enable Calibration API：是否打开Adc的Calibration的功能
 * Adc Enable Self Test API：是否打开Adc的Self Test的功能
-* Adc Channel Indexes Symbolic Names：Adc 组名字独立设置（暂不支持，后续可以优化删除）
+* Adc Channel Indexes Symbolic Names：Adc 组名字独立设置（暂不支持）
 * Adc Multicore Support：J6X ADC模块仅一个IP，不支持多核同时运行ADC
-* Adc Set Channel API：设置adc channel API 暂时不会使用，后续删除
-* Adc Sar Dev Error Detect：不会使用，后续优化删除
+* Adc Set Channel API：设置adc channel API，不会使用
+* Adc Sar Dev Error Detect：不会使用
 
 AdcPublishedInformation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -72,8 +72,8 @@ AdcPublishedInformation
 .. image:: media/EB_04.png
     :align: center
 
-* Adc Channel Value Signed：不会使用，后续优化删除
-* Adc Group First Channel Fixed：不会使用，后续优化删除
+* Adc Channel Value Signed：不会使用
+* Adc Group First Channel Fixed：不会使用
 * Adc Max Channel Resolution：只能为12bit精度，不支持配置
 
 AdcHwUnit 页面
@@ -135,7 +135,7 @@ AdcGroupEcucPartitionRef
 .. image:: media/EB_10.png
     :align: center
 
-* AdcGroupEcucPartitionRef：Group Partition相关，暂时不关注
+* AdcGroupEcucPartitionRef：Group Partition相关
 
 AdcChannel
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

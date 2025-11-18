@@ -19,8 +19,6 @@
 #define HSM_INIT_CMD_LOG_INITED      (uint32)1U
 #define HSM_INIT_CMD_LOG_TOSRAM      (uint32)2U
 #define HSM_INIT_CMD_LOG_TODDR       (uint32)3U
-#define HSM_LOG_BUF_BASE		0x0CDFE000UL ///< need reserved in kernel dtb
-#define HSM_LOG_BUF_SIZE		0x2000U
 #define BUF_SIZE				0x100U
 #define AES_KEY_SIZE 16  // AES-128
 #define AES_BLOCK_SIZE 16

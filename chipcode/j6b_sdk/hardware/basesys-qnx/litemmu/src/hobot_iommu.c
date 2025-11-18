@@ -34,6 +34,7 @@
 #include "osal.h"
 #include "osal_log_ctx.h"
 #include "hobot_iommu.h"
+#include "hobot_iommu_stl.h"
 
 #endif
 
@@ -258,6 +259,7 @@ static const struct file_operations hobot_iommu_debug_fops = {
 	.release = single_release,
 };
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 static int32_t hobot_iommu_init_resource(struct platform_device *pdev,
 				struct hobot_iommu *iommu) {
 	struct device *dev = &pdev->dev;
@@ -300,18 +302,18 @@ static int32_t hobot_iommu_init_resource(struct platform_device *pdev,
 	}
 
 	iommu->module_id = 0U;
-	/* if (of_property_read_u32(dev->of_node, "module-id", &iommu->module_id)) {
+	if (of_property_read_u32(dev->of_node, "module-id", &iommu->module_id)) {
 		dev_err(dev, "failed to get litemmu module id\n");
 		return -EINVAL;
 	}
-	dev_info(dev, "get litemmu module id %d\n", iommu->module_id); */
+	dev_info(dev, "get litemmu module id %d\n", iommu->module_id);
 
 	iommu->hw_id = 0U;
-	/* if (of_property_read_u32(dev->of_node, "hw-id", &iommu->hw_id)) {
+	if (of_property_read_u32(dev->of_node, "hw-id", &iommu->hw_id)) {
 		dev_err(dev, "failed to get litemmu hw id\n");
 		return -EINVAL;
 	}
-	dev_info(dev, "get litemmu hw id %d\n", iommu->hw_id); */
+	dev_info(dev, "get litemmu hw id %d\n", iommu->hw_id);
 
 	return 0;
 }
@@ -476,7 +478,7 @@ static int32_t hobot_iommu_remove(struct platform_device *pdev)
 	return 0;
 }
 
-static void *litemmu_probe_thread(void *arg)
+/* static void *litemmu_probe_thread(void *arg)
 {
 	struct platform_device *pdev = NULL;
 
@@ -486,12 +488,12 @@ static void *litemmu_probe_thread(void *arg)
 	}
 
 	return NULL;
-}
+} */
 
 static int32_t hobot_litemmu_module_init(void)
 {
 	int32_t ret = 0;
-	pthread_t tmp_tid;
+	struct platform_device *pdev = NULL;
 
 	hobot_iommu_debugfs_root = debugfs_create_dir("iommu", NULL);
 	if (hobot_iommu_debugfs_root == NULL) {
@@ -501,10 +503,9 @@ static int32_t hobot_litemmu_module_init(void)
 	}
 	osal_pr_info("%s(%d): Created debugfs entry at debugfs/iommu\n", __func__, __LINE__);
 
-	ret = pthread_create(&tmp_tid, NULL, (void*(*)(void*))litemmu_probe_thread, NULL);
-	if (ret != 0) {
-		osal_pr_err("Can not probe litemmu pmcg.\n");
-		return ret;
+	pdev = qnx_drv_register_device(NULL, "hobot,hobot-iommu", hobot_iommu_probe);
+	if (pdev != NULL) {
+		osal_pr_info("pdev->name:%s, node_name:%s\n", pdev->name, pdev->dev.of_node->full_name);
 	}
 
 #ifndef __QNX__
@@ -514,6 +515,7 @@ static int32_t hobot_litemmu_module_init(void)
 	return ret;
 }
 
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_VOCF_01
 int main(int argc, char *argv[])
 {
     int ret = 0;
@@ -528,6 +530,14 @@ int main(int argc, char *argv[])
 		return -1;
 	}
 	osal_pr_info("----------- init litemmu done------------\n");
+
+	osal_pr_info("----------- init litemmu fusa------------\n");
+	ret = hobot_iommu_stl_init();
+	if (ret != 0) {
+		osal_pr_err("litemmu init fusa error\n");
+		return -1;
+	}
+	osal_pr_info("----------- init litemmu fusa done------------\n");
 
 	while(1) {
 		osal_msleep(1000);

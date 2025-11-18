@@ -116,7 +116,17 @@ int32_t get_ycbcr_info(int32_t w, int32_t h, int32_t format,
 #ifdef __QNX__
 int32_t do_sys_command(int64_t heap_mask)
 {
-	return 0;
+	int32_t ret;
+	char sys_cmd[256];
+
+	snprintf(sys_cmd, sizeof(sys_cmd),
+		"cat /sys/kernel/debug/ion/heaps/%s | grep -w %d | grep -w %s",
+		get_heap_name(heap_mask), getpid(), PID_NAME);
+	printf("[%d:%d] Do system command %s.\n", getpid(), gettid(), sys_cmd);
+	ret = system(sys_cmd);
+	printf("[%d:%d] Result %d.\n", getpid(), gettid(), ret);
+
+	return ret;
 }
 #else
 int32_t do_sys_command(int64_t heap_mask)

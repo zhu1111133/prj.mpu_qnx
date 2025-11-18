@@ -430,6 +430,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
       
     
@@ -466,6 +473,20 @@
     
     
       <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
       
     
     </li>
@@ -699,11 +720,11 @@ peri_emac:<span class="w"> </span>peri_emac_func<span class="w"> </span><span cl
 <h3 id="debug-log"><span class="section-number">5.2.4.1. </span>Debug Log<a class="headerlink" href="#debug-log" title="Link to this heading">¶</a></h3>
 <p>The boot console can output errors and trace logs. However, by default, macros like <cite>debug()</cite>, <cite>pr_debug()</cite> used by U-Boot do not output anything.</p>
 <p>To enable these debug outputs in a specific <cite>.c</cite> file, define the <cite>DEBUG</cite> macro and change the <cite>CONFIG_LOGLEVEL</cite> macro. Add the following three macro definitions before <cite>#include</cite>, or modify the Makefile of that <cite>.c</cite> file. Example:</p>
-<p><img alt="image7" src="../../_images/image81.png"/></p>
-<p><img alt="image8" src="../../_images/image91.png"/></p>
+<p><img alt="image7" src="../../_images/image87.png"/></p>
+<p><img alt="image8" src="../../_images/image97.png"/></p>
 <p>To enable debug output across all U-Boot source code files, add <cite>CONFIG_LOGLEVEL=8</cite> to the $HR_TOP_DIR/uboot/configs/*defconfig, and then add <cite>KBUILD_CFLAGS += -DDEBUG=1</cite> to the top Makefile. Example:</p>
-<p><img alt="image9" src="../../_images/image10.png"/></p>
-<p><img alt="image10" src="../../_images/image111.png"/></p>
+<p><img alt="image9" src="../../_images/image105.png"/></p>
+<p><img alt="image10" src="../../_images/image1111.png"/></p>
 </section>
 <section id="common-commands">
 <h3 id="common-commands"><span class="section-number">5.2.4.2. </span>Common Commands<a class="headerlink" href="#common-commands" title="Link to this heading">¶</a></h3>
@@ -780,7 +801,7 @@ fastboot<span class="w"> </span><span class="m">0</span><span class="w">   </spa
               
           </div>
             Last updated on
-              Sep 02, 2025.
+              Oct 14, 2025.
             <br/>
         </div>
       </div>

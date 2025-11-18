@@ -16,7 +16,86 @@ So far not used for the build
 conan install . -pr:h ./tools/conan/profiles/neutrino_armv8_qcc122_debug -of _build
 ```
 
+Preparing chipcode/j6b_sdk
+==========================
+For each SDK integration received from supplier a fresh integration is done.
+Content is reset to received delivery from supplier and patches are applied on top.
+In MPU repo modified files and applied patches are stored.
+Therefore stored patches cannot be applied on the repo. They are just kept as reference.
 
+# Order of applied patches
+## BSP patches
+Documented in https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/819147757/pre+0.6.0+SDK+Release+Note
+```
+git apply --reject --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_patch_variant_handlingg_hr0.6.0.patch --whitespace=nowarn
+
+--> Results in 
+Checking patch chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin...
+error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin' (30953ee49aff60af83071a732c5d8e202cb9ba04), which does not match the current contents.
+error: chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin: patch does not apply
+Checking patch chipcode/j6b_sdk/hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin...
+error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin' (9ad79221ce956b36de32d991f119819807a92b0d), which does not match the current contents.
+error: chipcode/j6b_sdk/hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin: patch does not apply
+```
+Resolved by using files from https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/tree/release_0.6.0_sdk_for_BSP<br>
+https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f94c6595dfb62a44476e307c61fc0fe4a7a995ab/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin<br>
+https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f94c6595dfb62a44476e307c61fc0fe4a7a995ab/hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin<br>
+
+Included additional patch rb/rb_patches/01_00_00_v0000_patch_variant_handling.patch is obsolete and removed.
+
+```
+git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_camera_service_and_driver_hr0.6.0.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_partition_hr0.6.0.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_patch_eth_driver_stack_hr0.6.0.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_qnx_basic_configuration_hr0.6.0.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_emmc_configuration_hr0.6.0.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_patch_device_tree_hr0.6.0.patch --whitespace=nowarn
+```
+
+```
+git apply --reject --directory=chipcode/j6b_sdk sdk_patches/bsp_patches/01_temp_mcu_predelivery_hr0.6.0.patch --whitespace=nowarn
+--> Results in 
+error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_1B_B0_V1.0.bin' (d290b43e92e2b8bcea3501c72dedcfd8682a9e55), which does not match the current contents.
+error: chipcode/j6b_sdk/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_1B_B0_V1.0.bin: patch does not apply
+error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_2B_B0_V1.0.bin' (b1f6adc5fcc7745d38f34dfbdab12f6019d16975), which does not match the current contents.
+error: chipcode/j6b_sdk/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_2B_B0_V1.0.bin: patch does not apply
+error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/mcu_product_release/J6B_MCU_MPC4_1B_B0_V1.0.bin' (d290b43e92e2b8bcea3501c72dedcfd8682a9e55), which does not match the current contents.
+error: chipcode/j6b_sdk/hbbin/mcubin/mcu_product_release/J6B_MCU_MPC4_1B_B0_V1.0.bin: patch does not apply
+error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/mcu_product_release/J6B_MCU_MPC4_2B_B0_V1.0.bin' (b1f6adc5fcc7745d38f34dfbdab12f6019d16975), which does not match the current contents.
+error: chipcode/j6b_sdk/hbbin/mcubin/mcu_product_release/J6B_MCU_MPC4_2B_B0_V1.0.bin: patch does not apply
+error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin' (7d87dee51f3528a1014fa8a87e63685df7f44516), which does not match the current contents.
+error: chipcode/j6b_sdk/hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin: patch does not apply
+error: the patch applies to 'chipcode/j6b_sdk/hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin' (7d87dee51f3528a1014fa8a87e63685df7f44516), which does not match the current contents.
+error: chipcode/j6b_sdk/hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin: patch does not apply
+```
+Resolved by using files from https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/tree/release_0.6.0_sdk_for_BSP<br>
+https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f94c6595dfb62a44476e307c61fc0fe4a7a995ab/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_1B_B0_V1.0.bin<br>
+https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f94c6595dfb62a44476e307c61fc0fe4a7a995ab/hbbin/mcubin/mcu_product_debug/J6B_MCU_MPC4_2B_B0_V1.0.bin<br>
+https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f94c6595dfb62a44476e307c61fc0fe4a7a995ab/hbbin/mcubin/mcu_product_release/J6B_MCU_MPC4_1B_B0_V1.0.bin<br>
+https://github.boschdevcloud.com/mpc4/prj.j6b_sdk_origin/blob/f94c6595dfb62a44476e307c61fc0fe4a7a995ab/hbbin/mcubin/mcu_product_release/J6B_MCU_MPC4_2B_B0_V1.0.bin<br>
+No further changes in hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin and hbbin/mcubin/sbl/release/J6_BootLoader_DEBUG.bin as already replaced with files from tag in initial patch integration.
+
+## INT patches
+```
+git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/enable_bosch_adapter.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/provide_cpj_nissan.patch --whitespace=nowarn
+```
+## Viper patches
+Viper patches were provided in these PRs:<br>
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/257<br>
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/261
+```
+git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/hbre_camsys_libcam_src_sensor_ovx8dstd_hr0.6.0.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/viper_patches/01_mirror_flip_settingfor2box_hr.0.6.0.patch
+```
+
+## SECURITY patches
+Security patches were provided in this PR:<br>
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/260
+```
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_keyimage_changes.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/secure_serial_scriptAdoptive_changes.patch --whitespace=nowarn
+```
 
 MPU SW compilation
 =====================

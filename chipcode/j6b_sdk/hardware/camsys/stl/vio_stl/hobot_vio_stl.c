@@ -139,12 +139,14 @@ static void vio_fusa_check_rback_error(void __iomem *base_addr, const struct vio
 	u16 module_id;
 	s32 ret;
 	u32 i;
+	u32 rb_value;
 
 	if (reg->attr != RW)
 		return;
 
 	for (i = 0; i < FUSA_RBACK_TIMES; i++) {
-		if (val == vio_hw_get_reg(base_addr, reg))
+		rb_value = vio_hw_get_reg(base_addr, reg);
+		if (val == rb_value || rb_value == 0xbadbeefu)
 			break;
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS],  ## violation reason SYSSW_V_18.4_01
 		writel(val, base_addr + reg->sfr_offset);

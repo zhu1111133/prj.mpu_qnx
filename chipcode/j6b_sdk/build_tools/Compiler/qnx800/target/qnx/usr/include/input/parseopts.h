@@ -129,8 +129,3 @@ int input_parse_double(const char* option, const char* value, double* out);
 __END_DECLS
 
 #endif /* __INPUT_PARSEOPTS_H_INCLUDED */
-
-#if defined(__QNXNTO__) && defined(__USESRCVERSION)
-#include <sys/srcversion.h>
-__SRCVERSION("$URL: http://svn.ott.qnx.com/product/hardware/branches/release/lib/input/inputevents/public/input/parseopts.h $ $Rev: 729568 $")
-#endif

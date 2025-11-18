@@ -230,6 +230,20 @@
       <a href="j6_dvb_user_multi_console.html" class="md-nav__link">4. 多路控制台支持</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_dvb_user_camera_usage.html" class="md-nav__link">5. 摄像头使用方法</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_dvb_bench_tools_qnx.html" class="md-nav__link">6. 静态指标工具介绍</a>
+      
+    
     </li></ul>
     
     </li>
@@ -244,6 +258,13 @@
     
     
       <a href="../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
       
     
     </li>
@@ -289,6 +310,13 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -320,10 +348,10 @@
 <li class="toctree-l2"><a class="reference internal" href="j6_dvb_user_quick_start.html#pc">1.1. PC环境搭建</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="j6_dvb_user_quick_start.html#id2">1.1.1. 串口/网口连接软件</a></li>
 <li class="toctree-l3"><a class="reference internal" href="j6_dvb_user_quick_start.html#id3">1.1.2. 地平线烧写工具</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_dvb_user_quick_start.html#tftp">1.1.3. tftp服务器建立及文件传输</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="j6_dvb_user_quick_start.html#windows-tftp">1.1.3.1. Windows tftp服务器</a></li>
-<li class="toctree-l4"><a class="reference internal" href="j6_dvb_user_quick_start.html#linux-tftp">1.1.3.2. Linux tftp服务器</a></li>
-<li class="toctree-l4"><a class="reference internal" href="j6_dvb_user_quick_start.html#id4">1.1.3.3. 板端通过tftp下载</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_dvb_user_quick_start.html#tftp">1.1.3. TFTP服务器建立及文件传输</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="j6_dvb_user_quick_start.html#windows-tftp">1.1.3.1. Windows TFTP服务器</a></li>
+<li class="toctree-l4"><a class="reference internal" href="j6_dvb_user_quick_start.html#linux-tftp">1.1.3.2. Linux TFTP服务器</a></li>
+<li class="toctree-l4"><a class="reference internal" href="j6_dvb_user_quick_start.html#id4">1.1.3.3. 板端通过TFTP下载</a><ul>
 <li class="toctree-l5"><a class="reference internal" href="j6_dvb_user_quick_start.html#uboot">1.1.3.3.1. Uboot内</a></li>
 </ul>
 </li>
@@ -351,18 +379,19 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="j6_dvb_user_image_burning/index.html">2. 镜像烧写工具使用</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="j6_dvb_user_image_burning/uart.html">2.1. UART</a></li>
-<li class="toctree-l2"><a class="reference internal" href="j6_dvb_user_image_burning/fastboot_udp.html">2.2. Fastboot(UDP)</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="j6_dvb_user_image_burning/fastboot_udp.html#id1">2.2.1. 进入方式</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="j6_dvb_user_image_burning/fastboot_udp.html#kernel">2.2.1.1. Kernel内</a></li>
-<li class="toctree-l4"><a class="reference internal" href="j6_dvb_user_image_burning/fastboot_udp.html#uboot">2.2.1.2. UBoot内</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_dvb_user_image_burning/can.html">2.2. CAN</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_dvb_user_image_burning/fastboot_udp.html">2.3. Fastboot(UDP)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_dvb_user_image_burning/fastboot_udp.html#id1">2.3.1. 进入方式</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="j6_dvb_user_image_burning/fastboot_udp.html#kernel">2.3.1.1. Kernel内</a></li>
+<li class="toctree-l4"><a class="reference internal" href="j6_dvb_user_image_burning/fastboot_udp.html#uboot">2.3.1.2. UBoot内</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="j6_dvb_user_image_burning/fastboot_udp.html#id2">2.2.2. 使用方法</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_dvb_user_image_burning/fastboot_udp.html#id3">2.2.3. 单板端命令</a></li>
-<li class="toctree-l3"><a class="reference internal" href="j6_dvb_user_image_burning/fastboot_udp.html#pc">2.2.4. PC端命令</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_dvb_user_image_burning/fastboot_udp.html#id2">2.3.2. 使用方法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_dvb_user_image_burning/fastboot_udp.html#id3">2.3.3. 单板端命令</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_dvb_user_image_burning/fastboot_udp.html#pc">2.3.4. PC端命令</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="j6_dvb_user_image_burning/faq.html">2.3. 使用建议和常见问题</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_dvb_user_image_burning/faq.html">2.4. 使用建议和常见问题</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="boot_checking/index.html">3. 系统启动检查</a><ul>
@@ -394,6 +423,77 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="j6_dvb_user_multi_console.html#ssh">4.2. ssh控制台使用</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="j6_dvb_user_camera_usage.html">5. 摄像头使用方法</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_dvb_user_camera_usage.html#j6b-evm">5.1. J6B Evm硬件</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_dvb_user_camera_usage.html#id2">5.1.1. 图像传感器接口</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="j6_dvb_user_camera_usage.html#id3">5.2. 测试摄像头</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_dvb_user_camera_usage.html#ovx8d">5.2.1. OVX8D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_dvb_user_camera_usage.html#imx623">5.2.2. IMX623</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_dvb_user_camera_usage.html#isx031">5.2.3. ISX031</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="j6_dvb_user_camera_usage.html#id4">5.3. 测试连接说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="j6_dvb_user_camera_usage.html#id5">5.4. 接入通路验证方法说明</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_dvb_user_camera_usage.html#m-ovx8d">5.4.1. 单路8M（OVX8D）接入通路验证</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_dvb_user_camera_usage.html#m-imx623">5.4.2. 单路2M（IMX623）接入通路验证</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_dvb_user_camera_usage.html#m-ovx8d-12m-imx623">5.4.3. 1路8M（OVX8D）+ 1路2M（IMX623）接入通路验证</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_dvb_user_camera_usage.html#m-isx031">5.4.4. 4路2M（ISX031）接入通路验证</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="j6_dvb_user_camera_usage.html#id6">5.5. 全数据通路验证方法说明</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html">6. 静态指标工具介绍</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#id2">6.1. 工具使用介绍</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#id3">6.1.1. 工具目录结构</a></li>
+<li class="toctree-l3"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#id4">6.1.2. 工具使用介绍</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#id5">6.1.2.1. 一键式执行</a></li>
+<li class="toctree-l4"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#eth">6.1.2.2. ETH测试说明</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#id6">6.2. 工具原理介绍</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#id7">6.2.1. 系统基础性能数据测试</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#cpu">6.2.1.1. CPU</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#dhrystone">6.2.1.1.1. Dhrystone</a></li>
+<li class="toctree-l5"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#whetstone">6.2.1.1.2. Whetstone</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#memory">6.2.1.2. Memory</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#read-write">6.2.1.2.1. read&amp;write</a></li>
+<li class="toctree-l5"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#latency">6.2.1.2.2. latency</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#i-o">6.2.1.3. I/O</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#randwrite">6.2.1.3.1. randwrite</a></li>
+<li class="toctree-l5"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#randread">6.2.1.3.2. randread</a></li>
+<li class="toctree-l5"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#seq-write">6.2.1.3.3. seq_write</a></li>
+<li class="toctree-l5"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#seq-read">6.2.1.3.4. seq_read</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#os-real-time">6.2.1.4. OS real-time</a></li>
+<li class="toctree-l4"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#ipc">6.2.1.5. IPC</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#domain">6.2.1.5.1. domain通信测试</a></li>
+<li class="toctree-l5"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#fifo">6.2.1.5.2. fifo通信测试</a></li>
+<li class="toctree-l5"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#mq">6.2.1.5.3. mq通信测试</a></li>
+<li class="toctree-l5"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#shm">6.2.1.5.4. shm通信测试</a></li>
+<li class="toctree-l5"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#tcp">6.2.1.5.5. tcp通信测试</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#id8">6.2.1.6. ETH</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#id9">6.2.1.6.1. TCP带宽性能测试</a></li>
+<li class="toctree-l5"><a class="reference internal" href="j6_dvb_bench_tools_qnx.html#udp">6.2.1.6.2. UDP带宽性能测试</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>

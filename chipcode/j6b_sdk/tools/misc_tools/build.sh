@@ -30,9 +30,6 @@ function clean
 	if [ -e "${PRODUCT_IMAGE_DIR}/*.sh" ]; then
 		rm -rf ${PRODUCT_IMAGE_DIR}/*.sh
 	fi
-	if [ -e "${PRODUCT_IMAGE_DIR}/intrinsic_calib.bin" ]; then
-	    rm -rf ${PRODUCT_IMAGE_DIR}/intrinsic_calib.bin
-	fi
 }
 
 cd ${SRC_PATH}

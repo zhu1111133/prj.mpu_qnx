@@ -929,6 +929,7 @@ static int hsm_cipher_cbc_ecb_final(void *vctx, unsigned char *out, size_t *outl
             if (ret)  {
                 Log_Error("[%s:%d] decryption of buffer update len %ld failed with 0x%x\n",
                         __func__, __LINE__, ctx->remain_len, ret);
+                hb_skcipher_destroy(&actx->context);
                 return -1;
             }
             if (ctx->pad) {
@@ -937,6 +938,7 @@ static int hsm_cipher_cbc_ecb_final(void *vctx, unsigned char *out, size_t *outl
                 int pad = final_out[AES_BLOCK_SIZE - 1];
                 if (pad < 1 || pad > AES_BLOCK_SIZE) {
                     Log_Error("[%s:%d] Invalid padding value: %d\n", __func__, __LINE__, pad);
+					hb_skcipher_destroy(&actx->context);
                     return 0;
                 }
 
@@ -944,6 +946,7 @@ static int hsm_cipher_cbc_ecb_final(void *vctx, unsigned char *out, size_t *outl
                     //coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
                     if (final_out[AES_BLOCK_SIZE - 1 - i] != pad) {
                         Log_Error("[%s:%d] Padding check failed\n", __func__, __LINE__);
+						hb_skcipher_destroy(&actx->context);
                         return 0;
                     }
                 }
@@ -969,6 +972,7 @@ static int hsm_cipher_cbc_ecb_final(void *vctx, unsigned char *out, size_t *outl
             if (ret)  {
                 Log_Error("[%s:%d] decryption of buffer update len %ld failed with 0x%x\n",
                         __func__, __LINE__, ctx->remain_len, ret);
+                hb_skcipher_destroy(&actx->context);
                 return -1;
             }
             *outl = tmplen;

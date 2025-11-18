@@ -707,8 +707,8 @@ static int hobot_log_show(struct device *dev, struct device_attribute *attr,
 		clr_read_index_by_pid(pdata, current->pid);
 	}
 
-	if (log_size == len) {
-		len -= 1U;
+	if (len > log_size) {
+		len = log_size;
 	}
 	return (int)len;
 }
