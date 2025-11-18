@@ -507,6 +507,8 @@
 #endif /* _LP64 */
 #elif defined(__QNX__) || defined(__QNXNTO__)
 #define GPR_PLATFORM_STRING "qnx"
+
+#define GPR_QNX 1
 #define GPR_CPU_POSIX 1
 #define GPR_GCC_ATOMIC 1
 #define GPR_POSIX_LOG 1
