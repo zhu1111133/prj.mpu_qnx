@@ -12,7 +12,7 @@
 	status = "okay";
 };
 
-&eth0 {
+&eth1 {
 	status = "okay";
 	phy-handle = <&phy0>;  /* RTL9010ARG */
 	phy-reset-gpios = <&peri_port0 10 GPIO_ACTIVE_HIGH>; /* SPI0_MOSI */
@@ -25,7 +25,7 @@
 	};
 };
 
-&eth1 {
+&eth0 {
 	status = "okay";
 	phy-handle = <&phy1>; /* NXP TJA1120 */
 	phy-mode = "rgmii-id";
