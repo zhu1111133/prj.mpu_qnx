@@ -178,6 +178,7 @@ FuncId FuncIdle::stmEnterUpdateMode(Message& msg) const
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const StmEnterUpdateModeReq* const rmsg = dynamic_cast<StmEnterUpdateModeReq*>(&msg);
+        m_event.sendEvent(msg.getSeqId(), rmsg->getSrcId() /*EventId::EventDiagProvider*/, std::make_unique<STMDiagUpgradeStartRes>());
         if (rmsg != nullptr) {
             Bool campaign = OtaPersistence::getDoingCampaignFlag(m_paraRef.persistence, false);
             Bool updateFlag = OtaPersistence::getStartUpdateFlag(m_paraRef.persistence, false);
