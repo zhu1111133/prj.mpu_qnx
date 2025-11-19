@@ -264,25 +264,23 @@ stages:
               set -euo pipefail
 
               # Define parameters
-              TEST_PLAN="test/test_management/test_selections/testplan_smoketest.tl.yaml"
+              TEST_SELECTION="test/test_management/test_selections/testplan_smoketest.tl.yaml"
+              TEST_SUITE="test/test_management/test_suites"
               FAST_POOL_NAME="pfint_testbench"
               CT_CONF_PATHS="https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:68db73d0a62013fe1e91a30d:remote:latest"
 
-              CI_PARAMS=$(jq -n \
+              PARAMS=$(jq -n \
+                --arg selection "$TEST_SELECTION" \
+                --arg suite "$TEST_SUITE" \
+                --arg pool "$FAST_POOL_NAME" \
+                --arg ct_conf_paths "$CT_CONF_PATHS" \
                 --arg comp "mpc4_int_smoke" \
                 --arg stat "nightly" \
                 --arg hw "EV5.0" \
                 --arg sw "nightly_develop" \
                 --arg url "$(ppj_fgv4_artifact)" \
                 --arg commit "1234" \
-                '{COMPONENT: $comp, STATUS: $stat, HW_VERSION: $hw, SW_VERSION: $sw, ARTIFACTORY_PATH: $url, COMMIT_HASH: $commit}')
-
-              PARAMS=$(jq -n \
-                --arg plan "$TEST_PLAN" \
-                --arg pool "$FAST_POOL_NAME" \
-                --arg ct_conf_paths "$CT_CONF_PATHS" \
-                --argjson ci "$CI_PARAMS" \
-                '{test_plan: $plan, fastPoolName: $pool, ctConfPaths: $ct_conf_paths, ciParams: $ci}')
+                '{test_selection: $selection, test_suite: $suite, fastPoolName: $pool, ctConfPaths: $ct_conf_paths, component: $comp, status: $stat, hw_version: $hw, sw_version: $sw, artifactory_path: $url, commit_hash: $commit}')
 
               echo "$PARAMS"
               echo "$PARAMS" | jq '.'
