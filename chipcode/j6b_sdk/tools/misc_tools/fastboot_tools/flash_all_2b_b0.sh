@@ -282,7 +282,7 @@ fastboot_flash_app() {
 	fastboot oem interface:blk
 
 	if [ x"${slot_a}" == x"true" ];then
-		fastboot flash -S 32M app_a "${img_dir}/asw.img"
+		fastboot flash -S 32M asw_a "${img_dir}/asw.img"
 	fi
 	if [ x"${slot_b}" == x"true" ];then
 		fastboot flash -S 32M asw_b "${img_dir}/asw.img"

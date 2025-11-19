@@ -34,5 +34,7 @@
 	"bsw": "bsw_common",
 	"ota": "ota_common",
 	"log": "log_common",
-	"userdata": "userdata_common"
+	"userdata": "userdata_common",
+	"calib": "calib_common",
+	"reserved": "reserved_common"
 }

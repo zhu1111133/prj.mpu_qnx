@@ -189,6 +189,7 @@ service bpu  /system/sbin/bpu
     depend service hb_mem_mgr
     depend service mailbox
     depend service fusa
+    affinity 0
     waitfor /dev/bpu
     type bpu_t
     id 1001 1001
@@ -288,6 +289,7 @@ service camsys /system/sbin/camsys -S /system/lib/libcamsys_stl.so
     depend service pinctrl
     depend service global_time
     depend service fusa
+    affinity 0
     type camsys_t
     id 1001 1001
 
