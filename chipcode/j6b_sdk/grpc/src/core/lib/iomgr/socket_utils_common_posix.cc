@@ -112,18 +112,18 @@ grpc_error_handle grpc_set_socket_no_sigpipe_if_possible(int fd) {
   return absl::OkStatus();
 }
 
-grpc_error_handle grpc_set_socket_ip_pktinfo_if_possible(int fd) {
-  // Use conditionally-important parameter to avoid warning
-  (void)fd;
-#ifdef GRPC_HAVE_IP_PKTINFO
-  int get_local_ip = 1;
-  if (0 != setsockopt(fd, IPPROTO_IP, IP_PKTINFO, &get_local_ip,
-                      sizeof(get_local_ip))) {
-    return GRPC_OS_ERROR(errno, "setsockopt(IP_PKTINFO)");
-  }
-#endif
-  return absl::OkStatus();
-}
+// grpc_error_handle grpc_set_socket_ip_pktinfo_if_possible(int fd) {
+//   // Use conditionally-important parameter to avoid warning
+//   (void)fd;
+// #ifdef GRPC_HAVE_IP_PKTINFO
+//   int get_local_ip = 1;
+//   if (0 != setsockopt(fd, IPPROTO_IP, IP_PKTINFO, &get_local_ip,
+//                       sizeof(get_local_ip))) {
+//     return GRPC_OS_ERROR(errno, "setsockopt(IP_PKTINFO)");
+//   }
+// #endif
+//   return absl::OkStatus();
+// }
 
 grpc_error_handle grpc_set_socket_ipv6_recvpktinfo_if_possible(int fd) {
   // Use conditionally-important parameter to avoid warning
