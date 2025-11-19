@@ -101,7 +101,7 @@ stages:
               }
               EOF
               sed -i "s/DEFINITION_ID_PLACEHOLDER/$DEFINITION_ID/" body.json
-              sed -i "s#ARTIFACT_URL#$artifactUrl#" body.json
+              sed -i "s#ARTIFACT_URL#$(artifactUrl)#" body.json
 
               cat body.json
 
