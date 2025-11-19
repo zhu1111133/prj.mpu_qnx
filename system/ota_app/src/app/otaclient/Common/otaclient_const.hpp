@@ -41,10 +41,16 @@ static constexpr UInt16 DID_HASH_VALUE = 0xF162;
 
 // ReadDataByIdentifier
 static constexpr UInt16 DID_SOFTWARE_FINGERPRINT = 0xF184;
+static constexpr UInt16 DID_PUBLIC_SRV_DATA = 0xF011;
 static constexpr UInt16 DID_CURRENT_RUNNING_PATITION_INFO = 0xF0F0;
 static constexpr UInt16 DID_NUMBER_OF_PROGRAM_ATTEMPTS = 0xF0F1;
 static constexpr UInt16 DID_INSTALLATION_PROGRESS = 0xF0F2;
 static constexpr UInt16 DID_NUMBER_OF_PROGRAM_SUCCESS = 0xF0F3;
+static constexpr UInt16 DID_SW_VERSION = 0xF0F5;
+
+// File paths
+static constexpr Char SW_VERSION_FILE_PATH[] = "/etc/version";
+
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch
