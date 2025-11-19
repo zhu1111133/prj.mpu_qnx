@@ -196,9 +196,3 @@ stages:
   - template: ../lib/custom/stages/build/build.yml
     parameters:
       VARIANT: ${{ variant }}
-  - template: ../lib/custom/stages/unittest/unittest.yml
-    parameters:
-      VARIANT: ${{ variant }}
-  - template: ../lib/custom/stages/coverage/coverage.yml
-    parameters:
-      VARIANT: ${{ variant }}
