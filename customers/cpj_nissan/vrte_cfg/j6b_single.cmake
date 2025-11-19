@@ -36,7 +36,8 @@ file(GLOB_RECURSE PLATFORM "${EXECUTION_TARGET_PREFIX}/ExecutionManifest/*.arxml
 file(GLOB_RECURSE PERSISTENCY_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/persistency_manager/arxml/*.arxml")
 file(GLOB_RECURSE M_BASE  "${EXECUTION_TARGET_PREFIX}/machine_manifest/*.arxml")
 
-file(GLOB_RECURSE DIAG_APP "${EXECUTION_TARGET_PREFIX}/executable/diag_app/Components/*.arxml")
+#file(GLOB_RECURSE DIAG_APP "${EXECUTION_TARGET_PREFIX}/executable/diag_app/Components/*.arxml")
+file(GLOB_RECURSE DIAG_APP "${EXECUTION_TARGET_PREFIX}/executable/diag_app/*.arxml")
 
 file(GLOB_RECURSE ARACOM_GW "${EXECUTION_TARGET_PREFIX}/executable/aracom_gw/Components/*.arxml")
 
@@ -62,17 +63,17 @@ message(STATUS ">>>> VRTE_SDK_ROOT:                     ${VRTE_SDK_ROOT}")
 # Then call vrteb generate ecucfg and someip
 IF(EXISTS "${VRTE_SDK_ROOT}/share")
     file(GLOB_RECURSE PRP_ARXML
-        "${VRTE_SDK_ROOT}/share/arxml_integration/com-communication-manager/*.arxml"
-        "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/*.arxml"
-        #"${VRTE_SDK_ROOT}/share/arxml_integration/idsm/*.arxml" # not used with ETAS delivery 20.1.0 
-        "${VRTE_SDK_ROOT}/share/arxml_integration/nm-network-manager/*.arxml"
-        "${VRTE_SDK_ROOT}/share/arxml_integration/Persistency/*.arxml"
-        "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/*.arxml"
-        "${VRTE_SDK_ROOT}/share/arxml_integration/sec-aap-crypto/*.arxml"
-        "${VRTE_SDK_ROOT}/share/arxml_integration/ServiceInstanceManifest/*.arxml"
-        "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/*.arxml"
-        #"${VRTE_SDK_ROOT}/share/arxml_integration/ucm-vpkgmanager/*.arxml"  # not used with ETAS delivery 20.1.0 
-        #"${VRTE_SDK_ROOT}/share/arxml_integration/UCMS/*.arxml"   # not used with ETAS delivery 20.1.0 
+        "${EXECUTION_TARGET_PREFIX}/executable/arxml_integration/com-communication-manager/*.arxml"
+        "${EXECUTION_TARGET_PREFIX}/executable/arxml_integration/dia-aap-diagnostic-manager/*.arxml"
+        #"${EXECUTION_TARGET_PREFIX}/executable/arxml_integration/idsm/*.arxml" # not used with ETAS delivery 20.1.0 
+        "${EXECUTION_TARGET_PREFIX}/executable/arxml_integration/nm-network-manager/*.arxml"
+        "${EXECUTION_TARGET_PREFIX}/executable/arxml_integration/Persistency/*.arxml"
+        "${EXECUTION_TARGET_PREFIX}/executable/arxml_integration/saf-aap-platform-health-management/*.arxml"
+        "${EXECUTION_TARGET_PREFIX}/executable/arxml_integration/sec-aap-crypto/*.arxml"
+        "${EXECUTION_TARGET_PREFIX}/executable/arxml_integration/ServiceInstanceManifest/*.arxml"
+        "${EXECUTION_TARGET_PREFIX}/executable/arxml_integration/stm-app-state-manager/*.arxml"
+        #"${EXECUTION_TARGET_PREFIX}/executable/arxml_integration/ucm-vpkgmanager/*.arxml"  # not used with ETAS delivery 20.1.0 
+        #"${EXECUTION_TARGET_PREFIX}/executable/arxml_integration/UCMS/*.arxml"   # not used with ETAS delivery 20.1.0 
         #"${EXECUTION_TARGET_PREFIX}/gen/*.arxml"
         )
 
@@ -87,7 +88,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     message( "******************VRTE_FS file path ${VRTE_FS_PROCESSOR_CLI_EXE} ")
 
     execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m -fp "**.arxml" modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/dia/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/dia)
-    execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${VRTE_SDK_ROOT}/share/arxml_integration -fp "**.arxml" modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/phm/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/phm)
+    execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${EXECUTION_TARGET_PREFIX}/executable/arxml_integration -fp "**.arxml" modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/phm/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/phm)
 
     file(GLOB_RECURSE M2M_ARXML
         "${CMAKE_CURRENT_BINARY_DIR}/generator/dia/*.arxml"
@@ -346,6 +347,18 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # ================================
     # otaclient
     # ================================
+    install(FILES
+        ${FLATCFG_DIR}/libaradiag_proc_exe_otaclient__prp_class1_SWCL_flatcfg.bin
+        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/ota_app/ota_client/etc/ecu-cfg"
+        OPTIONAL
+    )
+
+    install(FILES
+        ${FLATCFG_DIR}/comclient_proc_exe_otaclient__prp_class1_SWCL_flatcfg.bin
+        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/ota_app/ota_client/etc/ecu-cfg"
+        OPTIONAL
+    )
+
     install(FILES
         ${FLATCFG_DIR}/log_proc_exe_otaclient__prp_class1_SWCL_flatcfg.bin
         DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/ota_app/ota_client/etc/ecu-cfg"
