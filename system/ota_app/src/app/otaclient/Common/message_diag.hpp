@@ -47,6 +47,39 @@ public:
     }
 };
 
+class DiagRequestDownloadReq : public MessageDiag /*PRQA S 0204 EOF*/
+{
+public:
+    DiagRequestDownloadReq()
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagRequestDownload)}
+        , m_fileSize{0}
+        , m_filepath{""}
+
+    {
+    }
+    String filepath() const
+    {
+        return m_filepath;
+    }
+    void setFilepath(const String& filepath)
+    {
+        m_filepath = filepath;
+    }
+
+    UInt64 fileSize() const
+    {
+        return m_fileSize;
+    }
+    void setFileSize(UInt64 filesize)
+    {
+        m_fileSize = filesize;
+    }
+
+private:
+    UInt64 m_fileSize;
+    String m_filepath;
+};
+
 class DiagRequestFileReq : public MessageDiag /*PRQA S 0204 EOF*/
 {
 public:
@@ -145,6 +178,29 @@ public:
 private:
     String m_filepath;
 };
+
+class DiagRequestDownloadRes : public MessageDiag
+{
+public:
+    DiagRequestDownloadRes()
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestDownload)}
+        , m_filepath{""}
+
+    {
+    }
+    String filepath() const
+    {
+        return m_filepath;
+    }
+    void setFilepath(const String& filepath)
+    {
+        m_filepath = filepath;
+    }
+
+private:
+    String m_filepath;
+};
+
 
 class DiagTransferDataRes : public MessageDiag
 {
