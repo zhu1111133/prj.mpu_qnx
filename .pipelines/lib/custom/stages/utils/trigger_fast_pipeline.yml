@@ -76,11 +76,12 @@ stages:
             continueOnError: true
 
           - script: |
-              echo "Trigger mpu pipeline using AzureCLI"
+              echo "Trigger FAST pipeline using Azure API"
               set -euo pipefail
 
               # Define parameters
-              TEST_PLAN="test/test_management/test_selections/testplan_smoketest.tl.yaml"
+              TEST_SELECTION="test/test_management/test_selections/testplan_smoketest.tl.yaml"
+              TEST_SUITE="test/test_management/test_suites"
               FAST_POOL_NAME="pfint_testbench"
               CT_CONF_PATHS="https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:68db73d0a62013fe1e91a30d:remote:latest"
 
@@ -93,19 +94,33 @@ stages:
                 --arg commit "1234" \
                 '{COMPONENT: $comp, STATUS: $stat, HW_VERSION: $hw, SW_VERSION: $sw, ARTIFACTORY_PATH: $url, COMMIT_HASH: $commit}')
 
-              PARAMS=$(jq -n \
-                --arg plan "$TEST_PLAN" \
-                --arg pool "$FAST_POOL_NAME" \
-                --arg ct_conf_paths "$CT_CONF_PATHS" \
-                --argjson ci "$CI_PARAMS" \
-                '{test_plan: $plan, fastPoolName: $pool, ctConfPaths: $ct_conf_paths, ciParams: $ci}')
+              BODY=$(jq -n \
+                --arg refName "$(Build.SourceBranch)" \
+                --arg test_selection "$TEST_SELECTION" \
+                --arg test_suite "$TEST_SUITE" \
+                --arg fastPoolName "$FAST_POOL_NAME" \
+                --arg ctConfPaths "$CT_CONF_PATHS" \
+                --argjson ciParams "$CI_PARAMS" \
+                '{
+                  resources: {
+                    repositories: {
+                      self: { refName: $refName }
+                    }
+                  },
+                  templateParameters: {
+                    test_selection: $test_selection,
+                    test_suite: $test_suite,
+                    fastPoolName: $fastPoolName,
+                    ctConfPaths: $ctConfPaths,
+                    ciParams: $ciParams
+                  }
+                }')
 
-              echo "$PARAMS"
-              echo "$PARAMS" | jq '.'
+              echo "$BODY" | jq '.'
 
               curl -s -X POST \
               -H "Content-Type: application/json" \
               -H "Authorization: Bearer $(technical-user-token-azure-devops-trigger-pipelines)" \
-              -d "$PARAMS" \
+              -d "$BODY" \
               "https://dev.azure.com/bosch-sofa-mpc4/mpc4-bsw/_apis/pipelines/28/runs?api-version=7.0"
-            displayName: Trigger FAST pipeline with Azure CLI
+            displayName: Trigger FAST pipeline with Azure API
